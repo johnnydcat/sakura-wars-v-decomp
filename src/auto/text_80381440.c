@@ -24,28 +24,28 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
 s32 fn_803760F0(void);
 
-M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 
-void fn_80381440(s32 arg0) {
+void IzStrLen(s32 arg0) {
     s32 strlen(s32);
     strlen(arg0);
 }
 
-void fn_80381444(void *arg0, s32 arg1) {
+void IzStrCpy(void *arg0, s32 arg1) {
     M2C_UNK strcpy(void *, s32);
     strcpy(arg0, arg1);
 }
 
-void fn_80381448(void) {
+void IzStrCmp(void) {
     M2C_UNK strcmp();
     strcmp();
 }
 
-void fn_803A0434(void *, u32);
+void IzSys_Init(void *, u32);
 extern u8 lbl_8055B6A0[65536];
 extern u32 lbl_8056FAC8[2];
 /* The SDK's OSInitFastCast() (OSFastCast.h, as in the SS decomp, CC0): GQR2-5 for u8/u16/s8/s16 fast casts.
@@ -67,13 +67,13 @@ static inline void OSInitFastCast(void) {
     }
 }
 
-s32 fn_8038144C(void) {
+s32 IzSystemInit(void) {
     OSInitFastCast();
-    fn_803A0434(lbl_8055B6A0, *lbl_8056FAC8);
+    IzSys_Init(lbl_8055B6A0, *lbl_8056FAC8);
     return 1;
 }
 
-s32 fn_803814AC(void) {
+s32 IzSystemExit(void) {
     M2C_UNK fn_803A0484();
     fn_803A0484();
     return 1;
@@ -82,11 +82,11 @@ s32 fn_803814AC(void) {
 void fn_803814D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80249700(s32, s32);
     M2C_UNK fn_80249794(s32 *);
-    M2C_UNK fn_8037EEDC(void *, s32, s32);
+    M2C_UNK IzMemSet(void *, s32, s32);
     s32 sp8[4];
 
     if (arg1 != 0) {
-        fn_8037EEDC(sp8, 0, 4);
+        IzMemSet(sp8, 0, 4);
         sp8[0] = 0;
         fn_80249794(sp8);
     } else {
@@ -102,20 +102,20 @@ void fn_80381540(void) {
     fn_803760F0();
 }
 
-s32 fn_80381544(f32 farg0) {
+s32 IzFtoI(f32 farg0) {
     return (s32) farg0;
 }
 
-void fn_8038155C(void) {
+void IzFtoU(void) {
     M2C_UNK __cvt_fp2unsigned();
     __cvt_fp2unsigned();
 }
 
-f32 fn_80381560(s32 arg0) {
+f32 IzItoF(s32 arg0) {
     return (f32) arg0;
 }
 
-f32 fn_80381588(u32 arg0) {
+f32 IzUtoF(u32 arg0) {
     return (f32) arg0;
 }
 

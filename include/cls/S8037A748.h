@@ -1,6 +1,6 @@
 #ifndef CLS_S8037A748_H
 #define CLS_S8037A748_H
-/* S8037A748: first parameter of fn_8037A748, fn_8037A75C, fn_8037A844, fn_8037BE24, fn_8037BED4 */
+/* S8037A748: first parameter of IzFileBase_HasRequest, IzFileBase_PopRequest, IzFileBase_Process, IzFileBase_OpenSync, IzFileBase_ReadSync */
 #define S8037A748_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

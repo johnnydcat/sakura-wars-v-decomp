@@ -106,8 +106,8 @@ typedef u16 *E594Arg;
 
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 
-s32 fn_8039AE3C(f32 farg0);
-f32 fn_8039AE58(s32 arg0);
+s32 IzF32ToS32(f32 farg0);
+f32 IzS32ToF32(s32 arg0);
 
 extern const s32 lbl_803DB7A0[12];
 
@@ -212,15 +212,15 @@ u32 j; f32 *weight; s32 n; s32 *times; T_8038FB08_22 *data; f32 *values; u32 i; 
 
 if((flags>>8)&3)return 0;
 data=arg2->fC;
-frame=fn_8039AE3C(farg0);index=fn_8039006C(arg2->f10,frame);
+frame=IzF32ToS32(farg0);index=fn_8039006C(arg2->f10,frame);
 curves[0]=&data[index];curves[1]=curves[0]+1;
 weight=weights;
 for(i=0;i<2;i++){
 times=curves[i]->f4;
 values=curves[i]->f8;
 n=fn_8039006C(times,frame);
-span=fn_8039AE58(times[n+1]-times[n]);
-t=(farg0-fn_8039AE58(times[n]))/span;
+span=IzS32ToF32(times[n+1]-times[n]);
+t=(farg0-IzS32ToF32(times[n]))/span;
 weight[i]=t*(values[n+1]-values[n])+values[n];
 }
 nodes=arg1->f8;
@@ -450,12 +450,12 @@ s32 fn_803907A8(S8036F7C8 *arg0, s32 arg1) {
 }
 
 void fn_803907B8(u8 *arg0,T_fn_803907B8_node *node,u8 *arg2,s32 flags,u8 *arg4) {
-void fn_8039E270();
-void fn_8039E2BC(s32,s32);
-M2C_UNK fn_8039E37C(s32,s32);
-void fn_8039E2A8(s32,s32,s32);
-void fn_8039F7B4(f32*,const f32*);
-void fn_8039F828();
+void IzMtx_Copy();
+void IzMtx_Translate(s32,s32);
+M2C_UNK IzMtx_Scale(s32,s32);
+void IzMtx_Concat(s32,s32,s32);
+void IzQuat_Normalize(f32*,const f32*);
+void IzQuat_ToMtx();
 extern s32 lbl_80570AE8;
 f32 m[12];
 f32 q[4];
@@ -466,8 +466,8 @@ index=node->f0;
 mask=((u16*)flags)[index];
 dst=(s32)arg0+index*0x30;
 src=(T_fn_803907B8_src *)((s32)arg2+index*0x30);
-fn_8039E270(dst,arg4);
-if(mask&0x8000) fn_8039E2BC(dst,(s32)src);
+IzMtx_Copy(dst,arg4);
+if(mask&0x8000) IzMtx_Translate(dst,(s32)src);
 if(mask&0x4000) {
 f32 w,z,y,x;
 x=src->f10;
@@ -478,11 +478,11 @@ w=src->f1C;
 ((volatile f32 *)q)[1]=y;
 q[2]=z;
 ((volatile f32 *)q)[3]=w;
-fn_8039F7B4(q,q);
-fn_8039F828(m,q);
-fn_8039E2A8(dst,dst,(s32)m);
+IzQuat_Normalize(q,q);
+IzQuat_ToMtx(m,q);
+IzMtx_Concat(dst,dst,(s32)m);
 }
-if(mask&0x2000) fn_8039E37C(dst,(s32)src+0x20);
+if(mask&0x2000) IzMtx_Scale(dst,(s32)src+0x20);
 if((node->f4&0xC0000)&&lbl_80570AE8) ((void (*)(s32,s32,s32))lbl_80570AE8)(index,dst,node->f50);
 if(node->fC) fn_803907B8(arg0,node->fC,arg2,flags,(u8*)dst);
 node=node->f10;
@@ -490,7 +490,7 @@ node=node->f10;
 }
 
 s32 fn_803908F0(S8036F914 *arg0,const T_fn_803908F0_arg1 *arg1, s32 arg2, s32 arg3) {
-    void fn_8039E270(void);
+    void IzMtx_Copy(void);
     void fn_803907B8(u8 *, T_fn_803907B8_node *, u8 *, s32, u8 *);
     extern s32 lbl_80570AE8;
     u8 *base;
@@ -507,7 +507,7 @@ s32 fn_803908F0(S8036F914 *arg0,const T_fn_803908F0_arg1 *arg1, s32 arg2, s32 ar
     p2 = hdr->f10 + idx * 0x30;
     p = base + idx * 0x30;
 
-    ((void (*)(u8 *, s32))fn_8039E270)(p, arg3);
+    ((void (*)(u8 *, s32))IzMtx_Copy)(p, arg3);
     if ((entry->f4 & 0xC0000) && lbl_80570AE8 != 0) {
         ((void (*)(s32, u8 *, s32))lbl_80570AE8)(idx, p, entry->f50);
     }
@@ -520,22 +520,22 @@ s32 fn_803908F0(S8036F914 *arg0,const T_fn_803908F0_arg1 *arg1, s32 arg2, s32 ar
 ;
 ;
 
-void fn_8039E270();
+void IzMtx_Copy();
 
-void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039E2BC(s32 arg0, s32 arg1);
+void IzMtx_Translate(s32 arg0, s32 arg1);
 
-M2C_UNK fn_8039E37C(s32 arg0, s32 arg1);
+M2C_UNK IzMtx_Scale(s32 arg0, s32 arg1);
 
-void fn_8039F7B4(f32 *arg0, const f32 *arg1);
+void IzQuat_Normalize(f32 *arg0, const f32 *arg1);
 
-void fn_8039F828(f32 *m, const f32 *q);
+void IzQuat_ToMtx(f32 *m, const f32 *q);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 const f32 lbl_80575968 = 1.0f;  /* 0x80575968 */
 const f32 lbl_8057596C = 0.0f;  /* 0x8057596C */

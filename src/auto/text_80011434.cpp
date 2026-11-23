@@ -1,23 +1,23 @@
 /* Functions from 0x80011434 to 0x80011568, a part of text_80010CC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803B34A0.h"
-#include "cls/Obj80406178.h"
-#include "cls/Obj80439648.h"
+#include "cls/SlgWorkRef.h"
+#include "cls/IzHeap.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80010EB8: first parameter of fn_80010EB8, fn_80010EF4, fn_80010F94, fn_80011094, fn_80010FF0 */
+/* S80010EB8: first parameter of GnkLeakChecker_ctor, GnkLeakChecker_dtor, GnkLeakChecker_FreeList, GnkLeakChecker_Snapshot, GnkLeakChecker_AddHeap */
 #define S80010EB8_MEMBERS \
     s32 f0; \
     s32 f4;
 typedef struct S80010EB8 { S80010EB8_MEMBERS } S80010EB8;
-/* S80011194: first parameter of fn_80011194 */
+/* S80011194: first parameter of GnkLeakChecker_Check */
 #define S80011194_MEMBERS \
     void *f0; \
     s32 f4;
 typedef struct S80011194 { S80011194_MEMBERS } S80011194;
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -56,73 +56,73 @@ s32 fn_8000D60C(void);
 
 s32 fn_8000D614(void);
 
-char * fn_8000D61C(s32 arg0, s32 arg1);
-void * fn_8000D6A8(void);
+char * SysGetRootDir(s32 arg0, s32 arg1);
+void * SysGetHostModuleDir(void);
 
-void * fn_8000D6B8(void);
+void * SysGetCdModuleDir(void);
 
-s32 fn_8000D810(void *arg0);
+s32 GnkDelete(void *arg0);
 
-M2C_UNK fn_8000ECA8(const void *arg0, ...);
+M2C_UNK GnkPrintf(const void *arg0, ...);
 
-M2C_UNK fn_8000ED4C(void *arg0, ...);
+M2C_UNK GnkErrorf(void *arg0, ...);
 
-s32 fn_8000F60C(u32 arg0);
+s32 GnkMemMapGetSize(u32 arg0);
 
-s32 fn_8000F660(u32 arg0);
+s32 GnkMemMapGetAddr(u32 arg0);
 
-void fn_80010CC0(u32 arg0);
+void GnkSetFrameInterval(u32 arg0);
 
 M2C_UNK * fn_80010D10(void);
 
-s32 fn_80010D1C(s32 arg0);
+s32 GnkMainHeapInit(s32 arg0);
 
-s32 fn_80010E2C(s32 arg0, s32 arg1);
+s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 
-void fn_80010E90(s32 arg0, s32 arg1);
+void GnkMainHeapFree(s32 arg0, s32 arg1);
 
-s32 fn_80010EB0(void);
+s32 GnkGetMainHeap(void);
 
-void * fn_80010EB8(S80010EB8 *arg0);
+void * GnkLeakChecker_ctor(S80010EB8 *arg0);
 
-M2C_UNK fn_80010EF4(s32 arg0, s32 arg1);
+M2C_UNK GnkLeakChecker_dtor(s32 arg0, s32 arg1);
 
-M2C_UNK fn_80010F94(s32 arg0, s32 arg1);
+M2C_UNK GnkLeakChecker_FreeList(s32 arg0, s32 arg1);
 
-M2C_UNK fn_80010F94(s32 arg0, s32 arg1);
+M2C_UNK GnkLeakChecker_FreeList(s32 arg0, s32 arg1);
 
-void fn_80010FF0(s32 arg0, s32 arg1, s32 arg2);
+void GnkLeakChecker_AddHeap(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80011094(s32 arg0);
+void GnkLeakChecker_Snapshot(s32 arg0);
 
-void fn_80011194(S80011194 *arg0);
+void GnkLeakChecker_Check(S80011194 *arg0);
 
-s32 fn_80011318(s32 arg0);
+s32 GnkEffectHeapCreate(s32 arg0);
 
 #pragma push
 
-s32 fn_80011434(s32 arg0) {
-    s32 fn_8000D760(s32);
-    s32 fn_8037D1B4(s32, s32, s32, s32);
-    extern s32 lbl_8056FCB8;
-    Obj80439648 *obj;
+s32 GnkReservedHeapCreate(s32 arg0) {
+    s32 GnkNew(s32);
+    s32 IzHeap_ctor(s32, s32, s32, s32);
+    extern s32 gGnkReservedHeap;
+    IzHeap *obj;
 
     if (fn_8000D5AC() != 0 && fn_8000D5BC() != 0) {
-        if (lbl_8056FCB8 != 0) {
+        if (gGnkReservedHeap != 0) {
             goto fail;
         }
-        obj = (Obj80439648 *)fn_8000D760(0x24);
+        obj = (IzHeap *)GnkNew(0x24);
         if (obj != 0) {
-            obj = (Obj80439648 *)fn_8037D1B4((s32)obj, fn_8000F660(0x11), fn_8000F60C(0x11), 0x20);
+            obj = (IzHeap *)IzHeap_ctor((s32)obj, GnkMemMapGetAddr(0x11), GnkMemMapGetSize(0x11), 0x20);
         }
-        lbl_8056FCB8 = (s32)obj;
+        gGnkReservedHeap = (s32)obj;
         if (obj == 0) {
             goto fail;
         }
         if (arg0 != 0) {
             u8 *p;
             obj->f18 = 3;
-            p = (u8 *) lbl_8056FCB8;
+            p = (u8 *) gGnkReservedHeap;
             p[0x20] = 0xEA;
             p[0x21] = 0;
         } else {
@@ -135,18 +135,18 @@ fail:
 }
 
 #pragma push
-void fn_80011518(void) {
- extern s32 lbl_8056FCB8;
- if(lbl_8056FCB8) { delete (DelObj10 *)lbl_8056FCB8; lbl_8056FCB8=0; }
+void GnkReservedHeapDestroy(void) {
+ extern s32 gGnkReservedHeap;
+ if(gGnkReservedHeap) { delete (DelObj10 *)gGnkReservedHeap; gGnkReservedHeap=0; }
 }
 #pragma pop
 
-s32 fn_80011560(void) {
-    extern s32 lbl_8056FCB8;
-    return lbl_8056FCB8;
+s32 GnkGetReservedHeap(void) {
+    extern s32 gGnkReservedHeap;
+    return gGnkReservedHeap;
 }
 
-s32 fn_80011568(s32 arg0);
+s32 GnkBufferHeapCreate(s32 arg0);
 
 #pragma push
 
@@ -166,6 +166,6 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* .sbss of this file */
-s32 lbl_8056FCB8 = 0;
+s32 gGnkReservedHeap = 0;
 
 } /* extern "C" */

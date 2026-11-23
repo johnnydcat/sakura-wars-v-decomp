@@ -10,7 +10,7 @@ typedef struct T_Obj803E5460_28 { T_Obj803E5460_28_MEMBERS } T_Obj803E5460_28;
     u8 p0[0x4]; \
     u32 f4;
 typedef struct T_Obj803E5460_2C { T_Obj803E5460_2C_MEMBERS } T_Obj803E5460_2C;
-/* Obj803E5460: vtable lbl_803E5460 (auto/text_800299FC.c); ctor/dtor fn_8002A31C; alloc size 0x34 */
+/* Obj803E5460: vtable AbkAction602_vtbl (auto/text_800299FC.c); ctor/dtor AbkAction602_ctor; alloc size 0x34 */
 #define Obj803E5460_MEMBERS \
     s32 f0; \
     void *f4; \

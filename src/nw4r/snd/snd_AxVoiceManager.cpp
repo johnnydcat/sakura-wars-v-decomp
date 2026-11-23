@@ -36,8 +36,8 @@ inline LinkListImpl::Iterator LinkListImpl::Insert(Iterator it, LinkListNode *no
 inline LinkListImpl::Iterator LinkListImpl::Erase(LinkListNode *node) { return Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(this, node); }
 }}} // namespace nw4r::ut::detail
 
-extern "C" void fn_8000D810(void *); /* the game's operator delete */
-inline void operator delete(void *p) { fn_8000D810(p); }
+extern "C" void GnkDelete(void *); /* the game's operator delete */
+inline void operator delete(void *p) { GnkDelete(p); }
 
 /*******************************************************************************
  * functions

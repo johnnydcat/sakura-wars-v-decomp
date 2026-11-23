@@ -4,7 +4,7 @@
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
-s32 fn_80362980(void *);
+s32 HyEnv_GetMatrix(void *);
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_801A6BC8: first parameter of fn_80197728 */
 #define S_fn_80197728_801A6BC8_MEMBERS \
@@ -29,7 +29,7 @@ struct Quat {
         f32 f[4];
     };
 };
-/* the render state behind lbl_805709A0 (Render801A6BC8, which keeps f120 untyped) */
+/* the render state behind gHyCurrentEnv (Render801A6BC8, which keeps f120 untyped) */
 typedef struct Depth801A6BC8 {
     u8 p0[0x42];
     u16 f42;
@@ -119,24 +119,24 @@ struct T_fn_801A73DC_base_f2F58 { T_fn_801A73DC_base_f2F58_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
-s32 fn_8001BB14(s32);
+s32 AbkNew(s32);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
 static inline BOOL Actor_IsZero(T_lbl_8056FFBC_f68 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
-M2C_UNK fn_80362BB0(void *, void *);
+M2C_UNK HyEnv_CommitAttr(void *, void *);
 
 struct V4 {
     f32 x, y, z, w;
 };
 
-struct V4 fn_803A11D0(const struct V4 *, s32);
-M2C_UNK fn_803A1240(struct Quat *, s32, s32);
+struct V4 IzVec_Add(const struct V4 *, s32);
+M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
 static inline BOOL Actor_fn_801C113C_Is0(T_lbl_8056FFBC_f68 *arg0) {
     s32 fn_801C113C(void *);
@@ -144,9 +144,9 @@ static inline BOOL Actor_fn_801C113C_Is0(T_lbl_8056FFBC_f68 *arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
-M2C_UNK fn_8039E28C(s32);
+M2C_UNK IzMtx_Identity(s32);
 
-extern s32 lbl_805709A0;
+extern s32 gHyCurrentEnv;
 
 
 struct TrackObj {
@@ -163,7 +163,7 @@ struct TrackObj {
 
 /* Obj80406490 as this unit uses it, with the track/model pointers typed as this unit's C++ views (the shared header
  * include/cls/Obj80406490.h types them as the C class structs f5C[3]/f68[3]/f74[3][12]): three tracks
- * (objects of vtable lbl_803E50A0), their models and matrices */
+ * (objects of vtable AbkPlayer_vtbl), their models and matrices */
 typedef struct Obj80406490_801A6BC8 {
     Obj803DFE00_MEMBERS
     void *f34;
@@ -179,21 +179,21 @@ typedef struct Obj80406490_801A6BC8 {
     f32 f104;
 } Obj80406490_801A6BC8;
 
-M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
+M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
 
-M2C_UNK fn_80362950(s32);
-M2C_UNK fn_80362968(s32);
+M2C_UNK HyEnv_PushMatrix(s32);
+M2C_UNK HyEnv_PopMatrix(s32);
 
-M2C_UNK fn_8036298C(s32,void*);
+M2C_UNK HyEnv_SetMatrix(s32,void*);
 M2C_UNK fn_8036B788(s32);
 
 static void fn_80197728(S_fn_80197728_801A6BC8 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
+M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 typedef struct Member801A6BC8 {
     u8 p0[0x74];
@@ -203,15 +203,15 @@ Member801A6BC8 *fn_8019F630(Group801A6BC8 *arg0, s32 arg1);
 
 extern const char lbl_803C2BB0[];
 
-void *fn_8036A790(void *);
-M2C_UNK fn_8036AE90(void *, s32);
+void *HyObject_ctor(void *);
+M2C_UNK HyObject_SetModel(void *, s32);
 
-s32 fn_8001A024(void*,f32);
-void fn_8001AC78(void*,s32,s32,s32,s32,s32);
+s32 AbkPlayer_ctor(void*,f32);
+void AbkPlayer_Start(void*,s32,s32,s32,s32,s32);
 
 void fn_801A6D88(Obj80406490_801A6BC8 *);
 void fn_801A6BC8(Obj80406490_801A6BC8 *arg0,s32 arg1) {
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
 u32 i;
 TrackObj *obj;
@@ -222,7 +222,7 @@ s32 resource,value;
 BOOL check;
 T_lbl_8056FFBC_f64_f6C *other; s32 *entries;
 fn_801A6D88(arg0);
-actor=lbl_8056FFBC->f64.f4;
+actor=gSlgWork->f64.f4;
 if(actor) {
 check=Actor_IsZero(actor);
 if(check) arg0->f54=0;
@@ -230,26 +230,26 @@ else arg0->f54=1;
 arg0->f50=arg1==0;
 if(!arg0->f54) {
 for(i=0;i<3;i++) {
-obj=(TrackObj *)fn_8001BB14(0xD0);
-if(obj) obj=(TrackObj *)fn_8001A024(obj,1.0f);
+obj=(TrackObj *)AbkNew(0xD0);
+if(obj) obj=(TrackObj *)AbkPlayer_ctor(obj,1.0f);
 arg0->track[i]=obj;
 if(obj) {
-fn_8001AC78(obj,lbl_8056FFBC->f64.f0->f70,i+2,0,0,0);
+AbkPlayer_Start(obj,gSlgWork->f64.f0->f70,i+2,0,0,0);
 arg0->track[i]->v03(arg0->f50,1);
-obj=(TrackObj *)fn_8000D760(0x150);
-if(obj) obj=(TrackObj *)fn_8036A790(obj);
+obj=(TrackObj *)GnkNew(0x150);
+if(obj) obj=(TrackObj *)HyObject_ctor(obj);
 arg0->model[i]=(Obj80406E20V *)obj;
 if(obj) {
-res=lbl_8056FFBC->f64.f0->f6C;
+res=gSlgWork->f64.f0->f6C;
 list=res->f18;
 if(!list || i+5>=res->f14) resource=0;
 else resource=list[i+5];
-fn_8036AE90(obj,resource);
+HyObject_SetModel(obj,resource);
 }
 }
 }
 } else {
-other=lbl_8056FFBC->f64.f0->f6C;
+other=gSlgWork->f64.f0->f6C;
 if(other) {
 entries=other->f48;
 if(!entries || !other->f44) value=0; else value=*entries;
@@ -293,12 +293,12 @@ void fn_801A6E38(Obj80406490_801A6BC8 *arg0, s32 arg1) {
 }
 
 void fn_801A6EDC(Obj80406490_801A6BC8 *arg0, s32 arg1) {
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC_f68 *temp;
 
     switch (arg1) {
     case 0x1E:
-        temp = lbl_8056FFBC->f64.f4;
+        temp = gSlgWork->f64.f4;
         if (temp != NULL && arg0->f4C != 0 && temp->f3B4 != 1) {
             fn_801A6D88(arg0);
         }
@@ -310,12 +310,12 @@ void fn_801A6EDC(Obj80406490_801A6BC8 *arg0, s32 arg1) {
 }
 
 s32 fn_801A6F24(Obj80406490_801A6BC8 *unused0) {
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC *sys;
     Group801A6BC8 *group;
     T_lbl_8056FFBC_f50 *temp_r31;
 
-    sys = lbl_8056FFBC;
+    sys = gSlgWork;
     group = &sys->f64;
     if (sys->f64.f2F20 != 0) {
         temp_r31 = sys->f50;
@@ -329,20 +329,20 @@ s32 fn_801A6F24(Obj80406490_801A6BC8 *unused0) {
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
 
 void fn_801A6F84(Obj80406490_801A6BC8 *arg0) {
-M2C_UNK fn_8001A7F8(void*,f32);
+M2C_UNK AbkPlayer_Calc(void*,f32);
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
-M2C_UNK fn_8039E270(void*,s32);
-M2C_UNK fn_8039E28C(s32);
-void fn_8039E338(void*,void*,void*);
-M2C_UNK fn_8039E3D0(s32,s32,void*);
-M2C_UNK fn_8039E544(s32,void*);
-M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
-M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
-f32 fn_803A1194(struct Quat*);
-M2C_UNK fn_803A12B0(struct Quat*,struct Quat*,f32);
+M2C_UNK IzMtx_Copy(void*,s32);
+M2C_UNK IzMtx_Identity(s32);
+void IzMtx_CopyTranslate(void*,void*,void*);
+M2C_UNK IzMtx_CopyScale(s32,s32,void*);
+M2C_UNK IzMtx_SetTrans(s32,void*);
+M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
+M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
+f32 IzVec_Length(struct Quat*);
+M2C_UNK IzVec_Scale(struct Quat*,struct Quat*,f32);
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
-extern T_lbl_8056FFC8 *lbl_8056FFC8;
+extern T_lbl_8056FFBC *gSlgWork;
+extern T_lbl_8056FFC8 *gSlgRoot;
 f32 mat[12];
 struct Quat direction,center;
 s32 rot[4];
@@ -354,59 +354,59 @@ Beam801A6BC8 *part;
 struct AngleRef {f32 *p;} angles;
 f32 *angleAddr;
 void *m;
-base=lbl_8056FFBC;
+base=gSlgWork;
 part=&base->f64.f2F24;
 angleAddr=base->f64.f2F24.f24;
 angles=*(struct AngleRef*)&angleAddr;
 
-fn_803A1240(&t0,(s32)&part->f10,(s32)part);
+IzVec_Sub(&t0,(s32)&part->f10,(s32)part);
 direction=t0;
-length=fn_803A1194(&direction);
+length=IzVec_Length(&direction);
 radius=part->f20;
-fn_803A1100(&direction,&direction);
-fn_803A12B0(&t1,&direction,0.5f*length);
+IzVec_Normalize(&direction,&direction);
+IzVec_Scale(&t1,&direction,0.5f*length);
 offset=t1;
-((void(*)(void*,void*,void*))fn_803A11D0)(&t2,part,&offset);
+((void(*)(void*,void*,void*))IzVec_Add)(&t2,part,&offset);
 center=t2;
 fn_800B3EF0(rot,angles.p[0],angles.p[1],angles.p[2]);
-fn_8039E28C((s32)mat);fn_8039E544((s32)mat,&center);
-fn_8039EA48((s32)mat,(s32)mat,rot[0],rot[1],rot[2]);
+IzMtx_Identity((s32)mat);IzMtx_SetTrans((s32)mat,&center);
+IzMtx_CopyRotZYX((s32)mat,(s32)mat,rot[0],rot[1],rot[2]);
 m=arg0->mtx[1];
 trans1.v[2]=0;trans1.v[0]=0;trans1.v[1]=0;trans1.v[3]=0;
 trans1.f[2]=0.5f*length;
-fn_8039E338(m,mat,&trans1);
+IzMtx_CopyTranslate(m,mat,&trans1);
 scale1.v[0]=0;scale1.v[1]=0;scale1.v[2]=0;scale1.v[3]=0;
 scale1.f[0]=radius;scale1.f[1]=radius;scale1.f[2]=radius;
-fn_8039E3D0((s32)m,(s32)m,&scale1);
-fn_8039E270(arg0->track[1]->f10,(s32)m);
-alpha=((lbl_8056FFC8->f5C->f18&0x0ed00000)==0x0ed00000)?0.0f:lbl_8056FFC8->f50;
-fn_8001A7F8(arg0->track[1],alpha);
+IzMtx_CopyScale((s32)m,(s32)m,&scale1);
+IzMtx_Copy(arg0->track[1]->f10,(s32)m);
+alpha=((gSlgRoot->f5C->f18&0x0ed00000)==0x0ed00000)?0.0f:gSlgRoot->f50;
+AbkPlayer_Calc(arg0->track[1],alpha);
 m=arg0->mtx[2];
 trans2.v[2]=0;trans2.v[0]=0;trans2.v[1]=0;trans2.v[3]=0;
 trans2.f[2]=0.5f*(-length);
-fn_8039E338(m,mat,&trans2);
+IzMtx_CopyTranslate(m,mat,&trans2);
 scale2.v[0]=0;scale2.v[1]=0;scale2.v[2]=0;scale2.v[3]=0;
 scale2.f[0]=radius;scale2.f[1]=radius;scale2.f[2]=radius;
-fn_8039E3D0((s32)m,(s32)m,&scale2);
-fn_8039E270(arg0->track[2]->f10,(s32)m);
-alpha=((lbl_8056FFC8->f5C->f18&0x0ed00000)==0x0ed00000)?0.0f:lbl_8056FFC8->f50;
-fn_8001A7F8(arg0->track[2],alpha);
+IzMtx_CopyScale((s32)m,(s32)m,&scale2);
+IzMtx_Copy(arg0->track[2]->f10,(s32)m);
+alpha=((gSlgRoot->f5C->f18&0x0ed00000)==0x0ed00000)?0.0f:gSlgRoot->f50;
+AbkPlayer_Calc(arg0->track[2],alpha);
 m=arg0->mtx[0];
 scale3.v[0]=0;scale3.v[1]=0;scale3.v[2]=0;scale3.v[3]=0;
 scale3.f[0]=radius;scale3.f[1]=radius;scale3.f[2]=0.5f*length;
-fn_8039E3D0((s32)m,(s32)mat,&scale3);
-fn_8039E270(arg0->track[0]->f10,(s32)m);
-alpha=((lbl_8056FFC8->f5C->f18&0x0ed00000)==0x0ed00000)?0.0f:lbl_8056FFC8->f50;
-fn_8001A7F8(arg0->track[0],alpha);
+IzMtx_CopyScale((s32)m,(s32)mat,&scale3);
+IzMtx_Copy(arg0->track[0]->f10,(s32)m);
+alpha=((gSlgRoot->f5C->f18&0x0ed00000)==0x0ed00000)?0.0f:gSlgRoot->f50;
+AbkPlayer_Calc(arg0->track[0],alpha);
 }
 
 void fn_801A7298(void *arg0) {
-    extern s32 lbl_805709A0;
-    M2C_UNK fn_8001A974(s32);
-    M2C_UNK fn_80362BB0(void *, void *);
-    M2C_UNK fn_80362950(s32);
-    M2C_UNK fn_80362968(s32);
-    M2C_UNK fn_8036298C(s32, void *);
+    extern s32 gHyCurrentEnv;
+    M2C_UNK AbkPlayer_Draw(s32);
+    M2C_UNK HyEnv_CommitAttr(void *, void *);
+    M2C_UNK HyEnv_PushMatrix(s32);
+    M2C_UNK HyEnv_PopMatrix(s32);
+    M2C_UNK HyEnv_SetMatrix(s32, void *);
     M2C_UNK fn_8036B788(s32);
     u32 i;
     s8 *mtx;
@@ -422,31 +422,31 @@ void fn_801A7298(void *arg0) {
     p = base;
     do {
         if (p->f5C != 0) {
-            fn_8001A974(p->f5C);
+            AbkPlayer_Draw(p->f5C);
         }
         i++;
         p = (T_fn_801A7298_p *)(p->f4);
     } while (i < 3);
-    temp_r31 = (Render801A6BC8 *)lbl_805709A0;
+    temp_r31 = (Render801A6BC8 *)gHyCurrentEnv;
     temp_r4 = temp_r31->f120;
     temp_r30 = temp_r4->f42;
-    fn_80362BB0(temp_r31, temp_r4);
+    HyEnv_CommitAttr(temp_r31, temp_r4);
     temp_r31->f120->f42 = 0x1770;
-    fn_80362950(lbl_805709A0);
+    HyEnv_PushMatrix(gHyCurrentEnv);
     mtx = (s8 *)base + 0x74;
     j = 0;
     do {
         if (base->f68 != 0) {
-            fn_8036298C(lbl_805709A0, mtx);
+            HyEnv_SetMatrix(gHyCurrentEnv, mtx);
             fn_8036B788(base->f68);
         }
         j++;
         base = (T_fn_801A7298_p *)(base->f4);
         mtx += 0x30;
     } while (j < 3);
-    fn_80362968(lbl_805709A0);
-    temp_r31 = (Render801A6BC8 *)lbl_805709A0;
-    ((M2C_UNK (*)(void *))fn_80362BB0)(temp_r31);
+    HyEnv_PopMatrix(gHyCurrentEnv);
+    temp_r31 = (Render801A6BC8 *)gHyCurrentEnv;
+    ((M2C_UNK (*)(void *))HyEnv_CommitAttr)(temp_r31);
     temp_r31->f120->f42 = temp_r30 & 0xFFFF;
 }
 
@@ -466,7 +466,7 @@ void fn_801A73D8(void) {
 static inline u16 fn_801A73DC_SwapDepth(Render801A6BC8 *vi, u16 value) {
     Depth801A6BC8 *depth = vi->f120;
     u16 old = depth->f42;
-    fn_80362BB0(vi, depth);
+    HyEnv_CommitAttr(vi, depth);
     vi->f120->f42 = value;
     return old;
 }
@@ -474,18 +474,18 @@ static inline u16 fn_801A73DC_SwapDepth(Render801A6BC8 *vi, u16 value) {
 void fn_801A73DC(Obj80406490_801A6BC8 *arg0) {
 
 extern const u32 lbl_803C2F30[6][4];
-M2C_UNK fn_80362950(s32);
-M2C_UNK fn_80362968(s32);
-M2C_UNK fn_8036E2B0(void*);
-M2C_UNK fn_8036E3A4(void);
+M2C_UNK HyEnv_PushMatrix(s32);
+M2C_UNK HyEnv_PopMatrix(s32);
+M2C_UNK HyPrim_Begin(void*);
+M2C_UNK HyPrim_End(void);
 M2C_UNK fn_8036E4CC(s32,s32);
-M2C_UNK fn_8036E4D0(s32,s32);
+M2C_UNK HyPrim_SetTextureUnit(s32,s32);
 void fn_8036E664(s32);
 void fn_8036E93C(s32);
 void fn_8036E950(void);
 void fn_8036E958(u32,f32,f32,f32,f32,f32);
 void fn_8036E95C(u32,void*,f32,f32,f32,f32,f32);
-u32 fn_803A0C8C(f32,s32,u32);
+u32 IzColor_Lerp(f32,s32,u32);
 u64 saved;
 f32 *normal;
 u32 color1;
@@ -511,71 +511,71 @@ f32 t;
 f32 alpha;
 Group801A6BC8 *base;
 if(arg0->f48) {
-if(Actor_fn_801C113C_Is0(lbl_8056FFBC->f64.f4)) {
-base=&lbl_8056FFBC->f64;
+if(Actor_fn_801C113C_Is0(gSlgWork->f64.f4)) {
+base=&gSlgWork->f64;
 width=base->f2F24.f34->f10;
 } else {
-base=&lbl_8056FFBC->f64;
+base=&gSlgWork->f64;
 width=base->f2F24.f34->f14;
 }
 one=1.0f;
 increment=(one-base->f2FEC)/15.0f;
 arg0->f58=increment;
 offset=increment-arg0->f104;
-pos=offset+lbl_8056FFBC->f64.f2FEC;
-normal=lbl_8056FFBC->f64.f2FF0;
-depth=lbl_8056FFBC->f64.f2FE8;
-spacing=lbl_8056FFBC->f64.f2FE4;
+pos=offset+gSlgWork->f64.f2FEC;
+normal=gSlgWork->f64.f2FF0;
+depth=gSlgWork->f64.f2FE8;
+spacing=gSlgWork->f64.f2FE4;
 delta=increment*depth;
 t=one-pos;
 z=t*depth;
 if(fn_801A6F24(arg0)){color1=0xFFFF8000;color2=0x72FF8000;}else{color1=0xFFBFBFBF;color2=color1;}
 alpha=0.0f;
-saved=fn_801A73DC_SwapDepth((Render801A6BC8 *)lbl_805709A0, (u16)7000);
-fn_80362950(lbl_805709A0);
-fn_8039E28C(fn_80362980((void *)lbl_805709A0));
-((void (*)(void))fn_8036E2B0)();
+saved=fn_801A73DC_SwapDepth((Render801A6BC8 *)gHyCurrentEnv, (u16)7000);
+HyEnv_PushMatrix(gHyCurrentEnv);
+IzMtx_Identity(HyEnv_GetMatrix((void *)gHyCurrentEnv));
+((void (*)(void))HyPrim_Begin)();
 fn_8036E4CC(1,1);
-fn_8036E4D0(arg0->f48,0);
+HyPrim_SetTextureUnit(arg0->f48,0);
 fn_8036E664(4);fn_8036E93C(4);
-vertices=lbl_8056FFBC->f64.f2F64;
+vertices=gSlgWork->f64.f2F64;
 for(i=0;i<6;i++){
 {index=lbl_803C2F30[i][0]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,0.0f,0.0f);}
 {index=lbl_803C2F30[i][1]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,0.0f,1.0f);}
 {index=lbl_803C2F30[i][2]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,1.0f,0.0f);}
 {index=lbl_803C2F30[i][3]; color=color2;if(index<4)color=color1;v=&vertices[index];fn_8036E958(color,v->f0,v->f4,v->f8,1.0f,1.0f);}
-}fn_8036E950();fn_8036E3A4();
-((void (*)(void))fn_8036E2B0)();fn_8036E4CC(1,1);
-fn_8036E4D0(arg0->f48,1);
+}fn_8036E950();HyPrim_End();
+((void (*)(void))HyPrim_Begin)();fn_8036E4CC(1,1);
+HyPrim_SetTextureUnit(arg0->f48,1);
 fn_8036E664(4);fn_8036E93C(4);
 right=spacing+width;left=-spacing-width;step=0.06666667f;
 for(i=0;i<15;i++){
-color=fn_803A0C8C(alpha,color1,color2);
+color=IzColor_Lerp(alpha,color1,color2);
 fn_8036E95C(color,normal,pos*left,width,z,0.0f,0.0f);
 fn_8036E95C(color,normal,pos*left,-width,z,0.0f,1.0f);
 fn_8036E95C(color,normal,pos*right,width,z,1.0f,0.0f);
 fn_8036E95C(color,normal,pos*right,-width,z,1.0f,1.0f);
 z-=delta;pos+=arg0->f58;alpha+=step;
 }
-fn_8036E950();fn_8036E3A4();
-fn_80362968(lbl_805709A0);
-{Render801A6BC8 *restore=(Render801A6BC8 *)lbl_805709A0;
-((M2C_UNK (*)(s32))fn_80362BB0)((s32)restore);
+fn_8036E950();HyPrim_End();
+HyEnv_PopMatrix(gHyCurrentEnv);
+{Render801A6BC8 *restore=(Render801A6BC8 *)gHyCurrentEnv;
+((M2C_UNK (*)(s32))HyEnv_CommitAttr)((s32)restore);
 restore->f120->f42=saved&0xFFFF;}
 }
 }
 
 M2C_UNK fn_801A77C0(Obj80406490_801A6BC8 *arg0) {
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+    extern T_lbl_8056FFBC *gSlgWork;
+    extern T_lbl_8056FFC8 *gSlgRoot;
 
     u32 masked;
     f32 step;
     f32 value;
 
-    if (lbl_8056FFBC->f64.f2F20 != 0) {
-        masked = lbl_8056FFC8->f5C->f18 & 0x0ED00000;
-        step = masked == 0x0ED00000 ? 0.0f : lbl_8056FFC8->f50;
+    if (gSlgWork->f64.f2F20 != 0) {
+        masked = gSlgRoot->f5C->f18 & 0x0ED00000;
+        step = masked == 0x0ED00000 ? 0.0f : gSlgRoot->f50;
         value = 0.00459f * step + arg0->f104;
         arg0->f104 = value;
         if (value >= arg0->f58) {
@@ -585,15 +585,15 @@ M2C_UNK fn_801A77C0(Obj80406490_801A6BC8 *arg0) {
 }
 
 void *fn_801A7824(Obj80406490_801A6BC8 *arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0(&arg0->f34, 0);
-        fn_80017824(arg0, 0);
+        SlgMsgNode_dtor(&arg0->f34, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -609,7 +609,7 @@ void fn_801A7894(s32 arg0, s32 arg1) {
     fn_801A6EDC((Obj80406490_801A6BC8 *)(arg0 - 0x34), arg1);
 }
 
-f32 fn_803A1194(struct Quat *);
+f32 IzVec_Length(struct Quat *);
 
 extern const u32 lbl_803C2F30[6][4] = { { 0, 3, 1, 2 }, { 0, 1, 4, 5 }, { 1, 2, 5, 6 }, { 2, 3, 6, 7 }, { 0, 3, 4, 7 }, { 4, 5, 7, 6 } };
 

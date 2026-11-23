@@ -671,7 +671,7 @@ extern "C" hbm21::HomeButton *__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(h
 extern "C" {
 M2C_UNK OSCancelAlarm(void *);
 M2C_UNK __dt__Q36nw4hbm3lyt8DrawInfoFv(void *, s32);
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 }
 extern "C" hbm21::HomeButton *__dt__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self, s32 flags) {
     if (self != NULL) {
@@ -740,7 +740,7 @@ extern "C" hbm21::HomeButton *__dt__Q210homebutton10HomeButtonFv(hbm21::HomeButt
         OSCancelAlarm(self->mSimpleSyncAlarm);
         __dt__Q36nw4hbm3lyt8DrawInfoFv(&self->mDrawInfo, -1);
         if (flags > 0) {
-            fn_8000D810(self);
+            GnkDelete(self);
         }
     }
     return self;
@@ -752,7 +752,7 @@ extern "C" hbm21::HomeButton *__dt__Q210homebutton10HomeButtonFv(hbm21::HomeButt
 void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(S___dt__Q36nw4hbm3lyt19ArcResourceAccessorFv_arg0 *arg0, s32 arg1) {
     M2C_UNK __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, s32);
     M2C_UNK __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         if (arg0->f24 != NULL) {
@@ -760,7 +760,7 @@ void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(S___dt__Q36nw4hbm3lyt19ArcResou
         }
         __dt__Q36nw4hbm3lyt16ResourceAccessorFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

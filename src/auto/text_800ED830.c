@@ -43,9 +43,9 @@ extern const u8 lbl_803BBF94[];
 extern const u32 lbl_803BBFBC[];
 extern const M2C_UNK lbl_803BC040[];
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -53,18 +53,18 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 void fn_800ED184(u8 *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
 
-M2C_UNK fn_8037EEDC(s32,u8,s32);
+M2C_UNK IzMemSet(s32,u8,s32);
 s32 nib; s32 r2; s32 m2; s32 j2; s32 i; u8 k; u8 n; s32 r; s32 j; s32 c; u32 carryCount; u32 limit; s32 m; u8 q;
 if(count==0) return;
-n=lbl_803BC040[count]; fn_8037EEDC((s32)dst,0,n); k=0;
+n=lbl_803BC040[count]; IzMemSet((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
 u8 byte; u8 *p; s32 tt; p=lbl_803F77F0[k]; tt=src[i]; byte=tt|tt;
 for(r=0;r<(byte&15);r++) {
@@ -86,9 +86,9 @@ k++;
 }
 
 s32 fn_800EDEF0(s32 arg0,u32 arg1,u8 *arg2) {
-s32 fn_8000D7B8(s32);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
-M2C_UNK fn_8037EEDC(s32,u8,s32);
+s32 GnkNewArray(s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
+M2C_UNK IzMemSet(s32,u8,s32);
 u8 *digits,*bits;
 u32 size;
 s32 count;
@@ -100,13 +100,13 @@ u32 j,start;
 s32 n,k,bit,pos;
 u8 value;
 if(arg1<1) return 0;
-digits=(u8*)fn_8000D7B8(arg1);
+digits=(u8*)GnkNewArray(arg1);
 if(!digits) return 0;
 size=arg1*4;
-bits=(u8*)fn_8000D7B8(size);
+bits=(u8*)GnkNewArray(size);
 if(!bits) return 0;
-fn_8037EDD0((s32)digits,arg0,arg1);
-fn_8037EEDC((s32)bits,0,size);
+IzMemCopy((s32)digits,arg0,arg1);
+IzMemSet((s32)bits,0,size);
 write=bits; first=digits; end=arg1-1; count=0; start=0;
 do {
 for(j=start;j<arg1-1;j++) {
@@ -128,8 +128,8 @@ if(pos==count) break;
 }
 arg2[k]=value;
 }
-fn_8000D82C((s32)digits);
-fn_8000D82C((s32)bits);
+GnkDeleteArray((s32)digits);
+GnkDeleteArray((s32)bits);
 return n;
 }
 

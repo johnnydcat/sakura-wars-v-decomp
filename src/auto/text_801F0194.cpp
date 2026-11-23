@@ -22,8 +22,8 @@ typedef struct S801F0328 {
     u8 p0[0x3C];
     struct Obj803DFE00V *f3C;
 } S801F0328;
-/* Obj80408AB8: vtable lbl_80408AB8 (auto/text_801F0194.c); ctor/dtor fn_801F0194, fn_801F0210; alloc size 0x4C */
-typedef struct Obj80408AB8 {
+/* AmvFile: vtable AmvFile_vtbl (auto/text_801F0194.c); ctor/dtor AmvFile_ctor, AmvFile_dtor; alloc size 0x4C */
+typedef struct AmvFile {
     s32 f0;
     s32 f4;
     u8 p8[0x8];
@@ -33,7 +33,7 @@ typedef struct Obj80408AB8 {
     Obj803DFE00V *f38;
     Obj803DFE00V *f3C;
     union { struct { s32 f40; s32 f44; s32 f48; }; void *f40_1[3]; Obj803DFE00V *f40_v[3]; s32 f40_i[3]; };
-} Obj80408AB8;
+} AmvFile;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_801F06B8_temp_r3 T_fn_801F06B8_temp_r3;
 #define T_fn_801F06B8_temp_r3_MEMBERS \
@@ -68,8 +68,8 @@ static s32 lbl_80408A38[7] = {(s32)lbl_803C6C70,(s32)lbl_803C6C84,(s32)lbl_803C6
 static s32 lbl_80408A54[7] = {(s32)lbl_803C6CFC,(s32)lbl_803C6D10,(s32)lbl_803C6D24,(s32)lbl_803C6D38,(s32)lbl_803C6D4C,(s32)lbl_803C6D60,(s32)lbl_803C6D74};
 static s32 lbl_80408A70[8] = {(s32)lbl_803C6D88,(s32)lbl_803C6D9C,(s32)lbl_803C6DB0,(s32)lbl_803C6DC4,(s32)lbl_803C6D4C,(s32)lbl_803C6DD8,(s32)lbl_803C6DEC,0};
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 typedef struct {
     u8 unk00[0x14];
@@ -81,13 +81,13 @@ typedef struct {
 } Obj;
 
 extern void *lbl_80408A90[10];
-extern void *lbl_80408AB8[14];
+extern void *AmvFile_vtbl[14];
 
-void *fn_801F0194(Obj80408AB8 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8();
+void *AmvFile_ctor(AmvFile *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2();
 
-    fn_800177E8();
-    arg0->f10 = lbl_80408AB8;
+    GnkTask_ctor2();
+    arg0->f10 = AmvFile_vtbl;
     arg0->f0 = 0x4C464D41;
     arg0->f34 = arg1;
     arg0->f38 = 0;
@@ -100,13 +100,13 @@ void *fn_801F0194(Obj80408AB8 *arg0, s32 arg1) {
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
+void *AmvFile_dtor(AmvFile *arg0, s32 arg1) {
     Obj803DFE00V *obj;
     s32 offset;
     s32 i;
     if (arg0 != NULL) {
         obj = arg0->f38;
-        arg0->f10 = lbl_80408AB8;
+        arg0->f10 = AmvFile_vtbl;
         if (obj != NULL) {
             obj->m800074F8();
             arg0->f38 = 0;
@@ -123,8 +123,8 @@ void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
                 *(Obj803DFE00V **)((u8 *)arg0->f40_v + offset) = 0;
             }
         }
-        fn_80017824(arg0, 0);
-        if (arg1 > 0) fn_80017884(arg0);
+        GnkTask_dtor(arg0, 0);
+        if (arg1 > 0) GnkTask_Delete(arg0);
     }
     return arg0;
 }
@@ -151,7 +151,7 @@ s32 fn_801F0328(S801F0328 *arg0) {
 }
 
 s32 fn_801F0350(void *arg0) {
-    Obj80408AB8 *self = (Obj80408AB8 *)arg0;
+    AmvFile *self = (AmvFile *)arg0;
     s32 i;
 
     for (i = 0; i < 3; i++) {
@@ -162,25 +162,25 @@ s32 fn_801F0350(void *arg0) {
     return 1;
 }
 
-void fn_801F03B8(Obj80408AB8 *arg0) {
-    s32 fn_8001787C(s32);
-    s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
+void fn_801F03B8(AmvFile *arg0) {
+    s32 GnkTask_New(s32);
+    s32 GnuFile_ctor(s32, void *, void *, s32, s32, s32, s32);
     extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
     extern s32 lbl_8056F560;
     s32 var_r3;
 
     if (arg0->f38 == 0) {
-        var_r3 = fn_8001787C(0x168);
+        var_r3 = GnkTask_New(0x168);
         if (var_r3 != 0) {
-            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8.s0, lbl_8056F560, 0, 0, 0);
+            var_r3 = GnuFile_ctor(var_r3, arg0, lbl_803C6EC8.s0, lbl_8056F560, 0, 0, 0);
         }
         arg0->f38 = (Obj803DFE00V *)var_r3;
     }
 }
 
-void fn_801F0420(Obj80408AB8 *arg0,s32 arg1){
- s32 fn_8001787C(s32);
- s32 fn_800AEEC0(s32,void*,void*,s32,s32,s32,s32);
+void AmvFile_LoadMap(AmvFile *arg0,s32 arg1){
+ s32 GnkTask_New(s32);
+ s32 GnuFile_ctor(s32,void*,void*,s32,s32,s32,s32);
  s32 fn_801E7A80(s32);
  M2C_UNK fn_800179FC(void*,void*,...);
  M2C_UNK fn_8001788C(void*,void*,...);
@@ -190,16 +190,16 @@ void fn_801F0420(Obj80408AB8 *arg0,s32 arg1){
  kind=fn_801E7A80(arg0->f34);
  switch(kind){
  case 0:{
- s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8.s0,lbl_80408A38[arg1],0,0,0);
+ s32 p=GnkTask_New(0x168);
+ if(p) p=GnuFile_ctor(p,arg0,lbl_803C6EC8.s0,lbl_80408A38[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
 case 1:{
- s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8.s0,lbl_80408A54[arg1],0,0,0);
+ s32 p=GnkTask_New(0x168);
+ if(p) p=GnuFile_ctor(p,arg0,lbl_803C6EC8.s0,lbl_80408A54[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
 case 2:{
- s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8.s0,lbl_80408A70[arg1],0,0,0);
+ s32 p=GnkTask_New(0x168);
+ if(p) p=GnuFile_ctor(p,arg0,lbl_803C6EC8.s0,lbl_80408A70[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
  default:arg0->f3C=0;fn_800179FC(arg0,lbl_803C6EC8.s2E);break;
  }
@@ -207,9 +207,9 @@ case 2:{
  else fn_800179FC(arg0,lbl_803C6EC8.s6F,arg1,kind);
 }
 
-void fn_801F05E8(Obj80408AB8 *arg0, s32 arg1, s32 arg2) {
-    s32 fn_8001787C(s32);
-    s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
+void fn_801F05E8(AmvFile *arg0, s32 arg1, s32 arg2) {
+    s32 GnkTask_New(s32);
+    s32 GnuFile_ctor(s32, void *, void *, s32, s32, s32, s32);
     extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
     
     s32 *slot;
@@ -217,9 +217,9 @@ void fn_801F05E8(Obj80408AB8 *arg0, s32 arg1, s32 arg2) {
 
     slot = &arg0->f40_i[arg2];
     if (*slot == 0) {
-        var_r3 = fn_8001787C(0x168);
+        var_r3 = GnkTask_New(0x168);
         if (var_r3 != 0) {
-            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8.s0, (s32)lbl_80408A90[arg1], 0, 0, 0);
+            var_r3 = GnuFile_ctor(var_r3, arg0, lbl_803C6EC8.s0, (s32)lbl_80408A90[arg1], 0, 0, 0);
         }
         *slot = var_r3;
     }
@@ -245,7 +245,7 @@ void *fn_801F0698(S801F0328 *arg0) {
     return temp_r3;
 }
 
-void *fn_801F06B8(Obj80408AB8 *arg0, s32 arg1) {
+void *AmvFile_GetPuppetFile(AmvFile *arg0, s32 arg1) {
     M2C_UNK fn_800179FC(void *, void *, ...);
     extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
     T_fn_801F06B8_temp_r3 *temp_r3;
@@ -388,17 +388,17 @@ s32 fn_801F083C(s32 arg0) {
     }
 }
 
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern unsigned char lbl_803C6E00[];
 extern unsigned char lbl_803C6E14[];
 extern unsigned char lbl_803C6E28[];
@@ -414,11 +414,11 @@ void *lbl_80408A90[10] = {
     &lbl_803C6E50, &lbl_803C6E64, &lbl_803C6E78, &lbl_803C6E8C,
     &lbl_803C6EA0, &lbl_803C6EB4
 };  /* 0x80408A90 size 0x28 */
-void *lbl_80408AB8[14] = {
-    0, 0, &fn_801F0210, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void *AmvFile_vtbl[14] = {
+    0, 0, &AmvFile_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };  /* 0x80408AB8 size 0x38 */
 
 extern const char lbl_803C6C60[14] = "AM_INI001.AMF";  /* 0x803C6C60 */  /* no declaration in owner */

@@ -1,9 +1,9 @@
 /* Functions from 0x8006F940 to 0x80070DA4, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAD80.h"
-#include "cls/Obj803EAD30.h"
-#include "cls/Obj803EAB08.h"
-#include "cls/Obj803EC450.h"
+#include "cls/MrsResObject.h"
+#include "cls/MrsResource.h"
+#include "cls/MrsUnit.h"
+#include "cls/GnuParts.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -20,7 +20,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s16 fE; \
     s16 f10;
 typedef struct T8006FB40_arg1 { T8006FB40_arg1_MEMBERS } T8006FB40_arg1;
-/* T8006FBD4_p: object behind PushIntArg6FBD4:list, PushIntArg6FBD4:q, fn_8006FBD4:p (inferred from its accesses, s51) */
+/* T8006FBD4_p: object behind PushIntArg6FBD4:list, PushIntArg6FBD4:q, MrsFaceResource_SaveHsl:p (inferred from its accesses, s51) */
 #define T8006FBD4_p_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -37,7 +37,7 @@ typedef struct T8006FBD4_p { T8006FBD4_p_MEMBERS } T8006FBD4_p;
     u8 pE[0x2]; \
     u16 f10;
 typedef struct T8006FE78_temp_r7 { T8006FE78_temp_r7_MEMBERS } T8006FE78_temp_r7;
-/* T8006FFBC_e: object behind fn_8006FFBC:e (inferred from its accesses, s51) */
+/* T8006FFBC_e: object behind MrsFaceResource_load:e (inferred from its accesses, s51) */
 #define T8006FFBC_e_MEMBERS \
     void *f0; \
     struct T_fn_8006FFBC_o * f4; \
@@ -47,7 +47,7 @@ typedef struct T8006FE78_temp_r7 { T8006FE78_temp_r7_MEMBERS } T8006FE78_temp_r7
     s16 fE; \
     u16 f10;
 typedef struct T8006FFBC_e { T8006FFBC_e_MEMBERS } T8006FFBC_e;
-/* TPushIntArg6FBD4_str: object behind PushIntArg6FBD4:str, fn_8006FBD4:str, fn_8006FDD8:ret, fn_8006FFBC:a (+8 more) (inferred from its accesses, s51) */
+/* TPushIntArg6FBD4_str: object behind PushIntArg6FBD4:str, MrsFaceResource_SaveHsl:str, fn_8006FDD8:ret, MrsFaceResource_load:a (+8 more) (inferred from its accesses, s51) */
 #define TPushIntArg6FBD4_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -62,7 +62,7 @@ typedef struct TPushIntArg6FBD4_str { TPushIntArg6FBD4_str_MEMBERS } TPushIntArg
     u8 p0[0xB0]; \
     T8006FE78_temp_r7 *fB0;
 typedef struct S8006FE78 { S8006FE78_MEMBERS } S8006FE78;
-/* S8006FFBC: first parameter of fn_8006FFBC, fn_800705D4 */
+/* S8006FFBC: first parameter of MrsFaceResource_load, MrsFaceResource_loadhsl */
 #define S8006FFBC_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
@@ -90,14 +90,14 @@ typedef struct S80070A14 { S80070A14_MEMBERS } S80070A14;
     u8 p0[0x10C]; \
     u32 f10C;
 typedef struct S80070A60 { S80070A60_MEMBERS } S80070A60;
-/* Obj803E7E50: vtable lbl_803E7E50 (auto/text_8006F940.c); base Obj803EC450 (fn_800B694C); embedded at 0x1C of
+/* Obj803E7E50: vtable lbl_803E7E50 (auto/text_8006F940.c); base GnuParts (GnuParts_ctor); embedded at 0x1C of
    Obj803E7E40 */
 #define Obj803E7E50_MEMBERS \
-    Obj803EC450_MEMBERS \
+    GnuParts_MEMBERS \
     void *f110;
 typedef struct Obj803E7E50 { Obj803E7E50_MEMBERS } Obj803E7E50;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E7E70_fB0 Obj803E7E70_fB0;
+typedef struct MrsFaceResource_fB0 MrsFaceResource_fB0;
 typedef struct Obj803E7E50_f110 Obj803E7E50_f110;
 typedef struct T_fn_8006FE78_temp_r3 T_fn_8006FE78_temp_r3;
 typedef struct T_fn_8006FFBC_e T_fn_8006FFBC_e;
@@ -106,14 +106,14 @@ typedef struct T_fn_8006FFBC_cur T_fn_8006FFBC_cur;
 typedef struct T_fn_8006FFBC_o T_fn_8006FFBC_o;
 typedef struct T_fn_80070748_obj T_fn_80070748_obj;
 typedef struct T_fn_80070A14_arg1 T_fn_80070A14_arg1;
-#define Obj803E7E70_fB0_MEMBERS \
+#define MrsFaceResource_fB0_MEMBERS \
     u8 p0[0x8]; \
     u16 f8; \
     u16 fA; \
     u16 fC; \
     u16 fE; \
     u16 f10;
-struct Obj803E7E70_fB0 { Obj803E7E70_fB0_MEMBERS };
+struct MrsFaceResource_fB0 { MrsFaceResource_fB0_MEMBERS };
 #define Obj803E7E50_f110_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -171,93 +171,93 @@ struct T_fn_8006FFBC_e_2 { T_fn_8006FFBC_e_2_MEMBERS };
 typedef struct { f32 x,y,z,u,v; u32 color; } Vertex70748;
 typedef struct { Vertex70748 v[4]; } Quad70748;
 extern const Quad70748 lbl_803B84F8;
-extern s32 lbl_805709A0;
+extern s32 gHyCurrentEnv;
 typedef struct { s32 hi,lo; } ScriptPair;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
-void *fn_803AF448(void *);
-void fn_8037D0E8(void *, s32);
-M2C_UNK fn_8009429C(void *, s32 *);
+void *IzHslElement_AddChild(void *);
+void IzFree(void *, s32);
+M2C_UNK MrsUnit_SetResult(void *, s32 *);
 M2C_UNK fn_800179FC(void *, char *, ...);
 
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_80070C78.c) ---- */
 typedef struct { u32 a, b, c; } Ptmf_80070C78;
 typedef struct { u32 id; u32 name; Ptmf_80070C78 fn; } Ent_80070C78;
-/* lbl_803E7C98: the script command table (id, name, handler set up by the static initialiser), then the
+/* MrsFaceResource_CommandTable: the script command table (id, name, handler set up by the static initialiser), then the
  * file's error messages */
 typedef struct { Ent_80070C78 ent[7]; char msg0[24]; char msg1[16]; char msg2[16]; char msg3[20]; } Tbl_803E7C98;
 typedef struct { Ent_80070C78 ent[3]; } Tbl_803E7D98;
-extern const Tbl_803E7C98 lbl_803E7C98;
+extern const Tbl_803E7C98 MrsFaceResource_CommandTable;
 extern u32 lbl_803E7D70[0x6];
 extern u32 lbl_803E7D88[0x4];
 extern const Tbl_803E7D98 lbl_803E7D98;
 extern u32 lbl_803E7DD4[0x5];
 extern u32 lbl_803E7DE8[0x6];
-extern u32 lbl_803E7E00[0x10];
+extern u32 MrsFaceRes_vtbl[0x10];
 extern u32 lbl_803E7E40[0x4];
 extern u32 lbl_803E7E50[0x8];
-extern u32 lbl_803E7E70[0x10];
+extern u32 MrsFaceResource_vtbl[0x10];
 
 static inline void PushIntArg6FBD4(T8006FBD4_p *list, s32 v) {
-    T8006FBD4_p *q = (T8006FBD4_p *)fn_803AF448(list);
+    T8006FBD4_p *q = (T8006FBD4_p *)IzHslElement_AddChild(list);
     TPushIntArg6FBD4_str *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
     str = (TPushIntArg6FBD4_str *)q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = 0;
 }
 
 void fn_8006FB64(void *arg0, T_fn_8006FFBC_e *arg1);
-void *fn_80070B48(Obj803E7E00 *arg0, s32 arg1);
-M2C_UNK fn_800960FC(void *, s32);
-M2C_UNK fn_80017884(void *);
-void *fn_8001787C(s32);
-void *fn_8007747C(void *, void *, s32, s32, s32, s32);
+void *MrsFaceRes_dtor(MrsFaceRes *arg0, s32 arg1);
+M2C_UNK MrsResource_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
+void *GnkTask_New(s32);
+void *MrsGrLoader_ctor(void *, void *, s32, s32, s32, s32);
 u32 *fn_80077FA8(void *);
-void *fn_800BC7FC(void *, void *, void *);
+void *GnuTexture_ctor2(void *, void *, void *);
 
-void *fn_8006F940(Obj803E7E70 *arg0, void *arg1, s32 arg2) {
-    void fn_80093C3C(void *, void *, s32);
-    void fn_8009518C(void *, void *);
-    M2C_UNK fn_8006FA7C(Obj803E7E70 *);
-    void *fn_8000D7B8(s32);
+void *MrsFaceResource_ctor(MrsFaceResource *arg0, void *arg1, s32 arg2) {
+    void MrsUnit_ctor(void *, void *, s32);
+    void MrsUnit_AddCommandTable(void *, void *);
+    M2C_UNK fn_8006FA7C(MrsFaceResource *);
+    void *GnkNewArray(s32);
     void fn_8006FB40(s32, T8006FB40_arg1 *);
     s32 i;
 
-    fn_80093C3C(arg0, arg1, 0x109);
-    arg0->f10 = lbl_803E7E70;
+    MrsUnit_ctor(arg0, arg1, 0x109);
+    arg0->f10 = MrsFaceResource_vtbl;
     arg0->f0 = 0x5243464D;
-    fn_8009518C(arg0, (void *)&lbl_803E7C98);
+    MrsUnit_AddCommandTable(arg0, (void *)&MrsFaceResource_CommandTable);
     fn_8006FA7C(arg0);
     arg0->f98 = arg2;
-    arg0->f94 = (s32)fn_8000D7B8(arg2 * 0x14);
+    arg0->f94 = (s32)GnkNewArray(arg2 * 0x14);
     for (i = 0; i < arg0->f98; i++) {
         fn_8006FB40((s32) arg0, (T8006FB40_arg1 *)((arg0->f94) + i * 0x14));
     }
     return arg0;
 }
 
-void *fn_8006F9F8(Obj803E7E70 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D82C(s32);
-    void fn_8006FA9C(Obj803E7E70 *);
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *MrsFaceResource_dtor(MrsFaceResource *arg0, s32 arg1) {
+    M2C_UNK GnkDeleteArray(s32);
+    void fn_8006FA9C(MrsFaceResource *);
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        arg0->f10 = lbl_803E7E70;
+        arg0->f10 = MrsFaceResource_vtbl;
         fn_8006FA9C(arg0);
         if (arg0->f94 != 0) {
-            fn_8000D82C(arg0->f94);
+            GnkDeleteArray(arg0->f94);
             arg0->f94 = 0;
         }
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_8006FA7C(Obj803E7E70 *arg0) {
+M2C_UNK fn_8006FA7C(MrsFaceResource *arg0) {
     void fn_8006FB40(s32, T8006FB40_arg1 *);
 
     arg0->f94 = 0;
@@ -268,7 +268,7 @@ M2C_UNK fn_8006FA7C(Obj803E7E70 *arg0) {
     fn_8006FB40((s32) arg0, (T8006FB40_arg1 *)arg0->f9C);
 }
 
-void fn_8006FA9C(Obj803E7E70 *arg0) {
+void fn_8006FA9C(MrsFaceResource *arg0) {
     s32 ofs;
     s32 i;
     Obj803DFE00V *obj;
@@ -311,23 +311,23 @@ void fn_8006FB64(void *arg0, T_fn_8006FFBC_e *arg1) {
     }
 }
 
-s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 
-void fn_8006FBD4(Obj803E7E70 *arg0, void *arg1, s8 *arg2) {
+void MrsFaceResource_SaveHsl(MrsFaceResource *arg0, void *arg1, s8 *arg2) {
     T8006FBD4_p *p;
     TPushIntArg6FBD4_str *str;
     s32 len;
 
     if (arg0->fB0 == 0) return;
-    p = (T8006FBD4_p *)fn_803AF448(arg1);
+    p = (T8006FBD4_p *)IzHslElement_AddChild(arg1);
     p->f4 = 1; p->f10 = 2;
     str = (TPushIntArg6FBD4_str *)(p->f8);
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = 0;
-        else str = (TPushIntArg6FBD4_str *)fn_803ACD98((s32 *)&p->f8, (s32)arg2, len, 0);
+        else str = (TPushIntArg6FBD4_str *)IzStringRep_Create((s32 *)&p->f8, (s32)arg2, len, 0);
         p->f8 = str;
     } else p->f8 = 0;
     PushIntArg6FBD4(p, arg0->fB0->f8);
@@ -337,7 +337,7 @@ void fn_8006FBD4(Obj803E7E70 *arg0, void *arg1, s8 *arg2) {
 }
 
 void fn_8006FDD8(s32 *arg0, S8006FE78 *arg1, u16 arg2, u16 arg3, u16 arg4) {
-    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+    s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
     s32 strlen(s32);
     extern u8 lbl_8056EF64;
     s32 s;
@@ -355,7 +355,7 @@ void fn_8006FDD8(s32 *arg0, S8006FE78 *arg1, u16 arg2, u16 arg3, u16 arg4) {
         if (s == 0 || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(arg0, s, len, 0);
+            ret = IzStringRep_Create(arg0, s, len, 0);
         }
     } else {
         ret = 0;
@@ -364,7 +364,7 @@ void fn_8006FDD8(s32 *arg0, S8006FE78 *arg1, u16 arg2, u16 arg3, u16 arg4) {
 }
 
 s32 fn_8006FE78(S8006FE78 *arg0, void **arg1) {
-    void fn_8037D0E8(void *, s32);
+    void IzFree(void *, s32);
     s32 sp8;
     T_fn_8006FE78_temp_r3 *temp_r3;
     T8006FE78_temp_r7 *temp_r7;
@@ -378,7 +378,7 @@ s32 fn_8006FE78(S8006FE78 *arg0, void **arg1) {
         temp_r3 = (T_fn_8006FE78_temp_r3 *)(*arg1);
         if (temp_r3 != 0) {
             if (--temp_r3->f8 == 0) {
-                fn_8037D0E8(temp_r3, 0);
+                IzFree(temp_r3, 0);
             }
         }
         temp_r3 = (T_fn_8006FE78_temp_r3 *)sp8;
@@ -389,7 +389,7 @@ s32 fn_8006FE78(S8006FE78 *arg0, void **arg1) {
         temp_r3 = (T_fn_8006FE78_temp_r3 *)sp8;
         if (temp_r3 != 0) {
             if (--temp_r3->f8 == 0) {
-                fn_8037D0E8(temp_r3, 0);
+                IzFree(temp_r3, 0);
             }
         }
         return 1;
@@ -397,31 +397,31 @@ s32 fn_8006FE78(S8006FE78 *arg0, void **arg1) {
     return 0;
 }
 
-void fn_8006FF48(void *arg0) {
-    M2C_UNK fn_8009429C(void *, s32 *);
+void MrsFaceResource_start(void *arg0) {
+    M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_8006FF74(Obj803E7E70 *arg0) {
-    void fn_8006FA9C(Obj803E7E70 *);
-    M2C_UNK fn_8006FA7C(Obj803E7E70 *);
-    M2C_UNK fn_8009429C(void *, s32 *);
+void MrsFaceResource_stop(MrsFaceResource *arg0) {
+    void fn_8006FA9C(MrsFaceResource *);
+    M2C_UNK fn_8006FA7C(MrsFaceResource *);
+    M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_8006FA9C(arg0);
     fn_8006FA7C(arg0);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
-void fn_8006FFBC(S8006FFBC *arg0) {
-    const Tbl_803E7C98 *base = &lbl_803E7C98;
+void MrsFaceResource_load(S8006FFBC *arg0) {
+    const Tbl_803E7C98 *base = &MrsFaceResource_CommandTable;
     s32 sp18;
     s16 tb;
     s32 sp14;
@@ -453,7 +453,7 @@ void fn_8006FFBC(S8006FFBC *arg0) {
     fail:
         arg0->f58 = -1;
         sp18 = -1;
-        fn_8009429C(arg0, &sp18);
+        MrsUnit_SetResult(arg0, &sp18);
         break;
     case 0:
         if (arg0->f34 < 5) {
@@ -474,9 +474,9 @@ void fn_8006FFBC(S8006FFBC *arg0) {
             ((T_fn_8006FFBC_e_2 *)arg0->fB4)->f4 = o;
             arg0->fB8 = 0;
         } else {
-            p = fn_8001787C(0x58);
+            p = GnkTask_New(0x58);
             if (p != 0) {
-                p = fn_8007747C(p, arg0, arg0->f38, arg0->f3C, 2, 1);
+                p = MrsGrLoader_ctor(p, arg0, arg0->f38, arg0->f3C, 2, 1);
             }
             ((T_fn_8006FFBC_e_2 *)arg0->fB4)->f4 = p;
         }
@@ -537,9 +537,9 @@ void fn_8006FFBC(S8006FFBC *arg0) {
             chunk = (T_fn_8006FFBC_chunk *)(((u8 *)sec) + hsize);
             arg0->fB4->f10 |= 0x1000;
         }
-        p = fn_8001787C(0x48);
+        p = GnkTask_New(0x48);
         if (p != 0) {
-            p = fn_800BC7FC(p, arg0, chunk);
+            p = GnuTexture_ctor2(p, arg0, chunk);
         }
         ((T_fn_8006FFBC_e_2 *)arg0->fB4)->f0 = p;
         arg0->f58++;
@@ -569,20 +569,20 @@ void fn_8006FFBC(S8006FFBC *arg0) {
         arg0->fB4->f10 |= 0x8000;
         arg0->fB4 = 0;
         sp14 = 0;
-        fn_8009429C(arg0, &sp14);
+        MrsUnit_SetResult(arg0, &sp14);
         break;
     }
 }
 #pragma pop
 
-void fn_800703E4(Obj803E7E70 *arg0) {
+void MrsFaceResource_change(MrsFaceResource *arg0) {
     M2C_UNK fn_800179FC(void *, char *, ...);
-    M2C_UNK fn_8009429C(void *, s32 *);
+    M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp14;
     s32 sp10;
     s32 spC;
     s32 sp8;
-    Obj803E7E70_fB0 *entry;
+    MrsFaceResource_fB0 *entry;
 
     if (arg0->f34 < 1) {
         arg0->f38 = 0;
@@ -590,29 +590,29 @@ void fn_800703E4(Obj803E7E70 *arg0) {
     if (arg0->f38 == -1) {
         arg0->fB0 = 0;
         sp14 = 0;
-        fn_8009429C(arg0, &sp14);
+        MrsUnit_SetResult(arg0, &sp14);
         return;
     }
     if (arg0->f38 < 0 || arg0->f38 >= arg0->f98) {
         fn_800179FC(arg0, (char *)lbl_803E7D70);
         sp10 = -1;
-        fn_8009429C(arg0, &sp10);
+        MrsUnit_SetResult(arg0, &sp10);
         return;
     }
-    entry = (Obj803E7E70_fB0 *)((arg0->f94) + arg0->f38 * 0x14);
+    entry = (MrsFaceResource_fB0 *)((arg0->f94) + arg0->f38 * 0x14);
     if (!(entry->f10 & 0x8000)) {
         fn_800179FC(arg0, (char *)lbl_803E7D88);
         spC = -1;
-        fn_8009429C(arg0, &spC);
+        MrsUnit_SetResult(arg0, &spC);
         return;
     }
-    arg0->fB0 = (Obj803E7E70_fB0 *)(u8 *)entry;
+    arg0->fB0 = (MrsFaceResource_fB0 *)(u8 *)entry;
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_8037EDD0(void *, void *, u32);
-void fn_800704E4(void *arg0) {
+void IzMemCopy(void *, void *, u32);
+void MrsFaceResource_purge(void *arg0) {
     struct Self {
         u8 pad0[0x94];
         u8 *list;
@@ -631,7 +631,7 @@ void fn_800704E4(void *arg0) {
     self = (Self *) arg0;
     if (self->cur != 0 && self->cur != self->inl) {
         fn_8006FB64(self, (T_fn_8006FFBC_e *)self->inl);
-        fn_8037EDD0(self->inl, self->cur, 0x14);
+        IzMemCopy(self->inl, self->cur, 0x14);
         fn_8006FB40((s32) self, (T8006FB40_arg1 *)self->cur);
         self->cur = self->inl;
     }
@@ -645,15 +645,15 @@ void fn_800704E4(void *arg0) {
         self->obj = 0;
     }
     sp8 = 0;
-    fn_8009429C(self, &sp8);
+    MrsUnit_SetResult(self, &sp8);
 }
 
-u64 fn_803AD394(ScriptWord *);
-u64 fn_803AD5E0(ScriptPair *, s32);
-u64 fn_803AD7F8(ScriptWord *);
-void fn_80094FEC(void *, s32, s32 *, s32 *, s32 *, s32 *);
-void fn_80094DF4(void *, s32);
-void fn_800705D4(S8006FFBC *arg0) {
+u64 IzHslNode_GetValue(ScriptWord *);
+u64 IzHslNode_GetChild(ScriptPair *, s32);
+u64 IzHslNode_GetNext(ScriptWord *);
+void MrsUnit_InsertCommand4(void *, s32, s32 *, s32 *, s32 *, s32 *);
+void MrsUnit_InsertCommand0(void *, s32);
+void MrsFaceResource_loadhsl(S8006FFBC *arg0) {
  ScriptPair src;
  ScriptWord x, t1,t2,t3,t4,t5,t6,t7,t8;
  s32 a,b,c,d,zero;
@@ -662,21 +662,21 @@ void fn_800705D4(S8006FFBC *arg0) {
  case 0:
  p=((ScriptPair *)arg0->f38);
  src.hi=p->hi; src.lo=p->lo;
- t1.v=fn_803AD5E0(&src,0); x=t1;
- t2.v=fn_803AD394(&x);
- t3.v=fn_803AD7F8(&x); x=t3;
- t4.v=fn_803AD394(&x);
- t5.v=fn_803AD7F8(&x); x=t5;
- t6.v=fn_803AD394(&x);
- t7.v=fn_803AD7F8(&x); x=t7;
- t8.v=fn_803AD394(&x);
+ t1.v=IzHslNode_GetChild(&src,0); x=t1;
+ t2.v=IzHslNode_GetValue(&x);
+ t3.v=IzHslNode_GetNext(&x); x=t3;
+ t4.v=IzHslNode_GetValue(&x);
+ t5.v=IzHslNode_GetNext(&x); x=t5;
+ t6.v=IzHslNode_GetValue(&x);
+ t7.v=IzHslNode_GetNext(&x); x=t7;
+ t8.v=IzHslNode_GetValue(&x);
  d=t8.i.lo; c=t6.i.lo; b=t4.i.lo; a=t2.i.lo;
- fn_80094FEC(arg0,0x1131000,&a,&b,&c,&d);
- fn_80094DF4(arg0,0x1131001);
- fn_80094DF4(arg0,0x1131002);
+ MrsUnit_InsertCommand4(arg0,0x1131000,&a,&b,&c,&d);
+ MrsUnit_InsertCommand0(arg0,0x1131001);
+ MrsUnit_InsertCommand0(arg0,0x1131002);
  arg0->f58++;
  break;
- case 1: zero=0; fn_8009429C(arg0,&zero); break;
+ case 1: zero=0; MrsUnit_SetResult(arg0,&zero); break;
  }
 }
 
@@ -685,8 +685,8 @@ void fn_80070748(Obj803E7E50 *arg0)
   u32 new_var2;
   void fn_803629A8(s32, void *, s32);
   int new_var;
-  u32 fn_803983B8(void *);
-  u32 fn_803983C0(void *);
+  u32 IzTexInfo_GetWidth(void *);
+  u32 IzTexInfo_GetHeight(void *);
   void fn_80362428(void *, s32, s32);
   Quad70748 quad;
   f32 width;
@@ -716,10 +716,10 @@ void fn_80070748(Obj803E7E50 *arg0)
     }
     if (texture)
     {
-      fn_803629A8(lbl_805709A0, texture, 0);
+      fn_803629A8(gHyCurrentEnv, texture, 0);
       if ((texture->f3C) > 0)
       {
-        n = fn_803983B8(((u8 *) (*(texture->f44))) + 0x68);
+        n = IzTexInfo_GetWidth(((u8 *) (*(texture->f44))) + 0x68);
       }
       else
       {
@@ -728,7 +728,7 @@ void fn_80070748(Obj803E7E50 *arg0)
       width = (f32) n;
       if ((texture->f3C) > 0)
       {
-        new_var2 = fn_803983C0(((u8 *) (*(texture->f44))) + 0x68);
+        new_var2 = IzTexInfo_GetHeight(((u8 *) (*(texture->f44))) + 0x68);
         n = new_var2;
       }
       else
@@ -753,14 +753,14 @@ void fn_80070748(Obj803E7E50 *arg0)
 }
 
 void *fn_800708C8(Obj803E7E40 *arg0) {
-    M2C_UNK fn_80096928(void *);
-    M2C_UNK fn_800B694C(void *);
+    M2C_UNK MrsResObject_ctor(void *);
+    M2C_UNK GnuParts_ctor(void *);
     Obj803E7E50 *p;
 
-    fn_80096928(arg0);
+    MrsResObject_ctor(arg0);
     arg0->f10 = lbl_803E7E40;
     p = (Obj803E7E50 *)((u8 *)arg0 + 0x1C);
-    fn_800B694C(p);
+    GnuParts_ctor(p);
     p->f10 = lbl_803E7E50;
     p->f110 = 0;
     p->f0 = 0x4543464D;
@@ -770,13 +770,13 @@ void *fn_800708C8(Obj803E7E40 *arg0) {
 }
 
 void *fn_80070950(void *arg0, s32 arg1) {
-    M2C_UNK fn_800B6A00(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnuParts_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != 0) {
-        fn_800B6A00(arg0, 0);
+        GnuParts_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -787,31 +787,31 @@ typedef struct T_fn_800709A8_arg0 {
     char f1C;
 } T_fn_800709A8_arg0;
 void *fn_800709A8(T_fn_800709A8_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_800B6A00(void *, s32);
-    M2C_UNK fn_8009695C(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnuParts_dtor(void *, s32);
+    M2C_UNK MrsResObject_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != 0) {
         if ((char *) arg0 + 0x1C != 0) {
-            fn_800B6A00(&arg0->f1C, 0);
+            GnuParts_dtor(&arg0->f1C, 0);
         }
-        fn_8009695C(arg0, 0);
+        MrsResObject_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 s32 fn_80070A14(S80070A14 *arg0,const T_fn_80070A14_arg1 *arg1) {
-    M2C_UNK fn_8000ED4C(void *, ...);
+    M2C_UNK GnkErrorf(void *, ...);
     TPushIntArg6FBD4_str *p;
     TPushIntArg6FBD4_str *q;
 
     p = (TPushIntArg6FBD4_str *)(arg1)->f8;
     q = (TPushIntArg6FBD4_str *)p->f38;
     if (q == 0) {
-        fn_8000ED4C(lbl_803E7DD4);
+        GnkErrorf(lbl_803E7DD4);
         return 0;
     }
     arg0->f12C = q;
@@ -819,7 +819,7 @@ s32 fn_80070A14(S80070A14 *arg0,const T_fn_80070A14_arg1 *arg1) {
 }
 
 s32 fn_80070A60(S80070A60 *arg0, T_fn_8006FE78_temp_r3 *arg1) {
-    M2C_UNK fn_8000ED4C(void *, ...);
+    M2C_UNK GnkErrorf(void *, ...);
     s32 type;
 
     type = arg1->f8;
@@ -833,52 +833,52 @@ s32 fn_80070A60(S80070A60 *arg0, T_fn_8006FE78_temp_r3 *arg1) {
         arg0->f10C &= 0xFFFF7FFF;
         break;
     default:
-        fn_8000ED4C(lbl_803E7DE8);
+        GnkErrorf(lbl_803E7DE8);
         return 0;
     }
     return 1;
 }
 
-void *fn_80070AD0(Obj803E7E00 *arg0, M2C_UNK arg1, s32 arg2) {
-    M2C_UNK fn_80096048(void *, M2C_UNK, u8 *);
-    void *fn_8001787C(s32);
-    void *fn_8006F940(Obj803E7E70 *, void *, s32);
+void *MrsFaceRes_ctor(MrsFaceRes *arg0, M2C_UNK arg1, s32 arg2) {
+    M2C_UNK MrsResource_ctor(void *, M2C_UNK, u8 *);
+    void *GnkTask_New(s32);
+    void *MrsFaceResource_ctor(MrsFaceResource *, void *, s32);
     extern u8 lbl_8056EF64;
-    Obj803E7E70 *p;
+    MrsFaceResource *p;
 
-    fn_80096048(arg0, arg1, &lbl_8056EF64);
-    arg0->f10 = lbl_803E7E00;
+    MrsResource_ctor(arg0, arg1, &lbl_8056EF64);
+    arg0->f10 = MrsFaceRes_vtbl;
     arg0->f0 = 0x4352464D;
-    p = (Obj803E7E70 *)(fn_8001787C(0xBC));
+    p = (MrsFaceResource *)(GnkTask_New(0xBC));
     if (p != 0) {
-        p = (Obj803E7E70 *)(fn_8006F940(p, (void *)arg0, arg2));
+        p = (MrsFaceResource *)(MrsFaceResource_ctor(p, (void *)arg0, arg2));
     }
     arg0->f38 = (Obj803DFE00 *)p;
     return arg0;
 }
 
-void *fn_80070B48(Obj803E7E00 *arg0, s32 arg1) {
+void *MrsFaceRes_dtor(MrsFaceRes *arg0, s32 arg1) {
     Obj803DFE00V *child;
 
     if (arg0 != 0) {
         child = ((Obj803DFE00V *)arg0->f38);
-        arg0->f10 = lbl_803E7E00;
+        arg0->f10 = MrsFaceRes_vtbl;
         if (child != 0) {
             child->m800074F8();
             arg0->f38 = 0;
         }
-        fn_800960FC(arg0, 0);
+        MrsResource_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
-s32 fn_80070BD8(s32 arg0, s32 arg1) {
+s32 MrsFaceRes_IsType(s32 arg0, s32 arg1) {
     return (arg1 - 0x101) == 0;
 }
 
-void fn_80070BE8(Obj803E7E00 *arg0) {
+void MrsFaceRes_Phase2Pre(MrsFaceRes *arg0) {
     if ((arg0)->f38->f4 & 0x80000000) {
         arg0->f4 = arg0->f4 | 0x80000000;
     } else {
@@ -910,56 +910,56 @@ extern char lbl_8056EF58[];
 extern char lbl_8056EF60[];
 extern char lbl_8056EF68[];
 extern char lbl_8056EF70[];
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
-extern void fn_800B74E0();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
+extern void GnuParts_ResetState();
 extern void fn_800B7520();
-extern void fn_800B7230();
-extern void fn_80093E54();
-extern void fn_803ABC68();
-extern void fn_80093DC0();
-extern __declspec(section ".data") const Tbl_803E7C98 lbl_803E7C98 = { { { 0x1, (u32)&lbl_8056EF30 }, { 0x2, (u32)&lbl_8056EF38 }, { 0x3, (u32)&lbl_8056EF40 }, { 0x1131000, (u32)&lbl_8056EF48 }, { 0x1131001, (u32)&lbl_8056EF50 }, { 0x1131002, (u32)&lbl_8056EF58 }, { 0x0, (u32)&lbl_8056EF60 } }, "face load out of range", "Fail Read Face", "Not Face File", "Fail Read Face Tex" };
+extern void GnuParts_CalcMatrix();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase2Pre();
+extern void MrsUnit_PrintStatus();
+extern __declspec(section ".data") const Tbl_803E7C98 MrsFaceResource_CommandTable = { { { 0x1, (u32)&lbl_8056EF30 }, { 0x2, (u32)&lbl_8056EF38 }, { 0x3, (u32)&lbl_8056EF40 }, { 0x1131000, (u32)&lbl_8056EF48 }, { 0x1131001, (u32)&lbl_8056EF50 }, { 0x1131002, (u32)&lbl_8056EF58 }, { 0x0, (u32)&lbl_8056EF60 } }, "face load out of range", "Fail Read Face", "Not Face File", "Fail Read Face Tex" };
 __declspec(section ".data") u32 lbl_803E7D70[0x6] = { 0x66616365, 0x20696420, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
 __declspec(section ".data") u32 lbl_803E7D88[0x4] = { 0x66616365, 0x206E6F74, 0x206C6F61, 0x64656400 };
 extern __declspec(section ".data") const Tbl_803E7D98 lbl_803E7D98 = { { { 0x1, (u32)&lbl_8056EF68 }, { 0x3, (u32)&lbl_8056EF70 }, { 0x0, 0x0 } } };
 __declspec(section ".data") u32 lbl_803E7DD4[0x5] = { 0x5B537072, 0x6974655D, 0x4E6F2052, 0x65736F75, 0x72636500 };
 __declspec(section ".data") u32 lbl_803E7DE8[0x6] = { 0x5B537072, 0x6974655D, 0x556E6B6E, 0x6F776E20, 0x53746174, 0x75730000 };
-__declspec(section ".data") u32 lbl_803E7E00[0x10] = { 0x0, 0x0, (u32)fn_80070B48, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80070BE8, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80070BD8, 0x0 };
+__declspec(section ".data") u32 MrsFaceRes_vtbl[0x10] = { 0x0, 0x0, (u32)MrsFaceRes_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsFaceRes_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsFaceRes_IsType, 0x0 };
 __declspec(section ".data") u32 lbl_803E7E40[0x4] = { 0x0, 0x0, (u32)fn_800709A8, (u32)fn_80070C70 };
-__declspec(section ".data") u32 lbl_803E7E50[0x8] = { 0x0, 0x0, (u32)fn_80070950, (u32)fn_80070748, (u32)fn_800B74E0, (u32)fn_800B7520, (u32)fn_800B7230, 0x0 };
-__declspec(section ".data") u32 lbl_803E7E70[0x10] = { 0x0, 0x0, (u32)fn_8006F9F8, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8006FBD4, (u32)fn_80093DC0 };
-static Ptmf_80070C78 lbl_803E7EB0 = { 0x0, 0xFFFFFFFF, (u32)fn_8006FF48 };
-static Ptmf_80070C78 lbl_803E7EBC = { 0x0, 0xFFFFFFFF, (u32)fn_8006FF74 };
-static Ptmf_80070C78 lbl_803E7EC8 = { 0x0, 0xFFFFFFFF, (u32)fn_800705D4 };
-static Ptmf_80070C78 lbl_803E7ED4 = { 0x0, 0xFFFFFFFF, (u32)fn_8006FFBC };
-static Ptmf_80070C78 lbl_803E7EE0 = { 0x0, 0xFFFFFFFF, (u32)fn_800703E4 };
-static Ptmf_80070C78 lbl_803E7EEC = { 0x0, 0xFFFFFFFF, (u32)fn_800704E4 };
+__declspec(section ".data") u32 lbl_803E7E50[0x8] = { 0x0, 0x0, (u32)fn_80070950, (u32)fn_80070748, (u32)GnuParts_ResetState, (u32)fn_800B7520, (u32)GnuParts_CalcMatrix, 0x0 };
+__declspec(section ".data") u32 MrsFaceResource_vtbl[0x10] = { 0x0, 0x0, (u32)MrsFaceResource_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsFaceResource_SaveHsl, (u32)MrsUnit_PrintStatus };
+static Ptmf_80070C78 lbl_803E7EB0 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_start };
+static Ptmf_80070C78 lbl_803E7EBC = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_stop };
+static Ptmf_80070C78 lbl_803E7EC8 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_loadhsl };
+static Ptmf_80070C78 lbl_803E7ED4 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_load };
+static Ptmf_80070C78 lbl_803E7EE0 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_change };
+static Ptmf_80070C78 lbl_803E7EEC = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_purge };
 static Ptmf_80070C78 lbl_803E7EF8 = { 0x0, 0xFFFFFFFF, (u32)fn_80070A14 };
 static Ptmf_80070C78 lbl_803E7F04 = { 0x0, 0xFFFFFFFF, (u32)fn_80070A60 };
 extern Pmf lbl_803C9750;
-void fn_80070C78(void) {
-    *(Pmf *)&lbl_803E7C98.ent[0].fn = *(Pmf *)&lbl_803E7EB0;
-    *(Pmf *)&lbl_803E7C98.ent[1].fn = *(Pmf *)&lbl_803E7EBC;
-    *(Pmf *)&lbl_803E7C98.ent[2].fn = *(Pmf *)&lbl_803E7EC8;
-    *(Pmf *)&lbl_803E7C98.ent[3].fn = *(Pmf *)&lbl_803E7ED4;
-    *(Pmf *)&lbl_803E7C98.ent[4].fn = *(Pmf *)&lbl_803E7EE0;
-    *(Pmf *)&lbl_803E7C98.ent[5].fn = *(Pmf *)&lbl_803E7EEC;
-    *(Pmf *)&lbl_803E7C98.ent[6].fn = lbl_803C9750;
+void MrsFaceResource_SInit(void) {
+    *(Pmf *)&MrsFaceResource_CommandTable.ent[0].fn = *(Pmf *)&lbl_803E7EB0;
+    *(Pmf *)&MrsFaceResource_CommandTable.ent[1].fn = *(Pmf *)&lbl_803E7EBC;
+    *(Pmf *)&MrsFaceResource_CommandTable.ent[2].fn = *(Pmf *)&lbl_803E7EC8;
+    *(Pmf *)&MrsFaceResource_CommandTable.ent[3].fn = *(Pmf *)&lbl_803E7ED4;
+    *(Pmf *)&MrsFaceResource_CommandTable.ent[4].fn = *(Pmf *)&lbl_803E7EE0;
+    *(Pmf *)&MrsFaceResource_CommandTable.ent[5].fn = *(Pmf *)&lbl_803E7EEC;
+    *(Pmf *)&MrsFaceResource_CommandTable.ent[6].fn = lbl_803C9750;
     *(Pmf *)&lbl_803E7D98.ent[0].fn = *(Pmf *)&lbl_803E7EF8;
     *(Pmf *)&lbl_803E7D98.ent[1].fn = *(Pmf *)&lbl_803E7F04;
     *(Pmf *)&lbl_803E7D98.ent[2].fn = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3090)(void) = fn_80070C78;
+__declspec(section ".ctors") static void (*const lbl_803B3090)(void) = MrsFaceResource_SInit;
 #pragma force_active reset
 
 extern const Quad70748 lbl_803B84F8 = { { { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0 }, { 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0 }, { 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0 }, { 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0 } } };

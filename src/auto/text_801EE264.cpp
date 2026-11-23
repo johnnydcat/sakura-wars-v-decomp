@@ -4,7 +4,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S801EE7A8: first parameter of fn_801EF350, fn_801EF58C, fn_801EFBF8, fn_801EF138, fn_801EF864 */
+/* S801EE7A8: first parameter of fn_801EF350, fn_801EF58C, AmvEventGetCon, fn_801EF138, fn_801EF864 */
 #define S801EE7A8_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
@@ -13,8 +13,8 @@ extern "C" {
     s32 f44; \
     u8 f48[0x8]; /* the script value root */
 typedef struct S801EE7A8 { S801EE7A8_MEMBERS } S801EE7A8;
-/* Obj80408A00: vtable lbl_80408A00 (auto/text_801EE264.c); ctor/dtor fn_801EE264, fn_801EE31C; alloc size 0x68 */
-typedef struct Obj80408A00 {
+/* AmvEvent: vtable AmvEvent_vtbl (auto/text_801EE264.c); ctor/dtor AmvEvent_ctor, AmvEvent_dtor; alloc size 0x68 */
+typedef struct AmvEvent {
     s32 f0;
     u32 f4;
     u8 p8[0x8];
@@ -32,8 +32,8 @@ typedef struct Obj80408A00 {
     s32 f5C;
     s32 f60;
     s32 f64;
-} Obj80408A00;
-#include "cls/Obj803EC2F0.h"
+} AmvEvent;
+#include "cls/GnuFile.h"
 typedef struct StrPool_803C6B18 { u8 s0[2]; u8 s2[19]; u8 s15[38]; u8 s3B[28]; u8 s57[33]; u8 s78[6]; u8 s7E[7]; u8 s85[7]; u8 s8C[5]; u8 s91[5]; u8 s96[5]; u8 s9B[5]; u8 sA0[5]; u8 sA5[9]; u8 sAE[7]; u8 sB5[8]; u8 sBD[14]; u8 sCB[12]; u8 sD7[9]; u8 sE0[6]; u8 sE6[11]; u8 sF1[10]; u8 sFB[7]; u8 s102[7]; u8 s109[10]; u8 s113[11]; u8 s11E[13]; u8 s12B[14]; u8 s139[5]; u8 s13E[10]; } StrPool_803C6B18;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80408A00_f38 Obj80408A00_f38;
@@ -61,11 +61,11 @@ static inline s32 StringEquals(s32 a, s32 b) {
     return strcmp(a, b) == 0;
 }
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
-M2C_UNK fn_8001169C(s32);
-M2C_UNK fn_80010E90(s32, s32);
+M2C_UNK GnkBufferHeapFree(s32);
+M2C_UNK GnkMainHeapFree(s32, s32);
 
 #include "cls/Variant.h"
 
@@ -75,15 +75,15 @@ static inline s32 VariantInt2E3C(const Variant *v) {
     return 0;
 }
 
-extern void *lbl_80408A00[14];
+extern void *AmvEvent_vtbl[14];
 
-void *fn_801EE264(Obj80408A00 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8();
-    M2C_UNK fn_803AD26C(void *);
+void *AmvEvent_ctor(AmvEvent *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2();
+    M2C_UNK IzHslNode_Init(void *);
 
-    fn_800177E8();
-    arg0->f10 = lbl_80408A00;
-    fn_803AD26C(arg0->f48);
+    GnkTask_ctor2();
+    arg0->f10 = AmvEvent_vtbl;
+    IzHslNode_Init(arg0->f48);
     arg0->f34 = arg1;
     arg0->f0 = 0x56454D41;
     arg0->f50 = 0;
@@ -103,13 +103,13 @@ void *fn_801EE264(Obj80408A00 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_801EE31C(Obj80408A00 *arg0, s32 arg1) {
+void *AmvEvent_dtor(AmvEvent *arg0, s32 arg1) {
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80408A00;
+        arg0->f10 = AmvEvent_vtbl;
         if (arg0->f64 != 0) {
-            fn_8001169C(arg0->f64);
+            GnkBufferHeapFree(arg0->f64);
             arg0->f64 = 0;
         }
         child = (Obj803DFE00V *)arg0->f38;
@@ -118,16 +118,16 @@ void *fn_801EE31C(Obj80408A00 *arg0, s32 arg1) {
             arg0->f38 = (s32)NULL;
         }
         if (arg0->f3C != 0) {
-            fn_80010E90(((s32)arg0->f3C), 0);
+            GnkMainHeapFree(((s32)arg0->f3C), 0);
             arg0->f3C = 0;
         }
         if (arg0->f40 != 0) {
-            fn_80010E90(arg0->f40, 0);
+            GnkMainHeapFree(arg0->f40, 0);
             arg0->f40 = 0;
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -171,21 +171,21 @@ typedef struct V_fn_801EE3FC_fn_800119B4 {
     u8 p0[0xC];
     s32 fC;
 } V_fn_801EE3FC_fn_800119B4;
-void fn_801EE3FC(Obj80408A00 *arg0) {
- s32 fn_801E61B4(s32); s32 fn_801E6190(s32); V_fn_801EE3FC_fn_800119B4 *fn_800119B4(void);
+void AmvEvent_Phase2Pre(AmvEvent *arg0) {
+ s32 fn_801E61B4(s32); s32 fn_801E6190(s32); V_fn_801EE3FC_fn_800119B4 *GnkGetArgv(void);
  void strncpy(void*,s32,s32); void strcat(void*,void*);
  s32 strlen(const char*); s32 fn_8000D848(void*,s32); s32 fn_8000D860(s32);
  void fn_8000D858(s32,s32,s32); void fn_8000D850(s32);
- s32 fn_8001167C(s32,s32); s32 fn_8001787C(s32);
- s32 fn_800AEEC0(s32,void*,void*,s32,s32,s32,s32);
+ s32 GnkBufferHeapAlloc(s32,s32); s32 GnkTask_New(s32);
+ s32 GnuFile_ctor(s32,void*,void*,s32,s32,s32,s32);
  M2C_UNK fn_800179FC(void*,void*,...);
- s32 fn_80010E2C(s32,s32); void fn_8037EDD0(s32,s32,s32);
- void fn_803AD27C(void*,s32); void fn_803AD31C(void*,s32);
- u32 fn_801EEF38(s32);
+ s32 GnkMainHeapAlloc(s32,s32); void IzMemCopy(s32,s32,s32);
+ void IzHsl_Setup(void*,s32); void IzHsl_GetRoot(void*,s32);
+ u32 AmvEventGetEvent(s32);
  u8 path[256];
  s32 size;
  s32 handle;
- Obj803EC2F0 *p;
+ GnuFile *p;
  s32 i;
  s32 copySize, copySize2;
  s32 end;
@@ -195,50 +195,50 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  case 0:
  if(fn_801E61B4(arg0->f34)){
  u8 *buf;
- strncpy(path,fn_800119B4()->fC,256);
- end=strlen((char*)fn_800119B4()->fC);
+ strncpy(path,GnkGetArgv()->fC,256);
+ end=strlen((char*)GnkGetArgv()->fC);
  buf=path;
  if((s32)((u8*)(end+(s32)buf))[-1]!='\\') strcat(buf,lbl_803C6B18.s0);
  strcat(path,(void*)lbl_80408988[arg0->f44]);
  handle=fn_8000D848(path,2); size=fn_8000D860(handle);
- p=(Obj803EC2F0 *)fn_8001167C(size,0); arg0->f64=(s32)p;
+ p=(GnuFile *)GnkBufferHeapAlloc(size,0); arg0->f64=(s32)p;
  if(!p) goto error;
  fn_8000D858(handle,(s32)p,size); fn_8000D850(handle);
  }else{
- p=(Obj803EC2F0 *)fn_8001787C(0x168);
- if((s32)p) p=(Obj803EC2F0 *)fn_800AEEC0((s32)p,arg0,lbl_803C6B18.s2,(s32)lbl_80408988[arg0->f44],1,0,0);
+ p=(GnuFile *)GnkTask_New(0x168);
+ if((s32)p) p=(GnuFile *)GnuFile_ctor((s32)p,arg0,lbl_803C6B18.s2,(s32)lbl_80408988[arg0->f44],1,0,0);
  arg0->f38=(Obj80408A00_f38 *)p;
  if(!p){fn_800179FC(arg0,lbl_803C6B18.s15);arg0->f50=-1;break;}
  }
  arg0->f50=1;break;
  case 1:
  if(fn_801E61B4(arg0->f34)){
- p=(Obj803EC2F0 *)arg0->f64;a=p->f4;b=((u32)p->f8);
+ p=(GnuFile *)arg0->f64;a=p->f4;b=((u32)p->f8);
  copySize=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
- p=(Obj803EC2F0 *)fn_80010E2C(copySize,0);arg0->f3C=(Obj80408A00_f3C *)p;
+ p=(GnuFile *)GnkMainHeapAlloc(copySize,0);arg0->f3C=(Obj80408A00_f3C *)p;
  if(!p) goto error;
- fn_8037EDD0((s32)p,arg0->f64,copySize);
- if(arg0->f64){fn_8001169C(arg0->f64);arg0->f64=0;}
+ IzMemCopy((s32)p,arg0->f64,copySize);
+ if(arg0->f64){GnkBufferHeapFree(arg0->f64);arg0->f64=0;}
  }else{
- p=(Obj803EC2F0 *)arg0->f38;
+ p=(GnuFile *)arg0->f38;
  if(p->f4&0x80000000) break;
- p=(Obj803EC2F0 *)p->f48;a=p->f4;b=((u32)p->f8);
+ p=(GnuFile *)p->f48;a=p->f4;b=((u32)p->f8);
  copySize2=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
- p=(Obj803EC2F0 *)fn_80010E2C(copySize2,0);arg0->f3C=(Obj80408A00_f3C *)p;
+ p=(GnuFile *)GnkMainHeapAlloc(copySize2,0);arg0->f3C=(Obj80408A00_f3C *)p;
  if(!p) goto error;
- fn_8037EDD0((s32)p,arg0->f38->f48,copySize2);
- p=(Obj803EC2F0 *)arg0->f38;
+ IzMemCopy((s32)p,arg0->f38->f48,copySize2);
+ p=(GnuFile *)arg0->f38;
  if(p){
  ((Obj803DFE00V*)p)->m800074F8();
  arg0->f38=0;
  }
  }
  if(arg0->f3C->f0==0x4748534C){
- fn_803AD27C((void *)&arg0->f48,((s32)arg0->f3C));fn_803AD31C((void *)&arg0->f48,((s32)arg0->f3C));
+ IzHsl_Setup((void *)&arg0->f48,((s32)arg0->f3C));IzHsl_GetRoot((void *)&arg0->f48,((s32)arg0->f3C));
  }else{arg0->f50=-1;fn_800179FC(arg0,lbl_803C6B18.s3B);}
- p=(Obj803EC2F0 *)fn_80010E2C(fn_801EEF38((s32)arg0),0);arg0->f40=(s32)p;
+ p=(GnuFile *)GnkMainHeapAlloc(AmvEventGetEvent((s32)arg0),0);arg0->f40=(s32)p;
  if(!p) goto error;
- for(i=0;i<(s32)fn_801EEF38((s32)arg0);i++) (arg0)->f40_1[i]=0;
+ for(i=0;i<(s32)AmvEventGetEvent((s32)arg0);i++) (arg0)->f40_1[i]=0;
  {u32 flags=arg0->f4;arg0->f50=2;arg0->f4=flags|0x20000000;}break;
  case 2: if(fn_801E6190(arg0->f34)) arg0->f50=3;break;
  }
@@ -247,15 +247,15 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
 }
 #pragma pop
 
-s32 fn_801EE7A8(S801EE7A8 *arg0, void **arg1, s32 arg2, s32 arg3) {
-M2C_UNK fn_803AD26C(void *);
-u64 fn_803AD5E0(s32,s32);
-u64 fn_803AD7F8(u64 *);
-u64 fn_803ADAB8(u64 *,void *);
-s32 fn_803AD4A0(u64 *);
-u32 fn_801EFBF8(S801EE7A8 *, Word *);
-M2C_UNK fn_8037D0E8(void *,s32);
-void *fn_803ACD98(void **, char *, s32, s32);
+s32 AmvEvent_ReadEvent(S801EE7A8 *arg0, void **arg1, s32 arg2, s32 arg3) {
+M2C_UNK IzHslNode_Init(void *);
+u64 IzHslNode_GetChild(s32,s32);
+u64 IzHslNode_GetNext(u64 *);
+u64 IzHslNode_GetAttr(u64 *,void *);
+s32 IzHslNode_GetChildCount(u64 *);
+u32 AmvEventGetCon(S801EE7A8 *, Word *);
+M2C_UNK IzFree(void *,s32);
+void *IzStringRep_Create(void **, char *, s32, s32);
 s32 strlen(const char *);
 extern StrPool_803C6B18 lbl_803C6B18;
 Word root, year, month, item;
@@ -269,42 +269,42 @@ s32 i;
 s32 len;
 T_fn_801EE7A8_p *p;
 void *q;
-fn_803AD26C(&root); fn_803AD26C(&year); fn_803AD26C(&month); fn_803AD26C(&item);
+IzHslNode_Init(&root); IzHslNode_Init(&year); IzHslNode_Init(&month); IzHslNode_Init(&item);
 y=arg2/100;
 arg2=arg2%100;
 if(arg2>=90)arg2=90;
-t1.v=fn_803AD5E0((s32)arg0->f48,0); root=t1;
-t2.v=fn_803AD5E0((s32)&root,0); year=t2;
+t1.v=IzHslNode_GetChild((s32)arg0->f48,0); root=t1;
+t2.v=IzHslNode_GetChild((s32)&root,0); year=t2;
 n=0;
-while(t4.v=fn_803ADAB8(&year.v,lbl_803C6B18.s78), y!=t4.i.lo){
-t3.v=fn_803AD7F8(&year.v); n++; year=t3;
-if(n==fn_803AD4A0(&root.v)) return -1;
+while(t4.v=IzHslNode_GetAttr(&year.v,lbl_803C6B18.s78), y!=t4.i.lo){
+t3.v=IzHslNode_GetNext(&year.v); n++; year=t3;
+if(n==IzHslNode_GetChildCount(&root.v)) return -1;
 }
-t5.v=fn_803AD5E0((s32)&year,0); month=t5;
+t5.v=IzHslNode_GetChild((s32)&year,0); month=t5;
 n=0;
-while(t7.v=fn_803ADAB8(&month.v,lbl_803C6B18.s7E), arg2!=t7.i.lo){
-t6.v=fn_803AD7F8(&month.v); n++; month=t6;
-if(n==fn_803AD4A0(&year.v)) return -1;
+while(t7.v=IzHslNode_GetAttr(&month.v,lbl_803C6B18.s7E), arg2!=t7.i.lo){
+t6.v=IzHslNode_GetNext(&month.v); n++; month=t6;
+if(n==IzHslNode_GetChildCount(&year.v)) return -1;
 }
-count=fn_803AD4A0(&month.v);
+count=IzHslNode_GetChildCount(&month.v);
 prio=-1;
 result=-1;
 for(i=0;i<count;i++){
-t8.v=fn_803AD5E0((s32)&month,i); item=t8; copy=t8;
-if(fn_801EFBF8(arg0,&copy)){
+t8.v=IzHslNode_GetChild((s32)&month,i); item=t8; copy=t8;
+if(AmvEventGetCon(arg0,&copy)){
 y=0; n=0;
-t9.v=fn_803ADAB8(&item.v,lbl_803C6B18.s85);
-if(t9.i.lo<=arg3){t10.v=fn_803ADAB8(&item.v,lbl_803C6B18.s8C);if(t10.i.lo>=arg3)n=1;}
-if(n){t11.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);if(t11.i.lo>prio)y=1;}
+t9.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s85);
+if(t9.i.lo<=arg3){t10.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s8C);if(t10.i.lo>=arg3)n=1;}
+if(n){t11.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s91);if(t11.i.lo>prio)y=1;}
 if(y){
-t12.v=fn_803ADAB8(&item.v,lbl_803C6B18.s96); result=t12.i.lo;
-t13.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91); prio=t13.i.lo;
-t14.v=fn_803ADAB8(&item.v,lbl_803C6B18.s9B); y=t14.i.lo;
+t12.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s96); result=t12.i.lo;
+t13.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s91); prio=t13.i.lo;
+t14.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s9B); y=t14.i.lo;
 p=(T_fn_801EE7A8_p *)(*arg1);
-if(p && (p->f8-=1)==0) fn_8037D0E8(p,0);
+if(p && (p->f8-=1)==0) IzFree(p,0);
 if(y && *(char *)y){
 len=strlen((char *)y);
-if(y==0 || len<=0) q=NULL; else q=fn_803ACD98(arg1,(char *)y,len,0);
+if(y==0 || len<=0) q=NULL; else q=IzStringRep_Create(arg1,(char *)y,len,0);
 *arg1=q;
 } else *arg1=NULL;
 }
@@ -313,14 +313,14 @@ if(y==0 || len<=0) q=NULL; else q=fn_803ACD98(arg1,(char *)y,len,0);
 return result;
 }
 
-u32 fn_801EEAF0(void *arg0, void **arg1) {
+u32 AmvEventGetTag(void *arg0, void **arg1) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_801EFA84(void *, void **);
-    M2C_UNK fn_8037D0E8(void *, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 AmvEventGetMod(void *, void **);
+    M2C_UNK IzFree(void *, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
@@ -333,138 +333,138 @@ u32 fn_801EEAF0(void *arg0, void **arg1) {
         p->f8 += 1;
     }
     ref = p;
-    t1.v = fn_801EFA84(arg0, (void **)(&ref));
+    t1.v = AmvEventGetMod(arg0, (void **)(&ref));
     x = t1;
     p = ref;
     if (p != NULL) {
         if ((p->f8 -= 1) == 0) {
-            fn_8037D0E8(p, 0);
+            IzFree(p, 0);
         }
     }
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sA0);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sA0);
     return t2.i.lo;
 }
 
-u32 fn_801EEB88(s32 arg0) {
+u32 AmvEventGetMapType(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sA5);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sA5);
     return t2.i.lo;
 }
 
-u32 fn_801EEBE0(s32 arg0) {
+u32 AmvEventGetBegin(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sAE);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sAE);
     return t2.i.lo;
 }
 
-u32 fn_801EEC38(s32 arg0) {
+u32 AmvEventGetFinish(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sB5);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sB5);
     return t2.i.lo;
 }
 
-u32 fn_801EEC90(s32 arg0) {
+u32 AmvEventGetTimeUpModule(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sBD);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sBD);
     return t2.i.lo;
 }
 
-u32 fn_801EECE8(s32 arg0) {
+u32 AmvEventGetStartPlace(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sCB);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sCB);
     return t2.i.lo;
 }
 
-u32 fn_801EED40(s32 arg0) {
+u32 AmvEventGetVersion(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    s32 fn_803ADA40(u64 *);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    s32 IzHslNode_GetAttrCount(u64 *);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    if (fn_803ADA40(&x.v) != 0xB) {
+    if (IzHslNode_GetAttrCount(&x.v) != 0xB) {
         return -1;
     }
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sD7);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sD7);
     return t2.i.lo;
 }
 
-s32 fn_801EEDB0(s32 arg0, s32 arg1) {
+s32 AmvEventGetHost(s32 arg0, s32 arg1) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    s32 fn_803ADB7C(u64 *, void *);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    s32 IzHslNode_HasAttr(u64 *, void *);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
@@ -472,21 +472,21 @@ s32 fn_801EEDB0(s32 arg0, s32 arg1) {
     Word t3;
     s32 result;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
     result = t1.i.lo;
     switch (arg1) {
     case 0:
-        if (fn_803ADB7C(&x.v, lbl_803C6B18.sE0) != 0) {
-            t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sE0);
+        if (IzHslNode_HasAttr(&x.v, lbl_803C6B18.sE0) != 0) {
+            t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sE0);
             result = t2.i.lo;
         } else {
             result = 0;
         }
         break;
     case 1:
-        if (fn_803ADB7C(&x.v, lbl_803C6B18.sE6) != 0) {
-            t3.v = fn_803ADAB8(&x.v, lbl_803C6B18.sE6);
+        if (IzHslNode_HasAttr(&x.v, lbl_803C6B18.sE6) != 0) {
+            t3.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sE6);
             result = t3.i.lo;
         } else {
             result = -1;
@@ -496,87 +496,87 @@ s32 fn_801EEDB0(s32 arg0, s32 arg1) {
     return result;
 }
 
-u32 fn_801EEE80(s32 arg0) {
+u32 AmvEventGetAreaFlag(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sF1);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sF1);
     return t2.i.lo;
 }
 
-s32 fn_801EEED8(s32 arg0) {
+s32 AmvEventGetWatch(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sFB);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.sFB);
     return t2.i.lo != 0;
 }
 
-u32 fn_801EEF38(s32 arg0) {
+u32 AmvEventGetEvent(s32 arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.s102);
+    t2.v = IzHslNode_GetAttr(&x.v, lbl_803C6B18.s102);
     return t2.i.lo;
 }
 
-s32 fn_801EEF90(Obj80408A00 *arg0, void **arg1) {
+s32 fn_801EEF90(AmvEvent *arg0, void **arg1) {
 typedef union { u64 v; struct { s32 hi; u32 lo; } i; } Word;
-u64 fn_801EFA84(void *, void **);
-M2C_UNK fn_8037D0E8(void *, s32);
-u64 fn_803ADAB8(u64 *, void *);
+u64 AmvEventGetMod(void *, void **);
+M2C_UNK IzFree(void *, s32);
+u64 IzHslNode_GetAttr(u64 *, void *);
 extern StrPool_803C6B18 lbl_803C6B18;
-extern void *lbl_8056FC10;
+extern void *gIzEmptyString;
 Word x, t1, t2;
 void *ref;
 T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
 s32 key;
 key=(s32)(lbl_803C6B18.s109);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f54;
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) return arg0->f54;
 key=(s32)(lbl_803C6B18.s113);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f58;
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) return arg0->f58;
 key=(s32)(lbl_803C6B18.s11E);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f5C;
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) return arg0->f5C;
 key=(s32)(lbl_803C6B18.s12B);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f60;
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) return arg0->f60;
 if (!(void*)arg0->f40) return 0;
 if(p) p->f8 += 1;
 ref=p;
-t1.v=fn_801EFA84(arg0,&ref);
+t1.v=AmvEventGetMod(arg0,&ref);
 x=t1;
 p=(T_fn_801EE7A8_p *)ref;
-if(p && (p->f8-=1)==0) fn_8037D0E8(p,0);
-t2.v=fn_803ADAB8(&x.v,lbl_803C6B18.s96);
+if(p && (p->f8-=1)==0) IzFree(p,0);
+t2.v=IzHslNode_GetAttr(&x.v,lbl_803C6B18.s96);
 return arg0->f40_1[t2.i.lo];
 }
 
@@ -590,42 +590,42 @@ u8 fn_801EF138(S801EE7A8 *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_801EF154(Obj80408A00 *arg0, void **arg1) {
+void fn_801EF154(AmvEvent *arg0, void **arg1) {
 typedef union { u64 v; struct { s32 hi; u32 lo; } i; } Word;
-u64 fn_801EFA84(void *, void **);
-M2C_UNK fn_8037D0E8(void *, s32);
-u64 fn_803ADAB8(u64 *, void *);
+u64 AmvEventGetMod(void *, void **);
+M2C_UNK IzFree(void *, s32);
+u64 IzHslNode_GetAttr(u64 *, void *);
 extern StrPool_803C6B18 lbl_803C6B18;
-extern void *lbl_8056FC10;
+extern void *gIzEmptyString;
 Word x, t1, t2;
 void *ref;
 T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
 s32 key;
 key=(s32)(lbl_803C6B18.s109);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f54>100) arg0->f54=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) { if (++arg0->f54>100) arg0->f54=100; return; }
 key=(s32)(lbl_803C6B18.s113);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f58>100) arg0->f58=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) { if (++arg0->f58>100) arg0->f58=100; return; }
 key=(s32)(lbl_803C6B18.s11E);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f5C>100) arg0->f5C=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) { if (++arg0->f5C>100) arg0->f5C=100; return; }
 key=(s32)(lbl_803C6B18.s12B);
-if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f60>100) arg0->f60=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)gIzEmptyString, key)) { if (++arg0->f60>100) arg0->f60=100; return; }
 if(p) p->f8 += 1;
 ref=p;
-t1.v=fn_801EFA84(arg0,&ref);
+t1.v=AmvEventGetMod(arg0,&ref);
 x=t1;
 p=(T_fn_801EE7A8_p *)ref;
-if(p && (p->f8-=1)==0) fn_8037D0E8(p,0);
-t2.v=fn_803ADAB8(&x.v,lbl_803C6B18.s96);
+if(p && (p->f8-=1)==0) IzFree(p,0);
+t2.v=IzHslNode_GetAttr(&x.v,lbl_803C6B18.s96);
 arg0->f40_1[t2.i.lo]++;
 }
 
 void fn_801EF350(S801EE7A8 *arg0, s32 arg1, s32 arg2) {
-M2C_UNK fn_803AD26C(void *);
-u64 fn_803AD5E0(s32,s32);
-u64 fn_803ADAB8(u64 *,void *);
-s32 fn_803AD4A0(u64 *);
-u64 fn_801EF9A0(s32, s32);
-u32 fn_801EFBF8(S801EE7A8 *, Word *);
+M2C_UNK IzHslNode_Init(void *);
+u64 IzHslNode_GetChild(s32,s32);
+u64 IzHslNode_GetAttr(u64 *,void *);
+s32 IzHslNode_GetChildCount(u64 *);
+u64 AmvEventGetArea(s32, s32);
+u32 AmvEventGetCon(S801EE7A8 *, Word *);
 s32 fn_801F0184(s32, s32, s32);
 M2C_UNK fn_801E7B1C(s32, s32, s32);
 extern StrPool_803C6B18 lbl_803C6B18;
@@ -638,30 +638,30 @@ s32 j;
 s32 bestPrio;
 s32 found;
 s32 id;
-fn_803AD26C(&list); fn_803AD26C(&group); fn_803AD26C(&item); fn_803AD26C(&best);
-t1.v=fn_801EF9A0((s32)arg0,arg1); list=t1;
-for(i=0;i<fn_803AD4A0(&list.v);i++){
-t2.v=fn_803AD5E0((s32)&list,i); group=t2;
+IzHslNode_Init(&list); IzHslNode_Init(&group); IzHslNode_Init(&item); IzHslNode_Init(&best);
+t1.v=AmvEventGetArea((s32)arg0,arg1); list=t1;
+for(i=0;i<IzHslNode_GetChildCount(&list.v);i++){
+t2.v=IzHslNode_GetChild((s32)&list,i); group=t2;
 bestPrio=-1;
 found=0;
-for(j=0;j<fn_803AD4A0(&group.v);j++){
-t3.v=fn_803AD5E0((s32)&group,j); item=t3;
+for(j=0;j<IzHslNode_GetChildCount(&group.v);j++){
+t3.v=IzHslNode_GetChild((s32)&group,j); item=t3;
 ok=0; better=0; inRange=0;
-t4.v=fn_803ADAB8(&item.v,lbl_803C6B18.s85);
+t4.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s85);
 if(t4.i.lo<=arg2){
-t5.v=fn_803ADAB8(&item.v,lbl_803C6B18.s8C);
+t5.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s8C);
 if(t5.i.lo>=arg2) inRange=1;
 }
 if(inRange){
-t6.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);
+t6.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s91);
 if(t6.i.lo>bestPrio) better=1;
 }
 if(better){
 copy=item;
-if(fn_801EFBF8(arg0,&copy)==1) ok=1;
+if(AmvEventGetCon(arg0,&copy)==1) ok=1;
 }
 if(ok){
-t7.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);
+t7.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s91);
 bestPrio=t7.i.lo;
 found=1;
 best=item;
@@ -669,28 +669,28 @@ best=item;
 }
 go=0;
 if(found){
-t8.v=fn_803ADAB8(&best.v,lbl_803C6B18.sA0);
+t8.v=IzHslNode_GetAttr(&best.v,lbl_803C6B18.sA0);
 if(t8.i.lo==2) go=1;
 }
 if(go){
-t9.v=fn_803ADAB8(&group.v,lbl_803C6B18.s7E);
+t9.v=IzHslNode_GetAttr(&group.v,lbl_803C6B18.s7E);
 id=fn_801F0184((s32)arg0,arg1,t9.i.lo);
-t10.v=fn_803ADAB8(&best.v,lbl_803C6B18.s139);
+t10.v=IzHslNode_GetAttr(&best.v,lbl_803C6B18.s139);
 fn_801E7B1C(arg0->f34,t10.i.lo,id);
 }
 }
 }
 
 s32 fn_801EF58C(S801EE7A8 *arg0, s32 arg1) {
-u32 fn_801EFBF8(S801EE7A8 *,Word *);
-M2C_UNK fn_803AD26C(void *);
-u64 fn_803AD5E0(s32,s32);
-u64 fn_803ADAB8(u64 *,void *);
-s32 fn_803AD4A0(u64 *);
-u64 fn_801EF9A0(s32,s32);
+u32 AmvEventGetCon(S801EE7A8 *,Word *);
+M2C_UNK IzHslNode_Init(void *);
+u64 IzHslNode_GetChild(s32,s32);
+u64 IzHslNode_GetAttr(u64 *,void *);
+s32 IzHslNode_GetChildCount(u64 *);
+u64 AmvEventGetArea(s32,s32);
 s32 fn_801F0184(s32,s32,s32);
-M2C_UNK fn_800A6B68(Variant *,s32,s32);
-M2C_UNK fn_8037D0E8(void *,s32);
+M2C_UNK ScrReadFlag(Variant *,s32,s32);
+M2C_UNK IzFree(void *,s32);
 extern StrPool_803C6B18 lbl_803C6B18;
 Variant v;
 Word list,group,item,best;
@@ -705,26 +705,26 @@ s32 flags;
 s32 value;
 s32 kind;
 T_fn_801EE7A8_p *obj;
-fn_803AD26C(&list); fn_803AD26C(&group); fn_803AD26C(&item); fn_803AD26C(&best);
+IzHslNode_Init(&list); IzHslNode_Init(&group); IzHslNode_Init(&item); IzHslNode_Init(&best);
 flags=0;
-t1.v=fn_801EF9A0((s32)arg0,4);list=t1;
-for(i=0;i<fn_803AD4A0(&list.v);i++){
-t2.v=fn_803AD5E0((s32)&list,i);group=t2;
+t1.v=AmvEventGetArea((s32)arg0,4);list=t1;
+for(i=0;i<IzHslNode_GetChildCount(&list.v);i++){
+t2.v=IzHslNode_GetChild((s32)&list,i);group=t2;
 bestPrio=-1;found=0;
-t3.v=fn_803ADAB8(&group.v,lbl_803C6B18.s7E);
+t3.v=IzHslNode_GetAttr(&group.v,lbl_803C6B18.s7E);
 id=fn_801F0184((s32)arg0,4,t3.i.lo);
 if(id!=0x1F6 && id!=0x1F7)continue;
 {
-for(j=0;j<fn_803AD4A0(&group.v);j++){
-t4.v=fn_803AD5E0((s32)&group,j);item=t4;
+for(j=0;j<IzHslNode_GetChildCount(&group.v);j++){
+t4.v=IzHslNode_GetChild((s32)&group,j);item=t4;
 ok=0;better=0;inRange=0;
-t5.v=fn_803ADAB8(&item.v,lbl_803C6B18.s85);
-if(t5.i.lo<=arg1){t6.v=fn_803ADAB8(&item.v,lbl_803C6B18.s8C);if(t6.i.lo>=arg1)inRange=1;}
-if(inRange){t7.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);if(t7.i.lo>bestPrio)better=1;}
-if(better){copy=item;if(fn_801EFBF8(arg0, &copy)==1)ok=1;}
-if(ok){t8.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);bestPrio=t8.i.lo;found=1;best=item;}
+t5.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s85);
+if(t5.i.lo<=arg1){t6.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s8C);if(t6.i.lo>=arg1)inRange=1;}
+if(inRange){t7.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s91);if(t7.i.lo>bestPrio)better=1;}
+if(better){copy=item;if(AmvEventGetCon(arg0, &copy)==1)ok=1;}
+if(ok){t8.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s91);bestPrio=t8.i.lo;found=1;best=item;}
 }
-if(found){t9.v=fn_803ADAB8(&best.v,lbl_803C6B18.s139);
+if(found){t9.v=IzHslNode_GetAttr(&best.v,lbl_803C6B18.s139);
 kind=t9.i.lo;
 if(id==0x1F6 && kind==10)flags|=1;
 if(id==0x1F7 && kind==11)flags|=2;
@@ -732,29 +732,29 @@ if(id==0x1F7 && kind==11)flags|=2;
 }
 }
 if(arg0->f44==20){
-fn_800A6B68(&v,4,0);
+ScrReadFlag(&v,4,0);
 if(v.type==0)value=v.value.i;else if(v.type==1)value=(s32)v.value.f;else value=0;
 value=-(value==0);
 flags=(flags|3)&value;
-if(&v.obj!=NULL){obj=(T_fn_801EE7A8_p *)v.obj;if(obj && (obj->f8-=1)==0)fn_8037D0E8(obj,0);}
+if(&v.obj!=NULL){obj=(T_fn_801EE7A8_p *)v.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 }
 return flags;
 }
 
 void fn_801EF864(S801EE7A8 *arg0,u8 *arg1) {
-s32 size=fn_801EEF38((s32)arg0);
+s32 size=AmvEventGetEvent((s32)arg0);
 s32 i;
 for(i=0;i<size;i++) arg0->f40[i]=arg1[i];
 }
-u64 fn_801EF9A0(s32 arg0, s32 arg1) {
+u64 AmvEventGetArea(s32 arg0, s32 arg1) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
-    M2C_UNK fn_803AD26C(void *);
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803ADAB8(u64 *, void *);
-    s32 fn_803AD4A0(u64 *);
+    M2C_UNK IzHslNode_Init(void *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetAttr(u64 *, void *);
+    s32 IzHslNode_GetChildCount(u64 *);
     extern StrPool_803C6B18 lbl_803C6B18;
     Word list;
     Word item;
@@ -764,15 +764,15 @@ u64 fn_801EF9A0(s32 arg0, s32 arg1) {
     Word t3;
     s32 i;
 
-    fn_803AD26C(&list);
-    fn_803AD26C(&item);
-    fn_803AD26C(&result);
-    t1.v = fn_803AD5E0(arg0 + 0x48, 0);
+    IzHslNode_Init(&list);
+    IzHslNode_Init(&item);
+    IzHslNode_Init(&result);
+    t1.v = IzHslNode_GetChild(arg0 + 0x48, 0);
     list = t1;
-    for (i = 0; i < fn_803AD4A0(&list.v); i++) {
-        t2.v = fn_803AD5E0((s32) &list, i);
+    for (i = 0; i < IzHslNode_GetChildCount(&list.v); i++) {
+        t2.v = IzHslNode_GetChild((s32) &list, i);
         item = t2;
-        t3.v = fn_803ADAB8(&item.v, lbl_803C6B18.s78);
+        t3.v = IzHslNode_GetAttr(&item.v, lbl_803C6B18.s78);
         if (arg1 + 1 == t3.i.lo) {
             return item.v;
         }
@@ -780,41 +780,41 @@ u64 fn_801EF9A0(s32 arg0, s32 arg1) {
     return result.v;
 }
 
-u64 fn_801EFA84(void *arg0, void **arg1) {
+u64 AmvEventGetMod(void *arg0, void **arg1) {
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
-M2C_UNK fn_803AD26C(void *);
-u64 fn_803AD5E0(s32,s32);
-u64 fn_803ADAB8(u64 *,void *);
-s32 fn_803AD4A0(u64 *);
+M2C_UNK IzHslNode_Init(void *);
+u64 IzHslNode_GetChild(s32,s32);
+u64 IzHslNode_GetAttr(u64 *,void *);
+s32 IzHslNode_GetChildCount(u64 *);
 s32 strcmp(s32,s32);
 extern StrPool_803C6B18 lbl_803C6B18;
-extern void *lbl_8056FC10;
+extern void *gIzEmptyString;
 Word list, group, entries, item, result;
 Word t1,t2,t3,t4,t5;
 s32 i,j,k;
 s32 str;
-fn_803AD26C(&list); fn_803AD26C(&group); fn_803AD26C(&entries); fn_803AD26C(&item); fn_803AD26C(&result);
-t1.v=fn_803AD5E0((s32)arg0+0x48,0); list=t1;
-for(i=0;i<fn_803AD4A0(&list.v);i++){
-t2.v=fn_803AD5E0((s32)&list,i);group=t2;
-for(j=0;j<fn_803AD4A0(&group.v);j++){
-t3.v=fn_803AD5E0((s32)&group,j);entries=t3;
-for(k=0;k<fn_803AD4A0(&entries.v);k++){
-t4.v=fn_803AD5E0((s32)&entries,k);item=t4;
-t5.v=fn_803ADAB8(&item.v,lbl_803C6B18.s9B);
-str=*arg1 ? (s32)*arg1+0xC : (s32)lbl_8056FC10;
+IzHslNode_Init(&list); IzHslNode_Init(&group); IzHslNode_Init(&entries); IzHslNode_Init(&item); IzHslNode_Init(&result);
+t1.v=IzHslNode_GetChild((s32)arg0+0x48,0); list=t1;
+for(i=0;i<IzHslNode_GetChildCount(&list.v);i++){
+t2.v=IzHslNode_GetChild((s32)&list,i);group=t2;
+for(j=0;j<IzHslNode_GetChildCount(&group.v);j++){
+t3.v=IzHslNode_GetChild((s32)&group,j);entries=t3;
+for(k=0;k<IzHslNode_GetChildCount(&entries.v);k++){
+t4.v=IzHslNode_GetChild((s32)&entries,k);item=t4;
+t5.v=IzHslNode_GetAttr(&item.v,lbl_803C6B18.s9B);
+str=*arg1 ? (s32)*arg1+0xC : (s32)gIzEmptyString;
 if(StringEquals(t5.i.lo,str)) return item.v;
 }}}
 return result.v;
 }
 
-u32 fn_801EFBF8(S801EE7A8 *arg0, Word *arg1) {
-u64 fn_803AD5E0(s32,s32);
-u64 fn_803AD394(Word *);
-u64 fn_803ADAB8(u64 *,void *);
-M2C_UNK fn_800A6B68(Variant *,s32,s32);
-M2C_UNK fn_8009AE54(s32,Variant *);
-M2C_UNK fn_8037D0E8(void *,s32);
+u32 AmvEventGetCon(S801EE7A8 *arg0, Word *arg1) {
+u64 IzHslNode_GetChild(s32,s32);
+u64 IzHslNode_GetValue(Word *);
+u64 IzHslNode_GetAttr(u64 *,void *);
+M2C_UNK ScrReadFlag(Variant *,s32,s32);
+M2C_UNK ScrValue_Assign(s32,Variant *);
+M2C_UNK IzFree(void *,s32);
 extern StrPool_803C6B18 lbl_803C6B18;
 Variant v,v0,v1,v2;
 Word w1,t1,w2,t2,w3,t3,w4,t4,entry;
@@ -826,36 +826,36 @@ v.value.i=0;
 v.type=0;
 result=1;
 i=0;
-while(entry.v=fn_803ADAB8((u64 *)arg1,lbl_803C6B18.s13E),i<entry.i.lo){
-t1.v=fn_803AD5E0((s32)arg1,i*4);
-w1.v=fn_803AD394(&t1);
+while(entry.v=IzHslNode_GetAttr((u64 *)arg1,lbl_803C6B18.s13E),i<entry.i.lo){
+t1.v=IzHslNode_GetChild((s32)arg1,i*4);
+w1.v=IzHslNode_GetValue(&t1);
 val=w1.i.lo;
-t2.v=fn_803AD5E0((s32)arg1,i*4+1);
-w2.v=fn_803AD394(&t2);
+t2.v=IzHslNode_GetChild((s32)arg1,i*4+1);
+w2.v=IzHslNode_GetValue(&t2);
 cond=w2.i.lo;
-t3.v=fn_803AD5E0((s32)arg1,i*4+2);
-w3.v=fn_803AD394(&t3);
+t3.v=IzHslNode_GetChild((s32)arg1,i*4+2);
+w3.v=IzHslNode_GetValue(&t3);
 operand=w3.i.lo;
-t4.v=fn_803AD5E0((s32)arg1,i*4+3);
-w4.v=fn_803AD394(&t4);
+t4.v=IzHslNode_GetChild((s32)arg1,i*4+3);
+w4.v=IzHslNode_GetValue(&t4);
 mode=w4.i.lo;
 major=val/1000;
 val=val%1000;
 switch(major){
 case 0:
-fn_800A6B68(&v0,0,val);
-fn_8009AE54((s32)&v,&v0);
-if(&v0.obj!=NULL){obj=(T_fn_801EE7A8_p *)v0.obj;if(obj && (obj->f8-=1)==0)fn_8037D0E8(obj,0);}
+ScrReadFlag(&v0,0,val);
+ScrValue_Assign((s32)&v,&v0);
+if(&v0.obj!=NULL){obj=(T_fn_801EE7A8_p *)v0.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 break;
 case 1:
-fn_800A6B68(&v1,1,val);
-fn_8009AE54((s32)&v,&v1);
-if(&v1.obj!=NULL){obj=(T_fn_801EE7A8_p *)v1.obj;if(obj && (obj->f8-=1)==0)fn_8037D0E8(obj,0);}
+ScrReadFlag(&v1,1,val);
+ScrValue_Assign((s32)&v,&v1);
+if(&v1.obj!=NULL){obj=(T_fn_801EE7A8_p *)v1.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 break;
 case 2:
-fn_800A6B68(&v2,4,val);
-fn_8009AE54((s32)&v,&v2);
-if(&v2.obj!=NULL){obj=(T_fn_801EE7A8_p *)v2.obj;if(obj && (obj->f8-=1)==0)fn_8037D0E8(obj,0);}
+ScrReadFlag(&v2,4,val);
+ScrValue_Assign((s32)&v,&v2);
+if(&v2.obj!=NULL){obj=(T_fn_801EE7A8_p *)v2.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 break;
 }
 switch(major){
@@ -885,7 +885,7 @@ case 2: if(result==1) goto done; break;
 i++;
 }
 done:
-if(&v.obj!=NULL){obj=(T_fn_801EE7A8_p *)v.obj;if(obj && (obj->f8-=1)==0)fn_8037D0E8(obj,0);}
+if(&v.obj!=NULL){obj=(T_fn_801EE7A8_p *)v.obj;if(obj && (obj->f8-=1)==0)IzFree(obj,0);}
 return result;
 }
 
@@ -893,21 +893,21 @@ s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2) {
     return arg2 + ((arg1 + 1) * 0x64);
 }
 
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80408A00[14] = {
-    0, 0, &fn_801EE31C, &fn_803ABC60,
-    &fn_803ABC64, &fn_801EE3FC, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *AmvEvent_vtbl[14] = {
+    0, 0, &AmvEvent_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &AmvEvent_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };  /* 0x80408A00 size 0x38 */
 
 __declspec(section ".rodata") unsigned char lbl_803C69B8[16] = "AM_EVENT_00.BIN";

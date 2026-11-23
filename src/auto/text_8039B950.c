@@ -1,7 +1,7 @@
 /* Functions from 0x8039B950 to 0x8039C770, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T8039BBA8_base020: object behind fn_8039BBA8:base020 (inferred from its accesses, s51) */
+/* T8039BBA8_base020: object behind IzLight_Update:base020 (inferred from its accesses, s51) */
 #define T8039BBA8_base020_MEMBERS \
     u8 p0[0xAC]; \
     u32 fAC; \
@@ -15,7 +15,7 @@
     u8 f178[0x10]; \
     u8 f188[0x10];
 typedef struct T8039BBA8_base020 { T8039BBA8_base020_MEMBERS } T8039BBA8_base020;
-/* T8039BBA8_base678: object behind fn_8039BBA8:base678 (lbl_8056E678) */
+/* T8039BBA8_base678: object behind IzLight_Update:base678 (lbl_8056E678) */
 typedef struct T8039BBA8_base678 {
     u8 p0[0x78];
     u8 f78[0x10];
@@ -32,11 +32,11 @@ typedef struct Color4f {
     f32 b;
     f32 a;
 } Color4f;
-/* T_lbl_8056E5B8 (lbl_8056E5B8, returned by fn_8039C074): twelve RGBA colour registers */
+/* T_lbl_8056E5B8 (lbl_8056E5B8, returned by IzColorMod_GetState): twelve RGBA colour registers */
 struct T_lbl_8056E5B8 {
     Color4f reg[12];
 };
-/* S8039BFA8: first parameter of fn_8039BFA8, fn_8039BFD8, fn_8039C008, fn_8039C038 */
+/* S8039BFA8: first parameter of IzColorMod_SetOverride0, IzColorMod_SetOverride2, IzColorMod_SetAdd0, IzColorMod_SetAdd2 */
 #define S8039BFA8_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -85,16 +85,16 @@ typedef struct T_fn_8039BBA8_p31 {
 extern s32 lbl_8056E020[];
 extern T_lbl_8056E4A0 lbl_8056E4A0;
 
-f32 fn_8039DF20(f32);
+f32 IzFSqrt(f32);
 
-void fn_803A1240(f32 *, const f32 *, const f32 *);
-void fn_803A12B0(f32 *, const f32 *, f32);
+void IzVec_Sub(f32 *, const f32 *, const f32 *);
+void IzVec_Scale(f32 *, const f32 *, f32);
 
 extern u8 lbl_8056E678[];
 
 /* .rodata 0x803DB588-0x80htDefault tables of fn_8039... follow) */
 
-M2C_UNK fn_8039B2D0(M2C_UNK arg0);
+M2C_UNK IzRState_Invalidate(M2C_UNK arg0);
 
 typedef void Ret8039BBA8;
 
@@ -103,9 +103,9 @@ typedef void Ret8039BBA8;
     static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 
-void fn_8039B950(void) {
+void IzLight_Init(void) {
     extern s32 lbl_8056E020[];
-    void fn_8039EBFC();
+    void IzStdMemcpy();
     u8 *d;
     s32 j;
     T_lbl_8056E020 *p = (T_lbl_8056E020 *)lbl_8056E020;
@@ -125,28 +125,28 @@ void fn_8039B950(void) {
     q[7] = lightDefaultB8039[3];
     d = p->f108;
     for (i = 0; i < 3; i++) {
-        fn_8039EBFC(d, lightDefaultC8039, 0x20);
+        IzStdMemcpy(d, lightDefaultC8039, 0x20);
         d += 0x20;
     }
     d = (u8 *)&p->f108[96];
     for (j = 0; j < 8; j++) {
-        fn_8039EBFC(d, lightDefaultD8039, 0x50);
+        IzStdMemcpy(d, lightDefaultD8039, 0x50);
         d += 0x50;
     }
-    fn_8039B2D0(0x10);
+    IzRState_Invalidate(0x10);
 }
 
-void fn_8039BA48(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+void IzLight_Invalidate(void) {
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
 
-    fn_8039B2D0(0x10);
+    IzRState_Invalidate(0x10);
 }
 
-void fn_8039BA50(s32 arg0, s8 *arg1) {
+void IzLight_Set(s32 arg0, s8 *arg1) {
     extern s32 lbl_8056E020[];
-    void fn_8039EBFC();
-    void fn_803A0C68();
-    void fn_803A1010();
+    void IzStdMemcpy();
+    void IzVec4_Copy();
+    void IzVec_Copy();
     struct Pair {
         u8 a[0x10];
         u8 b[0x10];
@@ -155,16 +155,16 @@ void fn_8039BA50(s32 arg0, s8 *arg1) {
     u32 index;
 
     if (arg0 == 2) {
-        fn_803A0C68(base + 0xE8, arg1 + 0x30);
+        IzVec4_Copy(base + 0xE8, arg1 + 0x30);
     } else if (arg0 == 3) {
-        fn_803A0C68(base + 0xF8, arg1 + 0x30);
+        IzVec4_Copy(base + 0xF8, arg1 + 0x30);
     } else {
         index = arg0 - 4;
         if (index <= 2) {
-            fn_803A1010(((struct Pair *)(base + 0x108))[index].a, arg1);
-            fn_803A0C68(((struct Pair *)(base + 0x108))[index].b, arg1 + 0x30);
+            IzVec_Copy(((struct Pair *)(base + 0x108))[index].a, arg1);
+            IzVec4_Copy(((struct Pair *)(base + 0x108))[index].b, arg1 + 0x30);
         } else {
-            fn_8039EBFC(base + (arg0 - 7) * 0x50 + 0x168, arg1, 0x50);
+            IzStdMemcpy(base + (arg0 - 7) * 0x50 + 0x168, arg1, 0x50);
         }
     }
     {
@@ -173,7 +173,7 @@ void fn_8039BA50(s32 arg0, s8 *arg1) {
     }
 }
 
-void fn_8039BB28(s32 arg0, s32 arg1) {
+void IzLight_Enable(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
     s32 *p = lbl_8056E020;
     s32 mask = 1 << arg0;
@@ -186,7 +186,7 @@ void fn_8039BB28(s32 arg0, s32 arg1) {
     p[0xB0 / 4] |= mask;
 }
 
-void fn_8039BB6C(s32 arg0) {
+void IzLight_EnableAll(s32 arg0) {
     extern s32 lbl_8056E020[];
     s32 var_r4;
     s32 *p = lbl_8056E020;
@@ -205,20 +205,20 @@ void fn_8039BB6C(s32 arg0) {
 static inline u8 *LightSlot8039BBA8(T8039BBA8_base678 *base, s32 n) { return base->f98 + (n << 5); }
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-Ret8039BBA8 fn_8039BBA8(void *arg0) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
-    f32 fn_8039DF20(f32);
-    void fn_8039E528(void *, const void *);
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    void fn_8039E750();
-    void fn_8039EBFC();
-    void fn_803A0C68(void *, const void *);
-    void fn_803A1010(M2C_UNK, M2C_UNK);
-    f32 fn_803A10FC(const f32 *, const f32 *);
-    void fn_803A1240(f32 *, const f32 *, const f32 *);
-    void fn_803A12B0(f32 *, const f32 *, f32);
+Ret8039BBA8 IzLight_Update(void *arg0) {
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
+    f32 IzFSqrt(f32);
+    void IzMtx_GetTrans(void *, const void *);
+    M2C_UNK IzMtx_MultVec(f32 *, s32, f32 *);
+    void IzMtx_MultVecRot();
+    void IzStdMemcpy();
+    void IzVec4_Copy(void *, const void *);
+    void IzVec_Copy(M2C_UNK, M2C_UNK);
+    f32 IzVec_Dot(const f32 *, const f32 *);
+    void IzVec_Sub(f32 *, const f32 *, const f32 *);
+    void IzVec_Scale(f32 *, const f32 *, f32);
     extern u8 lbl_8056E678[];
-    extern u8 lbl_8056EA90[];
+    extern u8 gIzViewMtx[];
     extern const u8 lbl_803DB7D0[];
     extern const f32 lbl_80575A68;
     T_fn_8039BBA8_p31 *p31;
@@ -254,17 +254,17 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     if (base020->fB0 & 4) {
         base020->fB0 &= ~4;
         if (base020->fAC & 4) {
-            fn_803A0C68(base678->f78, base020->fE8);
+            IzVec4_Copy(base678->f78, base020->fE8);
         } else {
-            fn_803A0C68(base678->f78, lightDefaultA8039);
+            IzVec4_Copy(base678->f78, lightDefaultA8039);
         }
     }
     if (base020->fB0 & 8) {
         base020->fB0 &= ~8;
         if (base020->fAC & 8) {
-            fn_803A0C68(base678->f88, base020->fF8);
+            IzVec4_Copy(base678->f88, base020->fF8);
         } else {
-            fn_803A0C68(base678->f88, lightDefaultB8039);
+            IzVec4_Copy(base678->f88, lightDefaultB8039);
         }
     }
     p20 = base020->f108;
@@ -279,8 +279,8 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     for (; k < 3; k++, bits >>= 1, mask1 <<= 1) {
         if (base020->fAC & mask1) {
             if (bits & 1) {
-                fn_8039E750(p21, lbl_8056EA90, p20);
-                fn_803A0C68(p23, p22);
+                IzMtx_MultVecRot(p21, gIzViewMtx, p20);
+                IzVec4_Copy(p23, p22);
             }
             p21 += 0x20;
             p23 += 0x20;
@@ -308,14 +308,14 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
                 u32 type = (u8) p31->fC;
                 if (type == 0x12) {
                     if (n < 3 && (base020->fAC & mask)) {
-                        fn_8039E528(sp38, base020->fB4);
-                        fn_8039E5C8(sp28, (s32) lbl_8056EA90, &p31->f10);
-                        fn_803A1240(sp18, sp28, sp38);
-                        f30 = fn_803A10FC(sp18, sp18);
+                        IzMtx_GetTrans(sp38, base020->fB4);
+                        IzMtx_MultVec(sp28, (s32) gIzViewMtx, &p31->f10);
+                        IzVec_Sub(sp18, sp28, sp38);
+                        f30 = IzVec_Dot(sp18, sp18);
                         if (f30 < p31->f2C) {
-                            f29 = lbl_80575A68 / fn_8039DF20(f30);
-                            fn_803A12B0(sp18, sp18, f29);
-                            fn_803A0C68(sp8, p31->f30);
+                            f29 = lbl_80575A68 / IzFSqrt(f30);
+                            IzVec_Scale(sp18, sp18, f29);
+                            IzVec4_Copy(sp8, p31->f30);
                             f4 = p31->f28;
                             if (f30 > f4) {
                                 f3 = f4 * (f29 * f29);
@@ -323,8 +323,8 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
                                 sp8[1] *= f3;
                                 sp8[2] *= f3;
                             }
-                            fn_803A1010((M2C_UNK) p30, (M2C_UNK) sp18);
-                            fn_803A0C68(p29, sp8);
+                            IzVec_Copy((M2C_UNK) p30, (M2C_UNK) sp18);
+                            IzVec4_Copy(p29, sp8);
                             p30 += 0x20;
                             p29 += 0x20;
                             n += 1;
@@ -334,9 +334,9 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
                     s32 bit = 1 << (0xF - i);
                     if (base020->fAC & mask) {
                         p15->f28 |= bit;
-                        fn_8039EBFC(p27, p28, 0x30);
-                        fn_8039E750(p26, lbl_8056EA90, p31);
-                        fn_8039E5C8((f32 *) p24, (s32) lbl_8056EA90, (f32 *) p25);
+                        IzStdMemcpy(p27, p28, 0x30);
+                        IzMtx_MultVecRot(p26, gIzViewMtx, p31);
+                        IzMtx_MultVec((f32 *) p24, (s32) gIzViewMtx, (f32 *) p25);
                         p22b->f104 = p23b->f174;
                     } else {
                         p15->f28 &= ~bit;
@@ -356,72 +356,72 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
             p25 += 0x50;
             p23b = (T_lbl_8056E020 *)p23b->f50;
         }
-        fn_8039B2D0(1);
+        IzRState_Invalidate(1);
     }
     for (p15 = (T_lbl_8056E4A0 *)LightSlot8039BBA8(base678, n); n < 3; n++) {
-        fn_8039EBFC(p15, lightDefaultC8039, 0x20);
+        IzStdMemcpy(p15, lightDefaultC8039, 0x20);
         p15 = (T_lbl_8056E4A0 *)p15->f20;
     }
-    fn_8039B2D0(0x10);
+    IzRState_Invalidate(0x10);
 }
 
-M2C_UNK fn_8039BF84(s32 arg0) {
-    void fn_8039E270(void);
+M2C_UNK IzLight_SetViewMtx(s32 arg0) {
+    void IzMtx_Copy(void);
     extern s32 lbl_8056E020[];
     u8 *p = (u8 *)lbl_8056E020;
 
-    ((void (*)(u8 *, s32))fn_8039E270)(p + 0xB4, arg0);
+    ((void (*)(u8 *, s32))IzMtx_Copy)(p + 0xB4, arg0);
 }
 void fn_8039BF98(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
 
-    fn_8039B2D0(8);
+    IzRState_Invalidate(8);
 }
 
 void fn_8039BFA0(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
 
-    fn_8039B2D0(8);
+    IzRState_Invalidate(8);
 }
 
-void fn_8039BFA8(const S8039BFA8 *arg0) {
+void IzColorMod_SetOverride0(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
     lbl_8056E5B8.reg[0].r = arg0->f0;
     lbl_8056E5B8.reg[0].g = arg0->f4;
     lbl_8056E5B8.reg[0].b = arg0->f8;
     lbl_8056E5B8.reg[0].a = arg0->fC;
-    fn_8039B2D0(8);
+    IzRState_Invalidate(8);
 }
 
-void fn_8039BFD8(const S8039BFA8 *arg0) {
+void IzColorMod_SetOverride2(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
     lbl_8056E5B8.reg[2].r = arg0->f0;
     lbl_8056E5B8.reg[2].g = arg0->f4;
     lbl_8056E5B8.reg[2].b = arg0->f8;
     lbl_8056E5B8.reg[2].a = arg0->fC;
-    fn_8039B2D0(8);
+    IzRState_Invalidate(8);
 }
 
-void fn_8039C008(const S8039BFA8 *arg0) {
+void IzColorMod_SetAdd0(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
     lbl_8056E5B8.reg[8].r = arg0->f0;
     lbl_8056E5B8.reg[8].g = arg0->f4;
     lbl_8056E5B8.reg[8].b = arg0->f8;
     lbl_8056E5B8.reg[8].a = arg0->fC;
-    fn_8039B2D0(8);
+    IzRState_Invalidate(8);
 }
 
-void fn_8039C038(const S8039BFA8 *arg0) {
+void IzColorMod_SetAdd2(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
     lbl_8056E5B8.reg[10].r = arg0->f0;
     lbl_8056E5B8.reg[10].g = arg0->f4;
     lbl_8056E5B8.reg[10].b = arg0->f8;
     lbl_8056E5B8.reg[10].a = arg0->fC;
-    fn_8039B2D0(8);
+    IzRState_Invalidate(8);
 }
 
 T_lbl_8056E4A0 *fn_8039C068(void) {
@@ -430,17 +430,17 @@ T_lbl_8056E4A0 *fn_8039C068(void) {
     return &lbl_8056E4A0;
 }
 
-T_lbl_8056E5B8 *fn_8039C074(void) {
+T_lbl_8056E5B8 *IzColorMod_GetState(void) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
     return &lbl_8056E5B8;
 }
 
-void fn_8039C080(Color4f *out, Color4f *input) {
- T_lbl_8056E4A0 *fn_8039C068(void); T_lbl_8056E5B8 *fn_8039C074(void);
+void IzColorMod_Apply0(Color4f *out, Color4f *input) {
+ T_lbl_8056E4A0 *fn_8039C068(void); T_lbl_8056E5B8 *IzColorMod_GetState(void);
  Color4f u, v, t, w;
  s32 flags=((s32)fn_8039C068()->f3C);
- Color4f *p=fn_8039C074()->reg;
+ Color4f *p=IzColorMod_GetState()->reg;
  out->r=(flags&1?p:input)->r;
  out->g=(flags&1?p:input)->g;
  out->b=(flags&1?p:input)->b;
@@ -456,9 +456,9 @@ void fn_8039C080(Color4f *out, Color4f *input) {
  }
 }
 
-void fn_8039C23C(Color4f *out, Color4f *in) {
+void IzColorMod_Apply1(Color4f *out, Color4f *in) {
  u32 flags=fn_8039C068()->f3C;
- T_lbl_8056E5B8 *state =fn_8039C074();
+ T_lbl_8056E5B8 *state =IzColorMod_GetState();
  Color4f mul, add, tempMul, tempAdd;
  out->r=(flags&0x10 ? &state->reg[1]:in)->r;
  out->g=(flags&0x10 ? &state->reg[1]:in)->g;
@@ -484,12 +484,12 @@ tempMul.a=out->a*state->reg[5].a;
  }
 }
 
-void fn_8039C3F8(f32 *out, f32 *input) {
+void IzColorMod_Apply2(f32 *out, f32 *input) {
 T_lbl_8056E4A0 *fn_8039C068(void);
-T_lbl_8056E5B8 *fn_8039C074(void);
+T_lbl_8056E5B8 *IzColorMod_GetState(void);
 Color4f mul, add;
 u32 flags = fn_8039C068()->f3C;
-T_lbl_8056E5B8 *state = fn_8039C074();
+T_lbl_8056E5B8 *state = IzColorMod_GetState();
 out[0] = (flags & 0x100 ? &state->reg[2].r:input)[0];
 out[1] = (flags & 0x100 ? &state->reg[2].r:input)[1];
 out[2] = (flags & 0x100 ? &state->reg[2].r:input)[2];
@@ -514,11 +514,11 @@ add=temp;
 }
 }
 
-void fn_8039C5B4(Color4f *out, Color4f *in) {
+void IzColorMod_Apply3(Color4f *out, Color4f *in) {
     Color4f mul, add;
     Color4f tmpMul, tmpAdd;
     u32 flags = fn_8039C068()->f3C;
-    T_lbl_8056E5B8 *state = fn_8039C074();
+    T_lbl_8056E5B8 *state = IzColorMod_GetState();
     out->r = (flags & 0x1000 ? &state->reg[3] : in)->r;
     out->g = (flags & 0x1000 ? &state->reg[3] : in)->g;
     out->b = (flags & 0x1000 ? &state->reg[3] : in)->b;
@@ -541,24 +541,24 @@ void fn_8039C5B4(Color4f *out, Color4f *in) {
     }
 }
 
-void fn_8039E270();
+void IzMtx_Copy();
 
-void fn_8039E528(void *arg0, const void *arg1);
+void IzMtx_GetTrans(void *arg0, const void *arg1);
 
-M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
+M2C_UNK IzMtx_MultVec(f32 *arg0, s32 mtx, f32 *arg2);
 
-void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2);
+void IzMtx_MultVecRot(f32 *arg0, f32 *arg1, f32 *arg2);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
-void fn_803A0C68(void *arg0, const void *arg1);
+void IzVec4_Copy(void *arg0, const void *arg1);
 
-void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1);
+void IzVec_Copy(M2C_UNK arg0, M2C_UNK arg1);
 
-f32 fn_803A10FC(const f32 *arg0, const f32 *arg1);
+f32 IzVec_Dot(const f32 *arg0, const f32 *arg1);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 #pragma force_active on
 const f32 lbl_80575A68 = 1.0f;  /* the 4 bytes after it are the padding before the next file's 8-aligned .sdata2 */  /* 0x80575A68 size 0x8 */

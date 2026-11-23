@@ -1,11 +1,11 @@
 #ifndef VBASE803B_H
 #define VBASE803B_H
 /* A class family whose objects carry a virtual base (C++, compiled in the game's cplusplus-on regions).
-   VBase803B (vtable lbl_8043A0E0, destructor fn_803B1F90) is 0x160 bytes before its virtual-base displacement
+   VBase803B (vtable MlSfdControl_vtbl, destructor MlSfdControl_dtor) is 0x160 bytes before its virtual-base displacement
    word. Its virtual derived classes:
-     Obj803B0058  vtable lbl_80439FD0, VBase803B at 0x50, destructor fn_803B01F0 (auto/text_803B0058.cpp)
-     Obj803B0DFC  vtable lbl_8043A098, VBase803B at 0x18, destructor fn_803B14DC (auto/text_803B0DFC.cpp)
-     Obj803B0BC0 : Obj803B0058, Obj803B0DFC (at 0x50), vtable lbl_8043A020, VBase803B at 0x68,
+     Obj803B0058  vtable MlSfdDraw_vtbl, VBase803B at 0x50, destructor fn_803B01F0 (auto/text_803B0058.cpp)
+     Obj803B0DFC  vtable MlSfdWork_vtbl, VBase803B at 0x18, destructor fn_803B14DC (auto/text_803B0DFC.cpp)
+     Obj803B0BC0 : Obj803B0058, Obj803B0DFC (at 0x50), vtable MlSfdPlayer_vtbl, VBase803B at 0x68,
                   destructor fn_803B0CB4 (auto/text_803B0BC0.cpp)
    mwcc emits the virtual-base thunks (`this + *(this + 0x160) - delta`, game fn_803B0B70.., fn_803B0D68..,
    fn_803B1DDC) at the end of the file that defines a class's key function, base-class levels first and each
@@ -16,15 +16,15 @@
    names to the game's thunk names. */
 struct VBase803B_T {
     virtual ~VBase803B_T();
-    virtual void slot1();       /* fn_803B0058 */
+    virtual void slot1();       /* MlSfdBase_RequestDelete */
 };
 struct VBase803B_U : VBase803B_T {
     virtual void slot2();
 };
 struct VBase803B : VBase803B_U {
-    virtual ~VBase803B();       /* fn_803B1F90 */
-    virtual void slot3();       /* fn_803B26D4 */
-    virtual void slot4();       /* fn_803B256C */
+    virtual ~VBase803B();       /* MlSfdControl_dtor */
+    virtual void slot3();       /* MlSfdControl_Update */
+    virtual void slot4();       /* MlSfdControl_Stop */
     virtual s32 slot5();
     virtual s32 slot6();
     virtual s32 slot7(u32 arg1);

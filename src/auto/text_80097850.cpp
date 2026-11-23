@@ -1,8 +1,8 @@
 /* Functions from 0x80097850 to 0x8009802C, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAD80.h"
-#include "cls/Obj803EAD30.h"
-#include "cls/Obj803EC450.h"
+#include "cls/MrsResObject.h"
+#include "cls/MrsResource.h"
+#include "cls/GnuParts.h"
 
 typedef struct Str803B8890 {
     /* 0x000 */ char s0[0x14]; /* "[Effect]No Resource" */
@@ -13,17 +13,17 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80097AA4: first parameter of fn_80097AA4, fn_80097CA4, fn_80097D38 (merged) */
+/* S80097AA4: first parameter of MrsEffectObj_speed, MrsEffectObj_creation, MrsEffectObj_isend (merged) */
 typedef struct S80097AA4 {
     u8 p0[0x1C];
     struct S80097AA4_f1C *f1C;
 } S80097AA4;
-/* S80097D28: first parameter of fn_80097D28 */
+/* S80097D28: first parameter of MrsEffectObj_getstatus */
 #define S80097D28_MEMBERS \
     u8 p0[0x28]; \
     s32 f28;
 typedef struct S80097D28 { S80097D28_MEMBERS } S80097D28;
-/* S80097D30: first parameter of fn_80097D30 */
+/* S80097D30: first parameter of MrsEffectObj_getid */
 #define S80097D30_MEMBERS \
     u8 p0[0x24]; \
     s32 f24;
@@ -75,9 +75,9 @@ struct T_80097850_7 { T_80097850_7_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct { u32 a, b, c; } Ptmf_80097F10;
 typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
-extern const Ent_80097F10 lbl_803EAE60[];
-extern u32 lbl_803EAF14[];
-extern u32 lbl_803EAF50[];
+extern const Ent_80097F10 MrsEffectObj_CommandTable[];
+extern u32 MrsEffectRes_vtbl[];
+extern u32 MrsEffectObj_vtbl[];
 
 struct QueryBase { u32 unk0; };
 struct QueryObj : QueryBase {
@@ -105,19 +105,19 @@ struct VObj : ObjBase {
     virtual void slot10();
     virtual void destroy();
 };
-void *fn_80097DE0(Obj803EAF14 *arg0, s32 arg1);
-M2C_UNK fn_800960FC(void *, s32);
-M2C_UNK fn_80017884(void *);
-void *fn_800978B4(Obj803EAF50 *arg0, s32 arg1);
-M2C_UNK fn_8000D810(void *);
-M2C_UNK fn_8009695C(void *, M2C_UNK);
+void *MrsEffectRes_dtor(MrsEffectRes *arg0, s32 arg1);
+M2C_UNK MrsResource_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
+void *fn_800978B4(MrsEffectObj *arg0, s32 arg1);
+M2C_UNK GnkDelete(void *);
+M2C_UNK MrsResObject_dtor(void *, M2C_UNK);
 
-void *fn_80097850(Obj803EAF50 *arg0) {
-    M2C_UNK fn_80096928(void *, s32);
+void *fn_80097850(MrsEffectObj *arg0) {
+    M2C_UNK MrsResObject_ctor(void *, s32);
 
-    ((M2C_UNK (*)(void *))fn_80096928)(arg0);
-    arg0->f10 = lbl_803EAF50;
-    arg0->f18 = (void *)lbl_803EAE60;
+    ((M2C_UNK (*)(void *))MrsResObject_ctor)(arg0);
+    arg0->f10 = MrsEffectObj_vtbl;
+    arg0->f18 = (void *)MrsEffectObj_CommandTable;
     arg0->f1C = 0;
     arg0->f20 = 0;
     arg0->f24 = -1;
@@ -125,34 +125,34 @@ void *fn_80097850(Obj803EAF50 *arg0) {
     return arg0;
 }
 
-void *fn_800978B4(Obj803EAF50 *arg0, s32 arg1) {
+void *fn_800978B4(MrsEffectObj *arg0, s32 arg1) {
 
     Obj *child;
 
     if (arg0 != NULL) {
         child = (Obj *)arg0->f1C;
-        arg0->f10 = lbl_803EAF50;
+        arg0->f10 = MrsEffectObj_vtbl;
         if (child != NULL) {
             delete child;
             arg0->f1C = 0;
         }
-        fn_8009695C(arg0, 0);
+        MrsResObject_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8000ED4C(const char *, ...);
-s32 fn_800AEC00(s32, s32, s32);
-s32 fn_8009794C(Obj803EAF50 *arg0, T_fn_8009794C_arg1 *arg1);
+void GnkErrorf(const char *, ...);
+s32 GnuEffectParts_Create(s32, s32, s32);
+s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1);
 extern Str803B8890 lbl_803B8890;
-s32 fn_8009794C(Obj803EAF50 *arg0, T_fn_8009794C_arg1 *arg1) {
+s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1) {
     Obj *child;
     s32 res;
     s32 id;
-    Obj803EC290 *obj;
+    GnuEffectParts *obj;
 
     child = (Obj *)arg0->f1C;
     if (child != NULL) {
@@ -162,25 +162,25 @@ s32 fn_8009794C(Obj803EAF50 *arg0, T_fn_8009794C_arg1 *arg1) {
     res = arg1->f8->f38;
     arg0->f20 = res;
     if (res == 0) {
-        fn_8000ED4C(lbl_803B8890.s0);
+        GnkErrorf(lbl_803B8890.s0);
         return 0;
     }
     id = arg1->fC;
     arg0->f24 = id;
-    obj = (Obj803EC290 *)fn_800AEC00(res, id, 0);
+    obj = (GnuEffectParts *)GnuEffectParts_Create(res, id, 0);
     arg0->f1C = obj;
     obj->f11C &= 0x7FFF;
     (arg0->f1C)->fF0 &= ~0x8000;
     return 1;
 }
 
-M2C_UNK fn_80096D40(s32,M2C_UNK,s32 *);
+M2C_UNK MrsResSlot_Command1(s32,M2C_UNK,s32 *);
 M2C_UNK fn_800AE038(s32,s32);
 
-s32 fn_80097A10(Obj803EAF50 *arg0, const T_fn_80097A10_arg1 *arg1) {
-    M2C_UNK fn_80096D40(s32, M2C_UNK, s32 *);
+s32 MrsEffectObj_put(MrsEffectObj *arg0, const T_fn_80097A10_arg1 *arg1) {
+    M2C_UNK MrsResSlot_Command1(s32, M2C_UNK, s32 *);
     M2C_UNK fn_800AE038(s32, s32);
-    s32 fn_800AEC00(s32, s32, M2C_UNK);
+    s32 GnuEffectParts_Create(s32, s32, M2C_UNK);
     s32 sp8;
     s32 temp_r0;
     s32 temp_r5;
@@ -191,16 +191,16 @@ s32 fn_80097A10(Obj803EAF50 *arg0, const T_fn_80097A10_arg1 *arg1) {
     if (temp_r5 != 0) {
         fn_800AE038(temp_r5, temp_r0);
     } else {
-        arg0->f1C = (Obj803EC290 *)(fn_800AEC00(arg0->f20, temp_r0, 0));
+        arg0->f1C = (GnuEffectParts *)(GnuEffectParts_Create(arg0->f20, temp_r0, 0));
     }
     if ((s32) arg1->f4 >= 2) {
         sp8 = arg1->fC;
-        fn_80096D40(arg0->f14, 3, &sp8);
+        MrsResSlot_Command1(arg0->f14, 3, &sp8);
     }
     return 1;
 }
 
-s32 fn_80097AA4(S80097AA4 *arg0, T_fn_80097AA4_arg1 *arg1) {
+s32 MrsEffectObj_speed(S80097AA4 *arg0, T_fn_80097AA4_arg1 *arg1) {
     S80097AA4_f1C *temp_r5;
 
     temp_r5 = arg0->f1C;
@@ -211,11 +211,11 @@ s32 fn_80097AA4(S80097AA4 *arg0, T_fn_80097AA4_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_80097AC8(Obj803EAF50 *arg0, T_fn_80097AC8_arg1 *arg1) {
+s32 MrsEffectObj_status(MrsEffectObj *arg0, T_fn_80097AC8_arg1 *arg1) {
 M2C_UNK fn_800AE038(s32,s32);
 M2C_UNK fn_800AE0E4(void *);
 extern Str803B8890 lbl_803B8890;
-Obj803EC290 *obj=arg0->f1C;
+GnuEffectParts *obj=arg0->f1C;
 s32 mode;
 if(!obj) return 0;
 mode=arg1->f8;
@@ -255,13 +255,13 @@ break;
 case 4:
 fn_800AE0E4(obj);
 break;
-default: fn_8000ED4C(lbl_803B8890.s14); return 0;
+default: GnkErrorf(lbl_803B8890.s14); return 0;
 }
 arg0->f28=arg1->f8;
 return 1;
 }
 
-s32 fn_80097CA4(S80097AA4 *arg0, T_fn_80097A10_arg1 *arg1) {
+s32 MrsEffectObj_creation(S80097AA4 *arg0, T_fn_80097A10_arg1 *arg1) {
     s32 v;
     QueryObj *obj;
     if (arg0->f1C == NULL) return 0;
@@ -276,65 +276,65 @@ s32 fn_80097CA4(S80097AA4 *arg0, T_fn_80097A10_arg1 *arg1) {
     if (obj != NULL) return obj->slot1(v);
     return 0;
 }
-s32 fn_80097D28(S80097D28 *arg0) {
+s32 MrsEffectObj_getstatus(S80097D28 *arg0) {
     return arg0->f28;
 }
 
-s32 fn_80097D30(S80097D30 *arg0) {
+s32 MrsEffectObj_getid(S80097D30 *arg0) {
     return arg0->f24;
 }
 
-s32 fn_80097D38(S80097AA4 *arg0) {
+s32 MrsEffectObj_isend(S80097AA4 *arg0) {
     u16 flag;
 
     flag = arg0->f1C->f11C & 0x8000;
     return flag == 0;
 }
 
-void *fn_80097D50(Obj803EAF14 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *fn_8001787C(s32, void *);
-    M2C_UNK fn_80096048(void *, s32, s32);
-    void *fn_800AE3C4(void *, void *, s32, s32);
+void *MrsEffectRes_ctor(MrsEffectRes *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *GnkTask_New(s32, void *);
+    M2C_UNK MrsResource_ctor(void *, s32, s32);
+    void *GnuEffectFile_ctor(void *, void *, s32, s32);
 
     void *temp_r3;
     void *var_r4;
 
-    fn_80096048(arg0, arg1, arg4);
-    arg0->f10 = lbl_803EAF14;
-    temp_r3 = fn_8001787C(0x164, lbl_803EAF14);
+    MrsResource_ctor(arg0, arg1, arg4);
+    arg0->f10 = MrsEffectRes_vtbl;
+    temp_r3 = GnkTask_New(0x164, MrsEffectRes_vtbl);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r4 = fn_800AE3C4(temp_r3, arg0, arg2, arg3);
+        var_r4 = GnuEffectFile_ctor(temp_r3, arg0, arg2, arg3);
     }
     arg0->f38 = (Obj803DFE00 *)var_r4;
     arg0->f4 = ((s32)arg0->f4) | 0x80000000;
     return arg0;
 }
 
-void *fn_80097DE0(Obj803EAF14 *arg0, s32 arg1) {
+void *MrsEffectRes_dtor(MrsEffectRes *arg0, s32 arg1) {
 
     VObj *child;
 
     if (arg0 != NULL) {
         child = (VObj *)arg0->f38;
-        arg0->f10 = lbl_803EAF14;
+        arg0->f10 = MrsEffectRes_vtbl;
         if (child != NULL) {
             child->destroy();
             arg0->f38 = 0;
         }
-        fn_800960FC(arg0, 0);
+        MrsResource_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_80097E70(M2C_UNK arg0, s32 arg1) {
+s32 MrsEffectRes_IsType(M2C_UNK arg0, s32 arg1) {
     return arg1 == 2;
 }
 
-void fn_80097E80(Obj803EAF14 *arg0) {
+void MrsEffectRes_Phase2Pre(MrsEffectRes *arg0) {
     if (arg0->f38->f4 & 0x80000000) {
         arg0->f4 = arg0->f4 | 0x80000000;
     } else {
@@ -352,7 +352,7 @@ void fn_80097E80(Obj803EAF14 *arg0) {
     arg0->f4 = arg0->f4 & 0xBFFFFFFF;
 }
 
-s32 fn_80097F08(Obj803EAF50 *arg0) {
+s32 fn_80097F08(MrsEffectObj *arg0) {
     return ((s32)arg0->f1C);
 }
 
@@ -381,21 +381,21 @@ extern const u8 lbl_80571AD4[6] = {
 extern char lbl_803B8878[];
 extern char lbl_803B8884[];
 
-extern void fn_803ABC60();
-extern void fn_803ABC64();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
 
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const Ent_80097F10 lbl_803EAE60[9] = {
+__declspec(section ".data") const Ent_80097F10 MrsEffectObj_CommandTable[9] = {
     { 0x1, (u32)&lbl_80571AB0, { 0x0, 0x0, 0x0 } },
     { 0x2, (u32)&lbl_80571AB8, { 0x0, 0x0, 0x0 } },
     { 0x3, (u32)&lbl_80571ABC, { 0x0, 0x0, 0x0 } },
@@ -406,33 +406,33 @@ __declspec(section ".data") const Ent_80097F10 lbl_803EAE60[9] = {
     { 0x107, (u32)&lbl_80571AD4, { 0x0, 0x0, 0x0 } },
     { 0x0, 0x0, { 0x0, 0x0, 0x0 } }
 };
-__declspec(section ".data") u32 lbl_803EAF14[0xF] = { 0x0, 0x0, (u32)fn_80097DE0, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80097E80, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80097E70 };
-__declspec(section ".data") u32 lbl_803EAF50[0x4] = { 0x0, 0x0, (u32)fn_800978B4, (u32)fn_80097F08 };
-static Ptmf_80097F10 lbl_803EAF60 = { 0x0, 0xFFFFFFFF, (u32)fn_8009794C };
-static Ptmf_80097F10 lbl_803EAF6C = { 0x0, 0xFFFFFFFF, (u32)fn_80097A10 };
-static Ptmf_80097F10 lbl_803EAF78 = { 0x0, 0xFFFFFFFF, (u32)fn_80097AC8 };
-static Ptmf_80097F10 lbl_803EAF84 = { 0x0, 0xFFFFFFFF, (u32)fn_80097AA4 };
-static Ptmf_80097F10 lbl_803EAF90 = { 0x0, 0xFFFFFFFF, (u32)fn_80097CA4 };
-static Ptmf_80097F10 lbl_803EAF9C = { 0x0, 0xFFFFFFFF, (u32)fn_80097D28 };
-static Ptmf_80097F10 lbl_803EAFA8 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D30 };
-static Ptmf_80097F10 lbl_803EAFB4 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D38 };
+__declspec(section ".data") u32 MrsEffectRes_vtbl[0xF] = { 0x0, 0x0, (u32)MrsEffectRes_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsEffectRes_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsEffectRes_IsType };
+__declspec(section ".data") u32 MrsEffectObj_vtbl[0x4] = { 0x0, 0x0, (u32)fn_800978B4, (u32)fn_80097F08 };
+static Ptmf_80097F10 lbl_803EAF60 = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_init };
+static Ptmf_80097F10 lbl_803EAF6C = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_put };
+static Ptmf_80097F10 lbl_803EAF78 = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_status };
+static Ptmf_80097F10 lbl_803EAF84 = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_speed };
+static Ptmf_80097F10 lbl_803EAF90 = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_creation };
+static Ptmf_80097F10 lbl_803EAF9C = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_getstatus };
+static Ptmf_80097F10 lbl_803EAFA8 = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_getid };
+static Ptmf_80097F10 lbl_803EAFB4 = { 0x0, 0xFFFFFFFF, (u32)MrsEffectObj_isend };
 
 extern const Pmf lbl_803C9750;
 
-void fn_80097F10(void) {
-    *(Pmf *)&lbl_803EAE60[0].fn = *(Pmf *)&lbl_803EAF60;
-    *(Pmf *)&lbl_803EAE60[1].fn = *(Pmf *)&lbl_803EAF6C;
-    *(Pmf *)&lbl_803EAE60[2].fn = *(Pmf *)&lbl_803EAF78;
-    *(Pmf *)&lbl_803EAE60[3].fn = *(Pmf *)&lbl_803EAF84;
-    *(Pmf *)&lbl_803EAE60[4].fn = *(Pmf *)&lbl_803EAF90;
-    *(Pmf *)&lbl_803EAE60[5].fn = *(Pmf *)&lbl_803EAF9C;
-    *(Pmf *)&lbl_803EAE60[6].fn = *(Pmf *)&lbl_803EAFA8;
-    *(Pmf *)&lbl_803EAE60[7].fn = *(Pmf *)&lbl_803EAFB4;
-    *(Pmf *)&lbl_803EAE60[8].fn = lbl_803C9750;
+void MrsEffectObj_SInit(void) {
+    *(Pmf *)&MrsEffectObj_CommandTable[0].fn = *(Pmf *)&lbl_803EAF60;
+    *(Pmf *)&MrsEffectObj_CommandTable[1].fn = *(Pmf *)&lbl_803EAF6C;
+    *(Pmf *)&MrsEffectObj_CommandTable[2].fn = *(Pmf *)&lbl_803EAF78;
+    *(Pmf *)&MrsEffectObj_CommandTable[3].fn = *(Pmf *)&lbl_803EAF84;
+    *(Pmf *)&MrsEffectObj_CommandTable[4].fn = *(Pmf *)&lbl_803EAF90;
+    *(Pmf *)&MrsEffectObj_CommandTable[5].fn = *(Pmf *)&lbl_803EAF9C;
+    *(Pmf *)&MrsEffectObj_CommandTable[6].fn = *(Pmf *)&lbl_803EAFA8;
+    *(Pmf *)&MrsEffectObj_CommandTable[7].fn = *(Pmf *)&lbl_803EAFB4;
+    *(Pmf *)&MrsEffectObj_CommandTable[8].fn = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3100)(void) = fn_80097F10;
+__declspec(section ".ctors") static void (*const lbl_803B3100)(void) = MrsEffectObj_SInit;
 #pragma force_active reset
 
 /* .rodata 803B8878-803B88C0 */

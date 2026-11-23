@@ -4,12 +4,12 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803EC0D0.h"
-#include "cls/Obj803EC0E0.h"
+#include "cls/GnuDebugConsole.h"
 #include "cls/Obj803DF4D0.h"
-#include "cls/Obj803EC450.h"
-#include "cls/Obj803EC724.h"
+#include "cls/GnuParts.h"
+#include "cls/GnuTextBuf.h"
 #include "cls/Obj803EC830.h"
-#include "cls/Obj804026CC.h"
+#include "cls/SlgArmsInfoCoop.h"
 #include "cls/S8036AFC8.h"
 #include "cls/Obj803DF4E0.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -92,14 +92,14 @@ return bit.value;
 static inline u16 GetFlagU16_ABB80(Obj803EC190_f50_2 *p) { return p->fC; }
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
-s32 fn_8037D194(void *, s32);
-s32 fn_8001167C(s32, s32);
+s32 IzMemGetTag(void *, s32);
+s32 GnkBufferHeapAlloc(s32, s32);
 
-M2C_UNK fn_8039E270(u32, u32);
+M2C_UNK IzMtx_Copy(u32, u32);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct Transform7230 {
 u8 pad[0x44];
@@ -111,12 +111,12 @@ f32 scale[4];
 s32 rotation[3];
 } Transform7230;
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
-struct Obj803EC0E0_f5C {
+struct GnuDebugConsole_f5C {
     u8 pad[0x10];
     virtual void v00();
     virtual void v01(s32 arg);
@@ -132,7 +132,7 @@ struct Obj803EC0E0_f5C {
     virtual void v0B();
 };
 
-M2C_UNK fn_8001169C(void *);
+M2C_UNK GnkBufferHeapFree(void *);
 
 typedef struct QuadVtx {
     f32 x, y;
@@ -145,17 +145,17 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
 void fn_800AA45C(Obj803EC0D0 *arg0) {
-    M2C_UNK fn_8000D82C(s32);
+    M2C_UNK GnkDeleteArray(s32);
     s32 temp_r0;
 
     temp_r0 = (s32)arg0->f18;
     if (temp_r0 != 0) {
-        fn_8000D82C(temp_r0);
+        GnkDeleteArray(temp_r0);
         arg0->f18 = 0;
     }
     arg0->f14 = 0;
@@ -163,11 +163,11 @@ void fn_800AA45C(Obj803EC0D0 *arg0) {
 }
 
 s32 fn_800AA4B4(S800AA4B4 *arg0, s32 arg1, s32 arg2) {
-s32 fn_8036AFC8(void*);
-void fn_8036B194(void*,void*,s32,s32);
-M2C_UNK fn_8039E338(void*,void*,void*);
-M2C_UNK fn_8039EA48(void*,void*,s32,s32,s32);
-M2C_UNK fn_8039E3D0(void*,void*,void*);
+s32 HyObject_GetNodeCount(void*);
+void HyObject_GetNodeWorldMatrix(void*,void*,s32,s32);
+M2C_UNK IzMtx_CopyTranslate(void*,void*,void*);
+M2C_UNK IzMtx_CopyRotZYX(void*,void*,s32,s32,s32);
+M2C_UNK IzMtx_CopyScale(void*,void*,void*);
 f32 f31, f30;
 s32 index, a, b;
 S800AA4B4_entry *p; S8036AFC8 *q;
@@ -179,12 +179,12 @@ b=q->f48;
 p=&arg0->f18[arg1];
 f31=q->f4C;
 f30=q->f68;
-if(!a || !b || (index=p->f60)<0 || index>=fn_8036AFC8(q)) return 0;
+if(!a || !b || (index=p->f60)<0 || index>=HyObject_GetNodeCount(q)) return 0;
 if(!(p->f6C&8) && (u32)arg2==p->f68 && (u32)a==p->f70 && (u32)b==p->f74 && f31==p->f78 && f30==p->f7C) return (s32)(p->f30);
-fn_8036B194(arg0->f1C,p->f30,(s32)(&arg0->f20),index);
-if((p->f6C&1) && !(arg2&1)) fn_8039E338(p->f30,p->f30,p);
-if((p->f6C&2) && !(arg2&2)) fn_8039EA48(p->f30,p->f30,p->f10,p->f14,p->f18);
-if((p->f6C&4) && !(arg2&4)) fn_8039E3D0(p->f30,p->f30,p->f20);
+HyObject_GetNodeWorldMatrix(arg0->f1C,p->f30,(s32)(&arg0->f20),index);
+if((p->f6C&1) && !(arg2&1)) IzMtx_CopyTranslate(p->f30,p->f30,p);
+if((p->f6C&2) && !(arg2&2)) IzMtx_CopyRotZYX(p->f30,p->f30,p->f10,p->f14,p->f18);
+if((p->f6C&4) && !(arg2&4)) IzMtx_CopyScale(p->f30,p->f30,p->f20);
 p->f6C&=~8;
 p->f70=a;
 p->f74=b;
@@ -196,20 +196,20 @@ return (s32)(p->f30);
 
 void fn_800AA680(S800AA4B4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_800AA4B4(S800AA4B4 *, s32, s32);
-    M2C_UNK fn_8039E270(s32, s32);
+    M2C_UNK IzMtx_Copy(s32, s32);
     s32 temp_r3;
 
     temp_r3 = fn_800AA4B4(arg0, arg2, arg3);
     if (temp_r3 != 0) {
-        fn_8039E270(arg1, temp_r3);
+        IzMtx_Copy(arg1, temp_r3);
     }
 }
 
 void fn_800AA6C8(S800AA4B4 *arg0) {
-    M2C_UNK fn_8039E270(u32, u32);
+    M2C_UNK IzMtx_Copy(u32, u32);
     u32 i;
 
-    ((M2C_UNK (*)(void *))fn_8039E270)(&arg0->f20);
+    ((M2C_UNK (*)(void *))IzMtx_Copy)(&arg0->f20);
     for (i = 0; i < arg0->f14; i++) {
         arg0->f18[i].f6C |= 8;
     }
@@ -237,50 +237,50 @@ s32 fn_800AA72C(s32 arg0) {
     return var_r4;
 }
 
-void fn_800074F8();
-void *fn_800AA83C(Obj803EC0E0 *arg0,s32 arg1);
+void IzTask_Kill();
+void *GnuDebugConsole_dtor(GnuDebugConsole *arg0,s32 arg1);
 void *fn_800AAA60(void *arg0, s32 arg1);
-void fn_800AB130(Obj803EC0E0 *arg0);
-void fn_800AB490(Obj803EC0E0 *arg0);
+void GnuDebugConsole_Phase2Pre(GnuDebugConsole *arg0);
+void GnuDebugConsole_Phase3Pre(GnuDebugConsole *arg0);
 void fn_800AB59C(void);
-void fn_800B7230(Transform7230 *arg0);
-void fn_800B74E0(void *arg0, void *arg1);
+void GnuParts_CalcMatrix(Transform7230 *arg0);
+void GnuParts_ResetState(void *arg0, void *arg1);
 s32 fn_800B7520(void);
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
 /* .data 803EC0E0-803EC138 */
-void *lbl_803EC0E0[14] = {
-    0, 0, &fn_800AA83C, &fn_803ABC60,
-    &fn_803ABC64, &fn_800AB130, &fn_803ABC6C, &fn_800AB490,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void *GnuDebugConsole_vtbl[14] = {
+    0, 0, &GnuDebugConsole_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &GnuDebugConsole_Phase2Pre, &IzTask_Phase2Post, &GnuDebugConsole_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 void *lbl_803EC118[8] = {
     0, 0, &fn_800AAA60, &fn_800AB59C,
-    &fn_800B74E0, &fn_800B7520, &fn_800B7230, 0
+    &GnuParts_ResetState, &fn_800B7520, &GnuParts_CalcMatrix, 0
 };
-M2C_UNK fn_800AA77C(Obj803EC0E0 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void *fn_8000D760(s32);
-    void *fn_80381E04(void *);
-    void fn_800AAAB8(Obj803EC0E0 *);
-    void fn_800AB0C4(Obj803EC0E0 *, s32);
-    void fn_8000EBFC(void (*)());
-    void fn_800AB53C();
+M2C_UNK GnuDebugConsole_ctor(GnuDebugConsole *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void *GnkNew(s32);
+    void *IzMutex_ctor(void *);
+    void fn_800AAAB8(GnuDebugConsole *);
+    void GnuDebugConsole_SelectChannel(GnuDebugConsole *, s32);
+    void GnkLogSetCallback(void (*)());
+    void GnuDebugConsole_PrintHook();
 
-    extern s32 lbl_8056FE50;
-    Obj803EC0E0_f5C *temp_r3;
+    extern s32 gGnuDebugConsole;
+    GnuDebugConsole_f5C *temp_r3;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EC0E0;
-    if (lbl_8056FE50 == 0) {
-        lbl_8056FE50 = (s32) arg0;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = GnuDebugConsole_vtbl;
+    if (gGnuDebugConsole == 0) {
+        gGnuDebugConsole = (s32) arg0;
     }
     arg0->f34 = 0;
     arg0->f38 = 0;
@@ -288,44 +288,44 @@ M2C_UNK fn_800AA77C(Obj803EC0E0 *arg0, s32 arg1) {
     arg0->f40 = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
-    temp_r3 = (Obj803EC0E0_f5C *)(fn_8000D760(0x38));
+    temp_r3 = (GnuDebugConsole_f5C *)(GnkNew(0x38));
     if (temp_r3 != 0) {
-        temp_r3 = (Obj803EC0E0_f5C *)(fn_80381E04(temp_r3));
+        temp_r3 = (GnuDebugConsole_f5C *)(IzMutex_ctor(temp_r3));
     }
     arg0->f5C = temp_r3;
     fn_800AAAB8(arg0);
     arg0->f58 = 0;
-    fn_800AB0C4(arg0, 0);
-    if ((u32) lbl_8056FE50 == (u32) arg0) {
-        fn_8000EBFC(fn_800AB53C);
+    GnuDebugConsole_SelectChannel(arg0, 0);
+    if ((u32) gGnuDebugConsole == (u32) arg0) {
+        GnkLogSetCallback(GnuDebugConsole_PrintHook);
     }
     arg0->f4 |= 0x20000000;
     return (M2C_UNK) arg0;
 }
 
-void fn_800AB44C(Obj803EC0E0 *);
-void fn_800AB470(Obj803EC0E0 *);
-void fn_800AA900(Obj803EC0E0 *);
-void fn_8000EBFC(void (*)());
-void *fn_800AA83C(Obj803EC0E0 *arg0,s32 arg1) {
+void fn_800AB44C(GnuDebugConsole *);
+void fn_800AB470(GnuDebugConsole *);
+void fn_800AA900(GnuDebugConsole *);
+void GnkLogSetCallback(void (*)());
+void *GnuDebugConsole_dtor(GnuDebugConsole *arg0,s32 arg1) {
 
-extern s32 lbl_8056FE50;
+extern s32 gGnuDebugConsole;
 Obj803DFE00V *p;
 if(arg0) {
-arg0->f10=lbl_803EC0E0;
+arg0->f10=GnuDebugConsole_vtbl;
 fn_800AB44C(arg0);
-if((void *)lbl_8056FE50==arg0) {lbl_8056FE50=0;fn_8000EBFC(0);}
+if((void *)gGnuDebugConsole==arg0) {gGnuDebugConsole=0;GnkLogSetCallback(0);}
 fn_800AA900(arg0);
 fn_800AB470(arg0);
 p=(Obj803DFE00V *)arg0->f5C;
 if(p) {delete p;arg0->f5C=0;}
-fn_80017824(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+GnkTask_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 }
 return arg0;
 }
 
-void fn_800AA900(Obj803EC0E0 *arg0) {
+void fn_800AA900(GnuDebugConsole *arg0) {
 extern s32 lbl_8056F49C;
 s32 i;
 if(arg0->f34) { delete (Obj803DFE00V *)arg0->f34; arg0->f34=0; }
@@ -334,45 +334,45 @@ if(arg0->f3C) { delete (Obj803DFE00V *)arg0->f3C; arg0->f3C=0; }
 if(arg0->f4C) { delete (Obj803DFE00V *)arg0->f4C; arg0->f4C=0; }
 if(arg0->f50) { delete (Obj803DFE00V *)arg0->f50; arg0->f50=0; }
 if(arg0->f40) {
-for(i=0;i<lbl_8056F49C;i++) fn_8000D82C((s32)arg0->f40[i].f0);
-fn_8000D82C((s32)arg0->f40);
+for(i=0;i<lbl_8056F49C;i++) GnkDeleteArray((s32)arg0->f40[i].f0);
+GnkDeleteArray((s32)arg0->f40);
 arg0->f40 = 0;
 }
 }
 
 void *fn_800AAA60(void *arg0, s32 arg1) {
-    M2C_UNK fn_800B6A00(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnuParts_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != 0) {
-        fn_800B6A00(arg0, 0);
+        GnuParts_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800AAAB8(Obj803EC0E0 *arg0) {
- void fn_800AA900(Obj803EC0E0 *);
+void fn_800AAAB8(GnuDebugConsole *arg0) {
+ void fn_800AA900(GnuDebugConsole *);
  void fn_800B3E2C(void*,s32);
- void *fn_8000D760(s32);
- M2C_UNK fn_800B694C(void*);
+ void *GnkNew(s32);
+ M2C_UNK GnuParts_ctor(void*);
  M2C_UNK fn_8000FD20(void);
- M2C_UNK fn_800BBE38(void*);
- void fn_800B6BC4(void*,void*);
- M2C_UNK fn_800B9868(void*,s32,s32);
+ M2C_UNK GnuTextParts_ctor(void*);
+ void GnuParts_SetParent(void*,void*);
+ M2C_UNK GnuTextBuf_ctor(void*,s32,s32);
  void fn_800BBADC(void*,f32);
  void fn_800BC1CC(void*,void*);
- s32 fn_8000D7B8(s32);
- M2C_UNK fn_8037EEDC(s32,u8,s32);
+ s32 GnkNewArray(s32);
+ M2C_UNK IzMemSet(s32,u8,s32);
  
  extern s32 lbl_8056F49C;
  extern LogChannelDef *lbl_8056F498;
 
  u8 sp8[0x10];
- Obj803EC450 *p;
- Obj803EC0E0_f3C *q;
+ GnuParts *p;
+ GnuDebugConsole_f3C *q;
  f32 f31,f30;
  s32 i;
  fn_800AA900(arg0);
@@ -382,47 +382,47 @@ void fn_800AAAB8(Obj803EC0E0 *arg0) {
  f30=vT_fn_800AAAB8_sp8->fC-72.0f;
  arg0->f44=(s32)(2.0f*(f31/20.0f));
  arg0->f48=(s32)(f30/20.0f);
- p=(Obj803EC450 *)fn_8000D760(0x110);
- if(p) p=(Obj803EC450 *)fn_800B694C(p);
- arg0->f50=(Obj804026CC *)p;
+ p=(GnuParts *)GnkNew(0x110);
+ if(p) p=(GnuParts *)GnuParts_ctor(p);
+ arg0->f50=(SlgArmsInfoCoop *)p;
  arg0->f50->fE4 = fn_8000FD20();
  arg0->f50->fE8 = 0xffff;
  arg0->f50->fF0|=0x2000;
  arg0->f50->fF0|=0x1000;
- p=(Obj803EC450 *)fn_8000D760(0x114);
- if(p) p=(Obj803EC450 *)fn_800BBE38(p);
- arg0->f3C=(Obj803EC0E0_f3C *)p;
- fn_800B6BC4(p,arg0->f50);
+ p=(GnuParts *)GnkNew(0x114);
+ if(p) p=(GnuParts *)GnuTextParts_ctor(p);
+ arg0->f3C=(GnuDebugConsole_f3C *)p;
+ GnuParts_SetParent(p,arg0->f50);
  q=arg0->f3C;
  q->fB4=-0.5f;
  q->fA4=-0.5f;
  q->fF0|=0x80000000;
- p=(Obj803EC450 *)fn_8000D760(0x110);
+ p=(GnuParts *)GnkNew(0x110);
  if(p) {
-  fn_800B694C(p);
+  GnuParts_ctor(p);
   p->f10=lbl_803EC118;
  }
- arg0->f4C=(Obj803EC0E0_f4C *)p;
- fn_800B6BC4(p,arg0->f50);
- q=(Obj803EC0E0_f3C *)arg0->f4C;
+ arg0->f4C=(GnuDebugConsole_f4C *)p;
+ GnuParts_SetParent(p,arg0->f50);
+ q=(GnuDebugConsole_f3C *)arg0->f4C;
  q->fB4=-1.0f;
  q->fA4=-1.0f;
  q->fF0|=0x80000000;
- p=(Obj803EC450 *)fn_8000D760(0xa0);
- if(p) p=(Obj803EC450 *)fn_800B9868(p,arg0->f44,1);
- arg0->f38=(Obj803EC724 *)p;
+ p=(GnuParts *)GnkNew(0xa0);
+ if(p) p=(GnuParts *)GnuTextBuf_ctor(p,arg0->f44,1);
+ arg0->f38=(GnuTextBuf *)p;
  p->f34_1=20.0f;
- q=(Obj803EC0E0_f3C *)arg0->f38;
+ q=(GnuDebugConsole_f3C *)arg0->f38;
  q->f24=36.0f;
  q->f28=36.0f;
  q->f2C=f31;
  q->f30=f30;
- p=(Obj803EC450 *)fn_8000D760(0xa0);
- if(p) p=(Obj803EC450 *)fn_800B9868(p,arg0->f44,arg0->f48);
- arg0->f34=(Obj803EC724 *)p;
+ p=(GnuParts *)GnkNew(0xa0);
+ if(p) p=(GnuParts *)GnuTextBuf_ctor(p,arg0->f44,arg0->f48);
+ arg0->f34=(GnuTextBuf *)p;
  p->f34_1=20.0f;
  fn_800BBADC(arg0->f34,20.0f);
- q=(Obj803EC0E0_f3C *)arg0->f34;
+ q=(GnuDebugConsole_f3C *)arg0->f34;
  q->f24=36.0f;
  q->f28=56.0f;
  q->f2C=f31;
@@ -430,7 +430,7 @@ void fn_800AAAB8(Obj803EC0E0 *arg0) {
  arg0->f34->f4|=0x400;
  fn_800BC1CC(arg0->f3C,arg0->f38);
  fn_800BC1CC(arg0->f3C,arg0->f34);
- arg0->f40=(LogChannel *)fn_8000D7B8(lbl_8056F49C*0x1c);
+ arg0->f40=(LogChannel *)GnkNewArray(lbl_8056F49C*0x1c);
  for(i=0;i<lbl_8056F49C;i++) {
   arg0->f40[i].f4=arg0->f44;
   arg0->f40[i].f8=lbl_8056F498[i].lines;
@@ -438,33 +438,33 @@ void fn_800AAAB8(Obj803EC0E0 *arg0) {
   arg0->f40[i].f10=0;
   arg0->f40[i].f14=0;
   arg0->f40[i].f18=0;
-  arg0->f40[i].f0=(u8 *)fn_8000D7B8((arg0->f40[i].f4+1)*arg0->f40[i].f8);
-  fn_8037EEDC((s32)arg0->f40[i].f0,0,(arg0->f40[i].f4+1)*arg0->f40[i].f8);
+  arg0->f40[i].f0=(u8 *)GnkNewArray((arg0->f40[i].f4+1)*arg0->f40[i].f8);
+  IzMemSet((s32)arg0->f40[i].f0,0,(arg0->f40[i].f4+1)*arg0->f40[i].f8);
  }
  arg0->f54 = 0.0f;
 }
 
-void fn_800AADE0(Obj803EC0E0 *arg0, s32 arg1, s32 arg2) {
+void fn_800AADE0(GnuDebugConsole *arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056F49C;
     extern LogChannelDef *lbl_8056F498;
     
-    void fn_800AAE68(Obj803EC0E0 *, LogChannel *, s32);
-    void fn_800AB0C4(Obj803EC0E0 *, s32);
+    void fn_800AAE68(GnuDebugConsole *, LogChannel *, s32);
+    void GnuDebugConsole_SelectChannel(GnuDebugConsole *, s32);
 
     if (arg1 < 0 || arg1 >= lbl_8056F49C) {
         return;
     }
     fn_800AAE68(arg0, &arg0->f40[arg1], arg2);
     if (lbl_8056F498[arg1].enabled != 0) {
-        fn_800AB0C4(arg0, arg1);
+        GnuDebugConsole_SelectChannel(arg0, arg1);
         arg0->f54 = 180.0f;
     }
 }
 
-void fn_800AAE68(Obj803EC0E0 *arg0, LogChannel *arg1, s32 arg2) {
-    void fn_800AAFC8(Obj803EC0E0 *, LogChannel *);
-    void fn_800AB050(Obj803EC0E0 *, LogChannel *);
-    void fn_800AB0A8(Obj803EC0E0 *, LogChannel *, s32, s32, s32);
+void fn_800AAE68(GnuDebugConsole *arg0, LogChannel *arg1, s32 arg2) {
+    void fn_800AAFC8(GnuDebugConsole *, LogChannel *);
+    void fn_800AB050(GnuDebugConsole *, LogChannel *);
+    void fn_800AB0A8(GnuDebugConsole *, LogChannel *, s32, s32, s32);
     s8 *p;
 
     if (arg2 != 0) {
@@ -497,8 +497,8 @@ void fn_800AAE68(Obj803EC0E0 *arg0, LogChannel *arg1, s32 arg2) {
     }
 }
 
-void fn_800AAFC8(Obj803EC0E0 *arg0, LogChannel *arg1) {
-    void fn_800AB0A8(Obj803EC0E0 *, LogChannel *, s32, s32, s32);
+void fn_800AAFC8(GnuDebugConsole *arg0, LogChannel *arg1) {
+    void fn_800AB0A8(GnuDebugConsole *, LogChannel *, s32, s32, s32);
 
     fn_800AB0A8(arg0, arg1, arg1->fC, arg1->f10, 0);
     arg1->fC = 0;
@@ -512,7 +512,7 @@ void fn_800AAFC8(Obj803EC0E0 *arg0, LogChannel *arg1) {
     }
 }
 
-void fn_800AB050(Obj803EC0E0 *arg0, LogChannel *arg1) {
+void fn_800AB050(GnuDebugConsole *arg0, LogChannel *arg1) {
     s32 temp_r5;
     s32 i;
 
@@ -530,33 +530,33 @@ void fn_800AB050(Obj803EC0E0 *arg0, LogChannel *arg1) {
     }
 }
 
-void fn_800AB0A8(Obj803EC0E0 *arg0, LogChannel *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void fn_800AB0A8(GnuDebugConsole *arg0, LogChannel *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 w = arg1->f4;
 
     (arg1->f0 + arg2)[arg3 * (w + 1)] = arg4;
 }
 
-void fn_800AB0C4(Obj803EC0E0 *arg0, s32 arg1) {
+void GnuDebugConsole_SelectChannel(GnuDebugConsole *arg0, s32 arg1) {
     extern s32 lbl_8056F49C;
     extern LogChannelDef *lbl_8056F498;
-    void fn_800B9C4C(void *arg0);
-    M2C_UNK fn_800BB240(void *arg0, void *arg1);
+    void GnuTextBuf_Clear(void *arg0);
+    M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
     if (arg1 < 0 || arg1 >= lbl_8056F49C) {
         return;
     }
-    fn_800B9C4C(arg0->f38);
-    fn_800BB240(arg0->f38, (void *)lbl_8056F498[arg1].name);
+    GnuTextBuf_Clear(arg0->f38);
+    GnuTextBuf_Print(arg0->f38, (void *)lbl_8056F498[arg1].name);
     arg0->f58 = arg1;
 }
 
-void fn_800AB130(Obj803EC0E0 *arg0) {
-    void fn_800AB44C(Obj803EC0E0 *);
-    void fn_800AB470(Obj803EC0E0 *);
-    void fn_800AB390(Obj803EC0E0 *);
+void GnuDebugConsole_Phase2Pre(GnuDebugConsole *arg0) {
+    void fn_800AB44C(GnuDebugConsole *);
+    void fn_800AB470(GnuDebugConsole *);
+    void fn_800AB390(GnuDebugConsole *);
     void fn_800BA7A4(void *);
     void fn_800BA7B4(void *);
-    extern void *lbl_8043B948[4];
+    extern void *gGnkPads[4];
     extern s32 lbl_8056F49C;
 
     T_fn_800AB130_pad *pad;
@@ -565,7 +565,7 @@ void fn_800AB130(Obj803EC0E0 *arg0) {
 
     fn_800AB44C(arg0);
     if ((s32)arg0->f4 & 0x2000) {
-        pad = (T_fn_800AB130_pad *)lbl_8043B948[1];
+        pad = (T_fn_800AB130_pad *)gGnkPads[1];
         if ((pad->f48 & 0x20800) || arg0->f54 > 0.0f) {
             arg0->f4 |= 0x8000;
         } else {
@@ -584,12 +584,12 @@ void fn_800AB130(Obj803EC0E0 *arg0) {
                 if (++arg0->f58 >= lbl_8056F49C) {
                     arg0->f58 = 0;
                 }
-                fn_800AB0C4(arg0, arg0->f58);
+                GnuDebugConsole_SelectChannel(arg0, arg0->f58);
             } else if (pad->f50 & 0x40000000) {
                 if (--arg0->f58 < 0) {
                     arg0->f58 = lbl_8056F49C - 1;
                 }
-                fn_800AB0C4(arg0, arg0->f58);
+                GnuDebugConsole_SelectChannel(arg0, arg0->f58);
             }
             e = &arg0->f40[arg0->f58];
             if (pad->f48 & 0x10000000) {
@@ -622,19 +622,19 @@ void fn_800AB130(Obj803EC0E0 *arg0) {
     }
     fn_800AB470(arg0);
 }
-void fn_800AB390(Obj803EC0E0 *arg0) {
-    void fn_800B9C4C(void *arg0);
-    M2C_UNK fn_800BB240(void *arg0, void *arg1);
+void fn_800AB390(GnuDebugConsole *arg0) {
+    void GnuTextBuf_Clear(void *arg0);
+    M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
     void fn_800BBD30(void *arg0);
     LogChannel *e;
     s32 j;
     s32 i;
 
-    fn_800B9C4C(arg0->f34);
+    GnuTextBuf_Clear(arg0->f34);
     e = &arg0->f40[arg0->f58];
     j = e->f18;
     for (i = 0; i < arg0->f48 - 1; i++) {
-        fn_800BB240(arg0->f34, (void *)(e->f0 + (e->f4 + 1) * j));
+        GnuTextBuf_Print(arg0->f34, (void *)(e->f0 + (e->f4 + 1) * j));
         if (j == e->f10) {
             break;
         }
@@ -646,16 +646,16 @@ void fn_800AB390(Obj803EC0E0 *arg0) {
     }
 }
 
-void fn_800AB44C(Obj803EC0E0 *arg0) {
-    Obj803EC0E0_f5C *child;
+void fn_800AB44C(GnuDebugConsole *arg0) {
+    GnuDebugConsole_f5C *child;
 
     child = arg0->f5C;
     if (child != 0) {
         child->v01(-1);
     }
 }
-void fn_800AB470(Obj803EC0E0 *arg0) {
-    Obj803EC0E0_f5C *child;
+void fn_800AB470(GnuDebugConsole *arg0) {
+    GnuDebugConsole_f5C *child;
 
     child = arg0->f5C;
     if (child != 0) {
@@ -663,10 +663,10 @@ void fn_800AB470(Obj803EC0E0 *arg0) {
     }
 }
 
-void fn_800AB490(Obj803EC0E0 *arg0) {
-    void fn_800AB44C(Obj803EC0E0 *);
-    void fn_800AB470(Obj803EC0E0 *);
-    M2C_UNK fn_800B6C20(s32);
+void GnuDebugConsole_Phase3Pre(GnuDebugConsole *arg0) {
+    void fn_800AB44C(GnuDebugConsole *);
+    void fn_800AB470(GnuDebugConsole *);
+    M2C_UNK GnuParts_DrawRoot(s32);
 
     s32 flags;
     f32 t;
@@ -675,7 +675,7 @@ void fn_800AB490(Obj803EC0E0 *arg0) {
     flags = (s32)arg0->f4;
     if (flags & 0x2000) {
         if (flags & 0x8000) {
-            fn_800B6C20((s32)arg0->f50);
+            GnuParts_DrawRoot((s32)arg0->f50);
         }
         t = arg0->f54;
         if (t > 0.0f) {
@@ -685,26 +685,26 @@ void fn_800AB490(Obj803EC0E0 *arg0) {
     fn_800AB470(arg0);
 }
 
-void fn_800AB4FC(s32 arg0) {
-    void *fn_8001787C(s32);
-    M2C_UNK fn_800AA77C(Obj803EC0E0 *, s32);
-    Obj803EC0E0 *temp_r3;
+void GnuDebugConsole_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    M2C_UNK GnuDebugConsole_ctor(GnuDebugConsole *, s32);
+    GnuDebugConsole *temp_r3;
 
-    temp_r3 = (Obj803EC0E0 *)(fn_8001787C(0x60));
+    temp_r3 = (GnuDebugConsole *)(GnkTask_New(0x60));
     if (temp_r3 != 0) {
-        fn_800AA77C(temp_r3, arg0);
+        GnuDebugConsole_ctor(temp_r3, arg0);
     }
 }
 
-void fn_800AB53C(s32 arg0, s32 arg1) {
-    void fn_800AADE0(Obj803EC0E0 *, s32, s32);
-    void fn_800AB44C(Obj803EC0E0 *);
-    void fn_800AB470(Obj803EC0E0 *);
-    extern s32 lbl_8056FE50;
-    if ((s32) lbl_8056FE50 != 0) {
-        fn_800AB44C((Obj803EC0E0 *)lbl_8056FE50);
-        fn_800AADE0((Obj803EC0E0 *)lbl_8056FE50, arg0, arg1);
-        fn_800AB470((Obj803EC0E0 *)lbl_8056FE50);
+void GnuDebugConsole_PrintHook(s32 arg0, s32 arg1) {
+    void fn_800AADE0(GnuDebugConsole *, s32, s32);
+    void fn_800AB44C(GnuDebugConsole *);
+    void fn_800AB470(GnuDebugConsole *);
+    extern s32 gGnuDebugConsole;
+    if ((s32) gGnuDebugConsole != 0) {
+        fn_800AB44C((GnuDebugConsole *)gGnuDebugConsole);
+        fn_800AADE0((GnuDebugConsole *)gGnuDebugConsole, arg0, arg1);
+        fn_800AB470((GnuDebugConsole *)gGnuDebugConsole);
     }
 }
 
@@ -733,12 +733,12 @@ void fn_800AB59C(void) {
 }
 
 void *fn_800AB698(Obj803EC1C8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
-    M2C_UNK fn_8000D868(void *, s32);
+    M2C_UNK GnkBatch_ctor(void *, s32);
     M2C_UNK fn_80379A38(s32 *, s32);
-    M2C_UNK fn_8037EEDC(s32, u8, s32);
+    M2C_UNK IzMemSet(s32, u8, s32);
 
     s32 buf[4];
-    fn_8000D868(arg0, 0);
+    GnkBatch_ctor(arg0, 0);
     arg0->f10 = lbl_803EC1C8;
     fn_80379A38(buf, (s32)arg2);
     arg0->f20 = (s32)arg2;
@@ -748,7 +748,7 @@ void *fn_800AB698(Obj803EC1C8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     arg0->f30 = buf[0];
     arg0->f2034 = 1;
     arg0->f2035 = 0;
-    fn_8037EEDC((s32)arg0->f34, 0, 0x2000);
+    IzMemSet((s32)arg0->f34, 0, 0x2000);
     return arg0;
 }
 
@@ -806,9 +806,9 @@ return 1;
 }
 
 void *fn_800ABAC8(Obj803EC190 *arg0, s32 arg1,Obj803EC190_f50_2 *arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK GnkTask_ctor2(void *, s32);
 
-    fn_800177E8(arg0, arg1);
+    GnkTask_ctor2(arg0, arg1);
     arg0->f10 = lbl_803EC190;
     arg0->f0 = 0x43454453;
     if (arg2 == 0) {
@@ -828,11 +828,11 @@ void *fn_800ABAC8(Obj803EC190 *arg0, s32 arg1,Obj803EC190_f50_2 *arg2, s32 arg3,
 
 #pragma push
 void fn_800ABB80(Obj803EC190 *arg0) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    s32 fn_8037D194(void *, s32);
-    s32 fn_8001167C(s32, s32);
-    void *fn_8000D760(s32);
-    M2C_UNK fn_8037EDD0(s32, s32, s32);
+    M2C_UNK GnkErrorf(char *, ...);
+    s32 IzMemGetTag(void *, s32);
+    s32 GnkBufferHeapAlloc(s32, s32);
+    void *GnkNew(s32);
+    M2C_UNK IzMemCopy(s32, s32, s32);
     M2C_UNK fn_80379A38(s32 *, s32);
     u32 fn_8037EF34(u32);
     s32 fn_800AC12C(Obj803EC190_f50_2 *);
@@ -881,7 +881,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
         arg0->f38++;
     case 1:
         if (arg0->f3C == 0) {
-            arg0->f3C = fn_8001167C(arg0->f40, fn_8037D194(arg0, 0));
+            arg0->f3C = GnkBufferHeapAlloc(arg0->f40, IzMemGetTag(arg0, 0));
             if (arg0->f3C == 0) {
                 return;
             }
@@ -901,7 +901,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
         }
         arg0->f38++;
     case 3:
-        fn_8037EDD0(arg0->f54, (s32)arg0->f50, fn_800AC140(arg0->f50));
+        IzMemCopy(arg0->f54, (s32)arg0->f50, fn_800AC140(arg0->f50));
         arg0->f54 += fn_800AC140(arg0->f50);
         p = arg0->f50;
         nextOffset = p->f8;
@@ -916,7 +916,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
         p = arg0->f50;
         nextOffset = p->f8;
         fn_80379A38(hdr, (s32) ((u8 *)p + Swap32_B071C(nextOffset)));
-        fn_8037EDD0(arg0->f54, (s32)arg0->f50, Swap32_B071C(arg0->f50->f8));
+        IzMemCopy(arg0->f54, (s32)arg0->f50, Swap32_B071C(arg0->f50->f8));
         p = (Obj803EC190_f50_2 *)arg0->f54;
         v = GetFlagU16_ABB80(p);
         swapped = (u16) ((v >> 8) | (v << 8));
@@ -930,7 +930,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
         if (obj != 0) {
             delete (Obj803DFE00V *)obj;
         }
-        obj = (Obj803EC1C8 *)fn_8000D760(0x2038);
+        obj = (Obj803EC1C8 *)GnkNew(0x2038);
         if (obj != 0) {
             source = arg0->f50;
             dest = (Obj803EC830 *)arg0->f54;
@@ -941,7 +941,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
         }
         arg0->f48 = obj;
         if (obj == 0) {
-            fn_8000ED4C(lbl_803B9050.s0);
+            GnkErrorf(lbl_803B9050.s0);
             goto error;
         }
         arg0->f38++;
@@ -952,7 +952,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
             return;
         }
         if ((s32)obj->f18 == 0) {
-            fn_8000ED4C(lbl_803B9050.s12);
+            GnkErrorf(lbl_803B9050.s12);
             goto error;
         }
         arg0->f54 += fn_800AC140(arg0->f50);
@@ -971,7 +971,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
             goto state2;
         }
         if (used > (u32)arg0->f40) {
-            fn_8000ED4C(lbl_803B9050.s1E);
+            GnkErrorf(lbl_803B9050.s1E);
             goto error;
         }
         arg0->f38 = 21;
@@ -983,19 +983,19 @@ void fn_800ABB80(Obj803EC190 *arg0) {
 #pragma pop
 
 void *fn_800AC004(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D95C(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkBatch_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != 0) {
-        fn_8000D95C(arg0, 0);
+        GnkBatch_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_800AC05C(Obj803EC0E0 *arg0) {
+s32 fn_800AC05C(GnuDebugConsole *arg0) {
     s32 temp_r4;
 
     temp_r4 = (s32)arg0->f4;
@@ -1005,7 +1005,7 @@ s32 fn_800AC05C(Obj803EC0E0 *arg0) {
     return (s32)arg0->f3C;
 }
 
-s32 fn_800AC080(Obj803EC0E0 *arg0) {
+s32 fn_800AC080(GnuDebugConsole *arg0) {
     s32 temp_r4;
 
     temp_r4 = (s32)arg0->f4;
@@ -1024,7 +1024,7 @@ void fn_800AC0A4(Obj803EC190 *arg0, void *unused1) {
     }
     if (arg0->f4 & 0x8000) {
         if ((void *)arg0->f3C != 0) {
-            fn_8001169C((void *)arg0->f3C);
+            GnkBufferHeapFree((void *)arg0->f3C);
         }
     }
     arg0->f3C = (s32)0;
@@ -1053,61 +1053,61 @@ return ((b>>24)|((b>>8)&0xff00)|((b<<24)|((b<<8)&0xff0000)))+((c>>24)|((c>>8)&0x
 }
 
 void *fn_800AC1F0(Obj803EC190 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_800AC0A4(Obj803EC190 *arg0, void *unused1);
 
     if (arg0 != 0) {
         arg0->f10 = lbl_803EC190;
         fn_800AC0A4(arg0, lbl_803EC190);
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-M2C_UNK fn_800B6A00(void *, s32);
-extern u8 lbl_803EC1D8[];
+M2C_UNK GnuParts_dtor(void *, s32);
+extern u8 DivCg_vtbl[];
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-M2C_UNK fn_800B694C(void *arg0);
+M2C_UNK GnuParts_ctor(void *arg0);
 
-void fn_800B6BC4(void *arg0, void *arg1);
+void GnuParts_SetParent(void *arg0, void *arg1);
 
-M2C_UNK fn_800B6C20(s32 arg0);
+M2C_UNK GnuParts_DrawRoot(s32 arg0);
 
-M2C_UNK fn_800B9868(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
-void fn_800B9C4C(void *arg0);
+void GnuTextBuf_Clear(void *arg0);
 
 void fn_800BA7A4(void *arg0);
 
 void fn_800BA7B4(void *arg0);
 
-M2C_UNK fn_800BB240(void *arg0, void *arg1);
+M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
 void fn_800BBADC(void *arg0, f32 farg0);
 
 void fn_800BBD30(void *arg0);
 
-M2C_UNK fn_800BBE38(void *arg0);
+M2C_UNK GnuTextParts_ctor(void *arg0);
 
 void fn_800BC1CC(void *arg0, void *arg1);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 /* .data 803EC190-803EC1D8 */
-void fn_803ABC70();
+void IzTask_Phase3Pre();
 void *lbl_803EC190[14] = {
-    0, 0, &fn_800AC1F0, &fn_803ABC60,
-    &fn_803ABC64, &fn_800ABB80, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+    0, 0, &fn_800AC1F0, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &fn_800ABB80, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 void *lbl_803EC1C8[4] = {
     0, 0, &fn_800AC004, &fn_800AB744
@@ -1132,7 +1132,7 @@ __declspec(section ".rodata") Str803B9050 lbl_803B9050 = {
     "IzChunk:Buffer Over Run"
 };
 
-s32 lbl_8056FE50 = 0;
+s32 gGnuDebugConsole = 0;
 
 LogChannelDef *lbl_8056F498 = (LogChannelDef *)&lbl_803B8FD0;
 s32 lbl_8056F49C = 5;

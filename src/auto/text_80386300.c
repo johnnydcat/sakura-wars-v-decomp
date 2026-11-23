@@ -78,13 +78,13 @@ typedef struct Color4b {
 
 extern Color4f lbl_8056D5E0;
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
 #pragma push
 
 #pragma pop
 
-void fn_80386300(void) {
+void IzGxInitRenderMode(void) {
 u32 VIGetTvFormat(void);
 M2C_UNK __cvt_fp2unsigned();
 void GXSetDispCopySrc(s32,u16,u16,u16);
@@ -98,23 +98,23 @@ void GXSetPixelFmt(s32,s32);
 void GXSetFieldMode(u8,s32);
 M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetScissor(s32,s32,s32,s32);
-void *fn_8039C840(void);
-f32 fn_8039C84C(void);
-f32 fn_8039C854(void);
+void *IzVideo_GetRenderMode(void);
+f32 IzVideo_GetFbWidth(void);
+f32 IzVideo_GetFbHeight(void);
 extern f32 lbl_8056FAD0;
 extern f32 lbl_80570AC8;
 
 f32 height,x,y;
 T_fn_80386300_p *p;
 s32 h,w;
-p=fn_8039C840();
+p=IzVideo_GetRenderMode();
 x=0.0f;
 y=lbl_8056FAD0;
 if(VIGetTvFormat()==1) {x=lbl_80570AC8; y=448.0f;}
 if(!p->f18){
-height=fn_8039C854();
-GXSetViewport(0.0f,lbl_80570AC8,fn_8039C84C(),height,0.0f,1.0f);
-GXSetScissor(0,__cvt_fp2unsigned(lbl_80570AC8),__cvt_fp2unsigned(fn_8039C84C()),__cvt_fp2unsigned(fn_8039C854()));
+height=IzVideo_GetFbHeight();
+GXSetViewport(0.0f,lbl_80570AC8,IzVideo_GetFbWidth(),height,0.0f,1.0f);
+GXSetScissor(0,__cvt_fp2unsigned(lbl_80570AC8),__cvt_fp2unsigned(IzVideo_GetFbWidth()),__cvt_fp2unsigned(IzVideo_GetFbHeight()));
 }
 GXSetDispCopySrc(0,(u16)x,p->f4,(u16)y);
 GXSetDispCopyDst(p->f4,p->f8);
@@ -125,7 +125,7 @@ if(p->f8<p->f10)GXSetFieldMode(p->f18,1);else GXSetFieldMode(p->f18,0);
 GXSetBlendMode(1,4,5,0);GXSetZMode(1,3,1);GXSetColorUpdate(1);
 }
 
-void fn_803864E0(const Color4f *arg0) {
+void IzGxSetCopyClear(const Color4f *arg0) {
     void GXSetCopyClear(Color4b, s32);
     Color4b sp8;
     Color4b spC;
@@ -154,37 +154,37 @@ void fn_80386590(Color4f *arg0) {
     *arg0 = lbl_8056D5E0;
 }
 
-void fn_803865B8(void) {
-    extern s32 lbl_8056EAF0[];
+void IzGxCopyEfbToTexture(void) {
+    extern s32 gIzVideo[];
     extern T_lbl_8056D580 lbl_8056D580;
     extern void *lbl_8056D570[];
     extern f32 lbl_80570AC8;
-    f32 fn_8039C84C(void);
-    f32 fn_8039C854(void);
+    f32 IzVideo_GetFbWidth(void);
+    f32 IzVideo_GetFbHeight(void);
     M2C_UNK GXSetTexCopySrc(s32, u16, u16, u16);
     M2C_UNK GXSetTexCopyDst(u16, u16, s32, s32);
     M2C_UNK GXCopyTex(s32, s32);
     M2C_UNK GXPixModeSync(void);
-    M2C_UNK fn_8039EBF0(void *, s32);
+    M2C_UNK IzStdMemZero(void *, s32);
     s32 width;
     s32 height;
     s32 a;
     s32 b;
 
-    width = fn_8039C84C();
-    height = fn_8039C854();
-    a = lbl_8056EAF0[2];
-    b = lbl_8056EAF0[5];
+    width = IzVideo_GetFbWidth();
+    height = IzVideo_GetFbHeight();
+    a = gIzVideo[2];
+    b = gIzVideo[5];
     GXSetTexCopySrc(0, lbl_80570AC8, width, height);
     GXSetTexCopyDst(width, height, a, 0);
     GXCopyTex(b, 1);
     GXPixModeSync();
-    fn_8039EBF0(((u8 *)&lbl_8056D580), 0x5C);
-    fn_8039EBF0(lbl_8056D570, 0x10);
+    IzStdMemZero(((u8 *)&lbl_8056D580), 0x5C);
+    IzStdMemZero(lbl_8056D570, 0x10);
     lbl_8056D580.f4 = width;
     lbl_8056D580.f6 = height;
-    lbl_8056D580.f14 = lbl_8056EAF0[2];
-    lbl_8056D580.f2C = lbl_8056EAF0[5];
+    lbl_8056D580.f14 = gIzVideo[2];
+    lbl_8056D580.f2C = gIzVideo[5];
     lbl_8056D570[0] = ((u8 *)&lbl_8056D580);
 }
 
@@ -192,12 +192,12 @@ void fn_803865B8(void) {
 
 void fn_8038669C(void)
 {
-  f32 fn_8039C854();
+  f32 IzVideo_GetFbHeight();
   extern f32 lbl_8056FAD0;
   float new_var;
   extern f32 lbl_80570AC8;
   
-  new_var = lbl_8056FAD0 - fn_8039C854();
+  new_var = lbl_8056FAD0 - IzVideo_GetFbHeight();
   lbl_80570AC8 = new_var / 2.0f;
 }
 

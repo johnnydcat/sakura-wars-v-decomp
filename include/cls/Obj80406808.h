@@ -2,7 +2,7 @@
 #define CLS_OBJ80406808_H
 #include "cls/Obj803EC3F8.h"
 #include "cls/S8019F284.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 #include "cls/Obj803E70C4.h"
 /* Obj80406808: vtable lbl_80406808 (auto/text_801AC8C0.cpp) */
 #define Obj80406808_MEMBERS \
@@ -93,7 +93,7 @@
     u8 p13C[0x10]; \
     s32 f14C; \
     u8 f150[0x34]; \
-    struct Obj80405D28 *f184; \
+    struct SlgUnitStateStay *f184; \
     f32 f188; \
     f32 f18C; \
     f32 f190; \
@@ -102,7 +102,7 @@
     f32 f19C; \
     f32 f1A0; \
     f32 f1A4; \
-    struct Obj80439240 *f1A8; \
+    struct HyObject *f1A8; \
     u8 *f1AC; \
     u32 f1B0; \
     s32 f1B4; \
@@ -219,7 +219,7 @@
     f32 f4B0; \
     f32 f4B4; \
     f32 f4B8; \
-    struct Obj80407188 *f4BC; \
+    struct SlgFile *f4BC; \
     s32 f4C0; \
     s32 f4C4; \
     s32 f4C8; \

@@ -27,8 +27,8 @@ typedef struct S801CE254_next {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801CE104 { S_fn_80197728_801CE104_MEMBERS } S_fn_80197728_801CE104;
-/* S801CE254_next: pointer type inferred from use (tinf): fn_801CE254:next, fn_801CE254:p, fn_801CE2F8:current, fn_801CE2F8:obj, fn_801CE2F8:prev, fn_801CE2F8:src, fn_801CE4B4:p, fn_801CE4DC:p, fn_801CE564:temp_r3, fn_801CED8C:item, fn_801CED8C:node, fn_801C */
-#include "cls/Obj803EC0E0.h"
+/* S801CE254_next: pointer type inferred from use (tinf): fn_801CE254:next, fn_801CE254:p, fn_801CE2F8:current, fn_801CE2F8:obj, fn_801CE2F8:prev, fn_801CE2F8:src, fn_801CE4B4:p, fn_801CE4DC:p, AdvCameraCollision_AddInfo:temp_r3, AdvCameraCollision_Phase3Pre:item, AdvCameraCollision_Phase3Pre:node, fn_801C */
+#include "cls/GnuDebugConsole.h"
 typedef struct StrPool_803C4D3C { char s0[33]; char s21[16]; char s31[6]; char s37[4]; char s3B[4]; char s3F[10]; char s49[3]; char s4C[8]; } StrPool_803C4D3C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
@@ -55,19 +55,19 @@ struct T_fn_801CF128_selected { T_fn_801CF128_selected_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
-M2C_UNK fn_8037EDD0(s32, s32, s32);
+M2C_UNK IzMemCopy(s32, s32, s32);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
 typedef union Word801CE { s64 v; struct { s32 hi, lo; } i; } Word801CE;
 typedef struct Pose801CE { f32 x, y, z, w; s32 flag; } Pose801CE;
-s64 fn_803ADAB8(void *, s32);
+s64 IzHslNode_GetAttr(void *, s32);
 extern const StrPool_803C4D3C lbl_803C4D3C;
 static inline s32 Match801CE(Word801CE *w, s32 a, s32 b, Word801CE *t3, Word801CE *t4) {
     s32 found = 0;
-    t3->v = fn_803ADAB8((void *)w, (s32)(lbl_803C4D3C.s37));
+    t3->v = IzHslNode_GetAttr((void *)w, (s32)(lbl_803C4D3C.s37));
     if (a == t3->i.lo) {
-        t4->v = fn_803ADAB8((void *)w, (s32)(lbl_803C4D3C.s3B));
+        t4->v = IzHslNode_GetAttr((void *)w, (s32)(lbl_803C4D3C.s3B));
         if (b == t4->i.lo) {
             found = 1;
         }
@@ -75,9 +75,9 @@ static inline s32 Match801CE(Word801CE *w, s32 a, s32 b, Word801CE *t3, Word801C
     return found;
 }
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
 typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
@@ -92,96 +92,96 @@ v->x=x; v->y=y; v->z=z; v->w=w;
 typedef struct DrawVtx { f32 x, y, z; u32 color; } DrawVtx;
 typedef struct DrawQuad { DrawVtx v[4]; } DrawQuad;
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 
-void *fn_80095D1C(s32);
+void *MrsGetUnit(s32);
 
 void *fn_8007FA0C(void *,void *,s32);
 
-s32 fn_801CE60C(Obj80407208 *,s32,s32,Pose801CE *);
+s32 AdvCameraCollision_ParseHsl(Obj80407208 *,s32,s32,Pose801CE *);
 void *fn_8007F8AC(void *,s32);
-s32 fn_80362980(s32);
-M2C_UNK fn_8039E28C(s32);
-void fn_8039E338(void *,void *,void *);
-M2C_UNK fn_8039E3D0(s32,s32,void *);
-void fn_8039E2A8(s32,s32,void *);
-void fn_8039E6D0(void *,void *,void *,s32);
-extern s32 lbl_805709A0;
+s32 HyEnv_GetMatrix(s32);
+M2C_UNK IzMtx_Identity(s32);
+void IzMtx_CopyTranslate(void *,void *,void *);
+M2C_UNK IzMtx_CopyScale(s32,s32,void *);
+void IzMtx_Concat(s32,s32,void *);
+void IzMtx_MultVecArray(void *,void *,void *,s32);
+extern s32 gHyCurrentEnv;
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; } 
+static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 static void fn_80197728(S_fn_80197728_801CE104 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
 extern const char lbl_803C2BB0[];
 
-void fn_801B3A84(void *arg0, s32 arg1);
+void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
-u64 fn_803AD5E0(s32, s32);
+u64 IzHslNode_GetChild(s32, s32);
 
 f32 fn_801CE0E4(f32 farg0, f32 farg1);
 
 f32 fn_801CE0F4(f32 farg0, f32 farg1);
 
-extern void fn_800074F8();
-void *fn_801CE1C4(Obj80407208 *arg0, s32 arg1);
-void fn_801CEC60(Obj80407208 *arg0);
-void fn_801CED8C(Obj80407208 *arg0);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80407208[14] = {
-    0, 0, &fn_801CE1C4, &fn_803ABC60,
-    &fn_803ABC64, &fn_801CEC60, &fn_803ABC6C, &fn_801CED8C,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+extern void IzTask_Kill();
+void *AdvCameraCollision_dtor(Obj80407208 *arg0, s32 arg1);
+void AdvCameraCollision_Phase2Pre(Obj80407208 *arg0);
+void AdvCameraCollision_Phase3Pre(Obj80407208 *arg0);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *AdvCameraCollision_vtbl[14] = {
+    0, 0, &AdvCameraCollision_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &AdvCameraCollision_Phase2Pre, &IzTask_Phase2Post, &AdvCameraCollision_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };  /* 0x80407208 size 0x38 */
 
-void *fn_801CE104(Obj80407208 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void *fn_8001787C(s32);
+void *AdvCameraCollision_ctor(Obj80407208 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void *GnkTask_New(s32);
     s32 fn_800A8C9C(s32, s32, s32);
     void *fn_800ABAC8(void *, void *, s32, s32, s32);
-    M2C_UNK fn_8037EDD0(s32, s32, s32);
+    M2C_UNK IzMemCopy(s32, s32, s32);
     void fn_801CE230(Obj80407208 *);
 
     void *p;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_80407208;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = AdvCameraCollision_vtbl;
     fn_801CE230(arg0);
     arg2 = fn_800A8C9C(arg2, 0x4748534C, 0);
-    p = fn_8001787C(0x58);
+    p = GnkTask_New(0x58);
     if (p != NULL) {
         p = fn_800ABAC8(p, arg0, arg2, 0, 0);
     }
     arg0->f4C = p;
-    fn_8037EDD0((s32)&arg0->f3C, arg3, 0x10);
+    IzMemCopy((s32)&arg0->f3C, arg3, 0x10);
     arg0->f5C = 0;
     arg0->f4 |= 0x80000000;
     return arg0;
 }
 
-void *fn_801CE1C4(Obj80407208 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *AdvCameraCollision_dtor(Obj80407208 *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_801CE254(Obj80407208 *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80407208;
+        arg0->f10 = AdvCameraCollision_vtbl;
         fn_801CE254(arg0);
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -199,7 +199,7 @@ void fn_801CE230(Obj80407208 *arg0) {
     arg0->f4C = 0;
 }
 
-M2C_UNK fn_80010E90(s32, s32);
+M2C_UNK GnkMainHeapFree(s32, s32);
 void fn_801CE254(Obj80407208 *arg0) {
     S801CE254_next *p;
     S801CE254_next *next;
@@ -209,11 +209,11 @@ void fn_801CE254(Obj80407208 *arg0) {
     arg0->f34 = 0;
     while (p != NULL) {
         next = p->f158;
-        fn_8000D810(p);
+        GnkDelete(p);
         p = next;
     }
     if (arg0->f38 != 0) {
-        fn_80010E90(arg0->f38, 0);
+        GnkMainHeapFree(arg0->f38, 0);
         arg0->f38 = 0;
     }
     child = ((Obj80406E20V *)arg0->f4C);
@@ -235,12 +235,12 @@ Obj80406E20 *node;
 S801CE254_next *obj;
 S801CE254_next *src;
 S801CE254_next *current;
-mgr=fn_80095D1C(0x105);
+mgr=MrsGetUnit(0x105);
 node=(Obj80406E20 *)fn_8007F9D4(mgr,-1);
 while(node){
 if(!fn_801CE4B4(arg0,node->fA0)){
-obj=(S801CE254_next *)fn_8000D760(0x15C); obj->f0=((s32)node->fA0);
-fn_801CE60C(arg0,node->f94,node->f98,(Pose801CE *)&obj->f14);
+obj=(S801CE254_next *)GnkNew(0x15C); obj->f0=((s32)node->fA0);
+AdvCameraCollision_ParseHsl(arg0,node->f94,node->f98,(Pose801CE *)&obj->f14);
 src=(S801CE254_next *)fn_801CE4DC(arg0,node->f94);
 if(src){
 obj->f4=src->f4;
@@ -260,8 +260,8 @@ node=(Obj80406E20 *)fn_8007FA0C(mgr,node,-1);
 current=arg0->f34;prev=0;
 while(current){
 if(!fn_8007F8AC(mgr,current->f0)){
-if(prev){prev->f158=current->f158;fn_8000D810(current);current=prev->f158;}
-else{arg0->f34=current->f158;fn_8000D810(current);current=arg0->f34;}
+if(prev){prev->f158=current->f158;GnkDelete(current);current=prev->f158;}
+else{arg0->f34=current->f158;GnkDelete(current);current=arg0->f34;}
 }else{prev=current;current=current->f158;}
 }
 }
@@ -281,12 +281,12 @@ void *fn_801CE4B4(Obj80407208 *arg0, u32 arg1) {
 
 void *fn_801CE4DC(Obj80407208 *arg0, s32 arg1) {
     void *fn_8007F8AC(void *, s32);
-    void *fn_80095D1C(M2C_UNK);
+    void *MrsGetUnit(M2C_UNK);
     void *id;
     S801CE254_next *p;
     Obj80406E20 *temp_r3;
 
-    id = fn_80095D1C(0x105);
+    id = MrsGetUnit(0x105);
     p = arg0->f34;
     while (p != NULL) {
         temp_r3 = (Obj80406E20 *)fn_8007F8AC(id, p->f0);
@@ -298,7 +298,7 @@ void *fn_801CE4DC(Obj80407208 *arg0, s32 arg1) {
     return NULL;
 }
 
-void fn_801CE564(Obj80407208 *arg0, u32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, s32 arg2) {
+void AdvCameraCollision_AddInfo(Obj80407208 *arg0, u32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, s32 arg2) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
     M2C_UNK fn_801CE2F8(Obj80407208 *);
     void *fn_801CE4B4(Obj80407208 *, u32);
@@ -318,23 +318,23 @@ void fn_801CE564(Obj80407208 *arg0, u32 arg1, f32 farg0, f32 farg1, f32 farg2, f
     }
 }
 
-s32 fn_801CE60C(Obj80407208 *arg0, s32 arg1, s32 arg2, Pose801CE *arg3) {
-    void *fn_803AF2EC(void *, s32, s32);
-    s32 fn_803AF1FC(void *, s32);
-    void *fn_803AF2B4(void *, s32);
-    void *fn_803AF3A8(void *);
-    void *fn_803AF3B0(void *, s32);
-    void *fn_803AF4B4(void *, s32);
-    s32 fn_803AECAC(void *);
-    M2C_UNK fn_803AD26C(void *);
-    s32 fn_803AD31C(void *, s32);
-    s32 fn_803AD36C(void *);
-    u64 fn_803AD394(void *);
-    u64 fn_803AD6E0(void *, s32, s32);
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803AD7F8(void *);
-    u64 fn_803AD888(void *, s32);
-    s32 fn_803AD524(void *, s32);
+s32 AdvCameraCollision_ParseHsl(Obj80407208 *arg0, s32 arg1, s32 arg2, Pose801CE *arg3) {
+    void *IzHslElement_GetChildNamed(void *, s32, s32);
+    s32 IzHslElement_CountChildrenNamed(void *, s32);
+    void *IzHslElement_GetChild(void *, s32);
+    void *IzHslElement_GetNext(void *);
+    void *IzHslElement_GetNextNamed(void *, s32);
+    void *IzHslElement_GetAttr(void *, s32);
+    s32 IzHslValue_GetInt(void *);
+    M2C_UNK IzHslNode_Init(void *);
+    s32 IzHsl_GetRoot(void *, s32);
+    s32 IzHslNode_GetKind(void *);
+    u64 IzHslNode_GetValue(void *);
+    u64 IzHslNode_GetChildNamed(void *, s32, s32);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetNext(void *);
+    u64 IzHslNode_GetNextNamed(void *, s32);
+    s32 IzHslNode_CountChildrenNamed(void *, s32);
 
     Word801CE w, x, y, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15;
     Pose801CE *pose;
@@ -357,30 +357,30 @@ s32 fn_801CE60C(Obj80407208 *arg0, s32 arg1, s32 arg2, Pose801CE *arg3) {
         }
     }
     if (arg0->f5C != 0) {
-        node = fn_803AF2EC((void *)arg0->f5C, (s32)(lbl_803C4D3C.s21), 0);
+        node = IzHslElement_GetChildNamed((void *)arg0->f5C, (s32)(lbl_803C4D3C.s21), 0);
         if (node != NULL) {
-            node = fn_803AF2EC(node, (s32)(lbl_803C4D3C.s31), 0);
+            node = IzHslElement_GetChildNamed(node, (s32)(lbl_803C4D3C.s31), 0);
             while (node != NULL) {
-                if (fn_803AECAC(fn_803AF4B4(node, (s32)(lbl_803C4D3C.s37))) == arg1 &&
-                    fn_803AECAC(fn_803AF4B4(node, (s32)(lbl_803C4D3C.s3B))) == arg2) {
+                if (IzHslValue_GetInt(IzHslElement_GetAttr(node, (s32)(lbl_803C4D3C.s37))) == arg1 &&
+                    IzHslValue_GetInt(IzHslElement_GetAttr(node, (s32)(lbl_803C4D3C.s3B))) == arg2) {
                     break;
                 }
-                node = fn_803AF3B0(node, (s32)(lbl_803C4D3C.s31));
+                node = IzHslElement_GetNextNamed(node, (s32)(lbl_803C4D3C.s31));
             }
             if (node != NULL) {
-                count = fn_803AF1FC(node, (s32)(lbl_803C4D3C.s3F));
+                count = IzHslElement_CountChildrenNamed(node, (s32)(lbl_803C4D3C.s3F));
                 j = 0;
                 while (j < count) {
-                    item = fn_803AF2EC(node, (s32)(lbl_803C4D3C.s3F), j);
-                    v = fn_803AF2B4(item, 0);
-                    pose = &arg3[fn_803AECAC(fn_803AF4B4(item, (s32)(lbl_803C4D3C.s49)))];
-                    pose->x = (f32)fn_803AECAC((u8 *)v + 8);
-                    v = fn_803AF3A8(v);
-                    pose->y = (f32)fn_803AECAC((u8 *)v + 8);
-                    v = fn_803AF3A8(v);
-                    pose->z = (f32)fn_803AECAC((u8 *)v + 8);
-                    v = fn_803AF3A8(v);
-                    pose->w = (f32)fn_803AECAC((u8 *)v + 8);
+                    item = IzHslElement_GetChildNamed(node, (s32)(lbl_803C4D3C.s3F), j);
+                    v = IzHslElement_GetChild(item, 0);
+                    pose = &arg3[IzHslValue_GetInt(IzHslElement_GetAttr(item, (s32)(lbl_803C4D3C.s49)))];
+                    pose->x = (f32)IzHslValue_GetInt((u8 *)v + 8);
+                    v = IzHslElement_GetNext(v);
+                    pose->y = (f32)IzHslValue_GetInt((u8 *)v + 8);
+                    v = IzHslElement_GetNext(v);
+                    pose->z = (f32)IzHslValue_GetInt((u8 *)v + 8);
+                    v = IzHslElement_GetNext(v);
+                    pose->w = (f32)IzHslValue_GetInt((u8 *)v + 8);
                     pose->flag = 1;
                     j++;
                 }
@@ -390,44 +390,44 @@ s32 fn_801CE60C(Obj80407208 *arg0, s32 arg1, s32 arg2, Pose801CE *arg3) {
         return 0;
     }
     if (arg0->f38 != 0) {
-        fn_803AD26C((void *)&w);
-        fn_803AD31C((void *)&w, (s32)arg0->f38);
-        t1.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C.s21), 0);
+        IzHslNode_Init((void *)&w);
+        IzHsl_GetRoot((void *)&w, (s32)arg0->f38);
+        t1.v = (s64)IzHslNode_GetChildNamed((void *)&w, (s32)(lbl_803C4D3C.s21), 0);
         w = t1;
-        if (fn_803AD36C((void *)&w) == 0) {
-            t2.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C.s31), 0);
+        if (IzHslNode_GetKind((void *)&w) == 0) {
+            t2.v = (s64)IzHslNode_GetChildNamed((void *)&w, (s32)(lbl_803C4D3C.s31), 0);
             w = t2;
-            while (fn_803AD36C((void *)&w) == 0) {
+            while (IzHslNode_GetKind((void *)&w) == 0) {
                 if (Match801CE(&w, arg1, arg2, &t3, &t4)) {
                     break;
                 }
-                t5.v = (s64)fn_803AD888((void *)&w, (s32)(lbl_803C4D3C.s31));
+                t5.v = (s64)IzHslNode_GetNextNamed((void *)&w, (s32)(lbl_803C4D3C.s31));
                 w = t5;
             }
-            if (fn_803AD36C((void *)&w) == 0) {
+            if (IzHslNode_GetKind((void *)&w) == 0) {
                 s32 n, k;
-                n = fn_803AD524((void *)&w, (s32)(lbl_803C4D3C.s3F));
+                n = IzHslNode_CountChildrenNamed((void *)&w, (s32)(lbl_803C4D3C.s3F));
                 k = 0;
                 while (k < n) {
-                    t6.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C.s3F), k);
+                    t6.v = (s64)IzHslNode_GetChildNamed((void *)&w, (s32)(lbl_803C4D3C.s3F), k);
                     x = t6;
-                    t7.v = (s64)fn_803AD5E0((s32)&x, 0);
+                    t7.v = (s64)IzHslNode_GetChild((s32)&x, 0);
                     y = t7;
-                    t8.v = fn_803ADAB8((void *)&x, (s32)(lbl_803C4D3C.s49));
-                    t9.v = (s64)fn_803AD394((void *)&y);
+                    t8.v = IzHslNode_GetAttr((void *)&x, (s32)(lbl_803C4D3C.s49));
+                    t9.v = (s64)IzHslNode_GetValue((void *)&y);
                     arg3[t8.i.lo].x = (f32)t9.i.lo;
                     pose = &arg3[t8.i.lo];
-                    t10.v = (s64)fn_803AD7F8((void *)&y);
+                    t10.v = (s64)IzHslNode_GetNext((void *)&y);
                     y = t10;
-                    t11.v = (s64)fn_803AD394((void *)&y);
+                    t11.v = (s64)IzHslNode_GetValue((void *)&y);
                     pose->y = (f32)t11.i.lo;
-                    t12.v = (s64)fn_803AD7F8((void *)&y);
+                    t12.v = (s64)IzHslNode_GetNext((void *)&y);
                     y = t12;
-                    t13.v = (s64)fn_803AD394((void *)&y);
+                    t13.v = (s64)IzHslNode_GetValue((void *)&y);
                     pose->z = (f32)t13.i.lo;
-                    t14.v = (s64)fn_803AD7F8((void *)&y);
+                    t14.v = (s64)IzHslNode_GetNext((void *)&y);
                     y = t14;
-                    t15.v = (s64)fn_803AD394((void *)&y);
+                    t15.v = (s64)IzHslNode_GetValue((void *)&y);
                     pose->w = (f32)t15.i.lo;
                     pose->flag = 1;
                     k++;
@@ -461,31 +461,31 @@ return area;
 }
 
 s32 fn_800AC080(void);
-s32 fn_80010E2C(s32, s32);
+s32 GnkMainHeapAlloc(s32, s32);
 s32 fn_800AC05C(void *);
 
-M2C_UNK fn_803AD26C(void *);
-M2C_UNK fn_803AD27C(void *, s32);
+M2C_UNK IzHslNode_Init(void *);
+M2C_UNK IzHsl_Setup(void *, s32);
 
-void fn_801CEC60(Obj80407208 *arg0) {
+void AdvCameraCollision_Phase2Pre(Obj80407208 *arg0) {
     extern T_lbl_8043B210 lbl_8043B210;
 
     u8 sp8[8];
     s32 size;
     Obj803DFE00V *obj;
     f32 step;
-    Obj803EC0E0 *self;
+    GnuDebugConsole *self;
 
     if (arg0->f4 & 0x80000000) {
-    self = (Obj803EC0E0 *)arg0->f4C;
+    self = (GnuDebugConsole *)arg0->f4C;
         if (self->f4 & 0x80000000) {
             return;
         }
         size = fn_800AC080();
-        arg0->f38 = fn_80010E2C(size, 0);
-        fn_8037EDD0(arg0->f38, fn_800AC05C(arg0->f4C), size);
-        fn_803AD26C(sp8);
-        fn_803AD27C(sp8, arg0->f38);
+        arg0->f38 = GnkMainHeapAlloc(size, 0);
+        IzMemCopy(arg0->f38, fn_800AC05C(arg0->f4C), size);
+        IzHslNode_Init(sp8);
+        IzHsl_Setup(sp8, arg0->f38);
         obj = ((Obj803DFE00V *)arg0->f4C);
         if (obj != NULL) {
             obj->m800074F8();
@@ -503,17 +503,17 @@ void fn_801CEC60(Obj80407208 *arg0) {
     }
 }
 
-void fn_801CED8C(Obj80407208 *arg0) {
+void AdvCameraCollision_Phase3Pre(Obj80407208 *arg0) {
 M2C_UNK fn_800AED0C(void *,s32,s32,s32,s32);
 M2C_UNK fn_800AEDE4(void *,s32);
 void fn_801CEF94(Obj80407208 *,f32 *,const f32 *,s32);
-f32 fn_801CF128(Obj80407208 *,u32,s32);
-f32 fn_8039DF18(f32);
-M2C_UNK fn_80360E3C(void);
-M2C_UNK fn_80360E18(s32);
-M2C_UNK fn_80360EA0(void);
+f32 AdvCameraCollision_GetRate(Obj80407208 *,u32,s32);
+f32 IzFAbs(f32);
+M2C_UNK HyDbgPrint_Push(void);
+M2C_UNK HyDbgPrint_SetSize(s32);
+M2C_UNK HyDbgPrint_Pop(void);
 void fn_80362410(void *,s32,s32);
-M2C_UNK fn_8039F0F0(const char *,...);
+M2C_UNK IzDbgPrint(const char *,...);
 
 extern const u32 lbl_803C4D00[];
 extern const StrPool_803C4D3C lbl_803C4D3C;
@@ -531,7 +531,7 @@ f32 value,offset,z;
 f32 x0,y0,y1,x1;
 if(arg0->f4&0x8000) {
 fn_800AED0C(state,3,0xFFFA,1,1);
-alpha=(s32)(192.0f*fn_8039DF18((30.0f-arg0->f50)/30.0f))<<24;
+alpha=(s32)(192.0f*IzFAbs((30.0f-arg0->f50)/30.0f))<<24;
 node=arg0->f34;
 z=0.0f;
 while(node) {
@@ -547,10 +547,10 @@ quad.v[1].x=x0; quad.v[1].y=y1; quad.v[1].z=z; quad.v[1].color=color;
 quad.v[2].x=x1; quad.v[2].y=y0; quad.v[2].z=z; quad.v[2].color=color;
 quad.v[3].x=x1; quad.v[3].y=y1; quad.v[3].z=z; quad.v[3].color=color;
 fn_80362410(&quad,4,1);
-value=fn_801CF128(arg0,(u32)node->f0,i);
-fn_80360E3C(); fn_80360E18(12);
-fn_8039F0F0(lbl_803C4D3C.s4C,5.0f+rect[0],5.0f+rect[1],i,(s32)value);
-fn_80360EA0();
+value=AdvCameraCollision_GetRate(arg0,(u32)node->f0,i);
+HyDbgPrint_Push(); HyDbgPrint_SetSize(12);
+IzDbgPrint(lbl_803C4D3C.s4C,5.0f+rect[0],5.0f+rect[1],i,(s32)value);
+HyDbgPrint_Pop();
 }
 i++; item=(S801CE254_next *)&item->f14; bounds+=5; colors++;
 }while(i<16);
@@ -563,25 +563,25 @@ fn_800AEDE4(state,-1);
 void fn_801CEF94(Obj80407208 *arg0, f32 *arg1, const f32 *arg2, s32 arg3) {
 f32 w,z,x0,y0,x1,y1;
 f32 mat[12]; Vec4Copy points[2]; Vec4Copy trans,scale;
-T_fn_801CEF94_obj *obj =(T_fn_801CEF94_obj *)fn_8007F8AC(fn_80095D1C(0x105),arg3);
+T_fn_801CEF94_obj *obj =(T_fn_801CEF94_obj *)fn_8007F8AC(MrsGetUnit(0x105),arg3);
 if(obj){
-fn_8039E28C(fn_80362980(lbl_805709A0));fn_8039E28C((s32)mat);
+IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));IzMtx_Identity((s32)mat);
 Vec4Copy_Init(&trans,arg0->f3C,arg0->f40,0.0f);
-fn_8039E338(mat,mat,&trans);
+IzMtx_CopyTranslate(mat,mat,&trans);
 Vec4Copy_Init(&scale,(arg0->f44-arg0->f3C)/640.0f,(arg0->f48-arg0->f40)/480.0f,0.0f);
-fn_8039E3D0((s32)mat,(s32)mat,&scale);
+IzMtx_CopyScale((s32)mat,(s32)mat,&scale);
 obj=obj->fB8;
 ((Obj803DFE00V *)obj)->m803ABC6C();
-fn_8039E2A8((s32)mat,(s32)mat,obj->f44);
+IzMtx_Concat((s32)mat,(s32)mat,obj->f44);
 z=0.0f;w=1.0f;y0=arg2[1];x0=arg2[0];y1=arg2[3];x1=arg2[2];
 Vec4Copy_Set(&points[0],x0,y0,z,w);
 Vec4Copy_Set(&points[1],x1,y1,z,w);
-fn_8039E6D0(points,mat,points,2);
+IzMtx_MultVecArray(points,mat,points,2);
 arg1[0]=points[0].x;arg1[1]=points[0].y;arg1[2]=points[1].x;arg1[3]=points[1].y;
 }
 }
 
-f32 fn_801CF128(Obj80407208 *arg0,u32 arg1,s32 arg2){
+f32 AdvCameraCollision_GetRate(Obj80407208 *arg0,u32 arg1,s32 arg2){
 
 f32 others[16][4];
 f32 rect[4];

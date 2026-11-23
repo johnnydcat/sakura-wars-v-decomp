@@ -1,6 +1,6 @@
 #ifndef CLS_S803AF3A8_H
 #define CLS_S803AF3A8_H
-/* S803AF3A8: first parameter of fn_803AF3A8 */
+/* S803AF3A8: first parameter of IzHslElement_GetNext */
 #define S803AF3A8_MEMBERS \
     struct S803AF2B4_f8 *f0; \
     u8 p4[0x10]; \

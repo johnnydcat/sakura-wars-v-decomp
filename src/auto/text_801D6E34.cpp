@@ -1,6 +1,6 @@
 /* Functions from 0x801D6E34 to 0x801D73BC, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EC450.h"
+#include "cls/GnuParts.h"
 #include "cpp/Obj803DF4E0.hpp"
 
 extern "C" {
@@ -13,8 +13,8 @@ extern "C" {
     void *f10; \
     u8 p14[0x20]; \
     s32 f34; \
-    Obj803EC4D8 *f38; \
-    Obj803EC4D8 *f3C; \
+    GnuSpriteParts *f38; \
+    GnuSpriteParts *f3C; \
     s32 f40; \
     f32 f44; \
     s32 f48;
@@ -38,38 +38,38 @@ void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1);
 void fn_801D7060(Obj80407A10 *arg0);
 void fn_801D73A4(S801D73A4 *arg0);
 extern void *lbl_80407A10[];
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80407A10[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D6E78, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_801D7060, (void *)fn_803ABC6C, (void *)fn_801D73A4, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *lbl_80407A10[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D6E78, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_801D7060, (void *)IzTask_Phase2Post, (void *)fn_801D73A4, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
 void *fn_801D6E34(Obj80407A10 *arg0, void *owner) {
     void fn_801D6EE4(Obj80407A10 *);
-    M2C_UNK fn_800177E8();
+    M2C_UNK GnkTask_ctor2();
 
-    fn_800177E8();
+    GnkTask_ctor2();
     arg0->f10 = ((u8 *)lbl_80407A10);
     fn_801D6EE4(arg0);
     return arg0;
 }
 
 void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_801D6F08(Obj80407A10 *);
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80407A10);
         fn_801D6F08(arg0);
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -100,12 +100,12 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
         f32 y;
     } Vec801D6F6C;
     static const Vec801D6F6C lbl_80573BA8 = { 104.0f, 384.0f };
-    void *fn_8000D760(s32);
-    void *fn_800B8988(void *, s32);
+    void *GnkNew(s32);
+    void *GnuSpriteParts_ctor(void *, s32);
     void fn_801D6EE4(Obj80407A10 *);
     void fn_801D6F08(Obj80407A10 *);
     s32 fn_802061C0(s32);
-    Obj803EC4D8 *p;
+    GnuSpriteParts *p;
     f32 x;
     f32 y;
     Obj80407A10 *self = (Obj80407A10 *)arg0;
@@ -113,13 +113,13 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     fn_801D6F08((Obj80407A10 *)arg0);
     fn_801D6EE4((Obj80407A10 *)arg0);
     self->f34 = arg1;
-    p = (Obj803EC4D8 *)fn_8000D760(0x134);
+    p = (GnuSpriteParts *)GnkNew(0x134);
     if (p != NULL) {
-        p = (Obj803EC4D8 *)fn_800B8988(p, self->f34);
+        p = (GnuSpriteParts *)GnuSpriteParts_ctor(p, self->f34);
     }
     self->f38 = p;
     self->f40 = arg2;
-    self->f3C = (Obj803EC4D8 *)(fn_802061C0(arg2));
+    self->f3C = (GnuSpriteParts *)(fn_802061C0(arg2));
     self->f38->fE8 = 0x60;
     self->f38->fF0 |= 0x1000;
     self->f38->fE4 = 3;
@@ -136,8 +136,8 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_801D7060(Obj80407A10 *arg0) {
-    s32 fn_80095D1C(s32); void fn_800943B0(s32,s32,void*);
-    void fn_800B8A9C(void*,s32); f32 fn_8039DFF4(s32); s32 fn_803A0C8C(s32,u32,f32);
+    s32 MrsGetUnit(s32); void MrsUnit_PostCommand1(s32,s32,void*);
+    void GnuSpriteParts_SetAction(void*,s32); f32 IzCosIdx(s32); s32 IzColor_Lerp(s32,u32,f32);
     extern T_lbl_8043B210 lbl_8043B210;
     extern s32 lbl_8056F558;
     
@@ -149,19 +149,19 @@ void fn_801D7060(Obj80407A10 *arg0) {
     s32 temp_r0;
     s32 temp_r31;
     s32 temp_r31_2;
-    Obj803EC4D8 *temp_r3;
-    Obj803EC4D8 *temp_r3_2;
-    Obj803EC4D8 *temp_r3_3;
-    Obj803EC4D8 *temp_r3_4;
-    Obj803EC4D8 *temp_r3_5;
-    Obj803EC4D8 *temp_r3_6;
-    Obj803EC4D8 *temp_r3_7;
-    Obj803EC4D8 *temp_r3_8;
-    Obj803EC4D8 *temp_r4;
-    Obj803EC4D8 *temp_r4_2;
-    Obj803EC4D8 *temp_r4_3;
-    Obj803EC4D8 *temp_r4_4;
-    Obj803EC4D8 *var_r29;
+    GnuSpriteParts *temp_r3;
+    GnuSpriteParts *temp_r3_2;
+    GnuSpriteParts *temp_r3_3;
+    GnuSpriteParts *temp_r3_4;
+    GnuSpriteParts *temp_r3_5;
+    GnuSpriteParts *temp_r3_6;
+    GnuSpriteParts *temp_r3_7;
+    GnuSpriteParts *temp_r3_8;
+    GnuSpriteParts *temp_r4;
+    GnuSpriteParts *temp_r4_2;
+    GnuSpriteParts *temp_r4_3;
+    GnuSpriteParts *temp_r4_4;
+    GnuSpriteParts *var_r29;
 
     if (arg0->f4 & 0x4000) {
         temp_f1 = arg0->f44 + ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);
@@ -186,9 +186,9 @@ void fn_801D7060(Obj80407A10 *arg0) {
         if ((f32) temp_r31 < 5.0f) {
             var_f1 = (f32) temp_r31 / 5.0f;
         }
-        temp_r31_2 = fn_803A0C8C(-1, 0xFF404040, var_f1);
+        temp_r31_2 = IzColor_Lerp(-1, 0xFF404040, var_f1);
         if (5.0f == (f32) temp_r31) {
-            fn_800B8A9C(arg0->f38, 1);
+            GnuSpriteParts_SetAction(arg0->f38, 1);
             temp_r3 = arg0->f38;
             temp_r3->fBC = (f32) 1.0f;
             temp_r3->fF0 = (s32) ((s32)temp_r3->fF0 | 0x80000000);
@@ -210,14 +210,14 @@ void fn_801D7060(Obj80407A10 *arg0) {
                 temp_r3_6->fF0 = (s32) ((s32)temp_r3_6->fF0 | 0x8000);
             } else {
                 var_r29 = arg0->f38;
-                fn_800B8A9C(var_r29, 0);
+                GnuSpriteParts_SetAction(var_r29, 0);
                 temp_r3_7 = arg0->f38;
                 temp_r3_7->fF0 = (s32) ((s32)temp_r3_7->fF0 | 0x8000);
                 temp_r3_8 = arg0->f3C;
                 temp_r3_8->fF0 = (s32) ((s32)temp_r3_8->fF0 & 0xFFFF7FFF);
             }
             temp_f1_2 = 65536.0f * arg0->f44;
-            var_r29->fBC = fn_8039DFF4((s32) (temp_f1_2 / 20.0f));
+            var_r29->fBC = IzCosIdx((s32) (temp_f1_2 / 20.0f));
             temp_r0 = (s32)var_r29->fF0;
             var_r29->fC0 = 1.0f;
             var_r29->fF0 = temp_r0 | 0x80000000;
@@ -226,9 +226,9 @@ void fn_801D7060(Obj80407A10 *arg0) {
         if (arg0->f4 & 0x2000) {
             
             if ((arg0->f44 >= 30.0f) && ((s32) arg0->f48 >= 0)) {
-                handle=fn_80095D1C(0x1002);
+                handle=MrsGetUnit(0x1002);
                 sp8 = arg0->f48;
-                fn_800943B0(handle,0x10021004, &sp8);
+                MrsUnit_PostCommand1(handle,0x10021004, &sp8);
                 arg0->f4 = (s32) (arg0->f4 & 0xFFFFDFFF);
             }
         }
@@ -236,10 +236,10 @@ void fn_801D7060(Obj80407A10 *arg0) {
 }
 
 void fn_801D73A4(S801D73A4 *arg0) {
-    M2C_UNK fn_800B6C20(s32);
+    M2C_UNK GnuParts_DrawRoot(s32);
 
     if (arg0->f4 & 0x4000) {
-        fn_800B6C20(arg0->f38);
+        GnuParts_DrawRoot(arg0->f38);
     }
 }
 

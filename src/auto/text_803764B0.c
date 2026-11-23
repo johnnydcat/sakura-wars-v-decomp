@@ -29,33 +29,33 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-void fn_80376478(void *arg0, u32 arg1);
+void IzFormatTag(void *arg0, u32 arg1);
 
-void fn_803764B0(u32 *arg0,void *fmt,...){
+void IzObjWarning(u32 *arg0,void *fmt,...){
 M2C_UNK vsprintf(char *,void *,va_list);
 M2C_UNK sprintf(char *,const char *,...);
 s32 strlen(s32);
-void fn_80379BA0(s32);
+void IzOutput(s32);
 extern const char lbl_803D9FB8[];
 va_list ap;
 char buf[0x200];
 u32 raw;
 sprintf(buf,lbl_803D9FB8+2,0);
-fn_80379BA0((s32)(buf+strlen((s32)buf)-9));
+IzOutput((s32)(buf+strlen((s32)buf)-9));
 raw=*arg0;
-fn_80376478(buf,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
-fn_80379BA0((s32)buf);
+IzFormatTag(buf,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
+IzOutput((s32)buf);
 __builtin_va_info(&ap);
 vsprintf(buf,fmt,ap);
-fn_80379BA0((s32)buf);
-fn_80379BA0((s32)lbl_803D9FB8);
+IzOutput((s32)buf);
+IzOutput((s32)lbl_803D9FB8);
 }
 
-void fn_803765CC(u32 *arg0,s32 arg1,void *fmt,...){
-void fn_80379BA0(s32);
-void fn_80379BCC(char *,s32);
+void IzObjError(u32 *arg0,s32 arg1,void *fmt,...){
+void IzOutput(s32);
+void IzGetErrorCodeText(char *,s32);
 M2C_UNK sprintf(char *,const char *,...);
 s32 strlen(s32);
 M2C_UNK vsprintf(char *,void *,va_list);
@@ -64,19 +64,19 @@ va_list ap;
 char buf[0x200];
 u32 v;
 sprintf(buf,lbl_803D9FB8+2,0);
-fn_80379BA0((s32)(buf+strlen((s32)buf)-9));
+IzOutput((s32)(buf+strlen((s32)buf)-9));
 v=*arg0;
-fn_80376478(buf,__rlwimi((v>>8)&0xff00,v,8,24,31)|__rlwimi((v<<8)&0xff0000,v,24,0,7));
-fn_80379BA0((s32)buf);
-fn_80379BCC(buf,arg1);
-fn_80379BA0((s32)buf);
+IzFormatTag(buf,__rlwimi((v>>8)&0xff00,v,8,24,31)|__rlwimi((v<<8)&0xff0000,v,24,0,7));
+IzOutput((s32)buf);
+IzGetErrorCodeText(buf,arg1);
+IzOutput((s32)buf);
 __builtin_va_info(&ap);
 vsprintf(buf,fmt,ap);
-fn_80379BA0((s32)buf);
-fn_80379BA0((s32)lbl_803D9FB8);
+IzOutput((s32)buf);
+IzOutput((s32)lbl_803D9FB8);
 }
 
-M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
+M2C_UNK IzPof0Relocate(void *arg0, void *arg1, s32 arg2) {
     u32 v;
     u8 c;
     u8 *p;
@@ -123,14 +123,14 @@ M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
     return 1;
 }
 
-void fn_803767E8(void *arg0, void *arg1) {
-    M2C_UNK fn_803766E8(void *, void *, s32);
-    fn_803766E8(arg0, arg1, 1);
+void IzPof0Apply(void *arg0, void *arg1) {
+    M2C_UNK IzPof0Relocate(void *, void *, s32);
+    IzPof0Relocate(arg0, arg1, 1);
 }
 
-void fn_80379BA0(s32 arg0);
+void IzOutput(s32 arg0);
 
-void fn_80379BCC(char *arg0, s32 arg1);
+void IzGetErrorCodeText(char *arg0, s32 arg1);
 
 #pragma push
 

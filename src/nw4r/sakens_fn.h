@@ -4,8 +4,8 @@
    file's calls reach them through inline forwarders to those names. Include it after the class headers and define SAKENS_FN before
    all includes (ut_LinkList.h then routes LinkListImpl's destructor to __dt__Q44nw4r2ut6detail12LinkListImplFv). */
 
-extern "C" void fn_8000D810(void *);
-inline void operator delete(void *p) { fn_8000D810(p); }
+extern "C" void GnkDelete(void *);
+inline void operator delete(void *p) { GnkDelete(p); }
 
 #ifdef NW4R_UT_LINK_LIST_H
 extern "C" nw4r::ut::detail::LinkListImpl::Iterator Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(nw4r::ut::detail::LinkListImpl *, nw4r::ut::detail::LinkListImpl::Iterator);

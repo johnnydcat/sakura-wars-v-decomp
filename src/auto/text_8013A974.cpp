@@ -1,7 +1,7 @@
 /* Functions from 0x8013A974 to 0x8013B4D8, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "local/offsetof.h"
-#include "cls/Obj804013B8.h"
+#include "cls/SlgThinkBase.h"
 #include "cls/Obj80406808.h"
 #include "cpp/Obj80406E20.hpp"
 
@@ -12,13 +12,13 @@ extern "C" {
     u8 p0[0x21C]; \
     struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_8013A974 { S_SelValue8013AC4C_8013A974_MEMBERS } S_SelValue8013AC4C_8013A974;
-/* Obj80400418: vtable lbl_80400418 (auto/text_8013A974.c) */
-typedef struct Obj80400418 {
+/* SlgUnitThundercloudThinker: vtable SlgUnitThundercloudThinker_vtbl (auto/text_8013A974.c) */
+typedef struct SlgUnitThundercloudThinker {
     u8 p0[0x34];
     u8 f34[0x18];
     s32 f4C;
-} Obj80400418;
-#include "cls/Obj804070A8.h"
+} SlgUnitThundercloudThinker;
+#include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -66,46 +66,46 @@ struct T_fn_8013AC4C_table_f18 { T_fn_8013AC4C_table_f18_MEMBERS };
 struct T_fn_8013AC4C_elem { T_fn_8013AC4C_elem_MEMBERS };
 #include "cls/S8019C7D0.h"
 #include "cls/Obj80406E20.h"
-#include "cls/Obj80406F80.h"
+#include "cls/SlgUnitStateBase.h"
 
-extern void *lbl_80400418[];
-extern void *lbl_80400474[];
-extern void *lbl_804004A0[];
+extern void *SlgUnitThundercloudThinker_vtbl[];
+extern void *SlgThinkThundercloud_vtbl[];
+extern void *SlgUnitThundercloud_vtbl[];
 M2C_UNK fn_801C19C8(void *, s32);
 
 void fn_800F0240(void);
 void fn_800F02D4(void);
 void fn_800F02D8(void);
-s32 fn_800F02E4(void);
+s32 SlgUnit_SuspendChar(void);
 s32 fn_800F02EC(void);
 s32 fn_800F02F4(void *arg0);
 void fn_800F0310(void);
-void fn_800F0478(s32 arg0);
-s32 fn_800F054C(void);
-s32 fn_800F055C(void);
-void fn_8013A9B8(s32 arg0);
-void * fn_8013A9F8(s32 arg0);
-void fn_8013AA5C(void *arg0, s32 arg1);
-M2C_UNK fn_8013ABBC(Obj80400474 *arg0, s32 arg1);
-void fn_8013AC4C(Obj80400474 *arg0);
-s32 fn_8013B2D4(s32 arg0, s32 arg1);
-s32 fn_8013B2EC(s32 arg0, s32 arg1);
-s32 fn_8013B304(Obj80400418 *arg0, s32 arg1);
-M2C_UNK fn_8013B364(Obj80406E20 *, s32);
-M2C_UNK fn_8013B3DC(Obj80406F80 *, s32);
-void fn_8013B448(s32 arg0);
-void fn_8013B450(s32 arg0, s32 arg1);
-void fn_8013B458(s32 arg0, s32 arg1);
-void fn_8013B460(s32 arg0);
+void SlgUnit_BroadcastMessageThunk(s32 arg0);
+s32 SlgUnit_ResumeChar(void);
+s32 SlgUnit_CreateState(void);
+void SlgUnitThundercloud_Kill(s32 arg0);
+void * SlgUnitThundercloud_CreateThinker(s32 arg0);
+void SlgUnitThundercloud_OnMessage(void *arg0, s32 arg1);
+M2C_UNK SlgThinkThundercloud_dtor(SlgThinkThundercloud *arg0, s32 arg1);
+void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0);
+s32 SlgUnitThundercloudThinker_GetThinkCost(s32 arg0, s32 arg1);
+s32 SlgUnitThundercloudThinker_IsThinkEnabled(s32 arg0, s32 arg1);
+s32 SlgUnitThundercloudThinker_CreateThink(SlgUnitThundercloudThinker *arg0, s32 arg1);
+M2C_UNK SlgUnitThundercloud_dtor(Obj80406E20 *, s32);
+M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *, s32);
+void SlgUnitThundercloud_dtorThunk(s32 arg0);
+void SlgUnitThundercloud_OnMessageThunk(s32 arg0, s32 arg1);
+void SlgThinkThundercloud_dtorThunk(s32 arg0, s32 arg1);
+void SlgUnitThundercloudThinker_dtorThunk(s32 arg0);
 M2C_UNK fn_801B7410(void *);
-M2C_UNK fn_803ABC68(void *);
+M2C_UNK IzTask_Phase2Pre(void *);
 extern void fn_8019A3D0();
-extern void fn_801A54E8();
-extern void fn_801A54EC();
-extern void fn_801A5624();
-extern void fn_801A5778();
-extern void fn_801A57C0();
-extern void fn_801A57C4();
+extern void SlgUnit_Phase1Pre();
+extern void SlgUnit_Phase1Post();
+extern void SlgUnit_Phase2Post();
+extern void SlgUnit_Phase3Pre();
+extern void SlgUnit_Phase3Post();
+extern void SlgUnit_Phase4Post();
 extern void fn_801A789C();
 extern void fn_801A78F0();
 extern void fn_801A7A0C();
@@ -135,24 +135,24 @@ extern void fn_801BFFF8();
 extern void fn_801C01AC();
 extern void fn_801C0258();
 extern void fn_801C03C4();
-extern void fn_801C6278();
-extern void fn_801C6308();
-extern void fn_801C6584();
-extern void fn_801C659C();
+extern void SlgThinkCtrl_Kill();
+extern void SlgThinkCtrl_Phase2Pre();
+extern void SlgThinkCtrl_Phase3Pre();
+extern void SlgThinkCtrl_Phase4Pre();
 extern void fn_801C7CC8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80400418[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8013B3DC, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_801C6308, (void *)fn_803ABC6C, (void *)fn_801C6584, (void *)fn_803ABC74, (void *)fn_801C659C, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801C6278, (void *)0x00000000, (void *)0x00000000, (void *)fn_8013B460, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_8013B304, (void *)fn_8013B2EC, (void *)fn_8013B2D4, (void *)fn_801C7CC8 };
-void *lbl_80400474[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8013ABBC, (void *)0x00000000, (void *)0x00000000, (void *)fn_8013B458, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_8013AC4C, (void *)fn_800F02D8, (void *)fn_800F02D4 };
-void *lbl_804004A0[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8013B364, (void *)fn_801A54E8, (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_801A5778, (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_8013A9B8, (void *)0x00000000, (void *)0x00000000, (void *)fn_8013B448, (void *)fn_800F0478, (void *)fn_8013B450, (void *)fn_8013AA5C, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_800F055C, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)fn_8013A9F8, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4, (void *)fn_800F054C, (void *)0x00000000 };
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SlgUnitThundercloudThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloudThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloudThinker_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgUnitThundercloudThinker_CreateThink, (void *)SlgUnitThundercloudThinker_IsThinkEnabled, (void *)SlgUnitThundercloudThinker_GetThinkCost, (void *)fn_801C7CC8 };
+void *SlgThinkThundercloud_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkThundercloud_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkThundercloud_dtorThunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgThinkThundercloud_Execute, (void *)fn_800F02D8, (void *)fn_800F02D4 };
+void *SlgUnitThundercloud_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloud_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitThundercloud_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitThundercloud_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitThundercloud_OnMessageThunk, (void *)SlgUnitThundercloud_OnMessage, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)SlgUnit_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)SlgUnitThundercloud_CreateThinker, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -164,68 +164,68 @@ void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-void *fn_801B3700(void *, s32, s32, s32);
+void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
-M2C_UNK fn_801A47CC(s32);
-M2C_UNK fn_8000ECA8(void *, ...);
-M2C_UNK fn_80147574(void *, s32);
-M2C_UNK fn_8000D810(void *);
+M2C_UNK SlgUnit_Kill(s32);
+M2C_UNK GnkPrintf(void *, ...);
+M2C_UNK SlgThinkBase_dtor(void *, s32);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_801B3A84(s32, s32);
+M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
-extern S8019C7D0 *lbl_8056FF88;
+extern S8019C7D0 *gSlgMain;
 
 s32 fn_801C8110(void *, s32);
 
-M2C_UNK fn_801A3E10(void *a);
+M2C_UNK SlgUnit_ctor(void *a);
 
 extern const s32 lbl_803BCA40[];
 
 M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
-M2C_UNK fn_801474CC(void *, s32, s32, s32);
+M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 
-f32 fn_800B4758(s32);
+f32 GnuValue_GetFloat(s32);
 
-/* T_fn_8013A974_arg0: what arg0 of fn_8013A974 points to */
+/* T_fn_8013A974_arg0: what arg0 of SlgUnitThundercloud_ctor points to */
 typedef struct T_fn_8013A974_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8013A974_arg0;
-void *fn_8013A974(T_fn_8013A974_arg0 *arg0) {
-    M2C_UNK fn_801A3E10(void *a);
-    fn_801A3E10(arg0);
-    arg0->f10 = ((u8 *)lbl_804004A0);
-    arg0->f34 = &lbl_804004A0[14];
+void *SlgUnitThundercloud_ctor(T_fn_8013A974_arg0 *arg0) {
+    M2C_UNK SlgUnit_ctor(void *a);
+    SlgUnit_ctor(arg0);
+    arg0->f10 = ((u8 *)SlgUnitThundercloud_vtbl);
+    arg0->f34 = &SlgUnitThundercloud_vtbl[14];
     return arg0;
 }
 
-void fn_8013A9B8(s32 arg0) {
+void SlgUnitThundercloud_Kill(s32 arg0) {
     M2C_UNK fn_801A1880(M2C_UNK);
-    M2C_UNK fn_801A47CC(s32);
+    M2C_UNK SlgUnit_Kill(s32);
 
     fn_801A1880(0x3D);
     fn_801A1880(0x3E);
-    fn_801A47CC(arg0);
+    SlgUnit_Kill(arg0);
 }
 
-void *fn_8013A9F8(s32 arg0) {
-    void *fn_8001787C(s32);
-    M2C_UNK fn_801C61A4(void *, s32);
+void *SlgUnitThundercloud_CreateThinker(s32 arg0) {
+    void *GnkTask_New(s32);
+    M2C_UNK SlgThinkCtrl_ctor(void *, s32);
     
-    Obj804070A8 *temp_r3;
+    SlgThinkCtrl *temp_r3;
 
-    temp_r3 = (Obj804070A8 *)fn_8001787C(0x294);
+    temp_r3 = (SlgThinkCtrl *)GnkTask_New(0x294);
     if (temp_r3 != NULL) {
-        fn_801C61A4(temp_r3, arg0);
-        temp_r3->f10 = ((u8 *)lbl_80400418);
-        temp_r3->f34 = &lbl_80400418[14];
+        SlgThinkCtrl_ctor(temp_r3, arg0);
+        temp_r3->f10 = ((u8 *)SlgUnitThundercloudThinker_vtbl);
+        temp_r3->f34 = &SlgUnitThundercloudThinker_vtbl[14];
     }
     return temp_r3;
 }
 
-void fn_8013AA5C(void *arg0, s32 arg1) {
+void SlgUnitThundercloud_OnMessage(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(s32 a);
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     M2C_UNK fn_801A1880(s32);
@@ -256,35 +256,35 @@ void fn_8013AA5C(void *arg0, s32 arg1) {
     }
 }
 
-void *fn_8013AB4C(Obj80400474 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_801474CC(void *, s32, s32, s32);
-    M2C_UNK fn_8000ECA8(void *, ...);
+void *SlgThinkThundercloud_ctor(SlgThinkThundercloud *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
+    M2C_UNK GnkPrintf(void *, ...);
 
-    fn_801474CC(arg0, arg1, 0xA, arg2);
-    arg0->f10 = ((u8 *)lbl_80400474);
-    arg0->f14 = &lbl_80400474[3];
+    SlgThinkBase_ctor(arg0, arg1, 0xA, arg2);
+    arg0->f10 = ((u8 *)SlgThinkThundercloud_vtbl);
+    arg0->f14 = &SlgThinkThundercloud_vtbl[3];
     arg0->f0 = 0x4354324E;
     arg0->f34 = 0;
-    fn_8000ECA8((void *)("[SLG][Think] Start thundercloud."));
+    GnkPrintf((void *)("[SLG][Think] Start thundercloud."));
     return arg0;
 }
 
 #pragma push
 
-M2C_UNK fn_8013ABBC(Obj80400474 *arg0, s32 arg1) {
-    M2C_UNK fn_801B3A84(s32, s32);
-    M2C_UNK fn_8000ECA8(void *, ...);
-    M2C_UNK fn_80147574(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+M2C_UNK SlgThinkThundercloud_dtor(SlgThinkThundercloud *arg0, s32 arg1) {
+    M2C_UNK SlgUnit_DeleteAbk(s32, s32);
+    M2C_UNK GnkPrintf(void *, ...);
+    M2C_UNK SlgThinkBase_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != 0) {
-        arg0->f10 = ((u8 *)lbl_80400474);
-        arg0->f14 = &lbl_80400474[3];
-        fn_801B3A84(((s32)arg0->f2C), 0x2968);
-        fn_8000ECA8((void *)("[SLG][Think] End thundercloud."));
-        fn_80147574((void *)arg0, (long)0);
+        arg0->f10 = ((u8 *)SlgThinkThundercloud_vtbl);
+        arg0->f14 = &SlgThinkThundercloud_vtbl[3];
+        SlgUnit_DeleteAbk(((s32)arg0->f2C), 0x2968);
+        GnkPrintf((void *)("[SLG][Think] End thundercloud."));
+        SlgThinkBase_dtor((void *)arg0, (long)0);
         if (arg1 > 0) {
-            fn_8000D810((void *)arg0);
+            GnkDelete((void *)arg0);
         }
     }
     return (s32)arg0;
@@ -294,7 +294,7 @@ M2C_UNK fn_8019C7D0(void *, u32, s32);
 
 void fn_801C16CC(void *, s32);
 M2C_UNK fn_80186504(void *, s32);
-s32 fn_801B3688(void *, s32);
+s32 SlgUnit_IsAbkFinished(void *, s32);
 
 M2C_UNK fn_801CE010(void *, void *);
 
@@ -325,12 +325,12 @@ typedef struct V_fn_8013AC4C_owner {
     u8 p23C[0x218];
     u32 f454;
 } V_fn_8013AC4C_owner;
-void fn_8013AC4C(Obj80400474 *arg0) {
-    extern S8019C7D0 *lbl_8056FF88;
+void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
+    extern S8019C7D0 *gSlgMain;
     extern s32 lbl_8056FF18;
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
     extern s32 lbl_8056FF6C;
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+    extern T_lbl_8056FF68 *gSlgFlag;
     extern const u8 lbl_803BF548[];
     u32 n;
     void **src;
@@ -345,15 +345,15 @@ void fn_8013AC4C(Obj80400474 *arg0) {
 
     switch (arg0->f34) {
     case 0:
-        fn_8019C7D0((void *)lbl_8056FF88, arg0->f2C_a->f454, 0);
+        fn_8019C7D0((void *)gSlgMain, arg0->f2C_a->f454, 0);
         fn_801A5B18(arg0->f2C, 6, 0, 0, 1, 0.0f);
         p = (Obj80406808 *)arg0->f2C;
         fn_801BFED8(p, p->f7E);
         arg0->f34++;
     case 1:
-        fn_801C16CC(arg0->f2C, lbl_8056FF68->f244);
-        fn_8019C7D0((void *)lbl_8056FF88, arg0->f2C_a->f454, 0);
-        switch (lbl_8056FF68->f244) {
+        fn_801C16CC(arg0->f2C, gSlgFlag->f244);
+        fn_8019C7D0((void *)gSlgMain, arg0->f2C_a->f454, 0);
+        switch (gSlgFlag->f244) {
         case 0:
             src = (void **)100;
             break;
@@ -376,7 +376,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
                 else value = entry->f4;
             } else value = 0;
         }
-        p = (Obj80406808 *)fn_801B3700(arg0->f2C, value, 0x2968, 0);
+        p = (Obj80406808 *)SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
         if (p) {
             ((V4 *)(&p->f14))->v03((s32)src, 1);
         }
@@ -392,25 +392,25 @@ void fn_8013AC4C(Obj80400474 *arg0) {
                 else value = entry->f4 + 12;
             } else value = 0;
         }
-        p = (Obj80406808 *)fn_801B3700(arg0->f2C, value, 0x2968, 0);
+        p = (Obj80406808 *)SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
         if (p) {
             ((V4 *)(&p->f14))->v03((s32)src, 1);
         }
-        if (lbl_8056FF68->f240 == 0) {
+        if (gSlgFlag->f240 == 0) {
             ((Obj80406E20V *)arg0->f2C)->m801BE074(0x1B, 1, -1);
         } else {
             ((Obj80406E20V *)arg0->f2C)->m801BE074(0x19, 1, -1);
         }
-        fn_80186504(lbl_8056FF88 ? lbl_8056FF88->f80 : 0, 0);
+        fn_80186504(gSlgMain ? gSlgMain->f80 : 0, 0);
         arg0->f34++;
     case 2:
-        if (!fn_801B3688(arg0->f2C, 0x2968)) break;
-        if (lbl_8056FF68->f240 == 0) {
-            if (lbl_8056FF6C == 0) lbl_8056FF68->f240 = 1;
+        if (!SlgUnit_IsAbkFinished(arg0->f2C, 0x2968)) break;
+        if (gSlgFlag->f240 == 0) {
+            if (lbl_8056FF6C == 0) gSlgFlag->f240 = 1;
             arg0->f4 |= 0x08000000;
             break;
         }
-        if (lbl_8056FF6C == 0) lbl_8056FF68->f240 = 0;
+        if (lbl_8056FF6C == 0) gSlgFlag->f240 = 0;
         fn_801C19C8(arg0->f2C, 0x14);
         arg0->f34++;
     case 3:
@@ -425,13 +425,13 @@ void fn_8013AC4C(Obj80400474 *arg0) {
             s32 done;
             u32 j;
             u8 *stage;
-            stage = (u8 *)lbl_8056FFBC;
+            stage = (u8 *)gSlgWork;
             count = (u32 *)(stage + 0xBB4);
             *--count = 0;
             list = (void **)stage;
             list += 0x2ED;
             i = 0;
-            base2 = lbl_8056FFBC;
+            base2 = gSlgWork;
             n = base2->f3B4;
             src = &base2->f228;
             for (; i < n; src++, i++) {
@@ -449,11 +449,11 @@ void fn_8013AC4C(Obj80400474 *arg0) {
             }
         ((Obj80406E20V *)arg0->f2C)->m8019A3D0(0xC);
         ((Obj80406E20V *)arg0->f2C)->m8019A3D0(0x10);
-        cam = lbl_8056FF88 ? lbl_8056FF88->f88 : 0;
+        cam = gSlgMain ? gSlgMain->f88 : 0;
         if (cam == NULL) break;
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         lbl_8056FF18 = (s32)lbl_803BF548;
-        angle = fn_800B4758(owner->f238 + 0x7AC);
+        angle = GnuValue_GetFloat(owner->f238 + 0x7AC);
         done = 0;
         j = 0;
         off = 0;
@@ -479,7 +479,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
                 else value = entry->f4;
             } else value = 0;
         }
-        fn_801B3700(arg0->f2C, value, 0x2968, 0);
+        SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         if (owner->f21C == NULL) value = 0;
         else {
@@ -492,16 +492,16 @@ void fn_8013AC4C(Obj80400474 *arg0) {
                 else value = entry->f4 + 12;
             } else value = 0;
         }
-        fn_801B3700(arg0->f2C, value, 0x2968, 0);
+        SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2968, 0);
         arg0->f34++;
     case 4:
-        if (!fn_801B3688(arg0->f2C, 0x2968)) break;
+        if (!SlgUnit_IsAbkFinished(arg0->f2C, 0x2968)) break;
         ((Obj80406E20V *)arg0->f2C)->m8019A3D0(0x11);
         ((Obj80406E20V *)arg0->f2C)->m8019A3D0(0xD);
         ((Obj80406E20V *)arg0->f2C)->m8019A3D0(0xE);
         arg0->f34++;
     case 5:
-        if (lbl_8056FFBC->f10 != 2) {
+        if (gSlgWork->f10 != 2) {
             arg0->f4 |= 0x08000000;
         }
         break;
@@ -510,7 +510,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
 
 #pragma pop
 
-s32 fn_8013B2D4(s32 arg0, s32 arg1) {
+s32 SlgUnitThundercloudThinker_GetThinkCost(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
     if (arg1 == 0xA) {
@@ -519,7 +519,7 @@ s32 fn_8013B2D4(s32 arg0, s32 arg1) {
     return fn_801C8284();
 }
 
-s32 fn_8013B2EC(s32 arg0, s32 arg1) {
+s32 SlgUnitThundercloudThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8110(void *, s32);
 
     if (arg1 == 0xA) {
@@ -528,20 +528,20 @@ s32 fn_8013B2EC(s32 arg0, s32 arg1) {
     return fn_801C8110((void *)arg0, arg1);
 }
 
-s32 fn_8013B304(Obj80400418 *arg0, s32 arg1) {
-    s32 fn_8000D760(s32);
+s32 SlgUnitThundercloudThinker_CreateThink(SlgUnitThundercloudThinker *arg0, s32 arg1) {
+    s32 GnkNew(s32);
     s32 (*fn_8013AB4C_s32)(void *, void *, s32);
     void *temp_r3;
     void *temp_r4;
 
     if (arg1 == 0xA) {
-        temp_r3 = (void *) fn_8000D760(0x38);
+        temp_r3 = (void *) GnkNew(0x38);
         if (temp_r3 == NULL) goto out;
         temp_r4 = arg0;
         if (arg0 != NULL) {
             temp_r4 = (char *)arg0->f34;
         }
-        fn_8013AB4C_s32 = (s32 (*)(void *, void *, s32)) fn_8013AB4C;
+        fn_8013AB4C_s32 = (s32 (*)(void *, void *, s32)) SlgThinkThundercloud_ctor;
         return fn_8013AB4C_s32(temp_r3, temp_r4, arg0->f4C);
     }
     return 0;
@@ -549,73 +549,73 @@ out:
     return (s32) temp_r3;
 }
 
-M2C_UNK fn_8013B364(Obj80406E20 *arg0, s32 arg1) {
-    M2C_UNK fn_80174E6C(void *, s32);
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+M2C_UNK SlgUnitThundercloud_dtor(Obj80406E20 *arg0, s32 arg1) {
+    M2C_UNK SlgCollisionObj_ctor2(void *, s32);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C(&arg0->f2E0, -1);
-            fn_8019A2F0(&arg0->f34, 0);
-            fn_80017824(arg0, 0);
+            SlgCollisionObj_ctor2(&arg0->f2E0, -1);
+            SlgMsgNode_dtor(&arg0->f34, 0);
+            GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_8013B3DC(Obj80406F80 *arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0(&arg0->f34, 0);
-            fn_80017824(arg0, 0);
+            SlgMsgNode_dtor(&arg0->f34, 0);
+            GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
-void fn_8013B448(s32 arg0) {
-    M2C_UNK fn_8013B364(Obj80406E20 *, s32);
-    ((M2C_UNK (*)(s32))fn_8013B364)(arg0 - 0x34);
+void SlgUnitThundercloud_dtorThunk(s32 arg0) {
+    M2C_UNK SlgUnitThundercloud_dtor(Obj80406E20 *, s32);
+    ((M2C_UNK (*)(s32))SlgUnitThundercloud_dtor)(arg0 - 0x34);
 }
 
-void fn_8013B450(s32 arg0, s32 arg1) {
-    void fn_8013AA5C(void *, s32);
-    fn_8013AA5C((void *)(arg0 - 0x34), arg1);
+void SlgUnitThundercloud_OnMessageThunk(s32 arg0, s32 arg1) {
+    void SlgUnitThundercloud_OnMessage(void *, s32);
+    SlgUnitThundercloud_OnMessage((void *)(arg0 - 0x34), arg1);
 }
 
-void fn_8013B458(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8013ABBC(Obj80400474 *, s32);
-    fn_8013ABBC((Obj80400474 *)(arg0 - offsetof(Obj80400474, f14)), arg1);
+void SlgThinkThundercloud_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgThinkThundercloud_dtor(SlgThinkThundercloud *, s32);
+    SlgThinkThundercloud_dtor((SlgThinkThundercloud *)(arg0 - offsetof(SlgThinkThundercloud, f14)), arg1);
 }
 
-void fn_8013B460(s32 arg0) {
-    M2C_UNK fn_8013B3DC(Obj80406F80 *, s32);
-    ((M2C_UNK (*)(s32))fn_8013B3DC)(arg0 - 0x34);
+void SlgUnitThundercloudThinker_dtorThunk(s32 arg0) {
+    M2C_UNK SlgUnitThundercloudThinker_dtor(SlgUnitStateBase *, s32);
+    ((M2C_UNK (*)(s32))SlgUnitThundercloudThinker_dtor)(arg0 - 0x34);
 }
 
-void fn_8013B468(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8013B4D8(void *arg0);
-    void *fn_8001787C(s32);
+void SlgUnitChar20003_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *SlgUnitChar20003_ctor(void *arg0);
+    void *GnkTask_New(s32);
     void *temp_r3;
 
-    fn_8013B4D8;
-    temp_r3 = fn_8001787C(0x4D8);
+    SlgUnitChar20003_ctor;
+    temp_r3 = GnkTask_New(0x4D8);
     if (temp_r3 != NULL) {
-        ((void * (*)(void *, void *, s32, s32, s32))fn_8013B4D8)(temp_r3, arg0, arg1, arg2, arg3);
+        ((void * (*)(void *, void *, s32, s32, s32))SlgUnitChar20003_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
 }
 
-void * fn_8013B4D8(void *arg0);
+void * SlgUnitChar20003_ctor(void *arg0);
 
 /* data (moved from auto_data/rodata_803BEFD0.c) */
 extern const u8 lbl_803BF548[64] = {

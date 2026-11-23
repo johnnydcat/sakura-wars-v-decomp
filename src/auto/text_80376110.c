@@ -7,7 +7,7 @@
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S803763C0 { S803763C0_MEMBERS } S803763C0;
-/* S80376478: first parameter of fn_80376478 */
+/* S80376478: first parameter of IzFormatTag */
 #define S80376478_MEMBERS \
     u8 f0; \
     u8 f1; \
@@ -17,7 +17,7 @@ typedef struct S803763C0 { S803763C0_MEMBERS } S803763C0;
     u8 f5; \
     u8 f6;
 typedef struct S80376478 { S80376478_MEMBERS } S80376478;
-/* Obj804393F8: vtable lbl_804393F8 (auto/text_80376110.c); ctor/dtor fn_80376110, fn_803762A4; alloc size 0x38; base Obj803DF4E0 */
+/* Obj804393F8: vtable lbl_804393F8 (auto/text_80376110.c); ctor/dtor IzAfsPartitionLoad, fn_803762A4; alloc size 0x38; base Obj803DF4E0 */
 #define Obj804393F8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj804393F8 { Obj804393F8_MEMBERS } Obj804393F8;
@@ -29,7 +29,7 @@ typedef struct T_fn_80376110_arg3 T_fn_80376110_arg3;
     void *f8;
 struct T_fn_80376110_arg3 { T_fn_80376110_arg3_MEMBERS };
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK IzWarning(void *, ...);
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
@@ -68,13 +68,13 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-void fn_8037D0E8(s32, s32);
+void IzFree(s32, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
+void *IzMalloc(s32,s32);
 
 s32 fn_80376020(void *arg0, s32 arg1);
 
@@ -86,13 +86,13 @@ typedef struct StrPool_803D9F30 {
     char s4F[0x36];
     char pad85[0x3];
 } StrPool_803D9F30;
-void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg3) {
+void *IzAfsPartitionLoad(Obj804393F8 *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg3) {
     extern const StrPool_803D9F30 lbl_803D9F30; extern void * lbl_804393F8[];
     extern void *lbl_80570A60;
-    void *fn_8037CF7C(s32, s32);
-    s32 fn_8037BF84(void);
-    s32 fn_8037CBC0();
-    M2C_UNK fn_80379EB8(void *, ...);
+    void *IzMalloc(s32, s32);
+    s32 IzFileServer_Get(void);
+    s32 IzFileServer_ResolvePath();
+    M2C_UNK IzWarning(void *, ...);
     s32 strlen(s32);
     M2C_UNK strcpy(void *, s32);
     s32 size;
@@ -113,23 +113,23 @@ void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg
             arg0->f30 = (s32)buffer;
             arg0->f2C = (void *)1;
         } else {
-            arg0->f30 = (s32)(fn_8037CF7C(((size+1)*2+0x11A)&~3,0));
+            arg0->f30 = (s32)(IzMalloc(((size+1)*2+0x11A)&~3,0));
             arg0->f2C = (void *)0;
         }
-        context=fn_8037BF84();
+        context=IzFileServer_Get();
         if (context==0) {
-            fn_80379EB8((u8 *)lbl_803D9F30.s0);
+            IzWarning((u8 *)lbl_803D9F30.s0);
             arg0->f4|=0x40000000;
             return arg0;
         }
-        if (fn_8037CBC0(context,(s32)arg0+0x20,arg1,arg2)==-1) {
+        if (IzFileServer_ResolvePath(context,(s32)arg0+0x20,arg1,arg2)==-1) {
             arg0->f4|=0x40000000;
             return arg0;
         }
-        buffer=fn_8037CF7C(strlen(arg1)+1,0);
+        buffer=IzMalloc(strlen(arg1)+1,0);
         arg0->f18=buffer;
         strcpy(buffer,arg1);
-        buffer=fn_8037CF7C(strlen(arg2)+1,0);
+        buffer=IzMalloc(strlen(arg2)+1,0);
         arg0->f1C = (s32)buffer;
         strcpy(buffer,arg2);
         arg0->f34=fn_80376020(lbl_80570A60,(s32)arg0);
@@ -140,36 +140,36 @@ void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg
 }
 
 void *fn_803762A4(Obj804393F8 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     void fn_80376098(void *, void *);
-    void fn_8037D0E8(s32, s32);
+    void IzFree(s32, s32);
     extern void *lbl_80570A60;
     extern void * lbl_804393F8[];
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
     s32 temp;
 
     if (arg0 != NULL) {
         temp = arg0->f30;
         arg0->f10 = lbl_804393F8;
         if (temp != 0 && (s32)arg0->f2C == 0) {
-            fn_8037D0E8(temp, 0);
+            IzFree(temp, 0);
         }
         if ((s32)arg0->f18 != 0) {
-            fn_8037D0E8((s32)arg0->f18, 0);
+            IzFree((s32)arg0->f18, 0);
         }
         if (arg0->f1C != 0) {
-            fn_8037D0E8(arg0->f1C, 0);
+            IzFree(arg0->f1C, 0);
         }
         if (arg0->f20 != 0) {
-            fn_8037D0E8(arg0->f20, 0);
+            IzFree(arg0->f20, 0);
         }
         fn_80376098(lbl_80570A60, (void *)arg0->f34);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -177,7 +177,7 @@ void *fn_803762A4(Obj804393F8 *arg0, s32 arg1) {
 
 #pragma optimization_level 0 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
-void fn_8037638C(Obj804393F8 *arg0) {
+void IzAfsPartitionLoadNw(Obj804393F8 *arg0) {
 M2C_UNK ADXF_LoadPartitionNw(s32,s32,s32,s32);
 s32 a,b;u32 flags;
 if(arg0->f4&0x20000000)return;
@@ -195,29 +195,29 @@ s32 fn_803763C0(S803763C0 *arg0) {
     return !(arg0->f4 & 0x80000000);
 }
 
-void fn_803763D4(Obj804393F8 *arg0) {
+void IzAfsPartitionCheck(Obj804393F8 *arg0) {
     s32 ADXF_GetPtStat(s32);
-    M2C_UNK fn_80379EB8(void *, ...);
-    M2C_UNK fn_80379D08(void *, ...);
+    M2C_UNK IzWarning(void *, ...);
+    M2C_UNK IzInfo(void *, ...);
     extern const StrPool_803D9F30 lbl_803D9F30;
 
     if (arg0->f4 & 0x80000000) {
         switch (ADXF_GetPtStat(arg0->f28)) {
         case 4:
-            fn_80379EB8((u8 *)lbl_803D9F30.s1C, arg0->f28);
+            IzWarning((u8 *)lbl_803D9F30.s1C, arg0->f28);
             arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x60000000;
             break;
         case 2:
             break;
         default:
-            fn_80379D08((u8 *)lbl_803D9F30.s4F, arg0->f28);
+            IzInfo((u8 *)lbl_803D9F30.s4F, arg0->f28);
             arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
             break;
         }
     }
 }
 
-void fn_80376478(S80376478 *arg0, u32 arg1) {
+void IzFormatTag(S80376478 *arg0, u32 arg1) {
     arg0->f0 = arg1 >> 24;
     arg0->f1 = arg1 >> 16;
     arg0->f2 = arg1 >> 8;
@@ -227,11 +227,11 @@ void fn_80376478(S80376478 *arg0, u32 arg1) {
     arg0->f6 = 0;
 }
 
-M2C_UNK fn_80379D08(void *fmt, ...);
+M2C_UNK IzInfo(void *fmt, ...);
 
-s32 fn_8037BF84(void);
+s32 IzFileServer_Get(void);
 
-s32 fn_8037CBC0(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 IzFileServer_ResolvePath(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 
 #pragma push
 

@@ -1,8 +1,8 @@
 #ifndef CLS_GAMEGLOBALS_H
 #define CLS_GAMEGLOBALS_H
 #include "cls/S8019F284.h"
-/* T_lbl_8056FFBC: the battle manager behind the global lbl_8056FFBC (also the type the units give lbl_8056FFC8 /
- * lbl_8056FF88). From 0x64 it embeds the stage actor manager S8019F284 (f64_s); the members spelled after f64 are its
+/* T_lbl_8056FFBC: the battle manager behind the global gSlgWork (also the type the units give gSlgRoot /
+ * gSlgMain). From 0x64 it embeds the stage actor manager S8019F284 (f64_s); the members spelled after f64 are its
  * fields seen from the manager (f68 = f64_s.f4 the current actor, f228 = f64_s.f1C4 the unit table, f3B4 = f64_s.f350
  * its count, fBB0 / fBB4 = f64_s.fB4C / fB50, fD40 = f64_s.fCDC). The pointee structs T_lbl_8056FFBC_fXX are the
  * units' own views (each unit that reads through a pointer member defines the tag it needs). */
@@ -84,7 +84,7 @@ struct T_lbl_8056FFBC {
     f32 f30AC[4];
     u8 f30BC[0x4];
 };
-/* T_lbl_8056FF68: the game state words behind the global lbl_8056FF68 (flags and counters read and written as words) */
+/* T_lbl_8056FF68: the game state words behind the global gSlgFlag (flags and counters read and written as words) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 struct T_lbl_8056FF68 {
     s32 f0;

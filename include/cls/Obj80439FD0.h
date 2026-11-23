@@ -12,7 +12,7 @@ typedef struct S803B00B0 S803B00B0;
     u8 p20[0x140]; \
     s32 f160;
 struct S803B00B0 { S803B00B0_MEMBERS };
-/* Obj80439FD0: vtable lbl_80439FD0 (auto/text_803B0058.cpp); ctor/dtor fn_803B00E4, fn_803B01F0 */
+/* Obj80439FD0: vtable MlSfdDraw_vtbl (auto/text_803B0058.cpp); ctor/dtor MlSfdDraw_ctor, fn_803B01F0 */
 #define Obj80439FD0_MEMBERS \
     struct S803B00B0 *f0; \
     s32 f4; \
@@ -34,7 +34,7 @@ struct S803B00B0 { S803B00B0_MEMBERS };
     s32 f44; \
     void *f48;
 typedef struct Obj80439FD0 { Obj80439FD0_MEMBERS } Obj80439FD0;
-/* Obj8043A020: vtable lbl_8043A020 (auto/text_803B0BC0.cpp); ctor/dtor fn_803B0BC0, fn_803B0CB4; alloc size 0x1D0; base Obj80439FD0 */
+/* Obj8043A020: vtable MlSfdPlayer_vtbl (auto/text_803B0BC0.cpp); ctor/dtor MlSfdPlayer_ctor, fn_803B0CB4; alloc size 0x1D0; base Obj80439FD0 */
 #define Obj8043A020_MEMBERS \
     Obj80439FD0_MEMBERS \
     u8 p4C[0x4]; \

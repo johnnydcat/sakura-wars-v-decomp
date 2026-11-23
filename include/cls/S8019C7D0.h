@@ -26,7 +26,7 @@ typedef struct S8019C7D0_f88 S8019C7D0_f88;
     u8 p0[0x80]; \
     struct S8019C7D0_f88_f80 *f80; \
     u8 p84[0x18]; \
-    s32 f9C; /* the selected unit id (fn_8019F284) */
+    s32 f9C; /* the selected unit id (SlgUnits_FindById) */
 struct S8019C7D0_f88 { S8019C7D0_f88_MEMBERS };
 typedef struct S8019C7D0_f98 S8019C7D0_f98;
 #define S8019C7D0_f98_MEMBERS \

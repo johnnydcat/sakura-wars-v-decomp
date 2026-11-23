@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803E50C8_H
 #define CLS_OBJ803E50C8_H
-/* Obj803E50A0_fC_ev: Obj803E50A0_fC.f20[i], an event passed to the Obj803E50A0.f84 callback */
+/* Obj803E50A0_fC_ev: Obj803E50A0_fC.f20[i], an event passed to the AbkPlayer.f84 callback */
 typedef struct Obj803E50A0_fC_ev {
     f32 f0; /* time */
     s32 f4;
@@ -22,7 +22,7 @@ struct Obj803E50A0_fC { Obj803E50A0_fC_MEMBERS };
 typedef struct Obj803E5138_f88 Obj803E5138_f88;
 #define Obj803E5138_f88_MEMBERS \
     u8 p0[0x60]; \
-    struct Obj803E5148 *f60; \
+    struct AbkData *f60; \
     u8 p64[0x8]; \
     s32 f6C; \
     s32 f70; \
@@ -35,10 +35,10 @@ typedef struct Obj803E5148_f10_link {
     s32 f4;
     s32 f8; /* node index */
 } Obj803E5148_f10_link;
-/* Obj803E5148_f18: Obj803E5148_f14_fB8.f18[i], the record Obj803E5148.f18 selects (fn_8001F8E8) */
+/* Obj803E5148_f18: Obj803E5148_f14_fB8.f18[i], the record AbkData.f18 selects (fn_8001F8E8) */
 typedef struct Obj803E5148_f18 {
     u32 f0; /* flags (4: scaled) */
-    u32 f4; /* resource id (fn_800239E8) */
+    u32 f4; /* resource id (AbkActionFactory_Find) */
 } Obj803E5148_f18;
 /* Obj803E5148_f14_fB8: Obj803E5148_f14.fB8[i] */
 typedef struct Obj803E5148_f14_fB8 {
@@ -48,8 +48,8 @@ typedef struct Obj803E5148_f14_fB8 {
     s32 f14;
     struct Obj803E5148_f18 **f18; /* f14 records */
 } Obj803E5148_f14_fB8;
-/* Obj803E5148_f14: an entry (node descriptor) of the ABDA data: Obj803E5148_f10.f44[i], selected by fn_8001F110 into
- * Obj803E5148.f14; Obj803E5160.f94 (merged: auto/text_8001E134.cpp's T_fn_8001F808_obj, the old Obj803E5160_f94) */
+/* Obj803E5148_f14: an entry (node descriptor) of the ABDA data: Obj803E5148_f10.f44[i], selected by AbkData_SelectObject into
+ * AbkData.f14; AbkObject.f94 (merged: auto/text_8001E134.cpp's T_fn_8001F808_obj, the old Obj803E5160_f94) */
 typedef struct Obj803E5148_f14 {
     u32 f0;
     s32 f4; /* id */
@@ -84,7 +84,7 @@ typedef struct Obj803E5148_f14 {
     f32 f78;
     f32 f7C;
     s32 f80;
-    u32 f84; /* inline data from here (Obj803E5160.f68) */
+    u32 f84; /* inline data from here (AbkObject.f68) */
     u32 **f88;
     u32 f8C;
     u32 **f90;
@@ -122,7 +122,7 @@ struct Obj803E5148_f10 { Obj803E5148_f10_MEMBERS };
 typedef struct Obj803E5160_fB8 Obj803E5160_fB8;
 #define Obj803E5160_fB8_MEMBERS \
     u8 p0[0x68]; \
-    void *f68; /* the resource bank (fn_800239E8) */ \
+    void *f68; /* the resource bank (AbkActionFactory_Find) */ \
     u8 p6C[0xC]; \
     f32 f78; \
     f32 f7C; \
@@ -146,18 +146,18 @@ typedef struct Obj803E5160_f58 Obj803E5160_f58;
     u8 p0[0xC8]; \
     s32 fC8;
 struct Obj803E5160_f58 { Obj803E5160_f58_MEMBERS };
-/* Obj803E50C8: vtable lbl_803E50C8 (auto/text_8001A024.cpp); ctor/dtor fn_8001BAB4 */
+/* Obj803E50C8: vtable AbkBase_vtbl (auto/text_8001A024.cpp); ctor/dtor AbkBase_ctor */
 #define Obj803E50C8_MEMBERS \
     u32 f0; \
     void *f4;
 typedef struct Obj803E50C8 { Obj803E50C8_MEMBERS } Obj803E50C8;
-/* Obj803E50A0_slot: Obj803E50A0.fB4[i], one per node */
+/* Obj803E50A0_slot: AbkPlayer.fB4[i], one per node */
 typedef struct Obj803E50A0_slot {
     s32 f0; /* dirty */
     s32 f4; /* has matrix */
     f32 f8[3][4];
 } Obj803E50A0_slot;
-/* Obj803E50A0: vtable lbl_803E50A0 (auto/text_8001A024.cpp); ctor/dtor fn_8001A024, fn_8001A104; alloc size 0xD0; base Obj803E50C8 */
+/* AbkPlayer: vtable AbkPlayer_vtbl (auto/text_8001A024.cpp); ctor/dtor AbkPlayer_ctor, AbkPlayer_dtor; alloc size 0xD0; base Obj803E50C8 */
 #define Obj803E50A0_MEMBERS \
     Obj803E50C8_MEMBERS \
     u32 f8; \
@@ -165,7 +165,7 @@ typedef struct Obj803E50A0_slot {
     s32 f10; \
     u8 p14[0x2C]; \
     f32 f40[3][4]; /* model matrix */ \
-    struct Obj803E5148 *f70; \
+    struct AbkData *f70; \
     s32 f74; \
     s32 f78; \
     s32 f7C; \
@@ -180,7 +180,7 @@ typedef struct Obj803E50A0_slot {
     f32 fA0; \
     s32 fA4; \
     s32 fA8; \
-    struct Obj803E5138 **fAC; /* node table, fB0 entries */ \
+    struct AbkScene **fAC; /* node table, fB0 entries */ \
     u32 fB0; \
     struct Obj803E50A0_slot *fB4; /* one slot per node */ \
     s32 fB8; \
@@ -189,8 +189,8 @@ typedef struct Obj803E50A0_slot {
     f32 fC4; \
     s32 fC8; \
     s32 fCC;
-typedef struct Obj803E50A0 { Obj803E50A0_MEMBERS } Obj803E50A0;
-/* Obj803E5138_fB0: Obj803E5138.fB0[i], one 12-byte record per child (fn_8001BB20, fn_8001DC68) */
+typedef struct AbkPlayer { Obj803E50A0_MEMBERS } AbkPlayer;
+/* Obj803E5138_fB0: AbkScene.fB0[i], one 12-byte record per child (AbkScene_ctor, fn_8001DC68) */
 typedef struct Obj803E5138_fB0 {
     u32 f0;
     u32 f4;
@@ -198,7 +198,7 @@ typedef struct Obj803E5138_fB0 {
     s8 f9;
     u8 fA; /* flags */
 } Obj803E5138_fB0;
-/* Obj803E5138: vtable lbl_803E5138 (auto/text_8001BB20.cpp); ctor/dtor fn_8001BB20, fn_8001BDDC; alloc size 0xB4; base Obj803E50C8 */
+/* AbkScene: vtable AbkScene_vtbl (auto/text_8001BB20.cpp); ctor/dtor AbkScene_ctor, AbkScene_dtor; alloc size 0xB4; base Obj803E50C8 */
 #define Obj803E5138_MEMBERS \
     Obj803E50C8_MEMBERS \
     f32 f8[3][4]; /* node matrix */ \
@@ -212,26 +212,26 @@ typedef struct Obj803E5138_fB0 {
     s32 f80; \
     s32 f84; \
     struct Obj803E5138_f88 *f88; \
-    struct Obj803E5148 *f8C; \
+    struct AbkData *f8C; \
     struct Obj803E5148_f10 *f90; /* the node's descriptor (f8C->f10 when created) */ \
     s32 f94; \
-    struct Obj803E5160 **f98; /* fAC child objects */ \
+    struct AbkObject **f98; /* fAC child objects */ \
     u32 f9C; \
     f32 fA0; \
     f32 *fA4; /* fAC times */ \
     void **fA8; /* fAC entries */ \
     u32 fAC; \
     struct Obj803E5138_fB0 *fB0; /* fAC entries */
-typedef struct Obj803E5138 { Obj803E5138_MEMBERS } Obj803E5138;
-/* Obj803E5148: vtable lbl_803E5148 (auto/text_8001E134.cpp); ctor/dtor fn_8001E1F0, fn_8001E2D0; alloc size 0x3C; base Obj803E50C8 */
+typedef struct AbkScene { Obj803E5138_MEMBERS } AbkScene;
+/* AbkData: vtable AbkData_vtbl (auto/text_8001E134.cpp); ctor/dtor AbkData_ctor, AbkData_dtor; alloc size 0x3C; base Obj803E50C8 */
 #define Obj803E5148_MEMBERS \
     Obj803E50C8_MEMBERS \
     s32 f8; \
     struct Obj803E5148_fC *fC; \
     struct Obj803E5148_f10 *f10; \
-    union { s32 f14; struct Obj803E5148_f14 *f14_p; }; /* the current entry (f10->f44[i], fn_8001F110) */ \
+    union { s32 f14; struct Obj803E5148_f14 *f14_p; }; /* the current entry (f10->f44[i], AbkData_SelectObject) */ \
     union { s32 f18; struct Obj803E5148_f18 *f18_p; }; /* the selected record (f14_p->fB8[i]->f18[j], fn_8001F8E8) */ \
-    union { struct ScnPair *f1C; s32 f1C_s; void **f1C_v; }; /* f1C_v: f30 objects (fn_8001FB40) */ \
+    union { struct ScnPair *f1C; s32 f1C_s; void **f1C_v; }; /* f1C_v: f30 objects (AbkLoadResource) */ \
     s32 *f20; /* f30 entries each */ \
     s32 *f24; \
     s32 *f28; \
@@ -241,8 +241,8 @@ typedef struct Obj803E5138 { Obj803E5138_MEMBERS } Obj803E5138;
     s32 f38; \
     s32 f3C; \
     u32 f40;
-typedef struct Obj803E5148 { Obj803E5148_MEMBERS } Obj803E5148;
-/* Obj803E5160: vtable lbl_803E5160 (auto/text_8001E134.cpp); ctor/dtor fn_80020754, fn_80020964; alloc size 0xDC; base Obj803E50C8 */
+typedef struct AbkData { Obj803E5148_MEMBERS } AbkData;
+/* AbkObject: vtable AbkObject_vtbl (auto/text_8001E134.cpp); ctor/dtor AbkObject_ctor, AbkObject_dtor; alloc size 0xDC; base Obj803E50C8 */
 #define Obj803E5160_MEMBERS \
     Obj803E50C8_MEMBERS \
     f32 f8[3][4]; /* the object's matrix */ \
@@ -271,18 +271,18 @@ typedef struct Obj803E5148 { Obj803E5148_MEMBERS } Obj803E5148;
     s16 f8E; \
     u16 f90; \
     u8 p92[0x2]; \
-    struct Obj803E5148_f14 *f94; /* the node's entry (Obj803E5148.f14 when created) */ \
-    struct Obj803E5160 *f98; \
-    struct Obj803E5160 *f9C; \
-    struct Obj803E5160 *fA0; \
-    struct Obj803E5160 *fA4; \
-    struct Obj803E5160 *fA8; \
+    struct Obj803E5148_f14 *f94; /* the node's entry (AbkData.f14 when created) */ \
+    struct AbkObject *f98; \
+    struct AbkObject *f9C; \
+    struct AbkObject *fA0; \
+    struct AbkObject *fA4; \
+    struct AbkObject *fA8; \
     f32 fAC; \
     f32 fB0; \
     u32 fB4; \
     struct Obj803E5160_fB8 *fB8; \
     struct Obj803E5160_fBC *fBC; \
-    struct Obj803E5148 *fC0; \
+    struct AbkData *fC0; \
     f32 fC4; \
     struct Obj803E5160_fC8 *fC8; /* list of created objects (DelObj4), linked through f1C */ \
     s32 fCC; \
@@ -290,7 +290,7 @@ typedef struct Obj803E5148 { Obj803E5148_MEMBERS } Obj803E5148;
     void *fD4; \
     s16 fD8; \
     u16 fDA;
-typedef struct Obj803E5160 { Obj803E5160_MEMBERS } Obj803E5160;
+typedef struct AbkObject { Obj803E5160_MEMBERS } AbkObject;
 /* Obj803E5170_joint: one 0x6C-byte joint set of Obj803E5170.f8 (auto/text_80022370.cpp) */
 typedef struct Obj803E5170_joint {
     void *f0;
@@ -300,7 +300,7 @@ typedef struct Obj803E5170_joint {
     s32 f2C[8];
     s32 f4C[8];
 } Obj803E5170_joint;
-/* Obj803E5170: vtable lbl_803E5170 (auto/text_8001E134.cpp); ctor/dtor fn_80021E54, fn_80021EC0; base Obj803E50C8 */
+/* Obj803E5170: vtable AbkLightServer_vtbl (auto/text_8001E134.cpp); ctor/dtor AbkLightServer_ctor, AbkLightServer_dtor; base Obj803E50C8 */
 #define Obj803E5170_MEMBERS \
     Obj803E50C8_MEMBERS \
     struct Obj803E5170_joint *f8; /* table of f10 joint sets */ \
@@ -308,7 +308,7 @@ typedef struct Obj803E5170_joint {
     s32 f10; \
     s32 f14;
 typedef struct Obj803E5170 { Obj803E5170_MEMBERS } Obj803E5170;
-/* Obj803E51C0: vtable lbl_803E51C0 (auto/text_800233DC.cpp); ctor/dtor fn_800238DC, fn_8002393C; base Obj803E50C8 */
+/* Obj803E51C0: vtable AbkActionFactory_vtbl (auto/text_800233DC.cpp); ctor/dtor AbkActionFactory_ctor, AbkActionFactory_dtor; base Obj803E50C8 */
 #define Obj803E51C0_MEMBERS \
     Obj803E50C8_MEMBERS \
     f32 f8; \
@@ -317,7 +317,7 @@ typedef struct Obj803E5170 { Obj803E5170_MEMBERS } Obj803E5170;
     s32 f14; \
     s32 f18;
 typedef struct Obj803E51C0 { Obj803E51C0_MEMBERS } Obj803E51C0;
-/* Obj803E51D0_f8: what Obj803E51D0.f8 points to (the animation object fn_8036FD00 / fn_8036FD1C / fn_8036FDD4 take) */
+/* Obj803E51D0_f8: what Obj803E51D0.f8 points to (the animation object HySprite_GetAnimCount / HySprite_SetAnim / fn_8036FDD4 take) */
 typedef struct Obj803E51D0_f8 {
     u8 p0[0x58];
     s32 f58;

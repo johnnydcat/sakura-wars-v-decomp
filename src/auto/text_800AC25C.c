@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803DF4E0.h"
-#include "cls/Obj803EC450.h"
+#include "cls/GnuParts.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EC1F8: vtable lbl_803EC1F8 (auto/text_800AC25C.c); ctor/dtor fn_800AC25C, fn_800AC2D8; alloc size 0x50; base Obj803DFE00 */
 typedef struct Obj803EC1F8 {
@@ -26,7 +26,7 @@ typedef struct Obj803EC1F8 {
     f32 f48;
     s32 f4C;
 } Obj803EC1F8;
-/* S800AC6A4_data: pointer type inferred from use (tinf): fn_800AC6A4:data */
+/* S800AC6A4_data: pointer type inferred from use (tinf): DivCg_Draw:data */
 #define S800AC6A4_data_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -34,13 +34,13 @@ typedef struct Obj803EC1F8 {
     s32 fC; \
     s32 f10;
 typedef struct S800AC6A4_data { S800AC6A4_data_MEMBERS } S800AC6A4_data;
-/* S800AC6A4_hdr: first parameter of pointer type inferred from use (tinf): fn_800AC6A4:hdr, pointer type inferred from use (tinf): fn_800AC6A4:s */
+/* S800AC6A4_hdr: first parameter of pointer type inferred from use (tinf): DivCg_Draw:hdr, pointer type inferred from use (tinf): DivCg_Draw:s */
 #define S800AC6A4_hdr_MEMBERS \
     u8 p0[0x2]; \
     s16 f2; \
     s32 f4;
 typedef struct S800AC6A4_hdr { S800AC6A4_hdr_MEMBERS } S800AC6A4_hdr;
-/* S800AC6A4_strip: pointer type inferred from use (tinf): fn_800AC6A4:strip */
+/* S800AC6A4_strip: pointer type inferred from use (tinf): DivCg_Draw:strip */
 /* StripVtx: one vertex of a strip record (position, texture coordinates) */
 typedef struct StripVtx {
     f32 x;
@@ -59,7 +59,7 @@ typedef struct S800AC6A4_strip {
     f32 f1C;
     StripVtx vtx[3];            /* f4 vertices */
 } S800AC6A4_strip;
-/* S800AC6A4_tex: a texture of the list Obj803EC1F8.f44 (its image header at 0x68: fn_803983B8 = width, fn_803983C0 = height) */
+/* S800AC6A4_tex: a texture of the list Obj803EC1F8.f44 (its image header at 0x68: IzTexInfo_GetWidth = width, IzTexInfo_GetHeight = height) */
 typedef struct S800AC6A4_texhdr {
     u32 f0;
     u16 w;
@@ -87,7 +87,7 @@ typedef struct S800AD508_arg1 {
     s16 f2; \
     u32 f4;
 typedef struct S800AD508_group { S800AD508_group_MEMBERS } S800AD508_group;
-/* S_SetColors_800AC6A4_p1: pointer type inferred from use (tinf): SetColors_800AC6A4:v, fn_800AC6A4:v, fn_800AC6A4:verts, fn_800AD88C:arg5 */
+/* S_SetColors_800AC6A4_p1: pointer type inferred from use (tinf): SetColors_800AC6A4:v, DivCg_Draw:v, DivCg_Draw:verts, fn_800AD88C:arg5 */
 #define S_SetColors_800AC6A4_p1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -116,7 +116,7 @@ typedef struct S800AD508_group { S800AD508_group_MEMBERS } S800AD508_group;
 typedef struct S_SetColors_800AC6A4_p1 { S_SetColors_800AC6A4_p1_MEMBERS } S_SetColors_800AC6A4_p1;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803EC1F8_f38 Obj803EC1F8_f38;
-typedef struct Obj803EC1D8 Obj803EC1D8;
+typedef struct DivCg DivCg;
 typedef struct T_fn_800AD508_record T_fn_800AD508_record;
 #define Obj803EC1F8_f38_MEMBERS \
     u8 p0[0xC]; \
@@ -147,18 +147,18 @@ typedef struct T_fn_800AD508_record_2 T_fn_800AD508_record_2;
     u32 f1C;
 struct T_fn_800AD508_record_2 { T_fn_800AD508_record_2_MEMBERS };
 extern const char lbl_803B9100[];
-extern void *lbl_803EC1D8[];
+extern void *DivCg_vtbl[];
 extern void *lbl_803EC1F8[];
 
-f32 fn_8039DF20(f32);
+f32 IzFSqrt(f32);
 static inline f32 MtxScale_800AC6A4(const f32 *m) {
-    f32 sy = fn_8039DF20(m[1] * m[1] + m[5] * m[5]);
-    f32 sx = fn_8039DF20(m[0] * m[0] + m[4] * m[4]);
-    return fn_8039DF20(sx * sy);
+    f32 sy = IzFSqrt(m[1] * m[1] + m[5] * m[5]);
+    f32 sx = IzFSqrt(m[0] * m[0] + m[4] * m[4]);
+    return IzFSqrt(sx * sy);
 }
 typedef struct Vtx18_800AC6A4 { f32 x, y, z, u, v; u32 c; } Vtx18_800AC6A4;
-u32 fn_800AD3B4(Obj803EC1D8 *, s32, s32);
-static inline void SetColors_800AC6A4(Obj803EC1D8 *obj, Vtx18_800AC6A4 *v, s32 count, f32 w, f32 h) {
+u32 fn_800AD3B4(DivCg *, s32, s32);
+static inline void SetColors_800AC6A4(DivCg *obj, Vtx18_800AC6A4 *v, s32 count, f32 w, f32 h) {
     s32 i;
     s32 n = count;
     for (i = 0; i < n; i++) {
@@ -174,9 +174,9 @@ static inline void SetColors_800AC6A4(Obj803EC1D8 *obj, Vtx18_800AC6A4 *v, s32 c
     }
 }
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 
@@ -200,13 +200,13 @@ struct VTask {
     virtual void v12(); virtual void v13(); virtual void v14();
 };
 
-extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK GnkDelete(void *);
 
-extern "C" M2C_UNK fn_8000D82C(s32);
-extern "C" void *fn_8001787C(s32);
+extern "C" M2C_UNK GnkDeleteArray(s32);
+extern "C" void *GnkTask_New(s32);
 
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK GnkTask_dtor(void *, s32);
+extern "C" M2C_UNK GnkTask_Delete(void *);
 
 #pragma cplusplus reset
 
@@ -216,9 +216,9 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
 void fn_800B3E2C(void *arg0, s32 arg1);
 
@@ -227,9 +227,9 @@ void * fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_800AC05C(void *arg0);
 
 void *fn_800AC25C(Obj803EC1F8 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK GnkTask_ctor2(void *, s32);
 
-    fn_800177E8(arg0, arg1);
+    GnkTask_ctor2(arg0, arg1);
     arg0->f10 = lbl_803EC1F8;
     arg0->f38 = 0;
     arg0->f3C = 0;
@@ -244,31 +244,31 @@ void *fn_800AC25C(Obj803EC1F8 *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void OSSleepTicks(u64);
-extern "C" s32 fn_803718D8(void *);
+extern "C" s32 HyTexture_IsReady(void *);
 extern "C" void *fn_800AC2D8(Obj803EC1F8 *arg0, s32 arg1) {
 
 VTask *p;
 if(arg0!=NULL) {
 arg0->f10=lbl_803EC1F8;
 if(arg0->f4C==2) {
-while(fn_803718D8((void *)arg0->f40)==0)
+while(HyTexture_IsReady((void *)arg0->f40)==0)
 OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
 }
-if(arg0->f38!=0) fn_8000D82C((s32)arg0->f38);
+if(arg0->f38!=0) GnkDeleteArray((s32)arg0->f38);
 p=(VTask *)arg0->f3C;
 if(p!=NULL) p->v11();
 p=(VTask *)arg0->f40;
 if(p!=NULL) p->v03();
-fn_80017824(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+GnkTask_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 }
 return arg0;
 }
 #pragma cplusplus reset
 
 void fn_800AD508(Obj803EC1F8 *, S800AD508_arg1 *);
-void *fn_80370FFC(void *, s32, s32);
-void *fn_8000D760(s32);
+void *HyTexture_ctor(void *, s32, s32);
+void *GnkNew(s32);
 #pragma cplusplus on
 extern "C" void fn_800AC3D8(Obj803EC1F8 *arg0) {
     void* obj;
@@ -291,13 +291,13 @@ extern "C" void fn_800AC3D8(Obj803EC1F8 *arg0) {
             break;
         if (v & 0x40000000)
             goto fail;
-        obj = fn_8000D760(0x48);
+        obj = GnkNew(0x48);
         if (obj != 0)
-            obj = fn_80370FFC(obj, fn_800AC05C(*(void**)(&arg0->f3C)), 0);
+            obj = HyTexture_ctor(obj, fn_800AC05C(*(void**)(&arg0->f3C)), 0);
         *(void**)(&arg0->f40) = obj;
     case 2:
         arg0->f4C = 2;
-        if (fn_803718D8(*(void**)(&arg0->f40)) != 0) {
+        if (HyTexture_IsReady(*(void**)(&arg0->f40)) != 0) {
             (*(VTask**)(&arg0->f3C))->v11();
             *(void**)(&arg0->f3C) = 0;
             (arg0->f4C)++;
@@ -310,16 +310,16 @@ extern "C" void fn_800AC3D8(Obj803EC1F8 *arg0) {
 }
 #pragma cplusplus reset
 
-/* T_fn_800AC524_child: what child of fn_800AC524 points to */
+/* T_fn_800AC524_child: what child of DivCg_ctor points to */
 typedef struct T_fn_800AC524_child { u8 p0[0x10]; void (**f10)(void *); /* vtable */ } T_fn_800AC524_child;
-void *fn_800AC524(Obj803EC1D8 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800B694C(void *);
+void *DivCg_ctor(DivCg *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnuParts_ctor(void *);
 
     T_fn_800AC524_child *child;
 
-    fn_800B694C(arg0);
+    GnuParts_ctor(arg0);
     arg0->f118 = arg2;
-    arg0->f10 = lbl_803EC1D8;
+    arg0->f10 = DivCg_vtbl;
     arg0->f114 = NULL;
     arg0->f11C = 0;
     arg0->f120 = 0;
@@ -334,21 +334,21 @@ void *fn_800AC524(Obj803EC1D8 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_800B6A00(void *, s32);
+extern "C" M2C_UNK GnuParts_dtor(void *, s32);
 
-extern "C" void *fn_800AC5A0(Obj803EC1D8 *arg0, s32 arg1) {
+extern "C" void *DivCg_dtor(DivCg *arg0, s32 arg1) {
     VTask *child;
 
     if (arg0 != NULL) {
         child = ((VTask *)arg0->f114);
-        arg0->f10 = lbl_803EC1D8;
+        arg0->f10 = DivCg_vtbl;
         if (child != NULL) {
             child->v03();
             arg0->f114 = NULL;
         }
-        fn_800B6A00(arg0, 0);
+        GnuParts_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -368,10 +368,10 @@ void fn_800AC630(Obj803EC1F8 *arg0) {
     }
 }
 
-s32 fn_803983B8();
-s32 fn_803983C0();
-static inline u32 TexGetW_800AC6A4(S800AC6A4_tex *t) { return fn_803983B8(&t->f68); }
-static inline u32 TexGetH_800AC6A4(S800AC6A4_tex *t) { return fn_803983C0(&t->f68); }
+s32 IzTexInfo_GetWidth();
+s32 IzTexInfo_GetHeight();
+static inline u32 TexGetW_800AC6A4(S800AC6A4_tex *t) { return IzTexInfo_GetWidth(&t->f68); }
+static inline u32 TexGetH_800AC6A4(S800AC6A4_tex *t) { return IzTexInfo_GetHeight(&t->f68); }
 static inline u32 TexW_800AC6A4(Obj803EC1F8 *o, s32 idx) {
     if (idx < o->f3C) return TexGetW_800AC6A4(o->f44_2[idx]);
     return 0;
@@ -384,28 +384,28 @@ static inline u32 TexH_800AC6A4(Obj803EC1F8 *o, s32 idx) {
 typedef struct { u32 c[4]; } C16;
 /* .rodata 803B9088-803B9098: the file's first .rodata object (moved from auto_data/rodata_803B86E8.c) */
 __declspec(section ".rodata") C16 lbl_803B9088 = { { 0, 1, 2, 3 } };
-void fn_800AC6A4(Obj803EC1D8 *arg0) {
+void DivCg_Draw(DivCg *arg0) {
     typedef Vtx18_800AC6A4 V18;
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     void fn_800AC630(Obj803EC1F8 *);
-    s32 fn_800AD814(Obj803EC1D8 *, f32, f32, u16, u16);
+    s32 fn_800AD814(DivCg *, f32, f32, u16, u16);
     void fn_800AD88C(s32, s32, s32, s32, StripVtx *, S_SetColors_800AC6A4_p1 *, s32);
     void fn_800B3E2C(void *, s32);
-    M2C_UNK fn_8036E2B0();
-    M2C_UNK fn_8036E3A4();
+    M2C_UNK HyPrim_Begin();
+    M2C_UNK HyPrim_End();
     M2C_UNK fn_8036E4CC(s32, u32);
-    M2C_UNK fn_8036E4D0();
+    M2C_UNK HyPrim_SetTextureUnit();
     M2C_UNK fn_8036E624();
     M2C_UNK fn_8036E664(s32);
     M2C_UNK fn_8036E6B8();
     M2C_UNK fn_8036E6F8(s32, s32, s32);
     M2C_UNK fn_8036E770();
-    void *fn_8037158C();
-    void fn_803744FC(s32, s32);
-    s32 fn_803983B8();
-    s32 fn_803983C0();
-    void fn_8039E5C8(s32, void *, s32);
-    M2C_UNK fn_8039E6D0();
+    void *HyTexture_ctor3();
+    void HyTexUnit_SetPalette(s32, s32);
+    s32 IzTexInfo_GetWidth();
+    s32 IzTexInfo_GetHeight();
+    void IzMtx_MultVec(s32, void *, s32);
+    M2C_UNK IzMtx_MultVecArray();
     extern C16 lbl_803B9088;
 
     extern s32 lbl_8056FE58;
@@ -444,8 +444,8 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
     if (idx < 0 || idx >= data->fC) return;
     if (arg0->f124 == 0) {
         S800AC6A4_hdr *s = (S800AC6A4_hdr *)((u8 *)data + data->f10);
-        Obj803EC1D8 *e;
-        e = (Obj803EC1D8 *)((u8 *)s + s->f4);
+        DivCg *e;
+        e = (DivCg *)((u8 *)s + s->f4);
         arg0->f124 = 1;
         for (i = s->f2; i > 0; i--) {
             n = e->f4;
@@ -453,19 +453,19 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
                 arg0->f124 = 2;
                 break;
             }
-            e = (Obj803EC1D8 *)(((u8 *)e) + (n - 1) * 0x10 + 0x30);
+            e = (DivCg *)(((u8 *)e) + (n - 1) * 0x10 + 0x30);
         }
     }
     if (arg0->f114 == NULL) {
         if (arg0->f124 == 1) {
             fn_800AC630(arg0->f110->f40);
         }
-        obj = fn_8000D760(0x48);
+        obj = GnkNew(0x48);
         if (obj != NULL) {
-            obj = fn_8037158C(obj, arg0->f110->f40);
+            obj = HyTexture_ctor3(obj, arg0->f110->f40);
         }
         arg0->f114 = obj;
-        while (fn_803718D8(arg0->f114) == 0) {
+        while (HyTexture_IsReady(arg0->f114) == 0) {
             OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
         }
         if (arg0->f118 != 0) {
@@ -477,7 +477,7 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
             ii = 0;
             off = 0;
             while (ii < o->f3C) {
-                fn_803744FC(*(s32 *)(o->f44_1 + off), t);
+                HyTexUnit_SetPalette(*(s32 *)(o->f44_1 + off), t);
                 off += 4;
                 ii++;
             }
@@ -500,7 +500,7 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
     {
     S800AC6A4_hdr *vS800AC6A4_hdr = (S800AC6A4_hdr *)hdr;
     strip = (S800AC6A4_strip *)(hdr + vS800AC6A4_hdr->f4);
-    fn_8036E2B0();
+    HyPrim_Begin();
     fn_8036E4CC(3, 1);
     if (vis) {
         col = arg0->f84;
@@ -523,7 +523,7 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
                 { f32 x,y; y=strip->f1C; x=strip->f18; quad[3][0]=x; quad[3][1]=y; }
                 quad[3][2] = 0.0f;
                 quad[3][3] = 1.0f;
-                fn_8039E6D0(quad, mtx, quad, 4);
+                IzMtx_MultVecArray(quad, mtx, quad, 4);
                 for (i = 0; i < 4; i++) {
                     if (rect[0] <= quad[i][0] && rect[2] >= quad[i][0] && rect[1] <= quad[i][1] && rect[3] >= quad[i][1]) {
                         cull = 0;
@@ -535,7 +535,7 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
                 { f32 x,y; y=strip->f14; x=strip->f10; pt[0]=x; pt[1]=y; }
                 pt[2] = 0.0f;
                 pt[3] = 1.0f;
-                fn_8039E5C8((s32)pt, mtx, (s32)pt);
+                IzMtx_MultVec((s32)pt, mtx, (s32)pt);
                 if (pt[0] + rad < rect[0] || pt[0] - rad > rect[2] || pt[1] + rad < rect[1] || pt[1] - rad > rect[3]) {
                     cull = 1;
                 } else {
@@ -550,11 +550,11 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
             nquads = n / 2;
             ntris = n % 2;
             if (nquads + ntris > 0x20) {
-                fn_8000ED4C((char *)lbl_803B9100, strip->f4);
+                GnkErrorf((char *)lbl_803B9100, strip->f4);
                 continue;
             }
             if (lastTex != strip->f0) {
-                fn_8036E4D0(arg0->f114, strip->f0);
+                HyPrim_SetTextureUnit(arg0->f114, strip->f0);
                 fn_8036E664(arg0->f98);
                 lastTex = strip->f0;
             }
@@ -667,20 +667,20 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
         }
     }
     }
-    fn_8036E3A4();
+    HyPrim_End();
 }
 
-u32 fn_800AD3B4(Obj803EC1D8 *arg0, s32 arg1, s32 arg2) {
-    u32 fn_800AD438(Obj803EC1D8 *, u32, u32, s32);
+u32 fn_800AD3B4(DivCg *arg0, s32 arg1, s32 arg2) {
+    u32 fn_800AD438(DivCg *, u32, u32, s32);
     u32 temp_r31;
 
     temp_r31 = fn_800AD438(arg0, arg0->f84, arg0->f8C, arg1);
     return fn_800AD438(arg0, temp_r31, fn_800AD438(arg0, arg0->f88, arg0->f90, arg1), arg2);
 }
 
-u32 fn_800AD438(Obj803EC1D8 *arg0, u32 arg1, u32 arg2, s32 arg3);
-u32 fn_800AD438(Obj803EC1D8 *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    s32 fn_800AD4D0(Obj803EC1D8 *, s32, s32, s32);
+u32 fn_800AD438(DivCg *arg0, u32 arg1, u32 arg2, s32 arg3);
+u32 fn_800AD438(DivCg *arg0, u32 arg1, u32 arg2, s32 arg3) {
+    s32 fn_800AD4D0(DivCg *, s32, s32, s32);
 
     return (fn_800AD4D0(arg0, arg1 >> 24, arg2 >> 24, arg3) << 24)
          | ((fn_800AD4D0(arg0, (arg1 >> 16) & 0xFF, (arg2 >> 16) & 0xFF, arg3) & 0xFF) << 16)
@@ -688,8 +688,8 @@ u32 fn_800AD438(Obj803EC1D8 *arg0, u32 arg1, u32 arg2, s32 arg3) {
          | (fn_800AD4D0(arg0, arg1 & 0xFF, arg2 & 0xFF, arg3) & 0xFF);
 }
 
-s32 fn_800AD4D0(Obj803EC1D8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 fn_800AD4D0(Obj803EC1D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_800AD4D0(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_800AD4D0(DivCg *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp;
 
     if (arg2 >= arg1) {
@@ -704,8 +704,8 @@ s32 fn_800AD4D0(Obj803EC1D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
 {
-  s32 fn_8000D7B8(s32);
-  M2C_UNK fn_8037EDD0(s32, s32, s32);
+  s32 GnkNewArray(s32);
+  M2C_UNK IzMemCopy(s32, s32, s32);
   ScriptValue original;
   ScriptValue swapped;
   u32 h0;
@@ -758,15 +758,15 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
   arg1->f18_1 = __lwbrx(&h6, 0);
   h7 = arg1->f1C;
   arg1->f1C_1 = __lwbrx(&h7, 0);
-  arg0->f38 = (Obj803EC1F8_f38 *)(fn_8000D7B8(arg1->f14));
-  fn_8037EDD0((s32)arg0->f38, (s32) arg1, arg1->f14);
+  arg0->f38 = (Obj803EC1F8_f38 *)(GnkNewArray(arg1->f14));
+  IzMemCopy((s32)arg0->f38, (s32) arg1, arg1->f14);
   arg0->f44 = arg0->f38->f18;
   arg0->f48 = arg0->f38->f1C;
   {
     void *obj;
     u8 *tail;
     tail = (u8 *)arg1 + (arg1->f14);
-    obj = fn_8001787C(0x58);
+    obj = GnkTask_New(0x58);
     if (obj)
     {
       obj = fn_800ABAC8(obj, (s32) arg0, (s32) tail, 0, 0);
@@ -886,8 +886,8 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
   }
 
 }
-s32 fn_800AD814(Obj803EC1D8 *obj, f32 arg0, f32 arg1, u16 w, u16 h);
-s32 fn_800AD814(Obj803EC1D8 *obj, f32 arg0, f32 arg1, u16 w, u16 h) {
+s32 fn_800AD814(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h);
+s32 fn_800AD814(DivCg *obj, f32 arg0, f32 arg1, u16 w, u16 h) {
     s32 table[5][5] = {
         { 0, 1, 2, 3, 4 },
         { 4, 5, 6, 7, 8 },
@@ -1006,36 +1006,36 @@ check5:
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-M2C_UNK fn_800B694C(void *arg0);
+M2C_UNK GnuParts_ctor(void *arg0);
 
-void fn_800B7230(Transform7230 *arg0);
+void GnuParts_CalcMatrix(Transform7230 *arg0);
 
-void fn_800B74E0(void *arg0, void *arg1);
+void GnuParts_ResetState(void *arg0, void *arg1);
 
 s32 fn_800B7520(void);
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 /* .data 803EC1D8-803EC230 */
-void fn_800074F8();
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void *lbl_803EC1D8[8] = {
-    0, 0, &fn_800AC5A0, &fn_800AC6A4,
-    &fn_800B74E0, &fn_800B7520, &fn_800B7230, 0
+void IzTask_Kill();
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void *DivCg_vtbl[8] = {
+    0, 0, &DivCg_dtor, &DivCg_Draw,
+    &GnuParts_ResetState, &fn_800B7520, &GnuParts_CalcMatrix, 0
 };
 void *lbl_803EC1F8[14] = {
-    0, 0, &fn_800AC2D8, &fn_803ABC60,
-    &fn_803ABC64, &fn_800AC3D8, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+    0, 0, &fn_800AC2D8, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &fn_800AC3D8, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 
 /* .rodata 803B9100-803B9118 */

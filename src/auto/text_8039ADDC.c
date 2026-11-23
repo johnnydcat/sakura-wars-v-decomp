@@ -4,32 +4,32 @@
 /* stripped by the linker: its signed int-to-float constant comes first in the game's pool */
 f32 sakens_8039ADDC_pool(s32 arg0) { return (f32) arg0; }
 
-void fn_8039ADDC(s32 *arg0, const f32 *arg1) {
+void IzF32ToU32Ptr(s32 *arg0, const f32 *arg1) {
     M2C_UNK __cvt_fp2unsigned();
     *arg0 = __cvt_fp2unsigned(*arg1);
 }
 
-void fn_8039AE10(f32 *arg0, const u32 *arg1) {
+void IzU32ToF32Ptr(f32 *arg0, const u32 *arg1) {
     *arg0 = (f32) *arg1;
 }
 
-s32 fn_8039AE3C(f32 farg0) {
+s32 IzF32ToS32(f32 farg0) {
     return (s32) farg0;
 }
 
-void fn_8039AE54(void) {
+void IzF32ToU32(void) {
     M2C_UNK __cvt_fp2unsigned();
     __cvt_fp2unsigned();
 }
 
-f32 fn_8039AE58(s32 arg0) {
+f32 IzS32ToF32(s32 arg0) {
     return (f32) arg0;
 }
 
-f32 fn_8039AE80(u32 arg0) {
+f32 IzU32ToF32(u32 arg0) {
     return (f32) arg0;
 }
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 

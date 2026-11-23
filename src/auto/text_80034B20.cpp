@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj803E5180.h"
 #include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 #include "cls/S80362C34.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -24,17 +24,17 @@ typedef struct T_fn_80035C10_data_2 {
 
 extern "C" {
 
-extern void *lbl_803E5B20[16];
+extern void *AbkAction500_vtbl[16];
 
-s32 fn_8038155C(void *, void *, f64);
+s32 IzFtoU(void *, void *, f64);
 
-    M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
+    M2C_UNK IzMtx_MultVec(f32 *, void *, f32 *);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
-s32 fn_80381544(f32);
+s32 IzFtoI(f32);
 
-extern S80362C34 *lbl_805709A0;
+extern S80362C34 *gHyCurrentEnv;
 
 extern s32 lbl_8056FDA0;
 
@@ -43,7 +43,7 @@ extern s32 lbl_8056FDA0;
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 typedef void *Ret80022978;
-Ret80022978 fn_80022978(void *, void *, s32, s32);
+Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
 
 static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
@@ -71,53 +71,53 @@ static inline f32 ReadSwapF32(f32 *p) {
     return *(f32 *)&u;
 }
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-void fn_8001BB1C(void *);
+void AbkDelete(void *);
 
 void * fn_8001FE80(void *arg0, s32 arg1);
 
-void fn_80021C54(void);
+void AbkAction_ResetParams(void);
 
-M2C_UNK fn_80022A28(void *arg0, s32 arg1);
+M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
-void fn_80022C44(void);
+void AbkAction_CalcExit(void);
 
-void fn_80022C4C(void);
+void AbkAction_CalcPost(void);
 
-void fn_80022D70(void);
+void AbkAction_DrawEnter(void);
 
-void fn_80022D74(void);
+void AbkAction_DrawUpdate(void);
 
-void fn_80022D78(void);
+void AbkAction_DrawExit(void);
 
-void fn_80022D7C(void);
+void AbkAction_DrawHold(void);
 
-void fn_80022D80(void);
+void AbkAction_DrawPost(void);
 
 s32 fn_80022D84(void *arg0);
 
-f32 fn_80022D94(void *arg0);
+f32 AbkAction_GetLocalTime(void *arg0);
 
-f32 fn_80022DB8(void *arg0, u32 arg1);
+f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
-void fn_800233D8(void);
+void AbkAction_AddParam(void);
 
 u8 fn_800233DC(s32 arg0);
 
 void fn_80024060(void *arg0, s32 arg1, s32 arg2);
 
-f32 fn_8035FA74(void *);
+f32 HyMotion_GetFrameCount(void *);
 
-M2C_UNK fn_80034B20(Obj803E5B20 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void *fn_80022978(void *, void *, s32, s32);
+M2C_UNK AbkAction500_ctor(AbkAction500 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+ void *AbkAction_ctor(void *, void *, s32, s32);
 
  u32 u;
  f32 v;
  T_Obj803E5B20_2C *p;
  u32 x, y, count;
- fn_80022978(arg0, arg1, arg2, arg3);
- arg0->f4=lbl_803E5B20;
+ AbkAction_ctor(arg0, arg1, arg2, arg3);
+ arg0->f4=AbkAction500_vtbl;
  p=arg0->f2C;
  arg0->f40=0.0f;
  arg0->f54 = (struct T_Obj803E5B20_54 *)0;
@@ -139,38 +139,38 @@ M2C_UNK fn_80034B20(Obj803E5B20 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  return (M2C_UNK)arg0;
 }
 
-void *fn_80034C00(Obj803E5B20 *arg0, s32 arg1) {
-    M2C_UNK fn_80022A28(void *, s32);
+void *AbkAction500_dtor(AbkAction500 *arg0, s32 arg1) {
+    M2C_UNK AbkAction_dtor(void *, s32);
     void fn_80035AAC(s32 *);
-    void fn_8001BB1C(void *);
+    void AbkDelete(void *);
 
     if (arg0 != NULL) {
-        arg0->f4 = lbl_803E5B20;
+        arg0->f4 = AbkAction500_vtbl;
         fn_80035AAC((s32 *) arg0);
-        fn_80022A28(arg0, 0);
+        AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80034C6C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80034B20(Obj803E5B20 *, void *, M2C_UNK, M2C_UNK);
-    Obj803E5B20 *ptr;
+void AbkAction500_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK AbkAction500_ctor(AbkAction500 *, void *, M2C_UNK, M2C_UNK);
+    AbkAction500 *ptr;
 
-    ptr = (Obj803E5B20 *)fn_8001BB14(0x74);
+    ptr = (AbkAction500 *)AbkNew(0x74);
     if (ptr != NULL) {
-        fn_80034B20(ptr, arg0, arg1, arg2);
+        AbkAction500_ctor(ptr, arg0, arg1, arg2);
     }
 }
 
-s32 fn_80034CCC(void) {
+s32 AbkAction500_GetType(void) {
     return 0x1F4;
 }
 
-void fn_80034CD4(Obj803E5B20 *arg0) {
-    void fn_80035C10(Obj803E5B20 *, s32);
+void AbkAction500_CalcEnter(AbkAction500 *arg0) {
+    void fn_80035C10(AbkAction500 *, s32);
 
     if (arg0->f0 & 0x40000000) {
         return;
@@ -179,18 +179,18 @@ void fn_80034CD4(Obj803E5B20 *arg0) {
     fn_80035C10(arg0, 1);
 }
 
-void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
-    void fn_8003536C(Obj803E5B20 *);
-    void fn_800353C0(Obj803E5B20 *);
-    void fn_80035414(Obj803E5B20 *);
-    void fn_80035500(Obj803E5B20 *,void*);
-    void fn_800356D4(Obj803E5B20 *);
-    void fn_8003595C(Obj803E5B20 *);
-    void fn_80035C10(Obj803E5B20 *, s32);
-    M2C_UNK fn_8036B39C(T_T_Obj803E5B20_28_20 *,f32);
-    M2C_UNK fn_8036B3BC(T_T_Obj803E5B20_28_20 *);
-    f32 fn_8039DF18(f32);
-    f32 fn_80022D94(void*);
+void AbkAction500_CalcUpdate(AbkAction500 *arg0, void *arg1, f32 farg0) {
+    void fn_8003536C(AbkAction500 *);
+    void fn_800353C0(AbkAction500 *);
+    void fn_80035414(AbkAction500 *);
+    void fn_80035500(AbkAction500 *,void*);
+    void fn_800356D4(AbkAction500 *);
+    void fn_8003595C(AbkAction500 *);
+    void fn_80035C10(AbkAction500 *, s32);
+    M2C_UNK HyObject_SetBlendWeight(T_T_Obj803E5B20_28_20 *,f32);
+    M2C_UNK HyObject_ClearBlend(T_T_Obj803E5B20_28_20 *);
+    f32 IzFAbs(f32);
+    f32 AbkAction_GetLocalTime(void*);
 
     f32 sp14;
     f32 sp10;
@@ -234,7 +234,7 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
     T_Obj803E5B20_2C *temp_r5_4;
     T_Obj803E5B20_2C *temp_r5_5;
 
-    const Obj803E5B20 *self = arg0;
+    const AbkAction500 *self = arg0;
     if (!(self->f0 & 0x40000000)) {
         arg0->f0 = (s32) ((s32)arg0->f0 | 1);
         temp_r0 = arg0->f28->f2C;
@@ -279,10 +279,10 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
                                 if (((abda_swap32s(temp_r4)) != 0) && (((M2C_UNK (*)(M2C_UNK, s32, s32)) (M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74) != NULL)) {
                                     temp_r29 = temp_r5_2->f20;
                                     temp_r30 = temp_r5_2->f1C;
-                                    fn_80022D94(arg0);
+                                    AbkAction_GetLocalTime(arg0);
                                     ((M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74)(3, abda_swap32s(temp_r30), abda_swap32s(temp_r29));
                                 }
-                                arg0->f40 = (f32) (arg0->f40 - fn_8039DF18(arg0->f48 - arg0->f44));
+                                arg0->f40 = (f32) (arg0->f40 - IzFAbs(arg0->f48 - arg0->f44));
                                 temp_r3_2 = arg0->f50;
                                 if (temp_r3_2 > 0) {
                                     arg0->f50 = (s32) (temp_r3_2 - 1);
@@ -303,10 +303,10 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
                                 if (((abda_swap32s(temp_r4_2)) != 0) && (((M2C_UNK (*)(M2C_UNK, s32, s32)) (M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74) != NULL)) {
                                     temp_r30_2 = temp_r5_3->f20;
                                     temp_r29_2 = temp_r5_3->f1C;
-                                    fn_80022D94(arg0);
+                                    AbkAction_GetLocalTime(arg0);
                                     ((M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74)(3, abda_swap32s(temp_r29_2), abda_swap32s(temp_r30_2));
                                 }
-                                arg0->f40 = (f32) (arg0->f40 + fn_8039DF18(arg0->f48 - arg0->f44));
+                                arg0->f40 = (f32) (arg0->f40 + IzFAbs(arg0->f48 - arg0->f44));
                                 temp_r3_3 = arg0->f50;
                                 if (temp_r3_3 > 0) {
                                     arg0->f50 = (s32) (temp_r3_3 - 1);
@@ -330,7 +330,7 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
                                 if (((abda_swap32s(temp_r4_4)) != 0) && (((M2C_UNK (*)(M2C_UNK, s32, s32)) (M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74) != NULL)) {
                                     temp_r30_3 = temp_r5_4->f20;
                                     temp_r29_3 = temp_r5_4->f1C;
-                                    fn_80022D94(arg0);
+                                    AbkAction_GetLocalTime(arg0);
                                     ((M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74)(3, abda_swap32s(temp_r29_3), abda_swap32s(temp_r30_3));
                                 }
                                 fn_80035C10(arg0, 1);
@@ -352,7 +352,7 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
                                 if (((abda_swap32s(temp_r4_6)) != 0) && (((M2C_UNK (*)(M2C_UNK, s32, s32)) (M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74) != NULL)) {
                                     temp_r30_4 = temp_r5_5->f20;
                                     temp_r29_4 = temp_r5_5->f1C;
-                                    fn_80022D94(arg0);
+                                    AbkAction_GetLocalTime(arg0);
                                     ((M2C_UNK (*)(M2C_UNK, s32, s32))arg0->f20->f74)(3, abda_swap32s(temp_r29_4), abda_swap32s(temp_r30_4));
                                 }
                                 fn_80035C10(arg0, 1);
@@ -362,11 +362,11 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
                 }
             }
             if ((arg0->f28->f20 != 0) && ((s32)arg0->f0 & 2)) {
-                fn_8036B39C(arg0->f28->f20,arg0->f5C);
+                HyObject_SetBlendWeight(arg0->f28->f20,arg0->f5C);
                 temp_f1_5 = (arg0->f60 * farg0) + arg0->f5C;
                 arg0->f5C = temp_f1_5;
                 if (temp_f1_5 > 1.0f) {
-                    fn_8036B3BC(arg0->f28->f20);
+                    HyObject_ClearBlend(arg0->f28->f20);
                     arg0->f0 = (s32) ((s32)arg0->f0 & 0xFFFFFFFD);
                 }
             }
@@ -374,7 +374,7 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
     }
 }
 
-void fn_80035230(s32 *arg0) {
+void AbkAction500_CalcHold(s32 *arg0) {
     M2C_UNK fn_80022D84(void *);
     void fn_80035AAC(s32 *);
     u32 flags;
@@ -389,10 +389,10 @@ void fn_80035230(s32 *arg0) {
     }
 }
 
-void fn_80035290(Obj803E5B20 *arg0) {
-    f32 fn_80022D94(void *);
+void fn_80035290(AbkAction500 *arg0) {
+    f32 AbkAction_GetLocalTime(void *);
     u8 fn_800233DC(s32);
-    s32 fn_8039E1C8(s32);
+    s32 IzIRand(s32);
     T_Obj803E5B20_28 *obj;
     Obj803E5B20_f24 *other;
     u32 raw;
@@ -406,8 +406,8 @@ void fn_80035290(Obj803E5B20 *arg0) {
         s32 v;
         obj = arg0->f28;
         off = obj->f56;
-        fn_80022D94(arg0);
-        v = ((s32 (*)(void))fn_8038155C)();
+        AbkAction_GetLocalTime(arg0);
+        v = ((s32 (*)(void))IzFtoU)();
         arg0->f30 = fn_800233DC(v + off) % arg0->f34;
         break;
     }
@@ -416,45 +416,45 @@ void fn_80035290(Obj803E5B20 *arg0) {
         other = arg0->f24;
         obj = arg0->f28;
         off = obj->f56;
-        v = fn_8038155C(obj, other, other->f30);
+        v = IzFtoU(obj, other, other->f30);
         arg0->f30 = fn_800233DC(v + off) % arg0->f34;
         break;
     }
     case 2:
-        arg0->f30 = fn_8039E1C8((s32)arg0->f34);
+        arg0->f30 = IzIRand((s32)arg0->f34);
         break;
     }
 }
 
-void fn_8003536C(Obj803E5B20 *arg0);
+void fn_8003536C(AbkAction500 *arg0);
 
-void fn_8003536C(Obj803E5B20 *arg0) {
-    M2C_UNK fn_8036AEF4(T_T_Obj803E5B20_28_20 *, u32);
-    M2C_UNK fn_8036AF3C(s32, void *, f32);
+void fn_8003536C(AbkAction500 *arg0) {
+    M2C_UNK HyObject_SetMotion(T_T_Obj803E5B20_28_20 *, u32);
+    M2C_UNK HyObject_SetFrame(s32, void *, f32);
 
     if (arg0->f28->f20->f48 != (u32)arg0->f70) {
-        fn_8036AEF4(arg0->f28->f20, (u32)arg0->f70);
+        HyObject_SetMotion(arg0->f28->f20, (u32)arg0->f70);
     }
-    ((M2C_UNK (*)(T_T_Obj803E5B20_28_20 *, f32)) fn_8036AF3C)(arg0->f28->f20, arg0->f40);
+    ((M2C_UNK (*)(T_T_Obj803E5B20_28_20 *, f32)) HyObject_SetFrame)(arg0->f28->f20, arg0->f40);
 }
 
-void fn_800353C0(Obj803E5B20 *arg0);
+void fn_800353C0(AbkAction500 *arg0);
 
-void fn_800353C0(Obj803E5B20 *arg0) {
-    M2C_UNK fn_8036AF2C(T_T_Obj803E5B20_28_20 *, u32);
-    M2C_UNK fn_8036AF68(s32, void *, f32);
+void fn_800353C0(AbkAction500 *arg0) {
+    M2C_UNK HyObject_SetMorphMotion(T_T_Obj803E5B20_28_20 *, u32);
+    M2C_UNK HyObject_SetMorphFrame(s32, void *, f32);
 
     if (arg0->f28->f20->f58 != (u32)arg0->f70) {
-        fn_8036AF2C(arg0->f28->f20, (u32)arg0->f70);
+        HyObject_SetMorphMotion(arg0->f28->f20, (u32)arg0->f70);
     }
-    ((M2C_UNK (*)(T_T_Obj803E5B20_28_20 *, f32)) fn_8036AF68)(arg0->f28->f20, arg0->f40);
+    ((M2C_UNK (*)(T_T_Obj803E5B20_28_20 *, f32)) HyObject_SetMorphFrame)(arg0->f28->f20, arg0->f40);
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_80035414(Obj803E5B20 *arg0);
+void fn_80035414(AbkAction500 *arg0);
 
-void fn_80035414(Obj803E5B20 *arg0) {
-s32 fn_8036FD00(s32);
+void fn_80035414(AbkAction500 *arg0) {
+s32 HySprite_GetAnimCount(s32);
 T_Obj803E5B20_3C *data;
 u32 raw;
 s32 value;
@@ -471,74 +471,74 @@ value = ABDA_SWAP32(item);
 arg0->f58 = value;
 fn_80024060(arg0->f28->f28,(s32)arg0->f70,value);
 arg0->f28->f28->f24 = arg0->f40;
-if(arg0->f58 >= fn_8036FD00(arg0->f28->f28->f8)) arg0->f0 |= 0x40000000;
+if(arg0->f58 >= HySprite_GetAnimCount(arg0->f28->f28->f8)) arg0->f0 |= 0x40000000;
 }
 
-void fn_80035500(Obj803E5B20 *arg0, void *arg1);
+void fn_80035500(AbkAction500 *arg0, void *arg1);
 
-void fn_80035500(Obj803E5B20 *arg0, void *arg1) {
+void fn_80035500(AbkAction500 *arg0, void *arg1) {
 void *fn_8001FE80(void *,s32);
-void *fn_8035E494(void *);
-M2C_UNK fn_8035E834(s32, f32 *);
-M2C_UNK fn_8035E888(s32, void *);
-void fn_8035EB68(void *, void *);
-void fn_8035EC28(void *, void *);
-void fn_8035F110(void *, f32);
+void *HyCamera_ctor(void *);
+M2C_UNK HyCamera_SetPosition(s32, f32 *);
+M2C_UNK HyCamera_SetTarget(s32, void *);
+void HyCamera_ApplyMotion(void *, void *);
+void HyCamera_ApplyMotionMatrix(void *, void *);
+void HyCameraMotion_SetFrame(void *, f32);
 void fn_8038C79C(void *, f32, f32, f32);
-M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
-extern S80362C34 *lbl_805709A0;
-Obj804389C0 *obj;
+M2C_UNK IzMtx_MultVec(f32 *, void *, f32 *);
+extern S80362C34 *gHyCurrentEnv;
+HyCamera *obj;
 u32 raw;
 T_Obj803E5B20_54 *table;
 u32 id;
 void *allocated;
 f32 b[4];
 f32 a[4];
-fn_8035F110(arg0->f70,arg0->f40);
-obj=lbl_805709A0->f24;
-fn_8038C79C((void *)lbl_805709A0,obj->fC0,obj->fC4,obj->fC8);
+HyCameraMotion_SetFrame(arg0->f70,arg0->f40);
+obj=gHyCurrentEnv->f24;
+fn_8038C79C((void *)gHyCurrentEnv,obj->fC0,obj->fC4,obj->fC8);
 if(!obj) {
 raw=*(u32 *)arg0->f3C;
 table=arg0->f54;
 if(ABDA_SWAP32(table->f0)>ABDA_SWAP32(raw)) {
 id=table->f4[ABDA_SWAP32(raw)]->f0;
-obj=(Obj804389C0 *)fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
+obj=(HyCamera *)fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
 arg0->f6C=obj;
 if(!obj) return;
-lbl_805709A0->f24=obj;
+gHyCurrentEnv->f24=obj;
 } else {
-allocated=(void *)fn_8000D760(0xF8);
-if(allocated) allocated=fn_8035E494(allocated);
+allocated=(void *)GnkNew(0xF8);
+if(allocated) allocated=HyCamera_ctor(allocated);
 arg0->f6C=allocated;
 if(!allocated) return;
 arg0->f0|=4;
 }
-obj=(Obj804389C0 *)arg0->f6C;
-lbl_805709A0->f24=obj;
+obj=(HyCamera *)arg0->f6C;
+gHyCurrentEnv->f24=obj;
 }
 if(ABDA_SWAP32(arg0->f3C->f14)&1)
-fn_8035EC28(obj,arg0->f70);
+HyCamera_ApplyMotionMatrix(obj,arg0->f70);
 else
-fn_8035EB68(obj,arg0->f70);
+HyCamera_ApplyMotion(obj,arg0->f70);
 if((s32)ABDA_SWAP32(arg0->f3C->f14)<=1) {
-fn_8039E5C8(a,arg1,&obj->fC0);
-fn_8039E5C8(b,arg1,&obj->fD0);
-fn_8035E834((s32)obj,a);
-fn_8035E888((s32)obj,b);
+IzMtx_MultVec(a,arg1,&obj->fC0);
+IzMtx_MultVec(b,arg1,&obj->fD0);
+HyCamera_SetPosition((s32)obj,a);
+HyCamera_SetTarget((s32)obj,b);
 }
 }
 
 
 
-void fn_800356D4(Obj803E5B20 *arg0) {
-    s32 fn_8000D760(s32);
+void fn_800356D4(AbkAction500 *arg0) {
+    s32 GnkNew(s32);
     void *fn_8001FE80(void *, s32);
-    M2C_UNK fn_80362C34(void *);
-    void *fn_803696A4(void *);
-    M2C_UNK fn_80369A9C(s32, s32);
-    M2C_UNK fn_80369EA0(s32, s32, s32);
-    M2C_UNK fn_8036A1C0(s32, f32);
-    extern S80362C34 *lbl_805709A0;
+    M2C_UNK HyEnv_CommitLight(void *);
+    void *HyLight_ctor(void *);
+    M2C_UNK HyLight_ApplyMotion(s32, s32);
+    M2C_UNK HyLightSet_SetLight(s32, s32, s32);
+    M2C_UNK HyLightMotion_SetFrame(s32, f32);
+    extern S80362C34 *gHyCurrentEnv;
     S80362C34_f180 *p;
     S80362C34 *mgr;
     s32 result;
@@ -549,12 +549,12 @@ void fn_800356D4(Obj803E5B20 *arg0) {
     T_Obj803E5B20_54 *r8p;
     s32 allocated;
 
-    fn_8036A1C0((s32)arg0->f70, arg0->f40);
+    HyLightMotion_SetFrame((s32)arg0->f70, arg0->f40);
     if (arg0->f58 < 0) {
         if ((s32) SwapU32_80048E44(arg0->f3C->f14) >= 0) {
             arg0->f58 = SwapU32_80048E44(arg0->f3C->f14);
         } else {
-            p = lbl_805709A0->f180_p;
+            p = gHyCurrentEnv->f180_p;
             for (idx = 0; idx < 8; idx++) {
                 if ((p->fC_i[idx])) {
                     arg0->f58 = idx;
@@ -563,7 +563,7 @@ void fn_800356D4(Obj803E5B20 *arg0) {
             }
         }
     }
-    result = (lbl_805709A0->f180_p->fC_i[arg0->f58]);
+    result = (gHyCurrentEnv->f180_p->fC_i[arg0->f58]);
     if (result == 0) {
         r3p = arg0->f3C;
         r8p = arg0->f54;
@@ -575,34 +575,34 @@ void fn_800356D4(Obj803E5B20 *arg0) {
             if (result == 0) {
                 return;
             }
-            mgr = lbl_805709A0;
+            mgr = gHyCurrentEnv;
             idx = arg0->f58;
-            fn_80362C34(mgr);
-            fn_80369EA0(mgr->f180, idx, result);
+            HyEnv_CommitLight(mgr);
+            HyLightSet_SetLight(mgr->f180, idx, result);
         } else {
-            allocated = fn_8000D760(0x98);
-            if (allocated) allocated = (s32)fn_803696A4((void*)allocated);
+            allocated = GnkNew(0x98);
+            if (allocated) allocated = (s32)HyLight_ctor((void*)allocated);
             arg0->f6C = (void *)allocated;
             if (!allocated) return;
             arg0->f0|=4;
         }
-        mgr=lbl_805709A0;
+        mgr=gHyCurrentEnv;
         result=(s32)arg0->f6C;
         idx=arg0->f58;
-        fn_80362C34(mgr);
-        fn_80369EA0(mgr->f180,idx,result);
+        HyEnv_CommitLight(mgr);
+        HyLightSet_SetLight(mgr->f180,idx,result);
     }
-    fn_80369A9C(result, (s32)arg0->f70);
+    HyLight_ApplyMotion(result, (s32)arg0->f70);
 }
 
-void fn_8003595C(Obj803E5B20 *arg0);
+void fn_8003595C(AbkAction500 *arg0);
 
-void fn_8003595C(Obj803E5B20 *arg0) {
+void fn_8003595C(AbkAction500 *arg0) {
     Obj803E5B20_f70 *vObj803E5B20_f70;
 void *fn_8001FE80(void *,s32);
-void *fn_8036E988(void *);
-void fn_8036F290(void *,void *,u32);
-extern S80362C34 *lbl_805709A0;
+void *HyScreen_ctor(void *);
+void HyScreen_ApplyMotion(void *,void *,u32);
+extern S80362C34 *gHyCurrentEnv;
 void *obj;
 u32 raw;
 T_Obj803E5B20_54 *table;
@@ -612,7 +612,7 @@ u32 index;
 void *allocated;
 vObj803E5B20_f70 = (Obj803E5B20_f70 *)arg0->f70;
 vObj803E5B20_f70->f44=arg0->f40;
-obj=lbl_805709A0->f28;
+obj=gHyCurrentEnv->f28;
 if(!obj) {
 table=arg0->f54;
 raw=*(u32 *)arg0->f3C;
@@ -621,52 +621,52 @@ id=table->f4[ABDA_SWAP32(raw)]->f0;
 obj=fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
 arg0->f6C=obj;
 if(!obj) return;
-lbl_805709A0->f28=obj;
+gHyCurrentEnv->f28=obj;
 } else {
-allocated=(void *)fn_8000D760(0x88);
-if(allocated) allocated=fn_8036E988(allocated);
+allocated=(void *)GnkNew(0x88);
+if(allocated) allocated=HyScreen_ctor(allocated);
 arg0->f6C=allocated;
 if(!allocated) return;
 arg0->f0|=4;
 }
 obj=arg0->f6C;
-lbl_805709A0->f28=obj;
+gHyCurrentEnv->f28=obj;
 }
 index=*(u32 *)arg0->f3C;
 entry=arg0->f54->fC[ABDA_SWAP32(index)]->f4;
-fn_8036F290(obj,arg0->f70,ABDA_SWAP32(entry));
+HyScreen_ApplyMotion(obj,arg0->f70,ABDA_SWAP32(entry));
 }
 
-void fn_80035AAC(Obj803E5B20 *arg0) {
-    s32 fn_80362C34(void *);
-    s32 fn_80369EA0(s32,s32,s32);
-    extern S80362C34 *lbl_805709A0;
+void fn_80035AAC(AbkAction500 *arg0) {
+    s32 HyEnv_CommitLight(void *);
+    s32 HyLightSet_SetLight(s32,s32,s32);
+    extern S80362C34 *gHyCurrentEnv;
     S80362C34 *manager;
     s32 type,index;
     type=arg0->f28->f2C;
     switch (type) {
     default: goto done;
 case 5:
-        if(lbl_805709A0->f24==arg0->f6C)
-            lbl_805709A0->f24=0;
+        if(gHyCurrentEnv->f24==arg0->f6C)
+            gHyCurrentEnv->f24=0;
         if(arg0->f0&4) ((Obj803DFE00V *)arg0->f6C)->m803ABC68();
         arg0->f6C=0;
     goto done;
 case 7:
         index=arg0->f58;
         if(index>=0) {
-            manager=lbl_805709A0;
+            manager=gHyCurrentEnv;
             if(manager->f180_p->fC[index]==arg0->f6C) {
-                fn_80362C34(manager);
-                fn_80369EA0(manager->f180,index,0);
+                HyEnv_CommitLight(manager);
+                HyLightSet_SetLight(manager->f180,index,0);
             }
         }
         if(arg0->f0&4) ((Obj803DFE00V *)arg0->f6C)->m803ABC68();
         arg0->f6C=0;
     goto done;
 case 6:
-        if(lbl_805709A0->f28==arg0->f6C)
-            lbl_805709A0->f28=0;
+        if(gHyCurrentEnv->f28==arg0->f6C)
+            gHyCurrentEnv->f28=0;
         if(arg0->f0&4) ((Obj803DFE00V *)arg0->f6C)->m803ABC68();
         arg0->f6C=0;
 done:
@@ -674,7 +674,7 @@ done:
     }
 }
 
-void fn_80035C10(Obj803E5B20 *arg0, s32 arg1);
+void fn_80035C10(AbkAction500 *arg0, s32 arg1);
 
 
 typedef struct T_fn_80035C10_x28 {
@@ -687,13 +687,13 @@ typedef struct T_fn_80035C10_x28 {
 
 
 
-void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
-    void fn_80035290(Obj803E5B20 *);
-    void fn_8003649C(Obj803E5B20 *);
+void fn_80035C10(AbkAction500 *arg0, s32 arg1) {
+    void fn_80035290(AbkAction500 *);
+    void fn_8003649C(AbkAction500 *);
     void *fn_8001FE80(void *, s32);
-    f32 fn_8035FA74(void *); f32 fn_8036F7A4(void *); f32 fn_8036FD98(void *);
-    f32 fn_8035F120(void *); f32 fn_8036F618(void *);
-    f32 fn_8039DF18(f32); f32 fn_80022DB8(void *,u32);
+    f32 HyMotion_GetFrameCount(void *); f32 HyMorphMotion_GetFrameCount(void *); f32 fn_8036FD98(void *);
+    f32 HyCameraMotion_GetFrameCount(void *); f32 HyScreenMotion_GetFrameCount(void *);
+    f32 IzFAbs(f32); f32 AbkAction_GetTime(void *,u32);
     f64 atan2(f32,f32); f64 floor(f64);
 
     f32 length, end, advance;
@@ -705,7 +705,7 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     if (arg1) {
         switch ((s32)SwapU32_80048E44((arg0->f2C)->f0)) {
         case 0: {
-            const Obj803E5B20 *self = arg0;
+            const AbkAction500 *self = arg0;
             if (self->f0&1) {
                 if (arg0->f30==arg0->f34-1) {
                     if (arg0->f38==0) { arg0->f0|=0x08000000; return; }
@@ -728,13 +728,13 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
         arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
-        length=fn_8035FA74(arg0->f70);
+        length=HyMotion_GetFrameCount(arg0->f70);
             fn_8003649C(arg0);
         } else {
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f10, data->f0)) { arg0->f0|=0x40000000;return; }
         arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->f14[SwapU32_80048E44(data->f0)]->f0));
-        length=fn_8036F7A4(arg0->f70);
+        length=HyMorphMotion_GetFrameCount(arg0->f70);
         }
         break;
     case 4:
@@ -747,19 +747,19 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
         arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
-        length=fn_8035F120(arg0->f70);
+        length=HyCameraMotion_GetFrameCount(arg0->f70);
         break;
     case 7:
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
         arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
-        length=fn_8035F120(arg0->f70);
+        length=HyCameraMotion_GetFrameCount(arg0->f70);
         break;
     case 6:
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);bank=arg0->f54;
         if(SwapGE_80035C10(bank->f8, data->f0)) { arg0->f0|=0x40000000;return; }
         arg0->f70=fn_8001FE80(arg0->f8,SwapU32_80048E44(bank->fC[SwapU32_80048E44(data->f0)]->f0));
-        length=fn_8036F618(arg0->f70);
+        length=HyScreenMotion_GetFrameCount(arg0->f70);
         break;
     default: arg0->f0|=0x40000000;return;
     }
@@ -787,14 +787,14 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     arg0->f44=start;
     arg0->f64=SwapF32p_8004747C(&data->f20);
     arg0->f68=SwapF32p_8004747C(&data->f24);
-    length=fn_8039DF18(arg0->f48-arg0->f44);
+    length=IzFAbs(arg0->f48-arg0->f44);
     advance=0.0f;
     if(SwapU32_80048E44(arg0->f3C->f18)) {
-        advance=arg0->f4C*fn_80022DB8(arg0,SwapU32_80048E44(arg0->f3C->f18));
+        advance=arg0->f4C*AbkAction_GetTime(arg0,SwapU32_80048E44(arg0->f3C->f18));
         arg0->f40+=(f32)atan2(advance,length);
     }
     if(SwapU32_80048E44(arg0->f3C->f1C)) {
-#define CYC fn_80381544(advance/length<0.0f ? -(f32)floor(-(advance/length)) : (f32)floor(advance/length))
+#define CYC IzFtoI(advance/length<0.0f ? -(f32)floor(-(advance/length)) : (f32)floor(advance/length))
         if(CYC>=0) cycles=CYC;else cycles=-CYC;
         if(cycles>arg0->f50) { arg0->f50=0;arg0->f40=end; }
         else arg0->f50-=cycles;
@@ -802,22 +802,22 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     }
 }
 
-void fn_8003649C(Obj803E5B20 *arg0);
+void fn_8003649C(AbkAction500 *arg0);
 
-void fn_8003649C(Obj803E5B20 *arg0) {
-    M2C_UNK fn_8036B3BC(T_T_Obj803E5B20_28_20 *);
+void fn_8003649C(AbkAction500 *arg0) {
+    M2C_UNK HyObject_ClearBlend(T_T_Obj803E5B20_28_20 *);
 
     u32 raw;
     u32 swapped;
 
     if (arg0->f0 & 2) {
-        fn_8036B3BC(arg0->f28->f20);
+        HyObject_ClearBlend(arg0->f28->f20);
         arg0->f0 &= ~2;
     }
     raw = arg0->f2C->fC;
     swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (swapped != 0) {
-        const Obj803E5B20 *self = arg0;
+        const AbkAction500 *self = arg0;
         if (self->f0 & 1) {
             arg0->f5C = 0.0f;
             arg0->f0 |= 2;
@@ -825,8 +825,8 @@ void fn_8003649C(Obj803E5B20 *arg0) {
     }
 }
 
-void fn_80036528(Obj803E5B20 *arg0, s32 arg1, s32 arg2) {
-    void fn_80035C10(Obj803E5B20 *, s32);
+void AbkAction500_OnMessage(AbkAction500 *arg0, s32 arg1, s32 arg2) {
+    void fn_80035C10(AbkAction500 *, s32);
 
     switch (arg1) {
     case 0:
@@ -845,7 +845,7 @@ void fn_80036528(Obj803E5B20 *arg0, s32 arg1, s32 arg2) {
 f32 fn_8003FB24(const f32 *arg0);
 
 
-s32 fn_8039E1C8(s32 n);
+s32 IzIRand(s32 n);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -858,11 +858,11 @@ static f32 fn_80059F90(f32 arg0) {
 
 /* .data 0x803E5AA0-0x803E5B60 */
 
-void *lbl_803E5B20[16] = {
-    0, 0, &fn_80034C00, &fn_80034CD4,
-    &fn_80034CF8, &fn_80022C44, &fn_80035230, &fn_80022C4C,
-    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
-    &fn_80022D80, &fn_80036528, &fn_800233D8, &fn_80021C54
+void *AbkAction500_vtbl[16] = {
+    0, 0, &AbkAction500_dtor, &AbkAction500_CalcEnter,
+    &AbkAction500_CalcUpdate, &AbkAction_CalcExit, &AbkAction500_CalcHold, &AbkAction_CalcPost,
+    &AbkAction_DrawEnter, &AbkAction_DrawUpdate, &AbkAction_DrawExit, &AbkAction_DrawHold,
+    &AbkAction_DrawPost, &AbkAction500_OnMessage, &AbkAction_AddParam, &AbkAction_ResetParams
 };
 
 } /* extern "C" */

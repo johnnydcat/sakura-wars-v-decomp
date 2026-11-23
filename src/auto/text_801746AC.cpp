@@ -1,7 +1,7 @@
 /* Functions from 0x801746AC to 0x80174E00, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj804037E8.h"
+#include "cls/SlgCameraSys.h"
 #include "cls/Obj803EC338.h"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/S8019C7D0.h"
@@ -35,7 +35,7 @@ typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
 /* QuatA040 as words: C copies it with integer loads, C++ member by member */
 typedef struct QuatA040Words { u32 w[sizeof(QuatA040) / 4]; } QuatA040Words;
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK fn_801C8D28(void *);
 
@@ -43,21 +43,21 @@ M2C_UNK fn_801C8D28(void *);
 M2C_UNK fn_8019C7D0(void *, s32, s32);
 void fn_8016FB80(s32);
 
-extern S8019C7D0 *lbl_8056FF88;
+extern S8019C7D0 *gSlgMain;
 
 s32 fn_801C113C(void *);
 
-M2C_UNK fn_803A1240(void *, void *, void *);
+M2C_UNK IzVec_Sub(void *, void *, void *);
 
-void fn_8016F290(void *arg0);
+void SlgCameraSys_Kill(void *arg0);
 
-void fn_8016F310(void *arg0);
+void SlgCameraSys_Phase2Pre(void *arg0);
 
-void fn_8016F32C(void *arg0);
+void SlgCameraSys_Phase3Pre(void *arg0);
 
-void fn_8016F344(void);
+void SlgCameraSys_Phase3Post(void);
 
-void fn_8016F348(void *arg0);
+void SlgCameraSys_Phase4Pre(void *arg0);
 
 M2C_UNK fn_8016F840(void *arg0, s32 arg1);
 
@@ -67,19 +67,19 @@ void fn_8016F954(s32 arg0);
 
 M2C_UNK fn_80173150(void *arg0);
 
-void fn_80173F5C(void *arg0, u32 arg1);
+void SlgCameraSys_Procedure(void *arg0, u32 arg1);
 
 typedef struct T_fn_801746AC_s {
     u8 p0[0x150];
     u8 f150;
 } T_fn_801746AC_s;
-void fn_801746AC(Obj804037E8 *arg0) {
+void fn_801746AC(SlgCameraSys *arg0) {
     
-    M2C_UNK fn_8039E5C8(void *, void *, void *);
-    M2C_UNK fn_8039E750(void *, void *, void *);
-    M2C_UNK fn_803A1240(void *, void *, void *);
-    f32 fn_80377728(void *, void *);
-    void fn_80371F58(void *, void *);
+    M2C_UNK IzMtx_MultVec(void *, void *, void *);
+    M2C_UNK IzMtx_MultVecRot(void *, void *, void *);
+    M2C_UNK IzVec_Sub(void *, void *, void *);
+    f32 IzVecDistance(void *, void *);
+    void HyVecToAnglesV(void *, void *);
     T_fn_801746AC_s *s;
     T_lbl_8056FFBC_f68 *g;
     u8 *base;
@@ -94,11 +94,11 @@ void fn_801746AC(Obj804037E8 *arg0) {
     arg0->f5C = 0.0f;
     fn_8016F920(arg0, 0);
     arg0->f60 = 5;
-    if (lbl_8056FFBC->f68->f3B8 == 3) {
+    if (gSlgWork->f68->f3B8 == 3) {
         return;
     }
     p = arg0->f50;
-    base = lbl_8056FFBC->f68->f238 + 0x348;
+    base = gSlgWork->f68->f238 + 0x348;
     {
         f32 *v = (f32 *)(p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
         arg0->fD0 = v[0];
@@ -106,7 +106,7 @@ void fn_801746AC(Obj804037E8 *arg0) {
         arg0->fD8 = v[2];
         arg0->fDC = v[3];
     }
-    g = lbl_8056FFBC->f68;
+    g = gSlgWork->f68;
     s = (T_fn_801746AC_s *)(g->f46C);
     if (s != NULL) {
         fn_801C8D28(s);
@@ -115,18 +115,18 @@ void fn_801746AC(Obj804037E8 *arg0) {
         fn_801C8D28(g);
         m = g->f150;
     }
-    fn_8039E5C8(&arg0->fE0, m, base + 0x10);
+    IzMtx_MultVec(&arg0->fE0, m, base + 0x10);
     p = arg0->f50;
-    arg0->fC8 = fn_80377728(p->fE8 ? (u8 *)&p->f100 : (u8 *)&p->f50,
+    arg0->fC8 = IzVecDistance(p->fE8 ? (u8 *)&p->f100 : (u8 *)&p->f50,
                                                p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
-    arg0->fCC = fn_80377728(base, base + 0x10);
+    arg0->fCC = IzVecDistance(base, base + 0x10);
     p = arg0->f50;
-    fn_803A1240(&t1, p->fE8 ? (u8 *)&p->f100 : (u8 *)&p->f50,
+    IzVec_Sub(&t1, p->fE8 ? (u8 *)&p->f100 : (u8 *)&p->f50,
                      p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
     *(QuatA040Words *)&qa = *(QuatA040Words *)&t1;
-    fn_803A1240(&t2, base, base + 0x10);
+    IzVec_Sub(&t2, base, base + 0x10);
     *(QuatA040Words *)&qb = *(QuatA040Words *)&t2;
-    g = lbl_8056FFBC->f68;
+    g = gSlgWork->f68;
     s = (T_fn_801746AC_s *)(g->f46C);
     if (s != NULL) {
         fn_801C8D28(s);
@@ -135,10 +135,10 @@ void fn_801746AC(Obj804037E8 *arg0) {
         fn_801C8D28(g);
         m = (u8 *)&g->f150;
     }
-    fn_8039E750(&qb, m, &qb);
-    fn_80371F58(&arg0->f98, &qa);
-    fn_80371F58(&arg0->fA8, &qb);
-    b = fn_801C113C(lbl_8056FFBC->f68) == 0;
+    IzMtx_MultVecRot(&qb, m, &qb);
+    HyVecToAnglesV(&arg0->f98, &qa);
+    HyVecToAnglesV(&arg0->fA8, &qb);
+    b = fn_801C113C(gSlgWork->f68) == 0;
     if (b) {
         s32 r;
         s32 x;
@@ -182,9 +182,9 @@ void fn_8017498C(void) {
 
 }
 
-void fn_80174990(Obj804037E8 *arg0) {
+void fn_80174990(SlgCameraSys *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
-    extern S8019C7D0 *lbl_8056FF88;
+    extern S8019C7D0 *gSlgMain;
 
     S8019C7D0_f90 *obj;
     f32 a;
@@ -193,8 +193,8 @@ void fn_80174990(Obj804037E8 *arg0) {
     arg0->f130 = arg0->f7C;
     arg0->f4 |= 0x400;
     arg0->f7C = 0.0f;
-    if (lbl_8056FF88 != NULL) {
-        obj = lbl_8056FF88->f90;
+    if (gSlgMain != NULL) {
+        obj = gSlgMain->f90;
     } else {
         obj = (S8019C7D0_f90 *)NULL;
     }
@@ -218,16 +218,16 @@ void fn_80174990(Obj804037E8 *arg0) {
     fn_8016F920(arg0, 1);
 }
 
-void fn_80174A5C(Obj804037E8 *arg0) {
+void fn_80174A5C(SlgCameraSys *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
 
     fn_8016F840(arg0, arg0->f54->f4);
     fn_8016F920(arg0, 2);
 }
 
-void fn_80174A9C(Obj804037E8 *arg0) {
+void fn_80174A9C(SlgCameraSys *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
-    extern S8019C7D0 *lbl_8056FF88;
+    extern S8019C7D0 *gSlgMain;
 
     S8019C7D0_f90 *obj;
     f32 a;
@@ -237,8 +237,8 @@ void fn_80174A9C(Obj804037E8 *arg0) {
     if (0.0f == arg0->f7C) {
         arg0->f7C = arg0->f130;
     }
-    if (lbl_8056FF88 != NULL) {
-        obj = lbl_8056FF88->f90;
+    if (gSlgMain != NULL) {
+        obj = gSlgMain->f90;
     } else {
         obj = (S8019C7D0_f90 *)NULL;
     }
@@ -263,25 +263,25 @@ void fn_80174A9C(Obj804037E8 *arg0) {
     fn_8016F920(arg0, 1);
 }
 
-void fn_80174B6C(Obj804037E8 *arg0) {
+void fn_80174B6C(SlgCameraSys *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
 
     fn_8016F840(arg0, arg0->f54->f4);
     fn_8016F920(arg0, 2);
 }
 
-void fn_80174BAC(Obj804037E8 *arg0) {
+void fn_80174BAC(SlgCameraSys *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
 
     arg0->f60 = 4;
     arg0->f4 |= 0x40;
     fn_8016F840(arg0, 5);
     arg0->f118_v = arg0->f6C_v;
-    arg0->f70 = lbl_8056FFBC->f68->fF0;
+    arg0->f70 = gSlgWork->f68->fF0;
 }
 
-void fn_80174C20(Obj804037E8 *arg0) {
+void fn_80174C20(SlgCameraSys *arg0) {
     arg0->f60 = 1;
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0xFFFFFFBF);
     arg0->f6C = arg0->f118;
@@ -290,21 +290,21 @@ void fn_80174C20(Obj804037E8 *arg0) {
     arg0->f78 = arg0->f124;
 }
 
-void fn_80174C58(Obj804037E8 *arg0) {
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern S8019C7D0 *lbl_8056FF88;
+void fn_80174C58(SlgCameraSys *arg0) {
+    extern T_lbl_8056FFBC *gSlgWork;
+    extern S8019C7D0 *gSlgMain;
     Obj80406E20V *child;
 
     arg0->f4 |= 0x80;
-    child = ((Obj80406E20V *)lbl_8056FFBC->f68);
+    child = ((Obj80406E20V *)gSlgWork->f68);
     if (child->m801C03C4() == 0) {
-        fn_8019C7D0(lbl_8056FF88, child->f454, 0);
+        fn_8019C7D0(gSlgMain, child->f454, 0);
     }
     fn_8016FB80(1);
     arg0->f70 = child->fF0;
 }
 
-void fn_80174CD8(Obj804037E8 *arg0) {
+void fn_80174CD8(SlgCameraSys *arg0) {
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0xFFFFFF7F);
 }
 
@@ -317,14 +317,14 @@ typedef struct T80174CE8_a {
 void fn_80174CE8(void *arg0) {
 
     M2C_UNK fn_80173150(void *);
-    extern S8019C7D0 *lbl_8056FF88;
+    extern S8019C7D0 *gSlgMain;
     S8019C7D0_f88 *mgr;
     S8019C7D0_f88_f80 *obj;
     T80174CE8_a *owner;
     T_fn_80174CE8_result *result;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f88;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f88;
     } else {
         mgr = (S8019C7D0_f88 *)NULL;
     }
@@ -353,47 +353,47 @@ typedef struct T_fn_80174D88_arg0 {
     u8 p0[0x34];
     char f34;
 } T_fn_80174D88_arg0;
-void *fn_80174D88(T_fn_80174D88_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *SlgCameraSys_dtor(T_fn_80174D88_arg0 *arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0(&arg0->f34, 0);
-        fn_80017824(arg0, 0);
+        SlgMsgNode_dtor(&arg0->f34, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80174DF0(s32 arg0, s32 arg1) {
-    void *fn_80174D88(T_fn_80174D88_arg0 *, s32);
-    fn_80174D88((T_fn_80174D88_arg0 *)((void *) (arg0 - 0x34)), arg1);
+void SlgCameraSys_dtor_thunk(s32 arg0, s32 arg1) {
+    void *SlgCameraSys_dtor(T_fn_80174D88_arg0 *, s32);
+    SlgCameraSys_dtor((T_fn_80174D88_arg0 *)((void *) (arg0 - 0x34)), arg1);
 }
 
-void fn_80174DF8(s32 arg0) {
-    void fn_80173F5C(void *arg0, u32 arg1);
-    ((void (*)(s32))fn_80173F5C)(arg0 - 0x34);
+void SlgCameraSys_Procedure_thunk(s32 arg0) {
+    void SlgCameraSys_Procedure(void *arg0, u32 arg1);
+    ((void (*)(s32))SlgCameraSys_Procedure)(arg0 - 0x34);
 }
 
 /* data (moved from auto_data/data_804037E8.c) */
-extern void fn_803ABC60();
-extern void fn_803ABC64();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
 
-extern void fn_803ABC6C();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 
 extern void fn_8019A3D0();
-void *lbl_804037E8[20] = {
-    0, 0, &fn_80174D88, &fn_803ABC60,
-    &fn_803ABC64, &fn_8016F310, &fn_803ABC6C, &fn_8016F32C,
-    &fn_8016F344, &fn_8016F348, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_8016F290, 0, 0,
-    &fn_80174DF0, &fn_8019A3D0, &fn_80174DF8, &fn_80173F5C
+void *SlgCameraSys_vtbl[20] = {
+    0, 0, &SlgCameraSys_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SlgCameraSys_Phase2Pre, &IzTask_Phase2Post, &SlgCameraSys_Phase3Pre,
+    &SlgCameraSys_Phase3Post, &SlgCameraSys_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgCameraSys_Kill, 0, 0,
+    &SlgCameraSys_dtor_thunk, &fn_8019A3D0, &SlgCameraSys_Procedure_thunk, &SlgCameraSys_Procedure
 };
 
 } /* extern "C" */

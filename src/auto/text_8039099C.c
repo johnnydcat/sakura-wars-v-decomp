@@ -27,10 +27,10 @@ struct T_fn_8039099C_data { T_fn_8039099C_data_MEMBERS };
 struct T_fn_8039099C_data_f14 { T_fn_8039099C_data_f14_MEMBERS };
 
 s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
-    void fn_8039EBFC();
-    void fn_8039FBA4(f32 *, f32 *);
-    s32 fn_80382DEC(u32);
-    void fn_80382E20(s32);
+    void IzStdMemcpy();
+    void IzQuat_FromEuler(f32 *, f32 *);
+    s32 HyStackAlloc(u32);
+    void HyStackFree(s32);
     extern const f32 lbl_80575970;
     extern const f32 lbl_80575974;
     f32 m[12];
@@ -55,7 +55,7 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     T_fn_8039099C_data_f14 *sw;
     u32 a, b;
 
-    buf = (f32 *)fn_80382DEC(0x10);
+    buf = (f32 *)HyStackAlloc(0x10);
     data = *arg1;
     mask = 0;
     sw = data->f14;
@@ -82,11 +82,11 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
             bits++;
         }
         if (!(word & mask)) {
-            fn_8039EBFC(out, src, 0x30);
+            IzStdMemcpy(out, src, 0x30);
             *outFlag = *srcFlag;
         } else {
             if (idx >= 0x40) {
-                fn_8039EF84((s32)buf, (s32)keys, t, scale);
+                IzCurve_EvalChannels((s32)buf, (s32)keys, t, scale);
                 idx = 0;
                 keys += 0x10;
             }
@@ -95,9 +95,9 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
             m[0] = zero; m[1] = zero; m[2] = zero;
             m[4] = zero; m[5] = zero; m[6] = zero;
             m[7] = one; m[8] = one; m[9] = one; m[10] = one;
-            fn_8039EF84((s32)m, (s32)mat, t, scale);
+            IzCurve_EvalChannels((s32)m, (s32)mat, t, scale);
             if (!(*flag & 0x1000)) {
-                fn_8039FBA4(m + 4, m + 4);
+                IzQuat_FromEuler(m + 4, m + 4);
             }
             inv = one - w;
             out[0] = src[0] * inv + m[0] * w;
@@ -127,12 +127,12 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
         mat += 0x10;
         flag++;
     }
-    fn_80382E20((s32)buf);
+    HyStackFree((s32)buf);
     return 1;
 }
 
 s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
-    M2C_UNK fn_8039E5C8();
+    M2C_UNK IzMtx_MultVec();
     f32 out[4];
     f32 limitX;
     f32 limitY;
@@ -150,7 +150,7 @@ s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
     mask = 0xF3;
     i = arg3;
     do {
-        fn_8039E5C8(out, arg1, (f32 *)arg2);
+        IzMtx_MultVec(out, arg1, (f32 *)arg2);
         out[3] = arg4[8] / out[2];
         if (arg4[0xC] * out[0] >= out[2]) mask &= 0x73;
         if (arg4[0xD] * out[0] >= out[2]) mask &= 0xB3;
@@ -183,16 +183,16 @@ fail:
     return 0;
 }
 
-M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
+M2C_UNK IzMtx_MultVec(f32 *arg0, s32 mtx, f32 *arg2);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
-void fn_8039FBA4(f32 *out, f32 * __restrict angles);
+void IzQuat_FromEuler(f32 *out, f32 * __restrict angles);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
   /* 0x80575968 */
   /* 0x8057596C */

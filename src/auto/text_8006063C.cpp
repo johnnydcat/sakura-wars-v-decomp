@@ -98,13 +98,13 @@ struct T_fn_800607BC_arg1 { T_fn_800607BC_arg1_MEMBERS };
 struct T_SavedNode80060E50_group { T_SavedNode80060E50_group_MEMBERS };
 extern void *lbl_803E70D0[4];
 
-M2C_UNK fn_803A1240(void*,void*,void*);
+M2C_UNK IzVec_Sub(void*,void*,void*);
 
-f32 fn_803A1194(void*);
+f32 IzVec_Length(void*);
 
-void fn_803A12B0(void*,void*,f32);
+void IzVec_Scale(void*,void*,f32);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -128,7 +128,7 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w;
 }
 
-s32 fn_8000D810(void *arg0);
+s32 GnkDelete(void *arg0);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -153,23 +153,23 @@ void fn_80060674(S80060674 *arg0,const S80060674_p1 *arg1) {
 }
 
 void fn_800606C4(S80060674 *arg0,T_fn_800606C4_arg1 *arg1) {
-M2C_UNK fn_803A11D0(void *, void *, void *);
-void fn_803A12B0(void *,void *,f32);
-f32 fn_80377728(void *,void *);
+M2C_UNK IzVec_Add(void *, void *, void *);
+void IzVec_Scale(void *,void *,f32);
+f32 IzVecDistance(void *,void *);
 
 Vec4_80048EF0 sp38,sp28,sp18,sp8;
 f32 r;
-fn_803A11D0(&sp18,arg1,(char *)arg1->f10);
+IzVec_Add(&sp18,arg1,(char *)arg1->f10);
 sp28=sp18;
-fn_803A12B0(&sp8,&sp28,0.5f);
+IzVec_Scale(&sp8,&sp28,0.5f);
 sp38=sp8;
-r=arg1->f20+fn_80377728(arg1,&sp38);
+r=arg1->f20+IzVecDistance(arg1,&sp38);
 SetVec4_80046DF0((f32 *)arg0,sp38.x-r,sp38.y-r,sp38.z-r,1.0f);
 SetVec4_80046DF0(&arg0->f10,sp38.x+r,sp38.y+r,sp38.z+r,1.0f);
 }
 
 void fn_800607BC(S80060674 *arg0,T_fn_800607BC_arg1 *arg1) {
-    M2C_UNK fn_8039E528(f32 *, void *);
+    M2C_UNK IzMtx_GetTrans(f32 *, void *);
     f32 fn_8035F70C(s32);
     
     f32 v[3];
@@ -178,7 +178,7 @@ void fn_800607BC(S80060674 *arg0,T_fn_800607BC_arg1 *arg1) {
 
     obj = arg1->f30;
     if (obj != 0) {
-        fn_8039E528(v, arg1);
+        IzMtx_GetTrans(v, arg1);
         r = fn_8035F70C(obj);
         SetVec4_80046DF0((f32 *) arg0, v[0] - r, v[1] - r, v[2] - r, 1.0f);
         SetVec4_80046DF0(&arg0->f10, v[0] + r, v[1] + r, v[2] + r, 1.0f);
@@ -192,23 +192,23 @@ typedef struct S_fn_8006085C_arg1 {
     Vec4_80048EF0 f30;
 } S_fn_8006085C_arg1;
 void fn_8006085C(S8006085C *arg0, S_fn_8006085C_arg1 *arg1) {
-    M2C_UNK fn_803A11D0(void *, void *, void *);
-    f32 fn_803A1194(void *);
-    void fn_803A12B0(void *, void *, f32);
+    M2C_UNK IzVec_Add(void *, void *, void *);
+    f32 IzVec_Length(void *);
+    void IzVec_Scale(void *, void *, f32);
     
     Vec4_80048EF0 sp78, sp68, sp58, sp48, sp38, sp28, sp18, sp8;
     f32 r;
     f32 xmin, ymin, zmin, zmax, ymax, xmax;
 
-    fn_803A11D0(&sp38, &arg1->f10, &arg1->f20);
+    IzVec_Add(&sp38, &arg1->f10, &arg1->f20);
     sp48 = sp38;
-    fn_803A11D0(&sp28, &sp48, &arg1->f30);
+    IzVec_Add(&sp28, &sp48, &arg1->f30);
     sp58 = sp28;
-    fn_803A12B0(&sp18, &sp58, 0.5f);
+    IzVec_Scale(&sp18, &sp58, 0.5f);
     sp78 = sp18;
-    fn_803A11D0(&sp8, arg1, &sp78);
+    IzVec_Add(&sp8, arg1, &sp78);
     sp68 = sp8;
-    r = fn_803A1194(&sp78);
+    r = IzVec_Length(&sp78);
     zmin = sp68.z - r;
     ymin = sp68.y - r;
     xmin = sp68.x - r;
@@ -257,19 +257,19 @@ s32 fn_80060A8C(void *a, void *b) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_80060A94(S80060A94 *arg0, void *arg1) {
-M2C_UNK fn_803A11D0(void *, void *, void *);
-void fn_803A12B0(void *,void *,f32);
+M2C_UNK IzVec_Add(void *, void *, void *);
+void IzVec_Scale(void *,void *,f32);
 
 Vec4_80048EF0 sp68, sp58, sp48, sp38, sp28, sp18, sp8;
-fn_803A11D0(&sp38,&arg0->f10,arg0);
+IzVec_Add(&sp38,&arg0->f10,arg0);
 sp28=sp38;
-fn_803A12B0(&sp48,&sp28,0.5f);
+IzVec_Scale(&sp48,&sp28,0.5f);
 sp18=sp48;
 sp68.x=sp18.x;
 sp68.y=sp18.y;
 sp68.z=sp18.z;
 sp68.w=sp18.w;
-fn_803A1240(&sp8,arg1,&sp68);
+IzVec_Sub(&sp8,arg1,&sp68);
 sp58=sp8;
 arg0->f0+=sp58.x;
 arg0->f4+=sp58.y;
@@ -294,19 +294,19 @@ void *fn_80060BCC(Obj803E70D0 *arg0) {
 
 void *fn_80060C20(void *arg0, s32 arg1) {
     M2C_UNK fn_800617C8(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         fn_800617C8(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     M2C_UNK fn_800617C8(void *, s32);
     M2C_UNK fn_80060CE8(Obj803E70D0 *arg0);
     
@@ -320,14 +320,14 @@ void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
             fn_800617C8(temp_r3, 0);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     M2C_UNK fn_800617C8(void *, s32);
     S80060C20 *e;
     S80060C20 *next;
@@ -337,7 +337,7 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
         next = e->f88;
         if (e != NULL) {
             fn_800617C8(e, 0);
-            fn_8000D810(e);
+            GnkDelete(e);
         }
         e = next;
     }
@@ -346,12 +346,12 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
 }
 
 void *fn_80060D60(Obj803E70D0 *arg0) {
-    s32 fn_8000D760(s32);
+    s32 GnkNew(s32);
     M2C_UNK fn_80061720(void *);
     S80060D60_var_r31 *var_r31;
 
     if (((s32)arg0->fAC & 4) && arg0->fA4 != NULL) {
-        var_r31 = (S80060D60_var_r31 *)fn_8000D760(0x8C);
+        var_r31 = (S80060D60_var_r31 *)GnkNew(0x8C);
         if (var_r31 != NULL) {
             fn_80061720(var_r31);
         }
@@ -423,7 +423,7 @@ void *fn_80060E50(Obj803E70D0 *arg0) {
  }
  }
  if(old&&old!=result) {
- if(result) {if(result) {fn_800617C8(result,0);fn_8000D810(result);}}
+ if(result) {if(result) {fn_800617C8(result,0);GnkDelete(result);}}
  old->f88=0;
  }
  fn_8035F194(old1);fn_8035F18C(old2);return 0;

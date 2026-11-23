@@ -2,21 +2,21 @@
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/S8036A1C8.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8036A1C0: first parameter of fn_8036A1C0 */
+/* S8036A1C0: first parameter of HyLightMotion_SetFrame */
 #define S8036A1C0_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
 typedef struct S8036A1C0 { S8036A1C0_MEMBERS } S8036A1C0;
-/* S8036A3C8: first parameter of fn_8036A3C8 */
+/* S8036A3C8: first parameter of HyMatrixStack_Pop */
 #define S8036A3C8_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
     u8 p20[0x4]; \
     s32 f24;
 typedef struct S8036A3C8 { S8036A3C8_MEMBERS } S8036A3C8;
-/* Obj80438C60: vtable lbl_80438C60 (auto/text_8036A04C.c); ctor/dtor fn_8036A2AC; base Obj803DF4E0 */
+/* Obj80438C60: vtable HyMatrixStack_vtbl (auto/text_8036A04C.c); ctor/dtor HyMatrixStack_dtor; base Obj803DF4E0 */
 #define Obj80438C60_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj80438C60 { Obj80438C60_MEMBERS } Obj80438C60;
@@ -147,21 +147,21 @@ const char lbl_803D9C9C[21] = "Bad Texture Surface.";
 const char lbl_803D9CB8[24] = "Texture capture failed.";
 const char lbl_803D9CD0[26] = "Not implemented function.";
 
-extern void fn_8035DF6C();
-extern void fn_8035DF74();
-extern void fn_8035F48C();
-void * fn_8036A0EC(Obj80438C40 *arg0, s32 arg1);
+extern void HyBase_GetSubType();
+extern void HyBase_GetType();
+extern void HyBase_Release();
+void * HyLightMotion_dtor(HyLightMotion *arg0, s32 arg1);
 void fn_8036A168(void);
 void fn_8036A16C(void);
-void * fn_8036A2AC(Obj80438C60 *arg0, s32 arg1);
-void *lbl_80438C40[8] = {
-    0, 0, &fn_8036A0EC, &fn_8036A168,
-    &fn_8036A16C, &fn_8035F48C, &fn_8035DF74, &fn_8035DF6C
+void * HyMatrixStack_dtor(Obj80438C60 *arg0, s32 arg1);
+void *HyLightMotion_vtbl[8] = {
+    0, 0, &HyLightMotion_dtor, &fn_8036A168,
+    &fn_8036A16C, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
-void *lbl_80438C60[4] = {
-    0, 0, &fn_8036A2AC, 0
+void *HyMatrixStack_vtbl[4] = {
+    0, 0, &HyMatrixStack_dtor, 0
 };
-s32 lbl_80438C70[360] = {
+s32 HyErrorMessages[360] = {
     1, (s32) lbl_803D8F58, 0,
     2, (s32) lbl_803D8F7C, 0,
     3, (s32) lbl_803D8F9C, 0,
@@ -332,28 +332,28 @@ typedef struct EsabPool {
     s32 used;
 } EsabPool;
 
-M2C_UNK fn_8036A57C(s32, s32);
+M2C_UNK HyError(s32, s32);
 
-void fn_8037D0E8(s32, s32);
+void IzFree(s32, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-void *fn_8036A04C(Obj80438C40 *arg0, s32 arg1) {
-    M2C_UNK fn_8035F2E4(void *, s32);
-    void fn_8036A170(Obj80438C40 *);
+void *HyLightMotion_ctor(HyLightMotion *arg0, s32 arg1) {
+    M2C_UNK HyBase_ctor(void *, s32);
+    void HyLightMotion_Init(HyLightMotion *);
     s32 fn_803882DC(void *, s32);
-    M2C_UNK fn_8036A57C(s32, s32);
-    extern void *lbl_80438C40[];
+    M2C_UNK HyError(s32, s32);
+    extern void *HyLightMotion_vtbl[];
 
-    fn_8035F2E4(arg0, arg1);
-    arg0->f10 = lbl_80438C40;
-    fn_8036A170(arg0);
+    HyBase_ctor(arg0, arg1);
+    arg0->f10 = HyLightMotion_vtbl;
+    HyLightMotion_Init(arg0);
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
     if (fn_803882DC((u8 *)&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
-        fn_8036A57C(3, 0x4E);
+        HyError(3, 0x4E);
         return arg0;
     }
     arg0->f1C = 0;
@@ -361,20 +361,20 @@ void *fn_8036A04C(Obj80438C40 *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_8036A0EC(Obj80438C40 *arg0, s32 arg1) {
+void *HyLightMotion_dtor(HyLightMotion *arg0, s32 arg1) {
     M2C_UNK fn_80388408(void *);
-    M2C_UNK fn_8035F3D4(void *, s32);
-    M2C_UNK fn_8000D810(void *);
-    extern void *lbl_80438C40[];
+    M2C_UNK HyBase_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
+    extern void *HyLightMotion_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80438C40;
+        arg0->f10 = HyLightMotion_vtbl;
         if (((s32)arg0->f4) & 0x20000000) {
             fn_80388408((s8 *)&arg0->f3C);
         }
-        fn_8035F3D4(arg0, 0);
+        HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -388,9 +388,9 @@ void fn_8036A16C(void) {
 
 }
 
-void fn_8036A170(Obj80438C40 *arg0);
+void HyLightMotion_Init(HyLightMotion *arg0);
 
-void fn_8036A170(Obj80438C40 *arg0) {
+void HyLightMotion_Init(HyLightMotion *arg0) {
     M2C_UNK fn_803882CC(void *);
     extern const f32 lbl_805756E8;
 
@@ -400,29 +400,29 @@ void fn_8036A170(Obj80438C40 *arg0) {
     arg0->f44 = lbl_805756E8;
 }
 
-void fn_8036A1C0(S8036A1C0 *arg0, f32 farg0) {
+void HyLightMotion_SetFrame(S8036A1C0 *arg0, f32 farg0) {
     arg0->f44 = farg0;
 }
 
-f32 fn_8036A1C8(S8036A1C8 *arg0) {
+f32 HyLightMotion_GetFrame(S8036A1C8 *arg0) {
     return arg0->f44;
 }
 
-EsabPool *fn_8036A1D0(EsabPool *arg0, s32 arg1, s32 arg2) {
-    extern void *lbl_80438C60[];
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037CF7C(s32, s32);
-    void fn_8039E28C(u8 *);
+EsabPool *HyMatrixStack_ctor(EsabPool *arg0, s32 arg1, s32 arg2) {
+    extern void *HyMatrixStack_vtbl[];
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzMalloc(s32, s32);
+    void IzMtx_Identity(u8 *);
 
     arg0->magic = 0x45534142;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
     arg0->unkC = 0;
-    arg0->table = (u8 *)lbl_80438C60;
+    arg0->table = (u8 *)HyMatrixStack_vtbl;
     if (arg2 != 0) {
-        arg0->buf = (u8 *)fn_8037D2CC(arg2, arg1 * 0x30, 0);
+        arg0->buf = (u8 *)IzHeap_Alloc(arg2, arg1 * 0x30, 0);
     } else {
-        arg0->buf = fn_8037CF7C(arg1 * 0x30, 0);
+        arg0->buf = IzMalloc(arg1 * 0x30, 0);
     }
     if (arg0->buf == NULL) {
         arg0->heap = 0;
@@ -435,61 +435,61 @@ EsabPool *fn_8036A1D0(EsabPool *arg0, s32 arg1, s32 arg2) {
     arg0->count = arg1;
     arg0->used = 0;
     arg0->cur = arg0->buf;
-    fn_8039E28C(arg0->buf);
+    IzMtx_Identity(arg0->buf);
     return arg0;
 }
 
-void *fn_8036A2AC(Obj80438C60 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    void fn_8037D0E8(s32, s32);
-    M2C_UNK fn_8037D388(s32, s32, s32);
-    extern void *lbl_80438C60[];
-    extern u8 lbl_803DF4E0[];
+void *HyMatrixStack_dtor(Obj80438C60 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    void IzFree(s32, s32);
+    M2C_UNK IzHeap_Free(s32, s32, s32);
+    extern void *HyMatrixStack_vtbl[];
+    extern u8 IzBase_vtbl[];
     s32 temp_r4;
 
     if (arg0 != NULL) {
         temp_r4 = ((s32)arg0->f18);
-        arg0->f10 = lbl_80438C60;
+        arg0->f10 = HyMatrixStack_vtbl;
         if (temp_r4 != 0) {
             if (((s32)arg0->f14) != 0) {
-                fn_8037D388(((s32)arg0->f14), temp_r4, 0);
+                IzHeap_Free(((s32)arg0->f14), temp_r4, 0);
             } else {
-                fn_8037D0E8(temp_r4, 0);
+                IzFree(temp_r4, 0);
             }
         }
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_8036A358(Obj80438C40 *arg0) {
-    M2C_UNK fn_8036A57C(s32, s32);
-    M2C_UNK fn_8039E270(s32, s32);
+s32 HyMatrixStack_Push(HyLightMotion *arg0) {
+    M2C_UNK HyError(s32, s32);
+    M2C_UNK IzMtx_Copy(s32, s32);
 
     if (arg0->f24 >= arg0->f20) {
-        fn_8036A57C(3, 0x52);
+        HyError(3, 0x52);
         return 0;
     }
-    fn_8039E270(arg0->f1C + 0x30, arg0->f1C);
+    IzMtx_Copy(arg0->f1C + 0x30, arg0->f1C);
     arg0->f1C += 0x30;
     arg0->f24 += 1;
     return arg0->f1C;
 }
 
-s32 fn_8036A3C8(S8036A3C8 *arg0) {
-    M2C_UNK fn_8036A57C(M2C_UNK, M2C_UNK);
+s32 HyMatrixStack_Pop(S8036A3C8 *arg0) {
+    M2C_UNK HyError(M2C_UNK, M2C_UNK);
     s32 temp_r0;
     s32 temp_r5;
 
     temp_r5 = arg0->f24;
     if (temp_r5 <= 0) {
-        fn_8036A57C(3, 0x53);
+        HyError(3, 0x53);
         return 0;
     }
     arg0->f24 = (s32) (temp_r5 - 1);
@@ -506,36 +506,36 @@ static inline void clearHashBuckets(s32 *table) {
     }
 }
 
-void fn_8036A41C(void) {
-    extern s32 lbl_8050D200[32];
-    extern s32 lbl_80438C70[];
-    extern s32 lbl_805709E0;
+void HyError_InitSystem(void) {
+    extern s32 gHyErrorBuckets[32];
+    extern s32 HyErrorMessages[];
+    extern s32 gHyErrorLevel;
     s32 i;
     s32 idx;
 
-    clearHashBuckets(lbl_8050D200);
-    for (i = 0; lbl_80438C70[i * 3] != 0x78; i++) {
-        idx = lbl_80438C70[i * 3] % 32;
-        lbl_80438C70[i * 3 + 2] = lbl_8050D200[idx];
-        lbl_8050D200[idx] = (s32) &lbl_80438C70[i * 3];
+    clearHashBuckets(gHyErrorBuckets);
+    for (i = 0; HyErrorMessages[i * 3] != 0x78; i++) {
+        idx = HyErrorMessages[i * 3] % 32;
+        HyErrorMessages[i * 3 + 2] = gHyErrorBuckets[idx];
+        gHyErrorBuckets[idx] = (s32) &HyErrorMessages[i * 3];
     }
-    lbl_805709E0 = 3;
+    gHyErrorLevel = 3;
 }
 
-void fn_8036A4F0(void) {
-    extern s32 lbl_8050D200[32];
+void HyError_ExitSystem(void) {
+    extern s32 gHyErrorBuckets[32];
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        lbl_8050D200[i] = 0;
+        gHyErrorBuckets[i] = 0;
     }
 }
 
-M2C_UNK fn_8036A57C(s32 arg0, s32 arg1) {
-    extern s32 lbl_8050D200[32];
+M2C_UNK HyError(s32 arg0, s32 arg1) {
+    extern s32 gHyErrorBuckets[32];
     T_fn_8036A57C_p *p;
 
-    for (p = (void *) lbl_8050D200[arg1 % 32]; p != NULL; p = p->f8) {
+    for (p = (void *) gHyErrorBuckets[arg1 % 32]; p != NULL; p = p->f8) {
         if (p->f0 == arg1) {
             break;
         }
@@ -543,14 +543,14 @@ M2C_UNK fn_8036A57C(s32 arg0, s32 arg1) {
     return (M2C_UNK) p;
 }
 
-M2C_UNK fn_8035F3D4(void *, s32);
+M2C_UNK HyBase_dtor(void *, s32);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
-M2C_UNK fn_8037D2CC(s32,s32,s32);
+void *IzMalloc(s32,s32);
+M2C_UNK IzHeap_Alloc(s32,s32,s32);
 
-M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2);
+M2C_UNK IzHeap_Free(s32 arg0, s32 arg1, s32 arg2);
 
 #pragma push
 
@@ -559,6 +559,6 @@ M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2);
 #pragma force_active on
 const f32 lbl_805756E8 = 0.0f;  /* 0x805756E8 */
 
-s32 lbl_805709E0 = 0;  /* 0x805709E0 */
+s32 gHyErrorLevel = 0;  /* 0x805709E0 */
 
-s32 lbl_8050D200[32] = {0};  /* 0x8050D200 */
+s32 gHyErrorBuckets[32] = {0};  /* 0x8050D200 */

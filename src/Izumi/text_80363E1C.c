@@ -1,7 +1,7 @@
 /* Functions from 0x80363E1C to 0x80366F68, a part of text_80361024.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80438A40.h"
-#include "cls/Obj80439390.h"
+#include "cls/HyBase.h"
+#include "cls/HyTexUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80439330_f3C Obj80439330_f3C;
@@ -12,7 +12,7 @@ typedef struct T_fn_80364CC4_temp T_fn_80364CC4_temp;
 typedef struct T_fn_80365220_arg1 T_fn_80365220_arg1;
 typedef struct T_fn_80365934_arg1 T_fn_80365934_arg1;
 typedef struct T_fn_803650D4_self T_fn_803650D4_self;
-typedef struct Obj80438AF8 {
+typedef struct HyFont {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x8];
@@ -47,16 +47,16 @@ typedef struct Obj80438AF8 {
     s32 fE34;
     s32 fE38;
     union { u8 *fE3C; void *fE3C_1; s32 fE3C_2; };
-    union { s32 fE40; struct Obj80439330 *fE40_1; };
-    union { s32 fE44; struct T_fn_80364CC4_temp *fE44_1; struct Obj80439330 *fE44_2; void *fE44_3; };
-    union { s32 fE48; void *fE48_1; struct Obj80439330 *fE48_2; };
+    union { s32 fE40; struct HyTexSurface *fE40_1; };
+    union { s32 fE44; struct T_fn_80364CC4_temp *fE44_1; struct HyTexSurface *fE44_2; void *fE44_3; };
+    union { s32 fE48; void *fE48_1; struct HyTexSurface *fE48_2; };
     union { void *fE4C; s32 fE4C_1; };
     union { void *fE50; s32 fE50_1; };
     s16 fE54;
     union { u16 fE56; s16 fE56_1; };
     f32 fE58;
     f32 fE5C;
-} Obj80438AF8;
+} HyFont;
 #define Obj80439330_f3C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -91,7 +91,7 @@ struct T_fn_80364104_arg0 { T_fn_80364104_arg0_MEMBERS };
 struct T_fn_80364164_arg0 { T_fn_80364164_arg0_MEMBERS };
 #define T_fn_80364CC4_temp_MEMBERS \
     u8 p0[0x3C]; \
-    struct Obj80439390 *f3C;
+    struct HyTexUnit *f3C;
 struct T_fn_80364CC4_temp { T_fn_80364CC4_temp_MEMBERS };
 #define T_fn_80365220_arg1_MEMBERS \
     u32 f0; \
@@ -154,69 +154,69 @@ struct Slot3Obj : ObjBase {
 
 #pragma cplusplus reset
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
-s32 fn_80363DDC(s32 arg0);
+s32 HyRoundUpPow2(s32 arg0);
 
-void *fn_80363E1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3,T_fn_80365220_arg1 *arg4) {
-    extern void *lbl_805709B0;
-    extern s32 lbl_805709B4;
-    s32 fn_8000D760(s32);
-    void *fn_80363FCC(Obj80438AF8 *, s32, s32, s32, s32, T_fn_80365220_arg1 *);
-    Obj80438AF8 *obj;
+void *HyFont_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3,T_fn_80365220_arg1 *arg4) {
+    extern void *gHyFont;
+    extern s32 gHyFontReady;
+    s32 GnkNew(s32);
+    void *HyFont_ctor(HyFont *, s32, s32, s32, s32, T_fn_80365220_arg1 *);
+    HyFont *obj;
 
-    if (lbl_805709B0 == NULL) {
-        obj = (void *)fn_8000D760(0xE60);
+    if (gHyFont == NULL) {
+        obj = (void *)GnkNew(0xE60);
         if (obj != NULL) {
-            obj = fn_80363FCC(obj, arg0, arg1, arg2, arg3, arg4);
+            obj = HyFont_ctor(obj, arg0, arg1, arg2, arg3, arg4);
         }
-        lbl_805709B0 = obj;
+        gHyFont = obj;
         if (obj->f4 & 0x20000000) {
-            lbl_805709B4 = (s32)obj;
+            gHyFontReady = (s32)obj;
         }
     }
-    return lbl_805709B0;
+    return gHyFont;
 }
 
 #pragma cplusplus on
-extern "C" void fn_80363EA0(void) {
-    extern void *lbl_805709B0;
-    extern s32 lbl_805709B4;
+extern "C" void HyFont_Destroy(void) {
+    extern void *gHyFont;
+    extern s32 gHyFontReady;
 
-    if (lbl_805709B0 != 0) {
-        delete (DelObj *)lbl_805709B0;
-        lbl_805709B0 = 0;
-        lbl_805709B4 = 0;
+    if (gHyFont != 0) {
+        delete (DelObj *)gHyFont;
+        gHyFont = 0;
+        gHyFontReady = 0;
     }
 }
 #pragma cplusplus reset
 
-s32 fn_80363EEC(void) {
-    extern s32 lbl_805709B4;
-    return lbl_805709B4;
+s32 HyFont_Get(void) {
+    extern s32 gHyFontReady;
+    return gHyFontReady;
 }
 
-s32 fn_80363EF4(void) {
-    void fn_80364CC4(Obj80438AF8 *);
+s32 HyFont_Reload(void) {
+    void HyFont_ReloadCacheTexture(HyFont *);
     void *obj;
 
-    obj = (void *) fn_80363EEC();
+    obj = (void *) HyFont_Get();
     if (obj == NULL) {
         return 0;
     }
-    fn_80364CC4(obj);
+    HyFont_ReloadCacheTexture(obj);
     return 1;
 }
 
-s32 fn_80363F2C(void) {
-    M2C_UNK fn_8036722C();
+s32 HyFont_NextFrame(void) {
+    M2C_UNK HyGlyphCache_NextFrame();
 
-    if (fn_80363EEC() == 0) {
+    if (HyFont_Get() == 0) {
         return 0;
     }
-    fn_8036722C();
+    HyGlyphCache_NextFrame();
     return 1;
 }
 
@@ -251,17 +251,17 @@ const s32 lbl_80575688 = 0x00030507;  /* 0x80575688 */
 const s32 lbl_8057568C = 0x090B0D0F;  /* 0x8057568C */
 #pragma pop
 
-void * fn_80363FCC(Obj80438AF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, T_fn_80365220_arg1 *arg5);
+void * HyFont_ctor(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, T_fn_80365220_arg1 *arg5);
 
-void *fn_80363FCC(Obj80438AF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn_80365220_arg1 *arg5) {
-    Obj80438AF8 *self = arg0;
-    s32 fn_80364318(Obj80438AF8 *, s32, s32, s32, s32, T_fn_80365220_arg1 *);
-    void fn_803648C0(Obj80438AF8 *);
-    void fn_8036491C(Obj80438AF8 *, s32);
-    void fn_80366F68(void *);
-    extern void *lbl_80438AF8[4];
-    fn_80366F68(arg0);
-    self->f10 = ((u8 *)lbl_80438AF8);
+void *HyFont_ctor(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn_80365220_arg1 *arg5) {
+    HyFont *self = arg0;
+    s32 HyFont_Setup(HyFont *, s32, s32, s32, s32, T_fn_80365220_arg1 *);
+    void HyFont_CreatePalette(HyFont *);
+    void HyFont_SetPalette(HyFont *, s32);
+    void HyGlyphCache_ctor(void *);
+    extern void *HyFont_vtbl[4];
+    HyGlyphCache_ctor(arg0);
+    self->f10 = ((u8 *)HyFont_vtbl);
     self->fD98 = 0;
     self->fDC4 = 0;
     self->fDC0 = 0;
@@ -298,112 +298,112 @@ void *fn_80363FCC(Obj80438AF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn
     self->fE54 = 0;
     self->fE58 = 1.0f;
     self->fE5C = 1.0f;
-    if (fn_80364318(arg0, arg1, arg2, arg3, arg4, arg5)) {
-        fn_803648C0(arg0);
-        fn_8036491C(arg0, 0);
+    if (HyFont_Setup(arg0, arg1, arg2, arg3, arg4, arg5)) {
+        HyFont_CreatePalette(arg0);
+        HyFont_SetPalette(arg0, 0);
         self->f4 |= 0x20000000;
     }
     return arg0;
 }
 
-void *fn_80364104(T_fn_80364104_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803DF4E0[];
+void *HyGlyphCache_dtor(T_fn_80364104_arg0 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 #pragma cplusplus on
-extern "C" void fn_8037D0E8(void *, s32);
-extern "C" void *fn_80364164(T_fn_80364164_arg0 *arg0, s32 arg1) {
-extern void *lbl_80438AF8[4];
-extern u8 lbl_803DF4E0[];
+extern "C" void IzFree(void *, s32);
+extern "C" void *HyFont_dtor(T_fn_80364164_arg0 *arg0, s32 arg1) {
+extern void *HyFont_vtbl[4];
+extern u8 IzBase_vtbl[];
 Slot3Obj *q;
 if(arg0) {
 q=(Slot3Obj *)arg0->fE40;
-arg0->f10=((u8 *)lbl_80438AF8);
+arg0->f10=((u8 *)HyFont_vtbl);
 if(q) { q->slot3(); arg0->fE40=0; }
 q=(Slot3Obj *)arg0->fE44; if(q) { q->slot3(); arg0->fE44=0; }
 q=(Slot3Obj *)arg0->fE48; if(q) { q->slot3(); arg0->fE48=0; }
-if(arg0->fE38) { fn_8037D0E8(arg0->fE38,0); arg0->fE38=0; }
-if(arg0->fE3C) { fn_8037D0E8(arg0->fE3C,0); arg0->fE3C=0; }
-if(arg0->fDB4) { fn_8037D0E8(arg0->fDB4,0); arg0->fDB4=0; }
-if(arg0->fDB8) { fn_8037D0E8(arg0->fDB8,0); arg0->fDB8=0; }
-if(arg0->fDBC) { fn_8037D0E8(arg0->fDBC,0); arg0->fDBC=0; }
-if(arg0->fE4C) { fn_8037D0E8(arg0->fE4C,0); arg0->fE4C=0; }
-if(arg0->fE50) { fn_8037D0E8(arg0->fE50,0); arg0->fE50=0; }
-if(arg0) { if(arg0) { arg0->f10=lbl_803DF4E0; arg0->f0=0x44414544; } } if(arg1>0) fn_8000D810(arg0); } return arg0; }
+if(arg0->fE38) { IzFree(arg0->fE38,0); arg0->fE38=0; }
+if(arg0->fE3C) { IzFree(arg0->fE3C,0); arg0->fE3C=0; }
+if(arg0->fDB4) { IzFree(arg0->fDB4,0); arg0->fDB4=0; }
+if(arg0->fDB8) { IzFree(arg0->fDB8,0); arg0->fDB8=0; }
+if(arg0->fDBC) { IzFree(arg0->fDBC,0); arg0->fDBC=0; }
+if(arg0->fE4C) { IzFree(arg0->fE4C,0); arg0->fE4C=0; }
+if(arg0->fE50) { IzFree(arg0->fE50,0); arg0->fE50=0; }
+if(arg0) { if(arg0) { arg0->f10=IzBase_vtbl; arg0->f0=0x44414544; } } if(arg1>0) GnkDelete(arg0); } return arg0; }
 #pragma cplusplus reset
 
-s32 fn_80364318(Obj80438AF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, T_fn_80365220_arg1 *arg5);
+s32 HyFont_Setup(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, T_fn_80365220_arg1 *arg5);
 
-s32 fn_80364318(Obj80438AF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn_80365220_arg1 *arg5) {
-    M2C_UNK fn_803643B4(Obj80438AF8 *);
-    M2C_UNK fn_803647B0(Obj80438AF8 *);
-    M2C_UNK fn_80364E7C();
-    s32 fn_80364F88();
-    M2C_UNK fn_803650D4(T_fn_803650D4_self *, s32, s32);
-    M2C_UNK fn_80365220(Obj80438AF8 *, T_fn_80365220_arg1 *);
-    fn_80364E7C();
-    fn_80365220(arg0, arg5);
-    fn_80364F88(arg0, arg2);
-    fn_803650D4((T_fn_803650D4_self *)arg0, arg3, arg4);
+s32 HyFont_Setup(HyFont *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,T_fn_80365220_arg1 *arg5) {
+    M2C_UNK HyFont_BuildAsciiTexture(HyFont *);
+    M2C_UNK HyFont_CreateCacheTexture(HyFont *);
+    M2C_UNK HyFont_ParseAsciiHeader();
+    s32 HyFont_ParseKanjiHeader();
+    M2C_UNK HyFont_ParseCodeTable(T_fn_803650D4_self *, s32, s32);
+    M2C_UNK HyFont_ParseWidthTable(HyFont *, T_fn_80365220_arg1 *);
+    HyFont_ParseAsciiHeader();
+    HyFont_ParseWidthTable(arg0, arg5);
+    HyFont_ParseKanjiHeader(arg0, arg2);
+    HyFont_ParseCodeTable((T_fn_803650D4_self *)arg0, arg3, arg4);
     if (arg1 != 0) {
-        fn_803643B4(arg0);
+        HyFont_BuildAsciiTexture(arg0);
     }
     if ((arg2 != 0) || ((arg3 != 0) && (arg4 != 0))) {
-        fn_803647B0(arg0);
+        HyFont_CreateCacheTexture(arg0);
     }
     return 1;
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_803643B4(Obj80438AF8 *arg0) {
-s32 fn_80363DDC(s32);
-M2C_UNK fn_8037EEDC(void*,s32,s32);
-void fn_803648C0(Obj80438AF8 *);
-s32 fn_80365758(Obj80438AF8 *); s32 fn_80365460(Obj80438AF8 *);
-void fn_80365474(Obj80438AF8 *,u8*,s32,u32,u32,u8*,s32,s32,u32);
-s32 fn_80365744(void*,s32,s32,s32,s32);
-s32 fn_8000D760(s32);
-void *fn_80370B34(void*,s32,s32,u32,s32,s32,s32);
-void *fn_8037CF7C(s32,s32); void fn_8037D0E8(void*,s32);
-M2C_UNK fn_803744FC(s32,s32);
+extern "C" s32 HyFont_BuildAsciiTexture(HyFont *arg0) {
+s32 HyRoundUpPow2(s32);
+M2C_UNK IzMemSet(void*,s32,s32);
+void HyFont_CreatePalette(HyFont *);
+s32 HyFont_IsExtendedAscii(HyFont *); s32 HyFont_IsProportional(HyFont *);
+void HyFont_BlitGlyph(HyFont *,u8*,s32,u32,u32,u8*,s32,s32,u32);
+s32 HyFont_NextGlyphData(void*,s32,s32,s32,s32);
+s32 GnkNew(s32);
+void *HyTexSurface_ctor2(void*,s32,s32,u32,s32,s32,s32);
+void *IzMalloc(s32,s32); void IzFree(void*,s32);
+M2C_UNK HyTexUnit_SetPalette(s32,s32);
 FontAtlas643B4 *self=(FontAtlas643B4*)arg0;
 s32 rows,i; s32 offset,count; u8 *src; s32 x,y,j,step; s32 rounded; f32 width,height; s32 bytes; FontAtlas643B4_texture *obj;
 if(!self->data)return 0;
 if(self->texture)return 0;
 if(self->pixels)return 0;
-if(fn_80365758(arg0)){rows=13;count=224;}else{rows=6;count=96;}
-if(!fn_80365460(arg0)) self->atlasHeight=(self->height*rows+127)&0xff80;
+if(HyFont_IsExtendedAscii(arg0)){rows=13;count=224;}else{rows=6;count=96;}
+if(!HyFont_IsProportional(arg0)) self->atlasHeight=(self->height*rows+127)&0xff80;
 else { s32 xx,yy,w,h,j; yy=0;xx=0;j=0;h=self->height+1;
 for(;j<count;j++){w=self->widths[j]+1;if(xx+w>self->atlasWidth){xx=0;yy+=h;}xx+=w;}
 yy+=h;self->atlasHeight=yy;
 }
-rounded=fn_80363DDC(self->atlasHeight);
+rounded=HyRoundUpPow2(self->atlasHeight);
 width=(f32)(u32)self->atlasWidth;
 self->atlasHeight=rounded;
 self->scaleX=1.0f/width;
-height=(f32)fn_80363DDC((u16)rounded);
+height=(f32)HyRoundUpPow2((u16)rounded);
 bytes=self->atlasWidth*self->atlasHeight/2;
 self->scaleY=1.0f/height;
-self->pixels=(u8*)fn_8037CF7C(bytes,0);
+self->pixels=(u8*)IzMalloc(bytes,0);
 if(!self->pixels)return 0;
-fn_8037EEDC(self->pixels,0,self->atlasWidth*self->atlasHeight/2);
+IzMemSet(self->pixels,0,self->atlasWidth*self->atlasHeight/2);
 src=self->data+32;
-if(!fn_80365460(arg0)) {
+if(!HyFont_IsProportional(arg0)) {
 for(i=0;i<count;i++){
-fn_80365474(arg0,src,self->mode,self->width,self->height,self->pixels,self->width*(i%16),self->height*(i/16),0);
-src=(u8*)fn_80365744((void*)arg0,(s32)src,self->mode,self->width,self->height);
+HyFont_BlitGlyph(arg0,src,self->mode,self->width,self->height,self->pixels,self->width*(i%16),self->height*(i/16),0);
+src=(u8*)HyFont_NextGlyphData((void*)arg0,(s32)src,self->mode,self->width,self->height);
 }
 } else {
 x=0;y=0;j=0;offset=0;
@@ -413,91 +413,91 @@ s32 h=self->height+1;step=widths[j]+1;
 if(x+step>self->atlasWidth){x=0;y+=h;}
 uv[0]=(f32)x*self->scaleX;uv[1]=(f32)y*self->scaleY;
 uv[2]=self->scaleX*(f32)(x+widths[j]);uv[3]=self->scaleY*(f32)(y+self->height);
-fn_80365474(arg0,src,self->mode,self->width,self->height,self->pixels,x,y,widths[j]);
-src=(u8*)fn_80365744((void*)arg0,(s32)src,self->mode,self->width,self->height);x+=step;
+HyFont_BlitGlyph(arg0,src,self->mode,self->width,self->height,self->pixels,x,y,widths[j]);
+src=(u8*)HyFont_NextGlyphData((void*)arg0,(s32)src,self->mode,self->width,self->height);x+=step;
 }
 }
-obj=(FontAtlas643B4_texture *)fn_8000D760(64);
-if(obj)obj=(FontAtlas643B4_texture *)(fn_80370B34(obj,self->atlasWidth,self->atlasHeight,0x2800,(s32)self->pixels,0,0));
+obj=(FontAtlas643B4_texture *)GnkNew(64);
+if(obj)obj=(FontAtlas643B4_texture *)(HyTexSurface_ctor2(obj,self->atlasWidth,self->atlasHeight,0x2800,(s32)self->pixels,0,0));
 self->texture=obj;
-if(!obj){fn_8037D0E8(self->pixels,0);return 0;}
-fn_803648C0(arg0);
-fn_803744FC(self->texture->f3C,self->material);
+if(!obj){IzFree(self->pixels,0);return 0;}
+HyFont_CreatePalette(arg0);
+HyTexUnit_SetPalette(self->texture->f3C,self->material);
 self->active=1;return 1;
 }
-extern "C" void *fn_80370B34(void *, s32, s32, u32, s32, s32, s32);
-extern "C" void *fn_8037CF7C(s32, s32);
-extern "C" M2C_UNK fn_8037EEDC(void *, s32, s32);
-extern "C" void fn_803648C0(Obj80438AF8 *);
-extern "C" M2C_UNK fn_803744FC(s32, s32);
-extern "C" s32 fn_803647B0(Obj80438AF8 *arg0) {
+extern "C" void *HyTexSurface_ctor2(void *, s32, s32, u32, s32, s32, s32);
+extern "C" void *IzMalloc(s32, s32);
+extern "C" M2C_UNK IzMemSet(void *, s32, s32);
+extern "C" void HyFont_CreatePalette(HyFont *);
+extern "C" M2C_UNK HyTexUnit_SetPalette(s32, s32);
+extern "C" s32 HyFont_CreateCacheTexture(HyFont *arg0) {
     void *buf;
     Slot3Obj *obj;
 
     if (arg0->fE3C_2 != 0) {
         return 0;
     }
-    buf = fn_8037CF7C(arg0->fDE6 * arg0->fDE6 / 2, 0);
+    buf = IzMalloc(arg0->fDE6 * arg0->fDE6 / 2, 0);
     arg0->fE3C_2 = (s32)(buf);
     if (buf == NULL) {
         return 0;
     }
-    fn_8037EEDC(buf, 0, arg0->fDE6 * arg0->fDE6 / 2);
+    IzMemSet(buf, 0, arg0->fDE6 * arg0->fDE6 / 2);
     obj = (Slot3Obj *)arg0->fE44_2;
     if (obj != NULL) {
         obj->slot3();
     }
     arg0->fE44_3 = NULL;
-    obj = (Slot3Obj *)fn_8000D760(0x40);
+    obj = (Slot3Obj *)GnkNew(0x40);
     if (obj != NULL) {
-        obj = (Slot3Obj *)fn_80370B34(obj, arg0->fDE6, arg0->fDE6, 0x2800, arg0->fE3C_2, 0, 0);
+        obj = (Slot3Obj *)HyTexSurface_ctor2(obj, arg0->fDE6, arg0->fDE6, 0x2800, arg0->fE3C_2, 0, 0);
     }
     arg0->fE44_3 = obj;
     if (obj == NULL) {
         return 0;
     }
-    fn_803648C0(arg0);
-    fn_803744FC(arg0->fE44_2->f3C, ((s32)arg0->fE48_2));
+    HyFont_CreatePalette(arg0);
+    HyTexUnit_SetPalette(arg0->fE44_2->f3C, ((s32)arg0->fE48_2));
     arg0->fD98 = 1;
     return 1;
 }
 #pragma cplusplus reset
 
-void fn_803648C0(Obj80438AF8 *arg0) {
-    Obj80438AF8 *self = arg0;
-    s32 fn_8000D760(s32);
-    s32 fn_8036C860(s32, s32, s32, u8 *);
-    extern u32 lbl_8050CE00[256];
+void HyFont_CreatePalette(HyFont *arg0) {
+    HyFont *self = arg0;
+    s32 GnkNew(s32);
+    s32 HyPalette_ctor(s32, s32, s32, u8 *);
+    extern u32 gHyFontPalettes[256];
     s32 var_r3;
 
     if (self->fE48 == 0) {
-        var_r3 = fn_8000D760(0x40);
+        var_r3 = GnkNew(0x40);
         if (var_r3 != 0) {
-            var_r3 = fn_8036C860(var_r3, 2, 0x10, ((u8 *)lbl_8050CE00));
+            var_r3 = HyPalette_ctor(var_r3, 2, 0x10, ((u8 *)gHyFontPalettes));
         }
         self->fE48 = var_r3;
     }
 }
 
-void fn_8036491C(Obj80438AF8 *arg0, s32 arg1);
+void HyFont_SetPalette(HyFont *arg0, s32 arg1);
 
-void fn_8036491C(Obj80438AF8 *arg0, s32 arg1) {
-    M2C_UNK fn_8036CDEC();
-    void fn_8037EDD0(s32, s32, s32);
-    extern u32 lbl_8050CE00[256];
-    Obj80439330 *obj;
+void HyFont_SetPalette(HyFont *arg0, s32 arg1) {
+    M2C_UNK HyPaletteUnit_SetColors();
+    void IzMemCopy(s32, s32, s32);
+    extern u32 gHyFontPalettes[256];
+    HyTexSurface *obj;
     Obj80439330_f3C *sub;
 
     obj = arg0->fE48_2;
     if (obj != NULL) {
-        fn_8036CDEC((obj->f3C), ((u8 *)lbl_8050CE00) + (arg1 << 6));
+        HyPaletteUnit_SetColors((obj->f3C), ((u8 *)gHyFontPalettes) + (arg1 << 6));
     }
     obj = arg0->fE40_1;
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
-        fn_8037EDD0((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
+        IzMemCopy((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
         {
-        Obj80439330 *vObj80439330 = (Obj80439330 *)((u8 *)(arg0)->fE40_1);
+        HyTexSurface *vObj80439330 = (HyTexSurface *)((u8 *)(arg0)->fE40_1);
         sub = (Obj80439330_f3C *)(((u8 *)vObj80439330->f3C));
         }
         sub->f4 |= 0x400;
@@ -505,9 +505,9 @@ void fn_8036491C(Obj80438AF8 *arg0, s32 arg1) {
     obj = arg0->fE44_2;
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
-        fn_8037EDD0((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
+        IzMemCopy((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
         {
-        Obj80439330 *vObj804393302 = (Obj80439330 *)((u8 *)(arg0)->fE44_2);
+        HyTexSurface *vObj804393302 = (HyTexSurface *)((u8 *)(arg0)->fE44_2);
         sub = (Obj80439330_f3C *)(((u8 *)vObj804393302->f3C));
         }
         sub->f4 |= 0x400;
@@ -516,10 +516,10 @@ void fn_8036491C(Obj80438AF8 *arg0, s32 arg1) {
 
 #pragma opt_propagation off /* from here to the static initialiser; needed for the target's code (pmin-verified) */
 
-s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
+s32 HyFont_CacheGlyph(void *arg0, s32 arg1, u16 arg2, u32 arg3)
 {
-  u8 *fn_80365348(Obj80438AF8 *, u32);
-  s32 fn_80364CF4(Obj80438AF8 *, u16);
+  u8 *HyFont_FindGlyphHashed(HyFont *, u32);
+  s32 HyFont_FindGlyph(HyFont *, u16);
   u8 fn_80363F84(s32);
   M2C_UNK DCFlushRange(void *, u32);
   u8 *ret;
@@ -533,7 +533,7 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
   s32 shift;
   u8 lo;
   u8 hi;
-  Obj80438AF8 *self;
+  HyFont *self;
   u8 *src;
   u32 off;
   u32 a;
@@ -543,9 +543,9 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
     return 0;
   pixel = 0;
   if (arg3 == 1)
-    ret = fn_80365348(self, arg2);
+    ret = HyFont_FindGlyphHashed(self, arg2);
   else
-    ret = (u8 *) fn_80364CF4(self, arg2);
+    ret = (u8 *) HyFont_FindGlyph(self, arg2);
   if (!ret)
     return 0;
   x = 0;
@@ -612,33 +612,33 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
   return 1;
 }
 
-void fn_80364C90(Obj80438AF8 *arg0, s32 arg1) {
-    s32 fn_8036734C(void *, s32, s32);
+void HyFont_AcquireGlyph(HyFont *arg0, s32 arg1) {
+    s32 HyGlyphCache_Acquire(void *, s32, s32);
 
     if (arg0->fDA0 != 0) {
-        if (fn_8036734C(arg0, arg1, 0) == 0) {
+        if (HyGlyphCache_Acquire(arg0, arg1, 0) == 0) {
             return;
         }
     }
 }
 
-void fn_80364CC4(Obj80438AF8 *arg0);
+void HyFont_ReloadCacheTexture(HyFont *arg0);
 
-void fn_80364CC4(Obj80438AF8 *arg0) {
-    s32 fn_80374204(void *, void *, void *);
+void HyFont_ReloadCacheTexture(HyFont *arg0) {
+    s32 HyTexUnit_Reload(void *, void *, void *);
     T_fn_80364CC4_temp *temp;
 
     if (arg0->fD94 != 0) {
         temp = arg0->fE44_1;
         if (temp != NULL) {
-            fn_80374204(temp->f3C, arg0->fE3C_1, arg0->fE48_1);
+            HyTexUnit_Reload(temp->f3C, arg0->fE3C_1, arg0->fE48_1);
         }
     }
 }
 
-s32 fn_80364CF4(Obj80438AF8 *arg0, u16 code);
+s32 HyFont_FindGlyph(HyFont *arg0, u16 code);
 
-s32 fn_80364CF4(Obj80438AF8 *arg0, u16 code) {
+s32 HyFont_FindGlyph(HyFont *arg0, u16 code) {
 u8 *ret = NULL;
 s32 div;
 s32 size;
@@ -676,20 +676,20 @@ break;
 return (s32)ret;
 }
 
-s32 fn_80364E7C(Obj80438AF8 *arg0,s32 arg1);
+s32 HyFont_ParseAsciiHeader(HyFont *arg0,s32 arg1);
 
-s32 fn_80364E7C(Obj80438AF8 *arg0,s32 arg1) {
-void fn_8037EDD0(s32,s32,s32);
+s32 HyFont_ParseAsciiHeader(HyFont *arg0,s32 arg1) {
+void IzMemCopy(s32,s32,s32);
 u16 a,b;
 u32 d;
 u16 c;
 s32 result;
 if(arg1==0) return 0;
 arg0->fD9C=arg1;
-fn_8037EDD0((s32)&arg0->fDDE,arg1+0x10,2);
-fn_8037EDD0((s32)&arg0->fDDC,arg0->fD9C+0x12,2);
-fn_8037EDD0((s32)&arg0->fDD4,arg0->fD9C+0x1C,4);
-fn_8037EDD0((s32)&arg0->fE56,arg0->fD9C+0xE,2);
+IzMemCopy((s32)&arg0->fDDE,arg1+0x10,2);
+IzMemCopy((s32)&arg0->fDDC,arg0->fD9C+0x12,2);
+IzMemCopy((s32)&arg0->fDD4,arg0->fD9C+0x1C,4);
+IzMemCopy((s32)&arg0->fE56,arg0->fD9C+0xE,2);
 a=arg0->fDDE;
 b=arg0->fDDC;
 d=arg0->fDD4;
@@ -702,19 +702,19 @@ arg0->fDDE=a;
 arg0->fDDC=b;
 arg0->fDD4=d;
 arg0->fE56=c;
-arg0->fDE4=fn_80363DDC(b*16);
+arg0->fDE4=HyRoundUpPow2(b*16);
 arg0->fDE2=arg0->fDDE;
 arg0->fDE0=arg0->fDDC*2;
-result=fn_80363DDC(arg0->fDDC*2);
+result=HyRoundUpPow2(arg0->fDDC*2);
 arg0->fDE8=result;
 arg0->fDE6=result*16;
 return 1;
 }
 
-s32 fn_80364F88(Obj80438AF8 *arg0, s32 arg1);
+s32 HyFont_ParseKanjiHeader(HyFont *arg0, s32 arg1);
 
-s32 fn_80364F88(Obj80438AF8 *arg0, s32 arg1) {
-    void fn_8037EDD0(s32, s32, s32);
+s32 HyFont_ParseKanjiHeader(HyFont *arg0, s32 arg1) {
+    void IzMemCopy(s32, s32, s32);
     u16 a, b;
     u32 c, d, e;
     u16 cb, ca;
@@ -724,11 +724,11 @@ s32 fn_80364F88(Obj80438AF8 *arg0, s32 arg1) {
     if (arg1 == 0)
         return 0;
     arg0->fDA0 = arg1;
-    fn_8037EDD0((s32)&arg0->fDC0, arg1 + 0x14, 4);
-    fn_8037EDD0((s32)&arg0->fDC4, arg0->fDA0 + 0x18, 4);
-    fn_8037EDD0((s32)&arg0->fDE2, arg0->fDA0 + 0x10, 2);
-    fn_8037EDD0((s32)&arg0->fDE0, arg0->fDA0 + 0x12, 2);
-    fn_8037EDD0((s32)&arg0->fDD8, arg0->fDA0 + 0x1C, 4);
+    IzMemCopy((s32)&arg0->fDC0, arg1 + 0x14, 4);
+    IzMemCopy((s32)&arg0->fDC4, arg0->fDA0 + 0x18, 4);
+    IzMemCopy((s32)&arg0->fDE2, arg0->fDA0 + 0x10, 2);
+    IzMemCopy((s32)&arg0->fDE0, arg0->fDA0 + 0x12, 2);
+    IzMemCopy((s32)&arg0->fDD8, arg0->fDA0 + 0x1C, 4);
     a = arg0->fDE2;
     b = arg0->fDE0;
     c = arg0->fDC0;
@@ -746,17 +746,17 @@ s32 fn_80364F88(Obj80438AF8 *arg0, s32 arg1) {
     arg0->fDD8 = we;
     if (cb > ca)
         ca = cb;
-    result = fn_80363DDC(ca);
+    result = HyRoundUpPow2(ca);
     arg0->fDE8 = result;
     arg0->fDE6 = result * 16;
     return 1;
 }
-s32 fn_803650D4(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2);
+s32 HyFont_ParseCodeTable(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2);
 
-s32 fn_803650D4(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2) {
-    Obj80438AF8 *self = (Obj80438AF8 *)arg0;
- void *fn_8037CF7C(s32,s32);
- void fn_8037EDD0(s32,s32,s32);
+s32 HyFont_ParseCodeTable(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2) {
+    HyFont *self = (HyFont *)arg0;
+ void *IzMalloc(s32,s32);
+ void IzMemCopy(s32,s32,s32);
  u32 sp8;
  s32 count;
  s32 offset;
@@ -768,18 +768,18 @@ s32 fn_803650D4(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2) {
  if(arg1==0 || arg2==0) return 0;
  self->fDA4=arg1;
  self->fDA8=arg2;
- fn_8037EDD0((s32)&sp8,arg2+4,4);
+ IzMemCopy((s32)&sp8,arg2+4,4);
  v=sp8;
  sp8=(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
  count=(s32)sp8/8;
  self->fDC8=count;
- allocated=fn_8037CF7C(count*8,0);
+ allocated=IzMalloc(count*8,0);
  self->fDB4=allocated;
  if(!allocated)return 0;
  p=allocated; i=0; offset=0;
  while(i<self->fDC8) {
- fn_8037EDD0((s32)p,(s32)(arg0->fDA8+offset+0x10),4);
- fn_8037EDD0((s32)(p+1),(s32)(arg0->fDA8+offset+0x14),4);
+ IzMemCopy((s32)p,(s32)(arg0->fDA8+offset+0x10),4);
+ IzMemCopy((s32)(p+1),(s32)(arg0->fDA8+offset+0x14),4);
  v=p[0]; offset+=8; i++;
  p[0]=(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
  w=p[1];
@@ -789,15 +789,15 @@ s32 fn_803650D4(T_fn_803650D4_self *arg0, s32 arg1, s32 arg2) {
  return 1;
 }
 
-s32 fn_80365220(Obj80438AF8 *arg0, T_fn_80365220_arg1 *arg1);
+s32 HyFont_ParseWidthTable(HyFont *arg0, T_fn_80365220_arg1 *arg1);
 
-s32 fn_80365220(Obj80438AF8 *arg0, T_fn_80365220_arg1 *arg1) {
-    Obj80438AF8 *self = arg0;
- s32 fn_80365758(Obj80438AF8 *);
- void *fn_8037CF7C(s32,s32);
- void fn_8037D0E8(void*,s32);
- void fn_8037EDD0(s32,s32,s32);
- M2C_UNK fn_8037EEDC(void*,s32,s32);
+s32 HyFont_ParseWidthTable(HyFont *arg0, T_fn_80365220_arg1 *arg1) {
+    HyFont *self = arg0;
+ s32 HyFont_IsExtendedAscii(HyFont *);
+ void *IzMalloc(s32,s32);
+ void IzFree(void*,s32);
+ void IzMemCopy(s32,s32,s32);
+ M2C_UNK IzMemSet(void*,s32,s32);
  u32 fn_8037EF34(u32);
  s32 size;
  u32 v;
@@ -808,24 +808,24 @@ s32 fn_80365220(Obj80438AF8 *arg0, T_fn_80365220_arg1 *arg1) {
  if(tag==fn_8037EF34(0x48465052)) goto valid;
  }
  {
- if(self->fE4C) {fn_8037D0E8(self->fE4C,0);self->fE4C=NULL;}
- if(self->fE50) {fn_8037D0E8(self->fE50,0);self->fE50=NULL;}
+ if(self->fE4C) {IzFree(self->fE4C,0);self->fE4C=NULL;}
+ if(self->fE50) {IzFree(self->fE50,0);self->fE50=NULL;}
  return 0;
  }
  valid:
- mode=fn_80365758((void*)arg0); size=0x60; if(mode) size=0xE0;
- if(!self->fE4C) self->fE4C=fn_8037CF7C(size,0);
- if(!self->fE50) self->fE50=fn_8037CF7C(size*16,0);
+ mode=HyFont_IsExtendedAscii((void*)arg0); size=0x60; if(mode) size=0xE0;
+ if(!self->fE4C) self->fE4C=IzMalloc(size,0);
+ if(!self->fE50) self->fE50=IzMalloc(size*16,0);
  v=arg1->f8;
- fn_8037EDD0(arg0->fE4C_1,(s32)arg1+(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000))),size);
- fn_8037EEDC(self->fE50,0,size*16);
+ IzMemCopy(arg0->fE4C_1,(s32)arg1+(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000))),size);
+ IzMemSet(self->fE50,0,size*16);
  return 1;
 }
 
-u8 * fn_80365348(Obj80438AF8 *arg0, u32 arg1);
+u8 * HyFont_FindGlyphHashed(HyFont *arg0, u32 arg1);
 
-u8 *fn_80365348(Obj80438AF8 *arg0, u32 arg1) {
-    Obj80438AF8 *self = arg0;
+u8 *HyFont_FindGlyphHashed(HyFont *arg0, u32 arg1) {
+    HyFont *self = arg0;
     u8 *base = arg0->fDAC_1;
     u8 *ret;
     u32 *entry;
@@ -851,29 +851,29 @@ u8 *fn_80365348(Obj80438AF8 *arg0, u32 arg1) {
     return ret;
 }
 
-u8 fn_803653D4(Obj80438AF8 *arg0, u32 arg1) {
-    s32 fn_80365460(Obj80438AF8 *);
-    s32 fn_80365758(Obj80438AF8 *);
+u8 HyFont_GetCharWidth(HyFont *arg0, u32 arg1) {
+    s32 HyFont_IsProportional(HyFont *);
+    s32 HyFont_IsExtendedAscii(HyFont *);
 
-    if (fn_80365460(arg0) == 0) {
+    if (HyFont_IsProportional(arg0) == 0) {
         return arg0->fDDC;
     }
-    if (arg1 < 0x20 || (s32)arg1 > (fn_80365758(arg0) ? 0x100 : 0x80)) {
+    if (arg1 < 0x20 || (s32)arg1 > (HyFont_IsExtendedAscii(arg0) ? 0x100 : 0x80)) {
         return arg0->fDDC;
     }
     return *(u8 *)(arg1 + ((u32)arg0->fE4C_1) - 0x20);
 }
 
-s32 fn_80365460(Obj80438AF8 *arg0);
+s32 HyFont_IsProportional(HyFont *arg0);
 
-s32 fn_80365460(Obj80438AF8 *arg0) {
+s32 HyFont_IsProportional(HyFont *arg0) {
     return arg0->fE4C_1 != 0;
 }
 
-void fn_80365474(Obj80438AF8 *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip);
+void HyFont_BlitGlyph(HyFont *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip);
 
-void fn_80365474(Obj80438AF8 *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip) {
-    Obj80438AF8 *self = arg0;
+void HyFont_BlitGlyph(HyFont *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip) {
+    HyFont *self = arg0;
  u8 fn_80363F84(s32);
  u32 px;
  s32 dx;
@@ -914,31 +914,31 @@ void fn_80365474(Obj80438AF8 *arg0, u8 *src, s32 mode, u32 width, u32 height, u8
  }
 }
 
-s32 fn_80365744(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 HyFont_NextGlyphData(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_80365744(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 HyFont_NextGlyphData(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 size = arg4 * arg2;
 
     size *= arg3;
     return arg1 + (size >> 4);
 }
 
-s32 fn_80365758(Obj80438AF8 *arg0);
+s32 HyFont_IsExtendedAscii(HyFont *arg0);
 
-s32 fn_80365758(Obj80438AF8 *arg0) {
+s32 HyFont_IsExtendedAscii(HyFont *arg0) {
     return ((u16)arg0->fE56_1) & 2;
 }
 
-s32 fn_80365764(Obj80438AF8 *arg0, f32 *out, u32 c) {
-    s32 fn_80365758(Obj80438AF8 *);
-    s32 fn_80365460(Obj80438AF8 *);
+s32 HyFont_GetAsciiUV(HyFont *arg0, f32 *out, u32 c) {
+    s32 HyFont_IsExtendedAscii(HyFont *);
+    s32 HyFont_IsProportional(HyFont *);
     if (arg0->fE40 == 0) return 0;
-    if (fn_80365758(arg0)) {
+    if (HyFont_IsExtendedAscii(arg0)) {
         if (c < 0x20) return 0;
     } else if ((u8)(c + 0xE0) > 0x5F) return 0;
     {
     u32 index = c - 0x20;
-    if (fn_80365460(arg0) == 0) {
+    if (HyFont_IsProportional(arg0) == 0) {
         u16 w = arg0->fDDC;
         u16 h = arg0->fDDE;
         f32 x = (f32)((index & 15) * w);
@@ -956,22 +956,22 @@ s32 fn_80365764(Obj80438AF8 *arg0, f32 *out, u32 c) {
     }
 }
 
-s32 fn_803658C4(Obj80438AF8 *arg0,T_fn_80365934_arg1 *arg1, s32 arg2) {
-    s32 fn_80365934(Obj80438AF8 *, T_fn_80365934_arg1 *, s32, s32);
-    s32 fn_803674B8(s32, s32, s32);
+s32 HyFont_GetKanjiUV(HyFont *arg0,T_fn_80365934_arg1 *arg1, s32 arg2) {
+    s32 fn_80365934(HyFont *, T_fn_80365934_arg1 *, s32, s32);
+    s32 HyGlyphCache_Find(s32, s32, s32);
     s32 temp_r3;
 
-    temp_r3 = fn_803674B8((s32)arg0, arg2, 0);
+    temp_r3 = HyGlyphCache_Find((s32)arg0, arg2, 0);
     if (temp_r3 == -1) {
         return 0;
     }
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
-s32 fn_80365934(Obj80438AF8 *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3);
+s32 fn_80365934(HyFont *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3);
 
-s32 fn_80365934(Obj80438AF8 *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3) {
-    Obj80438AF8 *self = arg0;
+s32 fn_80365934(HyFont *arg0, T_fn_80365934_arg1 *arg1, s32 unused, s32 arg3) {
+    HyFont *self = arg0;
 f32 temp_f2;
 u16 var_r7;u16 var_r8;s32 t1,t2;
 if(self->fE44==0)return 0;
@@ -995,279 +995,279 @@ return self->fE44;
 
 /* ---- text_80365A94.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 #pragma opt_propagation on /* the file above leaves it off */
-extern u32 lbl_8050CE00[256];
+extern u32 gHyFontPalettes[256];
 
 static inline u32 SwapU32_80365A94(u32 v) {
     return __lwbrx(&v, 0);
 }
 
 void fn_80365A94(void) {
-lbl_8050CE00[0] = SwapU32_80365A94(0x0U);
-lbl_8050CE00[1] = SwapU32_80365A94(0x8000000U);
-lbl_8050CE00[2] = SwapU32_80365A94(0x11000000U);
-lbl_8050CE00[3] = SwapU32_80365A94(0x19000000U);
-lbl_8050CE00[4] = SwapU32_80365A94(0x22000000U);
-lbl_8050CE00[5] = SwapU32_80365A94(0x2a000000U);
-lbl_8050CE00[6] = SwapU32_80365A94(0x33000000U);
-lbl_8050CE00[7] = SwapU32_80365A94(0x3b000000U);
-lbl_8050CE00[8] = SwapU32_80365A94(0x44000000U);
-lbl_8050CE00[9] = SwapU32_80365A94(0x4c000000U);
-lbl_8050CE00[10] = SwapU32_80365A94(0x55000000U);
-lbl_8050CE00[11] = SwapU32_80365A94(0x5d000000U);
-lbl_8050CE00[12] = SwapU32_80365A94(0x66000000U);
-lbl_8050CE00[13] = SwapU32_80365A94(0x6e000000U);
-lbl_8050CE00[14] = SwapU32_80365A94(0x77000000U);
-lbl_8050CE00[15] = SwapU32_80365A94(-2147483648);
-lbl_8050CE00[16] = SwapU32_80365A94(0xffU);
-lbl_8050CE00[17] = SwapU32_80365A94(0x80000ffU);
-lbl_8050CE00[18] = SwapU32_80365A94(0x110000ffU);
-lbl_8050CE00[19] = SwapU32_80365A94(0x190000ffU);
-lbl_8050CE00[20] = SwapU32_80365A94(0x220000ffU);
-lbl_8050CE00[21] = SwapU32_80365A94(0x2a0000ffU);
-lbl_8050CE00[22] = SwapU32_80365A94(0x330000ffU);
-lbl_8050CE00[23] = SwapU32_80365A94(0x3b0000ffU);
-lbl_8050CE00[24] = SwapU32_80365A94(0x440000ffU);
-lbl_8050CE00[25] = SwapU32_80365A94(0x4c0000ffU);
-lbl_8050CE00[26] = SwapU32_80365A94(0x550000ffU);
-lbl_8050CE00[27] = SwapU32_80365A94(0x5d0000ffU);
-lbl_8050CE00[28] = SwapU32_80365A94(0x660000ffU);
-lbl_8050CE00[29] = SwapU32_80365A94(0x6e0000ffU);
-lbl_8050CE00[30] = SwapU32_80365A94(0x770000ffU);
-lbl_8050CE00[31] = SwapU32_80365A94(-2147483393);
-lbl_8050CE00[32] = SwapU32_80365A94(0xff0000U);
-lbl_8050CE00[33] = SwapU32_80365A94(0x8ff0000U);
-lbl_8050CE00[34] = SwapU32_80365A94(0x11ff0000U);
-lbl_8050CE00[35] = SwapU32_80365A94(0x19ff0000U);
-lbl_8050CE00[36] = SwapU32_80365A94(0x22ff0000U);
-lbl_8050CE00[37] = SwapU32_80365A94(0x2aff0000U);
-lbl_8050CE00[38] = SwapU32_80365A94(0x33ff0000U);
-lbl_8050CE00[39] = SwapU32_80365A94(0x3bff0000U);
-lbl_8050CE00[40] = SwapU32_80365A94(0x44ff0000U);
-lbl_8050CE00[41] = SwapU32_80365A94(0x4cff0000U);
-lbl_8050CE00[42] = SwapU32_80365A94(0x55ff0000U);
-lbl_8050CE00[43] = SwapU32_80365A94(0x5dff0000U);
-lbl_8050CE00[44] = SwapU32_80365A94(0x66ff0000U);
-lbl_8050CE00[45] = SwapU32_80365A94(0x6eff0000U);
-lbl_8050CE00[46] = SwapU32_80365A94(0x77ff0000U);
-lbl_8050CE00[47] = SwapU32_80365A94(-2130771968);
-lbl_8050CE00[48] = SwapU32_80365A94(0xff00ffU);
-lbl_8050CE00[49] = SwapU32_80365A94(0x8ff00ffU);
-lbl_8050CE00[50] = SwapU32_80365A94(0x11ff00ffU);
-lbl_8050CE00[51] = SwapU32_80365A94(0x19ff00ffU);
-lbl_8050CE00[52] = SwapU32_80365A94(0x22ff00ffU);
-lbl_8050CE00[53] = SwapU32_80365A94(0x2aff00ffU);
-lbl_8050CE00[54] = SwapU32_80365A94(0x33ff00ffU);
-lbl_8050CE00[55] = SwapU32_80365A94(0x3bff00ffU);
-lbl_8050CE00[56] = SwapU32_80365A94(0x44ff00ffU);
-lbl_8050CE00[57] = SwapU32_80365A94(0x4cff00ffU);
-lbl_8050CE00[58] = SwapU32_80365A94(0x55ff00ffU);
-lbl_8050CE00[59] = SwapU32_80365A94(0x5dff00ffU);
-lbl_8050CE00[60] = SwapU32_80365A94(0x66ff00ffU);
-lbl_8050CE00[61] = SwapU32_80365A94(0x6eff00ffU);
-lbl_8050CE00[62] = SwapU32_80365A94(0x77ff00ffU);
-lbl_8050CE00[63] = SwapU32_80365A94(-2130771713);
-lbl_8050CE00[64] = SwapU32_80365A94(0xff00U);
-lbl_8050CE00[65] = SwapU32_80365A94(0x800ff00U);
-lbl_8050CE00[66] = SwapU32_80365A94(0x1100ff00U);
-lbl_8050CE00[67] = SwapU32_80365A94(0x1900ff00U);
-lbl_8050CE00[68] = SwapU32_80365A94(0x2200ff00U);
-lbl_8050CE00[69] = SwapU32_80365A94(0x2a00ff00U);
-lbl_8050CE00[70] = SwapU32_80365A94(0x3300ff00U);
-lbl_8050CE00[71] = SwapU32_80365A94(0x3b00ff00U);
-lbl_8050CE00[72] = SwapU32_80365A94(0x4400ff00U);
-lbl_8050CE00[73] = SwapU32_80365A94(0x4c00ff00U);
-lbl_8050CE00[74] = SwapU32_80365A94(0x5500ff00U);
-lbl_8050CE00[75] = SwapU32_80365A94(0x5d00ff00U);
-lbl_8050CE00[76] = SwapU32_80365A94(0x6600ff00U);
-lbl_8050CE00[77] = SwapU32_80365A94(0x6e00ff00U);
-lbl_8050CE00[78] = SwapU32_80365A94(0x7700ff00U);
-lbl_8050CE00[79] = SwapU32_80365A94(-2147418368);
-lbl_8050CE00[80] = SwapU32_80365A94(0xffffU);
-lbl_8050CE00[81] = SwapU32_80365A94(0x800ffffU);
-lbl_8050CE00[82] = SwapU32_80365A94(0x1100ffffU);
-lbl_8050CE00[83] = SwapU32_80365A94(0x1900ffffU);
-lbl_8050CE00[84] = SwapU32_80365A94(0x2200ffffU);
-lbl_8050CE00[85] = SwapU32_80365A94(0x2a00ffffU);
-lbl_8050CE00[86] = SwapU32_80365A94(0x3300ffffU);
-lbl_8050CE00[87] = SwapU32_80365A94(0x3b00ffffU);
-lbl_8050CE00[88] = SwapU32_80365A94(0x4400ffffU);
-lbl_8050CE00[89] = SwapU32_80365A94(0x4c00ffffU);
-lbl_8050CE00[90] = SwapU32_80365A94(0x5500ffffU);
-lbl_8050CE00[91] = SwapU32_80365A94(0x5d00ffffU);
-lbl_8050CE00[92] = SwapU32_80365A94(0x6600ffffU);
-lbl_8050CE00[93] = SwapU32_80365A94(0x6e00ffffU);
-lbl_8050CE00[94] = SwapU32_80365A94(0x7700ffffU);
-lbl_8050CE00[95] = SwapU32_80365A94(-2147418113);
-lbl_8050CE00[96] = SwapU32_80365A94(0xffff00U);
-lbl_8050CE00[97] = SwapU32_80365A94(0x8ffff00U);
-lbl_8050CE00[98] = SwapU32_80365A94(0x11ffff00U);
-lbl_8050CE00[99] = SwapU32_80365A94(0x19ffff00U);
-lbl_8050CE00[100] = SwapU32_80365A94(0x22ffff00U);
-lbl_8050CE00[101] = SwapU32_80365A94(0x2affff00U);
-lbl_8050CE00[102] = SwapU32_80365A94(0x33ffff00U);
-lbl_8050CE00[103] = SwapU32_80365A94(0x3bffff00U);
-lbl_8050CE00[104] = SwapU32_80365A94(0x44ffff00U);
-lbl_8050CE00[105] = SwapU32_80365A94(0x4cffff00U);
-lbl_8050CE00[106] = SwapU32_80365A94(0x55ffff00U);
-lbl_8050CE00[107] = SwapU32_80365A94(0x5dffff00U);
-lbl_8050CE00[108] = SwapU32_80365A94(0x66ffff00U);
-lbl_8050CE00[109] = SwapU32_80365A94(0x6effff00U);
-lbl_8050CE00[110] = SwapU32_80365A94(0x77ffff00U);
-lbl_8050CE00[111] = SwapU32_80365A94(-2130706688);
-lbl_8050CE00[112] = SwapU32_80365A94(0xffffffU);
-lbl_8050CE00[113] = SwapU32_80365A94(0x8ffffffU);
-lbl_8050CE00[114] = SwapU32_80365A94(0x11ffffffU);
-lbl_8050CE00[115] = SwapU32_80365A94(0x19ffffffU);
-lbl_8050CE00[116] = SwapU32_80365A94(0x22ffffffU);
-lbl_8050CE00[117] = SwapU32_80365A94(0x2affffffU);
-lbl_8050CE00[118] = SwapU32_80365A94(0x33ffffffU);
-lbl_8050CE00[119] = SwapU32_80365A94(0x3bffffffU);
-lbl_8050CE00[120] = SwapU32_80365A94(0x44ffffffU);
-lbl_8050CE00[121] = SwapU32_80365A94(0x4cffffffU);
-lbl_8050CE00[122] = SwapU32_80365A94(0x55ffffffU);
-lbl_8050CE00[123] = SwapU32_80365A94(0x5dffffffU);
-lbl_8050CE00[124] = SwapU32_80365A94(0x66ffffffU);
-lbl_8050CE00[125] = SwapU32_80365A94(0x6effffffU);
-lbl_8050CE00[126] = SwapU32_80365A94(0x77ffffffU);
-lbl_8050CE00[127] = SwapU32_80365A94(-2130706433);
-lbl_8050CE00[128] = SwapU32_80365A94(0x0U);
-lbl_8050CE00[129] = SwapU32_80365A94(0x8000000U);
-lbl_8050CE00[130] = SwapU32_80365A94(0x11000000U);
-lbl_8050CE00[131] = SwapU32_80365A94(0x19000000U);
-lbl_8050CE00[132] = SwapU32_80365A94(0x22000000U);
-lbl_8050CE00[133] = SwapU32_80365A94(0x2a000000U);
-lbl_8050CE00[134] = SwapU32_80365A94(0x33000000U);
-lbl_8050CE00[135] = SwapU32_80365A94(0x3b000000U);
-lbl_8050CE00[136] = SwapU32_80365A94(0x44000000U);
-lbl_8050CE00[137] = SwapU32_80365A94(0x4c000000U);
-lbl_8050CE00[138] = SwapU32_80365A94(0x55000000U);
-lbl_8050CE00[139] = SwapU32_80365A94(0x5d000000U);
-lbl_8050CE00[140] = SwapU32_80365A94(0x66000000U);
-lbl_8050CE00[141] = SwapU32_80365A94(0x6e000000U);
-lbl_8050CE00[142] = SwapU32_80365A94(0x77000000U);
-lbl_8050CE00[143] = SwapU32_80365A94(-2147483648);
-lbl_8050CE00[144] = SwapU32_80365A94(0x77U);
-lbl_8050CE00[145] = SwapU32_80365A94(0x8000077U);
-lbl_8050CE00[146] = SwapU32_80365A94(0x11000077U);
-lbl_8050CE00[147] = SwapU32_80365A94(0x19000077U);
-lbl_8050CE00[148] = SwapU32_80365A94(0x22000077U);
-lbl_8050CE00[149] = SwapU32_80365A94(0x2a000077U);
-lbl_8050CE00[150] = SwapU32_80365A94(0x33000077U);
-lbl_8050CE00[151] = SwapU32_80365A94(0x3b000077U);
-lbl_8050CE00[152] = SwapU32_80365A94(0x44000077U);
-lbl_8050CE00[153] = SwapU32_80365A94(0x4c000077U);
-lbl_8050CE00[154] = SwapU32_80365A94(0x55000077U);
-lbl_8050CE00[155] = SwapU32_80365A94(0x5d000077U);
-lbl_8050CE00[156] = SwapU32_80365A94(0x66000077U);
-lbl_8050CE00[157] = SwapU32_80365A94(0x6e000077U);
-lbl_8050CE00[158] = SwapU32_80365A94(0x77000077U);
-lbl_8050CE00[159] = SwapU32_80365A94(-2147483529);
-lbl_8050CE00[160] = SwapU32_80365A94(0x770000U);
-lbl_8050CE00[161] = SwapU32_80365A94(0x8770000U);
-lbl_8050CE00[162] = SwapU32_80365A94(0x11770000U);
-lbl_8050CE00[163] = SwapU32_80365A94(0x19770000U);
-lbl_8050CE00[164] = SwapU32_80365A94(0x22770000U);
-lbl_8050CE00[165] = SwapU32_80365A94(0x2a770000U);
-lbl_8050CE00[166] = SwapU32_80365A94(0x33770000U);
-lbl_8050CE00[167] = SwapU32_80365A94(0x3b770000U);
-lbl_8050CE00[168] = SwapU32_80365A94(0x44770000U);
-lbl_8050CE00[169] = SwapU32_80365A94(0x4c770000U);
-lbl_8050CE00[170] = SwapU32_80365A94(0x55770000U);
-lbl_8050CE00[171] = SwapU32_80365A94(0x5d770000U);
-lbl_8050CE00[172] = SwapU32_80365A94(0x66770000U);
-lbl_8050CE00[173] = SwapU32_80365A94(0x6e770000U);
-lbl_8050CE00[174] = SwapU32_80365A94(0x77770000U);
-lbl_8050CE00[175] = SwapU32_80365A94(-2139684864);
-lbl_8050CE00[176] = SwapU32_80365A94(0x770077U);
-lbl_8050CE00[177] = SwapU32_80365A94(0x8770077U);
-lbl_8050CE00[178] = SwapU32_80365A94(0x11770077U);
-lbl_8050CE00[179] = SwapU32_80365A94(0x19770077U);
-lbl_8050CE00[180] = SwapU32_80365A94(0x22770077U);
-lbl_8050CE00[181] = SwapU32_80365A94(0x2a770077U);
-lbl_8050CE00[182] = SwapU32_80365A94(0x33770077U);
-lbl_8050CE00[183] = SwapU32_80365A94(0x3b770077U);
-lbl_8050CE00[184] = SwapU32_80365A94(0x44770077U);
-lbl_8050CE00[185] = SwapU32_80365A94(0x4c770077U);
-lbl_8050CE00[186] = SwapU32_80365A94(0x55770077U);
-lbl_8050CE00[187] = SwapU32_80365A94(0x5d770077U);
-lbl_8050CE00[188] = SwapU32_80365A94(0x66770077U);
-lbl_8050CE00[189] = SwapU32_80365A94(0x6e770077U);
-lbl_8050CE00[190] = SwapU32_80365A94(0x77770077U);
-lbl_8050CE00[191] = SwapU32_80365A94(-2139684745);
-lbl_8050CE00[192] = SwapU32_80365A94(0x7700U);
-lbl_8050CE00[193] = SwapU32_80365A94(0x8007700U);
-lbl_8050CE00[194] = SwapU32_80365A94(0x11007700U);
-lbl_8050CE00[195] = SwapU32_80365A94(0x19007700U);
-lbl_8050CE00[196] = SwapU32_80365A94(0x22007700U);
-lbl_8050CE00[197] = SwapU32_80365A94(0x2a007700U);
-lbl_8050CE00[198] = SwapU32_80365A94(0x33007700U);
-lbl_8050CE00[199] = SwapU32_80365A94(0x3b007700U);
-lbl_8050CE00[200] = SwapU32_80365A94(0x44007700U);
-lbl_8050CE00[201] = SwapU32_80365A94(0x4c007700U);
-lbl_8050CE00[202] = SwapU32_80365A94(0x55007700U);
-lbl_8050CE00[203] = SwapU32_80365A94(0x5d007700U);
-lbl_8050CE00[204] = SwapU32_80365A94(0x66007700U);
-lbl_8050CE00[205] = SwapU32_80365A94(0x6e007700U);
-lbl_8050CE00[206] = SwapU32_80365A94(0x77007700U);
-lbl_8050CE00[207] = SwapU32_80365A94(-2147453184);
-lbl_8050CE00[208] = SwapU32_80365A94(0x7777U);
-lbl_8050CE00[209] = SwapU32_80365A94(0x8007777U);
-lbl_8050CE00[210] = SwapU32_80365A94(0x11007777U);
-lbl_8050CE00[211] = SwapU32_80365A94(0x19007777U);
-lbl_8050CE00[212] = SwapU32_80365A94(0x22007777U);
-lbl_8050CE00[213] = SwapU32_80365A94(0x2a007777U);
-lbl_8050CE00[214] = SwapU32_80365A94(0x33007777U);
-lbl_8050CE00[215] = SwapU32_80365A94(0x3b007777U);
-lbl_8050CE00[216] = SwapU32_80365A94(0x44007777U);
-lbl_8050CE00[217] = SwapU32_80365A94(0x4c007777U);
-lbl_8050CE00[218] = SwapU32_80365A94(0x55007777U);
-lbl_8050CE00[219] = SwapU32_80365A94(0x5d007777U);
-lbl_8050CE00[220] = SwapU32_80365A94(0x66007777U);
-lbl_8050CE00[221] = SwapU32_80365A94(0x6e007777U);
-lbl_8050CE00[222] = SwapU32_80365A94(0x77007777U);
-lbl_8050CE00[223] = SwapU32_80365A94(-2147453065);
-lbl_8050CE00[224] = SwapU32_80365A94(0x777700U);
-lbl_8050CE00[225] = SwapU32_80365A94(0x8777700U);
-lbl_8050CE00[226] = SwapU32_80365A94(0x11777700U);
-lbl_8050CE00[227] = SwapU32_80365A94(0x19777700U);
-lbl_8050CE00[228] = SwapU32_80365A94(0x22777700U);
-lbl_8050CE00[229] = SwapU32_80365A94(0x2a777700U);
-lbl_8050CE00[230] = SwapU32_80365A94(0x33777700U);
-lbl_8050CE00[231] = SwapU32_80365A94(0x3b777700U);
-lbl_8050CE00[232] = SwapU32_80365A94(0x44777700U);
-lbl_8050CE00[233] = SwapU32_80365A94(0x4c777700U);
-lbl_8050CE00[234] = SwapU32_80365A94(0x55777700U);
-lbl_8050CE00[235] = SwapU32_80365A94(0x5d777700U);
-lbl_8050CE00[236] = SwapU32_80365A94(0x66777700U);
-lbl_8050CE00[237] = SwapU32_80365A94(0x6e777700U);
-lbl_8050CE00[238] = SwapU32_80365A94(0x77777700U);
-lbl_8050CE00[239] = SwapU32_80365A94(-2139654400);
-lbl_8050CE00[240] = SwapU32_80365A94(0x777777U);
-lbl_8050CE00[241] = SwapU32_80365A94(0x8777777U);
-lbl_8050CE00[242] = SwapU32_80365A94(0x11777777U);
-lbl_8050CE00[243] = SwapU32_80365A94(0x19777777U);
-lbl_8050CE00[244] = SwapU32_80365A94(0x22777777U);
-lbl_8050CE00[245] = SwapU32_80365A94(0x2a777777U);
-lbl_8050CE00[246] = SwapU32_80365A94(0x33777777U);
-lbl_8050CE00[247] = SwapU32_80365A94(0x3b777777U);
-lbl_8050CE00[248] = SwapU32_80365A94(0x44777777U);
-lbl_8050CE00[249] = SwapU32_80365A94(0x4c777777U);
-lbl_8050CE00[250] = SwapU32_80365A94(0x55777777U);
-lbl_8050CE00[251] = SwapU32_80365A94(0x5d777777U);
-lbl_8050CE00[252] = SwapU32_80365A94(0x66777777U);
-lbl_8050CE00[253] = SwapU32_80365A94(0x6e777777U);
-lbl_8050CE00[254] = SwapU32_80365A94(0x77777777U);
-lbl_8050CE00[255] = SwapU32_80365A94(-2139654281);
+gHyFontPalettes[0] = SwapU32_80365A94(0x0U);
+gHyFontPalettes[1] = SwapU32_80365A94(0x8000000U);
+gHyFontPalettes[2] = SwapU32_80365A94(0x11000000U);
+gHyFontPalettes[3] = SwapU32_80365A94(0x19000000U);
+gHyFontPalettes[4] = SwapU32_80365A94(0x22000000U);
+gHyFontPalettes[5] = SwapU32_80365A94(0x2a000000U);
+gHyFontPalettes[6] = SwapU32_80365A94(0x33000000U);
+gHyFontPalettes[7] = SwapU32_80365A94(0x3b000000U);
+gHyFontPalettes[8] = SwapU32_80365A94(0x44000000U);
+gHyFontPalettes[9] = SwapU32_80365A94(0x4c000000U);
+gHyFontPalettes[10] = SwapU32_80365A94(0x55000000U);
+gHyFontPalettes[11] = SwapU32_80365A94(0x5d000000U);
+gHyFontPalettes[12] = SwapU32_80365A94(0x66000000U);
+gHyFontPalettes[13] = SwapU32_80365A94(0x6e000000U);
+gHyFontPalettes[14] = SwapU32_80365A94(0x77000000U);
+gHyFontPalettes[15] = SwapU32_80365A94(-2147483648);
+gHyFontPalettes[16] = SwapU32_80365A94(0xffU);
+gHyFontPalettes[17] = SwapU32_80365A94(0x80000ffU);
+gHyFontPalettes[18] = SwapU32_80365A94(0x110000ffU);
+gHyFontPalettes[19] = SwapU32_80365A94(0x190000ffU);
+gHyFontPalettes[20] = SwapU32_80365A94(0x220000ffU);
+gHyFontPalettes[21] = SwapU32_80365A94(0x2a0000ffU);
+gHyFontPalettes[22] = SwapU32_80365A94(0x330000ffU);
+gHyFontPalettes[23] = SwapU32_80365A94(0x3b0000ffU);
+gHyFontPalettes[24] = SwapU32_80365A94(0x440000ffU);
+gHyFontPalettes[25] = SwapU32_80365A94(0x4c0000ffU);
+gHyFontPalettes[26] = SwapU32_80365A94(0x550000ffU);
+gHyFontPalettes[27] = SwapU32_80365A94(0x5d0000ffU);
+gHyFontPalettes[28] = SwapU32_80365A94(0x660000ffU);
+gHyFontPalettes[29] = SwapU32_80365A94(0x6e0000ffU);
+gHyFontPalettes[30] = SwapU32_80365A94(0x770000ffU);
+gHyFontPalettes[31] = SwapU32_80365A94(-2147483393);
+gHyFontPalettes[32] = SwapU32_80365A94(0xff0000U);
+gHyFontPalettes[33] = SwapU32_80365A94(0x8ff0000U);
+gHyFontPalettes[34] = SwapU32_80365A94(0x11ff0000U);
+gHyFontPalettes[35] = SwapU32_80365A94(0x19ff0000U);
+gHyFontPalettes[36] = SwapU32_80365A94(0x22ff0000U);
+gHyFontPalettes[37] = SwapU32_80365A94(0x2aff0000U);
+gHyFontPalettes[38] = SwapU32_80365A94(0x33ff0000U);
+gHyFontPalettes[39] = SwapU32_80365A94(0x3bff0000U);
+gHyFontPalettes[40] = SwapU32_80365A94(0x44ff0000U);
+gHyFontPalettes[41] = SwapU32_80365A94(0x4cff0000U);
+gHyFontPalettes[42] = SwapU32_80365A94(0x55ff0000U);
+gHyFontPalettes[43] = SwapU32_80365A94(0x5dff0000U);
+gHyFontPalettes[44] = SwapU32_80365A94(0x66ff0000U);
+gHyFontPalettes[45] = SwapU32_80365A94(0x6eff0000U);
+gHyFontPalettes[46] = SwapU32_80365A94(0x77ff0000U);
+gHyFontPalettes[47] = SwapU32_80365A94(-2130771968);
+gHyFontPalettes[48] = SwapU32_80365A94(0xff00ffU);
+gHyFontPalettes[49] = SwapU32_80365A94(0x8ff00ffU);
+gHyFontPalettes[50] = SwapU32_80365A94(0x11ff00ffU);
+gHyFontPalettes[51] = SwapU32_80365A94(0x19ff00ffU);
+gHyFontPalettes[52] = SwapU32_80365A94(0x22ff00ffU);
+gHyFontPalettes[53] = SwapU32_80365A94(0x2aff00ffU);
+gHyFontPalettes[54] = SwapU32_80365A94(0x33ff00ffU);
+gHyFontPalettes[55] = SwapU32_80365A94(0x3bff00ffU);
+gHyFontPalettes[56] = SwapU32_80365A94(0x44ff00ffU);
+gHyFontPalettes[57] = SwapU32_80365A94(0x4cff00ffU);
+gHyFontPalettes[58] = SwapU32_80365A94(0x55ff00ffU);
+gHyFontPalettes[59] = SwapU32_80365A94(0x5dff00ffU);
+gHyFontPalettes[60] = SwapU32_80365A94(0x66ff00ffU);
+gHyFontPalettes[61] = SwapU32_80365A94(0x6eff00ffU);
+gHyFontPalettes[62] = SwapU32_80365A94(0x77ff00ffU);
+gHyFontPalettes[63] = SwapU32_80365A94(-2130771713);
+gHyFontPalettes[64] = SwapU32_80365A94(0xff00U);
+gHyFontPalettes[65] = SwapU32_80365A94(0x800ff00U);
+gHyFontPalettes[66] = SwapU32_80365A94(0x1100ff00U);
+gHyFontPalettes[67] = SwapU32_80365A94(0x1900ff00U);
+gHyFontPalettes[68] = SwapU32_80365A94(0x2200ff00U);
+gHyFontPalettes[69] = SwapU32_80365A94(0x2a00ff00U);
+gHyFontPalettes[70] = SwapU32_80365A94(0x3300ff00U);
+gHyFontPalettes[71] = SwapU32_80365A94(0x3b00ff00U);
+gHyFontPalettes[72] = SwapU32_80365A94(0x4400ff00U);
+gHyFontPalettes[73] = SwapU32_80365A94(0x4c00ff00U);
+gHyFontPalettes[74] = SwapU32_80365A94(0x5500ff00U);
+gHyFontPalettes[75] = SwapU32_80365A94(0x5d00ff00U);
+gHyFontPalettes[76] = SwapU32_80365A94(0x6600ff00U);
+gHyFontPalettes[77] = SwapU32_80365A94(0x6e00ff00U);
+gHyFontPalettes[78] = SwapU32_80365A94(0x7700ff00U);
+gHyFontPalettes[79] = SwapU32_80365A94(-2147418368);
+gHyFontPalettes[80] = SwapU32_80365A94(0xffffU);
+gHyFontPalettes[81] = SwapU32_80365A94(0x800ffffU);
+gHyFontPalettes[82] = SwapU32_80365A94(0x1100ffffU);
+gHyFontPalettes[83] = SwapU32_80365A94(0x1900ffffU);
+gHyFontPalettes[84] = SwapU32_80365A94(0x2200ffffU);
+gHyFontPalettes[85] = SwapU32_80365A94(0x2a00ffffU);
+gHyFontPalettes[86] = SwapU32_80365A94(0x3300ffffU);
+gHyFontPalettes[87] = SwapU32_80365A94(0x3b00ffffU);
+gHyFontPalettes[88] = SwapU32_80365A94(0x4400ffffU);
+gHyFontPalettes[89] = SwapU32_80365A94(0x4c00ffffU);
+gHyFontPalettes[90] = SwapU32_80365A94(0x5500ffffU);
+gHyFontPalettes[91] = SwapU32_80365A94(0x5d00ffffU);
+gHyFontPalettes[92] = SwapU32_80365A94(0x6600ffffU);
+gHyFontPalettes[93] = SwapU32_80365A94(0x6e00ffffU);
+gHyFontPalettes[94] = SwapU32_80365A94(0x7700ffffU);
+gHyFontPalettes[95] = SwapU32_80365A94(-2147418113);
+gHyFontPalettes[96] = SwapU32_80365A94(0xffff00U);
+gHyFontPalettes[97] = SwapU32_80365A94(0x8ffff00U);
+gHyFontPalettes[98] = SwapU32_80365A94(0x11ffff00U);
+gHyFontPalettes[99] = SwapU32_80365A94(0x19ffff00U);
+gHyFontPalettes[100] = SwapU32_80365A94(0x22ffff00U);
+gHyFontPalettes[101] = SwapU32_80365A94(0x2affff00U);
+gHyFontPalettes[102] = SwapU32_80365A94(0x33ffff00U);
+gHyFontPalettes[103] = SwapU32_80365A94(0x3bffff00U);
+gHyFontPalettes[104] = SwapU32_80365A94(0x44ffff00U);
+gHyFontPalettes[105] = SwapU32_80365A94(0x4cffff00U);
+gHyFontPalettes[106] = SwapU32_80365A94(0x55ffff00U);
+gHyFontPalettes[107] = SwapU32_80365A94(0x5dffff00U);
+gHyFontPalettes[108] = SwapU32_80365A94(0x66ffff00U);
+gHyFontPalettes[109] = SwapU32_80365A94(0x6effff00U);
+gHyFontPalettes[110] = SwapU32_80365A94(0x77ffff00U);
+gHyFontPalettes[111] = SwapU32_80365A94(-2130706688);
+gHyFontPalettes[112] = SwapU32_80365A94(0xffffffU);
+gHyFontPalettes[113] = SwapU32_80365A94(0x8ffffffU);
+gHyFontPalettes[114] = SwapU32_80365A94(0x11ffffffU);
+gHyFontPalettes[115] = SwapU32_80365A94(0x19ffffffU);
+gHyFontPalettes[116] = SwapU32_80365A94(0x22ffffffU);
+gHyFontPalettes[117] = SwapU32_80365A94(0x2affffffU);
+gHyFontPalettes[118] = SwapU32_80365A94(0x33ffffffU);
+gHyFontPalettes[119] = SwapU32_80365A94(0x3bffffffU);
+gHyFontPalettes[120] = SwapU32_80365A94(0x44ffffffU);
+gHyFontPalettes[121] = SwapU32_80365A94(0x4cffffffU);
+gHyFontPalettes[122] = SwapU32_80365A94(0x55ffffffU);
+gHyFontPalettes[123] = SwapU32_80365A94(0x5dffffffU);
+gHyFontPalettes[124] = SwapU32_80365A94(0x66ffffffU);
+gHyFontPalettes[125] = SwapU32_80365A94(0x6effffffU);
+gHyFontPalettes[126] = SwapU32_80365A94(0x77ffffffU);
+gHyFontPalettes[127] = SwapU32_80365A94(-2130706433);
+gHyFontPalettes[128] = SwapU32_80365A94(0x0U);
+gHyFontPalettes[129] = SwapU32_80365A94(0x8000000U);
+gHyFontPalettes[130] = SwapU32_80365A94(0x11000000U);
+gHyFontPalettes[131] = SwapU32_80365A94(0x19000000U);
+gHyFontPalettes[132] = SwapU32_80365A94(0x22000000U);
+gHyFontPalettes[133] = SwapU32_80365A94(0x2a000000U);
+gHyFontPalettes[134] = SwapU32_80365A94(0x33000000U);
+gHyFontPalettes[135] = SwapU32_80365A94(0x3b000000U);
+gHyFontPalettes[136] = SwapU32_80365A94(0x44000000U);
+gHyFontPalettes[137] = SwapU32_80365A94(0x4c000000U);
+gHyFontPalettes[138] = SwapU32_80365A94(0x55000000U);
+gHyFontPalettes[139] = SwapU32_80365A94(0x5d000000U);
+gHyFontPalettes[140] = SwapU32_80365A94(0x66000000U);
+gHyFontPalettes[141] = SwapU32_80365A94(0x6e000000U);
+gHyFontPalettes[142] = SwapU32_80365A94(0x77000000U);
+gHyFontPalettes[143] = SwapU32_80365A94(-2147483648);
+gHyFontPalettes[144] = SwapU32_80365A94(0x77U);
+gHyFontPalettes[145] = SwapU32_80365A94(0x8000077U);
+gHyFontPalettes[146] = SwapU32_80365A94(0x11000077U);
+gHyFontPalettes[147] = SwapU32_80365A94(0x19000077U);
+gHyFontPalettes[148] = SwapU32_80365A94(0x22000077U);
+gHyFontPalettes[149] = SwapU32_80365A94(0x2a000077U);
+gHyFontPalettes[150] = SwapU32_80365A94(0x33000077U);
+gHyFontPalettes[151] = SwapU32_80365A94(0x3b000077U);
+gHyFontPalettes[152] = SwapU32_80365A94(0x44000077U);
+gHyFontPalettes[153] = SwapU32_80365A94(0x4c000077U);
+gHyFontPalettes[154] = SwapU32_80365A94(0x55000077U);
+gHyFontPalettes[155] = SwapU32_80365A94(0x5d000077U);
+gHyFontPalettes[156] = SwapU32_80365A94(0x66000077U);
+gHyFontPalettes[157] = SwapU32_80365A94(0x6e000077U);
+gHyFontPalettes[158] = SwapU32_80365A94(0x77000077U);
+gHyFontPalettes[159] = SwapU32_80365A94(-2147483529);
+gHyFontPalettes[160] = SwapU32_80365A94(0x770000U);
+gHyFontPalettes[161] = SwapU32_80365A94(0x8770000U);
+gHyFontPalettes[162] = SwapU32_80365A94(0x11770000U);
+gHyFontPalettes[163] = SwapU32_80365A94(0x19770000U);
+gHyFontPalettes[164] = SwapU32_80365A94(0x22770000U);
+gHyFontPalettes[165] = SwapU32_80365A94(0x2a770000U);
+gHyFontPalettes[166] = SwapU32_80365A94(0x33770000U);
+gHyFontPalettes[167] = SwapU32_80365A94(0x3b770000U);
+gHyFontPalettes[168] = SwapU32_80365A94(0x44770000U);
+gHyFontPalettes[169] = SwapU32_80365A94(0x4c770000U);
+gHyFontPalettes[170] = SwapU32_80365A94(0x55770000U);
+gHyFontPalettes[171] = SwapU32_80365A94(0x5d770000U);
+gHyFontPalettes[172] = SwapU32_80365A94(0x66770000U);
+gHyFontPalettes[173] = SwapU32_80365A94(0x6e770000U);
+gHyFontPalettes[174] = SwapU32_80365A94(0x77770000U);
+gHyFontPalettes[175] = SwapU32_80365A94(-2139684864);
+gHyFontPalettes[176] = SwapU32_80365A94(0x770077U);
+gHyFontPalettes[177] = SwapU32_80365A94(0x8770077U);
+gHyFontPalettes[178] = SwapU32_80365A94(0x11770077U);
+gHyFontPalettes[179] = SwapU32_80365A94(0x19770077U);
+gHyFontPalettes[180] = SwapU32_80365A94(0x22770077U);
+gHyFontPalettes[181] = SwapU32_80365A94(0x2a770077U);
+gHyFontPalettes[182] = SwapU32_80365A94(0x33770077U);
+gHyFontPalettes[183] = SwapU32_80365A94(0x3b770077U);
+gHyFontPalettes[184] = SwapU32_80365A94(0x44770077U);
+gHyFontPalettes[185] = SwapU32_80365A94(0x4c770077U);
+gHyFontPalettes[186] = SwapU32_80365A94(0x55770077U);
+gHyFontPalettes[187] = SwapU32_80365A94(0x5d770077U);
+gHyFontPalettes[188] = SwapU32_80365A94(0x66770077U);
+gHyFontPalettes[189] = SwapU32_80365A94(0x6e770077U);
+gHyFontPalettes[190] = SwapU32_80365A94(0x77770077U);
+gHyFontPalettes[191] = SwapU32_80365A94(-2139684745);
+gHyFontPalettes[192] = SwapU32_80365A94(0x7700U);
+gHyFontPalettes[193] = SwapU32_80365A94(0x8007700U);
+gHyFontPalettes[194] = SwapU32_80365A94(0x11007700U);
+gHyFontPalettes[195] = SwapU32_80365A94(0x19007700U);
+gHyFontPalettes[196] = SwapU32_80365A94(0x22007700U);
+gHyFontPalettes[197] = SwapU32_80365A94(0x2a007700U);
+gHyFontPalettes[198] = SwapU32_80365A94(0x33007700U);
+gHyFontPalettes[199] = SwapU32_80365A94(0x3b007700U);
+gHyFontPalettes[200] = SwapU32_80365A94(0x44007700U);
+gHyFontPalettes[201] = SwapU32_80365A94(0x4c007700U);
+gHyFontPalettes[202] = SwapU32_80365A94(0x55007700U);
+gHyFontPalettes[203] = SwapU32_80365A94(0x5d007700U);
+gHyFontPalettes[204] = SwapU32_80365A94(0x66007700U);
+gHyFontPalettes[205] = SwapU32_80365A94(0x6e007700U);
+gHyFontPalettes[206] = SwapU32_80365A94(0x77007700U);
+gHyFontPalettes[207] = SwapU32_80365A94(-2147453184);
+gHyFontPalettes[208] = SwapU32_80365A94(0x7777U);
+gHyFontPalettes[209] = SwapU32_80365A94(0x8007777U);
+gHyFontPalettes[210] = SwapU32_80365A94(0x11007777U);
+gHyFontPalettes[211] = SwapU32_80365A94(0x19007777U);
+gHyFontPalettes[212] = SwapU32_80365A94(0x22007777U);
+gHyFontPalettes[213] = SwapU32_80365A94(0x2a007777U);
+gHyFontPalettes[214] = SwapU32_80365A94(0x33007777U);
+gHyFontPalettes[215] = SwapU32_80365A94(0x3b007777U);
+gHyFontPalettes[216] = SwapU32_80365A94(0x44007777U);
+gHyFontPalettes[217] = SwapU32_80365A94(0x4c007777U);
+gHyFontPalettes[218] = SwapU32_80365A94(0x55007777U);
+gHyFontPalettes[219] = SwapU32_80365A94(0x5d007777U);
+gHyFontPalettes[220] = SwapU32_80365A94(0x66007777U);
+gHyFontPalettes[221] = SwapU32_80365A94(0x6e007777U);
+gHyFontPalettes[222] = SwapU32_80365A94(0x77007777U);
+gHyFontPalettes[223] = SwapU32_80365A94(-2147453065);
+gHyFontPalettes[224] = SwapU32_80365A94(0x777700U);
+gHyFontPalettes[225] = SwapU32_80365A94(0x8777700U);
+gHyFontPalettes[226] = SwapU32_80365A94(0x11777700U);
+gHyFontPalettes[227] = SwapU32_80365A94(0x19777700U);
+gHyFontPalettes[228] = SwapU32_80365A94(0x22777700U);
+gHyFontPalettes[229] = SwapU32_80365A94(0x2a777700U);
+gHyFontPalettes[230] = SwapU32_80365A94(0x33777700U);
+gHyFontPalettes[231] = SwapU32_80365A94(0x3b777700U);
+gHyFontPalettes[232] = SwapU32_80365A94(0x44777700U);
+gHyFontPalettes[233] = SwapU32_80365A94(0x4c777700U);
+gHyFontPalettes[234] = SwapU32_80365A94(0x55777700U);
+gHyFontPalettes[235] = SwapU32_80365A94(0x5d777700U);
+gHyFontPalettes[236] = SwapU32_80365A94(0x66777700U);
+gHyFontPalettes[237] = SwapU32_80365A94(0x6e777700U);
+gHyFontPalettes[238] = SwapU32_80365A94(0x77777700U);
+gHyFontPalettes[239] = SwapU32_80365A94(-2139654400);
+gHyFontPalettes[240] = SwapU32_80365A94(0x777777U);
+gHyFontPalettes[241] = SwapU32_80365A94(0x8777777U);
+gHyFontPalettes[242] = SwapU32_80365A94(0x11777777U);
+gHyFontPalettes[243] = SwapU32_80365A94(0x19777777U);
+gHyFontPalettes[244] = SwapU32_80365A94(0x22777777U);
+gHyFontPalettes[245] = SwapU32_80365A94(0x2a777777U);
+gHyFontPalettes[246] = SwapU32_80365A94(0x33777777U);
+gHyFontPalettes[247] = SwapU32_80365A94(0x3b777777U);
+gHyFontPalettes[248] = SwapU32_80365A94(0x44777777U);
+gHyFontPalettes[249] = SwapU32_80365A94(0x4c777777U);
+gHyFontPalettes[250] = SwapU32_80365A94(0x55777777U);
+gHyFontPalettes[251] = SwapU32_80365A94(0x5d777777U);
+gHyFontPalettes[252] = SwapU32_80365A94(0x66777777U);
+gHyFontPalettes[253] = SwapU32_80365A94(0x6e777777U);
+gHyFontPalettes[254] = SwapU32_80365A94(0x77777777U);
+gHyFontPalettes[255] = SwapU32_80365A94(-2139654281);
 }
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31E8)(void) = (void (*)(void))fn_80365A94;
 
-void *lbl_805709B0 = 0;  /* 0x805709B0 */
-s32 lbl_805709B4 = 0;  /* 0x805709B4 */
+void *gHyFont = 0;  /* 0x805709B0 */
+s32 gHyFontReady = 0;  /* 0x805709B4 */
 
-void *lbl_80438AF8[4] = {
-    0, 0, &fn_80364164, &fn_803649E0
+void *HyFont_vtbl[4] = {
+    0, 0, &HyFont_dtor, &HyFont_CacheGlyph
 };  /* 0x80438AF8 size 0x10 */
 
-u32 lbl_8050CE00[256] = {0};  /* 0x8050CE00 */
+u32 gHyFontPalettes[256] = {0};  /* 0x8050CE00 */

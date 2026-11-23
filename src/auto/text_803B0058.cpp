@@ -7,9 +7,9 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* T_fn_803B27B0_ret: the sound channel record fn_803B27B0 returns for a handle */
+/* T_fn_803B27B0_ret: the sound channel record MlSfdControl_GetCreateParam returns for a handle */
 typedef struct T_fn_803B27B0_ret { u8 p0[0x8]; s32 f8; s32 fC; u32 f10; u8 p14[0xC]; s32 f20; s32 f24; } T_fn_803B27B0_ret;
-/* S803B00DC: first parameter of fn_803B00DC */
+/* S803B00DC: first parameter of MlSfdBase_SetId */
 #define S803B00DC_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
@@ -54,55 +54,55 @@ struct VInit {
     virtual void v1();
     virtual void init();
 };
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_803B1F90(void *, s32);
+M2C_UNK MlSfdControl_dtor(void *, s32);
 
-void fn_803B0058(Obj803DFE00V *arg0) {
+void MlSfdBase_RequestDelete(Obj803DFE00V *arg0) {
     arg0->m803ABC6C();
     arg0->m803ABC64();
     arg0->f4 |= 0x8000;
 }
 
-void fn_803B00B0(S803B00B0 *arg0, s32 arg1) {
+void MlSfdBase_SetTtl(S803B00B0 *arg0, s32 arg1) {
     arg0->f14 = arg1;
 }
 
-u32 fn_803B00B8(Obj80439FD0 *arg0) {
+u32 MlSfdBase_TickTtl(Obj80439FD0 *arg0) {
     if (arg0->f4 & 0x8000) {
         arg0->f14 = (u32) (arg0->f14 - 1);
     }
     return (u32) arg0->f14 >> 0x1FU;
 }
 
-void fn_803B00DC(S803B00DC *arg0, s32 arg1) {
+void MlSfdBase_SetId(S803B00DC *arg0, s32 arg1) {
     arg0->f18 = arg1;
 }
 
 /* unit-local structs (m2 fork A) */
-M2C_UNK fn_803B00E4(Obj80439FD0 *arg0, s32 arg1) {
-    extern void *lbl_80439FD0[20];
+M2C_UNK MlSfdDraw_ctor(Obj80439FD0 *arg0, s32 arg1) {
+    extern void *MlSfdDraw_vtbl[20];
 
-    M2C_UNK fn_803B1ECC(void *);
+    M2C_UNK MlSfdControl_ctor(void *);
     u32 fn_8037EF34(u32);
-    f32 fn_80372FDC(void);
-    f32 fn_80372FEC(void);
+    f32 HySystem_GetScreenWidth(void);
+    f32 HySystem_GetScreenHeight(void);
     u32 x;
 
     if (arg1 != 0) {
         arg0->f0 = (S803B00B0 *)((u8 *) arg0 + 0x50);
-        fn_803B1ECC((u8 *) arg0 + 0x50);
+        MlSfdControl_ctor((u8 *) arg0 + 0x50);
     }
-    arg0->f48 = ((u8 *)lbl_80439FD0);
-    arg0->f0->f10 = &lbl_80439FD0[7];
+    arg0->f48 = ((u8 *)MlSfdDraw_vtbl);
+    arg0->f0->f10 = &MlSfdDraw_vtbl[7];
     arg0->f0->f160 = (u8 *) arg0 + 0x50 - ((u8 *)arg0->f0);
     x = fn_8037EF34(0x53464444);
     arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f4 = 0;
     arg0->f8 = 0.0f;
     arg0->fC = 0.0f;
-    arg0->f10 = fn_80372FDC();
-    arg0->f14_1 = fn_80372FEC();
+    arg0->f10 = HySystem_GetScreenWidth();
+    arg0->f14_1 = HySystem_GetScreenHeight();
     arg0->f18 = 0.0f;
     arg0->f1C = 0.0f;
     arg0->f20 = -10.1000004f;
@@ -120,34 +120,34 @@ M2C_UNK fn_803B00E4(Obj80439FD0 *arg0, s32 arg1) {
 
 void *fn_803B01F0(VInit *arg0, s32 arg1) {
     Obj80439FD0 *self = (Obj80439FD0 *)arg0;
-    extern void *lbl_80439FD0[20];
+    extern void *MlSfdDraw_vtbl[20];
 
     if (arg0 != NULL) {
-        self->f48 = ((u8 *)lbl_80439FD0);
-        (self->f0)->f10 = &lbl_80439FD0[7];
+        self->f48 = ((u8 *)MlSfdDraw_vtbl);
+        (self->f0)->f10 = &MlSfdDraw_vtbl[7];
         (self->f0)->f160 = (s32) arg0 + 0x50 - (s32) self->f0;
         arg0->init();
         if (arg1 != 0) {
-            fn_803B1F90((char *) arg0 + 0x50, 0);
+            MlSfdControl_dtor((char *) arg0 + 0x50, 0);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_803B028C(const s32 *arg0) {
-    T_fn_803B27B0_ret *fn_803B27B0(s32);
-    return fn_803B27B0(*arg0)->f8;
+s32 MlSfdDraw_GetWidth(const s32 *arg0) {
+    T_fn_803B27B0_ret *MlSfdControl_GetCreateParam(s32);
+    return MlSfdControl_GetCreateParam(*arg0)->f8;
 }
 
-s32 fn_803B02B4(s32 *arg0) {
-    T_fn_803B27B0_ret *fn_803B27B0(s32);
-    if (fn_803B27B0(*arg0)->f20 == 0x21) {
-        return fn_803B27B0(*arg0)->fC / 2;
+s32 MlSfdDraw_GetHeight(s32 *arg0) {
+    T_fn_803B27B0_ret *MlSfdControl_GetCreateParam(s32);
+    if (MlSfdControl_GetCreateParam(*arg0)->f20 == 0x21) {
+        return MlSfdControl_GetCreateParam(*arg0)->fC / 2;
     }
-    return fn_803B27B0(*arg0)->fC;
+    return MlSfdControl_GetCreateParam(*arg0)->fC;
 }
 
 void fn_803B0318(S803B0318 *arg0, f32 farg0) {
@@ -158,7 +158,7 @@ void fn_803B0320(S803B0320 *arg0, f32 farg0) {
     arg0->f14 = farg0;
 }
 
-void fn_803B0328(Obj80439FD0 *arg0, s32 arg1) {
+void MlSfdDraw_SetColor(Obj80439FD0 *arg0, s32 arg1) {
     arg0->f28 = arg1;
     arg0->f2C = arg1;
     arg0->f30 = arg1;
@@ -182,26 +182,26 @@ s32 fn_803B034C(Obj80439FD0 *arg0) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 /* unit-local structs (m2 fork A) */
-void fn_803B0354(Obj80439FD0 *arg0) {
-    extern S80362BB0 *lbl_805709A0;
+void MlSfdDraw_Draw(Obj80439FD0 *arg0) {
+    extern S80362BB0 *gHyCurrentEnv;
 
-    M2C_UNK fn_8035E06C(void *, s32, s32);
-    M2C_UNK fn_80362950(void *);
-    M2C_UNK fn_80362968(void *);
-    s32 fn_80362980(void *);
-    M2C_UNK fn_80362BB0(void *);
-    M2C_UNK fn_80363004(void *);
-    M2C_UNK fn_80363074(void *);
-    s32 fn_8036E2B0(void);
-    M2C_UNK fn_8036E3A4(void);
+    M2C_UNK HyAttr_SetFlags(void *, s32, s32);
+    M2C_UNK HyEnv_PushMatrix(void *);
+    M2C_UNK HyEnv_PopMatrix(void *);
+    s32 HyEnv_GetMatrix(void *);
+    M2C_UNK HyEnv_CommitAttr(void *);
+    M2C_UNK HyEnv_PushAttr(void *);
+    M2C_UNK HyEnv_PopAttr(void *);
+    s32 HyPrim_Begin(void);
+    M2C_UNK HyPrim_End(void);
     M2C_UNK fn_8036E4CC(s32, s32);
-    M2C_UNK fn_8036E564(s32);
+    M2C_UNK HyPrim_SetTexture(s32);
     M2C_UNK fn_8036E6F8(void *, s32, s32);
-    M2C_UNK fn_8039E28C(s32);
-    M2C_UNK fn_8039E338(s32, s32, f32 *);
-    s32 fn_803B028C(const s32 *);
-    s32 fn_803B02B4(s32 *);
-    T_fn_803B27B0_ret *fn_803B27B0(s32);
+    M2C_UNK IzMtx_Identity(s32);
+    M2C_UNK IzMtx_CopyTranslate(s32, s32, f32 *);
+    s32 MlSfdDraw_GetWidth(const s32 *);
+    s32 MlSfdDraw_GetHeight(s32 *);
+    T_fn_803B27B0_ret *MlSfdControl_GetCreateParam(s32);
     struct {
         f32 x, y, z, u, v;
         u32 color;
@@ -301,39 +301,39 @@ void fn_803B0354(Obj80439FD0 *arg0) {
         verts[3].u = u;
         verts[3].v = 0.0f;
         verts[3].color = color3;
-        saved = lbl_805709A0;
+        saved = gHyCurrentEnv;
         cur = saved;
         if (arg0->f38) {
             cur = arg0->f38;
-            lbl_805709A0 = cur;
+            gHyCurrentEnv = cur;
         }
-        fn_803B028C((const long *)arg0);
-        fn_803B02B4((long *)arg0);
-        fn_80363004(cur);
-        fn_80362BB0(cur);
-        fn_8035E06C(cur->f120, -1, 0x800);
-        fn_80362BB0(cur);
+        MlSfdDraw_GetWidth((const long *)arg0);
+        MlSfdDraw_GetHeight((long *)arg0);
+        HyEnv_PushAttr(cur);
+        HyEnv_CommitAttr(cur);
+        HyAttr_SetFlags(cur->f120, -1, 0x800);
+        HyEnv_CommitAttr(cur);
         obj.value = cur->f120;
         obj.value->f10 &= ~0x40;
         value = arg0->f44;
-        fn_80362BB0(cur);
+        HyEnv_CommitAttr(cur);
         cur->f120->f4C = value;
         value = arg0->f40;
-        fn_80362BB0(cur);
+        HyEnv_CommitAttr(cur);
         cur->f120->f42 = (u64)value & 0xFFFFULL;
         value = arg0->f3C;
-        fn_80362BB0(cur);
+        HyEnv_CommitAttr(cur);
         obj.value = cur->f120;
         obj.value->f4D = (value & 7) | (obj.value->f4D & 0xF8);
-        fn_80362BB0(cur);
+        HyEnv_CommitAttr(cur);
         obj.value = cur->f120;
         obj.value->f4D = (obj.value->f4D & 0xC7) | 0x18;
-        fn_80362950(cur);
-        fn_8039E28C(fn_80362980(lbl_805709A0));
+        HyEnv_PushMatrix(cur);
+        IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
         vz = arg0->f20;
         vy = arg0->f1C;
         vx = arg0->f18;
-        value = fn_80362980(lbl_805709A0);
+        value = HyEnv_GetMatrix(gHyCurrentEnv);
         vec.word[0] = 0;
         vec.word[1] = 0;
         vec.word[2] = 0;
@@ -341,9 +341,9 @@ void fn_803B0354(Obj80439FD0 *arg0) {
         vec.value[0] = vx;
         vec.value[1] = vy;
         vec.value[2] = vz;
-        fn_8039E338(value, value, vec.value);
+        IzMtx_CopyTranslate(value, value, vec.value);
         flag = 0;
-        if (fn_803B27B0(*(s32 *)arg0)->f20 == 0x11) {
+        if (MlSfdControl_GetCreateParam(*(s32 *)arg0)->f20 == 0x11) {
             if ((((u32)arg0->f28) >> 24) != 0xFF || (((u32)arg0->f2C) >> 24) != 0xFF ||
                 (((u32)arg0->f30) >> 24) != 0xFF || (((u32)arg0->f34) >> 24) != 0xFF) {
                 flag = 1;
@@ -351,44 +351,44 @@ void fn_803B0354(Obj80439FD0 *arg0) {
         } else {
             flag = 1;
         }
-        if (fn_8036E2B0()) {
+        if (HyPrim_Begin()) {
             fn_8036E4CC(3, flag);
-            fn_8036E564(arg0->f4);
+            HyPrim_SetTexture(arg0->f4);
             fn_8036E6F8(verts, 4, 4);
-            fn_8036E3A4();
+            HyPrim_End();
         }
-        fn_80362968(cur);
-        fn_80363074(cur);
-        lbl_805709A0 = saved;
+        HyEnv_PopMatrix(cur);
+        HyEnv_PopAttr(cur);
+        gHyCurrentEnv = saved;
     }
 }
 #pragma pop
 
 s32 fn_803B09DC(Obj80439FD0 *arg0) {
-    void *fn_8000D760(s32);
-    void *fn_80370B34(void *,s32,u32,u32,s32,s32,s32);
-    T_fn_803B27B0_ret *fn_803B27B0(s32);
+    void *GnkNew(s32);
+    void *HyTexSurface_ctor2(void *,s32,u32,u32,s32,s32,s32);
+    T_fn_803B27B0_ret *MlSfdControl_GetCreateParam(s32);
     
     s32 width;
     u32 height;
     void *obj;
     u32 size;
-    width=fn_803B028C((const long *)arg0);
-    height=fn_803B02B4((long *)arg0);
-    if(fn_803B27B0(((s32)arg0->f0))->f20==0x21)
-        fn_803B27B0(((s32)arg0->f0));
-    switch(fn_803B27B0(((s32)arg0->f0))->f24) {
+    width=MlSfdDraw_GetWidth((const long *)arg0);
+    height=MlSfdDraw_GetHeight((long *)arg0);
+    if(MlSfdControl_GetCreateParam(((s32)arg0->f0))->f20==0x21)
+        MlSfdControl_GetCreateParam(((s32)arg0->f0));
+    switch(MlSfdControl_GetCreateParam(((s32)arg0->f0))->f24) {
     case 2:
     case 0:
-        obj=fn_8000D760(0x40);
-        if(obj) obj=fn_80370B34(obj,width,height,0xF4002002,0,0,0);
+        obj=GnkNew(0x40);
+        if(obj) obj=HyTexSurface_ctor2(obj,width,height,0xF4002002,0,0,0);
         arg0->f4= (s32)(obj);
         if(!obj) goto fail;
-        fn_803B00B0((arg0->f0), (long)2);
+        MlSfdBase_SetTtl((arg0->f0), (long)2);
         break;
     case 1:
-        obj=fn_8000D760(0x40);
-        if(obj) obj=fn_80370B34(obj,width,height,0x13002,0,0,0);
+        obj=GnkNew(0x40);
+        if(obj) obj=HyTexSurface_ctor2(obj,width,height,0x13002,0,0,0);
         arg0->f4= (s32)(obj);
         if(!obj) goto fail;
         break;
@@ -414,21 +414,21 @@ void fn_803B0B20(Obj80439FD0 *arg0) {
 #include "VBase803B.h"
 void Obj803B0058::key() {}
 
-void fn_803B256C(void *arg0);
+void MlSfdControl_Stop(void *arg0);
 
-void fn_803B26D4(FlagObj *arg0);
-T_fn_803B27B0_ret *fn_803B27B0(s32 arg0);
+void MlSfdControl_Update(FlagObj *arg0);
+T_fn_803B27B0_ret *MlSfdControl_GetCreateParam(s32 arg0);
 
 #pragma force_active on
 extern void fn_803B0B70();
 extern void fn_803B0B84();
 extern void fn_803B0B98();
 extern void fn_803B0BAC();
-void *lbl_80439FD0[20] = {
+void *MlSfdDraw_vtbl[20] = {
     0, 0, &fn_803B01F0, &fn_803B09DC,
-    &fn_803B0B20, &fn_803B034C, &fn_803B0354, 0,
-    0, &fn_803B0BAC, &fn_803B0058, &fn_803B0B70,
-    &fn_803B26D4, &fn_803B256C, &fn_803B0B98, &fn_803B0B84,
+    &fn_803B0B20, &fn_803B034C, &MlSfdDraw_Draw, 0,
+    0, &fn_803B0BAC, &MlSfdBase_RequestDelete, &fn_803B0B70,
+    &MlSfdControl_Update, &MlSfdControl_Stop, &fn_803B0B98, &fn_803B0B84,
     0, 0, 0, 0
 };  /* 0x80439FD0 size 0x50 */
 

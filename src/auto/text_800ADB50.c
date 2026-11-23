@@ -5,15 +5,15 @@
 /* pointee structs (pointer analysis, s58) */
 extern const char lbl_803B9118[];
 
-M2C_UNK fn_8000FC28();
+M2C_UNK GnkEnvPush();
 M2C_UNK fn_8000FCF8();
-M2C_UNK fn_8000FC40();
+M2C_UNK GnkEnvPop();
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
-M2C_UNK fn_8039E28C();
+M2C_UNK IzMtx_Identity();
 
 typedef struct Triple {
     s32 unk0;
@@ -21,40 +21,40 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-u8 lbl_803EC1D8[];
+u8 DivCg_vtbl[];
 
 M2C_UNK fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
-M2C_UNK fn_80362950(void*); M2C_UNK fn_80363004(void*); M2C_UNK fn_80362BB0(void*); M2C_UNK fn_80362980(void*); M2C_UNK fn_80363074(void*); M2C_UNK fn_80362968(void*);
-M2C_UNK fn_8035E06C(void*,s32,s32); M2C_UNK fn_8039E28C();
-void fn_80360E3C(void); void fn_80360E18(s32); void fn_80360EA0(void);
-void fn_8039F0F0(const char*,...);
-M2C_UNK fn_8036E2B0(); M2C_UNK fn_8036E3A4(); s32 fn_8036E4CC(s32,u32);
-void fn_8036E734(void*,s32,s32); void fn_8037D40C(s32,void*,s32); f32 fn_80381588(s32);
-extern void *lbl_805709A0;
+M2C_UNK HyEnv_PushMatrix(void*); M2C_UNK HyEnv_PushAttr(void*); M2C_UNK HyEnv_CommitAttr(void*); M2C_UNK HyEnv_GetMatrix(void*); M2C_UNK HyEnv_PopAttr(void*); M2C_UNK HyEnv_PopMatrix(void*);
+M2C_UNK HyAttr_SetFlags(void*,s32,s32); M2C_UNK IzMtx_Identity();
+void HyDbgPrint_Push(void); void HyDbgPrint_SetSize(s32); void HyDbgPrint_Pop(void);
+void IzDbgPrint(const char*,...);
+M2C_UNK HyPrim_Begin(); M2C_UNK HyPrim_End(); s32 fn_8036E4CC(s32,u32);
+void fn_8036E734(void*,s32,s32); void IzHeap_GetInfo(s32,void*,s32); f32 IzUtoF(s32);
+extern void *gHyCurrentEnv;
 ColorVertex v[4];
 s32 info[8];
 f32 h=height;
 f32 width=5.0f;
 f32 left;
-S80362BB0 *mgr=lbl_805709A0;
+S80362BB0 *mgr=gHyCurrentEnv;
 f32 denom,used,ratio,x=ax,y=ay;
 u32 color,i;
 if(arg0) {
-fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
-fn_80362950(mgr); fn_80363004(mgr); fn_80362BB0(mgr);
+GnkEnvPush(); fn_8000FCF8(); IzHeap_GetInfo(arg0,info,0);
+HyEnv_PushMatrix(mgr); HyEnv_PushAttr(mgr); HyEnv_CommitAttr(mgr);
 mgr->f120->f10&=~0x40;
-fn_80362BB0(mgr); fn_8035E06C(mgr->f120,0,0x800);
-fn_80362BB0(mgr); mgr->f120->f42=0xffff;
-fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
+HyEnv_CommitAttr(mgr); HyAttr_SetFlags(mgr->f120,0,0x800);
+HyEnv_CommitAttr(mgr); mgr->f120->f42=0xffff;
+HyEnv_GetMatrix(mgr); IzMtx_Identity(); HyDbgPrint_Push(); HyDbgPrint_SetSize(10);
 (void)0.0f; /* pool order: the original creates 0.0f before 2.0f */
-fn_8039F0F0(lbl_803B9118,(s8)arg1,x-5.0f,2.0f+y);
-fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
-denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
-denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
+IzDbgPrint(lbl_803B9118,(s8)arg1,x-5.0f,2.0f+y);
+HyDbgPrint_Pop(); HyPrim_Begin(); fn_8036E4CC(4,0);
+denom=IzUtoF(info[0]); ratio=IzUtoF(info[0]-info[5])/denom;
+denom=IzUtoF(info[0]); used=IzUtoF(info[2])/denom;
 v[0].x=x-width/2.0f; v[0].y=y; v[0].z=0.0f;
 v[1].x=x+width/2.0f; v[1].y=y; v[1].z=0.0f;
 v[2].x=x-width/2.0f; v[2].y=y-h*ratio; v[2].z=0.0f;
@@ -76,15 +76,15 @@ v[2].x=x+width;v[2].y=y-h*(f32)i;v[2].z=-2.0f;
 v[3].x=x+width;v[3].y=(y-2.0f)-h*(f32)i;v[3].z=-2.0f;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
-fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();
+HyPrim_End();HyEnv_PopAttr(mgr);HyEnv_PopMatrix(mgr);GnkEnvPop();
 }
 }
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-M2C_UNK fn_80362980(void *);
+M2C_UNK HyEnv_GetMatrix(void *);
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 /* .rodata 803B9118-803B9120 */
 const char lbl_803B9118[4] = "%c\n";

@@ -2,7 +2,7 @@
 #include "common.h"
 
 #include "ActorSpawnVt.h"
-#include "cls/Obj80406F80.h"
+#include "cls/SlgUnitStateBase.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
 #include "cpp/Obj80406E20.hpp"
@@ -29,23 +29,23 @@ typedef struct T_lbl_8056FFBC_2 {
     struct T80194D98_a *f50;
 } T_lbl_8056FFBC_2;
 
-M2C_UNK fn_801B1148(s32, s32, s32, s32);
+M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
 
-extern T_lbl_8056FFBC_2 *lbl_8056FFBC;
+extern T_lbl_8056FFBC_2 *gSlgWork;
 
-M2C_UNK fn_803ABC68();
+M2C_UNK IzTask_Phase2Pre();
 
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern T_lbl_8056FF88 *gSlgMain;
 
-s32 fn_801B3688(const void *, s32);
+s32 SlgUnit_IsAbkFinished(const void *, s32);
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
 M2C_UNK fn_801BFED8(void *, s32);
 
-M2C_UNK fn_801BE2D0();
-M2C_UNK fn_801BE340();
+M2C_UNK SlgUnitStateBase_Kill();
+M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 void fn_801C02F0(void *,s32);
 s32 fn_801C0B18(const void *);
@@ -56,31 +56,31 @@ M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
 
 M2C_UNK fn_801C19FC(s32);
 
-void fn_801BE33C(s32);
+void SlgUnitStateBase_Phase3Pre(s32);
 
-M2C_UNK fn_801BE204(void *, s32, s32, s32, s32);
+M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
 extern void fn_800F0240();
 extern void fn_800F02DC();
-void fn_80194EE0(void);
-void fn_80194EE4(Obj80405A08 *arg0);
-void fn_80194F2C(Obj80405A08 *arg0);
-void fn_80194FC4(void *arg0);
-M2C_UNK fn_80194FF0(Obj80406F80 *arg0, s32 arg1);
-void fn_8019505C(s32 arg0);
+void SlgUnitStateGuard_Kill(void);
+void fn_80194EE4(SlgUnitStateGuard *arg0);
+void SlgUnitStateGuard_Phase1Pre(SlgUnitStateGuard *arg0);
+void SlgUnitStateGuard_Phase3Pre(void *arg0);
+M2C_UNK SlgUnitStateGuard_dtor(SlgUnitStateBase *arg0, s32 arg1);
+void SlgUnitStateGuard_dtor_thunk(s32 arg0);
 void fn_8019A3D0(void *arg0, s32 arg1);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80405A08[22] = {
-    0, 0, &fn_80194FF0, &fn_80194F2C,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80194FC4,
-    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_80194EE0, 0, 0,
-    &fn_8019505C, &fn_8019A3D0, &fn_800F0240, &fn_80194EE4,
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SlgUnitStateGuard_vtbl[22] = {
+    0, 0, &SlgUnitStateGuard_dtor, &SlgUnitStateGuard_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateGuard_Phase3Pre,
+    &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgUnitStateGuard_Kill, 0, 0,
+    &SlgUnitStateGuard_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80194EE4,
     &fn_800F02DC, 0
 };  /* 0x80405A08 size 0x58 */
 
@@ -93,28 +93,28 @@ typedef struct T80194D98_a {
     u8 p0[0x220];
     T80194D98_a_elem f220[1];
 } T80194D98_a;
-void *fn_80194D98(Obj80405A08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+void *SlgUnitStateGuard_ctor(SlgUnitStateGuard *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 
-extern T_lbl_8056FFBC_2 *lbl_8056FFBC;
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern T_lbl_8056FFBC_2 *gSlgWork;
+extern T_lbl_8056FF88 *gSlgMain;
 
 s32 value; Obj80406E20 *p; s32 index;
-fn_801BE204(arg0,arg1,arg2,arg3,arg4);
-arg0->f10 = lbl_80405A08;
-arg0->f34 = &lbl_80405A08[14];
+SlgUnitStateBase_ctor(arg0,arg1,arg2,arg3,arg4);
+arg0->f10 = SlgUnitStateGuard_vtbl;
+arg0->f34 = &SlgUnitStateGuard_vtbl[14];
 arg0->f0=0x44525547;
-p=(Obj80406E20 *)(lbl_8056FFBC->f50);
+p=(Obj80406E20 *)(gSlgWork->f50);
 if(p==NULL) value=0; else value=p->f1F8;
 p=(Obj80406E20 *)arg0->f4C;
 p->fA0+=value;
-fn_801B1148((s32)arg0->f4C,20,0,-1);
+SlgUnit_CheckMdlNumber((s32)arg0->f4C,20,0,-1);
 fn_801C02F0(arg0->f4C,5);
 p=(Obj80406E20 *)arg0->f4C;
 p->fA4|=4;
 index=fn_801C0B18(arg0->f4C);
-fn_801BFED8(arg0->f4C,lbl_8056FFBC->f50->f220[index].f2);
+fn_801BFED8(arg0->f4C,gSlgWork->f50->f220[index].f2);
 if(!(arg0->f48&0x11)) {
-if(lbl_8056FF88) p=(Obj80406E20 *)(lbl_8056FF88->f9C); else p=(Obj80406E20 *)NULL;
+if(gSlgMain) p=(Obj80406E20 *)(gSlgMain->f9C); else p=(Obj80406E20 *)NULL;
 fn_801A0C20(p->f48,23,0,1,-1,0.0f);
 }
 if(!(arg0->f48&0x101)) fn_801C19C8(arg0->f4C,3);
@@ -123,28 +123,28 @@ fn_801CBE8C(arg0->f4C);
 return arg0;
 }
 
-void fn_80194EE0(void) {
-    M2C_UNK fn_801BE2D0();
+void SlgUnitStateGuard_Kill(void) {
+    M2C_UNK SlgUnitStateBase_Kill();
 
-    fn_801BE2D0();
+    SlgUnitStateBase_Kill();
 }
 
-void fn_80194EE4(Obj80405A08 *arg0) {
+void fn_80194EE4(SlgUnitStateGuard *arg0) {
     fn_801C19FC((s32)arg0->f4C);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x28);
 }
 
-void fn_80194F2C(Obj80405A08 *arg0) {
-    M2C_UNK fn_803ABC60();
-    s32 fn_801B3688(const void *, s32);
+void SlgUnitStateGuard_Phase1Pre(SlgUnitStateGuard *arg0) {
+    M2C_UNK IzTask_Phase1Pre();
+    s32 SlgUnit_IsAbkFinished(const void *, s32);
     void fn_801BFC14(s32);
     s32 fn_801C113C(void *);
     s32 var_r0;
     Obj80406808 *temp_r4;
     s32 temp;
 
-    fn_803ABC60();
-    if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)arg0->f4C, (long)0x14) != 0) {
+    IzTask_Phase1Pre();
+    if (!((s32)arg0->f48 & 3) && SlgUnit_IsAbkFinished((const void *)arg0->f4C, (long)0x14) != 0) {
         temp = fn_801C113C(arg0->f4C) == 1;
         if (temp == 0) {
             temp_r4 = arg0->f4C;
@@ -161,39 +161,39 @@ void fn_80194F2C(Obj80405A08 *arg0) {
     }
 }
 
-void fn_80194FC4(void *arg0) {
- fn_801BE33C((long)arg0);
+void SlgUnitStateGuard_Phase3Pre(void *arg0) {
+ SlgUnitStateBase_Phase3Pre((long)arg0);
  if (arg0) return;
 }
 
-M2C_UNK fn_80194FF0(Obj80406F80 *arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+M2C_UNK SlgUnitStateGuard_dtor(SlgUnitStateBase *arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0(&arg0->f34, 0);
-            fn_80017824(arg0, 0);
+            SlgMsgNode_dtor(&arg0->f34, 0);
+            GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
-void fn_8019505C(s32 arg0) {
-    M2C_UNK fn_80194FF0(Obj80406F80 *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))fn_80194FF0)(arg0 - 0x34);
+void SlgUnitStateGuard_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgUnitStateGuard_dtor(SlgUnitStateBase *arg0, s32 arg1);
+    ((M2C_UNK (*)(s32))SlgUnitStateGuard_dtor)(arg0 - 0x34);
 }
 
 static void fn_80197728(S_fn_80197728_80194D98 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
+M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 extern const char lbl_803C2BB0[];
 

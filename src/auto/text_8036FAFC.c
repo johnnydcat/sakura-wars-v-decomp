@@ -1,8 +1,8 @@
 /* Functions from 0x8036FAFC to 0x80370188, a part of text_8036F634.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8036FD00: first parameter of fn_8036FD00, fn_8036FD1C, fn_8036FD5C, fn_8036FD7C, fn_8036FD98, fn_8036FDB8, fn_8036FDD4, fn_8036FE6C (merged: same object) */
+/* S8036FD00: first parameter of HySprite_GetAnimCount, HySprite_SetAnim, fn_8036FD5C, fn_8036FD7C, fn_8036FD98, fn_8036FDB8, fn_8036FDD4, fn_8036FE6C (merged: same object) */
 typedef struct S8036FD00 {
     u8 p0[0x4];
     s32 f4;
@@ -98,20 +98,20 @@ typedef struct LazyMesh {
     void *unk78;
 } LazyMesh;
 
-M2C_UNK fn_8036A57C(s32, s32);
+M2C_UNK HyError(s32, s32);
 
-void fn_8037D0E8(s32, s32);
+void IzFree(s32, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8035F3D4(void *, s32);
+M2C_UNK HyBase_dtor(void *, s32);
 
-s32 fn_8036FA90(void *arg0, s32 arg1);
+s32 HySprite_DrawCallback(void *arg0, s32 arg1);
 
 void fn_8039762C(void *);
-s32 fn_80397640(void *, s32);
+s32 HySprData_Bind(void *, s32);
 
-void fn_8036FAFC(void *arg0, void *arg1) {
+void HySprite_Init(void *arg0, void *arg1) {
     RpshObj *obj = arg0;
     f32 zero;
     f32 one;
@@ -130,9 +130,9 @@ void fn_8036FAFC(void *arg0, void *arg1) {
     obj->unk78 = 0;
     obj->unk58 = 0;
     if (!(obj->flags & 0x40000000)) {
-        if (fn_80397640(&obj->body, obj->unk20) == 0) {
+        if (HySprData_Bind(&obj->body, obj->unk20) == 0) {
             obj->flags |= 0x40000000;
-            fn_8036A57C(3, 0x70);
+            HyError(3, 0x70);
         } else {
             obj->unk1C = 0;
             obj->flags |= 0x20000000;
@@ -140,49 +140,49 @@ void fn_8036FAFC(void *arg0, void *arg1) {
     }
 }
 
-void *fn_8036FBC0(Obj80439300 *arg0) {
-    void fn_8036FAFC(void *, void *);
-    M2C_UNK fn_8035F2E4();
-    extern void * lbl_80439300[];
+void *HySprite_ctor(HySprite *arg0) {
+    void HySprite_Init(void *, void *);
+    M2C_UNK HyBase_ctor();
+    extern void * HySprite_vtbl[];
 
-    fn_8035F2E4();
-    arg0->f10 = lbl_80439300;
-    fn_8036FAFC(arg0, lbl_80439300);
+    HyBase_ctor();
+    arg0->f10 = HySprite_vtbl;
+    HySprite_Init(arg0, HySprite_vtbl);
     return arg0;
 }
 
-void *fn_8036FC04(Obj80439300 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8035F2E4(void *, s32);
-    void fn_8036FAFC(void *, void *);
-    extern void * lbl_80439300[];
+void *HySprite_ctor2(HySprite *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK HyBase_ctor(void *, s32);
+    void HySprite_Init(void *, void *);
+    extern void * HySprite_vtbl[];
 
-    fn_8035F2E4(arg0, arg1);
-    arg0->f10 = lbl_80439300;
-    fn_8036FAFC(arg0, lbl_80439300);
+    HyBase_ctor(arg0, arg1);
+    arg0->f10 = HySprite_vtbl;
+    HySprite_Init(arg0, HySprite_vtbl);
     if (((s32)arg0->f4) & 0x20000000) {
         arg0->f58 = arg2;
     }
     return arg0;
 }
 
-void *fn_8036FC64(Obj80439300 *arg0, s32 arg1) {
-    void fn_8037D0E8(s32, s32);
+void *HySprite_dtor(HySprite *arg0, s32 arg1) {
+    void IzFree(s32, s32);
     M2C_UNK fn_80397F90(void *);
-    M2C_UNK fn_8035F3D4(void *, s32);
-    M2C_UNK fn_8000D810(void *);
-    extern void * lbl_80439300[];
+    M2C_UNK HyBase_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
+    extern void * HySprite_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80439300;
+        arg0->f10 = HySprite_vtbl;
         if (arg0->f78 != 0) {
-            fn_8037D0E8(arg0->f78, 0);
+            IzFree(arg0->f78, 0);
         }
         if (((s32)arg0->f4) & 0x20000000) {
             fn_80397F90(&arg0->f3C);
         }
-        fn_8035F3D4(arg0, 0);
+        HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -196,16 +196,16 @@ void fn_8036FCFC(void) {
 
 }
 
-s32 fn_8036FD00(S8036FD00 *arg0) {
-    s32 fn_80397FA4(void *);
+s32 HySprite_GetAnimCount(S8036FD00 *arg0) {
+    s32 HySprData_GetAnimCount(void *);
 
     if (arg0->f4 & 0x20000000) {
-        return fn_80397FA4((s8 *)arg0->f3C);
+        return HySprData_GetAnimCount((s8 *)arg0->f3C);
     }
     return 0;
 }
 
-void fn_8036FD1C(S8036FD00 *arg0, s32 arg1) {
+void HySprite_SetAnim(S8036FD00 *arg0, s32 arg1) {
     f32 fn_80397FB0(void **, s32);
 
     arg0->f74 = 1;
@@ -258,12 +258,12 @@ void fn_8036FDD4(S8036FD00 *arg0, f32 farg0) {
     arg0->f6C = farg0;
 }
 
-s32 fn_8036FDE4(void *arg0) {
-    s32 fn_80398094(void *);
-    void *fn_8037CF7C(s32, s32);
-    M2C_UNK fn_8036A57C(s32, s32);
-    M2C_UNK fn_803980E8(void *, void *);
-    M2C_UNK fn_803969DC(void *, void *, s32, void *, f32);
+s32 HySprite_BuildMesh(void *arg0) {
+    s32 HySprData_GetEvalWorkSize(void *);
+    void *IzMalloc(s32, s32);
+    M2C_UNK HyError(s32, s32);
+    M2C_UNK HySprData_InitEvalWork(void *, void *);
+    M2C_UNK HySprData_EvalAnim(void *, void *, s32, void *, f32);
     typedef struct {
         u8 pad[0x3C];
         u8 unk3C[0x20];
@@ -276,22 +276,22 @@ s32 fn_8036FDE4(void *arg0) {
     S *obj = arg0;
 
     if (obj->unk78 == NULL) {
-        obj->unk78 = fn_8037CF7C(fn_80398094(obj->unk3C), 0);
+        obj->unk78 = IzMalloc(HySprData_GetEvalWorkSize(obj->unk3C), 0);
         if (obj->unk78 == NULL) {
-            fn_8036A57C(3, 0x71);
+            HyError(3, 0x71);
             return 0;
         }
-        fn_803980E8(obj->unk78, obj->unk3C);
+        HySprData_InitEvalWork(obj->unk78, obj->unk3C);
     }
-    fn_803969DC(obj->unk78, obj->unk3C, obj->unk70, obj->unk5C, obj->unk6C);
+    HySprData_EvalAnim(obj->unk78, obj->unk3C, obj->unk70, obj->unk5C, obj->unk6C);
     return 1;
 }
 
 s32 fn_8036FE6C(S8036FD00 *arg0, s32 arg1) {
-    s32 fn_8036FDE4(void *);
+    s32 HySprite_BuildMesh(void *);
     if ((s32) arg0->f74 != 0) {
         arg0->f74 = 0;
-        fn_8036FDE4(arg0);
+        HySprite_BuildMesh(arg0);
     }
     return arg0->f78->f8 + (arg1 * 0xA0);
 }
@@ -301,80 +301,80 @@ void fn_8036FEC8(s32 arg0) {
     fn_80398004(arg0 + 0x3C);
 }
 
-void fn_8036FED0(s32 arg0) {
-    M2C_UNK fn_80397FE8(s32);
-    fn_80397FE8(arg0 + 0x3C);
+void HySprite_GetNodeCount(s32 arg0) {
+    M2C_UNK HySprData_GetNodeCount(s32);
+    HySprData_GetNodeCount(arg0 + 0x3C);
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8036FED8(Obj80439300 *arg0,s32 arg1){
-void *fn_80362AA4(s32,s32,s32);
-s32 fn_80372F34(s32);
+s32 HySprite_Draw(HySprite *arg0,s32 arg1){
+void *HyEnv_AddEntry(s32,s32,s32);
+s32 HyFrameAlloc(s32);
 void fn_80392908(s32);
-M2C_UNK fn_803967D4(void*,void*,void*,void*,f32,f32);
-M2C_UNK fn_80396A64(void*,void*,void*,f32);
-extern T_lbl_805709A0 *lbl_805709A0;
+M2C_UNK HySprData_DrawAnim(void*,void*,void*,void*,f32,f32);
+M2C_UNK HySprData_DrawEvaluated(void*,void*,void*,f32);
+extern T_lbl_805709A0 *gHyCurrentEnv;
 extern const f32 lbl_80575768;
-T_lbl_805709A0 *mgr = lbl_805709A0;
+T_lbl_805709A0 *mgr = gHyCurrentEnv;
 S8039289C *handle;
 T_fn_8036FED8_obj *obj;
 s32 mode;
 if(arg0->f78&&arg0->f74){
-arg0->f74=0;fn_8036FDE4(arg0);}
+arg0->f74=0;HySprite_BuildMesh(arg0);}
 if(!(arg0->f4&0x20000000))return 0;
-handle=(S8039289C *)fn_80372F34(0x58);if(!handle)return 0;
+handle=(S8039289C *)HyFrameAlloc(0x58);if(!handle)return 0;
 fn_8039289C(((s32)handle),3,(mode=0,arg1&&(mode=2),mode));
 if(!(arg0->f78))
-fn_803967D4(handle,&arg0->f3C,((void *)arg0->f70),&arg0->f5C,arg0->f6C,lbl_80575768);
-else fn_80396A64(handle,&arg0->f3C,((void *)arg0->f78),lbl_80575768);
+HySprData_DrawAnim(handle,&arg0->f3C,((void *)arg0->f70),&arg0->f5C,arg0->f6C,lbl_80575768);
+else HySprData_DrawEvaluated(handle,&arg0->f3C,((void *)arg0->f78),lbl_80575768);
 fn_80392908(((s32)handle));
 mgr->f124=1;
 handle->f48=mgr->f120;
 handle->f4C=arg0->f58;
-obj=fn_80362AA4(((s32)mgr),7,2);if(!obj)return 0;
-obj->f8->f4=fn_8036FA90;
+obj=HyEnv_AddEntry(((s32)mgr),7,2);if(!obj)return 0;
+obj->f8->f4=HySprite_DrawCallback;
 obj->f8->f0=((s32)handle);
 return 1;}
 #pragma global_optimizer reset
 
-void fn_80370024(LazyMesh *arg0, void *arg1, f32 farg0) {
-    s32 fn_8036FDE4(void *);
-    M2C_UNK fn_803967D4(void *, void *, void *, void *, f32, f32);
-    M2C_UNK fn_80396A64(void *, void *, void *, f32);
+void HySprite_AddToPrim(LazyMesh *arg0, void *arg1, f32 farg0) {
+    s32 HySprite_BuildMesh(void *);
+    M2C_UNK HySprData_DrawAnim(void *, void *, void *, void *, f32, f32);
+    M2C_UNK HySprData_DrawEvaluated(void *, void *, void *, f32);
 
     if (arg0->unk78 != NULL && arg0->unk74 != 0) {
         arg0->unk74 = 0;
-        fn_8036FDE4(arg0);
+        HySprite_BuildMesh(arg0);
     }
     if (arg0->unk78 == NULL) {
-        fn_803967D4(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg0->unk6C, farg0);
+        HySprData_DrawAnim(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg0->unk6C, farg0);
     } else {
-        fn_80396A64(arg1, arg0->unk3C, arg0->unk78, farg0);
+        HySprData_DrawEvaluated(arg1, arg0->unk3C, arg0->unk78, farg0);
     }
 }
 
 void fn_803700CC(LazyMesh *arg0, void *arg1, s32 arg2, f32 farg0) {
-    s32 fn_8036FDE4(void *);
-    M2C_UNK fn_803968D4(void *, void *, void *, void *, s32, f32, f32);
-    M2C_UNK fn_80396A94(void *, void *, void *, s32, f32);
+    s32 HySprite_BuildMesh(void *);
+    M2C_UNK HySprData_DrawAnimEx(void *, void *, void *, void *, s32, f32, f32);
+    M2C_UNK HySprData_DrawEvaluatedEx(void *, void *, void *, s32, f32);
 
     if (arg0->unk78 != NULL && arg0->unk74 != 0) {
         arg0->unk74 = 0;
-        fn_8036FDE4(arg0);
+        HySprite_BuildMesh(arg0);
     }
     if (arg0->unk78 == NULL) {
-        fn_803968D4(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg2, arg0->unk6C, farg0);
+        HySprData_DrawAnimEx(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg2, arg0->unk6C, farg0);
     } else {
-        fn_80396A94(arg1, arg0->unk3C, arg0->unk78, arg2, farg0);
+        HySprData_DrawEvaluatedEx(arg1, arg0->unk3C, arg0->unk78, arg2, farg0);
     }
 }
 
-void * lbl_80439320[];
+void * HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
+void *IzMalloc(s32,s32);
 
-s32 fn_80372F34(s32 arg0);
+s32 HyFrameAlloc(s32 arg0);
 
 #pragma push
 
@@ -383,12 +383,12 @@ s32 fn_80372F34(s32 arg0);
 const f32 lbl_80575768 = 0.0f;
 const f32 lbl_8057576C = 1.0f;
 
-extern void fn_8035DF6C();
-extern void fn_8035DF74();
-extern void fn_8035F48C();
+extern void HyBase_GetSubType();
+extern void HyBase_GetType();
+extern void HyBase_Release();
 
-void *lbl_80439300[8] = {
-    0, 0, &fn_8036FC64, &fn_8036FCF8,
-    &fn_8036FCFC, &fn_8035F48C, &fn_8035DF74, &fn_8035DF6C
+void *HySprite_vtbl[8] = {
+    0, 0, &HySprite_dtor, &fn_8036FCF8,
+    &fn_8036FCFC, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
 

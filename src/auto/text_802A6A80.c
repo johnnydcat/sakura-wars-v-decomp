@@ -77,14 +77,14 @@ void *__dt__Q34nw4r3snd9SoundHeapFv(TaskList802A6B50 *arg0, s32 arg1) {
     extern void * lbl_80415DA8[];
     M2C_UNK Destroy__Q44nw4r3snd6detail9FrameHeapFv(void *);
     M2C_UNK __dt__Q44nw4r3snd6detail9FrameHeapFv(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->vtable = lbl_80415DA8;
         Destroy__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list);
         __dt__Q44nw4r3snd6detail9FrameHeapFv(&arg0->list, -1);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

@@ -1,13 +1,13 @@
 /* Functions from 0x80081320 to 0x80081C60, a part of text_80080D2C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T8008154C_node: object behind fn_8008154C:node (inferred from its accesses, s51) */
+/* T8008154C_node: object behind MrsSlideNc_param:node (inferred from its accesses, s51) */
 #define T8008154C_node_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -16,7 +16,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     void *f10; \
     T8008154C_node *f14;
 typedef struct T8008154C_node { T8008154C_node_MEMBERS } T8008154C_node;
-/* T800818E4_node: object behind fn_800813F0:next, fn_800813F0:p, fn_80081468:arg1, fn_8008154C:x (+3 more) (inferred from its accesses, s51) */
+/* T800818E4_node: object behind fn_800813F0:next, fn_800813F0:p, fn_80081468:arg1, MrsSlideNc_param:x (+3 more) (inferred from its accesses, s51) */
 typedef struct T800818E4_node {
     s32 f0;
     s32 f4;
@@ -30,7 +30,7 @@ typedef struct T800818E4_node {
     u32 f7C;
     u32 f80;
 } T800818E4_node;
-/* T800818E4_obj: object behind fn_8008154C:obj, fn_800818E4:obj (inferred from its accesses, s51) */
+/* T800818E4_obj: object behind MrsSlideNc_param:obj, MrsSlideNc_exec:obj (inferred from its accesses, s51) */
 #define T800818E4_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -41,7 +41,7 @@ typedef struct T800818E4_node {
     struct T800818E4_obj_fBC *fBC; \
     void *fC0;
 typedef struct T800818E4_obj { T800818E4_obj_MEMBERS } T800818E4_obj;
-/* S8008154C: first parameter of fn_8008154C */
+/* S8008154C: first parameter of MrsSlideNc_param */
 #define S8008154C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -57,7 +57,7 @@ typedef struct T800818E4_obj { T800818E4_obj_MEMBERS } T800818E4_obj;
     u8 p58[0x3C]; \
     T8008154C_node *f94;
 typedef struct S8008154C { S8008154C_MEMBERS } S8008154C;
-/* S800818E4: first parameter of fn_800818E4 */
+/* S800818E4: first parameter of MrsSlideNc_exec */
 #define S800818E4_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -83,80 +83,80 @@ struct T800818E4_obj_fBC { T800818E4_obj_fBC_MEMBERS };
     u8 p8[0x40]; \
     f32 f48;
 struct T800818E4_node_f8 { T800818E4_node_f8_MEMBERS };
-void fn_800814D8(void *arg0);
-void fn_80081504(Obj803E8FD8 *arg0);
-void fn_8008154C(S8008154C *arg0);
-void fn_800818E4(S800818E4 *arg0);
-void *fn_80081378(Obj803E8FD8 *arg0, s32 arg1);
-extern struct EvtHandler80081 lbl_803E8F60[];
-extern void *lbl_803E8FD8[];
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+void MrsSlideNc_start(void *arg0);
+void MrsSlideNc_stop(MrsSlideNc *arg0);
+void MrsSlideNc_param(S8008154C *arg0);
+void MrsSlideNc_exec(S800818E4 *arg0);
+void *MrsSlideNc_dtor(MrsSlideNc *arg0, s32 arg1);
+extern struct EvtHandler80081 MrsSlideNc_CommandTable[];
+extern void *MrsSlideNc_vtbl[];
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern u8 lbl_8056F1C0[];
 extern u8 lbl_8056F1C8[];
 extern u8 lbl_8056F1D0[];
 extern u8 lbl_8056F1D8[];
 extern u8 lbl_8056F1E0[];
-/* fn_80081BB4 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((M2C_UNK *)lbl_803E8F60)
+/* MrsSlideNc_SInit is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((M2C_UNK *)MrsSlideNc_CommandTable)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E8F60, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 typedef struct EvtHandler80081 { u32 id; void *name; union { PtmfConst c; Pmf pmf; } handler; } EvtHandler80081;
-EvtHandler80081 lbl_803E8F60[5] = { { 0x00000001, &lbl_8056F1C0 }, { 0x00000002, &lbl_8056F1C8 }, { 0x01191000, &lbl_8056F1D0 }, { 0x01191001, &lbl_8056F1D8 }, { 0x00000000, &lbl_8056F1E0 } };
+EvtHandler80081 MrsSlideNc_CommandTable[5] = { { 0x00000001, &lbl_8056F1C0 }, { 0x00000002, &lbl_8056F1C8 }, { 0x01191000, &lbl_8056F1D0 }, { 0x01191001, &lbl_8056F1D8 }, { 0x00000000, &lbl_8056F1E0 } };
 char lbl_803E8FC4[] = "invalid planeId %d";
-void *lbl_803E8FD8[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80081378, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
-static union { PtmfConst c; Pmf pmf; } lbl_803E8F60_ptmfB8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_800814D8 } };
-static PtmfConst lbl_803E8F60_ptmfC4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80081504 };
-static PtmfConst lbl_803E8F60_ptmfD0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008154C };
-static PtmfConst lbl_803E8F60_ptmfDC = { 0x00000000, 0xFFFFFFFF, (u32)fn_800818E4 };
+void *MrsSlideNc_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsSlideNc_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
+static union { PtmfConst c; Pmf pmf; } lbl_803E8F60_ptmfB8 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsSlideNc_start } };
+static PtmfConst lbl_803E8F60_ptmfC4 = { 0x00000000, 0xFFFFFFFF, (u32)MrsSlideNc_stop };
+static PtmfConst lbl_803E8F60_ptmfD0 = { 0x00000000, 0xFFFFFFFF, (u32)MrsSlideNc_param };
+static PtmfConst lbl_803E8F60_ptmfDC = { 0x00000000, 0xFFFFFFFF, (u32)MrsSlideNc_exec };
 
-void fn_80081468(Obj803E8FD8 *arg0, T800818E4_node *arg1);
+void fn_80081468(MrsSlideNc *arg0, T800818E4_node *arg1);
 
-void *fn_80081320(Obj803E8FD8 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    void fn_800813E4(Obj803E8FD8 *);
-    M2C_UNK fn_8009518C(void *, void *);
+void *MrsSlideNc_ctor(MrsSlideNc *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
+    void fn_800813E4(MrsSlideNc *);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x119);
-    arg0->f10 = ((M2C_UNK *)lbl_803E8FD8);
+    MrsUnit_ctor(arg0, arg1, 0x119);
+    arg0->f10 = ((M2C_UNK *)MrsSlideNc_vtbl);
     fn_800813E4(arg0);
-    fn_8009518C(arg0, ((M2C_UNK *)lbl_803E8F60));
+    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)MrsSlideNc_CommandTable));
     return arg0;
 }
 
-void *fn_80081378(Obj803E8FD8 *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void fn_800813F0(Obj803E8FD8 *arg0);
+void *MrsSlideNc_dtor(MrsSlideNc *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    void fn_800813F0(MrsSlideNc *arg0);
 
     if (arg0 != NULL) {
-        arg0->f10 = ((M2C_UNK *)lbl_803E8FD8);
-        ((void (*)(void *, void *))fn_800813F0)(arg0, ((M2C_UNK *)lbl_803E8FD8));
-        fn_80093D04(arg0, 0);
+        arg0->f10 = ((M2C_UNK *)MrsSlideNc_vtbl);
+        ((void (*)(void *, void *))fn_800813F0)(arg0, ((M2C_UNK *)MrsSlideNc_vtbl));
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800813E4(Obj803E8FD8 *arg0) {
+void fn_800813E4(MrsSlideNc *arg0) {
     arg0->f94 = 0;
 }
 
-void fn_800813F0(Obj803E8FD8 *arg0) {
-    M2C_UNK fn_8000D810(s32);
+void fn_800813F0(MrsSlideNc *arg0) {
+    M2C_UNK GnkDelete(s32);
     T800818E4_node *p;
     T800818E4_node *next;
 
@@ -165,13 +165,13 @@ void fn_800813F0(Obj803E8FD8 *arg0) {
     while (p != NULL) {
         next = p->f14;
         fn_80081468(arg0, p);
-        fn_8000D810((s32) p);
+        GnkDelete((s32) p);
         p = next;
     }
     arg0->f4 &= 0xFFFF0000;
 }
 
-void fn_80081468(Obj803E8FD8 *arg0, T800818E4_node *arg1) {
+void fn_80081468(MrsSlideNc *arg0, T800818E4_node *arg1) {
     Obj803DFE00V *obj;
 
     obj = ((Obj803DFE00V *)arg1->f8);
@@ -186,56 +186,56 @@ void fn_80081468(Obj803E8FD8 *arg0, T800818E4_node *arg1) {
     }
 }
 
-void fn_800814D8(void *arg0) {
-    void fn_8009429C(void *, s32 *);
+void MrsSlideNc_start(void *arg0) {
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_80081504(Obj803E8FD8 *arg0) {
-    void fn_800813F0(Obj803E8FD8 *arg0);
-    void fn_800813E4(Obj803E8FD8 *);
-    void fn_8009429C(void *, s32 *);
+void MrsSlideNc_stop(MrsSlideNc *arg0) {
+    void fn_800813F0(MrsSlideNc *arg0);
+    void fn_800813E4(MrsSlideNc *);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_800813F0(arg0);
     fn_800813E4(arg0);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_8008154C(S8008154C *arg0){
-void *fn_8000D760(s32);
-void *fn_8001787C(s32);
+void MrsSlideNc_param(S8008154C *arg0){
+void *GnkNew(s32);
+void *GnkTask_New(s32);
 void fn_800179FC(void*,void*,...);
 void *fn_8007F8AC(s32,s32);
-void fn_8009429C(void*,s32*);
-s32 fn_80095D1C(s32);
-void *fn_800B4E80(void*,void*);
+void MrsUnit_SetResult(void*,s32*);
+s32 MrsGetUnit(s32);
+void *GnuPartsAction_ctor(void*,void*);
 void fn_800B5000(void*,void*);
 s32 fn_800B519C(void*,s32,s32);
-void *fn_800B5224(void*,s32);
+void *GnuPartsAction_FindAction(void*,s32);
 void fn_800B4A54(void*,s32,s32,f32);
-void fn_800B4AC8(void*,f32,f32,f32,f32,f32);
+void GnuKeyFrame_SetKeys(void*,f32,f32,f32,f32,f32);
 s32 zero1,zero2;
 T800818E4_obj *obj; T8008154C_node *node; void *x; T800818E4_node *y; void *z; void *p; void *track; void *track2; void *track3; void *track4;
 f32 scale;
-obj=(T800818E4_obj *)fn_8007F8AC(fn_80095D1C(0x105),arg0->f38);
+obj=(T800818E4_obj *)fn_8007F8AC(MrsGetUnit(0x105),arg0->f38);
 if(!obj){
 fn_800179FC(arg0,lbl_803E8FC4,arg0->f38);
-zero1=0;fn_8009429C(arg0,&zero1);return;
+zero1=0;MrsUnit_SetResult(arg0,&zero1);return;
 }
 x=obj->fB8;
 y=(T800818E4_node *)obj->fBC;
 z=obj->fC0;
-node=(T8008154C_node *)fn_8000D760(0x18);
+node=(T8008154C_node *)GnkNew(0x18);
 node->f0=arg0->f38;
 node->f4=arg0->f3C;
-p=fn_8001787C(0x54);if(p)p=fn_800B4E80(p,arg0);node->f8=p;
-p=fn_8001787C(0x54);if(p)p=fn_800B4E80(p,arg0);node->fC=p;
-p=fn_8001787C(0x54);if(p)p=fn_800B4E80(p,arg0);node->f10=p;
+p=GnkTask_New(0x54);if(p)p=GnuPartsAction_ctor(p,arg0);node->f8=p;
+p=GnkTask_New(0x54);if(p)p=GnuPartsAction_ctor(p,arg0);node->fC=p;
+p=GnkTask_New(0x54);if(p)p=GnuPartsAction_ctor(p,arg0);node->f10=p;
 node->f14=arg0->f94;
 arg0->f94=node;
 fn_800B5000(node->f8,x);
@@ -246,47 +246,47 @@ switch(node->f4){
 case 0:scale=0.0f;arg0->f4|=0x8000;break;
 case 1:scale=1.0f;arg0->f4|=0x4000;break;
 }
-track=fn_800B5224(node->f8,fn_800B519C(node->f8,0,0));
+track=GnuPartsAction_FindAction(node->f8,fn_800B519C(node->f8,0,0));
 fn_800B4A54(track,0,8,100.0f);
-fn_800B4AC8(track,0.0f,100.0f,arg0->f40,arg0->f4C,scale);
-track2=fn_800B5224(node->f10,fn_800B519C(node->f10,0,1));
+GnuKeyFrame_SetKeys(track,0.0f,100.0f,arg0->f40,arg0->f4C,scale);
+track2=GnuPartsAction_FindAction(node->f10,fn_800B519C(node->f10,0,1));
 fn_800B4A54(track2,0,8,100.0f);
-fn_800B4AC8(track2,0.0f,100.0f,arg0->f44,arg0->f50,scale);
-track3=fn_800B5224(node->f10,fn_800B519C(node->f10,2,3));
+GnuKeyFrame_SetKeys(track2,0.0f,100.0f,arg0->f44,arg0->f50,scale);
+track3=GnuPartsAction_FindAction(node->f10,fn_800B519C(node->f10,2,3));
 fn_800B4A54(track3,0,8,100.0f);
-fn_800B4AC8(track3,0.0f,100.0f,arg0->f48,arg0->f54,scale);
-track4=fn_800B5224(node->fC,fn_800B519C(node->fC,8,0));
+GnuKeyFrame_SetKeys(track3,0.0f,100.0f,arg0->f48,arg0->f54,scale);
+track4=GnuPartsAction_FindAction(node->fC,fn_800B519C(node->fC,8,0));
 fn_800B4A54(track4,0,8,100.0f);
 switch(node->f4){
 case 0:
-fn_800B4AC8(track4,0.0f,33.3333321f,255.0f,0.0f,0.0f);
-fn_800B4AC8(track4,66.6666641f,100.0f,0.0f,0.0f,1.0f);
+GnuKeyFrame_SetKeys(track4,0.0f,33.3333321f,255.0f,0.0f,0.0f);
+GnuKeyFrame_SetKeys(track4,66.6666641f,100.0f,0.0f,0.0f,1.0f);
 y->f74=(y->f74&0xffffff)|0xff000000;
 y->f78=(y->f78&0xffffff)|0xff000000;
 y->f7C=(y->f7C&0xffffff)|0xff000000;
 y->f80=(y->f80&0xffffff)|0xff000000;
 break;
 case 1:
-fn_800B4AC8(track4,0.0f,33.3333321f,0.0f,0.0f,0.0f);
-fn_800B4AC8(track4,66.6666641f,100.0f,0.0f,255.0f,1.0f);
+GnuKeyFrame_SetKeys(track4,0.0f,33.3333321f,0.0f,0.0f,0.0f);
+GnuKeyFrame_SetKeys(track4,66.6666641f,100.0f,0.0f,255.0f,1.0f);
 y->f74&=0xffffff;
 y->f78&=0xffffff;
 y->f7C&=0xffffff;
 y->f80&=0xffffff;
 break;
 }
-zero2=0;fn_8009429C(arg0,&zero2);
+zero2=0;MrsUnit_SetResult(arg0,&zero2);
 }
 
-void fn_800818E4(S800818E4 *arg0) {
+void MrsSlideNc_exec(S800818E4 *arg0) {
     
-    s32 fn_80095D1C(s32);
+    s32 MrsGetUnit(s32);
     void *fn_8007F8AC(s32, s32);
     void fn_8007F7F8(s32, s32);
     f32 fn_80091DE0(void);
-    void fn_8009429C(void *, s32 *);
-    s32 fn_800A6B60(void);
-    void *fn_800A3CB4(s32, s32);
+    void MrsUnit_SetResult(void *, s32 *);
+    s32 ScrSystem_Get(void);
+    void *ScrSystem_FindHandle(s32, s32);
     void fn_800B5054(void *, s32, f32, f32, f32);
     s32 sp8;
     s32 mgr;
@@ -295,7 +295,7 @@ void fn_800818E4(S800818E4 *arg0) {
     f32 scale, a, b;
     s32 done;
 
-    mgr = fn_80095D1C(0x105);
+    mgr = MrsGetUnit(0x105);
     switch (arg0->f58) {
     case 0:
         for (node = arg0->f94; node != NULL; node = node->f14) {
@@ -343,31 +343,31 @@ void fn_800818E4(S800818E4 *arg0) {
                 fn_8007F7F8(mgr, node->f0);
             }
         }
-        fn_800813F0((Obj803E8FD8 *)arg0);
+        fn_800813F0((MrsSlideNc *)arg0);
         if (arg0->f34 >= 2) {
-            obj = (T800818E4_obj *)fn_800A3CB4(fn_800A6B60(), arg0->f3C);
+            obj = (T800818E4_obj *)ScrSystem_FindHandle(ScrSystem_Get(), arg0->f3C);
             if (obj != NULL) obj->f1C--;
         }
         sp8 = 0;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         break;
     }
 }
 
 /* ---- the file's static initialiser (was auto/text_80081BB4.c) ---- */
 
-void fn_80081BB4(void) {
+void MrsSlideNc_SInit(void) {
     extern const Pmf lbl_803C9750;
 
-    lbl_803E8F60[0].handler.pmf = lbl_803E8F60_ptmfB8.pmf;
-    lbl_803E8F60[1].handler.c = lbl_803E8F60_ptmfC4;
-    lbl_803E8F60[2].handler.c = lbl_803E8F60_ptmfD0;
-    lbl_803E8F60[3].handler.c = lbl_803E8F60_ptmfDC;
-    lbl_803E8F60[4].handler.pmf = lbl_803C9750;
+    MrsSlideNc_CommandTable[0].handler.pmf = lbl_803E8F60_ptmfB8.pmf;
+    MrsSlideNc_CommandTable[1].handler.c = lbl_803E8F60_ptmfC4;
+    MrsSlideNc_CommandTable[2].handler.c = lbl_803E8F60_ptmfD0;
+    MrsSlideNc_CommandTable[3].handler.c = lbl_803E8F60_ptmfDC;
+    MrsSlideNc_CommandTable[4].handler.pmf = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30C0)(void) = (void (*)(void))fn_80081BB4;
+__declspec(section ".ctors") static void (*const lbl_803B30C0)(void) = (void (*)(void))MrsSlideNc_SInit;
 #pragma force_active reset
 
 #pragma explicit_zero_data on

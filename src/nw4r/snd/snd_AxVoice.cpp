@@ -39,8 +39,8 @@
 extern "C" nw4r::snd::detail::AxManager &GetInstance__Q44nw4r3snd6detail9AxManagerFv(void); /* AxManager::GetInstance */
 extern "C" void const *GetZeroBufferAddress__Q44nw4r3snd6detail9AxManagerFv(nw4r::snd::detail::AxManager *); /* AxManager::GetZeroBufferAddress */
 extern "C" void GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(int, u16 *, u16 *, u16 *, u16 *, u16 *); /* Util::GetRemoteFilterCoefs */
-extern "C" void fn_8000D810(void *); /* the game's operator delete */
-inline void operator delete(void *p) { fn_8000D810(p); }
+extern "C" void GnkDelete(void *); /* the game's operator delete */
+inline void operator delete(void *p) { GnkDelete(p); }
 
 /*******************************************************************************
  * local function declarations

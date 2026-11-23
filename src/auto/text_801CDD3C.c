@@ -36,9 +36,9 @@ typedef struct S801CDD3C_p10 { S801CDD3C_p10_MEMBERS } S801CDD3C_p10;
     f32 f3C;
 typedef struct S801CDF04_f120 { S801CDF04_f120_MEMBERS } S801CDF04_f120;
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
-M2C_UNK fn_80362BB0();
+M2C_UNK HyEnv_CommitAttr();
 
 typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
@@ -54,29 +54,29 @@ struct V4 {
     f32 x, y, z, w;
 };
 
-M2C_UNK fn_803A1240(struct Quat *, s32, s32);
+M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
-M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
+M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
 
-M2C_UNK fn_8039E9C0(s32, s32, s32);
+M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
 
 static void fn_80197728(S_fn_80197728_801CDD3C *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
 /* Mtx34_801CDD3C: the 3x4 matrix fn_801CDD3C builds (three rows of four floats) */
 typedef struct Mtx34_801CDD3C { S801CDD3C_p10 r[3]; } Mtx34_801CDD3C;
 void fn_801CDD3C(Mtx34_801CDD3C *arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A1240(struct Quat *, s32, s32);
-    M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
-    M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
-    f32 fn_803A10FC(f32 *, void *);
-    M2C_UNK fn_803A1018(f32 *, void *, void *);
-    void fn_8039E508(void *, void *);
-    M2C_UNK fn_8039E544(s32, void *);
-    void fn_8039EA04(void *, void *, s32);
+    M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
+    M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);
+    M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
+    f32 IzVec_Dot(f32 *, void *);
+    M2C_UNK IzVec_Cross(f32 *, void *, void *);
+    void IzMtx_Transpose(void *, void *);
+    M2C_UNK IzMtx_SetTrans(s32, void *);
+    void IzMtx_CopyRotZ(void *, void *, s32);
     extern const struct Quat lbl_803C4928;
     extern const f32 lbl_80573928;
     S801CDD3C_p10 *p10;
@@ -91,75 +91,75 @@ void fn_801CDD3C(Mtx34_801CDD3C *arg0, void *arg1, s32 arg2, s32 arg3) {
 
     p10 = &arg0->r[1];
     p20 = &arg0->r[2];
-    fn_803A1240(&tmp1, (s32) arg1, arg2);
+    IzVec_Sub(&tmp1, (s32) arg1, arg2);
     cp1.q = tmp1;
     p20->f0 = cp1.f.x;
     p20->f4 = cp1.f.y;
     p20->f8 = cp1.f.z;
     p20->fC = cp1.f.w;
-    fn_803A1100((struct Quat *) p20, (struct Quat *) p20);
-    fn_803A12B0(&tmp2, (struct Quat *) p20, fn_803A10FC((f32 *) p20, (void *) &lbl_803C4928));
+    IzVec_Normalize((struct Quat *) p20, (struct Quat *) p20);
+    IzVec_Scale(&tmp2, (struct Quat *) p20, IzVec_Dot((f32 *) p20, (void *) &lbl_803C4928));
     cp0 = tmp2;
-    fn_803A1240(&tmp3, (s32) &lbl_803C4928, (s32) &cp0);
+    IzVec_Sub(&tmp3, (s32) &lbl_803C4928, (s32) &cp0);
     cp2.q = tmp3;
     p10->f0 = cp2.f.x;
     p10->f4 = cp2.f.y;
     p10->f8 = cp2.f.z;
     p10->fC = cp2.f.w;
-    fn_803A1100((struct Quat *) p10, (struct Quat *) p10);
-    fn_803A1018((f32 *) arg0, p10, p20);
+    IzVec_Normalize((struct Quat *) p10, (struct Quat *) p10);
+    IzVec_Cross((f32 *) arg0, p10, p20);
     Vec4Copy_Set((Vec4Copy *) &out,
-                 -fn_803A10FC((f32 *) arg0, arg1),
-                 -fn_803A10FC((f32 *) p10, arg1),
-                 -fn_803A10FC((f32 *) p20, arg1),
+                 -IzVec_Dot((f32 *) arg0, arg1),
+                 -IzVec_Dot((f32 *) p10, arg1),
+                 -IzVec_Dot((f32 *) p20, arg1),
                  lbl_80573928);
-    fn_8039E508(arg0, arg0);
-    fn_8039E544((s32) arg0, &out);
-    fn_8039EA04(arg0, arg0, arg3);
+    IzMtx_Transpose(arg0, arg0);
+    IzMtx_SetTrans((s32) arg0, &out);
+    IzMtx_CopyRotZ(arg0, arg0, arg3);
 }
 
 void fn_801CDF04(S801CDF04 *arg0, f32 arg1) {
-    M2C_UNK fn_80362BB0();
-    u32 fn_803A0C8C(f32, s32, u32);
+    M2C_UNK HyEnv_CommitAttr();
+    u32 IzColor_Lerp(f32, s32, u32);
     u32 temp;
 
     if (arg1 != arg0->f120->f3C) {
-        fn_80362BB0(arg0);
+        HyEnv_CommitAttr(arg0);
         arg0->f120->f3C = arg1;
-        temp = fn_803A0C8C(arg1, 0, arg0->f120->f34);
-        fn_80362BB0(arg0);
+        temp = IzColor_Lerp(arg1, 0, arg0->f120->f34);
+        HyEnv_CommitAttr(arg0);
         arg0->f120->f34 = temp;
     }
 }
 
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    M2C_UNK fn_8039EBD0(s32, s32, s32);
-    M2C_UNK fn_8039E544(s32, void *);
+    M2C_UNK IzMtx_SetColumn(s32, s32, s32);
+    M2C_UNK IzMtx_SetTrans(s32, void *);
 
-    fn_8039EBD0(arg0, 0, arg1);
-    fn_8039EBD0(arg0, 1, arg2);
-    fn_8039EBD0(arg0, 2, arg3);
-    fn_8039E544(arg0, arg4);
+    IzMtx_SetColumn(arg0, 0, arg1);
+    IzMtx_SetColumn(arg0, 1, arg2);
+    IzMtx_SetColumn(arg0, 2, arg3);
+    IzMtx_SetTrans(arg0, arg4);
 }
 
 void fn_801CE010(S801CE010 *arg0, s32 arg1) {
-    M2C_UNK fn_8039E28C(s32);
-    M2C_UNK fn_8039E544(s32, void *);
-    M2C_UNK fn_8039E9C0(s32, s32, s32);
-    fn_8039E28C(arg1);
-    fn_8039E544(arg1, arg0);
-    fn_8039E9C0(arg1, arg1, arg0->f10);
+    M2C_UNK IzMtx_Identity(s32);
+    M2C_UNK IzMtx_SetTrans(s32, void *);
+    M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
+    IzMtx_Identity(arg1);
+    IzMtx_SetTrans(arg1, arg0);
+    IzMtx_CopyRotY(arg1, arg1, arg0->f10);
 }
 
 void fn_801CE068(S801CE068 *arg0, s32 arg1) {
-    M2C_UNK fn_8039E28C(s32);
-    M2C_UNK fn_8039E544(s32, void *);
-    M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
-    M2C_UNK fn_8039E3D0(s32, s32, void *);
-    fn_8039E28C(arg1);
-    fn_8039E544(arg1, arg0);
-    fn_8039EA48(arg1, arg1, arg0->f10, arg0->f14, arg0->f18);
-    fn_8039E3D0(arg1, arg1, arg0->f20);
+    M2C_UNK IzMtx_Identity(s32);
+    M2C_UNK IzMtx_SetTrans(s32, void *);
+    M2C_UNK IzMtx_CopyRotZYX(s32, s32, s32, s32, s32);
+    M2C_UNK IzMtx_CopyScale(s32, s32, void *);
+    IzMtx_Identity(arg1);
+    IzMtx_SetTrans(arg1, arg0);
+    IzMtx_CopyRotZYX(arg1, arg1, arg0->f10, arg0->f14, arg0->f18);
+    IzMtx_CopyScale(arg1, arg1, arg0->f20);
 }
 
 void *fn_801CE0D8(void) {

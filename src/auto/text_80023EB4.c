@@ -20,17 +20,17 @@ extern void *lbl_803E51D0[4];
 
 extern s32 lbl_8056FDA0;
 
-void fn_8001BAB4(void *arg0);
+void AbkBase_ctor(void *arg0);
 
-void * fn_8001BAD4(void *arg0, s32 arg1);
+void * AbkBase_dtor(void *arg0, s32 arg1);
 
-void fn_8001BB1C(void);
+void AbkDelete(void);
 
 void *fn_80023EB4(Obj803E51D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_8001BAB4(void *);
+    void AbkBase_ctor(void *);
     void fn_80024060(Obj803E51D0 *, s32, s32);
 
-    fn_8001BAB4(arg0);
+    AbkBase_ctor(arg0);
     arg0->f4 = lbl_803E51D0;
     arg0->fC = arg3;
     arg0->f10 = 1;
@@ -45,24 +45,24 @@ void *fn_80023EB4(Obj803E51D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void *fn_80023F54(void *arg0, s32 arg1) {
-    void *fn_8001BAD4(void *, s32);
-    void fn_8001BB1C();
+    void *AbkBase_dtor(void *, s32);
+    void AbkDelete();
 
     if (arg0 != NULL) {
-        fn_8001BAD4(arg0, 0);
+        AbkBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
 M2C_UNK fn_80023FAC(Obj803E51D0 *arg0) {
-    s32 fn_8036FD00(s32);
-    M2C_UNK fn_8036FD1C(s32, s32);
+    s32 HySprite_GetAnimCount(s32);
+    M2C_UNK HySprite_SetAnim(s32, s32);
     M2C_UNK fn_8036FDD4(s32, f32);
-    M2C_UNK fn_8036FED8(s32, s32);
-    M2C_UNK fn_803A0C68(void *, void *);
+    M2C_UNK HySprite_Draw(s32, s32);
+    M2C_UNK IzVec4_Copy(void *, void *);
     f32 sum;
     f32 time;
     s32 temp_r0;
@@ -74,28 +74,28 @@ M2C_UNK fn_80023FAC(Obj803E51D0 *arg0) {
         return;
     }
     idx = arg0->fC;
-    if (idx < 0 || idx >= fn_8036FD00(temp_r0)) {
+    if (idx < 0 || idx >= HySprite_GetAnimCount(temp_r0)) {
         return;
     }
-    fn_8036FD1C(arg0->f8, idx);
+    HySprite_SetAnim(arg0->f8, idx);
     sum = arg0->f2C + arg0->f24;
     time = (sum < arg0->f30) ? sum : arg0->f30;
     fn_8036FDD4(arg0->f8, time);
     temp_r3 = arg0->f8_p;
     temp_r3->f74 = 1;
-    fn_803A0C68(temp_r3->f5C, &arg0->f14);
-    fn_8036FED8(arg0->f8, arg0->f10);
+    IzVec4_Copy(temp_r3->f5C, &arg0->f14);
+    HySprite_Draw(arg0->f8, arg0->f10);
 }
 
 void fn_80024060(Obj803E51D0 *arg0, s32 arg1, s32 arg2);
 
 void fn_80024060(Obj803E51D0 *arg0, s32 arg1, s32 arg2) {
-    s32 fn_8036FD00(s32);
+    s32 HySprite_GetAnimCount(s32);
     f32 fn_8036FD7C(s32, s32);
     f32 fn_8036FDB8(s32, s32);
     f32 end;
 
-    if (arg1 == 0 || arg2 < 0 || arg2 >= fn_8036FD00(arg1)) {
+    if (arg1 == 0 || arg2 < 0 || arg2 >= HySprite_GetAnimCount(arg1)) {
         return;
     }
     arg0->f8 = arg1;
@@ -116,10 +116,10 @@ void fn_800240FC(Obj803E51D0 *arg0, const T_fn_800240FC_arg1 *arg1) {
 }
 
 s32 fn_8002412C(Obj803E51D0 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8036FD1C(s32, s32);
+    M2C_UNK HySprite_SetAnim(s32, s32);
     M2C_UNK fn_8036FDD4(s32, f32);
     s32 fn_8036FE6C(s32, s32);
-    M2C_UNK fn_8039759C(s32, s32);
+    M2C_UNK IzMtx_FromAffine2(s32, s32);
     f32 sum;
     f32 time;
     s32 temp_r0;
@@ -128,11 +128,11 @@ s32 fn_8002412C(Obj803E51D0 *arg0, s32 arg1, s32 arg2) {
     if ((temp_r0 == 0) || (arg1 == 0)) {
         return 0;
     }
-    fn_8036FD1C(temp_r0, arg0->fC);
+    HySprite_SetAnim(temp_r0, arg0->fC);
     sum = arg0->f2C + arg0->f24;
     time = (sum < arg0->f30) ? sum : arg0->f30;
     fn_8036FDD4(arg0->f8, time);
-    fn_8039759C(arg1, fn_8036FE6C(arg0->f8, arg2));
+    IzMtx_FromAffine2(arg1, fn_8036FE6C(arg0->f8, arg2));
     return 1;
 }
 

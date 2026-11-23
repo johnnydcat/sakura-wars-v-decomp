@@ -1,7 +1,7 @@
 /* Functions from 0x8021213C to 0x802127A8, a part of text_8021213C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -53,10 +53,10 @@ struct T_ReleaseValue12E34_p { T_ReleaseValue12E34_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-void fn_8037D0E8(void *,s32);
+void IzFree(void *,s32);
 
 typedef struct PlainValue12E34 { T_ReleaseValue12E34_p *str; s32 value; s32 flags; } PlainValue12E34;
-static inline void ReleaseValue12E34(PlainValue12E34 *self) { if(self) { T_ReleaseValue12E34_p *p =self->str; if(p && --p->f8==0) fn_8037D0E8(p,0); } }
+static inline void ReleaseValue12E34(PlainValue12E34 *self) { if(self) { T_ReleaseValue12E34_p *p =self->str; if(p && --p->f8==0) IzFree(p,0); } }
 
 typedef struct ScriptValue12240 {
     union { s32 i; f32 f; } value;
@@ -77,22 +77,22 @@ static inline f32 ScriptFloat12240(const ScriptValue12240 *v) {
 void fn_8007655C(void*, f32);
 
 M2C_UNK fn_8021213C(Obj8040B2D0 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    M2C_UNK fn_800160A8(s32, void *);
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    M2C_UNK GnkSetNextSequence(s32, void *);
     extern u32 lbl_8040B2D0[];
     extern T_lbl_8044AE00 lbl_8044AE00;
 
-    fn_800177E8(arg0, arg1);
+    GnkTask_ctor2(arg0, arg1);
     arg0->f10 = (u8 *)lbl_8040B2D0;
     arg0->f34 = 0;
     arg0->f38 = 0;
     lbl_8044AE00.fC = 0;
-    fn_800160A8(1, &lbl_8044AE00);
+    GnkSetNextSequence(1, &lbl_8044AE00);
     return (s32) arg0;
 }
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 extern u32 lbl_8040B2D0[];
 extern T_lbl_8044AE00 lbl_8044AE00;
 
@@ -107,53 +107,53 @@ void *fn_80212198(Obj8040B2D0 *arg0, s32 arg1) {
             arg0->f38 = 0;
         }
         lbl_8044AE00.fC = 0;
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
 void fn_80212240(Obj8040B2D0 *arg0) {
-void *fn_80095D1C(s32);
-s32 fn_8000F660(s32); s32 fn_8000F530(void);
-void fn_8008F54C(void*);s32 fn_8008F638(void);
-void *fn_8001787C(s32);void *fn_800E15CC(void*,void*,s32);
-s32 fn_800160C8(void);void *fn_800A6B18(void);void fn_80099F50(void*);
-void fn_800A6B68(void*,s32,s32);void fn_800A6BDC(s32,s32,void*);
-void fn_800943B0(void*,s32,void*);void fn_80094348(void*,s32);
+void *MrsGetUnit(s32);
+s32 GnkMemMapGetAddr(s32); s32 fn_8000F530(void);
+void MrsMemory_Request(void*);s32 MrsMemory_Check(void);
+void *GnkTask_New(s32);void *SysMcCheck_ctor(void*,void*,s32);
+s32 fn_800160C8(void);void *ScrFlag_Get(void);void fn_80099F50(void*);
+void ScrReadFlag(void*,s32,s32);void ScrWriteFlag(s32,s32,void*);
+void MrsUnit_PostCommand1(void*,s32,void*);void MrsUnit_PostCommand0(void*,s32);
 void fn_8007655C(void*,f32);void fn_80076590(void*,f32,f32);
-void fn_8001595C(void);M2C_UNK fn_800160A8(s32,void*);
+void GnkChangeSequence(void);M2C_UNK GnkSetNextSequence(s32,void*);
 s32 setup[7];ScriptValue12240 v1,v2,v3,v4,v5;
 S80212240_a *a;
 s32 id,flag,test,active,out;
-Obj803E8538 *c; S80212240_b *b; Obj803DFE00V *p;
-a=(S80212240_a *)(fn_80095D1C(0x115));b=(S80212240_b *)(fn_80095D1C(0x100B));c=(Obj803E8538 *)fn_80095D1C(0x11B);
+MrsEnvFade *c; S80212240_b *b; Obj803DFE00V *p;
+a=(S80212240_a *)(MrsGetUnit(0x115));b=(S80212240_b *)(MrsGetUnit(0x100B));c=(MrsEnvFade *)MrsGetUnit(0x11B);
 switch(arg0->f34){
 case 0:
-setup[0]=fn_8000F660(1);setup[1]=fn_8000F530();
+setup[0]=GnkMemMapGetAddr(1);setup[1]=fn_8000F530();
 setup[2]=0x80000;setup[3]=0x10000;setup[4]=0x4000;setup[5]=0x40000;setup[6]=0x480000;
-fn_8008F54C(setup);arg0->f34++;
+MrsMemory_Request(setup);arg0->f34++;
 case 1:
-if(fn_8008F638()!=0)return;
-p=(Obj803DFE00V *)(fn_8001787C(0x54));if(p)p=(Obj803DFE00V *)(fn_800E15CC(p,arg0,0));
+if(MrsMemory_Check()!=0)return;
+p=(Obj803DFE00V *)(GnkTask_New(0x54));if(p)p=(Obj803DFE00V *)(SysMcCheck_ctor(p,arg0,0));
 arg0->f38=p;lbl_8044AE00.fC=p;
 if(fn_800160C8()==0x76C)goto state10; /* goto ladder: a switch compiles to a different compare sequence */
 case 5:
 arg0->f34=5;
-id=fn_800160C8();fn_80099F50((u8*)fn_800A6B18()+0x4C);
-flag=0;fn_800A6B68(&v1,0,0x10);test=ScriptInt12240(&v1)>0;ReleaseValue12E34((PlainValue12E34*)&v1.obj);
+id=fn_800160C8();fn_80099F50((u8*)ScrFlag_Get()+0x4C);
+flag=0;ScrReadFlag(&v1,0,0x10);test=ScriptInt12240(&v1)>0;ReleaseValue12E34((PlainValue12E34*)&v1.obj);
 if(test){
 active=0;
 test=id>=1000;
 if(test)test=id<=1099;
-if(!test){test=id==1100;if(test){fn_800A6B68(&v2,0,0x43);active=1;test=ScriptInt12240(&v2)>0;}}
+if(!test){test=id==1100;if(test){ScrReadFlag(&v2,0,0x43);active=1;test=ScriptInt12240(&v2)>0;}}
 if(active)ReleaseValue12E34((PlainValue12E34*)&v2.obj);
 if(test)flag=1;
 }
-v3.obj=0;v3.value.i=flag;v3.type=0;fn_800A6BDC(3,0x12,&v3);ReleaseValue12E34((PlainValue12E34*)&v3.obj);
-out=id;fn_800943B0(a,0x1151000,&out);fn_80094348(a,0x1151001);
+v3.obj=0;v3.value.i=flag;v3.type=0;ScrWriteFlag(3,0x12,&v3);ReleaseValue12E34((PlainValue12E34*)&v3.obj);
+out=id;MrsUnit_PostCommand1(a,0x1151000,&out);MrsUnit_PostCommand0(a,0x1151001);
 arg0->f38->f4|=0x10000000;
 arg0->f34++;break;
 case 6:
@@ -161,11 +161,11 @@ if(a->f4&0x80000000)return;
 goto state20;
 case 10:
 state10:arg0->f34=10;
-fn_80094348(b,0x100B1001);arg0->f34++;break;
+MrsUnit_PostCommand0(b,0x100B1001);arg0->f34++;break;
 case 11:
 if(b->f4&0x80000000)return;
 if(b->f80<0)goto state20;
-fn_80094348(a,0x1151001);
+MrsUnit_PostCommand0(a,0x1151001);
 arg0->f38->f4|=0x10000000;
 arg0->f34++;break;
 case 12:
@@ -173,16 +173,16 @@ if(a->f4&0x80000000)return;
 case 20:
 state20:arg0->f34=20;
 c->fB0=0;fn_8007655C(c,0.0f);
-fn_800A6B68(&v4,2,0);fn_80076590(c,255.0f,ScriptFloat12240(&v4));ReleaseValue12E34((PlainValue12E34*)&v4.obj);
+ScrReadFlag(&v4,2,0);fn_80076590(c,255.0f,ScriptFloat12240(&v4));ReleaseValue12E34((PlainValue12E34*)&v4.obj);
 arg0->f34++;break;
 case 21:{
 if(c->f4&0x8000)return;
-if(fn_800160C8()==0x3EF){((void(*)(s32))fn_800160A8)(200);}
+if(fn_800160C8()==0x3EF){((void(*)(s32))GnkSetNextSequence)(200);}
 else{
-fn_800A6B68(&v5,1,0);bool finalTest=ScriptInt12240(&v5)>0;ReleaseValue12E34((PlainValue12E34*)&v5.obj);
-if(finalTest)((void(*)(s32))fn_800160A8)(100);else ((void(*)(s32))fn_800160A8)(1);
+ScrReadFlag(&v5,1,0);bool finalTest=ScriptInt12240(&v5)>0;ReleaseValue12E34((PlainValue12E34*)&v5.obj);
+if(finalTest)((void(*)(s32))GnkSetNextSequence)(100);else ((void(*)(s32))GnkSetNextSequence)(1);
 }
-fn_8001595C();arg0->f34++;break;
+GnkChangeSequence();arg0->f34++;break;
 }
 }
 }
@@ -190,29 +190,29 @@ fn_8001595C();arg0->f34++;break;
 /* This file's data (values from the DOL). Defined here, after fn_80212240, so its jump table comes first in .data
  * and the small strings land in .sdata2 between fn_80212240's float literals and fn_802128FC's 1.0f. */
 
-void fn_803ABC60(void);
-void fn_803ABC64(void);
-void fn_803ABC6C(void);
-void fn_803ABC70(void);
-void fn_803ABC74(void);
-void fn_803ABC78(void);
-void fn_803ABC7C(void);
-void fn_803ABC80(void);
-void fn_803ABC88(void);
-void fn_800074F8(void);
+void IzTask_Phase1Pre(void);
+void IzTask_Phase1Post(void);
+void IzTask_Phase2Post(void);
+void IzTask_Phase3Pre(void);
+void IzTask_Phase3Post(void);
+void IzTask_Phase4Pre(void);
+void IzTask_Phase4Post(void);
+void IzTask_CanDelete(void);
+void IzTask_Slot30(void);
+void IzTask_Kill(void);
 
 u32 lbl_8040B2D0[14] = {
-    0, 0, (u32)fn_80212198, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80212240, (u32)fn_803ABC6C,
-    (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88,
-    (u32)fn_800074F8,
+    0, 0, (u32)fn_80212198, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)fn_80212240, (u32)IzTask_Phase2Post,
+    (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30,
+    (u32)IzTask_Kill,
 };
 
 void fn_80212768(s32 arg0) {
-    void *fn_8001787C(s32);
+    void *GnkTask_New(s32);
     M2C_UNK fn_8021213C(Obj8040B2D0 *, s32);
     Obj8040B2D0 *temp_r3;
 
-    temp_r3 = (Obj8040B2D0 *)fn_8001787C(0x3C);
+    temp_r3 = (Obj8040B2D0 *)GnkTask_New(0x3C);
     if (temp_r3 != 0) {
         fn_8021213C(temp_r3, arg0);
     }

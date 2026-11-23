@@ -29,7 +29,7 @@ typedef struct T_Obj80409D10_48 { T_Obj80409D10_48_MEMBERS } T_Obj80409D10_48;
     u8 p0[0x48]; \
     void *f48;
 typedef struct T_Obj80409D10_90 { T_Obj80409D10_90_MEMBERS } T_Obj80409D10_90;
-/* Obj80409D10: vtable lbl_80409D10 (auto/text_801FB044.cpp); ctor/dtor fn_801FB1C8 */
+/* Obj80409D10: vtable AmvWorld_vtbl (auto/text_801FB044.cpp); ctor/dtor AmvWorld_dtor */
 #define Obj80409D10_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

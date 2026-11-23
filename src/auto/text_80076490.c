@@ -1,8 +1,8 @@
 /* Functions from 0x80076490 to 0x80076D70, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T800767DC_p: object behind PushFloatArg80078F1C:list, PushIntArg80078F1C:list, PushIntArg80078F1C:q, fn_800767DC:p (inferred from its accesses, s51) */
+/* T800767DC_p: object behind PushFloatArg80078F1C:list, PushIntArg80078F1C:list, PushIntArg80078F1C:q, MrsEnvFade_SaveHsl:p (inferred from its accesses, s51) */
 #define T800767DC_p_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -33,25 +33,25 @@ struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803E8538[];
-void *fn_803AF448(void *);
-void fn_8037D0E8(void *, s32);
-s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+extern void *MrsEnvFade_vtbl[];
+void *IzHslElement_AddChild(void *);
+void IzFree(void *, s32);
+s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80078F1C(T800767DC_p *list, s32 v) {
-    T800767DC_p *q = (T800767DC_p *)fn_803AF448(list);
+    T800767DC_p *q = (T800767DC_p *)IzHslElement_AddChild(list);
     T800767DC_p_f8 *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = NULL;
 }
 static inline void PushFloatArg80078F1C(T800767DC_p *list, f32 v) {
-    TPushFloatArg80078F1C_q *q = (TPushFloatArg80078F1C_q *)fn_803AF448(list);
+    TPushFloatArg80078F1C_q *q = (TPushFloatArg80078F1C_q *)IzHslElement_AddChild(list);
     T800767DC_p_f8 *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = NULL;
 }
 typedef struct { s32 hi,lo; } Pair76;
@@ -64,12 +64,12 @@ typedef struct QuadVertex {
     s32 color;
 } QuadVertex;
 
-void *fn_80076490(Obj803E8538 *arg0, M2C_UNK arg1) {
-    void fn_80093C3C(void *, M2C_UNK, s32);
+void *MrsEnvFade_ctor(MrsEnvFade *arg0, M2C_UNK arg1) {
+    void MrsUnit_ctor(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
 
-    fn_80093C3C(arg0, arg1, 0x11B);
-    arg0->f10 = lbl_803E8538;
+    MrsUnit_ctor(arg0, arg1, 0x11B);
+    arg0->f10 = MrsEnvFade_vtbl;
     arg0->f9C = 0.0f;
     arg0->fA0 = 0.0f;
     arg0->fA4 = 0.0f;
@@ -81,20 +81,20 @@ void *fn_80076490(Obj803E8538 *arg0, M2C_UNK arg1) {
     return arg0;
 }
 
-void *fn_80076504(void *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *MrsEnvFade_dtor(void *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8007655C(Obj803E8538 *arg0, f32 farg0) {
+void fn_8007655C(MrsEnvFade *arg0, f32 farg0) {
 
     f32 var_f1;
 
@@ -109,7 +109,7 @@ void fn_8007655C(Obj803E8538 *arg0, f32 farg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
-void fn_80076590(Obj803E8538 *arg0, f32 value, f32 duration) {
+void fn_80076590(MrsEnvFade *arg0, f32 value, f32 duration) {
 
 f32 current=arg0->f9C;
 if(current>255.0f)current=255.0f;
@@ -128,7 +128,7 @@ typedef struct V_fn_8007660C_lbl_8043B210 {
     u8 p0[0x44];
     f32 f44;
 } V_fn_8007660C_lbl_8043B210;
-void fn_8007660C(Obj803E8538 *arg0) {
+void MrsEnvFade_Phase2Pre(MrsEnvFade *arg0) {
     extern V_fn_8007660C_lbl_8043B210 lbl_8043B210;
     f32 temp_f0;
     f32 temp_f1;
@@ -154,14 +154,14 @@ void fn_8007660C(Obj803E8538 *arg0) {
     }
 }
 
-void fn_800766A0(Obj803E8538 *arg0) {
+void MrsEnvFade_Phase3Pre(MrsEnvFade *arg0) {
     M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
     M2C_UNK fn_800AEDE4(void *, s32);
     void fn_80362410(void *, s32, s32);
-    M2C_UNK fn_8036EB8C(s32, f32 *, f32 *);
+    M2C_UNK HyScreen_GetSize(s32, f32 *, f32 *);
     M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
     M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
-extern T_lbl_805709A0 *lbl_805709A0;
+extern T_lbl_805709A0 *gHyCurrentEnv;
     
     u8 state[0x18];
     QuadVertex v[4];
@@ -183,8 +183,8 @@ extern T_lbl_805709A0 *lbl_805709A0;
 
     if (!(arg0->f9C <= 0.0f)) {
         fn_800AED0C(state, arg0->f94, arg0->f98, 1, 1);
-        var_r31 = lbl_805709A0->f28;
-        fn_8036EB8C(var_r31, &sp1C, &sp18);
+        var_r31 = gHyCurrentEnv->f28;
+        HyScreen_GetSize(var_r31, &sp1C, &sp18);
         fn_8036ED10(var_r31, &sp14, &sp10);
         fn_8036ECD0(var_r31, &spC, &sp8);
         x0 = spC;
@@ -217,18 +217,18 @@ extern T_lbl_805709A0 *lbl_805709A0;
     }
 }
 
-void fn_800767DC(Obj803E8538 *arg0, void *arg1, s8 *arg2) {
+void MrsEnvFade_SaveHsl(MrsEnvFade *arg0, void *arg1, s8 *arg2) {
     T800767DC_p *p;
     T800767DC_p_f8 *str;
     s32 len;
-    p = (T800767DC_p *)fn_803AF448(arg1);
+    p = (T800767DC_p *)IzHslElement_AddChild(arg1);
     p->f4 = 1; p->f10 = 2;
     str = p->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = NULL;
-        else str = (void *)fn_803ACD98((s32 *)&p->f8, (s32)arg2, len, 0);
+        else str = (void *)IzStringRep_Create((s32 *)&p->f8, (s32)arg2, len, 0);
         p->f8 = str;
     } else p->f8 = NULL;
     PushIntArg80078F1C(p, (u16)arg0->f4);
@@ -242,10 +242,10 @@ void fn_800767DC(Obj803E8538 *arg0, void *arg1, s8 *arg2) {
     PushIntArg80078F1C(p, arg0->fB0);
 }
 
-void fn_80076B5C(Obj803E8538 *arg0) {
- void fn_803AD26C(void *);
- u64 fn_803AD394(Value76 *); u64 fn_803AD5E0(Pair76 *,s32); u64 fn_803AD7F8(Value76 *);
- void fn_8009429C(void *,s32 *);
+void MrsEnvFade_loadhsl(MrsEnvFade *arg0) {
+ void IzHslNode_Init(void *);
+ u64 IzHslNode_GetValue(Value76 *); u64 IzHslNode_GetChild(Pair76 *,s32); u64 IzHslNode_GetNext(Value76 *);
+ void MrsUnit_SetResult(void *,s32 *);
  Pair76 src; Value76 x;
  Value76 t0;
 Value76 t1;
@@ -267,27 +267,27 @@ Value76 t16;
 Value76 t17;
  s32 zero;
  Pair76 *p=((Pair76 *)arg0->f38);
- src.hi=p->hi;src.lo=p->lo;fn_803AD26C(&x);
- t0.v=fn_803AD5E0(&src,0);x=t0;
+ src.hi=p->hi;src.lo=p->lo;IzHslNode_Init(&x);
+ t0.v=IzHslNode_GetChild(&src,0);x=t0;
  arg0->f4&=0xFFFF0000;
- t1.v=fn_803AD394(&x);arg0->f4|=(u16)t1.i.lo;
- t2.v=fn_803AD7F8(&x);x=t2;t3.v=fn_803AD394(&x);
+ t1.v=IzHslNode_GetValue(&x);arg0->f4|=(u16)t1.i.lo;
+ t2.v=IzHslNode_GetNext(&x);x=t2;t3.v=IzHslNode_GetValue(&x);
 arg0->f94=t3.i.lo;
-t4.v=fn_803AD7F8(&x);x=t4;t5.v=fn_803AD394(&x);
+t4.v=IzHslNode_GetNext(&x);x=t4;t5.v=IzHslNode_GetValue(&x);
 arg0->f98=t5.i.lo;
-t6.v=fn_803AD7F8(&x);x=t6;t7.v=fn_803AD394(&x);
+t6.v=IzHslNode_GetNext(&x);x=t6;t7.v=IzHslNode_GetValue(&x);
 arg0->f9C=*(f32*)&t7.i.lo;
-t8.v=fn_803AD7F8(&x);x=t8;t9.v=fn_803AD394(&x);
+t8.v=IzHslNode_GetNext(&x);x=t8;t9.v=IzHslNode_GetValue(&x);
 arg0->fA0=*(f32*)&t9.i.lo;
-t10.v=fn_803AD7F8(&x);x=t10;t11.v=fn_803AD394(&x);
+t10.v=IzHslNode_GetNext(&x);x=t10;t11.v=IzHslNode_GetValue(&x);
 arg0->fA4=*(f32*)&t11.i.lo;
-t12.v=fn_803AD7F8(&x);x=t12;t13.v=fn_803AD394(&x);
+t12.v=IzHslNode_GetNext(&x);x=t12;t13.v=IzHslNode_GetValue(&x);
 arg0->fA8=*(f32*)&t13.i.lo;
-t14.v=fn_803AD7F8(&x);x=t14;t15.v=fn_803AD394(&x);
+t14.v=IzHslNode_GetNext(&x);x=t14;t15.v=IzHslNode_GetValue(&x);
 arg0->fAC=*(f32*)&t15.i.lo;
-t16.v=fn_803AD7F8(&x);x=t16;t17.v=fn_803AD394(&x);
+t16.v=IzHslNode_GetNext(&x);x=t16;t17.v=IzHslNode_GetValue(&x);
 arg0->fB0=t17.i.lo;
- zero=0;fn_8009429C(arg0,&zero);
+ zero=0;MrsUnit_SetResult(arg0,&zero);
 }
 
 /* ---- auto/text_80076D70.c (merged: same original file) ---- */
@@ -298,44 +298,44 @@ typedef struct {
 } S3;
 extern S3 lbl_803E8578;
 
-/* lbl_803E8510: two {name, S3} records after a count */
+/* MrsEnvFade_CommandTable: two {name, S3} records after a count */
 typedef struct T803E8510 { s32 f0; void *f4; S3 f8; s32 f14; void *f18; S3 f1C; } T803E8510;
-extern T803E8510 lbl_803E8510;
-void fn_80076D70(void) {
+extern T803E8510 MrsEnvFade_CommandTable;
+void MrsEnvFade_SInit(void) {
     extern S3 lbl_803C9750;
 
-    lbl_803E8510.f8 = lbl_803E8578;
-    lbl_803E8510.f1C = lbl_803C9750;
+    MrsEnvFade_CommandTable.f8 = lbl_803E8578;
+    MrsEnvFade_CommandTable.f1C = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30A0)(void) = (void (*)(void))fn_80076D70;
+__declspec(section ".ctors") static void (*const lbl_803B30A0)(void) = (void (*)(void))MrsEnvFade_SInit;
 #pragma force_active reset
 
 /* .data 0x803E8510-0x803E8588 */
-extern void fn_800074F8();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern u8 lbl_8056F038[];
 extern u8 lbl_8056F040[];
-T803E8510 lbl_803E8510 = {
+T803E8510 MrsEnvFade_CommandTable = {
     3, &lbl_8056F038, { 0, 0, 0 },
     0, &lbl_8056F040, { 0, 0, 0 }
 };
-void *lbl_803E8538[16] = {
-    0, 0, &fn_80076504, &fn_80093E54,
-    &fn_803ABC64, &fn_8007660C, &fn_803ABC6C, &fn_800766A0,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_800767DC, &fn_80093DC0
+void *MrsEnvFade_vtbl[16] = {
+    0, 0, &MrsEnvFade_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &MrsEnvFade_Phase2Pre, &IzTask_Phase2Post, &MrsEnvFade_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &MrsEnvFade_SaveHsl, &MrsUnit_PrintStatus
 };
-S3 lbl_803E8578 = { 0, -1, &fn_80076B5C };
+S3 lbl_803E8578 = { 0, -1, &MrsEnvFade_loadhsl };
 
 #pragma explicit_zero_data on
 u8 lbl_8056F038[5] = "load";

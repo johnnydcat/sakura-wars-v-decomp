@@ -1,14 +1,14 @@
 #ifndef CLS_S801B3040_H
 #define CLS_S801B3040_H
 #include "cls/Obj803E50C8.h"
-/* S801B3040: first parameter of fn_801B3040 */
+/* S801B3040: first parameter of SlgUnitAbk_AttachToUnit */
 #define S801B3040_MEMBERS \
     void *f0; \
     s32 f4; \
     s32 f8; \
     u8 pC[0x8]; \
     union { \
-        struct Obj803E50A0 f14;   /* the embedded animation object (vtable lbl_803E50A0, ctor fn_8001A024) */ \
+        struct AbkPlayer f14;   /* the embedded animation object (vtable AbkPlayer_vtbl, ctor AbkPlayer_ctor) */ \
         struct { \
             u8 p14[0x8]; \
             u32 f1C; \

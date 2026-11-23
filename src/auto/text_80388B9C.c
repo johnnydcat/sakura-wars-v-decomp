@@ -110,14 +110,14 @@ s32 fn_80388CF0(s32 arg0) {
 
 void fn_80388D3C(s32 arg0) {
     s32 fn_80388CAC(M2C_UNK);
-    M2C_UNK fn_803AA760(s32, s32, M2C_UNK);
-    fn_803AA760(arg0, fn_80388CAC(0), 0x100000);
+    M2C_UNK IzDList_BuildIndexed(s32, s32, M2C_UNK);
+    IzDList_BuildIndexed(arg0, fn_80388CAC(0), 0x100000);
 }
 
-s32 fn_803AA760(s32 arg0, s32 arg1, s32 arg2);
+s32 IzDList_BuildIndexed(s32 arg0, s32 arg1, s32 arg2);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 #pragma force_active on
 s32 lbl_80570AE8 = 0;  /* 0x80570AE8 */

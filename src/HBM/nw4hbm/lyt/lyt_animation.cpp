@@ -13,7 +13,7 @@
 
 /* SAKENS: the game's symbols name these functions of other units fn_XXXXXXXX: inline forwarders to those names */
 extern "C" {
-void fn_8000D810(void *p); /* operator delete */
+void GnkDelete(void *p); /* operator delete */
 bool EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const char *name1, const char *name2); /* lyt::detail::EqualsMaterialName */
 void SetTextureNoWrap__Q36nw4hbm3lyt8MaterialFUcP10TPLPalette(nw4hbm::lyt::Material *self, u8 texMapIdx, TPLPalette *pTplRes); /* Material::SetTextureNoWrap */
 void SetColorElement__Q36nw4hbm3lyt8MaterialFUls(nw4hbm::lyt::Material *self, u32 colorType, s16 value); /* Material::SetColorElement */
@@ -326,7 +326,7 @@ namespace nw4hbm {
                     Layout::FreeMemory(self->mpFileResAry);
                 }
                 if (del > 0) {
-                    fn_8000D810(self);
+                    GnkDelete(self);
                 }
             }
             return self;

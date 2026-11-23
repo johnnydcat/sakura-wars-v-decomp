@@ -57,7 +57,7 @@ typedef struct S8009BBE4_next { S8009BBE4_next_MEMBERS } S8009BBE4_next;
     u8 pC[0x8]; \
     void *f14;
 typedef struct S8009BDB0_node { S8009BDB0_node_MEMBERS } S8009BDB0_node;
-/* S8009BE50_end: first parameter of pointer type inferred from use (tinf): fn_8009BE50:end, pointer type inferred from use (tinf): fn_8009C12C:item */
+/* S8009BE50_end: first parameter of pointer type inferred from use (tinf): fn_8009BE50:end, pointer type inferred from use (tinf): ScrFlag_LoadSave:item */
 #define S8009BE50_end_MEMBERS \
     s32 f0; \
     s16 f4; \
@@ -65,7 +65,7 @@ typedef struct S8009BDB0_node { S8009BDB0_node_MEMBERS } S8009BDB0_node;
     s32 f8; \
     s32 fC;
 typedef struct S8009BE50_end { S8009BE50_end_MEMBERS } S8009BE50_end;
-/* S8009BE50_hdr: first parameter of pointer type inferred from use (tinf): fn_8009BE50:hdr, pointer type inferred from use (tinf): fn_8009BE50:p, pointer type inferred from use (tinf): fn_8009C12C:base */
+/* S8009BE50_hdr: first parameter of pointer type inferred from use (tinf): fn_8009BE50:hdr, pointer type inferred from use (tinf): fn_8009BE50:p, pointer type inferred from use (tinf): ScrFlag_LoadSave:base */
 #define S8009BE50_hdr_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -89,7 +89,7 @@ typedef struct S8009BE50_node { S8009BE50_node_MEMBERS } S8009BE50_node;
     s16 fC; \
     s16 fE;
 typedef struct S8009BE50_p3 { S8009BE50_p3_MEMBERS } S8009BE50_p3;
-/* S8009C12C_p1: pointer type inferred from use (tinf): fn_8009C12C:arg1 */
+/* S8009C12C_p1: pointer type inferred from use (tinf): ScrFlag_LoadSave:arg1 */
 #define S8009C12C_p1_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -129,13 +129,13 @@ typedef struct Entry8009BC { s32 key0; s32 key4; S8009B1B0_obj *obj; s32 fC; s32
 
 #include "cls/Variant.h"
 
-M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+M2C_UNK IzFree(void*,M2C_UNK);
 
 static inline void VariantRelease(Variant *v) {
- if (&v->obj != 0 && v->obj != 0) { S8009B1B0_obj *obj =v->obj; s32 n=obj->f8-1; obj->f8=n; if(n==0) { extern M2C_UNK fn_8037D0E8(void *, M2C_UNK); fn_8037D0E8(obj,0); } }
+ if (&v->obj != 0 && v->obj != 0) { S8009B1B0_obj *obj =v->obj; s32 n=obj->f8-1; obj->f8=n; if(n==0) { extern M2C_UNK IzFree(void *, M2C_UNK); IzFree(obj,0); } }
 }
 
-extern s32 lbl_8056FC10;
+extern s32 gIzEmptyString;
 
 static inline f32 VariantFormatFloat(Variant *v) {
 
@@ -147,7 +147,7 @@ static inline const char *VariantFormatString(Variant *v) {
 extern u8 lbl_8056ED60[8];
 if(v->type!=2)return (const char *)lbl_8056ED60;
 if(v->obj)return (const char *)v->obj+12;
-return (const char *)lbl_8056FC10;
+return (const char *)gIzEmptyString;
 }
 static inline s32 VariantInt(Variant *v) {
 if(v->type==0) return v->value.i;
@@ -164,44 +164,44 @@ static inline s32 ScriptEntryName(S8009B1B0_obj *entry) {
     if (entry != NULL) {
         return (s32) entry + 0xC;
     }
-    return lbl_8056FC10;
+    return gIzEmptyString;
 }
 
-void fn_8000D810();
+void GnkDelete();
 
 u32 strlen(const char *);
 
 static inline void PushInt8009B1B0(S8009B1B0_p *root,s32 value) {
- void *fn_803AF448(void*);
- S8009B1B0_p *p =fn_803AF448(root); S8009B1B0_obj *obj;
+ void *IzHslElement_AddChild(void*);
+ S8009B1B0_p *p =IzHslElement_AddChild(root); S8009B1B0_obj *obj;
  p->f4=0;p->f10=0;p->fC=value;
  obj=p->f8;
- if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
+ if(obj && --obj->f8==0)IzFree(obj,0);
  p->f8=0;
 }
 
 static inline void PushFloat8009B1B0(S8009B1B0_p *root,f32 value) {
- void *fn_803AF448(void*);
- S_PushFloat8009B1B0_p *p =fn_803AF448(root); S8009B1B0_obj *obj;
+ void *IzHslElement_AddChild(void*);
+ S_PushFloat8009B1B0_p *p =IzHslElement_AddChild(root); S8009B1B0_obj *obj;
  p->f4=0;p->f10=1;p->fC=value;
- obj=p->f8;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
+ obj=p->f8;if(obj && --obj->f8==0)IzFree(obj,0);
  p->f8=0;
 }
 static inline void PushString8009B1B0(S8009B1B0_p *root,const char *str) {
- void *fn_803AF448(void*);s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
- S_PushString8009B1B0_p *p =fn_803AF448(root); S8009B1B0_obj *obj;s32 len;
+ void *IzHslElement_AddChild(void*);s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
+ S_PushString8009B1B0_p *p =IzHslElement_AddChild(root); S8009B1B0_obj *obj;s32 len;
  p->f4=0;p->f10=2;
- obj=p->f8;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
- if(str && *(s8*)str){len=strlen(str);if(!str || len<=0)obj=0;else obj=(void*)fn_803ACD98(&p->f8,str,len,0);p->f8=obj;}else p->f8=0;
+ obj=p->f8;if(obj && --obj->f8==0)IzFree(obj,0);
+ if(str && *(s8*)str){len=strlen(str);if(!str || len<=0)obj=0;else obj=(void*)IzStringRep_Create(&p->f8,str,len,0);p->f8=obj;}else p->f8=0;
 }
 
 static inline void *StrRef_create(void **self,const char *s,s32 len) {
- s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
+ s32 IzStringRep_Create(void *,const char *,s32,M2C_UNK);
  if(!s || len<=0)return 0;
- return (void *)fn_803ACD98(self,s,len,0);
+ return (void *)IzStringRep_Create(self,s,len,0);
 }
 static inline void StrRef_init(void **self, const char *s) {
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 flag;
     s32 len;
     s32 ret;
@@ -215,7 +215,7 @@ static inline void StrRef_init(void **self, const char *s) {
         if (s == NULL || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(self, s, len, 0);
+            ret = IzStringRep_Create(self, s, len, 0);
         }
     } else {
         ret = 0;
@@ -232,12 +232,12 @@ static inline void StrRef_release(void **self) {
         count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
 }
 
-M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1);
+M2C_UNK ScrValue_Assign(s32 arg0, Variant *arg1);
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -251,10 +251,10 @@ typedef struct Str803B8A98 {
     /* 0x021 */ char s21[0x1E]; /* "[ERR][Flag] save data invalid" */
     /* 0x03F */ u8 pad3F[0x1];
 } Str803B8A98;
-void fn_8009AFF8(void **arg0,Variant *value) {
+void ScrValue_ToString(void **arg0,Variant *value) {
 Variant *arg1=value;
-M2C_UNK fn_803AC664(void **,const char *,...);
-s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
+M2C_UNK IzString_Format(void **,const char *,...);
+s32 IzStringRep_Create(void *,const char *,s32,M2C_UNK);
 extern Str803B8A98 lbl_803B8A98;
 const char *p;void *result; S8009B1B0_obj *obj;s32 n;
 *arg0=0;
@@ -262,26 +262,26 @@ if(arg1->type==0)goto c0;
 if(arg1->type==1)goto c1;
 if(arg1->type==2)goto c2;
 goto def;
-c0: fn_803AC664(arg0,lbl_803B8A98.s0,VariantInt(arg1));goto done;
-c1: fn_803AC664(arg0,lbl_803B8A98.s3,VariantFormatFloat(arg1));goto done;
-c2: fn_803AC664(arg0,lbl_803B8A98.s6,VariantFormatString(arg1));goto done;
+c0: IzString_Format(arg0,lbl_803B8A98.s0,VariantInt(arg1));goto done;
+c1: IzString_Format(arg0,lbl_803B8A98.s3,VariantFormatFloat(arg1));goto done;
+c2: IzString_Format(arg0,lbl_803B8A98.s6,VariantFormatString(arg1));goto done;
 def: p=lbl_803B8A98.sB;obj=*arg0;
-if(obj){if(--obj->f8==0)fn_8037D0E8(obj,0);}
+if(obj){if(--obj->f8==0)IzFree(obj,0);}
 if(p && *(s8 *)p){n=strlen(p);result=StrRef_create(arg0,p,n);*arg0=result;}else *arg0=0;
 done:;
 }
 
 void fn_8009B1B0(const Variant *arg0,void *arg1,const char *arg2) {
- void *fn_803AF448(void*);s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
+ void *IzHslElement_AddChild(void*);s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
  Variant *self=(Variant *)arg0;
  S8009B1B0_p *root; S8009B1B0_p *p; S8009B1B0_obj *obj;
  s32 value,len;
  f32 f;
  const char *str;
- root=fn_803AF448(arg1);p=root;
+ root=IzHslElement_AddChild(arg1);p=root;
  p->f4=1;p->f10=2;
- obj=p->f8;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
- if(arg2 && *(s8*)arg2) {len=strlen(arg2);if(!arg2 || len<=0)obj=0;else obj=(void*)fn_803ACD98(&p->f8,arg2,len,0);p->f8=obj;}else p->f8=0;
+ obj=p->f8;if(obj && --obj->f8==0)IzFree(obj,0);
+ if(arg2 && *(s8*)arg2) {len=strlen(arg2);if(!arg2 || len<=0)obj=0;else obj=(void*)IzStringRep_Create(&p->f8,arg2,len,0);p->f8=obj;}else p->f8=0;
  if(self->type==0)goto c0; /* goto ladder: a switch compiles to a different compare sequence */
  if(self->type==1)goto c1;
  if(self->type==2)goto c2;
@@ -296,9 +296,9 @@ void fn_8009B1B0(const Variant *arg0,void *arg1,const char *arg2) {
  PushString8009B1B0(root,VariantFormatString(self));
  PushInt8009B1B0(root,self->unk8);
  value=arg0->unkC;
- p=fn_803AF448(root);
+ p=IzHslElement_AddChild(root);
  p->f4=0;p->f10=0;p->fC=value;
- obj=p->f8;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
+ obj=p->f8;if(obj && --obj->f8==0)IzFree(obj,0);
  p->f8=0;
  }
 }
@@ -308,9 +308,9 @@ void fn_8009B1B0(const Variant *arg0,void *arg1,const char *arg2) {
 void fn_8009B50C(Variant *arg0, void *arg1) {
 typedef struct { s32 hi, lo; } PairB5;
 typedef union { u64 v; PairB5 i; } ValB5;
-u64 fn_803AD5E0(void *, s32);
-u64 fn_803AD394(ValB5 *);
-u64 fn_803AD7F8(ValB5 *);
+u64 IzHslNode_GetChild(void *, s32);
+u64 IzHslNode_GetValue(ValB5 *);
+u64 IzHslNode_GetNext(ValB5 *);
 ValB5 x;
 ValB5 val;
 ValB5 t0;
@@ -321,8 +321,8 @@ ValB5 t4;
 ValB5 t5;
 void *s;
 S8009B1B0_obj *o;
-t0.v = fn_803AD5E0(arg1, 0); x = t0;
-t1.v = fn_803AD394(&x); val = t1;
+t0.v = IzHslNode_GetChild(arg1, 0); x = t0;
+t1.v = IzHslNode_GetValue(&x); val = t1;
 switch (val.i.hi) {
 case 0:
 arg0->value.i = val.i.lo;
@@ -346,11 +346,11 @@ arg0->unk8 = 0;
 arg0->unkC = 0;
 arg0->type = 2;
 StrRef_release(&s);
-t2.v = fn_803AD7F8(&x); x = t2;
-t3.v = fn_803AD394(&x);
+t2.v = IzHslNode_GetNext(&x); x = t2;
+t3.v = IzHslNode_GetValue(&x);
 arg0->unk8 = t3.i.lo;
-t4.v = fn_803AD7F8(&x); x = t4;
-t5.v = fn_803AD394(&x);
+t4.v = IzHslNode_GetNext(&x); x = t4;
+t5.v = IzHslNode_GetValue(&x);
 arg0->unkC = t5.i.lo;
 break;
 }
@@ -359,27 +359,27 @@ break;
 void fn_8009B748(Variant *arg0,S8009B8D8 *arg1,s32 arg2,s32 arg3) {
 s32 fn_8009BB84(void*,s32,s32);
 void *fn_8009BD7C(S8009B8D8 *,s32,s32);
-void *fn_800A97BC(void*,s32,s32);
-s32 fn_800A8FE0(void*);
-f32 fn_800A904C(void*);
-M2C_UNK fn_8009AE54(s32,Variant*);
+void *CipherStore_Get(void*,s32,s32);
+s32 CipherValue_GetInt(void*);
+f32 CipherValue_GetFloat(void*);
+M2C_UNK ScrValue_Assign(s32,Variant*);
 Variant v;
 S8009B748_entry *entry; S8009B1B0_obj *obj;
 s32 i;
 f32 f;
 switch(fn_8009BB84(arg1,arg2,arg3)) {
 case 0:
-i=fn_800A8FE0(fn_800A97BC(arg1,arg2,arg3));
+i=CipherValue_GetInt(CipherStore_Get(arg1,arg2,arg3));
 arg0->obj=NULL; arg0->value.i=i; arg0->type=0;
 break;
 case 1:
-f=fn_800A904C(fn_800A97BC(arg1,arg2,arg3));
+f=CipherValue_GetFloat(CipherStore_Get(arg1,arg2,arg3));
 arg0->obj=NULL; arg0->value.f=f; arg0->type=1;
 break;
 case 2:
 entry=fn_8009BD7C(arg1,arg2,arg3);
 v.obj=NULL;
-{ obj=v.obj; if(obj!=NULL) { if(--obj->f8==0) fn_8037D0E8(obj,0); } }
+{ obj=v.obj; if(obj!=NULL) { if(--obj->f8==0) IzFree(obj,0); } }
 obj=entry->f8;
 if(obj) ++obj->f8;
 v.obj=obj;
@@ -387,8 +387,8 @@ v.unk8=0; v.unkC=0; v.type=2;
 v.unk8=entry->fC;
 v.unkC=entry->f10;
 arg0->obj=NULL;
-fn_8009AE54((s32)arg0,&v);
-if(&v.obj!=NULL) { obj=v.obj; if(obj!=NULL) { if(--obj->f8==0) fn_8037D0E8(obj,0); } }
+ScrValue_Assign((s32)arg0,&v);
+if(&v.obj!=NULL) { obj=v.obj; if(obj!=NULL) { if(--obj->f8==0) IzFree(obj,0); } }
 break;
 default:
 arg0->obj=NULL; arg0->value.i=0; arg0->type=0;
@@ -399,31 +399,31 @@ break;
 typedef struct Vfn_8009B8D8_arg0 { u8 p0[0xC]; Entry8009BC*fC; } Vfn_8009B8D8_arg0;
 void fn_8009B8D8(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2,Variant *arg3) {
 s32 fn_8009BB84(void*,s32,s32);void fn_8009BC78(Vfn_8009B8D8_arg0 *,s32,s32);void *fn_8009BD7C(S8009B8D8 *,s32,s32);
-void *fn_8000D760(s32);void fn_800A8E30(void*);void fn_800A8F28(void*,s32);void fn_800A8F64(void*,f32);void fn_800A8FA8(void*,const char*);void fn_800A9850(void*,s32,s32,void*);
-s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
+void *GnkNew(s32);void CipherValue_Init(void*);void CipherValue_SetInt(void*,s32);void CipherValue_SetFloat(void*,f32);void fn_800A8FA8(void*,const char*);void CipherStore_Set(void*,s32,s32,void*);
+s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
 u32 a[2],b[2],c[2];s32 integer;f32 real;Entry8009BC *entry,*created;const char *str;void *result; S8009B1B0_obj *obj;s32 count,len;
 switch(arg3->type) {
 case 0:
 if(fn_8009BB84(arg0,arg1,arg2)==2)fn_8009BC78(arg0,arg1,arg2);
-integer=VariantInt(arg3);fn_800A8E30(a);fn_800A8F28(a,integer);fn_800A9850(arg0,arg1,arg2,a);break;
+integer=VariantInt(arg3);CipherValue_Init(a);CipherValue_SetInt(a,integer);CipherStore_Set(arg0,arg1,arg2,a);break;
 case 1:
 if(fn_8009BB84(arg0,arg1,arg2)==2)fn_8009BC78(arg0,arg1,arg2);
-real=VariantFormatFloat(arg3);fn_800A8E30(b);fn_800A8F64(b,real);fn_800A9850(arg0,arg1,arg2,b);break;
+real=VariantFormatFloat(arg3);CipherValue_Init(b);CipherValue_SetFloat(b,real);CipherStore_Set(arg0,arg1,arg2,b);break;
 case 2:
 entry=fn_8009BD7C((void*)arg0,arg1,arg2);
-if(!entry){created=fn_8000D760(0x18);if(created)created->obj=0;created->key0=arg1;entry=created;created->key4=arg2;created->next=(arg0->fC);arg0->fC=created;}
+if(!entry){created=GnkNew(0x18);if(created)created->obj=0;created->key0=arg1;entry=created;created->key4=arg2;created->next=(arg0->fC);arg0->fC=created;}
 str=VariantFormatString(arg3);
-obj=entry->obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}
-if(str && *(s8*)str){len=strlen(str);if(!str || len<=0)result=0;else result=(void*)fn_803ACD98(&entry->obj,str,len,0);entry->obj=result;}else entry->obj=0;
+obj=entry->obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}
+if(str && *(s8*)str){len=strlen(str);if(!str || len<=0)result=0;else result=(void*)IzStringRep_Create(&entry->obj,str,len,0);entry->obj=result;}else entry->obj=0;
 entry->fC=arg3->unk8;entry->f10=arg3->unkC;
-str=(const char*)ScriptEntryName(entry->obj);fn_800A8E30(c);fn_800A8FA8(c,str);fn_800A9850(arg0,arg1,arg2,c);break;
+str=(const char*)ScriptEntryName(entry->obj);CipherValue_Init(c);fn_800A8FA8(c,str);CipherStore_Set(arg0,arg1,arg2,c);break;
 }
 }
 s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2);
 s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2) {
-    u16 fn_800A9910(void *, s32, s32);
+    u16 CipherStore_GetType(void *, s32, s32);
 
-    switch (fn_800A9910(arg0, arg1, arg2)) {
+    switch (CipherStore_GetType(arg0, arg1, arg2)) {
     case 0xE6CD:
         return 0;
     case 0xEFE8:
@@ -436,8 +436,8 @@ s32 fn_8009BB84(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8009BBE4(S8009BBE4 *arg0) {
-    void fn_8000D810();
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void GnkDelete();
+    M2C_UNK IzFree(void *, M2C_UNK);
     S8009BBE4_next *node;
     S8009BBE4_next *next;
     S8009B1B0_obj *ref;
@@ -453,11 +453,11 @@ void fn_8009BBE4(S8009BBE4 *arg0) {
                     count = ref->f8 - 1;
                     ref->f8 = count;
                     if (count == 0) {
-                        fn_8037D0E8(ref, 0);
+                        IzFree(ref, 0);
                     }
                 }
             }
-            fn_8000D810(node);
+            GnkDelete(node);
         }
         node = next;
     }
@@ -466,18 +466,18 @@ void fn_8009BBE4(S8009BBE4 *arg0) {
 
 void fn_8009BC78(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2);
 void fn_8009BC78(Vfn_8009B8D8_arg0 *arg0,s32 arg1,s32 arg2) {
-void fn_8000D810();
+void GnkDelete();
 Entry8009BC *prev=NULL;
 Entry8009BC *p=(arg0->fC);
 while(p) {
 if(p->key0==arg1 && p->key4==arg2) {
 if(!prev) {
 arg0->fC=p->next;
-if(p) { if(&p->obj) {S8009B1B0_obj *obj = p->obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(count==0) fn_8037D0E8(obj,0); } } fn_8000D810(p); }
+if(p) { if(&p->obj) {S8009B1B0_obj *obj = p->obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } } GnkDelete(p); }
 p=(arg0->fC);
 } else {
 prev->next=p->next;
-if(p) { if(&p->obj) {S8009B1B0_obj *obj = p->obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(count==0) fn_8037D0E8(obj,0); } } fn_8000D810(p); }
+if(p) { if(&p->obj) {S8009B1B0_obj *obj = p->obj; if(obj) { s32 count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } } GnkDelete(p); }
 p=prev->next;
 }
 } else { prev=p; p=p->next; }
@@ -499,7 +499,7 @@ void *fn_8009BD7C(S8009B8D8 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_8009BDB0(S8009BDB0 *arg0, s32 *arg1, s32 arg2) {
-    s32 fn_800A9B78(void *, s32);
+    s32 CipherStore_GetSaveSize(void *, s32);
     s32 *p;
     s32 i;
     s32 size;
@@ -510,7 +510,7 @@ s32 fn_8009BDB0(S8009BDB0 *arg0, s32 *arg1, s32 arg2) {
     p = arg1;
     size = (arg2 * 0x10) + 0x20;
     for (i = 0; i < arg2; i++) {
-        size += fn_800A9B78(arg0, *p);
+        size += CipherStore_GetSaveSize(arg0, *p);
         p++;
     }
     for (node = arg0->fC; node != NULL; node = node->f14) {
@@ -527,13 +527,13 @@ s32 fn_8009BDB0(S8009BDB0 *arg0, s32 *arg1, s32 arg2) {
 }
 
 s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
-    M2C_UNK fn_8000ED4C(const char *, ...);
-    s32 fn_800A9A44(void *, s32);
-    s32 fn_800A9BEC(void *, s32, void *, u32);
-    M2C_UNK fn_8037EDD0(s32, void *, u32);
+    M2C_UNK GnkErrorf(const char *, ...);
+    s32 CipherStore_GetCount(void *, s32);
+    s32 CipherStore_Save(void *, s32, void *, u32);
+    M2C_UNK IzMemCopy(s32, void *, u32);
     S8009BE50_end *rec;
     extern Str803B8A98 lbl_803B8A98;
-    extern s32 lbl_8056FC10;
+    extern s32 gIzEmptyString;
     S8009BE50_p3 *base = arg3;
     S8009BE50_hdr *hdr = (S8009BE50_hdr *)(((u8 *)base) + 0x10);
     S8009BE50_node *node;
@@ -560,9 +560,9 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
     for (i = 0; i < arg2; i++) {
         p->f0 = end - ((u8 *)hdr);
         p->f4 = *keyp;
-        p->f8 = fn_800A9A44(arg0, p->f4);
+        p->f8 = CipherStore_GetCount(arg0, p->f4);
         p->fC = 0;
-        end += fn_800A9BEC(arg0, *keyp, end, arg4);
+        end += CipherStore_Save(arg0, *keyp, end, arg4);
         p++;
         keyp++;
     }
@@ -584,7 +584,7 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
         rec->fC = node->f10;
         str = node->f8;
         len = (str != NULL ? str->f4 : 0) + 1;
-        fn_8037EDD0((s32)q, str != NULL ? (void *)str->fC : lbl_8056FC10, len);
+        IzMemCopy((s32)q, str != NULL ? (void *)str->fC : gIzEmptyString, len);
         node = node->f14;
         q += len;
         rec++;
@@ -597,14 +597,14 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
     }
     base->f4 = Swap32(aligned);
     if (arg4 < Swap32(base->f4) + Swap32(base->f8)) {
-        fn_8000ED4C(lbl_803B8A98.s13);
+        GnkErrorf(lbl_803B8A98.s13);
     }
     return Swap32(base->f4) + Swap32(base->f8);
 }
 
-s32 fn_8009C12C(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
- M2C_UNK fn_8000ED4C(const char *,...);
- s32 fn_800A9D0C(s32,void *);
+s32 ScrFlag_LoadSave(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
+ M2C_UNK GnkErrorf(const char *,...);
+ s32 CipherStore_Load(s32,void *);
  void fn_8009B8D8(Vfn_8009B8D8_arg0 *,s32,s32,Variant *);
  extern Str803B8A98 lbl_803B8A98;
  Variant v;
@@ -613,12 +613,12 @@ s32 fn_8009C12C(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
  S8009BE50_hdr *base; S8009BE50_end *item; T_fn_8009C12C_entry *entry;
  s32 i;
  S8009B1B0_obj *obj;
- if(arg1->f0!=0x53464C47) {fn_8000ED4C(lbl_803B8A98.s21);return 0;}
+ if(arg1->f0!=0x53464C47) {GnkErrorf(lbl_803B8A98.s21);return 0;}
  base=(S8009BE50_hdr *)((u8 *)arg1+Swap32(arg1->f8));
  item=(S8009BE50_end *)(((u8 *)base)+base->f8);
  entry=(T_fn_8009C12C_entry *)(((u8 *)base)+base->f0);
  for(i=0;i<base->f4;entry++,i++) {
- if(!fn_800A9D0C((s32)arg0,((u8 *)base)+entry->f0)) {fn_8000ED4C(lbl_803B8A98.s21);return 0;}
+ if(!CipherStore_Load((s32)arg0,((u8 *)base)+entry->f0)) {GnkErrorf(lbl_803B8A98.s21);return 0;}
  }
  j=0;
  if(base->fC>0) {
@@ -639,25 +639,25 @@ s32 fn_8009C12C(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
  return 1;
 }
 
-s32 fn_8009C378(void *arg0, u32 *arg1) {
+s32 ScrFlag_CheckSave(void *arg0, u32 *arg1) {
     extern Str803B8A98 lbl_803B8A98;
-    M2C_UNK fn_8000ED4C(const char *, ...);
-    s32 fn_800A9E84(void *, void *);
+    M2C_UNK GnkErrorf(const char *, ...);
+    s32 CipherStore_Verify(void *, void *);
     u32 v;
     T_fn_8009C12C_entry *p;
     s32 i;
     S8009BDB0_node_f8 *hdr;
 
     if (*arg1 != 0x53464C47) {
-        fn_8000ED4C(lbl_803B8A98.s21);
+        GnkErrorf(lbl_803B8A98.s21);
         return 0;
     }
     v = arg1[2];
     hdr = (S8009BDB0_node_f8 *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
     p = (T_fn_8009C12C_entry *)(((u8 *)hdr) + hdr->f0);
     for (i = 0; i < hdr->f4; i++) {
-        if (fn_800A9E84(arg0, ((u8 *)hdr) + p->f0) == 0) {
-            fn_8000ED4C(lbl_803B8A98.s21);
+        if (CipherStore_Verify(arg0, ((u8 *)hdr) + p->f0) == 0) {
+            GnkErrorf(lbl_803B8A98.s21);
             return 0;
         }
         p++;
@@ -665,9 +665,9 @@ s32 fn_8009C378(void *arg0, u32 *arg1) {
     return 1;
 }
 
-M2C_UNK fn_8037EDD0(s32, void *, u32);
+M2C_UNK IzMemCopy(s32, void *, u32);
 
-s32 fn_8000ED4C(const char *,...);
+s32 GnkErrorf(const char *,...);
 
 /* .rodata 803B8A98-803B8AD8 */
 __declspec(section ".rodata") Str803B8A98 lbl_803B8A98 = {

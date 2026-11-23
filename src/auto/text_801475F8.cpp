@@ -10,8 +10,8 @@ extern "C" {
     u8 p0[0x21C]; \
     struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_801475F8 { S_SelValue8013AC4C_801475F8_MEMBERS } S_SelValue8013AC4C_801475F8;
-/* Obj804013E8: first parameter of fn_80147848 */
-typedef struct Obj804013E8 {
+/* SlgThinkManager: first parameter of SlgThinkManager_Reset */
+typedef struct SlgThinkManager {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -44,8 +44,8 @@ typedef struct Obj804013E8 {
     s32 f74;
     s32 f78;
     s32 f7C;
-} Obj804013E8;
-/* Obj804013E8: vtable lbl_804013E8 (auto/text_801475F8.c); ctor/dtor fn_801475F8, fn_801476A0; alloc size 0x30; base Obj803DF4E0 */
+} SlgThinkManager;
+/* SlgThinkManager: vtable SlgThinkManager_vtbl (auto/text_801475F8.c); ctor/dtor SlgThinkManager_ctor, SlgThinkManager_dtor; alloc size 0x30; base Obj803DF4E0 */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804013E8_f28 Obj804013E8_f28;
 #define Obj804013E8_f28_MEMBERS \
@@ -53,16 +53,16 @@ typedef struct Obj804013E8_f28 Obj804013E8_f28;
     s32 f468;
 struct Obj804013E8_f28 { Obj804013E8_f28_MEMBERS };
 
-extern void *lbl_804013E8[];
+extern void *SlgThinkManager_vtbl[];
 M2C_UNK fn_801C19C8(void *, s32);
 
 void fn_800F0240(void);
-M2C_UNK fn_801476A0(Obj804013E8 *arg0, s32 arg1);
-void fn_80147964(s32 arg0);
+M2C_UNK SlgThinkManager_dtor(SlgThinkManager *arg0, s32 arg1);
+void SlgThinkManager_dtor_thunk(s32 arg0);
 extern void fn_8019A3D0();
-void *lbl_804013E8[0x8] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801476A0, (void *)0x00000000, (void *)0x00000000, (void *)fn_80147964, (void *)fn_8019A3D0, (void *)fn_800F0240 };
+void *SlgThinkManager_vtbl[0x8] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkManager_dtor_thunk, (void *)fn_8019A3D0, (void *)fn_800F0240 };
 
-extern s32 lbl_8056FFBC;
+extern s32 gSlgWork;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -70,7 +70,7 @@ void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801475F8 *owner, s32 id, s32 variant) {
     Obj803EC3F8_entry *entry;
@@ -91,13 +91,13 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801475F8 *owner, s32 id, s
     return entry->f4;
 }
 
-void *fn_801475F8(Obj804013E8 *arg0, s32 arg1) {
-    M2C_UNK fn_8019A248(s32, s32);
-    extern u8 lbl_803DF4E0[];
+void *SlgThinkManager_ctor(SlgThinkManager *arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    extern u8 IzBase_vtbl[];
     
     s32 var_r6;
 
-    arg0->f10 = lbl_803DF4E0;
+    arg0->f10 = IzBase_vtbl;
     var_r6 = arg1;
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
@@ -106,39 +106,39 @@ void *fn_801475F8(Obj804013E8 *arg0, s32 arg1) {
     if (arg1 != 0) {
         var_r6 = arg1 + 0x34;
     }
-    fn_8019A248((s32) arg0 + 0x14, var_r6);
-    arg0->f10 = ((u8 *)lbl_804013E8);
-    arg0->f14 = ((u8 *)lbl_804013E8) + 0xC;
+    SlgMsgNode_ctor((s32) arg0 + 0x14, var_r6);
+    arg0->f10 = ((u8 *)SlgThinkManager_vtbl);
+    arg0->f14 = ((u8 *)SlgThinkManager_vtbl) + 0xC;
     arg0->f0 = 0x4D414E53;
     arg0->f2C = 0;
     arg0->f28 = arg1;
     return arg0;
 }
 
-M2C_UNK fn_801476A0(Obj804013E8 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    void fn_80147880(Obj804013E8 *);
-    M2C_UNK fn_8019A2F0(void *, s32);
+M2C_UNK SlgThinkManager_dtor(SlgThinkManager *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    void SlgThinkManager_Clear(SlgThinkManager *);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
     
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != 0) {
-        arg0->f10 = ((u8 *)lbl_804013E8);
-        arg0->f14 = ((u8 *)lbl_804013E8) + 0xC;
-        fn_80147880(arg0);
-        fn_8019A2F0((void *) &arg0->f14, 0);
+        arg0->f10 = ((u8 *)SlgThinkManager_vtbl);
+        arg0->f14 = ((u8 *)SlgThinkManager_vtbl) + 0xC;
+        SlgThinkManager_Clear(arg0);
+        SlgMsgNode_dtor((void *) &arg0->f14, 0);
         if (arg0 != 0) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810((void *) arg0);
+            GnkDelete((void *) arg0);
         }
     }
     return (s32)arg0;
 }
 
-void fn_80147734(Obj804013E8 *arg0) {
+void SlgThinkManager_Phase2(SlgThinkManager *arg0) {
     Obj803DFE00V *task;
     Obj803DFE00V *next;
 
@@ -163,7 +163,7 @@ void fn_80147734(Obj804013E8 *arg0) {
         }
     }
 }
-void fn_801477F0(Obj804013E8 *arg0) {
+void SlgThinkManager_Phase3(SlgThinkManager *arg0) {
     Obj803DFE00V *task;
 
     if (arg0->f4 & 0x10000000) {
@@ -174,7 +174,7 @@ void fn_801477F0(Obj804013E8 *arg0) {
     }
 }
 
-void fn_8014781C(Obj804013E8 *arg0) {
+void SlgThinkManager_Phase4(SlgThinkManager *arg0) {
     Obj803DFE00V *task;
 
     if (arg0->f4 & 0x10000000) {
@@ -185,13 +185,13 @@ void fn_8014781C(Obj804013E8 *arg0) {
     }
 }
 
-void fn_80147848(Obj804013E8 *arg0) {
-    void fn_80147880(Obj804013E8 *);
-    fn_80147880(arg0);
+void SlgThinkManager_Reset(SlgThinkManager *arg0) {
+    void SlgThinkManager_Clear(SlgThinkManager *);
+    SlgThinkManager_Clear(arg0);
     arg0->f4 = (s32) (arg0->f4 & 0xF7FFFFFF);
 }
 
-void fn_80147880(Obj804013E8 *arg0) {
+void SlgThinkManager_Clear(SlgThinkManager *arg0) {
     Obj803DFE00V *node;
     Obj803DFE00V *next;
 
@@ -206,7 +206,7 @@ void fn_80147880(Obj804013E8 *arg0) {
     arg0->f2C = 0;
 }
 
-void *fn_801478F4(Obj804013E8 *arg0, s32 arg1) {
+void *SlgThinkManager_AddThink(SlgThinkManager *arg0, s32 arg1) {
     void *fn_801C7EB0(s32, s32, void *);
     Obj804013E8_f28 *p = (Obj804013E8_f28 *)arg0->f28;
     Obj803DFE00V *node;
@@ -229,9 +229,9 @@ void *fn_801478F4(Obj804013E8 *arg0, s32 arg1) {
     return node;
 }
 
-void fn_80147964(s32 arg0) {
-    M2C_UNK fn_801476A0(Obj804013E8 *, s32);
-    ((M2C_UNK (*)(s32))fn_801476A0)(arg0 - 0x14);
+void SlgThinkManager_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgThinkManager_dtor(SlgThinkManager *, s32);
+    ((M2C_UNK (*)(s32))SlgThinkManager_dtor)(arg0 - 0x14);
 }
 
 } /* extern "C" */

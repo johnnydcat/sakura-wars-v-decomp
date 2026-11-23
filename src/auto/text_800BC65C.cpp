@@ -5,7 +5,7 @@
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803EC830.h"
-#include "cls/Obj803EC0E0.h"
+#include "cls/GnuDebugConsole.h"
 #include "cpp/Obj803DF4E0.hpp"
 #include "cpp/Obj803DFE00.hpp"
 typedef struct StrPool_803B9708 { char s0[11]; char sB[18]; char s1D[10]; char s27[8]; char s2F[6]; char s35[11]; } StrPool_803B9708;
@@ -18,9 +18,9 @@ extern "C" {
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S800BCF58 { S800BCF58_MEMBERS } S800BCF58;
-/* Obj803EC7F8: first parameter of fn_800BD5F4, fn_800BD600 (merged: same object) */
+/* GnuVibration: first parameter of fn_800BD5F4, GnuVibration_SetMotor (merged: same object) */
 typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
-typedef struct Obj803EC7F8 {
+typedef struct GnuVibration {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -50,20 +50,20 @@ typedef struct Obj803EC7F8 {
     s32 f90;
     Obj803DFE00V *f94;
     s32 f98;
-} Obj803EC7F8;
+} GnuVibration;
 /* S800BD848: first parameter of fn_800BD848 */
 #define S800BD848_MEMBERS \
     u8 p0[0x74]; \
     s32 f74;
 typedef struct S800BD848 { S800BD848_MEMBERS } S800BD848;
-/* Obj803EC7F8: first parameter of fn_800BD9F0 */
+/* GnuVibration: first parameter of fn_800BD9F0 */
 /* S800BDB50: first parameter of fn_800BDB50 */
 #define S800BDB50_MEMBERS \
     u8 p0[0x80]; \
     s32 f80;
 typedef struct S800BDB50 { S800BDB50_MEMBERS } S800BDB50;
-/* Obj803EC788: vtable lbl_803EC788 (auto/text_800BC65C.c); ctor/dtor fn_800BC744, fn_800BC7FC, fn_800BC884; alloc size 0x48; base Obj803DFE00 */
-typedef struct Obj803EC788 {
+/* GnuTexture: vtable GnuTexture_vtbl (auto/text_800BC65C.c); ctor/dtor GnuTexture_ctor, GnuTexture_ctor2, GnuTexture_dtor; alloc size 0x48; base Obj803DFE00 */
+typedef struct GnuTexture {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -81,9 +81,9 @@ typedef struct Obj803EC788 {
     Obj803DFE00V *f3C;
     s32 f40;
     s32 f44;
-} Obj803EC788;
-/* Obj803EC7C0: vtable lbl_803EC7C0 (auto/text_800BC65C.c); ctor/dtor fn_800BCC64, fn_800BCD20; alloc size 0x10C; base Obj803DFE00 */
-typedef struct Obj803EC7C0 {
+} GnuTexture;
+/* GnuMovie: vtable GnuMovie_vtbl (auto/text_800BC65C.c); ctor/dtor GnuMovie_ctor, GnuMovie_dtor; alloc size 0x10C; base Obj803DFE00 */
+typedef struct GnuMovie {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -96,17 +96,17 @@ typedef struct Obj803EC7C0 {
     void *f24;
     s32 f28;
     u8 p2C[0x8];
-    struct Obj803EC7C0_f34 *f34;
-    union ScriptValue f38[16]; /* per slot: the iterator of the found entry (fn_803AD26C-initialised) */
+    struct GnuMovie_f34 *f34;
+    union ScriptValue f38[16]; /* per slot: the iterator of the found entry (IzHslNode_Init-initialised) */
     s32 fB8[16]; /* per slot: found */
     s32 fF8;
     s32 fFC;
     s32 f100;
     s32 f104;
     Obj803DFE00V *f108;
-} Obj803EC7C0;
-/* Obj803EC7F8: vtable lbl_803EC7F8 (auto/text_800BC65C.c); ctor/dtor fn_800BD45C, fn_800BD524; alloc size 0x9C; base Obj803DFE00 */
-/* S800BCA14_p: pointer type inferred from use (tinf): fn_800BCA14:p */
+} GnuMovie;
+/* GnuVibration: vtable GnuVibration_vtbl (auto/text_800BC65C.c); ctor/dtor GnuVibration_ctor, GnuVibration_dtor; alloc size 0x9C; base Obj803DFE00 */
+/* S800BCA14_p: pointer type inferred from use (tinf): GnuTexture_Phase2Pre:p */
 #define S800BCA14_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -114,18 +114,18 @@ typedef struct Obj803EC7C0 {
     s32 f48;
 typedef struct S800BCA14_p { S800BCA14_p_MEMBERS } S800BCA14_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803EC7C0_f34 Obj803EC7C0_f34;
+typedef struct GnuMovie_f34 GnuMovie_f34;
 typedef struct Obj803EC830_f14 Obj803EC830_f14;
-typedef struct Obj803EC7C0_f34_f0 Obj803EC7C0_f34_f0;
+typedef struct GnuMovie_f34_f0 GnuMovie_f34_f0;
 typedef struct T_fn_800BD9F0_p T_fn_800BD9F0_p;
-#define Obj803EC7C0_f34_MEMBERS \
-    struct Obj803EC7C0_f34_f0 *f0;
-struct Obj803EC7C0_f34 { Obj803EC7C0_f34_MEMBERS };
+#define GnuMovie_f34_MEMBERS \
+    struct GnuMovie_f34_f0 *f0;
+struct GnuMovie_f34 { GnuMovie_f34_MEMBERS };
 #define Obj803EC830_f14_MEMBERS \
     u8 p0[0x24]; \
     s32 f24;
 struct Obj803EC830_f14 { Obj803EC830_f14_MEMBERS };
-#define Obj803EC7C0_f34_f0_MEMBERS \
+#define GnuMovie_f34_f0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0xA4]; \
@@ -133,7 +133,7 @@ struct Obj803EC830_f14 { Obj803EC830_f14_MEMBERS };
     u8 pB0[0x8]; \
     s32 fB8; \
     s32 fBC;
-struct Obj803EC7C0_f34_f0 { Obj803EC7C0_f34_f0_MEMBERS };
+struct GnuMovie_f34_f0 { GnuMovie_f34_f0_MEMBERS };
 #define T_fn_800BD9F0_p_MEMBERS \
     u32 f0; \
     u32 f4; \
@@ -141,9 +141,9 @@ struct Obj803EC7C0_f34_f0 { Obj803EC7C0_f34_f0_MEMBERS };
 struct T_fn_800BD9F0_p { T_fn_800BD9F0_p_MEMBERS };
 extern const StrPool_803B96E8 lbl_803B96E8;
 extern const StrPool_803B9708 lbl_803B9708;
-extern void *lbl_803EC788[];
-extern void *lbl_803EC7C0[];
-extern void *lbl_803EC7F8[];
+extern void *GnuTexture_vtbl[];
+extern void *GnuMovie_vtbl[];
+extern void *GnuVibration_vtbl[];
 extern void *lbl_803EC830[];
 
 extern u8 lbl_8056F4B0[8];
@@ -152,18 +152,18 @@ extern u8 lbl_8056F4B0[8];
 typedef struct BDRecordPart { u32 values[7]; u16 tail; } BDRecordPart;
 typedef struct BDRecord { u16 a,b; BDRecordPart parts[2]; } BDRecord;
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 
 extern M2C_UNK lbl_8043B210[24];
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8000D82C(s32);
-void *fn_8001787C(s32);
+M2C_UNK GnkDeleteArray(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 M2C_UNK fn_800179FC(s32, void *, ...);
 
@@ -173,15 +173,15 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
             
 
-void *fn_8001480C(void *,s32);
+void *GnkPadClient_ctor(void *,s32);
 
  
 
-M2C_UNK fn_800BCF68(Obj803EC7C0 *arg0);
+M2C_UNK fn_800BCF68(GnuMovie *arg0);
 void fn_800BDB70(void);
 
 void * fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -191,14 +191,14 @@ s32 fn_800AC05C(void *arg0);
 s32 fn_800AC12C(void *arg0);
 
 void OSSleepTicks(u64);
-s32 fn_803718D8(void *);
+s32 HyTexture_IsReady(void *);
 
-void *fn_80370FFC(void *, s32, s32);
-void *fn_8000D760(s32);
+void *HyTexture_ctor(void *, s32, s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
-void * fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
@@ -206,19 +206,19 @@ u32 fn_800B0960(void *arg0);
 
 void * fn_800B09F4(void *arg0, u32 arg1);
 
-s32 fn_800B8F94(void *arg0, s32 arg1);
+s32 GnuText_ctor(void *arg0, s32 arg1);
 
 void fn_800B9538(void *arg0);
 
 void fn_800B95D0(void *arg0);
 
-M2C_UNK fn_800B9868(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
-void fn_800B9C4C(void *arg0);
+void GnuTextBuf_Clear(void *arg0);
 
-M2C_UNK fn_800BB240(void *arg0, void *arg1);
+M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
-s32 fn_800BC29C(s32 a0,s32 a1,s32 index);
+s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
 
 M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800B071C(void *arg0, void *arg1);
@@ -228,23 +228,23 @@ M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 < 0 || arg2 >= (s32) fn_800B0960(sp8)) {
         return 0;
     }
-    fn_800B9C4C((void *) arg0);
-    fn_800BB240((void *) arg0, fn_800B09F4(sp8, arg2));
+    GnuTextBuf_Clear((void *) arg0);
+    GnuTextBuf_Print((void *) arg0, fn_800B09F4(sp8, arg2));
     return 1;
 }
 
-void fn_800BC6DC(s32 arg0) {
-    void *fn_8001787C(s32);
-    M2C_UNK fn_800B8F94(void *, s32);
+void GnuText_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    M2C_UNK GnuText_ctor(void *, s32);
     void *temp_r3;
 
-    temp_r3 = fn_8001787C(0x1614);
+    temp_r3 = GnkTask_New(0x1614);
     if (temp_r3 != 0) {
-        fn_800B8F94(temp_r3, arg0);
+        GnuText_ctor(temp_r3, arg0);
     }
 }
 
-void fn_800BC71C(void) {
+void GnuText_BeginFrame(void) {
     void fn_800B9538(void *);
     extern s32 lbl_8056FE78;
 
@@ -253,7 +253,7 @@ void fn_800BC71C(void) {
     }
 }
 
-void fn_800BC730(void) {
+void GnuText_EndFrame(void) {
     void fn_800B95D0(void *);
     extern s32 lbl_8056FE78;
 
@@ -262,35 +262,35 @@ void fn_800BC730(void) {
     }
 }
 
-void *fn_800BC744(Obj803EC788 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void *fn_8001787C(s32);
-    void *fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-    void fn_800BC8F0(Obj803EC788 *);
+void *GnuTexture_ctor(GnuTexture *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void *GnkTask_New(s32);
+    void *GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+    void fn_800BC8F0(GnuTexture *);
 
     Obj803DFE00V *temp_r3;
     Obj803DFE00V *var_r4;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EC788;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = GnuTexture_vtbl;
     arg0->f0 = 0x5845544D;
     fn_800BC8F0(arg0);
-    temp_r3 = (Obj803DFE00V *)fn_8001787C(0x168);
+    temp_r3 = (Obj803DFE00V *)GnkTask_New(0x168);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r4 = (Obj803DFE00V *)fn_800AEEC0(temp_r3, (long)arg0, arg2, arg3, arg4, (long)0, (long)0);
+        var_r4 = (Obj803DFE00V *)GnuFile_ctor(temp_r3, (long)arg0, arg2, arg3, arg4, (long)0, (long)0);
     }
     arg0->f34 = var_r4;
     arg0->f4 |= 0x80000000;
     return arg0;
 }
 
-void *fn_800BC7FC(Obj803EC788 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void fn_800BC8F0(Obj803EC788 *);
+void *GnuTexture_ctor2(GnuTexture *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void fn_800BC8F0(GnuTexture *);
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EC788;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = GnuTexture_vtbl;
     arg0->f0 = 0x5845544D;
     fn_800BC8F0(arg0);
     arg0->f40 = arg2;
@@ -302,23 +302,23 @@ void *fn_800BC7FC(Obj803EC788 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_800BC884(Obj803EC788 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void fn_800BC90C(Obj803EC788 *, void *);
+void *GnuTexture_dtor(GnuTexture *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    void fn_800BC90C(GnuTexture *, void *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EC788;
-        fn_800BC90C(arg0, lbl_803EC788);
-        fn_80017824(arg0, 0);
+        arg0->f10 = GnuTexture_vtbl;
+        fn_800BC90C(arg0, GnuTexture_vtbl);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800BC8F0(Obj803EC788 *arg0) {
+void fn_800BC8F0(GnuTexture *arg0) {
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f3C = 0;
@@ -326,10 +326,10 @@ void fn_800BC8F0(Obj803EC788 *arg0) {
     arg0->f44 = 0;
 }
 
-void fn_800BC90C(Obj803EC788 *arg0, void *unused) {
+void fn_800BC90C(GnuTexture *arg0, void *unused) {
  Obj803DFE00V *p;
  if(arg0->f44==5) {
- while(fn_803718D8(arg0->f3C)==0)
+ while(HyTexture_IsReady(arg0->f3C)==0)
  OSSleepTicks(((s64)5 * ((*(u32 *)0x800000F8 / 4) / 125000))/8);
  }
  p=arg0->f34;
@@ -340,7 +340,7 @@ void fn_800BC90C(Obj803EC788 *arg0, void *unused) {
  if(p) {p->m803ABC68(); arg0->f3C=0;}
 }
 
-void fn_800BCA14(Obj803EC788 *arg0) {
+void GnuTexture_Phase2Pre(GnuTexture *arg0) {
 
     Obj803DFE00V *p;
     Obj803DF4E0V *q;
@@ -376,7 +376,7 @@ void fn_800BCA14(Obj803EC788 *arg0) {
     case 2:
         arg0->f44 = 2;
         if (fn_800AC12C((void *) arg0->f40) != 0) {
-            obj = (Obj803DF4E0V *)fn_8001787C(0x58);
+            obj = (Obj803DF4E0V *)GnkTask_New(0x58);
             if (obj != NULL) {
                 obj = (Obj803DF4E0V *)fn_800ABAC8(obj, (s32) arg0, arg0->f40, 0, 0);
             }
@@ -398,16 +398,16 @@ void fn_800BCA14(Obj803EC788 *arg0) {
     state4:
     case 4:
         arg0->f44 = 4;
-        obj = (Obj803DF4E0V *)fn_8000D760(0x48);
+        obj = (Obj803DF4E0V *)GnkNew(0x48);
         if (obj != NULL) {
-            obj = (Obj803DF4E0V *)fn_80370FFC(obj, arg0->f40, arg0->f4 & 0x8000);
+            obj = (Obj803DF4E0V *)HyTexture_ctor(obj, arg0->f40, arg0->f4 & 0x8000);
         }
         arg0->f3C = (Obj803DFE00V *)obj;
         if (obj == NULL) goto fail;
         arg0->f44++;
         /* fallthrough */
     case 5:
-        if (fn_803718D8(arg0->f3C) == 0) break;
+        if (HyTexture_IsReady(arg0->f3C) == 0) break;
         p = arg0->f34;
         if (p != NULL) {
             p->m800074F8();
@@ -426,81 +426,81 @@ void fn_800BCA14(Obj803EC788 *arg0) {
     }
 }
 
-void *fn_800BCC64(Obj803EC7C0 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
-    M2C_UNK fn_803AD26C(M2C_UNK *);
+void *GnuMovie_ctor(GnuMovie *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    M2C_UNK IzHslNode_Init(M2C_UNK *);
     M2C_UNK fn_803B0344(s32, s32);
-    M2C_UNK fn_800B9868(void *, s32, s32);
-    void *fn_8000D760(s32);
+    M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
+    void *GnkNew(s32);
 
     ScriptValue *end;
     ScriptValue *p;
     Obj803DFE00V *obj;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EC7C0;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = GnuMovie_vtbl;
     p = arg0->f38;
     end = (ScriptValue *)&arg0->fB8;
     do {
-        fn_803AD26C((M2C_UNK *) p);
+        IzHslNode_Init((M2C_UNK *) p);
         p++;
     } while (p < end);
-    arg0->f34 = (Obj803EC7C0_f34 *)(arg2);
+    arg0->f34 = (GnuMovie_f34 *)(arg2);
     fn_803B0344(arg2, 0xFF);
     arg0->fF8 = 0;
     arg0->fFC = -1;
     arg0->f100 = -1;
     arg0->f104 = -1;
-    obj = (Obj803DFE00V *)fn_8000D760(0xA0);
+    obj = (Obj803DFE00V *)GnkNew(0xA0);
     if (obj != NULL) {
-        obj = (Obj803DFE00V *)fn_800B9868(obj, 1, 1);
+        obj = (Obj803DFE00V *)GnuTextBuf_ctor(obj, 1, 1);
     }
     arg0->f108 = obj;
     return arg0;
 }
 
-void *fn_800BCD20(Obj803EC7C0 *arg0, s32 arg1) {
+void *GnuMovie_dtor(GnuMovie *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EC7C0;
+        arg0->f10 = GnuMovie_vtbl;
         fn_800BCF68(arg0);
         if (arg0->f108 != NULL) {
             delete (arg0->f108);
             arg0->f108 = 0;
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800BCDB8(Obj803EC7C0 *arg0) {
-    M2C_UNK fn_800BCF68(Obj803EC7C0 *);
+void GnuMovie_Kill(GnuMovie *arg0) {
+    M2C_UNK fn_800BCF68(GnuMovie *);
 
     fn_800BCF68(arg0);
     arg0->f18 = arg0->f18 | 0x80000000;
 }
 
-void fn_800BCDF0(Obj803EC7C0 *arg0,s32 arg1) {
+void GnuMovie_Play(GnuMovie *arg0,s32 arg1) {
 M2C_UNK fn_800179FC(s32,void *,...);
-M2C_UNK fn_803AD26C(M2C_UNK *);
-void fn_803AD31C(void *,void *);
-s32 fn_803AD36C(void *);
-u64 fn_803AD6E0(void *,s32,s32);
-u64 fn_803ADAB8(void *,const char *);
-u64 fn_803AD888(void *,s32);
+M2C_UNK IzHslNode_Init(M2C_UNK *);
+void IzHsl_GetRoot(void *,void *);
+s32 IzHslNode_GetKind(void *);
+u64 IzHslNode_GetChildNamed(void *,s32,s32);
+u64 IzHslNode_GetAttr(void *,const char *);
+u64 IzHslNode_GetNextNamed(void *,s32);
 
 extern s32 *lbl_8056FE80;
 ScriptValue it,first,value,next;
 if(arg0->fF8>=16) { fn_800179FC((s32)arg0,(void *)lbl_803B9708.s0);return; }
 if(!lbl_8056FE80) { fn_800179FC((s32)arg0,(void *)(lbl_803B9708.sB));return; }
-fn_803AD26C((M2C_UNK *)&it);
-fn_803AD31C(&it,lbl_8056FE80);
-first.value=fn_803AD6E0(&it,(s32)(lbl_803B9708.s1D),0);
+IzHslNode_Init((M2C_UNK *)&it);
+IzHsl_GetRoot(&it,lbl_8056FE80);
+first.value=IzHslNode_GetChildNamed(&it,(s32)(lbl_803B9708.s1D),0);
 it.words[0]=first.words[0];it.words[1]=first.words[1];
-while(fn_803AD36C(&it)!=0xC0) {
-value.value=fn_803ADAB8(&it,lbl_803B9708.s27);
+while(IzHslNode_GetKind(&it)!=0xC0) {
+value.value=IzHslNode_GetAttr(&it,lbl_803B9708.s27);
 if(arg1==(s32)value.words[1]) {
 ScriptValue *entry =&arg0->f38[arg0->fF8];
 entry->words[0]=it.words[0];
@@ -509,7 +509,7 @@ entry->words[1]=it.words[1];
 arg0->fF8++;
 return;
 }
-next.value=fn_803AD888(&it,(s32)(lbl_803B9708.s1D));
+next.value=IzHslNode_GetNextNamed(&it,(s32)(lbl_803B9708.s1D));
 it.words[0]=next.words[0];it.words[1]=next.words[1];
 }
 (arg0->fB8[arg0->fF8])=0;
@@ -520,30 +520,30 @@ void fn_800BCF58(S800BCF58 *arg0) {
     arg0->f4 = (s32) (arg0->f4 | 0x8000);
 }
 
-M2C_UNK fn_800BCF68(Obj803EC7C0 *arg0) {
-    volatile Obj803EC7C0 *varg0 = arg0;
+M2C_UNK fn_800BCF68(GnuMovie *arg0) {
+    volatile GnuMovie *varg0 = arg0;
 if (varg0->f4 & 0x4000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4 &= ~0x4000;
 fn_800BDB70();
 }
 if (varg0->f4 & 0x2000) { Obj803DFE00V *p = arg0->f108;
 arg0->f4 &= ~0x2000;
-fn_800B9C4C(p);
+GnuTextBuf_Clear(p);
 }
 }
 
-void fn_800BCFCC(Obj803EC7C0 *arg0) {
-    void fn_800B9C4C(void *);
-    M2C_UNK fn_800BC29C(s32, s32, s32);
+void GnuMovie_Phase2Pre(GnuMovie *arg0) {
+    void GnuTextBuf_Clear(void *);
+    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
-    M2C_UNK fn_800BCF68(Obj803EC7C0 *);
-    s32 fn_800BD29C(Obj803EC7C0 *, s32, u32, s32);
+    M2C_UNK fn_800BCF68(GnuMovie *);
+    s32 fn_800BD29C(GnuMovie *, s32, u32, s32);
     void fn_800BDB64(s32);
     s32 fn_800BDBBC(void);
-    u64 fn_803AD394(void *);
-    u64 fn_803AD5E0(void *, s32);
-    u64 fn_803AD6E0(void *, s32, s32);
-    u64 fn_803AD7F8(void *);
+    u64 IzHslNode_GetValue(void *);
+    u64 IzHslNode_GetChild(void *, s32);
+    u64 IzHslNode_GetChildNamed(void *, s32, s32);
+    u64 IzHslNode_GetNext(void *);
 
     extern s32 lbl_8056FE84;
     u32 flags;
@@ -586,36 +586,36 @@ void fn_800BCFCC(Obj803EC7C0 *arg0) {
             temp_r28 = fn_800BD29C(arg0, var_r31, (u32) var_r30, (s32) (lbl_803B9708.s35));
             if ((arg0->fB8[var_r31]) != 0) {
                 if (temp_r29 > arg0->f100) {
-                    t0.value = fn_803AD6E0(&arg0->f38[var_r31], (s32) (lbl_803B9708.s2F), temp_r29);
+                    t0.value = IzHslNode_GetChildNamed(&arg0->f38[var_r31], (s32) (lbl_803B9708.s2F), temp_r29);
                     a = t0;
-                    t1.value = fn_803AD5E0(&a, 0);
+                    t1.value = IzHslNode_GetChild(&a, 0);
                     b = t1;
-                    t2.value = fn_803AD7F8(&b);
+                    t2.value = IzHslNode_GetNext(&b);
                     c = t2;
-                    t3.value = fn_803AD394(&c);
+                    t3.value = IzHslNode_GetValue(&c);
                     fn_800BDB64(t3.words[1]);
                     arg0->f4 |= 0x4000;
                 }
                 if ((lbl_8056FE84 != 0) && (temp_r28 >= 0)) {
-                    u0.value = fn_803AD6E0((u8 *) ((s32) arg0 + var_r31 * 8 + 0x38), (s32) (lbl_803B9708.s35), temp_r28);
+                    u0.value = IzHslNode_GetChildNamed((u8 *) ((s32) arg0 + var_r31 * 8 + 0x38), (s32) (lbl_803B9708.s35), temp_r28);
                     d = u0;
-                    u1.value = fn_803AD5E0(&d, 0);
+                    u1.value = IzHslNode_GetChild(&d, 0);
                     e = u1;
-                    u2.value = fn_803AD7F8(&e);
+                    u2.value = IzHslNode_GetNext(&e);
                     f = u2;
-                    u3.value = fn_803AD7F8(&f);
+                    u3.value = IzHslNode_GetNext(&f);
                     g = u3;
                     if (temp_r28 > arg0->f104) {
-                        v0.value = fn_803AD394(&g);
-                        fn_800BC29C(((s32)arg0->f108), lbl_8056FE84, v0.words[1]);
-                        v1.value = fn_803AD394(&g);
+                        v0.value = IzHslNode_GetValue(&g);
+                        GnuTextBuf_SetText(((s32)arg0->f108), lbl_8056FE84, v0.words[1]);
+                        v1.value = IzHslNode_GetValue(&g);
                         fn_800BC65C(((s32)arg0->f108), lbl_8056FE84, v1.words[1]);
                         arg0->f4 |= 0x2000;
                     } else {
-                        v2.value = fn_803AD394(&f);
+                        v2.value = IzHslNode_GetValue(&f);
                         if (var_r30 >= (s32) v2.words[1]) {
                             arg0->f4 &= ~0x2000;
-                            fn_800B9C4C((void *) arg0->f108);
+                            GnuTextBuf_Clear((void *) arg0->f108);
                         }
                     }
                 }
@@ -627,28 +627,28 @@ void fn_800BCFCC(Obj803EC7C0 *arg0) {
     }
 }
 
-void fn_800BD298(void) {
+void GnuMovie_Phase3Pre(void) {
 
 }
 
-s32 fn_800BD29C(Obj803EC7C0 *arg0,s32 arg1,u32 arg2,s32 arg3) {
- s32 fn_803AD36C(void *);
- u64 fn_803AD394(void *);
- u64 fn_803AD5E0(void *,s32);
- u64 fn_803AD6E0(void *,s32,s32);
- u64 fn_803AD888(void *,s32);
+s32 fn_800BD29C(GnuMovie *arg0,s32 arg1,u32 arg2,s32 arg3) {
+ s32 IzHslNode_GetKind(void *);
+ u64 IzHslNode_GetValue(void *);
+ u64 IzHslNode_GetChild(void *,s32);
+ u64 IzHslNode_GetChildNamed(void *,s32,s32);
+ u64 IzHslNode_GetNextNamed(void *,s32);
  ScriptValue it, element, first, fetched, value, next;
  s32 result, index;
  if(arg1<0 || arg1>=arg0->fF8 || (arg0->fB8[arg1])==0) return -1;
- first.value=fn_803AD6E0(&arg0->f38[arg1],arg3,0);
+ first.value=IzHslNode_GetChildNamed(&arg0->f38[arg1],arg3,0);
  result=-1; index=0;
  it.words[0]=first.words[0]; it.words[1]=first.words[1];
- while(fn_803AD36C(&it)!=0xC0) {
- fetched.value=fn_803AD5E0(&it,0);
+ while(IzHslNode_GetKind(&it)!=0xC0) {
+ fetched.value=IzHslNode_GetChild(&it,0);
  element.words[0]=fetched.words[0]; element.words[1]=fetched.words[1];
- value.value=fn_803AD394(&element);
+ value.value=IzHslNode_GetValue(&element);
  if(value.words[1]<=arg2) result=index;
- next.value=fn_803AD888(&it,arg3);
+ next.value=IzHslNode_GetNextNamed(&it,arg3);
  index++;
  it.words[0]=next.words[0]; it.words[1]=next.words[1];
  }
@@ -656,8 +656,8 @@ s32 fn_800BD29C(Obj803EC7C0 *arg0,s32 arg1,u32 arg2,s32 arg3) {
 }
 
 s32 fn_800BD3B0(s32 *arg0, s32 arg1) {
-    M2C_UNK fn_803AD26C(M2C_UNK *);
-    M2C_UNK fn_803AD27C(M2C_UNK *, s32 *);
+    M2C_UNK IzHslNode_Init(M2C_UNK *);
+    M2C_UNK IzHsl_Setup(M2C_UNK *, s32 *);
     extern s32 *lbl_8056FE80;
     extern s32 lbl_8056FE84;
     M2C_UNK sp8;
@@ -666,37 +666,37 @@ s32 fn_800BD3B0(s32 *arg0, s32 arg1) {
         return 0;
     }
     lbl_8056FE80 = arg0;
-    fn_803AD26C(&sp8);
-    fn_803AD27C(&sp8, lbl_8056FE80);
+    IzHslNode_Init(&sp8);
+    IzHsl_Setup(&sp8, lbl_8056FE80);
     lbl_8056FE84 = arg1;
     return 1;
 }
 
-void fn_800BD418(s32 arg0) {
-    void *fn_8001787C(s32);
-    s32 fn_800BD45C(Obj803EC7F8 *, s32);
+void GnuVibration_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    s32 GnuVibration_ctor(GnuVibration *, s32);
     extern s32 lbl_8056FE88;
     void *var_r3;
 
-    var_r3 = fn_8001787C(0x9C);
+    var_r3 = GnkTask_New(0x9C);
     if (var_r3 != NULL) {
-        var_r3 = (void *) fn_800BD45C((Obj803EC7F8 *)var_r3, arg0);
+        var_r3 = (void *) GnuVibration_ctor((GnuVibration *)var_r3, arg0);
     }
     lbl_8056FE88 = (s32) var_r3;
 }
 
-s32 fn_800BD45C(Obj803EC7F8 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void *fn_8000D760(s32);
-    void *fn_8001480C(void *, s32);
+s32 GnuVibration_ctor(GnuVibration *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void *GnkNew(s32);
+    void *GnkPadClient_ctor(void *, s32);
 
     Obj803DFE00V *temp_r3;
     Obj803DFE00V *var_r3;
     Obj803DFE00V *temp_r3_2;
     Obj803DFE00V *var_r3_2;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EC7F8;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = GnuVibration_vtbl;
     arg0->f74 = 0;
     arg0->f78 = 0;
     arg0->f7C = 0;
@@ -705,17 +705,17 @@ s32 fn_800BD45C(Obj803EC7F8 *arg0, s32 arg1) {
     arg0->f80 = 1;
     arg0->f84 = 0;
     arg0->f88 = 0;
-    temp_r3 = (Obj803DFE00V *)fn_8000D760(0x218);
+    temp_r3 = (Obj803DFE00V *)GnkNew(0x218);
     var_r3 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r3 = (Obj803DFE00V *)fn_8001480C(temp_r3, 0);
+        var_r3 = (Obj803DFE00V *)GnkPadClient_ctor(temp_r3, 0);
     }
     arg0->f8C = var_r3;
     arg0->f90 = 0;
-    temp_r3_2 = (Obj803DFE00V *)fn_8000D760(0x218);
+    temp_r3_2 = (Obj803DFE00V *)GnkNew(0x218);
     var_r3_2 = temp_r3_2;
     if (temp_r3_2 != NULL) {
-        var_r3_2 = (Obj803DFE00V *)fn_8001480C(temp_r3_2, 1);
+        var_r3_2 = (Obj803DFE00V *)GnkPadClient_ctor(temp_r3_2, 1);
     }
     arg0->f94 = var_r3_2;
     arg0->f98 = 0;
@@ -724,13 +724,13 @@ s32 fn_800BD45C(Obj803EC7F8 *arg0, s32 arg1) {
     return (s32) arg0;
 }
 
-void *fn_800BD524(Obj803EC7F8 *arg0, s32 arg1) {
+void *GnuVibration_dtor(GnuVibration *arg0, s32 arg1) {
 
     Obj803DFE00V *obj;
 
     if (arg0 != NULL) {
         obj = arg0->f8C;
-        arg0->f10 = lbl_803EC7F8;
+        arg0->f10 = GnuVibration_vtbl;
         if (obj != NULL) {
             delete obj;
             arg0->f8C = 0;
@@ -739,23 +739,23 @@ void *fn_800BD524(Obj803EC7F8 *arg0, s32 arg1) {
             delete (arg0->f94);
             arg0->f94 = 0;
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800BD5E8(Obj803EC7F8 *arg0) {
+void fn_800BD5E8(GnuVibration *arg0) {
     arg0->f78 = 0;
 }
 
-void fn_800BD5F4(Obj803EC7F8 *arg0) {
+void fn_800BD5F4(GnuVibration *arg0) {
     arg0->f78 = 1;
 }
 
-void fn_800BD600(Obj803EC7F8 *arg0, s32 arg1) {
+void GnuVibration_SetMotor(GnuVibration *arg0, s32 arg1) {
     M2C_UNK WPADControlMotor(s32, M2C_UNK);
     s32 i;
 
@@ -767,12 +767,12 @@ void fn_800BD600(Obj803EC7F8 *arg0, s32 arg1) {
     } while (i < 4);
 }
 
-void fn_800BD648(Obj803EC7F8 *arg0) {
-    void fn_800BDAF4(Obj803EC7F8 *);
+void GnuVibration_Phase2Pre(GnuVibration *arg0) {
+    void GnuVibration_StopMotor(GnuVibration *);
     M2C_UNK WPADControlMotor(s32, s32);
     s32 WPADIsMotorEnabled(void);
     s32 fn_8037F874(s32);
-    u8 fn_8037F970(s32);
+    u8 IzPadClient_GetDeviceType(s32);
     const u32 *timing = (const u32 *)lbl_8043B210;
     s32 state;
     s32 i;
@@ -783,15 +783,15 @@ void fn_800BD648(Obj803EC7F8 *arg0) {
     state = ((s32)arg0->f8C);
     if (state != 0) {
         state = fn_8037F874(state);
-        if (arg0->f90 == 0 && state != 0) fn_800BDAF4(arg0);
+        if (arg0->f90 == 0 && state != 0) GnuVibration_StopMotor(arg0);
         arg0->f90 = state;
     }
     if (((s32)arg0->f94) != 0) {
         state = fn_8037F874(((s32)arg0->f94));
-        if (arg0->f98 == 0 && state != 0) fn_800BDAF4(arg0);
+        if (arg0->f98 == 0 && state != 0) GnuVibration_StopMotor(arg0);
         arg0->f98 = state;
     }
-    if (fn_8037F970(((s32)arg0->f8C)) == 2) arg0->f78 = 0;
+    if (IzPadClient_GetDeviceType(((s32)arg0->f8C)) == 2) arg0->f78 = 0;
     switch (((u32)arg0->f78)) {
     case 1:
         arg0->f7C = 0;
@@ -807,15 +807,15 @@ void fn_800BD648(Obj803EC7F8 *arg0) {
                 if (arg0->f80 != 0) {
                     if (WPADIsMotorEnabled() != 0) {
                         for (i = 0; i < 4; i++) WPADControlMotor(i,1);
-                    } else fn_800BDAF4(arg0);
+                    } else GnuVibration_StopMotor(arg0);
                 }
-            } else fn_800BDAF4(arg0);
+            } else GnuVibration_StopMotor(arg0);
             next = arg0->f7D + 1;
             arg0->f7D = next;
             if ((s32)next >= arg0->f34) {
                 arg0->f7D = 0;
                 arg0->f7E++;
-                if ((s32)arg0->f7E > arg0->f36) fn_800BDAF4(arg0);
+                if ((s32)arg0->f7E > arg0->f36) GnuVibration_StopMotor(arg0);
             }
         }
         arg0->f7C++;
@@ -841,7 +841,7 @@ typedef struct T_fn_800BD8AC_arg0 {
     BDRecordPart f38;
     BDRecordPart f56;
 } T_fn_800BD8AC_arg0;
-s32 fn_800BD8AC(Obj803EC7F8 *arg0, T_fn_800BD9F0_p *arg1) {
+s32 fn_800BD8AC(GnuVibration *arg0, T_fn_800BD9F0_p *arg1) {
 T_fn_800BD8AC_arg0 *self = (T_fn_800BD8AC_arg0 *)arg0;
 u32 fn_8037EF34(u32);
 u16 a,b;
@@ -870,8 +870,8 @@ return 1;
 return 0;
 }
 
-s32 fn_800BD9F0(Obj803EC7F8 *arg0, u32 arg1) {
-    s32 fn_800BD8AC(Obj803EC7F8 *, T_fn_800BD9F0_p *);
+s32 fn_800BD9F0(GnuVibration *arg0, u32 arg1) {
+    s32 fn_800BD8AC(GnuVibration *, T_fn_800BD9F0_p *);
     u32 fn_8037EF34(u32);
     u32 magic;
     u32 i;
@@ -901,9 +901,9 @@ s32 fn_800BD9F0(Obj803EC7F8 *arg0, u32 arg1) {
     return 0;
 }
 
-void fn_800BDAA0(Obj803EC7F8 *arg0, s32 arg1) {
+void fn_800BDAA0(GnuVibration *arg0, s32 arg1) {
     if (arg1 != 0) {
-        fn_800BD600(arg0, (long)1);
+        GnuVibration_SetMotor(arg0, (long)1);
         arg0->f84 = 0;
     } else {
         arg0->f78 = 2;
@@ -911,7 +911,7 @@ void fn_800BDAA0(Obj803EC7F8 *arg0, s32 arg1) {
     }
 }
 
-void fn_800BDAF4(Obj803EC7F8 *arg0) {
+void GnuVibration_StopMotor(GnuVibration *arg0) {
     M2C_UNK WPADControlMotor(s32, M2C_UNK);
     s32 i;
 
@@ -936,17 +936,17 @@ void fn_800BDB58(s32 arg0) {
 }
 
 void fn_800BDB64(s32 arg0) {
-    s32 fn_800BD9F0(Obj803EC7F8 *, u32);
+    s32 fn_800BD9F0(GnuVibration *, u32);
     extern s32 lbl_8056FE88;
-    fn_800BD9F0((Obj803EC7F8 *)lbl_8056FE88, (unsigned long)arg0);
+    fn_800BD9F0((GnuVibration *)lbl_8056FE88, (unsigned long)arg0);
 }
 
 void fn_800BDB70(void) {
-    void fn_800BDAF4(Obj803EC7F8 *);
+    void GnuVibration_StopMotor(GnuVibration *);
     extern s32 lbl_8056FE88;
 
     if (lbl_8056FE88 != 0) {
-        fn_800BDAF4((Obj803EC7F8 *)lbl_8056FE88);
+        GnuVibration_StopMotor((GnuVibration *)lbl_8056FE88);
     }
 }
 
@@ -983,9 +983,9 @@ s32 fn_800BDBBC(void) {
 }
 
 
-M2C_UNK fn_800BDBD8(Obj803EC7F8 *arg0, M2C_UNK arg1) {
-    void fn_800BD5F4(Obj803EC7F8 *);
-    Obj803EC7F8 *p;
+M2C_UNK fn_800BDBD8(GnuVibration *arg0, M2C_UNK arg1) {
+    void fn_800BD5F4(GnuVibration *);
+    GnuVibration *p;
     u32 i;
     u32 n;
 
@@ -1010,11 +1010,11 @@ M2C_UNK fn_800BDBD8(Obj803EC7F8 *arg0, M2C_UNK arg1) {
 }
 
 s32 fn_800BDDB8(s32 arg0) {
-    M2C_UNK fn_800BDBD8(Obj803EC7F8 *, M2C_UNK);
+    M2C_UNK fn_800BDBD8(GnuVibration *, M2C_UNK);
     extern s32 lbl_8056FE88;
 
     if (lbl_8056FE88 != 0) {
-        fn_800BDBD8((Obj803EC7F8 *)lbl_8056FE88, arg0);
+        fn_800BDBD8((GnuVibration *)lbl_8056FE88, arg0);
         return 1;
     }
     return 0;
@@ -1048,26 +1048,26 @@ void *fn_800BDDF8(Obj803EC830 *arg0, s32 arg1) {
 
 void *fn_800BDEA8(Obj803EC830 *arg0, s32 arg1) {
     M2C_UNK fn_800BDF8C(Obj803EC830 *);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EC830;
         fn_800BDF8C(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 s32 fn_800BDF28(Obj803EC830 *arg0) {
-    s32 fn_8000D7B8(s32);
+    s32 GnkNewArray(s32);
     s32 temp_r0;
     s32 temp_r3;
 
@@ -1075,7 +1075,7 @@ s32 fn_800BDF28(Obj803EC830 *arg0) {
     if (temp_r0 == 0) {
         return 1;
     }
-    temp_r3 = fn_8000D7B8(temp_r0 * 0x10);
+    temp_r3 = GnkNewArray(temp_r0 * 0x10);
     arg0->f3C = (Obj803EC830_f3C *)temp_r3;
     if (temp_r3 == 0) {
         return 0;
@@ -1085,12 +1085,12 @@ s32 fn_800BDF28(Obj803EC830 *arg0) {
 }
 
 s32 fn_800BDF8C(Obj803EC830 *arg0) {
-    M2C_UNK fn_8000D82C(s32);
+    M2C_UNK GnkDeleteArray(s32);
     s32 temp_r0;
 
     temp_r0 = (s32)arg0->f3C;
     if (temp_r0 != 0) {
-        fn_8000D82C(temp_r0);
+        GnkDeleteArray(temp_r0);
         arg0->f3C = 0;
     }
     arg0->f3C = 0;
@@ -1120,9 +1120,9 @@ void fn_800BE000(Obj803EC830 *arg0) {
 }
 
 s32 fn_800BE044(Obj803EC830 *arg0) {
-    M2C_UNK fn_8035E898(s32, void *);
-    f32 fn_80377728(void *, void *);
-    f32 fn_80381588(s32);
+    M2C_UNK HyCamera_GetTarget(s32, void *);
+    f32 IzVecDistance(void *, void *);
+    f32 IzUtoF(s32);
     M2C_UNK fn_800BDF28(Obj803EC830 *);
     T_fn_800BE044_temp *temp;
     Obj803EC830_f3C *ptr;
@@ -1136,9 +1136,9 @@ s32 fn_800BE044(Obj803EC830 *arg0) {
         return 0;
     }
     if (arg0->f50 == 0) {
-        fn_8035E898((s32) temp, (u8 *)&arg0->f2C);
+        HyCamera_GetTarget((s32) temp, (u8 *)&arg0->f2C);
     }
-    dist = fn_80377728(&temp->fC0, (u8 *)&arg0->f2C);
+    dist = IzVecDistance(&temp->fC0, (u8 *)&arg0->f2C);
     value = -dist + arg0->f20;
     value = value < -1.0f ? value : -1.0f;
     arg0->f44 = value;
@@ -1176,8 +1176,8 @@ s32 fn_800BE044(Obj803EC830 *arg0) {
     ptr = arg0->f3C;
     while (j < n) {
         ptr->f0 =
-            (arg0->f44 * fn_80381588((s32) j / (s32) arg0->f56 + 1)) / fn_80381588(arg0->f54) < -1.0f ?
-            (arg0->f44 * fn_80381588((s32) j / (s32) arg0->f56 + 1)) / fn_80381588(arg0->f54) :
+            (arg0->f44 * IzUtoF((s32) j / (s32) arg0->f56 + 1)) / IzUtoF(arg0->f54) < -1.0f ?
+            (arg0->f44 * IzUtoF((s32) j / (s32) arg0->f56 + 1)) / IzUtoF(arg0->f54) :
             -1.0f;
         j++;
         ptr++;
@@ -1185,7 +1185,7 @@ s32 fn_800BE044(Obj803EC830 *arg0) {
     m = arg0->f55 * arg0->f56;
     k = 0;
     while (k < m) {
-        ptr->f0 = arg0->f48 - arg0->f4C * fn_80381588((s32) k / (s32) arg0->f56);
+        ptr->f0 = arg0->f48 - arg0->f4C * IzUtoF((s32) k / (s32) arg0->f56);
         k++;
         ptr++;
     }
@@ -1252,7 +1252,7 @@ void *fn_800BE474(Obj803EC830 *arg0, u32 arg1) {
     return NULL;
 }
 
-u32 fn_800BE4E4(Obj803EC7C0 *arg0, u32 arg1) {
+u32 fn_800BE4E4(GnuMovie *arg0, u32 arg1) {
     u32 x;
     u32 *p;
 
@@ -1330,33 +1330,33 @@ s32 fn_800BE65C(s32 *arg0) {
 }
 
 /* .data 803EC788-803EC840 */
-void fn_800074F8();
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void *lbl_803EC788[14] = {
-    0, 0, &fn_800BC884, &fn_803ABC60,
-    &fn_803ABC64, &fn_800BCA14, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void IzTask_Kill();
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void *GnuTexture_vtbl[14] = {
+    0, 0, &GnuTexture_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &GnuTexture_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
-void *lbl_803EC7C0[14] = {
-    0, 0, &fn_800BCD20, &fn_803ABC60,
-    &fn_803ABC64, &fn_800BCFCC, &fn_803ABC6C, &fn_800BD298,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800BCDB8
+void *GnuMovie_vtbl[14] = {
+    0, 0, &GnuMovie_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &GnuMovie_Phase2Pre, &IzTask_Phase2Post, &GnuMovie_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &GnuMovie_Kill
 };
-void *lbl_803EC7F8[14] = {
-    0, 0, &fn_800BD524, &fn_803ABC60,
-    &fn_803ABC64, &fn_800BD648, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void *GnuVibration_vtbl[14] = {
+    0, 0, &GnuVibration_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &GnuVibration_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 void *lbl_803EC830[4] = {
     0, 0, &fn_800BDEA8, 0

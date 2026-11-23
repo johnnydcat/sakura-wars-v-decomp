@@ -1,12 +1,12 @@
 /* Functions from 0x80193AF0 to 0x80193EFC, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803FF848.h"
-#include "cls/Obj804058A8.h"
+#include "cls/SlgUnitStateEndTurn.h"
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T80193BB0_obj: object behind fn_80193BB0:obj (inferred from its accesses, s51) */
+/* T80193BB0_obj: object behind SlgUnitStateEndTurn_Phase1Pre:obj (inferred from its accesses, s51) */
 #define T80193BB0_obj_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -19,7 +19,7 @@ typedef struct T80193BB0_obj { T80193BB0_obj_MEMBERS } T80193BB0_obj;
     s32 f4; \
     s32 f8;
 typedef struct S_StageHasPending193BB0_80193AF0 { S_StageHasPending193BB0_80193AF0_MEMBERS } S_StageHasPending193BB0_80193AF0;
-#include "cls/Obj80406F80.h"
+#include "cls/SlgUnitStateBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj80406F80_f4C Obj80406F80_f4C;
@@ -63,29 +63,29 @@ struct T_80193AF0_8 { T_80193AF0_8_MEMBERS };
 
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 
-M2C_UNK fn_801B1148(s32, s32, s32, s32);
+M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
 static inline s32 StageHasPending193BB0(S_StageHasPending193BB0_80193AF0 *stage) {
     s32 active=0;
     if(stage->f4!=0 || stage->f8!=0)active=1;
     return active;
 }
 
-extern S_StageHasPending193BB0_80193AF0 *lbl_8056FFBC;
+extern S_StageHasPending193BB0_80193AF0 *gSlgWork;
 
-M2C_UNK fn_803ABC68();
+M2C_UNK IzTask_Phase2Pre();
 
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern T_lbl_8056FF88 *gSlgMain;
 
-s32 fn_801B3688(const void *, s32);
+s32 SlgUnit_IsAbkFinished(const void *, s32);
 
-M2C_UNK fn_803ABC60(void *);
+M2C_UNK IzTask_Phase1Pre(void *);
 
-M2C_UNK fn_801BE2D0(void *);
-M2C_UNK fn_801BE340();
+M2C_UNK SlgUnitStateBase_Kill(void *);
+M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 static inline void Actor_fn_801B3A84(Obj80406F80_f4C *arg0, s32 arg1) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    fn_801B3A84((s32) arg0, arg1);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+    SlgUnit_DeleteAbk((s32) arg0, arg1);
 }
 
 void fn_801C02F0(void *,s32);
@@ -102,42 +102,42 @@ struct StateObj {
 
 s32 fn_801CC084(s32);
 
-void fn_801BE33C(s32);
+void SlgUnitStateBase_Phase3Pre(s32);
 
-M2C_UNK fn_801BE204(void *, s32, s32, s32, s32);
+M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
 extern void fn_800F0240();
 extern void fn_800F02DC();
-M2C_UNK fn_80134FBC(s32);
-void fn_80193B68(Obj80406F80 *arg0);
+M2C_UNK SlgUnitStateEndTurn_dtor(s32);
+void SlgUnitStateEndTurn_Kill(SlgUnitStateBase *arg0);
 void fn_80193BA8(T_fn_80193BA8_arg0 *arg0);
-void fn_80193BB0(Obj804058A8 *arg0);
-void fn_80193E5C(void *arg0);
-void fn_80193E88(T_fn_80193E88_arg0 *arg0);
-void fn_80193EF4(s32 arg0);
+void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0);
+void SlgUnitStateEndTurn_Phase3Pre(void *arg0);
+void SlgUnitStateEndTurn_Phase4Pre(T_fn_80193E88_arg0 *arg0);
+void SlgUnitStateEndTurn_dtor_thunk(s32 arg0);
 void fn_8019A3D0(void *arg0, s32 arg1);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_804058A8[22] = {
-    0, 0, &fn_80134FBC, &fn_80193BB0,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80193E5C,
-    &fn_803ABC74, &fn_80193E88, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_80193B68, 0, 0,
-    &fn_80193EF4, &fn_8019A3D0, &fn_800F0240, &fn_80193BA8,
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SlgUnitStateEndTurn_vtbl[22] = {
+    0, 0, &SlgUnitStateEndTurn_dtor, &SlgUnitStateEndTurn_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateEndTurn_Phase3Pre,
+    &IzTask_Phase3Post, &SlgUnitStateEndTurn_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgUnitStateEndTurn_Kill, 0, 0,
+    &SlgUnitStateEndTurn_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80193BA8,
     &fn_800F02DC, 0
 };  /* 0x804058A8 size 0x58 */
 
-void *fn_80193AF0(Obj80193AF0 *arg0) {
+void *SlgUnitStateEndTurn_ctor(Obj80193AF0 *arg0) {
  
  Obj80193AF0 *obj = arg0;
  u8 *p;
  f32 v;
- ((M2C_UNK (*)(void *))fn_801BE204)(arg0);
- p=(u8 *)lbl_804058A8;
+ ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
+ p=(u8 *)SlgUnitStateEndTurn_vtbl;
  v=0.0f;
  obj->vptr=p;
  obj->stateVptr=p+0x38;
@@ -148,13 +148,13 @@ void *fn_80193AF0(Obj80193AF0 *arg0) {
  return arg0;
 }
 
-void fn_80193B68(Obj80406F80 *arg0) {
-    M2C_UNK fn_801BE2D0(void *);
+void SlgUnitStateEndTurn_Kill(SlgUnitStateBase *arg0) {
+    M2C_UNK SlgUnitStateBase_Kill(void *);
     Obj80406F80_f4C *p;
 
     p = (Obj80406F80_f4C *)arg0->f4C;
     Actor_fn_801B3A84(p, p->f1B4);
-    fn_801BE2D0(arg0);
+    SlgUnitStateBase_Kill(arg0);
 }
 
 void fn_80193BA8(T_fn_80193BA8_arg0 *arg0) {
@@ -176,17 +176,17 @@ typedef struct T80193BB0_p {
     u8 pB4[0xF4];
     struct T_80193AF0_8 *f1A8;
 } T80193BB0_p;
-void fn_80193BB0(Obj804058A8 *arg0) {
-    M2C_UNK fn_803ABC60(void *);
-    M2C_UNK fn_801B1148(s32, s32, s32, s32);
-    s32 fn_801B3688(const void *, s32);
+void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0) {
+    M2C_UNK IzTask_Phase1Pre(void *);
+    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    s32 SlgUnit_IsAbkFinished(const void *, s32);
     void fn_801C0CC0(void *arg0);
     void fn_801BE980(void *);
     void fn_801C2F74(void *);
-    void fn_801C3378(void *);
+    void SlgUnitSys_NextUnitTurn(void *);
     s32 fn_801CC084(s32);
-    extern S_StageHasPending193BB0_80193AF0 *lbl_8056FFBC;
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    extern S_StageHasPending193BB0_80193AF0 *gSlgWork;
+    extern T_lbl_8056FF88 *gSlgMain;
 
     s32 kind;
     T80193BB0_obj *obj;
@@ -195,7 +195,7 @@ void fn_80193BB0(Obj804058A8 *arg0) {
     T80193BB0_p *p;
     s32 state;
 
-    fn_803ABC60(arg0);
+    IzTask_Phase1Pre(arg0);
     if ((arg0->f48 & 3) != 0) {
         return;
     }
@@ -208,7 +208,7 @@ void fn_80193BB0(Obj804058A8 *arg0) {
         arg0->f60 = arg0->f60 + 1;
         /* fallthrough */
     case 1:
-        fn_801B1148(((s32)arg0->f4C), 8, 0, -1);
+        SlgUnit_CheckMdlNumber(((s32)arg0->f4C), 8, 0, -1);
         if (arg0->f4C->f3FC != 0x18
             && arg0->f4C->f3FC != 4) {
             fn_801C02F0(arg0->f4C, 5);
@@ -236,7 +236,7 @@ void fn_80193BB0(Obj804058A8 *arg0) {
             }
             if (kind != 0) {
                 if (arg0->f64 >= 4.0f
-                    && fn_801B3688(arg0->f4C, 8) != 0) {
+                    && SlgUnit_IsAbkFinished(arg0->f4C, 8) != 0) {
                     flag = 1;
                 }
             } else {
@@ -246,7 +246,7 @@ void fn_80193BB0(Obj804058A8 *arg0) {
                 } else {
                     value = p->fB0 & 0x80000000;
                 }
-                if (value != 0 && fn_801B3688(arg0->f4C, 8) != 0) {
+                if (value != 0 && SlgUnit_IsAbkFinished(arg0->f4C, 8) != 0) {
                     flag = 1;
                 }
             }
@@ -265,36 +265,36 @@ void fn_80193BB0(Obj804058A8 *arg0) {
         }
         goto block_43;
     case 4:
-        value=StageHasPending193BB0(lbl_8056FFBC);
+        value=StageHasPending193BB0(gSlgWork);
         if (value != 0) {
             fn_801C0CC0(arg0->f4C);
             break;
         }
     block_43:
-        value = lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : 0;
+        value = gSlgMain != NULL ? gSlgMain->f88 : 0;
         fn_801C2F74((void *) value);
-        value = lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : 0;
-        fn_801C3378((void *) value);
+        value = gSlgMain != NULL ? gSlgMain->f88 : 0;
+        SlgUnitSys_NextUnitTurn((void *) value);
         arg0->f60 = arg0->f60 + 1;
         break;
     }
 }
 
-void fn_80193E5C(void *arg0) {
- fn_801BE33C((long)arg0);
+void SlgUnitStateEndTurn_Phase3Pre(void *arg0) {
+ SlgUnitStateBase_Phase3Pre((long)arg0);
  if (arg0) return;
 }
 
-void fn_80193E88(T_fn_80193E88_arg0 *arg0) {
-    M2C_UNK fn_801BE340();
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+void SlgUnitStateEndTurn_Phase4Pre(T_fn_80193E88_arg0 *arg0) {
+    M2C_UNK SlgUnitStateBase_Phase4Pre();
+    extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 v;
     T_lbl_8056FFC8 *p;
 
-    fn_801BE340();
+    SlgUnitStateBase_Phase4Pre();
     if ((arg0->f48 & 3) == 0) {
-        p = lbl_8056FFC8;
+        p = gSlgRoot;
         if ((p->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
             v = 0.0f;
         } else {
@@ -304,20 +304,20 @@ void fn_80193E88(T_fn_80193E88_arg0 *arg0) {
     }
 }
 
-void fn_80193EF4(s32 arg0) {
-    M2C_UNK fn_80134FBC(s32);
-    fn_80134FBC(arg0 - 0x34);
+void SlgUnitStateEndTurn_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgUnitStateEndTurn_dtor(s32);
+    SlgUnitStateEndTurn_dtor(arg0 - 0x34);
 }
 
-static void fn_80197728(Obj804058A8 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+static void fn_80197728(SlgUnitStateEndTurn *arg0) {
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(((s32)arg0->f4C), 0x2A94);
+    SlgUnit_DeleteAbk(((s32)arg0->f4C), 0x2A94);
 }
 
 extern const char lbl_803C2BB0[];
 
-void fn_801B3A84(void *arg0, s32 arg1);
+void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
 void fn_801BE980(void *arg0);
 
@@ -325,6 +325,6 @@ void fn_801C0CC0(void *arg0);
 
 void fn_801C2F74(void *arg0);
 
-void fn_801C3378(void *arg0);
+void SlgUnitSys_NextUnitTurn(void *arg0);
 
 } /* extern "C" */

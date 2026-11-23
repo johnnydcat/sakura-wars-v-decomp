@@ -1,6 +1,6 @@
 #ifndef CLS_S801663DC_H
 #define CLS_S801663DC_H
-/* S801663DC: first parameter of fn_801663DC */
+/* S801663DC: first parameter of ArmsSysSetScreenCenterTypeCoop */
 #define S801663DC_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \

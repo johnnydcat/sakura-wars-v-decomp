@@ -1,6 +1,6 @@
 #ifndef CLS_S8037686C_H
 #define CLS_S8037686C_H
-/* S8037686C: first parameter of fn_80377728 */
+/* S8037686C: first parameter of IzVecDistance */
 #define S8037686C_MEMBERS \
     f32 f0; \
     f32 f4; \

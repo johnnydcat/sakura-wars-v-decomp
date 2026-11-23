@@ -66,7 +66,7 @@ s32 fn_80392878(s32 arg0);
 
 s32 fn_80398648(void);
 
-void fn_80399CA8(void *arg0);
+void IzGetViewport(void *arg0);
 
 /* This file's own data (.bss 0x8056DF70, .sdata 0x8056FBD0, .sbss 0x80570B98) */
 T_lbl_8056DF70 lbl_8056DF70;
@@ -76,17 +76,17 @@ static s32 lbl_80570B98 = 0;
 static s32 lbl_80570B9C = 0;
 
 void fn_80399D0C(const f32 *arg0) {
-    void fn_8039E750();
+    void IzMtx_MultVecRot();
     void fn_8039B90C();
     extern T_lbl_8056DF70 lbl_8056DF70;
-    extern u8 lbl_8056EA90[48];
+    extern u8 gIzViewMtx[48];
     f32 q[4];
 
     lbl_8056DF70.f68 = arg0[0];
     lbl_8056DF70.f6C = arg0[1];
     lbl_8056DF70.f70 = arg0[2];
     lbl_8056DF70.f74 = arg0[3];
-    fn_8039E750(q, lbl_8056EA90, arg0);
+    IzMtx_MultVecRot(q, gIzViewMtx, arg0);
     fn_8039B90C(q);
     lbl_8056DF70.f68 = q[0];
     lbl_8056DF70.f6C = q[1];
@@ -96,25 +96,25 @@ void fn_80399D0C(const f32 *arg0) {
 
 void fn_80399D94(void) {
     extern T_lbl_8056DF70 lbl_8056DF70;
-    extern u8 lbl_8056EA30[48];
+    extern u8 gIzModelMtx[48];
     extern s32 lbl_8056FB10;
     struct Mat {
         s32 m[12];
     };
 
     lbl_8056FB10 = lbl_8056DF70.fC;
-    *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38) = *(struct Mat *)lbl_8056EA30;
+    *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38) = *(struct Mat *)gIzModelMtx;
 }
 
 void fn_80399E34(void) {
     extern T_lbl_8056DF70 lbl_8056DF70;
-    extern u8 lbl_8056EA30[48];
+    extern u8 gIzModelMtx[48];
     extern s32 lbl_8056FB10;
     struct Mat {
         s32 m[12];
     };
 
-    *(struct Mat *)lbl_8056EA30 = *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38);
+    *(struct Mat *)gIzModelMtx = *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38);
     lbl_8056FB10 = -1;
 }
 
@@ -181,7 +181,7 @@ static inline void Tex2f_8039A08C(f32 s, f32 t) {
 /* (f32)v + *ofs: the int-to-float conversion temp is released when the inline returns */
 static inline f32 AddOfs_8039A08C(s32 v, const f32 *ofs) { return (f32)v + *ofs; }
 
-void fn_8039A08C(s32 color) {
+void IzScreenFx_DrawQuad(s32 color) {
 M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetNumTevStages(u8);
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32);
 M2C_UNK PSMTXIdentity();
@@ -238,7 +238,7 @@ GXSetColorUpdate(1);GXSetAlphaUpdate(1);GXSetZMode(1,lbl_8056FBD0,1);
 }
 u8 lbl_80570BA8;
 
-void fn_8039A484(s32 arg0,s32 arg1,s32 arg2) {
+void IzScreenFx_CopyEfb(s32 arg0,s32 arg1,s32 arg2) {
 s32 __cvt_fp2unsigned();
 M2C_UNK GXPixModeSync(void);
 M2C_UNK GXSetTexCopySrc(u16,u16,u16,u16);
@@ -249,7 +249,7 @@ M2C_UNK GXInitTexObjLOD(u8*,M2C_UNK,M2C_UNK,f32,f32,f32,M2C_UNK,M2C_UNK,M2C_UNK)
 void GXSetColorUpdate(s32);
 void GXSetAlphaUpdate(s32);
 void GXSetZMode(s32,s32,s32);
-M2C_UNK fn_803864E0();
+M2C_UNK IzGxSetCopyClear();
 extern T_lbl_8056DF70 lbl_8056DF70;
 extern u8 lbl_8056DFE8[];
 extern s32 lbl_80570B98;
@@ -260,13 +260,13 @@ f32 v[6];
 Color4f c;
 if(!lbl_80570B98) {
 lbl_80570B98=1;
-fn_80399CA8(v);
+IzGetViewport(v);
 GXSetTexCopySrc((u16)v[0],(u16)v[1],(u16)v[2],(u16)v[3]);
 GXSetTexCopyDst((u16)v[2],(u16)v[3],0x27,0);
 lbl_8056DF70.f28=__cvt_fp2unsigned(v[2]);
 lbl_8056DF70.f2C=__cvt_fp2unsigned(v[3]);
 c=lbl_803DB790;
-fn_803864E0(&c);
+IzGxSetCopyClear(&c);
 if(lbl_8056DF70.f10) {
 GXSetColorUpdate(0); GXSetAlphaUpdate(0); GXSetZMode(0,lbl_8056FBD0,0);
 } else {
@@ -279,7 +279,7 @@ GXInitTexObjLOD(lbl_8056DFE8,1,1,0.0f,0.0f,0.0f,0,0,0);
 }
 }
 
-void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void IzScreenFx_Begin(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK __cvt_fp2unsigned();
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
@@ -287,7 +287,7 @@ void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void GXSetAlphaCompare(s32, s32, s32, s32, s32);
     void GXSetZCompLoc(s32);
     M2C_UNK fn_80386258();
-    M2C_UNK fn_803864E0();
+    M2C_UNK IzGxSetCopyClear();
     extern T_lbl_8056DF70 lbl_8056DF70;
     extern T_lbl_8056E500 lbl_8056E500;
     extern s32 lbl_8056FBD0;
@@ -311,7 +311,7 @@ void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         t[1] = 0;
         t[2] = 0;
         t[3] = 0;
-        fn_803864E0(t);
+        IzGxSetCopyClear(t);
         fn_80386258(lbl_8056DF70.fC);
         GXSetColorUpdate(lbl_80570BA8);
         GXSetAlphaUpdate(1);
@@ -321,9 +321,9 @@ void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-void fn_8039A758(void) {
+void IzScreenFx_End(void) {
     s32 fn_80392878(s32);
-    void fn_8039A484(s32, s32, s32);
+    void IzScreenFx_CopyEfb(s32, s32, s32);
     M2C_UNK GXSetBlendMode(s32, s32, s32, s32);
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
@@ -332,7 +332,7 @@ void fn_8039A758(void) {
     extern s32 lbl_8056FBD0;
 
     if (fn_80392878(lbl_8056DF70.fC) != 0) {
-        fn_8039A484(0, lbl_8056DF70.f20, lbl_8056DF70.f14);
+        IzScreenFx_CopyEfb(0, lbl_8056DF70.f20, lbl_8056DF70.f14);
         GXSetBlendMode(0, 1, 0, 5);
         GXSetColorUpdate(1);
         GXSetAlphaUpdate(1);
@@ -407,11 +407,11 @@ s32 fn_8039A8B0(s32 arg0, s32 arg1) {
 
 void fn_8039A9CC(s32 arg0) {
     s32 fn_80392878(s32);
-    void fn_8039A08C(s32);
+    void IzScreenFx_DrawQuad(s32);
     extern T_lbl_8056DF70 lbl_8056DF70;
 
     if (fn_80392878(lbl_8056DF70.fC) != 0) {
-        fn_8039A08C(arg0);
+        IzScreenFx_DrawQuad(arg0);
     }
 }
 
@@ -425,10 +425,10 @@ void fn_8039AA18(void) {
 
 void fn_8039B90C(s32 arg0);
 
-void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2);
+void IzMtx_MultVecRot(f32 *arg0, f32 *arg1, f32 *arg2);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 

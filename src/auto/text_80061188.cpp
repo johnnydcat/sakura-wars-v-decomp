@@ -71,15 +71,15 @@ typedef struct T_fn_800615FC_arg3 {
     struct S80060C20 *f78;
 } T_fn_800615FC_arg3;
 
-void fn_803A1100(s32,s32);
+void IzVec_Normalize(s32,s32);
 
-M2C_UNK fn_803A1240(void*,void*,void*);
-f32 fn_803A10FC(void*,void*);
-f32 fn_803A1194(void*);
+M2C_UNK IzVec_Sub(void*,void*,void*);
+f32 IzVec_Dot(void*,void*);
+f32 IzVec_Length(void*);
 
-void fn_803A12B0(void*,void*,f32);
+void IzVec_Scale(void*,void*,f32);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -93,9 +93,9 @@ typedef void (PmfObj::*PmfFn)(void *);
 typedef s32 (PmfObj::*PmfFn3)(void *, s32, s32);
 typedef struct { s32 delta; s32 slot; void *fn; } PmfRaw_80061188;
 
-f32 fn_803787CC(void *, void *, void *);
+f32 IzPointSegmentDistance(void *, void *, void *);
 
-s32 fn_8000D810(void *arg0);
+s32 GnkDelete(void *arg0);
 
 void fn_80061188(void) {
     M2C_UNK fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3);
@@ -309,8 +309,8 @@ void fn_80061624(S80061600 *arg0, const S80061600 *arg1) {
 }
 
 void fn_80061648(void) {
-    M2C_UNK fn_8039E544();
-    fn_8039E544();
+    M2C_UNK IzMtx_SetTrans();
+    IzMtx_SetTrans();
 }
 
 typedef struct { f32 x, y, z, w; } Q8006164C;
@@ -320,7 +320,7 @@ typedef struct Vec4_8003EB0CWords { u32 w[sizeof(Vec4_8003EB0C) / 4]; } Vec4_800
 void fn_8006164C(O8006164C *o, const Q8006164C *q) {
     Q8006164C d;
     Q8006164C t;
-    fn_803A1240(&t, (void *)q, o);
+    IzVec_Sub(&t, (void *)q, o);
     *(Q8006164CWords *)&d = *(Q8006164CWords *)&t;
     o->rot.x = q->x;
     o->rot.y = q->y;
@@ -370,15 +370,15 @@ M2C_UNK fn_800617C8(S80060C20 *arg0, s32 arg1) {
             fn_80061830(arg0);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
 M2C_UNK fn_80061828(void *arg0, void *arg1) {
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
-    return fn_8037EDD0(arg0, arg1, 0x60);
+    M2C_UNK IzMemCopy(void *, void *, s32);
+    return IzMemCopy(arg0, arg1, 0x60);
 }
 
 void fn_80061830(S80060C20 *arg0) {
@@ -423,7 +423,7 @@ s32 fn_80061904(void *arg0) {
     S80061720 *var_r3;
 
     if (lbl_8056FDD0 != 0) {
-        var_r3 = (S80061720 *)fn_8000D760(0x84);
+        var_r3 = (S80061720 *)GnkNew(0x84);
         if (var_r3 != 0) {
             var_r3 = (S80061720 *)fn_80061720(var_r3);
         }
@@ -444,8 +444,8 @@ s32 fn_80061904(void *arg0) {
 
 void fn_800619A4(S80060C20 *arg0) {
  void fn_80061C28(S80060C20 *,struct S80060C20 *,void *);
- f32 fn_8039DF18(f32);
- f32 fn_803A10FC(void *,void *);
+ f32 IzFAbs(f32);
+ f32 IzVec_Dot(void *,void *);
  
  S80060C20 *cur; void *vec; S80060C20 *candidate; S80060C20 *previous; S80060C20 *next; void *othervec;
  S80060C20 *candidate2; S80060C20 *previous2; S80060C20 *next2;
@@ -460,7 +460,7 @@ void fn_800619A4(S80060C20 *arg0) {
  while(candidate) {
  othervec=&candidate->f60;
  next=candidate->f80;
- if(fn_8039DF18(height-candidate->f70)<epsilon && one-fn_803A10FC(vec,othervec)<epsilon) {
+ if(IzFAbs(height-candidate->f70)<epsilon && one-IzVec_Dot(vec,othervec)<epsilon) {
  fn_800617C8(candidate,1);
  previous->f80 = next;
  if(next) next->f7C = previous;
@@ -474,7 +474,7 @@ void fn_800619A4(S80060C20 *arg0) {
  height2=cur->f70; previous2=cur;
  while(candidate2) {
  next2=candidate2->f80;
- if(fn_8039DF18(height2-candidate2->f70)<epsilon) {
+ if(IzFAbs(height2-candidate2->f70)<epsilon) {
  if(cur->f74<candidate2->f74) fn_80061C28(arg0, cur, (void *)candidate2);
  fn_800617C8(candidate2,1);
  previous2->f80 = next2;
@@ -488,7 +488,7 @@ void fn_800619A4(S80060C20 *arg0) {
 
 void fn_80061B38(S80060C20 *arg0) {
     void fn_80061C28(S80060C20 *,struct S80060C20 *,void *);
-   f32 fn_8039DF18(f32);
+   f32 IzFAbs(f32);
    
    f32 threshold;
    S80060C20 *end; S80060C20 *cur; S80060C20 *next;
@@ -499,7 +499,7 @@ void fn_80061B38(S80060C20 *arg0) {
    cur=arg0;
    while(cur!=(void *)end) {
    next=cur->f80;
-   if(fn_8039DF18(next->f70-cur->f70)<threshold) {
+   if(IzFAbs(next->f70-cur->f70)<threshold) {
    if(next->f74>cur->f74) fn_80061C28(arg0, cur, (void *)next);
    } else if(cur->f70<next->f70) fn_80061C28(arg0, cur, (void *)next);
    cur=next;
@@ -509,7 +509,7 @@ void fn_80061B38(S80060C20 *arg0) {
   }
   
 void fn_80061C28(S80060C20 *arg0, S80060C20 *arg1, T80061C28_arg2 *arg2) {
-    M2C_UNK fn_8037EDD0(void *, void *, s32); Obj803EC830 *obj1 = (Obj803EC830 *)arg1;
+    M2C_UNK IzMemCopy(void *, void *, s32); Obj803EC830 *obj1 = (Obj803EC830 *)arg1;
     struct Quat { f32 x, y, z, w; };
     typedef struct QuatWords { u32 w[sizeof(struct Quat) / 4]; } QuatWords; /* C++ would copy struct Quat member by member */
     struct Quat q;
@@ -518,9 +518,9 @@ void fn_80061C28(S80060C20 *arg0, S80060C20 *arg1, T80061C28_arg2 *arg2) {
     f32 t74;
     s32 t78;
 
-    fn_8037EDD0(tmp, arg1, 0x60);
-    fn_8037EDD0(arg1, arg2, 0x60);
-    fn_8037EDD0(arg2, tmp, 0x60);
+    IzMemCopy(tmp, arg1, 0x60);
+    IzMemCopy(arg1, arg2, 0x60);
+    IzMemCopy(arg2, tmp, 0x60);
     *(QuatWords *)&q = *(QuatWords *)&obj1->f60;
     arg1->f60 = arg2->f60;
     obj1->f64 = arg2->f64;
@@ -573,23 +573,23 @@ void fn_80061DD8(PmfObj *arg0, void *arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_80061E10(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_800615FC_arg3 *arg3) {
-void fn_803A1100(s32,s32);
-f32 fn_803A1194(void *);
-void fn_803A12B0(void *,void *,f32);
-M2C_UNK fn_803A11D0(void *,void *,void *);
+void IzVec_Normalize(s32,s32);
+f32 IzVec_Length(void *);
+void IzVec_Scale(void *,void *,f32);
+M2C_UNK IzVec_Add(void *,void *,void *);
 Vec4_8003EB0C sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance;
 f32 radii;
 S80060C20 *self=arg0;
-fn_803A1240(&sp28,self,arg1);
+IzVec_Sub(&sp28,self,arg1);
 *(Vec4_8003EB0CWords *)&sp58 = *(Vec4_8003EB0CWords *)&sp28;
-distance=fn_803A1194(&sp58);
+distance=IzVec_Length(&sp58);
 if(distance>self->f10+arg1->f10) return 0;
 if(arg3) {
-fn_803A1100((s32)(arg3->f60),(s32)&sp58);
-fn_803A12B0(&sp18,(u8 *)&arg3->f60,arg1->f10);
+IzVec_Normalize((s32)(arg3->f60),(s32)&sp58);
+IzVec_Scale(&sp18,(u8 *)&arg3->f60,arg1->f10);
 *(Vec4_8003EB0CWords *)&sp38 = *(Vec4_8003EB0CWords *)&sp18;
-fn_803A11D0(&sp8,arg1,&sp38);
+IzVec_Add(&sp8,arg1,&sp38);
 *(Vec4_8003EB0CWords *)&sp48 = *(Vec4_8003EB0CWords *)&sp8;
 arg3->f0=sp48.x;
 arg3->f4=sp48.y;
@@ -603,26 +603,26 @@ return 1;
 }
 
 s32 fn_80061F68(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_80061F68_arg3 *arg3) {
-void fn_803A1100(s32,s32);
-f32 fn_803787CC(void *, void *, void *);
-void fn_803A12B0(void *,void *,f32);
-M2C_UNK fn_803A11D0(void *,void *,void *);
+void IzVec_Normalize(s32,s32);
+f32 IzPointSegmentDistance(void *, void *, void *);
+void IzVec_Scale(void *,void *,f32);
+M2C_UNK IzVec_Add(void *,void *,void *);
 Vec4_8003EB0C spA8,sp98,sp88,sp78,sp68,sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance,radii;
 S80060C20 *self=arg0;
 sp98.x=arg1->f0;sp98.y=arg1->f4;sp98.z=arg1->f8;sp98.w=arg1->fC;
-fn_803A1240(&sp38,&arg1->f10,arg1);
+IzVec_Sub(&sp38,&arg1->f10,arg1);
 *(Vec4_8003EB0CWords *)&sp68 = *(Vec4_8003EB0CWords *)&sp38;
 spA8.x=sp68.x;spA8.y=sp68.y;spA8.z=sp68.z;spA8.w=sp68.w;
-distance=fn_803787CC(&sp88,self,&sp98);
+distance=IzPointSegmentDistance(&sp88,self,&sp98);
 if(distance>self->f10+arg1->f20) return 0;
-fn_803A1240(&sp28,self,&sp88);
+IzVec_Sub(&sp28,self,&sp88);
 *(Vec4_8003EB0CWords *)&sp78 = *(Vec4_8003EB0CWords *)&sp28;
 if(arg3) {
-fn_803A1100((s32)(arg3->f60),(s32)&sp78);
-fn_803A12B0(&sp18,(u8 *)&arg3->f60,arg1->f20);
+IzVec_Normalize((s32)(arg3->f60),(s32)&sp78);
+IzVec_Scale(&sp18,(u8 *)&arg3->f60,arg1->f20);
 *(Vec4_8003EB0CWords *)&sp48 = *(Vec4_8003EB0CWords *)&sp18;
-fn_803A11D0(&sp8,&sp88,&sp48);
+IzVec_Add(&sp8,&sp88,&sp48);
 *(Vec4_8003EB0CWords *)&sp58 = *(Vec4_8003EB0CWords *)&sp8;
 arg3->f0=sp58.x;arg3->f4=sp58.y;arg3->f8=sp58.z;arg3->fC=sp58.w;
 radii=self->f10+arg1->f20;

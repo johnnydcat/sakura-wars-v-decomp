@@ -1,13 +1,13 @@
 /* Functions from 0x800843A8 to 0x800850CC, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T8008462C_temp_r3: object behind fn_8008462C:temp_r3 (inferred from its accesses, s51) */
+/* T8008462C_temp_r3: object behind MrsFace_Phase2Pre:temp_r3 (inferred from its accesses, s51) */
 #define T8008462C_temp_r3_MEMBERS \
     u8 p0[0x74]; \
     s32 f74; \
@@ -15,13 +15,13 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 f7C; \
     s32 f80;
 typedef struct T8008462C_temp_r3 { T8008462C_temp_r3_MEMBERS } T8008462C_temp_r3;
-/* T8008462C_temp_r4_2: object behind fn_8008462C:temp_r4_2 (inferred from its accesses, s51) */
+/* T8008462C_temp_r4_2: object behind MrsFace_Phase2Pre:temp_r4_2 (inferred from its accesses, s51) */
 #define T8008462C_temp_r4_2_MEMBERS \
     u8 p0[0x11C]; \
     s32 f11C; \
     u8 f120;
 typedef struct T8008462C_temp_r4_2 { T8008462C_temp_r4_2_MEMBERS } T8008462C_temp_r4_2;
-/* T800847F0_record: object behind fn_800847F0:record (inferred from its accesses, s51) */
+/* T800847F0_record: object behind MrsFace_load:record (inferred from its accesses, s51) */
 typedef struct T800847F0_record {
     u8 p0[0x4];
     s32 f4;
@@ -29,7 +29,7 @@ typedef struct T800847F0_record {
     u8 fC[0x2];
     s16 fE;
 } T800847F0_record;
-/* T80084CEC_p: object behind fn_800847F0:request, fn_80084CEC:p (inferred from its accesses, s51) */
+/* T80084CEC_p: object behind MrsFace_load:request, fn_80084CEC:p (inferred from its accesses, s51) */
 #define T80084CEC_p_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
@@ -77,56 +77,56 @@ typedef struct T_fn_800847F0_entry_2 T_fn_800847F0_entry_2;
     s16 f4; \
     s16 f6;
 struct T_fn_800847F0_entry_2 { T_fn_800847F0_entry_2_MEMBERS };
-void fn_8008477C(void *arg0);
-void fn_800847A8(Obj803E94F0 *arg0);
-void fn_800847F0(Obj803E94F0 *arg0);
-void fn_80084B64(Obj803E94F0 *arg0);
-void fn_80084C48(Obj803E94F0 *arg0);
-void *fn_80084464(Obj803E94F0 *arg0, s32 arg1);
-void fn_8008462C(Obj803E94F0 *arg0);
-struct Rec803E9448; extern struct Rec803E9448 lbl_803E9448[];
-extern void *lbl_803E94F0[];
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+void MrsFace_start(void *arg0);
+void MrsFace_stop(MrsFace *arg0);
+void MrsFace_load(MrsFace *arg0);
+void MrsFace_lock(MrsFace *arg0);
+void MrsFace_command(MrsFace *arg0);
+void *MrsFace_dtor(MrsFace *arg0, s32 arg1);
+void MrsFace_Phase2Pre(MrsFace *arg0);
+struct Rec803E9448; extern struct Rec803E9448 MrsFace_CommandTable[];
+extern void *MrsFace_vtbl[];
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern u8 lbl_8056F288[];
 extern u8 lbl_8056F290[];
 extern u8 lbl_8056F298[];
 extern u8 lbl_8056F2A0[];
 extern u8 lbl_8056F2A8[];
 extern u8 lbl_8056F2B0[];
-/* fn_80085004 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((M2C_UNK *)lbl_803E9448)
+/* MrsFace_SInit is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((M2C_UNK *)MrsFace_CommandTable)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E9448, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 /* Rec803E9448: a {command id, handler state, member-function handler} row of the command table */
 typedef struct Rec803E9448 { u32 id; void *state; PtmfConst fn; } Rec803E9448;
-Rec803E9448 lbl_803E9448[6] = { { 0x00000001, (void *)&lbl_8056F288, { 0, 0, 0 } }, { 0x00000002, (void *)&lbl_8056F290, { 0, 0, 0 } }, { 0x010B1000, (void *)&lbl_8056F298, { 0, 0, 0 } }, { 0x010B1001, (void *)&lbl_8056F2A0, { 0, 0, 0 } }, { 0x010B1002, (void *)&lbl_8056F2A8, { 0, 0, 0 } }, { 0x00000000, (void *)&lbl_8056F2B0, { 0, 0, 0 } } };
+Rec803E9448 MrsFace_CommandTable[6] = { { 0x00000001, (void *)&lbl_8056F288, { 0, 0, 0 } }, { 0x00000002, (void *)&lbl_8056F290, { 0, 0, 0 } }, { 0x010B1000, (void *)&lbl_8056F298, { 0, 0, 0 } }, { 0x010B1001, (void *)&lbl_8056F2A0, { 0, 0, 0 } }, { 0x010B1002, (void *)&lbl_8056F2A8, { 0, 0, 0 } }, { 0x00000000, (void *)&lbl_8056F2B0, { 0, 0, 0 } } };
 char lbl_803E94C0[] = "NC %d, Face %d not Found.";
 char lbl_803E94E0[] = "illigal Command";
-void *lbl_803E94F0[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80084464, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_8008462C, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
-static PtmfConst lbl_803E9448_ptmfE8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008477C };
-static PtmfConst lbl_803E9448_ptmfF4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800847A8 };
-static PtmfConst lbl_803E9448_ptmf100 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80084C48 };
-static PtmfConst lbl_803E9448_ptmf10C = { 0x00000000, 0xFFFFFFFF, (u32)fn_800847F0 };
-static PtmfConst lbl_803E9448_ptmf118 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80084B64 };
+void *MrsFace_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsFace_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsFace_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
+static PtmfConst lbl_803E9448_ptmfE8 = { 0x00000000, 0xFFFFFFFF, (u32)MrsFace_start };
+static PtmfConst lbl_803E9448_ptmfF4 = { 0x00000000, 0xFFFFFFFF, (u32)MrsFace_stop };
+static PtmfConst lbl_803E9448_ptmf100 = { 0x00000000, 0xFFFFFFFF, (u32)MrsFace_command };
+static PtmfConst lbl_803E9448_ptmf10C = { 0x00000000, 0xFFFFFFFF, (u32)MrsFace_load };
+static PtmfConst lbl_803E9448_ptmf118 = { 0x00000000, 0xFFFFFFFF, (u32)MrsFace_lock };
 
-void *fn_800843A8(Obj803E94F0 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80078680(void *, M2C_UNK, s32);
-    void fn_80084434(Obj803E94F0 *);
-    M2C_UNK fn_8009518C(void *, void *);
+void *MrsFace_ctor(MrsFace *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsLayer_ctor(void *, M2C_UNK, s32);
+    void fn_80084434(MrsFace *);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80078680(arg0, arg1, 0x10D);
-    arg0->f10 = ((M2C_UNK *)lbl_803E94F0);
+    MrsLayer_ctor(arg0, arg1, 0x10D);
+    arg0->f10 = ((M2C_UNK *)MrsFace_vtbl);
     fn_80084434(arg0);
     arg0->fB4 = -1;
     arg0->fB8 = -1;
@@ -136,11 +136,11 @@ void *fn_800843A8(Obj803E94F0 *arg0, M2C_UNK arg1) {
     arg0->fC4 = 0;
     arg0->fA0 = 2;
     arg0->f0 = 0x4543464D;
-    fn_8009518C(arg0, ((M2C_UNK *)lbl_803E9448));
+    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)MrsFace_CommandTable));
     return arg0;
 }
 
-void fn_80084434(Obj803E94F0 *arg0) {
+void fn_80084434(MrsFace *arg0) {
     arg0->fCC = -1;
     arg0->fD0 = 0;
     arg0->fD4 = 0;
@@ -152,17 +152,17 @@ void fn_80084434(Obj803E94F0 *arg0) {
     arg0->fE8 = 0;
 }
 
-void *fn_80084464(Obj803E94F0 *arg0, s32 arg1) {
-    M2C_UNK fn_80078824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void fn_800844D0(Obj803E94F0 *);
+void *MrsFace_dtor(MrsFace *arg0, s32 arg1) {
+    M2C_UNK MrsLayer_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    void fn_800844D0(MrsFace *);
 
     if (arg0 != NULL) {
-        arg0->f10 = ((M2C_UNK *)lbl_803E94F0);
+        arg0->f10 = ((M2C_UNK *)MrsFace_vtbl);
         fn_800844D0(arg0);
-        fn_80078824(arg0, 0);
+        MrsLayer_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -170,9 +170,9 @@ void *fn_80084464(Obj803E94F0 *arg0, s32 arg1) {
 
 void fn_8007CF80(s32, s32, s32);
 s32 fn_8007E744(s32, s32);
-void fn_80095228(void *, void *);
-s32 fn_80095D1C(s32);
-void fn_800844D0(Obj803E94F0 *arg0) {
+void MrsUnit_DetachMessage(void *, void *);
+s32 MrsGetUnit(s32);
+void fn_800844D0(MrsFace *arg0) {
     Obj803DFE00V *a;
     Obj803DFE00V *b;
     void *c;
@@ -190,11 +190,11 @@ void fn_800844D0(Obj803E94F0 *arg0) {
     }
     c = arg0->fE8;
     if (c != NULL) {
-        fn_80095228(arg0, c);
+        MrsUnit_DetachMessage(arg0, c);
         arg0->fE8 = NULL;
     }
     if (arg0->f4 & 0x1000) {
-        mgr = fn_80095D1C(0x10A);
+        mgr = MrsGetUnit(0x10A);
         if (mgr != 0 && fn_8007E744(mgr, arg0->fE0) != 0) {
             fn_8007CF80(arg0->fE0, arg0->fB4, arg0->fB8);
         }
@@ -202,7 +202,7 @@ void fn_800844D0(Obj803E94F0 *arg0) {
     arg0->f4 &= 0xFFFF4FFF;
 }
 
-void fn_800845B8(Obj803E94F0 *arg0, s32 arg1, s32 arg2) {
+void fn_800845B8(MrsFace *arg0, s32 arg1, s32 arg2) {
     s16 temp_r4;
 
     if ((arg1 == (s32) arg0->fB4) || (arg1 == -1)) {
@@ -219,7 +219,7 @@ void fn_800845B8(Obj803E94F0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_80084604(Obj803E94F0 *arg0, s32 arg1, s32 arg2) {
+void fn_80084604(MrsFace *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8007711C(s32, s32);
 
     if ((arg1 == arg0->fB4) || (arg1 == -1)) {
@@ -228,7 +228,7 @@ void fn_80084604(Obj803E94F0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8008462C(Obj803E94F0 *arg0) {
+void MrsFace_Phase2Pre(MrsFace *arg0) {
     s32 fn_80077060(s32);
     s16 temp_r4;
     s32 var_r3;
@@ -270,42 +270,42 @@ void fn_8008462C(Obj803E94F0 *arg0) {
     }
 }
 
-void fn_8008477C(void *arg0) {
-    void fn_8009429C(void *, s32 *);
+void MrsFace_start(void *arg0) {
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_800847A8(Obj803E94F0 *arg0) {
-    void fn_800844D0(Obj803E94F0 *);
-    void fn_80084434(Obj803E94F0 *);
-    void fn_8009429C(void *, s32 *);
+void MrsFace_stop(MrsFace *arg0) {
+    void fn_800844D0(MrsFace *);
+    void fn_80084434(MrsFace *);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_800844D0(arg0);
     fn_80084434(arg0);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
 typedef struct V_fn_800847F0_owner_index_4 {
     u8 p0[0xE8];
     T800847F0_record *fE8;
 } V_fn_800847F0_owner_index_4;
-void fn_800847F0(Obj803E94F0 *arg0) {
- void *fn_8000D760(s32); void *fn_8001787C(s32);
+void MrsFace_load(MrsFace *arg0) {
+ void *GnkNew(s32); void *GnkTask_New(s32);
  void fn_800179FC(void*,...);
- void *fn_80076DB4(void*,void*,s16,s32,f32);
+ void *MrsBlink_ctor(void*,void*,s16,s32,f32);
  s32 fn_8007CF30(s32,s32,s32);
- void fn_800844D0(Obj803E94F0 *);
- void fn_8009429C(void*,s32*);
- M2C_UNK fn_8009442C(void*,s32,s32*,s32*);
- M2C_UNK fn_800951E0(void*,void*);
- void fn_80095228(void*,void*);
- void *fn_800AC524(void*,void*,s32);
- void fn_800B6BC4(void*,void*);
+ void fn_800844D0(MrsFace *);
+ void MrsUnit_SetResult(void*,s32*);
+ M2C_UNK MrsUnit_PostCommand2(void*,s32,s32*,s32*);
+ M2C_UNK MrsUnit_AttachMessage(void*,void*);
+ void MrsUnit_DetachMessage(void*,void*);
+ void *DivCg_ctor(void*,void*,s32);
+ void GnuParts_SetParent(void*,void*);
 
  s32 sp18,sp14,sp10,spC,sp8;
  s32 index=arg0->f40;
@@ -365,9 +365,9 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  case 1:
  sp14=arg0->fC8;
  sp18=arg0->fB4;
- request=(T80084CEC_p *)fn_8009442C(((void *)arg0->fE0),0x1071001,&sp18,&sp14);
+ request=(T80084CEC_p *)MrsUnit_PostCommand2(((void *)arg0->fE0),0x1071001,&sp18,&sp14);
  arg0->fE8=request;
- fn_800951E0(arg0,request);
+ MrsUnit_AttachMessage(arg0,request);
  arg0->f58++;
  break;
  case 2:
@@ -376,33 +376,33 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  if(request->f2C<0) {
  fn_800179FC(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
  arg0->f4|=0x2000;
- fn_80095228(arg0,arg0->fE8);
+ MrsUnit_DetachMessage(arg0,arg0->fE8);
  arg0->fE8=NULL;
- sp10=-1; fn_8009429C(arg0,&sp10); break;
+ sp10=-1; MrsUnit_SetResult(arg0,&sp10); break;
  }
  arg0->f4|=0x1000;
- fn_80095228(arg0,request);
+ MrsUnit_DetachMessage(arg0,request);
  arg0->fE8=NULL;
- obj=fn_8000D760(0x128);
- if(obj) obj=fn_800AC524(obj,(void*)fn_8007CF30(arg0->fE0,arg0->fB4,arg0->fC8),arg0->fD8);
+ obj=GnkNew(0x128);
+ if(obj) obj=DivCg_ctor(obj,(void*)fn_8007CF30(arg0->fE0,arg0->fB4,arg0->fC8),arg0->fD8);
  arg0->fDC=obj;
- fn_800B6BC4(obj,arg0->fA8);
+ GnuParts_SetParent(obj,arg0->fA8);
  arg0->f58++;
  case 3:
- obj=fn_8001787C(0x44);
- if(obj) obj=fn_80076DB4(obj,arg0,arg0->fD6,arg0->fBC,arg0->fEC);
+ obj=GnkTask_New(0x44);
+ if(obj) obj=MrsBlink_ctor(obj,arg0,arg0->fD6,arg0->fBC,arg0->fEC);
  arg0->fE4=(s32)obj;
  arg0->f4|=0x8000;
- if(arg0->f4&0x2000) {spC=-1;fn_8009429C(arg0,&spC);}
- else {sp8=0;fn_8009429C(arg0,&sp8);}
+ if(arg0->f4&0x2000) {spC=-1;MrsUnit_SetResult(arg0,&spC);}
+ else {sp8=0;MrsUnit_SetResult(arg0,&sp8);}
  break;
  }
 }
-void fn_80084B64(Obj803E94F0 *arg0) {
+void MrsFace_lock(MrsFace *arg0) {
     void fn_80077298(s32);
     void fn_800772B8(s32);
     s32 fn_800772C8(s32);
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp10;
     s32 spC;
     s32 sp8;
@@ -411,7 +411,7 @@ void fn_80084B64(Obj803E94F0 *arg0) {
     case 0:
         if (!(arg0->f4 & 0x8000)) {
             sp10 = 0;
-            fn_8009429C(arg0, &sp10);
+            MrsUnit_SetResult(arg0, &sp10);
             break;
         }
         if (arg0->f38 != 0) {
@@ -424,31 +424,31 @@ void fn_80084B64(Obj803E94F0 *arg0) {
         if (arg0->f38 != 0) {
             if (fn_800772C8(arg0->fE4) != 0) {
                 spC = 0;
-                fn_8009429C(arg0, &spC);
+                MrsUnit_SetResult(arg0, &spC);
             }
         } else {
             if (fn_800772C8(arg0->fE4) == 0) {
                 sp8 = 0;
-                fn_8009429C(arg0, &sp8);
+                MrsUnit_SetResult(arg0, &sp8);
             }
         }
         break;
     }
 }
 
-void fn_80084C48(Obj803E94F0 *arg0) {
-    void fn_80084CEC(Obj803E94F0 *arg0);
-    void fn_80084F74(Obj803E94F0 *arg0);
-    void fn_80084FBC(Obj803E94F0 *arg0);
+void MrsFace_command(MrsFace *arg0) {
+    void fn_80084CEC(MrsFace *arg0);
+    void fn_80084F74(MrsFace *arg0);
+    void fn_80084FBC(MrsFace *arg0);
     void fn_800179FC(void *, ...);
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     
     s32 spC;
     s32 sp8;
 
     if (arg0->f38 != 2) {
         spC = 0;
-        fn_8009429C(arg0, &spC);
+        MrsUnit_SetResult(arg0, &spC);
         return;
     }
     switch (arg0->f3C) {
@@ -464,22 +464,22 @@ void fn_80084C48(Obj803E94F0 *arg0) {
     default:
         fn_800179FC(arg0, lbl_803E94E0);
         sp8 = -1;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         return;
     }
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_80084CEC(Obj803E94F0 *arg0) {
-    void fn_8009429C(void *, s32 *);
+void fn_80084CEC(MrsFace *arg0) {
+    void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK fn_8007711C(s32, s32);
-    M2C_UNK fn_8009442C(void *, s32, s32 *, s32 *);
-    M2C_UNK fn_800951E0(void *, void *);
+    M2C_UNK MrsUnit_PostCommand2(void *, s32, s32 *, s32 *);
+    M2C_UNK MrsUnit_AttachMessage(void *, void *);
     s32 fn_8007CF30(s32, s32, s32);
     void fn_8007CF80(s32, s32, s32);
-    void fn_80095228(void *, void *);
-    s32 fn_800A6B60(void);
-    void *fn_800A3CB4(s32, s32);
+    void MrsUnit_DetachMessage(void *, void *);
+    s32 ScrSystem_Get(void);
+    void *ScrSystem_FindHandle(s32, s32);
     s32 sp20, sp1C, sp18, sp14, sp10, spC, sp8;
     s32 level, id;
     s32 var31, var30, arg44, var27;
@@ -502,12 +502,12 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
     case 0:
         if (!(arg0->f4 & 0x8000)) {
             sp20 = 0;
-            fn_8009429C(arg0, &sp20);
+            MrsUnit_SetResult(arg0, &sp20);
             return;
         }
         if (id != arg0->fB4 && id != -1) {
             sp1C = 0;
-            fn_8009429C(arg0, &sp1C);
+            MrsUnit_SetResult(arg0, &sp1C);
             return;
         }
         mgr = (T_fn_80084CEC_mgr *)arg0->fE0;
@@ -516,14 +516,14 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
             arg0->fBC = var31;
             fn_8007711C(arg0->fE4, var31);
             sp18 = 0;
-            fn_8009429C(arg0, &sp18);
+            MrsUnit_SetResult(arg0, &sp18);
             return;
         }
         sp10 = arg44;
         sp14 = arg0->fB4;
-        p = (T80084CEC_p *) fn_8009442C(mgr, 0x01071001, &sp14, &sp10);
+        p = (T80084CEC_p *) MrsUnit_PostCommand2(mgr, 0x01071001, &sp14, &sp10);
         arg0->fE8 = p;
-        fn_800951E0(arg0, p);
+        MrsUnit_AttachMessage(arg0, p);
         arg0->f58 = arg0->f58 + 1;
         break;
     case 1:
@@ -532,7 +532,7 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
             return;
         }
         if (var27 != 0) {
-            p = (T80084CEC_p *)fn_800A3CB4(fn_800A6B60(), var27);
+            p = (T80084CEC_p *)ScrSystem_FindHandle(ScrSystem_Get(), var27);
             if (p != 0 && p->f1C > 0) {
                 return;
             }
@@ -555,7 +555,7 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
             arg0->fC8 = arg44;
             arg0->f4 |= 0x1000;
         }
-        fn_80095228(arg0, arg0->fE8);
+        MrsUnit_DetachMessage(arg0, arg0->fE8);
         arg0->fE8 = 0;
         arg0->fB8 = arg44;
         arg0->fBC = var31;
@@ -564,50 +564,50 @@ void fn_80084CEC(Obj803E94F0 *arg0) {
         arg0->fC4 = var30;
         if (arg0->f4 & 0x2000) {
             spC = -1;
-            fn_8009429C(arg0, &spC);
+            MrsUnit_SetResult(arg0, &spC);
             return;
         }
         sp8 = 0;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         break;
     }
 }
 
-void fn_80084F74(Obj803E94F0 *arg0) {
-    void fn_800845B8(Obj803E94F0 *, s32, s32);
-    void fn_8009429C(void *, s32 *);
+void fn_80084F74(MrsFace *arg0) {
+    void fn_800845B8(MrsFace *, s32, s32);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_800845B8(arg0, arg0->f40, arg0->f44);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_80084FBC(Obj803E94F0 *arg0) {
-    void fn_80084604(Obj803E94F0 *, s32, s32);
-    void fn_8009429C(void *, s32 *);
+void fn_80084FBC(MrsFace *arg0) {
+    void fn_80084604(MrsFace *, s32, s32);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_80084604(arg0, arg0->f40, arg0->f44);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
 /* ---- the file's static initialiser (was auto/text_80085004.c) ---- */
 
-void fn_80085004(void) {
+void MrsFace_SInit(void) {
     extern const Pmf lbl_803C9750;
 
-    *(Pmf *)&lbl_803E9448[0].fn = *(Pmf *)&lbl_803E9448_ptmfE8;
-    *(Pmf *)&lbl_803E9448[1].fn = *(Pmf *)&lbl_803E9448_ptmfF4;
-    *(Pmf *)&lbl_803E9448[2].fn = *(Pmf *)&lbl_803E9448_ptmf100;
-    *(Pmf *)&lbl_803E9448[3].fn = *(Pmf *)&lbl_803E9448_ptmf10C;
-    *(Pmf *)&lbl_803E9448[4].fn = *(Pmf *)&lbl_803E9448_ptmf118;
-    *(Pmf *)&lbl_803E9448[5].fn = lbl_803C9750;
+    *(Pmf *)&MrsFace_CommandTable[0].fn = *(Pmf *)&lbl_803E9448_ptmfE8;
+    *(Pmf *)&MrsFace_CommandTable[1].fn = *(Pmf *)&lbl_803E9448_ptmfF4;
+    *(Pmf *)&MrsFace_CommandTable[2].fn = *(Pmf *)&lbl_803E9448_ptmf100;
+    *(Pmf *)&MrsFace_CommandTable[3].fn = *(Pmf *)&lbl_803E9448_ptmf10C;
+    *(Pmf *)&MrsFace_CommandTable[4].fn = *(Pmf *)&lbl_803E9448_ptmf118;
+    *(Pmf *)&MrsFace_CommandTable[5].fn = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30D8)(void) = (void (*)(void))fn_80085004;
+__declspec(section ".ctors") static void (*const lbl_803B30D8)(void) = (void (*)(void))MrsFace_SInit;
 #pragma force_active reset
 
 #pragma explicit_zero_data on

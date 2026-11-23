@@ -1,15 +1,15 @@
 /* Functions from 0x800AF588 to 0x800B065C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
-#include "cls/Obj803EC328.h"
-#include "cls/Obj80438A40.h"
+#include "cls/GnuGro3.h"
+#include "cls/HyBase.h"
 #include "cpp/Obj803DFE00.hpp"
 /* structs of this unit (struct conversion, hgen) */
 
 extern "C" {
-extern void *lbl_803EC328[];
+extern void *GnuGro3_vtbl[];
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 struct VTask {
     u8 pad[0x10];
@@ -19,9 +19,9 @@ struct VTask {
     virtual void v12(); virtual void v13(); virtual void v14();
 };
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
 extern
 
@@ -50,21 +50,21 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-void *fn_80370FFC(void *, s32, s32);
-void *fn_8000D760(s32);
+void *HyTexture_ctor(void *, s32, s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
 /* unit-local structs (m2 fork A) */
-void *fn_800AF588(Obj803EC328 *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_800AF6DC(Obj803EC328 *, s32 *, s32 *);
+void *GnuGro3_ctor(GnuGro3 *arg0, s32 *arg1, s32 *arg2) {
+    s32 GnuGro3_Setup(GnuGro3 *, s32 *, s32 *);
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_803EC328;
+    arg0->f10 = GnuGro3_vtbl;
     arg0->f0 = 0x334F5247;
     arg0->f14 = 0;
     arg0->f18 = 0;
@@ -93,34 +93,34 @@ void *fn_800AF588(Obj803EC328 *arg0, s32 *arg1, s32 *arg2) {
     arg0->f74 = 0;
     arg0->f78 = 0;
     if (arg1 != NULL || arg2 != NULL) {
-        fn_800AF6DC(arg0, arg1, arg2);
+        GnuGro3_Setup(arg0, arg1, arg2);
     }
     return arg0;
 }
 
-void *fn_800AF65C(Obj803EC328 *arg0, s32 arg1) {
-    void fn_800AF8A8(Obj803EC328 *);
-    M2C_UNK fn_8000D810(void *);
+void *GnuGro3_dtor(GnuGro3 *arg0, s32 arg1) {
+    void GnuGro3_Release(GnuGro3 *);
+    M2C_UNK GnkDelete(void *);
 
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EC328;
-        fn_800AF8A8(arg0);
+        arg0->f10 = GnuGro3_vtbl;
+        GnuGro3_Release(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_800AF76C(Obj803EC328 *, s32 *);
-s32 fn_800AF6DC(Obj803EC328 *arg0, s32 *arg1, s32 *arg2) {
-    s32 fn_800AF76C(Obj803EC328 *, s32 *);
+s32 fn_800AF76C(GnuGro3 *, s32 *);
+s32 GnuGro3_Setup(GnuGro3 *arg0, s32 *arg1, s32 *arg2) {
+    s32 fn_800AF76C(GnuGro3 *, s32 *);
 
     if ((arg1 == NULL || (*arg1 == 0x47524F33 && fn_800AF76C(arg0, arg1) != 0))
         && (arg2 == NULL || (*arg2 == 0x47524F33 &&
@@ -131,13 +131,13 @@ s32 fn_800AF6DC(Obj803EC328 *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_800AF76C(Obj803EC328 *arg0,s32 *arg1) {
-s32 fn_800AFD60(Obj803EC328 *,s32*);
-s32 fn_800AFEDC(Obj803EC328 *,s32*);
-s32 fn_800B0058(Obj803EC328 *,s32*);
-s32 fn_800B01D4(Obj803EC328 *,s32*);
-s32 fn_800B035C(Obj803EC328 *,s32*);
-s32 fn_800B04DC(Obj803EC328 *,s32*);
+s32 fn_800AF76C(GnuGro3 *arg0,s32 *arg1) {
+s32 fn_800AFD60(GnuGro3 *,s32*);
+s32 fn_800AFEDC(GnuGro3 *,s32*);
+s32 fn_800B0058(GnuGro3 *,s32*);
+s32 fn_800B01D4(GnuGro3 *,s32*);
+s32 fn_800B035C(GnuGro3 *,s32*);
+s32 fn_800B04DC(GnuGro3 *,s32*);
 s32 *fn_800BE5A4(s32*);
 s32 result;
 u32 a=arg1[1];
@@ -169,13 +169,13 @@ p=fn_800BE5A4(p);
 }
 return 1;
 }
-void fn_800AF8A8(Obj803EC328 *arg0) {
-    void fn_800AF908(Obj803EC328 *);
-    void fn_800AF9D4(Obj803EC328 *);
-    void fn_800AFAA0(Obj803EC328 *);
-    void fn_800AFB6C(Obj803EC328 *);
-    void fn_800AFC38(Obj803EC328 *);
-    void fn_800AFCCC(Obj803EC328 *);
+void GnuGro3_Release(GnuGro3 *arg0) {
+    void fn_800AF908(GnuGro3 *);
+    void fn_800AF9D4(GnuGro3 *);
+    void fn_800AFAA0(GnuGro3 *);
+    void fn_800AFB6C(GnuGro3 *);
+    void fn_800AFC38(GnuGro3 *);
+    void fn_800AFCCC(GnuGro3 *);
 
     fn_800AF908(arg0);
     fn_800AF9D4(arg0);
@@ -186,58 +186,58 @@ void fn_800AF8A8(Obj803EC328 *arg0) {
     arg0->f4 &= 0xFFFF0000;
 }
 
-void fn_800AF908(Obj803EC328 *arg0) {
+void fn_800AF908(GnuGro3 *arg0) {
 u32 i;
 Obj803DFE00V *p;
 if(((s32)arg0->f18)) {
 for(i=0;i<((u32)arg0->f14) && (p=((Obj803DFE00V **)arg0->f18)[i])!=0;i++) {
 p->m803ABC68();
 }
-fn_8000D82C(((s32)arg0->f18));
+GnkDeleteArray(((s32)arg0->f18));
 arg0->f18 = 0;
 }
-if(arg0->f1C) {fn_8000D82C(arg0->f1C);arg0->f1C=0;}
-if(arg0->f20) {fn_8000D82C(arg0->f20);arg0->f20=0;}
+if(arg0->f1C) {GnkDeleteArray(arg0->f1C);arg0->f1C=0;}
+if(arg0->f20) {GnkDeleteArray(arg0->f20);arg0->f20=0;}
 arg0->f14 = 0;
 }
-void fn_800AF9D4(Obj803EC328 *arg0) {
-    M2C_UNK fn_8000D82C(s32);
+void fn_800AF9D4(GnuGro3 *arg0) {
+    M2C_UNK GnkDeleteArray(s32);
     u32 i;
     Obj803DFE00V *p;
     if (arg0->f28) {
         for (i = 0; i < ((u32)arg0->f24) && (p = ((Obj803DFE00V **)arg0->f28)[i]) != 0; i++) {
             p->m803ABC68();
         }
-        fn_8000D82C(arg0->f28);
+        GnkDeleteArray(arg0->f28);
         arg0->f28 = 0;
     }
     if (((s32)arg0->f2C)) {
-        fn_8000D82C(((s32)arg0->f2C));
+        GnkDeleteArray(((s32)arg0->f2C));
         arg0->f2C = 0;
     }
     if (arg0->f30) {
-        fn_8000D82C(arg0->f30);
+        GnkDeleteArray(arg0->f30);
         arg0->f30 = 0;
     }
     arg0->f24 = 0;
 }
-void fn_800AFAA0(Obj803EC328 *arg0) {
-M2C_UNK fn_8000D82C(s32);
+void fn_800AFAA0(GnuGro3 *arg0) {
+M2C_UNK GnkDeleteArray(s32);
 u32 i;
 Obj803DFE00V *p;
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34) && (p=((Obj803DFE00V **)arg0->f38)[i])!=0;i++) {
 p->m803ABC68();
 }
-fn_8000D82C(arg0->f38);
+GnkDeleteArray(arg0->f38);
 arg0->f38=0;
 }
-if(arg0->f3C) {fn_8000D82C(arg0->f3C);arg0->f3C=0;}
-if(arg0->f40) {fn_8000D82C(arg0->f40);arg0->f40=0;}
+if(arg0->f3C) {GnkDeleteArray(arg0->f3C);arg0->f3C=0;}
+if(arg0->f40) {GnkDeleteArray(arg0->f40);arg0->f40=0;}
 arg0->f34 = 0;
 }
-void fn_800AFB6C(Obj803EC328 *arg0) {
-    M2C_UNK fn_8000D82C(s32);
+void fn_800AFB6C(GnuGro3 *arg0) {
+    M2C_UNK GnkDeleteArray(s32);
     u32 i;
 
     if (arg0->f48 != 0) {
@@ -246,61 +246,61 @@ void fn_800AFB6C(Obj803EC328 *arg0) {
                 ((VTask**)arg0->f48)[i]->v03();
             }
         }
-        fn_8000D82C(arg0->f48);
+        GnkDeleteArray(arg0->f48);
         arg0->f48 = 0;
     }
     if (arg0->f4C != 0) {
-        fn_8000D82C(arg0->f4C);
+        GnkDeleteArray(arg0->f4C);
         arg0->f4C = 0;
     }
     if (arg0->f50 != 0) {
-        fn_8000D82C(arg0->f50);
+        GnkDeleteArray(arg0->f50);
         arg0->f50 = 0;
     }
     arg0->f44 = 0;
 }
 
 /* unit-local structs (m2 fork A) */
-void fn_800AFC38(Obj803EC328 *arg0) {
-    M2C_UNK fn_8000D82C(s32);
+void fn_800AFC38(GnuGro3 *arg0) {
+    M2C_UNK GnkDeleteArray(s32);
 
     if (arg0->f5C != 0) {
-        fn_8000D82C(arg0->f5C);
+        GnkDeleteArray(arg0->f5C);
         arg0->f5C = 0;
     }
     if (arg0->f58 != 0) {
-        fn_8000D82C(arg0->f58);
+        GnkDeleteArray(arg0->f58);
         arg0->f58 = 0;
     }
     if (arg0->f60 != 0) {
-        fn_8000D82C(arg0->f60);
+        GnkDeleteArray(arg0->f60);
         arg0->f60 = 0;
     }
     if (arg0->f64 != 0) {
-        fn_8000D82C(arg0->f64);
+        GnkDeleteArray(arg0->f64);
         arg0->f64 = 0;
     }
     arg0->f54 = 0;
 }
 
 /* unit-local structs (m2 fork A) */
-void fn_800AFCCC(Obj803EC328 *arg0) {
-    M2C_UNK fn_8000D82C(s32);
+void fn_800AFCCC(GnuGro3 *arg0) {
+    M2C_UNK GnkDeleteArray(s32);
 
     if (arg0->f70 != 0) {
-        fn_8000D82C(arg0->f70);
+        GnkDeleteArray(arg0->f70);
         arg0->f70 = 0;
     }
     if (arg0->f6C != 0) {
-        fn_8000D82C(arg0->f6C);
+        GnkDeleteArray(arg0->f6C);
         arg0->f6C = 0;
     }
     if (arg0->f74 != 0) {
-        fn_8000D82C(arg0->f74);
+        GnkDeleteArray(arg0->f74);
         arg0->f74 = 0;
     }
     if (arg0->f78 != 0) {
-        fn_8000D82C(arg0->f78);
+        GnkDeleteArray(arg0->f78);
         arg0->f78 = 0;
     }
     arg0->f68 = 0;
@@ -316,28 +316,28 @@ r=((v>>8)&0xff00)|(r&0xffff00ff);
 return (v>>24)|(r&0xffffff00);
 }
 
-s32 fn_800AFD60(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
+s32 fn_800AFD60(GnuGro3 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
-s32 fn_8000D7B8(s32);
-void *fn_8000D760(s32);
-void *fn_8035F4FC(void *,s32 *);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 GnkNewArray(s32);
+void *GnkNew(s32);
+void *HyModel_ctor(void *,s32 *);
+M2C_UNK IzMemCopy(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
 s32 i;
 u32 size;
-Obj80438A20 *p;
+HyModel *p;
 s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f14 = (void *)count;
 if(!count) return 1;
-if(!(arg0->f18 = (void *)fn_8000D7B8(count*4))) goto fail;
-if(!(arg0->f1C=fn_8000D7B8(((s32)arg0->f14)*4))) goto fail;
-if(!(arg0->f20=fn_8000D7B8(((s32)arg0->f14)*4))) goto fail;
+if(!(arg0->f18 = (void *)GnkNewArray(count*4))) goto fail;
+if(!(arg0->f1C=GnkNewArray(((s32)arg0->f14)*4))) goto fail;
+if(!(arg0->f20=GnkNewArray(((s32)arg0->f14)*4))) goto fail;
 table=(u8 *)arg1->data;
-fn_8037EDD0(arg0->f1C,(s32)table,((s32)arg0->f14)*4);
-fn_8037EDD0(arg0->f20,(s32)table+((s32)arg0->f14)*4,((s32)arg0->f14)*4);
+IzMemCopy(arg0->f1C,(s32)table,((s32)arg0->f14)*4);
+IzMemCopy(arg0->f20,(s32)table+((s32)arg0->f14)*4,((s32)arg0->f14)*4);
 size=SwapSize800AF588(arg1->size);
 cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1->offset));
 end=(s32 *)(size+(u32)cur);
@@ -345,10 +345,10 @@ i=0;
 while(cur && cur<end) {
 if(*cur==0x4E554C4C) ((void**)arg0->f18)[i]=NULL;
 else {
-p=(Obj80438A20 *)fn_8000D760(0x98);
-if(p) p=(Obj80438A20 *)fn_8035F4FC(p,cur);
+p=(HyModel *)GnkNew(0x98);
+if(p) p=(HyModel *)HyModel_ctor(p,cur);
 ((void**)arg0->f18)[i]=p;
-p=(Obj80438A20 *)((void**)arg0->f18)[i];
+p=(HyModel *)((void**)arg0->f18)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
@@ -359,28 +359,28 @@ fail:
 return 0;
 }
 
-s32 fn_800AFEDC(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
+s32 fn_800AFEDC(GnuGro3 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
-s32 fn_8000D7B8(s32);
-void *fn_8000D760(s32);
-void *fn_8035F900(void *,s32 *);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 GnkNewArray(s32);
+void *GnkNew(s32);
+void *HyMotion_ctor(void *,s32 *);
+M2C_UNK IzMemCopy(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
 s32 i;
 u32 size;
-Obj80438A00 *p;
+HyMotion *p;
 s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f24=count;
 if(!count) return 1;
-if(!(arg0->f28=fn_8000D7B8(count*4))) goto fail;
-if(!(arg0->f2C = (void *)fn_8000D7B8(arg0->f24*4))) goto fail;
-if(!(arg0->f30=fn_8000D7B8(arg0->f24*4))) goto fail;
+if(!(arg0->f28=GnkNewArray(count*4))) goto fail;
+if(!(arg0->f2C = (void *)GnkNewArray(arg0->f24*4))) goto fail;
+if(!(arg0->f30=GnkNewArray(arg0->f24*4))) goto fail;
 table=(u8 *)arg1->data;
-fn_8037EDD0(((s32)arg0->f2C),(s32)table,arg0->f24*4);
-fn_8037EDD0(arg0->f30,(s32)table+arg0->f24*4,arg0->f24*4);
+IzMemCopy(((s32)arg0->f2C),(s32)table,arg0->f24*4);
+IzMemCopy(arg0->f30,(s32)table+arg0->f24*4,arg0->f24*4);
 size=SwapSize800AF588(arg1->size);
 cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1->offset));
 end=(s32 *)(size+(u32)cur);
@@ -388,10 +388,10 @@ i=0;
 while(cur && cur<end) {
 if(*cur==0x4E554C4C) ((void**)arg0->f18)[i]=NULL;
 else {
-p=(Obj80438A00 *)fn_8000D760(0x48);
-if(p) p=(Obj80438A00 *)fn_8035F900(p,cur);
+p=(HyMotion *)GnkNew(0x48);
+if(p) p=(HyMotion *)HyMotion_ctor(p,cur);
 ((void**)arg0->f28)[i]=p;
-p=(Obj80438A00 *)((void**)arg0->f28)[i];
+p=(HyMotion *)((void**)arg0->f28)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
@@ -402,28 +402,28 @@ fail:
 return 0;
 }
 
-s32 fn_800B0058(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
+s32 fn_800B0058(GnuGro3 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
-s32 fn_8000D7B8(s32);
-void *fn_8000D760(s32);
-void *fn_8036F634(void *,s32 *);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 GnkNewArray(s32);
+void *GnkNew(s32);
+void *HyMorphMotion_ctor(void *,s32 *);
+M2C_UNK IzMemCopy(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
 s32 i;
 u32 size;
-Obj804392E0 *p;
+HyMorphMotion *p;
 s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f34=count;
 if(!count) return 1;
-if(!(arg0->f38=fn_8000D7B8(count*4))) goto fail;
-if(!(arg0->f3C=fn_8000D7B8(arg0->f34*4))) goto fail;
-if(!(arg0->f40=fn_8000D7B8(arg0->f34*4))) goto fail;
+if(!(arg0->f38=GnkNewArray(count*4))) goto fail;
+if(!(arg0->f3C=GnkNewArray(arg0->f34*4))) goto fail;
+if(!(arg0->f40=GnkNewArray(arg0->f34*4))) goto fail;
 table=(u8 *)arg1->data;
-fn_8037EDD0(arg0->f3C,(s32)table,arg0->f34*4);
-fn_8037EDD0(arg0->f40,(s32)table+arg0->f34*4,arg0->f34*4);
+IzMemCopy(arg0->f3C,(s32)table,arg0->f34*4);
+IzMemCopy(arg0->f40,(s32)table+arg0->f34*4,arg0->f34*4);
 size=SwapSize800AF588(arg1->size);
 cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1->offset));
 end=(s32 *)(size+(u32)cur);
@@ -431,10 +431,10 @@ i=0;
 while(cur && cur<end) {
 if(*cur==0x4E554C4C) ((void**)arg0->f18)[i]=NULL;
 else {
-p=(Obj804392E0 *)fn_8000D760(0x150);
-if(p) p=(Obj804392E0 *)fn_8036F634(p,cur);
+p=(HyMorphMotion *)GnkNew(0x150);
+if(p) p=(HyMorphMotion *)HyMorphMotion_ctor(p,cur);
 ((void**)arg0->f38)[i]=p;
-p=(Obj804392E0 *)((void**)arg0->f38)[i];
+p=(HyMorphMotion *)((void**)arg0->f38)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
@@ -445,29 +445,29 @@ fail:
 return 0;
 }
 
-s32 fn_800B01D4(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
+s32 fn_800B01D4(GnuGro3 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
-s32 fn_8000D7B8(s32);
-void *fn_8000D760(s32);
-void *fn_80370FFC(void *,s32,s32);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 GnkNewArray(s32);
+void *GnkNew(s32);
+void *HyTexture_ctor(void *,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 u8 *table;
 s32 *end;
 s32 *cur;
 s32 i;
 u32 size;
-Obj80439350 *p;
+HyTexture *p;
 u32 offset;
 s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f44=count;
 if(!count) return 1;
-if(!(arg0->f48=fn_8000D7B8(count*4))) goto fail;
-if(!(arg0->f4C=fn_8000D7B8(arg0->f44*4))) goto fail;
-if(!(arg0->f50=fn_8000D7B8(arg0->f44*4))) goto fail;
+if(!(arg0->f48=GnkNewArray(count*4))) goto fail;
+if(!(arg0->f4C=GnkNewArray(arg0->f44*4))) goto fail;
+if(!(arg0->f50=GnkNewArray(arg0->f44*4))) goto fail;
 table=(u8 *)arg1->data;
-fn_8037EDD0(arg0->f4C,(s32)table,arg0->f44*4);
-fn_8037EDD0(arg0->f50,(s32)table+arg0->f44*4,arg0->f44*4);
+IzMemCopy(arg0->f4C,(s32)table,arg0->f44*4);
+IzMemCopy(arg0->f50,(s32)table+arg0->f44*4,arg0->f44*4);
 size=SwapSize800AF588(arg1->size);
 offset=((u32)arg1->offset)<<24;
 offset=((((u32)arg1->offset)<<8)&0xff0000)|(offset&0xff00ffff);
@@ -479,10 +479,10 @@ i=0;
 while(cur && cur<end) {
 if(*cur==0x4E554C4C) ((void**)arg0->f18)[i]=NULL;
 else {
-p=(Obj80439350 *)fn_8000D760(0x48);
-if(p) p=(Obj80439350 *)fn_80370FFC(p,(s32)cur,((u32*)arg0->f50)[i]&1);
+p=(HyTexture *)GnkNew(0x48);
+if(p) p=(HyTexture *)HyTexture_ctor(p,(s32)cur,((u32*)arg0->f50)[i]&1);
 ((void**)arg0->f48)[i]=p;
-p=(Obj80439350 *)((void**)arg0->f48)[i];
+p=(HyTexture *)((void**)arg0->f48)[i];
 if(!p || (p->f4&0x40000000)) goto fail;
 }
 i++;
@@ -495,10 +495,10 @@ return 0;
 
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 /* unit-local structs (m2 fork A) */
-s32 fn_800B035C(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
+s32 fn_800B035C(GnuGro3 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
-s32 fn_8000D7B8(s32);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 GnkNewArray(s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
@@ -508,17 +508,17 @@ s32 *p;
 s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f54=count;
 if(!count) return 1;
-arg0->f5C=fn_8000D7B8(count*4);
+arg0->f5C=GnkNewArray(count*4);
 if(!arg0->f5C) goto fail;
-arg0->f58=fn_8000D7B8(arg0->f54*4);
+arg0->f58=GnkNewArray(arg0->f54*4);
 if(!arg0->f58) goto fail;
-arg0->f60=fn_8000D7B8(arg0->f54*4);
+arg0->f60=GnkNewArray(arg0->f54*4);
 if(!arg0->f60) goto fail;
-arg0->f64=fn_8000D7B8(arg0->f54*4);
+arg0->f64=GnkNewArray(arg0->f54*4);
 if(!arg0->f64) goto fail;
 table=(u8 *)arg1->data;
-fn_8037EDD0(arg0->f60,(s32)table,arg0->f54*4);
-fn_8037EDD0(arg0->f64,(s32)table+arg0->f54*4,arg0->f54*4);
+IzMemCopy(arg0->f60,(s32)table,arg0->f54*4);
+IzMemCopy(arg0->f64,(s32)table+arg0->f54*4,arg0->f54*4);
 a=arg1->size;b=arg1->offset;
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
@@ -543,10 +543,10 @@ fail: return 0;
 }
 
 /* unit-local structs (m2 fork A) */
-s32 fn_800B04DC(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
+s32 fn_800B04DC(GnuGro3 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
-s32 fn_8000D7B8(s32);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 GnkNewArray(s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
@@ -556,17 +556,17 @@ s32 *p;
 s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f68=count;
 if(!count) return 1;
-arg0->f70=fn_8000D7B8(count*4);
+arg0->f70=GnkNewArray(count*4);
 if(!arg0->f70) goto fail;
-arg0->f6C=fn_8000D7B8(arg0->f68*4);
+arg0->f6C=GnkNewArray(arg0->f68*4);
 if(!arg0->f6C) goto fail;
-arg0->f74=fn_8000D7B8(arg0->f68*4);
+arg0->f74=GnkNewArray(arg0->f68*4);
 if(!arg0->f74) goto fail;
-arg0->f78=fn_8000D7B8(arg0->f68*4);
+arg0->f78=GnkNewArray(arg0->f68*4);
 if(!arg0->f78) goto fail;
 table=(u8 *)arg1->data;
-fn_8037EDD0(arg0->f74,(s32)table,arg0->f68*4);
-fn_8037EDD0(arg0->f78,(s32)table+arg0->f68*4,arg0->f68*4);
+IzMemCopy(arg0->f74,(s32)table,arg0->f68*4);
+IzMemCopy(arg0->f78,(s32)table+arg0->f68*4,arg0->f68*4);
 a=arg1->size;b=arg1->offset;
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
@@ -592,15 +592,15 @@ fail: return 0;
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 s32 * fn_800BE5A4(s32 *arg0);
 
 s32 fn_800BE65C(s32 *arg0);
 
 /* .data 803EC328-803EC338 */
-void *lbl_803EC328[4] = {
-    0, 0, &fn_800AF65C, 0
+void *GnuGro3_vtbl[4] = {
+    0, 0, &GnuGro3_dtor, 0
 };
 
 } /* extern "C" */

@@ -50,12 +50,12 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
 void *fn_801550FC(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8();
-    M2C_UNK fn_8019A248(s32, s32);
+    M2C_UNK GnkTask_ctor2();
+    M2C_UNK SlgMsgNode_ctor(s32, s32);
     extern void *lbl_804023C0[];
 
-    fn_800177E8();
-    fn_8019A248((s32)&arg0->f34, arg2);
+    GnkTask_ctor2();
+    SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = ((M2C_UNK *)lbl_804023C0);
     arg0->f34 = ((M2C_UNK *)lbl_804023C0) + 14;
     arg0->f48 = 0;
@@ -89,8 +89,8 @@ typedef struct V_fn_801552D0_lbl_805709A0 {
     void * f28;
 } V_fn_801552D0_lbl_805709A0;
 void fn_801551D4(Obj804023C0 *arg0) {
-    extern V_fn_801552D0_lbl_805709A0 *lbl_805709A0;
-    M2C_UNK fn_80362BB0();
+    extern V_fn_801552D0_lbl_805709A0 *gHyCurrentEnv;
+    M2C_UNK HyEnv_CommitAttr();
     s32 fn_801C113C(s32);
     void fn_801552D0(Obj804023C0 *);
     S801551D4_temp_r31 *temp_r31;
@@ -99,17 +99,17 @@ void fn_801551D4(Obj804023C0 *arg0) {
     s32 flag;
 
     if ((s32)arg0->f48 != 0) {
-        temp_r31 = (void *) lbl_805709A0;
+        temp_r31 = (void *) gHyCurrentEnv;
         temp_r4 = temp_r31->f120;
         temp_r30 = temp_r4->f42;
-        fn_80362BB0(temp_r31, temp_r4);
+        HyEnv_CommitAttr(temp_r31, temp_r4);
         temp_r31->f120->f42 = 0x1B58;
         flag = (fn_801C113C((s32)arg0->f48) - 1) == 0;
         if (flag != 0) {
             fn_801552D0(arg0);
         }
-        temp_r31 = (void *) lbl_805709A0;
-        fn_80362BB0(temp_r31);
+        temp_r31 = (void *) gHyCurrentEnv;
+        HyEnv_CommitAttr(temp_r31);
         temp_r31->f120->f42 = temp_r30 & 0xFFFF;
     }
 }
@@ -142,23 +142,23 @@ typedef struct V_fn_801552D0_context_lbl_8056FF68__f8_0x17C {
 void fn_801552D0(Obj804023C0 *arg0) {
  void *fn_801C116C(void *);
  s32 fn_801699B4(void *);
- f32 fn_800B4758(void *);
+ f32 GnuValue_GetFloat(void *);
  void fn_801C8D28(void *);
- void fn_8039E270(void *,void *);
- void fn_8039E544(void *,void *);
- void fn_803A12B0(void *,void *,f32);
- s32 fn_80381544(f32);
- f32 fn_80381560(s32);
- f32 fn_8036EC88(void *);
- void fn_8000FC28(void);void fn_8000FC40(void);void fn_8000FB90(s32);
- M2C_UNK fn_80362BB0();void fn_80362950(void *);void fn_80362980(void *);void fn_80362968(void *);
- void fn_8039E28C(void);void fn_8036E2B0(void);void fn_8036E3A4(void);
- void fn_8036E4CC(s32,s32);void fn_8036E4D0(s32,s32);void fn_8036E664(s32);void fn_8036E93C(s32);void fn_8036E950(void);
- u32 fn_803A0C8C(u32,u32,f32);
+ void IzMtx_Copy(void *,void *);
+ void IzMtx_SetTrans(void *,void *);
+ void IzVec_Scale(void *,void *,f32);
+ s32 IzFtoI(f32);
+ f32 IzItoF(s32);
+ f32 HyScreen_GetFocalLength(void *);
+ void GnkEnvPush(void);void GnkEnvPop(void);void fn_8000FB90(s32);
+ M2C_UNK HyEnv_CommitAttr();void HyEnv_PushMatrix(void *);void HyEnv_GetMatrix(void *);void HyEnv_PopMatrix(void *);
+ void IzMtx_Identity(void);void HyPrim_Begin(void);void HyPrim_End(void);
+ void fn_8036E4CC(s32,s32);void HyPrim_SetTextureUnit(s32,s32);void fn_8036E664(s32);void fn_8036E93C(s32);void fn_8036E950(void);
+ u32 IzColor_Lerp(u32,u32,f32);
  void fn_8036E95C(u32,void *,f32,f32,f32,f32,f32);
- extern T_lbl_8056FFBC *lbl_8056FFBC;
- extern T_lbl_8056FF68 *lbl_8056FF68;
- extern V_fn_801552D0_lbl_805709A0 *lbl_805709A0;
+ extern T_lbl_8056FFBC *gSlgWork;
+ extern T_lbl_8056FF68 *gSlgFlag;
+ extern V_fn_801552D0_lbl_805709A0 *gHyCurrentEnv;
  
  f32 matrix[12];
  Vec4_801552D0 pos,delta,temp;
@@ -185,10 +185,10 @@ void fn_801552D0(Obj804023C0 *arg0) {
  break;
  case 3:
  if(actor->f94==1){
- if(fn_801699B4(lbl_8056FFBC->f50)==1)
- size=fn_800B4758(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[0]);
- else if(fn_801699B4(lbl_8056FFBC->f50)==2)
- size=fn_800B4758(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[1]);
+ if(fn_801699B4(gSlgWork->f50)==1)
+ size=GnuValue_GetFloat(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[0]);
+ else if(fn_801699B4(gSlgWork->f50)==2)
+ size=GnuValue_GetFloat(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[1]);
  else size=data->f304;
  }else size=data->f304;
  fixed=flags&0x200;color0=0xCC2220FF;color1=0x2220FF;
@@ -198,45 +198,45 @@ void fn_801552D0(Obj804023C0 *arg0) {
  if(0.0f==size)return;
  if(actor->f45C==2){
  length=info->f6C;count=7;
- fn_801C8D28(actor);fn_8039E270(matrix,actor->f404);
+ fn_801C8D28(actor);IzMtx_Copy(matrix,actor->f404);
  }else{
- count=fn_80381544(7.0f*info->f48/info->f6C);
+ count=IzFtoI(7.0f*info->f48/info->f6C);
  length=info->f6C-info->f48;
  actor=arg0->f48;
  fn_801C8D28(actor);
  pos.x=actor->f4AC;pos.y=actor->f4B0;pos.z=actor->f4B4;pos.w=actor->f4B8;
- fn_803A12B0(&temp,&((Obj80406E20 *)arg0->f48)->f434,-length);
+ IzVec_Scale(&temp,&((Obj80406E20 *)arg0->f48)->f434,-length);
  delta=temp;pos.x+=delta.x;pos.y+=delta.y;pos.z+=delta.z;
  actor=arg0->f48;
- fn_801C8D28(actor);fn_8039E270(matrix,(u8*)&actor->f404);fn_8039E544(matrix,&pos);
+ fn_801C8D28(actor);IzMtx_Copy(matrix,(u8*)&actor->f404);IzMtx_SetTrans(matrix,&pos);
  }
- step=1.0f/fn_80381560(count);
+ step=1.0f/IzItoF(count);
  arg0->f58=step;
  phase=step-arg0->f50;
  spacing=length*step;
- t=1.0f-phase;depth=t*length;dt=t/fn_80381560(count-1);
- screen=fn_8036EC88(lbl_805709A0->f28);
- context=lbl_8056FFBC->f50->f20;
- context=((V_fn_801552D0_context_lbl_8056FF68__f8_0x17C *)((u8*)context+lbl_8056FF68->f8*0x17C))->f140;
+ t=1.0f-phase;depth=t*length;dt=t/IzItoF(count-1);
+ screen=HyScreen_GetFocalLength(gHyCurrentEnv->f28);
+ context=gSlgWork->f50->f20;
+ context=((V_fn_801552D0_context_lbl_8056FF68__f8_0x17C *)((u8*)context+gSlgFlag->f8*0x17C))->f140;
  nearPlane=-context->f14;
- fn_8000FC28();fn_8000FB90(1);
- context=(void*)lbl_805709A0;saved=context->f120->f42;
- fn_80362BB0(context);context->f120->f42=0x1B58;
- fn_80362950((void*)lbl_805709A0);fn_80362980((void*)lbl_805709A0);fn_8039E28C();fn_8036E2B0();fn_8036E4CC(1,1);
- fn_8036E4D0(arg0->f4C,0);fn_8036E664(3);fn_8036E93C(4);
+ GnkEnvPush();fn_8000FB90(1);
+ context=(void*)gHyCurrentEnv;saved=context->f120->f42;
+ HyEnv_CommitAttr(context);context->f120->f42=0x1B58;
+ HyEnv_PushMatrix((void*)gHyCurrentEnv);HyEnv_GetMatrix((void*)gHyCurrentEnv);IzMtx_Identity();HyPrim_Begin();fn_8036E4CC(1,1);
+ HyPrim_SetTextureUnit(arg0->f4C,0);fn_8036E664(3);fn_8036E93C(4);
  for(i=0;i<count;i++){
  if(fixed)scale=1.0f;else scale=(nearPlane+depth)/screen;
  half=size*scale;
- color=fn_803A0C8C(color0,color1,t);
+ color=IzColor_Lerp(color0,color1,t);
  fn_8036E95C(color,matrix,-half,half,depth,0.0f,0.0f);
  fn_8036E95C(color,matrix,-half,-half,depth,0.0f,1.0f);
  fn_8036E95C(color,matrix,half,half,depth,1.0f,0.0f);
  fn_8036E95C(color,matrix,half,-half,depth,1.0f,1.0f);
  depth-=spacing;t-=dt;phase+=arg0->f58;
  }
- fn_8036E950();fn_8036E3A4();fn_80362968((void*)lbl_805709A0);
- context=(void*)lbl_805709A0;fn_80362BB0(context);context->f120->f42=saved&0xFFFF;
- fn_8000FC40();
+ fn_8036E950();HyPrim_End();HyEnv_PopMatrix((void*)gHyCurrentEnv);
+ context=(void*)gHyCurrentEnv;HyEnv_CommitAttr(context);context->f120->f42=saved&0xFFFF;
+ GnkEnvPop();
 }
 
 void fn_80155788(Obj804023C0 *arg0);
@@ -246,22 +246,22 @@ typedef struct V_fn_80155788_arg0_f48 {
 } V_fn_80155788_arg0_f48;
 void fn_80155788(Obj804023C0 *arg0) {
     V_fn_80155788_arg0_f48 *arg0_f48p = (V_fn_80155788_arg0_f48 *)arg0->f48;
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 v;
     f32 var_f3;
 
     if (arg0_f48p->f45C == 2) {
-        var_f3 = ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000)
-                     ? 0.0f : lbl_8056FFC8->f50;
+        var_f3 = ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000)
+                     ? 0.0f : gSlgRoot->f50;
         v = 0.00459f * var_f3 + arg0->f50;
         arg0->f50 = v;
         if (v >= arg0->f58) {
             arg0->f50 = v - arg0->f58;
         }
     } else {
-        var_f3 = ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000)
-                     ? 0.0f : lbl_8056FFC8->f50;
+        var_f3 = ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000)
+                     ? 0.0f : gSlgRoot->f50;
         v = arg0->f50 - 0.00459f * var_f3;
         arg0->f50 = v;
         if (v <= 0.0f) {
@@ -271,15 +271,15 @@ void fn_80155788(Obj804023C0 *arg0) {
 }
 
 M2C_UNK fn_80155844(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((void *) (arg0 + 0x34), 0);
-        fn_80017824((void *) arg0, 0);
+        SlgMsgNode_dtor((void *) (arg0 + 0x34), 0);
+        GnkTask_dtor((void *) arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            GnkTask_Delete((void *) arg0);
         }
     }
     return arg0;
@@ -291,19 +291,19 @@ void fn_801558AC(s32 arg0, s32 arg1) {
 }
 
 /* data (moved from auto_data/data_80402370.c) */
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern void fn_8019A3D0();
 extern void fn_800F0240();
 void *lbl_804023C0[20] = {
-    0, 0, &fn_80155844, &fn_803ABC60,
-    &fn_803ABC64, &fn_80155180, &fn_803ABC6C, &fn_801551D4,
-    &fn_803ABC74, &fn_80155278, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_80155170, 0, 0,
+    0, 0, &fn_80155844, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &fn_80155180, &IzTask_Phase2Post, &fn_801551D4,
+    &IzTask_Phase3Post, &fn_80155278, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &fn_80155170, 0, 0,
     &fn_801558AC, &fn_8019A3D0, &fn_800F0240, 0
 };

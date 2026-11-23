@@ -143,7 +143,7 @@ extern "C" void *__dt__Q34nw4r3snd18SoundArchivePlayerFv(void *p, int flag)
 		{ u8 *m = (u8 *)p + 0x6C; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
 		{ u8 *m = (u8 *)p + 0x44; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
 		if (flag > 0)
-			fn_8000D810(p);
+			GnkDelete(p);
 	}
 	return p;
 }

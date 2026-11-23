@@ -1,8 +1,8 @@
 /* Functions from 0x8035DB80 to 0x8035E494, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Cfg8035DF8C: first parameter of fn_8035E06C */
+/* Cfg8035DF8C: first parameter of HyAttr_SetFlags */
 #define S8035DF8C_MEMBERS \
     u8 p0[0x10]; \
     s32 unk10; \
@@ -42,7 +42,7 @@ typedef struct S8035E080 { S8035E080_MEMBERS } S8035E080;
     u8 p14[0x38]; \
     s8 f4C;
 typedef struct S8035E0A0 { S8035E0A0_MEMBERS } S8035E0A0;
-/* S8035E0C8: first parameter of fn_8035E0C8, fn_8035E150, fn_8035E35C (merged: same object) */
+/* S8035E0C8: first parameter of fn_8035E0C8, fn_8035E150, HyAttr_ApplyFog (merged: same object) */
 #define S8035E0C8_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -133,10 +133,10 @@ struct Slot3Obj : ObjBase {
 #pragma cplusplus reset
 
 Obj804389A0 *fn_8035DB80(Obj804389A0 *arg0) {
-    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK HyBase_ctor(void *, s32);
     extern void *lbl_804389A0[8];
 
-    fn_8035F2E4(arg0, 0);
+    HyBase_ctor(arg0, 0);
     arg0->f10 = ((M2C_UNK *)lbl_804389A0);
     arg0->f0 = 0x47585648;
     arg0->f1C = 1;
@@ -149,13 +149,13 @@ Obj804389A0 *fn_8035DB80(Obj804389A0 *arg0) {
 }
 
 void *fn_8035DBF4(void *arg0, s32 arg1) {
-    M2C_UNK fn_8035F3D4(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK HyBase_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_8035F3D4(arg0, 0);
+        HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -173,10 +173,10 @@ void fn_8035DC50(Obj804389A0 *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80383ED4(s32);
- s32 fn_8035F4A8(void*);
+ s32 HyBase_AllocContainer(void*);
  s32 fn_80383E68(void*,s32,s32,s32);
  void fn_80383F1C(void*,s32);
- M2C_UNK fn_8039FE84(void*);
+ M2C_UNK IzRender_SetModelMtx(void*);
  s32 size;
  u32 v;
  Obj80438A40_f20 *data;
@@ -185,7 +185,7 @@ s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  u32 flags;
  if(((void *)arg0->f3C)!=NULL) return 0;
  size=fn_80383ED4(arg5);
- if(((s32 (*)(void*,s32))fn_8035F4A8)(arg0,size)==0) {
+ if(((s32 (*)(void*,s32))HyBase_AllocContainer)(arg0,size)==0) {
  arg0->f4|=0x40000000; return 0;
  }
  data=((void *)arg0->f20);
@@ -196,7 +196,7 @@ s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  p=(u8*)data+(((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)));
  arg0->f3C= (s32)(p);
  fn_80383F1C(p,size);
- fn_8039FE84((void*)arg2);
+ IzRender_SetModelMtx((void*)arg2);
  result=fn_80383E68(((void *)arg0->f3C),arg1+0x40,arg3,arg4);
  arg0->f48=((Obj80438A40_f3C *)(arg0->f3C))->f8;
  flags=arg0->f4|0x20000000;
@@ -206,10 +206,10 @@ s32 fn_8035DC68(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 }
 
 void *fn_8035DD74(Obj80438980 *arg0) {
-    M2C_UNK fn_8035F2E4(void *, s32);
+    M2C_UNK HyBase_ctor(void *, s32);
     extern void *lbl_80438980[8];
 
-    fn_8035F2E4(arg0, 0);
+    HyBase_ctor(arg0, 0);
     arg0->f10 = ((M2C_UNK *)lbl_80438980);
     arg0->f3C = 0;
     return arg0;
@@ -217,8 +217,8 @@ void *fn_8035DD74(Obj80438980 *arg0) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8035F3D4(void *, s32);
-extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK HyBase_dtor(void *, s32);
+extern "C" M2C_UNK GnkDelete(void *);
 extern "C" void *fn_8035DDBC(Obj80438980 *arg0, s32 arg1) {
     extern void *lbl_80438980[8];
     Slot3Obj *child;
@@ -229,9 +229,9 @@ extern "C" void *fn_8035DDBC(Obj80438980 *arg0, s32 arg1) {
         if (child != NULL) {
             child->slot3();
         }
-        fn_8035F3D4(arg0, 0);
+        HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -240,7 +240,7 @@ extern "C" void *fn_8035DDBC(Obj80438980 *arg0, s32 arg1) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_8035F48C(s32);
+extern "C" void HyBase_Release(s32);
 extern "C" void fn_8035DE44(Obj80438980 *arg0) {
     Slot3Obj *child;
 
@@ -249,14 +249,14 @@ extern "C" void fn_8035DE44(Obj80438980 *arg0) {
         child->slot3();
         arg0->f3C = 0;
     }
-    fn_8035F48C((s32) arg0);
+    HyBase_Release((s32) arg0);
 }
 #pragma pop
 
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" s32 fn_8000D760(s32);
+extern "C" s32 GnkNew(s32);
 
 extern "C" s32 fn_8035DE9C(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Slot3Obj *temp_r9;
@@ -268,7 +268,7 @@ extern "C" s32 fn_8035DE9C(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
     if (temp_r9 != NULL) {
         temp_r9->slot3();
     }
-    var_r3 = (Obj804389A0 *) fn_8000D760(0x50);
+    var_r3 = (Obj804389A0 *) GnkNew(0x50);
     if (var_r3 != NULL) {
         var_r3 = fn_8035DB80(var_r3);
     }
@@ -285,11 +285,11 @@ extern "C" s32 fn_8035DE9C(Obj804389A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
 }
 #pragma pop
 
-s32 fn_8035DF6C(void) {
+s32 HyBase_GetSubType(void) {
     return 0;
 }
 
-s32 fn_8035DF74(T_fn_8035DF74_arg0 *arg0) {
+s32 HyBase_GetType(T_fn_8035DF74_arg0 *arg0) {
     return arg0->f20->fC & 0xF;
 }
 
@@ -301,8 +301,8 @@ void fn_8035DF88(void) {
 
 }
 
-Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
-    void fn_8035E06C(Cfg8035DF8C *arg0, s32 arg1, s32 arg2);
+Cfg8035DF8C *HyAttr_Init(Cfg8035DF8C *arg0) {
+    void HyAttr_SetFlags(Cfg8035DF8C *arg0, s32 arg1, s32 arg2);
 
     arg0->unk42 = 0x7F;
     arg0->unk4C = 3;
@@ -310,7 +310,7 @@ Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
     arg0->unk18 = 0;
     arg0->unk4D = 0;
     arg0->unk10 = 0;
-    fn_8035E06C((Cfg8035DF8C *)arg0, -1, 0);
+    HyAttr_SetFlags((Cfg8035DF8C *)arg0, -1, 0);
     arg0->unk1C = 0.5f;
     arg0->unk20 = -1;
     arg0->unk24 = -65536.0f;
@@ -333,7 +333,7 @@ Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
     return arg0;
 }
 
-void fn_8035E06C(Cfg8035DF8C *arg0, s32 arg1, s32 arg2) { Cfg8035DF8C *obj = arg0;
+void HyAttr_SetFlags(Cfg8035DF8C *arg0, s32 arg1, s32 arg2) { Cfg8035DF8C *obj = arg0;
     obj->unk10 = (s32) (arg2 | (obj->unk10 & arg1));
 }
 
@@ -397,15 +397,15 @@ void fn_8035E150(S8035E0C8 *arg0) {
     }
     fn_8035E0C8(arg0);
 }
-void fn_8035E1D4(T_fn_8035E1D4_arg0 *arg0) {
+void HyAttr_ApplyColorMod(T_fn_8035E1D4_arg0 *arg0) {
 M2C_UNK fn_8039B6E0(M2C_UNK,M2C_UNK);
 M2C_UNK fn_8039B744(s32,M2C_UNK);
 M2C_UNK fn_8039B7C8(s32,M2C_UNK);
-M2C_UNK fn_8039B8B4(M2C_UNK,M2C_UNK);
-M2C_UNK fn_8039BFA8(f32 *);
-M2C_UNK fn_8039BFD8(f32 *);
-M2C_UNK fn_8039C008(f32 *);
-M2C_UNK fn_8039C038(f32 *);
+M2C_UNK IzColorMod_SetFlags(M2C_UNK,M2C_UNK);
+M2C_UNK IzColorMod_SetOverride0(f32 *);
+M2C_UNK IzColorMod_SetOverride2(f32 *);
+M2C_UNK IzColorMod_SetAdd0(f32 *);
+M2C_UNK IzColorMod_SetAdd2(f32 *);
 M2C_UNK fn_8039D364(s32);
 M2C_UNK fn_8039D388(s32);
 M2C_UNK fn_8039D398(f32);
@@ -413,19 +413,19 @@ M2C_UNK fn_8039D3AC(s32);
 
 s32 a,b;
 u32 flags;
-fn_8039B8B4(-0x506,0);
+IzColorMod_SetFlags(-0x506,0);
 flags=arg0->f10;
 if(flags&0x30000023){
 f32 z,y,x,w;
 volatile f32 v[4]; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 w=arg0->fC;x=arg0->f0;y=arg0->f4;z=arg0->f8;
 v[3]=w;v[0]=x;v[1]=y;v[2]=z;
-if(flags&1){fn_8039B8B4(-1,0x100);fn_8039BFD8((f32 *)v);}
-else if(flags&2){fn_8039B8B4(-1,0x400);fn_8039C038((f32 *)v);}
+if(flags&1){IzColorMod_SetFlags(-1,0x100);IzColorMod_SetOverride2((f32 *)v);}
+else if(flags&2){IzColorMod_SetFlags(-1,0x400);IzColorMod_SetAdd2((f32 *)v);}
 flags=arg0->f10;
-if(flags&0x10000000){fn_8039B8B4(-1,1);fn_8039BFA8((f32 *)v);}
-else if(flags&0x20000000){fn_8039B8B4(-1,4);fn_8039C008((f32 *)v);}
-if(arg0->f10&0x20){fn_8039B8B4(-1,1);fn_8039BFA8((f32 *)lbl_803D8778);}
+if(flags&0x10000000){IzColorMod_SetFlags(-1,1);IzColorMod_SetOverride0((f32 *)v);}
+else if(flags&0x20000000){IzColorMod_SetFlags(-1,4);IzColorMod_SetAdd0((f32 *)v);}
+if(arg0->f10&0x20){IzColorMod_SetFlags(-1,1);IzColorMod_SetOverride0((f32 *)lbl_803D8778);}
 }
 flags=arg0->f10;
 b=1;
@@ -439,26 +439,26 @@ fn_8039D398(arg0->f3C);
 fn_8039D3AC((arg0->f10>>22)&1);
 }
 
-void fn_8035E35C(S8035E0C8 *arg0) {
-    void *fn_80372FB4();
-    M2C_UNK fn_8039CEC4();
-    M2C_UNK fn_8039CEDC();
-    M2C_UNK fn_8039CEF4(f32, f32, f32, f32);
-    M2C_UNK fn_8039D0B4(u8, u8, u8);
+void HyAttr_ApplyFog(S8035E0C8 *arg0) {
+    void *HySystem_GetDisplay();
+    M2C_UNK IzFog_Enable();
+    M2C_UNK IzFog_Disable();
+    M2C_UNK IzFog_SetRange(f32, f32, f32, f32);
+    M2C_UNK IzFog_SetColorRGB(u8, u8, u8);
     u32 temp_r0;
     T_fn_8035E35C_temp_r3 *temp_r3;
 
-    temp_r3 = fn_80372FB4();
+    temp_r3 = HySystem_GetDisplay();
     if (arg0->f10 & 0x40) {
         temp_r3->f20 = 1;
-        fn_8039CEC4();
+        IzFog_Enable();
         temp_r0 = arg0->f34;
-        fn_8039D0B4((u8) temp_r0, (u8) (temp_r0 >> 8U), (u8) (temp_r0 >> 0x10U));
-        fn_8039CEF4(arg0->f28, arg0->f24, arg0->f2C, arg0->f30);
+        IzFog_SetColorRGB((u8) temp_r0, (u8) (temp_r0 >> 8U), (u8) (temp_r0 >> 0x10U));
+        IzFog_SetRange(arg0->f28, arg0->f24, arg0->f2C, arg0->f30);
         return;
     }
     temp_r3->f20 = 0;
-    fn_8039CEDC();
+    IzFog_Disable();
 }
 
 void fn_8035E3D8(S8035E3D8 *arg0) {
@@ -480,7 +480,7 @@ void fn_8035E42C(const T_fn_8035E42C_arg0 *arg0) {
     fn_8039D3AC((arg0->f10 >> 22) & 1);
 }
 
-s32 fn_8035E470(void) {
+s32 HySetNodeCallback(void) {
     M2C_UNK fn_80388B9C();
     fn_80388B9C();
     return 1;
@@ -491,9 +491,9 @@ s32 fn_8035E470(void) {
 #pragma force_active on
 void *lbl_80438980[8] = {
     0, 0, &fn_8035DDBC, &fn_8035DF88,
-    &fn_8035DF84, &fn_8035DE44, &fn_8035DF74, &fn_8035DF6C
+    &fn_8035DF84, &fn_8035DE44, &HyBase_GetType, &HyBase_GetSubType
 };  /* 0x80438980 size 0x20 */
 void *lbl_804389A0[8] = {
     0, 0, &fn_8035DBF4, &fn_8035DC4C,
-    &fn_8035DC50, &fn_8035F48C, &fn_8035DF74, &fn_8035DF6C
+    &fn_8035DC50, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };  /* 0x804389A0 size 0x20 */

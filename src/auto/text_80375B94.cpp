@@ -29,7 +29,7 @@ typedef struct Obj804393E8 { Obj804393E8_MEMBERS } Obj804393E8;
 /* pointee structs (pointer analysis, s58) */
 
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK IzWarning(void *, ...);
 
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
@@ -37,7 +37,7 @@ typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flag
    uses the order the code first names each object). */
 u8 lbl_80510450[0x100];
 u8 lbl_80510550[0x100];
-Init75B94 lbl_80510650; /* the parameters fn_80375B94 was initialised with */
+Init75B94 lbl_80510650; /* the parameters IzAdxInit was initialised with */
 #pragma force_active reset
 #define init75B94 lbl_80510650
 /* this file's messages (.rodata 0x803D9ED8) */
@@ -73,31 +73,31 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-void fn_8037D0E8(s32, s32);
+void IzFree(s32, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-extern u8 lbl_80439320[];
+extern u8 HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
+void *IzMalloc(s32,s32);
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 fn_80375B94(Init75B94 *arg0,s32 arg1) {
-void *fn_8000D760(s32); void *fn_80375F08(Obj804393E8 *); M2C_UNK fn_8037EEDC(void *,s32,s32);
-M2C_UNK fn_80379EB8(void *,...); M2C_UNK strcpy(void *,s32);
-void fn_803814D0(void *,s32,s32,s32); void ADXT_Init(void); void fn_80375EE8(void *,s32); void fn_80249358(void (*)(void *,s32),s32); void fn_8022FEB0(s32);
-void *fn_8037CF7C(s32,s32); void fn_8028C410(void *); void fn_80229AA0(s32); void fn_803760F8(void);
+s32 IzAdxInit(Init75B94 *arg0,s32 arg1) {
+void *GnkNew(s32); void *fn_80375F08(Obj804393E8 *); M2C_UNK IzMemSet(void *,s32,s32);
+M2C_UNK IzWarning(void *,...); M2C_UNK strcpy(void *,s32);
+void fn_803814D0(void *,s32,s32,s32); void ADXT_Init(void); void IzAdxError(void *,s32); void fn_80249358(void (*)(void *,s32),s32); void fn_8022FEB0(s32);
+void *IzMalloc(s32,s32); void fn_8028C410(void *); void fn_80229AA0(s32); void fn_803760F8(void);
 struct {s32 n,m,k; void *memory;} cfg;
 
 char *a=0,*b=0;
 Obj804393E8 *obj;
 s32 n,m,k;
 if(!arg0) return 0;
-if(lbl_80570A58) {fn_80379EB8((char *)lbl_803D9ED8.already); return 1;}
-fn_8037EEDC(&init75B94,0,0x20); fn_8037EEDC(lbl_80510450,0,0x100); fn_8037EEDC(lbl_80510550,0,0x100);
+if(lbl_80570A58) {IzWarning((char *)lbl_803D9ED8.already); return 1;}
+IzMemSet(&init75B94,0,0x20); IzMemSet(lbl_80510450,0,0x100); IzMemSet(lbl_80510550,0,0x100);
 lbl_80570A64=0; lbl_80570A68=0;
-obj=(Obj804393E8 *)fn_8000D760(0x1C); if(obj) obj=(Obj804393E8 *)fn_80375F08(obj); lbl_80570A60=obj;
+obj=(Obj804393E8 *)GnkNew(0x1C); if(obj) obj=(Obj804393E8 *)fn_80375F08(obj); lbl_80570A60=obj;
 init75B94.a=arg0->a;
 init75B94.b=arg0->b;
 init75B94.enabled=arg0->enabled;
@@ -108,12 +108,12 @@ init75B94.k=arg0->k;
 init75B94.flags=arg0->flags;
 if(arg0->a) {strcpy((char *)lbl_80510450,(s32)arg0->a); a=(char *)lbl_80510450;}
 if(arg0->b) {strcpy((char *)lbl_80510550,(s32)arg0->b); b=(char *)lbl_80510550;}
-fn_803814D0(a,(s32)b,arg1,arg0->flags); ADXT_Init(); fn_80249358(fn_80375EE8,0); fn_8022FEB0(-1);
+fn_803814D0(a,(s32)b,arg1,arg0->flags); ADXT_Init(); fn_80249358(IzAdxError,0); fn_8022FEB0(-1);
 if(arg0->enabled) {
 n=arg0->n; cfg.n=n; m=arg0->m; cfg.m=m; k=arg0->k; cfg.k=k;
 if(arg0->memory) {cfg.memory=arg0->memory; lbl_80570A5C=1;}
-else {lbl_80570A5C=0; cfg.memory=fn_8037CF7C(0x10D0+(n+1)*60+m*(k*48+76),0);
-if(!cfg.memory) {fn_80379EB8((char *)lbl_803D9ED8.noRofsWork); return 0;}
+else {lbl_80570A5C=0; cfg.memory=IzMalloc(0x10D0+(n+1)*60+m*(k*48+76),0);
+if(!cfg.memory) {IzWarning((char *)lbl_803D9ED8.noRofsWork); return 0;}
 init75B94.memory=cfg.memory;
 }
 fn_8028C410(&cfg); fn_80229AA0(0);
@@ -128,7 +128,7 @@ void fn_80249608(void);
 void fn_80229AB8(void);
 void fn_8028B574(void);
 
-void fn_80375DD0(void) {
+void IzAdxFinish(void) {
     if (lbl_80570A58 != 0) {
         ADXT_Finish();
         if (lbl_8056FAC0 != 0) {
@@ -138,7 +138,7 @@ void fn_80375DD0(void) {
             fn_80229AB8();
             fn_8028B574();
             if (lbl_80570A5C == 0) {
-                fn_8037D0E8((s32)lbl_80510650.memory, 0);
+                IzFree((s32)lbl_80510650.memory, 0);
             }
         }
         lbl_80570A58 = 0;
@@ -184,11 +184,11 @@ s32 fn_80375EE0(void) {
     return lbl_80570A64;
 }
 
-void fn_80375EE8(void *arg0, s32 arg1) {
-    M2C_UNK fn_80379EB8(void *, ...);
+void IzAdxError(void *arg0, s32 arg1) {
+    M2C_UNK IzWarning(void *, ...);
 
     if (arg1 != 0) {
-        fn_80379EB8((char *)lbl_803D9ED8.error);
+        IzWarning((char *)lbl_803D9ED8.error);
     }
 }
 
@@ -205,41 +205,41 @@ void *fn_80375F08(Obj804393E8 *arg0) {
 }
 
 void *fn_80375F40(Obj804393E8 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     extern void * lbl_804393E8[];
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
     T80376020_temp_r3 *p;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_804393E8;
         while ((p = (T80376020_temp_r3 *)arg0->f18) != NULL) {
             arg0->f18 = p->f8;
-            fn_8000D810(p);
+            GnkDelete(p);
         }
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 void fn_80375FD8(S80375FD8 *arg0) {
-    void fn_803763D4(void *);
+    void IzAfsPartitionCheck(void *);
     T80376098_var_r5 *p;
 
     for (p = arg0->f18; p != NULL; p = p->f8) {
         if (p->f0 != NULL) {
-            fn_803763D4(p->f0);
+            IzAfsPartitionCheck(p->f0);
         }
     }
 }
 
 s32 fn_80376020(Obj804393E8 *arg0, s32 arg1) {
-    void *fn_8000D760(M2C_UNK);
+    void *GnkNew(M2C_UNK);
     s32 temp_r0;
     s32 temp_r0_2;
     s32 var_r3;
@@ -247,7 +247,7 @@ s32 fn_80376020(Obj804393E8 *arg0, s32 arg1) {
 
     var_r3 = 0;
     if (arg1 != 0) {
-        temp_r3 = (T80376020_temp_r3 *)fn_8000D760(0xC);
+        temp_r3 = (T80376020_temp_r3 *)GnkNew(0xC);
         temp_r3->f0 = arg1;
         temp_r3->f8 = arg0->f18;
         temp_r0 = ((s32)arg0->f14);
@@ -264,7 +264,7 @@ s32 fn_80376020(Obj804393E8 *arg0, s32 arg1) {
 }
 
 void fn_80376098(S80375FD8 *arg0, void *arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     T80376098_var_r5 *var_r5;
     T80376098_var_r5 *var_r6;
 
@@ -278,7 +278,7 @@ void fn_80376098(S80375FD8 *arg0, void *arg1) {
                 } else {
                     arg0->f18 = (T80376098_var_r5 *)NULL;
                 }
-                fn_8000D810(var_r6);
+                GnkDelete(var_r6);
                 return;
             }
             var_r5 = var_r6;
@@ -303,9 +303,9 @@ void fn_803760F8(void) {
     lbl_80570A78 = 0;
 }
 
-void fn_803763D4(void *arg0);
+void IzAfsPartitionCheck(void *arg0);
 
-M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 
 void fn_803814D0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 

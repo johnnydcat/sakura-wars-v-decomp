@@ -47,7 +47,7 @@ f32 CalcVolumeRatio__Q44nw4r3snd6detail4UtilFf(f32);
 f32 CalcPanRatio__Q44nw4r3snd6detail4UtilFfRCQ54nw4r3snd6detail4Util7PanInfo(f32, const nw4r::snd::detail::Util::PanInfo &);
 f32 CalcSurroundPanRatio__Q44nw4r3snd6detail4UtilFfRCQ54nw4r3snd6detail4Util7PanInfo(f32, const nw4r::snd::detail::Util::PanInfo &);
 u16 CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(f32);
-void fn_8000D810(void *);
+void GnkDelete(void *);
 }
 namespace nw4r { namespace snd { namespace detail {
 inline VoiceManager &VoiceManager::GetInstance() { return GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(); }
@@ -57,8 +57,8 @@ inline AxManager &AxManager::GetInstance() { return GetInstance__Q44nw4r3snd6det
 inline f32 AxManager::GetOutputVolume() const { return GetOutputVolume__Q44nw4r3snd6detail9AxManagerCFv(this); }
 inline OutputMode AxManager::GetOutputMode() { return GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(this); }
 }}} // namespace nw4r::snd::detail
-/* the game's operator delete is fn_8000D810 */
-inline void operator delete(void *p) { fn_8000D810(p); }
+/* the game's operator delete is GnkDelete */
+inline void operator delete(void *p) { GnkDelete(p); }
 
 /*******************************************************************************
  * local function declarations

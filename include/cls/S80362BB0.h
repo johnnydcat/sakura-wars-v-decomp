@@ -36,7 +36,7 @@ typedef struct S80362BB0_f180 S80362BB0_f180;
     u8 p0[0xC]; \
     void *fC;
 struct S80362BB0_f180 { S80362BB0_f180_MEMBERS };
-/* S80362BB0: first parameter of fn_80362BB0 */
+/* S80362BB0: first parameter of HyEnv_CommitAttr */
 #define S80362BB0_MEMBERS \
     u8 p0[0x14]; \
     f32 f14; \

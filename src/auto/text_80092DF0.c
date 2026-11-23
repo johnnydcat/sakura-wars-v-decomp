@@ -5,9 +5,9 @@
 #include "cls/Obj804074E0.h"
 #include "cls/Obj80407660.h"
 #include "cls/Obj8040A4D0.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T80093B40_arg1: object behind fn_80093B40:arg1 (inferred from its accesses, s51) */
+/* T80093B40_arg1: object behind MrsMsg_Copy:arg1 (inferred from its accesses, s51) */
 #define T80093B40_arg1_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -22,7 +22,7 @@
     s32 f28; \
     s32 f2C;
 typedef struct T80093B40_arg1 { T80093B40_arg1_MEMBERS } T80093B40_arg1;
-/* T80093E54_entry: object behind fn_80093E54:entry (inferred from its accesses, s51) */
+/* T80093E54_entry: object behind MrsUnit_Phase1Pre:entry (inferred from its accesses, s51) */
 #define T80093E54_entry_MEMBERS \
     u8 p0[0x4]; \
     s8 *f4; \
@@ -30,14 +30,14 @@ typedef struct T80093B40_arg1 { T80093B40_arg1_MEMBERS } T80093B40_arg1;
     s32 fC; \
     u32 f10;
 typedef struct T80093E54_entry { T80093E54_entry_MEMBERS } T80093E54_entry;
-/* T8009429C_arg0: object behind fn_8009429C:arg0, fn_80095118:arg0 (inferred from its accesses, s51) */
+/* T8009429C_arg0: object behind MrsUnit_SetResult:arg0, MrsUnit_DefaultCommand:arg0 (inferred from its accesses, s51) */
 #define T8009429C_arg0_MEMBERS \
     u8 p0[0x80]; \
     s32 f80; \
     u8 p84[0xC]; \
     u8 f90;
 typedef struct T8009429C_arg0 { T8009429C_arg0_MEMBERS } T8009429C_arg0;
-/* T800951E0_arg1: object behind fn_800951E0:arg1 (inferred from its accesses, s51) */
+/* T800951E0_arg1: object behind MrsUnit_AttachMessage:arg1 (inferred from its accesses, s51) */
 #define T800951E0_arg1_MEMBERS \
     u8 p0[0x30]; \
     S800951E0 *f30; \
@@ -46,20 +46,20 @@ typedef struct T8009429C_arg0 { T8009429C_arg0_MEMBERS } T8009429C_arg0;
     u8 p3C[0x4]; \
     u8 f40;
 typedef struct T800951E0_arg1 { T800951E0_arg1_MEMBERS } T800951E0_arg1;
-/* T80095428_prev: object behind fn_80093760:obj, fn_80093D04:next, fn_80093D04:p, fn_80093E54:handlerWord (+10 more) (inferred from its accesses, s51) */
+/* T80095428_prev: object behind MrsPalette_SaveHsl:obj, MrsUnit_dtor:next, MrsUnit_dtor:p, MrsUnit_Phase1Pre:handlerWord (+10 more) (inferred from its accesses, s51) */
 #define T80095428_prev_MEMBERS \
     u32 f0; \
     struct T80095428_prev *f4; \
     s32 f8; \
     u8 pC[0x20]; \
     u32 f2C; \
-    struct Obj803E94F0 *f30; \
+    struct MrsFace *f30; \
     u8 p34[0x4]; \
     struct T80095428_prev *f38; \
     void *f3C; \
     u8 f40;
 typedef struct T80095428_prev { T80095428_prev_MEMBERS } T80095428_prev;
-/* S800930F8: first parameter of fn_800930F8, fn_80093760 */
+/* S800930F8: first parameter of MrsPalette_Apply, MrsPalette_SaveHsl */
 #define S800930F8_MEMBERS \
     u8 p0[0x4]; \
     u8 f4[0x10]; \
@@ -72,7 +72,7 @@ typedef struct T80095428_prev { T80095428_prev_MEMBERS } T80095428_prev;
     f32 f2C; \
     f32 f30;
 typedef struct S800930F8 { S800930F8_MEMBERS } S800930F8;
-/* S80093A40: first parameter of fn_80093A40 */
+/* S80093A40: first parameter of MrsMsg_Init */
 #define S80093A40_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
@@ -92,7 +92,7 @@ typedef struct S800930F8 { S800930F8_MEMBERS } S800930F8;
     s32 f3C; \
     u8 f40;
 typedef struct S80093A40 { S80093A40_MEMBERS } S80093A40;
-/* S80093ACC: first parameter of fn_80093ACC, fn_80093B40 */
+/* S80093ACC: first parameter of MrsMsg_ctorCopy, MrsMsg_Copy */
 #define S80093ACC_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -112,8 +112,8 @@ typedef struct S80093A40 { S80093A40_MEMBERS } S80093A40;
     T80095428_prev *f3C; \
     s8 f40;
 typedef struct S80093ACC { S80093ACC_MEMBERS } S80093ACC;
-/* Obj803EAB08_f60: first parameter of fn_80093BC4 */
-#define Obj803EAB08_f60_MEMBERS \
+/* MrsUnit_f60: first parameter of MrsMsg_dtor */
+#define MrsUnit_f60_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8; \
@@ -131,16 +131,16 @@ typedef struct S80093ACC { S80093ACC_MEMBERS } S80093ACC;
     void *f38; \
     u8 *f3C; \
     u8 f40;
-typedef struct Obj803EAB08_f60 { Obj803EAB08_f60_MEMBERS } Obj803EAB08_f60;
-/* Obj803EAA64: vtable lbl_803EAA64 (auto/text_80092DF0.c); ctor/dtor fn_80092DF0; alloc size 0x334 */
-#define Obj803EAA64_MEMBERS \
+typedef struct MrsUnit_f60 { MrsUnit_f60_MEMBERS } MrsUnit_f60;
+/* MrsPalette: vtable MrsPalette_vtbl (auto/text_80092DF0.c); ctor/dtor MrsPalette_ctor; alloc size 0x334 */
+#define MrsPalette_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
     s32 fC; \
     u8 *f10; \
     s32 f14;
-typedef struct Obj803EAA64 { Obj803EAA64_MEMBERS } Obj803EAA64;
+typedef struct MrsPalette { MrsPalette_MEMBERS } MrsPalette;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_AssignEvent80093760_obj T_AssignEvent80093760_obj;
 typedef struct T_fn_80092E80_dst T_fn_80092E80_dst;
@@ -180,14 +180,14 @@ typedef struct Value80093760 {
     union { s32 i; f32 f; } value;
     s32 type;
 } Value80093760;
-void fn_8037D0E8(void *, s32);
+void IzFree(void *, s32);
 static inline void AssignEvent80093760(Event80093760 *node, Value80093760 *value) {
     T_AssignEvent80093760_obj *obj;
     node->unk4 = 0;
     node->unk10 = value->type;
     node->unkC = value->value.i;
     obj = node->str;
-    if (obj && --obj->f8==0) fn_8037D0E8(obj,0);
+    if (obj && --obj->f8==0) IzFree(obj,0);
     obj = value->obj;
     if (obj) obj->f8++;
     node->str = obj;
@@ -196,64 +196,64 @@ static inline void ReleaseValue80093760(Value80093760 *value) {
     T_AssignEvent80093760_obj *obj;
     if (value != NULL) {
         obj = value->obj;
-        if (obj && --obj->f8 == 0) fn_8037D0E8(obj, 0);
+        if (obj && --obj->f8 == 0) IzFree(obj, 0);
     }
 }
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
-void fn_80092DF0(Obj803EAA64 *arg0) {
-    extern void *lbl_803EAA64[];
+void MrsPalette_ctor(MrsPalette *arg0) {
+    extern void *MrsPalette_vtbl[];
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = (u8 *)lbl_803EAA64;
+    arg0->f10 = (u8 *)MrsPalette_vtbl;
     arg0->f14 = 0;
 }
 
-void *fn_80092E20(Obj803DF4E0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803DF4E0[];
+void *MrsPalette_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80093B40(S80093ACC *, T80093B40_arg1 *);
+void MrsMsg_Copy(S80093ACC *, T80093B40_arg1 *);
 
-s32 fn_80094D18(Obj8040A078 *arg0);
+s32 MrsUnit_IsWaiting(AdvFace *arg0);
 
-void fn_80095144(Obj803E94F0 *arg0, T80095428_prev *arg1, s32 arg2);
+void MrsUnit_AddWaitMessage(MrsFace *arg0, T80095428_prev *arg1, s32 arg2);
 
-void fn_8009518C(Obj803EAB08 *arg0, s32 arg1);
+void MrsUnit_AddCommandTable(MrsUnit *arg0, s32 arg1);
 
-void * fn_800952A0(s32 arg0);
+void * MrsMsg_New(s32 arg0);
 
-u32 * fn_800952F8(Obj8040A078 *arg0, u32 *arg1, u32 arg2);
-void fn_80095324(Obj803EAB08 *arg0);
+u32 * MrsUnit_FindCommand(AdvFace *arg0, u32 *arg1, u32 arg2);
+void MrsUnit_InitMembers(MrsUnit *arg0);
 
-void fn_8009536C(Obj803EAB08 *arg0);
+void MrsUnit_ClearMessages(MrsUnit *arg0);
 
-void fn_80095428(Obj803E94F0 *arg0, T80095428_prev *arg1);
+void MrsUnit_RemoveWaitMessage(MrsFace *arg0, T80095428_prev *arg1);
 
-void fn_80095484(u8 *arg0, u8 *arg1);
+void MrsUnit_RemoveQueuedMessage(u8 *arg0, u8 *arg1);
 
 /* ---- functions from auto/text_80092E80.c (same original file: merged) ---- */
 #include "common.h"
 
 void fn_80092E80(s32 arg0,T_fn_80093988_p *arg1) {
-void *fn_8037EDD0(void *,const void *,u32);
-void *fn_8037EEDC(void *,s32,u32);
+void *IzMemCopy(void *,const void *,u32);
+void *IzMemSet(void *,s32,u32);
 f64 pow(f32,f32);
 
 T_fn_80092E80_dst *dst=(T_fn_80092E80_dst*)arg0;
@@ -262,7 +262,7 @@ s32 count;
 s32 channel,i;
 T_fn_80093988_p *src =arg1;
 f32 exponent,gain,value;
-fn_8037EDD0(&dst->params,src,0x20);
+IzMemCopy(&dst->params,src,0x20);
 switch(src->type) {
 case 1:
 for(channel=0;channel<3;channel++) {
@@ -283,7 +283,7 @@ for(i=0;i<256;i++) dst->table[channel][i]=255-i;
 } break;
 case 4:
 for(count=0;count<3;count++) {
-fn_8037EEDC(dst->table[count],(u8)(s32)dst->params.exponent[count],256);
+IzMemSet(dst->table[count],(u8)(s32)dst->params.exponent[count],256);
 }
 break;
 }
@@ -293,18 +293,18 @@ break;
 #pragma push
 #pragma opt_propagation off
 
-void fn_800930F8(S800930F8 *arg0, u32 *dst, const u32 *src, s32 n) {
-    void *fn_8037EDD0(void *, const void *, u32);
+void MrsPalette_Apply(S800930F8 *arg0, u32 *dst, const u32 *src, s32 n) {
+    void *IzMemCopy(void *, const void *, u32);
     s32 __cvt_fp2unsigned(f32);
-    void fn_8000ED4C(const char *, ...);
+    void GnkErrorf(const char *, ...);
     extern char lbl_803EAA48[];
     u32 kg, kr, kb, ka;
 
     switch (arg0->f14) {
     default:
-        fn_8000ED4C(lbl_803EAA48);
+        GnkErrorf(lbl_803EAA48);
     case 0:
-        fn_8037EDD0(dst, src, n * 4);
+        IzMemCopy(dst, src, n * 4);
         break;
     case 3: {
         u32 c;
@@ -401,10 +401,10 @@ void fn_800930F8(S800930F8 *arg0, u32 *dst, const u32 *src, s32 n) {
 #pragma pop
 #pragma opt_unroll_loops reset
 
-void fn_80093760(S800930F8 *arg0,void *arg1) {
-Event80093760 *fn_803AF448(void *);
-void fn_8037D0E8(void *,s32);
-void *fn_803ACD98(void *,s8 *,s32,s32);
+void MrsPalette_SaveHsl(S800930F8 *arg0,void *arg1) {
+Event80093760 *IzHslElement_AddChild(void *);
+void IzFree(void *,s32);
+void *IzStringRep_Create(void *,s8 *,s32,s32);
 s32 strlen(const char *);
 extern s8 lbl_8056F430[8];
 Value80093760 a,b;
@@ -413,24 +413,24 @@ T80095428_prev *obj;
 s8 *str;
 Value80093760 *value;
 s32 len,i;
-root=fn_803AF448(arg1);
+root=IzHslElement_AddChild(arg1);
 root->unk4=1;root->unk10=2;
 str=lbl_8056F430;
 obj=root->str;
-if(obj && --obj->f8==0) fn_8037D0E8(obj,0);
+if(obj && --obj->f8==0) IzFree(obj,0);
 if(str && *str) {
 len=strlen((char *)str);
 if(!str || len<=0) obj=NULL;
-else obj=fn_803ACD98(&root->str,str,len,0);
+else obj=IzStringRep_Create(&root->str,str,len,0);
 root->str=obj;
 } else root->str=NULL;
-node=fn_803AF448(root);
+node=IzHslElement_AddChild(root);
 a.value.i=arg0->f14;a.obj=NULL;a.type=0;
 AssignEvent80093760(node,&a);
 ReleaseValue80093760(&a);
 value=&b;
 for(i=0;i<7;i++) {
-node=fn_803AF448(root);
+node=IzHslElement_AddChild(root);
 b.value.f=arg0->f18;b.obj=NULL;b.type=1;
 AssignEvent80093760(node,&b);
 ReleaseValue80093760(value);
@@ -445,9 +445,9 @@ void fn_80093988(s32 arg0, s32 arg1) {
         struct { s32 hi; f32 lo; } f;
     } Word;
     void fn_80092E80(s32, T_fn_80093988_p *);
-    u64 fn_803AD394(Word *);
-    u64 fn_803AD5E0(s32, s32);
-    u64 fn_803AD7F8(Word *);
+    u64 IzHslNode_GetValue(Word *);
+    u64 IzHslNode_GetChild(s32, s32);
+    u64 IzHslNode_GetNext(Word *);
     s32 buf[8];
     Word x;
     Word t1;
@@ -457,21 +457,21 @@ void fn_80093988(s32 arg0, s32 arg1) {
     f32 *p;
     s32 i;
 
-    t1.v = fn_803AD5E0(arg1, 0);
+    t1.v = IzHslNode_GetChild(arg1, 0);
     x = t1;
-    t2.v = fn_803AD394(&x);
+    t2.v = IzHslNode_GetValue(&x);
     buf[0] = t2.i.lo;
     p = (f32 *) buf;
     for (i = 0; i < 7; i++) {
-        t3.v = fn_803AD7F8(&x);
+        t3.v = IzHslNode_GetNext(&x);
         x = t3;
-        t4.v = fn_803AD394(&x);
+        t4.v = IzHslNode_GetValue(&x);
         *++p = t4.f.lo;
     }
     fn_80092E80(arg0, (T_fn_80093988_p *)buf);
 }
 
-M2C_UNK fn_80093A40(S80093A40 *arg0) {
+M2C_UNK MrsMsg_Init(S80093A40 *arg0) {
     struct {
         s32 id;
         s32 count;
@@ -503,7 +503,7 @@ M2C_UNK fn_80093A40(S80093A40 *arg0) {
     arg0->f40 = 0;
 }
 
-void *fn_80093ACC(S80093ACC *arg0, T80093B40_arg1 *arg1) {
+void *MrsMsg_ctorCopy(S80093ACC *arg0, T80093B40_arg1 *arg1) {
     struct {
         s32 id;
         s32 count;
@@ -516,11 +516,11 @@ void *fn_80093ACC(S80093ACC *arg0, T80093B40_arg1 *arg1) {
         *p = 0;
     }
     arg0->f2C = 0;
-    fn_80093B40(arg0, arg1);
+    MrsMsg_Copy(arg0, arg1);
     return arg0;
 }
 
-void fn_80093B40(S80093ACC *arg0, T80093B40_arg1 *arg1) {
+void MrsMsg_Copy(S80093ACC *arg0, T80093B40_arg1 *arg1) {
     if (arg0 != ((void *)arg1)) {
         arg0->f0 = (s32) arg1->f0;
         arg0->f4 = (s32) arg1->f4;
@@ -542,74 +542,74 @@ void fn_80093B40(S80093ACC *arg0, T80093B40_arg1 *arg1) {
     }
 }
 
-M2C_UNK fn_80093BC4(Obj803EAB08_f60 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    void fn_80095428(Obj803E94F0 *, T80095428_prev *);
-    void fn_80095484(u8 *, u8 *);
+M2C_UNK MrsMsg_dtor(MrsUnit_f60 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    void MrsUnit_RemoveWaitMessage(MrsFace *, T80095428_prev *);
+    void MrsUnit_RemoveQueuedMessage(u8 *, u8 *);
 
     if (arg0 != NULL) {
         if (arg0->f30 != NULL) {
-            fn_80095428(arg0->f30, (T80095428_prev *)arg0);
+            MrsUnit_RemoveWaitMessage(arg0->f30, (T80095428_prev *)arg0);
         }
         if (((u8 *)arg0->f34) != NULL) {
-            fn_80095484(((u8 *)arg0->f34), (u8 *) arg0);
+            MrsUnit_RemoveQueuedMessage(((u8 *)arg0->f34), (u8 *) arg0);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
-void *fn_80093C3C(Obj803EAB08 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
-    M2C_UNK fn_803AD26C(void *);
-    void fn_80095324(Obj803EAB08 *);
-    void fn_8009518C(Obj803EAB08 *, s32);
-    extern void *lbl_803EAB08[];
-    extern void *lbl_803EAA70[];
+void *MrsUnit_ctor(MrsUnit *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    M2C_UNK IzHslNode_Init(void *);
+    void MrsUnit_InitMembers(MrsUnit *);
+    void MrsUnit_AddCommandTable(MrsUnit *, s32);
+    extern void *MrsUnit_vtbl[];
+    extern void *MrsUnit_CommandTable[];
     struct {
         u8 pad[0x3C];
         u32 f[7];
     } *s = ((void *)arg0);
     u32 *p;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EAB08;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = MrsUnit_vtbl;
     arg0->f38 = 0;
     for (p = s->f; p < s->f + 7; p++) {
         *p = 0;
     }
     arg0->f7C = 0;
     arg0->f80 = 0;
-    fn_803AD26C(arg0->f88);
+    IzHslNode_Init(arg0->f88);
     arg0->f0 = 0x544E554D;
-    fn_80095324(arg0);
+    MrsUnit_InitMembers(arg0);
     arg0->f6C = 0;
     arg0->f84 = arg2;
-    fn_8009518C(arg0, (s32)lbl_803EAA70);
+    MrsUnit_AddCommandTable(arg0, (s32)MrsUnit_CommandTable);
     return arg0;
 }
 
-void *fn_80093D04(Obj803EAB08 *arg0, s32 arg1) {
-    void fn_8009536C(Obj803EAB08 *);
-    M2C_UNK fn_8000D810(void *);
-    void fn_8037D0E8(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    extern void *lbl_803EAB08[];
+void *MrsUnit_dtor(MrsUnit *arg0, s32 arg1) {
+    void MrsUnit_ClearMessages(MrsUnit *);
+    M2C_UNK GnkDelete(void *);
+    void IzFree(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    extern void *MrsUnit_vtbl[];
     s32 temp_r0;
     T80095428_prev *temp_r3;
     T80095428_prev *next;
     T80095428_prev *p;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EAB08;
-        fn_8009536C(arg0);
+        arg0->f10 = MrsUnit_vtbl;
+        MrsUnit_ClearMessages(arg0);
         p = arg0->f6C;
         while (p != NULL) {
             next = p->f4;
-            fn_8000D810(p);
+            GnkDelete(p);
             p = next;
         }
         if ((&arg0->f7C != NULL) && (arg0->f7C != NULL)) {
@@ -617,24 +617,24 @@ void *fn_80093D04(Obj803EAB08 *arg0, s32 arg1) {
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
-                fn_8037D0E8(temp_r3, 0);
+                IzFree(temp_r3, 0);
             }
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80093DC0(Obj8040A078 *arg0, s32 arg1) {
-    M2C_UNK fn_8000ECA8(const char *, ...);
-    s32 fn_80094D18(Obj8040A078 *);
+void MrsUnit_PrintStatus(AdvFace *arg0, s32 arg1) {
+    M2C_UNK GnkPrintf(const char *, ...);
+    s32 MrsUnit_IsWaiting(AdvFace *);
     extern const char lbl_803EAAC0[24];
     extern const char lbl_8056F454[5];
     extern const char lbl_8056F45C[5];
-    extern char *lbl_8056FC10;
+    extern char *gIzEmptyString;
     char *name;
     char *entry;
 
@@ -643,9 +643,9 @@ void fn_80093DC0(Obj8040A078 *arg0, s32 arg1) {
         if (entry != NULL) {
             name = entry + 0xC;
         } else {
-            name = lbl_8056FC10;
+            name = gIzEmptyString;
         }
-        fn_8000ECA8(lbl_803EAAC0, arg1, name, arg0->f58, fn_80094D18(arg0) != 0 ? lbl_8056F454 : lbl_8056F45C);
+        GnkPrintf(lbl_803EAAC0, arg1, name, arg0->f58, MrsUnit_IsWaiting(arg0) != 0 ? lbl_8056F454 : lbl_8056F45C);
     }
 }
 
@@ -655,19 +655,19 @@ typedef struct V_fn_80093E54_arg0_f64 {
     u8 p0[0x4];
     u32 f4;
 } V_fn_80093E54_arg0_f64;
-void fn_80093E54(void *self) {
+void MrsUnit_Phase1Pre(void *self) {
     T80095428_prev *vT80095428_prev; V_fn_80093E54_arg0_f64 *vV_fn_80093E54_arg0_f64;
-s32 fn_80094D18(Obj8040A078 *);
-void *fn_800952A0(s32);
-u32 *fn_800952F8(Obj8040A078 *,u32*,u32);
-void fn_80095484(u8*,u8*);
-void fn_8000ED4C(const char*,...);
-void *fn_803ACD98(void*,s8*,s32,s32);
+s32 MrsUnit_IsWaiting(AdvFace *);
+void *MrsMsg_New(s32);
+u32 *MrsUnit_FindCommand(AdvFace *,u32*,u32);
+void MrsUnit_RemoveQueuedMessage(u8*,u8*);
+void GnkErrorf(const char*,...);
+void *IzStringRep_Create(void*,s8*,s32,s32);
 s32 strlen(const char*);
 struct { s8 *p; } str;
-Obj803EAB08_f60 *node;
-Obj803EAB08_f60 *walk;
-Obj8040A078 *arg0 = self;
+MrsUnit_f60 *node;
+MrsUnit_f60 *walk;
+AdvFace *arg0 = self;
 T80093E54_entry *entry;
 u32 stateFlags;
 s32 handlerWord;
@@ -675,7 +675,7 @@ u32 type;
 s32 len;
 T80095428_prev *obj;
 u8 flags;
-if(fn_80094D18(arg0))return;
+if(MrsUnit_IsWaiting(arg0))return;
 switch (arg0->f5C) {
 case 0: idle:
 for(;;){
@@ -686,11 +686,11 @@ stateFlags&=0x7fffffff;
 arg0->f4=stateFlags;
 if(!node)return;
 if(node->f0!=2)break;
-fn_80095484(((u8 *)arg0),((u8 *)node));
-if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))fn_80093BC4(node,1);
+MrsUnit_RemoveQueuedMessage(((u8 *)arg0),((u8 *)node));
+if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))MrsMsg_dtor(node,1);
 }
 if(node->f0!=1){
-node=(Obj803EAB08_f60 *)fn_800952A0((s32)self);
+node=(MrsUnit_f60 *)MrsMsg_New((s32)self);
 node->f3C=(unsigned char *)arg0->f60;
 arg0->f60=node;
 }
@@ -704,21 +704,21 @@ stateFlags&=0x7fffffff;
 arg0->f4=stateFlags;
 if(!node)return;
 if(node->f0!=1)break;
-fn_80095484(((u8 *)arg0),((u8 *)node));
-if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))fn_80093BC4(node,1);
+MrsUnit_RemoveQueuedMessage(((u8 *)arg0),((u8 *)node));
+if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))MrsMsg_dtor(node,1);
 }
 lookup:
 walk=arg0->f6C;
 entry=0;
 while(walk && !entry){
-entry=(T80093E54_entry *)fn_800952F8(arg0,((u32 *)walk->f0),arg0->f60->f0);
-walk=(Obj803EAB08_f60 *)(((u8 *)walk->f4));
+entry=(T80093E54_entry *)MrsUnit_FindCommand(arg0,((u32 *)walk->f0),arg0->f60->f0);
+walk=(MrsUnit_f60 *)(((u8 *)walk->f4));
 }
 if(!entry){
-fn_8000ED4C((char*)lbl_803EAAD8);
+GnkErrorf((char*)lbl_803EAAD8);
 walk=arg0->f60;
-fn_80095484(((u8 *)arg0),((u8 *)walk));
-if(walk->f34==0 && !(walk->f40&0x80) && !(walk->f40&0x10))fn_80093BC4(walk,1);
+MrsUnit_RemoveQueuedMessage(((u8 *)arg0),((u8 *)walk));
+if(walk->f34==0 && !(walk->f40&0x80) && !(walk->f40&0x10))MrsMsg_dtor(walk,1);
 goto next;
 }
 handlerWord=entry->f8;
@@ -727,11 +727,11 @@ obj=arg0->f7C;
 arg0->f70=handlerWord;
 arg0->f78=entry->f10;
 str.p=entry->f4;
-if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
+if(obj && --obj->f8==0)IzFree(obj,0);
 if(str.p && *str.p){
 len=strlen((char*)str.p);
 if(!str.p || len<=0)obj=0;
-else obj=fn_803ACD98(&arg0->f7C,str.p,len,0);
+else obj=IzStringRep_Create(&arg0->f7C,str.p,len,0);
 arg0->f7C=obj;
 }else arg0->f7C=0;
 node=arg0->f60;
@@ -760,31 +760,31 @@ arg0->f90=flags;
 if(!(flags&0x80)){
 vV_fn_80093E54_arg0_f64 = (V_fn_80093E54_arg0_f64 *)arg0->f64;
 vV_fn_80093E54_arg0_f64->f4=arg0->f34;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f38;
 node->f8=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f3C;
 node->fC=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f40;
 node->f10=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f44;
 node->f14=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f48;
 node->f18=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f4C;
 node->f1C=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f50;
 node->f20=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f54;
 node->f24=stateFlags;
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 stateFlags=arg0->f58;
 node->f28=stateFlags;
 arg0->f64=0;
@@ -792,7 +792,7 @@ goto next;
 }
 }
 if(flags&0x80){
-node=(Obj803EAB08_f60 *)arg0->f64;
+node=(MrsUnit_f60 *)arg0->f64;
 type=node->f0;
 arg0->f90&=0x7f;
 node->f40|=0x20;
@@ -800,9 +800,9 @@ vT80095428_prev = (T80095428_prev *)arg0->f64;
 vT80095428_prev->f40&=0xef;
 vT80095428_prev = (T80095428_prev *)arg0->f64;
 vT80095428_prev->f2C=arg0->f80;
-fn_80095484(((u8 *)arg0),arg0->f64);
-node=(Obj803EAB08_f60 *)arg0->f64;
-if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))fn_80093BC4(node,1);
+MrsUnit_RemoveQueuedMessage(((u8 *)arg0),arg0->f64);
+node=(MrsUnit_f60 *)arg0->f64;
+if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))MrsMsg_dtor(node,1);
 arg0->f64=0;
 if(type!=2)goto next;
 goto idle;
@@ -812,21 +812,21 @@ arg0->f64=0;
 }
 #pragma opt_common_subs on /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_8009429C(T8009429C_arg0 *arg0, s32 *arg1) {
+void MrsUnit_SetResult(T8009429C_arg0 *arg0, s32 *arg1) {
     arg0->f90 = (u8) (arg0->f90 | 0x80);
     arg0->f80 = (s32) *arg1;
 }
 
-s32 fn_800942B4(Obj8040A4D0 *arg0, T80093B40_arg1 *arg1) {
-    void *fn_8000D760(s32);
-    void *fn_80093ACC(S80093ACC *, T80093B40_arg1 *);
+s32 MrsUnit_PostMessage(Obj8040A4D0 *arg0, T80093B40_arg1 *arg1) {
+    void *GnkNew(s32);
+    void *MrsMsg_ctorCopy(S80093ACC *, T80093B40_arg1 *);
     void *item;
     void *next;
     T80095428_prev *node;
 
-    item = fn_8000D760(0x44);
+    item = GnkNew(0x44);
     if (item != NULL) {
-        item = fn_80093ACC(item, arg1);
+        item = MrsMsg_ctorCopy(item, arg1);
     }
     if (item == NULL) {
         return 0;
@@ -843,99 +843,99 @@ s32 fn_800942B4(Obj8040A4D0 *arg0, T80093B40_arg1 *arg1) {
     return (s32) item;
 }
 
-s32 fn_80094348(Obj8040A4D0 *arg0, s32 arg1) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand0(Obj8040A4D0 *arg0, s32 arg1) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x14];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 0;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_800943B0(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand1(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 1;
     buf[2] = *arg2;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_8009442C(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand2(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 2;
     buf[2] = *arg2;
     buf[3] = *arg3;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_800944BC(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand3(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 3;
     buf[2] = *arg2;
     buf[3] = *arg3;
     buf[4] = *arg4;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094540(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand4(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 4;
     buf[2] = *arg2;
     buf[3] = *arg3;
     buf[4] = *arg4;
     buf[5] = *arg5;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_800945D0(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand5(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 5;
     buf[2] = *arg2;
@@ -943,19 +943,19 @@ s32 fn_800945D0(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s3
     buf[4] = *arg4;
     buf[5] = *arg5;
     buf[6] = *arg6;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_8009466C(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand6(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 6;
     buf[2] = *arg2;
@@ -964,19 +964,19 @@ s32 fn_8009466C(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s3
     buf[5] = *arg5;
     buf[6] = *arg6;
     buf[7] = *arg7;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094714(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand7(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 7;
     buf[2] = *arg2;
@@ -986,19 +986,19 @@ s32 fn_80094714(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s3
     buf[6] = *arg6;
     buf[7] = *arg7;
     buf[8] = *arg8;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_800947C8(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8, s32 *arg9) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommand8(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8, s32 *arg9) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 8;
     buf[2] = *arg2;
@@ -1009,120 +1009,120 @@ s32 fn_800947C8(Obj8040A4D0 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s3
     buf[7] = *arg7;
     buf[8] = *arg8;
     buf[9] = *arg9;
-    result = fn_800942B4(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094888(s32 arg0, Obj8040A4D0 *arg1, T80093B40_arg1 *arg2) {
-    s32 fn_800942B4(Obj8040A4D0 *, T80093B40_arg1 *);
-    void fn_8000ED4C(const char *, ...);
-    void fn_80095144(Obj803E94F0 *, T80095428_prev *, s32);
+s32 MrsUnit_PostMessageWait(s32 arg0, Obj8040A4D0 *arg1, T80093B40_arg1 *arg2) {
+    s32 MrsUnit_PostMessage(Obj8040A4D0 *, T80093B40_arg1 *);
+    void GnkErrorf(const char *, ...);
+    void MrsUnit_AddWaitMessage(MrsFace *, T80095428_prev *, s32);
     extern const char lbl_803EAAF4[];
     s32 temp_r3;
 
     if (arg1 == 0 || arg2 == NULL) {
-        fn_8000ED4C(lbl_803EAAF4);
+        GnkErrorf(lbl_803EAAF4);
         return 0;
     }
-    temp_r3 = fn_800942B4(arg1, arg2);
-    fn_80095144((void *) arg0, (void *) temp_r3, 1);
+    temp_r3 = MrsUnit_PostMessage(arg1, arg2);
+    MrsUnit_AddWaitMessage((void *) arg0, (void *) temp_r3, 1);
     return temp_r3;
 }
 
-s32 fn_80094904(s32 arg0, Obj8040A4D0 *arg1, s32 arg2) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094888(s32, Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommandWait0(s32 arg0, Obj8040A4D0 *arg1, s32 arg2) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessageWait(s32, Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg2;
     buf[1] = 0;
-    result = fn_80094888(arg0, arg1, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessageWait(arg0, arg1, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_8009497C(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094888(s32, Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommandWait1(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessageWait(s32, Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg2;
     buf[1] = 1;
     buf[2] = *arg3;
-    result = fn_80094888(arg0, arg1, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessageWait(arg0, arg1, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094A08(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094888(s32, Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommandWait2(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessageWait(s32, Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg2;
     buf[1] = 2;
     buf[2] = *arg3;
     buf[3] = *arg4;
-    result = fn_80094888(arg0, arg1, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessageWait(arg0, arg1, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094A88(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094888(s32, Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommandWait3(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessageWait(s32, Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg2;
     buf[1] = 3;
     buf[2] = *arg3;
     buf[3] = *arg4;
     buf[4] = *arg5;
-    result = fn_80094888(arg0, arg1, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessageWait(arg0, arg1, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094B14(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094888(s32, Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommandWait4(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessageWait(s32, Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg2;
     buf[1] = 4;
     buf[2] = *arg3;
     buf[3] = *arg4;
     buf[4] = *arg5;
     buf[5] = *arg6;
-    result = fn_80094888(arg0, arg1, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessageWait(arg0, arg1, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094BAC(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094888(s32, Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommandWait5(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessageWait(s32, Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg2;
     buf[1] = 5;
     buf[2] = *arg3;
@@ -1130,19 +1130,19 @@ s32 fn_80094BAC(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32
     buf[4] = *arg5;
     buf[5] = *arg6;
     buf[6] = *arg7;
-    result = fn_80094888(arg0, arg1, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessageWait(arg0, arg1, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094C50(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8, s32 *arg9, s32 *arg10) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094888(s32, Obj8040A4D0 *, T80093B40_arg1 *);
+s32 MrsUnit_PostCommandWait8(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7, s32 *arg8, s32 *arg9, s32 *arg10) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_PostMessageWait(s32, Obj8040A4D0 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg2;
     buf[1] = 8;
     buf[2] = *arg3;
@@ -1153,12 +1153,12 @@ s32 fn_80094C50(s32 arg0, Obj8040A4D0 *arg1, s32 arg2, s32 *arg3, s32 *arg4, s32
     buf[7] = *arg8;
     buf[8] = *arg9;
     buf[9] = *arg10;
-    result = fn_80094888(arg0, arg1, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_PostMessageWait(arg0, arg1, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094D18(Obj8040A078 *arg0) {
+s32 MrsUnit_IsWaiting(AdvFace *arg0) {
     u8 flags;
     T80095428_prev *p;
 
@@ -1171,16 +1171,16 @@ s32 fn_80094D18(Obj8040A078 *arg0) {
     return 0;
 }
 
-s32 fn_80094D50(Obj80407660 *arg0, T80093B40_arg1 *arg1) {
-    void *fn_8000D760(s32);
-    void *fn_80093ACC(S80093ACC *, T80093B40_arg1 *);
+s32 MrsUnit_InsertMessage(Obj80407660 *arg0, T80093B40_arg1 *arg1) {
+    void *GnkNew(s32);
+    void *MrsMsg_ctorCopy(S80093ACC *, T80093B40_arg1 *);
     S80093ACC *var_r3;
     void *end;
     T80095428_prev *cur;
 
-    var_r3 = fn_8000D760(0x44);
+    var_r3 = GnkNew(0x44);
     if (var_r3 != NULL) {
-        var_r3 = fn_80093ACC(var_r3, arg1);
+        var_r3 = MrsMsg_ctorCopy(var_r3, arg1);
     }
     if (var_r3 == NULL) {
         return 0;
@@ -1201,99 +1201,99 @@ s32 fn_80094D50(Obj80407660 *arg0, T80093B40_arg1 *arg1) {
     return (s32) var_r3;
 }
 
-s32 fn_80094DF4(Obj80407660 *arg0, s32 arg1) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094D50(Obj80407660 *, T80093B40_arg1 *);
+s32 MrsUnit_InsertCommand0(Obj80407660 *arg0, s32 arg1) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_InsertMessage(Obj80407660 *, T80093B40_arg1 *);
     s32 buf[0x14];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 0;
-    result = fn_80094D50(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_InsertMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094E5C(Obj80407660 *arg0, s32 arg1, s32 *arg2) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094D50(Obj80407660 *, T80093B40_arg1 *);
+s32 MrsUnit_InsertCommand1(Obj80407660 *arg0, s32 arg1, s32 *arg2) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_InsertMessage(Obj80407660 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 1;
     buf[2] = *arg2;
-    result = fn_80094D50(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_InsertMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094ED8(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094D50(Obj80407660 *, T80093B40_arg1 *);
+s32 MrsUnit_InsertCommand2(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_InsertMessage(Obj80407660 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 2;
     buf[2] = *arg2;
     buf[3] = *arg3;
-    result = fn_80094D50(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_InsertMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094F68(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094D50(Obj80407660 *, T80093B40_arg1 *);
+s32 MrsUnit_InsertCommand3(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_InsertMessage(Obj80407660 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 3;
     buf[2] = *arg2;
     buf[3] = *arg3;
     buf[4] = *arg4;
-    result = fn_80094D50(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_InsertMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_80094FEC(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094D50(Obj80407660 *, T80093B40_arg1 *);
+s32 MrsUnit_InsertCommand4(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_InsertMessage(Obj80407660 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 4;
     buf[2] = *arg2;
     buf[3] = *arg3;
     buf[4] = *arg4;
     buf[5] = *arg5;
-    result = fn_80094D50(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_InsertMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-s32 fn_8009507C(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
-    M2C_UNK fn_80093A40(S80093A40 *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-    s32 fn_80094D50(Obj80407660 *, T80093B40_arg1 *);
+s32 MrsUnit_InsertCommand5(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6) {
+    M2C_UNK MrsMsg_Init(S80093A40 *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+    s32 MrsUnit_InsertMessage(Obj80407660 *, T80093B40_arg1 *);
     s32 buf[0x12];
     s32 result;
 
-    fn_80093A40((S80093A40 *)buf);
+    MrsMsg_Init((S80093A40 *)buf);
     buf[0] = arg1;
     buf[1] = 5;
     buf[2] = *arg2;
@@ -1301,20 +1301,20 @@ s32 fn_8009507C(Obj80407660 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s3
     buf[4] = *arg4;
     buf[5] = *arg5;
     buf[6] = *arg6;
-    result = fn_80094D50(arg0, (T80093B40_arg1 *)buf);
-    fn_80093BC4((Obj803EAB08_f60 *)buf, -1);
+    result = MrsUnit_InsertMessage(arg0, (T80093B40_arg1 *)buf);
+    MrsMsg_dtor((MrsUnit_f60 *)buf, -1);
     return result;
 }
 
-void fn_80095118(void *arg0) {
-    void fn_8009429C(T8009429C_arg0 *, s32 *);
+void MrsUnit_DefaultCommand(void *arg0) {
+    void MrsUnit_SetResult(T8009429C_arg0 *, s32 *);
     s32 sp8;
 
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_80095144(Obj803E94F0 *arg0, T80095428_prev *arg1, s32 arg2) {
+void MrsUnit_AddWaitMessage(MrsFace *arg0, T80095428_prev *arg1, s32 arg2) {
     T80095428_prev *next;
     T80095428_prev *node;
 
@@ -1332,11 +1332,11 @@ void fn_80095144(Obj803E94F0 *arg0, T80095428_prev *arg1, s32 arg2) {
     arg1->f30 = arg0;
 }
 
-void fn_8009518C(Obj803EAB08 *arg0, s32 arg1) {
-    void *fn_8000D760(M2C_UNK);
+void MrsUnit_AddCommandTable(MrsUnit *arg0, s32 arg1) {
+    void *GnkNew(M2C_UNK);
     T80095428_prev *temp_r3;
 
-    temp_r3 = fn_8000D760(8);
+    temp_r3 = GnkNew(8);
     if (temp_r3 != NULL) {
         temp_r3->f0 = arg1;
         temp_r3->f4 = arg0->f6C;
@@ -1344,7 +1344,7 @@ void fn_8009518C(Obj803EAB08 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_800951E0(S800951E0 *arg0, T800951E0_arg1 *arg1) {
+s32 MrsUnit_AttachMessage(S800951E0 *arg0, T800951E0_arg1 *arg1) {
     S800951E0 *owner = arg1->f30;
 
     if (owner != NULL && owner != arg0) {
@@ -1359,31 +1359,31 @@ s32 fn_800951E0(S800951E0 *arg0, T800951E0_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_80095228(void *arg0, Obj803EAB08_f60 *arg1) {
-    void fn_80095428(Obj803E94F0 *, T80095428_prev *);
-    M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
+s32 MrsUnit_DetachMessage(void *arg0, MrsUnit_f60 *arg1) {
+    void MrsUnit_RemoveWaitMessage(MrsFace *, T80095428_prev *);
+    M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
     u8 flags;
 
     if (arg1->f30 != arg0) {
         return 0;
     }
-    fn_80095428(arg0, (T80095428_prev *)arg1);
+    MrsUnit_RemoveWaitMessage(arg0, (T80095428_prev *)arg1);
     flags = arg1->f40 & 0x7F;
     arg1->f40 = flags;
     if (arg1->f34 == 0 && !(flags & 0x80) && !(flags & 0x10)) {
-        fn_80093BC4(arg1, 1);
+        MrsMsg_dtor(arg1, 1);
     }
     return 1;
 }
 
-void *fn_800952A0(s32 arg0) {
-    void *fn_8000D760(s32);
-    M2C_UNK fn_80093A40(S80093A40 *);
+void *MrsMsg_New(s32 arg0) {
+    void *GnkNew(s32);
+    M2C_UNK MrsMsg_Init(S80093A40 *);
     S80093A40 *var_r3;
 
-    var_r3 = fn_8000D760(0x44);
+    var_r3 = GnkNew(0x44);
     if (var_r3 != NULL) {
-        var_r3 = (void *) fn_80093A40(var_r3);
+        var_r3 = (void *) MrsMsg_Init(var_r3);
     }
     if (var_r3 == NULL) {
         return NULL;
@@ -1393,7 +1393,7 @@ void *fn_800952A0(s32 arg0) {
     return var_r3;
 }
 
-u32 *fn_800952F8(Obj8040A078 *arg0, u32 *arg1, u32 arg2) {
+u32 *MrsUnit_FindCommand(AdvFace *arg0, u32 *arg1, u32 arg2) {
     while (*arg1 != 0) {
         if (*arg1 == arg2) {
             return arg1;
@@ -1406,7 +1406,7 @@ u32 *fn_800952F8(Obj8040A078 *arg0, u32 *arg1, u32 arg2) {
 typedef struct Pair80095324 { s32 x, y; } Pair80095324;
 typedef struct Vec80095324 { Pair80095324 p; s32 z; } Vec80095324;
 extern Vec80095324 lbl_803C9750;
-void fn_80095324(Obj803EAB08 *arg0) {
+void MrsUnit_InitMembers(MrsUnit *arg0) {
 
     arg0->f84 = 0;
     arg0->f5C = 0;
@@ -1421,15 +1421,15 @@ void fn_80095324(Obj803EAB08 *arg0) {
     arg0->f58 = 0;
 }
 
-void fn_8009536C(Obj803EAB08 *arg0) {
-M2C_UNK fn_80093BC4(Obj803EAB08_f60 *, s32);
-Obj803EAB08_f60 *p;
+void MrsUnit_ClearMessages(MrsUnit *arg0) {
+M2C_UNK MrsMsg_dtor(MrsUnit_f60 *, s32);
+MrsUnit_f60 *p;
 while ((p=arg0->f60) != NULL) {
-arg0->f60=(struct Obj803EAB08_f60 *)p->f3C;
+arg0->f60=(struct MrsUnit_f60 *)p->f3C;
 p->f34=0;
 p->f3C=0;
 p->f40&=0xEF;
-if(p->f34==0 && !(p->f40&0x80) && !(p->f40&0x10)) fn_80093BC4(p,1);
+if(p->f34==0 && !(p->f40&0x80) && !(p->f40&0x10)) MrsMsg_dtor(p,1);
 }
 while((p=arg0->f68) != NULL) {
 arg0->f68=p->f38;
@@ -1440,7 +1440,7 @@ p->f40&=0x3F;
 arg0->f64=0;
 }
 
-void fn_80095428(Obj803E94F0 *arg0, T80095428_prev *arg1) {
+void MrsUnit_RemoveWaitMessage(MrsFace *arg0, T80095428_prev *arg1) {
     T80095428_prev *node;
     T80095428_prev *prev;
 
@@ -1464,7 +1464,7 @@ void fn_80095428(Obj803E94F0 *arg0, T80095428_prev *arg1) {
     }
 }
 
-void fn_80095484(u8 *arg0, u8 *arg1) {
+void MrsUnit_RemoveQueuedMessage(u8 *arg0, u8 *arg1) {
     u8 *cur = *(u8 **)(arg0 + 0x60);
     u8 *prev = NULL;
     while (cur != NULL) {
@@ -1489,50 +1489,50 @@ void fn_80095484(u8 *arg0, u8 *arg1) {
 
 typedef struct { s32 x, y, z; } Triple800954E0;
 
-extern void *lbl_803EAA70[];
+extern void *MrsUnit_CommandTable[];
 
-void fn_800954E0(void) {
- *(Triple800954E0 *)&lbl_803EAA70[17] = *(const Triple800954E0 *)&lbl_803C9750;
+void MrsUnit_SInit(void) {
+ *(Triple800954E0 *)&MrsUnit_CommandTable[17] = *(const Triple800954E0 *)&lbl_803C9750;
 }
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30F0)(void) = fn_800954E0;
+__declspec(section ".ctors") static void (*const lbl_803B30F0)(void) = MrsUnit_SInit;
 #pragma force_active reset
 
 /* .data 803EAA48-803EAB48 */
-void fn_803ABC64();
-void fn_803ABC68();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void fn_800074F8();
-void fn_8006B61C();
+void IzTask_Phase1Post();
+void IzTask_Phase2Pre();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void IzTask_Kill();
+void MrsUnit_SaveHsl();
 extern u8 lbl_8056F438[];
 extern u8 lbl_8056F440[];
 extern u8 lbl_8056F448[];
 extern u8 lbl_8056F450[];
 char lbl_803EAA48[] = "Palette Effector Invalid";
-void *lbl_803EAA64[3] = {
-    0, 0, (void *)fn_80092E20
+void *MrsPalette_vtbl[3] = {
+    0, 0, (void *)MrsPalette_dtor
 };
-void *lbl_803EAA70[20] = {
+void *MrsUnit_CommandTable[20] = {
     (void *)0x00000001, &lbl_8056F438, 0, (void *)0xFFFFFFFF,
-    (void *)fn_80095118, (void *)0x00000002, &lbl_8056F440, 0,
-    (void *)0xFFFFFFFF, (void *)fn_80095118, (void *)0x00000003, &lbl_8056F448,
-    0, (void *)0xFFFFFFFF, (void *)fn_80095118, 0,
+    (void *)MrsUnit_DefaultCommand, (void *)0x00000002, &lbl_8056F440, 0,
+    (void *)0xFFFFFFFF, (void *)MrsUnit_DefaultCommand, (void *)0x00000003, &lbl_8056F448,
+    0, (void *)0xFFFFFFFF, (void *)MrsUnit_DefaultCommand, 0,
     &lbl_8056F450, 0, 0, 0
 };
 __declspec(section ".data") const char lbl_803EAAC0[24] = " [UNIT]%s:%s:mode=%d:%s";
 u8 lbl_803EAAD8[] = "[Unit]:Command Not Found.";
 __attribute__((aligned(4))) __declspec(section ".data") const char lbl_803EAAF4[] = "Null Pointer";
-__attribute__((aligned(8))) void *lbl_803EAB08[16] = {
-    0, 0, (void *)fn_80093D04, (void *)fn_80093E54,
-    (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70,
-    (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80,
-    (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0
+__attribute__((aligned(8))) void *MrsUnit_vtbl[16] = {
+    0, 0, (void *)MrsUnit_dtor, (void *)MrsUnit_Phase1Pre,
+    (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre,
+    (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete,
+    (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus
 };
 
 #pragma explicit_zero_data on

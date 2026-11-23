@@ -5,7 +5,7 @@
 typedef struct T_lbl_8056E008 T_lbl_8056E008;
 typedef struct T_lbl_8056EAF0 T_lbl_8056EAF0;
 typedef struct T_fn_8039AA1C_rmode T_fn_8039AA1C_rmode;
-/* lbl_8056E008: the two external frame buffers, the index of the one drawn into, and a drawing flag */
+/* gIzFrame: the two external frame buffers, the index of the one drawn into, and a drawing flag */
 #define T_lbl_8056E008_MEMBERS \
     s32 f0[2]; \
     s32 f8; \
@@ -30,16 +30,16 @@ struct T_lbl_8056EAF0 { T_lbl_8056EAF0_MEMBERS };
     u16 f8;
 struct T_fn_8039AA1C_rmode { T_fn_8039AA1C_rmode_MEMBERS };
 
-s32 fn_8039AA1C(const s32 *arg0) {
-void *fn_8039C840(void);
-f32 fn_8039C84C(void);
-f32 fn_8039C854(void);
+s32 IzVideo_CalcMemSize(const s32 *arg0) {
+void *IzVideo_GetRenderMode(void);
+f32 IzVideo_GetFbWidth(void);
+f32 IzVideo_GetFbHeight(void);
 s32 GXGetTexBufferSize(u16,u16,s32,u8,s32);
-extern T_lbl_8056EAF0 lbl_8056EAF0;
+extern T_lbl_8056EAF0 gIzVideo;
 T_lbl_8056EAF0 *base; T_fn_8039AA1C_rmode *rmode; s32 size;
-rmode=fn_8039C840();base=&lbl_8056EAF0;
+rmode=IzVideo_GetRenderMode();base=&gIzVideo;
 base->f8=6;
-base->fC=GXGetTexBufferSize(fn_8039C84C(),fn_8039C854(),base->f8,0,0);
+base->fC=GXGetTexBufferSize(IzVideo_GetFbWidth(),IzVideo_GetFbHeight(),base->f8,0,0);
 size=base->fC;
 size += ((rmode->f4+0xF)&0xFFF0)*rmode->f8*4;
 size += arg0[1];
@@ -50,42 +50,42 @@ size += arg0[5];
 return size+0x7400;
 }
 
-void fn_8039AAF8(void) {
-    M2C_UNK fn_8037CF7C(s32, M2C_UNK);
-    extern T_lbl_8056E008 lbl_8056E008;
-    extern T_lbl_8056EAF0 lbl_8056EAF0;
+void IzFrame_Init(void) {
+    M2C_UNK IzMalloc(s32, M2C_UNK);
+    extern T_lbl_8056E008 gIzFrame;
+    extern T_lbl_8056EAF0 gIzVideo;
     extern s32 lbl_80570BB0;
     extern s32 lbl_80570BB4;
 
-    lbl_8056E008.f0[0] = lbl_8056EAF0.f0;
-    lbl_8056E008.f0[1] = lbl_8056EAF0.f4;
-    lbl_8056E008.f8 = 0;
+    gIzFrame.f0[0] = gIzVideo.f0;
+    gIzFrame.f0[1] = gIzVideo.f4;
+    gIzFrame.f8 = 0;
     lbl_80570BB4 = 1;
-    lbl_8056E008.f10 = 0;
-    lbl_80570BB0 = (s32) fn_8037CF7C(0x4000, 0);
+    gIzFrame.f10 = 0;
+    lbl_80570BB0 = (s32) IzMalloc(0x4000, 0);
 }
 
-void fn_8039AB58(void) {
-    M2C_UNK fn_8037D0E8(s32, M2C_UNK);
+void IzFrame_Exit(void) {
+    M2C_UNK IzFree(s32, M2C_UNK);
     extern s32 lbl_80570BB0;
-    fn_8037D0E8(lbl_80570BB0, 0);
+    IzFree(lbl_80570BB0, 0);
 }
-void fn_8039AB64(void) {
-    void fn_80382D68(s32, s32);
+void IzFrame_Begin(void) {
+    void HyReportError(s32, s32);
     void GXInvalidateVtxCache(void);
     void GXInvalidateTexAll(void);
     void GXSetTevKColor(s32, s32 *);
-    extern T_lbl_8056E008 lbl_8056E008;
+    extern T_lbl_8056E008 gIzFrame;
     extern s32 lbl_8056FBE8;
     extern s32 lbl_8056FBEC;
     extern s32 lbl_8056FBF0;
-    T_lbl_8056E008 *p = &lbl_8056E008;
+    T_lbl_8056E008 *p = &gIzFrame;
     s32 sp10;
     s32 spC;
     s32 sp8;
 
     if (p->f10 != 0) {
-        fn_80382D68(4, 0x21);
+        HyReportError(4, 0x21);
         return;
     }
     GXInvalidateVtxCache();
@@ -99,21 +99,21 @@ void fn_8039AB64(void) {
     p->f10 = 1;
 }
 
-void fn_8039ABF8(void) {
-    extern T_lbl_8056E008 lbl_8056E008;
-    void fn_80382D68(s32, s32);
+void IzFrame_Flush(void) {
+    extern T_lbl_8056E008 gIzFrame;
+    void HyReportError(s32, s32);
     s32 fn_803A1930(void);
     extern void fn_803A1938(void);
-    T_lbl_8056E008 *p = &lbl_8056E008;
+    T_lbl_8056E008 *p = &gIzFrame;
 
     if (p->f10 == 0) {
-        fn_80382D68(4, 0x22);
+        HyReportError(4, 0x22);
     } else if ((u32) fn_803A1930() != 0xFFFFFFFF && (u32) fn_803A1930() != 0xFFFFFFFF) {
         fn_803A1938();
     }
 }
 
-void fn_8039AC5C(u32 arg0) {
+void IzVIWaitRetraceCount(u32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK VIWaitForRetrace();
@@ -131,95 +131,95 @@ void fn_8039AC5C(u32 arg0) {
 
 #pragma dont_inline on
 
-void fn_8039ACBC(s32 arg0) {
-    M2C_UNK fn_8039B318();
+void IzFrame_End(s32 arg0) {
+    M2C_UNK IzRState_Flush();
     M2C_UNK GXCopyDisp(s32, s32);
     void GXSetZMode(s32, s32, s32);
-    M2C_UNK fn_803865B8();
+    M2C_UNK IzGxCopyEfbToTexture();
     M2C_UNK GXDrawDone();
     M2C_UNK VISetBlack(s32);
     M2C_UNK VISetNextFrameBuffer(s32);
     M2C_UNK VIFlush();
     M2C_UNK VIWaitForRetrace();
     u32 VIGetRetraceCount();
-    void fn_803A1824(void);
-    s32 fn_803A0520(void);
-    s32 fn_803A0560(void);
-    extern T_lbl_8056E008 lbl_8056E008;
-    extern T_lbl_8056EAF0 lbl_8056EAF0;
+    void IzDispBuf_Reset(void);
+    s32 IzVideo_CallRetraceCallback(void);
+    s32 IzVideo_CallPreCopyCallback(void);
+    extern T_lbl_8056E008 gIzFrame;
+    extern T_lbl_8056EAF0 gIzVideo;
     extern s32 lbl_80570BB4;
     T_lbl_8056EAF0 *q;
-    T_lbl_8056E008 *p = &lbl_8056E008;
+    T_lbl_8056E008 *p = &gIzFrame;
     s32 zero;
 
-    fn_8039B318();
-    fn_8039ABF8();
-    fn_803A1824();
+    IzRState_Flush();
+    IzFrame_Flush();
+    IzDispBuf_Reset();
     zero = 0;
     p->f10 = zero;
-    fn_803A0560();
+    IzVideo_CallPreCopyCallback();
     GXCopyDisp(p->f0[p->f8], 0);
     GXSetZMode(1, 7, 1);
-    fn_803865B8();
+    IzGxCopyEfbToTexture();
     GXDrawDone();
     if (lbl_80570BB4 != 0) {
         VISetBlack(0);
         lbl_80570BB4 = zero;
     }
     VISetNextFrameBuffer(p->f0[p->f8]);
-    q = &lbl_8056EAF0;
-    fn_8039AC5C(q->f10 + arg0);
+    q = &gIzVideo;
+    IzVIWaitRetraceCount(q->f10 + arg0);
     VIFlush();
     VIWaitForRetrace();
-    fn_803A0520();
+    IzVideo_CallRetraceCallback();
     q->f10 = VIGetRetraceCount();
 }
 
-void fn_8039AD90(void) {
-    extern T_lbl_8056E008 lbl_8056E008;
-    void fn_80382D68(s32, s32);
-    T_lbl_8056E008 *p = &lbl_8056E008;
+void IzFrame_FlipXfb(void) {
+    extern T_lbl_8056E008 gIzFrame;
+    void HyReportError(s32, s32);
+    T_lbl_8056E008 *p = &gIzFrame;
 
     if (p->f10 != 0) {
-        fn_80382D68(4, 0x23);
+        HyReportError(4, 0x23);
     } else {
         p->f8 = 1 - p->f8;
     }
 }
 
-void *fn_8039ADC0(void) {
-    extern T_lbl_8056E008 lbl_8056E008;
+void *IzFrame_GetState(void) {
+    extern T_lbl_8056E008 gIzFrame;
 
-    return &lbl_8056E008;
+    return &gIzFrame;
 }
 
 s32 fn_8039ADCC(void) {
-    extern T_lbl_8056EAF0 lbl_8056EAF0;
-    return lbl_8056EAF0.f1C;
+    extern T_lbl_8056EAF0 gIzVideo;
+    return gIzVideo.f1C;
 }
 
-M2C_UNK fn_8039B318(void);
+M2C_UNK IzRState_Flush(void);
 
-void * fn_8039C840(void);
+void * IzVideo_GetRenderMode(void);
 
-f32 fn_8039C84C(void);
+f32 IzVideo_GetFbWidth(void);
 
-f32 fn_8039C854(void);
+f32 IzVideo_GetFbHeight(void);
 
-s32 fn_803A0520(void);
+s32 IzVideo_CallRetraceCallback(void);
 
-s32 fn_803A0560(void);
+s32 IzVideo_CallPreCopyCallback(void);
 
-void fn_803A1824(void);
+void IzDispBuf_Reset(void);
 
 s32 fn_803A1930(void);
 
 void fn_803A1938(void);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
-T_lbl_8056E008 lbl_8056E008 = {0};
+T_lbl_8056E008 gIzFrame = {0};
 
 #pragma force_active on
 s32 lbl_80570BB0 = 0;  /* 0x80570BB0 */

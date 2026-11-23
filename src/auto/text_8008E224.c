@@ -1,14 +1,14 @@
 /* Functions from 0x8008E224 to 0x8008EE00, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T8008E31C_str: object behind fn_8008E31C:str (inferred from its accesses, s51) */
+/* T8008E31C_str: object behind MrsBgm_SaveHsl:str (inferred from its accesses, s51) */
 #define T8008E31C_str_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T8008E31C_str { T8008E31C_str_MEMBERS } T8008E31C_str;
 typedef struct Pair { s32 hi,lo; } Pair;
-/* S8008E634: first parameter of fn_8008E634, fn_8008E838, fn_8008EC04 */
+/* S8008E634: first parameter of MrsBgm_BGMStop, MrsBgm_BGMVolume, MrsBgm_loadhsl */
 #define S8008E634_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -33,59 +33,59 @@ typedef struct T_lbl_8043B210 T_lbl_8043B210;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 typedef struct { u32 a, b, c; } Ptmf_8008ED1C;
 typedef struct { u32 id; u32 name; Ptmf_8008ED1C fn; } Ent_8008ED1C;
-extern const Ent_8008ED1C lbl_803EA4A0[];
+extern const Ent_8008ED1C MrsBgm_CommandTable[];
 extern u32 lbl_803EA52C[];
 extern u32 lbl_803EA538[];
 extern u32 lbl_803EA548[];
 extern u32 lbl_803EA558[];
-extern u32 lbl_803EA568[];
+extern u32 MrsBgm_vtbl[];
 
-void *fn_8008E224(Obj803EA568 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    M2C_UNK fn_8009518C(void *, void *);
+void *MrsBgm_ctor(MrsBgm *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x120);
-    arg0->f10 = lbl_803EA568;
+    MrsUnit_ctor(arg0, arg1, 0x120);
+    arg0->f10 = MrsBgm_vtbl;
     arg0->f9C = 1.0f;
     arg0->fA0 = -1;
-    fn_8009518C(arg0, (void *)lbl_803EA4A0);
+    MrsUnit_AddCommandTable(arg0, (void *)MrsBgm_CommandTable);
     return arg0;
 }
 
-void *fn_8008E284(Obj803EA568 *arg0, s32 arg1) {
-    M2C_UNK fn_80011E6C(s32);
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_80093D04(void *, M2C_UNK);
+void *MrsBgm_dtor(MrsBgm *arg0, s32 arg1) {
+    M2C_UNK GnkMsStopBGM(s32);
+    M2C_UNK GnkTask_Delete(void *);
+    M2C_UNK MrsUnit_dtor(void *, M2C_UNK);
 
     s32 temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = arg0->fA0;
-        arg0->f10 = lbl_803EA568;
+        arg0->f10 = MrsBgm_vtbl;
         if (temp_r0 != -1) {
-            fn_80011E6C(temp_r0);
+            GnkMsStopBGM(temp_r0);
         }
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_8008E300(Obj803EA568 *arg0) {
+s32 fn_8008E300(MrsBgm *arg0) {
     if (arg0->f4 & 0x8000) {
         return arg0->f98;
     }
     return -1;
 }
 
-void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
+void MrsBgm_SaveHsl(MrsBgm *arg0, void *arg1, s8 *arg2) {
     typedef struct Event8E31C { s32 unk0, unk4; T8008E31C_str *str; s32 unkC, unk10; } Event8E31C;
-    Event8E31C *fn_803AF448(void *);
-    M2C_UNK fn_8037D0E8(void *, s32);
-    void *fn_803ACD98(void *, s8 *, s32, s32);
-    M2C_UNK fn_803AF53C(void *, s32, void *);
+    Event8E31C *IzHslElement_AddChild(void *);
+    M2C_UNK IzFree(void *, s32);
+    void *IzStringRep_Create(void *, s8 *, s32, s32);
+    M2C_UNK IzHslElement_SetAttr(void *, s32, void *);
     s32 strlen(s8 *);
     extern s32 lbl_8056F394;
     extern s32 lbl_8056F3A0;
@@ -94,15 +94,15 @@ void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
     T8008E31C_str *str;
     s32 len;
 
-    p = fn_803AF448(arg1);
+    p = IzHslElement_AddChild(arg1);
     p->unk4 = 1;
     p->unk10 = 2;
     str = p->str;
-    if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str != NULL && --str->f8 == 0) IzFree(str, 0);
     if (arg2 != NULL && *arg2 != 0) {
         len = strlen(arg2);
         if (arg2 == NULL || len <= 0) str = NULL;
-        else str = fn_803ACD98(&p->str, arg2, len, 0);
+        else str = IzStringRep_Create(&p->str, arg2, len, 0);
         p->str = str;
     } else {
         p->str = NULL;
@@ -112,10 +112,10 @@ void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
         temp.value = arg0->f98;
         temp.str = 0;
         temp.flags = 0;
-        fn_803AF53C(p, lbl_8056F394, &temp);
+        IzHslElement_SetAttr(p, lbl_8056F394, &temp);
         if ((u32)&temp != 0) {
             str = temp.str;
-            if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+            if (str && --str->f8 == 0) IzFree(str, 0);
         }
     }
     {
@@ -123,10 +123,10 @@ void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
         temp.value = arg0->f9C;
         temp.str = 0;
         temp.flags = 1;
-        fn_803AF53C(p, lbl_8056F3A0, &temp);
+        IzHslElement_SetAttr(p, lbl_8056F3A0, &temp);
         if ((u32)&temp != 0) {
             str = temp.str;
-            if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+            if (str && --str->f8 == 0) IzFree(str, 0);
         }
     }
     {
@@ -135,22 +135,22 @@ void fn_8008E31C(Obj803EA568 *arg0, void *arg1, s8 *arg2) {
         temp.str = 0;
         temp.value = v;
         temp.flags = 0;
-        fn_803AF53C(p, lbl_8056F3AC, &temp);
+        IzHslElement_SetAttr(p, lbl_8056F3AC, &temp);
         if ((u32)&temp != 0) {
             str = temp.str;
-            if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+            if (str && --str->f8 == 0) IzFree(str, 0);
         }
     }
 }
 
-void fn_8008E4E8(Obj803EA568 *arg0) {
-s32 fn_80011DF4(s32,s32,s32,s32);
+void MrsBgm_BGMPlay(MrsBgm *arg0) {
+s32 GnkMsPlayBGM(s32,s32,s32,s32);
 s32 fn_80011F10(s32);
-M2C_UNK fn_80011F1C(s32,f32);
-M2C_UNK fn_80011EB8(s32);
+M2C_UNK GnkMsSetBGMVolume(s32,f32);
+M2C_UNK GnkMsResumeBGM(s32);
 M2C_UNK fn_800179FC(void *,char *,...);
-void fn_8009429C(void *,s32 *);
-void fn_80094DF4(void *,s32);
+void MrsUnit_SetResult(void *,s32 *);
+void MrsUnit_InsertCommand0(void *,s32);
 
 s32 sp10,spC,sp8;
 s32 state,result,flags;
@@ -160,39 +160,39 @@ case 0:
 flags=arg0->f4;
 if(flags&0x4000) {
 fn_800179FC(arg0,(char *)lbl_803EA52C);
-sp10=-1; fn_8009429C(arg0,&sp10); return;
+sp10=-1; MrsUnit_SetResult(arg0,&sp10); return;
 }
 if(flags&0x8000) {
-fn_80094DF4(arg0,0x1201001);
+MrsUnit_InsertCommand0(arg0,0x1201001);
 arg0->f58++; return;
 }
 arg0->f58=state+1;
 case 1:
-result=fn_80011DF4(arg0->f38,0,1,0);
+result=GnkMsPlayBGM(arg0->f38,0,1,0);
 arg0->fA0=result;
 if(result==-1) {
 fn_800179FC(arg0,(char *)lbl_803EA538);
-spC=-1; fn_8009429C(arg0,&spC); return;
+spC=-1; MrsUnit_SetResult(arg0,&spC); return;
 }
 arg0->f58++;
 case 2:
 if(fn_80011F10(arg0->fA0)) {
-fn_80011F1C(arg0->fA0,arg0->f9C);
-fn_80011EB8(arg0->fA0);
+GnkMsSetBGMVolume(arg0->fA0,arg0->f9C);
+GnkMsResumeBGM(arg0->fA0);
 arg0->f98=arg0->f38;
 arg0->f4|=0x8000;
-sp8=0; fn_8009429C(arg0,&sp8);
+sp8=0; MrsUnit_SetResult(arg0,&sp8);
 }
 }
 }
 
-void fn_8008E634(S8008E634 *arg0) {
-M2C_UNK fn_80011E6C(s32);
-M2C_UNK fn_80011F1C(s32,f32);
+void MrsBgm_BGMStop(S8008E634 *arg0) {
+M2C_UNK GnkMsStopBGM(s32);
+M2C_UNK GnkMsSetBGMVolume(s32,f32);
 M2C_UNK fn_800179FC(void *,char *,...);
-void fn_8009429C(void *,s32 *);
-void fn_800A6B68(void *,s32,s32);
-M2C_UNK fn_8037D0E8(void *,s32);
+void MrsUnit_SetResult(void *,s32 *);
+void ScrReadFlag(void *,s32,s32);
+M2C_UNK IzFree(void *,s32);
 
 extern T_lbl_8043B210 lbl_8043B210;
 s32 value[5];
@@ -204,20 +204,20 @@ state=arg0->f58;
 switch(state) {
 case 0:
 flags=arg0->f4;
-if(flags&0x4000) { fn_800179FC(arg0,(char *)lbl_803EA52C); sp10=-1; fn_8009429C(arg0,&sp10); return; }
-if(!(flags&0x8000)) { spC=0; fn_8009429C(arg0,&spC); return; }
+if(flags&0x4000) { fn_800179FC(arg0,(char *)lbl_803EA52C); sp10=-1; MrsUnit_SetResult(arg0,&sp10); return; }
+if(!(flags&0x8000)) { spC=0; MrsUnit_SetResult(arg0,&spC); return; }
 arg0->f94=0.0f;
 arg0->f58=state+1;
 case 1:
 if(arg0->f34>=1) duration=arg0->f38;
 else {
-fn_800A6B68(value,2,0x1A);
+ScrReadFlag(value,2,0x1A);
 if(value[4]==0) duration=(f32)value[0];
 else if(value[4]==1) duration=*(f32*)value;
 else duration=0.0f;
 if((u32)&value[1]!=0) {
 obj=(void*)value[1];
-if(obj && --obj->f8==0) fn_8037D0E8(obj,0);
+if(obj && --obj->f8==0) IzFree(obj,0);
 }
 }
 if(duration<1.0f) duration=1.0f;
@@ -225,22 +225,22 @@ elapsed=arg0->f94+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 arg0->f94=elapsed;
 duration=arg0->f9C-elapsed/duration;
 if(duration<0.0f) duration=0.0f;
-fn_80011F1C(arg0->fA0,duration);
+GnkMsSetBGMVolume(arg0->fA0,duration);
 if(duration>0.0f) break;
 arg0->f58++;
 case 2:
-fn_80011E6C(arg0->fA0);
+GnkMsStopBGM(arg0->fA0);
 arg0->fA0=-1;
 arg0->f4&=~0x8000;
-sp8=0; fn_8009429C(arg0,&sp8);
+sp8=0; MrsUnit_SetResult(arg0,&sp8);
 break;
 }
 }
-void fn_8008E838(S8008E634 *arg0) {
-M2C_UNK fn_80011F1C(s32,f32);
-void fn_8009429C(void *,s32 *);
-void fn_800A6B68(void *,s32,s32);
-M2C_UNK fn_8037D0E8(void *,s32);
+void MrsBgm_BGMVolume(S8008E634 *arg0) {
+M2C_UNK GnkMsSetBGMVolume(s32,f32);
+void MrsUnit_SetResult(void *,s32 *);
+void ScrReadFlag(void *,s32,s32);
+M2C_UNK IzFree(void *,s32);
 
 extern T_lbl_8043B210 lbl_8043B210;
 s32 temp[5],zero0,zero2;
@@ -251,20 +251,20 @@ state=arg0->f58;
 switch(state) {
 case 0:
 if(arg0->f9C==arg0->f38 || !(arg0->f4&0x8000)) {
-arg0->f9C=arg0->f38; zero0=0; fn_8009429C(arg0,&zero0); return;
+arg0->f9C=arg0->f38; zero0=0; MrsUnit_SetResult(arg0,&zero0); return;
 }
 arg0->f94=0.0f;
 arg0->f58=state+1;
 case 1:
 if(arg0->f34>=2) duration=arg0->f3C;
 else {
-fn_800A6B68(temp,2,0x1A);
+ScrReadFlag(temp,2,0x1A);
 if(temp[4]==0) duration=(f32)temp[0];
 else if(temp[4]==1) duration=*(f32*)temp;
 else duration=0.0f;
 if((u32)&temp[1]!=0) {
 str=(void*)temp[1];
-if(str && --str->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) IzFree(str,0);
 }
 }
 if(duration<1.0f) duration=1.0f;
@@ -283,20 +283,20 @@ if(current>=target) {current=target; done=1;}
 current-=elapsed/duration;
 if(current<=target) {current=target; done=1;}
 }
-fn_80011F1C(arg0->fA0,current);
+GnkMsSetBGMVolume(arg0->fA0,current);
 if(!done) break;
 arg0->f58++;
 case 2:
 arg0->f9C=arg0->f38;
-zero2=0; fn_8009429C(arg0,&zero2);
+zero2=0; MrsUnit_SetResult(arg0,&zero2);
 }
 }
-void fn_8008EA48(Obj803EA568 *arg0) {
-s32 fn_80011DF4(s32,s32,s32,s32);
+void MrsBgm_BGMLoad(MrsBgm *arg0) {
+s32 GnkMsPlayBGM(s32,s32,s32,s32);
 s32 fn_80011F10(s32);
 M2C_UNK fn_800179FC(void *,char *,...);
-void fn_8009429C(void *,s32 *);
-void fn_80094DF4(void *,s32);
+void MrsUnit_SetResult(void *,s32 *);
+void MrsUnit_InsertCommand0(void *,s32);
 
 s32 spC,sp8;
 s32 state, result;
@@ -304,32 +304,32 @@ state=arg0->f58;
 switch(state) {
 case 0:
 if(arg0->f4&0x8000) {
-fn_80094DF4(arg0,0x1201001);
+MrsUnit_InsertCommand0(arg0,0x1201001);
 arg0->f58++; return;
 }
 arg0->f58=state+1;
 case 1:
-result=fn_80011DF4(arg0->f38,0,1,0);
+result=GnkMsPlayBGM(arg0->f38,0,1,0);
 arg0->fA0=result;
 if(result==-1) {
 fn_800179FC(arg0,(char *)lbl_803EA548);
-spC=-1; fn_8009429C(arg0,&spC); return;
+spC=-1; MrsUnit_SetResult(arg0,&spC); return;
 }
 arg0->f98=arg0->f38;
 arg0->f4|=0x4000;
 arg0->f58++;
 case 2:
 if(fn_80011F10(arg0->fA0)) {
-sp8=0; fn_8009429C(arg0,&sp8);
+sp8=0; MrsUnit_SetResult(arg0,&sp8);
 }
 }
 }
 
-void fn_8008EB50(Obj803EA568 *arg0) {
-    M2C_UNK fn_80011EB8(s32);
-    M2C_UNK fn_80011F1C(s32, f32);
+void MrsBgm_BGMLoadPlay(MrsBgm *arg0) {
+    M2C_UNK GnkMsResumeBGM(s32);
+    M2C_UNK GnkMsSetBGMVolume(s32, f32);
     M2C_UNK fn_800179FC(void *, char *, ...);
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
 
     s32 spC;
     s32 sp8;
@@ -339,25 +339,25 @@ void fn_8008EB50(Obj803EA568 *arg0) {
         if (!(arg0->f4 & 0x4000)) {
             fn_800179FC(arg0, (char *)lbl_803EA558);
             spC = -1;
-            fn_8009429C(arg0, &spC);
+            MrsUnit_SetResult(arg0, &spC);
             return;
         }
         arg0->f58 = arg0->f58 + 1;
     case 1:
-        fn_80011F1C(arg0->fA0, arg0->f9C);
-        fn_80011EB8(arg0->fA0);
+        GnkMsSetBGMVolume(arg0->fA0, arg0->f9C);
+        GnkMsResumeBGM(arg0->fA0);
         arg0->f4 = (arg0->f4 & 0xFFFFBFFF) | 0x8000;
         sp8 = 0;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         return;
     }
 }
 
-void fn_8008EC04(S8008E634 *arg0) {
+void MrsBgm_loadhsl(S8008E634 *arg0) {
 typedef union Word { u64 v; s32 i[2]; f32 f[2]; } Word;
-u64 fn_803ADAB8(Pair *,s32);
-void fn_80094E5C(void *,s32,s32 *);
-void fn_8009429C(void *,s32 *);
+u64 IzHslNode_GetAttr(Pair *,s32);
+void MrsUnit_InsertCommand1(void *,s32,s32 *);
+void MrsUnit_SetResult(void *,s32 *);
 extern s32 lbl_8056F394;
 extern s32 lbl_8056F3A0;
 extern s32 lbl_8056F3AC;
@@ -370,14 +370,14 @@ Pair *p;
 switch(arg0->f58) {
 case 0:
 p=arg0->f38_p; src.hi=p->hi; src.lo=p->lo;
-a.v=fn_803ADAB8(&src,lbl_8056F394); id=a.i[1];
-b.v=fn_803ADAB8(&src,lbl_8056F3A0); value=b.f[1];
-c.v=fn_803ADAB8(&src,lbl_8056F3AC);
+a.v=IzHslNode_GetAttr(&src,lbl_8056F394); id=a.i[1];
+b.v=IzHslNode_GetAttr(&src,lbl_8056F3A0); value=b.f[1];
+c.v=IzHslNode_GetAttr(&src,lbl_8056F3AC);
 arg0->f9C=value;
-if(c.i[1]&0x8000) {out1=id; fn_80094E5C(arg0,0x1201000,&out1);}
-else if(c.i[1]&0x4000) {out2=id; fn_80094E5C(arg0,0x1201003,&out2);}
+if(c.i[1]&0x8000) {out1=id; MrsUnit_InsertCommand1(arg0,0x1201000,&out1);}
+else if(c.i[1]&0x4000) {out2=id; MrsUnit_InsertCommand1(arg0,0x1201003,&out2);}
 arg0->f58++; break;
-case 1: zero=0; fn_8009429C(arg0,&zero); break;
+case 1: zero=0; MrsUnit_SetResult(arg0,&zero); break;
 }
 }
 
@@ -390,25 +390,25 @@ extern char lbl_8056F378[];
 extern char lbl_8056F380[];
 extern char lbl_8056F388[];
 
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
 
-extern void fn_80093DC0();
+extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") u32 lbl_803EA488[0x3] = { 0x42474D56, 0x6F6C756D, 0x65000000 };
 __declspec(section ".data") u32 lbl_803EA494[0x3] = { 0x42474D4C, 0x6F616450, 0x6C617900 };
-__declspec(section ".data") const Ent_8008ED1C lbl_803EA4A0[7] = {
+__declspec(section ".data") const Ent_8008ED1C MrsBgm_CommandTable[7] = {
     { 0x3, (u32)&lbl_8056F368, { 0x0, 0x0, 0x0 } },
     { 0x1201000, (u32)&lbl_8056F370, { 0x0, 0x0, 0x0 } },
     { 0x1201001, (u32)&lbl_8056F378, { 0x0, 0x0, 0x0 } },
@@ -421,28 +421,28 @@ __declspec(section ".data") u32 lbl_803EA52C[0x3] = { 0x42474D20, 0x4572726F, 0x
 __declspec(section ".data") u32 lbl_803EA538[0x4] = { 0x506C6179, 0x2042474D, 0x20457272, 0x6F720000 };
 __declspec(section ".data") u32 lbl_803EA548[0x4] = { 0x4C6F6164, 0x2042474D, 0x20457272, 0x6F720000 };
 __declspec(section ".data") u32 lbl_803EA558[0x4] = { 0x42474D20, 0x4E6F7420, 0x4C6F6164, 0x65640000 };
-__declspec(section ".data") u32 lbl_803EA568[0x10] = { 0x0, 0x0, (u32)fn_8008E284, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8008E31C, (u32)fn_80093DC0 };
-static Ptmf_8008ED1C lbl_803EA5A8 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EC04 };
-static Ptmf_8008ED1C lbl_803EA5B4 = { 0x0, 0xFFFFFFFF, (u32)fn_8008E4E8 };
-static Ptmf_8008ED1C lbl_803EA5C0 = { 0x0, 0xFFFFFFFF, (u32)fn_8008E634 };
-static Ptmf_8008ED1C lbl_803EA5CC = { 0x0, 0xFFFFFFFF, (u32)fn_8008E838 };
-static Ptmf_8008ED1C lbl_803EA5D8 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EA48 };
-static Ptmf_8008ED1C lbl_803EA5E4 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EB50 };
+__declspec(section ".data") u32 MrsBgm_vtbl[0x10] = { 0x0, 0x0, (u32)MrsBgm_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsBgm_SaveHsl, (u32)MrsUnit_PrintStatus };
+static Ptmf_8008ED1C lbl_803EA5A8 = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_loadhsl };
+static Ptmf_8008ED1C lbl_803EA5B4 = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_BGMPlay };
+static Ptmf_8008ED1C lbl_803EA5C0 = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_BGMStop };
+static Ptmf_8008ED1C lbl_803EA5CC = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_BGMVolume };
+static Ptmf_8008ED1C lbl_803EA5D8 = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_BGMLoad };
+static Ptmf_8008ED1C lbl_803EA5E4 = { 0x0, 0xFFFFFFFF, (u32)MrsBgm_BGMLoadPlay };
 
 extern const Ptmf_8008ED1C lbl_803C9750;
 
-void fn_8008ED1C(void) {
-    *(Ptmf_8008ED1C *)&lbl_803EA4A0[0].fn = lbl_803EA5A8;
-    *(Ptmf_8008ED1C *)&lbl_803EA4A0[1].fn = lbl_803EA5B4;
-    *(Ptmf_8008ED1C *)&lbl_803EA4A0[2].fn = lbl_803EA5C0;
-    *(Ptmf_8008ED1C *)&lbl_803EA4A0[3].fn = lbl_803EA5CC;
-    *(Ptmf_8008ED1C *)&lbl_803EA4A0[4].fn = lbl_803EA5D8;
-    *(Ptmf_8008ED1C *)&lbl_803EA4A0[5].fn = lbl_803EA5E4;
-    *(Ptmf_8008ED1C *)&lbl_803EA4A0[6].fn = lbl_803C9750;
+void MrsBgm_SInit(void) {
+    *(Ptmf_8008ED1C *)&MrsBgm_CommandTable[0].fn = lbl_803EA5A8;
+    *(Ptmf_8008ED1C *)&MrsBgm_CommandTable[1].fn = lbl_803EA5B4;
+    *(Ptmf_8008ED1C *)&MrsBgm_CommandTable[2].fn = lbl_803EA5C0;
+    *(Ptmf_8008ED1C *)&MrsBgm_CommandTable[3].fn = lbl_803EA5CC;
+    *(Ptmf_8008ED1C *)&MrsBgm_CommandTable[4].fn = lbl_803EA5D8;
+    *(Ptmf_8008ED1C *)&MrsBgm_CommandTable[5].fn = lbl_803EA5E4;
+    *(Ptmf_8008ED1C *)&MrsBgm_CommandTable[6].fn = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30E4)(void) = fn_8008ED1C;
+__declspec(section ".ctors") static void (*const lbl_803B30E4)(void) = MrsBgm_SInit;
 #pragma force_active reset
 
 #pragma explicit_zero_data on

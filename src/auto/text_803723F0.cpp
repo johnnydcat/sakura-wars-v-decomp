@@ -1,20 +1,20 @@
 /* Functions from 0x803723F0 to 0x80372610, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
-#include "cls/Obj80439290.h"
+#include "cls/HyPaletteUnit.h"
 #include "cpp/Obj803DF4E0.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S803725D0: first parameter of fn_803725D0 */
+/* S803725D0: first parameter of HyPaletteSystem_Alloc */
 #define S803725D0_MEMBERS \
     u8 p0[0x14]; \
     s32 f14;
 typedef struct S803725D0 { S803725D0_MEMBERS } S803725D0;
-/* Obj80439370: vtable lbl_80439370 (auto/text_803723F0.c); ctor/dtor fn_80372504, fn_8037253C; alloc size 0x20; base Obj803DF4E0 */
+/* HyPaletteSystem: vtable HyPaletteSystem_vtbl (auto/text_803723F0.c); ctor/dtor HyPaletteSystem_ctor, HyPaletteSystem_dtor; alloc size 0x20; base Obj803DF4E0 */
 #define Obj80439370_MEMBERS \
     Obj803DF4E0_MEMBERS
-typedef struct Obj80439370 { Obj80439370_MEMBERS } Obj80439370;
+typedef struct HyPaletteSystem { Obj80439370_MEMBERS } HyPaletteSystem;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_803725FC_arg0 T_fn_803725FC_arg0;
 #define T_fn_803725FC_arg0_MEMBERS \
@@ -45,77 +45,77 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-M2C_UNK fn_8036A57C(s32, s32);
+M2C_UNK HyError(s32, s32);
 
-void fn_8037D0E8(s32, s32);
-void *fn_8000D760(s32);
+void IzFree(s32, s32);
+void *GnkNew(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-extern void * lbl_80439320[];
+extern void * HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
-M2C_UNK fn_8037D2CC(s32,s32,s32);
+void *IzMalloc(s32,s32);
+M2C_UNK IzHeap_Alloc(s32,s32,s32);
 
-s32 fn_803723F0(void) {
-    extern s32 lbl_80570A30;
-    lbl_80570A30 = 0;
+s32 HyPaletteSystem_InitSystem(void) {
+    extern s32 gHyPaletteSystem;
+    gHyPaletteSystem = 0;
     return 1;
 }
 
-s32 fn_80372400(void) {
+s32 HyPaletteSystem_ExitSystem(void) {
     return 1;
 }
 
-s32 fn_80372408(void) {
-    extern s32 lbl_80570A30;
-    return lbl_80570A30;
+s32 HyPaletteSystem_Get(void) {
+    extern s32 gHyPaletteSystem;
+    return gHyPaletteSystem;
 }
 
-s32 fn_80372410(s32 arg0, s32 arg1) {
-    void *fn_8000D760(s32);
-    M2C_UNK fn_8036A57C(s32, s32);
-    void *fn_80372504(Obj80439370 *, s32, s32);
-    extern s32 lbl_80570A30;
+s32 HyPaletteSystem_Create(s32 arg0, s32 arg1) {
+    void *GnkNew(s32);
+    M2C_UNK HyError(s32, s32);
+    void *HyPaletteSystem_ctor(HyPaletteSystem *, s32, s32);
+    extern s32 gHyPaletteSystem;
     void *var_r3;
 
-    if (lbl_80570A30 != 0) {
-        fn_8036A57C(3, 0x34);
+    if (gHyPaletteSystem != 0) {
+        HyError(3, 0x34);
         return 0;
     }
-    var_r3 = fn_8000D760(0x20);
+    var_r3 = GnkNew(0x20);
     if (var_r3 != NULL) {
-        var_r3 = fn_80372504((Obj80439370 *)var_r3, arg0, arg1);
+        var_r3 = HyPaletteSystem_ctor((HyPaletteSystem *)var_r3, arg0, arg1);
     }
-    lbl_80570A30 = (s32)var_r3;
+    gHyPaletteSystem = (s32)var_r3;
     if (var_r3 != NULL) {
         return 1;
     }
-    fn_8036A57C(4, 0x35);
+    HyError(4, 0x35);
     return 0;
 }
 
-s32 fn_803724A4(void) {
-    extern s32 lbl_80570A30;
+s32 HyPaletteSystem_Destroy(void) {
+    extern s32 gHyPaletteSystem;
 
-    if (lbl_80570A30 != 0) {
-        delete (Obj803DF4E0V *)lbl_80570A30;
-        lbl_80570A30 = 0;
+    if (gHyPaletteSystem != 0) {
+        delete (Obj803DF4E0V *)gHyPaletteSystem;
+        gHyPaletteSystem = 0;
         return 1;
     }
-    fn_8036A57C(3, 0x36);
+    HyError(3, 0x36);
     return 0;
 }
 
-void * fn_80372504(Obj80439370 *arg0, s32 arg1, s32 arg2);
+void * HyPaletteSystem_ctor(HyPaletteSystem *arg0, s32 arg1, s32 arg2);
 
-void *fn_80372504(Obj80439370 *arg0, s32 arg1, s32 arg2) {
-    extern void * lbl_80439370[];
+void *HyPaletteSystem_ctor(HyPaletteSystem *arg0, s32 arg1, s32 arg2) {
+    extern void * HyPaletteSystem_vtbl[];
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80439370;
+    arg0->f10 = HyPaletteSystem_vtbl;
     arg0->f0 = 0x534C5048;
     arg0->f14 = (void *)arg1;
     arg0->f18 = (void *)0;
@@ -123,57 +123,57 @@ void *fn_80372504(Obj80439370 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_8037253C(Obj80439370 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_8036A57C(s32, s32);
-    extern void * lbl_80439370[];
-    extern u8 lbl_803DF4E0[];
+void *HyPaletteSystem_dtor(HyPaletteSystem *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    M2C_UNK HyError(s32, s32);
+    extern void * HyPaletteSystem_vtbl[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80439370;
+        arg0->f10 = HyPaletteSystem_vtbl;
         if ((s32)arg0->f18 != 0) {
-            fn_8036A57C(3, 0x37);
+            HyError(3, 0x37);
         }
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_803725D0(S803725D0 *arg0, s32 arg1) {
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037CF7C(s32, s32);
+void *HyPaletteSystem_Alloc(S803725D0 *arg0, s32 arg1) {
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzMalloc(s32, s32);
     s32 temp_r3;
 
     temp_r3 = arg0->f14;
     if (temp_r3 != 0) {
-        return (void *)fn_8037D2CC(temp_r3, arg1, 0);
+        return (void *)IzHeap_Alloc(temp_r3, arg1, 0);
     } else {
-        return fn_8037CF7C(arg1, 0);
+        return IzMalloc(arg1, 0);
     }
 }
 
-void fn_803725F0(s32 arg0, s32 arg1) {
-    void fn_8037D0E8(s32, s32);
+void HyPaletteSystem_Free(s32 arg0, s32 arg1) {
+    void IzFree(s32, s32);
 
-    fn_8037D0E8(arg1, 0);
+    IzFree(arg1, 0);
 }
 
-s32 fn_803725FC(T_fn_803725FC_arg0 *arg0) {
+s32 HyPaletteUnit_ClearLoaded(T_fn_803725FC_arg0 *arg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xDFFFFFFF);
     return 1;
 }
 
-void *lbl_80439370[4] = {
-    0, 0, &fn_8037253C, 0
+void *HyPaletteSystem_vtbl[4] = {
+    0, 0, &HyPaletteSystem_dtor, 0
 };
 
 #pragma force_active on
-s32 lbl_80570A30 = 0;  /* 0x80570A30 */
+s32 gHyPaletteSystem = 0;  /* 0x80570A30 */
 
 } /* extern "C" */

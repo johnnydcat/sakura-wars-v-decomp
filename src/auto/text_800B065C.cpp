@@ -15,7 +15,7 @@ typedef struct S800B0960 { S800B0960_MEMBERS } S800B0960;
     u8 p0[0x1C]; \
     f32 f1C;
 typedef struct S800B111C { S800B111C_MEMBERS } S800B111C;
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800B071C_arg1 T_fn_800B071C_arg1;
 typedef struct T_fn_800B111C_end T_fn_800B111C_end;
@@ -37,11 +37,11 @@ extern void *lbl_803EC338[];
 
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct DrawParams1034 { f32 x,y,z,w; u32 color; s32 a,b; } DrawParams1034;
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 typedef struct Triple {
     s32 unk0;
@@ -49,24 +49,24 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-s32 fn_803718D8(void *);
+s32 HyTexture_IsReady(void *);
 
 s32 fn_800B065C(Obj803EC338 *arg0) {
-    s32 fn_803718D8(void *);
+    s32 HyTexture_IsReady(void *);
     u32 i;
-    Obj80439350 *p;
+    HyTexture *p;
 
     for (i = 0; i < ((u32)arg0->f14); i++) {
-        p = (Obj80439350 *)(((void **)arg0->f18)[i]);
+        p = (HyTexture *)(((void **)arg0->f18)[i]);
         if (p != NULL && p->f90 == 0) {
             return 0;
         }
     }
     for (i = 0; i < ((u32)arg0->f44_s); i++) {
-        p = (Obj80439350 *)(((void **)arg0->f48_s)[i]);
-        if (p != NULL && fn_803718D8(p) == 0) {
+        p = (HyTexture *)(((void **)arg0->f48_s)[i]);
+        if (p != NULL && HyTexture_IsReady(p) == 0) {
             return 0;
         }
     }
@@ -195,32 +195,32 @@ f32 fn_800B0ADC(Obj803EC338 *arg0, u32 arg1, s32 arg2, f32 arg3) {
 }
 
 s32 fn_800B0B68(u32 arg0,u32 arg1,f32 farg0) {
-s32 fn_80381544(f32);
-f32 fn_80381560(s32);
-f32 fn_8039DFA8(s32);
+s32 IzFtoI(f32);
+f32 IzItoF(s32);
+f32 IzSinIdx(s32);
 
 s32 r,a,g,b,red,alpha,green,blue,angle;
 f32 f,delta;
-angle=fn_80381544(182.044449f*(90.0f*farg0));
+angle=IzFtoI(182.044449f*(90.0f*farg0));
 red=(arg0>>16)&255;
-f=fn_8039DFA8(angle);
-delta=fn_80381560(((arg1>>16)&255)-red);
-r=red+fn_80381544(delta*f);
-angle=fn_80381544(182.044449f*(90.0f*farg0));
+f=IzSinIdx(angle);
+delta=IzItoF(((arg1>>16)&255)-red);
+r=red+IzFtoI(delta*f);
+angle=IzFtoI(182.044449f*(90.0f*farg0));
 alpha=arg0>>24;
-f=fn_8039DFA8(angle);
-delta=fn_80381560((arg1>>24)-alpha);
-a=alpha+fn_80381544(delta*f);
-angle=fn_80381544(182.044449f*(90.0f*farg0));
+f=IzSinIdx(angle);
+delta=IzItoF((arg1>>24)-alpha);
+a=alpha+IzFtoI(delta*f);
+angle=IzFtoI(182.044449f*(90.0f*farg0));
 green=(arg0>>8)&255;
-f=fn_8039DFA8(angle);
-delta=fn_80381560(((arg1>>8)&255)-green);
-g=green+fn_80381544(delta*f);
-angle=fn_80381544(182.044449f*(90.0f*farg0));
+f=IzSinIdx(angle);
+delta=IzItoF(((arg1>>8)&255)-green);
+g=green+IzFtoI(delta*f);
+angle=IzFtoI(182.044449f*(90.0f*farg0));
 blue=arg0&255;
-f=fn_8039DFA8(angle);
-delta=fn_80381560((arg1&255)-blue);
-b=blue+fn_80381544(delta*f);
+f=IzSinIdx(angle);
+delta=IzItoF((arg1&255)-blue);
+b=blue+IzFtoI(delta*f);
 return (b&255)|((g<<8)&0xFF00)|((a<<24)|((r<<16)&0xFF0000));
 }
 
@@ -312,7 +312,7 @@ arg0->f138=0;
 
 void *fn_800B0E2C(Obj803EC338 *arg0, s32 arg1) {
 
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
@@ -322,11 +322,11 @@ void *fn_800B0E2C(Obj803EC338 *arg0, s32 arg1) {
             child->m803ABC68();
         }
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -336,8 +336,8 @@ void fn_800B0EC8(Obj803EC338 *arg0) {
 s32 fn_800B111C(S800B111C *,T_fn_800B111C_end *,void*,s32,void*,T_fn_800B111C_end *,f32);
 s32 fn_800B12AC(S800B111C *,s32*,f32*,s32,s32,s32,f32);
 void fn_800B13AC(Obj803EC338 *);
-void fn_8035E7B8(s32,void*,void*,s32);
-void fn_8036EBB0(s32,s32);
+void HyCamera_SetLookAt(s32,void*,void*,s32);
+void HyScreen_SetFov(s32,s32);
 if (((s32)(arg0)->f14)) {
 if (!arg0->f28) {
 if (!arg0->fE8) {
@@ -349,39 +349,39 @@ if(!arg0->fE4) arg0->fE4=fn_800B12AC((S800B111C *)arg0, &arg0->fCC, &arg0->fDC, 
 }
 if(arg0->f24) {
 if(arg0->fE8) {
-fn_8035E7B8(((s32)(arg0)->f14),&arg0->f100,&arg0->f110,arg0->f124);
-fn_8036EBB0(((s32)(arg0)->f18),arg0->f120);
+HyCamera_SetLookAt(((s32)(arg0)->f14),&arg0->f100,&arg0->f110,arg0->f124);
+HyScreen_SetFov(((s32)(arg0)->f18),arg0->f120);
 } else {
-fn_8035E7B8(((s32)(arg0)->f14),&arg0->f30,&arg0->f70,arg0->fCC);
-fn_8036EBB0(((s32)(arg0)->f18),arg0->fB0);
+HyCamera_SetLookAt(((s32)(arg0)->f14),&arg0->f30,&arg0->f70,arg0->fCC);
+HyScreen_SetFov(((s32)(arg0)->f18),arg0->fB0);
 }
 }
 }
 }
 
 void fn_800B1034(Obj803EC338 *arg0){
-extern void *lbl_805709A0;
+extern void *gHyCurrentEnv;
 
-s32 fn_80362950(void *);
-s32 fn_80362980(void *);
-M2C_UNK fn_80362968(void *);
-M2C_UNK fn_8039E338(void *,void *,void *);
-M2C_UNK fn_8036DAF8(void *,s32);
+s32 HyEnv_PushMatrix(void *);
+s32 HyEnv_GetMatrix(void *);
+M2C_UNK HyEnv_PopMatrix(void *);
+M2C_UNK IzMtx_CopyTranslate(void *,void *,void *);
+M2C_UNK HyDrawSphere(void *,s32);
 DrawParams1034 p;
 void *m;
 if(((s32)arg0->f2C)){
 p.x=arg0->f20;p.y=p.x;p.z=p.x;
 p.w=1.0f;
 p.color=-1;p.a=10;p.b=10;
-if(fn_80362950(lbl_805709A0)){
-m=(void*)fn_80362980(lbl_805709A0);fn_8039E338(m,m,&arg0->f70);
-fn_8036DAF8(&p,0);fn_80362968(lbl_805709A0);
+if(HyEnv_PushMatrix(gHyCurrentEnv)){
+m=(void*)HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_CopyTranslate(m,m,&arg0->f70);
+HyDrawSphere(&p,0);HyEnv_PopMatrix(gHyCurrentEnv);
 }
 if(!arg0->f24){
 p.color=0xFF0000FF;
-if(fn_80362950(lbl_805709A0)){
-m=(void*)fn_80362980(lbl_805709A0);fn_8039E338(m,m,&arg0->f30);
-fn_8036DAF8(&p,0);fn_80362968(lbl_805709A0);
+if(HyEnv_PushMatrix(gHyCurrentEnv)){
+m=(void*)HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_CopyTranslate(m,m,&arg0->f30);
+HyDrawSphere(&p,0);HyEnv_PopMatrix(gHyCurrentEnv);
 }
 }
 }
@@ -389,10 +389,10 @@ fn_8036DAF8(&p,0);fn_80362968(lbl_805709A0);
 
 typedef struct Vec4B111CWords { u32 w[sizeof(Vec4B111C) / 4]; } Vec4B111CWords; /* Vec4B111C as words: C++ would copy it member by member */
 s32 fn_800B111C(S800B111C *self,T_fn_800B111C_end *out,void *progress,s32 mode,void *start,T_fn_800B111C_end *end,f32 speed) {
- void fn_803A1308(void *,void *,void *,f32);
- void fn_803A1240(void *,void *,void *);
- void fn_803A12B0(void *,void *,f32);
- void fn_803A11D0(void *,void *,void *);
+ void IzVec_Lerp(void *,void *,void *,f32);
+ void IzVec_Sub(void *,void *,void *);
+ void IzVec_Scale(void *,void *,f32);
+ void IzVec_Add(void *,void *,void *);
  
  Vec4B111C result,scaled,delta,tmpDelta,tmpScaled,tmpResult;
  f32 t,ease;
@@ -407,15 +407,15 @@ s32 fn_800B111C(S800B111C *self,T_fn_800B111C_end *out,void *progress,s32 mode,v
  *(f32 *)progress=1.0f;
  done=1;break;
  }
- case 1: fn_803A1308(out,start,end,*(f32 *)progress);break;
+ case 1: IzVec_Lerp(out,start,end,*(f32 *)progress);break;
  case 2:
  t=1.0f-*(f32 *)progress;
  ease=1.0f-t*t;
- fn_803A1240(&tmpDelta,end,start);
+ IzVec_Sub(&tmpDelta,end,start);
  *(Vec4B111CWords *)&delta = *(Vec4B111CWords *)&tmpDelta;
- fn_803A12B0(&tmpScaled,&delta,ease);
+ IzVec_Scale(&tmpScaled,&delta,ease);
  *(Vec4B111CWords *)&scaled = *(Vec4B111CWords *)&tmpScaled;
- fn_803A11D0(&tmpResult,start,&scaled);
+ IzVec_Add(&tmpResult,start,&scaled);
  *(Vec4B111CWords *)&result = *(Vec4B111CWords *)&tmpResult;
  {f32 w,z,y,x;
  x=result.x;y=result.y;z=result.z;w=result.w;
@@ -427,8 +427,8 @@ s32 fn_800B111C(S800B111C *self,T_fn_800B111C_end *out,void *progress,s32 mode,v
 }
 
 s32 fn_800B12AC(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 delta){
- s32 fn_80381544(f32);
- f32 fn_80381560(s32);
+ s32 IzFtoI(f32);
+ f32 IzItoF(s32);
  
  s32 done=0;
  u16 a,b;
@@ -440,13 +440,13 @@ s32 fn_800B12AC(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 d
  f32 f;
  start=(u16)start;b=end; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
  f=*t;
- *out=(s16)((s16)start+(s16)fn_80381544(f*fn_80381560((s16)b-(s16)start)));
+ *out=(s16)((s16)start+(s16)IzFtoI(f*IzItoF((s16)b-(s16)start)));
  break;
  }
  case 2:{
  f32 f=1.0f-*t;
  f=1.0f-f*f;
- *out=start+fn_80381544(f*fn_80381560(end-start));
+ *out=start+IzFtoI(f*IzItoF(end-start));
  break;
  }
  }
@@ -456,38 +456,38 @@ s32 fn_800B12AC(S800B111C *arg0,s32 *out,f32 *t,s32 mode,s32 start,s32 end,f32 d
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_800B13AC(Obj803EC338 *arg0) {
     void fn_800B14F4(Obj803EC338 *);
-    M2C_UNK fn_8035E844(s32, void *);
-    M2C_UNK fn_8035E898(s32, void *);
-    s32 fn_8035E8D8(s32);
-    M2C_UNK fn_8035EB68(s32, s32);
-    M2C_UNK fn_8035EC28(s32, s32);
-    M2C_UNK fn_8035F110(s32, f32);
-    f32 fn_8035F120(s32);
-    s32 fn_8036EC20(s32);
+    M2C_UNK HyCamera_GetPosition(s32, void *);
+    M2C_UNK HyCamera_GetTarget(s32, void *);
+    s32 HyCamera_GetRoll(s32);
+    M2C_UNK HyCamera_ApplyMotion(s32, s32);
+    M2C_UNK HyCamera_ApplyMotionMatrix(s32, s32);
+    M2C_UNK HyCameraMotion_SetFrame(s32, f32);
+    f32 HyCameraMotion_GetFrameCount(s32);
+    s32 HyScreen_GetFov(s32);
 
     if (arg0->fE8 != 0) {
-        fn_8035F110(arg0->fE8, arg0->fF4);
+        HyCameraMotion_SetFrame(arg0->fE8, arg0->fF4);
         if (arg0->fF0 != 0) {
-            fn_8035EC28(((s32)arg0->f14), arg0->fE8);
+            HyCamera_ApplyMotionMatrix(((s32)arg0->f14), arg0->fE8);
         } else {
-            fn_8035EB68(((s32)arg0->f14), arg0->fE8);
+            HyCamera_ApplyMotion(((s32)arg0->f14), arg0->fE8);
         }
-        fn_8035E844(((s32)arg0->f14), &arg0->f100);
-        fn_8035E898(((s32)arg0->f14), &arg0->f110);
-        arg0->f124 = fn_8035E8D8(((s32)arg0->f14));
-        arg0->f120 = fn_8036EC20(((s32)arg0->f18));
+        HyCamera_GetPosition(((s32)arg0->f14), &arg0->f100);
+        HyCamera_GetTarget(((s32)arg0->f14), &arg0->f110);
+        arg0->f124 = HyCamera_GetRoll(((s32)arg0->f14));
+        arg0->f120 = HyScreen_GetFov(((s32)arg0->f18));
         arg0->fF4 += arg0->fF8;
         if (arg0->fFC < 0) {
-            if (arg0->fF4 >= fn_8035F120(arg0->fE8)) {
-                arg0->fF4 -= fn_8035F120(arg0->fE8);
+            if (arg0->fF4 >= HyCameraMotion_GetFrameCount(arg0->fE8)) {
+                arg0->fF4 -= HyCameraMotion_GetFrameCount(arg0->fE8);
             }
         } else if (arg0->fFC == 0) {
-            if (arg0->fF4 > fn_8035F120(arg0->fE8) - 1.0f) {
+            if (arg0->fF4 > HyCameraMotion_GetFrameCount(arg0->fE8) - 1.0f) {
                 fn_800B14F4(arg0);
             }
         } else {
-            if (arg0->fF4 >= fn_8035F120(arg0->fE8)) {
-                arg0->fF4 -= fn_8035F120(arg0->fE8);
+            if (arg0->fF4 >= HyCameraMotion_GetFrameCount(arg0->fE8)) {
+                arg0->fF4 -= HyCameraMotion_GetFrameCount(arg0->fE8);
                 arg0->fFC--;
             }
         }
@@ -590,9 +590,9 @@ void fn_800B167C(Obj803EC338 *arg0,const T_fn_800B111C_end *arg1) {
     }
 }
 
-M2C_UNK fn_80362980(void *);
+M2C_UNK HyEnv_GetMatrix(void *);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern const f32 lbl_80571DAC = 200.0f;
 extern const f32 lbl_80571DB0 = 0.2f;

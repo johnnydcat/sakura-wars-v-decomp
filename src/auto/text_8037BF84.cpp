@@ -4,13 +4,13 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8037CBC0: first parameter of fn_8037CBC0 */
+/* S8037CBC0: first parameter of IzFileServer_ResolvePath */
 #define S8037CBC0_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_8037CBC0_node *f18;
 typedef struct S8037CBC0 { S8037CBC0_MEMBERS } S8037CBC0;
-/* Obj80439638: vtable lbl_80439638 (auto/text_8037BF84.cpp); ctor/dtor fn_8037C208, fn_8037C248; alloc size 0x28; base Obj803DF4E0 */
-typedef struct Obj80439638 {
+/* IzFileServer: vtable IzFileServer_vtbl (auto/text_8037BF84.cpp); ctor/dtor IzFileServer_ctor, IzFileServer_dtor; alloc size 0x28; base Obj803DF4E0 */
+typedef struct IzFileServer {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -43,7 +43,7 @@ typedef struct Obj80439638 {
     s32 f74;
     s32 f78;
     s32 f7C;
-} Obj80439638;
+} IzFileServer;
 #include "cls/S8037A748.h"
 struct Pool_lbl_803DA1F8 {
     char s0[27];
@@ -96,7 +96,7 @@ struct T_fn_8037CBC0_node { T_fn_8037CBC0_node_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-M2C_UNK fn_80379EB8(const void *, ...);
+M2C_UNK IzWarning(const void *, ...);
 
 extern const s32 lbl_803DA1E8[];
 typedef struct MountNode8037 { char *name; s32 type, mode; char *path; struct MountNode8037 *next; } MountNode8037;
@@ -147,129 +147,129 @@ struct Obj : ObjBase {
     Obj *f18;
 };
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-extern u8 lbl_80439320[];
+extern u8 HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
+void *IzMalloc(s32,s32);
 
-M2C_UNK fn_80379D08(const void *fmt, ...);
+M2C_UNK IzInfo(const void *fmt, ...);
 
-s32 fn_8037A844(void *arg0);
+s32 IzFileBase_Process(void *arg0);
 
-s32 fn_8037BF84(void) {
-    extern s32 lbl_80570A80;
-    return lbl_80570A80;
+s32 IzFileServer_Get(void) {
+    extern s32 gIzFileServer;
+    return gIzFileServer;
 }
 
-s32 fn_8037BF8C(void) {
-    void *fn_8000D760(M2C_UNK);
-    M2C_UNK fn_80379EB8(const void *, ...);
-    void *fn_8037C208(Obj80439638 *);
-    extern s32 lbl_80570A80;
+s32 IzFileServer_Create(void) {
+    void *GnkNew(M2C_UNK);
+    M2C_UNK IzWarning(const void *, ...);
+    void *IzFileServer_ctor(IzFileServer *);
+    extern s32 gIzFileServer;
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
-    Obj80439638 *var_r3;
+    IzFileServer *var_r3;
 
-    if (lbl_80570A80 != 0) {
-        fn_80379EB8(lbl_803DA1F8.s0);
+    if (gIzFileServer != 0) {
+        IzWarning(lbl_803DA1F8.s0);
         return 0;
     }
-    var_r3 = (Obj80439638 *)fn_8000D760(0x28);
+    var_r3 = (IzFileServer *)GnkNew(0x28);
     if (var_r3 != NULL) {
-        var_r3 = (Obj80439638 *)fn_8037C208(var_r3);
+        var_r3 = (IzFileServer *)IzFileServer_ctor(var_r3);
     }
-    lbl_80570A80 = (s32)var_r3;
+    gIzFileServer = (s32)var_r3;
     return var_r3 != NULL;
 }
 
-s32 fn_8037BFF0(void) {
- M2C_UNK fn_80379EB8(const void *, ...);
- extern s32 lbl_80570A80;
+s32 IzFileServer_Destroy(void) {
+ M2C_UNK IzWarning(const void *, ...);
+ extern s32 gIzFileServer;
  extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
- if (lbl_80570A80 != 0) {
- delete (DelObj10 *)lbl_80570A80;
- lbl_80570A80=0;
+ if (gIzFileServer != 0) {
+ delete (DelObj10 *)gIzFileServer;
+ gIzFileServer=0;
  return 1;
  }
- fn_80379EB8(lbl_803DA1F8.s1B);
+ IzWarning(lbl_803DA1F8.s1B);
  return 0;
 }
 
-s32 fn_8037C058(void) {
-    s32 fn_8037C320(Obj80439638 *);
-    M2C_UNK fn_80379EB8(const void *, ...);
-    extern s32 lbl_80570A80;
+s32 IzFileServer_Update(void) {
+    s32 IzFileServer_ProcessFiles(IzFileServer *);
+    M2C_UNK IzWarning(const void *, ...);
+    extern s32 gIzFileServer;
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
-    if (lbl_80570A80 != 0) {
-        return fn_8037C320((Obj80439638 *)lbl_80570A80);
+    if (gIzFileServer != 0) {
+        return IzFileServer_ProcessFiles((IzFileServer *)gIzFileServer);
     }
-    fn_80379EB8(lbl_803DA1F8.s1B);
+    IzWarning(lbl_803DA1F8.s1B);
     return 0;
 }
 
-s32 fn_8037C0A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80379EB8(const void *, ...);
-    s32 fn_8037C52C(Obj80439638 *, s32, s32, s32, s32);
-    extern s32 lbl_80570A80;
+s32 IzFileServer_Assign(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzWarning(const void *, ...);
+    s32 IzFileServer_AssignDevice(IzFileServer *, s32, s32, s32, s32);
+    extern s32 gIzFileServer;
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
-    if (lbl_80570A80 != 0) {
-        return fn_8037C52C((Obj80439638 *)lbl_80570A80, arg0, arg1, arg2, arg3);
+    if (gIzFileServer != 0) {
+        return IzFileServer_AssignDevice((IzFileServer *)gIzFileServer, arg0, arg1, arg2, arg3);
     }
-    fn_80379EB8(lbl_803DA1F8.s1B);
+    IzWarning(lbl_803DA1F8.s1B);
     return 0;
 }
 
-s32 fn_8037C108(s32 arg0) {
-    s32 fn_8037C8E0(s32, s32);
-    M2C_UNK fn_80379EB8(const void *, ...);
-    extern s32 lbl_80570A80;
+s32 IzFileServer_Unassign(s32 arg0) {
+    s32 IzFileServer_UnassignDevice(s32, s32);
+    M2C_UNK IzWarning(const void *, ...);
+    extern s32 gIzFileServer;
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
-    if (lbl_80570A80 != 0) {
-        return fn_8037C8E0(lbl_80570A80, arg0);
+    if (gIzFileServer != 0) {
+        return IzFileServer_UnassignDevice(gIzFileServer, arg0);
     }
-    fn_80379EB8(lbl_803DA1F8.s1B);
+    IzWarning(lbl_803DA1F8.s1B);
     return 0;
 }
 
-s32 fn_8037C158(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80379EB8(const void *, ...);
-    s32 fn_8037CBC0(S8037CBC0 *, s32, s32, s32);
-    extern s32 lbl_80570A80;
+s32 IzFileServer_MakePath(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK IzWarning(const void *, ...);
+    s32 IzFileServer_ResolvePath(S8037CBC0 *, s32, s32, s32);
+    extern s32 gIzFileServer;
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
-    if (lbl_80570A80 != 0) {
-        return fn_8037CBC0((S8037CBC0 *)lbl_80570A80, arg0, arg1, arg2);
+    if (gIzFileServer != 0) {
+        return IzFileServer_ResolvePath((S8037CBC0 *)gIzFileServer, arg0, arg1, arg2);
     }
-    fn_80379EB8(lbl_803DA1F8.s1B);
+    IzWarning(lbl_803DA1F8.s1B);
     return -1;
 }
 
 s32 fn_8037C1B8(s32 arg0) {
-    s32 fn_8037C3D0(Obj80439638 *, s32);
-    M2C_UNK fn_80379EB8(const void *, ...);
-    extern s32 lbl_80570A80;
+    s32 fn_8037C3D0(IzFileServer *, s32);
+    M2C_UNK IzWarning(const void *, ...);
+    extern s32 gIzFileServer;
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
-    if (lbl_80570A80 != 0) {
-        return fn_8037C3D0((Obj80439638 *)lbl_80570A80, arg0);
+    if (gIzFileServer != 0) {
+        return fn_8037C3D0((IzFileServer *)gIzFileServer, arg0);
     }
-    fn_80379EB8(lbl_803DA1F8.s1B);
+    IzWarning(lbl_803DA1F8.s1B);
     return 0;
 }
 
-void * fn_8037C208(Obj80439638 *arg0);
+void * IzFileServer_ctor(IzFileServer *arg0);
 
-void *fn_8037C208(Obj80439638 *arg0) {
-    extern void * lbl_80439638[];
+void *IzFileServer_ctor(IzFileServer *arg0) {
+    extern void * IzFileServer_vtbl[];
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80439638;
+    arg0->f10 = IzFileServer_vtbl;
     arg0->f0 = 0x56534C46;
     arg0->f18 = (T_fn_8037C248_node *)0;
     arg0->f14 = (void *)0;
@@ -279,49 +279,49 @@ void *fn_8037C208(Obj80439638 *arg0) {
     return arg0;
 }
 
-void *fn_8037C248(Obj80439638 *arg0, s32 arg1) {
-    void fn_8037D0E8(s32, s32);
-    M2C_UNK fn_8000D810(void *);
+void *IzFileServer_dtor(IzFileServer *arg0, s32 arg1) {
+    void IzFree(s32, s32);
+    M2C_UNK GnkDelete(void *);
     M2C_UNK fn_80229B9C(s32);
-    extern void * lbl_80439638[];
-    extern u8 lbl_803DF4E0[];
+    extern void * IzFileServer_vtbl[];
+    extern u8 IzBase_vtbl[];
     T_fn_8037C248_node *node;
     T_fn_8037C248_node *next;
 
     if (arg0 != NULL) {
         node = arg0->f18;
-        arg0->f10 = lbl_80439638;
+        arg0->f10 = IzFileServer_vtbl;
         while (node != 0) {
             next = node->f10;
             if (node->f8 == 2) {
                 fn_80229B9C(node->f0);
             }
-            fn_8037D0E8((s32)node, 0);
+            IzFree((s32)node, 0);
             node = next;
         }
         if (arg0->f24 != 0) {
-            fn_8037D0E8(arg0->f24, 0);
+            IzFree(arg0->f24, 0);
         }
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_8037C320(Obj80439638 *arg0);
+s32 IzFileServer_ProcessFiles(IzFileServer *arg0);
 
-s32 fn_8037C320(Obj80439638 *arg0) {
-    M2C_UNK fn_8037A844(void *);
+s32 IzFileServer_ProcessFiles(IzFileServer *arg0) {
+    M2C_UNK IzFileBase_Process(void *);
     S8037A748 *var_r31;
 
     var_r31 = (S8037A748 *)(arg0->f14);
     while (var_r31 != NULL) {
-        fn_8037A844(var_r31);
+        IzFileBase_Process(var_r31);
         var_r31 = var_r31->f18;
     }
     return 1;
@@ -338,22 +338,22 @@ s32 fn_8037C364(T_fn_8037C364_arg0 *arg0) {
     return 0;
 }
 
-s32 fn_8037C3D0(Obj80439638 *arg0, s32 arg1);
+s32 fn_8037C3D0(IzFileServer *arg0, s32 arg1);
 
-s32 fn_8037C3D0(Obj80439638 *arg0, s32 arg1) {
-    void fn_8037D0E8(s32, s32);
-    void *fn_8037CF7C(s32, s32);
+s32 fn_8037C3D0(IzFileServer *arg0, s32 arg1) {
+    void IzFree(s32, s32);
+    void *IzMalloc(s32, s32);
     s32 strlen(s32);
     M2C_UNK strcpy(void *, s32);
     s32 str;
 
     str = arg0->f24;
     if (str != 0) {
-        fn_8037D0E8(str, 0);
+        IzFree(str, 0);
         arg0->f24 = 0;
     }
     if (arg1 != 0) {
-        void *buf = fn_8037CF7C(strlen(arg1) + 1, 0);
+        void *buf = IzMalloc(strlen(arg1) + 1, 0);
 
         arg0->f24 = (s32)buf;
         if (buf == NULL) {
@@ -373,7 +373,7 @@ typedef struct T_fn_8037C460_temp_r5 {
     u8 pad0[0x1C];
     void * f1C;
 } T_fn_8037C460_temp_r5;
-void fn_8037C460(Obj80439638 *arg0, T_fn_8037C460_arg1 *arg1) {
+void IzFileServer_AddFile(IzFileServer *arg0, T_fn_8037C460_arg1 *arg1) {
     T_fn_8037C460_temp_r5 *temp_r5;
 
     temp_r5 = (T_fn_8037C460_temp_r5 *)arg0->f14;
@@ -386,7 +386,7 @@ void fn_8037C460(Obj80439638 *arg0, T_fn_8037C460_arg1 *arg1) {
 
 
 
-void fn_8037C47C(Obj80439638 *arg0, T_fn_8037C47C_arg1 *arg1) {
+void IzFileServer_RemoveFile(IzFileServer *arg0, T_fn_8037C47C_arg1 *arg1) {
     T_fn_8037C460_temp_r5 *temp_r3;
     T_fn_8037C460_temp_r5 *temp_r3_2;
     T_fn_8037C460_arg1 *temp_r5;
@@ -407,7 +407,7 @@ void fn_8037C47C(Obj80439638 *arg0, T_fn_8037C47C_arg1 *arg1) {
     }
 }
 
-void fn_8037C4C8(u8 *dst, const char *src) {
+void IzFileServer_NormalizeLetter(u8 *dst, const char *src) {
     while (*src != 0) {
         *dst = *src;
         if (*++src == 0 && (s32) *dst == '+') {
@@ -424,20 +424,20 @@ void fn_8037C4C8(u8 *dst, const char *src) {
 #pragma dont_inline on
 
 void fn_8037C520(void *arg0, u8 *dst, char *src) {
-    fn_8037C4C8(dst, src);
+    IzFileServer_NormalizeLetter(dst, src);
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8037C52C(Obj80439638 *arg0, s32 name, s32 arg2, s32 arg3, s32 arg4);
+s32 IzFileServer_AssignDevice(IzFileServer *arg0, s32 name, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8037C52C(Obj80439638 *arg0, s32 name, s32 arg2, s32 arg3, s32 arg4) {
+s32 IzFileServer_AssignDevice(IzFileServer *arg0, s32 name, s32 arg2, s32 arg3, s32 arg4) {
 extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
 s32 strcmp(s32,u8 *);
 M2C_UNK fn_80229B9C(s32);
 s32 fn_80229AC4(char *,char *,s32);
-void fn_8037D0E8(s32,s32);
+void IzFree(s32,s32);
 u8 *arg1=(u8*)name;
 
 u8 buf[17];
@@ -448,16 +448,16 @@ MountNode8037 **link;
 MountNode8037 *entry;
 
 n=strlen((s32)arg1);
-if(n>16){fn_80379EB8(lbl_803DA1F8.s36);return 0;}
-if(n<=0 || (s32)*(u8*)(n+name-1)!='+'){fn_80379EB8(lbl_803DA1F8.s51);return 0;}
-fn_8037C4C8(buf,(char*)arg1);
+if(n>16){IzWarning(lbl_803DA1F8.s36);return 0;}
+if(n<=0 || (s32)*(u8*)(n+name-1)!='+'){IzWarning(lbl_803DA1F8.s51);return 0;}
+IzFileServer_NormalizeLetter(buf,(char*)arg1);
 for(i=0;lbl_803DA1E8[i]!=6;i++) if(arg2==lbl_803DA1E8[i])break;
-if(lbl_803DA1E8[i]==6){fn_80379EB8(lbl_803DA1F8.s6E);return 0;}
+if(lbl_803DA1E8[i]==6){IzWarning(lbl_803DA1F8.s6E);return 0;}
 n=strlen((s32)arg3);
 total=strlen((s32)buf);
 total+=n;
-entry=(MountNode8037 *)fn_8037CF7C(total+0x16,0);
-if(!entry){fn_80379EB8(lbl_803DA1F8.s83);return 0;}
+entry=(MountNode8037 *)IzMalloc(total+0x16,0);
+if(!entry){IzWarning(lbl_803DA1F8.s83);return 0;}
 entry->name=(char*)(entry+1);
 entry->path=entry->name+strlen((s32)buf)+1;
 entry->type=arg2;entry->mode=arg4;entry->next=0;
@@ -471,40 +471,40 @@ while((s8)*(char*)arg3){u8 c=*(char*)arg3;*out=c;arg3++;if((s8)c=='\\')*out='/';
 link=(MountNode8037* *)&arg0->f18;
 while((node=*link)!=0){if(strcmp((s32)node->name,buf)==0)break;link=&node->next;}
 if(node){
-fn_80379D08(lbl_803DA1F8.s9C);
+IzInfo(lbl_803DA1F8.s9C);
 entry->next=(*link)->next;
 if((*link)->mode==2)fn_80229B9C((s32)(*link)->name);
 if(arg4==2 && fn_80229AC4(entry->name,entry->path,arg0->f24)!=0){
-fn_80379EB8(lbl_803DA1F8.sC7,entry->name);
-if((*link)->mode==2){*link=(*link)->next;fn_8037D0E8((s32)*link,0);}
-fn_8037D0E8((s32)entry,0);return 0;
+IzWarning(lbl_803DA1F8.sC7,entry->name);
+if((*link)->mode==2){*link=(*link)->next;IzFree((s32)*link,0);}
+IzFree((s32)entry,0);return 0;
 }
-fn_8037D0E8((s32)*link,0);
+IzFree((s32)*link,0);
 }else if(arg4==2 && fn_80229AC4(entry->name,entry->path,arg0->f24)!=0){
-fn_80379EB8(lbl_803DA1F8.sC7,entry->name);fn_8037D0E8((s32)entry,0);return 0;
+IzWarning(lbl_803DA1F8.sC7,entry->name);IzFree((s32)entry,0);return 0;
 }
 *link=entry;
 switch(entry->type){
-case 1:fn_80379D08(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.sF6);break;
-case 2:fn_80379D08(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.s107);break;
-default:fn_80379D08(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.s116);break;
+case 1:IzInfo(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.sF6);break;
+case 2:IzInfo(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.s107);break;
+default:IzInfo(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.s116);break;
 }
 return 1;
 }
 
-s32 fn_8037C8E0(Obj80439638 *arg0, s32 arg1);
+s32 IzFileServer_UnassignDevice(IzFileServer *arg0, s32 arg1);
 
-s32 fn_8037C8E0(Obj80439638 *arg0, s32 arg1) {
+s32 IzFileServer_UnassignDevice(IzFileServer *arg0, s32 arg1) {
 extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 s32 strlen(s32);
 s32 strcmp(s32,u8 *);
 M2C_UNK fn_80229B9C(s32);
-void fn_8037D0E8(s32,s32);
+void IzFree(s32,s32);
 u8 buf[17];
 T_fn_8037C248_node *node;
 T_fn_8037C248_node **link;
-if ((u32)strlen(arg1)>16) { fn_80379EB8(lbl_803DA1F8.s36); return 0; }
-fn_8037C4C8(buf,(const char*)arg1);
+if ((u32)strlen(arg1)>16) { IzWarning(lbl_803DA1F8.s36); return 0; }
+IzFileServer_NormalizeLetter(buf,(const char*)arg1);
 link=&arg0->f18;
 while ((node=*link)!=0) {
 if(strcmp(node->f0,buf)==0) break;
@@ -513,31 +513,31 @@ link=&node->f10;
 if(node) {
 *link=node->f10;
 switch(node->f4) {
-case 1: fn_80379D08(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.sF6); break;
-case 2: fn_80379D08(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.s107); break;
-default: fn_80379D08(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.s116); break;
+case 1: IzInfo(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.sF6); break;
+case 2: IzInfo(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.s107); break;
+default: IzInfo(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.s116); break;
 }
 if(node->f8==2) fn_80229B9C(node->f0);
-fn_8037D0E8((s32)node,0);
+IzFree((s32)node,0);
 return 1;
 }
-fn_80379EB8(lbl_803DA1F8.s13C); return 0;
+IzWarning(lbl_803DA1F8.s13C); return 0;
 }
 
-s32 fn_8037CA3C(Obj80439638 *arg0, s32 arg1) {
+s32 IzFileServer_GetDeviceType(IzFileServer *arg0, s32 arg1) {
     extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
     s32 strlen(s32);
-    M2C_UNK fn_80379EB8(const void *, ...);
+    M2C_UNK IzWarning(const void *, ...);
     s32 strcmp(s32, u8 *);
     u8 buf[0x11];
     T_fn_8037C248_node **link;
     T_fn_8037C248_node *node;
 
     if ((u32)strlen(arg1) > 0x10) {
-        fn_80379EB8(lbl_803DA1F8.s36);
+        IzWarning(lbl_803DA1F8.s36);
         return 0;
     }
-    fn_8037C4C8(buf, (const char *)arg1);
+    IzFileServer_NormalizeLetter(buf, (const char *)arg1);
     link = &arg0->f18;
     while ((node = *link) != NULL) {
         if (strcmp(node->f0, buf) == 0) {
@@ -584,14 +584,14 @@ void fn_8037CAE8(char *dst, char *path, char *tail, s32 absolute) {
 }
 
 #pragma global_optimizer off
-s32 fn_8037CBC0(S8037CBC0 *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 IzFileServer_ResolvePath(S8037CBC0 *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_8037CBC0(S8037CBC0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 IzFileServer_ResolvePath(S8037CBC0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
 s32 strcmp(s32,u8 *);
-void *fn_8037CF7C(s32,s32);
-M2C_UNK fn_80379EB8(const void *,...);
+void *IzMalloc(s32,s32);
+M2C_UNK IzWarning(const void *,...);
 extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 u8 key[17];
 char buf[17];
@@ -610,25 +610,25 @@ n++;
 }
 if(n>16){*(char**)arg1=(char *)NULL;return -1;}
 if(((char*)arg2)[n]==0){
-out=(char *)fn_8037CF7C(strlen((s32)arg2)+strlen((s32)arg3)+3,0);
+out=(char *)IzMalloc(strlen((s32)arg2)+strlen((s32)arg3)+3,0);
 *(char**)arg1=out;
-if(!out){fn_80379EB8(lbl_803DA1F8.s151);return -1;}
+if(!out){IzWarning(lbl_803DA1F8.s151);return -1;}
 fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
 buf[n]=0;
 a=n+arg2;
 arg2=a+1;
-fn_8037C4C8(key,buf);
+IzFileServer_NormalizeLetter(key,buf);
 node=arg0->f18;
 while(node){if(strcmp(node->f0,key)==0)break;node=node->f10;}
-if(!node){fn_80379EB8(lbl_803DA1F8.s16B);*(char**)arg1=(char *)NULL;return -1;}
+if(!node){IzWarning(lbl_803DA1F8.s16B);*(char**)arg1=(char *)NULL;return -1;}
 if(node->f4==5)size=32;
 else if(node->f8==2){size=strlen(node->fC)+strlen((s32)arg3)+3;}
 else {a=strlen((s32)arg2);b=strlen(node->fC);size=strlen((s32)arg3)+(b+a)+3;}
-out=(char *)fn_8037CF7C(size,0);
+out=(char *)IzMalloc(size,0);
 *(char**)arg1=out;
-if(!out){fn_80379EB8(lbl_803DA1F8.s151);return -1;}
+if(!out){IzWarning(lbl_803DA1F8.s151);return -1;}
 dst=out;
 if(node->f8==2){
 strcpy(out,node->f0);
@@ -673,11 +673,11 @@ extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8 = {
     "Assign is not found.\0%s:%s\0load rofs directory info failed.\0not rofs letter.\0set rofs directory info failed."
 };
 
-void *lbl_80439638[4] = {
-    0, 0, &fn_8037C248, 0
+void *IzFileServer_vtbl[4] = {
+    0, 0, &IzFileServer_dtor, 0
 };
 
 #pragma force_active on
-s32 lbl_80570A80 = 0;  /* 0x80570A80 */
+s32 gIzFileServer = 0;  /* 0x80570A80 */
 
 } /* extern "C" */

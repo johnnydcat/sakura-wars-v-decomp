@@ -1,18 +1,18 @@
 /* Functions from 0x8036C1D8 to 0x8036D040, a part of text_8036A5C0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
-#include "cls/Obj80439290.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyPaletteUnit.h"
+#include "cls/HyBase.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8036C6AC: first parameter of fn_8036C6AC; merged: S8036C778, S8036C820 */
-/* S8036C840: first parameter of fn_8036C840 */
+/* S8036C6AC: first parameter of HyObjManager_CloneChunk; merged: S8036C778, S8036C820 */
+/* S8036C840: first parameter of HyObjManager_CountObjects */
 #define S8036C840_MEMBERS \
     u8 p0[0x1C]; \
     struct T_fn_8036C840_p *f1C;
 typedef struct S8036C840 { S8036C840_MEMBERS } S8036C840;
-/* S8036CDEC: first parameter of fn_8036CDEC */
+/* S8036CDEC: first parameter of HyPaletteUnit_SetColors */
 #define S8036CDEC_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -23,10 +23,10 @@ typedef struct S8036C840 { S8036C840_MEMBERS } S8036C840;
     u8 p51[0x1]; \
     u16 f52;
 typedef struct S8036CDEC { S8036CDEC_MEMBERS } S8036CDEC;
-/* Obj80439260: vtable lbl_80439260 (auto/text_8036C1D8.c); ctor/dtor fn_8036C3C8, fn_8036C40C; alloc size 0x30; base Obj803DF4E0 */
+/* HyObjManager: vtable HyObjManager_vtbl (auto/text_8036C1D8.c); ctor/dtor HyObjManager_ctor, HyObjManager_dtor; alloc size 0x30; base Obj803DF4E0 */
 #define Obj80439260_MEMBERS \
     Obj803DF4E0_MEMBERS
-typedef struct Obj80439260 { Obj80439260_MEMBERS } Obj80439260;
+typedef struct HyObjManager { Obj80439260_MEMBERS } HyObjManager;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8036C6AC_arg1 T_fn_8036C6AC_arg1;
 typedef struct T_fn_8036C778_p T_fn_8036C778_p;
@@ -78,9 +78,9 @@ struct T_fn_8036CB48_arg1 { T_fn_8036CB48_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-extern void fn_8035DF6C();
-extern void fn_8035DF74();
-extern void fn_8035F48C();
+extern void HyBase_GetSubType();
+extern void HyBase_GetType();
+extern void HyBase_Release();
 
 ;
 ;
@@ -146,7 +146,7 @@ typedef struct ListOwner {
 struct ObjBase { u8 pad[0x10]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
 
-M2C_UNK fn_8036A57C(s32, s32);
+M2C_UNK HyError(s32, s32);
 struct TimedNode : DelObj10 {
     TimedNode *prev;
     TimedNode *next;
@@ -162,106 +162,106 @@ struct TimedList {
     s64 count;
 };
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 typedef struct T8036C5EC_next {
     u8 p0[0x14];
     void *f14;
 } T8036C5EC_next;
-s32 fn_8036C1D8(void) {
-    extern TimedList *lbl_805709F0;
-    lbl_805709F0 = 0;
+s32 HyObjManager_ClearSystem(void) {
+    extern TimedList *gHyObjManager;
+    gHyObjManager = 0;
     return 1;
 }
 
-s32 fn_8036C1E8(void) {
-    extern TimedList *lbl_805709F0;
-    M2C_UNK fn_8036A57C(s32, s32);
+s32 HyObjManager_CheckRemaining(void) {
+    extern TimedList *gHyObjManager;
+    M2C_UNK HyError(s32, s32);
 
-    if (lbl_805709F0 != NULL) {
-        fn_8036A57C(3, 0x11);
+    if (gHyObjManager != NULL) {
+        HyError(3, 0x11);
         return 0;
     }
     return 1;
 }
 
-s32 fn_8036C228(s32 arg0) {
-    extern TimedList *lbl_805709F0;
-    void *fn_8000D760(s32);
-    M2C_UNK fn_8036A57C(s32, s32);
-    void *fn_8036C3C8(Obj80439260 *, s32);
-    Obj80439260 *var_r3;
+s32 HyObjManager_CreateSystem(s32 arg0) {
+    extern TimedList *gHyObjManager;
+    void *GnkNew(s32);
+    M2C_UNK HyError(s32, s32);
+    void *HyObjManager_ctor(HyObjManager *, s32);
+    HyObjManager *var_r3;
 
-    if (lbl_805709F0 != NULL) {
-        fn_8036A57C(3, 0x12);
+    if (gHyObjManager != NULL) {
+        HyError(3, 0x12);
         return 0;
     }
-    var_r3 = (Obj80439260 *)(fn_8000D760(0x30));
+    var_r3 = (HyObjManager *)(GnkNew(0x30));
     if (var_r3 != NULL) {
-        var_r3 = (Obj80439260 *)(fn_8036C3C8(var_r3, arg0));
+        var_r3 = (HyObjManager *)(HyObjManager_ctor(var_r3, arg0));
     }
-    lbl_805709F0 = (TimedList *)var_r3;
+    gHyObjManager = (TimedList *)var_r3;
     if (var_r3 != NULL) {
         return 1;
     }
-    fn_8036A57C(4, 0x10);
+    HyError(4, 0x10);
     return 0;
 }
 
-s32 fn_8036C2AC(void) {
-    extern TimedList *lbl_805709F0;
+s32 HyObjManager_DestroySystem(void) {
+    extern TimedList *gHyObjManager;
     s32 var_r31;
 
     var_r31 = 0;
-    if (lbl_805709F0 != NULL) {
-        delete (DelObj10 *)lbl_805709F0;
-        lbl_805709F0 = (TimedList *)NULL;
+    if (gHyObjManager != NULL) {
+        delete (DelObj10 *)gHyObjManager;
+        gHyObjManager = (TimedList *)NULL;
         var_r31 = 1;
     } else {
-        fn_8036A57C(3, 0x13);
+        HyError(3, 0x13);
     }
     return var_r31;
 }
 
-s32 fn_8036C318(void) {
-    extern TimedList *lbl_805709F0;
-    void fn_8036C51C(TimedList *);
+s32 HyObjManager_UpdateSystem(void) {
+    extern TimedList *gHyObjManager;
+    void HyObjManager_FlushDeferred(TimedList *);
     s32 var_r0;
 
     var_r0 = 0;
-    if (lbl_805709F0 != NULL) {
-        fn_8036C51C(lbl_805709F0);
-        if (lbl_805709F0->f20 != 0) {
-            lbl_805709F0->f20 = 0;
+    if (gHyObjManager != NULL) {
+        HyObjManager_FlushDeferred(gHyObjManager);
+        if (gHyObjManager->f20 != 0) {
+            gHyObjManager->f20 = 0;
         }
         var_r0 = 1;
     }
     return var_r0;
 }
 
-s32 fn_8036C368(void) {
-    extern TimedList *lbl_805709F0;
-    s32 fn_8036C840(S8036C840 *);
+s32 HyObjManager_GetObjectCountSystem(void) {
+    extern TimedList *gHyObjManager;
+    s32 HyObjManager_CountObjects(S8036C840 *);
     s32 var_r0;
 
     var_r0 = 0;
-    if (lbl_805709F0 != NULL) {
-        var_r0 = fn_8036C840((S8036C840 *)lbl_805709F0);
+    if (gHyObjManager != NULL) {
+        var_r0 = HyObjManager_CountObjects((S8036C840 *)gHyObjManager);
     }
     return var_r0;
 }
 
-s32 fn_8036C3A0(void) {
-    extern TimedList *lbl_805709F0;
-    return lbl_805709F0->f14;
+s32 HyObjManager_GetHeap(void) {
+    extern TimedList *gHyObjManager;
+    return gHyObjManager->f14;
 }
 
 void fn_8036C3AC(void) {
-    extern TimedList *lbl_805709F0;
-    if (lbl_805709F0 != NULL) {
-        lbl_805709F0->f20 = 1;
+    extern TimedList *gHyObjManager;
+    if (gHyObjManager != NULL) {
+        gHyObjManager->f20 = 1;
     }
 }
 
@@ -269,16 +269,16 @@ void fn_8036C3C4(void) {
 
 }
 
-extern void * lbl_80439260[];
-void fn_8036C51C(TimedList *);
-s32 fn_8036C840(S8036C840 *);
-void * fn_8036C3C8(Obj80439260 *arg0, s32 arg1);
+extern void * HyObjManager_vtbl[];
+void HyObjManager_FlushDeferred(TimedList *);
+s32 HyObjManager_CountObjects(S8036C840 *);
+void * HyObjManager_ctor(HyObjManager *arg0, s32 arg1);
 
-void *fn_8036C3C8(Obj80439260 *arg0, s32 arg1) {
+void *HyObjManager_ctor(HyObjManager *arg0, s32 arg1) {
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80439260;
+    arg0->f10 = HyObjManager_vtbl;
     arg0->f0 = 0x4E4D4F48;
     arg0->f14 = (void *)arg1;
     arg0->f18 = (void *)0;
@@ -293,13 +293,13 @@ typedef struct Obj80439260_8036C1D8 {
     u8 p0[0x28];
     s64 f28;
 } Obj80439260_8036C1D8;
-void *fn_8036C40C(Obj80439260 *arg0,s32 arg1){
+void *HyObjManager_dtor(HyObjManager *arg0,s32 arg1){
     Obj80439260_8036C1D8 *self = (Obj80439260_8036C1D8 *)arg0;
-extern void * lbl_80439260[];
-extern u8 lbl_803DF4E0[];
+extern void * HyObjManager_vtbl[];
+extern u8 IzBase_vtbl[];
 TimedNode *node,*next;
 if(arg0){
-arg0->f10=lbl_80439260;
+arg0->f10=HyObjManager_vtbl;
 fn_8036C3C4();
 node=(TimedNode*)arg0->f1C;
 while(node){
@@ -309,13 +309,13 @@ self->f28--;
 node=next;
 }
 arg0->f1C = (s32)0;
-if((s32)arg0->f18 || self->f28!=0)fn_8036A57C(3,0x14);
-if(arg0){arg0->f10=lbl_803DF4E0;arg0->f0=0x44414544;}
-if(arg1>0)fn_8000D810(arg0);
+if((s32)arg0->f18 || self->f28!=0)HyError(3,0x14);
+if(arg0){arg0->f10=IzBase_vtbl;arg0->f0=0x44414544;}
+if(arg1>0)GnkDelete(arg0);
 }
 return arg0;
 }
-void fn_8036C51C(TimedList *arg0) {
+void HyObjManager_FlushDeferred(TimedList *arg0) {
     TimedList *list = arg0;
     TimedNode *node = list->head;
     TimedNode *next;
@@ -338,7 +338,7 @@ void fn_8036C51C(TimedList *arg0) {
     }
 }
 
-void fn_8036C5EC(Obj80439260 *arg0, T8036C5EC_arg1 *arg1) {
+void HyObjManager_Register(HyObjManager *arg0, T8036C5EC_arg1 *arg1) {
     Obj80439260_8036C1D8 *self = (Obj80439260_8036C1D8 *)arg0;
     T8036C5EC_next *next;
 
@@ -355,7 +355,7 @@ void fn_8036C5EC(Obj80439260 *arg0, T8036C5EC_arg1 *arg1) {
     }
 }
 
-void fn_8036C640(ListOwner *owner, ListNode *node) {
+void HyObjManager_Unregister(ListOwner *owner, ListNode *node) {
     ListNode *head;
 
     if (node->state == 1) {
@@ -378,10 +378,10 @@ void fn_8036C640(ListOwner *owner, ListNode *node) {
     }
 }
 
-void *fn_8036C6AC(TimedList *arg0, T_fn_8036C6AC_arg1 *arg1) {
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037CF7C(s32, s32);
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+void *HyObjManager_CloneChunk(TimedList *arg0, T_fn_8036C6AC_arg1 *arg1) {
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzMalloc(s32, s32);
+    M2C_UNK IzMemCopy(void *, void *, s32);
     void *p;
     s32 size;
     u32 a;
@@ -392,22 +392,22 @@ void *fn_8036C6AC(TimedList *arg0, T_fn_8036C6AC_arg1 *arg1) {
     size = (((a >> 24) | ((a >> 8) & (s32)0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
          + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
     if (arg0->f14 != 0) {
-        p = (void *)fn_8037D2CC(arg0->f14, size, 0);
+        p = (void *)IzHeap_Alloc(arg0->f14, size, 0);
     } else {
-        p = fn_8037CF7C(size, 0);
+        p = IzMalloc(size, 0);
     }
     if (p == NULL) {
-        fn_8036A57C(3, 0x15);
+        HyError(3, 0x15);
         return NULL;
     }
-    fn_8037EDD0(p, arg1, size);
+    IzMemCopy(p, arg1, size);
     return p;
 }
 
-void *fn_8036C778(TimedList *arg0, s32 arg1) {
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037CF7C(s32, s32);
-    M2C_UNK fn_8036A57C(s32, s32);
+void *HyObjManager_AllocContainer(TimedList *arg0, s32 arg1) {
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzMalloc(s32, s32);
+    M2C_UNK HyError(s32, s32);
     u32 size;
     s32 total;
     T_fn_8036C778_p *p;
@@ -415,12 +415,12 @@ void *fn_8036C778(TimedList *arg0, s32 arg1) {
     size = (arg1 + 0xF) & ~0xF;
     total = size + 0x10;
     if (arg0->f14 != 0) {
-        p = (T_fn_8036C778_p *)fn_8037D2CC(arg0->f14, total, 0);
+        p = (T_fn_8036C778_p *)IzHeap_Alloc(arg0->f14, total, 0);
     } else {
-        p = (T_fn_8036C778_p *)fn_8037CF7C(total, 0);
+        p = (T_fn_8036C778_p *)IzMalloc(total, 0);
     }
     if (p == NULL) {
-        fn_8036A57C(3, 0x15);
+        HyError(3, 0x15);
         return NULL;
     }
     p->f0 = 0x454D5054;
@@ -431,20 +431,20 @@ void *fn_8036C778(TimedList *arg0, s32 arg1) {
     return p;
 }
 
-void fn_8036C820(TimedList *arg0, s32 arg1) {
-    M2C_UNK fn_8037D388(s32, s32, s32);
-    void fn_8037D0E8(s32, s32);
+void HyObjManager_FreeContainer(TimedList *arg0, s32 arg1) {
+    M2C_UNK IzHeap_Free(s32, s32, s32);
+    void IzFree(s32, s32);
     s32 temp_r3;
 
     temp_r3 = arg0->f14;
     if (temp_r3 != 0) {
-        fn_8037D388(temp_r3, arg1, 0);
+        IzHeap_Free(temp_r3, arg1, 0);
     } else {
-        fn_8037D0E8(arg1, 0);
+        IzFree(arg1, 0);
     }
 }
 
-s32 fn_8036C840(S8036C840 *arg0) {
+s32 HyObjManager_CountObjects(S8036C840 *arg0) {
     T_fn_8036C840_p *p;
     s32 count;
 
@@ -455,26 +455,26 @@ s32 fn_8036C840(S8036C840 *arg0) {
     return count;
 }
 
-void *fn_8036C860(Obj80439270 *arg0,s32 arg1,s32 arg2,s32 arg3){
-extern void * lbl_80439270[];
-M2C_UNK fn_8035F2E4(void*,s32);
-s32 fn_80372408(void);
-void *fn_8036CB48(Obj80439290 *,T_fn_8036CB48_arg0_f1C *,s32,s32,s32);
+void *HyPalette_ctor(HyPalette *arg0,s32 arg1,s32 arg2,s32 arg3){
+extern void * HyPalette_vtbl[];
+M2C_UNK HyBase_ctor(void*,s32);
+s32 HyPaletteSystem_Get(void);
+void *HyPaletteUnit_ctor(HyPaletteUnit *,T_fn_8036CB48_arg0_f1C *,s32,s32,s32);
 T_fn_8036CB48_arg0_f1C *resource;
 T_fn_8036CB48_arg0 *child;
-fn_8035F2E4(arg0,0);
-arg0->f10=lbl_80439270;
+HyBase_ctor(arg0,0);
+arg0->f10=HyPalette_vtbl;
 arg0->f0=0x4C415048;
 arg0->f3C = (s32)0;
 if(arg0->f4&0x40000000)return arg0;
-resource=(T_fn_8036CB48_arg0_f1C *)fn_80372408();
-if(!resource){fn_8036A57C(3,0x36);arg0->f4|=0x40000000;return arg0;}
-child=(T_fn_8036CB48_arg0 *)fn_8000D760(0x54);
-if(child)child=(T_fn_8036CB48_arg0 *)fn_8036CB48((Obj80439290 *)child,resource,arg1,arg2,arg3);
+resource=(T_fn_8036CB48_arg0_f1C *)HyPaletteSystem_Get();
+if(!resource){HyError(3,0x36);arg0->f4|=0x40000000;return arg0;}
+child=(T_fn_8036CB48_arg0 *)GnkNew(0x54);
+if(child)child=(T_fn_8036CB48_arg0 *)HyPaletteUnit_ctor((HyPaletteUnit *)child,resource,arg1,arg2,arg3);
 arg0->f3C = (s32)child;
-if(!child){fn_8036A57C(3,0x39);arg0->f4|=0x40000000;return arg0;}
+if(!child){HyError(3,0x39);arg0->f4|=0x40000000;return arg0;}
 if(child->f4&0x40000000){
-fn_8036A57C(3,0x39);
+HyError(3,0x39);
 delete (DelObj10*)arg0->f3C;
 arg0->f3C = (s32)0;
 arg0->f4|=0x40000000;return arg0;
@@ -485,14 +485,14 @@ arg0->f4|=0x20000000;
 return arg0;
 }
 
-void *fn_8036C9D0(Obj80439270 *arg0, T_fn_8036C9D0_arg1 *arg1) {
-    M2C_UNK fn_8035F2E4(void *, s32);
-    M2C_UNK fn_8036A57C(s32, s32);
-    extern void * lbl_80439270[];
+void *HyPalette_ctor2(HyPalette *arg0, T_fn_8036C9D0_arg1 *arg1) {
+    M2C_UNK HyBase_ctor(void *, s32);
+    M2C_UNK HyError(s32, s32);
+    extern void * HyPalette_vtbl[];
     TimedList *temp_r6;
 
-    fn_8035F2E4(arg0, 0);
-    arg0->f10 = lbl_80439270;
+    HyBase_ctor(arg0, 0);
+    arg0->f10 = HyPalette_vtbl;
     arg0->f0 = 0x4C415048;
     arg0->f3C = (s32)NULL;
     if ((s32)arg0->f4 & 0x40000000) {
@@ -500,7 +500,7 @@ void *fn_8036C9D0(Obj80439270 *arg0, T_fn_8036C9D0_arg1 *arg1) {
     }
     temp_r6 = arg1->f3C;
     if (temp_r6 == NULL) {
-        fn_8036A57C(3, 0x3D);
+        HyError(3, 0x3D);
         arg0->f4 |= 0x40000000;
         return arg0;
     }
@@ -511,16 +511,16 @@ void *fn_8036C9D0(Obj80439270 *arg0, T_fn_8036C9D0_arg1 *arg1) {
     return arg0;
 }
 
-M2C_UNK fn_8035F3D4(void *, s32);
+M2C_UNK HyBase_dtor(void *, s32);
 
-void *fn_8036CA94(Obj80439270 *arg0, s32 arg1) {
-    extern void * lbl_80439270[];
+void *HyPalette_dtor(HyPalette *arg0, s32 arg1) {
+    extern void * HyPalette_vtbl[];
     TimedList *ref;
     s32 count;
 
     if (arg0 != NULL) {
         ref = (TimedList *)arg0->f3C;
-        arg0->f10 = lbl_80439270;
+        arg0->f10 = HyPalette_vtbl;
         if (ref != NULL) {
             count = ref->f20 - 1;
             ref->f20 = count;
@@ -529,9 +529,9 @@ void *fn_8036CA94(Obj80439270 *arg0, s32 arg1) {
             }
             arg0->f3C = (s32)NULL;
         }
-        fn_8035F3D4(arg0, 0);
+        HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -546,19 +546,19 @@ void fn_8036CB44(void) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void * fn_8036CB48(Obj80439290 *arg0,T_fn_8036CB48_arg0_f1C *arg1,s32 arg2,s32 arg3,s32 arg4);
+void * HyPaletteUnit_ctor(HyPaletteUnit *arg0,T_fn_8036CB48_arg0_f1C *arg1,s32 arg2,s32 arg3,s32 arg4);
 
-void *fn_8036CB48(Obj80439290 *arg0,T_fn_8036CB48_arg0_f1C *arg1,s32 arg2,s32 arg3,s32 arg4) {
-void fn_80398268(void *);
-s32 fn_80398588(void *,s32,void *);
-void *fn_803725D0(void *,s32);
-M2C_UNK fn_8037EDD0(void *,void *,s32);
-extern void * lbl_80439290[];
+void *HyPaletteUnit_ctor(HyPaletteUnit *arg0,T_fn_8036CB48_arg0_f1C *arg1,s32 arg2,s32 arg3,s32 arg4) {
+void IzClutInfo_Clear(void *);
+s32 IzClutInfo_InitFromPs2(void *,s32,void *);
+void *HyPaletteSystem_Alloc(void *,s32);
+M2C_UNK IzMemCopy(void *,void *,s32);
+extern void * HyPaletteUnit_vtbl[];
 s32 size,format;
 T_fn_8036CB48_arg0 *p;
 T_fn_8036CB48_arg1 *list;
 arg0->f4=0;arg0->f8=0;arg0->fC=0;
-arg0->f10=lbl_80439290;
+arg0->f10=HyPaletteUnit_vtbl;
 arg0->f0=0x554C5048;
 arg0->f1C=(void*)arg1;
 arg0->f20=0;
@@ -569,36 +569,36 @@ arg0->f14=0;
 list=(T_fn_8036CB48_arg1 *)arg0->f1C;
 list->f18=arg0;
 arg0->f24=0;arg0->f28=0;arg0->f2C = (void *)0;arg0->f30=0;arg0->f38=0;
-fn_80398268(arg0->f3C);
-if(arg3!=16 && arg3!=256){fn_8036A57C(3,0x3C);arg0->f4|=0x40000000;return arg0;}
+IzClutInfo_Clear(arg0->f3C);
+if(arg3!=16 && arg3!=256){HyError(3,0x3C);arg0->f4|=0x40000000;return arg0;}
 if((u32)arg2==1){size=2;if(arg3==16)format=0;else format=2;}
 else if((u32)arg2==2){size=4;if(arg3==16)format=1;else format=3;}
-else {fn_8036A57C(3,0x3B);arg0->f4|=0x40000000;return arg0;}
+else {HyError(3,0x3B);arg0->f4|=0x40000000;return arg0;}
 size*=arg3;
-p=(T_fn_8036CB48_arg0 *)fn_803725D0(arg0->f1C,size);
+p=(T_fn_8036CB48_arg0 *)HyPaletteSystem_Alloc(arg0->f1C,size);
 arg0->f2C=p;
-if(!p){fn_8036A57C(3,0x38);arg0->f4|=0x40000000;return arg0;}
-if(arg4)fn_8037EDD0(p,(void*)arg4,size);
-if(!fn_80398588(arg0->f3C,format,arg0->f2C)){arg0->f4|=0x40000000;return arg0;}
+if(!p){HyError(3,0x38);arg0->f4|=0x40000000;return arg0;}
+if(arg4)IzMemCopy(p,(void*)arg4,size);
+if(!IzClutInfo_InitFromPs2(arg0->f3C,format,arg0->f2C)){arg0->f4|=0x40000000;return arg0;}
 arg0->f24=arg3;arg0->f28=arg2;arg0->f30=size;arg0->f38=format;
 return arg0;
 }
 #pragma global_optimizer reset
 
-M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    void fn_803725F0(s32, s32);
-    s32 fn_803725FC(void *);
-    extern void * lbl_80439290[];
-    extern u8 lbl_803DF4E0[];
+M2C_UNK HyPaletteUnit_dtor(ListObj *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    void HyPaletteSystem_Free(s32, s32);
+    s32 HyPaletteUnit_ClearLoaded(void *);
+    extern void * HyPaletteUnit_vtbl[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->unk10 = (u8 *)lbl_80439290;
+        arg0->unk10 = (u8 *)HyPaletteUnit_vtbl;
         if (arg0->unk4 & 0x20000000) {
-            fn_803725FC(arg0);
+            HyPaletteUnit_ClearLoaded(arg0);
         }
         if (arg0->unk2C != 0) {
-            fn_803725F0((s32) arg0->unk1C, arg0->unk2C);
+            HyPaletteSystem_Free((s32) arg0->unk1C, arg0->unk2C);
         }
         if (arg0->unk14 != NULL) {
             arg0->unk14->unk18 = arg0->unk18;
@@ -609,11 +609,11 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
             arg0->unk18->unk14 = arg0->unk14;
         }
         if (arg0 != NULL) {
-            arg0->unk10 = lbl_803DF4E0;
+            arg0->unk10 = IzBase_vtbl;
             arg0->unk0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return (M2C_UNK) arg0;
@@ -621,19 +621,19 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-/* the first two constants of this file's float pool: they precede the int-to-float constant fn_8036CDEC creates, so
+/* the first two constants of this file's float pool: they precede the int-to-float constant HyPaletteUnit_SetColors creates, so
    they are defined before it, non-const (a visible const initialiser would be folded into a new literal) */
 __declspec(section ".sdata2") f32 lbl_805756F8 = 255.0f;  /* 0x805756F8 */
 __declspec(section ".sdata2") f32 lbl_805756FC = 0.0078125f;  
 
-s32 fn_8036CDEC(S8036CDEC *arg0,void *arg1){
-M2C_UNK fn_8037EDD0(void*,void*,s32);M2C_UNK fn_8039EBFC(void*,s32,s32);void DCFlushRange(void*,u32);s32 fn_803725FC(void*);
+s32 HyPaletteUnit_SetColors(S8036CDEC *arg0,void *arg1){
+M2C_UNK IzMemCopy(void*,void*,s32);M2C_UNK IzStdMemcpy(void*,s32,s32);void DCFlushRange(void*,u32);s32 HyPaletteUnit_ClearLoaded(void*);
 u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base; s32 a; u16 color,result,count; s32 b,g,r;u32 j;u16 *dest;f32 alpha;
 u32 flags=arg0->f4;
 if(flags&0x40000000)return 0;
-if(flags&0x80000000){fn_8036A57C(3,0x3A);return 0;}
+if(flags&0x80000000){HyError(3,0x3A);return 0;}
 if(arg1){
-fn_8037EDD0(arg0->f48,arg1,((u32)arg0->f50>>3)*arg0->f52);
+IzMemCopy(arg0->f48,arg1,((u32)arg0->f50>>3)*arg0->f52);
 if(arg0->f50==32){
 base=(u8*)arg0->f48;p=first;q=second;
 for(i=0;i<(count=arg0->f52);i++){
@@ -642,8 +642,8 @@ pixel=base+index*4;alpha=lbl_805756F8*(f32)pixel[3];
 p[0]=pixel[1];p[1]=pixel[0];p+=2;
 q[0]=(s8)(alpha*lbl_805756FC);q[1]=pixel[2];q+=2;
 }
-fn_8039EBFC(arg0->f48,(s32)first,(s32)(((u32)arg0->f50>>3)*arg0->f52)/2);
-fn_8039EBFC(arg0->f4C,(s32)second,(s32)(((u32)arg0->f50>>3)*arg0->f52)/2);
+IzStdMemcpy(arg0->f48,(s32)first,(s32)(((u32)arg0->f50>>3)*arg0->f52)/2);
+IzStdMemcpy(arg0->f4C,(s32)second,(s32)(((u32)arg0->f50>>3)*arg0->f52)/2);
 }else{
 dest=(u16*)arg0->f48;
 for(j=0;j<arg0->f52;j++){
@@ -660,37 +660,37 @@ result=((((((color&0x7C00)>>7)|3)&0xF0)>>4)|((((((color<<3)&0xF8)|3)&0xF0)<<4)|(
 }
 DCFlushRange(arg0->f48,((u32)arg0->f50>>3)*arg0->f52);
 }
-if(arg0->f4&0x20000000)fn_803725FC(arg0);
+if(arg0->f4&0x20000000)HyPaletteUnit_ClearLoaded(arg0);
 return 1;
 }
 
-extern u8 lbl_80439320[];
+extern u8 HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
-M2C_UNK fn_8037D2CC(s32,s32,s32);
+void *IzMalloc(s32,s32);
+M2C_UNK IzHeap_Alloc(s32,s32,s32);
 
-s32 fn_80372408(void);
+s32 HyPaletteSystem_Get(void);
 
-void * fn_803725D0(void *arg0, s32 arg1);
+void * HyPaletteSystem_Alloc(void *arg0, s32 arg1);
 
-void fn_803725F0(s32 arg0, s32 arg1);
+void HyPaletteSystem_Free(s32 arg0, s32 arg1);
 
-s32 fn_803725FC(void *arg0);
+s32 HyPaletteUnit_ClearLoaded(void *arg0);
 
-M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2);
+M2C_UNK IzHeap_Free(s32 arg0, s32 arg1, s32 arg2);
 
-void *lbl_80439260[4] = {
-    0, 0, &fn_8036C40C, 0
+void *HyObjManager_vtbl[4] = {
+    0, 0, &HyObjManager_dtor, 0
 };
-void *lbl_80439270[8] = {
-    0, 0, &fn_8036CA94, &fn_8036CB44,
-    &fn_8036CB40, &fn_8035F48C, &fn_8035DF74, &fn_8035DF6C
+void *HyPalette_vtbl[8] = {
+    0, 0, &HyPalette_dtor, &fn_8036CB44,
+    &fn_8036CB40, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };
-void *lbl_80439290[4] = {
-    0, 0, &fn_8036CD14, 0
+void *HyPaletteUnit_vtbl[4] = {
+    0, 0, &HyPaletteUnit_dtor, 0
 };
 
 #pragma force_active on
-TimedList *lbl_805709F0 = 0;  /* 0x805709F0 */
+TimedList *gHyObjManager = 0;  /* 0x805709F0 */
 
 } /* extern "C" */

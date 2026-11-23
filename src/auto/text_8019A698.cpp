@@ -1,7 +1,7 @@
 /* Functions from 0x8019A698 to 0x8019AB38, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/Obj80405DF0.h"
+#include "cls/SlgEnvCtrl.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj80406E20.hpp"
 
@@ -33,39 +33,39 @@ struct T_fn_8019A9DC_entry { T_fn_8019A9DC_entry_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
-extern T_lbl_8056FF68 *lbl_8056FF68;
-extern void *lbl_8056FF88;
+extern T_lbl_8056FF68 *gSlgFlag;
+extern void *gSlgMain;
 
-void fn_8019AA40(Obj80405DF0 *, s32);
+void fn_8019AA40(SlgEnvCtrl *, s32);
 
-M2C_UNK fn_80362BB0(void *);
+M2C_UNK HyEnv_CommitAttr(void *);
 
-extern S80362BB0 *lbl_805709A0;
+extern S80362BB0 *gHyCurrentEnv;
 
 
 
 static void fn_80197728(S_fn_80197728_8019A698 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
+M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_8019A698(Obj80405DF0 *arg0) {
+void SlgEnvCtrl_Phase3Pre(SlgEnvCtrl *arg0) {
  M2C_UNK fn_800BE000(s32);
- M2C_UNK fn_8035E06C(s32,s32,s32);
+ M2C_UNK HyAttr_SetFlags(s32,s32,s32);
  M2C_UNK fn_803633CC(s32,s32,s32,s32);
- extern S80362BB0 *lbl_805709A0;
- extern T_lbl_8056FF68 *lbl_8056FF68;
- extern T_lbl_8056FFBC *lbl_8056FFBC;
+ extern S80362BB0 *gHyCurrentEnv;
+ extern T_lbl_8056FF68 *gSlgFlag;
+ extern T_lbl_8056FFBC *gSlgWork;
  S80362BB0 *ctx;
  s32 flags;
  u16 value;
@@ -73,28 +73,28 @@ void fn_8019A698(Obj80405DF0 *arg0) {
  T_lbl_8056FFBC_f50 *p;
  u32 mask;
  if(!(arg0->f4&0x40000000)) {
- ctx=lbl_805709A0;
+ ctx=gHyCurrentEnv;
  if(arg0->f48&4) fn_800BE000(arg0->f64);
- if(lbl_8056FFBC->fC==0) {
+ if(gSlgWork->fC==0) {
  ready=0;
  if(arg0->f48&8) ready=1;
  else {
- p=lbl_8056FFBC->f50;
- if(p) {p=(T_lbl_8056FFBC_f50 *)((u8*)p->f20+lbl_8056FF68->f8*0x17C);
+ p=gSlgWork->f50;
+ if(p) {p=(T_lbl_8056FFBC_f50 *)((u8*)p->f20+gSlgFlag->f8*0x17C);
  if(p && p->f0==0) ready=1;}
  }
  if(ready) {
  p=(T_lbl_8056FFBC_f50 *)(ctx->f120); flags=p->f10; value=p->f42;
- fn_80362BB0((void *)ctx);
- fn_8035E06C(((s32)ctx->f120),-1,8);
+ HyEnv_CommitAttr((void *)ctx);
+ HyAttr_SetFlags(((s32)ctx->f120),-1,8);
  if(arg0->f7C) {
- fn_80362BB0((void *)ctx); ctx->f120->f42=0x157C;
+ HyEnv_CommitAttr((void *)ctx); ctx->f120->f42=0x157C;
  fn_803633CC((s32)ctx,arg0->f50,0,1);
  }
- fn_80362BB0((void *)ctx); ctx->f120->f42=0x1770;
+ HyEnv_CommitAttr((void *)ctx); ctx->f120->f42=0x1770;
  fn_803633CC((s32)ctx,arg0->f50,0,1);
- fn_80362BB0((void *)ctx); mask=0xFFFF; ctx->f120->f42=value & mask;
- fn_80362BB0((void *)ctx);fn_8035E06C(((s32)ctx->f120),0,flags);
+ HyEnv_CommitAttr((void *)ctx); mask=0xFFFF; ctx->f120->f42=value & mask;
+ HyEnv_CommitAttr((void *)ctx);HyAttr_SetFlags(((s32)ctx->f120),0,flags);
  }
  }
  }
@@ -120,9 +120,9 @@ void fn_8019A814(T_fn_8019A814_arg0 *arg0) {
     fn_8001BA88(0, 0, 0);
 }
 
-s32 fn_8019A894(Obj80405DF0 *arg0) {
-void *fn_8000D760(s32);
-void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
+s32 fn_8019A894(SlgEnvCtrl *arg0) {
+void *GnkNew(s32);
+void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
 s32 enabled,width,height;
 void *obj;
 fn_8019A814((T_fn_8019A814_arg0 *)arg0);
@@ -130,17 +130,17 @@ enabled=0; width=0; height=0;
 if(arg0->f78==0) {
 width=64; height=64; enabled=1;
 }
-obj=fn_8000D760(64);
-if(obj) obj=fn_80370B34(obj,width,height,0xF3000002,0,0,0);
+obj=GnkNew(64);
+if(obj) obj=HyTexSurface_ctor2(obj,width,height,0xF3000002,0,0,0);
 arg0->f6C = (s32)obj;
 if(!obj) goto fail;
-obj=fn_8000D760(64);
-if(obj) obj=fn_80370B34(obj,width,height,0xF3000002,0,0,0);
+obj=GnkNew(64);
+if(obj) obj=HyTexSurface_ctor2(obj,width,height,0xF3000002,0,0,0);
 arg0->f70 = (s32)obj;
 if(!obj) goto fail;
 if(enabled) {
-obj=fn_8000D760(64);
-if(obj) obj=fn_80370B34(obj,width,height,0xF3000002,0,0,1);
+obj=GnkNew(64);
+if(obj) obj=HyTexSurface_ctor2(obj,width,height,0xF3000002,0,0,1);
 arg0->f74 = (s32)obj;
 if(!obj) goto fail;
 }
@@ -150,9 +150,9 @@ fail:
 fn_8019A814((T_fn_8019A814_arg0 *)arg0);
 return 0;
 }
-void fn_8019A9DC(Obj80405DF0 *arg0, s32 arg1) {
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+void SlgEnvCtrl_Procedure(SlgEnvCtrl *arg0, s32 arg1) {
+    extern T_lbl_8056FFBC *gSlgWork;
+    extern T_lbl_8056FF68 *gSlgFlag;
     T_lbl_8056FFBC_f50 *temp;
     T_fn_8019A9DC_entry *entry;
 
@@ -164,9 +164,9 @@ void fn_8019A9DC(Obj80405DF0 *arg0, s32 arg1) {
         fn_8019AA40(arg0, 1);
         return;
     case 0xB:
-        temp = lbl_8056FFBC->f50;
+        temp = gSlgWork->f50;
         if (temp != NULL) {
-            entry = (T_fn_8019A9DC_entry *)(temp->f20 + (lbl_8056FF68->f8 * 0x17C));
+            entry = (T_fn_8019A9DC_entry *)(temp->f20 + (gSlgFlag->f8 * 0x17C));
         } else {
             entry = 0;
         }
@@ -175,7 +175,7 @@ void fn_8019A9DC(Obj80405DF0 *arg0, s32 arg1) {
     }
 }
 
-void fn_8019AA40(Obj80405DF0 *arg0, s32 arg1) {
+void fn_8019AA40(SlgEnvCtrl *arg0, s32 arg1) {
     M2C_UNK fn_8000FC58(s32, s32);
     extern const s32 lbl_803C24D0[][4];
     s32 i;
@@ -193,31 +193,31 @@ void fn_8019AA9C(void *arg0) {
     fn_80373900();
 }
 
-M2C_UNK fn_8019AAC0(Obj80406E20 *arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+M2C_UNK SlgEnvCtrl_dtor(Obj80406E20 *arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0(&arg0->f34, 0);
-        fn_80017824(arg0, 0);
+        SlgMsgNode_dtor(&arg0->f34, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
-void fn_8019AB28(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019AAC0(Obj80406E20 *, s32);
-    fn_8019AAC0((Obj80406E20 *)(arg0 - 0x34), arg1);
+void SlgEnvCtrl_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgEnvCtrl_dtor(Obj80406E20 *, s32);
+    SlgEnvCtrl_dtor((Obj80406E20 *)(arg0 - 0x34), arg1);
 }
 
-void fn_8019AB30(s32 arg0, s32 arg1) {
-    void fn_8019A9DC(Obj80405DF0 *, s32);
-    fn_8019A9DC((Obj80405DF0 *)(arg0 - 0x34), arg1);
+void SlgEnvCtrl_Procedure_thunk(s32 arg0, s32 arg1) {
+    void SlgEnvCtrl_Procedure(SlgEnvCtrl *, s32);
+    SlgEnvCtrl_Procedure((SlgEnvCtrl *)(arg0 - 0x34), arg1);
 }
 
-void fn_801B3A84(void *arg0, s32 arg1);
+void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
 } /* extern "C" */

@@ -7,7 +7,7 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* SlgArmsAreaCorDiagram (vtable lbl_804018F0, ctor fn_80147DFC, 0x1A4 bytes): the shared cls/SlgArmsAreaCorDiagram.h layout
+/* SlgArmsAreaCorDiagram (vtable SlgArmsAreaCorDiagram_vtbl, ctor SlgArmsAreaCorDiagram_ctor, 0x1A4 bytes): the shared cls/SlgArmsAreaCorDiagram.h layout
    plus the members only this file uses; f60 is the diagram's node list */
 typedef struct SlgArmsAreaCorDiagram {
     s32 f0;
@@ -24,7 +24,7 @@ typedef struct SlgArmsAreaCorDiagram {
     u8 p50[0x4];
     f32 f54;
     u8 p58[0x8];
-    struct Obj80403420 **f60;
+    struct SlgArmsSprite **f60;
     s32 f64;
     u8 p68[0x120];
     s32 f188;
@@ -46,21 +46,21 @@ typedef struct S_fn_80148AF0_Find_80147DFC {
     u32 fB7C;
     T_fn_80148AF0_found *fB80;
 } S_fn_80148AF0_Find_80147DFC;
-#include "cls/Obj803EC450.h"
+#include "cls/GnuParts.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_fn_80148220_manager T_fn_80148220_manager;
 typedef struct T_fn_80149350_sel T_fn_80149350_sel;
-/* the battle world (lbl_8056FFBC): the unit table at +0x64, whose f4 is the selected unit */
+/* the battle world (gSlgWork): the unit table at +0x64, whose f4 is the selected unit */
 struct T_lbl_8056FFBC {
     u8 p0[0x50];
     struct S_fn_80148AF0_Find_80147DFC *f50;
     u8 p54[0x10];
     S8019F284 f64;
 };
-/* a battle unit as this file reads it (fn_8019F284 / fn_8019F2E8 results, the selected unit) */
+/* a battle unit as this file reads it (SlgUnits_FindById / SlgUnits_FindByCharId results, the selected unit) */
 typedef struct SlgUnit {
     u8 p0[0x90];
     s32 f90;
@@ -94,9 +94,9 @@ struct T_fn_80149350_sel { T_fn_80149350_sel_MEMBERS };
 /* the 0x18-byte block copied into a node's f1B4 (fn_801480E8, fn_8014895C) */
 typedef struct NodeFade { s32 f0; f32 f4; f32 f8; f32 fC; s32 f10; s32 f14; } NodeFade;
 M2C_UNK fn_801C19C8(void *, s32);
-SlgUnit *fn_8019F2E8(S8019F284 *, s32, s32);
+SlgUnit *SlgUnits_FindByCharId(S8019F284 *, s32, s32);
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK fn_80148AF0(SlgArmsAreaCorDiagram *, s32);
 
@@ -108,7 +108,7 @@ struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtu
 static inline s32 ResolveNode48220(UiNode48220 *p,s32 id) { return p->v03(id); } 
 static inline s32 IsMiddle48220(s32 i,s32 start,s32 count) { s32 result=0; if(start+count<=i && i<start+count*2)result=1;return result; }
 static inline s32 IsLast48220(s32 i,s32 start,s32 count,const s32 *e) { s32 base=e[7]+start; s32 result=0; s32 first=count*2+base; if(first<=i && i<e[8]+first)result=1;return result; }
-static inline void SetFloat48220(Obj80403420 *p,f32 *field,f32 value) { *field=value; p->fF0|=0x80000000; }
+static inline void SetFloat48220(SlgArmsSprite *p,f32 *field,f32 value) { *field=value; p->fF0|=0x80000000; }
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -151,26 +151,26 @@ extern const Entry lbl_80401440[10] = {
 
 u32 fn_801B2D10(void *, s32);
 
-M2C_UNK fn_8000ECA8(const void *, ...);
+M2C_UNK GnkPrintf(const void *, ...);
 
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern T_lbl_8056FF88 *gSlgMain;
 
-SlgUnit *fn_8019F284(S8019F284 *, s32);
+SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
 
 extern const s32 lbl_803BCA40[];
 
 M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
-f32 fn_800B4758(s32);
+f32 GnuValue_GetFloat(s32);
 
-void *fn_80147DFC(SlgArmsAreaCorDiagram *arg0) {
-    void fn_8014B41C(void *);
-    M2C_UNK fn_8000ECA8(const void *, ...);
-    extern u32 lbl_804018F0[];
+void *SlgArmsAreaCorDiagram_ctor(SlgArmsAreaCorDiagram *arg0) {
+    void SlgArmsBase_ctor(void *);
+    M2C_UNK GnkPrintf(const void *, ...);
+    extern u32 SlgArmsAreaCorDiagram_vtbl[];
 
-    fn_8014B41C(arg0);
-    arg0->f10 = lbl_804018F0;
-    arg0->f34 = &lbl_804018F0[14];
+    SlgArmsBase_ctor(arg0);
+    arg0->f10 = SlgArmsAreaCorDiagram_vtbl;
+    arg0->f34 = &SlgArmsAreaCorDiagram_vtbl[14];
     arg0->f0 = 0x44414153;
     arg0->f48 = 0;
     arg0->f4C = 0;
@@ -178,33 +178,33 @@ void *fn_80147DFC(SlgArmsAreaCorDiagram *arg0) {
     arg0->f198 = -1;
     arg0->f19C = 0x1A;
     arg0->f1A0 = 0;
-    fn_8000ECA8("[SLG][SlgArmsAreaCorDiagram] Initialized.");
+    GnkPrintf("[SLG][SlgArmsAreaCorDiagram] Initialized.");
     return arg0;
 }
 
-void *fn_80147E80(void *arg0, s32 arg1) {
-    M2C_UNK fn_8014B4FC(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *SlgArmsAreaCorDiagram_dtor(void *arg0, s32 arg1) {
+    M2C_UNK SlgArmsBase_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        fn_8014B4FC(arg0, 0);
+        SlgArmsBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80147ED8(SlgArmsAreaCorDiagram *arg0) {
-    M2C_UNK fn_8000ECA8(const void *, ...);
+void SlgArmsAreaCorDiagram_Kill(SlgArmsAreaCorDiagram *arg0) {
+    M2C_UNK GnkPrintf(const void *, ...);
 
-    fn_8000ECA8("[SLG][SlgArmsAreaCorDiagram] Released.", "[SLG][SlgArmsAreaCorDiagram] Initialized.");
+    GnkPrintf("[SLG][SlgArmsAreaCorDiagram] Released.", "[SLG][SlgArmsAreaCorDiagram] Initialized.");
     arg0->f18 = arg0->f18 | 0x80000000;
 }
 
-void fn_80147F20(SlgArmsAreaCorDiagram *arg0) {
+void SlgArmsAreaCorDiagram_Phase2Pre(SlgArmsAreaCorDiagram *arg0) {
     M2C_UNK fn_8014895C(SlgArmsAreaCorDiagram *);
-    void fn_80149350(void *);
+    void SlgArmsAreaCorDiagram_UpdateArea(void *);
     s32 fn_8014BFF0();
     s32 temp_r0;
 
@@ -219,7 +219,7 @@ void fn_80147F20(SlgArmsAreaCorDiagram *arg0) {
             }
             break;
         case 2:
-            fn_80149350(arg0);
+            SlgArmsAreaCorDiagram_UpdateArea(arg0);
             return;
         case 3:
             if (fn_8014BFF0() != 0) {
@@ -230,28 +230,28 @@ void fn_80147F20(SlgArmsAreaCorDiagram *arg0) {
     }
 }
 
-void fn_80147FB0(SlgArmsAreaCorDiagram *arg0) {
-    M2C_UNK fn_8014B5B4();
+void SlgArmsAreaCorDiagram_Phase2Post(SlgArmsAreaCorDiagram *arg0) {
+    M2C_UNK SlgArmsBase_Phase2Post();
 
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 4) return;
-    fn_8014B5B4();
+    SlgArmsBase_Phase2Post();
 }
 
-void fn_80147FD4(SlgArmsAreaCorDiagram *arg0) {
-    M2C_UNK fn_8014B6A0();
+void SlgArmsAreaCorDiagram_Phase3Pre(SlgArmsAreaCorDiagram *arg0) {
+    M2C_UNK SlgArmsBase_Phase3Pre();
 
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 4) return;
-    fn_8014B6A0();
+    SlgArmsBase_Phase3Pre();
 }
 
-void fn_80147FF8(SlgArmsAreaCorDiagram *arg0) {
-    M2C_UNK fn_8014B7F0();
+void SlgArmsAreaCorDiagram_Phase3Post(SlgArmsAreaCorDiagram *arg0) {
+    M2C_UNK SlgArmsBase_Phase3Post();
 
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 4) return;
-    fn_8014B7F0();
+    SlgArmsBase_Phase3Post();
 }
 
-void fn_8014801C(void) {
+void SlgArmsAreaCorDiagram_Procedure(void) {
 
 }
 
@@ -267,11 +267,11 @@ void fn_80148020(SlgArmsAreaCorDiagram *arg0, SlgUnit *arg1) {
 
 void fn_80148040(SlgArmsAreaCorDiagram *arg0) {
     void fn_80148220(SlgArmsAreaCorDiagram *);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
 
-    if (lbl_8056FFBC->f64.f4 != 0) {
+    if (gSlgWork->f64.f4 != 0) {
         arg0->f48 = 2;
-        SlgUnit *vSlgUnit = (SlgUnit *)lbl_8056FFBC->f64.f4;
+        SlgUnit *vSlgUnit = (SlgUnit *)gSlgWork->f64.f4;
         arg0->f194 = vSlgUnit->f90;
         fn_80148220(arg0);
     }
@@ -284,14 +284,14 @@ s32 fn_80148070(SlgArmsAreaCorDiagram *arg0) {
 void fn_8014807C(SlgArmsAreaCorDiagram *arg0, SlgUnit *arg1) {
     M2C_UNK fn_80148AF0(SlgArmsAreaCorDiagram *, s32);
     M2C_UNK fn_80149684(SlgArmsAreaCorDiagram *);
-    SlgUnit *fn_8019F284(S8019F284 *, s32);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
+    extern T_lbl_8056FFBC *gSlgWork;
     s32 id;
 
     if (arg1 != 0 && arg0->f198 >= 0) {
         id = arg1->f90;
         arg0->f194 = id;
-        fn_80148AF0(arg0, fn_8019F284(&lbl_8056FFBC->f64, id)->f454);
+        fn_80148AF0(arg0, SlgUnits_FindById(&gSlgWork->f64, id)->f454);
         fn_80149684(arg0);
     }
 }
@@ -302,10 +302,10 @@ void fn_801480E4(void) {
 }
 
 void fn_801480E8(SlgArmsAreaCorDiagram *arg0) {
-M2C_UNK fn_8037EDD0(void *, void *, s32);
+M2C_UNK IzMemCopy(void *, void *, s32);
 
 u32 flags;
-NodeFade buf; s32 i; Obj80403420 *obj; f32 b; f32 a;
+NodeFade buf; s32 i; SlgArmsSprite *obj; f32 b; f32 a;
 if (!(arg0->f4&0x08000000)) {
 switch(arg0->f48) {
 case 1:
@@ -328,7 +328,7 @@ buf.f4=a;
 buf.f0=1; buf.f14=0xFFFFFF;
 buf.f8=b;
 buf.fC=a;
-fn_8037EDD0(&obj->f1B4,&buf,0x18);
+IzMemCopy(&obj->f1B4,&buf,0x18);
 }
 arg0->f4C=3;
 arg0->f54=10.0f;
@@ -339,9 +339,9 @@ break;
 
 #pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_80148220(SlgArmsAreaCorDiagram *self) {
-s32 fn_8019F8C0(s32); M2C_UNK fn_8014BEA0(void*);M2C_UNK fn_8014B810(void*,s32,s32,s32);
+s32 fn_8019F8C0(s32); M2C_UNK fn_8014BEA0(void*);M2C_UNK SlgArmsBase_CreateSpr(void*,s32,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);M2C_UNK fn_80165224(void*);M2C_UNK fn_80164F2C(void*,void*,s32);M2C_UNK fn_80149684(SlgArmsAreaCorDiagram *);
-SlgUnit *fn_8019F284(S8019F284 *, s32);
+SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
 extern const Entry lbl_80401440[10];
 
 s32 n3;
@@ -361,7 +361,7 @@ s32 k;
 u32 ids[4];
 s32 j;
 const Entry *e;
-Obj80403420 *obj;
+SlgArmsSprite *obj;
 UiNode48220 *root;
 T_fn_80148220_manager *manager;
 self->f19C=fn_8019F8C0((s32)self+0x34);
@@ -369,8 +369,8 @@ fn_8014BEA0(self);
 for(i=1;i<10;i++){e=&lbl_80401440[i];if(e->w[0]==self->f19C){self->f198=i;break;}}
 if(self->f198<0)self->f198=0;
 e=&lbl_80401440[self->f198];
-manager=lbl_8056FF88?lbl_8056FF88->f90:0;
-fn_8014B810(self,(e->w[5]*2+e->w[3])+(e->w[8]+e->w[7]+e->w[9])+1,manager->f54,0);
+manager=gSlgMain?gSlgMain->f90:0;
+SlgArmsBase_CreateSpr(self,(e->w[5]*2+e->w[3])+(e->w[8]+e->w[7]+e->w[9])+1,manager->f54,0);
 i=e->w[5];start=e->w[3]+1;
 for(count=0;count<self->f64;count++){
 self->f60[count]->fF0&=~0x8000;
@@ -405,14 +405,14 @@ if(!IsLast48220(count,start,i,e->w)){self->f60[count]->f1F8=1.5f;self->f60[count
 root=(UiNode48220 *)self->f60[0];
 fn_80165394(root,e->w[1],0,-1,0.0f,0.0f);
 fn_80165224(root);
-((M2C_UNK (*)(void *,s32))fn_80148AF0)(self,fn_8019F284(&lbl_8056FFBC->f64,self->f194)->f454);
+((M2C_UNK (*)(void *,s32))fn_80148AF0)(self,SlgUnits_FindById(&gSlgWork->f64,self->f194)->f454);
 baseCount=e->w[3]+1;k=e->w[2];
-for(id=1,offset=4;id<baseCount;offset+=4,id++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220(root,k));k+=0x1000000;}
+for(id=1,offset=4;id<baseCount;offset+=4,id++){fn_80164F2C(root,*(SlgArmsSprite **)((u8 *)self->f60+offset),ResolveNode48220(root,k));k+=0x1000000;}
 start=e->w[3];count=e->w[5];secondCount=e->w[4];
-for(offset=baseCount*4;baseCount<start+count+1;offset+=4,baseCount++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220(root,secondCount));secondCount+=0x1000000;}
+for(offset=baseCount*4;baseCount<start+count+1;offset+=4,baseCount++){fn_80164F2C(root,*(SlgArmsSprite **)((u8 *)self->f60+offset),ResolveNode48220(root,secondCount));secondCount+=0x1000000;}
 if(self->f48==2){
 n3=start+count*2+1;k3=e->w[6];
-for(offset=n3*4;n3<e->w[7]+(1+e->w[3]+e->w[5]*2);offset+=4,n3++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220(root,k3));k3+=0x1000000;}
+for(offset=n3*4;n3<e->w[7]+(1+e->w[3]+e->w[5]*2);offset+=4,n3++){fn_80164F2C(root,*(SlgArmsSprite **)((u8 *)self->f60+offset),ResolveNode48220(root,k3));k3+=0x1000000;}
 ids[0]=SwapId48220(0x43524144);ids[1]=SwapId48220(0x43524142);ids[2]=SwapId48220(0x43524145);ids[3]=SwapId48220(0x43524143);
 for(j=0,i=(s32)ids,end=e->w[7]+(1+e->w[3]+e->w[5]*2);end<(e->w[8]+e->w[7])+(1+e->w[3]+e->w[5]*2);end++,i+=4,j++){if((u32)j>=4)break;fn_80164F2C(root,self->f60[end],ResolveNode48220(root,*(u32*)i));}
 }
@@ -425,11 +425,11 @@ fn_80149684(self);
 #pragma opt_loop_invariants reset
 
 M2C_UNK fn_8014895C(SlgArmsAreaCorDiagram *arg0) {
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    M2C_UNK IzMemCopy(void *, void *, s32);
 
     NodeFade buf;
     s32 i;
-    Obj80403420 *obj;
+    SlgArmsSprite *obj;
     f32 b;
     f32 a;
 
@@ -444,7 +444,7 @@ M2C_UNK fn_8014895C(SlgArmsAreaCorDiagram *arg0) {
             buf.f14 = -1;
             buf.f8 = b;
             buf.fC = a;
-            fn_8037EDD0(&obj->f1B4, &buf, 0x18);
+            IzMemCopy(&obj->f1B4, &buf, 0x18);
         }
     }
 }
@@ -505,18 +505,18 @@ s32 fn_80148A1C(SlgArmsAreaCorDiagram *,s32);
 void fn_80148CE8(SlgArmsAreaCorDiagram *); void fn_80148D34(SlgArmsAreaCorDiagram *); void fn_801490C0(SlgArmsAreaCorDiagram *,s32);
 void fn_80165394(void *,s32,s32,s32,f32,f32);
 extern const Entry lbl_80401440[10];
-extern T_lbl_8056FF68 *lbl_8056FF68;
+extern T_lbl_8056FF68 *gSlgFlag;
 
 s32 last;
 s32 i,j,end;
 const Entry *entry;
 s32 selected;
-T_fn_80148AF0_found *found; Obj80403420 *obj;
+T_fn_80148AF0_found *found; SlgArmsSprite *obj;
 s32 result;
 if(arg0->f198>=0) {
 entry=&lbl_80401440[arg0->f198];
 selected=0;
-found=fn_80148AF0_Find(lbl_8056FFBC->f50, lbl_8056FF68->fC);
+found=fn_80148AF0_Find(gSlgWork->f50, gSlgFlag->fC);
 if((found?found->f4:0)>=2){
 result=fn_80148A1C(arg0,arg1); if(result>=0) selected=result;
 }
@@ -542,11 +542,11 @@ arg0->f4&=~2;
 
 void fn_80148CE8(SlgArmsAreaCorDiagram *arg0) {
     void fn_80165394(void *, s32, s32, s32, f32, f32);
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+    extern T_lbl_8056FF68 *gSlgFlag;
     
-    Obj80403420 *obj;
+    SlgArmsSprite *obj;
 
-    if (arg0->f19C == 4 && lbl_8056FF68->f248 == 0) {
+    if (arg0->f19C == 4 && gSlgFlag->f248 == 0) {
         obj = arg0->f60[2];
         if (obj->f114 != 1) {
             fn_80165394(obj, 0x13, 0, -1, 0.0f, 0.0f);
@@ -561,15 +561,15 @@ s32 fn_8014924C(SlgArmsAreaCorDiagram *,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
 extern const Entry lbl_80401440[10]; 
 s32 oa0,ob0,oa1,ob1,oa2,ob2,oa3,ob3;
-Obj80403420 *mark0;
-Obj80403420 *mark1;
-Obj80403420 *mark2;
-Obj80403420 *mark3;
-Obj80403420 *mark4;
-Obj80403420 *mark5;
-Obj80403420 *mark6;
-Obj80403420 *mark7;
-s32 b,a; s32 e,d,c,sum; const Entry *entry; Obj80403420 *target; Obj80403420 *obj;
+SlgArmsSprite *mark0;
+SlgArmsSprite *mark1;
+SlgArmsSprite *mark2;
+SlgArmsSprite *mark3;
+SlgArmsSprite *mark4;
+SlgArmsSprite *mark5;
+SlgArmsSprite *mark6;
+SlgArmsSprite *mark7;
+s32 b,a; s32 e,d,c,sum; const Entry *entry; SlgArmsSprite *target; SlgArmsSprite *obj;
 if(arg0->f19C==6 && arg0->f48==2) {
 entry=&lbl_80401440[arg0->f198];
 target=arg0->f60[(entry->w[8]+entry->w[7])+(1+entry->w[3]+entry->w[5]*2)];
@@ -590,35 +590,35 @@ a=sum+1;
 b=entry->w[7]+a;
 if(fn_8014924C(arg0,1,5)) {
 oa0=(a+0)*4;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+oa0),17,0,-1,0.0f,0.0f);
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+oa0),17,0,-1,0.0f,0.0f);
 ob0=(b+0)*4;
-mark0=*(Obj80403420 **)((u8 *)arg0->f60+oa0); mark0->f128|=0x4000;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+ob0),15,0,-1,0.0f,0.0f);
-mark1=*(Obj80403420 **)((u8 *)arg0->f60+ob0); mark1->f128|=0x4000;
+mark0=*(SlgArmsSprite **)((u8 *)arg0->f60+oa0); mark0->f128|=0x4000;
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+ob0),15,0,-1,0.0f,0.0f);
+mark1=*(SlgArmsSprite **)((u8 *)arg0->f60+ob0); mark1->f128|=0x4000;
 }
 if(fn_8014924C(arg0,3,4)) {
 oa1=(a+1)*4;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+oa1),17,0,-1,0.0f,0.0f);
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+oa1),17,0,-1,0.0f,0.0f);
 ob1=(b+1)*4;
-mark2=*(Obj80403420 **)((u8 *)arg0->f60+oa1); mark2->f128|=0x4000;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+ob1),15,0,-1,0.0f,0.0f);
-mark3=*(Obj80403420 **)((u8 *)arg0->f60+ob1); mark3->f128|=0x4000;
+mark2=*(SlgArmsSprite **)((u8 *)arg0->f60+oa1); mark2->f128|=0x4000;
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+ob1),15,0,-1,0.0f,0.0f);
+mark3=*(SlgArmsSprite **)((u8 *)arg0->f60+ob1); mark3->f128|=0x4000;
 }
 if(fn_8014924C(arg0,0,1)) {
 oa2=(a+2)*4;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+oa2),17,0,-1,0.0f,0.0f);
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+oa2),17,0,-1,0.0f,0.0f);
 ob2=(b+2)*4;
-mark4=*(Obj80403420 **)((u8 *)arg0->f60+oa2); mark4->f128|=0x4000;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+ob2),15,0,-1,0.0f,0.0f);
-mark5=*(Obj80403420 **)((u8 *)arg0->f60+ob2); mark5->f128|=0x4000;
+mark4=*(SlgArmsSprite **)((u8 *)arg0->f60+oa2); mark4->f128|=0x4000;
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+ob2),15,0,-1,0.0f,0.0f);
+mark5=*(SlgArmsSprite **)((u8 *)arg0->f60+ob2); mark5->f128|=0x4000;
 }
 if(fn_8014924C(arg0,2,3)) {
 oa3=(a+3)*4;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+oa3),17,0,-1,0.0f,0.0f);
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+oa3),17,0,-1,0.0f,0.0f);
 ob3=(b+3)*4;
-mark6=*(Obj80403420 **)((u8 *)arg0->f60+oa3); mark6->f128|=0x4000;
-fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60+ob3),15,0,-1,0.0f,0.0f);
-mark7=*(Obj80403420 **)((u8 *)arg0->f60+ob3); mark7->f128|=0x4000;
+mark6=*(SlgArmsSprite **)((u8 *)arg0->f60+oa3); mark6->f128|=0x4000;
+fn_80165394(*(SlgArmsSprite **)((u8 *)arg0->f60+ob3),15,0,-1,0.0f,0.0f);
+mark7=*(SlgArmsSprite **)((u8 *)arg0->f60+ob3); mark7->f128|=0x4000;
 }
 }
 }
@@ -634,7 +634,7 @@ void fn_801490C0(SlgArmsAreaCorDiagram *arg0, s32 arg1) {
     const Entry *e;
     s32 i;
     u32 j;
-    Obj80403420 *target;
+    SlgArmsSprite *target;
     UiNode48220 *obj;
     s32 result;
     s32 sp8;
@@ -658,11 +658,11 @@ void fn_801490C0(SlgArmsAreaCorDiagram *arg0, s32 arg1) {
 }
 
 s32 fn_8014924C(SlgArmsAreaCorDiagram *arg0,s32 arg1,s32 arg2) {
-    SlgUnit *fn_8019F2E8(S8019F284 *, s32, s32);
-    s32 fn_8019F364(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindByCharId(S8019F284 *, s32, s32);
+    s32 SlgUnits_CountByCharId(S8019F284 *, s32);
     extern s32 lbl_803BFB08[][4];
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+    extern T_lbl_8056FFBC *gSlgWork;
+    extern T_lbl_8056FF68 *gSlgFlag;
     u32 count;
     u32 value;
     s32 *entry;
@@ -674,28 +674,28 @@ s32 fn_8014924C(SlgArmsAreaCorDiagram *arg0,s32 arg1,s32 arg2) {
         pair=entry[2];
         if ((pair==arg1 && entry[3]==arg2) || (entry[3]==arg1 && pair==arg2)) {
             if (entry[0]==0xBBC) {
-                if (lbl_8056FF68->f240!=0) return 0;
+                if (gSlgFlag->f240!=0) return 0;
             }
-            value=fn_8019F364(&lbl_8056FFBC->f64,entry[0]);
+            value=SlgUnits_CountByCharId(&gSlgWork->f64,entry[0]);
             count=value;
             value=entry[1];
             for (j=0; j<count; ++j) {
-                if (fn_8019F2E8(&lbl_8056FFBC->f64,entry[0],j)->f454==value) return 1;
+                if (SlgUnits_FindByCharId(&gSlgWork->f64,entry[0],j)->f454==value) return 1;
             }
         }
     }
     return 0;
 }
-void fn_80149350(void *arg0) {
-    SlgUnit *fn_8019F284(S8019F284 *, s32);
+void SlgArmsAreaCorDiagram_UpdateArea(void *arg0) {
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     void *fn_801A60F4(void *);
     s32 fn_80148A1C(SlgArmsAreaCorDiagram *, s32);
     s32 fn_8014924C(SlgArmsAreaCorDiagram *, s32, s32);
     s32 fn_80149714(const SlgArmsAreaCorDiagram *, s32, s32, s32);
     void fn_80165394(void *, s32, s32, s32, f32, f32);
     void fn_8014807C(SlgArmsAreaCorDiagram *, SlgUnit *);
-    M2C_UNK fn_8000ECA8(const void *, ...);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    M2C_UNK GnkPrintf(const void *, ...);
+    extern T_lbl_8056FFBC *gSlgWork;
     extern const Entry lbl_80401440[10];
     
     s32 i;
@@ -710,15 +710,15 @@ void fn_80149350(void *arg0) {
     s32 offset;
     const Entry *entry;
     SlgArmsAreaCorDiagram *self;
-    Obj80403420 *target;
+    SlgArmsSprite *target;
     s32 mode, state, same, count2;
 
     self = (SlgArmsAreaCorDiagram *)arg0;
     if (((s32)self->f4) & 4) return;
     if (!(((s32)self->f4) & 1)) return;
     if (!(self->f188 & 1)) return;
-    obj = (Obj80406E20V *)fn_8019F284(&lbl_8056FFBC->f64, self->f194);
-    arg0 = lbl_8056FFBC->f64.f4;
+    obj = (Obj80406E20V *)SlgUnits_FindById(&gSlgWork->f64, self->f194);
+    arg0 = gSlgWork->f64.f4;
     if (obj == 0 || arg0 == 0) return;
     same = 1;
     if (obj != arg0) same = 0;
@@ -734,13 +734,13 @@ void fn_80149350(void *arg0) {
         limit.n = entry->w[3] + 1;
         for (i = 1, j = 0, offset = 4; i < limit.n; offset += 4, i++, j++) {
             if (j == resultB) continue;
-            state = (*(Obj80403420 **)((u8 *)self->f60 + offset))->f114;
+            state = (*(SlgArmsSprite **)((u8 *)self->f60 + offset))->f114;
             if ((u32)(state - 0x14) <= 1) {
-                fn_80165394(*(Obj80403420 **)((u8 *)self->f60 + offset), 0x14, 0, -1, 0.0f, 0.0f);
+                fn_80165394(*(SlgArmsSprite **)((u8 *)self->f60 + offset), 0x14, 0, -1, 0.0f, 0.0f);
             } else {
-                fn_80165394(*(Obj80403420 **)((u8 *)self->f60 + offset), 0, 0, -1, 0.0f, 0.0f);
+                fn_80165394(*(SlgArmsSprite **)((u8 *)self->f60 + offset), 0, 0, -1, 0.0f, 0.0f);
             }
-            (*(Obj80403420 **)((u8 *)self->f60 + offset))->f128 |= 0x4000;
+            (*(SlgArmsSprite **)((u8 *)self->f60 + offset))->f128 |= 0x4000;
         }
         count2 = entry->w[5];
         selOfs = (resultC + 1) * 4;
@@ -749,7 +749,7 @@ void fn_80149350(void *arg0) {
                 fn_80165394(self->f60[k + entry->w[3] + 1], 3, 0, -1, 0.0f, 0.0f);
             } else {
                 if (resultC >= 0) {
-                    target = (Obj80403420 *)(*(void **)(selOfs + (u32)self->f60));
+                    target = (SlgArmsSprite *)(*(void **)(selOfs + (u32)self->f60));
                     mode = 2;
                     if (resultA != 0) {
                         mode = 0x10;
@@ -761,28 +761,28 @@ void fn_80149350(void *arg0) {
                 }
                 fn_80165394(self->f60[k + entry->w[3] + 1], resultA != 0 ? 0xE : 4, 0, -1, 0.0f, 0.0f);
                 self->f4 |= 2;
-                fn_8000ECA8("[SLG][SlgArmsAreaCorDiagram] Area in.(no=%d)", k);
+                GnkPrintf("[SLG][SlgArmsAreaCorDiagram] Area in.(no=%d)", k);
             }
         }
     } else if (((volatile SlgArmsAreaCorDiagram *)self)->f4 & 2) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         self->f1A0 = 0;
         self->f4 &= ~2;
-        fn_8014807C(self, fn_8019F284(&lbl_8056FFBC->f64, self->f194));
-        fn_8000ECA8("[SLG][SlgArmsAreaCorDiagram] Area out.");
+        fn_8014807C(self, SlgUnits_FindById(&gSlgWork->f64, self->f194));
+        GnkPrintf("[SLG][SlgArmsAreaCorDiagram] Area out.");
     }
 }
 
 M2C_UNK fn_80149684(SlgArmsAreaCorDiagram *arg0) {
-    SlgUnit *fn_8019F284(S8019F284 *, s32);
+    SlgUnit *SlgUnits_FindById(S8019F284 *, s32);
     s32 fn_801CC084(s32);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r0;
     s32 done;
 
     temp_r0 = arg0->f48;
     switch (temp_r0) {
     case 1:
-        done = fn_801CC084(fn_8019F284(&lbl_8056FFBC->f64, arg0->f194)->f94) == 0;
+        done = fn_801CC084(SlgUnits_FindById(&gSlgWork->f64, arg0->f194)->f94) == 0;
         if (done) {
             arg0->f4 |= 1;
         } else {
@@ -797,7 +797,7 @@ M2C_UNK fn_80149684(SlgArmsAreaCorDiagram *arg0) {
 
 s32 fn_80149714(const SlgArmsAreaCorDiagram *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern const Entry lbl_80401440[];
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
     
     s32 a;
     s32 offset = arg1 * 8;
@@ -805,7 +805,7 @@ s32 fn_80149714(const SlgArmsAreaCorDiagram *arg0, s32 arg1, s32 arg2, s32 arg3)
     a = *(s32 *)((u8 *)e + offset + 0x28);
     if ((arg2 == a && arg3 == *(s32 *)((u8 *)e + offset + 0x2C)) || (arg2 == *(s32 *)((u8 *)e + offset + 0x2C) && arg3 == a)) {
         if (arg0->f19C == 0x12) {
-            if (fn_8019F284(&lbl_8056FFBC->f64, arg0->f194)->fC0 >= 0.0f) {
+            if (SlgUnits_FindById(&gSlgWork->f64, arg0->f194)->fC0 >= 0.0f) {
                 if (arg1 == 0) return 0;
             } else {
                 if (arg1 == 1) return 0;
@@ -817,10 +817,10 @@ s32 fn_80149714(const SlgArmsAreaCorDiagram *arg0, s32 arg1, s32 arg2, s32 arg3)
 }
 
 /* the class's vtable (.data 0x804018F0, after the entry table) */
-extern void fn_803ABC60(); extern void fn_803ABC64(); extern void fn_803ABC78(); extern void fn_803ABC7C();
-extern void fn_803ABC80(); extern void fn_803ABC88(); extern void fn_801499A8(); extern void fn_8019A3D0();
-extern void fn_801499B0();
-u32 lbl_804018F0[20] = { 0x0, 0x0, (u32)fn_80147E80, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80147F20, (u32)fn_80147FB0, (u32)fn_80147FD4, (u32)fn_80147FF8, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_80147ED8, 0x0, 0x0, (u32)fn_801499A8, (u32)fn_8019A3D0, (u32)fn_801499B0, (u32)fn_8014801C };
+extern void IzTask_Phase1Pre(); extern void IzTask_Phase1Post(); extern void IzTask_Phase4Pre(); extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete(); extern void IzTask_Slot30(); extern void SlgArmsAreaCorDiagram_dtor_thunk(); extern void fn_8019A3D0();
+extern void SlgArmsAreaCorDiagram_Procedure_thunk();
+u32 SlgArmsAreaCorDiagram_vtbl[20] = { 0x0, 0x0, (u32)SlgArmsAreaCorDiagram_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)SlgArmsAreaCorDiagram_Phase2Pre, (u32)SlgArmsAreaCorDiagram_Phase2Post, (u32)SlgArmsAreaCorDiagram_Phase3Pre, (u32)SlgArmsAreaCorDiagram_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)SlgArmsAreaCorDiagram_Kill, 0x0, 0x0, (u32)SlgArmsAreaCorDiagram_dtor_thunk, (u32)fn_8019A3D0, (u32)SlgArmsAreaCorDiagram_Procedure_thunk, (u32)SlgArmsAreaCorDiagram_Procedure };
 
 /* data (moved from auto_data/rodata_803BF608.c) */
 __declspec(section ".rodata") s32 lbl_803BFB08[6][4] = {

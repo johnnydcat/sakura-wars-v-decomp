@@ -5,9 +5,9 @@
 /* The game's symbols.txt calls these SDK functions fn_XXXXXXXX (C, linked by those names) */
 #include "nw4r/ut.h"
 
-/* the game's operator delete is fn_8000D810 */
-extern "C" void fn_8000D810(void *);
-inline void operator delete(void *p) { fn_8000D810(p); }
+/* the game's operator delete is GnkDelete */
+extern "C" void GnkDelete(void *);
+inline void operator delete(void *p) { GnkDelete(p); }
 
 namespace {
 

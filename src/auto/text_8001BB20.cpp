@@ -217,24 +217,24 @@ struct T_8001BB20_32 { T_8001BB20_32_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 extern QuadVertex lbl_803E50D8[4];
-extern void *lbl_803E5138[4];
+extern void *AbkScene_vtbl[4];
 
-    M2C_UNK fn_8035EB38(s32);
+    M2C_UNK HyCamera_GetViewMatrixPtr(s32);
 
-    M2C_UNK fn_8039E270(u32, u32);
+    M2C_UNK IzMtx_Copy(u32, u32);
 
-M2C_UNK fn_80362950(void*);
-M2C_UNK fn_80362968(void*);
-s32 fn_80362980(void*);
+M2C_UNK HyEnv_PushMatrix(void*);
+M2C_UNK HyEnv_PopMatrix(void*);
+s32 HyEnv_GetMatrix(void*);
 
-M2C_UNK fn_8035E844(s32,f32*);
+M2C_UNK HyCamera_GetPosition(s32,f32*);
 
-M2C_UNK fn_80362BB0(void*);
-M2C_UNK fn_8039E28C(void*);
+M2C_UNK HyEnv_CommitAttr(void*);
+M2C_UNK IzMtx_Identity(void*);
 
-s32 fn_80381544(f32);
+s32 IzFtoI(f32);
 
-extern S80362BB0 *lbl_805709A0;
+extern S80362BB0 *gHyCurrentEnv;
 
 static inline u32 PackColor8001D424(f32 scale,T_fn_8001D424_node *node) {
 u32 rg=(u8)(s32)(scale*node->f38);
@@ -253,7 +253,7 @@ extern T_lbl_8056FDAC *lbl_8056FDA8;
 extern T_lbl_8056FDAC *lbl_8056FDAC;
 extern void *lbl_8056FDB0;
 
-s32 fn_8001F110(void *, u32);
+s32 AbkData_SelectObject(void *, u32);
 void fn_80021AC0(void *);
 
 typedef struct Unk8001D20CEntry {
@@ -268,41 +268,41 @@ struct DelObj4 {
     virtual ~DelObj4();
 };
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-f32 fn_8039E128(f32);
+f32 IzFRand(f32);
 
-void fn_8001BAB4(void *arg0);
+void AbkBase_ctor(void *arg0);
 
-void * fn_8001BAD4(void *arg0, s32 arg1);
+void * AbkBase_dtor(void *arg0, s32 arg1);
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-void fn_8001BB1C(void *);
+void AbkDelete(void *);
 
-s32 fn_8037D2CC(s32, s32, s32);
-
-
+s32 IzHeap_Alloc(s32, s32, s32);
 
 
-s32 fn_8001BB20(Obj803E5138 *arg0, Obj803E5138_f88 *arg1, s32 arg2, s32 arg3) {
+
+
+s32 AbkScene_ctor(AbkScene *arg0, Obj803E5138_f88 *arg1, s32 arg2, s32 arg3) {
 
     extern s32 lbl_8056FDA0;
 
     s32 zero;
-    Obj803E5148 *p;
+    AbkData *p;
     Obj803E5148_f10 *d;
     u32 i;
     s32 ok;
     u32 n;
 u32 size;
 f32 initial;
-    Obj803E5160 **a98;
+    AbkObject **a98;
     void *aA4, *aA8, *aB0;
 
-    fn_8001BAB4((void *) arg0);
+    AbkBase_ctor((void *) arg0);
     zero = 0;
-    arg0->f4 = lbl_803E5138;
+    arg0->f4 = AbkScene_vtbl;
     arg0->f0 = zero;
     arg0->f88 = arg1;
     p = arg1->f60;
@@ -310,18 +310,18 @@ f32 initial;
     arg0->f90 = p->f10;
     arg0->fAC = p->f10->f40;
     arg0->f94 = arg2;
-    a98 = (Obj803E5160 **) fn_8037D2CC(lbl_8056FDA0, arg0->fAC * 4, 0);
+    a98 = (AbkObject **) IzHeap_Alloc(lbl_8056FDA0, arg0->fAC * 4, 0);
     initial=0.0f;
     arg0->f98 = a98;
     size=arg0->fAC*4;
     arg0->f9C = zero;
     arg0->fA0 = initial;
-    aA4 = (void *) fn_8037D2CC(lbl_8056FDA0, size, 0);
+    aA4 = (void *) IzHeap_Alloc(lbl_8056FDA0, size, 0);
     arg0->fA4 = (f32 *) aA4;
-    aA8 = (void *) fn_8037D2CC(lbl_8056FDA0, arg0->fAC * 4, 0);
+    aA8 = (void *) IzHeap_Alloc(lbl_8056FDA0, arg0->fAC * 4, 0);
     size=arg0->fAC*12;
     arg0->fA8 = (void **) aA8;
-    aB0 = (void *) fn_8037D2CC(lbl_8056FDA0, size, 0);
+    aB0 = (void *) IzHeap_Alloc(lbl_8056FDA0, size, 0);
     arg0->fB0 = (Obj803E5138_fB0 *) aB0;
     if (arg0->fB0 != 0) {
         for (i = 0; i < arg0->fAC; i++) {
@@ -352,12 +352,12 @@ f32 initial;
     }
     if (arg3 != 0) {
         arg0->f9C |= 4;
-        fn_8039E270((unsigned long)arg0->f8, (unsigned long)arg3);
+        IzMtx_Copy((unsigned long)arg0->f8, (unsigned long)arg3);
     } else {
         arg0->f9C &= ~4;
-        fn_8039E28C(arg0->f8);
+        IzMtx_Identity(arg0->f8);
     }
-    fn_8039E28C(arg0->f38);
+    IzMtx_Identity(arg0->f38);
     arg0->f68 = 0.0f;
     d = arg0->f90;
     arg0->f6C = d->f3C;
@@ -378,26 +378,26 @@ f32 initial;
     return (s32)arg0;
 }
 
-void *fn_8001BDDC(Obj803E5138 *arg0, s32 arg1) {
-    void *fn_8001BAD4(void *, s32);
-    M2C_UNK fn_8001BE48(Obj803E5138 *arg0);
-    void fn_8001BB1C(void *);
+void *AbkScene_dtor(AbkScene *arg0, s32 arg1) {
+    void *AbkBase_dtor(void *, s32);
+    M2C_UNK fn_8001BE48(AbkScene *arg0);
+    void AbkDelete(void *);
 
     if (arg0 != NULL) {
-        arg0->f4 = lbl_803E5138;
-        ((M2C_UNK (*)(void *, void *))fn_8001BE48)(arg0, lbl_803E5138);
-        fn_8001BAD4(arg0, 0);
+        arg0->f4 = AbkScene_vtbl;
+        ((M2C_UNK (*)(void *, void *))fn_8001BE48)(arg0, AbkScene_vtbl);
+        AbkBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_8001BE48(Obj803E5138 *arg0) {
-    s32 fn_8001DBB4(Obj803E5138 *arg0);
+M2C_UNK fn_8001BE48(AbkScene *arg0) {
+    s32 fn_8001DBB4(AbkScene *arg0);
     void fn_8001BFA0(void *, struct DelObj4 *, s32);
-    M2C_UNK fn_8039E270(u32, u32);
+    M2C_UNK IzMtx_Copy(u32, u32);
     extern s32 lbl_8056FDA0;
     s32 temp;
     u32 i;
@@ -406,7 +406,7 @@ M2C_UNK fn_8001BE48(Obj803E5138 *arg0) {
         if (((s32)(arg0->f90)->f30) != 0) {
             temp = fn_8001DBB4(arg0);
             if (temp != 0) {
-                fn_8039E270((unsigned long)arg0->f8, (unsigned long)temp);
+                IzMtx_Copy((unsigned long)arg0->f8, (unsigned long)temp);
             }
         }
         if (arg0->f98 != NULL) {
@@ -415,23 +415,23 @@ M2C_UNK fn_8001BE48(Obj803E5138 *arg0) {
             }
         }
         if (arg0->f84 != 0) {
-            fn_8037D388(lbl_8056FDA0, arg0->f84, 0);
+            IzHeap_Free(lbl_8056FDA0, arg0->f84, 0);
             arg0->f84 = 0;
         }
         if (arg0->fA4 != 0) {
-            fn_8037D388(lbl_8056FDA0, (s32)arg0->fA4, 0);
+            IzHeap_Free(lbl_8056FDA0, (s32)arg0->fA4, 0);
             arg0->fA4 = 0;
         }
         if (arg0->fA8 != 0) {
-            fn_8037D388(lbl_8056FDA0, (s32)arg0->fA8, 0);
+            IzHeap_Free(lbl_8056FDA0, (s32)arg0->fA8, 0);
             arg0->fA8 = 0;
         }
         if (arg0->f98 != 0) {
-            fn_8037D388(lbl_8056FDA0, (s32)arg0->f98, 0);
+            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f98, 0);
             arg0->f98 = 0;
         }
         if (arg0->fB0 != 0) {
-            fn_8037D388(lbl_8056FDA0, (s32)arg0->fB0, 0);
+            IzHeap_Free(lbl_8056FDA0, (s32)arg0->fB0, 0);
             arg0->fB0 = 0;
         }
         arg0->f0 |= 0x08000000;
@@ -454,12 +454,12 @@ void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_8001C034(Obj803E5138 *arg0) {
-M2C_UNK fn_8036AFF0(s32, void *, s32);
-M2C_UNK fn_8036B194(s32, s32, s32, s32);
-M2C_UNK fn_8039E270(u32, u32);
-M2C_UNK fn_8039E29C(void *);
-M2C_UNK fn_8039E2A8(s32, s32, s32);
+void fn_8001C034(AbkScene *arg0) {
+M2C_UNK HyObject_GetNodeMatrix(s32, void *, s32);
+M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
+M2C_UNK IzMtx_Copy(u32, u32);
+M2C_UNK IzMtx_ClearRot(void *);
+M2C_UNK IzMtx_Concat(s32, s32, s32);
 s32 fn_8002412C(void *,s32,s32);
 
 T_fn_8001C034_node *node; void *firstA; Obj803E51D0 *firstB; void *a; Obj803E51D0 *b; T_fn_8001C034_q *q; Obj803E5148_f10 *p;
@@ -476,19 +476,19 @@ if(firstIndex>=0) {
 firstA=q->f6C;
 if(firstA) {
 if(p->f24==0) {
-fn_8036AFF0((long)firstA, (void *)lbl_8043B9E8, firstIndex);
-fn_8039E29C(lbl_8043B9E8);
-fn_8039E2A8((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
+HyObject_GetNodeMatrix((long)firstA, (void *)lbl_8043B9E8, firstIndex);
+IzMtx_ClearRot(lbl_8043B9E8);
+IzMtx_Concat((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
 return;
 }
-fn_8036B194((long)firstA, (long)arg0->f38, (long)arg0->f38, firstIndex);
+HyObject_GetNodeWorldMatrix((long)firstA, (long)arg0->f38, (long)arg0->f38, firstIndex);
 return;
 }
 firstB=q->f70;
 if(firstB) {
 fn_8002412C(firstB,(s32)lbl_8043B9E8,firstIndex);
-if(arg0->f90->f24==0) fn_8039E29C(lbl_8043B9E8);
-fn_8039E2A8((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
+if(arg0->f90->f24==0) IzMtx_ClearRot(lbl_8043B9E8);
+IzMtx_Concat((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
 }
 }
 } else {
@@ -499,66 +499,66 @@ arg0->f7C=b; arg0->f78=a;
 index=p->f20;
 if(index!=-1 && (a || b)) {
 if(a) {
-fn_8036AFF0((long)a, (void *)lbl_8043B9E8, index);
-if(arg0->f90->f24==0) fn_8039E29C(lbl_8043B9E8);
+HyObject_GetNodeMatrix((long)a, (void *)lbl_8043B9E8, index);
+if(arg0->f90->f24==0) IzMtx_ClearRot(lbl_8043B9E8);
 } else if(b) {
 fn_8002412C(b,(s32)lbl_8043B9E8,index);
-if(arg0->f90->f24==0) fn_8039E29C(lbl_8043B9E8);
+if(arg0->f90->f24==0) IzMtx_ClearRot(lbl_8043B9E8);
 }
-fn_8039E270((unsigned long)arg0->f38, (unsigned long)(node->f8));
-if(arg0->f90->f24==0) fn_8039E29C(arg0->f38);
-fn_8039E2A8((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
+IzMtx_Copy((unsigned long)arg0->f38, (unsigned long)(node->f8));
+if(arg0->f90->f24==0) IzMtx_ClearRot(arg0->f38);
+IzMtx_Concat((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
 return;
 }
-fn_8039E270((unsigned long)arg0->f38, (unsigned long)((u8*)&node->f8));
-if(arg0->f90->f24==0) fn_8039E29C(arg0->f38);
+IzMtx_Copy((unsigned long)arg0->f38, (unsigned long)((u8*)&node->f8));
+if(arg0->f90->f24==0) IzMtx_ClearRot(arg0->f38);
 }
 }
 }
 }
 
-void fn_8001C25C(Obj803E5138 *arg0) {
+void fn_8001C25C(AbkScene *arg0) {
 #pragma global_optimizer reset
-    s32 fn_8035EB38(s32);
-    s32 fn_8036EF40(s32, s32, f32 *, f32);
-    M2C_UNK fn_8039E528(f32 *, void *);
-    extern S80362BB0 *lbl_805709A0;
+    s32 HyCamera_GetViewMatrixPtr(s32);
+    s32 HyScreen_IsSphereVisible(s32, s32, f32 *, f32);
+    M2C_UNK IzMtx_GetTrans(f32 *, void *);
+    extern S80362BB0 *gHyCurrentEnv;
     f32 sp8[4];
     S80362BB0 *temp_r31;
     s32 temp_r30;
 
     arg0->f9C &= ~1;
     if (*((s32 *)arg0->f90) & 0x18) {
-        temp_r31 = lbl_805709A0;
-        fn_8039E528(sp8, arg0->f38);
+        temp_r31 = gHyCurrentEnv;
+        IzMtx_GetTrans(sp8, arg0->f38);
         temp_r30 = temp_r31->f28;
-        if (fn_8036EF40(temp_r30, fn_8035EB38(temp_r31->f24), sp8, arg0->f90->f8) == 0) {
+        if (HyScreen_IsSphereVisible(temp_r30, HyCamera_GetViewMatrixPtr(temp_r31->f24), sp8, arg0->f90->f8) == 0) {
             arg0->f9C |= 1;
         }
     }
 }
 
-void fn_8001C2F8(Obj803E5138 *arg0) {
-    M2C_UNK fn_8035E844(s32, f32 *);
-    f32 fn_8037775C(f32 *, f32 *);
-    M2C_UNK fn_8039E528(f32 *, void *);
-    extern S80362BB0 *lbl_805709A0;
+void fn_8001C2F8(AbkScene *arg0) {
+    M2C_UNK HyCamera_GetPosition(s32, f32 *);
+    f32 IzVecDistanceSq(f32 *, f32 *);
+    M2C_UNK IzMtx_GetTrans(f32 *, void *);
+    extern S80362BB0 *gHyCurrentEnv;
 
     f32 sp18[4];
     f32 sp8[3];
 
     arg0->f9C &= ~2;
     if (*((u32 *)arg0->f90) & 0xC0) {
-        fn_8035E844(lbl_805709A0->f24, sp18);
-        fn_8039E528(sp8, arg0->f38);
-        if (arg0->f90->fC > 0.0f && fn_8037775C(sp18, sp8) > arg0->f90->fC) {
+        HyCamera_GetPosition(gHyCurrentEnv->f24, sp18);
+        IzMtx_GetTrans(sp8, arg0->f38);
+        if (arg0->f90->fC > 0.0f && IzVecDistanceSq(sp18, sp8) > arg0->f90->fC) {
             arg0->f9C |= 2;
         }
     }
 }
 
-s32 fn_8001C394(Obj803E5138 *arg0, Obj803E5148_f14 *arg1, u32 arg2, Obj803E5160_fA0 *arg3) {
-f32 fn_8039E128(f32);
+s32 fn_8001C394(AbkScene *arg0, Obj803E5148_f14 *arg1, u32 arg2, Obj803E5160_fA0 *arg3) {
+f32 IzFRand(f32);
 
 if(arg2>arg0->fAC-1)goto fail;
 if(arg2==0 || !(arg0->f90->f0&0x100)){
@@ -573,7 +573,7 @@ if(!(arg0->f9C&8))goto fail;
 if(!(arg1->f20<0.0f)){
 if(!(arg0->f68-arg1->f14<arg1->f20))goto fail;
 }
-if(fn_8039E128(1.0f)<arg1->f24)goto success;
+if(IzFRand(1.0f)<arg1->f24)goto success;
 goto fail;
 }else{
 if(arg3->fAC<arg1->f14)goto fail;
@@ -587,57 +587,57 @@ if(!(arg0->f9C&8))goto fail;
 if(!(arg1->f20<0.0f)){
 if(!(arg3->fAC-arg1->f14<arg1->f20))goto fail;
 }
-if(!(fn_8039E128(1.0f)<arg1->f24))goto fail;
+if(!(IzFRand(1.0f)<arg1->f24))goto fail;
 goto success;
 }
 fail:return 0;
 success:return 1;
 }
 
-u32 fn_8001C524(Obj803E5138 *arg0, Obj803E5148_f14 *arg1) {
+u32 fn_8001C524(AbkScene *arg0, Obj803E5148_f14 *arg1) {
 f32 posA[4], posB[4];
 f32 distance, ratio, low, high, value;
 s32 result = 0;
-extern S80362BB0 *lbl_805709A0;
+extern S80362BB0 *gHyCurrentEnv;
 
-f32 fn_8039E128(f32);
+f32 IzFRand(f32);
 f64 floor(f64);
-f32 fn_8037775C(f32 *, f32 *);
-M2C_UNK fn_8035E844(s32, f32 *);
-M2C_UNK fn_8039E528(f32 *, void *);
-s32 fn_80381544(f32);
+f32 IzVecDistanceSq(f32 *, f32 *);
+M2C_UNK HyCamera_GetPosition(s32, f32 *);
+M2C_UNK IzMtx_GetTrans(f32 *, void *);
+s32 IzFtoI(f32);
 if (arg1->f30 < 0.0f || arg1->f34 < 0.0f) goto near;
-fn_8035E844(lbl_805709A0->f24, posA);
-fn_8039E528(posB, arg0->f38);
-distance = fn_8037775C(posA, posB);
+HyCamera_GetPosition(gHyCurrentEnv->f24, posA);
+IzMtx_GetTrans(posB, arg0->f38);
+distance = IzVecDistanceSq(posA, posB);
 if (distance < arg1->f30) goto near;
 if (distance > arg1->f34) {
- if (fn_8039E128(1e+02f) > arg1->f38) goto done;
- if (arg1->f40 < 0.0f) result = fn_80381544(arg1->f3C);
- else { if (fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)) < 0.0f) value = -(f32)floor(-fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)));
-else value = (f32)floor(fn_8039E128(1.0f + (arg1->f40 - arg1->f3C)));
-result = fn_80381544(arg1->f3C + value);
+ if (IzFRand(1e+02f) > arg1->f38) goto done;
+ if (arg1->f40 < 0.0f) result = IzFtoI(arg1->f3C);
+ else { if (IzFRand(1.0f + (arg1->f40 - arg1->f3C)) < 0.0f) value = -(f32)floor(-IzFRand(1.0f + (arg1->f40 - arg1->f3C)));
+else value = (f32)floor(IzFRand(1.0f + (arg1->f40 - arg1->f3C)));
+result = IzFtoI(arg1->f3C + value);
 if (result < 0) result = 0; }
 } else {
  ratio = (distance - arg1->f30) / (arg1->f34 - arg1->f30);
- if (fn_8039E128(1e+02f) > arg1->f24 - ratio * (arg1->f24 - arg1->f38)) goto done;
- if (arg1->f40 < 0.0f) result = fn_80381544(arg1->f28 - ratio * (arg1->f28 - arg1->f3C));
+ if (IzFRand(1e+02f) > arg1->f24 - ratio * (arg1->f24 - arg1->f38)) goto done;
+ if (arg1->f40 < 0.0f) result = IzFtoI(arg1->f28 - ratio * (arg1->f28 - arg1->f3C));
  else {
  low = arg1->f28 - ratio * (arg1->f28 - arg1->f3C);
  high = arg1->f2C - ratio * (arg1->f2C - arg1->f40);
- if (fn_8039E128(1.0f + (high - low)) < 0.0f) value = -(f32)floor(-fn_8039E128(1.0f + (high - low)));
-else value = (f32)floor(fn_8039E128(1.0f + (high - low)));
-result = fn_80381544(low + value);
+ if (IzFRand(1.0f + (high - low)) < 0.0f) value = -(f32)floor(-IzFRand(1.0f + (high - low)));
+else value = (f32)floor(IzFRand(1.0f + (high - low)));
+result = IzFtoI(low + value);
 if (result < 0) result = 0;
  }
 }
 goto done;
 near:
-if (fn_8039E128(1e+02f) > arg1->f24) goto done;
-if (arg1->f2C < 0.0f) result = fn_80381544(arg1->f28);
-else { if (fn_8039E128(1.0f + (arg1->f2C - arg1->f28)) < 0.0f) value = -(f32)floor(-fn_8039E128(1.0f + (arg1->f2C - arg1->f28)));
-else value = (f32)floor(fn_8039E128(1.0f + (arg1->f2C - arg1->f28)));
-result = fn_80381544(arg1->f28 + value);
+if (IzFRand(1e+02f) > arg1->f24) goto done;
+if (arg1->f2C < 0.0f) result = IzFtoI(arg1->f28);
+else { if (IzFRand(1.0f + (arg1->f2C - arg1->f28)) < 0.0f) value = -(f32)floor(-IzFRand(1.0f + (arg1->f2C - arg1->f28)));
+else value = (f32)floor(IzFRand(1.0f + (arg1->f2C - arg1->f28)));
+result = IzFtoI(arg1->f28 + value);
 if (result < 0) result = 0; }
 done:
 return result;
@@ -655,17 +655,17 @@ typedef struct T_fn_8001C848_deref_arg1 {
     void* f9C;
     void* fA0;
 } T_fn_8001C848_deref_arg1;
-void fn_8001C848(Obj803E5138 *arg0,T_fn_8001C848_arg1 *arg1,s32 arg2,Obj803E5160_fA0 *arg3){
-u32 fn_8001C524(Obj803E5138 *,void*);s32 fn_80020070(void*,void*);
-void *fn_80020754(void*,void*,void*,void*);M2C_UNK fn_80021CB0(void*,s32);
-void fn_8036C174(void*,void*);
-u32 count; Obj803E5148_f14 *desc; Obj803E5160 *node;u32 offset,i;Obj803E5160 *parent; T_fn_8001C848_entry *entry; T_fn_8001C848_first *first; Obj803E5160 *next; Obj803E5160 *tail;u32 id;
+void fn_8001C848(AbkScene *arg0,T_fn_8001C848_arg1 *arg1,s32 arg2,Obj803E5160_fA0 *arg3){
+u32 fn_8001C524(AbkScene *,void*);s32 fn_80020070(void*,void*);
+void *AbkObject_ctor(void*,void*,void*,void*);M2C_UNK fn_80021CB0(void*,s32);
+void HyObject_AddChild(void*,void*);
+u32 count; Obj803E5148_f14 *desc; AbkObject *node;u32 offset,i;AbkObject *parent; T_fn_8001C848_entry *entry; T_fn_8001C848_first *first; AbkObject *next; AbkObject *tail;u32 id;
 void (*callback)(f32,s32,s32,s32);
 if((u32)arg2>arg0->fAC-1)return;
-fn_8001F110(arg0->f8C,arg2);
+AbkData_SelectObject(arg0->f8C,arg2);
 desc=arg0->f8C->f14_p;
 if(fn_8001C394(arg0, desc, (unsigned long)arg2, arg3)){
-tail=(Obj803E5160 *)(*(void**)arg1);
+tail=(AbkObject *)(*(void**)arg1);
 if(tail)while((next=tail->f9C)!=0)tail=next;
 if(desc->f0&1){
 callback=((T_fn_8001C848_f88 *)arg0->f88)->f74;
@@ -678,16 +678,16 @@ if(!fn_80020070(arg0->f8C,((void*)arg0->f8C->f14)))continue;
 lbl_8043BA18.f0=count;lbl_8043BA18.f4=i;lbl_8043BA18.f8=arg2;
 first=(T_fn_8001C848_first *)(offset+((u32)arg0->fB0));
 lbl_8043BA18.fC=first->f8;lbl_8043BA18.fD=first->f9;
-node=(Obj803E5160 *)fn_8001BB14(0xDC);
-if(node)node=(Obj803E5160 *)(fn_80020754(node,arg0->f88,arg0->f38,((u8 *)&lbl_8043BA18)));
+node=(AbkObject *)AbkNew(0xDC);
+if(node)node=(AbkObject *)(AbkObject_ctor(node,arg0->f88,arg0->f38,((u8 *)&lbl_8043BA18)));
 if(!node)continue;
 entry=(T_fn_8001C848_entry *)(offset+((u32)arg0->fB0));
 if(entry->f0==node->f94->f4)fn_80021CB0(node,entry->f4);
 if(!*(void**)arg1){
-*(void**)arg1=(T_fn_8001C848_arg1 *)node;node->f98=0;((T_fn_8001C848_deref_arg1 *)(*(void**)arg1))->f9C=0;((T_fn_8001C848_deref_arg1 *)(*(void**)arg1))->fA0=(void*)arg3;tail=(Obj803E5160 *)(*(void**)arg1);
+*(void**)arg1=(T_fn_8001C848_arg1 *)node;node->f98=0;((T_fn_8001C848_deref_arg1 *)(*(void**)arg1))->f9C=0;((T_fn_8001C848_deref_arg1 *)(*(void**)arg1))->fA0=(void*)arg3;tail=(AbkObject *)(*(void**)arg1);
 }else{
 node->f98=tail;tail->f9C=node;tail=node;
-node->f9C=0;node->fA0=(Obj803E5160 *)arg3;
+node->f9C=0;node->fA0=(AbkObject *)arg3;
 }
 if(desc->f0&0x200){
 if(arg0->f90->f0&0x100){
@@ -695,14 +695,14 @@ id=desc->f68;
 if(id<tail->fB4){
 parent=tail;while(parent->fB4!=id)parent=parent->fA0;
 if(!desc->f80&&!parent->f94->f80){
-if(parent->f58)fn_8036C174(parent->f58,tail->f58);
+if(parent->f58)HyObject_AddChild(parent->f58,tail->f58);
 }else tail->fA8=parent;
 }
 }else{
 if(!desc->f80&&
 !((T_8001BB20_32 *)arg0->f98[desc->f68])->f94->f80){
 parent=arg0->f98[desc->f68];
-if(parent->f58)fn_8036C174(parent->f58,tail->f58);
+if(parent->f58)HyObject_AddChild(parent->f58,tail->f58);
 }else tail->fA8=arg0->f98[desc->f68];
 }
 }
@@ -714,21 +714,21 @@ arg1=(T_fn_8001C848_arg1 *)(*(s32*)arg1);while((s32)arg1){fn_8001C848(arg0,(T_fn
 }
 #pragma global_optimizer reset
 
-void fn_8001CB5C(Obj803E5138 *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) {
- void fn_8002128C(void *,void *);
+void fn_8001CB5C(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) {
+ void AbkObject_Calc(void *,void *);
  s32 fn_80021C58(void *);
- M2C_UNK fn_8036AFF0(s32, void *, s32);
- M2C_UNK fn_8036B194(s32, s32, s32, s32);
- M2C_UNK fn_8039E29C(void *);
- M2C_UNK fn_8039E270(u32, u32);
- M2C_UNK fn_8039E2A8(s32, s32, s32);
+ M2C_UNK HyObject_GetNodeMatrix(s32, void *, s32);
+ M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
+ M2C_UNK IzMtx_ClearRot(void *);
+ M2C_UNK IzMtx_Copy(u32, u32);
+ M2C_UNK IzMtx_Concat(s32, s32, s32);
  s32 fn_8002412C(void *,s32,s32);
  void *matrix, *other; T_lbl_8056FDAC *data; T_fn_8001CB5C_arg1 *child;
  s32 type;
 
  while(arg1) {
- fn_8001F110(arg0->f8C,arg3);
- fn_8002128C(arg1,arg2);
+ AbkData_SelectObject(arg0->f8C,arg3);
+ AbkObject_Calc(arg1,arg2);
  child=arg1->fA4;
  if(child) {
  if(arg0->f90->f0&0x100) {
@@ -740,14 +740,14 @@ void fn_8001CB5C(Obj803E5138 *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg
  type=lbl_8056FDA8->f80;
  if(type==0) {
  if(lbl_8056FDAC->f60==0) {
- fn_8036AFF0((long)(arg1->f58), (void *)lbl_8043BA28, lbl_8056FDAC->f64);
- fn_8039E29C(lbl_8043BA28);
- fn_8039E270((unsigned long)lbl_8056FDB0, (unsigned long)(arg1->f8));
- fn_8039E2A8((long)lbl_8056FDB0, (long)lbl_8056FDB0, (long)lbl_8043BA28);
- } else fn_8036B194((long)(arg1->f58), (long)matrix, (long)((u8 *)&arg1->f8), lbl_8056FDAC->f64);
+ HyObject_GetNodeMatrix((long)(arg1->f58), (void *)lbl_8043BA28, lbl_8056FDAC->f64);
+ IzMtx_ClearRot(lbl_8043BA28);
+ IzMtx_Copy((unsigned long)lbl_8056FDB0, (unsigned long)(arg1->f8));
+ IzMtx_Concat((long)lbl_8056FDB0, (long)lbl_8056FDB0, (long)lbl_8043BA28);
+ } else HyObject_GetNodeWorldMatrix((long)(arg1->f58), (long)matrix, (long)((u8 *)&arg1->f8), lbl_8056FDAC->f64);
  } else if(type==4) {
  fn_8002412C(arg1->f60,(s32)lbl_8043BA28,lbl_8056FDAC->f64);
- if(lbl_8056FDAC->f60==0) fn_8039E29C(lbl_8043BA28);
+ if(lbl_8056FDAC->f60==0) IzMtx_ClearRot(lbl_8043BA28);
  }
  fn_8001CB5C(arg0,arg1->fA4,lbl_8056FDB0,arg3+1);
  }
@@ -763,12 +763,12 @@ void fn_8001CB5C(Obj803E5138 *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg
  }
 }
 
-void fn_8001CD14(Obj803E5138 *arg0,Obj803E5160 *arg1, void *arg2, u32 arg3) {
-    void fn_80021654(void *, void *);
+void fn_8001CD14(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg3) {
+    void AbkObject_Draw(void *, void *);
 
     for (; arg1 != NULL; arg1 = arg1->f9C) {
-        fn_8001F110(arg0->f8C, arg3);
-        fn_80021654(arg1, arg2);
+        AbkData_SelectObject(arg0->f8C, arg3);
+        AbkObject_Draw(arg1, arg2);
         if (arg1->fA4 != NULL) {
             if (*((u32 *)arg0->f90) & 0x100) {
                 fn_8001CD14(arg0, arg1->fA4, (u8 *)arg1->f8, arg3 + 1);
@@ -779,9 +779,9 @@ void fn_8001CD14(Obj803E5138 *arg0,Obj803E5160 *arg1, void *arg2, u32 arg3) {
     }
 }
 
-void fn_8001CDC8(Obj803E5138 *arg0,Obj803E5160 *arg1, void *arg2, u32 arg3) {
+void fn_8001CDC8(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg3) {
     for (; arg1 != NULL; arg1 = arg1->f9C) {
-        fn_8001F110(arg0->f8C, arg3);
+        AbkData_SelectObject(arg0->f8C, arg3);
         fn_80021AC0(arg1);
         if (arg1->fA4 != NULL) {
             if (*((u32 *)arg0->f90) & 0x100) {
@@ -795,8 +795,8 @@ void fn_8001CDC8(Obj803E5138 *arg0,Obj803E5160 *arg1, void *arg2, u32 arg3) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_8001CE78(Obj803E5138 *arg0, void **arg1) {
- M2C_UNK fn_8036C18C(void *, void *);
+void fn_8001CE78(AbkScene *arg0, void **arg1) {
+ M2C_UNK HyObject_RemoveChild(void *, void *);
  T_fn_8001CE78_cur *cur =(T_fn_8001CE78_cur *)(*arg1);
  T_fn_8001CE78_cur_f94 *data; T_fn_8001CE78_cur *next; T_fn_8001CE78_cur *p; T_fn_8001CE78_cur *old; T_fn_8001CE78_cur_f98 *prev;
  T_fn_8001CE78_indexed *indexed; T_fn_8001CE78_cur *headNext;
@@ -818,12 +818,12 @@ void fn_8001CE78(Obj803E5138 *arg0, void **arg1) {
  index=data->f68;
  if(index>=old->fB4) continue;
  p=old;while(p->fB4!=index) p=p->fA0;
- if(data->f80==0 && p->f94->f80==0 && p->f58) fn_8036C18C(p->f58,old->f58);
+ if(data->f80==0 && p->f94->f80==0 && p->f58) HyObject_RemoveChild(p->f58,old->f58);
  old->fA8=0;
  } else {
  if(data->f80==0) {
  indexed=(T_fn_8001CE78_indexed *)arg0->f98[data->f68];
- if(indexed->f94->f80==0 && indexed->f58) fn_8036C18C(indexed->f58,old->f58);
+ if(indexed->f94->f80==0 && indexed->f58) HyObject_RemoveChild(indexed->f58,old->f58);
  }
  old->fA8=0;
  }
@@ -834,18 +834,18 @@ void fn_8001CE78(Obj803E5138 *arg0, void **arg1) {
 }
 
 
-void fn_8001D034(Obj803E5138 *arg0) {
-    void fn_8001C034(Obj803E5138 *);
-    void fn_8001C25C(Obj803E5138 *);
-    void fn_8001C2F8(Obj803E5138 *);
-    void fn_8001C848(Obj803E5138 *, T_fn_8001C848_arg1 *, s32, Obj803E5160_fA0 *);
-    void fn_8001CB5C(Obj803E5138 *, T_fn_8001CB5C_arg1 *, void *, s32);
-    void fn_8001DBD8(Obj803E5138 *, T_fn_8001DBD8_arg1 *, u32, s32, u32);
+void AbkScene_Calc(AbkScene *arg0) {
+    void fn_8001C034(AbkScene *);
+    void fn_8001C25C(AbkScene *);
+    void fn_8001C2F8(AbkScene *);
+    void fn_8001C848(AbkScene *, T_fn_8001C848_arg1 *, s32, Obj803E5160_fA0 *);
+    void fn_8001CB5C(AbkScene *, T_fn_8001CB5C_arg1 *, void *, s32);
+    void fn_8001DBD8(AbkScene *, T_fn_8001DBD8_arg1 *, u32, s32, u32);
     s32 off;
     s32 byteoff;
     s32 i;
     T_fn_8001D034_entry *entry;
-    Obj803E5138 *obj = arg0;
+    AbkScene *obj = arg0;
 
     if (obj->f0 & 0x08000000) {
         return;
@@ -858,17 +858,17 @@ void fn_8001D034(Obj803E5138 *arg0) {
     }
     if (!(obj->f0 & 0x10000000)) {
         if (obj->fA0 >= obj->f90->f10) {
-            ((volatile Obj803E5138 *)arg0)->f0 |= 0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            ((volatile AbkScene *)arg0)->f0 |= 0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         } else {
             obj->fA0 = obj->fA0 + obj->f88->f7C;
         }
     }
     if ((obj->f0 & 0x10000000) && !(obj->f0 & 0x04000000)) {
         if (!(obj->f90->f0 & 2)) {
-            fn_8039E270((unsigned long)(arg0->f38), (unsigned long)(obj->f88));
+            IzMtx_Copy((unsigned long)(arg0->f38), (unsigned long)(obj->f88));
         }
         if (obj->f9C & 4) {
-            fn_8039E270((unsigned long)((u8 *)&arg0->f38), (unsigned long)(arg0->f8));
+            IzMtx_Copy((unsigned long)((u8 *)&arg0->f38), (unsigned long)(arg0->f8));
         }
         fn_8001C034(obj);
         fn_8001C25C(obj);
@@ -888,16 +888,16 @@ void fn_8001D034(Obj803E5138 *arg0) {
         for (i = 0, off = 0, byteoff = 0; i < obj->fAC; byteoff += 4, i++, off += 0xC) {
             entry = (T_fn_8001D034_entry *)((u8 *) obj->fB0 + off);
             if (entry->fA & 1) {
-                fn_8001DBD8(arg0, (T_fn_8001DBD8_arg1 *)*(Obj803E5160 **)((u8 *) obj->f98 + byteoff), entry->f0, (long)(entry->f4), (unsigned long)i);
+                fn_8001DBD8(arg0, (T_fn_8001DBD8_arg1 *)*(AbkObject **)((u8 *) obj->f98 + byteoff), entry->f0, (long)(entry->f4), (unsigned long)i);
             }
-            fn_8001CB5C(obj, (T_fn_8001CB5C_arg1 *)*(Obj803E5160 **)((u8 *) obj->f98 + byteoff), (void *)&arg0->f38, i);
+            fn_8001CB5C(obj, (T_fn_8001CB5C_arg1 *)*(AbkObject **)((u8 *) obj->f98 + byteoff), (void *)&arg0->f38, i);
             ((Obj803E5138_fB0 *)((u8 *) obj->fB0 + off))->fA &= 0xFE;
         }
     }
 }
 #pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_8001D20C(Obj803E5138 *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
+void fn_8001D20C(AbkScene *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
     s32 i;
     s32 j;
     Unk8001D20CEntry tmp;
@@ -913,7 +913,7 @@ void fn_8001D20C(Obj803E5138 *arg0, Unk8001D20CEntry *arr, s32 lo, s32 hi) {
     }
 }
 
-void fn_8001D2AC(Obj803E5138 *arg0, Unk8001D20CEntry *arr, u32 count) {
+void fn_8001D2AC(AbkScene *arg0, Unk8001D20CEntry *arr, u32 count) {
 
 s32 lows[32], highs[32];
 s32 top,lo,hi,i,j;
@@ -943,21 +943,21 @@ top--; lo=lows[top]; hi=highs[top];
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_8001D424(Obj803E5138 *arg0)
+void AbkScene_Draw(AbkScene *arg0)
 {
-  extern S80362BB0 *lbl_805709A0;
+  extern S80362BB0 *gHyCurrentEnv;
   extern s32 lbl_8056FDA0;
-  M2C_UNK fn_80362950(void *);
-  M2C_UNK fn_80362968(void *);
-  s32 fn_80362980(void *);
-  M2C_UNK fn_80362BB0(void *);
-  M2C_UNK fn_8036E2B0(void);
-  M2C_UNK fn_8036E3A4(void);
+  M2C_UNK HyEnv_PushMatrix(void *);
+  M2C_UNK HyEnv_PopMatrix(void *);
+  s32 HyEnv_GetMatrix(void *);
+  M2C_UNK HyEnv_CommitAttr(void *);
+  M2C_UNK HyPrim_Begin(void);
+  M2C_UNK HyPrim_End(void);
   M2C_UNK fn_8036E4CC(s32, s32);
-  M2C_UNK fn_8036E4D0(s32, u32);
+  M2C_UNK HyPrim_SetTextureUnit(s32, u32);
   M2C_UNK fn_8036E664(s32);
   M2C_UNK fn_8036E7B4(void *, s32, s32, void *);
-  s32 fn_8037D2CC(s32, s32, s32);
+  s32 IzHeap_Alloc(s32, s32, s32);
   u32 oldbit;
   S80362BB0 *ctx;
   S80362BB0 *new_var;
@@ -983,19 +983,19 @@ void fn_8001D424(Obj803E5138 *arg0)
   flags = arg0->f0;
   if (((((flags & 0x10000000) && (!(flags & 0x08000000))) && (!(flags & 0x40000000))) && (!(flags & 0x04000000))) && (arg0->f98))
   {
-    ctx = lbl_805709A0;
+    ctx = gHyCurrentEnv;
     oldbit = ((ctx->f120->f10) >> 6) & 1;
     if (!(arg0->f70))
     {
       if (arg0->f74)
       {
-        fn_80362BB0(ctx);
+        HyEnv_CommitAttr(ctx);
         state = ctx->f120;
         state->f10 |= 0x40;
       }
       else
       {
-        fn_80362BB0(ctx);
+        HyEnv_CommitAttr(ctx);
         state = ctx->f120;
         state->f10 &= ~0x40;
       }
@@ -1006,7 +1006,7 @@ void fn_8001D424(Obj803E5138 *arg0)
     {
       depth = 0;
     }
-    fn_80362BB0(ctx);
+    HyEnv_CommitAttr(ctx);
     ctx->f120->f42 = ((u64) depth) & 0xFFFFULL;
     renderflags = ((arg0->f90))->f0;
     if ((renderflags & 0x10) && ((arg0->f9C) & 1))
@@ -1019,26 +1019,26 @@ void fn_8001D424(Obj803E5138 *arg0)
     }
     if (arg0->f84)
     {
-      fn_8037D388(lbl_8056FDA0, arg0->f84, 0);
+      IzHeap_Free(lbl_8056FDA0, arg0->f84, 0);
       arg0->f84 = 0;
     }
     if (arg0->f80)
     {
-      arg0->f84 = fn_8037D2CC(lbl_8056FDA0, (arg0->f80) * 8, 0);
+      arg0->f84 = IzHeap_Alloc(lbl_8056FDA0, (arg0->f80) * 8, 0);
       arg0->f80 = 0;
     }
     for (i = 0, offset = 0; i < (arg0->fAC); offset += 4, i++)
     {
-      fn_8001CD14(arg0, *(Obj803E5160 **)((u8 *)arg0->f98 + offset), arg0->f38, i);
+      fn_8001CD14(arg0, *(AbkObject **)((u8 *)arg0->f98 + offset), arg0->f38, i);
     }
 
     if ((((void *)arg0->f84)) && (arg0->f80))
     {
       lasttex = 0;
       lastmode = -1;
-      fn_80362950(ctx);
-      fn_8039E28C((void *) fn_80362980(ctx));
-      fn_8036E2B0();
+      HyEnv_PushMatrix(ctx);
+      IzMtx_Identity((void *) HyEnv_GetMatrix(ctx));
+      HyPrim_Begin();
       fn_8036E4CC(1, 1);
       arr = (Unk8001D20CEntry *) (((void *)arg0->f84));
       fn_8001D2AC(arg0, arr, ((u32)arg0->f80));
@@ -1057,7 +1057,7 @@ void fn_8001D424(Obj803E5138 *arg0)
           {
             continue;
           }
-          fn_8036E4D0(texture, lastmode);
+          HyPrim_SetTextureUnit(texture, lastmode);
         }
         renderdesc = node->f94;
         if ((renderdesc->f0) & 0x100)
@@ -1112,20 +1112,20 @@ void fn_8001D424(Obj803E5138 *arg0)
         fn_8036E7B4(lbl_803E50D8, 4, 4, ((u8 *) node) + 8);
       }
 
-      fn_8036E3A4();
-      fn_80362968(new_var);
+      HyPrim_End();
+      HyEnv_PopMatrix(new_var);
     }
-    fn_80362BB0(ctx);
+    HyEnv_CommitAttr(ctx);
     ctx->f120->f42 = ((u64) olddepth) & 0xFFFFULL;
     if (oldbit)
     {
-      fn_80362BB0(ctx);
+      HyEnv_CommitAttr(ctx);
       state = ctx->f120;
       state->f10 |= 0x40;
     }
     else
     {
-      fn_80362BB0(ctx);
+      HyEnv_CommitAttr(ctx);
       state = ctx->f120;
       state->f10 &= ~0x40;
     }
@@ -1134,10 +1134,10 @@ void fn_8001D424(Obj803E5138 *arg0)
 #pragma global_optimizer reset
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_8001D834(Obj803E5138 *arg0) {
+void fn_8001D834(AbkScene *arg0) {
 
-s32 fn_8001DBB4(Obj803E5138 *);
-M2C_UNK fn_8039E270(u32, u32);
+s32 fn_8001DBB4(AbkScene *);
+M2C_UNK IzMtx_Copy(u32, u32);
 s32 offset1,offset2,offset3;
 u32 i,j,k;
 T_fn_8001D834_p *p;
@@ -1146,16 +1146,16 @@ f32 rate, end, time;
 u32 flags=arg0->f0;
 if((flags&0x10000000) && !(flags&0x08000000) && !(flags&0x40000000) && !(flags&0x04000000) && arg0->f98) {
 for(i=0,offset1=0;i<arg0->fAC;offset1+=4,i++)
-fn_8001CDC8(arg0,*(Obj803E5160 **)((u8*)arg0->f98+offset1),arg0->f38,i);
+fn_8001CDC8(arg0,*(AbkObject **)((u8*)arg0->f98+offset1),arg0->f38,i);
 first=(T_fn_8001D834_first *)*arg0->f98;
-if(first && (first->f0&0x08000000)) fn_8039E270((unsigned long)arg0->f8, (unsigned long)(fn_8001DBB4(arg0)));
+if(first && (first->f0&0x08000000)) IzMtx_Copy((unsigned long)arg0->f8, (unsigned long)(fn_8001DBB4(arg0)));
 for(j=0,offset2=0;j<arg0->fAC;offset2+=4,j++) {
-fn_8001F110(arg0->f8C,j);
+AbkData_SelectObject(arg0->f8C,j);
 fn_8001CE78(arg0,(void **)((u8*)arg0->f98+offset2));
 }
 if(!(arg0->f88->f7C<0.01f)) {
 for(k=0,offset3=0;k<arg0->fAC;offset3+=4,k++) {
-fn_8001F110(arg0->f8C,k);
+AbkData_SelectObject(arg0->f8C,k);
 if(!(arg0->f68<arg0->f8C->f14_p->f14)) {
 p=*(T_fn_8001D834_p **)((u8*)arg0->f98+offset3);
 if(p) {
@@ -1174,14 +1174,14 @@ if(!(end<0.0f) && time>=end) fn_8001BE48(arg0);
 }
 #pragma global_optimizer reset
 
-void fn_8001DA38(Obj803E5138 *arg0) {
-    M2C_UNK fn_8001BE48(Obj803E5138 *arg0);
+void fn_8001DA38(AbkScene *arg0) {
+    M2C_UNK fn_8001BE48(AbkScene *arg0);
     fn_8001BE48(arg0);
 }
 
-void fn_8001DAFC(Obj803E5138 *arg0, s32 arg1, s32 arg2, s32 arg3, Obj803E5160 *arg4, u32 arg5);
+void AbkScene_SendMessageTree(AbkScene *arg0, s32 arg1, s32 arg2, s32 arg3, AbkObject *arg4, u32 arg5);
 
-s32 fn_8001DA3C(Obj803E5138 *arg0) {
+s32 fn_8001DA3C(AbkScene *arg0) {
     s32 *p;
     u32 i;
 
@@ -1196,35 +1196,35 @@ s32 fn_8001DA3C(Obj803E5138 *arg0) {
     return 0;
 }
 
-void fn_8001DA7C(Obj803E5138 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_8001DAFC(Obj803E5138 *arg0, s32 arg1, s32 arg2, s32 arg3, Obj803E5160 *arg4, u32 arg5);
+void AbkScene_SendMessage(AbkScene *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void AbkScene_SendMessageTree(AbkScene *arg0, s32 arg1, s32 arg2, s32 arg3, AbkObject *arg4, u32 arg5);
     u32 i;
 
     if (arg0->f98 != NULL) {
         for (i = 0; i < arg0->fAC; i++) {
-            fn_8001DAFC(arg0, arg1, arg2, arg3, (Obj803E5160 *)arg0->f98[i], 0);
+            AbkScene_SendMessageTree(arg0, arg1, arg2, arg3, (AbkObject *)arg0->f98[i], 0);
         }
     }
 }
 
-void fn_8001DAFC(Obj803E5138 *arg0, s32 arg1, s32 arg2, s32 arg3,Obj803E5160 *arg4, u32 arg5) {
-    s32 fn_8001F110(void *, u32);
-    M2C_UNK fn_80021DE0(void *, s32, s32, s32);
-    Obj803E5160 *next;
+void AbkScene_SendMessageTree(AbkScene *arg0, s32 arg1, s32 arg2, s32 arg3,AbkObject *arg4, u32 arg5) {
+    s32 AbkData_SelectObject(void *, u32);
+    M2C_UNK AbkObject_SendMessage(void *, s32, s32, s32);
+    AbkObject *next;
 
     while (arg4 != NULL) {
         if (arg4->fA4 != NULL) {
-            fn_8001DAFC(arg0, arg1, arg2, arg3, arg4->fA4, arg5 + 1);
+            AbkScene_SendMessageTree(arg0, arg1, arg2, arg3, arg4->fA4, arg5 + 1);
         }
-        fn_8001F110(arg0->f8C, arg5);
+        AbkData_SelectObject(arg0->f8C, arg5);
         next = arg4->f9C;
-        fn_80021DE0(arg4, arg1, arg2, arg3);
+        AbkObject_SendMessage(arg4, arg1, arg2, arg3);
         arg4 = next;
     }
 }
 
-s32 fn_8001DB90(Obj803E5138 *arg0) {
-    Obj803E5160 **list;
+s32 fn_8001DB90(AbkScene *arg0) {
+    AbkObject **list;
     T_fn_8001DB90_entry *entry;
     s32 result;
 
@@ -1239,7 +1239,7 @@ s32 fn_8001DB90(Obj803E5138 *arg0) {
     return result;
 }
 
-s32 fn_8001DBB4(Obj803E5138 *arg0) {
+s32 fn_8001DBB4(AbkScene *arg0) {
     s32 *list;
     s32 entry;
     s32 result;
@@ -1255,15 +1255,15 @@ s32 fn_8001DBB4(Obj803E5138 *arg0) {
     return result;
 }
 
-void fn_8001DBD8(Obj803E5138 *arg0,T_fn_8001DBD8_arg1 *arg1, u32 arg2, s32 arg3, u32 arg4) {
-    s32 fn_8001F110(void *, u32);
+void fn_8001DBD8(AbkScene *arg0,T_fn_8001DBD8_arg1 *arg1, u32 arg2, s32 arg3, u32 arg4) {
+    s32 AbkData_SelectObject(void *, u32);
     M2C_UNK fn_80021CB0(void *, s32);
 
     while (arg1 != NULL) {
         if (arg1->fA4 != NULL) {
             fn_8001DBD8(arg0, arg1->fA4, arg2, arg3, arg4 + 1);
         }
-        fn_8001F110(arg0->f8C, arg4);
+        AbkData_SelectObject(arg0->f8C, arg4);
         if (arg2 == arg1->f94->f4) {
             fn_80021CB0(arg1, arg3);
         }
@@ -1273,17 +1273,17 @@ void fn_8001DBD8(Obj803E5138 *arg0,T_fn_8001DBD8_arg1 *arg1, u32 arg2, s32 arg3,
 
 s32 fn_80020070(void *arg0, void *arg1);
 
-void * fn_80020754(void *arg0,void *arg1,void *arg2,void *arg3);
+void * AbkObject_ctor(void *arg0,void *arg1,void *arg2,void *arg3);
 
-void fn_8002128C(void *arg0, void *arg1);
+void AbkObject_Calc(void *arg0, void *arg1);
 
-void fn_80021654(void *arg0, void *arg1);
+void AbkObject_Draw(void *arg0, void *arg1);
 
 s32 fn_80021C58(void *arg0);
 
 s32 fn_80021CB0(void *arg0, s32 arg1);
 
-M2C_UNK fn_80021DE0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+M2C_UNK AbkObject_SendMessage(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 fn_8002412C(void *arg0, s32 arg1, s32 arg2);
 
@@ -1294,8 +1294,8 @@ QuadVertex lbl_803E50D8[4] = {
     {0.5f, 0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF},
     {0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF},
 };
-void *lbl_803E5138[4] = {
-    0, 0, &fn_8001BDDC, 0
+void *AbkScene_vtbl[4] = {
+    0, 0, &AbkScene_dtor, 0
 };
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */

@@ -11,8 +11,8 @@ typedef void Ret801C8D28;
 #include "cls/S801CBC9C.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj80406808.h"
-#include "cls/Obj804071F8.h"
-#include "cls/Obj80407188.h"
+#include "cls/SlgHsl.h"
+#include "cls/SlgFile.h"
 #include "cls/Obj80406E20.h"
 typedef struct Str803C4B0C { char s0[0x9]; char s9[0x8]; char s11[0xB]; char s1C[0x11]; char s2D[0x16]; char s43[0x16]; char s59[0x19]; char s72[0x19]; char s8B[0x19]; char sA4[0x7]; char sAB[0x18]; char sC3[0x1C]; char sDF[0x1B]; char sFA[0xD]; char s107[0x15]; char s11C[0x18]; char s134[0x18]; } Str803C4B0C; /* lbl_803C4B0C: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
@@ -54,7 +54,7 @@ typedef struct S_Actor_SetPosFrom_801C8D28 { S_Actor_SetPosFrom_801C8D28_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80197728_801C8D28;
-/* S801CD344: first parameter of fn_801CD344 */
+/* S801CD344: first parameter of SlgMakeUnitResPath */
 #define S801CD344_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_801CD344_table *f18;
@@ -78,22 +78,22 @@ typedef const void *Arg801CD344;
 
 s32 fn_801CC724(s32);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern void *lbl_8056FFBC;
+extern void *gSlgWork;
 
-extern T_lbl_8056FF68 *lbl_8056FF68;
-extern void *lbl_8056FF88;
+extern T_lbl_8056FF68 *gSlgFlag;
+extern void *gSlgMain;
 
 void *fn_800BE474(void *,u32);
 
-f32 fn_80381560(s32);
+f32 IzItoF(s32);
 
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 
 
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
 s32 *fn_801C116C(void *);
@@ -102,7 +102,7 @@ void fn_801B417C(void *, s32);
 
 s32 fn_801BFF68(void *, s32);
 
-void fn_8037EEDC(void *, s32, s32);
+void IzMemSet(void *, s32, s32);
 
 M2C_UNK fn_801BFED8(void *, s32);
 
@@ -114,16 +114,16 @@ struct V4 {
     f32 x, y, z, w;
 };
 
-struct V4 fn_803A11D0(const struct V4 *, s32);
-M2C_UNK fn_803A1240(struct Quat *, s32, s32);
+struct V4 IzVec_Add(const struct V4 *, s32);
+M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
 
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
 
-static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))fn_803A12B0)(a, f); }
+static inline struct V4 V4_Scale(const struct V4 *a, f32 f) { M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32); return ((struct V4 (*)(const struct V4 *, f32))IzVec_Scale)(a, f); }
 
-static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return fn_803A11D0(a, (s32)b); }
-static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))fn_803A1240)(a, b); }
+static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return IzVec_Add(a, (s32)b); }
+static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))IzVec_Sub)(a, b); }
 
 static inline s32 WrapAngleSplit(s32 v) {
     s32 a = (v >= 0) ? (s32)(u16)v : (s32)((u16)v | 0xFFFF0000);
@@ -137,11 +137,11 @@ static inline s32 WrapAngleSplit(s32 v) {
 
 M2C_UNK fn_801C8F18(S801C8D28 *);
 
-M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
+M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
 
-M2C_UNK fn_8039E9C0(s32, s32, s32);
+M2C_UNK IzMtx_CopyRotY(s32, s32, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 
@@ -153,13 +153,13 @@ void fn_801B7C8C(s32);
 
 const char lbl_803C2BB0[];
 
-M2C_UNK fn_80174E6C(void *, s32);
+M2C_UNK SlgCollisionObj_ctor2(void *, s32);
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
 
-u64 fn_803AD5E0(s32, s32);
+u64 IzHslNode_GetChild(s32, s32);
 
 s32 fn_801BB434(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6);
 
@@ -217,7 +217,7 @@ void fn_801CBF44(S801A67E0 *arg0);
 
 void fn_801CBFB4(S801A67E0 *arg0);
 
-void fn_801CC03C(Obj804071F8 *arg0, s32 arg1);
+void fn_801CC03C(SlgHsl *arg0, s32 arg1);
 
 s32 fn_801CC084(s32 arg0);
 
@@ -235,18 +235,18 @@ s32 fn_801CC804(s32 arg0);
 
 s32 fn_801CC868(s32 arg0, s32 arg1);
 
-void fn_801CC9F0(Obj80407188 *arg0);
-s32 fn_801CCA8C(Obj80407188 *arg0);
-void fn_801CCB74(Obj80407188 *arg0);
-void *fn_801CCF5C(void *arg0, s32 arg1);
-M2C_UNK fn_801CD74C(Obj803DF4E0 *arg0, s32 arg1);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC88();
+void SlgFile_Kill(SlgFile *arg0);
+s32 SlgFile_CanDelete(SlgFile *arg0);
+void SlgFile_Phase2Pre(SlgFile *arg0);
+void *SlgFile_dtor(void *arg0, s32 arg1);
+M2C_UNK SlgHsl_dtor(Obj803DF4E0 *arg0, s32 arg1);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_Slot30();
 extern unsigned char lbl_803C4AB0[];
 extern unsigned char lbl_803C4AC8[];
 extern unsigned char lbl_803C4AD8[];
@@ -259,7 +259,7 @@ extern const char lbl_80573910[];
 extern const char lbl_80573914[];
 extern const char lbl_80573918[];
 extern const char lbl_8057391C[];
-extern void *lbl_80407188[14];  /* 0x80407188 size 0x38 */
+extern void *SlgFile_vtbl[14];  /* 0x80407188 size 0x38 */
 void *lbl_804071C0[6] = {
     0, 0, &lbl_803C4AB0, &lbl_803C4AC8,
     &lbl_803C4AD8, &lbl_803C4AF0
@@ -268,13 +268,13 @@ const char *lbl_804071D8[8] = {
     lbl_80573900, lbl_80573904, lbl_80573908, lbl_8057390C,
     lbl_80573910, lbl_80573914, lbl_80573918, lbl_8057391C
 };  /* 0x804071D8 size 0x20 */
-extern void *lbl_804071F8[4];  /* 0x804071F8 size 0x10 */
+extern void *SlgHsl_vtbl[4];  /* 0x804071F8 size 0x10 */
 
-void * fn_801CC8E8(Obj80407188 *arg0, void *arg1, const char *arg2, s32 arg3);
+void * SlgFile_ctor(SlgFile *arg0, void *arg1, const char *arg2, s32 arg3);
 
-void fn_801CCE20(Obj80407188 *arg0, s32 arg1, s32 arg2);
+void fn_801CCE20(SlgFile *arg0, s32 arg1, s32 arg2);
 
-void * fn_801CCF5C(void *arg0, s32 arg1);
+void * SlgFile_dtor(void *arg0, s32 arg1);
 
 /* ResFile_801CCFB4: the head of a resource file image (big-endian words; f8 = the size of the header block) */
 typedef struct ResFile_801CCFB4 {
@@ -308,9 +308,9 @@ s32 fn_801CCFB4(ResFile_801CCFB4 *arg0, u32 arg1) {
 }
 
 #pragma cplusplus off
-char * fn_801CD08C(s32 arg0);
+char * SlgMakeStageDir(s32 arg0);
 #pragma cplusplus reset
-char *fn_801CD08C(s32 arg0) {
+char *SlgMakeStageDir(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B538[256];
@@ -320,9 +320,9 @@ char *fn_801CD08C(s32 arg0) {
 }
 
 #pragma cplusplus off
-char * fn_801CD0D8(u32 arg0);
+char * SlgMakeStageEventDir(u32 arg0);
 #pragma cplusplus reset
-char *fn_801CD0D8(u32 arg0) {
+char *SlgMakeStageEventDir(u32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B538[256];
@@ -352,9 +352,9 @@ char *fn_801CD0D8(u32 arg0) {
 }
 
 #pragma cplusplus off
-char * fn_801CD188(s32 arg0);
+char * SlgMakeBs1Path(s32 arg0);
 #pragma cplusplus reset
-char *fn_801CD188(s32 arg0) {
+char *SlgMakeBs1Path(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B638[256];
@@ -364,9 +364,9 @@ char *fn_801CD188(s32 arg0) {
 }
 
 #pragma cplusplus off
-char * fn_801CD1D4(s32 arg0, s32 arg1, s32 arg2);
+char * SlgMakeMapPath(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-char *fn_801CD1D4(s32 arg0, s32 arg1, s32 arg2) {
+char *SlgMakeMapPath(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B638[256];
@@ -384,9 +384,9 @@ char *fn_801CD1D4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-char * fn_801CD270(s32 arg0, s32 arg1, s32 arg2);
+char * SlgMakeGardenPath(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
+char *SlgMakeGardenPath(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B638[256];
@@ -407,9 +407,9 @@ char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus off
-s32 fn_801CD344(Arg801CD344 arg0, s32 arg1);
+s32 SlgMakeUnitResPath(Arg801CD344 arg0, s32 arg1);
 #pragma cplusplus reset
-s32 fn_801CD344(Arg801CD344 arg0, s32 arg1) {
+s32 SlgMakeUnitResPath(Arg801CD344 arg0, s32 arg1) {
     S801CD344 *self = (S801CD344 *)arg0;
     void strncpy(s32,s32,s32);
     M2C_UNK snprintf(char*,s32,const char*,...);
@@ -441,21 +441,21 @@ s32 fn_801CD344(Arg801CD344 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-char * fn_801CD488(s32 arg0);
+char * SlgMakeArmsPath(s32 arg0);
 #pragma cplusplus reset
-char *fn_801CD488(s32 arg0) {
+char *SlgMakeArmsPath(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B638[256];
     
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+    extern T_lbl_8056FF68 *gSlgFlag;
 
     switch (arg0) {
     case 0:
-        snprintf(lbl_8044B638, 0xFF, lbl_803C4B0C.sAB, lbl_8056FF68->f0);
+        snprintf(lbl_8044B638, 0xFF, lbl_803C4B0C.sAB, gSlgFlag->f0);
         return lbl_8044B638;
     case 1:
-        snprintf(lbl_8044B638, 0xFF, lbl_803C4B0C.sC3, lbl_8056FF68->f0, lbl_8056FF68->f200);
+        snprintf(lbl_8044B638, 0xFF, lbl_803C4B0C.sC3, gSlgFlag->f0, gSlgFlag->f200);
         return lbl_8044B638;
     default:
         return lbl_804071C0[arg0];
@@ -463,9 +463,9 @@ char *fn_801CD488(s32 arg0) {
 }
 
 #pragma cplusplus off
-char * fn_801CD534(s32 arg0, s32 arg1);
+char * SlgMakeSmallNcPath(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-char *fn_801CD534(s32 arg0, s32 arg1) {
+char *SlgMakeSmallNcPath(s32 arg0, s32 arg1) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B638[256];
@@ -475,9 +475,9 @@ char *fn_801CD534(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-char * fn_801CD584(s32 arg0);
+char * SlgMakeAbcomAdxPath(s32 arg0);
 #pragma cplusplus reset
-char *fn_801CD584(s32 arg0) {
+char *SlgMakeAbcomAdxPath(s32 arg0) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B638[256];
@@ -495,22 +495,22 @@ s32 fn_801CD5D4(void) {
 }
 
 #pragma cplusplus off
-char * fn_801CD5DC(s32 arg0, s32 arg1);
+char * SlgMakeUnitStaticPath(s32 arg0, s32 arg1);
 #pragma cplusplus reset
-char *fn_801CD5DC(s32 arg0, s32 arg1) {
+char *SlgMakeUnitStaticPath(s32 arg0, s32 arg1) {
     M2C_UNK snprintf(char *, s32, const char *, ...);
     s32 fn_801CC084(s32);
     extern const Str803C4B0C lbl_803C4B0C;
     extern char lbl_8044B638[256];
     
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+    extern T_lbl_8056FF68 *gSlgFlag;
 
     if (fn_801CC084(arg0) != 0) {
         return NULL;
     }
     if (arg1 == 0) {
         snprintf(lbl_8044B638, 0xFF, lbl_803C4B0C.s107, lbl_804071D8[arg0]);
-    } else if (arg0 == 6 && lbl_8056FF68->f0 == 1) {
+    } else if (arg0 == 6 && gSlgFlag->f0 == 1) {
         snprintf(lbl_8044B638, 0xFF, lbl_803C4B0C.s11C, lbl_804071D8[arg0]);
     } else {
         snprintf(lbl_8044B638, 0xFF, lbl_803C4B0C.s134, lbl_804071D8[arg0]);
@@ -518,27 +518,27 @@ char *fn_801CD5DC(s32 arg0, s32 arg1) {
     return lbl_8044B638;
 }
 
-void * fn_801CD6E4(Obj804071F8 *arg0);
+void * SlgHsl_ctor(SlgHsl *arg0);
 
-M2C_UNK fn_801CD74C(Obj803DF4E0 *arg0, s32 arg1);
+M2C_UNK SlgHsl_dtor(Obj803DF4E0 *arg0, s32 arg1);
 
-M2C_UNK fn_801CD7AC(void *arg0);
+M2C_UNK SlgHsl_NextValue(void *arg0);
 
-u64 fn_801CD824(void *arg0, const void *arg1);
+u64 SlgHsl_NextEntry(void *arg0, const void *arg1);
 
-u64 fn_801CD824(void *arg0, const void *arg1);
+u64 SlgHsl_NextEntry(void *arg0, const void *arg1);
 
-s32 fn_801CD8C4(void *arg0, s32 arg1, const char *arg2);
+s32 SlgHsl_FindSymbol(void *arg0, s32 arg1, const char *arg2);
 
-s32 fn_801CD99C(void *arg0);
+s32 SlgHsl_GetInt(void *arg0);
 
-f32 fn_801CD9C0(void *arg0);
+f32 SlgHsl_GetFloat(void *arg0);
 
-void fn_801CD9E8(void *arg0, f32 *arg1);
+void SlgHsl_GetVec4(void *arg0, f32 *arg1);
 
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
-M2C_UNK fn_803AD26C(void *);
+M2C_UNK IzHslNode_Init(void *);
 
 #pragma push
 #pragma explicit_zero_data on

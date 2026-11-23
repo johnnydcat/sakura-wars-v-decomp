@@ -5,7 +5,7 @@
     u8 p0[0x8]; \
     s32 f8;
 typedef struct S80022A98_fC { S80022A98_fC_MEMBERS } S80022A98_fC;
-/* S80022A98: first parameter of fn_80022A98 */
+/* S80022A98: first parameter of AbkAction_SendMessage */
 #define S80022A98_MEMBERS \
     u8 p0[0xC]; \
     struct S80022A98_fC *fC; \

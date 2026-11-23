@@ -4,9 +4,9 @@
 #include "cls/Obj803EC3F8.h"
 #include "cls/S8019F284.h"
 #include "cls/Obj803E70C4.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 #include "cls/S801A67E0.h"
-/* Obj80406E20_f240: the actor's placement record (an entry of the map's unit table; fn_801A3E10's last argument) */
+/* Obj80406E20_f240: the actor's placement record (an entry of the map's unit table; SlgUnit_ctor's last argument) */
 typedef struct Obj80406E20_f240 {
     u8 p0[0x4];
     s32 f4; /* unit id */
@@ -55,7 +55,7 @@ typedef struct Obj80406E20_f3D4 {
     s32 f90;
     s32 f94;
 } Obj80406E20_f3D4;
-/* Obj80406E20: vtable lbl_80406E20 (auto/text_801BD224.cpp); ctor/dtor fn_801A3E10; base Obj803DFE00 */
+/* Obj80406E20: vtable SlgUnit_vtbl (auto/text_801BD224.cpp); ctor/dtor SlgUnit_ctor; base Obj803DFE00 */
 /* Obj80406E20_HEAD_MEMBERS: the members of the actor base, 0x0-0x4CC */
 #define Obj80406E20_HEAD_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -127,7 +127,7 @@ typedef struct Obj80406E20_f3D4 {
     s32 f108; \
     u8 p10C[0x8]; \
     union { \
-        f32 f114_m[3][4]; /* the effect actors' placement matrix (fn_8039E270 destination) */ \
+        f32 f114_m[3][4]; /* the effect actors' placement matrix (IzMtx_Copy destination) */ \
         struct { \
             u16 *f114; \
             u8 p118[0x4]; \
@@ -146,7 +146,7 @@ typedef struct Obj80406E20_f3D4 {
     s32 f14C; \
     u8 f150[0x30]; \
     s32 f180; \
-    struct Obj80405D28 *f184; \
+    struct SlgUnitStateStay *f184; \
     f32 f188; \
     f32 f18C; \
     f32 f190; \
@@ -242,7 +242,7 @@ typedef struct Obj80406E20_f3D4 {
     f32 f3C8; \
     u8 p3CC[0x4]; \
     f32 f3D0; \
-    union { s32 f3D4; struct Obj80406E20_f3D4 *f3D4_p; /* per-unit data block (Obj803FA7D8.f50C) */ }; \
+    union { s32 f3D4; struct Obj80406E20_f3D4 *f3D4_p; /* per-unit data block (SlgUnitIwaB.f50C) */ }; \
     f32 f3D8; \
     f32 f3DC; \
     s32 f3E0; \
@@ -279,7 +279,7 @@ typedef struct Obj80406E20_f3D4 {
     f32 f4B0; \
     f32 f4B4; \
     f32 f4B8; \
-    struct Obj80407188 *f4BC; \
+    struct SlgFile *f4BC; \
     s32 f4C0; \
     s32 f4C4; \
     s32 f4C8;
@@ -312,7 +312,7 @@ typedef struct Obj80406E20_f3D4 {
     Obj80406E20_HEAD_MEMBERS \
     Obj80406E20_TAIL_MEMBERS
 typedef struct Obj80406E20 { Obj80406E20_MEMBERS } Obj80406E20;
-/* Obj803F86CC: vtable lbl_803F86CC (auto/text_800F2BCC.cpp); ctor/dtor fn_800F2BCC; alloc size 0x4D4; base Obj80406E20 */
+/* SlgUnitChar500: vtable SlgUnitChar500_vtbl (auto/text_800F2BCC.cpp); ctor/dtor SlgUnitChar500_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803F86CC_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4D0 as this class uses them */ \
@@ -338,24 +338,24 @@ typedef struct Obj80406E20 { Obj80406E20_MEMBERS } Obj80406E20;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803F86CC { Obj803F86CC_MEMBERS } Obj803F86CC;
-/* Obj803F88B4: vtable lbl_803F88B4 (auto/text_800F2FF8.c); ctor/dtor fn_800F2FF8; alloc size 0x4D0; base Obj80406E20 */
+typedef struct SlgUnitChar500 { Obj803F86CC_MEMBERS } SlgUnitChar500;
+/* SlgUnitEnt: vtable SlgUnitEnt_vtbl (auto/text_800F2FF8.c); ctor/dtor SlgUnitEnt_ctor; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803F88B4_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803F88B4 { Obj803F88B4_MEMBERS } Obj803F88B4;
-/* Obj803F8E34: vtable lbl_803F8E34 (auto/text_800F6F60.cpp); ctor/dtor fn_800F6F60; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitEnt { Obj803F88B4_MEMBERS } SlgUnitEnt;
+/* SlgUnitEntGun: vtable SlgUnitEntGun_vtbl (auto/text_800F6F60.cpp); ctor/dtor SlgUnitEntGun_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803F8E34_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803F8E34 { Obj803F8E34_MEMBERS } Obj803F8E34;
-/* Obj803F9368: vtable lbl_803F9368 (auto/text_800F92E0.cpp); ctor/dtor fn_800F974C; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitEntGun { Obj803F8E34_MEMBERS } SlgUnitEntGun;
+/* SlgUnitEntSteam: vtable SlgUnitEntSteam_vtbl (auto/text_800F92E0.cpp); ctor/dtor SlgUnitEntSteam_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803F9368_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803F9368 { Obj803F9368_MEMBERS } Obj803F9368;
-/* Obj803F94A4: vtable lbl_803F94A4 (auto/text_800FAAD8.cpp); ctor/dtor fn_800FAAD8; alloc size 0x4D0; base Obj80406E20 */
+typedef struct SlgUnitEntSteam { Obj803F9368_MEMBERS } SlgUnitEntSteam;
+/* SlgUnitEntTank: vtable SlgUnitEntTank_vtbl (auto/text_800FAAD8.cpp); ctor/dtor SlgUnitEntTank_ctor; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803F94A4_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803F94A4 { Obj803F94A4_MEMBERS } Obj803F94A4;
-/* Obj803F95E8: vtable lbl_803F95E8 (auto/text_800FAF68.c); ctor/dtor fn_800FAF68; alloc size 0x4F4; base Obj80406E20 */
+typedef struct SlgUnitEntTank { Obj803F94A4_MEMBERS } SlgUnitEntTank;
+/* SlgUnitGaran: vtable SlgUnitGaran_vtbl (auto/text_800FAF68.c); ctor/dtor SlgUnitGaran_ctor; alloc size 0x4F4; base Obj80406E20 */
 #define Obj803F95E8_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4D0 (frame timer), f4DC as this class uses them */ \
@@ -381,20 +381,20 @@ typedef struct Obj803F94A4 { Obj803F94A4_MEMBERS } Obj803F94A4;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803F95E8 { Obj803F95E8_MEMBERS } Obj803F95E8;
-/* Obj803F97B8: vtable lbl_803F97B8 (auto/text_800FBDE4.c); ctor/dtor fn_800FBDE4; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitGaran { Obj803F95E8_MEMBERS } SlgUnitGaran;
+/* SlgUnitGaran1013: vtable SlgUnitGaran1013_vtbl (auto/text_800FBDE4.c); ctor/dtor SlgUnitGaran1013_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803F97B8_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803F97B8 { Obj803F97B8_MEMBERS } Obj803F97B8;
-/* Obj803F9958: vtable lbl_803F9958 (auto/text_800FBF54.c); ctor/dtor fn_800FBF54; alloc size 0x4D4; base Obj80406E20 */
+typedef struct SlgUnitGaran1013 { Obj803F97B8_MEMBERS } SlgUnitGaran1013;
+/* SlgUnitGaran1007: vtable SlgUnitGaran1007_vtbl (auto/text_800FBF54.c); ctor/dtor SlgUnitGaran1007_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803F9958_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803F9958 { Obj803F9958_MEMBERS } Obj803F9958;
-/* Obj803F9C40: vtable lbl_803F9C40 (auto/text_800FD7E8.c); ctor/dtor fn_800FD7E8; alloc size 0x4D0; base Obj80406E20 */
+typedef struct SlgUnitGaran1007 { Obj803F9958_MEMBERS } SlgUnitGaran1007;
+/* SlgUnitGaran1002: vtable SlgUnitGaran1002_vtbl (auto/text_800FD7E8.c); ctor/dtor SlgUnitGaran1002_ctor; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803F9C40_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803F9C40 { Obj803F9C40_MEMBERS } Obj803F9C40;
-/* Obj803F9E68: vtable lbl_803F9E68 (auto/text_800FE48C.c); ctor/dtor fn_800FE48C; alloc size 0x4EC; base Obj80406E20 */
+typedef struct SlgUnitGaran1002 { Obj803F9C40_MEMBERS } SlgUnitGaran1002;
+/* SlgUnitGaranLeftArm2: vtable SlgUnitGaranLeftArm2_vtbl (auto/text_800FE48C.c); ctor/dtor SlgUnitGaranLeftArm2_ctor; alloc size 0x4EC; base Obj80406E20 */
 #define Obj803F9E68_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4D4, f4D8, f4E0, f4E4 as this class uses them */ \
@@ -420,21 +420,21 @@ typedef struct Obj803F9C40 { Obj803F9C40_MEMBERS } Obj803F9C40;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803F9E68 { Obj803F9E68_MEMBERS } Obj803F9E68;
-/* Obj803FA008: vtable lbl_803FA008 (auto/text_800FFD04.c); ctor/dtor fn_800FFD04; alloc size 0x4D4; base Obj80406E20 */
+typedef struct SlgUnitGaranLeftArm2 { Obj803F9E68_MEMBERS } SlgUnitGaranLeftArm2;
+/* SlgUnitGaran1003: vtable SlgUnitGaran1003_vtbl (auto/text_800FFD04.c); ctor/dtor SlgUnitGaran1003_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803FA008_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FA008 { Obj803FA008_MEMBERS } Obj803FA008;
-/* Obj803FA2B8: vtable lbl_803FA2B8 (auto/text_8010106C.cpp); ctor/dtor fn_8010106C; alloc size 0x4D4; base Obj80406E20 */
+typedef struct SlgUnitGaran1003 { Obj803FA008_MEMBERS } SlgUnitGaran1003;
+/* SlgUnitGaranRevolve: vtable SlgUnitGaranRevolve_vtbl (auto/text_8010106C.cpp); ctor/dtor SlgUnitGaranRevolve_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803FA2B8_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FA2B8 { Obj803FA2B8_MEMBERS } Obj803FA2B8;
-/* Obj803FA7D8: vtable lbl_803FA7D8 (auto/text_80102CBC.cpp); ctor/dtor fn_80102CBC; alloc size 0x5A8; base Obj80406E20 */
+typedef struct SlgUnitGaranRevolve { Obj803FA2B8_MEMBERS } SlgUnitGaranRevolve;
+/* SlgUnitIwaB: vtable SlgUnitIwaB_vtbl (auto/text_80102CBC.cpp); ctor/dtor SlgUnitIwaB_ctor; alloc size 0x5A8; base Obj80406E20 */
 #define Obj803FA7D8_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* own tail */ \
     s32 f4CC[8]; /* per unit slot (1..7): a countdown, -1 = idle */ \
-    struct Obj80406E20 **f4EC; /* the unit table at lbl_8056FFBC + 0xBB4, f4F0 entries */ \
+    struct Obj80406E20 **f4EC; /* the unit table at gSlgWork + 0xBB4, f4F0 entries */ \
     s32 f4F0; \
     s32 f4F4; \
     s32 f4F8; \
@@ -446,20 +446,20 @@ typedef struct Obj803FA2B8 { Obj803FA2B8_MEMBERS } Obj803FA2B8;
     s32 f58C; \
     s32 f590; \
     u8 p594[0x14];
-typedef struct Obj803FA7D8 { Obj803FA7D8_MEMBERS } Obj803FA7D8;
-/* Obj803FAD10: vtable lbl_803FAD10 (auto/text_80104E44.c); ctor/dtor fn_80104E44; alloc size 0x4D4; base Obj80406E20 */
+typedef struct SlgUnitIwaB { Obj803FA7D8_MEMBERS } SlgUnitIwaB;
+/* SlgUnitKusakage: vtable SlgUnitKusakage_vtbl (auto/text_80104E44.c); ctor/dtor SlgUnitKusakage_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803FAD10_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FAD10 { Obj803FAD10_MEMBERS } Obj803FAD10;
-/* Obj803FAF10: vtable lbl_803FAF10 (auto/text_80106484.c); ctor/dtor fn_80106484; alloc size 0x4D0; base Obj80406E20 */
+typedef struct SlgUnitKusakage { Obj803FAD10_MEMBERS } SlgUnitKusakage;
+/* SlgUnitKusakageLeftArm: vtable SlgUnitKusakageLeftArm_vtbl (auto/text_80106484.c); ctor/dtor SlgUnitKusakageLeftArm_ctor; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803FAF10_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FAF10 { Obj803FAF10_MEMBERS } Obj803FAF10;
-/* Obj803FB980: vtable lbl_803FB980 (auto/text_8010B43C.cpp); ctor/dtor fn_8010B43C; alloc size 0x4D4; base Obj80406E20 */
+typedef struct SlgUnitKusakageLeftArm { Obj803FAF10_MEMBERS } SlgUnitKusakageLeftArm;
+/* SlgUnitYubirobo: vtable SlgUnitYubirobo_vtbl (auto/text_8010B43C.cpp); ctor/dtor SlgUnitYubirobo_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803FB980_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FB980 { Obj803FB980_MEMBERS } Obj803FB980;
-/* Obj803FBC00: vtable lbl_803FBC00 (auto/text_8010C708.cpp); ctor/dtor fn_8010C9A0; alloc size 0x4DC; base Obj80406E20 */
+typedef struct SlgUnitYubirobo { Obj803FB980_MEMBERS } SlgUnitYubirobo;
+/* SlgUnitTn2: vtable SlgUnitTn2_vtbl (auto/text_8010C708.cpp); ctor/dtor SlgUnitTn2_ctor; alloc size 0x4DC; base Obj80406E20 */
 #define Obj803FBC00_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4D0, f4D4, f4D8 as this class uses them */ \
@@ -485,20 +485,20 @@ typedef struct Obj803FB980 { Obj803FB980_MEMBERS } Obj803FB980;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803FBC00 { Obj803FBC00_MEMBERS } Obj803FBC00;
-/* Obj803FBFC4: vtable lbl_803FBFC4 (auto/text_8010F954.cpp); ctor/dtor fn_8010F954; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitTn2 { Obj803FBC00_MEMBERS } SlgUnitTn2;
+/* SlgUnitTn2God: vtable SlgUnitTn2God_vtbl (auto/text_8010F954.cpp); ctor/dtor SlgUnitTn2God_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803FBFC4_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FBFC4 { Obj803FBFC4_MEMBERS } Obj803FBFC4;
-/* Obj803FC734: vtable lbl_803FC734 (auto/text_801143CC.cpp); ctor/dtor fn_801143CC; alloc size 0x4D8; base Obj80406E20 */
+typedef struct SlgUnitTn2God { Obj803FBFC4_MEMBERS } SlgUnitTn2God;
+/* SlgUnitUkikumo: vtable SlgUnitUkikumo_vtbl (auto/text_801143CC.cpp); ctor/dtor SlgUnitUkikumo_ctor; alloc size 0x4D8; base Obj80406E20 */
 #define Obj803FC734_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FC734 { Obj803FC734_MEMBERS } Obj803FC734;
-/* Obj803FCA68: vtable lbl_803FCA68 (auto/text_80115F28.c); ctor/dtor fn_80115F28; alloc size 0x4E4; base Obj80406E20 */
+typedef struct SlgUnitUkikumo { Obj803FC734_MEMBERS } SlgUnitUkikumo;
+/* SlgUnitUkikumo4017: vtable SlgUnitUkikumo4017_vtbl (auto/text_80115F28.c); ctor/dtor SlgUnitUkikumo4017_ctor; alloc size 0x4E4; base Obj80406E20 */
 #define Obj803FCA68_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FCA68 { Obj803FCA68_MEMBERS } Obj803FCA68;
-/* Obj803FCC94: vtable lbl_803FCC94 (auto/text_80116D8C.cpp); ctor/dtor fn_80116D8C; alloc size 0x4E4; base Obj80406E20 */
+typedef struct SlgUnitUkikumo4017 { Obj803FCA68_MEMBERS } SlgUnitUkikumo4017;
+/* SlgUnitUkikumo4014: vtable SlgUnitUkikumo4014_vtbl (auto/text_80116D8C.cpp); ctor/dtor SlgUnitUkikumo4014_ctor; alloc size 0x4E4; base Obj80406E20 */
 #define Obj803FCC94_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4E0 as this class uses them */ \
@@ -524,16 +524,16 @@ typedef struct Obj803FCA68 { Obj803FCA68_MEMBERS } Obj803FCA68;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803FCC94 { Obj803FCC94_MEMBERS } Obj803FCC94;
-/* Obj803FCFE0: vtable lbl_803FCFE0 (auto/text_801180C4.cpp); ctor/dtor fn_801180C4; alloc size 0x4D8; base Obj80406E20 */
+typedef struct SlgUnitUkikumo4014 { Obj803FCC94_MEMBERS } SlgUnitUkikumo4014;
+/* SlgUnitUkikumo4001: vtable SlgUnitUkikumo4001_vtbl (auto/text_801180C4.cpp); ctor/dtor SlgUnitUkikumo4001_ctor; alloc size 0x4D8; base Obj80406E20 */
 #define Obj803FCFE0_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FCFE0 { Obj803FCFE0_MEMBERS } Obj803FCFE0;
-/* Obj803FD180: vtable lbl_803FD180 (auto/text_801195C4.c); ctor/dtor fn_801195C4; alloc size 0x4D0; base Obj80406E20 */
+typedef struct SlgUnitUkikumo4001 { Obj803FCFE0_MEMBERS } SlgUnitUkikumo4001;
+/* SlgUnitUkikumo4002: vtable SlgUnitUkikumo4002_vtbl (auto/text_801195C4.c); ctor/dtor SlgUnitUkikumo4002_ctor; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803FD180_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FD180 { Obj803FD180_MEMBERS } Obj803FD180;
-/* Obj803FD9C8: vtable lbl_803FD9C8 (auto/text_8011F83C.cpp); ctor/dtor fn_8011F83C; alloc size 0x4DC; base Obj80406E20 */
+typedef struct SlgUnitUkikumo4002 { Obj803FD180_MEMBERS } SlgUnitUkikumo4002;
+/* SlgUnitRatchet: vtable SlgUnitRatchet_vtbl (auto/text_8011F83C.cpp); ctor/dtor SlgUnitRatchet_ctor; alloc size 0x4DC; base Obj80406E20 */
 #define Obj803FD9C8_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4D4, f4D8 as this class uses them */ \
@@ -559,24 +559,24 @@ typedef struct Obj803FD180 { Obj803FD180_MEMBERS } Obj803FD180;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803FD9C8 { Obj803FD9C8_MEMBERS } Obj803FD9C8;
-/* Obj803FE6D0: vtable lbl_803FE6D0 (auto/text_8012B734.c); ctor/dtor fn_8012B734; alloc size 0x4D0; base Obj80406E20 */
+typedef struct SlgUnitRatchet { Obj803FD9C8_MEMBERS } SlgUnitRatchet;
+/* SlgUnitChar30004: vtable SlgUnitChar30004_vtbl (auto/text_8012B734.c); ctor/dtor SlgUnitChar30004_ctor; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803FE6D0_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FE6D0 { Obj803FE6D0_MEMBERS } Obj803FE6D0;
-/* Obj803FE7B8: vtable lbl_803FE7B8 (auto/text_8012BCAC.c); ctor/dtor fn_8012BCAC; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitChar30004 { Obj803FE6D0_MEMBERS } SlgUnitChar30004;
+/* SlgUnitChar30002: vtable SlgUnitChar30002_vtbl (auto/text_8012BCAC.c); ctor/dtor SlgUnitChar30002_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803FE7B8_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FE7B8 { Obj803FE7B8_MEMBERS } Obj803FE7B8;
-/* Obj803FE8A0: vtable lbl_803FE8A0 (auto/text_8012C060.cpp); ctor/dtor fn_8012C060; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitChar30002 { Obj803FE7B8_MEMBERS } SlgUnitChar30002;
+/* SlgUnitChar30001: vtable SlgUnitChar30001_vtbl (auto/text_8012C060.cpp); ctor/dtor SlgUnitChar30001_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803FE8A0_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FE8A0 { Obj803FE8A0_MEMBERS } Obj803FE8A0;
-/* Obj803FF0D0: vtable lbl_803FF0D0 (auto/text_801300FC.c); ctor/dtor fn_801300FC; alloc size 0x4D4; base Obj80406E20 */
+typedef struct SlgUnitChar30001 { Obj803FE8A0_MEMBERS } SlgUnitChar30001;
+/* SlgUnitChar10002: vtable SlgUnitChar10002_vtbl (auto/text_801300FC.c); ctor/dtor SlgUnitChar10002_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803FF0D0_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FF0D0 { Obj803FF0D0_MEMBERS } Obj803FF0D0;
-/* Obj803FF2BC: vtable lbl_803FF2BC (auto/text_801308FC.cpp); ctor/dtor fn_801308FC; alloc size 0x4E4; base Obj80406E20 */
+typedef struct SlgUnitChar10002 { Obj803FF0D0_MEMBERS } SlgUnitChar10002;
+/* SlgUnitAkagi: vtable SlgUnitAkagi_vtbl (auto/text_801308FC.cpp); ctor/dtor SlgUnitAkagi_ctor; alloc size 0x4E4; base Obj80406E20 */
 #define Obj803FF2BC_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4D0 as this class uses them */ \
@@ -602,8 +602,8 @@ typedef struct Obj803FF0D0 { Obj803FF0D0_MEMBERS } Obj803FF0D0;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803FF2BC { Obj803FF2BC_MEMBERS } Obj803FF2BC;
-/* Obj803FF628: vtable lbl_803FF628 (auto/text_80132A84.cpp); ctor/dtor fn_80132A84; alloc size 0x4F8; base Obj80406E20 */
+typedef struct SlgUnitAkagi { Obj803FF2BC_MEMBERS } SlgUnitAkagi;
+/* SlgUnitChar10019: vtable SlgUnitChar10019_vtbl (auto/text_80132A84.cpp); ctor/dtor SlgUnitChar10019_ctor; alloc size 0x4F8; base Obj80406E20 */
 #define Obj803FF628_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     /* Obj80406E20_TAIL_MEMBERS (cls), with f4D4 (partner actor), f4D8 (unit slots) as this class uses them */ \
@@ -626,35 +626,35 @@ typedef struct Obj803FF2BC { Obj803FF2BC_MEMBERS } Obj803FF2BC;
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
-typedef struct Obj803FF628 { Obj803FF628_MEMBERS } Obj803FF628;
-/* Obj803FF764: vtable lbl_803FF764 (auto/text_80133BF4.c); ctor/dtor fn_80133BF4; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitChar10019 { Obj803FF628_MEMBERS } SlgUnitChar10019;
+/* SlgUnitChar10010: vtable SlgUnitChar10010_vtbl (auto/text_80133BF4.c); ctor/dtor SlgUnitChar10010_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803FF764_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj803FF764 { Obj803FF764_MEMBERS } Obj803FF764;
-/* Obj8040000C: vtable lbl_8040000C (auto/text_8013843C.c); ctor/dtor fn_8013843C; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitChar10010 { Obj803FF764_MEMBERS } SlgUnitChar10010;
+/* SlgUnitKodoku: vtable SlgUnitKodoku_vtbl (auto/text_8013843C.c); ctor/dtor SlgUnitKodoku_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj8040000C_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj8040000C { Obj8040000C_MEMBERS } Obj8040000C;
-/* Obj804005DC: vtable lbl_804005DC (auto/text_8013B4D8.c); ctor/dtor fn_8013B4D8; alloc size 0x4D8; base Obj80406E20 */
+typedef struct SlgUnitKodoku { Obj8040000C_MEMBERS } SlgUnitKodoku;
+/* SlgUnitChar20003: vtable SlgUnitChar20003_vtbl (auto/text_8013B4D8.c); ctor/dtor SlgUnitChar20003_ctor; alloc size 0x4D8; base Obj80406E20 */
 #define Obj804005DC_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj804005DC { Obj804005DC_MEMBERS } Obj804005DC;
-/* Obj80400748: vtable lbl_80400748 (auto/text_8013B974.cpp); ctor/dtor fn_8013B974; alloc size 0x508; base Obj80406E20 */
+typedef struct SlgUnitChar20003 { Obj804005DC_MEMBERS } SlgUnitChar20003;
+/* SlgUnitTrain1: vtable SlgUnitTrain1_vtbl (auto/text_8013B974.cpp); ctor/dtor SlgUnitTrain1_ctor; alloc size 0x508; base Obj80406E20 */
 #define Obj80400748_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj80400748 { Obj80400748_MEMBERS } Obj80400748;
-/* Obj80400830: vtable lbl_80400830 (auto/text_8013CCF0.cpp); ctor/dtor fn_8013CCF0; alloc size 0x4F0; base Obj80406E20 */
+typedef struct SlgUnitTrain1 { Obj80400748_MEMBERS } SlgUnitTrain1;
+/* SlgUnitChar20059: vtable SlgUnitChar20059_vtbl (auto/text_8013CCF0.cpp); ctor/dtor SlgUnitChar20059_ctor; alloc size 0x4F0; base Obj80406E20 */
 #define Obj80400830_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj80400830 { Obj80400830_MEMBERS } Obj80400830;
-/* Obj80400D68: vtable lbl_80400D68 (auto/text_8013E738.c); ctor/dtor fn_8013E738; alloc size 0x4D4; base Obj80406E20 */
+typedef struct SlgUnitChar20059 { Obj80400830_MEMBERS } SlgUnitChar20059;
+/* SlgUnitQuickSand: vtable SlgUnitQuickSand_vtbl (auto/text_8013E738.c); ctor/dtor SlgUnitQuickSand_ctor; alloc size 0x4D4; base Obj80406E20 */
 #define Obj80400D68_MEMBERS \
     Obj80406E20_HEAD_MEMBERS \
     f32 f4CC; \
     f32 f4D0;
-typedef struct Obj80400D68 { Obj80400D68_MEMBERS } Obj80400D68;
-/* Obj80400ED8: vtable lbl_80400ED8 (auto/text_8013FA10.cpp); ctor/dtor fn_8013FA10; alloc size 0x4CC; base Obj80406E20 */
+typedef struct SlgUnitQuickSand { Obj80400D68_MEMBERS } SlgUnitQuickSand;
+/* SlgUnitAhab: vtable SlgUnitAhab_vtbl (auto/text_8013FA10.cpp); ctor/dtor SlgUnitAhab_ctor; alloc size 0x4CC; base Obj80406E20 */
 #define Obj80400ED8_MEMBERS \
     Obj80406E20_MEMBERS
-typedef struct Obj80400ED8 { Obj80400ED8_MEMBERS } Obj80400ED8;
+typedef struct SlgUnitAhab { Obj80400ED8_MEMBERS } SlgUnitAhab;
 #endif

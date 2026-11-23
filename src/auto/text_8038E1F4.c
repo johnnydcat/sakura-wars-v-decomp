@@ -200,8 +200,8 @@ void fn_8038E1F4(void *arg0, const void *arg1) {
 void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
     typedef struct { s32 a; s32 b; s32 c; } Link;
     void fn_8038E1F4();
-    void fn_8039E2A8(s32, s32, s32);
-    void fn_8039E414();
+    void IzMtx_Concat(s32, s32, s32);
+    void IzMtx_Inverse();
     u8 mtx[0x30];
     T_fn_8038E4B0_node *node;
     u8 *out;
@@ -217,7 +217,7 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
     cur = arg0;
     for (i = 0; i < (u32)*(const s16 *)(arg1 + 0x4); i++) {
         if (node->f4 & 0x20000000) {
-            fn_8039E414(cur, out);
+            IzMtx_Inverse(cur, out);
         }
         if (node->f4 & 0x80000000) {
             link = node->f4C;
@@ -225,8 +225,8 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
                 dst = arg0 + link->c * 0x30;
                 fn_8038E1F4(mtx, link->a);
                 src = arg0 + link->b * 0x30;
-                fn_8039E2A8((s32)dst, (s32)out, (s32)mtx);
-                fn_8039E2A8((s32)dst, (s32)dst, (s32)src);
+                IzMtx_Concat((s32)dst, (s32)out, (s32)mtx);
+                IzMtx_Concat((s32)dst, (s32)dst, (s32)src);
                 link++;
             }
         }
@@ -333,12 +333,12 @@ void fn_8038E8AC(s32 arg0, s32 arg1) {
 typedef struct XFORM_8038EA7C { f32 s[4]; f32 q[4]; f32 t[4]; } XFORM_8038EA7C;
 
 void fn_8038E8B8(s32 arg0, XFORM_8038EA7C *arg1, T_fn_8038E8B8_arg2 *arg2, T_fn_8038E8B8_arg3 *arg3, s32 arg4, s32 *arg5) {
-void fn_8039E270();
-void fn_8039E2BC(s32,s32);
-M2C_UNK fn_8039E37C(s32,s32);
-void fn_8039E2A8(s32,s32,s32);
-void fn_8039F7B4(f32*,const f32*);
-void fn_8039F828();
+void IzMtx_Copy();
+void IzMtx_Translate(s32,s32);
+M2C_UNK IzMtx_Scale(s32,s32);
+void IzMtx_Concat(s32,s32,s32);
+void IzQuat_Normalize(f32*,const f32*);
+void IzQuat_ToMtx();
 void fn_803A0730();
 void fn_803A0768();
 void fn_803A091C();
@@ -351,19 +351,19 @@ f32 q[4];
 s32 dst=arg0;
 s32 index;
 u16 mask;
-if(arg4>0) fn_8039E270(arg0,arg5);
+if(arg4>0) IzMtx_Copy(arg0,arg5);
 while(arg4>0) {
  if(lbl_80570B38 && (arg3->f0&1) && (index=fn_8038DAF8((void**)lbl_80570B38,arg2->f54))>=0) {
- fn_8039E2A8(dst,(s32)arg5,lbl_80570B3C->f4+index*0x30);
+ IzMtx_Concat(dst,(s32)arg5,lbl_80570B3C->f4+index*0x30);
  } else {
- fn_8039E270(dst,arg0+arg2->f14*0x30);
- if(arg3->f0&0x8000) fn_8039E2BC(dst,(s32)arg1);
+ IzMtx_Copy(dst,arg0+arg2->f14*0x30);
+ if(arg3->f0&0x8000) IzMtx_Translate(dst,(s32)arg1);
  if(arg3->f0&0x4000) {
- fn_8039F7B4(q,arg1->q);
- fn_8039F828(m,q);
- fn_8039E2A8(dst,dst,(s32)m);
+ IzQuat_Normalize(q,arg1->q);
+ IzQuat_ToMtx(m,q);
+ IzMtx_Concat(dst,dst,(s32)m);
  }
- if(arg3->f0&0x2000) fn_8039E37C(dst,(s32)arg1->t);
+ if(arg3->f0&0x2000) IzMtx_Scale(dst,(s32)arg1->t);
  mask=arg3->f0;
  if(mask&0xF0) {
  if(mask&0x80) fn_803A0730(dst,dst);
@@ -380,21 +380,21 @@ while(arg4>0) {
 }
 
 void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
-    void fn_8039E270();
-    void fn_8039E2A8(s32, s32, s32);
-    void fn_8039E2BC(s32, s32);
-    M2C_UNK fn_8039E37C(s32, s32);
-    void fn_8039F7B4(f32 *, const f32 *);
-    void fn_8039F828(f32 *, const f32 *);
+    void IzMtx_Copy();
+    void IzMtx_Concat(s32, s32, s32);
+    void IzMtx_Translate(s32, s32);
+    M2C_UNK IzMtx_Scale(s32, s32);
+    void IzQuat_Normalize(f32 *, const f32 *);
+    void IzQuat_ToMtx(f32 *, const f32 *);
 
     XFORM_8038EA7C *xf = (XFORM_8038EA7C *)arg1;
     f32 q[4];
     f32 m[12];
     f32 w, z, y, x;
 
-    fn_8039E270(arg0, (lbl_803DB7A0));
+    IzMtx_Copy(arg0, (lbl_803DB7A0));
     if (arg2 & 0x8000) {
-        fn_8039E2BC(arg0, arg1);
+        IzMtx_Translate(arg0, arg1);
     }
     if (arg2 & 0x4000) {
         x = xf->q[0];
@@ -405,12 +405,12 @@ void fn_8038EA7C(s32 arg0, s32 arg1, s32 arg2) {
         ((volatile f32 *)q)[1] = y;
         q[2] = z;
         ((volatile f32 *)q)[3] = w;
-        fn_8039F7B4(q, q);
-        fn_8039F828(m, q);
-        fn_8039E2A8(arg0, arg0, (s32) m);
+        IzQuat_Normalize(q, q);
+        IzQuat_ToMtx(m, q);
+        IzMtx_Concat(arg0, arg0, (s32) m);
     }
     if (arg2 & 0x2000) {
-        fn_8039E37C(arg0, (s32)xf->t);
+        IzMtx_Scale(arg0, (s32)xf->t);
     }
 }
 
@@ -493,7 +493,7 @@ void *fn_8038EE04(const S8038EE04 *arg0, s32 arg1) {
     extern s32 lbl_8056DC40[128];
     extern s32 lbl_8056E020[];
     extern u8 *lbl_80570B40;
-    void fn_80382D68(s32, s32);
+    void HyReportError(s32, s32);
     T_lbl_80570B40 *var_r31;
 
     var_r31 = (T_lbl_80570B40 *)lbl_8056DC40[arg0->f6 + arg1];
@@ -502,7 +502,7 @@ void *fn_8038EE04(const S8038EE04 *arg0, s32 arg1) {
         var_r31 = (T_lbl_80570B40 *)lbl_8056DC40[arg0->f6];
     }
     if (var_r31 == NULL) {
-        fn_80382D68(3, 0x29);
+        HyReportError(3, 0x29);
     }
     lbl_80570B40 = (u8 *)var_r31;
     return var_r31;
@@ -584,10 +584,10 @@ void fn_8038EE90(Vfn_8038EE90_0 **arg0) {
     u8 pE[0x2];
 typedef struct N_fn_8038F19C_var_r30 { N_fn_8038F19C_var_r30_MEMBERS } N_fn_8038F19C_var_r30;
 s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
-    void fn_8039AFEC(u8 *, s32);
-    void fn_80382D68(s32, s32);
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
+    void IzChunk_Relocate(u8 *, s32);
+    void HyReportError(s32, s32);
     N_fn_8038F19C_var_r30 *var_r30;
     u32 **slot;
     u32 *data;
@@ -597,13 +597,13 @@ s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
 
     slot = (u32 **) arg0;
     *slot = NULL;
-    if (fn_8039B1D0((s32 *) arg1) == 0x48534850) {
-        var_r30 = (N_fn_8038F19C_var_r30 *)fn_8039B1D8(arg1);
-        if (fn_8039B1D0((s32 *) var_r30) == 0x4B465348) {
+    if (IzChunk_GetMagic((s32 *) arg1) == 0x48534850) {
+        var_r30 = (N_fn_8038F19C_var_r30 *)IzChunk_GetData(arg1);
+        if (IzChunk_GetMagic((s32 *) var_r30) == 0x4B465348) {
             if (!(var_r30->fC & 0x100)) {
-                fn_8039AFEC((u8 *)var_r30, 1);
+                IzChunk_Relocate((u8 *)var_r30, 1);
             }
-            data = (u32 *) fn_8039B1D8((u8 *)var_r30);
+            data = (u32 *) IzChunk_GetData((u8 *)var_r30);
             *slot = data;
             x = data[0];
             data[0] = __lwbrx(&x, 0);
@@ -617,7 +617,7 @@ s32 fn_8038F19C(u8 *arg0, u8 *arg1) {
             return 1;
         }
     }
-    fn_80382D68(3, 0x3A);
+    HyReportError(3, 0x3A);
     return 0;
 }
 
@@ -646,46 +646,46 @@ void fn_8038F290(Vfn_8038EE90_0 **arg0) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8038F354(S8038F354 *arg0, u32 arg1, u8 *arg2) {
-u8 *fn_8039B1D8(u8 *);
-s32 fn_8039B1D0(s32 *);
-void fn_8039B0F0(void *,s64,s32);
+u8 *IzChunk_GetData(u8 *);
+s32 IzChunk_GetMagic(s32 *);
+void IzChunk_RelocateTo(void *,s64,s32);
 u32 a,b;
 T_fn_8038F354_next *next;
 S8038F81C *p;
 s64 offset;
-p=(S8038F81C *)fn_8039B1D8(arg2);
+p=(S8038F81C *)IzChunk_GetData(arg2);
 offset=(s64)(u32)arg2-(s64)arg1;
-p=(S8038F81C *)fn_8039B1D8((u8 *)p);
-while((u32)fn_8039B1D0((s32*)p)==0x48534850) {
-fn_8039B0F0(fn_8039B1D8((u8 *)p),offset,1);
+p=(S8038F81C *)IzChunk_GetData((u8 *)p);
+while((u32)IzChunk_GetMagic((s32*)p)==0x48534850) {
+IzChunk_RelocateTo(IzChunk_GetData((u8 *)p),offset,1);
 b=p->f8; a=p->f4;
 p=(S8038F81C *)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
 }
-fn_8039B0F0(p,offset,1);
-arg0->f30=fn_8039B1D8((u8 *)p);
+IzChunk_RelocateTo(p,offset,1);
+arg0->f30=IzChunk_GetData((u8 *)p);
 b=p->f8; a=p->f4;
 next=(T_fn_8038F354_next *)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)p));
 b=next->f8; a=next->f4;
 p=(S8038F81C *)((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+(u32)next));
-p=(S8038F81C *)fn_8039B1D8((u8 *)p);
-fn_8039B0F0(p,offset,1);
-arg0->f34=(S8038F354_f34 *)fn_8039B1D8((u8 *)p);
+p=(S8038F81C *)IzChunk_GetData((u8 *)p);
+IzChunk_RelocateTo(p,offset,1);
+arg0->f34=(S8038F354_f34 *)IzChunk_GetData((u8 *)p);
 return 1;
 }
 #pragma global_optimizer reset
 
 s32 fn_8038F4D8(M2C_UNK arg0) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
 
-    fn_8039EBF0(arg0, 0x110);
+    IzStdMemZero(arg0, 0x110);
     return 1;
 }
 
 s32 fn_8038F500(S8038F354 *self, u8 *arg1) {
-s32 fn_8039B1D0(s32 *);
-u8 *fn_8039B1D8(u8 *);
-void fn_80382D68(s32,s32);
-M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
+s32 IzChunk_GetMagic(s32 *);
+u8 *IzChunk_GetData(u8 *);
+void HyReportError(s32,s32);
+M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
 u8 *fn_8038F81C(u8 *);
 u8 *fn_8038F8D4(u8 *);
 u32 a,b,c; f32 d; u32 e,f,g; f32 h; u32 k,l,m;
@@ -694,11 +694,11 @@ s32 foundM;
 u32 id,i,j;
 struct {s32 v;} flag={0};
 foundM=0;
-if ((u32)fn_8039B1D0((s32*)arg1)!=0x484D5250) { fn_80382D68(3,0x3B); return 0; }
-fn_8039EBF0((s32)self,0x110);
-p=(S8038F81C *)fn_8039B1D8(arg1);
+if ((u32)IzChunk_GetMagic((s32*)arg1)!=0x484D5250) { HyReportError(3,0x3B); return 0; }
+IzStdMemZero((s32)self,0x110);
+p=(S8038F81C *)IzChunk_GetData(arg1);
 while (!flag.v || !foundM) {
-id=fn_8039B1D0((s32*)p);
+id=IzChunk_GetMagic((s32*)p);
 if(id==0x454F4643) break;
 if(id==0x4B464D4C) {
 q=(S8038F354_f34 *)fn_8038F81C((u8 *)p); self->f30=(u8 *)q;
@@ -740,7 +740,7 @@ return flag.v && foundM;
 
 void fn_8038F78C(S8038F78C *arg0) {
     void fn_8038F290(Vfn_8038EE90_0 **);
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
     Vfn_8038EE90_0 *obj;
     s32 off;
     u32 i;
@@ -753,7 +753,7 @@ void fn_8038F78C(S8038F78C *arg0) {
             }
         }
     }
-    fn_8039EBF0((M2C_UNK) arg0, 0x110);
+    IzStdMemZero((M2C_UNK) arg0, 0x110);
 }
 
 /* chunk header of the model file ("HSHP" ...): words are little-endian in the file */
@@ -762,16 +762,16 @@ typedef struct HSHP_CHUNK { u32 magic; u32 f4; u32 f8; u16 fC; u16 fE; } HSHP_CH
 u8 * fn_8038F81C(u8 *arg0);
 u8 *fn_8038F81C(u8 *arg0) {
     s32 fn_8038F19C(u8 *, u8 *);
-    void fn_8039AFEC(u8 *, s32);
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
+    void IzChunk_Relocate(u8 *, s32);
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
     u8 buf[0x10];
     u32 a;
     u32 b;
     HSHP_CHUNK *p;
 
-    p = (HSHP_CHUNK *)fn_8039B1D8(arg0);
-    while (fn_8039B1D0((s32 *)p) == 'HSHP') {
+    p = (HSHP_CHUNK *)IzChunk_GetData(arg0);
+    while (IzChunk_GetMagic((s32 *)p) == 'HSHP') {
         if (fn_8038F19C(buf, (u8 *)p) == 0) {
             return NULL;
         }
@@ -780,27 +780,27 @@ u8 *fn_8038F81C(u8 *arg0) {
         p = (HSHP_CHUNK *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)p) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
     }
     if (!(p->fC & 0x100)) {
-        fn_8039AFEC((u8 *)p, 1);
+        IzChunk_Relocate((u8 *)p, 1);
     }
-    return fn_8039B1D8((u8 *)p);
+    return IzChunk_GetData((u8 *)p);
 }
 
 u8 * fn_8038F8D4(u8 *arg0);
 u8 *fn_8038F8D4(u8 *arg0) {
-    void fn_80382D68(s32, s32);
-    void fn_8039AFEC(u8 *, s32);
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
+    void HyReportError(s32, s32);
+    void IzChunk_Relocate(u8 *, s32);
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
     u8 *p;
 
-    p = fn_8039B1D8(arg0);
-    if (fn_8039B1D0((s32 *)p) == 'KFMI') {
+    p = IzChunk_GetData(arg0);
+    if (IzChunk_GetMagic((s32 *)p) == 'KFMI') {
         if (!(*(u16 *)(p + 0xC) & 0x100)) {
-            fn_8039AFEC(p, 1);
+            IzChunk_Relocate(p, 1);
         }
-        return fn_8039B1D8(p);
+        return IzChunk_GetData(p);
     }
-    fn_80382D68(3, 0x3D);
+    HyReportError(3, 0x3D);
     return NULL;
 }
 
@@ -882,32 +882,32 @@ s32 fn_8038FAD8(void *arg0, s32 arg1, void *arg2) {
     return ret;
 }
 
-void fn_8039AFEC(u8 *arg0, s32 arg1);
+void IzChunk_Relocate(u8 *arg0, s32 arg1);
 
-void fn_8039B0F0(void *arg0, s64 arg1, s32 arg2);
+void IzChunk_RelocateTo(void *arg0, s64 arg1, s32 arg2);
 
-s32 fn_8039B1D0(s32 *arg0);
+s32 IzChunk_GetMagic(s32 *arg0);
 
-u8 * fn_8039B1D8(u8 *arg0);
+u8 * IzChunk_GetData(u8 *arg0);
 
 static u8 b0[0x400];
 static u8 b1[0x80];
 
-void fn_8039E270();
+void IzMtx_Copy();
 
-void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039E2BC(s32 arg0, s32 arg1);
+void IzMtx_Translate(s32 arg0, s32 arg1);
 
-M2C_UNK fn_8039E37C(s32 arg0, s32 arg1);
+M2C_UNK IzMtx_Scale(s32 arg0, s32 arg1);
 
-void fn_8039E414(f32 *arg0, const f32 *arg1);
+void IzMtx_Inverse(f32 *arg0, const f32 *arg1);
 
-M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
+M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
-void fn_8039F7B4(f32 *arg0, const f32 *arg1);
+void IzQuat_Normalize(f32 *arg0, const f32 *arg1);
 
-void fn_8039F828(f32 *m, const f32 *q);
+void IzQuat_ToMtx(f32 *m, const f32 *q);
 
 void fn_803A0730(s32 arg0);
 
@@ -921,8 +921,8 @@ void fn_803AB03C(void *arg0, s32 arg1, s32 arg2);
 
 void fn_803AB0E0(void *arg0);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
   /* 0x80575974 */
 

@@ -35,14 +35,14 @@ typedef struct T_fn_80062494_arg3 {
     struct S80060C20 *f78;
 } T_fn_80062494_arg3;
 
-void fn_803A1100(s32,s32);
-static inline void Vec4Normalize_inl(void *v) { fn_803A1100((s32)v, (s32)v); }
+void IzVec_Normalize(s32,s32);
+static inline void Vec4Normalize_inl(void *v) { IzVec_Normalize((s32)v, (s32)v); }
 
-M2C_UNK fn_803A1240(void*,void*,void*);
-f32 fn_803A10FC(void*,void*);
-f32 fn_803A1194(void*);
+M2C_UNK IzVec_Sub(void*,void*,void*);
+f32 IzVec_Dot(void*,void*);
+f32 IzVec_Length(void*);
 
-void fn_803A12B0(void*,void*,f32);
+void IzVec_Scale(void*,void*,f32);
 
 extern s32 lbl_8056FDA0;
 
@@ -50,7 +50,7 @@ typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-f32 fn_803787CC();
+f32 IzPointSegmentDistance();
 
 void * fn_80061750(void *arg0, void *arg1);
 
@@ -70,7 +70,7 @@ s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
 {
   s32 fn_8035F214(s32, void *, void *, s32);
   s32 fn_8035F198(void);
-  f32 fn_803A10FC(void *, void *);
+  f32 IzVec_Dot(void *, void *);
   
   S80060C20 *owner = arg1;
   s32 handle;
@@ -114,9 +114,9 @@ s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
     while (p)
     {
       next = p->f80;
-      fn_803A1240(&tmp, shape, p);
+      IzVec_Sub(&tmp, shape, p);
       copy = tmp;
-      p->f74 = fn_803A10FC(&p->f10, &copy);
+      p->f74 = IzVec_Dot(&p->f10, &copy);
       if (filter && (!((p->f74) > 0.0f)))
       {
         if (!(p->f7C))
@@ -172,19 +172,19 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
 }
 
 s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, T_fn_800629C8_arg3 *arg3) {
-void fn_803A1100(s32,s32);
+void IzVec_Normalize(s32,s32);
 Vec4_80048EF0 sp28, sp18, sp8;
 S80060C20 *self = (S80060C20 *)arg0;
-f32 dist = fn_803787CC(&sp28,self,arg1);
+f32 dist = IzPointSegmentDistance(&sp28,self,arg1);
 if (dist > self->f10) return 0;
 if (arg3 != NULL) {
-fn_803A1240(&sp8,self,&sp28);
+IzVec_Sub(&sp8,self,&sp28);
 sp18=sp8;
 arg3->f60=sp18.x;
 arg3->f64=sp18.y;
 arg3->f68=sp18.z;
 arg3->f6C=sp18.w;
-fn_803A1100((s32)((u8*)&arg3->f60),(s32)((u8*)&arg3->f60));
+IzVec_Normalize((s32)((u8*)&arg3->f60),(s32)((u8*)&arg3->f60));
 arg3->f0=sp28.x;
 arg3->f4=sp28.y;
 arg3->f8=sp28.z;
@@ -198,10 +198,10 @@ return 1;
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg3) {
-    f32 fn_80377D60(void *, void *, void *, s32);
-    void fn_803A1100(s32, s32);
-    void fn_803A12B0(void *, void *, f32);
-    M2C_UNK fn_803A11D0();
+    f32 IzSegmentDistance(void *, void *, void *, s32);
+    void IzVec_Normalize(s32, s32);
+    void IzVec_Scale(void *, void *, f32);
+    M2C_UNK IzVec_Add();
     Vec4_8003EB0C sp[16];
     f32 distance,radii;
     f32 w, z, y, x;
@@ -211,7 +211,7 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg
     sp[14].y = self->f4;
     sp[14].z = self->f8;
     sp[14].w = self->fC;
-    fn_803A1240(&sp[4], (u8 *)&self->f10, self);
+    IzVec_Sub(&sp[4], (u8 *)&self->f10, self);
     sp[8] = sp[4];
     sp[15].x = sp[8].x;
     sp[15].y = sp[8].y;
@@ -222,24 +222,24 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg
     sp[12].y = arg1->f4;
     sp[12].z = arg1->f8;
     sp[12].w = arg1->fC;
-    fn_803A1240(&sp[3], (u8 *)&arg1->f10, arg1);
+    IzVec_Sub(&sp[3], (u8 *)&arg1->f10, arg1);
     sp[7] = sp[3];
     sp[13].x = sp[7].x;
     sp[13].y = sp[7].y;
     sp[13].z = sp[7].z;
     sp[13].w = sp[7].w;
 
-    distance = fn_80377D60(&sp[11], &sp[10], &sp[14], (s32) &sp[12]);
+    distance = IzSegmentDistance(&sp[11], &sp[10], &sp[14], (s32) &sp[12]);
     if (distance > self->f20 + arg1->f20) {
         return 0;
     }
-    fn_803A1240(&sp[2], &sp[11], &sp[10]);
+    IzVec_Sub(&sp[2], &sp[11], &sp[10]);
     sp[9] = sp[2];
     if (arg3) {
-        fn_803A1100((s32) (arg3->f60), (s32) &sp[9]);
-        fn_803A12B0(&sp[1], (u8 *)&arg3->f60, arg1->f20);
+        IzVec_Normalize((s32) (arg3->f60), (s32) &sp[9]);
+        IzVec_Scale(&sp[1], (u8 *)&arg3->f60, arg1->f20);
         sp[5] = sp[1];
-        fn_803A11D0(&sp[0], &sp[10], &sp[5]);
+        IzVec_Add(&sp[0], &sp[10], &sp[5]);
         sp[6] = sp[0];
         x = sp[6].x; y = sp[6].y; z = sp[6].z; w = sp[6].w;
         arg3->f0 = x; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -259,11 +259,11 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg
 s32 fn_800626D8(void *arg0,S80060C20 *arg1,s32 arg2,void *arg3) {
 s32 fn_8035F27C(s32,void *,void *,s32);
 s32 fn_8035F198(void);
-f32 fn_803A10FC(void *,void *);
+f32 IzVec_Dot(void *,void *);
 
 f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
-f32 fn_803A1194(void *);
+f32 IzVec_Length(void *);
 S80060C20 *self=arg0;
 s32 handle;
 S80060C20 *next;
@@ -288,15 +288,15 @@ if(arg3) {
 p=arg3;
 handle=fn_8035F198();
 segment[0].x=self->f0;segment[0].y=self->f4;segment[0].z=self->f8;segment[0].w=self->fC;
-fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
+IzVec_Sub(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
 dir=dirTmp;
 segment[1].x=dir.x;segment[1].y=dir.y;segment[1].z=dir.z;segment[1].w=dir.w;
 while(p) {
 next=p->f80;
-fn_803787CC(&point,p,segment);
-fn_803A1240(&tmp,&point,p);
+IzPointSegmentDistance(&point,p,segment);
+IzVec_Sub(&tmp,&point,p);
 copy=tmp;
-p->f74 = fn_803A10FC(&((Vec4_80048EF0 *) p)[1],&copy);
+p->f74 = IzVec_Dot(&((Vec4_80048EF0 *) p)[1],&copy);
 if(handle && !(p->f74>0.0f)) {
 if(!p->f7C) {
 S80060C20 *nx=p->f80;
@@ -319,7 +319,7 @@ p->f60 = p->f10;
 p->f64 = p->f14;
 p->f68 = p->f18;
 p->f6C = p->f1C;
-p->f70 = self->f20-fn_803A1194(&copy);
+p->f70 = self->f20-IzVec_Length(&copy);
 p->f78 = arg1;
 }
 p=next;
@@ -335,8 +335,8 @@ s32 fn_80062990(s32 arg0, s32 arg1) {
 }
 
 s32 fn_800629C8(S80060C20 *arg0, s32 arg1, void *arg2, T_fn_800629C8_arg3 *arg3) {
-f32 fn_80377D60(void *,void *,void *,s32);
-void fn_803A1100(s32,s32);
+f32 IzSegmentDistance(void *,void *,void *,s32);
+void IzVec_Normalize(s32,s32);
 Vec4_8003EB0C segment[2], sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance;
 f32 depth;
@@ -345,19 +345,19 @@ segment[0].x=self->f0;
 segment[0].y=self->f4;
 segment[0].z=self->f8;
 segment[0].w=self->fC;
-fn_803A1240(&sp18,&self->f10,self);
+IzVec_Sub(&sp18,&self->f10,self);
 sp38=sp18;
 segment[1].x=sp38.x; segment[1].y=sp38.y; segment[1].z=sp38.z; segment[1].w=sp38.w;
-distance=fn_80377D60(&sp58,&sp48,segment,(s32)arg1);
+distance=IzSegmentDistance(&sp58,&sp48,segment,(s32)arg1);
 if(distance>self->f20) return 0;
 if(arg3) {
-fn_803A1240(&sp8,&sp58,&sp48);
+IzVec_Sub(&sp8,&sp58,&sp48);
 sp28=sp8;
 arg3->f60=sp28.x;
 arg3->f64=sp28.y;
 arg3->f68=sp28.z;
 arg3->f6C=sp28.w;
-fn_803A1100((s32)((u8 *)&arg3->f60),(s32)((u8 *)&arg3->f60));
+IzVec_Normalize((s32)((u8 *)&arg3->f60),(s32)((u8 *)&arg3->f60));
 arg3->f0=sp48.x;
 arg3->f4=sp48.y;
 arg3->f8=sp48.z;
@@ -378,13 +378,13 @@ s32 fn_80062B54(void) {
 }
 
 s32 fn_80062B5C(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
- M2C_UNK fn_803A11D0(void *,void *,void *);
+ M2C_UNK IzVec_Add(void *,void *,void *);
  void fn_8006188C(void *);
  void fn_800618D8(void);
  void fn_800619A4(void *);
  void fn_80061B38(void *);
  s32 fn_8035F1AC(s32,void *,void *,s32);
- f32 fn_80377728(void *,void *);
+ f32 IzVecDistance(void *,void *);
  Vec4_80048EF0 segment[2], copy1,copy2,tmp1,tmp2;
  s32 handle=arg0->f30;
  S80060C20 *p;
@@ -393,7 +393,7 @@ s32 fn_80062B5C(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  segment[0].y=arg1->f4;
  segment[0].z=arg1->f8;
  segment[0].w=arg1->fC;
- fn_803A11D0(&tmp1,arg1,(u8 *)&arg1->f10);
+ IzVec_Add(&tmp1,arg1,(u8 *)&arg1->f10);
  copy1=tmp1;
  segment[1].x=copy1.x; segment[1].y=copy1.y; segment[1].z=copy1.z; segment[1].w=copy1.w;
  if(arg3) fn_8006188C(arg3);
@@ -412,7 +412,7 @@ s32 fn_80062B5C(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  p->f64=copy2.y;
  p->f68=copy2.z;
  p->f6C=copy2.w;
- p->f70=fn_80377728(&segment[0],&segment[1])-p->f24;
+ p->f70=IzVecDistance(&segment[0],&segment[1])-p->f24;
  p->f78=arg1;
  }
  fn_800619A4(arg3); fn_80061B38(arg3); fn_800618D8();
@@ -443,8 +443,8 @@ s32 fn_80062D1C(void) {
 
 s32 fn_80062D24(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
  s32 fn_80062F30(void *,void *,void *,void *);
- f32 fn_803A1194(void *);
- void fn_803A1100(s32,s32);
+ f32 IzVec_Length(void *);
+ void IzVec_Normalize(s32,s32);
  f32 hit[8]; Vec4_80048EF0 direction; Vec4_80048EF0 copy; Vec4_80048EF0 tmp;
  f32 distance;
  void *a0 = arg0;
@@ -454,23 +454,23 @@ s32 fn_80062D24(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
  arg3->f4=hit[1];
  arg3->f8=hit[2];
  arg3->fC=hit[3];
- fn_803787CC(&direction,arg1,a0);
- fn_803A1240(&tmp,&direction,arg1);
+ IzPointSegmentDistance(&direction,arg1,a0);
+ IzVec_Sub(&tmp,&direction,arg1);
  copy=tmp;
  arg3->f60=copy.x;
  arg3->f64=copy.y;
  arg3->f68=copy.z;
  arg3->f6C=copy.w;
- arg3->f70=arg1->f10-fn_803A1194((u8 *)&arg3->f60);
- fn_803A1100((s32)arg3+0x60,(s32)arg3+0x60);
+ arg3->f70=arg1->f10-IzVec_Length((u8 *)&arg3->f60);
+ IzVec_Normalize((s32)arg3+0x60,(s32)arg3+0x60);
  arg3->f78=arg1;
  }
  return 1;
 }
 
 s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
-    f32 fn_80377D60(void *, void *, void *, s32);
-    f32 fn_803A1194(void *);
+    f32 IzSegmentDistance(void *, void *, void *, s32);
+    f32 IzVec_Length(void *);
     
     void *self = arg0;
     T_fn_800629C8_arg3 *dst = arg3;
@@ -479,11 +479,11 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     Vec4_80048EF0 sp18;
     Vec4_80048EF0 sp8;
 
-    if (fn_80377D60(&sp38, &sp28, self, arg1) > 0.00999999978f) {
+    if (IzSegmentDistance(&sp38, &sp28, self, arg1) > 0.00999999978f) {
         return 0;
     }
     if (dst != NULL) {
-        fn_803A1240(&sp8, &sp38, self);
+        IzVec_Sub(&sp8, &sp38, self);
         sp18 = sp8;
         dst->f60 = sp18.x;
         dst->f64 = sp18.y;
@@ -493,7 +493,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         dst->f4 = sp38.y;
         dst->f8 = sp38.z;
         dst->fC = sp38.w;
-        dst->f70 = fn_803A1194((u8 *)&dst->f60);
+        dst->f70 = IzVec_Length((u8 *)&dst->f60);
         Vec4Normalize_inl((void *)((s32) dst + 0x60));
         dst->f78 = arg1;
     }

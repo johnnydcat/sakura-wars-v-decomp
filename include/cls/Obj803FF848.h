@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803FF848_H
 #define CLS_OBJ803FF848_H
-/* Obj803FF848: vtable lbl_803FF848 (auto/text_801341DC.cpp); ctor/dtor fn_80134EB4; alloc size 0x74/0x88 */
+/* Obj803FF848: vtable SlgUnitChar10015StateEndTurn_vtbl (auto/text_801341DC.cpp); ctor/dtor SlgUnitChar10015StateEndTurn_ctor; alloc size 0x74/0x88 */
 #define Obj803FF848_MEMBERS \
     u8 p0[0x10]; \
     u8 *f10; \

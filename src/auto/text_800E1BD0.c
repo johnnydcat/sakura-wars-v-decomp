@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/S800E1CC0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800E1BD0: first parameter of fn_800E1BD0 */
+/* S800E1BD0: first parameter of SysNowLoading_ctor */
 #define S800E1BD0_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -17,13 +17,13 @@
     s32 f28; \
     u8 f2C;
 typedef struct S800E1BD0 { S800E1BD0_MEMBERS } S800E1BD0;
-extern u8 lbl_803EDCE0[];
-extern u8 lbl_803EF1E0[];
-extern u8 lbl_803F06E0[];
-extern u8 lbl_803F1BE0[];
-extern u8 lbl_803F30E0[];
-extern u8 lbl_803F4600[];
-extern u8 lbl_803F5AE0[];
+extern u8 Loading_02_tpl[];
+extern u8 Loading_03_tpl[];
+extern u8 Loading_04_tpl[];
+extern u8 Loading_05_tpl[];
+extern u8 Loading_06_tpl[];
+extern u8 Loading_00_tpl[];
+extern u8 Loading_01_tpl[];
 extern const u8 lbl_803BA760[];
 extern const u8 lbl_803BA76C[];
 extern const u8 lbl_803BA778[];
@@ -34,14 +34,14 @@ extern const u8 lbl_803BA7A8[];
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803EDC80[];
+extern void *SysNowLoadingTplTable[];
 extern void *lbl_8044AE10[];
 
-void *lbl_803EDC80[0x18] = { (void *)&lbl_803BA760, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA76C, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA778, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA784, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA790, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA79C, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA7A8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+void *SysNowLoadingTplTable[0x18] = { (void *)&lbl_803BA760, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA76C, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA778, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA784, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA790, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA79C, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA7A8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 
 void DCFlushRange(void *, u32);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -49,11 +49,11 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
-s32 *fn_800E1BD0(S800E1BD0 *arg0) {
+s32 *SysNowLoading_ctor(S800E1BD0 *arg0) {
 u32 VIGetTvFormat(void);
 
 arg0->f0=0;
@@ -70,17 +70,17 @@ switch(VIGetTvFormat()) {
 case 0:case 5:arg0->f14=1.0f;break;
 case 1:arg0->f14=1.20000005f;break;
 }
-lbl_8044AE10[0]=lbl_803F4600;
-lbl_8044AE10[1]=lbl_803F5AE0;
-lbl_8044AE10[2]=lbl_803EDCE0;
-lbl_8044AE10[3]=lbl_803EF1E0;
-lbl_8044AE10[4]=lbl_803F06E0;
-lbl_8044AE10[5]=lbl_803F1BE0;
-lbl_8044AE10[6]=lbl_803F30E0;
+lbl_8044AE10[0]=Loading_00_tpl;
+lbl_8044AE10[1]=Loading_01_tpl;
+lbl_8044AE10[2]=Loading_02_tpl;
+lbl_8044AE10[3]=Loading_03_tpl;
+lbl_8044AE10[4]=Loading_04_tpl;
+lbl_8044AE10[5]=Loading_05_tpl;
+lbl_8044AE10[6]=Loading_06_tpl;
 return (s32 *)arg0;
 }
 
-void fn_800E1CC0(S800E1CC0 *arg0) {
+void SysNowLoading_Calc(S800E1CC0 *arg0) {
 
     f32 timer;
 
@@ -120,13 +120,13 @@ void fn_800E1CC0(S800E1CC0 *arg0) {
     }
 }
 
-void fn_800E1D9C(S800E1CC0 *arg0) {
-void fn_800E2288(void);
+void SysNowLoading_BindTpl(S800E1CC0 *arg0) {
+void SysNowLoadingBindTpl(void);
 M2C_UNK TPLBind(s32);
 M2C_UNK DCStoreRange(s32,s32);
 
 void **buffer=lbl_8044AE10;
-s32 *entry=((s32 *)lbl_803EDC80);
+s32 *entry=((s32 *)SysNowLoadingTplTable);
 s32 i;
 for(i=0;i<7;i++,buffer++,entry+=3) {
 switch(arg0->f0) {
@@ -147,7 +147,7 @@ if(((u32)arg0->f28)<7) arg0->f0=0;
 else {
 arg0->f28=0;
 arg0->f0=5;
-fn_800E2288();
+SysNowLoadingBindTpl();
 return;
 }
 break;
@@ -157,8 +157,8 @@ default: return;
 }
 }
 
-void fn_800E1EC4(S800E1CC0 *arg0) {
-void fn_800E1CC0(S800E1CC0 *);
+void SysNowLoading_Update(S800E1CC0 *arg0) {
+void SysNowLoading_Calc(S800E1CC0 *);
 
     f32 temp_f0;
     f32 temp_f0_2;
@@ -180,7 +180,7 @@ void fn_800E1CC0(S800E1CC0 *);
         arg0->fC = (f32) (60.0f / temp_f2);
         /* fallthrough */
     case 7:
-        fn_800E1CC0(arg0);
+        SysNowLoading_Calc(arg0);
         temp_f2_2 = arg0->f10;
         if (temp_f2_2 > 0.0f) {
             temp_f0 = temp_f2_2 - 1.0f;
@@ -196,10 +196,10 @@ void fn_800E1CC0(S800E1CC0 *);
         arg0->f10 = (f32) (20.0f / arg0->f14);
         return;
     case 8:
-        fn_800E1CC0(arg0);
+        SysNowLoading_Calc(arg0);
         return;
     case 9:
-        fn_800E1CC0(arg0);
+        SysNowLoading_Calc(arg0);
         temp_f2_3 = arg0->f10;
         if (temp_f2_3 > 0.0f) {
             temp_f0_2 = temp_f2_3 - 1.0f;
@@ -223,17 +223,17 @@ void fn_800E1CC0(S800E1CC0 *);
     }
 }
 
-void fn_800E2080(S800E1CC0 *arg0) {
-M2C_UNK fn_800E11BC(M2C_UNK *,s32,M2C_UNK);
-M2C_UNK fn_800E12F4();
+void SysNowLoading_Draw(S800E1CC0 *arg0) {
+M2C_UNK SysStrap_LoadTexture(M2C_UNK *,s32,M2C_UNK);
+M2C_UNK SysStrap_SetupGX();
 M2C_UNK GXLoadTexObj(M2C_UNK *,M2C_UNK);
 M2C_UNK GXBegin(M2C_UNK,M2C_UNK,M2C_UNK);
 
 M2C_UNK tex[8];
 u8 alpha;
 if(((s32)arg0->f24) && arg0->f4>=0) {
-fn_800E11BC(tex,((s32 *)lbl_803EDC80)[arg0->f28*3+2],0);
-fn_800E12F4();
+SysStrap_LoadTexture(tex,((s32 *)SysNowLoadingTplTable)[arg0->f28*3+2],0);
+SysStrap_SetupGX();
 GXLoadTexObj(tex,0);
 GXBegin(0x80,0,4);
 *(volatile s16 *)0xCC008000=416;
@@ -279,7 +279,7 @@ alpha=arg0->f2C;
 }
 }
 
-void fn_800E2288(void);
+void SysNowLoadingBindTpl(void);
 
 /* .rodata 803BA760-803BA7B8 */
 const u8 lbl_803BA760[11] = {
@@ -305,26 +305,26 @@ const u8 lbl_803BA7A8[11] = {
 };
 
 /* .data 803EDCE0-803F6FC0 */
-u8 lbl_803EDCE0[0x1500] = {
-#include "assets/lbl_803EDCE0.inc"
+u8 Loading_02_tpl[0x1500] = {
+#include "assets/Loading_02_tpl.inc"
 };  /* 0x803EDCE0 tpl asset: binary blob */
-u8 lbl_803EF1E0[0x1500] = {
-#include "assets/lbl_803EF1E0.inc"
+u8 Loading_03_tpl[0x1500] = {
+#include "assets/Loading_03_tpl.inc"
 };  /* 0x803EF1E0 tpl asset: binary blob */
-u8 lbl_803F06E0[0x1500] = {
-#include "assets/lbl_803F06E0.inc"
+u8 Loading_04_tpl[0x1500] = {
+#include "assets/Loading_04_tpl.inc"
 };  /* 0x803F06E0 tpl asset: binary blob */
-u8 lbl_803F1BE0[0x1500] = {
-#include "assets/lbl_803F1BE0.inc"
+u8 Loading_05_tpl[0x1500] = {
+#include "assets/Loading_05_tpl.inc"
 };  /* 0x803F1BE0 tpl asset: binary blob */
-u8 lbl_803F30E0[0x1520] = {
-#include "assets/lbl_803F30E0.inc"
+u8 Loading_06_tpl[0x1520] = {
+#include "assets/Loading_06_tpl.inc"
 };  /* 0x803F30E0 tpl asset: binary blob */
-u8 lbl_803F4600[0x14E0] = {
-#include "assets/lbl_803F4600.inc"
+u8 Loading_00_tpl[0x14E0] = {
+#include "assets/Loading_00_tpl.inc"
 };  /* 0x803F4600 tpl asset: binary blob */
-u8 lbl_803F5AE0[0x14E0] = {
-#include "assets/lbl_803F5AE0.inc"
+u8 Loading_01_tpl[0x14E0] = {
+#include "assets/Loading_01_tpl.inc"
 };  /* 0x803F5AE0 tpl asset: binary blob */
 
 void *lbl_8044AE10[8] = {0};

@@ -14,7 +14,7 @@ typedef struct T800B5078_var_r30 {
     s32 f20;
     void *f24;
 } T800B5078_var_r30;
-/* T800B5738_item: object behind fn_800B5738:item (inferred from its accesses, s51) */
+/* T800B5738_item: object behind GnuPartsAction_SaveHsl:item (inferred from its accesses, s51) */
 typedef struct T800B5738_item {
     u8 p0[0x4];
     f32 f4;
@@ -27,9 +27,9 @@ typedef struct T800B5738_item {
     s32 f20;
     void *f24;
 } T800B5738_item;
-/* TAppendIntB5738_parent: object behind AppendFloatB5738:parent, AppendIntB5738:parent, fn_800B5738:entry, fn_800B5738:group (+1 more) (inferred from its accesses, s51) */
+/* TAppendIntB5738_parent: object behind AppendFloatB5738:parent, AppendIntB5738:parent, GnuPartsAction_SaveHsl:entry, GnuPartsAction_SaveHsl:group (+1 more) (inferred from its accesses, s51) */
 typedef struct TAppendIntB5738_parent { u8 p0[0x4]; s32 f4; struct T_fn_800B5738_str *f8; union { s32 fC; f32 fC_1; }; s32 f10; } TAppendIntB5738_parent;
-/* S800B4AC8: first parameter of fn_800B4AC8 */
+/* S800B4AC8: first parameter of GnuKeyFrame_SetKeys */
 #define S800B4AC8_MEMBERS \
     u8 p0[0x8]; \
     struct T800B4AC8_a_elem *f8; \
@@ -41,8 +41,8 @@ typedef struct TAppendIntB5738_parent { u8 p0[0x4]; s32 f4; struct T_fn_800B5738
     u32 f20; \
     void *f24;
 typedef struct S800B4AC8 { S800B4AC8_MEMBERS } S800B4AC8;
-/* Obj803EC408: vtable lbl_803EC408 (auto/text_800B49B4.c); ctor/dtor fn_800B4E80, fn_800B4ED0; alloc size 0x54; base Obj803DFE00 */
-typedef struct Obj803EC408 {
+/* GnuPartsAction: vtable GnuPartsAction_vtbl (auto/text_800B49B4.c); ctor/dtor GnuPartsAction_ctor, GnuPartsAction_dtor; alloc size 0x54; base Obj803DFE00 */
+typedef struct GnuPartsAction {
     s32 f0;
     union { u32 f4; f32 f4_1; volatile u32 f4_2; };
     struct T800B4AC8_a_elem *f8;
@@ -63,15 +63,15 @@ typedef struct Obj803EC408 {
     f32 f48;
     s32 f4C;
     s32 f50;
-} Obj803EC408;
-/* Obj803EC440: vtable lbl_803EC440 (auto/text_800B49B4.c); ctor/dtor fn_800B49DC */
-#define Obj803EC440_MEMBERS \
+} GnuPartsAction;
+/* GnuKeyFrame: vtable GnuKeyFrame_vtbl (auto/text_800B49B4.c); ctor/dtor GnuKeyFrame_dtor */
+#define GnuKeyFrame_MEMBERS \
     void *f0; \
     u8 p4[0x4]; \
     s32 f8; \
     u8 pC[0x18]; \
     T800B5078_var_r30 *f24;
-typedef struct Obj803EC440 { Obj803EC440_MEMBERS } Obj803EC440;
+typedef struct GnuKeyFrame { GnuKeyFrame_MEMBERS } GnuKeyFrame;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800B5000_temp_r3 T_fn_800B5000_temp_r3;
 typedef struct T_fn_800B5224_var_r3 T_fn_800B5224_var_r3;
@@ -96,34 +96,34 @@ struct T_fn_800B5000_temp_r3_f0 { T_fn_800B5000_temp_r3_f0_MEMBERS };
     s32 f8;
 struct T_fn_800B5738_str { T_fn_800B5738_str_MEMBERS };
 extern const Str803B9430 lbl_803B9430;
-extern void *lbl_803EC408[];
-extern void *lbl_803EC440[];
+extern void *GnuPartsAction_vtbl[];
+extern void *GnuKeyFrame_vtbl[];
 typedef const void *Arg800B4E48T;
 
-void *fn_803AF448();
-void *fn_803ACD98();
-void fn_8037D0E8();
+void *IzHslElement_AddChild();
+void *IzStringRep_Create();
+void IzFree();
 s32 strlen();
 static inline void ReleaseValueB5738(TAppendIntB5738_parent *node) {
 T_fn_800B5738_str *p=node->f8;
-if(p && --p->f8==0) fn_8037D0E8(p,0);
+if(p && --p->f8==0) IzFree(p,0);
 }
 static inline void AppendIntB5738(TAppendIntB5738_parent *parent,s32 value) {
-TAppendIntB5738_parent *node=fn_803AF448(parent);
+TAppendIntB5738_parent *node=IzHslElement_AddChild(parent);
 node->f4=0; node->f10=0; node->fC=value;
 ReleaseValueB5738(node); node->f8=0;
 }
 static inline void AppendFloatB5738(TAppendIntB5738_parent *parent,f32 value) {
-TAppendIntB5738_parent *node=fn_803AF448(parent);
+TAppendIntB5738_parent *node=IzHslElement_AddChild(parent);
 node->f4=0; node->f10=1; node->fC_1=value;
 ReleaseValueB5738(node); node->f8=0;
 }
 
 typedef struct TransformB527C { u8 pad0[0x74]; u32 colors[4]; u8 pad84[0x18]; f32 position[4]; f32 offset[4]; f32 scale[4]; s32 rotation[3]; u8 padD8[0x18]; u32 flags; } TransformB527C;
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef union ScriptValue { u64 value; u32 words[2]; struct { u32 tag; f32 f; } num; } ScriptValue;
 
@@ -131,12 +131,12 @@ typedef union ScriptValue { u64 value; u32 words[2]; struct { u32 tag; f32 f; } 
 typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; } T_lbl_8043B210;
 extern T_lbl_8043B210 lbl_8043B210;
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 typedef struct Triple {
     s32 unk0;
@@ -144,59 +144,59 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
-void *fn_800B49B4(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *arg0) {
+void *GnuKeyFrame_ctor(struct { void *vt; f32 unk4; s32 unk8; s32 unkC; s32 unk10; } *arg0) {
 
     arg0->unk4 = 0.0f;
-    arg0->vt = lbl_803EC440;
+    arg0->vt = GnuKeyFrame_vtbl;
     arg0->unk10 = 0;
     arg0->unkC = 0;
     arg0->unk8 = 0;
     return arg0;
 }
 
-void * fn_800B49DC(Obj803EC440 *arg0, s32 arg1);
-void *fn_800B49DC(Obj803EC440 *arg0, s32 arg1) {
+void * GnuKeyFrame_dtor(GnuKeyFrame *arg0, s32 arg1);
+void *GnuKeyFrame_dtor(GnuKeyFrame *arg0, s32 arg1) {
 
-    M2C_UNK fn_8000D82C(s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDeleteArray(s32);
+    M2C_UNK GnkDelete(void *);
     s32 temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = arg0->f8;
-        arg0->f0 = lbl_803EC440;
+        arg0->f0 = GnuKeyFrame_vtbl;
         if (temp_r0 != 0) {
-            fn_8000D82C(temp_r0);
+            GnkDeleteArray(temp_r0);
             arg0->f8 = 0;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 void fn_800B4A54(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; } *arg0, s32 arg1, s32 arg2, f32 farg0) {
-    s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8000D82C(s32);
+    s32 GnkNewArray(s32);
+    M2C_UNK GnkDeleteArray(s32);
 
     arg0->unk10 = 0;
     arg0->unk4 = farg0;
     arg0->unk14 = arg1;
     arg0->unkC = arg2;
     if (arg0->unk8 != 0) {
-        fn_8000D82C(arg0->unk8);
+        GnkDeleteArray(arg0->unk8);
         arg0->unk8 = 0;
     }
     if (arg0->unkC > 0) {
-        arg0->unk8 = fn_8000D7B8(arg0->unkC * 0x14);
+        arg0->unk8 = GnkNewArray(arg0->unkC * 0x14);
     }
 }
 
-s32 fn_800B4AC8(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend);
+s32 GnuKeyFrame_SetKeys(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend);
 typedef struct T800B4AC8_a_elem {
     f32 f0;
     f32 f4;
@@ -204,29 +204,29 @@ typedef struct T800B4AC8_a_elem {
     f32 fC;
     f32 f10;
 } T800B4AC8_a_elem;
-s32 fn_800B4AC8(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
-    s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8000D82C(s32);
-    M2C_UNK fn_8037EDD0(s32,s32,s32);
-    M2C_UNK fn_8000ED4C(char*,...);
+s32 GnuKeyFrame_SetKeys(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
+    s32 GnkNewArray(s32);
+    M2C_UNK GnkDeleteArray(s32);
+    M2C_UNK IzMemCopy(s32,s32,s32);
+    M2C_UNK GnkErrorf(char*,...);
 
     s32 buffer;
     s32 count;
     if(arg0->f10>=arg0->fC) {
-        buffer=fn_8000D7B8((arg0->fC+8)*20);
-        fn_8037EDD0(buffer,(s32)arg0->f8,arg0->fC*20);
+        buffer=GnkNewArray((arg0->fC+8)*20);
+        IzMemCopy(buffer,(s32)arg0->f8,arg0->fC*20);
         if((s32)arg0->f8) {
-            fn_8000D82C((s32)arg0->f8);
+            GnkDeleteArray((s32)arg0->f8);
             arg0->f8 = (T800B4AC8_a_elem *)0;
         }
         arg0->f8 = (T800B4AC8_a_elem *)buffer;
         arg0->fC+=8;
     }
     if(start==end) return 0;
-    if(start>end) { fn_8000ED4C((char *)lbl_803B9430.s0); return 0; }
+    if(start>end) { GnkErrorf((char *)lbl_803B9430.s0); return 0; }
     count=arg0->f10;
     if(count>0 && arg0->f8[(u32)(count-1)].f10>start) {
-        fn_8000ED4C((char *)lbl_803B9430.s0); return 0;
+        GnkErrorf((char *)lbl_803B9430.s0); return 0;
     }
     if(blend<0.0f) blend=0.0f;
     if(blend>1.0f) blend=1.0f;
@@ -241,9 +241,9 @@ s32 fn_800B4AC8(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
 
 #pragma global_optimizer off
 
-f32 fn_800B4CC0(Obj803EC408 *arg0, f32 t) {
-M2C_UNK fn_8000ED4C(char *,...);
-f32 fn_800B4E48(Obj803EC408 *,T800B4AC8_a_elem *,f32);
+f32 GnuKeyFrame_GetFrame(GnuPartsAction *arg0, f32 t) {
+M2C_UNK GnkErrorf(char *,...);
+f32 fn_800B4E48(GnuPartsAction *,T800B4AC8_a_elem *,f32);
 
 T800B4AC8_a_elem *base;
 s32 off;
@@ -251,7 +251,7 @@ T800B4AC8_a_elem *p;
 s32 count,i,n;
 f32 d,duration,end,start;
 count=(s32)arg0->f10;
-if(count==0) {fn_8000ED4C((char *)lbl_803B9430.s18); return 0.0f;}
+if(count==0) {GnkErrorf((char *)lbl_803B9430.s18); return 0.0f;}
 if(t<0.0f) t=0.0f;
 duration=arg0->f4_1;
 if(t>duration) {
@@ -279,8 +279,8 @@ off+=20; ++i;
 return ((T800B4AC8_a_elem *)((u8*)arg0->f8+(count-1)*20))->f8;
 }
 #pragma global_optimizer reset
-f32 fn_800B4E48(Obj803EC408 *arg0, T800B4AC8_a_elem *arg1, f32 farg0);
-f32 fn_800B4E48(Obj803EC408 *arg0, T800B4AC8_a_elem *arg1, f32 farg0) {
+f32 fn_800B4E48(GnuPartsAction *arg0, T800B4AC8_a_elem *arg1, f32 farg0);
+f32 fn_800B4E48(GnuPartsAction *arg0, T800B4AC8_a_elem *arg1, f32 farg0) {
     f32 temp_f4;
     f32 temp_f1;
 
@@ -288,35 +288,35 @@ f32 fn_800B4E48(Obj803EC408 *arg0, T800B4AC8_a_elem *arg1, f32 farg0) {
     return (farg0 * (arg1->f8 * farg0)) + ((temp_f4 * (arg1->f0 * temp_f4)) + (temp_f4 * ((2.0f * arg1->f4) * (temp_f1 = farg0))));
 }
 
-void *fn_800B4E80(Obj803EC408 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void fn_800B4F3C(Obj803EC408 *);
+void *GnuPartsAction_ctor(GnuPartsAction *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void fn_800B4F3C(GnuPartsAction *);
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EC408;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = GnuPartsAction_vtbl;
     fn_800B4F3C(arg0);
     arg0->f0 = 0x54434147;
     return arg0;
 }
 
-void *fn_800B4ED0(Obj803EC408 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *GnuPartsAction_dtor(GnuPartsAction *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_800B4F78();
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EC408;
-        fn_800B4F78(arg0, lbl_803EC408);
-        fn_80017824(arg0, 0);
+        arg0->f10 = GnuPartsAction_vtbl;
+        fn_800B4F78(arg0, GnuPartsAction_vtbl);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800B4F3C(Obj803EC408 *arg0);
-void fn_800B4F3C(Obj803EC408 *arg0) {
+void fn_800B4F3C(GnuPartsAction *arg0);
+void fn_800B4F3C(GnuPartsAction *arg0) {
 
     arg0->f34 = (void *)0;
     arg0->f38 = (T800B5078_var_r30 *)0;
@@ -329,39 +329,39 @@ void fn_800B4F3C(Obj803EC408 *arg0) {
     arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
 
-void fn_800B4F78(Obj803EC408 *arg0);
-void fn_800B4F78(Obj803EC408 *arg0) {
-    Obj803EC440 *e;
+void fn_800B4F78(GnuPartsAction *arg0);
+void fn_800B4F78(GnuPartsAction *arg0) {
+    GnuKeyFrame *e;
 
     while ((e = arg0->f34) != NULL) {
         void *next = e->f24;
 
         if (e != NULL) {
-            fn_800B49DC(e, -1);
-            fn_8000D810(e);
+            GnuKeyFrame_dtor(e, -1);
+            GnkDelete(e);
         }
         arg0->f34 = next;
     }
     while (arg0->f38 != NULL) {
         void *next = arg0->f38->f8;
 
-        fn_8000D810(arg0->f38);
+        GnkDelete(arg0->f38);
         arg0->f38 = (T800B5078_var_r30 *)next;
     }
 }
 
-void fn_800B5000(Obj803EC408 *arg0, T_fn_800B5000_temp_r3_f0 *arg1) {
-    void *fn_8000D760(M2C_UNK);
+void fn_800B5000(GnuPartsAction *arg0, T_fn_800B5000_temp_r3_f0 *arg1) {
+    void *GnkNew(M2C_UNK);
     T_fn_800B5000_temp_r3 *temp_r3;
 
-    temp_r3 = fn_8000D760(0xC);
+    temp_r3 = GnkNew(0xC);
     temp_r3->f0 = arg1;
     temp_r3->f4 = (s32) arg1->f108;
     temp_r3->f8 = (void *) arg0->f38;
     arg0->f38 = (T800B5078_var_r30 *)temp_r3;
 }
 
-void fn_800B5054(Obj803EC408 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+void fn_800B5054(GnuPartsAction *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     arg0->f40 = farg0;
     arg0->f4 = (s32) ((s32)arg0->f4 | 0x8000);
     arg0->f3C = farg0;
@@ -370,9 +370,9 @@ void fn_800B5054(Obj803EC408 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
     arg0->f4C = arg1;
 }
 
-void fn_800B5078(Obj803EC408 *arg0) {
-    M2C_UNK fn_8000D810(void *);
-    void fn_800B5124(Obj803EC408 *, TransformB527C *);
+void fn_800B5078(GnuPartsAction *arg0) {
+    M2C_UNK GnkDelete(void *);
+    void fn_800B5124(GnuPartsAction *, TransformB527C *);
     void *fn_800B64AC(void *, u32);
     s32 fn_800B7580(void);
     T800B5078_var_r30 *var_r31;
@@ -384,11 +384,11 @@ void fn_800B5078(Obj803EC408 *arg0) {
         if (fn_800B64AC((void *)fn_800B7580(), var_r31->f4) == NULL) {
             if (var_r30 == NULL) {
                 arg0->f38 = var_r31->f8;
-                fn_8000D810(var_r31);
+                GnkDelete(var_r31);
                 var_r31 = arg0->f38;
             } else {
                 var_r30->f8 = var_r31->f8;
-                fn_8000D810(var_r31);
+                GnkDelete(var_r31);
                 var_r31 = var_r30->f8;
             }
         } else {
@@ -399,28 +399,28 @@ void fn_800B5078(Obj803EC408 *arg0) {
     }
 }
 
-void fn_800B5124(Obj803EC408 *arg0, TransformB527C *arg1);
-void fn_800B5124(Obj803EC408 *arg0, TransformB527C *arg1) {
-    f32 fn_800B4CC0(Obj803EC408 *, f32);
-    void fn_800B527C(Obj803EC408 *, TransformB527C *, u32, u32, f32);
-    Obj803EC408 *node;
+void fn_800B5124(GnuPartsAction *arg0, TransformB527C *arg1);
+void fn_800B5124(GnuPartsAction *arg0, TransformB527C *arg1) {
+    f32 GnuKeyFrame_GetFrame(GnuPartsAction *, f32);
+    void GnuPartsAction_ApplyKey(GnuPartsAction *, TransformB527C *, u32, u32, f32);
+    GnuPartsAction *node;
 
     if (arg1 != 0) {
         for (node = arg0->f34; node != NULL; node = node->f24) {
-            f32 value = fn_800B4CC0(node, arg0->f3C);
-            fn_800B527C(arg0, arg1, (s32)node->f18, node->f1C, value);
+            f32 value = GnuKeyFrame_GetFrame(node, arg0->f3C);
+            GnuPartsAction_ApplyKey(arg0, arg1, (s32)node->f18, node->f1C, value);
         }
     }
 }
 
-s32 fn_800B519C(Obj803EC408 *arg0, s32 arg1, s32 arg2) {
-    void *fn_8000D760(s32);
+s32 fn_800B519C(GnuPartsAction *arg0, s32 arg1, s32 arg2) {
+    void *GnkNew(s32);
     T800B5078_var_r30 *temp_r31;
     s32 temp_r0;
 
-    temp_r31 = (T800B5078_var_r30 *)fn_8000D760(0x28);
+    temp_r31 = (T800B5078_var_r30 *)GnkNew(0x28);
     if (temp_r31 != NULL) {
-        fn_800B49B4((void *)temp_r31);
+        GnuKeyFrame_ctor((void *)temp_r31);
     }
     temp_r31->f18 = arg1;
     temp_r31->f1C = arg2;
@@ -432,8 +432,8 @@ s32 fn_800B519C(Obj803EC408 *arg0, s32 arg1, s32 arg2) {
     return temp_r31->f20;
 }
 
-void *fn_800B5224(Obj803EC408 *arg0, u32 arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+void *GnuPartsAction_FindAction(GnuPartsAction *arg0, u32 arg1) {
+    M2C_UNK GnkErrorf(char *, ...);
 
     T_fn_800B5224_var_r3 *node;
 
@@ -442,12 +442,12 @@ void *fn_800B5224(Obj803EC408 *arg0, u32 arg1) {
             return node;
         }
     }
-    fn_8000ED4C((char *)lbl_803B9430.s38);
+    GnkErrorf((char *)lbl_803B9430.s38);
     return NULL;
 }
 
-void fn_800B527C(Obj803EC408 *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0);
-void fn_800B527C(Obj803EC408 *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0)
+void GnuPartsAction_ApplyKey(GnuPartsAction *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0);
+void GnuPartsAction_ApplyKey(GnuPartsAction *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32 farg0)
 {
 
   u32 temp_r0;
@@ -600,13 +600,13 @@ void fn_800B527C(Obj803EC408 *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32
     }
   }
 
-  fn_8000ED4C((char *)lbl_803B9430.s52);
+  GnkErrorf((char *)lbl_803B9430.s52);
 }
 #pragma push
 #pragma optimization_level 2
 
-void fn_800B5660(Obj803EC408 *arg0) {
-    void fn_800B5078(Obj803EC408 *);
+void GnuPartsAction_Phase1Pre(GnuPartsAction *arg0) {
+    void fn_800B5078(GnuPartsAction *);
     f32 max;
     f32 prior;
     f32 speed;
@@ -640,32 +640,32 @@ void fn_800B5660(Obj803EC408 *arg0) {
 
 #pragma opt_common_subs off
 
-void fn_800B5738(Obj803EC408 *arg0, void *arg1, const char *arg2) {
+void GnuPartsAction_SaveHsl(GnuPartsAction *arg0, void *arg1, const char *arg2) {
 
     TAppendIntB5738_parent *group; T800B5738_item *item; TAppendIntB5738_parent *node;
     struct {const char *p;} actionName,keyName;
     s32 i;
 
-    group=fn_803AF448(arg1);
+    group=IzHslElement_AddChild(arg1);
 group->f4=1; group->f10=2;
 ReleaseValueB5738(group);
-{void *str; s32 len; const char *name=arg2; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=fn_803ACD98((u8*)&group->f8,(char*)name,len,0); group->f8=str;} else group->f8=0;}
+{void *str; s32 len; const char *name=arg2; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=IzStringRep_Create((u8*)&group->f8,(char*)name,len,0); group->f8=str;} else group->f8=0;}
     AppendFloatB5738(group, arg0->f3C);
     AppendFloatB5738(group, arg0->f40);
     AppendFloatB5738(group, arg0->f44);
     AppendFloatB5738(group, arg0->f48);
     AppendIntB5738(group, arg0->f4C);
     AppendIntB5738(group, arg0->f50);
-    {u16 value=(u16)arg0->f4; TAppendIntB5738_parent *entry =fn_803AF448(group);
+    {u16 value=(u16)arg0->f4; TAppendIntB5738_parent *entry =IzHslElement_AddChild(group);
 entry->f4=0; entry->f10=0; entry->fC=value; ReleaseValueB5738(entry); entry->f8=0;}
     item=arg0->f34;
     if(item) {
         actionName.p=lbl_803B9430.s6E;
         for(;item;item=item->f24) {
-            node=fn_803AF448(group);
+            node=IzHslElement_AddChild(group);
 node->f4=1; node->f10=2;
 ReleaseValueB5738(node);
-{void *str; s32 len; const char *name=actionName.p; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=fn_803ACD98((u8*)&node->f8,(char*)name,len,0); node->f8=str;} else node->f8=0;}
+{void *str; s32 len; const char *name=actionName.p; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=IzStringRep_Create((u8*)&node->f8,(char*)name,len,0); node->f8=str;} else node->f8=0;}
             AppendIntB5738(node, item->f18);
             AppendIntB5738(node, item->f1C);
             AppendIntB5738(node, item->f20);
@@ -676,10 +676,10 @@ ReleaseValueB5738(node);
             if(item->f10>0) {
                 keyName.p=lbl_803B9430.s75;
                 for(;i<item->f10;i++) {
-                    TAppendIntB5738_parent *child=fn_803AF448(node);
+                    TAppendIntB5738_parent *child=IzHslElement_AddChild(node);
 child->f4=1; child->f10=2;
 ReleaseValueB5738(child);
-{void *str; s32 len; const char *name=keyName.p; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=fn_803ACD98((u8*)&child->f8,(char*)name,len,0); child->f8=str;} else child->f8=0;}
+{void *str; s32 len; const char *name=keyName.p; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=IzStringRep_Create((u8*)&child->f8,(char*)name,len,0); child->f8=str;} else child->f8=0;}
                     AppendFloatB5738(child, item->f8[i].f0);
                     AppendFloatB5738(child, item->f8[i].f4);
                     AppendFloatB5738(child, item->f8[i].f8);
@@ -691,13 +691,13 @@ ReleaseValueB5738(child);
     }
 }
 
-void fn_800B5EAC(Obj803EC408 *arg0,void *arg1) {
-u64 fn_803AD394(void*);
-u64 fn_803AD5E0(void*,s32);
-u64 fn_803AD6E0(void*,s32,s32);
-u64 fn_803AD7F8(void*);
-s32 fn_803AD36C(void*);
-void *fn_8000D760(s32);
+void GnuPartsAction_LoadHsl(GnuPartsAction *arg0,void *arg1) {
+u64 IzHslNode_GetValue(void*);
+u64 IzHslNode_GetChild(void*,s32);
+u64 IzHslNode_GetChildNamed(void*,s32,s32);
+u64 IzHslNode_GetNext(void*);
+s32 IzHslNode_GetKind(void*);
+void *GnkNew(s32);
 
 ScriptValue outer,inner,element;
 ScriptValue t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30,t31,t32,t33,t34,t35,t36,t37,t38,t39;
@@ -705,92 +705,92 @@ S800B4AC8 *node;
 f32 a,b,c,d,e;
 fn_800B4F78(arg0);
 fn_800B4F3C(arg0);
-t0.value=fn_803AD5E0(arg1,0);
+t0.value=IzHslNode_GetChild(arg1,0);
 outer.words[0]=t0.words[0];outer.words[1]=t0.words[1];
-t1.value=fn_803AD394(&outer);
+t1.value=IzHslNode_GetValue(&outer);
 arg0->f3C=t1.num.f;
-t2.value=fn_803AD7F8(&outer);
+t2.value=IzHslNode_GetNext(&outer);
 outer.words[0]=t2.words[0];outer.words[1]=t2.words[1];
-t3.value=fn_803AD394(&outer);
+t3.value=IzHslNode_GetValue(&outer);
 arg0->f40=t3.num.f;
-t4.value=fn_803AD7F8(&outer);
+t4.value=IzHslNode_GetNext(&outer);
 outer.words[0]=t4.words[0];outer.words[1]=t4.words[1];
-t5.value=fn_803AD394(&outer);
+t5.value=IzHslNode_GetValue(&outer);
 arg0->f44=t5.num.f;
-t6.value=fn_803AD7F8(&outer);
+t6.value=IzHslNode_GetNext(&outer);
 outer.words[0]=t6.words[0];outer.words[1]=t6.words[1];
-t7.value=fn_803AD394(&outer);
+t7.value=IzHslNode_GetValue(&outer);
 arg0->f48=t7.num.f;
-t8.value=fn_803AD7F8(&outer);
+t8.value=IzHslNode_GetNext(&outer);
 outer.words[0]=t8.words[0];outer.words[1]=t8.words[1];
-t9.value=fn_803AD394(&outer);
+t9.value=IzHslNode_GetValue(&outer);
 arg0->f4C=t9.words[1];
-t10.value=fn_803AD7F8(&outer);
+t10.value=IzHslNode_GetNext(&outer);
 outer.words[0]=t10.words[0];outer.words[1]=t10.words[1];
-t11.value=fn_803AD394(&outer);
+t11.value=IzHslNode_GetValue(&outer);
 arg0->f50=t11.words[1];
-t12.value=fn_803AD7F8(&outer);
+t12.value=IzHslNode_GetNext(&outer);
 outer.words[0]=t12.words[0];outer.words[1]=t12.words[1];
 arg0->f4&=0xffff0000;
-t13.value=fn_803AD394(&outer);
+t13.value=IzHslNode_GetValue(&outer);
 arg0->f4|=(u16)t13.words[1];
-t14.value=fn_803AD6E0(arg1,(s32)(lbl_803B9430.s6E),0);
+t14.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B9430.s6E),0);
 outer.words[0]=t14.words[0];outer.words[1]=t14.words[1];
-while(fn_803AD36C(&outer)!=0xc0){
-t15.value=fn_803AD5E0(&outer,0);
+while(IzHslNode_GetKind(&outer)!=0xc0){
+t15.value=IzHslNode_GetChild(&outer,0);
 inner.words[0]=t15.words[0];inner.words[1]=t15.words[1];
-node=(S800B4AC8 *)fn_8000D760(0x28);if((void *)node)fn_800B49B4((void *)node);
-t16.value=fn_803AD394(&inner);
+node=(S800B4AC8 *)GnkNew(0x28);if((void *)node)GnuKeyFrame_ctor((void *)node);
+t16.value=IzHslNode_GetValue(&inner);
 node->f18=t16.words[1];
-t17.value=fn_803AD7F8(&inner);
+t17.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t17.words[0];inner.words[1]=t17.words[1];
-t18.value=fn_803AD394(&inner);
+t18.value=IzHslNode_GetValue(&inner);
 node->f1C=t18.words[1];
-t19.value=fn_803AD7F8(&inner);
+t19.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t19.words[0];inner.words[1]=t19.words[1];
-t20.value=fn_803AD394(&inner);
+t20.value=IzHslNode_GetValue(&inner);
 node->f20=t20.words[1];
-t21.value=fn_803AD7F8(&inner);
+t21.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t21.words[0];inner.words[1]=t21.words[1];
 node->f24=arg0->f34;
 arg0->f34=node;
-t22.value=fn_803AD394(&inner);
+t22.value=IzHslNode_GetValue(&inner);
 a=t22.num.f;
-t23.value=fn_803AD7F8(&inner);
+t23.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t23.words[0];inner.words[1]=t23.words[1];
-t24.value=fn_803AD394(&inner);
-t25.value=fn_803AD7F8(&inner);
+t24.value=IzHslNode_GetValue(&inner);
+t25.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t25.words[0];inner.words[1]=t25.words[1];
-t26.value=fn_803AD394(&inner);
+t26.value=IzHslNode_GetValue(&inner);
 fn_800B4A54((void *)node,t24.words[1],t26.words[1],a);
-t27.value=fn_803AD6E0(&outer,(s32)(lbl_803B9430.s75),0);
+t27.value=IzHslNode_GetChildNamed(&outer,(s32)(lbl_803B9430.s75),0);
 inner.words[0]=t27.words[0];inner.words[1]=t27.words[1];
-while(fn_803AD36C(&inner)!=0xc0){
-t28.value=fn_803AD5E0(&inner,0);
+while(IzHslNode_GetKind(&inner)!=0xc0){
+t28.value=IzHslNode_GetChild(&inner,0);
 element.words[0]=t28.words[0];element.words[1]=t28.words[1];
-t29.value=fn_803AD394(&element);
+t29.value=IzHslNode_GetValue(&element);
 a=t29.num.f;
-t30.value=fn_803AD7F8(&element);
+t30.value=IzHslNode_GetNext(&element);
 element.words[0]=t30.words[0];element.words[1]=t30.words[1];
-t31.value=fn_803AD394(&element);
+t31.value=IzHslNode_GetValue(&element);
 b=t31.num.f;
-t32.value=fn_803AD7F8(&element);
+t32.value=IzHslNode_GetNext(&element);
 element.words[0]=t32.words[0];element.words[1]=t32.words[1];
-t33.value=fn_803AD394(&element);
+t33.value=IzHslNode_GetValue(&element);
 c=t33.num.f;
-t34.value=fn_803AD7F8(&element);
+t34.value=IzHslNode_GetNext(&element);
 element.words[0]=t34.words[0];element.words[1]=t34.words[1];
-t35.value=fn_803AD394(&element);
+t35.value=IzHslNode_GetValue(&element);
 d=t35.num.f;
-t36.value=fn_803AD7F8(&element);
+t36.value=IzHslNode_GetNext(&element);
 element.words[0]=t36.words[0];element.words[1]=t36.words[1];
-t37.value=fn_803AD394(&element);
+t37.value=IzHslNode_GetValue(&element);
 e=t37.num.f;
-fn_800B4AC8(node,d,e,a,c,(b-a)/(c-a));
-t38.value=fn_803AD7F8(&inner);
+GnuKeyFrame_SetKeys(node,d,e,a,c,(b-a)/(c-a));
+t38.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t38.words[0];inner.words[1]=t38.words[1];
 }
-t39.value=fn_803AD7F8(&outer);
+t39.value=IzHslNode_GetNext(&outer);
 outer.words[0]=t39.words[0];outer.words[1]=t39.words[1];
 }
 }
@@ -799,27 +799,27 @@ void * fn_800B64AC(void *arg0, u32 arg1);
 
 s32 fn_800B7580(void);
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 /* .data 803EC408-803EC450 */
-void fn_800074F8();
-void fn_803ABC64();
-void fn_803ABC68();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void *lbl_803EC408[14] = {
-    0, 0, &fn_800B4ED0, &fn_800B5660,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void IzTask_Kill();
+void IzTask_Phase1Post();
+void IzTask_Phase2Pre();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void *GnuPartsAction_vtbl[14] = {
+    0, 0, &GnuPartsAction_dtor, &GnuPartsAction_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
-void *lbl_803EC440[4] = {
-    0, 0, &fn_800B49DC, 0
+void *GnuKeyFrame_vtbl[4] = {
+    0, 0, &GnuKeyFrame_dtor, 0
 };
 
 /* .rodata 803B9430-803B94B0 */

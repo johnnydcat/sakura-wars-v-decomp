@@ -11,7 +11,7 @@ struct Pool_lbl_803B8E98 {
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_800A9B78_0 { u8 p0[0x4]; s32 f4; } Vfn_800A9B78_0;
 typedef struct Vfn_800A9910_0 { u8 p0[0x4]; u16 f4; } Vfn_800A9910_0;
-/* S800A8E30: first parameter of fn_800A8E78, fn_800A8F28, fn_800A8F64, fn_800A8FE0, fn_800A904C, fn_800A90C8 ... */
+/* S800A8E30: first parameter of CipherValue_InitKey, CipherValue_SetInt, CipherValue_SetFloat, CipherValue_GetInt, CipherValue_GetFloat, CipherValue_Copy ... */
 #define S800A8E30_MEMBERS \
     s32 f0; \
     u16 f4; \
@@ -22,7 +22,7 @@ typedef struct S800A8E30 { S800A8E30_MEMBERS } S800A8E30;
     s32 f0; \
     s16 f4;
 typedef struct S800A8FA8 { S800A8FA8_MEMBERS } S800A8FA8;
-/* S800A9274: first parameter of fn_800A9274, fn_800A9750, fn_800A99EC, fn_800A9994 (merged: same object) */
+/* S800A9274: first parameter of CipherStore_Setup, CipherStore_Release, CipherStore_FindId2, CipherStore_FindId (merged: same object) */
 #define S800A9274_MEMBERS \
     s32 *f0; \
     s32 f4; \
@@ -65,11 +65,11 @@ struct T_fn_800A9D0C_entry { T_fn_800A9D0C_entry_MEMBERS };
     u8 *fC;
 struct T_fn_800A9E84_p { T_fn_800A9E84_p_MEMBERS };
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -77,89 +77,89 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
-s32 fn_800A8DE0(s32 arg0) {
-    extern s32 lbl_8056FE48;
+s32 Cipher_SwapSeed(s32 arg0) {
+    extern s32 gCipherSeed;
     s32 temp_r3;
 
-    temp_r3 = lbl_8056FE48;
-    lbl_8056FE48 = arg0;
+    temp_r3 = gCipherSeed;
+    gCipherSeed = arg0;
     return temp_r3;
 }
 
-f32 fn_800A8DF0(f32 arg0) {
-    extern s32 lbl_8056FE48;
+f32 Cipher_Rand(f32 arg0) {
+    extern s32 gCipherSeed;
     
     u32 temp;
 
-    temp = lbl_8056FE48 * 0x25 + 0x5F5E;
-    lbl_8056FE48 = temp;
+    temp = gCipherSeed * 0x25 + 0x5F5E;
+    gCipherSeed = temp;
     return ((f32) temp * arg0) / 4.2949673e+09f;
 }
 
-void fn_800A8E30(void *arg0) {
+void CipherValue_Init(void *arg0) {
     
-    void fn_800A8E78(S800A8E30 *, u16);
-    f32 fn_8039E128(f32);
+    void CipherValue_InitKey(S800A8E30 *, u16);
+    f32 IzFRand(f32);
 
-    fn_800A8E78(arg0, (u16) (s32) fn_8039E128(65536.0f));
+    CipherValue_InitKey(arg0, (u16) (s32) IzFRand(65536.0f));
 }
 
-void fn_800A8E78(S800A8E30 *arg0, u16 arg1);
-void fn_800A8E78(S800A8E30 *arg0, u16 arg1) {
-    s32 fn_800A9120();
+void CipherValue_InitKey(S800A8E30 *arg0, u16 arg1);
+void CipherValue_InitKey(S800A8E30 *arg0, u16 arg1) {
+    s32 Cipher_Encode();
     u32 __cvt_fp2unsigned(f32);
-    f32 fn_8039E128(f32);
-    extern s32 lbl_8056FE4C;
+    f32 IzFRand(f32);
+    extern s32 gCipherKey;
 
     f32 temp_f31;
 
     temp_f31 = 4.2949673e+09f;
-    while (lbl_8056FE4C == 0) {
-        lbl_8056FE4C = __cvt_fp2unsigned(temp_f31 * fn_8039E128(1.0f)) & 0xFFFF0000;
-        lbl_8056FE4C |= __cvt_fp2unsigned(temp_f31 * fn_8039E128(1.0f)) >> 16;
+    while (gCipherKey == 0) {
+        gCipherKey = __cvt_fp2unsigned(temp_f31 * IzFRand(1.0f)) & 0xFFFF0000;
+        gCipherKey |= __cvt_fp2unsigned(temp_f31 * IzFRand(1.0f)) >> 16;
     }
     arg0->f6 = arg1;
-    arg0->f0 = fn_800A9120(arg0, 0);
+    arg0->f0 = Cipher_Encode(arg0, 0);
     arg0->f4 = 0xE6CD;
 }
 
-void fn_800A8F28(S800A8E30 *arg0, s32 arg1) {
-    s32 fn_800A9120();
+void CipherValue_SetInt(S800A8E30 *arg0, s32 arg1) {
+    s32 Cipher_Encode();
 
-    arg0->f0 = fn_800A9120(arg0, arg1);
+    arg0->f0 = Cipher_Encode(arg0, arg1);
     arg0->f4 = 0xE6CD;
 }
 
-void fn_800A8F64(S800A8E30 *arg0, f32 farg0) {
-    s32 fn_800A9120();
+void CipherValue_SetFloat(S800A8E30 *arg0, f32 farg0) {
+    s32 Cipher_Encode();
     union {
         f32 f;
         s32 i;
     } u;
 
     u.f = farg0;
-    arg0->f0 = fn_800A9120(arg0, u.i);
+    arg0->f0 = Cipher_Encode(arg0, u.i);
     arg0->f4 = 0xEFE8;
 }
 
 void fn_800A8FA8(S800A8FA8 *arg0) {
-    s32 fn_800A9120();
-    arg0->f0 = fn_800A9120();
+    s32 Cipher_Encode();
+    arg0->f0 = Cipher_Encode();
     arg0->f4 = 0x59EF;
 }
 
-s32 fn_800A8FE0(S800A8E30 *arg0) {
-    s32 fn_800A91A0();
+s32 CipherValue_GetInt(S800A8E30 *arg0) {
+    s32 Cipher_Decode();
     union {
         f32 f;
         s32 i;
     } u;
 
-    u.i = fn_800A91A0(arg0, arg0->f0);
+    u.i = Cipher_Decode(arg0, arg0->f0);
     switch (arg0->f4) {
     case 0xEFE8:
         return (s32) u.f;
@@ -170,14 +170,14 @@ s32 fn_800A8FE0(S800A8E30 *arg0) {
     }
 }
 
-f32 fn_800A904C(S800A8E30 *arg0) {
-    s32 fn_800A91A0();
+f32 CipherValue_GetFloat(S800A8E30 *arg0) {
+    s32 Cipher_Decode();
     union {
         f32 f;
         s32 i;
     } u;
 
-    u.i = fn_800A91A0(arg0, arg0->f0);
+    u.i = Cipher_Decode(arg0, arg0->f0);
     switch (arg0->f4) {
     case 0xEFE8:
         return u.f;
@@ -188,77 +188,77 @@ f32 fn_800A904C(S800A8E30 *arg0) {
     }
 }
 
-s32 *fn_800A90C8(s32 *arg0, s32 *arg1) {
+s32 *CipherValue_Copy(s32 *arg0, s32 *arg1) {
     S800A8E30 *self = (S800A8E30 *)arg1;
-    s32 fn_800A9120();
-    s32 fn_800A91A0();
+    s32 Cipher_Encode();
+    s32 Cipher_Decode();
 
     if (arg0 != arg1) {
         {
         S800A8E30 *vS800A8E30 = (S800A8E30 *)arg0;
         vS800A8E30->f4 = self->f4;
         }
-        *arg0 = fn_800A9120(arg0, fn_800A91A0(arg1, *arg1));
+        *arg0 = Cipher_Encode(arg0, Cipher_Decode(arg1, *arg1));
     }
     return arg0;
 }
 
-s32 fn_800A9120(const void *arg0, s32 arg1);
-s32 fn_800A9120(const void *arg0, s32 arg1) {
+s32 Cipher_Encode(const void *arg0, s32 arg1);
+s32 Cipher_Encode(const void *arg0, s32 arg1) {
     S800A8E30 *self = (S800A8E30 *)arg0;
     u32 __cvt_fp2unsigned(f32);
-    extern s32 lbl_8056FE4C;
+    extern s32 gCipherKey;
     
     u32 temp_r3;
     s32 temp_r31;
     s32 temp_r30;
 
     temp_r3 = self->f6;
-    temp_r30 = fn_800A8DE0(lbl_8056FE4C + (temp_r3 | (temp_r3 << 16)));
-    temp_r31 = __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) & 0xFFFF0000;
-    temp_r31 |= __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) >> 16;
-    fn_800A8DE0(temp_r30);
+    temp_r30 = Cipher_SwapSeed(gCipherKey + (temp_r3 | (temp_r3 << 16)));
+    temp_r31 = __cvt_fp2unsigned(Cipher_Rand(4.2949673e+09f)) & 0xFFFF0000;
+    temp_r31 |= __cvt_fp2unsigned(Cipher_Rand(4.2949673e+09f)) >> 16;
+    Cipher_SwapSeed(temp_r30);
     return arg1 + temp_r31;
 }
 
-s32 fn_800A91A0(const void *arg0, s32 arg1);
-s32 fn_800A91A0(const void *arg0, s32 arg1) {
+s32 Cipher_Decode(const void *arg0, s32 arg1);
+s32 Cipher_Decode(const void *arg0, s32 arg1) {
     S800A8E30 *self = (S800A8E30 *)arg0;
     u32 __cvt_fp2unsigned(f32);
-    extern s32 lbl_8056FE4C;
+    extern s32 gCipherKey;
     
     u32 temp_r3;
     s32 temp_r31;
     s32 temp_r30;
 
     temp_r3 = self->f6;
-    temp_r30 = fn_800A8DE0(lbl_8056FE4C + (temp_r3 | (temp_r3 << 16)));
-    temp_r31 = __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) & 0xFFFF0000;
-    temp_r31 |= __cvt_fp2unsigned(fn_800A8DF0(4.2949673e+09f)) >> 16;
-    fn_800A8DE0(temp_r30);
+    temp_r30 = Cipher_SwapSeed(gCipherKey + (temp_r3 | (temp_r3 << 16)));
+    temp_r31 = __cvt_fp2unsigned(Cipher_Rand(4.2949673e+09f)) & 0xFFFF0000;
+    temp_r31 |= __cvt_fp2unsigned(Cipher_Rand(4.2949673e+09f)) >> 16;
+    Cipher_SwapSeed(temp_r30);
     return arg1 - temp_r31;
 }
 
-void fn_800A9220(s32 *arg0, s32 arg1) {
-    s32 fn_800A9120();
-    s32 fn_800A91A0();
-    extern s32 lbl_8056FE4C;
+void CipherValue_Rekey(s32 *arg0, s32 arg1) {
+    s32 Cipher_Encode();
+    s32 Cipher_Decode();
+    extern s32 gCipherKey;
     s32 temp_r31;
     s32 temp_r3;
 
-    temp_r31 = lbl_8056FE4C;
-    lbl_8056FE4C = arg1;
-    temp_r3 = fn_800A91A0(arg0, *arg0);
-    lbl_8056FE4C = temp_r31;
-    *arg0 = fn_800A9120(arg0, temp_r3);
+    temp_r31 = gCipherKey;
+    gCipherKey = arg1;
+    temp_r3 = Cipher_Decode(arg0, *arg0);
+    gCipherKey = temp_r31;
+    *arg0 = Cipher_Encode(arg0, temp_r3);
 }
 
-M2C_UNK fn_800A9274(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3) {
-    void fn_800A9750(S800A9274 *);
-    s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8000D82C(s32);
+M2C_UNK CipherStore_Setup(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3) {
+    void CipherStore_Release(S800A9274 *);
+    s32 GnkNewArray(s32);
+    M2C_UNK GnkDeleteArray(s32);
     s32 __construct_new_array(s32, s32, s32, s32, s32);
-    f32 fn_8039E128(f32);
+    f32 IzFRand(f32);
     s32 fn_800A9A78(void *, s32);
     M2C_UNK fn_800A9720();
     s32 tmp = 0;
@@ -266,15 +266,15 @@ M2C_UNK fn_800A9274(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3) 
     s32 off = 0;
     s32 i;
 
-    fn_800A9750(arg0);
+    CipherStore_Release(arg0);
     for (i = 0; i < arg2; i++) {
         total += arg1[i * 2 + 1];
     }
     if (arg3 > 0) {
-        tmp = fn_8000D7B8((s32)fn_8039E128((f32)arg3));
+        tmp = GnkNewArray((s32)IzFRand((f32)arg3));
     }
-    arg0->f8 = __construct_new_array(fn_8000D7B8(total * 8 + 0x10), (s32)fn_800A9720, 0, 8, total);
-    arg0->f0 = (s32 *)(fn_8000D7B8(arg2 * 16));
+    arg0->f8 = __construct_new_array(GnkNewArray(total * 8 + 0x10), (s32)fn_800A9720, 0, 8, total);
+    arg0->f0 = (s32 *)(GnkNewArray(arg2 * 16));
     arg0->f4 = arg2;
     for (i = 0; i < arg2; i++) {
         arg0->f0[i * 4] = arg1[i * 2];
@@ -286,85 +286,85 @@ M2C_UNK fn_800A9274(S800A9274 *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3) 
         arg0->f0[i * 4 + 2] = fn_800A9A78(arg0, arg0->f0[i * 4]);
     }
     if (tmp != 0) {
-        fn_8000D82C(tmp);
+        GnkDeleteArray(tmp);
     }
     return 1;
 }
 
 s32 fn_800A9720(s32 arg0);
 s32 fn_800A9720(s32 arg0) {
-    void fn_800A8E30();
-    fn_800A8E30();
+    void CipherValue_Init();
+    CipherValue_Init();
     return arg0;
 }
 
-void fn_800A9750(S800A9274 *arg0);
-void fn_800A9750(S800A9274 *arg0) {
-    M2C_UNK fn_8000D82C(s32);
+void CipherStore_Release(S800A9274 *arg0);
+void CipherStore_Release(S800A9274 *arg0) {
+    M2C_UNK GnkDeleteArray(s32);
     s32 temp;
 
     temp = ((s32)arg0->f0);
     if (temp != 0) {
-        fn_8000D82C(temp);
+        GnkDeleteArray(temp);
         arg0->f0 = 0;
     }
     temp = arg0->f8;
     if (temp != 0) {
         if ((u32) temp != 0) {
-            fn_8000D82C(temp - 0x10);
+            GnkDeleteArray(temp - 0x10);
         }
         arg0->f8 = 0;
     }
     arg0->f4 = 0;
 }
 
-void *fn_800A97BC(S800A9274 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(S800A9274 *, s32);
-    void fn_800A8E30(void *);
-    void fn_800A8F28(S800A8E30 *, s32);
-    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
+void *CipherStore_Get(S800A9274 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkErrorf(char *, ...);
+    void *CipherStore_FindId2(S800A9274 *, s32);
+    void CipherValue_Init(void *);
+    void CipherValue_SetInt(S800A8E30 *, s32);
+    extern struct Pool_lbl_803B8E98 CipherErrorStrings;
     T_fn_800A9E84_p *entry;
     u8 sp8[8];
 
-    entry = fn_800A99EC(arg0, arg1);
+    entry = CipherStore_FindId2(arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
-        fn_8000ED4C(lbl_803B8E98.s0, arg1, arg2);
-        fn_800A8E30(sp8);
-        fn_800A8F28((S800A8E30 *)sp8, 0);
+        GnkErrorf(CipherErrorStrings.s0, arg1, arg2);
+        CipherValue_Init(sp8);
+        CipherValue_SetInt((S800A8E30 *)sp8, 0);
         return sp8;
     }
     return entry->fC + arg2 * 8;
 }
 
-void fn_800A9850(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A9994(S800A9274 *, s32);
-    s32 *fn_800A90C8(s32 *, s32 *);
-    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
+void CipherStore_Set(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK GnkErrorf(char *, ...);
+    void *CipherStore_FindId(S800A9274 *, s32);
+    s32 *CipherValue_Copy(s32 *, s32 *);
+    extern struct Pool_lbl_803B8E98 CipherErrorStrings;
     T_fn_800A9D0C_entry *entry;
     s32 *item;
 
-    entry = fn_800A9994(arg0, arg1);
+    entry = CipherStore_FindId(arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
-        fn_8000ED4C(lbl_803B8E98.s0, arg1, arg2);
+        GnkErrorf(CipherErrorStrings.s0, arg1, arg2);
         return;
     }
     item = (s32 *) (((u8 *)entry->fC) + arg2 * 8);
     entry->f8 -= *item;
-    fn_800A90C8(item, (s32 *) arg3);
+    CipherValue_Copy(item, (s32 *) arg3);
     entry->f8 += *item;
 }
 
-u16 fn_800A9910(S800A9274 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(S800A9274 *, s32);
-    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
+u16 CipherStore_GetType(S800A9274 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkErrorf(char *, ...);
+    void *CipherStore_FindId2(S800A9274 *, s32);
+    extern struct Pool_lbl_803B8E98 CipherErrorStrings;
     T_fn_800A9E84_p *entry;
 
-    entry = fn_800A99EC(arg0, arg1);
+    entry = CipherStore_FindId2(arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
-        fn_8000ED4C(lbl_803B8E98.s0, arg1, arg2);
+        GnkErrorf(CipherErrorStrings.s0, arg1, arg2);
         return 0x7516;
     }
     {
@@ -373,8 +373,8 @@ u16 fn_800A9910(S800A9274 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void * fn_800A9994(S800A9274 *arg0, s32 arg1);
-void *fn_800A9994(S800A9274 *arg0, s32 arg1) {
+void * CipherStore_FindId(S800A9274 *arg0, s32 arg1);
+void *CipherStore_FindId(S800A9274 *arg0, s32 arg1) {
     s32 *base;
     s32 n;
     s32 i;
@@ -392,8 +392,8 @@ void *fn_800A9994(S800A9274 *arg0, s32 arg1) {
     return NULL;
 }
 
-void * fn_800A99EC(S800A9274 *arg0, s32 arg1);
-void *fn_800A99EC(S800A9274 *arg0, s32 arg1) {
+void * CipherStore_FindId2(S800A9274 *arg0, s32 arg1);
+void *CipherStore_FindId2(S800A9274 *arg0, s32 arg1) {
     s32 *base;
     s32 n;
     s32 i;
@@ -411,11 +411,11 @@ void *fn_800A99EC(S800A9274 *arg0, s32 arg1) {
     return NULL;
 }
 
-s32 fn_800A9A44(void) {
-    void *fn_800A99EC();
+s32 CipherStore_GetCount(void) {
+    void *CipherStore_FindId2();
     T_fn_800A9E84_p *temp_r3;
 
-    temp_r3 = fn_800A99EC();
+    temp_r3 = CipherStore_FindId2();
     if (temp_r3 != NULL) {
         return temp_r3->f4;
     }
@@ -430,19 +430,19 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
     s32 sum;
-    entry = fn_800A9994(arg0, arg1);
+    entry = CipherStore_FindId(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) { sum += SumItemValue(&entry->items[i]); }
     return sum;
 }
 
-s32 fn_800A9B78(void **arg0, s32 arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(S800A9274 *, s32);
-    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
+s32 CipherStore_GetSaveSize(void **arg0, s32 arg1) {
+    M2C_UNK GnkErrorf(char *, ...);
+    void *CipherStore_FindId2(S800A9274 *, s32);
+    extern struct Pool_lbl_803B8E98 CipherErrorStrings;
 
-    if (fn_800A99EC((S800A9274 *)arg0, arg1) == NULL) {
-        fn_8000ED4C(lbl_803B8E98.s26, arg1);
+    if (CipherStore_FindId2((S800A9274 *)arg0, arg1) == NULL) {
+        GnkErrorf(CipherErrorStrings.s26, arg1);
         return -1;
     }
     {
@@ -451,28 +451,28 @@ s32 fn_800A9B78(void **arg0, s32 arg1) {
     }
 }
 
-s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(S800A9274 *, s32);
-    M2C_UNK fn_8037EDD0(s32, s32, s32);
-    M2C_UNK fn_8037EEDC(s32, u8, s32);
-    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
-    extern s32 lbl_8056FE4C;
+s32 CipherStore_Save(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
+    M2C_UNK GnkErrorf(char *, ...);
+    void *CipherStore_FindId2(S800A9274 *, s32);
+    M2C_UNK IzMemCopy(s32, s32, s32);
+    M2C_UNK IzMemSet(s32, u8, s32);
+    extern struct Pool_lbl_803B8E98 CipherErrorStrings;
+    extern s32 gCipherKey;
     s32 size;
     T_fn_800A9E84_p *entry;
     u32 len;
 
-    size = fn_800A9B78(arg0, arg1);
+    size = CipherStore_GetSaveSize(arg0, arg1);
     if (size < 0 || arg3 < size) {
-        fn_8000ED4C(lbl_803B8E98.s42);
+        GnkErrorf(CipherErrorStrings.s42);
         return -1;
     }
-    entry = fn_800A99EC((S800A9274 *)arg0, arg1);
+    entry = CipherStore_FindId2((S800A9274 *)arg0, arg1);
     if (entry == NULL) {
-        fn_8000ED4C(lbl_803B8E98.s26, arg1);
+        GnkErrorf(CipherErrorStrings.s26, arg1);
         return -1;
     }
-    fn_8037EEDC((s32)arg2, 0, size);
+    IzMemSet((s32)arg2, 0, size);
     len = size - 0x10;
     arg2->f0 = 0x47434152;
     arg2->f8 = 0x10000000;
@@ -481,66 +481,66 @@ s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
     arg2->fE = 0;
     arg2->f10 = arg1;
     arg2->f14 = entry->f4;
-    arg2->f18 = lbl_8056FE4C;
+    arg2->f18 = gCipherKey;
     arg2->f1C = entry->f8;
-    fn_8037EDD0((s32)arg2 + 0x20, ((s32)entry->fC), entry->f4 * 8);
+    IzMemCopy((s32)arg2 + 0x20, ((s32)entry->fC), entry->f4 * 8);
     return size;
 }
 
-s32 fn_800A9D0C(void *arg0, T_fn_800A9D0C_arg1 *arg1) {
-M2C_UNK fn_8000ED4C(char *,...);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
-extern struct Pool_lbl_803B8E98 lbl_803B8E98;
+s32 CipherStore_Load(void *arg0, T_fn_800A9D0C_arg1 *arg1) {
+M2C_UNK GnkErrorf(char *,...);
+M2C_UNK IzMemCopy(s32,s32,s32);
+extern struct Pool_lbl_803B8E98 CipherErrorStrings;
 s32 offset, i;
 s32 j, offset2;
 T_fn_800A9D0C_entry *entry;
 if(!arg1 || arg1->f0!=0x47434152) {
-fn_8000ED4C(lbl_803B8E98.s6B); return 0;
+GnkErrorf(CipherErrorStrings.s6B); return 0;
 }
-entry=fn_800A9994(arg0,arg1->f10);
+entry=CipherStore_FindId(arg0,arg1->f10);
 if(!entry || entry->f4!=arg1->f14) {
-fn_8000ED4C(lbl_803B8E98.s26,arg1->f10); return 0;
+GnkErrorf(CipherErrorStrings.s26,arg1->f10); return 0;
 }
-fn_8037EDD0(entry->fC,(s32)arg1+0x20,entry->f4*8);
+IzMemCopy(entry->fC,(s32)arg1+0x20,entry->f4*8);
 if(arg1->f1C!=0 && (u32)arg1->f1C!=(u32)fn_800A9A78(arg0,entry->f0)) {
-fn_8000ED4C(lbl_803B8E98.s8B);
+GnkErrorf(CipherErrorStrings.s8B);
 for(i=0,offset=0;i<entry->f4;offset+=8,i++)
-fn_800A8F28((S800A8E30 *)(entry->fC+offset),0);
+CipherValue_SetInt((S800A8E30 *)(entry->fC+offset),0);
 entry->f8=fn_800A9A78(arg0,entry->f0); return 0;
 }
 for(j=0,offset2=0;j<arg1->f14;offset2+=8,j++)
-fn_800A9220((s32 *)(entry->fC+offset2),arg1->f18);
+CipherValue_Rekey((s32 *)(entry->fC+offset2),arg1->f18);
 entry->f8=fn_800A9A78(arg0,entry->f0); return 1;
 }
 
-s32 fn_800A9E84(S800A9274 *arg0, u32 *arg1) {
-void *fn_800A99EC(S800A9274 *,s32);
-M2C_UNK fn_8000ED4C(char*,...);
-extern struct Pool_lbl_803B8E98 lbl_803B8E98;
+s32 CipherStore_Verify(S800A9274 *arg0, u32 *arg1) {
+void *CipherStore_FindId2(S800A9274 *,s32);
+M2C_UNK GnkErrorf(char*,...);
+extern struct Pool_lbl_803B8E98 CipherErrorStrings;
 T_fn_800A9E84_p *p;
 s32 i;
 u32 *entries;
 u32 sum;
-if(!arg1 || arg1[0]!=0x47434152) { fn_8000ED4C(lbl_803B8E98.s6B); return 0; }
-p=fn_800A99EC(arg0,arg1[4]);
-if(!p || p->f4!=(s32)arg1[5]) { fn_8000ED4C(lbl_803B8E98.s26,arg1[4]); return 0; }
+if(!arg1 || arg1[0]!=0x47434152) { GnkErrorf(CipherErrorStrings.s6B); return 0; }
+p=CipherStore_FindId2(arg0,arg1[4]);
+if(!p || p->f4!=(s32)arg1[5]) { GnkErrorf(CipherErrorStrings.s26,arg1[4]); return 0; }
 entries=arg1+8;
 sum=0;
 for(i=0;i<(s32)arg1[5];i++) sum+=entries[i*2];
-if(arg1[7] && arg1[7]!=sum) { fn_8000ED4C(lbl_803B8E98.s8B); return 0; }
+if(arg1[7] && arg1[7]!=sum) { GnkErrorf(CipherErrorStrings.s8B); return 0; }
 return 1;
 }
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-u8 lbl_803EC1D8[];
+u8 DivCg_vtbl[];
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 /* .rodata 803B8E98-803B8F58 */
-__declspec(section ".rodata") struct Pool_lbl_803B8E98 lbl_803B8E98 = {
+__declspec(section ".rodata") struct Pool_lbl_803B8E98 CipherErrorStrings = {
     "[ERR][Cipher] id %d, index %d invalid",
     "[ERR][Cipher] id %d invalid",
     "[ERR][Cipher] save fail. not enough work",
@@ -548,5 +548,5 @@ __declspec(section ".rodata") struct Pool_lbl_803B8E98 lbl_803B8E98 = {
     "[ERR][Cipher] save data changed by illigal access\0\0\0"
 };
 
-s32 lbl_8056FE48 = 0;
-s32 lbl_8056FE4C = 0;
+s32 gCipherSeed = 0;
+s32 gCipherKey = 0;

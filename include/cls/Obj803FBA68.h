@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803FBA68_H
 #define CLS_OBJ803FBA68_H
-/* Obj803FBA68: vtable lbl_803FBA68 (auto/text_8010C708.cpp) */
+/* Obj803FBA68: vtable SlgUnitTn2Thinker_vtbl (auto/text_8010C708.cpp) */
 #define Obj803FBA68_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C; \

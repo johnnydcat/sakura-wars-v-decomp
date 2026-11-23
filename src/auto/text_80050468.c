@@ -3,16 +3,16 @@
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803E6878[16];
+extern void *AbkAction603_vtbl[16];
 
 extern s32 lbl_8056FDA0;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef void *Ret80022978;
-Ret80022978 fn_80022978();
+Ret80022978 AbkAction_ctor();
 
 static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
@@ -26,53 +26,53 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-void fn_8001BB1C(void);
+void AbkDelete(void);
 
-s32 fn_8037D2CC(s32, s32, s32);
+s32 IzHeap_Alloc(s32, s32, s32);
 
-void fn_80021C54(void);
+void AbkAction_ResetParams(void);
 
-M2C_UNK fn_80022A28(void *arg0, s32 arg1);
+M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
-void fn_80022AC4(void);
+void AbkAction_OnMessage(void);
 
-void fn_80022C3C(void);
+void AbkAction_CalcEnter(void);
 
-void fn_80022C44(void);
+void AbkAction_CalcExit(void);
 
-void fn_80022C48(void);
+void AbkAction_CalcHold(void);
 
-void fn_80022C4C(void);
+void AbkAction_CalcPost(void);
 
-void fn_80022D70(void);
+void AbkAction_DrawEnter(void);
 
-void fn_80022D74(void);
+void AbkAction_DrawUpdate(void);
 
-void fn_80022D78(void);
+void AbkAction_DrawExit(void);
 
-void fn_80022D7C(void);
+void AbkAction_DrawHold(void);
 
-void fn_80022D80(void);
+void AbkAction_DrawPost(void);
 
-void fn_800233D8(void);
+void AbkAction_AddParam(void);
 
-void *fn_80050468(Obj803E6878 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 fn_8037D2CC(s32, s32, s32);
+void *AbkAction603_ctor(AbkAction603 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    s32 IzHeap_Alloc(s32, s32, s32);
     extern s32 lbl_8056FDA0;
 
     s32 count;
     s32 i;
-    fn_80022978(arg0);
-    arg0->f4 = lbl_803E6878;
+    AbkAction_ctor(arg0);
+    arg0->f4 = AbkAction603_vtbl;
     count = ABDA_SWAP32(**(u32 **)arg0->f2C);
     arg0->f38 = 0.0f;
     arg0->f3C = 0.0f;
     arg0->f30 = count;
     arg0->f40 = 0;
     if (count != 0) {
-        s32 p = fn_8037D2CC(lbl_8056FDA0, count * 4, 0);
+        s32 p = IzHeap_Alloc(lbl_8056FDA0, count * 4, 0);
         arg0->f40 = (s32 *)p;
         if (p != 0) {
             for (i = 0; i < arg0->f30; i++)
@@ -84,39 +84,39 @@ void *fn_80050468(Obj803E6878 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     return arg0;
 }
 
-void *fn_80050540(Obj803E6878 *arg0, s32 arg1) {
-    M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+void *AbkAction603_dtor(AbkAction603 *arg0, s32 arg1) {
+    M2C_UNK AbkAction_dtor(void *, s32);
+    void AbkDelete();
 
     if (arg0 != NULL) {
-        arg0->f4 = lbl_803E6878;
+        arg0->f4 = AbkAction603_vtbl;
         if (arg0->f40 != 0) {
-            fn_8037D388(lbl_8056FDA0, (s32)arg0->f40, 0);
+            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f40, 0);
         }
-        fn_80022A28(arg0, 0);
+        AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800505C0(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void *fn_80050468(Obj803E6878 *, void *, M2C_UNK, M2C_UNK);
+void AbkAction603_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *AbkAction603_ctor(AbkAction603 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
-    ptr = (void *) fn_8001BB14(0x44);
+    ptr = (void *) AbkNew(0x44);
     if (ptr != NULL) {
-        fn_80050468(ptr, arg0, arg1, arg2);
+        AbkAction603_ctor(ptr, arg0, arg1, arg2);
     }
 }
 
-s32 fn_80050620(void) {
+s32 AbkAction603_GetType(void) {
     return 0x25B;
 }
 
-void fn_80050628(Obj803E6878 *arg0) {
-    f32 fn_8036AF70(void *);
+void AbkAction603_CalcUpdate(AbkAction603 *arg0) {
+    f32 HyObject_GetFrameCount(void *);
     
     Obj803E6878_owner *motion;
     Obj803E6878_motion *track;
@@ -137,7 +137,7 @@ void fn_80050628(Obj803E6878 *arg0) {
     }
     {
         arg0->f38 = track->f4C;
-        base = fn_8036AF70(motion->f40) - 1.0f;
+        base = HyObject_GetFrameCount(motion->f40) - 1.0f;
         if (arg0->f38 < arg0->f3C) {
             for (i = 0; i < arg0->f30; i++) {
                 table = arg0->f2C->f0;
@@ -201,9 +201,9 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* .data 0x803E6878-0x803E68B8 */
-void *lbl_803E6878[16] = {
-    0, 0, &fn_80050540, &fn_80022C3C,
-    &fn_80050628, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
-    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
-    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+void *AbkAction603_vtbl[16] = {
+    0, 0, &AbkAction603_dtor, &AbkAction_CalcEnter,
+    &AbkAction603_CalcUpdate, &AbkAction_CalcExit, &AbkAction_CalcHold, &AbkAction_CalcPost,
+    &AbkAction_DrawEnter, &AbkAction_DrawUpdate, &AbkAction_DrawExit, &AbkAction_DrawHold,
+    &AbkAction_DrawPost, &AbkAction_OnMessage, &AbkAction_AddParam, &AbkAction_ResetParams
 };

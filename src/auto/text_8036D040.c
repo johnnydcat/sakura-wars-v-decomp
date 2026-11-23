@@ -7,7 +7,7 @@
     void * *f8; \
     s32 fC;
 typedef struct S8036D154 { S8036D154_MEMBERS } S8036D154;
-/* S8036D230: first parameter of fn_8036D230 */
+/* S8036D230: first parameter of HyDrawLine */
 #define S8036D230_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -39,7 +39,7 @@ struct T_fn_8036D058_obj_f8 { T_fn_8036D058_obj_f8_MEMBERS };
     s32 f1C;
 struct T_fn_8036D2D0_p { T_fn_8036D2D0_p_MEMBERS };
 
-void fn_80362BB0(void *);
+void HyEnv_CommitAttr(void *);
 
 ;
 ;
@@ -90,18 +90,18 @@ void fn_8036D040(s32 arg0) {
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
-void *fn_80362AA4(s32,s32,s32);
-s32 fn_80372F34(s32);
+void *HyEnv_AddEntry(s32,s32,s32);
+s32 HyFrameAlloc(s32);
 void fn_803914A0(s32,s32);
 void fn_80392908(s32);
 s32 fn_8036D154(S8036D154 *,s32);
-extern S80362BB0 *lbl_805709A0;
-S80362BB0 *mgr =lbl_805709A0;
+extern S80362BB0 *gHyCurrentEnv;
+S80362BB0 *mgr =gHyCurrentEnv;
 S8039289C *handle;
 T_fn_8036D058_obj *obj;
 s32 mode;
 if(arg0==0)return 0;
-handle=(S8039289C *)fn_80372F34(0x54);if(!handle)return 0;
+handle=(S8039289C *)HyFrameAlloc(0x54);if(!handle)return 0;
 fn_8039289C((long)handle,0x13,(mode=0,arg1&&(mode=2),mode));
 fn_803914A0((long)handle,arg0);
 fn_80392908((long)handle);
@@ -109,7 +109,7 @@ mgr->f124=1;
 handle->f48=((s32)mgr->f120);
 handle->f50=0;
 handle->f4C=mgr->f20;
-obj=fn_80362AA4((long)mgr,7,2);if((s32)obj==0)return 0;
+obj=HyEnv_AddEntry((long)mgr,7,2);if((s32)obj==0)return 0;
 obj->f8->f4=fn_8036D154;
 obj->f8->f0=(long)handle;
 return 1;}
@@ -117,25 +117,25 @@ return 1;}
 s32 fn_8036D154(S8036D154 *arg0, s32 arg1);
 
 s32 fn_8036D154(S8036D154 *arg0, s32 arg1) {
-    M2C_UNK fn_80362D40(s32, s32);
-    M2C_UNK fn_80362DC8(s32, s32, s32);
-    M2C_UNK fn_80374E1C(s32, s32);
+    M2C_UNK HyEnv_ApplyPrimAttr(s32, s32);
+    M2C_UNK HyEnv_LoadModelMatrix(s32, s32, s32);
+    M2C_UNK HyTexUnit_Load(s32, s32);
     M2C_UNK fn_8039290C(void *, s32);
     S8039290C *temp_r31;
 
     temp_r31 = *arg0->f8;
-    fn_80362D40(arg1, temp_r31->f48);
+    HyEnv_ApplyPrimAttr(arg1, temp_r31->f48);
     if (temp_r31->f50 != 0) {
-        fn_80362DC8(arg1, temp_r31->f50, 0x3FF);
+        HyEnv_LoadModelMatrix(arg1, temp_r31->f50, 0x3FF);
     }
     if (temp_r31->f4C != 0) {
-        fn_80374E1C(temp_r31->f4C, 1);
+        HyTexUnit_Load(temp_r31->f4C, 1);
     }
     fn_8039290C(temp_r31, arg0->fC + 0x30);
     return 1;
 }
 
-void fn_8036D1E4(u32 *arg0, const u32 *arg1) {
+void HyDrawAxes_GetColors(u32 *arg0, const u32 *arg1) {
     if (arg1 == NULL) {
         arg0[0] = 0xFF3333FF;
         arg0[1] = 0xFF33FF33;
@@ -147,15 +147,15 @@ void fn_8036D1E4(u32 *arg0, const u32 *arg1) {
     }
 }
 
-s32 fn_8036D230(S8036D230 *arg0, S8036D230 *arg1, s32 arg2) {
+s32 HyDrawLine(S8036D230 *arg0, S8036D230 *arg1, s32 arg2) {
     s32 fn_80362440(void *, s32, s32);
-    s32 fn_80372F34(s32);
+    s32 HyFrameAlloc(s32);
     extern f32 lbl_80575708;
     f32 *buf;
     f32 w;
     f32 x, y, z;
 
-    buf = (f32 *) fn_80372F34(0x20);
+    buf = (f32 *) HyFrameAlloc(0x20);
     if (buf == NULL) {
         return 0;
     }
@@ -174,20 +174,20 @@ s32 fn_8036D230(S8036D230 *arg0, S8036D230 *arg1, s32 arg2) {
     return fn_80362440(buf, 2, arg2);
 }
 
-s32 fn_8036D2D0(s32 arg0, S8036D230 *arg1, s32 arg2) {
-s32 fn_8036D230(S8036D230 *,S8036D230 *,s32);
-void fn_80371EA0(void *,s32,s32);
-f32 fn_80371EB4(void *);
-void fn_80371F58(void *,void *);
-s32 fn_80372F34(s32);
-f32 fn_8039DFA8(s32);
-f32 fn_8039DFF4(s32);
-s32 fn_80362950(void *);
-void fn_8039E338(s32,s32,void *);
-void fn_8039EA48(s32,s32,s32,s32,s32);
+s32 HyDrawArrow(s32 arg0, S8036D230 *arg1, s32 arg2) {
+s32 HyDrawLine(S8036D230 *,S8036D230 *,s32);
+void HyVecSub(void *,s32,s32);
+f32 HyVecLength(void *);
+void HyVecToAnglesV(void *,void *);
+s32 HyFrameAlloc(s32);
+f32 IzSinIdx(s32);
+f32 IzCosIdx(s32);
+s32 HyEnv_PushMatrix(void *);
+void IzMtx_CopyTranslate(s32,s32,void *);
+void IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
 s32 fn_803623E8(void *,s32,s32);
-void fn_80362968(void *);
-extern S80362BB0 *lbl_805709A0;
+void HyEnv_PopMatrix(void *);
+extern S80362BB0 *gHyCurrentEnv;
 extern const f32 lbl_8057570C;
 extern const f32 lbl_80575710;
 extern const f32 lbl_80575714;
@@ -200,16 +200,16 @@ T_fn_8036D2D0_p *p;
 s32 mat;
 s32 angle,i,ready;
 f32 negHeight,zero,y,height,radius,len;
-ctx=(void*)lbl_805709A0;
-ready=fn_8036D230((void*)arg0,arg1,arg2);
+ctx=(void*)gHyCurrentEnv;
+ready=HyDrawLine((void*)arg0,arg1,arg2);
 if(!ready) return ready;
 color=ctx->f120->f20;
-fn_80371EA0(delta,(s32)arg1,arg0);
-len=fn_80371EB4(delta);
+HyVecSub(delta,(s32)arg1,arg0);
+len=HyVecLength(delta);
 radius=lbl_8057570C*len;
 height=lbl_80575710*len;
-fn_80371F58(angles,delta);
-buf=(T_fn_8036D2D0_p *)fn_80372F34(0xA0);
+HyVecToAnglesV(angles,delta);
+buf=(T_fn_8036D2D0_p *)HyFrameAlloc(0xA0);
 if(!buf) return 0;
 negHeight=-height;
 zero=lbl_80575714;
@@ -219,8 +219,8 @@ p->f0=zero;
 p->f4=zero;
 p->f8=zero;
 p->fC=color;
-y=radius*fn_8039DFF4(angle);
-p->f10=radius*fn_8039DFA8(angle);
+y=radius*IzCosIdx(angle);
+p->f10=radius*IzSinIdx(angle);
 p->f14=y;
 p->f18=negHeight;
 p->f1C=color;
@@ -233,32 +233,32 @@ p->f10=buf->f10;
 p->f14=buf->f14;
 p->f18=buf->f18;
 p->f1C=buf->f1C;
-mat=fn_80362950(ctx);
-fn_8039E338(mat,mat,arg1);
-fn_8039EA48(mat,mat,angles[0],angles[1],angles[2]);
+mat=HyEnv_PushMatrix(ctx);
+IzMtx_CopyTranslate(mat,mat,arg1);
+IzMtx_CopyRotZYX(mat,mat,angles[0],angles[1],angles[2]);
 result=fn_803623E8(buf,10,arg2);
-fn_80362968(ctx);
+HyEnv_PopMatrix(ctx);
 if(result==0) return result;
 return 1;
 }
 
-void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
-    M2C_UNK fn_8036D2D0(s32, S8036D230 *, s32);
-    void fn_80371FB8(M2C_UNK *, s32, s32, f32);
+void HyDrawArrowDir(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
+    M2C_UNK HyDrawArrow(s32, S8036D230 *, s32);
+    void HyPointAlongDir(M2C_UNK *, s32, s32, f32);
     M2C_UNK sp8;
 
-    fn_80371FB8(&sp8, arg0, arg1, farg0);
-    fn_8036D2D0(arg0, (S8036D230 *)&sp8, arg2);
+    HyPointAlongDir(&sp8, arg0, arg1, farg0);
+    HyDrawArrow(arg0, (S8036D230 *)&sp8, arg2);
 }
 
-s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
-    s32 fn_80362950(void *);
-    void fn_80362968(void *);
-    void fn_80362BB0(void *);
-    s32 fn_8036D7F0(const f32 *, s32, s32);
-    void fn_8039E338(s32, s32, void *);
-    void fn_8039EA48(s32, s32, s32, s32, s32);
-    extern S80362BB0 *lbl_805709A0;
+s32 HyDrawAxes(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    s32 HyEnv_PushMatrix(void *);
+    void HyEnv_PopMatrix(void *);
+    void HyEnv_CommitAttr(void *);
+    s32 HyDrawCircle(const f32 *, s32, s32);
+    void IzMtx_CopyTranslate(s32, s32, void *);
+    void IzMtx_CopyRotZYX(s32, s32, s32, s32, s32);
+    extern S80362BB0 *gHyCurrentEnv;
     u32 colors[3];
     s32 results[3];
     s32 matrix, value, saved, x, y, z;
@@ -266,9 +266,9 @@ s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 *rp;
     S80362BB0 *ctx;
     s32 i;
-    ctx = (void *)lbl_805709A0;
+    ctx = (void *)gHyCurrentEnv;
     saved = ctx->f120->f20;
-    fn_8036D1E4(colors, (u32 *)arg2);
+    HyDrawAxes_GetColors(colors, (u32 *)arg2);
     cp = colors;
     rp = results;
     for (i = 0; i < 3; i++, cp++, rp++) {
@@ -277,41 +277,41 @@ s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
         case 1: x=0; y=0; z=0; break;
         case 2: x=0; y=0x4000; z=0; break;
         }
-        matrix=fn_80362950(ctx);
-        fn_8039E338(matrix,matrix,arg0);
-        fn_8039EA48(matrix,matrix,x,y,z);
+        matrix=HyEnv_PushMatrix(ctx);
+        IzMtx_CopyTranslate(matrix,matrix,arg0);
+        IzMtx_CopyRotZYX(matrix,matrix,x,y,z);
         value=*cp;
-        fn_80362BB0(ctx);
+        HyEnv_CommitAttr(ctx);
         ctx->f120->f20=value;
-        *rp=fn_8036D7F0((const f32 *)arg1,0x10,(s32)arg3);
-        fn_80362968(ctx);
+        *rp=HyDrawCircle((const f32 *)arg1,0x10,(s32)arg3);
+        HyEnv_PopMatrix(ctx);
     }
-    fn_80362BB0(ctx);
+    HyEnv_CommitAttr(ctx);
     ctx->f120->f20=saved;
     if(results[0] && results[1] && results[2]) return 1;
     return 0;
 }
 
-void fn_8036D658(void *arg0, void *arg1, void *arg2) {
-    M2C_UNK fn_8036D508(void *, void *, s32, void *);
-    fn_8036D508(arg0, arg1, 0, arg2);
+void HyDrawAxesDefault(void *arg0, void *arg1, void *arg2) {
+    M2C_UNK HyDrawAxes(void *, void *, s32, void *);
+    HyDrawAxes(arg0, arg1, 0, arg2);
 }
 
-s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2);
+s32 HyDrawCircle(const f32 *arg0, s32 arg1, s32 arg2);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-void fn_80371EA0(void *arg0, s32 arg1, s32 arg2);
+void HyVecSub(void *arg0, s32 arg1, s32 arg2);
 
-f32 fn_80371EB4(void *arg0);
+f32 HyVecLength(void *arg0);
 
-void fn_80371F58(void *arg0, void *arg1);
+void HyVecToAnglesV(void *arg0, void *arg1);
 
-void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0);
+void HyPointAlongDir(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0);
 
-s32 fn_80372F34(s32 arg0);
+s32 HyFrameAlloc(s32 arg0);
 
-s32 fn_80374E1C(s32 arg0, s32 arg1);
+s32 HyTexUnit_Load(s32 arg0, s32 arg1);
 
 #pragma push
 

@@ -11,8 +11,8 @@ typedef struct Str803BA740 {
 } Str803BA740;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EDC48: vtable lbl_803EDC48 (auto/text_800E15CC.c); ctor/dtor fn_800E15CC, fn_800E164C; alloc size 0x54; base Obj803DFE00 */
-typedef struct Obj803EDC48 {
+/* SysMcCheck: vtable SysMcCheck_vtbl (auto/text_800E15CC.c); ctor/dtor SysMcCheck_ctor, SysMcCheck_dtor; alloc size 0x54; base Obj803DFE00 */
+typedef struct SysMcCheck {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -33,7 +33,7 @@ typedef struct Obj803EDC48 {
     f32 f48;
     f32 f4C;
     f32 f50;
-} Obj803EDC48;
+} SysMcCheck;
 #include "cls/Obj803ED438.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -52,49 +52,49 @@ extern const Str803BA740 lbl_803BA740;
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803EDC48[];
+extern void *SysMcCheck_vtbl[];
 
-void *fn_800E164C(Obj803EDC48 *arg0, s32 arg1);
-void fn_800E1720(Obj803EDC48 *arg0);
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803EDC48[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800E164C, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800E1720, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
+void *SysMcCheck_dtor(SysMcCheck *arg0, s32 arg1);
+void SysMcCheck_Phase2Pre(SysMcCheck *arg0);
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SysMcCheck_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)SysMcCheck_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SysMcCheck_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
 extern const u8 lbl_805721B0[4] = { 0x10, 0x10, 0x00, 0x00 };
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-void fn_80011CE8(s32, f32);
+void GnkMsSetVoiceVolume(s32, f32);
 void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(void *, s32, f32);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 
-extern Obj803ED438_Ptmf lbl_803ECFAC;
+extern Obj803ED438_Ptmf SysOption_State1_pmf;
 
-s32 fn_800A6B60(void);
+s32 ScrSystem_Get(void);
 
 void fn_800BDB70(void);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 s32 fn_800BDBBC(void);
 
@@ -102,25 +102,25 @@ extern u8 lbl_803B9758[];
 
 extern const char lbl_803B9A80[];
 
-void * fn_800C83A8(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
+void * SysCaution_ctor(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 
-void fn_800C9F20(void *arg0, s32 arg1, s32 arg2);
+void SysCaution_ReqCmdPrint(void *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_800C9F70(s32 arg0);
+M2C_UNK SysCaution_ReqCmdClose(s32 arg0);
 
-s32 fn_800C9FA4(void *arg0);
+s32 SysCaution_GetResult(void *arg0);
 
 s32 fn_800D6754(void);
 
 s32 WPADProbe(s32, u32 *);
 
-s32 fn_80010EB0(void);
+s32 GnkGetMainHeap(void);
 
-void *fn_800E15CC(Obj803EDC48 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
+void *SysMcCheck_ctor(SysMcCheck *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = ((u8 *)lbl_803EDC48);
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = ((u8 *)SysMcCheck_vtbl);
     arg0->f34 = 0;
     arg0->f38 = arg2;
     arg0->f3C = 0;
@@ -133,14 +133,14 @@ void *fn_800E15CC(Obj803EDC48 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_800E164C(Obj803EDC48 *arg0, s32 arg1) {
+void *SysMcCheck_dtor(SysMcCheck *arg0, s32 arg1) {
 f32 value;
 Obj803DFE00V *obj;
 if(arg0 != NULL) {
-arg0->f10=((u8 *)lbl_803EDC48);
+arg0->f10=((u8 *)SysMcCheck_vtbl);
 if(arg0->f44!=NULL) {
-fn_80011CE8(0,arg0->f48);
-fn_80011CE8(1,arg0->f4C);
+GnkMsSetVoiceVolume(0,arg0->f48);
+GnkMsSetVoiceVolume(1,arg0->f4C);
 value=arg0->f50;
 SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0,value);
 obj=arg0->f44;
@@ -149,33 +149,33 @@ obj->m800074F8();
 arg0->f44=0;
 }
 }
-fn_80017824(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+GnkTask_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 }
 return arg0;
 }
 
-void fn_800E1720(Obj803EDC48 *arg0) {
-    s32 fn_80010EB0(void);
-    void fn_80011CAC(s32, s32);
-    void fn_80011CE8(s32, f32);
-    s32 fn_80011CF4(s32);
+void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
+    s32 GnkGetMainHeap(void);
+    void GnkMsPauseVoice(s32, s32);
+    void GnkMsSetVoiceVolume(s32, f32);
+    s32 GnkMsGetVoiceVolume(s32);
     void fn_80011D78(void);
     s32 fn_80011D88(s32);
     void fn_80011D94(void);
-    void fn_80011F84(s32);
-    void *fn_8001787C(s32);
+    void GnkMsPauseAllSounds(s32);
+    void *GnkTask_New(s32);
     u32 fn_800193C0(void);
-    void fn_80095BD4(s32, void *, s32);
-    void fn_80095C58(s32, void *, s32);
-    s32 fn_80095D08(void);
-    s32 fn_800A6B60(void);
+    void MrsUnitManager_PauseUnits(s32, void *, s32);
+    void MrsUnitManager_ResumeUnits(s32, void *, s32);
+    s32 MrsUnitManager_Get(void);
+    s32 ScrSystem_Get(void);
     void fn_800BDB70(void);
     s32 fn_800BDBBC(void);
-    void *fn_800C83A8(void *, s32, s32, s32, s32);
-    void fn_800C9F20(void *, s32, s32);
-    M2C_UNK fn_800C9F70(s32);
-    s32 fn_800C9FA4(void *);
+    void *SysCaution_ctor(void *, s32, s32, s32, s32);
+    void SysCaution_ReqCmdPrint(void *, s32, s32);
+    M2C_UNK SysCaution_ReqCmdClose(s32);
+    s32 SysCaution_GetResult(void *);
     s32 fn_800D6754(void);
     void fn_80202258(void);
     void fn_8020226C(void);
@@ -183,7 +183,7 @@ void fn_800E1720(Obj803EDC48 *arg0) {
     void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(void *, s32, f32);
     s32 WPADProbe(s32, u32 *);
 
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *gSlgRoot;
     extern const f64 lbl_805721B8;
     u32 sp8;
     s32 r;
@@ -214,10 +214,10 @@ void fn_800E1720(Obj803EDC48 *arg0) {
             p->m800074F8();
             arg0->f44 = 0;
         }
-        q = (Obj803DFE00V *)fn_8001787C(0xC8);
+        q = (Obj803DFE00V *)GnkTask_New(0xC8);
         p = q;
         if (q != NULL) {
-            p = (Obj803DFE00V *)fn_800C83A8(q, (s32) arg0, (s32) lbl_803BA740.s0, (s32) (lbl_803BA740.sF), fn_80010EB0());
+            p = (Obj803DFE00V *)SysCaution_ctor(q, (s32) arg0, (s32) lbl_803BA740.s0, (s32) (lbl_803BA740.sF), GnkGetMainHeap());
         }
         arg0->f44 = p;
         arg0->f34 = 3;
@@ -234,22 +234,22 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         switch ((u32) arg0->f38) {
         case 0:
             fn_80202258();
-            if (fn_80095D08() != 0) {
-                fn_80095BD4(fn_80095D08(), (void *)lbl_805721B0, 1);
+            if (MrsUnitManager_Get() != 0) {
+                MrsUnitManager_PauseUnits(MrsUnitManager_Get(), (void *)lbl_805721B0, 1);
             }
             break;
         case 1:
             fn_80202258();
-            p = (Obj803DFE00V *)lbl_8056FFC8->f5C;
+            p = (Obj803DFE00V *)gSlgRoot->f5C;
             if (p != NULL) p->f18 = p->f18 | 0x0EF08000;
-            p = (Obj803DFE00V *)lbl_8056FFC8->f64;
+            p = (Obj803DFE00V *)gSlgRoot->f64;
             if (p != NULL) p->f18 = p->f18 | 0x0EF08000;
-            p = (Obj803DFE00V *)fn_800A6B60();
+            p = (Obj803DFE00V *)ScrSystem_Get();
             p->f18 = p->f18 | 0x0EF08000;
             break;
         }
-        arg0->f48 = (f32) fn_80011CF4(0);
-        arg0->f4C = (f32) fn_80011CF4(1);
+        arg0->f48 = (f32) GnkMsGetVoiceVolume(0);
+        arg0->f4C = (f32) GnkMsGetVoiceVolume(1);
         ax = (AxManager *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         r = ax->mMasterVolume.mFrame;
         if (ax->mMasterVolume.mCounter >= r) {
@@ -258,19 +258,19 @@ void fn_800E1720(Obj803EDC48 *arg0) {
             f = ax->mMasterVolume.mOrigin + ((f32) ax->mMasterVolume.mCounter * (ax->mMasterVolume.mTarget - ax->mMasterVolume.mOrigin)) / (f32) r;
         }
         arg0->f50 = f;
-        fn_80011CE8(0, 0.0f);
-        fn_80011CE8(1, 0.0f);
+        GnkMsSetVoiceVolume(0, 0.0f);
+        GnkMsSetVoiceVolume(1, 0.0f);
         p = (Obj803DFE00V *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(p, 0x1E, 0.0f);
-        fn_80011CAC(0, 1);
-        fn_80011CAC(1, 1);
-        fn_80011F84(1);
-        fn_800C9F20(arg0->f44, 0, 0x5F);
+        GnkMsPauseVoice(0, 1);
+        GnkMsPauseVoice(1, 1);
+        GnkMsPauseAllSounds(1);
+        SysCaution_ReqCmdPrint(arg0->f44, 0, 0x5F);
         arg0->f34 = 4;
         break;
     case 4:
         p = arg0->f44;
-        if ((p->f4 & 0x80000000) || fn_800C9FA4(p) != 1) break;
+        if ((p->f4 & 0x80000000) || SysCaution_GetResult(p) != 1) break;
         if (fn_800D6754() != 0) {
             fp = (T_fn_800E1720_fp *)fn_800D6754();
             fp->f18 = fp->f18 & 0xF10F7FFF;
@@ -280,29 +280,29 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         switch ((u32) arg0->f38) {
         case 0:
             fn_8020226C();
-            if (fn_80095D08() != 0) {
-                fn_80095C58(fn_80095D08(), (void *)lbl_805721B0, 1);
+            if (MrsUnitManager_Get() != 0) {
+                MrsUnitManager_ResumeUnits(MrsUnitManager_Get(), (void *)lbl_805721B0, 1);
             }
             break;
         case 1:
             fn_8020226C();
-            p = (Obj803DFE00V *)lbl_8056FFC8->f5C;
+            p = (Obj803DFE00V *)gSlgRoot->f5C;
             if (p != NULL) p->f18 = p->f18 & 0xF10F7FFF;
-            p = (Obj803DFE00V *)lbl_8056FFC8->f64;
+            p = (Obj803DFE00V *)gSlgRoot->f64;
             if (p != NULL) p->f18 = p->f18 & 0xF10F7FFF;
-            p = (Obj803DFE00V *)fn_800A6B60();
+            p = (Obj803DFE00V *)ScrSystem_Get();
             p->f18 = p->f18 & 0xF10F7FFF;
             break;
         }
-        fn_80011CE8(0, arg0->f48);
-        fn_80011CE8(1, arg0->f4C);
+        GnkMsSetVoiceVolume(0, arg0->f48);
+        GnkMsSetVoiceVolume(1, arg0->f4C);
         f31 = arg0->f50;
         p = (Obj803DFE00V *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(p, 0, f31);
-        fn_80011CAC(0, 0);
-        fn_80011CAC(1, 0);
-        fn_80011F84(0);
-        fn_800C9F70((s32) arg0->f44);
+        GnkMsPauseVoice(0, 0);
+        GnkMsPauseVoice(1, 0);
+        GnkMsPauseAllSounds(0);
+        SysCaution_ReqCmdClose((s32) arg0->f44);
         arg0->f3C = 0;
         arg0->f34 = 5;
         break;

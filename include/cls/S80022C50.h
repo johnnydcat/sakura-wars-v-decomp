@@ -1,6 +1,6 @@
 #ifndef CLS_S80022C50_H
 #define CLS_S80022C50_H
-/* S80022C50: first parameter of fn_80022C50 */
+/* S80022C50: first parameter of AbkAction_RunDraw */
 #define S80022C50_MEMBERS \
     u8 p0[0xC]; \
     s32 *fC; \

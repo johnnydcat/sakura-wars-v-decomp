@@ -1,6 +1,6 @@
 #ifndef CLS_S800951E0_H
 #define CLS_S800951E0_H
-/* S800951E0: first parameter of fn_800951E0 */
+/* S800951E0: first parameter of MrsUnit_AttachMessage */
 #define S800951E0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

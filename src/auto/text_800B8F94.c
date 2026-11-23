@@ -2,15 +2,15 @@
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj803EC724.h"
-#include "cls/Obj803EC450.h"
+#include "cls/GnuTextBuf.h"
+#include "cls/GnuParts.h"
 typedef struct StrPool_803B9640 { char s0[23]; char s17[25]; char s30[16]; char s40[15]; char s4F[33]; char s70[56]; } StrPool_803B9640;
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EC724: object behind fn_800BC29C:arg0 (inferred from its accesses, s51) */
+/* GnuTextBuf: object behind GnuTextBuf_SetText:arg0 (inferred from its accesses, s51) */
 /* S800B9470: first parameter of fn_800B9470 */
 #define S800B9470_MEMBERS \
     u8 p0[0x1610]; \
-    Obj803EC724 *f1610;
+    GnuTextBuf *f1610;
 typedef struct S800B9470 { S800B9470_MEMBERS } S800B9470;
 /* S800B95D0: first parameter of fn_800B95D0 */
 #define S800B95D0_MEMBERS \
@@ -35,7 +35,7 @@ typedef struct Node800BC238 {
     u8 p0[0x110]; \
     Node800BC238 *f110;
 typedef struct S800BC238 { S800BC238_MEMBERS } S800BC238;
-/* T_fn_800B95F0_entry: one of the 125 0x2C-byte glyph-style cache entries of Obj803EC750 (0x1C-byte key, hash, use count, list links) */
+/* T_fn_800B95F0_entry: one of the 125 0x2C-byte glyph-style cache entries of GnuText (0x1C-byte key, hash, use count, list links) */
 #define T_fn_800B95F0_entry_MEMBERS \
     u8 f0[0x1C]; \
     u16 f1C; \
@@ -44,8 +44,8 @@ typedef struct S800BC238 { S800BC238_MEMBERS } S800BC238;
     struct T_fn_800B95F0_entry *f24; \
     struct T_fn_800B95F0_entry *f28;
 struct T_fn_800B95F0_entry { T_fn_800B95F0_entry_MEMBERS };
-/* Obj803EC750: vtable lbl_803EC750 (auto/text_800B8F94.c); ctor/dtor fn_800B8F94, fn_800B93D0; alloc size 0x1614; base Obj803DFE00 */
-typedef struct Obj803EC750 {
+/* GnuText: vtable GnuText_vtbl (auto/text_800B8F94.c); ctor/dtor GnuText_ctor, GnuText_dtor; alloc size 0x1614; base Obj803DFE00 */
+typedef struct GnuText {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -66,9 +66,9 @@ typedef struct Obj803EC750 {
     void *f1604;
     struct T_fn_800B95F0_entry *f1608;
     struct T_fn_800B95F0_entry *f160C;
-    Obj803EC724 *f1610;
-} Obj803EC750;
-/* Obj80438AF8: vtable lbl_80438AF8 (Izumi/text_80363E1C.c); ctor/dtor fn_80363FCC, fn_80364164; alloc size 0xE60; base Obj803DF4E0 */
+    GnuTextBuf *f1610;
+} GnuText;
+/* HyFont: vtable HyFont_vtbl (Izumi/text_80363E1C.c); ctor/dtor HyFont_ctor, HyFont_dtor; alloc size 0xE60; base Obj803DF4E0 */
 #define Obj80438AF8_MEMBERS \
     Obj803DF4E0_MEMBERS \
     u8 p80[0xD14]; \
@@ -110,7 +110,7 @@ typedef struct Obj803EC750 {
     u16 fE56; \
     f32 fE58; \
     f32 fE5C;
-typedef struct Obj80438AF8 { Obj80438AF8_MEMBERS } Obj80438AF8;
+typedef struct HyFont { Obj80438AF8_MEMBERS } HyFont;
 /* S800B94D8_2: pointer type inferred from use (tinf): fn_800B94D8:arg0 */
 #define S800B94D8_2_MEMBERS \
     u8 p0[0x1610]; \
@@ -120,7 +120,7 @@ typedef struct S800B94D8_2 { S800B94D8_2_MEMBERS } S800B94D8_2;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct S800BC1CC_f110 S800BC1CC_f110;
 typedef struct T_fn_800B8F94_base T_fn_800B8F94_base;
-typedef struct Obj803EC730 Obj803EC730;
+typedef struct GnuTextParts GnuTextParts;
 typedef struct T_fn_800B95F0_entry T_fn_800B95F0_entry;
 typedef struct T_fn_800B9988_ptr T_fn_800B9988_ptr;
 typedef struct T_fn_800BBE84_var_r4 T_fn_800BBE84_var_r4;
@@ -201,7 +201,7 @@ extern const Outline803B9588 lbl_803B9588;
 extern const u32 lbl_803B95BC[];
 extern const StrPool_803B9640 lbl_803B9640;
 
-void fn_8037D0E8();
+void IzFree();
 
 
 
@@ -225,9 +225,9 @@ static inline u16 ConvertKana_BAA9C(u8 c) {
 }
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct Transform7230 {
 u8 pad[0x44];
@@ -244,12 +244,12 @@ typedef u8 BB714Arg;
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 M2C_UNK fn_800179FC(s32, void *, ...);
 
@@ -259,9 +259,9 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
@@ -273,11 +273,11 @@ s32 fn_800B0A58(void *arg0, u32 arg1, s32 arg2, s32 arg3);
 
 f32 fn_800B0ADC(void *arg0, u32 arg1, s32 arg2, f32 arg3);
 
-M2C_UNK fn_800B694C(void *arg0);
+M2C_UNK GnuParts_ctor(void *arg0);
 
-void fn_800B7230(Transform7230 *arg0);
+void GnuParts_CalcMatrix(Transform7230 *arg0);
 
-void fn_800B74E0(void *arg0, void *arg1);
+void GnuParts_ResetState(void *arg0, void *arg1);
 
 s32 fn_800B7520(void);
 
@@ -285,46 +285,46 @@ s32 fn_800B7528(void *arg0, s32 arg1, u32 arg2);
 
 s32 fn_800B7538(void);
 
-s32 fn_800B8F94(Obj803EC750 *arg0, s32 arg1) {
-M2C_UNK fn_800177E8(void *,s32);
-s32 fn_8000F660(u32);
+s32 GnuText_ctor(GnuText *arg0, s32 arg1) {
+M2C_UNK GnkTask_ctor2(void *,s32);
+s32 GnkMemMapGetAddr(u32);
 u32 fn_8037EF34(u32);
-void *fn_80363E1C(void*,void*,void*,void*,void*);
-void *fn_80363EEC(void *);
-void fn_8036491C(void *,s32);
-extern void *lbl_803EC750[14];
+void *HyFont_Create(void*,void*,void*,void*,void*);
+void *HyFont_Get(void *);
+void HyFont_SetPalette(void *,s32);
+extern void *GnuText_vtbl[14];
 
-extern struct Obj803EC750 *lbl_8056FE78;
-Obj803EC730 *a; Obj803EC730 *b;
+extern struct GnuText *lbl_8056FE78;
+GnuTextParts *a; GnuTextParts *b;
 struct { u32 v; } sig;
-Obj803EC730 *c;
+GnuTextParts *c;
 struct { u32 v; } magic;
-Obj803EC730 *d; u8 *e; T_fn_800B8F94_base *base;
+GnuTextParts *d; u8 *e; T_fn_800B8F94_base *base;
 void *font;
 u32 offset, size;
 int i;
-fn_800177E8(arg0,arg1);
-arg0->f10=lbl_803EC750;
+GnkTask_ctor2(arg0,arg1);
+arg0->f10=GnuText_vtbl;
 if(!lbl_8056FE78)lbl_8056FE78=arg0;
 arg0->f0 = 0x4D585447;
 arg0->f1610=0;
-sig.v=*(u32*)fn_8000F660(5);
+sig.v=*(u32*)GnkMemMapGetAddr(5);
 if(sig.v!=fn_8037EF34(0x53464E54)) {fn_800179FC((s32)arg0,(void*)lbl_803B9640.s0);goto error;}
-base=(T_fn_800B8F94_base *)fn_8000F660(5);
-a=(Obj803EC730 *)((u8 *)base+Swap32_B071C(base->f8));
+base=(T_fn_800B8F94_base *)GnkMemMapGetAddr(5);
+a=(GnuTextParts *)((u8 *)base+Swap32_B071C(base->f8));
 offset=a->f4; size=a->f8;
-b=(Obj803EC730 *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)a));
+b=(GnuTextParts *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)a));
 offset=b->f4; size=b->f8;
-c=(Obj803EC730 *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)b));
+c=(GnuTextParts *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)b));
 offset=c->f4; size=c->f8;
-d=(Obj803EC730 *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)c));
+d=(GnuTextParts *)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)c));
 offset=d->f4; size=d->f8;
 e=(u8*)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)d));
 magic.v=*(u32*)e;
 if(magic.v!=fn_8037EF34(0x48465052))e=0;
-font=fn_80363E1C(a,b,c,d,e);
+font=HyFont_Create(a,b,c,d,e);
 if(!font){fn_800179FC((s32)arg0,(void*)(lbl_803B9640.s17));goto error;}
-fn_8036491C(fn_80363EEC(font),7);
+HyFont_SetPalette(HyFont_Get(font),7);
 arg0->f34[0].f28=0;
 arg0->f34[0].f24=&arg0->f34[1];
 arg0->f34[0].f20=0;
@@ -348,32 +348,32 @@ arg0->f4=(arg0->f4&0x7fffffff)|0x40000000;
 return (s32)arg0;
 }
 
-void *fn_800B93D0(Obj803EC750 *arg0, s32 arg1) {
-    M2C_UNK fn_80363EA0(void);
-    extern void *lbl_803EC750[14];
+void *GnuText_dtor(GnuText *arg0, s32 arg1) {
+    M2C_UNK HyFont_Destroy(void);
+    extern void *GnuText_vtbl[14];
 
-    extern struct Obj803EC750 *lbl_8056FE78;
+    extern struct GnuText *lbl_8056FE78;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EC750;
+        arg0->f10 = GnuText_vtbl;
         if (((s32)arg0->f1608) != 0) {
             fn_800179FC((s32) arg0, (void *) (lbl_803B9640.s30));
         }
         if ((u32) lbl_8056FE78 == (u32) arg0) {
             lbl_8056FE78 = NULL;
         }
-        fn_80363EA0();
-        fn_80017824(arg0, 0);
+        HyFont_Destroy();
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800B9470(S800B9470 *arg0, Obj803EC724 *arg1) {
+void fn_800B9470(S800B9470 *arg0, GnuTextBuf *arg1) {
     void fn_800B94D8();
-    Obj803EC724 *temp_r0;
+    GnuTextBuf *temp_r0;
 
     fn_800B94D8();
     temp_r0 = arg0->f1610;
@@ -416,12 +416,12 @@ void fn_800B94D8(S800B94D8_2 *arg0, void *arg1) {
     node->prev = NULL;
 }
 
-void fn_800B9538(Obj803EC750 *arg0) {
-    volatile Obj803EC750 *va = arg0;
-    void fn_800BB8A8(Obj803EC724 *);
-    M2C_UNK fn_800BBCE0(Obj803EC724 *);
-    M2C_UNK fn_80363EF4();
-    Obj803EC724 *var_r31;
+void fn_800B9538(GnuText *arg0) {
+    volatile GnuText *va = arg0;
+    void fn_800BB8A8(GnuTextBuf *);
+    M2C_UNK fn_800BBCE0(GnuTextBuf *);
+    M2C_UNK HyFont_Reload();
+    GnuTextBuf *var_r31;
 
     var_r31 = ((void*)arg0->f1610);
     if (va->f4 & 0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -431,7 +431,7 @@ void fn_800B9538(Obj803EC750 *arg0) {
             fn_800BBCE0(var_r31);
             var_r31 = var_r31->f5C;
         }
-        fn_80363EF4();
+        HyFont_Reload();
         arg0->f4 |= 0x4000;
     } else {
         while (var_r31 != NULL) {
@@ -443,18 +443,18 @@ void fn_800B9538(Obj803EC750 *arg0) {
 
 void fn_800B95D0(S800B95D0 *arg0) {
     volatile S800B95D0 *va = arg0;
-    M2C_UNK fn_80363F2C();
+    M2C_UNK HyFont_NextFrame();
 
     if (va->f4 & 0x4000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 &= ~0x4000;
-        fn_80363F2C();
+        HyFont_NextFrame();
     }
 }
 
-s8 fn_800B95F0(Obj803EC750 *arg0, UnkBB714 *arg1, u8 arg2) {
-u16 fn_800B97C4(Obj803EC750 *,u16*);
+s8 GnuText_AddTextInfo(GnuText *arg0, UnkBB714 *arg1, u8 arg2) {
+u16 fn_800B97C4(GnuText *,u16*);
 s32 memcmp(void*,s32,s32);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 M2C_UNK fn_800179FC(s32,void*,...);
 
 T_fn_800B95F0_entry *entry;
@@ -474,14 +474,14 @@ arg0->f160C=entry->f24;
 entry->f24=arg0->f1608;
 if(arg0->f1608) arg0->f1608->f28=entry;
 arg0->f1608=entry;
-fn_8037EDD0((s32)entry,(s32)arg1,0x1C);
+IzMemCopy((s32)entry,(s32)arg1,0x1C);
 entry->f20=1;
 entry->f1C=hash;
 entry->f1E=1;
 return (s8)(((u32)entry-(u32)&arg0->f34[0])/sizeof(arg0->f34[0]));
 }
 
-void fn_800B972C(Obj803EC750 *arg0, s8 arg1) {
+void fn_800B972C(GnuText *arg0, s8 arg1) {
     T_fn_800B95F0_entry *node = &arg0->f34[arg1];
     T_fn_800B95F0_entry *head;
 
@@ -509,8 +509,8 @@ s32 fn_800B97B0(s32 arg0, s8 arg1) {
     return arg0 + (arg1 * 0x2C) + 0x34;
 }
 
-u16 fn_800B97C4(Obj803EC750 *arg0, u16 *arg1);
-u16 fn_800B97C4(Obj803EC750 *arg0, u16 *arg1) {
+u16 fn_800B97C4(GnuText *arg0, u16 *arg1);
+u16 fn_800B97C4(GnuText *arg0, u16 *arg1) {
     u32 hash;
     s32 i;
 
@@ -523,18 +523,18 @@ u16 fn_800B97C4(Obj803EC750 *arg0, u16 *arg1) {
     return hash;
 }
 
-M2C_UNK fn_800B9868(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
-    void fn_800B9AD4(Obj803EC724 *, s32, s32);
-    void fn_800B9470(S800B9470 *, Obj803EC724 *);
-    extern void *lbl_803EC724[];
+M2C_UNK GnuTextBuf_ctor(GnuTextBuf *arg0, s32 arg1, s32 arg2) {
+    void fn_800B9AD4(GnuTextBuf *, s32, s32);
+    void fn_800B9470(S800B9470 *, GnuTextBuf *);
+    extern void *GnuTextBuf_vtbl[];
 
-    extern struct Obj803EC750 *lbl_8056FE78;
+    extern struct GnuText *lbl_8056FE78;
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_803EC724;
+    arg0->f10 = GnuTextBuf_vtbl;
     arg0->f1C = arg1;
     arg0->f20 = arg2;
     arg0->f90 = 0;
@@ -571,50 +571,50 @@ M2C_UNK fn_800B9868(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
     arg0->f18 = 0;
     fn_800B9AD4(arg0, arg1, arg2);
     if (lbl_8056FE78 != 0) {
-        fn_800B9470((void *) lbl_8056FE78, (Obj803EC724 *)arg0);
+        fn_800B9470((void *) lbl_8056FE78, (GnuTextBuf *)arg0);
     }
     arg0->f0 = 0x54584554;
     return (M2C_UNK) arg0;
 }
 
-void *fn_800B9988(Obj803EC724 *arg0,s32 arg1) {
-void fn_8037D0E8(void *,s32);
-M2C_UNK fn_8000D810(void *);
-M2C_UNK fn_8000D82C(s32);
+void *GnuTextBuf_dtor(GnuTextBuf *arg0,s32 arg1) {
+void IzFree(void *,s32);
+M2C_UNK GnkDelete(void *);
+M2C_UNK GnkDeleteArray(s32);
 void fn_800BC238(void *,void *);
-extern void *lbl_803EC724[]; extern u8 lbl_803DF4E0[];
-extern struct Obj803EC750 *lbl_8056FE78;
+extern void *GnuTextBuf_vtbl[]; extern u8 IzBase_vtbl[];
+extern struct GnuText *lbl_8056FE78;
 s32 count,i;
 s8 value;
 struct {u8 pad[0x90]; void *ref;} *self=(void *)arg0;
 if(arg0) {
-arg0->f10=lbl_803EC724;
+arg0->f10=GnuTextBuf_vtbl;
 if(arg0->f14) {
 count=(arg0->f1C+1)*arg0->f20;
 for(i=0;i<count;i++) {
 value=arg0->f14[i].f1;
 if(value>=0) fn_800B972C((void *)lbl_8056FE78,value);
 }
-if(arg0->f14) {fn_8000D82C(((s32)arg0->f14)); arg0->f14=NULL;}
+if(arg0->f14) {GnkDeleteArray(((s32)arg0->f14)); arg0->f14=NULL;}
 }
-if(arg0->f18) {fn_8000D82C(((s32)arg0->f18)); arg0->f18=NULL;}
+if(arg0->f18) {GnkDeleteArray(((s32)arg0->f18)); arg0->f18=NULL;}
 if(lbl_8056FE78) fn_800B94D8((void *)lbl_8056FE78,arg0);
 if(arg0->f68) fn_800BC238((void *)arg0->f68,arg0);
 if(&self->ref != NULL) {
 T_fn_800B9988_ptr *ptr =self->ref;
-if(ptr && --ptr->f8==0) fn_8037D0E8(ptr,0);
+if(ptr && --ptr->f8==0) IzFree(ptr,0);
 }
-if(arg0) {arg0->f10=lbl_803DF4E0; arg0->f0=0x44414544;}
-if(arg1>0) fn_8000D810(arg0);
+if(arg0) {arg0->f10=IzBase_vtbl; arg0->f0=0x44414544;}
+if(arg1>0) GnkDelete(arg0);
 }
 return arg0;
 }
 
-void fn_800B9AD4(Obj803EC724 *arg0, s32 arg1, s32 arg2);
-void fn_800B9AD4(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
-    extern struct Obj803EC750 *lbl_8056FE78;
-    s32 fn_8000D7B8(s32);
-    void fn_800BB828(Obj803EC724 *, Obj803EC724_line *, s32);
+void fn_800B9AD4(GnuTextBuf *arg0, s32 arg1, s32 arg2);
+void fn_800B9AD4(GnuTextBuf *arg0, s32 arg1, s32 arg2) {
+    extern struct GnuText *lbl_8056FE78;
+    s32 GnkNewArray(s32);
+    void fn_800BB828(GnuTextBuf *, GnuTextBuf_line *, s32);
     s32 i;
     s32 k;
     s32 n;
@@ -633,18 +633,18 @@ void fn_800B9AD4(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
             i++;
         }
         if (arg0->f14 != NULL) {
-            fn_8000D82C(((s32)arg0->f14));
+            GnkDeleteArray(((s32)arg0->f14));
             arg0->f14 = 0;
         }
     }
     if (((s32)arg0->f18) != 0) {
-        fn_8000D82C(((s32)arg0->f18));
+        GnkDeleteArray(((s32)arg0->f18));
         arg0->f18 = 0;
     }
     arg0->f1C = arg1;
     arg0->f20 = arg2;
-    arg0->f14 = (Obj803EC724_cell *)fn_8000D7B8((arg1 + 1) * arg2 * 2);
-    arg0->f18 = (Obj803EC724_line *)fn_8000D7B8(arg0->f20 * 0x18);
+    arg0->f14 = (GnuTextBuf_cell *)GnkNewArray((arg1 + 1) * arg2 * 2);
+    arg0->f18 = (GnuTextBuf_line *)GnkNewArray(arg0->f20 * 0x18);
     k = 0;
     while (k < arg0->f20) {
         src = ((s32)arg0->f14);
@@ -660,9 +660,9 @@ void fn_800B9AD4(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
     arg0->f88 = 0;
 }
 
-void fn_800B9C4C(Obj803EC724 *arg0) {
-    f32 fn_800BB714(Obj803EC724 *, u8 *, BB714Arg, s32, s32);
-    Obj803EC724_line *temp_r4;
+void GnuTextBuf_Clear(GnuTextBuf *arg0) {
+    f32 fn_800BB714(GnuTextBuf *, u8 *, BB714Arg, s32, s32);
+    GnuTextBuf_line *temp_r4;
 
     temp_r4 = arg0->f18;
     if (temp_r4 != NULL) {
@@ -678,16 +678,16 @@ void fn_800B9C4C(Obj803EC724 *arg0) {
     }
 }
 
-void fn_800B9CC8(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    extern struct Obj803EC750 *lbl_8056FE78;
+void fn_800B9CC8(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    extern struct GnuText *lbl_8056FE78;
     UnkBB714 buf;
     s32 x;
     s32 rowOff;
     s32 xEnd;
     s32 yEnd;
-    Obj803EC724_cell *cell;
+    GnuTextBuf_cell *cell;
     s32 y;
-    Obj803EC724_cell *rowPtr;
+    GnuTextBuf_cell *rowPtr;
     s32 col;
     s32 type;
     s32 var_r6, var_r7, var_r0, var_r5;
@@ -713,21 +713,21 @@ void fn_800B9CC8(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     yEnd = y + var_r7;
     for (; y < yEnd; rowOff += 0x18, y++) {
         {
-        Obj803EC724_line *vObj803EC724_line = (Obj803EC724_line *)((u8 *)arg0->f18 + rowOff);
+        GnuTextBuf_line *vObj803EC724_line = (GnuTextBuf_line *)((u8 *)arg0->f18 + rowOff);
         rowPtr = vObj803EC724_line->f0_c;
         }
         for (col = x; col < xEnd; col++) {
             cell = &rowPtr[col];
             type = CharType_BB44C(cell->f0);
             if (type != 3) {
-                fn_8037EDD0((s32) &buf, fn_800B97B0((s32)lbl_8056FE78, (s8) cell->f1), 0x1C);
+                IzMemCopy((s32) &buf, fn_800B97B0((s32)lbl_8056FE78, (s8) cell->f1), 0x1C);
                 fn_800B972C((void *) lbl_8056FE78, (s8) cell->f1);
                 if (arg6 != 0) {
                     buf.unk18 = arg5;
                 } else {
                     buf.unkC = arg5;
                 }
-                cell->f1 = ((s8 (*)(void *, UnkBB714 *)) fn_800B95F0)((void *) lbl_8056FE78, &buf);
+                cell->f1 = ((s8 (*)(void *, UnkBB714 *)) GnuText_AddTextInfo)((void *) lbl_8056FE78, &buf);
                 if (type == 1) {
                     col++;
                 }
@@ -736,12 +736,12 @@ void fn_800B9CC8(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     }
 }
 
-f32 fn_800B9EA0(Obj803EC724 *arg0) {
+f32 fn_800B9EA0(GnuTextBuf *arg0) {
 
 s32 i;
 f32 sum=0.0f;
 for(i=0;i<arg0->f84;i++) {
-Obj803EC724_line *p =&arg0->f18[i];
+GnuTextBuf_line *p =&arg0->f18[i];
 sum+=p->f8+p->f4;
 }
 if(arg0->f88>0) return sum+arg0->f18[arg0->f84].f8;
@@ -749,14 +749,14 @@ if(i>0) return sum-arg0->f18[(u32)(i-1)].f4;
 return sum;
 }
 
-M2C_UNK fn_800BA014(Obj803EC724 *arg0) {
-    s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8000D82C(s32);
-    s32 fn_800BA140(Obj803EC724 *, s32, s32, s32, s32 *);
-    M2C_UNK fn_8036E2B0();
-    M2C_UNK fn_8036E3A4();
+M2C_UNK fn_800BA014(GnuTextBuf *arg0) {
+    s32 GnkNewArray(s32);
+    M2C_UNK GnkDeleteArray(s32);
+    s32 GnuText_DrawText(GnuTextBuf *, s32, s32, s32, s32 *);
+    M2C_UNK HyPrim_Begin();
+    M2C_UNK HyPrim_End();
     s32 fn_8036E4CC(s32, u32);
-    M2C_UNK fn_8036E564(s32);
+    M2C_UNK HyPrim_SetTexture(s32);
     M2C_UNK fn_8036E6F8(s32, s32, s32);
     s32 var_r31;
     s32 var_r30;
@@ -776,45 +776,45 @@ M2C_UNK fn_800BA014(Obj803EC724 *arg0) {
         var_r31 = temp_r0 * 4;
     }
     if (var_r31 != 0) {
-        var_r30 = fn_8000D7B8(var_r31 * 0x18);
+        var_r30 = GnkNewArray(var_r31 * 0x18);
         var_r29 = 1;
     } else {
         var_r30 = 0;
         var_r29 = 0;
     }
     sp8 = 0;
-    fn_8036E2B0();
+    HyPrim_Begin();
     fn_8036E4CC(3, 1);
-    temp_r3 = fn_800BA140(arg0, 0, var_r30, var_r31, &sp8);
+    temp_r3 = GnuText_DrawText(arg0, 0, var_r30, var_r31, &sp8);
     if (temp_r3 > 0 && sp8 != 0) {
-        fn_8036E564(sp8);
+        HyPrim_SetTexture(sp8);
         fn_8036E6F8(var_r30, temp_r3, 4);
     }
     sp8 = 0;
-    var_r31 = fn_800BA140(arg0, 1, var_r30, var_r31, &sp8);
+    var_r31 = GnuText_DrawText(arg0, 1, var_r30, var_r31, &sp8);
     if (var_r31 > 0 && sp8 != 0) {
-        fn_8036E564(sp8);
+        HyPrim_SetTexture(sp8);
         fn_8036E6F8(var_r30, var_r31, 4);
     }
-    fn_8036E3A4();
+    HyPrim_End();
     if (var_r29 != 0) {
-        fn_8000D82C(var_r30);
+        GnkDeleteArray(var_r30);
     }
 }
 
-s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
+s32 GnuText_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 /* one glyph quad of the vertex output (4 vertices of 0x18 bytes) */
 typedef struct GlyphQuad800BA7E8 { u8 v[4][0x18]; } GlyphQuad800BA7E8;
-s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+s32 GnuText_DrawText(GnuTextBuf *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+    M2C_UNK GnkErrorf(char *, ...);
     s32 fn_800B97B0(s32, s8);
-    s32 fn_800BA7E8(Obj803EC724 *, T_fn_800BA140_arg2 *, u32, f32, f32, f32, f32, f32, f32, f32, f32);
-    f32 fn_800BB44C(Obj803EC724 *, u8 **);
-    void *fn_80363EEC();
-    s32 fn_80365764(void *, f32 *, u32);
-    s32 fn_803658C4(void *, f32 *, u32);
+    s32 fn_800BA7E8(GnuTextBuf *, T_fn_800BA140_arg2 *, u32, f32, f32, f32, f32, f32, f32, f32, f32);
+    f32 fn_800BB44C(GnuTextBuf *, u8 **);
+    void *HyFont_Get();
+    s32 HyFont_GetAsciiUV(void *, f32 *, u32);
+    s32 HyFont_GetKanjiUV(void *, f32 *, u32);
 
-    extern struct Obj803EC750 *lbl_8056FE78;
+    extern struct GnuText *lbl_8056FE78;
 
     f32 lineHeight;
     f32 advance;
@@ -831,7 +831,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     u8 *tp;
     u32 color;
     s32 count;
-    Obj803EC724_line *entry;
+    GnuTextBuf_line *entry;
     s32 i;
     T_fn_800BB44C_glyph *glyph;
     s32 alpha;
@@ -839,7 +839,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 col;
     s32 row;
 
-    if (fn_80363EEC() == 0) {
+    if (HyFont_Get() == 0) {
         return 0;
     }
     if (arg0->f18 == 0) {
@@ -903,15 +903,15 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             }
             if (type == arg1) {
                 if (arg1 == 0) {
-                    t = fn_80365764(fn_80363EEC(), sp8, (u8) c);
+                    t = HyFont_GetAsciiUV(HyFont_Get(), sp8, (u8) c);
                 } else {
-                    t = fn_803658C4(fn_80363EEC(), sp8, (u16) ((p[2] & ~0xFF00) | ((c << 8) & 0xFF00)));
+                    t = HyFont_GetKanjiUV(HyFont_Get(), sp8, (u16) ((p[2] & ~0xFF00) | ((c << 8) & 0xFF00)));
                 }
                 if (t != 0) {
                     if (*arg4 == 0) {
                         *arg4 = t;
                     } else if ((u32) *arg4 != (u32) t) {
-                        fn_8000ED4C((char *) (lbl_803B9640.s4F));
+                        GnkErrorf((char *) (lbl_803B9640.s4F));
                         return count;
                     }
                     if (arg0->f4 & 0x8000) {
@@ -938,7 +938,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                             for (row = 0; row < 3; row++) {
                                 if (tbl[col + row * 3 + 1] != 0) {
                                     if (count + 4 > arg3) {
-                                        fn_8000ED4C((char *) (lbl_803B9640.s70));
+                                        GnkErrorf((char *) (lbl_803B9640.s70));
                                         return count;
                                     }
                                     if (arg0->f4 & 0x8000) {
@@ -964,7 +964,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                         }
                     }
                     if (count + 4 > arg3) {
-                        fn_8000ED4C((char *) (lbl_803B9640.s70));
+                        GnkErrorf((char *) (lbl_803B9640.s70));
                         return count;
                     }
                     if (arg0->f4 & 0x8000) {
@@ -1006,12 +1006,12 @@ done:
     return count;
 }
 
-void fn_800BA7A4(Obj803EC750 *arg0) {
+void fn_800BA7A4(GnuText *arg0) {
     arg0->f4 = (s32) (arg0->f4 | 0x40);
 }
 
-void fn_800BA7B4(Obj803EC750 *arg0) {
-    extern struct Obj803EC750 *lbl_8056FE78;
+void fn_800BA7B4(GnuText *arg0) {
+    extern struct GnuText *lbl_8056FE78;
 
     if (arg0->f4 & 0x40) {
         if (lbl_8056FE78 != 0) {
@@ -1021,8 +1021,8 @@ void fn_800BA7B4(Obj803EC750 *arg0) {
     }
 }
 
-s32 fn_800BA7E8(Obj803EC724 *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1);
-s32 fn_800BA7E8(Obj803EC724 *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
+s32 fn_800BA7E8(GnuTextBuf *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1);
+s32 fn_800BA7E8(GnuTextBuf *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f32 u0, f32 v0, f32 u1, f32 v1) {
     
     u32 v;
     f32 dx, dy;
@@ -1122,23 +1122,23 @@ s32 fn_800BA7E8(Obj803EC724 *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f
     return 1;
 }
 
-u8 *fn_800BAA9C(Obj803EC724 *arg0, u8 *arg1) {
-    void fn_800BB80C(Obj803EC724 *,Obj803EC724_line *);
+u8 *fn_800BAA9C(GnuTextBuf *arg0, u8 *arg1) {
+    void fn_800BB80C(GnuTextBuf *,GnuTextBuf_line *);
     void fn_800BBD30();
-    f32 fn_800BB714(Obj803EC724 *,u8*,BB714Arg,s32,s32);
-    s32 fn_800BBC18(Obj803EC724 *,u8**,f32*);
-    s32 fn_800BBC7C(Obj803EC724 *,u8**,s32*);
-    void fn_800BBAA4(Obj803EC724 *,f32);
-    void fn_800BBAC0(Obj803EC724 *,s32);
-    void fn_800BBADC(Obj803EC724 *,f32);
-    void fn_800B972C(Obj803EC750 *,s8);
-    s8 fn_800B95F0(Obj803EC750 *,UnkBB714*,u8);
-    M2C_UNK fn_8037EEDC(s32,u8,s32);
-    extern struct Obj803EC750 *lbl_8056FE78;
+    f32 fn_800BB714(GnuTextBuf *,u8*,BB714Arg,s32,s32);
+    s32 fn_800BBC18(GnuTextBuf *,u8**,f32*);
+    s32 fn_800BBC7C(GnuTextBuf *,u8**,s32*);
+    void fn_800BBAA4(GnuTextBuf *,f32);
+    void fn_800BBAC0(GnuTextBuf *,s32);
+    void fn_800BBADC(GnuTextBuf *,f32);
+    void fn_800B972C(GnuText *,s8);
+    s8 GnuText_AddTextInfo(GnuText *,UnkBB714*,u8);
+    M2C_UNK IzMemSet(s32,u8,s32);
+    extern struct GnuText *lbl_8056FE78;
     extern u8 *lbl_8056F4A8;
 
     u8 *p;
-    Obj803EC724_line *line;
+    GnuTextBuf_line *line;
     u8 *cur;
     u8 c;
     u32 v;
@@ -1171,12 +1171,12 @@ loop:
         c=*p;
         switch(c) {
         case '/':case '@':goto charpath;
-        case 'X':case 'x':fn_800B9C4C(arg0);p++;goto loop;
+        case 'X':case 'x':GnuTextBuf_Clear(arg0);p++;goto loop;
         case 'N':case 'n':fn_800BBD30((s32)arg0);p++;goto loop;
         case 'T':case 't':p++;if(!fn_800BBC18(arg0,&p,&fTab))goto loop;
-        fn_8037EEDC((s32)&buf,0,0x1c);buf.unk4=fTab;cur[0]=9;
+        IzMemSet((s32)&buf,0,0x1c);buf.unk4=fTab;cur[0]=9;
         if((s8)cur[1]>=0)fn_800B972C((void*)lbl_8056FE78,(s8)cur[1]);
-        cur[1]=((s8(*)(void*,UnkBB714*))fn_800B95F0)((void*)lbl_8056FE78,&buf);goto end;
+        cur[1]=((s8(*)(void*,UnkBB714*))GnuText_AddTextInfo)((void*)lbl_8056FE78,&buf);goto end;
         case 'F':case 'f':
             p++;switch((s32)*p){
             case 'C':case 'c':p++;if(fn_800BBC7C(arg0,&p,(s32*)&fontColor))arg0->f40 = (s32)((((fontColor>>16)&0xFF)|(fontColor&0xFF00)) | ((fontColor&0xFF000000)|((fontColor&0xFF)<<16)));goto loop;
@@ -1251,17 +1251,17 @@ end:
     return p;
 }
 
-M2C_UNK fn_800BB240(void *arg0, void *arg1) {
-    u8 *fn_800BAA9C(Obj803EC724 *, u8 *);
+M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1) {
+    u8 *fn_800BAA9C(GnuTextBuf *, u8 *);
 
     while (*(s8 *) arg1 != 0) {
         arg1 = fn_800BAA9C(arg0, (u8 *)arg1);
     }
 }
 
-void fn_800BB284(Obj803EC724 *arg0, s32 arg1, f32 farg0, f32 farg1) {
+void GnuTextBuf_SetSpeed(GnuTextBuf *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
-    void fn_800BB2C4(Obj803EC724 *, s32);
+    void fn_800BB2C4(GnuTextBuf *, s32);
     f64 d = farg1;
 
     arg0->f94 = 0.0f;
@@ -1277,7 +1277,7 @@ void fn_800BB284(Obj803EC724 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     fn_800BB2C4(arg0, arg1);
 }
 
-void fn_800BB2C4(Obj803EC724 *arg0, s32 arg1) {
+void fn_800BB2C4(GnuTextBuf *arg0, s32 arg1) {
     
     s32 temp_r0;
 
@@ -1291,14 +1291,14 @@ void fn_800BB2C4(Obj803EC724 *arg0, s32 arg1) {
     arg0->f4 = (s32) (temp_r0 & 0xFFFFF7FF);
 }
 
-f32 fn_800BB2F8(Obj803EC724 *arg0, u32 arg1, f32 farg0) {
-void *fn_80363EEC(void *);
-u8 fn_803653D4(void *, u8);
+f32 fn_800BB2F8(GnuTextBuf *arg0, u32 arg1, f32 farg0) {
+void *HyFont_Get(void *);
+u8 HyFont_GetCharWidth(void *, u8);
 
 f32 var_f0, var_f1;
 s32 var_r0, var_r4, var_r4_2, var_r4_3, var_r5;
-Obj80438AF8 *temp_r3;
-temp_r3 = fn_80363EEC(arg0);
+HyFont *temp_r3;
+temp_r3 = HyFont_Get(arg0);
 if (!temp_r3) return 0.0f;
 var_r4=0;
 if((u8)arg1>=0x20U && (u8)arg1<=0x7EU) var_r4=1;
@@ -1314,7 +1314,7 @@ if(!var_r4_3) var_r5=0;
 var_r0=3; if(var_r5) var_r0=1;
 }
 if(!var_r0) {
-var_f1=(f32)fn_803653D4(temp_r3,arg1);
+var_f1=(f32)HyFont_GetCharWidth(temp_r3,arg1);
 var_f0=(f32)temp_r3->fDE2;
 } else {
 var_f1=(f32)temp_r3->fDE0;
@@ -1323,18 +1323,18 @@ var_f0=(f32)temp_r3->fDE2;
 return var_f1*(farg0/var_f0);
 }
 
-f32 fn_800BB44C(Obj803EC724 *arg0, u8 **arg1);
-f32 fn_800BB44C(Obj803EC724 *arg0, u8 **arg1) {
+f32 fn_800BB44C(GnuTextBuf *arg0, u8 **arg1);
+f32 fn_800BB44C(GnuTextBuf *arg0, u8 **arg1) {
     struct Iter { void *vt; s32 pad[2]; u8 name[4]; s32 state; };
     
-    extern struct Obj803EC750 *lbl_8056FE78;
-    extern u8 lbl_80439F78[];
+    extern struct GnuText *lbl_8056FE78;
+    extern u8 IzSjisStrIter_vtbl[];
     s32 strcmp(void *, void *);
-    void fn_803AD000(void *);
-    void fn_803AD01C(void *, s32);
-    void fn_803AD05C(void *, void *);
-    void fn_803AD0C0(void *);
-    void fn_803AD110(void *, s32);
+    void IzStrIter_ctor(void *);
+    void IzStrIter_dtor(void *, s32);
+    void IzStrIter_Attach(void *, void *);
+    void IzStrIter_Begin(void *);
+    void IzStrIter_Next(void *, s32);
     u8 *last;
     s32 i;
     u8 *p;
@@ -1378,9 +1378,9 @@ f32 fn_800BB44C(Obj803EC724 *arg0, u8 **arg1) {
     }
     total -= width;
     if ((arg0->f4 & 0x200) && last) {
-        fn_803AD000(&it);
-        it.vt = lbl_80439F78;
-        fn_803AD05C(&it, &arg0->f90);
+        IzStrIter_ctor(&it);
+        it.vt = IzSjisStrIter_vtbl;
+        IzStrIter_Attach(&it, &arg0->f90);
         ch = last[0];
         if (CharType_BB44C(ch) == 0) {
             buf[0] = ch;
@@ -1390,24 +1390,24 @@ f32 fn_800BB44C(Obj803EC724 *arg0, u8 **arg1) {
             buf[1] = last[2];
             buf[2] = 0;
         }
-        fn_803AD0C0(&it);
+        IzStrIter_Begin(&it);
         while (it.state != 2) {
             if (strcmp(it.name, buf) == 0) {
                 total -= adv + prev;
                 break;
             }
-            fn_803AD110(&it, 1);
+            IzStrIter_Next(&it, 1);
         }
-        fn_803AD01C(&it, 0);
+        IzStrIter_dtor(&it, 0);
     }
     return total;
 }
 
-f32 fn_800BB714(Obj803EC724 *arg0,u8 *arg1,BB714Arg arg2,s32 arg3,s32 arg4);
-f32 fn_800BB714(Obj803EC724 *arg0,u8 *arg1,BB714Arg arg2,s32 arg3,s32 arg4){
-extern struct Obj803EC750 *lbl_8056FE78;
+f32 fn_800BB714(GnuTextBuf *arg0,u8 *arg1,BB714Arg arg2,s32 arg3,s32 arg4);
+f32 fn_800BB714(GnuTextBuf *arg0,u8 *arg1,BB714Arg arg2,s32 arg3,s32 arg4){
+extern struct GnuText *lbl_8056FE78;
 
-void fn_800B972C(Obj803EC750 *,s8);
+void fn_800B972C(GnuText *,s8);
 
 UnkBB714 sp;
 s8 temp;
@@ -1432,19 +1432,19 @@ sp.unk11=arg0->f48;
 sp.unk12=0;
 sp.unk14=arg0->f3C;
 sp.unk18=arg0->f44;
-arg1[1]=fn_800B95F0((void *)lbl_8056FE78,&sp,arg0->f48);
+arg1[1]=GnuText_AddTextInfo((void *)lbl_8056FE78,&sp,arg0->f48);
 return sp.unk4;
 }
 
-void fn_800BB80C(Obj803EC724 *arg0, Obj803EC724_line *arg1);
-void fn_800BB80C(Obj803EC724 *arg0, Obj803EC724_line *arg1) {
+void fn_800BB80C(GnuTextBuf *arg0, GnuTextBuf_line *arg1);
+void fn_800BB80C(GnuTextBuf *arg0, GnuTextBuf_line *arg1) {
     arg1->f4 = (f32) arg0->f4C;
     arg1->f8 = (f32) arg0->f50;
     arg1->fC = (u16) arg0->f4A;
 }
 
-void fn_800BB828(Obj803EC724 *arg0, Obj803EC724_line *arg1, s32 arg2);
-void fn_800BB828(Obj803EC724 *arg0, Obj803EC724_line *arg1, s32 arg2) {
+void fn_800BB828(GnuTextBuf *arg0, GnuTextBuf_line *arg1, s32 arg2);
+void fn_800BB828(GnuTextBuf *arg0, GnuTextBuf_line *arg1, s32 arg2) {
     s32 i;
 
     for (i = 0; i < arg0->f1C; i++) {
@@ -1458,20 +1458,20 @@ void fn_800BB828(Obj803EC724 *arg0, Obj803EC724_line *arg1, s32 arg2) {
     arg1->f14 = 0;
 }
 
-void fn_800BB8A8(Obj803EC724 *self);
-void fn_800BB8A8(Obj803EC724 *self) {
- void *fn_80363EEC(void *);
- void fn_80364C90(void *, u16);
+void fn_800BB8A8(GnuTextBuf *self);
+void fn_800BB8A8(GnuTextBuf *self) {
+ void *HyFont_Get(void *);
+ void HyFont_AcquireGlyph(void *, u16);
  
  s32 lineoff;
  void *font;
  s32 line;
- Obj803EC724_line *row;
+ GnuTextBuf_line *row;
  s32 col;
- Obj803EC724 *arg0 =self;
+ GnuTextBuf *arg0 =self;
  f32 y;
  if (((u32)arg0->f4)&0x40) return;
- font=fn_80363EEC(arg0);
+ font=HyFont_Get(arg0);
  if (!font) return;
  y=0.0f;
  for(line=0,lineoff=0;line<arg0->f20;lineoff+=0x18,line++) {
@@ -1497,31 +1497,31 @@ void fn_800BB8A8(Obj803EC724 *self) {
  if(!c) return;
  if((s32)c==10) break;
  switch(CharType_BB44C(c)) {
- case 1: fn_80364C90(font,(u16)((c<<8)|p[2])); col++;break;
- case 0: fn_80364C90(font,c);break;
+ case 1: HyFont_AcquireGlyph(font,(u16)((c<<8)|p[2])); col++;break;
+ case 0: HyFont_AcquireGlyph(font,c);break;
  }
  }
  }
 }
-void fn_800BBAA4(Obj803EC724 *arg0, f32 farg0);
-void fn_800BBAA4(Obj803EC724 *arg0, f32 farg0) {
+void fn_800BBAA4(GnuTextBuf *arg0, f32 farg0);
+void fn_800BBAA4(GnuTextBuf *arg0, f32 farg0) {
     arg0->f4C = farg0;
     arg0->f18[arg0->f84].f4 = farg0;
 }
 
-void fn_800BBAC0(Obj803EC724 *arg0, s32 arg1);
-void fn_800BBAC0(Obj803EC724 *arg0, s32 arg1) {
+void fn_800BBAC0(GnuTextBuf *arg0, s32 arg1);
+void fn_800BBAC0(GnuTextBuf *arg0, s32 arg1) {
     arg0->f4A = arg1;
     arg0->f18[arg0->f84].fC = arg1;
 }
 
-void fn_800BBADC(Obj803EC724 *arg0, f32 farg0);
-void fn_800BBADC(Obj803EC724 *arg0, f32 farg0) {
+void fn_800BBADC(GnuTextBuf *arg0, f32 farg0);
+void fn_800BBADC(GnuTextBuf *arg0, f32 farg0) {
     arg0->f50 = farg0;
     arg0->f18[arg0->f84].f8 = farg0;
 }
 
-f32 fn_800BBAF8(Obj803EC724 *arg0,u8 **arg1) {
+f32 fn_800BBAF8(GnuTextBuf *arg0,u8 **arg1) {
 
 f32 value;
 f32 scale;
@@ -1549,7 +1549,7 @@ if(negative) value=-value;
 return value;
 }
 
-s32 fn_800BBBC0(Obj803EC724 *arg0, u8 **arg1) {
+s32 fn_800BBBC0(GnuTextBuf *arg0, u8 **arg1) {
     u8 c;
     u8 *p;
     s32 result;
@@ -1575,9 +1575,9 @@ s32 fn_800BBBC0(Obj803EC724 *arg0, u8 **arg1) {
     return result;
 }
 
-s32 fn_800BBC18(Obj803EC724 *arg0, u8 **arg1, f32 *arg2);
-s32 fn_800BBC18(Obj803EC724 *arg0, u8 **arg1, f32 *arg2) {
-    f32 fn_800BBAF8(Obj803EC724 *, u8 **);
+s32 fn_800BBC18(GnuTextBuf *arg0, u8 **arg1, f32 *arg2);
+s32 fn_800BBC18(GnuTextBuf *arg0, u8 **arg1, f32 *arg2) {
+    f32 fn_800BBAF8(GnuTextBuf *, u8 **);
     u8 *sp8;
     u8 *var_r3;
 
@@ -1591,9 +1591,9 @@ s32 fn_800BBC18(Obj803EC724 *arg0, u8 **arg1, f32 *arg2) {
     return 1;
 }
 
-s32 fn_800BBC7C(Obj803EC724 *arg0, u8 **arg1, s32 *arg2);
-s32 fn_800BBC7C(Obj803EC724 *arg0, u8 **arg1, s32 *arg2) {
-    s32 fn_800BBBC0(Obj803EC724 *, u8 **);
+s32 fn_800BBC7C(GnuTextBuf *arg0, u8 **arg1, s32 *arg2);
+s32 fn_800BBC7C(GnuTextBuf *arg0, u8 **arg1, s32 *arg2) {
+    s32 fn_800BBBC0(GnuTextBuf *, u8 **);
     u8 *sp8;
     u8 *var_r3;
 
@@ -1607,8 +1607,8 @@ s32 fn_800BBC7C(Obj803EC724 *arg0, u8 **arg1, s32 *arg2) {
     return 1;
 }
 
-M2C_UNK fn_800BBCE0(Obj803EC724 *arg0);
-M2C_UNK fn_800BBCE0(Obj803EC724 *arg0) {
+M2C_UNK fn_800BBCE0(GnuTextBuf *arg0);
+M2C_UNK fn_800BBCE0(GnuTextBuf *arg0) {
     extern T_lbl_8043B210 lbl_8043B210;
     f32 temp_f1;
 
@@ -1620,9 +1620,9 @@ M2C_UNK fn_800BBCE0(Obj803EC724 *arg0) {
 
 void fn_800BBD30(void *arg0);
 void fn_800BBD30(void *arg0) {
-    f32 fn_800BB714(Obj803EC724 *, u8 *, BB714Arg, s32, s32);
-    M2C_UNK fn_8037EDD0(s32, s32, s32);
-    Obj803EC724 *state=arg0;
+    f32 fn_800BB714(GnuTextBuf *, u8 *, BB714Arg, s32, s32);
+    M2C_UNK IzMemCopy(s32, s32, s32);
+    GnuTextBuf *state=arg0;
     u8 *first;
     s32 i;
     s32 n;
@@ -1634,8 +1634,8 @@ void fn_800BBD30(void *arg0) {
     state->f84 = i;
     state->f88 = 0;
     if (i == n) {
-        Obj803EC724_line *elem;
-        Obj803EC724_line *array;
+        GnuTextBuf_line *elem;
+        GnuTextBuf_line *array;
 
         i--;
         n--;
@@ -1645,11 +1645,11 @@ void fn_800BBD30(void *arg0) {
         state->f70 = state->f70 - elem->f12;
         state->f6C = state->f6C - elem->f14;
         first = array[0].f0;
-        fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
+        IzMemCopy((s32) array, (s32) (array + 1), n * 0x18);
         state->f18[state->f84].f0 = first;
     }
     {
-        Obj803EC724_line *elem = &state->f18[state->f84];
+        GnuTextBuf_line *elem = &state->f18[state->f84];
 
         fn_800BB714(arg0, elem->f0, 0, 0, 0);
         elem->fE = 0;
@@ -1659,19 +1659,19 @@ void fn_800BBD30(void *arg0) {
     }
 }
 
-M2C_UNK fn_800BBE38(Obj803EC730 *arg0) {
-    M2C_UNK fn_800B694C();
-    extern void *lbl_803EC730[8];
+M2C_UNK GnuTextParts_ctor(GnuTextParts *arg0) {
+    M2C_UNK GnuParts_ctor();
+    extern void *GnuTextParts_vtbl[8];
 
-    fn_800B694C(arg0);
+    GnuParts_ctor(arg0);
     arg0->fF4 = 1;
-    arg0->f10 = lbl_803EC730;
+    arg0->f10 = GnuTextParts_vtbl;
     arg0->f110 = 0;
     return (M2C_UNK) arg0;
 }
 
-void *fn_800BBE84(Obj803EC730 *arg0, s32 arg1) {
-    M2C_UNK fn_800B6A00(void *, s32);
+void *GnuTextParts_dtor(GnuTextParts *arg0, s32 arg1) {
+    M2C_UNK GnuParts_dtor(void *, s32);
     T_fn_800BBE84_var_r4 *var_r4;
     T_fn_800BBE84_var_r4 *temp_r5;
 
@@ -1685,10 +1685,10 @@ void *fn_800BBE84(Obj803EC730 *arg0, s32 arg1) {
             var_r4 = temp_r5;
         }
         if (arg0 != NULL) {
-            fn_800B6A00(arg0, 0);
+            GnuParts_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -1696,13 +1696,13 @@ void *fn_800BBE84(Obj803EC730 *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_800BBF10(void *arg0) {
-    s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8000D82C(s32);
+void GnuTextParts_Draw(void *arg0) {
+    s32 GnkNewArray(s32);
+    M2C_UNK GnkDeleteArray(s32);
     s32 fn_800B7528(void *, s32, u32);
     s32 fn_800B7538();
-    s32 fn_800BA140(Obj803EC724 *, s32, s32, s32, s32 *);
-    M2C_UNK fn_8036E564(s32);
+    s32 GnuText_DrawText(GnuTextBuf *, s32, s32, s32, s32 *);
+    M2C_UNK HyPrim_SetTexture(s32);
     M2C_UNK fn_8036E664(s32);
     M2C_UNK fn_8036E6F8(s32, s32, s32);
     s32 fn_8036E7B4(s32, s32, s32, s32);
@@ -1716,8 +1716,8 @@ void fn_800BBF10(void *arg0) {
     void *buf;
     s32 alloced;
     s32 used;
-    Obj803EC730 *self;
-    Obj803EC724 *node;
+    GnuTextParts *self;
+    GnuTextBuf *node;
     u32 mul;
     void *p;
     s32 left;
@@ -1728,7 +1728,7 @@ void fn_800BBF10(void *arg0) {
     s32 sp8;
     u32 color;
     s32 j;
-    Obj803EC724 *cur;
+    GnuTextBuf *cur;
 
     self = arg0;
     cur = ((void*)self->f110);
@@ -1750,7 +1750,7 @@ void fn_800BBF10(void *arg0) {
         cur = cur->f64;
     }
     if (count != 0) {
-        buf = (void *) fn_8000D7B8(count * 0x18);
+        buf = (void *) GnkNewArray(count * 0x18);
         alloced = 1;
     } else {
         buf = NULL;
@@ -1770,7 +1770,7 @@ void fn_800BBF10(void *arg0) {
         left = count;
         node = ((void*)self->f110);
         while ((s32) node != 0) {
-            n = fn_800BA140(node, (u16) i, (s32) p, left, &sp8);
+            n = GnuText_DrawText(node, (u16) i, (s32) p, left, &sp8);
             node = node->f64;
             left -= n;
             used += n;
@@ -1789,7 +1789,7 @@ void fn_800BBF10(void *arg0) {
             }
         }
         if (sp8 != 0 && used > 0) {
-            fn_8036E564(sp8);
+            HyPrim_SetTexture(sp8);
             fn_8036E664(self->f98);
             if (fn_800B7538(self) != 0) {
                 fn_8036E7B4((s32) buf, used, 4, (s32)&self->f14);
@@ -1799,7 +1799,7 @@ void fn_800BBF10(void *arg0) {
         }
     }
     if (alloced != 0) {
-        fn_8000D82C((s32) buf);
+        GnkDeleteArray((s32) buf);
     }
 }
 #pragma global_optimizer reset
@@ -1846,7 +1846,7 @@ void fn_800BC238(S800BC238 *arg0, void *arg1) {
     node->unk68 = 0;
 }
 
-s32 fn_800BC29C(Obj803EC724 *arg0,void *arg1,s32 index){
+s32 GnuTextBuf_SetText(GnuTextBuf *arg0,void *arg1,s32 index){
 
 u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
 fn_800B071C(table,arg1);
@@ -1862,7 +1862,7 @@ else if((s8)ch==10){if(maxwidth<width)maxwidth=width;width=0;p++;lines++;}
 else p++;
 }}
 if(maxwidth<width)maxwidth=width;
-fn_800B9C4C(arg0);
+GnuTextBuf_Clear(arg0);
 lines=lines>fn_800B0A58(table,index,1,0)?lines:fn_800B0A58(table,index,1,0);
 maxwidth=maxwidth>fn_800B0A58(table,index,0,0)?maxwidth:fn_800B0A58(table,index,0,0);
 fn_800B9AD4(arg0,maxwidth,lines);
@@ -1888,36 +1888,36 @@ color=fn_800B0A58(table,index,14,0);
 arg0->f44=(color&0xFF000000)|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF);
 arg0->f3C=fn_800B0ADC(table,index,15,0.0f);
 arg0->f48=fn_800B0A58(table,index,16,0);
-fn_800BB284((Obj803EC724 *)arg0,1,fn_800B0ADC(table,index,17,0.0f),fn_800B0ADC(table,index,18,0.0f));
+GnuTextBuf_SetSpeed((GnuTextBuf *)arg0,1,fn_800B0ADC(table,index,17,0.0f),fn_800B0ADC(table,index,18,0.0f));
 return 1;
 }
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
-extern void fn_800074F8();
+extern void IzTask_Kill();
 
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803EC724[3] = {
-    0, 0, &fn_800B9988
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *GnuTextBuf_vtbl[3] = {
+    0, 0, &GnuTextBuf_dtor
 };  /* 0x803EC724 size 0xC */
-void *lbl_803EC730[8] = {
-    0, 0, &fn_800BBE84, &fn_800BBF10,
-    &fn_800B74E0, &fn_800B7520, &fn_800B7230, 0
+void *GnuTextParts_vtbl[8] = {
+    0, 0, &GnuTextParts_dtor, &GnuTextParts_Draw,
+    &GnuParts_ResetState, &fn_800B7520, &GnuParts_CalcMatrix, 0
 };  /* 0x803EC730 size 0x20 */
-void *lbl_803EC750[14] = {
-    0, 0, &fn_800B93D0, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void *GnuText_vtbl[14] = {
+    0, 0, &GnuText_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };  /* 0x803EC750 size 0x38 */
 /* .rodata 803B9588-803B96E8 */
 const Outline803B9588 lbl_803B9588 = { { { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 2, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, { 9, 1, 1, 1, 1, 0, 1, 1, 1, 1 }, { 5, 0, 1, 0, 1, 0, 1, 0, 1, 0 }, { 2, 0, 0, 0, 0, 0, 0, 0, 1, 0 } } };
@@ -1930,6 +1930,6 @@ const u32 lbl_803B95BC[33] = {
 };
 const StrPool_803B9640 lbl_803B9640 = { "[FTL] Font not Loaded.", "[FTL] Font Startup Fail.", "Use List Remain", "Text Info Full", "[ERR] Font Texture Surface Error", "[ERR] GnuText : Buffer Overflow!\000[ERR] Text Format\000\000\000\000\000" };
 
-struct Obj803EC750 *lbl_8056FE78 = NULL;
+struct GnuText *lbl_8056FE78 = NULL;
 
 u8 *lbl_8056F4A8 = (u8 *)&lbl_803B95BC;

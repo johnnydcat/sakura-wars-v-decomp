@@ -182,7 +182,7 @@ M2C_UNK OSUnlockMutex(s32);
 M2C_UNK UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(s32,void*);
 
 M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void*);
-M2C_UNK fn_8000D810(void*);
+M2C_UNK GnkDelete(void*);
 extern void *lbl_80415C70[];
 s32 i; void *part; void *part2; s32 offset; void *p; 
 if(arg0) {
@@ -216,7 +216,7 @@ OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }while(i<16);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-if(arg1>0) fn_8000D810((void*)arg0);
+if(arg1>0) GnkDelete((void*)arg0);
 }
 return (s32)arg0;
 #pragma cplusplus reset

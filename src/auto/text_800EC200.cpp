@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj803F7780.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj803EC2F0.h"
+#include "cls/GnuFile.h"
 #include "cpp/Obj803DFE00.hpp"
 
 typedef struct Str803BBC90 {
@@ -14,7 +14,7 @@ typedef struct Str803BBC90 {
 } Str803BBC90;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803F77B8: vtable lbl_803F77B8 (auto/text_800EC200.c); ctor/dtor fn_800EC924; alloc size 0x5C; base Obj803DFE00 */
+/* LdPotRes: vtable LdPotRes_vtbl (auto/text_800EC200.c); ctor/dtor LdPotRes_ctor; alloc size 0x5C; base Obj803DFE00 */
 #define Obj803F77B8_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -27,13 +27,13 @@ extern "C" {
     s32 f50; \
     Obj803DFE00V *f54; \
     union { s32 *f58; u32 f58_u; };
-typedef struct Obj803F77B8 { Obj803F77B8_MEMBERS } Obj803F77B8;
+typedef struct LdPotRes { Obj803F77B8_MEMBERS } LdPotRes;
 /* S800EC740_sp8: pointer type inferred from use (tinf): fn_800EC740:sp8, fn_800ED670:arg2, fn_800ED740:arg2, fn_800ED7C0:arg2 */
 #define S800EC740_sp8_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 typedef struct S800EC740_sp8 { S800EC740_sp8_MEMBERS } S800EC740_sp8;
-/* S800ECD8C_obj: pointer type inferred from use (tinf): fn_800ECD8C:obj */
+/* S800ECD8C_obj: pointer type inferred from use (tinf): LdPotRes_CreateResource:obj */
 #define S800ECD8C_obj_MEMBERS \
     u8 p0[0x24]; \
     u32 f24; \
@@ -52,33 +52,33 @@ extern const Str803BBC90 lbl_803BBC90;
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803F77B8[];
+extern void *LdPotRes_vtbl[];
 
-void fn_800EC9CC(Obj803F77B8 *arg0);
-void fn_800ECB1C(Obj803F77B8 *arg0);
-void * fn_800ED068(void *arg0, s32 arg1);
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803F77B8[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800ED068, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800ECB1C, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800EC9CC };
+void LdPotRes_Kill(LdPotRes *arg0);
+void LdPotRes_Phase2Pre(LdPotRes *arg0);
+void * LdPotRes_dtor(void *arg0, s32 arg1);
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *LdPotRes_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)LdPotRes_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdPotRes_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)LdPotRes_Kill };
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8000D82C(s32);
-void *fn_8001787C(s32);
+M2C_UNK GnkDeleteArray(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 struct DelObj4 {
     u8 pad[4];
@@ -87,7 +87,7 @@ struct DelObj4 {
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
-M2C_UNK fn_8000CD34(s32, s32, s32);
+M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -95,21 +95,21 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
 void OSSleepTicks(u64);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
 s32 fn_80020690(s32 *,s32,s32);
 
-void * fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 s32 * fn_800BE5A4(s32 *arg0);
 
@@ -118,9 +118,9 @@ void fn_800EC334(Obj803F7780 *);
 s32 fn_800EC200(void *obj, s32 arg1) {
     struct StateEC200 { u8 pad[0x38]; s32 unk38; };
     struct StateEC200 *arg0 = (struct StateEC200 *)obj;
-    M2C_UNK fn_8000CD34(s32, s32, s32);
+    M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
-    fn_8000CD34(7, 0, 0);
+    SysRequestAdvSE(7, 0, 0);
     if (arg1 != 0) {
         if (--arg0->unk38 <= -1) {
             arg0->unk38 = 3;
@@ -336,12 +336,12 @@ void *fn_800EC918(void) {
     return (void *)&lbl_803BBC80;
 }
 
-void *fn_800EC924(Obj803F77B8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void fn_800EC990(Obj803F77B8 *);
+void *LdPotRes_ctor(LdPotRes *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void fn_800EC990(LdPotRes *);
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = ((u8 *)lbl_803F77B8);
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = ((u8 *)LdPotRes_vtbl);
     fn_800EC990(arg0);
     arg0->f34 = 0;
     arg0->f3C = arg2;
@@ -349,9 +349,9 @@ void *fn_800EC924(Obj803F77B8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void fn_800EC990(Obj803F77B8 *arg0);
+void fn_800EC990(LdPotRes *arg0);
 
-void fn_800EC990(Obj803F77B8 *arg0) {
+void fn_800EC990(LdPotRes *arg0) {
     arg0->f0 = 0x5352444C;
     arg0->f34 = 0;
     arg0->f38 = 0;
@@ -365,7 +365,7 @@ void fn_800EC990(Obj803F77B8 *arg0) {
     arg0->f58 = 0;
 }
 
-void fn_800EC9CC(Obj803F77B8 *arg0) {
+void LdPotRes_Kill(LdPotRes *arg0) {
 u32 i;
 DelObj4 *obj;
 if((void *)arg0->f44) {
@@ -374,13 +374,13 @@ obj=((DelObj4 * *)arg0->f44)[i];
 if(obj){delete obj; ((DelObj4 * *)arg0->f44)[i]=0;}
 }
 if((void *)arg0->f44){
-fn_8000D82C(arg0->f44); arg0->f44=0;
+GnkDeleteArray(arg0->f44); arg0->f44=0;
 }
 arg0->f48=0;
 }
 if((void *)arg0->f4C){
 if((void *)arg0->f4C){
-fn_8000D82C(arg0->f4C); arg0->f4C=0;
+GnkDeleteArray(arg0->f4C); arg0->f4C=0;
 }
 arg0->f50=0;
 }
@@ -388,7 +388,7 @@ if(arg0->f38){
 arg0->f38->m800074F8();
 arg0->f38=0;
 }
-if(arg0->f58){fn_8000D810(arg0->f58);arg0->f58=0;}
+if(arg0->f58){GnkDelete(arg0->f58);arg0->f58=0;}
 if(arg0->f54){
 arg0->f54->m800074F8();
 arg0->f54=0;
@@ -396,13 +396,13 @@ arg0->f54=0;
 arg0->f18|=0x80000000;
 }
 
-void fn_800ECB1C(Obj803F77B8 *arg0) {
+void LdPotRes_Phase2Pre(LdPotRes *arg0) {
 s32 *fn_800BE5A4(s32 *);
-s32 fn_800ECD8C(Obj803F77B8 *,s32);
+s32 LdPotRes_CreateResource(LdPotRes *,s32);
 Obj803DFE00V *p;
 u32 flags;
 s32 *chunk;
-    Obj803EC2F0 *self;
+    GnuFile *self;
 if(arg0->f4&0x40000000) return;
 switch(arg0->f34) {
 case 0:
@@ -411,14 +411,14 @@ if(p) {
 p->m800074F8();
 arg0->f38=0;
 }
-p=(Obj803DFE00V *)(fn_8001787C(0x168));
-if(p) p=(Obj803DFE00V *)(fn_800AEEC0(p,(s32)arg0,arg0->f3C,arg0->f40,0,0,0));
+p=(Obj803DFE00V *)(GnkTask_New(0x168));
+if(p) p=(Obj803DFE00V *)(GnuFile_ctor(p,(s32)arg0,arg0->f3C,arg0->f40,0,0,0));
 arg0->f38=p;
-if(!p) { fn_8000ED4C((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
+if(!p) { GnkErrorf((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
 arg0->f34++;
 case 1:
 flags=arg0->f38->f4;
-if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90.s31); arg0->f34=0; return; }
+if(flags&0x40000000) { GnkErrorf((char*)lbl_803BBC90.s31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
 arg0->f34++;
 case 2:
@@ -427,23 +427,23 @@ if(p) {
 p->m800074F8();
 arg0->f54=0;
 }
-p=(Obj803DFE00V *)(fn_8001787C(0x168));
-if(p) p=(Obj803DFE00V *)(fn_800AEEC0(p,(s32)arg0,arg0->f3C,(s32)(lbl_803BBC90.s54),0,0,0));
+p=(Obj803DFE00V *)(GnkTask_New(0x168));
+if(p) p=(Obj803DFE00V *)(GnuFile_ctor(p,(s32)arg0,arg0->f3C,(s32)(lbl_803BBC90.s54),0,0,0));
 arg0->f54=p;
-if(!p) { fn_8000ED4C((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
+if(!p) { GnkErrorf((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
 arg0->f34++;
 case 3:
 p=arg0->f54;
 flags=p->f4;
-if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90.s31); arg0->f34=0; return; }
+if(flags&0x40000000) { GnkErrorf((char*)lbl_803BBC90.s31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
-arg0->f58=((s32 *)((Obj803EC2F0 *)p)->f48);
+arg0->f58=((s32 *)((GnuFile *)p)->f48);
 while((chunk=arg0->f58)!=0) {
 if((u32)*chunk==0x47545041) break;
 arg0->f58=fn_800BE5A4((s32*)arg0->f58_u);
 }
-    self = (Obj803EC2F0 *)arg0->f38;
-if(!fn_800ECD8C(arg0,self->f48)) {
+    self = (GnuFile *)arg0->f38;
+if(!LdPotRes_CreateResource(arg0,self->f48)) {
 arg0->f4|=0x40000000;
 return;
 }
@@ -454,19 +454,19 @@ arg0->f34++;
 }
 }
 
-s32 fn_800ECD8C(Obj803F77B8 *arg0, s32 arg1);
+s32 LdPotRes_CreateResource(LdPotRes *arg0, s32 arg1);
 
-s32 fn_800ECD8C(Obj803F77B8 *arg0, s32 arg1) {
+s32 LdPotRes_CreateResource(LdPotRes *arg0, s32 arg1) {
 s32 *fn_800BE5A4(s32 *);
-s32 fn_8000D7B8(s32);
-M2C_UNK fn_8037EEDC(s32, u8, s32);
-void *fn_8001BB14(s32);
-s32 *fn_8001E1F0(void *, u32 *);
-s32 fn_8001FB40(s32 *, u32 *, s32);
-s32 fn_800ECFC8(Obj803F77B8 *, s32 *);
-void *fn_8001DF18(s32 *);
-void *fn_8001E0A4(void *, s32);
-M2C_UNK fn_8000ED4C(char *, ...);
+s32 GnkNewArray(s32);
+M2C_UNK IzMemSet(s32, u8, s32);
+void *AbkNew(s32);
+s32 *AbkData_ctor(void *, u32 *);
+s32 AbkLoadResource(s32 *, u32 *, s32);
+s32 fn_800ECFC8(LdPotRes *, s32 *);
+void *AbkSetupABDA(s32 *);
+void *AbkGetABDASubChunk(void *, s32);
+M2C_UNK GnkErrorf(char *, ...);
 s32 *p; s32 *next; s32 i; s32 j; S800ECD8C_obj *obj; s32 k;
 p=(s32*)arg1;
 while(p) {
@@ -477,23 +477,23 @@ case 0x47545041: arg0->f50++; break;
 p=fn_800BE5A4(p);
 }
 if(arg0->f48) {
-if(!(arg0->f44=fn_8000D7B8(arg0->f48*4))) goto fail;
-fn_8037EEDC(arg0->f44,0,arg0->f48*4);
+if(!(arg0->f44=GnkNewArray(arg0->f48*4))) goto fail;
+IzMemSet(arg0->f44,0,arg0->f48*4);
 }
 if(arg0->f50) {
-if(!(arg0->f4C=fn_8000D7B8(arg0->f50*4))) goto fail;
-fn_8037EEDC(arg0->f4C,0,arg0->f50*4);
+if(!(arg0->f4C=GnkNewArray(arg0->f50*4))) goto fail;
+IzMemSet(arg0->f4C,0,arg0->f50*4);
 }
 p=(s32*)arg1; i=0; j=0;
 while(p) {
 switch(*p) {
 case 0x41424441:
 next=fn_800BE5A4(p);
-obj=(S800ECD8C_obj *)(fn_8001BB14(0x3C));
-if(obj) obj=(S800ECD8C_obj *)(fn_8001E1F0(obj,(u32*)p));
+obj=(S800ECD8C_obj *)(AbkNew(0x3C));
+if(obj) obj=(S800ECD8C_obj *)(AbkData_ctor(obj,(u32*)p));
 ((void * *)arg0->f44)[i]=obj;
 if(!((s32 * *)arg0->f44)[i]) goto fail;
-fn_8001FB40(((s32 * *)arg0->f44)[i],(u32*)next,0);
+AbkLoadResource(((s32 * *)arg0->f44)[i],(u32*)next,0);
 p=next; i++;
 break;
 case 0x47545041:
@@ -503,19 +503,19 @@ break;
 p=fn_800BE5A4(p);
 }
 while(!fn_800ECFC8(arg0,(s32*)arg1)) OSSleepTicks((u64)((*(u32*)0x800000F8/4)/1000000));
-obj=(S800ECD8C_obj *)(fn_8001E0A4(fn_8001DF18((s32*)arg1),0));
+obj=(S800ECD8C_obj *)(AbkGetABDASubChunk(AbkSetupABDA((s32*)arg1),0));
 for(k=0;k<obj->f24;k++) {
 if(k==1||k==2||(u32)(k-9)<=1) ((T_800EC200_0 *)obj->f28[k])->f4=0xD;
 }
 return 1;
 fail:
-fn_8000ED4C((char*)lbl_803BBC90.s5F);
+GnkErrorf((char*)lbl_803BBC90.s5F);
 return 0;
 }
 
-s32 fn_800ECFC8(Obj803F77B8 *arg0, s32 *p);
+s32 fn_800ECFC8(LdPotRes *arg0, s32 *p);
 
-s32 fn_800ECFC8(Obj803F77B8 *arg0, s32 *p) {
+s32 fn_800ECFC8(LdPotRes *arg0, s32 *p) {
 s32 *fn_800BE5A4(s32 *);
 s32 fn_80020690(s32 *,s32,s32);
 s32 i=0; void *next;
@@ -530,14 +530,14 @@ p=fn_800BE5A4(p);
 return 1;
 }
 
-void *fn_800ED068(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *LdPotRes_dtor(void *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;

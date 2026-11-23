@@ -1,6 +1,6 @@
 /* Functions from 0x800E728C to 0x800E85D8, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -39,23 +39,23 @@ extern const Str803BB998 lbl_803BB998;
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803F7620[];
+extern void *LdPhotoViewer_vtbl[];
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
 
-void fn_8037D0E8(void *, s32);
+void IzFree(void *, s32);
 
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 
-s32 fn_80095D1C(s32);
+s32 MrsGetUnit(s32);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 extern M2C_UNK lbl_8043B210[24];
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
@@ -68,20 +68,20 @@ struct VMotion {
     virtual void v06(s32 arg1);
 };
 
-M2C_UNK fn_8039E28C();
+M2C_UNK IzMtx_Identity();
 
 s32 fn_80092B6C(s32, s32);
 
 M2C_UNK fn_800179FC(s32, void *, ...);
-M2C_UNK fn_80093D04(void *, s32);
+M2C_UNK MrsUnit_dtor(void *, s32);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
-M2C_UNK fn_8000CD34(s32, s32, s32);
-M2C_UNK fn_80010E90(s32, s32);
+M2C_UNK SysRequestAdvSE(s32, s32, s32);
+M2C_UNK GnkMainHeapFree(s32, s32);
 
-void *fn_800B9988(void *, s32);
-void *fn_800BBE84(void *, s32);
+void *GnuTextBuf_dtor(void *, s32);
+void *GnuTextParts_dtor(void *, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -89,76 +89,76 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
-M2C_UNK fn_803AC664(void *, ...);
+M2C_UNK IzString_Format(void *, ...);
 
 void * fn_800A8C9C(u32 *arg0, u32 arg1);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
-void * fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * GnuEffectFile_ctor2(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void * fn_800AEC00(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_800AEDE4(void *arg0, s32 arg1);
 
-void * fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-M2C_UNK fn_80362980(void *);
+M2C_UNK HyEnv_GetMatrix(void *);
 
-void *fn_800BC7FC(void *,s32,s32);
+void *GnuTexture_ctor2(void *,s32,s32);
 
-M2C_UNK fn_800B9868(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
-void fn_800B9C4C(void *arg0);
+void GnuTextBuf_Clear(void *arg0);
 
 M2C_UNK fn_800BA014(void *arg0);
 
-M2C_UNK fn_800BB240(void *arg0, void *arg1);
+M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
-M2C_UNK fn_800BBE38(void *arg0);
+M2C_UNK GnuTextParts_ctor(void *arg0);
 
-s32 fn_800BC29C(s32 a0,s32 a1,s32 index);
+s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
-void fn_800C1188(void *arg0, s32 arg1);
+void GnuWipeManager_SetVisible(void *arg0, s32 arg1);
 
-s32 fn_800C11BC(void *arg0);
+s32 GnuWipeManager_StartOut(void *arg0);
 
-s32 fn_800C11D4(void *arg0);
+s32 GnuWipeManager_IsBusy(void *arg0);
 
-s32 fn_800C136C(void);
+s32 GnuWipeManager_Get(void);
 
-void *fn_800E728C(Obj803F7620 *arg0) {
-    M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
-    M2C_UNK fn_800BBE38(void *);
-    M2C_UNK fn_800B9868(void *, s32, s32);
-    s32 fn_80095D1C(s32);
+void *LdPhotoViewer_ctor(LdPhotoViewer *arg0) {
+    M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
+    M2C_UNK GnuTextParts_ctor(void *);
+    M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
+    s32 MrsGetUnit(s32);
 
     s32 zero;
 
-    ((M2C_UNK (*)(void *))fn_800EF33C)(arg0);
-    arg0->f10 = ((u8 *)lbl_803F7620);
-    fn_800BBE38((u8 *) arg0 + 0xA4);
-    fn_800B9868((u8 *) arg0 + 0x1B8, 1, 1);
+    ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
+    arg0->f10 = ((u8 *)LdPhotoViewer_vtbl);
+    GnuTextParts_ctor((u8 *) arg0 + 0xA4);
+    GnuTextBuf_ctor((u8 *) arg0 + 0x1B8, 1, 1);
     zero = 0;
     arg0->f98 = (void *)zero;
     arg0->f9C = (Obj803F7620_f9C *)zero;
     arg0->f94 = (Obj803F7620_f94 *)zero;
     arg0->f258 = (void *)zero;
     arg0->fA0 = zero;
-    arg0->f25C = fn_80095D1C(0x100D);
+    arg0->f25C = MrsGetUnit(0x100D);
     arg0->f260 = zero;
     arg0->f264 = zero;
     arg0->f268 = zero;
@@ -167,13 +167,13 @@ void *fn_800E728C(Obj803F7620 *arg0) {
     return arg0;
 }
 
-void *fn_800E7324(Obj803F7620 *arg0, s32 arg1) {
+void *LdPhotoViewer_dtor(LdPhotoViewer *arg0, s32 arg1) {
 
 Obj803DFE00V *p;
 Obj803DFE00V *q;
 if(arg0) {
 p=((Obj803DFE00V *)arg0->f9C);
-arg0->f10=((u8 *)lbl_803F7620);
+arg0->f10=((u8 *)LdPhotoViewer_vtbl);
 if(p) {delete p; arg0->f9C=0;}
 q=((Obj803DFE00V *)arg0->f98);
 if(q) {q->m800074F8(); arg0->f98=0;}
@@ -181,38 +181,38 @@ q=((Obj803DFE00V *)arg0->f94);
 if(q) {q->m800074F8(); arg0->f94=0;}
 q=((Obj803DFE00V *)arg0->f258);
 if(q) {q->m800074F8(); arg0->f258=0;}
-if(arg0->fA0) {fn_80010E90(arg0->fA0,0); arg0->fA0=0;}
-fn_800B9988((u8 *)arg0+0x1b8,-1);
-fn_800BBE84((u8 *)arg0+0xa4,-1);
-if(arg0) fn_80093D04(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+if(arg0->fA0) {GnkMainHeapFree(arg0->fA0,0); arg0->fA0=0;}
+GnuTextBuf_dtor((u8 *)arg0+0x1b8,-1);
+GnuTextParts_dtor((u8 *)arg0+0xa4,-1);
+if(arg0) MrsUnit_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 }
 return arg0;
 }
 
-void fn_800E7464(void) {
+void LdPhotoViewer_Phase2Pre(void) {
 
 }
 
-void fn_800E7468(Obj803F7620 *arg0) {
+void LdPhotoViewer_Phase3Pre(LdPhotoViewer *arg0) {
     M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
     M2C_UNK fn_800AEDE4(void *, s32);
     M2C_UNK fn_800BA014(void *);
-    M2C_UNK fn_80362980(void *);
-    M2C_UNK fn_8039E28C();
-    extern void *lbl_805709A0;
+    M2C_UNK HyEnv_GetMatrix(void *);
+    M2C_UNK IzMtx_Identity();
+    extern void *gHyCurrentEnv;
     u8 sp8[0x20];
 
     fn_800AED0C(sp8, 3, 0x64, 1, 1);
-    fn_80362980(lbl_805709A0);
-    fn_8039E28C();
+    HyEnv_GetMatrix(gHyCurrentEnv);
+    IzMtx_Identity();
     if (arg0->f4 & 0x4000) {
         fn_800BA014((u8 *) arg0 + 0x1B8);
     }
     fn_800AEDE4(sp8, -1);
 }
 
-M2C_UNK fn_800E74D4(Obj803F7620 *arg0){
+M2C_UNK fn_800E74D4(LdPhotoViewer *arg0){
 M2C_UNK fn_8001FFA0(s32,s32,s32,s32,s32,s32);
 s32 handle;
 s32 i;
@@ -236,16 +236,16 @@ fn_8001FFA0(handle,value,0x48544558,i,0,0);
 }
 }
 
-void fn_800E75C4(Obj803F7620 *arg0) {
-    M2C_UNK fn_800E74D4(Obj803F7620 *arg0);
+void fn_800E75C4(LdPhotoViewer *arg0) {
+    M2C_UNK fn_800E74D4(LdPhotoViewer *arg0);
     arg0->f26C = (s32) (4 - arg0->f26C);
     fn_800E74D4(arg0);
 }
 
-void fn_800E75D4(Obj803F7620 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80094A88(void *, s32, M2C_UNK, s32 *, s32 *, s32 *);
+void fn_800E75D4(LdPhotoViewer *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK MrsUnit_PostCommandWait3(void *, s32, M2C_UNK, s32 *, s32 *, s32 *);
     s32 fn_801D2958(s32, M2C_UNK, s32);
-    M2C_UNK fn_801D30B4(s32, M2C_UNK, s32);
+    M2C_UNK AdvCameraPicture_ReleasePhoto(s32, M2C_UNK, s32);
     s32 sp10;
     s32 spC;
     s32 sp8;
@@ -268,36 +268,36 @@ void fn_800E75D4(Obj803F7620 *arg0, s32 arg1, s32 arg2) {
             sp8 = var_r29;
             spC = 1;
             sp10 = temp_r26;
-            fn_80094A88(arg0, arg0->f25C, 0x100D1002, &sp10, &spC, &sp8);
+            MrsUnit_PostCommandWait3(arg0, arg0->f25C, 0x100D1002, &sp10, &spC, &sp8);
         } else {
-            fn_801D30B4(arg0->f25C, 0, temp_r26);
+            AdvCameraPicture_ReleasePhoto(arg0->f25C, 0, temp_r26);
         }
         var_r28 += 1;
         var_r29 += 1;
     } while (var_r28 < 4);
 }
 
-void fn_800E76A0(Obj803F7620 *arg0) {
-M2C_UNK fn_803AC664(void *, ...);
-void fn_800B9C4C(void *arg0);
-M2C_UNK fn_800BB240(void *, void *);
-void fn_8037D0E8(void *, s32);
+void LdPhotoViewer_SetPageText(LdPhotoViewer *arg0) {
+M2C_UNK IzString_Format(void *, ...);
+void GnuTextBuf_Clear(void *arg0);
+M2C_UNK GnuTextBuf_Print(void *, void *);
+void IzFree(void *, s32);
 
-extern void *lbl_8056FC10;
+extern void *gIzEmptyString;
 T_fn_800E76A0_obj *str;
 void *text;
 T_fn_800E76A0_obj *obj;
 s32 count;
 str=0;
-fn_803AC664(&str,lbl_803BB998.s0,arg0->f260+1,arg0->f264);
-fn_800B9C4C((void *)((s32)arg0+0x1B8));
-if(str) text=str->fC; else text=lbl_8056FC10;
-fn_800BB240((u8 *)arg0+0x1B8,text);
+IzString_Format(&str,lbl_803BB998.s0,arg0->f260+1,arg0->f264);
+GnuTextBuf_Clear((void *)((s32)arg0+0x1B8));
+if(str) text=str->fC; else text=gIzEmptyString;
+GnuTextBuf_Print((u8 *)arg0+0x1B8,text);
 obj=str;
 if(obj) {
 count=obj->f8-1;
 obj->f8=count;
-if(count==0) fn_8037D0E8(obj,0);
+if(count==0) IzFree(obj,0);
 }
 }
 
@@ -314,14 +314,14 @@ typedef struct T_fn_800E773C_f98 {
     u32 f4;
 } T_fn_800E773C_f98;
 
-void fn_800E773C(Obj803F7620 *arg0) {
+void LdPhotoViewer_StateLoad(LdPhotoViewer *arg0) {
 
-    void *fn_8001787C(s32);
-    void fn_8009429C(void *, s32 *);
-    s32 fn_80010E2C(s32, s32);
+    void *GnkTask_New(s32);
+    void MrsUnit_SetResult(void *, s32 *);
+    s32 GnkMainHeapAlloc(s32, s32);
     M2C_UNK fn_800179FC(s32, void *, ...);
-    M2C_UNK fn_8037EDD0(s32, s32, s32);
-    M2C_UNK fn_800BC29C(s32, s32, s32);
+    M2C_UNK IzMemCopy(s32, s32, s32);
+    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
     Obj803F7620_f94 *p;
     u32 f;
     void *tex;
@@ -335,12 +335,12 @@ void fn_800E773C(Obj803F7620 *arg0) {
     fail:
         arg0->f58 = -1;
         err = -1;
-        fn_8009429C(arg0, &err);
+        MrsUnit_SetResult(arg0, &err);
         break;
     case 0:
-        p = (Obj803F7620_f94 *)fn_8001787C(0x168);
+        p = (Obj803F7620_f94 *)GnkTask_New(0x168);
         if (p != NULL) {
-            p = (Obj803F7620_f94 *)fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BB998.s8), (s32)(lbl_803BB998.s1A), 1, 0, 0);
+            p = (Obj803F7620_f94 *)GnuFile_ctor(p, (s32)arg0, (s32)(lbl_803BB998.s8), (s32)(lbl_803BB998.s1A), 1, 0, 0);
         }
         arg0->f94 = p;
         arg0->f58++;
@@ -354,23 +354,23 @@ void fn_800E773C(Obj803F7620 *arg0) {
         ((void *(*)(void *, u32, void *)) fn_800A8C9C)(arg0->f94->f48, 0x41425253, arg0->f94->f4C);
         tex = ((void *(*)(void *, u32, void *)) fn_800A8C9C)(arg0->f94->f48, 0x48544558, arg0->f94->f4C);
         gtp = (T_fn_800E773C_gtp *)(unsigned char *)((void *(*)(void *, u32, void *)) fn_800A8C9C)(arg0->f94->f48, 0x47545041, arg0->f94->f4C);
-        p = (Obj803F7620_f94 *)fn_8001787C(0x164);
+        p = (Obj803F7620_f94 *)GnkTask_New(0x164);
         if (p != NULL) {
-            p = (Obj803F7620_f94 *)fn_800AE494(p, (s32)arg0, (s32)(lbl_803BB998.s8), (s32)(lbl_803BB998.s1A), 1);
+            p = (Obj803F7620_f94 *)GnuEffectFile_ctor2(p, (s32)arg0, (s32)(lbl_803BB998.s8), (s32)(lbl_803BB998.s1A), 1);
         }
         arg0->f98 = p;
-        p = (Obj803F7620_f94 *)fn_8001787C(0x48);
+        p = (Obj803F7620_f94 *)GnkTask_New(0x48);
         if (p != NULL) {
-            p = (Obj803F7620_f94 *)fn_800BC7FC(p, (s32)arg0, (s32)tex);
+            p = (Obj803F7620_f94 *)GnuTexture_ctor2(p, (s32)arg0, (s32)tex);
         }
         arg0->f258 = p;
         size = Swap32_B071C(gtp->f4) + Swap32_B071C(gtp->f8);
-        arg0->fA0 = fn_80010E2C(size, 0);
+        arg0->fA0 = GnkMainHeapAlloc(size, 0);
         if (arg0->fA0 == 0) {
             fn_800179FC((s32)arg0, (void *)(lbl_803BB998.s2E));
             goto fail;
         }
-        fn_8037EDD0(arg0->fA0, (s32)gtp, size);
+        IzMemCopy(arg0->fA0, (s32)gtp, size);
         arg0->f58++;
     case 3:
         T_fn_800E773C_f98 *vT_fn_800E773C_f98 = (T_fn_800E773C_f98 *)arg0->f98;
@@ -381,27 +381,27 @@ void fn_800E773C(Obj803F7620 *arg0) {
         f = vT_fn_800E773C_f982->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        fn_800BC29C((s32)arg0 + 0x1B8, arg0->fA0, 0);
-        fn_800E76A0(arg0);
+        GnuTextBuf_SetText((s32)arg0 + 0x1B8, arg0->fA0, 0);
+        LdPhotoViewer_SetPageText(arg0);
         if (arg0->f94 != NULL) {
             ((Obj803DFE00V *)arg0->f94)->m800074F8();
             arg0->f94 = 0;
         }
         ok = 0;
-        fn_8009429C(arg0, &ok);
+        MrsUnit_SetResult(arg0, &ok);
         break;
     }
 }
 
-static inline void NotifyPageDone(Obj803F7620 *self) {
-    void fn_8009429C(void *, s32 *);
+static inline void NotifyPageDone(LdPhotoViewer *self) {
+    void MrsUnit_SetResult(void *, s32 *);
     s32 page;
 
     page = self->f260;
-    fn_8009429C(self, &page);
+    MrsUnit_SetResult(self, &page);
 }
 
-static inline void CountActiveSlots(Obj803F7620 *self) {
+static inline void CountActiveSlots(LdPhotoViewer *self) {
     s32 fn_801D2958(s32, M2C_UNK, s32);
     BOOL ok;
     s32 i;
@@ -415,18 +415,18 @@ static inline void CountActiveSlots(Obj803F7620 *self) {
     }
 }
 
-static inline void PlayUiSound105(Obj803F7620 *self) {
-    M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
-    M2C_UNK fn_80094904(void *, s32, s32);
-    s32 fn_80095D1C(s32);
+static inline void PlayUiSound105(LdPhotoViewer *self) {
+    M2C_UNK MrsUnit_PostCommandWait1(void *, s32, s32, f32 *);
+    M2C_UNK MrsUnit_PostCommandWait0(void *, s32, s32);
+    s32 MrsGetUnit(s32);
     
     s32 handle;
     f32 volume;
 
-    handle = fn_80095D1C(0x105);
+    handle = MrsGetUnit(0x105);
     volume = 0.0f;
-    fn_8009497C(self, handle, 0x1051002, &volume);
-    fn_80094904(self, handle, 0x1051005);
+    MrsUnit_PostCommandWait1(self, handle, 0x1051002, &volume);
+    MrsUnit_PostCommandWait0(self, handle, 0x1051005);
 }
 
 typedef struct Obj803F7620_f9C {
@@ -438,9 +438,9 @@ typedef struct Obj803F7620_f9C {
     u8 padF4[0x2C];
     union { VMotion * f120; void * f120_pvoid; s32 f120_s32; };
 } Obj803F7620_f9C;
-void fn_800E79F4(Obj803F7620 *arg0) {
+void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
     s32 fn_80092B6C(s32, s32);
-    M2C_UNK fn_801D30B4(s32, M2C_UNK, s32);
+    M2C_UNK AdvCameraPicture_ReleasePhoto(s32, M2C_UNK, s32);
             
     s32 count;
     f32 dt;
@@ -455,7 +455,7 @@ void fn_800E79F4(Obj803F7620 *arg0) {
             arg0->f264 = 1;
         }
         arg0->f26C = 0;
-        arg0->f9C = (Obj803F7620_f9C *)fn_800AEC00(arg0->f98, 0, 0);
+        arg0->f9C = (Obj803F7620_f9C *)GnuEffectParts_Create(arg0->f98, 0, 0);
         arg0->f9C->fE4 = 3;
         arg0->f9C->fE8 = 0x10;
         arg0->f9C->fF0 |= 0x2000;
@@ -472,30 +472,30 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         fn_800E74D4(arg0);
         arg0->f58++;
     case 2:
-        fn_800C11BC((void *)fn_800C136C());
+        GnuWipeManager_StartOut((void *)GnuWipeManager_Get());
         arg0->f58++;
         break;
     case 3:
-        if (fn_800C11D4((void *)fn_800C136C()) != 0) {
+        if (GnuWipeManager_IsBusy((void *)GnuWipeManager_Get()) != 0) {
             break;
         }
-        fn_800E76A0(arg0);
+        LdPhotoViewer_SetPageText(arg0);
     case 10:
     state10:
         arg0->f58 = 10;
         arg0->f4 |= 0x4000;
         if (arg0->f264 > 1) {
             if (((s32 (*)(u64))fn_80092B6C)(0x40000000ULL) != 0) {
-                fn_8000CD34(6, 0, 0);
+                SysRequestAdvSE(6, 0, 0);
                 goto state15;
             }
             if (((s32 (*)(u64))fn_80092B6C)(0x80000000ULL) != 0) {
-                fn_8000CD34(6, 0, 0);
+                SysRequestAdvSE(6, 0, 0);
                 goto state20;
             }
         }
         if (fn_80092B6C(0, 0x200020) != 0) {
-            fn_8000CD34(2, 0, 0);
+            SysRequestAdvSE(2, 0, 0);
             goto state50;
         }
         break;
@@ -516,7 +516,7 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         break;
     case 17:
         arg0->f4 &= ~0x4000;
-        fn_800E76A0(arg0);
+        LdPhotoViewer_SetPageText(arg0);
         if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0, 0, 1);
         if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x14, 0, 1);
         if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x15, 0, 1);
@@ -575,7 +575,7 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         break;
     case 22:
         arg0->f4 &= ~0x4000;
-        fn_800E76A0(arg0);
+        LdPhotoViewer_SetPageText(arg0);
         if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0, 0, 1);
         if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x14, 0, 1);
         if (arg0->f9C->f120_pvoid != NULL) fn_8001B480(arg0->f9C->f120_s32, 0x15, 0, 1);
@@ -631,12 +631,12 @@ void fn_800E79F4(Obj803F7620 *arg0) {
         if (arg0->f270 > 0.0f) {
             break;
         }
-        fn_800C1188((void *)fn_800C136C(), 1);
+        GnuWipeManager_SetVisible((void *)GnuWipeManager_Get(), 1);
         if (arg0->f9C != NULL) {
             delete ((Obj803DFE00V *)arg0->f9C);
             arg0->f9C = 0;
         }
-        fn_801D30B4(arg0->f25C, 0, -1);
+        AdvCameraPicture_ReleasePhoto(arg0->f25C, 0, -1);
         NotifyPageDone(arg0);
         break;
     case 4: case 5: case 6: case 7: case 8: case 9:
@@ -649,22 +649,22 @@ void fn_800E79F4(Obj803F7620 *arg0) {
     }
 }
 
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803F7620[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800E7324, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_800E7464, (void *)fn_803ABC6C, (void *)fn_800E7468, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0, (void *)fn_800E773C, (void *)fn_800E79F4 };
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *LdPhotoViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdPhotoViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdPhotoViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdPhotoViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdPhotoViewer_StateLoad, (void *)LdPhotoViewer_StateMain };
 
-void fn_8009429C(void *,s32 *);
+void MrsUnit_SetResult(void *,s32 *);
 
-M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
+M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
 /* .rodata 803BB998-803BB9D8 */
 extern const Str803BB998 lbl_803BB998 = { "%2d/%2d", "def+LONGDAY/PHOTO", "LD_PHOTO_VIEWER.BFX", "HeapAllocFail" };

@@ -1,14 +1,14 @@
 /* Functions from 0x800747B8 to 0x8007513C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T80074BE0_p: object behind PushFloatArg80074BE0:list, PushIntArg80074BE0:list, PushIntArg80074BE0:q, fn_80074BE0:p (inferred from its accesses, s51) */
+/* T80074BE0_p: object behind PushFloatArg80074BE0:list, PushIntArg80074BE0:list, PushIntArg80074BE0:q, MrsBlur_SaveHsl:p (inferred from its accesses, s51) */
 typedef struct T80074BE0_p {
     u8 p0[0x4];
     s32 f4;
@@ -24,7 +24,7 @@ typedef struct TPushFloatArg80074BE0_q {
     f32 fC;
     s32 f10;
 } TPushFloatArg80074BE0_q;
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T80074BE0_p_f8 T80074BE0_p_f8;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
@@ -34,12 +34,12 @@ typedef struct T_lbl_805709A0 T_lbl_805709A0;
 struct T80074BE0_p_f8 { T80074BE0_p_f8_MEMBERS };
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x28]; \
-    struct Obj804392A0 *f28;
+    struct HyScreen *f28;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-/* lbl_803E8380: this class's message table: two named handlers (the member function pointers are filled in by
-   fn_800750F8 at startup; their 12 bytes are spelled S3 so the static data stays zero) */
+/* MrsBlur_CommandTable: this class's message table: two named handlers (the member function pointers are filled in by
+   MrsBlur_SInit at startup; their 12 bytes are spelled S3 so the static data stays zero) */
 typedef struct { s32 unk0; s32 unk4; void *unk8; } S3;
 typedef struct MsgTbl_800747B8 {
     s32 count;
@@ -49,45 +49,45 @@ typedef struct MsgTbl_800747B8 {
     const u8 *name1;
     S3 fn1;
 } MsgTbl_800747B8;
-extern MsgTbl_800747B8 lbl_803E8380;
+extern MsgTbl_800747B8 MrsBlur_CommandTable;
 /* lbl_8043B210: the frame timer (f0 frames, f44 seconds per frame) */
 typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; } T_lbl_8043B210;
-extern void *lbl_803E83A8[];
-void *fn_803AF448(void *);
-void fn_8037D0E8(void *, s32);
-s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+extern void *MrsBlur_vtbl[];
+void *IzHslElement_AddChild(void *);
+void IzFree(void *, s32);
+s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80074BE0(T80074BE0_p *list, s32 v) {
-    T80074BE0_p *q = (T80074BE0_p *)fn_803AF448(list);
+    T80074BE0_p *q = (T80074BE0_p *)IzHslElement_AddChild(list);
     T80074BE0_p_f8 *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = 0;
 }
 static inline void PushFloatArg80074BE0(T80074BE0_p *list, f32 v) {
-    TPushFloatArg80074BE0_q *q = (TPushFloatArg80074BE0_q *)fn_803AF448(list);
+    TPushFloatArg80074BE0_q *q = (TPushFloatArg80074BE0_q *)IzHslElement_AddChild(list);
     T80074BE0_p_f8 *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = 0;
 }
 
 typedef union Value74F18 { u64 v; struct { s32 hi, lo; } i; } Value74F18;
-typedef struct Obj803E83A8_f38 { s32 hi, lo; } Obj803E83A8_f38;
-u64 fn_803AD5E0(void *, s32);
-u64 fn_803AD394(void *);
-u64 fn_803AD7F8(void *);
-void fn_8009429C(void *, s32 *);
+typedef struct MrsBlur_f38 { s32 hi, lo; } MrsBlur_f38;
+u64 IzHslNode_GetChild(void *, s32);
+u64 IzHslNode_GetValue(void *);
+u64 IzHslNode_GetNext(void *);
+void MrsUnit_SetResult(void *, s32 *);
 
-void *fn_800747B8(Obj803E83A8 *arg0, M2C_UNK arg1) {
-    void fn_80093C3C(void *, M2C_UNK, s32);
+void *MrsBlur_ctor(MrsBlur *arg0, M2C_UNK arg1) {
+    void MrsUnit_ctor(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
-    void fn_8009518C(void *, void *);
+    void MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x118);
-    arg0->f10 = lbl_803E83A8;
+    MrsUnit_ctor(arg0, arg1, 0x118);
+    arg0->f10 = MrsBlur_vtbl;
     arg0->f94 = 0;
     arg0->fA0 = 0.0f;
     arg0->fA4 = 0.0f;
@@ -97,30 +97,30 @@ void *fn_800747B8(Obj803E83A8 *arg0, M2C_UNK arg1) {
     arg0->f98 = fn_8000FD20();
     arg0->f9C = 0;
     arg0->f0 = 0x524C424D;
-    fn_8009518C(arg0, &lbl_803E8380);
+    MrsUnit_AddCommandTable(arg0, &MrsBlur_CommandTable);
     return arg0;
 }
 
-void fn_80017884(void *);
-void fn_80093D04(void *, M2C_UNK);
-void *fn_80074848(Obj803E83A8 *arg0, s32 arg1) {
+void GnkTask_Delete(void *);
+void MrsUnit_dtor(void *, M2C_UNK);
+void *MrsBlur_dtor(MrsBlur *arg0, s32 arg1) {
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
         child = (Obj803DFE00V *)arg0->f94;
-        arg0->f10 = lbl_803E83A8;
+        arg0->f10 = MrsBlur_vtbl;
         if (child != NULL) {
             child->m803ABC68();
             arg0->f94 = 0;
         }
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
-void fn_800748D8(Obj803E83A8 *arg0, f32 farg0) {
+void fn_800748D8(MrsBlur *arg0, f32 farg0) {
 
     f32 var_f1;
 
@@ -135,7 +135,7 @@ void fn_800748D8(Obj803E83A8 *arg0, f32 farg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xFFFF7FFF);
 }
 
-void fn_8007490C(Obj803E83A8 *arg0, f32 arg1, f32 arg2) {
+void fn_8007490C(MrsBlur *arg0, f32 arg1, f32 arg2) {
 
     f32 temp;
 
@@ -162,7 +162,7 @@ void fn_8007490C(Obj803E83A8 *arg0, f32 arg1, f32 arg2) {
     arg0->f4 = arg0->f4 | 0x8000;
 }
 
-void fn_80074988(Obj803E83A8 *arg0) {
+void MrsBlur_Phase2Pre(MrsBlur *arg0) {
     extern T_lbl_8043B210 lbl_8043B210;
     f32 temp_f0;
     f32 temp_f1;
@@ -188,21 +188,21 @@ void fn_80074988(Obj803E83A8 *arg0) {
     }
 }
 
-void *fn_8000D760(u32);
-void *fn_80370B34(void *, s32, s32, u32, s32, s32, s32);
+void *GnkNew(u32);
+void *HyTexSurface_ctor2(void *, s32, s32, u32, s32, s32, s32);
 void fn_800AED0C(void *, s32, s32, s32, s32);
 void fn_800AEDE4(void *, s32);
-void fn_8036EB8C(void *, f32 *, f32 *);
+void HyScreen_GetSize(void *, f32 *, f32 *);
 void fn_8036ED10(void *, f32 *, f32 *);
 void fn_8036ECD0(void *, f32 *, f32 *);
 void fn_80362428(void *, s32, s32);
-void fn_80074A1C(Obj803E83A8 *arg0) {
-    extern T_lbl_805709A0 *lbl_805709A0;
+void MrsBlur_Phase3Pre(MrsBlur *arg0) {
+    extern T_lbl_805709A0 *gHyCurrentEnv;
     
     struct Vtx { f32 x, y, z, u, v; u32 color; };
     u8 state[0x18];
     f32 w, h, sw, sh, x, y;
-    Obj804392A0 *screen;
+    HyScreen *screen;
     Obj803DFE00V *p;
     Obj803DFE00V *child;
     if (arg0->fA0 <= 0.0f) {
@@ -214,13 +214,13 @@ void fn_80074A1C(Obj803E83A8 *arg0) {
         return;
     }
     if (arg0->f94 == NULL) {
-        p = (Obj803DFE00V *)fn_8000D760(0x40);
-        if (p != NULL) p = (Obj803DFE00V *)fn_80370B34(p, 0, 0, 0xF2000000, 0, 0, 0);
+        p = (Obj803DFE00V *)GnkNew(0x40);
+        if (p != NULL) p = (Obj803DFE00V *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
         arg0->f94 = p;
     }
     fn_800AED0C(state, arg0->f98, arg0->f9C, 1, 1);
-    screen = lbl_805709A0->f28;
-    fn_8036EB8C(screen, &w, &h);
+    screen = gHyCurrentEnv->f28;
+    HyScreen_GetSize(screen, &w, &h);
     fn_8036ED10(screen, &sw, &sh);
     fn_8036ECD0(screen, &x, &y);
     {
@@ -263,18 +263,18 @@ void fn_80074A1C(Obj803E83A8 *arg0) {
     fn_800AEDE4(state, -1);
 }
 
-void fn_80074BE0(Obj803E83A8 *arg0, void *arg1, s8 *arg2) {
+void MrsBlur_SaveHsl(MrsBlur *arg0, void *arg1, s8 *arg2) {
     T80074BE0_p *p;
     T80074BE0_p_f8 *str;
     s32 len;
-    p = (T80074BE0_p *)fn_803AF448(arg1);
+    p = (T80074BE0_p *)IzHslElement_AddChild(arg1);
     p->f4 = 1; p->f10 = 2;
     str = p->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = 0;
-        else str = (T80074BE0_p_f8 *)fn_803ACD98((s32 *)&p->f8, (s32)arg2, len, 0);
+        else str = (T80074BE0_p_f8 *)IzStringRep_Create((s32 *)&p->f8, (s32)arg2, len, 0);
         p->f8 = str;
     } else p->f8 = 0;
     PushIntArg80074BE0(p, (u16)arg0->f4);
@@ -286,8 +286,8 @@ void fn_80074BE0(Obj803E83A8 *arg0, void *arg1, s8 *arg2) {
     PushFloatArg80074BE0(p, arg0->fAC);
     PushFloatArg80074BE0(p, arg0->fB0);
 }
-void fn_80074F18(Obj803E83A8 *arg0) {
- Obj803E83A8_f38 src;
+void MrsBlur_loadhsl(MrsBlur *arg0) {
+ MrsBlur_f38 src;
  Value74F18 x;
 Value74F18 t0;
 Value74F18 t1;
@@ -306,74 +306,74 @@ Value74F18 t13;
 Value74F18 t14;
 Value74F18 t15;
 s32 zero;
-Obj803E83A8_f38 *p=arg0->f38;
+MrsBlur_f38 *p=arg0->f38;
 src.hi=p->hi; src.lo=p->lo;
-t0.v=fn_803AD5E0(&src,0); x=t0;
+t0.v=IzHslNode_GetChild(&src,0); x=t0;
 arg0->f4&=0xFFFF0000;
-t1.v=fn_803AD394(&x);
+t1.v=IzHslNode_GetValue(&x);
 arg0->f4|=(u16)t1.i.lo;
-t2.v=fn_803AD7F8(&x); x=t2;
-t3.v=fn_803AD394(&x);
+t2.v=IzHslNode_GetNext(&x); x=t2;
+t3.v=IzHslNode_GetValue(&x);
 arg0->f98=t3.i.lo;
-t4.v=fn_803AD7F8(&x); x=t4;
-t5.v=fn_803AD394(&x);
+t4.v=IzHslNode_GetNext(&x); x=t4;
+t5.v=IzHslNode_GetValue(&x);
 arg0->f9C=t5.i.lo;
-t6.v=fn_803AD7F8(&x); x=t6;
-t7.v=fn_803AD394(&x);
+t6.v=IzHslNode_GetNext(&x); x=t6;
+t7.v=IzHslNode_GetValue(&x);
 arg0->fA0=*(f32*)&t7.i.lo;
-t8.v=fn_803AD7F8(&x); x=t8;
-t9.v=fn_803AD394(&x);
+t8.v=IzHslNode_GetNext(&x); x=t8;
+t9.v=IzHslNode_GetValue(&x);
 arg0->fA4=*(f32*)&t9.i.lo;
-t10.v=fn_803AD7F8(&x); x=t10;
-t11.v=fn_803AD394(&x);
+t10.v=IzHslNode_GetNext(&x); x=t10;
+t11.v=IzHslNode_GetValue(&x);
 arg0->fA8=*(f32*)&t11.i.lo;
-t12.v=fn_803AD7F8(&x); x=t12;
-t13.v=fn_803AD394(&x);
+t12.v=IzHslNode_GetNext(&x); x=t12;
+t13.v=IzHslNode_GetValue(&x);
 arg0->fAC=*(f32*)&t13.i.lo;
-t14.v=fn_803AD7F8(&x); x=t14;
-t15.v=fn_803AD394(&x);
+t14.v=IzHslNode_GetNext(&x); x=t14;
+t15.v=IzHslNode_GetValue(&x);
 arg0->fB0=*(f32*)&t15.i.lo;
-zero=0;fn_8009429C(arg0,&zero);
+zero=0;MrsUnit_SetResult(arg0,&zero);
 }
 
 /* ---- auto/text_800750F8.c (merged: same original file) ---- */
 extern S3 lbl_803E83E8;
 
-void fn_800750F8(void) {
+void MrsBlur_SInit(void) {
     extern const Pmf lbl_803C9750;
 
-    *(Pmf *)&lbl_803E8380.fn0 = *(Pmf *)&lbl_803E83E8;
-    *(Pmf *)&lbl_803E8380.fn1 = lbl_803C9750;
+    *(Pmf *)&MrsBlur_CommandTable.fn0 = *(Pmf *)&lbl_803E83E8;
+    *(Pmf *)&MrsBlur_CommandTable.fn1 = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3098)(void) = (void (*)(void))fn_800750F8;
+__declspec(section ".ctors") static void (*const lbl_803B3098)(void) = (void (*)(void))MrsBlur_SInit;
 #pragma force_active reset
 
 /* .data 0x803E8380-0x803E83F8 */
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
 extern u8 lbl_8056EFF0[];
 extern u8 lbl_8056EFF8[];
-MsgTbl_800747B8 lbl_803E8380 = {
+MsgTbl_800747B8 MrsBlur_CommandTable = {
     3, lbl_8056EFF0, { 0, 0, 0 },
     0, lbl_8056EFF8, { 0, 0, 0 }
 };
-void *lbl_803E83A8[16] = {
-    0, 0, &fn_80074848, &fn_80093E54,
-    &fn_803ABC64, &fn_80074988, &fn_803ABC6C, &fn_80074A1C,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_80074BE0, &fn_80093DC0
+void *MrsBlur_vtbl[16] = {
+    0, 0, &MrsBlur_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &MrsBlur_Phase2Pre, &IzTask_Phase2Post, &MrsBlur_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &MrsBlur_SaveHsl, &MrsUnit_PrintStatus
 };
-S3 lbl_803E83E8 = { 0, -1, &fn_80074F18 };
+S3 lbl_803E83E8 = { 0, -1, &MrsBlur_loadhsl };
 
 #pragma explicit_zero_data on
 u8 lbl_8056EFF0[5] = "load";

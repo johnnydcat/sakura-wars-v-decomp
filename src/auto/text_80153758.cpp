@@ -5,7 +5,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-#include "cls/Obj803EC450.h"
+#include "cls/GnuParts.h"
 /* pointee structs (pointer analysis, s58) */
 #pragma readonly_strings on
 #pragma pool_strings on
@@ -18,10 +18,10 @@ typedef struct Motion80156A84 {
 struct ObjBase {
     u8 pad[0x10];
 };
-void fn_8000D82C(void *);
+void GnkDeleteArray(void *);
 
-M2C_UNK fn_8000ECA8(const char *, ...);
-M2C_UNK fn_8014B6A0(void);
+M2C_UNK GnkPrintf(const char *, ...);
+M2C_UNK SlgArmsBase_Phase3Pre(void);
 M2C_UNK fn_80164E5C(s32);
 struct TagObj : ObjBase {
     virtual void slot0();
@@ -45,30 +45,30 @@ typedef struct V_fn_801539C8_arg0 {
     u8 p50[0x4];
     f32 f54;
     u8 p58[0x8];
-    struct Obj80403420 **f60; /* the parts: [0], [4], [5 + 6 * k] */
+    struct SlgArmsSprite **f60; /* the parts: [0], [4], [5 + 6 * k] */
     s32 f64;
     u8 p68[0x12C];
     u32 f194;
-    union { u32 *f198; struct Obj80403420 **f198_o; };
+    union { u32 *f198; struct SlgArmsSprite **f198_o; };
     u32 f19C;
     u32 f1A0;
-    union { V_fn_80153768_arg0_a4_e a[100]; struct Obj80403420 *list[100]; };
-    union { s32 *f334; void *f334_1; struct Obj80403420 **f334_o; };
+    union { V_fn_80153768_arg0_a4_e a[100]; struct SlgArmsSprite *list[100]; };
+    union { s32 *f334; void *f334_1; struct SlgArmsSprite **f334_o; };
     u32 f338;
     f32 f33C;
     s32 f340;
     s32 f344;
 } V_fn_801539C8_arg0;
-void *fn_80153768(V_fn_801539C8_arg0 *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 arg4, u32 arg5) {
-    M2C_UNK fn_8014B41C(void *,s32,s32,s32);
+void *SlgArmsInfoActionOrder_ctor(V_fn_801539C8_arg0 *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 arg4, u32 arg5) {
+    M2C_UNK SlgArmsBase_ctor(void *,s32,s32,s32);
     
-    extern void *lbl_80402370[];
+    extern void *SlgArmsInfoActionOrder_vtbl[];
     extern const f32 lbl_80572F98;
     s32 i;
     u32 j;
-    fn_8014B41C(arg0,arg1,arg2,(s32)arg3);
-    arg0->f10=lbl_80402370;
-    arg0->f34=&lbl_80402370[14];
+    SlgArmsBase_ctor(arg0,arg1,arg2,(s32)arg3);
+    arg0->f10=SlgArmsInfoActionOrder_vtbl;
+    arg0->f34=&SlgArmsInfoActionOrder_vtbl[14];
     arg0->f0=0x41494153;
     arg0->f4C=0;
     arg0->f198=arg3;
@@ -83,30 +83,30 @@ void *fn_80153768(V_fn_801539C8_arg0 *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 a
     arg0->f340=0;
     for(j=0;j<arg4;j++,arg3++) { if(*arg3==arg5) break; }
     arg0->f4&=0xEFFFFFFF;
-    fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] Initialized.");
+    GnkPrintf("[SLG][SlgArmsInfoActionOrder] Initialized.");
     return arg0;
 }
 #pragma push
-M2C_UNK fn_80153940(V_fn_801539C8_arg0 *arg0, s32 arg1) {
+M2C_UNK SlgArmsInfoActionOrder_dtor(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     void fn_80154FC4(V_fn_801539C8_arg0 *);
-    M2C_UNK fn_8014B4FC(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    extern void *lbl_80402370[];
+    M2C_UNK SlgArmsBase_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    extern void *SlgArmsInfoActionOrder_vtbl[];
 
     if (arg0 != 0) {
-        arg0->f10 = lbl_80402370;
-        arg0->f34 = &lbl_80402370[14];
+        arg0->f10 = SlgArmsInfoActionOrder_vtbl;
+        arg0->f34 = &SlgArmsInfoActionOrder_vtbl[14];
         fn_80154FC4(arg0);
-        fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] Released.");
-        fn_8014B4FC((void *) arg0, 0);
+        GnkPrintf("[SLG][SlgArmsInfoActionOrder] Released.");
+        SlgArmsBase_dtor((void *) arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            GnkTask_Delete((void *) arg0);
         }
     }
     return (s32)arg0;
 }
 
-void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
+void SlgArmsInfoActionOrder_Phase2Pre(V_fn_801539C8_arg0 *arg0) {
     typedef struct Motion801539C8 {
         s32 type;
         f32 a;
@@ -117,13 +117,13 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
     } Motion801539C8;
     s32 fn_801661D0(s32);
     s32 fn_8014BFF0(void *);
-    void fn_801541F8(V_fn_801539C8_arg0 *, s32);
+    void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *, s32);
     void fn_80155084(V_fn_801539C8_arg0 *);
     void fn_80154E14(V_fn_801539C8_arg0 *);
     M2C_UNK fn_80164F2C(void *, void *, void *);
-    f32 fn_80372FDC(void);
-    f32 fn_80381588(s32);
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    f32 HySystem_GetScreenWidth(void);
+    f32 IzUtoF(s32);
+    M2C_UNK IzMemCopy(void *, void *, s32);
     void *fn_800B8BF4(void *, s32);
     s32 __cvt_fp2unsigned(f32);
     extern const f32 lbl_80572F98; extern const f32 lbl_80572F9C; extern const f32 lbl_80572FA0; extern const f32 lbl_80572FA4; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC;
@@ -132,7 +132,7 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
     Motion801539C8 m;
     u32 tagA;
     u32 tagB;
-    Obj80403420 *obj;
+    SlgArmsSprite *obj;
     TagObj *first;
     TagObj *last;
     void *res;
@@ -149,7 +149,7 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
     switch (flag = 0, arg0->f4C) {
     case 0:
         if (!fn_801661D0(0)) break;
-        fn_801541F8(arg0, (s32)arg0->f19C);
+        SlgArmsInfoActionOrder_SetupOrder(arg0, (s32)arg0->f19C);
         arg0->f4C = 1;
         arg0->f54 = lbl_80572F9C;
         arg0->f4 |= 0x10000000;
@@ -185,9 +185,9 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
             key = __lwbrx(&tagA, 0);
             res = last->find(key);
             fn_80164F2C(last, arg0->f60[4], res);
-            y = fn_80372FDC();
+            y = HySystem_GetScreenWidth();
             y = (y * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0 - lbl_80572FB4 * arg0->f33C;
-            x = -(lbl_80572FB4 * fn_80381588((s32)arg0->f1A0) + lbl_80572FB8);
+            x = -(lbl_80572FB4 * IzUtoF((s32)arg0->f1A0) + lbl_80572FB8);
             m.a = lbl_80572F98;
             m.type = 1;
             m.x = x;
@@ -199,9 +199,9 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
             key = __lwbrx(&tagB, 0);
             res = first->find(key);
             fn_80164F2C(first, arg0->f60[4], res);
-            y = fn_80372FDC();
+            y = HySystem_GetScreenWidth();
             y = (y * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0;
-            x = fn_80372FDC();
+            x = HySystem_GetScreenWidth();
             m.a = lbl_80572F98;
             m.type = 1;
             m.x = x;
@@ -209,7 +209,7 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
             m.b = lbl_80572FBC;
             m.c = lbl_80572F98;
         }
-        fn_8037EDD0(&arg0->f60[0]->f16C, &m, 0x18);
+        IzMemCopy(&arg0->f60[0]->f16C, &m, 0x18);
         arg0->f4C = 1;
         arg0->f54 = lbl_80572FC0;
         break;
@@ -226,8 +226,8 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
         arg0->f60[arg0->f340] &&
         arg0->f334 &&
         arg0->f334[arg0->f344]) {
-        obj = (Obj80403420 *)fn_800B8BF4(arg0->f60[arg0->f340], 3);
-        v = __cvt_fp2unsigned(lbl_80572FCC * (fn_80381588(obj->f90 >> 24) / lbl_80572FD0) + lbl_80572FC8);
+        obj = (SlgArmsSprite *)fn_800B8BF4(arg0->f60[arg0->f340], 3);
+        v = __cvt_fp2unsigned(lbl_80572FCC * (IzUtoF(obj->f90 >> 24) / lbl_80572FD0) + lbl_80572FC8);
         arg0->f334_o[arg0->f344]->f74 =
             0xFF000000 | ((u8)v << 16) | ((u8)v << 8) | (u8)v;
     }
@@ -235,17 +235,17 @@ void fn_801539C8(V_fn_801539C8_arg0 *arg0) {
 
 #pragma pop
 
-void fn_80153D60(V_fn_801539C8_arg0 *arg0) {
-void fn_8014B5B4(void *);
+void SlgArmsInfoActionOrder_Phase2Post(V_fn_801539C8_arg0 *arg0) {
+void SlgArmsBase_Phase2Post(void *);
 if ((arg0->f4&0x40000000) || arg0->f4C==8) return;
-fn_8014B5B4(arg0);
+SlgArmsBase_Phase2Post(arg0);
 }
 
-void fn_80153D84(V_fn_801539C8_arg0 *arg0) {
+void SlgArmsInfoActionOrder_Phase3Pre(V_fn_801539C8_arg0 *arg0) {
     s32 off;
     u32 i;
     if ((arg0->f4 & 0x40000000) || arg0->f4C == 8 || arg0->f4C == 0) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-    fn_8014B6A0();
+    SlgArmsBase_Phase3Pre();
     for (i = 0, off = 0; i < arg0->f1A0; off += 4, i++) {
         if (arg0->f334[i] != 0) {
             fn_80164E5C(arg0->f334[i]);
@@ -253,24 +253,24 @@ void fn_80153D84(V_fn_801539C8_arg0 *arg0) {
     }
 }
 
-void fn_80153E1C(V_fn_801539C8_arg0 *arg0) {
-M2C_UNK fn_8014B7F0();
+void SlgArmsInfoActionOrder_Phase3Post(V_fn_801539C8_arg0 *arg0) {
+M2C_UNK SlgArmsBase_Phase3Post();
 if ((arg0->f4&0x40000000) || arg0->f4C==8 || arg0->f4C==0) return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-fn_8014B7F0();
+SlgArmsBase_Phase3Post();
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80153E4C(V_fn_801539C8_arg0 *arg0,s32 arg1){
+void SlgArmsInfoActionOrder_CharChange(V_fn_801539C8_arg0 *arg0,s32 arg1){
 void fn_80154E14(V_fn_801539C8_arg0 *);void fn_80155084(V_fn_801539C8_arg0 *);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
 void fn_801654C8(void*,s32,s32,f32,f32,f32);
 void fn_80165530(void*,s32*,s32);
-f32 fn_80372FDC(void);f32 fn_80381588(s32);M2C_UNK fn_8037EDD0(void*,void*,s32);
+f32 HySystem_GetScreenWidth(void);f32 IzUtoF(s32);M2C_UNK IzMemCopy(void*,void*,s32);
 extern s32 lbl_8056F4E0;
 extern s32 lbl_8056F4E4;
 extern const f32 lbl_80572F98; extern const f32 lbl_80572FA0; extern const f32 lbl_80572FA4; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC; extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FB8; extern const f32 lbl_80572FBC; extern const f32 lbl_80572FC0; extern const f32 lbl_80572FD4;
 Motion80156A84 first,second,third;s32 commands[2];
-u32 next,current,old,flags;Obj80403420 *obj;f32 y,x,t,position,offset,x3;
+u32 next,current,old,flags;SlgArmsSprite *obj;f32 y,x,t,position,offset,x3;
 current=arg0->f338;next=current;
 if(arg1>0){next=current+1;if(arg0->f1A0<=next)next=0;}
 else if(arg1<0){if(current)next=current-1;else next=arg0->f1A0-1;}
@@ -281,43 +281,43 @@ fn_80165530(arg0->f60[4],commands,2);
 obj=arg0->f334_o[arg0->f338];
 if(obj)obj->f74=lbl_8056F4E0;
 obj=arg0->f334_o[next];if(obj)obj->f74=lbl_8056F4E4;
-fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] CharChange() old = %d, new = %d",arg0->f338,next);
+GnkPrintf("[SLG][SlgArmsInfoActionOrder] CharChange() old = %d, new = %d",arg0->f338,next);
 old=arg0->f338;
 if(old==0 && next==arg0->f1A0-1){
 fn_801654C8(arg0->f60[old*6+5],2,0,lbl_80572FC0,lbl_80572F98,lbl_80572F98);
 fn_80154E14(arg0);arg0->f4C=4;arg0->f54=lbl_80572FC0;
 }else if(old==arg0->f1A0-1 && next==0){
 fn_801654C8(arg0->f60[old*6+5],2,0,lbl_80572FC0,lbl_80572F98,lbl_80572F98);
-t=fn_80381588(arg0->f1A0);
+t=IzUtoF(arg0->f1A0);
 obj=arg0->f60[0];
 x=obj->f9C;position=-(lbl_80572FB4*t+lbl_80572FB8);
 first.a=lbl_80572F98;first.type=1;first.x=x;first.y=position;first.b=lbl_80572FBC;first.c=lbl_80572F98;
-fn_8037EDD0(&obj->f16C,&first,0x18);
-t=lbl_80572FB4*fn_80381588(arg0->f1A0-1)+(lbl_80572FB0+position);
+IzMemCopy(&obj->f16C,&first,0x18);
+t=lbl_80572FB4*IzUtoF(arg0->f1A0-1)+(lbl_80572FB0+position);
 obj=arg0->f60[4];x=obj->f9C;
 
 second.a=lbl_80572F98;second.type=1;second.x=x;second.y=t;second.b=lbl_80572FBC;second.c=lbl_80572F98;
-fn_8037EDD0(&obj->f16C,&second,0x18);
+IzMemCopy(&obj->f16C,&second,0x18);
 arg0->f4C=5;arg0->f54=lbl_80572FC0;
 }else{
 fn_80165394(arg0->f60[old*6+5],2,0,-1,lbl_80572F98,lbl_80572F98);
 fn_80155084(arg0);
 obj=arg0->f60[4];
 obj->f9C=lbl_80572FA0;flags=obj->fF0;obj->fA0=lbl_80572FA4;obj->fF0=flags|0x80000000;
-t=fn_80372FDC();position=(t*lbl_80572FA8-lbl_80572FAC)-lbl_80572FB0;
-t=fn_80381588(next);obj=arg0->f60[0];
+t=HySystem_GetScreenWidth();position=(t*lbl_80572FA8-lbl_80572FAC)-lbl_80572FB0;
+t=IzUtoF(next);obj=arg0->f60[0];
 y=position-lbl_80572FB4*t;x3=obj->f9C;
 third.a=lbl_80572F98;third.type=1;third.x=x3;third.y=y;third.b=lbl_80572FBC;third.c=lbl_80572F98;
-fn_8037EDD0(&obj->f16C,&third,0x18);
+IzMemCopy(&obj->f16C,&third,0x18);
 arg0->f4C=3;arg0->f54=lbl_80572FC0;
 }
 fn_80165394(arg0->f60[next*6+5],1,0,-1,lbl_80572F98,lbl_80572F98);
-arg0->f338=next;arg0->f33C=fn_80381588(next);
+arg0->f338=next;arg0->f33C=IzUtoF(next);
 }
 #pragma global_optimizer reset
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_801541F8(V_fn_801539C8_arg0 *arg0, s32 arg1) {
+void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     typedef struct Motion801541F8 {
         s32 type;
         f32 a;
@@ -330,18 +330,18 @@ void fn_801541F8(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     void fn_80154FC4(V_fn_801539C8_arg0 *);
     void fn_80154EF4(V_fn_801539C8_arg0 *);
     M2C_UNK fn_8014BEA0(void *);
-    M2C_UNK fn_8014B810(void *, s32, void *, s32);
+    M2C_UNK SlgArmsBase_CreateSpr(void *, s32, void *, s32);
     void *fn_80166244(s32);
-    void *fn_8000D7B8(s32);
-    Obj80403420 *fn_80163DF0(void *, s32);
-    f32 fn_80381588(s32);
-    f32 fn_80372FDC(void);
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    void *GnkNewArray(s32);
+    SlgArmsSprite *SlgArmsSmallNCCreateInst(void *, s32);
+    f32 IzUtoF(s32);
+    f32 HySystem_GetScreenWidth(void);
+    M2C_UNK IzMemCopy(void *, void *, s32);
     M2C_UNK fn_80164F2C(void *, void *, void *);
     void fn_80165394(void *, s32, s32, s32, f32, f32);
-    M2C_UNK fn_800B8A9C(void *, s32);
+    M2C_UNK GnuSpriteParts_SetAction(void *, s32);
     M2C_UNK fn_80165600(void *, s32, f32);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
     extern const f32 lbl_80572F98; extern const f32 lbl_80572FA8; extern const f32 lbl_80572FAC; extern const f32 lbl_80572FB0; extern const f32 lbl_80572FB4; extern const f32 lbl_80572FBC;
     extern const f32 lbl_80572FD8; extern const f32 lbl_80572FDC; extern const f32 lbl_80572FE0; extern const f32 lbl_80572FE4;
     extern s32 lbl_8056F4E8;
@@ -355,24 +355,24 @@ void fn_801541F8(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     u32 idx;
     u32 key;
     void *res;
-    Obj80403420 *obj;
-    struct { Obj80403420 **p; } arrays;
+    SlgArmsSprite *obj;
+    struct { SlgArmsSprite **p; } arrays;
     s32 sel, d;
     s32 n;
     u32 j, i, grp, k, group;
-    struct { Obj80403420 *p; } player;
+    struct { SlgArmsSprite *p; } player;
     struct { s32 value; } level;
-    struct { Obj80403420 *p; } arg;
+    struct { SlgArmsSprite *p; } arg;
     u32 tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10, tag11, tag12, tag13;
     Motion801541F8 m;
     V_fn_801539C8_arg0 *o = arg0;
 
-    arg.p = (Obj80403420 *)arg1;
-    player.p = (Obj80403420 *)lbl_8056FFBC->f68;
+    arg.p = (SlgArmsSprite *)arg1;
+    player.p = (SlgArmsSprite *)gSlgWork->f68;
     level.value = fn_801BEBE8(player.p);
     fn_80154FC4(arg0);
     for (n = 0; n < 100; n++) {
-        o->list[n] = (Obj80403420 *)1; /* dead store: the remainder's zero is created after the index (target order) */
+        o->list[n] = (SlgArmsSprite *)1; /* dead store: the remainder's zero is created after the index (target order) */
         o->list[n] = 0;
     }
     o->f344 = o->f194;
@@ -388,36 +388,36 @@ void fn_801541F8(V_fn_801539C8_arg0 *arg0, s32 arg1) {
         if (i != o->f344) { o->list[i] = o->f198_o[j]; ++j; }
         else o->list[i] = player.p;
     }
-    fn_8014B810(arg0, o->f1A0 * 6 + 5, fn_80166244(0), 2);
+    SlgArmsBase_CreateSpr(arg0, o->f1A0 * 6 + 5, fn_80166244(0), 2);
     fn_80154EF4(arg0);
     fn_8014BEA0(arg0);
-    fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] m_uUnitNum = %d, m_uTurnOrderNext = %d", o->f1A0, o->f344);
+    GnkPrintf("[SLG][SlgArmsInfoActionOrder] m_uUnitNum = %d, m_uTurnOrderNext = %d", o->f1A0, o->f344);
     sel = o->f344 * 6 + 5;
-    o->f334_o = (Obj80403420 **)fn_8000D7B8(o->f1A0 * 4);
+    o->f334_o = (SlgArmsSprite **)GnkNewArray(o->f1A0 * 4);
     for (i = 0; i < o->f1A0; i++) {
-        o->f334_o[i] = fn_80163DF0(o->list[i], 0x29);
+        o->f334_o[i] = SlgArmsSmallNCCreateInst(o->list[i], 0x29);
     }
     for (i = 0; i < o->f1A0; i++) {
         u32 id = o->list[i]->f90;
         if (id == arg.p->f90) {
             o->f338 = i;
-            o->f33C = fn_80381588(i);
+            o->f33C = IzUtoF(i);
             break;
         }
     }
-    x = fn_80372FDC();
+    x = HySystem_GetScreenWidth();
     y = (x * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0 - lbl_80572FB4 * o->f33C;
-    x = fn_80372FDC();
+    x = HySystem_GetScreenWidth();
     m.a = lbl_80572F98;
     m.type = 1;
     m.x = x;
     m.y = y;
     m.b = lbl_80572FBC;
     m.c = lbl_80572F98;
-    fn_8037EDD0(&o->f60[0]->f16C, &m, 0x18);
+    IzMemCopy(&o->f60[0]->f16C, &m, 0x18);
     for (i = 0; i < o->f1A0; i++) {
         if (i != o->f338 && i != o->f344) {
-            obj = (Obj80403420 *)o->f334_o[i];
+            obj = (SlgArmsSprite *)o->f334_o[i];
             if (obj) obj->f74 = lbl_8056F4E8;
         }
     }
@@ -442,8 +442,8 @@ void fn_801541F8(V_fn_801539C8_arg0 *arg0, s32 arg1) {
         default:
             if ((i - 5) % 6 == 0) {
                 if (grp != o->f338) {
-                    obj = (Obj80403420 *)o->f60[i];
-                    fn_800B8A9C(obj, 2);
+                    obj = (SlgArmsSprite *)o->f60[i];
+                    GnuSpriteParts_SetAction(obj, 2);
                     fn_80165600(obj, 2, obj->f124);
                     obj->f13C = (obj->f13C | 1) & ~2;
                 } else {
@@ -494,37 +494,37 @@ void fn_801541F8(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             tag1 = 0x534C5442;
             key = __lwbrx(&tag1, 0);
             j = d * 4;
-            obj = (Obj80403420 *)(*(void **)((u8 *)arrays.p + j));
+            obj = (SlgArmsSprite *)(*(void **)((u8 *)arrays.p + j));
             res = ((TagObj *)obj)->find(key);
             fn_80164F2C(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             break;
         case 2:
             tag2 = 0x534C5443;
             key = __lwbrx(&tag2, 0);
-            obj = (Obj80403420 *)arrays.p[5];
+            obj = (SlgArmsSprite *)arrays.p[5];
             res = ((TagObj *)obj)->find(key);
             fn_80164F2C(arrays.p[5], arrays.p[idx], res);
-            obj = (Obj80403420 *)o->f60[idx];
+            obj = (SlgArmsSprite *)o->f60[idx];
             obj->f1E8 = fD;
             obj->f1EC = fB;
             break;
         case 4:
             tag3 = 0x534C5443;
             key = __lwbrx(&tag3, 0);
-            obj = (Obj80403420 *)(arrays.p[(s32)(o->f338 * 6) + 5]);
+            obj = (SlgArmsSprite *)(arrays.p[(s32)(o->f338 * 6) + 5]);
             res = ((TagObj *)obj)->find(key);
             fn_80164F2C(arrays.p[(s32)(o->f338 * 6) + 5], arrays.p[idx], res);
-            obj = (Obj80403420 *)o->f60[idx];
+            obj = (SlgArmsSprite *)o->f60[idx];
             obj->f1E8 = fC;
             obj->f1EC = fB;
             break;
         case 3:
             tag4 = 0x534C5443;
             key = __lwbrx(&tag4, 0);
-            obj = (Obj80403420 *)((*(Obj80403420 ** const *)&o->f60)[sel]);
+            obj = (SlgArmsSprite *)((*(SlgArmsSprite ** const *)&o->f60)[sel]);
             res = ((TagObj *)obj)->find(key);
             fn_80164F2C(obj, o->f60[idx], res);
-            obj = (Obj80403420 *)o->f60[idx];
+            obj = (SlgArmsSprite *)o->f60[idx];
             obj->f1E8 = fA;
             obj->f1EC = fB;
             break;
@@ -533,21 +533,21 @@ void fn_801541F8(V_fn_801539C8_arg0 *arg0, s32 arg1) {
             if (idx == 5) {
                 tag5 = 0x534C5441;
                 key = __lwbrx(&tag5, 0);
-                obj = (Obj80403420 *)arrays.p[0];
+                obj = (SlgArmsSprite *)arrays.p[0];
                 res = ((TagObj *)obj)->find(key);
                 fn_80164F2C(arrays.p[0], arrays.p[idx], res);
             } else {
                 tag6 = 0x534C5442;
                 key = __lwbrx(&tag6, 0);
                 j = (idx - 6) * 4;
-                obj = (Obj80403420 *)(*(void **)((u8 *)arrays.p + j));
+                obj = (SlgArmsSprite *)(*(void **)((u8 *)arrays.p + j));
                 res = ((TagObj *)obj)->find(key);
                 fn_80164F2C(*(void **)((u8 *)arrays.p + j), arrays.p[idx], res);
             }
             if (o->f334_o[k]) {
                 tag7 = 0x534C5443;
                 key = __lwbrx(&tag7, 0);
-                obj = (Obj80403420 *)o->f60[idx];
+                obj = (SlgArmsSprite *)o->f60[idx];
                 res = ((TagObj *)obj)->find(key);
                 fn_80164F2C(o->f60[idx], o->f334_o[k], res);
             }
@@ -600,8 +600,8 @@ void fn_80154E14(V_fn_801539C8_arg0 *arg0) {
         f32 x;
         f32 y;
     } Motion80154E14;
-    f32 fn_80372FDC(void);
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    f32 HySystem_GetScreenWidth(void);
+    M2C_UNK IzMemCopy(void *, void *, s32);
     extern const f32 lbl_80572F98;
     extern const f32 lbl_80572FB0;
     extern const f32 lbl_80572FB4;
@@ -610,11 +610,11 @@ void fn_80154E14(V_fn_801539C8_arg0 *arg0) {
     extern const f32 lbl_80572FE8;
     Motion80154E14 first;
     Motion80154E14 second;
-    Obj80403420 *obj;
+    SlgArmsSprite *obj;
     f32 y;
     f32 x;
 
-    y = lbl_80572FE8 + fn_80372FDC();
+    y = lbl_80572FE8 + HySystem_GetScreenWidth();
     obj = arg0->f60[0];
     x = obj->f9C;
     first.a = lbl_80572F98;
@@ -623,8 +623,8 @@ void fn_80154E14(V_fn_801539C8_arg0 *arg0) {
     first.y = y;
     first.b = lbl_80572FBC;
     first.c = lbl_80572F98;
-    fn_8037EDD0(&obj->f16C, &first, 0x18);
-    y = lbl_80572FE8 + fn_80372FDC();
+    IzMemCopy(&obj->f16C, &first, 0x18);
+    y = lbl_80572FE8 + HySystem_GetScreenWidth();
     obj = arg0->f60[4];
     x = obj->f9C;
     y = lbl_80572FB4 * arg0->f33C + (lbl_80572FB0 + (lbl_80572FE0 + y));
@@ -634,13 +634,13 @@ void fn_80154E14(V_fn_801539C8_arg0 *arg0) {
     second.y = y;
     second.b = lbl_80572FBC;
     second.c = lbl_80572F98;
-    fn_8037EDD0(&obj->f16C, &second, 0x18);
+    IzMemCopy(&obj->f16C, &second, 0x18);
 }
 
 extern const f32 lbl_80572F98;
 extern const f32 lbl_80572FB4;
 void fn_80154EF4(V_fn_801539C8_arg0 *arg0) {
-    Obj80403420 *obj;
+    SlgArmsSprite *obj;
     s32 type;
     s32 off;
     s32 i;
@@ -660,7 +660,7 @@ void fn_80154EF4(V_fn_801539C8_arg0 *arg0) {
             break;
         default:
             type = (i - 5) % 6 == 0 ? 0x28 : 0x29;
-            obj = *(Obj80403420 **)((u8 *)arg0->f60 + off);
+            obj = *(SlgArmsSprite **)((u8 *)arg0->f60 + off);
             obj->f1F0 = lbl_80572FB4;
             obj->f1F4 = lbl_80572F98;
             obj->f13C |= 0x20;
@@ -686,7 +686,7 @@ void fn_80154FC4(V_fn_801539C8_arg0 *arg0) {
         }
     }
     if (arg0->f334 != NULL) {
-        fn_8000D82C(arg0->f334);
+        GnkDeleteArray(arg0->f334);
         arg0->f334_1 = NULL;
     }
     arg0->f1A0 = 0;
@@ -694,11 +694,11 @@ void fn_80154FC4(V_fn_801539C8_arg0 *arg0) {
 #pragma pop
 
 void fn_80155084(V_fn_801539C8_arg0 *arg0) {
-    M2C_UNK fn_80164FE4(Obj80403420 *, Obj80403420 *);
+    M2C_UNK fn_80164FE4(SlgArmsSprite *, SlgArmsSprite *);
     s32 off;
     s32 i;
-    Obj80403420 **base;
-    Obj80403420 *val;
+    SlgArmsSprite **base;
+    SlgArmsSprite *val;
 
     for (off = 0, i = 0; i < arg0->f64; off += 4, i++) {
         base = arg0->f60;
@@ -709,27 +709,27 @@ void fn_80155084(V_fn_801539C8_arg0 *arg0) {
     }
 }
 
-void fn_801550F4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80153940(V_fn_801539C8_arg0 *, s32);
-    fn_80153940((V_fn_801539C8_arg0 *)(arg0 - 0x34), arg1);
+void SlgArmsInfoActionOrder_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgArmsInfoActionOrder_dtor(V_fn_801539C8_arg0 *, s32);
+    SlgArmsInfoActionOrder_dtor((V_fn_801539C8_arg0 *)(arg0 - 0x34), arg1);
 }
 
 /* data (moved from auto_data/data_80402370.c) */
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
 extern void fn_8019A3D0();
 extern void fn_800F0240();
-void *lbl_80402370[20] = {
-    0, 0, &fn_80153940, &fn_803ABC60,
-    &fn_803ABC64, &fn_801539C8, &fn_80153D60, &fn_80153D84,
-    &fn_80153E1C, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, 0, 0,
-    &fn_801550F4, &fn_8019A3D0, &fn_800F0240, 0
+void *SlgArmsInfoActionOrder_vtbl[20] = {
+    0, 0, &SlgArmsInfoActionOrder_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SlgArmsInfoActionOrder_Phase2Pre, &SlgArmsInfoActionOrder_Phase2Post, &SlgArmsInfoActionOrder_Phase3Pre,
+    &SlgArmsInfoActionOrder_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, 0, 0,
+    &SlgArmsInfoActionOrder_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
 };
 
 /* data (moved from auto_data/sdata2_80572F98.c) */

@@ -1,7 +1,7 @@
 /* Functions from 0x8001DC68 to 0x8001E134, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8001DF18: first parameter of fn_8001DF18 */
+/* S8001DF18: first parameter of AbkSetupABDA */
 #define S8001DF18_MEMBERS \
     u32 f0; \
     u8 p4[0x8]; \
@@ -11,7 +11,7 @@
     u8 p14[0x4]; \
     u32 f18;
 typedef struct S8001DF18 { S8001DF18_MEMBERS } S8001DF18;
-/* S8001E0A4: first parameter of fn_8001E0A4 */
+/* S8001E0A4: first parameter of AbkGetABDASubChunk */
 #define S8001E0A4_MEMBERS \
     u32 f0; \
     u8 p4[0x8]; \
@@ -35,18 +35,18 @@ struct T_fn_8001E0A4_p { T_fn_8001E0A4_p_MEMBERS };
 
 extern s32 lbl_8056FDA0;
 
-s32 fn_8001F110(void *, u32);
+s32 AbkData_SelectObject(void *, u32);
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
 
-void fn_8001DC68(Obj803E5138 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8001F110(void *, u32);
+void fn_8001DC68(AbkScene *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK AbkData_SelectObject(void *, u32);
     u32 i;
 
     if (!(arg0->f0 & 0x40000000) && arg0->fB0 != 0) {
         for (i = 0; i < arg0->fAC; i++) {
-            fn_8001F110(arg0->f8C, i);
+            AbkData_SelectObject(arg0->f8C, i);
             if (arg0->f8C->f14_p->f4 == (u32) arg1) {
                 arg0->fB0[i].fA |= 1;
                 arg0->fB0[i].f0 = arg1;
@@ -56,9 +56,9 @@ void fn_8001DC68(Obj803E5138 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8001DD18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
+void fn_8001DD18(AbkScene *arg0, u32 arg1, s8 arg2) {
     void fn_80020A60(void *, s8, s8);
-    Obj803E5160 *node;
+    AbkObject *node;
     u32 offset;
 
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
@@ -68,7 +68,7 @@ void fn_8001DD18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
         vObj803E5138_fB0->f8 = arg2;
         }
         if (arg0->f98) {
-            fn_8001F110(arg0->f8C, arg1);
+            AbkData_SelectObject(arg0->f8C, arg1);
             if (arg0->fB0) {
                 if (arg0->f90->f0 & 0x100) {
                     node = *arg0->f98;
@@ -88,8 +88,8 @@ void fn_8001DD18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
 
 void fn_80020A60(void *, s8, s8);
 
-void fn_8001DE18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
-    Obj803E5160 *node;
+void fn_8001DE18(AbkScene *arg0, u32 arg1, s8 arg2) {
+    AbkObject *node;
     u32 offset;
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
@@ -98,7 +98,7 @@ void fn_8001DE18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
         vObj803E5138_fB0->f9 = arg2;
         }
         if (arg0->f98) {
-            fn_8001F110(arg0->f8C,arg1);
+            AbkData_SelectObject(arg0->f8C,arg1);
             if (arg0->fB0) {
                 if (arg0->f90->f0 & 0x100) {
                     node = *arg0->f98;
@@ -114,43 +114,43 @@ void fn_8001DE18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
     }
 }
 
-s32 fn_8001DF18(S8001DF18 *arg0) {
-void fn_80379EB8(u8 *,...);
-void fn_803767E8(s32,void *);
+s32 AbkSetupABDA(S8001DF18 *arg0) {
+void IzWarning(u8 *,...);
+void IzPof0Apply(s32,void *);
 extern u8 lbl_803B7808[];
 u32 version,report,swapped,chunkOffset,offset;
 u16 flags;
 T_fn_8001DF18_chunk *chunk;
 if(!arg0) {
-fn_80379EB8(lbl_803B7808);
+IzWarning(lbl_803B7808);
 goto fail;
 }
 offset=arg0->f18;
 if(arg0->f0!=0x41424441) {
-fn_80379EB8(lbl_803B7808+0x1F);
+IzWarning(lbl_803B7808+0x1F);
 goto fail;
 }
 flags=arg0->fC;
 if(!(ABDA_SWAP16(flags)&0x100)) {
 version=arg0->f10;
 if(ABDA_SWAP32(version)!=0x77820D59) {
-fn_80379EB8(lbl_803B7808+0x39);
-fn_80379EB8(lbl_803B7808+0x75,0x131F0C6,1);
+IzWarning(lbl_803B7808+0x39);
+IzWarning(lbl_803B7808+0x75,0x131F0C6,1);
 report=arg0->f10;
 swapped=((report<<8)&0xFF0000);
 swapped |= report<<24;
 swapped=(swapped&~0xFF00)|((report>>8)&0xFF00);
 swapped=(swapped&~0xFF)|(report>>24);
-fn_80379EB8(lbl_803B7808+0x9A,swapped/100,swapped%100);
+IzWarning(lbl_803B7808+0x9A,swapped/100,swapped%100);
 goto fail;
 }
 chunk=(T_fn_8001DF18_chunk *)((u8 *)arg0+ABDA_SWAP32(offset));
 if(chunk->f0!=0x504F4630) {
-fn_80379EB8(lbl_803B7808+0xBF);
+IzWarning(lbl_803B7808+0xBF);
 goto fail;
 }
 chunkOffset=chunk->f8;
-fn_803767E8(((s32)arg0),(u8 *)chunk+ABDA_SWAP32(chunkOffset));
+IzPof0Apply(((s32)arg0),(u8 *)chunk+ABDA_SWAP32(chunkOffset));
 arg0->fC=1;
 }
 return ((s32)arg0);
@@ -162,7 +162,7 @@ typedef struct V_fn_8001E0A4_arg0_arg1_8 {
     u8 p0[0x20];
     u8 * f20;
 } V_fn_8001E0A4_arg0_arg1_8;
-s32 fn_8001E0A4(S8001E0A4 *arg0, u32 arg1) {
+s32 AbkGetABDASubChunk(S8001E0A4 *arg0, u32 arg1) {
     s32 flags;
     u32 x;
     T_fn_8001E0A4_p *p;

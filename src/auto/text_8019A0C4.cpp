@@ -1,9 +1,9 @@
 /* Functions from 0x8019A0C4 to 0x8019A698, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406E20.h"
-#include "cls/Obj80406178.h"
-#include "cls/Obj80405DF0.h"
-#include "cls/Obj80406F80.h"
+#include "cls/SlgWorkRef.h"
+#include "cls/SlgEnvCtrl.h"
+#include "cls/SlgUnitStateBase.h"
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
@@ -35,18 +35,18 @@ struct Obj80405DD8_f4 { Obj80405DD8_f4_MEMBERS };
     struct Obj80405DD8_f10 *f10;
 struct Obj80405DD8_fC { Obj80405DD8_fC_MEMBERS };
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
 void fn_8019AA40(void *, s32);
 s32 fn_8019A894(void *);
-s32 fn_801B3688(const void *, s32);
+s32 SlgUnit_IsAbkFinished(const void *, s32);
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
-M2C_UNK fn_801BE2D0(void *);
+M2C_UNK SlgUnitStateBase_Kill(void *);
 
 static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     s32 fn_801C113C(void *);
@@ -71,27 +71,27 @@ struct UpdateObj {
     virtual void v02(s32 arg);
 };
 
-void fn_801BE33C(s32);
+void SlgUnitStateBase_Phase3Pre(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-static void fn_80197728(Obj80405DF0 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+static void fn_80197728(SlgEnvCtrl *arg0) {
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-void fn_8019A0C4(Obj80405D80 *arg0) {
+void SlgUnitStateYell_Kill(SlgUnitStateYell *arg0) {
     M2C_UNK fn_801C123C(void *);
-    M2C_UNK fn_801BE2D0(void *);
+    M2C_UNK SlgUnitStateBase_Kill(void *);
 
     fn_801C123C(arg0->f4C);
-    fn_801BE2D0(arg0);
+    SlgUnitStateBase_Kill(arg0);
 }
 
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
-void fn_8019A0FC(Obj80405D80 *arg0) {
+void fn_8019A0FC(SlgUnitStateYell *arg0) {
     fn_801C19FC(((s32)arg0->f4C));
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x22);
     ((Obj80406E20V *)arg0->f4C)->m801BF250();
@@ -106,17 +106,17 @@ typedef struct V_fn_8019A17C_temp_r4 {
     u8 pB4[0xF4];
     S801A54EC_f1A8 *f1A8;
 } V_fn_8019A17C_temp_r4;
-void fn_8019A17C(Obj80405D80 *arg0) {
-    M2C_UNK fn_803ABC60();
-    s32 fn_801B3688(const void *, s32);
+void SlgUnitStateYell_Phase1Pre(SlgUnitStateYell *arg0) {
+    M2C_UNK IzTask_Phase1Pre();
+    s32 SlgUnit_IsAbkFinished(const void *, s32);
     void fn_801BFC14(s32);
     s32 fn_801C113C(void *);
     s32 var_r0;
     V_fn_8019A17C_temp_r4 *temp_r4;
     s32 temp;
 
-    fn_803ABC60();
-    if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)arg0->f4C, 0x15) != 0) {
+    IzTask_Phase1Pre();
+    if (!((s32)arg0->f48 & 3) && SlgUnit_IsAbkFinished((const void *)arg0->f4C, 0x15) != 0) {
         temp = fn_801C113C(arg0->f4C) == 1;
         if (temp == 0) {
             temp_r4 = (V_fn_8019A17C_temp_r4 *)arg0->f4C;
@@ -133,43 +133,43 @@ void fn_8019A17C(Obj80405D80 *arg0) {
     }
 }
 
-void fn_8019A214(void *arg0) {
- fn_801BE33C((s32)arg0);
+void SlgUnitStateYell_Phase3Pre(void *arg0) {
+ SlgUnitStateBase_Phase3Pre((s32)arg0);
  if (arg0) return;
 }
 
-void fn_8019A240(s32 arg0) {
-    M2C_UNK fn_800FA2E8(s32);
-    fn_800FA2E8(arg0 - 0x34);
+void SlgUnitStateYell_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgUnitStateYell_dtor(s32);
+    SlgUnitStateYell_dtor(arg0 - 0x34);
 }
 
 extern void fn_800F0240();
-M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1);
+M2C_UNK SlgMsgNode_dtor(SlgMsgNode *arg0, s32 arg1);
 void fn_8019A3D0(void *arg0, s32 arg1);
-void fn_8019A5D8(Obj80405DF0 *arg0);
-void fn_8019A674(Obj80405DF0 *arg0);
-void fn_8019A698(void *arg0);
-void fn_8019A9DC(void *arg0, s32 arg1);
-M2C_UNK fn_8019AAC0(s32 arg0, s32 arg1);
-void fn_8019AB28(s32 arg0, s32 arg1);
-void fn_8019AB30(s32 arg0, s32 arg1);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80405DD8[6] = {
-    0, 0, &fn_8019A2F0, &fn_8019A3D0,
+void SlgEnvCtrl_Kill(SlgEnvCtrl *arg0);
+void SlgEnvCtrl_Phase2Pre(SlgEnvCtrl *arg0);
+void SlgEnvCtrl_Phase3Pre(void *arg0);
+void SlgEnvCtrl_Procedure(void *arg0, s32 arg1);
+M2C_UNK SlgEnvCtrl_dtor(s32 arg0, s32 arg1);
+void SlgEnvCtrl_dtor_thunk(s32 arg0, s32 arg1);
+void SlgEnvCtrl_Procedure_thunk(s32 arg0, s32 arg1);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SlgMsgNode_vtbl[6] = {
+    0, 0, &SlgMsgNode_dtor, &fn_8019A3D0,
     &fn_800F0240, 0
 };  /* 0x80405DD8 size 0x18 */
-void *lbl_80405DF0[20] = {
-    0, 0, &fn_8019AAC0, &fn_803ABC60,
-    &fn_803ABC64, &fn_8019A674, &fn_803ABC6C, &fn_8019A698,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_8019A5D8, 0, 0,
-    &fn_8019AB28, &fn_8019A3D0, &fn_8019AB30, &fn_8019A9DC
+void *SlgEnvCtrl_vtbl[20] = {
+    0, 0, &SlgEnvCtrl_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SlgEnvCtrl_Phase2Pre, &IzTask_Phase2Post, &SlgEnvCtrl_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgEnvCtrl_Kill, 0, 0,
+    &SlgEnvCtrl_dtor_thunk, &fn_8019A3D0, &SlgEnvCtrl_Procedure_thunk, &SlgEnvCtrl_Procedure
 };  /* 0x80405DF0 size 0x50 */
 
 typedef struct V_fn_8019A248_arg1 {
@@ -180,22 +180,22 @@ typedef struct V_fn_8019A248_var_r3 {
     u8 p0[0x10];
     union { V_fn_8019A248_var_r3 *f10; s32 f10_1; };
 } V_fn_8019A248_var_r3;
-M2C_UNK fn_8019A248(s32 arg0,V_fn_8019A248_arg1 *arg1) {
-    void *fn_8019F090(void *);
+M2C_UNK SlgMsgNode_ctor(s32 arg0,V_fn_8019A248_arg1 *arg1) {
+    void *SlgWorkRef_ctor(void *);
     
-    extern struct UpdateObj *lbl_8056FF60;
+    extern struct UpdateObj *gSlgMsgNodeRoot;
     V_fn_8019A248_var_r3 *var_r3;
     V_fn_8019A248_var_r3 *temp_r0;
-    Obj80405DD8 *obj = (Obj80405DD8 *)arg0;
+    SlgMsgNode *obj = (SlgMsgNode *)arg0;
 
-    fn_8019F090((void *) arg0);
-    obj->f0 = lbl_80405DD8;
+    SlgWorkRef_ctor((void *) arg0);
+    obj->f0 = SlgMsgNode_vtbl;
     obj->f4 = (void *)arg1;
     obj->f8 = 0;
     if (arg1 == 0) {
         obj->fC = 0;
         obj->f10 = 0;
-        lbl_8056FF60 = (struct UpdateObj *) arg0;
+        gSlgMsgNodeRoot = (struct UpdateObj *) arg0;
     } else {
         var_r3 = (V_fn_8019A248_var_r3 *)arg1->f8;
         if (var_r3 == NULL) {
@@ -205,7 +205,7 @@ M2C_UNK fn_8019A248(s32 arg0,V_fn_8019A248_arg1 *arg1) {
             while ((temp_r0 = var_r3->f10) != NULL) {
                 var_r3 = temp_r0;
             }
-            obj->fC = (Obj80405DD8 *)var_r3;
+            obj->fC = (SlgMsgNode *)var_r3;
             var_r3->f10_1 = arg0;
         }
         obj->f10 = 0;
@@ -213,15 +213,15 @@ M2C_UNK fn_8019A248(s32 arg0,V_fn_8019A248_arg1 *arg1) {
     return arg0;
 }
 
-M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
-    void *fn_8019F0FC(void *, s32);
-    M2C_UNK fn_8000D810(void *);
-    extern struct UpdateObj *lbl_8056FF60;
+M2C_UNK SlgMsgNode_dtor(SlgMsgNode *arg0, s32 arg1) {
+    void *SlgWorkRef_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
+    extern struct UpdateObj *gSlgMsgNodeRoot;
     Obj80405DD8_f4 *self;
 
     if (arg0 != NULL) {
         if (arg0->f4 == NULL) {
-            lbl_8056FF60 = (UpdateObj *)NULL;
+            gSlgMsgNodeRoot = (UpdateObj *)NULL;
         }
         if (arg0->f10 != NULL) {
             arg0->f10->fC = arg0->fC;
@@ -232,9 +232,9 @@ M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
     self = (Obj80405DD8_f4 *)arg0->f4;
             self->f8 = (Obj80405DD8_f10 *)arg0->f10;
         }
-        fn_8019F0FC(arg0, 0);
+        SlgWorkRef_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return (M2C_UNK) arg0;
@@ -263,11 +263,11 @@ UpdateObj *fn_8019A3A0(void *arg0, V_fn_8019A3A0_arg1 *arg1) {
     }
     return next;
 }
-extern UpdateObj *lbl_8056FF60;
+extern UpdateObj *gSlgMsgNodeRoot;
 void fn_8019A3D0(void *arg0, s32 arg1) {
     UpdateObj *obj;
 
-    for (obj = lbl_8056FF60; obj != NULL; obj = fn_8019A3A0(arg0, (V_fn_8019A3A0_arg1 *)obj)) {
+    for (obj = gSlgMsgNodeRoot; obj != NULL; obj = fn_8019A3A0(arg0, (V_fn_8019A3A0_arg1 *)obj)) {
         obj->v02(arg1);
     }
 }
@@ -276,29 +276,29 @@ typedef struct V_fn_8019A444_arg0 {
     u8 p0[0x60];
     f32 f60;
 } V_fn_8019A444_arg0;
-void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
+void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
     V_fn_8019A444_arg0 *self = (V_fn_8019A444_arg0 *)arg0;
- M2C_UNK fn_800177E8(void *, s32);
- M2C_UNK fn_8019A248(s32,V_fn_8019A248_arg1 *);
+ M2C_UNK GnkTask_ctor2(void *, s32);
+ M2C_UNK SlgMsgNode_ctor(s32,V_fn_8019A248_arg1 *);
 
- void fn_8037204C(s32 *,s32 *,s32);
- void *fn_8000D760(s32);
- void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
+ void HyCalcScreenTexSize(s32 *,s32 *,s32);
+ void *GnkNew(s32);
+ void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
  void fn_8001BA78(void *);
  void *fn_8000FBB0(s32);
  void *fn_800BDDF8(void *,void *);
- M2C_UNK fn_8000ECA8(const char *,...);
- M2C_UNK fn_8000ED4C(char *,...);
+ M2C_UNK GnkPrintf(const char *,...);
+ M2C_UNK GnkErrorf(char *,...);
  
  extern const struct Pool_lbl_803C24F0 lbl_803C24F0;
  
  s32 spC,sp8;
  void *p;
  void *q;
- fn_800177E8(arg0,(s32)arg1);
- fn_8019A248((s32)&arg0->f34,arg2);
- arg0->f10=lbl_80405DF0;
- arg0->f34=&lbl_80405DF0[14];
+ GnkTask_ctor2(arg0,(s32)arg1);
+ SlgMsgNode_ctor((s32)&arg0->f34,arg2);
+ arg0->f10=SlgEnvCtrl_vtbl;
+ arg0->f34=&SlgEnvCtrl_vtbl[14];
  arg0->f0=0x4E434553;
  arg0->f4C=0;
  arg0->f50=0;
@@ -316,29 +316,29 @@ void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  arg0->f7C=0;
  fn_8019AA40(arg0,1);
  fn_8019A894(arg0);
- fn_8037204C(&spC,&sp8,0x11);
- p=fn_8000D760(0x40);
- if(p) p=fn_80370B34(p,spC,sp8,0xF3000011,0,0,0);
+ HyCalcScreenTexSize(&spC,&sp8,0x11);
+ p=GnkNew(0x40);
+ if(p) p=HyTexSurface_ctor2(p,spC,sp8,0xF3000011,0,0,0);
  arg0->f50 = (s32)p;
  if(p) {
  fn_8001BA78(p);
- q=fn_8000D760(0x58);
+ q=GnkNew(0x58);
  if(q) q=fn_800BDDF8(q,fn_8000FBB0(1));
  arg0->f64 = (s32)q;
  if(q) {
  arg0->f4|=0x20000000;
- fn_8000ECA8(lbl_803C24F0.s0);
+ GnkPrintf(lbl_803C24F0.s0);
  return arg0;
  }
  }
- fn_8000ED4C((char *)lbl_803C24F0.s1C);
+ GnkErrorf((char *)lbl_803C24F0.s1C);
  arg0->f4|=0x40000000;
  return arg0;
 }
 
 void fn_8019A814(void *);
 
-void fn_8019A5D8(Obj80405DF0 *arg0) {
+void SlgEnvCtrl_Kill(SlgEnvCtrl *arg0) {
     DelObj *owned;
     Obj80406E20V *child;
 
@@ -357,7 +357,7 @@ void fn_8019A5D8(Obj80405DF0 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-void fn_8019A674(Obj80405DF0 *arg0) {
+void SlgEnvCtrl_Phase2Pre(SlgEnvCtrl *arg0) {
     M2C_UNK fn_800BDFE0(s32);
 
     if (arg0->f4 & 0x40000000) {
@@ -369,9 +369,9 @@ void fn_8019A674(Obj80405DF0 *arg0) {
     fn_800BDFE0(arg0->f64);
 }
 
-void * fn_8019F090(void *arg0);
+void * SlgWorkRef_ctor(void *arg0);
 
-void * fn_8019F0FC(void *arg0, s32 arg1);
+void * SlgWorkRef_dtor(void *arg0, s32 arg1);
 
 extern const s32 lbl_803C24D0[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
 
@@ -380,6 +380,6 @@ extern const struct Pool_lbl_803C24F0 lbl_803C24F0 = {
     "[Error][SLG][EnvCtrl] Fail in initialization.\0\0\0\0\0\0"
 };
 
-struct UpdateObj *lbl_8056FF60 = 0;
+struct UpdateObj *gSlgMsgNodeRoot = 0;
 
 } /* extern "C" */

@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803FEBD8_H
 #define CLS_OBJ803FEBD8_H
-/* Obj803FEBD8: vtable lbl_803FEBD8 (auto/text_8012D81C.c) */
+/* Obj803FEBD8: vtable SlgUnitChar10023Thinker_vtbl (auto/text_8012D81C.c) */
 #define Obj803FEBD8_MEMBERS \
     u8 p0[0x4C]; \
     void *f4C; \

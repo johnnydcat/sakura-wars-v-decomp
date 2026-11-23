@@ -444,12 +444,12 @@ void * __dt__Q44nw4r3snd6detail11MmlSeqTrackFv(void *arg0, s32 arg1);
 
 void *__dt__Q44nw4r3snd6detail11MmlSeqTrackFv(void *arg0, s32 arg1) {
     M2C_UNK __dt__Q44nw4r3snd6detail8SeqTrackFv(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         __dt__Q44nw4r3snd6detail8SeqTrackFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -498,10 +498,10 @@ void Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(MmlSeqTrackAllocator
 void * __dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv(void *arg0, s32 arg1);
 
 void *__dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
+        GnkDelete(arg0);
     }
     return arg0;
 }
@@ -529,7 +529,7 @@ void *__dt__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *arg0, s32 arg1) {
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
     Ret8029B690 DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *, s32, s32, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     extern void *lbl_80415C60[];
     s32 start;
 
@@ -544,7 +544,7 @@ void *__dt__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *arg0, s32 arg1) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         arg0->mAllocAddress = 0;
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

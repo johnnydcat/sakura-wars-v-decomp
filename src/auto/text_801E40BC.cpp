@@ -10,7 +10,7 @@ extern "C" {
     Obj80438A40V *f0; \
     Obj80438A40V *f4;
 typedef struct S801E417C { S801E417C_MEMBERS } S801E417C;
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_801E42BC_arg1 T_fn_801E42BC_arg1;
 typedef struct T_fn_801E42BC_hit T_fn_801E42BC_hit;
@@ -26,30 +26,30 @@ struct T_fn_801E42BC_arg1 { T_fn_801E42BC_arg1_MEMBERS };
     s32 f28;
 struct T_fn_801E42BC_hit { T_fn_801E42BC_hit_MEMBERS };
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 void *fn_801E40BC(S801E40BC *arg0, s32 arg1) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     void OSSleepTicks(u64);
     void fn_8035F18C(s32);
     void fn_8035F19C(f32);
-    void *fn_8035F4FC(void *, s32);
-    void *fn_8036A7EC(void *, void *);
+    void *HyModel_ctor(void *, s32);
+    void *HyObject_ctor2(void *, void *);
     void *obj;
 
-    obj = fn_8000D760(0x98);
+    obj = GnkNew(0x98);
     if (obj != NULL) {
-        obj = fn_8035F4FC(obj, arg1);
+        obj = HyModel_ctor(obj, arg1);
     }
-    arg0->f0 = (Obj80438A20 *)obj;
+    arg0->f0 = (HyModel *)obj;
     while (arg0->f0->f90 != 0) {
         OSSleepTicks(*(u32 *) 0x800000F8 / 4 / 1000000);
     }
-    obj = fn_8000D760(0x150);
+    obj = GnkNew(0x150);
     if (obj != NULL) {
-        obj = fn_8036A7EC(obj, arg0->f0);
+        obj = HyObject_ctor2(obj, arg0->f0);
     }
-    arg0->f4 = (Obj80439240 *)obj;
+    arg0->f4 = (HyObject *)obj;
     fn_8035F18C(1);
     fn_8035F19C(9.99999975e-06f);
     return arg0;
@@ -70,43 +70,43 @@ void *fn_801E417C(S801E417C *arg0, s32 arg1) {
             arg0->f0 = 0;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
 /* ---- functions from auto/text_801E4214.c (same original file: merged) ---- */
 
 void fn_801E4214(S801E40BC *arg0) {
     M2C_UNK fn_8000FB90(s32);
-    M2C_UNK fn_8000FC28();
-    M2C_UNK fn_8000FC40();
-    M2C_UNK fn_80362950(s32);
-    M2C_UNK fn_80362968(s32);
-    s32 fn_80362980(s32);
-    M2C_UNK fn_8036B730(void *);
-    M2C_UNK fn_8039E338(s32, s32, s32 *);
-    extern s32 lbl_805709A0;
+    M2C_UNK GnkEnvPush();
+    M2C_UNK GnkEnvPop();
+    M2C_UNK HyEnv_PushMatrix(s32);
+    M2C_UNK HyEnv_PopMatrix(s32);
+    s32 HyEnv_GetMatrix(s32);
+    M2C_UNK HyObject_Draw(void *);
+    M2C_UNK IzMtx_CopyTranslate(s32, s32, s32 *);
+    extern s32 gHyCurrentEnv;
     
     s32 v[4];
     s32 temp_r3;
 
-    fn_8000FC28();
+    GnkEnvPush();
     fn_8000FB90(1);
-    fn_80362950(lbl_805709A0);
-    temp_r3 = fn_80362980(lbl_805709A0);
+    HyEnv_PushMatrix(gHyCurrentEnv);
+    temp_r3 = HyEnv_GetMatrix(gHyCurrentEnv);
     v[1] = 0;
     v[0] = 0;
     v[2] = 0;
     v[3] = 0;
     *(f32 *) &v[1] = 1.0f;
-    fn_8039E338(temp_r3, temp_r3, v);
-    fn_8036B730(arg0->f4);
-    fn_80362968(lbl_805709A0);
-    fn_8000FC40();
+    IzMtx_CopyTranslate(temp_r3, temp_r3, v);
+    HyObject_Draw(arg0->f4);
+    HyEnv_PopMatrix(gHyCurrentEnv);
+    GnkEnvPop();
 }
 
 s32 fn_801E4294(S801E40BC *arg0) {

@@ -7,7 +7,7 @@
 #include "cls/Obj803DF4A0.h"
 #include "cls/Obj803DF4D0.h"
 #include "cls/Obj803ED438.h"
-#include "cls/Obj80439724.h"
+#include "cls/IzLockable.h"
 
 typedef struct Str803DE080 {
     /* 0x000 */ char s0[0x2E]; /* "Warning!! : Sound Group [%d] is loading yet!\n" */
@@ -18,7 +18,7 @@ typedef struct Str803DE080 {
 } Str803DE080;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8000C4E0: first parameter of fn_8000C4E0, fn_8000C5EC, fn_8000CB78 */
+/* S8000C4E0: first parameter of fn_8000C4E0, fn_8000C5EC, SysMemCardCheckGameFile */
 #define S8000C4E0_MEMBERS \
     u16 f0; \
     u16 f2; \
@@ -30,7 +30,7 @@ extern "C" {
     u8 p42A09[0x106EB]; \
     u8 f530F4;
 typedef struct S8000C4E0 { S8000C4E0_MEMBERS } S8000C4E0;
-/* S8000C684: first parameter of fn_8000C684 */
+/* S8000C684: first parameter of SysMemCardPrintSystemFileInfo */
 #define S8000C684_MEMBERS \
     u8 p0[0x10]; \
     u16 f10;
@@ -45,13 +45,13 @@ typedef struct S8000C6F4 { S8000C6F4_MEMBERS } S8000C6F4;
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S8000CB44 { S8000CB44_MEMBERS } S8000CB44;
-/* S8000D544: first parameter of fn_8000D544 */
+/* S8000D544: first parameter of SysSoundGroupLoader_IdleLoad */
 #define S8000D544_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
     s8 f8;
 typedef struct S8000D544 { S8000D544_MEMBERS } S8000D544;
-/* Obj803DDFE0: vtable lbl_803DDFE0 (auto/text_8000B5C4.c); ctor/dtor fn_8000CDA0, fn_8000CDFC; alloc size 0x4C; base Obj803DFE00 */
+/* SysSoundManager: vtable SysSoundManager_vtbl (auto/text_8000B5C4.c); ctor/dtor SysSoundManager_ctor, SysSoundManager_dtor; alloc size 0x4C; base Obj803DFE00 */
 #define Obj803DDFE0_MEMBERS \
     Obj803DFE00_MEMBERS \
     u32 f34; \
@@ -60,8 +60,8 @@ typedef struct S8000D544 { S8000D544_MEMBERS } S8000D544;
     void *f40; \
     s32 f44; \
     s32 f48;
-typedef struct Obj803DDFE0 { Obj803DDFE0_MEMBERS } Obj803DDFE0;
-/* Obj803DE048: vtable lbl_803DE048 (auto/text_8000B5C4.c); ctor/dtor fn_8000D2F0 */
+typedef struct SysSoundManager { Obj803DDFE0_MEMBERS } SysSoundManager;
+/* SysSoundGroupLoader: vtable SysSoundGroupLoader_vtbl (auto/text_8000B5C4.c); ctor/dtor SysSoundGroupLoader_dtor */
 #define Obj803DE048_MEMBERS \
     u8 p0[0x10]; \
     u8 *f10; \
@@ -78,7 +78,7 @@ typedef struct Obj803DDFE0 { Obj803DDFE0_MEMBERS } Obj803DDFE0;
     s32 f58; \
     u8 p5C[0x4]; \
     u8 f60;
-typedef struct Obj803DE048 { Obj803DE048_MEMBERS } Obj803DE048;
+typedef struct SysSoundGroupLoader { Obj803DE048_MEMBERS } SysSoundGroupLoader;
 /* Obj803DF4C4: vtable lbl_803DF4C4 (auto/text_8000B5C4.c); ctor/dtor fn_8000D9F0, fn_8000DA24; alloc size 0x24; base Obj803DF4E0 */
 #define Obj803DF4C4_MEMBERS \
     Obj803DF4E0_MEMBERS
@@ -115,15 +115,15 @@ typedef struct Unk8000D224 {
 
 struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
-void fn_800074F8(void *);
-void fn_803ABC60(); void fn_803ABC64(); void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74();
-void fn_803ABC78(); void fn_803ABC7C(); void fn_803ABC80(); void fn_803ABC88();
-void fn_80381EE8(); void fn_80381EFC(); void fn_8038256C(); void fn_803825F4();
-void *fn_8000B6E8(void *arg0, s32 arg1);
-s32 fn_8000B764(void);
+void IzTask_Kill(void *);
+void IzTask_Phase1Pre(); void IzTask_Phase1Post(); void IzTask_Phase2Post(); void IzTask_Phase3Pre(); void IzTask_Phase3Post();
+void IzTask_Phase4Pre(); void IzTask_Phase4Post(); void IzTask_CanDelete(); void IzTask_Slot30();
+void IzLockable_Lock(); void IzLockable_Unlock(); void IzThread_Register(); void IzThread_Unregister();
+void *SysMemCard_dtor(void *arg0, s32 arg1);
+s32 SysMemCard_CanDelete(void);
 void fn_8000B7A4(S8000B7A4 *arg0);
 void fn_8000B860(S8000B7A4 *arg0);
 void fn_8000B914(S8000B7A4 *arg0);
@@ -134,20 +134,20 @@ void fn_8000C3FC(void *arg0);
 void fn_8000C40C(void *arg0);
 void fn_8000C41C(void *arg0);
 void fn_8000C47C(void);
-void *fn_8000CDFC(Obj803DDFE0 *arg0, s32 arg1);
-void fn_8000CEE8(Obj803DDFE0 *arg0);
-void *fn_8000D2F0(Obj803DE048 *arg0, s32 arg1);
-void fn_8000D418(Unk8000D224 *arg0);
-void *fn_8000D904(Obj803DF4E0 *arg0, s32 arg1);
-M2C_UNK fn_8000D95C(Obj803DF4D0 *arg0, s32 arg1);
+void *SysSoundManager_dtor(SysSoundManager *arg0, s32 arg1);
+void SysSoundManager_Phase2Pre(SysSoundManager *arg0);
+void *SysSoundGroupLoader_dtor(SysSoundGroupLoader *arg0, s32 arg1);
+void SysSoundGroupLoader_Phase2Pre(Unk8000D224 *arg0);
+void *IzBase_dtor(Obj803DF4E0 *arg0, s32 arg1);
+M2C_UNK GnkBatch_dtor(Obj803DF4D0 *arg0, s32 arg1);
 void *fn_8000DA24(Obj803DF4C4 *arg0, s32 arg1);
-void *fn_8000DC40(void *arg0, s32 arg1);
+void *GnkBatchManager_dtor(void *arg0, s32 arg1);
 void fn_8000DFBC(void);
 void fn_8000DFC0(Obj803DF4A0 *arg0);
-void *fn_8000E790(void *arg0, s32 arg1);
-void fn_8000E7E8(Obj803DFB00 *arg0);
-void *fn_8000E8B4(void *arg0, s32 arg1);
-void fn_8000E90C(Obj803DFAF0 *arg0);
+void *GnkBatchEncrypt_dtor(void *arg0, s32 arg1);
+void GnkBatchEncrypt_Run(Obj803DFB00 *arg0);
+void *GnkBatchDecrypt_dtor(void *arg0, s32 arg1);
+void GnkBatchDecrypt_Run(Obj803DFAF0 *arg0);
 extern char lbl_803DDBD8[];
 
 typedef struct {
@@ -163,7 +163,7 @@ extern S lbl_803DDC48;
 extern S lbl_803DDC54;
 extern S lbl_803DDC60;
 extern S lbl_803DDC6C;
-extern void *lbl_803DDC78[14];
+extern void *SysMemCard_vtbl[14];
 extern u8 lbl_803DDCB0[0x70];
 extern u8 lbl_803DDD20[0xF0];
 extern char lbl_803DDE10[12];
@@ -196,13 +196,13 @@ extern char lbl_803DDF48[11];
 extern char lbl_803DDF54[11];
 extern char lbl_803DDF60[11];
 extern char *lbl_803DDF6C[29];
-extern void *lbl_803DDFE0[14];
+extern void *SysSoundManager_vtbl[14];
 extern char lbl_803DE018[0x30];
-void *lbl_803DE048[14] = {
-    0, 0, fn_8000D2F0, fn_803ABC60,
-    fn_803ABC64, fn_8000D418, fn_803ABC6C, fn_803ABC70,
-    fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
-    fn_803ABC88, fn_800074F8
+void *SysSoundGroupLoader_vtbl[14] = {
+    0, 0, SysSoundGroupLoader_dtor, IzTask_Phase1Pre,
+    IzTask_Phase1Post, SysSoundGroupLoader_Phase2Pre, IzTask_Phase2Post, IzTask_Phase3Pre,
+    IzTask_Phase3Post, IzTask_Phase4Pre, IzTask_Phase4Post, IzTask_CanDelete,
+    IzTask_Slot30, IzTask_Kill
 };
 Str803DE080 lbl_803DE080 = {
     "Warning!! : Sound Group [%d] is loading yet!\n",
@@ -253,7 +253,7 @@ char lbl_803DE2EC[11] = "BGM050.adx";
 char lbl_803DE2F8[11] = "BGM051.adx";
 char lbl_803DE304[11] = "BGM052.adx";
 char lbl_803DE310[11] = "BGM053.adx";
-void *lbl_803DE320[180] = {
+void *SysBgmTable[180] = {
     0, lbl_803DE118, (void *)0x2D002D00, 0,
     (void *)1, lbl_803DE118, (void *)0x2D002D00, 0,
     (void *)2, lbl_803DE124, (void *)0x14001400, 0,
@@ -446,7 +446,7 @@ char lbl_803DEC98[11] = "mv3260.sfd";
 char lbl_803DECA4[11] = "mv3280.sfd";
 char lbl_803DECB0[11] = "mv3300.sfd";
 char lbl_803DECBC[11] = "mv3320.sfd";
-void *lbl_803DECC8[442] = {
+void *SysMovieTable[442] = {
     0, lbl_803DE5F0, (void *)0x006ACFC0, (void *)2,
     lbl_803DE5FC, (void *)0x0070EA40, (void *)3, lbl_803DE608,
     (void *)0x0070EA40, (void *)4, lbl_803DE614, (void *)0x0070EA40,
@@ -576,25 +576,25 @@ struct Pool_lbl_803DF3B0 lbl_803DF3B0 = {
     "itinenmotanai\0\0"
 };
 extern u8 lbl_803DF418[0x88];
-extern void *lbl_803DF4A0[9];
+extern void *GnkBatchManager_vtbl[9];
 extern void *lbl_803DF4C4[3];
-extern void *lbl_803DF4D0[4];
-extern void *lbl_803DF4E0[4];
-extern u8 lbl_803DF4F0[0x300];
-extern u8 lbl_803DF7F0[3][256];
-extern void *lbl_803DFAF0[4];
-extern void *lbl_803DFB00[4];
+extern void *GnkBatch_vtbl[4];
+extern void *IzBase_vtbl[4];
+extern u8 GnkEncryptTable[0x300];
+extern u8 GnkDecryptTable[3][256];
+extern void *GnkBatchDecrypt_vtbl[4];
+extern void *GnkBatchEncrypt_vtbl[4];
 extern f32 lbl_803DFB10[4];
 
-void * fn_8000B5C4(Obj803DDC78 *arg0, s32 arg1);
+void * SysMemCard_ctor(Obj803DDC78 *arg0, s32 arg1);
 
 void * fn_8000B634(void *arg0, s32 arg1);
 
 void * fn_8000B690(void *arg0, s32 arg1);
 
-void * fn_8000B6E8(void *arg0, s32 arg1);
+void * SysMemCard_dtor(void *arg0, s32 arg1);
 
-s32 fn_8000B764(void);
+s32 SysMemCard_CanDelete(void);
 
 void fn_8000B7A4(S8000B7A4 *arg0);
 
@@ -608,7 +608,7 @@ void fn_8000BB3C(Obj803DDC78 *arg0);
 
 void fn_8000BC50(Obj803DDC78 *arg0);
 
-void fn_8000BDBC(s32 arg0);
+void SysMemCard_Create(s32 arg0);
 
 M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
 
@@ -662,48 +662,48 @@ s32 fn_8000C4E0(void *arg0);
 
 s32 fn_8000C5EC(S8000C4E0 *arg0);
 
-s32 fn_8000C684(S8000C684 *arg0);
+s32 SysMemCardPrintSystemFileInfo(S8000C684 *arg0);
 
 #pragma global_optimizer off
 s32 fn_8000C6F4(S8000C6F4 *arg0,s32 arg1);
 #pragma global_optimizer reset
-s32 fn_8000C7EC(void *arg0, s32 arg1);
+s32 SysMemCardPrintPlayFileInfo(void *arg0, s32 arg1);
 
 #pragma opt_lifetimes off
 s32 fn_8000C884(void *arg0, s32 arg1);
 
-s32 fn_8000C9CC(void *arg0);
+s32 SysMemCardPrintSuspendFileInfo(void *arg0);
 
 #pragma pop
 
 s32 fn_8000CB44(S8000CB44 *arg0);
 
-s32 fn_8000CB78(S8000C4E0 *arg0);
+s32 SysMemCardCheckGameFile(S8000C4E0 *arg0);
 
 s32 fn_8000CD24(void);
 
-void fn_8000CD34(s32 arg0, s32 arg1, s32 arg2);
+void SysRequestAdvSE(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_8000CD50(s32 arg0);
 
-void fn_8000CD5C(s32 arg0);
+void SysSoundManager_Create(s32 arg0);
 
-s32 fn_8000CDA0(Obj803DDFE0 *arg0, s32 arg1);
+s32 SysSoundManager_ctor(SysSoundManager *arg0, s32 arg1);
 
 s32 fn_8000CE9C(void);
 
-M2C_UNK fn_8000D0AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+M2C_UNK SysSoundManager_RequestAdvSE(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 void fn_8000D204(s32 arg0, s32 arg1);
 
-void *fn_8000D224(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_800177E8(void *);
-    void fn_8000D2C8(Obj803DE048 *);
+void *SysSoundGroupLoader_ctor(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK GnkTask_ctor2(void *);
+    void fn_8000D2C8(SysSoundGroupLoader *);
     s32 fn_80012054(s32);
 
-    fn_800177E8(arg0);
-    arg0->unk10 = (u8 *)lbl_803DE048;
-    fn_8000D2C8((Obj803DE048 *)arg0);
+    GnkTask_ctor2(arg0);
+    arg0->unk10 = (u8 *)SysSoundGroupLoader_vtbl;
+    fn_8000D2C8((SysSoundGroupLoader *)arg0);
     arg0->unk34 = 0;
     arg0->unk38 = 0;
     arg0->unk3C = arg2;
@@ -716,7 +716,7 @@ void *fn_8000D224(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void fn_8000D2C8(Obj803DE048 *arg0) {
+void fn_8000D2C8(SysSoundGroupLoader *arg0) {
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f3C = 0;
@@ -727,50 +727,50 @@ void fn_8000D2C8(Obj803DE048 *arg0) {
     arg0->f50 = 0;
 }
 
-void fn_8001169C(s32);
-s32 fn_80011F48(s32,s32);
+void GnkBufferHeapFree(s32);
+s32 GnkMsLoadGroup(s32,s32);
 s32 OSGetIdleThread();
 void DVDCancelAll();
 s32 OSSetIdleFunction(s32,s32,s32,s32);
 void OSReport(const char *,...);
-void *fn_8000D2F0(Obj803DE048 *arg0,s32 arg1) {
+void *SysSoundGroupLoader_dtor(SysSoundGroupLoader *arg0,s32 arg1) {
 extern void *lbl_8056FC40;
 DelObjC *child;
 if(arg0 != NULL) {
-arg0->f10=(u8 *)lbl_803DE048;
+arg0->f10=(u8 *)SysSoundGroupLoader_vtbl;
 child=arg0->f44;
 if(child != NULL) {
 delete child;
 arg0->f44 = (s32)NULL;
 }
 if(arg0->f38==0 && arg0->f4C!=0) {
-fn_8001169C(arg0->f4C);
+GnkBufferHeapFree(arg0->f4C);
 arg0->f4C=0;
 }
 if(lbl_8056FC40==arg0) {
 if(arg0->f34==2) {
 if(OSGetIdleThread()!=0) { DVDCancelAll(); OSSetIdleFunction(0,0,0,0); }
-fn_80011F48(arg0->f58,0);
+GnkMsLoadGroup(arg0->f58,0);
 OSReport(lbl_803DE080.s0,arg0->f58);
 arg0->f34=5;
 }
 lbl_8056FC40=NULL;
 }
-fn_80017824(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+GnkTask_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 }
 return arg0;
 }
 
-void fn_8000D418(Unk8000D224 *arg0) {
-    Obj803DE048 *self = (Obj803DE048 *)arg0;
-    void fn_8000D544(S8000D544 *);
+void SysSoundGroupLoader_Phase2Pre(Unk8000D224 *arg0) {
+    SysSoundGroupLoader *self = (SysSoundGroupLoader *)arg0;
+    void SysSoundGroupLoader_IdleLoad(S8000D544 *);
     switch ((u32)arg0->unk34) {
     case 0:
         if (lbl_8056FC40 == 0) {
             lbl_8056FC40 = arg0;
             if (OSGetIdleThread() != 0) OSSetIdleFunction(0, 0, 0, 0);
-            arg0->unk64 = OSSetIdleFunction((s32)fn_8000D544, (s32)&arg0->unk58, (s32)(lbl_8043A210 + sizeof(lbl_8043A210)), sizeof(lbl_8043A210));
+            arg0->unk64 = OSSetIdleFunction((s32)SysSoundGroupLoader_IdleLoad, (s32)&arg0->unk58, (s32)(lbl_8043A210 + sizeof(lbl_8043A210)), sizeof(lbl_8043A210));
             arg0->unk34 = 2;
         }
         break;
@@ -794,22 +794,22 @@ void fn_8000D418(Unk8000D224 *arg0) {
     }
 }
 
-void fn_8000D544(S8000D544 *arg0) {
-    void fn_80011C4C(void);
-    s32 fn_80011F48(s32, s32);
+void SysSoundGroupLoader_IdleLoad(S8000D544 *arg0) {
+    void GnkMsSetupSoundArchive(void);
+    s32 GnkMsLoadGroup(s32, s32);
 
-    fn_80011C4C();
-    arg0->f8 = fn_80011F48(arg0->f0, 0) != 0;
+    GnkMsSetupSoundArchive();
+    arg0->f8 = GnkMsLoadGroup(arg0->f0, 0) != 0;
 }
 
-void *fn_8000D58C(void) {
+void *SysGetBgmTable(void) {
 
-    return &lbl_803DE320;
+    return &SysBgmTable;
 }
 
-void *fn_8000D598(void) {
+void *SysGetMovieTable(void) {
 
-    return &lbl_803DECC8;
+    return &SysMovieTable;
 }
 
 s32 fn_8000D5A4(void) {
@@ -876,14 +876,14 @@ typedef struct V_fn_8000D61C_fn_800119B4 {
     u8 p0[0x8];
     char* f8;
 } V_fn_8000D61C_fn_800119B4;
-char *fn_8000D61C(s32 arg0, s32 arg1) {
-    s32 fn_800119AC(void);
-    V_fn_8000D61C_fn_800119B4 *fn_800119B4(void);
+char *SysGetRootDir(s32 arg0, s32 arg1) {
+    s32 GnkGetArgc(void);
+    V_fn_8000D61C_fn_800119B4 *GnkGetArgv(void);
     char *var_r31;
 
     var_r31 = (char *)NULL;
-    if (fn_800119AC() > 2) {
-        var_r31 = fn_800119B4()->f8;
+    if (GnkGetArgc() > 2) {
+        var_r31 = GnkGetArgv()->f8;
     } else {
         switch ((u32) fn_8000D5C4()) {
         case 2:
@@ -899,11 +899,11 @@ char *fn_8000D61C(s32 arg0, s32 arg1) {
     }
     return var_r31;
 }
-void *fn_8000D6A8(void) {
+void *SysGetHostModuleDir(void) {
     return lbl_803DF3B0.s26;
 }
 
-void *fn_8000D6B8(void) {
+void *SysGetCdModuleDir(void) {
     return lbl_803DF3B0.s48;
 }
 
@@ -913,17 +913,17 @@ void *fn_8000D6C8(void) {
 
 void fn_8000D6D8(void);
 
-s32 fn_8000D6E4(u32 arg0);
+s32 GnkMalloc(u32 arg0);
 
-void fn_8000D744(s32 arg0);
+void GnkFree(s32 arg0);
 
-s32 fn_8000D760(s32 arg0);
+s32 GnkNew(s32 arg0);
 
-s32 fn_8000D7B8(s32 arg0);
+s32 GnkNewArray(s32 arg0);
 
-s32 fn_8000D810(void *arg0);
+s32 GnkDelete(void *arg0);
 
-void fn_8000D82C(s32 arg0);
+void GnkDeleteArray(s32 arg0);
 
 s32 fn_8000D848(void);
 
@@ -934,48 +934,48 @@ s32 fn_8000D858(void);
 s32 fn_8000D860(void);
 
 #pragma global_optimizer off
-M2C_UNK fn_8000D868(Obj803DF4D0 *arg0, s32 arg1);
+M2C_UNK GnkBatch_ctor(Obj803DF4D0 *arg0, s32 arg1);
 #pragma global_optimizer reset
 
-void * fn_8000D904(Obj803DF4E0 *arg0, s32 arg1);
+void * IzBase_dtor(Obj803DF4E0 *arg0, s32 arg1);
 
-M2C_UNK fn_8000D95C(Obj803DF4D0 *arg0, s32 arg1);
+M2C_UNK GnkBatch_dtor(Obj803DF4D0 *arg0, s32 arg1);
 
 void * fn_8000D9F0(Obj803DF4C4 *arg0);
 
 void * fn_8000DA24(Obj803DF4C4 *arg0, s32 arg1);
 
-M2C_UNK fn_8000DAA4(s32 arg0, s32 arg1, s32 arg2);
+M2C_UNK GnkBatchManager_ctor(s32 arg0, s32 arg1, s32 arg2);
 
-void * fn_8000DC40(void *arg0, s32 arg1);
+void * GnkBatchManager_dtor(void *arg0, s32 arg1);
 
 void fn_8000DC98(Obj803DF4D0 *arg0);
 
 void fn_8000DD0C(s32 arg0, void *arg1);
 
-void fn_8000DDB4(s32 arg0, void *arg1);
+void GnkBatchManager_ctor2(s32 arg0, void *arg1);
 
-void fn_8000DF08(s32 arg0, s32 arg1);
+void GnkBatchInit(s32 arg0, s32 arg1);
 
-void fn_8000DFA8(void);
+void GnkBatchUpdate(void);
 
 void fn_8000DFBC(void);
 
-M2C_UNK fn_8000E39C(u8 arg0, s32 arg1, s32 arg2);
+M2C_UNK GnkDecrypt(u8 arg0, s32 arg1, s32 arg2);
 
-void fn_8000E67C(u8 arg0, void *arg1);
+void GnkDecryptChunk(u8 arg0, void *arg1);
 
-void * fn_8000E708(void *arg0, s8 arg1, s32 arg2, s32 arg3);
+void * GnkBatchEncrypt_Create(void *arg0, s8 arg1, s32 arg2, s32 arg3);
 
-void * fn_8000E790(void *arg0, s32 arg1);
+void * GnkBatchEncrypt_dtor(void *arg0, s32 arg1);
 
-void fn_8000E7E8(Obj803DFB00 *arg0);
+void GnkBatchEncrypt_Run(Obj803DFB00 *arg0);
 
-void * fn_8000E82C(void *arg0, s8 arg1, s32 arg2, s32 arg3);
+void * GnkBatchDecrypt_Create(void *arg0, s8 arg1, s32 arg2, s32 arg3);
 
-void * fn_8000E8B4(void *arg0, s32 arg1);
+void * GnkBatchDecrypt_dtor(void *arg0, s32 arg1);
 
-void fn_8000E90C(Obj803DFAF0 *arg0);
+void GnkBatchDecrypt_Run(Obj803DFAF0 *arg0);
 
 void fn_8000E950(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
@@ -991,31 +991,31 @@ void fn_8000EA84(s32 arg0);
 
 void fn_8000EA88(void);
 
-s32 fn_8000EA8C(s32 arg0,s32 arg1);
+s32 GnkDebugHstFileLoad(s32 arg0,s32 arg1);
 
 s32 fn_8000EB9C(void);
 
-void fn_8000EBA4(s32 arg0);
+void GnkLogPrintHook(s32 arg0);
 
-void fn_8000EBB0(void);
+void GnkLogInit(void);
 
-void fn_8000EBFC(s32 arg0);
+void GnkLogSetCallback(s32 arg0);
 
-M2C_UNK fn_8000EC04(M2C_UNK arg0, s32 arg1);
+M2C_UNK GnkLogPuts(M2C_UNK arg0, s32 arg1);
 
-M2C_UNK fn_8000ECA8(const void *arg0, ...);
+M2C_UNK GnkPrintf(const void *arg0, ...);
 
-M2C_UNK fn_8000ED4C(void *arg0, ...);
+M2C_UNK GnkErrorf(void *arg0, ...);
 
-s32 fn_800119AC(void);
+s32 GnkGetArgc(void);
 
-struct V_fn_8000D61C_fn_800119B4 *fn_800119B4(void);
+struct V_fn_8000D61C_fn_800119B4 *GnkGetArgv(void);
 
-void fn_80011C4C(void);
+void GnkMsSetupSoundArchive(void);
 
 s32 fn_80012054(s32 arg0);
 
-M2C_UNK fn_800177E8(void *arg0);
+M2C_UNK GnkTask_ctor2(void *arg0);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

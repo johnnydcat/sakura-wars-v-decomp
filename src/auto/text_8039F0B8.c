@@ -16,25 +16,25 @@ typedef struct T_lbl_80570BEC T_lbl_80570BEC;
     u16 f20;
 struct T_lbl_80570BEC { T_lbl_80570BEC_MEMBERS };
 
-f32 fn_8039C84C(void);
+f32 IzVideo_GetFbWidth(void);
 
-f32 fn_8039C854(void);
+f32 IzVideo_GetFbHeight(void);
 
-void fn_8039F0B8(void) {
-    void fn_8039F224(s32);
-    void fn_8039F234(s32);
+void IzDbgPrint_Init(void) {
+    void IzDbgPrint_SetColor(s32);
+    void IzDbgPrint_SetSize(s32);
     extern s32 lbl_80570BE0;
 
     lbl_80570BE0 = 1;
-    fn_8039F234(0xC);
-    fn_8039F224(-1);
+    IzDbgPrint_SetSize(0xC);
+    IzDbgPrint_SetColor(-1);
 }
 
 void fn_8039F0EC(void) {
 
 }
 
-void fn_8039F0F0(f32 farg0, f32 farg1, const char *fmt, ...) {
+void IzDbgPrint(f32 farg0, f32 farg1, const char *fmt, ...) {
     typedef struct {
         char gpr;
         char fpr;
@@ -42,9 +42,9 @@ void fn_8039F0F0(f32 farg0, f32 farg1, const char *fmt, ...) {
         char *input_arg_area;
         char *reg_save_area;
     } va_list_t[1];
-    s32 fn_8039F23C(void);
-    s32 fn_8039F22C(void);
-    M2C_UNK fn_8039F59C(s32, s32, s32, s32, s32, s32, s32, s32, u8 *);
+    s32 IzDbgPrint_GetSize(void);
+    s32 IzDbgPrint_GetColor(void);
+    M2C_UNK IzDbgFont_DrawString(s32, s32, s32, s32, s32, s32, s32, s32, u8 *);
     void fn_803A1938(void);
     extern s32 lbl_80570BE0;
     s32 vsnprintf(s32, s32, const char *, va_list);
@@ -58,9 +58,9 @@ void fn_8039F0F0(f32 farg0, f32 farg1, const char *fmt, ...) {
         __builtin_va_info(&list);
         vsnprintf((s32) buf, 0x7F, fmt, (void *) list);
         fn_803A1938();
-        v = fn_8039F23C();
-        w = fn_8039F22C();
-        fn_8039F59C((s32) farg0, (s32) farg1, v, v, w & 0xFF, (w >> 8) & 0xFF, (w >> 16) & 0xFF, w >> 24, buf);
+        v = IzDbgPrint_GetSize();
+        w = IzDbgPrint_GetColor();
+        IzDbgFont_DrawString((s32) farg0, (s32) farg1, v, v, w & 0xFF, (w >> 8) & 0xFF, (w >> 16) & 0xFF, w >> 24, buf);
     }
 }
 
@@ -68,52 +68,52 @@ void fn_8039F200(void) {
 
 }
 
-void fn_8039F204(void) {
+void IzDbgPrint_Disable(void) {
     extern s32 lbl_80570BE0;
     lbl_80570BE0 = 0;
 }
 
-void fn_8039F210(void) {
+void IzDbgPrint_Enable(void) {
     extern s32 lbl_80570BE0;
     lbl_80570BE0 = 1;
 }
 
-s32 fn_8039F21C(void) {
+s32 IzDbgPrint_IsEnabled(void) {
     extern s32 lbl_80570BE0;
     return lbl_80570BE0;
 }
 
-void fn_8039F224(s32 arg0);
+void IzDbgPrint_SetColor(s32 arg0);
 
-void fn_8039F224(s32 arg0) {
+void IzDbgPrint_SetColor(s32 arg0) {
     extern s32 lbl_80570BE4;
     lbl_80570BE4 = arg0;
 }
 
-s32 fn_8039F22C(void);
+s32 IzDbgPrint_GetColor(void);
 
-s32 fn_8039F22C(void) {
+s32 IzDbgPrint_GetColor(void) {
     extern s32 lbl_80570BE4;
     return lbl_80570BE4;
 }
 
-void fn_8039F234(s32 arg0);
+void IzDbgPrint_SetSize(s32 arg0);
 
-void fn_8039F234(s32 arg0) {
+void IzDbgPrint_SetSize(s32 arg0) {
     extern s32 lbl_80570BE8;
     lbl_80570BE8 = arg0;
 }
 
-s32 fn_8039F23C(void);
+s32 IzDbgPrint_GetSize(void);
 
-s32 fn_8039F23C(void) {
+s32 IzDbgPrint_GetSize(void) {
     extern s32 lbl_80570BE8;
     return lbl_80570BE8;
 }
 
-void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+void IzDbgFont_DrawGlyph(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     int GXBegin(s32, s32, s32);
-    extern T_lbl_80570BEC *lbl_80570BEC;
+    extern T_lbl_80570BEC *gIzDbgFontHeader;
     s16 x0;
     s16 x1;
     s16 y0;
@@ -129,8 +129,8 @@ void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     y1 = y0 + arg3;
     s0 = arg8;
     t0 = arg9;
-    s1 = arg8 + lbl_80570BEC->f10;
-    t1 = arg9 + lbl_80570BEC->f12;
+    s1 = arg8 + gIzDbgFontHeader->f10;
+    t1 = arg9 + gIzDbgFontHeader->f12;
     GXBegin(0x80, 0, 4);
 
     *(volatile s16 *) 0xCC008000 = x0;
@@ -174,33 +174,33 @@ void fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     *(volatile s16 *) 0xCC008000 = t1;
 }
 
-void fn_8039F364(s32 arg0) {
+void IzDbgFont_LoadSheet(s32 arg0) {
     M2C_UNK GXInitTexObj(u8 *, s32, u16, u16, s32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXInitTexObjLOD(u8 *, M2C_UNK, M2C_UNK, f32, f32, f32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
-    extern T_lbl_80570BEC *lbl_80570BEC;
+    extern T_lbl_80570BEC *gIzDbgFontHeader;
     
     u8 obj[0x20];
 
-    GXInitTexObj(obj, arg0, lbl_80570BEC->f1E, lbl_80570BEC->f20, lbl_80570BEC->f18, 0, 0, 0);
+    GXInitTexObj(obj, arg0, gIzDbgFontHeader->f1E, gIzDbgFontHeader->f20, gIzDbgFontHeader->f18, 0, 0, 0);
     GXInitTexObjLOD(obj, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(obj, 0);
 }
 
-void fn_8039F3DC(void) {
+void IzDbgFont_SetupGx(void) {
  M2C_UNK GXSetProjection(u8*,s32); M2C_UNK PSMTXIdentity(); void GXSetZMode(s32,s32,s32); M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumTevStages(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); M2C_UNK GXSetBlendMode(s32,s32,s32,s32);
  M2C_UNK C_MTXOrtho(u8*,f32,f32,f32,f32,f32,f32);
  M2C_UNK PSMTXScale(void*,f32,f32,f32);
- f32 fn_8039C84C(); f32 fn_8039C854();
- extern T_lbl_80570BEC *lbl_80570BEC;
+ f32 IzVideo_GetFbWidth(); f32 IzVideo_GetFbHeight();
+ extern T_lbl_80570BEC *gIzDbgFontHeader;
  
  u8 sp68[0x40],sp38[0x30],sp8[0x30];
  f32 y, x;
- f32 width=fn_8039C84C();
- C_MTXOrtho(sp68,0.0f,fn_8039C854(),0.0f,width,0.0f,-100.0f);
+ f32 width=IzVideo_GetFbWidth();
+ C_MTXOrtho(sp68,0.0f,IzVideo_GetFbHeight(),0.0f,width,0.0f,-100.0f);
  GXSetProjection(sp68,1);PSMTXIdentity(sp38);GXLoadPosMtxImm(sp38,0);GXSetCurrentMtx(0);GXSetZMode(1,7,1);
- y=1.0f/(f32)(lbl_80570BEC)->f20;
- x=1.0f/(f32)(lbl_80570BEC)->f1E;
+ y=1.0f/(f32)(gIzDbgFontHeader)->f20;
+ x=1.0f/(f32)(gIzDbgFontHeader)->f1E;
  PSMTXScale(sp8,x,y,1.0f);
  GXLoadTexMtxImm(sp8,30,1);GXSetNumTexGens(1);GXSetTexCoordGen2(0,1,4,30,0,125);
  GXSetNumChans(1);GXSetNumTevStages(1);GXSetTevOp(0,0);GXSetTevOrder(0,0,0,4);GXSetBlendMode(1,4,5,0);GXClearVtxDesc();
@@ -208,13 +208,13 @@ void fn_8039F3DC(void) {
  GXSetVtxAttrFmt(0,9,1,3,0);GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxAttrFmt(0,13,1,3,0);
 }
 
-s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str);
+s32 IzDbgFont_DrawString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str);
 
-s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str) {
+s32 IzDbgFont_DrawString(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 *str) {
     u8 *OSGetFontTexture(u8 *, s32 *, s32 *, s32 *, s32 *);
-    void fn_8039F244(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-    void fn_8039F364(s32);
-    void fn_8039F3DC();
+    void IzDbgFont_DrawGlyph(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    void IzDbgFont_LoadSheet(s32);
+    void IzDbgFont_SetupGx();
     s32 a;
     s32 b;
     s32 c;
@@ -222,11 +222,11 @@ s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s32 total;
 
     total = 0;
-    fn_8039F3DC();
+    IzDbgFont_SetupGx();
     while ((s8) *str != 0) {
         str = OSGetFontTexture(str, &a, &b, &c, &d);
-        fn_8039F364(a);
-        fn_8039F244(arg0 + total, arg1, arg2, arg3, arg4, arg5, arg6, arg7, b, c);
+        IzDbgFont_LoadSheet(a);
+        IzDbgFont_DrawGlyph(arg0 + total, arg1, arg2, arg3, arg4, arg5, arg6, arg7, b, c);
         total += (d * arg2) / 24;
     }
     return total;
@@ -236,11 +236,11 @@ void fn_803A1938(void);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 #pragma force_active on
 s32 lbl_80570BE0 = 0;  /* 0x80570BE0 */
 s32 lbl_80570BE4 = 0;  /* 0x80570BE4 */
 s32 lbl_80570BE8 = 0;  /* 0x80570BE8 */
-T_lbl_80570BEC *lbl_80570BEC = 0;  /* 0x80570BEC */
+T_lbl_80570BEC *gIzDbgFontHeader = 0;  /* 0x80570BEC */

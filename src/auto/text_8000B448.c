@@ -1,26 +1,26 @@
 /* Functions from 0x8000B448 to 0x8000B5C4, a part of text_800067A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-void fn_800067A0(s32 arg0);
+void AbkControl_Create(s32 arg0);
 
-void fn_80009D9C(s32 arg0);
+void SysControl_Create(s32 arg0);
 
-void *lbl_8043B948[];
+void *gGnkPads[];
 
-void * fn_8000A500(s32 arg0);
+void * SysDebugCommand_Create(s32 arg0);
 
-void fn_8000A5D0(void);
+void SysReservedInit(void);
 
-s32 fn_8000A718(u32 arg0);
+s32 SysReservedGetSize(u32 arg0);
 
-s32 fn_8000A770(u32 arg0);
+s32 SysReservedGetAddr(u32 arg0);
 
-void fn_8000F1D0(); void fn_800DB724(); void fn_800CD034(); void fn_80212768(); void fn_801A25E4();
+void GnkMainSequence_Create(); void SysMainTitle_Create(); void SysEyecatch_Create(); void fn_80212768(); void fn_801A25E4();
 extern u8 lbl_803B3560[], lbl_803B35C0[], lbl_803B3680[], lbl_803B36E0[],
     lbl_803B3740[], lbl_803B37A0[], lbl_803B3800[], lbl_803B3908[];
-extern void *lbl_803B3860[];
-extern void *lbl_803B34F0[];
-extern void *lbl_803B34A0[];
+extern void *GnkIopModuleTable[];
+extern void *GnkAssistPermanenceTable[];
+extern void *GnkPermanenceTable[];
 extern char lbl_8056EBC4[], lbl_8056EBCC[], lbl_8056EBD4[], lbl_8056EBDC[], lbl_8056EBE4[], lbl_8056EBEC[], lbl_8056EBF4[],
     lbl_8056EBFC[], lbl_8056EC04[], lbl_8056EC0C[], lbl_8056EC14[], lbl_8056EC1C[], lbl_8056EC24[], lbl_8056EC2C[];
 extern char lbl_8056EC38[];
@@ -108,80 +108,80 @@ char lbl_803DD1F0[12] = "Adv # 8 - 2";
 char lbl_803DD1FC[12] = "Adv # 8 - 3";
 char lbl_803DD208[16] = "Adv Longest Day";
 char lbl_803DD218[11] = "Adv Resume";
-SeqEntry803DD228 lbl_803DD228[76] = {
-    { 0, lbl_803DCFD0, fn_8000F1D0, lbl_803B3560, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1, lbl_803DCFE0, fn_800DB724, lbl_803B3560, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 100, lbl_803DCFEC, fn_800CD034, lbl_803B3560, lbl_803B34A0, lbl_803B34F0, 0 },
+SeqEntry803DD228 GnkSequenceTable[76] = {
+    { 0, lbl_803DCFD0, GnkMainSequence_Create, lbl_803B3560, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1, lbl_803DCFE0, SysMainTitle_Create, lbl_803B3560, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 100, lbl_803DCFEC, SysEyecatch_Create, lbl_803B3560, GnkPermanenceTable, GnkAssistPermanenceTable, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1005, lbl_803DD000, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
-    { 1006, lbl_803DD010, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
-    { 1007, lbl_803DD020, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 1005, lbl_803DD000, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 0 },
+    { 1006, lbl_803DD010, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 0 },
+    { 1007, lbl_803DD020, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1010, lbl_803DD034, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1011, lbl_803DD040, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1012, lbl_803DD04C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1013, lbl_803DD058, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1010, lbl_803DD034, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1011, lbl_803DD040, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1012, lbl_803DD04C, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1013, lbl_803DD058, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1020, lbl_803DD064, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1021, lbl_803DD070, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1022, lbl_803DD07C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1023, lbl_803DD088, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1024, lbl_803DD094, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1025, lbl_803DD0A0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1020, lbl_803DD064, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1021, lbl_803DD070, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1022, lbl_803DD07C, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1023, lbl_803DD088, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1024, lbl_803DD094, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1025, lbl_803DD0A0, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1030, lbl_803DD0AC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1031, lbl_803DD0B8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1032, lbl_803DD0C4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1033, lbl_803DD0D0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1034, lbl_803DD0DC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1035, lbl_803DD0E8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1030, lbl_803DD0AC, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1031, lbl_803DD0B8, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1032, lbl_803DD0C4, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1033, lbl_803DD0D0, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1034, lbl_803DD0DC, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1035, lbl_803DD0E8, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1040, lbl_803DD0F4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1041, lbl_803DD100, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1042, lbl_803DD10C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1043, lbl_803DD118, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1040, lbl_803DD0F4, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1041, lbl_803DD100, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1042, lbl_803DD10C, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1043, lbl_803DD118, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1050, lbl_803DD124, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1051, lbl_803DD130, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1052, lbl_803DD13C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1053, lbl_803DD148, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1054, lbl_803DD154, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1050, lbl_803DD124, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1051, lbl_803DD130, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1052, lbl_803DD13C, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1053, lbl_803DD148, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1054, lbl_803DD154, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1060, lbl_803DD160, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1061, lbl_803DD16C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1062, lbl_803DD178, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 1063, lbl_803DD184, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 1 },
+    { 1060, lbl_803DD160, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1061, lbl_803DD16C, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1062, lbl_803DD178, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 1063, lbl_803DD184, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1070, lbl_803DD190, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1071, lbl_803DD19C, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1072, lbl_803DD1A8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1073, lbl_803DD1B4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1074, lbl_803DD1C0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1075, lbl_803DD1CC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1076, lbl_803DD1D8, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1070, lbl_803DD190, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1071, lbl_803DD19C, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1072, lbl_803DD1A8, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1073, lbl_803DD1B4, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1074, lbl_803DD1C0, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1075, lbl_803DD1CC, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1076, lbl_803DD1D8, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1080, lbl_803DD1E4, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1081, lbl_803DD1F0, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 1082, lbl_803DD1FC, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 1080, lbl_803DD1E4, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1081, lbl_803DD1F0, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 1082, lbl_803DD1FC, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1100, lbl_803DD208, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 1100, lbl_803DD208, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 1900, lbl_803DD218, fn_80212768, lbl_803B35C0, lbl_803B34A0, lbl_803B34F0, 0 },
+    { 1900, lbl_803DD218, fn_80212768, lbl_803B35C0, GnkPermanenceTable, GnkAssistPermanenceTable, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 2001, lbl_8056EBC4, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 2002, lbl_8056EBCC, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 2003, lbl_8056EBD4, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 2004, lbl_8056EBDC, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 2005, lbl_8056EBE4, fn_801A25E4, lbl_803B3680, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 2006, lbl_8056EBEC, fn_801A25E4, lbl_803B36E0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 2007, lbl_8056EBF4, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 1 },
-    { 2008, lbl_8056EBFC, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 2009, lbl_8056EC04, fn_801A25E4, lbl_803B3740, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 2010, lbl_8056EC0C, fn_801A25E4, lbl_803B37A0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 2011, lbl_8056EC14, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 2012, lbl_8056EC1C, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 2013, lbl_8056EC24, fn_801A25E4, lbl_803B3800, lbl_803B34A0, lbl_803B34F0, 2 },
-    { 2014, lbl_8056EC2C, fn_801A25E4, 0, lbl_803B34A0, lbl_803B34F0, 2 },
+    { 2001, lbl_8056EBC4, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 2002, lbl_8056EBCC, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 2003, lbl_8056EBD4, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 2004, lbl_8056EBDC, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 2005, lbl_8056EBE4, fn_801A25E4, lbl_803B3680, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 2006, lbl_8056EBEC, fn_801A25E4, lbl_803B36E0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 2007, lbl_8056EBF4, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 1 },
+    { 2008, lbl_8056EBFC, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 2009, lbl_8056EC04, fn_801A25E4, lbl_803B3740, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 2010, lbl_8056EC0C, fn_801A25E4, lbl_803B37A0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 2011, lbl_8056EC14, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 2012, lbl_8056EC1C, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 2013, lbl_8056EC24, fn_801A25E4, lbl_803B3800, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
+    { 2014, lbl_8056EC2C, fn_801A25E4, 0, GnkPermanenceTable, GnkAssistPermanenceTable, 2 },
     { 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
     { -1, 0, 0, 0, 0, 0, 0 },
@@ -205,47 +205,47 @@ char lbl_803DDB30[38] = "                Sakura Wars 5 ( Wii )";
 char lbl_803DDB58[34] = "              Feb 24 2010 version";
 char lbl_803DDB7C[12] = "MODULES.IRX";
 char lbl_803DDB88[14] = "FIRSTREAD.BIN";
-void *lbl_803DDB98[8] = {
-    lbl_803DDB30, lbl_803DDB58, lbl_803DD228, lbl_803B3860,
+void *GnkSystemParam[8] = {
+    lbl_803DDB30, lbl_803DDB58, GnkSequenceTable, GnkIopModuleTable,
     lbl_803DDB7C, lbl_8043A1C8, lbl_803DDB88, lbl_803B3908
 };
 char lbl_803DDBB8[10] = "ADV_MOVE\n";
-void *lbl_803DDBC4[5] = {
+void *SysBportModeNames[5] = {
     lbl_8056EC38, lbl_8056EC40, lbl_8056EC48, lbl_803DDBB8,
     lbl_8056EC50
 };
 char lbl_803DDBD8[13] = "savefile.dat";
 
 void main(s32 arg0,s32 arg1){
-M2C_UNK fn_80017BA8(void *); M2C_UNK fn_803A0088(); M2C_UNK fn_8000F800(); M2C_UNK fn_8000F8D8();
-s32 fn_8000F660(s32);s32 fn_8000F60C(s32);
-M2C_UNK fn_8000EF2C(void *,s32); M2C_UNK fn_800117D0(s32,s32);
+M2C_UNK GnkSetSystemParam(void *); M2C_UNK IzSys_Boot(); M2C_UNK GnkMemMapInit(); M2C_UNK GnkMemMapPrint();
+s32 GnkMemMapGetAddr(s32);s32 GnkMemMapGetSize(s32);
+M2C_UNK SysBportControlSetModeNames(void *,s32); M2C_UNK GnkMainLoop(s32,s32);
 s32 *p;
-fn_80017BA8(lbl_803DDB98);fn_803A0088();fn_8000F800();fn_8000F8D8();fn_8000A5D0();p=lbl_8043A1C8;
-*p++=fn_8000F660(5);*p++=fn_8000F60C(5);
-*p++=fn_8000A770(3);*p++=fn_8000A718(3);
-*p++=fn_8000A770(4);*p++=fn_8000A718(4);
-*p++=fn_8000F660(7);*p++=fn_8000F60C(7);
-*p++=fn_8000A770(1);*p++=fn_8000A718(1);
-*p++=fn_8000A770(5);*p++=fn_8000A718(5);
-*p++=fn_8000A770(6);*p++=fn_8000A718(6);
-*p++=fn_8000A770(7);*p++=fn_8000A718(7);
-*p++=0;*p++=0;fn_8000EF2C(lbl_803DDBC4,5);fn_800117D0(arg0,arg1);
+GnkSetSystemParam(GnkSystemParam);IzSys_Boot();GnkMemMapInit();GnkMemMapPrint();SysReservedInit();p=lbl_8043A1C8;
+*p++=GnkMemMapGetAddr(5);*p++=GnkMemMapGetSize(5);
+*p++=SysReservedGetAddr(3);*p++=SysReservedGetSize(3);
+*p++=SysReservedGetAddr(4);*p++=SysReservedGetSize(4);
+*p++=GnkMemMapGetAddr(7);*p++=GnkMemMapGetSize(7);
+*p++=SysReservedGetAddr(1);*p++=SysReservedGetSize(1);
+*p++=SysReservedGetAddr(5);*p++=SysReservedGetSize(5);
+*p++=SysReservedGetAddr(6);*p++=SysReservedGetSize(6);
+*p++=SysReservedGetAddr(7);*p++=SysReservedGetSize(7);
+*p++=0;*p++=0;SysBportControlSetModeNames(SysBportModeNames,5);GnkMainLoop(arg0,arg1);
 }
 
 extern void *lbl_8056EBC0;
 
 void fn_8000B590(void) {
     void *v = lbl_8056EBC0;
-    lbl_803DD228[59].arg0 = v;
-    lbl_803DD228[60].arg0 = v;
-    lbl_803DD228[61].arg0 = v;
-    lbl_803DD228[62].arg0 = v;
-    lbl_803DD228[65].arg0 = v;
-    lbl_803DD228[66].arg0 = v;
-    lbl_803DD228[69].arg0 = v;
-    lbl_803DD228[70].arg0 = v;
-    lbl_803DD228[72].arg0 = v;
+    GnkSequenceTable[59].arg0 = v;
+    GnkSequenceTable[60].arg0 = v;
+    GnkSequenceTable[61].arg0 = v;
+    GnkSequenceTable[62].arg0 = v;
+    GnkSequenceTable[65].arg0 = v;
+    GnkSequenceTable[66].arg0 = v;
+    GnkSequenceTable[69].arg0 = v;
+    GnkSequenceTable[70].arg0 = v;
+    GnkSequenceTable[72].arg0 = v;
 }
 
 #pragma force_active on
@@ -277,27 +277,27 @@ char lbl_8056EC40[8] = "SYSTEM\n";
 char lbl_8056EC48[5] = "ADV\n";
 char lbl_8056EC50[5] = "SLG\n";
 
-extern void fn_800108EC();
-extern void fn_800A6AD8();
-extern void fn_8009AE0C();
-extern void fn_800BD418();
-extern void fn_802021D8();
-extern void fn_80011BC4();
-extern void fn_800B35BC();
-extern void fn_800D629C();
-extern void fn_8001748C();
+extern void GnkFirstRead_Create();
+extern void ScrFlag_Create();
+extern void MrsDebugFlagEditor_Create();
+extern void GnuVibration_Create();
+extern void AdvInit_Create();
+extern void GnkMsManager_Create();
+extern void GnuNand_Create();
+extern void SysSaveLoadManager_Create();
+extern void GnkSystemMonitor_Create();
 extern void fn_800A8704();
-extern void fn_8000EEEC();
-extern void fn_800B7540();
-extern void fn_800BC6DC();
-extern void fn_800AB4FC();
-extern void fn_800A6B20();
-extern void fn_800C132C();
-extern void fn_8006A9A4();
-extern void fn_80202218();
-extern void fn_8000CD5C();
-__declspec(section ".rodata") void *lbl_803B34A0[20] = { &lbl_803DCE08, &fn_800108EC, &lbl_803DCE14, &fn_800A6AD8, &lbl_803DCE28, &fn_8009AE0C, &lbl_803DCE44, &fn_800BD418, &lbl_803DCE58, &fn_802021D8, &lbl_803DCE7C, &fn_80011BC4, &lbl_803DCE98, &fn_80009D9C, &lbl_803DCEB0, &fn_800B35BC, &lbl_803DCEC4, &fn_800D629C, 0, 0 };
-__declspec(section ".rodata") void *lbl_803B34F0[28] = { &lbl_803DCED8, &fn_8001748C, &lbl_803DCEEC, &fn_800A8704, &lbl_803DCF00, &fn_8000EEEC, &lbl_803DCF10, &fn_8000A500, &lbl_803DCF20, &fn_800067A0, &lbl_803DCF34, &fn_800B7540, &lbl_803DCF44, &fn_800BC6DC, &lbl_803DCF54, &fn_800AB4FC, &lbl_803DCF68, &fn_800A6B20, &lbl_803DCF78, &fn_800C132C, &lbl_803DCF88, &fn_8006A9A4, &lbl_803DCF94, &fn_80202218, &lbl_803DCFB0, &fn_8000CD5C, 0, 0 };
+extern void SysBportControl_Create();
+extern void GnuPartsManager_Create();
+extern void GnuText_Create();
+extern void GnuDebugConsole_Create();
+extern void ScrSystem_Create();
+extern void GnuWipeManager_Create();
+extern void MrsCore_Create();
+extern void AdvSystem_Create();
+extern void SysSoundManager_Create();
+__declspec(section ".rodata") void *GnkPermanenceTable[20] = { &lbl_803DCE08, &GnkFirstRead_Create, &lbl_803DCE14, &ScrFlag_Create, &lbl_803DCE28, &MrsDebugFlagEditor_Create, &lbl_803DCE44, &GnuVibration_Create, &lbl_803DCE58, &AdvInit_Create, &lbl_803DCE7C, &GnkMsManager_Create, &lbl_803DCE98, &SysControl_Create, &lbl_803DCEB0, &GnuNand_Create, &lbl_803DCEC4, &SysSaveLoadManager_Create, 0, 0 };
+__declspec(section ".rodata") void *GnkAssistPermanenceTable[28] = { &lbl_803DCED8, &GnkSystemMonitor_Create, &lbl_803DCEEC, &fn_800A8704, &lbl_803DCF00, &SysBportControl_Create, &lbl_803DCF10, &SysDebugCommand_Create, &lbl_803DCF20, &AbkControl_Create, &lbl_803DCF34, &GnuPartsManager_Create, &lbl_803DCF44, &GnuText_Create, &lbl_803DCF54, &GnuDebugConsole_Create, &lbl_803DCF68, &ScrSystem_Create, &lbl_803DCF78, &GnuWipeManager_Create, &lbl_803DCF88, &MrsCore_Create, &lbl_803DCF94, &AdvSystem_Create, &lbl_803DCFB0, &SysSoundManager_Create, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803B3560[96] = { 0, 0, 0, 1, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 73, 112, 0, 0, 80, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803B35C0[96] = { 0, 0, 0, 1, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 1, 128, 0, 0, 1, 128, 0, 0, 1, 128, 0, 0, 0, 208, 0, 0, 1, 128, 0, 0, 88, 0, 0, 0, 128, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803B3620[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 44, 0, 0, 2, 88, 0, 0, 111, 184, 0, 0, 128, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -306,5 +306,5 @@ __declspec(section ".rodata") u8 lbl_803B36E0[96] = { 0, 0, 0, 2, 2, 128, 1, 192
 __declspec(section ".rodata") u8 lbl_803B3740[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 94, 0, 0, 2, 88, 0, 0, 104, 176, 0, 0, 104, 176, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803B37A0[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 194, 0, 0, 4, 176, 0, 0, 98, 32, 0, 0, 112, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803B3800[96] = { 0, 0, 0, 2, 2, 128, 1, 192, 63, 128, 0, 0, 63, 110, 238, 239, 63, 128, 0, 0, 63, 110, 238, 239, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0, 64, 0, 0, 0, 64, 0, 0, 1, 153, 128, 0, 3, 32, 0, 0, 96, 224, 0, 0, 112, 0, 0, 0, 0, 2, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-__declspec(section ".rodata") void *lbl_803B3860[42] = { &lbl_803DDA78, 0, 0, &lbl_803DDA84, 0, 0, &lbl_803DDA90, 0, 0, &lbl_803DDA9C, 0, 0, &lbl_803DDAA8, 0, 0, &lbl_803DDAB4, 0, 0, &lbl_803DDAC0, 0, 0, &lbl_803DDACC, 0, 0, &lbl_803DDAD8, 0, 0, &lbl_803DDAE4, (void *)0x9, &lbl_803DDAF0, &lbl_803DDAFC, 0, 0, &lbl_803DDB08, 0, 0, &lbl_803DDB14, (void *)0x9, &lbl_803DDB24, &lbl_8056EC34, 0, 0 };
+__declspec(section ".rodata") void *GnkIopModuleTable[42] = { &lbl_803DDA78, 0, 0, &lbl_803DDA84, 0, 0, &lbl_803DDA90, 0, 0, &lbl_803DDA9C, 0, 0, &lbl_803DDAA8, 0, 0, &lbl_803DDAB4, 0, 0, &lbl_803DDAC0, 0, 0, &lbl_803DDACC, 0, 0, &lbl_803DDAD8, 0, 0, &lbl_803DDAE4, (void *)0x9, &lbl_803DDAF0, &lbl_803DDAFC, 0, 0, &lbl_803DDB08, 0, 0, &lbl_803DDB14, (void *)0x9, &lbl_803DDB24, &lbl_8056EC34, 0, 0 };
 __declspec(section ".rodata") u8 lbl_803B3908[64] = { 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0 };

@@ -1,6 +1,6 @@
 #ifndef CLS_S8036A1C8_H
 #define CLS_S8036A1C8_H
-/* S8036A1C8: first parameter of fn_8036A1C8 */
+/* S8036A1C8: first parameter of HyLightMotion_GetFrame */
 #define S8036A1C8_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

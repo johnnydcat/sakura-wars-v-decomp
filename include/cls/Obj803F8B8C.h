@@ -18,7 +18,7 @@ typedef struct Obj803F8B8C_f21C { Obj803F8B8C_f21C_MEMBERS } Obj803F8B8C_f21C;
     u8 p8[0x4E8]; \
     f32 f4F0;
 typedef struct Obj803F8B8C_f8C { Obj803F8B8C_f8C_MEMBERS } Obj803F8B8C_f8C;
-/* Obj803F8B8C: vtable lbl_803F8B8C (auto/text_800F5190.cpp); ctor/dtor fn_800F5190; alloc size 0x4FC */
+/* Obj803F8B8C: vtable SlgUnitEntAx_vtbl (auto/text_800F5190.cpp); ctor/dtor SlgUnitEntAx_ctor; alloc size 0x4FC */
 #define Obj803F8B8C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -37,7 +37,7 @@ typedef struct Obj803F8B8C_f8C { Obj803F8B8C_f8C_MEMBERS } Obj803F8B8C_f8C;
     u8 pB4[0xC]; \
     f32 fC0; \
     u8 pC4[0xC0]; \
-    struct Obj80405D28 *f184; \
+    struct SlgUnitStateStay *f184; \
     u8 p188[0x94]; \
     struct Obj803F8B8C_f21C *f21C; \
     u8 p220[0x18]; \

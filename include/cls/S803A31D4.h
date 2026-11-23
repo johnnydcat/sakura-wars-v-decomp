@@ -1,6 +1,6 @@
 #ifndef CLS_S803A31D4_H
 #define CLS_S803A31D4_H
-/* S803A7A7C: the 0x38-byte sub-object at S803A31D4.f2C (fn_803A7A7C initialises it; fn_803A3230/fn_803A326C/fn_803A3290 read it) */
+/* S803A7A7C: the 0x38-byte sub-object at S803A31D4.f2C (IzVu_ResetPrimState initialises it; fn_803A3230/fn_803A326C/fn_803A3290 read it) */
 #define S803A7A7C_MEMBERS \
     u8 f0; \
     u8 p1[0x3]; \
@@ -19,7 +19,7 @@
     s32 f30; \
     s32 f34;
 typedef struct S803A7A7C { S803A7A7C_MEMBERS } S803A7A7C;
-/* S803A31D4_rec: one of the two 0xB4-byte records at S803A31D4.f64 (fn_803A7A7C initialises them with the S803A7A7C before them) */
+/* S803A31D4_rec: one of the two 0xB4-byte records at S803A31D4.f64 (IzVu_ResetPrimState initialises them with the S803A7A7C before them) */
 typedef struct S803A31D4_rec {
     u16 f0;
     u16 f2;

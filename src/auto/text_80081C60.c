@@ -1,8 +1,8 @@
 /* Functions from 0x80081C60 to 0x800822E8, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T80081E5C_p: object behind PushFloatArg80081E5C:list, PushIntArg80081E5C:list, PushIntArg80081E5C:q, fn_80081E5C:p (inferred from its accesses, s51) */
+/* T80081E5C_p: object behind PushFloatArg80081E5C:list, PushIntArg80081E5C:list, PushIntArg80081E5C:q, MrsSmooth_SaveHsl:p (inferred from its accesses, s51) */
 #define T80081E5C_p_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -35,36 +35,36 @@ typedef struct {
     void *unk8;
 } S3;
 typedef struct { s32 id; void *name; S3 fn; } Ent_800822A4;
-extern Ent_800822A4 lbl_803E9048[];
-extern void *lbl_803E9070[];
-void *fn_803AF448(void *);
-void fn_8037D0E8(void *, s32);
-s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+extern Ent_800822A4 MrsSmooth_CommandTable[];
+extern void *MrsSmooth_vtbl[];
+void *IzHslElement_AddChild(void *);
+void IzFree(void *, s32);
+s32 IzStringRep_Create(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80081E5C(T80081E5C_p *list, s32 v) {
-    T80081E5C_p *q = (T80081E5C_p *)fn_803AF448(list);
+    T80081E5C_p *q = (T80081E5C_p *)IzHslElement_AddChild(list);
     T80081E5C_p_f8 *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = NULL;
 }
 static inline void PushFloatArg80081E5C(T80081E5C_p *list, f32 v) {
-    TPushFloatArg80081E5C_q *q = (TPushFloatArg80081E5C_q *)fn_803AF448(list);
+    TPushFloatArg80081E5C_q *q = (TPushFloatArg80081E5C_q *)IzHslElement_AddChild(list);
     T80081E5C_p_f8 *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = NULL;
 }
 typedef union Value82114 { u64 v; struct { s32 hi, lo; } i; } Value82114;
 typedef struct Pair82114 { s32 hi, lo; } Pair82114;
 
-void *fn_80081C60(Obj803E9070 *arg0, void *arg1) {
-    void fn_80093C3C();
+void *MrsSmooth_ctor(MrsSmooth *arg0, void *arg1) {
+    void MrsUnit_ctor();
 
-    fn_80093C3C(arg0, arg1, 0x124);
-    arg0->f10 = lbl_803E9070;
+    MrsUnit_ctor(arg0, arg1, 0x124);
+    arg0->f10 = MrsSmooth_vtbl;
     arg0->f94 = 0.0f;
     arg0->f9C = 0.0f;
     arg0->f98 = 0.0f;
@@ -73,20 +73,20 @@ void *fn_80081C60(Obj803E9070 *arg0, void *arg1) {
     return arg0;
 }
 
-void *fn_80081CB8(void *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *MrsSmooth_dtor(void *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80081D10(Obj803E9070 *arg0, f32 farg0, f32 farg1) {
+void fn_80081D10(MrsSmooth *arg0, f32 farg0, f32 farg1) {
 
     f64 d = farg1;
     arg0->f98 = arg0->f94;
@@ -105,7 +105,7 @@ typedef struct T80081D4C_e {
     f32 f44;
     u8 p48[0x18];
 } T80081D4C_e;
-void fn_80081D4C(Obj803E9070 *arg0) {
+void MrsSmooth_Phase2Pre(MrsSmooth *arg0) {
     extern T80081D4C_e lbl_8043B210;
     f32 temp_f2;
     f32 temp_f1;
@@ -136,11 +136,11 @@ void fn_80081D4C(Obj803E9070 *arg0) {
     }
 }
 
-void fn_80081DEC(Obj803E9070 *arg0) {
+void MrsSmooth_Phase3Pre(MrsSmooth *arg0) {
     void fn_8000FB90();
-    Obj803E8E68 *fn_80095D1C(M2C_UNK);
+    MrsScene *MrsGetUnit(M2C_UNK);
     void fn_803629D4();
-    extern s32 lbl_805709A0;
+    extern s32 gHyCurrentEnv;
 
     struct { f32 x; f32 y; } sp10;
     struct { f32 x; f32 y; } sp8;
@@ -149,28 +149,28 @@ void fn_80081DEC(Obj803E9070 *arg0) {
     if (arg0->f94 <= 0.0f) {
         return;
     }
-    fn_8000FB90(fn_80095D1C(0x105)->f3D0);
+    fn_8000FB90(MrsGetUnit(0x105)->f3D0);
     temp_f1 = arg0->f94;
     sp10.x = temp_f1;
     sp8.x = sp10.x;
     sp10.y = 1.0f;
     sp8.y = sp10.y;
-    fn_803629D4(lbl_805709A0, &sp8);
+    fn_803629D4(gHyCurrentEnv, &sp8);
 }
 
-void fn_80081E5C(Obj803E9070 *arg0, void *arg1, s8 *arg2) {
+void MrsSmooth_SaveHsl(MrsSmooth *arg0, void *arg1, s8 *arg2) {
     T80081E5C_p *p;
     T80081E5C_p_f8 *str;
     s32 len;
 
-    p = (T80081E5C_p *)fn_803AF448(arg1);
+    p = (T80081E5C_p *)IzHslElement_AddChild(arg1);
     p->f4 = 1; p->f10 = 2;
     str = p->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
         if (!arg2 || len <= 0) str = NULL;
-        else str = (void *)fn_803ACD98((s32 *)&p->f8, (s32)arg2, len, 0);
+        else str = (void *)IzStringRep_Create((s32 *)&p->f8, (s32)arg2, len, 0);
         p->f8 = str;
     } else p->f8 = NULL;
     PushIntArg80081E5C(p, (u16)arg0->f4);
@@ -181,12 +181,12 @@ void fn_80081E5C(Obj803E9070 *arg0, void *arg1, s8 *arg2) {
     PushFloatArg80081E5C(p, arg0->fA4);
 }
 
-void fn_803AD26C(void *);
-u64 fn_803AD394(Value82114 *);
-u64 fn_803AD5E0(Pair82114 *, s32);
-u64 fn_803AD7F8(Value82114 *);
-void fn_8009429C(void *, s32 *);
-void fn_80082114(Obj803E9070 *arg0) {
+void IzHslNode_Init(void *);
+u64 IzHslNode_GetValue(Value82114 *);
+u64 IzHslNode_GetChild(Pair82114 *, s32);
+u64 IzHslNode_GetNext(Value82114 *);
+void MrsUnit_SetResult(void *, s32 *);
+void MrsSmooth_loadhsl(MrsSmooth *arg0) {
  Pair82114 src;
  Value82114 x;
  Value82114 t0;
@@ -205,74 +205,74 @@ void fn_80082114(Obj803E9070 *arg0) {
  Pair82114 *p=((Pair82114 *)arg0->f38);
  src.hi=p->hi;
  src.lo=p->lo;
- fn_803AD26C(&x);
- t0.v=fn_803AD5E0(&src,0);
+ IzHslNode_Init(&x);
+ t0.v=IzHslNode_GetChild(&src,0);
  x=t0;
  arg0->f4&=0xFFFF0000;
- t1.v=fn_803AD394(&x);
+ t1.v=IzHslNode_GetValue(&x);
  arg0->f4|=(u16)t1.i.lo;
-t2.v=fn_803AD7F8(&x);
+t2.v=IzHslNode_GetNext(&x);
  x=t2;
- t3.v=fn_803AD394(&x);
+ t3.v=IzHslNode_GetValue(&x);
  arg0->f94=*(f32*)&t3.i.lo;
-t4.v=fn_803AD7F8(&x);
+t4.v=IzHslNode_GetNext(&x);
  x=t4;
- t5.v=fn_803AD394(&x);
+ t5.v=IzHslNode_GetValue(&x);
  arg0->f98=*(f32*)&t5.i.lo;
-t6.v=fn_803AD7F8(&x);
+t6.v=IzHslNode_GetNext(&x);
  x=t6;
- t7.v=fn_803AD394(&x);
+ t7.v=IzHslNode_GetValue(&x);
  arg0->f9C=*(f32*)&t7.i.lo;
-t8.v=fn_803AD7F8(&x);
+t8.v=IzHslNode_GetNext(&x);
  x=t8;
- t9.v=fn_803AD394(&x);
+ t9.v=IzHslNode_GetValue(&x);
  arg0->fA0=*(f32*)&t9.i.lo;
-t10.v=fn_803AD7F8(&x);
+t10.v=IzHslNode_GetNext(&x);
  x=t10;
- t11.v=fn_803AD394(&x);
+ t11.v=IzHslNode_GetValue(&x);
  arg0->fA4=*(f32*)&t11.i.lo;
 zero=0;
- fn_8009429C(arg0,&zero);
+ MrsUnit_SetResult(arg0,&zero);
 }
 
 /* ---- auto/text_800822A4.c (merged: same original file) ---- */
 extern S3 lbl_803E90B0;
 
-void fn_800822A4(void) {
+void MrsSmooth_SInit(void) {
     extern S3 lbl_803C9750;
 
-    lbl_803E9048[0].fn = lbl_803E90B0;
-    lbl_803E9048[1].fn = lbl_803C9750;
+    MrsSmooth_CommandTable[0].fn = lbl_803E90B0;
+    MrsSmooth_CommandTable[1].fn = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30C4)(void) = (void (*)(void))fn_800822A4;
+__declspec(section ".ctors") static void (*const lbl_803B30C4)(void) = (void (*)(void))MrsSmooth_SInit;
 #pragma force_active reset
 
 /* .data 0x803E9048-0x803E90C0 */
-extern void fn_800074F8();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern u8 lbl_8056F1E8[];
 extern u8 lbl_8056F1F0[];
-Ent_800822A4 lbl_803E9048[2] = {
+Ent_800822A4 MrsSmooth_CommandTable[2] = {
     { 3, &lbl_8056F1E8, { 0, 0, 0 } },
     { 0, &lbl_8056F1F0, { 0, 0, 0 } }
 };
-void *lbl_803E9070[16] = {
-    0, 0, &fn_80081CB8, &fn_80093E54,
-    &fn_803ABC64, &fn_80081D4C, &fn_803ABC6C, &fn_80081DEC,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_80081E5C, &fn_80093DC0
+void *MrsSmooth_vtbl[16] = {
+    0, 0, &MrsSmooth_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &MrsSmooth_Phase2Pre, &IzTask_Phase2Post, &MrsSmooth_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &MrsSmooth_SaveHsl, &MrsUnit_PrintStatus
 };
-S3 lbl_803E90B0 = { 0, -1, &fn_80082114 };
+S3 lbl_803E90B0 = { 0, -1, &MrsSmooth_loadhsl };
 
 #pragma explicit_zero_data on
 u8 lbl_8056F1E8[5] = "load";

@@ -109,10 +109,10 @@ void __ct__Q34nw4r3snd12SoundArchiveFv(SoundArchive *arg0) {
 }
 
 void *__dt__Q34nw4r3snd12SoundArchiveFv(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
+        GnkDelete(arg0);
     }
     return arg0;
 }
@@ -799,10 +799,10 @@ void *__ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(S
 }
 
 void *__dt__Q44nw4r3snd6detail18SoundArchiveLoaderFv(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
+        GnkDelete(arg0);
     }
     return arg0;
 }

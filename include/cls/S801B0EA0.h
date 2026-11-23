@@ -55,7 +55,7 @@ typedef struct S801B0EA0_f1F0 {
     f32 f19C; \
     f32 f1A0; \
     f32 f1A4; \
-    struct Obj80439240 *f1A8; \
+    struct HyObject *f1A8; \
     u8 p1AC[0x14]; \
     u32 f1C0; \
     u8 p1C4[0x2C]; \
@@ -71,8 +71,8 @@ typedef struct S801B0EA0_f1F0 {
     u8 p25C[0x8]; \
     f32 f264; \
     u8 p268[0x188]; \
-    struct Obj803EBFBC *f3F0; \
-    struct Obj803EBFBC *f3F4; \
+    struct ScrHandle *f3F0; \
+    struct ScrHandle *f3F4; \
     u8 p3F8[0x5C]; \
     s32 f454;
 typedef struct S801B0EA0 { S801B0EA0_MEMBERS } S801B0EA0;

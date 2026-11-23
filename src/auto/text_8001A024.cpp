@@ -11,33 +11,33 @@ typedef struct T_lbl_805709A0 T_lbl_805709A0;
     s32 f24; \
     s32 f28;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-extern void *lbl_803E50A0[10];
-extern void *lbl_803E50C8[4];
+extern void *AbkPlayer_vtbl[10];
+extern void *AbkBase_vtbl[4];
 
-    M2C_UNK fn_8035EB38(s32);
+    M2C_UNK HyCamera_GetViewMatrixPtr(s32);
 
-    M2C_UNK fn_8039E270(void *, void *);
+    M2C_UNK IzMtx_Copy(void *, void *);
 
-s32 fn_80362980(void*);
-M2C_UNK fn_80363004(void*);
-M2C_UNK fn_80363074(void*);
+s32 HyEnv_GetMatrix(void*);
+M2C_UNK HyEnv_PushAttr(void*);
+M2C_UNK HyEnv_PopAttr(void*);
 
-M2C_UNK fn_8035E844(s32,f32*);
+M2C_UNK HyCamera_GetPosition(s32,f32*);
 
-M2C_UNK fn_8039E28C(void*);
+M2C_UNK IzMtx_Identity(void*);
 
-extern T_lbl_805709A0 *lbl_805709A0;
+extern T_lbl_805709A0 *gHyCurrentEnv;
 
 extern s32 lbl_8056FDA0;
 
-s32 fn_8001F110(void *, u32);
+s32 AbkData_SelectObject(void *, u32);
 
 struct VSlot4 {
     u8 pad[4];
     virtual void v00(s32);
 };
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct UnkStack80021FC4 {
     s32 flags;
@@ -48,12 +48,12 @@ typedef struct UnkStack80021FC4 {
     s32 count;
 } UnkStack80021FC4;
 
-void *fn_8001A024(Obj803E50A0 *arg0,f32 farg0) {
-void fn_8001BAB4(Obj803E50C8 *); M2C_UNK fn_8039E28C();
+void *AbkPlayer_ctor(AbkPlayer *arg0,f32 farg0) {
+void AbkBase_ctor(Obj803E50C8 *); M2C_UNK IzMtx_Identity();
  
-fn_8001BAB4((Obj803E50C8 *)arg0);
+AbkBase_ctor((Obj803E50C8 *)arg0);
 arg0->f0=0;
-arg0->f4=lbl_803E50A0;
+arg0->f4=AbkPlayer_vtbl;
 arg0->f8=0;
 arg0->fC=0;
 arg0->fAC=0;
@@ -65,8 +65,8 @@ arg0->fC0=0.0f;
 arg0->fC4=0.0f;
 arg0->fC8=0;
 arg0->fCC=0;
-((M2C_UNK (*)(void *))fn_8039E28C)(&arg0->f10);
-((M2C_UNK (*)(void *))fn_8039E28C)(arg0->f40);
+((M2C_UNK (*)(void *))IzMtx_Identity)(&arg0->f10);
+((M2C_UNK (*)(void *))IzMtx_Identity)(arg0->f40);
 arg0->f70=0;
 arg0->f74=0;
 arg0->f78=0;
@@ -85,69 +85,69 @@ arg0->fA8=0;
 return arg0;
 }
 
-void *fn_8001A104(Obj803E50A0 *arg0, s32 arg1) {
-    void *fn_8001BAD4(Obj803E50A0 *, s32);
-    void fn_8001A298(Obj803E50A0 *arg0);
-    void fn_8001BB1C(Obj803E50A0 *);
+void *AbkPlayer_dtor(AbkPlayer *arg0, s32 arg1) {
+    void *AbkBase_dtor(AbkPlayer *, s32);
+    void AbkPlayer_Release(AbkPlayer *arg0);
+    void AbkDelete(AbkPlayer *);
 
     if (arg0 != NULL) {
-        arg0->f4 = lbl_803E50A0;
-        ((void (*)(void *, void *))fn_8001A298)(arg0, lbl_803E50A0);
-        fn_8001BAD4(arg0, 0);
+        arg0->f4 = AbkPlayer_vtbl;
+        ((void (*)(void *, void *))AbkPlayer_Release)(arg0, AbkPlayer_vtbl);
+        AbkBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8001A170(Obj803E50A0 *arg0) {
-    s32 fn_8035EB38(s32);
-    s32 fn_8036EF40(s32, s32, f32 *, f32);
-    M2C_UNK fn_8039E528(f32 *, void *);
-    extern T_lbl_805709A0 *lbl_805709A0;
+void fn_8001A170(AbkPlayer *arg0) {
+    s32 HyCamera_GetViewMatrixPtr(s32);
+    s32 HyScreen_IsSphereVisible(s32, s32, f32 *, f32);
+    M2C_UNK IzMtx_GetTrans(f32 *, void *);
+    extern T_lbl_805709A0 *gHyCurrentEnv;
     f32 sp8[3];
     T_lbl_805709A0 *temp_r31;
     s32 temp_r30;
 
     arg0->fB8 = 0;
     if (((s32)arg0->fC->f4) & 3) {
-        temp_r31 = lbl_805709A0;
-        fn_8039E528(sp8, &arg0->f10);
+        temp_r31 = gHyCurrentEnv;
+        IzMtx_GetTrans(sp8, &arg0->f10);
         temp_r30 = temp_r31->f28;
-        if (fn_8036EF40(temp_r30, fn_8035EB38(temp_r31->f24), sp8, arg0->fC->fC) == 0) {
+        if (HyScreen_IsSphereVisible(temp_r30, HyCamera_GetViewMatrixPtr(temp_r31->f24), sp8, arg0->fC->fC) == 0) {
             arg0->fB8 = 1;
         }
     }
 }
 
-void fn_8001A204(Obj803E50A0 *arg0) {
-    M2C_UNK fn_8035E844(s32, f32 *);
-    f32 fn_8037775C(f32 *, f32 *);
-    M2C_UNK fn_8039E528(f32 *, void *);
-    extern T_lbl_805709A0 *lbl_805709A0;
+void fn_8001A204(AbkPlayer *arg0) {
+    M2C_UNK HyCamera_GetPosition(s32, f32 *);
+    f32 IzVecDistanceSq(f32 *, f32 *);
+    M2C_UNK IzMtx_GetTrans(f32 *, void *);
+    extern T_lbl_805709A0 *gHyCurrentEnv;
     
     f32 sp18[4];
     f32 sp8[3];
 
     arg0->fBC = 0;
     if (((s32)arg0->fC->f4) & 0x18) {
-        fn_8035E844(lbl_805709A0->f24, sp18);
-        fn_8039E528(sp8, &arg0->f10);
-        if (arg0->fC->f10 > 0.0f && fn_8037775C(sp18, sp8) > arg0->fC->f10) {
+        HyCamera_GetPosition(gHyCurrentEnv->f24, sp18);
+        IzMtx_GetTrans(sp8, &arg0->f10);
+        if (arg0->fC->f10 > 0.0f && IzVecDistanceSq(sp18, sp8) > arg0->fC->f10) {
             arg0->fBC = 1;
         }
     }
 }
 
-void fn_8001A298(Obj803E50A0 *arg0);
+void AbkPlayer_Release(AbkPlayer *arg0);
 
-void fn_8001A298(Obj803E50A0 *arg0) {
-    void fn_8001A3EC(Obj803E50A0 *, u32);
-    M2C_UNK fn_8001A768(Obj803E50A0 *);
-    M2C_UNK fn_8001A7B0(Obj803E50A0 *);
-    s32 fn_8001EA6C(void *, u32);
-    Obj803E5148 *temp_r5;
+void AbkPlayer_Release(AbkPlayer *arg0) {
+    void AbkPlayer_DeleteScene(AbkPlayer *, u32);
+    M2C_UNK fn_8001A768(AbkPlayer *);
+    M2C_UNK fn_8001A7B0(AbkPlayer *);
+    s32 AbkData_SelectChunk(void *, u32);
+    AbkData *temp_r5;
     u32 i;
 
     if (arg0->f0 & 0x08000000) {
@@ -156,30 +156,30 @@ void fn_8001A298(Obj803E50A0 *arg0) {
     temp_r5 = arg0->f70;
     *(volatile u32 *)arg0 |= 0x08000000;
     if (temp_r5 != 0) {
-        fn_8001EA6C(temp_r5, arg0->f8);
+        AbkData_SelectChunk(temp_r5, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001A3EC(arg0, i);
+            AbkPlayer_DeleteScene(arg0, i);
         }
         fn_8001A768(arg0);
         fn_8001A7B0(arg0);
     }
 }
 
-void fn_8001A32C(Obj803E50A0 *arg0, u32 arg1, s32 arg2) {
-    s32 fn_8001ED50(void *, u32);
-    M2C_UNK fn_8001BB14(s32);
-    s32 fn_8001BB20(void *, void *, s32, s32);
+void AbkPlayer_CreateScene(AbkPlayer *arg0, u32 arg1, s32 arg2) {
+    s32 AbkData_SelectScene(void *, u32);
+    M2C_UNK AbkNew(s32);
+    s32 AbkScene_ctor(void *, void *, s32, s32);
     s32 fn_8001B9FC(void);
     void (*cb)(s32, s32, f32, s32);
     Obj803E5148_f10 *obj;
     s32 ptr;
 
-    fn_8001ED50(arg0->f70, arg1);
-    ptr = fn_8001BB14(0xB4);
+    AbkData_SelectScene(arg0->f70, arg1);
+    ptr = AbkNew(0xB4);
     if (ptr != 0) {
-        ptr = fn_8001BB20((void *)ptr, &arg0->f10, (s32)arg0->fAC, arg2);
+        ptr = AbkScene_ctor((void *)ptr, &arg0->f10, (s32)arg0->fAC, arg2);
     }
-    arg0->fAC[arg1] = (Obj803E5138 *)ptr;
+    arg0->fAC[arg1] = (AbkScene *)ptr;
     if (arg0->fAC[arg1] == 0) {
         fn_8001B9FC();
     }
@@ -190,14 +190,14 @@ void fn_8001A32C(Obj803E50A0 *arg0, u32 arg1, s32 arg2) {
     }
 }
 
-s32 fn_8001ED50(void *, u32);
-void fn_8001A3EC(Obj803E50A0 *arg0, u32 arg1) {
-    Obj803E5138 **arr;
+s32 AbkData_SelectScene(void *, u32);
+void AbkPlayer_DeleteScene(AbkPlayer *arg0, u32 arg1) {
+    AbkScene **arr;
     VSlot4 *p;
 
     arr = arg0->fAC;
     if (arr != 0 && arr[arg1] != 0) {
-        fn_8001ED50(arg0->f70, arg1);
+        AbkData_SelectScene(arg0->f70, arg1);
         p = (VSlot4 *) arg0->fAC[arg1];
         if (p != 0) {
             p->v00(1);
@@ -206,14 +206,14 @@ void fn_8001A3EC(Obj803E50A0 *arg0, u32 arg1) {
     }
 }
 
-s32 fn_8001A470(Obj803E50A0 *arg0, s32 arg1) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+s32 fn_8001A470(AbkPlayer *arg0, s32 arg1) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     u32 i;
 
-    fn_8001EA6C(arg0->f70, arg0->f8);
+    AbkData_SelectChunk(arg0->f70, arg0->f8);
     for (i = 0; i < arg0->fB0; i++) {
-        fn_8001ED50(arg0->f70, i);
+        AbkData_SelectScene(arg0->f70, i);
         if (arg1 == (arg0->f70->f10)->f4) {
             return ((s32 *)arg0->fAC)[i];
         }
@@ -221,11 +221,11 @@ s32 fn_8001A470(Obj803E50A0 *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_8001A504(Obj803E50A0 *arg0, s32 arg1) {
-    s32 fn_8001ED50(void *, u32);
-    void fn_8001A32C(Obj803E50A0 *, u32, s32);
-    M2C_UNK fn_8039E270(void *, void *);
-    M2C_UNK fn_8039E29C(void *);
+void fn_8001A504(AbkPlayer *arg0, s32 arg1) {
+    s32 AbkData_SelectScene(void *, u32);
+    void AbkPlayer_CreateScene(AbkPlayer *, u32, s32);
+    M2C_UNK IzMtx_Copy(void *, void *);
+    M2C_UNK IzMtx_ClearRot(void *);
     u32 i;
     u32 j;
     s32 k;
@@ -235,7 +235,7 @@ void fn_8001A504(Obj803E50A0 *arg0, s32 arg1) {
     for (i = 0; i < arg0->fB0; i++) {
         if (arg0->fAC[i] != NULL
             && (arg0->fAC[i]->f0 & 0x08000000)) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             tbl = arg0->f70->f10;
             for (j = 0; j < tbl->f30; j++) {
                 k = tbl->f34[j]->f8;
@@ -249,22 +249,22 @@ void fn_8001A504(Obj803E50A0 *arg0, s32 arg1) {
                 arg0->fB4[k].f4 = 0;
                 if (arg0->fB4[k].f0 != 0
                     && (tbl->f34[j]->f0 & 2)) {
-                    fn_8039E270(arg0->fB4[k].f8,
+                    IzMtx_Copy(arg0->fB4[k].f8,
                                 arg0->fAC[i]->f8);
                     arg0->fB4[k].f4 = 1;
                     if (tbl->f34[j]->f4 == 0) {
-                        fn_8039E29C(arg0->fB4[k].f8);
+                        IzMtx_ClearRot(arg0->fB4[k].f8);
                     }
                 }
             }
             saved = arg0->fAC[i]->f6C;
-            ((M2C_UNK (*)(void *, u32, void *)) fn_8001A3EC)(arg0, i, arg0->fAC[i]);
+            ((M2C_UNK (*)(void *, u32, void *)) AbkPlayer_DeleteScene)(arg0, i, arg0->fAC[i]);
             if (saved < 0) {
                 if (arg1 == 0) {
-                    fn_8001A32C(arg0, i, 0);
+                    AbkPlayer_CreateScene(arg0, i, 0);
                 }
             } else if (saved - 1 > 0) {
-                fn_8001A32C(arg0, i, 0);
+                AbkPlayer_CreateScene(arg0, i, 0);
                 arg0->fAC[i]->f6C = saved - 1;
             }
         }
@@ -273,43 +273,43 @@ void fn_8001A504(Obj803E50A0 *arg0, s32 arg1) {
     for (i = 0; i < arg0->fB0; i++) {
         if (arg0->fB4[i].f0 != 0) {
             if (arg0->fAC[i] != NULL) {
-                fn_8001A3EC(arg0, i);
+                AbkPlayer_DeleteScene(arg0, i);
             }
             if (arg0->fB4[i].f4 != 0) {
-                fn_8001A32C(arg0, i, (s32) arg0->fB4[i].f8);
+                AbkPlayer_CreateScene(arg0, i, (s32) arg0->fB4[i].f8);
             } else {
-                fn_8001A32C(arg0, i, 0);
+                AbkPlayer_CreateScene(arg0, i, 0);
             }
             arg0->fB4[i].f0 = 0;
         }
     }
 }
 
-M2C_UNK fn_8001A768(Obj803E50A0 *arg0);
+M2C_UNK fn_8001A768(AbkPlayer *arg0);
 
-M2C_UNK fn_8001A768(Obj803E50A0 *arg0) {
+M2C_UNK fn_8001A768(AbkPlayer *arg0) {
     if (arg0->fAC != 0) {
-        fn_8037D388(lbl_8056FDA0, (s32)arg0->fAC, 0);
+        IzHeap_Free(lbl_8056FDA0, (s32)arg0->fAC, 0);
         arg0->fAC = 0;
     }
 }
 
-M2C_UNK fn_8001A7B0(Obj803E50A0 *arg0);
+M2C_UNK fn_8001A7B0(AbkPlayer *arg0);
 
-M2C_UNK fn_8001A7B0(Obj803E50A0 *arg0) {
+M2C_UNK fn_8001A7B0(AbkPlayer *arg0) {
     if (arg0->fB4 != 0) {
-        fn_8037D388(lbl_8056FDA0, (s32)arg0->fB4, 0);
+        IzHeap_Free(lbl_8056FDA0, (s32)arg0->fB4, 0);
         arg0->fB4 = 0;
     }
 }
 
-void fn_8001A7F8(Obj803E50A0 *arg0, f32 farg0) {
-    s32 fn_8001EA6C(void *,u32);
-    s32 fn_8001ED50(void *,u32);
-    void fn_8001D034(void *);
-    s32 fn_80362980(void *);
-    M2C_UNK fn_8039E270(void *, void *);
-    extern T_lbl_805709A0 *lbl_805709A0;
+void AbkPlayer_Calc(AbkPlayer *arg0, f32 farg0) {
+    s32 AbkData_SelectChunk(void *,u32);
+    s32 AbkData_SelectScene(void *,u32);
+    void AbkScene_Calc(void *);
+    s32 HyEnv_GetMatrix(void *);
+    M2C_UNK IzMtx_Copy(void *, void *);
+    extern T_lbl_805709A0 *gHyCurrentEnv;
     
     f32 step = farg0;
     s32 flags = ((s32)arg0->f0);
@@ -323,62 +323,62 @@ void fn_8001A7F8(Obj803E50A0 *arg0, f32 farg0) {
             else arg0->fC0 = time + step;
         }
         if (!(arg0->f0 & 0x80000000)) return;
-        fn_8001EA6C(arg0->f70,arg0->f8);
+        AbkData_SelectChunk(arg0->f70,arg0->f8);
         arg0->f8C = step;
         fn_8001A170(arg0);
         if ((arg0->fC->f4 & 1) && arg0->fB8) return;
         fn_8001A204(arg0);
         if ((arg0->fC->f4 & 8) && arg0->fBC) return;
-        if (arg0->fA4) fn_8039E270(arg0->f40,(void *)fn_80362980((void*)lbl_805709A0));
+        if (arg0->fA4) IzMtx_Copy(arg0->f40,(void *)HyEnv_GetMatrix((void*)gHyCurrentEnv));
         for(i=0;i<arg0->fB0;i++) {
             if (arg0->fAC[i]) {
-                fn_8001ED50(arg0->f70,i);
-                fn_8001D034(arg0->fAC[i]);
+                AbkData_SelectScene(arg0->f70,i);
+                AbkScene_Calc(arg0->fAC[i]);
             }
         }
     }
 }
 
-void fn_8001A974(Obj803E50A0 *arg0) {
-s32 fn_8001EA6C(void *,u32);
-s32 fn_8001ED50(void *,u32);
-void fn_8001D424(void *);
-s32 fn_80021FC4(UnkStack80021FC4 *);
-s32 fn_80022054(UnkStack80021FC4 *);
-s32 fn_80362980(void *);
-M2C_UNK fn_80363004(void *);
-M2C_UNK fn_80363074(void *);
-M2C_UNK fn_8039E270(void *, void *);
-extern T_lbl_805709A0 *lbl_805709A0;
+void AbkPlayer_Draw(AbkPlayer *arg0) {
+s32 AbkData_SelectChunk(void *,u32);
+s32 AbkData_SelectScene(void *,u32);
+void AbkScene_Draw(void *);
+s32 AbkLightServer_Push(UnkStack80021FC4 *);
+s32 AbkLightServer_Pop(UnkStack80021FC4 *);
+s32 HyEnv_GetMatrix(void *);
+M2C_UNK HyEnv_PushAttr(void *);
+M2C_UNK HyEnv_PopAttr(void *);
+M2C_UNK IzMtx_Copy(void *, void *);
+extern T_lbl_805709A0 *gHyCurrentEnv;
 u32 i;
 void *ctx;
 u32 flags=arg0->f0;
 if((flags&0x10000000)&&(flags&0x80000000)&&!(flags&0x08000000)&&!(flags&0x40000000)) {
-fn_8001EA6C(arg0->f70,arg0->f8);
-ctx=(void*)lbl_805709A0;
+AbkData_SelectChunk(arg0->f70,arg0->f8);
+ctx=(void*)gHyCurrentEnv;
 flags=arg0->fC->f4;
 if((flags&2)&&arg0->fB8) return;
 if((flags&0x10)&&arg0->fBC) return;
-if(arg0->fA4) fn_8039E270(arg0->f40,(void *)fn_80362980(ctx));
-if(arg0->fC->f4&0x40) fn_80363004(ctx);
-if((arg0->fC->f4&0x200)&&((void*)arg0->f74)) fn_80021FC4(((UnkStack80021FC4*)arg0->f74));
+if(arg0->fA4) IzMtx_Copy(arg0->f40,(void *)HyEnv_GetMatrix(ctx));
+if(arg0->fC->f4&0x40) HyEnv_PushAttr(ctx);
+if((arg0->fC->f4&0x200)&&((void*)arg0->f74)) AbkLightServer_Push(((UnkStack80021FC4*)arg0->f74));
 for(i=0;i<arg0->fB0;i++) {
 if(arg0->fAC[i]) {
-fn_8001ED50(arg0->f70,i);
-fn_8001D424(arg0->fAC[i]);
+AbkData_SelectScene(arg0->f70,i);
+AbkScene_Draw(arg0->fAC[i]);
 }
 }
-if((arg0->fC->f4&0x200)&&((void*)arg0->f74)) fn_80022054(((UnkStack80021FC4*)arg0->f74));
-if(arg0->fC->f4&0x40) fn_80363074(ctx);
+if((arg0->fC->f4&0x200)&&((void*)arg0->f74)) AbkLightServer_Pop(((UnkStack80021FC4*)arg0->f74));
+if(arg0->fC->f4&0x40) HyEnv_PopAttr(ctx);
 }
 }
 
-void fn_8001AAF0(Obj803E50A0 *arg0) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+void fn_8001AAF0(AbkPlayer *arg0) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     void fn_8001D834(void *);
-    void fn_8001A298(Obj803E50A0 *);
-    void fn_8001A504(Obj803E50A0 *, s32);
+    void AbkPlayer_Release(AbkPlayer *);
+    void fn_8001A504(AbkPlayer *, s32);
     
     u32 flags;
     u32 i;
@@ -388,10 +388,10 @@ void fn_8001AAF0(Obj803E50A0 *arg0) {
 
     flags = arg0->f0;
     if ((flags & 0x10000000) && (flags & 0x80000000) && !(flags & 0x08000000) && !(flags & 0x40000000)) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
             if (arg0->fAC[i] != NULL) {
-                fn_8001ED50(arg0->f70, i);
+                AbkData_SelectScene(arg0->f70, i);
                 fn_8001D834(arg0->fAC[i]);
             }
         }
@@ -403,7 +403,7 @@ void fn_8001AAF0(Obj803E50A0 *arg0) {
                 goto time_done;
             }
             if (t >= limit) {
-                fn_8001A298(arg0);
+                AbkPlayer_Release(arg0);
                 return;
             }
         time_done:
@@ -420,25 +420,25 @@ void fn_8001AAF0(Obj803E50A0 *arg0) {
                 }
             }
         }
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         fn_8001A504(arg0, 0);
     }
 }
 
-s32 fn_8001AC78(Obj803E50A0 *arg0, Obj803E5148 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    volatile Obj803E50A0 *varg0 = arg0;
-s32 fn_8001EA6C(void *,u32);
-s32 fn_8001ED50(void *,u32);
-s32 fn_80022970(void);
-s32 fn_80023BA8(void);
-s32 fn_8037D2CC(s32,s32,s32);
+s32 AbkPlayer_Start(AbkPlayer *arg0, AbkData *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    volatile AbkPlayer *varg0 = arg0;
+s32 AbkData_SelectChunk(void *,u32);
+s32 AbkData_SelectScene(void *,u32);
+s32 AbkGetLightServer(void);
+s32 AbkGetActionFactory(void);
+s32 IzHeap_Alloc(s32,s32,s32);
 u32 i;
 Obj803E50A0_fC *p;
 u32 flags=arg0->f0;
     Obj803E50A0_fC *self;
 if (!(flags&0x10000000) && !(flags&0x80000000) && !(flags&0x08000000) && arg1) {
 varg0->f0|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-fn_8001EA6C((void*)arg1,arg2);
+AbkData_SelectChunk((void*)arg1,arg2);
 arg0->f70=arg1;
 arg0->f8=arg2;
     self = (Obj803E50A0_fC *)arg1->fC;
@@ -448,18 +448,18 @@ arg0->fC=p;
 arg0->f7C=arg3;
 arg0->f80=0;
 arg0->fA8=(p->f4>>5)&1;
-if (!arg4) arg0->f78=fn_80023BA8(); else arg0->f78=arg4;
-if (!arg5) arg0->f74=fn_80022970(); else arg0->f74=arg5;
-arg0->fAC= (Obj803E5138 **)(fn_8037D2CC(lbl_8056FDA0,arg0->fB0*4,0));
-arg0->fB4= (Obj803E50A0_slot *)(fn_8037D2CC(lbl_8056FDA0,arg0->fB0*0x38,0));
+if (!arg4) arg0->f78=AbkGetActionFactory(); else arg0->f78=arg4;
+if (!arg5) arg0->f74=AbkGetLightServer(); else arg0->f74=arg5;
+arg0->fAC= (AbkScene **)(IzHeap_Alloc(lbl_8056FDA0,arg0->fB0*4,0));
+arg0->fB4= (Obj803E50A0_slot *)(IzHeap_Alloc(lbl_8056FDA0,arg0->fB0*0x38,0));
 if (!arg0->fAC||!arg0->fB4) {
 fn_8001A768(arg0); fn_8001A7B0(arg0); arg0->f0|=0x40000000;
 } else {
 for(i=0;i<arg0->fB0;i++) {
 arg0->fAC[i]=0;
 arg0->fB4[i].f0=0;
-fn_8001ED50(arg0->f70,i);
-if ((arg0->f70->f10)->f0&1) fn_8001A32C(arg0,i,0);
+AbkData_SelectScene(arg0->f70,i);
+if ((arg0->f70->f10)->f0&1) AbkPlayer_CreateScene(arg0,i,0);
 }
 return 1;
 }
@@ -467,37 +467,37 @@ return 1;
 return 0;
 }
 
-s32 fn_8001AE30(Obj803E50A0 *arg0) {
-    void fn_8001A298(Obj803E50A0 *);
-    M2C_UNK fn_8001AC78(Obj803E50A0 *, Obj803E5148 *, s32, s32, s32, s32);
+s32 AbkPlayer_Restart(AbkPlayer *arg0) {
+    void AbkPlayer_Release(AbkPlayer *);
+    M2C_UNK AbkPlayer_Start(AbkPlayer *, AbkData *, s32, s32, s32, s32);
     u32 flags;
 
     flags = arg0->f0;
     if ((flags & 0x10000000) || (flags & 0x80000000)) {
-        fn_8001A298(arg0);
+        AbkPlayer_Release(arg0);
         arg0->f0 = 0;
-        fn_8001AC78((Obj803E50A0 *)((Obj803E50A0 *)(arg0)), (Obj803E5148 *)(((s32)arg0->f70)), ((s32)arg0->f8), arg0->f7C, arg0->f78, arg0->f74);
+        AbkPlayer_Start((AbkPlayer *)((AbkPlayer *)(arg0)), (AbkData *)(((s32)arg0->f70)), ((s32)arg0->f8), arg0->f7C, arg0->f78, arg0->f74);
         return 1;
     }
     return 0;
 }
 
-void fn_8001AEA4(Obj803E50A0 *arg0, s32 arg1) {
+void fn_8001AEA4(AbkPlayer *arg0, s32 arg1) {
     arg0->f7C = arg1;
     arg0->f80 = 0;
 }
 
-s32 fn_8001AEB4(Obj803E50A0 *arg0, s32 arg1) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+s32 fn_8001AEB4(AbkPlayer *arg0, s32 arg1) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     u32 i;
     s32 result;
-    Obj803E5138 *obj;
+    AbkScene *obj;
     result = 0;
     if (arg0->fAC != 0) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
                 if (obj != NULL) obj->f9C &= ~8;
@@ -508,17 +508,17 @@ s32 fn_8001AEB4(Obj803E50A0 *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001AF68(Obj803E50A0 *arg0, s32 arg1) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+s32 fn_8001AF68(AbkPlayer *arg0, s32 arg1) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     u32 i;
     s32 result;
-    Obj803E5138 *obj;
+    AbkScene *obj;
     result = 0;
     if (arg0->fAC != 0) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
                 if (obj != NULL) obj->f9C |= 8;
@@ -529,21 +529,21 @@ s32 fn_8001AF68(Obj803E50A0 *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001B01C(Obj803E50A0 *arg0, s32 arg1, s32 arg2) {
- s32 fn_8001EA6C(void *, u32);
- s32 fn_8001ED50(void *, u32);
+s32 fn_8001B01C(AbkPlayer *arg0, s32 arg1, s32 arg2) {
+ s32 AbkData_SelectChunk(void *, u32);
+ s32 AbkData_SelectScene(void *, u32);
  u32 i;
  s32 result=0;
  if (!(arg0->f0&0x40000000) && arg0->fAC) {
- fn_8001EA6C(arg0->f70,arg0->f8);
+ AbkData_SelectChunk(arg0->f70,arg0->f8);
  for(i=0;i<arg0->fB0;++i) {
- fn_8001ED50(arg0->f70,i);
+ AbkData_SelectScene(arg0->f70,i);
  if(arg1==(arg0->f70->f10)->f4 || arg1==-1) {
  if(arg0->fAC[i]==0) {
- fn_8001A32C(arg0,i,0); result=1;
+ AbkPlayer_CreateScene(arg0,i,0); result=1;
  } else if(arg2) {
- fn_8001A3EC(arg0,i);
- fn_8001A32C(arg0,i,0); result=1;
+ AbkPlayer_DeleteScene(arg0,i);
+ AbkPlayer_CreateScene(arg0,i,0); result=1;
  }
  }
  }
@@ -551,17 +551,17 @@ s32 fn_8001B01C(Obj803E50A0 *arg0, s32 arg1, s32 arg2) {
  return result;
 }
 
-s32 fn_8001B110(Obj803E50A0 *arg0, s32 arg1) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+s32 fn_8001B110(AbkPlayer *arg0, s32 arg1) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     u32 i;
     s32 result;
-    Obj803E5138 *obj;
+    AbkScene *obj;
     result = 0;
     if (!(arg0->f0 & 0x40000000) && arg0->fAC != 0) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
                 if (obj != NULL) {
@@ -574,18 +574,18 @@ s32 fn_8001B110(Obj803E50A0 *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001B1D0(Obj803E50A0 *arg0, s32 arg1) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+s32 fn_8001B1D0(AbkPlayer *arg0, s32 arg1) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     u32 i;
     s32 result;
-    Obj803E5138 *obj;
+    AbkScene *obj;
 
     result = 0;
     if (!(arg0->f0 & 0x40000000) && arg0->fAC != 0) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
                 if (obj != NULL) {
@@ -598,19 +598,19 @@ s32 fn_8001B1D0(Obj803E50A0 *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001B290(Obj803E50A0 *arg0, s32 arg1) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+s32 fn_8001B290(AbkPlayer *arg0, s32 arg1) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     void fn_8001DA38(void *);
-    void fn_8001A504(Obj803E50A0 *, s32);
+    void fn_8001A504(AbkPlayer *, s32);
     u32 i;
     s32 result;
     void *obj;
     result = 0;
     if (!(arg0->f0 & 0x40000000) && arg0->fAC != 0) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
                 if (obj != NULL) {
@@ -624,13 +624,13 @@ s32 fn_8001B290(Obj803E50A0 *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001B354(Obj803E50A0 *arg0, s32 arg1) {
+s32 fn_8001B354(AbkPlayer *arg0, s32 arg1) {
 s32 fn_8001DA3C(void *);
 
 u32 i,j;
-Obj803E5138 **list;
-Obj803E5138 *p;
-Obj803E5138 *q;
+AbkScene **list;
+AbkScene *p;
+AbkScene *q;
 if (!(arg0->f0&0x40000000)) {
 list=arg0->fAC;
 if(list) {
@@ -650,17 +650,17 @@ if(q->fA8 && !q->fA8[j]) return 1;
 return 0;
 }
 
-void fn_8001B480(Obj803E50A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
+void fn_8001B480(AbkPlayer *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
     void fn_8001DC68(void *, s32, s32);
     u32 i;
     void *obj;
 
     if (!(arg0->f0 & 0x40000000) && arg0->fAC != 0) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
                 if (obj != NULL) {
@@ -671,25 +671,25 @@ void fn_8001B480(Obj803E50A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void fn_8001B53C(Obj803E50A0 *arg0, s32 arg1) {
+void AbkPlayer_SetCallback(AbkPlayer *arg0, s32 arg1) {
     arg0->f84 = (void (*)(s32, s32, f32, s32))arg1;
 }
 
-s32 fn_8001B544(Obj803E50A0 *arg0) {
+s32 fn_8001B544(AbkPlayer *arg0) {
 s32 fn_8001DA3C(void *);
-s32 fn_8001EA6C(void *, u32);
-s32 fn_8001ED50(void *, u32);
+s32 AbkData_SelectChunk(void *, u32);
+s32 AbkData_SelectScene(void *, u32);
 
 u32 i,j;
-Obj803E5138 *p;
-Obj803E5138 *q;
-fn_8001EA6C(arg0->f70,((s32)arg0->f8));
+AbkScene *p;
+AbkScene *q;
+AbkData_SelectChunk(arg0->f70,((s32)arg0->f8));
 if (!(arg0->f0&0x40000000) && arg0->fAC) {
 for(i=0;i<arg0->fB0;i++) {
 p=arg0->fAC[i];
 if(p) {
 if(p->f0&0x08000000) {
-fn_8001ED50(arg0->f70,i);
+AbkData_SelectScene(arg0->f70,i);
 if(((s32)(arg0->f70->f10)->f30)) return 0;
 } else {
 if(fn_8001DA3C(p)) { arg0->fCC=1; return 0; }
@@ -705,26 +705,26 @@ if(q->fA8 && !q->fA8[j]) return 0;
 return arg0->fCC!=0;
 }
 
-void fn_8001B6A0(Obj803E50A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_8001EA6C(void *, u32);
-    s32 fn_8001ED50(void *, u32);
-    void fn_8001DA7C(void *, s32, s32, s32);
+void AbkPlayer_SendMessage(AbkPlayer *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 AbkData_SelectChunk(void *, u32);
+    s32 AbkData_SelectScene(void *, u32);
+    void AbkScene_SendMessage(void *, s32, s32, s32);
     u32 i;
     void *obj;
     if (!(arg0->f0 & 0x40000000) && arg0->fAC != 0) {
-        fn_8001EA6C(arg0->f70, arg0->f8);
+        AbkData_SelectChunk(arg0->f70, arg0->f8);
         for (i = 0; i < arg0->fB0; i++) {
-            fn_8001ED50(arg0->f70, i);
+            AbkData_SelectScene(arg0->f70, i);
             if (arg1 == (arg0->f70->f10)->f4 || arg1 == -1) {
                 obj = arg0->fAC[i];
-                if (obj != NULL) fn_8001DA7C(obj, arg2, arg3, arg4);
+                if (obj != NULL) AbkScene_SendMessage(obj, arg2, arg3, arg4);
             }
         }
     }
 }
 
 s32 fn_8001B764(s32 *arg0) {
-    s32 fn_8001A470(Obj803E50A0 *arg0, s32 arg1);
+    s32 fn_8001A470(AbkPlayer *arg0, s32 arg1);
     s32 fn_8001DBB4(void *arg0);
     s32 r;
     if (!(*arg0 & 0x40000000) && ((r = ((s32 (*)(s32 *))fn_8001A470)(arg0)) != 0)) {
@@ -734,7 +734,7 @@ s32 fn_8001B764(s32 *arg0) {
 }
 
 s32 fn_8001B7A4(s32 *arg0) {
-    s32 fn_8001A470(Obj803E50A0 *arg0, s32 arg1);
+    s32 fn_8001A470(AbkPlayer *arg0, s32 arg1);
     s32 fn_8001DB90(void *arg0);
     s32 r;
     if (!(*arg0 & 0x40000000) && ((r = ((s32 (*)(s32 *))fn_8001A470)(arg0)) != 0)) {
@@ -743,20 +743,20 @@ s32 fn_8001B7A4(s32 *arg0) {
     return 0;
 }
 
-s32 fn_8001B7E4(Obj803E50A0 *arg0,s32 arg1,s32 arg2,s8 arg3) {
-s32 fn_8001ED50(void *,u32);
+s32 fn_8001B7E4(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
+s32 AbkData_SelectScene(void *,u32);
 void fn_8001DD18(void *,u32,s8);
 u32 j;
-Obj803E5148 *obj;
+AbkData *obj;
 u32 i;
 obj=arg0->f70;
 if(obj) {
 for(i=0;i<arg0->fB0;i++) {
 if(arg0->fAC[i]) {
-fn_8001ED50(obj,i);
+AbkData_SelectScene(obj,i);
 if(arg1==arg0->fAC[i]->f90->f4) {
 for(j=0;j<obj->f10->f40;j++) {
-fn_8001F110(obj,j);
+AbkData_SelectObject(obj,j);
 if(obj->f14_p->f4==arg2)
 fn_8001DD18(arg0->fAC[i],j,arg3);
 }}}}
@@ -764,20 +764,20 @@ return 1;
 }return 0;
 }
 
-s32 fn_8001B8D0(Obj803E50A0 *arg0,s32 arg1,s32 arg2,s8 arg3) {
-s32 fn_8001ED50(void *,u32);
+s32 fn_8001B8D0(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
+s32 AbkData_SelectScene(void *,u32);
 void fn_8001DE18(void *,u32,s8);
 u32 j;
-Obj803E5148 *obj;
+AbkData *obj;
 u32 i;
 obj=arg0->f70;
 if(obj) {
 for(i=0;i<((Obj803E50A0_fC *)obj->fC)->f24;i++) {
 if(arg0->fAC[i]) {
-fn_8001ED50(obj,i);
+AbkData_SelectScene(obj,i);
 if(obj->f10->f4==arg1) {
 for(j=0;j<obj->f10->f40;j++) {
-fn_8001F110(obj,j);
+AbkData_SelectObject(obj,j);
 if(obj->f14_p->f4==arg2)
 fn_8001DE18(arg0->fAC[i],j,arg3);
 }}}}
@@ -785,25 +785,25 @@ return 1;
 }return 0;
 }
 
-void fn_8001B9B8(s32 arg0) {
+void AbkHeapInit(s32 arg0) {
     extern s32 lbl_8056FD90;
-    extern s32 lbl_8056FD94;
+    extern s32 gAbkHeap;
     extern s32 lbl_8056FD98;
     extern s32 lbl_8056FD9C;
 
     if (lbl_8056FD90 == 0) {
-        lbl_8056FD94 = arg0;
+        gAbkHeap = arg0;
         lbl_8056FD90 = 1;
         lbl_8056FD98 = 0;
         lbl_8056FD9C = 0;
     }
 }
 
-void fn_8001B9E0(void) {
+void AbkHeapRelease(void) {
     extern s32 lbl_8056FD90;
-    extern s32 lbl_8056FD94;
+    extern s32 gAbkHeap;
     if (lbl_8056FD90 != 0) {
-        lbl_8056FD94 = 0;
+        gAbkHeap = 0;
         lbl_8056FD90 = 0;
     }
 }
@@ -815,42 +815,42 @@ s32 fn_8001B9FC(void) {
     return lbl_8056FD98;
 }
 
-s32 fn_8001BA04(s32 arg0, s32 arg1) {
-    s32 fn_8037D2CC(s32, s32, s32);
-    extern s32 lbl_8056FD94;
+s32 AbkHeapAlloc(s32 arg0, s32 arg1) {
+    s32 IzHeap_Alloc(s32, s32, s32);
+    extern s32 gAbkHeap;
 
     if (arg1 == 0) {
         arg1 = 0;
     }
-    return fn_8037D2CC(lbl_8056FD94, arg0, arg1);
+    return IzHeap_Alloc(gAbkHeap, arg0, arg1);
 }
 
-s32 fn_8001BA24(s32);
+s32 AbkHeapFree(s32);
 
-s32 fn_8001BA24(s32 arg0) {
-    M2C_UNK fn_8037D388(s32, s32, s32);
-    extern s32 lbl_8056FD94;
+s32 AbkHeapFree(s32 arg0) {
+    M2C_UNK IzHeap_Free(s32, s32, s32);
+    extern s32 gAbkHeap;
 
-    return fn_8037D388(lbl_8056FD94, arg0, 0);
+    return IzHeap_Free(gAbkHeap, arg0, 0);
 }
 
-s32 fn_8001BA34(void) {
-    extern s32 lbl_8056FD94;
-    return lbl_8056FD94;
+s32 AbkGetHeap(void) {
+    extern s32 gAbkHeap;
+    return gAbkHeap;
 }
 
-void fn_8001BA3C(s32 arg0) {
-    extern s32 lbl_8056FD94;
-    lbl_8056FD94 = arg0;
+void AbkSetHeap(s32 arg0) {
+    extern s32 gAbkHeap;
+    gAbkHeap = arg0;
 }
 
 void fn_8001BA44(void) {
-    void fn_8037D40C(s32, void *, s32);
-    extern s32 lbl_8056FD94;
+    void IzHeap_GetInfo(s32, void *, s32);
+    extern s32 gAbkHeap;
     u8 sp8[0x28];
 
-    if (lbl_8056FD94 != 0) {
-        fn_8037D40C(lbl_8056FD94, sp8, 0);
+    if (gAbkHeap != 0) {
+        IzHeap_GetInfo(gAbkHeap, sp8, 0);
     }
 }
 
@@ -876,56 +876,56 @@ s32 fn_8001BAA0(s32 arg0) {
     return lbl_8043B9D8[arg0];
 }
 
-void fn_8001BAB4(Obj803E50C8 *arg0);
+void AbkBase_ctor(Obj803E50C8 *arg0);
 
-void fn_8001BAB4(Obj803E50C8 *arg0) {
+void AbkBase_ctor(Obj803E50C8 *arg0) {
     
-    extern s32 lbl_8056FD94;
+    extern s32 gAbkHeap;
     extern s32 lbl_8056FDA0;
-    arg0->f4 = lbl_803E50C8;
+    arg0->f4 = AbkBase_vtbl;
     arg0->f0 = 0;
-    lbl_8056FDA0 = lbl_8056FD94;
+    lbl_8056FDA0 = gAbkHeap;
 }
 
-void * fn_8001BAD4(Obj803E50A0 *arg0, s32 arg1);
+void * AbkBase_dtor(AbkPlayer *arg0, s32 arg1);
 
-void *fn_8001BAD4(Obj803E50A0 *arg0, s32 arg1) {
-    void fn_8001BB1C(Obj803E50A0 *);
+void *AbkBase_dtor(AbkPlayer *arg0, s32 arg1) {
+    void AbkDelete(AbkPlayer *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8001BB1C(arg0);
+        AbkDelete(arg0);
     }
     return arg0;
 }
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-M2C_UNK fn_8001BB14(s32 arg0) {
-    M2C_UNK fn_8001BA04(s32, s32);
+M2C_UNK AbkNew(s32 arg0) {
+    M2C_UNK AbkHeapAlloc(s32, s32);
 
-    return fn_8001BA04(arg0, 0);
+    return AbkHeapAlloc(arg0, 0);
 }
 
-void fn_8001BB1C(Obj803E50A0 *);
+void AbkDelete(AbkPlayer *);
 
-void fn_8001BB1C(Obj803E50A0 *arg0) {
-    fn_8001BA24((s32)arg0);
+void AbkDelete(AbkPlayer *arg0) {
+    AbkHeapFree((s32)arg0);
 }
 
-s32 fn_8037D2CC(s32, s32, s32);
+s32 IzHeap_Alloc(s32, s32, s32);
 
-s32 fn_8001BB20(void *arg0, void *arg1, s32 arg2, s32 arg3);
+s32 AbkScene_ctor(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
-void fn_8001D034(void *arg0);
+void AbkScene_Calc(void *arg0);
 
-void fn_8001D424(void *arg0);
+void AbkScene_Draw(void *arg0);
 void fn_8001D834(void *arg0);
 
 void fn_8001DA38(void *arg0);
 
 s32 fn_8001DA3C(void *arg0);
 
-void fn_8001DA7C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void AbkScene_SendMessage(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 fn_8001DB90(void *arg0);
 
@@ -937,15 +937,15 @@ void fn_8001DD18(void *arg0, u32 arg1, s8 arg2);
 
 void fn_8001DE18(void *arg0, u32 arg1, s8 arg2);
 
-s32 fn_8001EA6C(void *arg0, u32 arg1);
+s32 AbkData_SelectChunk(void *arg0, u32 arg1);
 
-s32 fn_80021FC4(UnkStack80021FC4 *arg0);
+s32 AbkLightServer_Push(UnkStack80021FC4 *arg0);
 
-s32 fn_80022054(UnkStack80021FC4 *arg0);
+s32 AbkLightServer_Pop(UnkStack80021FC4 *arg0);
 
-s32 fn_80022970(void);
+s32 AbkGetLightServer(void);
 
-s32 fn_80023BA8(void);
+s32 AbkGetActionFactory(void);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -957,18 +957,18 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* .data 0x803E50A0-0x803E50D8 */
-void *lbl_803E50A0[10] = {
-    0, 0, &fn_8001A104, &fn_8001AEB4,
+void *AbkPlayer_vtbl[10] = {
+    0, 0, &AbkPlayer_dtor, &fn_8001AEB4,
     &fn_8001AF68, &fn_8001B01C, &fn_8001B110, &fn_8001B1D0,
     &fn_8001B290, 0
 };
-void *lbl_803E50C8[4] = {
-    0, 0, &fn_8001BAD4, 0
+void *AbkBase_vtbl[4] = {
+    0, 0, &AbkBase_dtor, 0
 };
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 s32 lbl_8056FD90 = 0;
-s32 lbl_8056FD94 = 0;
+s32 gAbkHeap = 0;
 s32 lbl_8056FD98 = 0;
 s32 lbl_8056FD9C = 0;
 s32 lbl_8056FDA0 = 0;

@@ -1,6 +1,6 @@
 /* Functions from 0x8037A0D0 to 0x8037A490, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80439418.h"
+#include "cls/IzFile.h"
 #include "cpp/Obj803DFE00.hpp"
 typedef struct StrPool_803DA0D8 { u8 s0[28]; u8 s1C[27]; u8 s37[25]; u8 s50[56]; } StrPool_803DA0D8;
 
@@ -16,7 +16,7 @@ struct T_fn_8037A468_temp_r3 { T_fn_8037A468_temp_r3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK IzWarning(void *, ...);
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
@@ -56,51 +56,51 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-extern u8 lbl_80439320[];
+extern u8 HyTexCapture_vtbl[];
 
-void * fn_803750B8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void * IzAdxFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void *fn_8037A0D0(Obj80439418 *arg0,char *arg1,s32 arg2,s32 arg3){
- s32 fn_8037BF84(void); M2C_UNK fn_80379EB8(void*,...);
- void fn_8037C520(void*,u8*,char*);s32 fn_8037CA3C(void*,s32);
- void *fn_8000D760(s32);void *fn_803815B8(void*);
- extern void *lbl_80439418[4];
+void *IzFile_ctor(IzFile *arg0,char *arg1,s32 arg2,s32 arg3){
+ s32 IzFileServer_Get(void); M2C_UNK IzWarning(void*,...);
+ void fn_8037C520(void*,u8*,char*);s32 IzFileServer_GetDeviceType(void*,s32);
+ void *GnkNew(s32);void *IzfsFile_ctor(void*);
+ extern void *IzFile_vtbl[4];
  extern const StrPool_803DA0D8 lbl_803DA0D8;
  u8 key[17];char name[17];
  s32 ctx,type; char *src,*dst;char ch;s32 n;Obj80439418_f0 *obj;
- arg0->fC=((u8 *)lbl_80439418);
+ arg0->fC=((u8 *)IzFile_vtbl);
  arg0->f0=0;arg0->f4=0;arg0->f8=0;
- ctx=fn_8037BF84();
- if(!ctx){fn_80379EB8((u8  *)lbl_803DA0D8.s0);arg0->f8=1;return arg0;}
+ ctx=IzFileServer_Get();
+ if(!ctx){IzWarning((u8  *)lbl_803DA0D8.s0);arg0->f8=1;return arg0;}
  src=arg1;dst=name;n=0;
  while(n<=16 && (ch=*src)!=0 && ch!='+'){*dst=ch;dst++;n++;src++;}
- if(n>16){fn_80379EB8((u8  *)lbl_803DA0D8.s1C);arg0->f8=1;return arg0;}
- if(arg1[n]==0){fn_80379EB8((u8  *)lbl_803DA0D8.s37);type=0;}
- else{name[n]=0;fn_8037C520((void*)ctx,key,name);type=fn_8037CA3C((void*)ctx,(s32)key);}
+ if(n>16){IzWarning((u8  *)lbl_803DA0D8.s1C);arg0->f8=1;return arg0;}
+ if(arg1[n]==0){IzWarning((u8  *)lbl_803DA0D8.s37);type=0;}
+ else{name[n]=0;fn_8037C520((void*)ctx,key,name);type=IzFileServer_GetDeviceType((void*)ctx,(s32)key);}
  arg0->f4=type;
  switch(type){
- default:obj=(Obj80439418_f0 *)fn_8000D760(0xC4);if(obj)obj=(Obj80439418_f0 *)((void*(*)(void*,char*,s32))fn_803815B8)(obj,arg1,arg2);arg0->f0=obj;break;
- case 1:obj=(Obj80439418_f0 *)fn_8000D760(0x9C);if(obj)obj=(Obj80439418_f0 *)fn_803750B8(obj,(s32)arg1,arg2,0);arg0->f0=obj;break;
- case 2:obj=(Obj80439418_f0 *)fn_8000D760(0x9C);if(obj)obj=(Obj80439418_f0 *)fn_803750B8(obj,(s32)arg1,arg2,arg3);arg0->f0=obj;break;
+ default:obj=(Obj80439418_f0 *)GnkNew(0xC4);if(obj)obj=(Obj80439418_f0 *)((void*(*)(void*,char*,s32))IzfsFile_ctor)(obj,arg1,arg2);arg0->f0=obj;break;
+ case 1:obj=(Obj80439418_f0 *)GnkNew(0x9C);if(obj)obj=(Obj80439418_f0 *)IzAdxFile_ctor(obj,(s32)arg1,arg2,0);arg0->f0=obj;break;
+ case 2:obj=(Obj80439418_f0 *)GnkNew(0x9C);if(obj)obj=(Obj80439418_f0 *)IzAdxFile_ctor(obj,(s32)arg1,arg2,arg3);arg0->f0=obj;break;
  }
  obj=arg0->f0;
- if(!obj){fn_80379EB8((u8  *)lbl_803DA0D8.s50);arg0->f8=1;}
- else if(obj->f4&0x40000000){fn_80379EB8((u8  *)lbl_803DA0D8.s50);arg0->f8=1;}
+ if(!obj){IzWarning((u8  *)lbl_803DA0D8.s50);arg0->f8=1;}
+ else if(obj->f4&0x40000000){IzWarning((u8  *)lbl_803DA0D8.s50);arg0->f8=1;}
  return arg0;
 }
 
-void *fn_8037A2E0(Obj80439418 *arg0, s32 arg1) {
-    extern void *lbl_80439418[4];
+void *IzFile_dtor(IzFile *arg0, s32 arg1) {
+    extern void *IzFile_vtbl[4];
     Obj803DFE00V *child;
     u32 kind;
 
     if (arg0 != NULL) {
         child = ((Obj803DFE00V *)arg0->f0);
-        arg0->fC = ((u8 *)lbl_80439418);
+        arg0->fC = ((u8 *)IzFile_vtbl);
         if (child != NULL) {
             kind = arg0->f4 - 1;
             if (kind > 1) {
@@ -110,13 +110,13 @@ void *fn_8037A2E0(Obj80439418 *arg0, s32 arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_8037A394(Obj80439418 *arg0) {
+s32 IzFile_IsError(IzFile *arg0) {
     s32 temp_r4;
     Obj80439418_f0 *temp_r4_2;
 
@@ -134,51 +134,51 @@ s32 fn_8037A394(Obj80439418 *arg0) {
     return 1;
 }
 
-s32 fn_8037A3D8(s32 *arg0) {
-    M2C_UNK fn_8037BD24(s32);
+s32 IzFile_Open(s32 *arg0) {
+    M2C_UNK IzFileBase_RequestOpen(s32);
     s32 tmp = *arg0;
 
     if (tmp != 0) {
         arg0[2] = 0;
-        return fn_8037BD24(tmp);
+        return IzFileBase_RequestOpen(tmp);
     }
     return 0;
 }
 
-s32 fn_8037A3FC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8037BDA4(s32, s32, s32, s32);
+s32 IzFile_Read(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzFileBase_RequestRead(s32, s32, s32, s32);
     s32 tmp = *arg0;
 
     if (tmp != 0) {
         arg0[2] = 0;
-        return fn_8037BDA4(tmp, arg1, arg2, arg3);
+        return IzFileBase_RequestRead(tmp, arg1, arg2, arg3);
     }
     return 0;
 }
 
-s32 fn_8037A420(s32 *arg0) {
-    M2C_UNK fn_8037BE24(s32);
+s32 IzFile_OpenSync(s32 *arg0) {
+    M2C_UNK IzFileBase_OpenSync(s32);
     s32 tmp = *arg0;
 
     if (tmp != 0) {
         arg0[2] = 0;
-        return fn_8037BE24(tmp);
+        return IzFileBase_OpenSync(tmp);
     }
     return 0;
 }
 
-s32 fn_8037A444(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8037BED4(s32, s32, s32, s32);
+s32 IzFile_ReadSync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK IzFileBase_ReadSync(s32, s32, s32, s32);
     s32 tmp = *arg0;
 
     if (tmp != 0) {
         arg0[2] = 0;
-        return fn_8037BED4(tmp, arg1, arg2, arg3);
+        return IzFileBase_ReadSync(tmp, arg1, arg2, arg3);
     }
     return 0;
 }
 
-s32 fn_8037A468(void **arg0) {
+s32 IzFile_GetSize(void **arg0) {
     u32 temp_r4;
     T_fn_8037A468_temp_r3 *temp_r3;
 
@@ -190,21 +190,21 @@ s32 fn_8037A468(void **arg0) {
     return 0;
 }
 
-M2C_UNK fn_8037BD24(s32 arg0);
+M2C_UNK IzFileBase_RequestOpen(s32 arg0);
 
-M2C_UNK fn_8037BDA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+M2C_UNK IzFileBase_RequestRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8037BE24(s32 arg0);
+s32 IzFileBase_OpenSync(s32 arg0);
 
-s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 IzFileBase_ReadSync(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8037BF84(void);
+s32 IzFileServer_Get(void);
 
 void fn_8037C520(void *arg0, u8 *dst, char *src);
 
-s32 fn_8037CA3C(void *arg0, s32 arg1);
+s32 IzFileServer_GetDeviceType(void *arg0, s32 arg1);
 
-void * fn_803815B8(void *arg0);
+void * IzfsFile_ctor(void *arg0);
 
 #pragma push
 
@@ -213,8 +213,8 @@ void * fn_803815B8(void *arg0);
 extern const StrPool_803DA0D8 lbl_803DA0D8 = { "File server does not exist.", "Device letter is too long.", "caution: no device name.", "Creating IzFile was failed.\000device is not ADX letter.\000\000" };
 
 #pragma force_active on
-void *lbl_80439418[4] = {
-    0, 0, &fn_8037A2E0, 0
+void *IzFile_vtbl[4] = {
+    0, 0, &IzFile_dtor, 0
 };  /* 0x80439418 size 0x10 */
 
 } /* extern "C" */

@@ -18,19 +18,19 @@ const void *lbl_8040A110[10] = {
     &lbl_80574768, &lbl_80574770
 };  /* 0x8040A110 size 0x28 */
 
-s32 fn_802007B8(s32 arg0) {
-    M2C_UNK fn_8000ED4C(void *, ...);
+s32 AdvGetTrust(s32 arg0) {
+    M2C_UNK GnkErrorf(void *, ...);
     extern char lbl_803C9060[];
 
     if ((u32) (arg0 - 1) > 8U) {
-        fn_8000ED4C(lbl_803C9060);
+        GnkErrorf(lbl_803C9060);
         return 0;
     }
     return (s32)lbl_8040A110[arg0];
 }
 
-s32 fn_80200808(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8000ED4C(void *, ...);
+s32 AdvGetCooperationId(s32 arg0, s32 arg1) {
+    M2C_UNK GnkErrorf(void *, ...);
     extern char lbl_803C9060[];
     extern s32 lbl_803C9050[];
     s32 idx;
@@ -41,7 +41,7 @@ s32 fn_80200808(s32 arg0, s32 arg1) {
         arg1 = tmp;
     }
     if ((arg0 < 2) || (arg1 > 6) || (arg0 == arg1)) {
-        fn_8000ED4C(&lbl_803C9060[0x13]);
+        GnkErrorf(&lbl_803C9060[0x13]);
         return -1;
     }
     idx = arg0 - 2;

@@ -92,12 +92,12 @@ void fn_802A6E70(SndLinkList *arg0) {
 
 void *fn_802A6E90(void *arg0, s32 arg1) {
     M2C_UNK __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         __dt__Q44nw4r2ut6detail12LinkListImplFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

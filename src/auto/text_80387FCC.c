@@ -30,11 +30,11 @@ typedef struct T_fn_80388134_arg1 T_fn_80388134_arg1;
 struct T_fn_80388134_arg1 { T_fn_80388134_arg1_MEMBERS };
 
 s32 fn_80387FCC(S80387FCC *arg0, u8 *arg1) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    void fn_8039EBFC();
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
-    void fn_80382D68(s32, s32);
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    void IzStdMemcpy();
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
+    void HyReportError(s32, s32);
     u8 *var_r31;
     u32 type;
     f32 a;
@@ -42,12 +42,12 @@ s32 fn_80387FCC(S80387FCC *arg0, u8 *arg1) {
     f32 bb;
     f32 b;
 
-    fn_8039EBF0((M2C_UNK) arg0, 0x50);
+    IzStdMemZero((M2C_UNK) arg0, 0x50);
     arg0->f50 = NULL;
-    if (fn_8039B1D0((s32 *) arg1) == 0x484C4954) {
-        var_r31 = fn_8039B1D8(arg1);
-        if (fn_8039B1D0((s32 *) var_r31) == 0x4B464C49) {
-            fn_8039EBFC(arg0, fn_8039B1D8(var_r31), 0x50);
+    if (IzChunk_GetMagic((s32 *) arg1) == 0x484C4954) {
+        var_r31 = IzChunk_GetData(arg1);
+        if (IzChunk_GetMagic((s32 *) var_r31) == 0x4B464C49) {
+            IzStdMemcpy(arg0, IzChunk_GetData(var_r31), 0x50);
             type = arg0->fC & 0xFF;
             if (type == 1) {
                 arg0->f0 = -arg0->f0;
@@ -67,7 +67,7 @@ s32 fn_80387FCC(S80387FCC *arg0, u8 *arg1) {
             return 1;
         }
     }
-    fn_80382D68(3, 0xC);
+    HyReportError(3, 0xC);
     return 0;
 }
 
@@ -76,13 +76,13 @@ void fn_803880F0(void) {
 }
 
 void fn_803880F4(S80387FCC *arg0, s32 arg1) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0->f30, arg1, 0x10);
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0->f30, arg1, 0x10);
 }
 
 void fn_80388100(S80387FCC *arg0, void *arg1) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0->f40, arg1, 0x10);
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0->f40, arg1, 0x10);
 }
 
 void fn_8038810C(f32 *arg0, f32 *arg1) {
@@ -152,13 +152,13 @@ void fn_803881A8(S803881A8 *arg0, s32 arg1) {
 }
 
 void fn_80388214(s32 arg0, S80387FCC *arg1) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg1->f30, 0x10);
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0, arg1->f30, 0x10);
 }
 
 void fn_80388220(void *arg0, S80387FCC *arg1) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg1->f40, 0x10);
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0, arg1->f40, 0x10);
 }
 
 void fn_8038822C(f32 *arg0, f32 *arg1) {
@@ -188,15 +188,15 @@ f32 fn_80388280(S80387FCC *arg0) {
     return (1.0f) / arg0->f24;
 }
 
-s32 fn_8039B1D0(s32 *arg0);
+s32 IzChunk_GetMagic(s32 *arg0);
 
-u8 * fn_8039B1D8(u8 *arg0);
+u8 * IzChunk_GetData(u8 *arg0);
 
-M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
+M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];

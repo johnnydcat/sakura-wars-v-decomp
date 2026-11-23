@@ -24,8 +24,8 @@
     f32 f50; \
     f32 f54;
 typedef struct S8037ED84 { S8037ED84_MEMBERS } S8037ED84;
-/* Obj80439658: vtable lbl_80439658 (auto/text_8037E0B4.c); ctor/dtor fn_8037E2BC, fn_8037E314, fn_8037E394; alloc size 0x2C; base Obj803DF4E0 */
-typedef struct Obj80439658 {
+/* IzKeyCurve: vtable IzKeyCurve_vtbl (auto/text_8037E0B4.c); ctor/dtor IzKeyCurve_ctor, IzKeyCurve_ctor2, IzKeyCurve_dtor; alloc size 0x2C; base Obj803DF4E0 */
+typedef struct IzKeyCurve {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -58,7 +58,7 @@ typedef struct Obj80439658 {
     s32 f74;
     s32 f78;
     s32 f7C;
-} Obj80439658;
+} IzKeyCurve;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T8037E640_a_elem {
     f32 f0;
@@ -118,9 +118,9 @@ typedef struct Key58 {
     f32 f[5];
 } Key58;
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
 #pragma 
 
@@ -140,7 +140,7 @@ void poolfill_8037E0B4(f32 *p) {
     p[9] = p[9] * 0.0001f;
 }
 
-f32 fn_8037E0B4(char *arg0, f32 farg0)
+f32 IzBezier2(char *arg0, f32 farg0)
 {
   f32 *new_var;
   f32 temp_f5;
@@ -216,61 +216,61 @@ f32 *fn_8037E240(f32 *arg0) {
     return arg0 + 12;
 }
 
-void *fn_8037E2BC(Obj80439658 *arg0) {
-    void fn_8037E42C(Obj80439658 *);
-    extern void * lbl_80439658[];
+void *IzKeyCurve_ctor(IzKeyCurve *arg0) {
+    void IzKeyCurve_Reset(IzKeyCurve *);
+    extern void * IzKeyCurve_vtbl[];
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80439658;
-    fn_8037E42C(arg0);
+    arg0->f10 = IzKeyCurve_vtbl;
+    IzKeyCurve_Reset(arg0);
     return arg0;
 }
 
-void *fn_8037E314(Obj80439658 *arg0, s32 arg1, s32 arg2) {
-    void fn_8037E42C(Obj80439658 *);
-    s32 fn_8037E458(Obj80439658 *, const Key58 *, s32);
-    extern void * lbl_80439658[];
+void *IzKeyCurve_ctor2(IzKeyCurve *arg0, s32 arg1, s32 arg2) {
+    void IzKeyCurve_Reset(IzKeyCurve *);
+    s32 IzKeyCurve_SetKeys(IzKeyCurve *, const Key58 *, s32);
+    extern void * IzKeyCurve_vtbl[];
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80439658;
-    fn_8037E42C(arg0);
-    fn_8037E458(arg0, (const Key58 *)arg1, arg2);
+    arg0->f10 = IzKeyCurve_vtbl;
+    IzKeyCurve_Reset(arg0);
+    IzKeyCurve_SetKeys(arg0, (const Key58 *)arg1, arg2);
     return arg0;
 }
 
-void *fn_8037E394(Obj80439658 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_8000D82C(s32);
-    extern void * lbl_80439658[];
-    extern u8 lbl_803DF4E0[];
+void *IzKeyCurve_dtor(IzKeyCurve *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    M2C_UNK GnkDeleteArray(s32);
+    extern void * IzKeyCurve_vtbl[];
+    extern u8 IzBase_vtbl[];
     s32 temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = ((s32)arg0->f14);
-        arg0->f10 = lbl_80439658;
+        arg0->f10 = IzKeyCurve_vtbl;
         if (temp_r0 != 0) {
-            fn_8000D82C(temp_r0);
+            GnkDeleteArray(temp_r0);
             arg0->f14 = 0;
         }
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8037E42C(Obj80439658 *arg0);
-void fn_8037E42C(Obj80439658 *arg0) {
+void IzKeyCurve_Reset(IzKeyCurve *arg0);
+void IzKeyCurve_Reset(IzKeyCurve *arg0) {
     arg0->f0 = 0x4B495A49;
     arg0->f28 = 0;
     arg0->f14 = 0;
@@ -280,20 +280,20 @@ void fn_8037E42C(Obj80439658 *arg0) {
     arg0->f24 = 0;
 }
 
-s32 fn_8037E458(Obj80439658 *arg0, const Key58 *arg1, s32 arg2);
-s32 fn_8037E458(Obj80439658 *arg0, const Key58 *arg1, s32 arg2) {
-    s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8000D82C(s32);
-    void fn_8037E9B4(Obj80439658 *);
+s32 IzKeyCurve_SetKeys(IzKeyCurve *arg0, const Key58 *arg1, s32 arg2);
+s32 IzKeyCurve_SetKeys(IzKeyCurve *arg0, const Key58 *arg1, s32 arg2) {
+    s32 GnkNewArray(s32);
+    M2C_UNK GnkDeleteArray(s32);
+    void IzKeyCurve_CalcTangents(IzKeyCurve *);
     const Key58 *src;
     Key58 *dst;
     u32 i;
     u32 off;
 
     if (((s32)arg0->f14) != 0) {
-        fn_8000D82C(((s32)arg0->f14));
+        GnkDeleteArray(((s32)arg0->f14));
     }
-    arg0->f14 = (void *)fn_8000D7B8(arg2 * 0x58);
+    arg0->f14 = (void *)GnkNewArray(arg2 * 0x58);
     if (((s32)arg0->f14) == 0) {
         arg0->f28 = 0;
         return 0;
@@ -330,11 +330,11 @@ s32 fn_8037E458(Obj80439658 *arg0, const Key58 *arg1, s32 arg2) {
     arg0->f18 = (void *)arg2;
     arg0->f1C = arg2 - 1;
     arg0->f28 = 1;
-    fn_8037E9B4(arg0);
+    IzKeyCurve_CalcTangents(arg0);
     return 1;
 }
 
-f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
+f32 IzKeyCurve_AdjustTCB(f32 arg0, f32 arg1, f32 arg2) {
     f32 sum;
     f32 scale;
     f32 rem;
@@ -358,7 +358,7 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
     return 1.0f - rem * (rem * (scale / arg2));
 }
 
-void fn_8037E640(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2, T8037E640_a_elem *arg3) {
+void fn_8037E640(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2, T8037E640_a_elem *arg3) {
     f32 cp;
     f32 dIn;
     f32 pr;
@@ -423,7 +423,7 @@ void fn_8037E640(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *ar
     arg2->f30 = outS * (c * dIn + d * dOut);
 }
 
-void fn_8037E794(Obj80439658 *arg0, T8037E640_a_elem *arg1, void *arg2, void *arg3) {
+void fn_8037E794(IzKeyCurve *arg0, T8037E640_a_elem *arg1, void *arg2, void *arg3) {
     f32 *p = (f32 *)arg1;
     f32 *a = (f32 *)arg2;
     f32 *b = (f32 *)arg3;
@@ -452,7 +452,7 @@ void fn_8037E794(Obj80439658 *arg0, T8037E640_a_elem *arg1, void *arg2, void *ar
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-void fn_8037E858(Obj80439658 *arg0, void *arg1, void *arg2, void *arg3) {
+void fn_8037E858(IzKeyCurve *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *o = (f32 *)arg3;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
@@ -479,7 +479,7 @@ void fn_8037E858(Obj80439658 *arg0, void *arg1, void *arg2, void *arg3) {
     o[8] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-void fn_8037E91C(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
+void fn_8037E91C(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
     f32 scale, dx, dy, dz;
 
     dx = arg2->f8 - arg1->f8;
@@ -491,7 +491,7 @@ void fn_8037E91C(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *ar
     arg1->f30 = dz * scale;
 }
 
-void fn_8037E968(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
+void fn_8037E968(IzKeyCurve *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
     f32 scale, dx, dy, dz;
 
     dx = arg2->f8 - arg1->f8;
@@ -504,13 +504,13 @@ void fn_8037E968(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *ar
 }
 
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
-void fn_8037E9B4(Obj80439658 *arg0);
-void fn_8037E9B4(Obj80439658 *arg0) {
-void fn_8037E640(Obj80439658 *,T8037E640_a_elem *,T8037E640_a_elem *,T8037E640_a_elem *);
-void fn_8037E794(Obj80439658 *,T8037E640_a_elem *,void *,void *);
-void fn_8037E858(Obj80439658 *,void *,void *,void *);
-void fn_8037E91C(Obj80439658 *,T8037E640_a_elem *,T8037E640_a_elem *);
-void fn_8037E968(Obj80439658 *,T8037E640_a_elem *,T8037E640_a_elem *);
+void IzKeyCurve_CalcTangents(IzKeyCurve *arg0);
+void IzKeyCurve_CalcTangents(IzKeyCurve *arg0) {
+void fn_8037E640(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *,T8037E640_a_elem *);
+void fn_8037E794(IzKeyCurve *,T8037E640_a_elem *,void *,void *);
+void fn_8037E858(IzKeyCurve *,void *,void *,void *);
+void fn_8037E91C(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *);
+void fn_8037E968(IzKeyCurve *,T8037E640_a_elem *,T8037E640_a_elem *);
 s32 offset, i, n;
 T8037E640_a_elem *p;
 if(((s32)arg0->f18)>2) {
@@ -537,10 +537,10 @@ p=arg0->f14;
 fn_8037E968(arg0,p,&p[1]);
 }
 }
-void fn_8037EB04(Obj80439658 *,f32 *,f32 *,f32 *,f32);
+void IzKeyCurve_EvalAt(IzKeyCurve *,f32 *,f32 *,f32 *,f32);
 
-void fn_8037EAF8(void *arg0, f32 *arg1, f32 t) {
-    fn_8037EB04(arg0, arg1, arg1 + 1, arg1 + 2,t);
+void IzKeyCurve_Eval(void *arg0, f32 *arg1, f32 t) {
+    IzKeyCurve_EvalAt(arg0, arg1, arg1 + 1, arg1 + 2,t);
 }
 
 typedef struct T8037EB04_e_2 {
@@ -557,7 +557,7 @@ typedef struct T8037EB04_e_2 {
     f32 f54;
     f32 f58;
 } T8037EB04_e_2;
-void fn_8037EB04(Obj80439658 *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
+void IzKeyCurve_EvalAt(IzKeyCurve *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  f64 atan2(f32,f32);
  f32 h[4],t2,t3,threeT2,startTime,endTime;
  
@@ -588,7 +588,7 @@ void fn_8037EB04(Obj80439658 *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  startTime=M2C_FIELD(base,f32*,off.v);
  endTime=M2C_FIELD(base,f32*,next.v);
  numerator.v=t-startTime; denominator=endTime-startTime;
- t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))fn_8037E5C4)(arg0,base+next.v,base+off.v,numerator.v/denominator,((T8037EB04_e_2 *)(base+off.v))->f54,((T8037EB04_e_2 *)(base+next.v))->f50,endTime);
+ t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))IzKeyCurve_AdjustTCB)(arg0,base+next.v,base+off.v,numerator.v/denominator,((T8037EB04_e_2 *)(base+off.v))->f54,((T8037EB04_e_2 *)(base+next.v))->f50,endTime);
  t2=t*t;t3=t2*t;threeT2=3.0f*t2;
  h[0]=1.0f+(2.0f*t3-threeT2);
  h[1]=(-2.0f)*t3+threeT2;
@@ -623,6 +623,6 @@ void fn_8037ED84(S8037ED84 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f3
     arg0->f30 = zero;
 }
 
-void *lbl_80439658[4] = {
-    0, 0, &fn_8037E394, 0
+void *IzKeyCurve_vtbl[4] = {
+    0, 0, &IzKeyCurve_dtor, 0
 };

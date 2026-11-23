@@ -1,8 +1,8 @@
 /* Functions from 0x80080D2C to 0x80081320, a part of text_80080D2C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T80081260_obj: object behind fn_80080D7C:temp_r31, fn_80080D7C:var_r5, fn_80081054:arg0, fn_800810D0:obj (+1 more) (inferred from its accesses, s51) */
+/* T80081260_obj: object behind MrsShake_dtor:temp_r31, MrsShake_dtor:var_r5, fn_80081054:arg0, fn_800810D0:obj (+1 more) (inferred from its accesses, s51) */
 #define T80081260_obj_MEMBERS \
     u8 p0[0x2C]; \
     void *f2C; \
@@ -59,58 +59,58 @@ struct T_fn_800810D0_p { T_fn_800810D0_p_MEMBERS };
     u8 p0[0xBC]; \
     struct T80081260_obj *fBC;
 struct T_fn_80081260_p { T_fn_80081260_p_MEMBERS };
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void *lbl_803E8F20[16];
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void *MrsShake_vtbl[16];
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-f32 fn_8039E128(f32);
+f32 IzFRand(f32);
 
-void *fn_80080D2C(Obj803E8F20 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+void *MrsShake_ctor(MrsShake *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
 
-    fn_80093C3C(arg0, arg1, 0x118);
-    arg0->f10 = lbl_803E8F20;
+    MrsUnit_ctor(arg0, arg1, 0x118);
+    arg0->f10 = MrsShake_vtbl;
     arg0->f94 = 0;
     arg0->f98 = 1;
     return arg0;
 }
 
-void *fn_80080D7C(Obj803E8F20 *arg0, s32 arg1) {
+void *MrsShake_dtor(MrsShake *arg0, s32 arg1) {
     s32 fn_80081054(s32, s32);
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     
     T80081260_obj *var_r5;
     void *temp_r31;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803E8F20;
+        arg0->f10 = MrsShake_vtbl;
         var_r5 = arg0->f94;
         while (var_r5 != NULL) {
             temp_r31 = var_r5->f2C;
             fn_80081054((s32)var_r5, 1);
             var_r5 = temp_r31;
         }
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80080E10(Obj803E8F20 *arg0) {
+void MrsShake_Phase2Pre(MrsShake *arg0) {
     s32 fn_80081054(s32, s32);
     s32 fn_800810A8(S800810A8 *);
     void fn_800810D0(S800810A8 *);
@@ -138,7 +138,7 @@ void fn_80080E10(Obj803E8F20 *arg0) {
     }
 }
 
-void fn_80080EBC(Obj803E8F20 *arg0) {
+void MrsShake_Phase4Pre(MrsShake *arg0) {
     M2C_UNK fn_80081260();
     S8008101C *var_r31;
 
@@ -149,15 +149,15 @@ void fn_80080EBC(Obj803E8F20 *arg0) {
     }
 }
 
-s32 fn_80080EFC(Obj803E8F20 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
-    void *fn_8000D760(s32);
+s32 fn_80080EFC(MrsShake *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+    void *GnkNew(s32);
     void *fn_8008101C(S8008101C *, s32, s32, f32, f32, f32, f32, f32);
     s32 temp_r31;
     S8008101C *var_r4;
 
     temp_r31 = arg0->f98;
     arg0->f98 = temp_r31 + 1;
-    var_r4 = fn_8000D760(0x30);
+    var_r4 = GnkNew(0x30);
     if (var_r4 != NULL) {
         var_r4 = fn_8008101C(var_r4, temp_r31, arg1, farg0, farg1, farg2, farg3, farg4);
     }
@@ -166,7 +166,7 @@ s32 fn_80080EFC(Obj803E8F20 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f3
     return temp_r31;
 }
 
-s32 fn_80080FB0(Obj803E8F20 *arg0, u32 arg1) {
+s32 fn_80080FB0(MrsShake *arg0, u32 arg1) {
     s32 fn_800810A8(S800810A8 *);
     S800810A8 *var_r31;
 
@@ -197,12 +197,12 @@ void *fn_8008101C(S8008101C *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32
 }
 
 s32 fn_80081054(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(s32);
+    M2C_UNK GnkDelete(s32);
     M2C_UNK fn_80081260();
     if (arg0 != 0) {
         fn_80081260();
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -213,7 +213,7 @@ s32 fn_800810A8(S800810A8 *arg0) {
 }
 
 void fn_800810D0(S800810A8 *arg0) {
- s32 fn_80095D1C(s32);
+ s32 MrsGetUnit(s32);
  void *fn_8007F9D4(s32,s32);
  void *fn_8007FA0C(s32,void*,s32);
  f32 scale,first,last,hold,time,sum;
@@ -226,9 +226,9 @@ void fn_800810D0(S800810A8 *arg0) {
  if(time<sum) scale=1.0f;
  else {last=arg0->fC; if(time<last+sum) scale=1.0f-((time-first)-hold)/last; else scale=0.0f;}
  }
- arg0->f1C=scale*(fn_8039E128(2.0f*arg0->f10)-arg0->f10);
- arg0->f20=scale*(fn_8039E128(2.0f*arg0->f14)-arg0->f14);
- mgr=fn_80095D1C(0x105);
+ arg0->f1C=scale*(IzFRand(2.0f*arg0->f10)-arg0->f10);
+ arg0->f20=scale*(IzFRand(2.0f*arg0->f14)-arg0->f14);
+ mgr=MrsGetUnit(0x105);
  for(p=fn_8007F9D4(mgr,arg0->f0);p;p=fn_8007FA0C(mgr,p,arg0->f0)) {
  obj=p->fBC;
  { f32 old=obj->f9C; obj->f9C=arg0->f1C+old; }
@@ -242,7 +242,7 @@ void fn_800810D0(S800810A8 *arg0) {
 }
 
 M2C_UNK fn_80081260(S8008101C *arg0) {
-    s32 fn_80095D1C(s32);
+    s32 MrsGetUnit(s32);
     void *fn_8007F9D4(s32, s32);
     void *fn_8007FA0C(s32, void *, s32);
     
@@ -252,7 +252,7 @@ M2C_UNK fn_80081260(S8008101C *arg0) {
     u32 flags;
 
     if (arg0->f24 != 0) {
-        mgr = fn_80095D1C(0x105);
+        mgr = MrsGetUnit(0x105);
         if (mgr != 0) {
             for (p = fn_8007F9D4(mgr, arg0->f0); p != NULL; p = fn_8007FA0C(mgr, p, arg0->f0)) {
                 obj = p->fBC;
@@ -270,9 +270,9 @@ M2C_UNK fn_80081260(S8008101C *arg0) {
 }
 
 /* .data 0x803E8F20-0x803E8F60 */
-void *lbl_803E8F20[16] = {
-    0, 0, &fn_80080D7C, &fn_80093E54,
-    &fn_803ABC64, &fn_80080E10, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_80080EBC, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
+void *MrsShake_vtbl[16] = {
+    0, 0, &MrsShake_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &MrsShake_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &MrsShake_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &MrsUnit_SaveHsl, &MrsUnit_PrintStatus
 };

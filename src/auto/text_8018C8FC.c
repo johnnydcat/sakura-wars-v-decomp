@@ -1,6 +1,6 @@
 /* Functions from 0x8018C8FC to 0x8018C9F0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80406F80.h"
+#include "cls/SlgUnitStateBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_8018C8FC: first parameter of fn_80197728 */
 #define S_fn_80197728_8018C8FC_MEMBERS \
@@ -10,36 +10,36 @@
     s32 f60;
 typedef struct S_fn_80197728_8018C8FC { S_fn_80197728_8018C8FC_MEMBERS } S_fn_80197728_8018C8FC;
 
-M2C_UNK fn_801B1148(s32, s32, s32, s32);
+M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
 
-M2C_UNK fn_803ABC68();
+M2C_UNK IzTask_Phase2Pre();
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 
-M2C_UNK fn_801BE2D0();
-M2C_UNK fn_801BE340();
+M2C_UNK SlgUnitStateBase_Kill();
+M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 
-void fn_801BE33C();
+void SlgUnitStateBase_Phase3Pre();
 
-void *fn_8018C8FC(Obj80405448 *arg0) {
-    M2C_UNK fn_801B1148(s32, s32, s32, s32);
-    M2C_UNK fn_801BE204();
-    extern void *lbl_80405448[];
+void *SlgUnitStateAtkCooped_ctor(SlgUnitStateAtkCooped *arg0) {
+    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnitStateBase_ctor();
+    extern void *SlgUnitStateAtkCooped_vtbl[];
 
-    fn_801BE204(arg0);
-    arg0->f10 = ((u8 *)lbl_80405448);
-    arg0->f34 = &lbl_80405448[14];
+    SlgUnitStateBase_ctor(arg0);
+    arg0->f10 = ((u8 *)SlgUnitStateAtkCooped_vtbl);
+    arg0->f34 = &SlgUnitStateAtkCooped_vtbl[14];
     arg0->f0 = 0x434B5441;
-    fn_801B1148((s32)arg0->f4C, 0x24, 0, -1);
+    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x24, 0, -1);
     return arg0;
 }
 
-void fn_8018C960(void) {
-    M2C_UNK fn_801BE2D0();
-    fn_801BE2D0();
+void SlgUnitStateAtkCooped_Kill(void) {
+    M2C_UNK SlgUnitStateBase_Kill();
+    SlgUnitStateBase_Kill();
 }
 
 void fn_8018C964(s32 arg0) {
@@ -48,61 +48,61 @@ void fn_8018C964(s32 arg0) {
     ((void (*)(s32, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 2, 0, 0, 0, 0.0f);
 }
 
-M2C_UNK fn_8018C97C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    Obj80405448 *p;
+M2C_UNK SlgUnitStateAtkCooped_dtor(s32 arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    SlgUnitStateAtkCooped *p;
 
-    p = (Obj80405448 *) arg0;
+    p = (SlgUnitStateAtkCooped *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            fn_8019A2F0(&p->f34, 0);
-            fn_80017824(p, 0);
+            SlgMsgNode_dtor(&p->f34, 0);
+            GnkTask_dtor(p, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(p);
+            GnkTask_Delete(p);
         }
     }
     return arg0;
 }
 
-void fn_8018C9E8(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8018C97C(s32, s32);
-    fn_8018C97C(arg0 - 0x34, arg1);
+void SlgUnitStateAtkCooped_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitStateAtkCooped_dtor(s32, s32);
+    SlgUnitStateAtkCooped_dtor(arg0 - 0x34, arg1);
 }
 
 void fn_801BE378(void *arg0);
 
-M2C_UNK fn_801BE204();
+M2C_UNK SlgUnitStateBase_ctor();
 
 static void fn_80197728(S_fn_80197728_8018C8FC *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
+M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void fn_8019A3D0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
 /* data (moved from auto_data/data_804053F0.c) */
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 
 extern void fn_800F0240();
 extern void fn_800F02DC();
-void *lbl_80405448[22] = {
-    0, 0, &fn_8018C97C, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_801BE33C,
-    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_8018C960, 0, 0,
-    &fn_8018C9E8, &fn_8019A3D0, &fn_800F0240, &fn_8018C964,
+void *SlgUnitStateAtkCooped_vtbl[22] = {
+    0, 0, &SlgUnitStateAtkCooped_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
+    &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgUnitStateAtkCooped_Kill, 0, 0,
+    &SlgUnitStateAtkCooped_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_8018C964,
     &fn_800F02DC, 0
 };

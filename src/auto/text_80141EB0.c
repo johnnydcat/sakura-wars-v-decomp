@@ -1,7 +1,7 @@
 /* Functions from 0x80141EB0 to 0x8014233C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EC3F8.h"
-#include "cls/Obj804071F8.h"
+#include "cls/SlgHsl.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_80141EB0: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80141EB0_MEMBERS \
@@ -21,15 +21,15 @@ typedef struct T_fn_80142058_q {
     s32 f1C;
 } T_fn_80142058_q;
 /* pointee structs (pointer analysis, s58) */
-u64 fn_803AD5E0(void *, s32);
+u64 IzHslNode_GetChild(void *, s32);
 
-extern void *lbl_804011A0[];
+extern void *SlgAiCommonInfo_vtbl[];
 M2C_UNK fn_801C19C8(void *, s32);
 
-void * fn_80141F08(Obj804011A0 *arg0, s32 arg1);
-void *lbl_804011A0[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80141F08, (void *)0x00000000 };
+void * SlgAiCommonInfo_dtor(SlgAiCommonInfo *arg0, s32 arg1);
+void *SlgAiCommonInfo_vtbl[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgAiCommonInfo_dtor, (void *)0x00000000 };
 
-extern s32 lbl_8056FFBC;
+extern s32 gSlgWork;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -38,13 +38,13 @@ void fn_801BFED8(void *, s16);
 u32 fn_801B2D10(void *, s32);
 
 
-void *fn_8000D7B8(s32);
+void *GnkNewArray(s32);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
-M2C_UNK fn_8000ECA8(void *, ...);
+M2C_UNK GnkPrintf(void *, ...);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141EB0 *owner, s32 id, s32 variant) {
     Obj803EC3F8_entry *entry;
@@ -66,11 +66,11 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141EB0 *owner, s32 id, s
 }
 
 
-void *fn_80141EB0(Obj804011A0 *arg0) {
-    M2C_UNK fn_801CD6E4(void *);
+void *SlgAiCommonInfo_ctor(SlgAiCommonInfo *arg0) {
+    M2C_UNK SlgHsl_ctor(void *);
 
-    fn_801CD6E4(arg0);
-    arg0->f10 = ((u8 *)lbl_804011A0);
+    SlgHsl_ctor(arg0);
+    arg0->f10 = ((u8 *)SlgAiCommonInfo_vtbl);
     arg0->f1C = 0;
     arg0->f20 = 0;
     arg0->f24 = 0;
@@ -80,59 +80,59 @@ void *fn_80141EB0(Obj804011A0 *arg0) {
     return arg0;
 }
 
-void *fn_80141F08(Obj804011A0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_8000D82C(s32);
-    M2C_UNK fn_801CD74C(void *, s32);
+void *SlgAiCommonInfo_dtor(SlgAiCommonInfo *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    M2C_UNK GnkDeleteArray(s32);
+    M2C_UNK SlgHsl_dtor(void *, s32);
 
     if (arg0 != NULL) {
-        arg0->f10 = ((u8 *)lbl_804011A0);
+        arg0->f10 = ((u8 *)SlgAiCommonInfo_vtbl);
         if (arg0->f1C != 0) {
-            fn_8000D82C(arg0->f1C);
+            GnkDeleteArray(arg0->f1C);
             arg0->f1C = 0;
         }
         if (arg0->f24 != 0) {
-            fn_8000D82C(arg0->f24);
+            GnkDeleteArray(arg0->f24);
             arg0->f24 = 0;
         }
         if (arg0->f2C != 0) {
-            fn_8000D82C(arg0->f2C);
+            GnkDeleteArray(arg0->f2C);
             arg0->f2C = 0;
         }
-        fn_801CD74C(arg0, 0);
+        SlgHsl_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_80141FBC(Obj804011A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    s32 fn_80142058(Obj804011A0 *, void *, s32, s32, s32);
-    M2C_UNK fn_803AD26C(void *);
-    M2C_UNK fn_803AD27C(void *, s32);
-    s32 fn_803AD31C(void *, s32);
+s32 SlgAiCommonInfo_Create(SlgAiCommonInfo *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK GnkErrorf(char *, ...);
+    s32 SlgAiCommonInfo_Load(SlgAiCommonInfo *, void *, s32, s32, s32);
+    M2C_UNK IzHslNode_Init(void *);
+    M2C_UNK IzHsl_Setup(void *, s32);
+    s32 IzHsl_GetRoot(void *, s32);
     u8 sp8[0x10];
 
-    fn_803AD26C(sp8);
-    fn_803AD27C(sp8, arg1);
-    if (fn_803AD31C(sp8, arg1) != 0 && fn_80142058(arg0, sp8, arg2, arg3, arg4) != 0) {
+    IzHslNode_Init(sp8);
+    IzHsl_Setup(sp8, arg1);
+    if (IzHsl_GetRoot(sp8, arg1) != 0 && SlgAiCommonInfo_Load(arg0, sp8, arg2, arg3, arg4) != 0) {
         return 1;
     }
-    fn_8000ED4C("[Error}[SLG][ACIF] return fail: Create");
+    GnkErrorf("[Error}[SLG][ACIF] return fail: Create");
     return 0;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
+s32 SlgAiCommonInfo_Load(SlgAiCommonInfo *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
     typedef union { u64 v; u32 w[2]; } Word;
-    u64 fn_803AD5E0(void *, s32);
-    u32 fn_803AD4A0(void *);
-    s16 fn_801CD99C(void *);
-    f32 fn_801CD9C0(void *);
-    M2C_UNK fn_8000ECA8(void *, ...);
+    u64 IzHslNode_GetChild(void *, s32);
+    u32 IzHslNode_GetChildCount(void *);
+    s16 SlgHsl_GetInt(void *);
+    f32 SlgHsl_GetFloat(void *);
+    M2C_UNK GnkPrintf(void *, ...);
     u32 *arg2 = (u32 *) a2;
     u32 *arg3 = (u32 *) a3;
     u32 *arg4 = (u32 *) a4;
@@ -146,79 +146,79 @@ s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
     T_fn_80142058_q *q;
     struct {s32 n;} offset;
 
-    w1.v = fn_803AD5E0(arg1, 0);
+    w1.v = IzHslNode_GetChild(arg1, 0);
     arg0->f18 = w1.w[1];
     arg0->f14 = w1.w[0];
-    w2.v = fn_803AD5E0(&arg0->f14, 0);
+    w2.v = IzHslNode_GetChild(&arg0->f14, 0);
     arg0->f18 = w2.w[1];
     arg0->f14 = w2.w[0];
     arg2[0] = arg0->f14;
     arg2[1] = arg0->f18;
-    n = fn_803AD4A0(&arg0->f14);
+    n = IzHslNode_GetChildCount(&arg0->f14);
     arg0->f20 = n;
     if (n != 0) {
-        arg0->f1C = (s32)(fn_8000D7B8(n * 2));
+        arg0->f1C = (s32)(GnkNewArray(n * 2));
     } else {
         arg0->f1C = 0;
     }
-    w3.v = fn_803AD5E0(&arg0->f14, 0);
+    w3.v = IzHslNode_GetChild(&arg0->f14, 0);
     arg0->f14 = w3.w[0];
     arg0->f18 = w3.w[1];
     for (i = 0, off = 0; i < arg0->f20; off += 2, i++) {
         p = ((u8 *)arg0->f1C) + off;
-        w4.v = fn_803AD5E0(&arg0->f14, 0);
+        w4.v = IzHslNode_GetChild(&arg0->f14, 0);
         arg0->f14 = w4.w[0];
         arg0->f18 = w4.w[1];
-        p[0] = ((ReadInt)fn_801CD99C)((void *) arg0);
-        p[1] = ((ReadInt)fn_801CD99C)((void *) arg0);
+        p[0] = ((ReadInt)SlgHsl_GetInt)((void *) arg0);
+        p[1] = ((ReadInt)SlgHsl_GetInt)((void *) arg0);
     }
     arg3[0] = arg0->f14;
     arg3[1] = arg0->f18;
-    n = fn_803AD4A0(&arg0->f14);
+    n = IzHslNode_GetChildCount(&arg0->f14);
     arg0->f28 = n;
     if (n != 0) {
-        arg0->f24 = (s32)(fn_8000D7B8(n << 5));
+        arg0->f24 = (s32)(GnkNewArray(n << 5));
     } else {
         arg0->f24 = 0;
     }
-    w5.v = fn_803AD5E0(&arg0->f14, 0);
+    w5.v = IzHslNode_GetChild(&arg0->f14, 0);
     arg0->f14 = w5.w[0];
     arg0->f18 = w5.w[1];
     for (j = 0, off = 0; j < arg0->f28; off += 0x20, j++) {
         q = (T_fn_80142058_q *)((arg0->f24) + off);
-        w6.v = fn_803AD5E0(&arg0->f14, 0);
+        w6.v = IzHslNode_GetChild(&arg0->f14, 0);
         arg0->f14 = w6.w[0];
         arg0->f18 = w6.w[1];
-        q->f0 = fn_801CD9C0((void *) arg0);
-        q->f4 = fn_801CD9C0((void *) arg0);
-        q->f8 = fn_801CD9C0((void *) arg0);
-        q->fC = fn_801CD9C0((void *) arg0);
-        q->f10 = fn_801CD9C0((void *) arg0);
-        q->f14 = ((ReadInt)fn_801CD99C)((void *) arg0);
-        q->f18 = ((ReadInt)fn_801CD99C)((void *) arg0);
-        q->f1C = ((ReadInt)fn_801CD99C)((void *) arg0);
+        q->f0 = SlgHsl_GetFloat((void *) arg0);
+        q->f4 = SlgHsl_GetFloat((void *) arg0);
+        q->f8 = SlgHsl_GetFloat((void *) arg0);
+        q->fC = SlgHsl_GetFloat((void *) arg0);
+        q->f10 = SlgHsl_GetFloat((void *) arg0);
+        q->f14 = ((ReadInt)SlgHsl_GetInt)((void *) arg0);
+        q->f18 = ((ReadInt)SlgHsl_GetInt)((void *) arg0);
+        q->f1C = ((ReadInt)SlgHsl_GetInt)((void *) arg0);
     }
     arg4[0] = arg0->f14;
     arg4[1] = arg0->f18;
-    n = fn_803AD4A0(&arg0->f14);
+    n = IzHslNode_GetChildCount(&arg0->f14);
     arg0->f30 = n;
     if (n != 0) {
-        arg0->f2C = (s32)(fn_8000D7B8(n * 8));
+        arg0->f2C = (s32)(GnkNewArray(n * 8));
     } else {
         arg0->f2C = 0;
     }
-    w7.v = fn_803AD5E0(&arg0->f14, 0);
+    w7.v = IzHslNode_GetChild(&arg0->f14, 0);
     arg0->f14 = w7.w[0];
     arg0->f18 = w7.w[1];
     for (j = 0, offset.n = 0; j < arg0->f30; offset.n += 8, j++) {
         q = (T_fn_80142058_q *)((arg0->f2C) + offset.n);
-        w8.v = fn_803AD5E0(&arg0->f14, 0);
+        w8.v = IzHslNode_GetChild(&arg0->f14, 0);
         arg0->f14 = w8.w[0];
         arg0->f18 = w8.w[1];
-        q->f0_1 = ((ReadInt)fn_801CD99C)((void *) arg0);
-        q->f4_1 = ((ReadInt)fn_801CD99C)((void *) arg0);
+        q->f0_1 = ((ReadInt)SlgHsl_GetInt)((void *) arg0);
+        q->f4_1 = ((ReadInt)SlgHsl_GetInt)((void *) arg0);
     }
-    fn_8000ECA8("[SLG][ACIF] Load AI common information completed.");
+    GnkPrintf("[SLG][ACIF] Load AI common information completed.");
     return 1;
 }
 

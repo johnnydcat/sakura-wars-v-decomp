@@ -18,7 +18,7 @@ typedef struct T_fn_800C4034_p {
 /* ScnRelRec: a record of a relocated scene file (fields byte-swapped, offsets made absolute in place); the tables
  * Obj803ECAB0.f14_r / f18_r / f1C_r / f20_r point at them (fn_800C4AEC, fn_800C4E24) */
 typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 f20; u32 f24; u32 f28; u32 f2C; u32 f30; u32 f34; u32 f38; u32 f3C; u32 f40; u32 f44; } ScnRelRec;
-/* Obj803ECAB0: vtable lbl_803ECAB0 (auto/text_800C3114.cpp); ctor/dtor fn_800C3480; base Obj803DF4E0.
+/* Obj803ECAB0: vtable AbsFile_vtbl (auto/text_800C3114.cpp); ctor/dtor AbsFile_dtor; base Obj803DF4E0.
  * Own member list (the Obj803DF4E0 members typed as this class uses them): 0x28 and 0x54 hold two embedded 0x2C-byte
  * list sentinels (vtable lbl_803ECABC, T_fn_800C4034_p); f50 = the first one's next, f78 = the second one's prev. */
 #define Obj803ECAB0_MEMBERS \
@@ -28,7 +28,7 @@ typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 
     s32 fC; \
     union { void *f10; u32 f10_u; }; \
     union { struct T_800C3114_36 *f14; s32 f14_1; u32 *f14_w; struct ScnRelRec **f14_r; }; \
-    union { struct Obj80439418 *f18; s32 f18_1; struct DelObjC *f18_2; void **f18_3; u32 f18_u; struct ScnRelRec **f18_r; }; \
+    union { struct IzFile *f18; s32 f18_1; struct DelObjC *f18_2; void **f18_3; u32 f18_u; struct ScnRelRec **f18_r; }; \
     union { s32 f1C; void *f1C_p; void * volatile f1C_v; u32 *f1C_w; struct ScnRelRec **f1C_r; }; \
     union { s32 f20; void *f20_1; struct ScnRelRec **f20_r; }; \
     union { s32 f24; struct Obj803ECAB0 *f24_1; struct ScnRelRec **f24_r; }; \
@@ -68,7 +68,7 @@ typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 
     u8 p81[0x1F]; \
     u8 fA0; \
     u8 pA1[0x1F]; \
-    union { struct Obj80439418 *fC0; s32 fC0_1; }; \
+    union { struct IzFile *fC0; s32 fC0_1; }; \
     union { struct S800C35D4_owner *fC4; s32 fC4_1; struct S800C35D4_owner *fC4_2; }; \
     union { s32 fC8; struct S800C3220 *fC8_1; }; \
     s32 fCC; \

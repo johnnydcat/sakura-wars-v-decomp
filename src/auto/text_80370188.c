@@ -1,7 +1,7 @@
 /* Functions from 0x80370188 to 0x8037059C, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80370348_node: pointer type inferred from use (tinf): fn_80370348:node, fn_80370348:result, fn_8037047C:temp_r3 */
+/* S80370348_node: pointer type inferred from use (tinf): HyCallback_AllocNode:node, HyCallback_AllocNode:result, HyCallback_Register:temp_r3 */
 #define S80370348_node_MEMBERS \
     u16 f0; \
     u8 p2[0x2]; \
@@ -51,98 +51,98 @@ typedef struct PoolNode {
     struct PoolNode *next;
 } PoolNode;
 
-void fn_80370188(void) {
-    extern PoolNode lbl_8050D280[];
-    extern PoolNode *lbl_80570A08;
-    extern PoolNode *lbl_80570A0C;
-    extern PoolNode *lbl_80570A10;
+void HyCallback_InitSystem(void) {
+    extern PoolNode gHyCallbackPool[];
+    extern PoolNode *gHyCallbackFreeList;
+    extern PoolNode *gHyRetraceCallbacks;
+    extern PoolNode *gHyPreCopyCallbacks;
     PoolNode *node;
     s32 i;
 
-    lbl_80570A0C = NULL;
-    lbl_80570A10 = NULL;
-    lbl_80570A08 = NULL;
-    node = lbl_8050D280;
+    gHyRetraceCallbacks = NULL;
+    gHyPreCopyCallbacks = NULL;
+    gHyCallbackFreeList = NULL;
+    node = gHyCallbackPool;
     for (i = 0; i < 32; i++) {
         node->unk0 = i + 1;
         node->state = 0;
         node->unk4 = 0;
         node->prev = NULL;
-        node->next = lbl_80570A08;
-        if (lbl_80570A08 != NULL) {
-            lbl_80570A08->prev = node;
+        node->next = gHyCallbackFreeList;
+        if (gHyCallbackFreeList != NULL) {
+            gHyCallbackFreeList->prev = node;
         }
-        lbl_80570A08 = node;
+        gHyCallbackFreeList = node;
         node++;
     }
 }
 
-void fn_8037027C(void) {
-    extern PoolNode lbl_8050D280[];
-    extern PoolNode *lbl_80570A08;
-    extern PoolNode *lbl_80570A0C;
-    extern PoolNode *lbl_80570A10;
+void HyCallback_ExitSystem(void) {
+    extern PoolNode gHyCallbackPool[];
+    extern PoolNode *gHyCallbackFreeList;
+    extern PoolNode *gHyRetraceCallbacks;
+    extern PoolNode *gHyPreCopyCallbacks;
     s32 i;
 
-    lbl_80570A0C = NULL;
-    lbl_80570A10 = NULL;
-    lbl_80570A08 = NULL;
+    gHyRetraceCallbacks = NULL;
+    gHyPreCopyCallbacks = NULL;
+    gHyCallbackFreeList = NULL;
     for (i = 0; i < 32; i++) {
-        lbl_8050D280[i].unk0 = 0;
-        lbl_8050D280[i].state = 0;
-        lbl_8050D280[i].unk4 = 0;
-        lbl_8050D280[i].next = NULL;
-        lbl_8050D280[i].prev = NULL;
+        gHyCallbackPool[i].unk0 = 0;
+        gHyCallbackPool[i].state = 0;
+        gHyCallbackPool[i].unk4 = 0;
+        gHyCallbackPool[i].next = NULL;
+        gHyCallbackPool[i].prev = NULL;
     }
 }
 
-PoolNode *fn_80370348(u32 arg0) {
-    extern PoolNode *lbl_80570A08;
-    extern PoolNode *lbl_80570A0C;
-    extern PoolNode *lbl_80570A10;
+PoolNode *HyCallback_AllocNode(u32 arg0) {
+    extern PoolNode *gHyCallbackFreeList;
+    extern PoolNode *gHyRetraceCallbacks;
+    extern PoolNode *gHyPreCopyCallbacks;
     PoolNode *node;
     PoolNode *result;
     PoolNode *head;
 
-    node = lbl_80570A08;
+    node = gHyCallbackFreeList;
     result = NULL;
     if (node != NULL) {
-        lbl_80570A08 = node->next;
+        gHyCallbackFreeList = node->next;
         result = node;
         if (arg0 == 1) {
             node->prev = NULL;
-            head = lbl_80570A0C;
+            head = gHyRetraceCallbacks;
             node->next = head;
             if (head != NULL) {
                 head->prev = node;
             }
-            lbl_80570A0C = node;
+            gHyRetraceCallbacks = node;
             node->state = 1;
         } else if (arg0 == 2) {
             node->prev = NULL;
-            head = lbl_80570A10;
+            head = gHyPreCopyCallbacks;
             node->next = head;
             if (head != NULL) {
                 head->prev = node;
             }
-            lbl_80570A10 = node;
+            gHyPreCopyCallbacks = node;
             node->state = 2;
         }
     }
     return result;
 }
 
-void fn_803703D0(PoolNode *node) {
-    extern PoolNode *lbl_80570A08;
-    extern PoolNode *lbl_80570A0C;
-    extern PoolNode *lbl_80570A10;
+void HyCallback_FreeNode(PoolNode *node) {
+    extern PoolNode *gHyCallbackFreeList;
+    extern PoolNode *gHyRetraceCallbacks;
+    extern PoolNode *gHyPreCopyCallbacks;
     PoolNode *head;
 
     if (node->state == 1) {
         if (node->prev != NULL) {
             node->prev->next = node->next;
         } else {
-            lbl_80570A0C = node->next;
+            gHyRetraceCallbacks = node->next;
         }
         if (node->next != NULL) {
             node->next->prev = node->prev;
@@ -151,29 +151,29 @@ void fn_803703D0(PoolNode *node) {
         if (node->prev != NULL) {
             node->prev->next = node->next;
         } else {
-            lbl_80570A10 = node->next;
+            gHyPreCopyCallbacks = node->next;
         }
         if (node->next != NULL) {
             node->next->prev = node->prev;
         }
     }
     node->prev = NULL;
-    head = lbl_80570A08;
+    head = gHyCallbackFreeList;
     node->next = head;
     if (head != NULL) {
         head->prev = node;
     }
-    lbl_80570A08 = node;
+    gHyCallbackFreeList = node;
     node->state = 0;
 }
 
-u16 fn_8037047C(s32 arg0) {
-    PoolNode *fn_80370348(u32);
+u16 HyCallback_Register(s32 arg0) {
+    PoolNode *HyCallback_AllocNode(u32);
     u16 var_r31;
     S80370348_node *temp_r3;
 
     var_r31 = 0;
-    temp_r3 = (S80370348_node *)(fn_80370348(1));
+    temp_r3 = (S80370348_node *)(HyCallback_AllocNode(1));
     if (temp_r3 != NULL) {
         var_r31 = temp_r3->f0;
         temp_r3->f4 = arg0;
@@ -181,19 +181,19 @@ u16 fn_8037047C(s32 arg0) {
     return var_r31;
 }
 
-s32 fn_803704CC(s32 arg0) {
-    extern PoolNode lbl_8050D280[];
-    void fn_803703D0(PoolNode *);
-    fn_803703D0(&lbl_8050D280[arg0 - 1]);
+s32 HyCallback_Unregister(s32 arg0) {
+    extern PoolNode gHyCallbackPool[];
+    void HyCallback_FreeNode(PoolNode *);
+    HyCallback_FreeNode(&gHyCallbackPool[arg0 - 1]);
     return 1;
 }
 
-void fn_80370504(void) {
-    extern PoolNode *lbl_80570A10;
+void HyCallback_RunPreCopy(void) {
+    extern PoolNode *gHyPreCopyCallbacks;
     void (*fn)();
     S80370348_node *p;
 
-    p = (S80370348_node *)lbl_80570A10;
+    p = (S80370348_node *)gHyPreCopyCallbacks;
     while (p != NULL) {
         fn = p->f4_fn;
         if (fn != NULL) {
@@ -203,12 +203,12 @@ void fn_80370504(void) {
     }
 }
 
-M2C_UNK fn_80370550(void) {
-    extern PoolNode *lbl_80570A0C;
+M2C_UNK HyCallback_RunRetrace(void) {
+    extern PoolNode *gHyRetraceCallbacks;
     void (*fn)();
     S80370348_node *p;
 
-    p = (S80370348_node *)lbl_80570A0C;
+    p = (S80370348_node *)gHyRetraceCallbacks;
     while (p != NULL) {
         fn = p->f4_fn;
         if (fn != NULL) {
@@ -218,11 +218,11 @@ M2C_UNK fn_80370550(void) {
     }
 }
 
-void * lbl_80439320[];
+void * HyTexCapture_vtbl[];
 
 #pragma force_active on
-PoolNode *lbl_80570A08 = 0;  /* 0x80570A08 */
-PoolNode *lbl_80570A0C = 0;  /* 0x80570A0C */
-PoolNode *lbl_80570A10 = 0;  /* 0x80570A10 */
+PoolNode *gHyCallbackFreeList = 0;  /* 0x80570A08 */
+PoolNode *gHyRetraceCallbacks = 0;  /* 0x80570A0C */
+PoolNode *gHyPreCopyCallbacks = 0;  /* 0x80570A10 */
 
-PoolNode lbl_8050D280[32] = {0};  /* 0x8050D280 */
+PoolNode gHyCallbackPool[32] = {0};  /* 0x8050D280 */

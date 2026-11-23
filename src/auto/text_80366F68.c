@@ -1,9 +1,9 @@
 /* Functions from 0x80366F68 to 0x803698A0, a part of text_80366F68.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80438A40.h"
-#include "cls/Obj80439668.h"
-/* Obj80438C08: pointer type inferred from use (tinf): fn_80367E34:arg0, fn_803680E0:arg0, fn_80368114:arg0, fn_80368424:arg0, fn_8036858C:arg0, fn_80368624:arg0, fn_80369468:arg0 */
-typedef struct Obj80438C08 {
+#include "cls/HyBase.h"
+#include "cls/IzPadClient.h"
+/* HyDebugViewer: pointer type inferred from use (tinf): HyDebugViewer_ReadStick:arg0, HyDebugViewer_DrawBackground:arg0, HyDebugViewer_DrawKeyPage:arg0, HyDebugViewer_DrawPerformancePage:arg0, HyDebugViewer_DrawDrawBufferPage:arg0, HyDebugViewer_DrawTextureManagePage:arg0, HyDebugViewer_Draw:arg0 */
+typedef struct HyDebugViewer {
     u8 p0[0x4];
     s32 f4;
     u8 p8[0x8];
@@ -13,7 +13,7 @@ typedef struct Obj80438C08 {
     u8 p2C[0xF4];
     struct T_fn_80369160_state *f120;
     u8 p124[0xD0];
-    struct Obj80439668 *f1F4;
+    struct IzPadClient *f1F4;
     s32 f1F8;
     s32 f1FC;
     s32 f200;
@@ -26,7 +26,7 @@ typedef struct Obj80438C08 {
     s32 f21C;
     s32 f220;
     s32 f224;
-} Obj80438C08;
+} HyDebugViewer;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80368424_info T_fn_80368424_info;
@@ -59,7 +59,7 @@ struct T_fn_8036888C_info { T_fn_8036888C_info_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 typedef struct TexturedQuadVertex { f32 x,y,z,u,v; u32 color; } TexturedQuadVertex;
-M2C_UNK fn_8039F0F0(void *, ...);
+M2C_UNK IzDbgPrint(void *, ...);
 
 #pragma cplusplus on
 
@@ -118,30 +118,30 @@ struct DrawObj : ObjBase {
 
 #pragma cplusplus reset
 
-/* the hash cache (HashCache above is its C++ view: vtable lbl_80438B08 at +0x10): 256 entries, 32 buckets of
+/* the hash cache (HashCache above is its C++ view: vtable HyGlyphCache_vtbl at +0x10): 256 entries, 32 buckets of
    (head, used, free) lists */
 typedef struct Ent66 { u16 idx; u16 a; u16 b; struct Ent66 *next; } Ent66;
 typedef struct { Ent66 *a, *b, *c; } Bkt66;
 typedef struct { s32 magic; s32 f4; s32 f8; s32 fC; void **vtable; Ent66 ent[256]; Bkt66 bkt[32]; s32 flag; } Pool66;
 
-void fn_80364104();
-void *lbl_80438B08[4] = { 0, 0, (void *)fn_80364104, 0 };
+void HyGlyphCache_dtor();
+void *HyGlyphCache_vtbl[4] = { 0, 0, (void *)HyGlyphCache_dtor, 0 };
 
-Pool66 *fn_80366F68(Pool66 *arg0) {
-    void fn_80366FC0(Pool66 *);
+Pool66 *HyGlyphCache_ctor(Pool66 *arg0) {
+    void HyGlyphCache_Reset(Pool66 *);
 
     arg0->magic = 0x45534142; /* 'BASE' */
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->vtable = lbl_80438B08;
-    fn_80366FC0(arg0);
+    arg0->vtable = HyGlyphCache_vtbl;
+    HyGlyphCache_Reset(arg0);
     return arg0;
 }
 
 /* j is a one-member struct so its register is numbered above the bucket pointer's;
    the int copy of the unsigned index keeps each unrolled copy's index a separate web. */
-void fn_80366FC0(Pool66 *pool) {
+void HyGlyphCache_Reset(Pool66 *pool) {
     int i;
     struct { u32 v; } j;
     int k;
@@ -160,7 +160,7 @@ void fn_80366FC0(Pool66 *pool) {
     pool->flag = 1;
 }
 
-void fn_8036722C(Pool66 *arg0) {
+void HyGlyphCache_NextFrame(Pool66 *arg0) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
@@ -170,7 +170,7 @@ void fn_8036722C(Pool66 *arg0) {
     arg0->flag = 0;
 }
 
-s32 fn_8036734C(Pool66 *arg0, u32 arg1, u32 arg2) {
+s32 HyGlyphCache_Acquire(Pool66 *arg0, u32 arg1, u32 arg2) {
     Ent66 *node;
     Ent66 **first, **bucket, **link;
     Ent66 *scan;
@@ -208,7 +208,7 @@ move:
     return -1;
 }
 
-s32 fn_803674B8(Pool66 *arg0, u32 arg1, u32 arg2) {
+s32 HyGlyphCache_Find(Pool66 *arg0, u32 arg1, u32 arg2) {
     Ent66 **link = &arg0->bkt[(s32)arg1 % 32].a;
 
     while (*link != NULL) {
@@ -221,7 +221,7 @@ s32 fn_803674B8(Pool66 *arg0, u32 arg1, u32 arg2) {
     return -1;
 }
 
-s32 fn_80367514(Pool66 *arg0) {
+s32 HyGlyphCache_CountUsed(Pool66 *arg0) {
     Ent66 *node;
     s32 i;
     s32 count = 0;
@@ -234,116 +234,116 @@ s32 fn_80367514(Pool66 *arg0) {
     return count;
 }
 
-Obj80438C08 *lbl_805709B8 = 0;
-struct Obj *lbl_805709BC = 0;
+HyDebugViewer *gHyDebugViewer = 0;
+struct Obj *gHyDebugViewerScreen = 0;
 u64 lbl_805709C0 = 0;
 u64 lbl_805709C8 = 0;
 u32 lbl_805709D0 = 0;
 
-s32 fn_80367598(s32 arg0) {
-    void *fn_8000D760(M2C_UNK);
-    void *fn_80367C8C(Obj80438C08 *, s32);
-    void *fn_8036E988(void *);
-    extern Obj80438C08 *lbl_805709B8;
-    extern struct Obj *lbl_805709BC;
+s32 HyDebugViewer_Create(s32 arg0) {
+    void *GnkNew(M2C_UNK);
+    void *HyDebugViewer_ctor(HyDebugViewer *, s32);
+    void *HyScreen_ctor(void *);
+    extern HyDebugViewer *gHyDebugViewer;
+    extern struct Obj *gHyDebugViewerScreen;
     void *obj;
 
-    obj = fn_8000D760(0x228);
+    obj = GnkNew(0x228);
     if (obj != NULL) {
-        obj = fn_80367C8C(obj, arg0);
+        obj = HyDebugViewer_ctor(obj, arg0);
     }
-    lbl_805709B8 = obj;
-    if (lbl_805709BC == NULL) {
-        obj = fn_8000D760(0x88);
+    gHyDebugViewer = obj;
+    if (gHyDebugViewerScreen == NULL) {
+        obj = GnkNew(0x88);
         if (obj != NULL) {
-            obj = fn_8036E988(obj);
+            obj = HyScreen_ctor(obj);
         }
-        lbl_805709BC = obj;
+        gHyDebugViewerScreen = obj;
     }
-    if (lbl_805709B8 == NULL) {
+    if (gHyDebugViewer == NULL) {
         return 0;
     }
-    return !(lbl_805709B8->f4 & 0x40000000);
+    return !(gHyDebugViewer->f4 & 0x40000000);
 }
 
 #pragma cplusplus on
-extern "C" void fn_80367624(void) {
-    extern Obj80438C08 *lbl_805709B8;
-    extern Obj *lbl_805709BC;
+extern "C" void HyDebugViewer_Destroy(void) {
+    extern HyDebugViewer *gHyDebugViewer;
+    extern Obj *gHyDebugViewerScreen;
 
-    if (lbl_805709B8 != NULL) {
-        delete (DelObj10 *)lbl_805709B8;
-        lbl_805709B8 = 0;
+    if (gHyDebugViewer != NULL) {
+        delete (DelObj10 *)gHyDebugViewer;
+        gHyDebugViewer = 0;
     }
-    if (lbl_805709BC != 0) {
-        lbl_805709BC->slot3();
-        lbl_805709BC = 0;
+    if (gHyDebugViewerScreen != 0) {
+        gHyDebugViewerScreen->slot3();
+        gHyDebugViewerScreen = 0;
     }
 }
 #pragma cplusplus reset
 
-s32 fn_80367690(s32 arg0) {
-    extern Obj80438C08 *lbl_805709B8;
+s32 HyDebugViewer_Update(s32 arg0) {
+    extern HyDebugViewer *gHyDebugViewer;
     extern u64 lbl_805709C0;
     extern u64 lbl_805709C8;
     extern u32 lbl_805709D0;
-    s32 fn_80369468(Obj80438C08 *);
-    s32 fn_8036965C(Obj80438C08 *);
-    u64 fn_80382C50(void);
-    u64 fn_80382C54(u64);
+    s32 HyDebugViewer_Draw(HyDebugViewer *);
+    s32 HyDebugViewer_IsValid(HyDebugViewer *);
+    u64 IzGetTime(void);
+    u64 IzTicksToMicroseconds(u64);
     s32 ret = 0;
 
-    if ((lbl_805709B8 != NULL) && !(lbl_805709B8->f4 & 0x40000000)) {
-        lbl_805709D0 = fn_80382C54(lbl_805709C8 - lbl_805709C0);
-        lbl_805709C0 = fn_80382C50();
+    if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
+        lbl_805709D0 = IzTicksToMicroseconds(lbl_805709C8 - lbl_805709C0);
+        lbl_805709C0 = IzGetTime();
         switch (arg0) {
         case 0:
-            ret = fn_8036965C(lbl_805709B8);
+            ret = HyDebugViewer_IsValid(gHyDebugViewer);
             break;
         case 1:
-            ret = fn_80369468(lbl_805709B8);
+            ret = HyDebugViewer_Draw(gHyDebugViewer);
             break;
         }
-        lbl_805709C8 = fn_80382C50();
+        lbl_805709C8 = IzGetTime();
     }
     return ret;
 }
 
-void fn_80367748(s32 arg0) {
-    extern Obj80438C08 *lbl_805709B8;
-    if ((lbl_805709B8 != NULL) && !(lbl_805709B8->f4 & 0x40000000)) {
-        lbl_805709B8->f1F8 = arg0 != 0;
+void HyDebugViewer_SetEnable(s32 arg0) {
+    extern HyDebugViewer *gHyDebugViewer;
+    if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
+        gHyDebugViewer->f1F8 = arg0 != 0;
     }
 }
 
 void fn_80367774(s32 arg0) {
-    extern Obj80438C08 *lbl_805709B8;
-    if ((lbl_805709B8 != NULL) && !(lbl_805709B8->f4 & 0x40000000)) {
-        lbl_805709B8->f204 = arg0;
+    extern HyDebugViewer *gHyDebugViewer;
+    if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
+        gHyDebugViewer->f204 = arg0;
     }
 }
 
 void fn_80367794(s32 arg0) {
-    extern Obj80438C08 *lbl_805709B8;
-    if ((lbl_805709B8 != NULL) && !(lbl_805709B8->f4 & 0x40000000)) {
-        lbl_805709B8->f208 = arg0;
+    extern HyDebugViewer *gHyDebugViewer;
+    if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
+        gHyDebugViewer->f208 = arg0;
     }
 }
 
 void fn_803677B4(s32 arg0) {
-    extern Obj80438C08 *lbl_805709B8;
-    if ((lbl_805709B8 != NULL) && !(lbl_805709B8->f4 & 0x40000000)) {
-        lbl_805709B8->f20C = arg0;
+    extern HyDebugViewer *gHyDebugViewer;
+    if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
+        gHyDebugViewer->f20C = arg0;
     }
 }
 
-void fn_803677D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    void fn_803677E0(s32, s32, s32, u32, u32, s32, f32, f32);
+void HyDebugViewer_DrawRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    void HyDebugViewer_DrawRectScaled(s32, s32, s32, u32, u32, s32, f32, f32);
     
-    fn_803677E0(arg0, arg1, arg2, arg3, arg4, arg5, 1.0f, 1.0f);
+    HyDebugViewer_DrawRectScaled(arg0, arg1, arg2, arg3, arg4, arg5, 1.0f, 1.0f);
 }
 
-void fn_803677E0(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s32 arg5,f32 farg0,f32 farg1) {
+void HyDebugViewer_DrawRectScaled(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s32 arg5,f32 farg0,f32 farg1) {
  typedef struct Vertex {f32 x,y,z; s32 color;} Vertex;
  M2C_UNK fn_80362410(void *,s32,s32);
  Vertex v[4]; f32 z,y1,x1;
@@ -365,7 +365,7 @@ const char lbl_803D8930[5][16] = { "INTERLEAVED", "TWIDDLED", "RASTER", "MPEG MA
 const char lbl_803D8980[2][8] = { "Single", "Double" };
 const char lbl_803D8990[5][13] = { "PS2FIXFONT_H", "PS2FIXFONT_L", "FRAME_BUFFER", "LOCAL_BUFFER", "MEMORY_REFER" };
 
-u8 *fn_803678B0(s32 arg0) {
+u8 *HyDebugViewer_ColorFormatName(s32 arg0) {
 
     switch ((u8) arg0) {
     case 1:
@@ -397,11 +397,11 @@ u8 *fn_803678B0(s32 arg0) {
     }
 }
 
-/* .data: name tables that follow fn_803678B0's jump table */
+/* .data: name tables that follow HyDebugViewer_ColorFormatName's jump table */
 char lbl_80438B68[8][16] = { "CUSTOM", "ZERO", "ONE", "RATIO", "ADDITION", "SUBTRACTION", "MODULATION", "INVERSION" };
 char lbl_80438BE8[3][10] = { "Point", "Bilinear", "Trilinear" };
 
-u8 *fn_8036799C(u32 arg0) {
+u8 *HyDebugViewer_PixelFormatName(u32 arg0) {
 
     switch (arg0 & 0xF00) {
     case 0x0:
@@ -419,7 +419,7 @@ u8 *fn_8036799C(u32 arg0) {
     }
 }
 
-u8 *fn_80367A20(u32 arg0) {
+u8 *HyDebugViewer_OrderName(u32 arg0) {
 
     switch (arg0 & 0xF000) {
     case 0x0:
@@ -437,7 +437,7 @@ u8 *fn_80367A20(u32 arg0) {
     }
 }
 
-u8 *fn_80367AA4(u32 arg0) {
+u8 *HyDebugViewer_BufferName(u32 arg0) {
 
     switch (arg0 & 0xF0000) {
     case 0x0:
@@ -449,7 +449,7 @@ u8 *fn_80367AA4(u32 arg0) {
     }
 }
 
-u8 *fn_80367AE4(u32 arg0) {
+u8 *HyDebugViewer_SpecialName(u32 arg0) {
 
     switch (arg0 & 0xFF000000) {
     case 0xF2000000:
@@ -463,17 +463,17 @@ u8 *fn_80367AE4(u32 arg0) {
     }
 }
 
-void *fn_80367B4C(void) {
+void *HyDebugViewer_SvrColorName(void) {
 
     return (void *)lbl_803D8840;
 }
 
-void *fn_80367B58(void) {
+void *HyDebugViewer_SvrTypeName(void) {
 
     return (void *)lbl_803D8840;
 }
 
-u8 *fn_80367B64(u32 arg0) {
+u8 *HyDebugViewer_BlendName(u32 arg0) {
 
     switch (arg0) {
     case 1:
@@ -495,7 +495,7 @@ u8 *fn_80367B64(u32 arg0) {
     }
 }
 
-u8 *fn_80367C1C(u32 arg0) {
+u8 *HyDebugViewer_FilterName(u32 arg0) {
 
     switch (arg0) {
     case 0:
@@ -514,23 +514,23 @@ u8 *fn_80367C1C(u32 arg0) {
 char *lbl_8056FAB8[2] = { "Resident", "Dynamic" };
 #pragma pop
 
-s32 fn_80367C70(s32 arg0) {
+s32 HyDebugViewer_ResidentName(s32 arg0) {
     if (arg0 != 0) {
         return (s32)lbl_8056FAB8[0];
     }
     return (s32)lbl_8056FAB8[1];
 }
 
-void *fn_80367D38(void *arg0, s32 arg1);
-void fn_80363674();
-void fn_803639AC();
-void *lbl_80438C08[6] = { 0, 0, (void *)fn_80367D38, (void *)fn_80363674, (void *)fn_803639AC, 0 };
+void *HyDebugViewer_dtor(void *arg0, s32 arg1);
+void HyEnv_Render();
+void HyEnv_RenderToTexture();
+void *HyDebugViewer_vtbl[6] = { 0, 0, (void *)HyDebugViewer_dtor, (void *)HyEnv_Render, (void *)HyEnv_RenderToTexture, 0 };
 
-void *fn_80367C8C(Obj80438C08 *arg0, s32 arg1) {
-    M2C_UNK fn_803624D8(void *, s32);
+void *HyDebugViewer_ctor(HyDebugViewer *arg0, s32 arg1) {
+    M2C_UNK HyEnv_ctor(void *, s32);
 
-    fn_803624D8(arg0, 0x40);
-    arg0->f10 = (u8 *)lbl_80438C08;
+    HyEnv_ctor(arg0, 0x40);
+    arg0->f10 = (u8 *)HyDebugViewer_vtbl;
     arg0->f1F8 = 0;
     arg0->f204 = 0xC;
     arg0->f1FC = 0;
@@ -550,46 +550,46 @@ void *fn_80367C8C(Obj80438C08 *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_80367D38(void *arg0, s32 arg1) {
-    M2C_UNK fn_803625BC(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+void *HyDebugViewer_dtor(void *arg0, s32 arg1) {
+    M2C_UNK HyEnv_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_803625BC(arg0, 0);
+        HyEnv_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_80367D90(void *arg0, s32 *arg1, s32 arg2) {
-    s32 fn_80370F34(void);
-    s32 fn_80370F80(s32);
-    s32 fn_803983B8(void *);
-    s32 fn_803983C0(void *);
-    s32 fn_80374FE0(void *);
-    s32 fn_80374F9C();
+s32 HyDebugViewer_GetTextureInfo(void *arg0, s32 *arg1, s32 arg2) {
+    s32 HyTexSystem_GetUnitCount(void);
+    s32 HyTexSystem_GetUnit(s32);
+    s32 IzTexInfo_GetWidth(void *);
+    s32 IzTexInfo_GetHeight(void *);
+    s32 HyTexUnit_GetSize(void *);
+    s32 HyTexUnit_GetFormat();
     DisplayObj *obj;
 
     arg1[1] = arg2;
-    arg1[0] = fn_80370F34();
-    obj = (DisplayObj *)fn_80370F80(arg2);
+    arg1[0] = HyTexSystem_GetUnitCount();
+    obj = (DisplayObj *)HyTexSystem_GetUnit(arg2);
     arg1[9] = (s32)obj;
     if (obj == NULL) {
         return 0;
     }
     arg1[2] = obj->unk38;
-    arg1[3] = fn_803983B8(obj->unk68);
-    arg1[4] = fn_803983C0(obj->unk68);
-    arg1[5] = fn_80374FE0(obj);
-    arg1[6] = fn_80374F9C(obj);
+    arg1[3] = IzTexInfo_GetWidth(obj->unk68);
+    arg1[4] = IzTexInfo_GetHeight(obj->unk68);
+    arg1[5] = HyTexUnit_GetSize(obj);
+    arg1[6] = HyTexUnit_GetFormat(obj);
     arg1[7] = 0;
     return 1;
 }
 
 #pragma global_optimizer off /* needed for the target's code (pmin-verified) */
-s32 fn_80367E34(Obj80438C08 *arg0) {
+s32 HyDebugViewer_ReadStick(HyDebugViewer *arg0) {
 s16 fn_8037F754(s32);
 s32 fn_8037F8BC(void*,M2C_UNK);
 s16 axis;
@@ -627,15 +627,15 @@ return 1;
 #pragma global_optimizer reset
 
 #pragma dont_inline on /* from here to the end of the file; needed for the target's code (pmin-verified) */
-void fn_803680E0(Obj80438C08 *arg0, s32 *arg1) {
-    void fn_803677D4(s32, s32, s32, s32, s32, s32);
+void HyDebugViewer_DrawBackground(HyDebugViewer *arg0, s32 *arg1) {
+    void HyDebugViewer_DrawRect(s32, s32, s32, s32, s32, s32);
 
     arg1[2] += 8;
     arg1[3] += 8;
-    fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], arg0->f20C);
+    HyDebugViewer_DrawRect(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], arg0->f20C);
 }
 
-void fn_80368114(Obj80438C08 *arg0, s32 x, s32 y, s32 *rect) {
+void HyDebugViewer_DrawKeyPage(HyDebugViewer *arg0, s32 x, s32 y, s32 *rect) {
 s32 h = arg0->f204;
 s32 width = h*30;
 s32 height = h*12;
@@ -643,35 +643,35 @@ s32 indent;
 s32 xpos;
 rect[0]=x; rect[1]=y; rect[2]=width; rect[3]=height;
 indent=arg0->f204*3;
-fn_8039F0F0("[ Key ]",(f32)x,(f32)y);
+IzDbgPrint("[ Key ]",(f32)x,(f32)y);
 xpos=x+indent;
 y+=arg0->f204;
-fn_8039F0F0("On / Off  : L1 + L2",(f32)xpos,(f32)y);
+IzDbgPrint("On / Off  : L1 + L2",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Prev Page : L1 + R1",(f32)xpos,(f32)y);
+IzDbgPrint("Prev Page : L1 + R1",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Next Page : L1 + R2",(f32)xpos,(f32)y);
+IzDbgPrint("Next Page : L1 + R2",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Move      : L1 + U,D,L,R",(f32)xpos,(f32)y);
+IzDbgPrint("Move      : L1 + U,D,L,R",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Scale     : L1 + X,Y",(f32)xpos,(f32)y);
+IzDbgPrint("Scale     : L1 + X,Y",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Reset     : L1 + A",(f32)xpos,(f32)y);
+IzDbgPrint("Reset     : L1 + A",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Prev Tex  : R1",(f32)xpos,(f32)y);
+IzDbgPrint("Prev Tex  : R1",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Next Tex  : R2",(f32)xpos,(f32)y);
+IzDbgPrint("Next Tex  : R2",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Trans     : A",(f32)xpos,(f32)y);
+IzDbgPrint("Trans     : A",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Filter & Blend : B",(f32)xpos,(f32)y);
+IzDbgPrint("Filter & Blend : B",(f32)xpos,(f32)y);
 y+=arg0->f204;
-fn_8039F0F0("Texture Scale  : X,Y",(f32)xpos,(f32)y);
+IzDbgPrint("Texture Scale  : X,Y",(f32)xpos,(f32)y);
 }
 
-void fn_80368424(Obj80438C08 *arg0, s32 x, s32 y, s32 *rect) {
-void *fn_80372FA8(void);
-M2C_UNK fn_8039F0F0(void *, ...);
+void HyDebugViewer_DrawPerformancePage(HyDebugViewer *arg0, s32 x, s32 y, s32 *rect) {
+void *HySystem_GetPerfInfo(void);
+M2C_UNK IzDbgPrint(void *, ...);
 extern u32 lbl_805709D0;
 s32 h = arg0->f204;
 s32 width = h*24;
@@ -679,20 +679,20 @@ s32 height = h*4;
 s32 indent, offset;
 T_fn_80368424_info *info;
 rect[0]=x; rect[1]=y; rect[2]=width; rect[3]=height;
-info=(void *)fn_80372FA8();
+info=(void *)HySystem_GetPerfInfo();
 offset=arg0->f204*4;
-fn_8039F0F0("[ Performance ]",(f32)x,(f32)y);
+IzDbgPrint("[ Performance ]",(f32)x,(f32)y);
 indent=x+offset;
 y+=arg0->f204;
-fn_8039F0F0("INFO   : %6d [us]",(f32)indent,(f32)y,lbl_805709D0);
+IzDbgPrint("INFO   : %6d [us]",(f32)indent,(f32)y,lbl_805709D0);
 y+=arg0->f204;
-fn_8039F0F0("CPU    : %6d [us]",(f32)indent,(f32)y,info->f0);
+IzDbgPrint("CPU    : %6d [us]",(f32)indent,(f32)y,info->f0);
 y+=arg0->f204;
-fn_8039F0F0("RENDER : %6d [us]",(f32)indent,(f32)y,info->f18);
+IzDbgPrint("RENDER : %6d [us]",(f32)indent,(f32)y,info->f18);
 }
-void fn_8036858C(Obj80438C08 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    void *fn_80372FA8(void);
-    M2C_UNK fn_8039F0F0(void *, ...);
+void HyDebugViewer_DrawDrawBufferPage(HyDebugViewer *arg0, s32 arg1, s32 arg2, s32 *arg3) {
+    void *HySystem_GetPerfInfo(void);
+    M2C_UNK IzDbgPrint(void *, ...);
     s32 scale;
 
     scale = arg0->f204;
@@ -700,13 +700,13 @@ void fn_8036858C(Obj80438C08 *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     arg3[1] = arg2;
     arg3[2] = scale * 0x2F;
     arg3[3] = scale * 6;
-    fn_80372FA8();
-    fn_8039F0F0("[ Draw Buffer ]  Current     Peak      Max", (f32)arg1, (f32)arg2);
+    HySystem_GetPerfInfo();
+    IzDbgPrint("[ Draw Buffer ]  Current     Peak      Max", (f32)arg1, (f32)arg2);
 }
 
-void fn_80368624(Obj80438C08 *arg0, s32 x, s32 y, s32 *rect) {
-    void *fn_80372FA8(void);
-    M2C_UNK fn_8039F0F0(void *, ...);
+void HyDebugViewer_DrawTextureManagePage(HyDebugViewer *arg0, s32 x, s32 y, s32 *rect) {
+    void *HySystem_GetPerfInfo(void);
+    M2C_UNK IzDbgPrint(void *, ...);
     s32 h;
     int x2;
     T_fn_80368624_info *info;
@@ -716,34 +716,34 @@ void fn_80368624(Obj80438C08 *arg0, s32 x, s32 y, s32 *rect) {
     rect[1] = y;
     rect[2] = h * 25;
     rect[3] = h * 8;
-    info = fn_80372FA8();
+    info = HySystem_GetPerfInfo();
     h = arg0->f204;
     x2 = h * 4;
-    fn_8039F0F0("[   Texture Manage  ]", (f32)x, (f32)y, h);
+    IzDbgPrint("[   Texture Manage  ]", (f32)x, (f32)y, h);
     x2 = x + x2;
     y += arg0->f204;
-    fn_8039F0F0("FreeMax   : %9d", (f32)x2, (f32)y, info->f84);
+    IzDbgPrint("FreeMax   : %9d", (f32)x2, (f32)y, info->f84);
     y += arg0->f204;
-    fn_8039F0F0("FreeTotal : %9d", (f32)x2, (f32)y, info->f80);
+    IzDbgPrint("FreeTotal : %9d", (f32)x2, (f32)y, info->f80);
     y += arg0->f204;
-    fn_8039F0F0("FreeMAX   : %9d", (f32)x2, (f32)y, info->f7C);
+    IzDbgPrint("FreeMAX   : %9d", (f32)x2, (f32)y, info->f7C);
     y += arg0->f204;
-    fn_8039F0F0("Texture count : %9d", (f32)x, (f32)y, info->f88);
+    IzDbgPrint("Texture count : %9d", (f32)x, (f32)y, info->f88);
     y += arg0->f204;
-    fn_8039F0F0("Auto Reload   : %9s", (f32)x, (f32)y, info->f94 ? "Enable" : "Disable");
+    IzDbgPrint("Auto Reload   : %9s", (f32)x, (f32)y, info->f94 ? "Enable" : "Disable");
     y += arg0->f204;
-    fn_8039F0F0("LoadCount/Frm : %9d", (f32)x, (f32)y, info->f8C);
+    IzDbgPrint("LoadCount/Frm : %9d", (f32)x, (f32)y, info->f8C);
     y += arg0->f204;
-    fn_8039F0F0("LoadSize/Frm  : %9d", (f32)x, (f32)y, info->f90);
+    IzDbgPrint("LoadSize/Frm  : %9d", (f32)x, (f32)y, info->f90);
 }
 
-void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
+void HyDebugViewer_DrawTextureInfoPage(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
 
     /* only this function uses them: function-local statics (their stores don't alias arg0's) */
     static s32 lbl_805709D4;
     static s32 lbl_805709D8;
-    s32 fn_80370F34(void);
-    void fn_80369160();
+    s32 HyTexSystem_GetUnitCount(void);
+    void HyDebugViewer_DrawTexture();
     u32 info[10];
     s32 count;
     s32 cx;
@@ -751,16 +751,16 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     s32 v;
     f32 f;
     s32 reset;
-    Obj80438C08 *self = (Obj80438C08 *)arg0;
-#define PRINT ((void (*)(f32, f32, const char *, ...))fn_8039F0F0)
+    HyDebugViewer *self = (HyDebugViewer *)arg0;
+#define PRINT ((void (*)(f32, f32, const char *, ...))IzDbgPrint)
 
     count = self->f204;
     arg3[0] = arg1;
     arg3[1] = arg2;
     arg3[2] = count * 0x1D;
     arg3[3] = count * 0x18;
-    fn_80370F34();
-    if (fn_80367D90(arg0, (s32 *) info, self->f214) != 0) {
+    HyTexSystem_GetUnitCount();
+    if (HyDebugViewer_GetTextureInfo(arg0, (s32 *) info, self->f214) != 0) {
         if (!(self->f1F4->f48 & 0x440)) {
             if (self->f1F4->f50 & 0x200020) {
                 self->f21C = (self->f21C == 0);
@@ -834,9 +834,9 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
         arg2 += self->f204;
         PRINT((f32) cx, (f32) arg2, "Trans  : %s", self->f21C != 0 ? "True" : "False");
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Blend  : %s", fn_80367B64(self->f224));
+        PRINT((f32) cx, (f32) arg2, "Blend  : %s", HyDebugViewer_BlendName(self->f224));
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Filter : %s", fn_80367C1C(self->f220));
+        PRINT((f32) cx, (f32) arg2, "Filter : %s", HyDebugViewer_FilterName(self->f220));
         arg2 += self->f204;
         PRINT((f32) cx, (f32) arg2, "Scale  : %5.2f", self->f218);
         arg2 += self->f204;
@@ -844,38 +844,38 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
         arg2 += self->f204;
         PRINT((f32) cx, (f32) arg2, "Value  : %-16x", info[6]);
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Color  : %-16s", fn_803678B0(info[6]));
+        PRINT((f32) cx, (f32) arg2, "Color  : %-16s", HyDebugViewer_ColorFormatName(info[6]));
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Pixel  : %-16s", fn_8036799C(info[6]));
+        PRINT((f32) cx, (f32) arg2, "Pixel  : %-16s", HyDebugViewer_PixelFormatName(info[6]));
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Order  : %-16s", fn_80367A20(info[6]));
+        PRINT((f32) cx, (f32) arg2, "Order  : %-16s", HyDebugViewer_OrderName(info[6]));
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Buffer : %-16s", fn_80367AA4(info[6]));
+        PRINT((f32) cx, (f32) arg2, "Buffer : %-16s", HyDebugViewer_BufferName(info[6]));
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Special: %-16s", fn_80367AE4(info[6]));
+        PRINT((f32) cx, (f32) arg2, "Special: %-16s", HyDebugViewer_SpecialName(info[6]));
         arg2 += self->f204;
         PRINT((f32) arg1, (f32) arg2, "[ SVR Format ]");
         arg2 += self->f204;
         PRINT((f32) cx, (f32) arg2, "Value  : %-16x", info[7]);
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Color  : %-16s", ((void *(*)(u32))fn_80367B4C)(info[7]));
+        PRINT((f32) cx, (f32) arg2, "Color  : %-16s", ((void *(*)(u32))HyDebugViewer_SvrColorName)(info[7]));
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Type   : %-16s", ((void *(*)(u32))fn_80367B58)(info[7]));
+        PRINT((f32) cx, (f32) arg2, "Type   : %-16s", ((void *(*)(u32))HyDebugViewer_SvrTypeName)(info[7]));
         arg2 += self->f204;
         PRINT((f32) cx, (f32) arg2, "Mipmap : %s", (info[7] >> 8) & 1 ? "True" : "False");
         arg2 += self->f204;
         PRINT((f32) arg1, (f32) arg2, "[ Other Info ]");
         arg2 += self->f204;
-        PRINT((f32) cx, (f32) arg2, "Resident : %-14s", fn_80367C70(info[8]));
-        fn_80369160(arg0, arg3[0] + arg3[2] + 0xA, arg3[1], lbl_805709D4, lbl_805709D8, info);
+        PRINT((f32) cx, (f32) arg2, "Resident : %-14s", HyDebugViewer_ResidentName(info[8]));
+        HyDebugViewer_DrawTexture(arg0, arg3[0] + arg3[2] + 0xA, arg3[1], lbl_805709D4, lbl_805709D8, info);
     }
 #undef PRINT
 }
 
-void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036888C_info *arg5) {
- f32 fn_80381588(u32);
- f32 fn_80381560(s32);
- void fn_80362BB0(void*);
+void HyDebugViewer_DrawTexture(HyDebugViewer *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036888C_info *arg5) {
+ f32 IzUtoF(u32);
+ f32 IzItoF(s32);
+ void HyEnv_CommitAttr(void*);
  void fn_803629C0(void*,s32);
  void fn_80362428(void*,s32,s32);
  
@@ -886,8 +886,8 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036
  s32 mode,flags;
  s32 savedMode;
  T_fn_80369160_state *state;
- width=arg0->f218*fn_80381588(arg5->fC);
- height=arg0->f218*fn_80381588(arg5->f10);
+ width=arg0->f218*IzUtoF(arg5->fC);
+ height=arg0->f218*IzUtoF(arg5->f10);
  w=(s32)(width>=256.0f?256.0f:width);
  h=(s32)(height>=256.0f?256.0f:height);
  if(arg3<0) arg3=0;
@@ -895,10 +895,10 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036
  if((f32)(arg3+w)>=width) arg3=width-(f32)w;
  if((f32)(arg4+h)>=height) arg4=height-(f32)h;
  v[0].x=arg1;v[0].y=arg2;v[3].x=v[0].x+w;v[3].y=v[0].y+h;
- v[0].u=fn_80381560(arg3)/width;
- v[0].v=fn_80381560(arg4)/height;
- v[3].u=fn_80381560(arg3+w)/width;
- v[3].v=fn_80381560(arg4+h)/height;
+ v[0].u=IzItoF(arg3)/width;
+ v[0].v=IzItoF(arg4)/height;
+ v[3].u=IzItoF(arg3+w)/width;
+ v[3].v=IzItoF(arg4+h)/height;
  v[1].u=v[0].u;v[2].u=v[3].u;v[1].v=v[3].v;v[2].v=v[0].v;
  v[1].x=v[0].x;v[2].x=v[3].x;v[1].y=v[3].y;v[2].y=v[0].y;
  v[0].z=v[1].z=v[2].z=v[3].z=-1.0f;
@@ -906,38 +906,38 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036
  state=arg0->f120;
  savedMode=state->f4C;savedFlags=state->f4D&7;
  mode=arg0->f224;
- fn_80362BB0(arg0);
+ HyEnv_CommitAttr(arg0);
  arg0->f120->f4C=mode;
  flags=arg0->f220;
- fn_80362BB0(arg0);
+ HyEnv_CommitAttr(arg0);
  state=arg0->f120;
  state->f4D&=0xF8;
  state->f4D_b.mode=flags;
  fn_803629C0(arg0,arg5->f24);
  fn_80362428(v,4,arg0->f21C);
- fn_80362BB0(arg0);
+ HyEnv_CommitAttr(arg0);
  arg0->f120->f4C=savedMode;
- fn_80362BB0(arg0);
+ HyEnv_CommitAttr(arg0);
  state=arg0->f120;
  state->f4D&=0xF8;
  state->f4D_b.mode=savedFlags;
 }
 
-s32 fn_80369468(Obj80438C08 *arg0) {
-    void fn_80360E08(void);
-    void fn_80360E0C(void);
-    s32 fn_80360E10(void);
-    void fn_80360E14(s32);
-    void fn_80360E18(s32);
-    void fn_80360E3C(void);
-    void fn_80360EA0(void);
-    s32 fn_80367E34(Obj80438C08 *);
-    void fn_80368114(Obj80438C08 *, s32, s32, s32 *);
-    void fn_80368624(Obj80438C08 *, s32, s32, s32 *);
-    void fn_8036888C(void *, s32, s32, s32 *);
-    M2C_UNK fn_8039F0F0(void *, ...);
-    extern s32 lbl_805709A0;
-    extern struct Obj *lbl_805709BC;
+s32 HyDebugViewer_Draw(HyDebugViewer *arg0) {
+    void HyDbgPrint_Disable(void);
+    void HyDbgPrint_Enable(void);
+    s32 HyDbgPrint_IsEnabled(void);
+    void HyDbgPrint_SetColor(s32);
+    void HyDbgPrint_SetSize(s32);
+    void HyDbgPrint_Push(void);
+    void HyDbgPrint_Pop(void);
+    s32 HyDebugViewer_ReadStick(HyDebugViewer *);
+    void HyDebugViewer_DrawKeyPage(HyDebugViewer *, s32, s32, s32 *);
+    void HyDebugViewer_DrawTextureManagePage(HyDebugViewer *, s32, s32, s32 *);
+    void HyDebugViewer_DrawTextureInfoPage(void *, s32, s32, s32 *);
+    M2C_UNK IzDbgPrint(void *, ...);
+    extern s32 gHyCurrentEnv;
+    extern struct Obj *gHyDebugViewerScreen;
     s32 rect[4];
     s32 mode;
     s32 saved;
@@ -950,133 +950,133 @@ s32 fn_80369468(Obj80438C08 *arg0) {
         arg0->f1F8 = arg0->f1F8 == 0;
     }
     if (arg0->f1F8 != 0) {
-        fn_80367E34(arg0);
-        saved = lbl_805709A0;
-        lbl_805709A0 = (s32)arg0;
-        mode = fn_80360E10();
-        fn_80360E0C();
-        fn_80360E3C();
-        fn_80360E18(arg0->f204);
-        fn_80360E14(arg0->f208);
+        HyDebugViewer_ReadStick(arg0);
+        saved = gHyCurrentEnv;
+        gHyCurrentEnv = (s32)arg0;
+        mode = HyDbgPrint_IsEnabled();
+        HyDbgPrint_Enable();
+        HyDbgPrint_Push();
+        HyDbgPrint_SetSize(arg0->f204);
+        HyDbgPrint_SetColor(arg0->f208);
         x = arg0->f1FC;
         y = arg0->f200;
-        fn_8039F0F0("[ Page ] %2d / %2d", arg0->f210 + 1, 5, (f32)x, (f32)y);
+        IzDbgPrint("[ Page ] %2d / %2d", arg0->f210 + 1, 5, (f32)x, (f32)y);
         top = y + arg0->f204;
         switch (arg0->f210) {
-        case 0: fn_80368114(arg0, x, top, rect); break;
-        case 1: fn_80368424(arg0, x, top, rect); break;
-        case 2: fn_8036858C(arg0, x, top, rect); break;
-        case 3: fn_80368624(arg0, x, top, rect); break;
-        case 4: fn_8036888C(arg0, x, top, rect); break;
+        case 0: HyDebugViewer_DrawKeyPage(arg0, x, top, rect); break;
+        case 1: HyDebugViewer_DrawPerformancePage(arg0, x, top, rect); break;
+        case 2: HyDebugViewer_DrawDrawBufferPage(arg0, x, top, rect); break;
+        case 3: HyDebugViewer_DrawTextureManagePage(arg0, x, top, rect); break;
+        case 4: HyDebugViewer_DrawTextureInfoPage(arg0, x, top, rect); break;
         }
         rect[1] = arg0->f200;
         rect[3] += arg0->f204;
-        fn_803680E0(arg0, rect);
-        fn_80360EA0();
-        if (mode != 0) fn_80360E0C();
-        else fn_80360E08();
-        arg0->f28 = lbl_805709BC;
+        HyDebugViewer_DrawBackground(arg0, rect);
+        HyDbgPrint_Pop();
+        if (mode != 0) HyDbgPrint_Enable();
+        else HyDbgPrint_Disable();
+        arg0->f28 = gHyDebugViewerScreen;
         ((struct DrawObj *)arg0)->draw(1);
-        lbl_805709A0 = saved;
+        gHyCurrentEnv = saved;
     }
     return 1;
 }
 
-s32 fn_8036965C(Obj80438C08 *arg0) {
+s32 HyDebugViewer_IsValid(HyDebugViewer *arg0) {
     s32 flag;
 
     flag = arg0->f4 & 0x40000000;
     return !flag;
 }
 
-void fn_80369670(void) {
-    M2C_UNK fn_8039BB6C(M2C_UNK);
-    fn_8039BB6C(0);
+void HyLight_DisableAll(void) {
+    M2C_UNK IzLight_EnableAll(M2C_UNK);
+    IzLight_EnableAll(0);
 }
 
-s32 fn_80369678(void) {
-    fn_80369670();
+s32 HyLight_InitSystem(void) {
+    HyLight_DisableAll();
     return 1;
 }
 
-void *fn_8036981C(Obj80438A40 *arg0, s32 arg1);
+void *HyLight_dtor(HyBase *arg0, s32 arg1);
 void fn_80369898(void);
 void fn_8036989C(void);
-void fn_8035F48C();
-void fn_8035DF74();
-void fn_8035DF6C();
-void *lbl_80438C20[8] = { 0, 0, (void *)fn_8036981C, (void *)fn_80369898, (void *)fn_8036989C, (void *)fn_8035F48C, (void *)fn_8035DF74, (void *)fn_8035DF6C };
+void HyBase_Release();
+void HyBase_GetType();
+void HyBase_GetSubType();
+void *HyLight_vtbl[8] = { 0, 0, (void *)HyLight_dtor, (void *)fn_80369898, (void *)fn_8036989C, (void *)HyBase_Release, (void *)HyBase_GetType, (void *)HyBase_GetSubType };
 
-s32 fn_8036969C(void) {
+s32 HyLight_ExitSystem(void) {
     return 1;
 }
 
-void *fn_803696A4(Obj80438C20 *arg0) {
-    Obj80438C20 *self = arg0;
-    M2C_UNK fn_8035F2E4(void *, s32);
-    void fn_803698A0(void *, u8 *);
+void *HyLight_ctor(HyLight *arg0) {
+    HyLight *self = arg0;
+    M2C_UNK HyBase_ctor(void *, s32);
+    void HyLight_Init(void *, u8 *);
 
-    fn_8035F2E4(arg0, 0);
-    arg0->f10 = (u8 *)lbl_80438C20;
-    fn_803698A0(arg0, (u8 *)lbl_80438C20);
+    HyBase_ctor(arg0, 0);
+    arg0->f10 = (u8 *)HyLight_vtbl;
+    HyLight_Init(arg0, (u8 *)HyLight_vtbl);
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
     arg0->f1C = 0;
     /* hack: the volatile read makes the target reload the flags word after the 0x1C store (`|=` reuses the
        earlier load, 4 bytes shorter) */
-    arg0->f4 = (s32) (((volatile Obj80438C20 *)arg0)->f4 | 0x20000000);
+    arg0->f4 = (s32) (((volatile HyLight *)arg0)->f4 | 0x20000000);
     return arg0;
 }
 
 #pragma global_optimizer off /* needed for the target's code (pmin-verified) */
-void *fn_80369714(Obj80438C20 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8035F2E4(void *, s32);
-    void fn_803698A0(void *, u8 *);
+void *HyLight_ctor2(HyLight *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK HyBase_ctor(void *, s32);
+    void HyLight_Init(void *, u8 *);
     s32 fn_80387FCC(void *, s32);
     s32 fn_80388290(void *);
-    void fn_80369D3C(void *, s32);
-    M2C_UNK fn_8036A57C(s32, s32);
+    void HyLight_SetType(void *, s32);
+    M2C_UNK HyError(s32, s32);
     s32 state;
 
-    fn_8035F2E4(arg0, arg1);
-    arg0->f10 = (u8 *)lbl_80438C20;
-    fn_803698A0(arg0, (u8 *)lbl_80438C20);
+    HyBase_ctor(arg0, arg1);
+    arg0->f10 = (u8 *)HyLight_vtbl;
+    HyLight_Init(arg0, (u8 *)HyLight_vtbl);
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
     if (fn_80387FCC(&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
-        fn_8036A57C(3, 0x4D);
+        HyError(3, 0x4D);
         return arg0;
     }
     state = fn_80388290(&arg0->f3C);
     if (state == 3) {
-        fn_80369D3C(arg0, 2);
+        HyLight_SetType(arg0, 2);
     } else if (state == 4) {
-        fn_80369D3C(arg0, 4);
+        HyLight_SetType(arg0, 4);
     }
     if (state == 4 && arg2 == 6) {
-        fn_80369D3C(arg0, arg2);
+        HyLight_SetType(arg0, arg2);
     }
     arg0->f1C = 0;
     arg0->f4 |= 0x20000000;
     return arg0;
 }
 #pragma global_optimizer reset
-void *fn_8036981C(Obj80438A40 *arg0, s32 arg1) {
+void *HyLight_dtor(HyBase *arg0, s32 arg1) {
     M2C_UNK fn_803880F0(void *);
-    M2C_UNK fn_8035F3D4(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK HyBase_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        arg0->f10 = (u8 *)lbl_80438C20;
+        arg0->f10 = (u8 *)HyLight_vtbl;
         if (((s32)arg0->f4) & 0x20000000) {
             fn_803880F0(&arg0->f3C);
         }
-        fn_8035F3D4(arg0, 0);
+        HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -1090,31 +1090,31 @@ void fn_8036989C(void) {
 
 }
 
-void fn_803698A0(void *arg0, u8 *arg1);
+void HyLight_Init(void *arg0, u8 *arg1);
 
-void fn_80369D3C(void *arg0, s32 arg1);
+void HyLight_SetType(void *arg0, s32 arg1);
 
-M2C_UNK fn_8035F3D4(void *, s32);
+M2C_UNK HyBase_dtor(void *, s32);
 
-void * fn_8036E988(void *arg0);
+void * HyScreen_ctor(void *arg0);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-s32 fn_80370F34(void);
+s32 HyTexSystem_GetUnitCount(void);
 
-s32 fn_80370F80(s32 arg0);
+s32 HyTexSystem_GetUnit(s32 arg0);
 
-void * fn_80372FA8(void);
+void * HySystem_GetPerfInfo(void);
 
-s32 fn_80374F9C(const s32 *arg0);
+s32 HyTexUnit_GetFormat(const s32 *arg0);
 
-s32 fn_80374FE0(void *arg0);
+s32 HyTexUnit_GetSize(void *arg0);
 
-f32 fn_80381560(s32 arg0);
+f32 IzItoF(s32 arg0);
 
-f32 fn_80381588(u32 arg0);
+f32 IzUtoF(u32 arg0);
 
-u64 fn_80382C50(void);
+u64 IzGetTime(void);
 
-u64 fn_80382C54(u64 arg0);
+u64 IzTicksToMicroseconds(u64 arg0);
 

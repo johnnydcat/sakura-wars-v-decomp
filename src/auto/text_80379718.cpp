@@ -28,7 +28,7 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 typedef struct Str803DA0B8 { char s0[0x3]; char s3[0xA]; char sD[0x2]; char sF[0x11]; } Str803DA0B8; /* lbl_803DA0B8: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-/* S80379844: first parameter of fn_80379844 */
+/* S80379844: first parameter of IzBitReader_dtor */
 #define S80379844_MEMBERS \
     u8 p0[0x4]; \
     u8 f4[0x44]; \
@@ -36,19 +36,19 @@ typedef struct Str803DA0B8 { char s0[0x3]; char s3[0xA]; char sD[0x2]; char sF[0
     u8 p4C[0x8]; \
     s32 f54;
 typedef struct S80379844 { S80379844_MEMBERS } S80379844;
-/* S80379958: first parameter of fn_80379958 */
+/* S80379958: first parameter of IzBitReader_ReadBit */
 #define S80379958_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C; \
     u8 p40[0x4]; \
     u32 f44;
 typedef struct S80379958 { S80379958_MEMBERS } S80379958;
-/* S80379B44: first parameter of fn_80379B44, fn_80379B54 (merged) */
+/* S80379B44: first parameter of IzRingBuffer_SetFillFunc, IzRingBuffer_GetFillFunc (merged) */
 #define S80379B44_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
 typedef struct S80379B44 { S80379B44_MEMBERS } S80379B44;
-/* S80379B4C: first parameter of fn_80379B4C, fn_80379B5C (merged) */
+/* S80379B4C: first parameter of IzRingBuffer_SetFillArg, IzRingBuffer_GetFillArg (merged) */
 #define S80379B4C_MEMBERS \
     u8 p0[0x20]; \
     s32 f20;
@@ -58,7 +58,7 @@ typedef struct S80379B4C { S80379B4C_MEMBERS } S80379B4C;
     u8 p0[0x24]; \
     s32 f24;
 typedef struct S80379B64 { S80379B64_MEMBERS } S80379B64;
-/* Obj80439408: vtable lbl_80439408 (auto/text_80379718.c); ctor/dtor fn_80379AF8 */
+/* IzRingBuffer: vtable IzRingBuffer_vtbl (auto/text_80379718.c); ctor/dtor IzRingBuffer_ctor */
 #define Obj80439408_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -72,7 +72,7 @@ typedef struct S80379B64 { S80379B64_MEMBERS } S80379B64;
     s32 f24; \
     s32 f28; \
     s32 f2C;
-typedef struct Obj80439408 { Obj80439408_MEMBERS } Obj80439408;
+typedef struct IzRingBuffer { Obj80439408_MEMBERS } IzRingBuffer;
 /* pointee structs (pointer analysis, s58) */
 
 typedef struct ChainOwner {
@@ -93,14 +93,14 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 typedef struct { s32 id; const char *name; } ErrName80379;
 
-extern u8 lbl_80439320[];
+extern u8 HyTexCapture_vtbl[];
 
-void *fn_80379718(void *arg0, void *arg1) {
-    void fn_80379AF8(Obj80439408 *);
+void *IzBitReader_ctor(void *arg0, void *arg1) {
+    void IzRingBuffer_ctor(IzRingBuffer *);
     s32 fn_80379B64(S80379B64 *);
     struct Inner {
         s32 unk0[4];
@@ -134,7 +134,7 @@ void *fn_80379718(void *arg0, void *arg1) {
     struct Inner *src = (Inner *)arg1;
     s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0, eight, zero;
 
-    fn_80379AF8((Obj80439408 *)&self->inner);
+    IzRingBuffer_ctor((IzRingBuffer *)&self->inner);
     v0 = src->unk0[0];
     v1 = src->unk0[1];
     v2 = src->unk0[2];
@@ -173,42 +173,42 @@ void *fn_80379718(void *arg0, void *arg1) {
     return arg0;
 }
 
-void *fn_803797E4(Obj803DF4E0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803DF4E0[];
+void *IzRingBuffer_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_80379844(S80379844 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D82C(s32);
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803DF4E0[];
+M2C_UNK IzBitReader_dtor(S80379844 *arg0, s32 arg1) {
+    M2C_UNK GnkDeleteArray(s32);
+    M2C_UNK GnkDelete(void *);
+    extern u8 IzBase_vtbl[];
     Obj803DF4E0 *base;
 
     if (arg0 != NULL) {
         if (arg0->f48 != 0 && arg0->f54 != 0) {
-            fn_8000D82C(arg0->f48);
+            GnkDeleteArray(arg0->f48);
             arg0->f48 = 0;
         }
         base = (Obj803DF4E0 *)(arg0->f4);
         if (base != NULL) {
             if (base != NULL) {
-                base->f10 = lbl_803DF4E0;
+                base->f10 = IzBase_vtbl;
                 base->f0 = 0x44414544;
             }
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return (M2C_UNK) arg0;
@@ -218,22 +218,22 @@ void fn_803798E0(s32 *arg0) {
     *arg0 = 1;
 }
 
-u32 fn_803798EC(u8 *arg0) {
-    s32 fn_80379B5C(S80379B4C *);
-    s32 fn_80379B54(S80379B44 *);
+u32 IzBitReader_FetchByte(u8 *arg0) {
+    s32 IzRingBuffer_GetFillArg(S80379B4C *);
+    s32 IzRingBuffer_GetFillFunc(S80379B44 *);
     void fn_803798E0(s32 *);
     s32 sp8;
     s32 temp_r31;
 
-    temp_r31 = fn_80379B5C((S80379B4C *)(arg0 + 4));
-    if (((s32 (*)(s32 *, s32))fn_80379B54((S80379B44 *)(arg0 + 4)))(&sp8, temp_r31) == 0) {
+    temp_r31 = IzRingBuffer_GetFillArg((S80379B4C *)(arg0 + 4));
+    if (((s32 (*)(s32 *, s32))IzRingBuffer_GetFillFunc((S80379B44 *)(arg0 + 4)))(&sp8, temp_r31) == 0) {
         fn_803798E0((s32 *)arg0);
     }
     return sp8;
 }
 
-s32 fn_80379958(S80379958 *arg0) {
-    u32 fn_803798EC(u8 *arg0);
+s32 IzBitReader_ReadBit(S80379958 *arg0) {
+    u32 IzBitReader_FetchByte(u8 *arg0);
     s32 temp_r4;
     u32 temp_r3;
 
@@ -243,24 +243,24 @@ s32 fn_80379958(S80379958 *arg0) {
         return ((u32) arg0->f44 >> temp_r4) & 1;
     }
     arg0->f3C = 7;
-    temp_r3 = fn_803798EC((unsigned char *)arg0);
+    temp_r3 = IzBitReader_FetchByte((unsigned char *)arg0);
     arg0->f44 = temp_r3;
     return (temp_r3 >> 7U) & 1;
 }
 
-s32 fn_803799B4(S80379958 *arg0) {
-    s32 fn_80379958(S80379958 *);
+s32 IzBitReader_Read32(S80379958 *arg0) {
+    s32 IzBitReader_ReadBit(S80379958 *);
     s32 var_r31;
     u32 i;
 
     var_r31 = 0;
     for (i = 0; i < 32; i++) {
-        var_r31 |= fn_80379958(arg0) << i;
+        var_r31 |= IzBitReader_ReadBit(arg0) << i;
     }
     return var_r31;
 }
 
-s32 fn_80379A14(s32 *arg0, s32 *arg1) {
+s32 IzBitReader_MemFill(s32 *arg0, s32 *arg1) {
     u8 *data = (u8 *)arg1[0];
     *arg0 = data[arg1[1]];
     arg1[1]++;
@@ -268,12 +268,12 @@ s32 fn_80379A14(s32 *arg0, s32 *arg1) {
 }
 
 void fn_80379A38(s32 *arg0, s32 arg1) {
-    extern u8 lbl_803DF4E0[];
-    void fn_80379AF8(Obj80439408 *);
-    void fn_80379B44(S80379B44 *, s32);
-    void fn_80379B4C(S80379B4C *, s32);
-    void *fn_80379718(void *, void *);
-    M2C_UNK fn_80379844(S80379844 *, s32);
+    extern u8 IzBase_vtbl[];
+    void IzRingBuffer_ctor(IzRingBuffer *);
+    void IzRingBuffer_SetFillFunc(S80379B44 *, s32);
+    void IzRingBuffer_SetFillArg(S80379B4C *, s32);
+    void *IzBitReader_ctor(void *, void *);
+    M2C_UNK IzBitReader_dtor(S80379844 *, s32);
     s32 sp8[2];
     u8 sp10[0x38];
     u8 sp48[0x60];
@@ -281,29 +281,29 @@ void fn_80379A38(s32 *arg0, s32 arg1) {
 
     sp8[0] = arg1;
     sp8[1] = 0;
-    fn_80379AF8((Obj80439408 *)sp10);
-    fn_80379B44((S80379B44 *)sp10, (s32)fn_80379A14);
-    fn_80379B4C((S80379B4C *)sp10, (s32)sp8);
-    fn_80379718(sp48, sp10);
-    arg0[0] = fn_803799B4((S80379958 *)sp48);
-    arg0[1] = fn_803799B4((S80379958 *)sp48);
-    arg0[2] = fn_803799B4((S80379958 *)sp48);
-    arg0[3] = fn_803799B4((S80379958 *)sp48);
-    fn_80379844((S80379844 *)sp48, -1);
+    IzRingBuffer_ctor((IzRingBuffer *)sp10);
+    IzRingBuffer_SetFillFunc((S80379B44 *)sp10, (s32)IzBitReader_MemFill);
+    IzRingBuffer_SetFillArg((S80379B4C *)sp10, (s32)sp8);
+    IzBitReader_ctor(sp48, sp10);
+    arg0[0] = IzBitReader_Read32((S80379958 *)sp48);
+    arg0[1] = IzBitReader_Read32((S80379958 *)sp48);
+    arg0[2] = IzBitReader_Read32((S80379958 *)sp48);
+    arg0[3] = IzBitReader_Read32((S80379958 *)sp48);
+    IzBitReader_dtor((S80379844 *)sp48, -1);
     obj = (Obj803DF4E0 *)sp10;
     if (obj != NULL) {
-        obj->f10 = lbl_803DF4E0;
+        obj->f10 = IzBase_vtbl;
         obj->f0 = 0x44414544;
     }
 }
 
-void fn_80379AF8(Obj80439408 *arg0) {
-    extern void *lbl_80439408[4];
+void IzRingBuffer_ctor(IzRingBuffer *arg0) {
+    extern void *IzRingBuffer_vtbl[4];
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = ((u8 *)lbl_80439408);
+    arg0->f10 = ((u8 *)IzRingBuffer_vtbl);
     arg0->f14 = 0;
     arg0->f18 = 0;
     arg0->f1C = 0;
@@ -313,19 +313,19 @@ void fn_80379AF8(Obj80439408 *arg0) {
     arg0->f28 = 0;
 }
 
-void fn_80379B44(S80379B44 *arg0, s32 arg1) {
+void IzRingBuffer_SetFillFunc(S80379B44 *arg0, s32 arg1) {
     arg0->f18 = arg1;
 }
 
-void fn_80379B4C(S80379B4C *arg0, s32 arg1) {
+void IzRingBuffer_SetFillArg(S80379B4C *arg0, s32 arg1) {
     arg0->f20 = arg1;
 }
 
-s32 fn_80379B54(S80379B44 *arg0) {
+s32 IzRingBuffer_GetFillFunc(S80379B44 *arg0) {
     return arg0->f18;
 }
 
-s32 fn_80379B5C(S80379B4C *arg0) {
+s32 IzRingBuffer_GetFillArg(S80379B4C *arg0) {
     return arg0->f20;
 }
 
@@ -337,35 +337,35 @@ s32 fn_80379B6C(void) {
     return 0;
 }
 
-void fn_80379B74(s32 arg0) {
-    extern s32 lbl_80510670[4];
-    lbl_80510670[2] = arg0;
+void IzSetLogLevel(s32 arg0) {
+    extern s32 gIzLog[4];
+    gIzLog[2] = arg0;
 }
 
-void fn_80379B84(s32 arg0) {
-    extern s32 lbl_80510670[];
-    lbl_80510670[0] = arg0;
+void IzSetLogFlags(s32 arg0) {
+    extern s32 gIzLog[];
+    gIzLog[0] = arg0;
 }
 
-void fn_80379B90(s32 arg0) {
-    extern s32 lbl_80510670[];
+void IzSetLogCallback(s32 arg0) {
+    extern s32 gIzLog[];
 
-    lbl_80510670[1] = arg0;
+    gIzLog[1] = arg0;
 }
 
-void fn_80379BA0(s32 arg0) {
-    extern s32 lbl_80510670[];
+void IzOutput(s32 arg0) {
+    extern s32 gIzLog[];
     void (*func)(s32);
 
-    if (lbl_80510670[0] & 0x10) {
-        func = (void (*)(s32)) lbl_80510670[1];
+    if (gIzLog[0] & 0x10) {
+        func = (void (*)(s32)) gIzLog[1];
         if (func != NULL) {
             func(arg0);
         }
     }
 }
 
-void fn_80379BCC(char *arg0, s32 arg1) {
+void IzGetErrorCodeText(char *arg0, s32 arg1) {
     M2C_UNK strcat(char *, const char *);
     M2C_UNK sprintf(char *, const char *, ...);
     M2C_UNK strcpy(void *, s32);
@@ -383,71 +383,71 @@ void fn_80379BCC(char *arg0, s32 arg1) {
     sprintf(arg0, lbl_803DA0B8.s3, arg1);
 }
 
-M2C_UNK fn_80379C6C(void *fmt, ...) {
+M2C_UNK IzPrint(void *fmt, ...) {
     M2C_UNK vsprintf(char *, void *, va_list);
     va_list ap;
     char buf[0x200];
 
     __builtin_va_info(&ap);
     vsprintf(buf, fmt, ap);
-    fn_80379BA0((s32) buf);
+    IzOutput((s32) buf);
 }
 
-M2C_UNK fn_80379D08(void *fmt, ...) {
+M2C_UNK IzInfo(void *fmt, ...) {
     M2C_UNK vsprintf(char *, void *, va_list);
-    extern s32 lbl_80510670[];
+    extern s32 gIzLog[];
     extern const Str803DA0B8 lbl_803DA0B8;
     va_list ap;
     char buf[0x200];
 
-    if (lbl_80510670[2] >= 3) {
+    if (gIzLog[2] >= 3) {
         __builtin_va_info(&ap);
         vsprintf(buf, fmt, ap);
-        fn_80379BA0((s32) buf);
-        fn_80379BA0((s32) (lbl_803DA0B8.sD));
+        IzOutput((s32) buf);
+        IzOutput((s32) (lbl_803DA0B8.sD));
     }
 }
 
-M2C_UNK fn_80379DBC(void *fmt, ...) {
-    M2C_UNK vsprintf(char *, void *, va_list);
-    M2C_UNK sprintf(char *, const char *, ...);
-    s32 strlen(s32);
-    extern s32 lbl_80510670[];
-    extern const Str803DA0B8 lbl_803DA0B8;
-    va_list ap;
-    char buf[0x200];
-
-    if (lbl_80510670[2] >= 1) {
-        sprintf(buf, lbl_803DA0B8.sF, 0);
-        fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
-        __builtin_va_info(&ap);
-        vsprintf(buf, fmt, ap);
-        fn_80379BA0((s32) buf);
-        fn_80379BA0((s32) (lbl_803DA0B8.sD));
-    }
-}
-
-M2C_UNK fn_80379EB8(void *fmt, ...) {
+M2C_UNK IzError(void *fmt, ...) {
     M2C_UNK vsprintf(char *, void *, va_list);
     M2C_UNK sprintf(char *, const char *, ...);
     s32 strlen(s32);
-    extern s32 lbl_80510670[];
+    extern s32 gIzLog[];
     extern const Str803DA0B8 lbl_803DA0B8;
     va_list ap;
     char buf[0x200];
 
-    if (lbl_80510670[2] >= 2) {
+    if (gIzLog[2] >= 1) {
         sprintf(buf, lbl_803DA0B8.sF, 0);
-        fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
+        IzOutput((s32) (buf + strlen((s32) buf) - 9));
         __builtin_va_info(&ap);
         vsprintf(buf, fmt, ap);
-        fn_80379BA0((s32) buf);
-        fn_80379BA0((s32) (lbl_803DA0B8.sD));
+        IzOutput((s32) buf);
+        IzOutput((s32) (lbl_803DA0B8.sD));
     }
 }
 
-s32 fn_80379FB4(Obj80439408 *arg0, u8 *arg1, u32 arg2) {
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+M2C_UNK IzWarning(void *fmt, ...) {
+    M2C_UNK vsprintf(char *, void *, va_list);
+    M2C_UNK sprintf(char *, const char *, ...);
+    s32 strlen(s32);
+    extern s32 gIzLog[];
+    extern const Str803DA0B8 lbl_803DA0B8;
+    va_list ap;
+    char buf[0x200];
+
+    if (gIzLog[2] >= 2) {
+        sprintf(buf, lbl_803DA0B8.sF, 0);
+        IzOutput((s32) (buf + strlen((s32) buf) - 9));
+        __builtin_va_info(&ap);
+        vsprintf(buf, fmt, ap);
+        IzOutput((s32) buf);
+        IzOutput((s32) (lbl_803DA0B8.sD));
+    }
+}
+
+s32 IzRingBuffer_Read(IzRingBuffer *arg0, u8 *arg1, u32 arg2) {
+    M2C_UNK IzMemCopy(void *, void *, s32);
     u32 n;
     s32 total;
     s32 flag;
@@ -473,7 +473,7 @@ s32 fn_80379FB4(Obj80439408 *arg0, u8 *arg1, u32 arg2) {
         if (n >= arg2) {
             n = arg2;
         }
-        fn_8037EDD0(((u8 *)arg0->f14) + head, arg1 + total, n);
+        IzMemCopy(((u8 *)arg0->f14) + head, arg1 + total, n);
         total += n;
         arg2 -= n;
         arg0->f1C += n;
@@ -485,7 +485,7 @@ s32 fn_80379FB4(Obj80439408 *arg0, u8 *arg1, u32 arg2) {
     return total;
 }
 
-s32 fn_8037A088(Obj80439408 *arg0) {
+s32 IzRingBuffer_GetUsed(IzRingBuffer *arg0) {
     u32 temp_r4;
     u32 temp_r5;
 
@@ -503,7 +503,7 @@ s32 fn_8037A088(Obj80439408 *arg0) {
     return temp_r4 - temp_r5;
 }
 
-M2C_UNK fn_8037EDD0(void *arg0, void *arg1, s32 n);
+M2C_UNK IzMemCopy(void *arg0, void *arg1, s32 n);
 
 #pragma push
 
@@ -519,10 +519,10 @@ extern const ErrName80379 lbl_803DA090[5] = {
 extern const Str803DA0B8 lbl_803DA0B8 = { ": ", "Code %d: ", "\012", "00000000%x/" };
 
 #pragma force_active on
-void *lbl_80439408[4] = {
-    0, 0, &fn_803797E4, 0
+void *IzRingBuffer_vtbl[4] = {
+    0, 0, &IzRingBuffer_dtor, 0
 };  /* 0x80439408 size 0x10 */
 
-s32 lbl_80510670[4] = {0};  /* 0x80510670 */
+s32 gIzLog[4] = {0};  /* 0x80510670 */
 
 } /* extern "C" */

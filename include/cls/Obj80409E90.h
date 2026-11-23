@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ80409E90_H
 #define CLS_OBJ80409E90_H
 #include "cls/Obj803DFE00.h"
-/* Obj80409E90: vtable lbl_80409E90 (auto/text_801FE5A8.cpp); ctor/dtor fn_801FE5A8, fn_801FEBB8; alloc size 0x4/0x94; base Obj803DFE00 */
+/* Obj80409E90: vtable AdvDebug_vtbl (auto/text_801FE5A8.cpp); ctor/dtor AdvDebug_ctor, AdvDebug_dtor; alloc size 0x4/0x94; base Obj803DFE00 */
 #define Obj80409E90_MEMBERS \
     Obj803DFE00_MEMBERS \
     u8 p34[0x4]; \

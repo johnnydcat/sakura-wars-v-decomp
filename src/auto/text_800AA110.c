@@ -54,9 +54,9 @@ struct T_fn_800AA110_source { T_fn_800AA110_source_MEMBERS };
 static inline void SwapFloatAD508(f32 *p) { f32 raw=*p; f32 value=raw; u32 sw=__lwbrx(&value,0); *(u32*)p=sw; }
 static inline void SwapWordPtrAD508(u32 *p) { u32 value=*p; u32 sw=__lwbrx(&value,0); *p=sw; }
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -64,12 +64,12 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
 s32 fn_800AA110(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
  void fn_800AA45C(void*);
- s32 fn_8000D7B8(s32);
- M2C_UNK fn_8000D82C(s32);
+ s32 GnkNewArray(s32);
+ M2C_UNK GnkDeleteArray(s32);
  s32 offset;
  T_fn_800AA110_source *source;
  u32 i,v;
@@ -81,7 +81,7 @@ s32 fn_800AA110(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
  v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
  arg0->f14=v>>6;
  if(!arg0->f14)return 1;
- arg0->f18=fn_8000D7B8(arg0->f14<<7);
+ arg0->f18=GnkNewArray(arg0->f14<<7);
  if(!arg0->f18)goto error;
  v=arg1->f8;
  v=__rlwimi((v>>8)&0xFF00,v,8,24,31)|__rlwimi((v<<8)&0xFF0000,v,24,0,7);
@@ -117,18 +117,18 @@ s32 fn_800AA110(S800AA110 *arg0,const T_fn_800AA110_arg1 *arg1) {
  return 1;
  }
  error:
- if(arg0->f18){fn_8000D82C(arg0->f18);arg0->f18=0;}
+ if(arg0->f18){GnkDeleteArray(arg0->f18);arg0->f18=0;}
  arg0->f14=0;
  arg0->f4|=0x40000000;
  return 0;
 }
 void fn_800AA45C(void *arg0);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-u8 lbl_803EC1D8[];
+u8 DivCg_vtbl[];
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/S802B8B90.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S800195F0: first parameter of fn_80019614, fn_80019774, fn_80019A58; merged: S80019544 */
+/* S800195F0: first parameter of WdcError_Load, WdcError_Check, WdcError_Draw; merged: S80019544 */
 #define S800195F0_MEMBERS \
     u32 f0; \
     s32 f4; \
@@ -58,7 +58,7 @@ struct T_fn_80019C60_temp_r3_f0 { T_fn_80019C60_temp_r3_f0_MEMBERS };
 extern u8 lbl_803DFE60[0x2D80];
 extern u8 lbl_803E2BE0[0x24C0];
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -68,19 +68,19 @@ extern const s16 lbl_803B77E0[4][2];
 
 void OSReport(const char *,...);
 
-void fn_80011CAC(s32 arg0, s32 arg1);
+void GnkMsPauseVoice(s32 arg0, s32 arg1);
 
-void fn_80011EB8(s32 arg0);
+void GnkMsResumeBGM(s32 arg0);
 
-void fn_80011ED4(s32 arg0);
+void GnkMsPauseBGM(s32 arg0);
 
-s32 fn_80011EF0(s32 arg0);
+s32 GnkMsIsBGMPaused(s32 arg0);
 
-void fn_80011F84(s32 arg0);
+void GnkMsPauseAllSounds(s32 arg0);
 
-s32 fn_800193A4(void);
+s32 GnkHbmIsActive(void);
 
-void *fn_80019544(S800195F0 *arg0) {
+void *WdcError_ctor(S800195F0 *arg0) {
     s8 SCGetLanguage();
 
     extern M2C_UNK *lbl_8056FD78[2];
@@ -107,23 +107,23 @@ void *fn_80019544(S800195F0 *arg0) {
     return arg0;
 }
 
-void fn_800195F0(S800195F0 *arg0) {
-    void fn_80019614(S800195F0 *);
-    void fn_80019774(S800195F0 *);
+void WdcError_Update(S800195F0 *arg0) {
+    void WdcError_Load(S800195F0 *);
+    void WdcError_Check(S800195F0 *);
 
     switch (arg0->f0) {
     case 0:
-        fn_80019614(arg0);
+        WdcError_Load(arg0);
         break;
     case 1:
-        fn_80019774(arg0);
+        WdcError_Check(arg0);
         break;
     }
 }
 
-void fn_80019614(S800195F0 *arg0);
+void WdcError_Load(S800195F0 *arg0);
 
-void fn_80019614(S800195F0 *arg0) {
+void WdcError_Load(S800195F0 *arg0) {
 void DCFlushRange(void *, u32);
 void TPLBind(void *);
 void DCStoreRange(void *, u32);
@@ -169,12 +169,12 @@ arg0->f28=0;
 }
 }
 
-void fn_80019774(S800195F0 *arg0);
+void WdcError_Check(S800195F0 *arg0);
 
-void fn_80019774(S800195F0 *arg0) {
+void WdcError_Check(S800195F0 *arg0) {
 
 extern T_lbl_8043B210 lbl_8043B210;
-void fn_80019A58(S800195F0 *);
+void WdcError_Draw(S800195F0 *);
 s32 DVDGetDriveStatus(void);
 s32 fn_800BDBBC(void);
 void fn_800BDBA0(s32);
@@ -184,7 +184,7 @@ u8 color[4];
 u32 packed;
 s32 state;
 f32 time;
-if (fn_800193A4() != 0) return;
+if (GnkHbmIsActive() != 0) return;
 state = DVDGetDriveStatus();
 switch(state) {
 case 4: case 6: arg0->f8 = 0; arg0->f4=1; break;
@@ -196,9 +196,9 @@ case 0:
 color[3]=255; color[0]=0; color[1]=0; color[2]=0;
 packed=*(u32*)color;
 GXSetCopyClear(&packed,0xFFFFFF);
-if(fn_80011EF0(0)) arg0->f34=1;
-else { fn_80011ED4(0); arg0->f34=0; }
-fn_80011CAC(0,1); fn_80011CAC(1,1); fn_80011F84(1);
+if(GnkMsIsBGMPaused(0)) arg0->f34=1;
+else { GnkMsPauseBGM(0); arg0->f34=0; }
+GnkMsPauseVoice(0,1); GnkMsPauseVoice(1,1); GnkMsPauseAllSounds(1);
 if(fn_800BDBBC()) { arg0->f38=1; fn_800BDBA0(1); }
 arg0->f10=1; arg0->f14=15.0f;
 case 1:
@@ -215,22 +215,22 @@ time=arg0->f14-(f32)(u32)((s32 *)&lbl_8043B210)[0]*lbl_8043B210.f44;
 arg0->f14=time;
 if(time<0.0f) {
 arg0->f4=0; arg0->f10=0; arg0->f14=0.0f; arg0->fD=0;
-if(!arg0->f34) fn_80011EB8(0);
+if(!arg0->f34) GnkMsResumeBGM(0);
 arg0->f34=0;
-fn_80011CAC(0,0); fn_80011CAC(1,0); fn_80011F84(0);
+GnkMsPauseVoice(0,0); GnkMsPauseVoice(1,0); GnkMsPauseAllSounds(0);
 if(arg0->f38) { arg0->f38=0; fn_800BDBA0(0); }
 } else arg0->fD=(s32)(255.9f*(time/15.0f));
 break;
 default: OSReport(lbl_803B77F0); break;
 }
 }
-fn_80019A58(arg0);
+WdcError_Draw(arg0);
 }
-void fn_80019A58(S800195F0 *arg0);
+void WdcError_Draw(S800195F0 *arg0);
 
-void fn_80019A58(S800195F0 *arg0) {
-void fn_80019C60(void *,S802B8B90 *,u32);
-void fn_80019D98(f32,f32);
+void WdcError_Draw(S800195F0 *arg0) {
+void WdcError_InitTexObj(void *,S802B8B90 *,u32);
+void WdcError_SetupGX(f32,f32);
 void GXLoadTexObj(void *,u32);
 void GXBegin(u32,u32,u32);
 u32 tex[8];
@@ -238,13 +238,13 @@ s16 width,height,left,right,top,bottom;
 s32 halfw,halfh; u32 index; u8 alpha;
 if(arg0->f4) {
 switch(arg0->f8) {
-case 0: fn_80019C60(tex,arg0->f2C,0); break;
-case 1: fn_80019C60(tex,arg0->f30,0); break;
+case 0: WdcError_InitTexObj(tex,arg0->f2C,0); break;
+case 1: WdcError_InitTexObj(tex,arg0->f30,0); break;
 default: return;
 }
 if(!arg0->fC) {width=lbl_803B77E0[arg0->f8][0]; height=lbl_803B77E0[arg0->f8][1];}
 else {index=arg0->f8+2; width=lbl_803B77E0[index][0]; height=lbl_803B77E0[index][1];}
-fn_80019D98(width,height);
+WdcError_SetupGX(width,height);
 GXLoadTexObj(tex,0);
 halfw=width/2; left=320-halfw; right=320+halfw;
 halfh=height/2; top=240-halfh; bottom=240+halfh;
@@ -291,9 +291,9 @@ alpha=arg0->fD;
 *(volatile s16*)0xCC008000=height;
 }
 }
-void fn_80019C60(void *arg0, S802B8B90 *arg1, u32 arg2);
+void WdcError_InitTexObj(void *arg0, S802B8B90 *arg1, u32 arg2);
 
-void fn_80019C60(void *arg0,S802B8B90 *arg1, u32 arg2) {
+void WdcError_InitTexObj(void *arg0,S802B8B90 *arg1, u32 arg2) {
     void *TPLGet(void *, u32);
     M2C_UNK GXInitTexObj(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
@@ -329,9 +329,9 @@ void fn_80019C60(void *arg0,S802B8B90 *arg1, u32 arg2) {
     GXInitTexObjLOD(arg0, temp_r7->f14, temp_r7->f18, 0, (f32) temp_r7->f21, (f32) temp_r7->f22, temp_r7->f1C, temp_r7->f20, 0);
 }
 
-void fn_80019D98(f32 farg0, f32 farg1);
+void WdcError_SetupGX(f32 farg0, f32 farg1);
 
-void fn_80019D98(f32 farg0, f32 farg1) {
+void WdcError_SetupGX(f32 farg0, f32 farg1) {
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
     M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -387,38 +387,38 @@ void fn_80019D98(f32 farg0, f32 farg1) {
     GXSetCullMode(0);
 }
 
-void fn_80019F80(void) {
-    extern S800195F0 *lbl_8056FD88;
+void WdcCreate(void) {
+    extern S800195F0 *gWdcError;
     s32 temp_r3;
     void *var_r3;
 
-    temp_r3 = fn_8000D760(0x3C);
+    temp_r3 = GnkNew(0x3C);
     var_r3 = (void *) temp_r3;
     if (temp_r3 != 0) {
-        var_r3 = (void *) fn_80019544((void *) temp_r3);
+        var_r3 = (void *) WdcError_ctor((void *) temp_r3);
     }
-    lbl_8056FD88 = var_r3;
+    gWdcError = var_r3;
 }
 
-s32 fn_80019FB4(void) {
- extern S800195F0 *lbl_8056FD88;
- if(lbl_8056FD88 != 0) { fn_800195F0(lbl_8056FD88); return 1; }
+s32 WdcUpdate(void) {
+ extern S800195F0 *gWdcError;
+ if(gWdcError != 0) { WdcError_Update(gWdcError); return 1; }
  return 0;
 }
 
-s32 fn_80019FEC(void) {
-    extern S800195F0 *lbl_8056FD88;
-    if ((void *) lbl_8056FD88 != NULL) {
-        return lbl_8056FD88->f4;
+s32 WdcIsActive(void) {
+    extern S800195F0 *gWdcError;
+    if ((void *) gWdcError != NULL) {
+        return gWdcError->f4;
     }
     return 0;
 }
 
 s32 fn_8001A008(void) {
-    extern S800195F0 *lbl_8056FD88;
+    extern S800195F0 *gWdcError;
 
-    if (lbl_8056FD88 != NULL) {
-        return ((s32)lbl_8056FD88->f0);
+    if (gWdcError != NULL) {
+        return ((s32)gWdcError->f0);
     }
     return -1;
 }
@@ -445,7 +445,7 @@ u8 lbl_803E2BE0[0x24C0] = {
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 M2C_UNK * lbl_8056FD78[2] = {0};
 s32 lbl_8056FD80[2] = {0};
-S800195F0 *lbl_8056FD88 = 0;
+S800195F0 *gWdcError = 0;
 
 const s16 lbl_803B77E0[4][2] = { { 360, 52 }, { 456, 56 }, { 360, 64 }, { 464, 40 } };
 const char lbl_803B77F0[21] = "[WDC]unknown error.\n";

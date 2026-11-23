@@ -81,7 +81,7 @@ void *__ct__Q34nw4r3snd15DvdSoundArchiveFv(DvdSoundArchive *arg0) {
 }
 
 void *__dt__Q34nw4r3snd15DvdSoundArchiveFv(DvdSoundArchive *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     M2C_UNK __dt__Q34nw4r3snd12SoundArchiveFv(void *, s32);
     M2C_UNK Shutdown__Q34nw4r3snd12SoundArchiveFv(void *);
     M2C_UNK DVDClose(void *);
@@ -96,7 +96,7 @@ void *__dt__Q34nw4r3snd15DvdSoundArchiveFv(DvdSoundArchive *arg0, s32 arg1) {
         Shutdown__Q34nw4r3snd12SoundArchiveFv(arg0);
         __dt__Q34nw4r3snd12SoundArchiveFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -314,12 +314,12 @@ s32 detail_GetFileAddress__Q34nw4r3snd15DvdSoundArchiveCFUl(void) {
 
 void *__dt__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFv(void *arg0, s32 arg1) {
     M2C_UNK __dt__Q34nw4r2ut19DvdLockedFileStreamFv(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         __dt__Q34nw4r2ut19DvdLockedFileStreamFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

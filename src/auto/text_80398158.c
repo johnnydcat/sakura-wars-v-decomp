@@ -13,7 +13,7 @@ typedef struct S80398158 { S80398158_MEMBERS } S80398158;
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S80398168 { S80398168_MEMBERS } S80398168;
-/* S80398170: first parameter of fn_80398170, fn_803985B8 */
+/* S80398170: first parameter of IzTexInfo_SetGxFormat, IzTexInfo_InitBuffer */
 #define S80398170_MEMBERS \
     s32 f0; \
     u16 f4; \
@@ -24,7 +24,7 @@ typedef struct S80398168 { S80398168_MEMBERS } S80398168;
     s32 f14; \
     s32 f18;
 typedef struct S80398170 { S80398170_MEMBERS } S80398170;
-/* S803981D4: first parameter of fn_803981D4 */
+/* S803981D4: first parameter of IzTexInfo_Clear */
 #define S803981D4_MEMBERS \
     s32 f0; \
     s16 f4; \
@@ -64,7 +64,7 @@ typedef struct S80398170 { S80398170_MEMBERS } S80398170;
     s16 f56; \
     s32 f58;
 typedef struct S803981D4 { S803981D4_MEMBERS } S803981D4;
-/* S80398268: first parameter of fn_80398268 */
+/* S80398268: first parameter of IzClutInfo_Clear */
 #define S80398268_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -90,17 +90,17 @@ typedef struct S803983A8 { S803983A8_MEMBERS } S803983A8;
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S803983B0 { S803983B0_MEMBERS } S803983B0;
-/* S803983B8: first parameter of fn_803983B8 */
+/* S803983B8: first parameter of IzTexInfo_GetWidth */
 #define S803983B8_MEMBERS \
     u8 p0[0x4]; \
     u16 f4;
 typedef struct S803983B8 { S803983B8_MEMBERS } S803983B8;
-/* S803983C0: first parameter of fn_803983C0 */
+/* S803983C0: first parameter of IzTexInfo_GetHeight */
 #define S803983C0_MEMBERS \
     u8 p0[0x6]; \
     u16 f6;
 typedef struct S803983C0 { S803983C0_MEMBERS } S803983C0;
-/* S80398434: first parameter of fn_80398434 */
+/* S80398434: first parameter of IzTexInfo_InitFromFrameBuffer */
 #define S80398434_MEMBERS \
     u8 p0[0x4]; \
     s16 f4; \
@@ -112,7 +112,7 @@ typedef struct S803983C0 { S803983C0_MEMBERS } S803983C0;
     u8 p18[0x4]; \
     s32 f1C;
 typedef struct S80398434 { S80398434_MEMBERS } S80398434;
-/* TextureInfo8F60: first parameter of fn_803984B8 */
+/* TextureInfo8F60: first parameter of IzTexInfo_InitFromPs2 */
 typedef struct TextureInfo8F60 {
     u8 p0[0x4];
     u16 width;
@@ -162,8 +162,8 @@ void fn_80398168(S80398168 *arg0, s32 arg1) {
     arg0->f10 = arg1;
 }
 
-M2C_UNK fn_80398170(S80398170 *arg0, s32 arg1, s32 arg2) {
-    void fn_80382D68(s32, s32);
+M2C_UNK IzTexInfo_SetGxFormat(S80398170 *arg0, s32 arg1, s32 arg2) {
+    void HyReportError(s32, s32);
     u32 t = arg1 & 0xF;
 
     if (t == 3) {
@@ -175,11 +175,11 @@ M2C_UNK fn_80398170(S80398170 *arg0, s32 arg1, s32 arg2) {
     } else if (t == 0) {
         arg0->f14 = 0;
     } else {
-        fn_80382D68(3, 0x1B);
+        HyReportError(3, 0x1B);
     }
 }
 
-void fn_803981D4(S803981D4 *arg0) {
+void IzTexInfo_Clear(S803981D4 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f6 = 0;
@@ -217,7 +217,7 @@ void fn_803981D4(S803981D4 *arg0) {
     arg0->f58 = 0;
 }
 
-void fn_80398268(S80398268 *arg0) {
+void IzClutInfo_Clear(S80398268 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -227,31 +227,31 @@ void fn_80398268(S80398268 *arg0) {
     arg0->f16 = 0;
 }
 
-s32 fn_8039828C(S8039828C *arg0, s32 arg1, u8 *arg2) {
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
-    void fn_80382D68(s32, s32);
-    s32 fn_80399ADC(void *, s32, void *);
+s32 IzTexInfo_InitFromHtsf(S8039828C *arg0, s32 arg1, u8 *arg2) {
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
+    void HyReportError(s32, s32);
+    s32 IzTexInfo_InitFromPvrt(void *, s32, void *);
     s32 fn_803A193C(void *, s32, void *);
     u8 *p;
 
-    if (fn_8039B1D0((s32 *) arg2) != 'HTSF') {
-        fn_80382D68(3, 8);
+    if (IzChunk_GetMagic((s32 *) arg2) != 'HTSF') {
+        HyReportError(3, 8);
         return 0;
     }
     arg0->fC = (u16) ((s32) arg2 + ((s32) arg2 << 1));
-    p = fn_8039B1D8(arg2);
+    p = IzChunk_GetData(arg2);
     while (1) {
-        switch (fn_8039B1D0((s32 *) p)) {
+        switch (IzChunk_GetMagic((s32 *) p)) {
         case 'GBIX':
             p += 0x10;
             break;
         case 'PVRT':
-            return fn_80399ADC(arg0, arg1, p);
+            return IzTexInfo_InitFromPvrt(arg0, arg1, p);
         case 'HTSF':
             return fn_803A193C(arg0, arg1, p);
         default:
-            fn_80382D68(3, 0x1B);
+            HyReportError(3, 0x1B);
             return 0;
         }
     }
@@ -265,14 +265,14 @@ s32 fn_8039838C(S80398158 *arg0) {
     return arg0->f8 & 0x8000;
 }
 
-void fn_80398398(M2C_UNK arg0) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    fn_8039EBF0(arg0, 0x5C);
+void IzTexInfo_Zero(M2C_UNK arg0) {
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    IzStdMemZero(arg0, 0x5C);
 }
 
-void fn_803983A0(M2C_UNK arg0) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    fn_8039EBF0(arg0, 0x18);
+void IzClutInfo_Zero(M2C_UNK arg0) {
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    IzStdMemZero(arg0, 0x18);
 }
 
 s32 fn_803983A8(S803983A8 *arg0) {
@@ -283,51 +283,51 @@ s32 fn_803983B0(S803983B0 *arg0) {
     return arg0->fC;
 }
 
-u16 fn_803983B8(S803983B8 *arg0) {
+u16 IzTexInfo_GetWidth(S803983B8 *arg0) {
     return arg0->f4;
 }
 
-u16 fn_803983C0(S803983C0 *arg0) {
+u16 IzTexInfo_GetHeight(S803983C0 *arg0) {
     return arg0->f6;
 }
 
-void fn_803983C8(s32 arg0, s32 arg1, s32 arg2) {
+void IzStdMemcpyStore(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK DCStoreRange(s32, s32);
-    void fn_8039EBFC(void);
+    void IzStdMemcpy(void);
 
-    fn_8039EBFC();
+    IzStdMemcpy();
     DCStoreRange(arg0, arg2);
 }
 
 void fn_8039840C(s32 *arg0, s32 arg1, s32 arg2) {
-    void fn_80382D68(s32, s32);
+    void HyReportError(s32, s32);
 
     if (arg0 == NULL || arg1 == 0) {
-        fn_80382D68(3, 0x1B);
+        HyReportError(3, 0x1B);
         return;
     }
     arg0[0] = arg1;
     arg0[1] = arg2;
 }
 
-s32 fn_80398434(S80398434 *arg0) {
-    void *fn_8039C840(void);
-    f32 fn_8039C84C(void);
-    f32 fn_8039C854(void);
-    extern T_lbl_8056EAF0 lbl_8056EAF0;
+s32 IzTexInfo_InitFromFrameBuffer(S80398434 *arg0) {
+    void *IzVideo_GetRenderMode(void);
+    f32 IzVideo_GetFbWidth(void);
+    f32 IzVideo_GetFbHeight(void);
+    extern T_lbl_8056EAF0 gIzVideo;
 
-    fn_8039C840();
-    arg0->f14 = lbl_8056EAF0.f8;
-    arg0->f4 = fn_8039C84C();
-    arg0->f6 = fn_8039C854();
-    arg0->fC = lbl_8056EAF0.fC;
+    IzVideo_GetRenderMode();
+    arg0->f14 = gIzVideo.f8;
+    arg0->f4 = IzVideo_GetFbWidth();
+    arg0->f6 = IzVideo_GetFbHeight();
+    arg0->fC = gIzVideo.fC;
     arg0->f1C |= 0xC000;
     return 1;
 }
 
-s32 fn_803984B8(TextureInfo8F60 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    void fn_80382D68(s32, s32);
-    M2C_UNK fn_80398F60();
+s32 IzTexInfo_InitFromPs2(TextureInfo8F60 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    void HyReportError(s32, s32);
+    M2C_UNK IzTexConv_ConvertImage();
 
     arg1 &= 0xF;
     arg0->f1C = 0;
@@ -344,26 +344,26 @@ s32 fn_803984B8(TextureInfo8F60 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s
         arg0->bits = 4;
         arg0->f14 = 8;
     } else {
-        fn_80382D68(3, 0x1B);
+        HyReportError(3, 0x1B);
         return 0;
     }
-    fn_80398F60(arg0, arg1, arg5, arg2, arg3, arg4);
+    IzTexConv_ConvertImage(arg0, arg1, arg5, arg2, arg3, arg4);
     return 1;
 }
 
-s32 fn_80398588(S80398588 *arg0, s32 arg1) {
-    M2C_UNK fn_80398D20();
+s32 IzClutInfo_InitFromPs2(S80398588 *arg0, s32 arg1) {
+    M2C_UNK IzTexConv_ConvertClut();
 
     arg0->f8 = 0;
-    fn_80398D20(arg0, arg1 & 0xF);
+    IzTexConv_ConvertClut(arg0, arg1 & 0xF);
     return 1;
 }
 
-s32 fn_803985B8(S80398170 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 IzTexInfo_InitBuffer(S80398170 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 GXGetTexBufferSize(u16, u16, s32, u8, s32);
-    M2C_UNK fn_80398170(S80398170 *, s32, s32);
+    M2C_UNK IzTexInfo_SetGxFormat(S80398170 *, s32, s32);
 
-    fn_80398170(arg0, arg1, arg4);
+    IzTexInfo_SetGxFormat(arg0, arg1, arg4);
     arg0->f0 = 0;
     arg0->f4 = arg2;
     arg0->f6 = arg3;
@@ -383,11 +383,11 @@ s32 fn_80398648(void) {
 }
 
 
-void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
+void IzTexConv_PutPixel8(s32 arg0, s32 arg1, u8 arg2) {
     ((u8 *) arg1)[arg0] = arg2;
 }
 
-void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
+void IzTexConv_PutRGB5A3(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     u16 raw = arg2[arg3];
     u32 v = (u16) __lhbrx(&raw, 0);
     u32 b;
@@ -409,7 +409,7 @@ void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     arg0[arg1] = out;
 }
 
-void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
+void IzTexConv_PutRGBA8(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
     u32 c;
     u8 a;
     u32 v;
@@ -424,7 +424,7 @@ void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
 }
 
 
-void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32)) {
+void IzTexConv_Read8Linear(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32)) {
     u8 *p;
     u32 y;
     u32 x;
@@ -444,7 +444,7 @@ void fn_80398738(s32 arg0, u8 *arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, 
     }
 }
 
-void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, u8)) {
+void IzTexConv_Read8Swizzled(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, u8)) {
     
     s32 odd;
     u32 limit;
@@ -475,7 +475,7 @@ void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, 
     }
 }
 
-void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
+void IzTexConv_Read4Linear(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
     u32 count;
     u32 i;
     s32 n;
@@ -491,7 +491,7 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     }
 }
 
-void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32, s32)) {
+void IzTexConv_Read4Swizzled(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32, s32)) {
     
     s32 rowStride4 = width * 4;
     s32 rowStride128 = width << 7;
@@ -554,7 +554,7 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
     }
 }
 
-void fn_80398B74(s32 arg0, s32 arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32, s32)) {
+void IzTexConv_ReadLinear(s32 arg0, s32 arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32, s32)) {
     u32 y;
     u32 x;
     s32 n;
@@ -571,7 +571,7 @@ void fn_80398B74(s32 arg0, s32 arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, 
     }
 }
 
-void fn_80398C00(s32 arg0,s32 arg1,u32 width,u32 height,M2C_UNK (*callback)(s32,s32,s32,s32)) {
+void IzTexConv_ReadSwizzled(s32 arg0,s32 arg1,u32 width,u32 height,M2C_UNK (*callback)(s32,s32,s32,s32)) {
 
 u32 y;
 s32 row,offset;
@@ -614,11 +614,11 @@ base+=width*64;
 }
 
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
-s32 fn_80398D20(S80398588 *arg0, s32 arg1, u8 *arg2);
+s32 IzTexConv_ConvertClut(S80398588 *arg0, s32 arg1, u8 *arg2);
 
-s32 fn_80398D20(S80398588 *arg0, s32 arg1, u8 *arg2)
+s32 IzTexConv_ConvertClut(S80398588 *arg0, s32 arg1, u8 *arg2)
 {
-  void fn_8039EBFC();
+  void IzStdMemcpy();
   void DCFlushRange(void *, u32);
   u8 second[512];
   u8 first[512];
@@ -660,8 +660,8 @@ s32 fn_80398D20(S80398588 *arg0, s32 arg1, u8 *arg2)
     }
 
     size = lbl_803DB600[arg1].size >> 1;
-    fn_8039EBFC(arg0->fC, plane1, size);
-    fn_8039EBFC(arg0->f10, plane2, size);
+    IzStdMemcpy(arg0->fC, plane1, size);
+    IzStdMemcpy(arg0->f10, plane2, size);
   }
   else
   {
@@ -711,36 +711,36 @@ s32 fn_80398D20(S80398588 *arg0, s32 arg1, u8 *arg2)
       }
     }
 
-    fn_8039EBFC(arg0->fC, plane1, bytes);
+    IzStdMemcpy(arg0->fC, plane1, bytes);
   }
   flushSize = lbl_803DB600[arg1].size;
   DCFlushRange(arg0->fC, flushSize);
   return flushSize;
 }
-M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip);
+M2C_UNK IzTexConv_ConvertImage(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip);
 
-s32 fn_80399ADC(void *arg0, s32 arg1, void *arg2);
+s32 IzTexInfo_InitFromPvrt(void *arg0, s32 arg1, void *arg2);
 
-s32 fn_8039B1D0(s32 *arg0);
+s32 IzChunk_GetMagic(s32 *arg0);
 
-u8 * fn_8039B1D8(u8 *arg0);
+u8 * IzChunk_GetData(u8 *arg0);
 
-void * fn_8039C840(void);
+void * IzVideo_GetRenderMode(void);
 
-f32 fn_8039C84C(void);
+f32 IzVideo_GetFbWidth(void);
 
-f32 fn_8039C854(void);
+f32 IzVideo_GetFbHeight(void);
 
-M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
+M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
 s32 fn_803A193C(void *arg0, s32 arg1, void *arg2);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 #pragma push
 #pragma force_active on
@@ -758,10 +758,10 @@ extern const u16 lbl_803DB6F0[0x40];
 extern const u16 lbl_803DB770[0x10];
 
 #pragma opt_strength_reduction on
-M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
+M2C_UNK IzTexConv_ConvertImage(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
 s32 n;u32 x;u32 y;u32 row,group,col,tile;u32 pos;
 u8 *src;u8 *q;u32 width=widthArg;u8 *data=(u8*)dataArg;
-void DCFlushRange(void*,u32);void fn_8039EBFC();
+void DCFlushRange(void*,u32);void IzStdMemcpy();
 
 u16 plane1[16],plane2[16];
 u32 bytes;u32 i;s32 offset;
@@ -773,27 +773,27 @@ if(mip)tex->mips=lbl_803DB680[tex->logw];else tex->mips=1;
 if(data){
 src=(u8*)fn_80388C88();
 if(tex->format==9){
-if(!(tex->flags&0x80)||height<64||width<128)fn_80398738((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
-else fn_803987C8((s32)src,data,width,height,fn_80398650);
+if(!(tex->flags&0x80)||height<64||width<128)IzTexConv_Read8Linear((s32)src,data,width,height,(void(*)(s32,s32,s32))IzTexConv_PutPixel8);
+else IzTexConv_Read8Swizzled((s32)src,data,width,height,IzTexConv_PutPixel8);
 {n=0;
 for(y=0;y<height;y++){x=0;if(width){row=y&3;group=y>>2;for(;x<width;n++,x++){col=x&7;tile=x>>3;pos=((tile+group*((width+7)>>3))<<5)+(col+row*8);data[pos]=src[n];}}}}
 }else if(tex->format==8){
-if(!(tex->flags&0x80)||height<128||width<128)fn_803988D0((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
-else fn_80398960((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
+if(!(tex->flags&0x80)||height<128||width<128)IzTexConv_Read4Linear((s32)src,data,width,height,(void(*)(s32,s32,s32))IzTexConv_PutPixel8);
+else IzTexConv_Read4Swizzled((s32)src,data,width,height,(void(*)(s32,s32,s32))IzTexConv_PutPixel8);
 {n=0;
 for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){u8 value=src[n++];pos=(((x>>3)+(y>>3)*((width+7)>>3))<<5)+(((x>>1)&3)+(y&7)*4);if(!(x&1)){u32 old=data[pos]&15;data[pos]=old|(value<<4);}else{u32 old=data[pos]&240;data[pos]=old|value;}}}}
 }else if(tex->format==4){
-if(!(tex->flags&0x80)||height<64||width<64)fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_80398658);
-else fn_80398C00((s32)src,(s32)data,width,height,(M2C_UNK(*)(s32,s32,s32,s32))fn_80398658);
+if(!(tex->flags&0x80)||height<64||width<64)IzTexConv_ReadLinear((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))IzTexConv_PutRGB5A3);
+else IzTexConv_ReadSwizzled((s32)src,(s32)data,width,height,(M2C_UNK(*)(s32,s32,s32,s32))IzTexConv_PutRGB5A3);
 {n=0;
 for(y=0;y<height;y++){x=0;if(width){row=y&3;group=y>>2;for(;x<width;n++,x++){col=x&3;tile=x>>2;pos=((tile+group*((width+3)>>2))<<5)+(col+row*4);((u16*)data)[pos]=((u16*)src)[n];}}}}
 }else if(tex->format==6 && (tex->flags&0x80)){
 u8 *block;
-fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_803986D4);
+IzTexConv_ReadLinear((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))IzTexConv_PutRGBA8);
 block=data;q=src;
 {n=0;
 for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){pos=(((x>>2)+(y>>2)*((width+3)>>2))<<4)+((x&3)+(y&3)*4);if(pos>(width*height))pos=n;((u32*)data)[pos]=*(u32*)q;q+=4;n++;}}
-if(height>8||width>8)for(y=0;y<height;y++)for(x=0;x<width;x+=16){u16 *p=(u16*)block;for(i=0;i<16;i++){plane1[i]=*p++;plane2[i]=*p++;}fn_8039EBFC(block,plane1,32);fn_8039EBFC(block+32,plane2,32);block+=64;}
+if(height>8||width>8)for(y=0;y<height;y++)for(x=0;x<width;x+=16){u16 *p=(u16*)block;for(i=0;i<16;i++){plane1[i]=*p++;plane2[i]=*p++;}IzStdMemcpy(block,plane1,32);IzStdMemcpy(block+32,plane2,32);block+=64;}
 }}
 DCFlushRange(data,(tex->bits*(width*height))>>3);
 }

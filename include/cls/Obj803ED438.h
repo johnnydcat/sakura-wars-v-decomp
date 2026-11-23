@@ -4,7 +4,7 @@
 /* Obj803ED438_Ptmf: the state handler at 0x34, a pointer to member {0, -1, fn}; the array member makes C++ block-copy
  * it like C (the units' local `Triple`) */
 typedef struct Obj803ED438_Ptmf { s32 w[3]; } Obj803ED438_Ptmf;
-/* Obj803ED438: vtable lbl_803ED438 (auto/text_800D7E74.cpp); ctor/dtor fn_800D7E74; base Obj803DFE00 */
+/* Obj803ED438: vtable SysTaskBase_vtbl (auto/text_800D7E74.cpp); ctor/dtor SysTaskBase_ctor; base Obj803DFE00 */
 #define Obj803ED438_MEMBERS \
     Obj803DFE00_MEMBERS \
     Obj803ED438_Ptmf f34; \
@@ -13,7 +13,7 @@ typedef struct Obj803ED438_Ptmf { s32 w[3]; } Obj803ED438_Ptmf;
     s32 f48; \
     s32 f4C;
 typedef struct Obj803ED438 { Obj803ED438_MEMBERS } Obj803ED438;
-/* Obj803ECB10: vtable lbl_803ECB10 (auto/text_800C7EB0.cpp); ctor/dtor fn_800C83A8; alloc size 0xC8; base Obj803ED438 */
+/* Obj803ECB10: vtable SysCaution_StateLoad_pmf (auto/text_800C7EB0.cpp); ctor/dtor SysCaution_ctor; alloc size 0xC8; base Obj803ED438 */
 #define Obj803ECB10_MEMBERS \
     Obj803ED438_MEMBERS \
     s32 f50; \
@@ -28,7 +28,7 @@ typedef struct Obj803ED438 { Obj803ED438_MEMBERS } Obj803ED438;
     u8 *f74; \
     u32 f78; \
     s32 f7C; \
-    struct Obj803DFCB0 *f80; /* the 0x218-byte model made by fn_8001480C (cls/Obj80439668.h) */ \
+    struct Obj803DFCB0 *f80; /* the 0x218-byte model made by GnkPadClient_ctor (cls/IzPadClient.h) */ \
     s32 f84; \
     void *f88; \
     s32 f8C; \
@@ -49,7 +49,7 @@ typedef struct Obj803ED438 { Obj803ED438_MEMBERS } Obj803ED438;
     u8 pC8[0x1C]; \
     s32 fE4;
 typedef struct Obj803ECB10 { Obj803ECB10_MEMBERS } Obj803ECB10;
-/* Obj803ECF08: vtable lbl_803ECF08 (auto/text_800CD074.cpp); ctor/dtor fn_800CD074, fn_800CD2F8; alloc size 0x9C; base Obj803ED438 */
+/* SysEyecatch: vtable SysEyecatch_vtbl (auto/text_800CD074.cpp); ctor/dtor SysEyecatch_ctor, SysEyecatch_dtor; alloc size 0x9C; base Obj803ED438 */
 #define Obj803ECF08_MEMBERS \
     Obj803ED438_MEMBERS \
     s32 f50; \
@@ -71,8 +71,8 @@ typedef struct Obj803ECB10 { Obj803ECB10_MEMBERS } Obj803ECB10;
     struct Obj803ECF08_f90 *f90; \
     u8 p94[0x4]; \
     s32 f98;
-typedef struct Obj803ECF08 { Obj803ECF08_MEMBERS } Obj803ECF08;
-/* Obj803ED028: vtable lbl_803ED028 (auto/text_800CF5F4.cpp); ctor/dtor fn_800CF5F4, fn_800CF70C; alloc size 0x74/0x7C; base Obj803ED438 */
+typedef struct SysEyecatch { Obj803ECF08_MEMBERS } SysEyecatch;
+/* SysOption: vtable SysOption_vtbl (auto/text_800CF5F4.cpp); ctor/dtor SysOption_ctor, SysOption_dtor; alloc size 0x74/0x7C; base Obj803ED438 */
 #define Obj803ED028_MEMBERS \
     Obj803ED438_MEMBERS \
     struct S800D861C *f50; \
@@ -84,8 +84,8 @@ typedef struct Obj803ECF08 { Obj803ECF08_MEMBERS } Obj803ECF08;
     struct VEntry *f68; \
     s32 f6C; \
     s32 f70;
-typedef struct Obj803ED028 { Obj803ED028_MEMBERS } Obj803ED028;
-/* Obj803ED060: vtable lbl_803ED060 (auto/text_800D1A60.cpp); ctor/dtor fn_800D1A60; alloc size 0x46C; base Obj803ED438 */
+typedef struct SysOption { Obj803ED028_MEMBERS } SysOption;
+/* Obj803ED060: vtable SysSaveLoad_StateLoad_pmf (auto/text_800D1A60.cpp); ctor/dtor SysSaveLoad_ctor; alloc size 0x46C; base Obj803ED438 */
 /* Obj803ED060_cell: a 16-byte cell of the table at Obj803ED060.f150 */
 typedef struct Obj803ED060_cell {
     s32 f0; /* state */
@@ -113,7 +113,7 @@ typedef struct Obj803ED060_cell {
     s32 f464; \
     struct Obj803ECB10 *f468;
 typedef struct Obj803ED060 { Obj803ED060_MEMBERS } Obj803ED060;
-/* Obj803ED400: vtable lbl_803ED400 (auto/text_800D7E74.cpp); ctor/dtor fn_800D7FE8; base Obj803ED438 */
+/* SysSaveLoadBase: vtable SysSaveLoadBase_vtbl (auto/text_800D7E74.cpp); ctor/dtor SysSaveLoadBase_ctor; base Obj803ED438 */
 #define Obj803ED400_MEMBERS \
     Obj803ED438_MEMBERS \
     Obj803ED438_Ptmf f50; /* the sub-state handler (as Obj803ED188.f50) */ \
@@ -124,8 +124,8 @@ typedef struct Obj803ED060 { Obj803ED060_MEMBERS } Obj803ED060;
     s32 f6C; \
     s32 f70; \
     s32 f74;
-typedef struct Obj803ED400 { Obj803ED400_MEMBERS } Obj803ED400;
-/* Obj803ED598: vtable lbl_803ED598 (auto/text_800D7E74.cpp); ctor/dtor fn_800D9D38; alloc size 0x60; base Obj803ED438 */
+typedef struct SysSaveLoadBase { Obj803ED400_MEMBERS } SysSaveLoadBase;
+/* Obj803ED598: vtable SysGameInfo_StateLoad_pmf (auto/text_800D7E74.cpp); ctor/dtor SysGameInfo_ctor; alloc size 0x60; base Obj803ED438 */
 #define Obj803ED598_MEMBERS \
     Obj803ED438_MEMBERS \
     s32 f50; \
@@ -133,7 +133,7 @@ typedef struct Obj803ED400 { Obj803ED400_MEMBERS } Obj803ED400;
     s32 f58; \
     s32 f5C;
 typedef struct Obj803ED598 { Obj803ED598_MEMBERS } Obj803ED598;
-/* Obj803ED5F8: vtable lbl_803ED5F8 (auto/text_800DA24C.cpp); ctor/dtor fn_800DA24C; alloc size 0xCC; base Obj803ED438 */
+/* Obj803ED5F8: vtable SysStartMenu_StateLoad_pmf (auto/text_800DA24C.cpp); ctor/dtor SysStartMenu_ctor; alloc size 0xCC; base Obj803ED438 */
 #define Obj803ED5F8_MEMBERS \
     Obj803ED438_MEMBERS \
     struct Obj803DFCB0 *f50; \
@@ -151,7 +151,7 @@ typedef struct Obj803ED728_f70 {
     u8 p0[0x40];
     s32 f40;
 } Obj803ED728_f70;
-/* Obj803ED728: vtable lbl_803ED728 (auto/text_800DB724.cpp); ctor/dtor fn_800DB784; alloc size 0x9C; base Obj803ED438 */
+/* Obj803ED728: vtable SysMainTitle_State0_pmf (auto/text_800DB724.cpp); ctor/dtor SysMainTitle_ctor; alloc size 0x9C; base Obj803ED438 */
 #define Obj803ED728_MEMBERS \
     Obj803ED438_MEMBERS \
     u32 f50; \
@@ -174,7 +174,7 @@ typedef struct Obj803ED728_f70 {
     s32 f94; \
     void *f98;
 typedef struct Obj803ED728 { Obj803ED728_MEMBERS } Obj803ED728;
-/* Obj803ED8F8: vtable lbl_803ED8F8 (auto/text_800DCE94.cpp); ctor/dtor fn_800DCE94; alloc size 0x7C; base Obj803ED438 */
+/* Obj803ED8F8: vtable SysMainMenu_StateLoad_pmf (auto/text_800DCE94.cpp); ctor/dtor SysMainMenu_ctor; alloc size 0x7C; base Obj803ED438 */
 #define Obj803ED8F8_MEMBERS \
     Obj803ED438_MEMBERS \
     s32 f50; \
@@ -189,7 +189,7 @@ typedef struct Obj803ED728 { Obj803ED728_MEMBERS } Obj803ED728;
     s32 f74; \
     s32 f78;
 typedef struct Obj803ED8F8 { Obj803ED8F8_MEMBERS } Obj803ED8F8;
-/* Obj803DDC78: vtable lbl_803DDC78 (auto/text_8000B5C4.c); ctor/dtor fn_8000B5C4; alloc size 0xE8; base Obj803ED400 */
+/* Obj803DDC78: vtable SysMemCard_vtbl (auto/text_8000B5C4.c); ctor/dtor SysMemCard_ctor; alloc size 0xE8; base SysSaveLoadBase */
 #define Obj803DDC78_MEMBERS \
     Obj803ED400_MEMBERS \
     s32 f78; \
@@ -203,14 +203,14 @@ typedef struct Obj803ED8F8 { Obj803ED8F8_MEMBERS } Obj803ED8F8;
     union { s64 fD8_64; struct { s32 fD8; s32 fDC; }; }; \
     s32 fE0;
 typedef struct Obj803DDC78 { Obj803DDC78_MEMBERS } Obj803DDC78;
-/* Obj803ED348: vtable lbl_803ED348 (auto/text_800D6868.c); ctor/dtor fn_800D6868; alloc size 0x84; base Obj803ED400 */
+/* SysMemcardCheck: vtable SysMemcardCheck_vtbl (auto/text_800D6868.c); ctor/dtor SysMemcardCheck_ctor; alloc size 0x84; base SysSaveLoadBase */
 #define Obj803ED348_MEMBERS \
     Obj803ED400_MEMBERS \
     s32 f78; \
     s32 f7C; \
     s32 f80;
-typedef struct Obj803ED348 { Obj803ED348_MEMBERS } Obj803ED348;
-/* Obj803ED518: vtable lbl_803ED518 (auto/text_800D7E74.cpp); ctor/dtor fn_800D992C; alloc size 0x78; base Obj803ED400 */
+typedef struct SysMemcardCheck { Obj803ED348_MEMBERS } SysMemcardCheck;
+/* Obj803ED518: vtable lbl_803ED518 (auto/text_800D7E74.cpp); ctor/dtor fn_800D992C; alloc size 0x78; base SysSaveLoadBase */
 #define Obj803ED518_MEMBERS \
     Obj803ED400_MEMBERS
 typedef struct Obj803ED518 { Obj803ED518_MEMBERS } Obj803ED518;

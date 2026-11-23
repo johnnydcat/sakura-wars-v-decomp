@@ -1,19 +1,19 @@
 /* Functions from 0x8039C770 to 0x8039CDAC, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8039CC68_p: pointer type inferred from use (tinf): fn_8039CC68:p */
+/* S8039CC68_p: pointer type inferred from use (tinf): IzView_SetScreenSize:p */
 #define S8039CC68_p_MEMBERS \
     u8 p0[0x8]; \
     f32 f8; \
     f32 fC;
 typedef struct S8039CC68_p { S8039CC68_p_MEMBERS } S8039CC68_p;
-/* S8039CC7C_p: pointer type inferred from use (tinf): fn_8039CC7C:p */
+/* S8039CC7C_p: pointer type inferred from use (tinf): IzView_SetOffset:p */
 #define S8039CC7C_p_MEMBERS \
     u8 p0[0x10]; \
     f32 f10; \
     f32 f14;
 typedef struct S8039CC7C_p { S8039CC7C_p_MEMBERS } S8039CC7C_p;
-/* S8039CC90_p: pointer type inferred from use (tinf): fn_8039CC90:p */
+/* S8039CC90_p: pointer type inferred from use (tinf): IzView_SetScissor:p */
 #define S8039CC90_p_MEMBERS \
     u8 p0[0x18]; \
     f32 f18; \
@@ -21,7 +21,7 @@ typedef struct S8039CC7C_p { S8039CC7C_p_MEMBERS } S8039CC7C_p;
     f32 f20; \
     f32 f24;
 typedef struct S8039CC90_p { S8039CC90_p_MEMBERS } S8039CC90_p;
-/* S8039CD40_p: pointer type inferred from use (tinf): fn_8039CD40:p */
+/* S8039CD40_p: pointer type inferred from use (tinf): IzView_SetProjection:p */
 #define S8039CD40_p_MEMBERS \
     u8 p0[0x28]; \
     f32 f28; \
@@ -30,7 +30,7 @@ typedef struct S8039CC90_p { S8039CC90_p_MEMBERS } S8039CC90_p;
     f32 f34; \
     f32 f38;
 typedef struct S8039CD40_p { S8039CD40_p_MEMBERS } S8039CD40_p;
-/* S8039CD70_p: pointer type inferred from use (tinf): fn_8039CD70:p */
+/* S8039CD70_p: pointer type inferred from use (tinf): IzView_SetViewport:p */
 #define S8039CD70_p_MEMBERS \
     u8 p0[0x44]; \
     f32 f44; \
@@ -56,13 +56,13 @@ struct T_lbl_8056E020 { T_lbl_8056E020_MEMBERS };
 
 extern T_lbl_8056E020 lbl_8056E020;
 
-f32 fn_8039DF20(f32);
+f32 IzFSqrt(f32);
 
 extern s32 lbl_8056E500[];
 
 extern u8 lbl_8056E420[128];
 
-void fn_8039C770(void) {
+void IzVideo_ConfigureRenderMode(void) {
     u32 VIGetScanMode(void);
     u32 VIGetTvFormat(void);
     void GXAdjustForOverscan(void *, void *, s32, s32);
@@ -70,7 +70,7 @@ void fn_8039C770(void) {
     extern u8 GXNtsc480IntDf[];
     extern u8 GXPal528IntDf[];
     extern u8 GXEurgb60Hz480IntDf[];
-    extern T_lbl_8056E9F0 lbl_8056E9F0;
+    extern T_lbl_8056E9F0 gIzRenderMode;
     void *cfg;
 
     if (VIGetScanMode() == 2) {
@@ -98,63 +98,63 @@ void fn_8039C770(void) {
             break;
         }
     }
-    GXAdjustForOverscan(cfg, ((u8 *)&lbl_8056E9F0), 0, 0);
-    VIConfigure(((u8 *)&lbl_8056E9F0));
+    GXAdjustForOverscan(cfg, ((u8 *)&gIzRenderMode), 0, 0);
+    VIConfigure(((u8 *)&gIzRenderMode));
 }
 
-void *fn_8039C840(void) {
-    extern T_lbl_8056E9F0 lbl_8056E9F0;
+void *IzVideo_GetRenderMode(void) {
+    extern T_lbl_8056E9F0 gIzRenderMode;
 
-    return &lbl_8056E9F0;
+    return &gIzRenderMode;
 }
 
-f32 fn_8039C84C(void) {
+f32 IzVideo_GetFbWidth(void) {
     extern f32 lbl_8056FBF8;
     return lbl_8056FBF8;
 }
 
-f32 fn_8039C854(void) {
+f32 IzVideo_GetFbHeight(void) {
     extern f32 lbl_8056FBFC;
     return lbl_8056FBFC;
 }
 
-void fn_8039C85C(void) {
-    extern T_lbl_8056E9F0 lbl_8056E9F0;
-    void fn_8039CC5C(s32);
-    void fn_8039CC68(f32, f32);
-    void fn_8039CC7C(f32, f32);
-    void fn_8039CC90(f32, f32, f32, f32);
-    void fn_8039CCAC(f32);
-    void fn_8039CCBC(f32);
-    void fn_8039CD70(f32, f32, f32, f32);
-    void fn_8039CD40(f32, f32, f32, f32, f32);
-    void fn_8039C9B0(void);
+void IzView_Init(void) {
+    extern T_lbl_8056E9F0 gIzRenderMode;
+    void IzView_SetMode(s32);
+    void IzView_SetScreenSize(f32, f32);
+    void IzView_SetOffset(f32, f32);
+    void IzView_SetScissor(f32, f32, f32, f32);
+    void IzView_SetNear(f32);
+    void IzView_SetFar(f32);
+    void IzView_SetViewport(f32, f32, f32, f32);
+    void IzView_SetProjection(f32, f32, f32, f32, f32);
+    void IzView_Update(void);
     f32 f31 = 500.0f;
     f32 f30 = -1.0f;
     f32 f29 = -65535.0f;
 
-    fn_8039CC5C(0);
-    fn_8039CC68((f32) lbl_8056E9F0.fE, (f32) lbl_8056E9F0.f10);
-    fn_8039CC7C(0.0f, 0.0f);
-    fn_8039CC90(0.0f, 0.0f,
-                (f32) lbl_8056E9F0.fE - 1.0f,
-                (f32) lbl_8056E9F0.f10 - 1.0f);
-    fn_8039CCAC(f30);
-    fn_8039CCBC(f29);
-    fn_8039CD70(0.0f, 0.0f, 1.0f, 1.0f);
-    fn_8039CD40(0.5f * (f32) lbl_8056E9F0.fE,
-                0.5f * (f32) lbl_8056E9F0.f10,
+    IzView_SetMode(0);
+    IzView_SetScreenSize((f32) gIzRenderMode.fE, (f32) gIzRenderMode.f10);
+    IzView_SetOffset(0.0f, 0.0f);
+    IzView_SetScissor(0.0f, 0.0f,
+                (f32) gIzRenderMode.fE - 1.0f,
+                (f32) gIzRenderMode.f10 - 1.0f);
+    IzView_SetNear(f30);
+    IzView_SetFar(f29);
+    IzView_SetViewport(0.0f, 0.0f, 1.0f, 1.0f);
+    IzView_SetProjection(0.5f * (f32) gIzRenderMode.fE,
+                0.5f * (f32) gIzRenderMode.f10,
                 1.0f, 1.0f, f31);
-    fn_8039C9B0();
+    IzView_Update();
 }
 
-void fn_8039C9B0(void);
+void IzView_Update(void);
 
-void fn_8039C9B0(void)
+void IzView_Update(void)
 {
 
-  f32 fn_8039DF18(f32);
-  f32 fn_8039DF20(f32);
+  f32 IzFAbs(f32);
+  f32 IzFSqrt(f32);
   f32 *g = (f32 *) &lbl_8056E020;
   f32 *v = (f32 *) lbl_8056E500;
   f32 *o = (f32 *) lbl_8056E420;
@@ -197,13 +197,13 @@ void fn_8039C9B0(void)
   }
   o[0x4 / 4] = v[0x3C / 4];
   o[0x0 / 4] = v[0x40 / 4];
-  w = fn_8039DF18(x);
-  y = fn_8039DF18(h);
+  w = IzFAbs(x);
+  y = IzFAbs(h);
   o[0x2C / 4] = 2000.0f - ((w >= y) ? (w) : (y));
-  c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
-  y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
-  a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
-  d = fn_8039DF18(v[0x2C / 4] - v[0x24 / 4]);
+  c = IzFAbs(v[0x28 / 4] - v[0x18 / 4]);
+  y = IzFAbs(v[0x2C / 4] - v[0x1C / 4]);
+  a = IzFAbs(v[0x28 / 4] - v[0x20 / 4]);
+  d = IzFAbs(v[0x2C / 4] - v[0x24 / 4]);
   b = y * k;
   d = d * k;
   o[0xC / 4] = (c >= a) ? (c) : (a);
@@ -217,8 +217,8 @@ void fn_8039C9B0(void)
   y = v[0x38 / 4];
   c = v[0x30 / 4] * o[0xC / 4];
   k = (v[0x34 / 4] * ((f32) m)) / k;
-  a = 1.0f / fn_8039DF20((y * y) + (c * c));
-  sb = 1.0f / fn_8039DF20((y * y) + (k * k));
+  a = 1.0f / IzFSqrt((y * y) + (c * c));
+  sb = 1.0f / IzFSqrt((y * y) + (k * k));
   o[0x64 / 4] = 0.0f;
   o[0x74 / 4] = 0.0f;
   o[0x50 / 4] = 0.0f;
@@ -233,16 +233,16 @@ void fn_8039C9B0(void)
   o[0x48 / 4] = (-k) * sb;
 }
 
-void fn_8039CC5C(s32 arg0);
+void IzView_SetMode(s32 arg0);
 
-void fn_8039CC5C(s32 arg0) {
+void IzView_SetMode(s32 arg0) {
     extern s32 lbl_8056E500[];
     lbl_8056E500[0] = arg0;
 }
 
-void fn_8039CC68(f32 farg0, f32 farg1);
+void IzView_SetScreenSize(f32 farg0, f32 farg1);
 
-void fn_8039CC68(f32 farg0, f32 farg1) {
+void IzView_SetScreenSize(f32 farg0, f32 farg1) {
     extern s32 lbl_8056E500[];
     S8039CC68_p *p = (S8039CC68_p *)lbl_8056E500;
 
@@ -250,9 +250,9 @@ void fn_8039CC68(f32 farg0, f32 farg1) {
     p->fC = farg1;
 }
 
-void fn_8039CC7C(f32 farg0, f32 farg1);
+void IzView_SetOffset(f32 farg0, f32 farg1);
 
-void fn_8039CC7C(f32 farg0, f32 farg1) {
+void IzView_SetOffset(f32 farg0, f32 farg1) {
     extern s32 lbl_8056E500[];
     S8039CC7C_p *p = (S8039CC7C_p *)lbl_8056E500;
 
@@ -260,9 +260,9 @@ void fn_8039CC7C(f32 farg0, f32 farg1) {
     p->f14 = farg1;
 }
 
-void fn_8039CC90(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
+void IzView_SetScissor(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
-void fn_8039CC90(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void IzView_SetScissor(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E500[];
     S8039CC90_p *p = (S8039CC90_p *)lbl_8056E500;
 
@@ -272,26 +272,26 @@ void fn_8039CC90(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     p->f24 = farg3;
 }
 
-void fn_8039CCAC(f32 farg0);
+void IzView_SetNear(f32 farg0);
 
 typedef struct V_fn_8039CCAC_p {
     u8 p0[0x3C];
     f32 f3C;
 } V_fn_8039CCAC_p;
-void fn_8039CCAC(f32 farg0) {
+void IzView_SetNear(f32 farg0) {
     extern s32 lbl_8056E500[];
     V_fn_8039CCAC_p *p = (V_fn_8039CCAC_p *)lbl_8056E500;
 
     p->f3C = farg0;
 }
 
-void fn_8039CCBC(f32 farg0);
+void IzView_SetFar(f32 farg0);
 
 typedef struct V_fn_8039CCBC_p {
     u8 p0[0x40];
     f32 f40;
 } V_fn_8039CCBC_p;
-void fn_8039CCBC(f32 farg0) {
+void IzView_SetFar(f32 farg0) {
     extern s32 lbl_8056E500[];
 
     s32 fn_800160C8();
@@ -315,9 +315,9 @@ void fn_8039CCBC(f32 farg0) {
     p->f40 = farg0;
 }
 
-void fn_8039CD40(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
+void IzView_SetProjection(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 
-void fn_8039CD40(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
+void IzView_SetProjection(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     extern s32 lbl_8056E500[];
     S8039CD40_p *p = (S8039CD40_p *)lbl_8056E500;
 
@@ -332,16 +332,16 @@ typedef struct V_fn_8039CD60_p {
     u8 p0[0x38];
     f32 f38;
 } V_fn_8039CD60_p;
-f32 fn_8039CD60(void) {
+f32 IzView_GetDistance(void) {
     extern s32 lbl_8056E500[];
     V_fn_8039CD60_p *p = (V_fn_8039CD60_p *)lbl_8056E500;
 
     return p->f38;
 }
 
-void fn_8039CD70(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
+void IzView_SetViewport(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
-void fn_8039CD70(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void IzView_SetViewport(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E500[];
     S8039CD70_p *p = (S8039CD70_p *)lbl_8056E500;
 
@@ -364,13 +364,13 @@ void fn_8039CD9C(f32 farg0) {
     p->fA0 = farg0;
 }
 
-f32 fn_8039DF18(f32 farg0);
+f32 IzFAbs(f32 farg0);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 #pragma force_active on
 f32 lbl_8056FBF8 = 640.0f;  /* 0x8056FBF8 */
 f32 lbl_8056FBFC = 448.0f;  /* 0x8056FBFC */
 
-T_lbl_8056E9F0 lbl_8056E9F0 = {0};  /* 0x8056E9F0 */
+T_lbl_8056E9F0 gIzRenderMode = {0};  /* 0x8056E9F0 */

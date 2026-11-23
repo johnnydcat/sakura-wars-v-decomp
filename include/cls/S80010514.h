@@ -1,6 +1,6 @@
 #ifndef CLS_S80010514_H
 #define CLS_S80010514_H
-/* S80010514: first parameter of fn_80010514, fn_80017038 */
+/* S80010514: first parameter of GnkFileInit, GnkInit */
 #define S80010514_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

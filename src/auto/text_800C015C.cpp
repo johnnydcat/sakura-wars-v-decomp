@@ -40,7 +40,7 @@ typedef struct T_lbl_8043B210 T_lbl_8043B210;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern void *lbl_803EC960[];
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
@@ -52,7 +52,7 @@ static inline void ColorVertex_Set(ColorVertex *p,f32 x,f32 y,f32 z,u32 color) {
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
 typedef struct Triple {
     s32 unk0;
@@ -60,39 +60,39 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
-M2C_UNK fn_800BF1D8(void *, s32);
+M2C_UNK GnuWipe_dtor(void *, s32);
 
-M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-extern u8 lbl_803B9758[];
-void fn_800BF260(Obj803DFE00V *arg0);
-
-void fn_800BF2AC(void *arg0);
+M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern u8 lbl_803B9758[];
+void GnuWipe_Phase2Pre(Obj803DFE00V *arg0);
 
-M2C_UNK fn_800BF56C(void *arg0);
+void GnuWipe_Phase3Pre(void *arg0);
+
+extern u8 lbl_803B9758[];
+
+M2C_UNK GnuWipe_NextState(void *arg0);
 
 void *fn_800C015C(Obj803EC960 *arg0) {
-    M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+    M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-    ((M2C_UNK (*)(void))fn_800BF080)();
+    ((M2C_UNK (*)(void))GnuWipe_ctor)();
     arg0->f10 = lbl_803EC960;
     return arg0;
 }
 
 void *fn_800C0198(void *arg0, s32 arg1) {
-    M2C_UNK fn_800BF1D8(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK GnuWipe_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_800BF1D8(arg0, 0);
+        GnuWipe_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -106,8 +106,8 @@ void fn_800C01F0(Obj803EC960 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
 }
 
 void fn_800C0204(void) {
-    M2C_UNK fn_800BF56C(void *arg0);
-    ((M2C_UNK (*)(void))fn_800BF56C)();
+    M2C_UNK GnuWipe_NextState(void *arg0);
+    ((M2C_UNK (*)(void))GnuWipe_NextState)();
 }
 
 void fn_800C0208(Obj803EC960 *arg0) {
@@ -148,26 +148,26 @@ end=arg0->f80+arg0->f84;
 if(time<end) { arg0->f78=0; arg0->f7C=255; return; }
 end=arg0->f88+end;
 if(time<end) { arg0->f78=0; arg0->f7C = __cvt_fp2unsigned(255.0f*((end-time)/arg0->f88)); return; }
-fn_800BF56C(arg0);
+GnuWipe_NextState(arg0);
 }
 }
 
 void fn_800C0378(Obj803EC960 *arg0) {
-M2C_UNK fn_8036E2B0();
-M2C_UNK fn_8036E3A4();
+M2C_UNK HyPrim_Begin();
+M2C_UNK HyPrim_End();
 s32 fn_8036E4CC(s32,u32);
-M2C_UNK fn_8036E564(s32);
+M2C_UNK HyPrim_SetTexture(s32);
 M2C_UNK fn_8036E6F8(s32,s32,s32);
 void fn_8036E734(void*,s32,s32);
 QuadVertex tex[4];
 ColorVertex plain[4];
 u32 color;
 if (arg0->f78>0 || arg0->f7C>0) {
-fn_8036E2B0();
+HyPrim_Begin();
 if(arg0->f78>0) {
 color=(u32)arg0->f78<<24;
 color = (arg0->f90&0xffffff) | (color & 0xff000000);
-fn_8036E4CC(3,1); fn_8036E564(arg0->f34);
+fn_8036E4CC(3,1); HyPrim_SetTexture(arg0->f34);
 QuadVertex_Set(&tex[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,color);
 QuadVertex_Set(&tex[1],arg0->f3C,arg0->f48,arg0->f4C,arg0->f50,arg0->f5C,color);
 QuadVertex_Set(&tex[2],arg0->f44,arg0->f40,arg0->f4C,arg0->f58,arg0->f54,color);
@@ -186,25 +186,25 @@ ColorVertex_Set(&plain[3],arg0->f44,arg0->f48,arg0->f4C,color);
 
 fn_8036E734(plain,4,4);
 }
-fn_8036E3A4();
+HyPrim_End();
 }
 }
 
 /* .data 803EC960-803EC9A8 */
-void fn_800074F8();
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
+void IzTask_Kill();
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
 void *lbl_803EC960[18] = {
-    0, 0, &fn_800C0198, &fn_803ABC60,
-    &fn_803ABC64, &fn_800BF260, &fn_803ABC6C, &fn_800BF2AC,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_800C0204, &fn_800C0208,
+    0, 0, &fn_800C0198, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &GnuWipe_Phase2Pre, &IzTask_Phase2Post, &GnuWipe_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &fn_800C0204, &fn_800C0208,
     &fn_800C0378, 0
 };
 

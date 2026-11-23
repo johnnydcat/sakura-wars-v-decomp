@@ -1,16 +1,16 @@
 /* Functions from 0x8035EFEC to 0x8035F2E4, a part of text_8035DB80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S8035F118.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_8035F13C_arg0 { u8 p0[0x44]; f32 f44; } Vfn_8035F13C_arg0;
-/* S8035F110: first parameter of fn_8035F110 */
+/* S8035F110: first parameter of HyCameraMotion_SetFrame */
 #define S8035F110_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
 typedef struct S8035F110 { S8035F110_MEMBERS } S8035F110;
-/* S8035F120: first parameter of fn_8035F120 */
+/* S8035F120: first parameter of HyCameraMotion_GetFrameCount */
 #define S8035F120_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -26,29 +26,29 @@ struct S8035F120_f3C { S8035F120_f3C_MEMBERS };
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
-M2C_UNK fn_8035F3D4(void *, s32);
+M2C_UNK HyBase_dtor(void *, s32);
 
-void fn_8035F48C(s32);
+void HyBase_Release(s32);
 
-s32 fn_8035DF6C(void);
+s32 HyBase_GetSubType(void);
 
-s32 fn_8035DF74(void *arg0);
+s32 HyBase_GetType(void *arg0);
 
-void *fn_8035EFEC(Obj804389E0 *arg0, s32 arg1) {
-    M2C_UNK fn_8035F2E4(void *, s32);
-    void fn_8035F13C(Obj804389E0 *);
-    s32 fn_803A1608(void *, s32);
-    extern void *lbl_804389E0[8];
+void *HyCameraMotion_ctor(HyCameraMotion *arg0, s32 arg1) {
+    M2C_UNK HyBase_ctor(void *, s32);
+    void HyCameraMotion_Init(HyCameraMotion *);
+    s32 HyCamMotionData_Bind(void *, s32);
+    extern void *HyCameraMotion_vtbl[8];
 
-    fn_8035F2E4(arg0, arg1);
-    arg0->f10 = ((u8 *)lbl_804389E0);
-    fn_8035F13C(arg0);
+    HyBase_ctor(arg0, arg1);
+    arg0->f10 = ((u8 *)HyCameraMotion_vtbl);
+    HyCameraMotion_Init(arg0);
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_803A1608(&arg0->f3C, arg0->f20) == 0) {
+    if (HyCamMotionData_Bind(&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
-        fn_8036A57C(3, 0x4C);
+        HyError(3, 0x4C);
         return arg0;
     }
     arg0->f1C = 0;
@@ -56,18 +56,18 @@ void *fn_8035EFEC(Obj804389E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_8035F08C(Obj80438A40 *arg0, s32 arg1) {
-        M2C_UNK fn_8000D810(void *);
-    extern void *lbl_804389E0[8];
+void *HyCameraMotion_dtor(HyBase *arg0, s32 arg1) {
+        M2C_UNK GnkDelete(void *);
+    extern void *HyCameraMotion_vtbl[8];
 
     if (arg0 != NULL) {
-        arg0->f10 = ((u8 *)lbl_804389E0);
+        arg0->f10 = ((u8 *)HyCameraMotion_vtbl);
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_803A1734(&arg0->f3C);
+            HyCamMotionData_Clear(&arg0->f3C);
         }
-        fn_8035F3D4(arg0, 0);
+        HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -81,15 +81,15 @@ void fn_8035F10C(void) {
 
 }
 
-void fn_8035F110(S8035F110 *arg0, f32 farg0) {
+void HyCameraMotion_SetFrame(S8035F110 *arg0, f32 farg0) {
     arg0->f44 = farg0;
 }
 
-f32 fn_8035F118(S8035F118 *arg0) {
+f32 HyCameraMotion_GetFrame(S8035F118 *arg0) {
     return arg0->f44;
 }
 
-f32 fn_8035F120(S8035F120 *arg0) {
+f32 HyCameraMotion_GetFrameCount(S8035F120 *arg0) {
     
     f32 temp_f1;
 
@@ -100,8 +100,8 @@ f32 fn_8035F120(S8035F120 *arg0) {
     return temp_f1;
 }
 
-void fn_8035F13C(Obj804389E0 *arg0);
-void fn_8035F13C(Obj804389E0 *arg0) {
+void HyCameraMotion_Init(HyCameraMotion *arg0);
+void HyCameraMotion_Init(HyCameraMotion *arg0) {
     Vfn_8035F13C_arg0 *self = (Vfn_8035F13C_arg0 *)arg0;
     M2C_UNK fn_803A15F8(void *);
 
@@ -148,44 +148,44 @@ void fn_8035F1A4(s32 arg0) {
 
 void fn_8035F1AC(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803837CC(s32, s32, s32);
-    M2C_UNK fn_8039FE84(void *);
+    M2C_UNK IzRender_SetModelMtx(void *);
     extern u8 lbl_804396A0[48];
 
     if (arg1 == NULL) {
         arg1 = lbl_804396A0;
     }
-    fn_8039FE84(arg1);
+    IzRender_SetModelMtx(arg1);
     fn_803837CC(arg0 + 0x40, arg2, arg3);
 }
 
 void fn_8035F214(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80383BFC(s32, s32, s32);
-    M2C_UNK fn_8039FE84(void *);
+    M2C_UNK IzRender_SetModelMtx(void *);
     extern u8 lbl_804396A0[48];
 
     if (arg1 == NULL) {
         arg1 = lbl_804396A0;
     }
-    fn_8039FE84(arg1);
+    IzRender_SetModelMtx(arg1);
     fn_80383BFC(arg0 + 0x40, arg2, arg3);
 }
 
 void fn_8035F27C(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80382E3C(s32, s32, s32);
-    M2C_UNK fn_8039FE84(void *);
+    M2C_UNK IzRender_SetModelMtx(void *);
     extern u8 lbl_804396A0[48];
 
     if (arg1 == NULL) {
         arg1 = lbl_804396A0;
     }
-    fn_8039FE84(arg1);
+    IzRender_SetModelMtx(arg1);
     fn_80382E3C(arg0 + 0x40, arg2, arg3);
 }
 
-M2C_UNK fn_8035F2E4(void *arg0, s32 arg1);
+M2C_UNK HyBase_ctor(void *arg0, s32 arg1);
 
 #pragma force_active on
-void *lbl_804389E0[8] = {
-    0, 0, &fn_8035F08C, &fn_8035F108,
-    &fn_8035F10C, &fn_8035F48C, &fn_8035DF74, &fn_8035DF6C
+void *HyCameraMotion_vtbl[8] = {
+    0, 0, &HyCameraMotion_dtor, &fn_8035F108,
+    &fn_8035F10C, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
 };  /* 0x804389E0 size 0x20 */

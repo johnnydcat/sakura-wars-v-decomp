@@ -9,9 +9,9 @@ mw_comment_version: 14
 detect_objects: true
 detect_strings: true
 write_asm: true
-# fn_800174FC passes the constant 0x80202020 (inside fn_80201FF8's prologue): not an address
+# GnkSystemMonitor_ctor passes the constant 0x80202020 (inside AdvSystem_dtor's prologue): not an address
 block_relocations:
-# heap tag constant 0x80485A49 ('\x80HZI') in fn_8037D63C, not an address
+# heap tag constant 0x80485A49 ('\x80HZI') in IzHeapArea_Alloc, not an address
 - source: 0x8037D774
 - source: 0x8037D778
 # words inside embedded textures that look like addresses
@@ -51,31 +51,31 @@ extract:
   binary: assets/lbl_803E2BE0.tpl
   header: assets/lbl_803E2BE0.inc
   header_type: raw
-- symbol: lbl_803EDCE0
-  binary: assets/lbl_803EDCE0.tpl
-  header: assets/lbl_803EDCE0.inc
+- symbol: Loading_02_tpl
+  binary: assets/Loading_02_tpl.tpl
+  header: assets/Loading_02_tpl.inc
   header_type: raw
-- symbol: lbl_803EF1E0
-  binary: assets/lbl_803EF1E0.tpl
-  header: assets/lbl_803EF1E0.inc
+- symbol: Loading_03_tpl
+  binary: assets/Loading_03_tpl.tpl
+  header: assets/Loading_03_tpl.inc
   header_type: raw
-- symbol: lbl_803F06E0
-  binary: assets/lbl_803F06E0.tpl
-  header: assets/lbl_803F06E0.inc
+- symbol: Loading_04_tpl
+  binary: assets/Loading_04_tpl.tpl
+  header: assets/Loading_04_tpl.inc
   header_type: raw
-- symbol: lbl_803F1BE0
-  binary: assets/lbl_803F1BE0.tpl
-  header: assets/lbl_803F1BE0.inc
+- symbol: Loading_05_tpl
+  binary: assets/Loading_05_tpl.tpl
+  header: assets/Loading_05_tpl.inc
   header_type: raw
-- symbol: lbl_803F30E0
-  binary: assets/lbl_803F30E0.tpl
-  header: assets/lbl_803F30E0.inc
+- symbol: Loading_06_tpl
+  binary: assets/Loading_06_tpl.tpl
+  header: assets/Loading_06_tpl.inc
   header_type: raw
-- symbol: lbl_803F4600
-  binary: assets/lbl_803F4600.tpl
-  header: assets/lbl_803F4600.inc
+- symbol: Loading_00_tpl
+  binary: assets/Loading_00_tpl.tpl
+  header: assets/Loading_00_tpl.inc
   header_type: raw
-- symbol: lbl_803F5AE0
-  binary: assets/lbl_803F5AE0.tpl
-  header: assets/lbl_803F5AE0.inc
+- symbol: Loading_01_tpl
+  binary: assets/Loading_01_tpl.tpl
+  header: assets/Loading_01_tpl.inc
   header_type: raw

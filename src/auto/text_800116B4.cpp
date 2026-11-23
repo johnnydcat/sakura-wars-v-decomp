@@ -1,23 +1,23 @@
 /* Functions from 0x800116B4 to 0x800117D0, a part of text_80010CC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803B34A0.h"
-#include "cls/Obj80406178.h"
-#include "cls/Obj80439648.h"
+#include "cls/SlgWorkRef.h"
+#include "cls/IzHeap.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80010EB8: first parameter of fn_80010EB8, fn_80010EF4, fn_80010F94, fn_80011094, fn_80010FF0 */
+/* S80010EB8: first parameter of GnkLeakChecker_ctor, GnkLeakChecker_dtor, GnkLeakChecker_FreeList, GnkLeakChecker_Snapshot, GnkLeakChecker_AddHeap */
 #define S80010EB8_MEMBERS \
     s32 f0; \
     s32 f4;
 typedef struct S80010EB8 { S80010EB8_MEMBERS } S80010EB8;
-/* S80011194: first parameter of fn_80011194 */
+/* S80011194: first parameter of GnkLeakChecker_Check */
 #define S80011194_MEMBERS \
     void *f0; \
     s32 f4;
 typedef struct S80011194 { S80011194_MEMBERS } S80011194;
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -56,48 +56,48 @@ s32 fn_8000D60C(void);
 
 s32 fn_8000D614(void);
 
-char * fn_8000D61C(s32 arg0, s32 arg1);
-void * fn_8000D6A8(void);
+char * SysGetRootDir(s32 arg0, s32 arg1);
+void * SysGetHostModuleDir(void);
 
-void * fn_8000D6B8(void);
+void * SysGetCdModuleDir(void);
 
-s32 fn_8000D810(void *arg0);
+s32 GnkDelete(void *arg0);
 
-M2C_UNK fn_8000ECA8(const void *arg0, ...);
+M2C_UNK GnkPrintf(const void *arg0, ...);
 
-M2C_UNK fn_8000ED4C(void *arg0, ...);
+M2C_UNK GnkErrorf(void *arg0, ...);
 
-s32 fn_8000F60C(u32 arg0);
+s32 GnkMemMapGetSize(u32 arg0);
 
-s32 fn_8000F660(u32 arg0);
+s32 GnkMemMapGetAddr(u32 arg0);
 
-void fn_80010CC0(u32 arg0);
+void GnkSetFrameInterval(u32 arg0);
 
 M2C_UNK * fn_80010D10(void);
 
-s32 fn_80010D1C(s32 arg0);
+s32 GnkMainHeapInit(s32 arg0);
 
-s32 fn_80010E2C(s32 arg0, s32 arg1);
+s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 
-void fn_80010E90(s32 arg0, s32 arg1);
+void GnkMainHeapFree(s32 arg0, s32 arg1);
 
-s32 fn_80010EB0(void);
+s32 GnkGetMainHeap(void);
 
-void * fn_80010EB8(S80010EB8 *arg0);
+void * GnkLeakChecker_ctor(S80010EB8 *arg0);
 
-M2C_UNK fn_80010EF4(s32 arg0, s32 arg1);
+M2C_UNK GnkLeakChecker_dtor(s32 arg0, s32 arg1);
 
-M2C_UNK fn_80010F94(s32 arg0, s32 arg1);
+M2C_UNK GnkLeakChecker_FreeList(s32 arg0, s32 arg1);
 
-M2C_UNK fn_80010F94(s32 arg0, s32 arg1);
+M2C_UNK GnkLeakChecker_FreeList(s32 arg0, s32 arg1);
 
-void fn_80010FF0(s32 arg0, s32 arg1, s32 arg2);
+void GnkLeakChecker_AddHeap(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80011094(s32 arg0);
+void GnkLeakChecker_Snapshot(s32 arg0);
 
-void fn_80011194(S80011194 *arg0);
+void GnkLeakChecker_Check(S80011194 *arg0);
 
-s32 fn_80011318(s32 arg0);
+s32 GnkEffectHeapCreate(s32 arg0);
 
 #pragma push
 
@@ -105,23 +105,23 @@ s32 fn_80011318(s32 arg0);
 
 #pragma push
 
-s32 fn_800116B4(s32 arg0) {
-    s32 fn_8000D760(s32);
-    s32 fn_8037D1B4(s32, s32, s32, s32);
-    extern s32 lbl_8056FCC8;
-    Obj80439648 *obj;
+s32 GnkTaskHeapCreate(s32 arg0) {
+    s32 GnkNew(s32);
+    s32 IzHeap_ctor(s32, s32, s32, s32);
+    extern s32 gGnkTaskHeap;
+    IzHeap *obj;
 
-    if (lbl_8056FCC8 == 0) {
-        obj = (Obj80439648 *)fn_8000D760(0x24);
+    if (gGnkTaskHeap == 0) {
+        obj = (IzHeap *)GnkNew(0x24);
         if (obj != 0) {
-            obj = (Obj80439648 *)fn_8037D1B4(((s32)obj), fn_8000F660(9), fn_8000F60C(9), 0x10);
+            obj = (IzHeap *)IzHeap_ctor(((s32)obj), GnkMemMapGetAddr(9), GnkMemMapGetSize(9), 0x10);
         }
-        lbl_8056FCC8 = ((s32)obj);
+        gGnkTaskHeap = ((s32)obj);
         if (obj != 0) {
             if (arg0 != 0) {
                 u8 *p;
                 obj->f18 = 3;
-                p = (u8 *) lbl_8056FCC8;
+                p = (u8 *) gGnkTaskHeap;
                 p[0x20] = 0xEA;
                 p[0x21] = 0;
             } else {
@@ -134,87 +134,87 @@ s32 fn_800116B4(s32 arg0) {
 }
 
 #pragma push
-void fn_80011780(void) {
- extern s32 lbl_8056FCC8;
- if(lbl_8056FCC8) { delete (DelObj10 *)lbl_8056FCC8; lbl_8056FCC8=0; }
+void GnkTaskHeapDestroy(void) {
+ extern s32 gGnkTaskHeap;
+ if(gGnkTaskHeap) { delete (DelObj10 *)gGnkTaskHeap; gGnkTaskHeap=0; }
 }
 #pragma pop
 
-s32 fn_800117C8(void) {
-    extern s32 lbl_8056FCC8;
-    return lbl_8056FCC8;
+s32 GnkGetTaskHeap(void) {
+    extern s32 gGnkTaskHeap;
+    return gGnkTaskHeap;
 }
 
-void fn_800117D0(s32 arg0, s32 arg1);
+void GnkMainLoop(s32 arg0, s32 arg1);
 
-s32 fn_800119AC(void);
+s32 GnkGetArgc(void);
 
-s32 fn_800119B4(void);
+s32 GnkGetArgv(void);
 
-void fn_800119BC(void);
+void GnkResetCallback(void);
 
-void fn_80011A04(void);
+void GnkPowerCallback(void);
 
-void fn_80011A1C(void);
+void GnkInitResetCallbacks(void);
 
-void fn_80011A1C(void);
+void GnkInitResetCallbacks(void);
 
-void fn_80011A64(void);
+void GnkCheckRestart(void);
 
-void fn_80011A64(void);
+void GnkCheckRestart(void);
 
-void fn_80011AA4(void);
+void GnkCheckShutdown(void);
 
-void fn_80011AA4(void);
+void GnkCheckShutdown(void);
 
-void fn_80011AE0(void);
+void GnkCheckReturnToMenu(void);
 
-void fn_80011AE0(void);
+void GnkCheckReturnToMenu(void);
 
-void fn_80011B1C(void);
+void GnkCheckReturnToDataManager(void);
 
-void fn_80011B1C(void);
-M2C_UNK fn_80011B58();
+void GnkCheckReturnToDataManager(void);
+M2C_UNK GnkPrepareReset();
 
-void fn_80011BC4(s32 arg0);
+void GnkMsManager_Create(s32 arg0);
 
-void fn_80011C08(s32 arg0, s32 arg1, s32 arg2);
+void GnkMsSetupVoice(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80011C24(void);
 
-void fn_80011C3C(s32 arg0);
+void GnkMsSetOutputMode(s32 arg0);
 
-void fn_80011C48(void);
+void GnkMsUpdateMixSettings(void);
 
-void fn_80011C4C(void);
+void GnkMsSetupSoundArchive(void);
 
-void fn_80011C54(s32 arg0);
+void GnkMsSetAdxList(s32 arg0);
 
-void fn_80011C60(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void GnkMsPlayVoice(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_80011C84(s32 arg0, s32 arg1, s32 arg2);
+void GnkMsPlayVoiceById(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80011CA0(s32 arg0);
+void GnkMsStopVoice(s32 arg0);
 
-void fn_80011CAC(s32 arg0, s32 arg1);
+void GnkMsPauseVoice(s32 arg0, s32 arg1);
 
-void fn_80011CD0(s32 arg0);
+void GnkMsIsVoicePlaying(s32 arg0);
 
-void fn_80011CDC(s32 arg0);
+void GnkMsIsVoicePlayEnd(s32 arg0);
 
-void fn_80011CE8(s32 arg0, f32 farg0);
+void GnkMsSetVoiceVolume(s32 arg0, f32 farg0);
 
-s32 fn_80011CF4(s32 arg0);
+s32 GnkMsGetVoiceVolume(s32 arg0);
 
-s32 fn_80011D28(s32 arg0, s32 arg1);
+s32 GnkMsSetMovieTable(s32 arg0, s32 arg1);
 
-void fn_80011D50(s32 arg0, s32 arg1, s32 arg2);
+void GnkMsPlayMovie(s32 arg0, s32 arg1, s32 arg2);
 
 void fn_80011D6C(s32 arg0);
 
 void fn_80011D78(void);
 
-void fn_80011D80(void);
+void GnkMsStopMovie(void);
 
 void fn_80011D88(s32 arg0);
 
@@ -226,40 +226,40 @@ void fn_80011DA4(void);
 
 void fn_80011DAC(s32 arg0);
 
-void fn_80011DB8(void);
+void GnkMsGetMovie(void);
 
 void fn_80011DC0(s32 arg0, f32 farg0);
 
-s32 fn_80011DCC(s32 arg0, s32 arg1);
+s32 GnkMsSetBgmTable(s32 arg0, s32 arg1);
 
-s32 fn_80012208(void *arg0, s32 arg1);
+s32 GnkMsManager_ctor(void *arg0, s32 arg1);
 
-M2C_UNK fn_80012CC4(s32 arg0, s32 arg1);
+M2C_UNK GnkMsManager_SetOutputMode(s32 arg0, s32 arg1);
 
-M2C_UNK fn_80012EFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+M2C_UNK GnkMsManager_SetupVoice(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void fn_80012F2C(void *arg0, s32 arg1);
+void GnkMsManager_SetAdxList(void *arg0, s32 arg1);
 
-s32 fn_80012F34(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
+s32 GnkMsManager_PlayVoice(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 
-s32 fn_800131D8(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
+s32 GnkMsManager_PlayVoiceById(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 
-void fn_80013384(void *arg0, s32 arg1, s32 arg2);
+void GnkMsManager_PauseVoice(void *arg0, s32 arg1, s32 arg2);
 
-void fn_80019338(void);
+void GnkHbmCreate(void);
 
-s32 fn_8001936C(void);
-s32 fn_800193A4(void);
+s32 GnkHbmUpdate(void);
+s32 GnkHbmIsActive(void);
 
 void fn_80019518(void);
 
-void fn_80019F80(void);
+void WdcCreate(void);
 
-s32 fn_80019FB4(void);
+s32 WdcUpdate(void);
 
-s32 fn_80019FEC(void);
+s32 WdcIsActive(void);
 
-s32 fn_8037D2CC(s32, s32, s32);
+s32 IzHeap_Alloc(s32, s32, s32);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -275,6 +275,6 @@ extern u8 lbl_8043B320[40];
 extern const char lbl_803B40A8[136];
 
 /* .sbss of this file */
-s32 lbl_8056FCC8 = 0;
+s32 gGnkTaskHeap = 0;
 
 } /* extern "C" */

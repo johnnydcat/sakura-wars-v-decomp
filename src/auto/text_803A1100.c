@@ -3,7 +3,7 @@
 #include "cls/S8038D90C.h"
 #include "cls/S8039828C.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8038DA18: first parameter of fn_803A19DC */
+/* S8038DA18: first parameter of HyModelData_Bind */
 #define S8038DA18_MEMBERS \
     s32 f0; \
     u8 *f4; \
@@ -12,17 +12,17 @@
     u8 pE[0x2]; \
     s32 f10;
 typedef struct S8038DA18 { S8038DA18_MEMBERS } S8038DA18;
-/* S803A1360: first parameter of fn_803A1360 */
+/* S803A1360: first parameter of HyCamData_Init */
 #define S803A1360_MEMBERS \
     u8 p0[0x50]; \
     s32 f50;
 typedef struct S803A1360 { S803A1360_MEMBERS } S803A1360;
-/* S803A13A4: first parameter of fn_803A13A4 */
+/* S803A13A4: first parameter of HyCamData_Bind */
 #define S803A13A4_MEMBERS \
     u8 p0[0x50]; \
     u8 *f50;
 typedef struct S803A13A4 { S803A13A4_MEMBERS } S803A13A4;
-/* S803A15F8: first parameter of fn_803A15F8; merged: S803A1734, fn_803A1B84 */
+/* S803A15F8: first parameter of fn_803A15F8; merged: S803A1734, HyModelData_Release */
 #define S803A15F8_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -30,11 +30,11 @@ typedef struct S803A13A4 { S803A13A4_MEMBERS } S803A13A4;
     s16 fC; \
     s16 fE;
 typedef struct S803A15F8 { S803A15F8_MEMBERS } S803A15F8;
-/* S803A1BFC: first parameter of fn_803A1BFC */
+/* S803A1BFC: first parameter of HyBspData_Setup */
 #define S803A1BFC_MEMBERS \
     u32 f0;
 typedef struct S803A1BFC { S803A1BFC_MEMBERS } S803A1BFC;
-/* S803A1CFC: first parameter of fn_803A1CFC */
+/* S803A1CFC: first parameter of IzSwap32Vec4Array */
 #define S803A1CFC_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -188,7 +188,7 @@ struct T_fn_803A1B84_p_2 { T_fn_803A1B84_p_2_MEMBERS };
 
 static inline u32 SwapU32(u32);
 
-void fn_8039EF84(s32, s32, f32, f32);
+void IzCurve_EvalChannels(s32, s32, f32, f32);
 
 typedef struct { f32 x, y, z; } Vec8039318C;
 
@@ -216,27 +216,27 @@ s32 fn_80388C88(void);
 
 void fn_8038D90C(void *arg0);
 
-void fn_8039AFEC(u8 *arg0, s32 arg1);
+void IzChunk_Relocate(u8 *arg0, s32 arg1);
 
-s32 fn_8039B1D0(s32 *arg0);
+s32 IzChunk_GetMagic(s32 *arg0);
 
-u8 * fn_8039B1D8(u8 *arg0);
+u8 * IzChunk_GetData(u8 *arg0);
 
-void fn_8039E28C(void);
+void IzMtx_Identity(void);
 
-void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
+void IzMtx_RotRadZYX(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
 
-M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
+M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
-void fn_8039EC00(s32 *arg0, const s32 *arg1, s32 arg2);
+void IzStdCopyWords(s32 *arg0, const s32 *arg1, s32 arg2);
 
-void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
+void IzVec_Cross(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
 
-f32 fn_803A10FC(const f32 *arg0, const f32 *arg1);
+f32 IzVec_Dot(const f32 *arg0, const f32 *arg1);
 
 void PSVECNormalize(f32 *, f32 *);
 extern const f32 lbl_80575C10;
@@ -244,7 +244,7 @@ extern const f32 lbl_80575C10;
 /* VEC3 normalise: copy, then PSVECNormalize only when the squared length is above the epsilon. The squared length
    is nw4r's VEC3LenSq paired-single asm block (math_types.h), here taking z from its register */
 
-M2C_UNK fn_803A1100(Vec8039318C *arg0, const f32 *arg1) {
+M2C_UNK IzVec_Normalize(Vec8039318C *arg0, const f32 *arg1) {
     Vec8039318C *dst = arg0;
     const Vec8039318C *src = (const Vec8039318C *)arg1;
     Vec8039318C tmp;
@@ -281,13 +281,13 @@ M2C_UNK fn_803A1100(Vec8039318C *arg0, const f32 *arg1) {
     }
 }
 
-f32 fn_803A1194(const f32 *arg0) {
+f32 IzVec_Length(const f32 *arg0) {
     f64 sqrt(f32);
 
     return sqrt(arg0[0] * arg0[0] + arg0[1] * arg0[1] + arg0[2] * arg0[2]);
 }
 
-void fn_803A11D0(f32 *arg0, const f32 *arg1, const f32 *arg2) {
+void IzVec_Add(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     f32 x;
     f32 y;
     f32 z;
@@ -309,7 +309,7 @@ void fn_803A11D0(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     arg0[2] = z;
 }
 
-void fn_803A1240(f32 *arg0, const f32 *arg1, const f32 *arg2) {
+void IzVec_Sub(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     f32 x;
     f32 y;
     f32 z;
@@ -331,7 +331,7 @@ void fn_803A1240(f32 *arg0, const f32 *arg1, const f32 *arg2) {
     arg0[2] = z;
 }
 
-void fn_803A12B0(f32 *arg0, const f32 *arg1, f32 s) {
+void IzVec_Scale(f32 *arg0, const f32 *arg1, f32 s) {
     f32 x;
     f32 y;
     f32 z;
@@ -353,7 +353,7 @@ void fn_803A12B0(f32 *arg0, const f32 *arg1, f32 s) {
     arg0[2] = z;
 }
 
-void fn_803A1308(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
+void IzVec_Lerp(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
     extern const f32 lbl_80575C14;
     f32 inv = lbl_80575C14 - t;
     f32 x;
@@ -376,43 +376,43 @@ void fn_803A1354(void) {
 
 }
 
-void fn_803A1358(M2C_UNK arg0) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    fn_8039EBF0(arg0, 0x50);
+void HyCamData_Clear(M2C_UNK arg0) {
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    IzStdMemZero(arg0, 0x50);
 }
 
-s32 fn_803A1360(S803A1360 *arg0, s32 arg1) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    void fn_8039EBFC();
+s32 HyCamData_Init(S803A1360 *arg0, s32 arg1) {
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    void IzStdMemcpy();
 
     arg0->f50 = 0;
     if (arg1 != 0) {
-        fn_8039EBFC(arg0, arg1, 0x50);
+        IzStdMemcpy(arg0, arg1, 0x50);
     } else {
-        fn_8039EBF0((M2C_UNK) arg0, 0x50);
+        IzStdMemZero((M2C_UNK) arg0, 0x50);
     }
     return 1;
 }
 
-s32 fn_803A13A4(S803A13A4 *arg0, u8 *arg1) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    void fn_8039EBFC();
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
-    void fn_80382D68(s32, s32);
+s32 HyCamData_Bind(S803A13A4 *arg0, u8 *arg1) {
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    void IzStdMemcpy();
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
+    void HyReportError(s32, s32);
     u8 *var_r31;
 
-    fn_8039EBF0((M2C_UNK) arg0, 0x50);
+    IzStdMemZero((M2C_UNK) arg0, 0x50);
     arg0->f50 = NULL;
-    if (fn_8039B1D0((s32 *) arg1) == 0x4843414D) {
-        var_r31 = fn_8039B1D8(arg1);
-        if (fn_8039B1D0((s32 *) var_r31) == 0x4B464341) {
-            fn_8039EBFC(arg0, fn_8039B1D8(var_r31), 0x50);
+    if (IzChunk_GetMagic((s32 *) arg1) == 0x4843414D) {
+        var_r31 = IzChunk_GetData(arg1);
+        if (IzChunk_GetMagic((s32 *) var_r31) == 0x4B464341) {
+            IzStdMemcpy(arg0, IzChunk_GetData(var_r31), 0x50);
             arg0->f50 = arg1;
             return 1;
         }
     }
-    fn_80382D68(3, 0xA);
+    HyReportError(3, 0xA);
     return 0;
 }
 
@@ -420,9 +420,9 @@ void fn_803A1454(void) {
 
 }
 
-void fn_803A1458(f32 *arg0, const f32 *arg1) {
-    M2C_UNK fn_803A1100(Vec8039318C *, const f32 *);
-    void fn_8039E28C();
+void HyCamData_CalcViewMtx(f32 *arg0, const f32 *arg1) {
+    M2C_UNK IzVec_Normalize(Vec8039318C *, const f32 *);
+    void IzMtx_Identity();
     f32 m[12];
     f32 *y;
     f32 *z;
@@ -433,62 +433,62 @@ void fn_803A1458(f32 *arg0, const f32 *arg1) {
     arg0[8]=arg1[0]-arg1[4];
     arg0[9]=arg1[1]-arg1[5];
     z[2]=arg1[2]-arg1[6];
-    fn_803A1100((Vec8039318C *)z,z);
-    dot=fn_803A10FC(z,arg1+8);
+    IzVec_Normalize((Vec8039318C *)z,z);
+    dot=IzVec_Dot(z,arg1+8);
     a=-(dot*z[0]-arg1[8]);
     b=-(dot*z[1]-arg1[9]);
     c=-(dot*z[2]-arg1[10]);
     y[0]=a; y[1]=b; y[2]=c;
-    fn_803A1100((Vec8039318C *)y,y);
-    fn_803A1018(arg0,y,z);
-    arg0[3]=-fn_803A10FC(arg0,arg1);
-    y[3]=-fn_803A10FC(y,arg1);
-    z[3]=-fn_803A10FC(z,arg1);
-    fn_8039E28C(m);
-    fn_8039EAA8((s32)m,arg1[12],arg1[13],arg1[14]);
-    fn_8039E2A8((s32)arg0,(s32)m,(s32)arg0);
+    IzVec_Normalize((Vec8039318C *)y,y);
+    IzVec_Cross(arg0,y,z);
+    arg0[3]=-IzVec_Dot(arg0,arg1);
+    y[3]=-IzVec_Dot(y,arg1);
+    z[3]=-IzVec_Dot(z,arg1);
+    IzMtx_Identity(m);
+    IzMtx_RotRadZYX((s32)m,arg1[12],arg1[13],arg1[14]);
+    IzMtx_Concat((s32)arg0,(s32)m,(s32)arg0);
 }
 
-void fn_803A15A0(M2C_UNK arg0, M2C_UNK arg1) {
-    void fn_8039EBFC();
+void HyCamData_SetPos(M2C_UNK arg0, M2C_UNK arg1) {
+    void IzStdMemcpy();
 
-    fn_8039EBFC(arg0, arg1, 0x10);
+    IzStdMemcpy(arg0, arg1, 0x10);
 }
 
-void fn_803A15A8(f32 (*arg0)[4], void *arg1) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0[1], arg1, 0x10);
+void HyCamData_SetTarget(f32 (*arg0)[4], void *arg1) {
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0[1], arg1, 0x10);
 }
 
-void fn_803A15B4(f32 (*arg0)[4], void *arg1) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0[2], arg1, 0x10);
+void HyCamData_SetUp(f32 (*arg0)[4], void *arg1) {
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0[2], arg1, 0x10);
 }
 
-void fn_803A15C0(f32 (*arg0)[4], s32 arg1) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0[3], arg1, 0x10);
+void HyCamData_SetRot(f32 (*arg0)[4], s32 arg1) {
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0[3], arg1, 0x10);
 }
 
-void fn_803A15CC(M2C_UNK arg0, M2C_UNK arg1) {
-    void fn_8039EBFC();
+void HyCamData_GetPos(M2C_UNK arg0, M2C_UNK arg1) {
+    void IzStdMemcpy();
 
-    fn_8039EBFC(arg0, arg1, 0x10);
+    IzStdMemcpy(arg0, arg1, 0x10);
 }
 
-void fn_803A15D4(void *arg0, f32 (*arg1)[4]) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg1[1], 0x10);
+void HyCamData_GetTarget(void *arg0, f32 (*arg1)[4]) {
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0, arg1[1], 0x10);
 }
 
-void fn_803A15E0(void *arg0, f32 (*arg1)[4]) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg1[2], 0x10);
+void HyCamData_GetUp(void *arg0, f32 (*arg1)[4]) {
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0, arg1[2], 0x10);
 }
 
-void fn_803A15EC(s32 arg0, f32 (*arg1)[4]) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg1[3], 0x10);
+void HyCamData_GetRot(s32 arg0, f32 (*arg1)[4]) {
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0, arg1[3], 0x10);
 }
 
 void fn_803A15F8(S803A15F8 *arg0) {
@@ -500,47 +500,47 @@ typedef struct T803A1608_header {
     u8 p0[0xC];
     u16 fC;
 } T803A1608_header;
-s32 fn_803A1608(u32 *arg0, u8 *arg1) {
- s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
+s32 HyCamMotionData_Bind(u32 *arg0, u8 *arg1) {
+ s32 IzChunk_GetMagic(s32 *); u8 *IzChunk_GetData(u8 *); void IzChunk_Relocate(u8 *, s32); void HyReportError(s32,s32);
  T803A1608_header *header; T_fn_803A1608_data *data; u32 x; f32 y; u64 *p;
  arg0[1]=0;
- if(fn_8039B1D0((s32 *)arg1)==0x48434D54) {
- header=(T803A1608_header *)fn_8039B1D8(arg1);
- if(fn_8039B1D0((s32 *)header)==0x4B46434D) {
- data=(T_fn_803A1608_data *)fn_8039B1D8(((u8 *)header));
- if(!(header->fC&0x100)) fn_8039AFEC(((u8 *)header),1);
+ if(IzChunk_GetMagic((s32 *)arg1)==0x48434D54) {
+ header=(T803A1608_header *)IzChunk_GetData(arg1);
+ if(IzChunk_GetMagic((s32 *)header)==0x4B46434D) {
+ data=(T_fn_803A1608_data *)IzChunk_GetData(((u8 *)header));
+ if(!(header->fC&0x100)) IzChunk_Relocate(((u8 *)header),1);
  x=data->f0; data->f0=__lwbrx(&x,0);
  y=data->f4; data->f4_u=__lwbrx(&y,0);
  p=data->f8; if(p) { union {u64 q; u32 w[2];} value; value.q=*p; *p=SwapU64LocalA(value.q); }
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
- fn_80382D68(3,11); return 0;
+ HyReportError(3,11); return 0;
 }
 
-void fn_803A1734(S803A15F8 *arg0) {
+void HyCamMotionData_Clear(S803A15F8 *arg0) {
     arg0->f0 = 0;
     arg0->f4 = 0;
 }
 
-void fn_803A1744(s32 arg0, void **arg1, f32 farg2) {
+void HyCamMotionData_Eval(s32 arg0, void **arg1, f32 farg2) {
     
     T_fn_803A1744_temp_r5 *temp_r5;
 
     temp_r5 = *arg1;
-    fn_8039EF84(arg0, temp_r5->f8, farg2, temp_r5->f4);
+    IzCurve_EvalChannels(arg0, temp_r5->f8, farg2, temp_r5->f4);
 }
 
-void fn_803A1754(void *arg0) {
-    void *fn_803A1818(void);
-    void fn_8039EBFC();
+void IzDispBuf_Init(void *arg0) {
+    void *IzDispBuf_GetState(void);
+    void IzStdMemcpy();
     extern s32 lbl_80570C20;
     s32 *temp_r31;
     s32 *p;
     s32 *block;
     s32 i;
 
-    temp_r31 = fn_803A1818();
-    fn_8039EBFC(temp_r31, arg0, 0x18);
+    temp_r31 = IzDispBuf_GetState();
+    IzStdMemcpy(temp_r31, arg0, 0x18);
     p = temp_r31;
     for (i = 0; i < 3; i++) {
         block = (s32 *)p[0];
@@ -554,21 +554,21 @@ void fn_803A1754(void *arg0) {
     lbl_80570C20 = -1;
 }
 
-void * fn_803A1818(void);
+void * IzDispBuf_GetState(void);
 
-void *fn_803A1818(void) {
+void *IzDispBuf_GetState(void) {
     extern u8 lbl_8056EB60[0x30];
 
     return &lbl_8056EB60;
 }
 
-void fn_803A1824(void) {void fn_8039EBFC();
-    void *fn_803A1818(void);
+void IzDispBuf_Reset(void) {void IzStdMemcpy();
+    void *IzDispBuf_GetState(void);
     s32 i;
     s32 *p;
 
-    p = fn_803A1818();
-    fn_8039EBFC(p + 6, p, 0x18);
+    p = IzDispBuf_GetState();
+    IzStdMemcpy(p + 6, p, 0x18);
     for (i = 0; i < 3; i++) {
         DCInvalidateRange((void *) p[0], p[3]);
         p++;
@@ -584,15 +584,15 @@ typedef struct T803A1888_a {
     u32 f28;
     u32 f2C;
 } T803A1888_a;
-void *fn_803A1888(s32 arg0, s32 arg1) {
-    void *fn_803A1818(void);
+void *IzDispBuf_Alloc(s32 arg0, s32 arg1) {
+    void *IzDispBuf_GetState(void);
     T803A1888_a *heap;
     u32 size;
     u32 *ptr;
     u32 *ret;
     u32 i;
 
-    heap = fn_803A1818();
+    heap = IzDispBuf_GetState();
     size = (arg0 + 0x1F) & ~0x1F;
     ptr = (u32 *) heap->f18[0];
     i = 0;
@@ -636,18 +636,18 @@ s32 fn_803A193C(S8039828C *arg0, s32 arg1, T_fn_803A193C_arg2 *arg2) {
     return 1;
 }
 
-void *fn_803A1974(S8038D90C *arg0) {
-    M2C_UNK fn_803A21D0(void *, s32);
+void *HyModelData_SetupObject(S8038D90C *arg0) {
+    M2C_UNK HyModelData_SwapObject(void *, s32);
     void fn_8038D90C(void *);
-    void fn_803AA9CC(void *);
+    void HyModelData_Compile(void *);
     u32 temp_r3;
 
-    fn_803A21D0(arg0, 1);
+    HyModelData_SwapObject(arg0, 1);
     temp_r3 = arg0->f0;
     if ((temp_r3 >> 0x1C) == 3 && (temp_r3 & 0xF) == 3 && ((temp_r3 >> 4) & 0xF) == 0) {
         fn_8038D90C(arg0);
     }
-    fn_803AA9CC(arg0);
+    HyModelData_Compile(arg0);
     return arg0;
 }
 
@@ -657,46 +657,46 @@ typedef struct T803A19DC_p {
     u32 f8;
     u16 fC;
 } T803A19DC_p;
-s32 fn_803A19DC(S8038DA18 *arg0, s32 arg1) {
-    void fn_80382D68(s32, s32);
-    void fn_8039AFEC(u8 *, s32);
+s32 HyModelData_Bind(S8038DA18 *arg0, s32 arg1) {
+    void HyReportError(s32, s32);
+    void IzChunk_Relocate(u8 *, s32);
     extern const u32 lbl_803DB948[4];
     T803A19DC_p *p; u8 *end;
     u32 a, b;
     s16 count;
-    if (fn_8039B1D0((s32 *)arg1) == 0x484D444C) {
-        p = (T803A19DC_p *)fn_8039B1D8((u8 *)arg1);
+    if (IzChunk_GetMagic((s32 *)arg1) == 0x484D444C) {
+        p = (T803A19DC_p *)IzChunk_GetData((u8 *)arg1);
         a = ((u32 *)arg1)[1];
         b = ((u32 *)arg1)[2];
         arg0->f4 = (u8 *)arg1;
         end = (u8 *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)arg1) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
-        while (((u8 *)p) < end && fn_8039B1D0((s32 *)p) == 0x4B464D44 && arg0->fC < 4) {
-            if (!(p->fC & 0x100)) fn_8039AFEC(((u8 *)p),1);
-            ((void **)arg0)[4 + arg0->fC] = fn_803A1974((S8038D90C *)fn_8039B1D8(((u8 *)p)));
+        while (((u8 *)p) < end && IzChunk_GetMagic((s32 *)p) == 0x4B464D44 && arg0->fC < 4) {
+            if (!(p->fC & 0x100)) IzChunk_Relocate(((u8 *)p),1);
+            ((void **)arg0)[4 + arg0->fC] = HyModelData_SetupObject((S8038D90C *)IzChunk_GetData(((u8 *)p)));
             arg0->fC++;
             do {
                 a = p->f4;
                 b = p->f8;
                 p = (T803A19DC_p *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)p) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
-            } while (fn_8039B1D0((s32 *)p) == 0x504F4630);
+            } while (IzChunk_GetMagic((s32 *)p) == 0x504F4630);
         }
         count = arg0->fC;
         if (count > 0) {
             arg0->f0 = arg0->f10;
             if (count > 1) {
                 arg0->f8 = 1;
-                fn_8039EC00((s32 *)((u8 *)((s32)arg0)+32),((const s32 *)lbl_803DB948),4);
+                IzStdCopyWords((s32 *)((u8 *)((s32)arg0)+32),((const s32 *)lbl_803DB948),4);
             }
             return 1;
         }
     }
     arg0->f4 = 0;
-    fn_80382D68(3,6);
+    HyReportError(3,6);
     return 0;
 }
 
-void fn_803A1B84(S803A15F8 *arg0) {
- void fn_803AABF8(void*);
+void HyModelData_Release(S803A15F8 *arg0) {
+ void HyModelData_FreeCompiled(void*);
  void *q;
  s32 zero;
  T_fn_803A1B84_p *p;
@@ -710,7 +710,7 @@ void fn_803A1B84(S803A15F8 *arg0) {
  for(i=0;i<4;i++) {
  q=p->f10;
  if((u32)q > 0) {
- fn_803AABF8(q);
+ HyModelData_FreeCompiled(q);
  {
  T_fn_803A1B84_p_2 *vT_fn_803A1B84_p_2 = (T_fn_803A1B84_p_2 *)p;
  vT_fn_803A1B84_p_2->f10=zero;
@@ -724,45 +724,45 @@ void fn_803A1BF8(void) {
 
 }
 
-void *fn_803A1BFC(S803A1BFC *arg0) {
-    M2C_UNK fn_803A25A0(void *, s32);
-    void fn_803AAD04(void *);
+void *HyBspData_Setup(S803A1BFC *arg0) {
+    M2C_UNK HyBspData_SwapObject(void *, s32);
+    void HyBspData_Compile(void *);
     void fn_803A1BF8();
     u32 temp_r3;
 
-    fn_803A25A0(arg0, 1);
+    HyBspData_SwapObject(arg0, 1);
     temp_r3 = arg0->f0;
     if ((temp_r3 >> 0x1C) == 3 && (temp_r3 & 0xF) == 3 && ((temp_r3 >> 4) & 0xF) == 0) {
         fn_803A1BF8(arg0);
     }
-    fn_803AAD04(arg0);
+    HyBspData_Compile(arg0);
     return arg0;
 }
 
-s32 fn_803A1C64(s32 *arg0, u8 *arg1) {
-    void fn_8039AFEC(u8 *, s32);
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
+s32 HyBspData_Bind(s32 *arg0, u8 *arg1) {
+    void IzChunk_Relocate(u8 *, s32);
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
     u8 *p;
 
-    if (fn_8039B1D0((s32 *)arg1) == 'HBSP') {
-        p = fn_8039B1D8(arg1);
-        if (fn_8039B1D0((s32 *)p) == 'KFBS') {
+    if (IzChunk_GetMagic((s32 *)arg1) == 'HBSP') {
+        p = IzChunk_GetData(arg1);
+        if (IzChunk_GetMagic((s32 *)p) == 'KFBS') {
             if (!(*(u16 *)(p + 0xC) & 0x100)) {
-                fn_8039AFEC(p, 1);
+                IzChunk_Relocate(p, 1);
             }
-            *arg0 = (s32)fn_803A1BFC((S803A1BFC *)fn_8039B1D8(p));
+            *arg0 = (s32)HyBspData_Setup((S803A1BFC *)IzChunk_GetData(p));
         }
     }
     return 1;
 }
 
-void fn_803A1CF4(s32 *arg0) {
-    void fn_803AAF30(void *);
-    fn_803AAF30((void *)*arg0);
+void HyBspData_Release(s32 *arg0) {
+    void HyBspData_FreeCompiled(void *);
+    HyBspData_FreeCompiled((void *)*arg0);
 }
 
-M2C_UNK fn_803A1CFC(s32 arg0, s32 arg1) {
+M2C_UNK IzSwap32Vec4Array(s32 arg0, s32 arg1) {
     f32 sp14;
     f32 sp10;
     f32 spC;
@@ -789,7 +789,7 @@ M2C_UNK fn_803A1CFC(s32 arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_803A1D6C(T_fn_803A1E58_p_f4 *arg0, s32 arg1) {
+void IzSwap16Vec4Array(T_fn_803A1E58_p_f4 *arg0, s32 arg1) {
     u16 spE;
     u16 spC;
     s16 spA;
@@ -833,7 +833,7 @@ void fn_803A1DE0(T_fn_803A1DE0_p *arg0, u32 arg1) {
 }
 
 void fn_803A1E58(T_fn_803A1E58_p *arg0, u32 arg1) {
-    void fn_803A1D6C(T_fn_803A1E58_p_f4 *, s32);
+    void IzSwap16Vec4Array(T_fn_803A1E58_p_f4 *, s32);
     void fn_803A1DE0(T_fn_803A1DE0_p *, u32);
     s32 spC;
     s32 sp8;
@@ -844,7 +844,7 @@ void fn_803A1E58(T_fn_803A1E58_p *arg0, u32 arg1) {
     for (i = 0; i < arg1; i++) {
         spC = p->f0;
         p->f0 = __lwbrx(&spC, 0);
-        fn_803A1D6C(p->f4, p->f0);
+        IzSwap16Vec4Array(p->f4, p->f0);
         sp8 = p->f8;
         p->f8 = __lwbrx(&sp8, 0);
         fn_803A1DE0(p->fC, p->f8);
@@ -884,7 +884,7 @@ void fn_803A1F4C(S8038D90C_fC_f4C *arg0, u32 arg1) {
 }
 
 void fn_803A1F94(void *arg0,u32 arg1){
-M2C_UNK fn_803A1CFC(s32,s32);
+M2C_UNK IzSwap32Vec4Array(s32,s32);
 void fn_803A1ED4(void*,u32);
 void fn_803A1F4C(S8038D90C_fC_f4C *,u32);
 s32 a,b,c,d;
@@ -900,7 +900,7 @@ a=p->f0; p->f0=__lwbrx(&a,0);
 b=p->f4; p->f4=__lwbrx(&b,0);
 c=p->f14; p->f14=__lwbrx(&c,0);
 d=p->f18; p->f18=__lwbrx(&d,0);
-fn_803A1CFC(p->f1C,p->f18);
+IzSwap32Vec4Array(p->f1C,p->f18);
 fn_803A1ED4(&p->f20,3);
 e=p->f38; p->f38_u=__lwbrx(&e,0);
 f=p->f3C; p->f3C_u=__lwbrx(&f,0);
@@ -914,20 +914,20 @@ k=p->f50; p->f50=__lwbrx(&k,0);
 l=p->f54; p->f54=__lwbrx(&l,0);
 m=p->f58; p->f58=__lhbrx(&m,0);
 n=p->f5A; p->f5A=__lhbrx(&n,0);
-fn_803A1CFC(p->f5C,p->f5A);
+IzSwap32Vec4Array(p->f5C,p->f5A);
 }
 }
 
 void fn_803A2124(s32 arg0, u32 arg1) {
-    M2C_UNK fn_803A1CFC(s32, s32);
+    M2C_UNK IzSwap32Vec4Array(s32, s32);
     s32 p;
     u32 i;
 
     p = arg0;
     for (i = 0; i < arg1; i++) {
-        fn_803A1CFC(p, 1);
-        fn_803A1CFC(p + 0x10, 1);
-        fn_803A1CFC(p + 0x20, 1);
+        IzSwap32Vec4Array(p, 1);
+        IzSwap32Vec4Array(p + 0x10, 1);
+        IzSwap32Vec4Array(p + 0x20, 1);
         p += 0x30;
     }
 }
@@ -942,7 +942,7 @@ void fn_803A219C(s16 *arg0, u32 arg1) {
     }
 }
 
-M2C_UNK fn_803A21D0(void *arg0, s32 arg1);
+M2C_UNK HyModelData_SwapObject(void *arg0, s32 arg1);
 
 typedef struct T803A21D0_p {
     u32 f0;
@@ -966,7 +966,7 @@ typedef struct T803A21D0_p {
     void *f38;
     union { f32 f3C; u32 f3C_u; };
 } T803A21D0_p;
-M2C_UNK fn_803A21D0(void *arg0, s32 arg1) {
+M2C_UNK HyModelData_SwapObject(void *arg0, s32 arg1) {
  void fn_803A1F94();
  void fn_803A2124(s32, u32);
  void fn_803A219C(s16 *, u32);
@@ -1004,7 +1004,7 @@ f=p->f3C; p->f3C_u=__lwbrx(&f,0);
 }
 
 void fn_803A23F0(T_fn_803A25A0_p_fC *arg0,u32 arg1){
-M2C_UNK fn_803A1CFC(s32,s32);
+M2C_UNK IzSwap32Vec4Array(s32,s32);
 void fn_803A1ED4(void*,u32);
 T_fn_803A25A0_p_fC *p = arg0;
 u32 i;
@@ -1013,26 +1013,26 @@ p->f0=SwapU32(p->f0);
 p->f4=SwapU32(p->f4);
 p->f14=SwapU32(p->f14);
 p->f18=SwapU32(p->f18);
-fn_803A1CFC(p->f1C,p->f18);
+IzSwap32Vec4Array(p->f1C,p->f18);
 fn_803A1ED4(&p->f20,3);
 p->f50=SwapU32(p->f50);
 p->f54=SwapU32(p->f54);
 p->f58=SwapS16(p->f58);
 p->f5A=SwapS16(p->f5A);
-fn_803A1CFC(p->f5C,p->f5A);
+IzSwap32Vec4Array(p->f5C,p->f5A);
 }
 }
 
 void fn_803A24F4(s32 arg0, u32 arg1) {
-    M2C_UNK fn_803A1CFC(s32, s32);
+    M2C_UNK IzSwap32Vec4Array(s32, s32);
     s32 p;
     u32 i;
 
     p = arg0;
     for (i = 0; i < arg1; i++) {
-        fn_803A1CFC(p, 1);
-        fn_803A1CFC(p + 0x10, 1);
-        fn_803A1CFC(p + 0x20, 1);
+        IzSwap32Vec4Array(p, 1);
+        IzSwap32Vec4Array(p + 0x10, 1);
+        IzSwap32Vec4Array(p + 0x20, 1);
         p += 0x30;
     }
 }
@@ -1047,9 +1047,9 @@ void fn_803A256C(s16 *arg0, u32 arg1) {
     }
 }
 
-M2C_UNK fn_803A25A0(void *arg0, s32 arg1);
+M2C_UNK HyBspData_SwapObject(void *arg0, s32 arg1);
 
-M2C_UNK fn_803A25A0(void *arg0, s32 arg1) {
+M2C_UNK HyBspData_SwapObject(void *arg0, s32 arg1) {
  void fn_803A23F0();
  void fn_803A24F4(s32, u32);
  void fn_803A256C(s16 *, u32);
@@ -1091,14 +1091,14 @@ void fn_803A27C0(void) {
     fn_80388C88();
 }
 
-s32 fn_803A27C4(s32 arg0) {
-    M2C_UNK fn_8037CF7C(s32, M2C_UNK);
-    return (s32)fn_8037CF7C((arg0 + 0x1F) & 0xFFFFFFE0, 0);
+s32 IzAlloc32(s32 arg0) {
+    M2C_UNK IzMalloc(s32, M2C_UNK);
+    return (s32)IzMalloc((arg0 + 0x1F) & 0xFFFFFFE0, 0);
 }
 
-void fn_803A27D4(s32 arg0) {
-    M2C_UNK fn_8037D0E8(s32, M2C_UNK);
-    fn_8037D0E8(arg0, 0);
+void IzFree32(s32 arg0) {
+    M2C_UNK IzFree(s32, M2C_UNK);
+    IzFree(arg0, 0);
 }
 
 typedef struct T803A27DC_a {
@@ -1107,7 +1107,7 @@ typedef struct T803A27DC_a {
     u8 p30[0x10];
     s32 f40[1];
 } T803A27DC_a;
-void fn_803A27DC(s32 *arg0, T_fn_803A2A5C_arg1 *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void IzVif_WriteElement(s32 *arg0, T_fn_803A2A5C_arg1 *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 mode;
 
     if (arg0 == NULL || arg1 == NULL) {
@@ -1150,7 +1150,7 @@ void fn_803A27DC(s32 *arg0, T_fn_803A2A5C_arg1 *arg1, u32 arg2, s32 arg3, s32 ar
     }
 }
 
-void fn_803A288C(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, u8 *arg4, s32 arg5, s32 (*arg6)(s32, s32)) {
+void IzVif_ReadS(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, u8 *arg4, s32 arg5, s32 (*arg6)(s32, s32)) {
     u32 i;
     s32 temp_r30;
 
@@ -1159,43 +1159,43 @@ void fn_803A288C(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, u8 *arg
     }
     temp_r30 = arg6(arg2->f14, arg3);
     for (i = 0; i < 4; i++, arg4 += 1, arg0 += 4) {
-        fn_803A27DC((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *arg4, 1, arg5, i, temp_r30);
+        IzVif_WriteElement((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *arg4, 1, arg5, i, temp_r30);
     }
 }
 
-M2C_UNK fn_803A2944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+M2C_UNK IzVif_ReadV(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     u32 i;
 
     if (arg0 == 0 || arg1 == 0 || arg2 == 0 || arg3 == 0 || arg4 == 0 || arg6 == 0) {
         return;
     }
     for (i = 0; (s32) i < arg7; i++, arg4 += 1, arg0 += 4) {
-        fn_803A27DC((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *(u8 *) arg4, 1, arg5, i, ((s32 (*)(s32, s32)) arg6)(((T_fn_803A288C_arg2 *)((void *) arg2))->f14, arg3));
+        IzVif_WriteElement((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *(u8 *) arg4, 1, arg5, i, ((s32 (*)(s32, s32)) arg6)(((T_fn_803A288C_arg2 *)((void *) arg2))->f14, arg3));
     }
     for (; i < 4; i++, arg4 += 1, arg0 += 4) {
-        fn_803A27DC((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *(u8 *) arg4, 1, arg5, i, 0);
+        IzVif_WriteElement((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *(u8 *) arg4, 1, arg5, i, 0);
     }
 }
 
-void fn_803A2A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK fn_803A2944(s32, s32, s32, s32, s32, s32, s32, s32);
+void IzVif_ReadV2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK IzVif_ReadV(s32, s32, s32, s32, s32, s32, s32, s32);
 
-    fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 2);
+    IzVif_ReadV(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 2);
 }
 
-void fn_803A2A4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK fn_803A2944(s32, s32, s32, s32, s32, s32, s32, s32);
+void IzVif_ReadV3(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK IzVif_ReadV(s32, s32, s32, s32, s32, s32, s32, s32);
 
-    fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 3);
+    IzVif_ReadV(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 3);
 }
 
-void fn_803A2A54(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK fn_803A2944(s32, s32, s32, s32, s32, s32, s32, s32);
+void IzVif_ReadV4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK IzVif_ReadV(s32, s32, s32, s32, s32, s32, s32, s32);
 
-    fn_803A2944(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 4);
+    IzVif_ReadV(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 4);
 }
 
-void fn_803A2A5C(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, u8 *arg4, s32 arg5, u32 (*arg6)(s32, s32)) {
+void IzVif_ReadV4_5(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, u8 *arg4, s32 arg5, u32 (*arg6)(s32, s32)) {
     u32 temp_r3;
     s32 c[4];
     s32 *p;
@@ -1211,11 +1211,11 @@ void fn_803A2A5C(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, u8 *arg
     c[3] = ((temp_r3 >> 15) & 1) << 7;
     p = c;
     for (i = 0; i < 4; i++, p += 1, arg4 += 1, arg0 += 4) {
-        fn_803A27DC((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *arg4, 0, arg5, i, *p);
+        IzVif_WriteElement((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *arg4, 0, arg5, i, *p);
     }
 }
 
-s32 fn_803A2B38(s32 arg0, s32 **arg1) {
+s32 IzVif_Fetch32(s32 arg0, s32 **arg1) {
     s32 *p;
     s32 ret;
 
@@ -1228,7 +1228,7 @@ s32 fn_803A2B38(s32 arg0, s32 **arg1) {
     return ret;
 }
 
-s32 fn_803A2B58(s32 arg0, u16 **arg1) {
+s32 IzVif_Fetch16(s32 arg0, u16 **arg1) {
     u16 uv;
     s16 sv;
     s32 out;
@@ -1253,7 +1253,7 @@ s32 fn_803A2B58(s32 arg0, u16 **arg1) {
     return __lwbrx(&out, 0);
 }
 
-s32 fn_803A2BC8(s32 arg0, u8 **arg1) {
+s32 IzVif_Fetch8(s32 arg0, u8 **arg1) {
     s32 out;
     u8 *p;
     s32 ret;
@@ -1274,7 +1274,7 @@ s32 fn_803A2BC8(s32 arg0, u8 **arg1) {
     return __lwbrx(&out, 0);
 }
 
-s32 fn_803A2C1C(s32 arg0, u16 **arg1) {
+s32 IzVif_Fetch16Raw(s32 arg0, u16 **arg1) {
     u16 uv;
     s32 out;
     u16 *p;
@@ -1291,11 +1291,11 @@ s32 fn_803A2C1C(s32 arg0, u16 **arg1) {
     return __lwbrx(&out, 0);
 }
 
-s32 fn_803A2C60(void) {
+s32 IzVif_FetchNone(void) {
     return 0;
 }
 
-s32 fn_803A2C68(s32 arg0) {
+s32 IzVif_ClampIndex(s32 arg0) {
     s32 var_r0;
 
     var_r0 = 0;
@@ -1308,28 +1308,28 @@ s32 fn_803A2C68(s32 arg0) {
     return var_r0;
 }
 
-void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)(s32, s32, s32, s32, s32, s32, s32), s32 arg7) {
+void IzVif_UnpackVector(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)(s32, s32, s32, s32, s32, s32, s32), s32 arg7) {
     s32 temp_r3;
 
     if (arg0 == 0 || arg1 == 0 || arg2 == 0 || arg3 == 0 || arg4 == 0 || arg6 == NULL || arg7 == 0) {
         return;
     }
-    temp_r3 = fn_803A2C68(arg5);
+    temp_r3 = IzVif_ClampIndex(arg5);
     arg6(arg0, arg1, arg2, arg3, arg4 + temp_r3 * 4, temp_r3, arg7);
 }
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-void fn_803AA9CC(void *arg0);
+void HyModelData_Compile(void *arg0);
 
-void fn_803AABF8(void *arg0);
+void HyModelData_FreeCompiled(void *arg0);
 
-void fn_803AAD04(void *arg0);
+void HyBspData_Compile(void *arg0);
 
-void fn_803AAF30(void *arg0);
+void HyBspData_FreeCompiled(void *arg0);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 const f32 lbl_80575C10 = 0.0f;  /* 0x80575C10 */
 const f32 lbl_80575C14 = 1.0f;  /* 0x80575C14 */

@@ -1,6 +1,6 @@
 /* Functions from 0x80144264 to 0x801455D0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80406178.h"
+#include "cls/SlgWorkRef.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S80142D30.h"
 #include "cls/GameGlobals.h"
@@ -52,7 +52,7 @@ struct T_fn_80144624_n1 { T_fn_80144624_n1_MEMBERS };
 struct T_fn_80144624_n2 { T_fn_80144624_n2_MEMBERS };
 M2C_UNK fn_801C19C8(void *, s32);
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -68,19 +68,19 @@ u32 fn_801B2D10(void *, s32);
 
 extern "C" M2C_UNK fn_801C8D28(void *);
 
-extern "C" M2C_UNK fn_8000ECA8(void *, ...);
+extern "C" M2C_UNK GnkPrintf(void *, ...);
 
 #pragma cplusplus reset
 
 void fn_800F0240(void);
 
-s32 fn_8019F284(S8019F284 *, s32);
+s32 SlgUnits_FindById(S8019F284 *, s32);
 
 const s32 lbl_803BCA40[];
 
 M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
-f32 fn_800B4758(s32);
+f32 GnuValue_GetFloat(s32);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80144264 *owner, s32 id, s32 variant) {
     Obj803EC3F8_entry *entry;
@@ -101,10 +101,10 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80144264 *owner, s32 id, s
     return entry->f4;
 }
 
-void fn_801428B4(const void *arg0,s16 *arg1,s16 *arg2,void *arg3);
+void SlgGrid_PosToCell(const void *arg0,s16 *arg1,s16 *arg2,void *arg3);
 void fn_80142AF8(void *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4);
 
-s32 fn_80142D30(void *arg0, s16 arg1, s32 arg2);
+s32 SlgGrid_GetCellIndex(void *arg0, s16 arg1, s32 arg2);
 
 void fn_80144038(void *arg0);
 
@@ -114,10 +114,10 @@ typedef struct Str803BF800 {
     /* 0x038 */ char s38[0x31]; /* "[Error][SLG][Grid] Cannot allocate examine work." */
     /* 0x069 */ u8 pad69[0x7];
 } Str803BF800;
-s32 fn_80144264(Obj80401200 *arg0, void *arg1) {
-    M2C_UNK fn_8019A248(s32, s32);
-    M2C_UNK fn_8000D868(s32, s32);
-    extern void *lbl_80401200[];
+s32 SlgGridDistCalc_ctor(SlgGridDistCalc *arg0, void *arg1) {
+    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    M2C_UNK GnkBatch_ctor(s32, s32);
+    extern void *SlgGridDistCalc_vtbl[];
     extern const Str803BF800 lbl_803BF800;
     u8 *base;
 
@@ -125,33 +125,33 @@ s32 fn_80144264(Obj80401200 *arg0, void *arg1) {
     if (arg1 != NULL) {
         base = (u8 *) arg1 + 0x34;
     }
-    fn_8019A248((s32) arg0, (s32) base);
-    fn_8000D868((s32)&arg0->f14, 0);
-    arg0->f0 = ((u8 *)lbl_80401200);
-    arg0->f24 = &lbl_80401200[5];
+    SlgMsgNode_ctor((s32) arg0, (s32) base);
+    GnkBatch_ctor((s32)&arg0->f14, 0);
+    arg0->f0 = ((u8 *)SlgGridDistCalc_vtbl);
+    arg0->f24 = &SlgGridDistCalc_vtbl[5];
     arg0->f34 = arg1;
     arg0->f186A54 = (void *)(arg0->f186A64 =
         arg0->f186A60 = arg0->f186A5C =
         arg0->f186A58 = arg0->f44 =
         arg0->f38 = 0);
-    fn_8000ECA8((void *)lbl_803BF800.s0);
+    GnkPrintf((void *)lbl_803BF800.s0);
     return (s32) arg0;
 }
 
-void *fn_80144310(Obj80401200 *arg0, s32 arg1) {
-    M2C_UNK fn_8000ECA8(void *, ...);
-    M2C_UNK fn_8000D95C();
-    M2C_UNK fn_8019A2F0(void *, s32);
-    void fn_801443A8(Obj80401200 *);
-    extern void *lbl_80401200[];
+void *SlgGridDistCalc_dtor(SlgGridDistCalc *arg0, s32 arg1) {
+    M2C_UNK GnkPrintf(void *, ...);
+    M2C_UNK GnkBatch_dtor();
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    void fn_801443A8(SlgGridDistCalc *);
+    extern void *SlgGridDistCalc_vtbl[];
     extern const Str803BF800 lbl_803BF800;
 
     if (arg0 != NULL) {
-        arg0->f0 = ((u8 *)lbl_80401200);
-        arg0->f24 = &lbl_80401200[5];
-        fn_8000ECA8((void *)lbl_803BF800.s1D);
-        fn_8000D95C(arg0->f14, 0);
-        fn_8019A2F0(arg0, 0);
+        arg0->f0 = ((u8 *)SlgGridDistCalc_vtbl);
+        arg0->f24 = &SlgGridDistCalc_vtbl[5];
+        GnkPrintf((void *)lbl_803BF800.s1D);
+        GnkBatch_dtor(arg0->f14, 0);
+        SlgMsgNode_dtor(arg0, 0);
         if (arg1 > 0) {
             fn_801443A8(arg0);
         }
@@ -160,37 +160,37 @@ void *fn_80144310(Obj80401200 *arg0, s32 arg1) {
 }
 
 void fn_801443A0(s32 arg0) {
-    void fn_8001167C(s32, s32);
+    void GnkBufferHeapAlloc(s32, s32);
 
-    fn_8001167C(arg0, 0);
+    GnkBufferHeapAlloc(arg0, 0);
 }
 
-void fn_801443A8(Obj80401200 *arg0);
-void fn_801443A8(Obj80401200 *arg0) {
-    M2C_UNK fn_8001169C();
-    fn_8001169C(arg0);
+void fn_801443A8(SlgGridDistCalc *arg0);
+void fn_801443A8(SlgGridDistCalc *arg0) {
+    M2C_UNK GnkBufferHeapFree();
+    GnkBufferHeapFree(arg0);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_801443AC(Obj80401200 *arg0) {
- s32 fn_8000D760(s32); void *fn_8037D1B4(void *,void *,s32,s32);
+void fn_801443AC(SlgGridDistCalc *arg0) {
+ s32 GnkNew(s32); void *IzHeap_ctor(void *,void *,s32,s32);
  s32 fn_801BFF68(s32,s32); void fn_80144038(void *);
- void fn_8014549C(Obj80401200 *,Obj80406E20 *,s16 *,s16 *); M2C_UNK fn_801C8D28(void *);
+ void fn_8014549C(SlgGridDistCalc *,Obj80406E20 *,s16 *,s16 *); M2C_UNK fn_801C8D28(void *);
  
- s32 fn_801453A0(Obj80401200 *,s16,s16,s8,s32,s16,s32);
- void fn_80144624(Obj80401200 *,void *);
- extern T_lbl_8056FFBC *lbl_8056FFBC;
+ s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *,s16,s16,s8,s32,s16,s32);
+ void fn_80144624(SlgGridDistCalc *,void *);
+ extern T_lbl_8056FFBC *gSlgWork;
  Obj80406E20 *actor; Obj80401200_f44 *data; void *heap; Obj80406E20 *obj; u32 count; void **list,**cursor; void *owner; u32 i; void *owner2; u32 j; Obj80406E20 *currentActor;
- obj=lbl_8056FFBC->f64_s.f4; arg0->f38=obj;
+ obj=gSlgWork->f64_s.f4; arg0->f38=obj;
  data=((void *)obj->f23C); arg0->f44=data;
  arg0->f48=data->f1C;
  arg0->f4C=data->f20;
  arg0->f50 = (void *)data->f24;
- heap=(void *)fn_8000D760(0x24); if(heap) heap=fn_8037D1B4(heap,arg0->f54,0x186A00,4);
+ heap=(void *)GnkNew(0x24); if(heap) heap=IzHeap_ctor(heap,arg0->f54,0x186A00,4);
  arg0->f186A54=heap;
  if(heap) {
- count=lbl_8056FFBC->f3B4; list=lbl_8056FFBC->f64_s.f1C4;
+ count=gSlgWork->f3B4; list=gSlgWork->f64_s.f1C4;
  #pragma cplusplus on
  if(fn_801BFF68(((s32)arg0->f38),1)) {
  ((Obj80406E20V*)arg0->f38)->m801C01AC();
@@ -202,8 +202,8 @@ void fn_801443AC(Obj80401200 *arg0) {
  fn_80144038(arg0->f34);
  fn_8014549C(arg0,arg0->f38,&arg0->f3C,&arg0->f3E);
  actor=arg0->f38; fn_801C8D28(actor);
- fn_801428B4(arg0->f34,&arg0->f40,&arg0->f42,&actor->f268);
- fn_801453A0(arg0,arg0->f40,arg0->f42,0,0,0,1);
+ SlgGrid_PosToCell(arg0->f34,&arg0->f40,&arg0->f42,&actor->f268);
+ SlgGridDistCalc_AllocExamineWork(arg0,arg0->f40,arg0->f42,0,0,0,1);
  for(obj=(Obj80406E20 *)arg0->f186A58;obj;obj=(Obj80406E20 *)arg0->f186A58) fn_80144624(arg0,obj);
  for(obj=(Obj80406E20 *)arg0->f186A60;obj;obj=(Obj80406E20 *)arg0->f186A60) fn_80144624(arg0,obj);
  if(fn_801BFF68(((s32)arg0->f38),1)) {
@@ -249,38 +249,38 @@ struct TileActor {
     virtual s32 v20(void *obj, s32 kind);
 };
 extern "C" {
-M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
-M2C_UNK fn_803A1240(void *, void *, void *);
-void fn_803A12B0(void *, void *, f32);
-f32 fn_803A1194(void *);
+M2C_UNK IzVec_Add(f32 *, f32 *, s32);
+M2C_UNK IzVec_Sub(void *, void *, void *);
+void IzVec_Scale(void *, void *, f32);
+f32 IzVec_Length(void *);
 }
 inline TileVec TileVecAdd(const TileVec &a, const TileVec &b) {
-    M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
+    M2C_UNK IzVec_Add(f32 *, f32 *, s32);
     TileVec r;
-    fn_803A11D0((f32 *)&r, (f32 *)&a, (s32)&b);
+    IzVec_Add((f32 *)&r, (f32 *)&a, (s32)&b);
     return r;
 }
 inline TileVec TileVecSub(const TileVec &a, const TileVec &b) {
-    M2C_UNK fn_803A1240(void *, void *, void *);
+    M2C_UNK IzVec_Sub(void *, void *, void *);
     TileVec r;
-    fn_803A1240(&r, (void *)&a, (void *)&b);
+    IzVec_Sub(&r, (void *)&a, (void *)&b);
     return r;
 }
 inline TileVec TileVecScale(const TileVec &a, f32 k) {
-    void fn_803A12B0(void *, void *, f32);
+    void IzVec_Scale(void *, void *, f32);
     TileVec r;
-    fn_803A12B0(&r, (void *)&a, k);
+    IzVec_Scale(&r, (void *)&a, k);
     return r;
 }
 inline void TileVecSubTo(TileVec &d, const TileVec &a, const TileVec &b) {
-    M2C_UNK fn_803A1240(void *, void *, void *);
+    M2C_UNK IzVec_Sub(void *, void *, void *);
     TileVec r;
-    fn_803A1240(&r, (void *)&a, (void *)&b);
+    IzVec_Sub(&r, (void *)&a, (void *)&b);
     struct W4 { u32 w[4]; }; *(W4 *)&d = *(W4 *)&r;
 }
 inline f32 TileVecLen(const TileVec &a) {
-    f32 fn_803A1194(void *);
-    return fn_803A1194((void *)&a);
+    f32 IzVec_Length(void *);
+    return IzVec_Length((void *)&a);
 }
 inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
     d.x = s.x;
@@ -289,12 +289,12 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
     d.y = y;
 }
 inline f32 TileVecLenV(TileVec a) {
-    f32 fn_803A1194(void *);
-    return fn_803A1194((void *)&a);
+    f32 IzVec_Length(void *);
+    return IzVec_Length((void *)&a);
 }
-static inline u8 *GetMapCell80144624(Obj80401200 *map, s16 x, s16 y) {
-    s32 fn_80142D30(void *, s16, s32);
-    s32 n = fn_80142D30(map, x, y);
+static inline u8 *GetMapCell80144624(SlgGridDistCalc *map, s16 x, s16 y) {
+    s32 SlgGrid_GetCellIndex(void *, s16, s32);
+    s32 n = SlgGrid_GetCellIndex(map, x, y);
     if (n < 0 || n >= map->f48) return 0;
     return ((u8*)map->f4C) + n * 16;
 }
@@ -312,21 +312,21 @@ typedef struct V_fn_80144624_arg1 {
     s16 fC;
     u8 fE;
 } V_fn_80144624_arg1;
-extern "C" void fn_80144624(Obj80401200 *arg0, Obj80406E20 *arg1){
+extern "C" void fn_80144624(SlgGridDistCalc *arg0, Obj80406E20 *arg1){
     V_fn_80144624_arg1 *self = (V_fn_80144624_arg1 *)arg1;
-s32 fn_80142D30(void*,s16,s32);
+s32 SlgGrid_GetCellIndex(void*,s16,s32);
 void fn_80142AF8(void*,void*,s16,s32,s32);
-s32 fn_80145118(Obj80401200 *,s16,s16,s16,s16,s32);
-s32 fn_8014525C(Obj80401200 *,s32,s32,s32,s32,s32);
-f32 fn_8039DF18(f32);
-s32 fn_8019F284(S8019F284 *,s32);
+s32 fn_80145118(SlgGridDistCalc *,s16,s16,s16,s16,s32);
+s32 fn_8014525C(SlgGridDistCalc *,s32,s32,s32,s32,s32);
+f32 IzFAbs(f32);
+s32 SlgUnits_FindById(S8019F284 *,s32);
 void fn_801C7A68(void *, void *, s32, s32);
 void fn_801C7B98(void *, s32, s32, s32);
-s32 fn_803767F0(void *,s32);
+s32 IzCollCapsuleCapsule(void *,s32);
 void fn_801C06D0(void *, s32);
-s32 fn_801453A0(Obj80401200 *, s16, s16, s8, s32, s16, s32);
-M2C_UNK fn_8037D388(s32, s32, M2C_UNK);
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *, s16, s16, s8, s32, s16, s32);
+M2C_UNK IzHeap_Free(s32, s32, M2C_UNK);
+extern T_lbl_8056FFBC *gSlgWork;
 
 struct { Obj80401200_f34 *v; } field;
 struct { s32 v; } saved;
@@ -373,7 +373,7 @@ x=self->f8;
 depth=self->fC;
 dir=self->fE;
 link=(Obj80406E20_f4 *)((arg1->f4));
-idx=fn_80142D30(field.v,x,y);
+idx=SlgGrid_GetCellIndex(field.v,x,y);
 if(idx<0||idx>=field.v->f48)cell.ptr=0;
 else cell.ptr=&field.v->f4C[idx];
 tflags=cell.ptr->f4;
@@ -423,7 +423,7 @@ cell.ptr->f4|=0x0C000000;
 }
 if(linkedFlags.value&0x08000000)cell.ptr->f4|=0x08000000;
 if(((Obj80401200_f44 *)arg0->f44)->f5C&2){
-if(fn_8039DF18(cell.ptr->f8-arg0->f38->fD0)>0.001f)
+if(IzFAbs(cell.ptr->f8-arg0->f38->fD0)>0.001f)
 cell.ptr->f4|=0x0C000000;
 }
 }
@@ -433,7 +433,7 @@ if(p->f94==0x74&&(tflags&0x10)&&!p->m800F02EC(0,0)){
 for(n1=*(void***)cell.ptr;n1;n1=(void**)n1[1]){
 ob1=(T_fn_80144624_n1 *)n1[0];
 if(!ob1->f84&&ob1->f82>=0){
-r=(T_fn_80144624_r *)fn_8019F284(&lbl_8056FFBC->f64_s,ob1->f82);
+r=(T_fn_80144624_r *)SlgUnits_FindById(&gSlgWork->f64_s,ob1->f82);
 if(r&&r->f94==0x4E23){fn_801C7A68(ctl.v,r,1,5000-depth);break;}
 }
 }
@@ -449,7 +449,7 @@ box.a.y=0.0f;box.b.y=0.0f;
 TileVecSetFlat(seg.a,TileVecAdd(cam2->a,pos),0.0f);
 TileVecSetFlat(seg.b,TileVecAdd(cam2->b,pos),0.0f);
 seg.r=0.9f*cam2->r;
-if(fn_803767F0(&box,(s32)&seg)){fn_801C7B98(ctl.v,x,y,10000);break;}
+if(IzCollCapsuleCapsule(&box,(s32)&seg)){fn_801C7B98(ctl.v,x,y,10000);break;}
 }
 }
 }
@@ -463,7 +463,7 @@ for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
 ob3=(T_fn_80144624_n1 *)n3[0];
 if(ob3->f84)continue;
 if(ob3->f82<0)continue;
-r3.v=(void*)fn_8019F284(&lbl_8056FFBC->f64_s,ob3->f82);
+r3.v=(void*)SlgUnits_FindById(&gSlgWork->f64_s,ob3->f82);
 if(!r3.v)continue;
 if(linkedFlags.value){
 if(arg0->f38->f3B4!=2)fn_801C06D0(arg0->f38,2);
@@ -493,10 +493,10 @@ if(link)flag=((cell.ptr->f4>>27)&1)^1;
 else flag=1;
 nd=depth+1;
 m=arg0->f34->f7C;
-if(!(dir&4)&&(m||x>0))fn_801453A0(arg0,x-1,y,8,(s32)cell.ptr,nd,flag);
-if(!(dir&1)&&y>0)fn_801453A0(arg0,x,y-1,2,(s32)cell.ptr,nd,flag);
-if(!(dir&8)&&(m||x<arg0->f34->f78-1))fn_801453A0(arg0,x+1,y,4,(s32)cell.ptr,nd,flag);
-if(!(dir&2)&&y<arg0->f34->f7A-1)fn_801453A0(arg0,x,y+1,1,(s32)cell.ptr,nd,flag);
+if(!(dir&4)&&(m||x>0))SlgGridDistCalc_AllocExamineWork(arg0,x-1,y,8,(s32)cell.ptr,nd,flag);
+if(!(dir&1)&&y>0)SlgGridDistCalc_AllocExamineWork(arg0,x,y-1,2,(s32)cell.ptr,nd,flag);
+if(!(dir&8)&&(m||x<arg0->f34->f78-1))SlgGridDistCalc_AllocExamineWork(arg0,x+1,y,4,(s32)cell.ptr,nd,flag);
+if(!(dir&2)&&y<arg0->f34->f7A-1)SlgGridDistCalc_AllocExamineWork(arg0,x,y+1,1,(s32)cell.ptr,nd,flag);
 }
 done:
 if(arg0->f186A58==arg1){
@@ -504,7 +504,7 @@ if(!(arg0->f186A58=((void*)arg1->f0)))arg0->f186A5C=0;
 }else{
 if(!(arg0->f186A60=((void*)arg1->f0)))arg0->f186A64=0;
 }
-fn_8037D388((s32)arg0->f186A54,(s32)arg1,0);
+IzHeap_Free((s32)arg0->f186A54,(s32)arg1,0);
 if(!link)cell.ptr->f4&=~0x0C000000;
 }
 
@@ -516,8 +516,8 @@ if(!link)cell.ptr->f4&=~0x0C000000;
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 fn_80145118(const Obj80401200 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
- s32 fn_80142D30(void *,s16,s32);
+extern "C" s32 fn_80145118(const SlgGridDistCalc *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
+ s32 SlgGrid_GetCellIndex(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  S80142D30 *map; T_fn_80145118_cell *cell; s32 n;
@@ -534,7 +534,7 @@ extern "C" s32 fn_80145118(const Obj80401200 *arg0,s32 arg1,s32 arg2,s32 arg3,s3
  for(;y<=ymax;y++) {
  for(x=xmin;x<=xmax;x++) {
  map=(S80142D30 *)(arg0->f34);
- n=fn_80142D30(map,x,y);
+ n=SlgGrid_GetCellIndex(map,x,y);
  if(n<0 || n>=map->f48) cell=0;
  else cell=(T_fn_80145118_cell *)((u8 *)map->f4C+n*16);
  if((cell->f4&0x227)!=1) return 1;
@@ -546,8 +546,8 @@ extern "C" s32 fn_80145118(const Obj80401200 *arg0,s32 arg1,s32 arg2,s32 arg3,s3
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-s32 fn_8014525C(Obj80401200 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
- s32 fn_80142D30(void *,s16,s32);
+s32 fn_8014525C(SlgGridDistCalc *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+ s32 SlgGrid_GetCellIndex(void *,s16,s32);
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
  S80142D30 *map; void *cell; s32 n;
@@ -567,7 +567,7 @@ s32 fn_8014525C(Obj80401200 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
  for(;y<=ymax;y++) {
  for(x=xmin;x<=xmax;x++) {
  map=(S80142D30 *)((arg0->f34));
- n=fn_80142D30(map,x,y);
+ n=SlgGrid_GetCellIndex(map,x,y);
  if(n<0 || n>=map->f48) cell=0;
  else cell=(u8 *)map->f4C+n*16;
  if(fn_80145B7C((void *const *)cell,arg0->f38->f45C,arg5,lbl_8056FF20)) return 1;
@@ -576,16 +576,16 @@ s32 fn_8014525C(Obj80401200 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 }
 #pragma pop
 
-s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6);
-s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6) {
-    void *fn_8037D2CC(s32 a, s32 b, s32 c);
-    M2C_UNK fn_8000ED4C(char *a, ...);
+s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6);
+s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6) {
+    void *IzHeap_Alloc(s32 a, s32 b, s32 c);
+    M2C_UNK GnkErrorf(char *a, ...);
     extern const Str803BF800 lbl_803BF800;
     u8 *node;
 
-    node = (u8 *)fn_8037D2CC(((s32)arg0->f186A54), 0x10, 0);
+    node = (u8 *)IzHeap_Alloc(((s32)arg0->f186A54), 0x10, 0);
     if (node == NULL) {
-        fn_8000ED4C((char *)lbl_803BF800.s38);
+        GnkErrorf((char *)lbl_803BF800.s38);
         return 0;
     }
     *(void **)(node + 0) = NULL;
@@ -615,10 +615,10 @@ s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 ar
 }
 
 #pragma cplusplus on
-extern "C" void fn_8014549C(const Obj80401200 *arg0, const Obj80406E20 *arg1, s16 *arg2, s16 *arg3) {
+extern "C" void fn_8014549C(const SlgGridDistCalc *arg0, const Obj80406E20 *arg1, s16 *arg2, s16 *arg3) {
 
     f64 ceil(f64);
-    s32 fn_80381544(f32);
+    s32 IzFtoI(f32);
     Obj80401200_f34 *hand;
     s32 mode;
     Obj80406E20 *obj;
@@ -647,7 +647,7 @@ extern "C" void fn_8014549C(const Obj80401200 *arg0, const Obj80406E20 *arg1, s1
     } else {
         f1 = (f32) ceil(f1);
     }
-    *arg2 = fn_80381544(f1);
+    *arg2 = IzFtoI(f1);
     hand = (arg0->f34);
     obj = arg0->f38;
     f3 = hand->f74;
@@ -661,18 +661,18 @@ extern "C" void fn_8014549C(const Obj80401200 *arg0, const Obj80406E20 *arg1, s1
     } else {
         f1 = (f32) ceil(f1);
     }
-    *arg3 = fn_80381544(f1);
+    *arg3 = IzFtoI(f1);
 }
 #pragma cplusplus reset
 
 void fn_801455C0(s32 arg0) {
-    void fn_801443AC(Obj80401200 *);
+    void fn_801443AC(SlgGridDistCalc *);
     fn_801443AC((void *)(arg0 - 0x14));
 }
 
-void fn_801455C8(s32 arg0, s32 arg1) {
-    void *fn_80144310(Obj80401200 *, s32);
-    fn_80144310((void *)(arg0 - 0x14), arg1);
+void SlgGridDistCalc_dtor_thunk(s32 arg0, s32 arg1) {
+    void *SlgGridDistCalc_dtor(SlgGridDistCalc *, s32);
+    SlgGridDistCalc_dtor((void *)(arg0 - 0x14), arg1);
 }
 
 s32 fn_80145AF0(void *const *arg0, s32 arg1);
@@ -681,9 +681,9 @@ s32 fn_80145B7C(void *const *arg0, s32 arg1, s32 arg2, u32 arg3);
 
 /* data (moved from auto_data/data_804011B0.c) */
 extern void fn_8019A3D0();
-void *lbl_80401200[10] = {
-    0, 0, &fn_80144310, &fn_8019A3D0,
-    &fn_800F0240, 0, 0, &fn_801455C8,
+void *SlgGridDistCalc_vtbl[10] = {
+    0, 0, &SlgGridDistCalc_dtor, &fn_8019A3D0,
+    &fn_800F0240, 0, 0, &SlgGridDistCalc_dtor_thunk,
     &fn_801455C0, &fn_801443AC
 };
 

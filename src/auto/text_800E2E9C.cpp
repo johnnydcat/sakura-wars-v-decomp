@@ -5,7 +5,7 @@ struct Pool_lbl_803BA9B8 {
     char s13[0x14];
     char s27[0x19];
 };
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -21,20 +21,20 @@ extern const struct Pool_lbl_803BA9B8 lbl_803BA9B8;
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803F7158[];
+extern void *LdBromideMain_vtbl[];
 
-void fn_8037D0E8(void *, s32);
+void IzFree(void *, s32);
 
-static inline s32 GetRes3C_E3108(Obj803F79D0 *o) { return (o->f4 & 0x20000000) ? o->f3C : 0; }
+static inline s32 GetRes3C_E3108(LdViewerBase *o) { return (o->f4 & 0x20000000) ? o->f3C : 0; }
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-M2C_UNK fn_8000D82C(s32);
-void *fn_8001787C(s32);
+M2C_UNK GnkDeleteArray(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
@@ -68,11 +68,11 @@ static inline s32 PadTrigger(u64 mask) {
 }
 s32 fn_80092B6C(s32, s32);
 
-M2C_UNK fn_80093D04(void *, s32);
+M2C_UNK MrsUnit_dtor(void *, s32);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
-M2C_UNK fn_8000CD34(s32, s32, s32);
+M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -80,52 +80,52 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_803AC664(void *, ...);
+M2C_UNK IzString_Format(void *, ...);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
-void * fn_800AE494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * GnuEffectFile_ctor2(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void * fn_800AEC00(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-void * fn_800BC744(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * GnuTexture_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
-void fn_800C1188(void *arg0, s32 arg1);
+void GnuWipeManager_SetVisible(void *arg0, s32 arg1);
 
-s32 fn_800C11BC(void *arg0);
+s32 GnuWipeManager_StartOut(void *arg0);
 
-s32 fn_800C11D4(void *arg0);
+s32 GnuWipeManager_IsBusy(void *arg0);
 
-s32 fn_800C136C(void);
+s32 GnuWipeManager_Get(void);
 
-void *fn_800E2E9C(Obj803F7158 *arg0,s32 arg1,s32 arg2,s32 arg3){
-M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
-s32 fn_8000D7B8(s32);
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+void *LdBromideMain_ctor(LdBromideMain *arg0,s32 arg1,s32 arg2,s32 arg3){
+M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
+s32 GnkNewArray(s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
 s32 size;
 s32 *p;
-fn_800EF33C(arg0,arg1);
-arg0->f10=lbl_803F7158;
+LdViewerBase_ctor(arg0,arg1);
+arg0->f10=LdBromideMain_vtbl;
 arg0->f94=0;arg0->f98=0;arg0->f9C=0;
 arg0->fA0=0.0f;
 if(arg3>0){
 size=arg3*16;arg0->fA8=arg3;
-p=(s32*)fn_8000D7B8(size);arg0->fA4=p;
-fn_8037EDD0((s32)p,arg2,size);
+p=(s32*)GnkNewArray(size);arg0->fA4=p;
+IzMemCopy((s32)p,arg2,size);
 }else{
 arg0->fA8=1;
-p=(s32*)fn_8000D7B8(16);arg0->fA4=p;
+p=(s32*)GnkNewArray(16);arg0->fA4=p;
 *p=-1;
 arg0->fA4[1]=-1;
 arg0->fA4[3]=-1;
@@ -141,7 +141,7 @@ typedef struct T800E2F84_e {
     u8 p0[0xAC];
     Obj803DFE00V *fAC;
 } T800E2F84_e;
-void *fn_800E2F84(Obj803F7158 *arg0, s32 arg1) {
+void *LdBromideMain_dtor(LdBromideMain *arg0, s32 arg1) {
  
     Obj803DFE00V *p;
     Obj803DFE00V *q;
@@ -150,7 +150,7 @@ void *fn_800E2F84(Obj803F7158 *arg0, s32 arg1) {
 
     if (arg0) {
         p = ((Obj803DFE00V *)arg0->f98);
-        arg0->f10 = lbl_803F7158;
+        arg0->f10 = LdBromideMain_vtbl;
         if (p) {
             delete p;
             arg0->f98 = 0;
@@ -168,38 +168,38 @@ void *fn_800E2F84(Obj803F7158 *arg0, s32 arg1) {
             }
         }
         if (arg0->fA4) {
-            fn_8000D82C(((s32)arg0->fA4));
+            GnkDeleteArray(((s32)arg0->fA4));
             arg0->fA4 = 0;
         }
         if (arg0) {
-            fn_80093D04(arg0, 0);
+            MrsUnit_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 #pragma opt_common_subs reset
 
-void fn_800E309C(Obj803F7158 *arg0) {
-    s32 fn_800E33E4(Obj803F7158 *, s32);
+void LdBromideMain_Phase2Pre(LdBromideMain *arg0) {
+    s32 LdBromideMain_LoadBromide(LdBromideMain *, s32);
 
     if (!(arg0->f4 & 0x8000)) {
         return;
     }
-    if (fn_800E33E4(arg0, 0) == 0) {
+    if (LdBromideMain_LoadBromide(arg0, 0) == 0) {
         return;
     }
-    if (fn_800E33E4(arg0, 1) == 0) {
+    if (LdBromideMain_LoadBromide(arg0, 1) == 0) {
         return;
     }
-    if (fn_800E33E4(arg0, 2) == 0) {
+    if (LdBromideMain_LoadBromide(arg0, 2) == 0) {
         return;
     }
 }
 
-void fn_800E3104(void) {
+void LdBromideMain_Phase3Pre(void) {
 
 }
 
@@ -211,16 +211,16 @@ typedef struct Obj803F7158_f98 {
     u8 pF4[0x2C];
     VMotion *f120;
 } Obj803F7158_f98;
-void fn_800E3108(Obj803F7158 *arg0) {
+void fn_800E3108(LdBromideMain *arg0) {
     M2C_UNK fn_8001FFA0(s32, s32, u32, s32, s32, s32);
-    s32 fn_800E3554(Obj803F7158 *, s32);
-    s32 fn_800E35D8(Obj803F7158 *);
-    Obj803F7158 *q;
+    s32 fn_800E3554(LdBromideMain *, s32);
+    s32 fn_800E35D8(LdBromideMain *);
+    LdBromideMain *q;
     s32 i;
     s32 res;
-    Obj803F79D0 *o;
+    LdViewerBase *o;
 
-    o = (Obj803F79D0 *)arg0->f94;
+    o = (LdViewerBase *)arg0->f94;
     res = (o->f4 & 0x20000000) ? o->f34 : 0;
     if (fn_800E35D8(arg0) == 2) {
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(1);
@@ -241,7 +241,7 @@ void fn_800E3108(Obj803F7158 *arg0) {
         }
     } else {
         q = arg0;
-        for (i = 0; i < 3; i++, q = (Obj803F7158 *)&q->f4) {
+        for (i = 0; i < 3; i++, q = (LdBromideMain *)&q->f4) {
             if (q->fAC != NULL && (q->fAC_a[0]->f4 & 0x20000000)) {
                 fn_8001FFA0(res, GetRes3C_E3108(q->fAC_a[0]), 0x48544558, i, 0, 0);
                 if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(i + 1);
@@ -253,21 +253,21 @@ void fn_800E3108(Obj803F7158 *arg0) {
     }
 }
 
-s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1);
+s32 LdBromideMain_LoadBromide(LdBromideMain *arg0, s32 arg1);
 
-s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1) {
+s32 LdBromideMain_LoadBromide(LdBromideMain *arg0, s32 arg1) {
     struct Str { u8 pad[8]; s32 ref; char fC[1]; };
-    s32 fn_800E35D8(Obj803F7158 *);
-    void *fn_8001787C(s32);
-    void fn_8037D0E8(void *, s32);
-    M2C_UNK fn_803AC664(void *, ...);
+    s32 fn_800E35D8(LdBromideMain *);
+    void *GnkTask_New(s32);
+    void IzFree(void *, s32);
+    M2C_UNK IzString_Format(void *, ...);
 
-    extern void *lbl_8056FC10;
+    extern void *gIzEmptyString;
     struct Str *str;
     struct Str *s;
     void *p;
     void *text;
-    Obj803F79D0 **slot;
+    LdViewerBase **slot;
     s32 i;
 
     if (arg1 > fn_800E35D8(arg0)) {
@@ -293,30 +293,30 @@ s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1) {
             break;
         }
         str = (Str *)NULL;
-        fn_803AC664(&str, lbl_803BA9B8.s0, arg0->fA4_p[i].fC);
-        p = fn_8001787C(0x48);
+        IzString_Format(&str, lbl_803BA9B8.s0, arg0->fA4_p[i].fC);
+        p = GnkTask_New(0x48);
         if (p != NULL) {
             if (str != NULL) {
                 text = str->fC;
             } else {
-                text = lbl_8056FC10;
+                text = gIzEmptyString;
             }
-            p = fn_800BC744(p, (s32)arg0, (s32)lbl_803BA9B8.s13, (s32)text, 0);
+            p = GnuTexture_ctor(p, (s32)arg0, (s32)lbl_803BA9B8.s13, (s32)text, 0);
         }
-        *slot = (Obj803F79D0 *)p;
+        *slot = (LdViewerBase *)p;
         s = str;
         if (s != NULL && --s->ref == 0) {
-            fn_8037D0E8(s, 0);
+            IzFree(s, 0);
         }
     }
     return ((*slot)->f4 >> 0x1D) & 1;
 }
 
-s32 fn_800E3554(Obj803F7158 *arg0, s32 arg1);
+s32 fn_800E3554(LdBromideMain *arg0, s32 arg1);
 
-s32 fn_800E3554(Obj803F7158 *arg0, s32 arg1) {
-    s32 fn_800E35D8(Obj803F7158 *);
-    Obj803F79D0 *temp_r3;
+s32 fn_800E3554(LdBromideMain *arg0, s32 arg1) {
+    s32 fn_800E35D8(LdBromideMain *);
+    LdViewerBase *temp_r3;
 
     if (fn_800E35D8(arg0) == 1) {
         arg1 = 0;
@@ -331,9 +331,9 @@ s32 fn_800E3554(Obj803F7158 *arg0, s32 arg1) {
     return (temp_r3->f4 >> 0x1D) & 1;
 }
 
-s32 fn_800E35D8(Obj803F7158 *arg0);
+s32 fn_800E35D8(LdBromideMain *arg0);
 
-s32 fn_800E35D8(Obj803F7158 *arg0) {
+s32 fn_800E35D8(LdBromideMain *arg0) {
     s32 n;
     s32 offset;
     s32 count;
@@ -351,53 +351,53 @@ s32 fn_800E35D8(Obj803F7158 *arg0) {
     return count;
 }
 
-void fn_800E3618(Obj803F7158 *arg0) {
-    void fn_8009429C(void *, s32 *);
+void LdBromideMain_StateLoad(LdBromideMain *arg0) {
+    void MrsUnit_SetResult(void *, s32 *);
 
     s32 spC;
     s32 sp8;
     u32 flags;
     void *p;
-    Obj803F79D0 *o;
+    LdViewerBase *o;
     switch (arg0->f58) {
     case -1:
     cancel:
         arg0->f58 = -1;
         spC = -1;
-        fn_8009429C(arg0, &spC);
+        MrsUnit_SetResult(arg0, &spC);
         return;
     case 0:
-        p = fn_8001787C(0x164);
-        if (p) p = fn_800AE494(p, (s32)arg0, (s32)lbl_803BA9B8.s13, (s32)lbl_803BA9B8.s27, 1);
+        p = GnkTask_New(0x164);
+        if (p) p = GnuEffectFile_ctor2(p, (s32)arg0, (s32)lbl_803BA9B8.s13, (s32)lbl_803BA9B8.s27, 1);
         arg0->f94 = p;
         arg0->f58++;
     case 1:
-        o = (Obj803F79D0 *)arg0->f94;
+        o = (LdViewerBase *)arg0->f94;
         flags = o->f4;
         if (!(flags & 0x80000000)) {
             if (!(flags & 0x40000000) && (flags & 0x20000000)) {
                 sp8 = 0;
-                fn_8009429C(arg0, &sp8);
+                MrsUnit_SetResult(arg0, &sp8);
             } else goto cancel;
         }
         break;
     }
 }
 
-void fn_800E36EC(Obj803F7158 *arg0) {
-    void *fn_800AEC00(void *, s32, s32);
-    s32 fn_800E3554(Obj803F7158 *, s32);
-    s32 fn_800E35D8(Obj803F7158 *);
-    void fn_800E3108(Obj803F7158 *);
-    s32 fn_800C136C(void);
-    s32 fn_800C11BC(void *);
-    s32 fn_800C11D4(void *);
-    void fn_800C1188(void *, s32);
+void LdBromideMain_StateMain(LdBromideMain *arg0) {
+    void *GnuEffectParts_Create(void *, s32, s32);
+    s32 fn_800E3554(LdBromideMain *, s32);
+    s32 fn_800E35D8(LdBromideMain *);
+    void fn_800E3108(LdBromideMain *);
+    s32 GnuWipeManager_Get(void);
+    s32 GnuWipeManager_StartOut(void *);
+    s32 GnuWipeManager_IsBusy(void *);
+    void GnuWipeManager_SetVisible(void *, s32);
     s32 fn_80092B6C(s32, s32);
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
             
-    Obj803EC290 *p;
-    Obj803F7158 *q;
+    GnuEffectParts *p;
+    LdBromideMain *q;
     s32 i;
     f32 dt;
     s32 sp8;
@@ -408,7 +408,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
     switch (arg0->f58) {
     case 0:
         arg0->f9C = arg0->f38;
-        p = (Obj803EC290 *)fn_800AEC00(arg0->f94, 0, 0);
+        p = (GnuEffectParts *)GnuEffectParts_Create(arg0->f94, 0, 0);
         arg0->f98 = (Obj803F7158_f98 *)p;
         p->fE4 = 3;
         arg0->f98->fE8 = 0;
@@ -424,11 +424,11 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         fn_800E3108(arg0);
         arg0->f58++;
     case 2:
-        fn_800C11BC((void *)fn_800C136C());
+        GnuWipeManager_StartOut((void *)GnuWipeManager_Get());
         arg0->f58++;
         break;
     case 3:
-        if (fn_800C11D4((void *)fn_800C136C()) != 0) {
+        if (GnuWipeManager_IsBusy((void *)GnuWipeManager_Get()) != 0) {
             break;
         }
     case 10:
@@ -436,18 +436,18 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         arg0->f58 = 10;
         if (fn_800E35D8(arg0) > 1) {
             if (PadTrigger(0x40000000) != 0) {
-                fn_8000CD34(6, 0, 0);
+                SysRequestAdvSE(6, 0, 0);
                 goto state15;
             }
             if (PadTrigger(0x80000000) != 0) {
-                fn_8000CD34(6, 0, 0);
+                SysRequestAdvSE(6, 0, 0);
                 goto state20;
             }
         }
         if (fn_80092B6C(0, 0x200020) == 0) {
             break;
         }
-        fn_8000CD34(2, 0, 0);
+        SysRequestAdvSE(2, 0, 0);
         goto state50;
     case 15:
     state15:
@@ -469,7 +469,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
             break;
         }
         if (fn_800E35D8(arg0) == 2) {
-            p = (Obj803EC290 *)arg0->fAC;
+            p = (GnuEffectParts *)arg0->fAC;
             arg0->fAC = arg0->fB0;
             arg0->fB0 = p;
         } else {
@@ -509,7 +509,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
             break;
         }
         if (fn_800E35D8(arg0) == 2) {
-            p = (Obj803EC290 *)arg0->fAC;
+            p = (GnuEffectParts *)arg0->fAC;
             arg0->fAC = arg0->fB0;
             arg0->fB0 = p;
         } else {
@@ -543,9 +543,9 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         if (arg0->fA0 > 0.0f) {
             break;
         }
-        fn_800C1188((void *)fn_800C136C(), 1);
+        GnuWipeManager_SetVisible((void *)GnuWipeManager_Get(), 1);
         q = arg0;
-        for (i = 0; i < 3; i++, q = (Obj803F7158 *)&q->f4) {
+        for (i = 0; i < 3; i++, q = (LdBromideMain *)&q->f4) {
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(i + 1);
             if (q->fAC != NULL) {
                 vT = (VObj10 *)q->fAC;
@@ -558,27 +558,27 @@ void fn_800E36EC(Obj803F7158 *arg0) {
             arg0->f98 = (Obj803F7158_f98 *)NULL;
         }
         sp8 = arg0->f9C;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         break;
     }
 }
 
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803F7158[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800E2F84, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_800E309C, (void *)fn_803ABC6C, (void *)fn_800E3104, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0, (void *)fn_800E3618, (void *)fn_800E36EC };
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *LdBromideMain_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdBromideMain_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdBromideMain_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdBromideMain_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdBromideMain_StateLoad, (void *)LdBromideMain_StateMain };
 
-void fn_8009429C(void *,s32 *);
+void MrsUnit_SetResult(void *,s32 *);
 
-M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
+M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
 /* .rodata 803BA9B8-803BA9F8 */
 extern const struct Pool_lbl_803BA9B8 lbl_803BA9B8 = {

@@ -8,14 +8,14 @@ typedef struct Vfn_8039D398_lbl_8056E4A0 { u8 p0[0x5C]; f32 f5C; } Vfn_8039D398_
 typedef struct Vfn_8039D374_lbl_8056E4A0 { u8 p0[0x4C]; f32 f4C; } Vfn_8039D374_lbl_8056E4A0;
 typedef struct Vfn_8039D0D4_state { u8 p0[0x8]; s32 f8; } Vfn_8039D0D4_state;
 typedef struct Vfn_8039CDAC_lbl_8056E4A0 { s32 f0; s32 f4; s32 f8; s32 fC; u8 p10[0x10]; f32 f20; f32 f24; s32 f28; u8 p2C[0x4]; f32 f30; f32 f34; u8 p38[0x8]; f32 f40; f32 f44; u8 p48[0x4]; f32 f4C; s32 f50; s32 f54; s32 f58; f32 f5C; } Vfn_8039CDAC_lbl_8056E4A0;
-/* S8039CEF4_p: first parameter of pointer type inferred from use (tinf): fn_8039CEF4:p, pointer type inferred from use (tinf): fn_8039DEFC:p */
+/* S8039CEF4_p: first parameter of pointer type inferred from use (tinf): IzFog_SetRange:p, pointer type inferred from use (tinf): IzFog_SetDefaultRange:p */
 #define S8039CEF4_p_MEMBERS \
     u8 p0[0x20]; \
     s32 f20; \
     f32 f24; \
     f32 f28;
 typedef struct S8039CEF4_p { S8039CEF4_p_MEMBERS } S8039CEF4_p;
-/* S8039CEF4_q: pointer type inferred from use (tinf): fn_8039CEF4:q */
+/* S8039CEF4_q: pointer type inferred from use (tinf): IzFog_SetRange:q */
 #define S8039CEF4_q_MEMBERS \
     u8 p0[0x10]; \
     f32 f10; \
@@ -23,7 +23,7 @@ typedef struct S8039CEF4_p { S8039CEF4_p_MEMBERS } S8039CEF4_p;
     f32 f18; \
     f32 f1C;
 typedef struct S8039CEF4_q { S8039CEF4_q_MEMBERS } S8039CEF4_q;
-/* S8039D0D4_base: pointer type inferred from use (tinf): fn_8039D0D4:base */
+/* S8039D0D4_base: pointer type inferred from use (tinf): IzFog_Apply:base */
 #define S8039D0D4_base_MEMBERS \
     u8 p0[0x20]; \
     s32 f20; \
@@ -32,7 +32,7 @@ typedef struct S8039CEF4_q { S8039CEF4_q_MEMBERS } S8039CEF4_q;
     u8 p2C[0x78]; \
     u32 fA4;
 typedef struct S8039D0D4_base { S8039D0D4_base_MEMBERS } S8039D0D4_base;
-/* S8039D0D4_view: pointer type inferred from use (tinf): fn_8039D0D4:view */
+/* S8039D0D4_view: pointer type inferred from use (tinf): IzFog_Apply:view */
 #define S8039D0D4_view_MEMBERS \
     u8 p0[0x3C]; \
     f32 f3C; \
@@ -161,7 +161,7 @@ CursorRec39D lbl_80439E28[1] = {
 CursorRec39D lbl_80439E38[1] = {
     { 2, 30000, 105000, -1 }
 };
-void fn_8039CEF4(f32, f32, f32, f32);
+void IzFog_SetRange(f32, f32, f32, f32);
 
 /* .rodata 0x803DB588-0x803DB7D0 in ROM order (the lightDefault tables of fn_8039... follow) */
 
@@ -172,19 +172,19 @@ typedef struct Color4b {
     u8 a;
 } Color4b;
 
-void fn_8039ADDC(s32 *arg0, const f32 *arg1);
+void IzF32ToU32Ptr(s32 *arg0, const f32 *arg1);
 
-M2C_UNK fn_8039B2D0(M2C_UNK arg0);
+M2C_UNK IzRState_Invalidate(M2C_UNK arg0);
 
     static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
     static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 
-void fn_8039D024(const f32 *);
+void IzFog_SetColor(const f32 *);
 
-void fn_8039CDAC(void) {
- M2C_UNK fn_8039B2D0(M2C_UNK);
+void IzRState_InitDefaults(void) {
+ M2C_UNK IzRState_Invalidate(M2C_UNK);
 lbl_8056E020.f54=0x40;
 lbl_8056E020.f2C=0;
 lbl_8056E020.f3C=0;
@@ -219,39 +219,39 @@ lbl_8056E4A0.f44=0.0f;
 lbl_8056E4A0.f54=0xF70;
 lbl_8056E4A0.f4C=0.5f;
 lbl_8056E4A0.f58=0;
-fn_8039CEF4(-100.0f,-10000.0f,0.0f,1.0f);
-fn_8039D024(lbl_803DB860);
+IzFog_SetRange(-100.0f,-10000.0f,0.0f,1.0f);
+IzFog_SetColor(lbl_803DB860);
 lbl_8056E4A0.f5C=1.0f;
 lbl_8056E420.f20=-1.0f;
-fn_8039B2D0(1);
+IzRState_Invalidate(1);
 }
 
 void fn_8039CEBC(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
-    fn_8039B2D0(1);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
+    IzRState_Invalidate(1);
 }
 
-void fn_8039CEC4(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+void IzFog_Enable(void) {
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern Vfn_8039CDAC_lbl_8056E4A0 lbl_8056E4A0;
 
     ((Vfn_8039D0D4_state *)((u8 *)&lbl_8056E4A0))->f8 = 1;
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
-void fn_8039CEDC(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+void IzFog_Disable(void) {
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern Vfn_8039CDAC_lbl_8056E4A0 lbl_8056E4A0;
 
     ((Vfn_8039D0D4_state *)((u8 *)&lbl_8056E4A0))->f8 = 0;
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
-void fn_8039CEF4(f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
+void IzFog_SetRange(f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
 s32 fn_800160C8(void);
-void fn_8039D3CC(s32,f32,f32,f32,f32);
-void fn_8039DEFC(f32,f32,f32,f32);
-M2C_UNK fn_8039B2D0(M2C_UNK);
+void IzFog_SetStageRange(s32,f32,f32,f32,f32);
+void IzFog_SetDefaultRange(f32,f32,f32,f32);
+M2C_UNK IzRState_Invalidate(M2C_UNK);
 f32 delta, span, a,b,numerator;
 s32 mode;
 S8039CEF4_q *q =(S8039CEF4_q *)((u8 *)&lbl_8056E4A0);
@@ -275,15 +275,15 @@ q->f1C=-(delta/span);
 } else {
 mode=fn_800160C8();
 farg1=-farg1; farg0=-farg0;
-if(2000<mode && 3000>mode)fn_8039D3CC(mode,farg0,farg1,farg2,farg3);
-else if(mode>1000)fn_8039DEFC(farg0,farg1,farg2,farg3);
+if(2000<mode && 3000>mode)IzFog_SetStageRange(mode,farg0,farg1,farg2,farg3);
+else if(mode>1000)IzFog_SetDefaultRange(farg0,farg1,farg2,farg3);
 }
-fn_8039B2D0(1);
+IzRState_Invalidate(1);
 }
 
-void fn_8039D024(const f32 *arg0) {
+void IzFog_SetColor(const f32 *arg0) {
     M2C_UNK __cvt_fp2unsigned();
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     
     extern Vfn_8039CDAC_lbl_8056E020 lbl_8056E020;
     s32 r;
@@ -294,18 +294,18 @@ void fn_8039D024(const f32 *arg0) {
     g = __cvt_fp2unsigned(255.0f * arg0[1]);
     b = __cvt_fp2unsigned(255.0f * arg0[2]);
     lbl_8056E020.fA4 = (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16);
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
-void fn_8039D0B4(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+void IzFog_SetColorRGB(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern Vfn_8039CDAC_lbl_8056E020 lbl_8056E020;
 
     ((s32 *)&lbl_8056E020)[0x29] = ((arg1 & 0xFF) << 8) | (arg0 & 0xFF) | ((arg2 & 0xFF) << 16);
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
-void fn_8039D0D4(void) {
+void IzFog_Apply(void) {
 void GXSetFog(s32, Color4b, f32,f32,f32,f32);
 extern const s32 lbl_8056FC00;
 extern s32 lbl_8056FC04;
@@ -378,7 +378,7 @@ void fn_8039D29C(s32 arg0, s32 arg1) {
 
 void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
     extern Vfn_8039CDAC_lbl_8056E4A0 lbl_8056E4A0;
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     S8039D2CC_p *p = (S8039D2CC_p *)((u8 *)&lbl_8056E4A0);
     if (arg0 == 0) {
         p->f20 = farg0;
@@ -390,19 +390,19 @@ void fn_8039D2CC(s32 arg0, f32 farg0, f32 farg1) {
         p->f40 = farg0;
         p->f44 = farg1;
     }
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039D30C(f64 farg0) {
     extern Vfn_8039CDAC_lbl_8056E020 lbl_8056E020;
     
-    void fn_8039ADDC();
+    void IzF32ToU32Ptr();
     s32 spC;
     f32 sp8;
 
     sp8 = (f32) farg0;
     sp8 *= 128.0f;
-    fn_8039ADDC(&spC, &sp8);
+    IzF32ToU32Ptr(&spC, &sp8);
     lbl_8056E020.f54 = spC;
 }
 
@@ -418,9 +418,9 @@ void fn_8039D364(s32 arg0) {
 
 void fn_8039D374(f32 farg0) {
     extern Vfn_8039CDAC_lbl_8056E4A0 lbl_8056E4A0;
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     ((Vfn_8039D374_lbl_8056E4A0 *)((u8 *)&lbl_8056E4A0))->f4C = farg0;
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039D388(s32 arg0) {
@@ -430,61 +430,61 @@ void fn_8039D388(s32 arg0) {
 
 void fn_8039D398(f32 farg0) {
     extern Vfn_8039CDAC_lbl_8056E4A0 lbl_8056E4A0;
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     ((Vfn_8039D398_lbl_8056E4A0 *)((u8 *)&lbl_8056E4A0))->f5C = farg0;
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039D3AC(s32 arg0) {
     extern Vfn_8039CDAC_lbl_8056E4A0 lbl_8056E4A0;
     extern Vfn_8039CDAC_lbl_8056E020 lbl_8056E020;
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     ((Vfn_8039D3AC_lbl_8056E4A0 *)((u8 *)&lbl_8056E4A0))->f58 = arg0;
     lbl_8056E020.fA8 = arg0;
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
-void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d);
+void IzFog_SetStageRange(s32 sel, f32 a, f32 b, f32 c, f32 d);
 
-void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d) {
-    void fn_8039D42C(f32, f32);
-    void fn_8039D504(f32, f32);
-    void fn_8039D61C(f32, f32);
-    void fn_8039D6F4(f32, f32);
-    void fn_8039D7EC(f32, f32);
-    void fn_8039D8E4(f32, f32);
-    void fn_8039D9DC(f32, f32);
-    void fn_8039DA94(f32, f32);
-    void fn_8039DB6C(f32, f32);
-    void fn_8039DC24(f32, f32);
-    void fn_8039DCAC(f32, f32);
-    void fn_8039DD34(f32, f32);
-    void fn_8039DDEC(f32, f32);
-    void fn_8039DE74(f32, f32);
+void IzFog_SetStageRange(s32 sel, f32 a, f32 b, f32 c, f32 d) {
+    void IzFog_Stage2001(f32, f32);
+    void IzFog_Stage2002(f32, f32);
+    void IzFog_Stage2003(f32, f32);
+    void IzFog_Stage2004(f32, f32);
+    void IzFog_Stage2005(f32, f32);
+    void IzFog_Stage2006(f32, f32);
+    void IzFog_Stage2007(f32, f32);
+    void IzFog_Stage2008(f32, f32);
+    void IzFog_Stage2009(f32, f32);
+    void IzFog_Stage2010(f32, f32);
+    void IzFog_Stage2011(f32, f32);
+    void IzFog_Stage2012(f32, f32);
+    void IzFog_Stage2013(f32, f32);
+    void IzFog_Stage2014(f32, f32);
 
     switch (sel) {
-    case 0x7D1: fn_8039D42C(a, b); break;
-    case 0x7D2: fn_8039D504(a, b); break;
-    case 0x7D3: fn_8039D61C(a, b); break;
-    case 0x7D4: fn_8039D6F4(a, b); break;
-    case 0x7D5: fn_8039D7EC(a, b); break;
-    case 0x7D6: fn_8039D8E4(a, b); break;
-    case 0x7D7: fn_8039D9DC(a, b); break;
-    case 0x7D8: fn_8039DA94(a, b); break;
-    case 0x7D9: fn_8039DB6C(a, b); break;
-    case 0x7DA: fn_8039DC24(a, b); break;
-    case 0x7DB: fn_8039DCAC(a, b); break;
-    case 0x7DC: fn_8039DD34(a, b); break;
-    case 0x7DD: fn_8039DDEC(a, b); break;
-    case 0x7DE: fn_8039DE74(a, b); break;
+    case 0x7D1: IzFog_Stage2001(a, b); break;
+    case 0x7D2: IzFog_Stage2002(a, b); break;
+    case 0x7D3: IzFog_Stage2003(a, b); break;
+    case 0x7D4: IzFog_Stage2004(a, b); break;
+    case 0x7D5: IzFog_Stage2005(a, b); break;
+    case 0x7D6: IzFog_Stage2006(a, b); break;
+    case 0x7D7: IzFog_Stage2007(a, b); break;
+    case 0x7D8: IzFog_Stage2008(a, b); break;
+    case 0x7D9: IzFog_Stage2009(a, b); break;
+    case 0x7DA: IzFog_Stage2010(a, b); break;
+    case 0x7DB: IzFog_Stage2011(a, b); break;
+    case 0x7DC: IzFog_Stage2012(a, b); break;
+    case 0x7DD: IzFog_Stage2013(a, b); break;
+    case 0x7DE: IzFog_Stage2014(a, b); break;
     }
 }
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8039D42C(f32 x, f32 y);
+void IzFog_Stage2001(f32 x, f32 y);
 
-void fn_8039D42C(f32 x, f32 y) {
+void IzFog_Stage2001(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
@@ -503,9 +503,9 @@ state->f28=(f32)rec->y;
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8039D504(f32 x, f32 y);
+void IzFog_Stage2002(f32 x, f32 y);
 
-void fn_8039D504(f32 x, f32 y) {
+void IzFog_Stage2002(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
@@ -526,9 +526,9 @@ state->f28=(f32)rec->y;
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8039D61C(f32 x, f32 y);
+void IzFog_Stage2003(f32 x, f32 y);
 
-void fn_8039D61C(f32 x, f32 y) {
+void IzFog_Stage2003(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
@@ -545,9 +545,9 @@ state->f28=(f32)rec->y;
 }
 #pragma pop
 
-void fn_8039D6F4(f32 x, f32 y);
+void IzFog_Stage2004(f32 x, f32 y);
 
-void fn_8039D6F4(f32 x, f32 y) {
+void IzFog_Stage2004(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575AF8==y && lbl_80575AFC==x) i=0;
@@ -560,9 +560,9 @@ state->f24=(f32)lbl_80439CB8[i].x;
 state->f28=(f32)lbl_80439CB8[i].y;
 }
 
-void fn_8039D7EC(f32 x, f32 y);
+void IzFog_Stage2005(f32 x, f32 y);
 
-void fn_8039D7EC(f32 x, f32 y) {
+void IzFog_Stage2005(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B00==y && 0.0f==x) i=0;
@@ -575,9 +575,9 @@ state->f24=(f32)lbl_80439CF8[i].x;
 state->f28=(f32)lbl_80439CF8[i].y;
 }
 
-void fn_8039D8E4(f32 x, f32 y);
+void IzFog_Stage2006(f32 x, f32 y);
 
-void fn_8039D8E4(f32 x, f32 y) {
+void IzFog_Stage2006(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B14==y && 0.0f==x) i=0;
@@ -590,9 +590,9 @@ state->f24=(f32)lbl_80439D38[i].x;
 state->f28=(f32)lbl_80439D38[i].y;
 }
 
-void fn_8039D9DC(f32 x, f32 y);
+void IzFog_Stage2007(f32 x, f32 y);
 
-void fn_8039D9DC(f32 x, f32 y) {
+void IzFog_Stage2007(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     s32 i;
 
@@ -612,9 +612,9 @@ void fn_8039D9DC(f32 x, f32 y) {
     }
 }
 
-void fn_8039DA94(f32 x, f32 y);
+void IzFog_Stage2008(f32 x, f32 y);
 
-void fn_8039DA94(f32 x, f32 y) {
+void IzFog_Stage2008(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B00==y && lbl_80575B04==x) i=0;
@@ -626,9 +626,9 @@ state->f24=(f32)lbl_80439D98[i].x;
 state->f28=(f32)lbl_80439D98[i].y;
 }
 
-void fn_8039DB6C(f32 x, f32 y);
+void IzFog_Stage2009(f32 x, f32 y);
 
-void fn_8039DB6C(f32 x, f32 y) {
+void IzFog_Stage2009(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     s32 i;
 
@@ -648,9 +648,9 @@ void fn_8039DB6C(f32 x, f32 y) {
     }
 }
 
-void fn_8039DC24(f32 x, f32 y);
+void IzFog_Stage2010(f32 x, f32 y);
 
-void fn_8039DC24(f32 x, f32 y) {
+void IzFog_Stage2010(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -666,9 +666,9 @@ void fn_8039DC24(f32 x, f32 y) {
     }
 }
 
-void fn_8039DCAC(f32 x, f32 y);
+void IzFog_Stage2011(f32 x, f32 y);
 
-void fn_8039DCAC(f32 x, f32 y) {
+void IzFog_Stage2011(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -684,9 +684,9 @@ void fn_8039DCAC(f32 x, f32 y) {
     }
 }
 
-void fn_8039DD34(f32 x, f32 y);
+void IzFog_Stage2012(f32 x, f32 y);
 
-void fn_8039DD34(f32 x, f32 y) {
+void IzFog_Stage2012(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     s32 i;
 
@@ -706,9 +706,9 @@ void fn_8039DD34(f32 x, f32 y) {
     }
 }
 
-void fn_8039DDEC(f32 x, f32 y);
+void IzFog_Stage2013(f32 x, f32 y);
 
-void fn_8039DDEC(f32 x, f32 y) {
+void IzFog_Stage2013(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -724,9 +724,9 @@ void fn_8039DDEC(f32 x, f32 y) {
     }
 }
 
-void fn_8039DE74(f32 x, f32 y);
+void IzFog_Stage2014(f32 x, f32 y);
 
-void fn_8039DE74(f32 x, f32 y) {
+void IzFog_Stage2014(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -742,9 +742,9 @@ void fn_8039DE74(f32 x, f32 y) {
     }
 }
 
-void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
+void IzFog_SetDefaultRange(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 
-void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void IzFog_SetDefaultRange(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern Vfn_8039CDAC_lbl_8056E020 lbl_8056E020;
     S8039CEF4_p *p = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 
@@ -753,8 +753,8 @@ void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     p->f28 = farg1;
 }
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 const f32 lbl_80575AE0 = 600.0f;
 const f32 lbl_80575AE4 = 1000.0f;

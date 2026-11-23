@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803ECDB8_H
 #define CLS_OBJ803ECDB8_H
 #include "cls/Obj803DFE00.h"
-/* Obj803ECDB8: vtable lbl_803ECDB8 (auto/text_800CC838.cpp); ctor/dtor fn_800CC838, fn_800CC898; alloc size 0x8C; base Obj803DFE00 */
+/* Obj803ECDB8: vtable SysExplanation_vtbl (auto/text_800CC838.cpp); ctor/dtor SysExplanation_ctor, SysExplanation_dtor; alloc size 0x8C; base Obj803DFE00 */
 #define Obj803ECDB8_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -23,7 +23,7 @@
     s32 f74; \
     struct Obj803DFE00V *f78; \
     struct Obj803DFE00V *f7C; \
-    struct Obj80439350 *f80; \
+    struct HyTexture *f80; \
     u8 f84; \
     u8 p85[0x3]; \
     f32 f88; \

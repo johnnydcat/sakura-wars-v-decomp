@@ -199,9 +199,9 @@ s32 fn_801F0FA0(s32 arg0) {
 }
 
 s32 fn_801F0FB4(f32 *arg0) {
-    M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
-    f32 fn_803A10FC(f32 *, f32 *);
-    f32 fn_8039DF20(f32);
+    M2C_UNK IzVec_Cross(f32 *, f32 *, f32 *);
+    f32 IzVec_Dot(f32 *, f32 *);
+    f32 IzFSqrt(f32);
     f32 fn_80293440(f32);
 
     f32 cross[4];
@@ -214,11 +214,11 @@ s32 fn_801F0FB4(f32 *arg0) {
     v[1] = 0.0f;
     v[2] = 1.0f;
     v[3] = 1.0f;
-    fn_803A1018(cross, v, arg0);
-    dot = fn_803A10FC(v, arg0);
+    IzVec_Cross(cross, v, arg0);
+    dot = IzVec_Dot(v, arg0);
     if (dot < 1.0f) {
         (void)0.0245436933f; /* pooled before 10430.38 */
-        angle = (s32) (10430.3779f * (0.0245436933f * fn_80293440(-dot / fn_8039DF20(-dot * dot + 1.0f)))) + 0x3FFF;
+        angle = (s32) (10430.3779f * (0.0245436933f * fn_80293440(-dot / IzFSqrt(-dot * dot + 1.0f)))) + 0x3FFF;
     } else {
         return 0;
     }
@@ -229,9 +229,9 @@ s32 fn_801F0FB4(f32 *arg0) {
 }
 
 void fn_801F1088(S801F1088 *arg0, s32 arg1) {
-    M2C_UNK fn_8039E28C(f32 *);
-    M2C_UNK fn_8039E750(void *, f32 *, void *);
-    M2C_UNK fn_8039E9C0(f32 *, f32 *, s32);
+    M2C_UNK IzMtx_Identity(f32 *);
+    M2C_UNK IzMtx_MultVecRot(void *, f32 *, void *);
+    M2C_UNK IzMtx_CopyRotY(f32 *, f32 *, s32);
 
     f32 mtx[12];
 
@@ -239,9 +239,9 @@ void fn_801F1088(S801F1088 *arg0, s32 arg1) {
     arg0->f4 = 0.0f;
     arg0->f8 = 1.0f;
     arg0->fC = 1.0f;
-    fn_8039E28C(mtx);
-    fn_8039E9C0(mtx, mtx, arg1);
-    fn_8039E750(arg0, mtx, arg0);
+    IzMtx_Identity(mtx);
+    IzMtx_CopyRotY(mtx, mtx, arg1);
+    IzMtx_MultVecRot(arg0, mtx, arg0);
 }
 
 typedef struct Str803C6FC0 {
@@ -258,7 +258,7 @@ typedef struct Str803C6FC0 {
     /* 0x045 */ char s45[0x5]; /* "None" */
     /* 0x04A */ u8 pad4A[0x6];
 } Str803C6FC0;
-char *fn_801F10FC(u32 arg0) {
+char *AmvGetCharName(u32 arg0) {
     extern Str803C6FC0 lbl_803C6FC0;
 
     switch (arg0) {

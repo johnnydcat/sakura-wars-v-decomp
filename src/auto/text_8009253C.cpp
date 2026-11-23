@@ -1,9 +1,9 @@
 /* Functions from 0x8009253C to 0x80092DF0, a part of text_8009253C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803B82F8.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj80439668.h"
+#include "cls/IzPadClient.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
@@ -14,13 +14,13 @@ typedef struct T_fn_80092CDC_p T_fn_80092CDC_p;
     u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define Obj803EAA08_f94_MEMBERS \
+#define MrsPad_f94_MEMBERS \
     u8 p0[0x48]; \
     u64 f48; \
     u64 f50; \
     u8 p58[0x8]; \
     u64 f60;
-struct Obj803EAA08_f94 { Obj803EAA08_f94_MEMBERS };
+struct MrsPad_f94 { MrsPad_f94_MEMBERS };
 #define T_fn_80092CA4_p_MEMBERS \
     u8 p0[0xA0]; \
     f32 fA0; \
@@ -80,13 +80,13 @@ typedef struct T8009253C_obj {
     u8 p0[0x1B0];
     const void *f1B0;
 } T8009253C_obj;
-M2C_UNK fn_8009253C(Obj803EAA08 *arg0, s32 arg1) {
-    void *fn_80093C3C(void *, s32, s32);
-    void *fn_8000D760(s32);
-    void *fn_8001480C(void *, s32);
-    extern Obj803EAA08 *lbl_8056FE18;
+M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
+    void *MrsUnit_ctor(void *, s32, s32);
+    void *GnkNew(s32);
+    void *GnkPadClient_ctor(void *, s32);
+    extern MrsPad *lbl_8056FE18;
     
-    extern void *lbl_803EAA08[];
+    extern void *MrsPad_vtbl[];
     extern const u32 lbl_803B86E8[];
     extern const Init8009 lbl_803B8778[];
     s32 j;
@@ -99,16 +99,16 @@ M2C_UNK fn_8009253C(Obj803EAA08 *arg0, s32 arg1) {
     T8009253C_obj *obj;
     s32 i;
 
-    fn_80093C3C(arg0, arg1, 0x101);
-    arg0->f10 = lbl_803EAA08;
+    MrsUnit_ctor(arg0, arg1, 0x101);
+    arg0->f10 = MrsPad_vtbl;
     if (lbl_8056FE18 == NULL) {
         lbl_8056FE18 = arg0;
     }
     base = (u8 *) arg0;
     for (i = 0; i < 2; i++) {
-        obj = (T8009253C_obj *)fn_8000D760(0x218);
+        obj = (T8009253C_obj *)GnkNew(0x218);
         if (obj != NULL) {
-            obj = (T8009253C_obj *)fn_8001480C(obj, 0);
+            obj = (T8009253C_obj *)GnkPadClient_ctor(obj, 0);
         }
         p = (Sub8009 *) ((u32)base + i * 0x1C);
         *(void **) &p->obj = obj;
@@ -137,17 +137,17 @@ M2C_UNK fn_8009253C(Obj803EAA08 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80017884(void *);
-void *fn_80093D04(u8 *, s32);
-void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
-    extern Obj803EAA08 *lbl_8056FE18;
-    extern void *lbl_803EAA08[];
+M2C_UNK GnkTask_Delete(void *);
+void *MrsUnit_dtor(u8 *, s32);
+void *MrsPad_dtor(MrsPad *arg0, s32 arg1) {
+    extern MrsPad *lbl_8056FE18;
+    extern void *MrsPad_vtbl[];
     Obj803DFE00V *p;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EAA08;
+        arg0->f10 = MrsPad_vtbl;
         if (lbl_8056FE18 == arg0) {
-            lbl_8056FE18 = (Obj803EAA08 *)NULL;
+            lbl_8056FE18 = (MrsPad *)NULL;
         }
         p = ((Obj803DFE00V *)arg0->f94);
         if (p != NULL) {
@@ -159,18 +159,18 @@ void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
             delete p;
             arg0->fB0 = NULL;
         }
-        fn_80093D04((u8 *) arg0, 0);
+        MrsUnit_dtor((u8 *) arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
-void fn_800927F4(Sub8009 *arg0) {
+void MrsPad_Phase1Pre(Sub8009 *arg0) {
     void fn_80092828(Sub8009 *arg0);
-    void fn_80093E54(void *);
+    void MrsUnit_Phase1Pre(void *);
     fn_80092828(arg0);
-    fn_80093E54((void *)arg0);
+    MrsUnit_Phase1Pre((void *)arg0);
 }
 
 typedef struct T80092828_e {
@@ -185,8 +185,8 @@ void fn_80092828(Sub8009 *arg0) {
     s16 fn_8037F71C(void *, s32);
     s32 fn_80092AF8(Sub8009 *, s32, s32);
     f32 fn_80293440(f32);
-    f32 fn_8039DFF4(s32);
-    f32 fn_8039DFA8(s32);
+    f32 IzCosIdx(s32);
+    f32 IzSinIdx(s32);
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
@@ -219,8 +219,8 @@ void fn_80092828(Sub8009 *arg0) {
         } else {
             { f32 rad = 0.0245436933f * fn_80293440(lbl_803B86A0[p->unk9C] / lbl_803B86A0[p->unk98]);
             angle = (s32)(10430.3779f * rad); }
-            f27 = f26 * fn_8039DFF4(angle);
-            f26 = f26 * fn_8039DFA8(angle);
+            f27 = f26 * IzCosIdx(angle);
+            f26 = f26 * IzSinIdx(angle);
             if (p->unk98 < 2) {
                 f27 = -f27;
                 f26 = -f26;
@@ -260,7 +260,7 @@ s32 fn_80092AF8(Sub8009 *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_80092B34(u64 arg0) {
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
         return (lbl_8056FE18->f94->f48 & arg0) != 0;
@@ -269,7 +269,7 @@ s32 fn_80092B34(u64 arg0) {
 }
 
 s32 fn_80092B6C(u64 arg0) {
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
         return (lbl_8056FE18->f94->f50 & arg0) != 0;
@@ -278,7 +278,7 @@ s32 fn_80092B6C(u64 arg0) {
 }
 
 s32 fn_80092BA4(u64 arg0) {
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
         return (lbl_8056FE18->f94->f50 & arg0) != 0;
@@ -287,7 +287,7 @@ s32 fn_80092BA4(u64 arg0) {
 }
 
 s32 fn_80092BDC(u64 arg0) {
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
         return (lbl_8056FE18->f94->f60 & arg0) != 0;
@@ -297,7 +297,7 @@ s32 fn_80092BDC(u64 arg0) {
 
 f32 fn_80092C14(s32 arg0) {
     f32 fn_8037F7C4(void *, s32);
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
 
     f32 v;
     f32 min;
@@ -321,7 +321,7 @@ f32 fn_80092C14(s32 arg0) {
 }
 
 void fn_80092CA4(f32 *arg0, f32 *arg1, s32 arg2) {
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
     T_fn_80092CA4_p *p;
 
     if (lbl_8056FE18 != NULL) {
@@ -335,7 +335,7 @@ void fn_80092CA4(f32 *arg0, f32 *arg1, s32 arg2) {
 }
 
 void fn_80092CDC(f32 *arg0, f32 *arg1, s32 arg2) {
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
     T_fn_80092CDC_p *p;
 
     if (lbl_8056FE18 != NULL) {
@@ -350,7 +350,7 @@ void fn_80092CDC(f32 *arg0, f32 *arg1, s32 arg2) {
 
 void fn_80092D24(f32 *arg0, f32 *arg1) {
     M2C_UNK fn_8037F934(s32, f32 *, f32 *);
-    extern Obj803EAA08 *lbl_8056FE18;
+    extern MrsPad *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
         fn_8037F934(((s32)lbl_8056FE18->f94), arg0, arg1);
@@ -362,8 +362,8 @@ void fn_80092D24(f32 *arg0, f32 *arg1) {
 
 s32 fn_80092D54(void) {
     M2C_UNK fn_8037F958(s32);
-    extern Obj803EAA08 *lbl_8056FE18;
-    Obj803EAA08 *p;
+    extern MrsPad *lbl_8056FE18;
+    MrsPad *p;
 
     p = lbl_8056FE18;
     if (p != NULL) {
@@ -382,19 +382,19 @@ typedef struct T80092D70_a {
     T80092D70_a_elem f8C[1];
 } T80092D70_a;
 s32 fn_80092D70(s32 arg0) {
-    s32 fn_8037F970(s32);
-    extern Obj803EAA08 *lbl_8056FE18;
+    s32 IzPadClient_GetDeviceType(s32);
+    extern MrsPad *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
-        return fn_8037F970(((T80092D70_a *)lbl_8056FE18)->f8C[arg0].f8);
+        return IzPadClient_GetDeviceType(((T80092D70_a *)lbl_8056FE18)->f8C[arg0].f8);
     }
     return 0xFD;
 }
 
 void fn_80092D94(s32 arg0) {
     M2C_UNK fn_8037F9B8(s32, s32);
-    extern Obj803EAA08 *lbl_8056FE18;
-    Obj803EAA08 *p;
+    extern MrsPad *lbl_8056FE18;
+    MrsPad *p;
 
     p = lbl_8056FE18;
     if (p == NULL) {
@@ -403,40 +403,40 @@ void fn_80092D94(s32 arg0) {
     fn_8037F9B8(((s32)p->f94), arg0);
 }
 
-void fn_80092DB0(s32 arg0) {
-    void *fn_8001787C(s32);
-    M2C_UNK fn_8009253C(Obj803EAA08 *, s32);
-    Obj803EAA08 *temp_r3;
+void MrsPad_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    M2C_UNK MrsPad_ctor(MrsPad *, s32);
+    MrsPad *temp_r3;
 
-    temp_r3 = (Obj803EAA08 *)fn_8001787C(0xCC);
+    temp_r3 = (MrsPad *)GnkTask_New(0xCC);
     if (temp_r3 != 0) {
-        fn_8009253C(temp_r3, arg0);
+        MrsPad_ctor(temp_r3, arg0);
     }
 }
 
-void * fn_80093C3C(void *arg0, s32 arg1, s32 arg2);
+void * MrsUnit_ctor(void *arg0, s32 arg1, s32 arg2);
 
-void fn_80093DC0(void *arg0, s32 arg1);
+void MrsUnit_PrintStatus(void *arg0, s32 arg1);
 
-void fn_80093E54(void *self);
+void MrsUnit_Phase1Pre(void *self);
 
 /* .data 803EAA08-803EAA48 */
-void fn_803ABC64();
-void fn_803ABC68();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void fn_800074F8();
-void fn_8006B61C();
-void *lbl_803EAA08[16] = {
-    0, 0, (void *)fn_80092720, (void *)fn_800927F4,
-    (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70,
-    (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80,
-    (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0
+void IzTask_Phase1Post();
+void IzTask_Phase2Pre();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void IzTask_Kill();
+void MrsUnit_SaveHsl();
+void *MrsPad_vtbl[16] = {
+    0, 0, (void *)MrsPad_dtor, (void *)MrsPad_Phase1Pre,
+    (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre,
+    (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete,
+    (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus
 };
 
 /* .rodata 803B86E8-803B8838 (moved from auto_data/rodata_803B86E8.c) */
@@ -456,6 +456,6 @@ extern const Init8009 lbl_803B8778[6] = {
     { { { 0, 0, 1, 0x40 }, { 0x10, 0 }, { 0x20, 0 } }, 4 }
 };
 
-Obj803EAA08 *lbl_8056FE18 = 0;
+MrsPad *lbl_8056FE18 = 0;
 
 } /* extern "C" */

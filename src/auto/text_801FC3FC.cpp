@@ -1,12 +1,12 @@
 /* Functions from 0x801FC3FC to 0x801FE5A8 (incl. its static initialiser fn_801FE4FC, was text_801FE4FC.c), a part of text_801FB044.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj803EAB08.h"
-#include "cls/Obj803EC450.h"
+#include "cls/MrsUnit.h"
+#include "cls/GnuParts.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T801FCABC_p: object behind fn_801FC8A4:p, fn_801FCA20:temp_r3_2, fn_801FCA20:temp_r4, fn_801FCABC:p (inferred from its accesses, s51) */
+/* T801FCABC_p: object behind fn_801FC8A4:p, fn_801FCA20:temp_r3_2, fn_801FCA20:temp_r4, AdvClickCursor_Phase3Pre:p (inferred from its accesses, s51) */
 #define T801FCABC_p_MEMBERS \
     u8 p0[0x9C]; \
     f32 f9C; \
@@ -21,7 +21,7 @@ extern "C" {
     f32 f124; \
     u16 f128;
 typedef struct T801FCABC_p { T801FCABC_p_MEMBERS } T801FCABC_p;
-/* T801FCBDC_arg0: object behind fn_801FCBDC:arg0, fn_801FCC5C:arg0, fn_801FDD8C:arg0 (inferred from its accesses, s51) */
+/* T801FCBDC_arg0: object behind fn_801FCBDC:arg0, fn_801FCC5C:arg0, AdvClick_State1:arg0 (inferred from its accesses, s51) */
 #define T801FCBDC_arg0_MEMBERS \
     u8 p0[0x94]; \
     struct Obj * f94; \
@@ -65,8 +65,8 @@ typedef struct TPushStringArg801FD_q {
     s32 fC;
     s32 f10;
 } TPushStringArg801FD_q;
-/* Obj803EC4D8: first parameter of AnimationAtEnd801F */
-/* Obj80409DF0: vtable lbl_80409DF0 (auto/text_801FC3FC.c); ctor/dtor fn_801FC3FC, fn_801FC480; alloc size 0x58; base Obj803DFE00 */
+/* GnuSpriteParts: first parameter of AnimationAtEnd801F */
+/* AdvClickCursor: vtable AdvClickCursor_vtbl (auto/text_801FC3FC.c); ctor/dtor AdvClickCursor_ctor, AdvClickCursor_dtor; alloc size 0x58; base Obj803DFE00 */
 #define Obj80409DF0_MEMBERS \
     Obj803DFE00_MEMBERS \
     f32 f34; \
@@ -78,13 +78,13 @@ typedef struct TPushStringArg801FD_q {
     s32 f4C; \
     struct V_fn_801FC54C_arg0_f50 *f50; \
     struct V_fn_801FC54C_arg0_f54 *f54;
-typedef struct Obj80409DF0 { Obj80409DF0_MEMBERS } Obj80409DF0;
+typedef struct AdvClickCursor { Obj80409DF0_MEMBERS } AdvClickCursor;
 /* Obj80409E28: vtable lbl_80409E28 (auto/text_801FC3FC.c) */
 #define Obj80409E28_MEMBERS \
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    struct Obj80409DF0 * f94; \
+    struct AdvClickCursor * f94; \
     u8 p98[0x254]; \
     s32 f2EC; \
     void *f2F0;
@@ -116,7 +116,7 @@ typedef struct Obj80409E40 { Obj80409E40_MEMBERS } Obj80409E40;
     u8 p8[0x50]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    Obj80409DF0 *f94; \
+    AdvClickCursor *f94; \
     f32 f98; \
     f32 f9C; \
     f32 fA0; \
@@ -128,7 +128,7 @@ typedef struct Obj80409E40 { Obj80409E40_MEMBERS } Obj80409E40;
     u8 pC4[0x20]; \
     s32 fE4; \
     u8 pE8[0x204]; \
-    struct Obj803E8E68 *f2EC; \
+    struct MrsScene *f2EC; \
     struct Obj80409E4C_f2F0 *f2F0;
 typedef struct Obj80409E4C { Obj80409E4C_MEMBERS } Obj80409E4C;
 /* pointee structs (pointer analysis, s58) */
@@ -173,49 +173,49 @@ extern const char lbl_80574608[7] = "cursor";
 #pragma explicit_zero_data on
 extern const char lbl_80574610[4] = "";
 extern void *lbl_80409D48[0x1A];
-extern void *lbl_80409DB0[0x10];
-extern void *lbl_80409DF0[0xE];
+extern void *AdvClick_vtbl[0x10];
+extern void *AdvClickCursor_vtbl[0xE];
 extern void *lbl_80409E28[0x3];
 extern void *lbl_80409E34[0x3];
 extern void *lbl_80409E40[0x3];
 extern void *lbl_80409E4C[0x3];
 
-void *fn_803AF448(void *);
-void fn_8037D0E8(void *, s32);
-s32 fn_803ACD98(s32 *, s32, s32, s32);
+void *IzHslElement_AddChild(void *);
+void IzFree(void *, s32);
+s32 IzStringRep_Create(s32 *, s32, s32, s32);
 s32 strlen(s32);
 static inline void PushIntArg801FD(void *list, s32 v) {
-    TPushStringArg801FD_q *q = (TPushStringArg801FD_q *)fn_803AF448(list);
+    TPushStringArg801FD_q *q = (TPushStringArg801FD_q *)IzHslElement_AddChild(list);
     TPushStringArg801FD_q_f8 *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = 0;
 }
 static inline void PushFloatArg801FD(void *list, f32 v) {
-    TPushFloatArg801FD_q *q = (TPushFloatArg801FD_q *)fn_803AF448(list);
+    TPushFloatArg801FD_q *q = (TPushFloatArg801FD_q *)IzHslElement_AddChild(list);
     TPushStringArg801FD_q_f8 *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     q->f8 = (TPushStringArg801FD_q_f8 *)NULL;
 }
 static inline void *PushStringArg801FD(void *list, const s8 *name) {
-    TPushStringArg801FD_q *q = (TPushStringArg801FD_q *)fn_803AF448(list);
+    TPushStringArg801FD_q *q = (TPushStringArg801FD_q *)IzHslElement_AddChild(list);
     TPushStringArg801FD_q_f8 *str;
     s32 len;
     q->f4 = 1; q->f10 = 2;
     str = q->f8;
-    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str && --str->f8 == 0) IzFree(str, 0);
     if (name && *name) {
         len = strlen((s32)name);
         if (!name || len <= 0) str = (TPushStringArg801FD_q_f8 *)NULL;
-        else str = (TPushStringArg801FD_q_f8 *)fn_803ACD98((s32 *)&q->f8, (s32)name, len, 0);
+        else str = (TPushStringArg801FD_q_f8 *)IzStringRep_Create((s32 *)&q->f8, (s32)name, len, 0);
         q->f8 = str;
     } else q->f8 = 0;
     return q;
 }
-static inline s32 AnimationAtEnd801F(Obj803EC4D8 *p) { return p->f118==p->f124; }
+static inline s32 AnimationAtEnd801F(GnuSpriteParts *p) { return p->f118==p->f124; }
 
 struct ObjBase {
     u8 pad[0x10];
@@ -247,15 +247,15 @@ typedef struct Table801FCCDC {
     Entry801FCCDC entries[64];
 } Table801FCCDC;
 
-void *fn_801FC3FC(Obj80409DF0 *arg0, void *arg1) {
-    void fn_800177E8(void *);
-    void fn_8037F988(s32, s32, s32);
+void *AdvClickCursor_ctor(AdvClickCursor *arg0, void *arg1) {
+    void GnkTask_ctor2(void *);
+    void IzPadClient_SetDPD(s32, s32, s32);
 
-    extern s32 lbl_8043B948[];
+    extern s32 gGnkPads[];
 
-    fn_800177E8(arg0);
+    GnkTask_ctor2(arg0);
     arg0->f38 = 0.0f;
-    arg0->f10 = lbl_80409DF0;
+    arg0->f10 = AdvClickCursor_vtbl;
     arg0->f34 = 0.0f;
     arg0->f3C = 0;
     arg0->f44 = 0;
@@ -263,22 +263,22 @@ void *fn_801FC3FC(Obj80409DF0 *arg0, void *arg1) {
     arg0->f4C = 0;
     arg0->f50 = 0;
     arg0->f54 = 0;
-    fn_8037F988(lbl_8043B948[0], 1, 0);
+    IzPadClient_SetDPD(gGnkPads[0], 1, 0);
     arg0->f4 |= 0x80000000;
     return arg0;
 }
 
-void fn_8037F988(s32, s32, s32);
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+void IzPadClient_SetDPD(s32, s32, s32);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
-extern s32 lbl_8043B948[];
-void *fn_801FC480(Obj80409DF0 *arg0, s32 arg1) {
+extern s32 gGnkPads[];
+void *AdvClickCursor_dtor(AdvClickCursor *arg0, s32 arg1) {
     Obj *obj;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80409DF0;
-        fn_8037F988(lbl_8043B948[0], 0, 0);
+        arg0->f10 = AdvClickCursor_vtbl;
+        IzPadClient_SetDPD(gGnkPads[0], 0, 0);
         obj = (Obj *)arg0->f54;
         if (obj != NULL) {
             if (obj != NULL) {
@@ -291,9 +291,9 @@ void *fn_801FC480(Obj80409DF0 *arg0, s32 arg1) {
             obj->destroy();
             arg0->f50 = 0;
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -324,14 +324,14 @@ typedef struct Str803C8D50 {
     /* 0x06D */ char s6D[0x5]; /* "Info" */
     /* 0x072 */ char s72[0x16]; /* "FAIL INIT CURSOR" */
 } Str803C8D50;
-void fn_801FC54C(Obj80409DF0 *arg0) {
-void *fn_8001787C(s32);void *fn_8000D760(s32);
-void *fn_800B8218(void*,void*,const void*,const void*,s32);
-void *fn_800B8988(void*,void*);
-M2C_UNK fn_800B8A9C(void*,s32);M2C_UNK fn_800B8B6C(void*,f32);
+void AdvClickCursor_Phase2Pre(AdvClickCursor *arg0) {
+void *GnkTask_New(s32);void *GnkNew(s32);
+void *GnuSprite_ctor(void*,void*,const void*,const void*,s32);
+void *GnuSpriteParts_ctor(void*,void*);
+M2C_UNK GnuSpriteParts_SetAction(void*,s32);M2C_UNK fn_800B8B6C(void*,f32);
 extern const Str803C8D50 lbl_803C8D50;
 
-Obj803EC4D8 *p;
+GnuSpriteParts *p;
 s32 flags;
 switch(arg0->f4C){
 case -1:
@@ -341,8 +341,8 @@ arg0->f4=(arg0->f4&0x7fffffff)|0x40000000;
 arg0->f18|=0x0ef08000;
 return;
 case 0:
-p=(Obj803EC4D8 *)fn_8001787C(0x5c);
-if(p)p=(Obj803EC4D8 *)fn_800B8218(p,arg0,lbl_803C8D50.s0,lbl_803C8D50.s8,1);
+p=(GnuSpriteParts *)GnkTask_New(0x5c);
+if(p)p=(GnuSpriteParts *)GnuSprite_ctor(p,arg0,lbl_803C8D50.s0,lbl_803C8D50.s8,1);
 arg0->f50=(V_fn_801FC54C_arg0_f50 *)p;
 arg0->f4C++;
 case 1:
@@ -351,8 +351,8 @@ if(flags&0x80000000)break;
 if(flags&0x40000000)goto failed;
 arg0->f4C++;
 case 2:
-p=(Obj803EC4D8 *)fn_8000D760(0x134);
-if(p)p=(Obj803EC4D8 *)fn_800B8988(p,arg0->f50);
+p=(GnuSpriteParts *)GnkNew(0x134);
+if(p)p=(GnuSpriteParts *)GnuSpriteParts_ctor(p,arg0->f50);
 arg0->f54=(V_fn_801FC54C_arg0_f54 *)p;
 p->fE4=3;
 arg0->f54->fE8=0x50;
@@ -366,12 +366,12 @@ flags=arg0->f4;
 if(!(flags&0x20000000))return;
 if(!(flags&0x8000))return;
 if(flags&0x80){
-p=(Obj803EC4D8 *)arg0->f54;
+p=(GnuSpriteParts *)arg0->f54;
 if(AnimationAtEnd801F(p)){
 s32 n=arg0->f40;
 if(n==0){
 arg0->f3C=n;
-fn_800B8A9C(p,n);
+GnuSpriteParts_SetAction(p,n);
 fn_800B8B6C(arg0->f54,16.0f);
 arg0->f54->f120=16.0f;
 arg0->f54->f124=66.0f;
@@ -379,7 +379,7 @@ arg0->f54->f128|=0x4000;
 arg0->f54->f11C=1.0f;
 arg0->f4&=~0xc0;
 }else{
-fn_800B8A9C(p,n);
+GnuSpriteParts_SetAction(p,n);
 fn_800B8B6C(arg0->f54,0.0f);
 arg0->f54->f120=0.0f;
 arg0->f54->f124=14.0f;
@@ -388,7 +388,7 @@ arg0->f4=(arg0->f4&~0x80)|0x40;
 }
 }}
 if(arg0->f4&0x40){
-p=(Obj803EC4D8 *)arg0->f54;
+p=(GnuSpriteParts *)arg0->f54;
 if(AnimationAtEnd801F(p)){
 s32 n=arg0->f40;
 if(n==p->f114){
@@ -409,7 +409,7 @@ arg0->f4=(arg0->f4&~0x40)|0x80;
 }}
 }
 
-s32 fn_801FC84C(Obj80409DF0 *arg0, s32 arg1, f32 arg2, f32 arg3) {
+s32 AdvClickCursor_CheckShape(AdvClickCursor *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void fn_800179FC(void *, const char *, ...);
     extern const s32 lbl_803C8D28[];
     extern const Str803C8D50 lbl_803C8D50;
@@ -421,11 +421,11 @@ s32 fn_801FC84C(Obj80409DF0 *arg0, s32 arg1, f32 arg2, f32 arg3) {
     return lbl_803C8D28[arg1];
 }
 
-void fn_801FC8A4(Obj80409DF0 *arg0, s32 arg1) {
-M2C_UNK fn_800B8A9C(void *, s32);
+void fn_801FC8A4(AdvClickCursor *arg0, s32 arg1) {
+M2C_UNK GnuSpriteParts_SetAction(void *, s32);
 M2C_UNK fn_800B8B6C(void *, f32);
 
-s32 n = fn_801FC84C(arg0, arg1, arg0->f34, arg0->f38);
+s32 n = AdvClickCursor_CheckShape(arg0, arg1, arg0->f34, arg0->f38);
 s32 flags;
 T801FCABC_p *p;
 if(arg0->f40!=n) {
@@ -441,7 +441,7 @@ p=(T801FCABC_p *)arg0->f54;
 p->f128&=0xBFFF;
 arg0->f4|=0x80;
 } else if(arg0->f3C==0) {
-fn_800B8A9C(arg0->f54,n);
+GnuSpriteParts_SetAction(arg0->f54,n);
 fn_800B8B6C(arg0->f54,0.0f);
 arg0->f54->f120=0.0f;
 arg0->f54->f124=14.0f;
@@ -464,30 +464,30 @@ if(n!=0) arg0->f54->f11C=2.0f;
 }
 }
 
-void fn_801FCA20(Obj80409DF0 *arg0, s32 arg1) {
-    M2C_UNK fn_800B8A9C(void *, s32);
+void fn_801FCA20(AdvClickCursor *arg0, s32 arg1) {
+    M2C_UNK GnuSpriteParts_SetAction(void *, s32);
     M2C_UNK fn_800B8B6C(void *, f32);
 
     s32 temp_r3;
     T801FCABC_p *temp_r3_2;
     T801FCABC_p *temp_r4;
 
-    temp_r3 = fn_801FC84C(arg0, arg1, arg0->f34, arg0->f38);
+    temp_r3 = AdvClickCursor_CheckShape(arg0, arg1, arg0->f34, arg0->f38);
     arg0->f40 = temp_r3;
     temp_r4 = (T801FCABC_p *)arg0->f54;
     arg0->f3C = temp_r3;
     temp_r4->f128 = (u16) (temp_r4->f128 | 0x8000);
     temp_r3_2 = (T801FCABC_p *)arg0->f54;
     temp_r3_2->f128 = (u16) (temp_r3_2->f128 | 0x4000);
-    fn_800B8A9C(arg0->f54, arg0->f40);
+    GnuSpriteParts_SetAction(arg0->f54, arg0->f40);
     fn_800B8B6C(arg0->f54, 16.0f);
     arg0->f54->f120 = 16.0f;
     arg0->f54->f124 = 66.0f;
     arg0->f4 = (arg0->f4 | 0x8000) & 0xFFFFFF3F;
 }
 
-void fn_801FCABC(Obj80409DF0 *arg0) {
-    M2C_UNK fn_800B6C20(s32);
+void AdvClickCursor_Phase3Pre(AdvClickCursor *arg0) {
+    M2C_UNK GnuParts_DrawRoot(s32);
     u32 flags;
     T801FCABC_p *p;
 
@@ -504,33 +504,33 @@ void fn_801FCABC(Obj80409DF0 *arg0) {
     p = (T801FCABC_p *)arg0->f54;
     p->fA0 = arg0->f38;
     p->fF0 = p->fF0 | 0x80000000;
-    fn_800B6C20(((s32)arg0->f54));
+    GnuParts_DrawRoot(((s32)arg0->f54));
 }
 
-void *fn_801FCB0C(Obj80409DB0 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+void *AdvClick_ctor(AdvClick *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
     void fn_801FCBDC(T801FCBDC_arg0 *);
-    M2C_UNK fn_8009518C(void *, void *);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x100A);
-    arg0->f10 = lbl_80409DB0;
+    MrsUnit_ctor(arg0, arg1, 0x100A);
+    arg0->f10 = AdvClick_vtbl;
     fn_801FCBDC((T801FCBDC_arg0 *)arg0);
     arg0->f0 = 0x4B4C4341;
-    fn_8009518C(arg0, lbl_80409D48);
+    MrsUnit_AddCommandTable(arg0, lbl_80409D48);
     return arg0;
 }
 
-void *fn_801FCB70(Obj80409DB0 *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *AdvClick_dtor(AdvClick *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_801FCC5C(T801FCBDC_arg0 *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80409DB0;
+        arg0->f10 = AdvClick_vtbl;
         fn_801FCC5C((T801FCBDC_arg0 *)arg0);
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -578,14 +578,14 @@ void fn_801FCC5C(T801FCBDC_arg0 *arg0) {
     }
 }
 
-void fn_801FCCD0(Obj80409E40 *arg0) {
+void AdvClick_ClearCollision(Obj80409E40 *arg0) {
     arg0->fE8 = 0;
 }
 
 typedef struct { s32 hi, lo; } Pair801FDDD4;
 typedef union { u64 v; Pair801FDDD4 i; } Value801FDDD4;
 
-void fn_801FCCDC(Table801FCCDC *arg0, s32 arg1, s16 arg2) {
+void AdvClick_AddCollision(Table801FCCDC *arg0, s32 arg1, s16 arg2) {
     void fn_800179FC(void *, const char *, ...);
     extern const Str803C8D50 lbl_803C8D50;
     s32 i;
@@ -610,8 +610,8 @@ typedef struct V_fn_801FCD78_arg0_i_8 {
     u8 p0[0xEC];
     s16 fEC;
 } V_fn_801FCD78_arg0_i_8;
-void fn_801FCD78(Obj80409E40 *arg0, s32 arg1) {
-M2C_UNK fn_8037EDD0(void *, void *, s32);
+void AdvClick_SetCollision(Obj80409E40 *arg0, s32 arg1) {
+M2C_UNK IzMemCopy(void *, void *, s32);
 s32 n;
 s32 i;
 n=arg0->fE8;
@@ -620,7 +620,7 @@ V_fn_801FCD78_arg0_i_8 *vV_fn_801FCD78_arg0_i_8 = (V_fn_801FCD78_arg0_i_8 *)((u8
 if(arg1==vV_fn_801FCD78_arg0_i_8->fEC) break;
 }
 n=n-1;
-if(i<n) fn_8037EDD0((u8*)arg0+i*8+0xEC,(u8*)arg0+n*8+0xEC,8);
+if(i<n) IzMemCopy((u8*)arg0+i*8+0xEC,(u8*)arg0+n*8+0xEC,8);
 arg0->fE8=arg0->fE8-1;
 }
 
@@ -630,7 +630,7 @@ typedef struct V_fn_801FCE08_arg0_i_8 {
     u8 pEE[0x2];
     s32 fF0;
 } V_fn_801FCE08_arg0_i_8;
-void fn_801FCE08(Obj80409E40 *arg0, s32 arg1, s32 arg2) {
+void AdvClick_SetClickCount(Obj80409E40 *arg0, s32 arg1, s32 arg2) {
     void fn_800179FC(void *, const char *, ...);
     extern const Str803C8D50 lbl_803C8D50;
     s32 i;
@@ -646,7 +646,7 @@ void fn_801FCE08(Obj80409E40 *arg0, s32 arg1, s32 arg2) {
     fn_800179FC(arg0, lbl_803C8D50.s56, arg1, lbl_803C8D50.s0);
 }
 
-s32 fn_801FCE64(Obj80409E40 *arg0, s32 arg1) {
+s32 AdvClick_GetClickCount(Obj80409E40 *arg0, s32 arg1) {
     void fn_800179FC(void *, const char *, ...);
     extern const Str803C8D50 lbl_803C8D50;
     s32 i;
@@ -662,7 +662,7 @@ s32 fn_801FCE64(Obj80409E40 *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_801FCEDC(Obj80409E40 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void AdvClick_SetClickSize(Obj80409E40 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     arg0->fB0 = farg0;
     arg0->fB4 = farg1;
     arg0->fB8 = farg2;
@@ -712,9 +712,9 @@ void fn_801FCEF0(Obj80409E4C *arg0, f32 arg1, f32 arg2) {
     void fn_80092D24(f32 *, f32 *);
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
-    s32 fn_80083740(void *, s32, s32);
+    s32 MrsClickLayer_AddArea(void *, s32, s32);
     void fn_800BDDB8(s32);
-    void fn_801FC8A4(Obj80409DF0 *, s32);
+    void fn_801FC8A4(AdvClickCursor *, s32);
 
     Cursor801FCEF0 *c = (Cursor801FCEF0 *)arg0;
     f32 sx, sy;
@@ -928,7 +928,7 @@ void fn_801FCEF0(Obj80409E4C *arg0, f32 arg1, f32 arg2) {
         }
     }
     Obj80409E4C *vObj80409E4C2 = (Obj80409E4C *)c;
-    c->area = fn_80083740(vObj80409E4C2->f2F0, (s32)c->x, (s32)c->y);
+    c->area = MrsClickLayer_AddArea(vObj80409E4C2->f2F0, (s32)c->x, (s32)c->y);
     n = c->areaCount;
     c->areaValue = 0;
     found = 0;
@@ -950,7 +950,7 @@ void fn_801FCEF0(Obj80409E4C *arg0, f32 arg1, f32 arg2) {
     view = c->view;
     view->f34 = c->x;
     view->f38 = y;
-    fn_801FC8A4((Obj80409DF0 *)c->view, (s32)c->areaValue);
+    fn_801FC8A4((AdvClickCursor *)c->view, (s32)c->areaValue);
     c->view->f44 = c->area;
     c->view->f48 = found;
 }
@@ -962,7 +962,7 @@ typedef struct T_fn_801FD6E0_ptr {
     s16 fEE;
     s32 fF0;
 } T_fn_801FD6E0_ptr;
-void fn_801FD6E0(Obj80409DB0 *arg0, void *arg1, s8 *arg2) {
+void AdvClick_Slot38(AdvClick *arg0, void *arg1, s8 *arg2) {
     extern const Str803C8D50 lbl_803C8D50;
     const s8 *name;
     T_fn_801FD6E0_ptr *ptr;
@@ -995,29 +995,29 @@ void fn_801FD6E0(Obj80409DB0 *arg0, void *arg1, s8 *arg2) {
     }
 }
 
-void fn_801FDCA0(Obj80409E28 *arg0) {
-    void *fn_8001787C(s32);
-    void fn_8009429C(void *, s32 *);
+void AdvClick_StateInitCursor(Obj80409E28 *arg0) {
+    void *GnkTask_New(s32);
+    void MrsUnit_SetResult(void *, s32 *);
     void fn_800179FC(void *, const char *, ...);
-    s32 fn_80095D1C(s32);
-    void *fn_80082EB8(void *, void *, s32);
+    s32 MrsGetUnit(s32);
+    void *MrsClickLayerDebug_ctor(void *, void *, s32);
     extern const Str803C8D50 lbl_803C8D50;
     s32 spC;
     s32 sp8;
-    Obj80409DF0 *p;
+    AdvClickCursor *p;
     u32 flags;
 
     switch (arg0->f58) {
     case 0:
-        p = (Obj80409DF0 *)(fn_8001787C(0x58));
+        p = (AdvClickCursor *)(GnkTask_New(0x58));
         if (p != NULL) {
-            p = (Obj80409DF0 *)(fn_801FC3FC(p, (void *)arg0));
+            p = (AdvClickCursor *)(AdvClickCursor_ctor(p, (void *)arg0));
         }
         arg0->f94 = p;
-        arg0->f2EC = fn_80095D1C(0x105);
-        p = (Obj80409DF0 *)(fn_8001787C(0x60));
+        arg0->f2EC = MrsGetUnit(0x105);
+        p = (AdvClickCursor *)(GnkTask_New(0x60));
         if (p != NULL) {
-            p = (Obj80409DF0 *)(fn_80082EB8(p, arg0, arg0->f2EC));
+            p = (AdvClickCursor *)(MrsClickLayerDebug_ctor(p, arg0, arg0->f2EC));
         }
         arg0->f2F0 = p;
         arg0->f58 += 1;
@@ -1027,35 +1027,35 @@ void fn_801FDCA0(Obj80409E28 *arg0) {
             if (flags & 0x40000000) {
                 fn_800179FC(arg0, lbl_803C8D50.s72);
                 spC = -1;
-                fn_8009429C(arg0, &spC);
+                MrsUnit_SetResult(arg0, &spC);
             }
             sp8 = 0;
-            fn_8009429C(arg0, &sp8);
+            MrsUnit_SetResult(arg0, &sp8);
         }
         break;
     }
 }
 
-void fn_801FDD8C(T801FCBDC_arg0 *arg0) {
+void AdvClick_State1(T801FCBDC_arg0 *arg0) {
     void fn_801FCC5C(T801FCBDC_arg0 *);
     void fn_801FCBDC(T801FCBDC_arg0 *);
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_801FCC5C(arg0);
     fn_801FCBDC(arg0);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_801FDDD4(Obj80409E40 *arg0) {
-    u64 fn_803AD5E0(Pair801FDDD4 *, s32);
-    u64 fn_803AD394(Pair801FDDD4 *);
-    u64 fn_803AD7F8(Pair801FDDD4 *);
-    u64 fn_803AD6E0(Pair801FDDD4 *, const char *, s32);
-    u64 fn_803AD888(Pair801FDDD4 *, const char *);
-    s32 fn_803AD36C(Pair801FDDD4 *);
-    void fn_8009429C(void *, s32 *);
+void AdvClick_State2(Obj80409E40 *arg0) {
+    u64 IzHslNode_GetChild(Pair801FDDD4 *, s32);
+    u64 IzHslNode_GetValue(Pair801FDDD4 *);
+    u64 IzHslNode_GetNext(Pair801FDDD4 *);
+    u64 IzHslNode_GetChildNamed(Pair801FDDD4 *, const char *, s32);
+    u64 IzHslNode_GetNextNamed(Pair801FDDD4 *, const char *);
+    s32 IzHslNode_GetKind(Pair801FDDD4 *);
+    void MrsUnit_SetResult(void *, s32 *);
     extern const Str803C8D50 lbl_803C8D50;
     Pair801FDDD4 src;
     Pair801FDDD4 x;
@@ -1096,59 +1096,59 @@ void fn_801FDDD4(Obj80409E40 *arg0) {
     p = (Pair801FDDD4 *)arg0->f38;
     src.hi = p->hi;
     src.lo = p->lo;
-    t0.v = fn_803AD5E0(&src, 0); x = t0.i;
-    t1.v = fn_803AD394(&x);
+    t0.v = IzHslNode_GetChild(&src, 0); x = t0.i;
+    t1.v = IzHslNode_GetValue(&x);
     arg0->f98 = *(f32 *)&t1.i.lo;
-    t2.v = fn_803AD7F8(&x); x = t2.i;
-    t3.v = fn_803AD394(&x);
+    t2.v = IzHslNode_GetNext(&x); x = t2.i;
+    t3.v = IzHslNode_GetValue(&x);
     arg0->f9C = *(f32 *)&t3.i.lo;
-    t4.v = fn_803AD7F8(&x); x = t4.i;
-    t5.v = fn_803AD394(&x);
+    t4.v = IzHslNode_GetNext(&x); x = t4.i;
+    t5.v = IzHslNode_GetValue(&x);
     arg0->fA0 = *(f32 *)&t5.i.lo;
-    t6.v = fn_803AD7F8(&x); x = t6.i;
-    t7.v = fn_803AD394(&x);
+    t6.v = IzHslNode_GetNext(&x); x = t6.i;
+    t7.v = IzHslNode_GetValue(&x);
     arg0->fA4 = *(f32 *)&t7.i.lo;
-    t8.v = fn_803AD7F8(&x); x = t8.i;
-    t9.v = fn_803AD394(&x);
+    t8.v = IzHslNode_GetNext(&x); x = t8.i;
+    t9.v = IzHslNode_GetValue(&x);
     arg0->fA8 = t9.i.lo;
-    t10.v = fn_803AD7F8(&x); x = t10.i;
-    t11.v = fn_803AD394(&x);
+    t10.v = IzHslNode_GetNext(&x); x = t10.i;
+    t11.v = IzHslNode_GetValue(&x);
     arg0->fAC = t11.i.lo;
-    t12.v = fn_803AD7F8(&x); x = t12.i;
-    t13.v = fn_803AD394(&x);
+    t12.v = IzHslNode_GetNext(&x); x = t12.i;
+    t13.v = IzHslNode_GetValue(&x);
     arg0->fB0 = *(f32 *)&t13.i.lo;
-    t14.v = fn_803AD7F8(&x); x = t14.i;
-    t15.v = fn_803AD394(&x);
+    t14.v = IzHslNode_GetNext(&x); x = t14.i;
+    t15.v = IzHslNode_GetValue(&x);
     arg0->fB4 = *(f32 *)&t15.i.lo;
-    t16.v = fn_803AD7F8(&x); x = t16.i;
-    t17.v = fn_803AD394(&x);
+    t16.v = IzHslNode_GetNext(&x); x = t16.i;
+    t17.v = IzHslNode_GetValue(&x);
     arg0->fB8 = *(f32 *)&t17.i.lo;
-    t18.v = fn_803AD7F8(&x); x = t18.i;
-    t19.v = fn_803AD394(&x);
+    t18.v = IzHslNode_GetNext(&x); x = t18.i;
+    t19.v = IzHslNode_GetValue(&x);
     arg0->fBC = *(f32 *)&t19.i.lo;
-    t20.v = fn_803AD7F8(&x); x = t20.i;
+    t20.v = IzHslNode_GetNext(&x); x = t20.i;
     arg0->f4 &= 0xFFFF00FF;
-    t21.v = fn_803AD394(&x);
+    t21.v = IzHslNode_GetValue(&x);
     arg0->f4 |= (u16)t21.i.lo;
     arg0->fE8 = 0;
-    for (t22.v = fn_803AD6E0(&src, lbl_803C8D50.s6D, 0), x = t22.i; fn_803AD36C(&x) != 0xC0;
-         t29.v = fn_803AD888(&x, lbl_803C8D50.s6D), x = t29.i) {
-        t23.v = fn_803AD5E0(&x, 0); y = t23.i;
-        t24.v = fn_803AD394(&y);
+    for (t22.v = IzHslNode_GetChildNamed(&src, lbl_803C8D50.s6D, 0), x = t22.i; IzHslNode_GetKind(&x) != 0xC0;
+         t29.v = IzHslNode_GetNextNamed(&x, lbl_803C8D50.s6D), x = t29.i) {
+        t23.v = IzHslNode_GetChild(&x, 0); y = t23.i;
+        t24.v = IzHslNode_GetValue(&y);
         T_fn_801FD6E0_ptr *vT_fn_801FD6E0_ptr = (T_fn_801FD6E0_ptr *)((u8 *)arg0 + arg0->fE8 * 8);
         vT_fn_801FD6E0_ptr->fEC = t24.i.lo;
-        t25.v = fn_803AD7F8(&y); y = t25.i;
-        t26.v = fn_803AD394(&y);
+        t25.v = IzHslNode_GetNext(&y); y = t25.i;
+        t26.v = IzHslNode_GetValue(&y);
         T_fn_801FD6E0_ptr *vT_fn_801FD6E0_ptr2 = (T_fn_801FD6E0_ptr *)((u8 *)arg0 + arg0->fE8 * 8);
         vT_fn_801FD6E0_ptr2->fEE = t26.i.lo;
-        t27.v = fn_803AD7F8(&y); y = t27.i;
-        t28.v = fn_803AD394(&y);
+        t27.v = IzHslNode_GetNext(&y); y = t27.i;
+        t28.v = IzHslNode_GetValue(&y);
         T_fn_801FD6E0_ptr *vT_fn_801FD6E0_ptr3 = (T_fn_801FD6E0_ptr *)((u8 *)arg0 + arg0->fE8 * 8);
         vT_fn_801FD6E0_ptr3->fF0 = t28.i.lo;
         arg0->fE8 += 1;
     }
     zero = 0;
-    fn_8009429C(arg0, &zero);
+    MrsUnit_SetResult(arg0, &zero);
 }
 
 void fn_801FE164(Obj80409E4C *arg0) {
@@ -1169,10 +1169,10 @@ void fn_801FE188(Obj80409E4C *arg0) {
     }
 }
 
-void fn_801FE1AC(Obj80409E4C *arg0) {
-    void fn_8000CD34(s32,s32,s32); void fn_80083388(void*,s32); s32 fn_800838CC(void*,s32);
+void AdvClick_State3(Obj80409E4C *arg0) {
+    void SysRequestAdvSE(s32,s32,s32); void fn_80083388(void*,s32); s32 fn_800838CC(void*,s32);
     s32 fn_80092B6C(u64); void fn_80092CDC(f32*,f32*,s32); void fn_80092D94(s32);
-    void fn_8009429C(void*,s32*); void fn_801FCA20(Obj80409DF0 *,s32); void fn_801FCEF0(Obj80409E4C *,f32,f32);
+    void MrsUnit_SetResult(void*,s32*); void fn_801FCA20(AdvClickCursor *,s32); void fn_801FCEF0(Obj80409E4C *,f32,f32);
     void fn_801FE164(Obj80409E4C *); void fn_801FE188(Obj80409E4C *);
     extern T_lbl_8043B210 lbl_8043B210;
 
@@ -1187,8 +1187,8 @@ void fn_801FE1AC(Obj80409E4C *arg0) {
     s32 temp_r0;
     s32 var_r30;
     s32 var_r30_2;
-    Obj80409DF0 *temp_r4;
-    Obj80409DF0 *temp_r4_2;
+    AdvClickCursor *temp_r4;
+    AdvClickCursor *temp_r4_2;
 
     temp_r0 = arg0->f58;
     switch (temp_r0) {                              /* irregular */
@@ -1253,10 +1253,10 @@ void fn_801FE1AC(Obj80409E4C *arg0) {
             if ((fn_80092B6C(0x01000000) == 0) || (!(arg0->fC0 <= 0.0f)) || ((s32) arg0->fAC == 0)) {
                 if ((fn_80092B6C(0x01000000) != 0) && !(arg0->fC0 > 0.0f)) {
                     if ((s32) arg0->fAC == 0) {
-                        fn_8000CD34(3, 0, 0);
+                        SysRequestAdvSE(3, 0, 0);
                         return;
                     }
-                    fn_8000CD34(1, 0, 0);
+                    SysRequestAdvSE(1, 0, 0);
                     goto block_35;
                 }
             } else {
@@ -1271,7 +1271,7 @@ block_35:
                 temp_r4->f4 = (s32) (temp_r4->f4 & 0xFFFF7FFF);
                 fn_80092D94(0);
                 spC = arg0->fA8;
-                fn_8009429C(arg0, &spC);
+                MrsUnit_SetResult(arg0, &spC);
                 return;
             }
         } else {
@@ -1285,7 +1285,7 @@ block_35:
             temp_r4_2->f4 = (s32) (temp_r4_2->f4 & 0xFFFF7FFF);
             fn_80092D94(0);
             sp8 = 0xFF;
-            fn_8009429C(arg0, &sp8);
+            MrsUnit_SetResult(arg0, &sp8);
             return;
         }
         break;
@@ -1293,26 +1293,26 @@ block_35:
 }
 
 /* the file's tables and static initialiser (was text_801FE4FC.c) */
-extern void fn_800074F8();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 void *lbl_80409D48[0x1A] = { (void *)0x00000001, (void *)&lbl_805745F0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_805745F8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)&lbl_80574600, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100A1000, (void *)&lbl_80574608, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_80574610, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-void *lbl_80409DB0[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801FCB70, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_801FD6E0, (void *)fn_80093DC0 };
-void *lbl_80409DF0[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801FC480, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_801FC54C, (void *)fn_803ABC6C, (void *)fn_801FCABC, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
-void *lbl_80409E28[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FDCA0 };
-void *lbl_80409E34[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FDD8C };
-void *lbl_80409E40[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FDDD4 };
-void *lbl_80409E4C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801FE1AC };
+void *AdvClick_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvClick_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvClick_Slot38, (void *)MrsUnit_PrintStatus };
+void *AdvClickCursor_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvClickCursor_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvClickCursor_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvClickCursor_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
+void *lbl_80409E28[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_StateInitCursor };
+void *lbl_80409E34[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_State1 };
+void *lbl_80409E40[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_State2 };
+void *lbl_80409E4C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_State3 };
 void fn_801FE4FC(void) {
     extern const V3_1FE4FC lbl_803C9750;
     (*(Tbl_1FE4FC *)lbl_80409D48).entries[0].v = (*(V3_1FE4FC *)lbl_80409E28);

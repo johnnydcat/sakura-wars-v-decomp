@@ -14,28 +14,28 @@ typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 extern u32 lbl_803E5D58[4];
 extern u32 lbl_803E5D68[4];
-extern void *lbl_803E5D78[16];
+extern void *AbkAction63_vtbl[16];
 
-void fn_803A1100(s32,s32);
+void IzVec_Normalize(s32,s32);
 
-M2C_UNK fn_803A1240(void*,void*,void*);
-f32 fn_803A10FC(void*,void*);
-f32 fn_803A1194(void*);
+M2C_UNK IzVec_Sub(void*,void*,void*);
+f32 IzVec_Dot(void*,void*);
+f32 IzVec_Length(void*);
 
-M2C_UNK fn_8039E338(s32,s32,s32);
+M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
-void fn_803A12B0(void*,void*,f32);
+void IzVec_Scale(void*,void*,f32);
 
 extern s32 lbl_8056FDA0;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
-f32 fn_8039DFA8(s32);
+f32 IzSinIdx(s32);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef void *Ret80022978;
-Ret80022978 fn_80022978();
+Ret80022978 AbkAction_ctor();
 
 static inline void SetVec4_80031B38(T_SetVec4_80031B38_p *p, f32 x, f32 y, f32 z, f32 w) {
     p->f0 = x;
@@ -48,41 +48,41 @@ static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-void fn_8001BB1C(void);
+void AbkDelete(void);
 
-s32 fn_8037D2CC(s32, s32, s32);
+s32 IzHeap_Alloc(s32, s32, s32);
 
-void fn_80021C54(void);
+void AbkAction_ResetParams(void);
 
-M2C_UNK fn_80022A28(void *arg0, s32 arg1);
+M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
-void fn_80022AC4(void);
+void AbkAction_OnMessage(void);
 
-void fn_80022C44(void);
+void AbkAction_CalcExit(void);
 
-void fn_80022C48(void);
+void AbkAction_CalcHold(void);
 
-void fn_80022C4C(void);
+void AbkAction_CalcPost(void);
 
-void fn_80022D70(void);
+void AbkAction_DrawEnter(void);
 
-void fn_80022D74(void);
+void AbkAction_DrawUpdate(void);
 
-void fn_80022D78(void);
+void AbkAction_DrawExit(void);
 
-void fn_80022D7C(void);
+void AbkAction_DrawHold(void);
 
-void fn_80022D80(void);
+void AbkAction_DrawPost(void);
 
-void fn_800233D8(void);
+void AbkAction_AddParam(void);
 
-void *fn_80041D64(Obj803E5D78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void *fn_80022978();
+void *AbkAction63_ctor(AbkAction63 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void *AbkAction_ctor();
 
-    fn_80022978(arg0);
-    arg0->f4 = lbl_803E5D78;
+    AbkAction_ctor(arg0);
+    arg0->f4 = AbkAction63_vtbl;
     arg0->f38 = 0.0f;
     arg0->f34 = 0.0f;
     arg0->f30 = 0.0f;
@@ -103,36 +103,36 @@ void *fn_80041D64(Obj803E5D78 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     return arg0;
 }
 
-void *fn_80041DF0(Obj803E5D78 *arg0, s32 arg1) {
-    M2C_UNK fn_8037D388(s32, s32, s32);
-    M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C();
+void *AbkAction63_dtor(AbkAction63 *arg0, s32 arg1) {
+    M2C_UNK IzHeap_Free(s32, s32, s32);
+    M2C_UNK AbkAction_dtor(void *, s32);
+    void AbkDelete();
     extern s32 lbl_8056FDA0;
 
     if (arg0 != NULL) {
-        arg0->f4 = lbl_803E5D78;
+        arg0->f4 = AbkAction63_vtbl;
         if ((s32)arg0->f78 != 0) {
-            fn_8037D388(lbl_8056FDA0, (s32)arg0->f78, 0);
+            IzHeap_Free(lbl_8056FDA0, (s32)arg0->f78, 0);
         }
-        fn_80022A28(arg0, 0);
+        AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80041E70(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void *fn_80041D64(Obj803E5D78 *, void *, M2C_UNK, M2C_UNK);
+void AbkAction63_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *AbkAction63_ctor(AbkAction63 *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
 
-    ptr = (void *) fn_8001BB14(0x7C);
+    ptr = (void *) AbkNew(0x7C);
     if (ptr != NULL) {
-        fn_80041D64(ptr, arg0, arg1, arg2);
+        AbkAction63_ctor(ptr, arg0, arg1, arg2);
     }
 }
 
-s32 fn_80041ED0(void) {
+s32 AbkAction63_GetType(void) {
     return 0x3F;
 }
 
@@ -142,16 +142,16 @@ s32 fn_80041ED0(void) {
    lwbrx results in named locals and store-performing swap inlines put node below/above the right temps. */
 static inline void SetTime_80041ED8(s32 *d, u32 x) { *d=ABDA_SWAP32(x); }
 #pragma ppc_unroll_instructions_limit 1
-void fn_80041ED8(Obj803E5D78 *self) {
-s32 fn_8037D2CC(s32,s32,s32);
-void fn_803A1100(s32,s32);
-f32 fn_803A1194(void*);
-void fn_803A12B0(void*,void*,f32);
-M2C_UNK fn_803A11D0();
-M2C_UNK fn_803A1018();
-M2C_UNK fn_80378670();
-void fn_8004277C(Obj803E5D78 *,void*,void*);
-void fn_800429C0(Obj803E5D78 *,void*,f32*,s32);
+void AbkAction63_CalcEnter(AbkAction63 *self) {
+s32 IzHeap_Alloc(s32,s32,s32);
+void IzVec_Normalize(s32,s32);
+f32 IzVec_Length(void*);
+void IzVec_Scale(void*,void*,f32);
+M2C_UNK IzVec_Add();
+M2C_UNK IzVec_Cross();
+M2C_UNK IzTriangleNormal();
+void fn_8004277C(AbkAction63 *,void*,void*);
+void fn_800429C0(AbkAction63 *,void*,f32*,s32);
 
 extern u8 lbl_8043BA58[];
 f32 delta[4],axis[4];s32 off3;T_Obj803E5D78_28 *hdr3;Obj803E5D78_pt *pts3;int i3;s32 se,sf,sb;struct{s32 v;}sw;
@@ -180,7 +180,7 @@ self->f70=SwapU32_80048E44(initial->fC->f0);
 closed=initial->f0;
 if ((!SwapU32_80048E44(closed) && self->f70<=1) || (SwapU32_80048E44(closed) && self->f70<=2)) return;
 if(SwapU32_80048E44(closed))self->f70++;
-self->f78 = (Obj803E5D78_pt *)(fn_8037D2CC(lbl_8056FDA0,self->f70*24,0));
+self->f78 = (Obj803E5D78_pt *)(IzHeap_Alloc(lbl_8056FDA0,self->f70*24,0));
 if((void*)self->f78) {
 for(i=0;i<(s32)(cnt=self->f70);i++) {
 data.value=self->f2C;
@@ -203,15 +203,15 @@ remaining=0.0f;
 distance=remaining;
 if(!SwapU32_80048E44(self->f2C->f4)) {
 for(j=0,step=0;j<self->f70-1;step+=24,j++) {
-points=(u8 *)self->f78;fn_803A1240(delta,&self->f78[j+1],points+step);
-remaining+=fn_803A1194(delta);
+points=(u8 *)self->f78;IzVec_Sub(delta,&self->f78[j+1],points+step);
+remaining+=IzVec_Length(delta);
 }
 if(SwapU32_80048E44(self->f2C->f0))
 {header=self->f28;remaining=remaining*(f32)header->f56/(f32)header->f54;}
 else {header=self->f28;remaining=remaining*(f32)header->f56/(f32)((u32)header->f54-1);}
 for(j=0,step=0;j<self->f70-1;step+=24,j++){
-points=(u8 *)self->f78;fn_803A1240(delta,&self->f78[j+1],points+step);
-length=fn_803A1194(delta);
+points=(u8 *)self->f78;IzVec_Sub(delta,&self->f78[j+1],points+step);
+length=IzVec_Length(delta);
 distance=remaining;
 remaining-=length;
 if(remaining<=0.0001f){segment=j;break;}
@@ -233,16 +233,16 @@ segment=i3;elapsed-=pts3[i3].time;break;}
 }
 offset=segment*24;
 points=(u8 *)self->f78;
-fn_803A1240(delta,&self->f78[segment+1],points+offset);
-length=fn_803A1194(delta);distance=length*(f32)(self->f28->f56-elapsed)/(f32)((Obj803E5D78_pt *)((u8 *)self->f78+offset))->time;
+IzVec_Sub(delta,&self->f78[segment+1],points+offset);
+length=IzVec_Length(delta);distance=length*(f32)(self->f28->f56-elapsed)/(f32)((Obj803E5D78_pt *)((u8 *)self->f78+offset))->time;
 }
 offset=segment*24;
 points=(u8 *)self->f78;
-fn_803A1240(delta,&self->f78[segment+1],points+offset);
-fn_803A1100((s32)delta,(s32)delta);
+IzVec_Sub(delta,&self->f78[segment+1],points+offset);
+IzVec_Normalize((s32)delta,(s32)delta);
 if(distance<0.0001f)distance=0.1f;
-fn_803A12B0(delta,delta,distance);
-fn_803A11D0(&self->f30,(u8 *)self->f78+offset,delta);
+IzVec_Scale(delta,delta,distance);
+IzVec_Add(&self->f30,(u8 *)self->f78+offset,delta);
 total=SwapU32_80048E44(self->f2C->f8);
 if(total==0)goto axis0;if(total==1)goto axis1;if(total==2)goto axis2;if(total==3)goto axis3;if(total==4)goto axis4;if(total==5)goto axis5;goto axisEnd;{ /* goto ladder: a switch compiles to a different compare sequence */
 axis0:SetVec4_80031B38((T_SetVec4_80031B38_p *)axis,10000.0f,0.0f,0.0f,1.0f);goto axisEnd;
@@ -252,13 +252,13 @@ axis3:SetVec4_80031B38((T_SetVec4_80031B38_p *)axis,0.0f,-10000.0f,0.0f,1.0f);go
 axis4:SetVec4_80031B38((T_SetVec4_80031B38_p *)axis,0.0f,0.0f,10000.0f,1.0f);goto axisEnd;
 axis5:SetVec4_80031B38((T_SetVec4_80031B38_p *)axis,0.0f,0.0f,-10000.0f,1.0f);goto axisEnd;
 }axisEnd:
-fn_803A11D0(axis,axis,&self->f30);
-fn_803A1018(&self->f50,delta,axis);
-fn_803A1100((s32)&self->f50,(s32)&self->f50);
-fn_803A12B0(&self->f50,&self->f50,10.0f);
-fn_80378670(&self->f60,lbl_8043BA58,&self->f50,delta);
-fn_803A1100((s32)&self->f60,(s32)&self->f60);
-fn_803A12B0(&self->f60,&self->f60,10.0f);
+IzVec_Add(axis,axis,&self->f30);
+IzVec_Cross(&self->f50,delta,axis);
+IzVec_Normalize((s32)&self->f50,(s32)&self->f50);
+IzVec_Scale(&self->f50,&self->f50,10.0f);
+IzTriangleNormal(&self->f60,lbl_8043BA58,&self->f50,delta);
+IzVec_Normalize((s32)&self->f60,(s32)&self->f60);
+IzVec_Scale(&self->f60,&self->f60,10.0f);
 total=((Obj803E5D78_pt *)((u8 *)self->f78+offset))->mode;
 if(total==1)goto rotateEnd;if(total==2)goto rotatePlus;if(total==3)goto rotateMinus; /* goto ladder: a switch compiles to a different compare sequence */
 self->f48=0;self->f44=0;self->f40=0;return;
@@ -268,24 +268,24 @@ rotateEnd:fn_8004277C(self,&self->f60,delta);
 } else self->f0|=0x40000000;
 }
 
-void fn_80042718(Obj803E5D78 *arg0, s32 arg1) {
-    M2C_UNK fn_8039E338(s32, s32, s32);
-    M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
+void AbkAction63_CalcUpdate(AbkAction63 *arg0, s32 arg1) {
+    M2C_UNK IzMtx_CopyTranslate(s32, s32, s32);
+    M2C_UNK IzMtx_CopyRotZYX(s32, s32, s32, s32, s32);
 
     if (!((s32)arg0->f0 & 0x40000000)) {
-        fn_8039E338(arg1, arg1, (s32) &arg0->f30);
-        fn_8039EA48(arg1, arg1, arg0->f40, arg0->f44, arg0->f48);
+        IzMtx_CopyTranslate(arg1, arg1, (s32) &arg0->f30);
+        IzMtx_CopyRotZYX(arg1, arg1, arg0->f40, arg0->f44, arg0->f48);
     }
 }
 
-void fn_8004277C(Obj803E5D78 *arg0, void *arg1, void *arg2);
-void fn_8004277C(Obj803E5D78 *arg0, void *arg1, void *arg2) {
-    M2C_UNK fn_80042850(Obj803E5D78 *, S8039F67C *, void *, void *, void *);
-    M2C_UNK fn_8039F828();
-    M2C_UNK fn_8039E750();
-    M2C_UNK fn_803A1018();
-    M2C_UNK fn_8039F728();
-    M2C_UNK fn_8039FB14();
+void fn_8004277C(AbkAction63 *arg0, void *arg1, void *arg2);
+void fn_8004277C(AbkAction63 *arg0, void *arg1, void *arg2) {
+    M2C_UNK fn_80042850(AbkAction63 *, S8039F67C *, void *, void *, void *);
+    M2C_UNK IzQuat_ToMtx();
+    M2C_UNK IzMtx_MultVecRot();
+    M2C_UNK IzVec_Cross();
+    M2C_UNK IzQuat_Mul();
+    M2C_UNK IzQuat_ToEulerIdx();
 
     f32 matrix[12];
     f32 result[4];
@@ -298,57 +298,57 @@ void fn_8004277C(Obj803E5D78 *arg0, void *arg1, void *arg2) {
     result[2] = 0.0f;
     result[3] = 1.0f;
     fn_80042850(arg0, (S8039F67C *)a, lbl_803E5D68, arg1, 0);
-    fn_8039F828(matrix, a);
-    fn_8039E750(c, matrix, lbl_803E5D58);
-    fn_803A1018(d, arg1, arg2);
+    IzQuat_ToMtx(matrix, a);
+    IzMtx_MultVecRot(c, matrix, lbl_803E5D58);
+    IzVec_Cross(d, arg1, arg2);
     fn_80042850(arg0, (S8039F67C *)b, c, d, arg2);
-    fn_8039F728(result, b, a);
-    fn_8039FB14(&arg0->f40, result);
+    IzQuat_Mul(result, b, a);
+    IzQuat_ToEulerIdx(&arg0->f40, result);
 }
 
-M2C_UNK fn_80042850(Obj803E5D78 *arg0,S8039F67C *arg1,void *arg2,void *arg3,void *arg4);
-M2C_UNK fn_80042850(Obj803E5D78 *arg0,S8039F67C *arg1,void *arg2,void *arg3,void *arg4) {
-f32 fn_8039DF20(f32);
-M2C_UNK fn_8039F67C(void *,void *,s32);
-M2C_UNK fn_803A1018(void *,void *,void *);
-f32 fn_803A10FC(void *,void *);
-void fn_803A1100(s32,s32);
-void fn_803A12B0(void *,void *,f32);
+M2C_UNK fn_80042850(AbkAction63 *arg0,S8039F67C *arg1,void *arg2,void *arg3,void *arg4);
+M2C_UNK fn_80042850(AbkAction63 *arg0,S8039F67C *arg1,void *arg2,void *arg3,void *arg4) {
+f32 IzFSqrt(f32);
+M2C_UNK IzQuat_FromAxisAngle(void *,void *,s32);
+M2C_UNK IzVec_Cross(void *,void *,void *);
+f32 IzVec_Dot(void *,void *);
+void IzVec_Normalize(s32,s32);
+void IzVec_Scale(void *,void *,f32);
 
 f32 sp48[4],sp38[4],sp28[4],sp18[4],sp8[4];
 f32 dot;
 f32 value;
-fn_803A1100((s32)sp48,(s32)arg2);
-fn_803A1100((s32)sp38,(s32)arg3);
-dot=fn_803A10FC(sp48,sp38);
+IzVec_Normalize((s32)sp48,(s32)arg2);
+IzVec_Normalize((s32)sp38,(s32)arg3);
+dot=IzVec_Dot(sp48,sp38);
 if(dot<-0.999f) {
 if(arg4!=0) {
-fn_803A1100((s32)sp28,(s32)arg4);
-fn_8039F67C(arg1,sp28,0x8000);
+IzVec_Normalize((s32)sp28,(s32)arg4);
+IzQuat_FromAxisAngle(arg1,sp28,0x8000);
 return;
 }
-value=fn_803A10FC(sp48,lbl_803E5D58);
+value=IzVec_Dot(sp48,lbl_803E5D58);
 if(value>0.999f || value<-0.999f) {
-fn_8039F67C(arg1,lbl_803E5D68,0x8000);
+IzQuat_FromAxisAngle(arg1,lbl_803E5D68,0x8000);
 return;
 }
-fn_803A1018(sp18,sp48,lbl_803E5D58);
-fn_803A1100((s32)sp18,(s32)sp18);
-fn_8039F67C(arg1,sp18,0x8000);
+IzVec_Cross(sp18,sp48,lbl_803E5D58);
+IzVec_Normalize((s32)sp18,(s32)sp18);
+IzQuat_FromAxisAngle(arg1,sp18,0x8000);
 return;
 }
-fn_803A1018(sp8,sp48,sp38);
-dot=fn_8039DF20(2.0f*(1.0f+dot));
-fn_803A12B0(arg1,sp8,1.0f/dot);
+IzVec_Cross(sp8,sp48,sp38);
+dot=IzFSqrt(2.0f*(1.0f+dot));
+IzVec_Scale(arg1,sp8,1.0f/dot);
 arg1->fC=0.5f*dot;
 }
 
-void fn_800429C0(Obj803E5D78 *arg0, void *arg1, f32 *axis, s32 angle);
-void fn_800429C0(Obj803E5D78 *arg0, void *arg1, f32 *axis, s32 angle) {
- f32 fn_8039DFA8(s32);
- f32 fn_8039DFF4(s32);
- M2C_UNK fn_8039E750();
- M2C_UNK fn_8039EB40();
+void fn_800429C0(AbkAction63 *arg0, void *arg1, f32 *axis, s32 angle);
+void fn_800429C0(AbkAction63 *arg0, void *arg1, f32 *axis, s32 angle) {
+ f32 IzSinIdx(s32);
+ f32 IzCosIdx(s32);
+ M2C_UNK IzMtx_MultVecRot();
+ M2C_UNK IzMtx_Copy34();
  
  f32 m[3][4];
  u8 tmp[0x30];
@@ -356,8 +356,8 @@ void fn_800429C0(Obj803E5D78 *arg0, void *arg1, f32 *axis, s32 angle) {
  x = axis[0];
  y = axis[1];
  z = axis[2];
- c = fn_8039DFF4(angle);
- s = fn_8039DFA8(angle);
+ c = IzCosIdx(angle);
+ s = IzSinIdx(angle);
  t = 1.0f - c;
  m[0][0] = t * (x * x) + c;
  m[0][1] = t * (x * y) - z * s;
@@ -371,8 +371,8 @@ void fn_800429C0(Obj803E5D78 *arg0, void *arg1, f32 *axis, s32 angle) {
  m[2][1] = t * (y * z) + x * s;
  m[2][2] = t * (z * z) + c;
  m[2][3] = 0.0f;
- fn_8039EB40(tmp, m);
- fn_8039E750(arg1, tmp, arg1);
+ IzMtx_Copy34(tmp, m);
+ IzMtx_MultVecRot(arg1, tmp, arg1);
 }
 
 /* .data 0x803E5D58-0x803E5DB8 */
@@ -382,11 +382,11 @@ u32 lbl_803E5D58[4] = {
 u32 lbl_803E5D68[4] = {
     0, 0x3F800000, 0, 0
 };
-void *lbl_803E5D78[16] = {
-    0, 0, &fn_80041DF0, &fn_80041ED8,
-    &fn_80042718, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
-    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
-    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+void *AbkAction63_vtbl[16] = {
+    0, 0, &AbkAction63_dtor, &AbkAction63_CalcEnter,
+    &AbkAction63_CalcUpdate, &AbkAction_CalcExit, &AbkAction_CalcHold, &AbkAction_CalcPost,
+    &AbkAction_DrawEnter, &AbkAction_DrawUpdate, &AbkAction_DrawExit, &AbkAction_DrawHold,
+    &AbkAction_DrawPost, &AbkAction_OnMessage, &AbkAction_AddParam, &AbkAction_ResetParams
 };
 
 u8 lbl_8043BA58[16] = {0};

@@ -23,11 +23,11 @@ struct T_fn_803A9AE4_arg2_f8 { T_fn_803A9AE4_arg2_f8_MEMBERS };
     s32 f20;
 struct T_fn_803A9B84_sp8 { T_fn_803A9B84_sp8_MEMBERS };
 
-void fn_803A2EE8(s32,s32,s32,s32); void fn_803A2EFC(s32,s32,s32,s32); void fn_803A2F10(s32,s32,s32,s32);
-void fn_803A2F24(s32,s32,s32,s32); void fn_803A2F38(s32,s32,s32,s32); void fn_803A2F4C(s32,s32,s32,s32);
-void fn_803A2F60(s32,s32,s32,s32); void fn_803A2F74(s32,s32,s32,s32); void fn_803A2F88(s32,s32,s32,s32);
-void fn_803A2F9C(s32,s32,s32,s32); void fn_803A2FB0(s32,s32,s32,s32); void fn_803A2FC4(s32,s32,s32,s32);
-void fn_803A2FD8(s32,s32,s32,s32);
+void IzVif_UnpackS32(s32,s32,s32,s32); void IzVif_UnpackS16(s32,s32,s32,s32); void IzVif_UnpackS8(s32,s32,s32,s32);
+void IzVif_UnpackV2_32(s32,s32,s32,s32); void IzVif_UnpackV2_16(s32,s32,s32,s32); void IzVif_UnpackV2_8(s32,s32,s32,s32);
+void IzVif_UnpackV3_32(s32,s32,s32,s32); void IzVif_UnpackV3_16(s32,s32,s32,s32); void IzVif_UnpackV3_8(s32,s32,s32,s32);
+void IzVif_UnpackV4_32(s32,s32,s32,s32); void IzVif_UnpackV4_16(s32,s32,s32,s32); void IzVif_UnpackV4_8(s32,s32,s32,s32);
+void IzVif_UnpackV4_5(s32,s32,s32,s32);
 
 static u8 b1[0x80];
 
@@ -66,19 +66,19 @@ s32 fn_803A97E0(s32 arg0, T_fn_803A9AE4_arg2 *arg1, s32 arg2, T_fn_803A9B84_sp8 
 }
 
 s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
-    void fn_803A2EE8(s32, s32, s32, s32);
-    void fn_803A2EFC(s32, s32, s32, s32);
-    void fn_803A2F10(s32, s32, s32, s32);
-    void fn_803A2F24(s32, s32, s32, s32);
-    void fn_803A2F38(s32, s32, s32, s32);
-    void fn_803A2F4C(s32, s32, s32, s32);
-    void fn_803A2F60(s32, s32, s32, s32);
-    void fn_803A2F74(s32, s32, s32, s32);
-    void fn_803A2F88(s32, s32, s32, s32);
-    void fn_803A2F9C(s32, s32, s32, s32);
-    void fn_803A2FB0(s32, s32, s32, s32);
-    void fn_803A2FC4(s32, s32, s32, s32);
-    void fn_803A2FD8(s32, s32, s32, s32);
+    void IzVif_UnpackS32(s32, s32, s32, s32);
+    void IzVif_UnpackS16(s32, s32, s32, s32);
+    void IzVif_UnpackS8(s32, s32, s32, s32);
+    void IzVif_UnpackV2_32(s32, s32, s32, s32);
+    void IzVif_UnpackV2_16(s32, s32, s32, s32);
+    void IzVif_UnpackV2_8(s32, s32, s32, s32);
+    void IzVif_UnpackV3_32(s32, s32, s32, s32);
+    void IzVif_UnpackV3_16(s32, s32, s32, s32);
+    void IzVif_UnpackV3_8(s32, s32, s32, s32);
+    void IzVif_UnpackV4_32(s32, s32, s32, s32);
+    void IzVif_UnpackV4_16(s32, s32, s32, s32);
+    void IzVif_UnpackV4_8(s32, s32, s32, s32);
+    void IzVif_UnpackV4_5(s32, s32, s32, s32);
     s32 outBuf[9];
     s32 word;
     u32 hdr;
@@ -115,43 +115,43 @@ s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     out[8] = b1;
     switch (code) {
     case 0x00000000:
-        fn_803A2EE8(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackS32(arg0, arg1, (s32) out, arg2);
         break;
     case 0x01000000:
-        fn_803A2EFC(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackS16(arg0, arg1, (s32) out, arg2);
         break;
     case 0x02000000:
-        fn_803A2F10(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackS8(arg0, arg1, (s32) out, arg2);
         break;
     case 0x04000000:
-        fn_803A2F24(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV2_32(arg0, arg1, (s32) out, arg2);
         break;
     case 0x05000000:
-        fn_803A2F38(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV2_16(arg0, arg1, (s32) out, arg2);
         break;
     case 0x06000000:
-        fn_803A2F4C(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV2_8(arg0, arg1, (s32) out, arg2);
         break;
     case 0x08000000:
-        fn_803A2F60(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV3_32(arg0, arg1, (s32) out, arg2);
         break;
     case 0x09000000:
-        fn_803A2F74(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV3_16(arg0, arg1, (s32) out, arg2);
         break;
     case 0x0A000000:
-        fn_803A2F88(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV3_8(arg0, arg1, (s32) out, arg2);
         break;
     case 0x0C000000:
-        fn_803A2F9C(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV4_32(arg0, arg1, (s32) out, arg2);
         break;
     case 0x0D000000:
-        fn_803A2FB0(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV4_16(arg0, arg1, (s32) out, arg2);
         break;
     case 0x0E000000:
-        fn_803A2FC4(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV4_8(arg0, arg1, (s32) out, arg2);
         break;
     case 0x0F000000:
-        fn_803A2FD8(arg0, arg1, (s32) out, arg2);
+        IzVif_UnpackV4_5(arg0, arg1, (s32) out, arg2);
         break;
     }
     return 1;
@@ -197,8 +197,8 @@ s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, T_fn_803A9AE4_arg2 *arg3) {
     return fn_803A97E0(arg0, arg3, arg1, (T_fn_803A9B84_sp8 *)sp8, temp_r3) != 0;
 }
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 const s32 lbl_803DB978[8] = {
     1, 0, 0, 0, 0, 0, 0, 0

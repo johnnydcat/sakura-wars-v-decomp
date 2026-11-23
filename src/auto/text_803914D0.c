@@ -255,8 +255,8 @@ typedef struct { f32 x, y, z, w; } Vec4_803922EC;
 const Vec4_803922EC lbl_803DB4D8 = { 0.0f, 1.0f, 0.0f, 0.0f };
 const s32 lbl_803DB4E8[6] = { 0, 0x2000, 0x4000, 0x8000, 0xC000, 0xE000 };
 
-s32 fn_8039AE3C(f32 farg0);
-f32 fn_8039AE58(s32 arg0);
+s32 IzF32ToS32(f32 farg0);
+f32 IzS32ToF32(s32 arg0);
 
 /* Natural form (b13x): typed structs, the parameter block is const (all loads of a run of copies are issued
  n. */
@@ -392,7 +392,7 @@ typedef struct O914D0 {
 } O914D0;
 
 void fn_803914D0(O914D0 *o, const P914D0 *p, s32 arg2) {
-    f32 fn_8039E128(f32);
+    f32 IzFRand(f32);
     s32 mode;
     T_fn_803914D0_particle *particle;
     s32 i;
@@ -478,18 +478,18 @@ void fn_803914D0(O914D0 *o, const P914D0 *p, s32 arg2) {
     particle = (T_fn_803914D0_particle *)o->start;
     for (i = 0; i < o->i04; i++, particle++) {
         particle->f40 = 0;
-        particle->f44 = fn_8039E128(o->f28);
-        particle->f48 = (s32)fn_8039E128(65536.0f);
-        particle->f5C = (s32)(182.04445f * (p->f78 - p->f7C + fn_8039E128(2.0f * p->f7C)));
+        particle->f44 = IzFRand(o->f28);
+        particle->f48 = (s32)IzFRand(65536.0f);
+        particle->f5C = (s32)(182.04445f * (p->f78 - p->f7C + IzFRand(2.0f * p->f7C)));
         if (mode) {
-            particle->f50 = o->f18 - o->f1C + fn_8039E128(2.0f * o->f1C);
+            particle->f50 = o->f18 - o->f1C + IzFRand(2.0f * o->f1C);
             particle->f4C = (o->f10 * (f32)i) / (f32)o->i04;
         } else {
-            particle->f50 = o->f18 - o->f1C + fn_8039E128(2.0f * o->f1C);
-            particle->f4C = fn_8039E128(o->f10);
+            particle->f50 = o->f18 - o->f1C + IzFRand(2.0f * o->f1C);
+            particle->f4C = IzFRand(o->f10);
         }
-        particle->f54 = p->f94 - p->f98 + fn_8039E128(2.0f * p->f98);
-        sum = fn_8039E128(2.0f * p->fA0) - p->fA0; sum *= 182.04445f;
+        particle->f54 = p->f94 - p->f98 + IzFRand(2.0f * p->f98);
+        sum = IzFRand(2.0f * p->fA0) - p->fA0; sum *= 182.04445f;
         particle->f58 = sum;
     }
 }
@@ -574,7 +574,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, S80391A9C *arg3, S80391A00 *ar
 
 void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, S80391A9C *arg3, S80391A00 *arg4, f32 farg0) {
     f32 fn_8039227C(f32);
-    M2C_UNK fn_8039E040(f32 *, f32 *, s32);
+    M2C_UNK IzSinCosIdx(f32 *, f32 *, s32);
 
     f32 out[3];
     f32 spC;
@@ -610,7 +610,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, S80391A9C *arg3, S80391A00 *ar
     }
     temp_r3 = arg3->f5C;
     if ((temp_r3 != 0) || (arg4->f88 != 0)) {
-        fn_8039E040(&spC, &sp8, (s32) (farg0 * (f32) temp_r3));
+        IzSinCosIdx(&spC, &sp8, (s32) (farg0 * (f32) temp_r3));
         if (arg4->f88 != 0) {
             temp_f3 = arg3->f50;
             temp_f2_2 = (temp_f3 - farg0) / temp_f3;
@@ -660,9 +660,9 @@ void fn_80391F84(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, S80391A9C *arg4, S8
 
     temp_f2 = arg5->f98;
     if (temp_f2 > 0.0f) {
-        idx = (u32) fn_8039AE3C(farg0 * temp_f2) % arg5->f94;
+        idx = (u32) IzF32ToS32(farg0 * temp_f2) % arg5->f94;
     } else {
-        idx = fn_8039AE3C((farg0 * fn_8039AE58(((s32)arg5->f94))) / arg4->f50);
+        idx = IzF32ToS32((farg0 * IzS32ToF32(((s32)arg5->f94))) / arg4->f50);
     }
     i0 = idx * 4;
     i1 = i0 + 1;
@@ -693,14 +693,14 @@ s32 fn_803920C0(S80391A9C *arg0, S80391A00 *arg1, f32 farg0);
 s32 fn_803920C0(S80391A9C *arg0, S80391A00 *arg1, f32 farg0) {
     s32 temp_r31;
 
-    temp_r31 = arg1->fF4 * fn_8039AE3C(arg1->fF8 * farg0);
-    return temp_r31 + fn_8039AE3C((arg1->fFC * farg0) + arg0->f58);
+    temp_r31 = arg1->fF4 * IzF32ToS32(arg1->fF8 * farg0);
+    return temp_r31 + IzF32ToS32((arg1->fFC * farg0) + arg0->f58);
 }
 
 void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, S80391A9C *arg4, S80391A00 *arg5, f32 t);
 
 void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, S80391A9C *arg4, S80391A00 *arg5, f32 t) {
-    void fn_8039AE54();
+    void IzF32ToU32();
     
     f32 f0;
     f32 f2;
@@ -732,16 +732,16 @@ void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, S80391A9C *arg4, S80391
     }
 
     scale = 255.0f * arg5->f100;
-    *arg0 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[0] - start[0]) + start[0]), scale, 255.0f);
+    *arg0 = (u8) ((s32 (*)(f32, f32, f32)) IzF32ToU32)(scale * (f31 * (end[0] - start[0]) + start[0]), scale, 255.0f);
 
     scale = 255.0f * arg5->f104;
-    *arg1 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[1] - start[1]) + start[1]), scale, 255.0f);
+    *arg1 = (u8) ((s32 (*)(f32, f32, f32)) IzF32ToU32)(scale * (f31 * (end[1] - start[1]) + start[1]), scale, 255.0f);
 
     scale = 255.0f * arg5->f108;
-    *arg2 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[2] - start[2]) + start[2]), scale, 255.0f);
+    *arg2 = (u8) ((s32 (*)(f32, f32, f32)) IzF32ToU32)(scale * (f31 * (end[2] - start[2]) + start[2]), scale, 255.0f);
 
     scale = 255.0f * arg5->f10C;
-    *arg3 = (u8) ((s32 (*)(f32, f32, f32)) fn_8039AE54)(scale * (f31 * (end[3] - start[3]) + start[3]), scale, 255.0f);
+    *arg3 = (u8) ((s32 (*)(f32, f32, f32)) IzF32ToU32)(scale * (f31 * (end[3] - start[3]) + start[3]), scale, 255.0f);
 }
 
 f32 fn_8039227C(f32 farg0);
@@ -774,8 +774,8 @@ f32 fn_8039227C(f32 farg0) {
 void fn_803922EC(S80391A9C *arg0,S80391A00 *cfg,u32 index,s32 matrix);
 
 void fn_803922EC(S80391A9C *arg0,S80391A00 *cfg,u32 index,s32 matrix) {
- f32 fn_8039DFF4(s32); f32 fn_8039DFA8(s32); f32 fn_8039E128(f32);
-   M2C_UNK fn_8039E5C8(); void fn_8039E750(f32*,f32*,f32*);
+ f32 IzCosIdx(s32); f32 IzSinIdx(s32); f32 IzFRand(f32);
+   M2C_UNK IzMtx_MultVec(); void IzMtx_MultVecRot(f32*,f32*,f32*);
  
  s32 angle=(index+1)*arg0->f48;
  s32 other;
@@ -784,32 +784,32 @@ void fn_803922EC(S80391A9C *arg0,S80391A00 *cfg,u32 index,s32 matrix) {
  f32 *out=((void *)arg0);
  switch(cfg->f24) {
  case 0:
- value=arg0->f44*fn_8039DFF4(angle);
+ value=arg0->f44*IzCosIdx(angle);
  out[1]=0.0f;out[0]=value;
- out[2]=arg0->f44*fn_8039DFA8(angle);
+ out[2]=arg0->f44*IzSinIdx(angle);
  break;
  case 1:
- out[0]=fn_8039E128(cfg->f2C)-0.5f*cfg->f2C;
- out[1]=fn_8039E128(cfg->f30)-0.5f*cfg->f30;
- out[2]=fn_8039E128(cfg->f34)-0.5f*cfg->f34;
+ out[0]=IzFRand(cfg->f2C)-0.5f*cfg->f2C;
+ out[1]=IzFRand(cfg->f30)-0.5f*cfg->f30;
+ out[2]=IzFRand(cfg->f34)-0.5f*cfg->f34;
  break;
  default:out[0]=out[1]=out[2]=0.0f;break;
  }
  out[3]=1.0f;
  if(cfg->f3C!=0 && ((s32)cfg->f24)==0) {
- radius=(cfg->f60-cfg->f64)+fn_8039E128(2.0f*cfg->f64);
- other=(s32)((cfg->f68-cfg->f6C)+fn_8039E128(2.0f*cfg->f6C));
- trig=fn_8039DFF4(angle);
- value=radius*fn_8039DFF4(other);
+ radius=(cfg->f60-cfg->f64)+IzFRand(2.0f*cfg->f64);
+ other=(s32)((cfg->f68-cfg->f6C)+IzFRand(2.0f*cfg->f6C));
+ trig=IzCosIdx(angle);
+ value=radius*IzCosIdx(other);
  out[4]=value*trig;
- out[5]=radius*fn_8039DFA8(other);
- trig=fn_8039DFA8(angle);
- value=radius*fn_8039DFF4(other);
+ out[5]=radius*IzSinIdx(other);
+ trig=IzSinIdx(angle);
+ value=radius*IzCosIdx(other);
  out[7]=1.0f;out[6]=value*trig;
  } else {
- out[4]=(cfg->f40-cfg->f50)+fn_8039E128(2.0f*cfg->f50);
- out[5]=(cfg->f44-cfg->f54)+fn_8039E128(2.0f*cfg->f54);
- value=(cfg->f48-cfg->f58)+fn_8039E128(2.0f*cfg->f58);
+ out[4]=(cfg->f40-cfg->f50)+IzFRand(2.0f*cfg->f50);
+ out[5]=(cfg->f44-cfg->f54)+IzFRand(2.0f*cfg->f54);
+ value=(cfg->f48-cfg->f58)+IzFRand(2.0f*cfg->f58);
  out[7]=1.0f;
  out[6]=value;
  }
@@ -817,10 +817,10 @@ void fn_803922EC(S80391A9C *arg0,S80391A00 *cfg,u32 index,s32 matrix) {
  out[10]=cfg->f78;out[11]=cfg->f7C;
  out[12]=lbl_803DB4D8.x;out[13]=lbl_803DB4D8.y;out[14]=lbl_803DB4D8.z;out[15]=lbl_803DB4D8.w;
  if(matrix) {
- fn_8039E5C8(out,matrix,out);
- if(!cfg->f8C)fn_8039E750(out+4,(f32*)matrix,out+4);
- if(!cfg->f90)fn_8039E750(out+8,(f32*)matrix,out+8);
- fn_8039E750(out+12,(f32*)matrix,out+12);
+ IzMtx_MultVec(out,matrix,out);
+ if(!cfg->f8C)IzMtx_MultVecRot(out+4,(f32*)matrix,out+4);
+ if(!cfg->f90)IzMtx_MultVecRot(out+8,(f32*)matrix,out+8);
+ IzMtx_MultVecRot(out+12,(f32*)matrix,out+12);
  }
  out[8]=cfg->f80*out[4]+out[8];
  out[9]=cfg->f80*out[5]+out[9];
@@ -886,20 +886,20 @@ void fn_803926BC(S803926BC *arg0, const f32 *arg1) {
     arg0->f110 = 1;
 }
 
-void fn_8039AE54(void);
+void IzF32ToU32(void);
 
-f32 fn_8039DFA8(s32 arg0);
+f32 IzSinIdx(s32 arg0);
 
-f32 fn_8039DFF4(s32 arg0);
+f32 IzCosIdx(s32 arg0);
 
-M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2);
+M2C_UNK IzSinCosIdx(f32 *arg0, f32 *arg1, s32 arg2);
 
-f32 fn_8039E128(f32 farg0);
+f32 IzFRand(f32 farg0);
 
-M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
+M2C_UNK IzMtx_MultVec(f32 *arg0, s32 mtx, f32 *arg2);
 
-void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2);
+void IzMtx_MultVecRot(f32 *arg0, f32 *arg1, f32 *arg2);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 

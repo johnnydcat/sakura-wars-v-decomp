@@ -1,6 +1,6 @@
 #ifndef CLS_S8009CC28_H
 #define CLS_S8009CC28_H
-/* S8009CC28: first parameter of fn_8009CC28 */
+/* S8009CC28: first parameter of ScrInst_Save */
 #define S8009CC28_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \

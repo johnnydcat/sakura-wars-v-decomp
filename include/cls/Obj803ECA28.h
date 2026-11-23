@@ -17,7 +17,7 @@ typedef struct Obj803ECA28_f18 {
     Obj803ECA28_f18_f14 *f14;
 } Obj803ECA28_f18;
 /* Obj803ECA28: vtable lbl_803ECA28 (auto/text_800C1374.cpp); ctor/dtor fn_800C1374, fn_800C140C; alloc size 0x24; base Obj803DF4E0.
- * Own member list (the Obj803DF4E0 members with f14 / f18 typed; fn_800C1E3C .. fn_800C2338 also take this type and use f2C). */
+ * Own member list (the Obj803DF4E0 members with f14 / f18 typed; AbsAttachResourceO .. AbsDetachResource also take this type and use f2C). */
 #define Obj803ECA28_MEMBERS \
     s32 f0; \
     u32 f4; \

@@ -1,13 +1,13 @@
 /* Functions from 0x801D1C10 to 0x801D2668, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj80407660.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 typedef struct Str803C4EE0 { char s0[0xF]; char sF[0xE]; char s1D[0x16]; char s33[0x13]; char s46[0x2]; } Str803C4EE0; /* lbl_803C4EE0: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
-/* VOwner: object behind fn_801D1CD4:arg0, fn_801D1FD8:arg0 (inferred from its accesses, s51) */
+/* VOwner: object behind fn_801D1CD4:arg0, AdvPhoto_State1:arg0 (inferred from its accesses, s51) */
 typedef struct VOwner {
     u8 p0[0x4];
     u32 f4;
@@ -19,7 +19,7 @@ typedef struct VOwner {
     s32 fA4;
     f32 fA8;
 } VOwner;
-/* T801D2100_loaded: object behind fn_801D2100:child, fn_801D2100:loaded, fn_801D2100:p, fn_801D2100:status (inferred from its accesses, s51) */
+/* T801D2100_loaded: object behind AdvPhoto_StateShow:child, AdvPhoto_StateShow:loaded, AdvPhoto_StateShow:p, AdvPhoto_StateShow:status (inferred from its accesses, s51) */
 typedef struct T801D2100_loaded {
     u8 p0[0x4];
     union { u32 f4; s32 f4_1; };
@@ -40,7 +40,7 @@ typedef struct Obj80407648 {
     u8 p0[0x58];
     s32 f58;
     u8 p5C[0x38];
-    struct Obj80407608 *f94;
+    struct AdvPhoto *f94;
 } Obj80407648;
 /* Obj8040766C: vtable lbl_8040766C (auto/text_801D1C10.c) */
 #define Obj8040766C_MEMBERS \
@@ -61,9 +61,9 @@ typedef struct Obj80407648 {
 typedef struct Obj8040766C { Obj8040766C_MEMBERS } Obj8040766C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80407608_f98 Obj80407608_f98;
-typedef struct Obj80407608 Obj80407608;
+typedef struct AdvPhoto AdvPhoto;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct Obj80407608 Obj80407608;
+typedef struct AdvPhoto AdvPhoto;
 #define Obj80407608_f98_MEMBERS \
     u8 p0[0xF0]; \
     s32 fF0;
@@ -74,7 +74,7 @@ struct Obj80407608_f98 { Obj80407608_f98_MEMBERS };
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern void *lbl_80407520[];
-extern void *lbl_80407608[];
+extern void *AdvPhoto_vtbl[];
 extern void *lbl_80407648[];
 extern void *lbl_80407654[];
 extern void *lbl_80407660[];
@@ -99,40 +99,40 @@ typedef struct VObject {
 
 #pragma readonly_strings on
 
-extern void fn_800074F8();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 void *lbl_80407520[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)"load", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100E1000, (void *)"display", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-void *fn_801D1C10(Obj80407608 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
+void *AdvPhoto_ctor(AdvPhoto *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
     void fn_801D1CD4(VOwner *arg0);
-    M2C_UNK fn_8009518C(void *, void *);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x100E);
-    arg0->f10 = ((M2C_UNK *)lbl_80407608);
-    ((void (*)(void *, void *))fn_801D1CD4)(arg0, ((M2C_UNK *)lbl_80407608));
-    fn_8009518C(arg0, ((M2C_UNK *)lbl_80407520));
+    MrsUnit_ctor(arg0, arg1, 0x100E);
+    arg0->f10 = ((M2C_UNK *)AdvPhoto_vtbl);
+    ((void (*)(void *, void *))fn_801D1CD4)(arg0, ((M2C_UNK *)AdvPhoto_vtbl));
+    MrsUnit_AddCommandTable(arg0, ((M2C_UNK *)lbl_80407520));
     return arg0;
 }
 
-void *fn_801D1C68(Obj80407608 *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *AdvPhoto_dtor(AdvPhoto *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        arg0->f10 = ((M2C_UNK *)lbl_80407608);
+        arg0->f10 = ((M2C_UNK *)AdvPhoto_vtbl);
         fn_801D1CF8((VOwner *)arg0);
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -170,12 +170,12 @@ void fn_801D1CF8(VOwner *arg0) {
     arg0->f4 &= 0xFFFF0000;
 }
 
-void fn_801D1DA4(Obj80407608 *arg0, void *arg1, char *arg2) {
+void AdvPhoto_Slot38(AdvPhoto *arg0, void *arg1, char *arg2) {
     struct Str { u8 pad[8]; s32 ref; };
     struct Node { s32 unk0; s32 unk4; Str *str; s32 unkC; s32 unk10; };
-    Node *fn_803AF448(void *);
-    void fn_8037D0E8(void *, s32);
-    Str *fn_803ACD98(Str **, char *, s32, s32);
+    Node *IzHslElement_AddChild(void *);
+    void IzFree(void *, s32);
+    Str *IzStringRep_Create(Str **, char *, s32, s32);
     s32 strlen(const char *);
     Node *p;
     Str *s;
@@ -183,45 +183,45 @@ void fn_801D1DA4(Obj80407608 *arg0, void *arg1, char *arg2) {
     s32 v;
 
     if (arg0->f4 & 0x8000) {
-        p = fn_803AF448(arg1);
+        p = IzHslElement_AddChild(arg1);
         p->unk4 = 1;
         p->unk10 = 2;
         s = p->str;
         if (s != 0 && --s->ref == 0) {
-            fn_8037D0E8(s, 0);
+            IzFree(s, 0);
         }
         if (arg2 != 0 && *arg2 != 0) {
             len = strlen(arg2);
             if (arg2 == 0 || len <= 0) {
                 s = 0;
             } else {
-                s = fn_803ACD98(&p->str, arg2, len, 0);
+                s = IzStringRep_Create(&p->str, arg2, len, 0);
             }
             p->str = s;
         } else {
             p->str = 0;
         }
         v = arg0->fA4;
-        p = fn_803AF448(p);
+        p = IzHslElement_AddChild(p);
         p->unk4 = 0;
         p->unk10 = 0;
         p->unkC = v;
         s = p->str;
         if (s != 0 && --s->ref == 0) {
-            fn_8037D0E8(s, 0);
+            IzFree(s, 0);
         }
         p->str = 0;
     }
 }
 
-void fn_801D1ED0(Obj80407608 *arg0) {
-    M2C_UNK fn_80095D1C(M2C_UNK);
+void AdvPhoto_Phase2Pre(AdvPhoto *arg0) {
+    M2C_UNK MrsGetUnit(M2C_UNK);
     s32 fn_802065C0();
     Obj80407608_f98 *temp_r3;
     Obj80407608_f98 *temp_r3_2;
 
     if (arg0->f98 != NULL) {
-        fn_80095D1C(0x1000);
+        MrsGetUnit(0x1000);
         if (fn_802065C0() != 0) {
             temp_r3 = (Obj80407608_f98 *)arg0->f98;
             temp_r3->fF0 = (s32) (temp_r3->fF0 & 0xFFFF7FFF);
@@ -232,19 +232,19 @@ void fn_801D1ED0(Obj80407608 *arg0) {
     }
 }
 
-void fn_801D1F3C(Obj80407648 *arg0) {
-    void *fn_8001787C(s32);
-    void fn_8009429C(void *, s32 *);
-    void *fn_800AE494(void *, void *, char *, char *, s32);
+void AdvPhoto_StateLoad(Obj80407648 *arg0) {
+    void *GnkTask_New(s32);
+    void MrsUnit_SetResult(void *, s32 *);
+    void *GnuEffectFile_ctor2(void *, void *, char *, char *, s32);
     extern const Str803C4EE0 lbl_803C4EE0;
     s32 sp8;
-    Obj80407608 *p;
+    AdvPhoto *p;
 
     switch (arg0->f58) {
     case 0:
-        p = (Obj80407608 *)fn_8001787C(0x164);
+        p = (AdvPhoto *)GnkTask_New(0x164);
         if (p != NULL) {
-            p = (Obj80407608 *)fn_800AE494(p, arg0, (char *)lbl_803C4EE0.s0, (char *)lbl_803C4EE0.sF, 1);
+            p = (AdvPhoto *)GnuEffectFile_ctor2(p, arg0, (char *)lbl_803C4EE0.s0, (char *)lbl_803C4EE0.sF, 1);
         }
         arg0->f94 = p;
         arg0->f58 += 1;
@@ -252,34 +252,34 @@ void fn_801D1F3C(Obj80407648 *arg0) {
     case 1:
         if (!(arg0->f94->f4 & 0x80000000)) {
             sp8 = 0;
-            fn_8009429C(arg0, &sp8);
+            MrsUnit_SetResult(arg0, &sp8);
         }
         break;
     }
 }
 
-void fn_801D1FD8(VOwner *arg0) {
+void AdvPhoto_State1(VOwner *arg0) {
     void fn_801D1CD4(VOwner *);
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_801D1CF8(arg0);
     fn_801D1CD4(arg0);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_801D2020(Obj80407660 *arg0) {
+void AdvPhoto_State2(Obj80407660 *arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
     } Word;
     typedef struct { s32 hi; s32 lo; } Pair;
-    u64 fn_803AD394(Word *);
-    u64 fn_803AD5E0(Pair *, s32);
-    u64 fn_803AD7F8(Word *);
-    void fn_80094ED8(void *, s32, s32 *, s32 *);
-    void fn_8009429C(void *, s32 *);
+    u64 IzHslNode_GetValue(Word *);
+    u64 IzHslNode_GetChild(Pair *, s32);
+    u64 IzHslNode_GetNext(Word *);
+    void MrsUnit_InsertCommand2(void *, s32, s32 *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     Pair src;
     Word x;
     Word t1;
@@ -295,68 +295,68 @@ void fn_801D2020(Obj80407660 *arg0) {
         p = arg0->f38;
         src.hi = p->hi;
         src.lo = p->lo;
-        t1.v = fn_803AD5E0(&src, 0);
+        t1.v = IzHslNode_GetChild(&src, 0);
         x = t1;
-        t2.v = fn_803AD394(&x);
-        t3.v = fn_803AD7F8(&x);
+        t2.v = IzHslNode_GetValue(&x);
+        t3.v = IzHslNode_GetNext(&x);
         x = t3;
         one = 1;
         lo = t2.i.lo;
-        fn_80094ED8(arg0, 0x100E1000, &lo, &one);
+        MrsUnit_InsertCommand2(arg0, 0x100E1000, &lo, &one);
         arg0->f58 += 1;
         break;
     case 1:
         sp8 = 0;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         break;
     }
 }
 
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
-/* the object of id 0x100d (fn_80095D1C): eight loadable slots at 0x98 */
+/* the object of id 0x100d (MrsGetUnit): eight loadable slots at 0x98 */
 typedef struct Owner801D2100 {
     u8 p0[0x98];
     void *slots[8];
 } Owner801D2100;
-void fn_801D2100(Obj8040766C *arg0) {
-M2C_UNK fn_80095D1C(M2C_UNK);void fn_8009429C(void*,s32*);
-void fn_801D2F90(void*);void fn_8009497C(void*,void*,u32,s32*);
-void fn_800179FC(void*,const char*,...);void fn_803AC664(void**,const char*,...);
-void *fn_8001787C(s32);void *fn_800BC744(void*,void*,const char*,const char*,s32);
-void fn_8037D0E8(void*,s32);void fn_8000CD34(s32,s32,s32);
-void *fn_800AEC00(void*,s32,s32);void fn_8001FFA0(void*,void*,u32,s32,s32,s32);void fn_8001B480(void*,s32,s32,s32);
-extern const Str803C4EE0 lbl_803C4EE0;extern const char *lbl_8056FC10;extern T_lbl_8043B210 lbl_8043B210;
+void AdvPhoto_StateShow(Obj8040766C *arg0) {
+M2C_UNK MrsGetUnit(M2C_UNK);void MrsUnit_SetResult(void*,s32*);
+void fn_801D2F90(void*);void MrsUnit_PostCommandWait1(void*,void*,u32,s32*);
+void fn_800179FC(void*,const char*,...);void IzString_Format(void**,const char*,...);
+void *GnkTask_New(s32);void *GnuTexture_ctor(void*,void*,const char*,const char*,s32);
+void IzFree(void*,s32);void SysRequestAdvSE(s32,s32,s32);
+void *GnuEffectParts_Create(void*,s32,s32);void fn_8001FFA0(void*,void*,u32,s32,s32,s32);void fn_8001B480(void*,s32,s32,s32);
+extern const Str803C4EE0 lbl_803C4EE0;extern const char *gIzEmptyString;extern T_lbl_8043B210 lbl_8043B210;
 
 void *str;s32 error0,request,error11,error16,done21,done31;
-Owner801D2100 *owner=(Owner801D2100 *)fn_80095D1C(0x100d);void *value;T801D2100_loaded *p;
+Owner801D2100 *owner=(Owner801D2100 *)MrsGetUnit(0x100d);void *value;T801D2100_loaded *p;
 switch(arg0->f58){
 case 0:
 arg0->fA4=arg0->f38;
 if(!arg0->f3C&&(arg0->f4&0x8000))goto hide;
 if(arg0->f3C&&!(arg0->f4&0x8000)){
 if(arg0->fA4>=1000)goto load;
-}else {error0=-1;fn_8009429C(arg0,&error0);break;}
+}else {error0=-1;MrsUnit_SetResult(arg0,&error0);break;}
 case 10:
 arg0->f58=10;
 value=(u32)arg0->fA4<=7?owner->slots[arg0->fA4]:0;
-if(!value){fn_801D2F90(owner);request=arg0->fA4;fn_8009497C(arg0,owner,0x100d1001,&request);arg0->f58++;break;}
+if(!value){fn_801D2F90(owner);request=arg0->fA4;MrsUnit_PostCommandWait1(arg0,owner,0x100d1001,&request);arg0->f58++;break;}
 case 11:
 value=(u32)arg0->fA4<=7?owner->slots[arg0->fA4]:0;
 arg0->fA0=value;
 if(value)goto show;
 fn_800179FC(arg0,lbl_803C4EE0.s1D,arg0->fA4);
-error11=-1;fn_8009429C(arg0,&error11);break;
+error11=-1;MrsUnit_SetResult(arg0,&error11);break;
 case 15:
 load:
 arg0->f58=15;
 {Obj803DFE00V *child = (Obj803DFE00V *)arg0->f9C;if(child){
 child->m800074F8();
 arg0->f9C=0;}}
-str=0;fn_803AC664(&str,lbl_803C4EE0.s33,arg0->fA4);
-p=(T801D2100_loaded *)fn_8001787C(0x48);
-if(p)p=(T801D2100_loaded *)fn_800BC744(p,arg0,lbl_803C4EE0.s0,str?(char*)str+12:lbl_8056FC10,1);
+str=0;IzString_Format(&str,lbl_803C4EE0.s33,arg0->fA4);
+p=(T801D2100_loaded *)GnkTask_New(0x48);
+if(p)p=(T801D2100_loaded *)GnuTexture_ctor(p,arg0,lbl_803C4EE0.s0,str?(char*)str+12:gIzEmptyString,1);
 arg0->f9C=p;arg0->f58++;
-{Obj80407608 *text =(Obj80407608 *)str;if(text && --text->f8==0)fn_8037D0E8(text,0);}
+{AdvPhoto *text =(AdvPhoto *)str;if(text && --text->f8==0)IzFree(text,0);}
 break;
 case 16:
 {T801D2100_loaded *loaded;u32 status;loaded=arg0->f9C;status=loaded->f4;
@@ -366,14 +366,14 @@ fn_800179FC(arg0,lbl_803C4EE0.s1D,arg0->fA4);
 {Obj803DFE00V *child = (Obj803DFE00V *)arg0->f9C;if(child){
 child->m800074F8();
 arg0->f9C=0;}}
-error16=-1;fn_8009429C(arg0,&error16);break;
+error16=-1;MrsUnit_SetResult(arg0,&error16);break;
 }
 arg0->fA0=(loaded->f4_1&0x20000000)?loaded->f3C:0;
 }
 case 20:
 show:
-arg0->f58=20;fn_8000CD34(0x4e76,0,0);
-p=(T801D2100_loaded *)fn_800AEC00(arg0->f94,0,0);arg0->f98=p;
+arg0->f58=20;SysRequestAdvSE(0x4e76,0,0);
+p=(T801D2100_loaded *)GnuEffectParts_Create(arg0->f94,0,0);arg0->f98=p;
 p->fE4=2;
 p=arg0->f98;p->fF0|=0x2000;
 arg0->f98->fE8=0xffff;
@@ -384,22 +384,22 @@ p=arg0->f98->f120;if(p)fn_8001B480(p,0,0,0);
 arg0->fA8=60.0f;arg0->f58++;break;
 case 21:
 arg0->fA8-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-if(!(arg0->fA8>0.0f)){arg0->f4|=0x8000;done21=0;fn_8009429C(arg0,&done21);}break;
+if(!(arg0->fA8>0.0f)){arg0->f4|=0x8000;done21=0;MrsUnit_SetResult(arg0,&done21);}break;
 case 30:
 hide:
-arg0->f58=30;fn_8000CD34(0x4e77,0,0);
+arg0->f58=30;SysRequestAdvSE(0x4e77,0,0);
 p=arg0->f98->f120;if(p)fn_8001B480(p,0,0,1);
 arg0->fA8=60.0f;arg0->f58++;
 case 31:
 arg0->fA8-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
-if(!(arg0->fA8>0.0f)){arg0->f4&=~0x8000;done31=0;fn_8009429C(arg0,&done31);}break;
+if(!(arg0->fA8>0.0f)){arg0->f4&=~0x8000;done31=0;MrsUnit_SetResult(arg0,&done31);}break;
 }
 }
-void *lbl_80407608[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D1C68, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_801D1ED0, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_801D1DA4, (void *)fn_80093DC0 };
-void *lbl_80407648[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801D1F3C };
-void *lbl_80407654[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801D1FD8 };
-void *lbl_80407660[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801D2020 };
-void *lbl_8040766C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_801D2100 };
+void *AdvPhoto_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvPhoto_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvPhoto_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvPhoto_Slot38, (void *)MrsUnit_PrintStatus };
+void *lbl_80407648[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_StateLoad };
+void *lbl_80407654[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_State1 };
+void *lbl_80407660[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_State2 };
+void *lbl_8040766C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_StateShow };
 
 #pragma pop
 /* ---- the file's static initialiser (was auto/text_801D25BC.c) ---- */

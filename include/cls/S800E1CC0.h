@@ -1,6 +1,6 @@
 #ifndef CLS_S800E1CC0_H
 #define CLS_S800E1CC0_H
-/* S800E1CC0: first parameter of fn_800E1CC0, fn_800E1D9C, fn_800E1EC4, fn_800E2080, fn_800E21C8 */
+/* S800E1CC0: first parameter of SysNowLoading_Calc, SysNowLoading_BindTpl, SysNowLoading_Update, SysNowLoading_Draw, SysNowLoading_Exec */
 #define S800E1CC0_MEMBERS \
     u32 f0; \
     s32 f4; \

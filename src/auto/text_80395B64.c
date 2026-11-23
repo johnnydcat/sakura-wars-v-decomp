@@ -1,7 +1,7 @@
 /* Functions from 0x80395B64 to 0x80396AC8, a part of text_80395B64.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803969DC: first parameter of fn_803969DC */
+/* S803969DC: first parameter of HySprData_EvalAnim */
 #define S803969DC_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -11,7 +11,7 @@
     s32 f14; \
     f32 f18;
 typedef struct S803969DC { S803969DC_MEMBERS } S803969DC;
-/* S80395B64_anim: first parameter of pointer type inferred from use (tinf): fn_80395B64:anim, pointer type inferred from use (tinf): fn_80396190:anim */
+/* S80395B64_anim: first parameter of pointer type inferred from use (tinf): HySprData_DrawQuads:anim, pointer type inferred from use (tinf): HySprData_DrawQuadsEx:anim */
 #define S80395B64_anim_MEMBERS \
     u8 p0[0x14]; \
     u8 *f14; \
@@ -20,7 +20,7 @@ typedef struct S803969DC { S803969DC_MEMBERS } S803969DC;
     s16 f1C; \
     s16 f1E;
 typedef struct S80395B64_anim { S80395B64_anim_MEMBERS } S80395B64_anim;
-/* S80395B64_node: pointer type inferred from use (tinf): fn_80395B64:node */
+/* S80395B64_node: pointer type inferred from use (tinf): HySprData_DrawQuads:node */
 #define S80395B64_node_MEMBERS \
     u8 p0[0x90]; \
     u32 f90; \
@@ -28,7 +28,7 @@ typedef struct S80395B64_anim { S80395B64_anim_MEMBERS } S80395B64_anim;
     struct S80395B64_seq *f98; \
     struct T_fn_80395B64_anim * f9C;
 typedef struct S80395B64_node { S80395B64_node_MEMBERS } S80395B64_node;
-/* S80395B64_p1: first parameter of pointer type inferred from use (tinf): fn_80395B64:arg1, fn_80396A64:arg1, pointer type inferred from use (tinf): fn_80396190:arg1, fn_80396A94:arg1 */
+/* S80395B64_p1: first parameter of pointer type inferred from use (tinf): HySprData_DrawQuads:arg1, HySprData_DrawEvaluated:arg1, pointer type inferred from use (tinf): HySprData_DrawQuadsEx:arg1, HySprData_DrawEvaluatedEx:arg1 */
 #define S80395B64_p1_MEMBERS \
     u8 p0[0x8]; \
     u32 f8; \
@@ -37,7 +37,7 @@ typedef struct S80395B64_node { S80395B64_node_MEMBERS } S80395B64_node;
     s32 f14; \
     s32 f18;
 typedef struct S80395B64_p1 { S80395B64_p1_MEMBERS } S80395B64_p1;
-/* S80395B64_seq: first parameter of pointer type inferred from use (tinf): fn_80395B64:seq, pointer type inferred from use (tinf): fn_80396190:seq */
+/* S80395B64_seq: first parameter of pointer type inferred from use (tinf): HySprData_DrawQuads:seq, pointer type inferred from use (tinf): HySprData_DrawQuadsEx:seq */
 #define S80395B64_seq_MEMBERS \
     u8 p0[0x1C]; \
     u16 f1C; \
@@ -49,8 +49,8 @@ typedef struct S80395B64_p1 { S80395B64_p1_MEMBERS } S80395B64_p1;
     u8 p30[0xC]; \
     f32 f3C;
 typedef struct S80395B64_seq { S80395B64_seq_MEMBERS } S80395B64_seq;
-/* S80395B64_node: pointer type inferred from use (tinf): fn_80396190:node */
-/* S803967D4_p: first parameter of pointer type inferred from use (tinf): fn_803967D4:p, pointer type inferred from use (tinf): fn_803968D4:p */
+/* S80395B64_node: pointer type inferred from use (tinf): HySprData_DrawQuadsEx:node */
+/* S803967D4_p: first parameter of pointer type inferred from use (tinf): HySprData_DrawAnim:p, pointer type inferred from use (tinf): HySprData_DrawAnimEx:p */
 #define S803967D4_p_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -59,14 +59,14 @@ typedef struct S80395B64_seq { S80395B64_seq_MEMBERS } S80395B64_seq;
     u8 p24[0x4]; \
     s32 f28;
 typedef struct S803967D4_p { S803967D4_p_MEMBERS } S803967D4_p;
-/* S803969DC_p: pointer type inferred from use (tinf): fn_803969DC:p */
+/* S803969DC_p: pointer type inferred from use (tinf): HySprData_EvalAnim:p */
 #define S803969DC_p_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     u8 pC[0x14]; \
     s32 f20;
 typedef struct S803969DC_p { S803969DC_p_MEMBERS } S803969DC_p;
-/* S80396A64_p2: first parameter of pointer type inferred from use (tinf): fn_80396A64:arg2, pointer type inferred from use (tinf): fn_80396A94:arg2 */
+/* S80396A64_p2: first parameter of pointer type inferred from use (tinf): HySprData_DrawEvaluated:arg2, pointer type inferred from use (tinf): HySprData_DrawEvaluatedEx:arg2 */
 #define S80396A64_p2_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -111,12 +111,12 @@ void fn_8039316C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
 
 s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void fn_80395B20(f32 *arg0, f32 *arg1);
+void IzVec2_TransformAffine(f32 *arg0, f32 *arg1);
 
 typedef union { u32 u; f32 f; } SwapWord5B64;
 static inline f32 SwapF32_5B64(f32 v) { SwapWord5B64 cv; f32 in; u32 out; in = v; out = __lwbrx(&in, 0); cv.u = out; return cv.f; }
 
-void fn_80395B64(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) { S80395B64_p1 *obj1 = arg1;
+void HySprData_DrawQuads(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) { S80395B64_p1 *obj1 = arg1;
     
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -222,10 +222,10 @@ void fn_80395B64(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32 arg4, s
         vt[2].x = vt[3].x = (f32)anim->f18 - (f32)anim->f1C;
         vt[0].y = vt[2].y = (f32)-anim->f1E;
         vt[1].y = vt[3].y = (f32)anim->f1A - (f32)anim->f1E;
-        fn_80395B20((f32 *)&vt[0], (f32 *)node);
-        fn_80395B20((f32 *)&vt[1], (f32 *)node);
-        fn_80395B20((f32 *)&vt[2], (f32 *)node);
-        fn_80395B20((f32 *)&vt[3], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[0], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[1], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[2], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[3], (f32 *)node);
         seq = node->f98;
         frame = anim->f14;
         uv = *(f32 **)(frame + seq->f1C * 8 + 4);
@@ -270,7 +270,7 @@ void fn_80395B64(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32 arg4, s
     }
 }
 
-void fn_80396190(void *p0, S80395B64_p1 *arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, f32 z) { S80395B64_p1 *obj1 = arg1;
+void HySprData_DrawQuadsEx(void *p0, S80395B64_p1 *arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, f32 z) { S80395B64_p1 *obj1 = arg1;
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
     f32 s[4];
@@ -378,10 +378,10 @@ void fn_80396190(void *p0, S80395B64_p1 *arg1, s32 p2, s32 p3, s32 p4, s32 p5, s
         vt[2].x = vt[3].x = (f32)anim->f18 - (f32)anim->f1C;
         vt[0].y = vt[2].y = (f32)-anim->f1E;
         vt[1].y = vt[3].y = (f32)anim->f1A - (f32)anim->f1E;
-        fn_80395B20((f32 *)&vt[0], (f32 *)node);
-        fn_80395B20((f32 *)&vt[1], (f32 *)node);
-        fn_80395B20((f32 *)&vt[2], (f32 *)node);
-        fn_80395B20((f32 *)&vt[3], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[0], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[1], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[2], (f32 *)node);
+        IzVec2_TransformAffine((f32 *)&vt[3], (f32 *)node);
         uv = *(f32 **)(anim->f14 + (node->f98)->f1C * 8 + 4);
         r[0] = SwapF32_5B64(uv[0]);
         r[2] = SwapF32_5B64(uv[2]);
@@ -428,12 +428,12 @@ typedef struct V_fn_803967D4_arg1 {
     u8 p0[0x1C];
     u8 * f1C;
 } V_fn_803967D4_arg1;
-void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
-    s32 fn_80382DEC(u32);
-    void fn_80382E20(s32);
-    void fn_8039722C(s32, s32, void *, f32);
-    void fn_80397450(s32, s32, s32, s32, s32, s32);
-    void fn_80395B64(void *, S80395B64_p1 *, s32, s32, s32, s32, f32);
+void HySprData_DrawAnim(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
+    s32 HyStackAlloc(u32);
+    void HyStackFree(s32);
+    void HySprData_EvalTracks(s32, s32, void *, f32);
+    void HySprData_BuildXforms(s32, s32, s32, s32, s32, s32);
+    void HySprData_DrawQuads(void *, S80395B64_p1 *, s32, s32, s32, s32, f32);
     T_fn_803967D4_entry *entry;
     S803967D4_p *p;
     s32 a;
@@ -445,23 +445,23 @@ void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f
     entry = (T_fn_803967D4_entry *)(self->f1C + (arg2 << 5));
     p = entry->f14;
     count = p->f8;
-    a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
-    b = fn_80382DEC((u32) ((count << 2) + 0xF) >> 4);
-    c = fn_80382DEC((u32) ((count << 6) + 0xF) >> 4);
-    fn_8039722C(c, b, entry, farg0);
-    fn_80397450(a, c, p->f20, b, count, arg3);
-    fn_80395B64(arg0, (S80395B64_p1 *)arg1, a, b, p->f28, count, farg1);
-    fn_80382E20(c);
-    fn_80382E20(b);
-    fn_80382E20(a);
+    a = HyStackAlloc((u32) (count * 0xA0 + 0xF) >> 4);
+    b = HyStackAlloc((u32) ((count << 2) + 0xF) >> 4);
+    c = HyStackAlloc((u32) ((count << 6) + 0xF) >> 4);
+    HySprData_EvalTracks(c, b, entry, farg0);
+    HySprData_BuildXforms(a, c, p->f20, b, count, arg3);
+    HySprData_DrawQuads(arg0, (S80395B64_p1 *)arg1, a, b, p->f28, count, farg1);
+    HyStackFree(c);
+    HyStackFree(b);
+    HyStackFree(a);
 }
 
-void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
-    s32 fn_80382DEC(u32);
-    void fn_80382E20(s32);
-    void fn_8039722C(s32, s32, void *, f32);
-    void fn_80397450(s32, s32, s32, s32, s32, s32);
-    void fn_80396190(void *, S80395B64_p1 *, s32, s32, s32, s32, s32, f32);
+void HySprData_DrawAnimEx(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
+    s32 HyStackAlloc(u32);
+    void HyStackFree(s32);
+    void HySprData_EvalTracks(s32, s32, void *, f32);
+    void HySprData_BuildXforms(s32, s32, s32, s32, s32, s32);
+    void HySprData_DrawQuadsEx(void *, S80395B64_p1 *, s32, s32, s32, s32, s32, f32);
     T_fn_803967D4_entry *entry;
     S803967D4_p *p;
     s32 a;
@@ -473,20 +473,20 @@ void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f3
     entry = (T_fn_803967D4_entry *)(self->f1C + (arg2 << 5));
     p = entry->f14;
     count = p->f8;
-    a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
-    b = fn_80382DEC((u32) ((count << 2) + 0xF) >> 4);
-    c = fn_80382DEC((u32) ((count << 6) + 0xF) >> 4);
-    fn_8039722C(c, b, entry, farg0);
-    fn_80397450(a, c, p->f20, b, count, arg3);
-    fn_80396190(arg0, (S80395B64_p1 *)arg1, a, b, p->f28, count, arg4, farg1);
-    fn_80382E20(c);
-    fn_80382E20(b);
-    fn_80382E20(a);
+    a = HyStackAlloc((u32) (count * 0xA0 + 0xF) >> 4);
+    b = HyStackAlloc((u32) ((count << 2) + 0xF) >> 4);
+    c = HyStackAlloc((u32) ((count << 6) + 0xF) >> 4);
+    HySprData_EvalTracks(c, b, entry, farg0);
+    HySprData_BuildXforms(a, c, p->f20, b, count, arg3);
+    HySprData_DrawQuadsEx(arg0, (S80395B64_p1 *)arg1, a, b, p->f28, count, arg4, farg1);
+    HyStackFree(c);
+    HyStackFree(b);
+    HyStackFree(a);
 }
 
-void fn_803969DC(S803969DC *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
-    void fn_8039722C(s32, s32, void *, f32);
-    void fn_80397450(s32, s32, s32, s32, s32, s32);
+void HySprData_EvalAnim(S803969DC *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
+    void HySprData_EvalTracks(s32, s32, void *, f32);
+    void HySprData_BuildXforms(s32, s32, s32, s32, s32, s32);
     T_fn_803969DC_entry *entry;
     S803969DC_p *p;
     s32 count;
@@ -495,8 +495,8 @@ void fn_803969DC(S803969DC *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 far
     entry = (T_fn_803969DC_entry *)(self->f1C + (arg2 << 5));
     p = entry->f14;
     count = p->f8;
-    fn_8039722C(arg0->fC, arg0->f10, entry, farg0);
-    fn_80397450(arg0->f8, arg0->fC, p->f20, arg0->f10, count, arg3);
+    HySprData_EvalTracks(arg0->fC, arg0->f10, entry, farg0);
+    HySprData_BuildXforms(arg0->f8, arg0->fC, p->f20, arg0->f10, count, arg3);
     arg0->f14 = arg2;
     arg0->f18 = farg0;
     arg0->f4 = count;
@@ -514,21 +514,21 @@ typedef struct V_fn_80396A64_arg1__f1C_arg2__f14_5__f14 {
     u8 p0[0x28];
     s32 f28;
 } V_fn_80396A64_arg1__f1C_arg2__f14_5__f14;
-void fn_80396A64(void *arg0, void **arg1,S80396A64_p2 *arg2, f32 farg0) {
-    void fn_80395B64(void *, S80395B64_p1 *, s32, s32, s32, s32, f32);
+void HySprData_DrawEvaluated(void *arg0, void **arg1,S80396A64_p2 *arg2, f32 farg0) {
+    void HySprData_DrawQuads(void *, S80395B64_p1 *, s32, s32, s32, s32, f32);
     V_fn_80396A64_arg1 *self = (V_fn_80396A64_arg1 *)*arg1;
-    fn_80395B64(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(self->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, farg0);
+    HySprData_DrawQuads(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(self->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, farg0);
 }
 
-void fn_80396A94(void *arg0, void **arg1,S80396A64_p2 *arg2, s32 arg3, f32 farg0) {
-    void fn_80396190(void *, S80395B64_p1 *, s32, s32, s32, s32, s32, f32);
+void HySprData_DrawEvaluatedEx(void *arg0, void **arg1,S80396A64_p2 *arg2, s32 arg3, f32 farg0) {
+    void HySprData_DrawQuadsEx(void *, S80395B64_p1 *, s32, s32, s32, s32, s32, f32);
     V_fn_80396A64_arg1 *self = (V_fn_80396A64_arg1 *)*arg1;
-    fn_80396190(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(self->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, arg3, farg0);
+    HySprData_DrawQuadsEx(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(self->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, arg3, farg0);
 }
 
-void fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time);
+void HySprData_EvalTracks(s32 arg0, s32 arg1, void *obj, f32 time);
 
-void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void HySprData_BuildXforms(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 extern u8 b0[0x400];
 extern u8 b1[0x80];
@@ -540,5 +540,5 @@ extern u8 b6[0x378];
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];

@@ -1,6 +1,6 @@
 /* Functions from 0x803750B8 to 0x80375B94, a part of text_80373770.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj804395E4.h"
+#include "cls/IzFileBase.h"
 #include "cpp/Obj803DF4E0.hpp"
 
 typedef struct Str803D9E58 {
@@ -21,7 +21,7 @@ typedef struct Obj804393A0_f24 Obj804393A0_f24;
     u8 f40[4]; /* the read buffer */
 struct Obj804393A0_f24 { Obj804393A0_f24_MEMBERS };
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK IzWarning(void *, ...);
 
 ;
 ;
@@ -61,16 +61,16 @@ struct ObjVt18 : ObjBase {
 };
 s32 fn_8037C364(void *arg0);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-extern u8 lbl_80439320[];
+extern u8 HyTexCapture_vtbl[];
 
-void *fn_803750B8(Obj804393A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8037A490(void *arg0, s32 arg1, s32 arg2);
-    extern void * lbl_804393A0[];
+void *IzAdxFile_ctor(IzAdxFile *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *IzFileBase_ctor(void *arg0, s32 arg1, s32 arg2);
+    extern void * IzAdxFile_vtbl[];
 
-    fn_8037A490(arg0, arg1, arg2);
-    arg0->f10 = lbl_804393A0;
+    IzFileBase_ctor(arg0, arg1, arg2);
+    arg0->f10 = IzAdxFile_vtbl;
     arg0->f88 = 0;
     arg0->f84 = 1;
     arg0->f8C = 0;
@@ -84,12 +84,12 @@ void *fn_803750B8(Obj804393A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void *fn_80375144(Obj804393A0 *arg0, Obj804393A0_f8C *arg1, s32 arg2) {
-    void *fn_8037A490(void *arg0, s32 arg1, s32 arg2);
-    extern void * lbl_804393A0[];
+void *IzAdxFile_ctor2(IzAdxFile *arg0, Obj804393A0_f8C *arg1, s32 arg2) {
+    void *IzFileBase_ctor(void *arg0, s32 arg1, s32 arg2);
+    extern void * IzAdxFile_vtbl[];
 
-    fn_8037A490(arg0, arg1->f18, arg1->f1C);
-    arg0->f10 = lbl_804393A0;
+    IzFileBase_ctor(arg0, arg1->f18, arg1->f1C);
+    arg0->f10 = IzAdxFile_vtbl;
     arg0->f88 = 0;
     arg0->f84 = 1;
     arg0->f94 = arg2;
@@ -104,26 +104,26 @@ void *fn_80375144(Obj804393A0 *arg0, Obj804393A0_f8C *arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_803751E4(Obj804393A0 *arg0, s32 arg1) {
-    M2C_UNK fn_8037A5AC(void *, s32);
-    M2C_UNK fn_8000D810(void *);
-    s32 fn_80375250(Obj804393A0 *arg0, void *unused1);
-    extern void * lbl_804393A0[];
+void *IzAdxFile_dtor(IzAdxFile *arg0, s32 arg1) {
+    M2C_UNK IzFileBase_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
+    s32 IzAdxFile_Close(IzAdxFile *arg0, void *unused1);
+    extern void * IzAdxFile_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_804393A0;
-        fn_80375250(arg0, lbl_804393A0);
-        fn_8037A5AC(arg0, 0);
+        arg0->f10 = IzAdxFile_vtbl;
+        IzAdxFile_Close(arg0, IzAdxFile_vtbl);
+        IzFileBase_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_80375250(Obj804393A0 *arg0, void *unused1);
+s32 IzAdxFile_Close(IzAdxFile *arg0, void *unused1);
 
-s32 fn_80375250(Obj804393A0 *arg0, void *unused1) {
+s32 IzAdxFile_Close(IzAdxFile *arg0, void *unused1) {
     M2C_UNK ADXF_Close(s32);
     void fn_80375EC0(void);
     s32 handle;
@@ -140,7 +140,7 @@ s32 fn_80375250(Obj804393A0 *arg0, void *unused1) {
     return 0;
 }
 
-s32 fn_803752B0(Obj804393A0 *arg0) {
+s32 IzAdxFile_Open(IzAdxFile *arg0) {
 s32 ADXF_Open(s32,s32);
 s32 fn_8022B43C(s32);
 s32 ADXF_OpenAfs(s32,s32);
@@ -150,36 +150,36 @@ void fn_80375EB0(void);
 void fn_80375EC0(void);
 s32 fn_80375ED8(void);
 s32 fn_80375EE0(void);
-s32 fn_8037AA3C(void*,s32);
+s32 IzFileBase_Fail(void*,s32);
 Obj804393A0_f8C *p;
 u32 t;
 switch(arg0->f38) {
-default: return fn_8037AA3C(arg0,1);
+default: return IzFileBase_Fail(arg0,1);
 case 0:
 p=arg0->f8C;
-if(p) { if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10); }
+if(p) { if(!(p->f4&0x20000000)) return IzFileBase_Fail(arg0,10); }
 else if(arg0->f88) return 1;
 arg0->f38++;
 case 1:
 t=fn_80375EE0();
-if((u32)fn_80375EA0()<=t) return fn_8037AA3C(arg0,10);
+if((u32)fn_80375EA0()<=t) return IzFileBase_Fail(arg0,10);
 t=fn_80375ED8()+fn_80375EE0();
 if((u32)fn_80375EA0()>t) { fn_80375EB0(); arg0->f38++; }
 else { fn_8037C364(((void*)arg0->f30)); return 0; }
 case 2:
 if(arg0->f8C) {
-if(arg0->f94==-1) { fn_80375EC0(); return fn_8037AA3C(arg0,10); }
+if(arg0->f94==-1) { fn_80375EC0(); return IzFileBase_Fail(arg0,10); }
 arg0->f88=ADXF_OpenAfs(arg0->f90,arg0->f94);
 } else {
 arg0->f88=ADXF_Open(arg0->f20,arg0->f98);
-if(!arg0->f88) { fn_80375EC0(); return fn_8037AA3C(arg0,10); }
+if(!arg0->f88) { fn_80375EC0(); return IzFileBase_Fail(arg0,10); }
 }
 arg0->f38++;
 case 3:
 if(!fn_8022B43C(arg0->f88)) {
 if(ADXF_GetStat(arg0->f88)==4) {
 fn_80375EC0();
-return fn_8037AA3C(arg0,10);
+return IzFileBase_Fail(arg0,10);
 }
 return 0;
 }
@@ -192,19 +192,19 @@ s32 fn_80375474(void) {
     return 1;
 }
 
-s32 fn_8037547C(Obj804393A0 *arg0) {
-    s32 fn_8037AA3C(void *, s32);
+s32 IzAdxFile_GetSize(IzAdxFile *arg0) {
+    s32 IzFileBase_Fail(void *, s32);
     s32 ADXF_GetFsizeSct(s32);
     Obj804393A0_f8C *p;
     s32 size;
 
     switch (arg0->f38) {
     default:
-        return fn_8037AA3C(arg0, 1);
+        return IzFileBase_Fail(arg0, 1);
     case 0:
         p = arg0->f8C;
         if (p != NULL && !(((s32)p->f4) & 0x20000000)) {
-            return fn_8037AA3C(arg0, 0xA);
+            return IzFileBase_Fail(arg0, 0xA);
         }
         if (arg0->f28 >= 0) {
             return 1;
@@ -214,31 +214,31 @@ s32 fn_8037547C(Obj804393A0 *arg0) {
         size = ADXF_GetFsizeSct(arg0->f88) << 11;
         arg0->f28 = size;
         if (size < 0) {
-            return fn_8037AA3C(arg0, 0xB);
+            return IzFileBase_Fail(arg0, 0xB);
         }
         return 1;
     }
 }
 
-s32 fn_80375530(Obj804393A0 *arg0) {
-    s32 fn_8037AA3C(void *, s32);
-    M2C_UNK fn_80379EB8(void *, ...);
+s32 IzAdxFile_Seek(IzAdxFile *arg0) {
+    s32 IzFileBase_Fail(void *, s32);
+    M2C_UNK IzWarning(void *, ...);
     M2C_UNK ADXF_Seek(s32, u32, s32);
     extern const Str803D9E58 lbl_803D9E58;
     Obj804393A0_f8C *p;
 
     switch (arg0->f38) {
     default:
-        return fn_8037AA3C(arg0, 1);
+        return IzFileBase_Fail(arg0, 1);
     case 0:
         p = arg0->f8C;
         if (p != NULL) {
             if (!(((s32)p->f4) & 0x20000000)) {
-                return fn_8037AA3C(arg0, 0xA);
+                return IzFileBase_Fail(arg0, 0xA);
             }
         } else {
             if (arg0->f50 & 0x7FF) {
-                fn_80379EB8((u8 *)lbl_803D9E58.s0);
+                IzWarning((u8 *)lbl_803D9E58.s0);
             }
             ADXF_Seek(arg0->f88, (u32)(arg0->f50 + 0x7FF) >> 11, 0);
         }
@@ -248,32 +248,32 @@ s32 fn_80375530(Obj804393A0 *arg0) {
     }
 }
 
-s32 fn_803755E0(Obj804393A0 *arg0) {
-s32 fn_8037AA3C(void *,s32);
-M2C_UNK fn_80379EB8(void *,...);
+s32 IzAdxFile_Read(IzAdxFile *arg0) {
+s32 IzFileBase_Fail(void *,s32);
+M2C_UNK IzWarning(void *,...);
 void fn_8022BEFC(s32,u32,s32);
 s32 ADXF_GetStat(s32);
 extern const Str803D9E58 lbl_803D9E58;
 Obj804393A0_f8C *p;
 switch(arg0->f38) {
-default: return fn_8037AA3C(arg0,1);
+default: return IzFileBase_Fail(arg0,1);
 case 0:
 p=arg0->f8C;
 arg0->f84=2;
 if(p) {
-if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10);
+if(!(p->f4&0x20000000)) return IzFileBase_Fail(arg0,10);
 } else {
-if(((u32)arg0->f54)&0x7FF) fn_80379EB8((u8 *)lbl_803D9E58.s41);
+if(((u32)arg0->f54)&0x7FF) IzWarning((u8 *)lbl_803D9E58.s41);
 fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
 case 1:
 switch(ADXF_GetStat(arg0->f88)) {
-default: arg0->f84=-1; return fn_8037AA3C(arg0,12);
+default: arg0->f84=-1; return IzFileBase_Fail(arg0,12);
 case 1: arg0->f84=1; return 1;
 case 2: arg0->f84=2; return 0;
 case 3: arg0->f84=3; return 1;
-case 4: arg0->f84=4; return fn_8037AA3C(arg0,12);
+case 4: arg0->f84=4; return IzFileBase_Fail(arg0,12);
 }
 }
 }
@@ -282,24 +282,24 @@ s32 fn_8037571C(void) {
     return 1;
 }
 
-s32 fn_80375724(Obj804393A0 *arg0) {
-s32 fn_8037AA3C(void *,s32);
+s32 IzAdxFile_ReadStream(IzAdxFile *arg0) {
+s32 IzFileBase_Fail(void *,s32);
 void fn_8022BEFC(s32,u32,s32);
 s32 ADXF_GetStat(s32);
-s32 fn_8037A088(void *);
-s32 fn_80379FB4(void *,u8 *,u32);
+s32 IzRingBuffer_GetUsed(void *);
+s32 IzRingBuffer_Read(void *,u8 *,u32);
 Obj804393A0_f24 *p=(Obj804393A0_f24 *)arg0->f24;
 Obj804393A0_f8C *child;
 u32 size;
 switch(arg0->f38) {
-default: return fn_8037AA3C(arg0,1);
+default: return IzFileBase_Fail(arg0,1);
 case 0:
 child=arg0->f8C;
-if(child && !(child->f4&0x20000000)) return fn_8037AA3C(arg0,10);
+if(child && !(child->f4&0x20000000)) return IzFileBase_Fail(arg0,10);
 arg0->f84=2;
 arg0->f38=0;
 if(((s32)p->f0)==0) return 1;
-size=fn_8037A088(p->fC);
+size=IzRingBuffer_GetUsed(p->fC);
 if(size==0) break;
 if(size>p->f8) size=p->f8;
 if(size>p->f0) size=p->f0;
@@ -309,19 +309,19 @@ fn_8022BEFC(arg0->f88,(size+0x7FF)>>11,(s32)p->f40);
 arg0->f38++;
 case 1:
 switch(ADXF_GetStat(arg0->f88)) {
-default: arg0->f84=-1; return fn_8037AA3C(arg0,12);
+default: arg0->f84=-1; return IzFileBase_Fail(arg0,12);
 case 1: arg0->f84=1; return 1;
 case 2: arg0->f84=2; return 0;
 case 3: arg0->f84=3;
-fn_80379FB4(p->fC,p->f40,((s32)p->f4));
+IzRingBuffer_Read(p->fC,p->f40,((s32)p->f4));
 arg0->f38=0; break;
-case 4: arg0->f84=4; return fn_8037AA3C(arg0,12);
+case 4: arg0->f84=4; return IzFileBase_Fail(arg0,12);
 }
 }
 return 0;
 }
 
-s32 fn_803758C0(Obj804393A0 *arg0) {
+s32 IzAdxFile_OpenSync(IzAdxFile *arg0) {
 s32 ADXF_Open(s32,s32);
 s32 fn_8022B43C(s32);
 s32 ADXF_OpenAfs(s32,s32);
@@ -329,29 +329,29 @@ s32 ADXF_GetStat(s32);
 M2C_UNK fn_80248F78(void);
 M2C_UNK fn_80248F7C(void);
 void fn_80375EC0(void);
-s32 fn_8037AA3C(void*,s32);
+s32 IzFileBase_Fail(void*,s32);
 Obj804393A0_f8C *p;
 switch(arg0->f38) {
-default: return fn_8037AA3C(arg0,1);
+default: return IzFileBase_Fail(arg0,1);
 case 0:
 p=arg0->f8C;
-if(p) { if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10); }
+if(p) { if(!(p->f4&0x20000000)) return IzFileBase_Fail(arg0,10); }
 else if(arg0->f88) return 1;
 arg0->f38++;
 case 1:
 if(arg0->f8C) {
-if(arg0->f94==-1) return fn_8037AA3C(arg0,10);
+if(arg0->f94==-1) return IzFileBase_Fail(arg0,10);
 arg0->f88=ADXF_OpenAfs(arg0->f90,arg0->f94);
 } else {
 arg0->f88=ADXF_Open(arg0->f20,0);
-if(!arg0->f88) return fn_8037AA3C(arg0,10);
+if(!arg0->f88) return IzFileBase_Fail(arg0,10);
 }
 arg0->f38++;
 case 2:
 if(!fn_8022B43C(arg0->f88)) {
 if(ADXF_GetStat(arg0->f88)==4) {
 fn_80375EC0();
-return fn_8037AA3C(arg0,10);
+return IzFileBase_Fail(arg0,10);
 }
 return 0;
 }
@@ -373,9 +373,9 @@ void fn_80375A28(Obj804395E4V *arg0) {
     arg0->slot8();
 }
 
-s32 fn_80375A38(Obj804393A0 *arg0) {
-s32 fn_8037AA3C(void *,s32);
-M2C_UNK fn_80379EB8(void *,...);
+s32 IzAdxFile_ReadSync(IzAdxFile *arg0) {
+s32 IzFileBase_Fail(void *,s32);
+M2C_UNK IzWarning(void *,...);
 void fn_8022BEFC(s32,u32,s32);
 s32 ADXF_GetStat(s32);
 M2C_UNK fn_80248F78();
@@ -384,24 +384,24 @@ extern const Str803D9E58 lbl_803D9E58;
 Obj804393A0_f8C *p;
 s32 ret=0;
 switch(arg0->f38) {
-default: return fn_8037AA3C(arg0,1);
+default: return IzFileBase_Fail(arg0,1);
 case 0:
 p=arg0->f8C;
 arg0->f84=2;
 if(p) {
-if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10);
+if(!(p->f4&0x20000000)) return IzFileBase_Fail(arg0,10);
 } else {
-if(((u32)arg0->f54)&0x7FF) fn_80379EB8((u8 *)lbl_803D9E58.s41);
+if(((u32)arg0->f54)&0x7FF) IzWarning((u8 *)lbl_803D9E58.s41);
 fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
 case 1:
 switch(ADXF_GetStat(arg0->f88)) {
-default: arg0->f84=-1; return fn_8037AA3C(arg0,12);
+default: arg0->f84=-1; return IzFileBase_Fail(arg0,12);
 case 1: arg0->f84=1; ret=1; break;
 case 2: arg0->f84=2; break;
 case 3: arg0->f84=3; ret=1; break;
-case 4: arg0->f84=4; return fn_8037AA3C(arg0,12);
+case 4: arg0->f84=4; return IzFileBase_Fail(arg0,12);
 }
 }
 fn_80248F78();
@@ -423,24 +423,24 @@ s32 fn_80375ED8(void);
 
 s32 fn_80375EE0(void);
 
-s32 fn_80379FB4(void *arg0, u8 *arg1, u32 arg2);
+s32 IzRingBuffer_Read(void *arg0, u8 *arg1, u32 arg2);
 
-s32 fn_8037A088(void *arg0);
+s32 IzRingBuffer_GetUsed(void *arg0);
 
-void * fn_8037A490(void *arg0, s32 arg1, s32 arg2);
-M2C_UNK fn_8037A5AC(void *arg0, s32 arg1);
+void * IzFileBase_ctor(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK IzFileBase_dtor(void *arg0, s32 arg1);
 
-s32 fn_8037AA3C(void *arg0, s32 arg1);
+s32 IzFileBase_Fail(void *arg0, s32 arg1);
 
 #pragma push
 
 #pragma pop
 
-void *lbl_804393A0[18] = {
-    0, 0, &fn_803751E4, &fn_80375250,
-    &fn_803752B0, &fn_80375474, &fn_8037547C, &fn_803755E0,
-    &fn_8037571C, &fn_80375724, &fn_80375530, &fn_803758C0,
-    &fn_80375A10, &fn_80375A18, &fn_80375A38, &fn_80375B8C,
+void *IzAdxFile_vtbl[18] = {
+    0, 0, &IzAdxFile_dtor, &IzAdxFile_Close,
+    &IzAdxFile_Open, &fn_80375474, &IzAdxFile_GetSize, &IzAdxFile_Read,
+    &fn_8037571C, &IzAdxFile_ReadStream, &IzAdxFile_Seek, &IzAdxFile_OpenSync,
+    &fn_80375A10, &fn_80375A18, &IzAdxFile_ReadSync, &fn_80375B8C,
     &fn_80375A28, 0
 };
 

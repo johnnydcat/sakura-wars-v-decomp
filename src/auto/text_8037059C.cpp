@@ -1,20 +1,20 @@
 /* Functions from 0x8037059C to 0x803709B8, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 #include "cpp/Obj803DF4E0.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80370814: first parameter of fn_80370814 */
+/* S80370814: first parameter of HyTexCapture_Update */
 #define S80370814_MEMBERS \
     u8 p0[0x18]; \
     struct S80370814 *f18; \
     u8 p1C[0xC]; \
     struct T_fn_8037074C_child *f28;
 typedef struct S80370814 { S80370814_MEMBERS } S80370814;
-/* Obj80439320: vtable lbl_80439320 (auto/text_8037059C.c); ctor/dtor fn_803705F4, fn_8037074C; alloc size 0x34; base Obj803DF4E0 */
-typedef struct Obj80439320 {
+/* HyTexCapture: vtable HyTexCapture_vtbl (auto/text_8037059C.c); ctor/dtor HyTexCapture_ctor, HyTexCapture_dtor; alloc size 0x34; base Obj803DF4E0 */
+typedef struct HyTexCapture {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -47,13 +47,13 @@ typedef struct Obj80439320 {
     s32 f74;
     s32 f78;
     s32 f7C;
-} Obj80439320;
+} HyTexCapture;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80439320_f18 Obj80439320_f18;
 typedef struct T_fn_8037074C_child T_fn_8037074C_child;
 #define Obj80439320_f18_MEMBERS \
     u8 p0[0x14]; \
-    struct Obj80439320 *f14;
+    struct HyTexCapture *f14;
 struct Obj80439320_f18 { Obj80439320_f18_MEMBERS };
 #define T_fn_8037074C_child_MEMBERS \
     u8 p0[0x3C]; \
@@ -92,48 +92,48 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-M2C_UNK fn_8036A57C(s32, s32);
+M2C_UNK HyError(s32, s32);
 
-void fn_8037D0E8(s32, s32);
-void *fn_8000D760(s32);
-void fn_80370960(void *);
-M2C_UNK fn_8000D810(void *);
+void IzFree(s32, s32);
+void *GnkNew(s32);
+void HyTexCapture_Unlink(void *);
+M2C_UNK GnkDelete(void *);
 
-void fn_8037059C(void) {
-    extern s32 lbl_80570A18;
-    lbl_80570A18 = 0;
+void HyTexCapture_InitSystem(void) {
+    extern s32 gHyTexCaptureList;
+    gHyTexCaptureList = 0;
 }
 
-void fn_803705A8(void) {
-    extern s32 lbl_80570A18;
-    lbl_80570A18 = 0;
+void HyTexCapture_ExitSystem(void) {
+    extern s32 gHyTexCaptureList;
+    gHyTexCaptureList = 0;
 }
 
-void fn_803705B4(void) {
-    M2C_UNK fn_80370814(S80370814 *);
-    extern s32 lbl_80570A18;
+void HyTexCapture_UpdateAll(void) {
+    M2C_UNK HyTexCapture_Update(S80370814 *);
+    extern s32 gHyTexCaptureList;
     S80370814 *var_r31;
 
-    var_r31 = (S80370814 *)lbl_80570A18;
+    var_r31 = (S80370814 *)gHyTexCaptureList;
     while (var_r31 != NULL) {
-        fn_80370814(var_r31);
+        HyTexCapture_Update(var_r31);
         var_r31 = var_r31->f18;
     }
 }
 
-void *fn_80370CB8(void *, s32);
-s32 fn_803A0718(void *);
-void fn_80370928(Obj80439320 *);
-extern void * lbl_80439320[];
-void *fn_803705F4(Obj80439320 *arg0, s32 arg1, s32 arg2) {
-    Obj80439330 *obj;
+void *HyTexSurface_ctor3(void *, s32);
+s32 IzHtsf_CalcSize(void *);
+void HyTexCapture_Link(HyTexCapture *);
+extern void * HyTexCapture_vtbl[];
+void *HyTexCapture_ctor(HyTexCapture *arg0, s32 arg1, s32 arg2) {
+    HyTexSurface *obj;
     s32 ret;
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80439320;
+    arg0->f10 = HyTexCapture_vtbl;
     arg0->f18 = 0;
     arg0->f14 = 0;
     arg0->f20 = 0;
@@ -141,90 +141,90 @@ void *fn_803705F4(Obj80439320 *arg0, s32 arg1, s32 arg2) {
     arg0->f30 = arg2;
     arg0->f1C = 0;
     arg0->f2C = (void *)(1);
-    obj = (Obj80439330 *)fn_8000D760(0x40);
+    obj = (HyTexSurface *)GnkNew(0x40);
     if (obj != NULL) {
-        obj = (Obj80439330 *)fn_80370CB8(obj, arg1);
+        obj = (HyTexSurface *)HyTexSurface_ctor3(obj, arg1);
     }
     arg0->f28 = (Obj804395E4V *)((s32)(obj));
     if (obj == NULL) {
-        fn_8036A57C(3, 0x74);
+        HyError(3, 0x74);
         arg0->f4 |= 0x40000000;
         return arg0;
     }
     if (obj->f4 & 0x40000000) {
-        fn_8036A57C(3, 0x74);
+        HyError(3, 0x74);
         arg0->f4 |= 0x40000000;
         return arg0;
     }
-    ret = fn_803A0718(((u8 *)obj->f3C) + 0x68);
+    ret = IzHtsf_CalcSize(((u8 *)obj->f3C) + 0x68);
     arg0->f24 = ret;
     if (ret == 0) {
-        fn_8036A57C(3, 0x75);
+        HyError(3, 0x75);
         arg0->f4 |= 0x40000000;
         arg0->f28->slot3();
         arg0->f28 = 0;
         return arg0;
     }
-    fn_80370928(arg0);
+    HyTexCapture_Link(arg0);
     arg0->f4 |= 0x80000000;
     return arg0;
 }
-void *fn_8037074C(Obj80439320 *arg0, s32 arg1) {
-    extern void * lbl_80439320[];
-    extern u8 lbl_803DF4E0[];
+void *HyTexCapture_dtor(HyTexCapture *arg0, s32 arg1) {
+    extern void * HyTexCapture_vtbl[];
+    extern u8 IzBase_vtbl[];
     Obj804395E4V *child;
 
     if (arg0 != NULL) {
         child = arg0->f28;
-        arg0->f10 = lbl_80439320;
+        arg0->f10 = HyTexCapture_vtbl;
         if (child != NULL) {
             child->slot3();
             arg0->f28 = 0;
         }
         if (arg0->f20 != 0) {
-            fn_8037D0E8(arg0->f20, 0);
+            IzFree(arg0->f20, 0);
             arg0->f20 = 0;
         }
-        fn_80370960(arg0);
+        HyTexCapture_Unlink(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_8037CF7C(s32,s32);
-M2C_UNK fn_8037D2CC(s32,s32,s32);
-s32 fn_803A05B4(void *,void *);
-M2C_UNK fn_80370814(S80370814 *arg0) {
+void *IzMalloc(s32,s32);
+M2C_UNK IzHeap_Alloc(s32,s32,s32);
+s32 IzHtsf_Build(void *,void *);
+M2C_UNK HyTexCapture_Update(S80370814 *arg0) {
 Load70814 *self=(Load70814*)arg0;
 void *buffer;
 u32 flags=self->flags;
 if((flags&0x40000000) || (flags&0x20000000)) return;
 {
 if(--self->timer<=0) {
-fn_80370960(arg0);
+HyTexCapture_Unlink(arg0);
 self->flags&=0x7FFFFFFF;
 if(self->heap==0) {
-buffer=fn_8037CF7C(self->size,0);
+buffer=IzMalloc(self->size,0);
 self->buffer=buffer;
 } else {
-buffer=(void*)fn_8037D2CC(self->heap,self->size,0);
+buffer=(void*)IzHeap_Alloc(self->heap,self->size,0);
 self->buffer=buffer;
 }
 if(self->buffer==0) {
-fn_8036A57C(3,0x73);
+HyError(3,0x73);
 self->flags|=0x40000000;
 return;
 }
-if(fn_803A05B4(self->buffer,(char*)arg0->f28->f3C+0x68)) {
+if(IzHtsf_Build(self->buffer,(char*)arg0->f28->f3C+0x68)) {
 self->flags|=0x20000000;
 } else {
-fn_8036A57C(3,0x76);
+HyError(3,0x76);
 self->flags|=0x40000000;
 }
 ((Obj804395E4V *)arg0->f28)->slot3();
@@ -233,24 +233,24 @@ arg0->f28=(T_fn_8037074C_child *)NULL;
 }
 }
 
-void fn_80370928(Obj80439320 *arg0) {
-    extern s32 lbl_80570A18;
+void HyTexCapture_Link(HyTexCapture *arg0) {
+    extern s32 gHyTexCaptureList;
     Obj80439320_f18 *temp_r4;
 
     if (arg0->f1C == 0) {
         arg0->f1C = 1;
         arg0->f14 = NULL;
-        temp_r4 = (Obj80439320_f18 *)lbl_80570A18;
+        temp_r4 = (Obj80439320_f18 *)gHyTexCaptureList;
         arg0->f18 = temp_r4;
         if (temp_r4 != NULL) {
             temp_r4->f14 = arg0;
         }
-        lbl_80570A18 = (s32) arg0;
+        gHyTexCaptureList = (s32) arg0;
     }
 }
 
-void fn_80370960(void *arg0) {
-    extern s32 lbl_80570A18;
+void HyTexCapture_Unlink(void *arg0) {
+    extern s32 gHyTexCaptureList;
     typedef struct Node {
         u8 pad[0x14];
         struct Node *prev;
@@ -264,7 +264,7 @@ void fn_80370960(void *arg0) {
         if (self->prev != NULL) {
             self->prev->next = self->next;
         } else {
-            lbl_80570A18 = (s32) self->next;
+            gHyTexCaptureList = (s32) self->next;
         }
         if (self->next != NULL) {
             self->next->prev = self->prev;
@@ -274,11 +274,11 @@ void fn_80370960(void *arg0) {
     }
 }
 
-void *lbl_80439320[4] = {
-    0, 0, &fn_8037074C, 0
+void *HyTexCapture_vtbl[4] = {
+    0, 0, &HyTexCapture_dtor, 0
 };
 
 #pragma force_active on
-s32 lbl_80570A18 = 0;  /* 0x80570A18 */
+s32 gHyTexCaptureList = 0;  /* 0x80570A18 */
 
 } /* extern "C" */

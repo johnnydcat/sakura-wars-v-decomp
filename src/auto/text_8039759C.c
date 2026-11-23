@@ -7,7 +7,7 @@
     s32 f4; \
     s32 f8;
 typedef struct S8039762C { S8039762C_MEMBERS } S8039762C;
-/* S803977B0: first parameter of fn_803977B0, fn_80398058 */
+/* S803977B0: first parameter of HySprData_SwapData, HySprData_GetMaxNodeCount */
 #define S803977B0_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -17,7 +17,7 @@ typedef struct S8039762C { S8039762C_MEMBERS } S8039762C;
     s32 f18; \
     u8 *f1C;
 typedef struct S803977B0 { S803977B0_MEMBERS } S803977B0;
-/* S803980E8: first parameter of fn_803980E8 */
+/* S803980E8: first parameter of HySprData_InitEvalWork */
 #define S803980E8_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -43,7 +43,7 @@ struct S803977B0_f1C { S803977B0_f1C_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct S803977B0_f1C_f14 { S803977B0_f1C_f14_MEMBERS };
-/* T_fn_803977B0_p: the swap cursor of fn_803977B0; it points at file records of several kinds, so the members
+/* T_fn_803977B0_p: the swap cursor of HySprData_SwapData; it points at file records of several kinds, so the members
    overlay the ways each word is read (the load type picks lwz/lfs/lha, which the target's code shows) */
 typedef struct T_fn_803977B0_p {
     union { u32 f0; volatile u32 f0_1; f32 f0_2; volatile s16 f0_3; struct { s16 h0; u16 h2; }; };
@@ -81,8 +81,8 @@ struct T_fn_80398004_p { T_fn_80398004_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-void fn_8039759C(void *arg0, const f32 *arg1) {
-    void fn_8039EB40(void *arg0, const void *arg1);
+void IzMtx_FromAffine2(void *arg0, const f32 *arg1) {
+    void IzMtx_Copy34(void *arg0, const void *arg1);
     extern const f32 lbl_80575A10;
     extern const f32 lbl_80575A14;
     f32 t[16];
@@ -115,7 +115,7 @@ void fn_8039759C(void *arg0, const f32 *arg1) {
     t[13] = h;
     t[14] = zero;
     t[15] = i;
-    fn_8039EB40(arg0, t);
+    IzMtx_Copy34(arg0, t);
 }
 
 void fn_8039762C(S8039762C *arg0) {
@@ -128,12 +128,12 @@ typedef struct T80397640_var_r31 {
     u8 p0[0xC];
     u16 fC;
 } T80397640_var_r31;
-s32 fn_80397640(u32 *arg0, u8 *arg1) {
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
-    void fn_8039AFEC(u8 *, s32);
-    void fn_803977B0();
-    void fn_80382D68(s32, s32);
+s32 HySprData_Bind(u32 *arg0, u8 *arg1) {
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
+    void IzChunk_Relocate(u8 *, s32);
+    void HySprData_SwapData();
+    void HyReportError(s32, s32);
     T80397640_var_r31 *var_r31;
 
     arg0[0] = 0;
@@ -143,23 +143,23 @@ s32 fn_80397640(u32 *arg0, u8 *arg1) {
     arg0[4] = 3;
     arg0[5] = 2;
     arg0[6] = 3;
-    if (fn_8039B1D0((s32 *) arg1) == 0x48535052) {
-        var_r31 = (T80397640_var_r31 *)fn_8039B1D8(arg1);
-        if (fn_8039B1D0((s32 *) var_r31) == 0x4B535052) {
+    if (IzChunk_GetMagic((s32 *) arg1) == 0x48535052) {
+        var_r31 = (T80397640_var_r31 *)IzChunk_GetData(arg1);
+        if (IzChunk_GetMagic((s32 *) var_r31) == 0x4B535052) {
             if (!(var_r31->fC & 0x100)) {
-                fn_8039AFEC(((u8 *)var_r31), 1);
+                IzChunk_Relocate(((u8 *)var_r31), 1);
             }
-            arg0[0] = (u32) fn_8039B1D8(((u8 *)var_r31));
-            fn_803977B0();
+            arg0[0] = (u32) IzChunk_GetData(((u8 *)var_r31));
+            HySprData_SwapData();
             arg0[1] = (u32) arg1;
             return 1;
         }
     }
-    fn_80382D68(3, 0x41);
+    HyReportError(3, 0x41);
     return 0;
 }
 
-void fn_80397718(s32 *arg0) {
+void HySprData_SwapEntry(s32 *arg0) {
     s32 w0, w1, w2;
     s16 h0, h1, h2, h3;
 
@@ -179,7 +179,7 @@ void fn_80397718(s32 *arg0) {
     ((s16 *)arg0)[15] = __lhbrx(&h3, 0);
 }
 
-void fn_803977B0(S803977B0 *arg0);
+void HySprData_SwapData(S803977B0 *arg0);
 
 typedef struct T803977B0_e {
     u8 p0[0x8];
@@ -197,8 +197,8 @@ typedef struct T803977B0_e {
     u8* f2C;
     u8* f30;
 } T803977B0_e;
-void fn_803977B0(S803977B0 *arg0){
-void fn_80397718(s32*);
+void HySprData_SwapData(S803977B0 *arg0){
+void HySprData_SwapEntry(s32*);
 s32 group;
 u32 swap0;
 u32 swap1;
@@ -287,7 +287,7 @@ for(index1=0,offset1=0;index1<((T803977B0_e *)(groupOffset+arg0->fC))->fE;index1
 }
 for(index2=0,offset2=0;index2<((T803977B0_e *)(groupOffset+arg0->fC))->f10;index2++,offset2+=2){p=(T_fn_803977B0_p *)((((T803977B0_e *)(groupOffset+arg0->fC))->f1C+offset2));swap12=p->h0;p->h0=__lhbrx(&swap12,0);
 }
-for(object=0,matrixOffset=0,objectOffset=0,halfOffset=0,wordOffset=0;object<((T803977B0_e *)(groupOffset+arg0->fC))->f8;matrixOffset+=32,objectOffset+=64,halfOffset+=2,wordOffset+=4,object++){fn_80397718((s32*)(((T803977B0_e *)(groupOffset+arg0->fC))->f20+matrixOffset));
+for(object=0,matrixOffset=0,objectOffset=0,halfOffset=0,wordOffset=0;object<((T803977B0_e *)(groupOffset+arg0->fC))->f8;matrixOffset+=32,objectOffset+=64,halfOffset+=2,wordOffset+=4,object++){HySprData_SwapEntry((s32*)(((T803977B0_e *)(groupOffset+arg0->fC))->f20+matrixOffset));
 p=(T_fn_803977B0_p *)((((T803977B0_e *)(groupOffset+arg0->fC))->f24+objectOffset));swap13=p->f0_2;p->f0=__lwbrx(&swap13,0);
 
 p=(T_fn_803977B0_p *)((((T803977B0_e *)(groupOffset+arg0->fC))->f24+objectOffset));swap14=p->f4_f;p->f4=__lwbrx(&swap14,0);
@@ -384,7 +384,7 @@ typedef struct T80397FA4_e {
     s32 f18;
     struct T80397FB0_a_elem *f1C;
 } T80397FA4_e;
-s32 fn_80397FA4(T80397FA4_e **arg0) {
+s32 HySprData_GetAnimCount(T80397FA4_e **arg0) {
     return (*arg0)->f18;
 }
 
@@ -407,7 +407,7 @@ f32 fn_80397FCC(T80397FA4_e **arg0, s32 arg1) {
     return (((*arg0)->f1C)[arg1].f1C)->f10;
 }
 
-s32 fn_80397FE8(T80397FA4_e **arg0, s32 arg1) {
+s32 HySprData_GetNodeCount(T80397FA4_e **arg0, s32 arg1) {
     return (((*arg0)->f1C)[arg1].f14)->f8;
 }
 
@@ -427,7 +427,7 @@ s32 fn_80398004(T80397FA4_e **arg0, s32 arg1, u32 arg2) {
     return ret;
 }
 
-s32 fn_80398058(S803977B0 *arg0) {
+s32 HySprData_GetMaxNodeCount(S803977B0 *arg0) {
     s32 n;
     S803977B0_f1C *p;
     s32 max;
@@ -446,15 +446,15 @@ s32 fn_80398058(S803977B0 *arg0) {
     return max;
 }
 
-s32 fn_80398094(void *const *arg0) {
-    s32 n = fn_80398058(*arg0);
+s32 HySprData_GetEvalWorkSize(void *const *arg0) {
+    s32 n = HySprData_GetMaxNodeCount(*arg0);
 
     return ((n * 0xA0 + 0xF) & ~0xF) + 0x30 + ((n * 0x40 + 0xF) & ~0xF) + ((n * 4 + 0xF) & ~0xF);
 }
 
-void fn_803980E8(S803980E8 *arg0, void **arg1) {
+void HySprData_InitEvalWork(S803980E8 *arg0, void **arg1) {
     extern const f32 lbl_80575A18;
-    s32 n = fn_80398058(*arg1);
+    s32 n = HySprData_GetMaxNodeCount(*arg1);
     s32 a = ((s32) ((s32 *)arg0) + 0x2F) & ~0xF;
     s32 b;
     s32 c;
@@ -470,18 +470,18 @@ void fn_803980E8(S803980E8 *arg0, void **arg1) {
     arg0->f4 = 0;
 }
 
-void fn_8039AFEC(u8 *arg0, s32 arg1);
+void IzChunk_Relocate(u8 *arg0, s32 arg1);
 
-s32 fn_8039B1D0(s32 *arg0);
+s32 IzChunk_GetMagic(s32 *arg0);
 
-u8 * fn_8039B1D8(u8 *arg0);
+u8 * IzChunk_GetData(u8 *arg0);
 
-void fn_8039EB40(void *arg0, const void *arg1);
+void IzMtx_Copy34(void *arg0, const void *arg1);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 /* .sdata2 0x80575A10-0x80575A20 (defined after every function = after the literal pool) */
 #pragma force_active on

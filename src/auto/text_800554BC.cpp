@@ -4,111 +4,111 @@
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
-extern void *lbl_803E69F8[16];
+extern void *AbkAction252_vtbl[16];
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
-f32 fn_80372FDC(void);
-f32 fn_80372FEC(void);
+f32 HySystem_GetScreenWidth(void);
+f32 HySystem_GetScreenHeight(void);
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 typedef void *Ret80022978;
-Ret80022978 fn_80022978(void *, void *, s32, s32);
+Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-void fn_8001BB1C(void *);
+void AbkDelete(void *);
 
-void fn_80021C54(void);
+void AbkAction_ResetParams(void);
 
-M2C_UNK fn_80022A28(void *arg0, s32 arg1);
+M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
-void fn_80022AC4(void);
+void AbkAction_OnMessage(void);
 
-void fn_80022C44(void);
+void AbkAction_CalcExit(void);
 
-void fn_80022C4C(void);
+void AbkAction_CalcPost(void);
 
-void fn_80022D70(void);
+void AbkAction_DrawEnter(void);
 
-void fn_80022D74(void);
+void AbkAction_DrawUpdate(void);
 
-void fn_80022D78(void);
+void AbkAction_DrawExit(void);
 
-void fn_80022D7C(void);
+void AbkAction_DrawHold(void);
 
-void fn_80022D80(void);
+void AbkAction_DrawPost(void);
 
-void fn_800233D8(void);
+void AbkAction_AddParam(void);
 
-void *fn_800554BC(Obj803E69F8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void *AbkAction252_ctor(AbkAction252 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
-    fn_80022978(arg0, arg1, arg2, arg3);
-    arg0->f4 = lbl_803E69F8;
+    AbkAction_ctor(arg0, arg1, arg2, arg3);
+    arg0->f4 = AbkAction252_vtbl;
     arg0->f34 = (void *)0;
     arg0->f30 = (void *)0;
     return arg0;
 }
 
-void *fn_80055504(Obj803E69F8 *arg0, s32 arg1) {
-    void fn_8005583C(Obj803E69F8 *);
-    M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C(void *);
+void *AbkAction252_dtor(AbkAction252 *arg0, s32 arg1) {
+    void fn_8005583C(AbkAction252 *);
+    M2C_UNK AbkAction_dtor(void *, s32);
+    void AbkDelete(void *);
 
     if (arg0 != NULL) {
-        arg0->f4 = lbl_803E69F8;
+        arg0->f4 = AbkAction252_vtbl;
         if (!(arg0->f0 & 0x08000000)) {
             fn_8005583C(arg0);
         }
-        fn_80022A28(arg0, 0);
+        AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8005557C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void *fn_800554BC(Obj803E69F8 *, void *, M2C_UNK, M2C_UNK);
-    Obj803E69F8 *ptr;
+void AbkAction252_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *AbkAction252_ctor(AbkAction252 *, void *, M2C_UNK, M2C_UNK);
+    AbkAction252 *ptr;
 
-    ptr = (Obj803E69F8 *)fn_8001BB14(0x38);
+    ptr = (AbkAction252 *)AbkNew(0x38);
     if (ptr != NULL) {
-        fn_800554BC(ptr, arg0, arg1, arg2);
+        AbkAction252_ctor(ptr, arg0, arg1, arg2);
     }
 }
 
-s32 fn_800555DC(void) {
+s32 AbkAction252_GetType(void) {
     return 0xFC;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_800555E4(Obj803E69F8 *arg0) {
-void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
-void *fn_8037139C(void *,void *,s32);
-s32 fn_803718D8(void *);
+void AbkAction252_CalcEnter(AbkAction252 *arg0) {
+void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
+void *HyTexture_ctor2(void *,void *,s32);
+s32 HyTexture_IsReady(void *);
 void OSSleepTicks(u64);
-void fn_8005583C(Obj803E69F8 *);
+void fn_8005583C(AbkAction252 *);
 void fn_8036AFA8(void *,u32,void *,u32);
 M2C_UNK fn_8036AF20(s32,s32);
 void *obj;
 T_Obj803E69F8_28 *parent;
 void *slot;
 u32 raw;
-obj=(void *)fn_8000D760(0x40);
-if(obj) obj=fn_80370B34(obj,0,0,0xf2000000,0,0,0);
+obj=(void *)GnkNew(0x40);
+if(obj) obj=HyTexSurface_ctor2(obj,0,0,0xf2000000,0,0,0);
 arg0->f34=obj;
 if(obj) {
 slot=&arg0->f34;
-obj=(void *)fn_8000D760(0x48);
-if(obj) obj=fn_8037139C(obj,slot,1);
+obj=(void *)GnkNew(0x48);
+if(obj) obj=HyTexture_ctor2(obj,slot,1);
 arg0->f30=obj;
 if(obj) {
-while(!fn_803718D8(arg0->f30))
+while(!HyTexture_IsReady(arg0->f30))
 OSSleepTicks(((s64)((*(u32 *)0x800000f8/4)/125000)*5)/8);
 parent=arg0->f28;
 if(parent->f2C==8) {
@@ -129,23 +129,23 @@ arg0->f0|=0x40000000;
 }
 #pragma global_optimizer reset
 
-void fn_80055780(Obj803E69F8 *arg0) {
-    f32 fn_80372FDC();
-    f32 fn_80372FEC();
+void AbkAction252_CalcUpdate(AbkAction252 *arg0) {
+    f32 HySystem_GetScreenWidth();
+    f32 HySystem_GetScreenHeight();
     T_Obj803E69F8_28 *p;
     f32 div;
 
     if (!((s32)arg0->f0 & 0x40000000) && arg0->f28->f2C == 8) {
-        div = fn_80372FDC() <= 512.0f ? 512.0f : 1024.0f;
+        div = HySystem_GetScreenWidth() <= 512.0f ? 512.0f : 1024.0f;
         p = arg0->f28;
-        p->f44 = p->f3C + fn_80372FDC() / div;
+        p->f44 = p->f3C + HySystem_GetScreenWidth() / div;
         p = arg0->f28;
-        p->f48 = fn_80372FEC() / 512.0f + p->f40;
+        p->f48 = HySystem_GetScreenHeight() / 512.0f + p->f40;
     }
 }
 
-void fn_80055828(Obj803E69F8 *arg0) {
-    void fn_8005583C(Obj803E69F8 *);
+void AbkAction252_CalcHold(AbkAction252 *arg0) {
+    void fn_8005583C(AbkAction252 *);
 
     if ((s32)arg0->f0 & 0x08000000) {
         return;
@@ -153,7 +153,7 @@ void fn_80055828(Obj803E69F8 *arg0) {
     fn_8005583C(arg0);
 }
 
-void fn_8005583C(Obj803E69F8 *arg0) {
+void fn_8005583C(AbkAction252 *arg0) {
     Obj803DFE00V *obj;
 
     obj = (Obj803DFE00V *)arg0->f34;
@@ -181,11 +181,11 @@ static f32 fn_80059F90(f32 arg0) {
 /* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 
 /* .data 0x803E69F8-0x803E6A38 */
-void *lbl_803E69F8[16] = {
-    0, 0, &fn_80055504, &fn_800555E4,
-    &fn_80055780, &fn_80022C44, &fn_80055828, &fn_80022C4C,
-    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
-    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+void *AbkAction252_vtbl[16] = {
+    0, 0, &AbkAction252_dtor, &AbkAction252_CalcEnter,
+    &AbkAction252_CalcUpdate, &AbkAction_CalcExit, &AbkAction252_CalcHold, &AbkAction_CalcPost,
+    &AbkAction_DrawEnter, &AbkAction_DrawUpdate, &AbkAction_DrawExit, &AbkAction_DrawHold,
+    &AbkAction_DrawPost, &AbkAction_OnMessage, &AbkAction_AddParam, &AbkAction_ResetParams
 };
 
 } /* extern "C" */

@@ -4,8 +4,8 @@ typedef struct S_fn_8009773C_arg0 {
     u8 p0[0x1C];
     char f1C[0x4];
 } S_fn_8009773C_arg0;
-#include "cls/Obj803EAD80.h"
-#include "cls/Obj803EC450.h"
+#include "cls/MrsResObject.h"
+#include "cls/GnuParts.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EAE28: vtable lbl_803EAE28 (auto/text_80097670.c) */
 #define Obj803EAE28_MEMBERS \
@@ -32,11 +32,11 @@ extern void * lbl_803EAE28[];
 
 const char lbl_803B8838[];
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-void fn_80096928(void *arg0, s32 arg1);
+void MrsResObject_ctor(void *arg0, s32 arg1);
 
-void * fn_8009695C(void *arg0, s32 arg1);
+void * MrsResObject_dtor(void *arg0, s32 arg1);
 
 /* unit-local structs (m2 fork A) */
 #define N_fn_80097670_p_MEMBERS \
@@ -47,14 +47,14 @@ void * fn_8009695C(void *arg0, s32 arg1);
     s32 f114;
 typedef struct N_fn_80097670_p { N_fn_80097670_p_MEMBERS } N_fn_80097670_p;
 M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
-    M2C_UNK fn_800B694C(void *);
+    M2C_UNK GnuParts_ctor(void *);
 
     N_fn_80097670_p *p;
 
-    fn_80096928(arg0, arg1);
+    MrsResObject_ctor(arg0, arg1);
     arg0->f10 = lbl_803EAE18;
     p = (N_fn_80097670_p *)((u8 *) arg0 + 0x1C);
-    fn_800B694C(p);
+    GnuParts_ctor(p);
     p->f114 = 0;
     p->f10 = lbl_803EAE28;
     p->f110 = 0;
@@ -63,30 +63,30 @@ M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
 }
 
 void *fn_800976E4(void *arg0, s32 arg1) {
-    M2C_UNK fn_800B6A00(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnuParts_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_800B6A00(arg0, 0);
+        GnuParts_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 void *fn_8009773C(S_fn_8009773C_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_800B6A00(void *, s32);
-    void *fn_8009695C(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnuParts_dtor(void *, s32);
+    void *MrsResObject_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         if (arg0->f1C != NULL) {
-            fn_800B6A00(arg0->f1C, 0);
+            GnuParts_dtor(arg0->f1C, 0);
         }
-        fn_8009695C(arg0, 0);
+        MrsResObject_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -135,14 +135,14 @@ typedef struct T_lbl_803EADD8 {
 typedef struct { Ptmf800977EC ptmf; u8 pad[0x4]; } Ptmf800977EC_padded;
 extern const Ptmf800977EC lbl_803C9750;
 
-extern void fn_800B7230();
-extern void fn_800B74E0();
+extern void GnuParts_CalcMatrix();
+extern void GnuParts_ResetState();
 extern void fn_800B7520();
 extern const char lbl_803B8868[];
 
 T_lbl_803EADD8 lbl_803EADD8 = { 1, (void *)&lbl_80571AA8, { 0, 0, 0 }, 0x100, lbl_803B8868, { 0, 0, 0 }, { 0 }, { 0, 0, 0 }, { 0 } };
 void *lbl_803EAE18[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8009773C, (void *)fn_800977E4 };
-void *lbl_803EAE28[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800976E4, (void *)fn_800977C8, (void *)fn_800B74E0, (void *)fn_800B7520, (void *)fn_800B7230 };
+void *lbl_803EAE28[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800976E4, (void *)fn_800977C8, (void *)GnuParts_ResetState, (void *)fn_800B7520, (void *)GnuParts_CalcMatrix };
 Ptmf800977EC lbl_803EAE44 = { 0, -1, (void *)fn_800977A8 };
 Ptmf800977EC_padded lbl_803EAE50 = { { 0, -1, (void *)fn_800977B0 }, { 0 } };
 

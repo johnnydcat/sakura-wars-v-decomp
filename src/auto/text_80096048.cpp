@@ -1,7 +1,7 @@
 /* Functions from 0x80096048 to 0x80096514, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj803EAD30.h"
+#include "cls/MrsResource.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -11,12 +11,12 @@ typedef struct S80096314 {
     u8 p0[0x34];
     struct T_fn_80096314_p *f34;
 } S80096314;
-/* Obj803EACF8: vtable lbl_803EACF8 (auto/text_80096048.c); ctor/dtor fn_80096184, fn_800961F0; alloc size 0x3C; base Obj803DFE00 */
-#define Obj803EACF8_MEMBERS \
+/* MrsResList: vtable MrsResList_vtbl (auto/text_80096048.c); ctor/dtor MrsResList_ctor, MrsResList_dtor; alloc size 0x3C; base Obj803DFE00 */
+#define MrsResList_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct AttachEntry * f34; \
     void *f38;
-typedef struct Obj803EACF8 { Obj803EACF8_MEMBERS } Obj803EACF8;
+typedef struct MrsResList { MrsResList_MEMBERS } MrsResList;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800960FC_obj T_fn_800960FC_obj;
 typedef struct T_fn_8009625C_arg2 T_fn_8009625C_arg2;
@@ -70,24 +70,24 @@ struct AttachEntry {
     s32 id;
     AttachEntry *next;
 };
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 void fn_8009753C(void *, s32);
-void fn_80096344(Obj803EACF8 *arg0, s32 arg1);
-void fn_800963D8(Obj803EACF8 *arg0);
-void *fn_8000D760(s32);
+void fn_80096344(MrsResList *arg0, s32 arg1);
+void fn_800963D8(MrsResList *arg0);
+void *GnkNew(s32);
 
-void *fn_80096048(Obj803EAD30 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
-    s32 fn_803ACD98(void *, s32, s32, M2C_UNK);
+void *MrsResource_ctor(MrsResource *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    s32 IzStringRep_Create(void *, s32, s32, M2C_UNK);
     s32 strlen(s32);
-    extern void *lbl_803EAD30[];
+    extern void *MrsResource_vtbl[];
     u32 flag;
     s32 len;
     s32 ret;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = (M2C_UNK *)lbl_803EAD30;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = (M2C_UNK *)MrsResource_vtbl;
     flag = arg2 != 0;
     if (flag != 0) {
         flag = *(s8 *) arg2 != 0;
@@ -97,7 +97,7 @@ void *fn_80096048(Obj803EAD30 *arg0, s32 arg1, s32 arg2) {
         if (arg2 == 0 || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(&arg0->f34, arg2, len, 0);
+            ret = IzStringRep_Create(&arg0->f34, arg2, len, 0);
         }
     } else {
         ret = 0;
@@ -106,10 +106,10 @@ void *fn_80096048(Obj803EAD30 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_800960FC(RefHolder *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_8037D0E8(void *, s32);
+void *MrsResource_dtor(RefHolder *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    M2C_UNK IzFree(void *, s32);
     T_fn_800960FC_obj *obj;
 
     if (arg0 != NULL) {
@@ -117,24 +117,24 @@ void *fn_800960FC(RefHolder *arg0, s32 arg1) {
             obj = arg0->ref;
             if (obj != NULL) {
                 if (--obj->f8 == 0) {
-                    fn_8037D0E8(obj, 0);
+                    IzFree(obj, 0);
                 }
             }
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_80096184(Obj803EACF8 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    extern void *lbl_803EACF8[];
+void *MrsResList_ctor(MrsResList *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    extern void *MrsResList_vtbl[];
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EACF8;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = MrsResList_vtbl;
     arg0->f38 = (void *)(arg1);
     arg0->f34 = 0;
     arg0->f4 |= 0x20000000;
@@ -142,30 +142,30 @@ void *fn_80096184(Obj803EACF8 *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_800961F0(Obj803EACF8 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    extern void *lbl_803EACF8[];
+void *MrsResList_dtor(MrsResList *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    extern void *MrsResList_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EACF8;
+        arg0->f10 = MrsResList_vtbl;
         fn_800963D8(arg0);
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8009625C(Obj803EACF8 *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3) {
-    void *fn_8000D760(s32);
+void MrsResList_Attach(MrsResList *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3) {
+    void *GnkNew(s32);
     M2C_UNK fn_800179FC(void *, const char *, ...);
     extern const char lbl_803B8838[];
     struct E8009625C { void *a; s32 b; s32 c; void *d; } *e;
 
     fn_80096344(arg0, arg1);
-    e = (E8009625C *)fn_8000D760(0x10);
+    e = (E8009625C *)GnkNew(0x10);
     e->a = arg2;
     e->b = arg3;
     e->c = arg1;
@@ -193,7 +193,7 @@ s32 fn_80096314(S80096314 *arg0, s32 arg1) {
     return 0;
 }
 
-void fn_80096344(Obj803EACF8 *arg0, s32 arg1) {
+void fn_80096344(MrsResList *arg0, s32 arg1) {
     AttachEntry *prev = 0;
     AttachEntry *e = arg0->f34;
 
@@ -206,7 +206,7 @@ void fn_80096344(Obj803EACF8 *arg0, s32 arg1) {
             }
             fn_8009753C(arg0->f38, e->id);
             e->obj->destroy();
-            fn_8000D810(e);
+            GnkDelete(e);
             return;
         }
         prev = e;
@@ -214,7 +214,7 @@ void fn_80096344(Obj803EACF8 *arg0, s32 arg1) {
     }
 }
 
-void fn_800963D8(Obj803EACF8 *arg0) {
+void fn_800963D8(MrsResList *arg0) {
     AttachEntry *e;
     AttachEntry *next;
 
@@ -223,13 +223,13 @@ void fn_800963D8(Obj803EACF8 *arg0) {
         next = e->next;
         fn_8009753C(arg0->f38, e->id);
         e->obj->destroy();
-        fn_8000D810(e);
+        GnkDelete(e);
         e = next;
     }
     arg0->f34 = 0;
 }
 
-void fn_80096458(Obj803EACF8 *arg0) {
+void MrsResList_Phase2Pre(MrsResList *arg0) {
     AttachEntry *e;
     AttachEntry *next;
     u32 flags;
@@ -238,7 +238,7 @@ void fn_80096458(Obj803EACF8 *arg0) {
         e = arg0->f34;
         while (e != 0) {
             next = e->next;
-            flags = ((Obj803EAD30 *)(e->obj))->f4;
+            flags = ((MrsResource *)(e->obj))->f4;
             if (flags & 0x80000000) {
                 return;
             }
@@ -255,28 +255,28 @@ void fn_80096458(Obj803EACF8 *arg0) {
 }
 
 /* .data 803EACF8-803EAD70 (moved from auto_data/data_803EACF8.c) */
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void fn_800074F8();
-void fn_803ABC68();
-void *lbl_803EACF8[14] = {
-    0, 0, &fn_800961F0, &fn_803ABC60,
-    &fn_803ABC64, &fn_80096458, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void IzTask_Kill();
+void IzTask_Phase2Pre();
+void *MrsResList_vtbl[14] = {
+    0, 0, &MrsResList_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &MrsResList_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
-void *lbl_803EAD30[16] = {
-    0, 0, &fn_800960FC, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, 0, 0
+void *MrsResource_vtbl[16] = {
+    0, 0, &MrsResource_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, 0, 0
 };
 
 /* .rodata 803B8838-803B8850 (moved from auto_data/rodata_803B86E8.c) */

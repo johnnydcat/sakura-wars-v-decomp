@@ -3,9 +3,9 @@
 #include "cls/S8037D48C.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj80439648.h"
+#include "cls/IzHeap.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80065DF8: first parameter of fn_8037D40C, fn_8037D4B4; merged: S8037D4A0 */
+/* S80065DF8: first parameter of IzHeap_GetInfo, IzHeap_GetFirstBlock; merged: S8037D4A0 */
 #define S80065DF8_MEMBERS \
     u8 p0[0x14]; \
     s32 f14;
@@ -65,48 +65,48 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-M2C_UNK fn_8037D2CC(s32,s32,s32);
+M2C_UNK IzHeap_Alloc(s32,s32,s32);
 
 s32 fn_80379B6C(void);
 
-M2C_UNK fn_80379D08(void *fmt, ...);
+M2C_UNK IzInfo(void *fmt, ...);
 
-void fn_8037CE98(void) {
-    extern u8 lbl_80510680[0x20];
+void IzMemInitMutex(void) {
+    extern u8 gIzMemMutex[0x20];
     M2C_UNK OSInitMutex(s32);
 
-    OSInitMutex((s32) &lbl_80510680);
+    OSInitMutex((s32) &gIzMemMutex);
 }
 
-void fn_8037CEA4(void) {
-    extern u8 lbl_80510680[0x20];
+void IzMemLock(void) {
+    extern u8 gIzMemMutex[0x20];
     M2C_UNK OSLockMutex(s32);
 
-    OSLockMutex((s32) &lbl_80510680);
+    OSLockMutex((s32) &gIzMemMutex);
 }
 
-void fn_8037CEB0(void) {
-    extern u8 lbl_80510680[0x20];
+void IzMemUnlock(void) {
+    extern u8 gIzMemMutex[0x20];
     M2C_UNK OSUnlockMutex(s32);
 
-    OSUnlockMutex((s32) &lbl_80510680);
+    OSUnlockMutex((s32) &gIzMemMutex);
 }
 
-u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
-    s32 fn_8037D184(void *, s32);
-    M2C_UNK fn_8037EEDC(void *, s32, s32);
+u32 IzMemFillDebug(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
+    s32 IzMemGetSize(void *, s32);
+    M2C_UNK IzMemSet(void *, s32, s32);
     s32 fn_80379B6C(void);
     u32 dst;
     s32 count;
 
     dst = (u32)arg0;
-    count = fn_8037D184(arg0, 0);
+    count = IzMemGetSize(arg0, 0);
     if (arg3 == 0) {
-        fn_8037EEDC((void *)dst, arg2, count);
+        IzMemSet((void *)dst, arg2, count);
     } else {
         arg2 &= (u8)~arg3;
         while (count != 0) {
@@ -119,37 +119,37 @@ u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     return arg1;
 }
 
-void fn_8037CF54(s32 arg0) {
-    extern s32 lbl_80570A88;
-    lbl_80570A88 = arg0;
+void IzMemSetDebugFlags(s32 arg0) {
+    extern s32 gIzMemDebugFlags;
+    gIzMemDebugFlags = arg0;
 }
 
-void fn_8037CF5C(s8 arg0, s8 arg1) {
+void IzMemSetFillPattern(s8 arg0, s8 arg1) {
     extern s8 lbl_80570A90;
     extern s8 lbl_80570A91;
     lbl_80570A90 = arg0;
     lbl_80570A91 = arg1;
 }
 
-void fn_8037CF68(s32 arg0) {
-    extern s32 lbl_80570A94;
+void IzMemSetDefaultHeap(s32 arg0) {
+    extern s32 gIzDefaultHeap;
 
-    lbl_80570A94 = arg0;
+    gIzDefaultHeap = arg0;
     if (arg0 != 0) {
-        fn_8037CE98();
+        IzMemInitMutex();
     }
 }
 
-void *fn_8037CF7C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80379D08(void *, ...);
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037DF48(s32, s32, s32);
+void *IzMalloc(s32 arg0, s32 arg1) {
+    M2C_UNK IzInfo(void *, ...);
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzSysAlloc(s32, s32, s32);
     extern const char lbl_803DA3D0[];
-    extern s32 lbl_80570A88;
+    extern s32 gIzMemDebugFlags;
     extern s32 lbl_80570A8C;
     extern s8 lbl_80570A90;
     extern s8 lbl_80570A91;
-    extern s32 lbl_80570A94;
+    extern s32 gIzDefaultHeap;
     void *var_r31;
     s32 size;
 
@@ -157,29 +157,29 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
         arg1 = 0;
     }
-    if (lbl_80570A94 != 0) {
-        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, size, arg1);
+    if (gIzDefaultHeap != 0) {
+        var_r31 = (void *)IzHeap_Alloc(gIzDefaultHeap, size, arg1);
     } else {
-        var_r31 = fn_8037DF48(size, 0x20, arg1);
+        var_r31 = IzSysAlloc(size, 0x20, arg1);
         if (var_r31 == NULL) {
-            fn_80379D08((u8 *)lbl_803DA3D0, arg1);
-        } else if (lbl_80570A88 & 1) {
-            lbl_80570A8C = fn_8037CEBC(var_r31, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
+            IzInfo((u8 *)lbl_803DA3D0, arg1);
+        } else if (gIzMemDebugFlags & 1) {
+            lbl_80570A8C = IzMemFillDebug(var_r31, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
         }
     }
     return var_r31;
 }
 
-void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80379D08(void *, ...);
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037DF48(s32, s32, s32);
+void *IzMallocAlign(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK IzInfo(void *, ...);
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzSysAlloc(s32, s32, s32);
     extern const char lbl_803DA3D0[];
-    extern s32 lbl_80570A88;
+    extern s32 gIzMemDebugFlags;
     extern s32 lbl_80570A8C;
     extern s8 lbl_80570A90;
     extern s8 lbl_80570A91;
-    extern s32 lbl_80570A94;
+    extern s32 gIzDefaultHeap;
     void *var_r31;
     s32 var_r30;
 
@@ -187,23 +187,23 @@ void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
     if (var_r30 == 0) {
         var_r30 = 0;
     }
-    if (lbl_80570A94 != 0) {
-        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
+    if (gIzDefaultHeap != 0) {
+        var_r31 = (void *)IzHeap_Alloc(gIzDefaultHeap, arg0, var_r30);
     } else {
-        var_r31 = fn_8037DF48(arg0, arg1, var_r30);
+        var_r31 = IzSysAlloc(arg0, arg1, var_r30);
         if (var_r31 == NULL) {
-            fn_80379D08((u8 *)lbl_803DA3D0, var_r30);
-        } else if (lbl_80570A88 & 1) {
-            lbl_80570A8C = fn_8037CEBC(var_r31, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
+            IzInfo((u8 *)lbl_803DA3D0, var_r30);
+        } else if (gIzMemDebugFlags & 1) {
+            lbl_80570A8C = IzMemFillDebug(var_r31, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
         }
     }
     return var_r31;
 }
 
-void fn_8037D0E8(s32 arg0, s32 arg1) {
-    s32 fn_8037DC98(s32, s32);
-    void fn_8037DFEC(s32, s32);
-    extern s32 lbl_80570A88;
+void IzFree(s32 arg0, s32 arg1) {
+    s32 IzHeapBlock_GetRefCount(s32, s32);
+    void IzSysFree(s32, s32);
+    extern s32 gIzMemDebugFlags;
     extern s32 lbl_80570A8C;
     extern s8 lbl_80570A90;
     extern s8 lbl_80570A91;
@@ -213,75 +213,75 @@ void fn_8037D0E8(s32 arg0, s32 arg1) {
     if (var_r31 == 0) {
         var_r31 = 0;
     }
-    fn_8037CEA4();
-    if ((lbl_80570A88 & 2) && fn_8037DC98(arg0, var_r31) == 0) {
-        lbl_80570A8C = fn_8037CEBC((u8 *) arg0, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
+    IzMemLock();
+    if ((gIzMemDebugFlags & 2) && IzHeapBlock_GetRefCount(arg0, var_r31) == 0) {
+        lbl_80570A8C = IzMemFillDebug((u8 *) arg0, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
     }
-    fn_8037DFEC(arg0, var_r31);
-    fn_8037CEB0();
+    IzSysFree(arg0, var_r31);
+    IzMemUnlock();
 }
 
-void fn_8037D174(void *arg0, s32 arg1) {
-    M2C_UNK fn_8037DAC4(void *, s32);
+void IzMemAddRef(void *arg0, s32 arg1) {
+    M2C_UNK IzHeapBlock_AddRef(void *, s32);
     s32 var_r4;
 
     var_r4 = arg1;
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DAC4(arg0, var_r4);
+    IzHeapBlock_AddRef(arg0, var_r4);
 }
 
-s32 fn_8037D184(void *arg0, s32 arg1);
+s32 IzMemGetSize(void *arg0, s32 arg1);
 
-s32 fn_8037D184(void *arg0, s32 arg1) {
-    M2C_UNK fn_8037DB84(void *, s32);
+s32 IzMemGetSize(void *arg0, s32 arg1) {
+    M2C_UNK IzHeapBlock_GetSize(void *, s32);
     s32 var_r4;
 
     var_r4 = arg1;
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    return fn_8037DB84(arg0, var_r4);
+    return IzHeapBlock_GetSize(arg0, var_r4);
 }
 
-void fn_8037D194(void *arg0, s32 arg1) {
-    M2C_UNK fn_8037DC10(void *, s32);
+void IzMemGetTag(void *arg0, s32 arg1) {
+    M2C_UNK IzHeapBlock_GetTag(void *, s32);
     s32 var_r4;
 
     var_r4 = arg1;
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DC10(arg0, var_r4);
+    IzHeapBlock_GetTag(arg0, var_r4);
 }
 
-void fn_8037D1A4(void *arg0, s32 arg1) {
-    M2C_UNK fn_8037DE9C(void *, s32);
+void IzMemGetNextBlock(void *arg0, s32 arg1) {
+    M2C_UNK IzHeapBlock_GetNext(void *, s32);
     s32 var_r4;
 
     var_r4 = arg1;
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DE9C(arg0, var_r4);
+    IzHeapBlock_GetNext(arg0, var_r4);
 }
 
-void *fn_8037D1B4(Obj80439648 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_8037D510();
-    extern void * lbl_80439648[];
+void *IzHeap_ctor(IzHeap *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 IzHeapArea_Init();
+    extern void * IzHeap_vtbl[];
     s32 zero = 0;
 
     arg0->f4 = zero;
     arg0->f8 = zero;
     arg0->fC = zero;
-    arg0->f10 = lbl_80439648;
+    arg0->f10 = IzHeap_vtbl;
     arg0->f0 = 0x50414548;
     arg0->f18 = zero;
     arg0->f20 = zero;
     arg0->f21 = zero;
     arg0->f1C = zero;
-    if (fn_8037D510(arg1, arg2, arg3, 0) != 0) {
+    if (IzHeapArea_Init(arg1, arg2, arg3, 0) != 0) {
         arg0->f14 = arg1;
         arg0->f4 |= 0x20000000;
     } else {
@@ -291,25 +291,25 @@ void *fn_8037D1B4(Obj80439648 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void *fn_8037D26C(Obj803DF4E0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803DF4E0[];
+void *IzHeap_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80379D08(void *, ...);
-    void *fn_8037D63C(s32, s32, s32);
+M2C_UNK IzHeap_Alloc(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK IzInfo(void *, ...);
+    void *IzHeapArea_Alloc(s32, s32, s32);
     extern const char lbl_803DA3D0[];
     T_fn_8037D2CC_obj *obj = (void *) arg0;
     void *result;
@@ -319,22 +319,22 @@ M2C_UNK fn_8037D2CC(s32 arg0, s32 arg1, s32 arg2) {
     if (var_r30 == 0) {
         var_r30 = 0;
     }
-    fn_8037CEA4();
+    IzMemLock();
     if (obj->f14 == 0) {
         return 0;
     }
-    result = fn_8037D63C(obj->f14, arg1, var_r30);
+    result = IzHeapArea_Alloc(obj->f14, arg1, var_r30);
     if (result == NULL) {
-        fn_80379D08((u8 *)lbl_803DA3D0, var_r30);
+        IzInfo((u8 *)lbl_803DA3D0, var_r30);
     } else if (obj->f18 & 1) {
-        obj->f1C = fn_8037CEBC(result, obj->f1C, obj->f20, obj->f21);
+        obj->f1C = IzMemFillDebug(result, obj->f1C, obj->f20, obj->f21);
     }
-    fn_8037CEB0();
+    IzMemUnlock();
     return (s32) result;
 }
 
-M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
-    Fn_8037D88C_t fn_8037D88C;
+M2C_UNK IzHeap_Free(s32 arg0, s32 arg1, s32 arg2) {
+    Fn_8037D88C_t IzHeapArea_Free;
     T_fn_8037D388_obj *obj = (void *) arg0;
     s32 var_r31;
 
@@ -342,22 +342,22 @@ M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     if (var_r31 == 0) {
         var_r31 = 0;
     }
-    fn_8037CEA4();
+    IzMemLock();
     if (obj->f18 & 2) {
-        obj->f1C = fn_8037CEBC((u8 *) arg1, obj->f1C, obj->f20, obj->f21);
+        obj->f1C = IzMemFillDebug((u8 *) arg1, obj->f1C, obj->f20, obj->f21);
     }
-    fn_8037D88C((void *)arg1, var_r31);
-    fn_8037CEB0();
+    IzHeapArea_Free((void *)arg1, var_r31);
+    IzMemUnlock();
 }
 
-void fn_8037D40C(S80065DF8 *arg0, s32 *arg1, s32 arg2) {
-    M2C_UNK fn_8037DD20(s32, void *, s32);
+void IzHeap_GetInfo(S80065DF8 *arg0, s32 *arg1, s32 arg2) {
+    M2C_UNK IzHeapArea_GetInfo(s32, void *, s32);
     s32 tmp[8];
 
     if (arg2 == 0) {
         arg2 = 0;
     }
-    fn_8037DD20(arg0->f14, tmp, arg2);
+    IzHeapArea_GetInfo(arg0->f14, tmp, arg2);
     arg1[0] = tmp[0];
     arg1[1] = tmp[1];
     arg1[2] = tmp[2];
@@ -368,68 +368,68 @@ void fn_8037D40C(S80065DF8 *arg0, s32 *arg1, s32 arg2) {
     arg1[7] = tmp[7];
 }
 
-void fn_8037D48C(S8037D48C *arg0, s32 arg1) {
-    M2C_UNK fn_8037DDEC(s32, s32);
+void IzHeap_GetSize(S8037D48C *arg0, s32 arg1) {
+    M2C_UNK IzHeapArea_GetSize(s32, s32);
     s32 var_r4;
 
     var_r4 = arg1;
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DDEC(arg0->f14, var_r4);
+    IzHeapArea_GetSize(arg0->f14, var_r4);
 }
 
-void fn_8037D4A0(S80065DF8 *arg0, s32 arg1) {
-    M2C_UNK fn_8037DE20(s32, s32);
+void IzHeap_GetAlign(S80065DF8 *arg0, s32 arg1) {
+    M2C_UNK IzHeapArea_GetAlign(s32, s32);
     s32 var_r4;
 
     var_r4 = arg1;
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DE20(arg0->f14, var_r4);
+    IzHeapArea_GetAlign(arg0->f14, var_r4);
 }
 
-void fn_8037D4B4(S80065DF8 *arg0, s32 arg1) {
-    M2C_UNK fn_8037DE54(s32, s32);
+void IzHeap_GetFirstBlock(S80065DF8 *arg0, s32 arg1) {
+    M2C_UNK IzHeapArea_GetFirstBlock(s32, s32);
     s32 var_r4;
 
     var_r4 = arg1;
     if (var_r4 == 0) {
         var_r4 = 0;
     }
-    fn_8037DE54(arg0->f14, var_r4);
+    IzHeapArea_GetFirstBlock(arg0->f14, var_r4);
 }
 
-s32 fn_8037D510(void *arg0, s32 arg1, s32 arg2, s32 name);
+s32 IzHeapArea_Init(void *arg0, s32 arg1, s32 arg2, s32 name);
 
-void * fn_8037D63C(s32 arg0,s32 size,s32 tag);
+void * IzHeapArea_Alloc(s32 arg0,s32 size,s32 tag);
 
-void fn_8037D88C(void *arg0, s32 arg1);
+void IzHeapArea_Free(void *arg0, s32 arg1);
 
-M2C_UNK fn_8037DAC4(void *arg0, s32 arg1);
+M2C_UNK IzHeapBlock_AddRef(void *arg0, s32 arg1);
 
-s32 fn_8037DB84(void *arg0, s32 arg1);
+s32 IzHeapBlock_GetSize(void *arg0, s32 arg1);
 
-s32 fn_8037DC10(void *arg0, s32 arg1);
+s32 IzHeapBlock_GetTag(void *arg0, s32 arg1);
 
-s32 fn_8037DC98(s32 arg0, s32 arg1);
+s32 IzHeapBlock_GetRefCount(s32 arg0, s32 arg1);
 
-M2C_UNK fn_8037DD20(s32 arg0, void *arg1, s32 arg2);
+M2C_UNK IzHeapArea_GetInfo(s32 arg0, void *arg1, s32 arg2);
 
-s32 fn_8037DDEC(s32 arg0, s32 arg1);
+s32 IzHeapArea_GetSize(s32 arg0, s32 arg1);
 
-s32 fn_8037DE20(s32 arg0, s32 arg1);
+s32 IzHeapArea_GetAlign(s32 arg0, s32 arg1);
 
-s32 fn_8037DE54(s32 arg0, s32 arg1);
+s32 IzHeapArea_GetFirstBlock(s32 arg0, s32 arg1);
 
-s32 fn_8037DE9C(void *arg0, s32 arg1);
+s32 IzHeapBlock_GetNext(void *arg0, s32 arg1);
 
-void * fn_8037DF48(s32 arg0, s32 arg1, s32 arg2);
+void * IzSysAlloc(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8037DFEC(s32 arg0, s32 arg1);
+void IzSysFree(s32 arg0, s32 arg1);
 
-M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 
 #pragma push
 
@@ -437,15 +437,15 @@ M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
 
 const char lbl_803DA3D0[21] = "heap alloc fail @ %x";
 
-void *lbl_80439648[4] = {
-    0, 0, &fn_8037D26C, 0
+void *IzHeap_vtbl[4] = {
+    0, 0, &IzHeap_dtor, 0
 };
 
 #pragma force_active on
-s32 lbl_80570A88 = 0;  /* 0x80570A88 */
+s32 gIzMemDebugFlags = 0;  /* 0x80570A88 */
 s32 lbl_80570A8C = 0;  /* 0x80570A8C */
 s8 lbl_80570A90 = 0;  /* 0x80570A90 */
 s8 lbl_80570A91 = 0;  /* 0x80570A91: unaligned start emitted bytewise */
-s32 lbl_80570A94 = 0;  /* 0x80570A94 */
+s32 gIzDefaultHeap = 0;  /* 0x80570A94 */
 
-u8 lbl_80510680[0x20] = {0}; /* an OSMutex (0x18) and the padding before the next file's .bss */  /* 0x80510680 */
+u8 gIzMemMutex[0x20] = {0}; /* an OSMutex (0x18) and the padding before the next file's .bss */  /* 0x80510680 */

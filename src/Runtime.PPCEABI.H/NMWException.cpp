@@ -6,8 +6,8 @@
 
 typedef void (*ConstructorDestructor)(void *, s32);
 
-extern "C" void fn_8000D810(void *); /* operator delete */
-extern "C" void fn_8000D82C(void *); /* operator delete[] */
+extern "C" void GnkDelete(void *); /* operator delete */
+extern "C" void GnkDeleteArray(void *); /* operator delete[] */
 
 #define ARRAY_HEADER_SIZE 16
 
@@ -19,7 +19,7 @@ public:
     ConstructorDestructor dtor;
     u32 done;
 
-    static void operator delete(void *p) { fn_8000D810(p); }
+    static void operator delete(void *p) { GnkDelete(p); }
 
     __partial_array_destructor(u8 *b, u32 s, u32 c, ConstructorDestructor d) {
         base = b;
@@ -94,7 +94,7 @@ extern "C" void __destroy_new_array(void *block, ConstructorDestructor dtor) {
                 i++;
             }
         }
-        fn_8000D82C((u8 *)block - ARRAY_HEADER_SIZE);
+        GnkDeleteArray((u8 *)block - ARRAY_HEADER_SIZE);
     }
 }
 
@@ -114,7 +114,7 @@ extern "C" __partial_array_destructor *dtor_80215574(__partial_array_destructor 
             }
         }
         if (flag > 0) {
-            fn_8000D810(self);
+            GnkDelete(self);
         }
     }
     return self;

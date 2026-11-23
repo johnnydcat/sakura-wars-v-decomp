@@ -1,6 +1,6 @@
 #ifndef CLS_S8036B8D8_H
 #define CLS_S8036B8D8_H
-/* S8036B8D8: first parameter of fn_8036B8D8 */
+/* S8036B8D8: first parameter of HyObject_GetF50 */
 #define S8036B8D8_MEMBERS \
     u8 p0[0x20]; \
     void *f20; \

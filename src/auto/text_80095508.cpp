@@ -1,32 +1,32 @@
 /* Functions from 0x80095508 to 0x80095DDC, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
-#include "cpp/Obj803EAB08.hpp"
+#include "cls/MrsUnit.h"
+#include "cpp/MrsUnit.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T800956C0_node: object behind fn_800956C0:node (inferred from its accesses, s51) */
+/* T800956C0_node: object behind MrsUnitManager_CreateUnits:node (inferred from its accesses, s51) */
 #define T800956C0_node_MEMBERS \
     void *f0; \
     s32 f4; \
     void *f8; \
     void *fC;
 typedef struct T800956C0_node { T800956C0_node_MEMBERS } T800956C0_node;
-/* Obj803EAC18_f94: object behind fn_8009560C:node, fn_800956C0:next, fn_800956C0:p, fn_800957B4:next (+4 more) (inferred from its accesses, s51) */
+/* MrsUnitManager_f94: object behind MrsUnitManager_PrintStatus:node, MrsUnitManager_CreateUnits:next, MrsUnitManager_CreateUnits:p, MrsUnitManager_DestroyUnits:next (+4 more) (inferred from its accesses, s51) */
 typedef struct Entry95508 { /* a 12-byte registration record */
     u16 id;
     u8 p2[0x2];
     s32 (*f4)(void *); /* factory */
     s32 f8; /* name */
 } Entry95508;
-typedef struct Obj803EAC18_f94 {
+typedef struct MrsUnitManager_f94 {
     Entry95508 *f0;
     s32 f4;
-    union { u8 *f8; Obj803EAB08V **f8_o; s32 *f8_s; };
-    Obj803EAC18_f94 *fC;
-} Obj803EAC18_f94;
+    union { u8 *f8; MrsUnitV **f8_o; s32 *f8_s; };
+    MrsUnitManager_f94 *fC;
+} MrsUnitManager_f94;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8009598C_str T_fn_8009598C_str;
 typedef struct T_fn_80095C58_obj T_fn_80095C58_obj;
@@ -38,89 +38,89 @@ struct T_fn_8009598C_str { T_fn_8009598C_str_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_fn_80095C58_obj { T_fn_80095C58_obj_MEMBERS };
-/* S80095848: first parameter of fn_80095848 */
+/* S80095848: first parameter of MrsUnitManager_FindUnit */
 #define S80095848_MEMBERS
 typedef struct { u32 a, b, c; } Ptmf_80095D3C;
-/* one command of the table lbl_803EAB48: id, name, handler (pointer to member, filled in by the static initialiser fn_80095D3C) */
+/* one command of the table MrsUnitManager_CommandTable: id, name, handler (pointer to member, filled in by the static initialiser MrsUnitManager_SInit) */
 typedef struct { u32 id; u32 name; Ptmf_80095D3C fn; } Ent_80095D3C;
-extern const Ent_80095D3C lbl_803EAB48[4];
+extern const Ent_80095D3C MrsUnitManager_CommandTable[4];
 extern u32 lbl_803EAB98[];
 extern u32 lbl_803EABAC[];
 extern u32 lbl_803EABC8[];
 extern u32 lbl_803EABF8[];
 extern u32 lbl_803EAC08[];
-extern u32 lbl_803EAC18[];
+extern u32 MrsUnitManager_vtbl[];
 
 typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event9598C;
 typedef struct { s32 hi, lo; } ScriptPair;
 typedef union { u64 v; ScriptPair p; } ScriptWord;
 typedef struct { u8 pad[0x9c]; ScriptPair value; } ScriptOwner;
 typedef struct { u8 pad[0x88]; ScriptPair value; } ScriptChild;
-u64 fn_803AD5E0(ScriptPair *, s32);
-u64 fn_803AD7F8(void *);
-s32 fn_803AD36C(void *);
-s32 fn_803AD450(void *);
-void fn_8009497C(void *, void *, s32, void **);
-void fn_8009429C(void *, s32 *);
+u64 IzHslNode_GetChild(ScriptPair *, s32);
+u64 IzHslNode_GetNext(void *);
+s32 IzHslNode_GetKind(void *);
+s32 IzHslNode_GetName(void *);
+void MrsUnit_PostCommandWait1(void *, void *, s32, void **);
+void MrsUnit_SetResult(void *, s32 *);
 
-M2C_UNK fn_80095508(Obj803EAC18 *arg0, void *arg1) {
-    M2C_UNK fn_80093C3C(void *, void *, s32);
-    M2C_UNK fn_803AD26C(void *, void *);
-    M2C_UNK fn_8009518C(void *, void *);
+M2C_UNK MrsUnitManager_ctor(MrsUnitManager *arg0, void *arg1) {
+    M2C_UNK MrsUnit_ctor(void *, void *, s32);
+    M2C_UNK IzHslNode_Init(void *, void *);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    extern Obj803EAC18 *lbl_8056FE20;
+    extern MrsUnitManager *gMrsUnitManager;
 
-    fn_80093C3C(arg0, arg1, 0x102);
-    arg0->f10 = lbl_803EAC18;
-    fn_803AD26C((u8 *) arg0 + 0x9C, lbl_803EAC18);
-    if (lbl_8056FE20 == 0) {
-        lbl_8056FE20 = arg0;
+    MrsUnit_ctor(arg0, arg1, 0x102);
+    arg0->f10 = MrsUnitManager_vtbl;
+    IzHslNode_Init((u8 *) arg0 + 0x9C, MrsUnitManager_vtbl);
+    if (gMrsUnitManager == 0) {
+        gMrsUnitManager = arg0;
     }
     arg0->f94 = 0;
     arg0->f98 = 0;
     arg0->f0 = 0x52474D4D;
-    fn_8009518C(arg0, (void *)lbl_803EAB48);
+    MrsUnit_AddCommandTable(arg0, (void *)MrsUnitManager_CommandTable);
     return (s32) arg0;
 }
 
-void *fn_80095588(Obj803EAC18 *arg0, s32 arg1) {
-    M2C_UNK fn_800957B4(Obj803EAC18 *);
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *MrsUnitManager_dtor(MrsUnitManager *arg0, s32 arg1) {
+    M2C_UNK MrsUnitManager_DestroyUnits(MrsUnitManager *);
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
-    extern Obj803EAC18 *lbl_8056FE20;
+    extern MrsUnitManager *gMrsUnitManager;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EAC18;
-        if ((u32) lbl_8056FE20 == (u32) arg0) {
-            lbl_8056FE20 = 0;
+        arg0->f10 = MrsUnitManager_vtbl;
+        if ((u32) gMrsUnitManager == (u32) arg0) {
+            gMrsUnitManager = 0;
         }
-        fn_800957B4(arg0);
-        fn_80093D04(arg0, 0);
+        MrsUnitManager_DestroyUnits(arg0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_8000ECA8(char *, ...);
-M2C_UNK fn_8000ED4C(char *, ...);
-void *fn_8000D760(s32);
-void *fn_8000D7B8(s32);
+M2C_UNK GnkPrintf(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
+void *GnkNew(s32);
+void *GnkNewArray(s32);
 
-M2C_UNK fn_8000D82C(void *);
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDeleteArray(void *);
+M2C_UNK GnkDelete(void *);
 
-void fn_8009560C(Obj803EAC18 *arg0) {
+void MrsUnitManager_PrintStatus(MrsUnitManager *arg0) {
     s32 ofs4;
     s32 ofs;
-    Obj803EAC18_f94 *node;
+    MrsUnitManager_f94 *node;
     s32 i;
-    Obj803EAB08V *obj;
+    MrsUnitV *obj;
 
     node = arg0->f94;
-    fn_8000ECA8((char *)lbl_803EAB98);
+    GnkPrintf((char *)lbl_803EAB98);
     while (node != NULL) {
         for (i = 0, ofs4 = 0, ofs = 0; i < node->f4; ofs4 += 4, ofs += 0xC, i++) {
             obj = node->f8_o[i];
@@ -132,20 +132,20 @@ void fn_8009560C(Obj803EAC18 *arg0) {
     }
 }
 
-s32 fn_800956C0(Obj803EAC18 *arg0, Entry95508 *arg1, s32 arg2) {
+s32 MrsUnitManager_CreateUnits(MrsUnitManager *arg0, Entry95508 *arg1, s32 arg2) {
     T800956C0_node *node;
     s32 i;
-    Obj803EAC18_f94 *p;
-    Obj803EAC18_f94 *next;
+    MrsUnitManager_f94 *p;
+    MrsUnitManager_f94 *next;
 
     if (arg1 == NULL || arg2 < 0) {
-        fn_8000ED4C((char *)lbl_803EABAC);
+        GnkErrorf((char *)lbl_803EABAC);
         return 0;
     }
-    node = (T800956C0_node *)fn_8000D760(0x10);
+    node = (T800956C0_node *)GnkNew(0x10);
     node->f0 = arg1;
     node->f4 = arg2;
-    node->f8 = fn_8000D7B8(arg2 * 4);
+    node->f8 = GnkNewArray(arg2 * 4);
     node->fC = NULL;
     for (i = 0; i < arg2; i++) {
         ((s32 *)node->f8)[i] = arg1->f4(arg0);
@@ -153,23 +153,23 @@ s32 fn_800956C0(Obj803EAC18 *arg0, Entry95508 *arg1, s32 arg2) {
     }
     p = arg0->f94;
     if (p == NULL) {
-        arg0->f94 = (Obj803EAC18_f94 *)node;
+        arg0->f94 = (MrsUnitManager_f94 *)node;
     } else {
         while ((next = p->fC) != NULL) {
             p = next;
         }
-        p->fC = (Obj803EAC18_f94 *)node;
+        p->fC = (MrsUnitManager_f94 *)node;
     }
     arg0->f98 = arg0->f98 + arg2;
     return 1;
 }
 
-M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
+M2C_UNK MrsUnitManager_DestroyUnits(MrsUnitManager *arg0) {
     s32 ofs;
-    Obj803EAC18_f94 *node;
-    Obj803EAC18_f94 *next;
+    MrsUnitManager_f94 *node;
+    MrsUnitManager_f94 *next;
     s32 i;
-    Obj803EAB08V *obj;
+    MrsUnitV *obj;
 
     node = arg0->f94;
     while (node != NULL) {
@@ -178,16 +178,16 @@ M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
             obj = node->f8_o[i];
             obj->m800074F8();
         }
-        fn_8000D82C(node->f8);
-        fn_8000D810(node);
+        GnkDeleteArray(node->f8);
+        GnkDelete(node);
         node = next;
     }
     arg0->f94 = 0;
     arg0->f98 = 0;
 }
 
-s32 fn_80095848(Obj803EAC18 *arg0, u32 arg1) {
-    Obj803EAC18_f94 *t;
+s32 MrsUnitManager_FindUnit(MrsUnitManager *arg0, u32 arg1) {
+    MrsUnitManager_f94 *t;
     s32 i;
 
     for (t = arg0->f94; t != NULL; t = t->fC) {
@@ -197,21 +197,21 @@ s32 fn_80095848(Obj803EAC18 *arg0, u32 arg1) {
             }
         }
     }
-    fn_8000ED4C((char *)lbl_803EABC8);
+    GnkErrorf((char *)lbl_803EABC8);
     return 0;
 }
 
-s32 fn_800958D0(Obj803EAC18 *arg0, s32 arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+s32 MrsUnitManager_FindUnitByName(MrsUnitManager *arg0, s32 arg1) {
+    M2C_UNK GnkErrorf(char *, ...);
     s32 strcmp(s32, s32);
 
     s32 ofs;
     s32 count;
-    Obj803EAC18_f94 *node;
+    MrsUnitManager_f94 *node;
     s32 i;
 
     if (arg1 == 0) {
-        fn_8000ED4C((char *)lbl_803EABF8);
+        GnkErrorf((char *)lbl_803EABF8);
         return 0;
     }
     for (node = arg0->f94; node != NULL; node = node->fC) {
@@ -222,33 +222,33 @@ s32 fn_800958D0(Obj803EAC18 *arg0, s32 arg1) {
             }
         }
     }
-    fn_8000ED4C((char *)lbl_803EAC08);
+    GnkErrorf((char *)lbl_803EAC08);
     return 0;
 }
 
-void *fn_803AF448(s32);
-M2C_UNK fn_8037D0E8(void *, s32);
-void *fn_803ACD98(void *, s8 *, s32, s32);
+void *IzHslElement_AddChild(s32);
+M2C_UNK IzFree(void *, s32);
+void *IzStringRep_Create(void *, s8 *, s32, s32);
 s32 strlen(s8 *);
-void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
+void MrsUnitManager_SaveHsl(MrsUnitManager *arg0, s32 arg1, s8 *arg2) {
  s32 ofs;
  s32 ofs4;
  Event9598C *data;
- Obj803EAC18_f94 *node;
+ MrsUnitManager_f94 *node;
  s32 i;
  T_fn_8009598C_str *str;
  void *res;
  s32 len;
- Obj803EAB08V *obj;
- data = (Event9598C *)fn_803AF448(arg1);
+ MrsUnitV *obj;
+ data = (Event9598C *)IzHslElement_AddChild(arg1);
  data->unk4=1;
  data->unk10=2;
  str=(T_fn_8009598C_str *)data->str;
- if(str != NULL) { if(--str->f8==0) fn_8037D0E8(str,0); }
+ if(str != NULL) { if(--str->f8==0) IzFree(str,0); }
  if(arg2 != NULL && *arg2 != 0) {
  len=strlen(arg2);
  if(arg2==NULL || len<=0) res=NULL;
- else res=fn_803ACD98(&data->str,arg2,len,0);
+ else res=IzStringRep_Create(&data->str,arg2,len,0);
  data->str=res;
  } else data->str=NULL;
  node=arg0->f94;
@@ -262,7 +262,7 @@ void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80095AB4(Obj803EAC18 *arg0) {
+void MrsUnitManager_loadhsl(MrsUnitManager *arg0) {
     ScriptOwner *self = (ScriptOwner *)arg0;
  ScriptPair src;
  ScriptWord t1, t2;
@@ -279,37 +279,37 @@ void fn_80095AB4(Obj803EAC18 *arg0) {
  state0:
  p=((ScriptPair *)arg0->f38);
  src.hi=p->hi; src.lo=p->lo;
- t1.v=fn_803AD5E0(&src,0);
+ t1.v=IzHslNode_GetChild(&src,0);
  self->value=t1.p;
  arg0->f58++;
  state1:
- if(fn_803AD36C(&self->value)!=0xc0) {
- obj=(ScriptChild *)fn_800958D0(arg0,fn_803AD450(&self->value));
+ if(IzHslNode_GetKind(&self->value)!=0xc0) {
+ obj=(ScriptChild *)MrsUnitManager_FindUnitByName(arg0,IzHslNode_GetName(&self->value));
  if(obj) {
  copy.p=self->value;
  obj->value=copy.p;
  ptr=&obj->value;
- fn_8009497C(arg0,obj,3,&ptr);
+ MrsUnit_PostCommandWait1(arg0,obj,3,&ptr);
  }
- t2.v=fn_803AD7F8(&self->value);
+ t2.v=IzHslNode_GetNext(&self->value);
  self->value=t2.p;
  return;
  }
  arg0->f58++;
  state2:
- zero=0; fn_8009429C(arg0,&zero);
+ zero=0; MrsUnit_SetResult(arg0,&zero);
 }
 #pragma global_optimizer reset
 
-void fn_80095BD4(Obj803EAC18 *arg0, u16 *arg1, s32 arg2) {
-    s32 fn_80095848(Obj803EAC18 *, u32);
+void MrsUnitManager_PauseUnits(MrsUnitManager *arg0, u16 *arg1, s32 arg2) {
+    s32 MrsUnitManager_FindUnit(MrsUnitManager *, u32);
     u16 *p;
     s32 i;
     T_fn_80095C58_obj *obj;
 
     p = arg1;
     for (i = 0; i < arg2; i++) {
-        obj = (T_fn_80095C58_obj *)fn_80095848(arg0, *p);
+        obj = (T_fn_80095C58_obj *)MrsUnitManager_FindUnit(arg0, *p);
         if (obj != NULL) {
             obj->f18 |= 0x0EF08000;
         }
@@ -317,8 +317,8 @@ void fn_80095BD4(Obj803EAC18 *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
-void fn_80095C58(Obj803EAC18 *arg0, u16 *arg1, s32 arg2) {
-    s32 fn_80095848(Obj803EAC18 *, u32);
+void MrsUnitManager_ResumeUnits(MrsUnitManager *arg0, u16 *arg1, s32 arg2) {
+    s32 MrsUnitManager_FindUnit(MrsUnitManager *, u32);
     u32 mask;
     u16 *p;
     s32 i;
@@ -327,7 +327,7 @@ void fn_80095C58(Obj803EAC18 *arg0, u16 *arg1, s32 arg2) {
     mask = 0xF10F7FFF;
     p = arg1;
     for (i = 0; i < arg2; i++) {
-        obj = (T_fn_80095C58_obj *)fn_80095848(arg0, *p);
+        obj = (T_fn_80095C58_obj *)MrsUnitManager_FindUnit(arg0, *p);
         if (obj != NULL) {
             obj->f18 &= mask;
         }
@@ -335,31 +335,31 @@ void fn_80095C58(Obj803EAC18 *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
-void fn_80095CC8(void *arg0) {
-    M2C_UNK fn_80095508(Obj803EAC18 *, void *);
-    s32 fn_8001787C(s32);
-    Obj803EAC18 *ptr;
+void MrsUnitManager_Create(void *arg0) {
+    M2C_UNK MrsUnitManager_ctor(MrsUnitManager *, void *);
+    s32 GnkTask_New(s32);
+    MrsUnitManager *ptr;
 
-    ptr = (Obj803EAC18 *)fn_8001787C(0xA4);
+    ptr = (MrsUnitManager *)GnkTask_New(0xA4);
     if (ptr != NULL) {
-        fn_80095508(ptr, arg0);
+        MrsUnitManager_ctor(ptr, arg0);
     }
 }
 
-void *fn_80095D08(void) {
-    extern Obj803EAC18 *lbl_8056FE20;
-    if (lbl_8056FE20 == NULL) {
+void *MrsUnitManager_Get(void) {
+    extern MrsUnitManager *gMrsUnitManager;
+    if (gMrsUnitManager == NULL) {
         return NULL;
     }
-    return lbl_8056FE20;
+    return gMrsUnitManager;
 }
 
-s32 fn_80095D1C(s32 arg0) {
-    s32 fn_80095848(Obj803EAC18 *, u32);
-    extern Obj803EAC18 *lbl_8056FE20;
+s32 MrsGetUnit(s32 arg0) {
+    s32 MrsUnitManager_FindUnit(MrsUnitManager *, u32);
+    extern MrsUnitManager *gMrsUnitManager;
 
-    if (lbl_8056FE20 != 0) {
-        return fn_80095848(lbl_8056FE20, arg0);
+    if (gMrsUnitManager != 0) {
+        return MrsUnitManager_FindUnit(gMrsUnitManager, arg0);
     }
     return 0;
 }
@@ -371,49 +371,49 @@ extern char lbl_8056F470[];
 extern char lbl_8056F478[];
 extern char lbl_8056F480[];
 
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
 
-extern void fn_80093DC0();
-extern void fn_80095DDC();
-extern void fn_80095E08();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnitManager_start();
+extern void MrsUnitManager_stop();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const Ent_80095D3C lbl_803EAB48[4] = { { 0x1, (u32)&lbl_8056F468 }, { 0x2, (u32)&lbl_8056F470 }, { 0x3, (u32)&lbl_8056F478 }, { 0x0, (u32)&lbl_8056F480 } };
+__declspec(section ".data") const Ent_80095D3C MrsUnitManager_CommandTable[4] = { { 0x1, (u32)&lbl_8056F468 }, { 0x2, (u32)&lbl_8056F470 }, { 0x3, (u32)&lbl_8056F478 }, { 0x0, (u32)&lbl_8056F480 } };
 __declspec(section ".data") u32 lbl_803EAB98[0x5] = { 0x5B414456, 0x20554E49, 0x54205354, 0x41545553, 0x5D000000 };
 __declspec(section ".data") u32 lbl_803EABAC[0x7] = { 0x4661696C, 0x20496E69, 0x74204D72, 0x73556E69, 0x744D616E, 0x61676572, 0x0 };
 __declspec(section ".data") u32 lbl_803EABC8[0xC] = { 0x556E6974, 0x20496420, 0x6E6F7420, 0x666F756E, 0x64000000, 0x556E6974, 0x204E756D, 0x62657220, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
 __declspec(section ".data") u32 lbl_803EABF8[0x4] = { 0x696C6C65, 0x67616C20, 0x6E616D65, 0x0 };
 __declspec(section ".data") u32 lbl_803EAC08[0x4] = { 0x6E6F7420, 0x666F756E, 0x64000000, 0x0 };
-__declspec(section ".data") u32 lbl_803EAC18[0x10] = { 0x0, 0x0, (u32)fn_80095588, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8009598C, (u32)fn_80093DC0 };
-static Ptmf_80095D3C lbl_803EAC58 = { 0x0, 0xFFFFFFFF, (u32)fn_80095DDC };
-static Ptmf_80095D3C lbl_803EAC64 = { 0x0, 0xFFFFFFFF, (u32)fn_80095E08 };
-static Ptmf_80095D3C lbl_803EAC70 = { 0x0, 0xFFFFFFFF, (u32)fn_80095AB4 };
+__declspec(section ".data") u32 MrsUnitManager_vtbl[0x10] = { 0x0, 0x0, (u32)MrsUnitManager_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnitManager_SaveHsl, (u32)MrsUnit_PrintStatus };
+static Ptmf_80095D3C lbl_803EAC58 = { 0x0, 0xFFFFFFFF, (u32)MrsUnitManager_start };
+static Ptmf_80095D3C lbl_803EAC64 = { 0x0, 0xFFFFFFFF, (u32)MrsUnitManager_stop };
+static Ptmf_80095D3C lbl_803EAC70 = { 0x0, 0xFFFFFFFF, (u32)MrsUnitManager_loadhsl };
 
 extern const Pmf lbl_803C9750;
 
-void fn_80095D3C(void) {
-    *(Pmf *)&lbl_803EAB48[0].fn = *(Pmf *)&lbl_803EAC58;
-    *(Pmf *)&lbl_803EAB48[1].fn = *(Pmf *)&lbl_803EAC64;
-    *(Pmf *)&lbl_803EAB48[2].fn = *(Pmf *)&lbl_803EAC70;
-    *(Pmf *)&lbl_803EAB48[3].fn = lbl_803C9750;
+void MrsUnitManager_SInit(void) {
+    *(Pmf *)&MrsUnitManager_CommandTable[0].fn = *(Pmf *)&lbl_803EAC58;
+    *(Pmf *)&MrsUnitManager_CommandTable[1].fn = *(Pmf *)&lbl_803EAC64;
+    *(Pmf *)&MrsUnitManager_CommandTable[2].fn = *(Pmf *)&lbl_803EAC70;
+    *(Pmf *)&MrsUnitManager_CommandTable[3].fn = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = fn_80095D3C;
+__declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = MrsUnitManager_SInit;
 #pragma force_active reset
 
-Obj803EAC18 *lbl_8056FE20 = 0;
+MrsUnitManager *gMrsUnitManager = 0;
 
 #pragma explicit_zero_data on
 char lbl_8056F468[6] = "start";

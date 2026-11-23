@@ -8,14 +8,14 @@
     u8 p0[0x34]; \
     s32 *f34;
 typedef struct S8009A554 { S8009A554_MEMBERS } S8009A554;
-/* Obj803EB2A8: vtable lbl_803EB2A8 (auto/text_80098F00.c); ctor/dtor fn_8009A154, fn_8009A1A0; alloc size 0x3C; base Obj803DFE00 */
-#define Obj803EB2A8_MEMBERS \
+/* ScrBinaryList: vtable ScrBinaryList_vtbl (auto/text_80098F00.c); ctor/dtor ScrBinaryList_ctor, ScrBinaryList_dtor; alloc size 0x3C; base Obj803DFE00 */
+#define ScrBinaryList_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u32 f38;
-typedef struct Obj803EB2A8 { Obj803EB2A8_MEMBERS } Obj803EB2A8;
-/* Obj803EB2E0: vtable lbl_803EB2E0 (auto/text_80098F00.c); ctor/dtor fn_8009A680, fn_8009A790; alloc size 0x248; base Obj803DFE00 */
-typedef struct Obj803EB2E0 {
+typedef struct ScrBinaryList { ScrBinaryList_MEMBERS } ScrBinaryList;
+/* MrsDebugFlagEditor: vtable MrsDebugFlagEditor_vtbl (auto/text_80098F00.c); ctor/dtor MrsDebugFlagEditor_ctor, MrsDebugFlagEditor_dtor; alloc size 0x248; base Obj803DFE00 */
+typedef struct MrsDebugFlagEditor {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -56,8 +56,8 @@ typedef struct Obj803EB2E0 {
     s32 f23C;
     s32 f240;
     s32 f244;
-} Obj803EB2E0;
-#include "cls/Obj803EBFB0.h"
+} MrsDebugFlagEditor;
+#include "cls/ScrProcess.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_StrRef_release_obj T_StrRef_release_obj;
@@ -92,9 +92,9 @@ extern void *memset(void *, int, unsigned long);
 
 #include "cls/Variant.h"
 
-M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+M2C_UNK IzFree(void*,M2C_UNK);
 
-extern s32 lbl_8056FC10;
+extern s32 gIzEmptyString;
 
 static inline s32 VariantInt(Variant *v) {
 if(v->type==0) return v->value.i;
@@ -102,12 +102,12 @@ if(v->type==1) return (s32)v->value.f;
 return 0;
 }
 
-void fn_8000D810();
+void GnkDelete();
 
 u32 strlen(const char *);
 
 static inline void StrRef_init(void **self, const char *s) {
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 flag;
     s32 len;
     s32 ret;
@@ -121,7 +121,7 @@ static inline void StrRef_init(void **self, const char *s) {
         if (s == NULL || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(self, s, len, 0);
+            ret = IzStringRep_Create(self, s, len, 0);
         }
     } else {
         ret = 0;
@@ -138,22 +138,22 @@ static inline void StrRef_release(void **self) {
         count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
 }
 
-void fn_80098F00(Obj803EB2E0 *arg0);
+void fn_80098F00(MrsDebugFlagEditor *arg0);
 
-void fn_80098F10(Obj803EB2E0 *arg0, s32 arg1, s32 arg2);
+void fn_80098F10(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
-u32 fn_80098F58(Obj803EB2E0 *arg0);
+u32 fn_80098F58(MrsDebugFlagEditor *arg0);
 
-u16 fn_80098F94(Obj803EB2E0 *arg0);
+u16 fn_80098F94(MrsDebugFlagEditor *arg0);
 
-void fn_80098FC8(Obj803EB2E0 *arg0);
+void fn_80098FC8(MrsDebugFlagEditor *arg0);
 
-void fn_80098FDC(Obj803EB2E0 *arg0, s32 arg1, s32 arg2);
+void fn_80098FDC(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
 s32 fn_80098FE8(const void *arg0, s32 arg1);
 
@@ -165,22 +165,22 @@ s32 fn_80099074(s32 *arg0, s32 arg1);
 
 s32 fn_800990F8(s32 *arg0, s32 arg1);
 
-void fn_800991B0(Obj803EB2E0 *arg0);
+void fn_800991B0(MrsDebugFlagEditor *arg0);
 
 void * fn_800991C0(void *arg0, s32 arg1);
 
-void fn_80099200(Obj803EB2E0 *arg0, s32 arg1, s32 arg2);
+void fn_80099200(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8009920C(void **arg0,s32 arg1);
+s32 ScrMesMark_Add(void **arg0,s32 arg1);
 
-void fn_800994A0(void **arg0,s32 arg1,s32 arg2,s32 arg3);
+void ScrMesMark_Get(void **arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_80099690(void **arg0,s32 arg1,s32 arg2);
+s32 ScrMesMark_Get2(void **arg0,s32 arg1,s32 arg2);
 
 s32 fn_80099864(s32 *arg0);
 
 s32 fn_800998A0(s32 *arg0, u32 *arg1, s32 arg2);
-s32 fn_80099970(Obj803EB2E0 *arg0, T_fn_80099970_arg1 *arg1);
+s32 ScrMesMark_Load(MrsDebugFlagEditor *arg0, T_fn_80099970_arg1 *arg1);
 
 s32 fn_80099A24(s32 arg0, s32 *arg1, s32 *arg2);
 
@@ -192,11 +192,11 @@ u32 fn_80099B90(s32 arg0);
 
 s32 fn_80099BC4(s32 arg0, s32 arg1);
 
-void * fn_80099BD4(void **arg0,s32 arg1);
+void * ScrMesMark_Check(void **arg0,s32 arg1);
 
 s32 fn_80099D4C(void **arg0);
 
-void fn_80099D68(Obj803EB2E0 *arg0);
+void fn_80099D68(MrsDebugFlagEditor *arg0);
 
 s32 * fn_80099D7C(s32 *arg0, s32 arg1);
 
@@ -212,25 +212,25 @@ s32 fn_80099F74(void *arg0);
 
 s32 fn_80099F84(s32 *arg0, u32 *arg1, s32 arg2);
 
-s32 fn_8009A06C(s32 *arg0, s32 *arg1);
+s32 ScrMesMark_LoadWork(s32 *arg0, s32 *arg1);
 
-void * fn_8009A154(Obj803EB2A8 *arg0);
+void * ScrBinaryList_ctor(ScrBinaryList *arg0);
 
-void * fn_8009A1A0(Obj803EB2A8 *arg0, s32 arg1);
+void * ScrBinaryList_dtor(ScrBinaryList *arg0, s32 arg1);
 
-void fn_8009A20C(Obj803EB2A8 *arg0);
+void ScrBinaryList_Clear(ScrBinaryList *arg0);
 
-M2C_UNK fn_8009A2A0(Obj803EB2E0 *arg0, s32 arg1, s32 arg2, u8 *arg3);
+M2C_UNK ScrBinaryList_Load(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2, u8 *arg3);
 
-void * fn_8009A3D0(Obj803EB2A8 *arg0, u32 arg1);
+void * fn_8009A3D0(ScrBinaryList *arg0, u32 arg1);
 
 #pragma opt_propagation off
-void ** fn_8009A400(Obj803EB2A8 *arg0, u32 arg1);
-void fn_8009A498(T_fn_8009A498_arg0 *arg0, u32 arg1);
+void ** fn_8009A400(ScrBinaryList *arg0, u32 arg1);
+void ScrBinaryList_Release(T_fn_8009A498_arg0 *arg0, u32 arg1);
 
 s32 fn_8009A554(S8009A554 *arg0);
 
-u32 fn_8009A570(Obj803EB2A8 *arg0, u32 arg1);
+u32 fn_8009A570(ScrBinaryList *arg0, u32 arg1);
 
 s32 fn_8009A5AC(void);
 
@@ -239,19 +239,19 @@ s32 fn_8009A5FC(s32 arg0, s32 arg1, s32 arg2);
 u32 fn_8009A634(void *arg0);
 
 #pragma cplusplus off
-M2C_UNK fn_8009A680(Obj803EB2E0 *arg0, s32 arg1);
+M2C_UNK MrsDebugFlagEditor_ctor(MrsDebugFlagEditor *arg0, s32 arg1);
 #pragma cplusplus reset
-M2C_UNK fn_8009A680(Obj803EB2E0 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *);
+M2C_UNK MrsDebugFlagEditor_ctor(MrsDebugFlagEditor *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *);
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
-    void fn_8009ABC4(Obj803EB2E0 *);
-    extern void *lbl_803EB2E0[];
+    void fn_8009ABC4(MrsDebugFlagEditor *);
+    extern void *MrsDebugFlagEditor_vtbl[];
     extern s32 lbl_8056FE30;
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
 
-    fn_800177E8(arg0);
-    arg0->f10 = (M2C_UNK *)lbl_803EB2E0;
+    GnkTask_ctor2(arg0);
+    arg0->f10 = (M2C_UNK *)MrsDebugFlagEditor_vtbl;
     __construct_array(arg0->fF0, fn_800735AC, fn_80007508, 0x14, 0xA);
     arg0->f1F4 = 0;
     arg0->f1F0 = 0;
@@ -275,16 +275,16 @@ M2C_UNK fn_8009A680(Obj803EB2E0 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus off
-void * fn_8009A790(Obj803EB2E0 *arg0, s32 arg1);
+void * MrsDebugFlagEditor_dtor(MrsDebugFlagEditor *arg0, s32 arg1);
 #pragma cplusplus reset
-void *fn_8009A790(Obj803EB2E0 *arg0, s32 arg1) {
+void *MrsDebugFlagEditor_dtor(MrsDebugFlagEditor *arg0, s32 arg1) {
     void fn_8009AC10();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK fn_80007508();
-    extern void *lbl_803EB2E0[];
+    extern void *MrsDebugFlagEditor_vtbl[];
     extern s32 lbl_8056FE30;
     T_fn_8009A790_inner *inner;
     u8 *ref;
@@ -292,7 +292,7 @@ void *fn_8009A790(Obj803EB2E0 *arg0, s32 arg1) {
     s32 count;
 
     if (arg0 != NULL) {
-        arg0->f10 = (M2C_UNK *)lbl_803EB2E0;
+        arg0->f10 = (M2C_UNK *)MrsDebugFlagEditor_vtbl;
         if ((u32) lbl_8056FE30 == (u32) arg0) {
             lbl_8056FE30 = 0;
         }
@@ -306,7 +306,7 @@ void *fn_8009A790(Obj803EB2E0 *arg0, s32 arg1) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
                     if (count == 0) {
-                        fn_8037D0E8(obj, 0);
+                        IzFree(obj, 0);
                     }
                 }
             }
@@ -315,34 +315,34 @@ void *fn_8009A790(Obj803EB2E0 *arg0, s32 arg1) {
         if (ref != NULL) {
             __destroy_arr(ref + 0x50, (void *) fn_80007508, 0x14, 0xA);
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
 #pragma cplusplus off
-void fn_8009A870(Obj803EB2E0 *arg0);
+void MrsDebugFlagEditor_Phase2Pre(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009A870(Obj803EB2E0 *arg0) {
-M2C_UNK fn_8009AAB0(Obj803EB2E0 *);
-void fn_8009AC14(Obj803EB2E0 *);
-void fn_8009ABAC(Obj803EB2E0 *);
-void fn_8009AB04(Obj803EB2E0 *);
-s32 fn_8009ABBC(Obj803EB2E0 *);
-void fn_8009AB08(Obj803EB2E0 *);
-void fn_8009AB0C(Obj803EB2E0 *,Obj803EB2E0 *,s32,s32);
-M2C_UNK fn_8009AE54(s32,Variant*);
-void fn_8009ABB8(Obj803EB2E0 *);
-void fn_8009AC60(Obj803EB2E0 *);
+void MrsDebugFlagEditor_Phase2Pre(MrsDebugFlagEditor *arg0) {
+M2C_UNK fn_8009AAB0(MrsDebugFlagEditor *);
+void fn_8009AC14(MrsDebugFlagEditor *);
+void fn_8009ABAC(MrsDebugFlagEditor *);
+void fn_8009AB04(MrsDebugFlagEditor *);
+s32 fn_8009ABBC(MrsDebugFlagEditor *);
+void fn_8009AB08(MrsDebugFlagEditor *);
+void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *,MrsDebugFlagEditor *,s32,s32);
+M2C_UNK ScrValue_Assign(s32,Variant*);
+void fn_8009ABB8(MrsDebugFlagEditor *);
+void fn_8009AC60(MrsDebugFlagEditor *);
 extern u8 lbl_8043B210[];
 
 Variant v;
 s32 b,a,count;
 f32 zero,changed;
-Obj803EB2E0 *p;
+MrsDebugFlagEditor *p;
 u8 *q;
 Variant *dest;
 s32 i;
@@ -356,12 +356,12 @@ fn_8009AB08(arg0);
 p=arg0;
 q=(u8*)arg0;
 dest=(Variant*)&arg0->fF0;
-for(i=0;i<10 && i<arg0->f1E0;p = (Obj803EB2E0 *)&p->f4,q+=0x14,dest++,i++) {
-fn_8009AB0C((Obj803EB2E0 *)(&v),(arg0),p->fA0,p->fC8);
+for(i=0;i<10 && i<arg0->f1E0;p = (MrsDebugFlagEditor *)&p->f4,q+=0x14,dest++,i++) {
+MrsDebugFlagEditor_ReadFlag((MrsDebugFlagEditor *)(&v),(arg0),p->fA0,p->fC8);
 a=VariantInt((Variant*)(q+0xF0));
 b=VariantInt(&v);
 if(a!=b) {
-fn_8009AE54((s32)dest,&v);
+ScrValue_Assign((s32)dest,&v);
 p->f1B8=60.0f;
 }
 if(0.0f<p->f1B8)
@@ -371,7 +371,7 @@ obj=v.obj;
 if(obj!=NULL) {
 count=obj->f8-1;
 obj->f8=count;
-if(count==0) fn_8037D0E8(obj,0);
+if(count==0) IzFree(obj,0);
 }
 }
 }
@@ -381,11 +381,11 @@ fn_8009AC60(arg0);
 }
 
 #pragma cplusplus off
-void fn_8009AA64(Obj803EB2E0 *arg0);
+void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009AA64(Obj803EB2E0 *arg0) {
+void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0) {
     M2C_UNK fn_8009AAB0();
-    M2C_UNK fn_8009AC64(Obj803EB2E0 *);
+    M2C_UNK fn_8009AC64(MrsDebugFlagEditor *);
     if (((s32)arg0->f4) & 0x8000) {
         fn_8009AAB0();
         if ((s32) arg0->f34 != 0) {
@@ -395,57 +395,57 @@ void fn_8009AA64(Obj803EB2E0 *arg0) {
 }
 
 #pragma cplusplus off
-M2C_UNK fn_8009AAB0(Obj803EB2E0 *arg0);
+M2C_UNK fn_8009AAB0(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-M2C_UNK fn_8009AAB0(Obj803EB2E0 *arg0) {
-    s32 fn_800A6B60();
-    void *fn_800A3CB4(s32, s32);
-    s32 fn_800A6164(void *);
+M2C_UNK fn_8009AAB0(MrsDebugFlagEditor *arg0) {
+    s32 ScrSystem_Get();
+    void *ScrSystem_FindHandle(s32, s32);
+    s32 ScrHandle_GetCurrentProcess(void *);
     s32 mgr;
     void *obj;
 
     arg0->f1E8 = 0;
-    mgr = fn_800A6B60();
+    mgr = ScrSystem_Get();
     if (mgr != 0) {
-        obj = fn_800A3CB4(mgr, arg0->f1E4);
+        obj = ScrSystem_FindHandle(mgr, arg0->f1E4);
         if (obj != NULL) {
-            arg0->f1E8 = fn_800A6164(obj);
+            arg0->f1E8 = ScrHandle_GetCurrentProcess(obj);
         }
     }
 }
 
 #pragma cplusplus off
-void fn_8009AB04(Obj803EB2E0 *arg0);
+void fn_8009AB04(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009AB04(Obj803EB2E0 *arg0) {
+void fn_8009AB04(MrsDebugFlagEditor *arg0) {
 
 }
 
 #pragma cplusplus off
-void fn_8009AB08(Obj803EB2E0 *arg0);
+void fn_8009AB08(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009AB08(Obj803EB2E0 *arg0) {
+void fn_8009AB08(MrsDebugFlagEditor *arg0) {
 
 }
 
 #pragma cplusplus off
-void fn_8009AB0C(Obj803EB2E0 *arg0, Obj803EB2E0 *arg1, s32 arg2, s32 arg3);
+void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *arg0, MrsDebugFlagEditor *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-void fn_8009AB0C(Obj803EB2E0 *arg0,Obj803EB2E0 *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8000ED4C(const char *, ...);
-    M2C_UNK fn_800A5464();
-    M2C_UNK fn_800A3228(void *, s32, s32, s32);
-    s32 fn_800A6B18();
+void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *arg0,MrsDebugFlagEditor *arg1, s32 arg2, s32 arg3) {
+    M2C_UNK GnkErrorf(const char *, ...);
+    M2C_UNK ScrProcess_ReadFlag();
+    M2C_UNK ScrFlag_Read(void *, s32, s32, s32);
+    s32 ScrFlag_Get();
     extern const char lbl_803B8A70[];
     s32 temp;
 
     temp = arg1->f1E8;
     if (temp != 0) {
-        fn_800A5464(arg0, temp);
+        ScrProcess_ReadFlag(arg0, temp);
     } else if (arg1->f38 <= 4) {
-        fn_800A3228(arg0, fn_800A6B18(), arg2, arg3);
+        ScrFlag_Read(arg0, ScrFlag_Get(), arg2, arg3);
     } else {
-        fn_8000ED4C(lbl_803B8A70);
+        GnkErrorf(lbl_803B8A70);
         arg0->f4 = 0;
         arg0->f0 = 0;
         arg0->f10 = 0;
@@ -453,35 +453,35 @@ void fn_8009AB0C(Obj803EB2E0 *arg0,Obj803EB2E0 *arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma cplusplus off
-void fn_8009ABAC(Obj803EB2E0 *arg0);
+void fn_8009ABAC(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009ABAC(Obj803EB2E0 *arg0) {
+void fn_8009ABAC(MrsDebugFlagEditor *arg0) {
     arg0->f22C = 0;
 }
 
 #pragma cplusplus off
-void fn_8009ABB8(Obj803EB2E0 *arg0);
+void fn_8009ABB8(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009ABB8(Obj803EB2E0 *arg0) {
+void fn_8009ABB8(MrsDebugFlagEditor *arg0) {
 
 }
 
 #pragma cplusplus off
-s32 fn_8009ABBC(Obj803EB2E0 *arg0);
+s32 fn_8009ABBC(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-s32 fn_8009ABBC(Obj803EB2E0 *arg0) {
+s32 fn_8009ABBC(MrsDebugFlagEditor *arg0) {
     return 0;
 }
 
 #pragma cplusplus off
-void fn_8009ABC4(Obj803EB2E0 *arg0);
+void fn_8009ABC4(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009ABC4(Obj803EB2E0 *arg0) {
-    f32 fn_80381588(s32);
+void fn_8009ABC4(MrsDebugFlagEditor *arg0) {
+    f32 IzUtoF(s32);
 
     arg0->f230 = 0x2C;
     arg0->f234 = 0x44;
-    arg0->f238 = fn_80381588(0xA0) / 255.0f;
+    arg0->f238 = IzUtoF(0xA0) / 255.0f;
 }
 
 #pragma cplusplus off
@@ -492,48 +492,48 @@ void fn_8009AC10(void) {
 }
 
 #pragma cplusplus off
-void fn_8009AC14(Obj803EB2E0 *arg0);
+void fn_8009AC14(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009AC14(Obj803EB2E0 *arg0) {
-    M2C_UNK fn_80360E14(M2C_UNK);
-    M2C_UNK fn_80360E18(M2C_UNK);
-    M2C_UNK fn_80360E3C();
-    fn_80360E3C();
-    fn_80360E18(0xE);
-    fn_80360E14(0);
+void fn_8009AC14(MrsDebugFlagEditor *arg0) {
+    M2C_UNK HyDbgPrint_SetColor(M2C_UNK);
+    M2C_UNK HyDbgPrint_SetSize(M2C_UNK);
+    M2C_UNK HyDbgPrint_Push();
+    HyDbgPrint_Push();
+    HyDbgPrint_SetSize(0xE);
+    HyDbgPrint_SetColor(0);
     arg0->f23C = 0;
     arg0->f240 = 0;
     arg0->f244 = 0;
 }
 
 #pragma cplusplus off
-void fn_8009AC60(Obj803EB2E0 *arg0);
+void fn_8009AC60(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-void fn_8009AC60(Obj803EB2E0 *arg0) {
-    M2C_UNK fn_80360EA0();
-    fn_80360EA0();
+void fn_8009AC60(MrsDebugFlagEditor *arg0) {
+    M2C_UNK HyDbgPrint_Pop();
+    HyDbgPrint_Pop();
 }
 
 #pragma cplusplus off
-M2C_UNK fn_8009AC64(Obj803EB2E0 *arg0);
+M2C_UNK fn_8009AC64(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-M2C_UNK fn_8009AC64(Obj803EB2E0 *arg0) {
-extern void *lbl_805709A0;
+M2C_UNK fn_8009AC64(MrsDebugFlagEditor *arg0) {
+extern void *gHyCurrentEnv;
 
-void fn_8000FC28(void);
-void fn_8000FC40(void);
+void GnkEnvPush(void);
+void GnkEnvPop(void);
 void fn_8000FCF8(void);
-void fn_8035E06C(s32, s32, s32);
+void HyAttr_SetFlags(s32, s32, s32);
 void fn_80362410(void *, s32, s32);
-void fn_80362950(void *);
-void fn_80362968(void *);
-s32 fn_80362980(void *);
-void fn_80362BB0(void *);
-void fn_80363004(void *);
-void fn_80363074(void *);
-s32 fn_8038155C(f32);
-void fn_8039E28C(void);
-void fn_8039E338(s32, s32, void *);
+void HyEnv_PushMatrix(void *);
+void HyEnv_PopMatrix(void *);
+s32 HyEnv_GetMatrix(void *);
+void HyEnv_CommitAttr(void *);
+void HyEnv_PushAttr(void *);
+void HyEnv_PopAttr(void *);
+s32 IzFtoU(f32);
+void IzMtx_Identity(void);
+void IzMtx_CopyTranslate(s32, s32, void *);
 struct { f32 x, y, z; u32 color; } v[4];
 struct { s32 a, b; s32 z; s32 d; } m;
 S80362BB0 *g;
@@ -544,11 +544,11 @@ f32 bottom;
 f32 left;
 f32 right;
 s32 r;
-fn_8000FC28();
+GnkEnvPush();
 fn_8000FCF8();
-fn_80363004(lbl_805709A0);
-fn_80362950(lbl_805709A0);
-color=fn_8038155C(255.0f*arg0->f238)<<24;
+HyEnv_PushAttr(gHyCurrentEnv);
+HyEnv_PushMatrix(gHyCurrentEnv);
+color=IzFtoU(255.0f*arg0->f238)<<24;
 one=0.0f;
 top=arg0->f234-4;
 bottom=arg0->f240+arg0->f234+(arg0->f240+1)*14+4;
@@ -559,32 +559,32 @@ v[1].x=left; v[2].x=right; v[3].x=right;
 v[1].y=bottom; v[2].y=top; v[3].y=bottom;
 v[0].z=one; v[1].z=one; v[2].z=one; v[3].z=one;
 v[3].color=color; v[2].color=color; v[1].color=color; v[0].color=color;
-fn_80362980(lbl_805709A0);
-fn_8039E28C();
-r=fn_80362980(lbl_805709A0);
+HyEnv_GetMatrix(gHyCurrentEnv);
+IzMtx_Identity();
+r=HyEnv_GetMatrix(gHyCurrentEnv);
 m.z=0; m.a=0; m.b=0; m.d=0;
 *(f32*)&m.z=one;
-fn_8039E338(r,r,&m);
-g=lbl_805709A0;
-fn_80362BB0(g);
-fn_8035E06C(((s32)g->f120),-1,0x800);
+IzMtx_CopyTranslate(r,r,&m);
+g=gHyCurrentEnv;
+HyEnv_CommitAttr(g);
+HyAttr_SetFlags(((s32)g->f120),-1,0x800);
 fn_80362410(v,4,1);
-fn_80362968(lbl_805709A0);
-fn_80363074(lbl_805709A0);
-fn_8000FC40();
+HyEnv_PopMatrix(gHyCurrentEnv);
+HyEnv_PopAttr(gHyCurrentEnv);
+GnkEnvPop();
 }
 
 #pragma cplusplus off
-void fn_8009AE0C(s32 arg0);
+void MrsDebugFlagEditor_Create(s32 arg0);
 #pragma cplusplus reset
-void fn_8009AE0C(s32 arg0) {
-    void *fn_8001787C(s32);
-    M2C_UNK fn_8009A680(Obj803EB2E0 *, s32);
+void MrsDebugFlagEditor_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    M2C_UNK MrsDebugFlagEditor_ctor(MrsDebugFlagEditor *, s32);
     void *temp_r3;
 
-    temp_r3 = fn_8001787C(0x248);
+    temp_r3 = GnkTask_New(0x248);
     if (temp_r3 != 0) {
-        fn_8009A680(temp_r3, arg0);
+        MrsDebugFlagEditor_ctor(temp_r3, arg0);
     }
 }
 
@@ -597,9 +597,9 @@ s32 fn_8009AE4C(void) {
 }
 
 #pragma cplusplus off
-M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1);
+M2C_UNK ScrValue_Assign(s32 arg0, Variant *arg1);
 #pragma cplusplus reset
-M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1) {
+M2C_UNK ScrValue_Assign(s32 arg0, Variant *arg1) {
     Variant *self = (Variant *) arg0;
     T_StrRef_release_obj *obj;
     s32 count;
@@ -613,7 +613,7 @@ M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
                 if (count == 0) {
-                    fn_8037D0E8(obj, 0);
+                    IzFree(obj, 0);
                 }
             }
             obj = arg1->obj;
@@ -632,7 +632,7 @@ M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1) {
 void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     s32 sp8[2];
     T_StrRef_release_obj *obj;
     const char *str;
@@ -648,7 +648,7 @@ void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
         register count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
     if (str != NULL && *str != 0) {
@@ -656,7 +656,7 @@ void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
         if (str == NULL || len <= 0) {
             res = 0;
         } else {
-            res = fn_803ACD98(&arg0->obj, str, len, 0);
+            res = IzStringRep_Create(&arg0->obj, str, len, 0);
         }
         arg0->obj = (void *) res;
     } else {
@@ -667,12 +667,12 @@ void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
     arg0->unkC = arg2;
 }
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
-long fn_8000D7B8(long);
-M2C_UNK fn_8037EDD0(s32, void *, u32);
+long GnkNewArray(long);
+M2C_UNK IzMemCopy(s32, void *, u32);
 
-s32 fn_8000ED4C(const char *,...);
+s32 GnkErrorf(const char *,...);
 
 /* .rodata 803B8960-803B8A98 */
 extern const char lbl_803B8960[0xC8];
@@ -680,23 +680,23 @@ extern const u8 lbl_803B8A28[0x48];
 const char lbl_803B8A70[0x22] = "DebugFlagEditor:flag type invalid";
 
 /* .data 803EB2A8-803EB318 (moved from auto_data/data_803EB2A8.c) */
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC68();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void fn_800074F8();
-extern void *lbl_803EB2A8[14];
-void *lbl_803EB2E0[14] = {
-    0, 0, &fn_8009A790, &fn_803ABC60,
-    &fn_803ABC64, &fn_8009A870, &fn_803ABC6C, &fn_8009AA64,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Pre();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void IzTask_Kill();
+extern void *ScrBinaryList_vtbl[14];
+void *MrsDebugFlagEditor_vtbl[14] = {
+    0, 0, &MrsDebugFlagEditor_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &MrsDebugFlagEditor_Phase2Pre, &IzTask_Phase2Post, &MrsDebugFlagEditor_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 
 s32 lbl_8056FE30 = 0;

@@ -1,20 +1,20 @@
 /* Functions from 0x8039FE3C to 0x803A1100, a part of text_8039FE3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803A0718: first parameter of fn_803A0718 */
+/* S803A0718: first parameter of IzHtsf_CalcSize */
 #define S803A0718_MEMBERS \
     u8 p0[0x4]; \
     u16 f4; \
     u16 f6;
 typedef struct S803A0718 { S803A0718_MEMBERS } S803A0718;
-/* S803A0C68: first parameter of fn_803A0C68 */
+/* S803A0C68: first parameter of IzVec4_Copy */
 #define S803A0C68_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC;
 typedef struct S803A0C68 { S803A0C68_MEMBERS } S803A0C68;
-/* S803A0F2C: first parameter of fn_803A0F2C */
+/* S803A0F2C: first parameter of IzVec3i_Lerp */
 #define S803A0F2C_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -59,12 +59,12 @@ struct T_fn_803A1018_b { T_fn_803A1018_b_MEMBERS };
 
 extern s32 lbl_8056E020[];
 
-f32 fn_8039DF20(f32);
-M2C_UNK fn_803A1100(f32 *, const f32 *);
+f32 IzFSqrt(f32);
+M2C_UNK IzVec_Normalize(f32 *, const f32 *);
 
 typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
 
-f32 fn_8039AE80(u32 arg0);
+f32 IzU32ToF32(u32 arg0);
 
 extern u8 lbl_80570B6C;
 
@@ -76,44 +76,44 @@ void fn_8038ED64(void);
 
 void fn_80399D08(void);
 
-void fn_8039AAF8(void);
+void IzFrame_Init(void);
 
-void fn_8039AB58(void);
+void IzFrame_Exit(void);
 
-void fn_8039AE54(void);
+void IzF32ToU32(void);
 
 void fn_8039B1F8(void);
 
-M2C_UNK fn_8039B1FC(void);
+M2C_UNK IzRState_Init(void);
 void fn_8039B290(void);
 
-void fn_8039C770(void);
+void IzVideo_ConfigureRenderMode(void);
 
-void * fn_8039C840(void);
+void * IzVideo_GetRenderMode(void);
 
-void fn_8039E234(void);
+void IzRand_Init(void);
 
-void fn_8039E28C(void);
+void IzMtx_Identity(void);
 
-void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039E2BC(s32 arg0, s32 arg1);
+void IzMtx_Translate(s32 arg0, s32 arg1);
 
-void fn_8039E414(f32 *arg0, const f32 *arg1);
+void IzMtx_Inverse(f32 *arg0, const f32 *arg1);
 
-void fn_8039E528(void *arg0, const void *arg1);
+void IzMtx_GetTrans(void *arg0, const void *arg1);
 
-void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2);
+void IzMtx_MultVecRot(f32 *arg0, f32 *arg1, f32 *arg2);
 
-void fn_8039E97C(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_CopyRotX(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039E9C0(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_CopyRotY(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039EA04(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_CopyRotZ(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
-void fn_8039F828(f32 *m, const f32 *q);
+void IzQuat_ToMtx(f32 *m, const f32 *q);
 
 s32 fn_8039FE3C(void) {
     return 1;
@@ -141,57 +141,57 @@ void fn_8039FE5C(void) {
     lbl_80570BF0 = 0;
 }
 
-void fn_8039FE68(void) {
-    void fn_8039EBFC();
-    extern u8 lbl_8056EA30[0x30];
+void IzRender_ResetModelMtx(void) {
+    void IzStdMemcpy();
+    extern u8 gIzModelMtx[0x30];
 
-    fn_8039EBFC(lbl_8056EA30, (lbl_803DB7A0), 0x30);
+    IzStdMemcpy(gIzModelMtx, (lbl_803DB7A0), 0x30);
 }
 
 void fn_8039FE80(void) {
 
 }
 
-void fn_8039FE84(s32 arg0) {
-    void fn_8039EBFC();
-    extern u8 lbl_8056EA30[0x30];
+void IzRender_SetModelMtx(s32 arg0) {
+    void IzStdMemcpy();
+    extern u8 gIzModelMtx[0x30];
 
-    fn_8039EBFC(lbl_8056EA30, arg0, 0x30);
+    IzStdMemcpy(gIzModelMtx, arg0, 0x30);
 }
 
 void fn_8039FE98(void) {
-    void fn_8039EBFC();
+    void IzStdMemcpy();
     extern u8 lbl_8056EA60[0x30];
 
-    fn_8039EBFC(lbl_8056EA60, (lbl_803DB7A0), 0x30);
+    IzStdMemcpy(lbl_8056EA60, (lbl_803DB7A0), 0x30);
 }
 
 void fn_8039FEB0(void) {
 
 }
 
-void fn_8039FEB4(void) {
-    void fn_8039EBFC();
-    extern u8 lbl_8056EA90[0x30];
-    extern u8 lbl_8056EAC0[0x30];
+void IzRender_ResetViewMtx(void) {
+    void IzStdMemcpy();
+    extern u8 gIzViewMtx[0x30];
+    extern u8 gIzViewInvMtx[0x30];
 
-    fn_8039EBFC(lbl_8056EA90, (lbl_803DB7A0), 0x30);
-    fn_8039EBFC(lbl_8056EAC0, (lbl_803DB7A0), 0x30);
+    IzStdMemcpy(gIzViewMtx, (lbl_803DB7A0), 0x30);
+    IzStdMemcpy(gIzViewInvMtx, (lbl_803DB7A0), 0x30);
 }
 
 void fn_8039FF04(void) {
 
 }
 
-void fn_8039FF08(s32 arg0) {
-    void fn_8039EBFC();
-    void fn_8039E414();
-    extern u8 lbl_8056EA90[0x30];
-    extern u8 lbl_8056EAC0[0x30];
+void IzRender_SetViewMtx(s32 arg0) {
+    void IzStdMemcpy();
+    void IzMtx_Inverse();
+    extern u8 gIzViewMtx[0x30];
+    extern u8 gIzViewInvMtx[0x30];
     extern s32 lbl_8056E020[];
 
-    fn_8039EBFC(lbl_8056EA90, arg0, 0x30);
-    fn_8039E414(lbl_8056EAC0, arg0);
+    IzStdMemcpy(gIzViewMtx, arg0, 0x30);
+    IzMtx_Inverse(gIzViewInvMtx, arg0);
     lbl_8056E020[0xB0 / 4] |= 2;
 }
 
@@ -239,19 +239,19 @@ s32 fn_8039FFD8(s32 arg0) {
     return ((M2C_UNK *)lbl_8056EB30)[arg0];
 }
 
-void fn_8039FFEC(void) {
-    void fn_8039FEB4(void);
+void IzRender_InitMtxState(void) {
+    void IzRender_ResetViewMtx(void);
     void fn_8039FF68(void);
 
     fn_8039FE48();
     fn_8039FE50();
-    fn_8039FE68();
-    fn_8039FEB4();
+    IzRender_ResetModelMtx();
+    IzRender_ResetViewMtx();
     fn_8039FE98();
     fn_8039FF68();
 }
 
-void fn_803A0020(void) {
+void IzRender_ExitMtxState(void) {
     fn_8039FF90();
     fn_8039FEB0();
     fn_8039FF04();
@@ -280,7 +280,7 @@ void fn_803A0070(void) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-void fn_803A0088(void) {
+void IzSys_Boot(void) {
     void DVDInit();
     s32 OSGetMEM1ArenaHi(), OSGetMEM1ArenaLo(), OSGetMEM2ArenaHi(), OSGetMEM2ArenaLo();
     void OSSetMEM1ArenaLo(s32), OSSetMEM2ArenaLo(s32);
@@ -291,13 +291,13 @@ void fn_803A0088(void) {
     s32 MEMAllocFromAllocator(void *, s32);
     void MEMInitAllocatorForExpHeap(void *, s32, s32);
     u16 OSGetFontEncode();
-    void OSInitFont(), fn_8039C770();
+    void OSInitFont(), IzVideo_ConfigureRenderMode();
     extern const u32 lbl_803DB890[10];
-    extern void *lbl_80570BEC;
-    extern s32 lbl_80570C10;
-    extern s32 lbl_80570C14;
-    extern s32 lbl_80570C18;
-    extern s32 lbl_80570C1C;
+    extern void *gIzDbgFontHeader;
+    extern s32 gIzMem1Base;
+    extern s32 gIzMem1Size;
+    extern s32 gIzMem2Base;
+    extern s32 gIzMem2Size;
     u8 sp18[16], sp8[16];
     u32 size;
     s32 lo, hi;
@@ -307,51 +307,51 @@ void fn_803A0088(void) {
     printf(((u8 *)lbl_803DB890),lo,hi,size,size>>20);
     lo=MEMCreateExpHeapEx(lo,size,4); OSSetMEM1ArenaLo(hi);
     MEMInitAllocatorForExpHeap(sp18,lo,32);
-    lbl_80570C14=MEMGetAllocatableSizeForExpHeapEx(lo,4);
-    lbl_80570C10=MEMAllocFromAllocator(sp18,lbl_80570C14);
+    gIzMem1Size=MEMGetAllocatableSizeForExpHeapEx(lo,4);
+    gIzMem1Base=MEMAllocFromAllocator(sp18,gIzMem1Size);
     lo=OSGetMEM2ArenaLo(); hi=OSGetMEM2ArenaHi(); size=hi-lo;
     printf(((u8 *)lbl_803DB890)+20,lo,hi,size,size>>20);
     lo=MEMCreateExpHeapEx(lo,size,4); OSSetMEM2ArenaLo(hi);
     MEMInitAllocatorForExpHeap(sp8,lo,32);
-    lbl_80570C1C=MEMGetAllocatableSizeForExpHeapEx(lo,4);
-    lbl_80570C18=MEMAllocFromAllocator(sp8,lbl_80570C1C);
+    gIzMem2Size=MEMGetAllocatableSizeForExpHeapEx(lo,4);
+    gIzMem2Base=MEMAllocFromAllocator(sp8,gIzMem2Size);
     if(OSGetFontEncode()==1) {
-        base=lbl_80570C18;
-        remaining=lbl_80570C1C;
+        base=gIzMem2Base;
+        remaining=gIzMem2Size;
         next=base+0x120000;
-        lbl_80570BEC=(void *)base;
-        lbl_80570C18=next+0xF00;
+        gIzDbgFontHeader=(void *)base;
+        gIzMem2Base=next+0xF00;
         remaining-=0x120000;
-        lbl_80570C1C=remaining-0xF00;
+        gIzMem2Size=remaining-0xF00;
     } else {
-        base=lbl_80570C18;
-        remaining=lbl_80570C1C;
+        base=gIzMem2Base;
+        remaining=gIzMem2Size;
         next=base+0x20000;
-        lbl_80570BEC=(void *)base;
-        lbl_80570C18=next+0x120;
+        gIzDbgFontHeader=(void *)base;
+        gIzMem2Base=next+0x120;
         remaining-=0x20000;
-        lbl_80570C1C=remaining-0x120;
+        gIzMem2Size=remaining-0x120;
     }
-    OSInitFont(); fn_8039C770();
+    OSInitFont(); IzVideo_ConfigureRenderMode();
 }
 #pragma global_optimizer reset
 
-void fn_803A0234(const s32 *arg0, u8 *arg1, s32 arg2) {
+void IzVideo_Init(const s32 *arg0, u8 *arg1, s32 arg2) {
     struct Q16 { s32 v[4]; };
     struct Sizes { s32 ptr[3]; s32 size[3]; };
-    void *fn_8039C840(void);
+    void *IzVideo_GetRenderMode(void);
     M2C_UNK GXInit();
-    M2C_UNK fn_803864E0();
+    M2C_UNK IzGxSetCopyClear();
     M2C_UNK GXCopyDisp(s32, s32);
     M2C_UNK GXSetDispCopyGamma();
     M2C_UNK VISetNextFrameBuffer(s32);
     M2C_UNK VIFlush();
     M2C_UNK VIWaitForRetrace();
     u32 VIGetRetraceCount();
-    void fn_80386300(void);
-    void fn_8039AAF8(void);
-    void fn_803A1754(void *);
-    extern T_lbl_8056EAF0 lbl_8056EAF0;
+    void IzGxInitRenderMode(void);
+    void IzFrame_Init(void);
+    void IzDispBuf_Init(void *);
+    extern T_lbl_8056EAF0 gIzVideo;
     extern const u32 lbl_803DB880[4];
     extern u8 lbl_80570B6C;
     struct Q16 q;
@@ -362,46 +362,46 @@ void fn_803A0234(const s32 *arg0, u8 *arg1, s32 arg2) {
     s32 i;
     s32 *g;
 
-    rmode = fn_8039C840();
-    lbl_8056EAF0.f14 = ((s32)arg1);
-    addr = lbl_8056EAF0.fC;
+    rmode = IzVideo_GetRenderMode();
+    gIzVideo.f14 = ((s32)arg1);
+    addr = gIzVideo.fC;
     addr = (s32)&arg1[addr];
     size = ((rmode->f4 + 15) & 0xFFF0) * rmode->f8 * sizeof(u16);
-    lbl_8056EAF0.f0 = addr;
-    lbl_8056EAF0.f18 = arg2;
+    gIzVideo.f0 = addr;
+    gIzVideo.f18 = arg2;
     addr += size;
-    lbl_8056EAF0.f4 = addr;
+    gIzVideo.f4 = addr;
     addr += size;
-    lbl_8056EAF0.f20 = addr;
+    gIzVideo.f20 = addr;
     addr += arg0[2];
     if (arg0[3] > 0) {
-        lbl_8056EAF0.f24 = addr;
+        gIzVideo.f24 = addr;
         addr += arg0[3];
     } else {
-        lbl_8056EAF0.f24 = 0;
+        gIzVideo.f24 = 0;
     }
     if (arg0[4] > 0) {
-        lbl_8056EAF0.f28 = addr;
+        gIzVideo.f28 = addr;
         addr += arg0[4];
     } else {
-        lbl_8056EAF0.f28 = 0;
+        gIzVideo.f28 = 0;
     }
     if (arg0[5] > 0) {
-        lbl_8056EAF0.f2C = addr;
+        gIzVideo.f2C = addr;
         addr += arg0[5];
     } else {
-        lbl_8056EAF0.f2C = 0;
+        gIzVideo.f2C = 0;
     }
-    g = (s32 *)&lbl_8056EAF0;
+    g = (s32 *)&gIzVideo;
     g[12] = addr;
     g[13] = g[12] + 0x3000;
     g[14] = addr + 0x6000;
     g[15] = addr + 0x6400;
     g[7] = addr + 0x7400;
     GXInit(g[6], arg0[0]);
-    fn_80386300();
+    IzGxInitRenderMode();
     q = (*(const struct Q16 *)&lbl_803DB880);
-    fn_803864E0(&q);
+    IzGxSetCopyClear(&q);
     GXCopyDisp(g[1], 1);
     GXSetDispCopyGamma(0);
     VISetNextFrameBuffer(g[1]);
@@ -410,27 +410,27 @@ void fn_803A0234(const s32 *arg0, u8 *arg1, s32 arg2) {
         VIWaitForRetrace();
     }
     size = VIGetRetraceCount();
-    g = (s32 *)&lbl_8056EAF0;
+    g = (s32 *)&gIzVideo;
     g[4] = size;
-    fn_8039AAF8();
+    IzFrame_Init();
     s.ptr[0] = g[9];
     s.ptr[1] = g[10];
     s.ptr[2] = g[11];
     s.size[0] = arg0[3];
     s.size[1] = arg0[4];
     s.size[2] = arg0[5];
-    fn_803A1754(&s);
+    IzDispBuf_Init(&s);
     *(s32 *)&lbl_80570B6C = 0;
 }
 
-s32 fn_803A0434(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80382C88();
-    M2C_UNK fn_80382DC0(s32, s32);
-    void fn_8039E234(void);
-    fn_80382C88();
-    fn_80382DC0(arg0, arg1);
+s32 IzSys_Init(s32 arg0, s32 arg1) {
+    M2C_UNK HyErrorInit();
+    M2C_UNK HyStackInit(s32, s32);
+    void IzRand_Init(void);
+    HyErrorInit();
+    HyStackInit(arg0, arg1);
     fn_8039B1F8();
-    fn_8039E234();
+    IzRand_Init();
     return 1;
 }
 
@@ -438,16 +438,16 @@ void fn_803A0484(void) {
 
 }
 
-void fn_803A0488(void) {
-    void fn_803A0234();
-    M2C_UNK fn_8039B1FC();
-    M2C_UNK fn_80382C88();
+void IzGfx_Init(void) {
+    void IzVideo_Init();
+    M2C_UNK IzRState_Init();
+    M2C_UNK HyErrorInit();
 
-    fn_803A0234();
+    IzVideo_Init();
     fn_8039B1F8();
-    fn_8039FFEC();
-    fn_8039B1FC();
-    fn_80382C88();
+    IzRender_InitMtxState();
+    IzRState_Init();
+    HyErrorInit();
     fn_803A0058();
     fn_80399D08();
     fn_803A0054();
@@ -457,7 +457,7 @@ void fn_803A04C4(void) {
 
 }
 
-void fn_803A04C8(void) {
+void IzGfx_Exit(void) {
     void fn_803A1350();
     void fn_803A1354();
 
@@ -467,21 +467,21 @@ void fn_803A04C8(void) {
     fn_803A1350();
     fn_803A1354();
     fn_8039B290();
-    fn_803A0020();
-    fn_8039AB58();
+    IzRender_ExitMtxState();
+    IzFrame_Exit();
 }
 
-void fn_803A0504(s32 arg0) {
+void IzVideo_SetPreCopyCallback(s32 arg0) {
     extern u8 lbl_8056EB50[0x10];
     ((s32 *)lbl_8056EB50)[1] = arg0;
 }
 
-void fn_803A0514(s32 arg0) {
+void IzVideo_SetRetraceCallback(s32 arg0) {
     extern u8 lbl_8056EB50[0x10];
     ((s32 *)lbl_8056EB50)[0] = arg0;
 }
 
-s32 fn_803A0520(void) {
+s32 IzVideo_CallRetraceCallback(void) {
     extern u8 lbl_8056EB50[0x10];
     extern u8 lbl_80570C08[8];
     void (*cb)(s32, void *);
@@ -493,7 +493,7 @@ s32 fn_803A0520(void) {
     return 0;
 }
 
-s32 fn_803A0560(void) {
+s32 IzVideo_CallPreCopyCallback(void) {
     extern u8 lbl_8056EB50[0x10];
     extern u8 lbl_80570C08[8];
     void (*cb)(s32, void *);
@@ -506,13 +506,13 @@ s32 fn_803A0560(void) {
 }
 
 void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    void fn_8039EBFC();
-    fn_8039EBFC(arg0, arg2, arg3 * arg4 * arg6);
+    void IzStdMemcpy();
+    IzStdMemcpy(arg0, arg2, arg3 * arg4 * arg6);
 }
 
-s32 fn_803A05B4(u32 *destination, const Texture05B4 *input) {
+s32 IzHtsf_Build(u32 *destination, const Texture05B4 *input) {
     u32 *out=destination;
-    void fn_80382D68(s32,s32);
+    void HyReportError(s32,s32);
     void *data=input->data;
     u32 format=input->format;
     u32 width=input->width;
@@ -522,7 +522,7 @@ s32 fn_803A05B4(u32 *destination, const Texture05B4 *input) {
     u32 *end;
     u32 zero;
     if((u32)out&15) {
-        fn_80382D68(3,4);
+        HyReportError(3,4);
         return 0;
     }
     fn_803A05A4(out+8,format,data,width,height,0,4);
@@ -543,7 +543,7 @@ s32 fn_803A05B4(u32 *destination, const Texture05B4 *input) {
     return 1;
 }
 
-s32 fn_803A0718(S803A0718 *arg0) {
+s32 IzHtsf_CalcSize(S803A0718 *arg0) {
     return (arg0->f4 * arg0->f6 * 4) + 0x30;
 }
 
@@ -555,139 +555,139 @@ void fn_803A0730(s32 arg0) {
 }
 
 void fn_803A0768(void *arg0, void *arg1) {
-    void fn_8039E28C();
-    void fn_803A1018(f32 *, f32 *, f32 *);
-    f32 fn_803A10FC(const f32 *, const f32 *);
-    M2C_UNK fn_803A1100(f32 *, const f32 *);
+    void IzMtx_Identity();
+    void IzVec_Cross(f32 *, f32 *, f32 *);
+    f32 IzVec_Dot(const f32 *, const f32 *);
+    M2C_UNK IzVec_Normalize(f32 *, const f32 *);
     extern f32 lbl_803DB8B8[];
     extern f32 lbl_803DB8E8[];
     
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
-    fn_8039E28C(m);
-    fn_8039E750(a, arg1, lbl_803DB8B8);
-    fn_803A1100(a, a);
-    fn_8039E528(b, arg1);
+    IzMtx_Identity(m);
+    IzMtx_MultVecRot(a, arg1, lbl_803DB8B8);
+    IzVec_Normalize(a, a);
+    IzMtx_GetTrans(b, arg1);
     b[1] = 0.0f;
-    fn_803A1100(b, b);
-    fn_8039E750(b, lbl_803DB8E8, b);
-    s = fn_8039DF20(2.0f * (1.0f + fn_803A10FC(a, b)));
+    IzVec_Normalize(b, b);
+    IzMtx_MultVecRot(b, lbl_803DB8E8, b);
+    s = IzFSqrt(2.0f * (1.0f + IzVec_Dot(a, b)));
     if (s < 0.00999999978f) {
-        fn_8039E9C0((s32)arg0, (s32)arg1, 0x8000);
+        IzMtx_CopyRotY((s32)arg0, (s32)arg1, 0x8000);
         return;
     }
     inv = 1.0f / s;
-    fn_803A1018(cross, a, b);
+    IzVec_Cross(cross, a, b);
     q[0] = cross[0] * inv;
     q[1] = cross[1] * inv;
     q[2] = cross[2] * inv;
     q[3] = 0.5f * s;
-    fn_8039F828(rot, q);
-    fn_8039E528(trans, arg1);
+    IzQuat_ToMtx(rot, q);
+    IzMtx_GetTrans(trans, arg1);
     neg[0] = -trans[0];
     neg[1] = -trans[1];
     neg[2] = -trans[2];
-    fn_8039E2BC((s32)m, (s32)trans);
-    fn_8039E2A8((s32)m, (s32)m, (s32)rot);
-    fn_8039E2BC((s32)m, (s32)neg);
-    fn_8039E2A8((s32)arg0, (s32)m, (s32)arg1);
+    IzMtx_Translate((s32)m, (s32)trans);
+    IzMtx_Concat((s32)m, (s32)m, (s32)rot);
+    IzMtx_Translate((s32)m, (s32)neg);
+    IzMtx_Concat((s32)arg0, (s32)m, (s32)arg1);
 }
 
 void fn_803A091C(s32 arg0, s32 arg1);
 
 void fn_803A091C(s32 arg0, s32 arg1) {
-    void fn_8039E28C();
-    void fn_803A1018(f32 *, f32 *, f32 *);
-    f32 fn_803A10FC(const f32 *, const f32 *);
-    M2C_UNK fn_803A1100(f32 *, const f32 *);
+    void IzMtx_Identity();
+    void IzVec_Cross(f32 *, f32 *, f32 *);
+    f32 IzVec_Dot(const f32 *, const f32 *);
+    M2C_UNK IzVec_Normalize(f32 *, const f32 *);
     extern f32 lbl_803DB8D8[];
     extern f32 lbl_803DB918[];
 
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
-    fn_8039E28C(m);
-    fn_8039E750(a, (f32 *)arg1, lbl_803DB8D8);
-    fn_803A1100(a, a);
-    fn_8039E528(b, (void *)arg1);
+    IzMtx_Identity(m);
+    IzMtx_MultVecRot(a, (f32 *)arg1, lbl_803DB8D8);
+    IzVec_Normalize(a, a);
+    IzMtx_GetTrans(b, (void *)arg1);
     b[0] = 0.0f;
-    fn_803A1100(b, b);
-    fn_8039E750(b, lbl_803DB918, b);
-    s = fn_8039DF20(2.0f * (1.0f + fn_803A10FC(a, b)));
+    IzVec_Normalize(b, b);
+    IzMtx_MultVecRot(b, lbl_803DB918, b);
+    s = IzFSqrt(2.0f * (1.0f + IzVec_Dot(a, b)));
     if (s < 0.00999999978f) {
-        fn_8039EA04((s32)arg0, (s32)arg1, 0x8000);
+        IzMtx_CopyRotZ((s32)arg0, (s32)arg1, 0x8000);
         return;
     }
     inv = 1.0f / s;
-    fn_803A1018(cross, a, b);
+    IzVec_Cross(cross, a, b);
     q[0] = cross[0] * inv;
     q[1] = cross[1] * inv;
     q[2] = cross[2] * inv;
     q[3] = 0.5f * s;
-    fn_8039F828(rot, q);
-    fn_8039E528(trans, (void *)arg1);
+    IzQuat_ToMtx(rot, q);
+    IzMtx_GetTrans(trans, (void *)arg1);
     neg[0] = -trans[0];
     neg[1] = -trans[1];
     neg[2] = -trans[2];
-    fn_8039E2BC((s32)m, (s32)trans);
-    fn_8039E2A8((s32)m, (s32)m, (s32)rot);
-    fn_8039E2BC((s32)m, (s32)neg);
-    fn_8039E2A8((s32)arg0, (s32)m, (s32)arg1);
+    IzMtx_Translate((s32)m, (s32)trans);
+    IzMtx_Concat((s32)m, (s32)m, (s32)rot);
+    IzMtx_Translate((s32)m, (s32)neg);
+    IzMtx_Concat((s32)arg0, (s32)m, (s32)arg1);
 }
 
 void fn_803A0AD0(void *arg0, void *arg1);
 
 void fn_803A0AD0(void *arg0, void *arg1) {
-    void fn_8039E28C();
-    void fn_803A1018(f32 *, f32 *, f32 *);
-    f32 fn_803A10FC(const f32 *, const f32 *);
-    M2C_UNK fn_803A1100(f32 *, const f32 *);
+    void IzMtx_Identity();
+    void IzVec_Cross(f32 *, f32 *, f32 *);
+    f32 IzVec_Dot(const f32 *, const f32 *);
+    M2C_UNK IzVec_Normalize(f32 *, const f32 *);
     extern const u32 lbl_803DB8C8[4];
     
     f32 m[12], rot[12], a[4], b[4], trans[4], neg[4], q[4], cross[4];
     f32 s, inv;
-    fn_8039E28C(m);
-    fn_8039E750(a, arg1, ((f32 *)lbl_803DB8C8));
-    fn_803A1100(a, a);
-    fn_8039E528(b, arg1);
-    fn_803A1100(b, b);
-    s = fn_8039DF20(2.0f * (1.0f + fn_803A10FC(a, b)));
+    IzMtx_Identity(m);
+    IzMtx_MultVecRot(a, arg1, ((f32 *)lbl_803DB8C8));
+    IzVec_Normalize(a, a);
+    IzMtx_GetTrans(b, arg1);
+    IzVec_Normalize(b, b);
+    s = IzFSqrt(2.0f * (1.0f + IzVec_Dot(a, b)));
     if (s < 0.00999999978f) {
-        fn_8039E97C((s32)arg0, (s32)arg1, 0x8000);
+        IzMtx_CopyRotX((s32)arg0, (s32)arg1, 0x8000);
         return;
     }
     inv = 1.0f / s;
-    fn_803A1018(cross, a, b);
+    IzVec_Cross(cross, a, b);
     q[0] = cross[0] * inv;
     q[1] = cross[1] * inv;
     q[2] = cross[2] * inv;
     q[3] = 0.5f * s;
-    fn_8039F828(rot, q);
-    fn_8039E528(trans, arg1);
+    IzQuat_ToMtx(rot, q);
+    IzMtx_GetTrans(trans, arg1);
     neg[0] = -trans[0];
     neg[1] = -trans[1];
     neg[2] = -trans[2];
-    fn_8039E2BC((s32)m, (s32)trans);
-    fn_8039E2A8((s32)m, (s32)m, (s32)rot);
-    fn_8039E2BC((s32)m, (s32)neg);
-    fn_8039E2A8((s32)arg0, (s32)m, (s32)arg1);
+    IzMtx_Translate((s32)m, (s32)trans);
+    IzMtx_Concat((s32)m, (s32)m, (s32)rot);
+    IzMtx_Translate((s32)m, (s32)neg);
+    IzMtx_Concat((s32)arg0, (s32)m, (s32)arg1);
 }
 
-void fn_803A0C68(S803A0C68 *arg0, const S803A0C68 *arg1) {
+void IzVec4_Copy(S803A0C68 *arg0, const S803A0C68 *arg1) {
     arg0->f0 = arg1->f0;
     arg0->f4 = arg1->f4;
     arg0->f8 = arg1->f8;
     arg0->fC = arg1->fC;
 }
 
-s32 fn_803A0C8C(s32 arg0,s32 arg1,f32 farg0) {
+s32 IzColor_Lerp(s32 arg0,s32 arg1,f32 farg0) {
 
 f32 a,b,c,d,e,f,g,h;
 s32 r,gc,bc,ac;
 u32 low,high;
-a=fn_8039AE80((u8)arg0);b=fn_8039AE80((u8)(arg0>>8));c=fn_8039AE80((u8)(arg0>>16));d=fn_8039AE80((u32)arg0>>24);
-e=fn_8039AE80((u8)arg1);f=fn_8039AE80((u8)(arg1>>8));g=fn_8039AE80((u8)(arg1>>16));h=fn_8039AE80((u32)arg1>>24);
-r=((s32 (*)(f32))fn_8039AE54)(farg0*(e-a)+a);gc=((s32 (*)(f32))fn_8039AE54)(farg0*(f-b)+b);bc=((s32 (*)(f32))fn_8039AE54)(farg0*(g-c)+c);
-ac=((s32 (*)(f32))fn_8039AE54)(farg0*(h-d)+d);
+a=IzU32ToF32((u8)arg0);b=IzU32ToF32((u8)(arg0>>8));c=IzU32ToF32((u8)(arg0>>16));d=IzU32ToF32((u32)arg0>>24);
+e=IzU32ToF32((u8)arg1);f=IzU32ToF32((u8)(arg1>>8));g=IzU32ToF32((u8)(arg1>>16));h=IzU32ToF32((u32)arg1>>24);
+r=((s32 (*)(f32))IzF32ToU32)(farg0*(e-a)+a);gc=((s32 (*)(f32))IzF32ToU32)(farg0*(f-b)+b);bc=((s32 (*)(f32))IzF32ToU32)(farg0*(g-c)+c);
+ac=((s32 (*)(f32))IzF32ToU32)(farg0*(h-d)+d);
 low=(r&255)|((gc&255)<<8);
 high=((u32)ac<<24)|((bc&255)<<16);
 return low|high;
@@ -695,7 +695,7 @@ return low|high;
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_803A0DFC(const f32 *arg0) {
+s32 IzColor_FromFloat(const f32 *arg0) {
 
 u8 r=(s32)(255.0f*arg0[0]);
 u8 g=(s32)(255.0f*arg0[1]);
@@ -716,7 +716,7 @@ u32 fn_803A0E70(u32 arg0, u32 arg1) {
     return r | (g << 8) | ((a << 24) | (b << 16));
 }
 
-void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
+void IzVec4_Lerp(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
     
     f32 inv = 1.0f - t;
     f32 x;
@@ -734,7 +734,7 @@ void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
     arg0[3] = w;
 }
 
-void fn_803A0F2C(S803A0F2C *arg0, const S803A0F2C *arg1, const S803A0F2C *arg2, f32 farg0) {
+void IzVec3i_Lerp(S803A0F2C *arg0, const S803A0F2C *arg1, const S803A0F2C *arg2, f32 farg0) {
     
     f32 temp_f8;
     s32 z;
@@ -750,16 +750,16 @@ void fn_803A0F2C(S803A0F2C *arg0, const S803A0F2C *arg1, const S803A0F2C *arg2, 
     arg0->f8 = z;
 }
 
-void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
-    void fn_8039EBFC();
+void IzVec_Copy(M2C_UNK arg0, M2C_UNK arg1) {
+    void IzStdMemcpy();
 
-    fn_8039EBFC(arg0, arg1, 0x10);
+    IzStdMemcpy(arg0, arg1, 0x10);
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
+void IzVec_Cross(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
 
-void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
+void IzVec_Cross(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
     M2C_UNK PSVECCrossProduct(f32 *, f32 *, f32 *);
     union { f32 v[3]; T_fn_803A1018_a s; } a; /* s: the volatile view keeps the target's store order */
     union { f32 v[3]; T_fn_803A1018_b s; } b;
@@ -792,9 +792,9 @@ void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
         arg0[0] = a.v[0]; arg0[1] = a.v[1]; arg0[2] = a.v[2];
     }
 }
-f32 fn_803A10FC(const f32 *arg0, const f32 *arg1);
+f32 IzVec_Dot(const f32 *arg0, const f32 *arg1);
 
-f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
+f32 IzVec_Dot(const f32 *arg0, const f32 *arg1) {
     f32 PSVECDotProduct(const f32 *, const f32 *);
     return PSVECDotProduct(arg0, arg1);
 }
@@ -803,12 +803,12 @@ void fn_803A1350(void);
 
 void fn_803A1354(void);
 
-void fn_803A1754(void *arg0);
+void IzDispBuf_Init(void *arg0);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
   /* 0x80575C10 */
   /* 0x80575C14 */
@@ -819,10 +819,10 @@ s32 lbl_80570BF4 = 0;  /* 0x80570BF4 */
 s32 lbl_80570BF8 = 0;  /* 0x80570BF8 */
 u8 lbl_80570C00[0x8] = {0};  /* 0x80570C00 */
 u8 lbl_80570C08[8] = {0};  /* 0x80570C08 */
-s32 lbl_80570C10 = 0;  /* 0x80570C10 */
-s32 lbl_80570C14 = 0;  /* 0x80570C14 */
-s32 lbl_80570C18 = 0;  /* 0x80570C18 */
-s32 lbl_80570C1C = 0;  /* 0x80570C1C */
+s32 gIzMem1Base = 0;  /* 0x80570C10 */
+s32 gIzMem1Size = 0;  /* 0x80570C14 */
+s32 gIzMem2Base = 0;  /* 0x80570C18 */
+s32 gIzMem2Size = 0;  /* 0x80570C1C */
 
 const u32 lbl_803DB880[4] = {
     0, 0, 0, 0x3F800000
@@ -839,11 +839,11 @@ __declspec(section ".rodata") f32 lbl_803DB8D8[4] = { 0.0f, 1.0f, 0.0f, 0.0f }; 
 __declspec(section ".rodata") f32 lbl_803DB8E8[12] = { 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f };  /* 0x803DB8E8 size 0x30 */
 __declspec(section ".rodata") f32 lbl_803DB918[12] = { 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };  /* 0x803DB918 size 0x30 */
 
-u8 lbl_8056EA30[0x30] = {0};  /* 0x8056EA30 */
+u8 gIzModelMtx[0x30] = {0};  /* 0x8056EA30 */
 u8 lbl_8056EA60[0x30] = {0};  /* 0x8056EA60 */
-u8 lbl_8056EA90[0x30] = {0};  /* 0x8056EA90 */
-u8 lbl_8056EAC0[0x30] = {0};  /* 0x8056EAC0 */
-T_lbl_8056EAF0 lbl_8056EAF0 = {0};  /* 0x8056EAF0 */
+u8 gIzViewMtx[0x30] = {0};  /* 0x8056EA90 */
+u8 gIzViewInvMtx[0x30] = {0};  /* 0x8056EAC0 */
+T_lbl_8056EAF0 gIzVideo = {0};  /* 0x8056EAF0 */
 u8 lbl_8056EB30[0x10] = {0};  /* 0x8056EB30 */
 u8 lbl_8056EB40[0x10] = {0};  /* 0x8056EB40 */
 u8 lbl_8056EB50[0x10] = {0};  /* 0x8056EB50 */

@@ -32,7 +32,7 @@ extern char lbl_803EA7F0[];
 extern char lbl_803EA7FC[];
 extern char lbl_803EA808[];
 extern void *lbl_803EA814[];
-/* lbl_803EA838: this class's message table (the two handler member-function pointers are filled in by fn_8008F680;
+/* MrsMemory_CommandTable: this class's message table (the two handler member-function pointers are filled in by MrsMemory_SInit;
    spelled as three words, see there) followed by its format strings */
 typedef struct { s32 w[3]; } S3W_8008EE00;
 typedef struct MsgTbl_8008EE00 {
@@ -45,15 +45,15 @@ typedef struct MsgTbl_8008EE00 {
     char fmt0[32];
     char fmt1[20];
 } MsgTbl_8008EE00;
-extern MsgTbl_8008EE00 lbl_803EA838;
+extern MsgTbl_8008EE00 MrsMemory_CommandTable;
 extern char lbl_803EA894[];
 extern u8 lbl_803EA8B0[];
 extern u8 lbl_803EA8D0[];
-extern M2C_UNK lbl_803EA8E8[];
+extern M2C_UNK MrsMemory_vtbl[];
 extern void *lbl_803EA928[];
 
 #include "stdarg.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EA928: vtable lbl_803EA928 (auto/text_8008EE00.c) */
 #define Obj803EA928_MEMBERS \
@@ -83,19 +83,19 @@ struct T_fn_8008F31C_q { T_fn_8008F31C_q_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1);
-M2C_UNK fn_80017884(void *);
-M2C_UNK fn_80093D04(void *, s32);
+void *MrsMemory_dtor(MrsMemory *arg0, s32 arg1);
+M2C_UNK GnkTask_Delete(void *);
+M2C_UNK MrsUnit_dtor(void *, s32);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_8008EE00(s32 *arg0,u32 arg1,...) {
+void MrsMakePath(s32 *arg0,u32 arg1,...) {
 
 void *__va_arg(va_list,s32);
-void fn_8000ED4C(void *,...);
-s32 fn_803ACD98(void *,const char *,s32,s32);
+void GnkErrorf(void *,...);
+s32 IzStringRep_Create(void *,const char *,s32,s32);
 s32 strlen(const char *);
-void fn_803AC6F0(void *,const char *,va_list);
-void fn_8037D0E8(void *,s32);
+void IzString_FormatV(void *,const char *,va_list);
+void IzFree(void *,s32);
 
 extern const char *lbl_8056F3B0;
 extern const char *lbl_8056F3B4;
@@ -116,7 +116,7 @@ goto invalid;
 small:
 __builtin_va_info(ap);
 index=*(s32*)__va_arg(ap,1);
-fn_803AC6F0(&temp,*(const char **)((u8*)lbl_803EA6A0[arg1]+index*4),ap);
+IzString_FormatV(&temp,*(const char **)((u8*)lbl_803EA6A0[arg1]+index*4),ap);
 goto finish;
 
 type4:
@@ -126,27 +126,27 @@ if(flag) flag=*(const s8*)str!=0;
 if(flag) {
 len=strlen(str);
 if(str==0 || len<=0) result=0;
-else result=fn_803ACD98(arg0,str,len,0);
+else result=IzStringRep_Create(arg0,str,len,0);
 } else result=0;
 *arg0=result;
 ref=temp;
-if(ref && --ref->f8==0) fn_8037D0E8(ref,0);
+if(ref && --ref->f8==0) IzFree(ref,0);
 return;
-type6: __builtin_va_info(ap); fn_803AC6F0(&temp,lbl_8056F3B0,ap); goto finish;
-type7: __builtin_va_info(ap); fn_803AC6F0(&temp,lbl_8056F3B4,ap); goto finish;
-type8: __builtin_va_info(ap); fn_803AC6F0(&temp,lbl_8056F3B8,ap); goto finish;
-invalid: fn_8000ED4C(lbl_803EA7A4); goto finish;
+type6: __builtin_va_info(ap); IzString_FormatV(&temp,lbl_8056F3B0,ap); goto finish;
+type7: __builtin_va_info(ap); IzString_FormatV(&temp,lbl_8056F3B4,ap); goto finish;
+type8: __builtin_va_info(ap); IzString_FormatV(&temp,lbl_8056F3B8,ap); goto finish;
+invalid: GnkErrorf(lbl_803EA7A4); goto finish;
 finish:
 copy=temp;
 if(copy) copy->f8++;
 *arg0=(s32)copy;
 ref=temp;
-if(ref && --ref->f8==0) fn_8037D0E8(ref,0);
+if(ref && --ref->f8==0) IzFree(ref,0);
 }
 
 void fn_8008F074(s32 *arg0,s32 arg1) {
-void fn_8000ED4C(void *,...);
-s32 fn_803ACD98(void *,const char *,s32,s32);
+void GnkErrorf(void *,...);
+s32 IzStringRep_Create(void *,const char *,s32,s32);
 s32 strlen(const char *);
 
 extern char lbl_8056F3C0[8];
@@ -156,14 +156,14 @@ const char *str;
 u32 flag;
 s32 len,result;
 if(arg1<0 || (u32)arg1>=9) {
-fn_8000ED4C(lbl_803EA7B8);
+GnkErrorf(lbl_803EA7B8);
 str=lbl_8056F3C0;
 flag=str!=0;
 if(flag) flag=*str!=0;
 if(flag) {
 len=strlen(str);
 if(str==0 || len<=0) result=0;
-else result=fn_803ACD98(self,str,len,0);
+else result=IzStringRep_Create(self,str,len,0);
 } else result=0;
 *self=result;
 return;
@@ -174,23 +174,23 @@ if(flag) flag=*str!=0;
 if(flag) {
 len=strlen(str);
 if(str==0 || len<=0) result=0;
-else result=fn_803ACD98(self,str,len,0);
+else result=IzStringRep_Create(self,str,len,0);
 } else result=0;
 *self=result;
 }
 #pragma global_optimizer reset
 
-void *fn_8008F1B4(Obj803EA8E8 *arg0, s32 arg1) {
-    void fn_80093C3C(void *, s32, s32);
-    void *fn_8001787C(s32);
+void *MrsMemory_ctor(MrsMemory *arg0, s32 arg1) {
+    void MrsUnit_ctor(void *, s32, s32);
+    void *GnkTask_New(s32);
     void *fn_800A81E0(void *, void *);
-    void fn_8009518C(void *, void *);
+    void MrsUnit_AddCommandTable(void *, void *);
 
-    extern Obj803EA8E8 *lbl_8056FE08;
+    extern MrsMemory *lbl_8056FE08;
     void *temp_r3;
 
-    fn_80093C3C(arg0, arg1, 0x103);
-    arg0->f10 = lbl_803EA8E8;
+    MrsUnit_ctor(arg0, arg1, 0x103);
+    arg0->f10 = MrsMemory_vtbl;
     if (lbl_8056FE08 == 0) {
         lbl_8056FE08 = arg0;
     }
@@ -206,24 +206,24 @@ void *fn_8008F1B4(Obj803EA8E8 *arg0, s32 arg1) {
     arg0->fBC = 0;
     arg0->fA8 = 0;
     arg0->fC0 = 0;
-    temp_r3 = fn_8001787C(0x158);
+    temp_r3 = GnkTask_New(0x158);
     if (temp_r3 != NULL) {
         temp_r3 = fn_800A81E0(temp_r3, arg0);
     }
     arg0->fC4 = temp_r3;
-    fn_8009518C(arg0, &lbl_803EA838);
+    MrsUnit_AddCommandTable(arg0, &MrsMemory_CommandTable);
     arg0->f0 = 0x4D454D4D;
     arg0->f4 |= 0x20000000;
     return arg0;
 }
 
-void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
+void *MrsMemory_dtor(MrsMemory *arg0, s32 arg1) {
 
-    extern Obj803EA8E8 *lbl_8056FE08;
+    extern MrsMemory *lbl_8056FE08;
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EA8E8;
+        arg0->f10 = MrsMemory_vtbl;
         if ((void *) lbl_8056FE08 == arg0) {
             lbl_8056FE08 = 0;
         }
@@ -232,15 +232,15 @@ void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
             child->m800074F8();
             arg0->fC4 = NULL;
         }
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8008F31C(Obj803EA928 *arg0) {
+void MrsMemory_PrintArea(Obj803EA928 *arg0) {
 M2C_UNK fn_8001788C(void *, char *, ...);
 s32 off; char *base; char **names; s32 i; T_fn_8008F31C_q *q; s32 count;
 base=lbl_803EA7D8;i=0;off=0;names=(char**)(base+0x48);
@@ -251,13 +251,13 @@ else fn_8001788C(arg0,base+0xA8,*names);
 i++;names++;off+=4;
 }while(i<6);
 }
-void fn_8008F3B4(Obj803EA928 *arg0) {
-    void fn_8037EDD0(void *, void *, s32);
-    void fn_8008F31C(Obj803EA928 *);
+void MrsMemory_setup(Obj803EA928 *arg0) {
+    void IzMemCopy(void *, void *, s32);
+    void MrsMemory_PrintArea(Obj803EA928 *);
     M2C_UNK fn_8001788C(void *, char *, ...);
-    void fn_8009429C(void *, s32 *);
-    void *fn_80095D1C(s32);
-    void fn_80070ED4(void *, u32, u32);
+    void MrsUnit_SetResult(void *, s32 *);
+    void *MrsGetUnit(s32);
+    void MrsMesLog_Init(void *, u32, u32);
     void fn_800A84D0(void *, u32, u32);
 
     struct S {
@@ -276,8 +276,8 @@ void fn_8008F3B4(Obj803EA928 *arg0) {
 
     switch (arg0->f58) {
     case 0:
-        fn_8037EDD0(oldA, p->a, 0x18);
-        fn_8037EDD0(oldB, p->b, 0x18);
+        IzMemCopy(oldA, p->a, 0x18);
+        IzMemCopy(oldB, p->b, 0x18);
         s0 = p->in[0];
         t1 = s0 + p->in[1];
         t2 = t1 + p->in[2];
@@ -297,7 +297,7 @@ void fn_8008F3B4(Obj803EA928 *arg0) {
         p->b[5] = p->in[6];
         p->a[5] = t5;
         if (oldA[2] != t2 || oldB[2] != (u32)p->in[3]) {
-            fn_80070ED4(fn_80095D1C(0x114), p->a[2], p->b[2]);
+            MrsMesLog_Init(MrsGetUnit(0x114), p->a[2], p->b[2]);
         }
         fn_800A84D0(p->child, p->a[4], p->b[4]);
         arg0->f58 += 1;
@@ -305,16 +305,16 @@ void fn_8008F3B4(Obj803EA928 *arg0) {
         T_lbl_8056FE08 *vT_lbl_8056FE08 = (T_lbl_8056FE08 *)p->child;
         if (!(vT_lbl_8056FE08->f4 & 0x80000000)) {
             fn_8001788C(arg0, lbl_803EA894);
-            fn_8008F31C(arg0);
+            MrsMemory_PrintArea(arg0);
             zero = 0;
-            fn_8009429C(arg0, &zero);
+            MrsUnit_SetResult(arg0, &zero);
         }
         break;
     }
 }
 
 s32 fn_8008F504(s32 arg0) {
-    extern Obj803EA8E8 *lbl_8056FE08;
+    extern MrsMemory *lbl_8056FE08;
     if (lbl_8056FE08 != 0) {
         return (&lbl_8056FE08->fAC)[arg0];
     }
@@ -322,17 +322,17 @@ s32 fn_8008F504(s32 arg0) {
 }
 
 s32 fn_8008F528(s32 arg0) {
-    extern Obj803EA8E8 *lbl_8056FE08;
+    extern MrsMemory *lbl_8056FE08;
     if (lbl_8056FE08 != 0) {
         return (&lbl_8056FE08->f94)[arg0];
     }
     return 0;
 }
 
-s32 fn_8008F54C(const s32 *arg0) {
-void fn_8000ED4C(void *, ...);
-extern Obj803EA8E8 *lbl_8056FE08;
-void fn_80094714(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
+s32 MrsMemory_Request(const s32 *arg0) {
+void GnkErrorf(void *, ...);
+extern MrsMemory *lbl_8056FE08;
+void MrsUnit_PostCommand7(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
 
     s32 sp28;
     s32 sp24;
@@ -348,21 +348,21 @@ void fn_80094714(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
     s32 a5;
     s32 a6;
     s32 obj;
-if((obj=(s32)lbl_8056FE08)==0){fn_8000ED4C(lbl_803EA8B0);return 0;}
+if((obj=(s32)lbl_8056FE08)==0){GnkErrorf(lbl_803EA8B0);return 0;}
 a5=arg0[5];a4=arg0[4];a6=arg0[6];a2=arg0[2];a3=arg0[3];
 rest=arg0[1]-(a2+a3+(a4+a6+a5));
-if(rest<0){fn_8000ED4C(lbl_803EA8D0);return 0;}
+if(rest<0){GnkErrorf(lbl_803EA8D0);return 0;}
 sp10=rest;sp14=a6;sp18=a5;sp1C=a4;sp20=a3;sp24=a2;sp28=arg0[0];
-fn_80094714(obj,0x01031000,&sp28,&sp24,&sp20,&sp1C,&sp18,&sp14,&sp10);
+MrsUnit_PostCommand7(obj,0x01031000,&sp28,&sp24,&sp20,&sp1C,&sp18,&sp14,&sp10);
 return 1;
 }
 
-s32 fn_8008F638(void) {
-    void fn_8000ED4C(void *, ...);
-    extern Obj803EA8E8 *lbl_8056FE08;
+s32 MrsMemory_Check(void) {
+    void GnkErrorf(void *, ...);
+    extern MrsMemory *lbl_8056FE08;
 
     if (lbl_8056FE08 == 0) {
-        fn_8000ED4C(lbl_803EA8B0);
+        GnkErrorf(lbl_803EA8B0);
         return 0;
     }
     return lbl_8056FE08->f4 & 0x80000000;
@@ -370,32 +370,32 @@ s32 fn_8008F638(void) {
 
 /* ---- text_8008F680.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
-void fn_8008F680(void) {
+void MrsMemory_SInit(void) {
     /* S3W_8008EE00 is a word array: C++ would copy three members one by one (different code) */
     extern S3W_8008EE00 lbl_803C9750;
 
-    lbl_803EA838.fn0 = *(S3W_8008EE00 *)lbl_803EA928;
-    lbl_803EA838.fn1 = lbl_803C9750;
+    MrsMemory_CommandTable.fn0 = *(S3W_8008EE00 *)lbl_803EA928;
+    MrsMemory_CommandTable.fn1 = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30E8)(void) = (void (*)(void))fn_8008F680;
+__declspec(section ".ctors") static void (*const lbl_803B30E8)(void) = (void (*)(void))MrsMemory_SInit;
 #pragma force_active reset
 
 /* .data 803EA5F0-803EA938 */
-void fn_800074F8();
-void fn_8006B61C();
-void fn_80093DC0();
-void fn_80093E54();
-void fn_803ABC64();
-void fn_803ABC68();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
+void IzTask_Kill();
+void MrsUnit_SaveHsl();
+void MrsUnit_PrintStatus();
+void MrsUnit_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Pre();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
 extern unsigned char lbl_8056F3C8[];
 extern unsigned char lbl_8056F3D0[];
 char lbl_803EA5F0[15] = "MRS_BG%04d.GRD";
@@ -444,7 +444,7 @@ void *lbl_803EA814[9] = {
     &lbl_803EA814
 };
 #pragma force_active reset
-MsgTbl_8008EE00 lbl_803EA838 = {
+MsgTbl_8008EE00 MrsMemory_CommandTable = {
     0x01031000, lbl_8056F3C8, { 0, 0, 0 },
     0, lbl_8056F3D0, { 0, 0, 0 },
     "MARS:%s:0x%08x-0x%08x,0x%08x",
@@ -453,17 +453,17 @@ MsgTbl_8008EE00 lbl_803EA838 = {
 char lbl_803EA894[25] = "MARS Memory Map Changed!";
 u8 lbl_803EA8B0[30] = "Mars Memory Manager not Exist";
 u8 lbl_803EA8D0[24] = "Mars Memory not Satisfy";
-M2C_UNK lbl_803EA8E8[16] = {
-    0, 0, (M2C_UNK)&fn_8008F27C, (M2C_UNK)&fn_80093E54,
-    (M2C_UNK)&fn_803ABC64, (M2C_UNK)&fn_803ABC68, (M2C_UNK)&fn_803ABC6C, (M2C_UNK)&fn_803ABC70,
-    (M2C_UNK)&fn_803ABC74, (M2C_UNK)&fn_803ABC78, (M2C_UNK)&fn_803ABC7C, (M2C_UNK)&fn_803ABC80,
-    (M2C_UNK)&fn_803ABC88, (M2C_UNK)&fn_800074F8, (M2C_UNK)&fn_8006B61C, (M2C_UNK)&fn_80093DC0
+M2C_UNK MrsMemory_vtbl[16] = {
+    0, 0, (M2C_UNK)&MrsMemory_dtor, (M2C_UNK)&MrsUnit_Phase1Pre,
+    (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&IzTask_Phase2Pre, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&IzTask_Phase3Pre,
+    (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&IzTask_Phase4Pre, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
+    (M2C_UNK)&IzTask_Slot30, (M2C_UNK)&IzTask_Kill, (M2C_UNK)&MrsUnit_SaveHsl, (M2C_UNK)&MrsUnit_PrintStatus
 };
 void *lbl_803EA928[4] = {
-    0, (void *)0xFFFFFFFF, &fn_8008F3B4, 0
+    0, (void *)0xFFFFFFFF, &MrsMemory_setup, 0
 };
 
-Obj803EA8E8 *lbl_8056FE08 = 0;
+MrsMemory *lbl_8056FE08 = 0;
 
 #pragma explicit_zero_data on
 __declspec(section ".sdata") const char *lbl_8056F3B0 = (const char *)&lbl_803EA6D0;

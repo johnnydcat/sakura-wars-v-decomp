@@ -1,7 +1,7 @@
 #ifndef CLS_S8019F284_H
 #define CLS_S8019F284_H
-/* S8019F284: the stage actor manager (first parameter of fn_8019F284, fn_8019F3BC, fn_8019F4F0, fn_8019F630; the object
- * behind Obj80406FD8.f48): lists of 99 entries, each list preceded by its count. */
+/* S8019F284: the stage actor manager (first parameter of SlgUnits_FindById, SlgUnits_GetOrdered, SlgUnits_CountOrdered, fn_8019F630; the object
+ * behind SlgUnitSys.f48): lists of 99 entries, each list preceded by its count. */
 /* S8019F284_part: an actor's collision part (actor +0x278; S8019F284_area.f4[i]): two points and a radius */
 typedef struct S8019F284_part {
     f32 f0;
@@ -44,7 +44,7 @@ typedef struct S8019F284_rec {
     s32 f20; \
     u8 p24[0x8]; \
     s32 f2C; \
-    s32 f30; /* set by fn_80161E40 */ \
+    s32 f30; /* set by SlgArmsSituation_Phase1Pre */ \
     void *f34[99]; \
     u32 f1C0; \
     void *f1C4[99]; \

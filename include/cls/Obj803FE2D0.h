@@ -11,7 +11,7 @@ typedef struct Obj803FE2D0_f238 {
     u8 p0[0x3B0];
     Obj803FE2D0_f238_e f3B0[1];
 } Obj803FE2D0_f238;
-/* Obj803FE2D0: vtable lbl_803FE2D0 (auto/text_80125270.c); ctor/dtor fn_80125000; alloc size 0x4CC */
+/* Obj803FE2D0: vtable SlgUnitSagiitta_vtbl (auto/text_80125270.c); ctor/dtor SlgUnitSagiitta_ctor; alloc size 0x4CC */
 #define Obj803FE2D0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

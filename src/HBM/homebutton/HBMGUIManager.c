@@ -222,8 +222,8 @@ void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(hbmgui::List *, void *);
 void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(hbmgui::List *, u16);
 M2C_UNK MEMFreeToAllocator(s32, s32);
 void *MEMAllocFromAllocator(s32, s32);
-M2C_UNK fn_8000D810(void *);
-void *fn_8000D760(s32);
+M2C_UNK GnkDelete(void *);
+void *GnkNew(s32);
 }
 extern "C" hbmgui::Manager *__dt__Q310homebutton3gui7ManagerFv(hbmgui::Manager *self, s32 flags) {
     void *p;
@@ -235,11 +235,11 @@ extern "C" hbmgui::Manager *__dt__Q310homebutton3gui7ManagerFv(hbmgui::Manager *
             if (self->mpAllocator != 0) {
                 MEMFreeToAllocator(self->mpAllocator, (s32)p);
             } else {
-                fn_8000D810(p);
+                GnkDelete(p);
             }
         }
         if (flags > 0) {
-            fn_8000D810(self);
+            GnkDelete(self);
         }
     }
     return self;
@@ -278,7 +278,7 @@ extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Com
         }
         List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mIDToComponent, p);
     } else {
-        p = (hbmgui::IDToComponent *)fn_8000D760(sizeof(hbmgui::IDToComponent));
+        p = (hbmgui::IDToComponent *)GnkNew(sizeof(hbmgui::IDToComponent));
         if (p != NULL) {
             p->muID = id;
             p->mpComponent = pComponent;
@@ -303,7 +303,7 @@ extern "C" void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Com
     if (self->mpAllocator != 0) {
         MEMFreeToAllocator(self->mpAllocator, (s32) p);
     } else {
-        fn_8000D810(p);
+        GnkDelete(p);
     }
 }
 
@@ -395,7 +395,7 @@ MEMFreeToAllocator(self->mpAllocator,(s32)p);
 } else {
 child=p->mpComponent;
 if(child) child->destroy(1);
-fn_8000D810(p);
+GnkDelete(p);
 }
 }
 if(self) {
@@ -404,24 +404,24 @@ void *q;
 for(q=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent,0);q;q=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent,0)) {
 List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mIDToComponent,q);
 if(self->mpAllocator) MEMFreeToAllocator(self->mpAllocator,(s32)q);
-else fn_8000D810(q);
+else GnkDelete(q);
 }
 }
-if(flags>0) fn_8000D810(self);
+if(flags>0) GnkDelete(self);
 }
 return self;
 }
 
 extern "C" void *__dt__Q310homebutton3gui13PaneComponentFv(void *self, s32 flags) {
     if ((self != NULL) && (flags > 0)) {
-        fn_8000D810(self);
+        GnkDelete(self);
     }
     return self;
 }
 
 extern "C" void *__dt__Q310homebutton3gui9ComponentFv(void *self, s32 flags) {
     if ((self != NULL) && (flags > 0)) {
-        fn_8000D810(self);
+        GnkDelete(self);
     }
     return self;
 }
@@ -475,13 +475,13 @@ node->init();
 *(void **)node=t29;node->mpPane=(hbmgui::Pane *)zero;}
 if(entry){entry->mpPane=(hbmgui::Pane *)((u8 *)link-4);entry->mpComponent=node;}
 }else{
-node=(hbmgui::PaneComponent *)fn_8000D760(sizeof(hbmgui::PaneComponent));
+node=(hbmgui::PaneComponent *)GnkNew(sizeof(hbmgui::PaneComponent));
 if(node){id=suIDCounter__Q310homebutton3gui11PaneManager;*(void **)node=tAD8;
 node->mbDragging=zero;node->muDraggingButton=zero;node->muID=id;
 node->mbTriggerTarger=zero;node->mpManager=(hbmgui::Manager *)zero;
 node->init();
 *(void **)node=t29;node->mpPane=(hbmgui::Pane *)zero;}
-p=(hbmgui::PaneToComponent *)fn_8000D760(sizeof(hbmgui::PaneToComponent));
+p=(hbmgui::PaneToComponent *)GnkNew(sizeof(hbmgui::PaneToComponent));
 if(p){p->mpPane=(hbmgui::Pane *)((u8 *)link-4);p->mpComponent=node;}
 entry=p;
 }
@@ -533,7 +533,7 @@ MEMFreeToAllocator(self->mpAllocator,(s32)p);
 } else {
 hbmgui::PaneComponent *child=p->mpComponent;
 if(child)child->destroy(1);
-fn_8000D810(p);
+GnkDelete(p);
 }
 self->delInChildren(it.p->mChildList);
 it.p=(hbmgui::PaneLink *)it.p->mLink.mNext;

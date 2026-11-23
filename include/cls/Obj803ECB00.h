@@ -3,7 +3,7 @@
 #include "cls/Obj803DF4E0.h"
 /* Obj803ECB00_item: an entry of the Obj803ECB00.f74_e table (fn_800C6EC8) */
 typedef struct Obj803ECB00_item { u8 p0[0x4]; u32 f4; u8 p8[0x14]; void *f1C; } Obj803ECB00_item;
-/* Obj803ECB00: vtable lbl_803ECB00 (auto/text_800C3114.cpp); ctor/dtor fn_800C51D0, fn_800C52C8; alloc size 0x84; base Obj803DF4E0.
+/* Obj803ECB00: vtable AbsManager_vtbl (auto/text_800C3114.cpp); ctor/dtor AbsManager_ctor, AbsManager_dtor; alloc size 0x84; base Obj803DF4E0.
  * Own member list (the Obj803DF4E0 members typed as this class uses them). */
 #define Obj803ECB00_MEMBERS \
     s32 f0; \

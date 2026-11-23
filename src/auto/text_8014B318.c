@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 #include "local/text_801499A8.h"
-#include "cls/Obj80401BA0.h"
+#include "cls/SlgArmsAreaView.h"
 /* structs of this unit (struct conversion, hgen) */
 
 void fn_8014B318(void) {
@@ -30,14 +30,14 @@ void fn_8014B318(void) {
     base[2].attach = value;
 }
 /* ---- moved from auto/text_8014B3A8.c (functions 0x8014B3A8-0x8014B3B8: same original file) ---- */
-void fn_8014B3A8(s32 arg0) {
-    M2C_UNK fn_8014B2C0(s32);
-    fn_8014B2C0(arg0 - 0x34);
+void SlgArmsAreaView_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgArmsAreaView_dtor(s32);
+    SlgArmsAreaView_dtor(arg0 - 0x34);
 }
 
-void fn_8014B3B0(s32 arg0) {
-    M2C_UNK fn_8014A114(s32);
-    fn_8014A114(arg0 - 0x34);
+void SlgArmsAreaView_Procedure_thunk(s32 arg0) {
+    M2C_UNK SlgArmsAreaView_Procedure(s32);
+    SlgArmsAreaView_Procedure(arg0 - 0x34);
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 

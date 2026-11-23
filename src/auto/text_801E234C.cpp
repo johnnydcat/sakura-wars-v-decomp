@@ -253,29 +253,29 @@ extern const f32 lbl_805741D8;
 
 typedef struct Block6648 { s32 a,b,c,d; } Block6648;
 
-extern void fn_800074F8();
+extern void IzTask_Kill();
 void *fn_801E241C(Obj80408820 *arg0, s32 arg1);
 void fn_801E2520(Obj80408820 *arg0);
 void fn_801E2960(Obj80408820 *arg0);
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 void *lbl_80408820[14] = {
-    0, 0, &fn_801E241C, &fn_803ABC60,
-    &fn_803ABC64, &fn_801E2520, &fn_803ABC6C, &fn_801E2960,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+    0, 0, &fn_801E241C, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &fn_801E2520, &IzTask_Phase2Post, &fn_801E2960,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };  /* 0x80408820 size 0x38 */
 
 void *fn_801E234C(Obj80408820 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *);
+    M2C_UNK GnkTask_ctor2(void *);
 
-    fn_800177E8(arg0);
+    GnkTask_ctor2(arg0);
     arg0->f10 = lbl_80408820;
     arg0->f0 = 0x4D434D41;
     arg0->f34 = arg1;
@@ -314,21 +314,21 @@ void fn_801E68A0(s32, M2C_UNK *);
 s32 fn_801E6AE8(void *);
 s32 fn_801E9508(void *);
 
-M2C_UNK fn_80010E90(void *, s32);
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkMainHeapFree(void *, s32);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 void *fn_801E241C(Obj80408820 *arg0, s32 arg1) {
 
 Obj803DFE00V *p;
 if(arg0) {
 arg0->f10=lbl_80408820;
-fn_80010E90(arg0->f48,0);
-fn_80010E90(arg0->f4C,0);
+GnkMainHeapFree(arg0->f48,0);
+GnkMainHeapFree(arg0->f4C,0);
 p=arg0->f40; if(p) { delete p; arg0->f40=0; }
 p=arg0->f44; if(p) { delete p; arg0->f44=0; }
 p=arg0->f38; if(p) { delete p; arg0->f38=0; }
-fn_80017824(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+GnkTask_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 } return arg0;
 }
 
@@ -347,16 +347,16 @@ typedef struct T_fn_801E2520_fn_8000FBB0 {
 
 
 void fn_801E2520(Obj80408820 *arg0) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     void *fn_8000FBB0(s32);
-    char *fn_80010E2C(s32, s32);
+    char *GnkMainHeapAlloc(s32, s32);
     M2C_UNK fn_800179FC(void *, void *, ...);
     void *fn_800B0CB4(void *, s32, s32);
     void fn_800B0EC8(void *);
     void fn_800B15F8(void *, void *);
     void fn_800B167C(void *, void *);
-    f32 fn_80377728(void *, s32);
-    void *fn_8037E314(void *, char *, s32);
+    f32 IzVecDistance(void *, s32);
+    void *IzKeyCurve_ctor2(void *, char *, s32);
 
     M2C_UNK pos[4];
     S801E241C_p *p;
@@ -371,27 +371,27 @@ void fn_801E2520(Obj80408820 *arg0) {
     case 0: {
         u32 flags;
         s32 v;
-        p = (S801E241C_p *)fn_8000D760(0x148);
+        p = (S801E241C_p *)GnkNew(0x148);
         if (p != NULL) {
             v = ((T_fn_801E2520_fn_8000FBB0 *)fn_8000FBB0(1))->f28;
             p = (S801E241C_p *)fn_800B0CB4(p, ((T_fn_801E2520_fn_8000FBB0 *)fn_8000FBB0(1))->f24, v);
         }
         arg0->f38 = (Obj803DFE00V *)p;
-        arg0->f48 = fn_80010E2C(0x108, 0);
-        arg0->f4C = fn_80010E2C(0x108, 0);
+        arg0->f48 = GnkMainHeapAlloc(0x108, 0);
+        arg0->f4C = GnkMainHeapAlloc(0x108, 0);
         if (arg0->f48 == NULL || arg0->f4C == NULL) {
             fn_800179FC(arg0, (void *)"[AMV] AMCamera Error (_PHASE_INIT)");
             arg0->f70 = -1;
             return;
         }
-        p = (S801E241C_p *)fn_8000D760(0x2C);
+        p = (S801E241C_p *)GnkNew(0x2C);
         if (p != NULL) {
-            p = (S801E241C_p *)fn_8037E314(p, arg0->f48, 3);
+            p = (S801E241C_p *)IzKeyCurve_ctor2(p, arg0->f48, 3);
         }
         arg0->f40 = (Obj803DFE00V *)p;
-        p = (S801E241C_p *)fn_8000D760(0x2C);
+        p = (S801E241C_p *)GnkNew(0x2C);
         if (p != NULL) {
-            p = (S801E241C_p *)fn_8037E314(p, arg0->f4C, 3);
+            p = (S801E241C_p *)IzKeyCurve_ctor2(p, arg0->f4C, 3);
         }
         arg0->f44 = (Obj803DFE00V *)p;
         if (arg0->f38 == NULL || arg0->f40 == NULL || arg0->f44 == NULL) {
@@ -432,10 +432,10 @@ void fn_801E2520(Obj80408820 *arg0) {
             if (fn_801E6AE8((void *)arg0->f34) & 1) {
                 Block6648 a = lbl_803C5C50;
                 if (arg0->f90 != 0) {
-                    if (fn_80377728(pos, (s32)&a) > lbl_80573F10) {
+                    if (IzVecDistance(pos, (s32)&a) > lbl_80573F10) {
                         arg0->f90 = 0;
                     }
-                } else if (fn_80377728(pos, (s32)&a) < lbl_80573F14) {
+                } else if (IzVecDistance(pos, (s32)&a) < lbl_80573F14) {
                     arg0->f90 = 1;
                 }
             } else {
@@ -444,10 +444,10 @@ void fn_801E2520(Obj80408820 *arg0) {
             if (fn_801E6AE8((void *)arg0->f34) & 2) {
                 Block6648 b = lbl_803C5C60;
                 if (arg0->f94 != 0) {
-                    if (fn_80377728(pos, (s32)&b) > lbl_80573F18) {
+                    if (IzVecDistance(pos, (s32)&b) > lbl_80573F18) {
                         arg0->f94 = 0;
                     }
-                } else if (fn_80377728(pos, (s32)&b) < lbl_80573F1C) {
+                } else if (IzVecDistance(pos, (s32)&b) < lbl_80573F1C) {
                     arg0->f94 = 1;
                 }
             } else {
@@ -502,22 +502,22 @@ void fn_801E2990(Obj80408820 *arg0, s32 arg1) {
 }
 
 void fn_801E2998(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A1010(s32, s32, s32);
-    fn_803A1010(arg1, arg0 + 0x50, arg0);
+    M2C_UNK IzVec_Copy(s32, s32, s32);
+    IzVec_Copy(arg1, arg0 + 0x50, arg0);
 }
 
 void fn_801E29A8(Obj80408820 *arg0, s32 arg1, s32 arg2) {
     void fn_801E2B7C(Obj80408820 *);
-    M2C_UNK fn_803A1010(s32, s32);
+    M2C_UNK IzVec_Copy(s32, s32);
 
     arg0->f74 = arg2;
     fn_801E2B7C(arg0);
-    fn_803A1010(arg1, (s32) arg0 + 0x50);
+    IzVec_Copy(arg1, (s32) arg0 + 0x50);
 }
 
 void fn_801E29F0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_803A1010(s32, s32, s32);
-    fn_803A1010(arg1, arg0 + 0x60, arg0);
+    M2C_UNK IzVec_Copy(s32, s32, s32);
+    IzVec_Copy(arg1, arg0 + 0x60, arg0);
 }
 
 s32 fn_801E2A00(Obj80408820 *arg0) {
@@ -525,10 +525,10 @@ s32 fn_801E2A00(Obj80408820 *arg0) {
 }
 
 void fn_801E2A08(Obj80408820 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_803A1010(s32, s32);
+    M2C_UNK IzVec_Copy(s32, s32);
 
-    fn_803A1010((s32) arg0 + 0x50, arg1);
-    fn_803A1010((s32) arg0 + 0x60, arg2);
+    IzVec_Copy((s32) arg0 + 0x50, arg1);
+    IzVec_Copy((s32) arg0 + 0x60, arg2);
     arg0->f98 = 1;
 }
 
@@ -540,7 +540,7 @@ void fn_801E2A64(Obj80408820 *arg0){
 void fn_800B15F8(void *,void *);
 void fn_800B167C(void *,void *);
 void fn_800B0EC8(void *);
-f32 fn_80381588(s32);
+f32 IzUtoF(s32);
 
 void fn_801E2B7C(Obj80408820 *);
 S801E241C_p *p;
@@ -557,11 +557,11 @@ p->f70=arg0->f60;
 p->f74=arg0->f64;
 p->f78=arg0->f68;
 p->f7C=arg0->f6C;
-p=(S801E241C_p *)arg0->f38;p->f68=lbl_80573F0C/fn_80381588(1);
-p=(S801E241C_p *)arg0->f38;p->fA8=lbl_80573F0C/fn_80381588(1);
+p=(S801E241C_p *)arg0->f38;p->f68=lbl_80573F0C/IzUtoF(1);
+p=(S801E241C_p *)arg0->f38;p->fA8=lbl_80573F0C/IzUtoF(1);
 fn_800B0EC8(arg0->f38);
-p=(S801E241C_p *)arg0->f38;p->f68=lbl_80573F0C/fn_80381588(10);
-p=(S801E241C_p *)arg0->f38;p->fA8=lbl_80573F0C/fn_80381588(10);
+p=(S801E241C_p *)arg0->f38;p->f68=lbl_80573F0C/IzUtoF(10);
+p=(S801E241C_p *)arg0->f38;p->fA8=lbl_80573F0C/IzUtoF(10);
 fn_801E2A58(arg0);
 }
 
@@ -645,7 +645,7 @@ void fn_801E2CC8(Obj80408820 *arg0) {
         f32 unk80;
         f32 unk84;
     } Self;
-    M2C_UNK fn_8037EB04(void *, void *, void *, void *, f32);
+    M2C_UNK IzKeyCurve_EvalAt(void *, void *, void *, void *, f32);
     void fn_801E80CC(void *);
 
     Self *self = (Self *)arg0;
@@ -653,8 +653,8 @@ void fn_801E2CC8(Obj80408820 *arg0) {
     if (self->unk74 == -1 || self->unk74 == 6) {
         return;
     }
-    fn_8037EB04(self->unk40, &self->unk50, &self->unk54, &self->unk58, self->unk80);
-    fn_8037EB04(self->unk44, &self->unk60, &self->unk64, &self->unk68, self->unk80);
+    IzKeyCurve_EvalAt(self->unk40, &self->unk50, &self->unk54, &self->unk58, self->unk80);
+    IzKeyCurve_EvalAt(self->unk44, &self->unk60, &self->unk64, &self->unk68, self->unk80);
     if (self->unk80 > self->unk84 - lbl_80573F70) {
         fn_801E80CC(self->unk34);
         if (self->unk80 > self->unk84 - lbl_80573F0C) {
@@ -668,9 +668,9 @@ void fn_801E2CC8(Obj80408820 *arg0) {
 
 void fn_801E2D8C(Obj80408820 *arg0, s32 arg1) {
     void fn_801E68A0(s32, M2C_UNK *);
-    M2C_UNK fn_803A1240(void *, void *, void *);
-    M2C_UNK fn_803A11D0(void *, void *, void *);
-    M2C_UNK fn_803A12B0(void *, void *, f32);
+    M2C_UNK IzVec_Sub(void *, void *, void *);
+    M2C_UNK IzVec_Add(void *, void *, void *);
+    M2C_UNK IzVec_Scale(void *, void *, f32);
     
     f32 pos[4];
     f32 delta[4];
@@ -720,10 +720,10 @@ void fn_801E2D8C(Obj80408820 *arg0, s32 arg1) {
     }
 #undef SET
     fn_801E68A0(arg0->f34, (M2C_UNK *)pos);
-    fn_803A1240(delta, pos, &arg0->f60);
-    fn_803A12B0(delta, delta, lbl_80574104);
-    fn_803A11D0(&arg0->f50, &arg0->f50, delta);
-    fn_803A11D0(&arg0->f60, &arg0->f60, delta);
+    IzVec_Sub(delta, pos, &arg0->f60);
+    IzVec_Scale(delta, delta, lbl_80574104);
+    IzVec_Add(&arg0->f50, &arg0->f50, delta);
+    IzVec_Add(&arg0->f60, &arg0->f60, delta);
     p = (S801E241C_p *)arg0->f38;
     p->f30 = arg0->f50;
     p->f34 = arg0->f54;
@@ -1114,7 +1114,7 @@ M2C_UNK fn_801E3FBC(Obj80408820 *arg0, S801E3710_p1 *arg1) {
     }
 }
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 M2C_UNK fn_800179FC(void *, void *, ...);
 
 void fn_801E7A54(s32);

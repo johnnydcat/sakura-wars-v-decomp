@@ -1,6 +1,6 @@
 #ifndef CLS_S80163DF0_H
 #define CLS_S80163DF0_H
-/* S80163DF0: first parameter of fn_80163DF0 */
+/* S80163DF0: first parameter of SlgArmsSmallNCCreateInst */
 #define S80163DF0_MEMBERS \
     u8 p0[0x74]; \
     s16 f74; \

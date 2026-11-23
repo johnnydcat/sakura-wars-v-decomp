@@ -5,14 +5,14 @@
 #include "cls/Obj803ECA80.h"
 #include "cls/Obj803ECAB0.h"
 #include "cls/Obj803ECB00.h"
-#include "cls/Obj80439418.h"
+#include "cls/IzFile.h"
 #include "cpp/Obj803DF4E0.hpp"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
-void fn_8037A3FC(void *,s32,s32,s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
+void IzFile_Read(void *,s32,s32,s32);
+s32 IzFile_IsError(void *);
+void IzFile_Open(void *);
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Row2_s32 { s32 a[2]; } Row2_s32;
@@ -99,12 +99,12 @@ typedef struct S800C3E94 {
     u8 f54[0x4];
 
 } S800C3E94;
-/* S800C42F0: first parameter of fn_800C42F0; merged: S800C4340, S800C6050 */
+/* S800C42F0: first parameter of AbsStopLoadResource; merged: S800C4340, S800C6050 */
 #define S800C42F0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S800C42F0 { S800C42F0_MEMBERS } S800C42F0;
-/* Obj803ECAB0: first parameter of fn_800C43FC */
+/* Obj803ECAB0: first parameter of AbsLoadFileResources */
 /* S800C4D7C: first parameter of fn_800C4D7C */
 #define S800C4D7C_MEMBERS \
     u8 p0[0x30]; \
@@ -140,13 +140,13 @@ typedef struct S800C7C2C { S800C7C2C_MEMBERS } S800C7C2C;
     s32 fC; \
     struct S800C3220_node *f10;
 typedef struct S800C3220_node { S800C3220_node_MEMBERS } S800C3220_node;
-/* S800C3480_p: pointer type inferred from use (tinf): fn_800C3480:p */
+/* S800C3480_p: pointer type inferred from use (tinf): AbsFile_dtor:p */
 #define S800C3480_p_MEMBERS \
     s32 f0; \
     u8 p4[0xC]; \
     u8 *f10;
 typedef struct S800C3480_p { S800C3480_p_MEMBERS } S800C3480_p;
-/* S800C35D4_owner: pointer type inferred from use (tinf): fn_800C35D4:owner */
+/* S800C35D4_owner: pointer type inferred from use (tinf): AbsLoadFile:owner */
 typedef struct S800C35D4_owner {
     u8 p0[0x14];
     struct S800C4170_p1_f14 *f14;
@@ -157,7 +157,7 @@ typedef struct S800C35D4_owner {
     s32 f28;
     s32 *f2C;
 } S800C35D4_owner;
-/* S800C3A38_entry: pointer type inferred from use (tinf): fn_800C3A38:entry, fn_800C3B1C:entry, fn_800C3C08:arg1, fn_800C3D5C:arg1, fn_800C3E94:arg1 */
+/* S800C3A38_entry: pointer type inferred from use (tinf): AbsLoadScene:entry, AbsPreLoadScene:entry, fn_800C3C08:arg1, fn_800C3D5C:arg1, fn_800C3E94:arg1 */
 #define S800C3A38_entry_MEMBERS \
     u8 p0[0x14]; \
     struct S800C3A38_entry_f14 *f14; \
@@ -175,7 +175,7 @@ typedef struct S800C3A38_entry { S800C3A38_entry_MEMBERS } S800C3A38_entry;
     u32 *f3C; \
     s32 f40;
 typedef struct S800C3A38_entry_f14 { S800C3A38_entry_f14_MEMBERS } S800C3A38_entry_f14;
-/* S800C3A38_p: first parameter of pointer type inferred from use (tinf): fn_800C3A38:p, pointer type inferred from use (tinf): fn_800C3B1C:p */
+/* S800C3A38_p: first parameter of pointer type inferred from use (tinf): AbsLoadScene:p, pointer type inferred from use (tinf): AbsPreLoadScene:p */
 #define S800C3A38_p_MEMBERS \
     u8 p0[0x14]; \
     struct S800C3A38_p_f14 *f14; \
@@ -187,7 +187,7 @@ typedef struct S800C3A38_p { S800C3A38_p_MEMBERS } S800C3A38_p;
     s32 f10; \
     u32 f14;
 typedef struct S800C3A38_p_f14 { S800C3A38_p_f14_MEMBERS } S800C3A38_p_f14;
-/* S800C3A38_t: first parameter of pointer type inferred from use (tinf): fn_800C3A38:t, pointer type inferred from use (tinf): fn_800C3B1C:t, pointer type inferred from use (tinf): fn_800C6158:d */
+/* S800C3A38_t: first parameter of pointer type inferred from use (tinf): AbsLoadScene:t, pointer type inferred from use (tinf): AbsPreLoadScene:t, pointer type inferred from use (tinf): fn_800C6158:d */
 #define S800C3A38_t_MEMBERS \
     u8 p0[0x10]; \
     u32 f10; \
@@ -198,7 +198,7 @@ typedef struct S800C4170_p1 {
     u8 p0[0x14];
     struct S800C4170_p1_f14 *f14;
     struct ScnOwnedResource *f18;
-    struct Obj803E50A0 *f1C;
+    struct AbkPlayer *f1C;
     void *f20;
     void *f24;
     s32 f28;
@@ -229,15 +229,15 @@ typedef struct S800C4224 { S800C4224_MEMBERS } S800C4224;
     u32 f20; \
     u32 f24;
 typedef struct S800C507C_p { S800C507C_p_MEMBERS } S800C507C_p;
-/* S800C52C8_next: pointer type inferred from use (tinf): fn_800C52C8:next, fn_800C52C8:node, fn_800C53A8:cur, fn_800C5698:current, fn_800C7C00:head, fn_800C7C00:p */
+/* S800C52C8_next: pointer type inferred from use (tinf): AbsManager_dtor:next, AbsManager_dtor:node, AbsPhase1Pre:cur, AbsPhase3Pre:current, fn_800C7C00:head, fn_800C7C00:p */
 #define S800C52C8_next_MEMBERS \
     u32 f0; \
     struct S800C5698_mgr *f4; \
     u8 p8[0x4]; \
     struct S800C52C8_next *fC;
 typedef struct S800C52C8_next { S800C52C8_next_MEMBERS } S800C52C8_next;
-/* Vfn_800C6EC8_1_3: pointer type inferred from use (tinf): fn_800C53A8:desc */
-/* S800C53A8_obj: pointer type inferred from use (tinf): fn_800C53A8:obj */
+/* Vfn_800C6EC8_1_3: pointer type inferred from use (tinf): AbsPhase1Pre:desc */
+/* S800C53A8_obj: pointer type inferred from use (tinf): AbsPhase1Pre:obj */
 #define S800C53A8_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -247,14 +247,14 @@ typedef struct S800C52C8_next { S800C52C8_next_MEMBERS } S800C52C8_next;
     s32 f1C;
 typedef struct S800C53A8_obj { S800C53A8_obj_MEMBERS } S800C53A8_obj;
 /* S800C53A8_obj_f18: pointer type inferred from use (tinf): pointee of S800C53A8_obj.f18 */
-/* S800C53A8_own: pointer type inferred from use (tinf): fn_800C53A8:own */
+/* S800C53A8_own: pointer type inferred from use (tinf): AbsPhase1Pre:own */
 typedef struct S800C53A8_own {
     u8 p0[0x14];
     struct S800C685C_group_f14 *f14;
     u8 p18[0x8];
     s32 *f20;
 } S800C53A8_own;
-/* S800C5698_info: pointer type inferred from use (tinf): fn_800C5698:info */
+/* S800C5698_info: pointer type inferred from use (tinf): AbsPhase3Pre:info */
 #define S800C5698_info_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
@@ -262,18 +262,18 @@ typedef struct S800C53A8_own {
     u32 f24; \
     s32 f28;
 typedef struct S800C5698_info { S800C5698_info_MEMBERS } S800C5698_info;
-/* S800C5698_item: pointer type inferred from use (tinf): fn_800C5698:item */
+/* S800C5698_item: pointer type inferred from use (tinf): AbsPhase3Pre:item */
 #define S800C5698_item_MEMBERS \
     u8 p0[0x18]; \
     struct S800C5698_item_f18 *f18; \
-    struct Obj803E50A0 *f1C;
+    struct AbkPlayer *f1C;
 typedef struct S800C5698_item { S800C5698_item_MEMBERS } S800C5698_item;
 /* S800C5698_item_f18: pointer type inferred from use (tinf): pointee of S800C5698_item.f18 */
 #define S800C5698_item_f18_MEMBERS \
     u8 p0[0x14]; \
     struct S800C5698_info *f14;
 typedef struct S800C5698_item_f18 { S800C5698_item_f18_MEMBERS } S800C5698_item_f18;
-/* S800C5698_mgr: pointer type inferred from use (tinf): fn_800C5698:mgr */
+/* S800C5698_mgr: pointer type inferred from use (tinf): AbsPhase3Pre:mgr */
 #define S800C5698_mgr_MEMBERS \
     u8 p0[0x120]; \
     struct S800C5698_mgr_f120 *f120;
@@ -283,7 +283,7 @@ typedef struct S800C5698_mgr { S800C5698_mgr_MEMBERS } S800C5698_mgr;
     u8 p0[0x42]; \
     u16 f42;
 typedef struct S800C5698_mgr_f120 { S800C5698_mgr_f120_MEMBERS } S800C5698_mgr_f120;
-/* S800C58A4_p: pointer type inferred from use (tinf): fn_800C58A4:p, fn_800C7CFC:e, fn_800C7CFC:temp_r3, fn_800C7DA8:e, fn_800C7DA8:next, fn_800C7E00:var_r3 */
+/* S800C58A4_p: pointer type inferred from use (tinf): AbsPhase4Pre:p, fn_800C7CFC:e, fn_800C7CFC:temp_r3, fn_800C7DA8:e, fn_800C7DA8:next, fn_800C7E00:var_r3 */
 #define S800C58A4_p_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -291,7 +291,7 @@ typedef struct S800C5698_mgr_f120 { S800C5698_mgr_f120_MEMBERS } S800C5698_mgr_f
     s32 fC; \
     struct S800C58A4_p *f10;
 typedef struct S800C58A4_p { S800C58A4_p_MEMBERS } S800C58A4_p;
-/* S800C59B0_obj: pointer type inferred from use (tinf): fn_800C59B0:obj */
+/* S800C59B0_obj: pointer type inferred from use (tinf): AbsDrawDebug:obj */
 #define S800C59B0_obj_MEMBERS \
     u8 p0[0x14]; \
     struct S800C4170_p1_f14 *f14; \
@@ -422,7 +422,7 @@ typedef struct S800C7B58_e { S800C7B58_e_MEMBERS } S800C7B58_e;
     s32 fC; \
     struct S800C7C2C_e *f10;
 typedef struct S800C7C2C_e { S800C7C2C_e_MEMBERS } S800C7C2C_e;
-/* S_ScnElem18: pointer type inferred from use (tinf): ScnElem18:o, ScnElem1Cb:o, fn_800C59B0:e, fn_800C6EC8:group, fn_800C7504:group */
+/* S_ScnElem18: pointer type inferred from use (tinf): ScnElem18:o, ScnElem1Cb:o, AbsDrawDebug:e, fn_800C6EC8:group, fn_800C7504:group */
 #define S_ScnElem18_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -440,7 +440,7 @@ typedef struct S_ScnElem18 { S_ScnElem18_MEMBERS } S_ScnElem18;
     u8 p18[0x4]; \
     u32 f1C;
 typedef struct S_ScnElem18_f14 { S_ScnElem18_f14_MEMBERS } S_ScnElem18_f14;
-/* S800C35D4_owner: pointer type inferred from use (tinf): ScnPair2C:o, ScnPair2Co:o, fn_800C43FC:elem, fn_800C43FC:obj, fn_800C43FC:obj2 */
+/* S800C35D4_owner: pointer type inferred from use (tinf): ScnPair2C:o, ScnPair2Co:o, AbsLoadFileResources:elem, AbsLoadFileResources:obj, AbsLoadFileResources:obj2 */
 #include "cls/Obj803E50C8.h"
 #include "cls/Obj803ECA74.h"
 #include "cls/S80362BB0.h"
@@ -556,12 +556,12 @@ struct T_fn_800C4224_node_5 { T_fn_800C4224_node_5_MEMBERS };
 struct T_fn_800C4224_node_5_f24 { T_fn_800C4224_node_5_f24_MEMBERS };
 extern const StrPool_803B9898 lbl_803B9898;
 extern const StrPool_803B9A80 lbl_803B9A80;
-extern u32 lbl_803ECB00[4];
-#define lbl_803ECB00 ((u8 *)lbl_803ECB00)
+extern u32 AbsManager_vtbl[4];
+#define AbsManager_vtbl ((u8 *)AbsManager_vtbl)
 
-void fn_800C6094(Obj803ECB00 *);
+void AbsPlaySceneRequest(Obj803ECB00 *);
 
-void fn_8037D0E8(void *, s32);
+void IzFree(void *, s32);
 
 struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
 
@@ -572,7 +572,7 @@ static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 
 void *fn_800C7C00(Obj803ECB00 *, u32);
 
-M2C_UNK fn_8039E270(s32, s32);
+M2C_UNK IzMtx_Copy(s32, s32);
 
 static inline void *ScnElem18(void *o, u32 i) {
     ScnGrp *op = (ScnGrp *)o;
@@ -617,14 +617,14 @@ static inline void *ScnElem1Cb(void *o, u32 i) {
     return vVScnElem1Cb_o->f1C[i];
 }
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-M2C_UNK fn_8000D810(void *);
-void fn_800C5EA0(Obj803ECB00 *);
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDelete(void *);
+void AbsReleaseAst(Obj803ECB00 *);
+M2C_UNK GnkDeleteArray(s32);
 
-M2C_UNK fn_80379D08(const char *, ...);
-void fn_800C1C5C(void *, s32);
+M2C_UNK IzInfo(const char *, ...);
+void AbsMakeAbdName(void *, s32);
 
 typedef struct TaskFlags {
     u32 b0 : 1;
@@ -651,15 +651,15 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
             
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-void *fn_8037A0D0(void *,const char *,s32,s32);
+void *IzFile_ctor(void *,const char *,s32,s32);
 
-s32 fn_8037A468(void *);
+s32 IzFile_GetSize(void *);
 
  
 
@@ -671,7 +671,7 @@ static inline void fn_800C3374_init(Obj803ECB00 *arg0, s32 *arg1) {
     arg0->f10 = arg1;
 }
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
@@ -686,39 +686,39 @@ void fn_800C1508(void *arg0);
 void fn_800C152C(void *arg0);
 
 typedef s32 Arg800C16A4;
-void * fn_800C16A4(void *arg0, s32 arg1);
+void * AbsAsd_ctor(void *arg0, s32 arg1);
 
 void * fn_800C19F8(void *arg0, s32 arg1);
 
-void fn_800C1CA4(void *arg0, s32 arg1, s32 arg2);
+void AbsMakeAbrName(void *arg0, s32 arg1, s32 arg2);
 
-void fn_800C1D2C(void *arg0, s32 arg1, s32 arg2);
+void AbsMakeAbrNameO(void *arg0, s32 arg1, s32 arg2);
 
-void fn_800C1DB4(void *arg0, s32 arg1, s32 arg2);
+void AbsMakeAbrNameT(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_800C1E3C(void *arg0,u32 arg1);
+s32 AbsAttachResourceO(void *arg0,u32 arg1);
 
-s32 fn_800C1F64(void *arg0,u32 arg1);
+s32 AbsAttachResourceT(void *arg0,u32 arg1);
 
-s32 fn_800C209C(void *arg0,s32 arg1);
+s32 AbsAttachResource(void *arg0,s32 arg1);
 
 s32 fn_800C218C(void *arg0, s32 arg1);
 
-void fn_800C2208(void *arg0,s32 arg1);
+void AbsDetachResourceO(void *arg0,s32 arg1);
 
-void fn_800C22A8(void *arg0, s32 arg1);
+void AbsDetachResourceT(void *arg0, s32 arg1);
 
-void fn_800C23C0(void *arg0, s32 arg1);
+void AbsReleaseAbd(void *arg0, s32 arg1);
 
-void fn_800C2438(void *arg0, s32 arg1, s32 arg2);
+void AbsReleaseResourceO(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_800C24F4(void *arg0, s32 arg1);
 
-void fn_800C2588(void *arg0, s32 arg1, s32 arg2);
+void AbsReleaseResourceT(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_800C2634(void *arg0, s32 arg1);
 
-M2C_UNK fn_800C26B8(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK AbsReleaseResource(void *arg0, s32 arg1, s32 arg2);
 
 u32 fn_800C27D8(void *arg0, s32 arg1);
 
@@ -729,7 +729,7 @@ void fn_800C3064(void *arg0);
 void * fn_800C3094(void *arg0, s32 arg1);
 
 s32 fn_800C3114(S800C3114 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     S800C3114_next *next;
     S800C3114_next *tail;
     S800C3114_next *node;
@@ -739,13 +739,13 @@ s32 fn_800C3114(S800C3114 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     tail = arg0->f14;
     if (tail == NULL) {
-        node = (S800C3114_next *)fn_8000D760(0x14);
+        node = (S800C3114_next *)GnkNew(0x14);
         arg0->f14 = node;
     } else {
         while ((next = tail->f10) != NULL) {
             tail = next;
         }
-        node = (S800C3114_next *)fn_8000D760(0x14);
+        node = (S800C3114_next *)GnkNew(0x14);
         tail->f10 = node;
     }
     if (node == NULL) {
@@ -760,14 +760,14 @@ s32 fn_800C3114(S800C3114 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_800C31C8(Obj803ECA80 *arg0) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     Obj803ECA74 *next;
     Obj803ECA74 *e;
 
     e = arg0->f14;
     while (e != NULL) {
         next = (Obj803ECA74 *)e->f10;
-        fn_8000D810(e);
+        GnkDelete(e);
         e = next;
     }
     arg0->f14 = 0;
@@ -775,7 +775,7 @@ void fn_800C31C8(Obj803ECA80 *arg0) {
 
 s32 fn_800C3220(S800C3220 *arg0, s32 arg1, s32 arg2) {
 s32 fn_800C3328(S800C3220 *,s32,u32);
-s32 fn_8037D2CC(s32,s32,s32);
+s32 IzHeap_Alloc(s32,s32,s32);
 s32 base; ScnBlkHdr *aligned;
 u32 size;
 S800C3220_node *node;
@@ -784,7 +784,7 @@ if(!node) return 0;
 size=arg1+0x4C;
 while(node) {
 if((arg2 || node->fC==0) && size<(u32)(node->f4-node->f8) && fn_800C3328(arg0,node->f0,size)) {
-base=fn_8037D2CC(node->f0,size,0);
+base=IzHeap_Alloc(node->f0,size,0);
 aligned=(ScnBlkHdr *)((base+0x4C)&~0x3F);
 aligned[-1].base=base;
 aligned[-1].node=node;
@@ -798,29 +798,29 @@ return 0;
 }
 
 void fn_800C3308(s32 arg0, ScnBlkHdr *arg1) {
-    void fn_8037D0E8(void *, s32);
+    void IzFree(void *, s32);
     Vfn_800C3308_heap *heap = (Vfn_800C3308_heap *)arg1[-1].node;
     void *block = (void *)arg1[-1].base;
 
     heap->f8 -= arg1[-1].size;
-    fn_8037D0E8(block, 0);
+    IzFree(block, 0);
 }
 
 s32 fn_800C3328(S800C3220 *arg0, s32 arg1, u32 arg2);
 
 s32 fn_800C3328(S800C3220 *arg0, s32 arg1, u32 arg2) {
-    void fn_8037D40C(s32, void *, s32);
+    void IzHeap_GetInfo(s32, void *, s32);
     s32 info[8];
 
-    fn_8037D40C(arg1, info, 0);
+    IzHeap_GetInfo(arg1, info, 0);
     return arg2 < info[6];
 }
 
-void *fn_800C3374(Obj803ECAB0 *arg0, s32 arg1, s32 arg2) {
-    extern s32 lbl_803ECAB0[3];
+void *AbsFile_ctor(Obj803ECAB0 *arg0, s32 arg1, s32 arg2) {
+    extern s32 AbsFile_vtbl[3];
     extern s32 lbl_803ECABC[3];
 
-    fn_800C3374_init((Obj803ECB00 *)arg0, lbl_803ECAB0);
+    fn_800C3374_init((Obj803ECB00 *)arg0, AbsFile_vtbl);
     fn_800C3374_init((Obj803ECB00 *)((u8 *)arg0 + offsetof(Obj803ECAB0, f28)), lbl_803ECABC);
     fn_800C3374_init((Obj803ECB00 *)((u8 *)arg0 + offsetof(Obj803ECAB0, f54)), lbl_803ECABC);
     arg0->f0 = 0x464C5341;
@@ -843,51 +843,51 @@ void *fn_800C3374(Obj803ECAB0 *arg0, s32 arg1, s32 arg2) {
 }
 
 void *fn_800C3420(Obj803DF4E0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803DF4E0[];
+    M2C_UNK GnkDelete(void *);
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_800C3480(Obj803ECAB0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+void *AbsFile_dtor(Obj803ECAB0 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
     M2C_UNK fn_800C3548(Obj803ECAB0 *);
-    extern s32 lbl_803ECAB0[3];
-    extern u8 lbl_803DF4E0[];
+    extern s32 AbsFile_vtbl[3];
+    extern u8 IzBase_vtbl[];
     S800C3480_p *p;
 
     if (arg0 != 0) {
-        arg0->f10 = lbl_803ECAB0;
+        arg0->f10 = AbsFile_vtbl;
         fn_800C3548(arg0);
         p = (S800C3480_p *)&arg0->f54;
         if (p != 0) {
             if (p != 0) {
-                p->f10 = lbl_803DF4E0;
+                p->f10 = IzBase_vtbl;
                 p->f0 = 0x44414544;
             }
         }
         p = (S800C3480_p *)&arg0->f28;
         if (p != 0) {
             if (p != 0) {
-                p->f10 = lbl_803DF4E0;
+                p->f10 = IzBase_vtbl;
                 p->f0 = 0x44414544;
             }
         }
         if (arg0 != 0) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -912,20 +912,20 @@ M2C_UNK fn_800C3548(Obj803ECAB0 *arg0) {
     fn_800C4360(arg0, 1);
 }
 
-void fn_800C35D4(Obj803ECAB0 *arg0) {
-M2C_UNK fn_80379D08(const char*,...);
-M2C_UNK fn_80379EB8(const char*,...);
+void AbsLoadFile(Obj803ECAB0 *arg0) {
+M2C_UNK IzInfo(const char*,...);
+M2C_UNK IzWarning(const char*,...);
 void fn_800C4360(Obj803ECAB0 *,s32);
-s32 fn_800C43FC(Obj803ECAB0 *);
+s32 AbsLoadFileResources(Obj803ECAB0 *);
 
-void *end; Obj80439418 *node; S800C35D4_owner *owner; Obj80439418 *sel; Obj80439418 *file; Obj80439418 *p;
+void *end; IzFile *node; S800C35D4_owner *owner; IzFile *sel; IzFile *file; IzFile *p;
 s32 index;
 u32 busy;
 if (!(arg0->f4&0x10000000) || (arg0->f4&0x40000000))return;
 switch((u32)arg0->f14){
 case 0:
 if(arg0->f24==0)return;
-node=(Obj80439418 *)arg0->f50;end=(u8*)&arg0->f54;
+node=(IzFile *)arg0->f50;end=(u8*)&arg0->f54;
 if(node==end)return;
 arg0->fC0=node;
 for(;node!=end;node=node->f28){
@@ -934,39 +934,39 @@ if(node->f1C<(arg0->fC0)->f1C)(arg0)->fC0=node;
 sel=arg0->fC0;
 owner=sel->f14;arg0->fC4=owner;
 switch(sel->f20){
-case 0:arg0->fC8=arg0->f1C;fn_800C1C5C(owner,(s32)&arg0->f80);break;
-case 1:arg0->fC8=arg0->f20;fn_800C1CA4(owner,(s32)&arg0->f80,sel->f18);break;
-case 2:arg0->fC8=arg0->f20;fn_800C1D2C(owner,(s32)&arg0->f80,sel->f18);break;
-case 3:arg0->fC8=arg0->f20;fn_800C1DB4(owner,(s32)&arg0->f80,sel->f18);break;
+case 0:arg0->fC8=arg0->f1C;AbsMakeAbdName(owner,(s32)&arg0->f80);break;
+case 1:arg0->fC8=arg0->f20;AbsMakeAbrName(owner,(s32)&arg0->f80,sel->f18);break;
+case 2:arg0->fC8=arg0->f20;AbsMakeAbrNameO(owner,(s32)&arg0->f80,sel->f18);break;
+case 3:arg0->fC8=arg0->f20;AbsMakeAbrNameT(owner,(s32)&arg0->f80,sel->f18);break;
 }
-fn_80379D08(lbl_803B9898.s0,&arg0->f80);
-p=(Obj80439418 *)fn_8000D760(16);if(p)p=(Obj80439418 *)fn_8037A0D0(p,(const char*)&arg0->fA0,(s32)&arg0->f80,0);
+IzInfo(lbl_803B9898.s0,&arg0->f80);
+p=(IzFile *)GnkNew(16);if(p)p=(IzFile *)IzFile_ctor(p,(const char*)&arg0->fA0,(s32)&arg0->f80,0);
 arg0->f18=p;
-if(!p){fn_80379EB8(lbl_803B9898.s20);goto finish;}
+if(!p){IzWarning(lbl_803B9898.s20);goto finish;}
 ++arg0->f14_1;
 case 1:
-fn_8037A3D8(arg0->f18);
+IzFile_Open(arg0->f18);
 ++arg0->f14_1;
 case 2:
-if(fn_8037A394(arg0->f18)){
-fn_80379EB8(lbl_803B9898.s55,&arg0->f80);arg0->f14_1=1;return;
+if(IzFile_IsError(arg0->f18)){
+IzWarning(lbl_803B9898.s55,&arg0->f80);arg0->f14_1=1;return;
 }
 file=arg0->f18;p=file->f0_1;
 if(p)busy=p->f4&0x80000000;else busy=0;
 if(busy)return;
-arg0->fD0=fn_8037A468(file);
-if(!arg0->fD0){fn_80379EB8(lbl_803B9898.s84);goto finish;}
+arg0->fD0=IzFile_GetSize(file);
+if(!arg0->fD0){IzWarning(lbl_803B9898.s84);goto finish;}
 ++arg0->f14_1;
 case 3:
-arg0->fCC=fn_800C43FC(arg0);
+arg0->fCC=AbsLoadFileResources(arg0);
 if(!arg0->fCC)return;
 ++arg0->f14_1;
 case 4:
-fn_8037A3FC(arg0->f18,arg0->fCC,0,arg0->fD0);
+IzFile_Read(arg0->f18,arg0->fCC,0,arg0->fD0);
 ++arg0->f14_1;
 case 5:
-if(fn_8037A394(arg0->f18)){
-fn_80379EB8(lbl_803B9898.sAC,&arg0->f80);arg0->f14_1=4;return;
+if(IzFile_IsError(arg0->f18)){
+IzWarning(lbl_803B9898.sAC,&arg0->f80);arg0->f14_1=4;return;
 }
 p=arg0->f18->f0_1;
 if(p)busy=p->f4&0x80000000;else busy=0;
@@ -989,7 +989,7 @@ if(p){
 VAt10 *vVAt10 = (VAt10 *)p;
 vVAt10->v01(1);
 }
-fn_80379D08(lbl_803B9898.sD7,&arg0->f80);
+IzInfo(lbl_803B9898.sD7,&arg0->f80);
 arg0->f4|=0x08000000;
 ++arg0->f14_1;
 case 6:
@@ -1005,11 +1005,11 @@ fn_800C4360(arg0,1);
 break;
 }
 }
-/* .data 0x803ECAB0/0x803ECABC follow fn_800C35D4's jump table in the ROM */
-s32 lbl_803ECAB0[3] = { 0x0, 0x0, (s32)fn_800C3480 };
+/* .data 0x803ECAB0/0x803ECABC follow AbsLoadFile's jump table in the ROM */
+s32 AbsFile_vtbl[3] = { 0x0, 0x0, (s32)AbsFile_dtor };
 s32 lbl_803ECABC[3] = { 0x0, 0x0, (s32)fn_800C3420 };
 
-s32 fn_800C3A38(Obj803ECAB0 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2) {
+s32 AbsLoadScene(Obj803ECAB0 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2) {
 M2C_UNK fn_800C3C08(Obj803ECAB0 *, s32, s32);
 
 S800C3A38_p *p; S800C6158_a *q; S800C3A38_t *t;
@@ -1018,7 +1018,7 @@ u32 i, idx;
 s32 entry, value;
 if(arg2>=arg1->f14->f18) p=0;
 else p=(S800C3A38_p *)arg1->f1C[arg2];
-fn_80379D08(lbl_803B9898.sF5,p->f14->f10,lbl_803B9898.s0);
+IzInfo(lbl_803B9898.sF5,p->f14->f10,lbl_803B9898.s0);
 for(i=0,offset=0;i<p->f14->f14;offset+=4,i++) {
 if(i>=p->f14->f14) q=0;
 else q=(S800C6158_a *)M2C_FIELD(p->f18,void**,offset);
@@ -1032,7 +1032,7 @@ fn_800C3C08(arg0,entry,value);
 return 1;
 }
 
-s32 fn_800C3B1C(S800C3E94 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2, s32 arg3) {
+s32 AbsPreLoadScene(S800C3E94 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2, s32 arg3) {
 M2C_UNK fn_800C3D5C(S800C3E94 *, s32, s32, s32);
 
 S800C3A38_p *p; S800C6158_a *q; S800C3A38_t *t;
@@ -1041,7 +1041,7 @@ u32 i, idx;
 s32 entry, value;
 if(arg2>=arg1->f14->f18) p=0;
 else p=(S800C3A38_p *)arg1->f1C[arg2];
-fn_80379D08(lbl_803B9898.s118,p->f14->f10,lbl_803B9898.s0);
+IzInfo(lbl_803B9898.s118,p->f14->f10,lbl_803B9898.s0);
 for(i=0,offset=0;i<p->f14->f14;offset+=4,i++) {
 if(i>=p->f14->f14) q=0;
 else q=(S800C6158_a *)M2C_FIELD(p->f18,void**,offset);
@@ -1060,7 +1060,7 @@ s32 fn_800C3C08(Obj803ECAB0 *arg0,S800C3A38_entry *arg1,s32 arg2) {
 u32 index;
 s32 v;
 s32 state=3;
-Obj80439418 *p;
+IzFile *p;
 index=arg1->f14->f3C[arg2];
 if(arg1->f28==0) {
 fn_800C3E94((S800C3E94 *)arg0,arg1,0,0);
@@ -1143,7 +1143,7 @@ s32 fn_800C3E94(S800C3E94 *arg0, S800C3A38_entry *arg1, s32 arg2, s32 arg3) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 fn_800C4034(S800C3E94 *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
 T_fn_800C4034_p *p;
 s32 remainder=arg2%3;
@@ -1154,7 +1154,7 @@ if(it->f14==arg1 && it->f18==arg3 && it->f20==arg4 && remainder==(value=it->f1C)
 if(arg2<value) it->f1C=arg2;
 return 1;
 }}
-p=(T_fn_800C4034_p *)fn_8000D760(0x2C);
+p=(T_fn_800C4034_p *)GnkNew(0x2C);
 if(p) {
 p->f0=0x45534142;
 p->f4=0;
@@ -1207,20 +1207,20 @@ void fn_800C4224(s32 arg0, S800C4170_p1 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-void fn_800C42F0(Obj803ECAB0 *arg0) {
-    M2C_UNK fn_80379D08(const char *, ...);
+void AbsStopLoadResource(Obj803ECAB0 *arg0) {
+    M2C_UNK IzInfo(const char *, ...);
     void fn_800C4360(Obj803ECAB0 *, s32);
 
     fn_800C4360(arg0, 1);
     arg0->f4 = (s32) (arg0->f4 & 0xEFFFFFFF);
-    fn_80379D08(lbl_803B9898.s163);
+    IzInfo(lbl_803B9898.s163);
 }
 
-void fn_800C4340(S800C42F0 *arg0) {
-    M2C_UNK fn_80379D08(const char *, ...);
+void AbsResumeLoadResource(S800C42F0 *arg0) {
+    M2C_UNK IzInfo(const char *, ...);
 
     arg0->f4 |= 0x10000000;
-    fn_80379D08(lbl_803B9898.s187);
+    IzInfo(lbl_803B9898.s187);
 }
 
 void fn_800C4360(Obj803ECAB0 *arg0, s32 arg1) {
@@ -1249,26 +1249,26 @@ static inline void *ScnElem18o(Obj803ECAB0 *o, u32 i, u32 off) {
     if (i >= (o->f14)->f10) return NULL;
     return *(void **)((u8 *)o->f18 + off);
 }
-static inline s32 ScnPair2Co(Obj803E5148 *o, u32 i, u32 off, s32 k) {
+static inline s32 ScnPair2Co(AbkData *o, u32 i, u32 off, s32 k) {
     if (i >= ((ScnGrp *)o)->f14->f30) return 0;
     return *(s32 *)(o->f2C + off + k * 4);
 }
 #define PAIRO(o, off) ((ScnPair *)((u8 *)o->f1C + (off)))
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #define PAIR2Q(o,i,k) if ((i) >= ((ScnGrp *)o)->f14->f30) v = 0; else { qq = ((ScnGrp *)o)->f2C; v = qq[(i)*2+(k)]; }
-s32 fn_800C43FC(Obj803ECAB0 *arg0) {
-    void *fn_8001BB14(s32);
-    s32 *fn_8001E1F0(void *, u32 *);
-    M2C_UNK fn_80379EB8(const char *, ...);
+s32 AbsLoadFileResources(Obj803ECAB0 *arg0) {
+    void *AbkNew(s32);
+    s32 *AbkData_ctor(void *, u32 *);
+    M2C_UNK IzWarning(const char *, ...);
 
     u32 io3;
-    Obj803E5148 *elem;
-    Obj803E5148 *obj;
+    AbkData *elem;
+    AbkData *obj;
     u32 list;
     u32 i;
     u32 jo4;
     u32 io2;
-    Obj803E5148 *obj2;
+    AbkData *obj2;
     u32 io;
     u32 jo8;
     u32 j;
@@ -1287,21 +1287,21 @@ s32 fn_800C43FC(Obj803ECAB0 *arg0) {
     if (ret != 0) return ret;
 
     for (i = 0, io = 0; i < arg0->f24_1->f14->f10; io += 4, i++) {
-        obj = (Obj803E5148 *)ScnElem18o(arg0->f24_1, i, io);
+        obj = (AbkData *)ScnElem18o(arg0->f24_1, i, io);
         for (j = 0; j < ((ScnGrp *)obj)->f14->f30; j++) {
             if (((ScnGrp *)obj)->f14->f40 != 0) {
                 PAIR2Q(obj,j,0)
                 if (v != 0 && (pp = obj->f1C, (w = pp[j].a) != 0) && fn_800C24F4(obj, j) != 0) {
-                    fn_800C2438(obj, arg0->f20, j);
+                    AbsReleaseResourceO(obj, arg0->f20, j);
                 }
                 PAIR2Q(obj,j,1)
                 if (v != 0 && (pp = obj->f1C, (w = pp[j].b) != 0) && fn_800C2634(obj, j) != 0) {
-                    fn_800C2588(obj, arg0->f20, j);
+                    AbsReleaseResourceT(obj, arg0->f20, j);
                 }
             } else {
                 PAIR2Q(obj,j,0)
                 if (v != 0 && (pp = obj->f1C, (w = pp[j].a) != 0) && fn_800C218C(obj, j) != 0) {
-                    fn_800C26B8(obj, arg0->f20, j);
+                    AbsReleaseResource(obj, arg0->f20, j);
                 }
             }
         }
@@ -1312,30 +1312,30 @@ s32 fn_800C43FC(Obj803ECAB0 *arg0) {
 
     i2 = 0; io2 = 0;
     while (i2 < arg0->f24_1->f14->f10) {
-        obj2 = (Obj803E5148 *)(ScnElem18o(arg0->f24_1, i2, io2));
+        obj2 = (AbkData *)(ScnElem18o(arg0->f24_1, i2, io2));
         j2 = 0;
         while (j2 < ((ScnGrp *)obj2)->f14->f30) {
             if (((u32 *)obj2->f24)[j2] < list) {
                 if (((ScnGrp *)obj2)->f14->f40 != 0) {
                     v = ScnPair2C((ScnGrp *)(obj2),j2,0);
                     if (v != 0 && fn_800C24F4(obj2, j2) != 0) {
-                        fn_800C2438(obj2, arg0->f20, j2);
+                        AbsReleaseResourceO(obj2, arg0->f20, j2);
                     }
                     v = ScnPair2C((ScnGrp *)(obj2),j2,1);
                     if (v != 0 && fn_800C2634(obj2, j2) != 0) {
-                        fn_800C2588(obj2, arg0->f20, j2);
+                        AbsReleaseResourceT(obj2, arg0->f20, j2);
                     }
                 } else {
                     v = ScnPair2C((ScnGrp *)(obj2),j2,0);
                     if (v != 0 && fn_800C218C(obj2, j2) != 0) {
-                        fn_800C26B8(obj2, arg0->f20, j2);
+                        AbsReleaseResource(obj2, arg0->f20, j2);
                     }
                 }
             }
             j2++;
         }
         if (obj2->f28 != 0 && ((u32 *)obj2->f24)[0] < list) {
-            fn_800C23C0(obj2, arg0->f1C);
+            AbsReleaseAbd(obj2, arg0->f1C);
         }
         io2 += 4; i2++;
     }
@@ -1346,13 +1346,13 @@ s32 fn_800C43FC(Obj803ECAB0 *arg0) {
 
     i3 = 0; io3 = 0;
     while (i3 < arg0->f24_1->f14->f10) {
-        elem = (Obj803E5148 *)(ScnElem18o(arg0->f24_1, i3, io3));
+        elem = (AbkData *)(ScnElem18o(arg0->f24_1, i3, io3));
         if (((u32 *)elem->f24)[0] > arg0->fD4_1) {
             v = elem->f18;
             if (v == 0 && elem->f28 != 0) {
-                obj = (Obj803E5148 *)fn_8001BB14(0x3C);
+                obj = (AbkData *)AbkNew(0x3C);
                 if (obj != NULL) {
-                    obj = (Obj803E5148 *)fn_8001E1F0(obj, (u32 *) elem->f28);
+                    obj = (AbkData *)AbkData_ctor(obj, (u32 *) elem->f28);
                 }
                 v = (s32) obj;
                 elem->f18 = v;
@@ -1365,41 +1365,41 @@ s32 fn_800C43FC(Obj803ECAB0 *arg0) {
                             if (PAIRO(elem, jo8)[0].a == 0) {
                                 v = ScnPair2Co(elem,j3,jo8,0);
                                 if (v == 0) goto block_92; /* goto ladder: a switch compiles to a different compare sequence */
-                                if (fn_800C1E3C(elem, j3) != 0) {
-                                    fn_800C2438(elem, arg0->f20, j3);
+                                if (AbsAttachResourceO(elem, j3) != 0) {
+                                    AbsReleaseResourceO(elem, arg0->f20, j3);
                                 }
                             } else {
 block_92:
                                 v = ScnPair2Co(elem,j3,jo8,0);
                                 if (v != 0 && fn_800C24F4(elem, j3) != 0) {
-                                    fn_800C2438(elem, arg0->f20, j3);
+                                    AbsReleaseResourceO(elem, arg0->f20, j3);
                                 }
                             }
                             if (PAIRO(elem, jo8)[0].b == 0) {
                                 v = ScnPair2Co(elem,j3,jo8,1);
                                 if (v == 0) goto block_105; /* goto ladder: a switch compiles to a different compare sequence */
-                                if (fn_800C1F64(elem, j3) != 0) {
-                                    fn_800C2588(elem, arg0->f20, j3);
+                                if (AbsAttachResourceT(elem, j3) != 0) {
+                                    AbsReleaseResourceT(elem, arg0->f20, j3);
                                 }
                             } else {
 block_105:
                                 v = ScnPair2Co(elem,j3,jo8,1);
                                 if (v != 0 && fn_800C2634(elem, j3) != 0) {
-                                    fn_800C2588(elem, arg0->f20, j3);
+                                    AbsReleaseResourceT(elem, arg0->f20, j3);
                                 }
                             }
                         } else {
                             if (PAIRO(elem, jo8)[0].a == 0) {
                                 v = ScnPair2Co(elem,j3,jo8,0);
                                 if (v == 0) goto block_118; /* goto ladder: a switch compiles to a different compare sequence */
-                                if (fn_800C209C(elem, j3) != 0) {
-                                    fn_800C26B8(elem, arg0->f20, j3);
+                                if (AbsAttachResource(elem, j3) != 0) {
+                                    AbsReleaseResource(elem, arg0->f20, j3);
                                 }
                             } else {
 block_118:
                                 v = ScnPair2Co(elem,j3,jo8,0);
                                 if (v != 0 && fn_800C218C(elem, j3) != 0) {
-                                    fn_800C26B8(elem, arg0->f20, j3);
+                                    AbsReleaseResource(elem, arg0->f20, j3);
                                 }
                             }
                         }
@@ -1415,7 +1415,7 @@ block_118:
     if (ret != 0) return ret;
     ret = fn_800C3220(arg0->fC8_1, arg0->fD0, 1);
     if (ret != 0) return ret;
-    fn_80379EB8(lbl_803B9898.s1AD, &arg0->f80);
+    IzWarning(lbl_803B9898.s1AD, &arg0->f80);
     return 0;
 }
 #pragma opt_propagation reset
@@ -1488,7 +1488,7 @@ s32 fn_800C4E24(Obj803ECAB0 *arg0) {
     u32 i;
 
     if (arg0->f18 != NULL) {
-        arg0->f18 = (Obj80439418 *)((u8 *) arg0->f18 + (s32) arg0);
+        arg0->f18 = (IzFile *)((u8 *) arg0->f18 + (s32) arg0);
         for (i = 0; i < (u32)arg0->f14; i++) {
             ((u32 *)(arg0->f18))[i] = SwapWordAD508(((u32 *)(arg0->f18))[i]);
             ((u32 *)(arg0->f18))[i] = ((u32 *)(arg0->f18))[i] + (u32) arg0;
@@ -1571,16 +1571,16 @@ s32 fn_800C51C8(S800C507C_p *arg0) {
     return 1;
 }
 
-void *fn_800C51D0(Obj803ECB00 *arg0) {
+void *AbsManager_ctor(Obj803ECB00 *arg0) {
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 Obj803ECAB0 *obj;
 f32 value;
 arg0->f4=0;
 arg0->f0=0x45534142;
 arg0->f8=0;
 arg0->fC=0;
-arg0->f10=lbl_803ECB00;
+arg0->f10=AbsManager_vtbl;
 fn_800C3064((u8*)&arg0->f18);
 fn_800C3064((u8*)&arg0->f30);
 value=0.0f;
@@ -1599,23 +1599,23 @@ arg0->f14_1=0;
 arg0->f6C=0;
 arg0->f70=0;
 arg0->f80=0;
-obj=(Obj803ECAB0 *)(fn_8000D760(0xd8));
-if(obj) obj=(Obj803ECAB0 *)(fn_800C3374(obj, (s32)&arg0->f18, (s32)&arg0->f30));
+obj=(Obj803ECAB0 *)(GnkNew(0xd8));
+if(obj) obj=(Obj803ECAB0 *)(AbsFile_ctor(obj, (s32)&arg0->f18, (s32)&arg0->f30));
 arg0->f7C_1=obj;
 if(obj) return arg0;
 arg0->f4|=0x40000000;
 return arg0;
 }
-void *fn_800C52C8(Obj803ECB00 *arg0, s32 arg1) {
+void *AbsManager_dtor(Obj803ECB00 *arg0, s32 arg1) {
     
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
     Obj803DF4E0V *child;
     S800C52C8_next *next;
     S800C52C8_next *node;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803ECB00;
-        fn_800C5EA0(arg0);
+        arg0->f10 = AbsManager_vtbl;
+        AbsReleaseAst(arg0);
         child = (Obj803DF4E0V *)arg0->f7C;
         if (child != NULL) {
             delete child;
@@ -1623,36 +1623,36 @@ void *fn_800C52C8(Obj803ECB00 *arg0, s32 arg1) {
         node = arg0->f6C;
         while (node != NULL) {
             next = node->fC;
-            fn_8000D810(node);
+            GnkDelete(node);
             node = next;
         }
         fn_800C3094((u8 *)&arg0->f30, -1);
         fn_800C3094((u8 *)&arg0->f18, -1);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_8039E270(s32, s32);
-void fn_800C53A8(Obj803ECB00 *arg0, f32 farg0) {
-    extern S800C5698_mgr *lbl_805709A0;
+M2C_UNK IzMtx_Copy(s32, s32);
+void AbsPhase1Pre(Obj803ECB00 *arg0, f32 farg0) {
+    extern S800C5698_mgr *gHyCurrentEnv;
     void fn_8001AEA4(s32, s32);
     s32 fn_8001B764(s32, s32);
     s32 fn_8001B7A4(s32, s32);
-    void fn_800C35D4(Obj803ECAB0 *);
+    void AbsLoadFile(Obj803ECAB0 *);
     void fn_800C5F60(Obj803ECB00 *);
     s32 fn_800C6158(Obj803ECB00 *);
-    s32 fn_800C6740(Obj803ECB00 *);
+    s32 AbsPlayScene(Obj803ECB00 *);
     void fn_800C685C(Obj803ECB00 *, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 fn_800C6CBC(Obj803ECB00 *);
     s32 fn_800C6EC8(Obj803ECB00 *);
-    M2C_UNK fn_8039E270(s32, s32);
+    M2C_UNK IzMtx_Copy(s32, s32);
     S800C5698_mgr *saved;
     s32 off;
     S800C52C8_next *cur;
@@ -1673,7 +1673,7 @@ void fn_800C53A8(Obj803ECB00 *arg0, f32 farg0) {
     arg0->f68 = farg0;
     if (!(arg0->f4 & 0x40000000) && (arg0->f4 & 2)) {
         if (!(arg0->f4 & 4) && fn_800C6CBC(arg0) != 0) {
-            fn_800C6094(arg0);
+            AbsPlaySceneRequest(arg0);
             arg0->f4 |= 0x20;
         }
         if (arg0->f4 & 4) {
@@ -1685,7 +1685,7 @@ void fn_800C53A8(Obj803ECB00 *arg0, f32 farg0) {
             } else {
                 if (a != 0 && b != 0) {
                     arg0->f4 |= 0x20000000;
-                    if (fn_800C6740(arg0) != 0) {
+                    if (AbsPlayScene(arg0) != 0) {
                         arg0->f4 |= 0x10;
                     }
                 }
@@ -1693,13 +1693,13 @@ void fn_800C53A8(Obj803ECB00 *arg0, f32 farg0) {
             }
         }
         if (arg0->f7C != 0) {
-            fn_800C35D4((Obj803ECAB0 *)arg0->f7C);
+            AbsLoadFile((Obj803ECAB0 *)arg0->f7C);
         }
         flags = arg0->f4;
         if (!(flags & 0x20000000) || !(flags & 0x10000000)) {
             return;
         }
-        saved = lbl_805709A0;
+        saved = gHyCurrentEnv;
         cur = 0;
         for (i = 0, off = 0; i < (u32)arg0->f78; off += 4, i++) {
             Vfn_800C53A8_0 *vVfn_800C53A8_0 = (Vfn_800C53A8_0 *)(arg0->f74 + off);
@@ -1727,28 +1727,28 @@ void fn_800C53A8(Obj803ECB00 *arg0, f32 farg0) {
                     (r1 = fn_8001B7A4(key, k = desc->f20)) != 0 &&
                     (r2 = fn_8001B764(key, k)) != 0) {
                     fn_8001AEA4(dst, r1);
-                    fn_8039E270(dst + 0x10, r2);
+                    IzMtx_Copy(dst + 0x10, r2);
                 } else {
                     fn_8001AEA4(dst, 0);
                 }
             }
             if (cur == 0 || cur->f0 != ((obj->f18)->f14)->f24) {
                 cur = (S800C52C8_next *)(fn_800C7C00(arg0, ((obj->f18)->f14)->f24));
-                lbl_805709A0 = cur->f4;
+                gHyCurrentEnv = cur->f4;
             }
             fn_800C14B0(obj, farg0);
         }
-        lbl_805709A0 = saved;
+        gHyCurrentEnv = saved;
     }
 }
 
-void fn_800C5698(Obj803ECB00 *arg0) {
-void fn_800C59B0(void *);
+void AbsPhase3Pre(Obj803ECB00 *arg0) {
+void AbsDrawDebug(void *);
 s32 fn_8001B7A4(s32,s32);
 s32 fn_8001B764(s32,s32);
 void fn_800C1508(void *);
-M2C_UNK fn_80362BB0(void *);
-extern S800C5698_mgr *lbl_805709A0;
+M2C_UNK HyEnv_CommitAttr(void *);
+extern S800C5698_mgr *gHyCurrentEnv;
 S800C5698_mgr *saved;
 s32 byteOffset;
 S800C52C8_next *current;
@@ -1760,10 +1760,10 @@ s32 handle,key,newOffset;
 u32 flags;
 S80362BB0 *restore;
 S80362BB0 *finalRestore;
-if(arg0->f4&1) fn_800C59B0(arg0);
+if(arg0->f4&1) AbsDrawDebug(arg0);
 flags=arg0->f4;
 if(!(flags&0x40000000) && (flags&2) && (flags&0x10000000)) {
-saved=lbl_805709A0;
+saved=gHyCurrentEnv;
 current=0; offset=0; base=0;
 for(i=0,byteOffset=0;i<(u32)arg0->f78;byteOffset+=4,i++) {
 item=(S800C5698_item *)(M2C_FIELD(arg0->f74,void **,byteOffset));
@@ -1781,38 +1781,38 @@ if(!fn_8001B764(handle,key)) continue;
 }
 if(!current || current->f0!=item->f18->f14->f24) {
 if(offset) {
-restore=(S80362BB0 *)lbl_805709A0;
-fn_80362BB0((void *)restore);
+restore=(S80362BB0 *)gHyCurrentEnv;
+HyEnv_CommitAttr((void *)restore);
 restore->f120->f42=(u64)base&0xFFFF;
 }
 current=(S800C52C8_next *)(fn_800C7C00(arg0,item->f18->f14->f24));
 mgr=current->f4;
-lbl_805709A0=mgr;
+gHyCurrentEnv=mgr;
 base=mgr->f120->f42;
 offset=item->f18->f14->f28;
 if(offset) {
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f42=(u64)(base+offset)&0xFFFF;
 }
 } else {
 newOffset=item->f18->f14->f28;
 if(offset!=newOffset) {
-mgr=lbl_805709A0; offset=newOffset; fn_80362BB0(mgr);
+mgr=gHyCurrentEnv; offset=newOffset; HyEnv_CommitAttr(mgr);
 mgr->f120->f42=(u64)(base+newOffset)&0xFFFF;
 }
 }
 fn_800C1508(item);
 }
 if(offset) {
-finalRestore=(S80362BB0 *)lbl_805709A0;
-fn_80362BB0((void *)finalRestore);
+finalRestore=(S80362BB0 *)gHyCurrentEnv;
+HyEnv_CommitAttr((void *)finalRestore);
 finalRestore->f120->f42=(u64)base&0xFFFF;
 }
-lbl_805709A0=saved;
+gHyCurrentEnv=saved;
 }
 }
 
-void fn_800C58A4(Obj803ECB00 *arg0) {
+void AbsPhase4Pre(Obj803ECB00 *arg0) {
 void fn_800C152C(void*); M2C_UNK fn_800C7DA8(Obj803ECB00 *); s32 fn_800C7E00(Obj803ECB00 *);
 extern s32 lbl_8056FEA4;
 u32 flags; u32 i; S800C58A4_p *p;
@@ -1835,14 +1835,14 @@ arg0->f5C+=arg0->f68;
 }}
 }
 
-void fn_8039F0F0(const char *, f32, f32, ...);
+void IzDbgPrint(const char *, f32, f32, ...);
 
-void fn_800C59B0(void *arg0) {
-    void fn_800C1CA4(void *, s32, s32);
-    void fn_800C1D2C(void *, s32, s32);
-    void fn_800C1DB4(void *, s32, s32);
+void AbsDrawDebug(void *arg0) {
+    void AbsMakeAbrName(void *, s32, s32);
+    void AbsMakeAbrNameO(void *, s32, s32);
+    void AbsMakeAbrNameT(void *, s32, s32);
     void *fn_800C19F8(void *, s32);
-    void fn_8039F0F0(const char *, f32, f32, ...);
+    void IzDbgPrint(const char *, f32, f32, ...);
 
     char buf[0x20];
     u32 row;
@@ -1867,22 +1867,22 @@ void fn_800C59B0(void *arg0) {
         obj = (S800C59B0_obj *)ScnElemC59B0(self->f14, i);
         for (j = 0, arg0 = 0; j < obj->f14->f30; arg0=(u8*)arg0+8, j++) {
             if (obj->f14->f40 != 0) {
-                fn_800C1D2C(obj, (s32)buf, j);
-                fn_8039F0F0(lbl_803B9A80.s0, 480.0f, (f32)(row * 12), buf);
+                AbsMakeAbrNameO(obj, (s32)buf, j);
+                IzDbgPrint(lbl_803B9A80.s0, 480.0f, (f32)(row * 12), buf);
                 if(j>=obj->f14->f30) v=0;
                 else v=*(s32*)((u8*)obj->f2C+(u32)arg0);
                 valueRef=*(struct ValueRef*)&v;
-                fn_8039F0F0(lbl_803B9A80.s3, 504.0f, (f32)((row+1)*12), obj->f20[j], obj->f24[j], (*(ScnPair*)((u8*)obj->f1C+(u32)arg0)).a,valueRef.v);
-                fn_800C1DB4(obj, (s32)buf, j);
-                fn_8039F0F0(lbl_803B9A80.s0, 480.0f, (f32)((row + 2) * 12), buf);
-                fn_8039F0F0(lbl_803B9A80.s3, 504.0f, (f32)((row + 3) * 12), obj->f20[j], obj->f24[j],
+                IzDbgPrint(lbl_803B9A80.s3, 504.0f, (f32)((row+1)*12), obj->f20[j], obj->f24[j], (*(ScnPair*)((u8*)obj->f1C+(u32)arg0)).a,valueRef.v);
+                AbsMakeAbrNameT(obj, (s32)buf, j);
+                IzDbgPrint(lbl_803B9A80.s0, 480.0f, (f32)((row + 2) * 12), buf);
+                IzDbgPrint(lbl_803B9A80.s3, 504.0f, (f32)((row + 3) * 12), obj->f20[j], obj->f24[j],
                             (*(ScnPair*)((u8*)obj->f1C+(u32)arg0)).b,
                             j >= obj->f14->f30 ? 0 : (*(ScnPair*)((u8*)obj->f2C+(u32)arg0)).b);
                 row += 4;
             } else {
-                fn_800C1CA4(obj, (s32)buf, j);
-                fn_8039F0F0(lbl_803B9A80.s0, 480.0f, (f32)(row * 12), buf);
-                fn_8039F0F0(lbl_803B9A80.s3, 504.0f, (f32)((row + 1) * 12), obj->f20[j], obj->f24[j],
+                AbsMakeAbrName(obj, (s32)buf, j);
+                IzDbgPrint(lbl_803B9A80.s0, 480.0f, (f32)(row * 12), buf);
+                IzDbgPrint(lbl_803B9A80.s3, 504.0f, (f32)((row + 1) * 12), obj->f20[j], obj->f24[j],
                             (*(ScnPair*)((u8*)obj->f1C+(u32)arg0)).a,
                             j >= obj->f14->f30 ? 0 : (*(ScnPair*)((u8*)obj->f2C+(u32)arg0)).a);
                 row += 2;
@@ -1896,9 +1896,9 @@ void fn_800C59B0(void *arg0) {
         S_ScnElem18_f14 *vS_ScnElem18_f142 = (S_ScnElem18_f14 *)((Vfn_800C7E30_0 *)(ScnElem1C(self->f14, index.i)))->f14;
         w = vS_ScnElem18_f142->f10;
     }
-    fn_8039F0F0(lbl_803B9A80.s11, 480.0f, (f32)((row + 1) * 12), w);
+    IzDbgPrint(lbl_803B9A80.s11, 480.0f, (f32)((row + 1) * 12), w);
     w = ScnIndexValueC59B0((S_ScnIndexValueC59B0_800C3114 *)self, self->f4C);
-    fn_8039F0F0(lbl_803B9A80.s23, 480.0f, (f32)((row + 2) * 12), w);
+    IzDbgPrint(lbl_803B9A80.s23, 480.0f, (f32)((row + 2) * 12), w);
     row += 4;
     n = self->f14->f14->f18;
     for (k = 0; k < n; k++) {
@@ -1907,7 +1907,7 @@ void fn_800C59B0(void *arg0) {
         if (vS_ScnElem182->f4 & 1) {
             S_ScnElem18 *vS_ScnElem18 = (S_ScnElem18 *)e;
             T_fn_800C59B0_t *t = (T_fn_800C59B0_t *)fn_800C19F8(self->f14, vS_ScnElem18->f20);
-            fn_8039F0F0(lbl_803B9A80.s35, 480.0f, (f32)(row * 12), vS_ScnElem182->f14->f10,
+            IzDbgPrint(lbl_803B9A80.s35, 480.0f, (f32)(row * 12), vS_ScnElem182->f14->f10,
                         t->f14->f10);
             row++;
         }
@@ -1915,29 +1915,29 @@ void fn_800C59B0(void *arg0) {
 }
 
 typedef struct Vfn_800C5DE0_arg0 { u8 p0[0x4]; TaskFlags f4; } Vfn_800C5DE0_arg0;
-s32 fn_800C5DE0(Vfn_800C5DE0_arg0 *arg0, s32 arg1) {
+s32 AbsCheckStreamingFile(Vfn_800C5DE0_arg0 *arg0, s32 arg1) {
     Obj803ECB00 *self = (Obj803ECB00 *)arg0;
-    void *fn_8000D760(M2C_UNK);
-    void *fn_800C16A4(void *, Arg800C16A4);
-    M2C_UNK fn_80379D08(const char *, ...);
+    void *GnkNew(M2C_UNK);
+    void *AbsAsd_ctor(void *, Arg800C16A4);
+    M2C_UNK IzInfo(const char *, ...);
 
     Obj803ECA74 *temp_r3;
 
-    temp_r3 = (Obj803ECA74 *)fn_8000D760(0x24);
+    temp_r3 = (Obj803ECA74 *)GnkNew(0x24);
     if (temp_r3 != NULL) {
-        temp_r3 = (Obj803ECA74 *)fn_800C16A4(temp_r3, (Arg800C16A4)arg1);
+        temp_r3 = (Obj803ECA74 *)AbsAsd_ctor(temp_r3, (Arg800C16A4)arg1);
     }
     self->f14 = (Vfn_800C685C_root *)temp_r3;
     if (temp_r3 != NULL && !(((s32)temp_r3->f4) & 0x40000000)) {
         (self->f7C)->f24 = temp_r3;
-        fn_80379D08(lbl_803B9A80.s44);
+        IzInfo(lbl_803B9A80.s44);
         arg0->f4.b1 = 0;
         arg0->f4.b2 = 0;
         arg0->f4.b4 = 0;
         arg0->f4.b30 = 1;
         return 1;
     }
-    fn_80379D08(lbl_803B9A80.s68);
+    IzInfo(lbl_803B9A80.s68);
     arg0->f4.b1 = 1;
     return 0;
 }
@@ -1948,7 +1948,7 @@ void fn_800C5F60(Obj803ECB00 *arg0);
 M2C_UNK fn_800C7DA8(Obj803ECB00 *arg0);
 
 typedef struct Vfn_800C5EA0_arg0 { u8 p0[0x4]; TaskFlags f4; u8 p8[0xC]; Obj803DFE00V *f14; } Vfn_800C5EA0_arg0;
-void fn_800C5EA0(Obj803ECB00 *arg0) {
+void AbsReleaseAst(Obj803ECB00 *arg0) {
     Vfn_800C5EA0_arg0 *self = (Vfn_800C5EA0_arg0 *)arg0;
     arg0->f4C = -1;
     arg0->f48 = -1;
@@ -1964,7 +1964,7 @@ void fn_800C5EA0(Obj803ECB00 *arg0) {
     arg0->f7C->f24 = NULL;
     fn_800C7DA8(arg0);
     self->f4.b29 = 0;
-    fn_80379D08(lbl_803B9A80.s8D);
+    IzInfo(lbl_803B9A80.s8D);
 }
 
 void fn_800C5F60(Obj803ECB00 *arg0) {
@@ -1984,7 +1984,7 @@ M2C_UNK fn_800C5FAC(Obj803ECB00 *arg0) {
                 delete ((Obj803DFE00V * *)arg0->f74)[i];
             }
         }
-        fn_8000D82C(arg0->f74);
+        GnkDeleteArray(arg0->f74);
         arg0->f74_1 = NULL;
     }
     arg0->f78 = 0;
@@ -1997,8 +1997,8 @@ void fn_800C6050(Obj803ECB00 *arg0) {
     arg0->f4 &= ~4;
 }
 
-void fn_800C6094(Obj803ECB00 *arg0) {
-    M2C_UNK fn_800C3A38(Obj803ECAB0 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2);
+void AbsPlaySceneRequest(Obj803ECB00 *arg0) {
+    M2C_UNK AbsLoadScene(Obj803ECAB0 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2);
 
     T_fn_800C59B0_t *entry;
     VScnElem1Cb_o *table;
@@ -2013,14 +2013,14 @@ void fn_800C6094(Obj803ECB00 *arg0) {
     }
     if (entry) id = entry->f14->f10;
     else id = -1;
-    fn_80379D08(lbl_803B9A80.sA0, id);
+    IzInfo(lbl_803B9A80.sA0, id);
     idx = arg0->f4C;
     flags = (s32)arg0->f4;
     arg0->f54 = 0;
     arg0->f60 = 0.0f;
     arg0->f4 = flags | 4;
     if (idx < 0) return;
-    fn_800C3A38((Obj803ECAB0 *)arg0->f7C, (Vfn_800C3B1C_arg1 *)arg0->f14, idx);
+    AbsLoadScene((Obj803ECAB0 *)arg0->f7C, (Vfn_800C3B1C_arg1 *)arg0->f14, idx);
 }
 
 #pragma push
@@ -2028,8 +2028,8 @@ void fn_800C6094(Obj803ECB00 *arg0) {
 s32 fn_800C6158(Obj803ECB00 *arg0);
 
 s32 fn_800C6158(Obj803ECB00 *arg0) {
-    void *fn_8001BB14(s32);
-    s32 *fn_8001E1F0(void *, u32 *);
+    void *AbkNew(s32);
+    s32 *AbkData_ctor(void *, u32 *);
     S800C6158_q *q;
     S800C6158_b *b;
     S800C6158_a *a;
@@ -2076,9 +2076,9 @@ s32 fn_800C6158(Obj803ECB00 *arg0) {
         }
         n = b->f18;
         if (n == 0 && b->f28 != 0) {
-            n = (s32) fn_8001BB14(0x3C);
+            n = (s32) AbkNew(0x3C);
             if (n != 0) {
-                n = (s32) fn_8001E1F0((void *) n, (u32 *) b->f28);
+                n = (s32) AbkData_ctor((void *) n, (u32 *) b->f28);
             }
             b->f18 = n;
         }
@@ -2090,56 +2090,56 @@ s32 fn_800C6158(Obj803ECB00 *arg0) {
             if (e->f40 != 0) {
                 if (b->f1C->f0 == 0 &&
                     (e->f30 == 0 ? NULL : b->f2C->f0) != NULL) {
-                    if (fn_800C1E3C(b, 0) != 0) {
-                        fn_800C2438(b, (s32) ((u8 *)&arg0->f30), 0);
+                    if (AbsAttachResourceO(b, 0) != 0) {
+                        AbsReleaseResourceO(b, (s32) ((u8 *)&arg0->f30), 0);
                     } else {
                         ret = 0;
                     }
                 } else if ((e->f30 == 0 ? NULL : b->f2C->f0) != NULL) {
                     if (fn_800C24F4(b, 0) != 0) {
-                        fn_800C2438(b, (s32) ((u8 *)&arg0->f30), 0);
+                        AbsReleaseResourceO(b, (s32) ((u8 *)&arg0->f30), 0);
                     } else {
                         ret = 0;
                     }
                 }
                 if (b->f1C->f4 == 0 &&
                     (b->f14->f30 == 0 ? NULL : b->f2C->f4) != NULL) {
-                    if (fn_800C1F64(b, 0) != 0) {
-                        fn_800C2588(b, (s32) ((u8 *)&arg0->f30), 0);
+                    if (AbsAttachResourceT(b, 0) != 0) {
+                        AbsReleaseResourceT(b, (s32) ((u8 *)&arg0->f30), 0);
                     } else {
                         ret = 0;
                     }
                 } else if ((b->f14->f30 == 0 ? NULL : b->f2C->f4) != NULL) {
                     if (fn_800C2634(b, 0) != 0) {
-                        fn_800C2588(b, (s32) ((u8 *)&arg0->f30), 0);
+                        AbsReleaseResourceT(b, (s32) ((u8 *)&arg0->f30), 0);
                     } else {
                         ret = 0;
                     }
                 }
                 if (g != NULL && b->f1C[(s32) g].f0 == 0 &&
                     ((u32) g >= (u32)b->f14->f30 ? NULL : b->f2C[(s32) g].f0) != NULL) {
-                    if (fn_800C1E3C(b, (s32) g) != 0) {
-                        fn_800C2438(b, (s32) ((u8 *)&arg0->f30), (s32) g);
+                    if (AbsAttachResourceO(b, (s32) g) != 0) {
+                        AbsReleaseResourceO(b, (s32) ((u8 *)&arg0->f30), (s32) g);
                     } else {
                         ret = 0;
                     }
                 } else if (((u32) g >= (u32)b->f14->f30 ? NULL : b->f2C[(s32) g].f0) != NULL) {
                     if (fn_800C24F4(b, (s32) g) != 0) {
-                        fn_800C2438(b, (s32) ((u8 *)&arg0->f30), (s32) g);
+                        AbsReleaseResourceO(b, (s32) ((u8 *)&arg0->f30), (s32) g);
                     } else {
                         ret = 0;
                     }
                 }
                 if (g != NULL && b->f1C[(s32) g].f4 == 0 &&
                     ((u32) g >= (u32)b->f14->f30 ? NULL : b->f2C[(s32) g].f4) != NULL) {
-                    if (fn_800C1F64(b, (s32) g) != 0) {
-                        fn_800C2588(b, (s32) ((u8 *)&arg0->f30), (s32) g);
+                    if (AbsAttachResourceT(b, (s32) g) != 0) {
+                        AbsReleaseResourceT(b, (s32) ((u8 *)&arg0->f30), (s32) g);
                     } else {
                         ret = 0;
                     }
                 } else if (((u32) g >= (u32)b->f14->f30 ? NULL : b->f2C[(s32) g].f4) != NULL) {
                     if (fn_800C2634(b, (s32) g) != 0) {
-                        fn_800C2588(b, (s32) ((u8 *)&arg0->f30), (s32) g);
+                        AbsReleaseResourceT(b, (s32) ((u8 *)&arg0->f30), (s32) g);
                     } else {
                         ret = 0;
                     }
@@ -2147,28 +2147,28 @@ s32 fn_800C6158(Obj803ECB00 *arg0) {
             } else {
                 if (b->f1C->f0 == 0 &&
                     (e->f30 == 0 ? NULL : b->f2C->f0) != NULL) {
-                    if (fn_800C209C(b, 0) != 0) {
-                        fn_800C26B8(b, (s32) ((u8 *)&arg0->f30), 0);
+                    if (AbsAttachResource(b, 0) != 0) {
+                        AbsReleaseResource(b, (s32) ((u8 *)&arg0->f30), 0);
                     } else {
                         ret = 0;
                     }
                 } else if ((e->f30 == 0 ? NULL : b->f2C->f0) != NULL) {
                     if (fn_800C218C(b, 0) != 0) {
-                        fn_800C26B8(b, (s32) ((u8 *)&arg0->f30), 0);
+                        AbsReleaseResource(b, (s32) ((u8 *)&arg0->f30), 0);
                     } else {
                         ret = 0;
                     }
                 }
                 if (g != NULL && b->f1C[(s32) g].f0 == 0 &&
                     ((u32) g >= (u32)b->f14->f30 ? NULL : b->f2C[(s32) g].f0) != NULL) {
-                    if (fn_800C209C(b, (s32) g) != 0) {
-                        fn_800C26B8(b, (s32) ((u8 *)&arg0->f30), (s32) g);
+                    if (AbsAttachResource(b, (s32) g) != 0) {
+                        AbsReleaseResource(b, (s32) ((u8 *)&arg0->f30), (s32) g);
                     } else {
                         ret = 0;
                     }
                 } else if (((u32) g >= (u32)b->f14->f30 ? NULL : b->f2C[(s32) g].f0) != NULL) {
                     if (fn_800C218C(b, (s32) g) != 0) {
-                        fn_800C26B8(b, (s32) ((u8 *)&arg0->f30), (s32) g);
+                        AbsReleaseResource(b, (s32) ((u8 *)&arg0->f30), (s32) g);
                     } else {
                         ret = 0;
                     }
@@ -2180,11 +2180,11 @@ s32 fn_800C6158(Obj803ECB00 *arg0) {
 }
 #pragma pop
 
-s32 fn_800C6740(Obj803ECB00 *arg0);
+s32 AbsPlayScene(Obj803ECB00 *arg0);
 
-s32 fn_800C6740(Obj803ECB00 *arg0) {
+s32 AbsPlayScene(Obj803ECB00 *arg0) {
 
-    M2C_UNK fn_80379D08(const char *, ...);
+    M2C_UNK IzInfo(const char *, ...);
     s32 fn_800C79B4(Obj803ECB00 *);
     void fn_800C685C(Obj803ECB00 *, M2C_UNK, M2C_UNK, M2C_UNK);
     u32 idx;
@@ -2209,7 +2209,7 @@ s32 fn_800C6740(Obj803ECB00 *arg0) {
     } else {
         entry = (T_fn_800C59B0_t *)obj->f1C[idx];
     }
-    fn_80379D08(lbl_803B9A80.sBE, entry->f14->f10);
+    IzInfo(lbl_803B9A80.sBE, entry->f14->f10);
     if (fn_800C79B4(arg0) == 0) {
         return 0;
     }
@@ -2217,7 +2217,7 @@ s32 fn_800C6740(Obj803ECB00 *arg0) {
     for (i = 0; i < (arg0->f14)->f14->f18; i++) {
         obj = (Vfn_800C6740_obj *)arg0->f14;
         if (obj->f20[i] != 0) {
-            fn_800C3B1C((S800C3E94 *)arg0->f7C, (Vfn_800C3B1C_arg1 *)obj, i, obj->f20[i]);
+            AbsPreLoadScene((S800C3E94 *)arg0->f7C, (Vfn_800C3B1C_arg1 *)obj, i, obj->f20[i]);
         }
     }
     flags.word = arg0->f4;
@@ -2233,7 +2233,7 @@ void fn_800C7504(Obj803ECB00 *, s32, u32);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 void fn_800C685C(Obj803ECB00 *arg0, u32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8037EEDC(s32, u8, s32);
+    M2C_UNK IzMemSet(s32, u8, s32);
     u32 off;
     u32 i;
     u32 ii;
@@ -2251,15 +2251,15 @@ void fn_800C685C(Obj803ECB00 *arg0, u32 arg1, s32 arg2, s32 arg3) {
 
     if (arg0->f14) {
         Vfn_800C685C_0 *vVfn_800C685C_0 = (Vfn_800C685C_0 *)(arg0->f14);
-        fn_8037EEDC((s32) vVfn_800C685C_0->f20, 0,
+        IzMemSet((s32) vVfn_800C685C_0->f20, 0,
                     ((s32)((arg0->f14)->f14)->f18) * 4);
         for (i = 0, off=0; (root=arg0->f14, i < root->f14->f10); off+=4, i++) {
             elem = (S800C685C_elem *)(i >= root->f14->f10 ? NULL : M2C_FIELD(root->f18,void**,off));
-            fn_8037EEDC((s32) elem->f20, 0,
+            IzMemSet((s32) elem->f20, 0,
                         elem->f14->f30 * 4);
             root=arg0->f14;
  elem = (S800C685C_elem *)(i >= root->f14->f10 ? NULL : M2C_FIELD(root->f18,void**,off));
-            fn_8037EEDC((s32) elem->f24, 0,
+            IzMemSet((s32) elem->f24, 0,
                         elem->f14->f30 * 4);
         }
         if (arg0->f4C >= 0) {
@@ -2300,7 +2300,7 @@ void fn_800C685C(Obj803ECB00 *arg0, u32 arg1, s32 arg2, s32 arg3) {
             for (j = 0, jj = 0, off=0; j < elem2->f14->f30; jj+=2,off+=4,j++) {
                 if (((s32 *)(elem2->f1C))[jj] != 0) {
                     if (M2C_FIELD(elem2->f20,u32*,off) == 0 || M2C_FIELD(elem2->f24,u32*,off) <= arg0->f64) {
-                        fn_800C2208(elem2, j);
+                        AbsDetachResourceO(elem2, j);
                     } else {
                         flag26 = 1;
                     }
@@ -2308,7 +2308,7 @@ void fn_800C685C(Obj803ECB00 *arg0, u32 arg1, s32 arg2, s32 arg3) {
                 Vfn_800C7938_temp_r3 *vVfn_800C7938_temp_r3 = (Vfn_800C7938_temp_r3 *)((u8 *)elem2->f1C+(jj*4));
                 if (vVfn_800C7938_temp_r3->f4 != 0) {
                     if (M2C_FIELD(elem2->f20,u32*,off) == 0 || M2C_FIELD(elem2->f24,u32*,off) <= arg0->f64) {
-                        fn_800C22A8(elem2, j);
+                        AbsDetachResourceT(elem2, j);
                     } else {
                         flag26 = 1;
                     }
@@ -2319,14 +2319,14 @@ void fn_800C685C(Obj803ECB00 *arg0, u32 arg1, s32 arg2, s32 arg3) {
                     } else {
                         n = ((s32 *)(elem2->f2C))[jj];
                     }
-                    if (n != 0) fn_800C2438(elem2, (s32)&arg0->f30, j);
+                    if (n != 0) AbsReleaseResourceO(elem2, (s32)&arg0->f30, j);
                     if (j >= elem2->f14->f30) {
                         n = 0;
                     } else {
                         Vfn_800C7938_temp_r3 *vVfn_800C7938_temp_r32 = (Vfn_800C7938_temp_r3 *)((u8 *)elem2->f2C+(jj*4));
                         n = vVfn_800C7938_temp_r32->f4;
                     }
-                    if (n != 0) fn_800C2588(elem2, (s32)&arg0->f30, j);
+                    if (n != 0) AbsReleaseResourceT(elem2, (s32)&arg0->f30, j);
                     if (arg3 != 0) {
                         s32 manager=((s32)arg0->f7C);
                         struct ObjectRef {void *p;} object;
@@ -2348,7 +2348,7 @@ void fn_800C685C(Obj803ECB00 *arg0, u32 arg1, s32 arg2, s32 arg3) {
             }
             if (flag27 == 0) {
                 if (elem2->f28 != 0) {
-                    fn_800C23C0(elem2, (s32)&arg0->f18);
+                    AbsReleaseAbd(elem2, (s32)&arg0->f18);
                 }
                 if (arg3 != 0) {
                     fn_800C4170(((s32)arg0->f7C), elem2, 0, 0);
@@ -2428,7 +2428,7 @@ s32 fn_800C7494(Vfn_800C7494_arg0 *, S800C79B4_old_f18 *);
 s32 fn_800C7CFC(Obj803ECB00 *, s32);
 s32 fn_8001B544(s32);
 
-M2C_UNK fn_8001B6A0(s32, s32, s32, s32, s32);
+M2C_UNK AbkPlayer_SendMessage(s32, s32, s32, s32, s32);
 void fn_800C7790(s32, s32, s32);
 M2C_UNK fn_8036C3AC();
 M2C_UNK fn_80373900();
@@ -2527,7 +2527,7 @@ s32 fn_800C6EC8(Obj803ECB00 *arg0) {
             if (idx >= 0) {
                 tmp = (Vobj6EC8 *)(arg0->f74_e[idx]->f1C);
                 if (tmp != 0)
-                    fn_8001B6A0((s32)tmp, item->f14_d->f18, item->f14_d->f1C, item->f14_d->f20, item->f14_d->f24);
+                    AbkPlayer_SendMessage((s32)tmp, item->f14_d->f18, item->f14_d->f1C, item->f14_d->f20, item->f14_d->f24);
             }
             flag = 1;
             break;
@@ -2702,7 +2702,7 @@ s32 fn_800C78C0(Obj803ECB00 *arg0, s32 arg1) {
     temp_r3 = fn_800C7E30(arg0, arg1);
     arg0->f48 = temp_r3;
     arg0->f4C = temp_r3;
-    fn_800C6094(arg0);
+    AbsPlaySceneRequest(arg0);
     fn_800C7DA8(arg0);
     arg0->f50 = -1;
     arg0->f54 = -1;
@@ -2720,7 +2720,7 @@ void fn_800C7938(Obj803ECB00 *arg0, s32 arg1) {
     } else {
         arg0->f4C = fn_800C7E30(arg0, arg1);
     }
-    fn_800C6094(arg0);
+    AbsPlaySceneRequest(arg0);
     temp_r3 = (Vfn_800C7938_temp_r3 *)arg0->f7C;
     arg0->f4 = (s32) ((s32)arg0->f4 | 4);
     temp_r3->f4 = (s32) (temp_r3->f4 | 0x10000000);
@@ -2729,11 +2729,11 @@ void fn_800C7938(Obj803ECB00 *arg0, s32 arg1) {
 s32 fn_800C79B4(Obj803ECB00 *arg0);
 
 s32 fn_800C79B4(Obj803ECB00 *arg0) {
- s32 fn_8000D7B8(s32);
- void *fn_8000D760(s32);
- M2C_UNK fn_8000D82C(s32);
+ s32 GnkNewArray(s32);
+ void *GnkNew(s32);
+ M2C_UNK GnkDeleteArray(s32);
  s32 fn_8001B544(s32);
- M2C_UNK fn_8037EEDC(s32,u8,s32);
+ M2C_UNK IzMemSet(s32,u8,s32);
  Obj803ECB00 *self;
  S800C6158_q *group;
  u32 count;
@@ -2756,9 +2756,9 @@ s32 fn_800C79B4(Obj803ECB00 *arg0) {
  count=group->f14->f14;
  if((s32)index>=0) {
  bytes=count*4;
- array=(void**)fn_8000D7B8(bytes);
+ array=(void**)GnkNewArray(bytes);
  if(!array) goto fail;
- fn_8037EEDC((s32)array,0,bytes);
+ IzMemSet((s32)array,0,bytes);
  out=array;
  {u32 i;
  for(i=0,offset=0;i<count;offset+=4,out++,i++) {
@@ -2771,7 +2771,7 @@ s32 fn_800C79B4(Obj803ECB00 *arg0) {
  *out=old;
  ((void * *)(self)->f74)[found]=0;
  } else {
- void *p=fn_8000D760(0x24);
+ void *p=GnkNew(0x24);
  if(p)p=fn_800C1374(p,self->f14,item,(s32)fn_800C7790);
  *out=p;
  }
@@ -2784,17 +2784,17 @@ s32 fn_800C79B4(Obj803ECB00 *arg0) {
  self->f78=count;
  return 1;
 fail:
- if(array)fn_8000D82C((s32)array);
+ if(array)GnkDeleteArray((s32)array);
  return 0;
 }
 
 s32 fn_800C7B58(S800C7B58 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     S800C7B58_e *next;
     S800C7B58_e *e;
     S800C7B58_e *node;
 
-    e = (S800C7B58_e *)fn_8000D760(0x10);
+    e = (S800C7B58_e *)GnkNew(0x10);
     if (e == NULL) {
         return 0;
     }
@@ -2827,7 +2827,7 @@ void *fn_800C7C00(Obj803ECB00 *arg0, u32 arg1) {
 }
 
 s32 fn_800C7C2C(S800C7C2C *arg0, s32 arg1) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     S800C7C2C_e *e;
     S800C7C2C_e *temp_r3;
     S800C7C2C_e *tail;
@@ -2839,7 +2839,7 @@ s32 fn_800C7C2C(S800C7C2C *arg0, s32 arg1) {
         e->f8 = 1;
         return e->fC;
     }
-    temp_r3 = (S800C7C2C_e *)fn_8000D760(0x14);
+    temp_r3 = (S800C7C2C_e *)GnkNew(0x14);
     if (temp_r3 == NULL) return 0;
     temp_r3->f0 = arg1;
     temp_r3->f4 = 0;
@@ -2855,7 +2855,7 @@ s32 fn_800C7C2C(S800C7C2C *arg0, s32 arg1) {
 }
 
 s32 fn_800C7CFC(Obj803ECB00 *arg0, s32 arg1) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     S800C58A4_p *e;
     S800C58A4_p *temp_r3;
 
@@ -2868,7 +2868,7 @@ s32 fn_800C7CFC(Obj803ECB00 *arg0, s32 arg1) {
         e->f4 = 1;
         return e->fC;
     }
-    temp_r3 = (S800C58A4_p *)fn_8000D760(0x14);
+    temp_r3 = (S800C58A4_p *)GnkNew(0x14);
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -2882,14 +2882,14 @@ s32 fn_800C7CFC(Obj803ECB00 *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_800C7DA8(Obj803ECB00 *arg0) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     S800C58A4_p *next;
     S800C58A4_p *e;
 
     e = arg0->f70_1;
     while (e != NULL) {
         next = e->f10;
-        fn_8000D810(e);
+        GnkDelete(e);
         e = next;
     }
     arg0->f70_1 = 0;
@@ -2937,8 +2937,8 @@ s32 fn_800C7E30(void *arg0, s32 arg1) {
 }
 
 /* Last .data object of this file (0x803ECB00), after fn_800C6EC8's jump table. */
-#undef lbl_803ECB00
-u32 lbl_803ECB00[4] = { 0x0, 0x0, (u32)fn_800C52C8, 0x0 };
+#undef AbsManager_vtbl
+u32 AbsManager_vtbl[4] = { 0x0, 0x0, (u32)AbsManager_dtor, 0x0 };
 
 /* .rodata 803B9898-803B9B58 */
 extern const StrPool_803B9898 lbl_803B9898 = { "[Abs][LoadFile] Load start: %s.", "[Err][Abs][LoadFile] Cannot allocate memory: IzFile.", "[Err][Abs][LoadFile] Cannot get file size: %s.", "[Err][Abs][LoadFile] File size is zero.", "[Err][Abs][LoadFile] Cannot read file: %s.", "[Abs][LoadFile] Load end: %s.", "[Abs][LoadFile] Load Scene Id: %d.", "[Abs][LoadFile] PreLoad Scene Id: %d.\000[Abs][LoadFile] Start load resource.", "[Abs][LoadFile] Stop load resource.", "[Abs][LoadFile] Resume load resource.", "[Err][Abs][LoadFile] Can't allocate buffer load file: %s.\000" };

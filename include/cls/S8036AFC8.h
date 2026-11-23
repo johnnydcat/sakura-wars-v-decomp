@@ -1,6 +1,6 @@
 #ifndef CLS_S8036AFC8_H
 #define CLS_S8036AFC8_H
-/* S8036AFC8: first parameter of fn_8036AFC8 */
+/* S8036AFC8: first parameter of HyObject_GetNodeCount */
 #define S8036AFC8_MEMBERS \
     u8 p0[0x40]; \
     s32 f40; \

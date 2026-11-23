@@ -2,8 +2,8 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80406188: vtable lbl_80406188 (auto/text_8019F928.c); ctor/dtor fn_8019F928; alloc size 0x84; base Obj803DFE00 */
-typedef struct Obj80406188 {
+/* SlgFade: vtable SlgFade_vtbl (auto/text_8019F928.c); ctor/dtor SlgFade_ctor; alloc size 0x84; base Obj803DFE00 */
+typedef struct SlgFade {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -18,7 +18,7 @@ typedef struct Obj80406188 {
     u8 p2C[0x8];
     u8 f34[0x10];
     u32 f44;
-} Obj80406188;
+} SlgFade;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -83,74 +83,74 @@ typedef struct T_8019F928_0 T_8019F928_0;
     s8 f4C;
 struct T_8019F928_0 { T_8019F928_0_MEMBERS };
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
-M2C_UNK fn_80362BB0();
+M2C_UNK HyEnv_CommitAttr();
 
 typedef struct DrawVtx { f32 x, y, z; u32 color; } DrawVtx;
 typedef struct DrawQuad { DrawVtx vtx[4]; } DrawQuad;
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 
-void fn_8037EEDC(void *, s32, s32);
+void IzMemSet(void *, s32, s32);
 
-s32 fn_80362980(s32);
-M2C_UNK fn_8039E28C(s32);
+s32 HyEnv_GetMatrix(s32);
+M2C_UNK IzMtx_Identity(s32);
 
-extern s32 lbl_805709A0;
+extern s32 gHyCurrentEnv;
 
 
-M2C_UNK fn_80362950(s32);
-M2C_UNK fn_80362968(s32);
+M2C_UNK HyEnv_PushMatrix(s32);
+M2C_UNK HyEnv_PopMatrix(s32);
 
-void fn_8019F978(T_fn_8019F978_arg0 *arg0);
-void fn_8019F990(void *arg0);
-void fn_8019F9F4(Obj80406188 *p);
-void fn_8019FB7C(void *arg0);
-void * fn_8019FCAC(void *arg0, s32 arg1);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
+void SlgFade_Kill(T_fn_8019F978_arg0 *arg0);
+void SlgFade_Phase2Pre(void *arg0);
+void SlgFade_Phase3Pre(SlgFade *p);
+void SlgFade_Phase4Pre(void *arg0);
+void * SlgFade_dtor(void *arg0, s32 arg1);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
 
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
   /* 0x80406178 size 0x10 */
-void *lbl_80406188[14] = {
-    0, 0, &fn_8019FCAC, &fn_803ABC60,
-    &fn_803ABC64, &fn_8019F990, &fn_803ABC6C, &fn_8019F9F4,
-    &fn_803ABC74, &fn_8019FB7C, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_8019F978
+void *SlgFade_vtbl[14] = {
+    0, 0, &SlgFade_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SlgFade_Phase2Pre, &IzTask_Phase2Post, &SlgFade_Phase3Pre,
+    &IzTask_Phase3Post, &SlgFade_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgFade_Kill
 };  /* 0x80406188 size 0x38 */
 
-void *fn_8019F928(Obj80406188 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void fn_8037EEDC(void *, s32, s32);
+void *SlgFade_ctor(SlgFade *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void IzMemSet(void *, s32, s32);
 
-    extern s32 lbl_8056FFC0;
+    extern s32 gSlgFade;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_80406188;
-    lbl_8056FFC0 = (s32) arg0;
-    fn_8037EEDC(arg0->f34, 0, 0x50);
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = SlgFade_vtbl;
+    gSlgFade = (s32) arg0;
+    IzMemSet(arg0->f34, 0, 0x50);
     return arg0;
 }
 
-void fn_8019F978(T_fn_8019F978_arg0 *arg0) {
-    extern s32 lbl_8056FFC0;
-    lbl_8056FFC0 = 0;
+void SlgFade_Kill(T_fn_8019F978_arg0 *arg0) {
+    extern s32 gSlgFade;
+    gSlgFade = 0;
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-void fn_8019F990(void *arg0) {
-    u32 fn_803A0C8C(f32, s32, u32);
+void SlgFade_Phase2Pre(void *arg0) {
+    u32 IzColor_Lerp(f32, s32, u32);
     T_fn_8019F990_p *p;
     s32 i;
 
     p = (T_fn_8019F990_p *)((u8 *) arg0 + 0x34);
     for (i = 0; i < 4; i++) {
         if (p->fC != p->f10) {
-            p->f10 = fn_803A0C8C(p->f0, p->f8, p->fC);
+            p->f10 = IzColor_Lerp(p->f0, p->f8, p->fC);
         }
         p++;
     }
@@ -161,11 +161,11 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   M2C_UNK fn_8000FB90(s32);
   M2C_UNK fn_800B3E2C(void *, s32);
   void fn_80362410(void *, s32, s32);
-  M2C_UNK fn_80362950(s32);
-  M2C_UNK fn_80362980(s32);
-  M2C_UNK fn_80362968(s32);
-  M2C_UNK fn_8039E28C();
-  extern s32 lbl_805709A0;
+  M2C_UNK HyEnv_PushMatrix(s32);
+  M2C_UNK HyEnv_GetMatrix(s32);
+  M2C_UNK HyEnv_PopMatrix(s32);
+  M2C_UNK IzMtx_Identity();
+  extern s32 gHyCurrentEnv;
   DrawQuad v;
   f32 rect[4];
   f32 right, bottom, top, left;
@@ -174,7 +174,7 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   u32 old;
   u32 limit = 65536;
   fn_8000FB90(i);
-  ctx = (void *) lbl_805709A0;
+  ctx = (void *) gHyCurrentEnv;
   fn_800B3E2C(rect, ctx->f28);
   top = rect[1];
   left = rect[0];
@@ -199,42 +199,42 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   old = (ctx->f120)->f42;
   if (old != 65535)
   {
-    fn_80362BB0((s32) ctx);
+    HyEnv_CommitAttr((s32) ctx);
     (ctx->f120)->f42 = limit - 1;
   }
   mode = ((T_8019F928_0 *)(ctx->f120))->f4C;
   if (mode != 3)
   {
-    fn_80362BB0((s32) ctx);
+    HyEnv_CommitAttr((s32) ctx);
     (ctx->f120)->f4C = 3;
   }
-  fn_80362950(lbl_805709A0);
-  fn_80362980(lbl_805709A0);
-  fn_8039E28C();
+  HyEnv_PushMatrix(gHyCurrentEnv);
+  HyEnv_GetMatrix(gHyCurrentEnv);
+  IzMtx_Identity();
   fn_80362410(&v, 4, 1);
-  fn_80362968(lbl_805709A0);
+  HyEnv_PopMatrix(gHyCurrentEnv);
   if (mode != 3)
   {
-    fn_80362BB0((s32) ctx);
+    HyEnv_CommitAttr((s32) ctx);
     (ctx->f120)->f4C = mode;
   }
   if (old != 65535)
   {
-    fn_80362BB0((s32) ctx);
+    HyEnv_CommitAttr((s32) ctx);
     (ctx->f120)->f42 = old & (limit - 1);
   }
 }
 
-void fn_8019F9F4(Obj80406188 *p)
+void SlgFade_Phase3Pre(SlgFade *p)
 {
-  M2C_UNK fn_8000FC28();
-  M2C_UNK fn_8000FC40();
+  M2C_UNK GnkEnvPush();
+  M2C_UNK GnkEnvPop();
 
   f32 z;
   s32 i;
-  fn_8000FC28();
+  GnkEnvPush();
   z = -1.0f;
-  for (i = 0; i < 4; i++, p = (Obj80406188 *)&p->f14)
+  for (i = 0; i < 4; i++, p = (SlgFade *)&p->f14)
   {
     u32 color = p->f44;
     if (color >> 24)
@@ -242,15 +242,15 @@ void fn_8019F9F4(Obj80406188 *p)
       DrawFade8019F9F4(color, i, z);
     }
   }
-  fn_8000FC40();
+  GnkEnvPop();
 }
 
 M2C_UNK fn_8000FB90(M2C_UNK);
 
 /* ---- functions from auto/text_8019FB7C.c (same original file: merged) ---- */
 
-void fn_8019FB7C(void *arg0) {
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+void SlgFade_Phase4Pre(void *arg0) {
+    extern T_lbl_8056FFC8 *gSlgRoot;
 
     T_fn_8019FB7C_e *e = (T_fn_8019FB7C_e *)((u8 *) arg0 + 0x34);
     s32 i;
@@ -258,8 +258,8 @@ void fn_8019FB7C(void *arg0) {
     f32 var_f3;
 
     for (i = 0; i < 4; e++, i++) {
-        var_f3 = ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000)
-                     ? 0.0f : lbl_8056FFC8->f50;
+        var_f3 = ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000)
+                     ? 0.0f : gSlgRoot->f50;
         v = e->f4 * var_f3 + e->f0;
         e->f0 = v;
         if (v > 1.0f) {
@@ -271,12 +271,12 @@ void fn_8019FB7C(void *arg0) {
 }
 
 void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0) {
-    extern s32 lbl_8056FFC0;
+    extern s32 gSlgFade;
 
     T_fn_8019FC44_p *p;
 
-    if (lbl_8056FFC0 != 0) {
-        p = (T_fn_8019FC44_p *)((u8 *) lbl_8056FFC0 + arg1 * 0x14);
+    if (gSlgFade != 0) {
+        p = (T_fn_8019FC44_p *)((u8 *) gSlgFade + arg1 * 0x14);
         if (farg0 <= 0.00100000005f) {
             p->f34 = 1.0f;
             p->f38 = 0.0f;
@@ -292,17 +292,17 @@ void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0) {
     }
 }
 
-void *fn_8019FCAC(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *SlgFade_dtor(void *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-s32 lbl_8056FFC0 = 0;
+s32 gSlgFade = 0;

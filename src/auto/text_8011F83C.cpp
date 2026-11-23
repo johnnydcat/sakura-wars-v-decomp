@@ -1,17 +1,17 @@
 /* Functions from 0x8011F83C to 0x8011FEEC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406E20.h"
-#include "cls/Obj80406F80.h"
+#include "cls/SlgUnitStateBase.h"
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803FD970: vtable lbl_803FD970 (auto/text_8011F83C.c) */
+/* SlgUnitRatchetStateMove: vtable SlgUnitRatchetStateMove_vtbl (auto/text_8011F83C.c) */
 #define Obj803FD970_MEMBERS \
     u8 p0[0x48]; \
     s32 f48; \
     Obj80406E20V * f4C;
-typedef struct Obj803FD970 { Obj803FD970_MEMBERS } Obj803FD970;
+typedef struct SlgUnitRatchetStateMove { Obj803FD970_MEMBERS } SlgUnitRatchetStateMove;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FD9C8_f220 Obj803FD9C8_f220;
 typedef struct Obj803FD9C8_f220_f18 Obj803FD9C8_f220_f18;
@@ -34,40 +34,40 @@ struct Obj803FD9C8_f220_f18 { Obj803FD9C8_f220_f18_MEMBERS };
     f32 f3C;
 struct T_fn_8011FA84_dest { T_fn_8011FA84_dest_MEMBERS };
 
-extern void *lbl_803FD970[];
-extern void *lbl_803FD9C8[];
+extern void *SlgUnitRatchetStateMove_vtbl[];
+extern void *SlgUnitRatchet_vtbl[];
 
 s32 fn_800F02DC(void);
-s32 fn_800F02E4(void);
+s32 SlgUnit_SuspendChar(void);
 s32 fn_800F02EC(void);
 s32 fn_800F02F4(void *arg0);
 void fn_800F0310(void);
-void fn_800F0470(s32 arg0);
-void fn_800F0478(s32 arg0);
-s32 fn_800F054C(void);
-s32 fn_800F0554(void);
-void fn_8011F980(struct V_fn_8011F980_arg0 *arg0);
-void * fn_8011FA04(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void fn_8011FA84(Obj803FD9C8 *arg0);
-void fn_8011FD28(Obj803FD970 *arg0, s32 arg1);
-s32 fn_8011FD7C(void *arg0, s32 arg1);
-M2C_UNK fn_8011FDF4(void *arg0, s32 arg1);
-void fn_8011FE64(s32 arg0, s32 arg1);
-void fn_8011FE6C(s32 arg0);
-void fn_8011FE74(s32 arg0, s32 arg1);
-M2C_UNK fn_80197A08(void *);
+void SlgUnit_OnMessageThunk(s32 arg0);
+void SlgUnit_BroadcastMessageThunk(s32 arg0);
+s32 SlgUnit_ResumeChar(void);
+s32 SlgUnit_CreateThinker(void);
+void SlgUnitRatchet_Kill(struct V_fn_8011F980_arg0 *arg0);
+void * SlgUnitRatchet_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void SlgUnitRatchet_Phase3Pre(SlgUnitRatchet *arg0);
+void SlgUnitRatchetStateMove_OnMessage(SlgUnitRatchetStateMove *arg0, s32 arg1);
+s32 SlgUnitRatchet_dtor(void *arg0, s32 arg1);
+M2C_UNK SlgUnitRatchetStateMove_dtor(void *arg0, s32 arg1);
+void SlgUnitRatchet_dtorThunk(s32 arg0, s32 arg1);
+void SlgUnitRatchetStateMove_dtorThunk(s32 arg0);
+void SlgUnitRatchetStateMove_OnMessageThunk(s32 arg0, s32 arg1);
+M2C_UNK SlgUnitStateMove_Kill(void *);
 M2C_UNK fn_801B7410(void *);
-M2C_UNK fn_803ABC68(void *);
+M2C_UNK IzTask_Phase2Pre(void *);
 extern void fn_80197A58();
-extern void fn_80197B48();
-extern void fn_8019862C();
-extern void fn_80198658();
+extern void SlgUnitStateMove_Phase1Pre();
+extern void SlgUnitStateMove_Phase2Pre();
+extern void SlgUnitStateMove_Phase3Pre();
 extern void fn_8019A3D0();
-extern void fn_801A54E8();
-extern void fn_801A54EC();
-extern void fn_801A5624();
-extern void fn_801A57C0();
-extern void fn_801A57C4();
+extern void SlgUnit_Phase1Pre();
+extern void SlgUnit_Phase1Post();
+extern void SlgUnit_Phase2Post();
+extern void SlgUnit_Phase3Post();
+extern void SlgUnit_Phase4Post();
 extern void fn_801A789C();
 extern void fn_801A78F0();
 extern void fn_801A7A0C();
@@ -92,24 +92,24 @@ extern void fn_801BD9DC();
 extern void fn_801BDD0C();
 extern void fn_801BE074();
 extern void fn_801BE0F0();
-extern void fn_801BE340();
+extern void SlgUnitStateBase_Phase4Pre();
 extern void fn_801BF250();
 extern void fn_801BFB38();
 extern void fn_801BFFF8();
 extern void fn_801C01AC();
 extern void fn_801C0258();
 extern void fn_801C03C4();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803FD970[0x16] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8011FDF4, (void *)fn_80197B48, (void *)fn_803ABC64, (void *)fn_8019862C, (void *)fn_803ABC6C, (void *)fn_80198658, (void *)fn_803ABC74, (void *)fn_801BE340, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_80197A08, (void *)0x00000000, (void *)0x00000000, (void *)fn_8011FE6C, (void *)fn_8019A3D0, (void *)fn_8011FE74, (void *)fn_80197A58, (void *)fn_800F02DC, (void *)fn_8011FD28 };
-void *lbl_803FD9C8[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8011FD7C, (void *)fn_801A54E8, (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_8011FA84, (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_8011F980, (void *)0x00000000, (void *)0x00000000, (void *)fn_8011FE64, (void *)fn_800F0478, (void *)fn_800F0470, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_8011FA04, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)fn_800F0554, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4, (void *)fn_800F054C, (void *)0x00000000 };
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SlgUnitRatchetStateMove_vtbl[0x16] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitRatchetStateMove_dtor, (void *)SlgUnitStateMove_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitStateMove_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateMove_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateBase_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitStateMove_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitRatchetStateMove_dtorThunk, (void *)fn_8019A3D0, (void *)SlgUnitRatchetStateMove_OnMessageThunk, (void *)fn_80197A58, (void *)fn_800F02DC, (void *)SlgUnitRatchetStateMove_OnMessage };
+void *SlgUnitRatchet_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitRatchet_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)IzTask_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnitRatchet_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitRatchet_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitRatchet_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnit_OnMessageThunk, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)SlgUnitRatchet_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)SlgUnit_CreateThinker, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
 
-extern s32 lbl_8056FFBC;
+extern s32 gSlgWork;
 
 typedef struct { f32 v[4]; } Vec4f_ED64;
 
@@ -119,33 +119,33 @@ typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 
 extern const u32 lbl_803BD4B0[];extern const u32 lbl_803BD4C0[];
 
-M2C_UNK fn_801978CC();
+M2C_UNK SlgUnitStateMove_ctor();
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_801A47CC(s32);
+M2C_UNK SlgUnit_Kill(s32);
 
-M2C_UNK fn_801A3E10(void *a);
+M2C_UNK SlgUnit_ctor(void *a);
 
 extern const s32 lbl_803BCA40[];
 
 typedef struct UnkVec4_1045Words { u32 w[sizeof(UnkVec4_1045) / 4]; } UnkVec4_1045Words; /* UnkVec4_1045 as words: C++ would copy it member by member */
-M2C_UNK fn_8011F83C(Obj803FD9C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_801A3E10(void *);
-    s32 fn_8000D760(s32);
-    s32 fn_8036A918(s32,s32,s32);
-    s32 fn_803696A4(s32);
-    M2C_UNK fn_80369938(s32,void *,void *);
+M2C_UNK SlgUnitRatchet_ctor(SlgUnitRatchet *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SlgUnit_ctor(void *);
+    s32 GnkNew(s32);
+    s32 HyObject_ctor4(s32,s32,s32);
+    s32 HyLight_ctor(s32);
+    M2C_UNK HyLight_SetDirectional(s32,void *,void *);
     UnkVec4_1045 a, b;
     Obj803FD9C8_f220 *table;
     Obj803FD9C8_f220_f18 *data;
     s32 value;
     s32 obj;
-    fn_801A3E10(arg0);
-    arg0->f10 = lbl_803FD9C8;
-    arg0->f34 = &lbl_803FD9C8[0xE];
+    SlgUnit_ctor(arg0);
+    arg0->f10 = SlgUnitRatchet_vtbl;
+    arg0->f34 = &SlgUnitRatchet_vtbl[0xE];
     arg0->f4CC = 0;
     arg0->f4D0 = 0;
     arg0->f4D4 = 0;
@@ -160,15 +160,15 @@ M2C_UNK fn_8011F83C(Obj803FD9C8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (data == NULL || table->f44 <= 1) value = 0;
     else value = data->f4;
     arg0->f4D0 = value;
-    obj = fn_8000D760(0x150);
-    if (obj != 0) obj = fn_8036A918(obj,arg0->f4CC,arg0->f4D0);
+    obj = GnkNew(0x150);
+    if (obj != 0) obj = HyObject_ctor4(obj,arg0->f4CC,arg0->f4D0);
     arg0->f4D4 = obj;
-    obj = fn_8000D760(0x98);
-    if (obj != 0) obj = fn_803696A4(obj);
+    obj = GnkNew(0x98);
+    if (obj != 0) obj = HyLight_ctor(obj);
     arg0->f4D8 = obj;
     *(UnkVec4_1045Words *)&a = *(UnkVec4_1045Words *)lbl_803BD4B0;
     *(UnkVec4_1045Words *)&b = *(UnkVec4_1045Words *)lbl_803BD4C0;
-    fn_80369938(obj,&b,&a);
+    HyLight_SetDirectional(obj,&b,&a);
     return (M2C_UNK)arg0;
 }
 
@@ -177,10 +177,10 @@ typedef struct V_fn_8011F980_arg0 {
     union { Obj80406E20V * p; void * p2; } f4D4;
     union { Obj80406E20V * p; void * p2; } f4D8;
 } V_fn_8011F980_arg0;
-void fn_8011F980(V_fn_8011F980_arg0 *arg0) {
-    Obj80406E20V *obj; Obj803FD9C8 *self = (Obj803FD9C8 *)arg0;
+void SlgUnitRatchet_Kill(V_fn_8011F980_arg0 *arg0) {
+    Obj80406E20V *obj; SlgUnitRatchet *self = (SlgUnitRatchet *)arg0;
 
-    fn_801A47CC((s32) arg0);
+    SlgUnit_Kill((s32) arg0);
     self->f4CC = 0;
     self->f4D0 = 0;
     obj = arg0->f4D8.p;
@@ -195,15 +195,15 @@ void fn_8011F980(V_fn_8011F980_arg0 *arg0) {
     }
 }
 
-void *fn_8011FA04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8001787C(s32);
-    void *fn_8011FCE4(struct Obj803FD9C8 *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4);
-    Obj803FD9C8 *obj;
+void *SlgUnitRatchet_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *GnkTask_New(s32);
+    void *SlgUnitRatchetStateMove_ctor(struct SlgUnitRatchet *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4);
+    SlgUnitRatchet *obj;
 
     if (arg1 == 7) {
-        obj = (Obj803FD9C8 *)fn_8001787C(0x64);
+        obj = (SlgUnitRatchet *)GnkTask_New(0x64);
         if (obj != NULL) {
-            return fn_8011FCE4(obj, arg0, arg1, arg2, arg3);
+            return SlgUnitRatchetStateMove_ctor(obj, arg0, arg1, arg2, arg3);
         }
         return obj;
     }
@@ -216,21 +216,21 @@ typedef struct V_fn_8011FA84_mgr {
     u8 p124[0x5C];
     s32 f180;
 } V_fn_8011FA84_mgr;
-void fn_8011FA84(Obj803FD9C8 *arg0) {
- M2C_UNK fn_801A5778(void *);
- M2C_UNK fn_8000FC28(void); M2C_UNK fn_8000FC40(void);
+void SlgUnitRatchet_Phase3Pre(SlgUnitRatchet *arg0) {
+ M2C_UNK SlgUnit_Phase3Pre(void *);
+ M2C_UNK GnkEnvPush(void); M2C_UNK GnkEnvPop(void);
  M2C_UNK fn_8000FB90(s32); s32 fn_8000FBB0(s32);
- M2C_UNK fn_80363004(void *); M2C_UNK fn_80363074(void *);
- M2C_UNK fn_80362BB0(void *); M2C_UNK fn_80362C34(void *);
- M2C_UNK fn_803630F4(void *); M2C_UNK fn_80363164(void *);
- M2C_UNK fn_8035E06C(s32,s32,s32);
- M2C_UNK fn_80369EA0(s32,s32,s32);
+ M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_PopAttr(void *);
+ M2C_UNK HyEnv_CommitAttr(void *); M2C_UNK HyEnv_CommitLight(void *);
+ M2C_UNK HyEnv_PushLight(void *); M2C_UNK HyEnv_PopLight(void *);
+ M2C_UNK HyAttr_SetFlags(s32,s32,s32);
+ M2C_UNK HyLightSet_SetLight(s32,s32,s32);
  f32 fn_801BC04C(void *);
- s32 fn_801B3688(s32,s32);
- M2C_UNK fn_80362950(s32); M2C_UNK fn_80362968(s32);
- M2C_UNK fn_8036298C(s32,s32); M2C_UNK fn_8036B730(s32);
+ s32 SlgUnit_IsAbkFinished(s32,s32);
+ M2C_UNK HyEnv_PushMatrix(s32); M2C_UNK HyEnv_PopMatrix(s32);
+ M2C_UNK HyEnv_SetMatrix(s32,s32); M2C_UNK HyObject_Draw(s32);
  M2C_UNK fn_800AA680(s32,void*,s32,s32);
- extern s32 lbl_805709A0;
+ extern s32 gHyCurrentEnv;
  f32 matrixA[3][4],matrixB[3][4];
  Vec4f_ED64 color;
  V_fn_8011FA84_mgr *mgr;
@@ -240,62 +240,62 @@ void fn_8011FA84(Obj803FD9C8 *arg0) {
  f32 value;
  f32 *dest;
     T_fn_8011FA84_dest *self;
- fn_801A5778(arg0);
+ SlgUnit_Phase3Pre(arg0);
  if(!(arg0->f4&0x40000000)) {
- fn_8000FC28();fn_8000FB90(1);mgr=(V_fn_8011FA84_mgr *)fn_8000FBB0(1);
- fn_80363004(mgr);fn_80362BB0(mgr);
- fn_8035E06C(mgr->f120.i,-1,1);
+ GnkEnvPush();fn_8000FB90(1);mgr=(V_fn_8011FA84_mgr *)fn_8000FBB0(1);
+ HyEnv_PushAttr(mgr);HyEnv_CommitAttr(mgr);
+ HyAttr_SetFlags(mgr->f120.i,-1,1);
  color=(*(const Vec4f_ED64 *)lbl_803BD4D0);
- fn_80362BB0(mgr);
+ HyEnv_CommitAttr(mgr);
  dest=mgr->f120.p;
  dest[0]=color.v[0];dest[1]=color.v[1];dest[2]=color.v[2];dest[3]=color.v[3];
- fn_803630F4(mgr);
+ HyEnv_PushLight(mgr);
  count=arg0->f4D8;
- fn_80362C34(mgr);
- fn_80369EA0(mgr->f180,0,count);
+ HyEnv_CommitLight(mgr);
+ HyLightSet_SetLight(mgr->f180,0,count);
  value=fn_801BC04C(arg0);
- fn_80362BB0(mgr);
+ HyEnv_CommitAttr(mgr);
     self = (T_fn_8011FA84_dest *)mgr->f120.p2;
  self->f3C=value;
- if(arg0->f3F8==4 && fn_801B3688((s32)arg0,arg0->f1B4)) goto drawSix;
+ if(arg0->f3F8==4 && SlgUnit_IsAbkFinished((s32)arg0,arg0->f1B4)) goto drawSix;
  type=arg0->f3F8;
  if((u32)(type-9)<=2) goto drawSix;
  if((u32)(type-6)<=1) goto drawSix;
  switch(type) {case 5: goto drawFew; default: goto finish;}
  drawSix:
- fn_80362950(lbl_805709A0);
+ HyEnv_PushMatrix(gHyCurrentEnv);
  for(count=0;count<6;count++) {
  fn_800AA680(arg0->f3EC,matrixA,count,0);
- fn_8036298C(lbl_805709A0,(s32)matrixA);
- fn_8036B730(arg0->f4D4);
- }fn_80362968(lbl_805709A0);
+ HyEnv_SetMatrix(gHyCurrentEnv,(s32)matrixA);
+ HyObject_Draw(arg0->f4D4);
+ }HyEnv_PopMatrix(gHyCurrentEnv);
  goto finish;
  drawFew:
  if(arg0->f1C8<14.0f) count=6;
  else if(arg0->f1C8<30.0f) count=3;
  else count=0;
- fn_80362950(lbl_805709A0);
+ HyEnv_PushMatrix(gHyCurrentEnv);
  for(i=0;i<count;i++) {
  fn_800AA680(arg0->f3EC,matrixB,i,0);
- fn_8036298C(lbl_805709A0,(s32)matrixB);
- fn_8036B730(arg0->f4D4);
- }fn_80362968(lbl_805709A0);
+ HyEnv_SetMatrix(gHyCurrentEnv,(s32)matrixB);
+ HyObject_Draw(arg0->f4D4);
+ }HyEnv_PopMatrix(gHyCurrentEnv);
  finish:
- fn_80363164(mgr);fn_80362BB0(mgr);
- fn_8035E06C(mgr->f120.i,-2,0);
- fn_80363074(mgr);fn_8000FC40();
+ HyEnv_PopLight(mgr);HyEnv_CommitAttr(mgr);
+ HyAttr_SetFlags(mgr->f120.i,-2,0);
+ HyEnv_PopAttr(mgr);GnkEnvPop();
  }
 }
 
-void *fn_8011FCE4(Obj803FD9C8 *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4) {
-    M2C_UNK fn_801978CC();
-    fn_801978CC();
-    arg0->f10 = lbl_803FD970;
-    arg0->f34 = &lbl_803FD970[0xE];
+void *SlgUnitRatchetStateMove_ctor(SlgUnitRatchet *arg0, s32 unused1, s32 unused2, s32 unused3, s32 unused4) {
+    M2C_UNK SlgUnitStateMove_ctor();
+    SlgUnitStateMove_ctor();
+    arg0->f10 = SlgUnitRatchetStateMove_vtbl;
+    arg0->f34 = &SlgUnitRatchetStateMove_vtbl[0xE];
     return arg0;
 }
 
-void fn_8011FD28(Obj803FD970 *arg0, s32 arg1) {
+void SlgUnitRatchetStateMove_OnMessage(SlgUnitRatchetStateMove *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         arg0->f48 &= ~0x10;
@@ -309,72 +309,72 @@ void fn_8011FD28(Obj803FD970 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_8011FD7C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80174E6C(void *, s32);
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+s32 SlgUnitRatchet_dtor(void *arg0, s32 arg1) {
+    M2C_UNK SlgCollisionObj_ctor2(void *, s32);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     Obj80406E20 *self = (Obj80406E20 *)arg0;
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C(&self->f2E0, -1);
-            fn_8019A2F0(&self->f34, 0);
-            fn_80017824(arg0, 0);
+            SlgCollisionObj_ctor2(&self->f2E0, -1);
+            SlgMsgNode_dtor(&self->f34, 0);
+            GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return (s32)arg0;
 }
 
-M2C_UNK fn_8011FDF4(void *arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    Obj80406F80 *self = (Obj80406F80 *)arg0;
+M2C_UNK SlgUnitRatchetStateMove_dtor(void *arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    SlgUnitStateBase *self = (SlgUnitStateBase *)arg0;
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0(&self->f34, 0);
-                fn_80017824(arg0, 0);
+                SlgMsgNode_dtor(&self->f34, 0);
+                GnkTask_dtor(arg0, 0);
             }
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
-void fn_8011FE64(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8011FD7C(void *, s32);
-    fn_8011FD7C((char *)arg0 - 0x34, arg1);
+void SlgUnitRatchet_dtorThunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitRatchet_dtor(void *, s32);
+    SlgUnitRatchet_dtor((char *)arg0 - 0x34, arg1);
 }
 
-void fn_8011FE6C(s32 arg0) {
-    M2C_UNK fn_8011FDF4(void *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))fn_8011FDF4)(arg0 - 0x34);
+void SlgUnitRatchetStateMove_dtorThunk(s32 arg0) {
+    M2C_UNK SlgUnitRatchetStateMove_dtor(void *arg0, s32 arg1);
+    ((M2C_UNK (*)(s32))SlgUnitRatchetStateMove_dtor)(arg0 - 0x34);
 }
 
-void fn_8011FE74(s32 arg0, s32 arg1) {
-    fn_8011FD28((Obj803FD970 *)(arg0 - 0x34), arg1);
+void SlgUnitRatchetStateMove_OnMessageThunk(s32 arg0, s32 arg1) {
+    SlgUnitRatchetStateMove_OnMessage((SlgUnitRatchetStateMove *)(arg0 - 0x34), arg1);
 }
 
-void fn_8011FE7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8011FEEC(void *arg0);
-    void *fn_8001787C(s32);
+void SlgUnitRikaritta_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *SlgUnitRikaritta_ctor(void *arg0);
+    void *GnkTask_New(s32);
     void *temp_r3;
 
-    temp_r3 = fn_8001787C(0x4CC);
+    temp_r3 = GnkTask_New(0x4CC);
     if (temp_r3 != NULL) {
-        ((void * (*)(void *, void *, s32, s32, s32))fn_8011FEEC)(temp_r3, arg0, arg1, arg2, arg3);
+        ((void * (*)(void *, void *, s32, s32, s32))SlgUnitRikaritta_ctor)(temp_r3, arg0, arg1, arg2, arg3);
     }
 }
 
-void * fn_8011FEEC(void *arg0);
+void * SlgUnitRikaritta_ctor(void *arg0);
 
 /* data (moved from auto_data/rodata_803BD4A0.c) */
 extern const u32 lbl_803BD4B0[4] = {

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/Obj80401408.h"
+#include "cls/SlgArmsAcrobata.h"
 #include "cls/S80362BB0.h"
 #include "cls/Obj803E50C8.h"
 
@@ -17,7 +17,7 @@ typedef struct S_SelValue8013AC4C_8014796C { S_SelValue8013AC4C_8014796C_MEMBERS
 /* S80147AE4: first parameter of fn_80147AE4 */
 #define S80147AE4_MEMBERS \
     u8 p0[0x34]; \
-    struct Obj803E50A0 *f34;
+    struct AbkPlayer *f34;
 typedef struct S80147AE4 { S80147AE4_MEMBERS } S80147AE4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -33,29 +33,29 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 
-extern void *lbl_80401408[];
+extern void *SlgArmsAcrobata_vtbl[];
 
 M2C_UNK fn_801C19C8(void *, s32);
 
-void * fn_80147A28(void *arg0, s32 arg1);
-void fn_80147A80(Obj80401408 *arg0);
-void fn_80147B04(Obj80401408 *arg0);
-void fn_80147B8C(Obj80401408 *arg0);
-void fn_80147C84(Obj80401408 *arg0);
-void fn_80147DA0(Obj80401408 *arg0);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80401408[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80147A28, (void *)fn_80147B04, (void *)fn_803ABC64, (void *)fn_80147B8C, (void *)fn_803ABC6C, (void *)fn_80147C84, (void *)fn_803ABC74, (void *)fn_80147DA0, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_80147A80 };
+void * SlgArmsAcrobata_dtor(void *arg0, s32 arg1);
+void SlgArmsAcrobata_Kill(SlgArmsAcrobata *arg0);
+void SlgArmsAcrobata_Phase1Pre(SlgArmsAcrobata *arg0);
+void SlgArmsAcrobata_Phase2Pre(SlgArmsAcrobata *arg0);
+void SlgArmsAcrobata_Phase3Pre(SlgArmsAcrobata *arg0);
+void SlgArmsAcrobata_Phase4Pre(SlgArmsAcrobata *arg0);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SlgArmsAcrobata_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgArmsAcrobata_dtor, (void *)SlgArmsAcrobata_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgArmsAcrobata_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgArmsAcrobata_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgArmsAcrobata_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgArmsAcrobata_Kill };
 
-extern s32 lbl_8056FFBC;
+extern s32 gSlgWork;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
-extern T_lbl_8056FFC8 *lbl_8056FFC8;
+extern T_lbl_8056FFC8 *gSlgRoot;
 
 void fn_801BFED8(void *, s16);
 
@@ -85,15 +85,15 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014796C *owner, s32 id, s
     return entry->f4;
 }
 
-void *fn_8014796C(Obj80401408 *arg0) {
-    M2C_UNK fn_800177E8(void *);
-    void *fn_8001BB14(s32);
-    void *fn_8001A024(void *, f32);
+void *SlgArmsAcrobata_ctor(SlgArmsAcrobata *arg0) {
+    M2C_UNK GnkTask_ctor2(void *);
+    void *AbkNew(s32);
+    void *AbkPlayer_ctor(void *, f32);
 
     void *p;
 
-    fn_800177E8(arg0);
-    arg0->f10 = ((u8 *)lbl_80401408);
+    GnkTask_ctor2(arg0);
+    arg0->f10 = ((u8 *)SlgArmsAcrobata_vtbl);
     arg0->f0 = 0x43414153;
     arg0->f38 = 0.0f;
     arg0->f3C = 0;
@@ -101,11 +101,11 @@ void *fn_8014796C(Obj80401408 *arg0) {
     arg0->f44 = 1;
     arg0->f48 = 0x1B58;
     arg0->f34 = 0;
-    p = fn_8001BB14(0xD0);
+    p = AbkNew(0xD0);
     if (p != NULL) {
-        p = fn_8001A024(p, 1.0f);
+        p = AbkPlayer_ctor(p, 1.0f);
     }
-    arg0->f34 = (Obj803E50A0 *)p;
+    arg0->f34 = (AbkPlayer *)p;
     if (p != NULL) {
         arg0->f18 |= 0x0EF08000;
         return arg0;
@@ -114,20 +114,20 @@ void *fn_8014796C(Obj80401408 *arg0) {
     return arg0;
 }
 
-void *fn_80147A28(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *SlgArmsAcrobata_dtor(void *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80147A80(Obj80401408 *arg0) {
+void SlgArmsAcrobata_Kill(SlgArmsAcrobata *arg0) {
     DelObj *child = (DelObj *)arg0->f34;
 
     if (child != NULL) {
@@ -138,24 +138,24 @@ void fn_80147A80(Obj80401408 *arg0) {
 }
 
 s32 fn_80147AE4(S80147AE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_8001AC78(void *, s32, s32, s32, s32, s32);
-    Obj803E50A0 *p = arg0->f34;
+    s32 AbkPlayer_Start(void *, s32, s32, s32, s32, s32);
+    AbkPlayer *p = arg0->f34;
 
     if (p != NULL) {
-        return fn_8001AC78(p, arg1, arg2, arg3, 0, 0);
+        return AbkPlayer_Start(p, arg1, arg2, arg3, 0, 0);
     }
     return 0;
 }
 
-void fn_80147B04(Obj80401408 *arg0) {
-    M2C_UNK fn_8001AE30(Obj803E50A0 *);
-    s32 fn_8001B544(Obj803E50A0 *);
+void SlgArmsAcrobata_Phase1Pre(SlgArmsAcrobata *arg0) {
+    M2C_UNK AbkPlayer_Restart(AbkPlayer *);
+    s32 fn_8001B544(AbkPlayer *);
     
     s32 (*temp_r12)(void *);
 
     if (!((s32)arg0->f4 & 0x40000000) && !(arg0->f38 > 0.0f) && (fn_8001B544(arg0->f34) != 0)) {
         if ((s32)arg0->f4 & 1) {
-            fn_8001AE30(arg0->f34);
+            AbkPlayer_Restart(arg0->f34);
         }
         temp_r12 = arg0->f3C;
         if (temp_r12 != NULL) {
@@ -165,13 +165,13 @@ void fn_80147B04(Obj80401408 *arg0) {
     }
 }
 
-void fn_80147B8C(Obj80401408 *arg0) {
+void SlgArmsAcrobata_Phase2Pre(SlgArmsAcrobata *arg0) {
 M2C_UNK fn_8000FB90(s32);
 s32 fn_8000FCE0(void);
-M2C_UNK fn_8001A7F8(Obj803E50A0 *,f32);
-M2C_UNK fn_80362BB0(void *);
-extern T_lbl_8056FFC8 *lbl_8056FFC8;
-extern s32 lbl_805709A0;
+M2C_UNK AbkPlayer_Calc(AbkPlayer *,f32);
+M2C_UNK HyEnv_CommitAttr(void *);
+extern T_lbl_8056FFC8 *gSlgRoot;
+extern s32 gHyCurrentEnv;
 
 f32 dt;
 s32 saved;
@@ -181,30 +181,30 @@ S80362BB0 *mgr;
 if (!(arg0->f4&0x40000000) && !(arg0->f38>0.0f)) {
 saved=fn_8000FCE0();
 fn_8000FB90(arg0->f44);
-mgr=(S80362BB0 *)lbl_805709A0;
+mgr=(S80362BB0 *)gHyCurrentEnv;
 current=arg0->f48;
 old=mgr->f120->f42;
 if (current!=old) {
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f42 = (u64)current&0xFFFFULL;
 }
-if ((lbl_8056FFC8->f5C->f18&0xED00000)==0xED00000) dt=0.0f;
-else dt=lbl_8056FFC8->f50;
-fn_8001A7F8(arg0->f34,arg0->f40*dt);
+if ((gSlgRoot->f5C->f18&0xED00000)==0xED00000) dt=0.0f;
+else dt=gSlgRoot->f50;
+AbkPlayer_Calc(arg0->f34,arg0->f40*dt);
 if (arg0->f48!=old) {
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f42 = (u64)old&0xFFFFULL;
 }
 fn_8000FB90(saved);
 }
 }
 
-void fn_80147C84(Obj80401408 *arg0) {
+void SlgArmsAcrobata_Phase3Pre(SlgArmsAcrobata *arg0) {
 M2C_UNK fn_8000FB90(s32);
 s32 fn_8000FCE0(void);
-M2C_UNK fn_8001A974(Obj803E50A0 *);
-M2C_UNK fn_80362BB0(void *);
-extern s32 lbl_805709A0;
+M2C_UNK AbkPlayer_Draw(AbkPlayer *);
+M2C_UNK HyEnv_CommitAttr(void *);
+extern s32 gHyCurrentEnv;
 
 u32 old;
 u32 current;
@@ -214,43 +214,43 @@ f32 rot;
 if (!(arg0->f4&0x40000000) && !(arg0->f38>0.0f)) {
 saved=fn_8000FCE0();
 fn_8000FB90(arg0->f44);
-mgr=(S80362BB0 *)lbl_805709A0;
+mgr=(S80362BB0 *)gHyCurrentEnv;
 current=arg0->f48;
 old=mgr->f120->f42;
 if (current!=old) {
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f42 = (u64)current&0xFFFFULL;
 }
 rot=mgr->f120->f3C;
 if (1.0f!=rot) {
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f3C = 1.0f;
 }
-fn_8001A974(arg0->f34);
+AbkPlayer_Draw(arg0->f34);
 if (1.0f!=rot) {
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f3C = rot;
 }
 if (arg0->f48!=old) {
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f42 = (u64)old&0xFFFFULL;
 }
 fn_8000FB90(saved);
 }
 }
 
-void fn_80147DA0(Obj80401408 *arg0) {
-    M2C_UNK fn_8001AAF0(Obj803E50A0 *);
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+void SlgArmsAcrobata_Phase4Pre(SlgArmsAcrobata *arg0) {
+    M2C_UNK fn_8001AAF0(AbkPlayer *);
+    extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 step;
 
     if (!((s32)arg0->f4 & 0x40000000)) {
         if (arg0->f38 > 0.0f) {
-            if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
+            if ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                 step = 0.0f;
             } else {
-                step = lbl_8056FFC8->f50;
+                step = gSlgRoot->f50;
             }
             arg0->f38 -= step;
         } else {

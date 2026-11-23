@@ -27,7 +27,7 @@ typedef struct Obj803E70C4 { Obj803E70C4_MEMBERS } Obj803E70C4;
     u8 pBC[0x24]; \
     void *fE0;
 typedef struct Obj803E70B8 { Obj803E70B8_MEMBERS } Obj803E70B8;
-/* Obj804038C0: vtable lbl_804038C0 (auto/text_80174E00.c); ctor/dtor fn_80174E00, fn_80174E6C; base Obj803E70C4 */
+/* SlgCollisionObj: vtable SlgCollisionObj_vtbl (auto/text_80174E00.c); ctor/dtor SlgCollisionObj_ctor, SlgCollisionObj_ctor2; base Obj803E70C4 */
 #define Obj804038C0_MEMBERS \
     Obj803E70C4_MEMBERS \
     void *f70; \
@@ -37,5 +37,5 @@ typedef struct Obj803E70B8 { Obj803E70B8_MEMBERS } Obj803E70B8;
     s16 f80; \
     s16 f82; \
     s8 f84;
-typedef struct Obj804038C0 { Obj804038C0_MEMBERS } Obj804038C0;
+typedef struct SlgCollisionObj { Obj804038C0_MEMBERS } SlgCollisionObj;
 #endif

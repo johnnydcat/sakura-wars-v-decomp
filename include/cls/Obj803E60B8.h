@@ -33,9 +33,9 @@ typedef struct T_Obj803E60B8_28 { T_Obj803E60B8_28_MEMBERS } T_Obj803E60B8_28;
     u32 f30; \
     u32 f34;
 typedef struct T_Obj803E60B8_64 { T_Obj803E60B8_64_MEMBERS } T_Obj803E60B8_64;
-/* Obj803E60B8_v4: a 4-word angle vector (x, y, z as fn_80381544 angles; copied whole) */
+/* Obj803E60B8_v4: a 4-word angle vector (x, y, z as IzFtoI angles; copied whole) */
 typedef struct Obj803E60B8_v4 { f32 x, y, z, w; } Obj803E60B8_v4;
-/* Obj803E60B8: vtable lbl_803E60B8 (auto/text_80045D64.c); ctor/dtor fn_80045D64; alloc size 0x78 */
+/* Obj803E60B8: vtable AbkAction29_vtbl (auto/text_80045D64.c); ctor/dtor AbkAction29_ctor; alloc size 0x78 */
 #define Obj803E60B8_MEMBERS \
     u32 f0; \
     void *f4; \
@@ -44,7 +44,7 @@ typedef struct Obj803E60B8_v4 { f32 x, y, z, w; } Obj803E60B8_v4;
     struct T_Obj803E60B8_28 *f28; \
     struct T_Obj803E60B8_2C *f2C; \
     union { struct { s32 f30; s32 f34; s32 f38; s32 f3C; }; Obj803E60B8_v4 f30_v; }; /* current */ \
-    Obj803E60B8_v4 f40; /* start (fn_803A0F2C interpolates f40 -> f50 into f30) */ \
+    Obj803E60B8_v4 f40; /* start (IzVec3i_Lerp interpolates f40 -> f50 into f30) */ \
     union { struct { s32 f50; s32 f54; s32 f58; s32 f5C; }; Obj803E60B8_v4 f50_v; }; /* target */ \
     u32 f60; \
     struct T_Obj803E60B8_64 *f64; \

@@ -1,7 +1,7 @@
 /* Functions from 0x80017BB8 to 0x80019338, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S80019320.h"
-#include "cls/Obj80439418.h"
+#include "cls/IzFile.h"
 
 typedef struct Str803B7618 {
     /* 0x000 */ char s0[0xF]; /* "homebutton.cpp" */
@@ -38,7 +38,7 @@ typedef struct Str803B75C0 {
 } Str803B75C0;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80017D64: first parameter of fn_80017D64, fn_80017DB8, fn_800180E4, fn_800182E4, fn_8001895C, fn_800189D0 ... */
+/* S80017D64: first parameter of GnkHbm_Update, GnkHbm_Load, GnkHbm_SetupFileNames, GnkHbm_Calc, GnkHbm_Draw, GnkHbm_Start ... */
 #define S80017D64_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -90,7 +90,7 @@ extern "C" {
     s32 f2F90; \
     s32 f2F94; \
     s32 f2F98; \
-    Obj80439418 *f2F9C; \
+    IzFile *f2F9C; \
     s32 f2FA0; \
     s32 f2FA4; \
     s32 f2FA8; \
@@ -112,12 +112,12 @@ typedef struct S80017D64 { S80017D64_MEMBERS } S80017D64;
     f32 f0; \
     f32 f4;
 typedef struct S80018CE8 { S80018CE8_MEMBERS } S80018CE8;
-/* S80017DB8_p: pointer type inferred from use (tinf): fn_80017DB8:p */
+/* S80017DB8_p: pointer type inferred from use (tinf): GnkHbm_Load:p */
 #define S80017DB8_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S80017DB8_p { S80017DB8_p_MEMBERS } S80017DB8_p;
-/* S800182E4_temp_r3: pointer type inferred from use (tinf): fn_800182E4:temp_r3 */
+/* S800182E4_temp_r3: pointer type inferred from use (tinf): GnkHbm_Calc:temp_r3 */
 #define S800182E4_temp_r3_MEMBERS \
     u8 p0[0x1C]; \
     f32 f1C; \
@@ -125,7 +125,7 @@ typedef struct S80017DB8_p { S80017DB8_p_MEMBERS } S80017DB8_p;
     s32 f24; \
     s32 f28;
 typedef struct S800182E4_temp_r3 { S800182E4_temp_r3_MEMBERS } S800182E4_temp_r3;
-#include "cls/Obj80439668.h"
+#include "cls/IzPadClient.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 #define T_lbl_8043B210_MEMBERS \
@@ -135,7 +135,7 @@ struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
 s32 fn_800194F4(void);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -145,37 +145,37 @@ struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
 
 void OSReport(const char *,...);
 
-M2C_UNK fn_8000ECA8(const void *arg0, ...);
+M2C_UNK GnkPrintf(const void *arg0, ...);
 
-s32 fn_80010E2C(s32 arg0, s32 arg1);
+s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 
-void fn_80010E90(s32 arg0, s32 arg1);
+void GnkMainHeapFree(s32 arg0, s32 arg1);
 
-void fn_80011CAC(s32 arg0, s32 arg1);
+void GnkMsPauseVoice(s32 arg0, s32 arg1);
 
-void fn_80011CE8(s32 arg0, f32 farg0);
+void GnkMsSetVoiceVolume(s32 arg0, f32 farg0);
 
-s32 fn_80011CF4(s32 arg0);
+s32 GnkMsGetVoiceVolume(s32 arg0);
 
-void fn_80011EB8(s32 arg0);
+void GnkMsResumeBGM(s32 arg0);
 
-void fn_80011ED4(s32 arg0);
+void GnkMsPauseBGM(s32 arg0);
 
-s32 fn_80011EF0(s32 arg0);
+s32 GnkMsIsBGMPaused(s32 arg0);
 
-void fn_80011F1C(s32 arg0, f32 farg0);
+void GnkMsSetBGMVolume(s32 arg0, f32 farg0);
 
-void fn_80011F28(s32 arg0);
+void GnkMsGetBGMVolume(s32 arg0);
 
-void fn_80011F84(s32 arg0);
+void GnkMsPauseAllSounds(s32 arg0);
 
 extern s32 lbl_8043B210[24];
-extern Obj803DFCB0 *lbl_8043B948[4];
+extern Obj803DFCB0 *gGnkPads[4];
 
-void fn_80017BB8(void) {
-    M2C_UNK fn_8000ECA8(const void *, ...);
-    s32 fn_8037047C(void (*)(void));
-    void fn_80017C44(void);
+void GnkVSyncInit(void) {
+    M2C_UNK GnkPrintf(const void *, ...);
+    s32 HyCallback_Register(void (*)(void));
+    void GnkVSyncCallback(void);
     extern const Str803B75C0 lbl_803B75C0;
     extern s32 lbl_8056FD60;
     extern s32 lbl_8056FD64;
@@ -185,28 +185,28 @@ void fn_80017BB8(void) {
     lbl_8056FD64 = 0;
     lbl_8056FD68 = 0;
     lbl_8056FD6C = 0;
-    lbl_8056FD60 = fn_8037047C(fn_80017C44);
-    fn_8000ECA8(lbl_803B75C0.s0);
+    lbl_8056FD60 = HyCallback_Register(GnkVSyncCallback);
+    GnkPrintf(lbl_803B75C0.s0);
 }
 
-void fn_80017C04(void) {
-    M2C_UNK fn_8000ECA8(const void *, ...);
-    M2C_UNK fn_803704CC(s32);
+void GnkVSyncRelease(void) {
+    M2C_UNK GnkPrintf(const void *, ...);
+    M2C_UNK HyCallback_Unregister(s32);
     extern const Str803B75C0 lbl_803B75C0;
     extern s32 lbl_8056FD60;
 
-    fn_803704CC(lbl_8056FD60);
-    fn_8000ECA8(lbl_803B75C0.s2A);
+    HyCallback_Unregister(lbl_8056FD60);
+    GnkPrintf(lbl_803B75C0.s2A);
 }
 
-s32 fn_80017C3C(void) {
+s32 GnkGetVSyncCount(void) {
     extern s32 lbl_8056FD64;
     return lbl_8056FD64;
 }
 
-void fn_80017C44(void);
+void GnkVSyncCallback(void);
 
-void fn_80017C44(void) {
+void GnkVSyncCallback(void) {
     extern s32 lbl_8056FD64;
     extern s32 lbl_8056FD6C;
 
@@ -214,7 +214,7 @@ void fn_80017C44(void) {
     lbl_8056FD6C += 1;
 }
 
-void *fn_80017C60(S80019320 *arg0) {
+void *GnkHbm_ctor(S80019320 *arg0) {
  void OSPanic(void*,s32,void*,...);
  u32 VIGetTvFormat(void);
  extern Str803B7618 lbl_803B7618;
@@ -257,72 +257,72 @@ arg0->f2FC8=0;
  return (void*)arg0;
 }
 
-M2C_UNK fn_80017D64(S80017D64 *arg0) {
-    void fn_80017DB8(S80017D64 *);
-    void fn_800182E4(S80017D64 *);
-    void fn_8001895C(S80017D64 *);
+M2C_UNK GnkHbm_Update(S80017D64 *arg0) {
+    void GnkHbm_Load(S80017D64 *);
+    void GnkHbm_Calc(S80017D64 *);
+    void GnkHbm_Draw(S80017D64 *);
 
     switch ((u32)arg0->f2F60) {
     case 0:
-        fn_80017DB8(arg0);
+        GnkHbm_Load(arg0);
         break;
     case 1:
-        fn_800182E4(arg0);
-        fn_8001895C(arg0);
+        GnkHbm_Calc(arg0);
+        GnkHbm_Draw(arg0);
         break;
     }
 }
 
-void fn_80017DB8(S80017D64 *arg0);
+void GnkHbm_Load(S80017D64 *arg0);
 
-void fn_80017DB8(S80017D64 *arg0) {
- void fn_800180E4(S80017D64 *,char*,s32);
- s32 fn_8000D760(s32);
- void *fn_8037A0D0(void*,char*,s32,s32);
- s32 fn_8037A394(void*);
- void fn_8037A3D8(void*);
- s32 fn_8037A468(void*);
- M2C_UNK fn_8037A3FC(void*,s32,s32,s32);
- s32 fn_80010E2C(s32,s32);
+void GnkHbm_Load(S80017D64 *arg0) {
+ void GnkHbm_SetupFileNames(S80017D64 *,char*,s32);
+ s32 GnkNew(s32);
+ void *IzFile_ctor(void*,char*,s32,s32);
+ s32 IzFile_IsError(void*);
+ void IzFile_Open(void*);
+ s32 IzFile_GetSize(void*);
+ M2C_UNK IzFile_Read(void*,s32,s32,s32);
+ s32 GnkMainHeapAlloc(s32,s32);
  void TPLBind(void*);
  void fn_80018A4C(S80017D64 *,S80017D64 *);
  M2C_UNK fn_80019290(S80017D64 *,s32,s32);
  M2C_UNK HBMCreate(void*);
- void fn_80018AD0(S80017D64 *);
+ void GnkHbm_CreateSound(S80017D64 *);
  void OSReport(const char *,...);
  extern Str803B7618 lbl_803B7618;
  char sp8[0x40];
- Obj80439418 *obj;
+ IzFile *obj;
  S80017DB8_p *p;
  s32 value;
  u32 busy;
  switch((u32)arg0->f2F98) {
  case 0:
-  fn_800180E4(arg0,sp8,arg0->f2F94);
-  obj=(Obj80439418 *)(void*)fn_8000D760(0x10);
-  if(obj) obj=(Obj80439418 *)fn_8037A0D0(obj,lbl_803B7618.s34,(s32)sp8,0);
+  GnkHbm_SetupFileNames(arg0,sp8,arg0->f2F94);
+  obj=(IzFile *)(void*)GnkNew(0x10);
+  if(obj) obj=(IzFile *)IzFile_ctor(obj,lbl_803B7618.s34,(s32)sp8,0);
   arg0->f2F9C=obj;
-  if(fn_8037A394(arg0->f2F9C)) {OSReport(lbl_803B7618.s48);arg0->f2F98=8;return;}
-  fn_8037A3D8(arg0->f2F9C);
+  if(IzFile_IsError(arg0->f2F9C)) {OSReport(lbl_803B7618.s48);arg0->f2F98=8;return;}
+  IzFile_Open(arg0->f2F9C);
   arg0->f2F98=1;
  case 1:
-  if(fn_8037A394(arg0->f2F9C)) {OSReport(lbl_803B7618.s62);arg0->f2F98=8;return;}
+  if(IzFile_IsError(arg0->f2F9C)) {OSReport(lbl_803B7618.s62);arg0->f2F98=8;return;}
   obj=arg0->f2F9C;
   p=(S80017DB8_p *)obj->f0;
   busy=p?p->f4&0x80000000:0;
   if(!busy) {
-   value=fn_8037A468(obj);
+   value=IzFile_GetSize(obj);
    arg0->f2FA0=value;
    if(!value) {OSReport(lbl_803B7618.s7C);arg0->f2F98=8;return;}
    arg0->f2F98=2;
  case 2:
-   value=fn_80010E2C(arg0->f2FA0,0);
+   value=GnkMainHeapAlloc(arg0->f2FA0,0);
    arg0->f2FA4=value;
    if(value) {
-    fn_8037A3FC(arg0->f2F9C,value,0,0);
+    IzFile_Read(arg0->f2F9C,value,0,0);
     arg0->f2F98=3;
  case 3:
-    if(fn_8037A394(arg0->f2F9C)) {OSReport(lbl_803B7618.s93);arg0->f2F98=8;return;}
+    if(IzFile_IsError(arg0->f2F9C)) {OSReport(lbl_803B7618.s93);arg0->f2F98=8;return;}
     obj=arg0->f2F9C;
     p=(S80017DB8_p *)obj->f0;
     busy=p?p->f4&0x80000000:0;
@@ -357,14 +357,14 @@ void fn_80017DB8(S80017D64 *arg0) {
   fn_80018A4C(arg0,arg0);
   fn_80019290(arg0,arg0->f2F84,arg0->f2F88);
   HBMCreate(arg0);
-  fn_80018AD0(arg0);
+  GnkHbm_CreateSound(arg0);
   break;
  }
 }
 
-void fn_800180E4(S80017D64 *arg0,char *arg1,s32 arg2);
+void GnkHbm_SetupFileNames(S80017D64 *arg0,char *arg1,s32 arg2);
 
-void fn_800180E4(S80017D64 *arg0,char *arg1,s32 arg2) {
+void GnkHbm_SetupFileNames(S80017D64 *arg0,char *arg1,s32 arg2) {
 char *strcpy(char *,const char *);
 s8 SCGetLanguage();
 extern Str803B7618 lbl_803B7618;
@@ -393,21 +393,21 @@ case 5: strcpy(arg1,lbl_803B7618.s169); break;
 }
 }
 
-void fn_800182E4(S80017D64 *arg0);
+void GnkHbm_Calc(S80017D64 *arg0);
 
-void fn_800182E4(S80017D64 *arg0) {
-    extern Obj803DFCB0 *lbl_8043B948[4]; extern Str803B7618 lbl_803B7618; extern s32 lbl_8043B210[24];
+void GnkHbm_Calc(S80017D64 *arg0) {
+    extern Obj803DFCB0 *gGnkPads[4]; extern Str803B7618 lbl_803B7618; extern s32 lbl_8043B210[24];
     extern s32 lbl_8056FCD8;
     extern s32 lbl_8056FCE0;
     
-    s32 fn_80019FEC(void); void fn_800189D0(S80017D64 *); void fn_80018B60(S80017D64 *); void fn_800192D8(S80017D64 *);
+    s32 WdcIsActive(void); void GnkHbm_Start(S80017D64 *); void GnkHbm_ReadController(S80017D64 *); void fn_800192D8(S80017D64 *);
     s32 fn_800BDBBC(void); void fn_800BDB70(void);
     s32 GetInstance__Q44nw4r3snd6detail9AxManagerFv(void); void SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(s32,s32,f32); void ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(s32,s32,s32);
     void GXSetTevKAlphaSel(s32,s32); void HBMDelete(void); void HBMDeleteSound(void); void HBMUpdateSound(void);
     s32 HBMCalc(void*); s32 HBMGetSelectBtnNum(void); s32 HBMIsReassignedControllers(void);
     u16 AXGetAuxAReturnVolume(void);u16 AXGetAuxBReturnVolume(void);u16 AXGetAuxCReturnVolume(void);
     void AXSetAuxAReturnVolume(u16);void AXSetAuxBReturnVolume(u16);void AXSetAuxCReturnVolume(u16);
-    void fn_8037F988(void*,s32,s32);u32 fn_8037F9A0(void*);
+    void IzPadClient_SetDPD(void*,s32,s32);u32 fn_8037F9A0(void*);
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -429,7 +429,7 @@ void fn_800182E4(S80017D64 *arg0) {
     S800182E4_temp_r3 *temp_r3;
 
     var_r30 = 0;
-    if (((s32) arg0->f2F68 == 0) && (fn_80019FEC() == 0) && (lbl_8043B948[0]->f50_w[0] & 0x100)) {
+    if (((s32) arg0->f2F68 == 0) && (WdcIsActive() == 0) && (gGnkPads[0]->f50_w[0] & 0x100)) {
         var_r30 = 1;
     }
     var_r3 = 0;
@@ -444,9 +444,9 @@ void fn_800182E4(S80017D64 *arg0) {
                 if (fn_800BDBBC() != 0) {
                     fn_800BDB70();
                 }
-                arg0->f2FB4 = ((f32(*)(s32))fn_80011F28)(0);
-                arg0->f2FB8 = (f32) fn_80011CF4(0);
-                arg0->f2FBC = (f32) fn_80011CF4(1);
+                arg0->f2FB4 = ((f32(*)(s32))GnkMsGetBGMVolume)(0);
+                arg0->f2FB8 = (f32) GnkMsGetVoiceVolume(0);
+                arg0->f2FBC = (f32) GnkMsGetVoiceVolume(1);
                 temp_r3 = (S800182E4_temp_r3 *)(void*)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
                 temp_r4 = temp_r3->f24;
                 temp_r0_2 = temp_r3->f28;
@@ -459,29 +459,29 @@ void fn_800182E4(S80017D64 *arg0) {
                 arg0->f2FC4 = AXGetAuxAReturnVolume();
                 arg0->f2FC6 = AXGetAuxBReturnVolume();
                 arg0->f2FC8 = AXGetAuxCReturnVolume();
-                fn_80011CE8(0, 0.0f);
-                fn_80011CE8(1, 0.0f);
+                GnkMsSetVoiceVolume(0, 0.0f);
+                GnkMsSetVoiceVolume(1, 0.0f);
                 SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0x1E, 0.0f);
                 ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0, 0x19);
                 ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),1, 0x19);
                 ClearEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBusi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),2, 0x19);
-                if (fn_80011EF0(0) != 0) {
+                if (GnkMsIsBGMPaused(0) != 0) {
                     arg0->f2FCC = 1;
                 } else {
-                    fn_80011ED4(0);
+                    GnkMsPauseBGM(0);
                     arg0->f2FCC = 0;
                 }
-                fn_80011CAC(0, 1);
-                fn_80011CAC(1, 1);
-                fn_80011F84(1);
-                arg0->f2FD0 = fn_8037F9A0(lbl_8043B948[0]);
+                GnkMsPauseVoice(0, 1);
+                GnkMsPauseVoice(1, 1);
+                GnkMsPauseAllSounds(1);
+                arg0->f2FD0 = fn_8037F9A0(gGnkPads[0]);
                 arg0->f2F6C = 1;
             case 1:                                 /* switch 1 */
-                fn_800189D0(arg0);
+                GnkHbm_Start(arg0);
                 var_r29 = 0;
-                var_r30_2 = lbl_8043B948;
+                var_r30_2 = gGnkPads;
                 do {
-                    fn_8037F988(*var_r30_2, 1, var_r29);
+                    IzPadClient_SetDPD(*var_r30_2, 1, var_r29);
                     var_r29 += 1;
                     var_r30_2++;
                 } while (var_r29 < 4);
@@ -489,7 +489,7 @@ void fn_800182E4(S80017D64 *arg0) {
                 arg0->f2F6C = 2;
             case 2:                                 /* switch 1 */
                 HBMUpdateSound();
-                fn_80018B60(arg0);
+                GnkHbm_ReadController(arg0);
                 if (HBMCalc(&arg0->f40) >= 0) {
                     OSReport(lbl_803B7618.s179, HBMGetSelectBtnNum());
                     OSReport(lbl_803B7618.s188, HBMIsReassignedControllers());
@@ -497,26 +497,26 @@ void fn_800182E4(S80017D64 *arg0) {
                     switch (temp_r3_2) {            /* switch 2; irregular */
                     case 0:                         /* switch 2 */
                         arg0->f2F68 = 0;
-                        fn_80011F1C(0, arg0->f2FB4);
-                        fn_80011CE8(0, arg0->f2FB8);
-                        fn_80011CE8(1, arg0->f2FBC);
+                        GnkMsSetBGMVolume(0, arg0->f2FB4);
+                        GnkMsSetVoiceVolume(0, arg0->f2FB8);
+                        GnkMsSetVoiceVolume(1, arg0->f2FBC);
                         temp_f31 = arg0->f2FC0;
                         SetMasterVolume__Q44nw4r3snd6detail9AxManagerFfi(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0, temp_f31);
                         AXSetAuxAReturnVolume(arg0->f2FC4);
                         AXSetAuxBReturnVolume(arg0->f2FC6);
                         AXSetAuxCReturnVolume(arg0->f2FC8);
                         if ((s32) arg0->f2FCC == 0) {
-                            fn_80011EB8(0);
+                            GnkMsResumeBGM(0);
                         }
                         arg0->f2FCC = 0;
-                        fn_80011CAC(0, 0);
-                        fn_80011CAC(1, 0);
-                        fn_80011F84(0);
+                        GnkMsPauseVoice(0, 0);
+                        GnkMsPauseVoice(1, 0);
+                        GnkMsPauseAllSounds(0);
                         var_r29_2 = 0;
-                        var_r30_3 = lbl_8043B948;
+                        var_r30_3 = gGnkPads;
                         do {
                             if (((u32) arg0->f2FD0 != 1U) || (var_r29_2 != 0)) {
-                                fn_8037F988(*var_r30_3, 0, var_r29_2);
+                                IzPadClient_SetDPD(*var_r30_3, 0, var_r29_2);
                             }
                             var_r29_2 += 1;
                             var_r30_3++;
@@ -540,14 +540,14 @@ void fn_800182E4(S80017D64 *arg0) {
 block_43:
                         HBMDelete();
                         HBMDeleteSound();
-                        fn_80010E90(arg0->f2FA8, 0);
-                        fn_80010E90(arg0->f2FAC, 0);
-                        fn_80010E90(arg0->f10, 0);
-                        fn_80010E90(arg0->f0, 0);
-                        fn_80010E90(arg0->f4, 0);
-                        fn_80010E90(arg0->f8, 0);
-                        fn_80010E90(arg0->fC, 0);
-                        fn_80010E90(arg0->f2FB0, 0);
+                        GnkMainHeapFree(arg0->f2FA8, 0);
+                        GnkMainHeapFree(arg0->f2FAC, 0);
+                        GnkMainHeapFree(arg0->f10, 0);
+                        GnkMainHeapFree(arg0->f0, 0);
+                        GnkMainHeapFree(arg0->f4, 0);
+                        GnkMainHeapFree(arg0->f8, 0);
+                        GnkMainHeapFree(arg0->fC, 0);
+                        GnkMainHeapFree(arg0->f2FB0, 0);
                         fn_800192D8(arg0);
                         return;
 
@@ -608,26 +608,26 @@ block_43:
     }
 }
 
-void fn_8001895C(S80017D64 *arg0);
+void GnkHbm_Draw(S80017D64 *arg0);
 
-void fn_8001895C(S80017D64 *arg0) {
-    M2C_UNK fn_80018F30();
+void GnkHbm_Draw(S80017D64 *arg0) {
+    M2C_UNK GnkHbm_SetupGX();
     void fn_8001906C(S80017D64 *, u8);
     M2C_UNK HBMDraw();
     if ((s32) arg0->f2F68 != 0) {
-        fn_80018F30();
+        GnkHbm_SetupGX();
         HBMDraw();
         return;
     }
     if (((s32) arg0->f2F90 != 0) && ((s32) arg0->f2F74 != 0) && ((s32) arg0->f2F70 != 0)) {
-        fn_80018F30();
+        GnkHbm_SetupGX();
         fn_8001906C(arg0, arg0->f2F80);
     }
 }
 
-void fn_800189D0(S80017D64 *arg0);
+void GnkHbm_Start(S80017D64 *arg0);
 
-void fn_800189D0(S80017D64 *arg0) {
+void GnkHbm_Start(S80017D64 *arg0) {
     void fn_80018B24(S80017D64 *);
     M2C_UNK fn_80019290(S80017D64 *, s32, s32);
     M2C_UNK HBMInit();
@@ -649,7 +649,7 @@ void fn_800189D0(S80017D64 *arg0) {
 void fn_80018A4C(S80017D64 *arg0, S80017D64 *arg1);
 
 void fn_80018A4C(S80017D64 *arg0,S80017D64 *arg1) {
-    s32 fn_80010E2C(s32, s32);
+    s32 GnkMainHeapAlloc(s32, s32);
     s32 fn_80018AC8(void);
 
     arg1->f14 = fn_80018AC8;
@@ -658,7 +658,7 @@ void fn_80018A4C(S80017D64 *arg0,S80017D64 *arg1) {
     arg1->f34 = 1.0f;
     arg1->f38 = 1.0f;
     arg1->f30 = 1.0f;
-    arg1->f10 = fn_80010E2C(0x80000, 0);
+    arg1->f10 = GnkMainHeapAlloc(0x80000, 0);
     arg1->f2C = 0x80000;
     arg1->f3C = 0;
     arg1->f24 = 0;
@@ -670,14 +670,14 @@ s32 fn_80018AC8(void) {
     return 0;
 }
 
-void fn_80018AD0(S80017D64 *arg0);
+void GnkHbm_CreateSound(S80017D64 *arg0);
 
-void fn_80018AD0(S80017D64 *arg0) {
-    s32 fn_80010E2C(s32, s32);
+void GnkHbm_CreateSound(S80017D64 *arg0) {
+    s32 GnkMainHeapAlloc(s32, s32);
     M2C_UNK HBMCreateSound(s32, s32, s32);
     s32 size = 0x18700;
 
-    arg0->f2FA8 = fn_80010E2C(size, 0);
+    arg0->f2FA8 = GnkMainHeapAlloc(size, 0);
     HBMCreateSound(arg0->f2FAC, arg0->f2FA8, size);
 }
 
@@ -730,7 +730,7 @@ typedef struct V_fn_80018B60_p1_i_0x10__f40 {
     f32 f6C;
     f32 f70;
 } V_fn_80018B60_p1_i_0x10__f40;
-void fn_80018B60(S80017D64 *arg0) {
+void GnkHbm_ReadController(S80017D64 *arg0) {
     s32 WPADProbe(s32, s32 *);
     s32 KPADRead(s32, void *, s32);
     s32 fn_80018DA0(s32, S80018CE8 *);
@@ -855,9 +855,9 @@ s32 fn_80018DA0(s32 arg0,S80018CE8 *arg1) {
  return 1;
 }
 
-M2C_UNK fn_80018F30(void);
+M2C_UNK GnkHbm_SetupGX(void);
 
-M2C_UNK fn_80018F30(void) {
+M2C_UNK GnkHbm_SetupGX(void) {
 M2C_UNK GXSetVtxDesc(s32,s32);
 M2C_UNK GXSetVtxAttrFmt(s32,s32,s32,s32,s32);
 M2C_UNK GXSetTevSwapMode(s32,s32,s32);
@@ -1010,7 +1010,7 @@ void fn_80019320(S80019320 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_80019FEC(void);
+s32 WdcIsActive(void);
 
 
 static f32 fn_80059F90(f32 arg0) {

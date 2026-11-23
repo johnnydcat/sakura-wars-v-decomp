@@ -64,7 +64,7 @@ M2C_UNK fn_801C19C8(void *, s32);
 void * fn_80145C70(Obj80401228 *arg0, s32 arg1);
 void *lbl_80401228[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80145C70, (void *)0x00000000 };
 
-extern s32 lbl_8056FFBC;
+extern s32 gSlgWork;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -72,9 +72,9 @@ void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s32 variant) {
     Obj803EC3F8_entry *entry;
@@ -95,7 +95,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s
     return entry->f4;
 }
 
-s32 fn_80142D30(void *arg0, s16 arg1, s32 arg2);
+s32 SlgGrid_GetCellIndex(void *arg0, s16 arg1, s32 arg2);
 
 void fn_80145C34(Obj80401228 *arg0, s32 arg1) {
 
@@ -112,19 +112,19 @@ void fn_80145C34(Obj80401228 *arg0, s32 arg1) {
 
 void *fn_80145C70(Obj80401228 *arg0, s32 arg1) {
     M2C_UNK fn_80145CF0(Obj80401228 *);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_80401228;
         fn_80145CF0(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -132,7 +132,7 @@ void *fn_80145C70(Obj80401228 *arg0, s32 arg1) {
 
 M2C_UNK fn_80145CF0(Obj80401228 *arg0);
 M2C_UNK fn_80145CF0(Obj80401228 *arg0) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     PathNode_80145C34 *next;
     PathNode_80145C34 *e;
 
@@ -140,7 +140,7 @@ M2C_UNK fn_80145CF0(Obj80401228 *arg0) {
     while (e != NULL) {
         next = e->f8;
         if (e != NULL) {
-            fn_8000D810(e);
+            GnkDelete(e);
         }
         e = next;
     }
@@ -150,11 +150,11 @@ M2C_UNK fn_80145CF0(Obj80401228 *arg0) {
 
 /* PathNode_80145C34: a 12-byte node of the point list Obj80401228.f14 (head) .. f18 (tail): a cell position and the links */
 s32 fn_80145D54(Obj80401228 *arg0, s16 arg1, s16 arg2) {
-    M2C_UNK fn_8000D760(s32);
+    M2C_UNK GnkNew(s32);
     PathNode_80145C34 *temp_r3;
     PathNode_80145C34 *temp_r4;
 
-    temp_r3 = (void *) fn_8000D760(0xC);
+    temp_r3 = (void *) GnkNew(0xC);
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -230,8 +230,8 @@ void fn_80145E5C(Obj80401228 *arg0) {
 }
 
 static inline u8 *GetMapCell80145F0C(S_GetMapCell80145F0C_80145C34 *map, s16 x, s16 y) {
-    s32 fn_80142D30(void *, s16, s32);
-    s32 n = fn_80142D30(map, x, y);
+    s32 SlgGrid_GetCellIndex(void *, s16, s32);
+    s32 n = SlgGrid_GetCellIndex(map, x, y);
     if (n < 0 || n >= map->f48) return 0;
     return map->f4C + n * 16;
 }
@@ -323,7 +323,7 @@ M2C_UNK fn_80146250(Obj80401228 *arg0, void *arg1) {
         struct Link *prev;
         struct Link *next;
     } *n = arg1;
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (n->prev != NULL) {
         n->prev->next = n->next;
@@ -335,6 +335,6 @@ M2C_UNK fn_80146250(Obj80401228 *arg0, void *arg1) {
     } else {
         arg0->f18 = n->prev;
     }
-    fn_8000D810(n);
+    GnkDelete(n);
 }
 

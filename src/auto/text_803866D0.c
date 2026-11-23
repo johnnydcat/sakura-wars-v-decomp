@@ -1,7 +1,7 @@
 /* Functions from 0x803866D0 to 0x80387FCC, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803866D0: first parameter of fn_803866D0, fn_80386730 */
+/* S803866D0: first parameter of fn_803866D0, IzGxSetViewportScissor */
 #define S803866D0_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -80,7 +80,7 @@ void fn_803866D0(S803866D0 *arg0) {
     arg0->f14 = sp8[5];
 }
 
-void fn_80386730(S803866D0 *arg0) {
+void IzGxSetViewportScissor(S803866D0 *arg0) {
     M2C_UNK __cvt_fp2unsigned();
     M2C_UNK GXSetViewport(f32, f32, f32, f32, f32, f32);
     M2C_UNK GXSetScissor(s32, s32, s32, s32);
@@ -118,7 +118,7 @@ void fn_80386934(u8 *arg0, Tex6D80 *arg1) {
     }
 }
 
-void fn_803869B0(s32 arg0, s32 arg1) {
+void IzGxSetOrtho(s32 arg0, s32 arg1) {
     M2C_UNK GXSetProjection(u8 *, M2C_UNK);
     M2C_UNK C_MTXOrtho(u8 *, f32, f32, f32, f32, f32, f32);
 
@@ -128,7 +128,7 @@ void fn_803869B0(s32 arg0, s32 arg1) {
     GXSetProjection(sp8, 1);
 }
 
-void fn_80386A20(const Color4f *arg0) {
+void IzGxSetMatColor(const Color4f *arg0) {
     void GXSetChanMatColor(s32, Color4b);
 
     Color4b sp8;
@@ -145,7 +145,7 @@ void fn_80386A20(const Color4f *arg0) {
 void fn_80386AB4(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
 #pragma dont_inline on
 
-    fn_80386A20(arg0);
+    IzGxSetMatColor(arg0);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xD, 1);
@@ -177,7 +177,7 @@ void fn_80386AB4(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
 
 void fn_80386C4C(Color4f *arg0, f32 x, f32 y, s32 width, s32 height) {
 
-    fn_80386A20(arg0);
+    IzGxSetMatColor(arg0);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
@@ -212,7 +212,7 @@ M2C_UNK GXSetTevColorIn(s32,s32,s32,s32,s32); M2C_UNK GXSetTevAlphaIn(s32,s32,s3
 M2C_UNK GXSetTevSwapMode(s32,s32,s32); void GXSetAlphaCompare(s32,s32,s32,s32,s32); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); M2C_UNK GXSetNumTevStages(u8);
 M2C_UNK GXSetBlendMode(s32,s32,s32,s32); void GXSetZMode(s32,s32,s32); void GXSetZCompLoc(s32); M2C_UNK GXSetDither(s32); M2C_UNK GXGetDither(u32*);
 int GXLoadPosMtxImm(); int GXSetCurrentMtx(); M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32); M2C_UNK PSMTXIdentity(f32*);
-M2C_UNK fn_803864E0(); M2C_UNK fn_80386590(Color4f*); s32 fn_80392878(s32);
+M2C_UNK IzGxSetCopyClear(); M2C_UNK fn_80386590(Color4f*); s32 fn_80392878(s32);
 extern const u8 lbl_803DAFB8[];
 extern s32 lbl_8056FAD8;
 extern s32 lbl_8056FAE4;
@@ -288,7 +288,7 @@ extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
     view[3] = savedView[3];
     view[4] = savedView[4];
     view[5] = savedView[5];
-    fn_803864E0(&lbl_80439B78);
+    IzGxSetCopyClear(&lbl_80439B78);
     GXSetNumTexGens(1);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
@@ -328,8 +328,8 @@ zero=0.0f;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
         view[2] *= 2.0f;
         view[3] *= 2.0f;
     }
-    fn_80386730((S803866D0 *)view);
-    fn_803869B0((s32) view[2], (s32) view[3]);
+    IzGxSetViewportScissor((S803866D0 *)view);
+    IzGxSetOrtho((s32) view[2], (s32) view[3]);
     GXSetTevColorIn(0, 0xF, 8, 0xA, 0xF);
     GXSetTevColorOp(0, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(0, 7, 4, 5, 7);
@@ -382,8 +382,8 @@ zero=0.0f;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
             view[2] *= 2.0f;
             view[3] *= 2.0f;
         }
-        fn_80386730((S803866D0 *)view);
-        fn_803869B0((s32) view[2], (s32) view[3]);
+        IzGxSetViewportScissor((S803866D0 *)view);
+        IzGxSetOrtho((s32) view[2], (s32) view[3]);
         render=&lbl_8056E500;
         temp_r31 = __cvt_fp2unsigned(render->f8);
         temp_r3 = __cvt_fp2unsigned(render->fC);
@@ -421,8 +421,8 @@ zero=0.0f;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
             view[2] *= 2.0f;
             view[3] *= 2.0f;
         }
-        fn_80386730((S803866D0 *)view);
-        fn_803869B0((s32) view[2], (s32) view[3]);
+        IzGxSetViewportScissor((S803866D0 *)view);
+        IzGxSetOrtho((s32) view[2], (s32) view[3]);
         GXLoadTexObj(tex2,0);
         var_f30 = 0.0f;
         temp_f29 = 1.0f;
@@ -480,8 +480,8 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
                 view[2] *= 2.0f;
                 view[3] *= 2.0f;
             }
-            fn_80386730((S803866D0 *)view);
-            fn_803869B0((s32) view[2], (s32) view[3]);
+            IzGxSetViewportScissor((S803866D0 *)view);
+            IzGxSetOrtho((s32) view[2], (s32) view[3]);
             GXSetTevColorIn(0, 0xF, 8, 0xA, 0xF);
             GXSetTevColorOp(0, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(0, 7, 6, 5, 7);
@@ -502,9 +502,9 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     view[3] = savedView[3];
     view[4] = savedView[4];
     view[5] = savedView[5];
-    fn_80386730((S803866D0 *)view);
-    fn_803869B0((s32) view[2], (s32) view[3]);
-    fn_803864E0(&savedColor);
+    IzGxSetViewportScissor((S803866D0 *)view);
+    IzGxSetOrtho((s32) view[2], (s32) view[3]);
+    IzGxSetCopyClear(&savedColor);
     GXSetTevColorIn(0, 0xF, 8, 0xA, 0xF);
     GXSetTevColorOp(0, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(0, 7, 6, 5, 7);
@@ -556,19 +556,19 @@ void fn_80387F7C(void) {
 }
 
 void fn_80387F80(M2C_UNK arg0) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    fn_8039EBF0(arg0, 0x50);
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    IzStdMemZero(arg0, 0x50);
 }
 
 s32 fn_80387F88(S80387F88 *arg0, s32 arg1) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    void fn_8039EBFC();
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    void IzStdMemcpy();
 
     arg0->f50 = 0;
     if (arg1 != 0) {
-        fn_8039EBFC(arg0, arg1, 0x50);
+        IzStdMemcpy(arg0, arg1, 0x50);
     } else {
-        fn_8039EBF0((M2C_UNK) arg0, 0x50);
+        IzStdMemZero((M2C_UNK) arg0, 0x50);
     }
     return 1;
 }
@@ -577,12 +577,12 @@ s32 fn_80392878(s32 arg0);
 
 s32 fn_80398648(void);
 
-M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
+M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 const u8 lbl_803DAFB8[0x10] = { 0x3F, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00 };
 

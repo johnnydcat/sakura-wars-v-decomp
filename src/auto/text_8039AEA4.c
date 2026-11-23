@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/S8038F81C.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8039AFEC: first parameter of fn_8039AFEC, fn_8039B0F0 (merged: same object) */
+/* S8039AFEC: first parameter of IzChunk_Relocate, IzChunk_RelocateTo (merged: same object) */
 #define S8039AFEC_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -42,9 +42,9 @@ extern T_lbl_8056E558 lbl_8056E558;
 
 
 
-void fn_8039AE10(f32 *arg0, const u32 *arg1);
+void IzU32ToF32Ptr(f32 *arg0, const u32 *arg1);
 
-void fn_8039AEA4(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
+void IzChunk_ApplyPof0(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
     u32 base;
     u64 address;
@@ -82,11 +82,11 @@ void fn_8039AEA4(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     }
 }
 
-void fn_8039AFEC(S8039AFEC *arg0, s32 arg1) {
-    void fn_80382D68(s32, s32);
-    void fn_8039AEA4(S8039AFEC *, u8 *, s32, s64, s32);
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(S8038F81C *);
+void IzChunk_Relocate(S8039AFEC *arg0, s32 arg1) {
+    void HyReportError(s32, s32);
+    void IzChunk_ApplyPof0(S8039AFEC *, u8 *, s32, s64, s32);
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(S8038F81C *);
     u32 a;
     u32 b;
     S8038F81C *p;
@@ -98,25 +98,25 @@ void fn_8039AFEC(S8039AFEC *arg0, s32 arg1) {
         b = arg0->f8;
         p = (S8038F81C *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
                     + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
-        if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {
-            q = (u32 *) fn_8039B1D8(p);
+        if (p != NULL && IzChunk_GetMagic((s32 *) p) == 0x504F4630) {
+            q = (u32 *) IzChunk_GetData(p);
             c = *q;
-            fn_8039AEA4(arg0, (u8 *) (q + 1), ((c >> 24) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000))) - 4, 0, arg1);
+            IzChunk_ApplyPof0(arg0, (u8 *) (q + 1), ((c >> 24) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000))) - 4, 0, arg1);
             arg0->fC |= 0x100;
         } else {
-            fn_80382D68(2, 0x1D);
+            HyReportError(2, 0x1D);
         }
     } else {
-        fn_80382D68(1, 0x1E);
+        HyReportError(1, 0x1E);
     }
 }
 
 
-void fn_8039B0F0(S8039AFEC *arg0, s64 arg1, s32 arg2) {
-    void fn_80382D68(s32, s32);
-    void fn_8039AEA4(S8039AFEC *, u8 *, s32, s64, s32);
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(S8038F81C *);
+void IzChunk_RelocateTo(S8039AFEC *arg0, s64 arg1, s32 arg2) {
+    void HyReportError(s32, s32);
+    void IzChunk_ApplyPof0(S8039AFEC *, u8 *, s32, s64, s32);
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(S8038F81C *);
     u32 a;
     u32 b;
     S8038F81C *p;
@@ -127,26 +127,26 @@ void fn_8039B0F0(S8039AFEC *arg0, s64 arg1, s32 arg2) {
         b = arg0->f8;
         p = (S8038F81C *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
                     + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
-        if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {
-            q = (s32 *) fn_8039B1D8(p);
-            fn_8039AEA4(arg0, (u8 *) (q + 1), *q - 4, arg1 - (u32) arg0, arg2);
+        if (p != NULL && IzChunk_GetMagic((s32 *) p) == 0x504F4630) {
+            q = (s32 *) IzChunk_GetData(p);
+            IzChunk_ApplyPof0(arg0, (u8 *) (q + 1), *q - 4, arg1 - (u32) arg0, arg2);
         } else {
-            fn_80382D68(2, 0x1D);
+            HyReportError(2, 0x1D);
         }
     } else {
-        fn_80382D68(1, 0x1F);
+        HyReportError(1, 0x1F);
     }
 }
 
-s32 fn_8039B1D0(s32 *arg0);
+s32 IzChunk_GetMagic(s32 *arg0);
 
-s32 fn_8039B1D0(s32 *arg0) {
+s32 IzChunk_GetMagic(s32 *arg0) {
     return *arg0;
 }
 
-u8 * fn_8039B1D8(S8038F81C *arg0);
+u8 * IzChunk_GetData(S8038F81C *arg0);
 
-u8 *fn_8039B1D8(S8038F81C *arg0) {
+u8 *IzChunk_GetData(S8038F81C *arg0) {
     s32 sp8 = ((s32)arg0->f8);
 
     return (u8 *)arg0 + __lwbrx(&sp8, 0);
@@ -160,7 +160,7 @@ void fn_8039B1F8(void) {
 typedef struct SakensB0_8039AEA4 { u8 p0[0x5C]; s32 f5C; u8 p60[0x50]; s32 fB0; u8 pB4[0x34C]; } SakensB0_8039AEA4; /* lbl_8056E020 */
 typedef struct SakensB2_8039AEA4 { u8 p0[0xC]; u32 fC; u8 p10[0x50]; } SakensB2_8039AEA4;
 typedef struct SakensB4_8039AEA4 { u8 p0[0x38]; u32 f38; u8 p3C[0x24]; } SakensB4_8039AEA4;
-/* fn_8039B1FC's buffers; their game labels (lbl_8056E020...) are linker aliases (ldscript.tpl): functions below
+/* IzRState_Init's buffers; their game labels (lbl_8056E020...) are linker aliases (ldscript.tpl): functions below
    that use the labels address them as separate externs */
 u8 sakens_8039B1FC_b6[0x378];
 u8 sakens_8039B1FC_b5[0xC0];
@@ -170,93 +170,93 @@ SakensB2_8039AEA4 sakens_8039B1FC_b2;
 u8 sakens_8039B1FC_b1[0x80];
 SakensB0_8039AEA4 sakens_8039B1FC_b0;
 
-M2C_UNK fn_8039B1FC(void) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    void fn_8039CDAC(void);
-    void fn_8039C85C(void);
+M2C_UNK IzRState_Init(void) {
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    void IzRState_InitDefaults(void);
+    void IzView_Init(void);
     void fn_8039B5E8(void);
     void fn_8039BF98(void);
-    void fn_8039B950(void);
+    void IzLight_Init(void);
 
-    fn_8039EBF0((M2C_UNK) &sakens_8039B1FC_b0, 0x400);
-    fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b1, 0x80);
-    fn_8039EBF0((M2C_UNK) &sakens_8039B1FC_b2, 0x60);
-    fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b3, 0x54);
-    fn_8039EBF0((M2C_UNK) &sakens_8039B1FC_b4, 0x60);
-    fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b5, 0xC0);
-    fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b6, 0x378);
-    fn_8039CDAC();
-    fn_8039C85C();
+    IzStdMemZero((M2C_UNK) &sakens_8039B1FC_b0, 0x400);
+    IzStdMemZero((M2C_UNK) sakens_8039B1FC_b1, 0x80);
+    IzStdMemZero((M2C_UNK) &sakens_8039B1FC_b2, 0x60);
+    IzStdMemZero((M2C_UNK) sakens_8039B1FC_b3, 0x54);
+    IzStdMemZero((M2C_UNK) &sakens_8039B1FC_b4, 0x60);
+    IzStdMemZero((M2C_UNK) sakens_8039B1FC_b5, 0xC0);
+    IzStdMemZero((M2C_UNK) sakens_8039B1FC_b6, 0x378);
+    IzRState_InitDefaults();
+    IzView_Init();
     fn_8039B5E8();
     fn_8039BF98();
-    fn_8039B950();
+    IzLight_Init();
 }
 
 void fn_8039B290(void) {
-    void fn_8039BA48();
+    void IzLight_Invalidate();
     void fn_8039BFA0();
     void fn_8039B5FC();
     void fn_8039CEBC();
 
-    fn_8039BA48();
+    IzLight_Invalidate();
     fn_8039BFA0();
     fn_8039B5FC();
     fn_8039CEBC();
     fn_8039CEBC();
 }
 
-void fn_8039B2C0(void) {
+void IzRState_ClearValid(void) {
     extern s32 lbl_8056E020[];
     lbl_8056E020[0] = 0;
 }
 
-M2C_UNK fn_8039B2D0(M2C_UNK arg0) {
+M2C_UNK IzRState_Invalidate(M2C_UNK arg0) {
     extern s32 lbl_8056E020[];
     lbl_8056E020[0] &= ~arg0;
 }
 
-void fn_8039B2E4(s32 arg0) {
+void IzRState_SetValid(s32 arg0) {
     extern s32 lbl_8056E020[];
     lbl_8056E020[0] |= arg0;
 }
 
-s32 fn_8039B2F8(s32 arg0) {
+s32 IzRState_IsValid(s32 arg0) {
     extern s32 lbl_8056E020[];
     return (lbl_8056E020[0] & arg0) != 0;
 }
 
-void fn_8039B314(void *arg0, s32 arg1, s32 arg2) {
+void IzRState_Upload(void *arg0, s32 arg1, s32 arg2) {
 
 }
 
 typedef void Ret8039BBA8;
-Ret8039BBA8 fn_8039BBA8(void *);
+Ret8039BBA8 IzLight_Update(void *);
 
-M2C_UNK fn_8039B318(void) {
+M2C_UNK IzRState_Flush(void) {
 
     SakensB0_8039AEA4 *state = &sakens_8039B1FC_b0;
     if (state->fB0 != 0) {
-        fn_8039BBA8(state);
+        IzLight_Update(state);
     }
-    if (fn_8039B2F8(0x10) == 0) {
-        fn_8039B2E4(0x10);
-        fn_8039B314(sakens_8039B1FC_b6, 0x38, 0x40);
+    if (IzRState_IsValid(0x10) == 0) {
+        IzRState_SetValid(0x10);
+        IzRState_Upload(sakens_8039B1FC_b6, 0x38, 0x40);
     }
-    if (fn_8039B2F8(1) == 0) {
-        fn_8039B2E4(1);
-        fn_8039B314(&sakens_8039B1FC_b2, 6, 0x20);
+    if (IzRState_IsValid(1) == 0) {
+        IzRState_SetValid(1);
+        IzRState_Upload(&sakens_8039B1FC_b2, 6, 0x20);
     }
-    if (fn_8039B2F8(2) == 0) {
-        fn_8039B2E4(2);
-        fn_8039B314(sakens_8039B1FC_b3, 6, 0x26);
+    if (IzRState_IsValid(2) == 0) {
+        IzRState_SetValid(2);
+        IzRState_Upload(sakens_8039B1FC_b3, 6, 0x26);
     }
-    if (fn_8039B2F8(4) == 0) {
-        fn_8039B2E4(4);
-        fn_8039B314(&sakens_8039B1FC_b4, 6, 0x2D);
+    if (IzRState_IsValid(4) == 0) {
+        IzRState_SetValid(4);
+        IzRState_Upload(&sakens_8039B1FC_b4, 6, 0x2D);
     }
-    if (fn_8039B2F8(8) == 0) {
-        fn_8039B2E4(8);
-        fn_8039B314(sakens_8039B1FC_b5, 0xC, 0x34);
+    if (IzRState_IsValid(8) == 0) {
+        IzRState_SetValid(8);
+        IzRState_Upload(sakens_8039B1FC_b5, 0xC, 0x34);
     }
 }
 
@@ -350,29 +350,29 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
 void fn_8039B5E8(void);
 
 void fn_8039B5E8(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern s32 lbl_80570BB8;
     extern s32 lbl_80570BBC;
 
     lbl_80570BB8 = 0;
     lbl_80570BBC = 0;
-    fn_8039B2D0(4);
+    IzRState_Invalidate(4);
 }
 
 void fn_8039B5FC(void);
 
 void fn_8039B5FC(void) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern s32 lbl_80570BB8;
     extern s32 lbl_80570BBC;
 
     lbl_80570BB8 = 0;
     lbl_80570BBC = 0;
-    fn_8039B2D0(4);
+    IzRState_Invalidate(4);
 }
 
 void fn_8039B610(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern T_lbl_8056E558 lbl_8056E558;
     T_lbl_8056E4A0 *q = &lbl_8056E4A0;
@@ -381,15 +381,15 @@ void fn_8039B610(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         r->f38 = arg1;
         q->fC |= 1;
-        fn_8039B2D0(4);
+        IzRState_Invalidate(4);
     } else {
         q->fC &= ~1;
     }
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039B674(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern T_lbl_8056E558 lbl_8056E558;
     T_lbl_8056E4A0 *q = &lbl_8056E4A0;
@@ -398,15 +398,15 @@ void fn_8039B674(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         q->fC |= 2;
         r->f28 = arg1;
-        fn_8039B2D0(4);
+        IzRState_Invalidate(4);
     } else {
         q->fC &= ~2;
     }
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039B6E0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern T_lbl_8056E558 lbl_8056E558;
     T_lbl_8056E4A0 *q = &lbl_8056E4A0;
@@ -415,15 +415,15 @@ void fn_8039B6E0(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         r->f3C = arg1;
         q->fC |= 4;
-        fn_8039B2D0(4);
+        IzRState_Invalidate(4);
     } else {
         q->fC &= ~4;
     }
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039B744(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern s32 lbl_8056E020[];
     extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern T_lbl_8056E558 lbl_8056E558;
@@ -438,15 +438,15 @@ void fn_8039B744(s32 arg0, s32 arg1) {
         if (arg1 == 0) {
             p[0x2C / 4] = 1;
         }
-        fn_8039B2D0(4);
+        IzRState_Invalidate(4);
     } else {
         q->fC &= ~0x10;
     }
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039B7C8(s32 arg0, u32 arg1) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     f64 pow(f64, f64);
     extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern T_lbl_8056E558 lbl_8056E558;
@@ -464,53 +464,53 @@ void fn_8039B7C8(s32 arg0, u32 arg1) {
         v = ((v & 0x3333) << 2) | ((v & 0xCCCC) >> 2);
         v = ((v & 0x0F0F) << 4) | ((v & 0xF0F0) >> 4);
         v = ((v << 8) & 0xFF00) | ((v >> 8) & 0xFF);
-        fn_8039AE10(&f, &arg1);
+        IzU32ToF32Ptr(&f, &arg1);
         res = pow(lbl_80575A60, lbl_80575A58 / f);
         r->f18 = v;
         q->fC |= 0x40;
         r->f1C = res;
-        fn_8039B2D0(4);
+        IzRState_Invalidate(4);
     } else {
         q->fC &= ~0x40;
     }
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
-void fn_8039B8B4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+void IzColorMod_SetFlags(s32 arg0, s32 arg1) {
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern T_lbl_8056E4A0 lbl_8056E4A0;
 
     lbl_8056E4A0.f3C = arg1 | (lbl_8056E4A0.f3C & arg0);
-    fn_8039B2D0(1);
+    IzRState_Invalidate(1);
 }
 
 void fn_8039B8D4(f32 farg0, f32 farg1) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern T_lbl_8056E558 lbl_8056E558;
 
     lbl_8056E558.f30 = farg0;
     lbl_8056E558.f34 = farg1;
-    fn_8039B2D0(4);
+    IzRState_Invalidate(4);
 }
 
 void fn_8039B8EC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
     extern T_lbl_8056E558 lbl_8056E558;
 
     lbl_8056E558.f40 = farg0;
     lbl_8056E558.f44 = farg1;
     lbl_8056E558.f48 = farg2;
     lbl_8056E558.f4C = farg3;
-    fn_8039B2D0(4);
+    IzRState_Invalidate(4);
 }
 
 void fn_8039B90C(s32 arg0) {
-    M2C_UNK fn_8039B2D0(M2C_UNK);
-    void fn_803A1010();
+    M2C_UNK IzRState_Invalidate(M2C_UNK);
+    void IzVec_Copy();
     extern T_lbl_8056E558 lbl_8056E558;
 
-    fn_803A1010(((u8 *)&lbl_8056E558) + 0x50, arg0);
-    fn_8039B2D0(4);
+    IzVec_Copy(((u8 *)&lbl_8056E558) + 0x50, arg0);
+    IzRState_Invalidate(4);
 }
 
 void fn_8039B944(s32 arg0, s32 arg1) {
@@ -520,28 +520,28 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     lbl_80570BBC = arg1;
 }
 
-void fn_8039B950(void);
+void IzLight_Init(void);
 
-void fn_8039BA48(void);
+void IzLight_Invalidate(void);
 
 void fn_8039BF98(void);
 
 void fn_8039BFA0(void);
 
-void fn_8039C85C(void);
+void IzView_Init(void);
 
-void fn_8039CDAC(void);
+void IzRState_InitDefaults(void);
 
 void fn_8039CEBC(void);
 
-M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
+M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
-void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1);
+void IzVec_Copy(M2C_UNK arg0, M2C_UNK arg1);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 const f32 lbl_80575A58 = 1.0f;
 const f64 lbl_80575A60 = 0.003921568859368563;

@@ -158,7 +158,7 @@ extern "C" void *__dt__Q54nw4r3snd6detail10StrmPlayer18StrmHeaderLoadTaskFv(void
 	{
 		__dt__Q44nw4r3snd6detail4TaskFv(p, 0);
 		if (flag > 0)
-			fn_8000D810(p);
+			GnkDelete(p);
 	}
 	return p;
 }
@@ -170,7 +170,7 @@ extern "C" void *__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(void *
 	{
 		__dt__Q44nw4r3snd6detail4TaskFv(p, 0);
 		if (flag > 0)
-			fn_8000D810(p);
+			GnkDelete(p);
 	}
 	return p;
 }
@@ -191,7 +191,7 @@ extern "C" void *__dt__Q44nw4r3snd6detail10StrmPlayerFv(void *p, int flag)
 		if (&self->headerTaskVtable)
 			__dt__Q44nw4r3snd6detail4TaskFv(&self->headerTaskVtable, 0);
 		if (flag > 0)
-			fn_8000D810(p);
+			GnkDelete(p);
 	}
 	return p;
 }

@@ -63,8 +63,8 @@ inline void EnvGenerator::SetSustain(int sustain) { SetSustain__Q44nw4r3snd6deta
 inline void EnvGenerator::SetRelease(int release) { SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(this, release); }
 }}} // namespace nw4r::snd::detail
 
-extern "C" void fn_8000D810(void *); /* the game's operator delete */
-inline void operator delete(void *p) { fn_8000D810(p); }
+extern "C" void GnkDelete(void *); /* the game's operator delete */
+inline void operator delete(void *p) { GnkDelete(p); }
 
 /*******************************************************************************
  * functions

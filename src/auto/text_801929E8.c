@@ -1,6 +1,6 @@
 /* Functions from 0x801929E8 to 0x80192BB8, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj804057D8.h"
+#include "cls/SlgUnitStateDamage.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 /* S_fn_80197728_801929E8: first parameter of fn_80197728 */
@@ -13,66 +13,66 @@ typedef struct S_fn_80197728_801929E8 { S_fn_80197728_801929E8_MEMBERS } S_fn_80
 #include "cls/S801C0370.h"
 /* pointee structs (pointer analysis, s58) */
 
-M2C_UNK fn_801B1148(s32, s32, s32, s32);
+M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
 
-M2C_UNK fn_803ABC68();
+M2C_UNK IzTask_Phase2Pre();
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
-s32 fn_801B3688(const void *, s32);
+s32 SlgUnit_IsAbkFinished(const void *, s32);
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 
-M2C_UNK fn_801BE2D0();
-M2C_UNK fn_801BE340();
+M2C_UNK SlgUnitStateBase_Kill();
+M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    fn_801B3A84((s32) arg0, arg1);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
+    SlgUnit_DeleteAbk((s32) arg0, arg1);
 }
 
-void fn_801BE33C();
+void SlgUnitStateBase_Phase3Pre();
 
 void fn_801BE378(void *arg0);
 
-M2C_UNK fn_801BE204();
+M2C_UNK SlgUnitStateBase_ctor();
 
-void *fn_801929E8(Obj804057D8 *arg0) {
-    M2C_UNK fn_801BE204();
-    extern void *lbl_804057D8[];
-    fn_801BE204();
-    arg0->f10 = ((u8 *)lbl_804057D8);
-    arg0->f34 = &lbl_804057D8[0xE];
+void *SlgUnitStateDamage_ctor(SlgUnitStateDamage *arg0) {
+    M2C_UNK SlgUnitStateBase_ctor();
+    extern void *SlgUnitStateDamage_vtbl[];
+    SlgUnitStateBase_ctor();
+    arg0->f10 = ((u8 *)SlgUnitStateDamage_vtbl);
+    arg0->f34 = &SlgUnitStateDamage_vtbl[0xE];
     arg0->f0 = 0x474D4144;
     return arg0;
 }
 
-void fn_80192A38(Obj804057D8 *arg0) {
+void SlgUnitStateDamage_Kill(SlgUnitStateDamage *arg0) {
     Actor_fn_801B3A84(arg0->f4C, 3);
-    fn_801BE2D0(arg0);
+    SlgUnitStateBase_Kill(arg0);
 }
 
 void fn_80192A74(void) {
 
 }
 
-void fn_80192A78(Obj804057D8 *arg0) {
-    M2C_UNK fn_803ABC60();
+void SlgUnitStateDamage_Phase1Pre(SlgUnitStateDamage *arg0) {
+    M2C_UNK IzTask_Phase1Pre();
     void fn_801C02F0(void *, s32);
     void fn_801C0370(void *);
-    M2C_UNK fn_801B3A84(s32, s32);
-    s32 fn_801B3688();
+    M2C_UNK SlgUnit_DeleteAbk(s32, s32);
+    s32 SlgUnit_IsAbkFinished();
     void fn_801BE378(void *arg0);
     
     u32 flags;
 
-    fn_803ABC60(arg0);
+    IzTask_Phase1Pre(arg0);
     if (!(arg0->f48 & 3)) {
         if (arg0->f58 == 0) {
-            fn_801B1148((s32)arg0->f4C, 3, 0, -1);
+            SlgUnit_CheckMdlNumber((s32)arg0->f4C, 3, 0, -1);
             fn_801C02F0(arg0->f4C, 5);
             fn_801C0370(arg0->f4C);
-            fn_801B3A84((s32)arg0->f4C,
+            SlgUnit_DeleteAbk((s32)arg0->f4C,
                         arg0->f4C->f1B4);
             arg0->f58 = 1;
         }
@@ -81,7 +81,7 @@ void fn_80192A78(Obj804057D8 *arg0) {
         } else {
             flags = arg0->f4C->fB0 & 0x80000000;
         }
-        if (flags != 0 && fn_801B3688(arg0->f4C, 3) != 0) {
+        if (flags != 0 && SlgUnit_IsAbkFinished(arg0->f4C, 3) != 0) {
             if (arg0->f4C->f8C->f4
                 == (u32)arg0->f4C) {
                 ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 6, 0, 0, 0, 0.0f);
@@ -92,20 +92,20 @@ void fn_80192A78(Obj804057D8 *arg0) {
     }
 }
 
-void fn_80192B84(void *arg0) {
- fn_801BE33C(arg0);
+void SlgUnitStateDamage_Phase3Pre(void *arg0) {
+ SlgUnitStateBase_Phase3Pre(arg0);
  if (arg0) return;
 }
 
-void fn_80192BB0(s32 arg0) {
-    M2C_UNK fn_8011D900(s32);
-    fn_8011D900(arg0 - 0x34);
+void SlgUnitStateDamage_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgUnitStateDamage_dtor(s32);
+    SlgUnitStateDamage_dtor(arg0 - 0x34);
 }
 
 static void fn_80197728(S_fn_80197728_801929E8 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
 void fn_8019A3D0(void *arg0, s32 arg1);
@@ -113,21 +113,21 @@ void fn_8019A3D0(void *arg0, s32 arg1);
 const char lbl_803C2BB0[];
 
 /* data (moved from auto_data/data_804056D0.c) */
-M2C_UNK fn_8011D900(s32);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+M2C_UNK SlgUnitStateDamage_dtor(s32);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 
 extern void fn_800F0240();
 extern void fn_800F02DC();
-void *lbl_804057D8[22] = {
-    0, 0, &fn_8011D900, &fn_80192A78,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_80192B84,
-    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_80192A38, 0, 0,
-    &fn_80192BB0, &fn_8019A3D0, &fn_800F0240, &fn_80192A74,
+void *SlgUnitStateDamage_vtbl[22] = {
+    0, 0, &SlgUnitStateDamage_dtor, &SlgUnitStateDamage_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateDamage_Phase3Pre,
+    &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgUnitStateDamage_Kill, 0, 0,
+    &SlgUnitStateDamage_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80192A74,
     &fn_800F02DC, 0
 };

@@ -34,7 +34,7 @@ typedef struct S8037FB84 {
     u8 f5F; /* data_format */
     u8 p60[0x50];
 } S8037FB84;
-/* S8038059C: first parameter of fn_8038059C, fn_80380F88 */
+/* S8038059C: first parameter of fn_8038059C, IzKPadSetDPD */
 typedef struct S8038059C {
     s8 f0;
     s8 f1;
@@ -59,7 +59,7 @@ typedef struct S8038059C {
     s32 f10C;
     s32 f110;
 } S8038059C;
-/* S8038068C: first parameter of fn_8038068C, fn_80380920, fn_80380E48 */
+/* S8038068C: first parameter of IzPadServer_CheckDevice, fn_80380920, fn_80380E48 */
 typedef struct S8038068C {
     s8 f0;
     s8 f1;
@@ -108,8 +108,8 @@ typedef struct S8038068C {
     s32 f110;
     u8 p114[0x4];
 } S8038068C;
-/* Obj80439680: vtable lbl_80439680 (auto/text_8037F9D0.c); ctor/dtor fn_8037FD54, fn_8037FE2C; alloc size 0x30B8; base Obj803DF4E0 */
-typedef struct Obj80439680 {
+/* IzPadServer: vtable IzPadServer_vtbl (auto/text_8037F9D0.c); ctor/dtor IzPadServer_ctor, IzPadServer_dtor; alloc size 0x30B8; base Obj803DF4E0 */
+typedef struct IzPadServer {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -128,7 +128,7 @@ typedef struct Obj80439680 {
     s32 f30A0[4];            /* KPADReadEx error codes */
     s32 f30B0;
     u8 p30B4[0x4];
-} Obj80439680;
+} IzPadServer;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8037FF10_node T_fn_8037FF10_node;
 #define T_fn_8037FF10_node_MEMBERS \
@@ -380,7 +380,7 @@ static inline void ResetCopyPadSample(S_ResetCopyPadSample_8037F9D0 *dst,const u
  CopyPadSample((S_CopyPadSample_8037F9D0 *)&dst->f68,(TCopyPadSample_src *)(src+0x490));
 }
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK IzWarning(void *, ...);
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -413,26 +413,26 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-void fn_8037D0E8(s32, s32);
-void *fn_8000D760(s32);
+void IzFree(s32, s32);
+void *GnkNew(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
+void *IzMalloc(s32,s32);
 
-M2C_UNK fn_80379C6C(void *fmt, ...);
+M2C_UNK IzPrint(void *fmt, ...);
 
 #pragma push
 
-M2C_UNK fn_8037EDD0(void *arg0, void *arg1, s32 n);
+M2C_UNK IzMemCopy(void *arg0, void *arg1, s32 n);
 
-M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8037F9D0(void) {
-    extern s32 lbl_80570A98;
-    return lbl_80570A98;
+s32 IzPadServer_Get(void) {
+    extern s32 gIzPadServer;
+    return gIzPadServer;
 }
 
 typedef struct Str803DA708 {
@@ -451,73 +451,73 @@ typedef struct Str803DA708 {
     /* 0x16A */ char s16A[0x10]; /* "Device unknown." */
     /* 0x17A */ u8 pad17A[0x6];
 } Str803DA708;
-s32 fn_8037F9D8(void) {
-    void *fn_8000D760(M2C_UNK);
-    M2C_UNK fn_80379EB8(void *, ...);
-    s32 fn_8037FD54(Obj80439680 *);
-    extern s32 lbl_80570A98;
+s32 IzPadServer_Create(void) {
+    void *GnkNew(M2C_UNK);
+    M2C_UNK IzWarning(void *, ...);
+    s32 IzPadServer_ctor(IzPadServer *);
+    extern s32 gIzPadServer;
     extern const Str803DA708 lbl_803DA708;
-    Obj80439680 *temp_r3;
+    IzPadServer *temp_r3;
     s32 var_r3;
 
-    if (lbl_80570A98 != 0) {
-        fn_80379EB8((u8 *)lbl_803DA708.s0);
+    if (gIzPadServer != 0) {
+        IzWarning((u8 *)lbl_803DA708.s0);
         return 0;
     }
-    temp_r3 = fn_8000D760(0x30B8);
+    temp_r3 = GnkNew(0x30B8);
     var_r3 = (s32) temp_r3;
     if (temp_r3 != NULL) {
-        var_r3 = fn_8037FD54(temp_r3);
+        var_r3 = IzPadServer_ctor(temp_r3);
     }
-    lbl_80570A98 = var_r3;
+    gIzPadServer = var_r3;
     return var_r3 != 0;
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_8037FA3C(void) {
- M2C_UNK fn_80379EB8(void *, ...);
- extern s32 lbl_80570A98;
+extern "C" s32 IzPadServer_Destroy(void) {
+ M2C_UNK IzWarning(void *, ...);
+ extern s32 gIzPadServer;
  extern const Str803DA708 lbl_803DA708;
- if (lbl_80570A98 != 0) {
- delete (Obj803DF4E0V *)lbl_80570A98;
- lbl_80570A98=0;
+ if (gIzPadServer != 0) {
+ delete (Obj803DF4E0V *)gIzPadServer;
+ gIzPadServer=0;
  return 1;
  }
- fn_80379EB8((u8 *)lbl_803DA708.s1B);
+ IzWarning((u8 *)lbl_803DA708.s1B);
  return 0;
 }
 #pragma cplusplus reset
 
-s32 fn_8037FAA4(void) {
-    s32 fn_8037FF10(Obj80439680 *);
-    M2C_UNK fn_80379EB8(void *, ...);
-    extern s32 lbl_80570A98;
+s32 IzPadServer_Update(void) {
+    s32 IzPadServer_Process(IzPadServer *);
+    M2C_UNK IzWarning(void *, ...);
+    extern s32 gIzPadServer;
     extern const Str803DA708 lbl_803DA708;
 
-    if (lbl_80570A98 != 0) {
-        return fn_8037FF10((void*)lbl_80570A98);
+    if (gIzPadServer != 0) {
+        return IzPadServer_Process((void*)gIzPadServer);
     }
-    fn_80379EB8((u8 *)lbl_803DA708.s1B);
+    IzWarning((u8 *)lbl_803DA708.s1B);
     return 0;
 }
 
-void *fn_8037FAEC(s32 arg0) {
-    void *fn_8037CF7C(s32, s32);
+void *IzKPadAlloc(s32 arg0) {
+    void *IzMalloc(s32, s32);
     s32 WPADGetWorkMemorySize();
-    M2C_UNK fn_80379C6C(void *, ...);
+    M2C_UNK IzPrint(void *, ...);
     extern const Str803DA708 lbl_803DA708;
     void *p;
 
-    p = fn_8037CF7C(arg0, 0);
-    fn_80379C6C((u8 *)lbl_803DA708.s6D, p, arg0, WPADGetWorkMemorySize(), lbl_803DA708.s0);
+    p = IzMalloc(arg0, 0);
+    IzPrint((u8 *)lbl_803DA708.s6D, p, arg0, WPADGetWorkMemorySize(), lbl_803DA708.s0);
     return p;
 }
 
-s32 fn_8037FB50(s32 arg0) {
-    void fn_8037D0E8(s32, s32);
+s32 IzKPadFree(s32 arg0) {
+    void IzFree(s32, s32);
 
     if (arg0 != 0) {
-        fn_8037D0E8(arg0, 0);
+        IzFree(arg0, 0);
     }
     return 1;
 }
@@ -559,21 +559,21 @@ s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8037FD54(Obj80439680 *arg0);
+s32 IzPadServer_ctor(IzPadServer *arg0);
 
-s32 fn_8037FD54(Obj80439680 *arg0) {
+s32 IzPadServer_ctor(IzPadServer *arg0) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void *memset(void *, s32, u32);
     void *fn_8038059C(S8038059C *);
     void *fn_8038064C(void *, s32);
-    extern void * lbl_80439680[];
+    extern void * IzPadServer_vtbl[];
     s32 i;
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = lbl_80439680;
+    arg0->f10 = IzPadServer_vtbl;
     __construct_array(&arg0->f18, fn_8038059C, fn_8038064C, 0x118, 4);
     arg0->f0 = 0x53444150;
     arg0->f47C = 0;
@@ -588,16 +588,16 @@ s32 fn_8037FD54(Obj80439680 *arg0) {
     return (s32) arg0;
 }
 
-void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
-    extern void * lbl_80439680[];
-    extern u8 lbl_803DF4E0[];
-    M2C_UNK fn_8000D810(void *);
+void *IzPadServer_dtor(IzPadServer *arg0, s32 arg1) {
+    extern void * IzPadServer_vtbl[];
+    extern u8 IzBase_vtbl[];
+    M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     extern u8 fn_8038064C[];
     s32 i;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80439680;
+        arg0->f10 = IzPadServer_vtbl;
         for (i = 0; i < arg0->f478; i++) {
             if (arg0->f18[i].f2 & 0x80) {
                 arg0->f18[i].f2 = arg0->f18[i].f2 & 0x7F;
@@ -608,19 +608,19 @@ void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
         }
         __destroy_arr(&arg0->f18, fn_8038064C, 0x118, 4);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 fn_8037FF10(Obj80439680 *arg0);
+s32 IzPadServer_Process(IzPadServer *arg0);
 
-s32 fn_8037FF10(Obj80439680 *arg0) {
+s32 IzPadServer_Process(IzPadServer *arg0) {
  M2C_UNK WPADRegisterAllocator(void*,void*);
  M2C_UNK WPADRegisterBLCWorkarea(void*);
  M2C_UNK KPADInit(void);
@@ -632,7 +632,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  M2C_UNK KPADSetFSStickClamp(s32,s32);
  M2C_UNK WPADDisconnect(s32);
  s32 KPADReadEx(s32,void*,s32,void*);
- s32 fn_8038068C(S8038068C *);
+ s32 IzPadServer_CheckDevice(S8038068C *);
  extern u8 lbl_805106A0[0x4B000];
  extern const Str803DA708 lbl_803DA708;
  
@@ -651,7 +651,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  arg0->f30B0=clear;
  arg0->f480=next;
  case 501:
- WPADRegisterAllocator(fn_8037FAEC,fn_8037FB50);
+ WPADRegisterAllocator(IzKPadAlloc,IzKPadFree);
  WPADRegisterBLCWorkarea(lbl_805106A0);
  KPADInit();
  KPADSetControlDpdCallback(0,fn_8037FB80);
@@ -693,15 +693,15 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  }
  }
  for(i=0;i<arg0->f478;i++){
- result=fn_8038068C(&arg0->f18[i]);all=all&&result;
+ result=IzPadServer_CheckDevice(&arg0->f18[i]);all=all&&result;
  }
- if(!all)fn_80379EB8((u8 *)lbl_803DA708.sA3);
+ if(!all)IzWarning((u8 *)lbl_803DA708.sA3);
  node=((void *)arg0->f488);linked=1;
  while(node){
  result=LinkNodeCheck(node);
  linked=linked&&result;node=node->f18;
  }
- if(!linked)fn_80379EB8((u8 *)lbl_803DA708.sBE);
+ if(!linked)IzWarning((u8 *)lbl_803DA708.sBE);
  return all&&linked;
  }
  return 1;
@@ -740,25 +740,25 @@ void *fn_8038059C(S8038059C *arg0) {
 void * fn_8038064C(void *arg0, s32 arg1);
 
 void *fn_8038064C(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
+        GnkDelete(arg0);
     }
     return arg0;
 }
 
-s32 fn_8038068C(S8038068C *arg0);
+s32 IzPadServer_CheckDevice(S8038068C *arg0);
 
 typedef struct V_fn_8038068C_arg0 {
     u8 p0[0x10];
     u64 f10;
 } V_fn_8038068C_arg0;
-s32 fn_8038068C(S8038068C *arg0) {
+s32 IzPadServer_CheckDevice(S8038068C *arg0) {
     V_fn_8038068C_arg0 *self = (V_fn_8038068C_arg0 *)arg0;
-M2C_UNK fn_8037EEDC(void *,s32,s32);
-M2C_UNK fn_8037EDD0(void *,void *,s32);
-M2C_UNK fn_80379EB8(void *,...);
+M2C_UNK IzMemSet(void *,s32,s32);
+M2C_UNK IzMemCopy(void *,void *,s32);
+M2C_UNK IzWarning(void *,...);
 void fn_80380920(S8038068C *);
 void fn_80380E48(S8038068C *);
 extern const Str803DA708 lbl_803DA708;
@@ -780,20 +780,20 @@ arg0->f10=0;
 arg0->f28=0;
 arg0->f38=0;
 arg0->f48=0;
-fn_8037EEDC(arg0->f30,0,8);
-fn_8037EEDC(&arg0->f40,0,8);
+IzMemSet(arg0->f30,0,8);
+IzMemSet(&arg0->f40,0,8);
 arg0->f3=0;
 init:
 arg0->f4=500;
 if(arg0->fAD!=0)goto update;
 switch(arg0->fAC){
-case 253: fn_80379EB8((u8 *)lbl_803DA708.sDB);break;
-case 16: fn_80379EB8((u8 *)lbl_803DA708.sED);break;
-case 17: fn_80379EB8((u8 *)lbl_803DA708.s102);break;
-case 3: fn_80379EB8((u8 *)lbl_803DA708.s118);break;
-case 251: fn_80379EB8((u8 *)lbl_803DA708.s137);break;
-case 252: fn_80379EB8((u8 *)lbl_803DA708.s154);break;
-case 255: fn_80379EB8((u8 *)lbl_803DA708.s16A);break;
+case 253: IzWarning((u8 *)lbl_803DA708.sDB);break;
+case 16: IzWarning((u8 *)lbl_803DA708.sED);break;
+case 17: IzWarning((u8 *)lbl_803DA708.s102);break;
+case 3: IzWarning((u8 *)lbl_803DA708.s118);break;
+case 251: IzWarning((u8 *)lbl_803DA708.s137);break;
+case 252: IzWarning((u8 *)lbl_803DA708.s154);break;
+case 255: IzWarning((u8 *)lbl_803DA708.s16A);break;
 }
 arg0->f38=0x1FF00FF3FFFULL;
 arg0->f40=1;
@@ -810,7 +810,7 @@ copy:
 arg0->f4=1000;
 arg0->f2|=0x60;
 arg0->f28=arg0->f38;
-fn_8037EDD0((u8*)&arg0->f30,&arg0->f40,8);
+IzMemCopy((u8*)&arg0->f30,&arg0->f40,8);
 arg0->f4++;
 goto update;
 restart:
@@ -1035,7 +1035,7 @@ void fn_80380E48(S8038068C *arg0) {
  }
 }
 
-void fn_80380F88(S8038059C *arg0, s32 arg1, s32 arg2) {
+void IzKPadSetDPD(S8038059C *arg0, s32 arg1, s32 arg2) {
     M2C_UNK KPADDisableDPD(s32);
     M2C_UNK KPADEnableDPD(s32);
     if (arg1 != 0) {
@@ -1065,11 +1065,11 @@ const Str803DA708 lbl_803DA708 = {
     "Device unknown."
 };
 
-void *lbl_80439680[4] = {
-    0, 0, &fn_8037FE2C, 0
+void *IzPadServer_vtbl[4] = {
+    0, 0, &IzPadServer_dtor, 0
 };
 
 #pragma force_active on
-s32 lbl_80570A98 = 0;  /* 0x80570A98 */
+s32 gIzPadServer = 0;  /* 0x80570A98 */
 
 u8 lbl_805106A0[0x4B000] = {0};  /* 0x805106A0 */

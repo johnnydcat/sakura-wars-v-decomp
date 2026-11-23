@@ -1,6 +1,6 @@
 /* Functions from 0x8007BEA0 to 0x8007CB78, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -29,7 +29,7 @@ typedef struct T8007C374_node {
     u8 p20[0x1C];
     s32 f3C;
 } T8007C374_node;
-/* T8007C7D8_node: object behind fn_8007C7D8:node (inferred from its accesses, s51) */
+/* T8007C7D8_node: object behind MrsPlnAction_loadhsl:node (inferred from its accesses, s51) */
 #define T8007C7D8_node_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -38,7 +38,7 @@ typedef struct T8007C374_node {
     T8007C7D8_node *f14; \
     s32 f18;
 typedef struct T8007C7D8_node { T8007C7D8_node_MEMBERS } T8007C7D8_node;
-/* T8007CA54_temp_r31: object behind fn_8007C0D0:p, fn_8007C1E0:temp_r3, fn_8007C244:p, fn_8007C718:temp_r3 (+2 more) (inferred from its accesses, s51) */
+/* T8007CA54_temp_r31: object behind MrsPlnAction_AddAction:p, fn_8007C1E0:temp_r3, fn_8007C244:p, fn_8007C718:temp_r3 (+2 more) (inferred from its accesses, s51) */
 typedef struct T8007CA54_temp_r31 {
     u8 p0[0x8];
     struct T_fn_8007C7D8_child *f8;
@@ -109,64 +109,64 @@ typedef struct Data803E8A18 {
     char s50[0x18];
     char s68[0x14];
 } Data803E8A18;
-extern Data803E8A18 lbl_803E8A18;
-extern void *lbl_803E8AA0[];
+extern Data803E8A18 MrsPlnAction_CommandTable;
+extern void *MrsPlnAction_vtbl[];
 extern PtmfU8007B lbl_803E8AE0;
 extern PtmfU8007B lbl_803E8AEC;
 extern char lbl_803E8A94[];
-void *fn_8007BEF8(Obj803E8AA0 *arg0, s32 arg1);
-void fn_8007C324(Obj803E8AA0 *arg0);
-void fn_8007C374(Obj803E8AA0 *arg0,void *arg1,s8 *arg2);
-void fn_8007C7D8(Obj803E8AE0 *arg0);
-void fn_8007CA54(Obj803E8AEC *arg0);
-extern void fn_800074F8();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+void *MrsPlnAction_dtor(MrsPlnAction *arg0, s32 arg1);
+void MrsPlnAction_Phase2Pre(MrsPlnAction *arg0);
+void MrsPlnAction_SaveHsl(MrsPlnAction *arg0,void *arg1,s8 *arg2);
+void MrsPlnAction_loadhsl(Obj803E8AE0 *arg0);
+void MrsPlnAction_wait(Obj803E8AEC *arg0);
+extern void IzTask_Kill();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern u8 lbl_8056F0F8[];
 extern u8 lbl_8056F100[];
 extern u8 lbl_8056F108[];
-Data803E8A18 lbl_803E8A18 = {
+Data803E8A18 MrsPlnAction_CommandTable = {
     { { 3, &lbl_8056F0F8 }, { 0x01081000, &lbl_8056F100 }, { 0, &lbl_8056F108 } },
     "Action:Invalid Type",
     "Action:Info not Found",
     "Action:Plane full",
 };
 char lbl_803E8A94[] = "ActionInfo";
-void *lbl_803E8AA0[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8007BEF8, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_8007C324, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8007C374, (void *)fn_80093DC0 };
-PtmfU8007B lbl_803E8AE0 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8007C7D8 } };
-PtmfU8007B lbl_803E8AEC = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8007CA54 } };
-void *fn_803AF448(void *);
-void fn_8037D0E8(void *,s32);
-s32 fn_803ACD98(s32 *,s32,s32,s32);
+void *MrsPlnAction_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsPlnAction_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsPlnAction_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsPlnAction_SaveHsl, (void *)MrsUnit_PrintStatus };
+PtmfU8007B lbl_803E8AE0 = { { 0x00000000, 0xFFFFFFFF, (u32)MrsPlnAction_loadhsl } };
+PtmfU8007B lbl_803E8AEC = { { 0x00000000, 0xFFFFFFFF, (u32)MrsPlnAction_wait } };
+void *IzHslElement_AddChild(void *);
+void IzFree(void *,s32);
+s32 IzStringRep_Create(s32 *,s32,s32,s32);
 s32 strlen(s32);
 static inline void PushIntArg7C374(void *list,s32 value) {
-TPushStringArg7C374_q *q=(TPushStringArg7C374_q *)fn_803AF448(list);
+TPushStringArg7C374_q *q=(TPushStringArg7C374_q *)IzHslElement_AddChild(list);
 TPushStringArg7C374_q_f8 *str;
 q->f4=0;q->f10=0;q->fC=value;
 str=q->f8;
-if(str && --str->f8==0)fn_8037D0E8(str,0);
+if(str && --str->f8==0)IzFree(str,0);
 q->f8=0;
 }
 
 static inline void *PushStringArg7C374(void *list,s8 *name) {
-TPushStringArg7C374_q *q =(TPushStringArg7C374_q *)fn_803AF448(list);
+TPushStringArg7C374_q *q =(TPushStringArg7C374_q *)IzHslElement_AddChild(list);
 TPushStringArg7C374_q_f8 *str;
 s32 len;
 q->f4=1;q->f10=2;
 str=(q->f8);
-if(str && --str->f8==0)fn_8037D0E8(str,0);
+if(str && --str->f8==0)IzFree(str,0);
 if(name && *name){
 len=strlen((s32)name);
 if(!name || len<=0)str=(TPushStringArg7C374_q_f8 *)NULL;
-else str=(TPushStringArg7C374_q_f8 *)fn_803ACD98((s32*)(&q->f8),(s32)name,len,0);
+else str=(TPushStringArg7C374_q_f8 *)IzStringRep_Create((s32*)(&q->f8),(s32)name,len,0);
 q->f8=str;
 }else q->f8=0;
 return q;
@@ -175,29 +175,29 @@ return q;
 typedef union ScriptWord7C { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
 extern u8 lbl_8056F114[4];extern u8 lbl_8056F10C[6];
 
-void *fn_8007BEA0(Obj803E8AA0 *arg0, s32 arg1) {
-    M2C_UNK fn_80093C3C(void *, s32, s32);
+void *MrsPlnAction_ctor(MrsPlnAction *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_ctor(void *, s32, s32);
     void fn_8007BF64(Obj803E8AE0 *arg0);
-    M2C_UNK fn_8009518C(void *, void *);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x108);
-    arg0->f10 = ((M2C_UNK *)lbl_803E8AA0);
-    ((void (*)(void *, void *))fn_8007BF64)(arg0, ((M2C_UNK *)lbl_803E8AA0));
-    fn_8009518C(arg0, lbl_803E8A18.handlers);
+    MrsUnit_ctor(arg0, arg1, 0x108);
+    arg0->f10 = ((M2C_UNK *)MrsPlnAction_vtbl);
+    ((void (*)(void *, void *))fn_8007BF64)(arg0, ((M2C_UNK *)MrsPlnAction_vtbl));
+    MrsUnit_AddCommandTable(arg0, MrsPlnAction_CommandTable.handlers);
     return arg0;
 }
 
-void *fn_8007BEF8(Obj803E8AA0 *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *MrsPlnAction_dtor(MrsPlnAction *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_8007BF78(Obj803E8AEC *arg0);
 
     if (arg0 != NULL) {
-        arg0->f10 = ((M2C_UNK *)lbl_803E8AA0);
-        ((void (*)(void *, void *))fn_8007BF78)(arg0, ((M2C_UNK *)lbl_803E8AA0));
-        fn_80093D04(arg0, 0);
+        arg0->f10 = ((M2C_UNK *)MrsPlnAction_vtbl);
+        ((void (*)(void *, void *))fn_8007BF78)(arg0, ((M2C_UNK *)MrsPlnAction_vtbl));
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -210,7 +210,7 @@ void fn_8007BF64(Obj803E8AE0 *arg0) {
 
 void fn_8007BF78(Obj803E8AEC *arg0) {
     void fn_8007BFE4(s32, void *);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     T8007C374_node *p;
     T8007C374_node *next;
 
@@ -219,7 +219,7 @@ void fn_8007BF78(Obj803E8AEC *arg0) {
     while (p != NULL) {
         next = p->f14;
         fn_8007BFE4((s32)arg0, p);
-        fn_8000D810(p);
+        GnkDelete(p);
         p = next;
     }
 }
@@ -235,21 +235,21 @@ void fn_8007BFE4(s32 arg0, T8007C374_node *arg1) {
         }
     }
 }
-s32 fn_8007C038(Obj803E8AA0 *arg0, s32 arg1) {
-    void *fn_8000D760(M2C_UNK);
-    void *fn_8001787C(M2C_UNK);
-    void *fn_800B4E80(void *, void *);
+s32 fn_8007C038(MrsPlnAction *arg0, s32 arg1) {
+    void *GnkNew(M2C_UNK);
+    void *GnkTask_New(M2C_UNK);
+    void *GnuPartsAction_ctor(void *, void *);
     T8007C038_p *p;
     void *obj;
     s32 id;
 
-    p = (T8007C038_p *)fn_8000D760(0x5C);
+    p = (T8007C038_p *)GnkNew(0x5C);
     id = arg0->f98;
     p->f0 = id;
     arg0->f98 = id + 1;
-    obj = fn_8001787C(0x54);
+    obj = GnkTask_New(0x54);
     if (obj != NULL) {
-        obj = fn_800B4E80(obj, arg0);
+        obj = GnuPartsAction_ctor(obj, arg0);
     }
     p->f8 = obj;
     p->f4 = arg1;
@@ -261,19 +261,19 @@ s32 fn_8007C038(Obj803E8AA0 *arg0, s32 arg1) {
     return p->f0;
 }
 
-s32 fn_8007C0D0(Obj803E8AEC *arg0, u32 arg1, s32 arg2, s32 arg3) {
-    void *fn_80095D1C(M2C_UNK);
+s32 MrsPlnAction_AddAction(Obj803E8AEC *arg0, u32 arg1, s32 arg2, s32 arg3) {
+    void *MrsGetUnit(M2C_UNK);
     void *fn_8007F8AC(void *, s32);
     void *fn_8007C214(Obj803E8AEC *arg0, u32 arg1);
-    M2C_UNK fn_8000ED4C(char *, ...);
+    M2C_UNK GnkErrorf(char *, ...);
     M2C_UNK fn_800B5000(void *, s32, s32);
     
-    Data803E8A18 *str = &lbl_803E8A18;
+    Data803E8A18 *str = &MrsPlnAction_CommandTable;
     s32 value;
     s32 index;
     T8007CA54_temp_r31 *p;
 
-    p = (T8007CA54_temp_r31 *)fn_8007F8AC(fn_80095D1C(0x105), arg2);
+    p = (T8007CA54_temp_r31 *)fn_8007F8AC(MrsGetUnit(0x105), arg2);
     if (p == NULL) {
         return 0;
     }
@@ -282,16 +282,16 @@ s32 fn_8007C0D0(Obj803E8AEC *arg0, u32 arg1, s32 arg2, s32 arg3) {
     } else if (arg3 == 1) {
         value = p->fBC;
     } else {
-        fn_8000ED4C(str->s3C);
+        GnkErrorf(str->s3C);
         return 0;
     }
     p = (T8007CA54_temp_r31 *)fn_8007C214(arg0, arg1);
     if (p == NULL) {
-        fn_8000ED4C(str->s50);
+        GnkErrorf(str->s50);
         return 0;
     }
     if (p->f18 >= 8) {
-        fn_8000ED4C(str->s68);
+        GnkErrorf(str->s68);
         return 0;
     }
     p->f1C[p->f18] = arg3;
@@ -343,7 +343,7 @@ void fn_8007C244(Obj803E8AEC *arg0, u32 arg1) {
 }
 
 void fn_8007C2A8(Obj803E8AEC *arg0, u32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     T8007C374_node *prev = (T8007C374_node *)NULL;
     T8007C374_node *p = arg0->f94;
 
@@ -355,7 +355,7 @@ void fn_8007C2A8(Obj803E8AEC *arg0, u32 arg1) {
                 prev->f14 = p->f14;
             }
             fn_8007BFE4((s32)arg0, p);
-            fn_8000D810(p);
+            GnkDelete(p);
             return;
         }
         prev = p;
@@ -363,7 +363,7 @@ void fn_8007C2A8(Obj803E8AEC *arg0, u32 arg1) {
     }
 }
 
-void fn_8007C324(Obj803E8AA0 *arg0) {
+void MrsPlnAction_Phase2Pre(MrsPlnAction *arg0) {
     f32 fn_80091C8C();
     T8007C374_node *p = (T8007C374_node *)arg0->f94;
 
@@ -375,8 +375,8 @@ void fn_8007C324(Obj803E8AA0 *arg0) {
     }
 }
 
-void fn_8007C374(Obj803E8AA0 *arg0,void *arg1,s8 *arg2){
-void fn_800B5738(void*,void*,void*);
+void MrsPlnAction_SaveHsl(MrsPlnAction *arg0,void *arg1,s8 *arg2){
+void GnuPartsAction_SaveHsl(void*,void*,void*);
 s8 *nodeName,*itemName;
 T8007C374_node *values;
 u8 *root;
@@ -403,14 +403,14 @@ PushIntArg7C374(child,values->f1C);
 PushIntArg7C374(child,values->f3C);
 }
 }
-fn_800B5738(node->f8,entry,lbl_8056F114);
+GnuPartsAction_SaveHsl(node->f8,entry,lbl_8056F114);
 node=node->f14;
 }
 }
 }
 
 s32 fn_8007C718(Obj803E8AEC *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8009442C(void *, s32, s32 *, s32 *);
+    M2C_UNK MrsUnit_PostCommand2(void *, s32, s32 *, s32 *);
     s32 spC;
     s32 sp8;
     T8007CA54_temp_r31 *temp_r3;
@@ -423,7 +423,7 @@ s32 fn_8007C718(Obj803E8AEC *arg0, s32 arg1, s32 arg2) {
     temp_r3->f8->f4C = 0;
     sp8 = arg2;
     spC = arg1;
-    fn_8009442C(arg0, 0x01081000, &spC, &sp8);
+    MrsUnit_PostCommand2(arg0, 0x01081000, &spC, &sp8);
     return 1;
 }
 
@@ -438,51 +438,51 @@ s32 fn_8007C7A4(void) {
     return temp_r3->fC;
 }
 
-void fn_8007C7D8(Obj803E8AE0 *arg0) {
- void *fn_8000D760(s32); void *fn_8001787C(s32); void *fn_800B4E80(void *,void *);
- void fn_800B5EAC(void *,ScriptWord7C *);
- void fn_8009429C(void *,s32 *);
- u64 fn_803AD5E0(ScriptWord7C *,s32); u64 fn_803AD394(ScriptWord7C *);
- u64 fn_803AD6E0(ScriptWord7C *,u8 *,s32); u64 fn_803AD7F8(ScriptWord7C *);
- u64 fn_803AD888(ScriptWord7C *,u8 *); s32 fn_803AD36C(ScriptWord7C *);
+void MrsPlnAction_loadhsl(Obj803E8AE0 *arg0) {
+ void *GnkNew(s32); void *GnkTask_New(s32); void *GnuPartsAction_ctor(void *,void *);
+ void GnuPartsAction_LoadHsl(void *,ScriptWord7C *);
+ void MrsUnit_SetResult(void *,s32 *);
+ u64 IzHslNode_GetChild(ScriptWord7C *,s32); u64 IzHslNode_GetValue(ScriptWord7C *);
+ u64 IzHslNode_GetChildNamed(ScriptWord7C *,u8 *,s32); u64 IzHslNode_GetNext(ScriptWord7C *);
+ u64 IzHslNode_GetNextNamed(ScriptWord7C *,u8 *); s32 IzHslNode_GetKind(ScriptWord7C *);
  ScriptWord7C src,x,y,z;
  ScriptWord7C t0,t1,t2,t3,t4,t5,t6,t7,copy,t8,t9,t10,t11,t12,t13,t14;
  s32 zero; T8007C7D8_node *node; void *child; ScriptWord7C *p;
  fn_8007BF78((Obj803E8AEC *)arg0);fn_8007BF64(arg0);
  p=arg0->f38;src.i.hi=p->i.hi;src.i.lo=p->i.lo;
- t0.v=fn_803AD5E0(&src,0);x=t0;
- t1.v=fn_803AD394(&x);arg0->f98=t1.i.lo;
- t2.v=fn_803AD6E0(&src,((u8 *)lbl_803E8A94),0);x=t2;
- while(fn_803AD36C(&x)!=0xC0) {
- node=(T8007C7D8_node *)fn_8000D760(0x5C);
- t3.v=fn_803AD5E0(&x,0);y=t3;
- t4.v=fn_803AD394(&y);node->f0=t4.i.lo;
- t5.v=fn_803AD7F8(&y);y=t5;
- t6.v=fn_803AD394(&y);node->f4=t6.i.lo;
- child=fn_8001787C(0x54);if(child)child=fn_800B4E80(child,arg0);
+ t0.v=IzHslNode_GetChild(&src,0);x=t0;
+ t1.v=IzHslNode_GetValue(&x);arg0->f98=t1.i.lo;
+ t2.v=IzHslNode_GetChildNamed(&src,((u8 *)lbl_803E8A94),0);x=t2;
+ while(IzHslNode_GetKind(&x)!=0xC0) {
+ node=(T8007C7D8_node *)GnkNew(0x5C);
+ t3.v=IzHslNode_GetChild(&x,0);y=t3;
+ t4.v=IzHslNode_GetValue(&y);node->f0=t4.i.lo;
+ t5.v=IzHslNode_GetNext(&y);y=t5;
+ t6.v=IzHslNode_GetValue(&y);node->f4=t6.i.lo;
+ child=GnkTask_New(0x54);if(child)child=GnuPartsAction_ctor(child,arg0);
  node->f8=child;
  node->f18=0;
  node->f14=arg0->f94;
  arg0->f94=node;
- t7.v=fn_803AD6E0(&x,lbl_8056F114,0);y=t7;copy=y;
- fn_800B5EAC(node->f8,&copy);
- t8.v=fn_803AD6E0(&x,lbl_8056F10C,0);y=t8;
- while(fn_803AD36C(&y)!=0xC0) {
- t9.v=fn_803AD5E0(&y,0);z=t9;
- t10.v=fn_803AD394(&z);
- t11.v=fn_803AD7F8(&z);z=t11;
- t12.v=fn_803AD394(&z);
- fn_8007C0D0((Obj803E8AEC *)arg0,node->f0,t12.i.lo,t10.i.lo);
- t13.v=fn_803AD888(&y,lbl_8056F10C);y=t13;
+ t7.v=IzHslNode_GetChildNamed(&x,lbl_8056F114,0);y=t7;copy=y;
+ GnuPartsAction_LoadHsl(node->f8,&copy);
+ t8.v=IzHslNode_GetChildNamed(&x,lbl_8056F10C,0);y=t8;
+ while(IzHslNode_GetKind(&y)!=0xC0) {
+ t9.v=IzHslNode_GetChild(&y,0);z=t9;
+ t10.v=IzHslNode_GetValue(&z);
+ t11.v=IzHslNode_GetNext(&z);z=t11;
+ t12.v=IzHslNode_GetValue(&z);
+ MrsPlnAction_AddAction((Obj803E8AEC *)arg0,node->f0,t12.i.lo,t10.i.lo);
+ t13.v=IzHslNode_GetNextNamed(&y,lbl_8056F10C);y=t13;
  }
- t14.v=fn_803AD888(&x,((u8 *)lbl_803E8A94));x=t14;
+ t14.v=IzHslNode_GetNextNamed(&x,((u8 *)lbl_803E8A94));x=t14;
  }
- zero=0;fn_8009429C(arg0,&zero);
+ zero=0;MrsUnit_SetResult(arg0,&zero);
 }
-void fn_8007CA54(Obj803E8AEC *arg0) {
-    void *fn_800A6B60(void);
-    void *fn_800A3CB4(void *, s32);
-    void fn_8009429C(void *, s32 *);
+void MrsPlnAction_wait(Obj803E8AEC *arg0) {
+    void *ScrSystem_Get(void);
+    void *ScrSystem_FindHandle(void *, s32);
+    void MrsUnit_SetResult(void *, s32 *);
     void fn_8007C2A8(Obj803E8AEC *arg0, u32 arg1);
     s32 sp8;
     T8007CA54_temp_r31 *temp_r31;
@@ -493,7 +493,7 @@ void fn_8007CA54(Obj803E8AEC *arg0) {
         return;
     }
     if (arg0->f34 >= 2) {
-        temp_r3 = (T_fn_8007CA54_temp_r3 *)fn_800A3CB4(fn_800A6B60(), arg0->f3C);
+        temp_r3 = (T_fn_8007CA54_temp_r3 *)ScrSystem_FindHandle(ScrSystem_Get(), arg0->f3C);
         if (temp_r3 != NULL) {
             temp_r3->f1C = temp_r3->f1C - 1;
         }
@@ -506,7 +506,7 @@ void fn_8007CA54(Obj803E8AEC *arg0) {
         }
     }
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
 /* ---- the file's static initialiser (was auto/text_8007CB14.c) ---- */
@@ -515,14 +515,14 @@ void fn_8007CA54(Obj803E8AEC *arg0) {
 
 extern const Pmf lbl_803C9750;
 
-void fn_8007CB14(void) {
-    lbl_803E8A18.handlers[0].handler.pmf = lbl_803E8AE0.pmf;
-    lbl_803E8A18.handlers[1].handler.pmf = lbl_803E8AEC.pmf;
-    lbl_803E8A18.handlers[2].handler.pmf = lbl_803C9750;
+void MrsPlnAction_SInit(void) {
+    MrsPlnAction_CommandTable.handlers[0].handler.pmf = lbl_803E8AE0.pmf;
+    MrsPlnAction_CommandTable.handlers[1].handler.pmf = lbl_803E8AEC.pmf;
+    MrsPlnAction_CommandTable.handlers[2].handler.pmf = lbl_803C9750;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30B0)(void) = fn_8007CB14;
+__declspec(section ".ctors") static void (*const lbl_803B30B0)(void) = MrsPlnAction_SInit;
 #pragma force_active reset
 
 #pragma explicit_zero_data on

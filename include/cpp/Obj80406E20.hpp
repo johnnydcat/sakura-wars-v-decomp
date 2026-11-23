@@ -1,11 +1,11 @@
 #ifndef CPP_OBJ80406E20_HPP
 #define CPP_OBJ80406E20_HPP
-/* C++ view of the actor class Obj80406E20 (include/cls/Obj80406E20.h; vtable lbl_80406E20 in auto/text_801BD224.cpp,
- * ctor fn_801A3E10). It derives from Obj803DFE00 (vptr at 0x10) and from Sub34V at 0x34 (cpp/Sub34.hpp), whose 3 slots
- * sit in lbl_80406E20 + 0x38 as thunks. mwcc gives an override of a second-base virtual a new slot in the primary
+/* C++ view of the actor class Obj80406E20 (include/cls/Obj80406E20.h; vtable SlgUnit_vtbl in auto/text_801BD224.cpp,
+ * ctor SlgUnit_ctor). It derives from Obj803DFE00 (vptr at 0x10) and from Sub34V at 0x34 (cpp/Sub34.hpp), whose 3 slots
+ * sit in SlgUnit_vtbl + 0x38 as thunks. mwcc gives an override of a second-base virtual a new slot in the primary
  * vtable, after the second base's part: so the two Sub34V overrides below are primary slots 17 and 18, and the
  * actor's own virtuals follow from slot 19 - the numbers the old local helper classes (ActorVt v17, v18, ...) used. Verified with a test compile (call offsets 0x4C/0x50/0x58).
- * Method names: the function in lbl_80406E20; signatures from the overrides (out/tools/vtgen.py) and the call sites. */
+ * Method names: the function in SlgUnit_vtbl; signatures from the overrides (out/tools/vtgen.py) and the call sites. */
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Sub34.hpp"
 #include "cls/Obj80406E20.h"

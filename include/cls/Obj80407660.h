@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ80407660_H
 #define CLS_OBJ80407660_H
-/* Obj80407660_f38: what Obj80407660.f38 points to: a 64-bit value as two words (fn_801D2020) */
+/* Obj80407660_f38: what Obj80407660.f38 points to: a 64-bit value as two words (AdvPhoto_State2) */
 typedef struct Obj80407660_f38 { s32 hi; s32 lo; } Obj80407660_f38;
 /* Obj80407660: vtable lbl_80407660 (auto/text_801D1C10.cpp) */
 #define Obj80407660_MEMBERS \

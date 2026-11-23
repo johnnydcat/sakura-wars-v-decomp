@@ -1,22 +1,22 @@
 /* Functions from 0x8009802C to 0x800988B0, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EB0B0.h"
-#include "cls/Obj803EAD80.h"
-#include "cls/Obj803EAD30.h"
+#include "cls/MrsSpriteObj.h"
+#include "cls/MrsResObject.h"
+#include "cls/MrsResource.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80098114: first parameter of fn_80098114 */
+/* S80098114: first parameter of MrsSpriteObj_init */
 #define S80098114_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x14]; \
     struct Obj803DFE00V * f1C;
 typedef struct S80098114 { S80098114_MEMBERS } S80098114;
-/* S80098230: first parameter of fn_80098230 */
+/* S80098230: first parameter of MrsSpriteObj_put */
 /* S80098230_f1C: what S80098230.f1C points to */
 typedef struct S80098230_f1C { u8 p0[0x124]; f32 f124; } S80098230_f1C;
 typedef struct S80098230 {
@@ -25,12 +25,12 @@ typedef struct S80098230 {
     u8 p18[0x4];
     S80098230_f1C *f1C;
 } S80098230;
-/* S80098334: first parameter of fn_80098334; merged: S80098384, S800983D4, S80098594, S800985B0 */
+/* S80098334: first parameter of MrsSpriteObj_frame; merged: S80098384, S800983D4, S80098594, S800985B0 */
 #define S80098334_MEMBERS \
     u8 p0[0x1C]; \
     struct Obj80409D10 * f1C;
 typedef struct S80098334 { S80098334_MEMBERS } S80098334;
-#include "cls/Obj803EC450.h"
+#include "cls/GnuParts.h"
 #include "cls/Obj80409D10.h"
 struct Pool_lbl_803B88D8 {
     char s0[20];
@@ -76,13 +76,13 @@ struct T_fn_800983D4_arg1 { T_fn_800983D4_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-/* S8009857C: first parameter of fn_8009857C */
+/* S8009857C: first parameter of MrsSpriteObj_search */
 #define S8009857C_MEMBERS
 typedef struct { s32 a, b; void *f; } Pmf_98794;
 typedef struct { s32 id; const char *name; Pmf_98794 fn; } Entry_98794;
-extern const Entry_98794 lbl_803EAFC0[];
-extern void * lbl_803EB074[];
-extern void * lbl_803EB0B0[];
+extern const Entry_98794 MrsSpriteObj_CommandTable[];
+extern void * MrsSpriteRes_vtbl[];
+extern void * MrsSpriteObj_vtbl[];
 
 struct ObjBase {
     u8 pad[0x10];
@@ -101,68 +101,68 @@ struct Obj : ObjBase {
     virtual void slot10();
     virtual void destroy();
 };
-void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1);
-M2C_UNK fn_8000D810(void *);
-M2C_UNK fn_8009695C(void *, M2C_UNK);
-void fn_8009857C(struct T_fn_8009857C_arg0 *arg0, T_fn_800983D4_arg1 *arg1);
-void *fn_80098654(Obj803EB074 *arg0, s32 arg1);
-M2C_UNK fn_800960FC(void *, M2C_UNK);
-M2C_UNK fn_80017884(void *);
+void *fn_8009807C(MrsSpriteObj *arg0, s32 arg1);
+M2C_UNK GnkDelete(void *);
+M2C_UNK MrsResObject_dtor(void *, M2C_UNK);
+void MrsSpriteObj_search(struct T_fn_8009857C_arg0 *arg0, T_fn_800983D4_arg1 *arg1);
+void *MrsSpriteRes_dtor(MrsSpriteRes *arg0, s32 arg1);
+M2C_UNK MrsResource_dtor(void *, M2C_UNK);
+M2C_UNK GnkTask_Delete(void *);
 
-void *fn_8009802C(Obj803EB0B0 *arg0) {
-    M2C_UNK fn_80096928(void *, s32);
+void *fn_8009802C(MrsSpriteObj *arg0) {
+    M2C_UNK MrsResObject_ctor(void *, s32);
 
-    ((M2C_UNK (*)(void *))fn_80096928)(arg0);
-    arg0->f10 = lbl_803EB0B0;
-    arg0->f18 = (void *)lbl_803EAFC0;
+    ((M2C_UNK (*)(void *))MrsResObject_ctor)(arg0);
+    arg0->f10 = MrsSpriteObj_vtbl;
+    arg0->f18 = (void *)MrsSpriteObj_CommandTable;
     arg0->f1C = 0;
     return arg0;
 }
 
-void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1) {
+void *fn_8009807C(MrsSpriteObj *arg0, s32 arg1) {
 
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
         child = ((Obj803DFE00V *)arg0->f1C);
-        arg0->f10 = lbl_803EB0B0;
+        arg0->f10 = MrsSpriteObj_vtbl;
         if (child != NULL) {
             delete child;
             arg0->f1C = 0;
         }
-        fn_8009695C(arg0, 0);
+        MrsResObject_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_8000D760(s32);
-void *fn_800B8988(void *, s32);
-s32 fn_800B8A9C(void *, s32);
-void fn_8000ED4C(const char *, ...);
-s32 fn_80098114(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
+void *GnkNew(s32);
+void *GnuSpriteParts_ctor(void *, s32);
+s32 GnuSpriteParts_SetAction(void *, s32);
+void GnkErrorf(const char *, ...);
+s32 MrsSpriteObj_init(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
     extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
     Obj803DFE00V *child = arg0->f1C;
     s32 res;
-    Obj803EC4D8 *obj;
+    GnuSpriteParts *obj;
     if (child != NULL) {
         delete child;
         arg0->f1C = 0;
     }
     res = arg1->f8->f38;
-    if (res == 0) { fn_8000ED4C(lbl_803B88D8.s0); return 0; }
-    obj = (Obj803EC4D8 *)fn_8000D760(0x134);
-    if (obj != NULL) obj = (Obj803EC4D8 *)fn_800B8988(obj, res);
+    if (res == 0) { GnkErrorf(lbl_803B88D8.s0); return 0; }
+    obj = (GnuSpriteParts *)GnkNew(0x134);
+    if (obj != NULL) obj = (GnuSpriteParts *)GnuSpriteParts_ctor(obj, res);
     arg0->f1C = (Obj803DFE00V *)obj;
     if (arg0->f4 & 0x8000)
         obj->f128 |= 0x2000;
-    if (fn_800B8A9C(arg0->f1C, arg1->fC) == 0) {
-        fn_8000ED4C(lbl_803B88D8.s14); return 0;
+    if (GnuSpriteParts_SetAction(arg0->f1C, arg1->fC) == 0) {
+        GnkErrorf(lbl_803B88D8.s14); return 0;
     }
-    ((Obj803EC4D8 *)arg0->f1C)->f128 &= 0x7FFF;
-    ((Obj803EC4D8 *)arg0->f1C)->fF0 &= ~0x8000;
+    ((GnuSpriteParts *)arg0->f1C)->f128 &= 0x7FFF;
+    ((GnuSpriteParts *)arg0->f1C)->fF0 &= ~0x8000;
     return 1;
 }
 
@@ -173,10 +173,10 @@ static const char lbl_80571AEC[7] = "status";
 static const char lbl_80571AF4[6] = "frame";
 static const char lbl_80571AFC[6] = "speed";
 static const char lbl_80571B04[7] = "search";
-s32 fn_80098230(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
-    void fn_8000ED4C(const char *, ...);
-    M2C_UNK fn_80096D40(s32, s32, s32 *);
-    s32 fn_800B8A9C(void *, s32);
+s32 MrsSpriteObj_put(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
+    void GnkErrorf(const char *, ...);
+    M2C_UNK MrsResSlot_Command1(s32, s32, s32 *);
+    s32 GnuSpriteParts_SetAction(void *, s32);
     M2C_UNK fn_800B8B6C(void *, f32);
     extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
 
@@ -185,16 +185,16 @@ s32 fn_80098230(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
 
     p = arg0->f1C;
     if (p == NULL) {
-        fn_8000ED4C(lbl_803B88D8.s2A);
+        GnkErrorf(lbl_803B88D8.s2A);
         return 0;
     }
-    if (fn_800B8A9C(p, arg1->f8) == 0) {
-        fn_8000ED4C(lbl_803B88D8.s14);
+    if (GnuSpriteParts_SetAction(p, arg1->f8) == 0) {
+        GnkErrorf(lbl_803B88D8.s14);
         return 0;
     }
     if (arg1->f4 >= 2) {
         sp8 = arg1->fC;
-        fn_80096D40(arg0->f14, 3, &sp8);
+        MrsResSlot_Command1(arg0->f14, 3, &sp8);
     }
     if (arg1->f4 >= 3 && arg1->f10 >= 0.0f) {
         fn_800B8B6C(arg0->f1C, arg1->f10);
@@ -205,34 +205,34 @@ s32 fn_80098230(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_80098334(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
-    void fn_8000ED4C(const char *, ...);
+s32 MrsSpriteObj_frame(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
+    void GnkErrorf(const char *, ...);
     M2C_UNK fn_800B8B6C(void *, f32);
     extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
     Obj80409D10 *p = arg0->f1C;
 
     if (p == NULL) {
-        fn_8000ED4C(lbl_803B88D8.s2A);
+        GnkErrorf(lbl_803B88D8.s2A);
         return 0;
     }
     fn_800B8B6C(p, arg1->f8);
     return 1;
 }
 
-s32 fn_80098384(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
-    void fn_8000ED4C(const char *, ...);
+s32 MrsSpriteObj_speed(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
+    void GnkErrorf(const char *, ...);
     extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
     Obj80409D10 *p = arg0->f1C;
 
     if (p == NULL) {
-        fn_8000ED4C(lbl_803B88D8.s2A);
+        GnkErrorf(lbl_803B88D8.s2A);
         return 0;
     }
     p->f11C = arg1->f8;
     return 1;
 }
 
-s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
+s32 MrsSpriteObj_status(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
     M2C_UNK fn_800B8B6C(void *, f32);
     extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
 
@@ -240,7 +240,7 @@ s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
 
     obj = arg0->f1C;
     if (obj == NULL) {
-        fn_8000ED4C(lbl_803B88D8.s2A);
+        GnkErrorf(lbl_803B88D8.s2A);
         return 0;
     }
     switch (arg1->f8) {
@@ -275,7 +275,7 @@ s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
         arg0->f1C->fF0 |= 0x8000;
         break;
     default:
-        fn_8000ED4C(lbl_803B88D8.s3C);
+        GnkErrorf(lbl_803B88D8.s3C);
         return 0;
     }
     return 1;
@@ -285,69 +285,69 @@ typedef struct T_fn_8009857C_arg0 {
     u8 p0[0x1C];
     Obj *f1C;
 } T_fn_8009857C_arg0;
-void fn_8009857C(T_fn_8009857C_arg0 *arg0, T_fn_800983D4_arg1 *arg1) {
+void MrsSpriteObj_search(T_fn_8009857C_arg0 *arg0, T_fn_800983D4_arg1 *arg1) {
     arg0->f1C->set(arg1->f8);
 }
 
-s32 fn_80098594(S80098334 *arg0) {
+s32 MrsSpriteObj_checkend(S80098334 *arg0) {
     Obj80409D10 *temp_r3;
 
     temp_r3 = arg0->f1C;
     return temp_r3->f118 == temp_r3->f124;
 }
 
-s32 fn_800985B0(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
+s32 MrsSpriteObj_setendframe(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
     arg0->f1C->f124 = (f32) arg1->f8;
     return 0;
 }
 
-void *fn_800985C4(Obj803EB074 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *fn_8001787C(s32, void *);
-    M2C_UNK fn_80096048(void *, s32, s32);
-    void *fn_800B82D0(void *, void *, s32, s32);
+void *MrsSpriteRes_ctor(MrsSpriteRes *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *GnkTask_New(s32, void *);
+    M2C_UNK MrsResource_ctor(void *, s32, s32);
+    void *GnuSprite_ctor2(void *, void *, s32, s32);
 
     void *temp_r3;
     void *var_r4;
 
-    fn_80096048(arg0, arg1, arg4);
-    arg0->f10 = lbl_803EB074;
-    temp_r3 = fn_8001787C(0x5C, lbl_803EB074);
+    MrsResource_ctor(arg0, arg1, arg4);
+    arg0->f10 = MrsSpriteRes_vtbl;
+    temp_r3 = GnkTask_New(0x5C, MrsSpriteRes_vtbl);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r4 = fn_800B82D0(temp_r3, arg0, arg2, arg3);
+        var_r4 = GnuSprite_ctor2(temp_r3, arg0, arg2, arg3);
     }
     arg0->f38 = var_r4;
     arg0->f4 = ((s32)arg0->f4) | 0x80000000;
     return arg0;
 }
 
-void *fn_80098654(Obj803EB074 *arg0, s32 arg1) {
+void *MrsSpriteRes_dtor(MrsSpriteRes *arg0, s32 arg1) {
 
     Obj *child;
 
     if (arg0 != NULL) {
         child = ((Obj *)arg0->f38);
-        arg0->f10 = lbl_803EB074;
+        arg0->f10 = MrsSpriteRes_vtbl;
         if (child != NULL) {
             child->destroy();
             arg0->f38 = NULL;
         }
-        fn_800960FC(arg0, 0);
+        MrsResource_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-s32 fn_800986E4(void *arg0, s32 arg1) {
+s32 MrsSpriteRes_IsType(void *arg0, s32 arg1) {
     if ((arg1 == 1) || (arg1 == 4)) {
         return 1;
     }
     return 0;
 }
 
-void fn_80098704(Obj803EB074 *arg0) {
+void MrsSpriteRes_Phase2Pre(MrsSpriteRes *arg0) {
     if (arg0->f38_p->f4 & 0x80000000) {
         arg0->f4 = arg0->f4 | 0x80000000;
     } else {
@@ -365,7 +365,7 @@ void fn_80098704(Obj803EB074 *arg0) {
     arg0->f4 = arg0->f4 & 0xBFFFFFFF;
 }
 
-s32 fn_8009878C(Obj803EB0B0 *arg0) {
+s32 fn_8009878C(MrsSpriteObj *arg0) {
     return arg0->f1C;
 }
 
@@ -373,45 +373,45 @@ s32 fn_8009878C(Obj803EB0B0 *arg0) {
 
 extern char lbl_803B88C0[];
 extern char lbl_803B88CC[];
-void fn_803ABC60(); void fn_803ABC64();
-void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74(); void fn_803ABC78();
-void fn_803ABC7C(); void fn_803ABC80(); void fn_803ABC88(); void fn_800074F8();
+void IzTask_Phase1Pre(); void IzTask_Phase1Post();
+void IzTask_Phase2Post(); void IzTask_Phase3Pre(); void IzTask_Phase3Post(); void IzTask_Phase4Pre();
+void IzTask_Phase4Post(); void IzTask_CanDelete(); void IzTask_Slot30(); void IzTask_Kill();
 
 // The original is a C++ table filled at start-up (pointer-to-member casts): the object is const, so mwcc
 // lets the epilogue restores pass its stores (the "early restore" shape).
-extern __declspec(section ".data") const Entry_98794 lbl_803EAFC0[9] = {
+extern __declspec(section ".data") const Entry_98794 MrsSpriteObj_CommandTable[9] = {
     { 1, lbl_80571AE0 }, { 2, lbl_80571AE8 }, { 3, lbl_80571AEC },
     { 0x100, lbl_80571AF4 }, { 0x101, lbl_80571AFC }, { 0x102, lbl_80571B04 },
     { 0x103, lbl_803B88C0 }, { 0x104, lbl_803B88CC }, { 0 },
 };
-void *lbl_803EB074[15] = {
-    0, 0, fn_80098654, fn_803ABC60, fn_803ABC64, fn_80098704, fn_803ABC6C, fn_803ABC70,
-    fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80, fn_803ABC88, fn_800074F8, fn_800986E4,
+void *MrsSpriteRes_vtbl[15] = {
+    0, 0, MrsSpriteRes_dtor, IzTask_Phase1Pre, IzTask_Phase1Post, MrsSpriteRes_Phase2Pre, IzTask_Phase2Post, IzTask_Phase3Pre,
+    IzTask_Phase3Post, IzTask_Phase4Pre, IzTask_Phase4Post, IzTask_CanDelete, IzTask_Slot30, IzTask_Kill, MrsSpriteRes_IsType,
 };
-void *lbl_803EB0B0[4] = { 0, 0, fn_8009807C, fn_8009878C };
-static Pmf_98794 pmf0_98794 = { 0, -1, fn_80098114 };
-static Pmf_98794 pmf1_98794 = { 0, -1, fn_80098230 };
-static Pmf_98794 pmf2_98794 = { 0, -1, fn_800983D4 };
-static Pmf_98794 pmf3_98794 = { 0, -1, fn_80098334 };
-static Pmf_98794 pmf4_98794 = { 0, -1, fn_80098384 };
-static Pmf_98794 pmf5_98794 = { 0, -1, fn_8009857C };
-static Pmf_98794 pmf6_98794 = { 0, -1, fn_80098594 };
-static Pmf_98794 pmf7_98794 = { 0, -1, fn_800985B0 };
+void *MrsSpriteObj_vtbl[4] = { 0, 0, fn_8009807C, fn_8009878C };
+static Pmf_98794 pmf0_98794 = { 0, -1, MrsSpriteObj_init };
+static Pmf_98794 pmf1_98794 = { 0, -1, MrsSpriteObj_put };
+static Pmf_98794 pmf2_98794 = { 0, -1, MrsSpriteObj_status };
+static Pmf_98794 pmf3_98794 = { 0, -1, MrsSpriteObj_frame };
+static Pmf_98794 pmf4_98794 = { 0, -1, MrsSpriteObj_speed };
+static Pmf_98794 pmf5_98794 = { 0, -1, MrsSpriteObj_search };
+static Pmf_98794 pmf6_98794 = { 0, -1, MrsSpriteObj_checkend };
+static Pmf_98794 pmf7_98794 = { 0, -1, MrsSpriteObj_setendframe };
 
-void fn_80098794(void) {
+void MrsSpriteObj_SInit(void) {
     extern const Pmf lbl_803C9750;
-    *(Pmf *)&lbl_803EAFC0[0].fn = *(Pmf *)&pmf0_98794;
-    *(Pmf *)&lbl_803EAFC0[1].fn = *(Pmf *)&pmf1_98794;
-    *(Pmf *)&lbl_803EAFC0[2].fn = *(Pmf *)&pmf2_98794;
-    *(Pmf *)&lbl_803EAFC0[3].fn = *(Pmf *)&pmf3_98794;
-    *(Pmf *)&lbl_803EAFC0[4].fn = *(Pmf *)&pmf4_98794;
-    *(Pmf *)&lbl_803EAFC0[5].fn = *(Pmf *)&pmf5_98794;
-    *(Pmf *)&lbl_803EAFC0[6].fn = *(Pmf *)&pmf6_98794;
-    *(Pmf *)&lbl_803EAFC0[7].fn = *(Pmf *)&pmf7_98794;
-    *(Pmf *)&lbl_803EAFC0[8].fn = lbl_803C9750;
+    *(Pmf *)&MrsSpriteObj_CommandTable[0].fn = *(Pmf *)&pmf0_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[1].fn = *(Pmf *)&pmf1_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[2].fn = *(Pmf *)&pmf2_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[3].fn = *(Pmf *)&pmf3_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[4].fn = *(Pmf *)&pmf4_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[5].fn = *(Pmf *)&pmf5_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[6].fn = *(Pmf *)&pmf6_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[7].fn = *(Pmf *)&pmf7_98794;
+    *(Pmf *)&MrsSpriteObj_CommandTable[8].fn = lbl_803C9750;
 }
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3104)(void) = fn_80098794;
+__declspec(section ".ctors") static void (*const lbl_803B3104)(void) = MrsSpriteObj_SInit;
 #pragma force_active reset
 
 /* .rodata 803B88C0-803B8930 */

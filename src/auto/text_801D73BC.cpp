@@ -40,17 +40,17 @@ extern const u32 lbl_803C50B0[48];
 void * fn_801D7408(Obj80407A48 *arg0, s32 arg1);
 void fn_801D7708(Obj80407A48 *arg0);
 extern void *lbl_80407A48[];
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80407A48[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D7408, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_801D7708, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *lbl_80407A48[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_801D7408, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)fn_801D7708, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
 static inline f32 FrameStep_801D7708(void) {
     extern T_lbl_8043B210 lbl_8043B210;
@@ -59,11 +59,11 @@ static inline f32 FrameStep_801D7708(void) {
 }
 
 void *fn_801D73BC(Obj80407A48 *arg0, void *owner) {
-    M2C_UNK fn_800177E8();
+    M2C_UNK GnkTask_ctor2();
     void fn_801D7474(Obj80407A48 *arg0);
     void fn_801D76C8(void *);
 
-    fn_800177E8();
+    GnkTask_ctor2();
     arg0->f10 = lbl_80407A48;
     ((void (*)(void *, void *))fn_801D7474)(arg0, lbl_80407A48);
     fn_801D76C8(arg0);
@@ -71,16 +71,16 @@ void *fn_801D73BC(Obj80407A48 *arg0, void *owner) {
 }
 
 void *fn_801D7408(Obj80407A48 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_801D74A0(Obj80407A48 *, void *);
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_80407A48;
         fn_801D74A0(arg0, lbl_80407A48);
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -108,11 +108,11 @@ void fn_801D74A0(Obj80407A48 *arg0, void *arg1) {
 void fn_801D74F8(Obj80407A48 *arg0,s32 arg1) {
  void fn_801D76C8(void *);
  void fn_801D77B4(s32,Obj80407A48 *);
- void *fn_8000D760(s32);
+ void *GnkNew(s32);
  void *fn_800B784C(void *,s32);
  void fn_800B7980(void *,const void *,const void *,const void *,const void *);
  void fn_800B7AC0(void *,s32,s32,s32,f32,f32,f32,f32,f32,f32);
- M2C_UNK fn_80096DC8(s32,M2C_UNK,s32 *,s32 *);
+ M2C_UNK MrsResSlot_Command2(s32,M2C_UNK,s32 *,s32 *);
  
  s32 spC,sp8;
  const u8 *p;
@@ -123,21 +123,21 @@ void fn_801D74F8(Obj80407A48 *arg0,s32 arg1) {
  fn_801D74A0(arg0,(void *)arg1);
  fn_801D7474(arg0);
  fn_801D76C8(arg0);
- obj=fn_8000D760(0x24);
+ obj=GnkNew(0x24);
  if(obj!=NULL) obj=fn_800B784C(obj,arg0->config.count);
  arg0->f34_1=obj;
  for(i=0,p=(const u8 *)lbl_803C50B0;i<3;i++,p+=32) fn_800B7980(arg0->f34_1,p,p+8,p+16,p+24);
  fn_800B7AC0(arg0->f34_1,0x800,-0x4000,0x4000,556.0f,392.0f,54.0f,54.0f,66.0f,67.0f);
  for(j=3,q=(const u8 *)lbl_803C50B0+96;j<6;j++,q+=32) fn_800B7980(arg0->f34_1,q,q+8,q+16,q+24);
  sp8=(s32)arg0; spC=(s32)fn_801D77B4;
- fn_80096DC8(arg1,0x100,&spC,&sp8);
+ MrsResSlot_Command2(arg1,0x100,&spC,&sp8);
 }
 
 s32 fn_801D7628(Obj80407A48 *arg0, s32 arg1, void *arg2) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     void *fn_800B784C(void *, s32);
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
-    M2C_UNK fn_80096DC8(s32, M2C_UNK, s32 *, s32 *);
+    M2C_UNK IzMemCopy(void *, void *, s32);
+    M2C_UNK MrsResSlot_Command2(s32, M2C_UNK, s32 *, s32 *);
     void fn_801D77B4(s32, Obj80407A48 *);
     s32 spC;
     s32 sp8;
@@ -145,15 +145,15 @@ s32 fn_801D7628(Obj80407A48 *arg0, s32 arg1, void *arg2) {
 
     fn_801D74A0(arg0, (void *) arg1);
     fn_801D7474(arg0);
-    fn_8037EDD0(&arg0->config, arg2, 0x18);
-    obj = fn_8000D760(0x24);
+    IzMemCopy(&arg0->config, arg2, 0x18);
+    obj = GnkNew(0x24);
     if (obj != NULL) {
         obj = fn_800B784C(obj, arg0->config.count);
     }
     arg0->f34_1 = obj;
     sp8 = (s32) arg0;
     spC = (s32) fn_801D77B4;
-    fn_80096DC8(arg1, 0x100, &spC, &sp8);
+    MrsResSlot_Command2(arg1, 0x100, &spC, &sp8);
     return ((s32)arg0->f34_1);
 }
 

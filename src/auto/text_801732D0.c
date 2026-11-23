@@ -1,6 +1,6 @@
 /* Functions from 0x801732D0 to 0x801746AC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj804037E8.h"
+#include "cls/SlgCameraSys.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80174094_801732D0: first parameter of fn_80174094 */
 #define S_fn_80174094_801732D0_MEMBERS \
@@ -144,35 +144,35 @@ struct T_fn_80174094_obj { T_fn_80174094_obj_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-extern T_lbl_805709A0 *lbl_805709A0;
+extern T_lbl_805709A0 *gHyCurrentEnv;
 
-extern T_lbl_8056FFC8 *lbl_8056FFC8;
+extern T_lbl_8056FFC8 *gSlgRoot;
 
-f32 fn_80381560(s32);
+f32 IzItoF(s32);
 
 
 void fn_80171F90(void *, void *, void *, void *);
 
 void fn_80171598(void *, void *, void *, void *);
-extern T_lbl_8056FFE8 *lbl_8056FFE8;
-void *fn_8019F284(void *, s32);
+extern T_lbl_8056FFE8 *gSlgFreeCursor;
+void *SlgUnits_FindById(void *, s32);
 
-extern T_lbl_8056FF68 *lbl_8056FF68;
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FF68 *gSlgFlag;
+extern T_lbl_8056FFBC *gSlgWork;
 
-extern T_lbl_8056FF40 *lbl_8056FF40;
+extern T_lbl_8056FF40 *gSlgPadSys;
 s32 fn_80188764();
 
 static inline s32 PadHeld73718(u32 mask) {
-    if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
-    return (lbl_8056FF40->f80 & mask) != 0;
+    if (gSlgPadSys == NULL || fn_80188764() == 0) return 0;
+    return (gSlgPadSys->f80 & mask) != 0;
 }
 
 void fn_8016FB80(s32);
 
-void fn_803A11D0(void *, void *, void *);
-void fn_803A1100(void *, void *);
-void fn_803A12B0(void *, void *, f32);
+void IzVec_Add(void *, void *, void *);
+void IzVec_Normalize(void *, void *);
+void IzVec_Scale(void *, void *, f32);
 
 M2C_UNK fn_8016F840(void *arg0, s32 arg1);
 
@@ -195,35 +195,35 @@ void fn_80170FD4(void *self,s32 reset);
 M2C_UNK fn_80173150(void *arg0);
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_801732D0(Obj804037E8 *arg0) {
+void fn_801732D0(SlgCameraSys *arg0) {
 
-extern T_lbl_8056FFC8 *lbl_8056FFC8;
-extern T_lbl_8056FF30 *lbl_8056FF30;
-s32 fn_80381544(f32); M2C_UNK fn_800B167C(struct Obj803EC338 *, void *); M2C_UNK fn_800B15F8(struct Obj803EC338 *, void *); void fn_80171F90(void*,void*,void*,void*);
-s32 fn_8037F970(s32); s32 fn_801887C4(void);
+extern T_lbl_8056FFC8 *gSlgRoot;
+extern T_lbl_8056FF30 *gSlgCameraSys;
+s32 IzFtoI(f32); M2C_UNK fn_800B167C(struct Obj803EC338 *, void *); M2C_UNK fn_800B15F8(struct Obj803EC338 *, void *); void fn_80171F90(void*,void*,void*,void*);
+s32 IzPadClient_GetDeviceType(s32); s32 fn_801887C4(void);
 f32 pos[4],rot[4];
 T_lbl_8056FFBC_f68 *target; T_lbl_8056FFC8 *clock; Obj804037E8_cam *prm; u32 flags; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;
 if(!(arg0->f4&0x20000000))return;
-active=lbl_8056FF30?lbl_8056FF30->f4C&8:0;
+active=gSlgCameraSys?gSlgCameraSys->f4C&8:0;
 if(!active)return;
 target=NULL;
 switch(arg0->f60){
-case 1:target=lbl_8056FFBC->f68;break;
-case 2:target=fn_8019F284(lbl_8056FFBC->f64,arg0->f68);break;
-case 3:target=lbl_8056FFE8?lbl_8056FFE8->f140:NULL;break;
+case 1:target=gSlgWork->f68;break;
+case 2:target=SlgUnits_FindById(gSlgWork->f64,arg0->f68);break;
+case 3:target=gSlgFreeCursor?gSlgFreeCursor->f140:NULL;break;
 }
 if(!target)return;
 changed=0;
-active=lbl_8056FF30?lbl_8056FF30->f4C&8:0;
+active=gSlgCameraSys?gSlgCameraSys->f4C&8:0;
 if(active){
-if(!lbl_8056FF40||!fn_80188764())held=0;else held=(lbl_8056FF40->f78&0x410)!=0;
+if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x410)!=0;
 if(held){
-mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
+mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==1){
-if(!lbl_8056FF40||!fn_80188764())held=0;else held=(lbl_8056FF40->f78&0x20)!=0;
+if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x20)!=0;
 if(held)goto follow;
 }
-mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
+mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==2){
 follow:
 if(!fn_801887C4()){
@@ -231,23 +231,23 @@ angle=target->fF0-32768;
 wrapped=(angle&65535)|0xffff0000;if(angle>=0)wrapped=angle&65535;if(wrapped>=32768)wrapped=wrapped-65536+1;else if(wrapped< -32768)wrapped=wrapped+65536-1;
 angle=wrapped-arg0->f70;
 delta=(angle&65535)|0xffff0000;if(angle>=0)delta=angle&65535;if(delta>=32768)delta=delta-65536+1;else if(delta< -32768)delta=delta+65536-1;
-clock=lbl_8056FFC8; flags=clock->f5C->f18&0xed00000;
+clock=gSlgRoot; flags=clock->f5C->f18&0xed00000;
 scale=1.0f>2.0f/(((flags)==0xed00000)?0.0f:clock->f50)?1.0f:2.0f/(((flags)==0xed00000)?0.0f:clock->f50);
-arg0->f70+=fn_80381544(fn_80381560(delta)/scale);changed=1;
+arg0->f70+=IzFtoI(IzItoF(delta)/scale);changed=1;
 }
 }
 }else{
-if(0.0f!=lbl_8056FFBC->f3094){
+if(0.0f!=gSlgWork->f3094){
 struct AxisRef { f32 *p; } axisRef;
-f32 *axisPtr=(&lbl_8056FFBC->f3094);
+f32 *axisPtr=(&gSlgWork->f3094);
 axisRef=*(struct AxisRef*)&axisPtr;
-rate=((lbl_8056FFC8->f5C->f18&0xed00000)==0xed00000)?0.0f:lbl_8056FFC8->f50;
+rate=((gSlgRoot->f5C->f18&0xed00000)==0xed00000)?0.0f:gSlgRoot->f50;
 prm=arg0->f58;
 rate=prm->f0*rate;
 value=rate * *axisRef.p;
-arg0->f70+=fn_80381544(182.04445f*value);changed=1;
+arg0->f70+=IzFtoI(182.04445f*value);changed=1;
 }}
-zero=0.0f; axis=lbl_8056FFBC->f3098;
+zero=0.0f; axis=gSlgWork->f3098;
 if(zero!=axis){
 prm=arg0->f58;
 value=prm->f4*axis+arg0->f7C;
@@ -272,62 +272,62 @@ arg0->f4|=2;
 
 #pragma push
 
-void fn_80173718(Obj804037E8 *arg0) {
-extern T_lbl_8056FF30 *lbl_8056FF30;
-s32 fn_8037F970(s32);s32 fn_80381544(f32);s32 fn_801887C4(void);M2C_UNK fn_80173150(void*);
+void fn_80173718(SlgCameraSys *arg0) {
+extern T_lbl_8056FF30 *gSlgCameraSys;
+s32 IzPadClient_GetDeviceType(s32);s32 IzFtoI(f32);s32 fn_801887C4(void);M2C_UNK fn_80173150(void*);
 u8 mode; s32 held,active; void *target; Obj804037E8_cam *prm; f32 axis; s32 lower,upper,limit,angle,wrapped; f32 value;
 if(!(arg0->f4&0x20000000))return;
-mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
+mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==1 && PadHeld73718(0x20))goto toggle;
-mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
+mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==2){
 toggle:
 if(PadHeld73718(0x410)){arg0->f64=(arg0->f64+1)%2;fn_80173150(arg0);}
 }
-active=lbl_8056FF30?lbl_8056FF30->f4C&8:0;
+active=gSlgCameraSys?gSlgCameraSys->f4C&8:0;
 if(!active)return;
 target=NULL;
 switch(arg0->f60){
-case 1:target=lbl_8056FFBC->f68;break;
-case 2:target=fn_8019F284(lbl_8056FFBC->f64,arg0->f68);break;
-case 3:target=lbl_8056FFE8?lbl_8056FFE8->f140:NULL;break;
+case 1:target=gSlgWork->f68;break;
+case 2:target=SlgUnits_FindById(gSlgWork->f64,arg0->f68);break;
+case 3:target=gSlgFreeCursor?gSlgFreeCursor->f140:NULL;break;
 }
 if(!target)return;
-if(fn_801887C4()==0 && 0.0f==(value=lbl_8056FFBC->f30A8)){
+if(fn_801887C4()==0 && 0.0f==(value=gSlgWork->f30A8)){
 arg0->f6C=0;arg0->f70=0;
 }else{
-active=lbl_8056FF30?lbl_8056FF30->f4C&8:0;
+active=gSlgCameraSys?gSlgCameraSys->f4C&8:0;
 if(active){
-axis=lbl_8056FFBC->f3094;
+axis=gSlgWork->f3094;
 prm=arg0->f58;
-arg0->f70=fn_80381544(182.04445f*(prm->f8*axis));
-axis=lbl_8056FFBC->f3098;
-if(axis>=0.0f){prm=arg0->f58;arg0->f6C=fn_80381544(182.04445f*(prm->fC*axis));}
-else{prm=arg0->f58;arg0->f6C=fn_80381544(182.04445f*(prm->f10*axis));}
+arg0->f70=IzFtoI(182.04445f*(prm->f8*axis));
+axis=gSlgWork->f3098;
+if(axis>=0.0f){prm=arg0->f58;arg0->f6C=IzFtoI(182.04445f*(prm->fC*axis));}
+else{prm=arg0->f58;arg0->f6C=IzFtoI(182.04445f*(prm->f10*axis));}
 }}
 angle=arg0->f6C;wrapped=(angle&65535)|0xffff0000;if(angle>=0)wrapped=angle&65535;if(wrapped>=32768)wrapped=wrapped-65536+1;else if(wrapped< -32768)wrapped=wrapped+65536-1;arg0->f6C=wrapped;
 angle=arg0->f70;wrapped=(angle&65535)|0xffff0000;if(angle>=0)wrapped=angle&65535;if(wrapped>=32768)wrapped=wrapped-65536+1;else if(wrapped< -32768)wrapped=wrapped+65536-1;arg0->f70=wrapped;
-lower=fn_80381544(182.04445f*(value=(prm=arg0->f58)->f10));
-upper=fn_80381544(182.04445f*(value=(prm=arg0->f58)->fC));
+lower=IzFtoI(182.04445f*(value=(prm=arg0->f58)->f10));
+upper=IzFtoI(182.04445f*(value=(prm=arg0->f58)->fC));
 if(arg0->f6C>lower)arg0->f6C=lower;
 else if(arg0->f6C<-upper)arg0->f6C=-upper;
-limit=fn_80381544(182.04445f*(value=(prm=arg0->f58)->f8));
+limit=IzFtoI(182.04445f*(value=(prm=arg0->f58)->f8));
 if(arg0->f70>limit)arg0->f70=limit;
 else if(arg0->f70<-limit)arg0->f70=-limit;
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_80173AAC(Obj804037E8 *arg0) {
+void fn_80173AAC(SlgCameraSys *arg0) {
 void fn_80170D1C(void*);
 void fn_80170FD4(void*,s32);
-s32 fn_8037F970(s32);
-s32 fn_80381544(f32);
-void fn_803787CC(void*,void*,void*);
-void fn_803A1100(void*,void*);
-void fn_803A11D0(void*,void*,void*);
-void fn_803A12B0(void*,void*,f32);
-extern T_lbl_8056FF68 *lbl_8056FF68;
+s32 IzPadClient_GetDeviceType(s32);
+s32 IzFtoI(f32);
+void IzPointSegmentDistance(void*,void*,void*);
+void IzVec_Normalize(void*,void*);
+void IzVec_Add(void*,void*,void*);
+void IzVec_Scale(void*,void*,f32);
+extern T_lbl_8056FF68 *gSlgFlag;
 Box673B4 bounds;
 QuatA040 scaled,neg1,neg2,sum,delta1,delta2,t0,t1,t2,t3;
 T_lbl_8056FFBC_f50 *data; Box673B4 *box; T_lbl_8056FF40 *input;
@@ -336,60 +336,60 @@ u8 mode;
 s32 held;
 f32 rate,axis,axis2,rate2,speed;
 if(!(arg0->f4&0x20000000))return;
-mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
+mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==1){
-if(!lbl_8056FF40||!fn_80188764())held=0;else held=(lbl_8056FF40->f78&0x20)!=0;
+if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x20)!=0;
 if(held)goto toggle;
 }
-mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
+mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
 if(mode==2){
 toggle:
-if(!lbl_8056FF40||!fn_80188764())held=0;else held=(lbl_8056FF40->f78&0x410)!=0;
+if(!gSlgPadSys||!fn_80188764())held=0;else held=(gSlgPadSys->f78&0x410)!=0;
 if(held){fn_80170D1C(arg0);return;}
 }
-data=lbl_8056FFBC->f50;
-if(data)entry=&data->f20[lbl_8056FF68->f8];else entry=0;
+data=gSlgWork->f50;
+if(data)entry=&data->f20[gSlgFlag->f8];else entry=0;
 box=&entry->f4C;
-fn_803A11D0(&t0,&box->a,&box->b);sum=t0;
-fn_803A12B0(&t1,&sum,(-0.5f));scaled=t1;
-bounds=entry->f70; input=lbl_8056FF40;
+IzVec_Add(&t0,&box->a,&box->b);sum=t0;
+IzVec_Scale(&t1,&sum,(-0.5f));scaled=t1;
+bounds=entry->f70; input=gSlgPadSys;
 bounds.a.x+=scaled.x;
 bounds.a.y+=scaled.y;
 bounds.a.z+=scaled.z;
-mode=input?fn_8037F970(input->f4C):0;
-switch(mode){default:axis=0.0f;break;case 1:axis=lbl_8056FFBC->f3084;break;case 2:axis=lbl_8056FFBC->f3094;break;}
+mode=input?IzPadClient_GetDeviceType(input->f4C):0;
+switch(mode){default:axis=0.0f;break;case 1:axis=gSlgWork->f3084;break;case 2:axis=gSlgWork->f3094;break;}
 if(entry->f0==2){
-fn_803A1100(&neg1,&entry->f70.b);
-fn_803A12B0(&t2,&neg1,30.0f*axis);delta1=t2;
+IzVec_Normalize(&neg1,&entry->f70.b);
+IzVec_Scale(&t2,&neg1,30.0f*axis);delta1=t2;
 arg0->f88+=delta1.x;
 arg0->f8C+=delta1.y;
 arg0->f90+=delta1.z;
-fn_803787CC(&arg0->f88,&arg0->f88,&bounds);
+IzPointSegmentDistance(&arg0->f88,&arg0->f88,&bounds);
 }else{
 rate=0.0f;
 if(rate!=axis){
-rate=((lbl_8056FFC8->f5C->f18&0xed00000)==0xed00000)?0.0f:lbl_8056FFC8->f50;
-speed=0.005493164f*fn_80381560(entry->f130);
+rate=((gSlgRoot->f5C->f18&0xed00000)==0xed00000)?0.0f:gSlgRoot->f50;
+speed=0.005493164f*IzItoF(entry->f130);
 speed*= rate;
-arg0->f70+=fn_80381544(182.04445f*(axis*speed));
+arg0->f70+=IzFtoI(182.04445f*(axis*speed));
 }
 }
-mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
-switch(mode){default:axis2=0.0f;break;case 1:axis2=lbl_8056FFBC->f3088;break;case 2:axis2=lbl_8056FFBC->f3098;break;}
+mode=gSlgPadSys?IzPadClient_GetDeviceType(gSlgPadSys->f4C):0;
+switch(mode){default:axis2=0.0f;break;case 1:axis2=gSlgWork->f3088;break;case 2:axis2=gSlgWork->f3098;break;}
 if(entry->f0==1){
-fn_803A1100(&neg2,&entry->f70.b);
-fn_803A12B0(&t3,&neg2,30.0f*axis2);delta2=t3;
+IzVec_Normalize(&neg2,&entry->f70.b);
+IzVec_Scale(&t3,&neg2,30.0f*axis2);delta2=t3;
 arg0->f88+=delta2.x;
 arg0->f8C+=delta2.y;
 arg0->f90+=delta2.z;
-fn_803787CC(&arg0->f88,&arg0->f88,&bounds);
+IzPointSegmentDistance(&arg0->f88,&arg0->f88,&bounds);
 }else{
 rate2=0.0f;
 if(rate2!=axis2){
-rate2=((lbl_8056FFC8->f5C->f18&0xed00000)==0xed00000)?0.0f:lbl_8056FFC8->f50;
-speed=0.005493164f*fn_80381560(entry->f12C);
+rate2=((gSlgRoot->f5C->f18&0xed00000)==0xed00000)?0.0f:gSlgRoot->f50;
+speed=0.005493164f*IzItoF(entry->f12C);
 speed*= rate2;
-arg0->f6C-=fn_80381544(182.04445f*(axis2*speed));
+arg0->f6C-=IzFtoI(182.04445f*(axis2*speed));
 }
 }
 fn_80170FD4(arg0,0);
@@ -397,33 +397,33 @@ fn_80170FD4(arg0,0);
 
 #pragma pop
 
-void fn_80174140(Obj804037E8 *);
-void fn_80174190(Obj804037E8 *);
-void fn_801741D8(Obj804037E8 *);
-void fn_801741E8(Obj804037E8 *);
-void fn_80174280(Obj804037E8 *);
+void fn_80174140(SlgCameraSys *);
+void fn_80174190(SlgCameraSys *);
+void fn_801741D8(SlgCameraSys *);
+void fn_801741E8(SlgCameraSys *);
+void fn_80174280(SlgCameraSys *);
 void fn_801742D4(void);
 void fn_801742D8(void);
-void fn_801742DC(Obj804037E8 *);
-void fn_801742EC(Obj804037E8 *);
+void fn_801742DC(SlgCameraSys *);
+void fn_801742EC(SlgCameraSys *);
 static void fn_80174094(S_fn_80174094_801732D0 *arg0);
 static void fn_80174130(S_fn_80174130_801732D0 *arg0);
 
-void fn_80173F5C(Obj804037E8 *arg0, u32 arg1) {
-extern T_lbl_8056FF68 *lbl_8056FF68;
-void fn_80174140(Obj804037E8 *);
-void fn_80174190(Obj804037E8 *);
-void fn_801741D8(Obj804037E8 *);
-void fn_801741E8(Obj804037E8 *);
-void fn_80174280(Obj804037E8 *);
+void SlgCameraSys_Procedure(SlgCameraSys *arg0, u32 arg1) {
+extern T_lbl_8056FF68 *gSlgFlag;
+void fn_80174140(SlgCameraSys *);
+void fn_80174190(SlgCameraSys *);
+void fn_801741D8(SlgCameraSys *);
+void fn_801741E8(SlgCameraSys *);
+void fn_80174280(SlgCameraSys *);
 void fn_801742D4(void);
 void fn_801742D8(void);
-void fn_801742DC(Obj804037E8 *);
-void fn_801742EC(Obj804037E8 *);
-void fn_8017433C(Obj804037E8 *);
-void fn_801744B8(Obj804037E8 *);
+void fn_801742DC(SlgCameraSys *);
+void fn_801742EC(SlgCameraSys *);
+void fn_8017433C(SlgCameraSys *);
+void fn_801744B8(SlgCameraSys *);
 void fn_80170D1C(void *);
-void fn_801744FC(Obj804037E8 *);
+void fn_801744FC(SlgCameraSys *);
 void fn_801746AC(void *);
 void fn_80174988(void);
 void fn_8017498C(void);
@@ -431,7 +431,7 @@ void fn_80174990(void *);
 void fn_80174A5C(void *);
 void fn_80174A9C(void *);
 void fn_80174B6C(void *);
-void fn_80174284(Obj804037E8 *);
+void fn_80174284(SlgCameraSys *);
 void fn_80174BAC(void *);
 void fn_80174C20(void *);
 void fn_80174C58(void *);
@@ -524,12 +524,12 @@ default: return;
 }
 
 static void fn_80174094(S_fn_80174094_801732D0 *arg0) {
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+    extern T_lbl_8056FF68 *gSlgFlag;
     T_fn_80174094_obj *obj; T80173AAC_entry *entry; T_lbl_8056FFBC_f50 *data; T_lbl_8056FFBC *mgr;
     arg0->f4&=~0x40;
-    mgr=lbl_8056FFBC;
+    mgr=gSlgWork;
     data=mgr->f50;
-    entry=data ? &data->f20[lbl_8056FF68->f8] : NULL;
+    entry=data ? &data->f20[gSlgFlag->f8] : NULL;
     if(entry ? entry->f0 : 0) return;
     obj=mgr->f224 == 0 ? NULL : mgr->f98;
     if(obj) {
@@ -542,18 +542,18 @@ static void fn_80174130(S_fn_80174130_801732D0 *arg0) {
     arg0->f4|=0x40;
 }
 
-void fn_80174140(Obj804037E8 *arg0) {
-    M2C_UNK fn_8035E8EC(void *, const void *);
-    extern T_lbl_805709A0 *lbl_805709A0;
+void fn_80174140(SlgCameraSys *arg0) {
+    M2C_UNK HyCamera_SetUp(void *, const void *);
+    extern T_lbl_805709A0 *gHyCurrentEnv;
     extern const u8 lbl_803C4928[];
 
-    if (lbl_805709A0->f24 != NULL) {
-        fn_8035E8EC(lbl_805709A0->f24, lbl_803C4928);
+    if (gHyCurrentEnv->f24 != NULL) {
+        HyCamera_SetUp(gHyCurrentEnv->f24, lbl_803C4928);
     }
     fn_8016F920(arg0, 0);
 }
 
-void fn_80174190(Obj804037E8 *arg0) {
+void fn_80174190(SlgCameraSys *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
     void fn_8016FB80(M2C_UNK);
 
@@ -562,23 +562,23 @@ void fn_80174190(Obj804037E8 *arg0) {
     fn_8016FB80(1);
 }
 
-void fn_801741D8(Obj804037E8 *arg0) {
+void fn_801741D8(SlgCameraSys *arg0) {
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0xDFFFFFFF);
 }
 
-void fn_801741E8(Obj804037E8 *arg0) {
+void fn_801741E8(SlgCameraSys *arg0) {
     M2C_UNK fn_80173150(void *);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+    extern T_lbl_8056FFBC *gSlgWork;
+    extern T_lbl_8056FF68 *gSlgFlag;
     T_lbl_8056FFBC_f50 *temp_r4;
     s32 *var_r3;
     s32 active;
 
     arg0->f4 |= 0x800;
     fn_80173150(arg0);
-    temp_r4 = lbl_8056FFBC->f50;
+    temp_r4 = gSlgWork->f50;
     if (temp_r4 != NULL) {
-        var_r3 = &temp_r4->f20[lbl_8056FF68->f8].f0;
+        var_r3 = &temp_r4->f20[gSlgFlag->f8].f0;
     } else {
         var_r3 = NULL;
     }
@@ -591,13 +591,13 @@ void fn_801741E8(Obj804037E8 *arg0) {
     arg0->f4 |= 0x20000000;
 }
 
-void fn_80174280(Obj804037E8 *arg0) {
+void fn_80174280(SlgCameraSys *arg0) {
     void fn_80170408(void *);
     fn_80170408(arg0);
 }
 
-void fn_80174284(Obj804037E8 *arg0);
-void fn_80174284(Obj804037E8 *arg0) {
+void fn_80174284(SlgCameraSys *arg0);
+void fn_80174284(SlgCameraSys *arg0) {
     void fn_8016FDC8();
     s32 temp_r31;
 
@@ -615,13 +615,13 @@ void fn_801742D8(void) {
 
 }
 
-void fn_801742DC(Obj804037E8 *arg0) {
+void fn_801742DC(SlgCameraSys *arg0) {
     void fn_8016FB9C(void *);
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) | 0x1040);
     fn_8016FB9C(arg0);
 }
 
-void fn_801742EC(Obj804037E8 *arg0) {
+void fn_801742EC(SlgCameraSys *arg0) {
     void fn_8016FC8C(void *);
     fn_8016FC8C(arg0);
     arg0->f4 &= ~0x40;
@@ -629,10 +629,10 @@ void fn_801742EC(Obj804037E8 *arg0) {
     arg0->f4 &= ~0x1000;
 }
 
-void fn_8017433C(Obj804037E8 *arg0);
-void fn_8017433C(Obj804037E8 *arg0) {
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+void fn_8017433C(SlgCameraSys *arg0);
+void fn_8017433C(SlgCameraSys *arg0) {
+    extern T_lbl_8056FFBC *gSlgWork;
+    extern T_lbl_8056FF68 *gSlgFlag;
     void fn_80171598(void *, void *, void *, void *);
     f32 a[4];
     f32 b[4];
@@ -640,15 +640,15 @@ void fn_8017433C(Obj804037E8 *arg0) {
     s32 *e;
     s32 v;
 
-    t = lbl_8056FFBC->f50;
-    if (t != NULL) e = &t->f20[lbl_8056FF68->f8].f0;
+    t = gSlgWork->f50;
+    if (t != NULL) e = &t->f20[gSlgFlag->f8].f0;
     else e = NULL;
     if (e != NULL) v = *e;
     else v = 0;
     if (v != 0) return;
     arg0->f4 |= 2;
-    arg0->f70 = lbl_8056FFBC->f68->f3D4->f98;
-    fn_80171598(arg0, lbl_8056FFBC->f68, a, b);
+    arg0->f70 = gSlgWork->f68->f3D4->f98;
+    fn_80171598(arg0, gSlgWork->f68, a, b);
     t = (T_lbl_8056FFBC_f50 *)arg0->f50;
     t->f30 = a[0];
     t->f34 = a[1];
@@ -679,17 +679,17 @@ void fn_8017433C(Obj804037E8 *arg0) {
     t->fAC = 1;
 }
 
-void fn_801744B8(Obj804037E8 *arg0);
-void fn_801744B8(Obj804037E8 *arg0) {
+void fn_801744B8(SlgCameraSys *arg0);
+void fn_801744B8(SlgCameraSys *arg0) {
     fn_8016F920(arg0, 0);
     arg0->f4 |= 0x40;
     arg0->fF4 = arg0->f60;
 }
 
-void fn_801744FC(Obj804037E8 *arg0);
-void fn_801744FC(Obj804037E8 *arg0) {
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern T_lbl_8056FF68 *lbl_8056FF68;
+void fn_801744FC(SlgCameraSys *arg0);
+void fn_801744FC(SlgCameraSys *arg0) {
+    extern T_lbl_8056FFBC *gSlgWork;
+    extern T_lbl_8056FF68 *gSlgFlag;
     f32 *a;
     T_lbl_8056FFBC_f50 *t;
     s32 *e;
@@ -699,8 +699,8 @@ void fn_801744FC(Obj804037E8 *arg0) {
     arg0->f4 &= ~0x40;
     arg0->f60 = arg0->fF4;
     arg0->f4 |= 2;
-    t = lbl_8056FFBC->f50;
-    if (t != NULL) e = &t->f20[lbl_8056FF68->f8].f0;
+    t = gSlgWork->f50;
+    if (t != NULL) e = &t->f20[gSlgFlag->f8].f0;
     else e = NULL;
     if (e != NULL) v = *e;
     else v = 0;

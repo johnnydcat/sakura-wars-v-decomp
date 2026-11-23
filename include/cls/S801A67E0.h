@@ -9,7 +9,7 @@ typedef struct Obj80406E20_f244 {
 /* S801A67E0_f238_snd: an 8-byte {sound id, volume} row of the parameter block's sound table */
 typedef struct S801A67E0_f238_snd { s32 f0; f32 f4; } S801A67E0_f238_snd;
 /* S801A67E0_f238: the unit's parameter block (Obj80406E20.f238 / Obj80406808.f238 / S801A67E0.f238): the actor
- * ctor fn_801A3E10 copies f1C..f6E into the actor; the motion tables at 0x98/0x188 are copied into S8019F284.f4EC */
+ * ctor SlgUnit_ctor copies f1C..f6E into the actor; the motion tables at 0x98/0x188 are copied into S8019F284.f4EC */
 typedef struct S801A67E0_f238 {
     u8 p0[0x1C];
     s32 f1C;
@@ -98,12 +98,12 @@ typedef struct S801A67E0_f238 {
     f32 f794;
     f32 f798;
     u8 p79C[0x10];
-    u8 f7AC[6][8]; /* six 8-byte counters (fn_800B4718 / fn_800B4758) */
+    u8 f7AC[6][8]; /* six 8-byte counters (GnuValue_GetInt / GnuValue_GetFloat) */
     u8 p7DC[0x20];
     f32 f7FC;
     s32 f800;
 } S801A67E0_f238;
-/* S801A67E0: first parameter of GetGaugeLevel, fn_801A67E0, fn_801B3B30, fn_801B417C, fn_801B43D8, fn_801BC3EC ... */
+/* S801A67E0: first parameter of GetGaugeLevel, fn_801A67E0, SlgUnit_DeleteAbkByOwner, fn_801B417C, fn_801B43D8, fn_801BC3EC ... */
 #define S801A67E0_MEMBERS \
     s32 f0; \
     u8 p4[0x30]; \
@@ -236,7 +236,7 @@ typedef struct S801A67E0_f238 {
     s32 f454; \
     u8 p458[0x4]; \
     s32 f45C; \
-    struct Obj80406BD0 *f460; \
+    struct SlgMyTurnNc *f460; \
     void *f464; \
     void *f468; \
     void *f46C; \

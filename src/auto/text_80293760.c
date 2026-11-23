@@ -131,12 +131,12 @@ void fn_80293970(SndLinkList *arg0) {
 
 void *fn_80293990(void *arg0, s32 arg1) {
     M2C_UNK __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         __dt__Q44nw4r2ut6detail12LinkListImplFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -156,7 +156,7 @@ AxManager *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void) {
 
 AxManager *__dt__Q44nw4r3snd6detail9AxManagerFv(AxManager *arg0, s32 arg1);
 AxManager *__dt__Q44nw4r3snd6detail9AxManagerFv(AxManager *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *(*)(void *, s32), s32, s32);
     M2C_UNK __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, s32);
     void *temp_r3;
@@ -168,7 +168,7 @@ AxManager *__dt__Q44nw4r3snd6detail9AxManagerFv(AxManager *arg0, s32 arg1) {
             __dt__Q44nw4r2ut6detail12LinkListImplFv(temp_r3, 0);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

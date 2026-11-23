@@ -35,128 +35,128 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
-void fn_803A288C(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, s32 (*arg6)(s32, s32));
+void IzVif_ReadS(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, s32 (*arg6)(s32, s32));
 
-void fn_803A2A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void IzVif_ReadV2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-void fn_803A2A4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void IzVif_ReadV3(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-void fn_803A2A54(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void IzVif_ReadV4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-void fn_803A2A5C(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, u32 (*arg6)(s32, s32));
+void IzVif_ReadV4_5(s32 arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, s32 arg5, u32 (*arg6)(s32, s32));
 
-s32 fn_803A2B38(s32 arg0, s32 **arg1);
+s32 IzVif_Fetch32(s32 arg0, s32 **arg1);
 
-s32 fn_803A2B58(s32 arg0, u16 **arg1);
+s32 IzVif_Fetch16(s32 arg0, u16 **arg1);
 
-s32 fn_803A2BC8(s32 arg0, u8 **arg1);
+s32 IzVif_Fetch8(s32 arg0, u8 **arg1);
 
-s32 fn_803A2C1C(s32 arg0, u16 **arg1);
+s32 IzVif_Fetch16Raw(s32 arg0, u16 **arg1);
 
-void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)());
+void IzVif_Unpack(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)());
 
-void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A288C();
-    s32 fn_803A2B38();
+void IzVif_UnpackS32(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadS();
+    s32 IzVif_Fetch32();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, (void (*)()) fn_803A2B38);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadS, (void (*)()) IzVif_Fetch32);
 }
 
-void fn_803A2EFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A288C();
-    s32 fn_803A2B58();
+void IzVif_UnpackS16(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadS();
+    s32 IzVif_Fetch16();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, (void (*)()) fn_803A2B58);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadS, (void (*)()) IzVif_Fetch16);
 }
 
-void fn_803A2F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A288C();
-    s32 fn_803A2BC8();
+void IzVif_UnpackS8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadS();
+    s32 IzVif_Fetch8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A288C, (void (*)()) fn_803A2BC8);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadS, (void (*)()) IzVif_Fetch8);
 }
 
-void fn_803A2F24(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A44();
-    s32 fn_803A2B38();
+void IzVif_UnpackV2_32(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV2();
+    s32 IzVif_Fetch32();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, (void (*)()) fn_803A2B38);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV2, (void (*)()) IzVif_Fetch32);
 }
 
-void fn_803A2F38(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A44();
-    s32 fn_803A2B58();
+void IzVif_UnpackV2_16(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV2();
+    s32 IzVif_Fetch16();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, (void (*)()) fn_803A2B58);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV2, (void (*)()) IzVif_Fetch16);
 }
 
-void fn_803A2F4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A44();
-    s32 fn_803A2BC8();
+void IzVif_UnpackV2_8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV2();
+    s32 IzVif_Fetch8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A44, (void (*)()) fn_803A2BC8);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV2, (void (*)()) IzVif_Fetch8);
 }
 
-void fn_803A2F60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A4C();
-    s32 fn_803A2B38();
+void IzVif_UnpackV3_32(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV3();
+    s32 IzVif_Fetch32();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, (void (*)()) fn_803A2B38);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV3, (void (*)()) IzVif_Fetch32);
 }
 
-void fn_803A2F74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A4C();
-    s32 fn_803A2B58();
+void IzVif_UnpackV3_16(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV3();
+    s32 IzVif_Fetch16();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, (void (*)()) fn_803A2B58);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV3, (void (*)()) IzVif_Fetch16);
 }
 
-void fn_803A2F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A4C();
-    s32 fn_803A2BC8();
+void IzVif_UnpackV3_8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV3();
+    s32 IzVif_Fetch8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A4C, (void (*)()) fn_803A2BC8);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV3, (void (*)()) IzVif_Fetch8);
 }
 
-void fn_803A2F9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A54();
-    s32 fn_803A2B38();
+void IzVif_UnpackV4_32(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV4();
+    s32 IzVif_Fetch32();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, (void (*)()) fn_803A2B38);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV4, (void (*)()) IzVif_Fetch32);
 }
 
-void fn_803A2FB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A54();
-    s32 fn_803A2B58();
+void IzVif_UnpackV4_16(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV4();
+    s32 IzVif_Fetch16();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, (void (*)()) fn_803A2B58);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV4, (void (*)()) IzVif_Fetch16);
 }
 
-void fn_803A2FC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A54();
-    s32 fn_803A2BC8();
+void IzVif_UnpackV4_8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV4();
+    s32 IzVif_Fetch8();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A54, (void (*)()) fn_803A2BC8);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV4, (void (*)()) IzVif_Fetch8);
 }
 
-void fn_803A2FD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
-    void fn_803A2A5C();
-    s32 fn_803A2C1C();
+void IzVif_UnpackV4_5(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void IzVif_Unpack(s32, s32, s32, s32, void (*)(), void (*)());
+    void IzVif_ReadV4_5();
+    s32 IzVif_Fetch16Raw();
 
-    fn_803A2D3C(arg0, arg1, arg2, arg3, fn_803A2A5C, (void (*)()) fn_803A2C1C);
+    IzVif_Unpack(arg0, arg1, arg2, arg3, IzVif_ReadV4_5, (void (*)()) IzVif_Fetch16Raw);
 }
 
 s32 fn_803A2FEC(u32 arg0) {
@@ -448,6 +448,6 @@ s32 fn_803A3628(S803A3590 *arg0, S803A3590 *arg1) {
     return 1;
 }
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 

@@ -1,6 +1,6 @@
 /* Functions from 0x80175DA4 to 0x80179580, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80405078.h"
+#include "cls/SlgEvent.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80175EC0: first parameter of fn_80175EC0, fn_80176154, fn_80176210, fn_801762CC, fn_801763D4, fn_801764B4, fn_80176628, fn_801767A0, fn_801768EC, fn_80176A30, fn_80176B74, fn_80176D08, fn_80176E9C, fn_8017705C, fn_8017721C, fn_801773C8, fn_80177540, fn_80177680, fn_80177800, fn_80177908, fn_80177A80, fn_80177BF8, fn_80177DB4, fn_80177F2C, fn_801780A4, fn_8017821C, fn_801783FC, fn_80178610, fn_801787F4, fn_801789D4, fn_80178B70, fn_80178CB0, fn_80178DF4 (merged) */
 #define S80175EC0_MEMBERS \
@@ -148,9 +148,9 @@ extern void *lbl_80403C88[0xC];
         void *f10;
     } ScriptTmp;
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern T_lbl_8056FF88 *gSlgMain;
 
 typedef struct {
     union {
@@ -163,7 +163,7 @@ typedef struct {
     s32 type;
 } Variant;
 
-M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+M2C_UNK IzFree(void *,M2C_UNK);
 
 typedef struct {
     s32 f0;
@@ -198,14 +198,14 @@ s32 fn_80175DA4(s32 arg0, s32 arg1) {
 
 void *fn_80175E0C(s32 arg0) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
-    M2C_UNK fn_8019A248(s32, s32);
-    void *fn_8000D760(s32);
+    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    void *GnkNew(s32);
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
     extern M2C_UNK lbl_803EB318[7];
     Obj80403C88 *temp_r3;
 
-    temp_r3 = fn_8000D760(0x2D8);
+    temp_r3 = GnkNew(0x2D8);
     if (temp_r3 != NULL) {
         if (arg0 != 0) {
             arg0 += 4;
@@ -216,7 +216,7 @@ void *fn_80175E0C(s32 arg0) {
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
         temp_r3->f2B0 = 0;
-        fn_8019A248((s32) &temp_r3->f2C0, arg0);
+        SlgMsgNode_ctor((s32) &temp_r3->f2C0, arg0);
         temp_r3->f0 = lbl_80403C88;
         temp_r3->f2C0 = &lbl_80403C88[7];
     }
@@ -232,44 +232,44 @@ typedef struct V_fn_80175EC0_arg0 {
     f32 f50;
 } V_fn_80175EC0_arg0;
 void fn_80175EC0(S80175EC0 *arg0) {
-M2C_UNK fn_8009AE54(void*, void*);
-M2C_UNK fn_8037D0E8(void*,s32);
+M2C_UNK ScrValue_Assign(void*, void*);
+M2C_UNK IzFree(void*,s32);
 M2C_UNK fn_80184590(void*,void*,u32,s32,s32);
 extern char lbl_8056ED60[8];
-extern void *lbl_8056FC10;
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern void *gIzEmptyString;
+extern T_lbl_8056FF88 *gSlgMain;
 ScriptTmp v,w;
-void *name; Obj80405078 *param; Obj80405078_f58 *obj;
+void *name; SlgEvent *param; Obj80405078_f58 *obj;
 s32 a,b,c,count,n,flag;
     V_fn_80175EC0_arg0 *self = (V_fn_80175EC0_arg0 *)arg0;
 if(!(arg0->f2D4&1)) {
 if(arg0->f24!=2) name=lbl_8056ED60;
-else {name=arg0->f18?arg0->f18->fC:lbl_8056FC10;}
+else {name=arg0->f18?arg0->f18->fC:gIzEmptyString;}
 n=arg0->f10;
 a=0;b=-1;c=0;
 if(n>1) {if(arg0->f38==0)a=arg0->f28;else if(arg0->f38==1)a=(s32)(self)->f28;else a=0;}
 if(n>2) {if(arg0->f4C==0)b=arg0->f3C;else if(arg0->f4C==1)b=(s32)(self)->f3C;else b=0;}
 if(n>3) {if(arg0->f60==0)c=arg0->f50;else if(arg0->f60==1)c=(s32)(self)->f50;else c=0;}
-param=lbl_8056FF88?lbl_8056FF88->f98:NULL;
+param=gSlgMain?gSlgMain->f98:NULL;
 fn_80184590(param,name,a,b,c);
 if((u32)a==1) {v.ptr=NULL;v.f0=1;v.f10=NULL;
-if(v.ptr!=NULL) {if(--v.ptr->count==0)fn_8037D0E8(0,0);}
+if(v.ptr!=NULL) {if(--v.ptr->count==0)IzFree(0,0);}
 v.ptr=NULL;
 arg0->f2BC|=0x80;
-fn_8009AE54(arg0->f29C,&v);
-if(&v.ptr!=NULL) {obj=(Obj80405078_f58 *)v.ptr;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
+ScrValue_Assign(arg0->f29C,&v);
+if(&v.ptr!=NULL) {obj=(Obj80405078_f58 *)v.ptr;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 else arg0->f2D4|=1;
 } else {
-param=lbl_8056FF88?lbl_8056FF88->f98:NULL;
+param=gSlgMain?gSlgMain->f98:NULL;
 obj=(Obj80405078_f58 *)param->f58;
 flag=obj?obj->f4&0x20000000:0;
 if(flag) {w.ptr=NULL;w.f0=1;w.f10=NULL;
-if(w.ptr!=NULL) {if(--w.ptr->count==0)fn_8037D0E8(0,0);}
+if(w.ptr!=NULL) {if(--w.ptr->count==0)IzFree(0,0);}
 w.ptr=NULL;
 arg0->f2BC|=0x80;
-fn_8009AE54(arg0->f29C,&w);
-if(&w.ptr!=NULL) {obj=(Obj80405078_f58 *)w.ptr;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
+ScrValue_Assign(arg0->f29C,&w);
+if(&w.ptr!=NULL) {obj=(Obj80405078_f58 *)w.ptr;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 }
 }
@@ -282,17 +282,17 @@ void fn_80176154(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK fn_801846FC(s32);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp v;
     Obj80403C88_f2B0 *obj;
     s32 count;
     s32 var_r3;
 
-    if (lbl_8056FF88 != NULL) {
-        var_r3 = ((s32)lbl_8056FF88->f98);
+    if (gSlgMain != NULL) {
+        var_r3 = ((s32)gSlgMain->f98);
     } else {
         var_r3 = 0;
     }
@@ -302,18 +302,18 @@ void fn_80176154(S80175EC0 *arg0) {
     v.f10 = NULL;
     if (v.ptr != NULL) {
         if (--v.ptr->f8 == 0) {
-            fn_8037D0E8(NULL, 0);
+            IzFree(NULL, 0);
         }
     }
     v.ptr = NULL;
     arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-    fn_8009AE54(arg0->f29C, &v);
+    ScrValue_Assign(arg0->f29C, &v);
     if (((char *) &v + 4 != NULL) && (v.ptr != NULL)) {
         obj = (void *)v.ptr;
         count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
 }
@@ -326,17 +326,17 @@ void fn_80176210(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK fn_801846FC(s32);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp v;
     T_lbl_8056FF88_f98 *obj;
     s32 count;
     s32 var_r3;
 
-    if (lbl_8056FF88 != NULL) {
-        var_r3 = ((s32)lbl_8056FF88->f98);
+    if (gSlgMain != NULL) {
+        var_r3 = ((s32)gSlgMain->f98);
     } else {
         var_r3 = 0;
     }
@@ -346,18 +346,18 @@ void fn_80176210(S80175EC0 *arg0) {
     v.f10 = NULL;
     if (v.ptr != NULL) {
         if (--v.ptr->f8 == 0) {
-            fn_8037D0E8(NULL, 0);
+            IzFree(NULL, 0);
         }
     }
     v.ptr = NULL;
     arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-    fn_8009AE54(arg0->f29C, &v);
+    ScrValue_Assign(arg0->f29C, &v);
     if (((char *) &v + 4 != NULL) && (v.ptr != NULL)) {
         obj = v.ptr;
         count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
 }
@@ -370,14 +370,14 @@ void fn_801762CC(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp v;
     T_lbl_8056FF88_f98 *obj;
     s32 count;
     s32 value;
-    T_fn_801762CC_target *target = (lbl_8056FF88 != NULL) ? lbl_8056FF88->f98 : NULL;
+    T_fn_801762CC_target *target = (gSlgMain != NULL) ? gSlgMain->f98 : NULL;
 
     if (arg0->f24 == 0) {
         value = arg0->f14;
@@ -396,27 +396,27 @@ void fn_801762CC(S80175EC0 *arg0) {
     v.f10 = NULL;
     if (v.ptr != NULL) {
         if (--v.ptr->f8 == 0) {
-            fn_8037D0E8(NULL, 0);
+            IzFree(NULL, 0);
         }
     }
     v.ptr = NULL;
     arg0->f2BC |= 0x80;
-    fn_8009AE54(arg0->f29C, &v);
+    ScrValue_Assign(arg0->f29C, &v);
     if (&v.ptr != NULL) {
         obj = v.ptr;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
 void fn_801763D4(S80175EC0 *arg0) {
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Tmp77540 tmp;
     Ref77540 *obj;
     s32 count;
@@ -427,8 +427,8 @@ void fn_801763D4(S80175EC0 *arg0) {
     tmp.ptr = NULL;
     tmp.f0 = 0;
     tmp.f10 = NULL;
-    if (lbl_8056FF88 != NULL) {
-        target = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        target = gSlgMain->f98;
     }
     sub = target->f58;
     if (sub != NULL) {
@@ -443,28 +443,28 @@ void fn_801763D4(S80175EC0 *arg0) {
         count = obj->count - 1;
         obj->count = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
     tmp.ptr = NULL;
     arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-    fn_8009AE54(arg0->f29C, &tmp);
+    ScrValue_Assign(arg0->f29C, &tmp);
     if (((char *) &tmp + 4 != NULL) && (tmp.ptr != NULL)) {
         obj = tmp.ptr;
         count = obj->count - 1;
         obj->count = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
 }
 
 void fn_801764B4(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C8124(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     T_lbl_8056FF88_f98_f58 *temp_r0;
@@ -474,8 +474,8 @@ void fn_801764B4(S80175EC0 *arg0) {
     Ref77540 *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -489,18 +489,18 @@ void fn_801764B4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -522,27 +522,27 @@ void fn_801764B4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
 void fn_80176628(S80175EC0 *arg0) {
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     T_lbl_8056FF88_f98 *obj;
@@ -552,8 +552,8 @@ void fn_80176628(S80175EC0 *arg0) {
     Ref77540 *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        obj = (T_lbl_8056FF88_f98 *)((Ref77540 *) lbl_8056FF88->f98);
+    if (gSlgMain != NULL) {
+        obj = (T_lbl_8056FF88_f98 *)((Ref77540 *) gSlgMain->f98);
     } else {
         obj = NULL;
     }
@@ -567,18 +567,18 @@ void fn_80176628(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             p = tmpB.ptr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
     } else {
@@ -600,18 +600,18 @@ void fn_80176628(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             p = tmpA.ptr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
     }
@@ -625,16 +625,16 @@ typedef struct V_fn_801767A0_arg0 {
 } V_fn_801767A0_arg0;
 void fn_801767A0(S80175EC0 *arg0) { V_fn_801767A0_arg0 *self = (V_fn_801767A0_arg0 *)arg0;
     typedef struct { s32 f0; T_lbl_8056FF88_f98 *ptr; s32 f8; s32 fC; void *f10; } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp v;
     T_lbl_8056FF88_f98 *obj;
     s32 count;
     s32 value; s32 b;
  s32 fn_80184964(void *,s32,s32);
  void fn_801849A0(void *);
-    void *target = (lbl_8056FF88 != NULL) ? lbl_8056FF88->f98 : NULL;
+    void *target = (gSlgMain != NULL) ? gSlgMain->f98 : NULL;
     if (arg0->f24 == 0) value = arg0->f14;
     else if (arg0->f24 == 1) value = (s32) self->f14;
     else value = 0;
@@ -642,22 +642,22 @@ void fn_801767A0(S80175EC0 *arg0) { V_fn_801767A0_arg0 *self = (V_fn_801767A0_ar
     else if(arg0->f38==1) b=(s32)(self)->f28;
     else b=0;
     if(fn_80184964(target,value,b)!=0) {
-    fn_801849A0(lbl_8056FF88 ? lbl_8056FF88->f98 : NULL);
+    fn_801849A0(gSlgMain ? gSlgMain->f98 : NULL);
     v.ptr = NULL;
     v.f0 = 1;
     v.f10 = NULL;
     if (v.ptr != NULL) {
-        if (--v.ptr->f8 == 0) fn_8037D0E8(NULL, 0);
+        if (--v.ptr->f8 == 0) IzFree(NULL, 0);
     }
     v.ptr = NULL;
     arg0->f2BC |= 0x80;
-    fn_8009AE54(arg0->f29C, &v);
+    ScrValue_Assign(arg0->f29C, &v);
     if (&v.ptr != NULL) {
         obj = v.ptr;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
-            if (count == 0) fn_8037D0E8(obj, 0);
+            if (count == 0) IzFree(obj, 0);
         }
     }
 }
@@ -677,10 +677,10 @@ void fn_801768EC(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_800C42F0(void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK AbsStopLoadResource(void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     T_lbl_8056FF88_f98_f58 *temp_r3;
@@ -688,8 +688,8 @@ void fn_801768EC(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -703,22 +703,22 @@ void fn_801768EC(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
-        fn_800C42F0(temp_r3->f7C);
+        AbsStopLoadResource(temp_r3->f7C);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -727,18 +727,18 @@ void fn_801768EC(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -758,10 +758,10 @@ void fn_80176A30(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_800C4340(void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK AbsResumeLoadResource(void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     T_lbl_8056FF88_f98_f58 *temp_r3;
@@ -769,8 +769,8 @@ void fn_80176A30(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -784,22 +784,22 @@ void fn_80176A30(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
-        fn_800C4340(temp_r3->f7C);
+        AbsResumeLoadResource(temp_r3->f7C);
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
@@ -808,18 +808,18 @@ void fn_80176A30(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -827,18 +827,18 @@ void fn_80176A30(S80175EC0 *arg0) {
 
 void fn_80176B74(S80175EC0 *arg0) {
 
-M2C_UNK fn_8009AE54(void*,void*);
-M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+M2C_UNK ScrValue_Assign(void*,void*);
+M2C_UNK IzFree(void*,M2C_UNK);
 Variant b; Variant a; Obj80403C88_f2B0 *obj; s32 count;
-T_fn_80176B74_target *target=lbl_8056FF88 ? lbl_8056FF88->f98:NULL;
+T_fn_80176B74_target *target=gSlgMain ? gSlgMain->f98:NULL;
 target=target->f58;
 if(target==NULL) {
 b.obj=NULL; b.value.i=-1; b.type=0;
-if(b.obj!=NULL) { if(--b.obj->f8==0) fn_8037D0E8(0,0); }
+if(b.obj!=NULL) { if(--b.obj->f8==0) IzFree(0,0); }
 b.obj=NULL;
 arg0->f2BC|=0x80;
-fn_8009AE54(arg0->f29C,&b);
-if(&b.obj!=NULL) { obj=(void *)b.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) fn_8037D0E8(obj,0); } }
+ScrValue_Assign(arg0->f29C,&b);
+if(&b.obj!=NULL) { obj=(void *)b.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 } else {
 T_fn_80176B74_entry *entry=NULL;
 T_fn_80176B74_target_f14 *list;
@@ -854,28 +854,28 @@ count=entry->f14->f10;
 }
 a.value.i=count; a.type=0;
 obj=(void *)a.obj;
-if(obj!=NULL) { if(--obj->f8==0) fn_8037D0E8(obj,0); }
+if(obj!=NULL) { if(--obj->f8==0) IzFree(obj,0); }
 a.obj=NULL;
 arg0->f2BC|=0x80;
-fn_8009AE54(arg0->f29C,&a);
-if(&a.obj!=NULL) { obj=(void *)a.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) fn_8037D0E8(obj,0); } }
+ScrValue_Assign(arg0->f29C,&a);
+if(&a.obj!=NULL) { obj=(void *)a.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 }
 
 void fn_80176D08(S80175EC0 *arg0) {
 
-M2C_UNK fn_8009AE54(void*,void*);
-M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+M2C_UNK ScrValue_Assign(void*,void*);
+M2C_UNK IzFree(void*,M2C_UNK);
 Variant b; Variant a; Obj80403C88_f2B0 *obj; s32 count;
-T_fn_80176D08_target *target=lbl_8056FF88 ? lbl_8056FF88->f98:NULL;
+T_fn_80176D08_target *target=gSlgMain ? gSlgMain->f98:NULL;
 target=target->f58;
 if(target==NULL) {
 b.obj=NULL; b.value.i=-1; b.type=0;
-if(b.obj!=NULL) { if(--b.obj->f8==0) fn_8037D0E8(0,0); }
+if(b.obj!=NULL) { if(--b.obj->f8==0) IzFree(0,0); }
 b.obj=NULL;
 arg0->f2BC|=0x80;
-fn_8009AE54(arg0->f29C,&b);
-if(&b.obj!=NULL) { obj=(void *)b.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) fn_8037D0E8(obj,0); } }
+ScrValue_Assign(arg0->f29C,&b);
+if(&b.obj!=NULL) { obj=(void *)b.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 } else {
 T_fn_80176B74_entry *entry=NULL;
 T_fn_80176B74_target_f14 *list;
@@ -891,11 +891,11 @@ count=entry->f14->f10;
 }
 a.value.i=count; a.type=0;
 obj=(void *)a.obj;
-if(obj!=NULL) { if(--obj->f8==0) fn_8037D0E8(obj,0); }
+if(obj!=NULL) { if(--obj->f8==0) IzFree(obj,0); }
 a.obj=NULL;
 arg0->f2BC|=0x80;
-fn_8009AE54(arg0->f29C,&a);
-if(&a.obj!=NULL) { obj=(void *)a.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) fn_8037D0E8(obj,0); } }
+ScrValue_Assign(arg0->f29C,&a);
+if(&a.obj!=NULL) { obj=(void *)a.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 }
 
@@ -913,10 +913,10 @@ void fn_80176E9C(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C77B8(s32, s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     T_fn_80176B74_target_f14 *table;
@@ -934,8 +934,8 @@ void fn_80176E9C(S80175EC0 *arg0) {
     T_fn_80176B74_entry *entry;
     s32 index;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -949,18 +949,18 @@ void fn_80176E9C(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -989,18 +989,18 @@ void fn_80176E9C(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
         }
@@ -1009,10 +1009,10 @@ void fn_80176E9C(S80175EC0 *arg0) {
 
 void fn_8017705C(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C8124(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     T_fn_80176B74_target_f14 *table;
@@ -1025,8 +1025,8 @@ void fn_8017705C(S80175EC0 *arg0) {
  s32 index,id;
  T_fn_80176B74_entry *entry;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1040,18 +1040,18 @@ void fn_8017705C(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1080,18 +1080,18 @@ void fn_8017705C(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -1112,10 +1112,10 @@ void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C77B8(s32, s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1129,8 +1129,8 @@ void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1144,18 +1144,18 @@ void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1184,18 +1184,18 @@ void fn_8017721C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -1215,10 +1215,10 @@ void fn_801773C8(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C7844(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1228,8 +1228,8 @@ void fn_801773C8(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1243,18 +1243,18 @@ void fn_801773C8(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1275,28 +1275,28 @@ void fn_801773C8(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
 void fn_80177540(S80175EC0 *arg0) {
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C6050();
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     s32 temp_r0;
@@ -1306,8 +1306,8 @@ void fn_80177540(S80175EC0 *arg0) {
     Ref77540 *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        obj = (Ref77540 *) lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        obj = (Ref77540 *) gSlgMain->f98;
     } else {
         obj = NULL;
     }
@@ -1321,18 +1321,18 @@ void fn_80177540(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1345,18 +1345,18 @@ void fn_80177540(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -1376,10 +1376,10 @@ void fn_80177680(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C7C2C(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1389,8 +1389,8 @@ void fn_80177680(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1404,18 +1404,18 @@ void fn_80177680(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1436,18 +1436,18 @@ void fn_80177680(S80175EC0 *arg0) {
                 count = p->count - 1;
                 p->count = count;
                 if (count == 0) {
-                    fn_8037D0E8(p, 0);
+                    IzFree(p, 0);
                 }
             }
             tmpA.ptr = NULL;
             arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-            fn_8009AE54(arg0->f29C, &tmpA);
+            ScrValue_Assign(arg0->f29C, &tmpA);
             if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
                 obj = tmpA.ptr;
                 count = obj->count - 1;
                 obj->count = count;
                 if (count == 0) {
-                    fn_8037D0E8(obj, 0);
+                    IzFree(obj, 0);
                 }
             }
         }
@@ -1456,14 +1456,14 @@ void fn_80177680(S80175EC0 *arg0) {
 
 void fn_80177800(S80175EC0 *arg0) {
     typedef struct { s32 f0; T_lbl_8056FF88_f98 *ptr; s32 f8; s32 fC; void *f10; } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp v;
     T_lbl_8056FF88_f98 *obj;
     s32 count;
     s32 value;
-    T_fn_801762CC_target *target = (lbl_8056FF88 != NULL) ? lbl_8056FF88->f98 : NULL;
+    T_fn_801762CC_target *target = (gSlgMain != NULL) ? gSlgMain->f98 : NULL;
     if (arg0->f24 == 0) value = arg0->f14;
     else if (arg0->f24 == 1) value = (s32) (arg0)->f14_f;
     else value = 0;
@@ -1473,17 +1473,17 @@ void fn_80177800(S80175EC0 *arg0) {
     v.f0 = 1;
     v.f10 = NULL;
     if (v.ptr != NULL) {
-        if (--v.ptr->f8 == 0) fn_8037D0E8(NULL, 0);
+        if (--v.ptr->f8 == 0) IzFree(NULL, 0);
     }
     v.ptr = NULL;
     arg0->f2BC |= 0x80;
-    fn_8009AE54(arg0->f29C, &v);
+    ScrValue_Assign(arg0->f29C, &v);
     if (&v.ptr != NULL) {
         obj = v.ptr;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
-            if (count == 0) fn_8037D0E8(obj, 0);
+            if (count == 0) IzFree(obj, 0);
         }
     }
 }
@@ -1502,10 +1502,10 @@ void fn_80177908(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C7EB0(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1515,8 +1515,8 @@ void fn_80177908(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1530,18 +1530,18 @@ void fn_80177908(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1562,18 +1562,18 @@ void fn_80177908(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -1593,10 +1593,10 @@ void fn_80177A80(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C7F2C(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1606,8 +1606,8 @@ void fn_80177A80(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1621,18 +1621,18 @@ void fn_80177A80(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1653,35 +1653,35 @@ void fn_80177A80(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
 void fn_80177BF8(S80175EC0 *arg0) {
-M2C_UNK fn_8009AE54(void*,void*);M2C_UNK fn_8037D0E8(void*,s32);
+M2C_UNK ScrValue_Assign(void*,void*);M2C_UNK IzFree(void*,s32);
 M2C_UNK fn_800C7FA8(s32,s32,s32);
 Tmp77540 tmpB,tmpA;
 s32 handle,x,y,type,count;
 Ref77540 *obj,*p;
     V_fn_801767A0_arg0 *self = (V_fn_801767A0_arg0 *)arg0;
-if(lbl_8056FF88) obj=(Ref77540*)lbl_8056FF88->f98;else obj=0;
+if(gSlgMain) obj=(Ref77540*)gSlgMain->f98;else obj=0;
 handle=obj->f58;
-if(handle==0) {tmpB.ptr=0;tmpB.f0=0;tmpB.f10=0;p=tmpB.ptr;if(p){count=p->count-1;p->count=count;if(count==0) fn_8037D0E8(p,0);} tmpB.ptr=0;
-arg0->f2BC|=0x80; fn_8009AE54(arg0->f29C,&tmpB);
-if((char*)&tmpB+4!=0 && tmpB.ptr!=0) {obj=tmpB.ptr;count=obj->count-1;obj->count=count;if(count==0) fn_8037D0E8(obj,0);}} else {
+if(handle==0) {tmpB.ptr=0;tmpB.f0=0;tmpB.f10=0;p=tmpB.ptr;if(p){count=p->count-1;p->count=count;if(count==0) IzFree(p,0);} tmpB.ptr=0;
+arg0->f2BC|=0x80; ScrValue_Assign(arg0->f29C,&tmpB);
+if((char*)&tmpB+4!=0 && tmpB.ptr!=0) {obj=tmpB.ptr;count=obj->count-1;obj->count=count;if(count==0) IzFree(obj,0);}} else {
 y=1;if(arg0->f10>1) {
 type=arg0->f38;
 if(type==0) y=arg0->f28;else if(type==1) y=(s32)(self)->f28;else y=0;
@@ -1689,9 +1689,9 @@ if(type==0) y=arg0->f28;else if(type==1) y=(s32)(self)->f28;else y=0;
 type=arg0->f24;
 if(type==0) x=arg0->f14;else if(type==1) x=(s32)(self)->f14;else x=0;
 fn_800C7FA8(handle,x,y);
-tmpA.ptr=0;tmpA.f0=1;tmpA.f10=0;p=tmpA.ptr;if(p){count=p->count-1;p->count=count;if(count==0) fn_8037D0E8(p,0);} tmpA.ptr=0;
-arg0->f2BC|=0x80; fn_8009AE54(arg0->f29C,&tmpA);
-if((char*)&tmpA+4!=0 && tmpA.ptr!=0) {obj=tmpA.ptr;count=obj->count-1;obj->count=count;if(count==0) fn_8037D0E8(obj,0);}
+tmpA.ptr=0;tmpA.f0=1;tmpA.f10=0;p=tmpA.ptr;if(p){count=p->count-1;p->count=count;if(count==0) IzFree(p,0);} tmpA.ptr=0;
+arg0->f2BC|=0x80; ScrValue_Assign(arg0->f29C,&tmpA);
+if((char*)&tmpA+4!=0 && tmpA.ptr!=0) {obj=tmpA.ptr;count=obj->count-1;obj->count=count;if(count==0) IzFree(obj,0);}
 }}
 
 void fn_80177DB4(S80175EC0 *arg0) {
@@ -1708,10 +1708,10 @@ void fn_80177DB4(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C802C(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1721,8 +1721,8 @@ void fn_80177DB4(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1736,18 +1736,18 @@ void fn_80177DB4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1768,18 +1768,18 @@ void fn_80177DB4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -1799,10 +1799,10 @@ void fn_80177F2C(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C80A8(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1812,8 +1812,8 @@ void fn_80177F2C(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1827,18 +1827,18 @@ void fn_80177F2C(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1859,18 +1859,18 @@ void fn_80177F2C(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -1890,10 +1890,10 @@ void fn_801780A4(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C8124(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -1903,8 +1903,8 @@ void fn_801780A4(S80175EC0 *arg0) {
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -1918,18 +1918,18 @@ void fn_801780A4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -1950,18 +1950,18 @@ void fn_801780A4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -1989,10 +1989,10 @@ void fn_8017821C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C81A0(s32, s32, s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -2006,8 +2006,8 @@ void fn_8017821C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -2021,18 +2021,18 @@ void fn_8017821C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2069,18 +2069,18 @@ void fn_8017821C(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -2098,10 +2098,10 @@ typedef struct V_fn_801783FC_arg0 {
 } V_fn_801783FC_arg0;
 void fn_801783FC(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C8220(s32, s32, s32, s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     ScriptTmp tmpB;
     ScriptTmp tmpA;
     s32 temp_r0;
@@ -2115,8 +2115,8 @@ void fn_801783FC(S80175EC0 *arg0) {
     s32 count;
     V_fn_801783FC_arg0 *self = (V_fn_801783FC_arg0 *)arg0;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -2130,18 +2130,18 @@ void fn_801783FC(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2182,18 +2182,18 @@ void fn_801783FC(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -2201,10 +2201,10 @@ void fn_801783FC(S80175EC0 *arg0) {
 
 void fn_80178610(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C82A8(s32, s32, s32, s8);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     ScriptTmp tmpB;
     ScriptTmp tmpA;
     s32 temp_r0;
@@ -2217,8 +2217,8 @@ void fn_80178610(S80175EC0 *arg0) {
     s32 count;
     V_fn_8017821C_arg0 *self = (V_fn_8017821C_arg0 *)arg0;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -2232,18 +2232,18 @@ void fn_80178610(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2280,18 +2280,18 @@ void fn_80178610(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -2311,10 +2311,10 @@ void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C8328(s32, s32, s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -2328,8 +2328,8 @@ void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
     Ref *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -2343,18 +2343,18 @@ void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2391,18 +2391,18 @@ void fn_801787F4(S80175EC0 *arg0) {    T_lbl_8056FF88_f98 *mgr;
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -2422,10 +2422,10 @@ void fn_801789D4(S80175EC0 *arg0) {
         s32 fC;
         void *f10;
     } Tmp;
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     s32 fn_800C78C0(s32, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp tmpB;
     Tmp tmpA;
     s32 temp_r0;
@@ -2436,8 +2436,8 @@ void fn_801789D4(S80175EC0 *arg0) {
     s32 count;
     s32 r;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -2451,18 +2451,18 @@ void fn_801789D4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2485,28 +2485,28 @@ void fn_801789D4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
 void fn_80178B70(S80175EC0 *arg0) {
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_800C5F60();
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     s32 temp_r0;
@@ -2516,8 +2516,8 @@ void fn_80178B70(S80175EC0 *arg0) {
     Ref77540 *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        obj = (Ref77540 *) lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        obj = (Ref77540 *) gSlgMain->f98;
     } else {
         obj = NULL;
     }
@@ -2531,18 +2531,18 @@ void fn_80178B70(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2555,29 +2555,29 @@ void fn_80178B70(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
 void fn_80178CB0(S80175EC0 *arg0) {
-    M2C_UNK fn_8009AE54(void *, void *);
+    M2C_UNK ScrValue_Assign(void *, void *);
     M2C_UNK fn_8036C3AC();
     M2C_UNK fn_80373900();
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     s32 temp_r0;
@@ -2585,8 +2585,8 @@ void fn_80178CB0(S80175EC0 *arg0) {
     Ref77540 *p;
     s32 count;
 
-    if (lbl_8056FF88 != NULL) {
-        obj = (Ref77540 *) lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        obj = (Ref77540 *) gSlgMain->f98;
     } else {
         obj = NULL;
     }
@@ -2600,18 +2600,18 @@ void fn_80178CB0(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2625,18 +2625,18 @@ void fn_80178CB0(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -2644,9 +2644,9 @@ void fn_80178CB0(S80175EC0 *arg0) {
 
 void fn_80178DF4(S80175EC0 *arg0) {
     T_lbl_8056FF88_f98 *mgr;
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    M2C_UNK ScrValue_Assign(void *, void *);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    extern T_lbl_8056FF88 *gSlgMain;
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     T_fn_80176B74_target_f14 *table;
@@ -2659,8 +2659,8 @@ void fn_80178DF4(S80175EC0 *arg0) {
  s32 index,id;
  T_fn_80176B74_entry *entry;
 
-    if (lbl_8056FF88 != NULL) {
-        mgr = lbl_8056FF88->f98;
+    if (gSlgMain != NULL) {
+        mgr = gSlgMain->f98;
     } else {
         mgr = NULL;
     }
@@ -2674,18 +2674,18 @@ void fn_80178DF4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpB.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpB);
+        ScrValue_Assign(arg0->f29C, &tmpB);
         if (((char *) &tmpB + 4 != NULL) && (tmpB.ptr != NULL)) {
             obj = tmpB.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     } else {
@@ -2714,18 +2714,18 @@ void fn_80178DF4(S80175EC0 *arg0) {
             count = p->count - 1;
             p->count = count;
             if (count == 0) {
-                fn_8037D0E8(p, 0);
+                IzFree(p, 0);
             }
         }
         tmpA.ptr = NULL;
         arg0->f2BC = (u16) (arg0->f2BC | 0x80);
-        fn_8009AE54(arg0->f29C, &tmpA);
+        ScrValue_Assign(arg0->f29C, &tmpA);
         if (((char *) &tmpA + 4 != NULL) && (tmpA.ptr != NULL)) {
             obj = tmpA.ptr;
             count = obj->count - 1;
             obj->count = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -2734,9 +2734,9 @@ void fn_80178DF4(S80175EC0 *arg0) {
 
 void *fn_80178FB4(Obj80403C88 *arg0, s32 arg1) {
     Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK IzFree(void *, M2C_UNK);
+    M2C_UNK GnkDelete(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
     Obj80403C88_f2B0 *obj;
@@ -2744,7 +2744,7 @@ void *fn_80178FB4(Obj80403C88 *arg0, s32 arg1) {
     Inner_80178FB4 *temp;
 
     if (arg0 != NULL) {
-        fn_8019A2F0(&arg0->f2C0, 0);
+        SlgMsgNode_dtor(&arg0->f2C0, 0);
         if (arg0 != NULL) {
             if (&arg0_s->field2B0 != NULL) {
                 obj = arg0->f2B0;
@@ -2752,7 +2752,7 @@ void *fn_80178FB4(Obj80403C88 *arg0, s32 arg1) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
                     if (count == 0) {
-                        fn_8037D0E8(obj, 0);
+                        IzFree(obj, 0);
                     }
                 }
             }
@@ -2763,14 +2763,14 @@ void *fn_80178FB4(Obj80403C88 *arg0, s32 arg1) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
                     if (count == 0) {
-                        fn_8037D0E8(obj, 0);
+                        IzFree(obj, 0);
                     }
                 }
             }
             __destroy_arr(arg0->f14, (void *) fn_80007508, 0x14, 0x20);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -2787,13 +2787,13 @@ void *fn_8017909C(void) {
 
 typedef struct T_fn_801790A8_arg0 { void *f0; u8 f4[4]; } T_fn_801790A8_arg0;
 void *fn_801790A8(T_fn_801790A8_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0(arg0->f4, 0);
+        SlgMsgNode_dtor(arg0->f4, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

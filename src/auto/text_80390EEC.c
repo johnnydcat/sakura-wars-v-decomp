@@ -20,7 +20,7 @@ typedef struct { f32 x, y, z, w; } V4_EEC;
  * through a const view, so mwcc's scheduler issues all loads of a copy before its stores; the camera's trailing
  * 16-word member is ONE struct assignment (a single statement the hidden 100-instruction block split cannot cut). */
 s32 fn_80390EEC(f32 *p0, const Mtx34_EEC *arg1, const V4_EEC *in, u32 n, void *arg4) {
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK IzMtx_MultVec(f32 *, s32, f32 *);
 
     f32 reciprocal;
     V4_EEC res;
@@ -64,7 +64,7 @@ s32 fn_80390EEC(f32 *p0, const Mtx34_EEC *arg1, const V4_EEC *in, u32 n, void *a
     n21 = 0;
     all = 0xF0;
     do {
-        fn_8039E5C8(&res.x, (s32)&mtx, &v.x);
+        IzMtx_MultVec(&res.x, (s32)&mtx, &v.x);
         flags = 0;
         i--;
         out += 4;
@@ -160,8 +160,8 @@ s32 fn_803914B0(s32 *arg0) {
     return (*arg0 * 0x90) + 0x114;
 }
 
-M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
+M2C_UNK IzMtx_MultVec(f32 *arg0, s32 mtx, f32 *arg2);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 

@@ -1,14 +1,14 @@
 /* Functions from 0x8039E1AC to 0x8039E270, a part of text_8039DF18.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-s32 fn_8039E0FC(s32 arg0);
+s32 IzRandSetSeed(s32 arg0);
 
-u64 fn_8039E10C(u64 seed);
+u64 IzFRandSetSeed(u64 seed);
 
-u64 fn_8039E1AC(u64 seed) { extern u64 lbl_80570BD8; u64 old=lbl_80570BD8; lbl_80570BD8=seed; return old; }
+u64 IzIRandSetSeed(u64 seed) { extern u64 gIzIRandState; u64 old=gIzIRandState; gIzIRandState=seed; return old; }
 
-s32 fn_8039E1C8(u32 arg0) {
-    extern u64 lbl_80570BD8;
+s32 IzIRand(u32 arg0) {
+    extern u64 gIzIRandState;
     union {
         u64 full;
         struct {
@@ -17,20 +17,20 @@ s32 fn_8039E1C8(u32 arg0) {
         } part;
     } seed;
 
-    lbl_80570BD8 = lbl_80570BD8 * 0x5851F42D4C957F2DULL + 1;
-    seed.full = lbl_80570BD8;
+    gIzIRandState = gIzIRandState * 0x5851F42D4C957F2DULL + 1;
+    seed.full = gIzIRandState;
     return (seed.part.hi & 0x7FFFFFFF) % arg0;
 }
 
-void fn_8039E234(void) {
-    u64 fn_8039E1AC(u64);
+void IzRand_Init(void) {
+    u64 IzIRandSetSeed(u64);
 
-    fn_8039E0FC(0);
-    fn_8039E10C(0);
-    fn_8039E1AC(0);
+    IzRandSetSeed(0);
+    IzFRandSetSeed(0);
+    IzIRandSetSeed(0);
 }
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
-u64 lbl_80570BD8 = 0;  /* 0x80570BD8 */
+u64 gIzIRandState = 0;  /* 0x80570BD8 */

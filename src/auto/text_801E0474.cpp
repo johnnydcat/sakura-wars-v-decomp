@@ -1,13 +1,13 @@
 /* Functions from 0x801E0474 to 0x801E234C, a part of text_801E0474.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
-#include "cls/Obj803EC450.h"
+#include "cls/MrsUnit.h"
+#include "cls/GnuParts.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj804087E0: object behind fn_801E0874:self (inferred from its accesses, s51) */
+/* AmvCTron: object behind AmvCTron_Phase3Pre:self (inferred from its accesses, s51) */
 /* T801E1B4C_temp_r31: object behind fn_801E1B4C:temp_r31 (inferred from its accesses, s51) */
 #define T801E1B4C_temp_r31_MEMBERS \
     u8 p0[0x2C]; \
@@ -50,7 +50,7 @@ struct T_fn_801E0874_b { T_fn_801E0874_b_MEMBERS };
 struct T_fn_801E1B4C_temp_r3 { T_fn_801E1B4C_temp_r3_MEMBERS };
 #define T_fn_801E1F7C_p_MEMBERS \
     u8 p0[0x98]; \
-    struct Obj803EC4D8 *f98;
+    struct GnuSpriteParts *f98;
 struct T_fn_801E1F7C_p { T_fn_801E1F7C_p_MEMBERS };
 #define T_fn_801E2010_child_MEMBERS \
     u8 p0[0x4]; \
@@ -65,7 +65,7 @@ struct T_801E0474_7 { T_801E0474_7_MEMBERS };
 
 #include "cls/Variant.h"
 
-M2C_UNK fn_8037D0E8(void *, s32);
+M2C_UNK IzFree(void *, s32);
 
 static inline void releaseRef(void **slot) {
     T_releaseRef_ref *ref;
@@ -74,7 +74,7 @@ static inline void releaseRef(void **slot) {
         ref = (T_releaseRef_ref *)*slot;
         if (ref != NULL) {
             if (--ref->f8 == 0) {
-                fn_8037D0E8(ref, 0);
+                IzFree(ref, 0);
             }
         }
     }
@@ -82,10 +82,10 @@ static inline void releaseRef(void **slot) {
 
 s32 fn_801E9438(void *, s32);
 
-extern void *lbl_804087E0[16];
+extern void *AmvCTron_vtbl[16];
 
-void *fn_801E0474(Obj804087E0 *arg0, s32 arg1) {
-    M2C_UNK fn_80093C3C(void *, s32, s32);
+void *AmvCTron_ctor(AmvCTron *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_ctor(void *, s32, s32);
 
     f32 d;
     f32 c;
@@ -101,22 +101,22 @@ void *fn_801E0474(Obj804087E0 *arg0, s32 arg1) {
         } b;
     } flag;
 
-    fn_80093C3C(arg0, arg1, 0x1013);
+    MrsUnit_ctor(arg0, arg1, 0x1013);
     zero = 0;
     a = 1.0f;
     b = -100.0f;
-    arg0->f10 = lbl_804087E0;
+    arg0->f10 = AmvCTron_vtbl;
     c = 15.0f;
     arg0->f0 = 0x54434D41;
     d = 0.0f;
     arg0->f94 = (Obj803DFE00 *)zero;
-    arg0->f98 = (Obj803EC4D8 *)zero;
-    arg0->f9C = (Obj803EC4D8 *)zero;
-    arg0->fA0 = (Obj803EC4D8 *)zero;
-    arg0->fA4 = (Obj803EC4D8 *)zero;
-    arg0->fA8 = (Obj803EC4D8 *)zero;
-    arg0->fAC = (Obj803EC4D8 *)zero;
-    arg0->fB0 = (Obj803EC2F0 *)zero;
+    arg0->f98 = (GnuSpriteParts *)zero;
+    arg0->f9C = (GnuSpriteParts *)zero;
+    arg0->fA0 = (GnuSpriteParts *)zero;
+    arg0->fA4 = (GnuSpriteParts *)zero;
+    arg0->fA8 = (GnuSpriteParts *)zero;
+    arg0->fAC = (GnuSpriteParts *)zero;
+    arg0->fB0 = (GnuFile *)zero;
     arg0->fC8 = zero;
     arg0->fB4 = zero;
     arg0->fBC = zero;
@@ -138,50 +138,50 @@ void *fn_801E0474(Obj804087E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801E2010(Obj804087E0 *);
+void fn_801E2010(AmvCTron *);
 
-void *fn_801E0550(Obj804087E0 *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *AmvCTron_dtor(AmvCTron *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_804087E0;
+        arg0->f10 = AmvCTron_vtbl;
         fn_801E2010(arg0);
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_801E05BC(Obj804087E0 *arg0) {
-s32 fn_801E0EEC(Obj804087E0 *);
-s32 fn_8001787C(s32);
-void *fn_800AEEC0(void*,void*,void*,void*,s32,s32,s32);
+void AmvCTron_Phase2Pre(AmvCTron *arg0) {
+s32 fn_801E0EEC(AmvCTron *);
+s32 GnkTask_New(s32);
+void *GnuFile_ctor(void*,void*,void*,void*,s32,s32,s32);
 void *fn_800BE474(s32,u32);
-void *fn_800B82D0(void*,void*,void*,void*);
-void *fn_8000D760(s32);
-void *fn_800B8988(void*,void*);
+void *GnuSprite_ctor2(void*,void*,void*,void*);
+void *GnkNew(s32);
+void *GnuSpriteParts_ctor(void*,void*);
 M2C_UNK fn_800179FC(void *, const char *, ...);
 M2C_UNK fn_8001788C(void *, const char *, ...);
-M2C_UNK fn_801E1018(Obj804087E0 *);
-void fn_801E1B4C(Obj804087E0 *);
-void fn_801E1954(Obj804087E0 *);
-void fn_801E14B0(Obj804087E0 *);
+M2C_UNK fn_801E1018(AmvCTron *);
+void fn_801E1B4C(AmvCTron *);
+void fn_801E1954(AmvCTron *);
+void fn_801E14B0(AmvCTron *);
 
-void *second; void *resource; Obj803EC4D8 *p; s32 data;
+void *second; void *resource; GnuSpriteParts *p; s32 data;
 s32 i;
-Obj804087E0 *slot;
+AmvCTron *slot;
 u32 flags;
 if(arg0->fB4>=7 && !fn_801E0EEC(arg0))return;
 switch(arg0->fB4) {
 default:
 arg0->f4|=0x40000000;break;
 case 1:
-p=(Obj803EC4D8 *)fn_8001787C(0x168);
-if(p)p=(Obj803EC4D8 *)fn_800AEEC0(p, (void *)arg0, (void *)("def+ADV/MOVE"), (void *)("AM_CTRON.AMF"), 1, 0, 0);
-arg0->fB0=(Obj803EC2F0 *)p;arg0->fB4=2;break;
+p=(GnuSpriteParts *)GnkTask_New(0x168);
+if(p)p=(GnuSpriteParts *)GnuFile_ctor(p, (void *)arg0, (void *)("def+ADV/MOVE"), (void *)("AM_CTRON.AMF"), 1, 0, 0);
+arg0->fB0=(GnuFile *)p;arg0->fB4=2;break;
 case 2:
 flags=arg0->fB0->f4;
 if(flags&0x80000000)break;
@@ -191,8 +191,8 @@ fn_8001788C(arg0,"[AMV] CTRON  ...FILE OK");arg0->fB4=3;break;
 case 3:
 data=arg0->fB0->f48;
 if(!data)goto fail;
-resource=(void*)fn_8001787C(0x5C);
-if(resource) {second=fn_800BE474(data,1);resource=fn_800B82D0(resource,arg0,fn_800BE474(data,0),second);}
+resource=(void*)GnkTask_New(0x5C);
+if(resource) {second=fn_800BE474(data,1);resource=GnuSprite_ctor2(resource,arg0,fn_800BE474(data,0),second);}
 arg0->f94=(Obj803DFE00 *)resource;
 if(!resource)goto fail;
 arg0->fB4=4;break;
@@ -201,13 +201,13 @@ if(arg0->f94->f4&0x20000000)arg0->fB4=5;
 break;
 case 5:
 slot=arg0;
-for(i=0;i<6;i++,slot = (Obj804087E0 *)&slot->f4) {
-p=(Obj803EC4D8 *)fn_8000D760(0x134);
-if(p)p=(Obj803EC4D8 *)fn_800B8988(p,arg0->f94);
+for(i=0;i<6;i++,slot = (AmvCTron *)&slot->f4) {
+p=(GnuSpriteParts *)GnkNew(0x134);
+if(p)p=(GnuSpriteParts *)GnuSpriteParts_ctor(p,arg0->f94);
 slot->f98=p;
 p->fF0|=0x1000;
 }
-p=(Obj803EC4D8 *)arg0->fB0;
+p=(GnuSpriteParts *)arg0->fB0;
 if(p) {
 ((Obj803DFE00V*)p)->m800074F8();
 arg0->fB0=0;
@@ -227,31 +227,31 @@ case 0:break;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801E0874(Obj804087E0 *arg0) {
-s32 fn_80095D1C(s32);
+void AmvCTron_Phase3Pre(AmvCTron *arg0) {
+s32 MrsGetUnit(s32);
 s32 fn_802065C0(void *);
 s32 fn_800DB500(void);
 void *fn_8000FBB0(s32);
-M2C_UNK fn_8000FC28(void);
+M2C_UNK GnkEnvPush(void);
 M2C_UNK fn_8000FB90(s32);
-M2C_UNK fn_80362BB0(void *);
-void fn_800B6C20(void *);
-M2C_UNK fn_8000FC40(void);
-s32 fn_801E0EEC(Obj804087E0 *);
+M2C_UNK HyEnv_CommitAttr(void *);
+void GnuParts_DrawRoot(void *);
+M2C_UNK GnkEnvPop(void);
+s32 fn_801E0EEC(AmvCTron *);
 
-S80362BB0 *a; T_fn_801E0874_b *b; Obj803EC4D8 *p;
+S80362BB0 *a; T_fn_801E0874_b *b; GnuSpriteParts *p;
 s32 flags,equal,kind;
 u32 mask;
-Obj804087E0 *self=arg0;
+AmvCTron *self=arg0;
 if (self->fB4<7 || !fn_801E0EEC(arg0) || self->fF4<-99.0f) return;
 {
-a=(S80362BB0 *)fn_80095D1C(0x1000); b=(T_fn_801E0874_b *)fn_80095D1C(0x1003);
+a=(S80362BB0 *)MrsGetUnit(0x1000); b=(T_fn_801E0874_b *)MrsGetUnit(0x1003);
 if((a && fn_802065C0(a)) || (b && (b->f4&0x1000)) || fn_800DB500()) return;
 {
 a=(S80362BB0 *)fn_8000FBB0(2);
-fn_8000FC28(); fn_8000FB90(2);
+GnkEnvPush(); fn_8000FB90(2);
 flags=self->fD4;
-fn_80362BB0(a);
+HyEnv_CommitAttr(a);
 mask=0x10000;
 a->f120->f42=flags&(mask-1);
 p=self->f9C;
@@ -260,18 +260,18 @@ equal=p->f118==p->f124;
 if ((kind>=0 && kind<7)||(kind>=15 && kind<20)||((kind==7||kind==20)&&!equal)) {
 if(kind==1||kind==2||kind==16) p->f128|=0x4000;
 else p->f128&=0xBFFF;
-fn_800B6C20(self->f9C);
-} else fn_800B6C20(self->f98);
-fn_800B6C20(self->fA0);
-fn_800B6C20(self->fAC);
-fn_8000FC40();
+GnuParts_DrawRoot(self->f9C);
+} else GnuParts_DrawRoot(self->f98);
+GnuParts_DrawRoot(self->fA0);
+GnuParts_DrawRoot(self->fAC);
+GnkEnvPop();
 }
 }
 }
 #pragma global_optimizer reset
-void fn_801E0A14(Obj804087E0 *arg0,s32 arg1,s32 arg2){
-s32 fn_801E0EAC(Obj804087E0 *);
-Obj803EC4D8 *p;
+void fn_801E0A14(AmvCTron *arg0,s32 arg1,s32 arg2){
+s32 fn_801E0EAC(AmvCTron *);
+GnuSpriteParts *p;
 s32 value;
 arg0->fC0=arg1;
 arg0->fC4=arg2;
@@ -288,13 +288,13 @@ p->fF0|=0x80000000;
 }
 }
 
-s32 fn_801E0B18(Obj804087E0 *arg0) {
+s32 fn_801E0B18(AmvCTron *arg0) {
     return arg0->fC8;
 }
 
-void fn_801E0B20(Obj804087E0 *arg0,s32 arg1){
-s32 fn_801E0EAC(Obj804087E0 *);
-Obj803EC4D8 *p;
+void fn_801E0B20(AmvCTron *arg0,s32 arg1){
+s32 fn_801E0EAC(AmvCTron *);
+GnuSpriteParts *p;
 s32 value;
 if(arg1<arg0->fC0 || arg1>arg0->fC4) return;
 arg0->fC8=arg1;
@@ -312,11 +312,11 @@ p->fF0|=0x80000000;
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801E0C38(Obj804087E0 *arg0,s32 arg1){
-s32 fn_801E0EAC(Obj804087E0 *);
-Obj803EC4D8 *p;
+void fn_801E0C38(AmvCTron *arg0,s32 arg1){
+s32 fn_801E0EAC(AmvCTron *);
+GnuSpriteParts *p;
 s32 value,sum,value2,seconds;
-Obj803EC4D8 *q;
+GnuSpriteParts *q;
 seconds=arg0->fC8%100+(arg0->fC8/100)*60;
 sum=seconds+arg1%100+(arg1/100)*60;
 arg0->fC8=sum%60+(sum/60)*100;
@@ -333,11 +333,11 @@ q->fF0|=0x80000000;
 }
 }
 #pragma pop
-void fn_801E1F7C(Obj804087E0 *, s32, s32, s32);
+void fn_801E1F7C(AmvCTron *, s32, s32, s32);
 
-void fn_801E0DE8(Obj804087E0 *arg0, s32 arg1) {
-    void fn_801E124C(Obj804087E0 *);
-    void fn_801E1258(Obj804087E0 *, s32);
+void fn_801E0DE8(AmvCTron *arg0, s32 arg1) {
+    void fn_801E124C(AmvCTron *);
+    void fn_801E1258(AmvCTron *, s32);
 
     if (arg1 == 6) {
         arg0->fB8 = 6;
@@ -361,27 +361,27 @@ void fn_801E0DE8(Obj804087E0 *arg0, s32 arg1) {
     fn_801E1258(arg0, 2);
 }
 
-s32 fn_801E0E94(Obj804087E0 *arg0) {
+s32 fn_801E0E94(AmvCTron *arg0) {
     return arg0->fB8;
 }
 
-void fn_801E0E9C(Obj804087E0 *arg0, s32 arg1) {
+void fn_801E0E9C(AmvCTron *arg0, s32 arg1) {
     arg0->fBC = arg1;
 }
 
-s32 fn_801E0EA4(Obj804087E0 *arg0) {
+s32 fn_801E0EA4(AmvCTron *arg0) {
     return arg0->fBC;
 }
 
-s32 fn_801E0EAC(Obj804087E0 *arg0) {
+s32 fn_801E0EAC(AmvCTron *arg0) {
     return arg0->fE8 & 1;
 }
 
-s32 fn_801E0EB8(Obj804087E0 *arg0) {
+s32 fn_801E0EB8(AmvCTron *arg0) {
     return arg0->fE8 & 2;
 }
 
-void fn_801E0EC4(Obj804087E0 *arg0, s32 arg1) {
+void fn_801E0EC4(AmvCTron *arg0, s32 arg1) {
     if (arg1 != 0) {
         arg0->fE8 = (s32) (arg0->fE8 | 4);
         return;
@@ -389,17 +389,17 @@ void fn_801E0EC4(Obj804087E0 *arg0, s32 arg1) {
     arg0->fE8 = (s32) (arg0->fE8 & 0xFFFFFFFB);
 }
 
-s32 fn_801E0EEC(Obj804087E0 *arg0) {
+s32 fn_801E0EEC(AmvCTron *arg0) {
     return arg0->fE8 & 4;
 }
 
-void fn_801E0EF8(Obj804087E0 *arg0, s32 arg1) {
-    extern void *lbl_8043B948[];
+void fn_801E0EF8(AmvCTron *arg0, s32 arg1) {
+    extern void *gGnkPads[];
     T801E1B4C_temp_r31 *self;
 
     if (arg1 != 0) {
         arg0->fE8 |= 8;
-        self = (T801E1B4C_temp_r31 *)lbl_8043B948[0];
+        self = (T801E1B4C_temp_r31 *)gGnkPads[0];
         self->f2C = 1.0f;
         self->f30 = 15.0f;
         self->f34 = 8.0f;
@@ -408,13 +408,13 @@ void fn_801E0EF8(Obj804087E0 *arg0, s32 arg1) {
     arg0->fE8 &= ~8;
 }
 
-s32 fn_801E0F40(Obj804087E0 *arg0) {
+s32 fn_801E0F40(AmvCTron *arg0) {
     return arg0->fE8 & 8;
 }
 
-void fn_801E0F4C(Obj804087E0 *arg0) {
-    void fn_801E1488(Obj804087E0 *, s32);
-    M2C_UNK fn_801E1018(Obj804087E0 *);
+void fn_801E0F4C(AmvCTron *arg0) {
+    void fn_801E1488(AmvCTron *, s32);
+    M2C_UNK fn_801E1018(AmvCTron *);
 
     if (fn_801E0EB8(arg0) == 0) {
         fn_801E2010(arg0);
@@ -425,12 +425,12 @@ void fn_801E0F4C(Obj804087E0 *arg0) {
     arg0->fB8 = 0;
     fn_801E1018(arg0);
 }
-void fn_801E0FB0(Obj804087E0 *arg0) {
-    M2C_UNK fn_80095D1C(M2C_UNK);
+void fn_801E0FB0(AmvCTron *arg0) {
+    M2C_UNK MrsGetUnit(M2C_UNK);
     s32 fn_801E9438(void *, s32);
-    void fn_801E1488(Obj804087E0 *, s32);
+    void fn_801E1488(AmvCTron *, s32);
 
-    if (fn_801E9438((void *)fn_80095D1C(0x1014), 1) == 0) {
+    if (fn_801E9438((void *)MrsGetUnit(0x1014), 1) == 0) {
         fn_801E2010(arg0);
         arg0->fB4 = 0;
         arg0->fE8 &= ~1;
@@ -438,19 +438,19 @@ void fn_801E0FB0(Obj804087E0 *arg0) {
     }
 }
 
-M2C_UNK fn_801E1018(Obj804087E0 *arg0) {
- void fn_801E2308(Obj804087E0 *,f32,f32);
- M2C_UNK fn_800B8A9C(void*,s32);
+M2C_UNK fn_801E1018(AmvCTron *arg0) {
+ void fn_801E2308(AmvCTron *,f32,f32);
+ M2C_UNK GnuSpriteParts_SetAction(void*,s32);
  M2C_UNK fn_800B8B6C(void *, f32);
  M2C_UNK fn_8036FDB8(s32,s32);
- M2C_UNK fn_8036FD1C(s32,s32);
+ M2C_UNK HySprite_SetAnim(s32,s32);
  s32 fn_8036FEC8(s32,s32,u32);
- M2C_UNK fn_800B6BC4(void*,void*);
+ M2C_UNK GnuParts_SetParent(void*,void*);
 
  u32 tag,key;
  f32 start;
  s32 model,result;
-    Obj803EC4D8 *self;
+    GnuSpriteParts *self;
  T_fn_801E2010_child *obj;
     T_801E0474_7 *p;
  if(arg0->fB8==6){fn_801E0DE8(arg0,6);return;}
@@ -460,24 +460,24 @@ M2C_UNK fn_801E1018(Obj804087E0 *arg0) {
     p = (T_801E0474_7 *)arg0->f9C->f110;
  model=p->f48;
  fn_801E2308(arg0,start,15.0f);
-fn_800B8A9C(arg0->f9C,7);
+GnuSpriteParts_SetAction(arg0->f9C,7);
 arg0->f9C->fE8=arg0->fD4;
 arg0->f9C->f11C=1.0f;
 arg0->f9C->f128&=0x7FFF;
 arg0->f9C->f128&=0xBFFF;
 fn_8036FDB8(model,7);
 ((M2C_UNK (*)(void *))fn_800B8B6C)(arg0->f9C);
-fn_800B8A9C(arg0->f98,22);
+GnuSpriteParts_SetAction(arg0->f98,22);
 arg0->f98->fE8=arg0->fD0;
 arg0->f98->f11C=1.0f;
 arg0->f98->f128&=0x7FFF;
 arg0->f98->f128&=0xBFFF;
 fn_8036FDB8(model,22);
 ((M2C_UNK (*)(void *))fn_800B8B6C)(arg0->f98);
-fn_800B8A9C(arg0->fA0,8);
+GnuSpriteParts_SetAction(arg0->fA0,8);
 self = arg0->fA0;
 self->fE8=arg0->fD8;
-fn_800B8A9C(arg0->fAC,11);
+GnuSpriteParts_SetAction(arg0->fAC,11);
 arg0->fAC->fE8=arg0->fE4;
 arg0->fAC->f11C=1.0f;
 arg0->fAC->f128&=0x7FFF;
@@ -486,24 +486,24 @@ fn_8036FDB8(model,12);
 ((M2C_UNK (*)(void *))fn_800B8B6C)(arg0->fAC);
 obj = (T_fn_801E2010_child *)arg0->f94;
 model=obj->f48;
-fn_8036FD1C(model,8);tag=0x41444341;
+HySprite_SetAnim(model,8);tag=0x41444341;
 key=__lwbrx(&tag,0);
 result=fn_8036FEC8(model,8,key);
 arg0->fA4->fDC=result;
 arg0->fA8->fDC=result;
-fn_800B8A9C(arg0->fA4,13);
-fn_800B8A9C(arg0->fA8,14);
+GnuSpriteParts_SetAction(arg0->fA4,13);
+GnuSpriteParts_SetAction(arg0->fA8,14);
 arg0->fA4->fE8=arg0->fDC;
 arg0->fA8->fE8=arg0->fE0;
-fn_800B6BC4(arg0->fA4,arg0->fA0);
-fn_800B6BC4(arg0->fA8,arg0->fA0);
+GnuParts_SetParent(arg0->fA4,arg0->fA0);
+GnuParts_SetParent(arg0->fA8,arg0->fA0);
 }
 }
-void fn_801E124C(Obj804087E0 *arg0) {
+void fn_801E124C(AmvCTron *arg0) {
     arg0->fBC = 0;
 }
 
-void fn_801E1258(Obj804087E0 *arg0, s32 arg1) {
+void fn_801E1258(AmvCTron *arg0, s32 arg1) {
     u32 inactive;
 
     if (fn_801E0EEC(arg0) == 0 || (inactive = arg0->fB4 == 0, inactive == 1)) {
@@ -526,8 +526,8 @@ void fn_801E1258(Obj804087E0 *arg0, s32 arg1) {
     }
 }
 
-void fn_801E1318(Obj804087E0 *arg0, s32 arg1) {
-    M2C_UNK fn_801E1018(Obj804087E0 *);
+void fn_801E1318(AmvCTron *arg0, s32 arg1) {
+    M2C_UNK fn_801E1018(AmvCTron *);
 
     arg0->fD0 = arg1;
     arg0->fD4 = arg1 + 1;
@@ -538,7 +538,7 @@ void fn_801E1318(Obj804087E0 *arg0, s32 arg1) {
     fn_801E1018(arg0);
 }
 
-void fn_801E1348(Obj804087E0 *arg0) {
+void fn_801E1348(AmvCTron *arg0) {
     if (fn_801E0EAC(arg0) != 0) {
         if (arg0->fB8 == 6) {
             arg0->fBC = 0;
@@ -551,8 +551,8 @@ void fn_801E1348(Obj804087E0 *arg0) {
     }
 }
 
-s32 fn_801E13CC(Obj804087E0 *arg0) {
-    Obj804087E0 *self = (Obj804087E0 *)arg0;
+s32 fn_801E13CC(AmvCTron *arg0) {
+    AmvCTron *self = (AmvCTron *)arg0;
     if (fn_801E0EAC(arg0) == 0) {
         return 1;
     }
@@ -565,14 +565,14 @@ s32 fn_801E13CC(Obj804087E0 *arg0) {
     return self->fBC != 0;
 }
 
-s32 fn_801E1450(Obj804087E0 *arg0) {
+s32 fn_801E1450(AmvCTron *arg0) {
     if (arg0->fB8 != 6) {
         return 0;
     }
     return (u32)(arg0->fB4 - 1) <= 1;
 }
 
-void fn_801E1488(Obj804087E0 *arg0, s32 arg1) {
+void fn_801E1488(AmvCTron *arg0, s32 arg1) {
     if (arg1 != 0) {
         arg0->fE8 = (s32) (arg0->fE8 | 2);
         return;
@@ -582,12 +582,12 @@ void fn_801E1488(Obj804087E0 *arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801E14B0(Obj804087E0 *arg0) {
-s32 fn_80010D10(void);s32 fn_80095D1C(s32);
-s32 fn_801E2234(Obj804087E0 *);void fn_801E2260(Obj804087E0 *,f32);
-s32 fn_801E0F40(Obj804087E0 *);void fn_801E1F7C(Obj804087E0 *,s32,s32,s32);
+void fn_801E14B0(AmvCTron *arg0) {
+s32 fn_80010D10(void);s32 MrsGetUnit(s32);
+s32 fn_801E2234(AmvCTron *);void fn_801E2260(AmvCTron *,f32);
+s32 fn_801E0F40(AmvCTron *);void fn_801E1F7C(AmvCTron *,s32,s32,s32);
 s32 fn_801E2100(void);s32 fn_801E7ABC(void*);
-void fn_801E8588(void*,void*);M2C_UNK fn_800A6B68(void*,s32,s32);
+void fn_801E8588(void*,void*);M2C_UNK ScrReadFlag(void*,s32,s32);
 
     Variant v;
     f32 temp_f0;
@@ -603,12 +603,12 @@ void fn_801E8588(void*,void*);M2C_UNK fn_800A6B68(void*,s32,s32);
     s32 temp_r4_2;
     T_releaseRef_ref *obj;
     f32 limit, step, current, reset;
-    Obj803EC4D8 *temp_r8;
-    Obj803EC4D8 *temp_r7;
+    GnuSpriteParts *temp_r8;
+    GnuSpriteParts *temp_r7;
     s32 time,angle;
     s32 temp_r4;
     void *temp_r3;
-    Obj803EC4D8 *self;
+    GnuSpriteParts *self;
 
     if (fn_801E2234(arg0) != 0) {
         if (arg0->fF4 < 64.0f) {
@@ -691,13 +691,13 @@ state7:
                 arg0->fB8 = temp_r0_2;
                 arg0->fBC = temp_r0_2;
                 arg0->fF0 = 0.0f;
-                temp_r3 = (void*)fn_80095D1C(0x1014);
+                temp_r3 = (void*)MrsGetUnit(0x1014);
                 if (temp_r3 != 0) {
                     temp_r0_3 = arg0->fB8;
                     if (temp_r0_3 == 2) {
                         fn_801E8588(temp_r3, (void *)("RadioShow"));
                     } else if (temp_r0_3 == 1) {
-                        fn_800A6B68(&v, 1, 0xB2);
+                        ScrReadFlag(&v, 1, 0xB2);
                         if (v.type == 0) {
                             var_r0 = v.value.i;
                         } else if (v.type == 1) {
@@ -718,7 +718,7 @@ state7:
                             temp_r0_4 = obj->f8 - 1;
                             obj->f8 = temp_r0_4;
                             if (temp_r0_4 == 0) {
-                                fn_8037D0E8(obj,0);
+                                IzFree(obj,0);
                             }
                             }
                         }
@@ -740,19 +740,19 @@ tick:
 #pragma pop
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801E1954(Obj804087E0 *arg0) {
+void fn_801E1954(AmvCTron *arg0) {
 s32 fn_80010D10(void);
-s32 fn_80095D1C(s32);
+s32 MrsGetUnit(s32);
 s32 fn_801E7ABC(void*);
-s32 fn_801E0F40(Obj804087E0 *);
-void fn_801E2260(Obj804087E0 *,f32);
+s32 fn_801E0F40(AmvCTron *);
+void fn_801E2260(AmvCTron *,f32);
 void fn_801E8588(void*,void*);
 M2C_UNK fn_800179FC(void *, const char *, ...);
 
 void *p;
 s32 flags;
 f32 x;
-p=(void*)fn_80095D1C(0x1014);
+p=(void*)MrsGetUnit(0x1014);
 if(p && fn_801E7ABC(p)==6) fn_801E1258(arg0,2);
 flags=arg0->fE8;
 if((flags&0x10)&&(flags&4)&&!(flags&0x20)){
@@ -776,7 +776,7 @@ if(arg0->f98->f114!=0x15)fn_801E1F7C(arg0,0,0x15,1);
 }else if(fn_801E0F40(arg0)==0 && arg0->f98->f114!=0x16)fn_801E1F7C(arg0,0,0x16,1);
 if(arg0->fBC==1){
 fn_801E2260(arg0,64.0f);
-p=(void*)fn_80095D1C(0x1014);
+p=(void*)MrsGetUnit(0x1014);
 if(p){fn_801E8588(p, (void *)("RadioShow"));arg0->fBC=2;}
 else fn_800179FC(arg0,"[AMV] Can't Get AmConductor");
 }
@@ -785,21 +785,21 @@ else fn_800179FC(arg0,"[AMV] Can't Get AmConductor");
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_801E1B4C(Obj804087E0 *arg0) {
-    s32 fn_80095D1C(s32); s32 fn_800DB500(void); s32 fn_801E0F40(Obj804087E0 *); s32 fn_801E7994(void*); s32 fn_801E2100(void);
-    M2C_UNK fn_8000CD34(s32, s32, s32); M2C_UNK fn_800B8A9C(void *, s32); M2C_UNK fn_800B8B6C();
-    extern void *lbl_8043B948[];  
+void fn_801E1B4C(AmvCTron *arg0) {
+    s32 MrsGetUnit(s32); s32 fn_800DB500(void); s32 fn_801E0F40(AmvCTron *); s32 fn_801E7994(void*); s32 fn_801E2100(void);
+    M2C_UNK SysRequestAdvSE(s32, s32, s32); M2C_UNK GnuSpriteParts_SetAction(void *, s32); M2C_UNK fn_800B8B6C();
+    extern void *gGnkPads[];  
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r4; u32 repeat, held, mask; s32 done;
     void *temp_r29;
     T801E1B4C_temp_r31 *temp_r31;
-    Obj804087E0 *self = arg0;
+    AmvCTron *self = arg0;
     T_fn_801E1B4C_temp_r3 *temp_r3;
-    Obj803EC4D8 *obj;
+    GnuSpriteParts *obj;
 
-    temp_r31 = (T801E1B4C_temp_r31 *)lbl_8043B948[0];
-    temp_r3 = (T_fn_801E1B4C_temp_r3 *)fn_80095D1C(0x1003);
+    temp_r31 = (T801E1B4C_temp_r31 *)gGnkPads[0];
+    temp_r3 = (T_fn_801E1B4C_temp_r3 *)MrsGetUnit(0x1003);
     if ((s32)temp_r3 == 0 || temp_r3->f5C==2 || fn_800DB500()!=0) return;
     {
         if (((s32) self->fBC == 2) || ((s32) self->fB8 == 6)) {
@@ -809,7 +809,7 @@ void fn_801E1B4C(Obj804087E0 *arg0) {
                 self->fE8 = (s32) (self->fE8 & 0xFFFFFFDF);
             }
         }
-        temp_r29 = (void*)fn_80095D1C(0x1014);
+        temp_r29 = (void*)MrsGetUnit(0x1014);
         if (fn_801E0F40(self)==0 || fn_801E7994(temp_r29)==0) return;
         {
             if ((s32) self->fB8 == 6) {
@@ -830,7 +830,7 @@ if ((u32)temp_r0 <= 1) goto idle;
                             self->fCC = 2;
                             fn_801E1F7C(self, 1, 0xF, 1);
                         }
-                        fn_8000CD34(0x4E7A, 0, 0);
+                        SysRequestAdvSE(0x4E7A, 0, 0);
                         self->fBC = 4;
                         return;
                     }
@@ -847,13 +847,13 @@ if ((u32)temp_r0 <= 1) goto idle;
                         if (((s32(*)(void*))fn_801E2100)(self) != 0) {
                             repeat=temp_r31->f64; held=temp_r31->f60;
                             if (((repeat & 1) || (held & 1)) && ((s32) self->fCC != 1)) {
-                                fn_8000CD34(9, 0, 0);
+                                SysRequestAdvSE(9, 0, 0);
                                 ((void(*)(void*,f32))fn_800B8B6C)(self->f9C,0.0f);
                                 self->fCC = 1;
                             }
                             repeat=temp_r31->f64; held=temp_r31->f60;
                             if (((repeat & 2) || (held & 2)) && ((s32) self->fCC != 2)) {
-                                fn_8000CD34(9, 0, 0);
+                                SysRequestAdvSE(9, 0, 0);
                                 ((void(*)(void*,f32))fn_800B8B6C)(self->f9C,0.0f);
                                 self->fCC = 2;
                             }
@@ -863,10 +863,10 @@ if ((u32)temp_r0 <= 1) goto idle;
                             if ((s32) self->fCC > 3) {
                                 self->fCC = 1;
                             }
-                            fn_800B8A9C(self->f9C, self->fCC);
+                            GnuSpriteParts_SetAction(self->f9C, self->fCC);
                         } else {
                             self->fCC = 2;
-                            fn_800B8A9C(self->f9C, 0x10);
+                            GnuSpriteParts_SetAction(self->f9C, 0x10);
                         }
                         temp_r4 = temp_r31->f54;
                         if ((mask=0x200020, temp_r4 & mask) || (mask=0x10080, temp_r4 & mask)) {
@@ -878,7 +878,7 @@ if ((u32)temp_r0 <= 1) goto idle;
                             self->fF0=0.0f;
  self->fBC=5;
                             self->fCC = 0;
-                            fn_8000CD34(0x4E22, 0, 0);
+                            SysRequestAdvSE(0x4E22, 0, 0);
                             return;
                         }
                         mask=0x100010; if (temp_r4 & mask) {
@@ -889,7 +889,7 @@ if ((u32)temp_r0 <= 1) goto idle;
                             }
                             self->fF0 = (f32) 0.0f;
                             self->fBC = 5;
-                            fn_8000CD34(1, 0, 0);
+                            SysRequestAdvSE(1, 0, 0);
                             if ((s32) self->fCC == 3) {
                                 self->fB8 = 0;
                                 self->fCC = 0;
@@ -904,13 +904,13 @@ if ((u32)temp_r0 <= 1) goto idle;
 }
 #pragma pop
 
-void fn_801E1F7C(Obj804087E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_800B8A9C(void *, s32);
+void fn_801E1F7C(AmvCTron *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK GnuSpriteParts_SetAction(void *, s32);
     M2C_UNK fn_800B8B6C(void *, f32);
 
     T_fn_801E1F7C_p *p = (T_fn_801E1F7C_p *)((void **)arg0 + arg1);
 
-    fn_800B8A9C(p->f98, arg2);
+    GnuSpriteParts_SetAction(p->f98, arg2);
     p->f98->f11C = arg0->fEC;
     ((M2C_UNK (*)(f32, void *)) fn_800B8B6C)(0.0f, p->f98);
     if (arg3 != 0) {
@@ -921,7 +921,7 @@ void fn_801E1F7C(Obj804087E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 M2C_UNK fn_8001788C(void *, const char *, ...);
-void fn_801E2010(Obj804087E0 *arg0) {
+void fn_801E2010(AmvCTron *arg0) {
 
     s32 i;
     Obj803DFE00V *child;
@@ -945,16 +945,16 @@ void fn_801E2010(Obj804087E0 *arg0) {
 }
 
 s32 fn_801E2100(void) {
-    s32 fn_80095D1C(s32);
-    M2C_UNK fn_800A6B68(void *, s32, s32);
+    s32 MrsGetUnit(s32);
+    M2C_UNK ScrReadFlag(void *, s32, s32);
     s32 fn_801E7B98(void *, s32, s32);
     u32 fn_801E8A44(void *);
     Variant v;
     void *mgr;
     s32 value;
 
-    mgr = (void *)fn_80095D1C(0x1014);
-    fn_800A6B68(&v, 1, 0xFD);
+    mgr = (void *)MrsGetUnit(0x1014);
+    ScrReadFlag(&v, 1, 0xFD);
     if (v.type == 0) {
         value = v.value.i;
     } else if (v.type == 1) {
@@ -975,7 +975,7 @@ s32 fn_801E2100(void) {
     return 0;
 }
 
-s32 fn_801E2234(Obj804087E0 *arg0) {
+s32 fn_801E2234(AmvCTron *arg0) {
     s32 temp_r3;
 
     temp_r3 = arg0->fE8;
@@ -985,7 +985,7 @@ s32 fn_801E2234(Obj804087E0 *arg0) {
     return 0;
 }
 
-void fn_801E2260(Obj804087E0 *arg0, f32 farg0) {
+void fn_801E2260(AmvCTron *arg0, f32 farg0) {
     T801E2260_p *p;
 
     p = (T801E2260_p *)arg0->f9C;
@@ -1002,7 +1002,7 @@ void fn_801E2260(Obj804087E0 *arg0, f32 farg0) {
     p->fF0 = (s32) (p->fF0 | 0x80000000);
 }
 
-void fn_801E22B4(Obj804087E0 *arg0, f32 farg0) {
+void fn_801E22B4(AmvCTron *arg0, f32 farg0) {
     T801E2260_p *p;
 
     p = (T801E2260_p *)arg0->f9C;
@@ -1019,17 +1019,17 @@ void fn_801E22B4(Obj804087E0 *arg0, f32 farg0) {
     p->fF0 = (s32) (p->fF0 | 0x80000000);
 }
 
-void fn_801E2308(Obj804087E0 *arg0, f32 farg0, f32 farg1) {
+void fn_801E2308(AmvCTron *arg0, f32 farg0, f32 farg1) {
     fn_801E2260(arg0, farg0);
     fn_801E22B4(arg0, farg1);
 }
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 M2C_UNK fn_800179FC(void *, const char *, ...);
 
-s32 fn_80095D1C(s32);
+s32 MrsGetUnit(s32);
 
 s32 fn_802065C0(void*);
 s32 fn_800DB500(void);
@@ -1042,24 +1042,24 @@ void fn_801E8588(void *arg0,void *arg1);
 
 u32 fn_801E8A44(void *arg0);
 
-M2C_UNK fn_800A6B68(void *,s32,s32);
+M2C_UNK ScrReadFlag(void *,s32,s32);
 
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_804087E0[16] = {
-    0, 0, &fn_801E0550, &fn_80093E54,
-    &fn_803ABC64, &fn_801E05BC, &fn_803ABC6C, &fn_801E0874,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *AmvCTron_vtbl[16] = {
+    0, 0, &AmvCTron_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &AmvCTron_Phase2Pre, &IzTask_Phase2Post, &AmvCTron_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &MrsUnit_SaveHsl, &MrsUnit_PrintStatus
 };  /* 0x804087E0 size 0x40 */
 
 } /* extern "C" */

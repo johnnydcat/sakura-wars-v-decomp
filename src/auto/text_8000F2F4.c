@@ -72,34 +72,34 @@ struct T_fn_8000F2F4_base { T_fn_8000F2F4_base_MEMBERS };
 extern s32 lbl_8056FDA0;
 
 
-M2C_UNK fn_8000ED4C(void *arg0, ...);
+M2C_UNK GnkErrorf(void *arg0, ...);
 
 typedef const void *Arg8000F39C;
 
-s32 fn_8000F2F4(s32 arg0) {
+s32 GnkApplySequenceParam(s32 arg0) {
     typedef struct Entry {
         s32 id;
         u8 pad4[8];
         s32 unkC;
         u8 pad10[0xC];
     } Entry;
-    M2C_UNK fn_8000ED4C(void *, ...);
+    M2C_UNK GnkErrorf(void *, ...);
     void fn_8000F39C(Arg8000F39C);
-    void fn_800160A8(s32);
-    s32 fn_800160B0(void);
-    s32 fn_80017BB0(void);
+    void GnkSetNextSequence(s32);
+    s32 GnkGetNextSequence(void);
+    s32 GnkGetSystemParam(void);
     extern u8 lbl_803B3AE8[];
     T_fn_8000F2F4_base *base;
     s32 id;
     Entry *entry;
 
-    base = (T_fn_8000F2F4_base *)fn_80017BB0();
-    id = fn_800160B0();
+    base = (T_fn_8000F2F4_base *)GnkGetSystemParam();
+    id = GnkGetNextSequence();
     entry = base->f8;
     if (id == -1) {
         id = arg0;
     }
-    fn_800160A8(-1);
+    GnkSetNextSequence(-1);
     for (; entry->id != -1; entry++) {
         if (entry->id == id) {
             break;
@@ -109,7 +109,7 @@ s32 fn_8000F2F4(s32 arg0) {
         fn_8000F39C((Arg8000F39C) entry->unkC);
         return 1;
     }
-    fn_8000ED4C(lbl_803B3AE8);
+    GnkErrorf(lbl_803B3AE8);
     return 0;
 }
 
@@ -144,19 +144,19 @@ lbl_8043B210.unk4C = 0.0f;
 }
 
 void fn_8000F4B0(s32 arg0) {
-    s32 fn_8000F60C(u32);
-    s32 fn_8000F660(u32);
+    s32 GnkMemMapGetSize(u32);
+    s32 GnkMemMapGetAddr(u32);
     extern Unk8000F39C lbl_8043B210;
     s32 temp;
     s32 size;
 
-    temp = fn_8000F60C(1);
-    size = fn_8000F660(1);
+    temp = GnkMemMapGetSize(1);
+    size = GnkMemMapGetAddr(1);
     temp = (size + temp) - arg0;
     lbl_8043B210.f58 = temp;
     lbl_8043B210.f5C = arg0;
-    lbl_8043B210.f50 = fn_8000F660(1);
-    lbl_8043B210.f54 = temp - fn_8000F660(1);
+    lbl_8043B210.f50 = GnkMemMapGetAddr(1);
+    lbl_8043B210.f54 = temp - GnkMemMapGetAddr(1);
 }
 
 s32 fn_8000F530(void) {
@@ -165,9 +165,9 @@ s32 fn_8000F530(void) {
 }
 
 s32 fn_8000F540(S8000F540 *arg0, S8000F540_p1 *arg1) {
-    s32 fn_8000F60C(u32);
-    s32 fn_8000F660(u32);
-    s32 fn_80372650(void *);
+    s32 GnkMemMapGetSize(u32);
+    s32 GnkMemMapGetAddr(u32);
+    s32 HySystem_CalcWorkSize(void *);
     s32 ret;
 
     arg0->fC = 59.94f;
@@ -178,29 +178,29 @@ s32 fn_8000F540(S8000F540 *arg0, S8000F540_p1 *arg1) {
     arg0->f18 = arg1->f1C;
     arg0->f1C = arg1->f20;
     arg0->f20 = arg1->f24;
-    arg0->f24 = fn_8000F60C(0xF);
-    arg0->f28 = fn_8000F660(0xF);
+    arg0->f24 = GnkMemMapGetSize(0xF);
+    arg0->f28 = GnkMemMapGetAddr(0xF);
     arg0->f2C = 0x100000;
     arg0->f34 = arg1->f34;
     arg0->f38 = arg1->f38;
     arg0->f3C = arg1->f2C;
     arg0->f30 = arg1->f30;
-    ret = fn_80372650(arg0);
+    ret = HySystem_CalcWorkSize(arg0);
     if ((ret & 0x1F) != 0) {
         ret = ret - (ret & 0x1F) + 0x20;
     }
     return ret;
 }
 
-s32 fn_8000F60C(u32 arg0);
+s32 GnkMemMapGetSize(u32 arg0);
 
-s32 fn_8000F660(u32 arg0);
+s32 GnkMemMapGetAddr(u32 arg0);
 
-void fn_800160A8(s32 arg0);
+void GnkSetNextSequence(s32 arg0);
 
-s32 fn_800160B0(void);
+s32 GnkGetNextSequence(void);
 
-s32 fn_80017BB0(void);
+s32 GnkGetSystemParam(void);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

@@ -1,16 +1,16 @@
 /* Functions from 0x8039EC84 to 0x8039F0B8, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* const_void_8039EC84: first parameter of fn_8039ECE0 */
+/* const_void_8039EC84: first parameter of IzCurve_GetValue */
 typedef struct const_void_8039EC84 { u8 p0[0x1]; u8 f1; s8 f2; u8 p3[0x9]; union { u8 *fC; u16 *fC_1; }; } const_void_8039EC84;
 
 typedef struct AnimTrack8039EF84 { u64 bits; s32 *curves; f32 *values; } AnimTrack8039EF84;
 
-void fn_8039ADDC(s32 *arg0, const f32 *arg1);
+void IzF32ToU32Ptr(s32 *arg0, const f32 *arg1);
 
-void fn_8039AE10(f32 *arg0, const u32 *arg1);
+void IzU32ToF32Ptr(f32 *arg0, const u32 *arg1);
 
-u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+u32 IzCurve_FindKey(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 mid;
 
     while (arg2 - arg1 > 1) {
@@ -28,7 +28,7 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-f32 fn_8039ECE0(const const_void_8039EC84 *arg0, s32 arg1) {
+f32 IzCurve_GetValue(const const_void_8039EC84 *arg0, s32 arg1) {
     u16 raw;
     f32 fv;
     union {
@@ -67,7 +67,7 @@ f32 fn_8039ECE0(const const_void_8039EC84 *arg0, s32 arg1) {
 typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
 typedef const Curve8039EDB4 *CurveArg8039EDB4;
 
-f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
+f32 IzCurve_Eval(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  f32 startTime, duration;
  u32 frame;
  u32 raw0,raw1,raw2;
@@ -83,13 +83,13 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  arg1=input;
  if(__lwbrx(&raw0,0)==0) {
  if(time>end) {
- first=fn_8039ECE0(obj,arg1);
- second=fn_8039ECE0(obj,0);
+ first=IzCurve_GetValue(obj,arg1);
+ second=IzCurve_GetValue(obj,0);
  result=(time-(end-1.0f))*(second-first)+first;
  } else {
- first=fn_8039ECE0(obj,arg1);
- second=fn_8039ECE0(obj,arg1+1);
- fn_8039AE10(&startTime,(u32 *)&arg1);
+ first=IzCurve_GetValue(obj,arg1);
+ second=IzCurve_GetValue(obj,arg1+1);
+ IzU32ToF32Ptr(&startTime,(u32 *)&arg1);
  result=(time-startTime)*(second-first)+first;
  }
  } else {
@@ -97,26 +97,26 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  count=__lwbrx(&raw2,0);
  raw1=rawTable;
  table=__lwbrx(&raw1,0);
- index=fn_8039EC84((u16 *)table,0,count,(u16)arg1);
+ index=IzCurve_FindKey((u16 *)table,0,count,(u16)arg1);
  startTime=0.0f;
  if(index!=0) {
  { s32 previous=index-1; half[1]=((u16 *)arg0->f8)[previous]; }
  frame=(u16)__lhbrx(&half[1],0);
- fn_8039AE10(&startTime,&frame);
+ IzU32ToF32Ptr(&startTime,&frame);
  }
  half[0]=((u16 *)arg0->f8)[index];
  frame=(u16)__lhbrx(&half[0],0);
- fn_8039AE10(&duration,&frame);
+ IzU32ToF32Ptr(&duration,&frame);
  time-=startTime;
  duration-=startTime;
- first=fn_8039ECE0(obj,index);
- second=fn_8039ECE0(obj,index+1);
+ first=IzCurve_GetValue(obj,index);
+ second=IzCurve_GetValue(obj,index+1);
  result=time*((second-first)/duration)+first;
  }
  return result;
 }
 
-void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale) {
+void IzCurve_EvalChannels(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale) {
   s32 index;
   f32 temp1;
   union {u32 i; f32 f;} swap1;
@@ -130,7 +130,7 @@ void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale) 
   bits = track->bits;
   curves = track->curves;
   values = track->values;
-  fn_8039ADDC(&index,&time);
+  IzF32ToU32Ptr(&index,&time);
   if(curves==0) {
   while(bits != 0) {
   if(bits & 0x8000000000000000ULL) {
@@ -148,7 +148,7 @@ void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale) 
   swap2.i=__lwbrx(&temp2,0);
   *arg0=swap2.f;
   {s32 curve=*curves;
-  if(curve) { *arg0 += ((f32(*)(CurveArg8039EDB4,f32,s32,f32))fn_8039EDB4)((CurveArg8039EDB4)curve,time,index,scale); }
+  if(curve) { *arg0 += ((f32(*)(CurveArg8039EDB4,f32,s32,f32))IzCurve_Eval)((CurveArg8039EDB4)curve,time,index,scale); }
   }
   curves++; values++;
   }
@@ -159,5 +159,5 @@ void fn_8039EF84(f32 *dst, const AnimTrack8039EF84 *track, f32 time, f32 scale) 
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];

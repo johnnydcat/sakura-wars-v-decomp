@@ -1,13 +1,13 @@
 /* Functions from 0x801F99C4 to 0x801FB044, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T801F99C4_obj: object behind fn_801F99C4:obj (inferred from its accesses, s51) */
+/* T801F99C4_obj: object behind AmvScrInst_MvSetPupPos:obj (inferred from its accesses, s51) */
 #define T801F99C4_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T801F99C4_obj { T801F99C4_obj_MEMBERS } T801F99C4_obj;
-/* T801FAA30_temp_r3: object behind fn_801FAA30:temp_r3 (inferred from its accesses, s51) */
+/* T801FAA30_temp_r3: object behind AmvScrInstSet_Create:temp_r3 (inferred from its accesses, s51) */
 typedef struct T801FAA30_temp_r3 {
     void *f0;
     u8 p4[0x10];
@@ -20,7 +20,7 @@ typedef struct T801FAA30_temp_r3 {
     u8 p2B4[0xC];
     s32 f2C0;
 } T801FAA30_temp_r3;
-/* S801F99C4: first parameter of fn_801F99C4, fn_801F9B74, fn_801F9CEC, fn_801F9DA8, fn_801F9E18, fn_801F9ED4, fn_801F9F5C, fn_801FA0A0, fn_801FA234, fn_801FA3A0, fn_801FA428, fn_801FA4B0, fn_801FA65C, fn_801FA88C, fn_801FA914 */
+/* S801F99C4: first parameter of AmvScrInst_MvSetPupPos, AmvScrInst_MvSetPupAng, AmvScrInst_MvLoadMap, AmvScrInst_MvSetTGSTimer, AmvScrInst_MvSetNextBGM, AmvScrInst_MvGetMapType, AmvScrInst_MvGetPuppetID, AmvScrInst_MvGetCharID, AmvScrInst_MvSetTagText, AmvScrInst_InitCTron, AmvScrInst_ReleaseCTron, AmvScrInst_SetCTron, AmvScrInst_PlayCTronCatch, AmvScrInst_MvGetAreaID, AmvScrInst_MvSetLobbyPuppet */
 typedef struct S801F99C4 {
     u8 p0[0x10];
     s32 f10;
@@ -41,11 +41,11 @@ typedef struct S801F99C4 {
     u8 p2BE[0x2];
     s32 f2C0;
 } S801F99C4;
-/* Obj80409B3C: vtable lbl_80409B3C (auto/text_801F99C4.c) */
+/* AmvScrInst: vtable AmvScrInst_vtbl (auto/text_801F99C4.c) */
 #define Obj80409B3C_MEMBERS \
     u8 p0[0x2C0]; \
     s32 f2C0;
-typedef struct Obj80409B3C { Obj80409B3C_MEMBERS } Obj80409B3C;
+typedef struct AmvScrInst { Obj80409B3C_MEMBERS } AmvScrInst;
 /* pointee structs (pointer analysis, s58) */
 /* the 0x24-byte records returned by fn_801E6A6C (record k's id at +0xC); MoveTable801E = record 0 + the next ones */
 typedef struct MoveRec801E {
@@ -67,8 +67,8 @@ typedef struct ScriptCmd801F {
     const char *name;
     u32 f18;
 } ScriptCmd801F;
-extern ScriptCmd801F lbl_80409770[34];  /* defined below with the file's .data */
-extern void *lbl_80409B3C[0x7];
+extern ScriptCmd801F AmvScrCmdTable[34];  /* defined below with the file's .data */
+extern void *AmvScrInst_vtbl[0x7];
 
 typedef struct {
     u8 unk00[0x14];
@@ -85,53 +85,53 @@ s32 fn_801F1CEC(void *arg0, s32 arg1);
 
 void fn_801F50F8(void *arg0, f32 farg0, f32 farg1, f32 farg2);
 
-void fn_801F8238(void *arg0);
+void AmvScrInst_MvReady(void *arg0);
 
-void fn_801F83E8(void *arg0);
+void AmvScrInst_MvReadyMove(void *arg0);
 
-void fn_801F86D0(void *arg0);
+void AmvScrInst_MvStart(void *arg0);
 
-void fn_801F8758(void *arg0);
+void AmvScrInst_MvCheckExit(void *arg0);
 
-void fn_801F8808(void *arg0);
+void AmvScrInst_MvCheckArrival(void *arg0);
 
-void fn_801F8898(void *arg0);
+void AmvScrInst_MvSetExit(void *arg0);
 
-void fn_801F8924(void *arg0);
+void AmvScrInst_MvSetTime(void *arg0);
 
-void fn_801F89EC(void *arg0);
+void AmvScrInst_MvGetTime(void *arg0);
 
-void fn_801F8A74(void *arg0);
+void AmvScrInst_MvAddTime(void *arg0);
 
-void fn_801F8B3C(void *arg0);
+void AmvScrInst_MvSetNextModule(void *arg0);
 
-void fn_801F8BF0(void *arg0);
+void AmvScrInst_MvSetInstantModule(void *arg0);
 
-void fn_801F8CA4(void *arg0);
+void AmvScrInst_MvGetModuleCount(void *arg0);
 
-void fn_801F8D58(void *arg0);
+void AmvScrInst_MvGetModulePlace(void *arg0);
 
-void fn_801F8DE0(void *arg0);
+void AmvScrInst_MvSetArea(void *arg0);
 
-void fn_801F8F18(void *arg0);
+void AmvScrInst_MvSetPlaceFlag(void *arg0);
 
-void fn_801F9008(void *arg0);
+void AmvScrInst_MvSetPuppet(void *arg0);
 
-void fn_801F932C(void *arg0);
+void AmvScrInst_MvDelPuppet(void *arg0);
 
-void fn_801F93E8(void *arg0);
+void AmvScrInst_MvSetPupMode(void *arg0);
 
-void fn_801F99C4(S801F99C4 *arg0) {
-s32 fn_80095D1C(s32);
+void AmvScrInst_MvSetPupPos(S801F99C4 *arg0) {
+s32 MrsGetUnit(s32);
 void *fn_801E6954(s32,s32);
 void fn_801F50F8(void*,f32,f32,f32);
-M2C_UNK fn_8009AE54(s32,Variant*);
-M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+M2C_UNK ScrValue_Assign(s32,Variant*);
+M2C_UNK IzFree(void*,M2C_UNK);
 Variant v,v2;
 s32 p,a,type,count;
 f32 x,z;
 void *target; T801F99C4_obj *obj;
-p=fn_80095D1C(0x1014);
+p=MrsGetUnit(0x1014);
 type=arg0->f24;
 if(type==0) a=arg0->f14;
 else if(type==1) a=(s32)arg0->f14_1;
@@ -149,25 +149,25 @@ else z=0.0f;
 fn_801F50F8(target,x,0.0f,z);
 v.obj=NULL;v.value.i=1;v.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v);
-if(&v.obj!=NULL) {obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&v);
+if(&v.obj!=NULL) {obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }else{
 v2.obj=NULL;v2.value.i=0;v2.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v2);
-if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&v2);
+if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 }
 
-void fn_801F9B74(S801F99C4 *arg0) {
-s32 fn_80095D1C(s32);
+void AmvScrInst_MvSetPupAng(S801F99C4 *arg0) {
+s32 MrsGetUnit(s32);
 void *fn_801E6954(s32,s32);
-M2C_UNK fn_8009AE54(s32,Variant*);
-M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+M2C_UNK ScrValue_Assign(s32,Variant*);
+M2C_UNK IzFree(void*,M2C_UNK);
 Variant v,v2;
 s32 p,a,b,type,count;
 void *target; T801F99C4_obj *obj;
-p=fn_80095D1C(0x1014);
+p=MrsGetUnit(0x1014);
 type=arg0->f24;
 if(type==0) a=arg0->f14;
 else if(type==1) a=(s32)arg0->f14_1;
@@ -183,30 +183,30 @@ v.obj=NULL;
 v.value.i=1;
 v.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v);
-if(&v.obj!=NULL) {obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&v);
+if(&v.obj!=NULL) {obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }else{
 v2.obj=NULL;
 v2.value.i=0;
 v2.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v2);
-if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&v2);
+if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 }
 
-void fn_801F9CEC(S801F99C4 *arg0) {
-    M2C_UNK fn_80095D1C(s32);
+void AmvScrInst_MvLoadMap(S801F99C4 *arg0) {
+    M2C_UNK MrsGetUnit(s32);
     M2C_UNK fn_801E6180(s32, s32);
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T801F99C4_obj *obj;
     s32 count;
     s32 value;
     s32 param;
 
-    param = fn_80095D1C(0x1014);
+    param = MrsGetUnit(0x1014);
     if (arg0->f24 == 0) {
         value = arg0->f14;
     } else if (arg0->f24 == 1) {
@@ -219,22 +219,22 @@ void fn_801F9CEC(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
-void fn_801F9DA8(S801F99C4 *arg0) {
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+void AmvScrInst_MvSetTGSTimer(S801F99C4 *arg0) {
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T801F99C4_obj *obj;
     s32 count;
@@ -243,31 +243,31 @@ void fn_801F9DA8(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
-void fn_801F9E18(S801F99C4 *arg0) {
-    M2C_UNK fn_80095D1C(s32);
+void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
+    M2C_UNK MrsGetUnit(s32);
     M2C_UNK fn_801E6188(s32, s32);
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T801F99C4_obj *obj;
     s32 count;
     s32 value;
     s32 param;
 
-    param = fn_80095D1C(0x1014);
+    param = MrsGetUnit(0x1014);
     if (arg0->f24 == 0) {
         value = arg0->f14;
     } else if (arg0->f24 == 1) {
@@ -280,41 +280,41 @@ void fn_801F9E18(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
-void fn_801F9ED4(S801F99C4 *arg0) {
-    M2C_UNK fn_80095D1C(s32);
+void AmvScrInst_MvGetMapType(S801F99C4 *arg0) {
+    M2C_UNK MrsGetUnit(s32);
     s32 fn_801E7A80();
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T801F99C4_obj *obj;
     s32 count;
 
-    fn_80095D1C(0x1014);
+    MrsGetUnit(0x1014);
     v.value.i = fn_801E7A80();
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
@@ -322,18 +322,18 @@ void fn_801F9ED4(S801F99C4 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_801F9F5C(S801F99C4 *arg0) {
-    s32 fn_80095D1C(s32);
+void AmvScrInst_MvGetPuppetID(S801F99C4 *arg0) {
+    s32 MrsGetUnit(s32);
     u8 *fn_801E6A6C(s32);
-    M2C_UNK fn_8009AE54(s32,Variant *);
-    M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32,Variant *);
+    M2C_UNK IzFree(void *,M2C_UNK);
     Variant found;
     Variant v;
     MoveTable801E *p;
     s32 i;
     s32 a, count;
     T801F99C4_obj *obj;
-    p=(MoveTable801E *)fn_801E6A6C(fn_80095D1C(0x1014));
+    p=(MoveTable801E *)fn_801E6A6C(MrsGetUnit(0x1014));
     for(i=0;i<3;i++,p=(MoveTable801E *)p->next) {
         if(arg0->f24==0) a=arg0->f14;
         else if(arg0->f24==1) a=(s32)arg0->f14_1;
@@ -341,36 +341,36 @@ void fn_801F9F5C(S801F99C4 *arg0) {
         if(p->next[0].id==a) {
             found.obj=NULL; found.value.i=i; found.type=0;
             arg0->f2BC|=0x80;
-            fn_8009AE54((s32)(arg0->f29C),&found);
+            ScrValue_Assign((s32)(arg0->f29C),&found);
             if((s32)&found.obj != 0) {
                 obj=found.obj;
                 if((s32)obj != 0) {
                     count=obj->f8-1;
                     obj->f8=count;
-                    if(count==0) fn_8037D0E8(obj,0);
+                    if(count==0) IzFree(obj,0);
                 }
             }
         }
     }
     v.obj=NULL; v.value.i=-1; v.type=0;
     arg0->f2BC|=0x80;
-    fn_8009AE54((s32)((u8 *)&arg0->f29C),&v);
+    ScrValue_Assign((s32)((u8 *)&arg0->f29C),&v);
     if((s32)&v.obj != 0) {
         obj=v.obj;
         if((s32)obj != 0) {
             count=obj->f8-1;
             obj->f8=count;
-            if(count==0) fn_8037D0E8(obj,0);
+            if(count==0) IzFree(obj,0);
         }
     }
 }
 #pragma global_optimizer reset
 
-void fn_801FA0A0(S801F99C4 *arg0) {
-s32 fn_80095D1C(s32); u8 *fn_801E6A6C(s32);
-M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+void AmvScrInst_MvGetCharID(S801F99C4 *arg0) {
+s32 MrsGetUnit(s32); u8 *fn_801E6A6C(s32);
+M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
 Variant v,v2; T801F99C4_obj *obj; MoveTable801E *p; s32 type; s32 value,count;
-p=(MoveTable801E *)fn_801E6A6C(fn_80095D1C(0x1014));
+p=(MoveTable801E *)fn_801E6A6C(MrsGetUnit(0x1014));
 type=arg0->f24;
 if(type==0)value=arg0->f14;
 else if(type==1)value=(s32)arg0->f14_1;
@@ -385,30 +385,30 @@ else if(type==1)value=(s32)arg0->f14_1;
 else value=0;
 v.value.i=p->next[value].id;v.obj=NULL;v.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v);
-if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&v);
+if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 return;
 invalid:
 v2.obj=NULL;v2.value.i=-1;v2.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v2);
-if(&v2.obj!=NULL) {obj=v2.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&v2);
+if(&v2.obj!=NULL) {obj=v2.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 }
 
-void fn_801FA234(S801F99C4 *arg0) {
-    M2C_UNK fn_80095D1C(s32);
+void AmvScrInst_MvSetTagText(S801F99C4 *arg0) {
+    M2C_UNK MrsGetUnit(s32);
     void *fn_801E6A28(void *, s32);
     M2C_UNK fn_801F1CEC(void *, s32);
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v, v2;
     T801F99C4_obj *obj;
-    Obj80408900 *p;
+    AmvControl *p;
     void *q;
     s32 value;
     s32 count;
 
-    p = (Obj80408900 *) fn_80095D1C(0x1014);
+    p = (AmvControl *) MrsGetUnit(0x1014);
     q = fn_801E6A28(p, 0);
     if (q != NULL) {
         if (arg0->f24 == 0) {
@@ -431,14 +431,14 @@ void fn_801FA234(S801F99C4 *arg0) {
         v.value.i = 1;
         v.type = 0;
         arg0->f2BC |= 0x80;
-        fn_8009AE54((s32) arg0 + 0x29C, &v);
+        ScrValue_Assign((s32) arg0 + 0x29C, &v);
         if (&v.obj != NULL) {
             obj = v.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
                 if (count == 0) {
-                    fn_8037D0E8(obj, 0);
+                    IzFree(obj, 0);
                 }
             }
         }
@@ -447,90 +447,90 @@ void fn_801FA234(S801F99C4 *arg0) {
         v2.value.i = 0;
         v2.type = 0;
         arg0->f2BC |= 0x80;
-        fn_8009AE54((s32) arg0 + 0x29C, &v2);
+        ScrValue_Assign((s32) arg0 + 0x29C, &v2);
         if (&v2.obj != NULL) {
             obj = v2.obj;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
                 if (count == 0) {
-                    fn_8037D0E8(obj, 0);
+                    IzFree(obj, 0);
                 }
             }
         }
     }
 }
 
-void fn_801FA3A0(S801F99C4 *arg0) {
-    M2C_UNK fn_80095D1C(s32);
+void AmvScrInst_InitCTron(S801F99C4 *arg0) {
+    M2C_UNK MrsGetUnit(s32);
     void fn_801E0F4C();
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T801F99C4_obj *obj;
     s32 count;
 
-    fn_80095D1C(0x1013);
+    MrsGetUnit(0x1013);
     fn_801E0F4C();
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
-void fn_801FA428(S801F99C4 *arg0) {
-    M2C_UNK fn_80095D1C(s32);
+void AmvScrInst_ReleaseCTron(S801F99C4 *arg0) {
+    M2C_UNK MrsGetUnit(s32);
     void fn_801E0FB0();
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T801F99C4_obj *obj;
     s32 count;
 
-    fn_80095D1C(0x1013);
+    MrsGetUnit(0x1013);
     fn_801E0FB0();
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
-void fn_801FA4B0(S801F99C4 *arg0) {
-s32 fn_80095D1C(s32);
+void AmvScrInst_SetCTron(S801F99C4 *arg0) {
+s32 MrsGetUnit(s32);
 s32 fn_801E0EB8(void);
 s32 fn_801E0EAC(s32);
 void fn_801E0F4C(s32);
 void fn_801E0DE8(s32,s32);
 void fn_801E1258(s32,s32);
 void fn_801E0EC4(s32,s32);
-M2C_UNK fn_8009AE54(s32, Variant *);
-M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+M2C_UNK ScrValue_Assign(s32, Variant *);
+M2C_UNK IzFree(void *, M2C_UNK);
 Variant v;
 T801F99C4_obj *obj;
 s32 count, value, type;
-s32 p = fn_80095D1C(0x1013);
+s32 p = MrsGetUnit(0x1013);
 switch (arg0->f2C0) {
 case 0:
 if (!fn_801E0EB8()) fn_801E0F4C(p);
@@ -553,42 +553,42 @@ case 5: fn_801E0EC4(p,0); break;
 }
 v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&v);
+ScrValue_Assign((s32)arg0+0x29C,&v);
 if(&v.obj!=NULL) {
 obj=v.obj;
 if(obj!=NULL) {
 count=obj->f8-1;
 obj->f8=count;
-if(count==0) fn_8037D0E8(obj,0);
+if(count==0) IzFree(obj,0);
 }}
 break;
 }
 }
 
-void fn_801FA65C(S801F99C4 *arg0) {
-s32 fn_80095D1C(s32);
+void AmvScrInst_PlayCTronCatch(S801F99C4 *arg0) {
+s32 MrsGetUnit(s32);
 s32 fn_80009CB8(s32);
 void fn_801E9B14(s32,s32);
 void fn_801E9B78(s32);
 s32 fn_801E9BBC(s32);
-M2C_UNK fn_8009AE54(s32,Variant *);
-M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+M2C_UNK ScrValue_Assign(s32,Variant *);
+M2C_UNK IzFree(void *,M2C_UNK);
 Variant a,b;
 T801F99C4_obj *obj;
 s32 count,value,type;
-s32 p=fn_80095D1C(0x1014);
+s32 p=MrsGetUnit(0x1014);
 if(arg0->f10<1) {
 obj=arg0->f18;
 arg0->f14=0;
 arg0->f24=0;
-if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}
+if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}
 arg0->f18=0;
 }
 if(arg0->f10<2) {
 obj=arg0->f2C;
 arg0->f28=0;
 arg0->f38=0;
-if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}
+if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}
 arg0->f2C=0;
 }
 switch(arg0->f2C0) {
@@ -605,57 +605,57 @@ else value=0;
 if(value==0) {arg0->f2C0++;return;}
 a.obj=0;a.value.i=0;a.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&a);
-if(&a.obj!=NULL) {obj=a.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&a);
+if(&a.obj!=NULL) {obj=a.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 return;
 case 1:
 if(fn_801E9BBC(p)) {
 fn_801E9B78(p);
 b.obj=0;b.value.i=0;b.type=0;
 arg0->f2BC|=0x80;
-fn_8009AE54((s32)arg0+0x29C,&b);
-if(&b.obj!=NULL) {obj=b.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
+ScrValue_Assign((s32)arg0+0x29C,&b);
+if(&b.obj!=NULL) {obj=b.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 break;
 }
 }
 
-void fn_801FA88C(S801F99C4 *arg0) {
-    M2C_UNK fn_80095D1C(s32);
+void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
+    M2C_UNK MrsGetUnit(s32);
     s32 fn_801E7ABC();
-    M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T801F99C4_obj *obj;
     s32 count;
 
-    fn_80095D1C(0x1014);
+    MrsGetUnit(0x1014);
     v.value.i = fn_801E7ABC();
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    fn_8009AE54((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32) arg0 + 0x29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
             if (count == 0) {
-                fn_8037D0E8(obj, 0);
+                IzFree(obj, 0);
             }
         }
     }
 }
 
-void fn_801FA914(S801F99C4 *arg0) {
-    s32 fn_80095D1C(s32);
+void AmvScrInst_MvSetLobbyPuppet(S801F99C4 *arg0) {
+    s32 MrsGetUnit(s32);
     void fn_801E9400(s32,s32,s32);
-    M2C_UNK fn_8009AE54(s32,Variant *);
-    M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+    M2C_UNK ScrValue_Assign(s32,Variant *);
+    M2C_UNK IzFree(void *,M2C_UNK);
     Variant v;
     s32 handle, a, type, count;
     T801F99C4_obj *obj;
-    handle=fn_80095D1C(0x1014);
+    handle=MrsGetUnit(0x1014);
     type=arg0->f24;
     if(type==0) a=arg0->f14;
     else if(type==1) a=(s32)arg0->f14_1;
@@ -668,31 +668,31 @@ void fn_801FA914(S801F99C4 *arg0) {
     fn_801E9400(handle,0x1B,a);
     v.obj=NULL; v.value.i=0; v.type=0;
     arg0->f2BC|=0x80;
-    fn_8009AE54((s32)arg0+0x29C,&v);
+    ScrValue_Assign((s32)arg0+0x29C,&v);
     if(&v.obj != NULL) {
         obj=v.obj;
         if(obj != NULL) {
             count=obj->f8-1;
             obj->f8=count;
-            if(count==0) fn_8037D0E8(obj,0);
+            if(count==0) IzFree(obj,0);
         }
     }
 }
 
-void *fn_801FAA24(void) {
+void *AmvScrInstSet_GetCmdTable(void) {
 
-    return lbl_80409770;
+    return AmvScrCmdTable;
 }
 
-void *fn_801FAA30(void) {
+void *AmvScrInstSet_Create(void) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     extern M2C_UNK fn_800735AC[];
     extern M2C_UNK fn_80007508[];
     extern M2C_UNK lbl_803EB318[7];
     T801FAA30_temp_r3 *temp_r3;
 
-    temp_r3 = fn_8000D760(0x2C4);
+    temp_r3 = GnkNew(0x2C4);
     if (temp_r3 != NULL) {
         temp_r3->f0 = lbl_803EB318;
         __construct_array((char *)temp_r3->f14, fn_800735AC, fn_80007508, 0x14, 0x20);
@@ -700,23 +700,23 @@ void *fn_801FAA30(void) {
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
         temp_r3->f2B0 = 0;
-        temp_r3->f0 = lbl_80409B3C;
+        temp_r3->f0 = AmvScrInst_vtbl;
         temp_r3->f2C0 = 0;
     }
     return temp_r3;
 }
 
-void fn_801FAABC(void) {
+void AmvScrInst_Uninit(void) {
 
 }
 
-void fn_801FAAC0(Obj80409B3C *arg0) {
+void AmvScrInst_Init(AmvScrInst *arg0) {
     arg0->f2C0 = 0;
 }
 
-void *fn_801FAACC(Obj *arg0, s32 arg1) {
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    void fn_8000D810();
+void *AmvScrInst_dtor(Obj *arg0, s32 arg1) {
+    M2C_UNK IzFree(void *, M2C_UNK);
+    void GnkDelete();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
     T801F99C4_obj *obj;
@@ -731,7 +731,7 @@ void *fn_801FAACC(Obj *arg0, s32 arg1) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
                     if (count == 0) {
-                        fn_8037D0E8(obj, 0);
+                        IzFree(obj, 0);
                     }
                 }
             }
@@ -742,24 +742,24 @@ void *fn_801FAACC(Obj *arg0, s32 arg1) {
                     count = obj->f8 - 1;
                     obj->f8 = count;
                     if (count == 0) {
-                        fn_8037D0E8(obj, 0);
+                        IzFree(obj, 0);
                     }
                 }
             }
             __destroy_arr((char *)&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void *fn_801FAB98(void *arg0, s32 arg1) {
-    void fn_8000D810(void);
+void *AmvScrInstSet_dtor(void *arg0, s32 arg1) {
+    void GnkDelete(void);
 
     if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810();
+        GnkDelete();
     }
     return arg0;
 }
@@ -803,13 +803,13 @@ extern char lbl_803C8C88[];
 extern char lbl_803C8C98[];
 extern char lbl_803C8CA4[];
 
-/* fn_801FABD8 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_80409770)
+/* fn_801FABD8 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)AmvScrCmdTable)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x80409770, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 const char lbl_805745B8[8] = "MvReady";  /* 0x805745B8 */
 const char lbl_805745C0[8] = "MvStart";  /* 0x805745C0 */
 
-ScriptCmd801F lbl_80409770[34] = {
+ScriptCmd801F AmvScrCmdTable[34] = {
     { 0x30010000, 1, { 0, 0, 0 }, lbl_805745B8, 0 },
     { 0x30020800, 7, { 0, 0, 0 }, lbl_803C8AF8, 0 },
     { 0x30030000, 0, { 0, 0, 0 }, lbl_805745C0, 0 },
@@ -845,80 +845,80 @@ ScriptCmd801F lbl_80409770[34] = {
     { 0x30210000, 2, { 0, 0, 0 }, lbl_803C8CA4, 0 },
     { 0x7FFF0000, 0, { 0, 0, 0 }, 0, 0 },
 };
-void *lbl_80409B28[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801FAB98), (void *)((void (*)())fn_801FAA24), (void *)((void (*)())fn_801FAA30) };
-void *lbl_80409B3C[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801FAACC), (void *)fn_801FAAC0, (void *)fn_801FAABC, (void *)fn_8009C750, (void *)fn_8009CB30 };
-static PtmfConst lbl_80409770_ptmf3E8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8238 };
-static PtmfConst lbl_80409770_ptmf3F4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F83E8 };
-static PtmfConst lbl_80409770_ptmf400 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F86D0 };
-static PtmfConst lbl_80409770_ptmf40C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8758 };
-static PtmfConst lbl_80409770_ptmf418 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8808 };
-static PtmfConst lbl_80409770_ptmf424 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8898 };
-static PtmfConst lbl_80409770_ptmf430 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8924 };
-static PtmfConst lbl_80409770_ptmf43C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F89EC };
-static PtmfConst lbl_80409770_ptmf448 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8A74 };
-static PtmfConst lbl_80409770_ptmf454 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8B3C };
-static PtmfConst lbl_80409770_ptmf460 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8CA4 };
-static PtmfConst lbl_80409770_ptmf46C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8DE0 };
-static PtmfConst lbl_80409770_ptmf478 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8F18 };
-static PtmfConst lbl_80409770_ptmf484 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F9008 };
-static PtmfConst lbl_80409770_ptmf490 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F932C };
-static PtmfConst lbl_80409770_ptmf49C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F93E8 };
-static PtmfConst lbl_80409770_ptmf4A8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F99C4 };
-static PtmfConst lbl_80409770_ptmf4B4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F9B74 };
-static PtmfConst lbl_80409770_ptmf4C0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F9CEC };
-static PtmfConst lbl_80409770_ptmf4CC = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F9DA8 };
-static PtmfConst lbl_80409770_ptmf4D8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8D58 };
-static PtmfConst lbl_80409770_ptmf4E4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F9E18 };
-static PtmfConst lbl_80409770_ptmf4F0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F9ED4 };
-static PtmfConst lbl_80409770_ptmf4FC = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F9F5C };
-static PtmfConst lbl_80409770_ptmf508 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA0A0 };
-static PtmfConst lbl_80409770_ptmf514 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA234 };
-static PtmfConst lbl_80409770_ptmf520 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA3A0 };
-static PtmfConst lbl_80409770_ptmf52C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA428 };
-static PtmfConst lbl_80409770_ptmf538 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA4B0 };
-static PtmfConst lbl_80409770_ptmf544 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8BF0 };
-static PtmfConst lbl_80409770_ptmf550 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA65C };
-static PtmfConst lbl_80409770_ptmf55C = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA88C };
-static PtmfConst lbl_80409770_ptmf568 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA914 };
+void *AmvScrInstSet_vtbl[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())AmvScrInstSet_dtor), (void *)((void (*)())AmvScrInstSet_GetCmdTable), (void *)((void (*)())AmvScrInstSet_Create) };
+void *AmvScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())AmvScrInst_dtor), (void *)AmvScrInst_Init, (void *)AmvScrInst_Uninit, (void *)fn_8009C750, (void *)fn_8009CB30 };
+static PtmfConst lbl_80409770_ptmf3E8 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvReady };
+static PtmfConst lbl_80409770_ptmf3F4 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvReadyMove };
+static PtmfConst lbl_80409770_ptmf400 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvStart };
+static PtmfConst lbl_80409770_ptmf40C = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvCheckExit };
+static PtmfConst lbl_80409770_ptmf418 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvCheckArrival };
+static PtmfConst lbl_80409770_ptmf424 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetExit };
+static PtmfConst lbl_80409770_ptmf430 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetTime };
+static PtmfConst lbl_80409770_ptmf43C = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvGetTime };
+static PtmfConst lbl_80409770_ptmf448 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvAddTime };
+static PtmfConst lbl_80409770_ptmf454 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetNextModule };
+static PtmfConst lbl_80409770_ptmf460 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvGetModuleCount };
+static PtmfConst lbl_80409770_ptmf46C = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetArea };
+static PtmfConst lbl_80409770_ptmf478 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetPlaceFlag };
+static PtmfConst lbl_80409770_ptmf484 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetPuppet };
+static PtmfConst lbl_80409770_ptmf490 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvDelPuppet };
+static PtmfConst lbl_80409770_ptmf49C = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetPupMode };
+static PtmfConst lbl_80409770_ptmf4A8 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetPupPos };
+static PtmfConst lbl_80409770_ptmf4B4 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetPupAng };
+static PtmfConst lbl_80409770_ptmf4C0 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvLoadMap };
+static PtmfConst lbl_80409770_ptmf4CC = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetTGSTimer };
+static PtmfConst lbl_80409770_ptmf4D8 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvGetModulePlace };
+static PtmfConst lbl_80409770_ptmf4E4 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetNextBGM };
+static PtmfConst lbl_80409770_ptmf4F0 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvGetMapType };
+static PtmfConst lbl_80409770_ptmf4FC = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvGetPuppetID };
+static PtmfConst lbl_80409770_ptmf508 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvGetCharID };
+static PtmfConst lbl_80409770_ptmf514 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetTagText };
+static PtmfConst lbl_80409770_ptmf520 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_InitCTron };
+static PtmfConst lbl_80409770_ptmf52C = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_ReleaseCTron };
+static PtmfConst lbl_80409770_ptmf538 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_SetCTron };
+static PtmfConst lbl_80409770_ptmf544 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetInstantModule };
+static PtmfConst lbl_80409770_ptmf550 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_PlayCTronCatch };
+static PtmfConst lbl_80409770_ptmf55C = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvGetAreaID };
+static PtmfConst lbl_80409770_ptmf568 = { 0x00000000, 0xFFFFFFFF, (u32)AmvScrInst_MvSetLobbyPuppet };
 
 #pragma push
 
 #pragma pop
 
 void fn_801FABD8(void) {
-    lbl_80409770[0].handler = lbl_80409770_ptmf3E8;
-    lbl_80409770[1].handler = lbl_80409770_ptmf3F4;
-    lbl_80409770[2].handler = lbl_80409770_ptmf400;
-    lbl_80409770[3].handler = lbl_80409770_ptmf40C;
-    lbl_80409770[4].handler = lbl_80409770_ptmf418;
-    lbl_80409770[5].handler = lbl_80409770_ptmf424;
-    lbl_80409770[6].handler = lbl_80409770_ptmf430;
-    lbl_80409770[7].handler = lbl_80409770_ptmf43C;
-    lbl_80409770[8].handler = lbl_80409770_ptmf448;
-    lbl_80409770[9].handler = lbl_80409770_ptmf454;
-    lbl_80409770[10].handler = lbl_80409770_ptmf460;
-    lbl_80409770[11].handler = lbl_80409770_ptmf46C;
-    lbl_80409770[12].handler = lbl_80409770_ptmf478;
-    lbl_80409770[13].handler = lbl_80409770_ptmf484;
-    lbl_80409770[14].handler = lbl_80409770_ptmf490;
-    lbl_80409770[15].handler = lbl_80409770_ptmf49C;
-    lbl_80409770[16].handler = lbl_80409770_ptmf4A8;
-    lbl_80409770[17].handler = lbl_80409770_ptmf4B4;
-    lbl_80409770[18].handler = lbl_80409770_ptmf4C0;
-    lbl_80409770[19].handler = lbl_80409770_ptmf4CC;
-    lbl_80409770[20].handler = lbl_80409770_ptmf4D8;
-    lbl_80409770[21].handler = lbl_80409770_ptmf4E4;
-    lbl_80409770[22].handler = lbl_80409770_ptmf4F0;
-    lbl_80409770[23].handler = lbl_80409770_ptmf4FC;
-    lbl_80409770[24].handler = lbl_80409770_ptmf508;
-    lbl_80409770[25].handler = lbl_80409770_ptmf514;
-    lbl_80409770[26].handler = lbl_80409770_ptmf520;
-    lbl_80409770[27].handler = lbl_80409770_ptmf52C;
-    lbl_80409770[28].handler = lbl_80409770_ptmf538;
-    lbl_80409770[29].handler = lbl_80409770_ptmf544;
-    lbl_80409770[30].handler = lbl_80409770_ptmf550;
-    lbl_80409770[31].handler = lbl_80409770_ptmf55C;
-    lbl_80409770[32].handler = lbl_80409770_ptmf568;
+    AmvScrCmdTable[0].handler = lbl_80409770_ptmf3E8;
+    AmvScrCmdTable[1].handler = lbl_80409770_ptmf3F4;
+    AmvScrCmdTable[2].handler = lbl_80409770_ptmf400;
+    AmvScrCmdTable[3].handler = lbl_80409770_ptmf40C;
+    AmvScrCmdTable[4].handler = lbl_80409770_ptmf418;
+    AmvScrCmdTable[5].handler = lbl_80409770_ptmf424;
+    AmvScrCmdTable[6].handler = lbl_80409770_ptmf430;
+    AmvScrCmdTable[7].handler = lbl_80409770_ptmf43C;
+    AmvScrCmdTable[8].handler = lbl_80409770_ptmf448;
+    AmvScrCmdTable[9].handler = lbl_80409770_ptmf454;
+    AmvScrCmdTable[10].handler = lbl_80409770_ptmf460;
+    AmvScrCmdTable[11].handler = lbl_80409770_ptmf46C;
+    AmvScrCmdTable[12].handler = lbl_80409770_ptmf478;
+    AmvScrCmdTable[13].handler = lbl_80409770_ptmf484;
+    AmvScrCmdTable[14].handler = lbl_80409770_ptmf490;
+    AmvScrCmdTable[15].handler = lbl_80409770_ptmf49C;
+    AmvScrCmdTable[16].handler = lbl_80409770_ptmf4A8;
+    AmvScrCmdTable[17].handler = lbl_80409770_ptmf4B4;
+    AmvScrCmdTable[18].handler = lbl_80409770_ptmf4C0;
+    AmvScrCmdTable[19].handler = lbl_80409770_ptmf4CC;
+    AmvScrCmdTable[20].handler = lbl_80409770_ptmf4D8;
+    AmvScrCmdTable[21].handler = lbl_80409770_ptmf4E4;
+    AmvScrCmdTable[22].handler = lbl_80409770_ptmf4F0;
+    AmvScrCmdTable[23].handler = lbl_80409770_ptmf4FC;
+    AmvScrCmdTable[24].handler = lbl_80409770_ptmf508;
+    AmvScrCmdTable[25].handler = lbl_80409770_ptmf514;
+    AmvScrCmdTable[26].handler = lbl_80409770_ptmf520;
+    AmvScrCmdTable[27].handler = lbl_80409770_ptmf52C;
+    AmvScrCmdTable[28].handler = lbl_80409770_ptmf538;
+    AmvScrCmdTable[29].handler = lbl_80409770_ptmf544;
+    AmvScrCmdTable[30].handler = lbl_80409770_ptmf550;
+    AmvScrCmdTable[31].handler = lbl_80409770_ptmf55C;
+    AmvScrCmdTable[32].handler = lbl_80409770_ptmf568;
 }
 
 #pragma force_active on

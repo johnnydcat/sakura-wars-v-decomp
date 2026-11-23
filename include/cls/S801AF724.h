@@ -1,7 +1,7 @@
 #ifndef CLS_S801AF724_H
 #define CLS_S801AF724_H
 typedef struct S801AF724_f88 S801AF724_f88;
-/* S801AF724_f88: node of the list at S801AF724.f88 (0x20 bytes, fn_8000D760(0x20)) */
+/* S801AF724_f88: node of the list at S801AF724.f88 (0x20 bytes, GnkNew(0x20)) */
 #define S801AF724_f88_MEMBERS \
     s32 f0; \
     s32 f4; \

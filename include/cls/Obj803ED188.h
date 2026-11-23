@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803ED188_H
 #define CLS_OBJ803ED188_H
 #include "cls/Obj803ED438.h"
-/* Obj803ED188: vtable lbl_803ED188 (auto/text_800D4234.cpp); ctor/dtor fn_800D4234; alloc size 0x7C */
+/* Obj803ED188: vtable SysAfterEnding_vtbl (auto/text_800D4234.cpp); ctor/dtor SysAfterEnding_ctor; alloc size 0x7C */
 #define Obj803ED188_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -17,7 +17,7 @@
     u8 p68[0x4]; \
     s32 f6C; \
     struct Obj803ECB10 *f70; \
-    union { struct Obj803ED400 *f74; void *f74_v; }; /* the current child task */ \
+    union { struct SysSaveLoadBase *f74; void *f74_v; }; /* the current child task */ \
     s32 f78;
 typedef struct Obj803ED188 { Obj803ED188_MEMBERS } Obj803ED188;
 #endif

@@ -1,11 +1,11 @@
 /* Functions from 0x80071708 to 0x800747B8, a part of text_80070DA4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
-#include "cls/Obj80439F84.h"
+#include "cls/MrsUnit.h"
+#include "cls/IzStrIter.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80071CB4_1 { u8 p0[0x660]; s32 f660; } Vfn_80071CB4_1;
-/* T80074134_obj: object behind AppendCell74134:v, fn_80071880:ret, fn_80071CB4:menu, fn_80071CB4:str (+6 more) (inferred from its accesses, s51) */
+/* T80074134_obj: object behind AppendCell74134:v, fn_80071880:ret, MrsMessage_Parse:menu, MrsMessage_Parse:str (+6 more) (inferred from its accesses, s51) */
 #define T80074134_obj_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -18,7 +18,7 @@ typedef struct Pending80071708 {
     s32 row;
     u32 state;
 } Pending80071708;
-/* S_CellAt74134_80071708: first parameter of CellAt74134, GetCell74134, fn_80071A54, fn_80071CB4, fn_80074008, fn_80073678, fn_800738BC, fn_80074134 */
+/* S_CellAt74134_80071708: first parameter of CellAt74134, GetCell74134, fn_80071A54, MrsMessage_Parse, MrsMessage_set, fn_80073678, fn_800738BC, MrsMessage_play */
 typedef struct S_CellAt74134_80071708 {
     u8 p0[0x4];
     u32 f4;
@@ -56,7 +56,7 @@ typedef struct S_CellAt74134_80071708 {
 } S_CellAt74134_80071708;
 /* S800719DC: first parameter of fn_800719DC */
 #define S800719DC_MEMBERS \
-    struct Obj803EAB08_Str *f0;
+    struct MrsUnit_Str *f0;
 typedef struct S800719DC { S800719DC_MEMBERS } S800719DC;
 /* S800735AC: first parameter of fn_800735AC */
 #define S800735AC_MEMBERS \
@@ -78,7 +78,7 @@ typedef struct S80073700 { S80073700_MEMBERS } S80073700;
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S80073750 { S80073750_MEMBERS } S80073750;
-/* S800737CC: first parameter of fn_800737CC */
+/* S800737CC: first parameter of MrsMessage_CheckBuffer */
 #define S800737CC_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -93,7 +93,7 @@ typedef struct S800737CC { S800737CC_MEMBERS } S800737CC;
     u8 pC[0x4]; \
     struct T_fn_80071CB4_cell **f10; /* f8 cells */
 typedef struct S80073830 { S80073830_MEMBERS } S80073830;
-/* S80073E44: first parameter of fn_80073E44 */
+/* S80073E44: first parameter of MrsMessage_init */
 #define S80073E44_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -123,13 +123,13 @@ typedef struct T_fn_80073E44_data T_fn_80073E44_data;
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_80071CB4_cell_MEMBERS \
-    struct Obj803EAB08_Str *f0; \
+    struct MrsUnit_Str *f0; \
     f32 f4; \
     u32 f8;
 struct T_fn_80071CB4_cell { T_fn_80071CB4_cell_MEMBERS };
 #define T_fn_80071CB4_entry_MEMBERS \
     s32 f0; \
-    struct Obj803EAB08_Str *f4; \
+    struct MrsUnit_Str *f4; \
     u8 p8[0x8]; \
     void *f10;
 struct T_fn_80071CB4_entry { T_fn_80071CB4_entry_MEMBERS };
@@ -143,19 +143,19 @@ struct T_fn_80073678_entry { T_fn_80073678_entry_MEMBERS };
     u32 f4; \
     u32 f8;
 struct T_fn_80073E44_data { T_fn_80073E44_data_MEMBERS };
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
 
-extern void fn_803ABC6C();
+extern void IzTask_Phase2Post();
 
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 
 extern char *lbl_8056EFB0;
 extern char *lbl_8056EFBC;
@@ -163,15 +163,15 @@ extern const char lbl_8056EFC0;
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-void fn_800A6B68(void *,s32,s32);
+void ScrReadFlag(void *,s32,s32);
 s32 fn_800914AC(void);
 f32 fn_80091774(void);
-void fn_800BB240(void *,char *);
+void GnuTextBuf_Print(void *,char *);
 
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_800746D4.c) ---- */
 typedef struct { u32 a, b, c; } Ptmf_800746D4;
 typedef struct { u32 id; u32 name; Ptmf_800746D4 fn; } Ent_800746D4;
-extern const Ent_800746D4 lbl_803E7FC0[7];
+extern const Ent_800746D4 MrsMessage_CommandTable[7];
 extern u32 lbl_803E804C[0x9];
 extern u32 lbl_803E8070[0x13];
 extern u32 lbl_803E80BC[0x1];
@@ -184,20 +184,20 @@ extern u32 lbl_803E8184[0x13];
 extern u32 lbl_803E81D0[0x40];
 extern u32 lbl_803E82D0[0x6];
 extern u32 lbl_803E82E8[0x4];
-extern u32 lbl_803E82F8[0x10];
+extern u32 MrsMessage_vtbl[0x10];
 
-void fn_8009429C(void *,s32 *);
+void MrsUnit_SetResult(void *,s32 *);
 
 static inline void *AppendCell74134(T_fn_80071CB4_cell *cell, void *v, const char *s, s32 len) {
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
-    s32 fn_803ACF1C(void *, void *, const char *, s32);
+    s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
+    s32 IzStringRep_Append(void *, void *, const char *, s32);
     if (len <= 0) {
         return v;
     }
     if (v == NULL) {
-        return (void *)fn_803ACD98(cell, s, len, 0);
+        return (void *)IzStringRep_Create(cell, s, len, 0);
     }
-    return (void *)fn_803ACF1C(cell, v, s, len);
+    return (void *)IzStringRep_Append(cell, v, s, len);
 }
 static inline T_fn_80071CB4_cell *CellAt74134(S_CellAt74134_80071708 *p, s32 col, s32 row) {
     T_fn_80071CB4_cell *data=p->f368;
@@ -227,83 +227,83 @@ typedef struct Variant738BC {
 
 typedef struct Iter80073 {
     void *vtable;
-    struct Obj803EAB08_Str **f4; /* the current string */
+    struct MrsUnit_Str **f4; /* the current string */
     s32 f8; /* the position in it */
     u8 unkC[4];
     s32 unk10;
     u8 pad[4];
 } Iter80073;
 
-void fn_803AD000(Iter80073 *);
-void fn_803AD01C(Iter80073 *, s32);
-void fn_803AD05C(Iter80073 *, void *);
-void fn_803AD110(Iter80073 *, s32);
+void IzStrIter_ctor(Iter80073 *);
+void IzStrIter_dtor(Iter80073 *, s32);
+void IzStrIter_Attach(Iter80073 *, void *);
+void IzStrIter_Next(Iter80073 *, s32);
 s32 strcmp(void *, void *);
-extern u8 lbl_80439F78[];
-static inline void InitIter738BC(Iter80073 *it) { fn_803AD000(it); it->vtable=lbl_80439F78; }
+extern u8 IzSjisStrIter_vtbl[];
+static inline void InitIter738BC(Iter80073 *it) { IzStrIter_ctor(it); it->vtable=IzSjisStrIter_vtbl; }
 
-extern char *lbl_8056FC10;
+extern char *gIzEmptyString;
 
-static inline void ReleaseString738BC(Obj803EAB08_Str *p) {
-    M2C_UNK fn_8037D0E8(void*,s32);
-    if(p && --p->f8==0)fn_8037D0E8(p,0);
+static inline void ReleaseString738BC(MrsUnit_Str *p) {
+    M2C_UNK IzFree(void*,s32);
+    if(p && --p->f8==0)IzFree(p,0);
 }
 
-void *fn_80071708(Obj803E82F8 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    M2C_UNK fn_800B9868(void *, s32, s32);
-    M2C_UNK fn_800BBE38(void *);
+void *MrsMessage_ctor(MrsMessage *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
+    M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
+    M2C_UNK GnuTextParts_ctor(void *);
     void fn_80071880(void *);
     M2C_UNK fn_800BC1CC(void *, void *);
-    M2C_UNK fn_8009518C(void *, void *);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x112);
-    arg0->f10 = lbl_803E82F8;
+    MrsUnit_ctor(arg0, arg1, 0x112);
+    arg0->f10 = MrsMessage_vtbl;
     arg0->f94 = 0;
-    fn_800B9868(&arg0->f98, 1, 1);
-    fn_800BBE38(&arg0->f138);
+    GnuTextBuf_ctor(&arg0->f98, 1, 1);
+    GnuTextParts_ctor(&arg0->f138);
     arg0->f364 = 0;
     fn_80071880(arg0);
     fn_800BC1CC(&arg0->f138, &arg0->f98);
-    fn_8009518C(arg0, (void *)lbl_803E7FC0);
+    MrsUnit_AddCommandTable(arg0, (void *)MrsMessage_CommandTable);
     arg0->f0 = 0x47534D4D;
     return arg0;
 }
 
-void *fn_800717A4(Obj803E82F8 *arg0, s32 arg1) {
-    void fn_80071974(Obj803E82F8 *);
-    M2C_UNK fn_800BBE84(void *, s32);
-    M2C_UNK fn_800B9988(void *, s32);
-    M2C_UNK fn_8037D0E8(void *, s32);
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *MrsMessage_dtor(MrsMessage *arg0, s32 arg1) {
+    void fn_80071974(MrsMessage *);
+    M2C_UNK GnuTextParts_dtor(void *, s32);
+    M2C_UNK GnuTextBuf_dtor(void *, s32);
+    M2C_UNK IzFree(void *, s32);
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     s32 temp_r0;
-    Obj803EAB08_Str *temp_r3;
+    MrsUnit_Str *temp_r3;
 
     if (arg0 != NULL) {
-        arg0->f10 = (void *)lbl_803E82F8;
+        arg0->f10 = (void *)MrsMessage_vtbl;
         fn_80071974(arg0);
         if ((&arg0->f364 != NULL) && (arg0->f364 != NULL)) {
             temp_r3 = arg0->f364;
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
-                fn_8037D0E8(temp_r3, 0);
+                IzFree(temp_r3, 0);
             }
         }
-        fn_800BBE84(&arg0->f138, -1);
-        fn_800B9988(&arg0->f98, -1);
+        GnuTextParts_dtor(&arg0->f138, -1);
+        GnuTextBuf_dtor(&arg0->f98, -1);
         if ((&arg0->f94 != NULL) && (arg0->f94 != NULL)) {
             temp_r3 = arg0->f94;
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
             if (temp_r0 == 0) {
-                fn_8037D0E8(temp_r3, 0);
+                IzFree(temp_r3, 0);
             }
         }
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -311,14 +311,14 @@ void *fn_800717A4(Obj803E82F8 *arg0, s32 arg1) {
 
 void fn_80071880(void *arg0);
 void fn_80071880(void *arg0) {
-    void fn_80071B18(Obj803E82F8 *);
-    M2C_UNK fn_8037D0E8(void *, s32);
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    void fn_80071B18(MrsMessage *);
+    M2C_UNK IzFree(void *, s32);
+    s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
     extern const char lbl_8056EFC0;
     const char *s = &lbl_8056EFC0;
-    Obj803E82F8 *self = arg0;
-    Obj803EAB08_Str *obj;
+    MrsMessage *self = arg0;
+    MrsUnit_Str *obj;
     s32 count;
     s32 len;
     s32 ret;
@@ -329,7 +329,7 @@ void fn_80071880(void *arg0) {
         count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
     if (s != NULL && *s != 0) {
@@ -337,7 +337,7 @@ void fn_80071880(void *arg0) {
         if (s == NULL || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(&self->f94, s, len, 0);
+            ret = IzStringRep_Create(&self->f94, s, len, 0);
         }
         self->f94 = (void *)ret;
     } else {
@@ -359,12 +359,12 @@ void fn_80071880(void *arg0) {
     fn_80071B18(self);
 }
 
-void fn_80071974(Obj803E82F8 *arg0);
-void fn_80071974(Obj803E82F8 *arg0) {
-    void fn_80071C24(Obj803E82F8 *);
+void fn_80071974(MrsMessage *arg0);
+void fn_80071974(MrsMessage *arg0) {
+    void fn_80071C24(MrsMessage *);
     void *fn_800719DC(S800719DC *, s32);
     M2C_UNK __destroy_new_array(s32, void *);
-    M2C_UNK fn_80010E90(s32, s32);
+    M2C_UNK GnkMainHeapFree(s32, s32);
     s32 temp;
 
     fn_80071C24(arg0);
@@ -375,41 +375,41 @@ void fn_80071974(Obj803E82F8 *arg0) {
     }
     temp = arg0->f37C;
     if (temp != 0) {
-        fn_80010E90(temp, 0);
+        GnkMainHeapFree(temp, 0);
         arg0->f37C = 0;
     }
 }
 
 void * fn_800719DC(S800719DC *arg0, s32 arg1);
 void *fn_800719DC(S800719DC *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_8037D0E8(void *, s32);
-    Obj803EAB08_Str *obj;
+    M2C_UNK GnkDelete(void *);
+    M2C_UNK IzFree(void *, s32);
+    MrsUnit_Str *obj;
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             obj = arg0->f0;
             if (obj != NULL) {
                 if (--obj->f8 == 0) {
-                    fn_8037D0E8(obj, 0);
+                    IzFree(obj, 0);
                 }
             }
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
 void fn_80071A54(S_CellAt74134_80071708 *arg0) {
-    M2C_UNK fn_8037D0E8(void *, s32);
+    M2C_UNK IzFree(void *, s32);
     
     s32 zero;
     T_fn_80071CB4_cell *list;
     s32 off;
     s32 i;
-    Obj803EAB08_Str *ref;
+    MrsUnit_Str *ref;
     f32 fz;
 
     if (arg0->f368 != NULL) {
@@ -420,10 +420,10 @@ void fn_80071A54(S_CellAt74134_80071708 *arg0) {
             ref = list[i].f0;
             if (ref != NULL) {
                 if (--ref->f8 == 0) {
-                    fn_8037D0E8(ref, 0);
+                    IzFree(ref, 0);
                 }
             }
-            list[i].f0 = (Obj803EAB08_Str *)zero;
+            list[i].f0 = (MrsUnit_Str *)zero;
             arg0->f368[i].f4 = fz;
             arg0->f368[i].f8 = zero;
             off += 0xC;
@@ -431,8 +431,8 @@ void fn_80071A54(S_CellAt74134_80071708 *arg0) {
     }
 }
 
-void fn_80071B18(Obj803E82F8 *arg0);
-void fn_80071B18(Obj803E82F8 *arg0) {
+void fn_80071B18(MrsMessage *arg0);
+void fn_80071B18(MrsMessage *arg0) {
     arg0->f254 = 0;
     arg0->f258 = 0;
     arg0->f25C = 0;
@@ -500,21 +500,21 @@ void fn_80071B18(Obj803E82F8 *arg0) {
     arg0->f354 = 0;
 }
 
-void fn_80071C24(Obj803E82F8 *arg0);
+void fn_80071C24(MrsMessage *arg0);
 /* unit-local structs (m2 fork A) */
 typedef struct N_fn_80071C24_p {
     u8 p0[0x10];
     u8 f10[0x244];
     s32 f254;
 } N_fn_80071C24_p;
-void fn_80071C24(Obj803E82F8 *arg0) {
-    void *fn_800A6B60(void);
+void fn_80071C24(MrsMessage *arg0) {
+    void *ScrSystem_Get(void);
     void fn_800A3CDC(void *, s32);
     N_fn_80071C24_p *p;
     void *ctx;
     s32 i;
 
-    ctx = fn_800A6B60();
+    ctx = ScrSystem_Get();
     if (ctx != NULL) {
         p = (N_fn_80071C24_p *)arg0;
         for (i = 0; i < 0x10; i++) {
@@ -527,39 +527,39 @@ void fn_80071C24(Obj803E82F8 *arg0) {
     }
 }
 
-void fn_80071CA8(void) {
+void MrsMessage_Phase2Pre(void) {
 
 }
 
-void fn_80071CAC(s32 arg0) {
-    M2C_UNK fn_800B6C20(s32);
-    fn_800B6C20(arg0 + 0x138);
+void MrsMessage_Phase3Pre(s32 arg0) {
+    M2C_UNK GnuParts_DrawRoot(s32);
+    GnuParts_DrawRoot(arg0 + 0x138);
 }
 
-s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2, s32 arg3) {
+s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg2, s32 arg3) {
     u32 strlen(const char *);
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     void *fn_80073700(S80073700 *, s32);
     void *fn_80073750(S80073750 *, s32);
     void fn_80073830(S80073830 *);
-    s32 fn_800737CC(S800737CC *, s32);
+    s32 MrsMessage_CheckBuffer(S800737CC *, s32);
     void fn_800737B8(S80073700 *, f32, f32);
     M2C_UNK fn_800179FC(void *, char *, ...);
     s32 fn_800735C0(S_CellAt74134_80071708 *, void *);
-    M2C_UNK fn_803AD064(void *, void *);
+    M2C_UNK IzStrIter_Copy(void *, void *);
     s32 fn_80090750(void *, s32);
     f32 fn_800909CC(void *);
     s32 fn_8009094C(void *);
     void __construct_array(void *, void *, void *, s32, s32);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
-    void *fn_800A6B60(void);
-    s32 fn_800A3B68(void *, s32, const char *, s32, s32);
-    s32 fn_800A3CB4(void *, s32);
-    Vfn_80071CB4_1 *fn_800A6164(void *);
-    void fn_800A55E8(void *, u32, s32, void *);
+    void *ScrSystem_Get(void);
+    s32 ScrSystem_CreateHandle(void *, s32, const char *, s32, s32);
+    s32 ScrSystem_FindHandle(void *, s32);
+    Vfn_80071CB4_1 *ScrHandle_GetCurrentProcess(void *);
+    void ScrProcess_WriteFlag(void *, u32, s32, void *);
     void fn_800735AC(S800735AC *);
     void fn_80007508();
-    extern char *lbl_8056FC10;
+    extern char *gIzEmptyString;
     
     extern const char lbl_8056EFC4[6];
     extern const char lbl_8056EFCC[2];
@@ -575,7 +575,7 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
     u8 list[0x14];
     u8 attr[0x14];
     u8 item[0x14];
-    Obj803EAB08_Str *name;
+    MrsUnit_Str *name;
     char *text;
     char *base;
     char *s0;
@@ -592,14 +592,14 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
     void *menu;
     s32 len, i;
     T_fn_80071CB4_cell *cell;
-    Obj803EAB08_Str *str;
+    MrsUnit_Str *str;
     T_fn_80071CB4_cell *cellData;
     s32 cellWidth;
     char *msg, *pos;
     T_fn_80071CB4_entry *entry;
-    f32 k2, k1, fz, fw, fh; Obj80439F84 *itemT = (Obj80439F84 *)item; Obj803E82F8 *obj = (Obj803E82F8 *)arg0; S80073750 *listT = (S80073750 *)list;
+    f32 k2, k1, fz, fw, fh; IzStrIter *itemT = (IzStrIter *)item; MrsMessage *obj = (MrsMessage *)arg0; S80073750 *listT = (S80073750 *)list;
 
-    base = (char *)lbl_803E7FC0;
+    base = (char *)MrsMessage_CommandTable;
     fn_80071A54(arg0);
     fn_80071C24(obj);
     fn_80071B18(obj);
@@ -607,13 +607,13 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
     if (arg1 != NULL && *arg1 != 0) {
         len = strlen(arg1);
         if (arg1 == NULL || len <= 0) str = NULL;
-        else str = (void *)fn_803ACD98(&obj->f94, arg1, len, 0);
+        else str = (void *)IzStringRep_Create(&obj->f94, arg1, len, 0);
         obj->f94 = str;
     } else {
         obj->f94 = 0;
     }
     InitIter738BC(&it);
-    fn_803AD05C(&it, &obj->f94);
+    IzStrIter_Attach(&it, &obj->f94);
     col = 0;
     row = 0;
     fn_80073700((S80073700 *)list, (arg0->f36C + 2) * arg0->f370);
@@ -643,13 +643,13 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                 if (msg != NULL && *msg != 0) {
                     len = strlen(msg);
                     if (msg == NULL || len <= 0) str = NULL;
-                    else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                    else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                     *arg2 = str;
                 } else {
                     *arg2 = NULL;
                 }
                 fn_80073750(listT, -1);
-                fn_803AD01C(&it, 0);
+                IzStrIter_dtor(&it, 0);
                 return 0;
             }
             cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
@@ -668,19 +668,19 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                 cell->f8 |= 0x2000;
             } else {
                 cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
-                fn_800737CC((S800737CC *)list, (s32)cell);
+                MrsMessage_CheckBuffer((S800737CC *)list, (s32)cell);
             }
             col++;
-            fn_803AD110(&it, 1);
+            IzStrIter_Next(&it, 1);
             break;
         case 0:
             if (*text == 0x3C) {
-                fn_803AD000((Iter80073 *)attr);
+                IzStrIter_ctor((Iter80073 *)attr);
                 {
-                Obj80439F84 *vObj80439F84 = (Obj80439F84 *)attr;
-                vObj80439F84->f0 = lbl_80439F78;
+                IzStrIter *vObj80439F84 = (IzStrIter *)attr;
+                vObj80439F84->f0 = IzSjisStrIter_vtbl;
                 }
-                fn_803AD064(attr, &it);
+                IzStrIter_Copy(attr, &it);
                 if (fn_80090750(&it, (s32)&lbl_8056EFC4) != 0) {
                     fw = k1 * fn_800909CC(&it);
                     if (fn_80090750(&it, (s32)&lbl_8056EFCC) == 0) {
@@ -690,14 +690,14 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         if (msg != NULL && *msg != 0) {
                             len = strlen(msg);
                             if (msg == NULL || len <= 0) str = NULL;
-                            else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                            else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                             *arg2 = str;
                         } else {
                             *arg2 = NULL;
                         }
-                        fn_803AD01C((Iter80073 *)attr, 0);
+                        IzStrIter_dtor((Iter80073 *)attr, 0);
                         fn_80073750(listT, -1);
-                        fn_803AD01C(&it, 0);
+                        IzStrIter_dtor(&it, 0);
                         return 0;
                     }
                     fh = k1 * fn_800909CC(&it) + k2;
@@ -708,14 +708,14 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         if (msg != NULL && *msg != 0) {
                             len = strlen(msg);
                             if (msg == NULL || len <= 0) str = NULL;
-                            else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                            else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                             *arg2 = str;
                         } else {
                             *arg2 = NULL;
                         }
-                        fn_803AD01C((Iter80073 *)attr, 0);
+                        IzStrIter_dtor((Iter80073 *)attr, 0);
                         fn_80073750(listT, -1);
-                        fn_803AD01C(&it, 0);
+                        IzStrIter_dtor(&it, 0);
                         return 0;
                     }
                     if (arg3 != 0) {
@@ -723,7 +723,7 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         fn_800737B8((S80073700 *)list, fw, fh);
                         first = 0;
                     }
-                    fn_803AD01C((Iter80073 *)attr, 0);
+                    IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
                 }
                 if (fn_80090750(&it, (s32)&lbl_8056EFD4) != 0) {
@@ -734,21 +734,21 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         if (msg != NULL && *msg != 0) {
                             len = strlen(msg);
                             if (msg == NULL || len <= 0) str = NULL;
-                            else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                            else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                             *arg2 = str;
                         } else {
                             *arg2 = NULL;
                         }
-                        fn_803AD01C((Iter80073 *)attr, 0);
+                        IzStrIter_dtor((Iter80073 *)attr, 0);
                         fn_80073750(listT, -1);
-                        fn_803AD01C(&it, 0);
+                        IzStrIter_dtor(&it, 0);
                         return 0;
                     }
                     name = NULL;
                     __construct_array(table, (void *)fn_800735AC, (void *)fn_80007508, 0x14, 0x20);
-                    fn_803AD000((Iter80073 *)item);
-                    itemT->f0 = lbl_80439F78;
-                    fn_803AD064(item, &it);
+                    IzStrIter_ctor((Iter80073 *)item);
+                    itemT->f0 = IzSjisStrIter_vtbl;
+                    IzStrIter_Copy(item, &it);
                     while (((s8)(itemT)->fC) != 0x28) {
                         if (itemT->f10 == 2) {
                             fn_800179FC(arg0, base + 0x258);
@@ -757,40 +757,40 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                             if (msg != NULL && *msg != 0) {
                                 len = strlen(msg);
                                 if (msg == NULL || len <= 0) str = NULL;
-                                else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                                else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                                 *arg2 = str;
                             } else {
                                 *arg2 = NULL;
                             }
-                            fn_803AD01C((Iter80073 *)item, 0);
+                            IzStrIter_dtor((Iter80073 *)item, 0);
                             __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
                             ReleaseString738BC(name);
-                            fn_803AD01C((Iter80073 *)attr, 0);
+                            IzStrIter_dtor((Iter80073 *)attr, 0);
                             fn_80073750(listT, -1);
-                            fn_803AD01C(&it, 0);
+                            IzStrIter_dtor(&it, 0);
                             return 0;
                         }
-                        fn_803AD110((Iter80073 *)item, 1);
+                        IzStrIter_Next((Iter80073 *)item, 1);
                     }
                     str = *((void **)(itemT)->f4);
-                    pos = (str != NULL ? str->fC : lbl_8056FC10) + itemT->f8;
+                    pos = (str != NULL ? str->fC : gIzEmptyString) + itemT->f8;
                     str = *it.f4;
-                    cstr = (str != NULL ? str->fC : lbl_8056FC10) + it.f8;
+                    cstr = (str != NULL ? str->fC : gIzEmptyString) + it.f8;
                     ReleaseString738BC(name);
                     if (cstr == NULL || (len = pos - cstr) <= 0) str = NULL;
-                    else str = (void *)fn_803ACD98(&name, cstr, len, 0);
+                    else str = (void *)IzStringRep_Create(&name, cstr, len, 0);
                     name = str;
-                    fn_803AD110((Iter80073 *)item, 1);
-                    fn_803AD064(&it, item);
+                    IzStrIter_Next((Iter80073 *)item, 1);
+                    IzStrIter_Copy(&it, item);
                     entry = (T_fn_80071CB4_entry *)table;
                     count = 0;
                     do {
                         if (*text == 0x29) {
-                            fn_803AD110(&it, 1);
+                            IzStrIter_Next(&it, 1);
                             break;
                         }
                         if (*text == 0x2C) {
-                            fn_803AD110(&it, 1);
+                            IzStrIter_Next(&it, 1);
                         } else if (count > 0) {
                             fn_800179FC(arg0, base + 0x258);
                             msg = base + 0x2B4;
@@ -798,17 +798,17 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                             if (msg != NULL && *msg != 0) {
                                 len = strlen(msg);
                                 if (msg == NULL || len <= 0) str = NULL;
-                                else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                                else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                                 *arg2 = str;
                             } else {
                                 *arg2 = NULL;
                             }
-                            fn_803AD01C((Iter80073 *)item, 0);
+                            IzStrIter_dtor((Iter80073 *)item, 0);
                             __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
                             ReleaseString738BC(name);
-                            fn_803AD01C((Iter80073 *)attr, 0);
+                            IzStrIter_dtor((Iter80073 *)attr, 0);
                             fn_80073750(listT, -1);
-                            fn_803AD01C(&it, 0);
+                            IzStrIter_dtor(&it, 0);
                             return 0;
                         }
                         entry->f0 = fn_8009094C(&it);
@@ -825,23 +825,23 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         if (msg != NULL && *msg != 0) {
                             len = strlen(msg);
                             if (msg == NULL || len <= 0) str = NULL;
-                            else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                            else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                             *arg2 = str;
                         } else {
                             *arg2 = NULL;
                         }
-                        fn_803AD01C((Iter80073 *)item, 0);
+                        IzStrIter_dtor((Iter80073 *)item, 0);
                         __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
                         ReleaseString738BC(name);
-                        fn_803AD01C((Iter80073 *)attr, 0);
+                        IzStrIter_dtor((Iter80073 *)attr, 0);
                         fn_80073750(listT, -1);
-                        fn_803AD01C(&it, 0);
+                        IzStrIter_dtor(&it, 0);
                         return 0;
                     }
-                    fn_803AD110(&it, 1);
-                    pos = name != NULL ? name->fC : lbl_8056FC10;
-                    handle = fn_800A3B68(fn_800A6B60(), arg0->f24C, pos, 1, arg0->f250);
-                    menu = (void *)fn_800A3CB4(fn_800A6B60(), handle);
+                    IzStrIter_Next(&it, 1);
+                    pos = name != NULL ? name->fC : gIzEmptyString;
+                    handle = ScrSystem_CreateHandle(ScrSystem_Get(), arg0->f24C, pos, 1, arg0->f250);
+                    menu = (void *)ScrSystem_FindHandle(ScrSystem_Get(), handle);
                     if (menu == NULL) {
                         fn_800179FC(arg0, base + 0x2CC);
                         msg = base + 0x2E0;
@@ -849,36 +849,36 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         if (msg != NULL && *msg != 0) {
                             len = strlen(msg);
                             if (msg == NULL || len <= 0) str = NULL;
-                            else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                            else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                             *arg2 = str;
                         } else {
                             *arg2 = NULL;
                         }
-                        fn_803AD01C((Iter80073 *)item, 0);
+                        IzStrIter_dtor((Iter80073 *)item, 0);
                         __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
                         ReleaseString738BC(name);
-                        fn_803AD01C((Iter80073 *)attr, 0);
+                        IzStrIter_dtor((Iter80073 *)attr, 0);
                         fn_80073750(listT, -1);
-                        fn_803AD01C(&it, 0);
+                        IzStrIter_dtor(&it, 0);
                         return 0;
                     }
                     p = table;
                     i = 0;
                     while (i < count) {
-                        fn_800A55E8(fn_800A6164(menu), 5, i, p);
+                        ScrProcess_WriteFlag(ScrHandle_GetCurrentProcess(menu), 5, i, p);
                         p += 0x14;
                         i++;
                     }
-                    fn_800A6164(menu)->f660 = count;
+                    ScrHandle_GetCurrentProcess(menu)->f660 = count;
                     arg0->f254[arg0->f354].handle = handle;
                     arg0->f254[arg0->f354].col = col;
                     arg0->f254[arg0->f354].row = row;
                     arg0->f254[arg0->f354].state = 1;
                     arg0->f354 = arg0->f354 + 1;
-                    fn_803AD01C((Iter80073 *)item, 0);
+                    IzStrIter_dtor((Iter80073 *)item, 0);
                     __destroy_arr(table, (void *)fn_80007508, 0x14, 0x20);
                     ReleaseString738BC(name);
-                    fn_803AD01C((Iter80073 *)attr, 0);
+                    IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
                 }
                 if (fn_80090750(&it, (s32)&lbl_8056EFD8) != 0) {
@@ -889,14 +889,14 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         if (msg != NULL && *msg != 0) {
                             len = strlen(msg);
                             if (msg == NULL || len <= 0) str = NULL;
-                            else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                            else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                             *arg2 = str;
                         } else {
                             *arg2 = NULL;
                         }
-                        fn_803AD01C((Iter80073 *)attr, 0);
+                        IzStrIter_dtor((Iter80073 *)attr, 0);
                         fn_80073750(listT, -1);
-                        fn_803AD01C(&it, 0);
+                        IzStrIter_dtor(&it, 0);
                         return 0;
                     }
                     arg0->f254[arg0->f354].handle_p = NULL;
@@ -904,16 +904,16 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                     arg0->f254[arg0->f354].row = row;
                     arg0->f254[arg0->f354].state = 4;
                     arg0->f354 = arg0->f354 + 1;
-                    fn_803AD01C((Iter80073 *)attr, 0);
+                    IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
                 }
                 if (fn_80090750(&it, (s32)&lbl_8056EFDC) != 0) {
                     cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
                     cell->f8 |= 0x1000;
-                    fn_803AD01C((Iter80073 *)attr, 0);
+                    IzStrIter_dtor((Iter80073 *)attr, 0);
                     break;
                 }
-                fn_803AD01C((Iter80073 *)attr, 0);
+                IzStrIter_dtor((Iter80073 *)attr, 0);
             }
             if (*text == 0x40) {
                 cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
@@ -925,7 +925,7 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                     }
                     cell->f0 = str;
                 }
-                fn_803AD110(&it, 1);
+                IzStrIter_Next(&it, 1);
                 if (*text == 0x40 || *text == 0x2F || *text == 0x6E || *text == 0x4E || *text == 0x78 || *text == 0x58) {
                     cellData=arg0->f368;
                     if(!cellData || col>(cellWidth=arg0->f36C+2) || row>arg0->f370)cell=(T_fn_80071CB4_cell *)0;
@@ -938,7 +938,7 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         }
                         cell->f0 = str;
                     }
-                    fn_803AD110(&it, 1);
+                    IzStrIter_Next(&it, 1);
                     break;
                 }
                 while (it.unk10 == 0 && *text != 0x3A) {
@@ -951,7 +951,7 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                         }
                         cell->f0 = str;
                     }
-                    fn_803AD110(&it, 1);
+                    IzStrIter_Next(&it, 1);
                 }
                 cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
                 if (s1 != NULL && *s1 != 0) {
@@ -962,7 +962,7 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                     }
                     cell->f0 = str;
                 }
-                fn_803AD110(&it, 1);
+                IzStrIter_Next(&it, 1);
                 break;
             }
             if (fn_80090750(&it, (s32)&lbl_8056EFE8) != 0) {
@@ -972,13 +972,13 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                     if (msg != NULL && *msg != 0) {
                         len = strlen(msg);
                         if (msg == NULL || len <= 0) str = NULL;
-                        else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                        else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                         *arg2 = str;
                     } else {
                         *arg2 = NULL;
                     }
                     fn_80073750(listT, -1);
-                    fn_803AD01C(&it, 0);
+                    IzStrIter_dtor(&it, 0);
                     return 0;
                 }
                 cellData=arg0->f368;
@@ -1007,13 +1007,13 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                 if (msg != NULL && *msg != 0) {
                     len = strlen(msg);
                     if (msg == NULL || len <= 0) str = NULL;
-                    else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                    else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                     *arg2 = str;
                 } else {
                     *arg2 = NULL;
                 }
                 fn_80073750(listT, -1);
-                fn_803AD01C(&it, 0);
+                IzStrIter_dtor(&it, 0);
                 return 0;
             }
             if (arg0->f4 & 0x8000) {
@@ -1022,13 +1022,13 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                 if (msg != NULL && *msg != 0) {
                     len = strlen(msg);
                     if (msg == NULL || len <= 0) str = NULL;
-                    else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                    else str = (void *)IzStringRep_Create(arg2, msg, len, 0);
                     *arg2 = str;
                 } else {
                     *arg2 = NULL;
                 }
                 fn_80073750(listT, -1);
-                fn_803AD01C(&it, 0);
+                IzStrIter_dtor(&it, 0);
                 return 0;
             }
             cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
@@ -1047,16 +1047,16 @@ s32 fn_80071CB4(S_CellAt74134_80071708 *arg0, char *arg1, Obj803EAB08_Str **arg2
                 cell->f8 |= 0x2000;
             } else {
                 cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
-                fn_800737CC((S800737CC *)list, (s32)cell);
+                MrsMessage_CheckBuffer((S800737CC *)list, (s32)cell);
             }
             col++;
-            fn_803AD110(&it, 1);
+            IzStrIter_Next(&it, 1);
             break;
         }
     }
     fn_80073830((S80073830 *)list);
     fn_80073750(listT, -1);
-    fn_803AD01C(&it, 0);
+    IzStrIter_dtor(&it, 0);
     return 1;
 }
 
@@ -1074,23 +1074,23 @@ s32 fn_800735C0(S_CellAt74134_80071708 *arg0, void *arg1) {
     if (arg1 == NULL) {
         return 0;
     }
-    fn_803AD000(&it);
-    it.vtable = lbl_80439F78;
-    fn_803AD05C(&it, arg0->f364);
+    IzStrIter_ctor(&it);
+    it.vtable = IzSjisStrIter_vtbl;
+    IzStrIter_Attach(&it, arg0->f364);
     while (it.unk10 != 2) {
         if (strcmp(it.unkC, arg1) == 0) {
-            fn_803AD01C(&it, 0);
+            IzStrIter_dtor(&it, 0);
             return 1;
         }
-        fn_803AD110(&it, 1);
+        IzStrIter_Next(&it, 1);
     }
-    fn_803AD01C(&it, 0);
+    IzStrIter_dtor(&it, 0);
     return 0;
 }
 
 s32 fn_80073678(S_CellAt74134_80071708 *arg0) {
-    void *fn_800A6B60(void);
-    s32 fn_800A3CB4(void *, s32);
+    void *ScrSystem_Get(void);
+    s32 ScrSystem_FindHandle(void *, s32);
     T_fn_80073678_entry *entry;
     s32 count;
     s32 i;
@@ -1099,7 +1099,7 @@ s32 fn_80073678(S_CellAt74134_80071708 *arg0) {
     count = 0;
     for (i = 0; i < arg0->f358; i++) {
         if (entry->fC == 2) {
-            if (fn_800A3CB4(fn_800A6B60(), entry->f0) != 0) {
+            if (ScrSystem_FindHandle(ScrSystem_Get(), entry->f0) != 0) {
                 count++;
             } else {
                 entry->fC = 3;
@@ -1113,28 +1113,28 @@ s32 fn_80073678(S_CellAt74134_80071708 *arg0) {
 
 void * fn_80073700(S80073700 *arg0, s32 arg1);
 void *fn_80073700(S80073700 *arg0, s32 arg1) {
-    s32 fn_8000D7B8(s32);
+    s32 GnkNewArray(s32);
 
     arg0->f4 = 0.0f;
     arg0->f0 = 0.0f;
     arg0->f8 = 0;
     arg0->fC = arg1;
-    arg0->f10 = fn_8000D7B8(arg1 * 4);
+    arg0->f10 = GnkNewArray(arg1 * 4);
     return arg0;
 }
 
 void * fn_80073750(S80073750 *arg0, s32 arg1);
 void *fn_80073750(S80073750 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D82C(s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDeleteArray(s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         if (arg0->f10 != 0) {
-            fn_8000D82C(arg0->f10);
+            GnkDeleteArray(arg0->f10);
             arg0->f10 = 0;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -1147,12 +1147,12 @@ void fn_800737B8(S80073700 *arg0, f32 farg0, f32 farg1) {
     arg0->f8 = 0;
 }
 
-s32 fn_800737CC(S800737CC *arg0, s32 arg1);
-s32 fn_800737CC(S800737CC *arg0, s32 arg1) {
-    void fn_8000ED4C(void *, ...);
+s32 MrsMessage_CheckBuffer(S800737CC *arg0, s32 arg1);
+s32 MrsMessage_CheckBuffer(S800737CC *arg0, s32 arg1) {
+    void GnkErrorf(void *, ...);
 
     if (arg0->f8 + 1 >= arg0->fC) {
-        fn_8000ED4C(lbl_803E82D0);
+        GnkErrorf(lbl_803E82D0);
         return 0;
     }
     arg0->f10[arg0->f8] = arg1;
@@ -1176,11 +1176,11 @@ void fn_80073830(S80073830 *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_800738BC(S_CellAt74134_80071708 *arg0,T_fn_80071CB4_cell * __restrict arg1) {
-M2C_UNK fn_8037D0E8(void*,s32);
-s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
+M2C_UNK IzFree(void*,s32);
+s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
 u32 strlen(const char*);
-f32 fn_8039E128(f32);
-extern char *lbl_8056FC10;
+f32 IzFRand(f32);
+extern char *gIzEmptyString;
 Iter80073 it;
 Variant738BC variant;
 void *str;
@@ -1188,22 +1188,22 @@ s32 chosen,disabled,made,value;
 char *first,*second,*name;
 char **table;
 s32 i,lenFirst,lenSecond,lenName;
-Obj803EAB08_Str *obj;
+MrsUnit_Str *obj;
 void *created;
-Obj803EAB08_Str *input;
+MrsUnit_Str *input;
 void *empty;
 void *text;
 s32 current;
 u32 equal;
 str=0;
-fn_803AD000(&it);
-it.vtable=lbl_80439F78;
+IzStrIter_ctor(&it);
+it.vtable=IzSjisStrIter_vtbl;
 input=arg1->f0;
 chosen=0;
 empty=(void*)&lbl_8056EFC0;
-if(input)text=input->fC;else text=lbl_8056FC10;
+if(input)text=input->fC;else text=gIzEmptyString;
 equal=strcmp(text,empty)==0;
-if(equal){fn_803AD01C(&it,0);
+if(equal){IzStrIter_dtor(&it,0);
 ReleaseString738BC(str);
 return;}
 first=lbl_8056EFB0;
@@ -1211,22 +1211,22 @@ ReleaseString738BC(str);
 if(first && *(s8*)first) {
 lenFirst=strlen(first);
 if(!first || lenFirst<=0)created=0;
-else created=(void*)fn_803ACD98(&str,first,lenFirst,0);
+else created=(void*)IzStringRep_Create(&str,first,lenFirst,0);
 str=created;
 }else str=0;
-fn_803AD05C(&it,&str);
+IzStrIter_Attach(&it,&str);
 while(it.unk10!=2) {
-equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : lbl_8056FC10,it.unkC)==0;
+equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : gIzEmptyString,it.unkC)==0;
 if(equal){arg0->f4|=0x800;break;}
-fn_803AD110(&it,1);
-equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : lbl_8056FC10,it.unkC)==0;
+IzStrIter_Next(&it,1);
+equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : gIzEmptyString,it.unkC)==0;
 if(equal){arg0->f4&=~0x800;break;}
-fn_803AD110(&it,1);
+IzStrIter_Next(&it,1);
 }
 made=0;
 disabled=(arg0->f4>>11)&1;
 if(disabled) {
-fn_800A6B68(&variant,2,31);
+ScrReadFlag(&variant,2,31);
 made=1;
 if(variant.type==0)value=variant.value.i;
 else if(variant.type==1)value=(s32)variant.value.f;
@@ -1235,12 +1235,12 @@ disabled=value==0;
 }
 if(made && (s32)&variant.obj!=0) {
 obj=variant.obj;
-if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
+if(obj && --obj->f8==0)IzFree(obj,0);
 }
 if(disabled){
 arg0->f38C=0;
 arg0->f388=0;
-fn_803AD01C(&it,0);
+IzStrIter_dtor(&it,0);
 ReleaseString738BC(str);
 return;
 }
@@ -1249,14 +1249,14 @@ ReleaseString738BC(str);
 if(second && *(s8*)second) {
 lenSecond=strlen(second);
 if(!second || lenSecond<=0)created=0;
-else created=(void*)fn_803ACD98(&str,second,lenSecond,0);
+else created=(void*)IzStringRep_Create(&str,second,lenSecond,0);
 str=created;
 }else str=0;
-fn_803AD05C(&it,&str);
+IzStrIter_Attach(&it,&str);
 while(it.unk10!=2) {
-equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : lbl_8056FC10,it.unkC)==0;
+equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : gIzEmptyString,it.unkC)==0;
 if(equal){current=arg0->f388;chosen=current;goto selected;}
-fn_803AD110(&it,1);
+IzStrIter_Next(&it,1);
 }
 table=(void *)lbl_803E81D0;
 for(i=0;(u32)i<6;i++,table++){
@@ -1265,74 +1265,74 @@ ReleaseString738BC(str);
 if(name && *(s8*)name) {
 lenName=strlen(name);
 if(!name || lenName<=0)created=0;
-else created=(void*)fn_803ACD98(&str,name,lenName,0);
+else created=(void*)IzStringRep_Create(&str,name,lenName,0);
 str=created;
 }else str=0;
-fn_803AD05C(&it,&str);
+IzStrIter_Attach(&it,&str);
 while(it.unk10!=2){
-equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : lbl_8056FC10,it.unkC)==0;
+equal=strcmp(*(void**)arg1 ? (char*)*(void**)arg1+0xC : gIzEmptyString,it.unkC)==0;
 if(equal){
 current=arg0->f388;
 if(i!=current)chosen=i;
 goto selected;
 }
-fn_803AD110(&it,1);
+IzStrIter_Next(&it,1);
 }
 }
-chosen=(s32)fn_8039E128(5.0f);
+chosen=(s32)IzFRand(5.0f);
 current=arg0->f388;
 if(chosen>=current)chosen++;
 selected:
 if(current!=chosen &&
 (chosen!=0 || arg0->f38C==current))
 arg0->f388=chosen;
-fn_803AD01C(&it,0);
+IzStrIter_dtor(&it,0);
 ReleaseString738BC(str);
 return;
 }
 #pragma global_optimizer reset
 
-void fn_80073DD0(void *arg0) {
-    void fn_8009429C(void *, s32 *);
+void MrsMessage_start(void *arg0) {
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_80073DFC(void *arg0) {
+void MrsMessage_stop(void *arg0) {
     void fn_80071974();
     void fn_80071880(void *);
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_80071974();
     fn_80071880(arg0);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80073FFC(s32 *);
 
-void fn_80073E44(S80073E44 *arg0) {
- void fn_80071974(Obj803E82F8 *);
+void MrsMessage_init(S80073E44 *arg0) {
+ void fn_80071974(MrsMessage *);
  void fn_80071880(void *);
- M2C_UNK fn_8037D0E8(void *,s32);
+ M2C_UNK IzFree(void *,s32);
  u32 strlen(const char *);
- s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
- void *fn_80010E2C(s32,s32);
- M2C_UNK fn_8037EDD0(void *,void *,s32);
- s32 fn_8000D7B8(s32);
+ s32 IzStringRep_Create(void *,const char *,s32,M2C_UNK);
+ void *GnkMainHeapAlloc(s32,s32);
+ M2C_UNK IzMemCopy(void *,void *,s32);
+ s32 GnkNewArray(s32);
  void **__construct_new_array(s32,void *,void *,s32,s32);
- void fn_8009429C(void *,s32 *);
+ void MrsUnit_SetResult(void *,s32 *);
  s32 zero;
  s8 *name;
  T_fn_80073E44_data *data;
  s32 count,size,len,width,height;
  T80074134_obj *old;
  u32 a,b;
- fn_80071974((Obj803E82F8 *)arg0);
+ fn_80071974((MrsMessage *)arg0);
  fn_80071880(arg0);
  width=arg0->f38;
  name=arg0->f40;
@@ -1340,11 +1340,11 @@ void fn_80073E44(S80073E44 *arg0) {
  arg0->f370=arg0->f3C;
  if(name) {
  old=arg0->f364;
- if(old && --old->f8==0) fn_8037D0E8(old,0);
+ if(old && --old->f8==0) IzFree(old,0);
  if(name && *name) {
  len=strlen((char*)name);
  if(!name || len<=0) old=0;
- else old=(T80074134_obj *)fn_803ACD98(&arg0->f364,(char*)name,len,0);
+ else old=(T80074134_obj *)IzStringRep_Create(&arg0->f364,(char*)name,len,0);
  arg0->f364=old;
  } else arg0->f364=0;
  }
@@ -1355,16 +1355,16 @@ void fn_80073E44(S80073E44 *arg0) {
  a=data->f4;
  size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+
  (((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
- arg0->f37C=fn_80010E2C(size,0);
- fn_8037EDD0(arg0->f37C,data,size);
+ arg0->f37C=GnkMainHeapAlloc(size,0);
+ IzMemCopy(arg0->f37C,data,size);
  height=arg0->f370;
  width=arg0->f36C;
  if(width*height>0) {
  count=(width+2)*height;
- arg0->f368=__construct_new_array(fn_8000D7B8(count*12+16),fn_80073FFC,fn_800719DC,12,count);
+ arg0->f368=__construct_new_array(GnkNewArray(count*12+16),fn_80073FFC,fn_800719DC,12,count);
  }
  zero=0;
- fn_8009429C(arg0,&zero);
+ MrsUnit_SetResult(arg0,&zero);
 }
 #pragma global_optimizer reset
 
@@ -1372,15 +1372,15 @@ void fn_80073FFC(s32 *arg0) {
     *arg0 = 0;
 }
 
-void fn_80074008(S_CellAt74134_80071708 *arg0) {
+void MrsMessage_set(S_CellAt74134_80071708 *arg0) {
     M2C_UNK fn_800179FC(void *, char *, ...);
-    s32 fn_80071CB4(S_CellAt74134_80071708 *, char *, Obj803EAB08_Str **, s32);
-    void fn_8009429C(void *, s32 *);
-    void fn_800BC29C(void *, s32, s32);
-    M2C_UNK fn_8037D0E8(void *, s32);
-    extern char *lbl_8056FC10;
+    s32 MrsMessage_Parse(S_CellAt74134_80071708 *, char *, MrsUnit_Str **, s32);
+    void MrsUnit_SetResult(void *, s32 *);
+    void GnuTextBuf_SetText(void *, s32, s32);
+    M2C_UNK IzFree(void *, s32);
+    extern char *gIzEmptyString;
     s32 count;
-    Obj803EAB08_Str *obj;
+    MrsUnit_Str *obj;
     char *text;
     s32 spC;
     s32 sp8;
@@ -1395,27 +1395,27 @@ void fn_80074008(S_CellAt74134_80071708 *arg0) {
     if (arg0->f368 == 0) {
         fn_800179FC(arg0, (void *)lbl_803E82E8);
         spC = -1;
-        fn_8009429C(arg0, &spC);
+        MrsUnit_SetResult(arg0, &spC);
         return;
     }
     obj = NULL;
-    if (fn_80071CB4(arg0, arg0->f38, &obj, count) == 0) {
+    if (MrsMessage_Parse(arg0, arg0->f38, &obj, count) == 0) {
         if (obj != NULL) {
             text = obj->fC;
         } else {
-            text = lbl_8056FC10;
+            text = gIzEmptyString;
         }
-        fn_80071CB4(arg0, text, &obj, count);
+        MrsMessage_Parse(arg0, text, &obj, count);
     }
-    fn_800BC29C(arg0->f98, arg0->f37C, arg0->f3C);
+    GnuTextBuf_SetText(arg0->f98, arg0->f37C, arg0->f3C);
     arg0->f384 = arg0->fD8;
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
     {
-        Obj803EAB08_Str *ref = obj;
+        MrsUnit_Str *ref = obj;
         if (ref != NULL) {
             if (--ref->f8 == 0) {
-                fn_8037D0E8(ref, 0);
+                IzFree(ref, 0);
             }
         }
     }
@@ -1424,13 +1424,13 @@ void fn_80074008(S_CellAt74134_80071708 *arg0) {
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_strength_reduction off
 
-void fn_80074134(S_CellAt74134_80071708 *arg0) {
-    M2C_UNK fn_800B9C4C(void *);
-    void *fn_800A6B60(void);
-    s32 fn_800A3CB4(void *,s32);
-    M2C_UNK fn_8037D0E8(void *,s32);
-    void fn_8009429C(void *,s32 *);
-    extern char *lbl_8056FC10;
+void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
+    M2C_UNK GnuTextBuf_Clear(void *);
+    void *ScrSystem_Get(void);
+    s32 ScrSystem_FindHandle(void *,s32);
+    M2C_UNK IzFree(void *,s32);
+    void MrsUnit_SetResult(void *,s32 *);
+    extern char *gIzEmptyString;
     s32 value[5];
     s32 zero;
     s32 done;
@@ -1438,7 +1438,7 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
     Pending80071708 *entry;
     T80074134_obj *obj;
     s32 v;
-    Obj803EAB08_Str *name;
+    MrsUnit_Str *name;
     s32 active;
     s32 skip;
     T_fn_80071CB4_cell *cell;
@@ -1451,14 +1451,14 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
         arg0->f35C=0;
         arg0->f360=0;
         arg0->f358=0;
-        fn_800B9C4C((u8*)&arg0->f98);
+        GnuTextBuf_Clear((u8*)&arg0->f98);
         arg0->f58++;
     case 1:
         if(!(arg0->f4&0x1000)){
             active=0;
             skip=fn_800914AC()!=0;
             if(skip) {
-                fn_800A6B68(value,2,4);active=1;
+                ScrReadFlag(value,2,4);active=1;
                 if(value[4]==0)v=value[0];
                 else if(value[4]==1)v=(s32)*(f32*)value;
                 else v=0;
@@ -1466,7 +1466,7 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
             }
             if(active && &value[1]!=0){
                 obj=(T80074134_obj *)value[1];
-                if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
+                if(obj && --obj->f8==0)IzFree(obj,0);
             }
             if(skip) {
                 arg0->f4|=0x1000;
@@ -1495,7 +1495,7 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
                 if(entry->col!=arg0->f35C ||
                    entry->row!=arg0->f360)break;
                 if(entry->state==1){
-                    obj=(T80074134_obj *)fn_800A3CB4(fn_800A6B60(),entry->handle);
+                    obj=(T80074134_obj *)ScrSystem_FindHandle(ScrSystem_Get(),entry->handle);
                     if(!obj){entry->state=3;entry->handle=0;}
                     else {obj->f4|=0x1000;entry->state=2;}
                     arg0->f358++;
@@ -1506,7 +1506,7 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
             }
             if(flags&0x1000)arg0->fD8=arg0->f384;
             name=GetCell74134(arg0)->f0;
-            fn_800BB240((u8*)&arg0->f98,name?name->fC:lbl_8056FC10);
+            GnuTextBuf_Print((u8*)&arg0->f98,name?name->fC:gIzEmptyString);
             fn_800738BC(arg0,GetCell74134(arg0));
             if(flags&0x8000){arg0->f35C=0;arg0->f360++;}
             else if(flags&0x4000){done=1;break;}
@@ -1526,18 +1526,18 @@ void fn_80074134(S_CellAt74134_80071708 *arg0) {
         arg0->f38C=0;
         arg0->f388=0;
         zero=0;
-        fn_8009429C(arg0,&zero);
+        MrsUnit_SetResult(arg0,&zero);
     }
 }
 
-void fn_80074690(S_CellAt74134_80071708 *arg0) {
-    M2C_UNK fn_800B9C4C(void *);
-    void fn_8009429C(void *, s32 *);
+void MrsMessage_clear(S_CellAt74134_80071708 *arg0) {
+    M2C_UNK GnuTextBuf_Clear(void *);
+    void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
-    fn_800B9C4C(arg0->f98);
+    GnuTextBuf_Clear(arg0->f98);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
 /* ---- the file's data and static initialiser (merged from auto/text_800746D4.c) ---- */
@@ -1549,7 +1549,7 @@ extern char lbl_8056EF94[];
 extern char lbl_8056EF9C[];
 extern char lbl_8056EFA4[];
 
-__declspec(section ".data") const Ent_800746D4 lbl_803E7FC0[7] = { { 0x1, (u32)&lbl_8056EF78, { 0x0, 0x0, 0x0 } }, { 0x2, (u32)&lbl_8056EF80, { 0x0, 0x0, 0x0 } }, { 0x1121000, (u32)&lbl_8056EF88, { 0x0, 0x0, 0x0 } }, { 0x1121001, (u32)&lbl_8056EF90, { 0x0, 0x0, 0x0 } }, { 0x1121002, (u32)&lbl_8056EF94, { 0x0, 0x0, 0x0 } }, { 0x1121003, (u32)&lbl_8056EF9C, { 0x0, 0x0, 0x0 } }, { 0x0, (u32)&lbl_8056EFA4, { 0x0, 0x0, 0x0 } } };
+__declspec(section ".data") const Ent_800746D4 MrsMessage_CommandTable[7] = { { 0x1, (u32)&lbl_8056EF78, { 0x0, 0x0, 0x0 } }, { 0x2, (u32)&lbl_8056EF80, { 0x0, 0x0, 0x0 } }, { 0x1121000, (u32)&lbl_8056EF88, { 0x0, 0x0, 0x0 } }, { 0x1121001, (u32)&lbl_8056EF90, { 0x0, 0x0, 0x0 } }, { 0x1121002, (u32)&lbl_8056EF94, { 0x0, 0x0, 0x0 } }, { 0x1121003, (u32)&lbl_8056EF9C, { 0x0, 0x0, 0x0 } }, { 0x0, (u32)&lbl_8056EFA4, { 0x0, 0x0, 0x0 } } };
 __declspec(section ".data") u32 lbl_803E804C[0x9] = { 0x82F18140, 0x81428141, 0x81B881AC, 0x81498148, 0x81458164, 0x81638169, 0x816A8175, 0x81768177, 0x81780000 };
 __declspec(section ".data") u32 lbl_803E8070[0x13] = { 0x829F82A0, 0x82A982AA, 0x82B382B4, 0x82BD82BE, 0x82C882CD, 0x82CE82CF, 0x82DC82E1, 0x82E282E7, 0x82EC82ED, 0x83408341, 0x834A834B, 0x83548355, 0x835E835F, 0x8369836E, 0x836F8370, 0x837D8383, 0x83848389, 0x838E838F, 0x83950000 };
 __declspec(section ".data") u32 lbl_803E80BC[0x1] = { 0x82A182A2 };
@@ -1562,16 +1562,16 @@ __declspec(section ".data") u32 lbl_803E8184[0x13] = { 0x82A782A8, 0x82B182B2, 0
 __declspec(section ".data") u32 lbl_803E81D0[0x40] = { (u32)&lbl_803E804C, (u32)&lbl_803E8070, (u32)&lbl_803E80BC, (u32)&lbl_803E80FC, (u32)&lbl_803E8144, (u32)&lbl_803E8184, 0x6D657373, 0x61676520, 0x746F6F20, 0x6C6F6E67, 0x0, 0x83818362, 0x835A815B, 0x835782AA, 0x92B789DF, 0x82AC82DC, 0x82B78142, 0x0, 0x666F726D, 0x61742069, 0x6E76616C, 0x69640000, 0x835E834F, 0x82CC8F91, 0x8EAE82AA, 0x957390B3, 0x82C582B7, 0x0, 0x746F6F20, 0x6D616E79, 0x20737562, 0x6D6F6475, 0x6C650000, 0x83548375, 0x83828357, 0x8385815B, 0x838B82AA, 0x91BD82B7, 0x82AC82DC, 0x82B78142, 0x0, 0x835E834F, 0x82CC8F91, 0x8EAE82AA, 0x957390B3, 0x82C582B7, 0x81420000, 0x6D6F6475, 0x6C65206E, 0x6F742066, 0x6F756E64, 0x0, 0x83828357, 0x8385815B, 0x838B8B4E, 0x93AE8EB8, 0x94730000, 0x957390B3, 0x82C895B6, 0x8E9A82AA, 0x93FC82C1, 0x82C482A2, 0x82DC82B7, 0x81420000 };
 __declspec(section ".data") u32 lbl_803E82D0[0x6] = { 0x6D657373, 0x61676520, 0x62756666, 0x65722066, 0x756C6C00, 0x0 };
 __declspec(section ".data") u32 lbl_803E82E8[0x4] = { 0x6E6F7420, 0x496E6974, 0x69616C69, 0x7A656400 };
-__declspec(section ".data") u32 lbl_803E82F8[0x10] = { 0x0, 0x0, (u32)fn_800717A4, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_80071CA8, (u32)fn_803ABC6C, (u32)fn_80071CAC, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8006B61C, (u32)fn_80093DC0 };
-static Ptmf_800746D4 lbl_803E8338 = { 0x0, 0xFFFFFFFF, (u32)fn_80073DD0 };
-static Ptmf_800746D4 lbl_803E8344 = { 0x0, 0xFFFFFFFF, (u32)fn_80073DFC };
-static Ptmf_800746D4 lbl_803E8350 = { 0x0, 0xFFFFFFFF, (u32)fn_80073E44 };
-static Ptmf_800746D4 lbl_803E835C = { 0x0, 0xFFFFFFFF, (u32)fn_80074008 };
-static Ptmf_800746D4 lbl_803E8368 = { 0x0, 0xFFFFFFFF, (u32)fn_80074134 };
-static Ptmf_800746D4 lbl_803E8374 = { 0x0, 0xFFFFFFFF, (u32)fn_80074690 };
+__declspec(section ".data") u32 MrsMessage_vtbl[0x10] = { 0x0, 0x0, (u32)MrsMessage_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsMessage_Phase2Pre, (u32)IzTask_Phase2Post, (u32)MrsMessage_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
+static Ptmf_800746D4 lbl_803E8338 = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_start };
+static Ptmf_800746D4 lbl_803E8344 = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_stop };
+static Ptmf_800746D4 lbl_803E8350 = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_init };
+static Ptmf_800746D4 lbl_803E835C = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_set };
+static Ptmf_800746D4 lbl_803E8368 = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_play };
+static Ptmf_800746D4 lbl_803E8374 = { 0x0, 0xFFFFFFFF, (u32)MrsMessage_clear };
 extern const Ptmf_800746D4 lbl_803C9750;
-void fn_800746D4(void) {
-    Ent_800746D4 *tab = (Ent_800746D4 *)lbl_803E7FC0;
+void MrsMessage_SInit(void) {
+    Ent_800746D4 *tab = (Ent_800746D4 *)MrsMessage_CommandTable;
     tab[0].fn = lbl_803E8338;
     tab[1].fn = lbl_803E8344;
     tab[2].fn = lbl_803E8350;
@@ -1582,7 +1582,7 @@ void fn_800746D4(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B3094)(void) = fn_800746D4;
+__declspec(section ".ctors") static void (*const lbl_803B3094)(void) = MrsMessage_SInit;
 #pragma force_active reset
 
 #pragma explicit_zero_data on

@@ -1,8 +1,8 @@
 /* Functions from 0x800EE378 to 0x800EF33C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj803EC724.h"
+#include "cls/GnuTextBuf.h"
 typedef struct StrPool_803BC1A8 { char s0[6]; char s6[18]; char s18[20]; char s2C[12]; } StrPool_803BC1A8;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -26,28 +26,28 @@ extern const StrPool_803BC1A8 lbl_803BC1A8;
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803F7948[];
+extern void *LdSoundViewer_vtbl[];
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
 
-void fn_8037D0E8(void *, s32);
+void IzFree(void *, s32);
 
-static inline void UnkEE7F8_Destroy(Obj803F7948 *obj, Obj803EC724 *p) {
+static inline void UnkEE7F8_Destroy(LdSoundViewer *obj, GnuTextBuf *p) {
     void fn_800BC1CC(void *, void *);
-    void fn_800B9C4C(void *arg0);
+    void GnuTextBuf_Clear(void *arg0);
     fn_800BC1CC(&obj->f5A8, p);
-    fn_800B9C4C(p);
+    GnuTextBuf_Clear(p);
 }
 
-s32 fn_80095D1C(s32);
+s32 MrsGetUnit(s32);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
 struct VObj4_800EEAD8 {
     u8 pad[4];
@@ -70,15 +70,15 @@ static inline s32 PadRepeat(u64 mask) {
 }
 
 M2C_UNK fn_800179FC(s32, void *, ...);
-M2C_UNK fn_80093D04(void *, s32);
+M2C_UNK MrsUnit_dtor(void *, s32);
 
 M2C_UNK fn_8001B480(void *, s32, s32, s32);
 
-M2C_UNK fn_8000CD34(s32, s32, s32);
-M2C_UNK fn_80010E90(s32, s32);
+M2C_UNK SysRequestAdvSE(s32, s32, s32);
+M2C_UNK GnkMainHeapFree(s32, s32);
 
-void *fn_800B9988(void *, s32);
-void *fn_800BBE84(void *, s32);
+void *GnuTextBuf_dtor(void *, s32);
+void *GnuTextParts_dtor(void *, s32);
 M2C_UNK __destroy_arr(void *, void *, s32, s32);
 
 typedef struct Triple {
@@ -87,11 +87,11 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-M2C_UNK fn_8037EDD0(s32,s32,s32);
+M2C_UNK IzMemCopy(s32,s32,s32);
 
-M2C_UNK fn_803AC664(void *, ...);
+M2C_UNK IzString_Format(void *, ...);
 
 void * fn_800A8C9C(u32 *arg0, u32 arg1);
 
@@ -101,58 +101,58 @@ s32 fn_800AC05C(void *arg0);
 
 s32 fn_800AC080(void *arg0);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
-void * fn_800AE3C4(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
+void * GnuEffectFile_ctor(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
 
-void * fn_800AEC00(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
 
-void * fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-M2C_UNK fn_800B6C20(s32 arg0);
+M2C_UNK GnuParts_DrawRoot(s32 arg0);
 
-void fn_800B9C4C(void *arg0);
+void GnuTextBuf_Clear(void *arg0);
 
-M2C_UNK fn_800BB240(void *arg0, void *arg1);
+M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
-M2C_UNK fn_800BBE38(void *arg0);
+M2C_UNK GnuTextParts_ctor(void *arg0);
 
 void fn_800BC1CC(void *arg0, void *arg1);
 
-s32 fn_800BC29C(s32 a0,s32 a1,s32 index);
+s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
 
 M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
-void fn_800C1188(void *arg0, s32 arg1);
+void GnuWipeManager_SetVisible(void *arg0, s32 arg1);
 
-s32 fn_800C11BC(void *arg0);
+s32 GnuWipeManager_StartOut(void *arg0);
 
-s32 fn_800C11D4(void *arg0);
+s32 GnuWipeManager_IsBusy(void *arg0);
 
-s32 fn_800C136C(void);
+s32 GnuWipeManager_Get(void);
 
 void fn_800E3FA8(void *arg0);
 
-void fn_8009429C(void *,s32 *);
+void MrsUnit_SetResult(void *,s32 *);
 
-void *fn_800EE378(Obj803F7948 *arg0) {
-    M2C_UNK fn_800BBE38(void *);
-    M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
+void *LdSoundViewer_ctor(LdSoundViewer *arg0) {
+    M2C_UNK GnuTextParts_ctor(void *);
+    M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     void fn_800E3FA8(void *);
 
-    ((M2C_UNK (*)(void *))fn_800EF33C)(arg0);
-    arg0->f10 = ((u8 *)lbl_803F7948);
-    __construct_array(arg0->fA8, fn_800E3FA8, fn_800B9988, 0xA0, 8);
-    fn_800BBE38(&arg0->f5A8);
+    ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
+    arg0->f10 = ((u8 *)LdSoundViewer_vtbl);
+    __construct_array(arg0->fA8, fn_800E3FA8, GnuTextBuf_dtor, 0xA0, 8);
+    GnuTextParts_ctor(&arg0->f5A8);
     arg0->f98 = 0;
     arg0->f94 = 0;
     arg0->f9C = 0;
@@ -161,13 +161,13 @@ void *fn_800EE378(Obj803F7948 *arg0) {
     return arg0;
 }
 
-void *fn_800EE3F4(Obj803F7948 *arg0, s32 arg1) {
+void *LdSoundViewer_dtor(LdSoundViewer *arg0, s32 arg1) {
 
 Obj803DFE00V *p;
 Obj803DFE00V *q;
 if(arg0) {
 p=((Obj803DFE00V *)arg0->f98);
-arg0->f10=((u8 *)lbl_803F7948);
+arg0->f10=((u8 *)LdSoundViewer_vtbl);
 if(p) {delete p; arg0->f98=0;}
 q=((Obj803DFE00V *)arg0->f94);
 if(q) {q->m800074F8(); arg0->f94=0;}
@@ -175,32 +175,32 @@ q=((Obj803DFE00V *)arg0->fA0);
 if(q) {q->m800074F8(); arg0->fA0=0;}
 q=((Obj803DFE00V *)arg0->f9C);
 if(q) {q->m800074F8(); arg0->f9C=0;}
-if(arg0->fA4) {fn_80010E90(arg0->fA4,0); arg0->fA4=0;}
-fn_800BBE84(&arg0->f5A8,-1);
-__destroy_arr(arg0->fA8,fn_800B9988,0xa0,8);
-if(arg0) fn_80093D04(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+if(arg0->fA4) {GnkMainHeapFree(arg0->fA4,0); arg0->fA4=0;}
+GnuTextParts_dtor(&arg0->f5A8,-1);
+__destroy_arr(arg0->fA8,GnuTextBuf_dtor,0xa0,8);
+if(arg0) MrsUnit_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 }
 return arg0;
 }
 
-void fn_800EE540(void) {
+void LdSoundViewer_Phase2Pre(void) {
 
 }
 
-void fn_800EE544(Obj803F7948 *arg0) {
-    M2C_UNK fn_800B6C20(s32);
+void LdSoundViewer_Phase3Pre(LdSoundViewer *arg0) {
+    M2C_UNK GnuParts_DrawRoot(s32);
 
     if (!(arg0->f4 & 0x4000)) {
         return;
     }
-    fn_800B6C20((s32)&arg0->f5A8);
+    GnuParts_DrawRoot((s32)&arg0->f5A8);
 }
 
-void fn_800EE55C(Obj803F7948 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800BC29C(s32, s32, s32);
+void fn_800EE55C(LdSoundViewer *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
-    void fn_800B9C4C(void *arg0);
+    void GnuTextBuf_Clear(void *arg0);
 
     s32 idx;
     s32 obj;
@@ -213,15 +213,15 @@ void fn_800EE55C(Obj803F7948 *arg0, s32 arg1, s32 arg2) {
             v = arg1 + 0x2C;
         }
         obj = (s32)&arg0->fA8[arg1];
-        fn_800BC29C(obj, arg0->fA4, v);
+        GnuTextBuf_SetText(obj, arg0->fA4, v);
         fn_800BC65C(obj, arg0->fA4, lbl_803BC088[idx][0]);
     } else {
-        fn_800B9C4C(&arg0->fA8[arg1]);
+        GnuTextBuf_Clear(&arg0->fA8[arg1]);
     }
 }
 
-void fn_800EE604(Obj803F7948 *arg0, s32 arg1) {
-    void fn_800EE55C(Obj803F7948 *, s32, s32);
+void fn_800EE604(LdSoundViewer *arg0, s32 arg1) {
+    void fn_800EE55C(LdSoundViewer *, s32, s32);
     M2C_UNK var_r5;
     s32 i;
 
@@ -236,44 +236,44 @@ void fn_800EE604(Obj803F7948 *arg0, s32 arg1) {
     } while (i < 6);
 }
 
-void fn_800EE678(Obj803F7948 *arg0) {
-    M2C_UNK fn_803AC664(void *, ...);
-    M2C_UNK fn_803ACA8C(void *);
-    void fn_800B9C4C(void *arg0);
-    M2C_UNK fn_800BB240(void *, void *);
-    void fn_8037D0E8(void *, s32);
+void LdSoundViewer_SetPageText(LdSoundViewer *arg0) {
+    M2C_UNK IzString_Format(void *, ...);
+    M2C_UNK IzString_ToZenkaku(void *);
+    void GnuTextBuf_Clear(void *arg0);
+    M2C_UNK GnuTextBuf_Print(void *, void *);
+    void IzFree(void *, s32);
 
-    extern void *lbl_8056FC10;
+    extern void *gIzEmptyString;
     T_fn_800EE678_obj *str;
     void *text;
     T_fn_800EE678_obj *obj;
     s32 count;
 
     str = 0;
-    fn_803AC664(&str, lbl_803BC1A8.s0, arg0->f6BC + 1, arg0->f6D4);
-    fn_803ACA8C(&str);
-    fn_800B9C4C(&arg0->fA8[7]);
+    IzString_Format(&str, lbl_803BC1A8.s0, arg0->f6BC + 1, arg0->f6D4);
+    IzString_ToZenkaku(&str);
+    GnuTextBuf_Clear(&arg0->fA8[7]);
     if (str != 0) {
         text = str->fC;
     } else {
-        text = lbl_8056FC10;
+        text = gIzEmptyString;
     }
-    fn_800BB240(&arg0->fA8[7], text);
+    GnuTextBuf_Print(&arg0->fA8[7], text);
     obj = str;
     if (obj != 0) {
         count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
 }
 
-void fn_800EE71C(Obj803F7948 *arg0, s32 arg1) {
-    Obj803F7948 *self = (Obj803F7948 *)arg0;
-    M2C_UNK fn_8000CD34(s32, s32, s32);
+void fn_800EE71C(LdSoundViewer *arg0, s32 arg1) {
+    LdSoundViewer *self = (LdSoundViewer *)arg0;
+    M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK fn_8001B480(void *, s32, s32, s32);
-    void fn_800EE604(Obj803F7948 *, s32);
+    void fn_800EE604(LdSoundViewer *, s32);
     u32 temp_r31;
     s32 temp_r5;
     s32 temp_r0;
@@ -292,7 +292,7 @@ void fn_800EE71C(Obj803F7948 *arg0, s32 arg1) {
         }
         temp_r0 = arg0->f6C0 + arg0->f6BC * 6;
     } while (temp_r0 < 0 || (u32) temp_r0 >= 0x24);
-    fn_8000CD34(8, 0, 0);
+    SysRequestAdvSE(8, 0, 0);
     if (arg0->f98->f120 != 0) {
         fn_8001B480(arg0->f98->f120, temp_r31 + 1, 0, 0);
     }
@@ -303,16 +303,16 @@ void fn_800EE71C(Obj803F7948 *arg0, s32 arg1) {
     fn_800EE604(arg0, 1);
 }
 
-void fn_800EE7F8(Obj803F7948 *arg0) {
+void LdSoundViewer_StateLoad(LdSoundViewer *arg0) {
 
-    void *fn_8001787C(s32);
-    void fn_8009429C(void *, s32 *);
-    s32 fn_80010E2C(s32, s32);
+    void *GnkTask_New(s32);
+    void MrsUnit_SetResult(void *, s32 *);
+    s32 GnkMainHeapAlloc(s32, s32);
     M2C_UNK fn_800179FC(s32, void *, ...);
-    M2C_UNK fn_8037EDD0(s32, s32, s32);
-    M2C_UNK fn_800BC29C(s32, s32, s32);
-    void *fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-    void *fn_800AE3C4(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
+    M2C_UNK IzMemCopy(s32, s32, s32);
+    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    void *GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+    void *GnuEffectFile_ctor(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
     void *fn_800ABAC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     void *p;
     u32 f;
@@ -329,14 +329,14 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
     fail:
         arg0->f58 = -1;
         err = -1;
-        fn_8009429C(arg0, &err);
+        MrsUnit_SetResult(arg0, &err);
         break;
     case 0:
-        p = fn_8001787C(0x168);
+        p = GnkTask_New(0x168);
         if (p != 0) {
-            p = fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BC1A8.s6), (s32)(lbl_803BC1A8.s18), 0, 0, 0);
+            p = GnuFile_ctor(p, (s32)arg0, (s32)(lbl_803BC1A8.s6), (s32)(lbl_803BC1A8.s18), 0, 0, 0);
         }
-        arg0->f9C = (Obj803EC2F0 *)p;
+        arg0->f9C = (GnuFile *)p;
         arg0->f58++;
     case 1:
         f = arg0->f9C->f4;
@@ -349,12 +349,12 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
             fn_800179FC((s32)arg0, (void *)(lbl_803BC1A8.s2C));
             goto fail;
         }
-        p = fn_8001787C(0x164);
+        p = GnkTask_New(0x164);
         if (p != 0) {
-            p = fn_800AE3C4(p, (s32)arg0, (u32 *)a, (u32 *)b);
+            p = GnuEffectFile_ctor(p, (s32)arg0, (u32 *)a, (u32 *)b);
         }
         arg0->f94 = (Obj803DFE00 *)p;
-        p = fn_8001787C(0x58);
+        p = GnkTask_New(0x58);
         if (p != 0) {
             p = fn_800ABAC8(p, (s32)arg0, (s32)c, 0, 0);
         }
@@ -369,8 +369,8 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
         f = self->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        arg0->fA4 = fn_80010E2C(fn_800AC080(arg0->fA0), 0);
-        fn_8037EDD0(arg0->fA4, fn_800AC05C(arg0->fA0), fn_800AC080(arg0->fA0));
+        arg0->fA4 = GnkMainHeapAlloc(fn_800AC080(arg0->fA0), 0);
+        IzMemCopy(arg0->fA4, fn_800AC05C(arg0->fA0), fn_800AC080(arg0->fA0));
         if (arg0->f9C != 0) {
             ((Obj803DFE00V *)arg0->f9C)->m800074F8();
             arg0->f9C = 0;
@@ -382,10 +382,10 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
         for (i = 0; i < 8; i++) {
             UnkEE7F8_Destroy(arg0, &arg0->fA8[i]);
         }
-        fn_800BC29C((s32)&arg0->fA8[6], arg0->fA4, 0x32);
-        fn_800BC29C((s32)&arg0->fA8[7], arg0->fA4, 0x33);
+        GnuTextBuf_SetText((s32)&arg0->fA8[6], arg0->fA4, 0x32);
+        GnuTextBuf_SetText((s32)&arg0->fA8[7], arg0->fA4, 0x33);
         ok = 0;
-        fn_8009429C(arg0, &ok);
+        MrsUnit_SetResult(arg0, &ok);
         break;
     }
 }
@@ -395,16 +395,16 @@ typedef struct V_fn_800EEAD8_q {
     u8 f4[0x6DC];
     s32 f6E0;
 } V_fn_800EEAD8_q;
-void fn_800EEAD8(Obj803F7948 *arg0) {
-    M2C_UNK fn_8000CD34(s32, s32, s32);
+void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
+    M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK fn_8001B480(void *, s32, s32, s32);
     s32 fn_8008E300(s32);
-    void fn_800EE604(Obj803F7948 *, s32);
-    void fn_800EE55C(Obj803F7948 *, s32, s32);
-    void fn_800EE678(Obj803F7948 *);
-    void fn_800EE71C(Obj803F7948 *, s32);
-    void fn_800943B0(s32, s32, s32 *);
-    void fn_8009429C(void *, s32 *);
+    void fn_800EE604(LdSoundViewer *, s32);
+    void fn_800EE55C(LdSoundViewer *, s32, s32);
+    void LdSoundViewer_SetPageText(LdSoundViewer *);
+    void fn_800EE71C(LdSoundViewer *, s32);
+    void MrsUnit_PostCommand1(s32, s32, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     extern T_lbl_8043B210 lbl_8043B210;
 
     s32 j;
@@ -421,12 +421,12 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f6D4 = 6;
         arg0->f6C0 = 0;
         arg0->f6BC = 0;
-        k = fn_80095D1C(0x120);
+        k = MrsGetUnit(0x120);
         arg0->f6DC = k;
         k = fn_8008E300(k);
         arg0->f6CC = k;
         arg0->f6D0 = k;
-        arg0->f98 = (Obj803EC290 *)fn_800AEC00(arg0->f94, 0, 0);
+        arg0->f98 = (GnuEffectParts *)GnuEffectParts_Create(arg0->f94, 0, 0);
         arg0->f98->fE4 = 3;
         arg0->f98->fE8 = 0x10;
         arg0->f98->fF0 |= 0x2000;
@@ -442,16 +442,16 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f5A8.fE8 = 0x100;
         arg0->f5A8.fF0 |= 0x3000;
         fn_800EE604(arg0, 0);
-        fn_800EE678(arg0);
+        LdSoundViewer_SetPageText(arg0);
         arg0->f4 |= 0x4000;
         arg0->f58++;
         break;
     case 1:
-        fn_800C11BC((void *) fn_800C136C());
+        GnuWipeManager_StartOut((void *) GnuWipeManager_Get());
         arg0->f58++;
         break;
     case 2:
-        if (fn_800C11D4((void *) fn_800C136C()) != 0) break;
+        if (GnuWipeManager_IsBusy((void *) GnuWipeManager_Get()) != 0) break;
         k = arg0->f6C0 + 1;
         if (arg0->f98->f120 != 0) {
             fn_8001B480(arg0->f98->f120, k, 0, 1);
@@ -460,7 +460,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
     case9:
         arg0->f58 = 9;
         fn_800EE604(arg0, 1);
-        fn_800EE678(arg0);
+        LdSoundViewer_SetPageText(arg0);
         arg0->f58++;
         break;
     case 10:
@@ -502,8 +502,8 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
     case 15:
     case15:
         arg0->f58 = 15;
-        fn_8000CD34(6, 0, 0);
-        fn_800B9C4C(&arg0->fA8[7]);
+        SysRequestAdvSE(6, 0, 0);
+        GnuTextBuf_Clear(&arg0->fA8[7]);
         {
         for (j = 0, q = (V_fn_800EEAD8_q *)arg0; j < 6; j++, q = (V_fn_800EEAD8_q *)&q->f4) {
             k = j + arg0->f6BC * 6;
@@ -537,11 +537,11 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f6D8 = old + dt;
         {
         s32 j;
-        for (j = 0, q = (V_fn_800EEAD8_q *)arg0->fA8; j < 6; j++, q = (V_fn_800EEAD8_q *)((Obj803EC724 *)q + 1)) {
+        for (j = 0, q = (V_fn_800EEAD8_q *)arg0->fA8; j < 6; j++, q = (V_fn_800EEAD8_q *)((GnuTextBuf *)q + 1)) {
             t1 = 2.0f * (f32) j + 1.0f;
             t2 = 2.0f * (f32) j + 15.0f;
             if (old < t1 && arg0->f6D8 >= t1) {
-                fn_800B9C4C(q);
+                GnuTextBuf_Clear(q);
             }
             if (old < t2 && arg0->f6D8 >= t2) {
                 fn_800EE55C(arg0, j, 0);
@@ -577,7 +577,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f58 = 30;
         idx = arg0->f6C0 + arg0->f6BC * 6;
         if (idx < 0 || (u32) idx >= 0x24) {
-            fn_8000CD34(3, 0, 0);
+            SysRequestAdvSE(3, 0, 0);
             goto case9;
         }
         if ((arg0->f4 & 0x8000) && arg0->f6C4 == arg0->f6BC &&
@@ -587,7 +587,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f6C4 = arg0->f6BC;
         arg0->f6C8 = arg0->f6C0;
         arg0->f4 |= 0x8000;
-        fn_8000CD34(1, 0, 0);
+        SysRequestAdvSE(1, 0, 0);
         obj = (VObj4_800EEAD8 *)(((void *)arg0->f98->f120));
         if (obj != 0) {
             obj->SetVisible(0xE, 1);
@@ -597,7 +597,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
             fn_8001B480(arg0->f98->f120, 0xE, 0, k);
         }
         sp10 = arg0->f6D0 = lbl_803BC088[arg0->f6C8 + arg0->f6C4 * 6][1];
-        fn_800943B0(arg0->f6DC, 0x1201000, &sp10);
+        MrsUnit_PostCommand1(arg0->f6DC, 0x1201000, &sp10);
         fn_800BC65C((s32)&arg0->fA8[6], arg0->fA4, lbl_803BC088[idx][0]);
         arg0->f58++;
         break;
@@ -607,40 +607,40 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
     case 50:
     case50:
         arg0->f58 = 50;
-        fn_8000CD34(2, 0, 0);
+        SysRequestAdvSE(2, 0, 0);
         if (arg0->f6CC >= 0 && arg0->f6D0 != arg0->f6CC) {
             spC = arg0->f6CC;
-            fn_800943B0(arg0->f6DC, 0x1201000, &spC);
+            MrsUnit_PostCommand1(arg0->f6DC, 0x1201000, &spC);
         }
-        fn_800C1188((void *) fn_800C136C(), 1);
+        GnuWipeManager_SetVisible((void *) GnuWipeManager_Get(), 1);
         if (arg0->f98 != 0) {
             delete ((Obj803DFE00V *)arg0->f98);
             arg0->f98 = 0;
         }
-        for (j = 0, q = (V_fn_800EEAD8_q *)arg0->fA8; j < 8; j++, q = (V_fn_800EEAD8_q *)((Obj803EC724 *)q + 1)) {
-            fn_800B9C4C(q);
+        for (j = 0, q = (V_fn_800EEAD8_q *)arg0->fA8; j < 8; j++, q = (V_fn_800EEAD8_q *)((GnuTextBuf *)q + 1)) {
+            GnuTextBuf_Clear(q);
         }
         arg0->f4 &= ~0x4000;
         sp8 = 0;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         break;
     }
 }
 
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803F7948[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800EE3F4, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_800EE540, (void *)fn_803ABC6C, (void *)fn_800EE544, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0, (void *)fn_800EE7F8, (void *)fn_800EEAD8 };
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *LdSoundViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdSoundViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdSoundViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdSoundViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdSoundViewer_StateLoad, (void *)LdSoundViewer_StateMain };
 
-M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
+M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
 /* .rodata 803BC088-803BC1E0 */
 const s32 lbl_803BC088[36][2] = {

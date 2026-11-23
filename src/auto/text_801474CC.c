@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DF4E0.h"
-#include "cls/Obj804013B8.h"
+#include "cls/SlgThinkBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_801474CC: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801474CC_MEMBERS \
@@ -11,22 +11,22 @@
 typedef struct S_SelValue8013AC4C_801474CC { S_SelValue8013AC4C_801474CC_MEMBERS } S_SelValue8013AC4C_801474CC;
 /* pointee structs (pointer analysis, s58) */
 
-extern void *lbl_804013B8[];
+extern void *SlgThinkBase_vtbl[];
 M2C_UNK fn_801C19C8(void *, s32);
 
 /* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
-   tables of fn_8012233C and fn_80128778 are built of these. */
+   tables of SlgUnitRikarittaStateAtkSpecial_ctor and SlgUnitSagiittaStateAtkSpecial_ctor are built of these. */
 
 void fn_800F0240(void);
 void fn_800F02D4(void);
 void fn_800F02D8(void);
-void fn_80146428(void);
-M2C_UNK fn_80147574(Obj803DF4E0 *, s32);
-void fn_801475F0(s32 arg0);
+void SlgThinkBase_Phase2(void);
+M2C_UNK SlgThinkBase_dtor(Obj803DF4E0 *, s32);
+void SlgThinkBase_dtor_thunk(s32 arg0);
 extern void fn_8019A3D0();
-void *lbl_804013B8[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80147574, (void *)0x00000000, (void *)0x00000000, (void *)fn_801475F0, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_80146428, (void *)fn_800F02D8, (void *)fn_800F02D4, (void *)0x00000000 };
+void *SlgThinkBase_vtbl[0xC] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkBase_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkBase_dtor_thunk, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)SlgThinkBase_Phase2, (void *)fn_800F02D8, (void *)fn_800F02D4, (void *)0x00000000 };
 
-extern s32 lbl_8056FFBC;
+extern s32 gSlgWork;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -34,7 +34,7 @@ void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801474CC *owner, s32 id, s32 variant) {
     Obj803EC3F8_entry *entry;
@@ -55,20 +55,20 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801474CC *owner, s32 id, s
     return entry->f4;
 }
 
-M2C_UNK fn_801474CC(Obj804013B8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8019A248(s32, s32);
-    extern u8 lbl_803DF4E0[];
+M2C_UNK SlgThinkBase_ctor(SlgThinkBase *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    extern u8 IzBase_vtbl[];
 
     s32 zero = 0;
 
-    arg0->f10 = lbl_803DF4E0;
+    arg0->f10 = IzBase_vtbl;
     arg0->f0 = 0x45534142;
     arg0->f4 = zero;
     arg0->f8 = zero;
     arg0->fC = zero;
-    fn_8019A248((s32) arg0 + 0x14, arg1);
-    arg0->f10 = ((u8 *)lbl_804013B8);
-    arg0->f14 = ((u8 *)lbl_804013B8) + 0xC;
+    SlgMsgNode_ctor((s32) arg0 + 0x14, arg1);
+    arg0->f10 = ((u8 *)SlgThinkBase_vtbl);
+    arg0->f14 = ((u8 *)SlgThinkBase_vtbl) + 0xC;
     arg0->f0 = 0x42414E53;
     arg0->f28 = zero;
     arg0->f2C = (void *)(arg3);
@@ -76,26 +76,26 @@ M2C_UNK fn_801474CC(Obj804013B8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80147574(Obj803DF4E0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_8019A2F0(void *, s32);
-    extern u8 lbl_803DF4E0[];
+M2C_UNK SlgThinkBase_dtor(Obj803DF4E0 *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        fn_8019A2F0(&arg0->f14, 0);
+        SlgMsgNode_dtor(&arg0->f14, 0);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return (M2C_UNK) arg0;
 }
 
-void fn_801475F0(s32 arg0) {
-    M2C_UNK fn_80147574();
-    fn_80147574(arg0 - 0x14);
+void SlgThinkBase_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgThinkBase_dtor();
+    SlgThinkBase_dtor(arg0 - 0x14);
 }
 

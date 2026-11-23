@@ -11,8 +11,8 @@ typedef struct Str803C4E30 { char s0[0xC]; char sC[0x1]; char sD[0xB]; } Str803C
     u8 p0[0x5C]; \
     f32 f5C;
 typedef struct S801CFFEC { S801CFFEC_MEMBERS } S801CFFEC;
-/* Obj80407358: vtable lbl_80407358 (auto/text_801CF340.c); ctor/dtor fn_801CF340, fn_801CF410; alloc size 0x94; base Obj803DFE00 */
-typedef struct Obj80407358 {
+/* AdvCameraIf: vtable AdvCameraIf_vtbl (auto/text_801CF340.c); ctor/dtor AdvCameraIf_ctor, AdvCameraIf_dtor; alloc size 0x94; base Obj803DFE00 */
+typedef struct AdvCameraIf {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -25,8 +25,8 @@ typedef struct Obj80407358 {
     void *f24;
     s32 f28;
     u8 p2C[0x8];
-    struct Obj803EADA0V *f34;
-    struct Obj803EC788V *f38;
+    struct MrsResSetV *f34;
+    struct GnuTextureV *f38;
     Obj803DFE00V *f3C;
     s32 f40;
     s32 f44;
@@ -39,20 +39,20 @@ typedef struct Obj80407358 {
     s32 f60;
     s32 f64[6];
     s32 f7C[6];
-} Obj80407358;
+} AdvCameraIf;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_801CF5A4_m T_fn_801CF5A4_m;
 typedef struct T_fn_801CFAAC_m T_fn_801CFAAC_m;
 typedef struct T_fn_801CFFEC_arg1 T_fn_801CFFEC_arg1;
-/* the fn_80097004 object (vtable lbl_803EADA0, alloc 0x164; auto/text_80096514.cpp): f38 = its 10 slot objects */
-struct Obj803EADA0V : Obj803DFE00V {
+/* the MrsResSet_ctor object (vtable MrsResSet_vtbl, alloc 0x164; auto/text_80096514.cpp): f38 = its 10 slot objects */
+struct MrsResSetV : Obj803DFE00V {
     void *f34;
     void **f38;
     s32 f3C;
     Obj803DFE00 *f40;
 };
-/* the fn_800BC7FC object (vtable lbl_803EC788, alloc 0x48; auto/text_800BC65C.cpp) */
-struct Obj803EC788V : Obj803DFE00V {
+/* the GnuTexture_ctor2 object (vtable GnuTexture_vtbl, alloc 0x48; auto/text_800BC65C.cpp) */
+struct GnuTextureV : Obj803DFE00V {
     Obj803DFE00V *f34;
     void *f38;
     Obj803DFE00V *f3C;
@@ -77,13 +77,13 @@ struct T_fn_801CFFEC_arg1 { T_fn_801CFFEC_arg1_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
-M2C_UNK fn_8037EDD0(s32, s32, s32);
+M2C_UNK IzMemCopy(s32, s32, s32);
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
 void *fn_800BE474(void *,u32);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
 typedef struct Vec4Copy { union { f32 x; u32 xi; }; union { f32 y; u32 yi; }; union { f32 z; u32 zi; }; u32 w; } Vec4Copy;
 
@@ -96,38 +96,38 @@ typedef struct DrawQuad { u32 words[16]; } DrawQuad;
 
 extern const DrawQuad lbl_803C4DF0;
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 
-s32 fn_80362980(s32);
-M2C_UNK fn_8039E28C(s32);
-void fn_8039E338(void *,void *,void *);
+s32 HyEnv_GetMatrix(s32);
+M2C_UNK IzMtx_Identity(s32);
+void IzMtx_CopyTranslate(void *,void *,void *);
 
-extern s32 lbl_805709A0;
+extern s32 gHyCurrentEnv;
 
 
-static void fn_80197728(Obj80407358 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+static void fn_80197728(AdvCameraIf *arg0) {
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C_1, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C_1, 0x2A94);
 }
 
-M2C_UNK fn_80010E90(s32, s32);
+M2C_UNK GnkMainHeapFree(s32, s32);
 
 s32 fn_800AC080(void *);
-s32 fn_80010E2C(s32, s32);
+s32 GnkMainHeapAlloc(s32, s32);
 s32 fn_800AC05C(void *);
 
-extern void fn_800074F8();
-void *fn_801CF410(Obj80407358 *arg0, s32 arg1);
-void fn_801CF53C(Obj80407358 *arg0);
-void fn_801CFC7C(Obj80407358 *arg0);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+void *AdvCameraIf_dtor(AdvCameraIf *arg0, s32 arg1);
+void AdvCameraIf_Phase2Pre(AdvCameraIf *arg0);
+void AdvCameraIf_Phase3Pre(AdvCameraIf *arg0);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 u32 lbl_80407240[70] = {
     5, 0xFFFFFFFF, 0, 0xFFFFFFFF, 0xFFFFFFFF, 3, 0, 5,
     0xFFFFFFFF, 0, 0, 0xFFFFFFFF, 2, 0, 1, 0,
@@ -139,18 +139,18 @@ u32 lbl_80407240[70] = {
     1, 0, 0x00000012, 0, 0xFFFFFFFF, 0xFFFFFFFF, 0, 1,
     0, 1, 0, 0xFFFFFFFF, 0xFFFFFFFF, 0
 };  /* 0x80407240 size 0x118 */
-void *lbl_80407358[14] = {
-    0, 0, &fn_801CF410, &fn_803ABC60,
-    &fn_803ABC64, &fn_801CF53C, &fn_803ABC6C, &fn_801CFC7C,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void *AdvCameraIf_vtbl[14] = {
+    0, 0, &AdvCameraIf_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &AdvCameraIf_Phase2Pre, &IzTask_Phase2Post, &AdvCameraIf_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };  /* 0x80407358 size 0x38 */
 
-void *fn_801CF340(Obj80407358 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
+void *AdvCameraIf_ctor(AdvCameraIf *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_80407358;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = AdvCameraIf_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f40 = arg2;
@@ -180,23 +180,23 @@ void *fn_801CF340(Obj80407358 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_801CF410(Obj80407358 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void fn_801CF47C(Obj80407358 *, void *);
+void *AdvCameraIf_dtor(AdvCameraIf *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    void fn_801CF47C(AdvCameraIf *, void *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_80407358;
-        fn_801CF47C(arg0, lbl_80407358);
-        fn_80017824(arg0, 0);
+        arg0->f10 = AdvCameraIf_vtbl;
+        fn_801CF47C(arg0, AdvCameraIf_vtbl);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_801CF47C(Obj80407358 *arg0, void *arg1) {
+void fn_801CF47C(AdvCameraIf *arg0, void *arg1) {
     Obj803DFE00V *child;
 
     child = arg0->f34;
@@ -215,17 +215,17 @@ void fn_801CF47C(Obj80407358 *arg0, void *arg1) {
         arg0->f3C = 0;
     }
     if (arg0->f44 != 0) {
-        fn_80010E90(arg0->f44, 0);
+        GnkMainHeapFree(arg0->f44, 0);
         arg0->f44 = 0;
     }
     arg0->f4 &= 0xFFFF0000;
 }
 
-void fn_801CF53C(Obj80407358 *arg0) {
-    void fn_801CF5A4(Obj80407358 *arg0);
-    void fn_801CFAAC(Obj80407358 *);
+void AdvCameraIf_Phase2Pre(AdvCameraIf *arg0) {
+    void AdvCameraIf_Load(AdvCameraIf *arg0);
+    void fn_801CFAAC(AdvCameraIf *);
     if (!(((s32)arg0->f4) & 0x20000000)) {
-        fn_801CF5A4(arg0);
+        AdvCameraIf_Load(arg0);
     }
     if (((s32)arg0->f4) & 0x20000000) {
         fn_801CFAAC(arg0);
@@ -238,22 +238,22 @@ void fn_801CF53C(Obj80407358 *arg0) {
     arg0->f64[5] = 0;
 }
 
-void fn_801CF5A4(Obj80407358 *arg0);
+void AdvCameraIf_Load(AdvCameraIf *arg0);
 
-void fn_801CF5A4(Obj80407358 *arg0) {
-void *fn_80097004(void*,void*,s32);void *fn_800985C4(void*,void*,s32,s32,const char*);void *fn_80097D50(void*,void*,s32,s32,const char*);
-void fn_8009625C(void*,s32,void*,s32);
+void AdvCameraIf_Load(AdvCameraIf *arg0) {
+void *MrsResSet_ctor(void*,void*,s32);void *MrsSpriteRes_ctor(void*,void*,s32,s32,const char*);void *MrsEffectRes_ctor(void*,void*,s32,s32,const char*);
+void MrsResList_Attach(void*,s32,void*,s32);
 void *fn_800ABAC8(void*,void*,s32,s32,s32);
 s32 fn_800A8C9C(s32,s32,s32);
 M2C_UNK fn_800179FC(void*,const char*,...);
-s32 fn_800AC080(void *);s32 fn_800AC05C(void*);s32 fn_80010E2C(s32,s32);M2C_UNK fn_80010E90(s32,s32);M2C_UNK fn_8037EDD0(s32,s32,s32);
+s32 fn_800AC080(void *);s32 fn_800AC05C(void*);s32 GnkMainHeapAlloc(s32,s32);M2C_UNK GnkMainHeapFree(s32,s32);M2C_UNK IzMemCopy(s32,s32,s32);
 void fn_800972B8(void*,s32,void*,s32,s32);
-M2C_UNK fn_80096D40(void*,M2C_UNK,s32*);void fn_80096DC8(void*,s32,s32*,s32*);void *fn_80096C94(void*);
-s32 fn_800BE374(s32,s32,s32);void *fn_800BC7FC(void*,void*,s32);
+M2C_UNK MrsResSlot_Command1(void*,M2C_UNK,s32*);void MrsResSlot_Command2(void*,s32,s32*,s32*);void *fn_80096C94(void*);
+s32 fn_800BE374(s32,s32,s32);void *GnuTexture_ctor2(void*,void*,s32);
 extern const Str803C4E30 lbl_803C4E30;extern const s32 lbl_803C4D90[6][4];
 void fn_801CFFDC(T_fn_801CFFEC_arg1 *,S801CFFEC *);
 s32 mode,callback,self;f32 alpha;
-s32 size;const s32 (*table)[4];u32 j;s32 offset,i;Obj803DFE00V *p; Obj803EADA0V *l; T_fn_801CF5A4_m *m; s32 a,a2,a3,a4,b,b2;
+s32 size;const s32 (*table)[4];u32 j;s32 offset,i;Obj803DFE00V *p; MrsResSetV *l; T_fn_801CF5A4_m *m; s32 a,a2,a3,a4,b,b2;
 s32 state=arg0->f48;
 if(state==-1)goto fail;
 else if(state==0)goto state0;
@@ -269,25 +269,25 @@ arg0->f4=(arg0->f4&0x7fffffff)|0x40000000;
 arg0->f18|=0x0ef08000;
 return;
 state0:
-p=(Obj803DFE00V *)fn_8001787C(0x164);if(p)p=(Obj803DFE00V *)fn_80097004(p,arg0,10);arg0->f34=(Obj803EADA0V *)p;
+p=(Obj803DFE00V *)GnkTask_New(0x164);if(p)p=(Obj803DFE00V *)MrsResSet_ctor(p,arg0,10);arg0->f34=(MrsResSetV *)p;
 a=fn_800A8C9C(arg0->f40,0x48535052,0);b=fn_800A8C9C(arg0->f40,0x48544558,0);
 if(!a||!b){fn_800179FC(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)fn_8001787C(0x3c);if(p)p=(Obj803DFE00V *)fn_800985C4(p,arg0,a,b,lbl_803C4E30.sC);
-fn_8009625C(arg0->f34->f40,0,p,1);
+p=(Obj803DFE00V *)GnkTask_New(0x3c);if(p)p=(Obj803DFE00V *)MrsSpriteRes_ctor(p,arg0,a,b,lbl_803C4E30.sC);
+MrsResList_Attach(arg0->f34->f40,0,p,1);
 a2=fn_800A8C9C(arg0->f40,0x41424441,0);b2=fn_800A8C9C(arg0->f40,0x41425253,0);
 if(!a2||!b2){fn_800179FC(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)fn_8001787C(0x3c);if(p)p=(Obj803DFE00V *)fn_80097D50(p,arg0,a2,b2,lbl_803C4E30.sC);
-fn_8009625C(arg0->f34->f40,1,p,1);
+p=(Obj803DFE00V *)GnkTask_New(0x3c);if(p)p=(Obj803DFE00V *)MrsEffectRes_ctor(p,arg0,a2,b2,lbl_803C4E30.sC);
+MrsResList_Attach(arg0->f34->f40,1,p,1);
 a3=fn_800A8C9C(arg0->f40,0x434d4247,0);
 if(!a3){fn_800179FC(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)fn_8001787C(0x58);if(p)p=(Obj803DFE00V *)fn_800ABAC8(p,arg0,a3,0,0);arg0->f3C=p;arg0->f48++;
+p=(Obj803DFE00V *)GnkTask_New(0x58);if(p)p=(Obj803DFE00V *)fn_800ABAC8(p,arg0,a3,0,0);arg0->f3C=p;arg0->f48++;
 state1:
 p=arg0->f3C;
 if(p->f4&0x80000000)return;
 if((p->f4&0x40000000)||!(p->f4&0x20000000)){fn_800179FC(arg0,lbl_803C4E30.sD);goto fail;}
-arg0->f44=fn_80010E2C(fn_800AC080(p),0);
+arg0->f44=GnkMainHeapAlloc(fn_800AC080(p),0);
 size=fn_800AC080(arg0->f3C);
-fn_8037EDD0(arg0->f44,fn_800AC05C(arg0->f3C),size);
+IzMemCopy(arg0->f44,fn_800AC05C(arg0->f3C),size);
 p=arg0->f3C;
 if(p){
 p->m800074F8();
@@ -298,27 +298,27 @@ state2:
 l=arg0->f34;
 if(l->f40->f4&0x80000000)return;
 fn_800972B8(l,10,lbl_80407240,3,3);
-i=0;offset=0;do{mode=3;fn_80096D40(*(void **)((u8 *)arg0->f34->f38+offset),3,&mode);i++;offset+=4;}while(i<10);
+i=0;offset=0;do{mode=3;MrsResSlot_Command1(*(void **)((u8 *)arg0->f34->f38+offset),3,&mode);i++;offset+=4;}while(i<10);
 self=(s32)arg0;callback=(s32)fn_801CFFDC;
-fn_80096DC8(arg0->f34->f38[1],0x100,&callback,&self);
+MrsResSlot_Command2(arg0->f34->f38[1],0x100,&callback,&self);
 m=(T_fn_801CF5A4_m *)(fn_80096C94(arg0->f34->f38[9]));m->f9C=319.0f;m->fF0|=0x80000000;
 m=(T_fn_801CF5A4_m *)(fn_80096C94(arg0->f34->f38[9]));m->fA0=225.0f;m->fF0|=0x80000000;
-table=lbl_803C4D90;j=0;do{alpha=2.0f;fn_80096D40(arg0->f34->f38[(*table)[1]],0x101,(s32*)&alpha);j++;table++;}while(j<6);
+table=lbl_803C4D90;j=0;do{alpha=2.0f;MrsResSlot_Command1(arg0->f34->f38[(*table)[1]],0x101,(s32*)&alpha);j++;table++;}while(j<6);
 arg0->f4&=0x7fffffff;arg0->f48++;return;
 state3:
 if(arg0->f60<0)return;
 a4=fn_800BE374(arg0->f44,arg0->f60,0);if(!a4)a4=(s32)fn_800BE474(((void*)arg0->f44),0);
 if(!a4){fn_800179FC(arg0,lbl_803C4E30.s0);goto fail;}
-p=(Obj803DFE00V *)fn_8001787C(0x48);if(p)p=(Obj803DFE00V *)fn_800BC7FC(p,arg0,a4);arg0->f38=(Obj803EC788V *)p;arg0->f48++;return;
+p=(Obj803DFE00V *)GnkTask_New(0x48);if(p)p=(Obj803DFE00V *)GnuTexture_ctor2(p,arg0,a4);arg0->f38=(GnuTextureV *)p;arg0->f48++;return;
 state4:
 if(arg0->f38->f4&0x80000000)return;
-fn_80010E90(arg0->f44,0);arg0->f44=0;arg0->f4|=0x20000000;
+GnkMainHeapFree(arg0->f44,0);arg0->f44=0;arg0->f4|=0x20000000;
 }
-void fn_801CFAAC(Obj80407358 *arg0);
+void fn_801CFAAC(AdvCameraIf *arg0);
 
-void fn_801CFAAC(Obj80407358 *arg0) {
+void fn_801CFAAC(AdvCameraIf *arg0) {
     void *fn_80096C94(void *);
-    void fn_80096DC8(void *, s32, s32 *, s32 *);
+    void MrsResSlot_Command2(void *, s32, s32 *, s32 *);
     extern const s32 lbl_803C4D90[6][4];
     
     const s32 (*e)[4];
@@ -347,27 +347,27 @@ void fn_801CFAAC(Obj80407358 *arg0) {
                 arg0->f7C[(*e)[0]] = 1;
                 b = 0;
                 a = (*e)[2];
-                fn_80096DC8(arg0->f34->f38[(*e)[1]], 2, &a, &b);
+                MrsResSlot_Command2(arg0->f34->f38[(*e)[1]], 2, &a, &b);
             }
             if (!(arg0->f4 & 0x2000) || arg0->f64[(*e)[0]] == 0) {
                 if (arg0->f7C[(*e)[0]] != 0) {
                     arg0->f7C[(*e)[0]] = 0;
                     d = 0;
                     c = (*e)[3];
-                    fn_80096DC8(arg0->f34->f38[(*e)[1]], 2, &c, &d);
+                    MrsResSlot_Command2(arg0->f34->f38[(*e)[1]], 2, &c, &d);
                 }
             }
         }
     }
 }
 
-void fn_801CFC7C(Obj80407358 *arg0)
+void AdvCameraIf_Phase3Pre(AdvCameraIf *arg0)
 {
   M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
   M2C_UNK fn_800AEDE4(void *, s32);
   M2C_UNK fn_803629A8(void *, s32, s32);
   void fn_80362428(void *, s32, s32);
-  extern s32 lbl_805709A0;
+  extern s32 gHyCurrentEnv;
 
 
   typedef struct TexVert
@@ -384,7 +384,7 @@ void fn_801CFC7C(Obj80407358 *arg0)
   Vec4Copy vec;
   s32 ctx;
   void *mat;
-  Obj803EC788V *sub;
+  GnuTextureV *sub;
   f32 s2;
   f32 s1;
   f32 k;
@@ -396,13 +396,13 @@ void fn_801CFC7C(Obj80407358 *arg0)
     return;
   }
     fn_800AED0C(state, 3, 0, 1, 1);
-    ctx = lbl_805709A0;
-    fn_8039E28C(fn_80362980(ctx));
+    ctx = gHyCurrentEnv;
+    IzMtx_Identity(HyEnv_GetMatrix(ctx));
     s1 = ((arg0->f58) / 100.0f) * arg0->f4C;
     s2 = ((arg0->f54) / 100.0f) * arg0->f4C;
-    mat = (void *) fn_80362980(ctx);
+    mat = (void *) HyEnv_GetMatrix(ctx);
     Vec4Copy_Init(&vec, s2, s1, 0.0f);
-    fn_8039E338(mat, mat, &vec);
+    IzMtx_CopyTranslate(mat, mat, &vec);
     sub = arg0->f38;
     val = ((sub->f4) & 0x20000000) ? ((s32)sub->f3C) : (0);
     fn_803629A8((void *) ctx, val, 0);
@@ -439,8 +439,8 @@ void fn_801CFC7C(Obj80407358 *arg0)
     fn_800AEDE4(state, -1);
 }
 
-void fn_801CFE44(Obj80407358 *obj, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80096D40(void *, M2C_UNK, s32 *);
+void fn_801CFE44(AdvCameraIf *obj, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK MrsResSlot_Command1(void *, M2C_UNK, s32 *);
     s32 sp1C;
     s32 sp18;
     s32 sp14;
@@ -453,25 +453,25 @@ void fn_801CFE44(Obj80407358 *obj, s32 arg1, s32 arg2, s32 arg3) {
         obj->f4 |= 0x8000;
         v = 0;
         sp1C = v;
-        fn_80096D40(obj->f34->f38[0], 3, &sp1C);
+        MrsResSlot_Command1(obj->f34->f38[0], 3, &sp1C);
         sp18 = v;
-        fn_80096D40(obj->f34->f38[2], 3, &sp18);
+        MrsResSlot_Command1(obj->f34->f38[2], 3, &sp18);
     } else {
         obj->f4 &= ~0x8000;
         v = 3;
         sp14 = v;
-        fn_80096D40(obj->f34->f38[0], 3, &sp14);
+        MrsResSlot_Command1(obj->f34->f38[0], 3, &sp14);
         sp10 = v;
-        fn_80096D40(obj->f34->f38[2], 3, &sp10);
+        MrsResSlot_Command1(obj->f34->f38[2], 3, &sp10);
     }
     if (arg2 != 0) {
         obj->f4 |= 0x1000;
         spC = 0;
-        fn_80096D40(obj->f34->f38[9], 3, &spC);
+        MrsResSlot_Command1(obj->f34->f38[9], 3, &spC);
     } else {
         obj->f4 &= ~0x1000;
         sp8 = 3;
-        fn_80096D40(obj->f34->f38[9], 3, &sp8);
+        MrsResSlot_Command1(obj->f34->f38[9], 3, &sp8);
     }
     if (arg3 != 0) {
         obj->f4 |= 0x2000;
@@ -480,7 +480,7 @@ void fn_801CFE44(Obj80407358 *obj, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void fn_801CFFB0(Obj80407358 *arg0, s32 arg1, f32 farg0) {
+void fn_801CFFB0(AdvCameraIf *arg0, s32 arg1, f32 farg0) {
     arg0->f50 = farg0;
     if (arg1 != 0) {
         arg0->f4 = (s32) (((s32)arg0->f4) | 0x4000);

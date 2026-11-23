@@ -3,53 +3,53 @@
 #include "cls/S80019320.h"
 /* structs of this unit (struct conversion, hgen) */
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
-extern S80019320 *lbl_8056FD70;
+extern S80019320 *gGnkHbm;
 
 extern s32 lbl_8056FDA0;
 
-void * fn_80017C60(s32 arg0);
+void * GnkHbm_ctor(s32 arg0);
 
-M2C_UNK fn_80017D64(void *arg0);
+M2C_UNK GnkHbm_Update(void *arg0);
 
 void fn_800192D8(void *arg0);
 
 void fn_80019320(void *arg0, s32 arg1);
 
-void fn_80019338(void) {
-    void *fn_80017C60(s32);
-    extern S80019320 *lbl_8056FD70;
+void GnkHbmCreate(void) {
+    void *GnkHbm_ctor(s32);
+    extern S80019320 *gGnkHbm;
     s32 temp_r3;
     void *var_r3;
 
-    temp_r3 = fn_8000D760(0x2FD8);
+    temp_r3 = GnkNew(0x2FD8);
     var_r3 = (void *) temp_r3;
     if (temp_r3 != 0) {
-        var_r3 = fn_80017C60(temp_r3);
+        var_r3 = GnkHbm_ctor(temp_r3);
     }
-    lbl_8056FD70 = var_r3;
+    gGnkHbm = var_r3;
 }
 
-s32 fn_8001936C(void) {
- M2C_UNK fn_80017D64();
- if(lbl_8056FD70 != 0) { fn_80017D64(lbl_8056FD70); return 1; }
+s32 GnkHbmUpdate(void) {
+ M2C_UNK GnkHbm_Update();
+ if(gGnkHbm != 0) { GnkHbm_Update(gGnkHbm); return 1; }
  return 0;
 }
 
-s32 fn_800193A4(void) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
-        return lbl_8056FD70->f2F68;
+s32 GnkHbmIsActive(void) {
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
+        return gGnkHbm->f2F68;
     }
     return 0;
 }
 
 s32 fn_800193C0(void) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
         s32 result = 0;
-        if (lbl_8056FD70->f2F64 != 0 && lbl_8056FD70->f2F8C == 0) {
+        if (gGnkHbm->f2F64 != 0 && gGnkHbm->f2F8C == 0) {
             result = 1;
         }
         return result;
@@ -58,56 +58,56 @@ s32 fn_800193C0(void) {
 }
 
 s32 fn_800193F8(void) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
-        lbl_8056FD70->f2F64 = 1;
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
+        gGnkHbm->f2F64 = 1;
         return 1;
     }
     return 0;
 }
 
 s32 fn_8001941C(s32 arg0) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
-        lbl_8056FD70->f2F64 = 0;
-        fn_80019320(lbl_8056FD70, arg0);
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
+        gGnkHbm->f2F64 = 0;
+        fn_80019320(gGnkHbm, arg0);
         return 1;
     }
     return 0;
 }
 
 s32 fn_80019464(void) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
-        lbl_8056FD70->f2F70 = 1;
-        fn_80019320(lbl_8056FD70, 1);
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
+        gGnkHbm->f2F70 = 1;
+        fn_80019320(gGnkHbm, 1);
         return 1;
     }
     return 0;
 }
 
 s32 fn_800194AC(void) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
-        lbl_8056FD70->f2F70 = 0;
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
+        gGnkHbm->f2F70 = 0;
         return 1;
     }
     return 0;
 }
 
 s32 fn_800194D0(void) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
-        lbl_8056FD70->f2F8C = 1;
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
+        gGnkHbm->f2F8C = 1;
         return 1;
     }
     return 0;
 }
 
 s32 fn_800194F4(void) {
-    extern S80019320 *lbl_8056FD70;
-    if (lbl_8056FD70 != NULL) {
-        lbl_8056FD70->f2F8C = 0;
+    extern S80019320 *gGnkHbm;
+    if (gGnkHbm != NULL) {
+        gGnkHbm->f2F8C = 0;
         return 1;
     }
     return 0;
@@ -115,20 +115,20 @@ s32 fn_800194F4(void) {
 
 void fn_80019518(void) {
     void fn_800192D8(void *);
-    extern S80019320 *lbl_8056FD70;
+    extern S80019320 *gGnkHbm;
 
-    if (lbl_8056FD70 != NULL) {
-        fn_800192D8(lbl_8056FD70);
+    if (gGnkHbm != NULL) {
+        fn_800192D8(gGnkHbm);
     }
 }
 
 s32 fn_8001952C(void) {
-    extern S80019320 *lbl_8056FD70;
+    extern S80019320 *gGnkHbm;
     s32 result;
 
     result = -1;
-    if (lbl_8056FD70 != NULL) {
-        result = lbl_8056FD70->f2F60;
+    if (gGnkHbm != NULL) {
+        result = gGnkHbm->f2F60;
     }
     return result;
 }
@@ -143,4 +143,4 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
-S80019320 *lbl_8056FD70 = 0;
+S80019320 *gGnkHbm = 0;

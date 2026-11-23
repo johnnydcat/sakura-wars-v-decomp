@@ -57,8 +57,8 @@ inline void BasicPlayer::SetFxSend(AuxBus bus, f32 send) { SetFxSend__Q44nw4r3sn
 inline void ExternalSoundPlayer::RemoveSound(BasicSound * sound) { RemoveSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10BasicSound(this, sound); }
 }}} // namespace nw4r::snd::detail
 
-extern "C" void fn_8000D810(void *); /* the game's operator delete */
-inline void operator delete(void *p) { fn_8000D810(p); }
+extern "C" void GnkDelete(void *); /* the game's operator delete */
+inline void operator delete(void *p) { GnkDelete(p); }
 
 /*******************************************************************************
  * types

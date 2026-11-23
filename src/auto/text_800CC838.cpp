@@ -3,16 +3,16 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803ECDB8.h"
 #include "cpp/Obj803DFE00.hpp"
-#include "cls/Obj80438A40.h"
+#include "cls/HyBase.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S800CCE88_mgr: pointer type inferred from use (tinf): fn_800CCE88:mgr */
+/* S800CCE88_mgr: pointer type inferred from use (tinf): SysExplanation_Phase3Pre:mgr */
 #define S800CCE88_mgr_MEMBERS \
     u8 p0[0x120]; \
     struct S800CCE88_state *f120;
 typedef struct S800CCE88_mgr { S800CCE88_mgr_MEMBERS } S800CCE88_mgr;
-/* S800CCE88_state: pointer type inferred from use (tinf): fn_800CCE88:state */
+/* S800CCE88_state: pointer type inferred from use (tinf): SysExplanation_Phase3Pre:state */
 #define S800CCE88_state_MEMBERS \
     u8 p0[0x42]; \
     u16 f42; \
@@ -52,11 +52,11 @@ extern const char lbl_803B9E24[];
 
 extern s32 lbl_803ECCD8[14];
 
-M2C_UNK fn_8000FC28();
+M2C_UNK GnkEnvPush();
 M2C_UNK fn_8000FCF8();
-M2C_UNK fn_8000FC40();
+M2C_UNK GnkEnvPop();
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
@@ -66,7 +66,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-M2C_UNK fn_8039E28C();
+M2C_UNK IzMtx_Identity();
 
 M2C_UNK fn_800179FC(s32, void *, ...);
 
@@ -76,23 +76,23 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
 void OSSleepTicks(u64);
-s32 fn_803718D8(void *);
+s32 HyTexture_IsReady(void *);
 
-void *fn_80370FFC(void *, s32, s32);
-void *fn_8000D760(s32);
+void *HyTexture_ctor(void *, s32, s32);
+void *GnkNew(s32);
 
-extern u8 lbl_803EC1D8[];
+extern u8 DivCg_vtbl[];
 
-void * fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-M2C_UNK fn_80362980(void *);
+M2C_UNK HyEnv_GetMatrix(void *);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
@@ -100,54 +100,54 @@ extern u8 lbl_803B9758[];
 
 extern const char lbl_803B9A80[];
 
-extern void fn_803ABC64();
+extern void IzTask_Phase1Post();
 
-extern void fn_803ABC6C();
+extern void IzTask_Phase2Post();
 
-extern void fn_803ABC74();
+extern void IzTask_Phase3Post();
 
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
 
-void *fn_8037A0D0(void *, const char *, s32, s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *, s32, s32, s32);
-s32 fn_8037A468(void *);
+void *IzFile_ctor(void *, const char *, s32, s32);
+s32 IzFile_IsError(void *);
+void IzFile_Open(void *);
+void IzFile_Read(void *, s32, s32, s32);
+s32 IzFile_GetSize(void *);
 
-extern void fn_803ABC60();
+extern void IzTask_Phase1Pre();
 
-extern void fn_803ABC78();
+extern void IzTask_Phase4Pre();
 
 s32 lbl_803ECCD8[14] = { (s32)&lbl_803B9CD8, (s32)&lbl_803B9CE8, (s32)&lbl_803B9CFC, (s32)&lbl_803B9D10, (s32)&lbl_803B9D28, (s32)&lbl_803B9D48, (s32)&lbl_803B9D60, (s32)&lbl_803B9D78, (s32)&lbl_803B9D88, (s32)&lbl_803B9DA0, (s32)&lbl_803B9DB8, (s32)&lbl_803B9DCC, (s32)&lbl_803B9DE0, (s32)&lbl_803B9DF8 };
 
-void *fn_800CC838(Obj803ECDB8 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
+void *SysExplanation_ctor(Obj803ECDB8 *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
     void fn_800CC904(Obj803ECDB8 *);
-    extern M2C_UNK lbl_803ECDB8[14];
+    extern M2C_UNK SysExplanation_vtbl[14];
 
-    fn_800177E8(arg0, arg1);
+    GnkTask_ctor2(arg0, arg1);
     arg0->f38 = arg2;
-    arg0->f10 = lbl_803ECDB8;
+    arg0->f10 = SysExplanation_vtbl;
     fn_800CC904(arg0);
     arg0->f4 |= 0x80000000;
     return arg0;
 }
 
-void *fn_800CC898(Obj803ECDB8 *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void fn_800CC95C(Obj803ECDB8 *, void *);
-    extern M2C_UNK lbl_803ECDB8[14];
+void *SysExplanation_dtor(Obj803ECDB8 *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    void SysExplanation_Release(Obj803ECDB8 *, void *);
+    extern M2C_UNK SysExplanation_vtbl[14];
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803ECDB8;
-        fn_800CC95C(arg0, lbl_803ECDB8);
-        fn_80017824(arg0, 0);
+        arg0->f10 = SysExplanation_vtbl;
+        SysExplanation_Release(arg0, SysExplanation_vtbl);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -176,7 +176,7 @@ void fn_800CC904(Obj803ECDB8 *arg0) {
     arg0->f44 = 0;
 }
 
-void fn_800CC95C(Obj803ECDB8 *arg0, void *unused) {
+void SysExplanation_Release(Obj803ECDB8 *arg0, void *unused) {
 Obj803ECDB8 *p;
 s32 i;
 Obj803ECDB8 *q;
@@ -195,7 +195,7 @@ if(obj) { delete obj; arg0->f48=0; }
 obj=arg0->f78;
 if(obj) { delete obj; arg0->f78=0; }
 if(arg0->f80) {
-while(!fn_803718D8(arg0->f80))
+while(!HyTexture_IsReady(arg0->f80))
 OSSleepTicks((s64)5*((*(u32*)0x800000F8/4)/1000));
 ((Obj803DFE00V *)arg0->f80)->m803ABC68();
 arg0->f80=0;
@@ -215,28 +215,28 @@ typedef struct V_fn_800CCB2C_arg0_f7C {
     u8 p8[0x40];
     void * f48;
 } V_fn_800CCB2C_arg0_f7C;
-void fn_800CCB2C(Obj803ECDB8 *arg0) {
-extern T_800CC838_1 *lbl_8043B948[4];
+void SysExplanation_Phase2Pre(Obj803ECDB8 *arg0) {
+extern T_800CC838_1 *gGnkPads[4];
 Obj803DFE00V *p; u32 flags; f32 dt;
-void *fn_8001787C(s32); void *fn_8000D760(s32);
-void *fn_80370FFC(void*,s32,s32);
-M2C_UNK fn_8000CD34(s32,s32,s32);
+void *GnkTask_New(s32); void *GnkNew(s32);
+void *HyTexture_ctor(void*,s32,s32);
+M2C_UNK SysRequestAdvSE(s32,s32,s32);
 switch(arg0->f34) {
 case -1:
 failed:
 arg0->f34=-1;
-((void (*)(void*))fn_800CC95C)(arg0);
+((void (*)(void*))SysExplanation_Release)(arg0);
 arg0->f4=(arg0->f4&0x7FFFFFFF)|0x40000000;
 arg0->f18|=0x0EF08000;
 break;
 case 0:
-if((u32)(arg0->f38-4)<=2 || arg0->f38==13) fn_8000CD34(1,0,0);
+if((u32)(arg0->f38-4)<=2 || arg0->f38==13) SysRequestAdvSE(1,0,0);
 if(arg0->f7C) {
 arg0->f7C->m800074F8();
 arg0->f7C=0;
 }
-p=(Obj803DFE00V *)fn_8001787C(0x168);
-if(p) p=(Obj803DFE00V *)fn_800AEEC0(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[arg0->f38],1,0,0);
+p=(Obj803DFE00V *)GnkTask_New(0x168);
+if(p) p=(Obj803DFE00V *)GnuFile_ctor(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[arg0->f38],1,0,0);
 arg0->f7C=p;
 arg0->f34++;
 case 1:
@@ -249,12 +249,12 @@ arg0->f34++;
 case 2:
 p=(Obj803DFE00V *)arg0->f80;
 if(!p) {
-p=(Obj803DFE00V *)fn_8000D760(0x48);
-if(p) p=(Obj803DFE00V *)(fn_80370FFC(p,(s32)((V_fn_800CCB2C_arg0_f7C *)arg0->f7C)->f48,0));
-arg0->f80=(Obj80439350 *)p;
+p=(Obj803DFE00V *)GnkNew(0x48);
+if(p) p=(Obj803DFE00V *)(HyTexture_ctor(p,(s32)((V_fn_800CCB2C_arg0_f7C *)arg0->f7C)->f48,0));
+arg0->f80=(HyTexture *)p;
 break;
 }
-if(!fn_803718D8(p)) break;
+if(!HyTexture_IsReady(p)) break;
 arg0->f34++;
 arg0->f4|=0x8000;
 case 10:
@@ -270,10 +270,10 @@ arg0->f84=(s32)(255.899994f*(1.0f-arg0->f88/30.0f)); break;
 arg0->f84=255;
 case 20:
 arg0->f34=20;
-if(!(lbl_8043B948[0]->f50&0x200020)) break;
+if(!(gGnkPads[0]->f50&0x200020)) break;
 case 30:
 arg0->f34=30;
-if((u32)(arg0->f38-4)<=2 || arg0->f38==13) fn_8000CD34(2,0,0);
+if((u32)(arg0->f38-4)<=2 || arg0->f38==13) SysRequestAdvSE(2,0,0);
 arg0->f88=30.0f;
 arg0->f84=255;
 arg0->f34++;
@@ -286,63 +286,63 @@ arg0->f84=(s32)(255.899994f*(arg0->f88/30.0f)); break;
 arg0->f84=0;
 case 40:
 arg0->f34=40;
-((void (*)(void*))fn_800CC95C)(arg0);
+((void (*)(void*))SysExplanation_Release)(arg0);
 arg0->f4=(arg0->f4&0x7FFFFFFF)|0x20000000;
 arg0->f18|=0x0EF08000;
 break;
 }
 }
-void fn_800CCE88(Obj803ECDB8 *arg0);
-s32 lbl_803ECDB8[14] = { 0x0, 0x0, (s32)fn_800CC898, (s32)fn_803ABC60, (s32)fn_803ABC64, (s32)fn_800CCB2C, (s32)fn_803ABC6C, (s32)fn_800CCE88, (s32)fn_803ABC74, (s32)fn_803ABC78, (s32)fn_803ABC7C, (s32)fn_803ABC80, (s32)fn_803ABC88, (s32)fn_800074F8 };
+void SysExplanation_Phase3Pre(Obj803ECDB8 *arg0);
+s32 SysExplanation_vtbl[14] = { 0x0, 0x0, (s32)SysExplanation_dtor, (s32)IzTask_Phase1Pre, (s32)IzTask_Phase1Post, (s32)SysExplanation_Phase2Pre, (s32)IzTask_Phase2Post, (s32)SysExplanation_Phase3Pre, (s32)IzTask_Phase3Post, (s32)IzTask_Phase4Pre, (s32)IzTask_Phase4Post, (s32)IzTask_CanDelete, (s32)IzTask_Slot30, (s32)IzTask_Kill };
 
-void fn_800CCE88(Obj803ECDB8 *arg0) {
-M2C_UNK fn_8000FC28(); M2C_UNK fn_8000FCF8(); M2C_UNK fn_8000FC40();
-M2C_UNK fn_80362950(void *); M2C_UNK fn_80363004(void *); M2C_UNK fn_80362BB0(void *);
-M2C_UNK fn_8035E06C(void *,s32,s32);
-M2C_UNK fn_80362980(void *); M2C_UNK fn_8039E28C();
+void SysExplanation_Phase3Pre(Obj803ECDB8 *arg0) {
+M2C_UNK GnkEnvPush(); M2C_UNK fn_8000FCF8(); M2C_UNK GnkEnvPop();
+M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_CommitAttr(void *);
+M2C_UNK HyAttr_SetFlags(void *,s32,s32);
+M2C_UNK HyEnv_GetMatrix(void *); M2C_UNK IzMtx_Identity();
 M2C_UNK fn_803629A8(void *,s32,s32);
 M2C_UNK fn_80362428(void *,s32,s32);
-M2C_UNK fn_80363074(void *); M2C_UNK fn_80362968(void *);
-extern S800CCE88_mgr *lbl_805709A0;
+M2C_UNK HyEnv_PopAttr(void *); M2C_UNK HyEnv_PopMatrix(void *);
+extern S800CCE88_mgr *gHyCurrentEnv;
 QuadVertex v[4];
 S800CCE88_mgr *mgr;
 u64 saved;
 if(arg0->f4&0x8000) {
-fn_8000FC28(); fn_8000FCF8();
-mgr=lbl_805709A0;
-fn_80362950(mgr); fn_80363004(mgr);
+GnkEnvPush(); fn_8000FCF8();
+mgr=gHyCurrentEnv;
+HyEnv_PushMatrix(mgr); HyEnv_PushAttr(mgr);
 saved=mgr->f120->f42;
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f42=0xFFFF;
-fn_80362BB0(mgr);
-fn_8035E06C(mgr->f120,-1,0x800);
-fn_80362980(lbl_805709A0); fn_8039E28C();
+HyEnv_CommitAttr(mgr);
+HyAttr_SetFlags(mgr->f120,-1,0x800);
+HyEnv_GetMatrix(gHyCurrentEnv); IzMtx_Identity();
 fn_803629A8(mgr,(s32)arg0->f80,0);
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f4D=(mgr->f120->f4D&0xF8)|1;
 QuadVertex_Set(&v[0],0.0f,0.0f,0.0f,0.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[1],0.0f,480.0f,0.0f,0.0f,1.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[2],640.0f,0.0f,0.0f,1.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[3],640.0f,480.0f,0.0f,1.0f,1.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 fn_80362428(v,4,1);
-fn_80362BB0(mgr);
+HyEnv_CommitAttr(mgr);
 mgr->f120->f42=saved & 0xFFFFULL;
-fn_80363074(mgr); fn_80362968(mgr); fn_8000FC40();
+HyEnv_PopAttr(mgr); HyEnv_PopMatrix(mgr); GnkEnvPop();
 }
 }
 
-void fn_800CD034(s32 arg0) {
-    void *fn_8001787C(s32);
-    M2C_UNK fn_800CD074(void *, s32);
+void SysEyecatch_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    M2C_UNK SysEyecatch_ctor(void *, s32);
     void *obj;
 
-    obj = fn_8001787C(0x9C);
+    obj = GnkTask_New(0x9C);
     if (obj != NULL) {
-        fn_800CD074(obj, arg0);
+        SysEyecatch_ctor(obj, arg0);
     }
 }
 
-M2C_UNK fn_800CD074(void *arg0, s32 arg1);
+M2C_UNK SysEyecatch_ctor(void *arg0, s32 arg1);
 
 /* .rodata 803B9CD8-803B9E38 */
 extern const char lbl_803B9CD8[16] = "SYS_EXP_ADV.htx";

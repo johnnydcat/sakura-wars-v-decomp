@@ -105,21 +105,21 @@ typedef struct T803959E0_header {
     u8 p0[0xC];
     u16 fC;
 } T803959E0_header;
-s32 fn_803959E0(u32 *arg0, u8 *arg1) {
-    s32 fn_8039B1D0(s32 *);
-    u8 *fn_8039B1D8(u8 *);
-    void fn_8039AFEC(u8 *, s32);
-    void fn_80382D68(s32, s32);
+s32 HyScmData_Bind(u32 *arg0, u8 *arg1) {
+    s32 IzChunk_GetMagic(s32 *);
+    u8 *IzChunk_GetData(u8 *);
+    void IzChunk_Relocate(u8 *, s32);
+    void HyReportError(s32, s32);
     T803959E0_header *header;
     T_fn_803959E0_data *data;
     u32 x;
     f32 y;
     u64 *p;
-    if (fn_8039B1D0((s32 *)arg1) == 0x4853434D) {
-        header = (T803959E0_header *)fn_8039B1D8(arg1);
-        if (fn_8039B1D0((s32 *)header) == 0x4B46534D) {
-            data = (T_fn_803959E0_data *)fn_8039B1D8((u8 *)header);
-            if (!(header->fC & 0x100)) fn_8039AFEC((u8 *)header,1);
+    if (IzChunk_GetMagic((s32 *)arg1) == 0x4853434D) {
+        header = (T803959E0_header *)IzChunk_GetData(arg1);
+        if (IzChunk_GetMagic((s32 *)header) == 0x4B46534D) {
+            data = (T_fn_803959E0_data *)IzChunk_GetData((u8 *)header);
+            if (!(header->fC & 0x100)) IzChunk_Relocate((u8 *)header,1);
             x = data->f0;
             data->f0 = __lwbrx(&x,0);
             y = data->f4;
@@ -135,7 +135,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             return 1;
         }
     }
-    fn_80382D68(3,15);
+    HyReportError(3,15);
     return 0;
 }
 
@@ -143,15 +143,15 @@ void fn_80395B04(s32 *arg0) {
     *arg0 = 0;
 }
 
-void fn_80395B10(s32 arg0, void **arg1, f32 farg2) {
+void HyScmData_Eval(s32 arg0, void **arg1, f32 farg2) {
 
     T_fn_80395B10_temp_r5 *temp_r5;
 
     temp_r5 = *arg1;
-    fn_8039EF84(arg0, temp_r5->f8, farg2, temp_r5->f4);
+    IzCurve_EvalChannels(arg0, temp_r5->f8, farg2, temp_r5->f4);
 }
 
-void fn_80395B20(f32 *arg0, f32 *arg1) {
+void IzVec2_TransformAffine(f32 *arg0, f32 *arg1) {
     f32 x;
     f32 y;
     f32 tx;
@@ -165,12 +165,12 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
     arg0[1] = ty;
 }
 
-void fn_8039AFEC(u8 *arg0, s32 arg1);
+void IzChunk_Relocate(u8 *arg0, s32 arg1);
 
-s32 fn_8039B1D0(s32 *arg0);
+s32 IzChunk_GetMagic(s32 *arg0);
 
-u8 * fn_8039B1D8(u8 *arg0);
+u8 * IzChunk_GetData(u8 *arg0);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 

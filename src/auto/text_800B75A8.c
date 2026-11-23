@@ -60,11 +60,11 @@ struct T_fn_800B7CC8_arg4 { T_fn_800B7CC8_arg4_MEMBERS };
 extern const u8 lbl_803B9500[];
 extern void *lbl_803EC4A8[];
 
-f32 fn_8039DF20(f32);
+f32 IzFSqrt(f32);
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
@@ -72,9 +72,9 @@ typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
 static inline void Vec2_Set(f32 *p, f32 x, f32 y) { p[0]=x; p[1]=y; }
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -82,17 +82,17 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
 void fn_80362410(void *, s32, s32);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-u8 lbl_803EC1D8[];
+u8 DivCg_vtbl[];
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-M2C_UNK fn_80362980(void *);
+M2C_UNK HyEnv_GetMatrix(void *);
 
 void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
@@ -104,16 +104,16 @@ struct Arc800B75A8;
 typedef struct ArcVtx800B75A8 { f32 x, y, z; s32 color; } ArcVtx800B75A8;
 typedef struct Arc800B75A8 { f32 cx, cy, rx0, ry0, rx1, ry1; s32 step; } Arc800B75A8;
 void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s32 mode, f32 z) {
-    s32 fn_8000D7B8(s32);
-    M2C_UNK fn_8000ED4C(char *, ...);
-    M2C_UNK fn_80362950(void *);
-    M2C_UNK fn_80362968(void *);
-    M2C_UNK fn_8039E338(void *, void *, void *);
-    f32 fn_8039DFA8(s32);
-    f32 fn_8039DFF4(s32);
-    s32 fn_803A0C8C(s32, s32, f32);
+    s32 GnkNewArray(s32);
+    M2C_UNK GnkErrorf(char *, ...);
+    M2C_UNK HyEnv_PushMatrix(void *);
+    M2C_UNK HyEnv_PopMatrix(void *);
+    M2C_UNK IzMtx_CopyTranslate(void *, void *, void *);
+    f32 IzSinIdx(s32);
+    f32 IzCosIdx(s32);
+    s32 IzColor_Lerp(s32, s32, f32);
 
-    extern void *lbl_805709A0;
+    extern void *gHyCurrentEnv;
     s32 verts;
     ArcVtx800B75A8 *buf;
     s32 n;
@@ -141,9 +141,9 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
     }
     n = (dir + arc->step - 1) / arc->step;
     verts = (n + 1) * 2;
-    buf = (ArcVtx800B75A8 *) fn_8000D7B8((n + 1) * 0x20);
+    buf = (ArcVtx800B75A8 *) GnkNewArray((n + 1) * 0x20);
     if (buf == 0) {
-        fn_8000ED4C((char *) lbl_803B9500);
+        GnkErrorf((char *) lbl_803B9500);
         return;
     }
     dist = 0;
@@ -151,8 +151,8 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
     k = 0;
     while (i < n) {
         pos = (ArcVtx800B75A8 *)(forward ? start + dist : start - dist);
-        sv = fn_8039DFA8((s32)pos);
-        cv = fn_8039DFF4((s32)pos);
+        sv = IzSinIdx((s32)pos);
+        cv = IzCosIdx((s32)pos);
         pos = &buf[k];
         pos->x = arc->rx0 * cv + arc->cx;
         pos->y = arc->cy - arc->ry0 * sv;
@@ -161,7 +161,7 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
         pos[1].z = 0.0f;
         pos->z = 0.0f;
         t = (f32) dist / (f32) dir;
-        color = fn_803A0C8C(color0, color1, t);
+        color = IzColor_Lerp(color0, color1, t);
         pos[1].color = color;
         pos->color = color;
 
@@ -169,8 +169,8 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
         dist += arc->step;
         k += 2;
     }
-    sv = fn_8039DFA8(end);
-    cv = fn_8039DFF4(end);
+    sv = IzSinIdx(end);
+    cv = IzCosIdx(end);
     buf[n * 2].x = arc->rx0 * cv + arc->cx;
     buf[n * 2].y = arc->cy - arc->ry0 * sv;
     buf[n * 2 + 1].x = arc->rx1 * cv + arc->cx;
@@ -179,19 +179,19 @@ void fn_800B75A8(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s
     buf[n * 2].z = 0.0f;
     buf[n * 2].color = color1;
     buf[n * 2 + 1].color = color1;
-    fn_80362950(lbl_805709A0);
-    m = (u8 *) fn_80362980(lbl_805709A0);
+    HyEnv_PushMatrix(gHyCurrentEnv);
+    m = (u8 *) HyEnv_GetMatrix(gHyCurrentEnv);
     trans[0] = 0; trans[1] = 0; trans[2] = 0; trans[3] = 0;
     ((f32 *) trans)[2] = z;
-    fn_8039E338(m, m, trans);
+    IzMtx_CopyTranslate(m, m, trans);
     fn_80362410(buf, verts, mode);
-    fn_80362968(lbl_805709A0);
-    fn_8000D82C((s32) buf);
+    HyEnv_PopMatrix(gHyCurrentEnv);
+    GnkDeleteArray((s32) buf);
 }
 #pragma global_optimizer reset
 
 void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; s32 unk14; s32 unk18; s32 unk1C; f32 unk20; } *arg0, s32 arg1) {
-    s32 fn_8000D7B8(s32);
+    s32 GnkNewArray(s32);
     s32 __construct_new_array(s32, s32, s32, s32, s32);
 
     arg0->unk0 = 0x45534142;
@@ -201,7 +201,7 @@ void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; 
     arg0->unk10 = lbl_803EC4A8;
     arg0->unk18 = arg1;
     arg0->unk1C = 0;
-    arg0->unk14 = __construct_new_array(fn_8000D7B8(arg1 * 0x4C + 0x10), 0, 0, 0x4C, arg1);
+    arg0->unk14 = __construct_new_array(GnkNewArray(arg1 * 0x4C + 0x10), 0, 0, 0x4C, arg1);
     arg0->unk20 = 0.0f;
     arg0->unk0 = 0x45475047;
     return arg0;
@@ -210,10 +210,10 @@ void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; 
 void * fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1);
 void * fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1);
 void *fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    M2C_UNK fn_8000D82C(s32);
+    M2C_UNK GnkDelete(void *);
+    M2C_UNK GnkDeleteArray(s32);
 
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
     s32 temp_r5;
 
     if (arg0 != NULL) {
@@ -221,15 +221,15 @@ void *fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1) {
         arg0->f10 = lbl_803EC4A8;
         if (temp_r5 != 0) {
             if ((u32)temp_r5 != 0) {
-                fn_8000D82C(temp_r5 - 0x10);
+                GnkDeleteArray(temp_r5 - 0x10);
             }
         }
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -241,7 +241,7 @@ void fn_800B7980(S800B7980 *arg0,const T_fn_800B7980_arg3 *arg1,const T_fn_800B7
 
     if (arg0->f1C < arg0->f18) {
         ((Vfn_800B7980_0 *)((u8 *) arg0->f14 + arg0->f1C * 0x4C))->f0 = 0;
-        d = fn_8039DF20((arg3->f0 - arg1->f0) * (arg3->f0 - arg1->f0) + (arg3->f4 - arg1->f4) * (arg3->f4 - arg1->f4));
+        d = IzFSqrt((arg3->f0 - arg1->f0) * (arg3->f0 - arg1->f0) + (arg3->f4 - arg1->f4) * (arg3->f4 - arg1->f4));
         x1 = arg1->f0;
         y1 = arg1->f4;
         x2 = arg2->f0;
@@ -261,7 +261,7 @@ void fn_800B7980(S800B7980 *arg0,const T_fn_800B7980_arg3 *arg1,const T_fn_800B7
 }
 
 void fn_800B7AC0(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
-f32 fn_8039DF18(f32);
+f32 IzFAbs(f32);
 f32 angle;
 f32 sum, scale;
 if(arg0->f1C<arg0->f18) {
@@ -269,7 +269,7 @@ sum=farg4+farg5;
 scale=3.14f*sum;
 angle=scale*(f32)(arg3-arg2)/63536.0f;
 ((Row19_s32 *)(arg0->f14))[arg0->f1C].a[0]=1;
-((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f4=fn_8039DF18(angle);
+((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f4=IzFAbs(angle);
 fn_800B7588(arg0->f14+arg0->f1C*0x4c+0x28,arg1,farg0,farg1,farg2,farg3,farg4,farg5);
 ((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f44=arg2;
 ((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f48=arg3;
@@ -305,13 +305,13 @@ static inline void DrawRange800B7CC8(S_DrawRange800B7CC8_800B75A8 *record,s32 c0
 }
 
 void fn_800B7CC8(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_800B7CC8_arg4 *arg4, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_UNK fn_80362950(void *);
-    M2C_UNK fn_80362968(void *);
+    M2C_UNK HyEnv_PushMatrix(void *);
+    M2C_UNK HyEnv_PopMatrix(void *);
     M2C_UNK fn_803629A8(void *,s32,s32);
     M2C_UNK fn_80362428(void *,s32,s32);
-    M2C_UNK fn_8039E338(void *,void *,void *);
+    M2C_UNK IzMtx_CopyTranslate(void *,void *,void *);
     s32 fn_800B81E0(S800B7AC0 *,s32,s32,f32,f32,f32);
-    extern void *lbl_805709A0;
+    extern void *gHyCurrentEnv;
     QuadVertex textured[4];
     ColorVertex plain[4];
     s32 v[4], vt[4];
@@ -359,13 +359,13 @@ plain[0].z=plain[1].z=plain[2].z=plain[3].z=0.0f;
 plain[0].color=plain[1].color=c0;
 plain[2].color=plain[3].color=c1;
 
-                    fn_80362950(lbl_805709A0);
-                    matrix=(void*)fn_80362980(lbl_805709A0);
+                    HyEnv_PushMatrix(gHyCurrentEnv);
+                    matrix=(void*)HyEnv_GetMatrix(gHyCurrentEnv);
                     v[0]=0;v[1]=0;v[2]=0;v[3]=0;
                     ((f32*)v)[2]=farg2;
-                    fn_8039E338(matrix,matrix,v);
+                    IzMtx_CopyTranslate(matrix,matrix,v);
                     fn_80362410(plain,4,arg3);
-                    fn_80362968(lbl_805709A0);
+                    HyEnv_PopMatrix(gHyCurrentEnv);
                 } else {
  a=one-t0;
  textured[0].x=a*record->f8+t0*record->f18;
@@ -387,14 +387,14 @@ textured[2].color=textured[3].color=c1;
                     textured[2].u=textured[3].u=arg4->f8;
                     textured[0].v=textured[2].v=arg4->fC;
                     textured[1].v=textured[3].v=arg4->f10;
-                    fn_803629A8(lbl_805709A0,arg4->f0,0);
-                    fn_80362950(lbl_805709A0);
-                    matrix=(void*)fn_80362980(lbl_805709A0);
+                    fn_803629A8(gHyCurrentEnv,arg4->f0,0);
+                    HyEnv_PushMatrix(gHyCurrentEnv);
+                    matrix=(void*)HyEnv_GetMatrix(gHyCurrentEnv);
                     vt[0]=0;vt[1]=0;vt[2]=0;vt[3]=0;
                     ((f32*)vt)[2]=farg2;
-                    fn_8039E338(matrix,matrix,vt);
+                    IzMtx_CopyTranslate(matrix,matrix,vt);
                     fn_80362428(textured,4,arg3);
-                    fn_80362968(lbl_805709A0);
+                    HyEnv_PopMatrix(gHyCurrentEnv);
                 }
             } else if(record->f0==1) {
                 { struct { f32 v; } u0;
@@ -411,7 +411,7 @@ DrawRange800B7CC8(record,c0,c1,arg3,farg2,t0,one-t1,t1,u0.v);
 s32 fn_800B81E0(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2);
 
 s32 fn_800B81E0(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
-    s32 fn_803A0C8C(s32, s32, f32);
+    s32 IzColor_Lerp(s32, s32, f32);
     f32 var_f1;
 
     var_f1 = (farg2 - farg0) / (farg1 - farg0);
@@ -421,12 +421,12 @@ s32 fn_800B81E0(S800B7AC0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 f
     if (var_f1 < 0.0f) {
         var_f1 = 0.0f;
     }
-    return fn_803A0C8C(arg1, arg2, var_f1);
+    return IzColor_Lerp(arg1, arg2, var_f1);
 }
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
-M2C_UNK fn_8039E338(void*,void*,void*);
+M2C_UNK IzMtx_CopyTranslate(void*,void*,void*);
 
 /* .data 803EC4A8-803EC4B8 */
 void *lbl_803EC4A8[4] = {

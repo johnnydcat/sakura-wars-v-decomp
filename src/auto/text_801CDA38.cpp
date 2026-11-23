@@ -29,7 +29,7 @@ struct T_fn_801CDBF4_arg1 { T_fn_801CDBF4_arg1_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
 struct ActorVt;
 
@@ -57,26 +57,26 @@ struct ActorVt {
 };
 
 
-s32 fn_80381544(f32);
+s32 IzFtoI(f32);
 
 static inline s32 ScaleToInt(f32 value) {
     extern const f32 lbl_80573924;
 
-    return fn_80381544(lbl_80573924 * value);
+    return IzFtoI(lbl_80573924 * value);
 }
 
 static void fn_80197728(S_fn_80197728_801CDA38 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-M2C_UNK fn_801CD7AC(void *arg0);
+M2C_UNK SlgHsl_NextValue(void *arg0);
 
-u64 fn_801CD824(void *arg0, const void *arg1);
+u64 SlgHsl_NextEntry(void *arg0, const void *arg1);
 
-void fn_801CDA38(void *arg0, f32 *arg1) {
-    M2C_UNK fn_801CD7AC(void *arg0);
+void SlgHsl_GetVec3(void *arg0, f32 *arg1) {
+    M2C_UNK SlgHsl_NextValue(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
     extern const Pool_803C4C58 lbl_803C4C58;
     extern const f32 lbl_80573920;
@@ -87,7 +87,7 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
     f32 y;
     f32 z;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s55, &sp10, &spC, &sp8);
+    sscanf(SlgHsl_NextValue(arg0), lbl_803C4C58.s55, &sp10, &spC, &sp8);
     z = sp8;
     y = spC;
     x = sp10;
@@ -97,8 +97,8 @@ void fn_801CDA38(void *arg0, f32 *arg1) {
     arg1[3] = lbl_80573920;
 }
 
-void fn_801CDAA4(void *arg0, s32 *arg1) {
-    M2C_UNK fn_801CD7AC(void *arg0);
+void SlgHsl_GetAngle3(void *arg0, s32 *arg1) {
+    M2C_UNK SlgHsl_NextValue(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
     extern const Pool_803C4C58 lbl_803C4C58;
     f32 sp10;
@@ -107,7 +107,7 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
     s32 temp_r31;
     s32 temp_r30;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s55, &sp10, &spC, &sp8);
+    sscanf(SlgHsl_NextValue(arg0), lbl_803C4C58.s55, &sp10, &spC, &sp8);
     temp_r30 = ScaleToInt(sp8);
     temp_r31 = ScaleToInt(spC);
     arg1[0] = ScaleToInt(sp10);
@@ -115,24 +115,24 @@ void fn_801CDAA4(void *arg0, s32 *arg1) {
     arg1[2] = temp_r30;
 }
 
-void fn_801CDB44(void *arg0, f32 *arg1) {
-    M2C_UNK fn_801CD7AC(void *arg0);
+void SlgHsl_GetVec3Float(void *arg0, f32 *arg1) {
+    M2C_UNK SlgHsl_NextValue(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
     extern const Pool_803C4C58 lbl_803C4C58;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s60, arg1, arg1 + 1, arg1 + 2, arg1 + 4);
+    sscanf(SlgHsl_NextValue(arg0), lbl_803C4C58.s60, arg1, arg1 + 1, arg1 + 2, arg1 + 4);
 }
 
-void fn_801CDB94(void *arg0, f32 *arg1) {
-    M2C_UNK fn_801CD7AC(void *arg0);
+void SlgHsl_GetVec3Vec3Float(void *arg0, f32 *arg1) {
+    M2C_UNK SlgHsl_NextValue(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
     extern const Pool_803C4C58 lbl_803C4C58;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
+    sscanf(SlgHsl_NextValue(arg0), lbl_803C4C58.s70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
 }
 
-void fn_801CDBF4(void *arg0, T_fn_801CDBF4_arg1 *arg1) {
-    M2C_UNK fn_801CD7AC(void *arg0);
+void SlgHsl_GetVec3Angle(void *arg0, T_fn_801CDBF4_arg1 *arg1) {
+    M2C_UNK SlgHsl_NextValue(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
     extern const Pool_803C4C58 lbl_803C4C58;
     extern const f32 lbl_80573920;
@@ -144,7 +144,7 @@ void fn_801CDBF4(void *arg0, T_fn_801CDBF4_arg1 *arg1) {
     f32 y;
     f32 z;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s8C, &sp14, &sp10, &spC, &sp8);
+    sscanf(SlgHsl_NextValue(arg0), lbl_803C4C58.s8C, &sp14, &sp10, &spC, &sp8);
     z = spC;
     y = sp10;
     x = sp14;
@@ -155,7 +155,7 @@ void fn_801CDBF4(void *arg0, T_fn_801CDBF4_arg1 *arg1) {
     arg1->f10 = ScaleToInt(sp8);
 }
 
-u32 fn_801CDC78(void *arg0) {
+u32 SlgHsl_ReadU32(void *arg0) {
     struct Self {
         u8 pad[0x14];
         u32 time[2];
@@ -164,21 +164,21 @@ u32 fn_801CDC78(void *arg0) {
         u64 v;
         u32 w[2];
     };
-    u64 fn_803AD394(void *);
-    u64 fn_801CD824(void *arg0, const void *arg1);
+    u64 IzHslNode_GetValue(void *);
+    u64 SlgHsl_NextEntry(void *arg0, const void *arg1);
     struct Self *self;
     union Time old;
     union Time cur;
 
     self = (struct Self *) arg0;
-    old.v = fn_803AD394(self->time);
-    cur.v = fn_801CD824(self, self->time);
+    old.v = IzHslNode_GetValue(self->time);
+    cur.v = SlgHsl_NextEntry(self, self->time);
     self->time[0] = cur.w[0];
     self->time[1] = cur.w[1];
     return old.w[1];
 }
 
-f32 fn_801CDCD0(void *arg0) {
+f32 SlgHsl_ReadFloat(void *arg0) {
     struct Self {
         u8 pad[0x14];
         u32 time[2];
@@ -188,17 +188,17 @@ f32 fn_801CDCD0(void *arg0) {
         u32 w[2];
         f32 f[2];
     };
-    u64 fn_803AD394(void *);
-    u64 fn_801CD824(void *arg0, const void *arg1);
+    u64 IzHslNode_GetValue(void *);
+    u64 SlgHsl_NextEntry(void *arg0, const void *arg1);
     struct Self *self;
     union Time old;
     union Time cur;
     f32 ret;
 
     self = (struct Self *) arg0;
-    old.v = fn_803AD394(self->time);
+    old.v = IzHslNode_GetValue(self->time);
     ret = old.f[1];
-    cur.v = fn_801CD824(self, self->time);
+    cur.v = SlgHsl_NextEntry(self, self->time);
     self->time[0] = cur.w[0];
     self->time[1] = cur.w[1];
     return ret;

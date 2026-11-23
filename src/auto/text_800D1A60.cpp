@@ -1,7 +1,7 @@
 /* Functions from 0x800D1A60 to 0x800D4234, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803ED438.h"
-#include "cls/Obj80439668.h"
+#include "cls/IzPadClient.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -12,15 +12,15 @@ typedef struct Str803BA000 {
 } Str803BA000;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803ED0F0: vtable lbl_803ED0F0 (auto/text_800D1A60.c); ctor/dtor fn_800D28EC */
+/* Obj803ED0F0: vtable SysSaveLoad_State1_pmf2 (auto/text_800D1A60.c); ctor/dtor SysSaveLoad_State6 */
 typedef struct Obj803ED0F0 Obj803ED0F0;
-/* Obj803ED120: vtable lbl_803ED120 (auto/text_800D1A60.c); ctor/dtor fn_800D1CE0 */
+/* SysSaveLoad: vtable SysSaveLoad_vtbl (auto/text_800D1A60.c); ctor/dtor SysSaveLoad_dtor */
 #define Obj803ED120_MEMBERS \
     u8 p0[0x10]; \
     void *f10; \
     u8 p14[0x3C]; \
     Obj803DFE00V *f50;
-typedef struct Obj803ED120 { Obj803ED120_MEMBERS } Obj803ED120;
+typedef struct SysSaveLoad { Obj803ED120_MEMBERS } SysSaveLoad;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED060_f64 Obj803ED060_f64;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
@@ -61,8 +61,8 @@ struct T_fn_800D3968_slot { T_fn_800D3968_slot_MEMBERS };
 extern const char lbl_803B9FB0[];
 extern const char lbl_803B9FD4[];
 extern const Str803BA000 lbl_803BA000;
-extern s32 lbl_803ED0F0[];
-extern void *lbl_803ED120[];
+extern s32 SysSaveLoad_State1_pmf2[];
+extern void *SysSaveLoad_vtbl[];
 
 struct D3F94Pad { unsigned pad; };
 struct D3F94Obj : D3F94Pad {
@@ -77,11 +77,11 @@ struct D3F94Obj : D3F94Pad {
 
 void *fn_800D88EC(void);
 
-M2C_UNK fn_8000FC28();
+M2C_UNK GnkEnvPush();
 
-M2C_UNK fn_8000FC40();
+M2C_UNK GnkEnvPop();
 
-M2C_UNK fn_8039E270(u32, u32);
+M2C_UNK IzMtx_Copy(u32, u32);
 
 /* a VEC3 + w, cleared as words before the floats are set */
 typedef union Vec4B111C {
@@ -89,15 +89,15 @@ typedef union Vec4B111C {
     u32 bits[4];
 } Vec4B111C;
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 extern T_lbl_8043B210 lbl_8043B210;
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
 void fn_800D8C1C(void *arg0, const char *arg1, s32 arg2, s32 arg3, s32 arg4);
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 struct VMotion {
     u8 pad[4];
@@ -111,7 +111,7 @@ struct VMotion {
     u8 p8[0x8];
     f32 f10[3][4]; /* model matrix */
 };
-VMotion *fn_8000B3AC(s32,s32);
+VMotion *SysDiamantePlayer_NewPlayer(s32,s32);
 static inline void MotionCall03(VMotion *p, s32 a, s32 b) { p->v03(a,b); } 
 static inline void MotionCall06(VMotion *p, s32 a) { p->v06(a); } 
 
@@ -127,7 +127,7 @@ typedef struct TaskFlags {
     u32 b31 : 1;
 } TaskFlags;
 
-M2C_UNK fn_8039E28C(void *);
+M2C_UNK IzMtx_Identity(void *);
 
 struct DelObj4 {
     u8 pad[4];
@@ -135,9 +135,9 @@ struct DelObj4 {
 };
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
 void fn_800D8980(u32, s32, s32);
-M2C_UNK fn_8000CD34(s32, s32, s32);
+M2C_UNK SysRequestAdvSE(s32, s32, s32);
 
-s32 fn_8000B214(s32, s32);
+s32 SysDiamantePlayer_CreatePlayer(s32, s32);
 M2C_UNK fn_8001B8D0(s32, s32, s32, s8);
 
 typedef struct Obj803ED0F0 {
@@ -162,32 +162,32 @@ typedef struct Obj803ED0F0 {
     struct Obj803ECB10 *f468;
 } Obj803ED0F0;
 
-extern Obj803ED438_Ptmf lbl_803ED0D8;
-extern Obj803ED438_Ptmf lbl_803ED0E4;
-extern Obj803ED438_Ptmf lbl_803ED0FC;
-extern Obj803ED438_Ptmf lbl_803ED108;
-extern Obj803ED438_Ptmf lbl_803ED114;
+extern Obj803ED438_Ptmf SysSaveLoad_State3_pmf;
+extern Obj803ED438_Ptmf SysSaveLoad_State3_pmf2;
+extern Obj803ED438_Ptmf SysSaveLoad_State3_pmf3;
+extern Obj803ED438_Ptmf SysSaveLoad_State3_pmf4;
+extern Obj803ED438_Ptmf SysSaveLoad_State1_pmf3;
 
-void fn_800D1F78(Obj803ED060 *); void fn_800D1FEC(Obj803ED0F0 *); void fn_800D2064(Obj803ED060 *); void fn_800D2174(Obj803ED060 *); void fn_800D2C44(Obj803ED060 *); void fn_800D25A8(Obj803ED060 *); void fn_800D28EC(Obj803ED0F0 *); void fn_800D29B0(Obj803ED060 *);
+void SysSaveLoad_StateLoad(Obj803ED060 *); void SysSaveLoad_State1(Obj803ED0F0 *); void SysSaveLoad_State2(Obj803ED060 *); void SysSaveLoad_State3(Obj803ED060 *); void SysSaveLoad_State4(Obj803ED060 *); void SysSaveLoad_State5(Obj803ED060 *); void SysSaveLoad_State6(Obj803ED0F0 *); void SysSaveLoad_State7(Obj803ED060 *);
   
-s32 lbl_803ED060[3]={0,-1,(s32)fn_800D1F78};
-Obj803ED438_Ptmf lbl_803ED06C={0,-1,(s32)fn_800D1FEC};
-Obj803ED438_Ptmf lbl_803ED078={0,-1,(s32)fn_800D2064};
-Obj803ED438_Ptmf lbl_803ED084={0,-1,(s32)fn_800D2174};
-static Obj803ED438_Ptmf menuStateD2174_4={0,-1,(s32)fn_800D2C44};
-static Obj803ED438_Ptmf menuStateD2174_5={0,-1,(s32)fn_800D2C44};
-static Obj803ED438_Ptmf menuStateD2174_6={0,-1,(s32)fn_800D25A8};
-static Obj803ED438_Ptmf menuStateD2174_7={0,-1,(s32)fn_800D28EC};
-static Obj803ED438_Ptmf menuStateD2174_8={0,-1,(s32)fn_800D29B0};
-static Obj803ED438_Ptmf menuStateD2174_9={0,-1,(s32)fn_800D2174};
+s32 SysSaveLoad_StateLoad_pmf[3]={0,-1,(s32)SysSaveLoad_StateLoad};
+Obj803ED438_Ptmf SysSaveLoad_State1_pmf={0,-1,(s32)SysSaveLoad_State1};
+Obj803ED438_Ptmf SysSaveLoad_State2_pmf={0,-1,(s32)SysSaveLoad_State2};
+Obj803ED438_Ptmf SysSaveLoad_StateTable={0,-1,(s32)SysSaveLoad_State3};
+static Obj803ED438_Ptmf menuStateD2174_4={0,-1,(s32)SysSaveLoad_State4};
+static Obj803ED438_Ptmf menuStateD2174_5={0,-1,(s32)SysSaveLoad_State4};
+static Obj803ED438_Ptmf menuStateD2174_6={0,-1,(s32)SysSaveLoad_State5};
+static Obj803ED438_Ptmf menuStateD2174_7={0,-1,(s32)SysSaveLoad_State6};
+static Obj803ED438_Ptmf menuStateD2174_8={0,-1,(s32)SysSaveLoad_State7};
+static Obj803ED438_Ptmf menuStateD2174_9={0,-1,(s32)SysSaveLoad_State3};
 
-extern Obj803ED438_Ptmf lbl_803ECFAC;
+extern Obj803ED438_Ptmf SysOption_State1_pmf;
 
-void *fn_8001480C(void *,s32);
+void *GnkPadClient_ctor(void *,s32);
 
-void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
+void *SysDiamantePlayer_ctor(void *,void *,s32,const char *,const char *,s32);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
@@ -195,39 +195,39 @@ extern u8 lbl_803B9758[];
 
 extern const char lbl_803B9A80[];
 
-void fn_800C9F20(void *arg0, s32 arg1, s32 arg2);
+void SysCaution_ReqCmdPrint(void *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_800C9F70(s32 arg0);
+M2C_UNK SysCaution_ReqCmdClose(s32 arg0);
 
-s32 fn_800C9FA4(void *arg0);
+s32 SysCaution_GetResult(void *arg0);
 
-void fn_800C9FE4(void *arg0);
+void SysTaskBase_Phase1Pre(void *arg0);
 
 s32 fn_8000C308(void);
 
-M2C_UNK fn_8000B2C0(s32, s32);
+M2C_UNK SysDiamantePlayer_DeletePlayer(s32, s32);
 
-void *fn_8037A0D0(void *, const char *, s32, s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *, s32, s32, s32);
-s32 fn_8037A468(void *);
+void *IzFile_ctor(void *, const char *, s32, s32);
+s32 IzFile_IsError(void *);
+void IzFile_Open(void *);
+void IzFile_Read(void *, s32, s32, s32);
+s32 IzFile_GetSize(void *);
 
-void *fn_800D7E74(void*,s32);
+void *SysTaskBase_ctor(void*,s32);
 
 s32 fn_800160C8(void);
 s32 fn_800D6754(void);
 
 void fn_800D2D08(Obj803ED060 *);
-void *fn_800D1A60(Obj803ED060 *arg0,void *arg1,s32 arg2) {
+void *SysSaveLoad_ctor(Obj803ED060 *arg0,void *arg1,s32 arg2) {
 
 void fn_800D2D08(Obj803ED060 *);
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern s32 lbl_803ED060[3];
+extern s32 SysSaveLoad_StateLoad_pmf[3];
 Obj803DFCB0 *p;
-fn_800D7E74(arg0,(s32)arg1);
-arg0->f10=lbl_803ED120;
+SysTaskBase_ctor(arg0,(s32)arg1);
+arg0->f10=SysSaveLoad_vtbl;
 arg0->f60=arg2;
 arg0->f4 = 0;
 arg0->f50 = 0;
@@ -302,38 +302,38 @@ arg0->f464=0;
 fn_800D2D08(arg0);
 p=arg0->f50;
 if(p) { delete (Obj803DFE00V*)p; arg0->f50=0; }
-p=(Obj803DFCB0 *)(fn_8000D760(0x218));
-if(p) p=(Obj803DFCB0 *)(fn_8001480C(p,0));
+p=(Obj803DFCB0 *)(GnkNew(0x218));
+if(p) p=(Obj803DFCB0 *)(GnkPadClient_ctor(p,0));
 arg0->f50=p;
 p->f30=12.0f;
 p->f34=6.0f;
 { void *timer = fn_800D88EC(); Obj803DFCB0 *snd = arg0->f50; snd->f1B0 = timer; }
 p=(Obj803DFCB0 *)arg0->f64;
 if(p) { ((Obj803DFE00V *)p)->m800074F8(); arg0->f64 = 0; }
-p=(Obj803DFCB0 *)(fn_8001787C(0x80));
-if(p) p=(Obj803DFCB0 *)(fn_8000A7C0(p,arg0,arg0->f60,lbl_803BA000.s0,lbl_803BA000.sE,2));
+p=(Obj803DFCB0 *)(GnkTask_New(0x80));
+if(p) p=(Obj803DFCB0 *)(SysDiamantePlayer_ctor(p,arg0,arg0->f60,lbl_803BA000.s0,lbl_803BA000.sE,2));
 arg0->f64 = (s32)p;
 arg0->f468 = (Obj803ECB10 *)fn_800D6754();
 arg0->f40=1;
-arg0->f34=*(Obj803ED438_Ptmf*)lbl_803ED060;
+arg0->f34=*(Obj803ED438_Ptmf*)SysSaveLoad_StateLoad_pmf;
 arg0->f4C=0;
 arg0->f4|=0x80000000;
 return arg0;
 }
 
-void *fn_800D1CE0(Obj803ED120 *arg0, s32 arg1) {
+void *SysSaveLoad_dtor(SysSaveLoad *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803ED120;
+        arg0->f10 = SysSaveLoad_vtbl;
         fn_800D2D08((Obj803ED060 *)arg0);
         if (arg0->f50 != NULL) {
             delete arg0->f50;
             arg0->f50 = (Obj803DFE00V *)NULL;
         }
         if (arg0 != NULL) {
-            fn_80017824(arg0, 0);
+            GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -348,40 +348,40 @@ typedef struct Obj800D1D80 {
 } Obj800D1D80;
 
 void fn_800D1D80(Obj800D1D80 *arg0, f32 arg1) {
-    M2C_UNK fn_8001A7F8(s32, f32);
+    M2C_UNK AbkPlayer_Calc(s32, f32);
     u32 i, j;
     Obj800D1D80 *p = arg0;
 
     for (i = 0; i < 8; i++) {
         if (p->a[i]) {
-            fn_8001A7F8(p->a[i], arg1);
+            AbkPlayer_Calc(p->a[i], arg1);
         }
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
             if (p->b[i][j]) {
-                fn_8001A7F8(p->b[i][j], arg1);
+                AbkPlayer_Calc(p->b[i][j], arg1);
             }
         }
     }
     for (i = 0; i < 2; i++) {
         if (p->c[i]) {
-            fn_8001A7F8(p->c[i], arg1);
+            AbkPlayer_Calc(p->c[i], arg1);
         }
     }
 }
-M2C_UNK fn_800D1E4C(void *arg0) {
-    M2C_UNK fn_8000FC28();
+M2C_UNK SysSaveLoad_Draw(void *arg0) {
+    M2C_UNK GnkEnvPush();
     M2C_UNK fn_8000FB90(s32);
-    M2C_UNK fn_8000FC40();
-    M2C_UNK fn_80362950(void *);
-    M2C_UNK fn_80363004(void *);
-    M2C_UNK fn_80362BB0(void *);
-    M2C_UNK fn_80363074(void *);
-    M2C_UNK fn_80362968(void *);
-    M2C_UNK fn_8001A974(s32);
+    M2C_UNK GnkEnvPop();
+    M2C_UNK HyEnv_PushMatrix(void *);
+    M2C_UNK HyEnv_PushAttr(void *);
+    M2C_UNK HyEnv_CommitAttr(void *);
+    M2C_UNK HyEnv_PopAttr(void *);
+    M2C_UNK HyEnv_PopMatrix(void *);
+    M2C_UNK AbkPlayer_Draw(s32);
     M2C_UNK fn_8001AAF0(s32);
-    extern S80362BB0 *lbl_805709A0;
+    extern S80362BB0 *gHyCurrentEnv;
     S80362BB0_f120 *obj;
     u32 i, j;
     S80362BB0 *mgr;
@@ -393,44 +393,44 @@ M2C_UNK fn_800D1E4C(void *arg0) {
         s32 c[2];
     } *p = (P800D1A60 *)arg0;
 
-    fn_8000FC28();
+    GnkEnvPush();
     fn_8000FB90(2);
-    mgr = lbl_805709A0;
-    fn_80362950(mgr);
-    fn_80363004(mgr);
-    fn_80362BB0(mgr);
+    mgr = gHyCurrentEnv;
+    HyEnv_PushMatrix(mgr);
+    HyEnv_PushAttr(mgr);
+    HyEnv_CommitAttr(mgr);
     obj = mgr->f120;
     obj->f10 &= ~0x40;
-    fn_80362BB0(mgr);
+    HyEnv_CommitAttr(mgr);
     obj = mgr->f120;
     obj->f42 = 50;
     for (i = 0; i < 8; i++) {
         if (p->a[i] != 0) {
-            fn_8001A974(p->a[i]);
+            AbkPlayer_Draw(p->a[i]);
             fn_8001AAF0(p->a[i]);
         }
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
             if (p->b[i][j] != 0) {
-                fn_8001A974(p->b[i][j]);
+                AbkPlayer_Draw(p->b[i][j]);
                 fn_8001AAF0(p->b[i][j]);
             }
         }
     }
     for (i = 0; i < 2; i++) {
         if (p->c[i] != 0) {
-            fn_8001A974(p->c[i]);
+            AbkPlayer_Draw(p->c[i]);
             fn_8001AAF0(p->c[i]);
         }
     }
-    fn_80363074(mgr);
-    fn_80362968(mgr);
-    fn_8000FC40();
+    HyEnv_PopAttr(mgr);
+    HyEnv_PopMatrix(mgr);
+    GnkEnvPop();
 }
 
-void fn_800D1F78(Obj803ED060 *arg0) {
-    extern Obj803ED438_Ptmf lbl_803ED06C;
+void SysSaveLoad_StateLoad(Obj803ED060 *arg0) {
+    extern Obj803ED438_Ptmf SysSaveLoad_State1_pmf;
     s32 temp_r5;
     Obj803ED060_f64 *temp_r6;
 
@@ -444,14 +444,14 @@ void fn_800D1F78(Obj803ED060 *arg0) {
         }
         break;
     case 1:
-        arg0->f34 = lbl_803ED06C;
+        arg0->f34 = SysSaveLoad_State1_pmf;
         arg0->f4C = 0;
         break;
     }
 }
 
-void fn_800D1FEC(Obj803ED0F0 *arg0) {
-    extern Obj803ED438_Ptmf lbl_803ED078;
+void SysSaveLoad_State1(Obj803ED0F0 *arg0) {
+    extern Obj803ED438_Ptmf SysSaveLoad_State2_pmf;
     s32 flags;
     s32 state = arg0->f4C;
 
@@ -464,13 +464,13 @@ void fn_800D1FEC(Obj803ED0F0 *arg0) {
     case 1:
         if (arg0->f4 & 0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f4 |= 0x80000000;
-            arg0->f34 = lbl_803ED078;
+            arg0->f34 = SysSaveLoad_State2_pmf;
             arg0->f4C = 0;
         }
         return;
     }
 }
-void fn_800D2064(Obj803ED060 *arg0) {
+void SysSaveLoad_State2(Obj803ED060 *arg0) {
     s32 fn_800D63D8(void);
     void fn_800D2E1C(Obj803ED060 *);
     void fn_800D33B8(Obj803ED060 *);
@@ -478,7 +478,7 @@ void fn_800D2064(Obj803ED060 *arg0) {
     void fn_800D3434(Obj803ED060 *);
     void fn_800D35D8(Obj803ED060 *);
     void fn_800D8980(u32, s32, s32);
-    extern Obj803ED438_Ptmf lbl_803ED084;
+    extern Obj803ED438_Ptmf SysSaveLoad_StateTable;
     
     T_fn_800D2064_base *base;
     s32 temp_r5;
@@ -504,20 +504,20 @@ void fn_800D2064(Obj803ED060 *arg0) {
         arg0->f4C = arg0->f4C + 1;
         return;
     case 2:
-        arg0->f34 = lbl_803ED084;
+        arg0->f34 = SysSaveLoad_StateTable;
         arg0->f4C = 0;
         return;
     }
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_800D2174(Obj803ED060 *arg0) {
+void SysSaveLoad_State3(Obj803ED060 *arg0) {
  void fn_800D3E4C(Obj803ED060 *);
  void fn_800D3E9C(Obj803ED060 *);
  void fn_800D3EE8(Obj803ED060 *);
  void fn_800D3F40(Obj803ED060 *);
  void fn_800D3F94(Obj803ED060 *);
- extern s32 lbl_803ED060[3];
+ extern s32 SysSaveLoad_StateLoad_pmf[3];
 
  Obj803ECB10 *obj;
  u32 flags;
@@ -549,12 +549,12 @@ void fn_800D2174(Obj803ED060 *arg0) {
   if(delta!=0){
    if(arg0->f54+delta<0)goto out;
    if(arg0->f54+delta>7)goto out;
-   fn_8000CD34(7,0,0);
+   SysRequestAdvSE(7,0,0);
    if(delta>0)fn_800D3E4C(arg0);else fn_800D3E9C(arg0);
    arg0->f44=8.0f;
    return;
   out:
-   fn_8000CD34(9,0,0);
+   SysRequestAdvSE(9,0,0);
    if(delta>0){fn_800D3E4C(arg0);fn_800D3EE8(arg0);}
    else {fn_800D3E9C(arg0);fn_800D3F40(arg0);}
    arg0->f44=12.0f;
@@ -564,7 +564,7 @@ void fn_800D2174(Obj803ED060 *arg0) {
   if(flags&0x40000000)delta=-1;
   if(flags & 0x80000000ULL)delta+=1;
   if(delta!=0){
-   fn_8000CD34(9,0,0);
+   SysRequestAdvSE(9,0,0);
    if(delta>0)fn_800D3EE8(arg0);else fn_800D3F40(arg0);
    arg0->f44=12.0f;
    return;
@@ -573,16 +573,16 @@ void fn_800D2174(Obj803ED060 *arg0) {
    nz=(arg0->f150[arg0->f58][arg0->f54].f0!=0);
    arg0->f45C=nz;
    if(arg0->f458!=0||nz!=0){
-    fn_8000CD34(1,0,0);
+    SysRequestAdvSE(1,0,0);
     arg0->f4C=0x64;
     return;
    }
-   fn_8000CD34(3,0,0);
+   SysRequestAdvSE(3,0,0);
    arg0->f44=12.0f;
    return;
   }
   if(obj->f54&0x02000000){
-   fn_8000CD34(2,0,0);
+   SysRequestAdvSE(2,0,0);
    fn_800D3F94(arg0);
    arg0->f44=30.0f;
    self->f34=menuStateD2174_5;
@@ -593,14 +593,14 @@ void fn_800D2174(Obj803ED060 *arg0) {
   if(arg0->f458!=0){
    obj=(arg0->f468);
    v=1;
-   fn_800C9F20(obj,arg0->f45C==0?2:v,-1);
+   SysCaution_ReqCmdPrint(obj,arg0->f45C==0?2:v,-1);
   }else{
-   fn_800C9F20(arg0->f468,3,-1);
+   SysCaution_ReqCmdPrint(arg0->f468,3,-1);
   }
   arg0->f4C=arg0->f4C+1;
   return;
  state65:
-  v=fn_800C9FA4(arg0->f468);
+  v=SysCaution_GetResult(arg0->f468);
   if(v==1)goto result1; /* goto ladder: a switch compiles to a different compare sequence */
  if(v==3)goto result3;
  if(v==2)goto result2;
@@ -628,7 +628,7 @@ defaultResult:
   }
   return;
  stateC8:
-  fn_800C9F70((s32)arg0->f468);
+  SysCaution_ReqCmdClose((s32)arg0->f468);
   arg0->f4C=arg0->f4C+1;
   return;
  stateC9:
@@ -642,21 +642,21 @@ defaultResult:
 }
 #pragma global_optimizer reset
 
-void fn_800D25A8(Obj803ED060 *arg0) {
- s32 fn_800C9FA4(void *); s32 fn_8000C308(void); s32 fn_800D62DC(void); s32 fn_800D62E8(void);
- s32 fn_800116AC(); void fn_800C9F20(void *,s32,s32); M2C_UNK fn_800C9F70(s32);
- void fn_800D65AC(void); void fn_800D65FC(s32); void fn_800D63C0(s32);
+void SysSaveLoad_State5(Obj803ED060 *arg0) {
+ s32 SysCaution_GetResult(void *); s32 fn_8000C308(void); s32 fn_800D62DC(void); s32 fn_800D62E8(void);
+ s32 GnkGetBufferHeap(); void SysCaution_ReqCmdPrint(void *,s32,s32); M2C_UNK SysCaution_ReqCmdClose(s32);
+ void fn_800D65AC(void); void fn_800D65FC(s32); void SysSaveLoadManager_McSave(s32);
  void fn_800D2E1C(Obj803ED060 *); void fn_800D3D50(Obj803ED060 *,u32,s32); void fn_800D3AC0(Obj803ED060 *,u32,s32); void fn_800D3D7C(Obj803ED060 *,s32); void fn_800D3BC8(Obj803ED060 *,s32);
  M2C_UNK fn_8001743C(); M2C_UNK fn_800173EC(); M2C_UNK fn_800193F8(); M2C_UNK fn_8001941C(M2C_UNK);
  extern s32 lbl_8056FCE8;
  s32 state=arg0->f4C;
  switch(state) {
  case 0:
- if(arg0->f45C==0) fn_800C9F20(arg0->f468,0,0x43);
- else fn_800C9F20(arg0->f468,0,0x47);
+ if(arg0->f45C==0) SysCaution_ReqCmdPrint(arg0->f468,0,0x43);
+ else SysCaution_ReqCmdPrint(arg0->f468,0,0x47);
  arg0->f4C++; break;
  case 1:
- switch(fn_800C9FA4(arg0->f468)) {
+ switch(SysCaution_GetResult(arg0->f468)) {
  case 1: arg0->f4C=100; break;
  case 2: arg0->f4C=200; break;
  default:
@@ -664,12 +664,12 @@ void fn_800D25A8(Obj803ED060 *arg0) {
  } break;
  case 100:
  if(fn_800D62DC()==0) {
- fn_800C9F70(((s32)arg0->f468));fn_8001743C();lbl_8056FCE8=1;fn_8001941C(1);
+ SysCaution_ReqCmdClose(((s32)arg0->f468));fn_8001743C();lbl_8056FCE8=1;fn_8001941C(1);
  arg0->f4C++;
  } break;
  case 101:
  fn_800D65AC();fn_800D65FC(arg0->f54+arg0->f58*8);
- fn_800D63C0(fn_800116AC()); arg0->f4C++;break;
+ SysSaveLoadManager_McSave(GnkGetBufferHeap()); arg0->f4C++;break;
  case 102:
  if(fn_800D62DC()==0) {
  arg0->f460=fn_800D62E8();
@@ -682,66 +682,66 @@ void fn_800D25A8(Obj803ED060 *arg0) {
  } break;
  case 103:
  if(arg0->f460==0) {
- if(arg0->f45C==0) fn_800C9F20(arg0->f468,0,0x45);
- else fn_800C9F20(arg0->f468,0,0x49);
+ if(arg0->f45C==0) SysCaution_ReqCmdPrint(arg0->f468,0,0x45);
+ else SysCaution_ReqCmdPrint(arg0->f468,0,0x49);
  } else {
- if(arg0->f45C==0) fn_800C9F20(arg0->f468,0,0x46);
- else fn_800C9F20(arg0->f468,0,0x4A);
+ if(arg0->f45C==0) SysCaution_ReqCmdPrint(arg0->f468,0,0x46);
+ else SysCaution_ReqCmdPrint(arg0->f468,0,0x4A);
  }
  arg0->f4C++;break;
  case 104:
- if(fn_800C9FA4(arg0->f468)==1) arg0->f4C=200;
+ if(SysCaution_GetResult(arg0->f468)==1) arg0->f4C=200;
  break;
  case 200:
- fn_800C9F70(((s32)arg0->f468)); arg0->f4C++;break;
+ SysCaution_ReqCmdClose(((s32)arg0->f468)); arg0->f4C++;break;
  case 201:
  if(!(arg0->f468->f4&0x80000000)) arg0->f4C=state+1;
  break;
  case 202:
  if(arg0->f460==0) {
- arg0->f34=lbl_803ED0D8; arg0->f4C=0;
+ arg0->f34=SysSaveLoad_State3_pmf; arg0->f4C=0;
  } else {
- arg0->f34=lbl_803ED0E4; arg0->f4C=0;
+ arg0->f34=SysSaveLoad_State3_pmf2; arg0->f4C=0;
  } break;
  }
 }
 
 void fn_800D6630(s32 arg0);
-void fn_800D28EC(Obj803ED0F0 *arg0) {
+void SysSaveLoad_State6(Obj803ED0F0 *arg0) {
     switch (arg0->f4C) {
     case 0:
         fn_800D6630(arg0->f54 + arg0->f58 * 8);
         arg0->f4C++;
         break;
     case 1:
-        fn_800C9F70(((s32)arg0->f468));
+        SysCaution_ReqCmdClose(((s32)arg0->f468));
         arg0->f4C++;
         break;
     case 2:
         if (!(arg0->f468->f4 & 0x80000000)) {
             arg0->f4 |= 0x08000000;
-            arg0->f34 = *(Obj803ED438_Ptmf *)lbl_803ED0F0;
+            arg0->f34 = *(Obj803ED438_Ptmf *)SysSaveLoad_State1_pmf2;
             arg0->f4C = 0;
         }
         break;
     }
 }
 
-void fn_800D29B0(Obj803ED060 *arg0) {
-    s32 fn_800C9FA4(void *);
+void SysSaveLoad_State7(Obj803ED060 *arg0) {
+    s32 SysCaution_GetResult(void *);
     s32 fn_8000C308(void);
     s32 fn_800D62DC(void);
     s32 fn_800D62E8(void);
-    s32 fn_800116AC();
-    void fn_800C9F20(void *, s32, s32);
-    M2C_UNK fn_800C9F70(s32);
+    s32 GnkGetBufferHeap();
+    void SysCaution_ReqCmdPrint(void *, s32, s32);
+    M2C_UNK SysCaution_ReqCmdClose(s32);
     void fn_800D6664(s32);
     void fn_800D2E1C(Obj803ED060 *);
     void fn_800D3D50(Obj803ED060 *, u32, s32);
     void fn_800D3AC0(Obj803ED060 *, u32, s32);
     void fn_800D3D7C(Obj803ED060 *, s32);
     void fn_800D3BC8(Obj803ED060 *, s32);
-    void fn_800D63C0(s32);
+    void SysSaveLoadManager_McSave(s32);
 
     s32 temp_r5;
     s32 temp_r3;
@@ -749,11 +749,11 @@ void fn_800D29B0(Obj803ED060 *arg0) {
     temp_r5 = arg0->f4C;
     switch (temp_r5) {
     case 0:
-        fn_800C9F20(arg0->f468, 0, 0x18);
+        SysCaution_ReqCmdPrint(arg0->f468, 0, 0x18);
         arg0->f4C = arg0->f4C + 1;
         break;
     case 1:
-        switch (fn_800C9FA4(arg0->f468)) {
+        switch (SysCaution_GetResult(arg0->f468)) {
         case 1:
             arg0->f4C = 0x64;
             break;
@@ -771,8 +771,8 @@ void fn_800D29B0(Obj803ED060 *arg0) {
     case 0x64:
         if (fn_800D62DC() == 0) {
             fn_800D6664(arg0->f54 + arg0->f58 * 8);
-            fn_800D63C0(fn_800116AC());
-            fn_800C9F70(((s32)arg0->f468));
+            SysSaveLoadManager_McSave(GnkGetBufferHeap());
+            SysCaution_ReqCmdClose(((s32)arg0->f468));
             arg0->f4C = arg0->f4C + 1;
         }
         break;
@@ -792,19 +792,19 @@ void fn_800D29B0(Obj803ED060 *arg0) {
         break;
     case 0x66:
         if (arg0->f460 == 0) {
-            fn_800C9F20(arg0->f468, 0, 0x1A);
+            SysCaution_ReqCmdPrint(arg0->f468, 0, 0x1A);
         } else {
-            fn_800C9F20(arg0->f468, 0, 0x1B);
+            SysCaution_ReqCmdPrint(arg0->f468, 0, 0x1B);
         }
         arg0->f4C = arg0->f4C + 1;
         break;
     case 0x67:
-        if (fn_800C9FA4(arg0->f468) == 1) {
+        if (SysCaution_GetResult(arg0->f468) == 1) {
             arg0->f4C = 0xC8;
         }
         break;
     case 0xC8:
-        fn_800C9F70(((s32)arg0->f468));
+        SysCaution_ReqCmdClose(((s32)arg0->f468));
         arg0->f4C = arg0->f4C + 1;
         break;
     case 0xC9:
@@ -814,18 +814,18 @@ void fn_800D29B0(Obj803ED060 *arg0) {
         break;
     case 0xCA:
         if (arg0->f460 == 0) {
-            arg0->f34 = lbl_803ED0FC;
+            arg0->f34 = SysSaveLoad_State3_pmf3;
             arg0->f4C = 0;
         } else {
-            arg0->f34 = lbl_803ED108;
+            arg0->f34 = SysSaveLoad_State3_pmf4;
             arg0->f4C = 0;
         }
         break;
     }
 }
 
-void fn_800D2C44(Obj803ED060 *arg0) {
-    M2C_UNK fn_8000B2C0(s32, s32);
+void SysSaveLoad_State4(Obj803ED060 *arg0) {
+    M2C_UNK SysDiamantePlayer_DeletePlayer(s32, s32);
 
     TaskFlags *flags;
     u32 i;
@@ -837,7 +837,7 @@ void fn_800D2C44(Obj803ED060 *arg0) {
         flags->b0 = 0;
         flags->b3 = 0;
         for (i = 0; i < 8; i++) {
-            fn_8000B2C0(arg0->f64, i + 1);
+            SysDiamantePlayer_DeletePlayer(arg0->f64, i + 1);
         }
         fn_800D2D08(arg0);
         next = arg0->f4C + 1;
@@ -845,8 +845,8 @@ void fn_800D2C44(Obj803ED060 *arg0) {
         arg0->f4C = next;
         break;
     case 1:
-        fn_8000B2C0(arg0->f64, -1);
-        arg0->f34 = lbl_803ED114;
+        SysDiamantePlayer_DeletePlayer(arg0->f64, -1);
+        arg0->f34 = SysSaveLoad_State1_pmf3;
         arg0->f4C = 0;
         break;
     }
@@ -1020,7 +1020,7 @@ fn_8001B8D0(*base,1,207,10);
 void fn_800D33B8(Obj803ED060 *arg0) {
     s32 temp;
 
-    temp = fn_8000B214(arg0->f64, 0);
+    temp = SysDiamantePlayer_CreatePlayer(arg0->f64, 0);
     arg0->f6C = temp;
     fn_8001B8D0(temp, 0x13, 0, arg0->f58 + 1);
     fn_8001B8D0(arg0->f6C, 0xA, 0, 6);
@@ -1029,10 +1029,10 @@ void fn_800D33B8(Obj803ED060 *arg0) {
 
 
 void fn_800D3434(Obj803ED060 *arg0) {
-    struct VMotion *fn_8000B3AC(s32,s32);
-    M2C_UNK fn_8039E28C(void *);
-    M2C_UNK fn_8039E270(u32, u32);
-    M2C_UNK fn_8039E338(void*,void*,void*);
+    struct VMotion *SysDiamantePlayer_NewPlayer(s32,s32);
+    M2C_UNK IzMtx_Identity(void *);
+    M2C_UNK IzMtx_Copy(u32, u32);
+    M2C_UNK IzMtx_CopyTranslate(void*,void*,void*);
     void fn_800D2ECC(Obj803ED060 *,s32,u32);
 
     f32 matrix[12];
@@ -1046,17 +1046,17 @@ void fn_800D3434(Obj803ED060 *arg0) {
     rowptr=(u8*)arg0;
     for(row=0;row<6;row++,rowptr+=32) {
         x=0.0f; y=x;
-        fn_8039E28C(matrix);
+        IzMtx_Identity(matrix);
         slot=(T_fn_800D3968_slot *)rowptr;
         for(col=0;col<8;col++,slot = (T_fn_800D3968_slot *)(slot->f4)) {
-            VMotion *obj=fn_8000B3AC(arg0->f64,1);
+            VMotion *obj=SysDiamantePlayer_NewPlayer(arg0->f64,1);
             slot->f90=obj;
-            fn_8039E270((unsigned long)obj->f10, (unsigned long)matrix);
+            IzMtx_Copy((unsigned long)obj->f10, (unsigned long)matrix);
             x-=dx; y-=dy;
-            fn_8039E28C(matrix);
+            IzMtx_Identity(matrix);
             pos.bits[0]=0; pos.bits[1]=0; pos.bits[2]=0; pos.bits[3]=0;
             pos.x=x; pos.y=y; pos.z=zero;
-            fn_8039E338(matrix,matrix,&pos);
+            IzMtx_CopyTranslate(matrix,matrix,&pos);
             if(row==((u32)arg0->f58)) {
                 MotionCall03((VMotion *)(slot->f90),-1,1);
                 fn_800D2ECC(arg0,row,col);
@@ -1066,7 +1066,7 @@ void fn_800D3434(Obj803ED060 *arg0) {
     }
 }
 
-M2C_UNK fn_8039E338(void*,void*,void*);
+M2C_UNK IzMtx_CopyTranslate(void*,void*,void*);
 void fn_800D35D8(Obj803ED060 *arg0) {
     
     f32 matrix[12];
@@ -1074,22 +1074,22 @@ void fn_800D35D8(Obj803ED060 *arg0) {
     f32 x=0.0f, y=x;
     Obj803ED060 *p;
     s32 i;
-    ((M2C_UNK (*)(void*))fn_8039E28C)(matrix);
+    ((M2C_UNK (*)(void*))IzMtx_Identity)(matrix);
     p=arg0;
     for(i=0;i<8;i++,p = (Obj803ED060 *)&p->f4) {
-        s32 child=(s32)fn_8000B3AC(arg0->f64,2);
+        s32 child=(s32)SysDiamantePlayer_NewPlayer(arg0->f64,2);
         p->f70=child;
         fn_8001B480(child,12,1,6);
-        ((M2C_UNK (*)(s32,s32))fn_8039E270)(p->f70+0x10,(s32)matrix);
+        ((M2C_UNK (*)(s32,s32))IzMtx_Copy)(p->f70+0x10,(s32)matrix);
         x-=2.0f;
         y-=11.0f;
-        ((M2C_UNK (*)(void*))fn_8039E28C)(matrix);
+        ((M2C_UNK (*)(void*))IzMtx_Identity)(matrix);
         position.bits[0]=0;
         position.bits[1]=0;
         position.bits[2]=0;
         position.bits[3]=0;
         position.x=x; position.y=y; position.z=0.0f;
-        fn_8039E338(matrix,matrix,&position);
+        IzMtx_CopyTranslate(matrix,matrix,&position);
     }
     ((VMotion *)arg0->f70_a[arg0->f54])->v03(13,1);
     fn_8001B480(arg0->f70_a[arg0->f54],12,1,0);
@@ -1100,10 +1100,10 @@ void fn_800D35D8(Obj803ED060 *arg0) {
 void fn_800D3784(Obj803ED060 *arg0) {
     VMotion *temp_r3;
 
-    temp_r3 = fn_8000B3AC(arg0->f64, 3);
+    temp_r3 = SysDiamantePlayer_NewPlayer(arg0->f64, 3);
     arg0->f450 = (s32)temp_r3;
     temp_r3->v06(-1);
-    temp_r3 = fn_8000B3AC(arg0->f64, 3);
+    temp_r3 = SysDiamantePlayer_NewPlayer(arg0->f64, 3);
     arg0->f454 = (s32)temp_r3;
     temp_r3->v06(-1);
     ((VMotion *)arg0->f450_a[arg0->f5C])->v03(-1, 1);
@@ -1325,22 +1325,22 @@ arg0->f5C=(arg0->f5C+1)%2;
 child=(D3F94Obj *)((void *)arg0->f450_a[arg0->f5C]);
 child->s8(-1);
 }
-void fn_800D4190(void *arg0) {
-    M2C_UNK fn_800D1E4C(void *arg0);
-    fn_800D1E4C(arg0);
+void SysSaveLoad_Phase3Pre(void *arg0) {
+    M2C_UNK SysSaveLoad_Draw(void *arg0);
+    SysSaveLoad_Draw(arg0);
 }
 
-void fn_800D4194(Obj800D1D80 *arg0, void *arg1) {
+void SysSaveLoad_Phase2Pre(Obj800D1D80 *arg0, void *arg1) {
     void fn_800D1D80(Obj800D1D80 *, f32);
     M2C_UNK fn_800D7EF0(void *, void *, f32);
-    M2C_UNK fn_800D7F0C(void *);
+    M2C_UNK SysTaskBase_RunState(void *);
     extern T_lbl_8043B210 lbl_8043B210;
     f32 value;
     u32 count;
     count = lbl_8043B210.f0;
     value = (f32)count * lbl_8043B210.f44;
     fn_800D7EF0(arg0, arg1, value);
-    fn_800D7F0C(arg0);
+    SysTaskBase_RunState(arg0);
     count = lbl_8043B210.f0;
     value = (f32)count * lbl_8043B210.f44;
     fn_800D1D80(arg0, value);
@@ -1350,7 +1350,7 @@ s32 fn_800D62DC(void);
 
 s32 fn_800D62E8(void);
 
-void fn_800D63C0(s32 arg0);
+void SysSaveLoadManager_McSave(s32 arg0);
 
 s32 fn_800D63D8(void);
 
@@ -1364,7 +1364,7 @@ void fn_800D6664(s32 arg0);
 
 M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0);
 
-M2C_UNK fn_800D7F0C(void *ptr);
+M2C_UNK SysTaskBase_RunState(void *ptr);
 
 u32 fn_800D9CD8(u32 arg0);
 
@@ -1375,27 +1375,27 @@ M2C_UNK fn_8001941C(s32);
 s32 fn_800193F8();
 
 /* .data 803ED0D8-803ED158 */
-void fn_800074F8();
+void IzTask_Kill();
 void fn_8000C3FC();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC74();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-Obj803ED438_Ptmf lbl_803ED0D8 = { 0, -1, (s32)fn_800D2174 };
-Obj803ED438_Ptmf lbl_803ED0E4 = { 0, -1, (s32)fn_800D2174 };
-s32 lbl_803ED0F0[3] = {
-    0, 0xFFFFFFFF, (s32)&fn_800D1FEC
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Post();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+Obj803ED438_Ptmf SysSaveLoad_State3_pmf = { 0, -1, (s32)SysSaveLoad_State3 };
+Obj803ED438_Ptmf SysSaveLoad_State3_pmf2 = { 0, -1, (s32)SysSaveLoad_State3 };
+s32 SysSaveLoad_State1_pmf2[3] = {
+    0, 0xFFFFFFFF, (s32)&SysSaveLoad_State1
 };
-Obj803ED438_Ptmf lbl_803ED0FC = { 0, -1, (s32)fn_800D2174 };
-Obj803ED438_Ptmf lbl_803ED108 = { 0, -1, (s32)fn_800D2174 };
-Obj803ED438_Ptmf lbl_803ED114 = { 0, -1, (s32)fn_800D1FEC };
-void *lbl_803ED120[14] = {
-    0, 0, &fn_800D1CE0, &fn_800C9FE4,
-    &fn_803ABC64, &fn_800D4194, &fn_803ABC6C, &fn_800D4190,
-    &fn_803ABC74, &fn_8000C3FC, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+Obj803ED438_Ptmf SysSaveLoad_State3_pmf3 = { 0, -1, (s32)SysSaveLoad_State3 };
+Obj803ED438_Ptmf SysSaveLoad_State3_pmf4 = { 0, -1, (s32)SysSaveLoad_State3 };
+Obj803ED438_Ptmf SysSaveLoad_State1_pmf3 = { 0, -1, (s32)SysSaveLoad_State1 };
+void *SysSaveLoad_vtbl[14] = {
+    0, 0, &SysSaveLoad_dtor, &SysTaskBase_Phase1Pre,
+    &IzTask_Phase1Post, &SysSaveLoad_Phase2Pre, &IzTask_Phase2Post, &SysSaveLoad_Phase3Pre,
+    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 
 /* .rodata 803B9FB0-803BA020 */

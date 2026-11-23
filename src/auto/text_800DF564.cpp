@@ -5,7 +5,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803EDB08: vtable lbl_803EDB08 (auto/text_800DF564.c); ctor/dtor fn_800DF564, fn_800DF618; alloc size 0x50; base Obj803DFE00 */
+/* SysBlackout: vtable SysBlackout_vtbl (auto/text_800DF564.c); ctor/dtor SysBlackout_ctor, SysBlackout_dtor; alloc size 0x50; base Obj803DFE00 */
 #define Obj803EDB08_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -15,24 +15,24 @@ extern "C" {
     s32 f44; \
     s32 f48; \
     struct Obj803DFCB0 *f4C;
-typedef struct Obj803EDB08 { Obj803EDB08_MEMBERS } Obj803EDB08;
+typedef struct SysBlackout { Obj803EDB08_MEMBERS } SysBlackout;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803DFCB0 Obj803DFCB0;
-#include "cls/Obj80439668.h"
+#include "cls/IzPadClient.h"
 extern const char lbl_803BA678[];
 
 extern u8 lbl_803B9758[];
 
-extern void *lbl_803EDB08[];
+extern void *SysBlackout_vtbl[];
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
-s32 fn_8000B214(s32, s32);
+s32 SysDiamantePlayer_CreatePlayer(s32, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -40,47 +40,47 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-void *fn_8000D760(s32);
-void *fn_8001480C(void *,s32);
+void *GnkNew(s32);
+void *GnkPadClient_ctor(void *,s32);
 
-void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
+void *SysDiamantePlayer_ctor(void *,void *,s32,const char *,const char *,s32);
 
-extern u8 lbl_803EC7C0[];
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
 extern const char lbl_803B9A80[];
 
-M2C_UNK fn_8000B2C0(s32, s32);
+M2C_UNK SysDiamantePlayer_DeletePlayer(s32, s32);
 
-void *fn_8037A0D0(void *, const char *, s32, s32);
-s32 fn_8037A394(void *);
-void fn_8037A3D8(void *);
-void fn_8037A3FC(void *, s32, s32, s32);
-s32 fn_8037A468(void *);
+void *IzFile_ctor(void *, const char *, s32, s32);
+s32 IzFile_IsError(void *);
+void IzFile_Open(void *);
+void IzFile_Read(void *, s32, s32, s32);
+s32 IzFile_GetSize(void *);
 
 s32 fn_8001941C(s32);
 
-void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_800177E8(void *, s32);
-    void *fn_8000D760(s32);
-    void *fn_8001480C(void *, s32);
+void *SysBlackout_ctor(SysBlackout *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    void *GnkNew(s32);
+    void *GnkPadClient_ctor(void *, s32);
 
     Obj803DFCB0 *temp_r3;
     Obj803DFCB0 *var_r6;
     Obj803DFCB0 *zero;
     struct { u32 hi : 1; u32 rest : 31; } flags;
 
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = ((M2C_UNK *)lbl_803EDB08);
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = ((M2C_UNK *)SysBlackout_vtbl);
     arg0->f34 = 0;
     arg0->f38 = 0;
-    temp_r3 = (Obj803DFCB0 *)(fn_8000D760(0x218));
+    temp_r3 = (Obj803DFCB0 *)(GnkNew(0x218));
     var_r6 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r6 = (Obj803DFCB0 *)(fn_8001480C(temp_r3, 0));
+        var_r6 = (Obj803DFCB0 *)(GnkPadClient_ctor(temp_r3, 0));
     }
     zero = 0;
     arg0->f3C = (T800DF6A4_e *)var_r6;
@@ -97,17 +97,17 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma push
-void *fn_800DF618(Obj803EDB08 *arg0, s32 arg1) {
+void *SysBlackout_dtor(SysBlackout *arg0, s32 arg1) {
     
     Obj803DFE00V *temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = (Obj803DFE00V *)arg0->f3C;
-        arg0->f10 = ((M2C_UNK *)lbl_803EDB08);
+        arg0->f10 = ((M2C_UNK *)SysBlackout_vtbl);
         delete temp_r0;
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -120,11 +120,11 @@ typedef struct T800DF6A4_e {
     u8 p0[0x54];
     s32 f54;
 } T800DF6A4_e;
-void fn_800DF6A4(Obj803EDB08 *arg0) {
- M2C_UNK fn_80011D50(s32,s32,s32); M2C_UNK fn_8001941C(M2C_UNK);
- void *fn_8001787C(s32); void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
- s32 fn_80011D9C(void); M2C_UNK fn_80011D88(s32); s32 fn_8000B214(s32,s32);
- M2C_UNK fn_80011DC0(s32,f32); s32 fn_80011DA4(void); M2C_UNK fn_8000B2C0(s32,s32); M2C_UNK fn_80011D80(void);
+void SysBlackout_Phase2Pre(SysBlackout *arg0) {
+ M2C_UNK GnkMsPlayMovie(s32,s32,s32); M2C_UNK fn_8001941C(M2C_UNK);
+ void *GnkTask_New(s32); void *SysDiamantePlayer_ctor(void *,void *,s32,const char *,const char *,s32);
+ s32 fn_80011D9C(void); M2C_UNK fn_80011D88(s32); s32 SysDiamantePlayer_CreatePlayer(s32,s32);
+ M2C_UNK fn_80011DC0(s32,f32); s32 fn_80011DA4(void); M2C_UNK SysDiamantePlayer_DeletePlayer(s32,s32); M2C_UNK GnkMsStopMovie(void);
  
  void *p; u32 inputFlags; u32 inputMask; u32 flags; u32 startFlags;
  switch(arg0->f34) {
@@ -136,11 +136,11 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  arg0->f38=0;
  case 1:
  if(++arg0->f38<10) break;
- if(arg0->f40) fn_80011D50(arg0->f44,1,0);
- else fn_80011D50(arg0->f48,1,0);
+ if(arg0->f40) GnkMsPlayMovie(arg0->f44,1,0);
+ else GnkMsPlayMovie(arg0->f48,1,0);
  fn_8001941C(1);
  if(!((void *)arg0->f4C)) {
- p=fn_8001787C(0x80); if(p) p=fn_8000A7C0(p,arg0,0,lbl_803BA678,lbl_803BA678+13,3);
+ p=GnkTask_New(0x80); if(p) p=SysDiamantePlayer_ctor(p,arg0,0,lbl_803BA678,lbl_803BA678+13,3);
  arg0->f4C= (Obj803DFCB0 *)(s32)(p);
  }
  arg0->f34=2; arg0->f38=0;
@@ -161,16 +161,16 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  inputMask=0x41000;
  if(!(inputFlags&inputMask)) goto normal;
  cancel: {
- fn_8000B214((s32)arg0->f4C,0); fn_80011DC0(-960,1.5f);
+ SysDiamantePlayer_CreatePlayer((s32)arg0->f4C,0); fn_80011DC0(-960,1.5f);
  arg0->f38=12; arg0->f34=5;
  } break;
  normal: if(fn_80011DA4()) arg0->f34=6;
  break;
  case 5:
  if(--arg0->f38>0) break;
- fn_8000B2C0((s32)arg0->f4C,0); arg0->f34=6;
+ SysDiamantePlayer_DeletePlayer((s32)arg0->f4C,0); arg0->f34=6;
  case 6:
- fn_80011D80(); arg0->f34=7;
+ GnkMsStopMovie(); arg0->f34=7;
  case 7:
  flags=arg0->f4;
  arg0->f34=0;
@@ -179,17 +179,17 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  }
 }
 
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_803EDB08[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800DF618, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800DF6A4, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SysBlackout_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)SysBlackout_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SysBlackout_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
 /* .rodata 803BA678-803BA698 */
 extern const char lbl_803BA678[32] = "def+IF/TITLE\0" "blackout.dia";

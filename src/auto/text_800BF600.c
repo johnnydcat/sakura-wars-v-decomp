@@ -1,6 +1,6 @@
 /* Functions from 0x800BF600 to 0x800BFEDC, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EC888.h"
+#include "cls/GnuWipe.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
@@ -17,11 +17,11 @@ struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
     s32 f5AC;
 struct T_fn_800BFCB8_p { T_fn_800BFCB8_p_MEMBERS };
 extern const char lbl_803B9770[];
-extern void *lbl_803EC8D0[];
+extern void *GnuWipeCircle_vtbl[];
 
-f32 fn_8039DF20(f32);
+f32 IzFSqrt(f32);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
@@ -30,9 +30,9 @@ extern T_lbl_8043B210 lbl_8043B210;
 
 
 
-M2C_UNK fn_8000D82C(s32);
+M2C_UNK GnkDeleteArray(s32);
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
 M2C_UNK fn_800179FC(s32, void *, ...);
 
@@ -43,7 +43,7 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
 
 typedef struct VoiceEntry18 {
@@ -52,35 +52,35 @@ typedef struct VoiceEntry18 {
 } VoiceEntry18;
 
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
-M2C_UNK fn_800BF1D8(void *, s32);
+M2C_UNK GnuWipe_dtor(void *, s32);
 
-M2C_UNK fn_800BF080(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+M2C_UNK GnuWipe_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 extern u8 lbl_803B9758[];
-void fn_800BF260(void *arg0);
+void GnuWipe_Phase2Pre(void *arg0);
 
-void fn_800BF2AC(void *arg0);
+void GnuWipe_Phase3Pre(void *arg0);
 
 u8 lbl_803B9758[];
 
-M2C_UNK fn_800BF56C(void *arg0);
+M2C_UNK GnuWipe_NextState(void *arg0);
 
 u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3);
 
 const f32 lbl_80571EE0[1] = {0.5f};
-void *fn_800BF600(Obj803EC8D0 *arg0) {
-    M2C_UNK fn_800BF080();
-    f32 fn_8039DF20(f32);
+void *GnuWipeCircle_ctor(GnuWipeCircle *arg0) {
+    M2C_UNK GnuWipe_ctor();
+    f32 IzFSqrt(f32);
 
     f32 len;
     f32 dy;
     f32 k;
     f32 dx;
     f32 x;
-    fn_800BF080(arg0);
-    arg0->f10 = lbl_803EC8D0;
+    GnuWipe_ctor(arg0);
+    arg0->f10 = GnuWipeCircle_vtbl;
     dx = arg0->f44 - arg0->f3C;
     dy = arg0->f48 - arg0->f40;
     k = lbl_80571EE0[0];
@@ -88,7 +88,7 @@ void *fn_800BF600(Obj803EC8D0 *arg0) {
     dy *= k;
     arg0->f74 = x;
     arg0->f78 = dy;
-    len = fn_8039DF20(x * x + dy * dy) / 30.0f;
+    len = IzFSqrt(x * x + dy * dy) / 30.0f;
     arg0->f80 = 1;
     arg0->f84 = 0;
     arg0->f90 = 0.0f;
@@ -98,29 +98,29 @@ void *fn_800BF600(Obj803EC8D0 *arg0) {
     return arg0;
 }
 
-void *fn_800BF6A0(Obj803EC8D0 *arg0, s32 arg1) {
+void *GnuWipeCircle_dtor(GnuWipeCircle *arg0, s32 arg1) {
 
-    M2C_UNK fn_8000D82C(s32);
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_800BF1D8(void *, s32);
+    M2C_UNK GnkDeleteArray(s32);
+    M2C_UNK GnkTask_Delete(void *);
+    M2C_UNK GnuWipe_dtor(void *, s32);
     s32 temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = (s32)arg0->f8C;
-        arg0->f10 = lbl_803EC8D0;
+        arg0->f10 = GnuWipeCircle_vtbl;
         if (temp_r0 != 0) {
-            fn_8000D82C(temp_r0);
+            GnkDeleteArray(temp_r0);
             arg0->f8C = 0;
         }
-        fn_800BF1D8(arg0, 0);
+        GnuWipe_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800BF724(Obj803EC8D0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
+void GnuWipeCircle_SetParam(GnuWipeCircle *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     f64 d = farg2;
 
     arg0->f74 = farg0;
@@ -135,15 +135,15 @@ void fn_800BF724(Obj803EC8D0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f3
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_800BF750(void *arg0) {
- s32 fn_8000D7B8(s32);
+void GnuWipeCircle_Prepare(void *arg0) {
+ s32 GnkNewArray(s32);
  M2C_UNK fn_800179FC(s32,void *,...);
- M2C_UNK fn_800BF56C(void *);
- f32 fn_8039DF20(f32);
- f32 fn_8039DFA8(s32);
- f32 fn_8039DFF4(s32);
+ M2C_UNK GnuWipe_NextState(void *);
+ f32 IzFSqrt(f32);
+ f32 IzSinIdx(s32);
+ f32 IzCosIdx(s32);
 
- Obj803EC8D0 *self=arg0;
+ GnuWipeCircle *self=arg0;
  s32 accum;
  f32 *tp;
  s32 angle,k;
@@ -159,18 +159,18 @@ s32 next;
  if(dx<w*lbl_80571EE0[0])dx=w-dx;
  h=self->f48;dy=self->f78;
  if(dy<h*lbl_80571EE0[0])dy=h-dy;
- radius=fn_8039DF20(dx*dx+dy*dy);
+ radius=IzFSqrt(dx*dx+dy*dy);
  tp=&trig[0][0];k=0;accum=0;
  for(;k<30;k++,accum+=0x10000,tp+=2){
  angle=accum/29;
- tp[0]=fn_8039DFF4(angle);
- tp[1]=fn_8039DFA8(angle);
+ tp[0]=IzCosIdx(angle);
+ tp[1]=IzSinIdx(angle);
  }
  if(self->f7C<radius)self->f88=(s32)(radius/self->f7C);
  else self->f88=1;
- self->f8C= (void *)(fn_8000D7B8(self->f88*0x5b0));
+ self->f8C= (void *)(GnkNewArray(self->f88*0x5b0));
  if(!self->f8C){
- fn_800179FC((s32)self,(void *)lbl_803B9770);fn_800BF56C(self);return;
+ fn_800179FC((s32)self,(void *)lbl_803B9770);GnuWipe_NextState(self);return;
  }
  for(i=0,offset=0;i<self->f88;i++,offset+=0x5b0){
  inner=self->f7C*(f32)i;
@@ -204,7 +204,7 @@ s32 next;
  ((T_fn_800BFCB8_p *)(self->f8C+offset))->f5A8=255;
  ((T_fn_800BFCB8_p *)(self->f8C+offset))->f5AC=255;
  }
- fn_800BF56C(self);
+ GnuWipe_NextState(self);
 }
 #pragma global_optimizer reset
 
@@ -219,18 +219,18 @@ typedef struct T800BFA74_e {
     s32 f5A0;
     s32 f5A4;
 } T800BFA74_e;
-void fn_800BFA74(Obj803EC8D0 *arg0) {
+void GnuWipeCircle_Update(GnuWipeCircle *arg0) {
 u32 __cvt_fp2unsigned(f32);
-f32 fn_80381588(s32);
+f32 IzUtoF(s32);
 s32 a,b,offset,done,i;
 f32 x,y,denom;
 done=0; i=0; offset=0;
 arg0->f90=arg0->f60*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44)+arg0->f90;
 while(i<arg0->f88) {
-denom=fn_80381588(arg0->f80);
-x=1.0f-(arg0->f90-fn_80381588(i))/denom;
-denom=fn_80381588(arg0->f80);
-y=1.0f-(arg0->f90-fn_80381588(i+1))/denom;
+denom=IzUtoF(arg0->f80);
+x=1.0f-(arg0->f90-IzUtoF(i))/denom;
+denom=IzUtoF(arg0->f80);
+y=1.0f-(arg0->f90-IzUtoF(i+1))/denom;
 if(x<=0.0f && y<=0.0f) done++;
 if(x<0.0f) x=0.0f;
 if(1.0f<x) x=1.0f;
@@ -247,14 +247,14 @@ if(arg0->f84==0) {
 }
 offset+=0x5B0; i++;
 }
-if(arg0->f88==done) fn_800BF56C(arg0);
+if(arg0->f88==done) GnuWipe_NextState(arg0);
 }
 
-void fn_800BFCB8(Obj803EC8D0 *arg0) {
-M2C_UNK fn_8036E2B0();
-M2C_UNK fn_8036E3A4();
+void GnuWipeCircle_Draw(GnuWipeCircle *arg0) {
+M2C_UNK HyPrim_Begin();
+M2C_UNK HyPrim_End();
 M2C_UNK fn_8036E4CC(s32,u32);
-M2C_UNK fn_8036E564(s32);
+M2C_UNK HyPrim_SetTexture(s32);
 M2C_UNK fn_8036E6F8(s32,s32,s32);
 s32 offset;
 s32 i;
@@ -262,9 +262,9 @@ VoiceEntry18 *base;
 s32 n;
 u32 a,b;
 T_fn_800BFCB8_p *p;
-fn_8036E2B0();
+HyPrim_Begin();
 fn_8036E4CC(3,1);
-fn_8036E564(arg0->f34);
+HyPrim_SetTexture(arg0->f34);
 for(i=0,offset=0;i<arg0->f88;offset+=0x5B0,i++){
 p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
 a=fn_800BF5A0(arg0,p->f5A8,p->f5A0,255);
@@ -283,25 +283,25 @@ base[(n<<1)+1].field14=(b<<24)|(base[(n<<1)+1].field14&0xFFFFFF);
 fn_8036E6F8((s32)arg0->f8C+offset,0x3C,0x3C);
 }
 }
-fn_8036E3A4();
+HyPrim_End();
 }
 
 /* .data 803EC8D0-803EC918 */
-void fn_800074F8();
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void *lbl_803EC8D0[18] = {
-    0, 0, &fn_800BF6A0, &fn_803ABC60,
-    &fn_803ABC64, &fn_800BF260, &fn_803ABC6C, &fn_800BF2AC,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_800BF750, &fn_800BFA74,
-    &fn_800BFCB8, 0
+void IzTask_Kill();
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void *GnuWipeCircle_vtbl[18] = {
+    0, 0, &GnuWipeCircle_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &GnuWipe_Phase2Pre, &IzTask_Phase2Post, &GnuWipe_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &GnuWipeCircle_Prepare, &GnuWipeCircle_Update,
+    &GnuWipeCircle_Draw, 0
 };
 
 /* .rodata 803B9770-803B9788 */

@@ -101,7 +101,7 @@ struct T_lbl_8056E020 { T_lbl_8056E020_MEMBERS };
 struct T_lbl_8056E4A0 { T_lbl_8056E4A0_MEMBERS };
 /* T_lbl_8056DC08: the light/plane state of fn_8038C7A8 (0x38 bytes) */
 typedef struct T_lbl_8056DC08 {
-    f32 f0[4]; /* plane (fn_8039E528) */
+    f32 f0[4]; /* plane (IzMtx_GetTrans) */
     f32 f10[3]; /* normalised direction */
     f32 f1C; /* its length */
     f32 f20; /* scale */
@@ -315,8 +315,8 @@ void GXInitLightDir(void *,f32,f32,f32);
 void GXInitLightAttn(void *,f32,f32,f32,f32,f32,f32);
 void GXInitLightDistAttn(void *,s32,f32,f32);
 void GXLoadLightObjImm(void *,u32);
-f32 fn_8039DF20(f32);
-M2C_UNK fn_803A1100(f32 *,f32 *);
+f32 IzFSqrt(f32);
+M2C_UNK IzVec_Normalize(f32 *,f32 *);
 
 typedef struct { f32 x, y, z, w; } V4M;
 /* lbl_8056E558: the render/light settings block (0x60 bytes, defined in auto/text_803926FC.c's file) */
@@ -333,14 +333,14 @@ struct T_lbl_8056E558 {
     V4M f50;
 };
 
-void fn_803A1240(f32 *, const f32 *, const f32 *);
-void fn_803A12B0(f32 *, const f32 *, f32);
-void fn_803A11D0(f32 *, const f32 *, const f32 *);
-static inline V4M V4M_Sub(const void *a, const void *b) { V4M r; fn_803A1240(&r.x, a, b); return r; }
-static inline V4M V4M_Scale(const void *a, f32 s) { V4M r; fn_803A12B0(&r.x, a, s); return r; }
-static inline V4M V4M_Add(const void *a, const void *b) { V4M r; fn_803A11D0(&r.x, a, b); return r; }
-static inline V4M V4M_ScaleV(V4M a, f32 s) { V4M r; fn_803A12B0(&r.x, &a.x, s); return r; }
-static inline V4M V4M_AddV(V4M a, const void *b) { V4M r; fn_803A11D0(&r.x, &a.x, b); return r; }
+void IzVec_Sub(f32 *, const f32 *, const f32 *);
+void IzVec_Scale(f32 *, const f32 *, f32);
+void IzVec_Add(f32 *, const f32 *, const f32 *);
+static inline V4M V4M_Sub(const void *a, const void *b) { V4M r; IzVec_Sub(&r.x, a, b); return r; }
+static inline V4M V4M_Scale(const void *a, f32 s) { V4M r; IzVec_Scale(&r.x, a, s); return r; }
+static inline V4M V4M_Add(const void *a, const void *b) { V4M r; IzVec_Add(&r.x, a, b); return r; }
+static inline V4M V4M_ScaleV(V4M a, f32 s) { V4M r; IzVec_Scale(&r.x, &a.x, s); return r; }
+static inline V4M V4M_AddV(V4M a, const void *b) { V4M r; IzVec_Add(&r.x, &a.x, b); return r; }
 static inline void V4M_Set(V4M *d, V4M s) { f32 x = s.x, y = s.y, z = s.z, w = s.w; d->x = x; d->y = y; d->z = z; d->w = w; }
 static inline void V4M_AddTo(V4M *d, V4M s) { d->x += s.x; d->y += s.y; d->z += s.z; }
 
@@ -437,7 +437,7 @@ s32 fn_80388CAC(s32 arg0);
 
 void fn_80388CC8(void);
 
-f32 fn_803A1194();
+f32 IzVec_Length();
 void fn_80388CDC(void);
 
 s32 fn_80388CF0(s32 arg0);
@@ -448,7 +448,7 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
 
     f32 temp_f1;
 
-    temp_f1 = fn_803A1194(arg2);
+    temp_f1 = IzVec_Length(arg2);
     arg0[0] = arg1[0] * temp_f1;
     if (arg0[0] > 1.0) {
         arg0[0] = 1.0f;
@@ -464,7 +464,7 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
-void fn_80388E20(void) {
+void HyLoadLights(void) {
 f32 pos[4],dir[4],c[4];
 Color4b color;
 u32 count=0,mask=0,used=0,n;
@@ -477,7 +477,7 @@ light=&lbl_8056D638[n];
 if(!(lbl_8056E020.fAC&(1<<n))) continue;
 if(n<7) {
 struct {GfxDirLight_80388D7C *ptr;} current;current.ptr=&lbl_8056E678.dirl[used];
-fn_803A1100(dir,current.ptr->dir);
+IzVec_Normalize(dir,current.ptr->dir);
 pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;
 if(lbl_80570AFC) {color.r=lbl_8056FB1C[0];color.g=lbl_8056FB1C[1];color.b=lbl_8056FB1C[2];color.a=lbl_8056FB1C[3];}
 else {fn_80388D7C(c,current.ptr->color,(s32)current.ptr);color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);}
@@ -499,8 +499,8 @@ color.r=(s32)(255.0f*current.ptr->color[0]);color.g=(s32)(255.0f*current.ptr->co
 pos[0]=current.ptr->pos[0];pos[1]=current.ptr->pos[1];pos[2]=current.ptr->pos[2];
 dir[0]=current.ptr->dir[0];dir[1]=current.ptr->dir[1];dir[2]=current.ptr->dir[2];
 {Color4b copy=color;GXInitLightColor(light,&copy);}
-fn_8039DF20(current.ptr->cutoff);
-angle=fn_8039DF20(current.ptr->spread);
+IzFSqrt(current.ptr->cutoff);
+angle=IzFSqrt(current.ptr->spread);
 GXInitLightPos(light,pos[0],pos[1],pos[2]);
 GXInitLightAttn(light,1.0f,0.0f,0.0f,0.0f,0.0f,0.0f);
 GXInitLightDistAttn(light,2,angle,lbl_8056FB20);
@@ -508,7 +508,7 @@ break;
 case 0x12:
 if(used>=3) continue;
 {struct {GfxDirLight_80388D7C *ptr;} dcur;dcur.ptr=&lbl_8056E678.dirl[used];
-fn_803A1100(dir,dcur.ptr->dir);pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;
+IzVec_Normalize(dir,dcur.ptr->dir);pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;
 fn_80388D7C(c,dcur.ptr->color,(s32)dcur.ptr);}color.r=(s32)(255.0f*c[0]);color.g=(s32)(255.0f*c[1]);color.b=(s32)(255.0f*c[2]);color.a=(s32)(255.0f*c[3]);
 {Color4b copy=color;GXInitLightColor(light,&copy);}
 GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,1.0f,0.0f,0.0f,0.0f,0.0f,0.0f);GXInitLightDistAttn(light,0,1.0f,0.0700000003f);
@@ -632,7 +632,7 @@ weight=weights[18];
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
-void fn_8039EBFC();
+void IzStdMemcpy();
 void *vertices;
 u32 unk4;
 u32 count;
@@ -653,18 +653,18 @@ dst->items=src->items;
 dst->unk2c=src->unk2c;
 dst->unk30=src->unk30;
 dst->unk34=src->unk34;
-if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
-if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
-if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
-if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->unk14,src->unk14,src->count*16); }
-if(src->unk18) { dst->unk18=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->unk18,src->unk18,src->count*8); }
-if(src->items) { dst->items=(void*)fn_80388CAC(src->count24*24); fn_8039EBFC(dst->items,src->items,src->count24*24); }
+if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); IzStdMemcpy(dst->vertices,vertices,count*16); }
+if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); IzStdMemcpy(dst->colors,src->colors,src->count*4); }
+if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); IzStdMemcpy(dst->texcoords,src->texcoords,src->count*8); }
+if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); IzStdMemcpy(dst->unk14,src->unk14,src->count*16); }
+if(src->unk18) { dst->unk18=(void*)fn_80388CF0(src->count*8); IzStdMemcpy(dst->unk18,src->unk18,src->count*8); }
+if(src->items) { dst->items=(void*)fn_80388CAC(src->count24*24); IzStdMemcpy(dst->items,src->items,src->count24*24); }
 }
 #pragma opt_common_subs reset
 
 void fn_80389A68(Mesh803898D0 *arg0, T_fn_80389A68_cursor *arg1) {
 
- M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
+ M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
  void fn_803893C8(S803893C8 *,T_fn_803893C8_arg1 *,V_fn_803893C8_arg2_a4 *,u32,u32,u32,u32,u32);
  
  f32 weights[6][9];
@@ -678,7 +678,7 @@ void fn_80389A68(Mesh803898D0 *arg0, T_fn_80389A68_cursor *arg1) {
  T_fn_80389A68_cursor *input=arg1;
 
  T_fn_80389A68_table *table; T_fn_80389A68_node *node; T_fn_80389A68_group *group;
- fn_8039EBF0((s32)weights,0xD8);
+ IzStdMemZero((s32)weights,0xD8);
  {
  T_fn_80389A68_cursor *base =input;
  f32 *w=&weights[0][0];
@@ -751,10 +751,10 @@ s32 fn_80389E04(s32 arg0, s32 arg1, const T_fn_80389E04_arg2 *arg2, T_fn_8038CCE
 M2C_UNK GXSetCullMode(s32);void GXSetChanAmbColor(s32,Color4b);void GXSetChanMatColor(s32,Color4b);
 M2C_UNK GXSetChanCtrl();void GXSetAlphaCompare(s32,s32,s32,s32,s32);void GXSetFog(s32,Color4b,f32,f32,f32,f32);
 M2C_UNK GXSetBlendMode(s32,s32,s32,s32);void GXSetZCompLoc(s32);
-void fn_80392710(s32);void fn_80392750(s32);void fn_80393838(void);void fn_8039384C(s32);
+void fn_80392710(s32);void fn_80392750(s32);void fn_80393838(void);void HySetBlendMode(s32);
 void fn_80394EDC(s32,s32*,u32*);void fn_80394FE8(s32,s32);void fn_80394FFC(s32);
-void fn_8039C080(Color4f*,Color4f*);void fn_8039C23C(Color4f*,Color4f*);void fn_8039C3F8(f32*,f32*);void fn_8039C5B4(Color4f*,Color4f*);
-void fn_8039D0D4(void);s32 fn_8039FFA0(u32);s32 fn_8039FFD8(s32);
+void IzColorMod_Apply0(Color4f*,Color4f*);void IzColorMod_Apply1(Color4f*,Color4f*);void IzColorMod_Apply2(f32*,f32*);void IzColorMod_Apply3(Color4f*,Color4f*);
+void IzFog_Apply(void);s32 fn_8039FFA0(u32);s32 fn_8039FFD8(s32);
 extern T_lbl_8056E558 lbl_8056E558;
     T_fn_80389E04_arg2_fC *temp_r31;
     T_lbl_8056E558 *renderOptions; T_lbl_8056E4A0 *renderState;
@@ -836,7 +836,7 @@ extern T_lbl_8056E558 lbl_8056E558;
         material.modeHi = 0;
     }
     if (renderState->fC & 2) {
-        fn_8039384C(renderOptions->f2C);
+        HySetBlendMode(renderOptions->f2C);
     } else {
         fn_80393838();
         if (arg0 == 0) {
@@ -961,12 +961,12 @@ flagsDone:
         var_r10 += 1;
         var_r9 += 4;
     }
-    fn_8039C3F8((f32*)&outA, (f32*)&material.specular);
-    fn_8039C080(&outB, &material.ambient);
-    fn_8039C23C(&sp38, &material.diffuse);
-    fn_8039C5B4(&sp48, &material.emission);
+    IzColorMod_Apply2((f32*)&outA, (f32*)&material.specular);
+    IzColorMod_Apply0(&outB, &material.ambient);
+    IzColorMod_Apply1(&sp38, &material.diffuse);
+    IzColorMod_Apply3(&sp48, &material.emission);
     if ((s32) temp_r31->f18 == 0) {
-        fn_8039D0D4();
+        IzFog_Apply();
     } else {
         zeroColor.a = 0;
         zeroColor.b = 0;
@@ -1035,8 +1035,8 @@ flagsDone:
 #pragma pop
 
 void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
-    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    void fn_8039EBFC();
+    M2C_UNK IzStdMemZero(M2C_UNK, M2C_UNK);
+    void IzStdMemcpy();
     
     s32 offset;
     f32 *out;
@@ -1050,14 +1050,14 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     for(i=0,offset=0;i<arg0->count24;offset+=0x18,out+=12,i++) {
         entry=(MeshSkin_80388D7C *)((u8*)arg0->items+offset);
         if(entry->n) {
-            fn_8039EBF0((s32)out,0x30);
+            IzStdMemZero((s32)out,0x30);
             for(j=0;j<((u32)entry->n);j++) {
                 if(entry->w[j] > zero) {
                     s32 k;
                     for(k=0;k<12;k++) out[k] += entry->w[j]*arg1[entry->bone[j]][k];
                 }
             }
-        } else fn_8039EBFC(out,arg1,0x30);
+        } else IzStdMemcpy(out,arg1,0x30);
     }
     return result;
 }
@@ -1065,11 +1065,11 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
-    f32 fn_8039E128(f32);
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    void fn_8039E750(f32 *, f32 *, f32 *);
-    void fn_803A1018(f32 *, f32 *, f32 *);
-    M2C_UNK fn_803A1100(f32 *, f32 *);
+    f32 IzFRand(f32);
+    M2C_UNK IzMtx_MultVec(f32 *, s32, f32 *);
+    void IzMtx_MultVecRot(f32 *, f32 *, f32 *);
+    void IzVec_Cross(f32 *, f32 *, f32 *);
+    M2C_UNK IzVec_Normalize(f32 *, f32 *);
     extern s32 lbl_80570B10;
     extern T_lbl_8056E558 lbl_8056E558;
     extern f32 lbl_80439BC8[];
@@ -1186,26 +1186,26 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
         if (i % 2 != 0) {
             V4M_Set(&e1, V4M_Sub(&tv[1].pos, &tv[0].pos));
             V4M_Set(&e2, V4M_Sub(&tv[0].pos, &tv[2].pos));
-            fn_803A1018(&nrm.x, &e1.x, &e2.x);
+            IzVec_Cross(&nrm.x, &e1.x, &e2.x);
         } else {
             V4M_Set(&e1, V4M_Sub(&tv[0].pos, &tv[1].pos));
             V4M_Set(&e2, V4M_Sub(&tv[0].pos, &tv[2].pos));
-            fn_803A1018(&nrm.x, &e1.x, &e2.x);
+            IzVec_Cross(&nrm.x, &e1.x, &e2.x);
         }
         V4M_Set(&a0, V4M_ScaleV(V4M_Sub(&tv[0].pos, &center), f28));
         V4M_Set(&a1, V4M_ScaleV(V4M_Sub(&tv[1].pos, &center), f28));
         V4M_Set(&a2, V4M_ScaleV(V4M_Sub(&tv[2].pos, &center), f28));
-        fn_8039E750(&a0.x, mtx.f, &a0.x);
-        fn_8039E750(&a1.x, mtx.f, &a1.x);
-        fn_8039E750(&a2.x, mtx.f, &a2.x);
-        fn_8039E750(&nrm.x, mtx.f, &nrm.x);
-        fn_803A1100(&nrm.x, &nrm.x);
-        f24 = f27 * (fn_8039E128(1.0f) - f29) + f31;
-        rnd.x = fn_8039E128(f31) - f29;
-        rnd.y = fn_8039E128(1.0f) - f29;
-        rnd.z = fn_8039E128(1.0f) - f29;
+        IzMtx_MultVecRot(&a0.x, mtx.f, &a0.x);
+        IzMtx_MultVecRot(&a1.x, mtx.f, &a1.x);
+        IzMtx_MultVecRot(&a2.x, mtx.f, &a2.x);
+        IzMtx_MultVecRot(&nrm.x, mtx.f, &nrm.x);
+        IzVec_Normalize(&nrm.x, &nrm.x);
+        f24 = f27 * (IzFRand(1.0f) - f29) + f31;
+        rnd.x = IzFRand(f31) - f29;
+        rnd.y = IzFRand(1.0f) - f29;
+        rnd.z = IzFRand(1.0f) - f29;
         V4M_Set(&dir, V4M_AddV(V4M_Scale(&rnd, f26), &nrm));
-        fn_803A1100(&dir.x, &dir.x);
+        IzVec_Normalize(&dir.x, &dir.x);
         V4M_AddTo(&center, V4M_AddV(V4M_ScaleV(V4M_Scale(&dir, f24), f25), &col2));
         CP(tv[0].nrm, nrm);
         V4M_Set(&tv[0].pos, V4M_Add(&a0, &center));
@@ -1217,8 +1217,8 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
         s32 j;
         for (j = 0; j < 3; j++) {
             k = (outIdx + j) * 16;
-            fn_8039E5C8((f32 *)(buf1 + k), (s32)arg1 + ((T_fn_8038B430_src *)(arg0->f8 + tri[j] * 16))->fC * 0x30, &tv[j].pos.x);
-            fn_8039E750((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + ((T_fn_8038B430_src *)(arg0->f8 + tri[j] * 16))->fC * 0x30), &tv[j].nrm.x);
+            IzMtx_MultVec((f32 *)(buf1 + k), (s32)arg1 + ((T_fn_8038B430_src *)(arg0->f8 + tri[j] * 16))->fC * 0x30, &tv[j].pos.x);
+            IzMtx_MultVecRot((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + ((T_fn_8038B430_src *)(arg0->f8 + tri[j] * 16))->fC * 0x30), &tv[j].nrm.x);
             ((T_fn_8038B430_src *)(buf1 + boff.value + j * 16))->fC = tri[j];
         }
         }
@@ -1269,10 +1269,10 @@ void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
 }
 
 void fn_8038B430(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)[12]) {
- M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
- void fn_8039EBFC();
- M2C_UNK fn_8039E5C8();
- void fn_8039E750();
+ M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
+ void IzStdMemcpy();
+ M2C_UNK IzMtx_MultVec();
+ void IzMtx_MultVecRot();
  f32 matrix[12];
  s32 offset;
  f32 *out0,*out1;
@@ -1287,22 +1287,22 @@ void fn_8038B430(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)[12]) {
  for(i=0,offset=0;i<arg2->count;offset+=16,out0+=4,out1+=4,i++) {
  entry=&arg2->items[((T_fn_8038B430_src *)((u8*)arg2->vertices+offset))->fC];
  if(entry->n) {
- fn_8039EBF0((s32)matrix,48);
+ IzStdMemZero((s32)matrix,48);
  for(j=0;j<((u32)entry->n);j++) {
  for(k=0;k<12;k++)matrix[k]+=entry->w[j]*arg3[entry->bone[j]][k];
  }
- } else fn_8039EBFC(matrix,arg3,48);
- if(arg0)fn_8039E5C8(out0,(s32)matrix,(f32*)((u8*)arg2->vertices+offset));
- if(arg1)fn_8039E750(out1,(s32)matrix,(f32*)((u8*)arg2->unk14+offset));
+ } else IzStdMemcpy(matrix,arg3,48);
+ if(arg0)IzMtx_MultVec(out0,(s32)matrix,(f32*)((u8*)arg2->vertices+offset));
+ if(arg1)IzMtx_MultVecRot(out1,(s32)matrix,(f32*)((u8*)arg2->unk14+offset));
  }
  } else {
  out2=arg0;out3=arg1;
  for(i2=0,offset2=0;i2<arg2->count;offset2+=16,out2+=4,out3+=4,i2++) {
  if(arg0) {
  T_fn_8038B430_src *src = (T_fn_8038B430_src *)((u8*)arg2->vertices+offset2);
- fn_8039E5C8(out2,(s32)arg3[src->fC],src);
+ IzMtx_MultVec(out2,(s32)arg3[src->fC],src);
  }
- if(arg1)fn_8039E750(out3,(s32)arg3[((T_fn_8038B430_src *)((u8*)arg2->vertices+offset2))->fC],(f32*)((u8*)arg2->unk14+offset2));
+ if(arg1)IzMtx_MultVecRot(out3,(s32)arg3[((T_fn_8038B430_src *)((u8*)arg2->vertices+offset2))->fC],(f32*)((u8*)arg2->unk14+offset2));
  }
  }
 }
@@ -1343,7 +1343,7 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     }
 }
 
-void fn_8038B770(s32 arg0, s32 arg1) {
+void HyCalcLightProjection(s32 arg0, s32 arg1) {
 M2C_UNK PSMTXConcat(s32,s32,s32);
 f64 atan(f64);
 void C_MTXLightOrtho(f32 *,f32,f32,f32,f32,f32,f32,f32,f32);
@@ -1484,7 +1484,7 @@ void fn_8038BBFC(S8038BBFC *arg0, Mesh803898D0 *original) {
 }
 
 u8 *fn_8038BD7C(S8038BD7C *arg0, u8 *arg1) {
-    void fn_8039EBFC();
+    void IzStdMemcpy();
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
@@ -1502,7 +1502,7 @@ u8 *fn_8038BD7C(S8038BD7C *arg0, u8 *arg1) {
             b = p[0];
             sp8 = b;
             b = __lhbrx(&sp8, 0);
-            fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
+            IzStdMemcpy(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
         }
@@ -1514,7 +1514,7 @@ u8 *fn_8038BD7C(S8038BD7C *arg0, u8 *arg1) {
 #pragma dont_inline on
 
 void fn_8038BE18(s32 arg0,S8038BD7C *arg1,s32 arg2,s32 arg3){
- void fn_8039E28C();void fn_8039E290(void*);void fn_8039EBFC();void fn_8039E544(void*,const void*);
+ void IzMtx_Identity();void IzMtx_ClearTrans(void*);void IzStdMemcpy();void IzMtx_SetTrans(void*,const void*);
  void fn_80389A68(Mesh803898D0 *,T_fn_80389A68_cursor *);void fn_8038A7F0(S8038A7F0 *,void*);
  int GXLoadPosMtxImm();int GXLoadNrmMtxImm();int GXLoadTexMtxImm();int GXSetCurrentMtx();void GXInvalidateVtxCache(void);
  void fn_80388CC8(void);void fn_80388CDC(void);void fn_8038B8B4();
@@ -1544,28 +1544,28 @@ body:
  if(mesh.count24)selected=fn_8038A62C(&mesh,(f32(*)[12])matrices);
  else selected=(f32*)matrices;
  if(((s32)lbl_8056D8B8.f4C)){
- fn_8039E28C(world);fn_8038A7F0((S8038A7F0 *)&mesh,selected);
+ IzMtx_Identity(world);fn_8038A7F0((S8038A7F0 *)&mesh,selected);
  }else if(mesh.unk4 || mesh.count24){
- fn_8039E28C(world);fn_8038B270(&mesh,selected);
- }else fn_8039EBFC(world,matrices+((T_fn_8038B430_src *)mesh.vertices)->fC*48,48);
- fn_8039EBFC(normal,world,48);fn_8039E290(normal);
+ IzMtx_Identity(world);fn_8038B270(&mesh,selected);
+ }else IzStdMemcpy(world,matrices+((T_fn_8038B430_src *)mesh.vertices)->fC*48,48);
+ IzStdMemcpy(normal,world,48);IzMtx_ClearTrans(normal);
  if(mesh.unk1c){
  GXLoadPosMtxImm(world,0);GXLoadNrmMtxImm(normal,0);
  if(mesh.texcoords){
  vec1.i[0]=0;vec1.i[1]=0;vec1.i[2]=0;vec1.i[3]=0;
  vec1.f[0]=lbl_8056D8B8.f2C;vec1.f[1]=lbl_8056D8B8.f30;
- fn_8039E28C(texture);fn_8039E544(texture,vec1.f);GXLoadTexMtxImm(texture,30,1);
+ IzMtx_Identity(texture);IzMtx_SetTrans(texture,vec1.f);GXLoadTexMtxImm(texture,30,1);
  }
  if(mesh.unk18){
  vec2.i[0]=0;vec2.i[1]=0;vec2.i[2]=0;vec2.i[3]=0;
  vec2.f[0]=lbl_8056D8B8.f34;vec2.f[1]=lbl_8056D8B8.f38;
- fn_8039E28C(texture);fn_8039E544(texture,vec2.f);GXLoadTexMtxImm(texture,33,1);
+ IzMtx_Identity(texture);IzMtx_SetTrans(texture,vec2.f);GXLoadTexMtxImm(texture,33,1);
  }
  if(lbl_8056D8B8.f24&0x40){
- fn_8039E28C(texture);fn_8038B6B8((f32(*)[4])texture,(f32(*)[4])normal);GXLoadTexMtxImm(texture,45,1);
+ IzMtx_Identity(texture);fn_8038B6B8((f32(*)[4])texture,(f32(*)[4])normal);GXLoadTexMtxImm(texture,45,1);
  }
  if((lbl_8056D8B8.f24&0x20)||lbl_8056E020.f58){
- fn_8039E28C(texture);fn_8038B770((s32)texture,(s32)world);GXLoadTexMtxImm(texture,48,0);
+ IzMtx_Identity(texture);HyCalcLightProjection((s32)texture,(s32)world);GXLoadTexMtxImm(texture,48,0);
  }
  GXInvalidateVtxCache();GXSetCurrentMtx(0);
  if(!((s32)lbl_8056D8B8.f4C))fn_8038B8B4(&mesh,original);
@@ -1576,7 +1576,7 @@ body:
 #pragma pop
 
 void fn_8038C190(void *arg0, T_fn_8038C190_arg1 * __restrict arg1, s32 arg2) {
-M2C_UNK fn_80393AFC(s32);
+M2C_UNK HySetZMode(s32);
 s32 fn_80389E04(s32,s32,const T_fn_80389E04_arg2 *,T_fn_8038CCEC_found *);
 void fn_8038BE18(s32,S8038BD7C *,s32,s32);
 s32 offset;
@@ -1586,7 +1586,7 @@ T_fn_8038C190_entry *entry;
 s32 id;
 count=arg1->f0;
 if(count!=0) {
-fn_80393AFC((s32)arg0);
+HySetZMode((s32)arg0);
 lbl_8056D620[4]=0;i=0;offset=0;
 while(i<arg1->f0) {
 entry=(T_fn_8038C190_entry *)(arg1->f4+offset);
@@ -1779,10 +1779,10 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 }
 
 void fn_8038C7AC(const void *arg0, const void *arg1) {
- void fn_8039E528(void *,const void *);
- M2C_UNK fn_803A1100(f32 *,f32 *);
- f32 fn_803A1194(const f32 *);
- f32 fn_803A10FC(const f32 *,const f32 *);
+ void IzMtx_GetTrans(void *,const void *);
+ M2C_UNK IzVec_Normalize(f32 *,f32 *);
+ f32 IzVec_Length(const f32 *);
+ f32 IzVec_Dot(const f32 *,const f32 *);
  extern T_lbl_8056DC08 lbl_8056DC08;
  extern T_lbl_8056E558 lbl_8056E558;
  extern T_lbl_8056E500 lbl_8056E500;
@@ -1791,16 +1791,16 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
  extern f32 lbl_8056FB64;
  extern f32 lbl_8056FB68;
  f32 scale,limit,angle,one,value,neg,ratio,length,dot;
- fn_8039E528(lbl_8056DC08.f0,arg1);
- fn_803A1100(lbl_8056DC08.f10,&lbl_8056E558.f50.x);
- length=fn_803A1194(&lbl_8056E558.f50.x);
+ IzMtx_GetTrans(lbl_8056DC08.f0,arg1);
+ IzVec_Normalize(lbl_8056DC08.f10,&lbl_8056E558.f50.x);
+ length=IzVec_Length(&lbl_8056E558.f50.x);
  neg=-lbl_8056DC08.f0[2];
  lbl_8056DC08.f1C=length;
  ratio=neg/lbl_8056E500.f38;
  lbl_8056DC08.f24=0.0f;
  lbl_8056DC08.f0[3]=ratio;
- lbl_8056DC08.f28=fn_803A10FC(lbl_8056DC08.f10,lbl_80439BD8);
- dot=fn_803A10FC(lbl_8056DC08.f10,lbl_80439BE8);
+ lbl_8056DC08.f28=IzVec_Dot(lbl_8056DC08.f10,lbl_80439BD8);
+ dot=IzVec_Dot(lbl_8056DC08.f10,lbl_80439BE8);
  lbl_8056DC08.f2C=dot;
  lbl_8056DC08.f30=1.0f;
  lbl_8056DC08.f34=((const f32*)arg0)[15];
@@ -1817,11 +1817,11 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
 void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetNumTevStages(u8); M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); int GXSetTevOp(); M2C_UNK GXSetChanCtrl();
  void GXSetChanMatColor(s32,Color4b);
- void fn_8039E28C(); void fn_8039E290(void*); void fn_8039EBFC();
+ void IzMtx_Identity(); void IzMtx_ClearTrans(void*); void IzStdMemcpy();
  int GXLoadPosMtxImm(); int GXLoadNrmMtxImm(); void GXInvalidateVtxCache(void); int GXSetCurrentMtx();
  M2C_UNK GXSetCullMode(s32); M2C_UNK GXSetBlendMode(s32,s32,s32,s32);
- M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
- f32 fn_803A10FC(const f32*,const f32*);
+ M2C_UNK IzStdMemZero(M2C_UNK,M2C_UNK);
+ f32 IzVec_Dot(const f32*,const f32*);
  extern Color4b lbl_8056FB6C;
  extern u32 lbl_8056FB70;
  extern s32 lbl_8056FB78[2];
@@ -1868,7 +1868,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  arg0=(S8038BD7C *)((u8*)group->fC+itemOffset);
  matrices=fn_8038BD7C(arg0,arg2);
  original=(Mesh803898D0*)(arg0)->f8;
- if(!original)fn_8039EBF0((s32)out,56);
+ if(!original)IzStdMemZero((s32)out,56);
  else{
  f32 *selected,*normals,*vertices;
  u32 k;
@@ -1877,7 +1877,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  fn_8038B270(out,selected);
  normals=out->unk14;vertices=out->vertices;
  for(k=0;k<original->count;k++){
- if(fn_803A10FC(normals,lbl_8056DC08.f10)<threshold){
+ if(IzVec_Dot(normals,lbl_8056DC08.f10)<threshold){
  f32 scale=lbl_8056DC08.f20;
  vertices[0]+=lbl_8056DC08.f10[0]*scale;vertices[1]+=lbl_8056DC08.f10[1]*scale;vertices[2]+=lbl_8056DC08.f10[2]*scale;
  }
@@ -1886,7 +1886,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  }out++;
  }
  }
- fn_8039E28C(world);fn_8039EBFC(normal,world,48);fn_8039E290(normal);
+ IzMtx_Identity(world);IzStdMemcpy(normal,world,48);IzMtx_ClearTrans(normal);
  GXLoadPosMtxImm(world,0);GXLoadNrmMtxImm(normal,0);GXInvalidateVtxCache();GXSetCurrentMtx(0);
  {u32 pass;u32 i;Mesh803898D0 *out;u32 offset;u32 j;T_fn_8038C8B4_group *group;
  for(pass=0;pass<lbl_8056FB70;pass++){
@@ -1915,7 +1915,7 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
         s32 list;
     } Entry;
     extern T_lbl_8056E020 lbl_8056E020;
-    M2C_UNK fn_80393AFC(s32);
+    M2C_UNK HySetZMode(s32);
     void *fn_8038EE04(const u8 *, s32);
     s32 fn_80389E04(s32, s32, const T_fn_80389E04_arg2 *, T_fn_8038CCEC_found *);
     void fn_8038BE18(s32, S8038BD7C *, s32, s32);
@@ -1926,7 +1926,7 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
     void *found;
 
     if (arg1->count != 0) {
-        fn_80393AFC(arg0);
+        HySetZMode(arg0);
         for (i = 0; i < arg1->count; i++) {
             e = (Entry *) arg1->entries + i;
             id = -1;
@@ -1954,7 +1954,7 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
     s32 fn_80392878(s32);
     void fn_8039B420(s32 *, s32 *, s32 *);
     s32 fn_80390CDC(s32, s32, s32, s32, void *);
-    void fn_8039E2A8(s32, s32, s32);
+    void IzMtx_Concat(s32, s32, s32);
     M2C_UNK fn_8038CCEC();
     s32 saved[3];
     s32 m;
@@ -2004,7 +2004,7 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
             idx = p->f44;
             for (; n > 0; n--, idx++) {
                 off = *idx * 0x30;
-                fn_8039E2A8((s32)arg1 + off, (s32)arg2 + off, q);
+                IzMtx_Concat((s32)arg1 + off, (s32)arg2 + off, q);
             }
         }
         if (lbl_8056E020.fE4 != 0) {
@@ -2045,14 +2045,14 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
 }
 
 void fn_8038D0F4(void *arg0) {
-    void fn_80388E20();
-    M2C_UNK fn_80394B80(M2C_UNK);
-    M2C_UNK fn_8039B318();
-    M2C_UNK fn_8039BF84();
-    fn_8039BF84();
-    fn_8039B318();
-    fn_80388E20();
-    fn_80394B80(1);
+    void HyLoadLights();
+    M2C_UNK HySetProjection(M2C_UNK);
+    M2C_UNK IzRState_Flush();
+    M2C_UNK IzLight_SetViewMtx();
+    IzLight_SetViewMtx();
+    IzRState_Flush();
+    HyLoadLights();
+    HySetProjection(1);
 }
 
 typedef void Ret8038D124;
@@ -2104,11 +2104,11 @@ s32 fn_80392878(s32 arg0);
 
 void fn_80393838(void);
 
-void fn_8039384C(s32 arg0);
+void HySetBlendMode(s32 arg0);
 
-M2C_UNK fn_80393AFC(s32 arg0);
+M2C_UNK HySetZMode(s32 arg0);
 
-M2C_UNK fn_80394B80(s32 arg0);
+M2C_UNK HySetProjection(s32 arg0);
 
 void fn_80394EDC(s32 count, s32 *values, u32 *flags);
 
@@ -2124,51 +2124,51 @@ static u8 b4[0x60];
 static u8 b5[0xC0];
 static u8 b6[0x378];
 
-M2C_UNK fn_8039B318(void);
+M2C_UNK IzRState_Flush(void);
 
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2);
 
-M2C_UNK fn_8039BF84(s32 arg0);
+M2C_UNK IzLight_SetViewMtx(s32 arg0);
 
-void fn_8039C080(Color4f *out, Color4f *input);
+void IzColorMod_Apply0(Color4f *out, Color4f *input);
 
-void fn_8039C23C(Color4f *out, Color4f *in);
+void IzColorMod_Apply1(Color4f *out, Color4f *in);
 
-void fn_8039C3F8(f32 *out, f32 *input);
+void IzColorMod_Apply2(f32 *out, f32 *input);
 
-void fn_8039C5B4(Color4f *out, Color4f *in);
+void IzColorMod_Apply3(Color4f *out, Color4f *in);
 
-void fn_8039D0D4(void);
+void IzFog_Apply(void);
 
-f32 fn_8039E128(f32 farg0);
+f32 IzFRand(f32 farg0);
 
-void fn_8039E28C(void);
+void IzMtx_Identity(void);
 
-void fn_8039E290(void *arg0);
+void IzMtx_ClearTrans(void *arg0);
 
-void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2);
+void IzMtx_Concat(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_8039E528(void *arg0, const void *arg1);
+void IzMtx_GetTrans(void *arg0, const void *arg1);
 
-void fn_8039E544(void *arg0, const void *arg1);
+void IzMtx_SetTrans(void *arg0, const void *arg1);
 
-M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2);
+M2C_UNK IzMtx_MultVec(f32 *arg0, s32 mtx, f32 *arg2);
 
-void fn_8039E750(f32 *arg0, f32 *arg1, f32 *arg2);
+void IzMtx_MultVecRot(f32 *arg0, f32 *arg1, f32 *arg2);
 
-M2C_UNK fn_8039EBF0(M2C_UNK arg0, M2C_UNK arg1);
+M2C_UNK IzStdMemZero(M2C_UNK arg0, M2C_UNK arg1);
 
-void fn_8039EBFC(void);
+void IzStdMemcpy(void);
 
 s32 fn_8039FFA0(u32 arg0);
 
 s32 fn_8039FFD8(s32 arg0);
 
-void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
-f32 fn_803A10FC(const f32 *arg0, const f32 *arg1);
+void IzVec_Cross(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2);
+f32 IzVec_Dot(const f32 *arg0, const f32 *arg1);
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 #pragma force_active on
 u32 lbl_80570AF0 = 0;  /* 0x80570AF0 */

@@ -1,6 +1,6 @@
 /* Functions from 0x800E57D4 to 0x800E5DE8, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 /* structs of this unit (struct conversion, hgen) */
 
@@ -42,20 +42,20 @@ extern const char lbl_803BB618[];
 extern const Str803BB628 lbl_803BB628;
 extern M2C_UNK lbl_803F7328[];
 
-void fn_8037D0E8(void *, s32);
+void IzFree(void *, s32);
 
-void fn_8000ECA8(const void *, ...);
+void GnkPrintf(const void *, ...);
 
 typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_Delete(void *);
 
 M2C_UNK fn_800179FC(s32, void *, ...);
-M2C_UNK fn_80093D04(void *, s32);
+M2C_UNK MrsUnit_dtor(void *, s32);
 
 typedef struct Triple {
     s32 unk0;
@@ -63,31 +63,31 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
-extern u8 lbl_803EC7C0[];
-
-extern u8 lbl_803B9758[];
-
-s32 fn_800BF478(void *arg0, s32 arg1);
+extern u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
-M2C_UNK fn_800BF484(void *arg0);
+
+s32 GnuWipe_SetVisible(void *arg0, s32 arg1);
+
+extern u8 lbl_803B9758[];
+M2C_UNK GnuWipe_Start(void *arg0);
 
 void * fn_800BFEDC(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
 void fn_800BFF78(void *arg0, f32 farg0);
 
-s32 fn_800C124C(void *arg0, void *arg1);
+s32 GnuWipeManager_SetWipe(void *arg0, void *arg1);
 
-s32 fn_800C136C(void);
+s32 GnuWipeManager_Get(void);
 
 void * fn_800E3D24(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11);
 
 void *fn_800E57D4(Obj803F7328 *arg0) {
-    M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
+    M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
-    ((M2C_UNK (*)(void *))fn_800EF33C)(arg0);
+    ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
     arg0->f10 = lbl_803F7328;
     arg0->f598 = 0;
     arg0->f59C = 0;
@@ -113,10 +113,10 @@ void *fn_800E5824(Obj803F7328 *arg0, s32 arg1) {
             arg0->f59C = (s32)NULL;
         }
         if (arg0 != NULL) {
-            fn_80093D04(arg0, 0);
+            MrsUnit_dtor(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -132,35 +132,35 @@ void fn_800E58E4(void) {
 
 void fn_800E58E8(Obj803F7328 *arg0) {
     M2C_UNK fn_8000FD20(void);
-    M2C_UNK fn_800C124C(void *, void *);
-    M2C_UNK fn_800BF484(void *);
-    void *fn_8001787C(s32);
+    M2C_UNK GnuWipeManager_SetWipe(void *, void *);
+    M2C_UNK GnuWipe_Start(void *);
+    void *GnkTask_New(s32);
     void *fn_800BFEDC(void *, void *, s32, s32);
 
     void *var_r31;
     void *temp_r30;
 
-    temp_r30 = (void *) fn_800C136C();
-    var_r31 = fn_8001787C(0x84);
+    temp_r30 = (void *) GnuWipeManager_Get();
+    var_r31 = GnkTask_New(0x84);
     if (var_r31 != NULL) {
         var_r31 = fn_800BFEDC(var_r31, temp_r30, fn_8000FD20(), 0xFFFF);
     }
     fn_800BFF78(var_r31, 12.0f);
-    fn_800BF478(var_r31, 1);
-    fn_800BF484(var_r31);
-    fn_800C124C(temp_r30, var_r31);
+    GnuWipe_SetVisible(var_r31, 1);
+    GnuWipe_Start(var_r31);
+    GnuWipeManager_SetWipe(temp_r30, var_r31);
 }
 
 void fn_800E597C(Obj803F7328 *arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
-    void fn_8009429C(void *, s32 *);
+    void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK fn_800179FC(s32, void *, ...);
-    void *fn_8001787C(s32);
+    void *GnkTask_New(s32);
     s32 fn_800785A0(s32);
     void *fn_800E3D24(void *, void *, const char *, s32, void *, s32, s32, s32, s32, s32, s32, s32);
-    M2C_UNK fn_80094904(void *, s32, s32);
-    void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-    M2C_UNK fn_80094348(void *, s32);
+    M2C_UNK MrsUnit_PostCommandWait0(void *, s32, s32);
+    void *LdEbgViewer_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+    M2C_UNK MrsUnit_PostCommand0(void *, s32);
 
     extern const char *lbl_8056F4C8;
     const ItemTable803BB5B8 *e;
@@ -173,7 +173,7 @@ void fn_800E597C(Obj803F7328 *arg0) {
     case -1:
         arg0->f58 = -1;
         a = -1;
-        fn_8009429C(arg0, &a);
+        MrsUnit_SetResult(arg0, &a);
         break;
     case 0:
         arg0->f5A0 = arg0->f38;
@@ -197,31 +197,31 @@ void fn_800E597C(Obj803F7328 *arg0) {
                 }
             }
         }
-        p = fn_8001787C(0x224);
+        p = GnkTask_New(0x224);
         if (p != NULL) {
             p = fn_800E3D24(p, arg0, lbl_8056F4C8, e->unk0, (u8 *)arg0 + 0x98, arg0->f94, 0, -1,
                             arg0->f94, 0, 0, 0);
         }
         arg0->f59C = (s32)p;
-        p = fn_8001787C(0xC0);
+        p = GnkTask_New(0xC0);
         if (p != NULL) {
-            p = fn_800E5DE8(p, (s32)arg0, (s32)((u8 *)arg0 + 0x98), arg0->f94, (s32)e->tbl);
+            p = LdEbgViewer_ctor(p, (s32)arg0, (s32)((u8 *)arg0 + 0x98), arg0->f94, (s32)e->tbl);
         }
         arg0->f598 = p;
-        fn_80094904(arg0, arg0->f59C, 0x20001000);
+        MrsUnit_PostCommandWait0(arg0, arg0->f59C, 0x20001000);
         arg0->f58++;
         break;
     case 1:
-        fn_80094348(arg0->f598, 0x20001000);
+        MrsUnit_PostCommand0(arg0->f598, 0x20001000);
         b = 0;
-        fn_8009429C(arg0, &b);
+        MrsUnit_SetResult(arg0, &b);
         break;
     }
 }
 
 void fn_800E5B48(Obj803F7328 *arg0) {
-void fn_8009429C(void *,s32 *);
-M2C_UNK fn_8009497C(void *,s32,s32,f32 *);
+void MrsUnit_SetResult(void *,s32 *);
+M2C_UNK MrsUnit_PostCommandWait1(void *,s32,s32,f32 *);
 void fn_800E58E8(Obj803F7328 *);
 s32 a,b,c;
 switch(arg0->f58) {
@@ -230,89 +230,89 @@ case 10:
 again:
 arg0->f58=10;
 a=arg0->f5A4;
-fn_8009497C(arg0,arg0->f59C,0x20001001,(f32 *)&a);
+MrsUnit_PostCommandWait1(arg0,arg0->f59C,0x20001001,(f32 *)&a);
 arg0->f58++;
 break;
 case 11:
-arg0->f5A4=((Obj803F79D0 *)arg0->f59C)->f80;
+arg0->f5A4=((LdViewerBase *)arg0->f59C)->f80;
 if(arg0->f5A4<0) goto done;
 fn_800E58E8(arg0);
 case 20:
 arg0->f58=20;
 b=arg0->f5A4;
-fn_8009497C(arg0,((s32)arg0->f598),0x20001001,(f32 *)&b);
+MrsUnit_PostCommandWait1(arg0,((s32)arg0->f598),0x20001001,(f32 *)&b);
 arg0->f58++;
 break;
 case 21:
-arg0->f5A4=((Obj803F79D0 *)arg0->f598)->f80;
+arg0->f5A4=((LdViewerBase *)arg0->f598)->f80;
 fn_800E58E8(arg0);
 goto again;
 case 30:
 done:
 arg0->f58=30;
 c=0;
-fn_8009429C(arg0,&c);
+MrsUnit_SetResult(arg0,&c);
 break;
 }
 }
 
-void fn_800E5C68(s32 arg0) {
+void LdEbgPrintDebug(s32 arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
     struct Str { u8 pad[8]; s32 ref; char text[1]; };
-    void fn_8000ECA8(const void *, ...);
+    void GnkPrintf(const void *, ...);
     s32 fn_800785A0(s32);
-    void fn_8037D0E8(void *, s32);
-    M2C_UNK fn_803AC8AC(void *, ...);
+    void IzFree(void *, s32);
+    M2C_UNK IzString_AppendFormat(void *, ...);
 
     extern char *const lbl_803F7308[];
-    extern void *lbl_8056FC10;
+    extern void *gIzEmptyString;
     const ItemTable803BB5B8 *e;
     struct Str *str;
     s32 rows, i, j, k;
 
     e = &((const ItemTable803BB5B8 *)lbl_803BB5B8)[arg0];
     rows = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628.s18, lbl_803F7308[arg0]);
+    GnkPrintf(lbl_803BB628.s18, lbl_803F7308[arg0]);
     for (i = 0; i < rows; i++) {
-        fn_8000ECA8(lbl_803BB628.s31, i + 1);
+        GnkPrintf(lbl_803BB628.s31, i + 1);
         for (j = 0; j < 3; j++) {
             str = (Str *)NULL;
             for (k = 0; k < 3; k++) {
                 if (fn_800785A0(((struct Item *)e->tbl)[i * 9 + j * 3 + k].id) != 0) {
-                    fn_803AC8AC(&str, lbl_803BB628.s42, ((struct Item *)e->tbl)[i * 9 + j * 3 + k].id);
+                    IzString_AppendFormat(&str, lbl_803BB628.s42, ((struct Item *)e->tbl)[i * 9 + j * 3 + k].id);
                 } else {
-                    fn_803AC8AC(&str, lbl_803BB628.s49);
+                    IzString_AppendFormat(&str, lbl_803BB628.s49);
                 }
             }
-            fn_8000ECA8(lbl_803BB628.s51, str ? (void *)str->text : lbl_8056FC10);
+            GnkPrintf(lbl_803BB628.s51, str ? (void *)str->text : gIzEmptyString);
             {
                 struct Str *p = str;
                 if (p && --p->ref == 0) {
-                    fn_8037D0E8(p, 0);
+                    IzFree(p, 0);
                 }
             }
         }
     }
-    fn_8000ECA8(lbl_803BB628.s54);
+    GnkPrintf(lbl_803BB628.s54);
 }
-void * fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void * LdEbgViewer_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void fn_8009429C(void *,s32 *);
+void MrsUnit_SetResult(void *,s32 *);
 
-M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
+M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
 /* .data 803F7328-803F7370 */
-void fn_800074F8();
-void fn_8006B61C();
-void fn_80093DC0();
-void fn_80093E54();
-void fn_803ABC64();
-void fn_803ABC6C();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
+void IzTask_Kill();
+void MrsUnit_SaveHsl();
+void MrsUnit_PrintStatus();
+void MrsUnit_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Post();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
 /* .data 803F7308-803F7328 (moved from auto_data/data_803F7308.c) */
 extern const char lbl_80572234[];
 extern const char lbl_80572238[];
@@ -327,10 +327,10 @@ extern __declspec(section ".data") char *const lbl_803F7308[8] = {
     (char *)lbl_80572250, (char *)lbl_80572258, (char *)lbl_80572260, (char *)lbl_80572268
 };
 M2C_UNK lbl_803F7328[18] = {
-    0, 0, (M2C_UNK)&fn_800E5824, (M2C_UNK)&fn_80093E54,
-    (M2C_UNK)&fn_803ABC64, (M2C_UNK)&fn_800E58E0, (M2C_UNK)&fn_803ABC6C, (M2C_UNK)&fn_800E58E4,
-    (M2C_UNK)&fn_803ABC74, (M2C_UNK)&fn_803ABC78, (M2C_UNK)&fn_803ABC7C, (M2C_UNK)&fn_803ABC80,
-    (M2C_UNK)&fn_803ABC88, (M2C_UNK)&fn_800074F8, (M2C_UNK)&fn_8006B61C, (M2C_UNK)&fn_80093DC0,
+    0, 0, (M2C_UNK)&fn_800E5824, (M2C_UNK)&MrsUnit_Phase1Pre,
+    (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&fn_800E58E0, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&fn_800E58E4,
+    (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&IzTask_Phase4Pre, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
+    (M2C_UNK)&IzTask_Slot30, (M2C_UNK)&IzTask_Kill, (M2C_UNK)&MrsUnit_SaveHsl, (M2C_UNK)&MrsUnit_PrintStatus,
     (M2C_UNK)&fn_800E597C, (M2C_UNK)&fn_800E5B48
 };
 

@@ -14,7 +14,7 @@ typedef struct List802A4370 {
 } List802A4370;
 
 M2C_UNK __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, s32);
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 void fn_802A4370(List802A4370 *arg0) {
     arg0->count = 0;
@@ -26,7 +26,7 @@ void *fn_802A4390(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         __dt__Q44nw4r2ut6detail12LinkListImplFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -42,7 +42,7 @@ void *fn_802A4410(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         __dt__Q44nw4r2ut6detail12LinkListImplFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -58,7 +58,7 @@ void *fn_802A4490(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         __dt__Q44nw4r2ut6detail12LinkListImplFv(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;

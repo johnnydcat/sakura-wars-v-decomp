@@ -1,6 +1,6 @@
 #ifndef CLS_OBJ803ED734_H
 #define CLS_OBJ803ED734_H
-/* Obj803ED734: vtable lbl_803ED734 (auto/text_800DB724.cpp) */
+/* Obj803ED734: vtable SysMainTitle_State1_pmf (auto/text_800DB724.cpp) */
 #define Obj803ED734_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C; \
@@ -12,7 +12,7 @@
     f32 f88; \
     s32 f8C;
 typedef struct Obj803ED734 { Obj803ED734_MEMBERS } Obj803ED734;
-/* Obj803ED740: vtable lbl_803ED740 (auto/text_800DB724.cpp); ctor/dtor fn_800DBAE8; base Obj803ED734 */
+/* Obj803ED740: vtable SysMainTitle_State2_pmf (auto/text_800DB724.cpp); ctor/dtor SysMainTitle_State0; base Obj803ED734 */
 #define Obj803ED740_MEMBERS \
     Obj803ED734_MEMBERS \
     u8 p90[0x8]; \

@@ -1,6 +1,6 @@
 /* Functions from 0x80070DA4 to 0x80071708, a part of text_80070DA4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8007160C_hdr T_fn_8007160C_hdr;
@@ -10,53 +10,53 @@ typedef struct T_fn_8007160C_hdr T_fn_8007160C_hdr;
     s32 f8; \
     s32 fC;
 struct T_fn_8007160C_hdr { T_fn_8007160C_hdr_MEMBERS };
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 extern char lbl_803E7F58[10];
 extern char lbl_803E7F68[24];
-extern void *lbl_803E7F80[16];
+extern void *MrsMesLog_vtbl[16];
 
-extern char *lbl_8056FC10;
+extern char *gIzEmptyString;
 
-void *fn_80070DA4(Obj803E7F80 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    void fn_80070E64(Obj803E7F80 *);
+void *MrsMesLog_ctor(MrsMesLog *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
+    void fn_80070E64(MrsMesLog *);
 
-    fn_80093C3C(arg0, arg1, 0x114);
-    arg0->f10 = lbl_803E7F80;
+    MrsUnit_ctor(arg0, arg1, 0x114);
+    arg0->f10 = MrsMesLog_vtbl;
     fn_80070E64(arg0);
     arg0->f0 = 0x474F4C4D;
     return arg0;
 }
 
-void *fn_80070DF8(Obj803E7F80 *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *MrsMesLog_dtor(MrsMesLog *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     void fn_80070E88();
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803E7F80;
-        fn_80070E88(arg0, lbl_803E7F80);
-        fn_80093D04(arg0, 0);
+        arg0->f10 = MrsMesLog_vtbl;
+        fn_80070E88(arg0, MrsMesLog_vtbl);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80070E64(Obj803E7F80 *arg0) {
+void fn_80070E64(MrsMesLog *arg0) {
     arg0->f94 = 0;
     arg0->f98 = 0;
     arg0->f9C = 0;
@@ -66,7 +66,7 @@ void fn_80070E64(Obj803E7F80 *arg0) {
     arg0->fAC = 0;
 }
 
-void fn_80070E88(Obj803E7F80 *arg0) {
+void fn_80070E88(MrsMesLog *arg0) {
     M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK fn_80007584();
     s32 temp_r0;
@@ -78,10 +78,10 @@ void fn_80070E88(Obj803E7F80 *arg0) {
     }
 }
 
-void fn_80070ED4(Obj803E7F80 *arg0, s32 arg1, u32 arg2) {
+void MrsMesLog_Init(MrsMesLog *arg0, s32 arg1, u32 arg2) {
     M2C_UNK fn_8001788C(void *, char *, ...);
     M2C_UNK fn_800179FC(void *, char *, ...);
-    void fn_80070E88(Obj803E7F80 *);
+    void fn_80070E88(MrsMesLog *);
     s32 n;
 
     n = arg2 >> 4;
@@ -99,11 +99,11 @@ void fn_80070ED4(Obj803E7F80 *arg0, s32 arg1, u32 arg2) {
     fn_8001788C(arg0, "MARS:MesLog Max = %d", arg0->f98);
 }
 
-void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+void fn_80070F78(MrsMesLog *arg0, void *arg1) {
+    M2C_UNK IzMemCopy(void *, void *, s32);
 
     if (arg0->f94_p != NULL) {
-        fn_8037EDD0(&arg0->f94_p[arg0->fA0], arg1, 0x10);
+        IzMemCopy(&arg0->f94_p[arg0->fA0], arg1, 0x10);
         if (++arg0->fA0 == arg0->f98) {
             arg0->fA0 = 0;
         }
@@ -115,20 +115,20 @@ void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
     }
 }
 
-s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
-    s32 fn_8000D7B8(s32);
+s32 fn_8007100C(MrsMesLog *arg0, void *arg1) {
+    s32 GnkNewArray(s32);
     void **__construct_new_array(s32, void *, void *, s32, s32);
     M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK fn_80007584();
     void fn_800711B0(s32 *);
-    M2C_UNK fn_8037D0E8(void *, s32);
-    s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    M2C_UNK IzFree(void *, s32);
+    s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
     s32 count;
     s32 n;
     void **p;
     void **arr;
-    Obj803EAB08_Str *str;
+    MrsUnit_Str *str;
     s32 offset;
     void **dst;
     s32 len;
@@ -137,12 +137,12 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     count = arg0->fA8;
     if (count == arg0->fAC) {
         n = arg0->fAC + 10;
-        arr = __construct_new_array(fn_8000D7B8(n * 4 + 0x10), fn_800711B0, fn_80007584, 4, n);
+        arr = __construct_new_array(GnkNewArray(n * 4 + 0x10), fn_800711B0, fn_80007584, 4, n);
         dst = arr;
         for (i = 0, offset = 0; i < arg0->fA8; offset += 4, dst++, i++) {
             str = *dst;
             p = ((void **)arg0->fA4);
-            if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
+            if (str != NULL && --str->f8 == 0) IzFree(str, 0);
             str = M2C_FIELD(p, void **, offset);
             if (str != NULL) str->f8++;
             *dst = str;
@@ -156,11 +156,11 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     }
     p = &arg0->fA4_1[arg0->fA8];
     str = *p;
-    if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
+    if (str != NULL && --str->f8 == 0) IzFree(str, 0);
     if (arg1 != NULL && *(s8 *)arg1 != 0) {
         len = strlen(arg1);
         if (arg1 == NULL || len <= 0) str = NULL;
-        else str = (void *)fn_803ACD98(p, arg1, len, 0);
+        else str = (void *)IzStringRep_Create(p, arg1, len, 0);
         *p = str;
     } else {
         *p = NULL;
@@ -173,9 +173,9 @@ void fn_800711B0(s32 *arg0) {
     *arg0 = 0;
 }
 
-char *fn_800711BC(Obj803E7F80 *arg0, s32 arg1) {
-    extern char *lbl_8056FC10;
-    Obj803EAB08_Str *entry;
+char *fn_800711BC(MrsMesLog *arg0, s32 arg1) {
+    extern char *gIzEmptyString;
+    MrsUnit_Str *entry;
 
     if (arg1 < 0 || arg1 >= arg0->fA8) {
         return 0;
@@ -184,10 +184,10 @@ char *fn_800711BC(Obj803E7F80 *arg0, s32 arg1) {
     if (entry != NULL) {
         return entry->fC;
     }
-    return lbl_8056FC10;
+    return gIzEmptyString;
 }
 
-s32 fn_800711FC(Obj803E7F80 *arg0) {
+s32 fn_800711FC(MrsMesLog *arg0) {
     s32 temp_r4;
     s32 temp_r5;
 
@@ -199,7 +199,7 @@ s32 fn_800711FC(Obj803E7F80 *arg0) {
     return temp_r5 + (arg0->f98 - temp_r4);
 }
 
-u8 *fn_80071224(Obj803E7F80 *arg0, s32 arg1) {
+u8 *MrsMesLog_GetEntry(MrsMesLog *arg0, s32 arg1) {
     
     M2C_UNK fn_800179FC(void *, char *, ...);
     s32 index;
@@ -220,7 +220,7 @@ u8 *fn_80071224(Obj803E7F80 *arg0, s32 arg1) {
     return ((u8 *)arg0->f94) + index * 0x10;
 }
 
-void fn_800712C0(Obj803E7F80 *arg0) {
+void fn_800712C0(MrsMesLog *arg0) {
     M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK fn_80007584();
     s32 zero = 0;
@@ -235,9 +235,9 @@ void fn_800712C0(Obj803E7F80 *arg0) {
     arg0->fA8 = 0;
 }
 
-s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
-    extern char *lbl_8056FC10;
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+s32 fn_80071328(MrsMesLog *arg0, u32 *arg1) {
+    extern char *gIzEmptyString;
+    M2C_UNK IzMemCopy(void *, void *, s32);
     s32 i;
     u8 *ent;
     u32 v;
@@ -262,7 +262,7 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     hdr->f4 = arg0->fA8;
     hdr->f8 = off;
     for (i = 0; i < hdr->f0; i++) {
-        fn_8037EDD0(ent + i * 0x10, fn_80071224(arg0, i), 0x10);
+        IzMemCopy(ent + i * 0x10, MrsMesLog_GetEntry(arg0, i), 0x10);
     }
     n = hdr->f0 * 0x10;
     off += n;
@@ -272,8 +272,8 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
         ((s32 *)(ent + n))[j] = off;
         len = arg0->fA4_s[j] != NULL ? arg0->fA4_s[j]->f4 : 0;
         src = ((u8 * *)arg0->fA4_1)[j];
-        src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
-        fn_8037EDD0((u8 *)hdr + off, src, len + 1);
+        src = src != NULL ? src + 0xC : (u8 *)gIzEmptyString;
+        IzMemCopy((u8 *)hdr + off, src, len + 1);
         off += (arg0->fA4_s[j] != NULL ? arg0->fA4_s[j]->f4 : 0) + 1;
     }
     end = (off + 15) & ~15;
@@ -291,10 +291,10 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     }
 }
 
-s32 fn_8007160C(void *arg0, u32 *arg1) {
+s32 MrsMesLog_LoadBinary(void *arg0, u32 *arg1) {
     
     M2C_UNK fn_800179FC(void *, char *, ...);
-    s32 fn_8007100C(Obj803E7F80 *, void *);
+    s32 fn_8007100C(MrsMesLog *, void *);
     u32 v;
     T_fn_8007160C_hdr *hdr;
     s32 i;
@@ -323,9 +323,9 @@ s32 fn_8007160C(void *arg0, u32 *arg1) {
 /* .data 0x803E7F10-0x803E7FC0 */
 char lbl_803E7F58[10] = "Error Num";
 char lbl_803E7F68[24] = "MessageLog Binary Error";
-void *lbl_803E7F80[16] = {
-    0, 0, &fn_80070DF8, &fn_80093E54,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
+void *MrsMesLog_vtbl[16] = {
+    0, 0, &MrsMesLog_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &MrsUnit_SaveHsl, &MrsUnit_PrintStatus
 };

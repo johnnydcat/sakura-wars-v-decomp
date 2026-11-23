@@ -3,11 +3,11 @@
 #include "cls/Obj803EC0D0.h"
 extern void *lbl_803EC0D0[];
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-M2C_UNK fn_8039E28C();
+M2C_UNK IzMtx_Identity();
 
 typedef struct Triple {
     s32 unk0;
@@ -15,10 +15,10 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
 void *fn_800AA028(Obj803EC0D0 *arg0, s32 arg1) {
-    M2C_UNK fn_8039E28C();
+    M2C_UNK IzMtx_Identity();
 
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -28,25 +28,25 @@ void *fn_800AA028(Obj803EC0D0 *arg0, s32 arg1) {
     arg0->f14 = 0;
     arg0->f18 = 0;
     arg0->f1C = arg1;
-    fn_8039E28C(&arg0->f20);
+    IzMtx_Identity(&arg0->f20);
     return arg0;
 }
 
 void *fn_800AA090(Obj803EC0D0 *arg0, s32 arg1) {
     void fn_800AA45C(void *);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
 
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EC0D0;
         fn_800AA45C(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -54,13 +54,13 @@ void *fn_800AA090(Obj803EC0D0 *arg0, s32 arg1) {
 
 void fn_800AA45C(void *arg0);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-u8 lbl_803EC1D8[];
+u8 DivCg_vtbl[];
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 /* .data 803EC0D0-803EC0E0 */
 void *lbl_803EC0D0[4] = {

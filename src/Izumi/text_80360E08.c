@@ -3,150 +3,150 @@
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
-void fn_80360E08(void) {
-    M2C_UNK fn_8039F204();
-    fn_8039F204();
+void HyDbgPrint_Disable(void) {
+    M2C_UNK IzDbgPrint_Disable();
+    IzDbgPrint_Disable();
 }
 
-void fn_80360E0C(void) {
-    M2C_UNK fn_8039F210();
-    fn_8039F210();
+void HyDbgPrint_Enable(void) {
+    M2C_UNK IzDbgPrint_Enable();
+    IzDbgPrint_Enable();
 }
 
-void fn_80360E10(void) {
-    M2C_UNK fn_8039F21C();
-    fn_8039F21C();
+void HyDbgPrint_IsEnabled(void) {
+    M2C_UNK IzDbgPrint_IsEnabled();
+    IzDbgPrint_IsEnabled();
 }
 
-void fn_80360E14(void) {
-    M2C_UNK fn_8039F224();
-    fn_8039F224();
+void HyDbgPrint_SetColor(void) {
+    M2C_UNK IzDbgPrint_SetColor();
+    IzDbgPrint_SetColor();
 }
 
-void fn_80360E18(void) {
-    M2C_UNK fn_8039F234();
-    fn_8039F234();
+void HyDbgPrint_SetSize(void) {
+    M2C_UNK IzDbgPrint_SetSize();
+    IzDbgPrint_SetSize();
 }
 
-void fn_80360E1C(f32 farg0, f32 farg1) {
-    extern f32 lbl_8057098C;
-    extern f32 lbl_80570990;
-    lbl_8057098C = farg0;
-    lbl_80570990 = farg1;
+void HyDbgPrint_SetScale(f32 farg0, f32 farg1) {
+    extern f32 gHyDbgPrintScaleX;
+    extern f32 gHyDbgPrintScaleY;
+    gHyDbgPrintScaleX = farg0;
+    gHyDbgPrintScaleY = farg1;
 }
 
-void fn_80360E28(f32 *arg0, f32 *arg1) {
-    extern f32 lbl_8057098C;
-    extern f32 lbl_80570990;
+void HyDbgPrint_GetScale(f32 *arg0, f32 *arg1) {
+    extern f32 gHyDbgPrintScaleX;
+    extern f32 gHyDbgPrintScaleY;
 
-    *arg0 = lbl_8057098C;
-    *arg1 = lbl_80570990;
+    *arg0 = gHyDbgPrintScaleX;
+    *arg1 = gHyDbgPrintScaleY;
 }
 
-s32 fn_80360E3C(void) {
-    extern s32 lbl_80570980;
-    s32 fn_80372F34(s32);
-    s32 fn_8039F22C(void);
+s32 HyDbgPrint_Push(void) {
+    extern s32 gHyDbgPrintStack;
+    s32 HyFrameAlloc(s32);
+    s32 IzDbgPrint_GetColor(void);
     s32 *node;
 
-    node = (s32 *)fn_80372F34(0x10);
+    node = (s32 *)HyFrameAlloc(0x10);
     if (node == NULL) {
-        fn_8036A57C(3, 0x54);
+        HyError(3, 0x54);
         return 0;
     }
-    node[0] = lbl_80570980;
-    node[1] = fn_8039F22C();
-    lbl_80570980 = (s32)node;
+    node[0] = gHyDbgPrintStack;
+    node[1] = IzDbgPrint_GetColor();
+    gHyDbgPrintStack = (s32)node;
     return 1;
 }
 
-s32 fn_80360EA0(void) {
-    extern s32 lbl_80570980;
-    M2C_UNK fn_8039F224();
+s32 HyDbgPrint_Pop(void) {
+    extern s32 gHyDbgPrintStack;
+    M2C_UNK IzDbgPrint_SetColor();
     s32 *node;
 
-    node = (s32 *)lbl_80570980;
+    node = (s32 *)gHyDbgPrintStack;
     if (node == NULL) {
-        fn_8036A57C(3, 0x55);
+        HyError(3, 0x55);
         return 0;
     }
-    lbl_80570980 = node[0];
-    fn_8039F224(node[1]);
+    gHyDbgPrintStack = node[0];
+    IzDbgPrint_SetColor(node[1]);
     return 1;
 }
 
-s32 fn_80360EF0(void) {
-    extern s32 lbl_80570980;
+s32 HyDbgPrint_CheckStack(void) {
+    extern s32 gHyDbgPrintStack;
     s32 result = 1;
 
-    if (lbl_80570980 != 0) {
-        fn_8036A57C(3, 0x56);
+    if (gHyDbgPrintStack != 0) {
+        HyError(3, 0x56);
         result = 0;
     }
     return result;
 }
 
-void fn_80360F2C(void) {
-    extern s32 lbl_80570980;
-    lbl_80570980 = 0;
+void HyDbgPrint_ClearStack(void) {
+    extern s32 gHyDbgPrintStack;
+    gHyDbgPrintStack = 0;
 }
 
-void fn_80360F38(void) {
-    M2C_UNK fn_80360EF0();
-    f32 fn_80372FDC();
-    f32 fn_80372FEC();
-    M2C_UNK fn_8039C9B0();
-    M2C_UNK fn_8039CC90(f32, f32, f32, f32);
-    M2C_UNK fn_8039CCAC(f32);
-    M2C_UNK fn_8039CCBC(f32);
-    M2C_UNK fn_8039CD70(f32, f32, f32, f32);
+void HyDbgPrint_Render(void) {
+    M2C_UNK HyDbgPrint_CheckStack();
+    f32 HySystem_GetScreenWidth();
+    f32 HySystem_GetScreenHeight();
+    M2C_UNK IzView_Update();
+    M2C_UNK IzView_SetScissor(f32, f32, f32, f32);
+    M2C_UNK IzView_SetNear(f32);
+    M2C_UNK IzView_SetFar(f32);
+    M2C_UNK IzView_SetViewport(f32, f32, f32, f32);
     M2C_UNK fn_8039F200();
-    extern f32 lbl_80570984;
-    extern f32 lbl_80570988;
-    extern f32 lbl_8057098C;
-    extern f32 lbl_80570990;
+    extern f32 gHyDbgPrintOffsetX;
+    extern f32 gHyDbgPrintOffsetY;
+    extern f32 gHyDbgPrintScaleX;
+    extern f32 gHyDbgPrintScaleY;
 
     f32 temp;
 
-    fn_80360EF0();
-    fn_8039CCAC(-1.0f);
-    fn_8039CCBC(-65536.0f);
-    fn_8039CC90(0.0f, 0.0f, fn_80372FDC() - 1.0f, fn_80372FEC() - 1.0f);
-    fn_8039CD70(lbl_80570984, lbl_80570988, lbl_8057098C, lbl_80570990);
-    fn_8039C9B0();
+    HyDbgPrint_CheckStack();
+    IzView_SetNear(-1.0f);
+    IzView_SetFar(-65536.0f);
+    IzView_SetScissor(0.0f, 0.0f, HySystem_GetScreenWidth() - 1.0f, HySystem_GetScreenHeight() - 1.0f);
+    IzView_SetViewport(gHyDbgPrintOffsetX, gHyDbgPrintOffsetY, gHyDbgPrintScaleX, gHyDbgPrintScaleY);
+    IzView_Update();
     fn_8039F200();
 }
 
-s32 fn_80360FBC(void) {
-    M2C_UNK fn_8039F0B8();
-    extern f32 lbl_80570984;
-    extern f32 lbl_80570988;
-    extern f32 lbl_8057098C;
-    extern f32 lbl_80570990;
+s32 HyDbgPrint_InitSystem(void) {
+    M2C_UNK IzDbgPrint_Init();
+    extern f32 gHyDbgPrintOffsetX;
+    extern f32 gHyDbgPrintOffsetY;
+    extern f32 gHyDbgPrintScaleX;
+    extern f32 gHyDbgPrintScaleY;
 
-    fn_8039F0B8();
-    lbl_80570984 = 0.0f;
-    lbl_80570988 = 0.0f;
-    lbl_8057098C = 1.0f;
-    lbl_80570990 = 1.0f;
+    IzDbgPrint_Init();
+    gHyDbgPrintOffsetX = 0.0f;
+    gHyDbgPrintOffsetY = 0.0f;
+    gHyDbgPrintScaleX = 1.0f;
+    gHyDbgPrintScaleY = 1.0f;
     return 1;
 }
 
-s32 fn_80360FF8(void) {
+s32 HyDbgPrint_ExitSystem(void) {
     M2C_UNK fn_8039F0EC();
     fn_8039F0EC();
     return 1;
 }
 
 void fn_8036101C(s32 arg0, s32 arg1) {
-    void fn_80373B24();
+    void HyTexture_Load();
 
-    fn_80373B24(arg0, 1);
+    HyTexture_Load(arg0, 1);
 }
 
 #pragma force_active on
-s32 lbl_80570980 = 0;  /* 0x80570980 */
-f32 lbl_80570984 = 0;  /* 0x80570984 */
-f32 lbl_80570988 = 0;  /* 0x80570988 */
-f32 lbl_8057098C = 0;  /* 0x8057098C */
-f32 lbl_80570990 = 0;  /* 0x80570990 */
+s32 gHyDbgPrintStack = 0;  /* 0x80570980 */
+f32 gHyDbgPrintOffsetX = 0;  /* 0x80570984 */
+f32 gHyDbgPrintOffsetY = 0;  /* 0x80570988 */
+f32 gHyDbgPrintScaleX = 0;  /* 0x8057098C */
+f32 gHyDbgPrintScaleY = 0;  /* 0x80570990 */

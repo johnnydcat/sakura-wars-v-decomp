@@ -1,6 +1,6 @@
 /* Functions from 0x80214310 to 0x8021486C, a part of text_80214310.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_StrRef_release_obj T_StrRef_release_obj;
@@ -11,8 +11,8 @@ typedef struct T_StrRef_release_obj T_StrRef_release_obj;
 struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
 
 s32 strlen(u8 *);
-s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
-M2C_UNK fn_8037D0E8(void *, s32);
+s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
+M2C_UNK IzFree(void *, s32);
 
 static inline void StrRef_init(void **self, const char *s) {
     u32 flag;
@@ -28,7 +28,7 @@ static inline void StrRef_init(void **self, const char *s) {
         if (s == NULL || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98(self, s, len, 0);
+            ret = IzStringRep_Create(self, s, len, 0);
         }
     } else {
         ret = 0;
@@ -45,70 +45,70 @@ static inline void StrRef_release(void **self) {
         count = obj->f8 - 1;
         obj->f8 = count;
         if (count == 0) {
-            fn_8037D0E8(obj, 0);
+            IzFree(obj, 0);
         }
     }
 }
 
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
-extern void fn_80093E54();
-void *fn_80214384(void *arg0, s32 arg1);
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_8040B4D8[16] = {
-    0, 0, &fn_80214384, &fn_80093E54,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8, &fn_8006B61C, &fn_80093DC0
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
+extern void MrsUnit_Phase1Pre();
+void *AdvTrustLog_dtor(void *arg0, s32 arg1);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *AdvTrustLog_vtbl[16] = {
+    0, 0, &AdvTrustLog_dtor, &MrsUnit_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill, &MrsUnit_SaveHsl, &MrsUnit_PrintStatus
 };  /* 0x8040B4D8 size 0x40 */
 
-void *fn_80214310(Obj8040B4D8 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    void *fn_8001787C(s32);
-    void *fn_8006ABC0(void *, void *);
+void *AdvTrustLog_ctor(AdvTrustLog *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
+    void *GnkTask_New(s32);
+    void *MrsFlagLogView_ctor(void *, void *);
     M2C_UNK fn_8006AD34(void *, s32, s32, s32, s32, s32);
     
     void *obj;
 
-    fn_80093C3C(arg0, arg1, 0x1011);
-    arg0->f10 = lbl_8040B4D8;
-    obj = fn_8001787C(0x54);
+    MrsUnit_ctor(arg0, arg1, 0x1011);
+    arg0->f10 = AdvTrustLog_vtbl;
+    obj = GnkTask_New(0x54);
     if (obj != NULL) {
-        obj = fn_8006ABC0(obj, arg0);
+        obj = MrsFlagLogView_ctor(obj, arg0);
     }
     arg0->f94 = obj;
     fn_8006AD34(obj, 8, 0x140, 0xC8, 0xE, 0x17);
     return arg0;
 }
 
-void *fn_80214384(void *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *AdvTrustLog_dtor(void *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_80093D04(arg0, 0);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_802143DC(Obj8040B4D8 *arg0, s32 arg1, s32 arg2) {
+void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8006AE00(void *, void **, s32);
-    s32 fn_802007B8(s32);
-    M2C_UNK fn_803AC664(void **, const char *, ...);
+    s32 AdvGetTrust(s32);
+    M2C_UNK IzString_Format(void **, const char *, ...);
     
-    extern char *lbl_8056FC10;
+    extern char *gIzEmptyString;
     T_StrRef_release_obj *fmt;
     void *pos;
     void *neg;
@@ -116,21 +116,21 @@ void fn_802143DC(Obj8040B4D8 *arg0, s32 arg1, s32 arg2) {
 
     fmt = NULL;
     if (arg2 >= 0) {
-        fn_803AC664((void **)&fmt, "%s +%d", fn_802007B8(arg1), arg2);
+        IzString_Format((void **)&fmt, "%s +%d", AdvGetTrust(arg1), arg2);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {
-            s = lbl_8056FC10;
+            s = gIzEmptyString;
         }
         StrRef_init(&pos, s);
         fn_8006AE00(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
-        fn_803AC664((void **)&fmt, "%s -%d", fn_802007B8(arg1), -arg2);
+        IzString_Format((void **)&fmt, "%s -%d", AdvGetTrust(arg1), -arg2);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {
-            s = lbl_8056FC10;
+            s = gIzEmptyString;
         }
         StrRef_init(&neg, s);
         fn_8006AE00(arg0->f94, &neg, 0xFF8080FF);
@@ -139,12 +139,12 @@ void fn_802143DC(Obj8040B4D8 *arg0, s32 arg1, s32 arg2) {
     StrRef_release((void **)&fmt);
 }
 
-void fn_80214608(Obj8040B4D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void AdvTrustLog_AddCooperation(AdvTrustLog *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8006AE00(void *, void **, s32);
-    s32 fn_802007B8(s32);
-    M2C_UNK fn_803AC664(void **, const char *, ...);
+    s32 AdvGetTrust(s32);
+    M2C_UNK IzString_Format(void **, const char *, ...);
     
-    extern char *lbl_8056FC10;
+    extern char *gIzEmptyString;
     T_StrRef_release_obj *fmt;
     void *pos;
     void *neg;
@@ -152,21 +152,21 @@ void fn_80214608(Obj8040B4D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     fmt = NULL;
     if (arg3 >= 0) {
-        fn_803AC664((void **)&fmt, "%s+%s +%d", fn_802007B8(arg1), fn_802007B8(arg2), arg3);
+        IzString_Format((void **)&fmt, "%s+%s +%d", AdvGetTrust(arg1), AdvGetTrust(arg2), arg3);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {
-            s = lbl_8056FC10;
+            s = gIzEmptyString;
         }
         StrRef_init(&pos, s);
         fn_8006AE00(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
-        fn_803AC664((void **)&fmt, "%s+%s -%d", fn_802007B8(arg1), fn_802007B8(arg2), -arg3);
+        IzString_Format((void **)&fmt, "%s+%s -%d", AdvGetTrust(arg1), AdvGetTrust(arg2), -arg3);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {
-            s = lbl_8056FC10;
+            s = gIzEmptyString;
         }
         StrRef_init(&neg, s);
         fn_8006AE00(arg0->f94, &neg, 0xFF8080FF);

@@ -4,7 +4,7 @@
 #include "cls/Obj803ED438.h"
 typedef struct Str803BA128 { char s0[0x1D]; char s1D[0x1F]; char s3C[0x1C]; char s58[0x19]; char s71[0x29]; char s9A[0x1F]; char sB9[0x1F]; char sD8[0xF]; char sE7[0xF]; char sF6[0x12]; char s108[0x12]; char s11A[0x14]; char s12E[0x14]; char s142[0x15]; char s157[0x18]; char s16F[0x1E]; char s18D[0x21]; char s1AE[0x27]; char s1D5[0x18]; char s1ED[0x21]; char s20E[0x21]; char s22F[0x13]; char s242[0x13]; char s255[0x11]; char s266[0x13]; char s279[0x14]; char s28D[0x16]; char s2A3[0x13]; char s2B6[0x27]; char s2DD[0x18]; char s2F5[0x21]; char s316[0x19]; char s32F[0x16]; char s345[0x19]; char s35E[0x19]; char s377[0x21]; } Str803BA128; /* lbl_803BA128: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
-/* S800D74F0: first parameter of fn_800D74F0, fn_800D7588, fn_800D7A78, fn_800D7B60 */
+/* S800D74F0: first parameter of SysMemcardCheck_StateDataExistCheck, SysMemcardCheck_StateDataBrokenCheck, SysMemcardCheck_StateCapacityCheck, SysMemcardCheck_StateDataCreateCheck */
 #define S800D74F0_MEMBERS \
     u8 p0[0x64]; \
     s32 f64; \
@@ -21,33 +21,33 @@ struct T_fn_800D6918_pad { T_fn_800D6918_pad_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 extern const Str803BA128 lbl_803BA128;
 
-extern void *lbl_803ED348[];
+extern void *SysMemcardCheck_vtbl[];
 
 M2C_UNK fn_8001788C(s32,void*,...);
 
 s32 fn_8000C10C(void);
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
 
 void fn_800D8064(s32,void*,s32);
 
-extern Obj803ED438_Ptmf lbl_803ECFAC;
+extern Obj803ED438_Ptmf SysOption_State1_pmf;
 
-void fn_800D6918(void*); void fn_800D74F0(S800D74F0 *); void fn_800D7588(S800D74F0 *); void fn_800D7A74(void*); void fn_800D7A78(S800D74F0 *); void fn_800D7B60(S800D74F0 *);
-Obj803ED438_Ptmf lbl_803ED2E8={0,-1,(s32)fn_800D6918};
-static Obj803ED438_Ptmf menuStateD6918_1={0,-1,(s32)fn_800D74F0};
-static Obj803ED438_Ptmf menuStateD6918_2={0,-1,(s32)fn_800D7588};
-static Obj803ED438_Ptmf menuStateD6918_3={0,-1,(s32)fn_800D7A74};
-static Obj803ED438_Ptmf menuStateD6918_4={0,-1,(s32)fn_800D7A78};
-static Obj803ED438_Ptmf menuStateD6918_5={0,-1,(s32)fn_800D7B60};
-static Obj803ED438_Ptmf menuStateD6918_6={0,-1,(s32)fn_800D6918};
-static Obj803ED438_Ptmf menuStateD6918_7={0,-1,(s32)fn_800D6918};
+void SysMemcardCheck_StateStart(void*); void SysMemcardCheck_StateDataExistCheck(S800D74F0 *); void SysMemcardCheck_StateDataBrokenCheck(S800D74F0 *); void SysMemcardCheck_State3(void*); void SysMemcardCheck_StateCapacityCheck(S800D74F0 *); void SysMemcardCheck_StateDataCreateCheck(S800D74F0 *);
+Obj803ED438_Ptmf SysMemcardCheck_StateTable={0,-1,(s32)SysMemcardCheck_StateStart};
+static Obj803ED438_Ptmf menuStateD6918_1={0,-1,(s32)SysMemcardCheck_StateDataExistCheck};
+static Obj803ED438_Ptmf menuStateD6918_2={0,-1,(s32)SysMemcardCheck_StateDataBrokenCheck};
+static Obj803ED438_Ptmf menuStateD6918_3={0,-1,(s32)SysMemcardCheck_State3};
+static Obj803ED438_Ptmf menuStateD6918_4={0,-1,(s32)SysMemcardCheck_StateCapacityCheck};
+static Obj803ED438_Ptmf menuStateD6918_5={0,-1,(s32)SysMemcardCheck_StateDataCreateCheck};
+static Obj803ED438_Ptmf menuStateD6918_6={0,-1,(s32)SysMemcardCheck_StateStart};
+static Obj803ED438_Ptmf menuStateD6918_7={0,-1,(s32)SysMemcardCheck_StateStart};
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 extern u8 lbl_803B9758[];
 
@@ -55,11 +55,11 @@ u8 lbl_803B9758[];
 
 const char lbl_803B9A80[];
 
-void fn_800C9F20(void *arg0, s32 arg1, s32 arg2);
+void SysCaution_ReqCmdPrint(void *arg0, s32 arg1, s32 arg2);
 
-M2C_UNK fn_800C9F70(s32 arg0);
+M2C_UNK SysCaution_ReqCmdClose(s32 arg0);
 
-s32 fn_800C9FA4(void *arg0);
+s32 SysCaution_GetResult(void *arg0);
 
 s32 fn_800D62DC(void);
 
@@ -69,9 +69,9 @@ M2C_UNK __ptmf_test(s32);
 
 s32 fn_800D62E8(void);
 
-void fn_800D63C0(s32 arg0);
+void SysSaveLoadManager_McSave(s32 arg0);
 
-void fn_800D63CC(s32 arg0);
+void SysSaveLoadManager_McLoad(s32 arg0);
 
 void fn_800D6448(void);
 
@@ -79,19 +79,19 @@ void fn_800D6588(void);
 
 void fn_800D65D0(void);
 
-void *fn_800D6868(Obj803ED348 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_800D7FE8(void *, s32);
-    extern Obj803ED438_Ptmf lbl_803ED2E8;
+void *SysMemcardCheck_ctor(SysMemcardCheck *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK SysSaveLoadBase_ctor(void *, s32);
+    extern Obj803ED438_Ptmf SysMemcardCheck_StateTable;
 
-    fn_800D7FE8(arg0, arg1);
+    SysSaveLoadBase_ctor(arg0, arg1);
     arg0->f70 = arg2;
-    arg0->f10 = lbl_803ED348;
+    arg0->f10 = SysMemcardCheck_vtbl;
     arg0->f0 = 0x434D4C53;
     arg0->f74 = arg3;
     arg0->f78 = arg4;
     arg0->f7C = 0;
     arg0->f80 = 0;
-    arg0->f34 = lbl_803ED2E8;
+    arg0->f34 = SysMemcardCheck_StateTable;
     arg0->f4C = 0;
     arg0->f4 |= 0x80000000;
     return arg0;
@@ -99,8 +99,8 @@ void *fn_800D6868(Obj803ED348 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 /* the pads are cleared through an inline getter in a loop: the array base is then a late backend temp
    (the target colours it before the element loads) */
-extern void *lbl_8043B948[4];
-static inline void *GetPadD6918(s32 i) { return lbl_8043B948[i]; }
+extern void *gGnkPads[4];
+static inline void *GetPadD6918(s32 i) { return gGnkPads[i]; }
 typedef struct T_fn_800D6918_arg0 T_fn_800D6918_arg0;
 typedef struct T_fn_800D6918_arg0 {
     u8 unused;
@@ -119,19 +119,19 @@ typedef struct T_fn_800D6918_arg0 {
     s32 f74;
     s32 f78;
 } T_fn_800D6918_arg0;
-void fn_800D6918(void *self) {
+void SysMemcardCheck_StateStart(void *self) {
 
-extern Obj803ED438_Ptmf lbl_803ED2E8;
+extern Obj803ED438_Ptmf SysMemcardCheck_StateTable;
 
 T_fn_800D6918_arg0 *arg0=self;
-u8 *data=(u8*)&lbl_803ED2E8;
+u8 *data=(u8*)&SysMemcardCheck_StateTable;
 Obj803ED438_Ptmf tmp0,tmp1,tmp2,tmp3,tmp4;
 s32 __ptmf_test(s32);
 void fn_8000BE78(void); void fn_8000BF20(void); s32 fn_8000C10C(void); u64 fn_8000C3EC(void);
 void fn_800D8064(s32,void*,s32);
-void fn_800C9F20(void*,s32,s32); s32 fn_800C9FA4(void*);
+void SysCaution_ReqCmdPrint(void*,s32,s32); s32 SysCaution_GetResult(void*);
 void fn_80019518(void);
-extern void *lbl_8043B948[4]; extern s32 lbl_8056FCE4,lbl_8056FCE8;
+extern void *gGnkPads[4]; extern s32 lbl_8056FCE4,lbl_8056FCE8;
 extern const f32 lbl_80572088;
 extern const f32 lbl_8057208C;
     f32 timer;
@@ -269,7 +269,7 @@ extern const f32 lbl_8057208C;
         break;
     case 0x1F4:
         if ((s32) arg0->f74 == 0) {
-            fn_800C9F20(arg0->f70, 0, -1);
+            SysCaution_ReqCmdPrint(arg0->f70, 0, -1);
             arg0->f4C = 0x8FC;
             return;
         }
@@ -277,7 +277,7 @@ extern const f32 lbl_8057208C;
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x1F5:
-        fn_800C9F20(arg0->f70, 0, 0x2F);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x2F);
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x1F6:
@@ -291,7 +291,7 @@ extern const f32 lbl_8057208C;
     case 0x1F7:
         timer=arg0->f44;
         if (!(lbl_8057208C < timer)) {
-            fn_800C9F20(arg0->f70, 0, -1);
+            SysCaution_ReqCmdPrint(arg0->f70, 0, -1);
             arg0->f4C = 0x8FC;
             return;
         }
@@ -315,11 +315,11 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0x44C:
-        fn_800C9F20(arg0->f70, 0, 0x2A);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x2A);
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x44D:
-        temp_r3_4 = fn_800C9FA4(arg0->f70);
+        temp_r3_4 = SysCaution_GetResult(arg0->f70);
         switch (temp_r3_4) {
         case 1:
             arg0->f4C = 0x514;
@@ -361,11 +361,11 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0x7D1:
-        fn_800C9F20(arg0->f70, 0, 0x30);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x30);
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x7D2:
-        temp_r3_5 = fn_800C9FA4(arg0->f70);
+        temp_r3_5 = SysCaution_GetResult(arg0->f70);
         switch (temp_r3_5) {
         case 1:
             arg0->f4C = 0x960;
@@ -387,11 +387,11 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0x835:
-        fn_800C9F20(arg0->f70, 0, 0x2C);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x2C);
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x836:
-        temp_r3_7 = fn_800C9FA4(arg0->f70);
+        temp_r3_7 = SysCaution_GetResult(arg0->f70);
         switch (temp_r3_7) {
         case 1:
             arg0->f4C = 0x960;
@@ -403,7 +403,7 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0x8FC:
-        fn_800C9F20(arg0->f70, 0, -1);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, -1);
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x8FD:
@@ -415,7 +415,7 @@ extern const f32 lbl_8057208C;
         }
         break;
     case 0x960:
-        fn_800C9F20(arg0->f70, 0, -1);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, -1);
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x961:
@@ -428,13 +428,13 @@ extern const f32 lbl_8057208C;
         break;
     case 0xBB8:
         switch(fn_8000C3EC()) {
-        case 1: fn_800C9F20(arg0->f70,0,0x62); break;
-        case 2: fn_800C9F20(arg0->f70,0,0x63); break;
+        case 1: SysCaution_ReqCmdPrint(arg0->f70,0,0x62); break;
+        case 2: SysCaution_ReqCmdPrint(arg0->f70,0,0x63); break;
         }
         arg0->f4C++;
         return;
     case 0xBB9:
-        temp_r3_10 = fn_800C9FA4(arg0->f70);
+        temp_r3_10 = SysCaution_GetResult(arg0->f70);
         switch (temp_r3_10) {
         case 1:
             arg0->f4C = 0xBBB;
@@ -472,8 +472,8 @@ extern const f32 lbl_8057208C;
         break;
     case 0xC80:
         switch(fn_8000C3EC()) {
-        case 8: case 9: fn_800C9F20(arg0->f70,0,0x61); break;
-        case 6: fn_800C9F20(arg0->f70,0,0x65); break;
+        case 8: case 9: SysCaution_ReqCmdPrint(arg0->f70,0,0x61); break;
+        case 6: SysCaution_ReqCmdPrint(arg0->f70,0,0x65); break;
         }
         arg0->f4C++;
         break;
@@ -487,7 +487,7 @@ extern const f32 lbl_8057208C;
         break;
     }
 }
-void fn_800D74F0(S800D74F0 *arg0) {
+void SysMemcardCheck_StateDataExistCheck(S800D74F0 *arg0) {
 s32 fn_8000C10C();
 s32 fn_8000C21C();
 M2C_UNK fn_8001788C(s32, void *, ...);
@@ -504,21 +504,21 @@ fn_800D80E4(arg0,10);
 }
 }
 
-void fn_800D7588(S800D74F0 *arg0) {
+void SysMemcardCheck_StateDataBrokenCheck(S800D74F0 *arg0) {
     s32 fn_8000C10C();
     s32 fn_8000C2C4();
     s32 fn_8000C118();
     M2C_UNK fn_8000C0B8();
     u64 fn_8000C3EC(void);
-    s32 fn_800116AC();
-    void fn_800D63CC(s32);
+    s32 GnkGetBufferHeap();
+    void SysSaveLoadManager_McLoad(s32);
     s32 fn_800D62DC(void);
     s32 fn_800D62E8();
     M2C_UNK fn_8001788C(s32, void *, ...);
     M2C_UNK fn_800D80E4(void *, s32);
-    void fn_800C9F20(void *, s32, s32);
-    s32 fn_800C9FA4(void *);
-    M2C_UNK fn_800C9F70(s32);
+    void SysCaution_ReqCmdPrint(void *, s32, s32);
+    s32 SysCaution_GetResult(void *);
+    M2C_UNK SysCaution_ReqCmdClose(s32);
     M2C_UNK fn_8001743C();
     M2C_UNK fn_800173EC();
     M2C_UNK fn_800193F8();
@@ -534,7 +534,7 @@ void fn_800D7588(S800D74F0 *arg0) {
         if (fn_8000C2C4() != 0) {
             arg0->f6C = 0x12C;
         } else {
-            fn_800D63CC(fn_800116AC());
+            SysSaveLoadManager_McLoad(GnkGetBufferHeap());
             arg0->f6C = arg0->f6C + 1;
         }
         break;
@@ -571,20 +571,20 @@ void fn_800D7588(S800D74F0 *arg0) {
         }
         break;
     case 0x12C:
-        fn_800C9F20(arg0->f70, 0, 0x36);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x36);
         arg0->f6C = arg0->f6C + 1;
         break;
     case 0x12D:
-        if (fn_800C9FA4(arg0->f70) == 1) {
+        if (SysCaution_GetResult(arg0->f70) == 1) {
             arg0->f6C = arg0->f6C + 1;
         }
         break;
     case 0x12E:
-        fn_800C9F20(arg0->f70, 0, 0x37);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x37);
         arg0->f6C = arg0->f6C + 1;
         break;
     case 0x12F:
-        switch (fn_800C9FA4(arg0->f70)) {
+        switch (SysCaution_GetResult(arg0->f70)) {
         case 1:
             arg0->f6C = 0x190;
             break;
@@ -595,7 +595,7 @@ void fn_800D7588(S800D74F0 *arg0) {
         }
         break;
     case 0x190:
-        fn_800C9F70(((s32)arg0->f70));
+        SysCaution_ReqCmdClose(((s32)arg0->f70));
         fn_8001743C();
         lbl_8056FCE8 = 1;
         fn_8001941C(1);
@@ -641,21 +641,21 @@ void fn_800D7588(S800D74F0 *arg0) {
         }
         break;
     case 0x1F4:
-        fn_800C9F20(arg0->f70, 0, 0x39);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x39);
         arg0->f6C = arg0->f6C + 1;
         break;
     case 0x1F5:
-        if (fn_800C9FA4(arg0->f70) == 1) {
+        if (SysCaution_GetResult(arg0->f70) == 1) {
             fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s20E));
             fn_800D80E4(arg0, 0xC);
         }
         break;
     case 0x258:
-        fn_800C9F20(arg0->f70, 0, 0x3A);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x3A);
         arg0->f6C = arg0->f6C + 1;
         break;
     case 0x259:
-        if (fn_800C9FA4(arg0->f70) == 1) {
+        if (SysCaution_GetResult(arg0->f70) == 1) {
             fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s16F));
             fn_800D80E4(arg0, 0xD);
         }
@@ -663,18 +663,18 @@ void fn_800D7588(S800D74F0 *arg0) {
     }
 }
 
-void fn_800D7A74(void *arg0) {
-    void fn_800D7A78(S800D74F0 *);
-    fn_800D7A78(arg0);
+void SysMemcardCheck_State3(void *arg0) {
+    void SysMemcardCheck_StateCapacityCheck(S800D74F0 *);
+    SysMemcardCheck_StateCapacityCheck(arg0);
 }
 
-void fn_800D7A78(S800D74F0 *arg0) {
+void SysMemcardCheck_StateCapacityCheck(S800D74F0 *arg0) {
     s32 fn_8000C10C();
     s32 fn_8000C270();
     M2C_UNK fn_8001788C(s32, void *, ...);
     M2C_UNK fn_800D80E4(void *, s32);
-    void fn_800C9F20(void *, s32, s32);
-    s32 fn_800C9FA4(void *);
+    void SysCaution_ReqCmdPrint(void *, s32, s32);
+    s32 SysCaution_GetResult(void *);
 
     s32 temp_r0;
 
@@ -692,11 +692,11 @@ void fn_800D7A78(S800D74F0 *arg0) {
         }
         break;
     case 0x64:
-        fn_800C9F20(arg0->f70, 0, 0x2E);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x2E);
         arg0->f6C = arg0->f6C + 1;
         break;
     case 0x65:
-        if (fn_800C9FA4(arg0->f70) == 1) {
+        if (SysCaution_GetResult(arg0->f70) == 1) {
             fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s242));
             fn_800D80E4(arg0, 8);
         }
@@ -704,19 +704,19 @@ void fn_800D7A78(S800D74F0 *arg0) {
     }
 }
 
-void fn_800D7B60(S800D74F0 *arg0) {
+void SysMemcardCheck_StateDataCreateCheck(S800D74F0 *arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     M2C_UNK fn_800D80E4(void *, s32);
 
     extern s32 lbl_8056FCE8;
-    void fn_800C9F20(void *, s32, s32);
-    s32 fn_800C9FA4(void *);
+    void SysCaution_ReqCmdPrint(void *, s32, s32);
+    s32 SysCaution_GetResult(void *);
     s32 fn_8000C10C(void);
     u64 fn_8000C3EC(void);
     M2C_UNK fn_8001743C();
     M2C_UNK fn_8001941C(M2C_UNK);
-    s32 fn_800116AC();
-    void fn_800D63C0();
+    s32 GnkGetBufferHeap();
+    void SysSaveLoadManager_McSave();
     s32 fn_800D62DC(void);
     M2C_UNK fn_800173EC();
     M2C_UNK fn_800193F8();
@@ -724,7 +724,7 @@ void fn_800D7B60(S800D74F0 *arg0) {
 
     switch (arg0->f6C) {
     case 0:
-        fn_800C9F70(((s32)arg0->f70));
+        SysCaution_ReqCmdClose(((s32)arg0->f70));
         fn_8001743C();
         lbl_8056FCE8 = 1;
         fn_8001941C(1);
@@ -737,8 +737,8 @@ void fn_800D7B60(S800D74F0 *arg0) {
         break;
     case 2:
         if (fn_8000C10C() == 0) {
-            fn_800116AC();
-            fn_800D63C0();
+            GnkGetBufferHeap();
+            SysSaveLoadManager_McSave();
             arg0->f6C++;
         }
         break;
@@ -773,21 +773,21 @@ void fn_800D7B60(S800D74F0 *arg0) {
         }
         break;
     case 0x64:
-        fn_800C9F20(arg0->f70, 0, 0x2B);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x2B);
         arg0->f6C++;
         break;
     case 0x65:
-        if (fn_800C9FA4(arg0->f70) == 1) {
+        if (SysCaution_GetResult(arg0->f70) == 1) {
             fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s316));
             fn_800D80E4(arg0, 0xE);
         }
         break;
     case 0xC8:
-        fn_800C9F20(arg0->f70, 0, 0x3C);
+        SysCaution_ReqCmdPrint(arg0->f70, 0, 0x3C);
         arg0->f6C++;
         break;
     case 0xC9:
-        if (fn_800C9FA4(arg0->f70) == 1) {
+        if (SysCaution_GetResult(arg0->f70) == 1) {
             fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s32F));
             fn_800D80E4(arg0, 0xF);
         }
@@ -795,51 +795,51 @@ void fn_800D7B60(S800D74F0 *arg0) {
     }
 }
 
-void *fn_800D7E14(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void *SysMemcardCheck_dtor(void *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_80017824(arg0, 0);
+                GnkTask_dtor(arg0, 0);
             }
         }
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_800D7FE8(void *arg0, s32 arg1);
+M2C_UNK SysSaveLoadBase_ctor(void *arg0, s32 arg1);
 
 M2C_UNK fn_8001941C(s32);
 
 s32 fn_800193F8();
 
 /* .data 803ED348-803ED380 */
-void fn_800074F8();
+void IzTask_Kill();
 
 void fn_8000C3FC();
 void fn_8000C40C();
 void fn_8000C41C();
 void fn_8000C47C();
 
-void fn_803ABC64();
+void IzTask_Phase1Post();
 
-void fn_803ABC6C();
+void IzTask_Phase2Post();
 
-void fn_803ABC74();
+void IzTask_Phase3Post();
 
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void *lbl_803ED348[14] = {
-    0, 0, &fn_800D7E14, &fn_8000C47C,
-    &fn_803ABC64, &fn_8000C41C, &fn_803ABC6C, &fn_8000C40C,
-    &fn_803ABC74, &fn_8000C3FC, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void *SysMemcardCheck_vtbl[14] = {
+    0, 0, &SysMemcardCheck_dtor, &fn_8000C47C,
+    &IzTask_Phase1Post, &fn_8000C41C, &IzTask_Phase2Post, &fn_8000C40C,
+    &IzTask_Phase3Post, &fn_8000C3FC, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 
 /* .rodata 803BA128-803BA4C0 */

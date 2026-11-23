@@ -27,7 +27,7 @@ typedef struct Obj803E5E38_f28_f30 { Obj803E5E38_f28_f30_MEMBERS } Obj803E5E38_f
     f32 fB4; \
     f32 fB8;
 typedef struct Obj803E5E38_f28_f20 { Obj803E5E38_f28_f20_MEMBERS } Obj803E5E38_f28_f20;
-/* Obj803E5E38_f28: object pointed to by Obj803E5E38.f28 (pointee struct, s52) */
+/* Obj803E5E38_f28: object pointed to by AbkAction608.f28 (pointee struct, s52) */
 #define Obj803E5E38_f28_MEMBERS \
     u8 p0[0x20]; \
     struct Obj803E5E38_f28_f20 *f20; \
@@ -38,30 +38,30 @@ typedef struct Obj803E5E38_f28_f20 { Obj803E5E38_f28_f20_MEMBERS } Obj803E5E38_f
     u8 p34[0x24]; \
     u16 f58;
 typedef struct Obj803E5E38_f28 { Obj803E5E38_f28_MEMBERS } Obj803E5E38_f28;
-/* Obj803E5E38_f2C: object pointed to by Obj803E5E38.f2C (pointee struct, s52) */
+/* Obj803E5E38_f2C: object pointed to by AbkAction608.f2C (pointee struct, s52) */
 #define Obj803E5E38_f2C_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8; \
     u32 fC;
 typedef struct Obj803E5E38_f2C { Obj803E5E38_f2C_MEMBERS } Obj803E5E38_f2C;
-/* Obj803E5E38: vtable lbl_803E5E38 (auto/text_80043300.c); ctor/dtor fn_80043300; alloc size 0x34 */
+/* AbkAction608: vtable AbkAction608_vtbl (auto/text_80043300.c); ctor/dtor AbkAction608_ctor; alloc size 0x34 */
 #define Obj803E5E38_MEMBERS \
     u32 f0; \
     void *f4; \
-    Obj803E5148 *f8; \
+    AbkData *f8; \
     u8 pC[0x1C]; \
     Obj803E5E38_f28 *f28; \
     struct Obj803E5E38_f2C *f2C; \
     f32 f30;
-typedef struct Obj803E5E38 { Obj803E5E38_MEMBERS } Obj803E5E38;
+typedef struct AbkAction608 { Obj803E5E38_MEMBERS } AbkAction608;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80043624_p T_fn_80043624_p;
 #define T_fn_80043624_p_MEMBERS \
     u8 p0[0x30]; \
     f32 f30;
 struct T_fn_80043624_p { T_fn_80043624_p_MEMBERS };
-extern void *lbl_803E5E38[16];
+extern void *AbkAction608_vtbl[16];
 
 extern s32 lbl_8056FDA0;
 
@@ -70,48 +70,48 @@ extern s32 lbl_8056FDA0;
 static inline void VBase4_v13(Obj803E5180V *obj) { obj->m80021C54(); }
 
 typedef void *Ret80022978;
-Ret80022978 fn_80022978(void *);
+Ret80022978 AbkAction_ctor(void *);
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-void fn_8001BB1C(void *);
+void AbkDelete(void *);
 
 void * fn_8001FE80(void *arg0, s32 arg1);
 
-M2C_UNK fn_80022A28(void *arg0, s32 arg1);
+M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
-void fn_80022AC4(void);
+void AbkAction_OnMessage(void);
 
-void fn_80022C3C(void);
+void AbkAction_CalcEnter(void);
 
-void fn_80022C44(void);
+void AbkAction_CalcExit(void);
 
-void fn_80022C48(void);
+void AbkAction_CalcHold(void);
 
-void fn_80022C4C(void);
+void AbkAction_CalcPost(void);
 
-void fn_80022D70(void);
+void AbkAction_DrawEnter(void);
 
-void fn_80022D74(void);
+void AbkAction_DrawUpdate(void);
 
-void fn_80022D78(void);
+void AbkAction_DrawExit(void);
 
-void fn_80022D7C(void);
+void AbkAction_DrawHold(void);
 
-void fn_80022D80(void);
+void AbkAction_DrawPost(void);
 
 
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-M2C_UNK fn_80043300(Obj803E5E38 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
- void *fn_80022978(void *);
+M2C_UNK AbkAction608_ctor(AbkAction608 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
+ void *AbkAction_ctor(void *);
  void *fn_8001FE80(void *,s32);
  Obj803E5E38_f28 *data; u32 count; R_fn_8001FE80 *found;
  u32 index; Obj803E5E38_f28_f30 *table; u32 raw;
- fn_80022978(arg0);
+ AbkAction_ctor(arg0);
  data=arg0->f28;
- arg0->f4=lbl_803E5E38;
+ arg0->f4=AbkAction608_vtbl;
  if(data->f2C==0) {
  index=arg0->f2C->f4;
  table=data->f30;
@@ -130,34 +130,34 @@ M2C_UNK fn_80043300(Obj803E5E38 *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
 }
 #pragma global_optimizer reset
 
-void *fn_8004341C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C(void *);
+void *AbkAction608_dtor(void *arg0, s32 arg1) {
+    M2C_UNK AbkAction_dtor(void *, s32);
+    void AbkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_80022A28(arg0, 0);
+        AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80043474(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_80043300(Obj803E5E38 *, void *, M2C_UNK, M2C_UNK);
-    Obj803E5E38 *ptr;
+void AbkAction608_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_UNK AbkAction608_ctor(AbkAction608 *, void *, M2C_UNK, M2C_UNK);
+    AbkAction608 *ptr;
 
-    ptr = (Obj803E5E38 *)(void *) fn_8001BB14(0x34);
+    ptr = (AbkAction608 *)(void *) AbkNew(0x34);
     if (ptr != NULL) {
-        fn_80043300(ptr, arg0, arg1, arg2);
+        AbkAction608_ctor(ptr, arg0, arg1, arg2);
     }
 }
 
-s32 fn_800434D4(void) {
+s32 AbkAction608_GetType(void) {
     return 0x260;
 }
 
-void fn_800434DC(Obj803E5E38 *arg0) {
+void AbkAction608_CalcUpdate(AbkAction608 *arg0) {
 
 void *fn_8001FE80(void *,s32);
 void fn_8036AFA8(void *,u32,void *,u32);
@@ -187,7 +187,7 @@ arg0->f28->f58|=1;
 }
 }
 
-void fn_80043624(s32 arg0, u32 arg1, f32 farg0) {
+void AbkAction608_AddParam(s32 arg0, u32 arg1, f32 farg0) {
     T_fn_80043624_p *p;
     f32 f;
 
@@ -198,7 +198,7 @@ void fn_80043624(s32 arg0, u32 arg1, f32 farg0) {
     }
 }
 
-void fn_80043644(Obj803E5E38 *arg0) {
+void AbkAction608_ResetParams(AbkAction608 *arg0) {
     
     arg0->f30 = (f32) 0.0f;
 }
@@ -213,11 +213,11 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* .data 0x803E5E38-0x803E5E78 */
-void *lbl_803E5E38[16] = {
-    0, 0, &fn_8004341C, &fn_80022C3C,
-    &fn_800434DC, &fn_80022C44, &fn_80022C48, &fn_80022C4C,
-    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
-    &fn_80022D80, &fn_80022AC4, &fn_80043624, &fn_80043644
+void *AbkAction608_vtbl[16] = {
+    0, 0, &AbkAction608_dtor, &AbkAction_CalcEnter,
+    &AbkAction608_CalcUpdate, &AbkAction_CalcExit, &AbkAction_CalcHold, &AbkAction_CalcPost,
+    &AbkAction_DrawEnter, &AbkAction_DrawUpdate, &AbkAction_DrawExit, &AbkAction_DrawHold,
+    &AbkAction_DrawPost, &AbkAction_OnMessage, &AbkAction608_AddParam, &AbkAction608_ResetParams
 };
 
 } /* extern "C" */

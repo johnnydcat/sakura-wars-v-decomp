@@ -1,8 +1,8 @@
 /* Functions from 0x8020088C to 0x80200D74 (a part of text_802007B8.c cut where an original source file begins, and its static initialiser fn_80200CD4, was text_80200CD4.c). */
 #include "common.h"
 typedef struct StrPool_803C9090 { char s0[15]; char sF[13]; char s1C[20]; } StrPool_803C9090;
-#include "cls/Obj803EAB08.h"
-#include "cls/Obj803EC450.h"
+#include "cls/MrsUnit.h"
+#include "cls/GnuParts.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -18,42 +18,42 @@ extern const volatile f32 lbl_80574794 = 100.0f;
 extern const volatile f32 lbl_80574798 = 1.0f;
 extern const volatile f32 lbl_8057479C = 0.5f;
 extern const u32 lbl_8040A138[0x14];
-extern u32 lbl_8040A188[0x10];
+extern u32 AdvFuro_vtbl[0x10];
 
-void *fn_8020088C(Obj8040A188 *arg0, M2C_UNK arg1) {
-    M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    void fn_80200950(Obj8040A188 *arg0);
-    M2C_UNK fn_8009518C(void *, void *);
+void *AdvFuro_ctor(AdvFuro *arg0, M2C_UNK arg1) {
+    M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
+    void fn_80200950(AdvFuro *arg0);
+    M2C_UNK MrsUnit_AddCommandTable(void *, void *);
 
-    fn_80093C3C(arg0, arg1, 0x1012);
-    arg0->f10 = lbl_8040A188;
-    ((void (*)(void *, void *))fn_80200950)(arg0, lbl_8040A188);
-    fn_8009518C(arg0, (void *)lbl_8040A138);
+    MrsUnit_ctor(arg0, arg1, 0x1012);
+    arg0->f10 = AdvFuro_vtbl;
+    ((void (*)(void *, void *))fn_80200950)(arg0, AdvFuro_vtbl);
+    MrsUnit_AddCommandTable(arg0, (void *)lbl_8040A138);
     return arg0;
 }
 
-void *fn_802008E4(Obj8040A188 *arg0, s32 arg1) {
-    M2C_UNK fn_80093D04(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    void fn_80200960(Obj8040A188 *, void *);
+void *AdvFuro_dtor(AdvFuro *arg0, s32 arg1) {
+    M2C_UNK MrsUnit_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    void fn_80200960(AdvFuro *, void *);
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_8040A188;
-        fn_80200960(arg0, lbl_8040A188);
-        fn_80093D04(arg0, 0);
+        arg0->f10 = AdvFuro_vtbl;
+        fn_80200960(arg0, AdvFuro_vtbl);
+        MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_80200950(Obj8040A188 *arg0) {
+void fn_80200950(AdvFuro *arg0) {
     arg0->f94 = 0;
     arg0->f98 = 0;
 }
 
-void fn_80200960(Obj8040A188 *arg0, void *) {
+void fn_80200960(AdvFuro *arg0, void *) {
     Obj803DFE00V *obj;
     Obj803DFE00V *owned;
 
@@ -70,30 +70,30 @@ void fn_80200960(Obj8040A188 *arg0, void *) {
     arg0->f4 = arg0->f4 & 0xFFFF0000;
 }
 
-void fn_802009E8(Obj8040A188 *arg0) {
-void *fn_80095D1C(s32); void fn_800B6C20(void *); void fn_800B8B6C(void *, f32); s32 fn_801D5200(void *, f32 *);
+void AdvFuro_Phase3Pre(AdvFuro *arg0) {
+void *MrsGetUnit(s32); void GnuParts_DrawRoot(void *); void fn_800B8B6C(void *, f32); s32 fn_801D5200(void *, f32 *);
 f32 sp8; f32 temp; s32 flags;
 if (arg0->f98 == NULL || !((flags = arg0->f4) & 0x8000)) return;
 if (!(flags & 0x4000)) {
-if (fn_801D5200(fn_80095D1C(0x1005), &sp8) != 0) {
+if (fn_801D5200(MrsGetUnit(0x1005), &sp8) != 0) {
 temp = lbl_80574798 - sp8;
 fn_800B8B6C(arg0->f98, lbl_80574794 * (temp * lbl_8057479C));
 }
 }
-fn_800B6C20(arg0->f98);
+GnuParts_DrawRoot(arg0->f98);
 }
 
-void fn_80200A78(Obj8040A188 *arg0) {
+void AdvFuro_StateLoad(AdvFuro *arg0) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
-    void *fn_8001787C(s32);
-    void *fn_800B8218(void *, void *, char *, char *, s32);
-    void *fn_8000D760(s32);
-    void *fn_800B8988(void *, void *);
-    s32 fn_800B8A9C(void *, s32);
-    void *fn_80095D1C(s32);
+    void *GnkTask_New(s32);
+    void *GnuSprite_ctor(void *, void *, char *, char *, s32);
+    void *GnkNew(s32);
+    void *GnuSpriteParts_ctor(void *, void *);
+    s32 GnuSpriteParts_SetAction(void *, s32);
+    void *MrsGetUnit(s32);
     s32 fn_801D5200(void *, f32 *);
     void fn_800B8B6C(void *, f32);
-    M2C_UNK fn_8009429C(void *, s32 *);
+    M2C_UNK MrsUnit_SetResult(void *, s32 *);
     extern StrPool_803C9090 lbl_803C9090;
     f32 sp10;
     s32 spC;
@@ -108,12 +108,12 @@ void fn_80200A78(Obj8040A188 *arg0) {
         arg0->f58 = -1;
         fn_800179FC(arg0, lbl_803C9090.s0);
         spC = -1;
-        fn_8009429C(arg0, &spC);
+        MrsUnit_SetResult(arg0, &spC);
         break;
     case 0:
-        p = fn_8001787C(0x5C);
+        p = GnkTask_New(0x5C);
         if (p != NULL) {
-            p = fn_800B8218(p, arg0, lbl_803C9090.sF, lbl_803C9090.s1C, 1);
+            p = GnuSprite_ctor(p, arg0, lbl_803C9090.sF, lbl_803C9090.s1C, 1);
         }
         arg0->f94 = (Obj803DFE00 *)p;
         arg0->f58 += 1;
@@ -129,43 +129,43 @@ void fn_80200A78(Obj8040A188 *arg0) {
         if (!(flags & 0x20000000)) {
             goto reset;
         }
-        p = fn_8000D760(0x134);
+        p = GnkNew(0x134);
         if (p != NULL) {
-            p = fn_800B8988(p, arg0->f94);
+            p = GnuSpriteParts_ctor(p, arg0->f94);
         }
-        arg0->f98 = (Obj803EC4D8 *)p;
-        fn_800B8A9C(p, 0);
+        arg0->f98 = (GnuSpriteParts *)p;
+        GnuSpriteParts_SetAction(p, 0);
         arg0->f98->fE4 = 3;
         arg0->f98->fE8 = 0;
         arg0->f98->fF0 |= 0x2000;
         arg0->f98->fF0 |= 0x1000;
-        fn_801D5200(fn_80095D1C(0x1005), &sp10);
+        fn_801D5200(MrsGetUnit(0x1005), &sp10);
         temp = lbl_80574798 - sp10;
         fn_800B8B6C(arg0->f98, lbl_80574794 * (temp * lbl_8057479C));
         arg0->f4 |= 0x2000;
         sp8 = 0;
-        fn_8009429C(arg0, &sp8);
+        MrsUnit_SetResult(arg0, &sp8);
         break;
     }
 }
 
-void fn_80200C04(Obj8040A188 *arg0, M2C_UNK arg1) {
-    void fn_80200960(Obj8040A188 *, void *);
-    void fn_80200950(Obj8040A188 *arg0);
-    M2C_UNK fn_8009429C(void *, s32 *);
+void AdvFuro_State1(AdvFuro *arg0, M2C_UNK arg1) {
+    void fn_80200960(AdvFuro *, void *);
+    void fn_80200950(AdvFuro *arg0);
+    M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
     fn_80200960(arg0, (void *) arg1);
     fn_80200950(arg0);
     sp8 = 0;
-    fn_8009429C(arg0, &sp8);
+    MrsUnit_SetResult(arg0, &sp8);
 }
 
-void fn_80200C4C(Obj8040A188 *arg0) {
-    M2C_UNK fn_8009429C(void *, s32 *);
+void AdvFuro_State2(AdvFuro *arg0) {
+    M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
     s32 done;
-    Obj803EC4D8 *obj;
+    GnuSpriteParts *obj;
 
     switch (arg0->f58) {
     case 0:
@@ -178,7 +178,7 @@ void fn_80200C4C(Obj8040A188 *arg0) {
         done = obj->f118 == obj->f124;
         if (done) {
             sp8 = 0;
-            fn_8009429C(arg0, &sp8);
+            MrsUnit_SetResult(arg0, &sp8);
         }
         break;
     }
@@ -190,26 +190,26 @@ struct PmfClass_80200CD4;
 typedef void (PmfClass_80200CD4::*PmfFn_80200CD4)(); /* a pointer to member function */
 typedef struct { u32 id; u32 name; PmfFn_80200CD4 fn; } Ent_80200CD4;
 
-extern void fn_80093E54();
-extern void fn_803ABC64();
-extern void fn_803ABC68();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void fn_800074F8();
-extern void fn_8006B61C();
-extern void fn_80093DC0();
+extern void MrsUnit_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Pre();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void IzTask_Kill();
+extern void MrsUnit_SaveHsl();
+extern void MrsUnit_PrintStatus();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") const u32 lbl_8040A138[0x14] = { 0x1, (u32)&lbl_80574778, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80574780, 0x0, 0x0, 0x0, 0x10121000, (u32)&lbl_80574788, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_80574790, 0x0, 0x0, 0x0 };
-__declspec(section ".data") u32 lbl_8040A188[0x10] = { 0x0, 0x0, (u32)fn_802008E4, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_802009E8, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8006B61C, (u32)fn_80093DC0 };
-static Ptmf_80200CD4 lbl_8040A1C8 = { 0x0, 0xFFFFFFFF, (u32)fn_80200A78 };
-static Ptmf_80200CD4 lbl_8040A1D4 = { 0x0, 0xFFFFFFFF, (u32)fn_80200C04 };
-static Ptmf_80200CD4 lbl_8040A1E0 = { 0x0, 0xFFFFFFFF, (u32)fn_80200C4C };
+__declspec(section ".data") u32 AdvFuro_vtbl[0x10] = { 0x0, 0x0, (u32)AdvFuro_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)AdvFuro_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
+static Ptmf_80200CD4 lbl_8040A1C8 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_StateLoad };
+static Ptmf_80200CD4 lbl_8040A1D4 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_State1 };
+static Ptmf_80200CD4 lbl_8040A1E0 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_State2 };
 
 extern const PmfFn_80200CD4 lbl_803C9750;
 

@@ -1,8 +1,8 @@
 /* Functions from 0x80372610 to 0x80373770, a part of text_80372610.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80439390.h"
-#include "cls/Obj80438A40.h"
-#include "cls/Obj80439648.h"
+#include "cls/HyTexUnit.h"
+#include "cls/HyBase.h"
+#include "cls/IzHeap.h"
 /* structs of this unit (struct conversion, hgen) */
 /* a render target's texture (at +0x68 of its owner): size and image */
 typedef struct RenderTex {
@@ -18,13 +18,13 @@ typedef struct RenderTarget {
     u8 p0[0x68];
     RenderTex f68;
 } RenderTarget;
-/* S803730C8: a view that renders to a target (fn_803730C8's arguments) */
+/* S803730C8: a view that renders to a target (HySystem_BeginRenderTexture's arguments) */
 typedef struct S803730C8 {
     u8 p0[0x3C];
     RenderTarget *f3C;
 } S803730C8;
 typedef struct Cfg726DC { s32 x0; s32 w, h; f32 xC; s32 x10, x14, x18, x1C, x20, x24, x28, x2C, x30, x34, x38, x3C; } Cfg726DC;
-/* the graphics system state (lbl_8050D7E0): the init config copied in, then heaps and the subsystem flags */
+/* the graphics system state (gHySystem): the init config copied in, then heaps and the subsystem flags */
 typedef struct GfxState {
     Cfg726DC cfg;
     s32 f40;
@@ -67,7 +67,7 @@ typedef struct T_lbl_8050D8B0 {
     s32 f20;
     u8 p24[0x4];
 } T_lbl_8050D8B0;
-/* frame statistics (lbl_8050D530; its first 0x68 bytes are copied to lbl_8050D480 each frame) */
+/* frame statistics (gHyPerfInfoWork; its first 0x68 bytes are copied to gHyPerfInfo each frame) */
 typedef struct T_lbl_8050D530 {
     u64 f0;
     u8 p8[0x10];
@@ -81,7 +81,7 @@ typedef struct T_lbl_8050D8D8 {
     u64 f10;
     u64 f18;
 } T_lbl_8050D8D8;
-/* the render view settings (lbl_8050D8F8) */
+/* the render view settings (gHyDisplay) */
 typedef struct T_lbl_8050D8F8 {
     f32 f0;
     s32 f4;
@@ -112,12 +112,12 @@ extern void *lbl_80570A60;
 /* This file's .bss from 0x8050D480. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
 #pragma cplusplus on
-static u8 lbl_8050D480[0xB0];
-static T_lbl_8050D530 lbl_8050D530;
-static GfxState lbl_8050D7E0;
+static u8 gHyPerfInfo[0xB0];
+static T_lbl_8050D530 gHyPerfInfoWork;
+static GfxState gHySystem;
 static T_lbl_8050D8B0 lbl_8050D8B0;
 static T_lbl_8050D8D8 lbl_8050D8D8;
-T_lbl_8050D8F8 lbl_8050D8F8;
+T_lbl_8050D8F8 gHyDisplay;
 #pragma cplusplus reset
 
 /* a model / texture load request: the loader thread sets its done flag */
@@ -133,8 +133,8 @@ typedef struct {
 } PendingEntry;
 
 f32 lbl_8050D920[6];
-PendingEntry lbl_8050D938[0x200];
-u8 lbl_80510138[792];
+PendingEntry gHyLoaderQueue[0x200];
+u8 gHyLoaderThread[792];
 
 typedef struct Color4f {
     f32 r;
@@ -143,71 +143,71 @@ typedef struct Color4f {
     f32 a;
 } Color4f;
 
-M2C_UNK fn_8036A57C(s32, s32);
+M2C_UNK HyError(s32, s32);
 
-s32 fn_80369678(void);
+s32 HyLight_InitSystem(void);
 
-s32 fn_8036969C(void);
+s32 HyLight_ExitSystem(void);
 
-void fn_8036A41C(void);
+void HyError_InitSystem(void);
 
-void fn_8036A4F0(void);
+void HyError_ExitSystem(void);
 
 #pragma use_lmw_stmw on
 
-s32 fn_8036C1D8(void);
+s32 HyObjManager_ClearSystem(void);
 
-s32 fn_8036C1E8(void);
+s32 HyObjManager_CheckRemaining(void);
 
-s32 fn_8036C228(s32 arg0);
+s32 HyObjManager_CreateSystem(s32 arg0);
 
-s32 fn_8036C2AC(void);
+s32 HyObjManager_DestroySystem(void);
 
-s32 fn_8036C318(void);
+s32 HyObjManager_UpdateSystem(void);
 
-void fn_8036E288(void);
+void HyPrim_InitSystem(void);
 
-void fn_8036E29C(void);
+void HyPrim_ExitSystem(void);
 
-void fn_80370188(void);
+void HyCallback_InitSystem(void);
 
-void fn_8037027C(void);
+void HyCallback_ExitSystem(void);
 
-void fn_80370504(void);
+void HyCallback_RunPreCopy(void);
 
-M2C_UNK fn_80370550(void);
+M2C_UNK HyCallback_RunRetrace(void);
 
-void fn_8037059C(void);
+void HyTexCapture_InitSystem(void);
 
-void fn_803705A8(void);
+void HyTexCapture_ExitSystem(void);
 
-void fn_803705B4(void);
+void HyTexCapture_UpdateAll(void);
 
-u8 lbl_80439320[];
+u8 HyTexCapture_vtbl[];
 
-void *fn_8037CF7C(s32,s32);
-M2C_UNK fn_8037D2CC(s32,s32,s32);
+void *IzMalloc(s32,s32);
+M2C_UNK IzHeap_Alloc(s32,s32,s32);
 
-s32 fn_80370F18(void);
+s32 HyTex_InitSystem(void);
 
-void fn_80370F30(void);
+void HyTex_ExitSystem(void);
 
-void fn_80372610(void) {
-    u64 fn_80382C50(void);
-    void fn_80370504(void);
+void HySystem_PreCopyCallback(void) {
+    u64 IzGetTime(void);
+    void HyCallback_RunPreCopy(void);
 
-    lbl_8050D8B0.f18.v = fn_80382C50();
+    lbl_8050D8B0.f18.v = IzGetTime();
     lbl_8050D8B0.f20 = 0;
-    fn_80370504();
+    HyCallback_RunPreCopy();
 }
 
-void fn_8037264C(void) {
-    M2C_UNK fn_80370550();
-    fn_80370550();
+void HySystem_RetraceCallback(void) {
+    M2C_UNK HyCallback_RunRetrace();
+    HyCallback_RunRetrace();
 }
 
-s32 fn_80372650(const Cfg726DC *arg0) {
-    s32 fn_8039AA1C(s32 *);
+s32 HySystem_CalcWorkSize(const Cfg726DC *arg0) {
+    s32 IzVideo_CalcMemSize(s32 *);
     s32 sp8[6];
     s32 size;
     s32 a;
@@ -218,27 +218,27 @@ s32 fn_80372650(const Cfg726DC *arg0) {
     sp8[3] = arg0->x18;
     sp8[4] = arg0->x1C;
     sp8[5] = arg0->x20;
-    size = fn_8039AA1C(sp8);
+    size = IzVideo_CalcMemSize(sp8);
     a = (size + 0x3F) & ~0x3F;
-    lbl_8050D7E0.fC0 = a;
+    gHySystem.fC0 = a;
     size = a + arg0->x30;
     size += (arg0->x3C + 0x3F) & ~0x3F;
     return size;
 }
 
 
-s32 fn_803726DC(const Cfg726DC *arg0,s32 arg1) {
-M2C_UNK fn_8037EDD0(void*,void*,s32); M2C_UNK fn_8037EEDC(void*,s32,s32);
-void fn_803A0488(void*,s32,s32); void fn_8038EB6C(void); s32 fn_8039ADCC(void);
-void fn_803A0504(s32); void fn_803A0514(s32); void fn_8039D200(s32,s32);
-M2C_UNK fn_8039CC5C(s32,void*); M2C_UNK fn_8039CC68(void*,f32,f32);
-void fn_8039CC7C(f32,f32); M2C_UNK fn_8039CC90(f32,f32,f32,f32); M2C_UNK fn_8039CCAC(f32); M2C_UNK fn_8039CCBC(f32);
-M2C_UNK fn_8039CD40(f32,f32,f32,f32,f32); M2C_UNK fn_8039CD70(f32,f32,f32,f32); M2C_UNK fn_8039C9B0(void);
-void *fn_8000D760(s32); void *fn_8037D1B4(void*,s32,s32,s32); s32 fn_80373770(s32,s32,s32,s32);
-s32 fn_80362470(void); s32 fn_80360FBC(void); u64 fn_80382C50(void);
-void fn_80373558(void);
-s32 params[6]; GfxState *state = &lbl_8050D7E0; s32 a,b,result,ok; struct InitHeap726DC *heap; s32 size2,size,base;u64 time;
-fn_8037EDD0(&state->cfg,(void*)arg0,0x40);fn_80370188();
+s32 HySystem_Init(const Cfg726DC *arg0,s32 arg1) {
+M2C_UNK IzMemCopy(void*,void*,s32); M2C_UNK IzMemSet(void*,s32,s32);
+void IzGfx_Init(void*,s32,s32); void fn_8038EB6C(void); s32 fn_8039ADCC(void);
+void IzVideo_SetPreCopyCallback(s32); void IzVideo_SetRetraceCallback(s32); void fn_8039D200(s32,s32);
+M2C_UNK IzView_SetMode(s32,void*); M2C_UNK IzView_SetScreenSize(void*,f32,f32);
+void IzView_SetOffset(f32,f32); M2C_UNK IzView_SetScissor(f32,f32,f32,f32); M2C_UNK IzView_SetNear(f32); M2C_UNK IzView_SetFar(f32);
+M2C_UNK IzView_SetProjection(f32,f32,f32,f32,f32); M2C_UNK IzView_SetViewport(f32,f32,f32,f32); M2C_UNK IzView_Update(void);
+void *GnkNew(s32); void *IzHeap_ctor(void*,s32,s32,s32); s32 HyTexSystem_Create(s32,s32,s32,s32);
+s32 HyEnv_InitSystem(void); s32 HyDbgPrint_InitSystem(void); u64 IzGetTime(void);
+void HyLoader_StartThread(void);
+s32 params[6]; GfxState *state = &gHySystem; s32 a,b,result,ok; struct InitHeap726DC *heap; s32 size2,size,base;u64 time;
+IzMemCopy(&state->cfg,(void*)arg0,0x40);HyCallback_InitSystem();
 a=(((arg0->w*((arg0->h+31)&~31)*4+8191)&~8191)>>13)*96;
 b=0x4000-a;
 params[0]=arg0->x24;
@@ -247,265 +247,265 @@ params[2]=arg0->x2C;
 params[3]=arg0->x18;
 params[4]=arg0->x1C;
 params[5]=arg0->x20;
-fn_803A0488(params,arg1,arg0->x28);fn_8038EB6C();base=fn_8039ADCC();
+IzGfx_Init(params,arg1,arg0->x28);fn_8038EB6C();base=fn_8039ADCC();
 size=(arg0->x34+63)&~63;state->f7C=base;base+=size;state->f8C=base;state->f80=size;size2=(arg0->x30+63)&~63;state->f90=size2;base+=size2;state->fB8=base+64;state->fBC=(arg0->x3C+63)&~63;
 
 state->fC8=64.0f;
-fn_803A0504((s32)fn_80372610);fn_803A0514((s32)fn_8037264C);
+IzVideo_SetPreCopyCallback((s32)HySystem_PreCopyCallback);IzVideo_SetRetraceCallback((s32)HySystem_RetraceCallback);
 fn_8039D200(0,0);fn_8039D200(1,0);fn_8039D200(2,1);
-if(arg0->x14==1)((void(*)(s32))fn_8039CC5C)(1);else ((void(*)(s32))fn_8039CC5C)(0);
-((void(*)(f32,f32))fn_8039CC68)((f32)(u32)arg0->w,(f32)(u32)arg0->h);
-fn_8039CC7C(0.0f,0.0f);
-fn_8039CC90(0.0f,0.0f,(f32)((u32)arg0->w-1),(f32)((u32)arg0->h-1));
-fn_8039CCAC(-1.0f);fn_8039CCBC(-65535.0f);
-fn_8039CD40(0.5f*(f32)(u32)arg0->w,0.5f*(f32)(u32)arg0->h,1.0f,1.0f,500.0f);
-fn_8039CD70(0.0f,0.0f,1.0f,1.0f);fn_8039C9B0();
-if(!fn_80370F18()) { fail1:fn_8036A57C(4,3);result=0;} else {
-heap=fn_8000D760(36);if(heap)heap=fn_8037D1B4(heap,state->f7C,state->f80,64);
+if(arg0->x14==1)((void(*)(s32))IzView_SetMode)(1);else ((void(*)(s32))IzView_SetMode)(0);
+((void(*)(f32,f32))IzView_SetScreenSize)((f32)(u32)arg0->w,(f32)(u32)arg0->h);
+IzView_SetOffset(0.0f,0.0f);
+IzView_SetScissor(0.0f,0.0f,(f32)((u32)arg0->w-1),(f32)((u32)arg0->h-1));
+IzView_SetNear(-1.0f);IzView_SetFar(-65535.0f);
+IzView_SetProjection(0.5f*(f32)(u32)arg0->w,0.5f*(f32)(u32)arg0->h,1.0f,1.0f,500.0f);
+IzView_SetViewport(0.0f,0.0f,1.0f,1.0f);IzView_Update();
+if(!HyTex_InitSystem()) { fail1:HyError(4,3);result=0;} else {
+heap=GnkNew(36);if(heap)heap=IzHeap_ctor(heap,state->f7C,state->f80,64);
 state->f84=heap;
-if(!heap){fn_80370F30();goto fail1;}
-result=fn_80373770((s32)heap,arg0->x38,a,b);
+if(!heap){HyTex_ExitSystem();goto fail1;}
+result=HyTexSystem_Create((s32)heap,arg0->x38,a,b);
 if(!result){heap=state->f84;if(heap){
 #pragma cplusplus on
 heap->destroy(1);
 #pragma cplusplus reset
-}state->f84=0;fn_80370F30();goto fail1;}
+}state->f84=0;HyTex_ExitSystem();goto fail1;}
 state->f78=1;}
 ok=0;if(result)ok=1;
-if(!fn_8036C1D8()){fail2:fn_8036A57C(4,2);result=0;}else{
+if(!HyObjManager_ClearSystem()){fail2:HyError(4,2);result=0;}else{
 if(state->f90>0){
-heap=fn_8000D760(36);if(heap)heap=fn_8037D1B4(heap,state->f8C,state->f90,64);
-state->f94=heap;if(!heap){fn_8036C1E8();goto fail2;}
-result=fn_8036C228((s32)heap);
+heap=GnkNew(36);if(heap)heap=IzHeap_ctor(heap,state->f8C,state->f90,64);
+state->f94=heap;if(!heap){HyObjManager_CheckRemaining();goto fail2;}
+result=HyObjManager_CreateSystem((s32)heap);
 if(!result){heap=state->f94;if(heap){
 #pragma cplusplus on
 heap->destroy(1);
 #pragma cplusplus reset
-}state->f94=0;fn_8036C1E8();goto fail2;}
-}else{state->f94=0;result=fn_8036C228(0);if(!result){fn_8036C1E8();goto fail2;}}
+}state->f94=0;HyObjManager_CheckRemaining();goto fail2;}
+}else{state->f94=0;result=HyObjManager_CreateSystem(0);if(!result){HyObjManager_CheckRemaining();goto fail2;}}
 state->f88=1;}
 result=ok&&result;
-fn_8037EEDC(&lbl_8050D8F8,0,36);
-lbl_8050D8F8.f0=arg0->xC;lbl_8050D8F8.f4=arg0->x10;lbl_8050D8F8.fC=(f32)(u32)arg0->w;lbl_8050D8F8.f10=(f32)(u32)arg0->h;lbl_8050D8F8.f1C=arg0->x14;lbl_8050D8F8.f20=0;
-fn_8037EEDC(lbl_8050D480,0,0x68);fn_8037EEDC(&lbl_8050D530,0,0x68);
-time=fn_80382C50();{lbl_8050D8B0.f0=time>>32;lbl_8050D8B0.f18.w[1]=time;lbl_8050D8B0.f18.w[0]=time>>32;lbl_8050D8B0.f14=time;lbl_8050D8B0.f10=time>>32;lbl_8050D8B0.fC=time;lbl_8050D8B0.f8=time>>32;lbl_8050D8B0.f4=time;}
-if(fn_80362470()){state->fA8=1;}else{fn_8036A57C(4,5);return 0;}
-if(fn_80369678()){state->fAC=1;}else{fn_8036A57C(4,6);return 0;}
-fn_8036E288();if(!fn_80360FBC()){fn_8036A57C(4,7);return 0;}fn_8037059C();fn_80373558();fn_8036A41C();return result;
+IzMemSet(&gHyDisplay,0,36);
+gHyDisplay.f0=arg0->xC;gHyDisplay.f4=arg0->x10;gHyDisplay.fC=(f32)(u32)arg0->w;gHyDisplay.f10=(f32)(u32)arg0->h;gHyDisplay.f1C=arg0->x14;gHyDisplay.f20=0;
+IzMemSet(gHyPerfInfo,0,0x68);IzMemSet(&gHyPerfInfoWork,0,0x68);
+time=IzGetTime();{lbl_8050D8B0.f0=time>>32;lbl_8050D8B0.f18.w[1]=time;lbl_8050D8B0.f18.w[0]=time>>32;lbl_8050D8B0.f14=time;lbl_8050D8B0.f10=time>>32;lbl_8050D8B0.fC=time;lbl_8050D8B0.f8=time>>32;lbl_8050D8B0.f4=time;}
+if(HyEnv_InitSystem()){state->fA8=1;}else{HyError(4,5);return 0;}
+if(HyLight_InitSystem()){state->fAC=1;}else{HyError(4,6);return 0;}
+HyPrim_InitSystem();if(!HyDbgPrint_InitSystem()){HyError(4,7);return 0;}HyTexCapture_InitSystem();HyLoader_StartThread();HyError_InitSystem();return result;
 }
 
 #pragma cplusplus on
-extern "C" void fn_803735D4(void);
-extern "C" void fn_80372F94(void);
-extern "C" void fn_80360FF8(void);
-extern "C" void fn_80362484(void);
-extern "C" s32 fn_80373838(void);
+extern "C" void HyLoader_StopThread(void);
+extern "C" void HyFrameAlloc_Reset(void);
+extern "C" void HyDbgPrint_ExitSystem(void);
+extern "C" void HyEnv_ExitSystem(void);
+extern "C" s32 HyTexSystem_Destroy(void);
 extern "C" void fn_8039AA18(s32);
-extern "C" void fn_803A0504(s32);
-extern "C" void fn_803A0514(s32);
-extern "C" void fn_803A04C8(void);
+extern "C" void IzVideo_SetPreCopyCallback(s32);
+extern "C" void IzVideo_SetRetraceCallback(s32);
+extern "C" void IzGfx_Exit(void);
 extern "C" void fn_803A04C4(void);
-extern "C" s32 fn_80372BF0(void) {
-GfxState *state=&lbl_8050D7E0;
-fn_803735D4();fn_803705A8();fn_80372F94();
-if(state->fB0) {fn_80360FF8();state->fB0=0;}
-fn_8036E29C();
-if(state->fAC) {fn_8036969C();state->fAC=0;}
-if(state->fA8) {fn_80362484();state->fA8=0;}
-if(state->f88) {fn_8036C2AC(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f94;if(p){delete p;state->f94=0;}fn_8036C1E8();state->f88=0;}
-if(state->f78) {fn_80373838(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f84;if(p){delete p;state->f84=0;}fn_80370F30();state->f78=0;}
+extern "C" s32 HySystem_Exit(void) {
+GfxState *state=&gHySystem;
+HyLoader_StopThread();HyTexCapture_ExitSystem();HyFrameAlloc_Reset();
+if(state->fB0) {HyDbgPrint_ExitSystem();state->fB0=0;}
+HyPrim_ExitSystem();
+if(state->fAC) {HyLight_ExitSystem();state->fAC=0;}
+if(state->fA8) {HyEnv_ExitSystem();state->fA8=0;}
+if(state->f88) {HyObjManager_DestroySystem(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f94;if(p){delete p;state->f94=0;}HyObjManager_CheckRemaining();state->f88=0;}
+if(state->f78) {HyTexSystem_Destroy(); Obj803DF4E0V *p=(Obj803DF4E0V *)state->f84;if(p){delete p;state->f84=0;}HyTex_ExitSystem();state->f78=0;}
 if(state->fB4) state->fB4=0;
 if(state->f68){fn_8039AA18(state->f74);state->f68=0;}
 if(state->f98){Obj803DF4E0V *p=(Obj803DF4E0V *)state->fA4;if(p){delete p;state->fA4=0;}state->f98=0;}
-fn_803A0504(0);fn_803A0514(0);fn_803A04C8();fn_803A04C4();fn_8037027C();fn_8036A4F0();return 1;
+IzVideo_SetPreCopyCallback(0);IzVideo_SetRetraceCallback(0);IzGfx_Exit();fn_803A04C4();HyCallback_ExitSystem();HyError_ExitSystem();return 1;
 }
 #pragma cplusplus reset
 
 void fn_80372D98(s32 arg0) {
-    lbl_8050D7E0.f40 = arg0;
+    gHySystem.f40 = arg0;
 }
 
-s32 fn_80372DA8(void) {
-    u64 fn_80382C50(void);
-    u64 fn_80382C54(u64);
-    M2C_UNK fn_8039AB64(void);
-    M2C_UNK fn_8036C318(void);
-    s32 fn_803738AC(void);
-    M2C_UNK fn_80360F2C(void);
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+s32 HySystem_BeginFrame(void) {
+    u64 IzGetTime(void);
+    u64 IzTicksToMicroseconds(u64);
+    M2C_UNK IzFrame_Begin(void);
+    M2C_UNK HyObjManager_UpdateSystem(void);
+    s32 HyTexSystem_Update(void);
+    M2C_UNK HyDbgPrint_ClearStack(void);
+    M2C_UNK IzMemCopy(void *, void *, s32);
     u64 now;
     s32 result;
 
-    now = fn_80382C50();
-    fn_8039AB64();
-    lbl_8050D530.f18 = fn_80382C54(lbl_8050D8D8.f18 - lbl_8050D8D8.f10);
-    lbl_8050D8D8.f10 = fn_80382C50();
-    fn_8036C318();
-    result = fn_803738AC();
-    fn_80360F2C();
-    lbl_8050D530.f0 = fn_80382C54(lbl_8050D8D8.f8 - lbl_8050D8D8.f0);
+    now = IzGetTime();
+    IzFrame_Begin();
+    gHyPerfInfoWork.f18 = IzTicksToMicroseconds(lbl_8050D8D8.f18 - lbl_8050D8D8.f10);
+    lbl_8050D8D8.f10 = IzGetTime();
+    HyObjManager_UpdateSystem();
+    result = HyTexSystem_Update();
+    HyDbgPrint_ClearStack();
+    gHyPerfInfoWork.f0 = IzTicksToMicroseconds(lbl_8050D8D8.f8 - lbl_8050D8D8.f0);
     lbl_8050D8D8.f0 = now;
-    fn_8037EDD0(lbl_8050D480, &lbl_8050D530, 0x68);
+    IzMemCopy(gHyPerfInfo, &gHyPerfInfoWork, 0x68);
     return result;
 }
 
-s32 fn_80372E6C(void) {
-    M2C_UNK fn_80360F38();
-    M2C_UNK fn_80362498();
-    void fn_80372F94(void);
-    u64 fn_80382C50(void);
-    M2C_UNK fn_8039ACBC(s32);
-    M2C_UNK fn_8039AD90();
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
+s32 HySystem_EndFrame(void) {
+    M2C_UNK HyDbgPrint_Render();
+    M2C_UNK HyEnv_ResetAll();
+    void HyFrameAlloc_Reset(void);
+    u64 IzGetTime(void);
+    M2C_UNK IzFrame_End(s32);
+    M2C_UNK IzFrame_FlipXfb();
+    extern T_lbl_8050D8F8 gHyDisplay;
 
-    fn_80360F38();
-    fn_8039ACBC(lbl_8050D8F8.f4 - 1);
-    fn_803705B4();
-    fn_8039AD90();
-    lbl_8050D8D8.f8 = fn_80382C50();
-    fn_80362498();
-    fn_80372F94();
+    HyDbgPrint_Render();
+    IzFrame_End(gHyDisplay.f4 - 1);
+    HyTexCapture_UpdateAll();
+    IzFrame_FlipXfb();
+    lbl_8050D8D8.f8 = IzGetTime();
+    HyEnv_ResetAll();
+    HyFrameAlloc_Reset();
     return 1;
 }
 
-s32 fn_80372EC8(void) {
-    M2C_UNK fn_8039ABF8();
-    fn_8039ABF8();
+s32 HySystem_Flush(void) {
+    M2C_UNK IzFrame_Flush();
+    IzFrame_Flush();
     return 1;
 }
 
-void fn_80372EEC(const Color4f *arg0) {
-    void fn_803864E0(const Color4f *);
-    fn_803864E0(arg0);
+void HySystem_SetClearColor(const Color4f *arg0) {
+    void IzGxSetCopyClear(const Color4f *);
+    IzGxSetCopyClear(arg0);
 }
 
-s32 fn_80372EF0(void) {
-    return (s32)lbl_8050D7E0.fA4;
+s32 HySystem_GetHeap(void) {
+    return (s32)gHySystem.fA4;
 }
 
-s32 fn_80372F00(s32 arg0) {
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037CF7C(s32, s32);
+s32 HyAlloc(s32 arg0) {
+    M2C_UNK IzHeap_Alloc(s32, s32, s32);
+    void *IzMalloc(s32, s32);
     s32 temp;
 
-    temp = (s32)lbl_8050D7E0.fA4;
+    temp = (s32)gHySystem.fA4;
     if (temp != 0) {
-        return fn_8037D2CC(temp, arg0, 0);
+        return IzHeap_Alloc(temp, arg0, 0);
     } else {
-        return (s32)fn_8037CF7C(arg0, 0);
+        return (s32)IzMalloc(arg0, 0);
     }
 }
 
-void fn_80372F2C(s32 arg0) {
-    void fn_8037D0E8(s32, s32);
+void HyFree(s32 arg0) {
+    void IzFree(s32, s32);
 
-    fn_8037D0E8(arg0, 0);
+    IzFree(arg0, 0);
 }
 
-s32 fn_80372F34(s32 arg0) {
-    M2C_UNK fn_8036A57C(s32, s32);
+s32 HyFrameAlloc(s32 arg0) {
+    M2C_UNK HyError(s32, s32);
     u32 used;
     u32 end;
     GfxState *state;
 
-    state = &lbl_8050D7E0;
+    state = &gHySystem;
     used = state->fC4;
     end = used + ((arg0 + 0x3F) & ~0x3F);
     if (end > state->fBC) {
-        fn_8036A57C(3, 0xB);
+        HyError(3, 0xB);
         return 0;
     }
     state->fC4 = end;
     return state->fB8 + used;
 }
 
-void fn_80372F94(void) {
-    lbl_8050D7E0.fC4 = 0;
+void HyFrameAlloc_Reset(void) {
+    gHySystem.fC4 = 0;
 }
 
-void *fn_80372FA8(void) {
+void *HySystem_GetPerfInfo(void) {
 
-    return &lbl_8050D480;
+    return &gHyPerfInfo;
 }
 
-void *fn_80372FB4(void) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
+void *HySystem_GetDisplay(void) {
+    extern T_lbl_8050D8F8 gHyDisplay;
 
-    return &lbl_8050D8F8;
+    return &gHyDisplay;
 }
 
 f32 fn_80372FC0(void) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
-    return lbl_8050D8F8.f0;
+    extern T_lbl_8050D8F8 gHyDisplay;
+    return gHyDisplay.f0;
 }
 
 s32 fn_80372FCC(void) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
+    extern T_lbl_8050D8F8 gHyDisplay;
 
-    return lbl_8050D8F8.f4;
+    return gHyDisplay.f4;
 }
 
-f32 fn_80372FDC(void) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
-    return lbl_8050D8F8.fC;
+f32 HySystem_GetScreenWidth(void) {
+    extern T_lbl_8050D8F8 gHyDisplay;
+    return gHyDisplay.fC;
 }
 
-f32 fn_80372FEC(void) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
-    T_lbl_8050D8F8 *p = &lbl_8050D8F8;
+f32 HySystem_GetScreenHeight(void) {
+    extern T_lbl_8050D8F8 gHyDisplay;
+    T_lbl_8050D8F8 *p = &gHyDisplay;
 
     return p->f10;
 }
 
 s32 fn_80372FFC(void) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
-    return lbl_8050D8F8.f1C;
+    extern T_lbl_8050D8F8 gHyDisplay;
+    return gHyDisplay.f1C;
 }
 
-void fn_8037300C(f32 arg0) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
-    M2C_UNK fn_8039CC68(void *, f32, f32);
-    M2C_UNK fn_8039C9B0(void);
+void HySystem_SetScreenWidth(f32 arg0) {
+    extern T_lbl_8050D8F8 gHyDisplay;
+    M2C_UNK IzView_SetScreenSize(void *, f32, f32);
+    M2C_UNK IzView_Update(void);
     f64 d;
 
-    lbl_8050D8F8.fC = arg0;
+    gHyDisplay.fC = arg0;
     d = arg0;
-    fn_8039CC68(&lbl_8050D8F8, d, lbl_8050D8F8.f10);
-    fn_8039C9B0();
+    IzView_SetScreenSize(&gHyDisplay, d, gHyDisplay.f10);
+    IzView_Update();
 }
 
-void fn_80373044(f32 arg0) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
-    M2C_UNK fn_8039CC68(void *, f32, f32);
-    M2C_UNK fn_8039C9B0(void);
+void HySystem_SetScreenHeight(f32 arg0) {
+    extern T_lbl_8050D8F8 gHyDisplay;
+    M2C_UNK IzView_SetScreenSize(void *, f32, f32);
+    M2C_UNK IzView_Update(void);
     f64 d;
 
-    lbl_8050D8F8.f10 = arg0;
+    gHyDisplay.f10 = arg0;
     d = arg0;
-    fn_8039CC68(&lbl_8050D8F8, lbl_8050D8F8.fC, d);
-    fn_8039C9B0();
+    IzView_SetScreenSize(&gHyDisplay, gHyDisplay.fC, d);
+    IzView_Update();
 }
 
 void fn_8037307C(s32 arg0) {
-    M2C_UNK fn_8039CC5C(s32, void *);
-    M2C_UNK fn_8039C9B0();
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
+    M2C_UNK IzView_SetMode(s32, void *);
+    M2C_UNK IzView_Update();
+    extern T_lbl_8050D8F8 gHyDisplay;
 
-    lbl_8050D8F8.f1C = arg0;
-    fn_8039CC5C(arg0 != 0, &lbl_8050D8F8);
-    fn_8039C9B0();
+    gHyDisplay.f1C = arg0;
+    IzView_SetMode(arg0 != 0, &gHyDisplay);
+    IzView_Update();
 }
 
 void fn_803730B8(s32 arg0) {
-    extern T_lbl_8050D8F8 lbl_8050D8F8;
+    extern T_lbl_8050D8F8 gHyDisplay;
 
-    lbl_8050D8F8.f4 = arg0;
+    gHyDisplay.f4 = arg0;
 }
 
 #pragma push
 #pragma dont_inline on
 
-s32 fn_803730C8(S803730C8 *arg0,S803730C8 *arg1,s32 arg2,s32 arg3){
+s32 HySystem_BeginRenderTexture(S803730C8 *arg0,S803730C8 *arg1,s32 arg2,s32 arg3){
 extern S803730C8 *lbl_80570A44;
 extern S803730C8 *lbl_80570A48;
 extern f32 lbl_80570A38;
@@ -514,23 +514,23 @@ extern f32 lbl_8050D920[6];
 extern s32 lbl_80570A40;
 
 s32 fn_8039FE3C(s32,void*,void*,s32);
-s32 fn_803983B8(void*);
-s32 fn_803983C0(void*);
-f32 fn_80381588(u32);
+s32 IzTexInfo_GetWidth(void*);
+s32 IzTexInfo_GetHeight(void*);
+f32 IzUtoF(u32);
 M2C_UNK GXGetViewportv(f32*);
 M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetScissor(s32,s32,s32,s32);
 M2C_UNK __cvt_fp2unsigned();
 f32 saved[6];
 u32 width,height;
-GfxState *state = &lbl_8050D7E0;
+GfxState *state = &gHySystem;
 if(!fn_8039FE3C(state->f74,&arg0->f3C->f68,&arg1->f3C->f68,arg3))return 0;
 lbl_80570A44=arg0;lbl_80570A48=arg1;
-lbl_80570A38=fn_80372FDC();lbl_80570A3C=fn_80372FEC();lbl_80570A40=fn_80372FFC();
-width=fn_803983B8(&arg0->f3C->f68);
-height=fn_803983C0(&arg0->f3C->f68);
+lbl_80570A38=HySystem_GetScreenWidth();lbl_80570A3C=HySystem_GetScreenHeight();lbl_80570A40=fn_80372FFC();
+width=IzTexInfo_GetWidth(&arg0->f3C->f68);
+height=IzTexInfo_GetHeight(&arg0->f3C->f68);
 if(!arg2)height*=2;
-fn_8037300C(fn_80381588(width));fn_80373044(fn_80381588(height));fn_8037307C(arg2);
+HySystem_SetScreenWidth(IzUtoF(width));HySystem_SetScreenHeight(IzUtoF(height));fn_8037307C(arg2);
 GXGetViewportv(saved);
 lbl_8050D920[0]=saved[0];lbl_8050D920[1]=saved[1];lbl_8050D920[2]=saved[2];
 lbl_8050D920[3]=saved[3];lbl_8050D920[4]=saved[4];lbl_8050D920[5]=saved[5];
@@ -543,7 +543,7 @@ return 1;
 #pragma push
 #pragma dont_inline on
 
-void fn_80373240(void){
+void HySystem_EndRenderTexture(void){
 extern S803730C8 *lbl_80570A44;
 extern s32 lbl_80570A40;
 extern f32 lbl_80570A38;
@@ -558,46 +558,46 @@ M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetScissor(s32,s32,s32,s32);
 M2C_UNK fn_8039FE44(s32);
 RenderTex *p;
-GfxState *state = &lbl_8050D7E0;
+GfxState *state = &gHySystem;
 if(lbl_80570A44){p=&lbl_80570A44->f3C->f68;
 if(p->f2C){
 GXSetTexCopySrc(0,(u16)state->fC8,p->f4,p->f6);
 GXSetTexCopyDst(p->f4,p->f6,p->f14,0);
 GXCopyTex(p->f2C,0);GXPixModeSync();
 }}
-fn_8037307C(lbl_80570A40);fn_8037300C(lbl_80570A38);fn_80373044(lbl_80570A3C);
+fn_8037307C(lbl_80570A40);HySystem_SetScreenWidth(lbl_80570A38);HySystem_SetScreenHeight(lbl_80570A3C);
 GXSetViewport(lbl_8050D920[0],lbl_8050D920[1],lbl_8050D920[2],lbl_8050D920[3],lbl_8050D920[4],lbl_8050D920[5]);
 GXSetScissor(__cvt_fp2unsigned(lbl_8050D920[0]),__cvt_fp2unsigned(lbl_8050D920[1]),__cvt_fp2unsigned(lbl_8050D920[2]),__cvt_fp2unsigned(lbl_8050D920[3]));
 fn_8039FE44(state->f74);
 }
 #pragma pop
 
-void fn_80373368(ModelLoad *arg0, s32 arg1) {
+void HyLoader_QueueModel(ModelLoad *arg0, s32 arg1) {
     void OSReport(const char *, ...);
-    extern PendingEntry lbl_8050D938[0x200];
+    extern PendingEntry gHyLoaderQueue[0x200];
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
-        if (lbl_8050D938[i].active == 0) {
-            lbl_8050D938[i].a = arg0;
-            lbl_8050D938[i].b = arg1;
-            lbl_8050D938[i].active = 1;
+        if (gHyLoaderQueue[i].active == 0) {
+            gHyLoaderQueue[i].a = arg0;
+            gHyLoaderQueue[i].b = arg1;
+            gHyLoaderQueue[i].active = 1;
             return;
         }
     }
     OSReport("Buffer Over Model [%d]!!\n", i);
 }
 
-void fn_803733D0(TexLoad *arg0, s32 arg1) {
+void HyLoader_QueueTexture(TexLoad *arg0, s32 arg1) {
     void OSReport(const char *, ...);
-    extern PendingEntry lbl_8050D938[0x200];
+    extern PendingEntry gHyLoaderQueue[0x200];
     s32 i;
 
     for (i = 0; i < 0x200; i++) {
-        if (lbl_8050D938[i].active == 0) {
-            lbl_8050D938[i].c = arg0;
-            lbl_8050D938[i].d = arg1;
-            lbl_8050D938[i].active = 2;
+        if (gHyLoaderQueue[i].active == 0) {
+            gHyLoaderQueue[i].c = arg0;
+            gHyLoaderQueue[i].d = arg1;
+            gHyLoaderQueue[i].active = 2;
             return;
         }
     }
@@ -623,29 +623,29 @@ static inline void OSInitFastCast(void) {
     }
 }
 void OSSleepTicks(u64);
-s32 fn_8035F774(ModelLoad **);
-void *fn_80375028(TexLoad **);
-extern PendingEntry lbl_8050D938[0x200];
-extern s32 lbl_80570A50;
+s32 HyModel_SetupChunk(ModelLoad **);
+void *HyTexUnit_SetupChunk(TexLoad **);
+extern PendingEntry gHyLoaderQueue[0x200];
+extern s32 gHyLoaderRunning;
 
 /* the entry addresses go through a cast view of the table: the compiler then keeps a second induction pointer for them */
-void *fn_8037343C(void *arg) {
+void *HyLoader_ThreadMain(void *arg) {
     s32 i;
 
     OSInitFastCast();
-    while (lbl_80570A50 != 0) {
+    while (gHyLoaderRunning != 0) {
         for (i = 0; i < 0x200; i++) {
-            switch (lbl_8050D938[i].active) {
+            switch (gHyLoaderQueue[i].active) {
             case 1:
-                if (fn_8035F774(&((PendingEntry *)lbl_8050D938)[i].a) != 0) {
-                    lbl_8050D938[i].a->f90 = 1;
-                    lbl_8050D938[i].active = 0;
+                if (HyModel_SetupChunk(&((PendingEntry *)gHyLoaderQueue)[i].a) != 0) {
+                    gHyLoaderQueue[i].a->f90 = 1;
+                    gHyLoaderQueue[i].active = 0;
                 }
                 break;
             case 2:
-                if (fn_80375028(&((PendingEntry *)lbl_8050D938)[i].c) != 0) {
-                    lbl_8050D938[i].c->fE4 = 1;
-                    lbl_8050D938[i].active = 0;
+                if (HyTexUnit_SetupChunk(&((PendingEntry *)gHyLoaderQueue)[i].c) != 0) {
+                    gHyLoaderQueue[i].c->fE4 = 1;
+                    gHyLoaderQueue[i].active = 0;
                 }
                 break;
             }
@@ -655,61 +655,61 @@ void *fn_8037343C(void *arg) {
     return 0;
 }
 
-void fn_80373558(void);
-void fn_80373558(void) {
+void HyLoader_StartThread(void);
+void HyLoader_StartThread(void) {
     M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
     M2C_UNK OSResumeThread(s32);
-    void *fn_8037CF7C(s32, s32);
-    void *fn_8037343C(void *);
-    extern u8 lbl_80510138[792];
-    extern void *lbl_80570A4C;
-    extern s32 lbl_80570A50;
+    void *IzMalloc(s32, s32);
+    void *HyLoader_ThreadMain(void *);
+    extern u8 gHyLoaderThread[792];
+    extern void *gHyLoaderStack;
+    extern s32 gHyLoaderRunning;
 
-    lbl_80570A50 = 1;
-    lbl_80570A4C = fn_8037CF7C(0xC3D70, 0);
-    OSCreateThread((s32)lbl_80510138, fn_8037343C, 0, (u8 *)lbl_80570A4C + 0xC3D70, 0xC3D70, 0x1F, 1);
-    OSResumeThread((s32)lbl_80510138);
+    gHyLoaderRunning = 1;
+    gHyLoaderStack = IzMalloc(0xC3D70, 0);
+    OSCreateThread((s32)gHyLoaderThread, HyLoader_ThreadMain, 0, (u8 *)gHyLoaderStack + 0xC3D70, 0xC3D70, 0x1F, 1);
+    OSResumeThread((s32)gHyLoaderThread);
 }
 
-void fn_803735D4(void) {
+void HyLoader_StopThread(void) {
 void OSSleepTicks(u64);
 s32 OSIsThreadTerminated(s32);
 M2C_UNK OSResumeThread(s32);
-void fn_8037D0E8(s32,s32);
-extern u8 lbl_80510138[792];
-extern PendingEntry lbl_8050D938[0x200];
-extern void *lbl_80570A4C;
-extern s32 lbl_80570A50;
+void IzFree(s32,s32);
+extern u8 gHyLoaderThread[792];
+extern PendingEntry gHyLoaderQueue[0x200];
+extern void *gHyLoaderStack;
+extern s32 gHyLoaderRunning;
 s32 busy;
 s32 i;
-OSResumeThread((s32)lbl_80510138);
+OSResumeThread((s32)gHyLoaderThread);
 busy=1;
 while(busy) {
 busy=0;
-for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+for(i=0;i<512;i++) { if(gHyLoaderQueue[i].active) {busy=1;break;} }
 OSSleepTicks((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
-lbl_80570A50=0;
-while(!OSIsThreadTerminated((s32)lbl_80510138))
+gHyLoaderRunning=0;
+while(!OSIsThreadTerminated((s32)gHyLoaderThread))
 OSSleepTicks((s64)100*((*(u32*)0x800000F8/4)/1000));
-fn_8037D0E8((s32)lbl_80570A4C,0);
+IzFree((s32)gHyLoaderStack,0);
 }
 
-s32 fn_80373770(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 HyTexSystem_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_803738AC(void);
+s32 HyTexSystem_Update(void);
 
-void * fn_8037D1B4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void * IzHeap_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-M2C_UNK fn_8037EEDC(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
 
-u64 fn_80382C50(void);
+u64 IzGetTime(void);
 
-u64 fn_80382C54(u64 arg0);
+u64 IzTicksToMicroseconds(u64 arg0);
 
-void fn_803864E0(const Color4f *arg0);
+void IzGxSetCopyClear(const Color4f *arg0);
 
 #pragma force_active on
 f32 lbl_80570A38 = 0;  /* 0x80570A38 */
@@ -717,5 +717,5 @@ f32 lbl_80570A3C = 0;  /* 0x80570A3C */
 s32 lbl_80570A40 = 0;  /* 0x80570A40 */
 S803730C8 *lbl_80570A44 = 0;  /* 0x80570A44 */
 S803730C8 *lbl_80570A48 = 0;  /* 0x80570A48 */
-void *lbl_80570A4C = 0;  /* 0x80570A4C */
-s32 lbl_80570A50 = 0;  /* 0x80570A50 */
+void *gHyLoaderStack = 0;  /* 0x80570A4C */
+s32 gHyLoaderRunning = 0;  /* 0x80570A50 */

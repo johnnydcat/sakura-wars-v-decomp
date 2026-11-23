@@ -8,42 +8,42 @@
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_8019291C { S_fn_80197728_8019291C_MEMBERS } S_fn_80197728_8019291C;
-/* Obj80405780: vtable lbl_80405780 (auto/text_8019291C.c); ctor/dtor fn_8019291C */
+/* SlgUnitStateCounterattacked: vtable SlgUnitStateCounterattacked_vtbl (auto/text_8019291C.c); ctor/dtor SlgUnitStateCounterattacked_ctor */
 #define Obj80405780_MEMBERS \
     s32 f0; \
     u8 p4[0xC]; \
     void *f10; \
     u8 p14[0x20]; \
     void *f34;
-typedef struct Obj80405780 { Obj80405780_MEMBERS } Obj80405780;
+typedef struct SlgUnitStateCounterattacked { Obj80405780_MEMBERS } SlgUnitStateCounterattacked;
 
-M2C_UNK fn_803ABC68();
+M2C_UNK IzTask_Phase2Pre();
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 
-M2C_UNK fn_801BE2D0();
-M2C_UNK fn_801BE340();
+M2C_UNK SlgUnitStateBase_Kill();
+M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 
-void fn_801BE33C();
+void SlgUnitStateBase_Phase3Pre();
 
-M2C_UNK fn_801BE204();
+M2C_UNK SlgUnitStateBase_ctor();
 
-void *fn_8019291C(Obj80405780 *arg0) {
-    M2C_UNK fn_801BE204();
-    extern void *lbl_80405780[];
-    fn_801BE204();
-    arg0->f10 = lbl_80405780;
-    arg0->f34 = &lbl_80405780[14];
+void *SlgUnitStateCounterattacked_ctor(SlgUnitStateCounterattacked *arg0) {
+    M2C_UNK SlgUnitStateBase_ctor();
+    extern void *SlgUnitStateCounterattacked_vtbl[];
+    SlgUnitStateBase_ctor();
+    arg0->f10 = SlgUnitStateCounterattacked_vtbl;
+    arg0->f34 = &SlgUnitStateCounterattacked_vtbl[14];
     arg0->f0 = 0x44544143;
     return arg0;
 }
 
-void fn_8019296C(void) {
-    M2C_UNK fn_801BE2D0();
-    fn_801BE2D0();
+void SlgUnitStateCounterattacked_Kill(void) {
+    M2C_UNK SlgUnitStateBase_Kill();
+    SlgUnitStateBase_Kill();
 }
 
 void fn_80192970(void) {
@@ -54,57 +54,57 @@ typedef struct T_fn_80192974_p {
     u8 p0[0x34];
     char f34;
 } T_fn_80192974_p;
-M2C_UNK fn_80192974(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+M2C_UNK SlgUnitStateCounterattacked_dtor(s32 arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
     T_fn_80192974_p *p;
 
     p = (void *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            fn_8019A2F0(&p->f34, 0);
-            fn_80017824(p, 0);
+            SlgMsgNode_dtor(&p->f34, 0);
+            GnkTask_dtor(p, 0);
         }
         if (arg1 > 0) {
-            fn_80017884(p);
+            GnkTask_Delete(p);
         }
     }
     return arg0;
 }
 
-void fn_801929E0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80192974(s32, s32);
-    fn_80192974(arg0 - 0x34, arg1);
+void SlgUnitStateCounterattacked_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgUnitStateCounterattacked_dtor(s32, s32);
+    SlgUnitStateCounterattacked_dtor(arg0 - 0x34, arg1);
 }
 
 static void fn_80197728(S_fn_80197728_8019291C *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
+M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void fn_8019A3D0(void *arg0, s32 arg1);
 
 const char lbl_803C2BB0[];
 
 /* data (moved from auto_data/data_804056D0.c) */
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC74();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 
 extern void fn_800F0240();
 extern void fn_800F02DC();
-void *lbl_80405780[22] = {
-    0, 0, &fn_80192974, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_801BE33C,
-    &fn_803ABC74, &fn_801BE340, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_8019296C, 0, 0,
-    &fn_801929E0, &fn_8019A3D0, &fn_800F0240, &fn_80192970,
+void *SlgUnitStateCounterattacked_vtbl[22] = {
+    0, 0, &SlgUnitStateCounterattacked_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &SlgUnitStateBase_Phase3Pre,
+    &IzTask_Phase3Post, &SlgUnitStateBase_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgUnitStateCounterattacked_Kill, 0, 0,
+    &SlgUnitStateCounterattacked_dtor_thunk, &fn_8019A3D0, &fn_800F0240, &fn_80192970,
     &fn_800F02DC, 0
 };

@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803DF4D0_H
 #define CLS_OBJ803DF4D0_H
 #include "cls/Obj803DF4E0.h"
-/* Obj803DF4D0: vtable lbl_803DF4D0 (auto/text_8000B5C4.c); ctor/dtor fn_8000D868, fn_8000D95C; base Obj803DF4E0 */
+/* Obj803DF4D0: vtable GnkBatch_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatch_ctor, GnkBatch_dtor; base Obj803DF4E0 */
 #define Obj803DF4D0_MEMBERS \
     /* Obj803DF4E0 (cls) members, with f18, a union as this class uses them */ \
     s32 f0; \
@@ -37,7 +37,7 @@
     s32 f78; \
     s32 f7C;
 typedef struct Obj803DF4D0 { Obj803DF4D0_MEMBERS } Obj803DF4D0;
-/* Obj803DFAF0: vtable lbl_803DFAF0 (auto/text_8000B5C4.c); ctor/dtor fn_8000E82C; alloc size 0x30; base Obj803DF4D0 */
+/* Obj803DFAF0: vtable GnkBatchDecrypt_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatchDecrypt_Create; alloc size 0x30; base Obj803DF4D0 */
 #define Obj803DFAF0_MEMBERS \
     /* Obj803DF4D0 (cls) members, with a union as this class uses them */ \
     s32 f0; \
@@ -73,7 +73,7 @@ typedef struct Obj803DF4D0 { Obj803DF4D0_MEMBERS } Obj803DF4D0;
     s32 f78; \
     s32 f7C;
 typedef struct Obj803DFAF0 { Obj803DFAF0_MEMBERS } Obj803DFAF0;
-/* Obj803DFB00: vtable lbl_803DFB00 (auto/text_8000B5C4.c); ctor/dtor fn_8000E708; alloc size 0x30; base Obj803DF4D0 */
+/* Obj803DFB00: vtable GnkBatchEncrypt_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatchEncrypt_Create; alloc size 0x30; base Obj803DF4D0 */
 #define Obj803DFB00_MEMBERS \
     /* Obj803DF4D0 (cls) members, with a union as this class uses them */ \
     s32 f0; \

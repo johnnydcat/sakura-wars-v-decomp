@@ -91,13 +91,13 @@ typedef struct S_Actor_MarkStarted_801A0478 { S_Actor_MarkStarted_801A0478_MEMBE
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S801A0678 { S801A0678_MEMBERS } S801A0678;
-/* Obj80406210: vtable lbl_80406210 (auto/text_801A0478.c); ctor/dtor fn_801A150C; alloc size 0x5C; base Obj803DFE00 */
+/* SlgSoundMan: vtable SlgSoundMan_vtbl (auto/text_801A0478.c); ctor/dtor SlgSoundMan_ctor; alloc size 0x5C; base Obj803DFE00 */
 #define Obj80406210_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u8 p38[0x1C]; \
     s32 f54;
-typedef struct Obj80406210 { Obj80406210_MEMBERS } Obj80406210;
+typedef struct SlgSoundMan { Obj80406210_MEMBERS } SlgSoundMan;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -147,50 +147,50 @@ typedef struct T_fn_801A10EC_entry {
     s32 f5C;
 struct T_fn_801A0DC8_var_r31 { T_fn_801A0DC8_var_r31_MEMBERS };
 
-M2C_UNK fn_8037EDD0(s32, s32, s32);
+M2C_UNK IzMemCopy(s32, s32, s32);
 
-M2C_UNK fn_803ABC68();
+M2C_UNK IzTask_Phase2Pre();
 
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern T_lbl_8056FF88 *gSlgMain;
 
 void fn_801A0DC8(S_Actor_MarkStarted_801A0478 *,s32);
 
 static inline void SoundRequest_Clear(void *p) { M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *); if (p) DetachSound__Q34nw4r3snd11SoundHandleFv(p); }
 static inline s32 SoundRequest_Type(S_Actor_MarkStarted_801A0478 *p, s32 id, s32 kind) { s32 fn_801A1444(const S_Actor_MarkStarted_801A0478 *,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
-M2C_UNK fn_803ABC60();
+M2C_UNK IzTask_Phase1Pre();
 
 static inline void Actor_MarkStarted(S_Actor_MarkStarted_801A0478 *p) {
     p->f4 |= 0x20000000;
 }
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; } 
+static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
 static inline void *GetUnk9C(void) {
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    extern T_lbl_8056FF88 *gSlgMain;
 
-    return lbl_8056FF88 != NULL ? lbl_8056FF88->f9C : NULL;
+    return gSlgMain != NULL ? gSlgMain->f9C : NULL;
 }
 
-M2C_UNK fn_8000ECA8(const char *, ...);
+M2C_UNK GnkPrintf(const char *, ...);
 
-M2C_UNK fn_800121F0(s32);
+M2C_UNK GnkMsLoadSoundHeap(s32);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 static void fn_80197728(S_Actor_MarkStarted_801A0478 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
 
 
-M2C_UNK fn_8019A248(s32 arg0, s32 arg1);
+M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
 
-M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
+M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void fn_8019A3D0(void *arg0, s32 arg1);
 
@@ -221,42 +221,42 @@ s32 *fn_801A0478(s32 arg0, s32 *arg1) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 extern void fn_800F0240();
-void fn_801A06E0(S_Actor_MarkStarted_801A0478 *arg0);
-void fn_801A0810(S_Actor_MarkStarted_801A0478 *arg0);
-void fn_801A0A54(void);
-void fn_801A0A58(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
-void fn_801A164C(Obj80406210 *arg0);
-s32 fn_801A1918(s32 arg0, s32 arg1);
-M2C_UNK fn_801A1998(s32 arg0, s32 arg1);
-void fn_801A1A00(s32 arg0);
-void fn_801A1A08(s32 arg0, s32 arg1);
-void fn_801A1A10(s32 arg0, s32 arg1);
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-void *lbl_80406210[20] = {
-    0, 0, &fn_801A1998, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_801A164C, 0, 0,
-    &fn_801A1A10, &fn_8019A3D0, &fn_800F0240, 0
+void SlgSound_Kill(S_Actor_MarkStarted_801A0478 *arg0);
+void SlgSound_Phase2Pre(S_Actor_MarkStarted_801A0478 *arg0);
+void SlgSound_Phase3Pre(void);
+void SlgSound_Procedure(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
+void SlgSoundMan_Kill(SlgSoundMan *arg0);
+s32 SlgSound_dtor(s32 arg0, s32 arg1);
+M2C_UNK SlgSoundMan_dtor(s32 arg0, s32 arg1);
+void SlgSound_dtor_thunk(s32 arg0);
+void SlgSound_Procedure_thunk(s32 arg0, s32 arg1);
+void SlgSoundMan_dtor_thunk(s32 arg0, s32 arg1);
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+void *SlgSoundMan_vtbl[20] = {
+    0, 0, &SlgSoundMan_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgSoundMan_Kill, 0, 0,
+    &SlgSoundMan_dtor_thunk, &fn_8019A3D0, &fn_800F0240, 0
 };  /* 0x80406210 size 0x50 */
-void *lbl_80406260[20] = {
-    0, 0, &fn_801A1918, &fn_803ABC60,
-    &fn_803ABC64, &fn_801A0810, &fn_803ABC6C, &fn_801A0A54,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_801A06E0, 0, 0,
-    &fn_801A1A00, &fn_8019A3D0, &fn_801A1A08, &fn_801A0A58
+void *SlgSound_vtbl[20] = {
+    0, 0, &SlgSound_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &SlgSound_Phase2Pre, &IzTask_Phase2Post, &SlgSound_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &SlgSound_Kill, 0, 0,
+    &SlgSound_dtor_thunk, &fn_8019A3D0, &SlgSound_Procedure_thunk, &SlgSound_Procedure
 };  /* 0x80406260 size 0x50 */
 
-void *fn_801A04CC(S_Actor_MarkStarted_801A0478 *arg0,Obj80406210 *arg1,void *arg2,u32 arg3,s32 arg4) {
-M2C_UNK fn_800177E8(void*,s32);
-M2C_UNK fn_8019A248(s32,s32);
+void *SlgSound_ctor(S_Actor_MarkStarted_801A0478 *arg0,SlgSoundMan *arg1,void *arg2,u32 arg3,s32 arg4) {
+M2C_UNK GnkTask_ctor2(void*,s32);
+M2C_UNK SlgMsgNode_ctor(s32,s32);
 void fn_801A0678(void*);
 void *fn_801A0684(void*,s32);
 void __construct_array(void*,void (*)(void*),void *(*)(void*,s32),s32,s32);
@@ -265,10 +265,10 @@ void memset(void*,s32,u32);
 extern s32 lbl_8056F520;
 extern const Str803C2BB0 lbl_803C2BB0;
 s32 i;
-fn_800177E8(arg0,(s32)arg1);
-fn_8019A248((s32)arg0+0x34,(s32)arg2);
-arg0->f10=lbl_80406260;
-arg0->f34=&lbl_80406260[14];
+GnkTask_ctor2(arg0,(s32)arg1);
+SlgMsgNode_ctor((s32)arg0+0x34,(s32)arg2);
+arg0->f10=SlgSound_vtbl;
+arg0->f34=&SlgSound_vtbl[14];
 __construct_array(&arg0->f54,fn_801A0678,fn_801A0684,0x18,8);
 arg0->f0=0x44534753;
 arg0->f48=0;
@@ -319,7 +319,7 @@ if(arg4) arg0->f4|=1;
 memset(arg0->f114,0,8);
 arg0->f11C=-1;
 arg0->f4&=~0x20000000;
-fn_8000ECA8(lbl_803C2BB0.s0,arg0->f4C);
+GnkPrintf(lbl_803C2BB0.s0,arg0->f4C);
 return arg0;
 }
 #pragma global_optimizer reset
@@ -334,7 +334,7 @@ void * fn_801A0684(void *arg0, s32 arg1);
 
 void *fn_801A0684(void *arg0, s32 arg1) {
     M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     void *list;
 
     if (arg0 != NULL) {
@@ -343,32 +343,32 @@ void *fn_801A0684(void *arg0, s32 arg1) {
             DetachSound__Q34nw4r3snd11SoundHandleFv(list);
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_801A06E0(S_Actor_MarkStarted_801A0478 *arg0) {
-    M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_801A0730(S_Actor_MarkStarted_801A0478 *);
+void SlgSound_Kill(S_Actor_MarkStarted_801A0478 *arg0) {
+    M2C_UNK GnkPrintf(const char *, ...);
+    M2C_UNK SlgSound_Release(S_Actor_MarkStarted_801A0478 *);
     extern const Str803C2BB0 lbl_803C2BB0;
 
-    fn_8000ECA8(lbl_803C2BB0.s26, lbl_803C2BB0.s0);
-    fn_801A0730(arg0);
+    GnkPrintf(lbl_803C2BB0.s26, lbl_803C2BB0.s0);
+    SlgSound_Release(arg0);
     arg0->f18 = arg0->f18 | 0x80000000;
 }
 
-M2C_UNK fn_800121FC(void *);
+M2C_UNK GnkMsReleaseSoundHandle(void *);
 void fn_801A0EB0(S_Actor_MarkStarted_801A0478 *);
 void memset(void *, s32, u32);
 extern const Str803C2BB0 lbl_803C2BB0;
-M2C_UNK fn_801A0730(S_Actor_MarkStarted_801A0478 *arg0) {
+M2C_UNK SlgSound_Release(S_Actor_MarkStarted_801A0478 *arg0) {
     u8 *p;
     s32 i;
     u32 flags;
     Obj803DFE00V *obj;
-    fn_8000ECA8(lbl_803C2BB0.s39, arg0->f4C);
+    GnkPrintf(lbl_803C2BB0.s39, arg0->f4C);
     obj = (Obj803DFE00V *)arg0->f50;
     if (obj != NULL) {
         obj->m800074F8();
@@ -377,11 +377,11 @@ M2C_UNK fn_801A0730(S_Actor_MarkStarted_801A0478 *arg0) {
     fn_801A0EB0(arg0);
     p = arg0->f58;
     for (i = 0; i < 8; i++) {
-        fn_800121FC(p);
+        GnkMsReleaseSoundHandle(p);
         p += 0x18;
     }
     if (arg0->f11C > 0) {
-        fn_800121F0(arg0->f11C - 1);
+        GnkMsLoadSoundHeap(arg0->f11C - 1);
     }
     arg0->f11C = -1;
     memset((u8 *)&arg0->f114, 0, 8);
@@ -392,11 +392,11 @@ M2C_UNK fn_801A0730(S_Actor_MarkStarted_801A0478 *arg0) {
     return flags;
 }
 
-void fn_801A0810(S_Actor_MarkStarted_801A0478 *arg0) {
+void SlgSound_Phase2Pre(S_Actor_MarkStarted_801A0478 *arg0) {
     void fn_801A10EC(s32, u32);
     void fn_801A1230(s32, u32);
-    s32 fn_80011FA0(void *);
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+    s32 GnkMsIsSoundFree(void *);
+    extern T_lbl_8056FFC8 *gSlgRoot;
 
     Obj803DFE00V *p;
     T_fn_801A0810_entry *entry;
@@ -445,15 +445,15 @@ void fn_801A0810(S_Actor_MarkStarted_801A0478 *arg0) {
             }
             if (valid != 0) {
                 if (entry->fC >= f31) {
-                    delta = (lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000
-                        ? f31 : lbl_8056FFC8->f50;
+                    delta = (gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000
+                        ? f31 : gSlgRoot->f50;
                     entry->fC = entry->fC - delta;
                     if (entry->fC <= f31) {
                         fn_801A10EC((s32) arg0, i);
                     }
                 }
                 if (entry->f4 == 0) {
-                    if (fn_80011FA0(&entry->f4) != 0) {
+                    if (GnkMsIsSoundFree(&entry->f4) != 0) {
                         fn_801A1230((s32) arg0, i);
                     }
                 }
@@ -464,7 +464,7 @@ void fn_801A0810(S_Actor_MarkStarted_801A0478 *arg0) {
     }
 }
 
-void fn_801A0A54(void) {
+void SlgSound_Phase3Pre(void) {
 
 }
 
@@ -475,7 +475,7 @@ extern const s32 lbl_803C2B68[0xE] = { 0x0, 0x2710, 0x1, 0x2710, 0x2, 0x2710, 0x
 #pragma push
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_801A0A58(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
+void SlgSound_Procedure(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     extern const s32 lbl_803C2B10[];
 
     void fn_801A1038(s32, s32, f32, f32);
@@ -499,11 +499,11 @@ void fn_801A0A58(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
 }
 #pragma pop
 
-void *fn_8000D224(s32, s32, const char *, s32);
+void *SysSoundGroupLoader_ctor(s32, s32, const char *, s32);
 s32 fn_80012054(s32);
-s32 fn_800121E8();
+s32 GnkMsSaveSoundHeap();
 
-s32 fn_801A0B1C(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
+s32 SlgSound_Load(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
         u32 busy : 1;
@@ -524,7 +524,7 @@ s32 fn_801A0B1C(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     struct Self *self = (Self *)arg0;
     Obj80406E20V *obj;
 
-    fn_801A0730(arg0);
+    SlgSound_Release(arg0);
     if (!(((volatile S_Actor_MarkStarted_801A0478 *)arg0)->f4 & 1)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         self->state = 0;
         Actor_MarkStarted(arg0);
@@ -534,10 +534,10 @@ s32 fn_801A0B1C(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
         self->child->m800074F8();
         self->child = 0;
     }
-    self->v11c = fn_800121E8();
-    obj = (Obj80406E20V *)fn_8001787C(0x68);
+    self->v11c = GnkMsSaveSoundHeap();
+    obj = (Obj80406E20V *)GnkTask_New(0x68);
     if (obj != 0) {
-        obj = (Obj80406E20V *)fn_8000D224((s32) obj, (s32) arg0, lbl_803C2BB0.s5B, arg1);
+        obj = (Obj80406E20V *)SysSoundGroupLoader_ctor((s32) obj, (s32) arg0, lbl_803C2BB0.s5B, arg1);
     }
     self->child = obj;
     self->v114 = arg1;
@@ -570,8 +570,8 @@ s32 fn_801A0C20(S_Actor_MarkStarted_801A0478 *arg0,s32 arg1,s32 arg2,s32 arg3,s3
  s32 fn_801A11C0(s32,s32);
  void fn_801A10EC(s32,u32);
  void fn_801A1230(s32,u32);
- s32 fn_80011F5C(s32,s32,s32);
- M2C_UNK fn_80011F78(s32);
+ s32 GnkMsStartSound(s32,s32,s32);
+ M2C_UNK GnkMsStopSound(s32);
  M2C_UNK Pause__Q44nw4r3snd6detail10BasicSoundFbi(s32,s32,s32);
  M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
  
@@ -591,8 +591,8 @@ s32 fn_801A0C20(S_Actor_MarkStarted_801A0478 *arg0,s32 arg1,s32 arg2,s32 arg3,s3
  else {
  if(!lbl_8056F520) { SoundRequest_Clear(&req[1]); return -1; }
  entry=(T_fn_801A10EC_entry *)((s32)arg0+result*0x18);
- if(!fn_80011F5C((s32)&entry->f58,entry->f5C,entry->f68)) {
- fn_80011F78((s32)&entry->f58); fn_801A1230((s32)arg0,result);
+ if(!GnkMsStartSound((s32)&entry->f58,entry->f5C,entry->f68)) {
+ GnkMsStopSound((s32)&entry->f58); fn_801A1230((s32)arg0,result);
  } else if(entry->f58) Pause__Q44nw4r3snd6detail10BasicSoundFbi(entry->f58,1,0);
  }
  SoundRequest_Clear(&req[1]);
@@ -601,7 +601,7 @@ s32 fn_801A0C20(S_Actor_MarkStarted_801A0478 *arg0,s32 arg1,s32 arg2,s32 arg3,s3
 
 void fn_801A0DC8(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     s32 fn_80012194(s32);
-    M2C_UNK fn_80011F78(s32);
+    M2C_UNK GnkMsStopSound(s32);
     void fn_801A1230(s32, u32);
     s32 var_r31;
     s32 var_r30;
@@ -613,7 +613,7 @@ void fn_801A0DC8(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
         var_r30 = (s32)arg0 + 0x58;
         for (i = 0; i < 8; i++) {
             if (arg1 == ((T_fn_801A0DC8_var_r31 *)var_r31)->f5C) {
-                fn_80011F78(var_r30);
+                GnkMsStopSound(var_r30);
                 fn_801A1230((s32)arg0, i);
             }
             var_r31 += 0x18;
@@ -623,17 +623,17 @@ void fn_801A0DC8(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
 }
 
 void fn_801A0E4C(S_Actor_MarkStarted_801A0478 *arg0, u32 arg1) {
-    M2C_UNK fn_80011F78(s32);
+    M2C_UNK GnkMsStopSound(s32);
     s32 fn_801A0C08(S_Actor_MarkStarted_801A0478 *arg0);
     void fn_801A1230(s32, u32);
     if ((arg1 <= 7U) && (fn_801A0C08(arg0) != 0)) {
-        fn_80011F78((s32)arg0 + (arg1 * 0x18) + 0x58);
+        GnkMsStopSound((s32)arg0 + (arg1 * 0x18) + 0x58);
         fn_801A1230((s32)arg0, arg1);
     }
 }
 
 void fn_801A0EB0(S_Actor_MarkStarted_801A0478 *arg0) {
-    M2C_UNK fn_80011F78(s32);
+    M2C_UNK GnkMsStopSound(s32);
     void fn_801A1230(s32, u32);
     s32 var_r31;
     s32 i;
@@ -641,7 +641,7 @@ void fn_801A0EB0(S_Actor_MarkStarted_801A0478 *arg0) {
     if (fn_801A0C08(arg0) != 0) {
         var_r31 = (s32)arg0 + 0x58;
         for (i = 0; i < 8; i++) {
-            fn_80011F78(var_r31);
+            GnkMsStopSound(var_r31);
             fn_801A1230((s32)arg0, i);
             var_r31 += 0x18;
         }
@@ -649,7 +649,7 @@ void fn_801A0EB0(S_Actor_MarkStarted_801A0478 *arg0) {
 }
 
 s32 fn_801A0F20(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
-    s32 fn_80011FA0(void *);
+    s32 GnkMsIsSoundFree(void *);
     s32 fn_801A1360(S_Actor_MarkStarted_801A0478 *, s32);
     s32 temp_r3;
 
@@ -660,7 +660,7 @@ s32 fn_801A0F20(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     if (temp_r3 < 0) {
         return 0;
     }
-    return fn_80011FA0((u8 *) arg0 + (temp_r3 * 0x18) + 0x58) == 0;
+    return GnkMsIsSoundFree((u8 *) arg0 + (temp_r3 * 0x18) + 0x58) == 0;
 }
 
 void fn_801A0F9C(s32 arg0, s32 arg1, f32 farg0) {
@@ -686,7 +686,7 @@ void fn_801A1038(s32 arg0, s32 arg1, f32 farg0, f32 farg1);
 
 void fn_801A1038(s32 arg0, s32 arg1, f32 farg0, f32 farg1) {
     s32 fn_80012194(s32);
-    M2C_UNK fn_80012040(s32, s32, f32);
+    M2C_UNK GnkMsSetSoundVolume(s32, s32, f32);
     s32 var_r31;
     s32 i;
 
@@ -695,7 +695,7 @@ void fn_801A1038(s32 arg0, s32 arg1, f32 farg0, f32 farg1) {
         var_r31 = arg0 + 0x58;
         for (i = 0; i < 8; i++) {
             if (arg1 == ((S_Actor_MarkStarted_801A0478 *)arg0)->f5C) {
-                fn_80012040(var_r31, (s32) farg1, farg0);
+                GnkMsSetSoundVolume(var_r31, (s32) farg1, farg0);
             }
             arg0 += 0x18;
             var_r31 += 0x18;
@@ -708,8 +708,8 @@ void fn_801A10EC(s32 arg0, u32 arg1);
 void fn_801A10EC(s32 arg0, u32 arg1) {
     extern s32 lbl_8056F520;
     
-    s32 fn_80011F5C(s32, s32, s32);
-    M2C_UNK fn_80011F78(s32);
+    s32 GnkMsStartSound(s32, s32, s32);
+    M2C_UNK GnkMsStopSound(s32);
     void fn_801A1230(s32, u32);
     M2C_UNK Pause__Q44nw4r3snd6detail10BasicSoundFbi(s32, s32, s32);
     s32 IsPause__Q44nw4r3snd6detail10BasicSoundCFv(s32);
@@ -729,11 +729,11 @@ void fn_801A10EC(s32 arg0, u32 arg1) {
             }
             result = 1;
         } else {
-            result = fn_80011F5C((s32)entry + 0x58, entry->f5C, entry->f68);
+            result = GnkMsStartSound((s32)entry + 0x58, entry->f5C, entry->f68);
         }
         entry->f60 = -1.0f;
         if (result == 0) {
-            fn_80011F78((s32)entry + 0x58);
+            GnkMsStopSound((s32)entry + 0x58);
             fn_801A1230(arg0, arg1);
         }
     }
@@ -743,14 +743,14 @@ s32 fn_801A11C0(s32 arg0, s32 arg1);
 
 s32 fn_801A11C0(s32 arg0, s32 arg1) {
     s32 fn_801A1264(u8 *arg0);
-    M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
+    M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
     s32 temp_r3;
 
     temp_r3 = fn_801A1264((unsigned char *)arg0);
     if (temp_r3 < 0) {
         return -1;
     }
-    fn_8037EDD0(arg0 + (temp_r3 * 0x18) + 0x54, arg1, 0x18);
+    IzMemCopy(arg0 + (temp_r3 * 0x18) + 0x54, arg1, 0x18);
     return temp_r3;
 }
 
@@ -838,13 +838,13 @@ typedef struct { s32 a[3]; } Tbl3;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void *fn_801A150C(Obj80406210 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800177E8(void *, s32);
-    M2C_UNK fn_8019A248(s32, s32);
-    s32 fn_800121E8();
-    void *fn_8001787C(s32);
-    void *fn_801A04CC(S_Actor_MarkStarted_801A0478 *, Obj80406210 *, void *, u32, s32);
-    M2C_UNK fn_8000ED4C(char *, ...);
+void *SlgSoundMan_ctor(SlgSoundMan *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
+    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    s32 GnkMsSaveSoundHeap();
+    void *GnkTask_New(s32);
+    void *SlgSound_ctor(S_Actor_MarkStarted_801A0478 *, SlgSoundMan *, void *, u32, s32);
+    M2C_UNK GnkErrorf(char *, ...);
     
     extern const Tbl3 lbl_803C2BA0;
     extern const Str803C2BB0 lbl_803C2BB0;
@@ -855,46 +855,46 @@ void *fn_801A150C(Obj80406210 *arg0, s32 arg1, s32 arg2) {
     S_Actor_MarkStarted_801A0478 *mem;
     void *sub;
 
-    fn_800177E8(arg0, arg1);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
-    arg0->f10 = lbl_80406210;
-    arg0->f34 = &lbl_80406210[14];
+    GnkTask_ctor2(arg0, arg1);
+    SlgMsgNode_ctor((s32) arg0 + 0x34, arg2);
+    arg0->f10 = SlgSoundMan_vtbl;
+    arg0->f34 = &SlgSoundMan_vtbl[14];
     arg0->f0 = 0x4D445353;
     arg0->f54 = -1;
-    arg0->f54 = fn_800121E8();
+    arg0->f54 = GnkMsSaveSoundHeap();
     tbl = lbl_803C2BA0;
     p = tbl.a;
     for (i = 0, off = 0; i < 3; i++, p++, off += 4) {
-        mem = (S_Actor_MarkStarted_801A0478 *)(fn_8001787C(0x120));
+        mem = (S_Actor_MarkStarted_801A0478 *)(GnkTask_New(0x120));
         if (mem != 0) {
             sub = arg0;
             if (arg0 != 0) {
                 sub = &arg0->f34;
             }
-            mem = (S_Actor_MarkStarted_801A0478 *)(fn_801A04CC(mem, arg0, sub, i, *p));
+            mem = (S_Actor_MarkStarted_801A0478 *)(SlgSound_ctor(mem, arg0, sub, i, *p));
         }
         *(void **) ((u8 *) arg0 + off + 0x48) = mem;
         if (mem == 0) {
             goto fail;
         }
     }
-    fn_8000ECA8(lbl_803C2BB0.s68);
+    GnkPrintf(lbl_803C2BB0.s68);
     return arg0;
 fail:
-    fn_8000ED4C((char *) lbl_803C2BB0.s85);
+    GnkErrorf((char *) lbl_803C2BB0.s85);
     arg0->f4 |= 0x40000000;
     return arg0;
 }
 #pragma global_optimizer reset
 
-void fn_801A164C(Obj80406210 *arg0) {
+void SlgSoundMan_Kill(SlgSoundMan *arg0) {
     extern const Str803C2BB0 lbl_803C2BB0;
     Obj80406E20V **slot;
     s32 i;
 
-    fn_8000ECA8(lbl_803C2BB0.sA8);
+    GnkPrintf(lbl_803C2BB0.sA8);
     if (arg0->f54 != -1) {
-        fn_800121F0(arg0->f54);
+        GnkMsLoadSoundHeap(arg0->f54);
     }
     slot = (Obj80406E20V **) arg0;
     for (i = 0; i < 3; i++) {
@@ -908,19 +908,19 @@ void fn_801A164C(Obj80406210 *arg0) {
 }
 
 s32 fn_801A16F8(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1, s32 arg2) {
-    s32 fn_801A0B1C(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
-    s32 fn_801A1760(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
-    if (fn_801A1760(arg0, arg1) != 0) {
-        return fn_801A0B1C((S_Actor_MarkStarted_801A0478 *)((S_Actor_MarkStarted_801A0478 *)((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A1880_1_0 *)(((s32)arg0 + (arg1 * 4))))->f48))), arg2);
+    s32 SlgSound_Load(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
+    s32 SlgSound_canTransfer(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
+    if (SlgSound_canTransfer(arg0, arg1) != 0) {
+        return SlgSound_Load((S_Actor_MarkStarted_801A0478 *)((S_Actor_MarkStarted_801A0478 *)((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A1880_1_0 *)(((s32)arg0 + (arg1 * 4))))->f48))), arg2);
     }
     return 0;
 }
 
-s32 fn_801A1760(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
+s32 SlgSound_canTransfer(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
 
-s32 fn_801A1760(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
-    M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_8000ED4C(char *, ...);
+s32 SlgSound_canTransfer(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
+    M2C_UNK GnkPrintf(const char *, ...);
+    M2C_UNK GnkErrorf(char *, ...);
     s32 fn_801A0C08(S_Actor_MarkStarted_801A0478 *arg0);
     extern const Str803C2BB0 lbl_803C2BB0;
 
@@ -937,90 +937,90 @@ s32 fn_801A1760(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
             goto done;
         }
     fail:
-        fn_8000ECA8(lbl_803C2BB0.sC1, arg1);
+        GnkPrintf(lbl_803C2BB0.sC1, arg1);
         return 1;
     }
 done:
-    fn_8000ED4C((char *) lbl_803C2BB0.sEE);
+    GnkErrorf((char *) lbl_803C2BB0.sEE);
     arg0->f4 |= 0x40000000;
     return 0;
 }
 
 s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     M2C_UNK fn_801A0C20(S_Actor_MarkStarted_801A0478 *, s32, s32, s32, s32, f32);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    extern T_lbl_8056FF88 *gSlgMain;
 
-    if ((lbl_8056FF88 != NULL ? lbl_8056FF88->f9C : NULL) == NULL) {
+    if ((gSlgMain != NULL ? gSlgMain->f9C : NULL) == NULL) {
         return -1;
     }
-    return fn_801A0C20((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A1880_1_0 *)(lbl_8056FF88 != NULL ? ((Vfn_801A18C8_0 *)(*(void * const *)&lbl_8056FF88))->f9C : NULL))->f48), arg0, arg1, arg2, arg3, farg0);
+    return fn_801A0C20((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A1880_1_0 *)(gSlgMain != NULL ? ((Vfn_801A18C8_0 *)(*(void * const *)&gSlgMain))->f9C : NULL))->f48), arg0, arg1, arg2, arg3, farg0);
 }
 
 void fn_801A1880(s32 arg0) {
     void fn_801A0DC8(S_Actor_MarkStarted_801A0478 *, s32);
-    extern T_lbl_8056FF88 *lbl_8056FF88;
+    extern T_lbl_8056FF88 *gSlgMain;
 
     if (GetUnk9C() != NULL) {
-        fn_801A0DC8((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A1880_1_0 *)(lbl_8056FF88 != NULL ? ((Vfn_801A18C8_0 *)(*(void * const *)&lbl_8056FF88))->f9C : NULL))->f48), arg0);
+        fn_801A0DC8((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A1880_1_0 *)(gSlgMain != NULL ? ((Vfn_801A18C8_0 *)(*(void * const *)&gSlgMain))->f9C : NULL))->f48), arg0);
     }
 }
 
 s32 fn_801A18C8(s32 arg0) {
 s32 fn_801A0F20(S_Actor_MarkStarted_801A0478 *, s32);
-extern T_lbl_8056FF88 *lbl_8056FF88;
+extern T_lbl_8056FF88 *gSlgMain;
 if(GetUnk9C()==NULL) return 0;
-return fn_801A0F20((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A18C8_1_0 *)(lbl_8056FF88 != NULL ? ((Vfn_801A18C8_0 *)(*(void * const *)&lbl_8056FF88))->f9C:NULL))->f48),arg0);
+return fn_801A0F20((S_Actor_MarkStarted_801A0478 *)(((Vfn_801A18C8_1_0 *)(gSlgMain != NULL ? ((Vfn_801A18C8_0 *)(*(void * const *)&gSlgMain))->f9C:NULL))->f48),arg0);
 }
 
-s32 fn_801A1918(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_8019A2F0(void *, s32);
+s32 SlgSound_dtor(s32 arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     void *fn_801A0684(void *, s32);
 
     if (arg0 != 0) {
         __destroy_arr((char *) arg0 + 0x54, fn_801A0684, 0x18, 8);
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        SlgMsgNode_dtor((char *) arg0 + 0x34, 0);
+        GnkTask_dtor((void *) arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            GnkTask_Delete((void *) arg0);
         }
     }
     return arg0;
 }
 
-M2C_UNK fn_801A1998(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019A2F0(void *, s32);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+M2C_UNK SlgSoundMan_dtor(s32 arg0, s32 arg1) {
+    M2C_UNK SlgMsgNode_dtor(void *, s32);
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        SlgMsgNode_dtor((char *) arg0 + 0x34, 0);
+        GnkTask_dtor((void *) arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            GnkTask_Delete((void *) arg0);
         }
     }
     return arg0;
 }
 
-void fn_801A1A00(s32 arg0) {
-    M2C_UNK fn_801A1918(s32, s32);
-    ((s32 (*)(s32))fn_801A1918)(arg0 - 0x34);
+void SlgSound_dtor_thunk(s32 arg0) {
+    M2C_UNK SlgSound_dtor(s32, s32);
+    ((s32 (*)(s32))SlgSound_dtor)(arg0 - 0x34);
 }
 
-void fn_801A1A08(s32 arg0, s32 arg1) {
-    void fn_801A0A58(S_Actor_MarkStarted_801A0478 *, s32);
-    fn_801A0A58((S_Actor_MarkStarted_801A0478 *)(arg0 - 0x34), arg1);
+void SlgSound_Procedure_thunk(s32 arg0, s32 arg1) {
+    void SlgSound_Procedure(S_Actor_MarkStarted_801A0478 *, s32);
+    SlgSound_Procedure((S_Actor_MarkStarted_801A0478 *)(arg0 - 0x34), arg1);
 }
 
-void fn_801A1A10(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801A1998(s32, s32);
-    fn_801A1998(arg0 - 0x34, arg1);
+void SlgSoundMan_dtor_thunk(s32 arg0, s32 arg1) {
+    M2C_UNK SlgSoundMan_dtor(s32, s32);
+    SlgSoundMan_dtor(arg0 - 0x34, arg1);
 }
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK GnkErrorf(char *, ...);
 
 extern const Tbl3 lbl_803C2BA0 = { { 1, 1, 1 } };
 extern const Str803C2BB0 lbl_803C2BB0 = { "[SLG][Sound] Initialized(m_uType=%d).", "[SLG][Sound] Kill.", "[SLG][Sound] Release(m_uType=%d).", "def+SOUND/SE", "[SLG][SoundMan] Initialized.", "[SLG][SoundMan] Initialized Error.", "[SLG][SoundMan] Release.", "[SLG][Sound] _canTransfer() success(nSe=%d).", "[SLG][Sound] _canTransfer() fail." };

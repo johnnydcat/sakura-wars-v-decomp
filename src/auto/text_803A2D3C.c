@@ -4,13 +4,13 @@
 extern const u32 lbl_803DB958[4];
 
 
-s32 fn_803A2C60(void);
+s32 IzVif_FetchNone(void);
 
-void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)(s32, s32, s32, s32, s32, s32, s32), s32 arg7);
+void IzVif_UnpackVector(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void (*arg6)(s32, s32, s32, s32, s32, s32, s32), s32 arg7);
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-void fn_803A2D3C(s32 arg0, const s32 *obj1, const s32 *obj2, s32 arg3, void (*callback4)(), void (*callback5)()) {
+void IzVif_Unpack(s32 arg0, const s32 *obj1, const s32 *obj2, s32 arg3, void (*callback4)(), void (*callback5)()) {
     extern const u32 lbl_803DB958[4];
     long i;
     long j;
@@ -37,23 +37,23 @@ void fn_803A2D3C(s32 arg0, const s32 *obj1, const s32 *obj2, s32 arg3, void (*ca
     if (width >= count) {
         do {
             for (j=0; j<count && remaining>0; j++,remaining--,dest+=16)
-                fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,j,callback4,(s32)callback5);
+                IzVif_UnpackVector(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,j,callback4,(s32)callback5);
             if (j<width) dest += (width-j)*16;
         } while (remaining>0);
         return;
     }
     do {
         for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
-            fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)callback5);
+            IzVif_UnpackVector(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)callback5);
         for (; i<count && remaining>0; i++,remaining--,dest+=16)
-            fn_803A2C8C(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
+            IzVif_UnpackVector(dest,(s32)obj1,(s32)obj2,(s32)&stream,table,i,callback4,(s32)IzVif_FetchNone);
     } while (remaining>0);
 }
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 
 #pragma force_active on
 const u32 lbl_803DB958[4] = {

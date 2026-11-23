@@ -38,14 +38,14 @@ typedef struct S80010204 { S80010204_MEMBERS } S80010204;
     u8 p0[0x14]; \
     s32 f14;
 typedef struct S80010348 { S80010348_MEMBERS } S80010348;
-/* S8001039C: first parameter of fn_8001039C */
+/* S8001039C: first parameter of GnkEnvManager_Push */
 #define S8001039C_MEMBERS \
     u8 p0[0xC]; \
     s32 *fC; \
     s32 f10; \
     s32 f14;
 typedef struct S8001039C { S8001039C_MEMBERS } S8001039C;
-/* S80010404: first parameter of fn_80010404 */
+/* S80010404: first parameter of GnkEnvManager_Pop */
 #define S80010404_MEMBERS \
     u8 p0[0xC]; \
     s32 *fC; \
@@ -66,7 +66,7 @@ typedef struct S80010500 { S80010500_MEMBERS } S80010500;
     u8 p0[0x18]; \
     s32 f18;
 typedef struct S8001050C { S8001050C_MEMBERS } S8001050C;
-/* Obj803DFC40: vtable lbl_803DFC40 (auto/text_8000FAB4.c); ctor/dtor fn_80010930; alloc size 0x40; base Obj803DFE00 */
+/* Obj803DFC40: vtable GnkFirstRead_vtbl (auto/text_8000FAB4.c); ctor/dtor GnkFirstRead_ctor; alloc size 0x40; base Obj803DFE00 */
 #define Obj803DFC40_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -92,11 +92,11 @@ struct T_fn_800109EC_inner { T_fn_800109EC_inner_MEMBERS };
     u32 f8;
 struct T_fn_800109EC_hdr { T_fn_800109EC_hdr_MEMBERS };
 
-M2C_UNK fn_80362BB0(void*);
+M2C_UNK HyEnv_CommitAttr(void*);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
-extern s32 lbl_805709A0;
+extern s32 gHyCurrentEnv;
 
 extern s32 lbl_8056FDA0;
 
@@ -108,30 +108,30 @@ extern const u32 lbl_803B3E58[4];
 
 struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
 s32 fn_8000D5C4(void);
 
-char * fn_8000D61C(s32 arg0, s32 arg1);
+char * SysGetRootDir(s32 arg0, s32 arg1);
 
 void * fn_8000D6C8(void);
 
-s32 fn_8000D810(void *arg0);
+s32 GnkDelete(void *arg0);
 
-M2C_UNK fn_8000ECA8(const void *arg0, ...);
+M2C_UNK GnkPrintf(const void *arg0, ...);
 
-M2C_UNK fn_8000ED4C(void *arg0, ...);
+M2C_UNK GnkErrorf(void *arg0, ...);
 
-s32 fn_8000F60C(u32 arg0);
+s32 GnkMemMapGetSize(u32 arg0);
 
-s32 fn_8000F660(u32 arg0);
+s32 GnkMemMapGetAddr(u32 arg0);
 
-s32 fn_8000FAB4(void);
-void fn_8000FB58(void);
-void fn_8000FB58(void);
+s32 GnkEnvInit(void);
+void GnkEnvRelease(void);
+void GnkEnvRelease(void);
 
 s32 fn_8000FB90(s32 arg0);
 
@@ -141,9 +141,9 @@ s32 fn_8000FBD0(void);
 
 s32 fn_8000FC10(void);
 
-s32 fn_8000FC28(void);
+s32 GnkEnvPush(void);
 
-s32 fn_8000FC40(void);
+s32 GnkEnvPop(void);
 
 void fn_8000FC58(s32 arg0, s32 arg1);
 
@@ -166,11 +166,11 @@ s32 fn_8000FD38(void);
 
 s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_80010104(s32 arg0, void *input, s32 arg2);
-s32 fn_80010104(s32 arg0, void *input, s32 arg2);
+s32 GnkEnvManager_Init(s32 arg0, void *input, s32 arg2);
+s32 GnkEnvManager_Init(s32 arg0, void *input, s32 arg2);
 
-M2C_UNK fn_80010204(void *arg0, s32 arg1);
-M2C_UNK fn_80010204(void *arg0, s32 arg1);
+M2C_UNK GnkEnvManager_Release(void *arg0, s32 arg1);
+M2C_UNK GnkEnvManager_Release(void *arg0, s32 arg1);
 
 void fn_8001026C(S80010204 *arg0);
 void fn_8001026C(S80010204 *arg0);
@@ -187,11 +187,11 @@ s32 fn_80010350(Obj803DFC40 *arg0, s32 arg1);
 s32 fn_80010380(Obj803DFC40 *arg0);
 s32 fn_80010380(Obj803DFC40 *arg0);
 
-s32 fn_8001039C(S8001039C *arg0);
-s32 fn_8001039C(S8001039C *arg0);
+s32 GnkEnvManager_Push(S8001039C *arg0);
+s32 GnkEnvManager_Push(S8001039C *arg0);
 
-s32 fn_80010404(S80010404 *arg0);
-s32 fn_80010404(S80010404 *arg0);
+s32 GnkEnvManager_Pop(S80010404 *arg0);
+s32 GnkEnvManager_Pop(S80010404 *arg0);
 
 void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2);
 void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2);
@@ -217,19 +217,19 @@ s32 fn_80010500(S80010500 *arg0);
 s32 fn_8001050C(S8001050C *arg0);
 s32 fn_8001050C(S8001050C *arg0);
 
-s32 fn_80010514(const S80010514 *arg0);
-s32 fn_80010514(const S80010514 *arg0) {
- void fn_80379EB8(u8 *, ...);
- M2C_UNK fn_8000ECA8(const void *, ...);
- s32 fn_8000F60C(u32);
- s32 fn_8000F660(u32);
- s32 fn_80010738(const u8 *, s32, s32, s32, s32);
+s32 GnkFileInit(const S80010514 *arg0);
+s32 GnkFileInit(const S80010514 *arg0) {
+ void IzWarning(u8 *, ...);
+ M2C_UNK GnkPrintf(const void *, ...);
+ s32 GnkMemMapGetSize(u32);
+ s32 GnkMemMapGetAddr(u32);
+ s32 GnkFileAssignDisk(const u8 *, s32, s32, s32, s32);
  s32 fn_8001067C(void);
  void fn_800106B4(void);
  void *fn_8000D6C8(void);
- void fn_80375B94(void *, s32);
- void fn_803B0E0C(s32, f32);
- void fn_8037BF8C(void);
+ void IzAdxInit(void *, s32);
+ void MlSfdSystem_Create(s32, f32);
+ void IzFileServer_Create(void);
  void fn_8037C1B8(void);
  extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
  extern s32 lbl_8056FC90;
@@ -244,25 +244,25 @@ s32 fn_80010514(const S80010514 *arg0) {
  lbl_8056FC94 = arg0->f38;
  size = (arg0->f40 + 1) * 0x3C;
  size = size + arg0->f44 * (arg0->f48 * 0x30 + 0x4C) + 0x10D0;
- fn_8000ECA8(lbl_803B3F30.s0, size, fn_8000F60C(3));
- if (size > fn_8000F60C(3)) {
-  fn_80379EB8((u8 *)lbl_803B3F30.s2F);
+ GnkPrintf(lbl_803B3F30.s0, size, GnkMemMapGetSize(3));
+ if (size > GnkMemMapGetSize(3)) {
+  IzWarning((u8 *)lbl_803B3F30.s2F);
  }
  info.name = lbl_803B3F30.s5B;
  info.a = arg0->f3C;
  info.b = arg0->f38 == 2;
- info.c = fn_8000F660(3);
+ info.c = GnkMemMapGetAddr(3);
  info.d = arg0->f40;
  info.e = arg0->f44;
  info.f = arg0->f48;
  info.g = arg0->f30;
- fn_80375B94(&info, 1);
- fn_803B0E0C(2, 59.94f);
+ IzAdxInit(&info, 1);
+ MlSfdSystem_Create(2, 59.94f);
  fn_8001067C();
- fn_8037BF8C();
+ IzFileServer_Create();
  fn_8000D6C8();
  fn_8037C1B8();
- while (!fn_80010738(lbl_803B3F30.s5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C)) {
+ while (!GnkFileAssignDisk(lbl_803B3F30.s5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C)) {
   fn_800106B4();
  }
  return 1;
@@ -273,20 +273,20 @@ s32 fn_8001067C(void) {
     return 0;
 }
 
-void fn_80010684(void);
-void fn_80010684(void) {
-    M2C_UNK fn_80375DD0();
-    M2C_UNK fn_8037BFF0();
-    M2C_UNK fn_803B0EC8();
-    fn_803B0EC8();
-    fn_8037BFF0();
-    fn_80375DD0();
+void GnkFileRelease(void);
+void GnkFileRelease(void) {
+    M2C_UNK IzAdxFinish();
+    M2C_UNK IzFileServer_Destroy();
+    M2C_UNK MlSfdSystem_Destroy();
+    MlSfdSystem_Destroy();
+    IzFileServer_Destroy();
+    IzAdxFinish();
 }
 
 void fn_800106AC(void);
 void fn_800106AC(void) {
-    M2C_UNK fn_8037C058();
-    fn_8037C058();
+    M2C_UNK IzFileServer_Update();
+    IzFileServer_Update();
 }
 
 void fn_800106B0(void);
@@ -302,10 +302,10 @@ void fn_800106B4(void) {
     fn_8024D4C4();
 }
 
-void fn_800106B8(u32 arg0);
-void fn_800106B8(u32 arg0) {
-    s32 fn_80010738(const u8 *, s32, s32, s32, s32);
-    M2C_UNK fn_800108A8(const u8 *);
+void GnkFileChangeDisk(u32 arg0);
+void GnkFileChangeDisk(u32 arg0) {
+    s32 GnkFileAssignDisk(const u8 *, s32, s32, s32, s32);
+    M2C_UNK GnkFileUnassignDisk(const u8 *);
     extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
     extern s32 lbl_8056FC90;
     extern s32 lbl_8056FC94;
@@ -313,9 +313,9 @@ void fn_800106B8(u32 arg0) {
     extern s32 lbl_8056FC9C;
 
     if ((u32) lbl_8056FC9C != arg0) {
-        fn_800108A8(lbl_803B3F30.s5D);
+        GnkFileUnassignDisk(lbl_803B3F30.s5D);
         lbl_8056FC9C = arg0;
-        while (fn_80010738(lbl_803B3F30.s5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C) == 0) {
+        while (GnkFileAssignDisk(lbl_803B3F30.s5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C) == 0) {
             fn_800106B4();
         }
     }
@@ -327,15 +327,15 @@ s32 fn_80010730(void) {
     return lbl_8056FC9C;
 }
 
-s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 GnkFileAssignDisk(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 GnkFileAssignDisk(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 GnkFileAssignDisk(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 snprintf(char *, u32, const char *, ...);
-s32 fn_8037C0A0(const u8 *, s32, char *, s32);
+s32 IzFileServer_Assign(const u8 *, s32, char *, s32);
 extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
 char buffer[256];
 const char *name;
-if(arg1==3) name=fn_8000D61C(arg3,arg4);
+if(arg1==3) name=SysGetRootDir(arg3,arg4);
 else name=(const char*)lbl_803B3F30.s62;
 if((u32)fn_8000D5C4()==2) {
 if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30.s63,arg4);
@@ -344,47 +344,47 @@ else snprintf(buffer,255,(const char*)lbl_803B3F30.s5B);
 if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30.s70,name,arg3+1,arg4);
 else snprintf(buffer,255,(const char*)lbl_803B3F30.s8C,name,arg3+1);
 }
-if(fn_8037C0A0(arg0,arg1,buffer,arg2)) {
-fn_8000ECA8(lbl_803B3F30.s97,arg0,buffer);
+if(IzFileServer_Assign(arg0,arg1,buffer,arg2)) {
+GnkPrintf(lbl_803B3F30.s97,arg0,buffer);
 return 1;
 }
-fn_8000ED4C((void*)lbl_803B3F30.sBC,arg0,buffer);
+GnkErrorf((void*)lbl_803B3F30.sBC,arg0,buffer);
 return 0;
 }
 
-M2C_UNK fn_800108A8(const u8 *arg0);
-M2C_UNK fn_800108A8(const u8 *arg0);
-M2C_UNK fn_800108A8(const u8 *arg0) {
-    M2C_UNK fn_8000ECA8(const void *, ...);
-    M2C_UNK fn_8037C108();
+M2C_UNK GnkFileUnassignDisk(const u8 *arg0);
+M2C_UNK GnkFileUnassignDisk(const u8 *arg0);
+M2C_UNK GnkFileUnassignDisk(const u8 *arg0) {
+    M2C_UNK GnkPrintf(const void *, ...);
+    M2C_UNK IzFileServer_Unassign();
     extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
 
-    fn_8037C108();
-    fn_8000ECA8(lbl_803B3F30.sEF, arg0);
+    IzFileServer_Unassign();
+    GnkPrintf(lbl_803B3F30.sEF, arg0);
 }
 
-void fn_800108EC(s32 arg0);
-void fn_800108EC(s32 arg0) {
-    void *fn_8001787C(s32);
-    void *fn_80010930(Obj803DFC40 *, s32);
+void GnkFirstRead_Create(s32 arg0);
+void GnkFirstRead_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    void *GnkFirstRead_ctor(Obj803DFC40 *, s32);
     extern void *lbl_8056FCA0;
     Obj803DFC40 *var_r3;
 
-    var_r3 = (Obj803DFC40 *)(fn_8001787C(0x40));
+    var_r3 = (Obj803DFC40 *)(GnkTask_New(0x40));
     if (var_r3 != NULL) {
-        var_r3 = (Obj803DFC40 *)(fn_80010930(var_r3, arg0));
+        var_r3 = (Obj803DFC40 *)(GnkFirstRead_ctor(var_r3, arg0));
     }
     lbl_8056FCA0 = var_r3;
 }
 
-void * fn_80010930(Obj803DFC40 *arg0, s32 arg1);
-void * fn_80010930(Obj803DFC40 *arg0, s32 arg1);
-void *fn_80010930(Obj803DFC40 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *);
-    extern void *lbl_803DFC40[];
+void * GnkFirstRead_ctor(Obj803DFC40 *arg0, s32 arg1);
+void * GnkFirstRead_ctor(Obj803DFC40 *arg0, s32 arg1);
+void *GnkFirstRead_ctor(Obj803DFC40 *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *);
+    extern void *GnkFirstRead_vtbl[];
 
-    fn_800177E8(arg0);
-    arg0->f10 = lbl_803DFC40;
+    GnkTask_ctor2(arg0);
+    arg0->f10 = GnkFirstRead_vtbl;
     arg0->f34 = 0;
     arg0->f38 = 0;
     arg0->f0 = 0x54533147;
@@ -393,30 +393,30 @@ void *fn_80010930(Obj803DFC40 *arg0, s32 arg1) {
     return arg0;
 }
 
-void * fn_80010994(void *arg0, s32 arg1);
-void *fn_80010994(void *arg0, s32 arg1) {
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
+void * GnkFirstRead_dtor(void *arg0, s32 arg1);
+void *GnkFirstRead_dtor(void *arg0, s32 arg1) {
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_800109EC(Obj803DFC40 *arg0);
-void fn_800109EC(Obj803DFC40 *arg0) {
-    s32 fn_80017BB0(void);
-    s32 fn_8000D760(s32);
-    s32 fn_8000F660(u32);
-    M2C_UNK fn_8000ED4C(void *, ...);
-    void *fn_8037A0D0(void *, char *, s32, s32);
-    M2C_UNK fn_8037A3FC(void *, s32, s32, s32);
+void GnkFirstRead_Phase2Pre(Obj803DFC40 *arg0);
+void GnkFirstRead_Phase2Pre(Obj803DFC40 *arg0) {
+    s32 GnkGetSystemParam(void);
+    s32 GnkNew(s32);
+    s32 GnkMemMapGetAddr(u32);
+    M2C_UNK GnkErrorf(void *, ...);
+    void *IzFile_ctor(void *, char *, s32, s32);
+    M2C_UNK IzFile_Read(void *, s32, s32, s32);
     void *fn_800BE474(s32, s32);
-    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    M2C_UNK IzMemCopy(void *, void *, s32);
     extern struct Pool_lbl_803B4040 lbl_803B4040;
     extern s32 lbl_8056FCA4;
     T_fn_800109EC_info *info;
@@ -431,12 +431,12 @@ void fn_800109EC(Obj803DFC40 *arg0) {
     u32 off;
     s32 busy;
 
-    info = (T_fn_800109EC_info *)fn_80017BB0();
+    info = (T_fn_800109EC_info *)GnkGetSystemParam();
     switch (arg0->f34) {
     case -1:
     error:
         arg0->f34 = -1;
-        fn_8000ED4C(lbl_803B4040.s0);
+        GnkErrorf(lbl_803B4040.s0);
         arg0->f4 = (arg0->f4 | 0x40000000) & ~0x80000000;
         break;
     case 0:
@@ -449,12 +449,12 @@ void fn_800109EC(Obj803DFC40 *arg0) {
         if (info->f18 == 0) {
             goto state1;
         }
-        obj = (DelObjC *)fn_8000D760(0x10);
+        obj = (DelObjC *)GnkNew(0x10);
         if (obj) {
-            obj = (DelObjC *)(fn_8037A0D0(obj, lbl_803B4040.s23, info->f18, 0));
+            obj = (DelObjC *)(IzFile_ctor(obj, lbl_803B4040.s23, info->f18, 0));
         }
         arg0->f3C = obj;
-        fn_8037A3FC(arg0->f3C, fn_8000F660(1), 0, 0);
+        IzFile_Read(arg0->f3C, GnkMemMapGetAddr(1), 0, 0);
         arg0->f34 = 0x65;
     case 0x65:
         inner = (T_fn_800109EC_inner *)(*((void **)arg0->f3C));
@@ -472,16 +472,16 @@ void fn_800109EC(Obj803DFC40 *arg0) {
         if (!entry) {
             arg0->f4 |= 0x40000000;
         } else {
-            base = fn_8000F660(1);
+            base = GnkMemMapGetAddr(1);
             for (i = 0; entry[0]; entry += 2, i++) {
                 hdr = (T_fn_800109EC_hdr *)(fn_800BE474(base, i));
                 if (hdr) {
                     size = hdr->f4;
                     size = ((size << 8) & 0xFF0000) | (size << 24) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF);
                     if (size <= (u32) entry[1]) {
-                        fn_8037EDD0(entry[0], hdr, size + ABDA_SWAP32(hdr->f8));
+                        IzMemCopy(entry[0], hdr, size + ABDA_SWAP32(hdr->f8));
                     } else {
-                        fn_8000ED4C(lbl_803B4040.s28);
+                        GnkErrorf(lbl_803B4040.s28);
                         *(s32 *) entry[0] = 0;
                     }
                 } else {
@@ -516,24 +516,24 @@ void fn_800109EC(Obj803DFC40 *arg0) {
     }
 }
 
-extern s32 lbl_8056FCA8;
+extern s32 gGnkMainHeap;
 
-s32 fn_80010E2C(s32 arg0, s32 arg1);
+s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 
-void fn_80010E90(s32 arg0, s32 arg1);
+void GnkMainHeapFree(s32 arg0, s32 arg1);
 
-extern s32 lbl_8056FD14;
+extern s32 gGnkRootTask;
 extern s32 lbl_8056FD10;
 extern char lbl_803B72F0[];
 
-s32 fn_80017BB0(void);
+s32 GnkGetSystemParam(void);
 
 extern s32 lbl_8043B210[24];
 
-extern u8 lbl_803DFDC8[];
-extern void *lbl_8056FD50;
+extern u8 GnkSystemMonitor_vtbl[];
+extern void *gGnkSystemMonitor;
 
-M2C_UNK fn_800177E8(void *arg0);
+M2C_UNK GnkTask_ctor2(void *arg0);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -546,23 +546,23 @@ static f32 fn_80059F90(f32 arg0) {
 
 void fn_8036ECC4(void *,f32,f32);
 
-void fn_8036ECE4(void *, f32, f32);
+void HyScreen_SetScale(void *, f32, f32);
 
 void fn_8036ED04(void *, f32, f32);
 
-void fn_8036ECA4(void *, f32, f32);
+void HyScreen_SetCenter(void *, f32, f32);
 
 /* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
 /* .sbss of this file */
 s32 lbl_8056FC90 = 0;
 s32 lbl_8056FC94 = 0;
@@ -571,11 +571,11 @@ s32 lbl_8056FC9C = 0;
 void *lbl_8056FCA0 = 0;
 s32 lbl_8056FCA4 = 0;
 
-void *lbl_803DFC40[14] = {
-    0, 0, (void *)fn_80010994, (void *)fn_803ABC60,
-    (void *)fn_803ABC64, (void *)fn_800109EC, (void *)fn_803ABC6C, (void *)fn_803ABC70,
-    (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80,
-    (void *)fn_803ABC88, (void *)fn_800074F8
+void *GnkFirstRead_vtbl[14] = {
+    0, 0, (void *)GnkFirstRead_dtor, (void *)IzTask_Phase1Pre,
+    (void *)IzTask_Phase1Post, (void *)GnkFirstRead_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre,
+    (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete,
+    (void *)IzTask_Slot30, (void *)IzTask_Kill
 };
 
 extern const u32 lbl_803B3E58[4];

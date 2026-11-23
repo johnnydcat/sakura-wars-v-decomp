@@ -10,86 +10,86 @@
     s32 f10;
 typedef struct S80016F70 { S80016F70_MEMBERS } S80016F70;
 
-s32 fn_80010EB0(void);
+s32 GnkGetMainHeap(void);
 
 extern s32 lbl_8056FDA0;
 
-void fn_8000DF08(s32 arg0, s32 arg1);
+void GnkBatchInit(s32 arg0, s32 arg1);
 
-void fn_8000DF60(void);
+void GnkBatchRelease(void);
 
 void fn_8000E97C(void);
 
-void fn_8000EBB0(void);
+void GnkLogInit(void);
 
-M2C_UNK fn_8000ECA8(const void *arg0, ...);
+M2C_UNK GnkPrintf(const void *arg0, ...);
 
-u8 lbl_803DFB20[];
+u8 SysBportControl_vtbl[];
 
 void fn_8000F1B0(s32 arg0);
 
 void fn_8000F1C0(s32 arg0);
 
-s32 fn_8000F2F4(s32 arg0);
+s32 GnkApplySequenceParam(s32 arg0);
 
-s32 fn_8000F60C(u32 arg0);
+s32 GnkMemMapGetSize(u32 arg0);
 
-s32 fn_8000F660(u32 arg0);
+s32 GnkMemMapGetAddr(u32 arg0);
 
-s32 fn_80010514(const void *arg0);
+s32 GnkFileInit(const void *arg0);
 s32 fn_8001067C(void);
 
-void fn_80010684(void);
+void GnkFileRelease(void);
 
-s32 fn_80010D1C(s32 arg0);
+s32 GnkMainHeapInit(s32 arg0);
 
-void fn_80010DE8(void);
+void GnkMainHeapRelease(void);
 
-s32 fn_80011318(s32 arg0);
+s32 GnkEffectHeapCreate(s32 arg0);
 
-void fn_800113E4(void);
+void GnkEffectHeapDestroy(void);
 
-s32 fn_80011434(s32 arg0);
+s32 GnkReservedHeapCreate(s32 arg0);
 
-void fn_80011518(void);
+void GnkReservedHeapDestroy(void);
 
-s32 fn_80011568(s32 arg0);
+s32 GnkBufferHeapCreate(s32 arg0);
 
-void fn_80011634(void);
+void GnkBufferHeapDestroy(void);
 
-s32 fn_800116B4(s32 arg0);
+s32 GnkTaskHeapCreate(s32 arg0);
 
-void fn_80011780(void);
+void GnkTaskHeapDestroy(void);
 
-s32 fn_8001463C(void);
+s32 GnkPadInit(void);
 
-void fn_80014718(void);
+void GnkPadRelease(void);
 
-s32 fn_80017BB0(void);
+s32 GnkGetSystemParam(void);
 
-s32 fn_800171F8(s32 arg0);
+s32 GnkMiyakoInit(s32 arg0);
 
 extern s32 lbl_8043B210[24];
 typedef struct Pad80016F70 { u8 pad00[0x2C]; f32 x2C; } Pad80016F70;
-extern Pad80016F70 *lbl_8043B948[4];
+extern Pad80016F70 *gGnkPads[4];
 static inline Pad80016F70 *GetPad80016F70(s32 i) {
-    return lbl_8043B948[i];
+    return gGnkPads[i];
 }
 s32 fn_80016F70(S80016F70 *arg0) {
-    void fn_80017C04(void);
-    void fn_80017370(void);
-    s32 fn_8000F2F4(s32);
-    s32 fn_800171F8(s32);
-    void fn_80017BB8(void);
+    void GnkVSyncRelease(void);
+    void GnkMiyakoRelease(void);
+    s32 GnkApplySequenceParam(s32);
+    s32 GnkMiyakoInit(s32);
+    void GnkVSyncInit(void);
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     s32 i;
 
-    fn_80017C04();
-    fn_80017370();
-    fn_8000F2F4(arg0->f4);
-    fn_800171F8(arg0->f10);
-    fn_80017BB8();
+    GnkVSyncRelease();
+    GnkMiyakoRelease();
+    GnkApplySequenceParam(arg0->f4);
+    GnkMiyakoInit(arg0->f10);
+    GnkVSyncInit();
     fn_8001067C();
     for (i = 0; i < 4; i++) {
         Pad80016F70 *pad = GetPad80016F70(i);
@@ -98,45 +98,45 @@ s32 fn_80016F70(S80016F70 *arg0) {
     return 1;
 }
 
-s32 fn_80017038(S80010514 *arg0) {
-    s32 fn_80017BB0(void);
+s32 GnkInit(S80010514 *arg0) {
+    s32 GnkGetSystemParam(void);
     s32 fn_800173AC(void *);
     void fn_800173B8(void);
-    void fn_80017BB8(void);
-    s32 fn_800171F8(s32);
-    s32 fn_8038144C(s32);
-    M2C_UNK fn_8037CF68();
-    s32 fn_80010514();
+    void GnkVSyncInit(void);
+    s32 GnkMiyakoInit(s32);
+    s32 IzSystemInit(s32);
+    M2C_UNK IzMemSetDefaultHeap();
+    s32 GnkFileInit();
     void fn_8038296C(void);
-    s32 fn_8038297C(void *);
+    s32 IzThreadManager_Create(void *);
     extern u8 lbl_8043B958[];
     struct { void *p; u32 len; } sp8;
     s32 temp_r31;
 
-    fn_80017BB0();
-    if (fn_80010D1C(arg0->f8) != 0) {
+    GnkGetSystemParam();
+    if (GnkMainHeapInit(arg0->f8) != 0) {
         fn_8000F1B0(arg0->f18);
         if (arg0->f18 == 0) {
             fn_8000F1C0(0);
         }
-        if (fn_800173AC(arg0) != 0 && fn_8038144C(0) != 0) {
-            fn_8000EBB0();
-            fn_80010EB0();
-            fn_8037CF68();
-            if (fn_8000F2F4(arg0->f4) != 0
-                && fn_800116B4(arg0->fC) != 0
-                && fn_80011318(arg0->f14) != 0
-                && fn_80011568(0) != 0
-                && fn_80011434(0) != 0 && (fn_800171F8(arg0->f10) != 0) && fn_8001463C() != 0) {
+        if (fn_800173AC(arg0) != 0 && IzSystemInit(0) != 0) {
+            GnkLogInit();
+            GnkGetMainHeap();
+            IzMemSetDefaultHeap();
+            if (GnkApplySequenceParam(arg0->f4) != 0
+                && GnkTaskHeapCreate(arg0->fC) != 0
+                && GnkEffectHeapCreate(arg0->f14) != 0
+                && GnkBufferHeapCreate(0) != 0
+                && GnkReservedHeapCreate(0) != 0 && (GnkMiyakoInit(arg0->f10) != 0) && GnkPadInit() != 0) {
                 fn_800173B8();
-                fn_80017BB8();
-                fn_80010514(arg0);
+                GnkVSyncInit();
+                GnkFileInit(arg0);
                 fn_8038296C();
                 sp8.p = lbl_8043B958;
                 sp8.len = 0x80;
-                fn_8038297C(&sp8);
-                temp_r31 = fn_8000F60C(4);
-                fn_8000DF08(fn_8000F660(4), temp_r31);
+                IzThreadManager_Create(&sp8);
+                temp_r31 = GnkMemMapGetSize(4);
+                GnkBatchInit(GnkMemMapGetAddr(4), temp_r31);
                 fn_8000E97C();
                 return 1;
             }
@@ -145,37 +145,37 @@ s32 fn_80017038(S80010514 *arg0) {
     return 0;
 }
 
-s32 fn_80017184(void) {
-    M2C_UNK fn_8000ECA8(const void *, ...);
+s32 GnkRelease(void) {
+    M2C_UNK GnkPrintf(const void *, ...);
     M2C_UNK fn_803819A8();
-    M2C_UNK fn_80382B34();
-    M2C_UNK fn_8037CF68(s32);
-    M2C_UNK fn_803814AC();
-    void fn_80017370(void);
+    M2C_UNK IzThreadManager_Destroy();
+    M2C_UNK IzMemSetDefaultHeap(s32);
+    M2C_UNK IzSystemExit();
+    void GnkMiyakoRelease(void);
     void fn_800173B4(void);
-    void fn_80017C04(void);
+    void GnkVSyncRelease(void);
     extern char lbl_803B74B8[];
     fn_803819A8();
-    fn_8000DF60();
-    fn_80382B34();
-    fn_80010684();
-    fn_80017C04();
-    fn_80014718();
-    fn_80017370();
-    fn_80011780();
-    fn_80011518();
-    fn_80011780();
-    fn_80011634();
-    fn_800113E4();
-    fn_8037CF68(0);
-    fn_803814AC();
+    GnkBatchRelease();
+    IzThreadManager_Destroy();
+    GnkFileRelease();
+    GnkVSyncRelease();
+    GnkPadRelease();
+    GnkMiyakoRelease();
+    GnkTaskHeapDestroy();
+    GnkReservedHeapDestroy();
+    GnkTaskHeapDestroy();
+    GnkBufferHeapDestroy();
+    GnkEffectHeapDestroy();
+    IzMemSetDefaultHeap(0);
+    IzSystemExit();
     fn_800173B4();
-    fn_8000ECA8(lbl_803B74B8);
-    fn_80010DE8();
+    GnkPrintf(lbl_803B74B8);
+    GnkMainHeapRelease();
     return 1;
 }
 
-void fn_80017370(void);
+void GnkMiyakoRelease(void);
 
 s32 fn_800173AC(void *arg0);
 
@@ -183,9 +183,9 @@ void fn_800173B4(void);
 
 void fn_800173B8(void);
 
-void fn_80017BB8(void);
+void GnkVSyncInit(void);
 
-void fn_80017C04(void);
+void GnkVSyncRelease(void);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -196,7 +196,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-Pad80016F70 *lbl_8043B948[4] = {0};
+Pad80016F70 *gGnkPads[4] = {0};
 u8 lbl_8043B958[128] = {0};
 
 __declspec(section ".rodata") char lbl_803B74B8[20] = "[Gnk]Main loop end.";

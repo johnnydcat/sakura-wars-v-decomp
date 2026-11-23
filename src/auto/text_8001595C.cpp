@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S80015350.h"
-#include "cls/Obj80439668.h"
+#include "cls/IzPadClient.h"
 struct Pool_lbl_803B72F0 {
     char s0[32];
     char s20[36];
@@ -15,19 +15,19 @@ struct Pool_lbl_803B72F0 {
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80015954: first parameter of fn_80015954 */
+/* S80015954: first parameter of GnkPermanence_GetState */
 #define S80015954_MEMBERS \
     u8 p0[0x54]; \
     s32 f54;
 typedef struct S80015954 { S80015954_MEMBERS } S80015954;
-/* S80016094: first parameter of fn_80016094 */
+/* S80016094: first parameter of GnkRootTask_RequestChange */
 #define S80016094_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x3C]; \
     void *f44;
 typedef struct S80016094 { S80016094_MEMBERS } S80016094;
-/* Obj803DFCF0: vtable lbl_803DFCF0 (auto/text_800147A0.c); ctor/dtor fn_80015480, fn_80015504; base Obj803DFE00 */
+/* Obj803DFCF0: vtable GnkPermanence_vtbl (auto/text_800147A0.c); ctor/dtor GnkPermanence_ctor, GnkPermanence_dtor; base Obj803DFE00 */
 #define Obj803DFCF0_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -44,7 +44,7 @@ typedef struct S80016094 { S80016094_MEMBERS } S80016094;
     s32 f60; \
     s32 f64;
 typedef struct Obj803DFCF0 { Obj803DFCF0_MEMBERS } Obj803DFCF0;
-/* Obj803DFD28: vtable lbl_803DFD28 (auto/text_800147A0.c); ctor/dtor fn_80015DA8, fn_80015E3C; alloc size 0x48; base Obj803DFE00 */
+/* Obj803DFD28: vtable GnkRootTask_vtbl (auto/text_800147A0.c); ctor/dtor GnkRootTask_ctor, GnkRootTask_dtor; alloc size 0x48; base Obj803DFE00 */
 #define Obj803DFD28_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
@@ -61,22 +61,22 @@ typedef struct T_fn_80015F04_entry T_fn_80015F04_entry;
     s32 *f10; \
     u8 p14[0x8];
 struct T_fn_80015F04_entry { T_fn_80015F04_entry_MEMBERS };
-extern void fn_800074F8();
-extern void fn_803ABC60();
-extern void fn_803ABC64();
-extern void fn_803ABC6C();
-extern void fn_803ABC70();
-extern void fn_803ABC74();
-extern void fn_803ABC78();
-extern void fn_803ABC7C();
-extern void fn_803ABC80();
-extern void fn_803ABC88();
-extern void *lbl_803DFCF0[14];
-extern void *lbl_803DFD28[14];
+extern void IzTask_Kill();
+extern void IzTask_Phase1Pre();
+extern void IzTask_Phase1Post();
+extern void IzTask_Phase2Post();
+extern void IzTask_Phase3Pre();
+extern void IzTask_Phase3Post();
+extern void IzTask_Phase4Pre();
+extern void IzTask_Phase4Post();
+extern void IzTask_CanDelete();
+extern void IzTask_Slot30();
+extern void *GnkPermanence_vtbl[14];
+extern void *GnkRootTask_vtbl[14];
 
-f32 fn_803A10FC(void*,void*);
+f32 IzVec_Dot(void*,void*);
 
-s32 fn_8000D760(s32);
+s32 GnkNew(s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -111,28 +111,28 @@ struct VObjTask {
     virtual void v00(); virtual void v01(s32 arg);
 };
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK GnkTask_dtor(void *, s32);
+M2C_UNK GnkTask_Delete(void *);
 
-void *fn_8001787C(s32);
+void *GnkTask_New(s32);
 
 f32 fn_8000D5EC(void);
 
-s32 fn_8000D7B8(s32 arg0);
+s32 GnkNewArray(s32 arg0);
 
-s32 fn_8000D810(void *arg0);
+s32 GnkDelete(void *arg0);
 
-void fn_8000D82C(s32 arg0);
+void GnkDeleteArray(s32 arg0);
 
-void fn_8000DFA8(void);
+void GnkBatchUpdate(void);
 
 void fn_8000E96C(void);
 
 void fn_8000E998(void);
 
-M2C_UNK fn_8000ECA8(const void *arg0, ...);
+M2C_UNK GnkPrintf(const void *arg0, ...);
 
-M2C_UNK fn_8000ED4C(void *arg0, ...);
+M2C_UNK GnkErrorf(void *arg0, ...);
 
 s32 fn_8000F1C8(void);
 
@@ -150,9 +150,9 @@ void fn_800106AC(void);
 
 void fn_800106B0(void);
 
-s32 fn_80010E2C(s32 arg0, s32 arg1);
+s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 
-void fn_80010E90(s32 arg0, s32 arg1);
+void GnkMainHeapFree(s32 arg0, s32 arg1);
 
 typedef struct ListNode214 {
     u8 pad[0x210];
@@ -160,16 +160,16 @@ typedef struct ListNode214 {
     struct ListNode214 *next;
 } ListNode214;
 
-M2C_UNK fn_800147A0();
+M2C_UNK GnkPadUpdate();
 
-void * fn_8001480C(Obj803DFCB0 *arg0, s32 arg1);
+void * GnkPadClient_ctor(Obj803DFCB0 *arg0, s32 arg1);
 
-void * fn_80014850(Obj803DFCB0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0);
+void * GnkPadClient_ctor2(Obj803DFCB0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0);
 
 void fn_800148F4(void *arg0,void *arg1);
 void fn_800148F4(void *arg0,void *arg1);
 
-ListNode214 * fn_80014AC0(ListNode214 *arg0, s32 arg1);
+ListNode214 * GnkPadClient_dtor(ListNode214 *arg0, s32 arg1);
 
 void fn_80014B64(void);
 void fn_80014B64(void);
@@ -202,39 +202,39 @@ s32 fn_80015330(void *arg0, s32 arg1);
 f32 fn_80015350(S80015350 *arg0, s32 arg1);
 #pragma pop
 
-void * fn_80015480(Obj803DFCF0 *arg0);
+void * GnkPermanence_ctor(Obj803DFCF0 *arg0);
 
-void * fn_80015504(Obj803DFCF0 *arg0, s32 arg1);
+void * GnkPermanence_dtor(Obj803DFCF0 *arg0, s32 arg1);
 
 void fn_80015570(void);
 void fn_80015570(void);
 
 /* .data object folded from auto_data/data_803DFBE8.c (defined after its users) */
-extern void *lbl_803DFCB0[6];
+extern void *GnkPadClient_vtbl[6];
 
-void fn_80015574(Obj803DFCF0 *arg0);
+void GnkPermanence_Phase2Pre(Obj803DFCF0 *arg0);
 
-s32 fn_80015868(Obj803DFCF0 *arg0, s32 arg1, s32 *arg2);
+s32 GnkPermanence_SetTable(Obj803DFCF0 *arg0, s32 arg1, s32 *arg2);
 
-s32 fn_80015954(S80015954 *arg0);
+s32 GnkPermanence_GetState(S80015954 *arg0);
 
-void fn_8001595C(void) {
-    void fn_80016094(S80016094 *);
-    extern s32 lbl_8056FD14;
+void GnkChangeSequence(void) {
+    void GnkRootTask_RequestChange(S80016094 *);
+    extern s32 gGnkRootTask;
 
-    if (lbl_8056FD14 != 0) {
-        fn_80016094((S80016094 *)lbl_8056FD14);
+    if (gGnkRootTask != 0) {
+        GnkRootTask_RequestChange((S80016094 *)gGnkRootTask);
     }
 }
 
-s32 fn_80015970(s32 a,s32 b) {
-s32 fn_803AB584(s32);
-void *fn_8001787C(s32);
-void *fn_80015DA8(Obj803DFD28 *,s32,s32,s32);
+s32 GnkRootInit(s32 a,s32 b) {
+s32 IzTaskSystem_ctor(s32);
+void *GnkTask_New(s32);
+void *GnkRootTask_ctor(Obj803DFD28 *,s32,s32,s32);
 extern f32 lbl_8056EC60;
 extern s32 lbl_8056EC64;
 extern s32 lbl_8056FD10;
-extern s32 lbl_8056FD14;
+extern s32 gGnkRootTask;
 extern s32 lbl_8056FD18;
 extern s32 lbl_8056FD1C;
 extern s32 lbl_8056FD20;
@@ -243,57 +243,57 @@ extern s32 lbl_8056FD28;
 extern s32 lbl_8056FD2C;
 extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 s32 p; void *q;
-lbl_8056FD10=0;lbl_8056FD14=0;
+lbl_8056FD10=0;gGnkRootTask=0;
 lbl_8056EC60=fn_8000D5EC();lbl_8056EC64=a;
-p=fn_8000D760(0x24);if(p) p=fn_803AB584(p);
+p=GnkNew(0x24);if(p) p=IzTaskSystem_ctor(p);
 lbl_8056FD10=p;
 if(p) {
-q=fn_8001787C(0x48);if(q) q=fn_80015DA8((Obj803DFD28 *)q, lbl_8056FD10, a, b);
-lbl_8056FD14=(s32)q;
+q=GnkTask_New(0x48);if(q) q=GnkRootTask_ctor((Obj803DFD28 *)q, lbl_8056FD10, a, b);
+gGnkRootTask=(s32)q;
 if(q) {
 lbl_8056FD1C=0;lbl_8056FD18=0;lbl_8056FD24=0;lbl_8056FD20=0;lbl_8056FD28=0;lbl_8056FD2C=0;
-fn_8000ECA8(lbl_803B72F0.s0);return 1;
+GnkPrintf(lbl_803B72F0.s0);return 1;
 }}
-fn_8000ED4C(lbl_803B72F0.s20);return 0;
+GnkErrorf(lbl_803B72F0.s20);return 0;
 }
 
 void fn_80015A54(void) {
     void fn_8000E998();
-    M2C_UNK fn_800147A0();
-    M2C_UNK fn_8035FCAC();
-    M2C_UNK fn_8035FDFC();
-    M2C_UNK fn_8035FE0C();
-    M2C_UNK fn_80372DA8();
+    M2C_UNK GnkPadUpdate();
+    M2C_UNK HyPerfMeter_Begin();
+    M2C_UNK HyPerfMeter_Disable();
+    M2C_UNK HyPerfMeter_Enable();
+    M2C_UNK HySystem_BeginFrame();
 
     fn_8000E998();
-    fn_80372DA8();
+    HySystem_BeginFrame();
     if (fn_8000F1C8() != 0) {
-        fn_8035FE0C();
-        fn_8035FCAC();
+        HyPerfMeter_Enable();
+        HyPerfMeter_Begin();
     } else {
-        fn_8035FDFC();
+        HyPerfMeter_Disable();
     }
-    fn_800147A0();
+    GnkPadUpdate();
     fn_800106AC();
 }
 
-void fn_803B0F10(void);
-void fn_803AB6AC(s32);
-void fn_803AB704(s32);
-void fn_800BC71C(void);
-void fn_8035FCF4(u32);
-s32 fn_80015A9C(void) {
+void MlSfdSystem_Exec(void);
+void IzTaskSystem_RunPhase1(s32);
+void IzTaskSystem_RunPhase2(s32);
+void GnuText_BeginFrame(void);
+void HyPerfMeter_Mark(u32);
+s32 GnkRootTask_Frame(void) {
     void fn_8000E96C(void);
-    void fn_803AB75C(s32);
-    void fn_800BC730(void);
+    void IzTaskSystem_RunPhase3(s32);
+    void GnuText_EndFrame(void);
     void fn_8038C2B0(void);
     void fn_8038C740(void);
-    void fn_803AB7BC(s32);
-    s32 fn_803AB6A4(s32);
-    void fn_803AB814(s32);
+    void IzTaskSystem_RunPhase4(s32);
+    s32 IzTaskSystem_GetRootTask(s32);
+    void IzTaskSystem_RunCleanup(s32);
     void fn_803819B0(void);
     extern s32 lbl_8056FD10;
-    extern s32 lbl_8056FD14;
+    extern s32 gGnkRootTask;
     extern s32 lbl_8056FD28;
     extern s32 lbl_8056FD2C;
     s32 result = 1;
@@ -303,17 +303,17 @@ s32 fn_80015A9C(void) {
 
     if (lbl_8056FD10 != 0) {
         fn_8000E96C();
-        fn_803B0F10();
-        fn_803AB6AC(lbl_8056FD10);
-        fn_803AB704(lbl_8056FD10);
-        fn_800BC71C();
+        MlSfdSystem_Exec();
+        IzTaskSystem_RunPhase1(lbl_8056FD10);
+        IzTaskSystem_RunPhase2(lbl_8056FD10);
+        GnuText_BeginFrame();
         if (fn_8000F1C8() != 0) {
-            fn_8035FCF4(0xFFFF0000);
+            HyPerfMeter_Mark(0xFFFF0000);
         }
-        fn_803AB75C(lbl_8056FD10);
-        fn_800BC730();
+        IzTaskSystem_RunPhase3(lbl_8056FD10);
+        GnuText_EndFrame();
         if (fn_8000F1C8() != 0) {
-            fn_8035FCF4(0xFF00FF00);
+            HyPerfMeter_Mark(0xFF00FF00);
         }
         fn_8038C2B0();
         fn_8038C740();
@@ -334,10 +334,10 @@ s32 fn_80015A9C(void) {
             }
         }
         if (fn_8000F1C8() != 0) {
-            fn_8035FCF4(0xFF0000FF);
+            HyPerfMeter_Mark(0xFF0000FF);
         }
-        fn_803AB7BC(lbl_8056FD10);
-        task = (struct VTask *) lbl_8056FD14;
+        IzTaskSystem_RunPhase4(lbl_8056FD10);
+        task = (struct VTask *) gGnkRootTask;
         if (task != 0 && !(task->f4 & 0x80000000)) {
             lbl_8056FD28 = 1;
         }
@@ -345,11 +345,11 @@ s32 fn_80015A9C(void) {
             switch (*(u32 *) &lbl_8056FD2C) {
             case 0:
                 task->v11();
-                lbl_8056FD14 = 0;
+                gGnkRootTask = 0;
                 lbl_8056FD2C = 1;
                 /* fallthrough */
             case 1:
-                if (fn_803AB6A4(lbl_8056FD10) == 0) {
+                if (IzTaskSystem_GetRootTask(lbl_8056FD10) == 0) {
                     lbl_8056FD2C = 2;
                 }
                 break;
@@ -367,42 +367,42 @@ s32 fn_80015A9C(void) {
                 break;
             }
         }
-        fn_803AB814(lbl_8056FD10);
+        IzTaskSystem_RunCleanup(lbl_8056FD10);
         if (fn_8000F1C8() != 0) {
-            fn_8035FCF4(0xFFFFFFFF);
+            HyPerfMeter_Mark(0xFFFFFFFF);
         }
-        fn_8000DFA8();
+        GnkBatchUpdate();
         fn_803819B0();
     }
     return result;
 }
 
 void fn_80015CE4(void) {
-    M2C_UNK fn_8035FD5C();
-    M2C_UNK fn_80372E6C();
-    fn_8035FD5C();
+    M2C_UNK HyPerfMeter_Draw();
+    M2C_UNK HySystem_EndFrame();
+    HyPerfMeter_Draw();
     fn_800106B0();
-    fn_80372E6C();
+    HySystem_EndFrame();
 }
 
-extern s32 lbl_8056FD14;
+extern s32 gGnkRootTask;
 extern s32 lbl_8056FD10;
 extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 
-s32 fn_80015D0C(void) {
-    VTask *task = (VTask *) lbl_8056FD14;
+s32 GnkRootRelease(void) {
+    VTask *task = (VTask *) gGnkRootTask;
     DelObj10 *obj = (DelObj10 *) lbl_8056FD10;
 
     if (task != NULL) {
         task->v11();
-        lbl_8056FD14 = 0;
+        gGnkRootTask = 0;
     }
     obj = (DelObj10 *) lbl_8056FD10;
     if (obj != NULL) {
         delete obj;
         lbl_8056FD10 = 0;
     }
-    fn_8000ECA8(lbl_803B72F0.s44);
+    GnkPrintf(lbl_803B72F0.s44);
     return 1;
 }
 
@@ -417,14 +417,14 @@ void fn_80015D90(void) {
     lbl_8056FD20 = 0;
 }
 
-void *fn_80015DA8(Obj803DFD28 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_800177AC(void *);
-    M2C_UNK fn_8000ECA8(const void *, ...);
+void *GnkRootTask_ctor(Obj803DFD28 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *GnkTask_ctor(void *);
+    M2C_UNK GnkPrintf(const void *, ...);
     
     extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 
-    fn_800177AC(arg0);
-    arg0->f10 = lbl_803DFD28;
+    GnkTask_ctor(arg0);
+    arg0->f10 = GnkRootTask_vtbl;
     arg0->f34 = 0;
     arg0->f38 = arg2;
     arg0->f3C = arg3;
@@ -432,17 +432,17 @@ void *fn_80015DA8(Obj803DFD28 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f44 = 0;
     arg0->f4 = ((s32)arg0->f44) | 0x80000000;
     arg0->f0 = 0x544F5247;
-    fn_8000ECA8(lbl_803B72F0.s61);
+    GnkPrintf(lbl_803B72F0.s61);
     return arg0;
 }
 
-void *fn_80015E3C(Obj803DFD28 *arg0, s32 arg1) {
+void *GnkRootTask_dtor(Obj803DFD28 *arg0, s32 arg1) {
     
     VTask *obj;
 
     if (arg0 != NULL) {
         obj = arg0->f44;
-        arg0->f10 = lbl_803DFD28;
+        arg0->f10 = GnkRootTask_vtbl;
         if (obj != NULL) {
             obj->v11();
             arg0->f44 = 0;
@@ -452,10 +452,10 @@ void *fn_80015E3C(Obj803DFD28 *arg0, s32 arg1) {
             obj->v11();
             arg0->f40 = 0;
         }
-        fn_8000ECA8(lbl_803B72F0.s77);
-        fn_80017824(arg0, 0);
+        GnkPrintf(lbl_803B72F0.s77);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -465,13 +465,13 @@ typedef struct V_fn_80015F04_fn_80017BB0 {
     u8 p0[0x8];
     void* f8;
 } V_fn_80015F04_fn_80017BB0;
-void fn_80015F04(Obj803DFD28 *arg0) {
-void *fn_8001787C(s32);
-V_fn_80015F04_fn_80017BB0 *fn_80017BB0(void);
+void GnkRootTask_Phase2Pre(Obj803DFD28 *arg0) {
+void *GnkTask_New(s32);
+V_fn_80015F04_fn_80017BB0 *GnkGetSystemParam(void);
 void fn_8001743C(void);
 void fn_800173EC(void);
-void fn_800160A8(s32);
-void *fn_800160D8(void *,s32,s32);
+void GnkSetNextSequence(s32);
+void *GnkAssistPermanence_ctor(void *,s32,s32);
 s32 fn_80016904(void *);
 s32 fn_800169EC(void *);
 extern struct Pool_lbl_803B72F0 lbl_803B72F0;
@@ -480,36 +480,36 @@ T_fn_80015F04_entry *entry;
 u32 state=((u32)arg0->f34);
 switch(state) {
 case 0:
-p=(VTask *)fn_8001787C(0x68);
-if(p) p=(VTask *)(((void *(*)(void*,void*))fn_80015480)(p,arg0));
+p=(VTask *)GnkTask_New(0x68);
+if(p) p=(VTask *)(((void *(*)(void*,void*))GnkPermanence_ctor)(p,arg0));
 arg0->f40=p;
 if(!p) {
 arg0->f4|=0x40000000;
 arg0->f34=5;
-fn_8000ED4C((char*)lbl_803B72F0.s8B);return;
+GnkErrorf((char*)lbl_803B72F0.s8B);return;
 }
 fn_8001743C();
-entry=(T_fn_80015F04_entry *)(fn_80017BB0()->f8);
+entry=(T_fn_80015F04_entry *)(GnkGetSystemParam()->f8);
 while(entry->f0!=-1) {
 if(entry->f0==arg0->f38)break;
 entry++;
 }
-fn_80015868((Obj803DFCF0 *)arg0->f40, (s32)arg0, entry->f10);
+GnkPermanence_SetTable((Obj803DFCF0 *)arg0->f40, (s32)arg0, entry->f10);
 arg0->f34=1;
 case 1:
-if(!fn_80015954((S80015954 *)arg0->f40))return;
+if(!GnkPermanence_GetState((S80015954 *)arg0->f40))return;
 arg0->f34=2;
 case 2:
 arg0->f34=3;
-fn_800160A8(arg0->f38);
+GnkSetNextSequence(arg0->f38);
 fn_800173EC();
-p=(VTask *)fn_8001787C(0x84);
-if(p)p=(VTask *)fn_800160D8(p,(s32)arg0,arg0->f3C);
+p=(VTask *)GnkTask_New(0x84);
+if(p)p=(VTask *)GnkAssistPermanence_ctor(p,(s32)arg0,arg0->f3C);
 arg0->f44=p;
 if(!p){
 arg0->f4|=0x40000000;
 arg0->f34=5;
-fn_8000ED4C((char*)lbl_803B72F0.sAF);return;
+GnkErrorf((char*)lbl_803B72F0.sAF);return;
 }
 fn_80016904(p);return;
 case 3:
@@ -520,13 +520,13 @@ arg0->f4=flags&0x7FFFFFFF;
 }
 }
 }
-void fn_80016094(S80016094 *arg0);
-void fn_80016094(S80016094 *arg0);
+void GnkRootTask_RequestChange(S80016094 *arg0);
+void GnkRootTask_RequestChange(S80016094 *arg0);
 
-void fn_800160A8(s32 arg0);
-void fn_800160A8(s32 arg0);
+void GnkSetNextSequence(s32 arg0);
+void GnkSetNextSequence(s32 arg0);
 
-s32 fn_800160B0(void);
+s32 GnkGetNextSequence(void);
 
 void fn_800160B8(s32 arg0);
 
@@ -536,13 +536,13 @@ s32 fn_800160C8(void);
 
 void fn_800160D0(s32 arg0);
 
-void * fn_800160D8(void *arg0, s32 arg1, s32 arg2);
+void * GnkAssistPermanence_ctor(void *arg0, s32 arg1, s32 arg2);
 
-V_fn_80015F04_fn_80017BB0 *fn_80017BB0(void);
+V_fn_80015F04_fn_80017BB0 *GnkGetSystemParam(void);
 
 s32 fn_80016904(void *arg0);
 
-void fn_800169C8(void *arg0);
+void GnkAssistPermanence_RequestChange(void *arg0);
 
 s32 fn_800169EC(void *arg0);
 
@@ -554,7 +554,7 @@ void fn_8001741C(void);
 
 void fn_8001743C(void);
 
-void * fn_800177AC(void *arg0);
+void * GnkTask_ctor(void *arg0);
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;
@@ -566,12 +566,12 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* .data 0x803DFCC8-0x803DFD60 */
-extern void *lbl_803DFCF0[14];
-void *lbl_803DFD28[14] = {
-    0, 0, &fn_80015E3C, &fn_803ABC60,
-    &fn_803ABC64, &fn_80015F04, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+extern void *GnkPermanence_vtbl[14];
+void *GnkRootTask_vtbl[14] = {
+    0, 0, &GnkRootTask_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &GnkRootTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 
 f32 lbl_8056EC60 = 60.0f;
@@ -579,7 +579,7 @@ s32 lbl_8056EC64 = -1;
 
 /* .sbss of this file */
 s32 lbl_8056FD10 = 0;
-s32 lbl_8056FD14 = 0;
+s32 gGnkRootTask = 0;
 s32 lbl_8056FD18 = 0;
 s32 lbl_8056FD1C = 0;
 s32 lbl_8056FD20 = 0;

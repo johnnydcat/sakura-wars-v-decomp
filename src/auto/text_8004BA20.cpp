@@ -4,7 +4,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803E64F8: vtable lbl_803E64F8 (auto/text_8004BA20.c); ctor/dtor fn_8004BA20; alloc size 0x38 */
+/* AbkAction701: vtable AbkAction701_vtbl (auto/text_8004BA20.c); ctor/dtor AbkAction701_ctor; alloc size 0x38 */
 #define Obj803E64F8_MEMBERS \
     s32 f0; \
     void *f4; \
@@ -14,7 +14,7 @@ extern "C" {
     struct Obj803E64F8_f2C *f2C; \
     struct S80022E70 *f30; \
     f32 f34;
-typedef struct Obj803E64F8 { Obj803E64F8_MEMBERS } Obj803E64F8;
+typedef struct AbkAction701 { Obj803E64F8_MEMBERS } AbkAction701;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E64F8_f2C Obj803E64F8_f2C;
 typedef struct Obj803E64F8_f2C_f0 Obj803E64F8_f2C_f0;
@@ -34,14 +34,14 @@ struct Obj803E64F8_f2C_f0 { Obj803E64F8_f2C_f0_MEMBERS };
 #define T_fn_8004BC68_arg0_MEMBERS \
     u32 f0;
 struct T_fn_8004BC68_arg0 { T_fn_8004BC68_arg0_MEMBERS };
-extern void *lbl_803E64F8[16];
+extern void *AbkAction701_vtbl[16];
 
 extern s32 lbl_8056FDA0;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
 typedef void *Ret80022978;
-Ret80022978 fn_80022978(void *, void *, s32, s32);
+Ret80022978 AbkAction_ctor(void *, void *, s32, s32);
 
 static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
@@ -57,45 +57,45 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 f32 fn_80023768(f32 value, s32 mode, f32 min, f32 max);
 
-M2C_UNK fn_8001BB14(s32 arg0);
+M2C_UNK AbkNew(s32 arg0);
 
-void fn_8001BB1C(void *);
+void AbkDelete(void *);
 
-void fn_80021C54(void);
+void AbkAction_ResetParams(void);
 
-M2C_UNK fn_80022A28(void *arg0, s32 arg1);
+M2C_UNK AbkAction_dtor(void *arg0, s32 arg1);
 
-void fn_80022AC4(void);
+void AbkAction_OnMessage(void);
 
-void fn_80022C44(void);
+void AbkAction_CalcExit(void);
 
-void fn_80022D70(void);
+void AbkAction_DrawEnter(void);
 
-void fn_80022D74(void);
+void AbkAction_DrawUpdate(void);
 
-void fn_80022D78(void);
+void AbkAction_DrawExit(void);
 
-void fn_80022D7C(void);
+void AbkAction_DrawHold(void);
 
-void fn_80022D80(void);
+void AbkAction_DrawPost(void);
 
 s32 fn_80022D84(void *arg0);
 
-f32 fn_80022DB8(void *arg0, u32 arg1);
+f32 AbkAction_GetTime(void *arg0, u32 arg1);
 
 void fn_80022E60(void *arg0);
 
-void fn_800233D8(void);
+void AbkAction_AddParam(void);
 
 
-void *fn_8004BA20(Obj803E64F8 *arg0, void *unused1, s32 unused2, s32 unused3) {
- void *fn_80022978(void *, void *, s32, s32);
+void *AbkAction701_ctor(AbkAction701 *arg0, void *unused1, s32 unused2, s32 unused3) {
+ void *AbkAction_ctor(void *, void *, s32, s32);
  void fn_80022E60(void *);
 
  u32 x;
  u32 **p;
- ((Ret80022978 (*)(void *))fn_80022978)(arg0);
- arg0->f4=lbl_803E64F8;
+ ((Ret80022978 (*)(void *))AbkAction_ctor)(arg0);
+ arg0->f4=AbkAction701_vtbl;
  fn_80022E60(arg0);
  p=((u32**)arg0->f2C);
  x=*p[0];
@@ -105,34 +105,34 @@ void *fn_8004BA20(Obj803E64F8 *arg0, void *unused1, s32 unused2, s32 unused3) {
  return arg0;
 }
 
-void *fn_8004BAB0(void *arg0, s32 arg1) {
-    M2C_UNK fn_80022A28(void *, s32);
-    void fn_8001BB1C(void *);
+void *AbkAction701_dtor(void *arg0, s32 arg1) {
+    M2C_UNK AbkAction_dtor(void *, s32);
+    void AbkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_80022A28(arg0, 0);
+        AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8001BB1C(arg0);
+            AbkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8004BB08(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void *fn_8004BA20(Obj803E64F8 *arg0, void *unused1, s32 unused2, s32 unused3);
-    Obj803E64F8 *ptr;
+void AbkAction701_Create(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    void *AbkAction701_ctor(AbkAction701 *arg0, void *unused1, s32 unused2, s32 unused3);
+    AbkAction701 *ptr;
 
-    ptr = (Obj803E64F8 *)fn_8001BB14(0x38);
+    ptr = (AbkAction701 *)AbkNew(0x38);
     if (ptr != NULL) {
-        fn_8004BA20(ptr, arg0, arg1, arg2);
+        AbkAction701_ctor(ptr, arg0, arg1, arg2);
     }
 }
 
-s32 fn_8004BB68(void) {
+s32 AbkAction701_GetType(void) {
     return 0x2BD;
 }
 
-void fn_8004BB70(Obj803E64F8 *arg0) {
+void AbkAction701_CalcEnter(AbkAction701 *arg0) {
     S80022E70 *vObj803E64F8_f30;
     s32 fn_80022E70(void *);
 
@@ -148,19 +148,19 @@ void fn_8004BB70(Obj803E64F8 *arg0) {
     }
 }
 
-void fn_8004BBF0(Obj803E64F8 *arg0) {
-    f32 fn_80022DB8(void *, u32);
+void AbkAction701_CalcUpdate(AbkAction701 *arg0) {
+    f32 AbkAction_GetTime(void *, u32);
     u32 raw;
     f32 t;
 
     if (!(arg0->f0 & 0x40000000)) {
         raw = arg0->f2C->f8;
-        t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
+        t = AbkAction_GetTime(arg0, ABDA_SWAP32(raw));
         arg0->f34 = t * SwapF32p_8004747C(&arg0->f2C->f4);
     }
 }
 
-void fn_8004BC68(T_fn_8004BC68_arg0 *arg0) {
+void AbkAction701_CalcHold(T_fn_8004BC68_arg0 *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
@@ -176,7 +176,7 @@ typedef struct T_fn_8004BCA8_val {
 typedef struct T_fn_8004BCA8_f4 {
     T_fn_8004BCA8_val *f0;
 } T_fn_8004BCA8_f4;
-void fn_8004BCA8(Obj803E64F8 *arg0) {
+void AbkAction701_CalcPost(AbkAction701 *arg0) {
  u32 ub;
  f32 vb;
  u32 ua;
@@ -225,11 +225,11 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* .data 0x803E64F8-0x803E6538 */
-void *lbl_803E64F8[16] = {
-    0, 0, &fn_8004BAB0, &fn_8004BB70,
-    &fn_8004BBF0, &fn_80022C44, &fn_8004BC68, &fn_8004BCA8,
-    &fn_80022D70, &fn_80022D74, &fn_80022D78, &fn_80022D7C,
-    &fn_80022D80, &fn_80022AC4, &fn_800233D8, &fn_80021C54
+void *AbkAction701_vtbl[16] = {
+    0, 0, &AbkAction701_dtor, &AbkAction701_CalcEnter,
+    &AbkAction701_CalcUpdate, &AbkAction_CalcExit, &AbkAction701_CalcHold, &AbkAction701_CalcPost,
+    &AbkAction_DrawEnter, &AbkAction_DrawUpdate, &AbkAction_DrawExit, &AbkAction_DrawHold,
+    &AbkAction_DrawPost, &AbkAction_OnMessage, &AbkAction_AddParam, &AbkAction_ResetParams
 };
 
 } /* extern "C" */

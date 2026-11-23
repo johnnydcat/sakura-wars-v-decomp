@@ -13,11 +13,11 @@ typedef struct T_fn_803A9C20_state {
 
 static inline s32 VifBufA9C20(s32 state) { return state+0x70; }
 
-void fn_803A2EE8(s32,s32,s32,s32); void fn_803A2EFC(s32,s32,s32,s32); void fn_803A2F10(s32,s32,s32,s32);
-void fn_803A2F24(s32,s32,s32,s32); void fn_803A2F38(s32,s32,s32,s32); void fn_803A2F4C(s32,s32,s32,s32);
-void fn_803A2F60(s32,s32,s32,s32); void fn_803A2F74(s32,s32,s32,s32); void fn_803A2F88(s32,s32,s32,s32);
-void fn_803A2F9C(s32,s32,s32,s32); void fn_803A2FB0(s32,s32,s32,s32); void fn_803A2FC4(s32,s32,s32,s32);
-void fn_803A2FD8(s32,s32,s32,s32);
+void IzVif_UnpackS32(s32,s32,s32,s32); void IzVif_UnpackS16(s32,s32,s32,s32); void IzVif_UnpackS8(s32,s32,s32,s32);
+void IzVif_UnpackV2_32(s32,s32,s32,s32); void IzVif_UnpackV2_16(s32,s32,s32,s32); void IzVif_UnpackV2_8(s32,s32,s32,s32);
+void IzVif_UnpackV3_32(s32,s32,s32,s32); void IzVif_UnpackV3_16(s32,s32,s32,s32); void IzVif_UnpackV3_8(s32,s32,s32,s32);
+void IzVif_UnpackV4_32(s32,s32,s32,s32); void IzVif_UnpackV4_16(s32,s32,s32,s32); void IzVif_UnpackV4_8(s32,s32,s32,s32);
+void IzVif_UnpackV4_5(s32,s32,s32,s32);
 
 struct StA9C20; 
 struct StA9C20; 
@@ -124,19 +124,19 @@ out[4]=low2&0x8000;out[5]=low2&0x4000;out[6]=low2&1023;out[7]=(low2<<2)&0xFFC;ou
 bytes=UnpackStateBytesB9C20(state,out[2],out[3],out[8]);
 outp=out;
 switch(out[1]){
-case 0:fn_803A2EE8(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 16777216:fn_803A2EFC(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 33554432:fn_803A2F10(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 67108864:fn_803A2F24(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 83886080:fn_803A2F38(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 100663296:fn_803A2F4C(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 134217728:fn_803A2F60(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 150994944:fn_803A2F74(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 167772160:fn_803A2F88(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 201326592:fn_803A2F9C(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 218103808:fn_803A2FB0(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 234881024:fn_803A2FC4(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
-case 251658240:fn_803A2FD8(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 0:IzVif_UnpackS32(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 16777216:IzVif_UnpackS16(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 33554432:IzVif_UnpackS8(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 67108864:IzVif_UnpackV2_32(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 83886080:IzVif_UnpackV2_16(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 100663296:IzVif_UnpackV2_8(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 134217728:IzVif_UnpackV3_32(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 150994944:IzVif_UnpackV3_16(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 167772160:IzVif_UnpackV3_8(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 201326592:IzVif_UnpackV4_32(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 218103808:IzVif_UnpackV4_16(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 234881024:IzVif_UnpackV4_8(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
+case 251658240:IzVif_UnpackV4_5(VifBufA9C20((s32)state),(s32)state,(s32)outp,(s32)p);break;
 }
 p+=4;if(bytes>0)p+=bytes;goto success;
 }
@@ -153,6 +153,6 @@ if((u32)(p2-state->f54)<state->f58) {state->f5C=p2;more=1;}else more=0;
 return 1;
 }
 
-u8 lbl_80439F68[];
-u8 lbl_803DF4E0[];
+u8 IzTaskSystem_vtbl[];
+u8 IzBase_vtbl[];
 

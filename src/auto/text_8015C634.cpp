@@ -2,8 +2,8 @@
 #include "common.h"
 #include "cls/GameGlobals.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj80402D58: vtable lbl_80402D58 (auto/text_8015C634.cpp); ctor/dtor fn_8015CBAC, fn_8015CC40; alloc size 0x6C; base Obj803DF4E0 (as in cls/Obj80402D58.h; member types as this unit uses them) */
-typedef struct Obj80402D58 {
+/* SlgArmsPrimitiveGauge: vtable SlgArmsPrimitiveGauge_vtbl (auto/text_8015C634.cpp); ctor/dtor SlgArmsPrimitiveGauge_ctor, SlgArmsPrimitiveGauge_dtor; alloc size 0x6C; base Obj803DF4E0 (as in cls/SlgArmsPrimitiveGauge.h; member types as this unit uses them) */
+typedef struct SlgArmsPrimitiveGauge {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -36,11 +36,11 @@ typedef struct Obj80402D58 {
     s32 f74;
     s32 f78;
     s32 f7C;
-} Obj80402D58;
+} SlgArmsPrimitiveGauge;
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
-void fn_8039E28C(void *);
+void IzMtx_Identity(void *);
 /* structs of this unit (struct conversion, hgen) */
 /* T8015CD40_e: object behind fn_8015CD40:e (inferred from its accesses, s51) */
 #define T8015CD40_e_MEMBERS \
@@ -176,10 +176,10 @@ struct T_8015C634_4 { T_8015C634_4_MEMBERS };
 
             
 
-f32 fn_80381560(s32);
+f32 IzItoF(s32);
 
  
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
 typedef struct Rot4 {
     union {
@@ -188,7 +188,7 @@ typedef struct Rot4 {
     } v[4];
 } Rot4;
 
-M2C_UNK fn_8039E338(void *, void *, void *);
+M2C_UNK IzMtx_CopyTranslate(void *, void *, void *);
 
 static inline void rotateX(void *mtx, f32 angle) {
     Rot4 rot;
@@ -198,7 +198,7 @@ static inline void rotateX(void *mtx, f32 angle) {
     rot.v[2].i = 0;
     rot.v[3].i = 0;
     rot.v[0].f = angle;
-    fn_8039E338(mtx, mtx, &rot);
+    IzMtx_CopyTranslate(mtx, mtx, &rot);
 }
 
 static inline void rotateY(void *mtx, f32 angle) {
@@ -209,7 +209,7 @@ static inline void rotateY(void *mtx, f32 angle) {
     rot.v[2].i = 0;
     rot.v[3].i = 0;
     rot.v[1].f = angle;
-    fn_8039E338(mtx, mtx, &rot);
+    IzMtx_CopyTranslate(mtx, mtx, &rot);
 }
 
 typedef struct Tween8015 {
@@ -241,7 +241,7 @@ static inline f32 Tween_StepF(Tween8015 *tw) {
 }
 
 static inline u32 Tween_StepColor(Tween8015 *tw) {
-    u32 fn_803A0C8C(u32, u32, f32);
+    u32 IzColor_Lerp(u32, u32, f32);
     tw->t += tw->speed;
     if (Tween_IsDone(tw)) {
         tw->active = 0;
@@ -249,7 +249,7 @@ static inline u32 Tween_StepColor(Tween8015 *tw) {
     }
     {
         f32 t = tw->t;
-        return fn_803A0C8C(tw->from.c, tw->to.c, t);
+        return IzColor_Lerp(tw->from.c, tw->to.c, t);
     }
 }
 
@@ -265,11 +265,11 @@ static inline void Tween_StartColor(Tween8015 *tw, u32 from, u32 to, f32 speed) 
 
 static inline f32 GetFrameDelta8015(void) {
     
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
-    if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
+    extern T_lbl_8056FFC8 *gSlgRoot;
+    if ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
         return 0.0f;
     }
-    return lbl_8056FFC8->f50;
+    return gSlgRoot->f50;
 }
 
 static inline f32 GetFrameStep8015(f32 *period) {
@@ -290,8 +290,8 @@ static inline void UpdateScroll8015(f32 *pos, f32 *out, f32 *period, f32 *base) 
     }
 }
 
-M2C_UNK fn_8000D82C(void *);
-void fn_8015D0DC(Obj80402D58 *);
+M2C_UNK GnkDeleteArray(void *);
+void fn_8015D0DC(SlgArmsPrimitiveGauge *);
 
 struct ModelBase {
     u8 pad[0x10];
@@ -359,8 +359,8 @@ struct Mtx34 {
     f32 rotY;
 typedef struct S8015CF24 { S8015CF24_MEMBERS } S8015CF24;
 
-void fn_8015D018(Obj80402D58 *, u32);
-void fn_8015D2A8(Obj80402D58 *, T8015D1F0_arg2 *);
+void SlgArmsPrimitiveGauge_createRect(SlgArmsPrimitiveGauge *, u32);
+void fn_8015D2A8(SlgArmsPrimitiveGauge *, T8015D1F0_arg2 *);
 
 void fn_80158A6C(void *arg0, s32 arg1);
 
@@ -454,19 +454,19 @@ void fn_8015C6F0(Obj80402D64 *arg0) {
     }
 }
 
-void *fn_8015CBAC(Obj80402D58 *arg0) {
-    extern void *lbl_80402D58[];
+void *SlgArmsPrimitiveGauge_ctor(SlgArmsPrimitiveGauge *arg0) {
+    extern void *SlgArmsPrimitiveGauge_vtbl[];
 
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = ((u8 *)lbl_80402D58);
+    arg0->f10 = ((u8 *)SlgArmsPrimitiveGauge_vtbl);
     arg0->f0 = 0x47504153;
     arg0->f18 = 0;
     arg0->f1C = 0;
-    fn_8039E28C((u8 *)&arg0->f20);
+    IzMtx_Identity((u8 *)&arg0->f20);
     arg0->f14 = 0;
-    fn_8015D018(arg0, 1);
+    SlgArmsPrimitiveGauge_createRect(arg0, 1);
     arg0->f58 = 0;
     arg0->f5C = 0;
     arg0->f60 = 0.0f;
@@ -475,26 +475,26 @@ void *fn_8015CBAC(Obj80402D58 *arg0) {
     return arg0;
 }
 
-void *fn_8015CC40(Obj80402D58 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern void *lbl_80402D58[];
-    extern u8 lbl_803DF4E0[];
+void *SlgArmsPrimitiveGauge_dtor(SlgArmsPrimitiveGauge *arg0, s32 arg1) {
+    M2C_UNK GnkDelete(void *);
+    extern void *SlgArmsPrimitiveGauge_vtbl[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
-        arg0->f10 = ((u8 *)lbl_80402D58);
+        arg0->f10 = ((u8 *)SlgArmsPrimitiveGauge_vtbl);
         fn_8015D0DC(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_8015CCC0(Obj80402D58 *arg0) {
+void fn_8015CCC0(SlgArmsPrimitiveGauge *arg0) {
     s32 off;
     u32 i;
     s32 flags;
@@ -513,12 +513,12 @@ void fn_8015CCC0(Obj80402D58 *arg0) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_8015CD40(T8015CD40_self *arg0) {
-extern T8015CD40_g *lbl_805709A0;
+extern T8015CD40_g *gHyCurrentEnv;
 void fn_800B7CC8(s32, f32, f32, s32, s32, s32, void *, f32);
-void fn_80362950(void *);
-void fn_80362968(void *);
-void fn_8036298C(void *, void *);
-void fn_80362BB0(void *);
+void HyEnv_PushMatrix(void *);
+void HyEnv_PopMatrix(void *);
+void HyEnv_SetMatrix(void *, void *);
+void HyEnv_CommitAttr(void *);
 T8015CD40_self *self =arg0;
 s32 mode;
 u32 mask;
@@ -533,10 +533,10 @@ s32 saved;
 s32 off;
 T8015CD40_g *g;
 u32 i;
-g = lbl_805709A0;
+g = gHyCurrentEnv;
 saved = g->f120->f42;
-fn_80362950(g);
-fn_8036298C(lbl_805709A0, self->f20);
+HyEnv_PushMatrix(g);
+HyEnv_SetMatrix(gHyCurrentEnv, self->f20);
 zero = 0.0f;
 for (i = 0, off = 0; i < self->f54; off += 4, i++) {
 e = (T8015CD40_e *)*(void **)(self->f50 + off);
@@ -545,36 +545,36 @@ if (e->f18 >= e->f1C) continue;
 if (e->f1C <= zero) continue;
 mask=0x10000;
 tmp = e->f14;
-fn_80362BB0(g);
+HyEnv_CommitAttr(g);
 g->f120->f42 = tmp & (mask-1);
 if (e->f80 == 0) {
 fn_800B7CC8(self->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, NULL, 0.0f);
 } else {
 mode=4;
 old = g->f120->f4C;
-fn_80362BB0(g);
+HyEnv_CommitAttr(g);
 g->f120->f4C = mode;
 fn_800B7CC8(self->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, (u8 *)&e->f80, 0.0f);
-fn_80362BB0(g);
+HyEnv_CommitAttr(g);
 g->f120->f4C = old;
 }
 }
-fn_80362BB0(g);
+HyEnv_CommitAttr(g);
 mask=0x10000;
 g->f120->f42 = saved & (mask-1);
-fn_80362968(lbl_805709A0);
+HyEnv_PopMatrix(gHyCurrentEnv);
 }
 }
 
-void fn_8015CEE0(Obj80402D58 *arg0, s32 arg1) {
+void fn_8015CEE0(SlgArmsPrimitiveGauge *arg0, s32 arg1) {
     fn_8015D0DC(arg0);
-    fn_8015D018(arg0, (unsigned long)arg1);
+    SlgArmsPrimitiveGauge_createRect(arg0, (unsigned long)arg1);
 }
 
 #pragma push
 s32 fn_800B8BF4(void *, s32);
-M2C_UNK fn_8039759C(void *, s32);
-M2C_UNK fn_8039E2A8(void *, void *, void *);
+M2C_UNK IzMtx_FromAffine2(void *, s32);
+M2C_UNK IzMtx_Concat(void *, void *, void *);
 void fn_8015CF24(S8015CF24 *arg0) {
     u8 mtx[0x30];
     Model *obj;
@@ -583,8 +583,8 @@ void fn_8015CF24(S8015CF24 *arg0) {
         obj = arg0->model;
         if (obj != NULL) {
             obj->update();
-            fn_8039759C(mtx, fn_800B8BF4(arg0->model, arg0->unk5C));
-            fn_8039E2A8(&arg0->mtx, (u8 *) obj + 0x44, mtx);
+            IzMtx_FromAffine2(mtx, fn_800B8BF4(arg0->model, arg0->unk5C));
+            IzMtx_Concat(&arg0->mtx, (u8 *) obj + 0x44, mtx);
             if (0.0f != arg0->rotX) {
                 arg0->mtx.rotX(arg0->rotX);
             }
@@ -596,20 +596,20 @@ void fn_8015CF24(S8015CF24 *arg0) {
 }
 #pragma pop
 
-void fn_8015D018(Obj80402D58 *arg0, u32 arg1) {
-    void *fn_8000D7B8(s32);
-    void *fn_8000D760(s32);
-    M2C_UNK fn_8000ED4C(const char *, ...);
+void SlgArmsPrimitiveGauge_createRect(SlgArmsPrimitiveGauge *arg0, u32 arg1) {
+    void *GnkNewArray(s32);
+    void *GnkNew(s32);
+    M2C_UNK GnkErrorf(const char *, ...);
     extern const char lbl_803C04D8[];
     s32 off;
     u32 i;
     Obj80402D64 *obj;
 
     arg0->f54 = arg1;
-    arg0->f50 = (s32)fn_8000D7B8(arg1 * 4);
+    arg0->f50 = (s32)GnkNewArray(arg1 * 4);
     if (((void *)arg0->f50) != NULL) {
         for (i = 0, off = 0; i < arg0->f54; off += 4, i++) {
-            obj = (Obj80402D64 *)fn_8000D760(0x9C);
+            obj = (Obj80402D64 *)GnkNew(0x9C);
             if (obj != NULL) {
                 obj = (Obj80402D64 *)fn_8015C634(obj);
             }
@@ -622,11 +622,11 @@ void fn_8015D018(Obj80402D58 *arg0, u32 arg1) {
     }
 fail:
     fn_8015D0DC(arg0);
-    fn_8000ED4C(lbl_803C04D8);
+    GnkErrorf(lbl_803C04D8);
     arg0->f4 |= 0x40000000;
 }
 
-void fn_8015D0DC(Obj80402D58 *arg0) {
+void fn_8015D0DC(SlgArmsPrimitiveGauge *arg0) {
     s32 zero;
     s32 off;
     u32 i;
@@ -639,23 +639,23 @@ void fn_8015D0DC(Obj80402D58 *arg0) {
         }
     }
     if (((void *)arg0->f50) != NULL) {
-        fn_8000D82C(((void *)arg0->f50));
+        GnkDeleteArray(((void *)arg0->f50));
         arg0->f50 = (s32)NULL;
     }
     arg0->f54 = 0;
 }
 
 void *fn_8015D190(Obj803DF4E0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-    extern u8 lbl_803DF4E0[];
+    M2C_UNK GnkDelete(void *);
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -666,7 +666,7 @@ typedef struct T_fn_8015D1F0_a {
     u8 pad0[0x14];
     s32 f14;
 } T_fn_8015D1F0_a;
-s32 fn_8015D1F0(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 farg0) {
+s32 fn_8015D1F0(SlgArmsPrimitiveGauge *arg0, s32 arg1, s32 arg2, f32 farg0) {
     void **list;
     T_fn_8015D1F0_a *a;
     T8015D1F0_b *b;
@@ -690,8 +690,8 @@ s32 fn_8015D1F0(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     return 3;
 }
 
-void fn_8015D2A8(Obj80402D58 *arg0, T8015D1F0_arg2 *arg1) {
-s32 fn_8015D630(Obj80402D58 *,void *);
+void fn_8015D2A8(SlgArmsPrimitiveGauge *arg0, T8015D1F0_arg2 *arg1) {
+s32 fn_8015D630(SlgArmsPrimitiveGauge *,void *);
 
 T8015D550_d *a,*b,*c;
 T8015D2A8_base *base=(T8015D2A8_base *)arg0->f50;
@@ -707,11 +707,11 @@ s32 maximum=arg1->f6C;
 if(maximum<1) low=0;
 else {
 s32 current=arg1->f6E;
-f32 denom=fn_80381560(maximum);
-f32 ratio=fn_80381560(current)/denom;
+f32 denom=IzItoF(maximum);
+f32 ratio=IzItoF(current)/denom;
 if(ratio>1.0f) ratio=1.0f;
 if(ratio<0.0f) ratio=0.0f;
-low=ratio<=lbl_8056FFBC->f50->fA8;
+low=ratio<=gSlgWork->f50->fA8;
 }
 if(low) {
 b->f38=0xFF2481D5;
@@ -728,11 +728,11 @@ s32 maximum=arg1->f6C;
 if(maximum<1) low=0;
 else {
 s32 current=arg1->f6E;
-f32 denom=fn_80381560(maximum);
-f32 ratio=fn_80381560(current)/denom;
+f32 denom=IzItoF(maximum);
+f32 ratio=IzItoF(current)/denom;
 if(ratio>1.0f) ratio=1.0f;
 if(ratio<0.0f) ratio=0.0f;
-low=ratio<=lbl_8056FFBC->f50->fA8;
+low=ratio<=gSlgWork->f50->fA8;
 }
 if(low) {
 b->f38=0xFF9A4177;
@@ -747,8 +747,8 @@ c->f3C=0x80000000;
 }
 }
 
-s32 fn_8015D498(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 arg3) {
-    void fn_8015D550(Obj80402D58 *, s32);
+s32 fn_8015D498(SlgArmsPrimitiveGauge *arg0, s32 arg1, s32 arg2, f32 arg3) {
+    void fn_8015D550(SlgArmsPrimitiveGauge *, s32);
     
     void **p;
     T_fn_8015D1F0_a *a;
@@ -777,8 +777,8 @@ s32 fn_8015D498(Obj80402D58 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     return 4;
 }
 
-void fn_8015D550(Obj80402D58 *arg0, s32 arg1) {
-    s32 fn_8015D630(Obj80402D58 *, void *);
+void fn_8015D550(SlgArmsPrimitiveGauge *arg0, s32 arg1) {
+    s32 fn_8015D630(SlgArmsPrimitiveGauge *, void *);
     T8015D550_d *c;
     T8015D550_d *d;
     T8015D550_d *a;
@@ -809,7 +809,7 @@ void fn_8015D550(Obj80402D58 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_8015D630(Obj80402D58 *arg0, T8015D1F0_arg2 *arg1) {
+s32 fn_8015D630(SlgArmsPrimitiveGauge *arg0, T8015D1F0_arg2 *arg1) {
     s32 fn_801CC084(s32);
     s32 none;
 
@@ -820,13 +820,13 @@ s32 fn_8015D630(Obj80402D58 *arg0, T8015D1F0_arg2 *arg1) {
     return 0;
 }
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-void *fn_8000D7B8(s32);
+void *GnkNewArray(s32);
 
 /* data (moved from auto_data/data_80402D54.c) */
-void *lbl_80402D58[3] = {
-    0, 0, &fn_8015CC40
+void *SlgArmsPrimitiveGauge_vtbl[3] = {
+    0, 0, &SlgArmsPrimitiveGauge_dtor
 };
 void *lbl_80402D64[3] = {
     0, 0, &fn_8015D190

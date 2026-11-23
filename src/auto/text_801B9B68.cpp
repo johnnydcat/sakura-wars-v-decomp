@@ -1,6 +1,6 @@
 /* Functions from 0x801B9B68 to 0x801B9E38, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80406B90.h"
+#include "cls/SlgMsgRouter.h"
 #include "cls/Obj80406E20.h"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/GameGlobals.h"
@@ -82,11 +82,11 @@ struct T_fn_801B9D28_arg1 { T_fn_801B9D28_arg1_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
-extern void *lbl_8056FF88;
+extern void *gSlgMain;
 
 struct ReadyActor {
     u8 pad[0x10];
@@ -97,36 +97,36 @@ struct ReadyActor {
     virtual void v16(); virtual void v17(); virtual s32 IsReady();
 };
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; } 
+static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
 static void fn_80197728(S_fn_80197728_801B9B68 *arg0) {
-    M2C_UNK fn_801B3A84(s32, M2C_UNK);
+    M2C_UNK SlgUnit_DeleteAbk(s32, M2C_UNK);
     arg0->f60 = 1;
-    fn_801B3A84(arg0->f4C, 0x2A94);
+    SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-s32 fn_8019F1A4(S8019F284 *arg0, u32 arg1);
+s32 SlgUnits_FindEntryById(S8019F284 *arg0, u32 arg1);
 
 extern const char lbl_803C2BB0[];
 
 void fn_801A5B68(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_801B3A84(void *arg0, s32 arg1);
+void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
-void * fn_801B9A90(void *arg0, s32 arg1);
+void * SlgMsgRouter_dtor(void *arg0, s32 arg1);
 
 void fn_801B9B68(S801B9B68 *arg0) {
 void fn_801B9DB8(void *,T_fn_801B9B68_p *);
-extern T_lbl_8056FFBC *lbl_8056FFBC;
+extern T_lbl_8056FFBC *gSlgWork;
 
 f32 limit; s32 take; T_fn_801B9B68_obj *obj; T_fn_801B9B68_p *p; T_fn_801B9B68_p *q;
 limit=0.0f;
 p=arg0->f44;
 while(p) {
 if(p->f0<=limit && p->f18==0) {
-obj=(T_fn_801B9B68_obj *)fn_8019F1A4(&lbl_8056FFBC->f64_s,p->f4);
+obj=(T_fn_801B9B68_obj *)SlgUnits_FindEntryById(&gSlgWork->f64_s,p->f4);
 if(obj && !obj->f400->IsReady()) goto next;
 q=p->f1C; take=1;
 while(q) {
@@ -144,8 +144,8 @@ p=p->f1C;
 }
 }
 void fn_801B9C84(S801B9B68 *arg0) {
-    M2C_UNK fn_8000D810(void *);
-    extern T_lbl_8056FFC8 *lbl_8056FFC8;
+    M2C_UNK GnkDelete(void *);
+    extern T_lbl_8056FFC8 *gSlgRoot;
     
     T_fn_801B9B68_p *p;
     T_fn_801B9B68_p *next;
@@ -158,9 +158,9 @@ void fn_801B9C84(S801B9B68 *arg0) {
             if (p == arg0->f44) {
                 arg0->f44 = next;
             }
-            fn_8000D810(p);
+            GnkDelete(p);
         } else {
-            q = lbl_8056FFC8;
+            q = gSlgRoot;
             if ((q->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                 v = 0.0f;
             } else {
@@ -172,7 +172,7 @@ void fn_801B9C84(S801B9B68 *arg0) {
 }
 
 M2C_UNK fn_801B9D28(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     T_fn_801B9D28_p *p;
     T_fn_801B9D28_p *n;
 
@@ -180,7 +180,7 @@ M2C_UNK fn_801B9D28(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
     while (p->f1C != NULL) {
         p = p->f1C;
     }
-    n = (T_fn_801B9D28_p *)fn_8000D760(0x20);
+    n = (T_fn_801B9D28_p *)GnkNew(0x20);
     p->f1C_p = n;
     n->f0 = arg1->f0;
     n->f4 = arg1->f4;
@@ -193,13 +193,13 @@ M2C_UNK fn_801B9D28(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
 }
 
 void fn_801B9DB8(void *arg0, T_fn_801B9B68_p *arg1) {
-    void *fn_8019F1A4(S8019F284 *, s32);
+    void *SlgUnits_FindEntryById(S8019F284 *, s32);
     void fn_801A5B68(void *, s32, s32, s32);
-    extern T_lbl_8056FFBC *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *gSlgWork;
     Obj80406E20 *p;
 
     T_fn_801B9B68_p *arg1_s = (T_fn_801B9B68_p *)arg1;
-    p = (Obj80406E20 *)fn_8019F1A4(&lbl_8056FFBC->f64_s, ((s32)arg1->f4));
+    p = (Obj80406E20 *)SlgUnits_FindEntryById(&gSlgWork->f64_s, ((s32)arg1->f4));
     if (p != NULL) {
         if (p->f3F8 != arg1_s->f8) {
             fn_801A5B68(p, arg1->f8, arg1->fC, arg1->f10);
@@ -213,11 +213,11 @@ void fn_801B9DB8(void *arg0, T_fn_801B9B68_p *arg1) {
     }
 }
 
-void fn_801B9E30(s32 arg0, s32 arg1);
+void SlgMsgRouter_dtor_thunk(s32 arg0, s32 arg1);
 
-void fn_801B9E30(s32 arg0, s32 arg1) {
-    void *fn_801B9A90(void *, s32);
-    fn_801B9A90((void *) (arg0 - 0x14), arg1);
+void SlgMsgRouter_dtor_thunk(s32 arg0, s32 arg1) {
+    void *SlgMsgRouter_dtor(void *, s32);
+    SlgMsgRouter_dtor((void *) (arg0 - 0x14), arg1);
 }
 
 extern s32 lbl_8056FF6C;

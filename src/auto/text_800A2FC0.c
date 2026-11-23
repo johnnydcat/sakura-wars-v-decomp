@@ -7,14 +7,14 @@
 #include "cls/S800A40AC.h"
 #include "cls/Obj803B34A0.h"
 #include "cls/Obj803B34F0.h"
-#include "cls/Obj803EBFBC.h"
-#include "cls/Obj803EC000.h"
+#include "cls/ScrHandle.h"
+#include "cls/ScrFlag.h"
 #include "cls/Obj803DF4D0.h"
-#include "cls/Obj80439F90.h"
+#include "cls/IzHslElement.h"
 #include "cls/S8009CC28.h"
 #include "cls/S803AF53C.h"
-/* Obj80439F30: local copy of cls/Obj80439F30.h (this unit declares more of its fields) */
-/* Obj80439F30: vtable lbl_80439F30 (auto/text_803AA360.c); ctor/dtor fn_803AB86C, fn_803AB950, fn_803ABA38; base Obj803DF4E0 */
+/* IzTask: local copy of cls/IzTask.h (this unit declares more of its fields) */
+/* IzTask: vtable lbl_80439F30 (auto/text_803AA360.c); ctor/dtor IzTask_ctor, IzTask_ctor2, IzTask_dtor; base Obj803DF4E0 */
 #define Obj80439F30_MEMBERS \
     s32 f0; \
     u32 f4; \
@@ -48,8 +48,8 @@
     s32 f74; \
     s32 f78; \
     s32 f7C;
-typedef struct Obj80439F30 { Obj80439F30_MEMBERS } Obj80439F30;
-#include "cls/Obj803EBFB0.h"
+typedef struct IzTask { Obj80439F30_MEMBERS } IzTask;
+#include "cls/ScrProcess.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T800A6D68_cur: object behind fn_800A6D68:cur, fn_800A7038:arg1, fn_800A73C4:arg1, fn_800A78AC:arg1 (+5 more) (inferred from its accesses, s51) */
 typedef struct T800A6D68_cur {
@@ -70,7 +70,7 @@ typedef struct T800A6D68_cur {
     s32 fC; \
     s32 f10;
 typedef struct S_ReleaseValueB5738_800A2FC0 { S_ReleaseValueB5738_800A2FC0_MEMBERS } S_ReleaseValueB5738_800A2FC0;
-/* S800A3B20: first parameter of fn_800A3B20; merged: S800A3B60, S800A414C, S800A41EC, S800A41F4 */
+/* S800A3B20: first parameter of ScrSystem_LoadBinary; merged: S800A3B60, S800A414C, S800A41EC, S800A41F4 */
 #define S800A3B20_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -97,10 +97,10 @@ typedef struct S800A5A90 { S800A5A90_MEMBERS } S800A5A90;
 /* S800A8A70: first parameter of fn_800A8A70 */
 #define S800A8A70_MEMBERS \
     u8 p0[0x24]; \
-    Obj80439F30 *f24;
+    IzTask *f24;
 typedef struct S800A8A70 { S800A8A70_MEMBERS } S800A8A70;
-/* Obj803EBFC8: vtable lbl_803EBFC8 (auto/text_800A2FC0.c); ctor/dtor fn_800A38B8, fn_800A399C; alloc size 0x60; base Obj803DFE00 */
-#define Obj803EBFC8_MEMBERS \
+/* ScrSystem: vtable ScrSystem_vtbl (auto/text_800A2FC0.c); ctor/dtor ScrSystem_ctor, ScrSystem_dtor; alloc size 0x60; base Obj803DFE00 */
+#define ScrSystem_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     void *f38; \
@@ -112,7 +112,7 @@ typedef struct S800A8A70 { S800A8A70_MEMBERS } S800A8A70;
     u32 f50; \
     s32 f54; \
     void *f58;
-typedef struct Obj803EBFC8 { Obj803EBFC8_MEMBERS } Obj803EBFC8;
+typedef struct ScrSystem { ScrSystem_MEMBERS } ScrSystem;
 /* Obj803EC050: vtable lbl_803EC050 (auto/text_800A2FC0.c); ctor/dtor fn_800A81E0, fn_800A824C; alloc size 0x158; base Obj803DFE00 */
 typedef struct Obj803EC050 {
     s32 f0;
@@ -199,7 +199,7 @@ typedef struct Obj803EC0C0 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803EC088_f3C Obj803EC088_f3C;
 typedef struct T_lbl_803B8C08 T_lbl_803B8C08;
-typedef struct Obj803EBFC8_f48 Obj803EBFC8_f48;
+typedef struct ScrSystem_f48 ScrSystem_f48;
 typedef struct T_ReleaseEntryA5C9C_ptr T_ReleaseEntryA5C9C_ptr;
 typedef struct T_fn_800A34C0_arg1 T_fn_800A34C0_arg1;
 typedef struct T_fn_800A3568_arg2 T_fn_800A3568_arg2;
@@ -222,9 +222,9 @@ struct Obj803EC088_f3C { Obj803EC088_f3C_MEMBERS };
     s32 f8; \
     s32 fC;
 struct T_lbl_803B8C08 { T_lbl_803B8C08_MEMBERS };
-#define Obj803EBFC8_f48_MEMBERS \
+#define ScrSystem_f48_MEMBERS \
     void *f0;
-struct Obj803EBFC8_f48 { Obj803EBFC8_f48_MEMBERS };
+struct ScrSystem_f48 { ScrSystem_f48_MEMBERS };
 #define T_ReleaseEntryA5C9C_ptr_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -282,34 +282,34 @@ struct T_fn_800A8570_p { T_fn_800A8570_p_MEMBERS };
     s32 f4;
 struct T_fn_800A86A4_arg0 { T_fn_800A86A4_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803EBFB0[];
-extern void *lbl_803EBFBC[];
-extern void *lbl_803EBFC8[];
-extern void *lbl_803EC000[];
+extern void *ScrProcess_vtbl[];
+extern void *ScrHandle_vtbl[];
+extern void *ScrSystem_vtbl[];
+extern void *ScrFlag_vtbl[];
 extern char lbl_803EC038[];
 extern void *lbl_803EC050[];
 extern void *lbl_803EC088[];
 extern void *lbl_803EC0C0[];
 
-void *fn_803AF448();
-void *fn_803ACD98();
-void fn_8037D0E8();
+void *IzHslElement_AddChild();
+void *IzStringRep_Create();
+void IzFree();
 s32 strlen();
 static inline void ReleaseValueB5738(S_ReleaseValueB5738_800A2FC0 *node) {
 T_ReleaseEntryA5C9C_ptr *p=node->f8;
-if(p && --p->f8==0) fn_8037D0E8(p,0);
+if(p && --p->f8==0) IzFree(p,0);
 }
 static inline void AppendIntB5738(void *parent,s32 value) {
-S_ReleaseValueB5738_800A2FC0 *node=fn_803AF448(parent);
+S_ReleaseValueB5738_800A2FC0 *node=IzHslElement_AddChild(parent);
 node->f4=0; node->f10=0; node->fC=value;
 ReleaseValueB5738(node); node->f8=0;
 }
 
-static inline void *AppendGroupB5738(Obj80439F90 *parent,const char *name) {
-S_ReleaseValueB5738_800A2FC0 *node=fn_803AF448(parent); void *str; s32 len;
+static inline void *AppendGroupB5738(IzHslElement *parent,const char *name) {
+S_ReleaseValueB5738_800A2FC0 *node=IzHslElement_AddChild(parent); void *str; s32 len;
 node->f4=1; node->f10=2;
 ReleaseValueB5738(node);
-if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803ACD98(&node->f8,name,len,0); node->f8=str; }
+if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=IzStringRep_Create(&node->f8,name,len,0); node->f8=str; }
 else node->f8=0;
 return node;
 }
@@ -342,15 +342,15 @@ struct ScriptCommand5720 {
     u16 f2BC;
 };
 extern "C" u16 fn_80098F94(void *);
-extern "C" void *fn_8009D604(void *, u16, void *, s32);
-extern "C" M2C_UNK fn_8000ED4C(char *, ...);
+extern "C" void *ScrInst_FindInstruction(void *, u16, void *, s32);
+extern "C" M2C_UNK GnkErrorf(char *, ...);
 
 extern "C" M2C_UNK fn_80007508();
 extern "C" M2C_UNK fn_800735AC();
 #pragma cplusplus reset
 
 
-M2C_UNK fn_8037D388(s32, s32, s32);
+M2C_UNK IzHeap_Free(s32, s32, s32);
 
 typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 typedef struct Str803B8C60 {
@@ -394,17 +394,17 @@ extern const Str803B8C60 lbl_803B8C60;
 
 #pragma cplusplus on
 
-extern "C" void fn_800A3A90(Obj803EBFC8 *);
-extern "C" void fn_800A3FE8(Obj803EBFC8 *);
+extern "C" void fn_800A3A90(ScrSystem *);
+extern "C" void fn_800A3FE8(ScrSystem *);
 extern "C" void *fn_8009D308(void *, s32);
 
-extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK GnkDelete(void *);
 
-extern "C" M2C_UNK fn_8000D82C(s32);
-extern "C" void *fn_8001787C(s32);
+extern "C" M2C_UNK GnkDeleteArray(s32);
+extern "C" void *GnkTask_New(s32);
 
-extern "C" M2C_UNK fn_80017824(void *, s32);
-extern "C" M2C_UNK fn_80017884(void *);
+extern "C" M2C_UNK GnkTask_dtor(void *, s32);
+extern "C" M2C_UNK GnkTask_Delete(void *);
 
 struct DelObj0 { virtual ~DelObj0(); };
 
@@ -422,11 +422,11 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 
-extern Triple lbl_803ECFAC;
+extern Triple SysOption_State1_pmf;
 
             
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
  
 
@@ -435,90 +435,90 @@ typedef struct Sub20 {
     T_ReleaseEntryA5C9C_ptr *unk4;
 } Sub20;
 
-Obj803EBFC8 *fn_800A6B60(void);
+ScrSystem *ScrSystem_Get(void);
 
 static inline void ReleaseEntryA5C9C(void **ref) {
-    void fn_8037D0E8(void *, s32);
+    void IzFree(void *, s32);
     T_ReleaseEntryA5C9C_ptr *ptr;
     if (ref && (ptr = *ref)) {
-        if (--ptr->f8 == 0) fn_8037D0E8(ptr, 0);
+        if (--ptr->f8 == 0) IzFree(ptr, 0);
     }
 }
 
 static inline void fn_800A3FE8_release(void **ref) {
-    void fn_8037D0E8(void *, s32);
+    void IzFree(void *, s32);
     T_ReleaseEntryA5C9C_ptr *ptr;
 
     if (ref != NULL && (ptr = *ref) != NULL) {
         if (--ptr->f8 == 0) {
-            fn_8037D0E8(ptr, 0);
+            IzFree(ptr, 0);
         }
     }
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void *fn_800A2FC0(Obj803EC000 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
+void *ScrFlag_ctor(ScrFlag *arg0, s32 arg1) {
+    M2C_UNK GnkTask_ctor2(void *, s32);
     M2C_UNK fn_800991B0(void *);
     M2C_UNK fn_80099D68(void *);
-    void fn_800A9750(void *);
+    void CipherStore_Release(void *);
     M2C_UNK fn_8009BBE4(void *);
 
-    extern Obj803EC000 *lbl_8056FE3C;
-    fn_800177E8(arg0, arg1);
-    arg0->f10 = lbl_803EC000;
+    extern ScrFlag *gScrFlag;
+    GnkTask_ctor2(arg0, arg1);
+    arg0->f10 = ScrFlag_vtbl;
     arg0->f34.f0 = 0;
     arg0->f34.f8 = 0;
     arg0->f34.f4 = 0;
     arg0->f34.fC = 0;
     fn_800991B0(arg0->f44);
     fn_80099D68(&arg0->f4C);
-    fn_800A9750(&arg0->f34);
+    CipherStore_Release(&arg0->f34);
     fn_8009BBE4(&arg0->f34);
     arg0->f58 = 0;
     arg0->f5C = 0;
     arg0->f60 = 0;
     arg0->f64 = 0;
-    if (!lbl_8056FE3C) lbl_8056FE3C = arg0;
+    if (!gScrFlag) gScrFlag = arg0;
     arg0->f4 |= 0x20000000;
     return arg0;
 }
 #pragma global_optimizer reset
-void *fn_800A3064(Obj803EC000 *arg0, s32 arg1) {
+void *ScrFlag_dtor(ScrFlag *arg0, s32 arg1) {
     M2C_UNK fn_80099D7C(void *, s32);
     M2C_UNK fn_800991C0(void *, s32);
-    void fn_800A9750(void *);
+    void CipherStore_Release(void *);
     M2C_UNK fn_8009BBE4(void *);
-    M2C_UNK fn_80017824(void *, s32);
-    M2C_UNK fn_80017884(void *);
-    extern Obj803EC000 *lbl_8056FE3C;
+    M2C_UNK GnkTask_dtor(void *, s32);
+    M2C_UNK GnkTask_Delete(void *);
+    extern ScrFlag *gScrFlag;
     void *temp_r31;
 
     if (arg0 != NULL) {
-        if (lbl_8056FE3C == arg0) {
-            lbl_8056FE3C = 0;
+        if (gScrFlag == arg0) {
+            gScrFlag = 0;
         }
         fn_80099D7C(&arg0->f4C, -1);
         fn_800991C0(arg0->f44, -1);
         temp_r31 = &arg0->f34;
         if (temp_r31 != NULL) {
-            fn_800A9750(temp_r31);
+            CipherStore_Release(temp_r31);
             fn_8009BBE4(temp_r31);
             if (temp_r31 != NULL) {
-                fn_800A9750(temp_r31);
+                CipherStore_Release(temp_r31);
             }
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_800A311C(Obj803EC000 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
+void fn_800A311C(ScrFlag *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK CipherStore_Setup(void *, s32 *, s32, s32);
     M2C_UNK fn_8009BBE4(void *);
     M2C_UNK fn_80099DE4(void *, s32);
     extern const s32 lbl_803B8C38[10];
@@ -536,7 +536,7 @@ void fn_800A311C(Obj803EC000 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     sp8[5] = arg4;
     sp8[7] = arg3;
     sp8[9] = arg3;
-    fn_800A9274(&arg0->f34, sp8, 5, 0x10000);
+    CipherStore_Setup(&arg0->f34, sp8, 5, 0x10000);
     fn_8009BBE4(&arg0->f34);
     fn_80099DE4(&arg0->f4C, arg3);
     arg0->f60 = arg5;
@@ -544,9 +544,9 @@ void fn_800A311C(Obj803EC000 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 }
 #pragma global_optimizer reset
 
-s32 fn_800A31C0(Obj803EC000 *arg0, s32 arg1) {
-    s32 fn_800A9A44();
-    M2C_UNK fn_8000ED4C(char *, ...);
+s32 ScrFlag_GetCount(ScrFlag *arg0, s32 arg1) {
+    s32 CipherStore_GetCount();
+    M2C_UNK GnkErrorf(char *, ...);
     extern const Str803B8C60 lbl_803B8C60;
 
     switch (arg1) {
@@ -555,19 +555,19 @@ s32 fn_800A31C0(Obj803EC000 *arg0, s32 arg1) {
     case 2:
     case 3:
     case 4:
-        return fn_800A9A44(&arg0->f34);
+        return CipherStore_GetCount(&arg0->f34);
     case 5:
         return arg0->f60;
     case 6:
         return arg0->f64;
     default:
-        fn_8000ED4C((char *) lbl_803B8C60.s0);
+        GnkErrorf((char *) lbl_803B8C60.s0);
         return 0;
     }
 }
 
-M2C_UNK fn_800A3228(Obj803EBFB0 *arg0, Obj803EC000 *arg1, s32 arg2, s32 arg3) {
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK ScrFlag_Read(ScrProcess *arg0, ScrFlag *arg1, s32 arg2, s32 arg3) {
+M2C_UNK GnkErrorf(char *, ...);
 s32 fn_80099EF4(void *,s32);
 void fn_8009B748(void *,void *,s32,s32);
 extern const Str803B8C60 lbl_803B8C60;
@@ -579,7 +579,7 @@ if(fn_80099EF4(&arg1->f4C,arg3)) fn_8009B748(arg0,&arg1->f34,2,arg3);
 else fn_8009B748(arg0,&arg1->f34,3,arg3);
 break;
 default:
-fn_8000ED4C((char *)(lbl_803B8C60.s19));
+GnkErrorf((char *)(lbl_803B8C60.s19));
 arg0->f4=0;
 arg0->f0=0;
 arg0->f10=0;
@@ -587,15 +587,15 @@ break;
 }
 }
 
-void fn_800A3304(Obj803EC000 *arg0,s32 arg1,s32 arg2,void *arg3) {
+void ScrFlag_Write(ScrFlag *arg0,s32 arg1,s32 arg2,void *arg3) {
  void fn_8009B748(void *,void *,s32,s32);
  void fn_8009B8D8(void *,s32,s32,void *);
  void fn_80099E74(void *,s32,s32);
- M2C_UNK fn_8000ED4C(char *,...);
+ M2C_UNK GnkErrorf(char *,...);
  u32 entry[8];
- Obj803EBFC8 *manager;
+ ScrSystem *manager;
  void (*callback)(s32,s32,void *,void *);
- manager=fn_800A6B60();
+ manager=ScrSystem_Get();
  if(manager) {
  fn_8009B748(entry,&arg0->f34,arg1,arg2);
  callback=manager->f44;
@@ -608,67 +608,67 @@ void fn_800A3304(Obj803EC000 *arg0,s32 arg1,s32 arg2,void *arg3) {
  case 2:
  fn_80099E74(&arg0->f4C,arg2,1);
  fn_8009B8D8(&arg0->f34,arg1,arg2,arg3); break;
- default: fn_8000ED4C((char *)lbl_803B8C60.s19); break;
+ default: GnkErrorf((char *)lbl_803B8C60.s19); break;
  }
 }
 
-void fn_800A3420(Obj803EC000 *arg0, s32 arg1, s32 arg2) {
+void fn_800A3420(ScrFlag *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800A3568();
     extern s32 lbl_803B8C08[12];
     fn_800A3568(arg0, lbl_803B8C08, arg1, arg2);
 }
 
-void fn_800A3438(Obj803EC000 *arg0,T_fn_800A34C0_arg1 *arg1) {
-    M2C_UNK fn_800A375C(Obj803EC000 *, T_lbl_803B8C08 *, T_fn_800A34C0_arg1 *);
+void fn_800A3438(ScrFlag *arg0,T_fn_800A34C0_arg1 *arg1) {
+    M2C_UNK fn_800A375C(ScrFlag *, T_lbl_803B8C08 *, T_fn_800A34C0_arg1 *);
     extern s32 lbl_803B8C08[12];
 
     fn_800A375C(arg0, (T_lbl_803B8C08 *)lbl_803B8C08, arg1);
 }
 
-void fn_800A3448(Obj803EC000 *arg0) {
+void fn_800A3448(ScrFlag *arg0) {
     M2C_UNK fn_800A34E4();
     extern s32 lbl_803B8C08[12];
     fn_800A34E4(arg0, &lbl_803B8C08[4]);
 }
 
-void fn_800A3458(Obj803EC000 *arg0, s32 arg1, s32 arg2) {
+void fn_800A3458(ScrFlag *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800A3568();
     extern s32 lbl_803B8C08[12];
     fn_800A3568(arg0, &lbl_803B8C08[4], arg1, arg2);
 }
 
-void fn_800A3470(Obj803EC000 *arg0, s32 arg1) {
+void fn_800A3470(ScrFlag *arg0, s32 arg1) {
     M2C_UNK fn_800A375C();
     extern s32 lbl_803B8C08[12];
     fn_800A375C(arg0, &lbl_803B8C08[4], arg1);
 }
 
-void fn_800A3484(Obj803EC000 *arg0) {
+void fn_800A3484(ScrFlag *arg0) {
     M2C_UNK fn_800A34E4();
     extern s32 lbl_803B8C08[12];
     fn_800A34E4(arg0, &lbl_803B8C08[8]);
 }
 
-void fn_800A3494(Obj803EC000 *arg0, s32 arg1, s32 arg2) {
+void fn_800A3494(ScrFlag *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800A3568();
     extern s32 lbl_803B8C08[12];
     fn_800A3568(arg0, &lbl_803B8C08[8], arg1, arg2);
 }
 
-void fn_800A34AC(Obj803EC000 *arg0,T_fn_800A34C0_arg1 *arg1) {
-    M2C_UNK fn_800A375C(Obj803EC000 *, T_lbl_803B8C08 *, T_fn_800A34C0_arg1 *);
+void fn_800A34AC(ScrFlag *arg0,T_fn_800A34C0_arg1 *arg1) {
+    M2C_UNK fn_800A375C(ScrFlag *, T_lbl_803B8C08 *, T_fn_800A34C0_arg1 *);
     extern s32 lbl_803B8C08[12];
     fn_800A375C(arg0, (T_lbl_803B8C08 *)(lbl_803B8C08 + 8), arg1);
 }
 
-void fn_800A34C0(Obj803EC000 *arg0, T_fn_800A34C0_arg1 *arg1) {
-    void fn_8009C378(void *, const void *);
+void fn_800A34C0(ScrFlag *arg0, T_fn_800A34C0_arg1 *arg1) {
+    void ScrFlag_CheckSave(void *, const void *);
     u32 temp = arg1->f8;
 
-    fn_8009C378(&arg0->f34, ((const u8 *)arg1) + (((temp >> 24) | ((temp >> 8) & 0xFF00)) | (((temp << 24)) | ((temp << 8) & 0xFF0000))));
+    ScrFlag_CheckSave(&arg0->f34, ((const u8 *)arg1) + (((temp >> 24) | ((temp >> 8) & 0xFF00)) | (((temp << 24)) | ((temp << 8) & 0xFF0000))));
 }
 
-s32 fn_800A34E4(Obj803EC000 *arg0, const s32 *arg1) {
+s32 fn_800A34E4(ScrFlag *arg0, const s32 *arg1) {
     s32 fn_80099864(void *);
     s32 fn_80099F74(void *);
     s32 fn_8009BDB0(void *, s32, s32);
@@ -684,9 +684,9 @@ s32 fn_800A34E4(Obj803EC000 *arg0, const s32 *arg1) {
     return var_r31;
 }
 
-s32 fn_800A3568(Obj803EC000 *arg0, const s32 *arg1, T_fn_800A3568_arg2 *arg2, u32 arg3) {
+s32 fn_800A3568(ScrFlag *arg0, const s32 *arg1, T_fn_800A3568_arg2 *arg2, u32 arg3) {
     T_fn_800A3568_p *vfn_800A3568_p;
-    M2C_UNK fn_8000ED4C(char *, ...);
+    M2C_UNK GnkErrorf(char *, ...);
     s32 fn_8009BE50(void *, s32 *, s32, void *, u32);
     s32 fn_80099F84(void *, void *, s32);
     s32 fn_800998A0(void *, void *, s32);
@@ -754,90 +754,90 @@ s32 fn_800A3568(Obj803EC000 *arg0, const s32 *arg1, T_fn_800A3568_arg2 *arg2, u3
         }
     }
 fail:
-    fn_8000ED4C((char *)(lbl_803B8C60.s32));
+    GnkErrorf((char *)(lbl_803B8C60.s32));
     return -1;
 }
 
-s32 fn_800A375C(Obj803EC000 *arg0, T_lbl_803B8C08 *arg1, T_fn_800A34C0_arg1 *arg2) {
-s32 fn_8009C12C(void*,void*);
-s32 fn_8009A06C(void*,void*);
-s32 fn_80099970(void*,void*);
+s32 fn_800A375C(ScrFlag *arg0, T_lbl_803B8C08 *arg1, T_fn_800A34C0_arg1 *arg2) {
+s32 ScrFlag_LoadSave(void*,void*);
+s32 ScrMesMark_LoadWork(void*,void*);
+s32 ScrMesMark_Load(void*,void*);
 u32 b,a;
 T_fn_800A3568_p *p;
 a=arg2->f8;
 p=(T_fn_800A3568_p *)(((s32)arg2)+(((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))));
-if(!fn_8009C12C(&arg0->f34,p)) return 0;
+if(!ScrFlag_LoadSave(&arg0->f34,p)) return 0;
 b=p->f8; a=p->f4;
 p=(T_fn_800A3568_p *)((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((u32)p)));
 if(arg1->f8) {
-if(!fn_8009A06C(&arg0->f4C,p)) return 0;
+if(!ScrMesMark_LoadWork(&arg0->f4C,p)) return 0;
 b=p->f8; a=p->f4;
 p=(T_fn_800A3568_p *)((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((u32)p)));
 }
-if(arg1->fC && !fn_80099970(arg0->f44,p)) return 0;
+if(arg1->fC && !ScrMesMark_Load(arg0->f44,p)) return 0;
 return 1;
 }
 
-void fn_800A3894(Obj803EC000 *arg0) {
+void fn_800A3894(ScrFlag *arg0) {
     M2C_UNK fn_80099200(void *);
     fn_80099200(arg0->f44);
 }
 
-void fn_800A389C(Obj803EC000 *arg0, s32 arg1) {
-    M2C_UNK fn_8009920C(void *, s32);
-    fn_8009920C(arg0->f44, arg1);
+void fn_800A389C(ScrFlag *arg0, s32 arg1) {
+    M2C_UNK ScrMesMark_Add(void *, s32);
+    ScrMesMark_Add(arg0->f44, arg1);
 }
 
-void fn_800A38A4(Obj803EC000 *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800994A0(void *, s32, s32, s32);
-    fn_800994A0(arg0->f44, arg1, arg2, 1);
+void fn_800A38A4(ScrFlag *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK ScrMesMark_Get(void *, s32, s32, s32);
+    ScrMesMark_Get(arg0->f44, arg1, arg2, 1);
 }
 
-void fn_800A38B0(Obj803EC000 *arg0) {
-    M2C_UNK fn_80099690(void *);
-    fn_80099690(arg0->f44);
+void fn_800A38B0(ScrFlag *arg0) {
+    M2C_UNK ScrMesMark_Get2(void *);
+    ScrMesMark_Get2(arg0->f44);
 }
 
-M2C_UNK fn_800A38B8(Obj803EBFC8 *arg0,s32 arg1) {
-M2C_UNK fn_800177E8(void *,s32);
-void *fn_8000D760(s32);
-void *fn_8009A154(void *,void *);
+M2C_UNK ScrSystem_ctor(ScrSystem *arg0,s32 arg1) {
+M2C_UNK GnkTask_ctor2(void *,s32);
+void *GnkNew(s32);
+void *ScrBinaryList_ctor(void *,void *);
 void *fn_8009D2B8(void *);
 void fn_8009D47C(void *,s32,s32,s32,s32);
-void fn_800A3B0C(Obj803EBFC8 *);
-void fn_800A3FE8(Obj803EBFC8 *);
+void fn_800A3B0C(ScrSystem *);
+void fn_800A3FE8(ScrSystem *);
 
-extern u8 lbl_803EBBBC[];
-extern Obj803EBFC8 *lbl_8056FE38;
-Obj803EBFC8_f48 *p;
-fn_800177E8(arg0,arg1);
-arg0->f10=lbl_803EBFC8;
+extern u8 ScrCoreModule_vtbl[];
+extern ScrSystem *gScrSystem;
+ScrSystem_f48 *p;
+GnkTask_ctor2(arg0,arg1);
+arg0->f10=ScrSystem_vtbl;
 fn_800A3B0C(arg0);
 arg0->f40=0;
 arg0->f44=0;
-p=fn_8001787C(0x3C);
-if(p) p=fn_8009A154(p,arg0);
+p=GnkTask_New(0x3C);
+if(p) p=ScrBinaryList_ctor(p,arg0);
 arg0->f48=p;
-p=fn_8000D760(0x10);
+p=GnkNew(0x10);
 if(p) p=fn_8009D2B8(p);
 arg0->f34=p;
-p=fn_8000D760(4);
-if(p) p->f0=lbl_803EBBBC;
+p=GnkNew(4);
+if(p) p->f0=ScrCoreModule_vtbl;
 fn_8009D47C(arg0->f34,(s32)p,0x100,0x7FFE,0);
 arg0->f58=0;
-if(!lbl_8056FE38) lbl_8056FE38=arg0;
+if(!gScrSystem) gScrSystem=arg0;
 fn_800A3FE8(arg0);
 arg0->f4|=0x20000000;
 return (M2C_UNK)arg0;
 }
 
 #pragma cplusplus on
-extern "C" void *fn_800A399C(Obj803EBFC8 *arg0, s32 arg1) {
+extern "C" void *ScrSystem_dtor(ScrSystem *arg0, s32 arg1) {
 
-    extern Obj803EBFC8 *lbl_8056FE38;
+    extern ScrSystem *gScrSystem;
 
     if (arg0 != NULL) {
-        arg0->f10 = lbl_803EBFC8;
+        arg0->f10 = ScrSystem_vtbl;
         fn_800A3A90(arg0);
         if (arg0->f48 != NULL) {
             ((Obj803DFE00V *)arg0->f48)->m800074F8();
@@ -852,22 +852,22 @@ extern "C" void *fn_800A399C(Obj803EBFC8 *arg0, s32 arg1) {
             arg0->f58 = NULL;
         }
         fn_800A3FE8(arg0);
-        if (lbl_8056FE38 == arg0) {
-            lbl_8056FE38 = 0;
+        if (gScrSystem == arg0) {
+            gScrSystem = 0;
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
-extern "C" M2C_UNK fn_8009A20C(s32);
-extern "C" void fn_800A3A90(Obj803EBFC8 *arg0) {
-    Obj803EBFBC *node;
-    Obj803EBFBC *next;
+extern "C" M2C_UNK ScrBinaryList_Clear(s32);
+extern "C" void fn_800A3A90(ScrSystem *arg0) {
+    ScrHandle *node;
+    ScrHandle *next;
 
-    node = (Obj803EBFBC *)arg0->f38;
+    node = (ScrHandle *)arg0->f38;
     while (node != NULL) {
         next = node->f44;
         if (node != NULL) {
@@ -876,56 +876,56 @@ extern "C" void fn_800A3A90(Obj803EBFC8 *arg0) {
         node = next;
     }
     arg0->f38 = NULL;
-    fn_8009A20C(((s32)arg0->f48));
+    ScrBinaryList_Clear(((s32)arg0->f48));
 }
 #pragma cplusplus reset
 
-void fn_800A3B0C(Obj803EBFC8 *arg0) {
+void fn_800A3B0C(ScrSystem *arg0) {
     arg0->f38 = 0;
     arg0->f3C = 1;
 }
 
-s32 fn_800A3B20(Obj803EBFC8 *arg0) {
-    s32 fn_8009A2A0(void *);
-    Obj803EC000 *fn_800A6B18(void);
+s32 ScrSystem_LoadBinary(ScrSystem *arg0) {
+    s32 ScrBinaryList_Load(void *);
+    ScrFlag *ScrFlag_Get(void);
     s32 temp_r31;
 
-    temp_r31 = fn_8009A2A0(arg0->f48);
-    fn_800A389C(fn_800A6B18(), temp_r31);
+    temp_r31 = ScrBinaryList_Load(arg0->f48);
+    fn_800A389C(ScrFlag_Get(), temp_r31);
     return temp_r31;
 }
-void fn_800A3B60(Obj803EBFC8 *arg0) {
-    M2C_UNK fn_8009A498(void *);
-    fn_8009A498(arg0->f48);
+void ScrSystem_ReleaseBinary(ScrSystem *arg0) {
+    M2C_UNK ScrBinaryList_Release(void *);
+    ScrBinaryList_Release(arg0->f48);
 }
 
-s32 fn_800A3B68(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
-void *fn_800A3CB4(Obj803EBFC8 *, u32);
-void *fn_8000D760(s32);
-void *fn_800A5B40(Obj803EBFBC *, s32, s32, void *);
-s32 fn_800A3C44(Obj803EBFC8 *, Obj803EBFBC *);
-M2C_UNK fn_8000ED4C(char *, ...);
+s32 ScrSystem_CreateHandle(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
+void *ScrSystem_FindHandle(ScrSystem *, u32);
+void *GnkNew(s32);
+void *ScrHandle_ctor(ScrHandle *, s32, s32, void *);
+s32 ScrSystem_AddHandle(ScrSystem *, ScrHandle *);
+M2C_UNK GnkErrorf(char *, ...);
 extern const Str803B8C60 lbl_803B8C60;
 void *context;
-Obj803EBFBC *obj;
-if (arg2 == 0) { fn_8000ED4C((char *)lbl_803B8C60.s42); return 0; }
-context = fn_800A3CB4(arg0, arg4);
-obj = fn_8000D760(0x48);
-if (obj != NULL) obj = fn_800A5B40(obj, arg1, arg2, context);
-if (obj == NULL) { fn_8000ED4C((char *)lbl_803B8C60.s5D); return 0; }
+ScrHandle *obj;
+if (arg2 == 0) { GnkErrorf((char *)lbl_803B8C60.s42); return 0; }
+context = ScrSystem_FindHandle(arg0, arg4);
+obj = GnkNew(0x48);
+if (obj != NULL) obj = ScrHandle_ctor(obj, arg1, arg2, context);
+if (obj == NULL) { GnkErrorf((char *)lbl_803B8C60.s5D); return 0; }
 if (arg3) obj->f4 |= 0x4000;
 else obj->f4 &= ~0x4000;
-return fn_800A3C44(arg0,obj);
+return ScrSystem_AddHandle(arg0,obj);
 }
 
-s32 fn_800A3C44(Obj803EBFC8 *arg0, Obj803EBFBC *arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+s32 ScrSystem_AddHandle(ScrSystem *arg0, ScrHandle *arg1) {
+    M2C_UNK GnkErrorf(char *, ...);
     extern const Str803B8C60 lbl_803B8C60;
-    Obj803EBFBC *cur;
+    ScrHandle *cur;
     void *next;
 
     if (arg1 == NULL) {
-        fn_8000ED4C((char *) lbl_803B8C60.s6F);
+        GnkErrorf((char *) lbl_803B8C60.s6F);
         return 0;
     }
     cur = arg0->f38;
@@ -940,8 +940,8 @@ s32 fn_800A3C44(Obj803EBFC8 *arg0, Obj803EBFBC *arg1) {
     return arg1->f14;
 }
 
-void *fn_800A3CB4(Obj803EBFC8 *arg0, u32 arg1) {
-    Obj803EBFBC *p;
+void *ScrSystem_FindHandle(ScrSystem *arg0, u32 arg1) {
+    ScrHandle *p;
 
     p = arg0->f38;
     while (p != NULL) {
@@ -955,13 +955,13 @@ void *fn_800A3CB4(Obj803EBFC8 *arg0, u32 arg1) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" M2C_UNK fn_800A3CDC(Obj803EBFC8 *arg0, s32 arg1) {
-    void fn_800A3DA0(Obj803EBFC8 *, void *);
-    Obj803EBFBC *prev;
-    Obj803EBFBC *node;
+extern "C" M2C_UNK fn_800A3CDC(ScrSystem *arg0, s32 arg1) {
+    void fn_800A3DA0(ScrSystem *, void *);
+    ScrHandle *prev;
+    ScrHandle *node;
 
     prev = 0;
-    node = (Obj803EBFBC *)arg0->f38;
+    node = (ScrHandle *)arg0->f38;
     while (node != NULL) {
         if (arg1 == node->f14) {
             if (prev == 0) {
@@ -979,13 +979,13 @@ extern "C" M2C_UNK fn_800A3CDC(Obj803EBFC8 *arg0, s32 arg1) {
     }
 }
 
-extern "C" void fn_800A3DA0(Obj803EBFC8 *arg0, void *arg1) {
-    void fn_800A3DA0(Obj803EBFC8 *, void *);
-    Obj803EBFBC *prev;
-    Obj803EBFBC *node;
+extern "C" void fn_800A3DA0(ScrSystem *arg0, void *arg1) {
+    void fn_800A3DA0(ScrSystem *, void *);
+    ScrHandle *prev;
+    ScrHandle *node;
 
     prev = 0;
-    node = (Obj803EBFBC *)arg0->f38;
+    node = (ScrHandle *)arg0->f38;
     while (node != NULL) {
         if (node->f40 == arg1) {
             if (prev == 0) {
@@ -1006,11 +1006,11 @@ extern "C" void fn_800A3DA0(Obj803EBFC8 *arg0, void *arg1) {
 
 #pragma pop
 
-void fn_800A3E7C(Obj803EBFC8 *arg0) {
-    M2C_UNK fn_800A3CDC(Obj803EBFC8 *, s32);
-    s32 fn_800A3F18(Obj803EBFC8 *, Obj803EBFBC *);
-    void fn_800A60B4(Obj803EBFBC *);
-    Obj803EBFBC *node;
+void ScrSystem_Phase1Pre(ScrSystem *arg0) {
+    M2C_UNK fn_800A3CDC(ScrSystem *, s32);
+    s32 fn_800A3F18(ScrSystem *, ScrHandle *);
+    void fn_800A60B4(ScrHandle *);
+    ScrHandle *node;
 
     if (!(((s32)arg0->f4) & 0x8000)) {
         node = arg0->f38;
@@ -1032,8 +1032,8 @@ void fn_800A3E7C(Obj803EBFC8 *arg0) {
     }
 }
 
-s32 fn_800A3F18(Obj803EBFC8 *arg0, Obj803EBFBC *arg1) {
-    s32 fn_800A3F6C(Obj803EBFC8 *, Obj803EBFBC *);
+s32 fn_800A3F18(ScrSystem *arg0, ScrHandle *arg1) {
+    s32 fn_800A3F6C(ScrSystem *, ScrHandle *);
     s32 temp_r5;
 
     temp_r5 = ((s32)arg1->f4);
@@ -1043,9 +1043,9 @@ s32 fn_800A3F18(Obj803EBFC8 *arg0, Obj803EBFBC *arg1) {
     return 0;
 }
 
-s32 fn_800A3F6C(Obj803EBFC8 *arg0, Obj803EBFBC *arg1) {
-    s32 fn_800A3F18(Obj803EBFC8 *, Obj803EBFBC *);
-    Obj803EBFBC *node;
+s32 fn_800A3F6C(ScrSystem *arg0, ScrHandle *arg1) {
+    s32 fn_800A3F18(ScrSystem *, ScrHandle *);
+    ScrHandle *node;
 
     node = arg0->f38;
     while (node != NULL) {
@@ -1057,10 +1057,10 @@ s32 fn_800A3F6C(Obj803EBFC8 *arg0, Obj803EBFBC *arg1) {
     return 1;
 }
 
-void fn_800A3FE8(Obj803EBFC8 *arg0) {
-    Obj803EC000 *fn_800A6B18(void);
-    s32 fn_800A31C0(Obj803EC000 *, s32);
-    void fn_800A3304(Obj803EC000 *, s32, s32, void *);
+void fn_800A3FE8(ScrSystem *arg0) {
+    ScrFlag *ScrFlag_Get(void);
+    s32 ScrFlag_GetCount(ScrFlag *, s32);
+    void ScrFlag_Write(ScrFlag *, s32, s32, void *);
     struct {
         s32 unk0;
         void *unk4;
@@ -1070,18 +1070,18 @@ void fn_800A3FE8(Obj803EBFC8 *arg0) {
     } entry;
     s32 count;
     s32 i;
-    Obj803EC000 *obj;
+    ScrFlag *obj;
 
-    obj = fn_800A6B18();
+    obj = ScrFlag_Get();
     if (obj != 0) {
-        count = fn_800A31C0(obj, 4);
+        count = ScrFlag_GetCount(obj, 4);
         i = 0;
         if (count > 0) {
             while (i < count) {
                 entry.unk4 = NULL;
                 entry.unk0 = 0;
                 entry.unk10 = 0;
-                fn_800A3304(obj, 4, i, &entry);
+                ScrFlag_Write(obj, 4, i, &entry);
                 fn_800A3FE8_release(&entry.unk4);
                 i++;
             }
@@ -1089,18 +1089,18 @@ void fn_800A3FE8(Obj803EBFC8 *arg0) {
     }
 }
 
-void fn_800A4098(Obj803EBFC8 *arg0, s32 arg1) {
+void ScrSystem_RegisterModule(ScrSystem *arg0, s32 arg1) {
     void fn_8009D47C(void *, s32, s32, s32, s32);
 
     fn_8009D47C(arg0->f34, arg1, 0x7FFF, 0x7FFF, 1);
 }
 
-void fn_800A40AC(Obj803EBFC8 *arg0) {
+void ScrSystem_UnregisterModule(ScrSystem *arg0) {
     M2C_UNK fn_8009D3C4(void *);
     fn_8009D3C4(arg0->f34);
 }
 
-void fn_800A40B4(Obj803EBFC8 *arg0, s32 arg1) {
+void ScrSystem_Log(ScrSystem *arg0, s32 arg1) {
     void printf(const char *, ...);
     extern const Str803B8C60 lbl_803B8C60;
     void (*callback)(s32) = arg0->f40;
@@ -1112,10 +1112,10 @@ void fn_800A40B4(Obj803EBFC8 *arg0, s32 arg1) {
     callback(arg1);
 }
 
-u32 fn_800A40E0(Obj803EBFC8 *arg0) {
+u32 fn_800A40E0(ScrSystem *arg0) {
     void *head;
     u32 id;
-    Obj803EBFBC *node;
+    ScrHandle *node;
 
     id = ((u32)arg0->f3C);
     head = ((void *)arg0->f38);
@@ -1139,12 +1139,12 @@ retry:
     return id;
 }
 
-void *fn_800A414C(Obj803EBFC8 *arg0, s32 arg1) {
-    void *fn_800A4198(Obj803EBFC8 *, s32);
+void *ScrSystem_GetBinaryData(ScrSystem *arg0, s32 arg1) {
+    void *ScrSystem_GetBinary(ScrSystem *, s32);
     T_fn_800A34C0_arg1 *temp_r3;
     u32 x;
 
-    temp_r3 = fn_800A4198(arg0, arg1);
+    temp_r3 = ScrSystem_GetBinary(arg0, arg1);
     if (temp_r3 != NULL) {
         x = temp_r3->f8;
         return (u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
@@ -1152,33 +1152,33 @@ void *fn_800A414C(Obj803EBFC8 *arg0, s32 arg1) {
     return NULL;
 }
 
-void *fn_800A4198(Obj803EBFC8 *arg0, s32 arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+void *ScrSystem_GetBinary(ScrSystem *arg0, s32 arg1) {
+    M2C_UNK GnkErrorf(char *, ...);
     s32 *fn_8009A3D0(void *, s32);
     extern const Str803B8C60 lbl_803B8C60;
     s32 *temp_r3;
 
     temp_r3 = fn_8009A3D0(arg0->f48, arg1);
     if (temp_r3 == NULL || *temp_r3 != 0x4D534352) {
-        fn_8000ED4C((char *) lbl_803B8C60.s89);
+        GnkErrorf((char *) lbl_803B8C60.s89);
         return NULL;
     }
     return temp_r3;
 }
 
-void fn_800A41EC(Obj803EBFC8 *arg0) {
+void fn_800A41EC(ScrSystem *arg0) {
     M2C_UNK fn_8009A400(void *);
     fn_8009A400(arg0->f48);
 }
 
-void fn_800A41F4(Obj803EBFC8 *arg0) {
+void fn_800A41F4(ScrSystem *arg0) {
     M2C_UNK fn_8009A5AC();
     fn_8009A5AC(arg0->f48);
 }
 
 #pragma cplusplus on
 extern "C" void *fn_800A4684(Obj803EC088 *);
-extern "C" s32 fn_800A41FC(Obj803EC000 *arg0, Obj803EC000_f5C *arg1, u32 arg2) {
+extern "C" s32 fn_800A41FC(ScrFlag *arg0, ScrFlag_f5C *arg1, u32 arg2) {
 arg0->f4&=0xBFFFFFFF;
 if(arg2>=16){
 arg1->f0=0x53535645;
@@ -1200,23 +1200,23 @@ arg0->f58=0;
 return 0;
 }
 
-extern "C" M2C_UNK fn_803AE0A4(void *,void *,s32,s32);
-extern "C" M2C_UNK fn_8037EDD0(s32,s32,s32);
-extern "C" s32 fn_800A42D4(Obj803EC000 *arg0) {
+extern "C" M2C_UNK IzHslWriter_Build(void *,void *,s32,s32);
+extern "C" M2C_UNK IzMemCopy(s32,s32,s32);
+extern "C" s32 fn_800A42D4(ScrFlag *arg0) {
 s32 buffer[0x44];
 u32 a,b,x;
-Obj803EC000_f5C *header;
+ScrFlag_f5C *header;
 if(!arg0->f58) return -1;
-fn_803AE0A4(buffer,arg0->f58,0,0x40000);
+IzHslWriter_Build(buffer,arg0->f58,0,0x40000);
 if(arg0->f58) {
 delete (DelObj0 *)arg0->f58;
 arg0->f58=0;
 }
 if(((s32)arg0->f50)<buffer[1]) {
 fn_800179FC((s32)arg0,(void *)(lbl_803B8C60.s9D),buffer[1]);
-fn_8000D82C(buffer[0]); return -1;
+GnkDeleteArray(buffer[0]); return -1;
 }
-fn_8037EDD0(arg0->f4C,buffer[0],buffer[1]);
+IzMemCopy(arg0->f4C,buffer[0],buffer[1]);
 header=arg0->f5C;
 arg0->f4C+=buffer[1];
 x=((u32)arg0->f4C)-((u32)((void *)header)+16);
@@ -1224,22 +1224,22 @@ header->f4=(((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF000
 header=arg0->f5C;
 b=header->f8;
 a=header->f4;
-fn_8000D82C(buffer[0]);
+GnkDeleteArray(buffer[0]);
 return (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))+(((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000)));
 }
 
-extern "C" s32 fn_800A440C(Obj803EBFC8 *arg0, T_fn_800A440C_arg1 *arg1) {
-    M2C_UNK fn_803AD26C(M2C_UNK *);
-    void fn_803AD31C(void *, void *);
-    s32 fn_803AD36C(void *);
-    u64 fn_803AD394(void *);
-    u64 fn_803AD5E0(void *, s32);
-    u64 fn_803AD6E0(void *, s32, s32);
-    u64 fn_803AD7F8(void *);
-    u64 fn_803AD888(void *, s32);
-    void *fn_8000D760(s32);
+extern "C" s32 ScrSystem_Resume(ScrSystem *arg0, T_fn_800A440C_arg1 *arg1) {
+    M2C_UNK IzHslNode_Init(M2C_UNK *);
+    void IzHsl_GetRoot(void *, void *);
+    s32 IzHslNode_GetKind(void *);
+    u64 IzHslNode_GetValue(void *);
+    u64 IzHslNode_GetChild(void *, s32);
+    u64 IzHslNode_GetChildNamed(void *, s32, s32);
+    u64 IzHslNode_GetNext(void *);
+    u64 IzHslNode_GetNextNamed(void *, s32);
+    void *GnkNew(s32);
     s32 fn_8009A5FC(s32, s32, s32);
-    void *fn_800A5C9C(Obj803EBFBC *, ScriptValue *);
+    void *ScrHandle_ctor2(ScrHandle *, ScriptValue *);
     M2C_UNK fn_800179FC(s32, void *, ...);
     void *fn_800A8C9C(u32 *, u32);
     extern const Str803B8C60 lbl_803B8C60;
@@ -1255,63 +1255,63 @@ extern "C" s32 fn_800A440C(Obj803EBFC8 *arg0, T_fn_800A440C_arg1 *arg1) {
     ScriptValue first2;
     ScriptValue tmp;
     ScriptValue next2;
-    Obj803EBFBC *obj;
+    ScrHandle *obj;
     u32 raw;
     u32 size;
-    Obj803EBFBC *p;
+    ScrHandle *p;
 
     if (arg1->f0 != 0x53535645) {
         return 0;
     }
-    p = (Obj803EBFBC *)arg0->f38;
+    p = (ScrHandle *)arg0->f38;
     size = arg1->f8;
     arg0->f4C = (u8 *) arg1 + (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
     while (p != NULL) {
-        obj = (Obj803EBFBC *)p->f44;
+        obj = (ScrHandle *)p->f44;
         if (p != NULL) {
             delete (Obj803DF4E0V *)p;
         }
         p = obj;
     }
     raw = arg1->f4;
-    obj = (Obj803EBFBC *)((void *(*)(void *, u32, u32, u32)) fn_800A8C9C)(arg0->f4C, 0x4748534C, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), raw);
+    obj = (ScrHandle *)((void *(*)(void *, u32, u32, u32)) fn_800A8C9C)(arg0->f4C, 0x4748534C, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), raw);
     if (obj == NULL) {
         return 0;
     }
-    fn_803AD26C((M2C_UNK *) &str);
-    fn_803AD31C(&str, obj);
-    first.value = fn_803AD6E0(&str, (s32)(lbl_803B8C60.sB3), 0);
+    IzHslNode_Init((M2C_UNK *) &str);
+    IzHsl_GetRoot(&str, obj);
+    first.value = IzHslNode_GetChildNamed(&str, (s32)(lbl_803B8C60.sB3), 0);
     it.words[0] = first.words[0];
     it.words[1] = first.words[1];
-    while (fn_803AD36C(&it) != 0xC0) {
-        fetched.value = fn_803AD5E0(&it, 0);
+    while (IzHslNode_GetKind(&it) != 0xC0) {
+        fetched.value = IzHslNode_GetChild(&it, 0);
         element.words[0] = fetched.words[0];
         element.words[1] = fetched.words[1];
-        value.value = fn_803AD394(&element);
-        shifted.value = fn_803AD7F8(&element);
+        value.value = IzHslNode_GetValue(&element);
+        shifted.value = IzHslNode_GetNext(&element);
         element.words[0] = shifted.words[0];
         element.words[1] = shifted.words[1];
-        value2.value = fn_803AD394(&element);
+        value2.value = IzHslNode_GetValue(&element);
         if (fn_8009A5FC(((s32)arg0->f48), value.words[1], value2.words[1]) == 0) {
             fn_800179FC((s32) arg0, (void *)(lbl_803B8C60.sBD));
             return 0;
         }
-        next.value = fn_803AD888(&it, (s32)(lbl_803B8C60.sE8));
+        next.value = IzHslNode_GetNextNamed(&it, (s32)(lbl_803B8C60.sE8));
         it.words[0] = next.words[0];
         it.words[1] = next.words[1];
     }
-    first2.value = fn_803AD6E0(&str, (s32)(lbl_803B8C60.sE8), 0);
+    first2.value = IzHslNode_GetChildNamed(&str, (s32)(lbl_803B8C60.sE8), 0);
     it.words[0] = first2.words[0];
     it.words[1] = first2.words[1];
-    while (fn_803AD36C(&it) != 0xC0) {
-        obj = (Obj803EBFBC *)(fn_8000D760(0x48));
+    while (IzHslNode_GetKind(&it) != 0xC0) {
+        obj = (ScrHandle *)(GnkNew(0x48));
         if (obj != NULL) {
             tmp.words[0] = it.words[0];
             tmp.words[1] = it.words[1];
-            obj = (Obj803EBFBC *)(fn_800A5C9C(obj, &tmp));
+            obj = (ScrHandle *)(ScrHandle_ctor2(obj, &tmp));
         }
-        fn_800A3C44(arg0, obj);
-        next2.value = fn_803AD888(&it, (s32)(lbl_803B8C60.sE8));
+        ScrSystem_AddHandle(arg0, obj);
+        next2.value = IzHslNode_GetNextNamed(&it, (s32)(lbl_803B8C60.sE8));
         it.words[0] = next2.words[0];
         it.words[1] = next2.words[1];
     }
@@ -1321,18 +1321,18 @@ extern "C" s32 fn_800A440C(Obj803EBFC8 *arg0, T_fn_800A440C_arg1 *arg1) {
 #pragma cplusplus off
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *fn_800A4684(Obj803EC088 *arg0) {
-void fn_803AEEB8(void *);
-void fn_800A6188(Obj803EBFBC *, Obj80439F90 *);
+void IzHslElement_ctorRoot(void *);
+void ScrProcess_Save(ScrHandle *, IzHslElement *);
 s32 fn_8009A554(s32);
 s32 fn_8009A570(s32,s32);
 s32 fn_8009A5AC(s32,s32);
 extern u8 lbl_803E7A88[];
-Obj803EBFBC *it; void *group; Obj80439F90 *root;
+ScrHandle *it; void *group; IzHslElement *root;
 const char *name;
 s32 key, value;
-root=fn_8000D760(0x30);
-if((s32)root) {fn_803AEEB8(root); root->f0=lbl_803E7A88;}
-for(it=((void *)arg0->f38);(s32)it;it=it->f44) fn_800A6188(it,root);
+root=GnkNew(0x30);
+if((s32)root) {IzHslElement_ctorRoot(root); root->f0=lbl_803E7A88;}
+for(it=((void *)arg0->f38);(s32)it;it=it->f44) ScrProcess_Save(it,root);
 key=fn_8009A554(arg0->f48);
 if(key) {
 name=lbl_803B8C60.sB3;
@@ -1351,8 +1351,8 @@ return root;
 
 #pragma cplusplus reset
 
-s32 fn_800A4858(Obj803EBFC8 *arg0, T_fn_800A3568_p *arg1) {
-    M2C_UNK fn_8037EDD0(s32, s32, s32);
+s32 fn_800A4858(ScrSystem *arg0, T_fn_800A3568_p *arg1) {
+    M2C_UNK IzMemCopy(s32, s32, s32);
     u32 a;
     u32 b;
     u32 size;
@@ -1366,7 +1366,7 @@ s32 fn_800A4858(Obj803EBFC8 *arg0, T_fn_800A3568_p *arg1) {
         arg0->f4 |= 0x40000000;
         return 0;
     }
-    fn_8037EDD0((s32)arg0->f4C, (s32) arg1, size);
+    IzMemCopy((s32)arg0->f4C, (s32) arg1, size);
     temp_r3 = arg0->f54;
     arg0->f4C += size;
     arg0->f50 -= size;
@@ -1374,44 +1374,44 @@ s32 fn_800A4858(Obj803EBFC8 *arg0, T_fn_800A3568_p *arg1) {
     return temp_r3;
 }
 
-void *fn_800A490C(Obj803EBFC8 *arg0, s32 arg1) {
+void *fn_800A490C(ScrSystem *arg0, s32 arg1) {
     void *fn_800A8D38(u32 *, u32, s32, s32);
     return fn_800A8D38((u32 *)arg0->f4C, 0x53464C47, arg1, 0);
 }
 
-void *fn_800A4924(Obj803EBFB0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+void *ScrProcess_ctor(ScrProcess *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK __construct_array(void*,void*,void*,s32,s32);
 void fn_80098F00(void*);void fn_80098FC8(void*);void fn_80099060(void*);
-Obj803EC000 *fn_800A6B18(void);
-s32 fn_8000D7B8(s32);
+ScrFlag *ScrFlag_Get(void);
+s32 GnkNewArray(s32);
 void *__construct_new_array(s32,s32,s32,s32,s32);
-s32 fn_800A51CC(Obj803EBFB0*,s32);
-M2C_UNK fn_8000ED4C(char*,...);
-void fn_8037D0E8(void *, s32);
+s32 ScrProcess_FindModule(ScrProcess*,s32);
+M2C_UNK GnkErrorf(char*,...);
+void IzFree(void *, s32);
 
 s32 count;
-Obj803EBFB0_f640 *ref;
+ScrProcess_f640 *ref;
 arg0->f4=0;
 arg0->f0=0x45534142;
 arg0->f8=0;arg0->fC=0;
-arg0->f10=lbl_803EBFB0;
+arg0->f10=ScrProcess_vtbl;
 __construct_array(&arg0->f24,fn_800735AC,fn_80007508,20,64);
 arg0->f20=0;arg0->f524=0;
 fn_80098F00(&arg0->f628);fn_80098FC8(arg0->f630);fn_80099060(arg0->f638);
 arg0->f640=0;
-arg0->f650= (Obj803EBFBC *)(arg3);arg0->f14=arg1;
+arg0->f650= (ScrHandle *)(arg3);arg0->f14=arg1;
 arg0->f654=0;arg0->f1C=0;arg0->f20=0;
 arg0->f524=0;arg0->f63C=0;arg0->f64C=0;
 ref=arg0->f640;
-if(ref && --ref->f8==0) fn_8037D0E8(ref,0);
+if(ref && --ref->f8==0) IzFree(ref,0);
 arg0->f640=0;arg0->f660=0;
-count=fn_800A31C0(fn_800A6B18(),5);
-arg0->f658=__construct_new_array(fn_8000D7B8(count*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,count);
+count=ScrFlag_GetCount(ScrFlag_Get(),5);
+arg0->f658=__construct_new_array(GnkNewArray(count*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,count);
 arg0->f6A4=0;
-if(!arg3) {fn_8000ED4C((char *)lbl_803B8C60.sF3);arg0->f4|=0x40000000;return arg0;}
-if(!arg2) {fn_8000ED4C((char *)lbl_803B8C60.s42);arg0->f4|=0x40000000;return arg0;}
-if(!fn_800A414C(fn_800A6B60(),arg1)) {fn_8000ED4C((char *)lbl_803B8C60.s106);arg0->f4|=0x40000000;return arg0;}
-fn_800A51CC(arg0,arg2);
+if(!arg3) {GnkErrorf((char *)lbl_803B8C60.sF3);arg0->f4|=0x40000000;return arg0;}
+if(!arg2) {GnkErrorf((char *)lbl_803B8C60.s42);arg0->f4|=0x40000000;return arg0;}
+if(!ScrSystem_GetBinaryData(ScrSystem_Get(),arg1)) {GnkErrorf((char *)lbl_803B8C60.s106);arg0->f4|=0x40000000;return arg0;}
+ScrProcess_FindModule(arg0,arg2);
 arg0->f4|=0x20000000;
 return arg0;
 }
@@ -1444,16 +1444,16 @@ const s32 lbl_80571CB0[2] = {
     5, 0
 };
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void *fn_800A4B0C(Obj803EBFB0 *arg0, ScriptValue *arg1, Obj803EBFBC *arg2) {
+void *ScrProcess_ctor2(ScrProcess *arg0, ScriptValue *arg1, ScrHandle *arg2) {
 M2C_UNK __construct_array(void*,void*,void*,s32,s32);
 void fn_80098F00(void*); void fn_80098FC8(void*); void fn_80099060(void*);
 M2C_UNK fn_80098F10(void*,void*,s32); M2C_UNK fn_80098FDC(void*,void*,s32); M2C_UNK fn_8009906C(void*,s32);
-u64 fn_803ADAB8(void*,const char*); u64 fn_803AD6E0(void*,s32,s32); u64 fn_803AD5E0(void*,s32); u64 fn_803AD394(void*); u64 fn_803AD7F8(void*); s32 fn_803AD36C(void*);
-void fn_8009B50C(void*,void*); M2C_UNK fn_8009AE54(void*,Elem14*);
+u64 IzHslNode_GetAttr(void*,const char*); u64 IzHslNode_GetChildNamed(void*,s32,s32); u64 IzHslNode_GetChild(void*,s32); u64 IzHslNode_GetValue(void*); u64 IzHslNode_GetNext(void*); s32 IzHslNode_GetKind(void*);
+void fn_8009B50C(void*,void*); M2C_UNK ScrValue_Assign(void*,Elem14*);
 s32 fn_8009D7F0(void*,void*,void*);
-Obj803EC000 *fn_800A6B18(void); s32 fn_800A31C0(Obj803EC000 *,s32); s32 fn_8000D7B8(s32); void *__construct_new_array(s32,s32,s32,s32,s32);
-M2C_UNK fn_800A9274(void*,s32*,s32,s32); M2C_UNK fn_8009BBE4(void*); void fn_800A9750(void*);
-s32 fn_8009C12C(void*,void*); void fn_8009B748(void*,void*,s32,s32);
+ScrFlag *ScrFlag_Get(void); s32 ScrFlag_GetCount(ScrFlag *,s32); s32 GnkNewArray(s32); void *__construct_new_array(s32,s32,s32,s32,s32);
+M2C_UNK CipherStore_Setup(void*,s32*,s32,s32); M2C_UNK fn_8009BBE4(void*); void CipherStore_Release(void*);
+s32 ScrFlag_LoadSave(void*,void*); void fn_8009B748(void*,void*,s32,s32);
  extern char lbl_803EBF7C[];
 Elem14 entry, element;
 s32 collection[4];
@@ -1462,55 +1462,55 @@ s32 range[2];
 ScriptValue t88,t80,t78,t70,t68,t60,t58,t50,t48,t40,t38,t30,t28,t20,t18,t10,t8;
 s32 count,offset,i,firstCount,index,nextIndex; void *cleanup;
 arg0->f4=0; arg0->f0=0x45534142;
-arg0->f8=0;arg0->fC=0;arg0->f10=lbl_803EBFB0;
+arg0->f8=0;arg0->fC=0;arg0->f10=ScrProcess_vtbl;
 __construct_array(&arg0->f24,fn_800735AC,fn_80007508,20,64);
 arg0->f20=0;arg0->f524=0;
 fn_80098F00(&arg0->f628);fn_80098FC8(arg0->f630);fn_80099060(arg0->f638);
 arg0->f640=0;arg0->f63C=0;arg0->f64C=0;arg0->f650=arg2;
-t88.value=fn_803ADAB8(arg1,lbl_803B8C60.s11E);arg0->f14=t88.words[1];
-t80.value=fn_803ADAB8(arg1,lbl_803B8C60.s127);arg0->f18=t80.words[1];
-t78.value=fn_803ADAB8(arg1,lbl_803B8C60.s130);arg0->f660=t78.words[1];
+t88.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s11E);arg0->f14=t88.words[1];
+t80.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s127);arg0->f18=t80.words[1];
+t78.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s130);arg0->f660=t78.words[1];
 fn_8009906C(arg0->f638,arg0->f14);
 fn_80098F10(&arg0->f628,arg0,arg0->f18);
 fn_80098FDC(arg0->f630,arg0,arg0->f18);
-t70.value=fn_803ADAB8(arg1,lbl_803B8C60.s137);arg0->f628=t70.words[1];
+t70.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s137);arg0->f628=t70.words[1];
 arg0->f654=0;arg0->f1C=0;arg0->f6A4=0;
-t68.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60.s13E),0);value.words[0]=t68.words[0];value.words[1]=t68.words[1];
+t68.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s13E),0);value.words[0]=t68.words[0];value.words[1]=t68.words[1];
 t60.words[0]=value.words[0];t60.words[1]=value.words[1];fn_8009B50C(&arg0->f63C,&t60);
 arg0->f20=0;arg0->f524=0;
-t58.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60.s145),0);list.words[0]=t58.words[0];list.words[1]=t58.words[1];
-if(fn_803AD36C(&list)!=0xc0){
-t50.value=fn_803AD5E0(&list,0);it.words[0]=t50.words[0];it.words[1]=t50.words[1];
-while(fn_803AD36C(&it)!=0xc0){
+t58.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s145),0);list.words[0]=t58.words[0];list.words[1]=t58.words[1];
+if(IzHslNode_GetKind(&list)!=0xc0){
+t50.value=IzHslNode_GetChild(&list,0);it.words[0]=t50.words[0];it.words[1]=t50.words[1];
+while(IzHslNode_GetKind(&it)!=0xc0){
 entry.f4=0;entry.f0=0;entry.f10=0;
 t48.words[0]=it.words[0];t48.words[1]=it.words[1];fn_8009B50C(&entry,&t48);
-index=arg0->f20++;fn_8009AE54(&arg0->f24[index],&entry);
-if(arg0->f20>=64){fn_8000ED4C(lbl_803EC038);arg0->f20=0;}
-t40.value=fn_803AD7F8(&it);it.words[0]=t40.words[0];it.words[1]=t40.words[1];
+index=arg0->f20++;ScrValue_Assign(&arg0->f24[index],&entry);
+if(arg0->f20>=64){GnkErrorf(lbl_803EC038);arg0->f20=0;}
+t40.value=IzHslNode_GetNext(&it);it.words[0]=t40.words[0];it.words[1]=t40.words[1];
 ReleaseEntryA5C9C((void**)(entry.pad+4));
 }}
-t38.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60.s14E),0);list2.words[0]=t38.words[0];list2.words[1]=t38.words[1];
-if(fn_803AD36C(&list2)!=0xc0){
-t30.value=fn_803AD5E0(&list2,0);it2.words[0]=t30.words[0];it2.words[1]=t30.words[1];
-while(fn_803AD36C(&it2)!=0xc0){
-t28.value=fn_803AD394(&it2);index=arg0->f524;nextIndex=index+1;arg0->f528_a[index]=t28.words[1];arg0->f524=nextIndex;
-if(nextIndex>=64){fn_8000ED4C(lbl_803EBF7C);arg0->f524=0;}
-t20.value=fn_803AD7F8(&it2);it2.words[0]=t20.words[0];it2.words[1]=t20.words[1];
+t38.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s14E),0);list2.words[0]=t38.words[0];list2.words[1]=t38.words[1];
+if(IzHslNode_GetKind(&list2)!=0xc0){
+t30.value=IzHslNode_GetChild(&list2,0);it2.words[0]=t30.words[0];it2.words[1]=t30.words[1];
+while(IzHslNode_GetKind(&it2)!=0xc0){
+t28.value=IzHslNode_GetValue(&it2);index=arg0->f524;nextIndex=index+1;arg0->f528_a[index]=t28.words[1];arg0->f524=nextIndex;
+if(nextIndex>=64){GnkErrorf(lbl_803EBF7C);arg0->f524=0;}
+t20.value=IzHslNode_GetNext(&it2);it2.words[0]=t20.words[0];it2.words[1]=t20.words[1];
 }}
-t18.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60.s158),0);extra.words[0]=t18.words[0];extra.words[1]=t18.words[1];
-if(fn_803AD36C(&extra)!=0xc0){t10.words[0]=extra.words[0];t10.words[1]=extra.words[1];arg0->f1C=fn_8009D7F0(fn_800A6B60()->f34,&t10,arg0);}
-firstCount=fn_800A31C0(fn_800A6B18(),5);
-arg0->f658=__construct_new_array(fn_8000D7B8(firstCount*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,firstCount);
-count=fn_800A31C0(fn_800A6B18(),5);range[0]=(*lbl_80571C88);range[1]=count;
+t18.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s158),0);extra.words[0]=t18.words[0];extra.words[1]=t18.words[1];
+if(IzHslNode_GetKind(&extra)!=0xc0){t10.words[0]=extra.words[0];t10.words[1]=extra.words[1];arg0->f1C=fn_8009D7F0(ScrSystem_Get()->f34,&t10,arg0);}
+firstCount=ScrFlag_GetCount(ScrFlag_Get(),5);
+arg0->f658=__construct_new_array(GnkNewArray(firstCount*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,firstCount);
+count=ScrFlag_GetCount(ScrFlag_Get(),5);range[0]=(*lbl_80571C88);range[1]=count;
 collection[0]=0;collection[2]=0;collection[1]=0;collection[3]=0;
-fn_800A9274(collection,range,1,0);fn_8009BBE4(collection);
-t8.value=fn_803ADAB8(arg1,lbl_803B8C60.s160);
-fn_8009C12C(collection,fn_800A490C(fn_800A6B60(),t8.words[1]));
+CipherStore_Setup(collection,range,1,0);fn_8009BBE4(collection);
+t8.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s160);
+ScrFlag_LoadSave(collection,fn_800A490C(ScrSystem_Get(),t8.words[1]));
 i=0;if(count>0){offset=0;for(;i<count;offset+=20,i++){
-fn_8009B748(&element,collection,5,i);fn_8009AE54(((u8*)arg0->f658)+offset,&element);
+fn_8009B748(&element,collection,5,i);ScrValue_Assign(((u8*)arg0->f658)+offset,&element);
 ReleaseEntryA5C9C((void**)(element.pad+4));
 }}
-cleanup=collection;fn_800A9750(cleanup);fn_8009BBE4(cleanup);if(cleanup)fn_800A9750(cleanup);
+cleanup=collection;CipherStore_Release(cleanup);fn_8009BBE4(cleanup);if(cleanup)CipherStore_Release(cleanup);
 arg0->f4|=0x20000000;return arg0;
 }
 #pragma global_optimizer reset
@@ -1521,8 +1521,8 @@ extern "C" M2C_UNK __destroy_new_array(void *, void *);
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-extern "C" void *fn_800A5030(Obj803EBFB0 *arg0,s32 arg1) {
-extern u8 lbl_803DF4E0[];
+extern "C" void *ScrProcess_dtor(ScrProcess *arg0,s32 arg1) {
+extern u8 IzBase_vtbl[];
 s32 offset,i;
 Obj803DFE00V *p;
 DelObj0 *q;
@@ -1530,7 +1530,7 @@ T_fn_800A5030_member *member;
 T_ReleaseEntryA5C9C_ptr *ref;
 if(arg0) {
 p=(Obj803DFE00V *)arg0->f654;
-arg0->f10=lbl_803EBFB0;
+arg0->f10=ScrProcess_vtbl;
 if(p) {delete p; arg0->f654=0;}
 q=((DelObj0*)arg0->f1C);
 if(q && !(((ScriptCommand5720 *)q)->f2BC&1)) delete q;
@@ -1545,20 +1545,20 @@ arg0->f658=0;
 member=(T_fn_800A5030_member *)(&arg0->f63C);
 if(member && &member->f4) {
 ref=member->f4;
-if(ref && --ref->f8==0) fn_8037D0E8(ref,0);
+if(ref && --ref->f8==0) IzFree(ref,0);
 }
 member=(T_fn_800A5030_member *)(&arg0->f20);
 if(member) __destroy_arr(&member->f4,fn_80007508,0x14,0x40);
-if(arg0) { arg0->f10=lbl_803DF4E0; arg0->f0=0x44414544; }
-if(arg1>0) fn_8000D810(arg0);
+if(arg0) { arg0->f10=IzBase_vtbl; arg0->f0=0x44414544; }
+if(arg1>0) GnkDelete(arg0);
 }
 return arg0;
 }
 #pragma pop
 #pragma cplusplus reset
 
-s32 fn_800A51CC(Obj803EBFB0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+s32 ScrProcess_FindModule(ScrProcess *arg0, s32 arg1) {
+    M2C_UNK GnkErrorf(char *, ...);
     M2C_UNK fn_80098F10(void *, void *, s32);
     M2C_UNK fn_80098FDC(void *, void *, s32);
     M2C_UNK fn_8009906C(void *, s32);
@@ -1568,7 +1568,7 @@ s32 fn_800A51CC(Obj803EBFB0 *arg0, s32 arg1) {
     fn_8009906C(arg0->f638, arg0->f14);
     arg0->f18 = fn_800990F8(arg0->f638, arg1);
     if (arg0->f18 < 0) {
-        fn_8000ED4C((char *) lbl_803B8C60.s167, arg1);
+        GnkErrorf((char *) lbl_803B8C60.s167, arg1);
         arg0->f4 |= 0x40000000;
         return 0;
     }
@@ -1578,73 +1578,73 @@ s32 fn_800A51CC(Obj803EBFB0 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8009AE54(void *, Elem14 *);
-extern "C" M2C_UNK fn_8009AFF8(void *, void *);
-extern "C" M2C_UNK fn_803AC664(void *, ...);
-extern "C" void fn_800A5720(Obj803EBFB0 *, s32);
+extern "C" M2C_UNK ScrValue_Assign(void *, Elem14 *);
+extern "C" M2C_UNK ScrValue_ToString(void *, void *);
+extern "C" M2C_UNK IzString_Format(void *, ...);
+extern "C" void ScrProcess_ExecInstruction(ScrProcess *, s32);
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-extern "C" void fn_800A5274(Obj803EBFB0 *arg0, s32 arg1) {
+extern "C" void ScrProcess_Run(ScrProcess *arg0, s32 arg1) {
 extern char lbl_803EB334[];
-extern void *lbl_8056FC10;
-Obj803EBFB0 *str;
-Obj803EBFB0 *tmp;
-Obj803EBFB0 *child;
+extern void *gIzEmptyString;
+ScrProcess *str;
+ScrProcess *tmp;
+ScrProcess *child;
 void *text;
 loop:
 child=arg0->f654;
 if(child) {
-if(!(child->f4&0x08000000)) fn_800A5274(child,arg1+1);
+if(!(child->f4&0x08000000)) ScrProcess_Run(child,arg1+1);
 child=arg0->f654;
 if(child->f4&0x08000000) {
 s32 n=arg0->f20++;
-fn_8009AE54(&arg0->f24[n],(Elem14*)(&child->f63C));
+ScrValue_Assign(&arg0->f24[n],(Elem14*)(&child->f63C));
 if(arg0->f20>=64) {
-fn_8000ED4C(lbl_803EC038);
+GnkErrorf(lbl_803EC038);
 arg0->f20=0;
 }
 str=0;
-fn_8009AFF8(&tmp,&arg0->f654->f63C);
-fn_803AC664(&str,lbl_803B8C60.s184,tmp?&tmp->fC:lbl_8056FC10);
+ScrValue_ToString(&tmp,&arg0->f654->f63C);
+IzString_Format(&str,lbl_803B8C60.s184,tmp?&tmp->fC:gIzEmptyString);
 child=tmp;
-if(child && --child->f8==0) fn_8037D0E8(child,0);
-text=str?&str->fC:lbl_8056FC10;
-fn_800A40B4(fn_800A6B60(),(s32)text);
+if(child && --child->f8==0) IzFree(child,0);
+text=str?&str->fC:gIzEmptyString;
+ScrSystem_Log(ScrSystem_Get(),(s32)text);
 if(arg0->f654) {
 delete ((Obj803DFE00V *)arg0->f654);
 arg0->f654=0;
 }
 child=str;
-if(child && --child->f8==0) fn_8037D0E8(child,0);
+if(child && --child->f8==0) IzFree(child,0);
 }
 }
 if(!arg0->f654) {
-fn_800A5720(arg0,arg1);
+ScrProcess_ExecInstruction(arg0,arg1);
 if(arg0->f654) goto loop;
 }
 if(arg0->f4&0x08000000) {
 s32 n=arg0->f20;
 if(n==0) {
-fn_8000ED4C(lbl_803EB334);
+GnkErrorf(lbl_803EB334);
 arg0->f20=63;
 } else arg0->f20=n-1;
-fn_8009AE54(&arg0->f63C,(Elem14*)&arg0->f24[arg0->f20]);
+ScrValue_Assign(&arg0->f63C,(Elem14*)&arg0->f24[arg0->f20]);
 }
 }
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
 
-void fn_800A5464(Obj803EBFB0 *arg0,Obj803EBFB0 *arg1,u32 arg2,s32 arg3) {
-Obj803EC000 *fn_800A6B18(void);
-void fn_800A55D0(Obj803EBFB0 *,Obj803EBFBC *,s32);
-M2C_UNK fn_8009AE54(void *,Elem14 *);
-M2C_UNK fn_8000ED4C(char *,...);
+void ScrProcess_ReadFlag(ScrProcess *arg0,ScrProcess *arg1,u32 arg2,s32 arg3) {
+ScrFlag *ScrFlag_Get(void);
+void fn_800A55D0(ScrProcess *,ScrHandle *,s32);
+M2C_UNK ScrValue_Assign(void *,Elem14 *);
+M2C_UNK GnkErrorf(char *,...);
 if(arg2<=4U) goto normal;
 switch((s32)arg2) {
 normal:
-fn_800A3228(arg0,fn_800A6B18(),arg2,arg3); return;
+ScrFlag_Read(arg0,ScrFlag_Get(),arg2,arg3); return;
 case 5:
-if(arg3<0 || arg3>=fn_800A31C0(fn_800A6B18(),5)) {
-fn_8000ED4C((char *)lbl_803B8C60.s18B,arg3);
+if(arg3<0 || arg3>=ScrFlag_GetCount(ScrFlag_Get(),5)) {
+GnkErrorf((char *)lbl_803B8C60.s18B,arg3);
 arg0->f4=0;
 arg0->f0=0;
 arg0->f10=0; return;
@@ -1652,58 +1652,58 @@ arg0->f10=0; return;
 {
 Elem14 *p=arg1->f658+arg3;
 arg0->f4=0;
-fn_8009AE54(arg0,p);
+ScrValue_Assign(arg0,p);
 } return;
 case 6:
-if(arg3<0 || arg3>=fn_800A31C0(fn_800A6B18(),6)) {
-fn_8000ED4C((char *)lbl_803B8C60.s1A0,arg3);
+if(arg3<0 || arg3>=ScrFlag_GetCount(ScrFlag_Get(),6)) {
+GnkErrorf((char *)lbl_803B8C60.s1A0,arg3);
 arg0->f4=0;
 arg0->f0=0;
 arg0->f10=0; return;
 }
 fn_800A55D0(arg0,arg1->f650,arg3); return;
 default:
-fn_8000ED4C((char *)lbl_803B8C60.s19);
+GnkErrorf((char *)lbl_803B8C60.s19);
 arg0->f4=0;
 arg0->f0=0;
 arg0->f10=0; return;
 }
 }
 
-void fn_800A55D0(Obj803EBFB0 *arg0, Obj803EBFBC *arg1, s32 arg2) {
-    M2C_UNK fn_8009AE54(void *, Elem14 *);
+void fn_800A55D0(ScrProcess *arg0, ScrHandle *arg1, s32 arg2) {
+    M2C_UNK ScrValue_Assign(void *, Elem14 *);
     Elem14 *p = arg1->f3C + arg2;
     arg0->f4 = 0;
-    fn_8009AE54(arg0, p);
+    ScrValue_Assign(arg0, p);
 }
 
-void fn_800A55E8(Obj803EBFB0 *arg0,u32 arg1,s32 arg2,Elem14 *arg3) {
-Obj803EC000 *fn_800A6B18(void);
-M2C_UNK fn_8000ED4C(char *,...);
-M2C_UNK fn_8009AE54(void *,Elem14 *);
+void ScrProcess_WriteFlag(ScrProcess *arg0,u32 arg1,s32 arg2,Elem14 *arg3) {
+ScrFlag *ScrFlag_Get(void);
+M2C_UNK GnkErrorf(char *,...);
+M2C_UNK ScrValue_Assign(void *,Elem14 *);
 if(arg1 <= 4U) goto normal;
 switch((s32)arg1) {
 normal:
-fn_800A3304(fn_800A6B18(),arg1,arg2,arg3); return;
+ScrFlag_Write(ScrFlag_Get(),arg1,arg2,arg3); return;
 case 5:
-if(arg2<0 || arg2>=fn_800A31C0(fn_800A6B18(),5)) {
-fn_8000ED4C((char *)lbl_803B8C60.s18B,arg2); return;
+if(arg2<0 || arg2>=ScrFlag_GetCount(ScrFlag_Get(),5)) {
+GnkErrorf((char *)lbl_803B8C60.s18B,arg2); return;
 }
-fn_8009AE54(arg0->f658+arg2,arg3);
+ScrValue_Assign(arg0->f658+arg2,arg3);
 return;
 case 6:
-if(arg2<0 || arg2>=fn_800A31C0(fn_800A6B18(),6)) {
-fn_8000ED4C((char *)lbl_803B8C60.s1A0,arg2); return;
+if(arg2<0 || arg2>=ScrFlag_GetCount(ScrFlag_Get(),6)) {
+GnkErrorf((char *)lbl_803B8C60.s1A0,arg2); return;
 }
-fn_8009AE54(arg0->f650->f3C+arg2,arg3);
+ScrValue_Assign(arg0->f650->f3C+arg2,arg3);
 return;
-default: fn_8000ED4C((char *)lbl_803B8C60.s19); return;
+default: GnkErrorf((char *)lbl_803B8C60.s19); return;
 }
 }
 
 #pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_800A5720(Obj803EBFB0 *arg0, s32 arg1) {
-M2C_UNK fn_8009AE54(void *, Elem14 *);
+void ScrProcess_ExecInstruction(ScrProcess *arg0, s32 arg1) {
+M2C_UNK ScrValue_Assign(void *, Elem14 *);
 #pragma cplusplus on
     u16 code;
     s32 stop, value;
@@ -1716,9 +1716,9 @@ again:
             code=fn_80098F94(&arg0->f628);
             value=0;
             if(code & 0x8000) { value=code & 0xFFF; code &= 0xF000; }
-            p=(ScriptCommand5720*)fn_8009D604(fn_800A6B60()->f34,code,arg0,1);
+            p=(ScriptCommand5720*)ScrInst_FindInstruction(ScrSystem_Get()->f34,code,arg0,1);
             arg0->f1C= (s32)(p);
-            if(!p) { fn_8000ED4C((char *)lbl_803B8C60.s1B7,code); goto again; }
+            if(!p) { GnkErrorf((char *)lbl_803B8C60.s1B7,code); goto again; }
             p->f298=value;
             if(arg0->f650->f38<=0)
                 ((ScriptCommand5720*)arg0->f1C)->start(arg1,0);
@@ -1734,8 +1734,8 @@ again:
                     if(arg0->f650->f38<=0) p->record();
                     p=((ScriptCommand5720*)arg0->f1C);
                     if(!(p->f2BC&0x8000)) {
-                        fn_8009AE54(&arg0->f24[arg0->f20++],&p->f29C);
-                        if(arg0->f20>=0x40) { fn_8000ED4C(lbl_803EC038); arg0->f20=0; }
+                        ScrValue_Assign(&arg0->f24[arg0->f20++],&p->f29C);
+                        if(arg0->f20>=0x40) { GnkErrorf(lbl_803EC038); arg0->f20=0; }
                     }
                 }
                 p=((ScriptCommand5720*)arg0->f1C);
@@ -1751,26 +1751,26 @@ again:
 }
 
 #pragma cplusplus on
-extern "C" void *fn_800A5950(Obj803EBFB0 *arg0,s32 arg1) {
-void *fn_8000D760(s32);
-void *fn_800A4924(Obj803EBFB0 *,s32,s32,s32);
-M2C_UNK fn_8000ED4C(char *,...);
-Obj803EC000 *fn_800A6B18(void);
-Obj803EBFB0 *p;
+extern "C" void *fn_800A5950(ScrProcess *arg0,s32 arg1) {
+void *GnkNew(s32);
+void *ScrProcess_ctor(ScrProcess *,s32,s32,s32);
+M2C_UNK GnkErrorf(char *,...);
+ScrFlag *ScrFlag_Get(void);
+ScrProcess *p;
 s32 count,i;
 struct {s32 unk0; void *unk4; s32 pad8[2]; s32 unk10;} entry;
-p=(Obj803EBFB0 *)fn_8000D760(0x6A8);
-if(p) p=(Obj803EBFB0 *)fn_800A4924(p,arg0->f14,arg1,((s32)arg0->f650));
-if(!p) {fn_8000ED4C((char *)lbl_803B8C60.s5D); arg0->f4|=0x40000000; return NULL;}
+p=(ScrProcess *)GnkNew(0x6A8);
+if(p) p=(ScrProcess *)ScrProcess_ctor(p,arg0->f14,arg1,((s32)arg0->f650));
+if(!p) {GnkErrorf((char *)lbl_803B8C60.s5D); arg0->f4|=0x40000000; return NULL;}
 if(p->f4&0x40000000) {if(p) delete (Obj803DFE00V *)p; return NULL;}
-count=fn_800A31C0(fn_800A6B18(),5);
+count=ScrFlag_GetCount(ScrFlag_Get(),5);
 i=0;
 if(count>0) {
 while(i<count) {
 entry.unk4=NULL;
 entry.unk0=0;
 entry.unk10=0;
-fn_800A55E8(p,5,i,(Elem14 *)&entry);
+ScrProcess_WriteFlag(p,5,i,(Elem14 *)&entry);
 fn_800A3FE8_release(&entry.unk4);
 i++;
 }}
@@ -1780,11 +1780,11 @@ return p;
 #pragma cplusplus reset
 
 void *fn_800A5A90(S800A5A90 *arg0, s32 arg1) {
-    Obj803EBFC8 *mgr;
+    ScrSystem *mgr;
     T_fn_800A5A90_temp_r3 *temp_r3;
 
-    mgr = fn_800A6B60();
-    temp_r3 = fn_800A414C(mgr, arg0->f14);
+    mgr = ScrSystem_Get();
+    temp_r3 = ScrSystem_GetBinaryData(mgr, arg0->f14);
     if (temp_r3 == NULL) {
         return NULL;
     }
@@ -1794,47 +1794,47 @@ void *fn_800A5A90(S800A5A90 *arg0, s32 arg1) {
     return (arg1 * 0x10) + (((u8 *)temp_r3) + temp_r3->f10);
 }
 
-void *fn_800A5B0C(Obj803EBFB0 *arg0) {
-    Obj803EBFC8 *mgr;
+void *fn_800A5B0C(ScrProcess *arg0) {
+    ScrSystem *mgr;
 
-    mgr = fn_800A6B60();
-    return fn_800A414C(mgr, arg0->f14);
+    mgr = ScrSystem_Get();
+    return ScrSystem_GetBinaryData(mgr, arg0->f14);
 }
 
-void *fn_800A5B40(Obj803EBFBC *arg0,s32 arg1,s32 arg2,void *arg3) {
-void *fn_8000D760(s32);
-s32 fn_8000D7B8(s32);
+void *ScrHandle_ctor(ScrHandle *arg0,s32 arg1,s32 arg2,void *arg3) {
+void *GnkNew(s32);
+s32 GnkNewArray(s32);
 void *__construct_new_array(s32,s32,s32,s32,s32);
-void *fn_800A4924(Obj803EBFB0 *,s32,s32,s32);
-Obj803EC000 *fn_800A6B18(void);
+void *ScrProcess_ctor(ScrProcess *,s32,s32,s32);
+ScrFlag *ScrFlag_Get(void);
 M2C_UNK fn_800735AC();
 M2C_UNK fn_80007508();
-M2C_UNK fn_8000ED4C(char *,...);
+M2C_UNK GnkErrorf(char *,...);
 
 s32 count;
-Obj803EBFB0 *p;
+ScrProcess *p;
 arg0->f4=0;
 arg0->f0=0x45534142;
 arg0->f8=0;
 arg0->fC=0;
-arg0->f10=lbl_803EBFBC;
+arg0->f10=ScrHandle_vtbl;
 arg0->f24=0;
 arg0->f20=0;
 arg0->f30=0;
-arg0->f14=fn_800A40E0(fn_800A6B60());
+arg0->f14=fn_800A40E0(ScrSystem_Get());
 arg0->f18=0;
 arg0->f44=0;
 arg0->f1C=0;
 arg0->f34=0;
 arg0->f38=0;
 arg0->f40=arg3;
-count=fn_800A31C0(fn_800A6B18(),6);
-arg0->f3C=__construct_new_array(fn_8000D7B8(count*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,count);
-p=fn_8000D760(0x6A8);
-if(p) p=fn_800A4924(p,arg1,arg2,(s32)arg0);
+count=ScrFlag_GetCount(ScrFlag_Get(),6);
+arg0->f3C=__construct_new_array(GnkNewArray(count*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,count);
+p=GnkNew(0x6A8);
+if(p) p=ScrProcess_ctor(p,arg1,arg2,(s32)arg0);
 arg0->f18=p;
 if(p->f4&0x40000000) {
-fn_8000ED4C((char *)lbl_803B8C60.s1D6);
+GnkErrorf((char *)lbl_803B8C60.s1D6);
 p=arg0->f18;
 if(p) {
 #pragma cplusplus on
@@ -1851,71 +1851,71 @@ return arg0;
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void *fn_800A5C9C(Obj803EBFBC *arg0,ScriptValue *arg1){
- u64 fn_803ADAB8(void*,const char*);u64 fn_803AD6E0(void*,s32,s32);u64 fn_803AD888(void*,s32);s32 fn_803AD36C(void*);
- Obj803EC000 *fn_800A6B18(void);s32 fn_800A31C0(Obj803EC000 *,s32);s32 fn_8000D7B8(s32);void *fn_8000D760(s32);
+void *ScrHandle_ctor2(ScrHandle *arg0,ScriptValue *arg1){
+ u64 IzHslNode_GetAttr(void*,const char*);u64 IzHslNode_GetChildNamed(void*,s32,s32);u64 IzHslNode_GetNextNamed(void*,s32);s32 IzHslNode_GetKind(void*);
+ ScrFlag *ScrFlag_Get(void);s32 ScrFlag_GetCount(ScrFlag *,s32);s32 GnkNewArray(s32);void *GnkNew(s32);
  void *__construct_new_array(s32,s32,s32,s32,s32);
- void fn_8009B50C(void*,void*);void *fn_800A4B0C(Obj803EBFB0 *,ScriptValue *,Obj803EBFBC *);
- M2C_UNK fn_800A9274(void*,s32*,s32,s32);M2C_UNK fn_8009BBE4(void*);void fn_800A9750(void*);
- s32 fn_8009C12C(void*,void*);void fn_8009B748(void*,void*,s32,s32);M2C_UNK fn_8009AE54(void*,Elem14*);
+ void fn_8009B50C(void*,void*);void *ScrProcess_ctor2(ScrProcess *,ScriptValue *,ScrHandle *);
+ M2C_UNK CipherStore_Setup(void*,s32*,s32,s32);M2C_UNK fn_8009BBE4(void*);void CipherStore_Release(void*);
+ s32 ScrFlag_LoadSave(void*,void*);void fn_8009B748(void*,void*,s32,s32);M2C_UNK ScrValue_Assign(void*,Elem14*);
 
  Elem14 entry;
  s32 collection[4];
  ScriptValue value,it;
  s32 range[2];
  ScriptValue t50,t48,t40,t38,t30,t28,t20,t18,t10,t8;
- s32 count,i,offset,firstCount; void *cleanup,*node; Obj803EBFB0 *previous;
+ s32 count,i,offset,firstCount; void *cleanup,*node; ScrProcess *previous;
  arg0->f0=0x45534142;arg0->f4=0;arg0->f8=0;arg0->fC=0;
- arg0->f10=lbl_803EBFBC;arg0->f24=0;arg0->f20=0;arg0->f30=0;
- t50.value=fn_803ADAB8(arg1,lbl_803B8C60.s1F0);arg0->f14=t50.words[1];
- t48.value=fn_803ADAB8(arg1,lbl_803B8C60.s1FA);arg0->f1C=t48.words[1];
- t40.value=fn_803ADAB8(arg1,lbl_803B8C60.s205);arg0->f38=t40.words[1];
- t38.value=fn_803ADAB8(arg1,lbl_803B8C60.s20C);arg0->f4|=(u16)t38.words[1];
- firstCount=fn_800A31C0(fn_800A6B18(),6);
- arg0->f3C=__construct_new_array(fn_8000D7B8(firstCount*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,firstCount);
+ arg0->f10=ScrHandle_vtbl;arg0->f24=0;arg0->f20=0;arg0->f30=0;
+ t50.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s1F0);arg0->f14=t50.words[1];
+ t48.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s1FA);arg0->f1C=t48.words[1];
+ t40.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s205);arg0->f38=t40.words[1];
+ t38.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s20C);arg0->f4|=(u16)t38.words[1];
+ firstCount=ScrFlag_GetCount(ScrFlag_Get(),6);
+ arg0->f3C=__construct_new_array(GnkNewArray(firstCount*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,firstCount);
  arg0->f18=0;arg0->f44=0;arg0->f34=0;arg0->f40=0;
- t30.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60.s13E),0);value.words[0]=t30.words[0];value.words[1]=t30.words[1];
+ t30.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s13E),0);value.words[0]=t30.words[0];value.words[1]=t30.words[1];
  t28.words[0]=value.words[0];t28.words[1]=value.words[1];fn_8009B50C(&arg0->f20,&t28);
- t20.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60.s213),0);it.words[0]=t20.words[0];it.words[1]=t20.words[1];
+ t20.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s213),0);it.words[0]=t20.words[0];it.words[1]=t20.words[1];
  previous=0;
- while(fn_803AD36C(&it)!=0xc0){
- node=fn_8000D760(0x6a8);
- if(node){t18.words[0]=it.words[0];t18.words[1]=it.words[1];node=fn_800A4B0C(node,&t18,arg0);}
+ while(IzHslNode_GetKind(&it)!=0xc0){
+ node=GnkNew(0x6a8);
+ if(node){t18.words[0]=it.words[0];t18.words[1]=it.words[1];node=ScrProcess_ctor2(node,&t18,arg0);}
  if(previous==0)arg0->f18=node;else previous->f654=node;
- previous=node;t10.value=fn_803AD888(&it,(s32)(lbl_803B8C60.s213));it.words[0]=t10.words[0];it.words[1]=t10.words[1];
+ previous=node;t10.value=IzHslNode_GetNextNamed(&it,(s32)(lbl_803B8C60.s213));it.words[0]=t10.words[0];it.words[1]=t10.words[1];
  }
- count=fn_800A31C0(fn_800A6B18(),6);range[0]=(*lbl_80571C90);range[1]=count;
+ count=ScrFlag_GetCount(ScrFlag_Get(),6);range[0]=(*lbl_80571C90);range[1]=count;
  collection[0]=0;collection[2]=0;collection[1]=0;collection[3]=0;
- fn_800A9274(collection,range,1,0);fn_8009BBE4(collection);
- t8.value=fn_803ADAB8(arg1,lbl_803B8C60.s160);
- fn_8009C12C(collection,fn_800A490C(fn_800A6B60(),t8.words[1]));
+ CipherStore_Setup(collection,range,1,0);fn_8009BBE4(collection);
+ t8.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s160);
+ ScrFlag_LoadSave(collection,fn_800A490C(ScrSystem_Get(),t8.words[1]));
  i=0;
  if(count>0){
  offset=0;
  for(;i<count;offset+=20,i++){
- fn_8009B748(&entry,collection,6,i);fn_8009AE54(((u8*)arg0->f3C)+offset,&entry);
+ fn_8009B748(&entry,collection,6,i);ScrValue_Assign(((u8*)arg0->f3C)+offset,&entry);
  ReleaseEntryA5C9C((void**)(entry.pad+4));
  }
  }
- cleanup=collection; fn_800A9750(cleanup); fn_8009BBE4(cleanup); if(cleanup) fn_800A9750(cleanup);
+ cleanup=collection; CipherStore_Release(cleanup); fn_8009BBE4(cleanup); if(cleanup) CipherStore_Release(cleanup);
  arg0->f4|=0x20000000;return arg0;
 }
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void *fn_800A5FB4(Obj803EBFBC *arg0, s32 arg1) {
+extern "C" void *ScrHandle_dtor(ScrHandle *arg0, s32 arg1) {
 
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
     M2C_UNK __destroy_new_array(void *, void *);
     M2C_UNK fn_80007508();
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     Sub20 *sub;
     struct VAt10 *temp_r0;
     T_ReleaseEntryA5C9C_ptr *ptr;
 
     if (arg0 != NULL) {
         temp_r0 = (VAt10 *)arg0->f18;
-        arg0->f10 = lbl_803EBFBC;
+        arg0->f10 = ScrHandle_vtbl;
         if (temp_r0 != NULL) {
             if (temp_r0 != NULL) temp_r0->v01(1);
             arg0->f18 = 0;
@@ -1928,27 +1928,27 @@ extern "C" void *fn_800A5FB4(Obj803EBFBC *arg0, s32 arg1) {
         if (sub != NULL) {
             if (&sub->unk4 != NULL && (ptr = sub->unk4) != NULL) {
                 if (--ptr->f8 == 0) {
-                    fn_8037D0E8(ptr, 0);
+                    IzFree(ptr, 0);
                 }
             }
         }
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 #pragma cplusplus reset
-void fn_800A60B4(Obj803EBFBC *arg0) {
-    void fn_800A5274(Obj803EBFB0 *, s32);
-    M2C_UNK fn_8009AE54(void *, Elem14 *);
+void fn_800A60B4(ScrHandle *arg0) {
+    void ScrProcess_Run(ScrProcess *, s32);
+    M2C_UNK ScrValue_Assign(void *, Elem14 *);
     s32 flags;
-    Obj803EBFB0 *temp;
-    Obj803EBFB0 *temp2;
+    ScrProcess *temp;
+    ScrProcess *temp2;
 
     flags = ((s32)arg0->f4);
     if (flags & 0x1000) {
@@ -1958,22 +1958,22 @@ void fn_800A60B4(Obj803EBFBC *arg0) {
         }
         temp = arg0->f18;
         if (temp != NULL && !(((s32)temp->f4) & 0x08000000)) {
-            fn_800A5274(temp, 0);
+            ScrProcess_Run(temp, 0);
         }
         temp = arg0->f18;
         if (temp == NULL || (((s32)temp->f4) & 0x08000000)) {
             arg0->f4 |= 0x08000000;
             temp2 = arg0->f18;
             if (temp2 != NULL) {
-                fn_8009AE54(&arg0->f20, (Elem14 *)&temp2->f63C);
+                ScrValue_Assign(&arg0->f20, (Elem14 *)&temp2->f63C);
             }
         }
     }
 }
 
-void *fn_800A6164(Obj803EBFBC *arg0) {
-    Obj803EBFB0 *next;
-    Obj803EBFB0 *node;
+void *ScrHandle_GetCurrentProcess(ScrHandle *arg0) {
+    ScrProcess *next;
+    ScrProcess *node;
 
     node = arg0->f18;
     if (node != NULL) {
@@ -1983,20 +1983,20 @@ void *fn_800A6164(Obj803EBFBC *arg0) {
     return node;
 }
 
-void fn_800A6188(Obj803EBFBC *arg0, Obj80439F90 *arg1) {
+void ScrProcess_Save(ScrHandle *arg0, IzHslElement *arg1) {
 typedef struct { void *str; s32 value; s32 flags; } Val;
 typedef struct { s32 pad; u32 hi:16; u32 lo:16; } Hdr;
-void *fn_803AF448(void *);
-void fn_803AF53C(void *, s32, void *);
+void *IzHslElement_AddChild(void *);
+void IzHslElement_SetAttr(void *, s32, void *);
 void fn_8009B1B0(void *, void *, const char *);
-void fn_800A653C(Obj803EBFB0 *, S803AF53C *);
-Obj803EC000 *fn_800A6B18(void);
-Obj803EBFC8 *fn_800A6B60(void);
+void ScrHandle_Save(ScrProcess *, S803AF53C *);
+ScrFlag *ScrFlag_Get(void);
+ScrSystem *ScrSystem_Get(void);
 s32 strlen(s32);
-void *fn_803ACD98(void *, char *, s32, s32);
-M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
+void *IzStringRep_Create(void *, char *, s32, s32);
+M2C_UNK CipherStore_Setup(void *, s32 *, s32, s32);
 M2C_UNK fn_8009BBE4(void *);
-void fn_800A9750(void *);
+void CipherStore_Release(void *);
 void fn_8009B8D8(void *, s32, s32, void *);
 s32 fn_8009BDB0(void *, s32, s32);
 s32 fn_8009BE50(void *, s32 *, s32, void *, u32);
@@ -2006,7 +2006,7 @@ S803AF53C *ev;
 u8 *cleanup;
 s8 *name;
 s32 offset;
-Obj803EBFB0 *p;
+ScrProcess *p;
 s32 i;
 S803AF2B4_f8 *str;
 s32 len;
@@ -2016,80 +2016,80 @@ Val t1f0,t1fa,t205,t20c,t160;
 s32 range[2];
 T_fn_800A3568_p *buf;
 T_ReleaseEntryA5C9C_ptr *ref;
-ev=(S803AF53C *)fn_803AF448(arg1);
+ev=(S803AF53C *)IzHslElement_AddChild(arg1);
 ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60.sE8);
 str=ev->f8;
-if(str && --str->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev->f8,(char*)name,len,0);
 ev->f8=str;
 } else ev->f8=NULL;
 t1f0.value=arg0->f14; t1f0.str=NULL; t1f0.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s1F0),&t1f0);
-if((u32)&t1f0.str != 0) { ref=t1f0.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s1F0),&t1f0);
+if((u32)&t1f0.str != 0) { ref=t1f0.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t1fa.value=arg0->f1C; t1fa.str=NULL; t1fa.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s1FA),&t1fa);
-if((u32)&t1fa.str != 0) { ref=t1fa.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s1FA),&t1fa);
+if((u32)&t1fa.str != 0) { ref=t1fa.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t205.value=arg0->f38; t205.str=NULL; t205.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s205),&t205);
-if((u32)&t205.str != 0) { ref=t205.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s205),&t205);
+if((u32)&t205.str != 0) { ref=t205.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 {
 Hdr *vHdr = (Hdr *)arg0;
 idx=vHdr->lo;
 }
 t20c.str=NULL; t20c.value=idx; t20c.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s20C),&t20c);
-if((u32)&t20c.str != 0) { ref=t20c.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s20C),&t20c);
+if((u32)&t20c.str != 0) { ref=t20c.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 fn_8009B1B0(&arg0->f20,ev,lbl_803B8C60.s13E);
-for(p=arg0->f18;p;p=p->f654) fn_800A653C(p,ev);
-count=fn_800A31C0(fn_800A6B18(),6);
+for(p=arg0->f18;p;p=p->f654) ScrHandle_Save(p,ev);
+count=ScrFlag_GetCount(ScrFlag_Get(),6);
 range[0]=(*lbl_80571C98); range[1]=count;
 collection[0]=0; collection[2]=0; collection[1]=0; collection[3]=0;
-fn_800A9274(collection,range,1,0);
+CipherStore_Setup(collection,range,1,0);
 fn_8009BBE4(collection);
 i=0; offset=0;
 for(;i<count;offset+=20,i++) fn_8009B8D8(collection,6,i,(u8 *)arg0->f3C+offset);
 n=fn_8009BDB0(collection,(s32)&lbl_80571CA0,1);
 buf=(T_fn_800A3568_p *)__alloca(n);
 fn_8009BE50(collection,(s32*)&lbl_80571CA0,1,buf,n);
-idx=fn_800A4858(fn_800A6B60(),buf);
+idx=fn_800A4858(ScrSystem_Get(),buf);
 t160.value=idx; t160.str=NULL; t160.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s160),&t160);
-if((u32)&t160.str != 0) { ref=t160.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s160),&t160);
+if((u32)&t160.str != 0) { ref=t160.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 cleanup=(u8*)collection;
-fn_800A9750(cleanup); fn_8009BBE4(cleanup); if(cleanup) fn_800A9750(cleanup);
+CipherStore_Release(cleanup); fn_8009BBE4(cleanup); if(cleanup) CipherStore_Release(cleanup);
 }
 
-void fn_800A653C(Obj803EBFB0 *arg0, S803AF53C *arg1) {
+void ScrHandle_Save(ScrProcess *arg0, S803AF53C *arg1) {
 typedef struct { void *str; s32 value; s32 flags; } Val;
-void *fn_803AF448(void *);
-void fn_803AF53C(void *, s32, void *);
+void *IzHslElement_AddChild(void *);
+void IzHslElement_SetAttr(void *, s32, void *);
 void fn_8009B1B0(void *, void *, const char *);
-void fn_8009CC28(void *, void *);
-Obj803EC000 *fn_800A6B18(void);
-Obj803EBFC8 *fn_800A6B60(void);
+void ScrInst_Save(void *, void *);
+ScrFlag *ScrFlag_Get(void);
+ScrSystem *ScrSystem_Get(void);
 s32 strlen(s32);
-void *fn_803ACD98(void *, char *, s32, s32);
-M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
+void *IzStringRep_Create(void *, char *, s32, s32);
+M2C_UNK CipherStore_Setup(void *, s32 *, s32, s32);
 M2C_UNK fn_8009BBE4(void *);
-void fn_800A9750(void *);
+void CipherStore_Release(void *);
 void fn_8009B8D8(void *, s32, s32, void *);
 s32 fn_8009BDB0(void *, s32, s32);
 s32 fn_8009BE50(void *, s32 *, s32, void *, u32);
-s32 fn_800A31C0(Obj803EC000 *,s32);
-s32 fn_800A4858(Obj803EBFC8 *,T_fn_800A3568_p *);
-void fn_8037D0E8(void*,s32);
+s32 ScrFlag_GetCount(ScrFlag *,s32);
+s32 fn_800A4858(ScrSystem *,T_fn_800A3568_p *);
+void IzFree(void*,s32);
 extern const Str803B8C60 lbl_803B8C60;
 
 S803AF53C *ev;
 u8 *cleanup;
 s8 *name;
 s32 offset;
-Obj803EBFB0 *cursor; S803AF53C *ev3; S803AF53C *node; Obj80439F90 *ev2;
+ScrProcess *cursor; S803AF53C *ev3; S803AF53C *node; IzHslElement *ev2;
 s32 i;
 S803AF2B4_f8 *str;
 s32 len;
@@ -2100,130 +2100,130 @@ s32 range[2];
 T_fn_800A3568_p *buf;
 S8009CC28 *ref;
 s32 j;
-ev=(S803AF53C *)fn_803AF448(arg1);
+ev=(S803AF53C *)IzHslElement_AddChild(arg1);
 ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60.s213);
 str=ev->f8;
-if(str && --str->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev->f8,(char*)name,len,0);
 ev->f8=str;
 } else ev->f8=NULL;
 t14.value=arg0->f14; t14.str=NULL; t14.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s11E),&t14);
-if((u32)&t14.str != 0) { ref=t14.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s11E),&t14);
+if((u32)&t14.str != 0) { ref=t14.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t18.value=((s32)arg0->f18); t18.str=NULL; t18.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s127),&t18);
-if((u32)&t18.str != 0) { ref=t18.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s127),&t18);
+if((u32)&t18.str != 0) { ref=t18.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t660.value=arg0->f660; t660.str=NULL; t660.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s130),&t660);
-if((u32)&t660.str != 0) { ref=t660.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s130),&t660);
+if((u32)&t660.str != 0) { ref=t660.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 t628.value=((s32)arg0->f628); t628.str=NULL; t628.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s137),&t628);
-if((u32)&t628.str != 0) { ref=t628.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s137),&t628);
+if((u32)&t628.str != 0) { ref=t628.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 fn_8009B1B0((void*)(&arg0->f63C),ev,lbl_803B8C60.s13E);
 if(arg0->f524>0) {
-ev2=(Obj80439F90 *)fn_803AF448(ev);
+ev2=(IzHslElement *)IzHslElement_AddChild(ev);
 ev2->f4=1;
 ev2->f10=2;
 name=(s8*)(lbl_803B8C60.s14E);
 str=(S803AF2B4_f8 *)ev2->f8;
-if(str && --str->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev2->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev2->f8,(char*)name,len,0);
 ev2->f8= (u32)(str);
 } else ev2->f8= 0;
-for(i=0,cursor=arg0;i<arg0->f524;cursor = (Obj803EBFB0 *)&cursor->f4,i++) {
-node=(S803AF53C *)fn_803AF448(ev2);
+for(i=0,cursor=arg0;i<arg0->f524;cursor = (ScrProcess *)&cursor->f4,i++) {
+node=(S803AF53C *)IzHslElement_AddChild(ev2);
 v=cursor->f528;
 node->f4=0;
 node->f10=0;
 node->fC=v;
 str=node->f8;
-if(str && --str->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) IzFree(str,0);
 node->f8=NULL;
 }
 }
 if(arg0->f20>0) {
-ev3=(S803AF53C *)fn_803AF448(ev);
+ev3=(S803AF53C *)IzHslElement_AddChild(ev);
 ev3->f4=1;
 ev3->f10=2;
 name=(s8*)(lbl_803B8C60.s145);
 str=ev3->f8;
-if(str && --str->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) IzFree(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev3->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev3->f8,(char*)name,len,0);
 ev3->f8=str;
 } else ev3->f8=NULL;
 for(i=0;i<arg0->f20;i++) fn_8009B1B0((void*)((u8 *)&arg0->f24+i*0x14),ev3,lbl_803B8C60.s21D);
 }
 ref=((void*)arg0->f1C);
-if(ref) fn_8009CC28(ref,ev);
-n=fn_800A31C0(fn_800A6B18(),5);
+if(ref) ScrInst_Save(ref,ev);
+n=ScrFlag_GetCount(ScrFlag_Get(),5);
 range[0]=(*lbl_80571CA8); range[1]=n;
 collection[0]=0; collection[2]=0; collection[1]=0; collection[3]=0;
-fn_800A9274(collection,range,1,0);
+CipherStore_Setup(collection,range,1,0);
 fn_8009BBE4(collection);
 j=0; offset=0;
 for(;j<n;offset+=20,j++) fn_8009B8D8(collection,5,j,((u8*)arg0->f658)+offset);
 m=fn_8009BDB0(collection,(s32)&lbl_80571CB0,1);
 buf=(T_fn_800A3568_p *)__alloca(m);
 fn_8009BE50(collection,(s32*)&lbl_80571CB0,1,buf,m);
-idx=fn_800A4858(fn_800A6B60(),buf);
+idx=fn_800A4858(ScrSystem_Get(),buf);
 t160.value=idx; t160.str=NULL; t160.flags=0;
-fn_803AF53C(ev,(s32)(lbl_803B8C60.s160),&t160);
-if((u32)&t160.str != 0) { ref=t160.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
+IzHslElement_SetAttr(ev,(s32)(lbl_803B8C60.s160),&t160);
+if((u32)&t160.str != 0) { ref=t160.str; if(ref && --ref->f8==0) IzFree(ref,0); }
 cleanup=(u8*)collection;
-fn_800A9750(cleanup); fn_8009BBE4(cleanup); if(cleanup) fn_800A9750(cleanup);
+CipherStore_Release(cleanup); fn_8009BBE4(cleanup); if(cleanup) CipherStore_Release(cleanup);
 }
 
-void fn_800A6AD8(s32 arg0) {
-    void *fn_8001787C(s32);
-    void *fn_800A2FC0(Obj803EC000 *, s32);
+void ScrFlag_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    void *ScrFlag_ctor(ScrFlag *, s32);
     void *temp_r3;
 
-    temp_r3 = fn_8001787C(0x68);
+    temp_r3 = GnkTask_New(0x68);
     if (temp_r3 != NULL) {
-        fn_800A2FC0(temp_r3, arg0);
+        ScrFlag_ctor(temp_r3, arg0);
     }
 }
 
-Obj803EC000 *fn_800A6B18(void) {
-    extern Obj803EC000 *lbl_8056FE3C;
-    return lbl_8056FE3C;
+ScrFlag *ScrFlag_Get(void) {
+    extern ScrFlag *gScrFlag;
+    return gScrFlag;
 }
 
-void fn_800A6B20(s32 arg0) {
-    void *fn_8001787C(s32);
-    M2C_UNK fn_800A38B8(Obj803EBFC8 *, s32);
+void ScrSystem_Create(s32 arg0) {
+    void *GnkTask_New(s32);
+    M2C_UNK ScrSystem_ctor(ScrSystem *, s32);
     void *temp_r3;
 
-    temp_r3 = fn_8001787C(0x60);
+    temp_r3 = GnkTask_New(0x60);
     if (temp_r3 != 0) {
-        fn_800A38B8(temp_r3, arg0);
+        ScrSystem_ctor(temp_r3, arg0);
     }
 }
 
-Obj803EBFC8 *fn_800A6B60(void) {
-    extern Obj803EBFC8 *lbl_8056FE38;
-    return lbl_8056FE38;
+ScrSystem *ScrSystem_Get(void) {
+    extern ScrSystem *gScrSystem;
+    return gScrSystem;
 }
 
-void fn_800A6B68(Obj803EBFB0 *arg0, s32 arg1, s32 arg2) {
-    Obj803EC000 *fn_800A6B18(void);
-    M2C_UNK fn_800A3228();
-    Obj803EC000 *temp;
+void ScrReadFlag(ScrProcess *arg0, s32 arg1, s32 arg2) {
+    ScrFlag *ScrFlag_Get(void);
+    M2C_UNK ScrFlag_Read();
+    ScrFlag *temp;
 
-    temp = fn_800A6B18();
+    temp = ScrFlag_Get();
     if (temp != 0) {
-        fn_800A3228(arg0, temp, arg1, arg2);
+        ScrFlag_Read(arg0, temp, arg1, arg2);
         return;
     }
     arg0->f4 = 0;
@@ -2231,23 +2231,23 @@ void fn_800A6B68(Obj803EBFB0 *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = 0;
 }
 
-void fn_800A6BDC(s32 arg0, s32 arg1, void *arg2) {
-    Obj803EC000 *fn_800A6B18(void);
-    void fn_800A3304(Obj803EC000 *, s32, s32, void *);
-    Obj803EC000 *temp_r3;
+void ScrWriteFlag(s32 arg0, s32 arg1, void *arg2) {
+    ScrFlag *ScrFlag_Get(void);
+    void ScrFlag_Write(ScrFlag *, s32, s32, void *);
+    ScrFlag *temp_r3;
 
-    temp_r3 = fn_800A6B18();
+    temp_r3 = ScrFlag_Get();
     if (temp_r3 != 0) {
-        fn_800A3304(temp_r3, arg0, arg1, arg2);
+        ScrFlag_Write(temp_r3, arg0, arg1, arg2);
     }
 }
 
 M2C_UNK fn_800A6C38(Obj803EC088 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK GnkTask_ctor2(void *, s32);
 
     extern Obj803EC088 *lbl_8056FE40;
 
-    fn_800177E8(arg0, arg1);
+    GnkTask_ctor2(arg0, arg1);
     arg0->f10 = lbl_803EC088;
     if (lbl_8056FE40 == NULL) {
         lbl_8056FE40 = arg0;
@@ -2281,9 +2281,9 @@ void *fn_800A6CB0(Obj803EC088 *arg0, s32 arg1) {
         if (arg0->f44 != NULL) {
             fn_800A806C((s32) arg0, arg0->f44);
         }
-        fn_80017824(arg0, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884(arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
@@ -2358,8 +2358,8 @@ M2C_UNK fn_800A806C(s32,Obj803EC050 *);
 M2C_UNK fn_800A8084(s32,Obj803EC050 *,s32);
 void *fn_800A812C(Obj803EC088 *,Obj803EC050*);
 s32 fn_800A7DD4(Obj803EC088 *,u32,T_fn_800A8570_p *,u32,T_fn_800A7038_dst *);
-void *fn_8000D760(s32);void *fn_800B3900(void*,s32,s32,s32);
-M2C_UNK fn_8037EDD0(void*,void*,s32);
+void *GnkNew(s32);void *fn_800B3900(void*,s32,s32,s32);
+M2C_UNK IzMemCopy(void*,void*,s32);
 u32 hdr[0x46];s32 part;T_fn_800A8570_p *tail;
     u8 *base;
     u8 *src;
@@ -2388,7 +2388,7 @@ if(base+0x118>buffer+arg0->f38)base=buffer;
 }
 dst=(T_fn_800A7038_dst *)(((u32)base+15)&~15);
 hdr[4]=((u32)arg1->f34);hdr[5]=((u32)arg1->f38);hdr[0]=0;
-fn_8037EDD0(hdr+6,((T800A6D68_cur *)arg1)->f3C,0x100);
+IzMemCopy(hdr+6,((T800A6D68_cur *)arg1)->f3C,0x100);
 n=arg1->f14C;base=((u8*)arg0->f34);
 overflow=(((u8 *)dst)+n+0x118)-(base+arg0->f38);
 if(overflow<=0){hdr[1]=n;hdr[2]=0;hdr[3]=0;}
@@ -2403,13 +2403,13 @@ else arg0->f3C=0;
 node=(T_fn_800A8570_p *)arg0->f3C;
 if(!node)arg0->f3C=((u8 *)dst);
 else{while((next=node->f0)!=0)node = (T_fn_800A8570_p *)((u8 *)node + next);node->f0=((u8 *)dst)-(u8 *)node;}
-fn_8037EDD0(dst,hdr,0x118);
-p=(Obj803EC3E8 *)fn_8000D760(0x2C);
+IzMemCopy(dst,hdr,0x118);
+p=(Obj803EC3E8 *)GnkNew(0x2C);
 if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+0x118),arg1->f148,dst->f4);
 arg1->f150=p;
 part=dst->f8;
 if(part){src=((u8 *)dst)+dst->fC;offset=arg1->f148+dst->f4;
-p=(Obj803EC3E8 *)fn_8000D760(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)src,offset,part);arg1->f154=p;}
+p=(Obj803EC3E8 *)GnkNew(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)src,offset,part);arg1->f154=p;}
 arg1->f140++;return;
 state2:
 p=arg1->f150;
@@ -2429,13 +2429,13 @@ arg1->f154=0;}
 #pragma cplusplus reset
 
 void *fn_800A736C(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D95C(void *, s32);
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkBatch_dtor(void *, s32);
+    M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_8000D95C(arg0, 0);
+        GnkBatch_dtor(arg0, 0);
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -2450,8 +2450,8 @@ M2C_UNK fn_800A806C(s32,Obj803EC050 *);
 M2C_UNK fn_800A8084(s32,Obj803EC050 *,s32);
 void *fn_800A812C(Obj803EC088 *,Obj803EC050*);
 s32 fn_800A7DD4(Obj803EC088 *,u32,T_fn_800A8570_p *,u32,T_fn_800A7038_dst *);
-void *fn_8000D760(s32);void *fn_800B3900(void*,s32,s32,s32);
-M2C_UNK fn_8037EDD0(void*,void*,s32);
+void *GnkNew(s32);void *fn_800B3900(void*,s32,s32,s32);
+M2C_UNK IzMemCopy(void*,void*,s32);
 u32 hdr[0x46];s32 part;T_fn_800A8570_p *tail;
     u8 *buffer; T_fn_800A7038_dst *dst; u8 *src; T_fn_800A8570_p *node; u8 *base;
     T_fn_800A8570_p *end; T_fn_800A8570_p *prev; u8 *following;Obj803EC3E8 *p; s32 n,overflow,offset,state,next,second,key0,key1;
@@ -2488,7 +2488,7 @@ if(base+0x118>buffer+(u32)part)base=buffer;
 dst=(T_fn_800A7038_dst *)(((u32)base+15)&~15);
 vfn_800A8570_p = (T_fn_800A8570_p *)src;
 hdr[4]=vfn_800A8570_p->f10;vfn_800A8570_p = (T_fn_800A8570_p *)src; hdr[5]=vfn_800A8570_p->f14;hdr[0]=0;
-fn_8037EDD0(hdr+6,src+0x18,0x100);
+IzMemCopy(hdr+6,src+0x18,0x100);
 vfn_800A8570_p = (T_fn_800A8570_p *)src;
 n=vfn_800A8570_p->f4+vfn_800A8570_p->f8;buffer=((u8*)arg0->f34);
 overflow=(((u8 *)dst)+n+0x118)-(buffer+arg0->f38);
@@ -2511,17 +2511,17 @@ while(node){
 end=(T_fn_800A8570_p *)arg0->f3C;
 if(!end)arg0->f3C=((u8 *)dst);
 else{while((next=end->f0)!=0)end = (T_fn_800A8570_p *)((u8 *)end + next);end->f0=((u8 *)dst)-(u8 *)end;}
-fn_8037EDD0(dst,hdr,0x118);
+IzMemCopy(dst,hdr,0x118);
 if(dst->fC==0 && ((T_fn_800A8570_p *)src)->fC!=0){
-p=(Obj803EC3E8 *)fn_8000D760(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),dst->f4);arg1->f150=p;
+p=(Obj803EC3E8 *)GnkNew(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),dst->f4);arg1->f150=p;
 }
 if(dst->fC>0){
-p=(Obj803EC3E8 *)fn_8000D760(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),dst->f4);arg1->f150=p;
-p=(Obj803EC3E8 *)fn_8000D760(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+dst->fC),(s32)(src+dst->f4+0x118),dst->f8);arg1->f154=p;
+p=(Obj803EC3E8 *)GnkNew(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),dst->f4);arg1->f150=p;
+p=(Obj803EC3E8 *)GnkNew(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+dst->fC),(s32)(src+dst->f4+0x118),dst->f8);arg1->f154=p;
 }
 if(((T_fn_800A8570_p *)src)->fC>0){
-p=(Obj803EC3E8 *)fn_8000D760(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),((T_fn_800A8570_p *)src)->f4);arg1->f150=p;
-p=(Obj803EC3E8 *)fn_8000D760(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+((T_fn_800A8570_p *)src)->f4+0x118),(s32)(src+((T_fn_800A8570_p *)src)->fC),((T_fn_800A8570_p *)src)->f8);arg1->f154=p;
+p=(Obj803EC3E8 *)GnkNew(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+0x118),(s32)(src+0x118),((T_fn_800A8570_p *)src)->f4);arg1->f150=p;
+p=(Obj803EC3E8 *)GnkNew(0x2C);if(p)p=(Obj803EC3E8 *)fn_800B3900(p,(s32)(((u8 *)dst)+((T_fn_800A8570_p *)src)->f4+0x118),(s32)(src+((T_fn_800A8570_p *)src)->fC),((T_fn_800A8570_p *)src)->f8);arg1->f154=p;
 }
 arg1->f140++;return;
 state2:
@@ -2545,7 +2545,7 @@ extern "C" void fn_800A78AC(s32 arg0, Obj803EC050 *arg1) {
     void *fn_800A812C();
     M2C_UNK fn_800A806C(s32, Obj803EC050 *);
     M2C_UNK fn_800A8084(s32, Obj803EC050 *, s32);
-    void *fn_8000D760(s32);
+    void *GnkNew(s32);
     void *fn_800B3900(void *, s32, s32, s32);
     T_fn_800A8570_p *data;
     Obj803EC3E8 *p;
@@ -2561,7 +2561,7 @@ extern "C" void fn_800A78AC(s32 arg0, Obj803EC050 *arg1) {
             fn_800A806C(arg0, arg1);
             break;
         }
-        p = (Obj803EC3E8 *)(fn_8000D760(0x2C));
+        p = (Obj803EC3E8 *)(GnkNew(0x2C));
         if (p != 0) {
             p = (Obj803EC3E8 *)(fn_800B3900(p, arg1->f148, (s32)(((u8 *)data) + 0x118), data->f4));
         }
@@ -2570,7 +2570,7 @@ extern "C" void fn_800A78AC(s32 arg0, Obj803EC050 *arg1) {
         if (n != 0) {
             base = arg1->f148 + data->f4;
             src = ((u8 *)data) + data->fC;
-            p = (Obj803EC3E8 *)(fn_8000D760(0x2C));
+            p = (Obj803EC3E8 *)(GnkNew(0x2C));
             if (p != 0) {
                 p = (Obj803EC3E8 *)(fn_800B3900(p, base, (s32)src, n));
             }
@@ -2602,7 +2602,7 @@ extern "C" void fn_800A78AC(s32 arg0, Obj803EC050 *arg1) {
 }
 
 extern "C" void fn_800A7A28(Obj803EC088 *arg0,T800A6D68_cur *arg1){
-void *fn_8000D760(s32);void *fn_800B3900(void*,s32,s32,s32);
+void *GnkNew(s32);void *fn_800B3900(void*,s32,s32,s32);
 M2C_UNK fn_800A8084(s32,Obj803EC050 *,s32);
 s32 fn_800A7EE4(Obj803EC088 *,u32,s32,Obj803EC088_f3C *);
 Obj803EC088_f3C *node;
@@ -2629,7 +2629,7 @@ if(newSize<((u32)arg0->f38))goto shrink;
 case 1:
 arg1->f140=1;
 if(((u32)arg1->f148)!=((u32)arg0->f34)){
-p=fn_8000D760(0x2c);
+p=GnkNew(0x2c);
 if(p)p=fn_800B3900(p,arg1->f148,arg0->f34,arg0->f38);
 arg1->f150=p;
 }
@@ -2664,7 +2664,7 @@ node=next;
 }else {prev=(Obj803EC088_f3C *)(node);node=next;}
 }while(node);
 if(((u32)arg1->f148)!=(u32)base){
-p=fn_8000D760(0x2c);
+p=GnkNew(0x2c);
 if(p)p=fn_800B3900(p,arg1->f148,base,size);
 arg1->f150=p;
 }
@@ -2840,9 +2840,9 @@ void *fn_800A812C(Obj803EC088 *arg0, Obj803EC050 *arg1) {
 }
 
 void *fn_800A81E0(Obj803EC050 *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
+    M2C_UNK GnkTask_ctor2(void *, s32);
 
-    fn_800177E8(arg0, arg1);
+    GnkTask_ctor2(arg0, arg1);
     arg0->f10 = lbl_803EC050;
     arg0->f34 = 0;
     arg0->f38 = 0;
@@ -2869,8 +2869,8 @@ if(p) {delete p;arg0->f150=0;}
 p=((Obj803DFE00V *)arg0->f154);
 if(p) {delete p;arg0->f154=0;}
 if(lbl_8056FE40) fn_800A80CC((Obj803EC088 *)lbl_8056FE40,arg0);
-fn_80017824(arg0,0);
-if(arg1>0) fn_80017884(arg0);
+GnkTask_dtor(arg0,0);
+if(arg1>0) GnkTask_Delete(arg0);
 }
 return arg0;
 }
@@ -3003,11 +3003,11 @@ extern "C" s32 fn_800A86A4(T_fn_800A86A4_arg0 *arg0) {
 #pragma cplusplus reset
 
 void fn_800A8704(s32 arg0) {
-    void *fn_8001787C(s32);
+    void *GnkTask_New(s32);
     M2C_UNK fn_800A6C38(Obj803EC088 *, s32);
     void *temp_r3;
 
-    temp_r3 = fn_8001787C(0x4C);
+    temp_r3 = GnkTask_New(0x4C);
     if (temp_r3 != 0) {
         fn_800A6C38(temp_r3, arg0);
     }
@@ -3029,20 +3029,20 @@ void *fn_800A8744(Obj803EC0C0 *arg0) {
 }
 
 void *fn_800A8784(Obj803EC0C0 *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
+    M2C_UNK GnkDelete(void *);
     void fn_800A8954(Obj803EC0C0 *);
 
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EC0C0;
         fn_800A8954(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = lbl_803DF4E0;
+            arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
@@ -3051,20 +3051,20 @@ void *fn_800A8784(Obj803EC0C0 *arg0, s32 arg1) {
 s32 fn_800A8804(Obj803EC0C0 *arg0,s32 arg1) {
 void fn_800A8954(Obj803EC0C0 *);
 s32 fn_800A896C();
-s32 fn_803AB124(s32); s32 fn_803AB394(s32); s32 fn_803AB3DC();
+s32 IzCcol_Setup(s32); s32 IzCcol_GetGroupCount(s32); s32 IzCcol_GetGroup();
 void *fn_803AB4B8(s32,s32); void *fn_803AB4EC(void *,s32);
 u32 a,b,c,d;
 f32 f;
 u32 i;
 s32 j;
-Obj80439F30 *p;
+IzTask *p;
 u32 *out;
 fn_800A8954(arg0);
 arg0->resource=arg1;
-if(!fn_803AB124(arg1))return 0;
-arg0->count=fn_803AB394(arg1);
+if(!IzCcol_Setup(arg1))return 0;
+arg0->count=IzCcol_GetGroupCount(arg1);
 if(!arg0->count) arg0->f24=0;
-else arg0->f24=fn_803AB3DC(arg1,0);
+else arg0->f24=IzCcol_GetGroup(arg1,0);
 fn_800A896C(arg0,0);
 for(i=0;i<arg0->f1C;i++) {
 p=fn_803AB4B8(arg0->f24,i);
@@ -3077,7 +3077,7 @@ d=((u32)p->fC); p->fC=__lwbrx(&d,0);
 out=(u32 *)(&p->f10);
 for(j=0;j<12;j++) {
 f=p->f10;
-p=(Obj80439F30 *)(&p->f4);
+p=(IzTask *)(&p->f4);
 *out++=__lwbrx(&f,0);
 }
 }
@@ -3093,15 +3093,15 @@ void fn_800A8954(Obj803EC0C0 *arg0) {
     arg0->f1C = 0;
 }
 
-s32 fn_800A896C(Obj803EBFBC *arg0) {
-    s32 fn_803AB3DC();
+s32 fn_800A896C(ScrHandle *arg0) {
+    s32 IzCcol_GetGroup();
     s32 fn_803AB440();
     s32 temp_r0;
     s32 temp_r3;
 
     temp_r0 = ((s32)arg0->f14);
     if (temp_r0 != 0) {
-        temp_r3 = fn_803AB3DC(temp_r0);
+        temp_r3 = IzCcol_GetGroup(temp_r0);
         arg0->f24 = temp_r3;
         if (temp_r3 != 0) {
             arg0->f1C = fn_803AB440();
@@ -3113,15 +3113,15 @@ s32 fn_800A896C(Obj803EBFBC *arg0) {
     return 0;
 }
 
-s32 fn_800A89D4(Obj803EBFBC *arg0, u32 arg1) {
-    s32 fn_803AB3DC();
+s32 fn_800A89D4(ScrHandle *arg0, u32 arg1) {
+    s32 IzCcol_GetGroup();
     s32 fn_803AB440();
     u32 *temp_r3;
     u32 i;
 
     if (((s32)arg0->f14) != 0) {
         for (i = 0; i < ((u32)arg0->f18); i++) {
-            temp_r3 = (u32 *) fn_803AB3DC(((s32)arg0->f14), i);
+            temp_r3 = (u32 *) IzCcol_GetGroup(((s32)arg0->f14), i);
             arg0->f24 = (s32)(temp_r3);
             if (*temp_r3 == arg1) {
                 arg0->f1C = fn_803AB440(temp_r3);
@@ -3137,7 +3137,7 @@ s32 fn_800A89D4(Obj803EBFBC *arg0, u32 arg1) {
 s32 fn_800A8A70(const S800A8A70 *arg0, s32 arg1) {
     void *fn_803AB4B8(s32, s32);
     void *fn_803AB4EC(void *, s32);
-    Obj80439F30 *temp_r3;
+    IzTask *temp_r3;
 
     temp_r3 = (void *) arg0->f24;
     if (temp_r3 == NULL) {
@@ -3154,12 +3154,12 @@ s32 fn_800A8A70(const S800A8A70 *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_800A8AD0(Obj803EBFBC *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_800A8AD0(ScrHandle *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void *fn_803AB4B8(s32,s32); void *fn_803AB4EC(void*,s32);
 s32 fn_803AB520(s32,void*);
-void fn_8036B194(void*,void*,s32,s32);
-void fn_8039E5C8(s32,void*,s32);
-f32 matrix[12]; Obj80439F30 *p; s32 resource;
+void HyObject_GetNodeWorldMatrix(void*,void*,s32,s32);
+void IzMtx_MultVec(s32,void*,s32);
+f32 matrix[12]; IzTask *p; s32 resource;
 resource=arg0->f24;
 if(!resource) return 0;
 p=fn_803AB4B8(resource,arg2);
@@ -3169,18 +3169,18 @@ if(!p) return 0;
 if(p->f4!=2) return 0;
 if(!fn_803AB520(arg1,p)) return 0;
 if((arg0->f20) && p->f8>=0) {
-fn_8036B194(((void*)arg0->f20),matrix,arg3,p->f8);
-fn_8039E5C8(arg1,matrix,arg1);
-fn_8039E5C8(arg1+0x10,matrix,arg1+0x10);
+HyObject_GetNodeWorldMatrix(((void*)arg0->f20),matrix,arg3,p->f8);
+IzMtx_MultVec(arg1,matrix,arg1);
+IzMtx_MultVec(arg1+0x10,matrix,arg1+0x10);
 }
 return 1;
 }
 
-s32 fn_800A8BDC(const Obj803EBFBC *arg0, u32 arg1, s32 arg2) {
+s32 fn_800A8BDC(const ScrHandle *arg0, u32 arg1, s32 arg2) {
     void *fn_803AB4B8(s32, s32);
     void *fn_803AB4EC(void *, s32);
     u32 i;
-    Obj80439F30 *temp_r3;
+    IzTask *temp_r3;
 
     if (arg0->f24 == 0) {
         return -1;
@@ -3202,7 +3202,7 @@ s32 fn_800A8BDC(const Obj803EBFBC *arg0, u32 arg1, s32 arg2) {
 }
 
 void *fn_800A8C9C(u32 *arg0, u32 arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+    M2C_UNK GnkErrorf(char *, ...);
     extern char lbl_803B8E88[];
     u32 raw;
     u32 tag;
@@ -3217,7 +3217,7 @@ void *fn_800A8C9C(u32 *arg0, u32 arg1) {
         size = (size & ~0xFF00) | ((raw >> 8) & 0xFF00);
         size = (size & ~0xFF) | (raw >> 24);
         if (size < 0x10) {
-            fn_8000ED4C(lbl_803B8E88);
+            GnkErrorf(lbl_803B8E88);
             break;
         }
         tag = arg0[0];
@@ -3231,7 +3231,7 @@ void *fn_800A8C9C(u32 *arg0, u32 arg1) {
 }
 
 void *fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8000ED4C(char *, ...);
+    M2C_UNK GnkErrorf(char *, ...);
     extern char lbl_803B8E88[];
     u32 raw;
     u32 tag;
@@ -3246,7 +3246,7 @@ void *fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
         size = (size & ~0xFF00) | ((raw >> 8) & 0xFF00);
         size = (size & ~0xFF) | (raw >> 24);
         if (size < 0x10) {
-            fn_8000ED4C(lbl_803B8E88);
+            GnkErrorf(lbl_803B8E88);
             break;
         }
         tag = arg0[0];
@@ -3262,64 +3262,64 @@ void *fn_800A8D38(u32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-M2C_UNK fn_800A9274(void *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3);
+M2C_UNK CipherStore_Setup(void *arg0, s32 * __restrict arg1, s32 arg2, s32 arg3);
 
-void fn_800A9750(void *arg0);
+void CipherStore_Release(void *arg0);
 
-s32 fn_800A9A44(void);
+s32 CipherStore_GetCount(void);
 
-void *fn_8000D760(s32);
+void *GnkNew(s32);
 
-u8 lbl_803EC1D8[];
+u8 DivCg_vtbl[];
 
 M2C_UNK fn_800B071C(void *arg0, void *arg1);
 
 void * fn_800B3900(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-u8 lbl_803EC7C0[];
+u8 GnuMovie_vtbl[];
 
 /* .data 803EBFB0-803EC0D0 */
-void fn_800074F8();
-void fn_803ABC60();
-void fn_803ABC64();
-void fn_803ABC68();
-void fn_803ABC6C();
-void fn_803ABC70();
-void fn_803ABC74();
-void fn_803ABC78();
-void fn_803ABC7C();
-void fn_803ABC80();
-void fn_803ABC88();
-void *lbl_803EBFB0[3] = {
-    0, 0, &fn_800A5030
+void IzTask_Kill();
+void IzTask_Phase1Pre();
+void IzTask_Phase1Post();
+void IzTask_Phase2Pre();
+void IzTask_Phase2Post();
+void IzTask_Phase3Pre();
+void IzTask_Phase3Post();
+void IzTask_Phase4Pre();
+void IzTask_Phase4Post();
+void IzTask_CanDelete();
+void IzTask_Slot30();
+void *ScrProcess_vtbl[3] = {
+    0, 0, &ScrProcess_dtor
 };
-void *lbl_803EBFBC[3] = {
-    0, 0, &fn_800A5FB4
+void *ScrHandle_vtbl[3] = {
+    0, 0, &ScrHandle_dtor
 };
-void *lbl_803EBFC8[14] = {
-    0, 0, &fn_800A399C, &fn_800A3E7C,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void *ScrSystem_vtbl[14] = {
+    0, 0, &ScrSystem_dtor, &ScrSystem_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
-void *lbl_803EC000[14] = {
-    0, 0, &fn_800A3064, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_803ABC80,
-    &fn_803ABC88, &fn_800074F8
+void *ScrFlag_vtbl[14] = {
+    0, 0, &ScrFlag_dtor, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &IzTask_Kill
 };
 char lbl_803EC038[23] = "script: Stack Overflow";
 void *lbl_803EC050[14] = {
-    0, 0, &fn_800A824C, &fn_803ABC60,
-    &fn_803ABC64, &fn_803ABC68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_800A86A4,
-    &fn_803ABC88, &fn_800074F8
+    0, 0, &fn_800A824C, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &IzTask_Phase2Pre, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &fn_800A86A4,
+    &IzTask_Slot30, &IzTask_Kill
 };
 void *lbl_803EC088[14] = {
-    0, 0, &fn_800A6CB0, &fn_803ABC60,
-    &fn_803ABC64, &fn_800A6D68, &fn_803ABC6C, &fn_803ABC70,
-    &fn_803ABC74, &fn_803ABC78, &fn_803ABC7C, &fn_800A6FDC,
-    &fn_803ABC88, &fn_800074F8
+    0, 0, &fn_800A6CB0, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &fn_800A6D68, &IzTask_Phase2Post, &IzTask_Phase3Pre,
+    &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &fn_800A6FDC,
+    &IzTask_Slot30, &IzTask_Kill
 };
 void *lbl_803EC0C0[4] = {
     0, 0, &fn_800A8784, 0
@@ -3370,6 +3370,6 @@ const Str803B8C60 lbl_803B8C60 = {
 };
 __declspec(section ".rodata") char lbl_803B8E88[0xE] = "illigal chunk";
 
-Obj803EBFC8 *lbl_8056FE38 = 0;
-Obj803EC000 *lbl_8056FE3C = 0;
+ScrSystem *gScrSystem = 0;
+ScrFlag *gScrFlag = 0;
 Obj803EC088 *lbl_8056FE40 = 0;

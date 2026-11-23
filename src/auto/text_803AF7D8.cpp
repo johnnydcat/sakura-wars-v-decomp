@@ -1,7 +1,7 @@
 /* Functions from 0x803AF7D8 to 0x803B0058, a part of text_803AF7D8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80439FA0.h"
-#include "cls/Obj80439FB0.h"
+#include "cls/MlSfdAnalyze.h"
+#include "cls/MlSfdBase.h"
 #include "cpp/Obj803DF4E0.hpp"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -9,20 +9,20 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 
-M2C_UNK fn_80379EB8(const char *, ...);
+M2C_UNK IzWarning(const char *, ...);
 
-M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+M2C_UNK IzFree(void *, M2C_UNK);
 
-M2C_UNK fn_8000D810(void *);
+M2C_UNK GnkDelete(void *);
 
-s32 fn_803AF7D8(void) {
+s32 MlSfdAnalyze_GetHeaderSize(void) {
     return 0x5000;
 }
 
-void *fn_803AF7E0(Obj80439FA0 *arg0, void *arg1, s32 arg2) {
+void *MlSfdAnalyze_ctor(MlSfdAnalyze *arg0, void *arg1, s32 arg2) {
     u32 fn_8037EF34(u32);
-    void fn_803AFB14(Obj80439FA0 *);
-    extern void *lbl_80439FA0[4];
+    void MlSfdAnalyze_Clear(MlSfdAnalyze *);
+    extern void *MlSfdAnalyze_vtbl[4];
     extern const u32 lbl_803DBE38[14];
     u32 x;
     s32 zero = 0;
@@ -31,10 +31,10 @@ void *fn_803AF7E0(Obj80439FA0 *arg0, void *arg1, s32 arg2) {
     arg0->f0 = 0x45534142;
     arg0->f8 = zero;
     arg0->fC = zero;
-    arg0->f10 = ((u8 *)lbl_80439FA0);
+    arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
     x = fn_8037EF34(0x53464441);
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
-    fn_803AFB14(arg0);
+    MlSfdAnalyze_Clear(arg0);
     if (arg2 == 0) {
         arg0->f4 |= 0x40000000;
         return arg0;
@@ -45,20 +45,20 @@ void *fn_803AF7E0(Obj80439FA0 *arg0, void *arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_803AF8BC(Obj80439FA0 *arg0, s32 arg1, s32 arg2) {
+void *MlSfdAnalyze_ctor2(MlSfdAnalyze *arg0, s32 arg1, s32 arg2) {
     u32 fn_8037EF34(u32);
-    void fn_803AFB14(Obj80439FA0 *);
-    extern void *lbl_80439FA0[4];
+    void MlSfdAnalyze_Clear(MlSfdAnalyze *);
+    extern void *MlSfdAnalyze_vtbl[4];
     u32 x;
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = ((u8 *)lbl_80439FA0);
+    arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
     x = fn_8037EF34(0x53464441);
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
-    fn_803AFB14(arg0);
+    MlSfdAnalyze_Clear(arg0);
     if (arg1 == 0) {
         arg0->f4 |= 0x40000000;
         return arg0;
@@ -69,21 +69,21 @@ void *fn_803AF8BC(Obj80439FA0 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_803AF980(Obj80439FA0 *arg0, s32 arg1, u32 arg2) {
+void *MlSfdAnalyze_ctor3(MlSfdAnalyze *arg0, s32 arg1, u32 arg2) {
     u32 fn_8037EF34(u32);
-    void fn_803AFB14(Obj80439FA0 *);
-    extern void *lbl_80439FA0[4];
+    void MlSfdAnalyze_Clear(MlSfdAnalyze *);
+    extern void *MlSfdAnalyze_vtbl[4];
     u32 x;
 
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = ((u8 *)lbl_80439FA0);
+    arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
     x = fn_8037EF34(0x53464441);
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
-    fn_803AFB14(arg0);
-    if (arg1 == 0 || arg2 < (u32) fn_803AF7D8()) {
+    MlSfdAnalyze_Clear(arg0);
+    if (arg1 == 0 || arg2 < (u32) MlSfdAnalyze_GetHeaderSize()) {
         arg0->f4 |= 0x40000000;
         return arg0;
     }
@@ -94,33 +94,33 @@ void *fn_803AF980(Obj80439FA0 *arg0, s32 arg1, u32 arg2) {
     return arg0;
 }
 
-void fn_803AFE98(Obj80439FA0 *);
-void *fn_803AFA60(Obj80439FA0 *arg0, s32 arg1) {
-    extern void *lbl_80439FA0[4];
-    extern u8 lbl_803DF4E0[];
+void MlSfdAnalyze_FreeBuffer(MlSfdAnalyze *);
+void *MlSfdAnalyze_dtor(MlSfdAnalyze *arg0, s32 arg1) {
+    extern void *MlSfdAnalyze_vtbl[4];
+    extern u8 IzBase_vtbl[];
     Obj803DF4E0V *child;
 
     if (arg0 != NULL) {
         child = (Obj803DF4E0V *)arg0->f28;
-        arg0->f10 = ((u8 *)lbl_80439FA0);
+        arg0->f10 = ((u8 *)MlSfdAnalyze_vtbl);
         if (child != NULL) {
             delete child;
             arg0->f28 = 0;
         }
-        fn_803AFE98(arg0);
+        MlSfdAnalyze_FreeBuffer(arg0);
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_803AFB14(Obj80439FA0 *arg0) {
-    M2C_UNK fn_8037EEDC(void *, s32, s32);
+void MlSfdAnalyze_Clear(MlSfdAnalyze *arg0) {
+    M2C_UNK IzMemSet(void *, s32, s32);
 
     arg0->f14 = 0;
     arg0->f18 = 0;
@@ -132,12 +132,12 @@ void fn_803AFB14(Obj80439FA0 *arg0) {
     arg0->f30 = 0;
     arg0->f34 = 0;
     arg0->f38 = 0;
-    fn_8037EEDC(&arg0->f40, 0, 0x48);
+    IzMemSet(&arg0->f40, 0, 0x48);
     arg0->f88 = 0;
 }
 
-s32 fn_803AFB88(Obj80439FA0 *arg0) {
-    s32 fn_8037D034(s32, s32, s32);
+s32 MlSfdAnalyze_AllocBuffer(MlSfdAnalyze *arg0) {
+    s32 IzMallocAlign(s32, s32, s32);
     s32 flags;
     s32 size;
     s32 temp_r3;
@@ -149,9 +149,9 @@ s32 fn_803AFB88(Obj80439FA0 *arg0) {
     if (flags & 0x20000000) {
         return 1;
     }
-    size = fn_803AF7D8();
+    size = MlSfdAnalyze_GetHeaderSize();
     arg0->f30 = size;
-    temp_r3 = fn_8037D034(size, 0x40, 0);
+    temp_r3 = IzMallocAlign(size, 0x40, 0);
     arg0->f2C = (void *)temp_r3;
     if (temp_r3 == 0) {
         arg0->f30 = 0;
@@ -162,9 +162,9 @@ s32 fn_803AFB88(Obj80439FA0 *arg0) {
     return 1;
 }
 
-s32 fn_803AFC18(Obj80439FA0 *arg0) {
-void *fn_8000D760(s32); void *fn_803750B8(void *,s32,s32,s32); void *fn_80375144(void *,s32,s32);
-M2C_UNK fn_80379EB8(const char *,...); s32 fn_8037BDA4(void *,s32,s32,s32); void fn_803AFD60(Obj80439FA0 *);
+s32 MlSfdAnalyze_Start(MlSfdAnalyze *arg0) {
+void *GnkNew(s32); void *IzAdxFile_ctor(void *,s32,s32,s32); void *IzAdxFile_ctor2(void *,s32,s32);
+M2C_UNK IzWarning(const char *,...); s32 IzFileBase_RequestRead(void *,s32,s32,s32); void MlSfdAnalyze_Update(MlSfdAnalyze *);
 extern const u32 lbl_803DBE38[14];
 u32 flags; s32 mode; void *p;
 flags=arg0->f4;
@@ -175,23 +175,23 @@ if(flags&0x08000000) return 1;
 mode=(s32)arg0->f14;
 switch(mode) {
 case 0:
-p=fn_8000D760(0x9C);
-if(p) p=fn_803750B8(p,(s32)arg0->f18,arg0->f1C,0);
+p=GnkNew(0x9C);
+if(p) p=IzAdxFile_ctor(p,(s32)arg0->f18,arg0->f1C,0);
 arg0->f28=(s32)p;
 if(!p) goto fail;
 break;
 case 1:
-p=fn_8000D760(0x9C);
-if(p) p=fn_80375144(p,arg0->f20,arg0->f24);
+p=GnkNew(0x9C);
+if(p) p=IzAdxFile_ctor2(p,arg0->f20,arg0->f24);
 arg0->f28=(s32)p;
 if(!p) goto fail;
 break;
 case 2:
-fn_803AFD60(arg0); return 1;
+MlSfdAnalyze_Update(arg0); return 1;
 default:
-fn_80379EB8((const char *)((const u8 *)lbl_803DBE38)+1,mode); goto fail;
+IzWarning((const char *)((const u8 *)lbl_803DBE38)+1,mode); goto fail;
 }
-if(fn_8037BDA4(p,(s32)arg0->f2C,0,arg0->f30)) {
+if(IzFileBase_RequestRead(p,(s32)arg0->f2C,0,arg0->f30)) {
 arg0->f4|=0x80000000;
 return 1;
 }
@@ -201,7 +201,7 @@ return 0;
 }
 
 M2C_UNK mwPlyGetHdrInf(s32, s32, void *);
-void fn_803AFD60(Obj80439FA0 *arg0) {
+void MlSfdAnalyze_Update(MlSfdAnalyze *arg0) {
     Obj803DF4E0V *child;
     u32 flags;
 
@@ -216,7 +216,7 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
                         delete child;
                         arg0->f28 = 0;
                         arg0->f4 &= ~0x80000000;
-                    } while (fn_803AFC18(arg0) == 0);
+                    } while (MlSfdAnalyze_Start(arg0) == 0);
                     return;
                 }
                 if (child->f4 & 0x80000000) {
@@ -229,30 +229,30 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
         }
         if (arg0->f4 & 2) {
             mwPlyGetHdrInf((s32)arg0->f2C, arg0->f30, &arg0->f40);
-            fn_803AFE98(arg0);
+            MlSfdAnalyze_FreeBuffer(arg0);
             arg0->f4 |= 0x08000000;
         }
     }
 }
 
-void *fn_803AFE7C(Obj80439FA0 *arg0) {
+void *MlSfdAnalyze_GetHeaderInfo(MlSfdAnalyze *arg0) {
     if (arg0->f4 & 0x08000000) {
         return &arg0->f40;
     }
     return NULL;
 }
 
-void fn_803AFE98(Obj80439FA0 *arg0) {
-    M2C_UNK fn_8037D388(s32, s32, s32);
+void MlSfdAnalyze_FreeBuffer(MlSfdAnalyze *arg0) {
+    M2C_UNK IzHeap_Free(s32, s32, s32);
     s32 temp_r4;
 
     temp_r4 = (s32)arg0->f2C;
     if (temp_r4 != 0) {
         if (((s32)arg0->f4) & 1) {
             if (arg0->f34 != 0) {
-                fn_8037D388(arg0->f34, temp_r4, 0);
+                IzHeap_Free(arg0->f34, temp_r4, 0);
             } else {
-                fn_8037D0E8((void *) temp_r4, 0);
+                IzFree((void *) temp_r4, 0);
             }
             arg0->f4 &= ~1;
         }
@@ -260,10 +260,10 @@ void fn_803AFE98(Obj80439FA0 *arg0) {
     }
 }
 
-void *fn_803AFF10(Obj80439FB0 *arg0) {
+void *MlSfdBase_ctor(MlSfdBase *arg0) {
     u32 fn_8037EF34(u32);
-    s32 fn_803B0F24(s32);
-    extern void *lbl_80439FB0[8];
+    s32 MlSfdSystem_Regist(s32);
+    extern void *MlSfdBase_vtbl[8];
     s32 zero;
     u32 x;
 
@@ -272,60 +272,60 @@ void *fn_803AFF10(Obj80439FB0 *arg0) {
     arg0->f0 = 0x45534142;
     arg0->f8 = zero;
     arg0->fC = zero;
-    arg0->f10 = ((u8 *)lbl_80439FB0);
+    arg0->f10 = ((u8 *)MlSfdBase_vtbl);
     x = fn_8037EF34(0x53464442);
     arg0->f14 = (void *)zero;
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f18 = (void *)-1;
     arg0->f1C = zero;
-    if (fn_803B0F24((s32) arg0) == 0) {
+    if (MlSfdSystem_Regist((s32) arg0) == 0) {
         arg0->f1C = 1;
     }
     return arg0;
 }
 
-void *fn_803AFFB8(Obj80439FB0 *arg0, s32 arg1) {
-    void fn_803B0F48(s32);
-    extern void *lbl_80439FB0[8];
+void *MlSfdBase_dtor(MlSfdBase *arg0, s32 arg1) {
+    void MlSfdSystem_Unregist(s32);
+    extern void *MlSfdBase_vtbl[8];
     extern const u32 lbl_803DBE70[20];
-    extern u8 lbl_803DF4E0[];
+    extern u8 IzBase_vtbl[];
     s32 state;
 
     if (arg0 != NULL) {
         state = (s32)arg0->f14;
-        arg0->f10 = ((u8 *)lbl_80439FB0);
+        arg0->f10 = ((u8 *)MlSfdBase_vtbl);
         if (state >= 0) {
-            fn_80379EB8(((const char *)lbl_803DBE70), state);
+            IzWarning(((const char *)lbl_803DBE70), state);
         }
-        fn_803B0F48((s32) arg0);
+        MlSfdSystem_Unregist((s32) arg0);
         if (arg0 != NULL) {
-            arg0->f10 = (void *)lbl_803DF4E0;
+            arg0->f10 = (void *)IzBase_vtbl;
             arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
-            fn_8000D810(arg0);
+            GnkDelete(arg0);
         }
     }
     return arg0;
 }
 
-void fn_803B0058(Obj803DFE00V *arg0);
+void MlSfdBase_RequestDelete(Obj803DFE00V *arg0);
 
-s32 fn_803B0F24(s32 arg0);
+s32 MlSfdSystem_Regist(s32 arg0);
 
-void fn_803B0F48(s32 arg0);
+void MlSfdSystem_Unregist(s32 arg0);
 
 u32 fn_8037EF34(u32);
-M2C_UNK fn_8037EEDC(void *, s32, s32);
+M2C_UNK IzMemSet(void *, s32, s32);
 
-s32 fn_8037D034(s32, s32, s32);
+s32 IzMallocAlign(s32, s32, s32);
 
 #pragma force_active on
-void *lbl_80439FA0[4] = {
-    0, 0, &fn_803AFA60, 0
+void *MlSfdAnalyze_vtbl[4] = {
+    0, 0, &MlSfdAnalyze_dtor, 0
 };  /* 0x80439FA0 size 0x10 */
-void *lbl_80439FB0[8] = {
-    0, 0, &fn_803AFFB8, &fn_803B0058,
+void *MlSfdBase_vtbl[8] = {
+    0, 0, &MlSfdBase_dtor, &MlSfdBase_RequestDelete,
     0, 0, 0, 0
 };  /* 0x80439FB0 size 0x20 */
 

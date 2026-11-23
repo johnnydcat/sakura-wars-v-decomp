@@ -42,7 +42,7 @@ namespace nw4hbm { namespace ut { class Color; } namespace lyt { class Material;
 extern "C" {
 void __construct_array(void *pBlock, void *ctor, void *dtor, u32 size, u32 n); /* __construct_array */
 void __destroy_arr(void *pBlock, void *dtor, u32 size, u32 n);            /* __destroy_arr */
-void fn_8000D810(void *p);                                              /* operator delete */
+void GnkDelete(void *p);                                              /* operator delete */
 void __dt__Q36nw4hbm2ut5ColorFv(nw4hbm::ut::Color *p);                                 /* ut::Color::~Color */
 void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *p, short del);                                   /* ut::detail::LinkListImpl::~LinkListImpl */
 nw4hbm::ut::Color *__ct__Q36nw4hbm2ut5ColorFv(nw4hbm::ut::Color *p);
@@ -490,7 +490,7 @@ extern "C" Material* __dt__Q36nw4hbm3lyt8MaterialFv(Material* self, short del) {
                     __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&self->mAnimList, 0);
                 }
                 if (del > 0) {
-                    fn_8000D810(self);
+                    GnkDelete(self);
                 }
             }
             return self;
