@@ -69,7 +69,6 @@ typedef struct Obj803E76D0 { Obj803E76D0_MEMBERS } Obj803E76D0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8006ACBC_obj T_fn_8006ACBC_obj;
 typedef struct T_fn_8006AE00_old T_fn_8006AE00_old;
-typedef struct T_fn_8006AE00_obj T_fn_8006AE00_obj;
 typedef struct T_fn_8006B308_arg3 T_fn_8006B308_arg3;
 typedef struct T_fn_8006B308_arg4 T_fn_8006B308_arg4;
 #define T_fn_8006ACBC_obj_MEMBERS \
@@ -80,10 +79,6 @@ struct T_fn_8006ACBC_obj { T_fn_8006ACBC_obj_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_8006AE00_old { T_fn_8006AE00_old_MEMBERS };
-#define T_fn_8006AE00_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8006AE00_obj { T_fn_8006AE00_obj_MEMBERS };
 #define T_fn_8006B308_arg3_MEMBERS \
     f32 f0;
 struct T_fn_8006B308_arg3 { T_fn_8006B308_arg3_MEMBERS };
@@ -593,10 +588,10 @@ void *fn_8006AB04(Obj803E75B0 *arg0, s32 arg1) {
 }
 
 void fn_8006AB8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_8006B308(s32, s32, s32, s32, s32);
+    void fn_8006B308(Obj803E7690 *, s32, s32, T8006AB8C_arg2 *, T8006AB8C_arg3 *);
 
     if (lbl_8056FDE8 != 0) {
-        fn_8006B308(lbl_8056FDE8, arg0, arg1, arg2, arg3);
+        fn_8006B308((Obj803E7690 *)lbl_8056FDE8, arg0, arg1, (T8006AB8C_arg2 *)arg2, (T8006AB8C_arg3 *)arg3);
     }
 }
 
@@ -696,7 +691,7 @@ void fn_8006AE00(Obj803E76D0 *arg0, void **arg1, s32 arg2) {
     u8 *base;
     s32 off;
     T_fn_8006AE00_old *old;
-    T_fn_8006AE00_obj *obj;
+    T_fn_8006ACBC_obj *obj;
 
     base = ((u8 *)arg0->f34);
     if (base != NULL) {
@@ -825,8 +820,8 @@ void *fn_8006B250(Obj803E7690 *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_8006B308(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
-void fn_8006B308(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
+void fn_8006B308(Obj803E7690 *arg0,s32 arg1,s32 arg2,T8006AB8C_arg2 *arg3,T8006AB8C_arg3 *arg4);
+void fn_8006B308(Obj803E7690 *arg0,s32 arg1,s32 arg2,T8006AB8C_arg2 *arg3,T8006AB8C_arg3 *arg4){
 void fn_803AC664(void**,const char*,...);void fn_803AC8AC(void**,const char*,...);M2C_UNK fn_8037D0E8(void*,s32);
 void *text=0; s32 iv; f32 fv; char *str;T8006B308_ref *ref;
 if(arg1==0)goto format0; /* goto ladder: a switch compiles to a different compare sequence */
@@ -838,47 +833,47 @@ format1:fn_803AC664(&text,lbl_8056ED28,arg2);goto leftValue;
 format4:fn_803AC664(&text,lbl_8056ED30,arg2);goto leftValue;
 formatDefault:ref=text;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);return;
 leftValue:
-if(((T8006AB8C_arg2 *)arg3)->f10==0)goto left0; /* goto ladder: a switch compiles to a different compare sequence */
-if(((T8006AB8C_arg2 *)arg3)->f10==1)goto left1;
-if(((T8006AB8C_arg2 *)arg3)->f10==2)goto left2;
+if(arg3->f10==0)goto left0; /* goto ladder: a switch compiles to a different compare sequence */
+if(arg3->f10==1)goto left1;
+if(arg3->f10==2)goto left2;
 goto leftDefault;
 left0:
-if(((T8006AB8C_arg2 *)arg3)->f10==0)iv=((T8006AB8C_arg2 *)arg3)->f0;
-else if(((T8006AB8C_arg2 *)arg3)->f10==1)iv=(s32)((T_fn_8006B308_arg3 *)arg3)->f0;else iv=0;
+if(arg3->f10==0)iv=arg3->f0;
+else if(arg3->f10==1)iv=(s32)((T_fn_8006B308_arg3 *)arg3)->f0;else iv=0;
 fn_803AC8AC(&text,lbl_8056ED38,iv);goto rightValue;
 left1:
-if(((T8006AB8C_arg2 *)arg3)->f10==0)fv=(f32)((T8006AB8C_arg2 *)arg3)->f0;
-else if(((T8006AB8C_arg2 *)arg3)->f10==1)fv=((T_fn_8006B308_arg3 *)arg3)->f0;else fv=0.0f;
+if(arg3->f10==0)fv=(f32)arg3->f0;
+else if(arg3->f10==1)fv=((T_fn_8006B308_arg3 *)arg3)->f0;else fv=0.0f;
 fn_803AC8AC(&text,lbl_8056ED40,fv);goto rightValue;
 left2:
-if(((T8006AB8C_arg2 *)arg3)->f10!=2)str=lbl_8056ED60;
-else {ref=((T8006AB8C_arg2 *)arg3)->f4;if(ref)str=(char*)ref+12;else str=lbl_8056FC10;}
+if(arg3->f10!=2)str=lbl_8056ED60;
+else {ref=arg3->f4;if(ref)str=(char*)ref+12;else str=lbl_8056FC10;}
 fn_803AC8AC(&text,lbl_8056ED48,str);goto rightValue;
 
 leftDefault:ref=text;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);return;
 rightValue:
 
-if(((T8006AB8C_arg3 *)arg4)->f10==0)goto right0; /* goto ladder: a switch compiles to a different compare sequence */
-if(((T8006AB8C_arg3 *)arg4)->f10==1)goto right1;
-if(((T8006AB8C_arg3 *)arg4)->f10==2)goto right2;
+if(arg4->f10==0)goto right0; /* goto ladder: a switch compiles to a different compare sequence */
+if(arg4->f10==1)goto right1;
+if(arg4->f10==2)goto right2;
 goto rightDefault;
 right0:
-if(((T8006AB8C_arg3 *)arg4)->f10==0)iv=((T8006AB8C_arg3 *)arg4)->f0;
-else if(((T8006AB8C_arg3 *)arg4)->f10==1)iv=(s32)((T_fn_8006B308_arg4 *)arg4)->f0;else iv=0;
+if(arg4->f10==0)iv=arg4->f0;
+else if(arg4->f10==1)iv=(s32)((T_fn_8006B308_arg4 *)arg4)->f0;else iv=0;
 fn_803AC8AC(&text,lbl_8056ED50,iv);goto append;
 right1:
-if(((T8006AB8C_arg3 *)arg4)->f10==0)fv=(f32)((T8006AB8C_arg3 *)arg4)->f0;
-else if(((T8006AB8C_arg3 *)arg4)->f10==1)fv=((T_fn_8006B308_arg4 *)arg4)->f0;else fv=0.0f;
+if(arg4->f10==0)fv=(f32)arg4->f0;
+else if(arg4->f10==1)fv=((T_fn_8006B308_arg4 *)arg4)->f0;else fv=0.0f;
 fn_803AC8AC(&text,lbl_8056ED54,fv);goto append;
 right2:
-if(((T8006AB8C_arg3 *)arg4)->f10!=2)str=lbl_8056ED60;
-else {ref=((T8006AB8C_arg3 *)arg4)->f4;if(ref)str=(char*)ref+12;else str=lbl_8056FC10;}
+if(arg4->f10!=2)str=lbl_8056ED60;
+else {ref=arg4->f4;if(ref)str=(char*)ref+12;else str=lbl_8056FC10;}
 fn_803AC8AC(&text,lbl_8056ED58,str);goto append;
 
 rightDefault:ref=text;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);return;
 append:
 
-fn_8006AE00(((Obj803E7690 *)arg0)->f94,&text,-1);
+fn_8006AE00(arg0->f94,&text,-1);
 ref=text;if(ref && --ref->f8==0)fn_8037D0E8(ref,0);
 }
 

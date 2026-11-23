@@ -120,11 +120,11 @@ void fn_800A8E78(S800A8E30 *arg0, u16 arg1) {
     arg0->f4 = 0xE6CD;
 }
 
-void fn_800A8F28(void *arg0, s32 arg1) {
+void fn_800A8F28(S800A8E30 *arg0, s32 arg1) {
     s32 fn_800A9120();
 
-    ((S800A8E30 *)arg0)->f0 = fn_800A9120(arg0, arg1);
-    ((S800A8E30 *)arg0)->f4 = 0xE6CD;
+    arg0->f0 = fn_800A9120(arg0, arg1);
+    arg0->f4 = 0xE6CD;
 }
 
 void fn_800A8F64(S800A8E30 *arg0, f32 farg0) {
@@ -307,18 +307,18 @@ void fn_800A9750(S800A9274 *arg0) {
 
 void *fn_800A97BC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(void *, s32);
+    void *fn_800A99EC(S800A9274 *, s32);
     void fn_800A8E30(void *);
-    void fn_800A8F28(void *, s32);
+    void fn_800A8F28(S800A8E30 *, s32);
     extern char lbl_803B8E98[];
     T_fn_800A9E84_p *entry;
     u8 sp8[8];
 
-    entry = fn_800A99EC(arg0, arg1);
+    entry = fn_800A99EC((S800A9274 *)arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
         fn_8000ED4C(lbl_803B8E98, arg1, arg2);
         fn_800A8E30(sp8);
-        fn_800A8F28(sp8, 0);
+        fn_800A8F28((S800A8E30 *)sp8, 0);
         return sp8;
     }
     return entry->fC + arg2 * 8;
@@ -345,11 +345,11 @@ void fn_800A9850(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 u16 fn_800A9910(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(void *, s32);
+    void *fn_800A99EC(S800A9274 *, s32);
     extern char lbl_803B8E98[];
     T_fn_800A9E84_p *entry;
 
-    entry = fn_800A99EC(arg0, arg1);
+    entry = fn_800A99EC((S800A9274 *)arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
         fn_8000ED4C(lbl_803B8E98, arg1, arg2);
         return 0x7516;
@@ -376,17 +376,17 @@ void *fn_800A9994(S800A9274 *arg0, s32 arg1) {
     return NULL;
 }
 
-void * fn_800A99EC(void *arg0, s32 arg1);
-void *fn_800A99EC(void *arg0, s32 arg1) {
+void * fn_800A99EC(S800A9274 *arg0, s32 arg1);
+void *fn_800A99EC(S800A9274 *arg0, s32 arg1) {
     s32 *base;
     s32 n;
     s32 i;
 
-    base = ((S800A9274 *)arg0)->f0;
+    base = arg0->f0;
     if (base == NULL) {
         return NULL;
     }
-    n = ((S800A9274 *)arg0)->f4;
+    n = arg0->f4;
     for (i = 0; i < n; i++) {
         if (base[i * 4] == arg1) {
             return &base[i * 4];
@@ -422,10 +422,10 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
 
 s32 fn_800A9B78(void **arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(void *, s32);
+    void *fn_800A99EC(S800A9274 *, s32);
     extern char lbl_803B8E98[];
 
-    if (fn_800A99EC(arg0, arg1) == NULL) {
+    if (fn_800A99EC((S800A9274 *)arg0, arg1) == NULL) {
         fn_8000ED4C(lbl_803B8E98 + 0x26, arg1);
         return -1;
     }
@@ -434,7 +434,7 @@ s32 fn_800A9B78(void **arg0, s32 arg1) {
 
 s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    void *fn_800A99EC(void *, s32);
+    void *fn_800A99EC(S800A9274 *, s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     extern char lbl_803B8E98[];
@@ -448,7 +448,7 @@ s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
         fn_8000ED4C(lbl_803B8E98 + 0x42);
         return -1;
     }
-    entry = fn_800A99EC(arg0, arg1);
+    entry = fn_800A99EC((S800A9274 *)arg0, arg1);
     if (entry == NULL) {
         fn_8000ED4C(lbl_803B8E98 + 0x26, arg1);
         return -1;
@@ -486,7 +486,7 @@ fn_8037EDD0(entry->fC,(s32)arg1+0x20,entry->f4*8);
 if(arg1->f1C!=0 && (u32)arg1->f1C!=(u32)fn_800A9A78(arg0,entry->f0)) {
 fn_8000ED4C(lbl_803B8E98+0x8B);
 for(i=0,offset=0;i<entry->f4;offset+=8,i++)
-fn_800A8F28((void *)(entry->fC+offset),0);
+fn_800A8F28((S800A8E30 *)((void *)(entry->fC+offset)),0);
 entry->f8=fn_800A9A78(arg0,entry->f0); return 0;
 }
 for(j=0,offset2=0;j<arg1->f14;offset2+=8,j++)
@@ -495,7 +495,7 @@ entry->f8=fn_800A9A78(arg0,entry->f0); return 1;
 }
 
 s32 fn_800A9E84(void *arg0, u32 *arg1) {
-void *fn_800A99EC(void*,s32);
+void *fn_800A99EC(S800A9274 *,s32);
 M2C_UNK fn_8000ED4C(char*,...);
 extern char lbl_803B8E98[];
 T_fn_800A9E84_p *p;
@@ -503,7 +503,7 @@ s32 i;
 u32 *entries;
 u32 sum;
 if(!arg1 || arg1[0]!=0x47434152) { fn_8000ED4C(lbl_803B8E98+0x6b); return 0; }
-p=fn_800A99EC(arg0,arg1[4]);
+p=fn_800A99EC((S800A9274 *)arg0,arg1[4]);
 if(!p || p->f4!=(s32)arg1[5]) { fn_8000ED4C(lbl_803B8E98+0x26,arg1[4]); return 0; }
 entries=arg1+8;
 sum=0;

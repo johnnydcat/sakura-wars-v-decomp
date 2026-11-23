@@ -222,33 +222,9 @@ typedef struct S8038068C { S8038068C_MEMBERS } S8038068C;
     s32 f30B0;
 typedef struct Obj80439680 { Obj80439680_MEMBERS } Obj80439680;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_CopyPadSample_dst T_CopyPadSample_dst;
-typedef struct T_CopyPadSample_src T_CopyPadSample_src;
-typedef struct T_SnapshotPadSample_dst T_SnapshotPadSample_dst;
-typedef struct T_SnapshotPadSample_src T_SnapshotPadSample_src;
-typedef struct T_ResetSnapshotPadSample_dst T_ResetSnapshotPadSample_dst;
-typedef struct T_ResetSnapshotPadSample_src T_ResetSnapshotPadSample_src;
 typedef struct T_fn_8037FE2C_arg0 T_fn_8037FE2C_arg0;
 typedef struct T_fn_8037FF10_node T_fn_8037FF10_node;
 typedef struct T_fn_8037F9D8_temp_r3 T_fn_8037F9D8_temp_r3;
-#define T_CopyPadSample_dst_MEMBERS \
-    u8 unused;
-struct T_CopyPadSample_dst { T_CopyPadSample_dst_MEMBERS };
-#define T_CopyPadSample_src_MEMBERS \
-    u8 unused;
-struct T_CopyPadSample_src { T_CopyPadSample_src_MEMBERS };
-#define T_SnapshotPadSample_dst_MEMBERS \
-    u8 unused;
-struct T_SnapshotPadSample_dst { T_SnapshotPadSample_dst_MEMBERS };
-#define T_SnapshotPadSample_src_MEMBERS \
-    u8 unused;
-struct T_SnapshotPadSample_src { T_SnapshotPadSample_src_MEMBERS };
-#define T_ResetSnapshotPadSample_dst_MEMBERS \
-    u8 unused;
-struct T_ResetSnapshotPadSample_dst { T_ResetSnapshotPadSample_dst_MEMBERS };
-#define T_ResetSnapshotPadSample_src_MEMBERS \
-    u8 unused;
-struct T_ResetSnapshotPadSample_src { T_ResetSnapshotPadSample_src_MEMBERS };
 #define T_fn_8037FE2C_arg0_MEMBERS \
     u8 p0[0x1A]; \
     u8 f1A; \
@@ -261,34 +237,11 @@ struct T_fn_8037FE2C_arg0 { T_fn_8037FE2C_arg0_MEMBERS };
 struct T_fn_8037FF10_node { T_fn_8037FF10_node_MEMBERS };
 #define T_fn_8037F9D8_temp_r3_MEMBERS \
     u8 p0[0x18]; \
-    u8 f18;
+    u8 f18; \
+    u8 p19[0xFF];
 struct T_fn_8037F9D8_temp_r3 { T_fn_8037F9D8_temp_r3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_CopyPadSample_dst_2 T_CopyPadSample_dst_2;
-typedef struct T_CopyPadSample_src_2 T_CopyPadSample_src_2;
-typedef struct T_SnapshotPadSample_dst_2 T_SnapshotPadSample_dst_2;
-typedef struct T_SnapshotPadSample_src_2 T_SnapshotPadSample_src_2;
-typedef struct T_ResetSnapshotPadSample_dst_2 T_ResetSnapshotPadSample_dst_2;
-typedef struct T_ResetSnapshotPadSample_src_2 T_ResetSnapshotPadSample_src_2;
 typedef struct T_fn_8037FE2C_arg0_2 T_fn_8037FE2C_arg0_2;
-#define T_CopyPadSample_dst_2_MEMBERS \
-    u8 unused;
-struct T_CopyPadSample_dst_2 { T_CopyPadSample_dst_2_MEMBERS };
-#define T_CopyPadSample_src_2_MEMBERS \
-    u8 unused;
-struct T_CopyPadSample_src_2 { T_CopyPadSample_src_2_MEMBERS };
-#define T_SnapshotPadSample_dst_2_MEMBERS \
-    u8 unused;
-struct T_SnapshotPadSample_dst_2 { T_SnapshotPadSample_dst_2_MEMBERS };
-#define T_SnapshotPadSample_src_2_MEMBERS \
-    u8 unused;
-struct T_SnapshotPadSample_src_2 { T_SnapshotPadSample_src_2_MEMBERS };
-#define T_ResetSnapshotPadSample_dst_2_MEMBERS \
-    u8 unused;
-struct T_ResetSnapshotPadSample_dst_2 { T_ResetSnapshotPadSample_dst_2_MEMBERS };
-#define T_ResetSnapshotPadSample_src_2_MEMBERS \
-    u8 unused;
-struct T_ResetSnapshotPadSample_src_2 { T_ResetSnapshotPadSample_src_2_MEMBERS };
 #define T_fn_8037FE2C_arg0_2_MEMBERS \
     u8 p0[0x1A]; \
     volatile u8 f1A; \
@@ -298,165 +251,165 @@ struct T_fn_8037FE2C_arg0_2 { T_fn_8037FE2C_arg0_2_MEMBERS };
 
 typedef struct { u32 words[20]; } PadExtension80;
 typedef struct { u32 x,y; } PadCopyPair;
-static inline void CopyPadSample(void *dst, const void *src) {
- ((S_CopyPadSample_8037F9D0 *)dst)->f0=((TCopyPadSample_src *)src)->f0;
- ((S_CopyPadSample_8037F9D0 *)dst)->f4=((TCopyPadSample_src *)src)->f4;
- ((S_CopyPadSample_8037F9D0 *)dst)->f8=((TCopyPadSample_src *)src)->f8;
+static inline void CopyPadSample(S_CopyPadSample_8037F9D0 *dst, TCopyPadSample_src *src) {
+ dst->f0=src->f0;
+ dst->f4=src->f4;
+ dst->f8=src->f8;
  M2C_FIELD(dst,PadCopyPair*,12)=M2C_FIELD(src,PadCopyPair*,12);
- ((S_CopyPadSample_8037F9D0 *)dst)->f14=((TCopyPadSample_src *)src)->f14;
- ((S_CopyPadSample_8037F9D0 *)dst)->f18=((TCopyPadSample_src *)src)->f18;
- ((S_CopyPadSample_8037F9D0 *)dst)->f1C=((TCopyPadSample_src *)src)->f1C;
+ dst->f14=src->f14;
+ dst->f18=src->f18;
+ dst->f1C=src->f1C;
  M2C_FIELD(dst,PadCopyPair*,32)=M2C_FIELD(src,PadCopyPair*,32);
  M2C_FIELD(dst,PadCopyPair*,40)=M2C_FIELD(src,PadCopyPair*,40);
- ((S_CopyPadSample_8037F9D0 *)dst)->f30=((TCopyPadSample_src *)src)->f30;
+ dst->f30=src->f30;
  M2C_FIELD(dst,PadCopyPair*,52)=M2C_FIELD(src,PadCopyPair*,52);
  M2C_FIELD(dst,PadCopyPair*,60)=M2C_FIELD(src,PadCopyPair*,60);
- ((S_CopyPadSample_8037F9D0 *)dst)->f44=((TCopyPadSample_src *)src)->f44;
- ((S_CopyPadSample_8037F9D0 *)dst)->f48=((TCopyPadSample_src *)src)->f48;
- ((S_CopyPadSample_8037F9D0 *)dst)->f4C=((TCopyPadSample_src *)src)->f4C;
- ((S_CopyPadSample_8037F9D0 *)dst)->f50=((TCopyPadSample_src *)src)->f50;
+ dst->f44=src->f44;
+ dst->f48=src->f48;
+ dst->f4C=src->f4C;
+ dst->f50=src->f50;
  M2C_FIELD(dst,PadCopyPair*,84)=M2C_FIELD(src,PadCopyPair*,84);
- ((S_CopyPadSample_8037F9D0 *)dst)->f5C=((TCopyPadSample_src *)src)->f5C;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5D=((TCopyPadSample_src *)src)->f5D;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5E=((TCopyPadSample_src *)src)->f5E;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5F=((TCopyPadSample_src *)src)->f5F;
+ dst->f5C=src->f5C;
+ dst->f5D=src->f5D;
+ dst->f5E=src->f5E;
+ dst->f5F=src->f5F;
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
 
-static inline void SnapshotPadSample(void *dst,const void *src){
- s32 v0=((TSnapshotPadSample_src *)src)->f0;
- s32 v1=((TSnapshotPadSample_src *)src)->f4;
- s32 v2=((TSnapshotPadSample_src *)src)->f8;
- s32 v3=((TSnapshotPadSample_src *)src)->fC;
- s32 v4=((TSnapshotPadSample_src *)src)->f10;
- s32 v5=((TSnapshotPadSample_src *)src)->f14;
- f32 v6=((TSnapshotPadSample_src *)src)->f18;
- f32 v7=((TSnapshotPadSample_src *)src)->f1C;
- s32 v8=((TSnapshotPadSample_src *)src)->f20;
- s32 v9=((TSnapshotPadSample_src *)src)->f24;
- s32 v10=((TSnapshotPadSample_src *)src)->f28;
- s32 v11=((TSnapshotPadSample_src *)src)->f2C;
- f32 v12=((TSnapshotPadSample_src *)src)->f30;
- s32 v13=((TSnapshotPadSample_src *)src)->f34;
- s32 v14=((TSnapshotPadSample_src *)src)->f38;
- s32 v15=((TSnapshotPadSample_src *)src)->f3C;
- s32 v16=((TSnapshotPadSample_src *)src)->f40;
- f32 v17=((TSnapshotPadSample_src *)src)->f44;
- f32 v18=((TSnapshotPadSample_src *)src)->f48;
- f32 v19=((TSnapshotPadSample_src *)src)->f4C;
- f32 v20=((TSnapshotPadSample_src *)src)->f50;
- s32 v21=((TSnapshotPadSample_src *)src)->f54;
- s32 v22=((TSnapshotPadSample_src *)src)->f58;
- u8 v23=((TSnapshotPadSample_src *)src)->f5C;
- u8 v24=((TSnapshotPadSample_src *)src)->f5D;
- u8 v25=((TSnapshotPadSample_src *)src)->f5E;
- u8 v26=((TSnapshotPadSample_src *)src)->f5F;
- ((S_CopyPadSample_8037F9D0 *)dst)->f0=v0;
- ((S_CopyPadSample_8037F9D0 *)dst)->f4=v1;
- ((S_CopyPadSample_8037F9D0 *)dst)->f8=v2;
- ((S_CopyPadSample_8037F9D0 *)dst)->fC=v3;
- ((S_CopyPadSample_8037F9D0 *)dst)->f10=v4;
- ((S_CopyPadSample_8037F9D0 *)dst)->f14=v5;
- ((S_CopyPadSample_8037F9D0 *)dst)->f18=v6;
- ((S_CopyPadSample_8037F9D0 *)dst)->f1C=v7;
- ((S_CopyPadSample_8037F9D0 *)dst)->f20=v8;
- ((S_CopyPadSample_8037F9D0 *)dst)->f24=v9;
- ((S_CopyPadSample_8037F9D0 *)dst)->f28=v10;
- ((S_CopyPadSample_8037F9D0 *)dst)->f2C=v11;
- ((S_CopyPadSample_8037F9D0 *)dst)->f30=v12;
- ((S_CopyPadSample_8037F9D0 *)dst)->f34=v13;
- ((S_CopyPadSample_8037F9D0 *)dst)->f38=v14;
- ((S_CopyPadSample_8037F9D0 *)dst)->f3C=v15;
- ((S_CopyPadSample_8037F9D0 *)dst)->f40=v16;
- ((S_CopyPadSample_8037F9D0 *)dst)->f44=v17;
- ((S_CopyPadSample_8037F9D0 *)dst)->f48=v18;
- ((S_CopyPadSample_8037F9D0 *)dst)->f4C=v19;
- ((S_CopyPadSample_8037F9D0 *)dst)->f50=v20;
- ((S_CopyPadSample_8037F9D0 *)dst)->f54=v21;
- ((S_CopyPadSample_8037F9D0 *)dst)->f58=v22;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5C=v23;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5D=v24;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5E=v25;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5F=v26;
+static inline void SnapshotPadSample(S_CopyPadSample_8037F9D0 *dst,TSnapshotPadSample_src *src){
+ s32 v0=src->f0;
+ s32 v1=src->f4;
+ s32 v2=src->f8;
+ s32 v3=src->fC;
+ s32 v4=src->f10;
+ s32 v5=src->f14;
+ f32 v6=src->f18;
+ f32 v7=src->f1C;
+ s32 v8=src->f20;
+ s32 v9=src->f24;
+ s32 v10=src->f28;
+ s32 v11=src->f2C;
+ f32 v12=src->f30;
+ s32 v13=src->f34;
+ s32 v14=src->f38;
+ s32 v15=src->f3C;
+ s32 v16=src->f40;
+ f32 v17=src->f44;
+ f32 v18=src->f48;
+ f32 v19=src->f4C;
+ f32 v20=src->f50;
+ s32 v21=src->f54;
+ s32 v22=src->f58;
+ u8 v23=src->f5C;
+ u8 v24=src->f5D;
+ u8 v25=src->f5E;
+ u8 v26=src->f5F;
+ dst->f0=v0;
+ dst->f4=v1;
+ dst->f8=v2;
+ dst->fC=v3;
+ dst->f10=v4;
+ dst->f14=v5;
+ dst->f18=v6;
+ dst->f1C=v7;
+ dst->f20=v8;
+ dst->f24=v9;
+ dst->f28=v10;
+ dst->f2C=v11;
+ dst->f30=v12;
+ dst->f34=v13;
+ dst->f38=v14;
+ dst->f3C=v15;
+ dst->f40=v16;
+ dst->f44=v17;
+ dst->f48=v18;
+ dst->f4C=v19;
+ dst->f50=v20;
+ dst->f54=v21;
+ dst->f58=v22;
+ dst->f5C=v23;
+ dst->f5D=v24;
+ dst->f5E=v25;
+ dst->f5F=v26;
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
-s32 fn_8037FB84(void *arg0, s32 arg1, f32 *arg2, f32 *arg3);
-static inline void UpdatePadSample(u8 *p){
+s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3);
+static inline void UpdatePadSample(S_ResetCopyPadSample_8037F9D0 *p){
  f32 y,x;
- SnapshotPadSample(p+0x68,p+0x490);
- ((S_ResetCopyPadSample_8037F9D0 *)p)->f120=fn_8037FB84(p+0x490,((S_ResetCopyPadSample_8037F9D0 *)p)->f3090,&x,&y);
- ((S_ResetCopyPadSample_8037F9D0 *)p)->f118=x;((S_ResetCopyPadSample_8037F9D0 *)p)->f11C=y;
+ SnapshotPadSample((S_CopyPadSample_8037F9D0 *)((u8 *)p + 0x68),(TSnapshotPadSample_src *)((u8 *)p + 0x490));
+ p->f120=fn_8037FB84((S8037FB84 *)((u8 *)p + 0x490),p->f3090,&x,&y);
+ p->f118=x;p->f11C=y;
 }
-static inline void ResetSnapshotPadSample(void *dst,const void *src){
+static inline void ResetSnapshotPadSample(S_CopyPadSample_8037F9D0 *dst,TResetSnapshotPadSample_src *src){
  u32 zero=0;
  u32 flags=zero|4;
- s32 v0=((TResetSnapshotPadSample_src *)src)->f0;
- s32 v1=((TResetSnapshotPadSample_src *)src)->f4;
- s32 v2=((TResetSnapshotPadSample_src *)src)->f8;
- s32 v3=((TResetSnapshotPadSample_src *)src)->fC;
- s32 v4=((TResetSnapshotPadSample_src *)src)->f10;
- s32 v5=((TResetSnapshotPadSample_src *)src)->f14;
- f32 v6=((TResetSnapshotPadSample_src *)src)->f18;
- f32 v7=((TResetSnapshotPadSample_src *)src)->f1C;
- s32 v8=((TResetSnapshotPadSample_src *)src)->f20;
- s32 v9=((TResetSnapshotPadSample_src *)src)->f24;
- s32 v10=((TResetSnapshotPadSample_src *)src)->f28;
- s32 v11=((TResetSnapshotPadSample_src *)src)->f2C;
- f32 v12=((TResetSnapshotPadSample_src *)src)->f30;
- s32 v13=((TResetSnapshotPadSample_src *)src)->f34;
- s32 v14=((TResetSnapshotPadSample_src *)src)->f38;
- s32 v15=((TResetSnapshotPadSample_src *)src)->f3C;
- s32 v16=((TResetSnapshotPadSample_src *)src)->f40;
- f32 v17=((TResetSnapshotPadSample_src *)src)->f44;
- f32 v18=((TResetSnapshotPadSample_src *)src)->f48;
- f32 v19=((TResetSnapshotPadSample_src *)src)->f4C;
- f32 v20=((TResetSnapshotPadSample_src *)src)->f50;
- s32 v21=((TResetSnapshotPadSample_src *)src)->f54;
- s32 v22=((TResetSnapshotPadSample_src *)src)->f58;
- u8 v23=((TResetSnapshotPadSample_src *)src)->f5C;
- u8 v24=((TResetSnapshotPadSample_src *)src)->f5D;
- u8 v25=((TResetSnapshotPadSample_src *)src)->f5E;
- u8 v26=((TResetSnapshotPadSample_src *)src)->f5F;
- ((S_CopyPadSample_8037F9D0 *)dst)->fB8=zero;
+ s32 v0=src->f0;
+ s32 v1=src->f4;
+ s32 v2=src->f8;
+ s32 v3=src->fC;
+ s32 v4=src->f10;
+ s32 v5=src->f14;
+ f32 v6=src->f18;
+ f32 v7=src->f1C;
+ s32 v8=src->f20;
+ s32 v9=src->f24;
+ s32 v10=src->f28;
+ s32 v11=src->f2C;
+ f32 v12=src->f30;
+ s32 v13=src->f34;
+ s32 v14=src->f38;
+ s32 v15=src->f3C;
+ s32 v16=src->f40;
+ f32 v17=src->f44;
+ f32 v18=src->f48;
+ f32 v19=src->f4C;
+ f32 v20=src->f50;
+ s32 v21=src->f54;
+ s32 v22=src->f58;
+ u8 v23=src->f5C;
+ u8 v24=src->f5D;
+ u8 v25=src->f5E;
+ u8 v26=src->f5F;
+ dst->fB8=zero;
  M2C_FIELD(dst,u16*,-0x4C)=zero;
  M2C_FIELD(dst,u8*,-0x4E)=flags;
- ((S_CopyPadSample_8037F9D0 *)dst)->f0=v0;
- ((S_CopyPadSample_8037F9D0 *)dst)->f4=v1;
- ((S_CopyPadSample_8037F9D0 *)dst)->f8=v2;
- ((S_CopyPadSample_8037F9D0 *)dst)->fC=v3;
- ((S_CopyPadSample_8037F9D0 *)dst)->f10=v4;
- ((S_CopyPadSample_8037F9D0 *)dst)->f14=v5;
- ((S_CopyPadSample_8037F9D0 *)dst)->f18=v6;
- ((S_CopyPadSample_8037F9D0 *)dst)->f1C=v7;
- ((S_CopyPadSample_8037F9D0 *)dst)->f20=v8;
- ((S_CopyPadSample_8037F9D0 *)dst)->f24=v9;
- ((S_CopyPadSample_8037F9D0 *)dst)->f28=v10;
- ((S_CopyPadSample_8037F9D0 *)dst)->f2C=v11;
- ((S_CopyPadSample_8037F9D0 *)dst)->f30=v12;
- ((S_CopyPadSample_8037F9D0 *)dst)->f34=v13;
- ((S_CopyPadSample_8037F9D0 *)dst)->f38=v14;
- ((S_CopyPadSample_8037F9D0 *)dst)->f3C=v15;
- ((S_CopyPadSample_8037F9D0 *)dst)->f40=v16;
- ((S_CopyPadSample_8037F9D0 *)dst)->f44=v17;
- ((S_CopyPadSample_8037F9D0 *)dst)->f48=v18;
- ((S_CopyPadSample_8037F9D0 *)dst)->f4C=v19;
- ((S_CopyPadSample_8037F9D0 *)dst)->f50=v20;
- ((S_CopyPadSample_8037F9D0 *)dst)->f54=v21;
- ((S_CopyPadSample_8037F9D0 *)dst)->f58=v22;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5C=v23;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5D=v24;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5E=v25;
- ((S_CopyPadSample_8037F9D0 *)dst)->f5F=v26;
+ dst->f0=v0;
+ dst->f4=v1;
+ dst->f8=v2;
+ dst->fC=v3;
+ dst->f10=v4;
+ dst->f14=v5;
+ dst->f18=v6;
+ dst->f1C=v7;
+ dst->f20=v8;
+ dst->f24=v9;
+ dst->f28=v10;
+ dst->f2C=v11;
+ dst->f30=v12;
+ dst->f34=v13;
+ dst->f38=v14;
+ dst->f3C=v15;
+ dst->f40=v16;
+ dst->f44=v17;
+ dst->f48=v18;
+ dst->f4C=v19;
+ dst->f50=v20;
+ dst->f54=v21;
+ dst->f58=v22;
+ dst->f5C=v23;
+ dst->f5D=v24;
+ dst->f5E=v25;
+ dst->f5F=v26;
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
 
-static inline void ResetCopyPadSample(u8 *dst,const u8 *src){
+static inline void ResetCopyPadSample(S_ResetCopyPadSample_8037F9D0 *dst,const u8 *src){
  u32 zero=0;
- ((S_ResetCopyPadSample_8037F9D0 *)dst)->f120=zero;
- ((S_ResetCopyPadSample_8037F9D0 *)dst)->f1C=zero;
- ((S_ResetCopyPadSample_8037F9D0 *)dst)->f1A=zero;
- ((S_ResetCopyPadSample_8037F9D0 *)dst)->f1A|=4;
- CopyPadSample(dst+0x68,src+0x490);
+ dst->f120=zero;
+ dst->f1C=zero;
+ dst->f1A=zero;
+ dst->f1A|=4;
+ CopyPadSample((S_CopyPadSample_8037F9D0 *)((u8 *)dst + 0x68),(TCopyPadSample_src *)(src+0x490));
 }
 
 M2C_UNK fn_80379EB8(void *, ...);
@@ -516,10 +469,10 @@ s32 fn_8037F9D0(void) {
 s32 fn_8037F9D8(void) {
     void *fn_8000D760(M2C_UNK);
     M2C_UNK fn_80379EB8(void *, ...);
-    s32 fn_8037FD54(void *);
+    s32 fn_8037FD54(Obj80439680 *);
     extern s32 lbl_80570A98;
     extern const u8 lbl_803DA708[];
-    void *temp_r3;
+    Obj80439680 *temp_r3;
     s32 var_r3;
 
     if (lbl_80570A98 != 0) {
@@ -588,7 +541,7 @@ void fn_8037FB80(void) {
 
 }
 
-s32 fn_8037FB84(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
+s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
     f32 sx;
     f32 sy;
@@ -597,10 +550,10 @@ s32 fn_8037FB84(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
     *arg2 = 0.0f;
     *arg3 = 0.0f;
-    if (((S8037FB84 *)arg0)->f5E <= 0) {
+    if (arg0->f5E <= 0) {
         return 0;
     }
-    kind = ((S8037FB84 *)arg0)->f5F;
+    kind = arg0->f5F;
     if (kind != 2 && kind != 5 && kind != 8) {
         return 0;
     }
@@ -621,66 +574,66 @@ s32 fn_8037FB84(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8037FD54(void *arg0);
+s32 fn_8037FD54(Obj80439680 *arg0);
 
-s32 fn_8037FD54(void *arg0) {
+s32 fn_8037FD54(Obj80439680 *arg0) {
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
     void *memset(void *, s32, u32);
     void *fn_8038059C(S8038059C *);
     void *fn_8038064C(void *, s32);
     extern void * lbl_80439680[];
-    u8 *entry;
+    T_fn_8037F9D8_temp_r3 *entry;
     u8 *buf;
     s32 i;
 
-    ((Obj80439680 *)arg0)->f0 = 0x45534142;
-    ((Obj80439680 *)arg0)->f4 = 0;
-    ((Obj80439680 *)arg0)->f8 = 0;
-    ((Obj80439680 *)arg0)->fC = 0;
-    ((Obj80439680 *)arg0)->f10 = lbl_80439680;
-    fn_80215630((u8 *) arg0 + 0x18, fn_8038059C, fn_8038064C, 0x118, 4);
-    ((Obj80439680 *)arg0)->f0 = 0x53444150;
-    entry = arg0;
+    arg0->f0 = 0x45534142;
+    arg0->f4 = 0;
+    arg0->f8 = 0;
+    arg0->fC = 0;
+    arg0->f10 = lbl_80439680;
+    fn_80215630(&arg0->f18, fn_8038059C, fn_8038064C, 0x118, 4);
+    arg0->f0 = 0x53444150;
+    entry = (T_fn_8037F9D8_temp_r3 *)((void *)arg0);
     buf = (u8 *) arg0 + 0x490;
-    ((Obj80439680 *)arg0)->f47C = 0;
-    ((Obj80439680 *)arg0)->f478 = 4;
-    ((Obj80439680 *)arg0)->f488 = 0;
-    for (i = 0; i < ((Obj80439680 *)arg0)->f478; i++) {
-        ((T_fn_8037F9D8_temp_r3 *)entry)->f18 = i;
+    arg0->f47C = 0;
+    arg0->f478 = 4;
+    arg0->f488 = 0;
+    for (i = 0; i < arg0->f478; i++) {
+        entry->f18 = i;
         memset(buf, 0, 0xB00);
-        entry += 0x118;
+        entry++;
         buf += 0xB00;
     }
-    ((Obj80439680 *)arg0)->f484 = 0;
-    ((Obj80439680 *)arg0)->f480 = 0;
+    arg0->f484 = 0;
+    arg0->f480 = 0;
     return (s32) arg0;
 }
 
-void *fn_8037FE2C(void *arg0, s32 arg1) {
+void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
     extern void * lbl_80439680[];
     extern u8 lbl_803DF4E0[];
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_80215728(void *, void *, s32, s32);
     extern u8 fn_8038064C[];
-    u8 *entry;
+    T_fn_8037FE2C_arg0 *entry;
     s32 i;
 
     if (arg0 != NULL) {
-        ((Obj80439680 *)arg0)->f10 = lbl_80439680;
-        entry = arg0;
-        for (i = 0; i < ((Obj80439680 *)arg0)->f478; i++) {
-            if (((T_fn_8037FE2C_arg0 *)entry)->f1A & 0x80) {
-                ((T_fn_8037FE2C_arg0 *)entry)->f1A = ((T_fn_8037FE2C_arg0_2 *)entry)->f1A & 0x7F; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+        arg0->f10 = lbl_80439680;
+        entry = (T_fn_8037FE2C_arg0 *)((void *)arg0);
+        for (i = 0; i < arg0->f478; i++) {
+            if (entry->f1A & 0x80) {
+                entry->f1A = ((T_fn_8037FE2C_arg0_2 *)entry)->f1A & 0x7F; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
             }
-            entry += 0x118;
+            entry = (T_fn_8037FE2C_arg0 *)((u8 *)entry + 0x118);
         }
-        if (((T_fn_8037FE2C_arg0 *)arg0)->f47C & 0x80000000) {
-            ((Obj80439680 *)arg0)->f47C = ((T_fn_8037FE2C_arg0_2 *)arg0)->f47C & 0x7FFFFFFF;
+        if (arg0->f47C & 0x80000000) {
+            arg0->f47C = ((T_fn_8037FE2C_arg0_2 *)arg0)->f47C & 0x7FFFFFFF;
         }
-        fn_80215728((u8 *)arg0 + 0x18, fn_8038064C, 0x118, 4);
+        fn_80215728(&arg0->f18, fn_8038064C, 0x118, 4);
         if (arg0 != NULL) {
-            ((Obj80439680 *)arg0)->f10 = lbl_803DF4E0;
-            ((Obj80439680 *)arg0)->f0 = 0x44414544;
+            arg0->f10 = lbl_803DF4E0;
+            arg0->f0 = 0x44414544;
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -703,7 +656,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  M2C_UNK fn_8033D650(s32,s32);
  M2C_UNK fn_802C2CF0(s32);
  s32 fn_80340080(s32,void*,s32,void*);
- s32 fn_8038068C(void*);
+ s32 fn_8038068C(S8038068C *);
  extern u8 lbl_805106A0[0x4B000];
  extern const u8 lbl_803DA708[];
  
@@ -749,10 +702,10 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  switch(status){
  case -7:break; case -3:case -2:break;
  case 0:
- UpdatePadSample((u8*)arg0);
+ UpdatePadSample((S_ResetCopyPadSample_8037F9D0 *)((u8*)arg0));
  break;
  case -1:
- ResetSnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
+ ResetSnapshotPadSample((S_CopyPadSample_8037F9D0 *)&arg0->f68,(TResetSnapshotPadSample_src *)((u8*)arg0+0x490));
  break;
  }
  for(i=1;i<arg0->f478;i++){
@@ -760,11 +713,11 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  case -7:break; case -3:case -2:break;
  case 0:fn_802C2CF0(i);
  case -1:
- ResetCopyPadSample((u8*)arg0+i*0x118,(u8*)arg0+i*0xB00);break;
+ ResetCopyPadSample((S_ResetCopyPadSample_8037F9D0 *)((u8*)arg0+i*0x118),(u8*)arg0+i*0xB00);break;
  }
  }
  for(i=0;i<arg0->f478;i++){
- result=fn_8038068C((u8*)arg0+i*0x118+0x18);all=all&&result;
+ result=fn_8038068C((S8038068C *)((u8*)arg0+i*0x118+0x18));all=all&&result;
  }
  if(!all)fn_80379EB8((u8 *)lbl_803DA708+0xA3);
  node=((void *)arg0->f488);linked=1;
@@ -819,16 +772,16 @@ void *fn_8038064C(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_8038068C(void *arg0);
+s32 fn_8038068C(S8038068C *arg0);
 
-s32 fn_8038068C(void *arg0) {
+s32 fn_8038068C(S8038068C *arg0) {
 M2C_UNK fn_8037EEDC(void *,s32,s32);
 M2C_UNK fn_8037EDD0(void *,void *,s32);
 M2C_UNK fn_80379EB8(void *,...);
 void fn_80380920(S8038068C *);
 void fn_80380E48(S8038068C *);
 extern const u8 lbl_803DA708[];
-s32 state=((S8038068C *)arg0)->f4;
+s32 state=arg0->f4;
 if(state==0)goto reset; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
 if(state==500)goto init;
 if(state==501)goto copy;
@@ -836,23 +789,23 @@ if(state==1000)goto copy;
 if(state==1001)goto update;
 if(state==1002)goto restart;
 if(state==1003)goto reset;
-((S8038068C *)arg0)->f4=-1;
+arg0->f4=-1;
 return 0;
 reset:
-((S8038068C *)arg0)->f4=0;
-((S8038068C *)arg0)->f14=0;
-((S8038068C *)arg0)->f2&=0xBF;
-((S8038068C *)arg0)->f10=0;
-((S8038068C *)arg0)->f28=0;
-((S8038068C *)arg0)->f38=0;
-((S8038068C *)arg0)->f48=0;
+arg0->f4=0;
+arg0->f14=0;
+arg0->f2&=0xBF;
+arg0->f10=0;
+arg0->f28=0;
+arg0->f38=0;
+arg0->f48=0;
 fn_8037EEDC((u8*)arg0+0x30,0,8);
-fn_8037EEDC((u8*)arg0+0x40,0,8);
-((S8038068C *)arg0)->f3=0;
+fn_8037EEDC(&arg0->f40,0,8);
+arg0->f3=0;
 init:
-((S8038068C *)arg0)->f4=500;
-if(((S8038068C *)arg0)->fAD!=0)goto update;
-switch(((S8038068C *)arg0)->fAC){
+arg0->f4=500;
+if(arg0->fAD!=0)goto update;
+switch(arg0->fAC){
 case 253: fn_80379EB8((u8 *)lbl_803DA708+219);break;
 case 16: fn_80379EB8((u8 *)lbl_803DA708+237);break;
 case 17: fn_80379EB8((u8 *)lbl_803DA708+258);break;
@@ -861,29 +814,29 @@ case 251: fn_80379EB8((u8 *)lbl_803DA708+311);break;
 case 252: fn_80379EB8((u8 *)lbl_803DA708+340);break;
 case 255: fn_80379EB8((u8 *)lbl_803DA708+362);break;
 }
-((S8038068C *)arg0)->f38=0x1FF00FF3FFFULL;
-((S8038068C *)arg0)->f40=1;
-((S8038068C *)arg0)->f41=1;
-((S8038068C *)arg0)->f42=1;
-((S8038068C *)arg0)->f43=1;
-((S8038068C *)arg0)->f44=1;
-((S8038068C *)arg0)->f45=1;
-((S8038068C *)arg0)->f46=1;
-((S8038068C *)arg0)->f47=1;
-((S8038068C *)arg0)->f48=1;
-((S8038068C *)arg0)->f4++;
+arg0->f38=0x1FF00FF3FFFULL;
+arg0->f40=1;
+arg0->f41=1;
+arg0->f42=1;
+arg0->f43=1;
+arg0->f44=1;
+arg0->f45=1;
+arg0->f46=1;
+arg0->f47=1;
+arg0->f48=1;
+arg0->f4++;
 copy:
-((S8038068C *)arg0)->f4=1000;
-((S8038068C *)arg0)->f2|=0x60;
-((S8038068C *)arg0)->f28=((S8038068C *)arg0)->f38;
-fn_8037EDD0((u8*)arg0+0x30,(u8*)arg0+0x40,8);
-((S8038068C *)arg0)->f4++;
+arg0->f4=1000;
+arg0->f2|=0x60;
+arg0->f28=arg0->f38;
+fn_8037EDD0((u8*)arg0+0x30,&arg0->f40,8);
+arg0->f4++;
 goto update;
 restart:
-((S8038068C *)arg0)->f4=state+1;
+arg0->f4=state+1;
 goto reset;
 update:
-if(!(((S8038068C *)arg0)->f2&0x40))return 1;
+if(!(arg0->f2&0x40))return 1;
 M2C_FIELD(arg0,u64*,0x10)=0;
 fn_80380920(arg0);
 fn_80380E48(arg0);

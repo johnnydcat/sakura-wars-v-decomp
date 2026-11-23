@@ -32,15 +32,16 @@ void fn_80065DF8(s32 arg0, s32 arg1, s32 arg2) {
  s32 fn_8037D4B4(s32,s32);
  void fn_8037D40C(s32,void*,s32);
  u32 stats[8];
- s32 size,item;
+ s32 size;
+ S80065DF8_item *item;
  if(arg0) {
  if(arg1) fn_8000ECA8(lbl_803B7D90);
  else fn_8000ECA8(lbl_803B7D90+0xD);
  if(arg2) {
- for(item=fn_8037D4B4(arg0,0);item;item=fn_8037D1A4(item,0)) {
- size=fn_8037D184(item,0);
- fn_8000ECA8(lbl_803B7D90+0x26,fn_8037D194(item,0),item,size,
- ((S80065DF8_item *)item)->f0,((S80065DF8_item *)item)->f1,((S80065DF8_item *)item)->f2,((S80065DF8_item *)item)->f3);
+ for(item=(S80065DF8_item *)fn_8037D4B4(arg0,0);(s32)item;item=(S80065DF8_item *)fn_8037D1A4((s32)item,0)) {
+ size=fn_8037D184((s32)item,0);
+ fn_8000ECA8(lbl_803B7D90+0x26,fn_8037D194((s32)item,0),(s32)item,size,
+ item->f0,item->f1,item->f2,item->f3);
  }
  fn_8000ECA8(lbl_803B7D90+0x56);
  }

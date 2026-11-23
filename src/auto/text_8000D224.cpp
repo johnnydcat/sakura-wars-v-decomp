@@ -44,11 +44,6 @@ typedef struct S8000CB44 { S8000CB44_MEMBERS } S8000CB44;
     u8 p4[0x4]; \
     s8 f8;
 typedef struct S8000D544 { S8000D544_MEMBERS } S8000D544;
-/* S8000DD0C: first parameter of fn_8000DD0C */
-#define S8000DD0C_MEMBERS \
-    u8 p0[0x14]; \
-    void *f14;
-typedef struct S8000DD0C { S8000DD0C_MEMBERS } S8000DD0C;
 /* Obj803DDFE0: vtable lbl_803DDFE0 (auto/text_8000B5C4.c); ctor/dtor fn_8000CDA0, fn_8000CDFC; alloc size 0x4C; base Obj803DFE00 */
 #define Obj803DDFE0_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -686,12 +681,12 @@ void fn_8000D204(s32 arg0, s32 arg1);
 
 void *fn_8000D224(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *);
-    void fn_8000D2C8(void *);
+    void fn_8000D2C8(Obj803DE048 *);
     s32 fn_80012054(s32);
 
     fn_800177E8(arg0);
     arg0->unk10 = (u8 *)lbl_803DE048;
-    fn_8000D2C8(arg0);
+    fn_8000D2C8((Obj803DE048 *)arg0);
     arg0->unk34 = 0;
     arg0->unk38 = 0;
     arg0->unk3C = arg2;
@@ -704,15 +699,15 @@ void *fn_8000D224(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-void fn_8000D2C8(void *arg0) {
-    ((Obj803DE048 *)arg0)->f34 = 0;
-    ((Obj803DE048 *)arg0)->f38 = 0;
-    ((Obj803DE048 *)arg0)->f3C = 0;
-    ((Obj803DE048 *)arg0)->f40 = 0;
-    ((Obj803DE048 *)arg0)->f44 = 0;
-    ((Obj803DE048 *)arg0)->f48 = 0;
-    ((Obj803DE048 *)arg0)->f4C = 0;
-    ((Obj803DE048 *)arg0)->f50 = 0;
+void fn_8000D2C8(Obj803DE048 *arg0) {
+    arg0->f34 = 0;
+    arg0->f38 = 0;
+    arg0->f3C = 0;
+    arg0->f40 = 0;
+    arg0->f44 = 0;
+    arg0->f48 = 0;
+    arg0->f4C = 0;
+    arg0->f50 = 0;
 }
 
 void fn_8001169C(s32);

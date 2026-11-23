@@ -78,17 +78,17 @@ extern s32 lbl_8056FDA0;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978(void *, void *, s32, s32);
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
+static inline void SetVec4_80031B38(Obj803E5A60 *p, f32 x, f32 y, f32 z, f32 w) {
     ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E5A60 *)p)->f4 = y;
-    ((Obj803E5A60 *)p)->f8 = z;
-    ((Obj803E5A60 *)p)->fC = w;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
-static inline void SetVec3(void *p, f32 x, f32 y, f32 z) {
+static inline void SetVec3(Obj803E5A60 *p, f32 x, f32 y, f32 z) {
     ((T_SetVec3_p *)p)->f0 = x;
-    ((Obj803E5A60 *)p)->f4 = y;
-    ((Obj803E5A60 *)p)->f8 = z;
+    p->f4 = y;
+    p->f8 = z;
 }
 
 M2C_UNK fn_8001BB14(s32 arg0);
@@ -185,35 +185,38 @@ void *fn_8001FE80(void *,s32);
 void fn_8036AFA8(void *,u32,void *,u32);
 
 u32 count,index;
-void *table,*found,*parent,*object;
+T_T_Obj803E5A60_28_30 *table;
+T_fn_800341BC_found *found;
+T_Obj803E5A60_28 *parent;
+T_T_Obj803E5A60_28_20 *object;
 u32 raw;
 f32 phase,rate;
 u32 flags=arg0->f0;
 if((flags&0x40000000)||!(flags&0x10000000)) return;
 parent=arg0->f28;
 {T_Obj803E5A60_2C *data=arg0->f2C;
-table=((T_Obj803E5A60_28 *)parent)->f30;
+table=parent->f30;
 index=data->f0;}
-count=((T_T_Obj803E5A60_28_30 *)table)->f18;
+count=table->f18;
 if(ABDA_SWAP32(index)>=ABDA_SWAP32(count)) return;
-{u32 id=*((T_T_Obj803E5A60_28_30 *)table)->f1C[ABDA_SWAP32(index)];
-found=fn_8001FE80(((V_fn_800341BC_arg0 *)arg0)->f8,ABDA_SWAP32(id));}
+{u32 id=*table->f1C[ABDA_SWAP32(index)];
+found=(T_fn_800341BC_found *)fn_8001FE80(((V_fn_800341BC_arg0 *)arg0)->f8,ABDA_SWAP32(id));}
 if(!found) return;
 {u32 frame=arg0->f2C->f4;
-if((s32)ABDA_SWAP32(frame)>=((T_fn_800341BC_found *)found)->f3C) return;}
+if((s32)ABDA_SWAP32(frame)>=found->f3C) return;}
 parent=arg0->f28;
-object=((T_Obj803E5A60_28 *)parent)->f20;
+object=parent->f20;
 if(!object) return;
-((T_Obj803E5A60_28 *)parent)->f24=10;
-((T_T_Obj803E5A60_28_20 *)object)->fC8=10;
+parent->f24=10;
+object->fC8=10;
 raw=arg0->f2C->f4;
 fn_8036AFA8(object,1,found,ABDA_SWAP32(raw));
 raw=arg0->f2C->f8;
 phase=arg0->f54;
-((T_T_Obj803E5A60_28_20 *)object)->f9C=lbl_803B7B18[ABDA_SWAP32(raw)];
-((T_T_Obj803E5A60_28_20 *)object)->fA0=phase;
-SetVec4_80031B38((u8*)object+0xAC,arg0->f34,arg0->f38,arg0->f4C,arg0->f30);
-SetVec3((u8*)object+0x7C,arg0->f3C,arg0->f40,arg0->f44);
+object->f9C=lbl_803B7B18[ABDA_SWAP32(raw)];
+object->fA0=phase;
+SetVec4_80031B38((Obj803E5A60 *)((u8*)object+0xAC),arg0->f34,arg0->f38,arg0->f4C,arg0->f30);
+SetVec3((Obj803E5A60 *)((u8*)object+0x7C),arg0->f3C,arg0->f40,arg0->f44);
 rate=arg0->f48;
 if(0.0f!=rate) {
 if(arg0->f50<=0.0f) {
@@ -230,9 +233,9 @@ typedef struct V_fn_800343C8_arg0_a4 {
     u8 p0[0x30];
     V_fn_800343C8_arg0_a4_e a[1];
 } V_fn_800343C8_arg0_a4;
-void fn_800343C8(void *arg0, u32 arg1, f32 farg0) {
+void fn_800343C8(V_fn_800343C8_arg0_a4 *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 8U) {
-        ((V_fn_800343C8_arg0_a4 *)arg0)->a[arg1].f0 += farg0;
+        arg0->a[arg1].f0 += farg0;
     }
 }
 

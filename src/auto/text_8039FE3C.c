@@ -690,11 +690,11 @@ void fn_803A0AD0(void *arg0, void *arg1) {
     fn_8039E2A8((s32)arg0, (s32)m, (s32)arg1);
 }
 
-void fn_803A0C68(S803A0C68 *arg0, const void *arg1) {
-    arg0->f0 = ((T_fn_803A0C68_arg1 *)arg1)->f0;
-    arg0->f4 = ((T_fn_803A0C68_arg1 *)arg1)->f4;
-    arg0->f8 = ((T_fn_803A0C68_arg1 *)arg1)->f8;
-    arg0->fC = ((T_fn_803A0C68_arg1 *)arg1)->fC;
+void fn_803A0C68(S803A0C68 *arg0, const T_fn_803A0C68_arg1 *arg1) {
+    arg0->f0 = arg1->f0;
+    arg0->f4 = arg1->f4;
+    arg0->f8 = arg1->f8;
+    arg0->fC = arg1->fC;
 }
 
 s32 fn_803A0C8C(s32 arg0,s32 arg1,f32 farg0) {
@@ -752,7 +752,7 @@ void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
     arg0[3] = w;
 }
 
-void fn_803A0F2C(S803A0F2C *arg0, const void *arg1, const void *arg2, f32 farg0) {
+void fn_803A0F2C(S803A0F2C *arg0, const T_fn_803A0F2C_arg1 *arg1, const T_fn_803A0F2C_arg2 *arg2, f32 farg0) {
     
     f32 temp_f8;
     s32 z;
@@ -760,9 +760,9 @@ void fn_803A0F2C(S803A0F2C *arg0, const void *arg1, const void *arg2, f32 farg0)
     s32 x;
 
     temp_f8 = 1.0f - farg0;
-    x = (s32) (((f32) ((T_fn_803A0F2C_arg1 *)arg1)->f0 * temp_f8) + ((f32) ((T_fn_803A0F2C_arg2 *)arg2)->f0 * farg0));
-    y = (s32) (((f32) ((T_fn_803A0F2C_arg1 *)arg1)->f4 * temp_f8) + ((f32) ((T_fn_803A0F2C_arg2 *)arg2)->f4 * farg0));
-    z = (s32) (((f32) ((T_fn_803A0F2C_arg1 *)arg1)->f8 * temp_f8) + ((f32) ((T_fn_803A0F2C_arg2 *)arg2)->f8 * farg0));
+    x = (s32) (((f32) arg1->f0 * temp_f8) + ((f32) arg2->f0 * farg0));
+    y = (s32) (((f32) arg1->f4 * temp_f8) + ((f32) arg2->f4 * farg0));
+    z = (s32) (((f32) arg1->f8 * temp_f8) + ((f32) arg2->f8 * farg0));
     arg0->f0 = x;
     arg0->f4 = y;
     arg0->f8 = z;

@@ -23,8 +23,6 @@ typedef struct S800BF484 { S800BF484_MEMBERS } S800BF484;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_800BF260_arg0 T_fn_800BF260_arg0;
-typedef struct T_fn_800BF2AC_arg0 T_fn_800BF2AC_arg0;
-typedef struct T_fn_800BF56C_arg0 T_fn_800BF56C_arg0;
 #define S80362BB0_f120_MEMBERS \
     u8 p0[0x42]; \
     u16 f42; \
@@ -35,29 +33,6 @@ struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
     u8 p0[0x64]; \
     s32 f64;
 struct T_fn_800BF260_arg0 { T_fn_800BF260_arg0_MEMBERS };
-#define T_fn_800BF2AC_arg0_MEMBERS \
-    u8 p0[0x34]; \
-    s32 f34; \
-    u8 p38[0x4]; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    u8 p60[0x4]; \
-    s32 f64; \
-    s32 f68; \
-    s32 f6C; \
-    u32 f70;
-struct T_fn_800BF2AC_arg0 { T_fn_800BF2AC_arg0_MEMBERS };
-#define T_fn_800BF56C_arg0_MEMBERS \
-    u8 p0[0x64]; \
-    s32 f64;
-struct T_fn_800BF56C_arg0 { T_fn_800BF56C_arg0_MEMBERS };
 extern const u8 lbl_803B9758[];
 extern void *lbl_803EC888[];
 
@@ -81,7 +56,7 @@ struct VTask {
     virtual void v12(); virtual void v13(); virtual void v14();
 };
 
-static inline void TaskCall14(void *p) { ((VTask *)p)->v14(); } 
+static inline void TaskCall14(VTask *p) { p->v14(); } 
 
 M2C_UNK fn_80017824(void *, s32);
 M2C_UNK fn_80017884(void *);
@@ -182,16 +157,16 @@ void fn_800BF260(VTask *arg0) {
 }
 
 void fn_800BF2A4(void) {
-    M2C_UNK fn_800BF56C(void *arg0);
+    M2C_UNK fn_800BF56C(T_fn_800BF260_arg0 *arg0);
     ((M2C_UNK (*)(void))fn_800BF56C)();
 }
 
 void fn_800BF2A8(void) {
-    M2C_UNK fn_800BF56C(void *arg0);
+    M2C_UNK fn_800BF56C(T_fn_800BF260_arg0 *arg0);
     ((M2C_UNK (*)(void))fn_800BF56C)();
 }
 
-void fn_800BF2AC(void *arg0) {
+void fn_800BF2AC(Obj803EC888 *arg0) {
 M2C_UNK fn_8000FC28(void); M2C_UNK fn_8000FC40(void); M2C_UNK fn_8000FB90(s32);
 M2C_UNK fn_80363004(void *); M2C_UNK fn_80363074(void *);
 M2C_UNK fn_80362BB0(void *); M2C_UNK fn_80362998(void *,s32);
@@ -204,10 +179,10 @@ u64 value;
 u64 saved;
 void *mgr;
 fn_8000FC28();
-fn_8000FB90(((T_fn_800BF2AC_arg0 *)arg0)->f6C);
+fn_8000FB90(arg0->f6C);
 fn_80363004(lbl_805709A0);
 mgr=lbl_805709A0;
-value=((T_fn_800BF2AC_arg0 *)arg0)->f70;
+value=arg0->f70;
 saved=((S80362BB0_f120 *)((S80362BB0 *)mgr)->f120)->f42;
 fn_80362BB0(mgr);
 ((S80362BB0_f120 *)((S80362BB0 *)mgr)->f120)->f42=value&0xffff;
@@ -216,21 +191,21 @@ u32 restore=(u32)lbl_805709A0;
 fn_80362BB0((void *)restore);
 ((S80362BB0_f120 *)((S80362BB0 *)((void *)restore))->f120)->f4D&=0xf8;
 }
-fn_80362998(lbl_805709A0,((T_fn_800BF2AC_arg0 *)arg0)->f34);
+fn_80362998(lbl_805709A0,arg0->f34);
 fn_80362950(lbl_805709A0);
 fn_80362980(lbl_805709A0);
 fn_8039E28C();
-switch(((T_fn_800BF2AC_arg0 *)arg0)->f64) {
+switch(arg0->f64) {
 case 0: case 1: case 2: case 3:
-if(((T_fn_800BF2AC_arg0 *)arg0)->f68!=0) {
-QuadVertex_Set(&v[0],((T_fn_800BF2AC_arg0 *)arg0)->f3C,((T_fn_800BF2AC_arg0 *)arg0)->f40,((T_fn_800BF2AC_arg0 *)arg0)->f4C,((T_fn_800BF2AC_arg0 *)arg0)->f50,((T_fn_800BF2AC_arg0 *)arg0)->f54,-1);
-QuadVertex_Set(&v[1],((T_fn_800BF2AC_arg0 *)arg0)->f3C,((T_fn_800BF2AC_arg0 *)arg0)->f48,((T_fn_800BF2AC_arg0 *)arg0)->f4C,((T_fn_800BF2AC_arg0 *)arg0)->f50,((T_fn_800BF2AC_arg0 *)arg0)->f5C,-1);
-QuadVertex_Set(&v[2],((T_fn_800BF2AC_arg0 *)arg0)->f44,((T_fn_800BF2AC_arg0 *)arg0)->f40,((T_fn_800BF2AC_arg0 *)arg0)->f4C,((T_fn_800BF2AC_arg0 *)arg0)->f58,((T_fn_800BF2AC_arg0 *)arg0)->f54,-1);
-QuadVertex_Set(&v[3],((T_fn_800BF2AC_arg0 *)arg0)->f44,((T_fn_800BF2AC_arg0 *)arg0)->f48,((T_fn_800BF2AC_arg0 *)arg0)->f4C,((T_fn_800BF2AC_arg0 *)arg0)->f58,((T_fn_800BF2AC_arg0 *)arg0)->f5C,-1);
+if(arg0->f68!=0) {
+QuadVertex_Set(&v[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,-1);
+QuadVertex_Set(&v[1],arg0->f3C,arg0->f48,arg0->f4C,arg0->f50,arg0->f5C,-1);
+QuadVertex_Set(&v[2],arg0->f44,arg0->f40,arg0->f4C,arg0->f58,arg0->f54,-1);
+QuadVertex_Set(&v[3],arg0->f44,arg0->f48,arg0->f4C,arg0->f58,arg0->f5C,-1);
 fn_80362420(v,4,4,1);
 }
 break;
-case 4: TaskCall14(arg0); break;
+case 4: TaskCall14((VTask *)arg0); break;
 }
 fn_80362968(lbl_805709A0);
 {
@@ -285,16 +260,16 @@ s32 fn_800BF544(S800BF544 *arg0) {
     return 0;
 }
 
-M2C_UNK fn_800BF56C(void *arg0);
+M2C_UNK fn_800BF56C(T_fn_800BF260_arg0 *arg0);
 
-M2C_UNK fn_800BF56C(void *arg0) {
-    switch (((T_fn_800BF56C_arg0 *)arg0)->f64) {
+M2C_UNK fn_800BF56C(T_fn_800BF260_arg0 *arg0) {
+    switch (arg0->f64) {
     case 1:
-        ((T_fn_800BF56C_arg0 *)arg0)->f64 = 2;
+        arg0->f64 = 2;
         break;
     case 3:
     case 4:
-        ((T_fn_800BF56C_arg0 *)arg0)->f64 = 5;
+        arg0->f64 = 5;
         break;
     }
 }

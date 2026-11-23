@@ -216,9 +216,10 @@ extern char lbl_803C8FC8[];
 s32 sp1C,sp18,sp14,sp10;
 f32 spC;
 s32 sp8;
-void *a,*b;
-a=fn_80095D1C(0x105);
-b=fn_80095D1C(0x1000);
+Obj8040A4D0 *a;
+Obj803EC918 *b;
+a=(Obj8040A4D0 *)fn_80095D1C(0x105);
+b=(Obj803EC918 *)fn_80095D1C(0x1000);
 switch(arg0->f58) {
 case 0:
 if(!arg0->f94) {
@@ -228,15 +229,15 @@ sp1C=-1; fn_8009429C(arg0,&sp1C); break;
 sp18=0; fn_800943B0(b,0x10001001,&sp18);
 arg0->f58++;
 case 1:
-if(!(((Obj803EC918 *)b)->f4&0x80000000)) {
+if(!(b->f4&0x80000000)) {
 sp14=1; fn_800943B0(a,0x01051006,&sp14);
 arg0->f58++;
 }
 break;
 case 2:
-if(!(((Obj8040A4D0 *)a)->f4&0x80000000)) {
-b=fn_8001787C(0x84);
-if(b) b=fn_800BFEDC(b,arg0,fn_8000FD20(),0xFFFF);
+if(!(a->f4&0x80000000)) {
+b=(Obj803EC918 *)fn_8001787C(0x84);
+if(b) b=(Obj803EC918 *)fn_800BFEDC(b,arg0,fn_8000FD20(),0xFFFF);
 fn_800BFF78(b,20.0f);
 fn_800BF478(b,1);
 fn_800BF484(b);

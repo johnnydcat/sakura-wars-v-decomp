@@ -221,30 +221,34 @@ f32 fn_80381560(s32);
 u32 bits; f32 raw; f32 value,zero;
 f32 u,v,du,dv; s32 cols,rows;u32 rowBits;
 u32 count2,idx2,id2,frame2;
-void *table2,*result2;
+T_fn_80055F40_obj_f30 *table2;
+T_fn_800560E0_result2 *result2;
 u32 count,idx,id,frame;
-void *p,*parent,*table,*result;Obj803E6A78_f30 *data;
+Obj803E6A78_f30 *p;
+T_fn_80055F40_obj *parent;
+T_fn_80055F40_obj_f30 *table;
+T_fn_80055F40_obj_f34 *result;Obj803E6A78_f30 *data;
 p=((Vfn_800560E0_1_0 *)(((Vfn_800560E0_0 *)(*((void**)arg0->f2C)))->f4[((s32)arg0->f34)]))->f4;
 arg0->f30=p;
-raw=((Obj803E6A78_f30 *)p)->f0;bits=__lwbrx(&raw,0);
+raw=p->f0;bits=__lwbrx(&raw,0);
 parent=arg0->f28;
 arg0->f38=*(f32*)&bits;
-if(((T_fn_80055F40_obj *)parent)->f2C==8) {
-table=((T_fn_80055F40_obj *)parent)->f30;
-idx=((Obj803E6A78_f30 *)p)->f4;count=((T_fn_80055F40_obj_f30 *)table)->f0;
+if(parent->f2C==8) {
+table=parent->f30;
+idx=p->f4;count=table->f0;
 if(ABDA_SWAP32(idx)>=ABDA_SWAP32(count)){arg0->f0|=0x40000000;return 0;}
-id=*((T_fn_80055F40_obj_f30 *)table)->f4[ABDA_SWAP32(idx)];
+id=*table->f4[ABDA_SWAP32(idx)];
 result=fn_8001FE80(arg0->f8,ABDA_SWAP32(id));
-if(!result || (frame=((Obj803E6A78_f30 *)arg0->f30)->f8,(s32)ABDA_SWAP32(frame)>=((T_fn_80055F40_obj_f34 *)result)->f3C)) {arg0->f0|=0x40000000;return 0;}
+if(!result || (frame=((Obj803E6A78_f30 *)arg0->f30)->f8,(s32)ABDA_SWAP32(frame)>=result->f3C)) {arg0->f0|=0x40000000;return 0;}
 ((T_fn_80055F40_obj *)arg0->f28)->f34=result;
 ((T_fn_80055F40_obj *)arg0->f28)->f38=ABDA_SWAP32(frame);
-} else if(((s32)((T_fn_80055F40_obj *)parent)->f20)) {
-table2=((T_fn_80055F40_obj *)parent)->f30;
-idx2=((Obj803E6A78_f30 *)p)->f4;count2=((T_fn_80055F40_obj_f30 *)table2)->f18;
+} else if(((s32)parent->f20)) {
+table2=parent->f30;
+idx2=p->f4;count2=table2->f18;
 if(ABDA_SWAP32(idx2)>=ABDA_SWAP32(count2)){arg0->f0|=0x40000000;return 0;}
-id2=*((T_fn_80055F40_obj_f30 *)table2)->f1C[ABDA_SWAP32(idx2)];
+id2=*table2->f1C[ABDA_SWAP32(idx2)];
 result2=fn_8001FE80(arg0->f8,ABDA_SWAP32(id2));
-if(!result2 || (frame2=((Obj803E6A78_f30 *)arg0->f30)->f8,(s32)ABDA_SWAP32(frame2)>=((T_fn_800560E0_result2 *)result2)->f3C)) {arg0->f0|=0x40000000;return 0;}
+if(!result2 || (frame2=((Obj803E6A78_f30 *)arg0->f30)->f8,(s32)ABDA_SWAP32(frame2)>=result2->f3C)) {arg0->f0|=0x40000000;return 0;}
 fn_8036AF20(((s32)((T_fn_80055F40_obj *)arg0->f28)->f20),(s32)result2);
 fn_8036B8D0(((s32)((T_fn_80055F40_obj *)arg0->f28)->f20),ABDA_SWAP32(frame2));
 }

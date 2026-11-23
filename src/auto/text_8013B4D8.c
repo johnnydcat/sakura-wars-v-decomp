@@ -122,7 +122,7 @@ extern s32 lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
-extern void *lbl_8056FFC8;
+extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
 void fn_801BFED8(void *, s16);
 
@@ -141,22 +141,22 @@ f32 fn_800B4758(s32);
 #pragma push
 
 static inline s32 SelValue8013AC4C(Obj804005DC *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
-    void *table;
+    S_SelValue8013AC4C_8013B4D8_f21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((S_SelValue8013AC4C_8013B4D8_f21C *)table)->f18->f8) entry = NULL;
-    else entry = (u8 *)((S_SelValue8013AC4C_8013B4D8_f21C *)table)->f1C + index * 12;
+    if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
+    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
 #pragma pop
@@ -209,7 +209,7 @@ void fn_8013B5F0(Obj804005DC *arg0) {
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     M2C_UNK fn_801A1880(s32);
     M2C_UNK fn_801A5624(s32);
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     extern const f32 lbl_80572DA0;
     extern const f32 lbl_80572DA4;
     s32 state;
@@ -225,8 +225,8 @@ void fn_8013B5F0(Obj804005DC *arg0) {
         ((Obj804005DC_8013B4D8 *)arg0)->f4D0 = lbl_80572DA0;
     }
     if (((Obj804005DC_8013B4D8 *)arg0)->f4D0 > lbl_80572DA0) {
-        u32 masked = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000;
-        f32 step = masked == 0x0ED00000 ? lbl_80572DA0 : ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+        u32 masked = lbl_8056FFC8->f5C->f18 & 0x0ED00000;
+        f32 step = masked == 0x0ED00000 ? lbl_80572DA0 : lbl_8056FFC8->f50;
         ((Obj804005DC_8013B4D8 *)arg0)->f4D0 -= step;
     }
     fn_801A5624((s32) arg0);
@@ -254,7 +254,7 @@ void *fn_8013B6CC(Obj80400588 *arg0) {
 
 void fn_8013B754(Obj80400588 *arg0) {
     M2C_UNK fn_80192DD4(void *);
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     extern const f32 lbl_80572DA0;
     extern const f32 lbl_80572DA8;
     extern const f32 lbl_80572DAC;

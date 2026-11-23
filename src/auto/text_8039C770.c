@@ -279,9 +279,9 @@ typedef struct V_fn_8039CCAC_p {
 } V_fn_8039CCAC_p;
 void fn_8039CCAC(f32 farg0) {
     extern s32 lbl_8056E500[];
-    s32 *p = lbl_8056E500;
+    V_fn_8039CCAC_p *p = (V_fn_8039CCAC_p *)lbl_8056E500;
 
-    ((V_fn_8039CCAC_p *)p)->f3C = farg0;
+    p->f3C = farg0;
 }
 
 void fn_8039CCBC(f32 farg0);
@@ -294,7 +294,7 @@ void fn_8039CCBC(f32 farg0) {
     extern s32 lbl_8056E500[];
 
     s32 fn_800160C8();
-    s32 *p;
+    V_fn_8039CCBC_p *p;
 
     switch (fn_800160C8() - 0x7D1) {
     case 5:
@@ -310,8 +310,8 @@ void fn_8039CCBC(f32 farg0) {
         farg0 = -280000.0f;
         break;
     }
-    p = lbl_8056E500;
-    ((V_fn_8039CCBC_p *)p)->f40 = farg0;
+    p = (V_fn_8039CCBC_p *)lbl_8056E500;
+    p->f40 = farg0;
 }
 
 void fn_8039CD40(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
@@ -333,9 +333,9 @@ typedef struct V_fn_8039CD60_p {
 } V_fn_8039CD60_p;
 f32 fn_8039CD60(void) {
     extern s32 lbl_8056E500[];
-    s32 *p = lbl_8056E500;
+    V_fn_8039CD60_p *p = (V_fn_8039CD60_p *)lbl_8056E500;
 
-    return ((V_fn_8039CD60_p *)p)->f38;
+    return p->f38;
 }
 
 void fn_8039CD70(f32 farg0, f32 farg1, f32 farg2, f32 farg3);
@@ -358,9 +358,9 @@ void fn_8039CD8C(s32 arg0) {
 
 void fn_8039CD9C(f32 farg0) {
     extern s32 lbl_8056E020[];
-    s32 *p = lbl_8056E020;
+    T_lbl_8056E020 *p = (T_lbl_8056E020 *)lbl_8056E020;
 
-    ((T_lbl_8056E020 *)p)->fA0 = farg0;
+    p->fA0 = farg0;
 }
 
 f32 fn_8039DF18(f32 farg0);

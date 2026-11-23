@@ -101,17 +101,17 @@ extern s32 lbl_8056FDA0;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
+static inline void SetVec4_80031B38(Obj803E5AA0 *p, f32 x, f32 y, f32 z, f32 w) {
     ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E5AA0 *)p)->f4 = y;
-    ((Obj803E5AA0 *)p)->f8 = z;
-    ((Obj803E5AA0 *)p)->fC = w;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
-static inline void SetVec3(void *p, f32 x, f32 y, f32 z) {
+static inline void SetVec3(Obj803E5AA0 *p, f32 x, f32 y, f32 z) {
     ((T_SetVec3_p *)p)->f0 = x;
-    ((Obj803E5AA0 *)p)->f4 = y;
-    ((Obj803E5AA0 *)p)->f8 = z;
+    p->f4 = y;
+    p->f8 = z;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -253,12 +253,12 @@ void fn_800345B4(Obj803E5AA0 *arg0, f32 dt) {
     phase=arg0->f34;
     object->f9C=lbl_803B7B28[ABDA_SWAP32(raw)];
     object->fA0=phase;
-    SetVec4_80031B38((u8*)object+0xAC,
+    SetVec4_80031B38((Obj803E5AA0 *)((u8*)object+0xAC),
         SwapF32p_8004747C(&arg0->f2C->fC),
         SwapF32p_8004747C(&arg0->f2C->f10),
         SwapF32p_8004747C(&arg0->f2C->f28),
         SwapF32p_8004747C(&arg0->f2C->f8));
-    SetVec3((u8*)object+0x7C,
+    SetVec3((Obj803E5AA0 *)((u8*)object+0x7C),
         SwapF32p_8004747C(&arg0->f2C->f14),
         SwapF32p_8004747C(&arg0->f2C->f18),
         SwapF32p_8004747C(&arg0->f2C->f1C));

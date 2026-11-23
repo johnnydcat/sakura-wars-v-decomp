@@ -35,7 +35,6 @@ typedef struct T_fn_803A30BC_p T_fn_803A30BC_p;
 typedef struct T_fn_803A32C4_arg1 T_fn_803A32C4_arg1;
 typedef struct T_fn_803A3450_p T_fn_803A3450_p;
 typedef struct T_fn_803A3590_arg1 T_fn_803A3590_arg1;
-typedef struct T_fn_803A3628_arg1 T_fn_803A3628_arg1;
 #define T_fn_803A30BC_p_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -59,12 +58,6 @@ struct T_fn_803A3450_p { T_fn_803A3450_p_MEMBERS };
     f32 f8; \
     f32 fC;
 struct T_fn_803A3590_arg1 { T_fn_803A3590_arg1_MEMBERS };
-#define T_fn_803A3628_arg1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_803A3628_arg1 { T_fn_803A3628_arg1_MEMBERS };
 
 static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
@@ -228,13 +221,13 @@ typedef struct V_fn_803A3048_arg0_a4 {
     s32 f8[2];
     s32 f10[1];
 } V_fn_803A3048_arg0_a4;
-s32 fn_803A3048(void *arg0, u32 arg1) {
+s32 fn_803A3048(V_fn_803A3048_arg0_a4 *arg0, u32 arg1) {
     s32 var_r31;
 
     var_r31 = 1;
     if (arg0 != NULL && fn_803A2FEC(arg1) != 0) {
-        if (((V_fn_803A3048_arg0_a4 *)arg0)->f10[arg1] != 0) {
-            var_r31 = ((V_fn_803A3048_arg0_a4 *)arg0)->f8[arg1];
+        if (arg0->f10[arg1] != 0) {
+            var_r31 = arg0->f8[arg1];
         }
     }
     return var_r31;
@@ -380,15 +373,15 @@ s32 fn_803A3450(s32 arg0, s32 arg1) {
     s32 fn_803A32C4();
     s32 ret;
     u8 idx;
-    u8 *p;
+    T_fn_803A3450_p *p;
     u32 state;
 
     ret = fn_803A33DC(arg0, arg1, (void (*)()) fn_803A32C4);
     if (ret != 0) {
         idx = fn_803A3290((void *) (arg0 + 0x2C));
-        p = (u8 *) arg0 + idx * 0xB4;
-        if (((T_fn_803A3450_p *)p)->fD8 != 0) {
-            state = ((T_fn_803A3450_p *)p)->fDC;
+        p = (T_fn_803A3450_p *)((u8 *) arg0 + idx * 0xB4);
+        if (p->fD8 != 0) {
+            state = p->fDC;
             if (state == 0 || state == 4 || state == 2) {
                 ((s32 *) (arg0 + 0x50))[idx] = 1;
             } else {
@@ -407,13 +400,13 @@ typedef struct V_fn_803A351C_arg0_a4 {
     s32 f24[2];
     s32 f2C[1];
 } V_fn_803A351C_arg0_a4;
-s32 fn_803A351C(void *arg0, u32 arg1) {
+s32 fn_803A351C(V_fn_803A351C_arg0_a4 *arg0, u32 arg1) {
     s32 var_r31;
 
     var_r31 = 0;
     if (arg0 != NULL && fn_803A2FEC(arg1) != 0) {
-        if (((V_fn_803A351C_arg0_a4 *)arg0)->f2C[arg1] != 0) {
-            var_r31 = ((V_fn_803A351C_arg0_a4 *)arg0)->f24[arg1];
+        if (arg0->f2C[arg1] != 0) {
+            var_r31 = arg0->f24[arg1];
         }
     }
     return var_r31;
@@ -451,7 +444,7 @@ s32 fn_803A3590(S803A3590 *arg0, T_fn_803A3590_arg1 *arg1) {
     return 1;
 }
 
-s32 fn_803A3628(S803A3590 *arg0, T_fn_803A3628_arg1 *arg1) {
+s32 fn_803A3628(S803A3590 *arg0, T_fn_803A3590_arg1 *arg1) {
     f32 v0;
     u32 u0;
     f32 v1;

@@ -36,22 +36,24 @@ void * fn_8009695C(void *arg0, s32 arg1);
 
 /* unit-local structs (m2 fork A) */
 #define N_fn_80097670_p_MEMBERS \
-    u8 p0[0x110]; \
+    u8 p0[0x10]; \
+    void * f10; \
+    u8 p14[0xFC]; \
     s32 f110; \
     s32 f114;
 typedef struct N_fn_80097670_p { N_fn_80097670_p_MEMBERS } N_fn_80097670_p;
 M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
     M2C_UNK fn_800B694C(void *);
 
-    void *p;
+    N_fn_80097670_p *p;
 
     fn_80096928(arg0, arg1);
     arg0->f10 = lbl_803EAE18;
-    p = (u8 *) arg0 + 0x1C;
+    p = (N_fn_80097670_p *)((u8 *) arg0 + 0x1C);
     fn_800B694C(p);
-    ((N_fn_80097670_p *)p)->f114 = 0;
-    ((Obj803EC450 *)p)->f10 = lbl_803EAE28;
-    ((N_fn_80097670_p *)p)->f110 = 0;
+    p->f114 = 0;
+    p->f10 = lbl_803EAE28;
+    p->f110 = 0;
     arg0->f18 = lbl_803EADD8;
     return (M2C_UNK) arg0;
 }

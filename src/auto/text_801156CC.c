@@ -57,7 +57,7 @@ extern const DirectionTable15860 lbl_803BCFC8;
 
 extern s32 lbl_8056FF6C;
 
-extern void *lbl_8056FFC8;
+extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
 M2C_UNK fn_8039E270(void *, void *);
 
@@ -164,7 +164,7 @@ s32 fn_801B4334(s32,s32); M2C_UNK fn_8039E28C(void *);
 void fn_8039E9C0(void *,void *,s32); M2C_UNK fn_8039E270(void *,void *);
 M2C_UNK fn_801B3040(void *,s32,s32); M2C_UNK fn_801B2D98(s32,s32,s32);
 s32 fn_8036B1F4(s32,s32,s32,s32); M2C_UNK fn_8039E750(); M2C_UNK fn_8019F2E8();
-extern void *lbl_8056FF68;
+extern T_lbl_8056FF68 *lbl_8056FF68;
 f32 matrix[12]; DirectionTable15860 table; Vec4i_ED64 input; f32 result[4];
 S801B3040 *effect; s32 model; s32 *row; s32 chosen,created; f32 delta;
 fn_803ABC68(arg0);
@@ -186,8 +186,8 @@ fn_8039E270((u8*)effect+0x114,matrix);
 effect->fE8|=2;
 arg0->f78=1;
 }
-if((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18&0x0ED00000)==0x0ED00000) delta=lbl_80572838;
-else delta=((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+if((lbl_8056FFC8->f5C->f18&0x0ED00000)==0x0ED00000) delta=lbl_80572838;
+else delta=lbl_8056FFC8->f50;
 arg0->f74+=delta;
 if(arg0->f7C==0 && arg0->f74>lbl_8057283C) {
 model=((Obj80406808 *)arg0->f4C)->f46C;
@@ -216,12 +216,12 @@ chosen=row[((Obj80406808 *)arg0->f4C)->f94-0xFA6];
 created=fn_8019F2E8(lbl_8056FFBC+0x64,chosen,0);
 if(created) {
 if(chosen>=0xFAE && chosen<=0xFB0) {
-if(lbl_8056FF6C==0) ((T_lbl_8056FF68 *)lbl_8056FF68)->f24C=1;
+if(lbl_8056FF6C==0) lbl_8056FF68->f24C=1;
 ((Obj80406808 *)arg0->f4C)->f4CC = created;
 } else if(chosen>=0xFB1 && chosen<=0xFB4) {
-if(lbl_8056FF6C==0) ((T_lbl_8056FF68 *)lbl_8056FF68)->f248=1;
+if(lbl_8056FF6C==0) lbl_8056FF68->f248=1;
 ((Obj80406808 *)arg0->f4C)->f4CC = created;
-} else if(lbl_8056FF6C==0) ((T_lbl_8056FF68 *)lbl_8056FF68)->f244=1;
+} else if(lbl_8056FF6C==0) lbl_8056FF68->f244=1;
 }
 arg0->f7C=1;
 }

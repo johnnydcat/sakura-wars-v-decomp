@@ -35,7 +35,7 @@ m*=32>>vl;bits=m*(vn+1);rem=bits%32;if(rem)bits+=32-rem;return bits/8;
 }
 s32 fn_803A9C20(s32 arg0,s32 arg1,struct StA9C20 *state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
-const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
+const u8 *p,*src; T_fn_803A9C20_state *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 n2,vn; u32 kind,hdr;
 s32 num,valid,more,bytes,i,na,nb;
 u32 low1,lowa,lowb,low2; const u8 *p2; u32 mask,t6,t5,t4,t3,t2,t1,t0;
@@ -102,12 +102,12 @@ mask>>=30;
 state->b[15]=mask;
 state->f28=1; p+=8;goto success;
 case 0x30000000:
-src=p;dst=(u8*)state;values=rowv;
-for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; ((T_fn_803A9C20_state *)dst)->f2C=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
+src=p;dst=(T_fn_803A9C20_state *)((u8*)state);values=rowv;
+for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; dst->f2C=rowWord;dst = (T_fn_803A9C20_state *)((u8 *)dst + 4); *values++=__lwbrx(&rowWord,0); }
 state->f3C=1;p+=20;goto success;
 case 0x31000000:
-src=p;dst=(u8*)state;values=colv;
-for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; ((T_fn_803A9C20_state *)dst)->f40=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
+src=p;dst=(T_fn_803A9C20_state *)((u8*)state);values=colv;
+for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; dst->f40=colWord;dst = (T_fn_803A9C20_state *)((u8 *)dst + 4); *values++=__lwbrx(&colWord,0); }
 state->f50=1;p+=20;goto success;
 case 0x4A000000:p+=4; p+=num*8;goto success;
 case 0x50000000:

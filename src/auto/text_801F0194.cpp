@@ -14,11 +14,6 @@ typedef struct S801F0300 { S801F0300_MEMBERS } S801F0300;
     u8 p0[0x3C]; \
     void *f3C;
 typedef struct S801F0328 { S801F0328_MEMBERS } S801F0328;
-/* S801F06B8: first parameter of fn_801F06B8 */
-#define S801F06B8_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S801F06B8 { S801F06B8_MEMBERS } S801F06B8;
 /* Obj80408AB8: vtable lbl_80408AB8 (auto/text_801F0194.c); ctor/dtor fn_801F0194, fn_801F0210; alloc size 0x4C */
 #define Obj80408AB8_MEMBERS \
     s32 f0; \
@@ -238,16 +233,16 @@ void fn_801F05E8(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
     extern u8 lbl_803C6EC8[];
     
-    s32 *slot;
+    T_fn_801F05E8_slot *slot;
     s32 var_r3;
 
-    slot = (s32 *) ((u8 *) arg0 + arg2 * 4);
-    if (((T_fn_801F05E8_slot *)slot)->f40 == 0) {
+    slot = (T_fn_801F05E8_slot *)((s32 *) ((u8 *) arg0 + arg2 * 4));
+    if (slot->f40 == 0) {
         var_r3 = fn_8001787C(0x168);
         if (var_r3 != 0) {
             var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8, (s32)lbl_80408A90[arg1], 0, 0, 0);
         }
-        ((T_fn_801F05E8_slot *)slot)->f40 = var_r3;
+        slot->f40 = var_r3;
     }
 }
 
@@ -275,7 +270,7 @@ typedef struct T801F06B8_a {
     u8 p0[0x40];
     void *f40[1];
 } T801F06B8_a;
-void *fn_801F06B8(S801F06B8 *arg0, s32 arg1) {
+void *fn_801F06B8(Obj80408AB8 *arg0, s32 arg1) {
     M2C_UNK fn_800179FC(void *, void *, ...);
     extern u8 lbl_803C6EC8[];
     T_fn_801F06B8_temp_r3 *temp_r3;

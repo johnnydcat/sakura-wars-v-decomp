@@ -43,34 +43,14 @@ struct T_lbl_8044AE00 { T_lbl_8044AE00_MEMBERS };
     s32 f8;
 struct T_ReleaseValue12E34_p { T_ReleaseValue12E34_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8044AE00_2 T_lbl_8044AE00_2;
-#define T_lbl_8044AE00_2_MEMBERS \
-    u8 p0[0xC]; \
-    struct S80212198_child *fC;
-struct T_lbl_8044AE00_2 { T_lbl_8044AE00_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8044AE00_3 T_lbl_8044AE00_3;
-#define T_lbl_8044AE00_3_MEMBERS \
-    u8 p0[0xC]; \
-    struct S80212198_child *fC;
-struct T_lbl_8044AE00_3 { T_lbl_8044AE00_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8044AE00_4 T_lbl_8044AE00_4;
-#define T_lbl_8044AE00_4_MEMBERS \
-    u8 p0[0xC]; \
-    struct S80212198_child *fC;
-struct T_lbl_8044AE00_4 { T_lbl_8044AE00_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8044AE00_5 T_lbl_8044AE00_5;
-#define T_lbl_8044AE00_5_MEMBERS \
-    u8 p0[0xC]; \
-    struct S80212198_child *fC;
-struct T_lbl_8044AE00_5 { T_lbl_8044AE00_5_MEMBERS };
 
 void fn_8037D0E8(void *,s32);
 
 struct PlainValue12E34 { void *str; s32 value,flags; };
-static inline void ReleaseValue12E34(PlainValue12E34 *self) { if(self) { void *p=self->str; if(p && --((T_ReleaseValue12E34_p *)p)->f8==0) fn_8037D0E8(p,0); } }
+static inline void ReleaseValue12E34(PlainValue12E34 *self) { if(self) { T_ReleaseValue12E34_p *p =(T_ReleaseValue12E34_p *)self->str; if(p && --p->f8==0) fn_8037D0E8(p,0); } }
 
 typedef struct ScriptValue12240 {
     union { s32 i; f32 f; } value;
@@ -142,8 +122,8 @@ void fn_8001595C(void);M2C_UNK fn_800160A8(s32,void*);
 s32 setup[7];ScriptValue12240 v1,v2,v3,v4,v5;
 S80212240_a *a;
 s32 id,flag,test,active,out;
-void *c; S80212240_b *b; S80212198_child *p;
-a=(S80212240_a *)(fn_80095D1C(0x115));b=(S80212240_b *)(fn_80095D1C(0x100B));c=fn_80095D1C(0x11B);
+Obj803E8538 *c; S80212240_b *b; S80212198_child *p;
+a=(S80212240_a *)(fn_80095D1C(0x115));b=(S80212240_b *)(fn_80095D1C(0x100B));c=(Obj803E8538 *)fn_80095D1C(0x11B);
 switch(arg0->f34){
 case 0:
 setup[0]=fn_8000F660(1);setup[1]=fn_8000F530();
@@ -186,11 +166,11 @@ case 12:
 if(a->f4&0x80000000)return;
 case 20:
 state20:arg0->f34=20;
-((Obj803E8538 *)c)->fB0=0;fn_8007655C(c,0.0f);
+c->fB0=0;fn_8007655C(c,0.0f);
 fn_800A6B68(&v4,2,0);fn_80076590(c,255.0f,ScriptFloat12240(&v4));ReleaseValue12E34((PlainValue12E34*)&v4.obj);
 arg0->f34++;break;
 case 21:{
-if(((Obj803E8538 *)c)->f4&0x8000)return;
+if(c->f4&0x8000)return;
 if(fn_800160C8()==0x3EF){((void(*)(s32))fn_800160A8)(200);}
 else{
 fn_800A6B68(&v5,1,0);bool finalTest=ScriptInt12240(&v5)>0;ReleaseValue12E34((PlainValue12E34*)&v5.obj);

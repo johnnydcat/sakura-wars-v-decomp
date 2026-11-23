@@ -9,23 +9,6 @@
     void *f18; \
     void *f1C;
 typedef struct S_Actor_SubResource_80195D74_f21C { S_Actor_SubResource_80195D74_f21C_MEMBERS } S_Actor_SubResource_80195D74_f21C;
-/* S_Actor_SetPosFrom_80195D74: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_SetPosFrom_80195D74_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80195D74 { S_Actor_SetPosFrom_80195D74_MEMBERS } S_Actor_SetPosFrom_80195D74;
 /* S_Actor_SubResource_80195D74: first parameter of Actor_SubResource */
 #define S_Actor_SubResource_80195D74_MEMBERS \
     u8 p0[0x21C]; \
@@ -43,7 +26,6 @@ typedef struct S_Actor_SubResource_80195D74_f21C_f18 S_Actor_SubResource_80195D7
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
-typedef struct T_fn_80196304_arg0 T_fn_80196304_arg0;
 typedef struct T_fn_80196304_arg0_f4C T_fn_80196304_arg0_f4C;
 #define S_Actor_SubResource_80195D74_f21C_f18_MEMBERS \
     u8 p0[0x8]; \
@@ -69,13 +51,6 @@ struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
     u8 p8[0x1]; \
     u8 f9;
 struct T_Actor_SubResource_entry { T_Actor_SubResource_entry_MEMBERS };
-#define T_fn_80196304_arg0_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48; \
-    struct T_fn_80196304_arg0_f4C *f4C; \
-    u8 p50[0xC]; \
-    f32 f5C;
-struct T_fn_80196304_arg0 { T_fn_80196304_arg0_MEMBERS };
 #define T_fn_80196304_arg0_f4C_MEMBERS \
     u8 p0[0xA4]; \
     s32 fA4; \
@@ -100,18 +75,18 @@ s32 fn_801B2D10(void *, s32);
 
 static inline void *Actor_SubResource(S_Actor_SubResource_80195D74 *p, s32 id) {
     S_Actor_SubResource_80195D74_f21C *table;
-    void *entry;
+    T_Actor_SubResource_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
     else {
         index = fn_801B2D10(p, id);
         table = p->f21C;
-        if (index >= ((S_Actor_SubResource_80195D74_f21C_f18 *)table->f18)->f8) entry = NULL;
-        else entry = (u8 *)table->f1C + index * 12;
+        if (index >= ((S_Actor_SubResource_80195D74_f21C_f18 *)table->f18)->f8) entry = (T_Actor_SubResource_entry *)NULL;
+        else entry = (T_Actor_SubResource_entry *)((u8 *)table->f1C + index * 12);
         if (entry) {
-            if (((T_Actor_SubResource_entry *)entry)->f9 == 0) result = NULL;
-            else result = ((T_Actor_SubResource_entry *)entry)->f4;
+            if (entry->f9 == 0) result = NULL;
+            else result = entry->f4;
         } else result = NULL;
     }
     return result;
@@ -145,7 +120,7 @@ static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
 
 extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
 
-extern "C" { static inline void Actor_v44(void *p, s32 a, s32 b, s32 c) { ((Obj80406E20V *) p)->m801BE074(a, b, c); }
+extern "C" { static inline void Actor_v44(Obj80406E20V *p, s32 a, s32 b, s32 c) { p->m801BE074(a, b, c); }
 
  }
 
@@ -163,7 +138,7 @@ M2C_UNK fn_801258A8(s32);
 void fn_8019623C(void);
 void fn_80196240(Obj80405B10 *arg0);
 void fn_801962B4(Obj80405B10 *arg0);
-void fn_80196304(T_fn_80196304_arg0 *arg0);
+void fn_80196304(Obj80405B10 *arg0);
 void fn_80196388(void *arg0);
 void fn_801963B4(s32 arg0);
 void fn_8019A3D0(void *arg0, s32 arg1);
@@ -210,7 +185,7 @@ type0:arg0->f8C=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f1C4;goto typeDone;
 type1:arg0->f8C=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f1C8;
 typeDone:
 target=lbl_8056FFBC;
-delta=V4_Sub((struct V4*)((u8*)target+0x74),(u8*)arg0->f4C+0xBC);
+delta=V4_Sub((struct V4 *)&target->f74,(u8*)arg0->f4C+0xBC);
 actor=arg0->f4C;
 fn_8037ED84(points[0],lbl_80573470,actor->fBC,actor->fC0,actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 scale=lbl_80573474;
@@ -280,7 +255,7 @@ void fn_801962B4(Obj80405B10 *arg0) {
     }
 }
 
-void fn_80196304(T_fn_80196304_arg0 *arg0) {
+void fn_80196304(Obj80405B10 *arg0) {
     M2C_UNK fn_803ABC68();
     M2C_UNK fn_8037EAF8(void *, f32 *, f32);
     f32 sp8[4];

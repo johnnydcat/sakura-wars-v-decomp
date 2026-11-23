@@ -18,16 +18,11 @@ extern "C" {
 typedef struct S_fn_80197728_80194D98 { S_fn_80197728_80194D98_MEMBERS } S_fn_80197728_80194D98;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_80194D98_2 T_80194D98_2;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     void *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    void *f50;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_80194D98_2_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -41,11 +36,11 @@ struct T_lbl_8056FFBC_2 { T_lbl_8056FFBC_2_MEMBERS };
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC_2 *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
 
-extern void *lbl_8056FF88;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
 s32 fn_801B3688(const void *, s32);
 
@@ -106,27 +101,27 @@ typedef struct T80194D98_a {
 } T80194D98_a;
 void *fn_80194D98(Obj80405A08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 
-extern void *lbl_8056FFBC;
-extern void *lbl_8056FF88;
+extern T_lbl_8056FFBC_2 *lbl_8056FFBC;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
-s32 value; void *p; s32 index;
+s32 value; Obj80406E20 *p; s32 index;
 fn_801BE204(arg0,arg1,arg2,arg3,arg4);
 arg0->f10 = lbl_80405A08;
 arg0->f34 = &lbl_80405A08[14];
 arg0->f0=0x44525547;
-p=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50;
-if(p==NULL) value=0; else value=((Obj80406E20 *)p)->f1F8;
-p=arg0->f4C;
-((Obj80406808 *)p)->fA0+=value;
+p=(Obj80406E20 *)(lbl_8056FFBC->f50);
+if(p==NULL) value=0; else value=p->f1F8;
+p=(Obj80406E20 *)arg0->f4C;
+p->fA0+=value;
 fn_801B1148((s32)arg0->f4C,20,0,-1);
 fn_801C02F0(arg0->f4C,5);
-p=arg0->f4C;
-((Obj80406808 *)p)->fA4|=4;
+p=(Obj80406E20 *)arg0->f4C;
+p->fA4|=4;
 index=fn_801C0B18(arg0->f4C);
-fn_801BFED8(arg0->f4C,((T80194D98_a *)((T_lbl_8056FFBC_2 *)lbl_8056FFBC)->f50)->f220[index].f2);
+fn_801BFED8(arg0->f4C,((T80194D98_a *)lbl_8056FFBC->f50)->f220[index].f2);
 if(!(arg0->f48&0x11)) {
-if(lbl_8056FF88) p=((T_lbl_8056FF88 *)lbl_8056FF88)->f9C; else p=NULL;
-fn_801A0C20(((Obj80406E20 *)p)->f48,23,0,1,-1,0.0f);
+if(lbl_8056FF88) p=(Obj80406E20 *)(lbl_8056FF88->f9C); else p=(Obj80406E20 *)NULL;
+fn_801A0C20(p->f48,23,0,1,-1,0.0f);
 }
 if(!(arg0->f48&0x101)) fn_801C19C8(arg0->f4C,3);
 fn_801CBE8C(arg0->f4C);

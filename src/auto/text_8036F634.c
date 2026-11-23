@@ -72,7 +72,7 @@ void *fn_8036F634(Obj804392E0 *arg0, s32 arg1) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_8038F500((u8 *) arg0 + 0x3C, arg0->f20) != 0) {
+    if (fn_8038F500(&arg0->f3C, arg0->f20) != 0) {
         arg0->f14C = 1;
     } else {
         fn_8036A57C(3, 0x45);
@@ -112,7 +112,7 @@ void fn_8036F77C(Obj804392E0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8038F354(void *, s32, s32);
 
     if (arg1 != 0 && arg2 != 0 && arg0->f14C != 0) {
-        fn_8038F354((u8 *)arg0 + 0x3C, arg1, arg2);
+        fn_8038F354(&arg0->f3C, arg1, arg2);
     }
 }
 
