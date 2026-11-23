@@ -141,9 +141,9 @@ void *lbl_803EAE44[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_8
 void *lbl_803EAE50[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800977B0, (void *)0x00000000 };
 
 void fn_800977EC(void) {
-    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v8 = (*(Vec800977EC *)((u8 *)lbl_803EAE44));
-    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v1C = (*(Vec800977EC *)((u8 *)lbl_803EAE50));
-    ((Obj800977EC *)((u8 *)lbl_803EADD8))[0].v30 = lbl_803C9750;
+    ((Obj800977EC *)lbl_803EADD8)[0].v8 = (*(Vec800977EC *)lbl_803EAE44);
+    ((Obj800977EC *)lbl_803EADD8)[0].v1C = (*(Vec800977EC *)lbl_803EAE50);
+    ((Obj800977EC *)lbl_803EADD8)[0].v30 = lbl_803C9750;
 }
 
 #pragma force_active on

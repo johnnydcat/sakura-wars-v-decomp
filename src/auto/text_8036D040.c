@@ -95,8 +95,8 @@ s32 fn_80372F34(s32);
 void fn_803914A0(s32,s32);
 void fn_80392908(s32);
 s32 fn_8036D154(S8036D154 *,s32);
-extern s32 lbl_805709A0;
-S80362BB0 *mgr =(S80362BB0 *)lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
+S80362BB0 *mgr =lbl_805709A0;
 S8039289C *handle;
 T_fn_8036D058_obj *obj;
 s32 mode;
@@ -174,7 +174,7 @@ s32 fn_8036D230(S8036D230 *arg0, S8036D230 *arg1, s32 arg2) {
     return fn_80362440(buf, 2, arg2);
 }
 
-s32 fn_8036D2D0(s32 arg0, M2C_UNK *arg1, s32 arg2) {
+s32 fn_8036D2D0(s32 arg0, S8036D230 *arg1, s32 arg2) {
 s32 fn_8036D230(S8036D230 *,S8036D230 *,s32);
 void fn_80371EA0(void *,s32,s32);
 f32 fn_80371EB4(void *);
@@ -187,7 +187,7 @@ void fn_8039E338(s32,s32,void *);
 void fn_8039EA48(s32,s32,s32,s32,s32);
 s32 fn_803623E8(void *,s32,s32);
 void fn_80362968(void *);
-extern s32 lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 extern const f32 lbl_8057570C;
 extern const f32 lbl_80575710;
 extern const f32 lbl_80575714;
@@ -196,12 +196,12 @@ s32 angles[4];
 S80362BB0 *ctx;
 s32 color,result;
 T_fn_8036D2D0_p *buf;
-u8 *p;
+T_fn_8036D2D0_p *p;
 s32 mat;
 s32 angle,i,ready;
 f32 negHeight,zero,y,height,radius,len;
 ctx=(void*)lbl_805709A0;
-ready=fn_8036D230((void*)arg0,(S8036D230 *)arg1,arg2);
+ready=fn_8036D230((void*)arg0,arg1,arg2);
 if(!ready) return ready;
 color=ctx->f120->f20;
 fn_80371EA0(delta,(s32)arg1,arg0);
@@ -213,26 +213,26 @@ buf=(T_fn_8036D2D0_p *)fn_80372F34(0xA0);
 if(!buf) return 0;
 negHeight=-height;
 zero=lbl_80575714;
-p=(unsigned char *)buf;
-for(i=0,angle=0;i<4;i++,angle+=0x4000,p+=0x20) {
-((T_fn_8036D2D0_p *)p)->f0=zero;
-((T_fn_8036D2D0_p *)p)->f4=zero;
-((T_fn_8036D2D0_p *)p)->f8=zero;
-((T_fn_8036D2D0_p *)p)->fC=color;
+p=buf;
+for(i=0,angle=0;i<4;i++,angle+=0x4000,p++) {
+p->f0=zero;
+p->f4=zero;
+p->f8=zero;
+p->fC=color;
 y=radius*fn_8039DFF4(angle);
-((T_fn_8036D2D0_p *)p)->f10=radius*fn_8039DFA8(angle);
-((T_fn_8036D2D0_p *)p)->f14=y;
-((T_fn_8036D2D0_p *)p)->f18=negHeight;
-((T_fn_8036D2D0_p *)p)->f1C=color;
+p->f10=radius*fn_8039DFA8(angle);
+p->f14=y;
+p->f18=negHeight;
+p->f1C=color;
 }
-((T_fn_8036D2D0_p *)p)->f0=buf->f0;
-((T_fn_8036D2D0_p *)p)->f4=buf->f4;
-((T_fn_8036D2D0_p *)p)->f8=buf->f8;
-((T_fn_8036D2D0_p *)p)->fC=buf->fC;
-((T_fn_8036D2D0_p *)p)->f10=buf->f10;
-((T_fn_8036D2D0_p *)p)->f14=buf->f14;
-((T_fn_8036D2D0_p *)p)->f18=buf->f18;
-((T_fn_8036D2D0_p *)p)->f1C=buf->f1C;
+p->f0=buf->f0;
+p->f4=buf->f4;
+p->f8=buf->f8;
+p->fC=buf->fC;
+p->f10=buf->f10;
+p->f14=buf->f14;
+p->f18=buf->f18;
+p->f1C=buf->f1C;
 mat=fn_80362950(ctx);
 fn_8039E338(mat,mat,arg1);
 fn_8039EA48(mat,mat,angles[0],angles[1],angles[2]);
@@ -243,12 +243,12 @@ return 1;
 }
 
 void fn_8036D4B0(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
-    M2C_UNK fn_8036D2D0(s32, M2C_UNK *, s32);
+    M2C_UNK fn_8036D2D0(s32, S8036D230 *, s32);
     void fn_80371FB8(M2C_UNK *, s32, s32, f32);
     M2C_UNK sp8;
 
     fn_80371FB8(&sp8, arg0, arg1, farg0);
-    fn_8036D2D0(arg0, &sp8, arg2);
+    fn_8036D2D0(arg0, (S8036D230 *)&sp8, arg2);
 }
 
 s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
@@ -258,7 +258,7 @@ s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 fn_8036D7F0(const f32 *, s32, s32);
     void fn_8039E338(s32, s32, void *);
     void fn_8039EA48(s32, s32, s32, s32, s32);
-    extern s32 lbl_805709A0;
+    extern S80362BB0 *lbl_805709A0;
     u32 colors[3];
     s32 results[3];
     s32 matrix, value, saved, x, y, z;

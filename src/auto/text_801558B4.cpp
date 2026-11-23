@@ -328,9 +328,9 @@ void fn_80155E9C(Obj804026CC_801558B4 *arg0) {
     }
 }
 
-void fn_80155EC8(Obj804026CC_801558B4 *arg0, s32 arg1) {
+void fn_80155EC8(Obj804026CC_801558B4 *arg0, Chara801558B4 *arg1) {
     void fn_80155F00(Obj804026CC_801558B4 *arg0);
-    arg0->f1B0 = (Chara801558B4 *)arg1;
+    arg0->f1B0 = arg1;
     fn_80155F00(arg0);
     arg0->f4C = 2;
 }
@@ -427,7 +427,7 @@ s32 *rp;
 Obj804026CC_801558B4 *walk;
 s32 j;
 walk=arg0;rp=ready;tagPtr=&tagB;
-for(i=0,j=0;i<5;i++,walk=(Obj804026CC_801558B4 *)((u8*)walk+4),j+=4){
+for(i=0,j=0;i<5;i++,walk=(Obj804026CC_801558B4 *)&walk->f4,j+=4){
 obj=*(Obj80403420 **)((u8*)arg0->f60+j);if(obj){
 if(*rp){m1.x=obj->f9C;m1.a=0.0f;m1.type=1;m1.y=0.0f;m1.b=0.25f;m1.c=0.0f;fn_8037EDD0(&obj->f16C,&m1,0x18);
 }else{

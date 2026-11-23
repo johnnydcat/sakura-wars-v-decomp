@@ -16,10 +16,10 @@ typedef struct T_fn_8038132C_node T_fn_8038132C_node;
     u32 f14; \
     u32 f18;
 struct Obj80439690_f2C { Obj80439690_f2C_MEMBERS };
-#define T_fn_8038132C_node_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-struct T_fn_8038132C_node { T_fn_8038132C_node_MEMBERS };
+typedef struct T_fn_8038132C_node {
+    u8 p0[0x18];
+    T_fn_8038132C_node *f18;
+} T_fn_8038132C_node;
 
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
@@ -105,7 +105,7 @@ void *fn_8038132C(Obj80439690 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     extern void * lbl_80439690[];
     extern u8 lbl_803DF4E0[];
-    s32 next;
+    T_fn_8038132C_node *next;
     T_fn_8038132C_node *node;
 
     if (arg0 != NULL) {
@@ -117,7 +117,7 @@ void *fn_8038132C(Obj80439690 *arg0, s32 arg1) {
             while (node != 0) {
                 next = node->f18;
                 fn_8037D0E8((long)node, 0);
-                node = (T_fn_8038132C_node *)next;
+                node = next;
             }
         }
         if (arg0 != NULL) {

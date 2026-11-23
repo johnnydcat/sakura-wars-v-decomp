@@ -135,13 +135,6 @@ void fn_800BF724(Obj803EC8D0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f3
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T800BF750_e {
-    u8 p0[0x5A0];
-    s32 f5A0;
-    s32 f5A4;
-    s32 f5A8;
-    s32 f5AC;
-} T800BF750_e;
 void fn_800BF750(void *arg0) {
  s32 fn_8000D7B8(s32);
  M2C_UNK fn_800179FC(s32,void *,...);
@@ -206,10 +199,10 @@ s32 next;
  vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
  }
- ((T800BF750_e *)(self->f8C+offset))->f5A0=255;
- ((T800BF750_e *)(self->f8C+offset))->f5A4=255;
- ((T800BF750_e *)(self->f8C+offset))->f5A8=255;
- ((T800BF750_e *)(self->f8C+offset))->f5AC=255;
+ ((T_fn_800BFCB8_p *)(self->f8C+offset))->f5A0=255;
+ ((T_fn_800BFCB8_p *)(self->f8C+offset))->f5A4=255;
+ ((T_fn_800BFCB8_p *)(self->f8C+offset))->f5A8=255;
+ ((T_fn_800BFCB8_p *)(self->f8C+offset))->f5AC=255;
  }
  fn_800BF56C(self);
 }

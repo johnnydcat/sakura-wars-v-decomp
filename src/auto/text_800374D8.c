@@ -13,7 +13,6 @@ typedef struct T_fn_800376C4_table T_fn_800376C4_table;
 typedef struct T_fn_800376C4_node T_fn_800376C4_node;
 typedef struct T_fn_800382F8_resource T_fn_800382F8_resource;
 typedef struct T_800374D8_9 T_800374D8_9;
-typedef struct T_800374D8_10 T_800374D8_10;
 #define Obj803E5BA0_f20_MEMBERS \
     u8 p0[0x94]; \
     s32 f94;
@@ -49,12 +48,8 @@ struct T_fn_800376C4_node { T_fn_800376C4_node_MEMBERS };
 struct T_fn_800382F8_resource { T_fn_800382F8_resource_MEMBERS };
 #define T_800374D8_9_MEMBERS \
     u8 p0[0x4]; \
-    struct T_800374D8_10 **f4;
+    struct T_fn_800376C4_table **f4;
 struct T_800374D8_9 { T_800374D8_9_MEMBERS };
-#define T_800374D8_10_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_800374D8_10 { T_800374D8_10_MEMBERS };
 extern void *lbl_803E5BA0[16];
 
 s32 fn_8038155C();
@@ -86,7 +81,7 @@ M2C_UNK fn_8037D388(s32, s32, s32);
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) { T_SetVec4_80031B38_p *pT = (T_SetVec4_80031B38_p *)p;
+static inline void SetVec4_80031B38(T_SetVec4_80031B38_p *p, f32 x, f32 y, f32 z, f32 w) { T_SetVec4_80031B38_p *pT = p;
     Obj803E5BA0 *p_s = (Obj803E5BA0 *)p;
     pT->f0 = x;
     pT->f4 = y;
@@ -170,7 +165,7 @@ void *fn_800374D8(Obj803E5BA0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
     arg0->f4 = lbl_803E5BA0;
-    data = (T_fn_800374D8_data *)((u32) arg0->f2C);
+    data = (T_fn_800374D8_data *)arg0->f2C;
     arg0->f14 |= 0x40;
     arg0->f30 = 0;
     arg0->f34 = 0;
@@ -527,12 +522,12 @@ void fn_800382F8(Obj803E5BA0 *arg0) {
     S80362BB0 *manager3;
     u32 i;
     s32 saved;
-    s32 resource;
+    T_fn_800382F8_resource *resource;
     if ((arg0->f0&0x40000000) ||
         !fn_800241D8(arg0->f28) ||
-        (resource=fn_800241D8(arg0->f28),
+        (resource=(T_fn_800382F8_resource *)fn_800241D8(arg0->f28),
          index=(u32)arg0->f34,
-         index>=((T_fn_800382F8_resource *)resource)->f3C)) return;
+         index>=resource->f3C)) return;
     manager=(void *)lbl_805709A0;
     fn_803629A8(manager,fn_800241D8(arg0->f28),index);
     manager2=(void *)lbl_805709A0;
@@ -732,7 +727,7 @@ T_Obj803E5BA0_40 *previous;
         arg0->f88 = (f32) v;
         arg0->f8C = arg0->f88;
     }
-SetVec4_80031B38(&arg0->f74,fn_80038AB8(arg0, off + 1,
+SetVec4_80031B38((T_SetVec4_80031B38_p *)&arg0->f74,fn_80038AB8(arg0, off + 1,
         SwapF32p_8004747C(&arg0->f40->f8),
         SwapF32p_8004747C(&arg0->f40->fC)),fn_80038AB8(arg0, off + 2,
         SwapF32p_8004747C(&arg0->f40->f10),

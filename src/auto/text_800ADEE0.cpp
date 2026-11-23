@@ -13,17 +13,29 @@ extern "C" {
     struct S800AECB8_var_r5 *f50;
 typedef struct S800AECB8 { S800AECB8_MEMBERS } S800AECB8;
 /* Obj803EC258: vtable lbl_803EC258 (auto/text_800ADEE0.c); ctor/dtor fn_800AE3C4, fn_800AE494, fn_800AE548; alloc size 0x164; base Obj803DFE00 */
-#define Obj803EC258_MEMBERS \
-    Obj803DFE00_MEMBERS \
-    s32 *f34; \
-    s32 f38; \
-    s32 f3C; \
-    struct S800AE3C4_p2 *f40; \
-    S800AE3C4_p2 *f44; \
-    S800AE3C4_p2 *f48; \
-    s32 f4C; \
+typedef struct Obj803EC258 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    void *fC;
+    void *f10;
+    s32 f14;
+    u32 f18;
+    s32 f1C;
+    f32 f20;
+    void *f24;
+    s32 f28;
+    u8 p2C[0x8];
+    s32 *f34;
+    s32 f38;
+    s32 f3C;
+    struct S800AE3C4_p2 *f40;
+    struct S800AE3C4_p2 *f44;
+    struct S800AE3C4_p2 *f48;
+    s32 f4C;
     struct S800AE5E8_next *f50;
-typedef struct Obj803EC258 { Obj803EC258_MEMBERS } Obj803EC258;
+    u8 f54[0x110];
+} Obj803EC258;
 /* S800ADF8C_p: pointer type inferred from use (tinf): fn_800ADF8C:p, fn_800AE038:owned, fn_800AE038:p, fn_800AE0E4:owned, fn_800AE144:p */
 #define S800ADF8C_p_MEMBERS \
     u8 p0[0x90]; \
@@ -240,7 +252,7 @@ color.w=0.003921568859368563f*((s32)(c>>24)-255);color.z=0.003921568859368563f*(
 sa=1.0f+color.w;p->fA0=sa;sb=1.0f+color.x;p->f94=sb;sg=1.0f+color.y;p->f98=sg;sr=1.0f+color.z;p->f9C=sr;
 }
 fn_8039E28C(matrix);
-fn_800B3CA0(result,lbl_805709A0->f28,lbl_805709A0->f24,matrix,(u8*)arg0+0x14);
+fn_800B3CA0(result,lbl_805709A0->f28,lbl_805709A0->f24,matrix,&arg0->f14);
 mgr=(S800AE144_mgr *)lbl_805709A0;
 fn_80362950(mgr);
 flags=mgr->f120->f10;
@@ -272,7 +284,7 @@ void *fn_800AE3C4(Obj803EC258 *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = lbl_803EC258;
-    fn_800B694C((u8 *) arg0 + 0x54);
+    fn_800B694C(arg0->f54);
     fn_800AE5C0(arg0);
     arg0->f38 = (s32)(arg2);
     arg0->f3C = (s32)(arg3);
@@ -292,19 +304,19 @@ void *fn_800AE494(Obj803EC258 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
     M2C_UNK fn_800B694C(void *);
 
-    void *temp_r3;
-    void *var_r4;
+    S800AE3C4_p2 *temp_r3;
+    S800AE3C4_p2 *var_r4;
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = lbl_803EC258;
-    fn_800B694C((u8 *) arg0 + 0x54);
+    fn_800B694C((u8 *)&arg0->f54);
     fn_800AE5C0(arg0);
-    temp_r3 = fn_8001787C(0x168);
+    temp_r3 = (S800AE3C4_p2 *)fn_8001787C(0x168);
     var_r4 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r4 = fn_800AEEC0(temp_r3, (long)arg0, arg2, arg3, arg4, (long)0, (long)0);
+        var_r4 = (S800AE3C4_p2 *)fn_800AEEC0(temp_r3, (long)arg0, arg2, arg3, arg4, (long)0, (long)0);
     }
-    arg0->f48 = (S800AE3C4_p2 *)var_r4;
+    arg0->f48 = var_r4;
     arg0->f4 |= 0x80000000;
     return arg0;
 }
@@ -318,7 +330,7 @@ void *fn_800AE548(Obj803EC258 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EC258;
         fn_800AE5E8(arg0);
-        fn_800B6A00((u8 *) arg0 + 0x54, -1);
+        fn_800B6A00((u8 *)&arg0->f54, -1);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -339,10 +351,10 @@ void fn_800AE5C0(Obj803EC258 *arg0) {
 }
 
 s32 fn_80020690(s32 *,s32,s32);
-void fn_800AE768(void *,void **);
+void fn_800AE768(Obj803EC258 *,void **);
 void fn_800AE5E8(Obj803EC258 *arg0) {
 S800AE5E8_next *node;
-void *next;
+S800AE5E8_next *next;
 Obj803DFE00V *p;
 DelObj4 *obj;
 if(arg0->f4C==7) {
@@ -360,7 +372,7 @@ while(node) {
 next=node->f8;
 fn_800AE768(arg0,(void **)node);
 fn_8000D810(node);
-node=(S800AE5E8_next *)next;
+node=next;
 }
 obj=(DelObj4 *)arg0->f34;
 arg0->f50=0;
@@ -372,7 +384,7 @@ arg0->f4&=~0x4000;
 }
 }
 
-void fn_800AE768(void *arg0, void **arg1) {
+void fn_800AE768(Obj803EC258 *arg0, void **arg1) {
     T_fn_800AE768_temp_r3 *temp_r3;
 
     temp_r3 = (T_fn_800AE768_temp_r3 *)(*arg1);
@@ -507,9 +519,9 @@ void *fn_800AEC00(Obj803EC258 *arg0, s32 arg1, s32 arg2) {
         entry = (S800AE5E8_next *)fn_8000D760(0xC);
         entry->f0 = obj;
         entry->f4 = arg2;
-        entry->f8 = (S800AE5E8_next *)((s32)arg0->f50);
+        entry->f8 = arg0->f50;
         arg0->f50 = entry;
-        fn_800B6BC4(obj, (u8 *) arg0 + 0x54);
+        fn_800B6BC4(obj, (u8 *)&arg0->f54);
         return obj;
     }
     return NULL;

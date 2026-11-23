@@ -107,21 +107,21 @@ void fn_80011194(S80011194 *arg0);
 s32 fn_80011318(s32 arg0) {
 s32 fn_8037D1B4(s32,s32,s32,s32);
 extern s32 lbl_8056FCB0;
-s32 temp; s32 obj; T_lbl_8056FCB0 *p;
+s32 temp; Obj80439648 *obj; T_lbl_8056FCB0 *p;
 if (!lbl_8056FCB0) {
-obj=fn_8000D760(0x24);
+obj=(Obj80439648 *)fn_8000D760(0x24);
 if(obj) {
 temp=fn_8000F60C(8);
-obj=fn_8037D1B4(obj,fn_8000F660(8),temp,0x10);
+obj=(Obj80439648 *)fn_8037D1B4((s32)obj,fn_8000F660(8),temp,0x10);
 }
-lbl_8056FCB0=obj;
+lbl_8056FCB0=(s32)obj;
 if(obj) {
 if(arg0) {
-((Obj80439648 *)obj)->f18=3;
+obj->f18=3;
 p=(T_lbl_8056FCB0 *)lbl_8056FCB0;
 p->f20=0xEA;
 p->f21=0;
-} else ((Obj80439648 *)obj)->f18=0;
+} else obj->f18=0;
 return 1;
 }
 }

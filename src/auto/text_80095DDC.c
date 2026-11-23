@@ -16,40 +16,20 @@
 typedef struct Obj803EACE8 { Obj803EACE8_MEMBERS } Obj803EACE8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct T_lbl_803EAC80 T_lbl_803EAC80;
 typedef struct T_fn_80095EDC_obj T_fn_80095EDC_obj;
 #define T_lbl_8043B210_MEMBERS \
     u32 f0; \
     u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define T_lbl_803EAC80_MEMBERS \
-    u8 unused;
-struct T_lbl_803EAC80 { T_lbl_803EAC80_MEMBERS };
 #define T_fn_80095EDC_obj_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;
 struct T_fn_80095EDC_obj { T_fn_80095EDC_obj_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EAC80_2 T_lbl_803EAC80_2;
-#define T_lbl_803EAC80_2_MEMBERS \
-    u8 unused;
-struct T_lbl_803EAC80_2 { T_lbl_803EAC80_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EAC80_3 T_lbl_803EAC80_3;
-#define T_lbl_803EAC80_3_MEMBERS \
-    u8 unused;
-struct T_lbl_803EAC80_3 { T_lbl_803EAC80_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EAC80_4 T_lbl_803EAC80_4;
-#define T_lbl_803EAC80_4_MEMBERS \
-    u8 unused;
-struct T_lbl_803EAC80_4 { T_lbl_803EAC80_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803EAC80_5 T_lbl_803EAC80_5;
-#define T_lbl_803EAC80_5_MEMBERS \
-    u8 unused;
-struct T_lbl_803EAC80_5 { T_lbl_803EAC80_5_MEMBERS };
 extern M2C_UNK lbl_803EAC80[];
 extern M2C_UNK lbl_803EACA8[];
 extern void *lbl_803EACE8[];

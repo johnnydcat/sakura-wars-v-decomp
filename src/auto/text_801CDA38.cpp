@@ -13,7 +13,10 @@ typedef struct S_fn_80197728_801CDA38 { S_fn_80197728_801CDA38_MEMBERS } S_fn_80
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_801CDBF4_arg1 T_fn_801CDBF4_arg1;
 #define T_fn_801CDBF4_arg1_MEMBERS \
-    u8 p0[0x10]; \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
     s32 f10;
 struct T_fn_801CDBF4_arg1 { T_fn_801CDBF4_arg1_MEMBERS };
 
@@ -121,7 +124,7 @@ void fn_801CDB94(void *arg0, f32 *arg1) {
     sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x70, arg1, arg1 + 1, arg1 + 2, arg1 + 4, arg1 + 5, arg1 + 6, arg1 + 8);
 }
 
-void fn_801CDBF4(void *arg0, f32 *arg1) {
+void fn_801CDBF4(void *arg0, T_fn_801CDBF4_arg1 *arg1) {
     M2C_UNK fn_801CD7AC(void *arg0);
     M2C_UNK sscanf(s32, const char *, ...);
     extern const char lbl_803C4C58[];
@@ -138,11 +141,11 @@ void fn_801CDBF4(void *arg0, f32 *arg1) {
     z = spC;
     y = sp10;
     x = sp14;
-    arg1[0] = x;
-    arg1[1] = y;
-    arg1[2] = z;
-    arg1[3] = lbl_80573920;
-    ((T_fn_801CDBF4_arg1 *)arg1)->f10 = ScaleToInt(sp8);
+    arg1->f0 = x;
+    arg1->f4 = y;
+    arg1->f8 = z;
+    arg1->fC = lbl_80573920;
+    arg1->f10 = ScaleToInt(sp8);
 }
 
 u32 fn_801CDC78(void *arg0) {

@@ -3,15 +3,16 @@
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8036FD00: first parameter of fn_8036FD00, fn_8036FD1C, fn_8036FD5C, fn_8036FD7C, fn_8036FD98, fn_8036FDB8, fn_8036FDD4, fn_8036FE6C (merged: same object) */
-#define S8036FD00_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x64]; \
-    f32 f6C; \
-    s32 f70; \
-    s32 f74; \
+typedef struct S8036FD00 {
+    u8 p0[0x4];
+    s32 f4;
+    u8 p8[0x34];
+    u8 f3C[0x30];
+    f32 f6C;
+    s32 f70;
+    s32 f74;
     struct T_8036FAFC_3 *f78;
-typedef struct S8036FD00 { S8036FD00_MEMBERS } S8036FD00;
+} S8036FD00;
 #include "cls/S8039289C.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
@@ -199,7 +200,7 @@ s32 fn_8036FD00(S8036FD00 *arg0) {
     s32 fn_80397FA4(void *);
 
     if (arg0->f4 & 0x20000000) {
-        return fn_80397FA4((s8 *) arg0 + 0x3C);
+        return fn_80397FA4((s8 *)arg0->f3C);
     }
     return 0;
 }
@@ -209,7 +210,7 @@ void fn_8036FD1C(S8036FD00 *arg0, s32 arg1) {
 
     arg0->f74 = 1;
     arg0->f70 = arg1;
-    arg0->f6C = fn_80397FB0((void **) ((s8 *) arg0 + 0x3C), arg1);
+    arg0->f6C = fn_80397FB0((void **) &arg0->f3C, arg1);
 }
 
 f32 fn_8036FD5C(S8036FD00 *arg0) {
@@ -217,7 +218,7 @@ f32 fn_8036FD5C(S8036FD00 *arg0) {
     f32 fn_80397FB0(void **, s32);
 
     if (arg0->f4 & 0x20000000) {
-        return fn_80397FB0((void **) ((s8 *) arg0 + 0x3C), arg0->f70);
+        return fn_80397FB0((void **) &arg0->f3C, arg0->f70);
     }
     return lbl_80575768;
 }
@@ -227,7 +228,7 @@ f32 fn_8036FD7C(S8036FD00 *arg0, s32 arg1) {
     f32 fn_80397FB0(void **, s32);
 
     if (arg0->f4 & 0x20000000) {
-        return fn_80397FB0((void **) ((s8 *) arg0 + 0x3C), arg1);
+        return fn_80397FB0((void **) &arg0->f3C, arg1);
     }
     return lbl_80575768;
 }
@@ -237,7 +238,7 @@ f32 fn_8036FD98(S8036FD00 *arg0) {
     f32 fn_80397FCC(void **, s32);
 
     if (arg0->f4 & 0x20000000) {
-        return fn_80397FCC((void **) ((s8 *) arg0 + 0x3C), arg0->f70);
+        return fn_80397FCC((void **) &arg0->f3C, arg0->f70);
     }
     return lbl_80575768;
 }
@@ -247,7 +248,7 @@ f32 fn_8036FDB8(S8036FD00 *arg0, s32 arg1) {
     f32 fn_80397FCC(void **, s32);
 
     if (arg0->f4 & 0x20000000) {
-        return fn_80397FCC((void **) ((s8 *) arg0 + 0x3C), arg1);
+        return fn_80397FCC((void **) &arg0->f3C, arg1);
     }
     return lbl_80575768;
 }
@@ -313,9 +314,9 @@ s32 fn_80372F34(s32);
 void fn_80392908(s32);
 M2C_UNK fn_803967D4(void*,void*,void*,void*,f32,f32);
 M2C_UNK fn_80396A64(void*,void*,void*,f32);
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 extern const f32 lbl_80575768;
-T_lbl_805709A0 *mgr = (T_lbl_805709A0 *)lbl_805709A0;
+T_lbl_805709A0 *mgr = lbl_805709A0;
 S8039289C *handle;
 T_fn_8036FED8_obj *obj;
 s32 mode;

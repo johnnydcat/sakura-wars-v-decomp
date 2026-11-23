@@ -18,16 +18,11 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     u8 pC0[0x8]; \
     T80083914_arg2 *fC8;
 typedef struct T80083914_arg2 { T80083914_arg2_MEMBERS } T80083914_arg2;
-/* S80083740: first parameter of fn_80083740 */
-#define S80083740_MEMBERS \
-    u8 p0[0x34]; \
-    void *f34;
-typedef struct S80083740 { S80083740_MEMBERS } S80083740;
 /* Obj803E92C0: vtable lbl_803E92C0 (auto/text_80082D1C.c); ctor/dtor fn_80082EB8, fn_80082F18; alloc size 0x60; base Obj803DFE00 */
 #define Obj803E92C0_MEMBERS \
     Obj803DFE00_MEMBERS \
     struct Obj803E92C0_f34 *f34; \
-    struct Obj803E92C0_f38 *f38; \
+    struct Obj80438A40 *f38; \
     struct Obj *f3C; \
     f32 f40; \
     f32 f44; \
@@ -40,8 +35,6 @@ typedef struct Obj803E92C0 { Obj803E92C0_MEMBERS } Obj803E92C0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E92F8_f38 Obj803E92F8_f38;
 typedef struct Obj803E92C0_f34 Obj803E92C0_f34;
-typedef struct Obj803E92C0_f38 Obj803E92C0_f38;
-typedef struct T_fn_80082FCC_arg0 T_fn_80082FCC_arg0;
 typedef struct T_fn_80083740_b T_fn_80083740_b;
 typedef struct T_fn_80083740_b_fA8 T_fn_80083740_b_fA8;
 typedef struct T_fn_80083914_p T_fn_80083914_p;
@@ -57,15 +50,6 @@ struct Obj803E92F8_f38 { Obj803E92F8_f38_MEMBERS };
     u8 p0[0x3D0]; \
     s32 f3D0;
 struct Obj803E92C0_f34 { Obj803E92C0_f34_MEMBERS };
-#define Obj803E92C0_f38_MEMBERS \
-    u8 p0[0x3C]; \
-    void *f3C;
-struct Obj803E92C0_f38 { Obj803E92C0_f38_MEMBERS };
-#define T_fn_80082FCC_arg0_MEMBERS \
-    u8 p0[0x38]; \
-    struct Obj80438A40 *f38; \
-    struct Obj80438A40 *f3C;
-struct T_fn_80082FCC_arg0 { T_fn_80082FCC_arg0_MEMBERS };
 #define T_fn_80083740_b_MEMBERS \
     u8 p0[0xA8]; \
     struct T_fn_80083740_b_fA8 *fA8;
@@ -91,12 +75,12 @@ struct T_fn_80083914_found { T_fn_80083914_found_MEMBERS };
     u8 p0[0xA8]; \
     void *fA8;
 struct T_fn_80083A9C_obj { T_fn_80083A9C_obj_MEMBERS };
-#define T_fn_80083A9C_current_MEMBERS \
-    u8 p0[0xA4]; \
-    struct T80083914_arg2 *fA4; \
-    u8 pA8[0x10]; \
-    void *fB8;
-struct T_fn_80083A9C_current { T_fn_80083A9C_current_MEMBERS };
+typedef struct T_fn_80083A9C_current {
+    u8 p0[0xA4];
+    struct T80083914_arg2 *fA4;
+    u8 pA8[0x10];
+    T80083914_arg2 *fB8;
+} T_fn_80083A9C_current;
 
 typedef struct DrawVertex_800834D4 {
     f32 x, y, z, u, v;
@@ -104,7 +88,6 @@ typedef struct DrawVertex_800834D4 {
 } DrawVertex_800834D4;
 s32 fn_80083A9C(s32, s32, void **);
 
-typedef struct TextureRectObject { u8 pad[0x40]; f32 left,top,right,bottom; } TextureRectObject;
 
 struct ObjBase {
     u8 pad[0x10];
@@ -120,7 +103,7 @@ void *fn_8001167C(u32,s32);
 void fn_8001169C(void *);
 void fn_800B3E2C(void *,s32);
 u32 __cvt_fp2unsigned(f32);
-s32 fn_80083740(S80083740 *,s32,s32);
+s32 fn_80083740(Obj803E92C0 *,s32,s32);
 void fn_80083878(s32);
 void fn_80083888(s32,s32);
 void fn_80083388(Obj803E92C0 *,s32);
@@ -182,14 +165,14 @@ void fn_80082E08(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_80082E34(void *arg0) {
+void fn_80082E34(Obj803E92F8 *arg0) {
     void fn_80082E04(void *, void *);
     void fn_80082D88(Obj803E92F8 *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
     ((void (*)(void))fn_80082E04)();
-    fn_80082D88((Obj803E92F8 *)arg0);
+    fn_80082D88(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
@@ -206,12 +189,12 @@ void fn_80082E7C(Obj803E92F8 *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void *fn_80082EB8(Obj803E92C0 *arg0, M2C_UNK arg1, s32 arg2) {
+void *fn_80082EB8(Obj803E92C0 *arg0, M2C_UNK arg1, Obj803E92C0_f34 *arg2) {
     M2C_UNK fn_800177E8(void *, M2C_UNK);
     extern u32 lbl_803E92C0[0xE];
 
     fn_800177E8(arg0, arg1);
-    arg0->f34 = (Obj803E92C0_f34 *)arg2;
+    arg0->f34 = arg2;
     arg0->f10 = lbl_803E92C0;
     arg0->f38 = 0;
     arg0->f3C = 0;
@@ -228,7 +211,7 @@ void *fn_80082F18(Obj803E92C0 *arg0, s32 arg1) {
         arg0->f10 = lbl_803E92C0;
         if (obj != NULL) {
             obj->destroy();
-            arg0->f38 = (Obj803E92C0_f38 *)NULL;
+            arg0->f38 = (Obj80438A40 *)NULL;
         }
         obj = arg0->f3C;
         if (obj != NULL) {
@@ -243,7 +226,7 @@ void *fn_80082F18(Obj803E92C0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80082FCC(TextureRectObject *arg0) {
+void fn_80082FCC(Obj803E92C0 *arg0) {
  s32 rowOffset;
  u8 *dst;
  s32 y,x;
@@ -254,18 +237,18 @@ void fn_80082FCC(TextureRectObject *arg0) {
  u32 n;
  s32 bit,i;
  s32 color;
- void *obj;
+ Obj80438A40 *obj;
  Obj *child;
- child=((Obj*)((T_fn_80082FCC_arg0 *)arg0)->f38);
- if(child) {child->destroy();((Obj803E92C0 *)arg0)->f38=0;}
- child=((Obj*)((T_fn_80082FCC_arg0 *)arg0)->f3C);
- if(child) {child->destroy();((Obj803E92C0 *)arg0)->f3C=0;}
- fn_800B3E2C(&arg0->left,0);
- n=__cvt_fp2unsigned(arg0->right-arg0->left);
+ child=((Obj*)arg0->f38);
+ if(child) {child->destroy();arg0->f38=0;}
+ child=(arg0->f3C);
+ if(child) {child->destroy();arg0->f3C=0;}
+ fn_800B3E2C(&arg0->f40,0);
+ n=__cvt_fp2unsigned(arg0->f48-arg0->f40);
  for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {width=1<<(bit+1);goto widthDone;}}
  width=n;
 widthDone:
- n=__cvt_fp2unsigned(arg0->bottom-arg0->top);
+ n=__cvt_fp2unsigned(arg0->f4C-arg0->f44);
  for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {height=1<<(bit+1);goto heightDone;}}
  height=n;
 heightDone:
@@ -273,22 +256,22 @@ heightDone:
  palette=(u32*)fn_8001167C(0x400,0);
  if(pixels && palette) {
  fn_80083878((s32)arg0);
- for(y=0,rowOffset=0;(f32)y<arg0->bottom-arg0->top;rowOffset+=width,y++) {
+ for(y=0,rowOffset=0;(f32)y<arg0->f4C-arg0->f44;rowOffset+=width,y++) {
  dst=pixels+rowOffset;
- for(x=0;(f32)x<arg0->right-arg0->left;dst++,x++) {
- color=fn_80083740((S80083740 *)arg0,x+(s32)arg0->left,y+(s32)arg0->top);
+ for(x=0;(f32)x<arg0->f48-arg0->f40;dst++,x++) {
+ color=fn_80083740(arg0,x+(s32)arg0->f40,y+(s32)arg0->f44);
  *dst=color;fn_80083888((s32)arg0,color);
  }
  }
  for(i=0;i<256;i++)palette[i]=0;
- obj=fn_8000D760(0x40);
- if(obj)obj=fn_80370B34(obj,width,height,0x2902,pixels,0,0);
- ((Obj803E92C0 *)arg0)->f38=(Obj803E92C0_f38 *)obj;
- obj=fn_8000D760(0x40);
- if(obj)obj=fn_8036C860(obj,2,256,palette);
- ((Obj803E92C0 *)arg0)->f3C=(Obj *)obj;
- fn_803744FC(((void*)((Obj80438A40 *)((Obj803E92C0 *)arg0)->f38)->f3C),obj);
- fn_80083388((Obj803E92C0 *)arg0,63);
+ obj=(Obj80438A40 *)fn_8000D760(0x40);
+ if(obj)obj=(Obj80438A40 *)fn_80370B34(obj,width,height,0x2902,pixels,0,0);
+ arg0->f38=obj;
+ obj=(Obj80438A40 *)fn_8000D760(0x40);
+ if(obj)obj=(Obj80438A40 *)fn_8036C860(obj,2,256,palette);
+ arg0->f3C=(Obj *)obj;
+ fn_803744FC(((void*)arg0->f38->f3C),obj);
+ fn_80083388(arg0,63);
  }
  if(pixels)fn_8001169C(pixels);
  if(palette)fn_8001169C(palette);
@@ -300,7 +283,7 @@ void fn_80083314(Obj803E92C0 *arg0) {
     obj = ((Obj *)arg0->f38);
     if (obj != NULL) {
         obj->destroy();
-        arg0->f38 = (Obj803E92C0_f38 *)NULL;
+        arg0->f38 = (Obj80438A40 *)NULL;
     }
     obj = arg0->f3C;
     if (obj != NULL) {
@@ -379,7 +362,7 @@ void *fn_80079A64(void *,void *,s32);
 void *fn_8007F9D4(void *,s32);
 void *fn_8007FA0C(void *,void *,s32);
 
-s32 fn_80083740(S80083740 *arg0, s32 arg1, s32 arg2) {
+s32 fn_80083740(Obj803E92C0 *arg0, s32 arg1, s32 arg2) {
 void fn_800179FC(void *,char *,...);
 void *fn_80079A30(void *,s32);
 void *fn_80079A64(void *,void *,s32);
@@ -426,15 +409,19 @@ void fn_80083878(s32 arg0) {
     fn_8037EEDC(arg0 + 0x58, 0, 8);
 }
 
+typedef struct V_fn_80083888_arg0_arg1_32_4 {
+    u8 p0[0x58];
+    s32 f58;
+} V_fn_80083888_arg0_arg1_32_4;
 void fn_80083888(s32 arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
-        M2C_FIELD(arg0 + (arg1 / 32) * 4, s32 *, 0x58) |= 1 << (arg1 % 32);
+        ((V_fn_80083888_arg0_arg1_32_4 *)(arg0 + (arg1 / 32) * 4))->f58 |= 1 << (arg1 % 32);
     }
 }
 
 s32 fn_800838CC(s32 arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
-        return (1 << (arg1 % 32)) & M2C_FIELD(arg0 + (arg1 / 32) * 4, s32 *, 0x58);
+        return (1 << (arg1 % 32)) & ((V_fn_80083888_arg0_arg1_32_4 *)(arg0 + (arg1 / 32) * 4))->f58;
     }
     return 0;
 }
@@ -442,7 +429,7 @@ s32 fn_800838CC(s32 arg0, s32 arg1) {
 s32 fn_80083914(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     u32 v;
     u32 off;
-    u8 *p;
+    T_fn_80083914_p *p;
     u8 *tab;
     s32 n;
     u8 *entry;
@@ -459,15 +446,15 @@ s32 fn_80083914(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     }
     v = arg2->f8;
     off = ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
-    p = (u8 *) arg2 + off;
-    n = ((T_fn_80083914_p *)p)->f0;
-    m = ((T_fn_80083914_p *)p)->f2;
-    tab = p + 4;
+    p = (T_fn_80083914_p *)((u8 *) arg2 + off);
+    n = p->f0;
+    m = p->f2;
+    tab = (u8 *)p + 4;
     if (arg0 < 0 || arg1 < 0 || arg0 >= n || arg1 >= m) {
         return 0x3F;
     }
     q = arg0 / 4;
-    entry = p + M2C_FIELD(tab, s32 *, arg1 * 4);
+    entry = (u8 *)p + M2C_FIELD(tab, s32 *, arg1 * 4);
     r = arg0 % 4;
     found = (T_fn_80083914_found *)NULL;
     total = 0;
@@ -515,7 +502,7 @@ T_fn_80083A9C_current *current;
 T80083914_arg2 *offset;
 s32 result;
 f32 y,x;
-void *child;
+T80083914_arg2 *child;
 for(;;) {
 obj=(T_fn_80083A9C_obj *)(*p);
 if(!obj) return 0x3F;
@@ -524,11 +511,11 @@ v.f[0]=(f32)arg0;v.f[1]=(f32)arg1;
 q=obj->fA8;
 if(q) {fn_8039E414(mat,(char*)q+0x14);fn_8039E5C8(&v,mat,&v);}
 current=(T_fn_80083A9C_current *)(*p);
-offset=(T80083914_arg2 *)current->fA4;
-offset=(T80083914_arg2 *)offset->fC8;
+offset=current->fA4;
+offset=offset->fC8;
 child=current->fB8;
 y=offset->fBC;x=offset->fB8;
-result=fn_80083914((s32)(v.f[0]+x),(s32)(v.f[1]+y),(T80083914_arg2 *)child);
+result=fn_80083914((s32)(v.f[0]+x),(s32)(v.f[1]+y),child);
 if(result!=0x3F && result!=0xFF) return result;
 p++;
 }

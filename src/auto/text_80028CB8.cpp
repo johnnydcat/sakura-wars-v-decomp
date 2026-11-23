@@ -266,7 +266,7 @@ void fn_80029128(s32 *arg0) {
     S80362BB0 *temp_r31;
 
     if (!(*arg0 & 0x40000000)) {
-        temp_r31 = (S80362BB0 *)(void *)lbl_805709A0;
+        temp_r31 = lbl_805709A0;
         fn_80362BB0(temp_r31);
         fn_8035E06C(((s32)temp_r31->f120), 0xFFBFFFFF, 0);
     }

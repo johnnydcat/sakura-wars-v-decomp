@@ -21,13 +21,14 @@ typedef struct Obj803E5860_f2C { Obj803E5860_f2C_MEMBERS } Obj803E5860_f2C;
     f32 f3C;
 typedef struct S_SetColorRaw_800312B0_80031164 { S_SetColorRaw_800312B0_80031164_MEMBERS } S_SetColorRaw_800312B0_80031164;
 /* Obj803E5860: vtable lbl_803E5860 (auto/text_80031164.c); ctor/dtor fn_80031164; alloc size 0x40 */
-#define Obj803E5860_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x20]; \
-    s32 f28; \
+typedef struct Obj803E5860 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x20];
+    struct Obj803E5860_f28 *f28;
     Obj803E5860_f2C *f2C;
-typedef struct Obj803E5860 { Obj803E5860_MEMBERS } Obj803E5860;
+    u8 f30[0x10];
+} Obj803E5860;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct Obj803E5860_f28 Obj803E5860_f28;
@@ -202,11 +203,11 @@ void fn_80031624(Obj803E5860 *arg0) {
         raw = obj->f0;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f4;
-            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
-            ((Obj803E5860_f28 *)((void *)arg0->f28))->f58 |= 2;
+            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), arg0->f30, 0);
+            arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f4;
-            fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, ((s32)arg0->f28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
         }
     }
 }

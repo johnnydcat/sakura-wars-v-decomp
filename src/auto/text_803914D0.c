@@ -41,7 +41,15 @@
     u32 f94; \
     f32 f98; \
     f32 *f9C; \
-    u8 pA0[0x44]; \
+    u8 pA0[0x4]; \
+    f32 fA4; \
+    u8 pA8[0xC]; \
+    f32 fB4; \
+    u8 pB8[0xC]; \
+    f32 fC4; \
+    u8 pC8[0xC]; \
+    f32 fD4; \
+    u8 pD8[0xC]; \
     f32 fE4; \
     f32 fE8; \
     f32 fEC; \
@@ -135,7 +143,15 @@ struct T_lbl_803DB498 { T_lbl_803DB498_MEMBERS };
     s32 f5C;
 struct T_fn_803914D0_particle { T_fn_803914D0_particle_MEMBERS };
 #define T_fn_80391A9C_out_MEMBERS \
-    u8 p0[0x24]; \
+    u8 p0[0x4]; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    f32 f20; \
     u32 f24; \
     s32 f28; \
     s32 f2C;
@@ -541,9 +557,9 @@ y=arg0->f4+((T_lbl_803DB498 *)arg2)->f4;
 z=arg0->f8+((T_lbl_803DB498 *)arg2)->f8;
 arg0->f0=x;arg0->f4=y;arg0->f8=z;
 }
-fn_80391CBC((f32*)out,(f32*)(((u8 *)out)+4),(f32*)(((u8 *)out)+8),arg0,arg1,t);
-fn_80391F84((f32*)(((u8 *)out)+0x14),(f32*)(((u8 *)out)+0x18),(f32*)(((u8 *)out)+0x1C),(f32*)(((u8 *)out)+0x20),arg0,arg1,t);
-fn_80392070((f32*)(((u8 *)out)+0xC),(f32*)(((u8 *)out)+0x10),arg0,arg1,t);
+fn_80391CBC((f32*)out,&out->f4,&out->f8,arg0,arg1,t);
+fn_80391F84(&out->f14,&out->f18,&out->f1C,&out->f20,arg0,arg1,t);
+fn_80392070(&out->fC,&out->f10,arg0,arg1,t);
 out->f28=fn_803920C0(arg0,arg1,t);
 fn_80392130(&r,&g,&b,&a,arg0,arg1,t);
 out->f24=(r|(g<<8))|((a<<24)|(b<<16));
@@ -696,19 +712,19 @@ void fn_80392130(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, S80391A9C *arg4, S80391
     f4 = arg5->fE4;
     if (t < f4) {
         f31 = t / f4;
-        start = (f32 *) ((u8 *) ((void *)arg5) + 0xA4);
-        end = (f32 *) ((u8 *) ((void *)arg5) + 0xB4);
+        start = &arg5->fA4;
+        end = &arg5->fB4;
     } else {
         f3 = arg4->f50;
         f2 = arg5->fE8;
         f0 = f3 - f2;
         if (t < f0) {
-            start = (f32 *) ((u8 *) ((void *)arg5) + 0xB4);
-            end = (f32 *) ((u8 *) ((void *)arg5) + 0xC4);
+            start = &arg5->fB4;
+            end = &arg5->fC4;
             f31 = (t - f4) / ((f3 - f4) - f2);
         } else {
-            start = (f32 *) ((u8 *) ((void *)arg5) + 0xC4);
-            end = (f32 *) ((u8 *) ((void *)arg5) + 0xD4);
+            start = &arg5->fC4;
+            end = &arg5->fD4;
             f31 = (t - f0) / f2;
         }
     }

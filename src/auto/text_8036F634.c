@@ -4,10 +4,11 @@
 #include "cls/S8039290C.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8036F7A4: first parameter of fn_8036F7A4 */
-#define S8036F7A4_MEMBERS \
-    u8 p0[0x14C]; \
+typedef struct S8036F7A4 {
+    u8 p0[0x3C];
+    u8 f3C[0x110];
     s32 f14C;
-typedef struct S8036F7A4 { S8036F7A4_MEMBERS } S8036F7A4;
+} S8036F7A4;
 /* S8036FA90: first parameter of fn_8036FA90 */
 #define S8036FA90_MEMBERS \
     u8 p0[0x8]; \
@@ -93,7 +94,7 @@ void *fn_8036F6F4(Obj804392E0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = lbl_804392E0;
         if (arg0->f14C != 0) {
-            fn_8038F78C((u8 *)arg0 + 0x3C);
+            fn_8038F78C(&arg0->f3C);
             arg0->f14C = 0;
         }
         fn_8035F3D4(arg0, 0);
@@ -121,7 +122,7 @@ f32 fn_8036F7A4(S8036F7A4 *arg0) {
     f32 ret = lbl_80575760;
 
     if (arg0->f14C != 0) {
-        return fn_8038F944((u8 *)arg0 + 0x3C);
+        return fn_8038F944(arg0->f3C);
     }
     return ret;
 }

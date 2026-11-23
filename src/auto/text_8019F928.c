@@ -104,7 +104,7 @@ M2C_UNK fn_80362968(s32);
 
 void fn_8019F978(T_fn_8019F978_arg0 *arg0);
 void fn_8019F990(void *arg0);
-void fn_8019F9F4(u8 *p);
+void fn_8019F9F4(Obj80406188 *p);
 void fn_8019FB7C(void *arg0);
 void * fn_8019FCAC(void *arg0, s32 arg1);
 extern void fn_803ABC64();
@@ -143,15 +143,15 @@ void fn_8019F978(T_fn_8019F978_arg0 *arg0) {
 
 void fn_8019F990(void *arg0) {
     u32 fn_803A0C8C(f32, s32, u32);
-    u8 *p;
+    T_fn_8019F990_p *p;
     s32 i;
 
-    p = (u8 *) arg0 + 0x34;
+    p = (T_fn_8019F990_p *)((u8 *) arg0 + 0x34);
     for (i = 0; i < 4; i++) {
-        if (((T_fn_8019F990_p *)p)->fC != ((T_fn_8019F990_p *)p)->f10) {
-            ((T_fn_8019F990_p *)p)->f10 = fn_803A0C8C(((T_fn_8019F990_p *)p)->f0, ((T_fn_8019F990_p *)p)->f8, ((T_fn_8019F990_p *)p)->fC);
+        if (p->fC != p->f10) {
+            p->f10 = fn_803A0C8C(p->f0, p->f8, p->fC);
         }
-        p += 0x14;
+        p++;
     }
 }
 
@@ -241,7 +241,7 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   }
 }
 
-void fn_8019F9F4(u8 *p)
+void fn_8019F9F4(Obj80406188 *p)
 {
   M2C_UNK fn_8000FC28();
   M2C_UNK fn_8000FC40();
@@ -250,9 +250,9 @@ void fn_8019F9F4(u8 *p)
   s32 i;
   fn_8000FC28();
   z = -1.0f;
-  for (i = 0; i < 4; i++, p += 0x14)
+  for (i = 0; i < 4; i++, p = (Obj80406188 *)&p->f14)
   {
-    u32 color = ((Obj80406188 *)p)->f44;
+    u32 color = p->f44;
     if (color >> 24)
     {
       DrawFade8019F9F4(color, i, z);
@@ -268,20 +268,20 @@ M2C_UNK fn_8000FB90(M2C_UNK);
 void fn_8019FB7C(void *arg0) {
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
-    u8 *e = (u8 *) arg0 + 0x34;
+    T_fn_8019FB7C_e *e = (T_fn_8019FB7C_e *)((u8 *) arg0 + 0x34);
     s32 i;
     f32 v;
     f32 var_f3;
 
-    for (i = 0; i < 4; e += 0x14, i++) {
+    for (i = 0; i < 4; e++, i++) {
         var_f3 = ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000)
                      ? 0.0f : lbl_8056FFC8->f50;
-        v = ((T_fn_8019FB7C_e *)e)->f4 * var_f3 + ((T_fn_8019FB7C_e *)e)->f0;
-        ((T_fn_8019FB7C_e *)e)->f0 = v;
+        v = e->f4 * var_f3 + e->f0;
+        e->f0 = v;
         if (v > 1.0f) {
-            ((T_fn_8019FB7C_e *)e)->f0 = 1.0f;
-            ((T_fn_8019FB7C_e *)e)->f4 = 0.0f;
-            ((T_fn_8019FB7C_e *)e)->f10 = ((T_fn_8019FB7C_e *)e)->fC;
+            e->f0 = 1.0f;
+            e->f4 = 0.0f;
+            e->f10 = e->fC;
         }
     }
 }

@@ -63,7 +63,7 @@ typedef struct Obj803DDFE0 { Obj803DDFE0_MEMBERS } Obj803DDFE0;
     s32 f38; \
     s32 f3C; \
     s32 f40; \
-    s32 f44; \
+    struct DelObjC *f44; \
     s32 f48; \
     s32 f4C; \
     s32 f50; \
@@ -721,7 +721,7 @@ extern void *lbl_8056FC40;
 DelObjC *child;
 if(arg0 != NULL) {
 arg0->f10=(u8 *)lbl_803DE048;
-child=((DelObjC*)arg0->f44);
+child=arg0->f44;
 if(child != NULL) {
 delete child;
 arg0->f44 = (s32)NULL;
@@ -854,6 +854,10 @@ s32 fn_8000D614(void) {
     return 0x960;
 }
 
+typedef struct V_fn_8000D61C_fn_800119B4 {
+    u8 p0[0x8];
+    char* f8;
+} V_fn_8000D61C_fn_800119B4;
 char *fn_8000D61C(s32 arg0, s32 arg1) {
     s32 fn_800119AC(void);
     s32 fn_800119B4(void);
@@ -861,7 +865,7 @@ char *fn_8000D61C(s32 arg0, s32 arg1) {
 
     var_r31 = (char *)NULL;
     if (fn_800119AC() > 2) {
-        var_r31 = M2C_FIELD(fn_800119B4(), char **, 8);
+        var_r31 = ((V_fn_8000D61C_fn_800119B4 *)(fn_800119B4()))->f8;
     } else {
         switch ((u32) fn_8000D5C4()) {
         case 2:

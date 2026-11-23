@@ -15,14 +15,6 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 f7C; \
     s32 f80;
 typedef struct T80082A98_temp_r3 { T80082A98_temp_r3_MEMBERS } T80082A98_temp_r3;
-/* T80082A98_temp_r3_2: object behind fn_80082A98:temp_r3_2 (inferred from its accesses, s51) */
-#define T80082A98_temp_r3_2_MEMBERS \
-    u8 p0[0x74]; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    s32 f80;
-typedef struct T80082A98_temp_r3_2 { T80082A98_temp_r3_2_MEMBERS } T80082A98_temp_r3_2;
 /* T80082A98_temp_r5: object behind fn_80082A98:temp_r5 (inferred from its accesses, s51) */
 #define T80082A98_temp_r5_MEMBERS \
     u8 p0[0x120]; \
@@ -84,10 +76,10 @@ if(child) { delete child; arg0->fB8=(s32)NULL; }
 void fn_80082A98(Obj803E91E8 *arg0) {
     s32 var_r4;
     T80082A98_temp_r3 *temp_r3;
-    T80082A98_temp_r3_2 *temp_r3_2;
+    T80082A98_temp_r3 *temp_r3_2;
     T80082A98_temp_r5 *temp_r5;
 
-    temp_r5 = (T80082A98_temp_r5 *)((void *)arg0->fB8);
+    temp_r5 = (T80082A98_temp_r5 *)arg0->fB8;
     if (temp_r5 != NULL) {
         var_r4 = 0;
         if (((s32) arg0->fAC != 0) || (arg0->f4 & 0x8000)) {
@@ -106,7 +98,7 @@ void fn_80082A98(Obj803E91E8 *arg0) {
             temp_r3->f80 = (s32) ((temp_r3->f80 & 0xFFFFFF00) | 0x40);
             return;
         }
-        temp_r3_2 = (T80082A98_temp_r3_2 *)arg0->fA8;
+        temp_r3_2 = (T80082A98_temp_r3 *)arg0->fA8;
         temp_r3_2->f74 = (s32) ((temp_r3_2->f74 & 0xFFFFFF00) | 0xFF);
         temp_r3_2->f78 = (s32) ((temp_r3_2->f78 & 0xFFFFFF00) | 0xFF);
         temp_r3_2->f7C = (s32) ((temp_r3_2->f7C & 0xFFFFFF00) | 0xFF);
@@ -122,14 +114,14 @@ void fn_80082B80(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_80082BAC(void *arg0) {
+void fn_80082BAC(Obj803E91E8 *arg0) {
     void fn_80082A40(Obj803E91E8 *);
     void fn_800829C0(Obj803E91E8 *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_80082A40((Obj803E91E8 *)arg0);
-    fn_800829C0((Obj803E91E8 *)arg0);
+    fn_80082A40(arg0);
+    fn_800829C0(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }

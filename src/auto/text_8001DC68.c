@@ -84,7 +84,7 @@ void fn_8001DC68(S8001DC68 *arg0, s32 arg1, s32 arg2) {
     if (!(arg0->f0 & 0x40000000) && ((s32)arg0->fB0) != 0) {
         for (i = 0, off = 0; i < arg0->fAC; i++) {
             fn_8001F110(arg0->f8C, i);
-            if (((Obj803E5148_f14 *)((void *)arg0->f8C->f14))->f4 == (u32) arg1) {
+            if (((Obj803E5148_f14 *)arg0->f8C->f14)->f4 == (u32) arg1) {
                 ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->fA |= 1;
                 ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->f0 = arg1;
                 ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->f4 = arg2;
@@ -184,13 +184,13 @@ swapped=(swapped&~0xFF)|(report>>24);
 fn_80379EB8(lbl_803B7808+0x9A,swapped/100,swapped%100);
 goto fail;
 }
-chunk=(T_fn_8001DF18_chunk *)((u8 *)((s32)arg0)+ABDA_SWAP32(offset));
+chunk=(T_fn_8001DF18_chunk *)((u8 *)arg0+ABDA_SWAP32(offset));
 if(chunk->f0!=0x504F4630) {
 fn_80379EB8(lbl_803B7808+0xBF);
 goto fail;
 }
 chunkOffset=chunk->f8;
-fn_803767E8(((s32)arg0),(u8 *)((void *)chunk)+ABDA_SWAP32(chunkOffset));
+fn_803767E8(((s32)arg0),(u8 *)chunk+ABDA_SWAP32(chunkOffset));
 arg0->fC=1;
 }
 return ((s32)arg0);
@@ -212,7 +212,7 @@ s32 fn_8001E0A4(S8001E0A4 *arg0, u32 arg1) {
         if (!(!ABDA_SWAP16(flags) & 0x100)) {
             x = arg0->f14;
             if (arg1 < ABDA_SWAP32(x)) {
-                p = (T_fn_8001E0A4_p *)(((V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) ((s32)arg0) + (arg1 * 8)))->f20);
+                p = (T_fn_8001E0A4_p *)(((V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) arg0 + (arg1 * 8)))->f20);
                 if (p != NULL) {
                     x = p->f8;
                     return (s32) (((u8 *)p) + ABDA_SWAP32(x));

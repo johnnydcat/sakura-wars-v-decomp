@@ -130,7 +130,7 @@ void fn_8004C644(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8004C55C(Obj803E6578 *arg0, void *unused1, s32 unused2, s32 unused3);
     Obj803E6578 *ptr;
 
-    ptr = (Obj803E6578 *)(void *) fn_8001BB14(0x38);
+    ptr = (Obj803E6578 *)fn_8001BB14(0x38);
     if (ptr != NULL) {
         fn_8004C55C(ptr, arg0, arg1, arg2);
     }
@@ -178,11 +178,8 @@ typedef struct T8004C830_e {
     u32 f0;
 } T8004C830_e;
 typedef struct T8004C830_e_2 {
-    struct V_fn_8004C830_T8004C830_e_2_u8_val_4_f *f0;
+    struct T8004C830_e *f0;
 } T8004C830_e_2;
-typedef struct V_fn_8004C830_T8004C830_e_2_u8_val_4_f {
-    u32 f0;
-} V_fn_8004C830_T8004C830_e_2_u8_val_4_f;
 void fn_8004C830(Obj803E6578 *arg0, f32 farg0) {
     u32 raw;
     u32 flags;
@@ -201,7 +198,7 @@ void fn_8004C830(Obj803E6578 *arg0, f32 farg0) {
     i = 0;
     off = 0;
     scaled = arg0->f34 * farg0;
-    raw = ((Obj803E6578_f2C_f0 *)((u32 *)arg0->f2C->f0))->f0;
+    raw = arg0->f2C->f0->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
         val = ((T8004C830_e *)((u8 *) ((Obj803E6578_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off))->f0;

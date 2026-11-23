@@ -28,7 +28,7 @@ void *fn_800AA028(Obj803EC0D0 *arg0, s32 arg1) {
     arg0->f14 = 0;
     arg0->f18 = 0;
     arg0->f1C = arg1;
-    fn_8039E28C((u8 *) arg0 + 0x20);
+    fn_8039E28C(&arg0->f20);
     return arg0;
 }
 

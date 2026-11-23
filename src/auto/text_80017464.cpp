@@ -27,15 +27,26 @@ extern s32 lbl_8056FDA0;
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803DFDC8: vtable lbl_803DFDC8 (auto/text_80017464.c); ctor/dtor fn_800174FC, fn_800175B8; alloc size 0x4C; base Obj803DFE00 */
-#define Obj803DFDC8_MEMBERS \
-    Obj803DFE00_MEMBERS \
-    u32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    u32 f44; \
-    void *f48;
-typedef struct Obj803DFDC8 { Obj803DFDC8_MEMBERS } Obj803DFDC8;
+typedef struct Obj803DFDC8 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    void *fC;
+    void *f10;
+    s32 f14;
+    u32 f18;
+    s32 f1C;
+    f32 f20;
+    void *f24;
+    s32 f28;
+    u8 p2C[0x8];
+    u32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+    u32 f44;
+    struct Obj803DFDC8_f48 *f48;
+} Obj803DFDC8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803DFDC8_f48 Obj803DFDC8_f48;
 #define Obj803DFDC8_f48_MEMBERS \
@@ -50,8 +61,8 @@ struct Obj803DFDC8_f48 { Obj803DFDC8_f48_MEMBERS };
 extern s32 lbl_8056EC78;
 extern s32 lbl_8056FD40;
 
-M2C_UNK fn_80017824(void *, s32);
-M2C_UNK fn_80017884(void *);
+M2C_UNK fn_80017824(Obj803DFDC8 *, s32);
+M2C_UNK fn_80017884(Obj803DFDC8 *);
 
 void *fn_8001787C(s32);
 
@@ -79,24 +90,24 @@ s32 fn_80017464(void) {
 void fn_8001748C(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_800174FC(Obj803DFDC8 *, s32);
-    void *temp_r3;
+    Obj803DFDC8 *temp_r3;
 
-    temp_r3 = fn_8001787C(0x4C);
+    temp_r3 = (Obj803DFDC8 *)fn_8001787C(0x4C);
     if (temp_r3 != 0) {
-        fn_800174FC((Obj803DFDC8 *)temp_r3, arg0);
+        fn_800174FC(temp_r3, arg0);
     }
 }
 
 void fn_800174CC(void) {
-    extern void *lbl_8056FD50;
-    if ((void *) lbl_8056FD50 != NULL) {
-        M2C_FIELD(lbl_8056FD50, s32 *, 0x3C) = 1;
+    extern Obj803DFDC8 *lbl_8056FD50;
+    if (lbl_8056FD50 != NULL) {
+        lbl_8056FD50->f3C = 1;
     }
 }
 void fn_800174E4(void) {
-    extern void *lbl_8056FD50;
-    if ((void *) lbl_8056FD50 != NULL) {
-        M2C_FIELD(lbl_8056FD50, s32 *, 0x3C) = 0;
+    extern Obj803DFDC8 *lbl_8056FD50;
+    if (lbl_8056FD50 != NULL) {
+        lbl_8056FD50->f3C = 0;
     }
 }
 
@@ -109,9 +120,9 @@ M2C_UNK fn_800174FC(Obj803DFDC8 *arg0, s32 arg1) {
     M2C_UNK fn_80367794(s32);
     M2C_UNK fn_803677B4(void *);
     
-    extern void *lbl_8056FD50;
-    s32 temp_r3;
-    void *var_r3;
+    extern Obj803DFDC8 *lbl_8056FD50;
+    Obj803DFDC8_f48 *temp_r3;
+    Obj803DFDC8_f48 *var_r3;
 
     fn_800177E8((Obj803DFE00 *)arg0);
     arg0->f10 = lbl_803DFDC8;
@@ -120,10 +131,10 @@ M2C_UNK fn_800174FC(Obj803DFDC8 *arg0, s32 arg1) {
     arg0->f3C = 0;
     arg0->f40 = 0;
     arg0->f44 = 0;
-    temp_r3 = fn_8000D760(0x218);
-    var_r3 = (void *) temp_r3;
+    temp_r3 = (Obj803DFDC8_f48 *)fn_8000D760(0x218);
+    var_r3 = temp_r3;
     if (temp_r3 != 0) {
-        var_r3 = fn_8001480C((void *) temp_r3, 1);
+        var_r3 = (Obj803DFDC8_f48 *)fn_8001480C((void *) temp_r3, 1);
     }
     arg0->f48 = var_r3;
     fn_80367598();
@@ -139,7 +150,7 @@ M2C_UNK fn_800174FC(Obj803DFDC8 *arg0, s32 arg1) {
 
 M2C_UNK fn_80367624();
 
-extern void *lbl_8056FD50;
+extern Obj803DFDC8 *lbl_8056FD50;
 void *fn_800175B8(Obj803DFDC8 *arg0, s32 arg1) {
     Obj803DFE00V *child;
 
@@ -147,10 +158,10 @@ void *fn_800175B8(Obj803DFDC8 *arg0, s32 arg1) {
         child = ((Obj803DFE00V *)arg0->f48);
         arg0->f10 = lbl_803DFDC8;
         delete child;
-        arg0->f48 = NULL;
+        arg0->f48 = 0;
         fn_80367624();
         if (lbl_8056FD50 == arg0) {
-            lbl_8056FD50 = NULL;
+            lbl_8056FD50 = 0;
         }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
@@ -171,15 +182,15 @@ case 1:
 if(arg0->f3C) arg0->f34=2;
 break;
 case 2:
-if(((Obj803DFDC8_f48 *)arg0->f48)->f54&0x100) {
+if(arg0->f48->f54&0x100) {
 if(arg0->f40) arg0->f40=0;
 else arg0->f40=1;
 }
 if(arg0->f40) fn_80367690(1);
-if(((Obj803DFDC8_f48 *)arg0->f48)->f54&0x80) {
+if(arg0->f48->f54&0x80) {
 if(fn_8000F1C8()) fn_8000F1C0(0); else fn_8000F1C0(1);
 }
-if(((Obj803DFDC8_f48 *)arg0->f48)->f4C&0x80) {
+if(arg0->f48->f4C&0x80) {
 if(++arg0->f44>60) {
 fn_80015D90();
 arg0->f44=0;
@@ -209,9 +220,9 @@ M2C_UNK fn_800177E8(Obj803DFE00 *arg0) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80017824(void *arg0, s32 arg1) {
+M2C_UNK fn_80017824(Obj803DFDC8 *arg0, s32 arg1) {
     M2C_UNK fn_803ABA38(void *, s32);
-    M2C_UNK fn_80017884(void *);
+    M2C_UNK fn_80017884(Obj803DFDC8 *);
 
     if (arg0 != NULL) {
         fn_803ABA38(arg0, 0);
@@ -228,7 +239,7 @@ void *fn_8001787C(s32 arg0) {
     fn_80010E2C(arg0, 0);
 }
 
-M2C_UNK fn_80017884(void *arg0) {
+M2C_UNK fn_80017884(Obj803DFDC8 *arg0) {
     fn_80010E90((s32) arg0, 0);
 }
 
@@ -327,7 +338,7 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
-void * lbl_8056FD50 = 0;
+Obj803DFDC8 *lbl_8056FD50 = 0;
 
 extern __declspec(section ".rodata") const char lbl_803B75B8[5] = "%08x";
 

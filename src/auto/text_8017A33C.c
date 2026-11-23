@@ -48,32 +48,8 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj80404240_f2B0 Obj80404240_f2B0;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
-typedef struct T_fn_8017A400_obj T_fn_8017A400_obj;
-typedef struct T_fn_8017A58C_obj T_fn_8017A58C_obj;
-typedef struct T_fn_8017A6C4_obj T_fn_8017A6C4_obj;
-typedef struct T_fn_8017A7F4_obj T_fn_8017A7F4_obj;
-typedef struct T_fn_8017A944_obj T_fn_8017A944_obj;
-typedef struct T_fn_8017AB40_param T_fn_8017AB40_param;
-typedef struct T_fn_8017AB40_obj T_fn_8017AB40_obj;
-typedef struct T_fn_8017AC78_obj T_fn_8017AC78_obj;
-typedef struct T_fn_8017AD40_manager T_fn_8017AD40_manager;
-typedef struct T_fn_8017AD40_obj T_fn_8017AD40_obj;
-typedef struct T_fn_8017AEE4_param T_fn_8017AEE4_param;
-typedef struct T_fn_8017AEE4_obj T_fn_8017AEE4_obj;
-typedef struct T_fn_8017AFD8_obj T_fn_8017AFD8_obj;
-typedef struct T_fn_8017B098_obj T_fn_8017B098_obj;
-typedef struct T_fn_8017B1C0_obj T_fn_8017B1C0_obj;
 typedef struct T_fn_8017B274_manager T_fn_8017B274_manager;
-typedef struct T_fn_8017B274_obj T_fn_8017B274_obj;
-typedef struct T_fn_8017B38C_obj T_fn_8017B38C_obj;
-typedef struct T_fn_8017B444_obj T_fn_8017B444_obj;
-typedef struct T_fn_8017B4F8_obj T_fn_8017B4F8_obj;
-typedef struct T_fn_8017B6CC_obj T_fn_8017B6CC_obj;
 typedef struct T_fn_8017B828_param T_fn_8017B828_param;
-typedef struct T_fn_8017B828_obj T_fn_8017B828_obj;
-typedef struct T_fn_8017B9E4_obj T_fn_8017B9E4_obj;
-typedef struct T_fn_8017BB14_obj T_fn_8017BB14_obj;
-typedef struct T_fn_8017BBC8_obj T_fn_8017BBC8_obj;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x2C]; \
     s32 f2C;
@@ -104,110 +80,14 @@ struct Obj80404240_f2B0 { Obj80404240_f2B0_MEMBERS };
     u8 p0[0x50]; \
     s32 f50;
 struct T_lbl_8056FF88_f9C { T_lbl_8056FF88_f9C_MEMBERS };
-#define T_fn_8017A400_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017A400_obj { T_fn_8017A400_obj_MEMBERS };
-#define T_fn_8017A58C_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017A58C_obj { T_fn_8017A58C_obj_MEMBERS };
-#define T_fn_8017A6C4_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017A6C4_obj { T_fn_8017A6C4_obj_MEMBERS };
-#define T_fn_8017A7F4_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017A7F4_obj { T_fn_8017A7F4_obj_MEMBERS };
-#define T_fn_8017A944_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017A944_obj { T_fn_8017A944_obj_MEMBERS };
-#define T_fn_8017AB40_param_MEMBERS \
-    u8 p0[0x50]; \
-    s32 f50;
-struct T_fn_8017AB40_param { T_fn_8017AB40_param_MEMBERS };
-#define T_fn_8017AB40_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017AB40_obj { T_fn_8017AB40_obj_MEMBERS };
-#define T_fn_8017AC78_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017AC78_obj { T_fn_8017AC78_obj_MEMBERS };
-#define T_fn_8017AD40_manager_MEMBERS \
-    u8 p0[0x50]; \
-    s32 f50;
-struct T_fn_8017AD40_manager { T_fn_8017AD40_manager_MEMBERS };
-#define T_fn_8017AD40_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017AD40_obj { T_fn_8017AD40_obj_MEMBERS };
-#define T_fn_8017AEE4_param_MEMBERS \
-    u8 p0[0x50]; \
-    s32 f50;
-struct T_fn_8017AEE4_param { T_fn_8017AEE4_param_MEMBERS };
-#define T_fn_8017AEE4_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017AEE4_obj { T_fn_8017AEE4_obj_MEMBERS };
-#define T_fn_8017AFD8_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017AFD8_obj { T_fn_8017AFD8_obj_MEMBERS };
-#define T_fn_8017B098_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B098_obj { T_fn_8017B098_obj_MEMBERS };
-#define T_fn_8017B1C0_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B1C0_obj { T_fn_8017B1C0_obj_MEMBERS };
 #define T_fn_8017B274_manager_MEMBERS \
     u8 p0[0x34]; \
     s32 f34;
 struct T_fn_8017B274_manager { T_fn_8017B274_manager_MEMBERS };
-#define T_fn_8017B274_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B274_obj { T_fn_8017B274_obj_MEMBERS };
-#define T_fn_8017B38C_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B38C_obj { T_fn_8017B38C_obj_MEMBERS };
-#define T_fn_8017B444_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B444_obj { T_fn_8017B444_obj_MEMBERS };
-#define T_fn_8017B4F8_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B4F8_obj { T_fn_8017B4F8_obj_MEMBERS };
-#define T_fn_8017B6CC_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B6CC_obj { T_fn_8017B6CC_obj_MEMBERS };
 #define T_fn_8017B828_param_MEMBERS \
     u8 p0[0x50]; \
     void *f50;
 struct T_fn_8017B828_param { T_fn_8017B828_param_MEMBERS };
-#define T_fn_8017B828_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B828_obj { T_fn_8017B828_obj_MEMBERS };
-#define T_fn_8017B9E4_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017B9E4_obj { T_fn_8017B9E4_obj_MEMBERS };
-#define T_fn_8017BB14_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017BB14_obj { T_fn_8017BB14_obj_MEMBERS };
-#define T_fn_8017BBC8_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8017BBC8_obj { T_fn_8017BBC8_obj_MEMBERS };
 extern void *lbl_80403FD8[0x9A];
 extern void *lbl_80404240[0xC];
 static inline f32 ScaleAmountA944(f32 ratio, f32 elapsed) { return ratio * elapsed; }
@@ -271,7 +151,7 @@ void fn_8017A400(S8017A400 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     Variant b;
     Variant a;
-    T_fn_8017A400_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
     s32 value;
     s32 result;
@@ -332,7 +212,7 @@ M2C_UNK fn_8009AE54(s32,Variant *);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 s32 fn_80011F10(s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
-Variant b; Variant a; T_fn_8017A58C_obj *obj; s32 count; s32 value;
+Variant b; Variant a; Obj80404240_f2B0 *obj; s32 count; s32 value;
 value=lbl_8056FFBC->f3C;
 if(value==-1) {
 b.obj=NULL;
@@ -378,7 +258,7 @@ M2C_UNK fn_8009AE54(s32, Variant *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 M2C_UNK fn_80011EB8(s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
-Variant b; Variant a; T_fn_8017A6C4_obj *obj; s32 count; s32 value;
+Variant b; Variant a; Obj80404240_f2B0 *obj; s32 count; s32 value;
 value=lbl_8056FFBC->f3C;
 if(value == -1) { b.obj = NULL; b.value.i = 1; b.type = 0;
 if (b.obj != NULL) { if (--((Vfn_8017BBC8_0 *)(b.obj))->f8 == 0) fn_8037D0E8(0, 0); }
@@ -400,7 +280,7 @@ M2C_UNK fn_80011E6C(s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern T_lbl_8056FF68 *lbl_8056FF68;
 extern s32 lbl_8056FF6C;
-Variant b; Variant a; T_fn_8017A7F4_obj *obj; s32 count; s32 value;
+Variant b; Variant a; Obj80404240_f2B0 *obj; s32 count; s32 value;
 value=lbl_8056FFBC->f3C;
 if(value==-1) {
 b.obj=NULL;
@@ -453,7 +333,7 @@ void fn_8017A944(S8017A400 *arg0) {
     extern T_lbl_8043B210 lbl_8043B210;
     Variant b;
     Variant a;
-    T_fn_8017A944_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
     s32 value;
     f32 amount;
@@ -529,7 +409,7 @@ extern T_lbl_8056FF88 *lbl_8056FF88;
 extern char lbl_8056ED60[8];
 extern void *lbl_8056FC10;
 Variant v;
-T_fn_8017AB40_param *param; void *name; T_fn_8017AB40_obj *obj;
+T_lbl_8056FF88_f9C *param; void *name; Obj80404240_f2B0 *obj;
 s32 count;
 if(!(arg0->f2D4&1)) {
 arg0->f2DC=fn_800121E8();
@@ -570,7 +450,7 @@ void fn_8017AC78(S8017A400 *arg0) {
     M2C_UNK fn_801A0730(s32);
     extern T_lbl_8056FF88 *lbl_8056FF88;
     Variant v;
-    T_fn_8017AC78_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
     T_lbl_8056FF88_f9C *var_r3;
 
@@ -608,13 +488,13 @@ void fn_8017AD40(S8017A400 *arg0) {
 M2C_UNK fn_8009AE54(s32,Variant*);M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 s32 fn_801A0C20(s32,s32,s32,s32,s32,f32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
-Variant v;T_fn_8017AD40_obj *obj; s32 count,a,b,result;T_fn_8017AD40_manager *manager;
+Variant v;Obj80404240_f2B0 *obj; s32 count,a,b,result;T_lbl_8056FF88_f9C *manager;
 if(arg0->f10==1) {
-manager=(T_fn_8017AD40_manager *)(lbl_8056FF88?lbl_8056FF88->f9C:0);
+manager=(T_lbl_8056FF88_f9C *)(lbl_8056FF88?lbl_8056FF88->f9C:0);
 if(arg0->f24==0) a=arg0->f14; else if(arg0->f24==1) a=(s32)arg0->f14_f;else a=0;
 result=fn_801A0C20(manager->f50,a,0,1,-1,0.0f);
 } else {
-manager=(T_fn_8017AD40_manager *)(lbl_8056FF88?lbl_8056FF88->f9C:0);
+manager=(T_lbl_8056FF88_f9C *)(lbl_8056FF88?lbl_8056FF88->f9C:0);
 if(arg0->f24==0) a=arg0->f14; else if(arg0->f24==1) a=(s32)arg0->f14_f;else a=0; if(arg0->f38==0) b=arg0->f28; else if(arg0->f38==1) b=(s32)arg0->f28_f;else b=0;
 result=fn_801A0C20(manager->f50,a,b,1,-1,0.0f);
 }
@@ -630,10 +510,10 @@ void fn_8017AEE4(S8017A400 *arg0) {
     M2C_UNK fn_801A0E4C(s32, s32);
     extern T_lbl_8056FF88 *lbl_8056FF88;
     Variant v;
-    T_fn_8017AEE4_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
     s32 value;
-    T_fn_8017AEE4_param *param = (lbl_8056FF88 != NULL) ? lbl_8056FF88->f9C : NULL;
+    T_lbl_8056FF88_f9C *param = (lbl_8056FF88 != NULL) ? lbl_8056FF88->f9C : NULL;
 
     if (arg0->f24 == 0) {
         value = arg0->f14;
@@ -672,7 +552,7 @@ void fn_8017AFD8(S8017A400 *arg0) {
     M2C_UNK fn_801A0EB0(s32);
     extern T_lbl_8056FF88 *lbl_8056FF88;
     Variant v;
-    T_fn_8017AFD8_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
     T_lbl_8056FF88_f9C *var_r3;
 
@@ -712,7 +592,7 @@ void fn_8019ECE0(s32,s32,s32,f32);
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
 Variant v;
-T_fn_8017B098_obj *obj;
+Obj80404240_f2B0 *obj;
 s32 count;
 s32 index;
 s32 value=1;
@@ -750,7 +630,7 @@ void fn_8017B1C0(S8017A400 *arg0) {
     s32 fn_8019EF84(s32, void *);
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     Variant v;
-    T_fn_8017B1C0_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
 
     if (fn_8019EF84(lbl_8056FFC8->f64, lbl_8056FFC8) != 0) {
@@ -786,7 +666,7 @@ void fn_8017B274(S8017A400 *arg0) {
  void fn_8019ECE0(s32,s32,s32,f32);
  extern T_lbl_8056FFC8 *lbl_8056FFC8;
  
- Variant v; T_fn_8017B274_obj *obj; s32 count; s32 value; T_fn_8017B274_manager *manager;
+ Variant v; Obj80404240_f2B0 *obj; s32 count; s32 value; T_fn_8017B274_manager *manager;
  if(arg0->f24==0) value=arg0->f14;
  else if(arg0->f24==1) value=(s32)arg0->f14_f;
  else value=0;
@@ -819,7 +699,7 @@ void fn_8017B38C(S8017A400 *arg0) {
     M2C_UNK fn_8019EEBC(s32);
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     Variant v;
-    T_fn_8017B38C_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
 
     fn_8019EE44(lbl_8056FFC8->f64, lbl_8056FFC8);
@@ -853,7 +733,7 @@ void fn_8017B444(S8017A400 *arg0) {
     s32 fn_8019EFE4(s32, void *);
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     Variant v;
-    T_fn_8017B444_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
 
     if (fn_8019EFE4(lbl_8056FFC8->f64, lbl_8056FFC8) != 0) {
@@ -887,14 +767,14 @@ M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 void fn_8019EF2C(s32,u32,f32);
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
-Variant v; T_fn_8017B4F8_obj *obj; s32 count;
+Variant v; Obj80404240_f2B0 *obj; s32 count;
 s32 a,b,c,d; u32 color; f32 amount;
-a=VariantIntB4F8((Variant*)((u8*)arg0+0x28));
-b=VariantIntB4F8((Variant*)((u8*)arg0+0x3C));
+a=VariantIntB4F8((Variant*)&arg0->f28);
+b=VariantIntB4F8((Variant*)&arg0->f3C);
 c=VariantIntB4F8((Variant*)arg0->f64);
 d=VariantIntB4F8((Variant*)arg0->f50);
 color=(a&255)|((b&255)<<8)|(((u32)c<<24)|((d&255)<<16));
-amount=VariantFloatB4F8((Variant*)((u8*)arg0+0x14));
+amount=VariantFloatB4F8((Variant*)&arg0->f14);
 fn_8019EF2C(lbl_8056FFC8->f64,color,amount);
 v.obj=NULL;v.value.i=1;v.type=0;
 if(v.obj!=NULL){
@@ -919,7 +799,7 @@ M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 void fn_80184A00(s32,s32,s32,s32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
 Variant v;
-T_fn_8017B6CC_obj *obj;
+Obj80404240_f2B0 *obj;
 s32 count;
 s32 a,b,c;
 s32 param=lbl_8056FF88?lbl_8056FF88->f98:0;
@@ -958,7 +838,7 @@ void fn_8017B828(S8017A400 *arg0) {
  
  extern T_lbl_8043B210 lbl_8043B210;
  Variant v;
- T_fn_8017B828_obj *obj;
+ Obj80404240_f2B0 *obj;
  s32 count;
  s32 value;
  T_fn_8017B828_param *param;
@@ -993,7 +873,7 @@ void fn_8017B9E4(S8017A400 *arg0) {
  extern void *lbl_8056FFD0;
  
  Variant v;
- T_fn_8017B9E4_obj *obj;
+ Obj80404240_f2B0 *obj;
  s32 count;
  s32 value;
  f32 amount=0.0f;
@@ -1019,7 +899,7 @@ void fn_8017BB14(S8017A400 *arg0) {
     M2C_UNK fn_801A2748(void *);
     extern void *lbl_8056FFD0;
     Variant v;
-    T_fn_8017BB14_obj *obj;
+    Obj80404240_f2B0 *obj;
     s32 count;
 
     if (lbl_8056FFD0 != 0) {
@@ -1054,7 +934,7 @@ M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 void fn_80184AB8(s32,s32,s32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
 Variant v;
-T_fn_8017BBC8_obj *obj;
+Obj80404240_f2B0 *obj;
 s32 count;
 s32 a,b;
 s32 param=lbl_8056FF88?lbl_8056FF88->f98:0;

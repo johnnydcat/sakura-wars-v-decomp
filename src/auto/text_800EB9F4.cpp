@@ -38,11 +38,8 @@ typedef struct S800EB9F4_p2 { S800EB9F4_p2_MEMBERS } S800EB9F4_p2;
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S800EBC44_q { S800EBC44_q_MEMBERS } S800EBC44_q;
-/* S800EC114_sp8: pointer type inferred from use (tinf): fn_800EC114:sp8 */
-#define S800EC114_sp8_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S800EC114_sp8 { S800EC114_sp8_MEMBERS } S800EC114_sp8;
+/* T_fn_800EC114_sp8: pointer type inferred from use (tinf): fn_800EC114:sp8 */
+typedef struct T_fn_800EC114_sp8 { u8 p0[0x8]; union { f32 f8; s32 f8_1; }; } T_fn_800EC114_sp8;
 /* S800EC114_temp_r31: pointer type inferred from use (tinf): fn_800EC114:temp_r31 */
 #define S800EC114_temp_r31_MEMBERS \
     u8 p0[0x120]; \
@@ -56,15 +53,10 @@ typedef struct S800EC114_temp_r4 { S800EC114_temp_r4_MEMBERS } S800EC114_temp_r4
 #include "cls/Obj80439668.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct T_fn_800EC114_sp8 T_fn_800EC114_sp8;
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define T_fn_800EC114_sp8_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8;
-struct T_fn_800EC114_sp8 { T_fn_800EC114_sp8_MEMBERS };
 
 extern u8 lbl_803B9758[];
 
@@ -90,7 +82,7 @@ M2C_UNK fn_8000FC40();
 
 M2C_UNK fn_8037D388(s32, s32, s32);
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 M2C_UNK fn_80017824(void *, s32);
 M2C_UNK fn_80017884(void *);
@@ -144,7 +136,7 @@ void *fn_8001480C(void *, s32);
 void *fn_8001787C(s32);
 void *fn_800E927C(void *, void *, s32);
 
-void *p;
+S800EB9F4_p2 *p;
 S800EB9F4_p2 *obj;
 fn_800177E8(arg0,arg1);
 arg0->f10=((M2C_UNK *)lbl_803F7780);
@@ -153,8 +145,8 @@ arg0->f38=1;
 arg0->f3C=1;
 arg0->f40=arg2;
 arg0->f44=0;
-p=fn_8000D760(0x218);
-obj=(S800EB9F4_p2 *)p;
+p=(S800EB9F4_p2 *)fn_8000D760(0x218);
+obj=p;
 if(p) obj=(S800EB9F4_p2 *)fn_8001480C(p,0);
 arg0->f48=obj;
 arg0->f4C=0;
@@ -164,8 +156,8 @@ arg0->f58=0;
 arg0->f5C=0;
 obj->f30=26.0f;
 obj->f34=12.0f;
-p=fn_8001787C(0x70);
-if(p) p=fn_800E927C(p,arg0,arg0->f40);
+p=(S800EB9F4_p2 *)fn_8001787C(0x70);
+if(p) p=(S800EB9F4_p2 *)fn_800E927C(p,arg0,arg0->f40);
 arg0->f54=p;
 return arg0;
 }
@@ -211,7 +203,7 @@ case 1:
 fn_800EAB58();
 p=(T800EBC44_p *)fn_8001BB14(0xD0); if(p) p=(T800EBC44_p *)fn_8001A024(1.0f);
 arg0->f44= (s32)(p);
-p=(T800EBC44_p *)((void *)arg0->f40);
+p=(T800EBC44_p *)arg0->f40;
 q=(Obj803DFCB0 *)(((void *)p->f44));
 if(!q || !p->f48) v=0; else v=*(s32*)q;
 fn_8001AC78((void *)arg0->f44,v,0,0,0,0);
@@ -278,8 +270,8 @@ break;
 case 6:
 p=(T800EBC44_p *)arg0->f54;
 if((!p || (((u32)p->f4)&0x8000000)) &&
-((q=(Obj803DFCB0 *)arg0->f58)==NULL || (((u32)(q)->f4)&0x8000000)) &&
-((q=(Obj803DFCB0 *)arg0->f5C)==NULL || (((u32)(q)->f4)&0x8000000))) {
+((q=(Obj803DFCB0 *)arg0->f58)==NULL || (((u32)q->f4)&0x8000000)) &&
+((q=(Obj803DFCB0 *)arg0->f5C)==NULL || (((u32)q->f4)&0x8000000))) {
 if(p && (((u32)p->f4)&0x20000000)) {
 fn_8001B480(arg0->f44,99,1,1);
 arg0->f4C=60; arg0->f34=4;
@@ -289,13 +281,13 @@ break;
 }
 if((void *)arg0->f44) {
 fn_8000FC28(); fn_8000FCF8();
-fn_8001A7F8(arg0->f44,(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44);
+fn_8001A7F8(arg0->f44,(f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
 fn_8000FC40();
 }
 }
 
 void fn_800EC114(Obj803F7780 *arg0) {
-    extern void *lbl_805709A0;
+    extern S800EC114_temp_r31 *lbl_805709A0;
     
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
@@ -320,7 +312,7 @@ void fn_800EC114(Obj803F7780 *arg0) {
         fn_8000FCF8();
         fn_8001A974(arg0->f44);
         fn_8001AAF0(arg0->f44);
-        temp_r31 = (S800EC114_temp_r31 *)lbl_805709A0;
+        temp_r31 = lbl_805709A0;
         temp_r4 = temp_r31->f120;
         saved.value = temp_r4->f42;
         fn_80362BB0(temp_r31, temp_r4);
@@ -329,7 +321,7 @@ void fn_800EC114(Obj803F7780 *arg0) {
         fn_80362980(lbl_805709A0);
         fn_8039E28C();
         m = (void *) fn_80362980(lbl_805709A0);
-        ((S800EC114_sp8 *)sp8)->f8 = 0;
+        ((T_fn_800EC114_sp8 *)sp8)->f8_1 = 0;
         sp8[0] = 0;
         sp8[1] = 0;
         sp8[3] = 0;

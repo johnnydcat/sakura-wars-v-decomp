@@ -92,9 +92,9 @@ void *fn_80195B7C(Obj80405AB8 *arg0) {
     arg0->f34 = &lbl_80405AB8[14];
     arg0->f0 = 0x59415453;
     fn_801B1148((s32)arg0->f4C, 0, 0, -1);
-    if (1.0f == ((T_80195B7C_1 *)(void *)arg0->f4C->f238)->f794) {
-        ((Obj80406E20 *)arg0->f4C)->f1C8 = fn_8039E128(fn_8036AF70(((Obj80406E20 *)arg0->f4C)->f1A8));
-        ((Obj80406E20 *)arg0->f4C)->f1D0 = fn_8039E128(fn_8036AF8C(((Obj80406E20 *)arg0->f4C)->f1A8));
+    if (1.0f == ((T_80195B7C_1 *)arg0->f4C->f238)->f794) {
+        arg0->f4C->f1C8 = fn_8039E128(fn_8036AF70(((Obj80406E20 *)arg0->f4C)->f1A8));
+        arg0->f4C->f1D0 = fn_8039E128(fn_8036AF8C(((Obj80406E20 *)arg0->f4C)->f1A8));
     }
     return arg0;
 }

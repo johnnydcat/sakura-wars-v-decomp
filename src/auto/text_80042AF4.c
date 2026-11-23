@@ -2,14 +2,15 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E5DB8: vtable lbl_803E5DB8 (auto/text_80042AF4.c); ctor/dtor fn_80042AF4; alloc size 0x60 */
-#define Obj803E5DB8_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    u8 p8[0x1C]; \
-    struct Obj803E5DB8_f24 *f24; \
-    struct Obj803E5DB8_f28 *f28; \
+typedef struct Obj803E5DB8 {
+    s32 f0;
+    void *f4;
+    u8 p8[0x1C];
+    struct Obj803E5DB8_f24 *f24;
+    struct Obj803E5DB8_f28 *f28;
     struct Obj803E5DB8_f2C *f2C;
-typedef struct Obj803E5DB8 { Obj803E5DB8_MEMBERS } Obj803E5DB8;
+    u8 f30[0x30];
+} Obj803E5DB8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5DB8_f2C Obj803E5DB8_f2C;
 typedef struct Obj803E5DB8_f24 Obj803E5DB8_f24;
@@ -182,7 +183,7 @@ void fn_80042D28(Obj803E5DB8 *arg0, s32 arg1) {
     M2C_UNK fn_8039E2A8(s32, s32, void *);
 
     if (((u32)arg0->f0) & 0x10000000) {
-        fn_8039E2A8(arg1, arg1, (char *) arg0 + 0x30);
+        fn_8039E2A8(arg1, arg1, (char *)arg0->f30);
     }
 }
 
@@ -248,7 +249,7 @@ void fn_80042D48(Obj803E5DB8 *arg0) {
     }
 selected:
     entry = table->f4[idx]->f4;
-    fn_8039E28C((u8 *) arg0 + 0x30);
+    fn_8039E28C((u8 *)&arg0->f30);
     SetVec4W_80050C8C(&va, (x=SwapF32p_8004747C(&entry[0])), (y=SwapF32p_8004747C(&entry[1])), (z=SwapF32p_8004747C(&entry[2])));
     fn_8039E338((s32) ((void *)arg0) + 0x30, (s32) ((void *)arg0) + 0x30, (s32) &va);
     fn_8039EA48((s32) ((void *)arg0) + 0x30, (s32) ((void *)arg0) + 0x30,

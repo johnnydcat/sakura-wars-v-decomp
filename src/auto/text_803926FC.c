@@ -4,10 +4,10 @@
 #include "cls/S8039290C.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80392C3C: first parameter of fn_80392C3C */
-#define S80392C3C_MEMBERS \
-    void *f0; \
-    void *f4;
-typedef struct S80392C3C { S80392C3C_MEMBERS } S80392C3C;
+typedef struct S80392C3C {
+    void *f0;
+    struct S80392C3C_f4 *f4;
+} S80392C3C;
 /* S80392D14: first parameter of fn_80392D14; merged: S80392D70 */
 #define S80392D14_MEMBERS \
     s32 f0; \
@@ -48,7 +48,6 @@ typedef struct T_fn_803934F8_q T_fn_803934F8_q;
 typedef struct T_fn_803942C4_arg1_f4 T_fn_803942C4_arg1_f4;
 typedef struct T_fn_803942C4_mapping T_fn_803942C4_mapping;
 typedef struct T_fn_803942C4_arg1_f0 T_fn_803942C4_arg1_f0;
-typedef struct T_fn_803942C4_mapping3 T_fn_803942C4_mapping3;
 #define S80392C3C_f4_MEMBERS \
     s32 f0; \
     struct S80392C3C_f4 *f4; \
@@ -71,14 +70,15 @@ struct T_lbl_8056E4A0 { T_lbl_8056E4A0_MEMBERS };
     u8 p0[0x38]; \
     u32 f38;
 struct T_lbl_8056E558 { T_lbl_8056E558_MEMBERS };
-#define T_lbl_8056DE54_MEMBERS \
-    u8 p0[0x88]; \
-    s32 f88; \
-    s32 f8C; \
-    s32 f90; \
-    s32 f94; \
+typedef struct T_lbl_8056DE54 {
+    u8 p0[0x8];
+    u8 f8[0x80];
+    s32 f88;
+    s32 f8C;
+    s32 f90;
+    s32 f94;
     s32 f98;
-struct T_lbl_8056DE54 { T_lbl_8056DE54_MEMBERS };
+} T_lbl_8056DE54;
 #define S8039290C_f0_fC_MEMBERS \
     u8 p0[0x2C]; \
     u32 f2C;
@@ -130,9 +130,6 @@ struct T_fn_803942C4_mapping { T_fn_803942C4_mapping_MEMBERS };
     u8 p20[0xC]; \
     s32 f2C;
 struct T_fn_803942C4_arg1_f0 { T_fn_803942C4_arg1_f0_MEMBERS };
-#define T_fn_803942C4_mapping3_MEMBERS \
-    s32 f0;
-struct T_fn_803942C4_mapping3 { T_fn_803942C4_mapping3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_803942C4_arg1_2 T_fn_803942C4_arg1_2;
 #define T_fn_803942C4_arg1_2_MEMBERS \
@@ -141,12 +138,12 @@ typedef struct T_fn_803942C4_arg1_2 T_fn_803942C4_arg1_2;
 struct T_fn_803942C4_arg1_2 { T_fn_803942C4_arg1_2_MEMBERS };
 
 extern s32 lbl_8056E020[];
-extern u8 lbl_8056E4A0[];
-extern u8 lbl_8056E558[];
+extern T_lbl_8056E4A0 lbl_8056E4A0;
+extern T_lbl_8056E558 lbl_8056E558;
 
 typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
-typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
+typedef struct TexSetupContext { s32 stage; s32 coord; T_fn_803942C4_mapping *mapping; TexSetupTriple settings; } TexSetupContext;
 
 /* .rodata 0x803DB500-0x803DB588 (defined below, with the functions from 0x803942C4) */
 extern const TexSetupTable lbl_803DB500;
@@ -186,7 +183,7 @@ static inline void Params_Copy3(Params *q, const Params *p) {
     *(volatile f32 *)&q->f[7] = f7;
     *(volatile f32 *)&q->f[8] = f8;
     *(volatile s32 *)&q->i[0] = i0;
-    *(s32 *)&q->i[1] = i1;
+    *&q->i[1] = i1;
     *(volatile s32 *)&q->i[2] = i2;
 }
 
@@ -230,10 +227,10 @@ void fn_803926FC(s32 arg0) {
 }
 
 void fn_80392710(s32 arg0) {
-    extern u8 lbl_8056E4A0[720];
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern s32 lbl_80570B58;
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    ((T_lbl_8056E4A0 *)lbl_8056E4A0)->f2C = arg0;
+    lbl_8056E4A0.f2C = arg0;
     fn_8039B2D0(1);
     lbl_80570B58 = arg0;
 }
@@ -344,13 +341,13 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
     M2C_UNK GXSetChanCtrl();
     s32 fn_8039FFA0(u32);
     void fn_80394D28(S8039290C *, s32, s32, s32);
-    void fn_80394E74(s32);
+    void fn_80394E74(T_fn_803942C4_arg1_2 *);
     void fn_80395004(s32 *);
     void fn_80395104(s32, f32 *, u32);
     void fn_80395254(S8039290C *, void *, s32);
-    void fn_8039544C(void *, f32 *, u32);
-    void fn_80395500(void *, f32 *, u32);
-    void fn_80395690(void *, f32 *, f32 *);
+    void fn_8039544C(S8039290C *, f32 *, u32);
+    void fn_80395500(S8039290C *, f32 *, u32);
+    void fn_80395690(S8039290C *, f32 *, f32 *);
     void fn_80392D14(S80392D14 *, void **, s32);
     void fn_80392D70(S80392D14 *, void **);
     s32 fn_80392E38(u8 *);
@@ -404,20 +401,20 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
             current = fn_8039FFA0(0);
         }
         node = ((void *)arg0->f0);
-        arg1 = arg1 ? arg1 : ((s32 *)lbl_803DB7A0);
+        arg1 = arg1 ? arg1 : (lbl_803DB7A0);
         out = arg1;
         if (primary == 0) {
             lbl_80570B74 = (s32) arg1;
             out = ((s32 *)lbl_803DB7A0);
         }
-        fn_80394D28((S8039290C *)((s32) arg0), primary, secondary, (s32) out);
+        fn_80394D28(arg0, primary, secondary, (s32) out);
         while (node != NULL) {
             switch (node->f0) {
             case 1:
                 if (active != 0) {
                     last = current;
                     active = 0;
-                    fn_80394E74(last);
+                    fn_80394E74((T_fn_803942C4_arg1_2 *)last);
                 }
                 if (primary != 0) {
                     fn_80395254(arg0, node->fC, node->f8);
@@ -429,7 +426,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                 if (active != 0) {
                     last = current;
                     active = 0;
-                    fn_80394E74(last);
+                    fn_80394E74((T_fn_803942C4_arg1_2 *)last);
                 }
                 if (primary != 0) {
                     fn_80395500(arg0, (f32 *) node->fC, node->f8);
@@ -443,7 +440,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                 if (active != 0 || last != current) {
                     last = current;
                     active = 0;
-                    fn_80394E74(last);
+                    fn_80394E74((T_fn_803942C4_arg1_2 *)last);
                 }
                 fn_80395690(arg0, (f32 *) part, (f32 *) out);
                 break;
@@ -461,7 +458,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                 }
                 ((s32 (*)(void *, s32)) fn_80392E38)((void *) ((T_fn_8039290C_last *)((void *) last))->f0, (s32) node->fC);
                 ((void (*)(void *, void *, void *, s32)) fn_80392D14)(sp8, (void *) last, node->fC, node->f8);
-                fn_80394E74(last);
+                fn_80394E74((T_fn_803942C4_arg1_2 *)last);
                 ((void (*)(void *, void *)) fn_80392D70)(sp8, (void *) last);
                 break;
             case 7:
@@ -491,13 +488,13 @@ void *fn_80392BF8(s32 arg0) {
     return p;
 }
 
-void fn_80392C3C(S80392C3C *arg0, void *arg1) {
-    if ((void *) arg0->f0 == NULL) {
+void fn_80392C3C(S80392C3C *arg0, S80392C3C_f4 *arg1) {
+    if (arg0->f0 == NULL) {
         arg0->f0 = arg1;
         arg0->f4 = arg1;
         return;
     }
-    ((S80392C3C_f4 *)arg0->f4)->f4 = arg1;
+    arg0->f4->f4 = arg1;
     arg0->f4 = arg1;
 }
 
@@ -689,7 +686,7 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                     y = src->y;
                     z = src->z;
                     ((volatile f32 *)v)[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
-                    ((f32 *)v)[1] = y;
+                    v[1] = y;
                     ((volatile f32 *)v)[2] = z;
                 }
                 fn_8039E5C8(v, arg4, v);
@@ -748,7 +745,7 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
                 y = ((f32 (*)[4]) arg1)[k][1];
                 z = ((f32 (*)[4]) arg1)[k][2];
                 ((volatile f32 *)vec)[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
-                ((f32 *)vec)[1] = y;
+                vec[1] = y;
                 ((volatile f32 *)vec)[2] = z;
                 if (arg5 != 0) {
                     fn_8039E5C8(vec, arg5, vec);
@@ -867,19 +864,19 @@ void fn_80393800(s32 arg0) {
 }
 
 void fn_80393838(void) {
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
 
-    ((T_lbl_8056DE54 *)lbl_8056DE54)->f98 = 1;
+    lbl_8056DE54.f98 = 1;
 }
 
 void fn_8039384C(s32 arg0) {
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     extern s32 lbl_8056FB98;
     extern s32 lbl_80570B78;
     extern s32 lbl_8056FB9C;
     M2C_UNK GXSetBlendMode(s32, s32, s32, s32);
 
-    ((T_lbl_8056DE54 *)lbl_8056DE54)->f98 = arg0;
+    lbl_8056DE54.f98 = arg0;
     switch (arg0) {
     case 1:
         GXSetBlendMode(1, 0, 0, 0);
@@ -909,7 +906,7 @@ void fn_8039384C(s32 arg0) {
 }
 
 void fn_80393934(s32 arg0) {
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     M2C_UNK GXInitTexObjFilter(u8 *, s32, s32);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
     T_lbl_8056DE54 *base;
@@ -939,9 +936,9 @@ void fn_80393934(s32 arg0) {
         b = 1;
         break;
     }
-    base = (T_lbl_8056DE54 *)lbl_8056DE54;
+    base = &lbl_8056DE54;
     i = 0;
-    p = (u8 *)base + 8;
+    p = base->f8;
     q = p;
     for (; i < ((u32)base->f90); i++) {
         GXInitTexObjFilter(p, a, b);
@@ -952,7 +949,7 @@ void fn_80393934(s32 arg0) {
 }
 
 void fn_803939FC(s32 arg0) {
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     M2C_UNK GXInitTexObjWrapMode(u8 *, s32, s32);
     M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
     T_lbl_8056DE54 *base;
@@ -982,9 +979,9 @@ void fn_803939FC(s32 arg0) {
         b = 0;
         break;
     }
-    base = (T_lbl_8056DE54 *)lbl_8056DE54;
+    base = &lbl_8056DE54;
     i = 0;
-    p = (u8 *)base + 8;
+    p = (u8 *)&base->f8;
     q = p;
     for (; i < ((u32)base->f90); i++) {
         GXInitTexObjWrapMode(p, a, b);
@@ -1036,12 +1033,12 @@ M2C_UNK fn_80393AFC(s32 arg0) {
 }
 
 void fn_80393BDC(void) {
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
 
-    ((T_lbl_8056DE54 *)lbl_8056DE54)->f88 = 0;
-    ((T_lbl_8056DE54 *)lbl_8056DE54)->f8C = 0;
-    ((T_lbl_8056DE54 *)lbl_8056DE54)->f90 = 0;
-    ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 = 0;
+    lbl_8056DE54.f88 = 0;
+    lbl_8056DE54.f8C = 0;
+    lbl_8056DE54.f90 = 0;
+    lbl_8056DE54.f94 = 0;
 }
 
 s32 fn_80393BFC(s32 arg0, s32 arg1) {
@@ -1063,10 +1060,10 @@ s32 fn_80393C14(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
     M2C_UNK GXSetTevKColorSel(s32, s32);
     M2C_UNK GXSetTevSwapMode(s32, s32, s32);
-    extern u8 lbl_8056DE54[];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     s32 result;
     GXSetTevSwapMode(arg0, 0, 0);
-    if (((T_lbl_8056DE54 *)lbl_8056DE54)->f88 == 0) {
+    if (lbl_8056DE54.f88 == 0) {
         GXSetTevColorIn(arg0, 0xF, 0xC, arg2, 0xF);
         GXSetTevAlphaIn(arg0, 7, 6, arg4, 7);
         GXSetTevColorOp(arg0, 0, 0, 0, 1, 0);
@@ -1116,7 +1113,7 @@ void fn_80393EFC(void) {
     M2C_UNK GXSetTevAlphaIn(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevColorOp(s32, M2C_UNK, M2C_UNK, s32, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevAlphaOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     extern s32 lbl_8056FB90;
     extern s32 lbl_8056FBA4;
     extern u8 lbl_8056FBA0;
@@ -1126,7 +1123,7 @@ void fn_80393EFC(void) {
 
     value = 0;
     if ((u32)lbl_8056FB90 > 1) value = lbl_8056FBA4;
-    base = (T_lbl_8056DE54 *)lbl_8056DE54;
+    base = &lbl_8056DE54;
     temp = fn_80393BFC(0, base->f94);
     GXSetTevOrder(temp, 0xFF, 0xFF, 4);
     GXSetTevSwapMode(temp, 0, 0);
@@ -1139,7 +1136,7 @@ void fn_80393EFC(void) {
     }
     GXSetTevColorOp(temp, 0, 0, value, lbl_8056FBA0, 0);
     GXSetTevAlphaOp(temp, 0, 0, 0, 1, 0);
-    base = (T_lbl_8056DE54 *)lbl_8056DE54;
+    base = &lbl_8056DE54;
     base->f94 += 1;
     if (base->f98 == 5) {
         value = fn_80393BFC(0, base->f94);
@@ -1161,14 +1158,14 @@ void fn_803940E4(void) {
     M2C_UNK GXSetTevAlphaOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevSwapMode(s32, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     extern const s32 lbl_80570B7C;
     extern s32 lbl_80570B80;
     s32 temp_r30;
     u8 *base;
 
     if (lbl_80570B7C != 0) {
-        base = lbl_8056DE54;
+        base = ((u8 *)&lbl_8056DE54);
         temp_r30 = fn_80393BFC(0, ((T_lbl_8056DE54 *)base)->f94);
         GXSetTevOrder(temp_r30, 0xFF, 0xFF, 0xFF);
         GXSetTevSwapMode(temp_r30, 0, 0);
@@ -1187,7 +1184,7 @@ void fn_803941C8(void) {
     M2C_UNK GXSetTevAlphaOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevSwapMode(s32, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     extern const s32 lbl_8056FBA8;
     extern Color4b lbl_80570B00;
     M2C_UNK GXSetTevColor(M2C_UNK, Color4b *);
@@ -1196,7 +1193,7 @@ void fn_803941C8(void) {
     s32 temp_r30;
 
     if (lbl_8056FBA8 != 0) {
-        base = (T_lbl_8056DE54 *)lbl_8056DE54;
+        base = &lbl_8056DE54;
         temp_r30 = fn_80393BFC(0, base->f94);
         sp8 = lbl_80570B00;
         GXSetTevColor(2, &sp8);
@@ -1212,7 +1209,7 @@ void fn_803941C8(void) {
 
 void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void fn_80394E74(s32 arg0);
+void fn_80394E74(T_fn_803942C4_arg1_2 *arg0);
 
 void fn_80395004(s32 *arg0);
 
@@ -1220,11 +1217,11 @@ void fn_80395104(s32 arg0, f32 *arg1, u32 arg2);
 
 void fn_80395254(S8039290C *arg0, void *vertices, s32 arg2);
 
-void fn_8039544C(void *arg0, f32 *arg1, u32 arg2);
+void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2);
 
-void fn_80395500(void *arg0, f32 *arg1, u32 arg2);
+void fn_80395500(S8039290C *arg0, f32 *arg1, u32 arg2);
 
-void fn_80395690(void *arg0, f32 *arg1, f32 *arg2);
+void fn_80395690(S8039290C *arg0, f32 *arg1, f32 *arg2);
 
 s32 fn_8039A8B0(s32 arg0, s32 arg1);
 
@@ -1308,9 +1305,9 @@ s32 fn_80393BFC(s32, s32);
 s32 fn_80393C04(s32, s32);
 s32 fn_80393C0C(s32, s32);
 s32 fn_80393C14(s32, u32, s32, s32, s32);
-extern u8 lbl_8056DE54[];
+extern T_lbl_8056DE54 lbl_8056DE54;
 extern s32 lbl_8056E020[];
-extern u8 lbl_8056E4A0[];
+extern T_lbl_8056E4A0 lbl_8056E4A0;
 extern T_lbl_8056EAF0 lbl_8056EAF0;
 extern u8 lbl_8056FBAC;
 
@@ -1326,7 +1323,7 @@ extern u8 lbl_8056FBAC;
     s32 temp_r4_6;
     s32 temp_r8;
     TexSetupContext *ctx=&context;
-    T_fn_803942C4_mapping3 *mapping3;
+    T_fn_8039290C_last *mapping3;
     T_fn_803942C4_arg1_f4 *temp_r23;
     T_fn_803942C4_mapping *mapping;
     u32 mode;
@@ -1343,29 +1340,29 @@ extern u8 lbl_8056FBAC;
 
     table = lbl_803DB500;
     if (arg1 != 0) {
-        temp_r5 = lbl_8056DE54 + (((T_lbl_8056DE54 *)lbl_8056DE54)->f90 << 5);
+        temp_r5 = ((u8 *)&lbl_8056DE54) + (lbl_8056DE54.f90 << 5);
         temp_r30 = temp_r5 + 8;
-        ctx->stage = fn_80393BFC(0, ((T_lbl_8056DE54 *)lbl_8056DE54)->f94);
-        ctx->coord = fn_80393C0C(0, ((T_lbl_8056DE54 *)lbl_8056DE54)->f88);
-        ctx->mapping = (u8*)&table + (((T_lbl_8056DE54 *)lbl_8056DE54)->f90 * 0xC);
+        ctx->stage = fn_80393BFC(0, lbl_8056DE54.f94);
+        ctx->coord = fn_80393C0C(0, lbl_8056DE54.f88);
+        ctx->mapping = (T_fn_803942C4_mapping *)((u8*)&table + (lbl_8056DE54.f90 * 0xC));
         if (flags==0x80) {
 t80=lbl_803DB530;ctx->settings=t80;} else if (flags==0x40) {
 t40=lbl_803DB53C;ctx->settings=t40;} else if (flags==0x20) {
 t20=lbl_803DB548;ctx->settings=t20;} else {
-            temp_r5=(u8*)&defaults.v[((T_lbl_8056DE54 *)lbl_8056DE54)->f8C];
+            temp_r5=(u8*)&defaults.v[lbl_8056DE54.f8C];
             defaults=lbl_803DB558;
             ctx->settings=*(TexSetupTriple*)temp_r5;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
             }
-            ((T_lbl_8056DE54 *)lbl_8056DE54)->f8C = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f8C + 1);
+            lbl_8056DE54.f8C = (s32) (lbl_8056DE54.f8C + 1);
 }
         var_r29 = 0;
         var_r28 = 0;
         var_r27 = 1;
         var_r26 = 1;
 
-        { mode=((u32)((T_lbl_8056E4A0 *)lbl_8056E4A0)->f2C);
+        { mode=((u32)lbl_8056E4A0.f2C);
         state=lbl_8056E020;
         switch(mode) { case 0:var_r27=0;var_r26=0;break;case 1:var_r27=1;var_r26=1;break;case 2:var_r27=1;var_r26=1;break;case 3:var_r27=1;var_r26=1;break; }
         if(flags==0x80) {var_r29=0;var_r28=0;}
@@ -1381,7 +1378,7 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
             if ((u8) temp_r23->f14 == 0x20) {
                 GXInitTlutObj(&sp1C, temp_r23->fC, 0, temp_r23->f16);
                 GXInitTlutObj(&sp10, temp_r23->f10, 0, temp_r23->f16);
-                mapping=(T_fn_803942C4_mapping *)ctx->mapping;
+                mapping=ctx->mapping;
                 GXLoadTlut(&sp1C, mapping->f4);
                 GXLoadTlut(&sp10, mapping->f8);
                 sp8 = mapping->f4;
@@ -1392,8 +1389,8 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
                 GXInitTexObjLOD(temp_r30 + 0x20, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
                 GXLoadTexObj(temp_r30, fn_80393C04(mapping->f0, 0));
                 GXLoadTexObj(temp_r30 + 0x20, fn_80393C04(mapping->f0, 1));
-                temp_r8 = ((T_lbl_8056DE54 *)lbl_8056DE54)->f90;
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f90 = (s32) (temp_r8 + 2);
+                temp_r8 = lbl_8056DE54.f90;
+                lbl_8056DE54.f90 = (s32) (temp_r8 + 2);
                 GXSetTevSwapModeTable(1, 0, 3, 3, 3);
                 GXSetTevSwapModeTable(2, 2, 2, 2, 3);
                 GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(mapping->f0, 0), 0xFF);
@@ -1403,8 +1400,8 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
                 GXSetTevColorOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
                 GXSetTevAlphaIn(ctx->stage, 7, 7, 7, 6);
                 GXSetTevAlphaOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
-                temp_r4_4 = ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 + 1;
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 = temp_r4_4;
+                temp_r4_4 = lbl_8056DE54.f94 + 1;
+                lbl_8056DE54.f94 = temp_r4_4;
                 ctx->stage = fn_80393BFC(0, temp_r4_4);
                 GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(mapping->f0, 1), 0xFF);
                 GXSetTevSwapMode(ctx->stage, 0, 2);
@@ -1413,25 +1410,25 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
                 GXSetTevAlphaIn(ctx->stage, 7, 6, 4, 7);
                 GXSetTevColorOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
                 GXSetTevAlphaOp(ctx->stage, 0, 0, 0, lbl_8056FBAC, 1);
-                temp_r4_5 = ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 + 1;
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 = temp_r4_5;
+                temp_r4_5 = lbl_8056DE54.f94 + 1;
+                lbl_8056DE54.f94 = temp_r4_5;
                 ctx->stage = fn_80393BFC(0, temp_r4_5);
                 GXSetTevOrder(ctx->stage, 0xFF, 0xFF, 0xFF);
-                temp_r4_6 = ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 + fn_80393C14(ctx->stage, arg2, 2, 3, 1);
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 = temp_r4_6;
+                temp_r4_6 = lbl_8056DE54.f94 + fn_80393C14(ctx->stage, arg2, 2, 3, 1);
+                lbl_8056DE54.f94 = temp_r4_6;
                 fn_80393BFC(0, temp_r4_6);
             } else {
                 GXInitTlutObj(&sp1C, temp_r23->fC, 2, temp_r23->f16);
-                mapping=(T_fn_803942C4_mapping *)ctx->mapping;
+                mapping=ctx->mapping;
                 GXLoadTlut(&sp1C, mapping->f4);
                 sp8 = mapping->f4;
                 GXInitTexObjCI(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
                 GXInitTexObjLOD(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
                 GXLoadTexObj(temp_r30, fn_80393C04(mapping->f0, 0));
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f90 = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f90 + 1);
+                lbl_8056DE54.f90 = (s32) (lbl_8056DE54.f90 + 1);
                 GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(mapping->f0, 0), 0xFF);
-                temp_r4_7 = ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 + fn_80393C14(ctx->stage, arg2, 8, 9, 4);
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 = temp_r4_7;
+                temp_r4_7 = lbl_8056DE54.f94 + fn_80393C14(ctx->stage, arg2, 8, 9, 4);
+                lbl_8056DE54.f94 = temp_r4_7;
                 fn_80393BFC(0, temp_r4_7);
             }
         } else {
@@ -1441,18 +1438,18 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
                 GXInitTexObj(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, 0, 0, 0);
             }
             GXInitTexObjLOD(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
-            mapping3=(T_fn_803942C4_mapping3 *)ctx->mapping;
+            mapping3=(T_fn_8039290C_last *)ctx->mapping;
             GXLoadTexObj(temp_r30, fn_80393C04(mapping3->f0, 0));
-            ((T_lbl_8056DE54 *)lbl_8056DE54)->f90 = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f90 + 1);
+            lbl_8056DE54.f90 = (s32) (lbl_8056DE54.f90 + 1);
             GXSetTevOrder(ctx->stage, coordLocal.value, fn_80393C04(mapping3->f0, 0), 0xFF);
             if (temp_r25->f1C & 0x4000) {
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f94 + fn_80393C14(ctx->stage, arg2, 8, 0xC, 6));
+                lbl_8056DE54.f94 = (s32) (lbl_8056DE54.f94 + fn_80393C14(ctx->stage, arg2, 8, 0xC, 6));
             } else {
-                ((T_lbl_8056DE54 *)lbl_8056DE54)->f94 = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f94 + fn_80393C14(ctx->stage, arg2, 8, 9, 4));
+                lbl_8056DE54.f94 = (s32) (lbl_8056DE54.f94 + fn_80393C14(ctx->stage, arg2, 8, 9, 4));
             }
-            fn_80393BFC(0, ((T_lbl_8056DE54 *)lbl_8056DE54)->f94);
+            fn_80393BFC(0, lbl_8056DE54.f94);
         }
-        ((T_lbl_8056DE54 *)lbl_8056DE54)->f88 = (s32) (((T_lbl_8056DE54 *)lbl_8056DE54)->f88 + 1);
+        lbl_8056DE54.f88 = (s32) (lbl_8056DE54.f88 + 1);
     }
 }
 
@@ -1491,7 +1488,7 @@ GXSetProjection((u8*)lbl_8056DEF0,1);
 }
 
 void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern u8 lbl_8056E558[96];
+    extern T_lbl_8056E558 lbl_8056E558;
     M2C_UNK fn_80394B80(M2C_UNK);
     void fn_8039D0D4(void);
     s32 temp_r31;
@@ -1504,9 +1501,9 @@ void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80393AC4(0);
     GXLoadPosMtxImm(arg3, 0);
     GXSetCurrentMtx(0);
-    a = (T_lbl_8056E4A0 *)lbl_8056E4A0;
+    a = &lbl_8056E4A0;
     b = lbl_8056E020;
-    c = (T_lbl_8056E558 *)lbl_8056E558;
+    c = &lbl_8056E558;
     var_r3 = arg0->f10;
     if (a->fC & 1) {
         switch (c->f38) {
@@ -1538,19 +1535,19 @@ void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma pop
 
-void fn_80394E74(s32 arg0) {
+void fn_80394E74(T_fn_803942C4_arg1_2 *arg0) {
     M2C_UNK GXSetNumTexGens(u8);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetNumTevStages(u8);
     void fn_803942C4(s32, T_fn_803942C4_arg1_2 *, u32);
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     T_lbl_8056DE54 *p;
 
     fn_80393BDC();
-    fn_803942C4(0, (T_fn_803942C4_arg1_2 *)arg0, 0);
+    fn_803942C4(0, arg0, 0);
     fn_80393EFC();
     GXSetNumChans(1);
-    p = (T_lbl_8056DE54 *)lbl_8056DE54;
+    p = &lbl_8056DE54;
     GXSetNumTexGens((u8) p->f88);
     GXSetNumTevStages((u8) p->f94);
 }
@@ -1566,7 +1563,7 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     M2C_UNK GXSetNumTexGens(u8);
     M2C_UNK GXSetNumTevStages(u8);
     extern s32 lbl_8056E020[];
-    extern u8 lbl_8056DE54[156];
+    extern T_lbl_8056DE54 lbl_8056DE54;
     s32 a;
     T_lbl_8056DE54 *base;
     s32 all=1, i;
@@ -1579,7 +1576,7 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     fn_803941C8();
     fn_803940E4();
     if(lbl_8056E020[0x58/4]) {
-        base=(T_lbl_8056DE54 *)lbl_8056DE54;
+        base=&lbl_8056DE54;
         a=fn_80393C0C(0,base->f88);
         if(fn_8039A8B0(fn_80393BFC(0,base->f94),a)) {
             base->f88++;
@@ -1587,8 +1584,8 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
         }
     }
     GXSetNumChans(1);
-    GXSetNumTexGens((u8)((T_lbl_8056DE54 *)lbl_8056DE54)->f88);
-    GXSetNumTevStages((u8)((T_lbl_8056DE54 *)lbl_8056DE54)->f94);
+    GXSetNumTexGens((u8)lbl_8056DE54.f88);
+    GXSetNumTevStages((u8)lbl_8056DE54.f94);
 }
 
 s32 lbl_80439BF8[4] = { 1, 1, 1, 1 };
@@ -1679,15 +1676,15 @@ GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxAttrFmt(0,13,1,4,
 GXSetVtxDesc(9,1);GXSetVtxDesc(11,1);GXSetVtxDesc(13,1);
 if(arg0->f8==5)GXBegin(0xB0,0,(u16)arg2);else GXBegin(0x98,0,(u16)arg2);
 for(i=0;i<(u32)arg2;i++,vertices=(u8*)vertices+24){
-alpha=((u32*)((f32*)vertices))[5]>>24;
+alpha=((u32*)vertices)[5]>>24;
 z=((f32*)vertices)[2];y=((f32*)vertices)[1];x=((f32*)vertices)[0];
 *(volatile f32*)0xCC008000=x;*(volatile f32*)0xCC008000=y;*(volatile f32*)0xCC008000=z;
-color=((u32*)((f32*)vertices))[5];
+color=((u32*)vertices)[5];
 *(volatile u8*)0xCC008000=color;*(volatile u8*)0xCC008000=color>>8;*(volatile u8*)0xCC008000=color>>16;*(volatile u8*)0xCC008000=alpha;
 t=((f32*)vertices)[4];u=((f32*)vertices)[3];*(volatile f32*)0xCC008000=u;*(volatile f32*)0xCC008000=t;
 }}
 
-void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
+void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2) {
     f32 v[3];
     u32 i;
     u32 color;
@@ -1711,7 +1708,7 @@ void fn_8039544C(void *arg0, f32 *arg1, u32 arg2) {
     }
 }
 
-void fn_80395500(void *arg0, f32 *arg1, u32 arg2) {
+void fn_80395500(S8039290C *arg0, f32 *arg1, u32 arg2) {
 s32 i; u32 color; f32 x,y,z;
 GXBegin(0x98,0,(u16)arg2);
 for(i=0;i<arg2;i++) {
@@ -1727,7 +1724,7 @@ color=((u32*)arg1)[3]; arg1+=4;
 }
 }
 
-void fn_80395690(void *arg0, f32 *arg1, f32 *arg2) {
+void fn_80395690(S8039290C *arg0, f32 *arg1, f32 *arg2) {
 void fn_8039E414();
 void fn_8039E290(void *);
 void fn_8039EA04(s32,s32,s32);
@@ -1851,6 +1848,6 @@ s32 lbl_80570B54;  /* 0x80570B54 */
 s32 lbl_80570B50;  /* 0x80570B50 */
 
 s32 lbl_8056DE40[5] = {0};  /* 0x8056DE40 */
-u8 lbl_8056DE54[156] = {0};  /* 0x8056DE54 */
+T_lbl_8056DE54 lbl_8056DE54 = {0};  /* 0x8056DE54 */
 f32 lbl_8056DEF0[16] = {0};  /* 0x8056DEF0 */
 f32 lbl_8056DF30[16] = {0};  /* 0x8056DF30 */

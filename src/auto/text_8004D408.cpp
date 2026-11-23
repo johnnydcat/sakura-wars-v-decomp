@@ -5,7 +5,7 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_8004D754_1_0 { u32 f0; } Vfn_8004D754_1_0;
+typedef struct Vfn_8004D754_1_0 { Vfn_8004D754_1_0 *f0; } Vfn_8004D754_1_0;
 /* Obj803E6638_f2C: object pointed to by Obj803E6638.f2C (pointee struct, s52) */
 #define Obj803E6638_f2C_MEMBERS \
     struct Obj803E6638_f2C_f0 *f0; \
@@ -23,20 +23,20 @@ typedef struct Obj803E6638_f2C { Obj803E6638_f2C_MEMBERS } Obj803E6638_f2C;
     u16 f56;
 typedef struct Obj803E6638_f28 { Obj803E6638_f28_MEMBERS } Obj803E6638_f28;
 /* Obj803E6638: vtable lbl_803E6638 (auto/text_8004D408.c); ctor/dtor fn_8004D408; alloc size 0x40 */
-#define Obj803E6638_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x14]; \
-    void *f1C; \
-    u8 p20[0x4]; \
-    struct Obj803E6638_f24 *f24; \
-    struct Obj803E6638_f28 *f28; \
-    struct Obj803E6638_f2C *f2C; \
-    struct Obj803E6638_f30 *f30; \
-    f32 f34; \
-    f32 f38; \
+typedef struct Obj803E6638 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x14];
+    struct Obj803E6638_f30 *f1C;
+    u8 p20[0x4];
+    struct Obj803E6638_f24 *f24;
+    struct Obj803E6638_f28 *f28;
+    struct Obj803E6638_f2C *f2C;
+    struct Obj803E6638_f30 *f30;
+    f32 f34;
+    f32 f38;
     f32 f3C;
-typedef struct Obj803E6638 { Obj803E6638_MEMBERS } Obj803E6638;
+} Obj803E6638;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6638_f30 Obj803E6638_f30;
 typedef struct Obj803E6638_f2C_f0 Obj803E6638_f2C_f0;
@@ -154,11 +154,11 @@ void *fn_8004D49C(void *arg0, s32 arg1) {
 
 void fn_8004D4F4(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8004D408(Obj803E6638 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E6638 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x40);
+    ptr = (Obj803E6638 *)fn_8001BB14(0x40);
     if (ptr != NULL) {
-        fn_8004D408((Obj803E6638 *)ptr, arg0, arg1, arg2);
+        fn_8004D408(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -175,7 +175,7 @@ f32 fn_80022DB8(void *,u32);
 
 u32 raw;
 f32 t,scaled;
-arg0->f30=(Obj803E6638_f30 *)arg0->f1C;
+arg0->f30=arg0->f1C;
 while(arg0->f30!=0 && fn_80022E70(arg0->f30)!=0) {
 arg0->f30=arg0->f30->f1C;
 }
@@ -250,8 +250,8 @@ void fn_8004D754(Obj803E6638 *arg0) {
  val = arg0->f2C->f0->f0;
  count = ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF);
  while (i < count) {
-  val = ((Vfn_8004D754_1_0 *)((u8 *) arg0->f2C->f0->f4 + off))->f0;
-  val = ((Vfn_8004D754_1_0 *)((u8 *) ((Vfn_8004D754_1_0 *)((u8 *) val + 4))->f0))->f0;
+  val = (u32)((Vfn_8004D754_1_0 *)((u8 *) arg0->f2C->f0->f4 + off))->f0;
+  val = (u32)((Vfn_8004D754_1_0 *)((u8 *) val + 4))->f0->f0;
   obj = (Obj803E5180V *)arg0->f30;
   obj->m800233D8(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
   off += 4;

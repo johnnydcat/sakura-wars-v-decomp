@@ -181,18 +181,23 @@ typedef struct T_fn_8037EF38_arg0 {
 } T_fn_8037EF38_arg0;
 
 typedef struct T_fn_8037EF38_dst {
-    u8 pad0[0x70];
+    u8 p0[0x28];
+    u8 f28[0x48];
     s16 f70;
     s16 f72;
     s16 f74;
     s16 f76;
+    u32 f78;
+    u32 f7C;
+    u32 f80;
+    u32 f84;
 } T_fn_8037EF38_dst;
 void *fn_8037EF38(Obj80439668 *arg0,u32 arg1) {
  void fn_8037F57C(S8037F57C *);s32 fn_8037F9D0(void);
  extern void * lbl_80439668[]; extern const u8 lbl_803DA528[]; extern const u8 lbl_803DA5E8[]; extern const u8 lbl_803DA6D8[];
 
- u8 *end, *p; T_lbl_803DA528 *src; u8 *dst;Obj80439668 *prev; Obj80439668_f14 *mgr; s32 i,zero;
- p=(u8*)arg0+0x70;end=(u8*)((u32)arg0+0x1B0);
+ u8 *end, *p; T_lbl_803DA528 *src; T_fn_8037EF38_dst *dst;Obj80439668 *prev; Obj80439668_f14 *mgr; s32 i,zero; T_fn_8037EF38_arg0 *obj = (T_fn_8037EF38_arg0 *)arg0;
+ p=(u8 *)&arg0->f70;end=(u8*)((u32)arg0+0x1B0);
  arg0->f0=0x45534142;arg0->f4=0;
  arg0->f8=0;arg0->fC=0;arg0->f10=(u8 *)lbl_80439668;
  do {fn_8037F57C((S8037F57C *)p);p+=0x28;}while(p<end);
@@ -200,28 +205,28 @@ void *fn_8037EF38(Obj80439668 *arg0,u32 arg1) {
  arg0->f18= (Obj80439668 *)(zero);arg0->f1C= (Obj80439668 *)(zero);
  arg0->f20=arg1;
  arg0->f14=fn_8037F9D0();
- ((T_fn_8037EF38_arg0 *)arg0)->f6C=zero;
+ obj->f6C=zero;
 arg0->f68=zero;
-((T_fn_8037EF38_arg0 *)arg0)->f64=zero;
+obj->f64=zero;
 arg0->f60=zero;
-((T_fn_8037EF38_arg0 *)arg0)->f5C=zero;
+obj->f5C=zero;
 arg0->f58=zero;
-((T_fn_8037EF38_arg0 *)arg0)->f54=zero;
+obj->f54=zero;
 arg0->f50=zero;
-((T_fn_8037EF38_arg0 *)arg0)->f4C=zero;
+obj->f4C=zero;
 arg0->f48=zero;
  arg0->f2C=1.0f;arg0->f24=0.0f;
  arg0->f28=-1.0f;arg0->f30=26.0f;arg0->f34=4.0f;
  arg0->f3C=zero;arg0->f40=1;arg0->f44=zero;
- for(i=0,src=(T_lbl_803DA528 *)lbl_803DA528,dst=(u8*)arg0;i<8;i++,src++,dst+=0x28){
- ((T_fn_8037EF38_dst *)dst)->f70=src->f0;
-((T_fn_8037EF38_dst *)dst)->f72=src->f2;
-((T_fn_8037EF38_dst *)dst)->f74=src->f4;
-((T_fn_8037EF38_dst *)dst)->f76=src->f6;
-((Obj80439668 *)dst)->f7C=src->fC;
-((Obj80439668 *)dst)->f78=src->f8;
-((Obj80439668 *)dst)->f84=src->f14;
-((Obj80439668 *)dst)->f80=src->f10;
+ for(i=0,src=(T_lbl_803DA528 *)lbl_803DA528,dst=(T_fn_8037EF38_dst *)arg0;i<8;i++,src++,dst = (T_fn_8037EF38_dst *)(dst->f28)){
+ dst->f70=src->f0;
+dst->f72=src->f2;
+dst->f74=src->f4;
+dst->f76=src->f6;
+dst->f7C=src->fC;
+dst->f78=src->f8;
+dst->f84=src->f14;
+dst->f80=src->f10;
  }
  arg0->f1B0=(u8  *)lbl_803DA5E8;
  if(((u32)arg0->f20)>3){fn_80379EB8((u8  *)lbl_803DA6D8);arg0->f4|=0x40000000;return arg0;}
@@ -229,7 +234,7 @@ arg0->f48=zero;
  if(!mgr){fn_80379EB8((u8  *)lbl_803DA6D8+0x15);arg0->f4|=0x40000000;return arg0;}
  prev=mgr->f488;arg0->f18=prev;
  if(prev)prev->f1C=arg0;
- ((Obj80439668_f14 *)((void *)arg0->f14))->f488=arg0;
+ ((Obj80439668_f14 *)arg0->f14)->f488=arg0;
  p=((u8 *)arg0->f14)+((u32)arg0->f20)*0x118;
  arg0->f1B4=((S8037F57C *)p)->f64;arg0->f38=((S8037F57C *)p)->f20;
  ((Obj803DFE00V*)arg0)->m803ABC60();
@@ -280,7 +285,8 @@ typedef struct T_fn_8037F260_i {
 } T_fn_8037F260_i;
 
 typedef struct T_fn_8037F260_base {
-    u8 pad0[0x88];
+    u8 p0[0x28];
+    u8 f28[0x60];
     s16 f88;
     s16 f8A;
 } T_fn_8037F260_base;
@@ -289,12 +295,14 @@ u64 fn_8037F52C(S8037F52C *,s32,u64);
 u64 fn_8037F598(void*);
 void fn_8037F6C8(void*,s32);
 
-u8 *config,*base,*axis; T_fn_8037F260_entry *entry;
+u8 *config;
+T_fn_8037F260_base *base;
+u8 *axis; T_fn_8037F260_entry *entry;
 s16 neutral;
 const u8 *table;
 s32 enabled,active,i;
 u64 mask,trigger;
-f32 oldRepeat;
+f32 oldRepeat; PadVirtual8037 *obj = (PadVirtual8037 *)arg0;
 if(((u32)arg0->f4)&0x40000000) return 0;
 entry=(T_fn_8037F260_entry *)(((u8 *)arg0->f14)+arg0->f20*0x118);
 config=((u8 *)entry)+0x18;
@@ -302,20 +310,20 @@ enabled=arg0->f1B4<=entry->f60 && arg0->f40;
 active=enabled|arg0->f44;
 arg0->f68=arg0->f48;
 if(active) {
-arg0->f48=((PadVirtual8037*)arg0)->buttons();
+arg0->f48=obj->buttons();
 } else arg0->f48=0;
-base=(u8*)arg0;axis=(u8*)arg0+0x70;mask=0;table=lbl_803DA678;
+base=(T_fn_8037F260_base *)arg0;axis=(u8 *)&arg0->f70;mask=0;table=lbl_803DA678;
 for(i=0;i<8;i++) {
 if(((T_fn_8037F260_i *)(config+i))->f30 && active) {
-((T_fn_8037F260_base *)base)->f88=((PadVirtual8037*)arg0)->axis(i);
+base->f88=obj->axis(i);
 mask|=fn_8037F598(axis);
 } else {
 neutral=((s16)((Obj80439668 *)base)->f70);
-((T_fn_8037F260_base *)base)->f8A=neutral;
-((T_fn_8037F260_base *)base)->f88=neutral;
+base->f8A=neutral;
+base->f88=neutral;
 }
 fn_8037F6C8(axis,(s32)table);
-base+=0x28;axis+=0x28;table+=12;
+base = (T_fn_8037F260_base *)(base->f28);axis+=0x28;table+=12;
 }
 mask|=((u64(*)(void*,u64))fn_8037F52C)(arg0,arg0->f48|mask);
 arg0->f48|=mask;
@@ -425,7 +433,7 @@ typedef struct T_fn_8037F71C_x28 {
     s16 f88;
 } T_fn_8037F71C_x28;
 s16 fn_8037F71C(s32 arg0) {
-    s32 fn_8037F7FC(void *arg0, s32 arg1);
+    s32 fn_8037F7FC(Obj80439668 *arg0, s32 arg1);
     return ((T_fn_8037F71C_x28 *)(arg0 + (((s32 (*)(void))fn_8037F7FC)() * 0x28)))->f88;
 }
 
@@ -434,7 +442,7 @@ typedef struct T_fn_8037F754_x28 {
     s16 f8A;
 } T_fn_8037F754_x28;
 s16 fn_8037F754(s32 arg0) {
-    s32 fn_8037F7FC(void *arg0, s32 arg1);
+    s32 fn_8037F7FC(Obj80439668 *arg0, s32 arg1);
     return ((T_fn_8037F754_x28 *)(arg0 + (((s32 (*)(void))fn_8037F7FC)() * 0x28)))->f8A;
 }
 
@@ -443,7 +451,7 @@ typedef struct T_fn_8037F78C_x28 {
     f32 f8C;
 } T_fn_8037F78C_x28;
 f32 fn_8037F78C(s32 arg0) {
-    s32 fn_8037F7FC(void *arg0, s32 arg1);
+    s32 fn_8037F7FC(Obj80439668 *arg0, s32 arg1);
     return ((T_fn_8037F78C_x28 *)(arg0 + (((s32 (*)(void))fn_8037F7FC)() * 0x28)))->f8C;
 }
 
@@ -452,14 +460,14 @@ typedef struct T_fn_8037F7C4_x28 {
     f32 f90;
 } T_fn_8037F7C4_x28;
 f32 fn_8037F7C4(s32 arg0) {
-    s32 fn_8037F7FC(void *arg0, s32 arg1);
+    s32 fn_8037F7FC(Obj80439668 *arg0, s32 arg1);
     return ((T_fn_8037F7C4_x28 *)(arg0 + (((s32 (*)(void))fn_8037F7FC)() * 0x28)))->f90;
 }
 
-s32 fn_8037F7FC(void *arg0, s32 arg1) {
+s32 fn_8037F7FC(Obj80439668 *arg0, s32 arg1) {
     u8 fn_8037F970(Obj80439668 *);
 
-    if (fn_8037F970((Obj80439668 *)arg0) != 2) {
+    if (fn_8037F970(arg0) != 2) {
         return arg1;
     }
     switch (arg1) {

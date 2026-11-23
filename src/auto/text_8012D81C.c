@@ -7,12 +7,13 @@
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406808.h"
 /* Obj803FEC88_f4C: object pointed to by Obj803FEC88.f4C (pointee struct, s52) */
-#define Obj803FEC88_f4C_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90; \
-    u8 p94[0x188]; \
-    Obj803EC3F8 *f21C;
-typedef struct Obj803FEC88_f4C { Obj803FEC88_f4C_MEMBERS } Obj803FEC88_f4C;
+typedef struct Obj803FEC88_f4C {
+    u8 p0[0x90];
+    s32 f90;
+    u8 p94[0xBC];
+    u8 f150[0xCC];
+    struct Obj803EC3F8 *f21C;
+} Obj803FEC88_f4C;
 /* S_SelValue8013AC4C_8012D81C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8012D81C_MEMBERS \
     u8 p0[0x21C]; \
@@ -177,11 +178,13 @@ M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 f32 fn_800B4758(s32);
 M2C_UNK fn_801AF86C(s32, s32, s32, f32);
 
-void *fn_8012D81C(void *arg0) {
+/* T_fn_8012D81C_arg0: what arg0 of fn_8012D81C points to */
+typedef struct T_fn_8012D81C_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_8012D81C_arg0;
+void *fn_8012D81C(T_fn_8012D81C_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FECE8);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FECE8) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803FECE8);
+    arg0->f34 = ((u8 *)lbl_803FECE8) + 0x38;
     return arg0;
 }
 
@@ -231,12 +234,12 @@ void *fn_8012D934(s32 arg0) {
     return temp_r3;
 }
 
-void * fn_8012D998(void *arg0);
-void *fn_8012D998(void *arg0) {
+void * fn_8012D998(Obj80405854 *arg0);
+void *fn_8012D998(Obj80405854 *arg0) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FEC88);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FEC88) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803FEC88);
+    arg0->f34 = ((u8 *)lbl_803FEC88) + 0x38;
     return arg0;
 }
 
@@ -275,10 +278,10 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
     extern void fn_8012DBA8();
     extern const f32 lbl_80572BC0;
     Obj803EC3F8 *temp_r5;
-    void *var_r3;
+    T_fn_8012DA98_var_r3 *var_r3;
     s32 var_r4;
     Obj803FEC88_f4C *temp_r31;
-    void *temp_r31_2;
+    Obj803FEC88_f4C *temp_r31_2;
     S801B3630 *temp_r30;
     u32 temp_r3;
 
@@ -292,13 +295,13 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
             if (temp_r3 >= temp_r5->f18->f8) {
                 var_r3 = NULL;
             } else {
-                var_r3 = temp_r5->f1C + temp_r3 * 0xC;
+                var_r3 = (T_fn_8012DA98_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
             }
             if (var_r3 != NULL) {
-                if (((T_fn_8012DA98_var_r3 *)var_r3)->f9 == 0) {
+                if (var_r3->f9 == 0) {
                     var_r4 = 0;
                 } else {
-                    var_r4 = ((T_fn_8012DA98_var_r3 *)var_r3)->f4;
+                    var_r4 = var_r3->f4;
                 }
             } else {
                 var_r4 = 0;
@@ -307,7 +310,7 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
         temp_r30 = fn_801B3700(arg0->f4C, var_r4, 0x186A0, 0);
         temp_r31_2 = arg0->f4C;
         fn_801C8D28(temp_r31_2);
-        fn_8039E270((u8 *) temp_r30 + 0x114, (u8 *) temp_r31_2 + 0x150);
+        fn_8039E270((u8 *) temp_r30 + 0x114, temp_r31_2->f150);
         temp_r30->fE8 |= 2;
         fn_801B3630(temp_r30, &fn_8012DBA8);
         fn_801A1818(0x35, 0, 1, -1, lbl_80572BC0);

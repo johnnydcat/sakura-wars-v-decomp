@@ -21,25 +21,25 @@ typedef struct T_T_Obj803E67B8_2C_0 { T_T_Obj803E67B8_2C_0_MEMBERS } T_T_Obj803E
     u32 f8;
 typedef struct T_Obj803E67B8_2C { T_Obj803E67B8_2C_MEMBERS } T_Obj803E67B8_2C;
 /* Obj803E67B8: vtable lbl_803E67B8 (auto/text_8004F900.c); ctor/dtor fn_8004F900; alloc size 0x64 */
-#define Obj803E67B8_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x14]; \
-    void *f1C; \
-    u8 p20[0xC]; \
-    struct T_Obj803E67B8_2C *f2C; \
-    struct Obj803E67B8_f30 *f30; \
-    f32 f34; \
+typedef struct Obj803E67B8 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x14];
+    struct Obj803E67B8_f30 *f1C;
+    u8 p20[0xC];
+    struct T_Obj803E67B8_2C *f2C;
+    struct Obj803E67B8_f30 *f30;
+    f32 f34;
     u8 f38[0x2C];
-typedef struct Obj803E67B8 { Obj803E67B8_MEMBERS } Obj803E67B8;
+} Obj803E67B8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E67B8_f30 Obj803E67B8_f30;
 typedef struct T_fn_8004FAA0_node T_fn_8004FAA0_node;
 typedef struct T_fn_8004FD2C_p T_fn_8004FD2C_p;
-#define Obj803E67B8_f30_MEMBERS \
-    u8 p0[0x1C]; \
-    void *f1C;
-struct Obj803E67B8_f30 { Obj803E67B8_f30_MEMBERS };
+typedef struct Obj803E67B8_f30 {
+    u8 p0[0x1C];
+    Obj803E67B8_f30 *f1C;
+} Obj803E67B8_f30;
 #define T_fn_8004FAA0_node_MEMBERS \
     u8 p0[0x4]; \
     f32 *f4;
@@ -176,9 +176,9 @@ u8 *buffer;
 u32 i;
 f32 *entry;
 f32 time;
-arg0->f30=(Obj803E67B8_f30 *)arg0->f1C;
+arg0->f30=arg0->f1C;
 while(arg0->f30 && fn_80022E70(arg0->f30))
-arg0->f30=(Obj803E67B8_f30 *)arg0->f30->f1C;
+arg0->f30=arg0->f30->f1C;
 if(arg0->f30){
 count=ABDA_SWAP32(arg0->f2C->f4->f0);
 buffer=((u8*(*)(u32))fn_8000D7B8)(count*0x58);

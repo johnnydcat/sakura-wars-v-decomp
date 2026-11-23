@@ -3,12 +3,13 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_803A9C20_state T_fn_803A9C20_state;
-#define T_fn_803A9C20_state_MEMBERS \
-    u8 p0[0x2C]; \
-    u32 f2C; \
-    u8 p30[0x10]; \
+typedef struct T_fn_803A9C20_state {
+    u8 p0[0x4];
+    u8 f4[0x28];
+    u32 f2C;
+    u8 p30[0x10];
     u32 f40;
-struct T_fn_803A9C20_state { T_fn_803A9C20_state_MEMBERS };
+} T_fn_803A9C20_state;
 
 static inline s32 VifBufA9C20(s32 state) { return state+0x70; }
 
@@ -41,8 +42,8 @@ s32 num,valid,more,bytes,i,na,nb;
 u32 low1,lowa,lowb,low2; const u8 *p2; u32 mask,t6,t5,t4,t3,t2,t1,t0;
 if(count>0) {
 if(!data) return 0;
-rowv=(s32*)((u8*)state+0x2C);
-colv=(s32*)((u8*)state+0x40);
+rowv=(s32*)&state->row;
+colv=(s32*)&state->col;
 state->f54=data; state->f58=count*4;
 state->f5C=data; state->f60=data;
 do {
@@ -102,12 +103,12 @@ mask>>=30;
 state->b[15]=mask;
 state->f28=1; p+=8;goto success;
 case 0x30000000:
-src=p;dst=(T_fn_803A9C20_state *)((u8*)state);values=rowv;
-for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; dst->f2C=rowWord;dst = (T_fn_803A9C20_state *)((u8 *)dst + 4); *values++=__lwbrx(&rowWord,0); }
+src=p;dst=(T_fn_803A9C20_state *)state;values=rowv;
+for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; dst->f2C=rowWord;dst = (T_fn_803A9C20_state *)dst->f4; *values++=__lwbrx(&rowWord,0); }
 state->f3C=1;p+=20;goto success;
 case 0x31000000:
-src=p;dst=(T_fn_803A9C20_state *)((u8*)state);values=colv;
-for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; dst->f40=colWord;dst = (T_fn_803A9C20_state *)((u8 *)dst + 4); *values++=__lwbrx(&colWord,0); }
+src=p;dst=(T_fn_803A9C20_state *)state;values=colv;
+for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; dst->f40=colWord;dst = (T_fn_803A9C20_state *)&dst->f4; *values++=__lwbrx(&colWord,0); }
 state->f50=1;p+=20;goto success;
 case 0x4A000000:p+=4; p+=num*8;goto success;
 case 0x50000000:
