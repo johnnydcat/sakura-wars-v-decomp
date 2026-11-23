@@ -11,6 +11,11 @@
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803BA568 {
+    /* 0x000 */ char s0[0xE]; /* "def+IF/ECATCH" */
+    /* 0x00E */ char sE[0xD]; /* "GAMEINFO.BIN" */
+    /* 0x01B */ u8 pad1B[0x5];
+} Str803BA568;
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
@@ -181,7 +186,7 @@ extern T_lbl_8056FEC0 *lbl_8056FEC0 __attribute__((aligned(8))); /* starts anoth
 
 extern const u8 lbl_803BA4C0[];
 extern const char lbl_803BA550[];
-extern const u8 lbl_803BA568[];
+extern const Str803BA568 lbl_803BA568;
 
 extern M2C_UNK lbl_803ED380[];
 extern void *lbl_803ED3B8[];
@@ -684,7 +689,7 @@ void *fn_800D8670(S800D85C8 *arg0, T_fn_800D8670_arg1 *arg1) {
     if (((volatile Obj803ED3F0 *)arg0)->f34 <= 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f30 = arg1;
     } else {
-        M2C_FIELD(fn_800D85C8(arg0, arg0->f34 - 1), void **, 0x3C) = arg1;
+        fn_800D85C8(arg0, arg0->f34 - 1)->f3C = (T_fn_800D85C8_p *)arg1;
     }
     arg0->f34++;
     arg1->f38 = arg0;
@@ -1624,7 +1629,7 @@ case 0: {
 p=(Obj803DFE00V *)arg0->f50;
 if(p) { p->m800074F8(); arg0->f50=0; }
 p=(Obj803DFE00V *)fn_8001787C(0x168);
-if(p) p=(Obj803DFE00V *)fn_800AEEC0(p,(s32)arg0,(s32)lbl_803BA568,(s32)(lbl_803BA568+14),1,0,0);
+if(p) p=(Obj803DFE00V *)fn_800AEEC0(p,(s32)arg0,(s32)lbl_803BA568.s0,(s32)(lbl_803BA568.sE),1,0,0);
 arg0->f50=(Obj803EC2F0 *)p;
 arg0->f4C++;
 break;
@@ -1824,9 +1829,9 @@ extern const u8 lbl_803BA4C0[144] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 extern const char lbl_803BA550[24] = "Suspend Work Alloc Fail";
-extern const u8 lbl_803BA568[32] = {
-    0x64, 0x65, 0x66, 0x2B, 0x49, 0x46, 0x2F, 0x45, 0x43, 0x41, 0x54, 0x43, 0x48, 0, 0x47, 0x41,
-    0x4D, 0x45, 0x49, 0x4E, 0x46, 0x4F, 0x2E, 0x42, 0x49, 0x4E, 0, 0, 0, 0, 0, 0
+extern const Str803BA568 lbl_803BA568 = {
+    "def+IF/ECATCH",
+    "GAMEINFO.BIN"
 };
 
 /* .sdata2 80572090-80572098 */

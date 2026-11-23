@@ -5,6 +5,13 @@
 #include "cls/Obj803EC2F0.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803BBC90 {
+    /* 0x000 */ char s0[0x31]; /* "[Ld][Pot][Res] Retry!! A memory is insufficient." */
+    /* 0x031 */ char s31[0x23]; /* "[Ld][Pot][Res] Retry!! Read error." */
+    /* 0x054 */ char s54[0xB]; /* "ld_pot.gtp" */
+    /* 0x05F */ char s5F[0x27]; /* "[Ld][Pot][Res] Resource create failed." */
+    /* 0x086 */ u8 pad86[0x2];
+} Str803BBC90;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F77B8: vtable lbl_803F77B8 (auto/text_800EC200.c); ctor/dtor fn_800EC924; alloc size 0x5C; base Obj803DFE00 */
@@ -41,7 +48,7 @@ struct T_800EC200_0 { T_800EC200_0_MEMBERS };
 extern const u8 lbl_803BBA80[];
 extern const u8 lbl_803BBBD0[];
 extern const u8 lbl_803BBC80[];
-extern const char lbl_803BBC90[];
+extern const Str803BBC90 lbl_803BBC90;
 
 extern u8 lbl_803B9758[];
 
@@ -406,11 +413,11 @@ arg0->f38=0;
 p=(Obj803DFE00V *)(fn_8001787C(0x168));
 if(p) p=(Obj803DFE00V *)(fn_800AEEC0(p,(s32)arg0,arg0->f3C,arg0->f40,0,0,0));
 arg0->f38=p;
-if(!p) { fn_8000ED4C((char*)lbl_803BBC90); arg0->f34=0; return; }
+if(!p) { fn_8000ED4C((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
 arg0->f34++;
 case 1:
 flags=arg0->f38->f4;
-if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90+0x31); arg0->f34=0; return; }
+if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90.s31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
 arg0->f34++;
 case 2:
@@ -420,14 +427,14 @@ p->m800074F8();
 arg0->f54=0;
 }
 p=(Obj803DFE00V *)(fn_8001787C(0x168));
-if(p) p=(Obj803DFE00V *)(fn_800AEEC0(p,(s32)arg0,arg0->f3C,(s32)(lbl_803BBC90+0x54),0,0,0));
+if(p) p=(Obj803DFE00V *)(fn_800AEEC0(p,(s32)arg0,arg0->f3C,(s32)(lbl_803BBC90.s54),0,0,0));
 arg0->f54=p;
-if(!p) { fn_8000ED4C((char*)lbl_803BBC90); arg0->f34=0; return; }
+if(!p) { fn_8000ED4C((char*)lbl_803BBC90.s0); arg0->f34=0; return; }
 arg0->f34++;
 case 3:
 p=arg0->f54;
 flags=p->f4;
-if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90+0x31); arg0->f34=0; return; }
+if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90.s31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
 arg0->f58=((s32 *)((Obj803EC2F0 *)p)->f48);
 while((chunk=arg0->f58)!=0) {
@@ -500,7 +507,7 @@ if(k==1||k==2||(u32)(k-9)<=1) ((T_800EC200_0 *)obj->f28[k])->f4=0xD;
 }
 return 1;
 fail:
-fn_8000ED4C((char*)lbl_803BBC90+0x5F);
+fn_8000ED4C((char*)lbl_803BBC90.s5F);
 return 0;
 }
 
@@ -844,6 +851,11 @@ extern const u8 lbl_803BBBD0[176] = {
 extern const u8 lbl_803BBC80[16] = {
     0, 0, 0, 7, 0, 0, 0, 0x0B, 0, 0, 0, 3, 0, 0, 0, 0
 };
-extern const char lbl_803BBC90[136] = "[Ld][Pot][Res] Retry!! A memory is insufficient.\0[Ld][Pot][Res] Retry!! Read error.\0ld_pot.gtp\0[Ld][Pot][Res] Resource create failed.";
+extern const Str803BBC90 lbl_803BBC90 = {
+    "[Ld][Pot][Res] Retry!! A memory is insufficient.",
+    "[Ld][Pot][Res] Retry!! Read error.",
+    "ld_pot.gtp",
+    "[Ld][Pot][Res] Resource create failed."
+};
 
 } /* extern "C" */

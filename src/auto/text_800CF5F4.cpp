@@ -8,6 +8,11 @@
 #include "cls/S800D861C.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803B9F90 {
+    /* 0x000 */ char s0[0xE]; /* "def+IF/ECATCH" */
+    /* 0x00E */ char sE[0xB]; /* "option.dia" */
+    /* 0x019 */ u8 pad19[0x7];
+} Str803B9F90;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -38,7 +43,7 @@ struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
     u8 p18[0x24]; \
     struct T_fn_800D125C_node *f3C;
 struct T_fn_800D125C_node { T_fn_800D125C_node_MEMBERS };
-extern const char lbl_803B9F90[];
+extern const Str803B9F90 lbl_803B9F90;
 /* 0x803ECFA0..0x803ECFAC: what this file's .data starts with in the game (objects the code here only declares) */
 
 s32 fn_800D8434(void*,s32);
@@ -221,7 +226,7 @@ if(arg0->f60) {
 arg0->f60 = (s32)NULL;
 }
 p=fn_8001787C(0x80);
-if(p) p=fn_8000A7C0(p,arg0,arg0->f5C,lbl_803B9F90,lbl_803B9F90+0xE,3);
+if(p) p=fn_8000A7C0(p,arg0,arg0->f5C,lbl_803B9F90.s0,lbl_803B9F90.sE,3);
 arg0->f60 = (s32)p;
 fn_8000B440(p,0x7D0);
 arg0->f4C++;
@@ -1146,7 +1151,10 @@ void * fn_800D8200(void *arg0, s32 arg1);
 void * fn_800D8670(void *arg0, void *arg1);
 
 /* .rodata 803B9F90-803B9FB0 */
-extern const char lbl_803B9F90[32] = "def+IF/ECATCH\0option.dia";
+extern const Str803B9F90 lbl_803B9F90 = {
+    "def+IF/ECATCH",
+    "option.dia"
+};
 
 s32 lbl_8056FEA8 = 0;
 

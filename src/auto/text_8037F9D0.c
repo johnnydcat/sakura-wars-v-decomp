@@ -23,12 +23,17 @@ typedef struct S_ResetCopyPadSample_8037F9D0 {
     u8 f490[0x2C00];
     s32 f3090;
 } S_ResetCopyPadSample_8037F9D0;
-/* S8037FB84: first parameter of fn_8037FB84 */
-#define S8037FB84_MEMBERS \
-    u8 p0[0x5E]; \
-    s8 f5E; \
-    u8 f5F;
-typedef struct S8037FB84 { S8037FB84_MEMBERS } S8037FB84;
+/* S8037FB84: one KPAD sample (KPADStatus of this SDK, 0xB0 bytes): fn_8037FB84 takes an array of them */
+typedef struct S8037FB84 {
+    u8 p0[0x20];
+    f32 f20; /* pos.x */
+    f32 f24; /* pos.y */
+    u8 p28[0x35];
+    s8 f5D; /* wpad_err */
+    s8 f5E; /* dpd_valid_fg */
+    u8 f5F; /* data_format */
+    u8 p60[0x50];
+} S8037FB84;
 /* S8038059C: first parameter of fn_8038059C, fn_80380F88 */
 typedef struct S8038059C {
     s8 f0;
@@ -56,8 +61,9 @@ typedef struct S8038059C {
 } S8038059C;
 /* S8038068C: first parameter of fn_8038068C, fn_80380920, fn_80380E48 */
 typedef struct S8038068C {
-    u8 p0[0x2];
-    u8 f2;
+    s8 f0;
+    s8 f1;
+    volatile u8 f2;
     u8 f3;
     s16 f4;
     u8 p6[0xA];
@@ -100,6 +106,7 @@ typedef struct S8038068C {
     f32 fD0;
     u8 pD4[0x3C];
     s32 f110;
+    u8 p114[0x4];
 } S8038068C;
 /* Obj80439680: vtable lbl_80439680 (auto/text_8037F9D0.c); ctor/dtor fn_8037FD54, fn_8037FE2C; alloc size 0x30B8; base Obj803DF4E0 */
 typedef struct Obj80439680 {
@@ -109,58 +116,25 @@ typedef struct Obj80439680 {
     s32 fC;
     void *f10;
     void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    u8 p80[0x3F8];
-    s32 f478;
-    u32 f47C;
+    S8038068C f18[4];        /* one record per controller (ctor fn_8038059C, dtor fn_8038064C) */
+    s32 f478;                /* controller count */
+    volatile u32 f47C;
     s32 f480;
     s32 f484;
     struct T_fn_8037FF10_node *f488;
     u8 p48C[0x4];
-    u8 f490[0x5D];
-    s8 f4ED;
-    u8 p4EE[0x2BC2];
+    S8037FB84 f490[4][16];   /* KPADReadEx sample buffers */
+    s32 f3090[4];            /* KPADReadEx results */
+    s32 f30A0[4];            /* KPADReadEx error codes */
     s32 f30B0;
+    u8 p30B4[0x4];
 } Obj80439680;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8037FE2C_arg0 T_fn_8037FE2C_arg0;
 typedef struct T_fn_8037FF10_node T_fn_8037FF10_node;
-typedef struct T_fn_8037F9D8_temp_r3 T_fn_8037F9D8_temp_r3;
-typedef struct T_fn_8037FE2C_arg0 { u8 p0[0x1A]; volatile u8 f1A; u8 p1B[0xFD]; u8 f118[0x364]; volatile u32 f47C; } T_fn_8037FE2C_arg0;
 #define T_fn_8037FF10_node_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_8037FF10_node *f18;
 struct T_fn_8037FF10_node { T_fn_8037FF10_node_MEMBERS };
-#define T_fn_8037F9D8_temp_r3_MEMBERS \
-    u8 p0[0x18]; \
-    u8 f18; \
-    u8 p19[0xFF];
-struct T_fn_8037F9D8_temp_r3 { T_fn_8037F9D8_temp_r3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 typedef struct { u32 words[20]; } PadExtension80;
@@ -334,7 +308,7 @@ static inline void UpdatePadSample(S_ResetCopyPadSample_8037F9D0 *p){
  p->f120=fn_8037FB84((S8037FB84 *)&p->f490,p->f3090,&x,&y);
  p->f118=x;p->f11C=y;
 }
-static inline void ResetSnapshotPadSample(S_CopyPadSample_8037F9D0 *dst,TResetSnapshotPadSample_src *src){
+static inline void ResetSnapshotPadSample(S8038068C *rec,S_CopyPadSample_8037F9D0 *dst,TResetSnapshotPadSample_src *src){
  u32 zero=0;
  u32 flags=zero|4;
  s32 v0=src->f0;
@@ -365,8 +339,8 @@ static inline void ResetSnapshotPadSample(S_CopyPadSample_8037F9D0 *dst,TResetSn
  u8 v25=src->f5E;
  u8 v26=src->f5F;
  dst->fB8=zero;
- M2C_FIELD(dst,u16*,-0x4C)=zero;
- M2C_FIELD(dst,u8*,-0x4E)=flags;
+ rec->f4=zero;
+ rec->f2=flags;
  dst->f0=v0;
  dst->f4=v1;
  dst->f8=v2;
@@ -461,17 +435,33 @@ s32 fn_8037F9D0(void) {
     return lbl_80570A98;
 }
 
+typedef struct Str803DA708 {
+    /* 0x000 */ char s0[0x1B]; /* "pad server already exists." */
+    /* 0x01B */ char s1B[0x1B]; /* "pad server does not exist." */
+    /* 0x036 */ char s36[0x37]; /* "IzPadSetDefaultSupportRequireLevel() is not supported." */
+    /* 0x06D */ char s6D[0x36]; /* "[IZUMI]_KPadAlloc:PAD     :0x%08x-,0x%08x,MAX:0x%08x\n" */
+    /* 0x0A3 */ char sA3[0x1B]; /* "pad port processing error." */
+    /* 0x0BE */ char sBE[0x1D]; /* "pad client processing error." */
+    /* 0x0DB */ char sDB[0x12]; /* "Device not found." */
+    /* 0x0ED */ char sED[0x15]; /* "TRAIN not supported." */
+    /* 0x102 */ char s102[0x16]; /* "GUITAR not supported." */
+    /* 0x118 */ char s118[0x1F]; /* "BALANCE_CHECKER not supported." */
+    /* 0x137 */ char s137[0x1D]; /* "Device future not supported." */
+    /* 0x154 */ char s154[0x16]; /* "Device not supported." */
+    /* 0x16A */ char s16A[0x10]; /* "Device unknown." */
+    /* 0x17A */ u8 pad17A[0x6];
+} Str803DA708;
 s32 fn_8037F9D8(void) {
     void *fn_8000D760(M2C_UNK);
     M2C_UNK fn_80379EB8(void *, ...);
     s32 fn_8037FD54(Obj80439680 *);
     extern s32 lbl_80570A98;
-    extern const u8 lbl_803DA708[];
+    extern const Str803DA708 lbl_803DA708;
     Obj80439680 *temp_r3;
     s32 var_r3;
 
     if (lbl_80570A98 != 0) {
-        fn_80379EB8((u8 *)lbl_803DA708);
+        fn_80379EB8((u8 *)lbl_803DA708.s0);
         return 0;
     }
     temp_r3 = fn_8000D760(0x30B8);
@@ -487,13 +477,13 @@ s32 fn_8037F9D8(void) {
 extern "C" s32 fn_8037FA3C(void) {
  M2C_UNK fn_80379EB8(void *, ...);
  extern s32 lbl_80570A98;
- extern const u8 lbl_803DA708[];
+ extern const Str803DA708 lbl_803DA708;
  if (lbl_80570A98 != 0) {
  delete (Obj803DF4E0V *)lbl_80570A98;
  lbl_80570A98=0;
  return 1;
  }
- fn_80379EB8((u8 *)lbl_803DA708+0x1B);
+ fn_80379EB8((u8 *)lbl_803DA708.s1B);
  return 0;
 }
 #pragma cplusplus reset
@@ -502,12 +492,12 @@ s32 fn_8037FAA4(void) {
     s32 fn_8037FF10(Obj80439680 *);
     M2C_UNK fn_80379EB8(void *, ...);
     extern s32 lbl_80570A98;
-    extern const u8 lbl_803DA708[];
+    extern const Str803DA708 lbl_803DA708;
 
     if (lbl_80570A98 != 0) {
         return fn_8037FF10((void*)lbl_80570A98);
     }
-    fn_80379EB8((u8 *)lbl_803DA708 + 0x1B);
+    fn_80379EB8((u8 *)lbl_803DA708.s1B);
     return 0;
 }
 
@@ -515,11 +505,11 @@ void *fn_8037FAEC(s32 arg0) {
     void *fn_8037CF7C(s32, s32);
     s32 WPADGetWorkMemorySize();
     M2C_UNK fn_80379C6C(void *, ...);
-    extern const u8 lbl_803DA708[];
+    extern const Str803DA708 lbl_803DA708;
     void *p;
 
     p = fn_8037CF7C(arg0, 0);
-    fn_80379C6C((u8 *)lbl_803DA708 + 0x6D, p, arg0, WPADGetWorkMemorySize(), lbl_803DA708);
+    fn_80379C6C((u8 *)lbl_803DA708.s6D, p, arg0, WPADGetWorkMemorySize(), lbl_803DA708.s0);
     return p;
 }
 
@@ -536,11 +526,6 @@ void fn_8037FB80(void) {
 
 }
 
-typedef struct V_fn_8037FB84_arg0_i_0xB0 {
-    u8 p0[0x20];
-    f32 f20;
-    f32 f24;
-} V_fn_8037FB84_arg0_i_0xB0;
 s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
     f32 sx;
@@ -561,8 +546,8 @@ s32 fn_8037FB84(S8037FB84 *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
         sx = 0.0f;
         sy = sx;
         for (i = 0; i < arg1; i++) {
-            sx += ((V_fn_8037FB84_arg0_i_0xB0 *)((u8 *)arg0 + i * 0xB0))->f20;
-            sy += ((V_fn_8037FB84_arg0_i_0xB0 *)((u8 *)arg0 + i * 0xB0))->f24;
+            sx += arg0[i].f20;
+            sy += arg0[i].f24;
         }
         sx /= (f32)arg1;
         sy /= (f32)arg1;
@@ -582,8 +567,6 @@ s32 fn_8037FD54(Obj80439680 *arg0) {
     void *fn_8038059C(S8038059C *);
     void *fn_8038064C(void *, s32);
     extern void * lbl_80439680[];
-    T_fn_8037F9D8_temp_r3 *entry;
-    u8 *buf;
     s32 i;
 
     arg0->f0 = 0x45534142;
@@ -593,16 +576,12 @@ s32 fn_8037FD54(Obj80439680 *arg0) {
     arg0->f10 = lbl_80439680;
     __construct_array(&arg0->f18, fn_8038059C, fn_8038064C, 0x118, 4);
     arg0->f0 = 0x53444150;
-    entry = (T_fn_8037F9D8_temp_r3 *)arg0;
-    buf = arg0->f490;
     arg0->f47C = 0;
     arg0->f478 = 4;
     arg0->f488 = 0;
     for (i = 0; i < arg0->f478; i++) {
-        entry->f18 = i;
-        memset(buf, 0, 0xB00);
-        entry++;
-        buf += 0xB00;
+        arg0->f18[i].f0 = i;
+        memset(arg0->f490[i], 0, 0xB00);
     }
     arg0->f484 = 0;
     arg0->f480 = 0;
@@ -610,26 +589,22 @@ s32 fn_8037FD54(Obj80439680 *arg0) {
 }
 
 void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
-    T_fn_8037FE2C_arg0 *self = (T_fn_8037FE2C_arg0 *)arg0;
     extern void * lbl_80439680[];
     extern u8 lbl_803DF4E0[];
     M2C_UNK fn_8000D810(void *);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     extern u8 fn_8038064C[];
-    T_fn_8037FE2C_arg0 *entry;
     s32 i;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_80439680;
-        entry = self;
         for (i = 0; i < arg0->f478; i++) {
-            if (entry->f1A & 0x80) {
-                entry->f1A = entry->f1A & 0x7F; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+            if (arg0->f18[i].f2 & 0x80) {
+                arg0->f18[i].f2 = arg0->f18[i].f2 & 0x7F;
             }
-            entry = (T_fn_8037FE2C_arg0 *)entry->f118;
         }
         if (arg0->f47C & 0x80000000) {
-            arg0->f47C = self->f47C & 0x7FFFFFFF;
+            arg0->f47C = arg0->f47C & 0x7FFFFFFF;
         }
         __destroy_arr(&arg0->f18, fn_8038064C, 0x118, 4);
         if (arg0 != NULL) {
@@ -645,18 +620,6 @@ void *fn_8037FE2C(Obj80439680 *arg0, s32 arg1) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8037FF10(Obj80439680 *arg0);
 
-typedef struct V_fn_8037FF10_arg0_i_0x118 {
-    u8 p0[0x1A];
-    u8 f1A;
-} V_fn_8037FF10_arg0_i_0x118;
-typedef struct V_fn_8037FF10_arg0_i_4 {
-    u8 p0[0x3090];
-    s32 f3090;
-} V_fn_8037FF10_arg0_i_4;
-typedef struct V_fn_8037FF10_arg0_i_0xB00 {
-    u8 p0[0x4ED];
-    s8 f4ED;
-} V_fn_8037FF10_arg0_i_0xB00;
 s32 fn_8037FF10(Obj80439680 *arg0) {
  M2C_UNK WPADRegisterAllocator(void*,void*);
  M2C_UNK WPADRegisterBLCWorkarea(void*);
@@ -671,7 +634,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  s32 KPADReadEx(s32,void*,s32,void*);
  s32 fn_8038068C(S8038068C *);
  extern u8 lbl_805106A0[0x4B000];
- extern const u8 lbl_803DA708[];
+ extern const Str803DA708 lbl_803DA708;
  
  s32 result,i;
  u32 all;
@@ -695,7 +658,7 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  KPADSetPosParam(0,0.100000001f,1.0f);
  arg0->f47C|=0x80000000;
  for(i=0;i<arg0->f478;i++){
- ((V_fn_8037FF10_arg0_i_0x118 *)((u8*)arg0+i*0x118))->f1A|=0x80;
+ arg0->f18[i].f2|=0x80;
  KPADDisableDPD(i);
  }
  arg0->f480++;
@@ -704,25 +667,25 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  arg0->f480=1000;
  all=1;
  for(i=0;i<arg0->f478;i++){
- ((V_fn_8037FF10_arg0_i_4 *)((u8*)arg0+i*4))->f3090=KPADReadEx(i,(u8*)arg0+i*0xB00+0x490,16,(u8*)arg0+i*4+0x30A0);
+ arg0->f3090[i]=KPADReadEx(i,arg0->f490[i],16,&arg0->f30A0[i]);
  }
  switch(arg0->f30B0){
  case 0:break;
  case 1:KPADEnableStickCrossClamp();KPADSetFSStickClamp(0,-128);break;
  case 2:KPADDisableStickCrossClamp();KPADSetFSStickClamp(0,-128);break;
  }
- status=arg0->f4ED;
+ status=arg0->f490[0][0].f5D;
  switch(status){
  case -7:break; case -3:case -2:break;
  case 0:
  UpdatePadSample((S_ResetCopyPadSample_8037F9D0 *)arg0);
  break;
  case -1:
- ResetSnapshotPadSample((S_CopyPadSample_8037F9D0 *)&arg0->f68,(TResetSnapshotPadSample_src *)&arg0->f490);
+ ResetSnapshotPadSample(&arg0->f18[0],(S_CopyPadSample_8037F9D0 *)&arg0->f18[0].f50,(TResetSnapshotPadSample_src *)arg0->f490);
  break;
  }
  for(i=1;i<arg0->f478;i++){
- switch(((V_fn_8037FF10_arg0_i_0xB00 *)((u8*)arg0+i*0xB00))->f4ED){
+ switch(arg0->f490[i][0].f5D){
  case -7:break; case -3:case -2:break;
  case 0:WPADDisconnect(i);
  case -1:
@@ -730,15 +693,15 @@ s32 fn_8037FF10(Obj80439680 *arg0) {
  }
  }
  for(i=0;i<arg0->f478;i++){
- result=fn_8038068C((S8038068C *)((u8*)arg0+i*0x118+0x18));all=all&&result;
+ result=fn_8038068C(&arg0->f18[i]);all=all&&result;
  }
- if(!all)fn_80379EB8((u8 *)lbl_803DA708+0xA3);
+ if(!all)fn_80379EB8((u8 *)lbl_803DA708.sA3);
  node=((void *)arg0->f488);linked=1;
  while(node){
  result=LinkNodeCheck(node);
  linked=linked&&result;node=node->f18;
  }
- if(!linked)fn_80379EB8((u8 *)lbl_803DA708+0xBE);
+ if(!linked)fn_80379EB8((u8 *)lbl_803DA708.sBE);
  return all&&linked;
  }
  return 1;
@@ -798,7 +761,7 @@ M2C_UNK fn_8037EDD0(void *,void *,s32);
 M2C_UNK fn_80379EB8(void *,...);
 void fn_80380920(S8038068C *);
 void fn_80380E48(S8038068C *);
-extern const u8 lbl_803DA708[];
+extern const Str803DA708 lbl_803DA708;
 s32 state=arg0->f4;
 if(state==0)goto reset; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
 if(state==500)goto init;
@@ -824,13 +787,13 @@ init:
 arg0->f4=500;
 if(arg0->fAD!=0)goto update;
 switch(arg0->fAC){
-case 253: fn_80379EB8((u8 *)lbl_803DA708+219);break;
-case 16: fn_80379EB8((u8 *)lbl_803DA708+237);break;
-case 17: fn_80379EB8((u8 *)lbl_803DA708+258);break;
-case 3: fn_80379EB8((u8 *)lbl_803DA708+280);break;
-case 251: fn_80379EB8((u8 *)lbl_803DA708+311);break;
-case 252: fn_80379EB8((u8 *)lbl_803DA708+340);break;
-case 255: fn_80379EB8((u8 *)lbl_803DA708+362);break;
+case 253: fn_80379EB8((u8 *)lbl_803DA708.sDB);break;
+case 16: fn_80379EB8((u8 *)lbl_803DA708.sED);break;
+case 17: fn_80379EB8((u8 *)lbl_803DA708.s102);break;
+case 3: fn_80379EB8((u8 *)lbl_803DA708.s118);break;
+case 251: fn_80379EB8((u8 *)lbl_803DA708.s137);break;
+case 252: fn_80379EB8((u8 *)lbl_803DA708.s154);break;
+case 255: fn_80379EB8((u8 *)lbl_803DA708.s16A);break;
 }
 arg0->f38=0x1FF00FF3FFFULL;
 arg0->f40=1;
@@ -1086,7 +1049,21 @@ void fn_80380F88(S8038059C *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-const u8 lbl_803DA708[0x180] = "pad server already exists.\0pad server does not exist.\0IzPadSetDefaultSupportRequireLevel() is not supported.\0[IZUMI]_KPadAlloc:PAD     :0x%08x-,0x%08x,MAX:0x%08x\n\0pad port processing error.\0pad client processing error.\0Device not found.\0TRAIN not supported.\0GUITAR not supported.\0BALANCE_CHECKER not supported.\0Device future not supported.\0Device not supported.\0Device unknown.";
+const Str803DA708 lbl_803DA708 = {
+    "pad server already exists.",
+    "pad server does not exist.",
+    "IzPadSetDefaultSupportRequireLevel() is not supported.",
+    "[IZUMI]_KPadAlloc:PAD     :0x%08x-,0x%08x,MAX:0x%08x\n",
+    "pad port processing error.",
+    "pad client processing error.",
+    "Device not found.",
+    "TRAIN not supported.",
+    "GUITAR not supported.",
+    "BALANCE_CHECKER not supported.",
+    "Device future not supported.",
+    "Device not supported.",
+    "Device unknown."
+};
 
 void *lbl_80439680[4] = {
     0, 0, &fn_8037FE2C, 0

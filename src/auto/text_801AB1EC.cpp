@@ -1,9 +1,16 @@
 /* Functions from 0x801AB1EC to 0x801AC8C0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 #include "cls/Obj804069E0.h"
 #include "cls/Obj80406768.h"
 #include "cls/S8019F284.h"
 
+typedef struct Str803C3328 {
+    /* 0x000 */ char s0[0x26]; /* "[SLG][SlgUnitCursorBase] Initialized." */
+    /* 0x026 */ char s26[0x23]; /* "[SLG][SlgUnitCursorBase] Released." */
+    /* 0x049 */ char s49[0x45]; /* "[SLG][SlgUnitCursorBase][Err] StartTrunk() A memory is insuf" */
+    /* 0x08E */ u8 pad8E[0x2];
+} Str803C3328;
 extern "C" {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -274,7 +281,7 @@ void fn_801AB468(T_fn_801AB468_arg0 *arg0);
 void fn_801AB478(Obj80406768 *arg0);
 M2C_UNK fn_801AB808(Obj80406768 *arg0);
 M2C_UNK fn_801AB88C(Obj80406768 *arg0, s32 arg1);
-void *fn_801AC848(void *arg0, s32 arg1);
+void *fn_801AC848(Obj80406E20 *arg0, s32 arg1);
 void fn_801AC8B0(s32 arg0, s32 arg1);
 void fn_801AC8B8(s32 arg0, s32 arg1);
 extern void fn_803ABC64();
@@ -301,7 +308,7 @@ void fn_801AC52C(Obj80406768 *);
 M2C_UNK fn_8000ECA8(const char *,...);
 
 extern const u8 lbl_803C3208[];
-extern const char lbl_803C3328[];
+extern const Str803C3328 lbl_803C3328;
 
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 const u8 *entry;
@@ -366,18 +373,18 @@ arg0->fE4=1.0f;goto configured;
 }
 configured:
 fn_801AC52C(arg0);
-fn_8000ECA8(lbl_803C3328);
+fn_8000ECA8(lbl_803C3328.s0);
 arg0->f4|=0x20000000;
 return (s32)arg0;
 }
 #pragma global_optimizer reset
 
 void fn_801AB3E8(T_fn_801AB3E8_arg0 *arg0) {
-    extern const char lbl_803C3328[];
+    extern const Str803C3328 lbl_803C3328;
     DelObj4 *owned;
     u32 a, b;
 
-    fn_8000ECA8(lbl_803C3328 + 0x26);
+    fn_8000ECA8(lbl_803C3328.s26);
     owned = arg0->fD0;
     if (owned != NULL) {
         delete owned;
@@ -510,7 +517,7 @@ void fn_801AB8CC(Obj80406768 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
     T_lbl_8056FFBC_f68 *fn_8019F284(void *, s32);
     s32 fn_801CC084(s32);
-    extern const char lbl_803C3328[];
+    extern const Str803C3328 lbl_803C3328;
     extern T_lbl_8056FF68 *lbl_8056FF68;
 
     DelObj4 *obj;
@@ -543,7 +550,7 @@ void fn_801AB8CC(Obj80406768 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     arg0->fD0 = obj;
     if (!obj) {
-        fn_8000ED4C((char *) lbl_803C3328 + 0x49);
+        fn_8000ED4C((char *)lbl_803C3328.s49);
         arg0->f4 |= 0x40000000;
         return;
     }
@@ -780,10 +787,6 @@ fn_8039E544((s32)arg1,&pos);
 
 s32 fn_801AC0AC(Obj80406768 *arg0, T_fn_801AC0AC_arg1 *arg1);
 
-typedef struct V_fn_801AC0AC_v8 {
-    u8 p0[0x4];
-    f32 f4;
-} V_fn_801AC0AC_v8;
 s32 fn_801AC0AC(Obj80406768 *arg0,T_fn_801AC0AC_arg1 *arg1) {
     T_lbl_8056FFBC_f68 *fn_8019F284(void *, s32);
     T_fn_801AC3BC_cam *fn_8000FBB0(s32);
@@ -801,7 +804,7 @@ s32 fn_801AC0AC(Obj80406768 *arg0,T_fn_801AC0AC_arg1 *arg1) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern T_lbl_8056FF68 *lbl_8056FF68;
     
-    u8 ctx[0x84];
+    struct { struct V4 pos; u8 rest[0x74]; } ctx; /* fn_80061720's work area, the hit position first */
     struct Quat m28;
     struct Quat m18;
     struct Quat v8;
@@ -825,13 +828,13 @@ s32 fn_801AC0AC(Obj80406768 *arg0,T_fn_801AC0AC_arg1 *arg1) {
         return 0;
     }
     base = (p != 0 ? &p->f20[lbl_8056FF68->f8] : 0);
-    fn_80061720(ctx);
+    fn_80061720(&ctx);
     cam = fn_8000FBB0(1)->f24;
     ((void (*)(void *, void *)) fn_803A1010)(&m18, &cam->fC0);
     fn_803A1240(&m28, (s32)&cam->fD0, (s32) &m18);
     fn_803A1100(&m28, &m28);
     fn_803A12B0(&m28, &m28, 10000.0f);
-    result = fn_801AC2D0(arg0, (ReqA *)(&m18), (ReqB *)(((s32)base) + 0x4C), ctx);
+    result = fn_801AC2D0(arg0, (ReqA *)(&m18), (ReqB *)(((s32)base) + 0x4C), &ctx);
     if (result != 0) {
         if (fn_8019F284((u8 *)&lbl_8056FFBC->f64, arg0->fD8) != 0) {
             obj = fn_8019F284((u8 *)&lbl_8056FFBC->f64, arg0->fD8);
@@ -844,9 +847,9 @@ s32 fn_801AC0AC(Obj80406768 *arg0,T_fn_801AC0AC_arg1 *arg1) {
         }
         ((void (*)(void *, void *, void *)) fn_803A11D0)(&v8, (void *) part, (void *) (part + 0x10));
         fn_803A12B0(&v8, &v8, 0.5f);
-        ((V_fn_801AC0AC_v8 *)(&v8))->f4 = 0.0f;
-        ((V_fn_801AC0AC_v8 *)ctx)->f4 = 0.0f;
-        fn_80377728(ctx, &v8);
+        v8.f.y = 0.0f;
+        ctx.pos.y = 0.0f;
+        fn_80377728(&ctx, &v8);
         d = ((f32 (*)()) fn_8039DF18)() / (2.0f * base->f6C);
         if (d > 1.0f) {
             d = 1.0f;
@@ -860,7 +863,7 @@ s32 fn_801AC0AC(Obj80406768 *arg0,T_fn_801AC0AC_arg1 *arg1) {
         arg1->f4 = t;
         arg1->f8 = t;
     }
-    fn_800617C8(ctx, -1);
+    fn_800617C8(&ctx, -1);
     return result;
 }
 
@@ -869,7 +872,7 @@ s32 fn_801AC2D0(Obj80406768 *arg0, ReqA *arg1, ReqB *arg2, void *arg3);
 
 s32 fn_801AC2D0(Obj80406768 *arg0,ReqA *arg1,ReqB *arg2, void *arg3) {
     s32 fn_800629C8(void *, void *, s32);
-    Req req;
+    volatile Req req;
     ReqA *a = arg1;
     ReqB *b = arg2;
     s32 b_h;
@@ -909,26 +912,26 @@ s32 fn_801AC2D0(Obj80406768 *arg0,ReqA *arg1,ReqB *arg2, void *arg3) {
     b_g = b->g;
     b_h = b->h;
     b_i = b->i;
-    ((volatile Req *)&req)->a.a = a_a; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-    ((volatile Req *)&req)->a.b = a_b;
-    ((volatile Req *)&req)->a.c = a_c;
-    ((volatile Req *)&req)->a.d = a_d;
-    ((volatile Req *)&req)->a.e = a_e;
-    ((volatile Req *)&req)->a.f = a_f;
-    ((volatile Req *)&req)->a.g = a_g;
-    ((volatile Req *)&req)->a.h = a_h;
-    ((volatile Req *)&req)->type = type;
-    ((volatile Req *)&req)->b.a = b_a;
-    ((volatile Req *)&req)->b.b = b_b;
-    ((volatile Req *)&req)->b.c = b_c;
-    ((volatile Req *)&req)->b.d = b_d;
-    ((volatile Req *)&req)->b.e = b_e;
-    ((volatile Req *)&req)->b.f = b_f;
-    ((volatile Req *)&req)->b.g = b_g;
-    ((volatile Req *)&req)->b.h = b_h;
-    ((volatile Req *)&req)->b.i = b_i;
-    (&req)->one = 1;
-    return ((s32 (*)(void *, void *, s32, void *))fn_800629C8)(&req.b, &req.a, 0, arg3);
+    req.a.a = a_a; /* hack: req is volatile to keep the target's store order; a plain local compiles differently */
+    req.a.b = a_b;
+    req.a.c = a_c;
+    req.a.d = a_d;
+    req.a.e = a_e;
+    req.a.f = a_f;
+    req.a.g = a_g;
+    req.a.h = a_h;
+    req.type = type;
+    req.b.a = b_a;
+    req.b.b = b_b;
+    req.b.c = b_c;
+    req.b.d = b_d;
+    req.b.e = b_e;
+    req.b.f = b_f;
+    req.b.g = b_g;
+    req.b.h = b_h;
+    req.b.i = b_i;
+    req.one = 1;
+    return ((s32 (*)(void *, void *, s32, void *))fn_800629C8)((void *)&req.b, (void *)&req.a, 0, arg3);
 }
 #pragma global_optimizer reset
 void fn_801AC3BC(Obj804069E0 *arg0, struct V4 *arg1, T_lbl_8056FFBC_f68 *arg2);
@@ -1064,13 +1067,13 @@ if(state==7) arg0->fD4&=~2;
 if(actor->fAC&0x100) arg0->fD4&=~2;
 }
 
-void *fn_801AC848(void *arg0, s32 arg1) {
+void *fn_801AC848(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_8019A2F0(&arg0->f34, 0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -1080,8 +1083,8 @@ void *fn_801AC848(void *arg0, s32 arg1) {
 }
 
 void fn_801AC8B0(s32 arg0, s32 arg1) {
-    void *fn_801AC848(void *, s32);
-    fn_801AC848((void *) (arg0 - 0x34), arg1);
+    void *fn_801AC848(Obj80406E20 *, s32);
+    fn_801AC848((Obj80406E20 *)(arg0 - 0x34), arg1);
 }
 
 void fn_801AC8B8(s32 arg0, s32 arg1) {
@@ -1092,9 +1095,10 @@ void fn_801AC8B8(s32 arg0, s32 arg1) {
 M2C_UNK fn_8001B480(void *, s32, s32, s32);
 
 extern const u8 lbl_803C3208[288] = { 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 1, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 2, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 10, 0, 0, 0, 3, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 10, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 2, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 5, 0, 0, 0, 2, 0, 0, 0, 2, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 11, 0, 0, 0, 6, 0, 0, 0, 1, 0, 0, 0, 3, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 76, 204, 205, 0, 0, 0, 6, 0, 0, 0, 7, 255, 255, 255, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 63, 128, 0, 0, 63, 128, 0, 0, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 2, 63, 128, 0, 0, 63, 0, 0, 0, 0, 0, 0, 10 };
-extern const char lbl_803C3328[144] = 
-    "[SLG][SlgUnitCursorBase] Initialized.\0"
-    "[SLG][SlgUnitCursorBase] Released.\0"
-    "[SLG][SlgUnitCursorBase][Err] StartTrunk() A memory is insufficient.\0\0";
+extern const Str803C3328 lbl_803C3328 = {
+    "[SLG][SlgUnitCursorBase] Initialized.",
+    "[SLG][SlgUnitCursorBase] Released.",
+    "[SLG][SlgUnitCursorBase][Err] StartTrunk() A memory is insufficient."
+};
 
 } /* extern "C" */

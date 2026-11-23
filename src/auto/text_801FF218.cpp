@@ -6,6 +6,12 @@
 #include "cls/Obj8040A4D0.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C8FC8 {
+    /* 0x000 */ char s0[0x14]; /* "Extra Already Setup" */
+    /* 0x014 */ char s14[0x11]; /* "Extra Setup Fail" */
+    /* 0x025 */ char s25[0x10]; /* "Extra Not Setup" */
+    /* 0x035 */ u8 pad35[0x3];
+} Str803C8FC8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj80409F7C: vtable lbl_80409F7C (auto/text_801FF218.c) */
@@ -24,11 +30,6 @@ typedef struct Obj80409F7C {
     Obj8040A4D0 *f94;
 typedef struct Obj80409F94 { Obj80409F94_MEMBERS } Obj80409F94;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80409F88_f94 Obj80409F88_f94;
-#define Obj80409F88_f94_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj80409F88_f94 { Obj80409F88_f94_MEMBERS };
 extern void *lbl_80409EC8[];
 extern void *lbl_80409F30[];
 extern void *lbl_80409F70[];
@@ -152,7 +153,7 @@ void fn_801FF444(Obj80409F88 *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_800943B0(void *, s32, s32 *);
     void *fn_800EF5C8(void *, s32);
-    extern char lbl_803C8FC8[];
+    extern Str803C8FC8 lbl_803C8FC8;
     s32 sp14;
     s32 sp10;
     s32 spC;
@@ -162,7 +163,7 @@ void fn_801FF444(Obj80409F88 *arg0) {
     switch (arg0->f58) {
     case 0:
         if (arg0->f94 != NULL) {
-            fn_800179FC(arg0, lbl_803C8FC8);
+            fn_800179FC(arg0, lbl_803C8FC8.s0);
             sp14 = -1;
             fn_8009429C(arg0, &sp14);
             break;
@@ -170,7 +171,7 @@ void fn_801FF444(Obj80409F88 *arg0) {
         temp = fn_800EF5C8(arg0, arg0->f38);
         arg0->f94 = temp;
         if (temp == NULL) {
-            fn_800179FC(arg0, lbl_803C8FC8 + 0x14);
+            fn_800179FC(arg0, lbl_803C8FC8.s14);
             sp10 = -1;
             fn_8009429C(arg0, &sp10);
             break;
@@ -178,12 +179,14 @@ void fn_801FF444(Obj80409F88 *arg0) {
         spC = arg0->f3C;
         fn_800943B0(temp, 0x20001000, &spC);
         arg0->f58 = arg0->f58 + 1;
-    case 1:
-        if (!(((Obj80409F88_f94 *)arg0->f94)->f4 & 0x80000000)) {
+    case 1: {
+        Obj803DFE00 *child = (Obj803DFE00 *)arg0->f94;
+        if (!(child->f4 & 0x80000000)) {
             sp8 = 0;
             fn_8009429C(arg0, &sp8);
         }
         break;
+    }
     }
 }
 
@@ -202,7 +205,7 @@ void fn_800BF484(void *);
 void *fn_800C136C(void);
 s32 fn_800C11D4(void *);
 void fn_800C124C(void *,void *);
-extern char lbl_803C8FC8[];
+extern Str803C8FC8 lbl_803C8FC8;
 
 s32 sp1C,sp18,sp14,sp10;
 f32 spC;
@@ -214,7 +217,7 @@ b=(Obj803EC918 *)fn_80095D1C(0x1000);
 switch(arg0->f58) {
 case 0:
 if(!arg0->f94) {
-fn_800179FC(arg0,lbl_803C8FC8+0x25);
+fn_800179FC(arg0,lbl_803C8FC8.s25);
 sp1C=-1; fn_8009429C(arg0,&sp1C); break;
 }
 sp18=0; fn_800943B0(b,0x10001001,&sp18);
@@ -270,9 +273,10 @@ void fn_801FF768(void) {
 __declspec(section ".ctors") static void (*const lbl_803B317C)(void) = (void (*)(void))fn_801FF768;
 #pragma force_active reset
 
-__declspec(section ".rodata") char lbl_803C8FC8[56] = 
-    "Extra Already Setup\0"
-    "Extra Setup Fail\0"
-    "Extra Not Setup\0\0\0";
+__declspec(section ".rodata") Str803C8FC8 lbl_803C8FC8 = {
+    "Extra Already Setup",
+    "Extra Setup Fail",
+    "Extra Not Setup"
+};
 
 } /* extern "C" */

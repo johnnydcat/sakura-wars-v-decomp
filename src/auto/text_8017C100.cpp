@@ -4,6 +4,17 @@
 #include "cls/Obj80405078.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C1AC0 {
+    /* 0x000 */ char s0[0x28]; /* "[Error][SLG][Script] Already in battle." */
+    /* 0x028 */ char s28[0x12]; /* "[SLG][Halt] %d %d" */
+    /* 0x03A */ char s3A[0x1B]; /* "slg_event_scr_inst_sys.cpp" */
+    /* 0x055 */ char s55[0x24]; /* "[Error][SLG][Script] Not in battle." */
+    /* 0x079 */ char s79[0x30]; /* "[Error][SLG][Script] Already exec scirpt event." */
+    /* 0x0A9 */ char sA9[0x2E]; /* "[Error][SLG][Script] Don't exec scirpt event." */
+    /* 0x0D7 */ char sD7[0x3C]; /* "[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X" */
+    /* 0x113 */ char s113[0x36]; /* "[SLG][Save] Success write. size: 0x%08X limit: 0x%08X" */
+    /* 0x149 */ u8 pad149[0x7];
+} Str803C1AC0;
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
@@ -293,7 +304,7 @@ void fn_8017C3E4(Obj80404750 *arg0) {
     s32 fn_800D987C(void);
     M2C_UNK fn_8019ADDC(void);
     M2C_UNK fn_801C4808(void *);
-    extern const char lbl_803C1AC0[];
+    extern const Str803C1AC0 lbl_803C1AC0;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern T_lbl_8056FF88 *lbl_8056FF88;
     Variant v;
@@ -303,7 +314,7 @@ void fn_8017C3E4(Obj80404750 *arg0) {
     void *param;
 
     if (lbl_8056FFBC->f0 != 0) {
-        fn_8000ED4C(lbl_803C1AC0);
+        fn_8000ED4C(lbl_803C1AC0.s0);
     }
     if (arg0->f10 != 0) {
         if (arg0->f14[0].type == 0) {
@@ -318,7 +329,7 @@ void fn_8017C3E4(Obj80404750 *arg0) {
         }
     }
     if (fn_800D987C() == 0) {
-        fn_8000ED4C(lbl_803C1AC0 + 0x28, lbl_803C1AC0 + 0x3A, 0x19F);
+        fn_8000ED4C(lbl_803C1AC0.s28, lbl_803C1AC0.s3A, 0x19F);
         *(s32 *) 0 = -1;
     }
     fn_8019ADDC();
@@ -356,14 +367,14 @@ void fn_8017C554(Obj80404750 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void fn_8000ED4C(const char *, ...);
-    extern const char lbl_803C1AC0[];
+    extern const Str803C1AC0 lbl_803C1AC0;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     Variant v;
     RefObj *obj;
     s32 count;
 
     if (lbl_8056FFBC->f0 == 0) {
-        fn_8000ED4C(lbl_803C1AC0 + 0x55);
+        fn_8000ED4C(lbl_803C1AC0.s55);
     }
     ((VSlotObj *)&arg0->f2C0)->v0C(1);
     v.obj = 0;
@@ -449,11 +460,11 @@ void fn_8017C7CC(Obj80404750 *arg0) {
 M2C_UNK fn_8009AE54(s32, Variant *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 void fn_8000ED4C(const char *, ...);
-extern const char lbl_803C1AC0[];
+extern const Str803C1AC0 lbl_803C1AC0;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 Variant b; Variant a; RefObj *obj; s32 count;
 if(lbl_8056FFBC->f4!=0) {
-fn_8000ED4C(lbl_803C1AC0+0x79);
+fn_8000ED4C(lbl_803C1AC0.s79);
 b.obj = 0; b.value.i = 0; b.type = 0;
 if (b.obj != NULL) { if (--b.obj->f8 == 0) fn_8037D0E8(0, 0); }
 b.obj = 0;
@@ -476,11 +487,11 @@ void fn_8017C928(Obj80404750 *arg0) {
 M2C_UNK fn_8009AE54(s32, Variant *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 void fn_8000ED4C(const char *, ...);
-extern const char lbl_803C1AC0[];
+extern const Str803C1AC0 lbl_803C1AC0;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 Variant b; Variant a; RefObj *obj; s32 count;
 if(lbl_8056FFBC->f4==0) {
-fn_8000ED4C(lbl_803C1AC0+0xA9);
+fn_8000ED4C(lbl_803C1AC0.sA9);
 b.obj = 0; b.value.i = 0; b.type = 0;
 if (b.obj != NULL) { if (--b.obj->f8 == 0) fn_8037D0E8(0, 0); }
 b.obj = 0;
@@ -1359,7 +1370,7 @@ extern void *lbl_8044AE00[4];
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern s32 lbl_8056F520;
- extern const char lbl_803C1AC0[];
+ extern const Str803C1AC0 lbl_803C1AC0;
 void **slots; Variant b,a;Obj803DFE00V *p;
     RefObj *obj; s32 count,busy; f32 dt;
 switch(arg0->f2D8){
@@ -1389,7 +1400,7 @@ arg0->f2DC-=dt;return;
 }
 if(p){p->m800074F8();arg0->f2E0=0;}
 if(lbl_8056FFBC->f3C!=-1){fn_80011E6C(lbl_8056FFBC->f3C);fn_80011F40(1.0f);}
-if(fn_800D98EC()==0){fn_8000ED4C(lbl_803C1AC0+0x28,lbl_803C1AC0+0x3A,0x4F1);*(s32*)0=-1;}
+if(fn_800D98EC()==0){fn_8000ED4C(lbl_803C1AC0.s28,lbl_803C1AC0.s3A,0x4F1);*(s32*)0=-1;}
 if(arg0->f2D4==0){
 a.obj=(RefObj *)0;a.value.i=2;a.type=0;fn_800A6BDC(1,5,&a);
 if(&a.obj!=NULL){obj=(RefObj *)a.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
@@ -1413,7 +1424,7 @@ void fn_8017E4C8(Obj80404750 *arg0) {
     s32 fn_800D9798(void);
     u32 fn_800D97D4(void);
     s32 fn_8019CEF0(T_lbl_8056FF88 *, s32);
-    extern const char lbl_803C1AC0[];
+    extern const Str803C1AC0 lbl_803C1AC0;
     extern T_lbl_8056FF88 *lbl_8056FF88;
     extern s32 lbl_8056FF6C;
     Variant b;
@@ -1426,7 +1437,7 @@ void fn_8017E4C8(Obj80404750 *arg0) {
     mgr = lbl_8056FF88;
     size = fn_8019CEF0(mgr, fn_800D9798() + 0x980) + 0x980;
     if (size > fn_800D97D4()) {
-        fn_8000ED4C(lbl_803C1AC0 + 0xD7, size, fn_800D97D4());
+        fn_8000ED4C(lbl_803C1AC0.sD7, size, fn_800D97D4());
         b.obj = 0; b.value.i = 0; b.type = 0;
         if (b.obj != NULL) { if (--b.obj->f8 == 0) fn_8037D0E8(0, 0); }
         b.obj = 0;
@@ -1436,7 +1447,7 @@ void fn_8017E4C8(Obj80404750 *arg0) {
     } else {
         lbl_8056FF6C = 1;
         lbl_8056FF88->f4 |= 8;
-        fn_8000ECA8(lbl_803C1AC0 + 0x113, size, fn_800D97D4());
+        fn_8000ECA8(lbl_803C1AC0.s113, size, fn_800D97D4());
         a.obj = 0; a.value.i = 1; a.type = 0;
         if (a.obj != NULL) { if (--a.obj->f8 == 0) fn_8037D0E8(0, 0); }
         a.obj = 0;
@@ -1727,6 +1738,15 @@ void fn_8017EEB8(s32 arg0) {
 __declspec(section ".ctors") static void (*const lbl_803B313C)(void) = (void (*)(void))fn_8017EA44;
 #pragma force_active reset
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const char lbl_803C1AC0[336] = "[Error][SLG][Script] Already in battle.\000[SLG][Halt] %d %d\000slg_event_scr_inst_sys.cpp\000[Error][SLG][Script] Not in battle.\000[Error][SLG][Script] Already exec scirpt event.\000[Error][SLG][Script] Don't exec scirpt event.\000[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X\000[SLG][Save] Success write. size: 0x%08X limit: 0x%08X";
+extern const Str803C1AC0 lbl_803C1AC0 = {
+    "[Error][SLG][Script] Already in battle.",
+    "[SLG][Halt] %d %d",
+    "slg_event_scr_inst_sys.cpp",
+    "[Error][SLG][Script] Not in battle.",
+    "[Error][SLG][Script] Already exec scirpt event.",
+    "[Error][SLG][Script] Don't exec scirpt event.",
+    "[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X",
+    "[SLG][Save] Success write. size: 0x%08X limit: 0x%08X"
+};
 
 } /* extern "C" */

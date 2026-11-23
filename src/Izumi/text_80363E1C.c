@@ -488,18 +488,18 @@ void fn_8036491C(Obj80438AF8 *arg0, s32 arg1) {
     Obj80439330 *obj;
     Obj80439330_f3C *sub;
 
-    obj = (Obj80439330 *)(((u8 *)arg0->fE48_2));
+    obj = arg0->fE48_2;
     if (obj != NULL) {
         fn_8036CDEC((obj->f3C), ((u8 *)lbl_8050CE00) + (arg1 << 6));
     }
-    obj = (Obj80439330 *)(((u8 *)arg0->fE40_1));
+    obj = arg0->fE40_1;
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
         fn_8037EDD0((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
         sub = (Obj80439330_f3C *)(((u8 *)((Obj80439330 *)((u8 *)(arg0)->fE40_1))->f3C));
         sub->f4 |= 0x400;
     }
-    obj = (Obj80439330 *)(((u8 *)arg0->fE44_2));
+    obj = arg0->fE44_2;
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
         fn_8037EDD0((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);

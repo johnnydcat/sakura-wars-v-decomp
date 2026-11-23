@@ -33,7 +33,6 @@ M2C_UNK fn_803ABC60();
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 
- static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 void fn_801BE33C();
 

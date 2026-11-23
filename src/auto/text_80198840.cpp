@@ -232,7 +232,7 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  Obj80406808 *initial; void *check; Obj80406808 *actor;
  u32 index;
  initial=arg0->f4C;
- if(1.0f==((T_80198840_9 *)initial->f8C)->fC
+ if(1.0f==initial->f8C->fC
  &&!lbl_8056FFBC->f88&&!lbl_8056FFBC->f48
  &&fn_801B3688(initial,0x2710)) {
  actor=arg0->f4C;

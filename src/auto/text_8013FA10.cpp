@@ -715,7 +715,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     } else {
         val = fn_8039E1C8(2);
     }
-    ((V4 *) ((u8 *) obj + 0x14))->v03(val + 0x2710, 1);
+    ((V4 *) (&obj->f14))->v03(val + 0x2710, 1);
     fn_8013F7CC();
     i = 0;
     p = (void **) ((s32)lbl_8056FFBC + 0x228);

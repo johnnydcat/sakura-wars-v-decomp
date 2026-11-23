@@ -3,6 +3,13 @@
 #include "cls/Obj804026CC.h"
 #include "cls/Obj803EC450.h"
 
+typedef struct Str803C0888 {
+    /* 0x000 */ char s0[0x2F]; /* "[SLG][SlgArmsSprite] CoordinateSprite() error." */
+    /* 0x02F */ char s2F[0x3E]; /* "[SLG][SlgArmsSprite] SetupCoordinateText() Double coordinate" */
+    /* 0x06D */ char s6D[0x3E]; /* "[SLG][SlgArmsSprite] SetupCoordinatePrim() Double coordinate" */
+    /* 0x0AB */ char sAB[0x40]; /* "[SLG][SlgArmsSprite] SetupCoordinateSprite() Double coordina" */
+    /* 0x0EB */ u8 padEB[0x5];
+} Str803C0888;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -495,7 +502,7 @@ void fn_80164FE4(Obj80403420 *arg0, void *arg1) {
 
 void fn_80165058(Obj80403420 *arg0,Obj803EC4D8 *arg1) {
 
-extern char lbl_803C0888[];
+extern Str803C0888 lbl_803C0888;
 u8 matrix[0x30],combined[0x30];
 f32 pos[4];
 S80165058_bone *bone;
@@ -531,7 +538,7 @@ f32 z=arg1->fA4,y=arg1->fA0,x=arg1->f9C;
 pos[0]=x;pos[1]=y;pos[2]=z;pos[3]=1.0f;
 break;
 }
-default: fn_8000ED4C(lbl_803C0888); return;
+default: fn_8000ED4C(lbl_803C0888.s0); return;
 }
 {
 f32 x=pos[0]+arg0->f1E8;
@@ -550,13 +557,13 @@ void fn_80165224(Obj80403420 *arg0) {
 }
 
 void fn_80165234(Obj80403420 *arg0, S80165234_p1 *arg1) {
-    extern char lbl_803C0888[];
+    extern Str803C0888 lbl_803C0888;
     Vfn_80165234_p *p;
 
     if (arg1 != NULL) {
         for (p = (Vfn_80165234_p *)arg0->f1D4; p != NULL; p = (Vfn_80165234_p *)p->fA0) {
             if (((void *)p) == arg1) {
-                fn_8000ED4C(lbl_803C0888 + 0x2F);
+                fn_8000ED4C(lbl_803C0888.s2F);
             }
         }
         if (arg0->f1D4 != NULL) {
@@ -572,13 +579,13 @@ void fn_80165234(Obj80403420 *arg0, S80165234_p1 *arg1) {
 }
 
 void fn_801652EC(Obj80403420 *arg0, Vfn_801652EC_arg1 *arg1, s32 arg2) {
-    extern char lbl_803C0888[];
+    extern Str803C0888 lbl_803C0888;
     Obj80403420 *p;
 
     if (arg1 != NULL) {
         for (p = arg0->f1DC; p != NULL; p = (Obj80403420 *)p->f14) {
             if (p == ((void *)arg1)) {
-                fn_8000ED4C(lbl_803C0888 + 0x6D);
+                fn_8000ED4C(lbl_803C0888.s6D);
             }
         }
         arg1->f58 = arg0;
@@ -680,7 +687,7 @@ void fn_80165600(Obj80403420 *arg0, s32 arg1, f32 farg0) {
 
 s32 fn_801656AC(S80164F2C *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(const char *, ...);
-    extern char lbl_803C0888[];
+    extern Str803C0888 lbl_803C0888;
     T_fn_801656AC_p *p;
 
     if (arg1 == NULL) {
@@ -691,7 +698,7 @@ s32 fn_801656AC(S80164F2C *arg0, void *arg1) {
     }
     for (p = arg0->f1CC; p != NULL; p = p->f134) {
         if (p == arg1) {
-            fn_8000ED4C(lbl_803C0888 + 0xAB);
+            fn_8000ED4C(lbl_803C0888.sAB);
             return 0;
         }
     }
@@ -728,6 +735,11 @@ void *lbl_80403420[8] = {
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-__declspec(section ".rodata") char lbl_803C0888[240] = "[SLG][SlgArmsSprite] CoordinateSprite() error.\000[SLG][SlgArmsSprite] SetupCoordinateText() Double coordinate.\000[SLG][SlgArmsSprite] SetupCoordinatePrim() Double coordinate.\000[SLG][SlgArmsSprite] SetupCoordinateSprite() Double coordinate.";
+__declspec(section ".rodata") Str803C0888 lbl_803C0888 = {
+    "[SLG][SlgArmsSprite] CoordinateSprite() error.",
+    "[SLG][SlgArmsSprite] SetupCoordinateText() Double coordinate.",
+    "[SLG][SlgArmsSprite] SetupCoordinatePrim() Double coordinate.",
+    "[SLG][SlgArmsSprite] SetupCoordinateSprite() Double coordinate."
+};
 
 } /* extern "C" */

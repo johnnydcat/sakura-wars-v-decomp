@@ -49,7 +49,8 @@ void fn_80083E58(void *arg0);
 void fn_80083F18(Obj803E93D8 *arg0);
 void *fn_80083CEC(Obj803E93D8 *arg0, s32 arg1);
 void fn_80083DC4(Obj803E93D8 *arg0);
-extern void *lbl_803E9360[];
+struct CmdTable803E9360;
+extern struct CmdTable803E9360 lbl_803E9360;
 extern void *lbl_803E93D8[];
 extern void fn_800074F8();
 extern void fn_8006B61C();
@@ -72,13 +73,27 @@ extern u8 lbl_8056F280[];
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E9360, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-void *lbl_803E9360[0x1A] = { (void *)0x00000001, (void *)&lbl_8056F260, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F268, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1001, (void *)&lbl_8056F270, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1000, (void *)&lbl_8056F278, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F280, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+/* one command of the table: id, name, handler (pointer to member function, filled in by the static initialiser) */
+/* a pointer to member function, written as its three words {this offset, vtable slot, function} */
+typedef union PmfConst803E9360 { PtmfConst c; Pmf p; } PmfConst803E9360;
+typedef struct CmdEntry803E9360 {
+    u32 id;
+    u8 *name;
+    PmfConst803E9360 fn;
+} CmdEntry803E9360;
+typedef struct CmdTable803E9360 { CmdEntry803E9360 e[5]; u32 end; } CmdTable803E9360;
+CmdTable803E9360 lbl_803E9360 = { {
+    { 0x00000001, lbl_8056F260 },
+    { 0x00000002, lbl_8056F268 },
+    { 0x010B1001, lbl_8056F270 },
+    { 0x010B1000, lbl_8056F278 },
+    { 0x00000000, lbl_8056F280 } }, 0 };
 char lbl_803E93C8[] = "illigal Command";
 void *lbl_803E93D8[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80083CEC, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_80083DC4, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
-static PtmfConst lbl_803E9360_ptmfB8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80083DE4 };
-static PtmfConst lbl_803E9360_ptmfC4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80083E10 };
-static PtmfConst lbl_803E9360_ptmfD0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80083E58 };
-static PtmfConst lbl_803E9360_ptmfDC = { 0x00000000, 0xFFFFFFFF, (u32)fn_80083F18 };
+static PmfConst803E9360 lbl_803E9360_ptmfB8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_80083DE4 } };
+static PmfConst803E9360 lbl_803E9360_ptmfC4 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_80083E10 } };
+static PmfConst803E9360 lbl_803E9360_ptmfD0 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_80083E58 } };
+static PmfConst803E9360 lbl_803E9360_ptmfDC = { { 0x00000000, 0xFFFFFFFF, (u32)fn_80083F18 } };
 
 static inline void DeleteChild83D58(Obj803DFE00V *p) { delete p; }
 struct ObjBase84190 { u8 pad[4]; };
@@ -95,7 +110,7 @@ void *fn_80083C64(Obj803E93D8 *arg0, M2C_UNK arg1) {
     fn_80083CD0(arg0);
     arg0->fA0 = 3;
     arg0->f0 = 0x46454C4D;
-    fn_8009518C(arg0, ((M2C_UNK *)lbl_803E9360));
+    fn_8009518C(arg0, &lbl_803E9360);
     return arg0;
 }
 
@@ -374,11 +389,11 @@ return 1;
 void fn_800842FC(void) {
     extern const Pmf lbl_803C9750;
 
-    *(PtmfConst *)((u8 *)lbl_803E9360 + 0x8) = lbl_803E9360_ptmfB8;
-    *(PtmfConst *)((u8 *)lbl_803E9360 + 0x1C) = lbl_803E9360_ptmfC4;
-    *(PtmfConst *)((u8 *)lbl_803E9360 + 0x30) = lbl_803E9360_ptmfD0;
-    *(PtmfConst *)((u8 *)lbl_803E9360 + 0x44) = lbl_803E9360_ptmfDC;
-    *(Pmf *)((u8 *)lbl_803E9360 + 0x58) = lbl_803C9750;
+    lbl_803E9360.e[0].fn.p = lbl_803E9360_ptmfB8.p;
+    lbl_803E9360.e[1].fn.p = lbl_803E9360_ptmfC4.p;
+    lbl_803E9360.e[2].fn.p = lbl_803E9360_ptmfD0.p;
+    lbl_803E9360.e[3].fn.p = lbl_803E9360_ptmfDC.p;
+    lbl_803E9360.e[4].fn.p = lbl_803C9750;
 }
 
 #pragma force_active on

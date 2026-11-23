@@ -145,6 +145,30 @@ typedef struct Obj803DCDA0 {
     s32 f7C;
 } Obj803DCDA0;
 
+typedef struct Str803DCA78 {
+    /* 0x000 */ char s0[0xB]; /* "def+/MOVIE" */
+    /* 0x00B */ char sB[0x5]; /* "def+" */
+    /* 0x010 */ char s10[0x11]; /* "/DISK1/SOUND/BGM" */
+    /* 0x021 */ char s21[0x1F]; /* "[SYS]ADX WORK SIZE CALC:0x%08x" */
+    /* 0x040 */ char s40[0x2A]; /* "[SYS][ERR]ADXBGM Work Size Error(0x%08x)." */
+    /* 0x06A */ char s6A[0x22]; /* "[SYS]ADXBGM Work Size OK(0x%08x)." */
+    /* 0x08C */ char s8C[0x29]; /* "[SYS][ERR]Voice Work Size Error(0x%08x)." */
+    /* 0x0B5 */ char sB5[0x21]; /* "[SYS]Voice Work Size OK(0x%08x)." */
+    /* 0x0D6 */ char sD6[0xD]; /* "def+SOUND/SE" */
+    /* 0x0E3 */ char sE3[0xB]; /* "s0s_01.sdb" */
+    /* 0x0EE */ char sEE[0x16]; /* "Runtime Debug Enable\n" */
+    /* 0x104 */ char s104[0x17]; /* "Runtime Debug Disable\n" */
+    /* 0x11B */ char s11B[0x8]; /* "vl0.afs" */
+    /* 0x123 */ char s123[0xE]; /* "VOICE/vl0.afs" */
+    /* 0x131 */ char s131[0x8]; /* "vl1.afs" */
+    /* 0x139 */ char s139[0xE]; /* "VOICE/vl1.afs" */
+    /* 0x147 */ u8 pad147[0x1];
+} Str803DCA78;
+typedef struct Str803DCD60 {
+    /* 0x000 */ char s0[0x17]; /* "%s0x%08x-0x%08x,0x%08x" */
+    /* 0x017 */ char s17[0x23]; /* "[Sys][Err]Memory Mapping ID Error." */
+    /* 0x03A */ u8 pad3A[0x6];
+} Str803DCD60;
 extern "C" {
 void fn_8000A33C(s32, s32);
 
@@ -191,23 +215,24 @@ void *lbl_803DCA40[14] = {
     fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
     fn_803ABC88, fn_800074F8
 };
-char lbl_803DCA78[0x148] =
-    "def+/MOVIE\0"
-    "def+\0"
-    "/DISK1/SOUND/BGM\0"
-    "[SYS]ADX WORK SIZE CALC:0x%08x\0"
-    "[SYS][ERR]ADXBGM Work Size Error(0x%08x).\0"
-    "[SYS]ADXBGM Work Size OK(0x%08x).\0"
-    "[SYS][ERR]Voice Work Size Error(0x%08x).\0"
-    "[SYS]Voice Work Size OK(0x%08x).\0"
-    "def+SOUND/SE\0"
-    "s0s_01.sdb\0"
-    "Runtime Debug Enable\n\0"
-    "Runtime Debug Disable\n\0"
-    "vl0.afs\0"
-    "VOICE/vl0.afs\0"
-    "vl1.afs\0"
-    "VOICE/vl1.afs";
+Str803DCA78 lbl_803DCA78 = {
+    "def+/MOVIE",
+    "def+",
+    "/DISK1/SOUND/BGM",
+    "[SYS]ADX WORK SIZE CALC:0x%08x",
+    "[SYS][ERR]ADXBGM Work Size Error(0x%08x).",
+    "[SYS]ADXBGM Work Size OK(0x%08x).",
+    "[SYS][ERR]Voice Work Size Error(0x%08x).",
+    "[SYS]Voice Work Size OK(0x%08x).",
+    "def+SOUND/SE",
+    "s0s_01.sdb",
+    "Runtime Debug Enable\n",
+    "Runtime Debug Disable\n",
+    "vl0.afs",
+    "VOICE/vl0.afs",
+    "vl1.afs",
+    "VOICE/vl1.afs"
+};
 
 /* unit-local structs (m2 fork A) */
 #define N_fn_80009DE0_arg0_MEMBERS \
@@ -235,15 +260,15 @@ arg0->f44=fn_80381540();
 arg0->f48=0;
 self->f0=0x43535953;
 self->f4=(self->f4|0x80000000)&0xDFFFFFFF;
-if(fn_8000D5C4()==1) fn_80011D28(fn_8000D598(),lbl_803DCA78);
-else fn_80011D28(fn_8000D598(),lbl_803DCA78+0xB);
-if(fn_8000D5C4()==1) fn_80011DCC(fn_8000D58C(),lbl_803DCA78+0x10);
-else fn_80011DCC(fn_8000D58C(),lbl_803DCA78+0xB);
-fn_8000ECA8(lbl_803DCA78+0x21,0x341E4);
-if((u32)fn_8000F60C(12)<0x341E4) fn_8000ECA8(lbl_803DCA78+0x40,fn_8000F60C(12));
-else fn_8000ECA8(lbl_803DCA78+0x6A,fn_8000F60C(12));
-if((u32)fn_8000F60C(13)<0x341E4) fn_8000ECA8(lbl_803DCA78+0x8C,fn_8000F60C(13));
-else fn_8000ECA8(lbl_803DCA78+0xB5,fn_8000F60C(13));
+if(fn_8000D5C4()==1) fn_80011D28(fn_8000D598(),lbl_803DCA78.s0);
+else fn_80011D28(fn_8000D598(),lbl_803DCA78.sB);
+if(fn_8000D5C4()==1) fn_80011DCC(fn_8000D58C(),lbl_803DCA78.s10);
+else fn_80011DCC(fn_8000D58C(),lbl_803DCA78.sB);
+fn_8000ECA8(lbl_803DCA78.s21,0x341E4);
+if((u32)fn_8000F60C(12)<0x341E4) fn_8000ECA8(lbl_803DCA78.s40,fn_8000F60C(12));
+else fn_8000ECA8(lbl_803DCA78.s6A,fn_8000F60C(12));
+if((u32)fn_8000F60C(13)<0x341E4) fn_8000ECA8(lbl_803DCA78.s8C,fn_8000F60C(13));
+else fn_8000ECA8(lbl_803DCA78.sB5,fn_8000F60C(13));
 fn_8000A33C((s32)arg0,0);
 return arg0;
 }
@@ -290,7 +315,7 @@ void fn_8000A034(Obj803DCA40 *arg0) {
     case 1:
         p = (Obj803DFE00V *)fn_8001787C(0x68);
         if (p != NULL) {
-            p = (Obj803DFE00V *)fn_8000D224(p, arg0, lbl_803DCA78 + 0xD6, lbl_803DCA78 + 0xE3);
+            p = (Obj803DFE00V *)fn_8000D224(p, arg0, lbl_803DCA78.sD6, lbl_803DCA78.sE3);
         }
         arg0->f48 = p;
         arg0->f34 = 2;
@@ -346,8 +371,8 @@ void fn_8039F0F0(f32,f32,const char *,...);
 if(arg0->f34==3) {
 if(arg0->f40!=0 && arg0->f38>0) {
 fn_80360E3C(); fn_80360E18(12);
-if(fn_8000F1B8()) fn_8039F0F0(50.0f,70.0f,lbl_803DCA78+0xEE);
-else fn_8039F0F0(50.0f,70.0f,lbl_803DCA78+0x104);
+if(fn_8000F1B8()) fn_8039F0F0(50.0f,70.0f,lbl_803DCA78.sEE);
+else fn_8039F0F0(50.0f,70.0f,lbl_803DCA78.s104);
 fn_80360EA0();
 if(arg0->f38==1) arg0->f40=0;
 }
@@ -374,18 +399,18 @@ void fn_8000A33C(s32 arg0, s32 arg1) {
     args[2] = 0;
     if (arg1 == 0) {
         if (fn_8000D5CC() == 2U) {
-            fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x11B, args);
+            fn_80011C08(lbl_803DCA78.sB, lbl_803DCA78.s11B, args);
         } else {
-            fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x123, args);
+            fn_80011C08(lbl_803DCA78.sB, lbl_803DCA78.s123, args);
         }
         fn_8000A770(3);
         fn_80011C54();
         return;
     }
     if (fn_8000D5CC() == 2U) {
-        fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x131, args);
+        fn_80011C08(lbl_803DCA78.sB, lbl_803DCA78.s131, args);
     } else {
-        fn_80011C08(lbl_803DCA78 + 0xB, lbl_803DCA78 + 0x139, args);
+        fn_80011C08(lbl_803DCA78.sB, lbl_803DCA78.s139, args);
     }
     fn_8000A770(4);
     fn_80011C54();
@@ -481,9 +506,10 @@ char *lbl_803DCD3C[9] = {
     lbl_803DCC88, lbl_803DCCAC, lbl_803DCCD0, lbl_803DCCF4,
     lbl_803DCD18
 };
-char lbl_803DCD60[0x40] =
-    "%s0x%08x-0x%08x,0x%08x\0"
-    "[Sys][Err]Memory Mapping ID Error.";
+Str803DCD60 lbl_803DCD60 = {
+    "%s0x%08x-0x%08x,0x%08x",
+    "[Sys][Err]Memory Mapping ID Error."
+};
 
 void fn_8000A5D0(void) {
     s32 fn_8000A718(u32);
@@ -511,7 +537,7 @@ void fn_8000A5D0(void) {
         off += lbl_8043A180[i * 2 + 1];
     }
     for (i = 0; i < 9; i++) {
-        fn_8000ECA8(lbl_803DCD60, lbl_803DCD3C[i], fn_8000A770(i),
+        fn_8000ECA8(lbl_803DCD60.s0, lbl_803DCD3C[i], fn_8000A770(i),
                     fn_8000A770(i) + fn_8000A718(i) - 1, fn_8000A718(i));
     }
 }
@@ -522,7 +548,7 @@ s32 fn_8000A718(u32 arg0) {
     u32 idx;
 
     if (arg0 >= 9U) {
-        fn_8000ED4C(lbl_803DCD60 + 0x17);
+        fn_8000ED4C(lbl_803DCD60.s17);
         return 0;
     }
     idx = arg0 * 2 + 1;
@@ -534,7 +560,7 @@ s32 fn_8000A770(u32 arg0) {
     extern s32 lbl_8043A180[];
 
     if (arg0 >= 9U) {
-        fn_8000ED4C(lbl_803DCD60 + 0x17);
+        fn_8000ED4C(lbl_803DCD60.s17);
         return 0;
     }
     return lbl_8043A180[arg0 * 2];

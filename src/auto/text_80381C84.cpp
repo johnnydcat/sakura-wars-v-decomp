@@ -62,7 +62,9 @@ typedef struct T_fn_80382D68_p T_fn_80382D68_p;
     u8 p0[0x58]; \
     u64 f58; \
     u8 p60[0x24]; \
-    void *f84;
+    void *f84; \
+    u8 p88[0x4]; \
+    u8 f8C[0x3C];  /* sub-object (fn_80381E04) */
 struct T_lbl_80570AAC { T_lbl_80570AAC_MEMBERS };
 typedef struct T_fn_803825F4_arg1 {
     u8 p0[0xB0];
@@ -289,18 +291,18 @@ void *fn_80381E54(Obj803DF4E0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80381EBC(void *arg0) {
-    ((Stream *) ((u8 *) arg0 + 0x1C))->open(-1);
+void fn_80381EBC(Obj80439760 *arg0) {
+    ((Stream *)arg0->f1C)->open(-1);
 }
-void fn_80381ED4(void *arg0) {
-    ((Stream *) ((u8 *) arg0 + 0x1C))->close();
+void fn_80381ED4(Obj80439760 *arg0) {
+    ((Stream *)arg0->f1C)->close();
 }
-void fn_80381EE8(void *arg0, s32 arg1) {
-    ((Stream *) ((u8 *) arg0 + 0x1C))->open(arg1);
+void fn_80381EE8(Obj80439760 *arg0, s32 arg1) {
+    ((Stream *)arg0->f1C)->open(arg1);
 }
 
-void fn_80381EFC(void *arg0) {
-    ((Stream *) ((u8 *) arg0 + 0x1C))->close();
+void fn_80381EFC(Obj80439760 *arg0) {
+    ((Stream *)arg0->f1C)->close();
 }
 
 StreamRef *fn_80381F10(StreamRef *arg0, Stream *arg1, s32 arg2) {
@@ -493,7 +495,7 @@ void fn_8038239C(V_fn_80382880_arg0 *arg0) {
 M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
 void fn_803823E0(Obj8043978C *arg0, s32 arg1) {
 extern s32 lbl_80570AA8;
-extern s32 lbl_80570AAC;
+extern T_lbl_80570AAC *lbl_80570AAC;
 StreamRef guard;
 u64 id;
 T_lbl_80570AAC *mgr;
@@ -544,19 +546,19 @@ typedef struct V_fn_8038256C_arg1 {
 void fn_8038256C(s32 arg0, V_fn_8038256C_arg1 *arg1) {
     M2C_UNK fn_80382048(struct StreamRef *, s32);
     extern s32 lbl_80570AA8;
-    extern s32 lbl_80570AAC;
+    extern T_lbl_80570AAC *lbl_80570AAC;
     struct StreamRef sp8;
     T_lbl_80570AAC *temp_r31;
 
     if (lbl_80570AA8 != 0) {
-        T_lbl_80570AAC *temp_r3 = (T_lbl_80570AAC *)lbl_80570AAC;
+        T_lbl_80570AAC *temp_r3 = lbl_80570AAC;
 
         if (arg1 != NULL) {
             arg1->fB0 = ((s32)temp_r3->f84);
             temp_r3->f84 = arg1;
         }
     } else {
-        temp_r31 = (T_lbl_80570AAC *)lbl_80570AAC;
+        temp_r31 = lbl_80570AAC;
         fn_80381FAC(&sp8, (struct Stream *)temp_r31);
         if (arg1 != NULL) {
             arg1->fB0 = ((s32)temp_r31->f84);
@@ -568,11 +570,7 @@ void fn_8038256C(s32 arg0, V_fn_8038256C_arg1 *arg1) {
 
 void fn_803825F4(s32 arg0, T_fn_803825F4_arg1 *arg1) {
     extern s32 lbl_80570AA8;
-    extern s32 lbl_80570AAC;
-    struct NodeB0 {
-        u8 pad[0xB0];
-        void *next;
-    };
+    extern T_lbl_80570AAC *lbl_80570AAC;
     struct StreamRef sp8;
     T_lbl_80570AAC *temp_r31;
     T_fn_803825F4_arg1 *node;
@@ -597,11 +595,11 @@ void fn_803825F4(s32 arg0, T_fn_803825F4_arg1 *arg1) {
                 } else {
                     base->f84 = arg1->fB0;
                 }
-                ((struct NodeB0 *)arg1)->next = NULL;
+                arg1->fB0 = 0;
             }
         }
     } else {
-        temp_r31 = (T_lbl_80570AAC *)lbl_80570AAC;
+        temp_r31 = lbl_80570AAC;
         fn_80381FAC(&sp8, (struct Stream *)temp_r31);
         prev = 0;
         node = (T_fn_803825F4_arg1 *)(temp_r31->f84);
@@ -619,7 +617,7 @@ void fn_803825F4(s32 arg0, T_fn_803825F4_arg1 *arg1) {
                 } else {
                     temp_r31->f84 = arg1->fB0;
                 }
-                ((struct NodeB0 *)arg1)->next = NULL;
+                arg1->fB0 = 0;
             }
         }
         fn_80382048(&sp8, -1);
@@ -627,14 +625,14 @@ void fn_803825F4(s32 arg0, T_fn_803825F4_arg1 *arg1) {
 }
 
 void fn_80382704(V_fn_80382880_arg0 *arg0) {
-    extern s32 lbl_80570AAC;
+    extern T_lbl_80570AAC *lbl_80570AAC;
 
-    if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
+    if (((Stream *)lbl_80570AAC->f8C)->open(-1) != 0) {
         if (arg0->f68 & 8) {
             arg0->f68 &= ~8; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
             ((Stream *)arg0->f6C)->close();
         }
-        ((Stream *)(lbl_80570AAC + 0x8C))->close();
+        ((Stream *)lbl_80570AAC->f8C)->close();
     }
 }
 
@@ -724,7 +722,7 @@ void fn_80382968(void) {
 }
 
 void fn_8038296C(void) {
-    extern s32 lbl_80570AAC;
+    extern T_lbl_80570AAC *lbl_80570AAC;
     extern s32 lbl_80570AA8;
 
     lbl_80570AAC = 0;
@@ -736,7 +734,7 @@ void fn_8038296C(void) {
 
 extern void * lbl_80439724[];
 extern void * lbl_80439778[];
-extern s32 lbl_80570AAC;
+extern T_lbl_80570AAC *lbl_80570AAC;
 s32 fn_8038297C(const PadCopyPair *arg0) {
     Obj803DF4E0V *mgr;
     S8038297C_mgr *m;
@@ -760,7 +758,7 @@ s32 fn_8038297C(const PadCopyPair *arg0) {
                 m->f84 = 0;
             }
         }
-        lbl_80570AAC = (s32)mgr;
+        lbl_80570AAC = (T_lbl_80570AAC *)mgr;
         if (mgr == NULL) {
             return 0;
         }
@@ -797,28 +795,28 @@ void *fn_80382AAC(Obj803DF4E0 *arg0, s32 arg1) {
 
 #pragma push
 s32 fn_80382B34(void) {
-    extern s32 lbl_80570AAC;
+    extern T_lbl_80570AAC *lbl_80570AAC;
     V_fn_80382880_arg0 *n;
-    StreamOwner *m;
+    T_lbl_80570AAC *m;
 
-    if ((StreamOwner *)lbl_80570AAC != NULL) {
+    if (lbl_80570AAC != NULL) {
         ((StreamOwner *)lbl_80570AAC)->open(-1);
         fn_80382554(1);
-        for (n = (V_fn_80382880_arg0 *)(((T_lbl_80570AAC *)lbl_80570AAC)->f84); n != NULL; n = n->fB0) {
+        for (n = (V_fn_80382880_arg0 *)lbl_80570AAC->f84; n != NULL; n = n->fB0) {
             fn_8038255C((Obj8043978C *)n);
         }
-        for (n = (V_fn_80382880_arg0 *)(((T_lbl_80570AAC *)lbl_80570AAC)->f84); n != NULL; n = n->fB0) {
+        for (n = (V_fn_80382880_arg0 *)lbl_80570AAC->f84; n != NULL; n = n->fB0) {
             if (fn_803827B0(n) == 0) {
                 fn_80382880(n);
             }
         }
-        m = (StreamOwner *)lbl_80570AAC;
-        for (n = (V_fn_80382880_arg0 *)(((T_lbl_80570AAC *)m)->f84); n != NULL; n = (V_fn_80382880_arg0 *)(((T_lbl_80570AAC *)m)->f84)) {
+        m = lbl_80570AAC;
+        for (n = (V_fn_80382880_arg0 *)(m->f84); n != NULL; n = (V_fn_80382880_arg0 *)(m->f84)) {
             fn_80382800((s32)n, -1);
-            m = (StreamOwner *)lbl_80570AAC;
+            m = lbl_80570AAC;
         }
-        m->close();
-        if ((StreamOwner *)lbl_80570AAC != NULL) {
+        ((StreamOwner *)m)->close();
+        if (lbl_80570AAC != NULL) {
             ((StreamOwner *)lbl_80570AAC)->destroy(1);
         }
         lbl_80570AAC = 0;
@@ -1072,7 +1070,7 @@ void *lbl_804397C8[220] = {
 
 #pragma force_active on
 s32 lbl_80570AA8 = 0;  /* 0x80570AA8 */
-s32 lbl_80570AAC = 0;  /* 0x80570AAC */
+T_lbl_80570AAC *lbl_80570AAC = 0;  /* 0x80570AAC */
 s32 lbl_80570AB0 = 0;  /* 0x80570AB0 */
 s32 lbl_80570AB4 = 0;  /* 0x80570AB4 */
 void (*lbl_80570AB8)(s32, s32, void *) = 0;  /* 0x80570AB8 */

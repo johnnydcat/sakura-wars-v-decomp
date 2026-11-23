@@ -3,6 +3,39 @@
 #include "cls/S80019320.h"
 #include "cls/Obj80439418.h"
 
+typedef struct Str803B7618 {
+    /* 0x000 */ char s0[0xF]; /* "homebutton.cpp" */
+    /* 0x00F */ char sF[0x25]; /* "VIGetTvFormat()t: invalid TV format\n" */
+    /* 0x034 */ char s34[0x14]; /* "def+hbm/HomeButton2" */
+    /* 0x048 */ char s48[0x1A]; /* "[HBM]Read: IzFile error1\n" */
+    /* 0x062 */ char s62[0x1A]; /* "[HBM]Read: IzFile error2\n" */
+    /* 0x07C */ char s7C[0x17]; /* "[HBM]Read: size error\n" */
+    /* 0x093 */ char s93[0x17]; /* "[HBM]Read: read error\n" */
+    /* 0x0AA */ char sAA[0xC]; /* "homeBtn.arc" */
+    /* 0x0B6 */ char sB6[0x10]; /* "homeBtn_ENG.arc" */
+    /* 0x0C6 */ char sC6[0x10]; /* "homeBtn_GER.arc" */
+    /* 0x0D6 */ char sD6[0x10]; /* "homeBtn_FRA.arc" */
+    /* 0x0E6 */ char sE6[0x10]; /* "homeBtn_SPA.arc" */
+    /* 0x0F6 */ char sF6[0x10]; /* "homeBtn_ITA.arc" */
+    /* 0x106 */ char s106[0x10]; /* "homeBtn_NED.arc" */
+    /* 0x116 */ char s116[0x10]; /* "homeBtn_CHN.arc" */
+    /* 0x126 */ char s126[0x10]; /* "homeBtn_KOR.arc" */
+    /* 0x136 */ char s136[0xE]; /* "SpeakerSe.arc" */
+    /* 0x144 */ char s144[0x9]; /* "home.csv" */
+    /* 0x14D */ char s14D[0xB]; /* "config.txt" */
+    /* 0x158 */ char s158[0x11]; /* "HomeButtonSe.arc" */
+    /* 0x169 */ char s169[0x10]; /* "homeBtnIcon.tpl" */
+    /* 0x179 */ char s179[0xF]; /* "Select Btn:%d\n" */
+    /* 0x188 */ char s188[0xF]; /* "Reassigned:%d\n" */
+    /* 0x197 */ char s197[0x14]; /* "Return to WiiMenu.\n" */
+    /* 0x1AB */ char s1AB[0x8]; /* "Reset.\n" */
+    /* 0x1B3 */ char s1B3[0x15]; /* "[HBM]unknown error.\n" */
+} Str803B7618;
+typedef struct Str803B75C0 {
+    /* 0x000 */ char s0[0x2A]; /* "[Gnk] VSync callback library initialized." */
+    /* 0x02A */ char s2A[0x27]; /* "[Gnk] VSync callback library released." */
+    /* 0x051 */ u8 pad51[0x7];
+} Str803B75C0;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S80017D64: first parameter of fn_80017D64, fn_80017DB8, fn_800180E4, fn_800182E4, fn_8001895C, fn_800189D0 ... */
@@ -143,7 +176,7 @@ void fn_80017BB8(void) {
     M2C_UNK fn_8000ECA8(const void *, ...);
     s32 fn_8037047C(void (*)(void));
     void fn_80017C44(void);
-    extern const u8 lbl_803B75C0[];
+    extern const Str803B75C0 lbl_803B75C0;
     extern s32 lbl_8056FD60;
     extern s32 lbl_8056FD64;
     extern s32 lbl_8056FD68;
@@ -153,17 +186,17 @@ void fn_80017BB8(void) {
     lbl_8056FD68 = 0;
     lbl_8056FD6C = 0;
     lbl_8056FD60 = fn_8037047C(fn_80017C44);
-    fn_8000ECA8(lbl_803B75C0);
+    fn_8000ECA8(lbl_803B75C0.s0);
 }
 
 void fn_80017C04(void) {
     M2C_UNK fn_8000ECA8(const void *, ...);
     M2C_UNK fn_803704CC(s32);
-    extern const u8 lbl_803B75C0[];
+    extern const Str803B75C0 lbl_803B75C0;
     extern s32 lbl_8056FD60;
 
     fn_803704CC(lbl_8056FD60);
-    fn_8000ECA8(lbl_803B75C0 + 0x2A);
+    fn_8000ECA8(lbl_803B75C0.s2A);
 }
 
 s32 fn_80017C3C(void) {
@@ -184,7 +217,7 @@ void fn_80017C44(void) {
 void *fn_80017C60(S80019320 *arg0) {
  void OSPanic(void*,s32,void*,...);
  u32 VIGetTvFormat(void);
- extern u8 lbl_803B7618[];
+ extern Str803B7618 lbl_803B7618;
  
  u32 format;
  arg0->f2F64=0;
@@ -210,7 +243,7 @@ arg0->f2F90=0;
  case 0:arg0->f2F88=0;break;
  case 1:arg0->f2F88=1;break;
  case 5:arg0->f2F88=0;break;
- default:OSPanic(lbl_803B7618,0x8F,lbl_803B7618+0xF);break;
+ default:OSPanic(lbl_803B7618.s0,0x8F,lbl_803B7618.sF);break;
  }
  arg0->f2FB4=0.0f;
 arg0->f2FB8=0.0f;
@@ -257,7 +290,7 @@ void fn_80017DB8(S80017D64 *arg0) {
  M2C_UNK HBMCreate(void*);
  void fn_80018AD0(S80017D64 *);
  void OSReport(const char *,...);
- extern u8 lbl_803B7618[];
+ extern Str803B7618 lbl_803B7618;
  char sp8[0x40];
  Obj80439418 *obj;
  S80017DB8_p *p;
@@ -267,20 +300,20 @@ void fn_80017DB8(S80017D64 *arg0) {
  case 0:
   fn_800180E4(arg0,sp8,arg0->f2F94);
   obj=(Obj80439418 *)(void*)fn_8000D760(0x10);
-  if(obj) obj=(Obj80439418 *)fn_8037A0D0(obj,(char*)lbl_803B7618+0x34,(s32)sp8,0);
+  if(obj) obj=(Obj80439418 *)fn_8037A0D0(obj,lbl_803B7618.s34,(s32)sp8,0);
   arg0->f2F9C=obj;
-  if(fn_8037A394(arg0->f2F9C)) {OSReport((char*)lbl_803B7618+0x48);arg0->f2F98=8;return;}
+  if(fn_8037A394(arg0->f2F9C)) {OSReport(lbl_803B7618.s48);arg0->f2F98=8;return;}
   fn_8037A3D8(arg0->f2F9C);
   arg0->f2F98=1;
  case 1:
-  if(fn_8037A394(arg0->f2F9C)) {OSReport((char*)lbl_803B7618+0x62);arg0->f2F98=8;return;}
+  if(fn_8037A394(arg0->f2F9C)) {OSReport(lbl_803B7618.s62);arg0->f2F98=8;return;}
   obj=arg0->f2F9C;
   p=(S80017DB8_p *)obj->f0;
   busy=p?p->f4&0x80000000:0;
   if(!busy) {
    value=fn_8037A468(obj);
    arg0->f2FA0=value;
-   if(!value) {OSReport((char*)lbl_803B7618+0x7c);arg0->f2F98=8;return;}
+   if(!value) {OSReport(lbl_803B7618.s7C);arg0->f2F98=8;return;}
    arg0->f2F98=2;
  case 2:
    value=fn_80010E2C(arg0->f2FA0,0);
@@ -289,7 +322,7 @@ void fn_80017DB8(S80017D64 *arg0) {
     fn_8037A3FC(arg0->f2F9C,value,0,0);
     arg0->f2F98=3;
  case 3:
-    if(fn_8037A394(arg0->f2F9C)) {OSReport((char*)lbl_803B7618+0x93);arg0->f2F98=8;return;}
+    if(fn_8037A394(arg0->f2F9C)) {OSReport(lbl_803B7618.s93);arg0->f2F98=8;return;}
     obj=arg0->f2F9C;
     p=(S80017DB8_p *)obj->f0;
     busy=p?p->f4&0x80000000:0;
@@ -334,29 +367,29 @@ void fn_800180E4(S80017D64 *arg0,char *arg1,s32 arg2);
 void fn_800180E4(S80017D64 *arg0,char *arg1,s32 arg2) {
 char *strcpy(char *,const char *);
 s8 SCGetLanguage();
-extern u8 lbl_803B7618[];
+extern Str803B7618 lbl_803B7618;
 switch(arg2) {
 case 0: {
 u32 language=(u8)SCGetLanguage();
 arg0->f1C=language;
 switch(language) {
-case 0: strcpy(arg1,(char *)lbl_803B7618+170);break;
-case 1: strcpy(arg1,(char *)lbl_803B7618+182);break;
-case 2: strcpy(arg1,(char *)lbl_803B7618+198);break;
-case 3: strcpy(arg1,(char *)lbl_803B7618+214);break;
-case 4: strcpy(arg1,(char *)lbl_803B7618+230);break;
-case 5: strcpy(arg1,(char *)lbl_803B7618+246);break;
-case 6: strcpy(arg1,(char *)lbl_803B7618+262);break;
-case 7: strcpy(arg1,(char *)lbl_803B7618+278);break;
-case 9: strcpy(arg1,(char *)lbl_803B7618+294);break;
-default:arg0->f1C=0;strcpy(arg1,(char *)lbl_803B7618+0xAA);break;
+case 0: strcpy(arg1,lbl_803B7618.sAA);break;
+case 1: strcpy(arg1,lbl_803B7618.sB6);break;
+case 2: strcpy(arg1,lbl_803B7618.sC6);break;
+case 3: strcpy(arg1,lbl_803B7618.sD6);break;
+case 4: strcpy(arg1,lbl_803B7618.sE6);break;
+case 5: strcpy(arg1,lbl_803B7618.sF6);break;
+case 6: strcpy(arg1,lbl_803B7618.s106);break;
+case 7: strcpy(arg1,lbl_803B7618.s116);break;
+case 9: strcpy(arg1,lbl_803B7618.s126);break;
+default:arg0->f1C=0;strcpy(arg1,lbl_803B7618.sAA);break;
 }
 } break;
-case 1: strcpy(arg1,(char *)lbl_803B7618+310); break;
-case 2: strcpy(arg1,(char *)lbl_803B7618+324); break;
-case 3: strcpy(arg1,(char *)lbl_803B7618+333); break;
-case 4: strcpy(arg1,(char *)lbl_803B7618+344); break;
-case 5: strcpy(arg1,(char *)lbl_803B7618+361); break;
+case 1: strcpy(arg1,lbl_803B7618.s136); break;
+case 2: strcpy(arg1,lbl_803B7618.s144); break;
+case 3: strcpy(arg1,lbl_803B7618.s14D); break;
+case 4: strcpy(arg1,lbl_803B7618.s158); break;
+case 5: strcpy(arg1,lbl_803B7618.s169); break;
 }
 }
 
@@ -367,7 +400,7 @@ typedef struct V_fn_800182E4_lbl_8043B948_0 {
     u32 f50;
 } V_fn_800182E4_lbl_8043B948_0;
 void fn_800182E4(S80017D64 *arg0) {
-    extern void *lbl_8043B948[4]; extern u8 lbl_803B7618[]; extern s32 lbl_8043B210[24];
+    extern void *lbl_8043B948[4]; extern Str803B7618 lbl_803B7618; extern s32 lbl_8043B210[24];
     extern s32 lbl_8056FCD8;
     extern s32 lbl_8056FCE0;
     
@@ -462,8 +495,8 @@ void fn_800182E4(S80017D64 *arg0) {
                 HBMUpdateSound();
                 fn_80018B60(arg0);
                 if (HBMCalc(&arg0->f40) >= 0) {
-                    OSReport((char*)lbl_803B7618 + 0x179, HBMGetSelectBtnNum());
-                    OSReport((char*)lbl_803B7618 + 0x188, HBMIsReassignedControllers());
+                    OSReport(lbl_803B7618.s179, HBMGetSelectBtnNum());
+                    OSReport(lbl_803B7618.s188, HBMIsReassignedControllers());
                     temp_r3_2 = HBMGetSelectBtnNum();
                     switch (temp_r3_2) {            /* switch 2; irregular */
                     case 0:                         /* switch 2 */
@@ -500,11 +533,11 @@ void fn_800182E4(S80017D64 *arg0) {
                         arg0->f2F6C = 0;
                         return;
                     case 1:                         /* switch 2 */
-                        OSReport((char*)lbl_803B7618 + 0x197);
+                        OSReport(lbl_803B7618.s197);
                         lbl_8056FCE0 = 1;
                         goto block_43;
                     case 2:                         /* switch 2 */
-                        OSReport((char*)lbl_803B7618 + 0x1AB);
+                        OSReport(lbl_803B7618.s1AB);
                         lbl_8056FCD8 = 1;
                         goto block_43;
                     default:                        /* switch 2 */
@@ -570,7 +603,7 @@ block_43:
             arg0->f2F80 = (s8) (255.9f * (temp_f2_3 / 15.0f));
             return;
         default:                                    /* switch 3 */
-            OSReport((char*)lbl_803B7618 + 0x1B3);
+            OSReport(lbl_803B7618.s1B3);
             break;
         }
     }
@@ -993,35 +1026,37 @@ s32 lbl_8056FD64 = 0;
 s32 lbl_8056FD68 = 0;
 s32 lbl_8056FD6C = 0;
 
-extern const u8 lbl_803B75C0[88] = 
-    "[Gnk] VSync callback library initialized.\0"
-    "[Gnk] VSync callback library released.\0\0\0\0\0\0\0";
-__declspec(section ".rodata") u8 lbl_803B7618[456] = 
-    "homebutton.cpp\0"
-    "VIGetTvFormat()t: invalid TV format\n\0"
-    "def+hbm/HomeButton2\0"
-    "[HBM]Read: IzFile error1\n\0"
-    "[HBM]Read: IzFile error2\n\0"
-    "[HBM]Read: size error\n\0"
-    "[HBM]Read: read error\n\0"
-    "homeBtn.arc\0"
-    "homeBtn_ENG.arc\0"
-    "homeBtn_GER.arc\0"
-    "homeBtn_FRA.arc\0"
-    "homeBtn_SPA.arc\0"
-    "homeBtn_ITA.arc\0"
-    "homeBtn_NED.arc\0"
-    "homeBtn_CHN.arc\0"
-    "homeBtn_KOR.arc\0"
-    "SpeakerSe.arc\0"
-    "home.csv\0"
-    "config.txt\0"
-    "HomeButtonSe.arc\0"
-    "homeBtnIcon.tpl\0"
-    "Select Btn:%d\n\0"
-    "Reassigned:%d\n\0"
-    "Return to WiiMenu.\n\0"
-    "Reset.\n\0"
-    "[HBM]unknown error.\n";
+extern const Str803B75C0 lbl_803B75C0 = {
+    "[Gnk] VSync callback library initialized.",
+    "[Gnk] VSync callback library released."
+};
+__declspec(section ".rodata") Str803B7618 lbl_803B7618 = {
+    "homebutton.cpp",
+    "VIGetTvFormat()t: invalid TV format\n",
+    "def+hbm/HomeButton2",
+    "[HBM]Read: IzFile error1\n",
+    "[HBM]Read: IzFile error2\n",
+    "[HBM]Read: size error\n",
+    "[HBM]Read: read error\n",
+    "homeBtn.arc",
+    "homeBtn_ENG.arc",
+    "homeBtn_GER.arc",
+    "homeBtn_FRA.arc",
+    "homeBtn_SPA.arc",
+    "homeBtn_ITA.arc",
+    "homeBtn_NED.arc",
+    "homeBtn_CHN.arc",
+    "homeBtn_KOR.arc",
+    "SpeakerSe.arc",
+    "home.csv",
+    "config.txt",
+    "HomeButtonSe.arc",
+    "homeBtnIcon.tpl",
+    "Select Btn:%d\n",
+    "Reassigned:%d\n",
+    "Return to WiiMenu.\n",
+    "Reset.\n",
+    "[HBM]unknown error.\n"
+};
 
 } /* extern "C" */

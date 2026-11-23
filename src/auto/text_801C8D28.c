@@ -476,7 +476,7 @@ T_lbl_8056FFBC_f60 *world; T_lbl_8056FFBC_f60 *sub; T_fn_801C92AC_hit *hit;
 struct V4 *chosen;
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 if(actor->f248<=actor->f258)chosen=(struct V4*)&actor->f244;else chosen=(struct V4*)&actor->f254;
-pos.x=chosen->x;mx=movement->x;pos.y=chosen->y;my=movement->y;pos.z=chosen->z;mz=movement->z;pos.w=chosen->w;mw=movement->w;((volatile Obj80406808 *)actor)->f3BC=mx;((volatile Obj80406808 *)actor)->f3C0=my;((volatile Obj80406808 *)actor)->f3C4=mz;((volatile Obj80406808 *)actor)->f3C8=mw;
+pos.x=chosen->x;mx=movement->x;pos.y=chosen->y;my=movement->y;pos.z=chosen->z;mz=movement->z;pos.w=chosen->w;mw=movement->w;((volatile Obj80406808 *)actor)->f3BC=mx;((volatile Obj80406808 *)actor)->f3C0=my;actor->f3C4=mz;((volatile Obj80406808 *)actor)->f3C8=mw;
 test=((s32(*)(void*))fn_801C113C)(actor)==0;
 if(test){
 fn_80174E00(&first,0);
@@ -531,7 +531,7 @@ if(hit){
 correction=V4_Scale((struct V4*)hit->f60,hit->f70);
 { x=actor->f3BC+correction.x;y=actor->f3C0+correction.y;z=actor->f3C4+correction.z;actor->f3BC=x;actor->f3C0=y;actor->f3C4=z; }
 }
-if(hit){zero=lbl_805738BC;one=lbl_805738C0;((volatile Obj80406808 *)actor)->f3C4=zero;((volatile Obj80406808 *)actor)->f3C0=zero;((volatile Obj80406808 *)actor)->f3BC=zero;((volatile Obj80406808 *)actor)->f3C8=one;}
+if(hit){zero=lbl_805738BC;one=lbl_805738C0;((volatile Obj80406808 *)actor)->f3C4=zero;((volatile Obj80406808 *)actor)->f3C0=zero;actor->f3BC=zero;((volatile Obj80406808 *)actor)->f3C8=one;}
 else{
 fn_801CAD48((s32)actor,(s32)&dest,(s32)actor+0x444,(s32)actor+0x434,(s32)actor+0x404);
 delta=V4_Sub((T_fn_801CB5FC_pointArg *)(&dest),&actor->fBC);V4_CopyFloats((struct V4*)&actor->f3BC,&delta);

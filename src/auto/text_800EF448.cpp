@@ -8,6 +8,11 @@
 #include "cls/Obj804013B8.h"
 #include "cpp/Obj80406E20.hpp"
 
+typedef struct Str803BC218 {
+    /* 0x000 */ char s0[0x27]; /* "[SLG][Think] Start Doukoku I Custom 1." */
+    /* 0x027 */ char s27[0x25]; /* "[SLG][Think] End Doukoku I Custom 1." */
+    /* 0x04C */ u8 pad4C[0x4];
+} Str803BC218;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelectionIsInactive_800EF448: first parameter of SelectionIsInactive */
@@ -128,7 +133,7 @@ struct T_fn_800F0230_arg0 { T_fn_800F0230_arg0_MEMBERS };
     s32 f454;
 struct T_fn_800F02F4_arg0 { T_fn_800F02F4_arg0_MEMBERS };
 extern const void *const lbl_803BC1E0[];
-extern const u8 lbl_803BC218[];
+extern const Str803BC218 lbl_803BC218;
 
 extern void *lbl_803F7A30[];
 extern void *lbl_803F7A8C[];
@@ -770,7 +775,7 @@ M2C_UNK fn_800F0104(Obj803F7A8C *arg0, void *arg1, s32 arg2) {
     arg0->f0 = 0x4349445A;
     arg0->f34 = 0;
     fn_800A6B60()->f18 |= 0x0EF08000;
-    fn_8000ECA8((void *)lbl_803BC218);
+    fn_8000ECA8((void *)lbl_803BC218.s0);
     return (M2C_UNK) arg0;
 }
 
@@ -789,7 +794,7 @@ void *fn_800F0188(Obj803F7A8C *arg0, s32 arg1) {
         fn_801B3A84(((s32)arg0->f2C), 0x4E20);
         temp_r3 = (T_fn_800F0188_temp_r3 *)fn_800A6B60();
         temp_r3->f18 &= 0xF10F7FFF;
-        fn_8000ECA8((char *)lbl_803BC218 + 0x27);
+        fn_8000ECA8((char *)lbl_803BC218.s27);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -986,12 +991,9 @@ extern const void *const lbl_803BC1E0[14] = {
     (void *)4, &fn_800EF548, (void *)5, &fn_800EF588,
     (void *)0xFFFFFFFF, 0
 };
-extern const u8 lbl_803BC218[80] = {
-    0x5B, 0x53, 0x4C, 0x47, 0x5D, 0x5B, 0x54, 0x68, 0x69, 0x6E, 0x6B, 0x5D, 0x20, 0x53, 0x74, 0x61,
-    0x72, 0x74, 0x20, 0x44, 0x6F, 0x75, 0x6B, 0x6F, 0x6B, 0x75, 0x20, 0x49, 0x20, 0x43, 0x75, 0x73,
-    0x74, 0x6F, 0x6D, 0x20, 0x31, 0x2E, 0, 0x5B, 0x53, 0x4C, 0x47, 0x5D, 0x5B, 0x54, 0x68, 0x69,
-    0x6E, 0x6B, 0x5D, 0x20, 0x45, 0x6E, 0x64, 0x20, 0x44, 0x6F, 0x75, 0x6B, 0x6F, 0x6B, 0x75, 0x20,
-    0x49, 0x20, 0x43, 0x75, 0x73, 0x74, 0x6F, 0x6D, 0x20, 0x31, 0x2E, 0, 0, 0, 0, 0
+extern const Str803BC218 lbl_803BC218 = {
+    "[SLG][Think] Start Doukoku I Custom 1.",
+    "[SLG][Think] End Doukoku I Custom 1."
 };
 
 } /* extern "C" */

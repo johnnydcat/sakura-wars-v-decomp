@@ -30,9 +30,14 @@ struct T_fn_80095EDC_obj { T_fn_80095EDC_obj_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern M2C_UNK lbl_803EAC80[];
+/* a pointer to member function as its three words {this offset, vtable slot (-1: not virtual), function} */
+typedef struct PtmfWords80095DDC { s32 unk0; s32 unk4; s32 unk8; } PtmfWords80095DDC;
+/* one command of the table: id, name, handler (filled in by the static initialiser fn_80096004) */
+typedef struct CmdEntry80095DDC { u32 id; unsigned char *name; PtmfWords80095DDC fn; } CmdEntry80095DDC;
+typedef struct PtmfConst80095DDC { PtmfWords80095DDC fn; u32 pad; } PtmfConst80095DDC;
+extern CmdEntry80095DDC lbl_803EAC80[2];
 extern M2C_UNK lbl_803EACA8[];
-extern void *lbl_803EACE8[];
+extern PtmfConst80095DDC lbl_803EACE8;
 
 void fn_80095DDC(void *arg0) {
     void fn_8009429C(void *, s32 *);
@@ -114,16 +119,10 @@ break;
 /* ---- text_80096004.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
 void fn_80096004(void) {
-    typedef struct {
-        s32 unk0;
-        s32 unk4;
-        s32 unk8;
-    } S3;
+    extern PtmfWords80095DDC lbl_803C9750;
 
-    extern S3 lbl_803C9750;
-
-    M2C_FIELD(lbl_803EAC80, S3 *, 8) = (*(S3 *)lbl_803EACE8);
-    M2C_FIELD(lbl_803EAC80, S3 *, 0x1C) = lbl_803C9750;
+    lbl_803EAC80[0].fn = lbl_803EACE8.fn;
+    lbl_803EAC80[1].fn = lbl_803C9750;
 }
 
 #pragma force_active on
@@ -146,10 +145,9 @@ void fn_803ABC80();
 void fn_803ABC88();
 extern unsigned char lbl_8056F488[];
 extern unsigned char lbl_8056F490[];
-M2C_UNK lbl_803EAC80[10] = {
-    0x01221000, (M2C_UNK)&lbl_8056F488, 0, 0,
-    0, 0, (M2C_UNK)&lbl_8056F490, 0,
-    0, 0
+CmdEntry80095DDC lbl_803EAC80[2] = {
+    { 0x01221000, lbl_8056F488 },
+    { 0, lbl_8056F490 }
 };
 M2C_UNK lbl_803EACA8[16] = {
     0, 0, (M2C_UNK)&fn_80095E84, (M2C_UNK)&fn_80093E54,
@@ -157,8 +155,8 @@ M2C_UNK lbl_803EACA8[16] = {
     (M2C_UNK)&fn_803ABC74, (M2C_UNK)&fn_803ABC78, (M2C_UNK)&fn_803ABC7C, (M2C_UNK)&fn_803ABC80,
     (M2C_UNK)&fn_803ABC88, (M2C_UNK)&fn_800074F8, (M2C_UNK)&fn_8006B61C, (M2C_UNK)&fn_80093DC0
 };
-void *lbl_803EACE8[4] = {
-    0, (void *)0xFFFFFFFF, &fn_80095EDC, 0
+PtmfConst80095DDC lbl_803EACE8 = {
+    { 0, 0xFFFFFFFF, (s32)&fn_80095EDC }, 0
 };
 
 #pragma explicit_zero_data on

@@ -6,6 +6,14 @@
 #include "cls/S80362C34.h"
 #include "cls/S80362BB0.h"
 
+typedef struct Str803B3E68 {
+    /* 0x000 */ char s0[0x26]; /* "[Gnk]Environment manager initialized." */
+    /* 0x026 */ char s26[0x2A]; /* "[Gnk][Err]Environment manager init error." */
+    /* 0x050 */ char s50[0x23]; /* "[Gnk]Environment manager released." */
+    /* 0x073 */ char s73[0x27]; /* "[Gnk][Err]Environment stack over flow." */
+    /* 0x09A */ char s9A[0x28]; /* "[Gnk][Err]Environment stack under flow." */
+    /* 0x0C2 */ u8 padC2[0x6];
+} Str803B3E68;
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
@@ -420,7 +428,7 @@ s32 fn_80010104(Obj803DFC40 *arg0, s32 *input, s32 arg2) {
  s32 fn_80010E2C(s32,s32);
  s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3);
  void fn_8001026C(Obj803DFC40 *);
- extern u8 lbl_803B3E68[];
+ extern Str803B3E68 lbl_803B3E68;
  s32 off;
  u32 i;
  arg0->f0=0;
@@ -436,11 +444,11 @@ s32 fn_80010104(Obj803DFC40 *arg0, s32 *input, s32 arg2) {
  if(!fn_8000FD50((Obj803DFC40 *)(((s32)arg0->f8)+off), input[0], input[1], input[2])) goto fail;
  }
  arg0->f0=(DelObj10 *)1;
- fn_8000ECA8(lbl_803B3E68);
+ fn_8000ECA8(lbl_803B3E68.s0);
  return (s32)arg0;
 fail:
  fn_8001026C(arg0);
- fn_8000ED4C(lbl_803B3E68+0x26);
+ fn_8000ED4C(lbl_803B3E68.s26);
  return (s32)arg0;
 }
 
@@ -448,11 +456,11 @@ M2C_UNK fn_80010204(Obj803DFC40 *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8000ECA8(const void *, ...);
     void fn_8001026C(Obj803DFC40 *);
-    extern u8 lbl_803B3E68[];
+    extern Str803B3E68 lbl_803B3E68;
 
     if (arg0 != 0) {
         fn_8001026C(arg0);
-        fn_8000ECA8(lbl_803B3E68 + 0x50);
+        fn_8000ECA8(lbl_803B3E68.s50);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -514,10 +522,10 @@ s32 fn_80010380(Obj803DFC40 *arg0) {
 }
 
 s32 fn_8001039C(S8001039C *arg0) {
-    extern u8 lbl_803B3E68[];
+    extern Str803B3E68 lbl_803B3E68;
 
     if (arg0->f10 >= 0x40) {
-        fn_8000ED4C(lbl_803B3E68 + 0x73);
+        fn_8000ED4C(lbl_803B3E68.s73);
     } else {
         arg0->fC[arg0->f10] = arg0->f14;
         arg0->f10 += 1;
@@ -528,10 +536,10 @@ s32 fn_8001039C(S8001039C *arg0) {
 
 s32 fn_80010404(S80010404 *arg0) {
     s32 fn_8001030C(Obj803DFC40 *, s32);
-    extern u8 lbl_803B3E68[];
+    extern Str803B3E68 lbl_803B3E68;
 
     if (arg0->f10 <= 0) {
-        fn_8000ED4C(lbl_803B3E68 + 0x9A);
+        fn_8000ED4C(lbl_803B3E68.s9A);
     } else {
         arg0->f10 -= 1;
         fn_8001030C((Obj803DFC40 *)arg0, arg0->fC[arg0->f10]);
@@ -660,12 +668,13 @@ extern void *lbl_803DFC40[14];
 s32 lbl_8056FC88 = 0;  /* the singleton the C wrappers forward to */
 
 extern const u32 lbl_803B3E58[4] = { 0, 0, 0x43480000, 0 };
-__declspec(section ".rodata") u8 lbl_803B3E68[200] = 
-    "[Gnk]Environment manager initialized.\0"
-    "[Gnk][Err]Environment manager init error.\0"
-    "[Gnk]Environment manager released.\0"
-    "[Gnk][Err]Environment stack over flow.\0"
-    "[Gnk][Err]Environment stack under flow.\0\0\0\0\0\0";
+__declspec(section ".rodata") Str803B3E68 lbl_803B3E68 = {
+    "[Gnk]Environment manager initialized.",
+    "[Gnk][Err]Environment manager init error.",
+    "[Gnk]Environment manager released.",
+    "[Gnk][Err]Environment stack over flow.",
+    "[Gnk][Err]Environment stack under flow."
+};
 extern const u8 lbl_803B3F30[272];
 
 } /* extern "C" */

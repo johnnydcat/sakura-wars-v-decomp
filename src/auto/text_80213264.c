@@ -80,12 +80,21 @@ typedef struct T_fn_802137F0_sys { u8 p0[0xBC]; union { struct T_fn_802137F0_own
     u32 f8;
 struct T_fn_80213CA4_data { T_fn_80213CA4_data_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_8040B3C0[];
+/* a pointer to member function as its three words {this offset, vtable slot (-1: not virtual), function} */
+typedef struct S3 {
+    u32 a;
+    u32 b;
+    u32 c;
+} S3;
+typedef struct PtmfConst80213264 { S3 fn; u32 pad; } PtmfConst80213264;
+/* one command of the table: id, name, handler (filled in by the static initialiser fn_80214264) */
+typedef struct CmdEntry80213264 { u32 id; const char *name; S3 fn; } CmdEntry80213264;
+extern CmdEntry80213264 lbl_8040B3C0[5];
 extern void *lbl_8040B458[];
-extern void *lbl_8040B4A4[];
-extern void *lbl_8040B4B0[];
-extern void *lbl_8040B4BC[];
-extern void *lbl_8040B4C8[];
+extern S3 lbl_8040B4A4;
+extern S3 lbl_8040B4B0;
+extern S3 lbl_8040B4BC;
+extern PtmfConst80213264 lbl_8040B4C8;
 typedef union SaveWord137F0 { u64 value; struct { u32 hi, lo; } words; } SaveWord137F0;
 #pragma readonly_strings on
 
@@ -101,7 +110,13 @@ extern void fn_803ABC78();
 extern void fn_803ABC7C();
 extern void fn_803ABC80();
 extern void fn_803ABC88();
-void *lbl_8040B3C0[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1000, (void *)"memsave", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100B1001, (void *)"load", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+CmdEntry80213264 lbl_8040B3C0[5] = {
+    { 0x00000001, "start" },
+    { 0x00000002, "stop" },
+    { 0x100B1000, "memsave" },
+    { 0x100B1001, "load" },
+    { 0x00000000, "" }
+};
 #pragma cplusplus on
 #include "cpp/Obj803DFE00.hpp"
 struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
@@ -118,16 +133,19 @@ static inline u32 swapSaveWord(u32 v) {
 #pragma cplusplus off
 
 /* .rodata 0x803C96B0: the file's strings (one string-table object, read by offset) */
-__declspec(section ".rodata") char lbl_803C96B0[0x78] =
-    "Fail Save to Memory" "\0"
-    "Suspend" "\0"
-    "\222\206\222f\203f\201[\203^\202\314\203o\201[\203W\203\207\203\223\202\252//\203X\203N\203\212\203v\203g\202\306\210\352\222v\202\265\202\334\202\271\202\361\201B//\215\304\212J\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B" "\0"
-    "Fail Save" "\0"
-    "" "\0"
-    "" "\0"
-    "" "\0"
-    "" "\0"
-    "";
+typedef struct Str803C96B0 {
+    /* 0x000 */ char s0[0x14]; /* "Fail Save to Memory" */
+    /* 0x014 */ char s14[0x8]; /* "Suspend" */
+    /* 0x01C */ char s1C[0x4D]; /* "\222\206\222f\203f\201[\203^\202\314\203o\201[\203W\203\207\" */
+    /* 0x069 */ char s69[0xA]; /* "Fail Save" */
+    /* 0x073 */ u8 pad73[0x5];
+} Str803C96B0;
+__declspec(section ".rodata") Str803C96B0 lbl_803C96B0 = {
+    "Fail Save to Memory",
+    "Suspend",
+    "\222\206\222f\203f\201[\203^\202\314\203o\201[\203W\203\207\203\223\202\252//\203X\203N\203\212\203v\203g\202\306\210\352\222v\202\265\202\334\202\271\202\361\201B//\215\304\212J\202\305\202\253\202\334\202\271\202\361\202\305\202\265\202\275\201B",
+    "Fail Save"
+};
 
 void *fn_80213264(S80213264 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
@@ -137,7 +155,7 @@ void *fn_80213264(S80213264 *arg0, M2C_UNK arg1) {
     fn_80093C3C(arg0, arg1, 0x100B);
     arg0->f10 = ((M2C_UNK *)lbl_8040B458);
     fn_80213328(arg0);
-    fn_8009518C(arg0, ((M2C_UNK *)lbl_8040B3C0));
+    fn_8009518C(arg0, lbl_8040B3C0);
     return arg0;
 }
 
@@ -202,14 +220,14 @@ s32 fn_80095D1C(s32);s32 fn_80071328(s32,void*);s32 fn_801D3280(s32,void*,s32,s3
 void fn_803AEEB8(void*);void *fn_80095D08(void);void fn_803AE0A4(void*,void*,s32,s32);
 void fn_8000D82C(void*);void fn_803AEFF4(void*,s32);void *fn_8037EDD0(void*,const void*,u32);
 s32 fn_800D9760(void);void *fn_800D9724(void);
-extern char lbl_803C96B0[];extern u8 lbl_803E7A88[];
+extern Str803C96B0 lbl_803C96B0;extern u8 lbl_803E7A88[];
 u8 buffer[0x114];u8 path[0x30];s32 error,invalid,success;
 T_fn_802133E0_chunk *chunk; S80213CA4 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; S80213CA4 *copy;void *dest;
 switch(arg0->f58) {
 case -1:
 fail:
 arg0->f58=1;
-fn_800179FC(arg0,lbl_803C96B0);
+fn_800179FC(arg0,lbl_803C96B0.s0);
 arg0->f9C=-1;error=-1;fn_8009429C(arg0,&error);return;
 case 0:
 arg0->f94=(S80213CA4 *)(fn_8008F528(3));
@@ -250,7 +268,7 @@ if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 3:
 fn_803AEEB8(path);((Obj80439F90 *)path)->f0=lbl_803E7A88;
-SaveManagerPath(fn_80095D08(),path,lbl_803C96B0+0x14);
+SaveManagerPath(fn_80095D08(),path,lbl_803C96B0.s14);
 fn_803AE0A4(buffer,path,0,0x40000);
 copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
 bytes=((T_fn_802133E0_buffer *)buffer)->f4;
@@ -288,7 +306,7 @@ void fn_803AD26C(SaveWord137F0*);void fn_803AD31C(SaveWord137F0*,void*);
 u64 fn_803AD6E0(SaveWord137F0*,char*,s32);void *fn_80095D08(void);
 void fn_8009497C(void*,void*,s32,void*);void fn_80094904(void*,void*,u32);void fn_8009429C(void*,s32*);
 void fn_8037D0E8(void*,s32);s32 strlen(const char*);void *fn_803ACD98(void**,char*,s32,s32);
-extern char lbl_803C96B0[];
+extern Str803C96B0 lbl_803C96B0;
 SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
 void *p;u8 *chunk; s32 manager;u8 *other;T_fn_802137F0_owner *owner; s32 len;
 switch(arg0->f58){
@@ -313,7 +331,7 @@ if(!fn_800A3438(fn_800A6B18(),p))goto failed;
 {u8 *data=arg0->f94;
 chunk=swapSaveWord(((Obj8040B4C8_f94 *)data)->f8)+data+0x10;}
 fn_803AD26C(&word);fn_803AD31C(&word,fn_800A8C9C(chunk,0x4748534c,0));
-temp.value=fn_803AD6E0(&word,lbl_803C96B0+0x14,0);word=temp;copy=word;
+temp.value=fn_803AD6E0(&word,lbl_803C96B0.s14,0);word=temp;copy=word;
 owner=(T_fn_802137F0_owner *)(fn_80095D08());owner->f88=copy.words.hi;owner->f8C=copy.words.lo;
 assigned=copy;param=&owner->f88;fn_8009497C(arg0,owner,3,&param);arg0->f58++;break;
 case 3:
@@ -336,7 +354,7 @@ arg0->f58=10;
 {void *child=arg0->fA0;if(child){
 ((Obj803DFE00V*)child)->m800074F8();
 arg0->fA0=0;}}
-{T_fn_802137F0_sys *sys =(T_fn_802137F0_sys *)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0+0x1c;
+{T_fn_802137F0_sys *sys =(T_fn_802137F0_sys *)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0.s1C;
 owner=sys->fBC;if(owner&&--owner->f8==0)fn_8037D0E8(owner,0);
 if(p&&*(char*)p){len=strlen((char*)p);
 if(!p||len<=0)name=0;else name=fn_803ACD98((void**)(&sys->fBC),(char*)p,len,0);
@@ -349,10 +367,10 @@ arg0->f58=11;error=-1;fn_8009429C(arg0,&error);break;
 }
 }
 void *lbl_8040B458[0x13] __attribute__((aligned(8))) = { (void *)0x00000000, (void *)0x00000000, (void *)fn_802132BC, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_80213384, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-void *lbl_8040B4A4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_80213388 };
-void *lbl_8040B4B0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802133B4 };
-void *lbl_8040B4BC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802133E0 };
-void *lbl_8040B4C8[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_802137F0, (void *)0x00000000 };
+S3 lbl_8040B4A4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80213388 };
+S3 lbl_8040B4B0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_802133B4 };
+S3 lbl_8040B4BC = { 0x00000000, 0xFFFFFFFF, (u32)fn_802133E0 };
+PtmfConst80213264 lbl_8040B4C8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_802137F0 }, 0 };
 
 #pragma opt_propagation reset
 #pragma cplusplus off
@@ -364,7 +382,7 @@ s32 fn_800A3494(s32,void*,s32);
 s32 fn_80095D1C(s32);
 s32 fn_801D3280(s32,void*,s32,s32);
 M2C_UNK fn_8000ED4C(char*,...);
-extern char lbl_803C96B0[];
+extern Str803C96B0 lbl_803C96B0;
 s32 total=0;
 T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)(arg0->f10);
 s32 result;
@@ -374,11 +392,11 @@ arg0->f8=0x10000000;
 arg0->fE=0;
 arg0->fC=0;
 result=fn_800A3494(fn_800A6B18(),data,arg1-0x10);
-if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+if(result<0) { fn_8000ED4C(lbl_803C96B0.s69); return -1; }
 total=result+0x10;
 manager=fn_80095D1C(0x100d);
 result=fn_801D3280(manager,(void*)(swapSaveWord(data->f4)+((u32)((u8 *)data)+swapSaveWord(data->f8))),2,arg1-total);
-if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+if(result<0) { fn_8000ED4C(lbl_803C96B0.s69); return -1; }
 total+=result;
 arg0->f4=swapSaveWord(total-swapSaveWord(arg0->f8));
 return total;
@@ -428,7 +446,7 @@ s32 fn_800A3458(s32,void*,s32);
 s32 fn_80095D1C(s32);
 s32 fn_801D3280(s32,void*,s32,s32);
 M2C_UNK fn_8000ED4C(char*,...);
-extern char lbl_803C96B0[];
+extern Str803C96B0 lbl_803C96B0;
 s32 total=0;
 T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)(arg0->f10);
 s32 result;
@@ -438,11 +456,11 @@ arg0->f8=0x10000000;
 arg0->fE=0;
 arg0->fC=0;
 result=fn_800A3458(fn_800A6B18(),data,arg1-0x10);
-if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+if(result<0) { fn_8000ED4C(lbl_803C96B0.s69); return -1; }
 total=result+0x10;
 manager=fn_80095D1C(0x100d);
 result=fn_801D3280(manager,(void *)(swapSaveWord(data->f4)+((u32)((u8 *)data)+swapSaveWord(data->f8))),1,arg1-total);
-if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
+if(result<0) { fn_8000ED4C(lbl_803C96B0.s69); return -1; }
 total+=result;
 arg0->f4=swapSaveWord(total-swapSaveWord(arg0->f8));
 return total;
@@ -522,21 +540,15 @@ s32 fn_802141F4(const u32 *arg0) {
 
 /* ---- the file's static initialiser (was auto/text_80214264.c) ---- */
 
-typedef struct S3 {
-    u32 a;
-    u32 b;
-    u32 c;
-} S3;
-
 void fn_80214264(void) {
     extern const S3 lbl_803C9750;
-    S3 *d = (S3 *)lbl_8040B3C0;
-    d[0].c = 0;
-    *(S3 *)(&d->c) = *(S3 *)lbl_8040B4A4;
-    *(S3 *)((u8 *)d + 0x1C) = *(S3 *)lbl_8040B4B0;
-    *(S3 *)((u8 *)d + 0x30) = *(S3 *)lbl_8040B4BC;
-    *(S3 *)((u8 *)d + 0x44) = *(S3 *)lbl_8040B4C8;
-    *(S3 *)((u8 *)d + 0x58) = lbl_803C9750;
+    CmdEntry80213264 *d = lbl_8040B3C0;
+    d[0].fn.a = 0;
+    d[0].fn = lbl_8040B4A4;
+    d[1].fn = lbl_8040B4B0;
+    d[2].fn = lbl_8040B4BC;
+    d[3].fn = lbl_8040B4C8.fn;
+    d[4].fn = lbl_803C9750;
 }
 
 #pragma force_active on

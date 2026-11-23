@@ -40,7 +40,10 @@ struct T_fn_8009598C_str { T_fn_8009598C_str_MEMBERS };
 struct T_fn_80095C58_obj { T_fn_80095C58_obj_MEMBERS };
 /* S80095848: first parameter of fn_80095848 */
 #define S80095848_MEMBERS
-extern const u32 lbl_803EAB48[];
+typedef struct { u32 a, b, c; } Ptmf_80095D3C;
+/* one command of the table lbl_803EAB48: id, name, handler (pointer to member, filled in by the static initialiser fn_80095D3C) */
+typedef struct { u32 id; u32 name; Ptmf_80095D3C fn; } Ent_80095D3C;
+extern const Ent_80095D3C lbl_803EAB48[4];
 extern u32 lbl_803EAB98[];
 extern u32 lbl_803EABAC[];
 extern u32 lbl_803EABC8[];
@@ -363,9 +366,6 @@ s32 fn_80095D1C(s32 arg0) {
 
 /* ---- text_80095D3C.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
-typedef struct { u32 a, b, c; } Ptmf_80095D3C;
-typedef struct { u32 id; u32 name; Ptmf_80095D3C fn; } Ent_80095D3C;
-
 extern char lbl_8056F468[];
 extern char lbl_8056F470[];
 extern char lbl_8056F478[];
@@ -389,7 +389,7 @@ extern void fn_80095E08();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const u32 lbl_803EAB48[0x14] = { 0x1, (u32)&lbl_8056F468, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F470, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_8056F478, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F480, 0x0, 0x0, 0x0 };
+__declspec(section ".data") const Ent_80095D3C lbl_803EAB48[4] = { { 0x1, (u32)&lbl_8056F468 }, { 0x2, (u32)&lbl_8056F470 }, { 0x3, (u32)&lbl_8056F478 }, { 0x0, (u32)&lbl_8056F480 } };
 __declspec(section ".data") u32 lbl_803EAB98[0x5] = { 0x5B414456, 0x20554E49, 0x54205354, 0x41545553, 0x5D000000 };
 __declspec(section ".data") u32 lbl_803EABAC[0x7] = { 0x4661696C, 0x20496E69, 0x74204D72, 0x73556E69, 0x744D616E, 0x61676572, 0x0 };
 __declspec(section ".data") u32 lbl_803EABC8[0xC] = { 0x556E6974, 0x20496420, 0x6E6F7420, 0x666F756E, 0x64000000, 0x556E6974, 0x204E756D, 0x62657220, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
@@ -403,10 +403,10 @@ static Ptmf_80095D3C lbl_803EAC70 = { 0x0, 0xFFFFFFFF, (u32)fn_80095AB4 };
 extern const Pmf lbl_803C9750;
 
 void fn_80095D3C(void) {
-    *(Pmf *)&((Ent_80095D3C *)lbl_803EAB48)[0].fn = *(Pmf *)&lbl_803EAC58;
-    *(Pmf *)&((Ent_80095D3C *)lbl_803EAB48)[1].fn = *(Pmf *)&lbl_803EAC64;
-    *(Pmf *)&((Ent_80095D3C *)lbl_803EAB48)[2].fn = *(Pmf *)&lbl_803EAC70;
-    *(Pmf *)&((Ent_80095D3C *)lbl_803EAB48)[3].fn = lbl_803C9750;
+    *(Pmf *)&lbl_803EAB48[0].fn = *(Pmf *)&lbl_803EAC58;
+    *(Pmf *)&lbl_803EAB48[1].fn = *(Pmf *)&lbl_803EAC64;
+    *(Pmf *)&lbl_803EAB48[2].fn = *(Pmf *)&lbl_803EAC70;
+    *(Pmf *)&lbl_803EAB48[3].fn = lbl_803C9750;
 }
 
 #pragma force_active on

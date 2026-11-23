@@ -4,6 +4,12 @@
 #include "cls/Obj803EC450.h"
 #include "cpp/Obj803DF4E0.hpp"
 
+typedef struct Str803C01DC {
+    /* 0x000 */ char s0[0x24]; /* "[SLG][SlgArmsInfoCoop] Initialized." */
+    /* 0x024 */ char s24[0x21]; /* "[SLG][SlgArmsInfoCoop] Released." */
+    /* 0x045 */ char s45[0x2E]; /* "[SlgArmsInfoCoop][Main] m_uUnitNum error.(%d)" */
+    /* 0x073 */ u8 pad73[0x1];
+} Str803C01DC;
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
@@ -142,7 +148,7 @@ struct TagObj : ObjBase {
     virtual void *find(u32);
 };
 
-extern const char lbl_803C01DC[];
+extern const Str803C01DC lbl_803C01DC;
 
 /* data (moved from auto_data/rodata_803BF608.c) */
 extern const u32 lbl_803C01A8[8] = {
@@ -151,7 +157,7 @@ extern const u32 lbl_803C01A8[8] = {
 
 void *fn_801558B4(Obj804026CC_801558B4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8014B41C(void *, s32, s32, s32);
-    extern const char lbl_803C01DC[];
+    extern const Str803C01DC lbl_803C01DC;
     extern void *lbl_804026CC[];
 
     fn_8014B41C(arg0, arg1, arg2, arg3);
@@ -182,7 +188,7 @@ void *fn_801558B4(Obj804026CC_801558B4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f1D4[4] = 0;
     arg0->f1D4[5] = 0;
     arg0->f4 &= ~0x10000000;
-    fn_8000ECA8(lbl_803C01DC);
+    fn_8000ECA8(lbl_803C01DC.s0);
     return arg0;
 }
 
@@ -202,7 +208,7 @@ void *fn_8015598C(void *arg0, s32 arg1) {
 void fn_801559E4(Obj804026CC_801558B4 *arg0) {
     u32 i;
 
-    fn_8000ECA8(lbl_803C01DC + 0x24);
+    fn_8000ECA8(lbl_803C01DC.s24);
     for (i = 0; i < 6; i++) {
         if (arg0->f1D4[i] != 0) {
             delete (Obj803DF4E0V *)arg0->f1D4[i];
@@ -248,7 +254,7 @@ void fn_80155A90(Obj804026CC_801558B4 *arg0) {
  case 4: fn_80156C54(arg0,0);fn_80156C54(arg0,4);break;
  case 5: fn_80156C54(arg0,4);break;
  case 6:break;
- default:fn_8014BF38(arg0,lbl_803C01DC+0x45,arg0->f1D0);return;
+ default:fn_8014BF38(arg0,lbl_803C01DC.s45,arg0->f1D0);return;
  }
  for(i=0;i<6;i++) {
  DeleteSlot55A90(arg0,i);
@@ -663,7 +669,11 @@ s32 fn_80156D7C(Obj804026CC_801558B4 *arg0, s32 arg1) {
 }
 
 /* .rodata tail 0x803C01DC-0x803C0250 (the unit's message strings) */
-extern const char lbl_803C01DC[0x74] = "[SLG][SlgArmsInfoCoop] Initialized.\000[SLG][SlgArmsInfoCoop] Released.\000[SlgArmsInfoCoop][Main] m_uUnitNum error.(%d)\000";
+extern const Str803C01DC lbl_803C01DC = {
+    "[SLG][SlgArmsInfoCoop] Initialized.",
+    "[SLG][SlgArmsInfoCoop] Released.",
+    "[SlgArmsInfoCoop][Main] m_uUnitNum error.(%d)"
+};
 
 /* data (moved from auto_data/data_80402370.c) */
 extern void fn_803ABC60();

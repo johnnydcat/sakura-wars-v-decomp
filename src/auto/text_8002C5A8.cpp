@@ -371,9 +371,6 @@ case 4:case 6:fn_80369BD8(h,(M2C_UNK)sp8);break;
 }
 }
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
-
-#undef U
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

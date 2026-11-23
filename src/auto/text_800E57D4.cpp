@@ -4,6 +4,16 @@
 #include "cpp/Obj803DFE00.hpp"
 /* structs of this unit (struct conversion, hgen) */
 
+typedef struct Str803BB628 {
+    /* 0x000 */ char s0[0x18]; /* "Viewer ID out of range." */
+    /* 0x018 */ char s18[0x19]; /* "\n=== EBG Viewer : %s ===" */
+    /* 0x031 */ char s31[0x11]; /* " === Page %d ===" */
+    /* 0x042 */ char s42[0x7]; /* "   %4d" */
+    /* 0x049 */ char s49[0x8]; /* "   ----" */
+    /* 0x051 */ char s51[0x3]; /* "%s" */
+    /* 0x054 */ char s54[0x19]; /* "=======================\n" */
+    /* 0x06D */ u8 pad6D[0x3];
+} Str803BB628;
 extern "C" {
 extern const char lbl_80572228[6] = "DUMMY";
 extern const char lbl_80572238[];
@@ -29,7 +39,7 @@ extern const char lbl_803BB58C[];
 extern const char lbl_803BB5A0[];
 extern const void *const lbl_803BB5B8[];
 extern const char lbl_803BB618[];
-extern const u8 lbl_803BB628[];
+extern const Str803BB628 lbl_803BB628;
 extern M2C_UNK lbl_803F7328[];
 
 void fn_8037D0E8(void *, s32);
@@ -168,7 +178,7 @@ void fn_800E597C(Obj803F7328 *arg0) {
     case 0:
         arg0->f5A0 = arg0->f38;
         if ((u32)(arg0->f5A0 - 1) > 6) {
-            fn_800179FC((s32)arg0, (void *)lbl_803BB628);
+            fn_800179FC((s32)arg0, (void *)lbl_803BB628.s0);
         }
         e = &((const ItemTable803BB5B8 *)lbl_803BB5B8)[arg0->f5A0];
         arg0->f94 = e->count;
@@ -262,19 +272,19 @@ void fn_800E5C68(s32 arg0) {
 
     e = &((const ItemTable803BB5B8 *)lbl_803BB5B8)[arg0];
     rows = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
+    fn_8000ECA8(lbl_803BB628.s18, lbl_803F7308[arg0]);
     for (i = 0; i < rows; i++) {
-        fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
+        fn_8000ECA8(lbl_803BB628.s31, i + 1);
         for (j = 0; j < 3; j++) {
             str = (Str *)NULL;
             for (k = 0; k < 3; k++) {
                 if (fn_800785A0(((struct Item *)e->tbl)[i * 9 + j * 3 + k].id) != 0) {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, ((struct Item *)e->tbl)[i * 9 + j * 3 + k].id);
+                    fn_803AC8AC(&str, lbl_803BB628.s42, ((struct Item *)e->tbl)[i * 9 + j * 3 + k].id);
                 } else {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x49);
+                    fn_803AC8AC(&str, lbl_803BB628.s49);
                 }
             }
-            fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)str->text : lbl_8056FC10);
+            fn_8000ECA8(lbl_803BB628.s51, str ? (void *)str->text : lbl_8056FC10);
             {
                 struct Str *p = str;
                 if (p && --p->ref == 0) {
@@ -283,7 +293,7 @@ void fn_800E5C68(s32 arg0) {
             }
         }
     }
-    fn_8000ECA8(lbl_803BB628 + 0x54);
+    fn_8000ECA8(lbl_803BB628.s54);
 }
 void * fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -446,14 +456,15 @@ extern const void *const lbl_803BB5B8[24] = {
     (void *)0x00000018, &lbl_803BB5A0, &lbl_803BB3F8, (void *)0x00000016
 };
 extern const char lbl_803BB618[16] = "def+LONGDAY/EBG";
-extern const u8 lbl_803BB628[112] = 
-    "Viewer ID out of range.\0"
-    "\n=== EBG Viewer : %s ===\0"
-    " === Page %d ===\0"
-    "   %4d\0"
-    "   ----\0"
-    "%s\0"
-    "=======================\n\0\0\0";
+extern const Str803BB628 lbl_803BB628 = {
+    "Viewer ID out of range.",
+    "\n=== EBG Viewer : %s ===",
+    " === Page %d ===",
+    "   %4d",
+    "   ----",
+    "%s",
+    "=======================\n"
+};
 
 /* .sdata2 80572228-80572270 */
 #pragma explicit_zero_data on

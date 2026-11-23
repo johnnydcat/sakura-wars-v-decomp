@@ -14,6 +14,12 @@
 #include "cls/Obj803DF4E0.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803B9050 {
+    /* 0x000 */ char s0[0x12]; /* "Fail Create Batch" */
+    /* 0x012 */ char s12[0xC]; /* "Fail Decode" */
+    /* 0x01E */ char s1E[0x18]; /* "IzChunk:Buffer Over Run" */
+    /* 0x036 */ u8 pad36[0x2];
+} Str803B9050;
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
@@ -175,7 +181,7 @@ f31=q->f4C;
 f30=q->f68;
 if(!a || !b || (index=p->f60)<0 || index>=fn_8036AFC8(q)) return 0;
 if(!(p->f6C&8) && (u32)arg2==p->f68 && (u32)a==p->f70 && (u32)b==p->f74 && f31==p->f78 && f30==p->f7C) return (s32)(p->f30);
-fn_8036B194(arg0->f1C,p->f30,(s32)((u8*)arg0+0x20),index);
+fn_8036B194(arg0->f1C,p->f30,(s32)(&arg0->f20),index);
 if((p->f6C&1) && !(arg2&1)) fn_8039E338(p->f30,p->f30,p);
 if((p->f6C&2) && !(arg2&2)) fn_8039EA48(p->f30,p->f30,p->f10,p->f14,p->f18);
 if((p->f6C&4) && !(arg2&4)) fn_8039E3D0(p->f30,p->f30,p->f20);
@@ -830,7 +836,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
     u32 fn_8037EF34(u32);
     s32 fn_800AC12C(Obj803EC190_f50_2 *);
     u32 fn_800AC140(Obj803EC190_f50_2 *);
-    extern char lbl_803B9050[];
+    extern Str803B9050 lbl_803B9050;
     s32 hdr[4];
     u32 rawSize, rawOffset;
     u32 magic;
@@ -933,7 +939,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
         }
         arg0->f48 = obj;
         if (obj == 0) {
-            fn_8000ED4C(lbl_803B9050);
+            fn_8000ED4C(lbl_803B9050.s0);
             goto error;
         }
         arg0->f38++;
@@ -944,7 +950,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
             return;
         }
         if ((s32)obj->f18 == 0) {
-            fn_8000ED4C(lbl_803B9050 + 0x12);
+            fn_8000ED4C(lbl_803B9050.s12);
             goto error;
         }
         arg0->f54 += fn_800AC140(arg0->f50);
@@ -963,7 +969,7 @@ void fn_800ABB80(Obj803EC190 *arg0) {
             goto state2;
         }
         if (used > (u32)arg0->f40) {
-            fn_8000ED4C(lbl_803B9050 + 0x1E);
+            fn_8000ED4C(lbl_803B9050.s1E);
             goto error;
         }
         arg0->f38 = 21;
@@ -1118,7 +1124,11 @@ extern const void *const lbl_803B8FD0[16] = {
     lbl_803B8FB8, 0, (void *)0x00000064, 0
 };
 extern const QuadVtx lbl_803B9010[4] = { { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 }, { 0.0f, 0.0f, 0, (s32)0xE0000000 } };
-__declspec(section ".rodata") char lbl_803B9050[0x38] = "Fail Create Batch\0" "Fail Decode\0IzChunk:Buffer Over Run";
+__declspec(section ".rodata") Str803B9050 lbl_803B9050 = {
+    "Fail Create Batch",
+    "Fail Decode",
+    "IzChunk:Buffer Over Run"
+};
 
 s32 lbl_8056FE50 = 0;
 

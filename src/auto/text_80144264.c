@@ -122,11 +122,17 @@ s32 fn_80142D30(void *arg0, s16 arg1, s32 arg2);
 
 void fn_80144038(void *arg0);
 
+typedef struct Str803BF800 {
+    /* 0x000 */ char s0[0x1D]; /* "[SLG][Grid] Start calc dist." */
+    /* 0x01D */ char s1D[0x1B]; /* "[SLG][Grid] End calc dist." */
+    /* 0x038 */ char s38[0x31]; /* "[Error][SLG][Grid] Cannot allocate examine work." */
+    /* 0x069 */ u8 pad69[0x7];
+} Str803BF800;
 s32 fn_80144264(Obj80401200 *arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
     extern void *lbl_80401200[];
-    extern const u8 lbl_803BF800[];
+    extern const Str803BF800 lbl_803BF800;
     u8 *base;
 
     base = (u8 *) arg1;
@@ -142,7 +148,7 @@ s32 fn_80144264(Obj80401200 *arg0, void *arg1) {
         arg0->f186A60 = arg0->f186A5C =
         arg0->f186A58 = arg0->f44 =
         arg0->f38 = 0);
-    fn_8000ECA8((void *) lbl_803BF800);
+    fn_8000ECA8((void *)lbl_803BF800.s0);
     return (s32) arg0;
 }
 
@@ -152,12 +158,12 @@ void *fn_80144310(Obj80401200 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     void fn_801443A8(Obj80401200 *);
     extern void *lbl_80401200[];
-    extern const u8 lbl_803BF800[];
+    extern const Str803BF800 lbl_803BF800;
 
     if (arg0 != NULL) {
         arg0->f0 = ((u8 *)lbl_80401200);
         arg0->f24 = ((u8 *)lbl_80401200) + 0x14;
-        fn_8000ECA8((void *) (lbl_803BF800 + 0x1D));
+        fn_8000ECA8((void *)lbl_803BF800.s1D);
         fn_8000D95C(arg0->f14, 0);
         fn_8019A2F0(arg0, 0);
         if (arg1 > 0) {
@@ -324,11 +330,6 @@ typedef struct V_fn_80144624_arg1 {
     s16 fC;
     u8 fE;
 } V_fn_80144624_arg1;
-typedef struct V_fn_80144624_field_v {
-    u8 p0[0x48];
-    s32 f48;
-    void* f4C;
-} V_fn_80144624_field_v;
 typedef struct V_fn_80144624_cell_ptr {
     u8 p0[0x4];
     u32 f4;
@@ -336,6 +337,11 @@ typedef struct V_fn_80144624_cell_ptr {
     u8 pC[0x2];
     s16 fE;
 } V_fn_80144624_cell_ptr;
+typedef struct V_fn_80144624_field_v {
+    u8 p0[0x48];
+    s32 f48;
+    V_fn_80144624_cell_ptr *f4C;
+} V_fn_80144624_field_v;
 typedef struct V_fn_80144624_arg0_0x180000 {
     u8 p0[0x6A54];
     s32 f6A54;
@@ -356,10 +362,10 @@ s32 fn_801453A0(Obj80401200 *, s16, s16, s8, s32, s16, s32);
 M2C_UNK fn_8037D388(s32, s32, M2C_UNK);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-struct { void *v; } field;
+struct { V_fn_80144624_field_v *v; } field;
 struct { s32 v; } saved;
 struct { void *v; } r3;
-struct { void *ptr; } cell;
+struct { V_fn_80144624_cell_ptr *ptr; } cell;
 s32 tflags;
 T_fn_80144624_n2 *ob2;
 void **n1;
@@ -397,15 +403,15 @@ T_fn_80144624_n1 *ob3;
 s16 nd;
 field.v=0;saved.v=0;r3.v=0;
 y=self->fA;
-if(One80144624().v)field.v=arg0->f34; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
+if(One80144624().v)field.v=(V_fn_80144624_field_v *)arg0->f34; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 x=self->f8;
 depth=self->fC;
 dir=self->fE;
 link=(Obj80406E20_f4 *)((arg1->f4));
 idx=fn_80142D30(field.v,x,y);
-if(idx<0||idx>=((V_fn_80144624_field_v *)field.v)->f48)cell.ptr=NULL;
-else cell.ptr=(u8*)((V_fn_80144624_field_v *)field.v)->f4C+idx*0x10;
-tflags=M2C_FIELD(cell.ptr,s32*,4);
+if(idx<0||idx>=field.v->f48)cell.ptr=0;
+else cell.ptr=&field.v->f4C[idx];
+tflags=cell.ptr->f4;
 if(link)linkedFlags.value=link->f4;
 else linkedFlags.value=0;
 if(!(tflags&1))goto done;
@@ -413,18 +419,18 @@ if(tflags&0x02000000){
 if(tflags&0x08000000){
 if(link&&(linkedFlags.value&0x08000000))goto done;
 if(tflags&0x04000000)goto done;
-((V_fn_80144624_cell_ptr *)cell.ptr)->f4&=~0x08000000;
+cell.ptr->f4&=~0x08000000;
 }else{
 if(link&&(linkedFlags.value&0x08000000))goto done;
-if(depth>=((V_fn_80144624_cell_ptr *)cell.ptr)->fE)goto done;
+if(depth>=cell.ptr->fE)goto done;
 }
 }else{
-((V_fn_80144624_cell_ptr *)cell.ptr)->f4|=0x02000000;
+cell.ptr->f4|=0x02000000;
 fn_80142AF8(arg0->f34,&pos,x,y,arg0->f38->f45C);
 if(link){
 if(depth<20){
 if(fn_80145118(arg0,x,y,arg0->f3C,arg0->f3E,0)){
-((V_fn_80144624_cell_ptr *)cell.ptr)->f4|=0x0C000000;
+cell.ptr->f4|=0x0C000000;
 }else{
 nx=x+(s16)-((dir>>2)&1);
 nx+=(s16)((dir>>3)&1);
@@ -435,7 +441,7 @@ TileVecSet(v.c,TileVecScale(TileVecAdd(cam->a,cam->b),0.5f));
 if(!arg0->f34->f7C)v.r=cam->r;
 else {TileVecSubTo(d,cam->b,cam->a); v.r=cam->r+0.5f*TileVecLen(d);}
 if((s16)nx==arg0->f40&&(s16)ny==arg0->f42){
-TileVecSet(buf.a,TileVecAdd(v.c,*(TileVec*)((u8*)arg0->f38+0xBC)));
+TileVecSet(buf.a,TileVecAdd(v.c,*(TileVec*)(&arg0->f38->fBC)));
 }else{
 fn_80142AF8(arg0->f34,&o,nx,(s16)ny,arg0->f38->f45C);
 TileVecSet(buf.a,TileVecAdd(v.c,o));
@@ -443,17 +449,17 @@ TileVecSet(buf.a,TileVecAdd(v.c,o));
 TileVecSet(buf.b,TileVecAdd(v.c,pos));
 buf.r=v.r;
 if(fn_8014525C(arg0,x,y,arg0->f3C,arg0->f3E,(s32)&buf))
-((V_fn_80144624_cell_ptr *)cell.ptr)->f4|=0x0C000000;
+cell.ptr->f4|=0x0C000000;
 }
 }else{
 if(fn_80145118(arg0,x,y,arg0->f3C,arg0->f3E,1)){
-((V_fn_80144624_cell_ptr *)cell.ptr)->f4|=0x0C000000;
+cell.ptr->f4|=0x0C000000;
 }
 }
-if(linkedFlags.value&0x08000000)((V_fn_80144624_cell_ptr *)cell.ptr)->f4|=0x08000000;
+if(linkedFlags.value&0x08000000)cell.ptr->f4|=0x08000000;
 if(((Obj80401200_f44 *)arg0->f44)->f5C&2){
-if(fn_8039DF18(((V_fn_80144624_cell_ptr *)cell.ptr)->f8-arg0->f38->fD0)>0.001f)
-((V_fn_80144624_cell_ptr *)cell.ptr)->f4|=0x0C000000;
+if(fn_8039DF18(cell.ptr->f8-arg0->f38->fD0)>0.001f)
+cell.ptr->f4|=0x0C000000;
 }
 }
 p=((Obj80406E20V*)arg0->f38);
@@ -516,9 +522,9 @@ fn_801C7A68(ctl.v,r3.v,1,k);
 if(saved.v!=arg0->f38->f3B4)fn_801C06D0(arg0->f38,saved.v);
 }
 }
-((V_fn_80144624_cell_ptr *)cell.ptr)->fE=depth;
+cell.ptr->fE=depth;
 if(((Obj80401200_f44 *)arg0->f44)->f64-depth>0){
-if(link)flag=((((V_fn_80144624_cell_ptr *)cell.ptr)->f4>>27)&1)^1;
+if(link)flag=((cell.ptr->f4>>27)&1)^1;
 else flag=1;
 nd=depth+1;
 m=arg0->f34->f7C;
@@ -535,7 +541,7 @@ if(!(ev->f6A58=((void*)arg1->f0)))(ev)->f6A5C=NULL;
 if(!(ev->f6A60=((void*)arg1->f0)))(ev)->f6A64=NULL;
 }
 fn_8037D388(((V_fn_80144624_arg0_0x180000 *)((u8*)arg0+0x180000))->f6A54,(s32)arg1,0);
-if(!link)((V_fn_80144624_cell_ptr *)cell.ptr)->f4&=~0x0C000000;
+if(!link)cell.ptr->f4&=~0x0C000000;
 }
 
 #pragma cplusplus reset
@@ -610,12 +616,12 @@ s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 ar
 s32 fn_801453A0(Obj80401200 *arg0, s16 arg1, s16 arg2, s8 arg3, s32 arg4, s16 arg5, s32 arg6) {
     void *fn_8037D2CC(s32 a, s32 b, s32 c);
     M2C_UNK fn_8000ED4C(char *a, ...);
-    extern const u8 lbl_803BF800[];
+    extern const Str803BF800 lbl_803BF800;
     u8 *node;
 
     node = (u8 *)fn_8037D2CC(((s32)arg0->f186A54), 0x10, 0);
     if (node == NULL) {
-        fn_8000ED4C((char *)(lbl_803BF800 + 0x38));
+        fn_8000ED4C((char *)lbl_803BF800.s38);
         return 0;
     }
     *(void **)(node + 0) = NULL;
@@ -718,6 +724,10 @@ void *lbl_80401200[10] = {
 };
 
 /* data (moved from auto_data/rodata_803BF608.c) */
-const u8 lbl_803BF800[112] = "[SLG][Grid] Start calc dist.\0[SLG][Grid] End calc dist.\0[Error][SLG][Grid] Cannot allocate examine work.";
+const Str803BF800 lbl_803BF800 = {
+    "[SLG][Grid] Start calc dist.",
+    "[SLG][Grid] End calc dist.",
+    "[Error][SLG][Grid] Cannot allocate examine work."
+};
 
 s32 lbl_8056FF20 = 0;

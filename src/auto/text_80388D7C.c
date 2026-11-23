@@ -114,10 +114,6 @@ typedef struct T_lbl_8056D8B8 {
     f32 f4C; \
     f32 f50;
 struct T_lbl_8056E500 { T_lbl_8056E500_MEMBERS };
-#define T_lbl_8056E558_MEMBERS \
-    u8 p0[0x2C]; \
-    u32 f2C;
-struct T_lbl_8056E558 { T_lbl_8056E558_MEMBERS };
 #define T_fn_803893C8_arg1_MEMBERS \
     u32 f0; \
     u32 f4; \
@@ -274,7 +270,7 @@ typedef struct T_fn_80389A68_cursor_2 {
 typedef const S8038CDD8 *Arg8038CDD8;
 extern s32 lbl_8056E020[];
 extern T_lbl_8056E4A0 lbl_8056E4A0;
-extern u8 lbl_8056E558[];
+extern T_lbl_8056E558 lbl_8056E558;
 
 extern u8 lbl_8056D638[];
 extern f32 lbl_8056FB18;
@@ -294,6 +290,19 @@ f32 fn_8039DF20(f32);
 M2C_UNK fn_803A1100(f32 *,f32 *);
 
 typedef struct { f32 x, y, z, w; } V4M;
+/* lbl_8056E558: the render/light settings block (0x60 bytes, defined in auto/text_803926FC.c's file) */
+struct T_lbl_8056E558 {
+    u8 p0[0x2C];
+    u32 f2C;
+    f32 f30;
+    f32 f34;
+    u8 p38[0x8];
+    f32 f40;
+    f32 f44;
+    f32 f48;
+    f32 f4C;
+    V4M f50;
+};
 
 void fn_803A1240(f32 *, const f32 *, const f32 *);
 void fn_803A12B0(f32 *, const f32 *, f32);
@@ -718,7 +727,7 @@ void fn_80392710(s32);void fn_80392750(s32);void fn_80393838(void);void fn_80393
 void fn_80394EDC(s32,s32*,u32*);void fn_80394FE8(s32,s32);void fn_80394FFC(s32);
 void fn_8039C080(Color4f*,Color4f*);void fn_8039C23C(Color4f*,Color4f*);void fn_8039C3F8(f32*,f32*);void fn_8039C5B4(Color4f*,Color4f*);
 void fn_8039D0D4(void);s32 fn_8039FFA0(u32);s32 fn_8039FFD8(s32);
-extern u8 lbl_8056E558[96];
+extern T_lbl_8056E558 lbl_8056E558;
     T_fn_80389E04_arg2_fC *temp_r31;
     T_lbl_8056E558 *renderOptions; T_lbl_8056E4A0 *renderState;
 
@@ -753,7 +762,7 @@ extern u8 lbl_8056E558[96];
     u32 var_r5;
 
     temp_r31 = arg2->fC;
-    renderState=&lbl_8056E4A0;renderOptions=(T_lbl_8056E558 *)lbl_8056E558;
+    renderState=&lbl_8056E4A0;renderOptions=&lbl_8056E558;
     if (temp_r31 == 0) {
         return -1U;
     }
@@ -1034,7 +1043,7 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
     void fn_803A1018(f32 *, f32 *, f32 *);
     M2C_UNK fn_803A1100(f32 *, f32 *);
     extern s32 lbl_80570B10;
-    extern u8 lbl_8056E558[];
+    extern T_lbl_8056E558 lbl_8056E558;
     extern f32 lbl_80439BC8[];
 
 #define CP(d, s) {struct {const V4M *p;} ptr; ptr.p = &(s); (d).x=ptr.p->x; (d).y=ptr.p->y; (d).z=ptr.p->z; (d).w=ptr.p->w;}
@@ -1064,7 +1073,7 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
     s32 i;
     s32 n;
     s32 cnt;
-    f32 *cfg;
+    T_lbl_8056E558 *cfg;
 
     boff.value = 0;
     n = arg0->f1C;
@@ -1082,14 +1091,14 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
     }
     size = cnt * 16;
     {struct {u8 *p;} w1, w2; w2.p = 0; w1.p = (u8 *)fn_80388CAC(size); w2.p = (u8 *)fn_80388CAC(size); buf1 = w1.p; buf2 = w2.p;}
-    cfg = (f32 *)lbl_8056E558;
-    col = *(V4M *)&cfg[0x50 / 4];
-    s = cfg[0x30 / 4];
-    c = cfg[0x34 / 4];
-    f28 = cfg[0x40 / 4];
-    f27 = cfg[0x44 / 4];
-    f26 = cfg[0x48 / 4];
-    f25 = cfg[0x4C / 4];
+    cfg = &lbl_8056E558;
+    col = cfg->f50;
+    s = cfg->f30;
+    c = cfg->f34;
+    f28 = cfg->f40;
+    f27 = cfg->f44;
+    f26 = cfg->f48;
+    f25 = cfg->f4C;
     if (lbl_80570B10 != 0) {
         col.x = lbl_80439BC8[0];
         col.y = lbl_80439BC8[1];
@@ -1747,7 +1756,7 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
  f32 fn_803A1194(const f32 *);
  f32 fn_803A10FC(const f32 *,const f32 *);
  extern f32 lbl_8056DC08[14];
- extern u8 lbl_8056E558[96];
+ extern T_lbl_8056E558 lbl_8056E558;
  extern T_lbl_8056E500 lbl_8056E500;
  extern f32 lbl_80439BD8[4];
  extern f32 lbl_80439BE8[4];
@@ -1755,8 +1764,8 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
  extern f32 lbl_8056FB68;
  f32 scale,limit,angle,one,value,neg,ratio,length,dot;
  fn_8039E528(lbl_8056DC08,arg1);
- fn_803A1100(lbl_8056DC08+4,(f32*)(lbl_8056E558+0x50));
- length=fn_803A1194((f32*)(lbl_8056E558+0x50));
+ fn_803A1100(lbl_8056DC08+4,&lbl_8056E558.f50.x);
+ length=fn_803A1194(&lbl_8056E558.f50.x);
  neg=-lbl_8056DC08[2];
  lbl_8056DC08[7]=length;
  ratio=neg/lbl_8056E500.f38;
