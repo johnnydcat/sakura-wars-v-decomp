@@ -79,7 +79,7 @@ M2C_UNK GnkPrintf(const char *, ...);
 
 void * SlgPadSys_ctor(void *arg0,void *arg1,void *arg2);
 
-M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
+M2C_UNK SlgMsgNode_ctor(void *arg0, void *arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
@@ -180,7 +180,7 @@ void *SlgRoot_vtbl[20] = {
 void *SlgRoot_ctor(SlgRoot *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
-    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    M2C_UNK SlgMsgNode_ctor(void *, void *);
     M2C_UNK fn_8038C2A4(void);
     void *SlgEnvCtrl_ctor(void *, void *, void *);
     void *SlgPadSys_ctor(void *, void *, void *);
@@ -195,7 +195,7 @@ void *SlgRoot_ctor(SlgRoot *arg0, s32 arg1) {
     u8 *base;
 
     GnkTask_ctor2(arg0, arg1);
-    SlgMsgNode_ctor((s32)arg0 + 0x34, 0);
+    SlgMsgNode_ctor(&arg0->f34, 0);
     arg0->f10 = SlgRoot_vtbl;
     arg0->f34 = &SlgRoot_vtbl[14];
     arg0->f0 = 0x544F5253;

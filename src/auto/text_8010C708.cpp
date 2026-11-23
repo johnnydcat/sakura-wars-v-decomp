@@ -1476,7 +1476,7 @@ M2C_UNK SlgThinkTn2Zugazen_dtor(SlgThinkTn2Zugazen *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)SlgThinkTn2Zugazen_vtbl);
         arg0->f14 = (u8 *)&SlgThinkTn2Zugazen_vtbl[3];
-        GnkPrintf((SlgThinkTn2_strings.s0) + 0x20, SlgThinkTn2_strings.s0, SlgThinkTn2Zugazen_vtbl);
+        GnkPrintf(SlgThinkTn2_strings.s20, SlgThinkTn2_strings.s0, SlgThinkTn2Zugazen_vtbl);
         SlgThinkBase_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -1582,7 +1582,7 @@ s32 SlgThinkTn2Zugatakai_ctor(SlgThinkTn2Zugatakai *self, void *arg1, s32 arg2) 
     if (lbl_8056FF6C == 0) {
         gSlgFlag->f244 = 0;
     }
-    GnkPrintf((SlgThinkTn2_strings.s0) + 0x3E);
+    GnkPrintf(SlgThinkTn2_strings.s3E);
     return (s32) self;
 }
 
@@ -1607,7 +1607,7 @@ M2C_UNK SlgThinkTn2Zugatakai_dtor(SlgThinkTn2Zugatakai *arg0, s32 arg1) {
             SlgVoiceMan_Stop(g ? ((s32)gSlgMain->fA8) : 0,
                         arg0->f2C->f238_p->f5E4);
         }
-        GnkPrintf(((u8 *)(SlgThinkTn2_strings.s0)) + 0x60);
+        GnkPrintf(SlgThinkTn2_strings.s60);
         SlgThinkBase_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);

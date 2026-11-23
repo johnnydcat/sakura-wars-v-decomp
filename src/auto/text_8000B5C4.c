@@ -55,8 +55,6 @@ typedef struct S8000C4E0 {
     u8 f530F4;
 } S8000C4E0;
 typedef S8000C4E0 S8000C684;
-/* S8000C6F4: SysSavePlayFile's view of the save data (global_optimizer off: the typed entry pointer gets another register) */
-typedef struct S8000C6F4 { u8 p0[0x10000]; u8 f10000[0x430F4]; s8 f530F4; } S8000C6F4;
 typedef S8000C4E0 S8000CB44;
 /* S8000D544: first parameter of SysSoundGroupLoader_IdleLoad */
 #define S8000D544_MEMBERS \
@@ -1030,25 +1028,21 @@ s32 SysSaveCalcChecksum(S8000C4E0 *arg0) {
 }
 
 s32 SysSaveBuildGameFile(S8000C4E0 *arg0) {
-struct Entry { u16 id; u8 pad2[2]; u8 used; u8 pad5[3]; s32 val; u8 body[0x11CC - 0xC]; };
 s32 SysSaveBuildSystemFile(S8000C4E0 *);
 s32 i;
-u8 *p;
 if(!arg0) return 0;
 arg0->f0=27;
 arg0->f2=6;
 if(!SysSaveBuildSystemFile(arg0)) return 0;
-p=(unsigned char *)arg0;
 for(i=0;i<6;i++) {
-((struct Entry *)(p+0xD3C4))[0].used=0;
-((struct Entry *)(p+0xD3C4))[1].used=0;
-((struct Entry *)(p+0xD3C4))[2].used=0;
-((struct Entry *)(p+0xD3C4))[3].used=0;
-((struct Entry *)(p+0xD3C4))[4].used=0;
-((struct Entry *)(p+0xD3C4))[5].used=0;
-((struct Entry *)(p+0xD3C4))[6].used=0;
-((struct Entry *)(p+0xD3C4))[7].used=0;
-p+=0x8E60;
+arg0->fD3C4[i*8+0].f4=0;
+arg0->fD3C4[i*8+1].f4=0;
+arg0->fD3C4[i*8+2].f4=0;
+arg0->fD3C4[i*8+3].f4=0;
+arg0->fD3C4[i*8+4].f4=0;
+arg0->fD3C4[i*8+5].f4=0;
+arg0->fD3C4[i*8+6].f4=0;
+arg0->fD3C4[i*8+7].f4=0;
 }
 arg0->f42A04.f4=0;
 arg0->f530F4=0;
@@ -1093,7 +1087,7 @@ s32 SysMemCardPrintSystemFileInfo(S8000C684 *arg0) {
 }
 
 #pragma global_optimizer off
-s32 SysSavePlayFile(S8000C6F4 *arg0,s32 arg1) {
+s32 SysSavePlayFile(S8000C4E0 *arg0,s32 arg1) {
  s32 SysIsLastPartOfEpisode();
  s32 SysGetEpisode();
  s32 fn_800081D0();
@@ -1101,21 +1095,17 @@ s32 SysSavePlayFile(S8000C6F4 *arg0,s32 arg1) {
  s32 SysPlayTime_GetSeconds();
  s32 AdvSuspend_SaveGame(void*,s32);
  u32 AdvSuspend_CalcGameSize();
- s32 flag;
- s32 value;
- void *p;
+ SaveEntry8000B5C4 *p;
  if(arg0==0 || arg1<0 || arg1>0x30) return 0;
- p=arg0->f10000+arg1*0x11CC;
- M2C_FIELD(p,u16*,-0x2C3C)=1;
- M2C_FIELD(p,u8*,-0x2C38)=1;
- flag=SysIsLastPartOfEpisode()!=0;
- value=SysGetEpisode();
- M2C_FIELD(p,u8*,-0x2C37)=value+flag;
- M2C_FIELD(p,u8*,-0x2C36)=fn_800083A4();
- M2C_FIELD(p,s32*,-0x2C34)=SysPlayTime_GetSeconds();
- M2C_FIELD(p,u8*,-0x2C35)=fn_800081D0()!=0;
+ p=&arg0->fD3C4[arg1];
+ p->f0=1;
+ p->f4=1;
+ p->f5=SysGetEpisode()+(SysIsLastPartOfEpisode()!=0);
+ p->f6=fn_800083A4();
+ p->f8=SysPlayTime_GetSeconds();
+ p->f7=fn_800081D0()!=0;
  if(AdvSuspend_CalcGameSize()>0x11C0U) return 0;
- if(AdvSuspend_SaveGame((char*)p-0x2C30,0x11C0)==0) return 0;
+ if(AdvSuspend_SaveGame(p->fC,0x11C0)==0) return 0;
  arg0->f530F4=arg1;
  return 1;
 }

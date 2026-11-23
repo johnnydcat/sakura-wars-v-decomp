@@ -10,6 +10,11 @@
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
+/* the two log strings of SlgThinkGodExplode (.rodata 0x40 bytes) */
+typedef struct SlgThinkGodExplodeStrings {
+    char s0[0x20]; /* "[SLG][Think] Start God explode." */
+    char s20[0x20]; /* "[SLG][Think] End God explode." */
+} SlgThinkGodExplodeStrings;
 /* structs of this unit (struct conversion, hgen) */
 /* S_GetParam_8011052C_8010F954: first parameter of GetParam_8011052C; merged: S_LookupEntry_8011052C_8010F954, Pos_8011052C */
 typedef struct S_GetParam_8011052C_8010F954 {
@@ -608,7 +613,7 @@ s32 SlgUnits_FindByCharId(s32, s32, s32);
 
 void *SlgThinkGodExplode_ctor(SlgThinkGodExplode *arg0, void *arg1, s32 arg2) {
     extern void *SlgThinkGodExplode_vtbl[];
-    extern const u8 SlgThinkGodExplode_strings[];
+    extern const SlgThinkGodExplodeStrings SlgThinkGodExplode_strings;
     extern T_lbl_8056FFBC *gSlgWork;
     extern T_lbl_8056FFBC *gSlgMain;
     T_fn_801102F8_p *p;
@@ -637,13 +642,13 @@ void *SlgThinkGodExplode_ctor(SlgThinkGodExplode *arg0, void *arg1, s32 arg2) {
                 arg0->f2C_p->f238_p->f5EC,
                 0,
                 arg0->f2C_p->f238_p->f5F0);
-    GnkPrintf(((u8 *)SlgThinkGodExplode_strings));
+    GnkPrintf((void *)SlgThinkGodExplode_strings.s0);
     return arg0;
 }
 
 void *SlgThinkGodExplode_dtor(SlgThinkGodExplode *arg0,s32 arg1) {
 extern void *SlgThinkGodExplode_vtbl[];
-    extern const u8 SlgThinkGodExplode_strings[];
+    extern const SlgThinkGodExplodeStrings SlgThinkGodExplode_strings;
     T_lbl_8056FFBC *g;
     if (arg0!=NULL) {
         arg0->f10=((u8 *)SlgThinkGodExplode_vtbl);
@@ -657,7 +662,7 @@ extern void *SlgThinkGodExplode_vtbl[];
         if ((g != NULL ? g->fA8 : 0)!=0) {
             SlgVoiceMan_Stop((g != NULL ? gSlgMain->fA8 : 0),arg0->f2C_p->f238_p->f5EC);
         }
-        GnkPrintf(((u8 *)SlgThinkGodExplode_strings)+0x20);
+        GnkPrintf((void *)SlgThinkGodExplode_strings.s20);
         SlgThinkBase_dtor(arg0,0);
         if (arg1>0) GnkDelete(arg0);
     }
@@ -1138,6 +1143,6 @@ extern const f32 lbl_805727C8 = 30.0f;
 
 /* data (moved from auto_data/rodata_803BC810.c) */
 extern const T_fn_8010FE50_lbl_803BCCB0_e0 SlgUnitTn2GodGenerateOffsets[6] = { { 40.0f, { 210.476f, 0.0f, 508.134f, 0.0f } }, { 8.0f, { -210.476f, 0.0f, 508.134f, 0.0f } }, { 10.0f, { 508.134f, 0.0f, 210.476f, 0.0f } }, { 10.0f, { -508.134f, 0.0f, 210.476f, 0.0f } }, { 10.0f, { 508.134f, 0.0f, -210.476f, 0.0f } }, { 13.0f, { -508.134f, 0.0f, -210.476f, 0.0f } } };
-extern const u8 SlgThinkGodExplode_strings[64] = "[SLG][Think] Start God explode.\000[SLG][Think] End God explode.";
+extern const SlgThinkGodExplodeStrings SlgThinkGodExplode_strings = { "[SLG][Think] Start God explode.", "[SLG][Think] End God explode." };
 
 } /* extern "C" */

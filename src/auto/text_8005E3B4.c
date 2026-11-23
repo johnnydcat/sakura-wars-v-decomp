@@ -212,7 +212,7 @@ IzKeyCurve_SetKeys((u8*)&arg0->f30,buffer,count);
 ((void(*)(void*))GnkDeleteArray)(buffer);
 if(fn_80022E30(arg0)) {
 IzMtx_Copy(arg0->f6C,arg1);
-if(arg0->f9C==1) IzMtx_ClearRot((s32)arg0+0x6C);
+if(arg0->f9C==1) IzMtx_ClearRot(arg0->f6C);
 }
 arg0->f0|=0x10000000;
 } else arg0->f0|=0x40000000;

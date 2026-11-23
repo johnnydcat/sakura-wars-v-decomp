@@ -30,11 +30,14 @@ typedef struct T_fn_803AF3B0_p T_fn_803AF3B0_p;
 typedef struct T_fn_803AF4B4_node T_fn_803AF4B4_node;
 #define Obj80439F90_f0_MEMBERS \
     u8 p0[0x4]; \
-    s32 f4;
+    s32 f4; /* length */ \
+    s32 f8; /* reference count */ \
+    u8 fC[4]; /* the characters */
 struct Obj80439F90_f0 { Obj80439F90_f0_MEMBERS };
 #define T_ReleaseRefAEFF4_ref_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; /* reference count */ \
+    u8 fC[4]; /* the characters */
 struct T_ReleaseRefAEFF4_ref { T_ReleaseRefAEFF4_ref_MEMBERS };
 #define T_fn_803AF1FC_p_MEMBERS \
     u8 p0[0x8]; \
@@ -53,9 +56,10 @@ struct T_fn_803AF2B4_p { T_fn_803AF2B4_p_MEMBERS };
     struct T_fn_803AF3B0_p *f18;
 struct T_fn_803AF3B0_p { T_fn_803AF3B0_p_MEMBERS };
 #define T_fn_803AF4B4_node_MEMBERS \
-    u8 *f0; \
-    u8 p4[0x10]; \
-    struct T_fn_803AF4B4_node *f14;
+    struct Obj80439F90_f0 *f0; /* name */ \
+    union { void *f4; u8 f4_v[0xC]; }; /* value (an IzHslValue: string, int / float, kind) */ \
+    void *f10; \
+    struct T_fn_803AF4B4_node *f14; /* next */
 struct T_fn_803AF4B4_node { T_fn_803AF4B4_node_MEMBERS };
 
 static inline void ReleaseRefAEFF4(void **slot) {
@@ -131,7 +135,7 @@ s32 IzHslWriter_WriteAttrs(s32 arg0, u8 *arg1, IzHslElement *arg2, void *arg3) {
             IzHslValue_ToString(arg2);
         }
         p = (Obj80439F90_f0 *)arg2->f0;
-        payload2 = (u8 *) IzHslWriter_InternString((void *) arg0, p ? ((u8 *)p) + 12 : gIzEmptyString);
+        payload2 = (u8 *) IzHslWriter_InternString((void *) arg0, p ? p->fC : gIzEmptyString);
         break;
     }
     len2 = IzHslWriter_IntSize((void *) arg0, (s32) payload2);
@@ -342,7 +346,7 @@ void *IzHslElement_dtor(IzHslElement *arg0,s32 arg1) {
 M2C_UNK GnkDelete(void *);
 M2C_UNK IzFree(s32,M2C_UNK);
 extern void *IzHslElement_vtbl[4];
-void *prev; IzHslElement *next; IzHslElement *node; IzHslElement *parent; IzHslElement *child;
+void *prev; IzHslElement *next; T_fn_803AF4B4_node *node; IzHslElement *parent; IzHslElement *child;
 if(arg0) {
 arg0->f0=((u8 *)IzHslElement_vtbl);
 child=arg0->f24;
@@ -369,16 +373,16 @@ if(parent->f28==arg0) parent->f28=following;
 }
 next=(void *)arg0->f2C;
 while(next) {
-node=next; next=((void *)next->f14);
+node=(T_fn_803AF4B4_node *)next; next=(void *)node->f14;
 if(node) {
-if((u32)((void *)node)+0x10) { IzHslElement *ref = (IzHslElement *)(((void *)node->f10)); if(ref && --ref->f8==0) IzFree((s32)ref,0); }
-ReleaseStringAEFF4((void **)((u8 *)((void *)node)+4));
-ReleaseRefAEFF4((void **)node);
+if(&node->f10) { IzHslElement *ref = (IzHslElement *)node->f10; if(ref && --ref->f8==0) IzFree((s32)ref,0); }
+{ void **slot = &node->f4; ReleaseStringAEFF4(slot); } /* a named slot: &node->f4 passed directly would be folded into the loads */
+ReleaseRefAEFF4((void **)&node->f0);
 GnkDelete(node);
 }
 }
-if((u32)arg0+0x14) { IzHslElement *ref = (IzHslElement *)arg0->f14; if(ref && --ref->f8==0) IzFree((s32)ref,0); }
-ReleaseStringAEFF4((void **)((u8 *)arg0+8));
+if(&arg0->f14) { IzHslElement *ref = (IzHslElement *)arg0->f14; if(ref && --ref->f8==0) IzFree((s32)ref,0); }
+{ void **slot = (void **)&arg0->f8; ReleaseStringAEFF4(slot); }
 if(arg1>0) GnkDelete(arg0);
 }
 return arg0;
@@ -402,7 +406,7 @@ s32 IzHslElement_CountChildrenNamed(S803AF1FC *arg0, s32 arg1) {
             IzHslValue_ToString((IzHslElement *)&p->f8);
         }
         s = (Obj80439F90_f0 *)(((u8 *)p->f8));
-        if (strcmp(s != NULL ? ((u8 *)s) + 0xC : gIzEmptyString, arg1) == 0) {
+        if (strcmp(s != NULL ? s->fC : gIzEmptyString, arg1) == 0) {
             count++;
         }
     }
@@ -445,7 +449,7 @@ void *IzHslElement_GetChildNamed(S803AF1FC *arg0, s32 arg1, s32 arg2) {
             IzHslValue_ToString((IzHslElement *)&p->f8);
         }
         s = (Obj80439F90_f0 *)(((u8 *)p->f8));
-        if (strcmp(s != NULL ? ((u8 *)s) + 0xC : gIzEmptyString, arg1) == 0) {
+        if (strcmp(s != NULL ? s->fC : gIzEmptyString, arg1) == 0) {
             if (--count < 0) {
                 break;
             }
@@ -471,7 +475,7 @@ void *IzHslElement_GetNextNamed(S803AF3B0 *arg0, s32 arg1) {
             IzHslValue_ToString((IzHslElement *)&p->f8);
         }
         s = (Obj80439F90_f0 *)(((u8 *)p->f8));
-        if (strcmp(s != NULL ? ((u8 *)s) + 0xC : gIzEmptyString, arg1) == 0) {
+        if (strcmp(s != NULL ? s->fC : gIzEmptyString, arg1) == 0) {
             break;
         }
     }
@@ -504,15 +508,15 @@ void *IzHslElement_GetAttr(S803AF4B4 *arg0, s32 arg1) {
     extern u8 *gIzEmptyString;
     extern u8 gIzHslEmptyAttr[0xC];
     u8 *empty;
-    u8 *rep;
+    Obj80439F90_f0 *rep;
     T_fn_803AF4B4_node *node;
 
     node = (T_fn_803AF4B4_node *)arg0->f2C;
     empty = gIzEmptyString;
     while (node != NULL) {
         rep = node->f0;
-        if (strcmp(rep != NULL ? rep + 0xC : empty, arg1) == 0) {
-            return ((u8 *)node) + 4;
+        if (strcmp(rep != NULL ? rep->fC : empty, arg1) == 0) {
+            return node->f4_v;
         }
         node = (T_fn_803AF4B4_node *)(((u8 *)node->f14));
     }
@@ -538,7 +542,7 @@ void IzHslElement_SetAttr(S803AF53C *arg0, const char *arg1, s32 *arg2) {
     empty = gIzEmptyString;
     while (node != NULL) {
         rep = (T_ReleaseRefAEFF4_ref *)node[0];
-        if (strcmp(rep ? ((u8 *)rep) + 12 : empty, (s32)arg1) == 0) {
+        if (strcmp(rep ? rep->fC : empty, (s32)arg1) == 0) {
             break;
         }
         prev = node;

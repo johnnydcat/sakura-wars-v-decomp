@@ -173,14 +173,18 @@ typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct Obj803DFE00_f38 Obj803DFE00_f38;
 typedef struct T_AdvStickLips_dtor_temp_r3 T_AdvStickLips_dtor_temp_r3;
 typedef struct T_AdvStickLips_SetShakeOffset_temp_r3_2 T_AdvStickLips_SetShakeOffset_temp_r3_2;
-typedef struct T_AdvStickLips_Draw_ent T_AdvStickLips_Draw_ent;
 #define T801DB44C_arg7_f38_MEMBERS \
     s32 h[17]; /* handles */
 struct T801DB44C_arg7_f38 { T801DB44C_arg7_f38_MEMBERS };
 #define T_lbl_803C5368_MEMBERS \
-    u8 p0[0x8]; \
-    char *f8; \
-    u8 pC[0x14];
+    s32 f0; /* part id */ \
+    s32 f4; /* sub part id (-1: none) */ \
+    const char *f8; /* name */ \
+    s32 fC; /* first frame */ \
+    s32 f10; /* frame count */ \
+    s32 f14; /* arc start */ \
+    s32 f18; /* arc length */ \
+    u32 f1C; /* flags */
 struct T_lbl_803C5368 { T_lbl_803C5368_MEMBERS };
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
@@ -200,12 +204,6 @@ struct T_AdvStickLips_dtor_temp_r3 { T_AdvStickLips_dtor_temp_r3_MEMBERS };
     f32 fF8; \
     f32 fFC;
 struct T_AdvStickLips_SetShakeOffset_temp_r3_2 { T_AdvStickLips_SetShakeOffset_temp_r3_2_MEMBERS };
-#define T_AdvStickLips_Draw_ent_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    s32 f18; \
-    u32 f1C;
-struct T_AdvStickLips_Draw_ent { T_AdvStickLips_Draw_ent_MEMBERS };
 extern void *AdvStickLips_vtbl[];
 extern void *lbl_804083C8[];
 extern void *lbl_804083D4[];
@@ -224,7 +222,42 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 #pragma readonly_strings on
-extern void * const lbl_803C5368[0x108] = { (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)"n", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00020000, (void *)0x00000021, (void *)0xFFFFFFFF, (void *)"u", (void *)0x00004000, (void *)0x00000000, (void *)0x00003800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000022, (void *)0xFFFFFFFF, (void *)"d", (void *)0x0000C000, (void *)0x00000000, (void *)0x0000B800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000023, (void *)0xFFFFFFFF, (void *)"l", (void *)0x00008000, (void *)0x00000000, (void *)0x00007800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000024, (void *)0xFFFFFFFF, (void *)"r", (void *)0x00000000, (void *)0x00000000, (void *)0x0000F800, (void *)0x00001000, (void *)0x00000000, (void *)0x00000025, (void *)0x00000041, (void *)"9ru", (void *)0x00004000, (void *)0xFFFFC000, (void *)0x00004000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000026, (void *)0x00000042, (void *)"9rr", (void *)0x00000000, (void *)0xFFFFC000, (void *)0x00000000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000027, (void *)0x00000043, (void *)"9rd", (void *)0x0000C000, (void *)0xFFFFC000, (void *)0x0000C000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000028, (void *)0x00000044, (void *)"9rl", (void *)0x00008000, (void *)0xFFFFC000, (void *)0x00008000, (void *)0xFFFFC000, (void *)0x00010000, (void *)0x00000029, (void *)0x00000045, (void *)"9lu", (void *)0x00004000, (void *)0x00004000, (void *)0x00004000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002A, (void *)0x00000048, (void *)"9ll", (void *)0x00008000, (void *)0x00004000, (void *)0x00008000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002B, (void *)0x00000047, (void *)"9ld", (void *)0x0000C000, (void *)0x00004000, (void *)0x0000C000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002C, (void *)0x00000046, (void *)"9lr", (void *)0x00000000, (void *)0x00004000, (void *)0x00000000, (void *)0x00004000, (void *)0x00010000, (void *)0x0000002D, (void *)0x00000041, (void *)"hru", (void *)0x00004000, (void *)0xFFFF8000, (void *)0x00004000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x0000002E, (void *)0x00000042, (void *)"hrr", (void *)0x00000000, (void *)0xFFFF8000, (void *)0x00000000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x0000002F, (void *)0x00000043, (void *)"hrd", (void *)0x0000C000, (void *)0xFFFF8000, (void *)0x0000C000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x00000030, (void *)0x00000044, (void *)"hrl", (void *)0x00008000, (void *)0xFFFF8000, (void *)0x00008000, (void *)0xFFFF8000, (void *)0x00010000, (void *)0x00000031, (void *)0x00000045, (void *)"hlu", (void *)0x00004000, (void *)0x00008000, (void *)0x00004000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000032, (void *)0x00000048, (void *)"hll", (void *)0x00008000, (void *)0x00008000, (void *)0x00008000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000033, (void *)0x00000047, (void *)"hld", (void *)0x0000C000, (void *)0x00008000, (void *)0x0000C000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000034, (void *)0x00000046, (void *)"hlr", (void *)0x00000000, (void *)0x00008000, (void *)0x00000000, (void *)0x00008000, (void *)0x00010000, (void *)0x00000035, (void *)0x00000041, (void *)"aru", (void *)0x00004000, (void *)0xFFFF1000, (void *)0x00004000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000036, (void *)0x00000042, (void *)"arr", (void *)0x00000000, (void *)0xFFFF1000, (void *)0x00000000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000037, (void *)0x00000043, (void *)"ard", (void *)0x0000C000, (void *)0xFFFF1000, (void *)0x0000C000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000038, (void *)0x00000044, (void *)"arl", (void *)0x00008000, (void *)0xFFFF1000, (void *)0x00008000, (void *)0xFFFF1000, (void *)0x00010000, (void *)0x00000039, (void *)0x00000045, (void *)"alu", (void *)0x00004000, (void *)0x0000F000, (void *)0x00004000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003A, (void *)0x00000048, (void *)"all", (void *)0x00008000, (void *)0x0000F000, (void *)0x00008000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003B, (void *)0x00000047, (void *)"ald", (void *)0x0000C000, (void *)0x0000F000, (void *)0x0000C000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003C, (void *)0x00000046, (void *)"alr", (void *)0x00000000, (void *)0x0000F000, (void *)0x00000000, (void *)0x0000F000, (void *)0x00010000, (void *)0x0000003D, (void *)0xFFFFFFFF, (void *)"t", (void *)0x00004000, (void *)0x00000000, (void *)0x00003800, (void *)0x00001000, (void *)0x01000000, (void *)0x0000003E, (void *)0xFFFFFFFF, (void *)"y", (void *)0x00008000, (void *)0x00000000, (void *)0x00007800, (void *)0x00001000, (void *)0x01000000, (void *)0x0000003F, (void *)0xFFFFFFFF, (void *)"R", (void *)0x00000000, (void *)0xFFFF0000, (void *)0x00000000, (void *)0xFFFF0000, (void *)0x04010000, (void *)0x00000040, (void *)0xFFFFFFFF, (void *)"L", (void *)0x00000000, (void *)0x00010000, (void *)0x00000000, (void *)0x00010000, (void *)0x04010000 };
+/* the stick parts: id, sub id, name (parsed by AdvStickLips_ParseText), first frame, frame count, arc start / length, flags */
+extern const T_lbl_803C5368 lbl_803C5368[33] = {
+    { -1, -1, "n", 0, 0, 0, 0, 0x00020000 },
+    { 0x21, -1, "u", 0x4000, 0, 0x3800, 0x1000, 0x00000000 },
+    { 0x22, -1, "d", 0xC000, 0, 0xB800, 0x1000, 0x00000000 },
+    { 0x23, -1, "l", 0x8000, 0, 0x7800, 0x1000, 0x00000000 },
+    { 0x24, -1, "r", 0, 0, 0xF800, 0x1000, 0x00000000 },
+    { 0x25, 0x41, "9ru", 0x4000, -16384, 0x4000, -16384, 0x00010000 },
+    { 0x26, 0x42, "9rr", 0, -16384, 0, -16384, 0x00010000 },
+    { 0x27, 0x43, "9rd", 0xC000, -16384, 0xC000, -16384, 0x00010000 },
+    { 0x28, 0x44, "9rl", 0x8000, -16384, 0x8000, -16384, 0x00010000 },
+    { 0x29, 0x45, "9lu", 0x4000, 0x4000, 0x4000, 0x4000, 0x00010000 },
+    { 0x2A, 0x48, "9ll", 0x8000, 0x4000, 0x8000, 0x4000, 0x00010000 },
+    { 0x2B, 0x47, "9ld", 0xC000, 0x4000, 0xC000, 0x4000, 0x00010000 },
+    { 0x2C, 0x46, "9lr", 0, 0x4000, 0, 0x4000, 0x00010000 },
+    { 0x2D, 0x41, "hru", 0x4000, -32768, 0x4000, -32768, 0x00010000 },
+    { 0x2E, 0x42, "hrr", 0, -32768, 0, -32768, 0x00010000 },
+    { 0x2F, 0x43, "hrd", 0xC000, -32768, 0xC000, -32768, 0x00010000 },
+    { 0x30, 0x44, "hrl", 0x8000, -32768, 0x8000, -32768, 0x00010000 },
+    { 0x31, 0x45, "hlu", 0x4000, 0x8000, 0x4000, 0x8000, 0x00010000 },
+    { 0x32, 0x48, "hll", 0x8000, 0x8000, 0x8000, 0x8000, 0x00010000 },
+    { 0x33, 0x47, "hld", 0xC000, 0x8000, 0xC000, 0x8000, 0x00010000 },
+    { 0x34, 0x46, "hlr", 0, 0x8000, 0, 0x8000, 0x00010000 },
+    { 0x35, 0x41, "aru", 0x4000, -61440, 0x4000, -61440, 0x00010000 },
+    { 0x36, 0x42, "arr", 0, -61440, 0, -61440, 0x00010000 },
+    { 0x37, 0x43, "ard", 0xC000, -61440, 0xC000, -61440, 0x00010000 },
+    { 0x38, 0x44, "arl", 0x8000, -61440, 0x8000, -61440, 0x00010000 },
+    { 0x39, 0x45, "alu", 0x4000, 0xF000, 0x4000, 0xF000, 0x00010000 },
+    { 0x3A, 0x48, "all", 0x8000, 0xF000, 0x8000, 0xF000, 0x00010000 },
+    { 0x3B, 0x47, "ald", 0xC000, 0xF000, 0xC000, 0xF000, 0x00010000 },
+    { 0x3C, 0x46, "alr", 0, 0xF000, 0, 0xF000, 0x00010000 },
+    { 0x3D, -1, "t", 0x4000, 0, 0x3800, 0x1000, 0x01000000 },
+    { 0x3E, -1, "y", 0x8000, 0, 0x7800, 0x1000, 0x01000000 },
+    { 0x3F, -1, "R", 0, -65536, 0, -65536, 0x04010000 },
+    { 0x40, -1, "L", 0, 0x10000, 0, 0x10000, 0x04010000 },
+};
 struct Pool_lbl_803C5788 {
     char s0[2];
     char s2[3];
@@ -310,14 +343,14 @@ void fn_801DB44C(S801DB44C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
   s32 sp10;
   s32 spC;
   s32 sp8;
-  s32 (*tbl)[8];
-  s32 (*tbl2)[8];
+  const T_lbl_803C5368 *tbl;
+  const T_lbl_803C5368 *tbl2;
   T_AdvStickLips_Draw_obj *obj;
   s32 i;
   s32 zero;
   s32 start;
   s32 count;
-  s32 *new_var;
+  const T_lbl_803C5368 *new_var;
   arg0->f0 = arg1;
   arg0->f4 = arg2;
   arg0->f8 = arg3;
@@ -329,13 +362,13 @@ void fn_801DB44C(S801DB44C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
   if (arg6 != 0)
   {
     zero = 0;
-    tbl = (s32 (*)[8]) ((const u8 *)lbl_803C5368);
-    new_var = tbl[arg6];
-    count = new_var[4];
-    start = tbl[arg6][3];
+    tbl = lbl_803C5368;
+    new_var = &tbl[arg6];
+    count = new_var->f10;
+    start = tbl[arg6].fC;
     arg0->f1C = start + count;
     arg0->f18 = start;
-    arg0->f54 = ((count > 0) ? (0x80000000) : (0)) | tbl[arg6][7];
+    arg0->f54 = ((count > 0) ? (0x80000000) : (0)) | tbl[arg6].f1C;
     arg0->f60 = 0.0f;
     arg0->f58 = 1;
     arg0->f28 = zero;
@@ -346,12 +379,12 @@ void fn_801DB44C(S801DB44C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     }
 
     sp20 = 1;
-    sp24 = tbl[arg0->f14][0];
+    sp24 = tbl[arg0->f14].f0;
     MrsResSlot_Command2(arg0->f68->f38->h[arg0->f0], 2, &sp24, &sp20);
-    if (tbl[arg0->f14][1] >= 0)
+    if (tbl[arg0->f14].f4 >= 0)
     {
       sp18 = 1;
-      sp1C = tbl[arg0->f14][1];
+      sp1C = tbl[arg0->f14].f4;
       MrsResSlot_Command2(arg0->f68->f38->h[arg0->f4], 2, &sp1C, &sp18);
       obj = (T_AdvStickLips_Draw_obj *) MrsResSlot_GetParts(arg0->f68->f38->h[arg0->f4]);
       obj->f74 = ((obj->f74) & 0xFFFFFF) | 0xFF000000;
@@ -367,9 +400,9 @@ void fn_801DB44C(S801DB44C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
   }
   else
   {
-    tbl2 = (s32 (*)[8]) ((const u8 *)lbl_803C5368);
+    tbl2 = lbl_803C5368;
     arg0->f58 = 1;
-    arg0->f54 = tbl2[arg6][7];
+    arg0->f54 = tbl2[arg6].f1C;
     sp10 = 4;
     MrsResSlot_Command1(arg7->f38->h[arg1], 3, (f32 *) (&sp10));
     spC = 4;
@@ -609,7 +642,7 @@ M2C_UNK AdvStickLips_Release(Obj804083E0 *arg0) {
         arg0->fA4_1 = 0;
     }
     GnkMsStopSound((u8 *)&arg0->f1B4);
-    GnkMsReleaseSoundHandle((void *) ((s32) arg0 + 0x1B4));
+    GnkMsReleaseSoundHandle(&arg0->f1B4);
 }
 
 void AdvStickLips_SetShakeOffset(Obj804083E0 *arg0, f32 farg0, f32 farg1) {
@@ -685,8 +718,8 @@ s32 AdvStickLips_ParseText(Obj804083E0 *arg0,u32 *arg1,u32 *arg2){
 
  extern char *gIzEmptyString;
  
- const T_lbl_803C5368 *entry; T_lbl_803C5368 *selected;
- char *text,*name,*input;
+ const T_lbl_803C5368 *entry; const T_lbl_803C5368 *selected;
+ char *text,*input; const char *name;
  u32 j,i;
  s32 length;
  T_AdvStickLips_ParseText_obj *obj,*value,*old;
@@ -712,10 +745,10 @@ for(;;){
  if(!memcmp(input,lbl_803C5788.s5,1)){value=arg0->fA8;arg0->fB0=value?value->fC:gIzEmptyString;continue;}
  break;
  }
-for(i=0,entry=(T_lbl_803C5368 *)(((const u8 *)lbl_803C5368));i<33;i++,entry++){
+for(i=0,entry=lbl_803C5368;i<33;i++,entry++){
  name=entry->f8;
  if(!memcmp(name,input,strlen(name))){
- selected=(T_lbl_803C5368 *)(((const u8 *)lbl_803C5368)+(i<<5));
+ selected=&lbl_803C5368[i];
  *arg1=i;
  length=strlen(selected->f8);
  arg0->fB0+=length;break;
@@ -738,10 +771,10 @@ for(;;){
  
  break;
  }
-for(j=0,entry=(T_lbl_803C5368 *)(((const u8 *)lbl_803C5368));j<33;j++,entry++){
+for(j=0,entry=lbl_803C5368;j<33;j++,entry++){
  name=entry->f8;
  if(!memcmp(name,input,strlen(name))){
- selected=(T_lbl_803C5368 *)(((const u8 *)lbl_803C5368)+(j<<5));
+ selected=&lbl_803C5368[j];
  *arg2=j;
  length=strlen(selected->f8);
  arg0->fB0+=length;break;
@@ -1430,7 +1463,7 @@ void AdvStickLips_Draw(Obj804083E0 *arg0, s32 arg1) {
     u8 alpha;
     S801DE220_p *p;
     s32 i;
-    T_AdvStickLips_Draw_ent *ent;
+    const T_lbl_803C5368 *ent;
     s32 sum;
  s32 j;
     s32 color;
@@ -1450,7 +1483,7 @@ void AdvStickLips_Draw(Obj804083E0 *arg0, s32 arg1) {
         }
         GnuDrawArc((s32)buf, 0, 0x10000, 0xFF09141B, 0xFF09141B, 1, -0.5f);
         if (!(arg0->f4 & 0x100) || (p->f124 & 0x20000)) continue;
-        ent = (T_AdvStickLips_Draw_ent *)(((const u8 *)lbl_803C5368) + (p->fE4 << 5));
+        ent = &lbl_803C5368[p->fE4];
         dt = (f32)gGnkSequenceParam.f0 * gGnkSequenceParam.f44;
         p->f134 = p->f134 + dt;
         if (p->f134 > 60.0f) {

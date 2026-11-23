@@ -35,8 +35,8 @@ typedef struct T_fn_80062494_arg3 {
     struct S80060C20 *f78;
 } T_fn_80062494_arg3;
 
-void IzVec_Normalize(s32,s32);
-static inline void Vec4Normalize_inl(void *v) { IzVec_Normalize((s32)v, (s32)v); }
+void IzVec_Normalize(void *, void *);
+static inline void Vec4Normalize_inl(void *v) { IzVec_Normalize(v, v); }
 
 M2C_UNK IzVec_Sub(void*,void*,void*);
 f32 IzVec_Dot(void*,void*);
@@ -172,7 +172,7 @@ s32 CollSphereBox(s32 arg0, s32 arg1) {
 }
 
 s32 CollSphereLine(void *arg0, s32 arg1, s32 arg2, T_fn_800629C8_arg3 *arg3) {
-void IzVec_Normalize(s32,s32);
+void IzVec_Normalize(void *, void *);
 Vec4_80048EF0 sp28, sp18, sp8;
 S80060C20 *self = (S80060C20 *)arg0;
 f32 dist = IzPointSegmentDistance(&sp28,self,arg1);
@@ -184,7 +184,7 @@ arg3->f60=sp18.x;
 arg3->f64=sp18.y;
 arg3->f68=sp18.z;
 arg3->f6C=sp18.w;
-IzVec_Normalize((s32)((u8*)&arg3->f60),(s32)((u8*)&arg3->f60));
+IzVec_Normalize(&arg3->f60,&arg3->f60);
 arg3->f0=sp28.x;
 arg3->f4=sp28.y;
 arg3->f8=sp28.z;
@@ -199,7 +199,7 @@ return 1;
 
 s32 CollCapsuleCapsule(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg3) {
     f32 IzSegmentDistance(void *, void *, void *, s32);
-    void IzVec_Normalize(s32, s32);
+    void IzVec_Normalize(void *, void *);
     void IzVec_Scale(void *, void *, f32);
     M2C_UNK IzVec_Add();
     Vec4_8003EB0C sp[16];
@@ -236,7 +236,7 @@ s32 CollCapsuleCapsule(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_ar
     IzVec_Sub(&sp[2], &sp[11], &sp[10]);
     sp[9] = sp[2];
     if (arg3) {
-        IzVec_Normalize((s32) (arg3->f60), (s32) &sp[9]);
+        IzVec_Normalize(arg3->f60, &sp[9]);
         IzVec_Scale(&sp[1], (u8 *)&arg3->f60, arg1->f20);
         sp[5] = sp[1];
         IzVec_Add(&sp[0], &sp[10], &sp[5]);
@@ -336,7 +336,7 @@ s32 CollCapsuleBox(s32 arg0, s32 arg1) {
 
 s32 CollCapsuleLine(S80060C20 *arg0, s32 arg1, void *arg2, T_fn_800629C8_arg3 *arg3) {
 f32 IzSegmentDistance(void *,void *,void *,s32);
-void IzVec_Normalize(s32,s32);
+void IzVec_Normalize(void *, void *);
 Vec4_8003EB0C segment[2], sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance;
 f32 depth;
@@ -357,7 +357,7 @@ arg3->f60=sp28.x;
 arg3->f64=sp28.y;
 arg3->f68=sp28.z;
 arg3->f6C=sp28.w;
-IzVec_Normalize((s32)((u8 *)&arg3->f60),(s32)((u8 *)&arg3->f60));
+IzVec_Normalize(&arg3->f60,&arg3->f60);
 arg3->f0=sp48.x;
 arg3->f4=sp48.y;
 arg3->f8=sp48.z;
@@ -444,7 +444,7 @@ s32 CollBoxLine(void) {
 s32 CollLineSphere(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
  s32 CollRaySphere(void *,void *,void *,void *);
  f32 IzVec_Length(void *);
- void IzVec_Normalize(s32,s32);
+ void IzVec_Normalize(void *, void *);
  f32 hit[8]; Vec4_80048EF0 direction; Vec4_80048EF0 copy; Vec4_80048EF0 tmp;
  f32 distance;
  void *a0 = arg0;
@@ -462,7 +462,7 @@ s32 CollLineSphere(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
  arg3->f68=copy.z;
  arg3->f6C=copy.w;
  arg3->f70=arg1->f10-IzVec_Length((u8 *)&arg3->f60);
- IzVec_Normalize((s32)arg3+0x60,(s32)arg3+0x60);
+ IzVec_Normalize(&arg3->f60,&arg3->f60);
  arg3->f78=arg1;
  }
  return 1;
@@ -494,7 +494,7 @@ s32 CollLineLine(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         dst->f8 = sp38.z;
         dst->fC = sp38.w;
         dst->f70 = IzVec_Length((u8 *)&dst->f60);
-        Vec4Normalize_inl((void *)((s32) dst + 0x60));
+        Vec4Normalize_inl(&dst->f60);
         dst->f78 = arg1;
     }
     return 1;

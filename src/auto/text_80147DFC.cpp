@@ -331,7 +331,7 @@ break;
 
 #pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void SlgArmsAreaCorDiagram_Setup(SlgArmsAreaCorDiagram *self) {
-s32 SlgGetBattleIndex(s32); M2C_UNK SlgArmsBase_ClearSprCoordinates(void*);M2C_UNK SlgArmsBase_CreateSpr(void*,s32,s32,s32);
+s32 SlgGetBattleIndex(void *); M2C_UNK SlgArmsBase_ClearSprCoordinates(void*);M2C_UNK SlgArmsBase_CreateSpr(void*,s32,s32,s32);
 void SlgArmsSprite_SetAction(void*,s32,s32,s32,f32,f32);M2C_UNK SlgArmsSprite_ClearChildSprites(void*);M2C_UNK SlgArmsSprite_AttachSpriteToBone(void*,void*,s32);M2C_UNK SlgArmsAreaCorDiagram_UpdateEnable(SlgArmsAreaCorDiagram *);
 SlgUnitView *SlgUnits_FindById(S8019F284 *, s32);
 extern const Entry SlgArmsAreaCorDiagramLayouts[10];
@@ -356,7 +356,7 @@ const Entry *e;
 SlgArmsSprite *obj;
 UiNode48220 *root;
 T_fn_80148220_manager *manager;
-self->f19C=SlgGetBattleIndex((s32)self+0x34);
+self->f19C=SlgGetBattleIndex(&self->f34);
 SlgArmsBase_ClearSprCoordinates(self);
 for(i=1;i<10;i++){e=&SlgArmsAreaCorDiagramLayouts[i];if(e->w[0]==self->f19C){self->f198=i;break;}}
 if(self->f198<0)self->f198=0;

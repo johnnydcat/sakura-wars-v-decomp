@@ -347,7 +347,7 @@ void SlgUnitStateHelpMe_CreateArmsAcrobata(SlgUnitStateHelpMe *arg0, u32 arg1) {
  SlgArmsAcrobata **slot;
  GnuCameraCtrl *manager;
  s32 kind;
- void *obj;
+ union { void *p; SlgFreeCursorUnit *cursor; SlgUnit *unit; } obj; /* the new object, then the unit the cursor follows */
  s32 value;
  switch(arg1) {
  case 0: { BOOL check=Actor_IsZero(arg0->f68); kind=3; if(check) kind=1; break; }
@@ -357,20 +357,20 @@ void SlgUnitStateHelpMe_CreateArmsAcrobata(SlgUnitStateHelpMe *arg0, u32 arg1) {
  manager=(GnuCameraCtrl *)ArmsSysGetResourcePreLoad(5);
  slot=&arg0->f6C[arg1];
  if(*slot) { Obj80406E20V *vObj80406E20V3 = (Obj80406E20V *)*slot; vObj80406E20V3->m800074F8(); *slot=0; }
- obj=GnkTask_New(0x4C);
- if(obj) obj=SlgArmsAcrobata_ctor(obj,arg0);
- *slot=(SlgArmsAcrobata *)obj;
+ obj.p=GnkTask_New(0x4C);
+ if(obj.p) obj.p=SlgArmsAcrobata_ctor(obj.p,arg0);
+ *slot=(SlgArmsAcrobata *)obj.p;
  if(!(s32 *)manager->f4C_s||!manager->f50_s) value=0;
  else value=*(s32 *)manager->f4C_s;
  SlgArmsAcrobata_Start(*slot,value,kind,0);
  (*slot)->f18&=0xF10F7FFF;
  switch(arg1) {
  case 0:
- obj=arg0->f68; SlgUnit_UpdateTransform(obj);
- IzMtx_Copy((*slot)->f34->f10_m,(s32)((u8*)obj+0x150)); break;
+ obj.cursor=arg0->f68; SlgUnit_UpdateTransform(obj.cursor);
+ IzMtx_Copy((*slot)->f34->f10_m,(s32)obj.cursor->f150); break;
  case 1:
- obj=arg0->f4C; SlgUnit_UpdateTransform(obj);
- IzMtx_Copy((*slot)->f34->f10_m,(s32)((u8*)obj+0x150));
+ obj.unit=arg0->f4C; SlgUnit_UpdateTransform(obj.unit);
+ IzMtx_Copy((*slot)->f34->f10_m,(s32)obj.unit->f150);
  fn_8001AEA4((*slot)->f34,arg0->f4C->f1A8); break;
  }
 }

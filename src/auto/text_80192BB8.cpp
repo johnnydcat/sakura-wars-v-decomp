@@ -152,7 +152,7 @@ M2C_UNK SlgUnitStateBase_Kill(void *);
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
 struct Quat {
-    s32 v[4];
+    union { s32 v[4]; f32 f[4]; }; /* cleared as words, then the y set as a float */
 };
 
 static inline void Actor_fn_801B3A84(SlgFreeCursorUnit *arg0, s32 arg1) {
@@ -470,7 +470,7 @@ case 5: c5:
                     q.v[0] = 0;
                     q.v[2] = 0;
                     q.v[3] = 0;
-                    ((f32 *)q.v)[1] = lbl_80573424;
+                    q.f[1] = lbl_80573424;
                     IzMtx_CopyTranslate(mtx, mtx, &q);
                     IzMtx_Copy(e->f114, (s32)mtx);
                     e->fE8 |= 2;

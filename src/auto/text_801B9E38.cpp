@@ -13,7 +13,9 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_SetPosFrom_801B9E38: first parameter of Actor_SetPosFrom, Actor_SetRotFrom, Actor_SubResource */
 #define S_Actor_SetPosFrom_801B9E38_MEMBERS \
-    u8 p0[0x3C]; \
+    u8 p0[0x34]; \
+    void *f34; /* its message node (SlgMsgNode, vtable at 0x34) */ \
+    u8 p38[0x4]; \
     Obj803EC830 *f3C; \
     u8 p40[0x2C]; \
     s16 f6C; \
@@ -227,7 +229,7 @@ static void fn_80197728(S_fn_80197728_801B9E38 *arg0) {
     SlgUnit_DeleteAbk(arg0->f4C, 0x2A94);
 }
 
-M2C_UNK SlgMsgNode_ctor(s32 arg0, s32 arg1);
+M2C_UNK SlgMsgNode_ctor(void *arg0, void *arg1);
 
 M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
@@ -243,16 +245,16 @@ extern void *SlgMyTurnNc_vtbl[20];
 
 void *SlgMyTurnNc_ctor(SlgMyTurnNc *arg0,S_Actor_SetPosFrom_801B9E38 *arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
-    M2C_UNK SlgMsgNode_ctor(s32, s32);
+    M2C_UNK SlgMsgNode_ctor(void *, void *);
 
-    s32 src;
+    void *src;
 
     GnkTask_ctor2(arg0, (s32)arg1);
-    src = (s32)arg1;
+    src = arg1;
     if (arg1 != 0) {
-        src = (s32)arg1 + 0x34;
+        src = &arg1->f34;
     }
-    SlgMsgNode_ctor((s32) arg0 + 0x34, src);
+    SlgMsgNode_ctor(&arg0->f34, src);
     arg0->f10 = SlgMyTurnNc_vtbl;
     arg0->f34 = &SlgMyTurnNc_vtbl[14];
     arg0->f0 = 0x434D5553;

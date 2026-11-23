@@ -140,7 +140,8 @@ typedef struct T_lbl_8056FFBC_fBB4 {
     f32 f278; \
     f32 f27C; \
     f32 f280; \
-    f32 f284;
+    f32 f284; \
+    f32 f288[4];
 struct T_lbl_8056FFBC_fBB4_f46C { T_lbl_8056FFBC_fBB4_f46C_MEMBERS };
 #define T_fn_801232D4_self_MEMBERS \
     u8 p0[0x4]; \
@@ -377,7 +378,7 @@ void *SlgUnitSubaru_ctor(T_fn_801228C0_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
     SlgUnit_ctor(arg0);
     arg0->f10 = SlgUnitSubaru_vtbl;
-    arg0->f34 = ((u8 *)SlgUnitSubaru_vtbl) + 0x38;
+    arg0->f34 = &SlgUnitSubaru_vtbl[14];
     return arg0;
 }
 
@@ -440,7 +441,7 @@ void *SlgUnitSubaruStateMove_ctor(T_fn_80122AB0_arg0 *arg0) {
     M2C_UNK SlgUnitStateMove_ctor();
     SlgUnitStateMove_ctor();
     arg0->f10 = SlgUnitSubaruStateMove_vtbl;
-    arg0->f34 = ((u8 *)SlgUnitSubaruStateMove_vtbl) + 0x38;
+    arg0->f34 = &SlgUnitSubaruStateMove_vtbl[14];
     return arg0;
 }
 
@@ -463,7 +464,7 @@ void *SlgUnitSubaruStateLockon_ctor(T_fn_80122B4C_arg0 *arg0) {
     M2C_UNK SlgUnitStateLockon_ctor();
     SlgUnitStateLockon_ctor();
     arg0->f10 = SlgUnitSubaruStateLockon_vtbl;
-    arg0->f34 = ((u8 *)SlgUnitSubaruStateLockon_vtbl) + 0x38;
+    arg0->f34 = &SlgUnitSubaruStateLockon_vtbl[14];
     return arg0;
 }
 
@@ -485,7 +486,7 @@ void *SlgUnitSubaruStateAtkNormal2_ctor(T_fn_80122BE0_arg0 *arg0) {
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = SlgUnitSubaruStateAtkNormal2_vtbl;
-    arg0->f34 = ((u8 *)SlgUnitSubaruStateAtkNormal2_vtbl) + 0x38;
+    arg0->f34 = &SlgUnitSubaruStateAtkNormal2_vtbl[14];
     arg0->f88 = 0;
     return arg0;
 }
@@ -698,7 +699,7 @@ void *SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0) {
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = SlgUnitSubaruStateAtkNormal_vtbl;
-    arg0->f34.f0 = ((u8 *)SlgUnitSubaruStateAtkNormal_vtbl) + 0x38;
+    arg0->f34.f0 = &SlgUnitSubaruStateAtkNormal_vtbl[14];
     IzMemSet((s32) arg0 + 0x88, 0, 0x14);
     arg0->f9C = 0;
     return arg0;
@@ -993,7 +994,7 @@ void SlgUnitSubaruStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1) {
         v[3] = temp_r30->f284;
         SlgUnit_UpdateTransform(temp_r30);
         SlgUnit_UpdateTransform(temp_r30);
-        IzVec_Sub(&t, (void *) ((u32) temp_r30 + 0x288), (void *) ((u32) temp_r30 + 0x278));
+        IzVec_Sub(&t, temp_r30->f288, &temp_r30->f278);
         *(Vec4Words *)&w = *(Vec4Words *)&t;
         v[4] = w.x;
         v[5] = w.y;
@@ -1002,7 +1003,7 @@ void SlgUnitSubaruStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1) {
         SlgUnit_UpdateTransform(temp_r31);
         IzPointSegmentDistance(&m, (char *)temp_r31->f29C, v);
         SlgUnit_UpdateTransform(temp_r31);
-        IzVec_Sub(&o, &m, (void *) ((u32) temp_r31 + 0x29C));
+        IzVec_Sub(&o, &m, temp_r31->f29C);
         *(Vec4Words *)&x = *(Vec4Words *)&o;
         arg1->x = x.x;
         arg1->y = x.y;
@@ -1117,7 +1118,7 @@ void *SlgUnitSubaruStateAtkSpecial_ctor(SlgUnitSubaruStateAtkSpecial *arg0, SlgU
 
     SlgUnitStateAtkSpecial_ctor(arg0);
     arg0->f10 = SlgUnitSubaruStateAtkSpecial_vtbl;
-    arg0->f34.f0 = ((u8 *)SlgUnitSubaruStateAtkSpecial_vtbl) + 0x38;
+    arg0->f34.f0 = &SlgUnitSubaruStateAtkSpecial_vtbl[14];
     one = fn_801C113C(arg0->f4C) == 1;
     if (one) {
         arg0->f68 = (Obj80405540_f80 *)(tbl0.t);

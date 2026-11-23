@@ -11,8 +11,6 @@ typedef void Ret801C8D28;
 #include "ActorSpawnVt.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_801A7A0C_0 { u8 p0[0x222]; s16 f222; } Vfn_801A7A0C_0;
-typedef struct Vfn_801A78F0_0 { u8 p0[0x220]; s16 f220; } Vfn_801A78F0_0;
 /* S801A7D74: first parameter of fn_801A7D74 */
 #define S801A7D74_MEMBERS \
     u8 p0[0x34]; \
@@ -51,7 +49,6 @@ typedef struct T_fn_801A8368_arg0_f8C T_fn_801A8368_arg0_f8C;
 typedef struct T_fn_801A8368_obj T_fn_801A8368_obj;
 typedef struct T_fn_801A8578_arg0 T_fn_801A8578_arg0;
 typedef struct T_fn_801A8578_obj T_fn_801A8578_obj;
-typedef struct T_fn_801A8578_entry T_fn_801A8578_entry;
 typedef struct T_fn_801A86D4_arg2 T_fn_801A86D4_arg2;
 typedef struct T_fn_801A86D4_obj T_fn_801A86D4_obj;
 typedef struct T_fn_801A8AB8_other T_fn_801A8AB8_other;
@@ -94,13 +91,24 @@ struct T_lbl_80570010 { T_lbl_80570010_MEMBERS };
     s32 f34; \
     u8 p38[0x84]; \
     s16 fBC; \
-    u8 pBE[0xDA]; \
-    u8 f198[0xB8]; \
+    u8 pBE[0x12]; \
+    union { \
+        struct StageCell801A789C fD0[10]; /* 0x24-byte rows, indexed by fn_80169A2C */ \
+        struct { \
+            u8 pD0[0xC8]; \
+            union { \
+                u8 f198[0xB8]; \
+                struct { u8 p198[0x88]; struct StageRate801A789C f220[3]; }; /* 16-byte rows, indexed by fn_801C0B18 */ \
+            }; \
+        }; \
+    }; \
     s16 f250; \
     s16 f252; \
     s16 f254; \
     u8 p256[0x742]; \
     u8 f998[0x4];
+struct StageRate801A789C { s16 f0; s16 f2; u8 p4[0xC]; };
+struct StageCell801A789C { f32 f0; f32 f4; u8 p8[0x10]; f32 f18; u8 p1C[0x8]; };
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 #define T_lbl_8056FF88_f88_MEMBERS \
     u8 p0[0x4C]; \
@@ -250,22 +258,19 @@ struct T_fn_801A8368_obj { T_fn_801A8368_obj_MEMBERS };
     struct S8019F284 *f8C; \
     u8 p90[0x4]; \
     s32 f94; \
-    u8 p98[0x3BC]; \
+    u8 p98[0x204]; \
+    f32 f29C[4]; /* position */ \
+    u8 p2AC[0x1A8]; \
     u32 f454;
 struct T_fn_801A8578_arg0 { T_fn_801A8578_arg0_MEMBERS };
 #define T_fn_801A8578_obj_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
-    u8 p98[0x3BC]; \
+    u8 p98[0x204]; \
+    f32 f29C[4]; /* position */ \
+    u8 p2AC[0x1A8]; \
     u32 f454;
 struct T_fn_801A8578_obj { T_fn_801A8578_obj_MEMBERS };
-#define T_fn_801A8578_entry_MEMBERS \
-    u8 p0[0xD0]; \
-    f32 fD0; \
-    f32 fD4; \
-    u8 pD8[0x10]; \
-    f32 fE8;
-struct T_fn_801A8578_entry { T_fn_801A8578_entry_MEMBERS };
 #define T_fn_801A86D4_arg2_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -352,7 +357,7 @@ struct Quat {
     s32 v[4];
 };
 
-M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
+M2C_UNK IzVec_Sub(struct Quat *, f32 *, f32 *);
 
 s32 SlgGetBattleIndex(void *);
 
@@ -438,12 +443,10 @@ if(gSlgWork->f10!=0) return 0;
 if(!(arg0->f60&0x10)) return 0;
 if(arg0->fA4&2) return 0;
 index=fn_801C0B18(arg0);
-Vfn_801A78F0_0 *vVfn_801A78F0_0 = (Vfn_801A78F0_0 *)(((u8*)gSlgWork->f50)+index*16);
-if(vVfn_801A78F0_0->f220<=0) return 0;
+if(gSlgWork->f50->f220[index].f0<=0) return 0;
 if(arg0->f74>=arg0->f72) return 0;
 index=fn_801C0B18(arg0);
-Vfn_801A78F0_0 *vVfn_801A78F0_02 = (Vfn_801A78F0_0 *)(((u8*)gSlgWork->f50)+index*16);
-limit=vVfn_801A78F0_02->f220;
+limit=gSlgWork->f50->f220[index].f0;
 step=arg0->f7E;
 count=arg0->f7C;
 rem=count%step;
@@ -461,11 +464,9 @@ if(gSlgWork->f10!=0) return 0;
 if(!(arg0->f60&0x20)) return 0;
 if(arg0->fA4&4) return 0;
 index=fn_801C0B18(arg0);
-Vfn_801A7A0C_0 *vVfn_801A7A0C_0 = (Vfn_801A7A0C_0 *)(((u8*)gSlgWork->f50)+index*16);
-if(vVfn_801A7A0C_0->f222<=0) return 0;
+if(gSlgWork->f50->f220[index].f2<=0) return 0;
 index=fn_801C0B18(arg0);
-Vfn_801A7A0C_0 *vVfn_801A7A0C_02 = (Vfn_801A7A0C_0 *)(((u8*)gSlgWork->f50)+index*16);
-limit=vVfn_801A7A0C_02->f222;
+limit=gSlgWork->f50->f220[index].f2;
 step=arg0->f7E;
 count=arg0->f7C;
 rem=count%step;
@@ -744,7 +745,7 @@ s32 SlgUnit_Slot98(T_fn_801A8578_arg0 *arg0) {
     struct Quat a;
     T_lbl_8056FFBC_f50 *mgr;
     T_fn_801A8578_obj *obj;
-    T_fn_801A8578_entry *entry;
+    StageCell801A789C *entry;
     f32 limit;
 
     if (!(arg0->f60 & 8)) {
@@ -752,7 +753,7 @@ s32 SlgUnit_Slot98(T_fn_801A8578_arg0 *arg0) {
     }
     obj = (T_fn_801A8578_obj *)fn_8019F630(arg0->f8C, 0);
     mgr = gSlgWork->f50;
-    entry = (T_fn_801A8578_entry *)((u8 *) mgr + fn_80169A2C((s32) mgr, arg0->f94, obj->f94) * 0x24);
+    entry = &mgr->fD0[fn_80169A2C((s32) mgr, arg0->f94, obj->f94)];
     if (arg0->f8C->f4 == arg0 || arg0 == ((void *)obj)) {
         return 0;
     }
@@ -761,17 +762,17 @@ s32 SlgUnit_Slot98(T_fn_801A8578_arg0 *arg0) {
     }
     SlgUnit_UpdateTransform(obj);
     SlgUnit_UpdateTransform(arg0);
-    IzVec_Sub(&a, (s32) arg0 + 0x29C, (s32) ((void *)obj) + 0x29C);
+    IzVec_Sub(&a, arg0->f29C, obj->f29C);
     b = a;
     if (Actor_IsZero(arg0)) {
-        limit = entry->fD0;
+        limit = entry->f0;
     } else {
-        limit = entry->fD4;
+        limit = entry->f4;
     }
     if (IzVec_Length(&b) > limit) {
         return 0;
     }
-    return (IzFRand(1.0f) > entry->fE8) == 0;
+    return (IzFRand(1.0f) > entry->f18) == 0;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */

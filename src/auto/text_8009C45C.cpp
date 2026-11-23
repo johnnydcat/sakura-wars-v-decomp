@@ -21,16 +21,6 @@ typedef struct T8009CC28_root { T8009CC28_root_MEMBERS } T8009CC28_root;
     u8 p0[0x294]; \
     s32 f294;
 typedef struct S8009C748 { S8009C748_MEMBERS } S8009C748;
-/* S8009D0A4: first parameter of ScrInst_Load */
-#define S8009D0A4_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10; \
-    u8 p14[0x284]; \
-    u32 f298; \
-    u8 p29C[0x14]; \
-    void *f2B0; \
-    u16 f2B4;
-typedef struct S8009D0A4 { S8009D0A4_MEMBERS } S8009D0A4;
 /* S8009D2B8: first parameter of ScrModuleTable_ctor, ScrModuleTable_Add */
 #define S8009D2B8_MEMBERS \
     union { s32 f0; struct T_fn_8009D47C_e *f0e; }; \
@@ -52,12 +42,14 @@ typedef struct T_fn_8009D47C_e T_fn_8009D47C_e;
 typedef struct T_fn_8009D47C_p T_fn_8009D47C_p;
 #define ScrCoreInst_f2B0_MEMBERS \
     u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8;
+    s32 f4; /* length */ \
+    s32 f8; /* reference count */ \
+    char fC[4]; /* the characters */
 struct ScrCoreInst_f2B0 { ScrCoreInst_f2B0_MEMBERS };
 #define T_StrRef_release_obj_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; /* reference count */ \
+    char fC[4]; /* the characters */
 struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
 #define T_fn_8009C45C_arg1_MEMBERS \
     volatile u16 f0; \
@@ -104,8 +96,9 @@ return 0;
 }
 
 static inline s32 ScriptEntryName(void *entry) {
-    if (entry != NULL) {
-        return (s32) entry + 0xC;
+    ScrCoreInst_f2B0 *str = (ScrCoreInst_f2B0 *)entry;
+    if (str != NULL) {
+        return (s32) str->fC;
     }
     return gIzEmptyString;
 }
@@ -154,9 +147,9 @@ static inline void StrRef_release(void **self) {
     }
 }
 
-M2C_UNK ScrValue_Assign(s32 arg0, Variant *arg1);
+M2C_UNK ScrValue_Assign(Variant *arg0, Variant *arg1);
 
-void ScrValue_ToString(void **arg0,s32 value);
+void ScrValue_ToString(void **arg0, Variant *value);
 
 void ScrFlagStore_Read(Variant *arg0,void *arg1,s32 arg2,s32 arg3);
 
@@ -191,7 +184,7 @@ typedef struct ScriptCmd8009C45C {
     u16 f2BC;
 } ScriptCmd8009C45C;
 void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrHandle *arg2, s32 arg3, s32 arg4) {
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK GnkErrorf(const char *, ...);
     s32 *ScrHandle_GetBinaryData(void *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
@@ -271,7 +264,7 @@ void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrHandle *arg
             } else {
                 arg2->f20--;
             }
-            ScrValue_Assign((s32)&self->f14[i], (Variant *)&arg2->f24[arg2->f20]);
+            ScrValue_Assign(&self->f14[i], (Variant *)&arg2->f24[arg2->f20]);
         }
     }
     if (arg4 != 0) {
@@ -296,7 +289,7 @@ void ScrInst_WriteFlag(S8009C748 *arg0) {
 void ScrInst_LogCall(ScrCoreInst *arg0,s32 arg1,s32 arg2) {
 M2C_UNK IzString_Format(void**,const char*,...);
 M2C_UNK IzString_AppendChars(void**,s32,s32);
-void ScrValue_ToString(void**,s32);
+void ScrValue_ToString(void**,Variant*);
 s32 ScrSystem_Get(void);
 M2C_UNK ScrSystem_Log(s32,const char*);
 s32 IzStringRep_Create(void*,const char*,s32,M2C_UNK);
@@ -309,7 +302,7 @@ void *p3;s32 len3;const char *text3;
 void *p4;s32 len4;const char *text4;
 void *msg, *item; ScrCoreInst_f2B0 *p; ScrCoreInst_f2B0 *other;
 s32 len;
-u8 *entry;
+Variant *entry;
 const char *text;
 p=(ScrCoreInst_f2B0 *)arg0->f2B0;
 len=p?p->f4:0;
@@ -321,7 +314,7 @@ p0=(ScrCoreInst_f2B0 *)msg;
 if(p0 && p0->f4>0) {
 other0=(ScrCoreInst_f2B0 *)arg0->f2B0;
 len0=other0?other0->f4:0;
-text0=other0?(const char*)other0+12:(const char*)gIzEmptyString;
+text0=other0?other0->fC:(const char*)gIzEmptyString;
 p0=(ScrCoreInst_f2B0 *)StrRef_appendRange(&msg,p0,text0,len0);
 msg=p0;
 } else {
@@ -335,14 +328,13 @@ p2=StrRef_appendRange(&msg,p2,text2,len2);
 msg=p2;
 }
 
-other=(ScrCoreInst_f2B0 *)((u8*)arg0+arg2*0x14);
-for(entry=(u8*)other+0x14;arg2<arg0->f10;entry+=0x14,arg2++) {
-ScrValue_ToString(&item,(s32)entry);
+for(entry=&arg0->f14_v+arg2;arg2<arg0->f10;entry++,arg2++) {
+ScrValue_ToString(&item,entry);
 p1=(ScrCoreInst_f2B0 *)msg;
 if(p1 && p1->f4>0) {
 other1=(ScrCoreInst_f2B0 *)item;
 len1=other1?other1->f4:0;
-text1=other1?(const char*)other1+12:(const char*)gIzEmptyString;
+text1=other1?other1->fC:(const char*)gIzEmptyString;
 p1=(ScrCoreInst_f2B0 *)StrRef_appendRange(&msg,p1,text1,len1);
 msg=p1;
 } else {
@@ -365,7 +357,7 @@ p4=StrRef_appendRange(&msg,p4,text4,len4);
 msg=p4;
 }
 
-text4=msg?(const char*)msg+12:(const char*)gIzEmptyString;
+other=(ScrCoreInst_f2B0 *)msg;text4=other?other->fC:(const char*)gIzEmptyString;
 ScrSystem_Log(ScrSystem_Get(),text4);
 other=(ScrCoreInst_f2B0 *)msg;if(other && --other->f8==0)IzFree(other,0);
 }
@@ -375,7 +367,7 @@ other=(ScrCoreInst_f2B0 *)msg;if(other && --other->f8==0)IzFree(other,0);
 void ScrInst_LogResult(ScrCoreInst *arg0) {
     s32 ScrSystem_Get(void);
     M2C_UNK ScrSystem_Log(s32, const char *);
-    void ScrValue_ToString(void **, s32);
+    void ScrValue_ToString(void **, Variant *);
     M2C_UNK IzString_Format(void **, const char *, ...);
     extern const StrPool_803B8AD8 lbl_803B8AD8;
     void *msg;
@@ -393,7 +385,7 @@ void ScrInst_LogResult(ScrCoreInst *arg0) {
     }
     if (len > 0) {
         msg = NULL;
-        ScrValue_ToString(&name, (s32) arg0 + 0x29C);
+        ScrValue_ToString(&name, &arg0->f29C);
         IzString_Format(&msg, lbl_803B8AD8.sA, ScriptEntryName(name));
         obj = (ScrCoreInst_f2B0 *)name;
         if (obj != NULL) {
@@ -458,7 +450,7 @@ if(name&&*(s8*)name){s32 nameLen=strlen(name);if(!name||nameLen<=0)result=0;else
 a.value=arg0->f298;a.str=0;a.type=0;
 IzHslElement_SetAttr(root,lbl_803B8AD8.s19,&a);
 if(&a.str){obj=(T_StrRef_release_obj *)a.str;if(obj&&--obj->f8==0)IzFree(obj,0);}
-obj=(T_StrRef_release_obj *)arg0->f2B0;if(obj)text=(const char*)obj+12;else text=(const char*)gIzEmptyString;
+obj=(T_StrRef_release_obj *)arg0->f2B0;if(obj)text=obj->fC;else text=(const char*)gIzEmptyString;
 dest=&b.str;flag=text!=0;if(flag)flag=*(s8*)text!=0;
 if(flag){len=strlen(text);if(!text||len<=0)result=0;else result=(void*)IzStringRep_Create(dest,text,len,0);}else result=0;
 b.str=result;b.value=0;b.type=2;
@@ -493,7 +485,7 @@ cleanup=context;CipherStore_Release(cleanup);ScrFlagStore_ClearStrings(cleanup);
 #include "common.h"
 extern const u8 lbl_80571B88[8] = { 0, 0, 0, 0, 0, 0, 0, 0x20 };
 
-void ScrInst_Load(S8009D0A4 *arg0,ScrKey *arg1) {
+void ScrInst_Load(ScrCoreInst *arg0,ScrKey *arg1) {
 u64 IzHslNode_GetAttr(ScrKey*,const char*);
 M2C_UNK CipherStore_Setup(void*,const void*,s32,s32);
 M2C_UNK CipherStore_Release(void*);
@@ -508,7 +500,7 @@ s32 context[4];
 u64 a,b,c,d,e;
 const char *str;
 T_StrRef_release_obj *obj;
-s32 dest;
+Variant *dest;
 s32 count,i,len;
 a=IzHslNode_GetAttr(arg1,lbl_803B8AD8.s19);
 arg0->f298=((u32*)&a)[1];
@@ -530,8 +522,8 @@ CipherStore_Setup(context,lbl_80571B88,1,0);
 ScrFlagStore_ClearStrings(context);
 e=IzHslNode_GetAttr(arg1,lbl_803B8AD8.s32);
 ScrFlagStore_Load(context,ScrSystem_FindSaveFlags(ScrSystem_Get(),((u32*)&e)[1]));
-dest=(s32)arg0 + 0x14;
-for(i=0;i<32;i++,dest+=0x14) {
+dest=&arg0->f14_v;
+for(i=0;i<32;i++,dest++) {
 ScrFlagStore_Read(&v,context,0,i);
 ScrValue_Assign(dest,&v);
 if(&v.obj!=0) {obj=(T_StrRef_release_obj *)v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count) IzFree(obj,0);}}
@@ -678,7 +670,7 @@ void ScrInst_Slot0C(void) {
 
 typedef struct ScrKeyWords { u32 w[sizeof(ScrKey) / 4]; } ScrKeyWords; /* ScrKey as words: C++ would copy it member by member */
 s32 ScrModuleTable_LoadInstHsl(s32 arg0, ScrKey *arg1, ScrHandle *arg2) {
-    void ScrInst_Load(S8009D0A4 *, ScrKey *);
+    void ScrInst_Load(ScrCoreInst *, ScrKey *);
     s32 ScrModuleTable_FindInstruction(Arg8009D604, s32, ScrHandle *, M2C_UNK);
     u64 IzHslNode_GetAttr(ScrKey *, const char *);
     extern const StrPool_803B8AD8 lbl_803B8AD8;
@@ -690,7 +682,7 @@ s32 ScrModuleTable_LoadInstHsl(s32 arg0, ScrKey *arg1, ScrHandle *arg2) {
     result = ScrModuleTable_FindInstruction((Arg8009D604)arg0, (u16) ((u32 *) &hash)[1], arg2, 0);
     if (result != 0) {
         *(ScrKeyWords *)&key = *(ScrKeyWords *)(arg1);
-        ScrInst_Load((S8009D0A4 *)result, (&key));
+        ScrInst_Load((ScrCoreInst *)result, (&key));
     }
     return result;
 }

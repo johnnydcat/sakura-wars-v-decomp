@@ -1,6 +1,7 @@
 /* Functions from 0x801F99C4 to 0x801FB044, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/MrsUnit.h"
+#include "cls/Variant.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_AmvScrInst_MvSetPupPos_obj: object behind AmvScrInst_MvSetPupPos:obj (inferred from its accesses, s51) */
 #define T_AmvScrInst_MvSetPupPos_obj_MEMBERS \
@@ -36,7 +37,8 @@ typedef struct S801F99C4 {
     u8 p40[0xC];
     s32 f4C;
     u8 p50[0x24C];
-    u8 f29C[0x20];
+    Variant f29C; /* the command result */
+    u8 p2B0[0xC];
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
@@ -47,16 +49,12 @@ typedef struct S801F99C4 {
     s32 f2C0;
 typedef struct AmvScrInst { Obj80409B3C_MEMBERS } AmvScrInst;
 /* pointee structs (pointer analysis, s58) */
-/* the 0x24-byte records returned by fn_801E6A6C (record k's id at +0xC); MoveTable801E = record 0 + the next ones */
+/* the 0x24-byte records returned by fn_801E6A6C (record k's id at +0xC); record 0 is a header, the moves follow */
 typedef struct MoveRec801E {
     u8 p0[0xC];
     s32 id;
     u8 p10[0x14];
 } MoveRec801E;
-typedef struct MoveTable801E {
-    u8 p0[0x24];
-    MoveRec801E next[3];
-} MoveTable801E;
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 /* one script command of the table: id, argument count, handler (pointer to member function, filled by
    AmvScrInst_SInit), name */
@@ -79,7 +77,6 @@ typedef struct {
     void *unk2B0;
 } Obj;
 
-#include "cls/Variant.h"
 
 s32 AmvMap_SetupTags(void *arg0, s32 arg1);
 
@@ -125,7 +122,7 @@ void AmvScrInst_MvSetPupPos(S801F99C4 *arg0) {
 s32 MrsGetUnit(s32);
 void *AmvConductor_GetPuppet(s32,s32);
 void AmvPuppet_SetPosXYZ(void*,f32,f32,f32);
-M2C_UNK ScrValue_Assign(s32,Variant*);
+M2C_UNK ScrValue_Assign(Variant *, Variant *);
 M2C_UNK IzFree(void*,M2C_UNK);
 Variant v,v2;
 s32 p,a,type,count;
@@ -149,12 +146,12 @@ else z=0.0f;
 AmvPuppet_SetPosXYZ(target,x,0.0f,z);
 v.obj=NULL;v.value.i=1;v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign(&arg0->f29C,&v);
 if(&v.obj!=NULL) {obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }else{
 v2.obj=NULL;v2.value.i=0;v2.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v2);
+ScrValue_Assign(&arg0->f29C,&v2);
 if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 }
@@ -162,7 +159,7 @@ if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(cou
 void AmvScrInst_MvSetPupAng(S801F99C4 *arg0) {
 s32 MrsGetUnit(s32);
 void *AmvConductor_GetPuppet(s32,s32);
-M2C_UNK ScrValue_Assign(s32,Variant*);
+M2C_UNK ScrValue_Assign(Variant *, Variant *);
 M2C_UNK IzFree(void*,M2C_UNK);
 Variant v,v2;
 s32 p,a,b,type,count;
@@ -183,14 +180,14 @@ v.obj=NULL;
 v.value.i=1;
 v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign(&arg0->f29C,&v);
 if(&v.obj!=NULL) {obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }else{
 v2.obj=NULL;
 v2.value.i=0;
 v2.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v2);
+ScrValue_Assign(&arg0->f29C,&v2);
 if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 }
@@ -198,7 +195,7 @@ if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(cou
 void AmvScrInst_MvLoadMap(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     M2C_UNK AmvConductor_LoadMap(s32, s32);
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -219,7 +216,7 @@ void AmvScrInst_MvLoadMap(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -233,7 +230,7 @@ void AmvScrInst_MvLoadMap(S801F99C4 *arg0) {
 }
 
 void AmvScrInst_MvSetTGSTimer(S801F99C4 *arg0) {
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -243,7 +240,7 @@ void AmvScrInst_MvSetTGSTimer(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -259,7 +256,7 @@ void AmvScrInst_MvSetTGSTimer(S801F99C4 *arg0) {
 void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     M2C_UNK AmvConductor_SetNextBGM(s32, s32);
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -280,7 +277,7 @@ void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -296,7 +293,7 @@ void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
 void AmvScrInst_MvGetMapType(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     s32 AmvConductor_GetMapType();
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -307,7 +304,7 @@ void AmvScrInst_MvGetMapType(S801F99C4 *arg0) {
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -324,24 +321,24 @@ void AmvScrInst_MvGetMapType(S801F99C4 *arg0) {
 
 void AmvScrInst_MvGetPuppetID(S801F99C4 *arg0) {
     s32 MrsGetUnit(s32);
-    u8 *fn_801E6A6C(s32);
-    M2C_UNK ScrValue_Assign(s32,Variant *);
+    MoveRec801E *fn_801E6A6C(s32);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *,M2C_UNK);
     Variant found;
     Variant v;
-    MoveTable801E *p;
+    MoveRec801E *p;
     s32 i;
     s32 a, count;
     T_AmvScrInst_MvSetPupPos_obj *obj;
-    p=(MoveTable801E *)fn_801E6A6C(MrsGetUnit(0x1014));
-    for(i=0;i<3;i++,p=(MoveTable801E *)p->next) {
+    p=fn_801E6A6C(MrsGetUnit(0x1014));
+    for(i=0;i<3;i++,p++) {
         if(arg0->f24==0) a=arg0->f14;
         else if(arg0->f24==1) a=(s32)arg0->f14_1;
         else a=0;
-        if(p->next[0].id==a) {
+        if(p[1].id==a) {
             found.obj=NULL; found.value.i=i; found.type=0;
             arg0->f2BC|=0x80;
-            ScrValue_Assign((s32)(arg0->f29C),&found);
+            ScrValue_Assign(&arg0->f29C,&found);
             if((s32)&found.obj != 0) {
                 obj=found.obj;
                 if((s32)obj != 0) {
@@ -354,7 +351,7 @@ void AmvScrInst_MvGetPuppetID(S801F99C4 *arg0) {
     }
     v.obj=NULL; v.value.i=-1; v.type=0;
     arg0->f2BC|=0x80;
-    ScrValue_Assign((s32)((u8 *)&arg0->f29C),&v);
+    ScrValue_Assign(&arg0->f29C,&v);
     if((s32)&v.obj != 0) {
         obj=v.obj;
         if((s32)obj != 0) {
@@ -367,10 +364,10 @@ void AmvScrInst_MvGetPuppetID(S801F99C4 *arg0) {
 #pragma global_optimizer reset
 
 void AmvScrInst_MvGetCharID(S801F99C4 *arg0) {
-s32 MrsGetUnit(s32); u8 *fn_801E6A6C(s32);
-M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
-Variant v,v2; T_AmvScrInst_MvSetPupPos_obj *obj; MoveTable801E *p; s32 type; s32 value,count;
-p=(MoveTable801E *)fn_801E6A6C(MrsGetUnit(0x1014));
+s32 MrsGetUnit(s32); MoveRec801E *fn_801E6A6C(s32);
+M2C_UNK ScrValue_Assign(Variant *, Variant *); M2C_UNK IzFree(void*,M2C_UNK);
+Variant v,v2; T_AmvScrInst_MvSetPupPos_obj *obj; MoveRec801E *p; s32 type; s32 value,count;
+p=fn_801E6A6C(MrsGetUnit(0x1014));
 type=arg0->f24;
 if(type==0)value=arg0->f14;
 else if(type==1)value=(s32)arg0->f14_1;
@@ -383,15 +380,15 @@ if(value>=3)goto invalid;
 if(type==0)value=arg0->f14;
 else if(type==1)value=(s32)arg0->f14_1;
 else value=0;
-v.value.i=p->next[value].id;v.obj=NULL;v.type=0;
+v.value.i=p[value+1].id;v.obj=NULL;v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign(&arg0->f29C,&v);
 if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 return;
 invalid:
 v2.obj=NULL;v2.value.i=-1;v2.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v2);
+ScrValue_Assign(&arg0->f29C,&v2);
 if(&v2.obj!=NULL) {obj=v2.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 }
 
@@ -399,7 +396,7 @@ void AmvScrInst_MvSetTagText(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     void *AmvConductor_GetMap(void *, s32);
     M2C_UNK AmvMap_SetupTags(void *, s32);
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v, v2;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -431,7 +428,7 @@ void AmvScrInst_MvSetTagText(S801F99C4 *arg0) {
         v.value.i = 1;
         v.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32) arg0 + 0x29C, &v);
+        ScrValue_Assign(&arg0->f29C, &v);
         if (&v.obj != NULL) {
             obj = v.obj;
             if (obj != NULL) {
@@ -447,7 +444,7 @@ void AmvScrInst_MvSetTagText(S801F99C4 *arg0) {
         v2.value.i = 0;
         v2.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32) arg0 + 0x29C, &v2);
+        ScrValue_Assign(&arg0->f29C, &v2);
         if (&v2.obj != NULL) {
             obj = v2.obj;
             if (obj != NULL) {
@@ -464,7 +461,7 @@ void AmvScrInst_MvSetTagText(S801F99C4 *arg0) {
 void AmvScrInst_InitCTron(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     void AmvCTron_Load();
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -476,7 +473,7 @@ void AmvScrInst_InitCTron(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -492,7 +489,7 @@ void AmvScrInst_InitCTron(S801F99C4 *arg0) {
 void AmvScrInst_ReleaseCTron(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     void AmvCTron_Unload();
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -504,7 +501,7 @@ void AmvScrInst_ReleaseCTron(S801F99C4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -525,7 +522,7 @@ void AmvCTron_Load(s32);
 void AmvCTron_SetMode(s32,s32);
 void AmvCTron_SetOpen(s32,s32);
 void AmvCTron_SetVisible(s32,s32);
-M2C_UNK ScrValue_Assign(s32, Variant *);
+M2C_UNK ScrValue_Assign(Variant *, Variant *);
 M2C_UNK IzFree(void *, M2C_UNK);
 Variant v;
 T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -553,7 +550,7 @@ case 5: AmvCTron_SetVisible(p,0); break;
 }
 v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign(&arg0->f29C,&v);
 if(&v.obj!=NULL) {
 obj=v.obj;
 if(obj!=NULL) {
@@ -571,7 +568,7 @@ s32 SysGetRingtoneVoice(s32);
 void AmvConductor_PlayCatchVoice(s32,s32);
 void AmvConductor_StopCatchVoice(s32);
 s32 AmvConductor_IsCatchVoiceEnd(s32);
-M2C_UNK ScrValue_Assign(s32,Variant *);
+M2C_UNK ScrValue_Assign(Variant *, Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
 Variant a,b;
 T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -605,7 +602,7 @@ else value=0;
 if(value==0) {arg0->f2C0++;return;}
 a.obj=0;a.value.i=0;a.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&a);
+ScrValue_Assign(&arg0->f29C,&a);
 if(&a.obj!=NULL) {obj=a.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 return;
 case 1:
@@ -613,7 +610,7 @@ if(AmvConductor_IsCatchVoiceEnd(p)) {
 AmvConductor_StopCatchVoice(p);
 b.obj=0;b.value.i=0;b.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&b);
+ScrValue_Assign(&arg0->f29C,&b);
 if(&b.obj!=NULL) {obj=b.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 break;
@@ -623,7 +620,7 @@ break;
 void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     s32 AmvConductor_GetAreaID();
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
     T_AmvScrInst_MvSetPupPos_obj *obj;
@@ -634,7 +631,7 @@ void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -650,7 +647,7 @@ void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
 void AmvScrInst_MvSetLobbyPuppet(S801F99C4 *arg0) {
     s32 MrsGetUnit(s32);
     void AmvConductor_SetFlag(s32,s32,s32);
-    M2C_UNK ScrValue_Assign(s32,Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *,M2C_UNK);
     Variant v;
     s32 handle, a, type, count;
@@ -668,7 +665,7 @@ void AmvScrInst_MvSetLobbyPuppet(S801F99C4 *arg0) {
     AmvConductor_SetFlag(handle,0x1B,a);
     v.obj=NULL; v.value.i=0; v.type=0;
     arg0->f2BC|=0x80;
-    ScrValue_Assign((s32)arg0+0x29C,&v);
+    ScrValue_Assign(&arg0->f29C,&v);
     if(&v.obj != NULL) {
         obj=v.obj;
         if(obj != NULL) {

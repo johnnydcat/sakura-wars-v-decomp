@@ -94,7 +94,9 @@ struct T_fn_8001C848_first { T_fn_8001C848_first_MEMBERS };
 struct T_fn_8001C848_entry { T_fn_8001C848_entry_MEMBERS };
 typedef struct T_fn_8001C848_arg1 {
     u8 p0[0x9C];
-    T_fn_8001C848_arg1 *f9C;
+    T_fn_8001C848_arg1 *f9C; /* next sibling */
+    void *fA0; /* parent */
+    void *fA4; /* the children list head */
 } T_fn_8001C848_arg1;
 typedef struct T_fn_8001CB5C_arg1 {
     u8 p0[0x8];
@@ -705,7 +707,7 @@ if(parent->f58)HyObject_AddChild(parent->f58,tail->f58);
 }
 }
 if(arg0->f90->f0&0x100){
-arg1=(T_fn_8001C848_arg1 *)(*(s32*)arg1);while((s32)arg1){fn_8001C848(arg0,(T_fn_8001C848_arg1 *)((s32)arg1+0xA4),arg2+1,(Obj803E5160_fA0 *)arg1);arg1=arg1->f9C;}
+arg1=(T_fn_8001C848_arg1 *)(*(s32*)arg1);while((s32)arg1){fn_8001C848(arg0,(T_fn_8001C848_arg1 *)&arg1->fA4,arg2+1,(Obj803E5160_fA0 *)arg1);arg1=arg1->f9C;}
 }else if(arg2+1<=arg0->fAC-1)fn_8001C848(arg0,(T_fn_8001C848_arg1 *)((s32)(arg0->f98+(arg2+1))),arg2+1,0);
 }
 #pragma global_optimizer reset
