@@ -302,7 +302,8 @@ void fn_8008F3B4(Obj803EA928 *arg0) {
         fn_800A84D0(p->child, p->a[4], p->b[4]);
         arg0->f58 += 1;
     case 1:
-        if (!(((T_lbl_8056FE08 *)p->child)->f4 & 0x80000000)) {
+        T_lbl_8056FE08 *vT_lbl_8056FE08 = (T_lbl_8056FE08 *)p->child;
+        if (!(vT_lbl_8056FE08->f4 & 0x80000000)) {
             fn_8001788C(arg0, lbl_803EA894);
             fn_8008F31C(arg0);
             zero = 0;

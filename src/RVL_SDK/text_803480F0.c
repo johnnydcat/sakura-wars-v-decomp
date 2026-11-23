@@ -416,7 +416,10 @@ path=*arg1->dir;
 if(arg0==0) { arg1->userBlocks+=arg1->workBlocks; arg1->userInodes+=arg1->workInodes; }
 if(path) {
 arg1->dir++;
-arg0=ISFS_GetUsageAsync((void*)path,&arg1->workBlocks,&((NANDCommandBlock *)arg)->workInodes,(void*)nandUserAreaCallback,arg1);
+{
+NANDCommandBlock *vNANDCommandBlock = (NANDCommandBlock *)arg;
+arg0=ISFS_GetUsageAsync((void*)path,&arg1->workBlocks,&vNANDCommandBlock->workInodes,(void*)nandUserAreaCallback,arg1);
+}
 if(arg0) arg1->callback(nandConvertErrorCode(arg0),arg1);
 } else if(arg1->state==20) {
 u32 a,b,e,d,f,c; u32 bits=0;

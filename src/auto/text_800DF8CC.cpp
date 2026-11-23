@@ -280,9 +280,12 @@ void *fn_800DF998(Obj803EDB70 *arg0, void *arg1, s32 arg2,T_800DF8CC_2 *arg3) {
             e->f84 = fn_800077F8(*p);
             e->f88 = *p - 2;
             ((V_fn_800DF998_obj_off *)(obj + off))->f8C = fn_80008090() ? 1 : fn_80007BA4(*p);
-            ((V_fn_800DF998_obj_off *)(obj + off))->f90 = ((s32 (*)(void *, s32))fn_800DFD18)(obj, *p);
-            ((V_fn_800DF998_obj_off *)(obj + off))->f94 = ((s32 (*)(void *, s32))fn_800DFD4C)(obj, *p);
-            ((V_fn_800DF998_obj_off *)(obj + off))->f98 = ((s32 (*)(void *, s32))fn_800DFD80)(obj, *p);
+            V_fn_800DF998_obj_off *vV_fn_800DF998_obj_off = (V_fn_800DF998_obj_off *)(obj + off);
+            vV_fn_800DF998_obj_off->f90 = ((s32 (*)(void *, s32))fn_800DFD18)(obj, *p);
+            V_fn_800DF998_obj_off *vV_fn_800DF998_obj_off2 = (V_fn_800DF998_obj_off *)(obj + off);
+            vV_fn_800DF998_obj_off2->f94 = ((s32 (*)(void *, s32))fn_800DFD4C)(obj, *p);
+            V_fn_800DF998_obj_off *vV_fn_800DF998_obj_off3 = (V_fn_800DF998_obj_off *)(obj + off);
+            vV_fn_800DF998_obj_off3->f98 = ((s32 (*)(void *, s32))fn_800DFD80)(obj, *p);
         }
     }
     self->f4 = (self->f4 | 0x80000000) & ~0x20000000;
@@ -382,6 +385,8 @@ void fn_800DFDF0(Obj803EDB70 *arg0) {
 }
 
 void fn_800DFDFC(Obj803EDB70 *arg0) {
+    volatile Obj803EDB70 *varg0 = arg0;
+    Obj803EDB70 *self = (Obj803EDB70 *)arg0;
     void *fn_8000D760(s32);
     void *fn_8037A0D0(void *, const char *, s32, s32);
     s32 fn_8037A394(void *);
@@ -440,7 +445,7 @@ void fn_800DFDFC(Obj803EDB70 *arg0) {
         arg0->f4 &= ~0x10000000;
         arg0->f4 |= 0x20000000;
     case 4:
-        if (!(((volatile Obj803EDB70 *)arg0)->f4 & 0x10000000)) break; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        if (!(varg0->f4 & 0x10000000)) break; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 0x80000000;
         fn_800D8980(0x9C44, 0, 0);
         arg0->f5C = (VEntry *)fn_8000B214(arg0->f54, 0);

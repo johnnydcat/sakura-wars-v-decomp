@@ -90,7 +90,6 @@ s32 fn_801BFF68(void *, s32);
 
 s32 fn_8019F8C0(void *);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 struct StateObj {
     virtual void v00();
@@ -508,7 +507,8 @@ void fn_801C6070(Obj80406FD8 *arg0) {
 
     mgr = lbl_8056FF88;
     if ((mgr != NULL ? mgr->f9C : NULL) != NULL) {
-        fn_801A0730(((T801C6070_e *)(mgr != NULL ? lbl_8056FF88->f9C : NULL))->f4C);
+        T801C6070_e *vT801C6070_e = (T801C6070_e *)(mgr != NULL ? lbl_8056FF88->f9C : NULL);
+        fn_801A0730(vT801C6070_e->f4C);
     }
     if (arg0->f70 != 0) {
         temp_r4 = arg0->f48_r;

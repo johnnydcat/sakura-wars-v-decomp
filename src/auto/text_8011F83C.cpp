@@ -239,6 +239,7 @@ void fn_8011FA84(Obj803FD9C8 *arg0) {
  s32 type;
  f32 value;
  f32 *dest;
+    T_fn_8011FA84_dest *self;
  fn_801A5778(arg0);
  if(!(arg0->f4&0x40000000)) {
  fn_8000FC28();fn_8000FB90(1);mgr=(V_fn_8011FA84_mgr *)fn_8000FBB0(1);
@@ -254,7 +255,8 @@ void fn_8011FA84(Obj803FD9C8 *arg0) {
  fn_80369EA0(mgr->f180,0,count);
  value=fn_801BC04C(arg0);
  fn_80362BB0(mgr);
- ((T_fn_8011FA84_dest *)mgr->f120.p2)->f3C=value;
+    self = (T_fn_8011FA84_dest *)mgr->f120.p2;
+ self->f3C=value;
  if(arg0->f3F8==4 && fn_801B3688((s32)arg0,arg0->f1B4)) goto drawSix;
  type=arg0->f3F8;
  if((u32)(type-9)<=2) goto drawSix;

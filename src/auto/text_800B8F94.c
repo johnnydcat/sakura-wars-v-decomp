@@ -4,6 +4,7 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EC724.h"
 #include "cls/Obj803EC450.h"
+typedef struct StrPool_803B9640 { char s0[23]; char s17[25]; char s30[16]; char s40[15]; char s4F[33]; char s70[56]; } StrPool_803B9640;
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EC724: object behind fn_800BC29C:arg0 (inferred from its accesses, s51) */
 /* S800B9470: first parameter of fn_800B9470 */
@@ -198,7 +199,7 @@ struct T_fn_800BB44C_glyph { T_fn_800BB44C_glyph_MEMBERS };
 typedef struct Outline803B9588 { u8 rec[5][10]; u8 pad[2]; } Outline803B9588;
 extern const Outline803B9588 lbl_803B9588;
 extern const u32 lbl_803B95BC[];
-extern const char lbl_803B9640[];
+extern const StrPool_803B9640 lbl_803B9640;
 
 void fn_8037D0E8();
 
@@ -308,7 +309,7 @@ if(!lbl_8056FE78)lbl_8056FE78=arg0;
 arg0->f0 = 0x4D585447;
 arg0->f1610=0;
 sig.v=*(u32*)fn_8000F660(5);
-if(sig.v!=fn_8037EF34(0x53464E54)) {fn_800179FC((s32)arg0,(void*)lbl_803B9640);goto error;}
+if(sig.v!=fn_8037EF34(0x53464E54)) {fn_800179FC((s32)arg0,(void*)lbl_803B9640.s0);goto error;}
 base=(T_fn_800B8F94_base *)fn_8000F660(5);
 a=(Obj803EC730 *)((u8 *)base+Swap32_B071C(base->f8));
 offset=a->f4; size=a->f8;
@@ -322,7 +323,7 @@ e=(u8*)(Swap32_B071C(size)+(Swap32_B071C(offset)+(u32)d));
 magic.v=*(u32*)e;
 if(magic.v!=fn_8037EF34(0x48465052))e=0;
 font=fn_80363E1C(a,b,c,d,e);
-if(!font){fn_800179FC((s32)arg0,(void*)(lbl_803B9640+0x17));goto error;}
+if(!font){fn_800179FC((s32)arg0,(void*)(lbl_803B9640.s17));goto error;}
 fn_8036491C(fn_80363EEC(font),7);
 arg0->f34[0].f28=0;
 arg0->f34[0].f24=&arg0->f34[1];
@@ -356,7 +357,7 @@ void *fn_800B93D0(Obj803EC750 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EC750;
         if (((s32)arg0->f1608) != 0) {
-            fn_800179FC((s32) arg0, (void *) (lbl_803B9640 + 0x30));
+            fn_800179FC((s32) arg0, (void *) (lbl_803B9640.s30));
         }
         if ((u32) lbl_8056FE78 == (u32) arg0) {
             lbl_8056FE78 = NULL;
@@ -467,7 +468,7 @@ return (s8)(((u32)p-(u32)&arg0->f34[0])/sizeof(arg0->f34[0]));
 }
 }
 entry=arg0->f160C;
-if(!entry){fn_800179FC((s32)arg0,(void*)(lbl_803B9640+0x40));return 0;}
+if(!entry){fn_800179FC((s32)arg0,(void*)(lbl_803B9640.s40));return 0;}
 if(entry->f24) entry->f24->f28=0;
 arg0->f160C=entry->f24;
 entry->f24=arg0->f1608;
@@ -711,7 +712,10 @@ void fn_800B9CC8(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     xEnd = x + var_r6;
     yEnd = y + var_r7;
     for (; y < yEnd; rowOff += 0x18, y++) {
-        rowPtr = ((Obj803EC724_line *)((u8 *)arg0->f18 + rowOff))->f0_c;
+        {
+        Obj803EC724_line *vObj803EC724_line = (Obj803EC724_line *)((u8 *)arg0->f18 + rowOff);
+        rowPtr = vObj803EC724_line->f0_c;
+        }
         for (col = x; col < xEnd; col++) {
             cell = &rowPtr[col];
             type = CharType_BB44C(cell->f0);
@@ -907,7 +911,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                     if (*arg4 == 0) {
                         *arg4 = t;
                     } else if ((u32) *arg4 != (u32) t) {
-                        fn_8000ED4C((char *) (lbl_803B9640 + 0x4F));
+                        fn_8000ED4C((char *) (lbl_803B9640.s4F));
                         return count;
                     }
                     if (arg0->f4 & 0x8000) {
@@ -934,7 +938,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                             for (row = 0; row < 3; row++) {
                                 if (tbl[col + row * 3 + 1] != 0) {
                                     if (count + 4 > arg3) {
-                                        fn_8000ED4C((char *) (lbl_803B9640 + 0x70));
+                                        fn_8000ED4C((char *) (lbl_803B9640.s70));
                                         return count;
                                     }
                                     if (arg0->f4 & 0x8000) {
@@ -960,7 +964,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                         }
                     }
                     if (count + 4 > arg3) {
-                        fn_8000ED4C((char *) (lbl_803B9640 + 0x70));
+                        fn_8000ED4C((char *) (lbl_803B9640.s70));
                         return count;
                     }
                     if (arg0->f4 & 0x8000) {
@@ -1788,7 +1792,7 @@ void fn_800BBF10(void *arg0) {
             fn_8036E564(sp8);
             fn_8036E664(self->f98);
             if (fn_800B7538(self) != 0) {
-                fn_8036E7B4((s32) buf, used, 4, (s32) self + 0x14);
+                fn_8036E7B4((s32) buf, used, 4, (s32)&self->f14);
             } else {
                 fn_8036E6F8((s32) buf, used, 4);
             }
@@ -1924,7 +1928,7 @@ const u32 lbl_803B95BC[33] = {
     0x837E8380, 0x83818382, 0x83848386, 0x83888389, 0x838A838B, 0x838C838D, 0x838F8393, 0x814A814B,
     0
 };
-const char lbl_803B9640[168] = "[FTL] Font not Loaded.\0[FTL] Font Startup Fail.\0Use List Remain\0Text Info Full\0[ERR] Font Texture Surface Error\0[ERR] GnuText : Buffer Overflow!\0[ERR] Text Format";
+const StrPool_803B9640 lbl_803B9640 = { "[FTL] Font not Loaded.", "[FTL] Font Startup Fail.", "Use List Remain", "Text Info Full", "[ERR] Font Texture Surface Error", "[ERR] GnuText : Buffer Overflow!\000[ERR] Text Format\000\000\000\000\000" };
 
 struct Obj803EC750 *lbl_8056FE78 = NULL;
 

@@ -1,5 +1,6 @@
 /* Functions from 0x8008D290 to 0x8008E224, found by decomp-toolkit. */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EAB08.h"
 #include "cls/S800A3B68.h"
@@ -37,6 +38,10 @@ struct T_fn_8008D8F0_hdr { T_fn_8008D8F0_hdr_MEMBERS };
 struct T_fn_8008DF74_obj2 { T_fn_8008DF74_obj2_MEMBERS };
 
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+/* the header fn_8008D8F0 byte-swaps inside the loaded file (at the offset its file header gives) */
+typedef struct HslHeader8D8F0 { u32 f0, f4, wordsOff, wordCount, entriesOff, entryCount, f18, f1C; } HslHeader8D8F0;
+/* Obj803EB2E0 (auto/text_8009A680.c, the instance fn_8009AE4C returns): the member this unit stores */
+typedef struct Obj803EB2E0 { u8 p0[0x1E4]; s32 f1E4; } Obj803EB2E0;
 /* lbl_803EA230: the script command table of this class (id, name, handler set up by the static initializer) */
 typedef struct CmdEntry803EA230 {
     u32 id;
@@ -477,7 +482,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         struct Obj80406E20V *child;
         s32 v;
         T_fn_8008D8F0_hdr *hdr;
-        u32 *h;
+        HslHeader8D8F0 *h;
         u32 *e;
         u32 off;
         s32 i;
@@ -501,24 +506,24 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         hdr = (T_fn_8008D8F0_hdr *)(fn_8008F528(0));
         off = hdr->f8;
         off = ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000));
-        h = (u32 *)((u8 *)hdr + off);
-        h0 = h[0]; h[0] = __lwbrx(&h0, 0);
-        h1 = h[1]; h[1] = __lwbrx(&h1, 0);
-        h2 = h[2]; h[2] = __lwbrx(&h2, 0);
-        h3 = h[3]; h[3] = __lwbrx(&h3, 0);
-        h4 = h[4]; h[4] = __lwbrx(&h4, 0);
-        h5 = h[5]; h[5] = __lwbrx(&h5, 0);
-        h6 = h[6]; h[6] = __lwbrx(&h6, 0);
-        h7 = h[7]; h[7] = __lwbrx(&h7, 0);
-        e = (u32 *)((u8 *)h + h[4]);
-        for (i = 0; i < (s32)h[5]; i++, e += 4) {
+        h = (HslHeader8D8F0 *)((u8 *)hdr + off);
+        h0 = h->f0; h->f0 = __lwbrx(&h0, 0);
+        h1 = h->f4; h->f4 = __lwbrx(&h1, 0);
+        h2 = h->wordsOff; h->wordsOff = __lwbrx(&h2, 0);
+        h3 = h->wordCount; h->wordCount = __lwbrx(&h3, 0);
+        h4 = h->entriesOff; h->entriesOff = __lwbrx(&h4, 0);
+        h5 = h->entryCount; h->entryCount = __lwbrx(&h5, 0);
+        h6 = h->f18; h->f18 = __lwbrx(&h6, 0);
+        h7 = h->f1C; h->f1C = __lwbrx(&h7, 0);
+        e = (u32 *)((u8 *)h + h->entriesOff);   /* entryCount records of 4 words */
+        for (i = 0; i < (s32)h->entryCount; i++, e += 4) {
             e1 = e[1]; e[1] = __lwbrx(&e1, 0);
             e2 = e[2]; e[2] = __lwbrx(&e2, 0);
             e3 = e[3]; e[3] = __lwbrx(&e3, 0);
             e0 = e[0]; e[0] = __lwbrx(&e0, 0);
         }
-        e = (u32 *)((u8 *)h + h[2]);
-        for (i = 0; i < (s32)h[3]; i++, e++) { q0 = *e; *e = __lwbrx(&q0, 0); }
+        e = (u32 *)((u8 *)h + h->wordsOff);
+        for (i = 0; i < (s32)h->wordCount; i++, e++) { q0 = *e; *e = __lwbrx(&q0, 0); }
         if (arg0->fB0) name = arg0->fB0->fC;
         else name = lbl_8056FC10;
         w5.v = fn_803ADAB8((Pair *)&arg0->fA4, lbl_8056F350);
@@ -546,7 +551,7 @@ void fn_8008DF74(Obj803EA408 *arg0) {
     u64 fn_803ADAB8(Pair *, const char *);
     void *fn_800A3B68(void *, s32, s32, s32, s32);
     s32 fn_800A3CB4(s32, s32);
-    void *fn_8009AE4C(void);
+    struct Obj803EB2E0 *fn_8009AE4C(void);
     
     extern char lbl_8056F360[7];
     const char *msg = (const char *) lbl_803EA230;
@@ -584,7 +589,7 @@ void fn_8008DF74(Obj803EA408 *arg0) {
             }
             obj2->f4 = obj2->f4 | 0x1000;
             arg0->f4 = arg0->f4 | 0x8000;
-            M2C_FIELD(fn_8009AE4C(), void **, 0x1E4) = arg0->f94;
+            fn_8009AE4C()->f1E4 = (s32)arg0->f94;
             arg0->f58 = arg0->f58 + 1;
         }
         break;
@@ -619,11 +624,12 @@ extern const Pmf lbl_803C9750;
 void fn_8008E15C(void) {
     extern const Pmf lbl_803C9750;
 
-    *(PtmfConst *)((u8 *)lbl_803EA230 + 0x8) = lbl_803EA230_ptmf218;
-    *(PtmfConst *)((u8 *)lbl_803EA230 + 0x1C) = lbl_803EA230_ptmf224;
-    *(PtmfConst *)((u8 *)lbl_803EA230 + 0x30) = lbl_803EA230_ptmf230;
-    *(PtmfConst *)((u8 *)lbl_803EA230 + 0x44) = lbl_803EA230_ptmf23C;
-    *(PtmfConst *)((u8 *)lbl_803EA230 + 0x58) = lbl_803EA230_ptmf248;
+    /* the first entry through offsetof: mwcc allocates the base register differently for a member access here */
+    *(PtmfConst *)((u32)&lbl_803EA230[0] + offsetof(CmdEntry803EA230, handler)) = lbl_803EA230_ptmf218;
+    lbl_803EA230[1].handler = lbl_803EA230_ptmf224;
+    lbl_803EA230[2].handler = lbl_803EA230_ptmf230;
+    lbl_803EA230[3].handler = lbl_803EA230_ptmf23C;
+    lbl_803EA230[4].handler = lbl_803EA230_ptmf248;
     *(Pmf *)&lbl_803EA230[5].handler = lbl_803C9750;
 }
 

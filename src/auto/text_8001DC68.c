@@ -63,7 +63,10 @@ void fn_8001DD18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
 
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        ((Obj803E5138_fB0 *)((u8 *)arg0->fB0 + offset))->f8 = arg2;
+        {
+        Obj803E5138_fB0 *vObj803E5138_fB0 = (Obj803E5138_fB0 *)((u8 *)arg0->fB0 + offset);
+        vObj803E5138_fB0->f8 = arg2;
+        }
         if (arg0->f98) {
             fn_8001F110(arg0->f8C, arg1);
             if (arg0->fB0) {
@@ -90,7 +93,10 @@ void fn_8001DE18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
     u32 offset;
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        ((Obj803E5138_fB0 *)((u8 *)arg0->fB0+offset))->f9 = arg2;
+        {
+        Obj803E5138_fB0 *vObj803E5138_fB0 = (Obj803E5138_fB0 *)((u8 *)arg0->fB0+offset);
+        vObj803E5138_fB0->f9 = arg2;
+        }
         if (arg0->f98) {
             fn_8001F110(arg0->f8C,arg1);
             if (arg0->fB0) {
@@ -166,7 +172,10 @@ s32 fn_8001E0A4(S8001E0A4 *arg0, u32 arg1) {
         if (!(!ABDA_SWAP16(flags) & 0x100)) {
             x = arg0->f14;
             if (arg1 < ABDA_SWAP32(x)) {
-                p = (T_fn_8001E0A4_p *)(((V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) arg0 + (arg1 * 8)))->f20);
+                {
+                V_fn_8001E0A4_arg0_arg1_8 *vV_fn_8001E0A4_arg0_arg1_8 = (V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) arg0 + (arg1 * 8));
+                p = (T_fn_8001E0A4_p *)(vV_fn_8001E0A4_arg0_arg1_8->f20);
+                }
                 if (p != NULL) {
                     x = p->f8;
                     return (s32) (((u8 *)p) + ABDA_SWAP32(x));

@@ -304,7 +304,7 @@ void *fn_8010B43C(Obj803FB980 *arg0) {
     fn_801A3E10(arg0);
     arg0->f10 = ((u8 *)lbl_803FB980);
     arg0->f34 = &lbl_803FB980[14];
-    fn_8037EEDC((s32) arg0 + 0x4CC, 0, 4);
+    fn_8037EEDC((s32)&arg0->f4CC, 0, 4);
     arg0->f4D0 = 0;
     arg0->f4CC = -1;
     return arg0;
@@ -550,6 +550,7 @@ s32 fn_8010BA78(Obj803FB980 *arg0) {
     s32 flag;
     s32 limit;
     u32 i;
+    V_fn_8010BA78_p *self;
     first = ((void **)lbl_8056FFBC->fD40);
     if (first != NULL) {
         obj = (T_fn_8010BA78_obj *)(*first);
@@ -570,10 +571,11 @@ s32 fn_8010BA78(Obj803FB980 *arg0) {
     mgr = lbl_8056FFBC;
     used = 0;
     count = mgr->f3B4;
-    limit = fn_800B4718((u8 *)arg0->f238 + 0x7AC);
+    limit = fn_800B4718(arg0->f238_p->f7AC[0]);
     p = (void **)mgr->f228;
     for (i = 0; i < count; i++, p++) {
-        if (((V_fn_8010BA78_p *)*p)->fAC & 4) {
+    self = (V_fn_8010BA78_p *)*p;
+        if (self->fAC & 4) {
             used++;
             if (used >= limit) {
                 return 0;
@@ -655,7 +657,7 @@ void fn_8010BD14(Obj803FB920 *arg0) {
     s32 ia, ib;
 
     count = lbl_8056FFBC->fBB0;
-    list = (void **) ((s32)lbl_8056FFBC + 0xBB4);
+    list = (void **) ((s32)&lbl_8056FFBC->fBB4);
     if (lbl_8056FF88 != 0) {
         mgr = lbl_8056FF88->f88;
     } else {
@@ -829,6 +831,7 @@ void fn_8010C2CC(Obj803FB894 *arg0) {
     Obj80406808 *obj;
     void *owner;
     f32 angle;
+    Obj80406808_f46C *self;
     switch(arg0->f34) {
     case 0:
         fn_801A5B18(arg0->f2C,6,0,0,1,lbl_80572758);
@@ -838,10 +841,11 @@ void fn_8010C2CC(Obj803FB894 *arg0) {
         break;
     case 1:
         if(fn_801B3688((s32)arg0->f2C,0x46)) {
-            angle=-fn_800B4758(arg0->f2C->f238+0x7B4);
+            angle=-fn_800B4758((s32)arg0->f2C->f238_p->f7AC[1]);
             owner=lbl_8056FF88 ? lbl_8056FF88->f88:0;
             obj=arg0->f2C;
-            fn_801AF724(owner,obj->f90,((Obj80406808_f46C *)obj->f46C)->f90,0,1,lbl_80572758,angle,lbl_80572758);
+    self = (Obj80406808_f46C *)obj->f46C;
+            fn_801AF724(owner,obj->f90,self->f90,0,1,lbl_80572758,angle,lbl_80572758);
             obj=arg0->f2C;
             ((Obj80406E20V *)obj)->m8019A3D0(0xE);
             arg0->f34++;
@@ -944,12 +948,12 @@ M2C_UNK fn_8010C5EC(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void *p;
+    Obj80406F80 *p;
 
-    p = (void *) arg0;
+    p = (Obj80406F80 *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            fn_8019A2F0((char *) p + 0x34, 0);
+            fn_8019A2F0(&p->f34, 0);
             fn_80017824(p, 0);
         }
         if (arg1 > 0) {

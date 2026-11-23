@@ -205,6 +205,7 @@ void fn_80049A04(Obj803E6378 *arg0) {
     f32 v0;
     s32 ok;
     Obj803E6378_f64_2 *obj;
+    T_8004989C_3 *self;
 
     q = arg0->f2C;
     raw = q->f8;
@@ -216,7 +217,8 @@ void fn_80049A04(Obj803E6378 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = ((T_8004989C_3 *)p->f4[i])->f4;
+    self = (T_8004989C_3 *)p->f4[i];
+        obj = self->f4;
         u0 = obj->f30;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) {
             ok = 0;
@@ -244,6 +246,7 @@ u32 raw,flags,start;
 s32 changed;
 f32 elapsed,duration,remain,total;
 Obj803E6378_f64 *data;
+    Obj803E6378_f64_2 *self;
 flags=arg0->f0;
 if(!(flags&0x40000000)) {
 raw=arg0->f2C->f4;
@@ -252,7 +255,8 @@ changed=0;
 start=arg0->f60;
 arg0->f0|=1;
 while(arg0->f70>=arg0->f6C) {
-raw=((Obj803E6378_f64_2 *)arg0->f64)->f30;
+    self = (Obj803E6378_f64_2 *)arg0->f64;
+raw=self->f30;
 if((s32)ABDA_SWAP32(raw)==0) {
 arg0->f30=arg0->f50;
 arg0->f34=arg0->f54;
@@ -324,7 +328,10 @@ case 1:other=arg0->f24;obj=arg0->f28;base=obj->f56;result=fn_8038155C(obj,other,
 }
 table=arg0->f2C->f0;
 {f32 w,z,y,x;x=arg0->f50;y=arg0->f54;z=arg0->f58;w=arg0->f5C;arg0->f40=x;arg0->f44=y;arg0->f48=z;arg0->f4C=w;}
-arg0->f64=((f32*)((T_8004989C_3 *)table->f4[(s32)arg0->f60])->f4);
+{
+T_8004989C_3 *vT_8004989C_3 = (T_8004989C_3 *)table->f4[(s32)arg0->f60];
+arg0->f64=((f32*)vT_8004989C_3->f4);
+}
 if(arg1) {f32 duration=fn_8004A0F8(arg0,off,SwapF32p_8004747C(arg0->f64+7),SwapF32p_8004747C(arg0->f64+8));arg0->f68=duration;arg0->f6C=arg0->f68;}
 if(SwapU32_80048E44(arg0->f2C->fC)) {
 t=fn_8004A0F8(arg0,off+1,SwapF32p_8004747C(arg0->f64),SwapF32p_8004747C(arg0->f64+1));
@@ -374,7 +381,10 @@ if(arg1==1) goto from_argument;
 return;
 {
  from_data:
- raw=((Obj803E6378_f64_2 *)arg0->f64)->f34;
+ {
+ Obj803E6378_f64_2 *vObj803E6378_f64_2 = (Obj803E6378_f64_2 *)arg0->f64;
+ raw=vObj803E6378_f64_2->f34;
+ }
  if((s32)(((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))<0)return;
  count=arg0->f2C->f0->f0;
  if((((raw>>24)|((raw>>8)&0xFF00)) | ((raw<<24)|((raw<<8)&0xFF0000)))>=(((count>>24)|((count>>8)&0xFF00)) | ((count<<24)|((count<<8)&0xFF0000))))return;

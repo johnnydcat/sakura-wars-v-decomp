@@ -232,8 +232,9 @@ fn_8000B440(p,0x7D0);
 arg0->f4C++;
 break;
 case 1:
-if(((Obj803ED028_f60 *)arg0->f60)->f4&0x20000000) {
-arg0->f64=((Obj803ED028_f60 *)arg0->f60)->f64;
+Obj803ED028_f60 *vObj803ED028_f60 = (Obj803ED028_f60 *)arg0->f60;
+if(vObj803ED028_f60->f4&0x20000000) {
+arg0->f64=vObj803ED028_f60->f64;
 arg0->f4|=0x20000000;
 arg0->f34=lbl_803ECFAC;
 arg0->f4C=0;
@@ -243,6 +244,8 @@ break;
 }
 
 void fn_800CF910(Obj803ED028 *arg0) {
+    volatile Obj803ED028 *varg0 = arg0;
+    Obj803ED028 *self = (Obj803ED028 *)arg0;
  extern Obj803ED438_Ptmf lbl_803ECFB8;
  s32 flags;
  s32 state=arg0->f4C;
@@ -253,7 +256,7 @@ void fn_800CF910(Obj803ED028 *arg0) {
  arg0->f4 = (u32)(flags&0x7FFFFFFF&0xEFFFFFFF);
  return;
  case 1:
- if(((volatile Obj803ED028 *)arg0)->f4&0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+ if(varg0->f4&0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f4|=0x80000000;
  arg0->f34=lbl_803ECFB8;
  arg0->f4C=0;
@@ -363,7 +366,8 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
                 return;
             }
         }
-        flags = ((Vfn_800CFB4C_1 *)(arg0->f58))->f64;
+        Vfn_800CFB4C_1 *vVfn_800CFB4C_1 = (Vfn_800CFB4C_1 *)(arg0->f58);
+        flags = vVfn_800CFB4C_1->f64;
         dir = 0;
         if (flags & 0x20000000) {
             dir = 1;
@@ -522,7 +526,8 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
                 return;
             }
         }
-        flags = ((Vfn_800CFB4C_1 *)(arg0->f58))->f54;
+        Vfn_800CFB4C_1 *vVfn_800CFB4C_12 = (Vfn_800CFB4C_1 *)(arg0->f58);
+        flags = vVfn_800CFB4C_12->f54;
         if (flags & 0x01000000) {
             node = (S800D85C8 *)arg0->f50;
             if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) {
@@ -619,7 +624,8 @@ if(p) p=(Obj803ED3F0 *)fn_800D8200(p,-1);
 arg0->f50=(S800D861C *)p;
 p->f24=1;
 p->f28=0;
-((Vfn_800D0314_0 *)(arg0->f50))->f2C=1;
+Vfn_800D0314_0 *vVfn_800D0314_0 = (Vfn_800D0314_0 *)(arg0->f50);
+vVfn_800D0314_0->f2C=1;
 parent=(arg0->f50);
 p=(Obj803ED3F0 *)fn_8000D760(0x40); if(p) p=(Obj803ED3F0 *)fn_800D8200(p,0); fn_800D8670(parent,p);
 parent=(arg0->f50);

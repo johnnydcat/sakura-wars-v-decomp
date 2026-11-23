@@ -3,6 +3,7 @@
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/Obj803EC724.h"
+typedef struct StrPool_803BC1A8 { char s0[6]; char s6[18]; char s18[20]; char s2C[12]; } StrPool_803BC1A8;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
@@ -21,7 +22,7 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 extern const s32 lbl_803BC088[][2];
-extern const char lbl_803BC1A8[];
+extern const StrPool_803BC1A8 lbl_803BC1A8;
 
 extern u8 lbl_803B9758[];
 
@@ -249,7 +250,7 @@ void fn_800EE678(Obj803F7948 *arg0) {
     s32 count;
 
     str = 0;
-    fn_803AC664(&str, lbl_803BC1A8, arg0->f6BC + 1, arg0->f6D4);
+    fn_803AC664(&str, lbl_803BC1A8.s0, arg0->f6BC + 1, arg0->f6D4);
     fn_803ACA8C(&str);
     fn_800B9C4C(&arg0->fA8[7]);
     if (str != 0) {
@@ -333,7 +334,7 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
     case 0:
         p = fn_8001787C(0x168);
         if (p != 0) {
-            p = fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BC1A8 + 6), (s32)(lbl_803BC1A8 + 0x18), 0, 0, 0);
+            p = fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BC1A8.s6), (s32)(lbl_803BC1A8.s18), 0, 0, 0);
         }
         arg0->f9C = (Obj803EC2F0 *)p;
         arg0->f58++;
@@ -345,7 +346,7 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
         b = ((void *(*)(s32, u32, s32)) fn_800A8C9C)(arg0->f9C->f48, 0x41425253, arg0->f9C->f4C);
         c = ((void *(*)(s32, u32, s32)) fn_800A8C9C)(arg0->f9C->f48, 0x47545041, arg0->f9C->f4C);
         if (a == 0 || b == 0 || c == 0) {
-            fn_800179FC((s32)arg0, (void *)(lbl_803BC1A8 + 0x2C));
+            fn_800179FC((s32)arg0, (void *)(lbl_803BC1A8.s2C));
             goto fail;
         }
         p = fn_8001787C(0x164);
@@ -653,6 +654,6 @@ const s32 lbl_803BC088[36][2] = {
     29, 29, 30, 30, 31, 31, 32, 32,
     33, 33, 34, 34, 35, 35, 36, 36
 };
-extern const char lbl_803BC1A8[56] = "%d/%d\0" "def+LONGDAY/SOUND\0LD_SOUND_VIEWER.BFX\0" "Chunk Error";
+extern const StrPool_803BC1A8 lbl_803BC1A8 = { "%d/%d", "def+LONGDAY/SOUND", "LD_SOUND_VIEWER.BFX", "Chunk Error" };
 
 } /* extern "C" */

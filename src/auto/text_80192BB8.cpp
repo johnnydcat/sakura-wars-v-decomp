@@ -332,7 +332,9 @@ typedef struct N_fn_80192DD4_arg0 { N_fn_80192DD4_arg0_MEMBERS } N_fn_80192DD4_a
     u8 p54[0x40]; \
     s32 f94; \
     u8 p98[0x50]; \
-    s32 fE8;
+    s32 fE8; \
+    u8 pEC[0x28]; \
+    f32 f114[3][4];
 typedef struct N_fn_80192DD4_e { N_fn_80192DD4_e_MEMBERS } N_fn_80192DD4_e;
 void fn_80192DD4(Obj80405854 *arg0) {
     extern s32 lbl_8056FF6C;
@@ -468,7 +470,7 @@ case 5: c5:
                     q.v[3] = 0;
                     ((f32 *)q.v)[1] = lbl_80573424;
                     fn_8039E338(mtx, mtx, &q);
-                    fn_8039E270((u8 *)e + 0x114, (s32)mtx);
+                    fn_8039E270(e->f114, (s32)mtx);
                     e->fE8 |= 2;
                 } else if (a->f46C != 0) {
                     a = a->f46C;
@@ -518,7 +520,8 @@ case 5: c5:
             }
         sdone:
             if (k >= 0) {
-                fn_801A0C20(((Vfn_80192DD4_0 *)(lbl_8056FF88 != 0 ? lbl_8056FF88->f9C : 0))->f48, k, 0, 1, -1, snd);
+                Vfn_80192DD4_0 *vVfn_80192DD4_0 = (Vfn_80192DD4_0 *)(lbl_8056FF88 != 0 ? lbl_8056FF88->f9C : 0);
+                fn_801A0C20(vVfn_80192DD4_0->f48, k, 0, 1, -1, snd);
             }
         }
     }

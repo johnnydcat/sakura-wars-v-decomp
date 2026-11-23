@@ -2037,7 +2037,10 @@ if((u32)&t1fa.str != 0) { ref=t1fa.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,
 t205.value=arg0->f38; t205.str=NULL; t205.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60.s205),&t205);
 if((u32)&t205.str != 0) { ref=t205.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
-idx=((Hdr*)arg0)->lo;
+{
+Hdr *vHdr = (Hdr *)arg0;
+idx=vHdr->lo;
+}
 t20c.str=NULL; t20c.value=idx; t20c.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60.s20C),&t20c);
 if((u32)&t20c.str != 0) { ref=t20c.str; if(ref && --ref->f8==0) fn_8037D0E8(ref,0); }
@@ -2242,7 +2245,7 @@ void fn_800A6BDC(s32 arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_800A6C38(Obj803EC088 *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
 
-    extern void *lbl_8056FE40;
+    extern Obj803EC088 *lbl_8056FE40;
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = lbl_803EC088;
@@ -2262,7 +2265,7 @@ M2C_UNK fn_800A6C38(Obj803EC088 *arg0, s32 arg1) {
 void *fn_800A6CB0(Obj803EC088 *arg0, s32 arg1) {
     M2C_UNK fn_800A806C(s32, Obj803EC050 *);
 
-    extern void *lbl_8056FE40;
+    extern Obj803EC088 *lbl_8056FE40;
     Obj803EC050 *node;
 
     if (arg0 != NULL) {
@@ -2857,7 +2860,7 @@ void *fn_800A81E0(Obj803EC050 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *fn_800A824C(Obj803EC050 *arg0, s32 arg1) {
 
-extern void *lbl_8056FE40;
+extern Obj803EC088 *lbl_8056FE40;
 Obj803DFE00V *p;
 if(arg0) {
 p=((Obj803DFE00V *)arg0->f150);
@@ -2876,7 +2879,7 @@ return arg0;
 s32 fn_800A8324(Obj803EC050 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 void fn_800A809C(Obj803EC088 *, Obj803EC050 *);
 M2C_UNK strncpy(void *, s32, s32);
-extern void *lbl_8056FE40;
+extern Obj803EC088 *lbl_8056FE40;
 if (arg0->f4 & 0x80000000) return 0;
 if (lbl_8056FE40 == 0) { arg0->f4_1 |= 0x40000000; return 0; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f34 = arg4;
@@ -2897,7 +2900,7 @@ return 1;
 
 s32 fn_800A8400(Obj803EC050 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK strncpy(void *, s32, s32);
-    extern void *lbl_8056FE40;
+    extern Obj803EC088 *lbl_8056FE40;
 
     if (arg0->f4 & 0x80000000) {
         return 0;
@@ -2923,7 +2926,7 @@ s32 fn_800A8400(Obj803EC050 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 s32 fn_800A84D0(Obj803EC050 *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(Obj803EC088 *, Obj803EC050 *);
-    extern void *lbl_8056FE40;
+    extern Obj803EC088 *lbl_8056FE40;
 
     if (arg0->f4 & 0x80000000) {
         return 0;
@@ -2949,7 +2952,7 @@ s32 fn_800A84D0(Obj803EC050 *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_800A8570(Obj803EC050 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK strncpy(void *,s32,s32);
-extern void *lbl_8056FE40;
+extern Obj803EC088 *lbl_8056FE40;
 T_fn_800A8570_p *p;
 if(arg0->f4&0x80000000) return 0;
 if(!lbl_8056FE40) {arg0->f4_1|=0x40000000; return 0;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -2965,7 +2968,7 @@ arg0->f148=0;
 arg0->f14C=0;
 arg0->f150=0;
 arg0->f154=0;
-if(((s32)((Obj803EC088 *)lbl_8056FE40)->f44)==0) {
+if(((s32)lbl_8056FE40->f44)==0) {
 p=fn_800A812C(lbl_8056FE40,arg0);
 if(p) {
 arg0->f4=(arg0->f4_1&0x7FFFFFFF)|0x20000000;
@@ -2987,7 +2990,7 @@ s32 fn_800A8688(Obj803EC050 *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 fn_800A86A4(T_fn_800A86A4_arg0 *arg0) {
-    extern void *lbl_8056FE40;
+    extern Obj803EC088 *lbl_8056FE40;
 
     if (arg0->f4 & 0x8000) {
         ((Obj803DFE00V *) lbl_8056FE40)->m803ABC68();
@@ -3369,4 +3372,4 @@ __declspec(section ".rodata") char lbl_803B8E88[0xE] = "illigal chunk";
 
 Obj803EBFC8 *lbl_8056FE38 = 0;
 Obj803EC000 *lbl_8056FE3C = 0;
-void *lbl_8056FE40 = 0;
+Obj803EC088 *lbl_8056FE40 = 0;

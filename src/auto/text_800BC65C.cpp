@@ -8,17 +8,18 @@
 #include "cls/Obj803EC0E0.h"
 #include "cpp/Obj803DF4E0.hpp"
 #include "cpp/Obj803DFE00.hpp"
+typedef struct StrPool_803B9708 { char s0[11]; char sB[18]; char s1D[10]; char s27[8]; char s2F[6]; char s35[11]; } StrPool_803B9708;
+typedef struct StrPool_803B96E8 { char s0[15]; char sF[17]; } StrPool_803B96E8;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T_fn_800BCDF0_arg0: first parameter of fn_800BCDF0 */
-typedef struct T_fn_800BCDF0_arg0 { u8 p0[0xB8]; s32 fB8[1]; u8 pBC[0x3C]; s32 fF8; } T_fn_800BCDF0_arg0;
 /* S800BCF58: first parameter of fn_800BCF58 */
 #define S800BCF58_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S800BCF58 { S800BCF58_MEMBERS } S800BCF58;
 /* Obj803EC7F8: first parameter of fn_800BD5F4, fn_800BD600 (merged: same object) */
+typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 typedef struct Obj803EC7F8 {
     s32 f0;
     u32 f4;
@@ -35,8 +36,7 @@ typedef struct Obj803EC7F8 {
     u16 f34;
     u16 f36;
     u8 f38[30];
-    u8 f56[1];
-    u8 p57[0x1D];
+    u8 f56[30];
     struct T_fn_800BD9F0_p *f74;
     s32 f78;
     u8 f7C;
@@ -97,9 +97,8 @@ typedef struct Obj803EC7C0 {
     s32 f28;
     u8 p2C[0x8];
     struct Obj803EC7C0_f34 *f34;
-    u8 f38[0x80];
-    s32 fB8[1];
-    u8 pBC[0x3C];
+    union ScriptValue f38[16]; /* per slot: the iterator of the found entry (fn_803AD26C-initialised) */
+    s32 fB8[16]; /* per slot: found */
     s32 fF8;
     s32 fFC;
     s32 f100;
@@ -118,7 +117,6 @@ typedef struct S800BCA14_p { S800BCA14_p_MEMBERS } S800BCA14_p;
 typedef struct Obj803EC7C0_f34 Obj803EC7C0_f34;
 typedef struct Obj803EC830_f14 Obj803EC830_f14;
 typedef struct Obj803EC7C0_f34_f0 Obj803EC7C0_f34_f0;
-typedef struct T_fn_800BCDF0_entry T_fn_800BCDF0_entry;
 typedef struct T_fn_800BD9F0_p T_fn_800BD9F0_p;
 #define Obj803EC7C0_f34_MEMBERS \
     struct Obj803EC7C0_f34_f0 *f0;
@@ -136,18 +134,13 @@ struct Obj803EC830_f14 { Obj803EC830_f14_MEMBERS };
     s32 fB8; \
     s32 fBC;
 struct Obj803EC7C0_f34_f0 { Obj803EC7C0_f34_f0_MEMBERS };
-#define T_fn_800BCDF0_entry_MEMBERS \
-    u8 p0[0x38]; \
-    u32 f38; \
-    u32 f3C;
-struct T_fn_800BCDF0_entry { T_fn_800BCDF0_entry_MEMBERS };
 #define T_fn_800BD9F0_p_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8;
 struct T_fn_800BD9F0_p { T_fn_800BD9F0_p_MEMBERS };
-extern const char lbl_803B96E8[];
-extern const char lbl_803B9708[];
+extern const StrPool_803B96E8 lbl_803B96E8;
+extern const StrPool_803B9708 lbl_803B9708;
 extern void *lbl_803EC788[];
 extern void *lbl_803EC7C0[];
 extern void *lbl_803EC7F8[];
@@ -161,7 +154,6 @@ typedef struct BDRecord { u16 a,b; BDRecordPart parts[2]; } BDRecord;
 
 M2C_UNK fn_8037D388(s32, s32, s32);
 
-typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 
 extern M2C_UNK lbl_8043B210[24];
 
@@ -373,7 +365,7 @@ void fn_800BCA14(Obj803EC788 *arg0) {
         v = p->f4;
         if (v & 0x80000000) break;
         if ((v & 0x40000000) || !(v & 0x20000000)) {
-            fn_800179FC((s32) arg0, (char *)lbl_803B96E8);
+            fn_800179FC((s32) arg0, (char *)lbl_803B96E8.s0);
             goto fail;
         }
         S800BCA14_p *vS800BCA14_p = (S800BCA14_p *)p;
@@ -397,7 +389,7 @@ void fn_800BCA14(Obj803EC788 *arg0) {
         v = q->f4;
         if (v & 0x80000000) break;
         if ((v & 0x40000000) || !(v & 0x20000000)) {
-            fn_800179FC((s32) arg0, (void *) (lbl_803B96E8 + 0xF));
+            fn_800179FC((s32) arg0, (void *) (lbl_803B96E8.sF));
             goto fail;
         }
         arg0->f40 = fn_800AC05C(q);
@@ -441,17 +433,17 @@ void *fn_800BCC64(Obj803EC7C0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800B9868(void *, s32, s32);
     void *fn_8000D760(s32);
 
-    u8 *end;
-    u8 *p;
+    ScriptValue *end;
+    ScriptValue *p;
     Obj803DFE00V *obj;
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = lbl_803EC7C0;
     p = arg0->f38;
-    end = (u8 *)&arg0->fB8;
+    end = (ScriptValue *)&arg0->fB8;
     do {
         fn_803AD26C((M2C_UNK *) p);
-        p += 8;
+        p++;
     } while (p < end);
     arg0->f34 = (Obj803EC7C0_f34 *)(arg2);
     fn_803B0344(arg2, 0xFF);
@@ -470,7 +462,7 @@ void *fn_800BCC64(Obj803EC7C0 *arg0, s32 arg1, s32 arg2) {
 void *fn_800BCD20(Obj803EC7C0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EC7C0;
-        fn_800BCF68((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)(arg0)))))));
+        fn_800BCF68(arg0);
         if (arg0->f108 != NULL) {
             delete (arg0->f108);
             arg0->f108 = 0;
@@ -486,11 +478,11 @@ void *fn_800BCD20(Obj803EC7C0 *arg0, s32 arg1) {
 void fn_800BCDB8(Obj803EC7C0 *arg0) {
     M2C_UNK fn_800BCF68(Obj803EC7C0 *);
 
-    fn_800BCF68((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)(arg0)))))));
+    fn_800BCF68(arg0);
     arg0->f18 = arg0->f18 | 0x80000000;
 }
 
-void fn_800BCDF0(T_fn_800BCDF0_arg0 *arg0,s32 arg1) {
+void fn_800BCDF0(Obj803EC7C0 *arg0,s32 arg1) {
 M2C_UNK fn_800179FC(s32,void *,...);
 M2C_UNK fn_803AD26C(M2C_UNK *);
 void fn_803AD31C(void *,void *);
@@ -501,23 +493,23 @@ u64 fn_803AD888(void *,s32);
 
 extern s32 *lbl_8056FE80;
 ScriptValue it,first,value,next;
-if(arg0->fF8>=16) { fn_800179FC((s32)arg0,(void *)lbl_803B9708);return; }
-if(!lbl_8056FE80) { fn_800179FC((s32)arg0,(void *)(lbl_803B9708+11));return; }
+if(arg0->fF8>=16) { fn_800179FC((s32)arg0,(void *)lbl_803B9708.s0);return; }
+if(!lbl_8056FE80) { fn_800179FC((s32)arg0,(void *)(lbl_803B9708.sB));return; }
 fn_803AD26C((M2C_UNK *)&it);
 fn_803AD31C(&it,lbl_8056FE80);
-first.value=fn_803AD6E0(&it,(s32)(lbl_803B9708+0x1D),0);
+first.value=fn_803AD6E0(&it,(s32)(lbl_803B9708.s1D),0);
 it.words[0]=first.words[0];it.words[1]=first.words[1];
 while(fn_803AD36C(&it)!=0xC0) {
-value.value=fn_803ADAB8(&it,lbl_803B9708+0x27);
+value.value=fn_803ADAB8(&it,lbl_803B9708.s27);
 if(arg1==(s32)value.words[1]) {
-T_fn_800BCDF0_entry *entry =(T_fn_800BCDF0_entry *)((u8 *)arg0+arg0->fF8*8);
-entry->f38=it.words[0];
-entry->f3C=it.words[1];
+ScriptValue *entry =&arg0->f38[arg0->fF8];
+entry->words[0]=it.words[0];
+entry->words[1]=it.words[1];
 (arg0->fB8[arg0->fF8])=1;
 arg0->fF8++;
 return;
 }
-next.value=fn_803AD888(&it,(s32)(lbl_803B9708+0x1D));
+next.value=fn_803AD888(&it,(s32)(lbl_803B9708.s1D));
 it.words[0]=next.words[0];it.words[1]=next.words[1];
 }
 (arg0->fB8[arg0->fF8])=0;
@@ -529,11 +521,12 @@ void fn_800BCF58(S800BCF58 *arg0) {
 }
 
 M2C_UNK fn_800BCF68(Obj803EC7C0 *arg0) {
-if (((volatile Obj803EC7C0 *)arg0)->f4 & 0x4000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    volatile Obj803EC7C0 *varg0 = arg0;
+if (varg0->f4 & 0x4000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4 &= ~0x4000;
 fn_800BDB70();
 }
-if (((volatile Obj803EC7C0 *)arg0)->f4 & 0x2000) { Obj803DFE00V *p = arg0->f108;
+if (varg0->f4 & 0x2000) { Obj803DFE00V *p = arg0->f108;
 arg0->f4 &= ~0x2000;
 fn_800B9C4C(p);
 }
@@ -569,7 +562,7 @@ void fn_800BCFCC(Obj803EC7C0 *arg0) {
     if (flags & 0x8000) {
         if ((arg0->f34->f0->f4 & 0x08000000)
             || (arg0->f34->f0->f4 & 0x40000000)) {
-            fn_800BCF68((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)((Obj803EC7C0 *)(arg0)))))));
+            fn_800BCF68(arg0);
             return;
         }
         if ((flags & 0x4000) && (fn_800BDBBC() == 0)) {
@@ -589,11 +582,11 @@ void fn_800BCFCC(Obj803EC7C0 *arg0) {
                 arg0->f100 = -1;
                 arg0->f104 = -1;
             }
-            temp_r29 = fn_800BD29C(arg0, var_r31, (u32) var_r30, (s32) (lbl_803B9708 + 0x2F));
-            temp_r28 = fn_800BD29C(arg0, var_r31, (u32) var_r30, (s32) (lbl_803B9708 + 0x35));
+            temp_r29 = fn_800BD29C(arg0, var_r31, (u32) var_r30, (s32) (lbl_803B9708.s2F));
+            temp_r28 = fn_800BD29C(arg0, var_r31, (u32) var_r30, (s32) (lbl_803B9708.s35));
             if ((arg0->fB8[var_r31]) != 0) {
                 if (temp_r29 > arg0->f100) {
-                    t0.value = fn_803AD6E0((u8 *) arg0 + var_r31 * 8 + 0x38, (s32) (lbl_803B9708 + 0x2F), temp_r29);
+                    t0.value = fn_803AD6E0(&arg0->f38[var_r31], (s32) (lbl_803B9708.s2F), temp_r29);
                     a = t0;
                     t1.value = fn_803AD5E0(&a, 0);
                     b = t1;
@@ -604,7 +597,7 @@ void fn_800BCFCC(Obj803EC7C0 *arg0) {
                     arg0->f4 |= 0x4000;
                 }
                 if ((lbl_8056FE84 != 0) && (temp_r28 >= 0)) {
-                    u0.value = fn_803AD6E0((u8 *) ((s32) arg0 + var_r31 * 8 + 0x38), (s32) (lbl_803B9708 + 0x35), temp_r28);
+                    u0.value = fn_803AD6E0((u8 *) ((s32) arg0 + var_r31 * 8 + 0x38), (s32) (lbl_803B9708.s35), temp_r28);
                     d = u0;
                     u1.value = fn_803AD5E0(&d, 0);
                     e = u1;
@@ -647,7 +640,7 @@ s32 fn_800BD29C(Obj803EC7C0 *arg0,s32 arg1,u32 arg2,s32 arg3) {
  ScriptValue it, element, first, fetched, value, next;
  s32 result, index;
  if(arg1<0 || arg1>=arg0->fF8 || (arg0->fB8[arg1])==0) return -1;
- first.value=fn_803AD6E0(arg0->f38+arg1*8,arg3,0);
+ first.value=fn_803AD6E0(&arg0->f38[arg1],arg3,0);
  result=-1; index=0;
  it.words[0]=first.words[0]; it.words[1]=first.words[1];
  while(fn_803AD36C(&it)!=0xC0) {
@@ -786,7 +779,6 @@ void fn_800BD648(Obj803EC7F8 *arg0) {
     u32 interval;
     u8 next;
     u8 round;
-    u8 *entry;
 
     state = ((s32)arg0->f8C);
     if (state != 0) {
@@ -811,8 +803,7 @@ void fn_800BD648(Obj803EC7F8 *arg0) {
         if (interval == 0) interval = 1;
         if (arg0->f88 != 0) interval = 1;
         if (arg0->f7C % interval == 0) {
-            entry = (u8 *)arg0 + arg0->f7D;
-            if (lbl_8056F4B0[0] != entry[0x56] || lbl_8056F4B0[1] != entry[0x38]) {
+            if (lbl_8056F4B0[0] != arg0->f56[arg0->f7D] || lbl_8056F4B0[1] != arg0->f38[arg0->f7D]) {
                 if (arg0->f80 != 0) {
                     if (WPADIsMotorEnabled() != 0) {
                         for (i = 0; i < 4; i++) WPADControlMotor(i,1);
@@ -992,10 +983,6 @@ s32 fn_800BDBBC(void) {
 }
 
 
-typedef struct T_fn_800BDBD8_i {
-    u8 pad0[0x56];
-    u8 f56;
-} T_fn_800BDBD8_i;
 M2C_UNK fn_800BDBD8(Obj803EC7F8 *arg0, M2C_UNK arg1) {
     void fn_800BD5F4(Obj803EC7F8 *);
     Obj803EC7F8 *p;
@@ -1015,7 +1002,7 @@ M2C_UNK fn_800BDBD8(Obj803EC7F8 *arg0, M2C_UNK arg1) {
     }
     i = 0;
     while (i < n) {
-        ((T_fn_800BDBD8_i *)((u8 *)p + i++))->f56 = 1;
+        p->f56[i++] = 1;
     }
     fn_800BD5F4(p);
     p->f84 = 1;
@@ -1376,8 +1363,8 @@ void *lbl_803EC830[4] = {
 };
 
 /* .rodata 803B96E8-803B9748 */
-extern const char lbl_803B96E8[32] = "Fail File Read\0" "Fail Melt";
-extern const char lbl_803B9708[64] = "Movie Full\0Vib Chunk not set\0VibStream\0movieId\0" "Frame\0Text";
+extern const StrPool_803B96E8 lbl_803B96E8 = { "Fail File Read", "Fail Melt\000\000\000\000\000\000\000" };
+extern const StrPool_803B9708 lbl_803B9708 = { "Movie Full", "Vib Chunk not set", "VibStream", "movieId", "Frame", "Text\000\000\000\000\000\000" };
 
 s32 *lbl_8056FE80 = 0;
 s32 lbl_8056FE84 = 0;

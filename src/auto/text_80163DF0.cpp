@@ -11,6 +11,7 @@ typedef struct S_fn_80163FB0_arg0 {
 #include "cls/Obj803EC830.h"
 #include "cls/Obj80407188.h"
 #include "cpp/Obj803DFE00.hpp"
+typedef struct StrPool_803C0808 { char s0[73]; char s49[55]; } StrPool_803C0808;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -57,7 +58,7 @@ void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
     void *fn_801645E4(void *, s32, s32);
     s32 fn_801C173C(void *);
     s32 fn_801CE0D8(s32);
-    extern const char lbl_803C0808[];
+    extern const StrPool_803C0808 lbl_803C0808;
     extern void *lbl_8056FF28;
     extern const f32 lbl_80573150;
     extern const f32 lbl_80573154;
@@ -72,7 +73,7 @@ void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
         res = 0;
     }
     if (res == 0) {
-        fn_8000ECA8(lbl_803C0808, fn_801CE0D8(arg0->f94));
+        fn_8000ECA8(lbl_803C0808.s0, fn_801CE0D8(arg0->f94));
         return NULL;
     }
     obj = (Obj80403420 *)fn_8000D760(0x200);
@@ -100,7 +101,7 @@ void *fn_80163F20(Obj804033D0 *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FF28;
 
     fn_800177E8(arg0);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32)&arg0->f34, arg2);
     arg0->f10 = lbl_804033D0;
     arg0->f34 = ((u8 *)lbl_804033D0) + 0x38;
     arg0->f0 = 0x4E534153;
@@ -171,7 +172,7 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  s32 fn_801CD08C(s32);
  s32 fn_801CD534(s32,s32);
  M2C_UNK fn_8037EEDC(s32,s32,s32);
- extern const char lbl_803C0808[];
+ extern const StrPool_803C0808 lbl_803C0808;
  extern T_lbl_8056FF68 *lbl_8056FF68;
  s32 second;
  u32 count, flags;
@@ -187,6 +188,7 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  s32 busy;
  s32 *sys;
  u32 j;
+    T80164154_e *self;
  if(arg0->flags&0x40000000) return;
  switch(arg0->state) {
  case 0:
@@ -235,8 +237,9 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  for(j=0;j<arg0->count;j++){
  child=(Obj80407188 *)arg0->items[j];
  if(child && !(child->f4&0x20000000)){
- if(((T80164154_e *)arg0->items[j])->f4&0x40000000){
- fn_8000ED4C(lbl_803C0808+0x49);fn_80164050(((Obj804033D0 *)arg0));
+    self = (T80164154_e *)arg0->items[j];
+ if(self->f4&0x40000000){
+ fn_8000ED4C(lbl_803C0808.s49);fn_80164050(((Obj804033D0 *)arg0));
  }
  ready=0;break;
  }
@@ -363,7 +366,7 @@ extern const f32 lbl_80573150 = 100.0f;
 extern const f32 lbl_80573154 = 0.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const char lbl_803C0808[128] = "[Slg] SlgArmsSmallNCCreateInst() There is no small nc material.(name=%s)\000[Error][SLG][SmallNC] Failed sprite resource load.";
+extern const StrPool_803C0808 lbl_803C0808 = { "[Slg] SlgArmsSmallNCCreateInst() There is no small nc material.(name=%s)", "[Error][SLG][SmallNC] Failed sprite resource load.\000\000\000\000" };
 
 void *lbl_8056FF28 = 0;
 

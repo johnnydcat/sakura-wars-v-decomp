@@ -112,12 +112,15 @@ void fn_80083314(Obj803E92C0 *arg0);
 M2C_UNK fn_80017824(void *, s32);
 M2C_UNK fn_80017884(void *);
 
+/* lbl_803E9250: the script command table of this class (id, name, handler set up by the static initializer) */
+typedef struct { u32 a, b, c; } Ptmf_80083BC4;
+typedef struct { u32 id; u32 name; Ptmf_80083BC4 fn; } Ent_80083BC4;
 void *fn_80082D1C(Obj803E92F8 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80078680(void *, M2C_UNK, s32);
     void fn_80082D88(Obj803E92F8 *);
     M2C_UNK fn_8009518C(void *, void *);
     extern u32 lbl_803E92F8[0x10];
-    extern const u32 lbl_803E9250[0x14];
+    extern const Ent_80083BC4 lbl_803E9250[4];
 
     fn_80078680(arg0, arg1, 0x10F);
     arg0->f10 = lbl_803E92F8;
@@ -518,8 +521,6 @@ p++;
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct { u32 a, b, c; } Ptmf_80083BC4;
-typedef struct { u32 id; u32 name; Ptmf_80083BC4 fn; } Ent_80083BC4;
 
 extern char lbl_8056F240[];
 extern char lbl_8056F248[];
@@ -545,7 +546,12 @@ extern void fn_80093DC0();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-extern __declspec(section ".data") const u32 lbl_803E9250[0x14] = { 0x1, (u32)&lbl_8056F240, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F248, 0x0, 0x0, 0x0, 0x10B1001, (u32)&lbl_8056F250, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F258, 0x0, 0x0, 0x0 };
+extern __declspec(section ".data") const Ent_80083BC4 lbl_803E9250[4] = {
+    { 0x1, (u32)&lbl_8056F240, { 0x0, 0x0, 0x0 } },
+    { 0x2, (u32)&lbl_8056F248, { 0x0, 0x0, 0x0 } },
+    { 0x10B1001, (u32)&lbl_8056F250, { 0x0, 0x0, 0x0 } },
+    { 0x0, (u32)&lbl_8056F258, { 0x0, 0x0, 0x0 } },
+};
 extern __declspec(section ".data") const char lbl_803E92A0[0x10] = "Collision:%d";
 __declspec(section ".data") char lbl_803E92B0[0x10] = "ClickLayer Full";
 __declspec(section ".data") u32 lbl_803E92C0[0xE] = { 0x0, 0x0, (u32)((void (*)())fn_80082F18), (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_803ABC68, (u32)fn_803ABC6C, (u32)fn_800834D4, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8 };
@@ -557,10 +563,11 @@ static Ptmf_80083BC4 lbl_803E9350 = { 0x0, 0xFFFFFFFF, (u32)fn_80082E7C };
 extern const Pmf lbl_803C9750;
 
 void fn_80083BC4(void) {
-    *(Pmf *)&((Ent_80083BC4 *)lbl_803E9250)[0].fn = *(Pmf *)&lbl_803E9338;
-    *(Pmf *)&((Ent_80083BC4 *)lbl_803E9250)[1].fn = *(Pmf *)&lbl_803E9344;
-    *(Pmf *)&((Ent_80083BC4 *)lbl_803E9250)[2].fn = *(Pmf *)&lbl_803E9350;
-    *(Pmf *)&((Ent_80083BC4 *)lbl_803E9250)[3].fn = lbl_803C9750;
+    /* the table is const data that the initializer fills in (mwcc stores to const first) */
+    *(Pmf *)&const_cast<Ent_80083BC4 *>(lbl_803E9250)[0].fn = *(Pmf *)&lbl_803E9338;
+    *(Pmf *)&const_cast<Ent_80083BC4 *>(lbl_803E9250)[1].fn = *(Pmf *)&lbl_803E9344;
+    *(Pmf *)&const_cast<Ent_80083BC4 *>(lbl_803E9250)[2].fn = *(Pmf *)&lbl_803E9350;
+    *(Pmf *)&const_cast<Ent_80083BC4 *>(lbl_803E9250)[3].fn = lbl_803C9750;
 }
 
 #pragma force_active on

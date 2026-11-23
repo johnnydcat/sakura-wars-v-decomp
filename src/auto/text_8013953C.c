@@ -31,7 +31,7 @@ typedef struct Obj8040014C_f4C { Obj8040014C_f4C_MEMBERS } Obj8040014C_f4C;
 /* S8013A178_f4C: object pointed to by S8013A178.f4C (pointee struct, s52) */
 #define S8013A178_f4C_MEMBERS \
     u8 p0[0x238]; \
-    void *f238;
+    struct S801A67E0_f238 *f238;
 typedef struct S8013A178_f4C { S8013A178_f4C_MEMBERS } S8013A178_f4C;
 /* S_SelValue8013AC4C_8013953C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013953C_MEMBERS \
@@ -48,7 +48,7 @@ typedef struct S801391B0 { S801391B0_MEMBERS } S801391B0;
     u8 p0[0x90]; \
     s32 f90; \
     u8 p94[0x1A4]; \
-    void *f238;
+    struct S801A67E0_f238 *f238;
 typedef struct S801392DC { S801392DC_MEMBERS } S801392DC;
 /* S8013A178: first parameter of fn_8013A178 */
 #define S8013A178_MEMBERS \
@@ -386,7 +386,7 @@ for(i=0;i<total;p++,i++) {
 flag=fn_801C113C(*p)==1;
 if(flag) count--;
 }
-if(fn_800B4718((u8*)arg0->f238+0x7AC)>count){
+if(fn_800B4718(arg0->f238->f7AC[0])>count){
 obj1->f0=0x65;
 obj1->f4=1;
 index=fn_8039E1C8(6);
@@ -417,7 +417,7 @@ for(i=0;i<total;p++,i++) {
 flag=fn_801C113C(*p)==0;
 if(flag) count--;
 }
-if(fn_800B4718((u8*)arg0->f238+0x7B4)>count){
+if(fn_800B4718(arg0->f238->f7AC[1])>count){
 obj1->f0=0x6A;
 obj1->f4=2;
 index=fn_8039E1C8(6);
@@ -837,8 +837,8 @@ f32 f30, f31, f1;
 s32 r30, res, n;
 u32 old;
 f30 = fn_8039E128(1.0f);
-f31 = fn_800B4758((s32)((u8*)arg0->f4C->f238 + 0x7bc));
-f1 = fn_800B4758((s32)((u8*)arg0->f4C->f238 + 0x7c4));
+f31 = fn_800B4758((s32)arg0->f4C->f238->f7AC[2]);
+f1 = fn_800B4758((s32)arg0->f4C->f238->f7AC[3]);
 state = (T_fn_8013A178_state *)((u8*)arg0->f4C + 0x4cc);
 r30 = 1;
 if (f30 <= f31) {
@@ -960,14 +960,14 @@ M2C_UNK fn_8013A5D0(Obj80406F80 *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
-void *fn_8013A640(void *arg0, s32 arg1) {
+void *fn_8013A640(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -998,8 +998,8 @@ void fn_8013A6CC(s32 arg0, s32 arg1) {
 }
 
 void fn_8013A6D4(s32 arg0, s32 arg1) {
-    void *fn_8013A640(void *, s32);
-    fn_8013A640((char *) arg0 - 0x34, arg1);
+    void *fn_8013A640(Obj80406F80 *, s32);
+    fn_8013A640((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8013A6DC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

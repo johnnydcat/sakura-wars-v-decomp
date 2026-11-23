@@ -452,11 +452,13 @@ M2C_UNK fn_801E1018(Obj804087E0 *arg0) {
  s32 model,result;
     Obj803EC4D8 *self;
  T_fn_801E2010_child *obj;
+    T_801E0474_7 *p;
  if(arg0->fB8==6){fn_801E0DE8(arg0,6);return;}
  if(fn_801E0EAC(arg0)) {
  start=-100.0f;arg0->fF4=start;
  arg0->fB8=0;arg0->fBC=0;arg0->fCC=1;
- model=((T_801E0474_7 *)arg0->f9C->f110)->f48;
+    p = (T_801E0474_7 *)arg0->f9C->f110;
+ model=p->f48;
  fn_801E2308(arg0,start,15.0f);
 fn_800B8A9C(arg0->f9C,7);
 arg0->f9C->fE8=arg0->fD4;

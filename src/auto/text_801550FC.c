@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/GameGlobals.h"
 #include "cls/Obj804023C0.h"
+#include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S801551D4_temp_r31: pointer type inferred from use (tinf): fn_801551D4:temp_r31 */
 #define S801551D4_temp_r31_MEMBERS \
@@ -13,21 +14,6 @@ typedef struct S801551D4_temp_r31 { S801551D4_temp_r31_MEMBERS } S801551D4_temp_
     u8 p0[0x42]; \
     u16 f42;
 typedef struct S801551D4_temp_r4 { S801551D4_temp_r4_MEMBERS } S801551D4_temp_r4;
-/* S801552D0_actor: pointer type inferred from use (tinf): fn_801552D0:actor */
-typedef struct S801552D0_actor {
-    u8 p0[0x94];
-    s32 f94;
-    u8 p98[0x1A0];
-    struct S801552D0_data *f238;
-    u8 p23C[0x1C8];
-    u8 f404[0x58];
-    s32 f45C;
-    u8 p460[0x4C];
-    f32 f4AC;
-    f32 f4B0;
-    f32 f4B4;
-    f32 f4B8;
-} S801552D0_actor;
 /* S801552D0_context: pointer type inferred from use (tinf): fn_801552D0:context */
 #define S801552D0_context_MEMBERS \
     u8 p0[0x14]; \
@@ -35,15 +21,6 @@ typedef struct S801552D0_actor {
     u8 p18[0x108]; \
     struct S801551D4_temp_r4 *f120;
 typedef struct S801552D0_context { S801552D0_context_MEMBERS } S801552D0_context;
-/* S801552D0_data: pointer type inferred from use (tinf): fn_801552D0:data */
-#define S801552D0_data_MEMBERS \
-    u8 p0[0x40]; \
-    u32 f40; \
-    u8 p44[0x2B0]; \
-    f32 f2F4; \
-    u8 p2F8[0xC]; \
-    f32 f304;
-typedef struct S801552D0_data { S801552D0_data_MEMBERS } S801552D0_data;
 /* S801552D0_info: pointer type inferred from use (tinf): fn_801552D0:info */
 #define S801552D0_info_MEMBERS \
     u8 p0[0x48]; \
@@ -78,7 +55,7 @@ void *fn_801550FC(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_804023C0[];
 
     fn_800177E8();
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32)&arg0->f34, arg2);
     arg0->f10 = ((M2C_UNK *)lbl_804023C0);
     arg0->f34 = ((M2C_UNK *)lbl_804023C0) + 14;
     arg0->f48 = 0;
@@ -158,10 +135,6 @@ void fn_801552CC(Obj804023C0 *arg0) {
 }
 
 void fn_801552D0(Obj804023C0 *arg0);
-typedef struct V_fn_801552D0_arg0_f48 {
-    u8 p0[0x238];
-    void * f238;
-} V_fn_801552D0_arg0_f48;
 typedef struct V_fn_801552D0_context_lbl_8056FF68__f8_0x17C {
     u8 p0[0x140];
     void * f140;
@@ -189,7 +162,7 @@ void fn_801552D0(Obj804023C0 *arg0) {
  
  f32 matrix[12];
  Vec4_801552D0 pos,delta,temp;
- S801552D0_actor *actor; S801552D0_data *data; S801552D0_info *info; S801552D0_context *context;
+ Obj80406E20 *actor; S801A67E0_f238 *data; S801552D0_info *info; S801552D0_context *context;
  s32 fixed;
  u32 flags,color0,color1;
  s32 count;
@@ -200,7 +173,7 @@ void fn_801552D0(Obj804023C0 *arg0) {
  if(!arg0->f4C) return;
  info=fn_801C116C(arg0->f48);
  actor=arg0->f48;
- data=actor->f238;
+ data=actor->f238_p;
  flags=data->f40;
  fixed=0;
  size=0.0f;
@@ -213,9 +186,9 @@ void fn_801552D0(Obj804023C0 *arg0) {
  case 3:
  if(actor->f94==1){
  if(fn_801699B4(lbl_8056FFBC->f50)==1)
- size=fn_800B4758((u8*)((V_fn_801552D0_arg0_f48 *)arg0->f48)->f238+0x7AC);
+ size=fn_800B4758(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[0]);
  else if(fn_801699B4(lbl_8056FFBC->f50)==2)
- size=fn_800B4758((u8*)((V_fn_801552D0_arg0_f48 *)arg0->f48)->f238+0x7B4);
+ size=fn_800B4758(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[1]);
  else size=data->f304;
  }else size=data->f304;
  fixed=flags&0x200;color0=0xCC2220FF;color1=0x2220FF;
@@ -232,7 +205,7 @@ void fn_801552D0(Obj804023C0 *arg0) {
  actor=arg0->f48;
  fn_801C8D28(actor);
  pos.x=actor->f4AC;pos.y=actor->f4B0;pos.z=actor->f4B4;pos.w=actor->f4B8;
- fn_803A12B0(&temp,(u8*)arg0->f48+0x434,-length);
+ fn_803A12B0(&temp,&((Obj80406E20 *)arg0->f48)->f434,-length);
  delta=temp;pos.x+=delta.x;pos.y+=delta.y;pos.z+=delta.z;
  actor=arg0->f48;
  fn_801C8D28(actor);fn_8039E270(matrix,(u8*)&actor->f404);fn_8039E544(matrix,&pos);

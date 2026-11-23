@@ -4,6 +4,7 @@
 #include "cls/Obj803EC450.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/Obj803E50C8.h"
+typedef struct StrPool_803B9120 { char s0[14]; char sE[21]; char s23[20]; char s37[17]; } StrPool_803B9120;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -93,7 +94,7 @@ struct T_fn_800AE768_temp_r3 { T_fn_800AE768_temp_r3_MEMBERS };
     u8 p0[0x34]; \
     s32 f34;
 struct T_fn_800ADEE0_arg1 { T_fn_800ADEE0_arg1_MEMBERS };
-extern const char lbl_803B9120[];
+extern const StrPool_803B9120 lbl_803B9120;
 extern void *lbl_803EC258[];
 extern void *lbl_803EC290[];
 
@@ -291,7 +292,7 @@ void *fn_800AE3C4(Obj803EC258 *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
     arg0->f38 = (s32)(arg2);
     arg0->f3C = (s32)(arg3);
     if (arg2 == NULL || arg3 == NULL || *arg2 != 0x41424441 || *arg3 != 0x41425253) {
-        fn_800179FC((s32) arg0, (void *)lbl_803B9120);
+        fn_800179FC((s32) arg0, (void *)lbl_803B9120.s0);
         arg0->f4 |= 0x40000000;
         return arg0;
     }
@@ -404,7 +405,7 @@ s32 fn_800AE780(Obj803EC258 *arg0, u32 *arg1, u32 *arg2) {
     s32 *obj;
 
     if (*arg1 != 0x41424441 || *arg2 != 0x41425253) {
-        fn_800179FC((s32)arg0, (void *)(lbl_803B9120 + 0xE));
+        fn_800179FC((s32)arg0, (void *)(lbl_803B9120.sE));
         return 0;
     }
     obj = (s32 *)fn_8001BB14(0x3C);
@@ -445,7 +446,7 @@ void fn_800AE84C(Obj803EC258 *arg0) {
  arg0->f38= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(p->f48,0x41424441,p->f4C));
  p=arg0->f48;
  arg0->f3C= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(p->f48,0x41425253,p->f4C));
- if(!(void *)arg0->f38||!(void *)arg0->f3C) {fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x23);goto error;}
+ if(!(void *)arg0->f38||!(void *)arg0->f3C) {fn_800179FC((s32)arg0,(char *)lbl_803B9120.s23);goto error;}
  arg0->f4C++;
  case 2:
  stage2:
@@ -457,7 +458,7 @@ void fn_800AE84C(Obj803EC258 *arg0) {
  case 3:
  p=arg0->f40;flags=p->f4;
  if(flags&0x80000000)break;
- if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x37);goto error;}
+ if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120.s37);goto error;}
  arg0->f38=fn_800AC05C(p);arg0->f4C++;
  case 4:
  stage4:
@@ -469,7 +470,7 @@ void fn_800AE84C(Obj803EC258 *arg0) {
  case 5:
  p=arg0->f44;flags=p->f4;
  if(flags&0x80000000)break;
- if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x37);goto error;}
+ if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120.s37);goto error;}
  arg0->f3C=fn_800AC05C(p);arg0->f4C++;
  case 6:
  stage6:
@@ -594,6 +595,6 @@ void *lbl_803EC290[8] = {
 };
 
 /* .rodata 803B9120-803B9168 */
-extern const char lbl_803B9120[72] = "illigal chunk\0" "effect chunk illigal\0illigal effect file\0" "Fail Melt";
+extern const StrPool_803B9120 lbl_803B9120 = { "illigal chunk", "effect chunk illigal", "illigal effect file", "Fail Melt\000\000\000\000\000\000\000" };
 
 } /* extern "C" */

@@ -814,7 +814,10 @@ vec=*&lbl_8056B6A0;
 p=arg0->f198_p;
 fn_801C8D28(p);
 resource=q->f28;
-fn_8036EEEC(resource,fn_8035EB38(q->f24), ((T80160744_p *)p)->f29C,&vec);
+{
+T80160744_p *vT80160744_p2 = (T80160744_p *)p;
+fn_8036EEEC(resource,fn_8035EB38(q->f24), vT80160744_p2->f29C,&vec);
+}
 if(*(f32*)&vec > 0.5f*fn_80372FDC()) kind=0; else kind=2;
 break;
 case 1:kind=2;break;
@@ -841,7 +844,8 @@ case 1:fn_8000ECA8(lbl_803C0628.sB2);fn_8014B938(arg0,lbl_804030C8);break;
 case 2:fn_8000ECA8(lbl_803C0628.sDE);fn_8014B938(arg0,lbl_804030C8);break;
 case 3:fn_8000ECA8(lbl_803C0628.s107);fn_8014B938(arg0,lbl_80403138);break;
 }
-if(((T80160744_p *)arg0->f198)->fA4 &4) {fn_80165394(arg0->f60->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
+T80160744_p *vT80160744_p = (T80160744_p *)arg0->f198;
+if(vT80160744_p->fA4 &4) {fn_80165394(arg0->f60->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
 else {p=(arg0->f60->f14);p->fF0&=~0x8000;}
 fn_8016119C(arg0);fn_80161108(arg0);
 n=fn_8019F464(&lbl_8056FFBC->f64,((s32)arg0->f198_p->f90));

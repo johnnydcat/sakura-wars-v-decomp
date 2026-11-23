@@ -496,14 +496,20 @@ void fn_8036491C(Obj80438AF8 *arg0, s32 arg1) {
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
         fn_8037EDD0((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
-        sub = (Obj80439330_f3C *)(((u8 *)((Obj80439330 *)((u8 *)(arg0)->fE40_1))->f3C));
+        {
+        Obj80439330 *vObj80439330 = (Obj80439330 *)((u8 *)(arg0)->fE40_1);
+        sub = (Obj80439330_f3C *)(((u8 *)vObj80439330->f3C));
+        }
         sub->f4 |= 0x400;
     }
     obj = arg0->fE44_2;
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
         fn_8037EDD0((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
-        sub = (Obj80439330_f3C *)(((u8 *)((Obj80439330 *)((u8 *)(arg0)->fE44_2))->f3C));
+        {
+        Obj80439330 *vObj804393302 = (Obj80439330 *)((u8 *)(arg0)->fE44_2);
+        sub = (Obj80439330_f3C *)(((u8 *)vObj804393302->f3C));
+        }
         sub->f4 |= 0x400;
     }
 }
@@ -680,10 +686,10 @@ u16 c;
 s32 result;
 if(arg1==0) return 0;
 arg0->fD9C=arg1;
-fn_8037EDD0((s32)arg0+0xDDE,arg1+0x10,2);
-fn_8037EDD0((s32)arg0+0xDDC,arg0->fD9C+0x12,2);
-fn_8037EDD0((s32)arg0+0xDD4,arg0->fD9C+0x1C,4);
-fn_8037EDD0((s32)arg0+0xE56,arg0->fD9C+0xE,2);
+fn_8037EDD0((s32)&arg0->fDDE,arg1+0x10,2);
+fn_8037EDD0((s32)&arg0->fDDC,arg0->fD9C+0x12,2);
+fn_8037EDD0((s32)&arg0->fDD4,arg0->fD9C+0x1C,4);
+fn_8037EDD0((s32)&arg0->fE56,arg0->fD9C+0xE,2);
 a=arg0->fDDE;
 b=arg0->fDDC;
 d=arg0->fDD4;
@@ -718,11 +724,11 @@ s32 fn_80364F88(Obj80438AF8 *arg0, s32 arg1) {
     if (arg1 == 0)
         return 0;
     arg0->fDA0 = arg1;
-    fn_8037EDD0((s32)arg0 + 0xDC0, arg1 + 0x14, 4);
-    fn_8037EDD0((s32)arg0 + 0xDC4, arg0->fDA0 + 0x18, 4);
-    fn_8037EDD0((s32)arg0 + 0xDE2, arg0->fDA0 + 0x10, 2);
-    fn_8037EDD0((s32)arg0 + 0xDE0, arg0->fDA0 + 0x12, 2);
-    fn_8037EDD0((s32)arg0 + 0xDD8, arg0->fDA0 + 0x1C, 4);
+    fn_8037EDD0((s32)&arg0->fDC0, arg1 + 0x14, 4);
+    fn_8037EDD0((s32)&arg0->fDC4, arg0->fDA0 + 0x18, 4);
+    fn_8037EDD0((s32)&arg0->fDE2, arg0->fDA0 + 0x10, 2);
+    fn_8037EDD0((s32)&arg0->fDE0, arg0->fDA0 + 0x12, 2);
+    fn_8037EDD0((s32)&arg0->fDD8, arg0->fDA0 + 0x1C, 4);
     a = arg0->fDE2;
     b = arg0->fDE0;
     c = arg0->fDC0;

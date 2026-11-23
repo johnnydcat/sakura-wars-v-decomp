@@ -356,7 +356,7 @@ void fn_800FDA78(Obj803F9BE0 *arg0) {
     count = lbl_8056FFBC->fBB0;
     fn_803A11D0(&q.x, &q.x, arg0->f4C->f46C + 0xBC);
     limit = 0.0f;
-    list = (void **) ((s32)lbl_8056FFBC + 0xBB4);
+    list = (void **) ((s32)&lbl_8056FFBC->fBB4);
     for (i = 0, cursor = list; i < count; cursor++, i++) {
         actor = *cursor;
         tmp.x = actor->fBC;
@@ -427,7 +427,7 @@ void fn_800FDC48(Obj803F9BE0 *arg0, s32 arg1)
     case 0x2C:
       actors = (void **)arg0->f4C;
       res = ActorSubResRefFDC48((void *const *)&actors, (arg0->f60) + 0x1B);
-      actors = (void **) ((s32)lbl_8056FFBC + 0xBB4);
+      actors = (void **) ((s32)&lbl_8056FFBC->fBB4);
       for (i = 0; i < count; actors++, i++)
     {
       actor = *actors;
@@ -460,7 +460,7 @@ void fn_800FDC48(Obj803F9BE0 *arg0, s32 arg1)
     case 0x2D:
       actors = (void **)arg0->f4C;
       res = ActorSubResFDC48((S_ActorSubResFDC48_800FD7E8 *)actors, (arg0->f60) + 0x1B);
-      actors = (void **) ((s32)lbl_8056FFBC + 0xBB4);
+      actors = (void **) ((s32)&lbl_8056FFBC->fBB4);
       for (i = 0; i < count; actors++, i++)
     {
       actor = *actors;
@@ -495,7 +495,7 @@ void fn_800FDC48(Obj803F9BE0 *arg0, s32 arg1)
     case 0x2E:
       actors = (void **)arg0->f4C;
       res = ActorSubResFDC48((S_ActorSubResFDC48_800FD7E8 *)actors, (arg0->f60) + 0x1B);
-      actors = (void **) ((s32)lbl_8056FFBC + 0xBB4);
+      actors = (void **) ((s32)&lbl_8056FFBC->fBB4);
       for (i = 0; i < count; actors++, i++)
     {
       actor = *actors;

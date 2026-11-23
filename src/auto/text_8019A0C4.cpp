@@ -217,6 +217,7 @@ M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
     void *fn_8019F0FC(void *, s32);
     M2C_UNK fn_8000D810(void *);
     extern struct UpdateObj *lbl_8056FF60;
+    Obj80405DD8_f4 *self;
 
     if (arg0 != NULL) {
         if (arg0->f4 == NULL) {
@@ -228,7 +229,8 @@ M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
         if (arg0->fC != NULL) {
             arg0->fC->f10 = arg0->f10;
         } else if (arg0->f4 != NULL) {
-            ((Obj80405DD8_f4 *)arg0->f4)->f8 = (Obj80405DD8_f10 *)arg0->f10;
+    self = (Obj80405DD8_f4 *)arg0->f4;
+            self->f8 = (Obj80405DD8_f10 *)arg0->f10;
         }
         fn_8019F0FC(arg0, 0);
         if (arg1 > 0) {

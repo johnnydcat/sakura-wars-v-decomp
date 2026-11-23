@@ -377,7 +377,8 @@ s32 fn_803B2280(S803B2280 *arg0) {
     if (fn_803B27F4((Obj8043A0E0 *)arg0) == 0) {
         return 0;
     }
-    if (((((Vfn_803B2280_0 *)(arg0->f2C))->f4 & 0x20000000) || (fn_803AFB88(arg0->f2C) != 0)) && (fn_803AFC18(arg0->f2C) != 0)) {
+    Vfn_803B2280_0 *vVfn_803B2280_0 = (Vfn_803B2280_0 *)(arg0->f2C);
+    if (((vVfn_803B2280_0->f4 & 0x20000000) || (fn_803AFB88(arg0->f2C) != 0)) && (fn_803AFC18(arg0->f2C) != 0)) {
         arg0->f4 |= 0x80000000;
         return 1;
     }
@@ -504,13 +505,14 @@ void fn_803B269C(S803B25D8 *arg0, s32 arg1) {
 }
 
 void fn_803B26D4(Obj8043A0E0 *arg0) {
+    Vfn_803B2ED4_arg0 *self = (Vfn_803B2ED4_arg0 *)arg0;
     FlagObj *obj = (FlagObj *)arg0;
 s32 fn_80253370(s32); void fn_803AFD60(void*); M2C_UNK fn_803B2CF8(Obj8043A0E0 *); void fn_803B2ED4(VStream *);
 s32 state;
 if(arg0->f4&0x40000000)return;
 if(arg0->f2C) {
 fn_803AFD60(arg0->f2C);
-if((arg0->f4&0x80000000) && !(arg0->f4&0x10000000) && (arg0->f2C_p->f4&0x08000000)) ((Vfn_803B2ED4_arg0 *)arg0)->f4&=~0x80000000;
+if((arg0->f4&0x80000000) && !(arg0->f4&0x10000000) && (arg0->f2C_p->f4&0x08000000)) self->f4&=~0x80000000;
 }
 if(arg0->f7C) {
 state=fn_80253370(arg0->f7C);
@@ -800,6 +802,7 @@ void fn_8037413C(s32,void *,s32);
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_propagation off
 void fn_803B2ED4(VStream *arg0) {
+    Vfn_803B2ED4_arg0 *self = (Vfn_803B2ED4_arg0 *)arg0;
     S8024BC74 *obj = (S8024BC74 *)arg0;
  s32 info[18];
  void *buffer;
@@ -817,7 +820,7 @@ void fn_803B2ED4(VStream *arg0) {
  fn_8037413C(((Vfn_803B2ED4_0 *)(arg0->v6()))->f3C,buffer,0);
  }
  if(obj->f4&0x80000000)
- obj->f4=(((Vfn_803B2ED4_arg0 *)arg0)->f4&0x7fffffff)|0x20000000; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+ obj->f4=(self->f4&0x7fffffff)|0x20000000; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
  mwPlyRelCurFrm(arg0->handle);
  }
  }

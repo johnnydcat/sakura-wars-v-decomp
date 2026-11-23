@@ -931,7 +931,7 @@ s32 fn_8001F974(Obj803E5148 *arg0,s32 arg1,s32 arg2,u32 arg3,s32 arg4) {
  q=p->f18[n]; i=q->f8; q->f8=__lwbrx(&i,0);
  q=p->f18[n]; j=q->fC; q->fC_u=__lwbrx(&j,0);
  q=p->f18[n]; k=q->f10; q->f10_u=__lwbrx(&k,0);
- q=p->f18[n]; l=((T_fn_8001F974_q *)q)->f14; ((T_fn_8001F974_q *)q)->f14=__lwbrx(&l,0);
+ q=p->f18[n]; T_fn_8001F974_q *vT_fn_8001F974_q = (T_fn_8001F974_q *)q; l=vT_fn_8001F974_q->f14; T_fn_8001F974_q *vT_fn_8001F974_q2 = (T_fn_8001F974_q *)q; vT_fn_8001F974_q2->f14=__lwbrx(&l,0);
  }
  if(arg4) { m=p->f14; p->f14=__lwbrx(&m,0); }
  return 1;
@@ -1110,7 +1110,10 @@ for(i=0;i<arg0->f30;i++) {
 switch((u32)arg0->f20[i]) {
 case 0x484d444c:
 case 0x48425350:
-if(((T_fn_80020AB4_first *)arg0->f1C_v[i])->f90==0) return 0;
+{
+T_fn_80020AB4_first *vT_fn_80020AB4_first = (T_fn_80020AB4_first *)arg0->f1C_v[i];
+if(vT_fn_80020AB4_first->f90==0) return 0;
+}
 break;
 case 0x48544558:
 if(fn_803718D8(arg0->f1C_v[i])==0) return 0;
@@ -1425,7 +1428,8 @@ void fn_800211C4(Obj803E5160 *arg0) {
 
     node = ((DelObj4 *)arg0->fC8);
     while (node != NULL) {
-        next = ((DelObj4 *)((Obj803E5160_fC8 *)node)->f1C);
+        Obj803E5160_fC8 *vObj803E5160_fC8 = (Obj803E5160_fC8 *)node;
+        next = ((DelObj4 *)vObj803E5160_fC8->f1C);
         delete node;
         node = next;
     }

@@ -577,9 +577,10 @@ void fn_800B8D14(Obj803EC4D8 *arg0) {
     u32 color;
     S800B8D14_mgr *mgr;
     f32 c[4];
+    V_fn_800B8D14_arg0_f110 *self = (V_fn_800B8D14_arg0_f110 *)arg0->f110;
 
     if (arg0->f110 != NULL && ((u32)arg0->f74 >> 24) != 0) {
-        obj = ((V_fn_800B8D14_arg0_f110 *)arg0->f110)->f48;
+        obj = self->f48;
         fn_800B8394(arg0->f110, arg0->f114);
         fn_800B83F4(arg0->f110, arg0->f118);
         color = arg0->f84;

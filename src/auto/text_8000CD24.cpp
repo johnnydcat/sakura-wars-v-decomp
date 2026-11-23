@@ -633,10 +633,13 @@ arg0->f34 = 3;
 break;
 case 1:
 p = arg0->f40;
-if (!(((Obj803DDFE0_f40 *)p)->f4 & 0x80000000)) {
+{
+Obj803DDFE0_f40 *vObj803DDFE0_f40 = (Obj803DDFE0_f40 *)p;
+if (!(vObj803DDFE0_f40->f4 & 0x80000000)) {
 p->v11();
 arg0->f40 = 0;
 arg0->f34 = 3;
+}
 }
 break;
 case 2:
@@ -662,7 +665,8 @@ arg0->f40 = p;
 arg0->f38 = 2;
 case 2:
 p = arg0->f40;
-if (!(((Obj803DDFE0_f40 *)p)->f4 & 0x80000000)) {
+Obj803DDFE0_f40 *vObj803DDFE0_f402 = (Obj803DDFE0_f40 *)p;
+if (!(vObj803DDFE0_f402->f4 & 0x80000000)) {
 p->v11();
 arg0->f40 = 0;
 arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;

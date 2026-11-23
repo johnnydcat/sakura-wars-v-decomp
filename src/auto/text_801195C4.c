@@ -398,8 +398,11 @@ void fn_80119944(Obj803FD120 *arg0, s32 arg1) {
             p->fB0 |= 0x40;
             ap = a.v;
             for (j = 0; j < 5; j++) {
+                {
+                Obj803FD180_f46C *vObj803FD180_f46C = (Obj803FD180_f46C *)(*objs);
                 fn_801AF724(owner, arg0->f4C->f90,
-                            ((Obj803FD180_f46C *)(*objs))->f90, 0, 1, *ap, lbl_805728C0, lbl_805728C0);
+                            vObj803FD180_f46C->f90, 0, 1, *ap, lbl_805728C0, lbl_805728C0);
+                }
                 ap++;
             }
             bp++;

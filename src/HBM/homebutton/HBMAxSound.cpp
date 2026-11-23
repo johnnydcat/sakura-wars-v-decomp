@@ -69,6 +69,9 @@ struct AxSoundWork {
     void *pcm;                      /* 0x146B8 */
 };
 
+/* the work area rounded up to 256 bytes; the sound thread's stack follows it in the caller's memory */
+#define AX_SOUND_WORK_SIZE ((sizeof(AxSoundWork) + 0xFF) & ~0xFF)
+
 const char WT_FILENAME[] = "wt\\HomeButtonSe.wt";
 const char PCM_FILENAME[] = "wt\\HomeButtonSe.pcm";
 /* SetVolumeAllSeq's float constants: the original's literal pool has them in this order after the file names (as
@@ -317,7 +320,7 @@ void InitAxSound(const void *soundData, void *mem, u32 memSize) {
     }
     work->wavetable = 0;
     work->pcm = 0;
-    work->stack = (u8 *)work + 0x14700;
+    work->stack = (u8 *)work + AX_SOUND_WORK_SIZE;
     work->list.head = 0;
     work->list.tail = 0;
     work->manualList.head = 0;
@@ -329,7 +332,7 @@ void InitAxSound(const void *soundData, void *mem, u32 memSize) {
     if (!ARCOpen(&work->arc, PCM_FILENAME, &pcmInfo)) return;
     work->pcm = ARCGetStartAddrInMem(&pcmInfo);
     OSInitMessageQueue(&work->queue, work->msgs, 4);
-    if (!OSCreateThread(&work->thread, AudioSoundThreadProc, 0, work->stack + memSize - 0x14700, memSize - 0x14700,
+    if (!OSCreateThread(&work->thread, AudioSoundThreadProc, 0, work->stack + memSize - AX_SOUND_WORK_SIZE, memSize - AX_SOUND_WORK_SIZE,
                         4, 0)) return;
     sWork = work;
     OSResumeThread(&work->thread);
@@ -359,7 +362,7 @@ void StopAllSeq() {
         s32 offset, i;
         SoundPlayer *player;
         for (i = 0, offset = 0; i < 4; ++i, offset += sizeof(SoundPlayer)) {
-            player = (SoundPlayer *)((u8 *)sWork + offset);
+            player = (SoundPlayer *)((u8 *)sWork->player + offset);
             if (player->inUse) {
                 s32 type = player->id;
                 SoundPlayer *p;
@@ -425,7 +428,7 @@ void SetVolumeAllSeq(f32 gain) {
         {
             s32 i;
             for (i = 0, offset = 0; i < 4; i++, offset += sizeof(SoundPlayer)) {
-                SoundPlayer *player = (SoundPlayer *)((u8 *)sWork + offset);
+                SoundPlayer *player = &sWork->player[i];
                 if (player->inUse) {
                     HBMSEQSetVolume(&player->seq, dB);
                 }

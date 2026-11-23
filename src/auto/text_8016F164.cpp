@@ -9,6 +9,7 @@
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80406E20.h"
+typedef struct StrPool_803C11B8 { u8 s0[30]; u8 s1E[48]; u8 s4E[26]; } StrPool_803C11B8;
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EC338: object behind fn_8016FC8C:p (inferred from its accesses, s51) */
 /* pointee structs (pointer analysis, s58) */
@@ -118,7 +119,7 @@ void *fn_8016F164(Obj804037E8 *arg0, s32 arg1, s32 arg2) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern Obj804037E8 *lbl_8056FF30;
     extern T_lbl_805709A0 *lbl_805709A0;
-    extern const u8 lbl_803C11B8[];
+    extern const StrPool_803C11B8 lbl_803C11B8;
     void *temp;
     Obj803EC338 *mem;
 
@@ -150,17 +151,17 @@ void *fn_8016F164(Obj804037E8 *arg0, s32 arg1, s32 arg2) {
     arg0->f50 = mem;
     if (mem != 0) {
         fn_8016F920(arg0, arg0->f80);
-        fn_8000ECA8((const char *) lbl_803C11B8);
+        fn_8000ECA8((const char *)lbl_803C11B8.s0);
         return arg0;
     }
-    fn_8000ED4C((const char *) lbl_803C11B8 + 0x1E);
+    fn_8000ED4C((const char *)lbl_803C11B8.s1E);
     arg0->f4 |= 0x40000000;
     return arg0;
 }
 
 void fn_8016F290(Obj804037E8 *arg0) {
     extern Obj804037E8 *lbl_8056FF30;
-    extern const u8 lbl_803C11B8[];
+    extern const StrPool_803C11B8 lbl_803C11B8;
     Obj803DFE00V *owned;
 
     owned = ((Obj803DFE00V*)arg0->f50);
@@ -170,7 +171,7 @@ void fn_8016F290(Obj804037E8 *arg0) {
     }
     lbl_8056FF30 = (Obj804037E8 *)NULL;
     arg0->f18 |= 0x80000000;
-    fn_8000ECA8((const char *)lbl_803C11B8 + 0x4E);
+    fn_8000ECA8((const char *)lbl_803C11B8.s4E);
 }
 
 void fn_8016F310(Obj804037E8 *arg0) {
@@ -493,7 +494,7 @@ extern const f32 lbl_805731F4 = 0.0f;
 extern const f32 lbl_805731F8 = 1.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const u8 lbl_803C11B8[104] = "[SLG][CameraSys] Initialized.\000[Error][SLG][CameraSys] Fail in initialization.\000[SLG][CameraSys] Release.";
+extern const StrPool_803C11B8 lbl_803C11B8 = { "[SLG][CameraSys] Initialized.", "[Error][SLG][CameraSys] Fail in initialization.", "[SLG][CameraSys] Release." };
 
 Obj804037E8 *lbl_8056FF30 = 0;
 

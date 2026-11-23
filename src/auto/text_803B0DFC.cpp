@@ -405,7 +405,8 @@ ItemList *fn_803B10D4(Obj8043A088 *arg0, s32 arg1) {
         i = 0;
         off = 0;
         while (i < ((u32)arg0->f14)) {
-            if (((T803B10D4_e *)((char *) arg0 + off))->f18 != 0) {
+            T803B10D4_e *vT803B10D4_e = (T803B10D4_e *)((char *) arg0 + off);
+            if (vT803B10D4_e->f18 != 0) {
                 fn_80379EB8(((const char *)lbl_803DBEC0) + 0x79);
             }
             off += 4;
@@ -452,7 +453,8 @@ void fn_803B1190(void *arg0) {
                     }
                 } else {
                     p = list->items[i];
-                    if (!(((T_fn_803B1190_p *)p)->f4 & 0x40000000)) {
+                    T_fn_803B1190_p *vT_fn_803B1190_p = (T_fn_803B1190_p *)p;
+                    if (!(vT_fn_803B1190_p->f4 & 0x40000000)) {
                         p->stop();
                     } else {
                         vfn_803B1190_p = (T_fn_803B1190_p *)p;

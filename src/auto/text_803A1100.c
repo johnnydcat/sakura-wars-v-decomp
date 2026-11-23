@@ -711,7 +711,10 @@ void fn_803A1B84(S803A15F8 *arg0) {
  q=p->f10;
  if((u32)q > 0) {
  fn_803AABF8(q);
- ((T_fn_803A1B84_p_2 *)p)->f10=zero;
+ {
+ T_fn_803A1B84_p_2 *vT_fn_803A1B84_p_2 = (T_fn_803A1B84_p_2 *)p;
+ vT_fn_803A1B84_p_2->f10=zero;
+ }
  }
  p = (T_fn_803A1B84_p *)((u8 *)p->f4);
  }
@@ -767,14 +770,20 @@ M2C_UNK fn_803A1CFC(s32 arg0, s32 arg1) {
     u32 i;
 
     for (i = 0; i < arg1; i++) {
-        sp14 = ((S803A1CFC *)arg0)->f0;
-        ((T_fn_803A1CFC_arg0 *)arg0)->f0 = __lwbrx(&sp14, 0);
-        sp10 = ((S803A1CFC *)arg0)->f4;
-        ((T_fn_803A1CFC_arg0 *)arg0)->f4 = __lwbrx(&sp10, 0);
-        spC = ((S803A1CFC *)arg0)->f8;
-        ((T_fn_803A1CFC_arg0 *)arg0)->f8 = __lwbrx(&spC, 0);
-        sp8 = ((S803A1CFC *)arg0)->fC;
-        ((T_fn_803A1CFC_arg0 *)arg0)->fC = __lwbrx(&sp8, 0);
+        {
+        T_fn_803A1CFC_arg0 *vT_fn_803A1CFC_arg0 = (T_fn_803A1CFC_arg0 *)arg0;
+        {
+        S803A1CFC *vS803A1CFC = (S803A1CFC *)arg0;
+        sp14 = vS803A1CFC->f0;
+        vT_fn_803A1CFC_arg0->f0 = __lwbrx(&sp14, 0);
+        sp10 = vS803A1CFC->f4;
+        vT_fn_803A1CFC_arg0->f4 = __lwbrx(&sp10, 0);
+        spC = vS803A1CFC->f8;
+        vT_fn_803A1CFC_arg0->f8 = __lwbrx(&spC, 0);
+        sp8 = vS803A1CFC->fC;
+        }
+        vT_fn_803A1CFC_arg0->fC = __lwbrx(&sp8, 0);
+        }
         arg0 += 0x10;
     }
     return arg0;
@@ -1113,7 +1122,10 @@ void fn_803A27DC(s32 *arg0, T_fn_803A2A5C_arg1 *arg1, u32 arg2, s32 arg3, s32 ar
     case 0:
         switch (mode) {
         case 1:
-            arg6 += ((T803A27DC_a *)arg1)->f2C[arg5];
+            {
+            T803A27DC_a *vT803A27DC_a = (T803A27DC_a *)arg1;
+            arg6 += vT803A27DC_a->f2C[arg5];
+            }
             break;
         case 2:
             arg1 = (T_fn_803A2A5C_arg1 *)((u8 *)arg1 + arg5 * 4);
@@ -1124,10 +1136,16 @@ void fn_803A27DC(s32 *arg0, T_fn_803A2A5C_arg1 *arg1, u32 arg2, s32 arg3, s32 ar
         *arg0 = arg6;
         break;
     case 1:
-        *arg0 = ((T803A27DC_a *)arg1)->f2C[arg5];
+        {
+        T803A27DC_a *vT803A27DC_a2 = (T803A27DC_a *)arg1;
+        *arg0 = vT803A27DC_a2->f2C[arg5];
+        }
         break;
     case 2:
-        *arg0 = ((T803A27DC_a *)arg1)->f40[arg4];
+        {
+        T803A27DC_a *vT803A27DC_a3 = (T803A27DC_a *)arg1;
+        *arg0 = vT803A27DC_a3->f40[arg4];
+        }
         break;
     }
 }

@@ -26,6 +26,7 @@ typedef struct Obj803F7748 {
     struct Obj803DFCB0 *f40;
     s32 f44;
     Obj803DFE00V *f48;
+    s8 f4C[0x10]; /* digits (fn_800EB2A8) */
 } Obj803F7748;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
@@ -159,7 +160,7 @@ void *fn_800EAD3C(Obj803F7748 *arg0, s32 arg1, s32 arg2) {
     arg0->f40 = temp_r3;
     arg0->f44 = 0;
     arg0->f48 = 0;
-    fn_8037EEDC((s32) arg0 + 0x4C, 0, 0x10);
+    fn_8037EEDC((s32) arg0->f4C, 0, sizeof(arg0->f4C));
     temp_r3 = arg0->f40;
     temp_r3->f30 = 26.0f;
     temp_r3->f34 = 12.0f;
@@ -195,11 +196,8 @@ void fn_800EAE3C(Obj803F7748 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-typedef struct T_fn_800EAEF8_f40 {
-    u8 pad0[0x54];
-    u32 f54;
-} T_fn_800EAEF8_f40;
-void fn_800EAEF8(Obj803F7748 *arg0) {    T_lbl_8043B210 *lbl_8043B210_s;
+void fn_800EAEF8(Obj803F7748 *arg0) {    volatile Obj803F7748 *varg0 = arg0;
+    T_lbl_8043B210 *lbl_8043B210_s;
 
 void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
@@ -220,7 +218,7 @@ T_fn_800EAEF8_v *v;
 s32 i;
 u32 bits;
 DelObj4 *owned;
-if(!(((volatile Obj803F7748 *)arg0)->f4&0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+if(!(varg0->f4&0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 switch(arg0->f34) {
 case 1:
 p=fn_8001BB14(0xD0);
@@ -250,7 +248,7 @@ case 2:
 if(arg0->f44>0) {
 arg0->f44-=1;
 } else {
-bits=((T_fn_800EAEF8_f40 *)arg0->f40)->f54;
+bits=arg0->f40->f50_w[1];
 if((bits&0x01000000) || (bits&0x02000000)) {
 fn_8000CD34(1,0,0);
 fn_8001B480(((s32)arg0->f3C),1,1,1);
@@ -327,17 +325,13 @@ void fn_800EB24C(Obj803F7748 *arg0) {
  M2C_UNK fn_8001B8D0(s32,s32,s32,s8);
  s32 i=0;
  do {
- fn_8001B8D0(((s32)arg0->f3C),2,i+1,*(s8*)((u32)arg0+i+0x4C));
+ fn_8001B8D0(((s32)arg0->f3C),2,i+1,arg0->f4C[i]);
  i++;
  }while(i<16);
 }
 
 void fn_800EB2A8(Obj803F7748 *arg0);
 
-typedef struct T_fn_800EB2A8_i {
-    u8 pad0[0x4C];
-    u8 f4C;
-} T_fn_800EB2A8_i;
 void fn_800EB2A8(Obj803F7748 *arg0) {
     M2C_UNK fn_800EC560(s32);
     s32 fn_800EC5AC(s32);
@@ -361,7 +355,6 @@ void fn_800EB2A8(Obj803F7748 *arg0) {
     s32 total;
     u32 count;
     u8 *p;
-    u8 *dst;
     u32 i;
 
     fn_8037EEDC((s32)key, 0, fn_800EC560(0));
@@ -396,11 +389,10 @@ void fn_800EB2A8(Obj803F7748 *arg0) {
     fn_800ED13C(digits, total, total - count, 0);
     fn_800EE1B8(digits, count, fn_800EC918(0));
     p = digits;
-    dst = (unsigned char *)arg0;
     for (i = 0; i < count; i++) {
         s32 d = 9;
         if (*p != 0) d = *p - 1;
-        ((T_fn_800EB2A8_i *)(dst + i))->f4C = d;
+        arg0->f4C[i] = d;
         p++;
     }
 }
