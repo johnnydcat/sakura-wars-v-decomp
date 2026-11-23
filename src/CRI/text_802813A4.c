@@ -1,63 +1,8 @@
 /* Functions from 0x802813A4 to 0x802822F0, a part of text_802813A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cri/sfd.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802813A4: first parameter of criProcess8026E334 */
-/* S802813A4: first parameter of fn_802813A4, fn_80281634, fn_802816B4, fn_802816C0 */
-#define S802813A4_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    u8 f18[0xF0]; \
-    s64 f108; \
-    s64 f110; \
-    s64 f118; \
-    s64 f120; \
-    s64 f128; \
-    s64 f130; \
-    s64 f138; \
-    s64 f140; \
-    s64 f148; \
-    s64 f150; \
-    s64 f158; \
-    s64 f160; \
-    s64 f168; \
-    s64 f170; \
-    s64 f178; \
-    s64 f180; \
-    s64 f188; \
-    s64 f190; \
-    s32 f198; \
-    s32 f19C; \
-    s32 f1A0; \
-    s32 f1A4; \
-    s32 f1A8; \
-    s32 f1AC; \
-    s32 f1B0; \
-    s32 f1B4; \
-    s32 f1B8; \
-    s32 f1BC; \
-    s32 f1C0; \
-    s32 f1C4; \
-    s32 f1C8;
-typedef struct S802813A4 { S802813A4_MEMBERS } S802813A4;
-/* S80281614: first parameter of fn_80281614 */
-#define S80281614_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-typedef struct S80281614 { S80281614_MEMBERS } S80281614;
-/* S80281624: first parameter of fn_80281624 */
-#define S80281624_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S80281624 { S80281624_MEMBERS } S80281624;
-/* S8028162C: first parameter of fn_8028162C */
-#define S8028162C_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-typedef struct S8028162C { S8028162C_MEMBERS } S8028162C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80281584_arg0 T_fn_80281584_arg0;
 typedef struct T_fn_802815A8_arg0 T_fn_802815A8_arg0;
@@ -102,51 +47,51 @@ M2C_UNK strcpy(void *dst, void *src);
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-void fn_802813A4(S802813A4 *arg0) {
+void fn_802813A4(SFD_SYNC *arg0) {
 M2C_UNK memset(void *,s32,s32);
 M2C_UNK strcpy(void *,void *);
 u32 strlen(s8 *);
 CriLogHeader813A4 header;
 u32 *log=lbl_8048A008;
-memset(arg0,0,0x1D0);
-arg0->f0=1;
-arg0->f4=0;
-arg0->f8=0;
-arg0->fC=1;
-arg0->f10=10;
-memset(arg0->f18,0,0xF0);
-arg0->f14=0;
-arg0->f108=0;
-arg0->f110=1;
-arg0->f118=0;
-arg0->f120=1;
-arg0->f128=0;
-arg0->f130=1;
-arg0->f138=16683;
-arg0->f140=1000000;
-arg0->f148=200000;
-arg0->f150=1000000;
-arg0->f158=0;
-arg0->f160=1000000;
-arg0->f168=0;
-arg0->f170=1000000;
-arg0->f178=-1;
-arg0->f180=-1;
-arg0->f188=0;
-arg0->f190=0;
-arg0->f198=1;
-arg0->f19C=1;
-arg0->f1A0=0;
-arg0->f1A4=0;
-arg0->f1A8=0;
-arg0->f1AC=0;
-arg0->f1B0=0;
-arg0->f1B4=0;
-arg0->f1B8=0;
-arg0->f1BC=0;
-arg0->f1C0=0;
-arg0->f1C4=0;
-arg0->f1C8=0;
+memset(arg0,0,sizeof(SFD_SYNC));
+arg0->x0=1;
+arg0->x4=0;
+arg0->x8=0;
+arg0->xC=1;
+arg0->x10=10;
+memset(arg0->win,0,sizeof(arg0->win));
+arg0->x14=0;
+arg0->q108=0;
+arg0->q110=1;
+arg0->q118=0;
+arg0->q120=1;
+arg0->q128=0;
+arg0->q130=1;
+arg0->q138=16683;
+arg0->q140=1000000;
+arg0->q148=200000;
+arg0->q150=1000000;
+arg0->q158=0;
+arg0->q160=1000000;
+arg0->q168=0;
+arg0->q170=1000000;
+arg0->q178=-1;
+arg0->q180=-1;
+arg0->q188=0;
+arg0->q190=0;
+arg0->x198=1;
+arg0->x19C=1;
+arg0->x1A0=0;
+arg0->x1A4=0;
+arg0->x1A8=0;
+arg0->x1AC=0;
+arg0->x1B0=0;
+arg0->x1B4=0;
+arg0->x1B8=0;
+arg0->x1BC=0;
+arg0->x1C0=0;
+arg0->x1C4=0;
+arg0->x1C8=0;
 header=lbl_803D2000;
 if(log[1]) {
 memset((void*)log[1],0,log[0]);
@@ -198,38 +143,38 @@ void fn_802815F0(T_fn_802815F0_arg0 *arg0, U64Pair *arg1) {
     self->f168 = *arg1;
 }
 
-void fn_80281614(S80281614 *arg0, s32 arg1) {
+void fn_80281614(SFD_SYNC *arg0, s32 arg1) {
     if (arg1 > 0) {
-        arg0->f10 = arg1;
+        arg0->x10 = arg1;
     }
 }
 
-void fn_80281624(S80281624 *arg0, s32 arg1) {
-    arg0->f4 = arg1;
+void fn_80281624(SFD_SYNC *arg0, s32 arg1) {
+    arg0->x4 = arg1;
 }
 
-void fn_8028162C(S8028162C *arg0, s32 arg1) {
-    arg0->fC = arg1;
+void fn_8028162C(SFD_SYNC *arg0, s32 arg1) {
+    arg0->xC = arg1;
 }
 
-void fn_80281634(S802813A4 *arg0, T_fn_80281634_arg1 *arg1) {
-    if (arg0->fC == 0) {
-        arg0->f128 +=
-            arg0->f130 * arg1->f0 / arg1->f8;
+void fn_80281634(SFD_SYNC *arg0, T_fn_80281634_arg1 *arg1) {
+    if (arg0->xC == 0) {
+        arg0->q128 +=
+            arg0->q130 * arg1->f0 / arg1->f8;
     }
 }
 
-void fn_802816B4(S802813A4 *arg0, s32 arg1, s32 arg2) {
-    arg0->f198 = arg1;
-    arg0->f19C = arg2;
+void fn_802816B4(SFD_SYNC *arg0, s32 arg1, s32 arg2) {
+    arg0->x198 = arg1;
+    arg0->x19C = arg2;
 }
 
-void fn_802816C0(S802813A4 *arg0, U64Pair *arg1, s32 arg2, U64Pair *arg3) {
-void fn_802817A0(void *,U64Pair *,U64Pair *,U64Pair *);
+void fn_802816C0(SFD_SYNC *arg0, U64Pair *arg1, s32 arg2, U64Pair *arg3) {
+void fn_802817A0(SFD_SYNC *,U64Pair *,U64Pair *,U64Pair *);
 U64Pair scaled;
 U64Pair output;
-s32 numerator=arg0->f198;
-s32 denominator=arg0->f19C;
+s32 numerator=arg0->x198;
+s32 denominator=arg0->x19C;
 if(numerator==denominator) { fn_802817A0(arg0,arg1,(U64Pair *)(arg2),arg3); return; }
 scaled.a=arg1->a;
 scaled.b=(s64)arg1->b*numerator/denominator;
@@ -242,16 +187,10 @@ arg3->b=arg1->b;
    opt_common_subs off only hid the address temps that M2C_FIELD casts create): the averages divide by the
    window count that the loop's exit test just loaded. The second average and the shift loop are inline
    helpers, so their counters are inline temps that colour before the unroller's. */
-typedef struct Sync817A0 {
-    s32 x0, x4, x8, xC, x10, x14;
-    s32 win[60];
-    s64 q108, q110, q118, q120, q128, q130, q138, q140, q148, q150, q158, q160, q168, q170, q178, q180, q188, q190;
-    s32 x198, x19C, x1A0, x1A4, x1A8, x1AC, x1B0, x1B4, x1B8, x1BC, x1C0, x1C4, x1C8;
-} Sync817A0;
-static inline s32 Avg817A0(Sync817A0 *self) { s32 sum; s32 i; sum=0; for(i=0;i<self->x10;i++)sum+=self->win[i]; return sum/self->x10; }
-static inline void Shift817A0(Sync817A0 *self, s32 d) { s32 k; for(k=0;k<self->x10;k++)self->win[k]-=d; }
-void fn_802817A0(void *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3);
-void fn_802817A0(void *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3) {
+static inline s32 Avg817A0(SFD_SYNC *self) { s32 sum; s32 i; sum=0; for(i=0;i<self->x10;i++)sum+=self->win[i]; return sum/self->x10; }
+static inline void Shift817A0(SFD_SYNC *self, s32 d) { s32 k; for(k=0;k<self->x10;k++)self->win[k]-=d; }
+void fn_802817A0(SFD_SYNC *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3);
+void fn_802817A0(SFD_SYNC *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3) {
 M2C_UNK memset(void*,s32,s32);int sprintf(char*,const char*,...);M2C_UNK strcpy(void*,void*);
 extern const char lbl_803D2114[];extern s32 lbl_804761A0;
 char text[256];
@@ -269,7 +208,7 @@ s32 ms;
 s32 mean;
 s64 threshold;
 U64Pair *clock=arg2;
-Sync817A0 *self=(Sync817A0*)arg0;
+SFD_SYNC *self=arg0;
 log.p=lbl_8048A008;
 if(clock->b==1 || self->x0==0){*arg3=*arg1;return;}
 if(self->q178==-1)self->q178=clock->a;

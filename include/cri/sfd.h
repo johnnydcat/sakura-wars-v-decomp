@@ -140,10 +140,19 @@ typedef struct {
     s32 unk8;
     s32 unkC;
 } SFD_STMENT;
-/* 0x88-byte record (SFD_OBJ.x1758; a buffer record's f20 points to one) */
+/* frame buffer handed to the user by SFD_GetFrm (0x80 bytes, SFD_X1758.buf) */
+typedef struct SFD_FRMBUF {
+    /* 0x00 */ u8 p0[0x14];
+    /* 0x14 */ s32 x14;
+    /* 0x18 */ s32 x18;
+    /* 0x1C */ u8 p1C[0x64];
+} SFD_FRMBUF;
+
+/* 0x88-byte record (SFD_OBJ.x1758; a buffer record's f20 points to one): the user buffer of a frame slot */
 typedef struct SFD_X1758 {
-    s32 f0;
-    u8 p4[0x84];
+    /* 0x00 */ s32 f0;            /* 1 while handed out */
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ SFD_FRMBUF buf;
 } SFD_X1758;
 typedef struct SFD_STMCFG {
     /* 0x00 */ SFD_STMINFO info;
@@ -165,8 +174,8 @@ typedef struct SFD_STM {
                 struct {
                     /* 0x10 */ s32 f10;
                     /* 0x14 */ s32 f14;
-                    /* 0x18 */ s32 f18;
-                    /* 0x1C */ s32 f1C;
+                    /* 0x18 */ u8 *f18;           /* buffer address */
+                    /* 0x1C */ s32 f1C;           /* bytes in it */
                     /* 0x20 */ struct SFD_X1758 *f20;
                     /* 0x24 */ s32 f24[10];
                 } r;                                  /* buffer record (fn_8026FF2C, fn_8027000C) */
@@ -178,6 +187,167 @@ typedef struct SFD_STM {
     } u;
     /* 0x70 */ s32 f70;
 } SFD_STM;
+
+/* user transfer driver (tr[8]): one entry per user stream (0x10 bytes), handed to fn_802702E0 */
+typedef struct SFUSR_ENT {
+    /* 0x00 */ s32 f0;
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ s32 f8;
+    /* 0x0C */ s32 fC;
+} SFUSR_ENT;
+
+/* user transfer driver work (0x34 bytes, SFD_OBJ.usr) */
+typedef struct SFUSR_WORK {
+    /* 0x00 */ s32 x0;
+    /* 0x04 */ SFUSR_ENT ent[3];
+} SFUSR_WORK;
+
+/* audio header information (0x34 bytes, SFD_OBJ.xE4: inside the header information at SFD_OBJ + 0x88) */
+typedef struct SFD_AHDR {
+    /* 0x00 */ s32 f0;
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ s32 f8;
+    /* 0x0C */ s32 fC;
+    /* 0x10 */ s32 f10;           /* codec (-1: none) */
+    /* 0x14 */ s32 f14;
+    /* 0x18 */ s32 f18;
+    /* 0x1C */ s32 f1C;
+    /* 0x20 */ s32 f20;
+    /* 0x24 */ s32 f24;
+    /* 0x28 */ s32 f28;
+    /* 0x2C */ s32 f2C;
+    /* 0x30 */ s32 f30;
+} SFD_AHDR;
+
+/* stream header information (0x894 bytes): parsed values, the audio stream's values and the header bytes they were
+ * parsed from. SFD_OBJ.hdr (filled by fn_80272210), the user's header record keeps a copy (SFD_HDRREC.hdr),
+ * lbl_804769C4 is the library's scratch copy */
+typedef struct SFD_HDRINF {
+    /* 0x00 */ s32 f0;
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ s32 f8;
+    /* 0x0C */ s32 fC;
+    /* 0x10 */ s32 f10;
+    /* 0x14 */ s32 f14;
+    /* 0x18 */ s32 f18;
+    /* 0x1C */ s32 f1C;
+    /* 0x20 */ s32 f20;
+    /* 0x24 */ s32 f24;
+    /* 0x28 */ s32 f28;
+    /* 0x2C */ s32 f2C;
+    /* 0x30 */ s32 f30;
+    /* 0x34 */ s32 f34;
+    /* 0x38 */ s32 f38;
+    /* 0x3C */ s32 f3C;
+    /* 0x40 */ s32 f40;
+    /* 0x44 */ s32 f44;
+    /* 0x48 */ s32 f48;
+    /* 0x4C */ s32 f4C;
+    /* 0x50 */ s32 f50;
+    /* 0x54 */ s32 f54;
+    /* 0x58 */ s32 f58;
+    /* 0x5C */ SFD_AHDR f5C;      /* audio */
+    /* 0x90 */ s32 f90;           /* header bytes in f94 */
+    /* 0x94 */ u8 f94[0x800];
+} SFD_HDRINF;
+
+/* header information record found by the stream probe (the handle's x0 points to one): fC is the audio transfer
+ * driver interface (lbl_803D1778 for ADX) */
+typedef struct SFD_HDRID {
+    /* 0x00 */ u8 p0[0xC];
+    /* 0x0C */ const void *fC;
+} SFD_HDRID;
+
+/* external clock of the handle (SFD_OBJ.x1080, the time source fn_8027F518 reads through x107C) */
+typedef struct SFD_EXTCLK {
+    /* 0x00 */ s32 last;          /* last tick read (-5: none yet) */
+    /* 0x04 */ s32 time;          /* accumulated time */
+    /* 0x08 */ s32 rate;
+    /* 0x0C */ s32 wrap;          /* tick counter wrap value */
+} SFD_EXTCLK;
+
+/* playback synchronisation object (0x1D0 bytes, SFD_OBJ.sync; fn_802813A4 clears and initialises it, fn_80281614 ..
+ * fn_802817A0 in text_802813A4.c drive it) */
+typedef struct SFD_SYNC {
+    /* 0x000 */ s32 x0;
+    /* 0x004 */ s32 x4;
+    /* 0x008 */ s32 x8;
+    /* 0x00C */ s32 xC;
+    /* 0x010 */ s32 x10;          /* samples in win */
+    /* 0x014 */ s32 x14;
+    /* 0x018 */ s32 win[60];
+    /* 0x108 */ s64 q108, q110, q118, q120, q128, q130, q138, q140, q148, q150, q158, q160, q168, q170, q178, q180, q188, q190;
+    /* 0x198 */ s32 x198, x19C, x1A0, x1A4, x1A8, x1AC, x1B0, x1B4, x1B8, x1BC, x1C0, x1C4, x1C8;
+    /* 0x1CC */ u8 pad1CC[0x4];
+} SFD_SYNC;
+
+/* 0xC-byte records handed to the stream-data hook lbl_80489FE4 (SFD_OBJ.x1368 / x1374) */
+typedef struct SFD_HOOKREC {
+    /* 0x00 */ s32 f0;
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ s32 f8;
+} SFD_HOOKREC;
+
+/* MPEG system (MPS) transfer driver work (0x15C bytes, SFD_OBJ.mps; tr[1].hn points to it) */
+typedef struct SFMPS_WORK {
+    /* 0x000 */ void *f0;
+    /* 0x004 */ s32 f4;
+    /* 0x008 */ s32 f8;
+    /* 0x00C */ u8 pC[0x4];
+    /* 0x010 */ s64 f10;
+    /* 0x018 */ s64 f18;          /* time of the last pack (0x7FFFFFFFFFFFFFFF: none) */
+    /* 0x020 */ s32 f20;
+    /* 0x024 */ s32 f24;
+    /* 0x028 */ s32 f28;
+    /* 0x02C */ s32 f2C;
+    /* 0x030 */ s32 f30;
+    /* 0x034 */ s32 f34;
+    /* 0x038 */ s32 f38;
+    /* 0x03C */ s32 f3C;
+    /* 0x040 */ s32 f40[68];
+    /* 0x150 */ s32 f150;
+    /* 0x154 */ void *f154;
+    /* 0x158 */ s32 f158;
+} SFMPS_WORK;
+
+/* ADXT create parameters (7 words; the library default is lbl_80476180) */
+typedef struct SFADXT_PRM {
+    /* 0x00 */ s32 f0;
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ s32 f8;
+    /* 0x0C */ s32 fC;
+    /* 0x10 */ s32 f10;
+    /* 0x14 */ s32 f14;
+    /* 0x18 */ s32 f18;
+} SFADXT_PRM;
+
+/* ADX transfer driver work (0x5C bytes, SFD_OBJ.adxt; tr[3].hn points to it) */
+typedef struct SFADXT_WORK {
+    /* 0x00 */ struct S8022CFE0 *adxt; /* the ADXT handle */
+    /* 0x04 */ SJ sj;             /* its ring-buffer stream joint */
+    /* 0x08 */ SFADXT_PRM prm;    /* create parameters */
+    /* 0x24 */ s32 f24;
+    /* 0x28 */ s32 f28;
+    /* 0x2C */ s32 f2C;           /* paused */
+    /* 0x30 */ s32 f30;
+    /* 0x34 */ s32 f34;
+    /* 0x38 */ s32 f38;
+    /* 0x3C */ void *f3C;
+    /* 0x40 */ s32 f40;
+    /* 0x44 */ s32 f44;
+    /* 0x48 */ s32 f48;
+    /* 0x4C */ u8 p4C[0x10];
+} SFADXT_WORK;
+
+/* ADX output callback table (6 words, SFD_OBJ.adxcb; tr[7].hn points to it) */
+typedef struct SFADXT_CB {
+    /* 0x00 */ s32 f0;
+    /* 0x04 */ void *f4;
+    /* 0x08 */ void *f8;
+    /* 0x0C */ void *fC;
+    /* 0x10 */ void *f10;
+    /* 0x14 */ void *f14;
+} SFADXT_CB;
 
 struct SFD_OBJ;
 typedef s32 (*SFD_TIMEFN)(struct SFD_OBJ *obj, s32 *time, s32 *rate);
@@ -203,8 +373,60 @@ typedef struct SFD_TREC {
     /* 0x28 */ s32 rate;
 } SFD_TREC;
 
+/* video header copy kept in the user's header record (SFD_HDRREC.v): two 0xB0-byte copies of stream header data */
+typedef struct SFHDR_BUFS { u8 buf[2][0xB0]; s32 len[2]; } SFHDR_BUFS;
+typedef struct SFD_VHDRREC {
+    /* 0x000 */ s32 f0;
+    /* 0x004 */ s32 f4;
+    /* 0x008 */ s32 f8;
+    /* 0x00C */ s32 fC;
+    /* 0x010 */ s32 f10;
+    /* 0x014 */ u8 p14[0x4];
+    /* 0x018 */ s64 f18;
+    /* 0x020 */ s64 f20;
+    /* 0x028 */ s32 f28;
+    /* 0x02C */ s32 f2C;
+    /* 0x030 */ SFHDR_BUFS bufs;
+} SFD_VHDRREC;
+
+/* a header data copy (0x200 bytes and its size) */
+typedef struct SFHDR_BUF { u8 buf[0x200]; s32 len; } SFHDR_BUF;
+/* audio header copy kept in the user's header record (SFD_HDRREC.a) */
+typedef struct SFD_AHDRREC {
+    /* 0x000 */ s32 f0;
+    /* 0x004 */ s32 f4;
+    /* 0x008 */ s32 f8;
+    /* 0x00C */ SFD_TREC trec;      /* copy of SFD_OBJ.trec[0] */
+    /* 0x038 */ SFHDR_BUF data;
+} SFD_AHDRREC;
+
+/* the user's header record (SFD_OBJ.x2670): header information and copies of the stream headers */
+typedef struct SFD_HDRREC {
+    /* 0x000 */ s32 f0;
+    /* 0x004 */ s32 f4;
+    /* 0x008 */ s32 f8;
+    /* 0x00C */ SFD_HDRINF hdr;   /* a copy of SFD_OBJ.hdr */
+    /* 0x8A0 */ SFD_VHDRREC v;
+    /* 0xA38 */ u8 pA38[0x98];
+    /* 0xAD0 */ SFD_AHDRREC a;
+    /* 0xD0C */ s32 fD0C;
+    /* 0xD10 */ s32 fD10;
+    /* 0xD14 */ s32 fD14;
+    /* 0xD18 */ u8 pD18[0x90];
+    /* 0xDA8 */ s32 fDA8;         /* frame rate in use (fn_8027E31C) */
+    /* 0xDAC */ s32 fDAC;
+    /* 0xDB0 */ s32 fDB0;
+    /* 0xDB4 */ s32 fDB4;
+    /* 0xDB8 */ u8 pDB8[0xC];
+    /* 0xDC4 */ s32 fDC4;         /* user frame rate settings (fn_8027E03C .. fn_8027E13C) */
+    /* 0xDC8 */ s32 fDC8;
+    /* 0xDCC */ s32 fDCC;
+    /* 0xDD0 */ s32 fDD0;
+    /* 0xDD4 */ s32 fDD4;
+} SFD_HDRREC;
+
 typedef struct SFD_OBJ {
-    /* 0x0000 */ void *x0;
+    /* 0x0000 */ SFD_HDRID *x0;
     /* 0x0004 */ u8 *x4;
     /* 0x0008 */ s32 x8;
     /* 0x000C */ s32 xC;
@@ -238,25 +460,23 @@ typedef struct SFD_OBJ {
     /* 0x007C */ s32 x7C;
     /* 0x0080 */ s32 x80;
     /* 0x0084 */ s32 x84;
-    /* 0x0088 */ s32 x88;
-    /* 0x008C */ s32 x8C;
-    /* 0x0090 */ s32 x90;
-    /* 0x0094 */ s32 x94;
-    /* 0x0098 */ u8 pad98[0x14];
-    /* 0x00AC */ s32 xAC;
-    /* 0x00B0 */ s32 xB0;
-    /* 0x00B4 */ s32 xB4;
-    /* 0x00B8 */ u8 padB8[0x38];
-    /* 0x00F0 */ s32 xF0;
-    /* 0x00F4 */ s32 xF4;
-    /* 0x00F8 */ s32 xF8;
-    /* 0x00FC */ s32 xFC;
-    /* 0x0100 */ u8 pad100[0x4];
-    /* 0x0104 */ s32 x104;
-    /* 0x0108 */ u8 pad108[0xC];
-    /* 0x0114 */ s32 x114;
-    /* 0x0118 */ s32 x118;
-    /* 0x011C */ u8 pad11C[0x800];
+    /* 0x0088 */ union {
+        SFD_HDRINF hdr;               /* header information */
+        struct {
+            /* 0x0088 */ s32 x88;
+            /* 0x008C */ s32 x8C;
+            /* 0x0090 */ s32 x90;
+            /* 0x0094 */ s32 x94;
+            /* 0x0098 */ u8 pad98[0x14];
+            /* 0x00AC */ s32 xAC;
+            /* 0x00B0 */ s32 xB0;
+            /* 0x00B4 */ s32 xB4;
+            /* 0x00B8 */ u8 padB8[0x2C];
+            /* 0x00E4 */ SFD_AHDR xE4;      /* audio header information */
+            /* 0x0118 */ s32 x118;
+            /* 0x011C */ u8 pad11C[0x800];
+        };
+    };
     /* 0x091C */ s32 x91C;
     /* 0x0920 */ s32 x920;
     /* 0x0924 */ s32 x924;
@@ -333,12 +553,13 @@ typedef struct SFD_OBJ {
     /* 0x1074 */ s32 (*x1074)();
     /* 0x1078 */ s32 x1078;
     /* 0x107C */ void (*x107C)(s32 obj, s32 *time, s32 *rate); /* external time source (called with x1090) */
-    /* 0x1080 */ u8 pad1080[0x4];
-    /* 0x1084 */ s32 x1084;
-    /* 0x1088 */ s32 x1088;
-    /* 0x108C */ u8 pad108C[0x4];
+    /* 0x1080 */ SFD_EXTCLK x1080;  /* external clock (read through x107C) */
     /* 0x1090 */ s32 x1090;
-    /* 0x1094 */ u8 pad1094[0x2EC];
+    /* 0x1094 */ u8 pad1094[0x4];
+    /* 0x1098 */ SFD_SYNC sync;       /* playback synchronisation */
+    /* 0x1268 */ u8 pad1268[0x100];
+    /* 0x1368 */ SFD_HOOKREC x1368;   /* stream-data hook records (lbl_80489FE4) */
+    /* 0x1374 */ SFD_HOOKREC x1374;
     /* 0x1380 */ s32 x1380;
     /* 0x1384 */ s32 x1384;
     /* 0x1388 */ s32 x1388;
@@ -348,10 +569,15 @@ typedef struct SFD_OBJ {
     /* 0x13B8 */ SFD_STM stm[8];       /* stream records */
     /* 0x1758 */ SFD_X1758 x1758[16];
     /* 0x1FD8 */ SFD_TR tr[9];  /* transfer driver slots (SFD_TR_NUM) */
-    /* 0x223C */ u8 pad223C[0x3FC];
-    /* 0x2638 */ s32 x2638;
-    /* 0x263C */ u8 pad263C[0x34];
-    /* 0x2670 */ u8 *x2670;
+    /* 0x223C */ u8 pad223C[0x4];
+    /* 0x2240 */ SFMPS_WORK mps;       /* MPS driver work (tr[1].hn) */
+    /* 0x23A0 */ u8 pad23A0[0x220];  /* (SFMPS_WORK is 0x15C bytes, padded to 0x160) */
+    /* 0x25C0 */ SFADXT_WORK adxt;     /* ADX driver work (tr[3].hn) */
+    /* 0x261C */ SFADXT_CB adxcb;      /* ADX callback table (tr[7].hn) */
+    /* 0x2634 */ u8 pad2634[0x4];
+    /* 0x2638 */ SFUSR_WORK usr;       /* user transfer driver work (tr[8].hn) */
+    /* 0x266C */ u8 pad266C[0x4];
+    /* 0x2670 */ SFD_HDRREC *x2670;   /* the user's header record */
     /* 0x2674 */ s32 x2674;
     /* 0x2678 */ u8 pad2678[0x8];
     /* 0x2680 */ s32 x2680;
@@ -373,7 +599,7 @@ typedef struct SFD_OBJ {
     /* 0x27AC */ s32 x27AC[16];        /* initial x08 of the frame slots */
     /* 0x27EC */ s32 x27EC;
     /* 0x27F0 */ s32 x27F0;
-    /* 0x27F4 */ s32 x27F4;
+    /* 0x27F4 */ SFD_FRMSLOT *x27F4;  /* the frame handed out last */
     /* 0x27F8 */ SFD_FRMSLOT frm[16];  /* decoded frame slots (SFD_FRMSLOT_NUM) */
     /* 0x38F8 */ s32 x38F8;
     /* 0x38FC */ s32 x38FC;

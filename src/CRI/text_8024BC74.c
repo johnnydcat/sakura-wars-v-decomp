@@ -3,15 +3,6 @@
 #include "cri/sj.h"
 #include "cri/mwsfd.h"
 #include "cri/sfd.h"
-/* MWSFD_TRIF / MWSFD_TROBJ: the API trace object attached at lbl_8046E738 (first word: its function table; f24
- * receives a trace record's in/out block) */
-typedef struct MWSFD_TRIF {
-    u8 pad0[0x14];
-    void (*f14)(void *);
-    u8 pad18[0xC];
-    union { void (*f24)(void *, void *); s32 (*f24_fn)(void *, void *); };
-} MWSFD_TRIF;
-typedef struct MWSFD_TROBJ { MWSFD_TRIF *vt; } MWSFD_TROBJ;
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8024BC74: first parameter of criProcess8026E334 */
 /* MWPLY_OBJ: first parameter of fn_8024CAB8 */
@@ -1086,7 +1077,6 @@ void mwPlyEntryFname(MWPLY_OBJ *arg0, s32 arg1) {
     s32 fn_80240460(s32,s32);
     extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412B58;
-    extern MWSFD_TROBJ *lbl_8046E738[];
     MWSFD_TROBJ *p;
     if (MWSFD_IsEnableHndl(arg0) != 1) {
         MWSFSVM_Error((s32)lbl_803CED70.s0); return;
@@ -1119,7 +1109,6 @@ void mwPlyStartSeamless(MWPLY_OBJ *arg0) {
  void fn_80252F08(void *);
  extern const StrPool_803CED70 lbl_803CED70;
  extern MWSFD_TRREC lbl_80412C2C;
- extern MWSFD_TROBJ *lbl_8046E738[];
  MWSFD_TROBJ *p;
  struct SJ_OBJ *sj;
  if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CED70.s84));return;}
@@ -1133,7 +1122,7 @@ void mwPlyStartSeamless(MWPLY_OBJ *arg0) {
  mwply_StartSj(arg0,arg0->sji);
  fn_80252F08(arg0);
  LSC_Start(arg0->lsc);
- sj=(struct SJ_OBJ *)arg0->file_sj;
+ sj=arg0->file_sj;
  if(sj) SJ_Reset(sj);
  MWSFCRE_SetSupplySj(arg0);
  arg0->x638=0;
@@ -1146,7 +1135,6 @@ void mwPlySetLpFlg(MWPLY_OBJ *arg0, s32 arg1) {
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
     extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412DD4;
-    extern MWSFD_TROBJ *lbl_8046E738[];
     MWSFD_TROBJ *p;
 
     if (MWSFD_IsEnableHndl(arg0) != 1) {
@@ -1177,7 +1165,6 @@ void mwPlyStartFnameLp(MWPLY_OBJ *arg0, s32 arg1) {
     extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_804129B0;
     extern MWSFD_TRREC lbl_80412DD4;
-    extern MWSFD_TROBJ *lbl_8046E738[];
     s32 sp8;
     MWSFD_TROBJ *p;
 
@@ -1233,7 +1220,6 @@ void mwPlyReleaseSeamless(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412D00;
-    extern MWSFD_TROBJ *lbl_8046E738[];
     MWSFD_TROBJ *p;
     if (MWSFD_IsEnableHndl(arg0) != 1) { MWSFSVM_Error((s32)(lbl_803CED70.s18E)); return; }
     p = lbl_8046E738[0];
@@ -1270,7 +1256,6 @@ void fn_8024DB5C(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
     extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412DD4;
-    extern MWSFD_TROBJ *lbl_8046E738[];
     s32 c, b, a;
     s32 p;
     s32 sp8;
@@ -1318,7 +1303,6 @@ void fn_80252FCC(void *,s8 *);
 s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
 extern const StrPool_803CED70 lbl_803CED70;
 extern MWSFD_TRREC lbl_80412DD4;
-extern MWSFD_TROBJ *lbl_8046E738[];
 s32 sp8;
 s32 temp;
 MWSFD_TROBJ *p;
@@ -1412,7 +1396,6 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
     extern MWSFD_TRREC lbl_80412DD4;
     extern MWSFD_TRREC lbl_80412A84;
     extern MWSFD_TRREC lbl_80412D00;
-    extern MWSFD_TROBJ *lbl_8046E738[];
     s32 sp30, sp2C, sp28, sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
     s32 result;
     MWSFD_TROBJ *p;
@@ -1634,7 +1617,6 @@ s32 MWSFSVM_Error(s32 fmt, ...) {
  s32 vsprintf(char *,const char *,va_list);
  void SVM_CallErr1(s32);
  extern MWSFD_TRREC lbl_80413050;
- extern MWSFD_TROBJ *lbl_8046E738[];
  va_list ap;
  MWSFD_TROBJ *obj;
  memset(lbl_8046E578,0,0x100);
@@ -1654,7 +1636,6 @@ s32 MWSFSVM_Error(s32 fmt, ...) {
 void MWSFSVM_GotoIdleBorder(void) {
     M2C_UNK SVM_GotoSvrBorder(M2C_UNK);
     extern MWSFD_TRREC lbl_80413124;
-    extern MWSFD_TROBJ *lbl_8046E738[];
     MWSFD_TROBJ *p;
 
     p = lbl_8046E738[0];

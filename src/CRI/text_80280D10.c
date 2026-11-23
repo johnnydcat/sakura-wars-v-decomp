@@ -4,23 +4,6 @@
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80280D10: first parameter of criProcess8026E334 */
-/* pointee structs (pointer analysis, s58) */
-typedef struct Obj803D1F80_f2200 Obj803D1F80_f2200;
-typedef struct T_fn_80280D10_entry T_fn_80280D10_entry;
-#define Obj803D1F80_f2200_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10;
-struct Obj803D1F80_f2200 { Obj803D1F80_f2200_MEMBERS };
-#define T_fn_80280D10_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10;
-struct T_fn_80280D10_entry { T_fn_80280D10_entry_MEMBERS };
 
 s32 SFLIB_SetErr();
 
@@ -64,23 +47,21 @@ s32 fn_80280D10(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK SFLIB_SetErr();
     M2C_UNK SFLIB_CheckHn();
     s32 count;
-    u8 *base;
-    T_fn_80280D10_entry *entry;
+    SFUSR_WORK *w;
 
     if (SFLIB_CheckHn() != 0) {
         return SFLIB_SetErr(0, 0xFF000191);
     }
     count = arg0->tr[8].bufin;
-    base = arg0->tr[8].hn;
+    w = arg0->tr[8].hn;
     if (count == 8) {
         return SFLIB_SetErr(arg0, 0xFF000602);
     }
-    entry = (T_fn_80280D10_entry *)(base + arg1 * 0x10);
-    entry->f4 = arg2;
-    entry->f8 = arg3;
-    entry->fC = 0;
-    entry->f10 = 0;
-    fn_802702E0((void *)arg0, count, arg1, &entry->f4);
+    w->ent[arg1].f0 = arg2;
+    w->ent[arg1].f4 = arg3;
+    w->ent[arg1].f8 = 0;
+    w->ent[arg1].fC = 0;
+    fn_802702E0((void *)arg0, count, arg1, &w->ent[arg1]);
     return 0;
 }
 
@@ -106,24 +87,21 @@ s32 fn_80280E78(SFD_OBJ *arg0) {
     void fn_802702E0(void *, s32, s32, void *);
     s32 zero;
     s32 i;
-    Obj803D1F80_f2200 *p;
-    u8 *q;
+    SFUSR_WORK *w;
+    SFUSR_ENT *e;
     s32 temp_r27;
 
-    p = (Obj803D1F80_f2200 *) &arg0->x2638;
+    w = &arg0->usr;
     zero = 0;
-    arg0->tr[8].hn = (u8 *)p;
+    arg0->tr[8].hn = w;
     temp_r27 = arg0->tr[8].bufin;
-    arg0->x2638 = zero;
-    q = (u8 *)&p->f4;
-    for (i = 0; i < 3; i++) {
-        p->f4 = zero;
-        p->f8 = zero;
-        p->fC = zero;
-        p->f10 = zero;
-        fn_802702E0(arg0, temp_r27, i, q);
-        p = (Obj803D1F80_f2200 *)&p->f10;
-        q += 0x10;
+    w->x0 = zero;
+    for (i = 0, e = w->ent; i < 3; i++, e++) {
+        w->ent[i].f0 = zero;
+        w->ent[i].f4 = zero;
+        w->ent[i].f8 = zero;
+        w->ent[i].fC = zero;
+        fn_802702E0(arg0, temp_r27, i, e);
     }
     return 0;
 }

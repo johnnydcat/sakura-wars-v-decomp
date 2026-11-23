@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/sj.h"
 #include "cri/sfd.h"
+#include "local/offsetof.h"
 #include "cri/mwsfd.h"
 /* structs of this unit (struct conversion, hgen) */
 /* SFD_OBJ: first parameter of CriCheckPending755C0 */
@@ -19,7 +20,6 @@ typedef struct T_lbl_80414F5C T_lbl_80414F5C;
 typedef struct T_lbl_804153F0 T_lbl_804153F0;
 typedef struct T_lbl_804154C8 T_lbl_804154C8;
 typedef struct T_fn_80276340_obj T_fn_80276340_obj;
-typedef struct T_80274FD8_5 T_80274FD8_5;
 #define T_lbl_80414F5C_MEMBERS \
     u8 p0[0xC]; \
     void *fC; \
@@ -59,10 +59,6 @@ struct T_lbl_804154C8 { T_lbl_804154C8_MEMBERS };
     u8 pA0[0x58]; \
     s32 fF8;
 struct T_fn_80276340_obj { T_fn_80276340_obj_MEMBERS };
-#define T_80274FD8_5_MEMBERS \
-    u8 p0[0xC]; \
-    const u8 *fC;
-struct T_80274FD8_5 { T_80274FD8_5_MEMBERS };
 
 extern const u8 lbl_803D1778[];
 
@@ -88,7 +84,6 @@ static inline BOOL CriIsPlayEnd(SFD_OBJ *p, s32 n) {
 
 s32 fn_8027E748(s32, s32);
 
-typedef struct CriInfo44 { s32 words[11]; } CriInfo44;
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 SJ obj;
@@ -350,7 +345,7 @@ s32 fn_802754C0(SFD_OBJ *arg0) {
     if (fn_802709D8((s32) arg0, arg0->tr[2].bufin) == 1) {
         return 1;
     }
-    if (arg0->x88 != 0 && arg0->x104 == 0) {
+    if (arg0->x88 != 0 && arg0->xE4.f20 == 0) {
         return 1;
     }
     fn_80257F2C((void *) h, &sp8);
@@ -546,7 +541,7 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   SJCK chunk2;
   s32 stream;
   s32 status;
-  CriInfo44 *sub;
+  SFD_TREC *sub;
   s32 limit;
   s32 result;
   s32 limit2;
@@ -576,16 +571,17 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   }
   if (arg2 == 0x80)
   {
-    sub = (CriInfo44 *) (((u8 *) arg0) + 0xe00);
+    /* byte arithmetic kept: &arg0->trec[1] here (or as the copy source) allocates one register fewer */
+    sub = (SFD_TREC *)((u8 *)arg0 + offsetof(SFD_OBJ, trec[1]));
     sub++;
     channel = arg0->tr[2].bufin;
     if ((arg0->tr[2].x20) < 0)
     {
       arg0->tr[2].x20 = fn_802707F8((s32) arg0, channel) + 4;
     }
-    if (sub->words[9] < 0)
+    if (sub->time < 0)
     {
-      *sub = M2C_FIELD(arg0, CriInfo44 *, 0xe00);
+      *sub = *(SFD_TREC *)((s8 *)arg0 + offsetof(SFD_OBJ, trec[1]));
     }
   }
   if ((arg2 == 0x80) && fn_80270BDC((s32) arg0))
@@ -779,7 +775,7 @@ delta=t-base[9];
 }
 count=delta;
 } else {
-if(((T_80274FD8_5 *)arg0->x0)->fC!=lbl_803D1778) {delta=0;amount=delta;hi=0x10000;rate=hi-0x53BC;goto convert;}
+if(arg0->x0->fC!=lbl_803D1778) {delta=0;amount=delta;hi=0x10000;rate=hi-0x53BC;goto convert;}
 if(fn_80270DE8((s32)arg0,&amount,&rate)==0) delta=-1;
 else {
 convert:

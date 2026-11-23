@@ -156,7 +156,7 @@ typedef struct MWPLY_OBJ {
     /* 0x4F4 */ s32 x4F4;
     /* 0x4F8 */ s32 x4F8;
     /* 0x4FC */ s32 x4FC;
-    /* 0x500 */ s32 file_sj;        /* joint of the file stream (MWSTM) */
+    /* 0x500 */ SJ file_sj;         /* joint of the file stream (MWSTM) */
     /* 0x504 */ s32 sji;
     /* 0x508 */ s32 rbf_buf;
     /* 0x50C */ s32 rbf_bsize;
@@ -325,5 +325,16 @@ typedef struct MWSFD_TRREC {
     /* 0x04 */ MWSFD_TRBLK in;    /* arguments */
     /* 0x6C */ MWSFD_TRBLK out;   /* result */
 } MWSFD_TRREC;
+
+/* the API trace object attached at lbl_8046E738 (first word: its function table; f24 receives a trace record's
+ * in / out block) */
+typedef struct MWSFD_TRIF {
+    /* 0x00 */ u8 pad0[0x14];
+    /* 0x14 */ void (*f14)(void *);
+    /* 0x18 */ u8 pad18[0xC];
+    /* 0x24 */ union { void (*f24)(void *, void *); s32 (*f24_fn)(void *, void *); };
+} MWSFD_TRIF;
+typedef struct MWSFD_TROBJ { MWSFD_TRIF *vt; } MWSFD_TROBJ;
+extern MWSFD_TROBJ *lbl_8046E738[];   /* the attached trace object (text_802519D4.c) */
 
 #endif

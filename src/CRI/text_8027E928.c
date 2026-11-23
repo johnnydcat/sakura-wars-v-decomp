@@ -53,23 +53,6 @@ typedef struct S8027F184 { S8027F184_MEMBERS } S8027F184;
     s32 f148;
 typedef struct S8027F1F8 { S8027F1F8_MEMBERS } S8027F1F8;
 /* SFD_OBJ: first parameter of fn_8027F204 */
-/* S8027F380: first parameter of fn_8027F380, fn_8027F3E8, fn_8027F458, fn_8027F494, fn_8027F518 (merged: same object) */
-#define S8027F380_MEMBERS \
-    u8 p0[0x54]; \
-    s32 f54; \
-    u8 p58[0x4]; \
-    s32 f5C; \
-    u8 p60[0x920]; \
-    s32 f980; \
-    u8 p984[0x6C0]; \
-    s32 f1044; \
-    u8 p1048[0x2C]; \
-    s32 (*f1074)(s32, s32 *, s32 *); \
-    s32 f1078; \
-    s32 (*f107C)(s32, s32 *, s32 *); \
-    volatile s32 f1080[4]; \
-    s32 f1090;
-typedef struct S8027F380 { S8027F380_MEMBERS } S8027F380;
 /* SFD_OBJ: first parameter of fn_8027FE28 */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8027E92C_arg1 T_fn_8027E92C_arg1;
@@ -384,10 +367,10 @@ void fn_8027E928(void *arg0) {
 
 }
 
-s32 fn_8027F3E8(S8027F380 *, s32 *, s32 *);
-s32 fn_8027F458(S8027F380 *, s32 *, s32 *);
-s32 fn_8027F494(S8027F380 *, s32 *, s32 *);
-s32 fn_8027F518(S8027F380 *, s32 *, s32 *);
+s32 fn_8027F3E8(SFD_OBJ *, s32 *, s32 *);
+s32 fn_8027F458(SFD_OBJ *, s32 *, s32 *);
+s32 fn_8027F494(SFD_OBJ *, s32 *, s32 *);
+s32 fn_8027F518(SFD_OBJ *, s32 *, s32 *);
 typedef struct { s32 v; } W_E92C; static inline W_E92C Wr_E92C(s32 x) { W_E92C w; w.v = x; return w; }
 /* fn_8027E92C: byte-exact hack form (hidden 100-instruction block splits + scheduling):
    - x2AC is a volatile member (store + reload); the volatile chain from x200 (f200[], volatile members) keeps the store in place and
@@ -397,10 +380,10 @@ typedef struct { s32 v; } W_E92C; static inline W_E92C Wr_E92C(s32 x) { W_E92C w
 
 void fn_8027E92C(S8027E92C *arg0, T_fn_8027E92C_arg1 *arg1) {
 s32 fn_8027F380(SFD_OBJ *, s32 *, s32 *);
-s32 fn_8027F3E8(S8027F380 *, s32 *, s32 *);
-s32 fn_8027F458(S8027F380 *, s32 *, s32 *);
-s32 fn_8027F494(S8027F380 *, s32 *, s32 *);
-s32 fn_8027F518(S8027F380 *, s32 *, s32 *);
+s32 fn_8027F3E8(SFD_OBJ *, s32 *, s32 *);
+s32 fn_8027F458(SFD_OBJ *, s32 *, s32 *);
+s32 fn_8027F494(SFD_OBJ *, s32 *, s32 *);
+s32 fn_8027F518(SFD_OBJ *, s32 *, s32 *);
 
     arg0->fD98 = (void *) &fn_8027F380;
     arg0->fD9C = (void *) &fn_8027F3E8;
@@ -736,7 +719,7 @@ void fn_8027EDBC(void) {
         SFLIB_UnlockCs(&lockB);
         if (p->x1028 != x || p->x102C != y) {
             if (fn_8027E748((s32) p, 0x47) == 1) p->x1070 = p->x1044;
-            else p->x1070 = p->x1084;
+            else p->x1070 = p->x1080.time;
             p->x1028 = x;
             p->x102C = y;
             obj = lbl_8047726C[0];
@@ -769,9 +752,9 @@ if(fn_8027E748((s32)arg0,0x47)==1) {
 delta=arg0->x1044-arg0->x1070;
 divisor=lbl_80477270.tim.x0C;
 } else {
-delta=arg0->x1084;
+delta=arg0->x1080.time;
 start=arg0->x1070;
-divisor=arg0->x1088;
+divisor=arg0->x1080.rate;
 delta=delta-start;
 }
 result=limit < delta/divisor;
@@ -912,12 +895,12 @@ s32 fn_8027F380(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_8027F3E8(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
+s32 fn_8027F3E8(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     extern SFLIB_WORK lbl_80477270;
     s32 temp_r0;
     s32 var_r3;
 
-    temp_r0 = arg0->f54;
+    temp_r0 = arg0->x54;
     if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
         *arg1 = -1;
         var_r3 = 0;
@@ -928,15 +911,15 @@ s32 fn_8027F3E8(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
     if (var_r3 == 0) {
         return 0;
     }
-    *arg1 = arg0->f1044;
+    *arg1 = arg0->x1044;
     *arg2 = lbl_80477270.tim.x0C;
     return 0;
 }
 
-s32 fn_8027F458(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
+s32 fn_8027F458(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r0;
 
-    temp_r0 = arg0->f54;
+    temp_r0 = arg0->x54;
     if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
         *arg1 = -1;
         *arg2 = 1;
@@ -944,12 +927,12 @@ s32 fn_8027F458(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_8027F494(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
+s32 fn_8027F494(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 (*func)(s32, s32 *, s32 *);
     s32 temp_r0;
     s32 var_r3;
 
-    temp_r0 = arg0->f54;
+    temp_r0 = arg0->x54;
     if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
         *arg1 = -1;
         var_r3 = 0;
@@ -960,18 +943,18 @@ s32 fn_8027F494(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
     if (var_r3 == 0) {
         return 0;
     }
-    func = arg0->f1074;
+    func = arg0->x1074;
     if (func == NULL) {
         *arg1 = -2;
         *arg2 = 1;
         return 0;
     }
     for (;;) {
-        return func(arg0->f1078, arg1, arg2);
+        return func(arg0->x1078, arg1, arg2);
     }
 }
 
-s32 fn_8027F518(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
+s32 fn_8027F518(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 spC;
     s32 sp8;
     s32 (*temp_r12)(s32, s32 *, s32 *);
@@ -980,9 +963,9 @@ s32 fn_8027F518(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
     s32 var_r0;
     s32 var_r4;
     s32 var_r6;
-    volatile s32 *ts;
+    volatile SFD_EXTCLK *ts;
 
-    temp_r0 = arg0->f54;
+    temp_r0 = arg0->x54;
     if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
         *arg1 = -1;
         var_r6 = 0;
@@ -993,32 +976,32 @@ s32 fn_8027F518(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
     if (!var_r6) {
         return 0;
     }
-    temp_r12 = arg0->f107C;
+    temp_r12 = (s32 (*)(s32, s32 *, s32 *))arg0->x107C;
     if (temp_r12 == NULL) {
         *arg1 = -2;
         *arg2 = 1;
         return 0;
     }
-    temp_r3 = temp_r12(arg0->f1090, &spC, &sp8);
-    ts = arg0->f1080;
-    if (arg0->f54 != 4) {
+    temp_r3 = temp_r12(arg0->x1090, &spC, &sp8);
+    ts = &arg0->x1080;
+    if (arg0->x54 != 4) {
         var_r0 = 0;
-    } else if (arg0->f5C != 0) {
+    } else if (arg0->x5C != 0) {
         var_r0 = 0;
     } else {
-        var_r0 = arg0->f980 == 0;
+        var_r0 = arg0->plyinf.bpa == 0;
     }
-    if ((var_r0 != 0) && (ts[0] != -5)) {
-        var_r4 = spC - ts[0];
+    if ((var_r0 != 0) && (ts->last != -5)) {
+        var_r4 = spC - ts->last;
         if (0 > var_r4) {
-            var_r4 = var_r4 + ts[3] + 1;
+            var_r4 = var_r4 + ts->wrap + 1;
         }
-        ts[1] = ts[1] + var_r4;
+        ts->time = ts->time + var_r4;
     }
-    ts[0] = spC;
-    ts[2] = sp8;
-    *arg1 = ts[1];
-    *arg2 = ts[2];
+    ts->last = spC;
+    ts->rate = sp8;
+    *arg1 = ts->time;
+    *arg2 = ts->rate;
     return temp_r3;
 }
 
@@ -1215,9 +1198,9 @@ SFLIB_LockCs(&lock1);
 va->x1044=va->x1044+result;
 va->x106C=va->x106C+result;
 SFLIB_UnlockCs(&lock1);
-result=fn_802865DC(arg0->x1088,scale,rate);
+result=fn_802865DC(arg0->x1080.rate,scale,rate);
 SFLIB_LockCs(&lock2);
-arg0->x1084=arg0->x1084+result;
+arg0->x1080.time=arg0->x1080.time+result;
 SFLIB_UnlockCs(&lock2);
 }
 }
@@ -1251,7 +1234,7 @@ s32 fn_8027FE28(SFD_OBJ *arg0, s32 *arg1) {
     }
     *arg1 = lbl_803D1EE0[value];
     if (arg0->x88 != 0) {
-        value = arg0->xF4;
+        value = arg0->xE4.f10;
         if (value != -1) {
             *arg1 = value;
         }

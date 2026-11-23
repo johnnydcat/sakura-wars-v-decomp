@@ -2,15 +2,6 @@
 #include "common.h"
 #include "cri/sj.h"
 #include "cri/mwsfd.h"
-/* the trace object attached at lbl_8046E738 (see MWSFD_TRREC): slot 0x24 of its vtable receives each trace block */
-typedef struct MwsfdTraceIf MwsfdTraceIf;
-typedef struct MwsfdTraceVtbl {
-    u8 pad0[0x24];
-    void (*trace)(MwsfdTraceIf *, MWSFD_TRBLK *);
-} MwsfdTraceVtbl;
-struct MwsfdTraceIf {
-    MwsfdTraceVtbl *vt;
-};
 struct Pool_lbl_803CF5AC {
     char s0[37];
     char s25[45];
@@ -660,23 +651,22 @@ s32 fn_80250A2C(MWSFD_CRPRM *arg0) {
  int sprintf(char *, const char *, ...);
  extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
  extern MWSFD_TRREC lbl_80412660;
- extern MwsfdTraceIf *lbl_8046E738[];
  char buf[512];
  s32 result;
- MwsfdTraceIf *obj;
+ MWSFD_TROBJ *obj;
  if(lbl_8046E738[0]) {
  sprintf(buf,(char *)lbl_803CF5AC.s383,arg0->mode,arg0->max_bps,arg0->max_width,arg0->max_height,arg0->nfrm_pool_wk,arg0->nsec,arg0->work,arg0->wksize,arg0->compo,arg0->buffmt,arg0->x28,arg0->x2C,(s32)arg0->x30);
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_80412660.in.arg[0].val=buf;
- obj->vt->trace(obj,&lbl_80412660.in);
+ obj->vt->f24(obj,&lbl_80412660.in);
  }
  }
  result=fn_80250B48(arg0);
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_80412660.out.arg[0].val=(void *)result;
- obj->vt->trace(obj,&lbl_80412660.out);
+ obj->vt->f24(obj,&lbl_80412660.out);
  }
  return result;
 }
@@ -695,13 +685,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  s32 fn_80251420(MWPLY_OBJ *);
  extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
  extern MWSFD_TRREC lbl_80412734;
- extern MwsfdTraceIf *lbl_8046E738[];
  s32 sp20,sp1C,sp18,sp14,sp10,spC,sp8;
  MWSFD_LIBWORK *state; MWSFD_LIBWORK *base; MWPLY_OBJ *p;
  s32 i,ok,handle,flag;
  s32 tmp504,tmp5c,tmpc8; SJ tmp524;
  MWSFD_LIBWORK *obj;
- MwsfdTraceIf *tr;
+ MWSFD_TROBJ *tr;
 
  if (arg0==NULL) { MWSFSVM_Error((s32)(lbl_803CF5AC.s3C0)); return 0; }
  ok=1;
@@ -773,12 +762,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   tr->vt->trace(tr,&lbl_80412734.in);
+   tr->vt->f24(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
-   tr->vt->trace(tr,&lbl_80412734.out);
+   tr->vt->f24(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -795,12 +784,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   tr->vt->trace(tr,&lbl_80412734.in);
+   tr->vt->f24(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
-   tr->vt->trace(tr,&lbl_80412734.out);
+   tr->vt->f24(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -814,12 +803,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   tr->vt->trace(tr,&lbl_80412734.in);
+   tr->vt->f24(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
-   tr->vt->trace(tr,&lbl_80412734.out);
+   tr->vt->f24(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -851,12 +840,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   tr->vt->trace(tr,&lbl_80412734.in);
+   tr->vt->f24(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
-   tr->vt->trace(tr,&lbl_80412734.out);
+   tr->vt->f24(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -871,12 +860,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   tr->vt->trace(tr,&lbl_80412734.in);
+   tr->vt->f24(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
-   tr->vt->trace(tr,&lbl_80412734.out);
+   tr->vt->f24(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -889,12 +878,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   tr->vt->trace(tr,&lbl_80412734.in);
+   tr->vt->f24(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
-   tr->vt->trace(tr,&lbl_80412734.out);
+   tr->vt->f24(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -909,12 +898,12 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   tr->vt->trace(tr,&lbl_80412734.in);
+   tr->vt->f24(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
   tr=lbl_8046E738[0];
   if (tr!=NULL) {
-   tr->vt->trace(tr,&lbl_80412734.out);
+   tr->vt->f24(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -983,20 +972,19 @@ M2C_UNK mwSfdDestroy(void *arg0) {
     void mwPlyRequestStop();
     M2C_UNK MWSFCRE_DestroySfd(MWPLY_OBJ *);
     extern MWSFD_TRREC lbl_80412734;
-    extern MwsfdTraceIf *lbl_8046E738[];
     MWSFD_LIBWORK *p;
-    MwsfdTraceIf *tr;
+    MWSFD_TROBJ *tr;
 
     mwPlyRequestStop();
     tr = lbl_8046E738[0];
     if (tr != NULL) {
         lbl_80412734.in.arg[0].val = arg0;
-        tr->vt->trace(tr, &lbl_80412734.in);
+        tr->vt->f24(tr, &lbl_80412734.in);
     }
     MWSFCRE_DestroySfd(arg0);
     tr = lbl_8046E738[0];
     if (tr != NULL) {
-        tr->vt->trace(tr, &lbl_80412734.out);
+        tr->vt->f24(tr, &lbl_80412734.out);
     }
     p = MWSFLIB_GetLibWorkPtr();
     p->nhn -= 1;

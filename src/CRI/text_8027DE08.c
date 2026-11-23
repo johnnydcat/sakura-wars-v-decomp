@@ -26,46 +26,12 @@ typedef struct S8027E758 { S8027E758_MEMBERS } S8027E758;
 typedef struct S8027E8C8 { S8027E8C8_MEMBERS } S8027E8C8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8027E224_temp_r3 T_fn_8027E224_temp_r3;
-typedef struct T_fn_8027E31C_temp_r31 T_fn_8027E31C_temp_r31;
 #define T_fn_8027E224_temp_r3_MEMBERS \
     u8 p0[0x20]; \
     s32 f20; \
     u8 p24[0x13E4]; \
     s32 f1408;
 struct T_fn_8027E224_temp_r3 { T_fn_8027E224_temp_r3_MEMBERS };
-#define T_fn_8027E31C_temp_r31_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    u8 p10[0x8]; \
-    s32 f18; \
-    u8 p1C[0x24]; \
-    s32 f40; \
-    u8 p44[0x85C]; \
-    s32 f8A0; \
-    s32 f8A4; \
-    s32 f8A8; \
-    u8 p8AC[0x224]; \
-    s32 fAD0; \
-    s32 fAD4; \
-    s32 fAD8; \
-    u8 pADC[0x230]; \
-    s32 fD0C; \
-    s32 fD10; \
-    s32 fD14; \
-    u8 pD18[0x90]; \
-    s32 fDA8; \
-    s32 fDAC; \
-    s32 fDB0; \
-    s32 fDB4; \
-    u8 pDB8[0xC]; \
-    s32 fDC4; \
-    s32 fDC8; \
-    s32 fDCC; \
-    s32 fDD0; \
-    s32 fDD4;
-struct T_fn_8027E31C_temp_r31 { T_fn_8027E31C_temp_r31_MEMBERS };
 
 s32 SFLIB_SetErr();
 
@@ -118,12 +84,12 @@ s32 fn_8027DE48(SFD_OBJ *arg0) {
     s32 fn_80272868(void *);
     s32 fn_802865DC(s32, s32, s32);
     void fn_8027E31C(S8026E948 *);
-    T_fn_8027E31C_temp_r31 *p;
+    SFD_HDRREC *p;
     s32 flag29, flag28, cond, active;
     s32 v, w;
     s32 rate, max;
 
-    p = (T_fn_8027E31C_temp_r31 *)arg0->x2670;
+    p = arg0->x2670;
     if (p->f0 != 0) return;
     if (fn_80280CF4((s32) arg0, 3) != 0 && fn_8027E748((SFD_OBJ *)((s32) arg0), 6) == 1) {
         flag29 = 1;
@@ -139,7 +105,7 @@ s32 fn_8027DE48(SFD_OBJ *arg0) {
     if (cond != 0) return;
     if (fn_80280CF4((s32) arg0, 2) != 0 && fn_8027E748((SFD_OBJ *)((s32) arg0), 5) == 1) {
         flag28 = 1;
-        if (p->fAD0 == 0) {
+        if (p->a.f0 == 0) {
             cond = 1;
         } else {
             cond = 0;
@@ -151,24 +117,24 @@ s32 fn_8027DE48(SFD_OBJ *arg0) {
     if (cond != 0) return;
     active = fn_80280CF4((s32) arg0, 1) != 0;
     if (active) {
-        p->f8A0 = 1;
-        if (p->fC != 0 && p->f18 > 0) {
+        p->v.f0 = 1;
+        if (p->hdr.f0 != 0 && p->hdr.fC > 0) {
             rate = p->fDC4;
-            max = p->f40;
+            max = p->hdr.f34;
             if (rate > 0 && max > 0) {
                 v = fn_802865DC(rate, 1000, max);
             } else {
-                v = p->f18;
+                v = p->hdr.fC;
             }
-        } else if (p->fC != 0 && fn_80272868(arg0) < 0x6C) {
-            v = (p->f8A4 * 0x800) / 2018;
+        } else if (p->hdr.f0 != 0 && fn_80272868(arg0) < 0x6C) {
+            v = (p->v.f4 * 0x800) / 2018;
         } else {
-            v = p->f8A4;
+            v = p->v.f4;
         }
-        w = p->f8A8;
+        w = p->v.f8;
     } else if (flag28) {
-        v = p->fAD4;
-        w = p->fAD8;
+        v = p->a.f4;
+        w = p->a.f8;
     } else if (flag29) {
         v = p->fD10;
         w = p->fD14;
@@ -186,12 +152,12 @@ s32 fn_8027E03C(S8026E948 *arg0, s32 arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     void fn_8027E31C(S8026E948 *);
-    T_fn_8027E31C_temp_r31 *p;
+    SFD_HDRREC *p;
 
     if (SFLIB_CheckHn() != 0) {
         return SFLIB_SetErr(0, 0xFF000159);
     }
-    p = (T_fn_8027E31C_temp_r31 *)(arg0->f2670);
+    p = (SFD_HDRREC *)(arg0->f2670);
     if (p == NULL) {
         return 0;
     }
@@ -204,12 +170,12 @@ s32 fn_8027E0B4(S8026E948 *arg0, s32 arg1, s32 arg2) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     void fn_8027E31C(S8026E948 *);
-    T_fn_8027E31C_temp_r31 *p;
+    SFD_HDRREC *p;
 
     if (SFLIB_CheckHn() != 0) {
         return SFLIB_SetErr(0, 0xFF00015A);
     }
-    p = (T_fn_8027E31C_temp_r31 *)(arg0->f2670);
+    p = (SFD_HDRREC *)(arg0->f2670);
     if (p == NULL) {
         return 0;
     }
@@ -223,12 +189,12 @@ s32 fn_8027E13C(S8026E948 *arg0, s32 arg1) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
     void fn_8027E31C(S8026E948 *);
-    T_fn_8027E31C_temp_r31 *p;
+    SFD_HDRREC *p;
 
     if (SFLIB_CheckHn() != 0) {
         return SFLIB_SetErr(0, 0xFF00015B);
     }
-    p = (T_fn_8027E31C_temp_r31 *)(arg0->f2670);
+    p = (SFD_HDRREC *)(arg0->f2670);
     if (p == NULL) {
         return 0;
     }
@@ -263,7 +229,7 @@ void fn_8027E224(SFD_OBJ *arg0) {
     void fn_8027E31C(S8026E948 *);
     s32 cl;
     S8026E948 *self;
-    T_fn_8027E31C_temp_r31 *temp_r30;
+    SFD_HDRREC *temp_r30;
     s32 *temp_r29;
     s32 temp_r3;
     s32 temp_r4;
@@ -273,7 +239,7 @@ void fn_8027E224(SFD_OBJ *arg0) {
 
     self = (S8026E948 *)(arg0);
     temp_r29 = &arg0->x2674;
-    temp_r30 = (T_fn_8027E31C_temp_r31 *)(((u8 *)arg0->x2670));
+    temp_r30 = arg0->x2670;
     temp_r3 = fn_80270BDC((s32) arg0);
     if (temp_r3 == 0) {
         var_r5 = 0;
@@ -317,7 +283,7 @@ void fn_8027E31C(S8026E948 *arg0);
 
 void fn_8027E31C(S8026E948 *arg0) {
     s32 fn_802865DC(s32, s32, s32);
-    T_fn_8027E31C_temp_r31 *temp_r31;
+    SFD_HDRREC *temp_r31;
     s32 temp_r0;
     s32 var_r3;
     s32 var_r5;

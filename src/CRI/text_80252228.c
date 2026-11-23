@@ -172,16 +172,15 @@ void mwPlyStartFname(MWPLY_OBJ *arg0, s8 *arg1) {
     void mw_sfd_start_ex(MWPLY_OBJ *);
     M2C_UNK strncpy(s32, s32, s32);
     M2C_UNK strcpy(void *, void *);
-    extern SFD_TRACER *lbl_8046E738[];
     extern MWSFD_TRREC lbl_80412808;
 
-    SFD_TRACER *obj;
+    MWSFD_TROBJ *obj;
 
     obj = lbl_8046E738[0];
     if (obj != NULL) {
         lbl_80412808.in.arg[0].val = arg0;
         lbl_80412808.in.arg[1].val = (void *)(s32) arg1;
-        obj->vtbl->Trace(obj, &lbl_80412808.in);
+        obj->vt->f24(obj, &lbl_80412808.in);
     }
     if (MWSFD_IsEnableHndl((s32 *) arg0) != 1) {
         MWSFSVM_Error((s32) ("E1122601 mwPlyStartFname: handle is invalid."));
@@ -191,7 +190,7 @@ void mwPlyStartFname(MWPLY_OBJ *arg0, s8 *arg1) {
         fn_802546A4(1);
         mwPlySetLpFlg(arg0, 0);
         mwPlyLinkStm(arg0, 0);
-        arg0->file_sj = arg0->sji;
+        arg0->file_sj = (SJ)arg0->sji;
         mwSfdStop(arg0);
         mw_sfd_start_ex(arg0);
         fn_802546A4(0);
@@ -210,16 +209,15 @@ void mwPlyStartFname(MWPLY_OBJ *arg0, s8 *arg1) {
     }
     obj = lbl_8046E738[0];
     if (obj != NULL) {
-        obj->vtbl->Trace(obj, &lbl_80412808.out);
+        obj->vt->f24(obj, &lbl_80412808.out);
     }
 }
 
 void fn_80252708(s32 arg0, s32 arg1, s32 arg2) {
     void mwPlyStartMem();
-    extern SFD_TRACER *lbl_8046E738[];
     extern MWSFD_TRREC lbl_804128DC;
     s32 sp8;
-    SFD_TRACER *obj;
+    MWSFD_TROBJ *obj;
 
     sp8 = arg2;
     obj = lbl_8046E738[0];
@@ -227,12 +225,12 @@ void fn_80252708(s32 arg0, s32 arg1, s32 arg2) {
         lbl_804128DC.in.arg[0].val = (void *)arg0;
         lbl_804128DC.in.arg[1].val = (void *)arg1;
         lbl_804128DC.in.arg[2].val = &sp8;
-        obj->vtbl->Trace(obj, &lbl_804128DC.in);
+        obj->vt->f24(obj, &lbl_804128DC.in);
     }
     mwPlyStartMem(arg0, arg1, sp8, 0);
     obj = lbl_8046E738[0];
     if (obj != NULL) {
-        obj->vtbl->Trace(obj, &lbl_804128DC.out);
+        obj->vt->f24(obj, &lbl_804128DC.out);
     }
 }
 
@@ -289,13 +287,13 @@ void mwPlyStartMem(MWPLY_OBJ *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     SJ_Reset(obj);
     obj = arg0->uni_sj;
     SJ_PutChunk(obj, 1, &arg0->uni_ck);
-    arg0->file_sj = (s32)arg0->uni_sj;
+    arg0->file_sj = arg0->uni_sj;
     mw_sfd_start_ex(arg0);
     fn_802546A4(0);
     MWSFCRE_SetSupplySj(arg0);
 }
 
-void mwply_StartSj(MWPLY_OBJ *arg0, s32 arg1) {
+void mwply_StartSj(MWPLY_OBJ *arg0, SJ arg1) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     M2C_UNK mwSfdStop();
     void mw_sfd_start_ex();
@@ -379,24 +377,23 @@ void fn_80252AF8(MWPLY_OBJ *arg0) {
 s32 MWSFD_IsEnableHndl(s32 *);
 M2C_UNK MWSFSVM_Error(s32,...);
 void fn_80254634(void *); void fn_8027D3B8(s32);
-extern SFD_TRACER *lbl_8046E738[];
 extern MWSFD_TRREC lbl_80412F7C;
 extern MWSFD_TRREC lbl_80412EA8;
 
-SFD_TRACER *p;
+MWSFD_TROBJ *p;
 p=lbl_8046E738[0];
-if(p) { lbl_80412F7C.in.arg[0].val=arg0; p->vtbl->Trace(p,&lbl_80412F7C.in); }
+if(p) { lbl_80412F7C.in.arg[0].val=arg0; p->vt->f24(p,&lbl_80412F7C.in); }
 if(MWSFD_IsEnableHndl((s32*)arg0)!=1) MWSFSVM_Error((s32)("E5090602 mwPlyRequestStop: handle is invalid."));
 else if(arg0->stat!=0 && arg0->x678!=1) {
 arg0->x678=1; fn_8027D3B8(arg0->sfd); fn_80254634(arg0); }
 p=lbl_8046E738[0];
-if(p) p->vtbl->Trace(p,&lbl_80412F7C.out);
+if(p) p->vt->f24(p,&lbl_80412F7C.out);
 p=lbl_8046E738[0];
-if(p) {lbl_80412EA8.in.arg[0].val=arg0; p->vtbl->Trace(p,&lbl_80412EA8.in);}
+if(p) {lbl_80412EA8.in.arg[0].val=arg0; p->vt->f24(p,&lbl_80412EA8.in);}
 if(MWSFD_IsEnableHndl((s32*)arg0)!=1) MWSFSVM_Error((s32)("E1122602 mwSfdStop: handle is invalid."));
 else {mwSfdStop(arg0);mwPlyLinkStm(arg0,0);arg0->x94=0;LSC_Stop(arg0->lsc);}
 p=lbl_8046E738[0];
-if(p) p->vtbl->Trace(p,&lbl_80412EA8.out);
+if(p) p->vt->f24(p,&lbl_80412EA8.out);
 }
 
 void poolfill_80252228_2(void) {
@@ -472,7 +469,7 @@ void mwPlyStartAfs(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     } else {
         fn_802546A4(1);
         mwSfdStop(arg0);
-        arg0->file_sj = temp_r31;
+        arg0->file_sj = (SJ)temp_r31;
         arg0->x514 = 2;
         arg0->x518 = 0;
         arg0->x51C = 0;
@@ -529,14 +526,13 @@ void mwPlyRequestStop(S80253048 *arg0) {
  s32 MWSFD_IsEnableHndl(s32 *);
  void fn_80254634(void *);
  void fn_8027D3B8(s32);
- extern SFD_TRACER *lbl_8046E738[];
  extern MWSFD_TRREC lbl_80412F7C;
 
- SFD_TRACER *obj;
+ MWSFD_TROBJ *obj;
  obj=lbl_8046E738[0];
  if(obj!=NULL) {
  lbl_80412F7C.in.arg[0].val=arg0;
- obj->vtbl->Trace(obj,&lbl_80412F7C.in);
+ obj->vt->f24(obj,&lbl_80412F7C.in);
  }
  if(MWSFD_IsEnableHndl((s32 *)arg0)!=1) {
  MWSFSVM_Error((s32)("E5090602 mwPlyRequestStop: handle is invalid."));
@@ -547,7 +543,7 @@ void mwPlyRequestStop(S80253048 *arg0) {
  }
  obj=lbl_8046E738[0];
  if(obj!=NULL) {
- obj->vtbl->Trace(obj,&lbl_80412F7C.out);
+ obj->vt->f24(obj,&lbl_80412F7C.out);
  }
 }
 

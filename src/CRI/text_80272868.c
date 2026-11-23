@@ -21,12 +21,6 @@ typedef struct S_inline_80272D28_80272868 { S_inline_80272D28_80272868_MEMBERS }
     s32 f10;
 typedef struct S80272BC8 { S80272BC8_MEMBERS } S80272BC8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80272890_temp_r3 T_fn_80272890_temp_r3;
-#define T_fn_80272890_temp_r3_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    s32 f18;
-struct T_fn_80272890_temp_r3 { T_fn_80272890_temp_r3_MEMBERS };
 
 void fn_8026C190(void *, const void *, u32);
 
@@ -98,9 +92,9 @@ s32 fn_80272868(S8026E948 *arg0) {
 #pragma optimization_level 1 /* kept (removing it changes the object): per-function optimisation level; no C form reproduces it */
 
 s32 fn_80272890(SFD_OBJ *arg0) {
-    T_fn_80272890_temp_r3 *temp_r3;
+    SFD_AHDR *temp_r3;
 
-    temp_r3 = (T_fn_80272890_temp_r3 *)((u8 *)arg0 + 0xE4);
+    temp_r3 = &arg0->xE4;
     if (arg0->x88 == 0) {
         return -1;
     }

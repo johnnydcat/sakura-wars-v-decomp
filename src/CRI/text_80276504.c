@@ -94,8 +94,6 @@ typedef struct T_fn_80276C7C_arg3 T_fn_80276C7C_arg3;
 typedef struct T_fn_80276C7C_arg1 T_fn_80276C7C_arg1;
 typedef struct T_fn_802775AC_sub T_fn_802775AC_sub;
 typedef struct T_fn_802776D0_out T_fn_802776D0_out;
-typedef struct T_fn_80277B28_out T_fn_80277B28_out;
-typedef struct T_fn_80277B28_dest T_fn_80277B28_dest;
 typedef struct T_fn_80278088_sub T_fn_80278088_sub;
 typedef struct T_fn_802783C8_state T_fn_802783C8_state;
 typedef struct T_fn_80278554_sub T_fn_80278554_sub;
@@ -105,7 +103,6 @@ typedef struct T_fn_80278CE0_p2 T_fn_80278CE0_p2;
 typedef struct T_fn_802791F0_arg0 T_fn_802791F0_arg0;
 typedef struct T_fn_80279858_arg2 T_fn_80279858_arg2;
 typedef struct T_fn_80279858_arg1 T_fn_80279858_arg1;
-typedef struct T_fn_80279A5C_p T_fn_80279A5C_p;
 typedef struct T_fn_80279F54_arg3 T_fn_80279F54_arg3;
 typedef struct T_fn_8027A8AC_spC T_fn_8027A8AC_spC;
 typedef struct T_fn_80277C5C_dim T_fn_80277C5C_dim;
@@ -245,18 +242,6 @@ struct T_fn_802775AC_sub { T_fn_802775AC_sub_MEMBERS };
     u8 p18[0x6]; \
     s16 f1E;
 struct T_fn_802776D0_out { T_fn_802776D0_out_MEMBERS };
-typedef struct { s32 unk0; s32 unk4; } Unk8027E224Sub;
-#define T_fn_80277B28_out_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    Unk8027E224Sub fC[5]; \
-    s32 f34;
-struct T_fn_80277B28_out { T_fn_80277B28_out_MEMBERS };
-#define T_fn_80277B28_dest_MEMBERS \
-    u8 p0[0x200]; \
-    s32 f200;
-struct T_fn_80277B28_dest { T_fn_80277B28_dest_MEMBERS };
 #define T_fn_80278088_sub_MEMBERS \
     u8 p0[0x18]; \
     s32 f18; \
@@ -428,12 +413,6 @@ struct T_fn_80279858_arg2 { T_fn_80279858_arg2_MEMBERS };
     u8 pF0[0x10]; \
     s16 f100;
 struct T_fn_80279858_arg1 { T_fn_80279858_arg1_MEMBERS };
-#define T_fn_80279A5C_p_MEMBERS \
-    u8 p0[0xC]; \
-    u8 fC[0x2C]; \
-    u8 f38[0x200]; \
-    s32 f238;
-struct T_fn_80279A5C_p { T_fn_80279A5C_p_MEMBERS };
 #define T_fn_80279F54_arg3_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -543,7 +522,7 @@ static inline u8 *CriFindFrameById(SFD_OBJ *obj, s32 id) {
 }
 static inline u8 *CriFindFrameForBuffer(SFD_OBJ *obj, void *buffer) {
  s32 i; SFD_FRMSLOT *frames=obj->frm; SFD_X1758 *p=obj->x1758;
- for(i=0;i<16;i++,p++) if((u8 *)p+8==buffer) return (u8 *)&frames[i];
+ for(i=0;i<16;i++,p++) if(&p->buf==buffer) return (u8 *)&frames[i];
  return 0;
 }
 static inline u8 *CriFindFrameSlot(SFD_OBJ *obj, void *frame) {
@@ -551,9 +530,9 @@ static inline u8 *CriFindFrameSlot(SFD_OBJ *obj, void *frame) {
  for(i=0;i<n;i++,entry++) { if(entry==frame) return (u8*)&obj->x1758[i]; }
  return 0;
 }
-static inline s32 *CriFindFrameSlotA23C(SFD_OBJ *obj, void *frame) {
+static inline SFD_X1758 *CriFindFrameSlotA23C(SFD_OBJ *obj, void *frame) {
  SFD_FRMSLOT *entry=obj->frm; s32 i, n=obj->x27EC;
- for(i=0;i<n;i++,entry++) { if(entry==frame) return &obj->x1758[i].f0; }
+ for(i=0;i<n;i++,entry++) { if(entry==frame) return &obj->x1758[i]; }
  return 0;
 }
 
@@ -568,7 +547,6 @@ M2C_UNK SFD_SetCond(s32, M2C_UNK, s32);
 
 typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 
-typedef struct CriInfo44 { s32 words[11]; } CriInfo44;
 
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -768,7 +746,7 @@ channel=self->tr[2].bufin;time=-1;outTime=-1;
 if(found){
 fn_8027DB18(self,channel,found,&queue);
 codec=lbl_803D1EE0[packet->f10];
-if(self->x88&&self->xF4!=-1)codec=self->xF4;
+if(self->x88&&self->xE4.f10!=-1)codec=self->xE4.f10;
 time=fn_80276C7C((S80276C7C *)self->timefn,(T_fn_80276C7C_arg1_2 *)((u8*)other+0xa0),(T_fn_80276504_packet *)(packet),(T_fn_80276C7C_arg3_2 *)&queue,changed,&outTime,codec);
 }
 state->f100_time=outTime;
@@ -1140,23 +1118,23 @@ s32 fn_802779F8(SFD_OBJ *arg0, void *arg1, T_fn_80276504_packet *arg2, BufRange 
 void fn_80277B28(SFD_OBJ *arg0, s32 arg1, BufRange *arg2raw);
 void fn_80277B28(SFD_OBJ *arg0, s32 arg1, BufRange *arg2raw) {
  BufRange *arg2=arg2raw;
- void *state;
+ SFD_HDRREC *state;
  Obj803D1C28_f2068 *info;
- T_fn_80277B28_out *out;
+ SFD_AHDRREC *out;
  s32 size;
  s32 requested;
- T_fn_80277B28_dest *dest;
+ SFHDR_BUF *dest;
  state=arg0->x2670;
  info=arg0->tr[2].hn;
  if(!state) out=0;
  else if(info->f10>0) out=0;
- else out=(T_fn_80277B28_out *)((u8 *)state+0xAD0);
+ else out=&state->a;
  if(out && out->f0==0) {
  requested=arg2->size;
- dest=(T_fn_80277B28_dest *)((u8 *)out+0x38);
+ dest=&out->data;
  size=0x200;
  if(requested<size) size=requested;
- dest->f200=size;
+ dest->len=size;
  fn_8026C190(dest,(void *)arg2->start,size);
  if((u32)arg1==0x3FFFF) {
  out->f4=0;
@@ -1165,12 +1143,7 @@ void fn_80277B28(SFD_OBJ *arg0, s32 arg1, BufRange *arg2raw) {
  out->f4=arg1*50;
  out->f8=1;
  }
- out->fC[0]=((Unk8027E224Sub *)&arg0->trec[0])[0];
- out->fC[1]=((Unk8027E224Sub *)&arg0->trec[0])[1];
- out->fC[2]=((Unk8027E224Sub *)&arg0->trec[0])[2];
- out->fC[3]=((Unk8027E224Sub *)&arg0->trec[0])[3];
- out->fC[4]=((Unk8027E224Sub *)&arg0->trec[0])[4];
- out->f34=arg0->trec[0].rate;
+ out->trec=arg0->trec[0];
  out->f0=1;
  }
 }
@@ -1802,7 +1775,7 @@ s32 fn_80278CE0(SFD_OBJ *arg0,T_fn_80278874_temp_r26 *arg1,T_fn_80278CE0_arg2 *a
  (*arg3)->fF4=arg1->f30;
  (*arg3)->fF8=arg1->f68;
  (*arg3)->fFC=((s8)(arg1)->f5F-1)==0;
- if(arg0->x88 && arg0->xF8 && arg0->x114==1) (*arg3)->fFC=1;
+ if(arg0->x88 && arg0->xE4.f14 && arg0->xE4.f30==1) (*arg3)->fFC=1;
  if(arg0->x40==3) {
   if((u32)(arg1->f18-1)<=1U && !s->fF0) {
    if(s->fE8) fn_8027A7BC((s32*)s->fE8);
@@ -2201,7 +2174,7 @@ s32 fn_80279A5C(SFD_OBJ *arg0,void *arg1,s32 *arg2) {
  s32 SFLIB_SetErr(s32,s32);
  s32 input[2];
  s32 output[2];
- Obj803D1C28_f2068 *state; T_fn_80279A5C_p *p; void *base;
+ Obj803D1C28_f2068 *state; SFD_AHDRREC *p; SFD_HDRREC *base;
  s32 handle;
  void *data;
  *arg2=0;
@@ -2209,14 +2182,14 @@ s32 fn_80279A5C(SFD_OBJ *arg0,void *arg1,s32 *arg2) {
  state=arg0->tr[2].hn;
  if(!base) p=0;
  else if(state->f10>0) p=0;
- else p=(T_fn_80279A5C_p *)((u8 *)base+0xAD0);
+ else p=&base->a;
  if(!p) return 0;
- if(!*(s32 *)p) return 0;
+ if(!p->f0) return 0;
  handle=*(s32 *)arg1;
- data=p->f38;
- *(CriInfo44 *)&arg0->trec[0]=*(CriInfo44 *)(p->fC);
+ data=p->data.buf;
+ arg0->trec[0]=p->trec;
  input[0]=(s32)data;
- input[1]=p->f238;
+ input[1]=p->data.len;
  if(fn_80258420(handle,input,output)!=0) return SFLIB_SetErr((s32)arg0,0xFF000F1B);
  *arg2=1;return 0;
 }
@@ -2407,15 +2380,15 @@ void fn_8027A1A0(S80279858 *arg0) {
 s32 fn_8027A23C(SFD_OBJ *arg0,void **arg1,s32 *arg2,void (*arg3)(void*,void*,void*));
 s32 fn_8027A23C(SFD_OBJ *arg0,void **arg1,s32 *arg2,void (*arg3)(void*,void*,void*)) {
 void *fn_8027A7E8(SFD_OBJ *); s32 fn_8027FECC(void*,void*); s32 fn_80280398(void*);
-SFD_FRMSLOT *p; s32 *slot; SFD_OBJ *obj = arg0;
+SFD_FRMSLOT *p; SFD_X1758 *slot; SFD_OBJ *obj = arg0;
 if(fn_8027E748((s32)arg0,15)==0 && obj->x5C==1) {*arg1=0; return 0;}
 p=fn_8027A7E8((void *)arg0);if(!p) {*arg1=0;return 0;}
 slot=CriFindFrameSlotA23C(arg0,p);
-*slot=1;
-arg0->x27F4=(s32)p;
-*arg1=(u8*)slot+8;arg3(arg0,p,(u8*)slot+8);
-obj->x1018=M2C_FIELD(*arg1,s32*,0x14);
-obj->x101C=M2C_FIELD(*arg1,s32*,0x18);
+slot->f0=1;
+arg0->x27F4=p;
+*arg1=&slot->buf;arg3(arg0,p,&slot->buf);
+obj->x1018=((SFD_FRMBUF *)*arg1)->x14;
+obj->x101C=((SFD_FRMBUF *)*arg1)->x18;
 if(fn_8027FECC(arg0,*arg1)==0) {*arg1=0;return 0;}
 if(fn_80280398(arg0)==0) {*arg1=0;return 0;}
 if(obj->x68==2) {
@@ -2446,7 +2419,7 @@ s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  slot=(s32*)((u8 *)frame-8);
  if(*slot!=1) {status=SFLIB_SetErr((s32)arg0,0xFF000F0E);goto checked;}
  frame=(SFD_FRMSLOT *)(CriFindFrameForBuffer(arg0,frame));
- if((SFD_FRMSLOT *)arg0->x27F4!=frame) {status=SFLIB_SetErr((s32)arg0,0xFF000F0F);goto checked;}
+ if(arg0->x27F4!=frame) {status=SFLIB_SetErr((s32)arg0,0xFF000F0F);goto checked;}
  }
  status=0;
  checked:

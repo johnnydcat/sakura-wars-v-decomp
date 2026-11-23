@@ -111,7 +111,7 @@ s32 fn_80253930(MWPLY_OBJ *arg0) {
  struct SJ_OBJ *p;
  if(MWSTM_GetStat(arg0->stm)==2) return -1;
  if(arg0->x678==1) return 1;
- p=(void *)arg0->file_sj;
+ p=arg0->file_sj;
  if(p) SJ_Reset(p);
  MWSTM_SetFileRange(arg0->stm,arg0->x4E8,arg0->x4F4,arg0->x4F8,arg0->x4FC);
  if(fn_8024E8B8(arg0->stm)==-1) {
@@ -155,15 +155,14 @@ s32 MWSFSVR_VsyncThrdProc(void) {
 void fn_8027B104(void);
 extern MWSFD_TRREC lbl_8041361C;
 extern MWSFD_TRREC lbl_804131F8;
-extern SFD_TRACER *lbl_8046E738[];
 s32 result;
-SFD_TRACER *obj;
+MWSFD_TROBJ *obj;
 MWPLY_OBJ *p;
 obj=lbl_8046E738[0];
-if(obj) obj->vtbl->Trace(obj,&lbl_804131F8.in);
+if(obj) obj->vt->f24(obj,&lbl_804131F8.in);
 result=0;
 obj=lbl_8046E738[0];
-if(obj) obj->vtbl->Trace(obj,&lbl_8041361C.in);
+if(obj) obj->vt->f24(obj,&lbl_8041361C.in);
 lbl_80471D88++;
 lbl_80471D8C++;
 if(lbl_8046E734==1) {
@@ -174,12 +173,12 @@ p->stm=0;
 }
 }
 obj=lbl_8046E738[0];
-if(obj) obj->vtbl->Trace(obj,&lbl_8041361C.out);
+if(obj) obj->vt->f24(obj,&lbl_8041361C.out);
 result=0;
 obj=lbl_8046E738[0];
 if(obj) {
 lbl_804131F8.out.arg[0].val=&result;
-obj->vtbl->Trace(obj,&lbl_804131F8.out);
+obj->vt->f24(obj,&lbl_804131F8.out);
 }
 return result;
 }
@@ -192,15 +191,14 @@ s32 MWSFSVR_MainThrdProc(s32 arg0) {
  extern MWSFD_TRREC lbl_80413474;
  extern MWSFD_TRREC lbl_804132CC;
  extern s32 lbl_8046E734;
- extern SFD_TRACER *lbl_8046E738[];
  SJCK scratch;
  s32 result,inner;
  s32 i;
  MWSFD_LIBWORK *base; MWPLY_OBJ *p;
- SFD_TRACER *obj;
+ MWSFD_TROBJ *obj;
  SJ sj;
  obj=lbl_8046E738[0];
- if(obj) obj->vtbl->Trace(obj,&lbl_804132CC.in);
+ if(obj) obj->vt->f24(obj,&lbl_804132CC.in);
  result=0;
  if(lbl_8046E734==1) {
  base=MWSFLIB_GetLibWorkPtr();
@@ -233,19 +231,19 @@ s32 MWSFSVR_MainThrdProc(s32 arg0) {
  fn_802546D4(arg0);
  if(MWSFLIB_GetLibWorkPtr()->main_decode==1) {
  obj=lbl_8046E738[0];
- if(obj) obj->vtbl->Trace(obj,&lbl_80413474.in);
+ if(obj) obj->vt->f24(obj,&lbl_80413474.in);
  inner=MWSFSVR_DecodeServer(arg0);
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_80413474.out.arg[0].val=&inner;
- obj->vtbl->Trace(obj,&lbl_80413474.out);
+ obj->vt->f24(obj,&lbl_80413474.out);
  }
  result=inner;
  }
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_804132CC.out.arg[0].val=&result;
- obj->vtbl->Trace(obj,&lbl_804132CC.out);
+ obj->vt->f24(obj,&lbl_804132CC.out);
  }
  return result;
 }
@@ -255,27 +253,26 @@ s32 MWSFSVR_IdleThrdProc(s32 arg0) {
  s32 MWSFSVR_DecodeServer(s32);
  extern MWSFD_TRREC lbl_80413474;
  extern MWSFD_TRREC lbl_804133A0;
- extern SFD_TRACER *lbl_8046E738[];
  s32 result, inner;
- SFD_TRACER *obj;
+ MWSFD_TROBJ *obj;
  obj=lbl_8046E738[0];
- if(obj) obj->vtbl->Trace(obj,&lbl_804133A0.in);
+ if(obj) obj->vt->f24(obj,&lbl_804133A0.in);
  result=0;
  if(MWSFLIB_GetLibWorkPtr()->main_decode!=1) {
  obj=lbl_8046E738[0];
- if(obj) obj->vtbl->Trace(obj,&lbl_80413474.in);
+ if(obj) obj->vt->f24(obj,&lbl_80413474.in);
  inner=MWSFSVR_DecodeServer(arg0);
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_80413474.out.arg[0].val=&inner;
- obj->vtbl->Trace(obj,&lbl_80413474.out);
+ obj->vt->f24(obj,&lbl_80413474.out);
  }
  result=inner;
  }
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_804133A0.out.arg[0].val=&result;
- obj->vtbl->Trace(obj,&lbl_804133A0.out);
+ obj->vt->f24(obj,&lbl_804133A0.out);
  }
  return result;
 }
@@ -331,9 +328,8 @@ s32 mwPlyExecSvrHndl(MWPLY_OBJ *arg0) {
     
     extern MWSFD_TRREC lbl_80413548;
     extern s32 lbl_8046E734;
-    extern SFD_TRACER *lbl_8046E738[];
     s32 ret;
-    SFD_TRACER *p;
+    MWSFD_TROBJ *p;
     if (lbl_8046E734 != 1) return 0;
     if (arg0 == NULL) { MWSFSVM_Error((s32)("E1071901 mwPlyExecSvrHndl: NULL handle.")); return 0; }
     if (arg0->used != 1) return 0;
@@ -343,13 +339,13 @@ s32 mwPlyExecSvrHndl(MWPLY_OBJ *arg0) {
     p = lbl_8046E738[0];
     if (p != NULL) {
         lbl_80413548.in.arg[0].val = arg0;
-        p->vtbl->Trace(p, &lbl_80413548.in);
+        p->vt->f24(p, &lbl_80413548.in);
     }
     ret = mwSfdExecSvrHndl(arg0);
     p = lbl_8046E738[0];
     if (p != NULL) {
         lbl_80413548.out.arg[0].val = &ret;
-        p->vtbl->Trace(p, &lbl_80413548.out);
+        p->vt->f24(p, &lbl_80413548.out);
     }
     return ret;
 }

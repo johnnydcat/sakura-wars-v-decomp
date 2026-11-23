@@ -978,7 +978,7 @@ else {
 v=CriStopState_8027C940((void *)arg0);
 if(v==0) {arg0->x58=0;arg0->x54=0;lbl_80477270.x1F0=1;fn_8027CDF8((void *)arg0);lbl_80477270.x1F0=0;}
 }
-fn_80271E0C(&arg0->x88);
+fn_80271E0C(&arg0->hdr);
 fn_8026FE60((void *)arg0);
 SFLIB_LockCs(&lock1);
 arg0->x54=0;arg0->x58=0;
