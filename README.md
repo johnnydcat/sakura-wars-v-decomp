@@ -15,7 +15,7 @@ GameCube and Wii decompilations use.
 | Functions | 16,498 / 16,498 matching (100 %) |
 | Code | 3,845,624 bytes, 100 % compiled from source and linked; no assembly-only objects |
 | Data | all initialised data is defined in source; the only bytes taken from the original DOL are 9 embedded TPL textures, extracted at build time |
-| Source units | 1,120 translation units (342 C++, 778 C), each built with its original compiler and flags |
+| Source units | 1,135 translation units (390 C++, 745 C), each built with its original compiler and flags |
 
 objdiff's progress summary shows data at about 84 %: it pairs data
 symbol by symbol, and most of the gap is zero-filled `.bss` and alignment
@@ -98,7 +98,7 @@ flags are `cflags_base` in `configure.py`.
       extracts the 9 embedded TPL textures listed under `extract:` in
       `config.yml` to `build/SAKENS/include/assets/*.inc` - the only bytes that
       come from your DOL;
-   2. compiles all 1,120 units in `src/` (including `src/auto_data/`) with `mwcceppc.exe` into
+   2. compiles all 1,135 units in `src/` (including `src/auto_data/`) with `mwcceppc.exe` into
       `build/SAKENS/src/**.o` (the textures are `#include`d where the game
       defines them);
    3. links them with `mwldeppc.exe` into `build/SAKENS/main.elf`;
@@ -108,7 +108,7 @@ flags are `cflags_base` in `configure.py`.
       `build/SAKENS/report.json` and prints the progress summary.
 
    A successful build prints `build/SAKENS/main.dol: OK` and then the
-   progress summary (`100.00% matched, 100.00% linked (1120 / 1120 files)`).
+   progress summary (`100.00% matched, 100.00% linked (1135 / 1135 files)`).
    To compare by hand:
 
    ```sh
@@ -148,10 +148,13 @@ flags are `cflags_base` in `configure.py`.
 | `src/auto_data/` | three data-only objects whose owning file cannot hold them (reasons in each file) |
 | `include/cls/` | struct layouts of the game's classes, one header per class hierarchy |
 | `include/cpp/` | C++ class declarations (virtual methods) shared by the `.cpp` units |
+| `include/revolution/`, `include/nw4r/`, `include/MetroTRK/`, `include/hbm/`, `include/homebutton/`, `include/cri/` | library structures (SDK, NW4R, MetroTRK, Home Button Menu, CRI) used by the library code |
 | `config/SAKENS/` | `config.yml`, `symbols.txt` (every symbol with address/size), `splits.txt` (address ranges of each file), linker script template, `build.sha1` |
 | `configure.py` | the list of objects with their compiler and flags |
 
-Function and data names are mostly generated (`fn_<address>`,
+Library code (Revolution SDK, Bluetooth stack, NW4R, MSL / runtime, MetroTRK, Home Button Menu, most of
+CRI's ADX / stream / file layers) carries its real function, data and file names, taken from the CC0
+decompilations and from other games' debug symbols. Game code keeps generated names (`fn_<address>`,
 `lbl_<address>`, struct fields `f<offset>`); names don't affect the build.
 
 ## Documentation
