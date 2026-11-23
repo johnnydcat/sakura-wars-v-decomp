@@ -60,12 +60,17 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 #include "cpp/Obj803E71D0.hpp"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
+/* an entry of the 9-entry table at Obj803E74C0.f144: an id and the object made for it */
+typedef struct Slot80066FA4 { s32 id; void *obj; } Slot80066FA4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80362C34_f180 S80362C34_f180;
 typedef struct T_fn_80067BC4_p T_fn_80067BC4_p;
+/* the animation-slot table at S80362C34.f180: the current slot's object, then one per slot */
 #define S80362C34_f180_MEMBERS \
     u8 p0[0x4]; \
-    struct Obj80438C20 *f4;
+    struct Obj80438C20 *f4; \
+    u8 p8[0x4]; \
+    void *fC[1];
 struct S80362C34_f180 { S80362C34_f180_MEMBERS };
 typedef struct T_fn_80067BC4_p {
     u8 p0[0x4];
@@ -89,7 +94,7 @@ extern "C" f32 fn_800B4758(void *);
 extern "C" M2C_UNK fn_80017884(void *);
 
 extern "C" void *fn_80067E34(Obj803E74C0 *, s32);
-extern "C" void *fn_80067A98(Obj803E74C0 *, s32);
+extern "C" Slot80066FA4 *fn_80067A98(Obj803E74C0 *, s32);
 extern "C" void fn_80067E64(Obj803E74C0 *, s32, s32);
 
 #pragma cplusplus reset
@@ -241,18 +246,20 @@ void *fn_8006723C(Obj803DF4E0 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *fn_8006729C(Obj803E74C0 *arg0, s32 arg1) {
  extern u8  lbl_803DF4E0[];
- s32 off, i;
+ s32 i;
+ Slot80066FA4 *slot;
  if(arg0) {
  arg0->f10=lbl_803E74C0;
  if(arg0->f144) {
- for(i=0,off=0;i<9;i++,off+=8) {
- Obj803E71D0V *p=M2C_FIELD((u8*)arg0->f144+off,Obj803E71D0V **,4);
+ for(i=0;i<9;i++) {
+ slot=(Slot80066FA4 *)arg0->f144;
+ Obj803E71D0V *p=(Obj803E71D0V *)slot[i].obj;
  if(p) p->m803ABC68();
  }
  fn_8000D82C(((s32)arg0->f144));
  }
- void *p=&arg0->f148;
- if(p) { if(p) { ((Obj803DF4E0 *)p)->f10=lbl_803DF4E0; ((Obj803DF4E0 *)p)->f0=0x44414544; } }
+ Obj803DF4E0 *p=(Obj803DF4E0 *)&arg0->f148;
+ if(p) { if(p) { p->f10=lbl_803DF4E0; p->f0=0x44414544; } }
  if(arg0) fn_80063E80(arg0,0);
  if(arg1>0) fn_80017884(arg0);
  }
@@ -374,9 +381,8 @@ break;
 
 #pragma cplusplus off
 
-void *fn_80067A98(Obj803E74C0 *arg0, s32 arg1) {
-    struct Entry { s32 id; s32 value; };
-    struct Entry *p = arg0->f144;
+Slot80066FA4 *fn_80067A98(Obj803E74C0 *arg0, s32 arg1) {
+    Slot80066FA4 *p = arg0->f144;
 
     if (arg1 == p[0].id) {
         return &p[0];
@@ -418,7 +424,7 @@ extern "C" void fn_80067B50(Obj803E74C0 *arg0, s32 arg1) {
         temp_r3->m803ABC68();
         fn_80067E64(arg0, arg1, 0);
         zero = 0;
-        M2C_FIELD(fn_80067A98(arg0, arg1), s32 *, 4) = zero;
+        fn_80067A98(arg0, arg1)->obj = (void *)zero;
     }
 }
 extern "C" void fn_80067BC4(Obj803E74C0 *arg0) {
@@ -478,10 +484,13 @@ case 5:fn_800681C0(arg0,(s32)arg1);fn_80068304(arg0,arg1);fn_80068448(arg0,(s32)
 #pragma cplusplus reset
 
 void *fn_80067E34(Obj803E74C0 *arg0, s32 arg1) {
+    S80362C34_f180 *slots;
     if (arg1 == -1) {
-        return ((S80362C34_f180 *)((void*)arg0->f140->f180))->f4;
+        slots = (S80362C34_f180 *)arg0->f140->f180;
+        return slots->f4;
     }
-    return M2C_FIELD((u8 *) ((void*)arg0->f140->f180) + (arg1 * 4), void **, 0xC);
+    slots = (S80362C34_f180 *)arg0->f140->f180;
+    return slots->fC[arg1];
 }
 
 void fn_80067E64(Obj803E74C0 *arg0, s32 arg1, s32 arg2) {
@@ -694,7 +703,7 @@ void fn_80068738(Obj803E74C0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             if (obj != NULL) {
                 obj = fn_803696A4(obj);
             }
-            ((S80362C34_f180 *)fn_80067A98(arg0, arg1))->f4 = obj;
+            fn_80067A98(arg0, arg1)->obj = obj;
         }
         fn_80369D3C(obj, arg2);
     }

@@ -167,7 +167,7 @@ struct T_fn_80142AF8_row { T_fn_80142AF8_row_MEMBERS };
     u8 f10[0x10]; \
     f32 f20;
 struct T_fn_80142D94_arg2 { T_fn_80142D94_arg2_MEMBERS };
-typedef struct T_fn_8014342C_cell { u8 p0[0x4]; volatile s32 f4; } T_fn_8014342C_cell;
+typedef struct T_fn_8014342C_cell { u8 p0[0x4]; union { volatile s32 f4; struct { u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } bits; }; } T_fn_8014342C_cell;
 #define T_fn_80143794_obj_MEMBERS \
     u8 p0[0x45C]; \
     s32 f45C;
@@ -178,7 +178,6 @@ M2C_UNK fn_801C19C8(void *, s32);
 
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-typedef struct MapCellVisit4342C { u32 value; u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } MapCellVisit4342C;
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
 f64 ceil(f64);
@@ -186,7 +185,7 @@ f64 ceil(f64);
 #define ClampPos80142D94(v) (0.0f > (v) ? 0.0f : (v))
 #define RoundAway80142D94(v) ((v) < 0.0f ? -(f32)ceil(-(v)) : (f32)ceil(v))
 
-typedef struct { s32 v[4]; } Vec4i_ED64;
+typedef union { s32 v[4]; struct { f32 x, y, z, w; } f; } Vec4i_ED64; /* a Vec4 copied as words */
 
 void fn_801BFED8(void *, s16);
 
@@ -194,6 +193,8 @@ u32 fn_801B2D10(void *, s32);
 
 struct DelObj0 {
     virtual ~DelObj0();
+    u8 p4[0x14];
+    s32 f18;
 };
 
 M2C_UNK fn_803ABC68(void *);
@@ -246,13 +247,13 @@ void *fn_8014233C(Obj804011B0 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_801423C4(void *arg0, s32 arg1) {
+void *fn_801423C4(Obj804011B0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_8019A2F0(&arg0->f34, 0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -274,7 +275,7 @@ s32 fn_80142478(Obj804011B0 *arg0) {
     DelObj0 *child = arg0->f50;
 
     if (child != NULL) {
-        if (!(((S801441C0_f50 *)child)->f18 & 0x08000000)) {
+        if (!(child->f18 & 0x08000000)) {
             return 0;
         }
         if (child != NULL) {
@@ -311,7 +312,7 @@ void fn_801424EC(Obj804011B0 *arg0) {
 #define SWS(v) ((((v)<<8)&0xFF0000)|((v)<<24)|(((v)>>8)&0xFF00)|(((v)>>24)&0xFF))
 typedef struct V_fn_80142588_obj {
     u8 p0[0x20];
-    void * f20;
+    struct T_fn_80142AF8_row *f20;
     u8 p24[0x24];
     f32 f48;
     u8 p4C[0x20];
@@ -334,6 +335,7 @@ T_fn_80142588_arg1 *src;
 s32 total;
 u32 size; T_fn_80142588_hdr *hdr; T_fn_80142588_data *data;
 V_fn_80142588_obj *obj;
+T_fn_80142AF8_row *row;
 f32 scale;
 arg0->f4&=~0x20000000;
 if (!arg1 || arg1->f0!=0x47524944) goto fail;
@@ -388,13 +390,13 @@ s++;dst++;
 }}}
 arg0->f5C=arg2;
 obj=(V_fn_80142588_obj *)(lbl_8056FFBC->f50);
-if(obj) obj=(V_fn_80142588_obj *)((u8*)obj->f20+arg2*0x17c);
-else obj=0;
-arg0->f60=obj;
+if(obj) row=&obj->f20[arg2];
+else row=0;
+arg0->f60=row;
 if(arg0->f7C){
 scale=6.2831855f*(arg0->f70/360.0f);
-arg0->f58=scale*obj->f48;
-arg0->f54=scale*obj->f6C;
+arg0->f58=scale*row->f48;
+arg0->f54=scale*row->f6C;
 }
 arg0->f4|=0x20000000;
 fn_8000ECA8("[SLG][Grid] Load grid completed.");return 1;
@@ -440,7 +442,7 @@ limit=arg0->f7A;
 if(result>=limit) *arg2=limit-1;
 }
 } else {
-{ s32 d,c,b,a,t; a=arg3->f0_1; b=arg3->f4_1; c=arg3->f8_1; d=arg3->fC_1; ((volatile Vec4i_ED64 *)&copy)->v[0]=a; t=((volatile Obj804011B0 *)arg0)->f5C; ((volatile Vec4i_ED64 *)&copy)->v[1]=b; ((volatile Vec4i_ED64 *)&copy)->v[2]=c; ((volatile Vec4i_ED64 *)&copy)->v[3]=d; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+{ s32 d,c,b,a,t; volatile Vec4i_ED64 *cv = &copy; const volatile Obj804011B0 *va = arg0; a=arg3->f0_1; b=arg3->f4_1; c=arg3->f8_1; d=arg3->fC_1; cv->v[0]=a; t=va->f5C; cv->v[1]=b; cv->v[2]=c; cv->v[3]=d; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 fn_8019F690(t,&copy,&angle); }
 value=(0.005493164f*fn_80381560(angle))/arg0->f70;
 if(value<0.0f) {
@@ -451,9 +453,9 @@ if(value<0.0f) value=-(f32)floor(-value);
 else value=(f32)floor(value);
 }
 *arg1=fn_80381544(value);
-if(((T_fn_80142AF8_entry *)&copy)->f8<0.0f) *arg2=0;
+if(copy.f.z<0.0f) *arg2=0;
 else {
-value=((T_fn_80142AF8_entry *)&copy)->f8/arg0->f74;
+value=copy.f.z/arg0->f74;
 if(value<0.0f) value=-(f32)floor(-value);
 else value=(f32)floor(value);
 result=(s16)fn_80381544(value);
@@ -478,7 +480,7 @@ void fn_80142AF8(Obj804011B0 *arg0, T_fn_80142AF8_arg1 *arg1, s16 arg2, s32 arg3
  
 extern T_lbl_8056FF68 *lbl_8056FF68;
  f32 matrix[12];
- s32 vec[4];
+ Vec4i_ED64 vec;
  Obj804011B0_f4C *entry;
  V_fn_80142AF8_table *table;
  T_fn_80142AF8_row *row;
@@ -513,9 +515,9 @@ extern T_lbl_8056FF68 *lbl_8056FF68;
  }
  row=table ? &table->f20[lbl_8056FF68->f8] : 0;
  fn_8039EA04(matrix,row ? (void *)row->fA0 : NULL,angle);
- vec[1]=0; vec[0]=0; vec[2]=0; vec[3]=0;
- ((f32*)vec)[1]=height;
- fn_8039E338(matrix,matrix,vec);
+ vec.v[1]=0; vec.v[0]=0; vec.v[2]=0; vec.v[3]=0;
+ vec.f.y=height;
+ fn_8039E338(matrix,matrix,&vec);
  z=fn_80381560(arg3);
  scale=arg0->f74;
  z=scale*z;
@@ -684,7 +686,7 @@ n=fn_80142D30((S80142D30 *)map,x,y);
 if(n<0 || n>=map->f48)cell=(T_fn_8014342C_cell *)NULL;
 else cell=(T_fn_8014342C_cell *)(map->f4C_1+n*16);
 if((cell->f4&0x40000)!=0)continue; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-((MapCellVisit4342C*)cell)->visited=1;
+cell->bits.visited=1;
 if((mask&cell->f4)!=flags) {
  cell->f4|=0x80000;continue;
 }
@@ -948,7 +950,7 @@ s32 fn_80144150(Obj804011B0 *arg0) {
 void fn_801441C0(S801441C0 *arg0) {
     DelObj0 *child = arg0->f50;
 
-    if (child != NULL && (((S801441C0_f50 *)child)->f18 & 0x08000000)) {
+    if (child != NULL && (child->f18 & 0x08000000)) {
         if (child != NULL) {
             delete child;
             arg0->f50 = 0;
@@ -970,8 +972,8 @@ s32 fn_80144228(Obj804011B0 *arg0) {
 }
 
 void fn_8014425C(s32 arg0, s32 arg1) {
-    void *fn_801423C4(void *, s32);
-    fn_801423C4((void *) (arg0 - 0x34), arg1);
+    void *fn_801423C4(Obj804011B0 *, s32);
+    fn_801423C4((Obj804011B0 *) (arg0 - 0x34), arg1);
 }
 
 extern void fn_803ABC60();

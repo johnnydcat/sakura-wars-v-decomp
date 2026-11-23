@@ -1,5 +1,6 @@
 /* Functions from 0x801AF724 to 0x801B0EA0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S801BECA8.h"
 #include "cls/S8019C7D0.h"
 #include "cls/S801AF724.h"
 #include "cls/Obj803DFE00.h"
@@ -122,6 +123,7 @@ typedef struct T_fn_801AFA4C_actor {
     s32 f4C4;
 } T_fn_801AFA4C_actor;
 #define T_fn_801AFD10_temp_r30_MEMBERS \
+    union { f32 fa[0x13]; struct { \
     u8 p0[0x14]; \
     f32 f14; \
     f32 f18; \
@@ -136,7 +138,8 @@ typedef struct T_fn_801AFA4C_actor {
     f32 f3C; \
     f32 f40; \
     f32 f44; \
-    f32 f48;
+    f32 f48; \
+    }; };
 struct T_fn_801AFD10_temp_r30 { T_fn_801AFD10_temp_r30_MEMBERS };
 #define T_fn_801AFD10_temp_r29_MEMBERS \
     u8 p0[0x64]; \
@@ -459,7 +462,7 @@ typedef struct T_fn_801AFD10_lookupBase {
     u8 pad0[0x224];
     T_fn_801AFD10_lookupBase_e224 f224[1];
 } T_fn_801AFD10_lookupBase;
-f32 fn_801AFD10(s32 arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32 arg4, s32 arg5) {
+f32 fn_801AFD10(S801BECA8 *arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern T_lbl_8056FF68 *lbl_8056FF68;
 
@@ -564,7 +567,7 @@ f32 fn_801AFD10(s32 arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32 arg4, 
     f32 temp_f0;
     f32 temp_f2;
 
-    temp_r3 = fn_8019F8C0((u8 *) arg0 + 0x34);
+    temp_r3 = fn_8019F8C0(arg0->f34);
     temp_r5 = arg2->f94;
     if (temp_r3 == 9 && (u32) (temp_r5 - 0xFA0) <= 0x16U) {
         return 0.0f;
@@ -600,7 +603,7 @@ f32 fn_801AFD10(s32 arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32 arg4, 
         if ((s32) (arg1->f238)->f328 == 1) {
             var_f29_2 = temp_r30->f14;
         } else {
-            var_f29_2 = *(f32 *) ((u8 *) temp_r30 + (arg4 * 4));
+            var_f29_2 = temp_r30->fa[arg4];
         }
         if (arg5 != 0) {
             var_f1 = fn_8039E128(temp_r30->f34);
@@ -647,7 +650,7 @@ f32 fn_801AFD10(s32 arg0, S801A67E0 *arg1, S801A67E0 *arg2, s32 arg3, s32 arg4, 
  extraValue=temp_r29->f6A;
  sum=baseValue+extraValue;
  var_r29=temp_r4+sum;
-                if (fn_8019F8C0((u8 *) arg0 + 0x34) > 2) {
+                if (fn_8019F8C0(arg0->f34) > 2) {
                     lookupOffset=fn_801C0B18(arg1);
  lookupBase=(T_fn_801AFD10_lookupBase *)lbl_8056FFBC->f50;
  var_r29 += (lookupBase->f224[lookupOffset].f0);
@@ -867,7 +870,7 @@ type5:ok=fn_801CC084(actor->f94)==4;
 goto selected_type;
 type6:ok=fn_801CC084(actor->f94)==5;goto selected_type;
 selected_type:;
-if(ok){((T_fn_801B05AC_f48 *)arg0->f48_actor)->f8=actor;arg0->f68=actor->f90;actor->fA4&=~0x8000;break;}
+if(ok){arg0->f48_actor->f8=(s32)actor;arg0->f68=actor->f90;actor->fA4&=~0x8000;break;}
 }}
 loopHolder=arg0->f48_actor;if((loopHolder->f8))break;
 }
@@ -927,7 +930,7 @@ if(!(actorDead->f4&0x08000000))break;
 deadOther=(Obj80406E20 *)(((void*)(arg0->f48_actor)->f4));
 if(deadOther&&deadOther->f48==0&&actorDead->f48==1&&lbl_8056FF68->f3C==5){
 selected=(T_fn_801B05AC_selected *)fn_8019F630((u8*)&lbl_8056FFBC->f64,0);
-id=fn_801A23B4(((Obj80406E20 *)(arg0->f48_actor)->f4)->f94,selected->f94);
+deadOther=(Obj80406E20 *)arg0->f48_actor->f4;id=fn_801A23B4(deadOther->f94,selected->f94);
 stageDead=lbl_8056FFBC->f50;
 if(id>=0&&arg0->f48_actor->f2F5C){
 arg0->f48_actor->f2F60=1;
@@ -937,7 +940,7 @@ if(&a.obj!=0){released=(T_fn_801B05AC_released *)a.obj;if(released&&--released->
 b.obj=0;b.value.i=amount+value;b.type=0;fn_800A6BDC(1,id,&b);
 if(&b.obj!=0){released=(T_fn_801B05AC_released *)b.obj;if(released&&--released->f8==0)fn_8037D0E8(released,0);}
 }}
-fn_801C4BD0(arg0,((S801A54EC *)(arg0->f48_actor)->f8)->f90);arg0->f70=7;break;
+actorDead=(S801A54EC *)arg0->f48_actor->f8;fn_801C4BD0(arg0,actorDead->f90);arg0->f70=7;break;
 case 7:
 busy=0;manager=lbl_8056FFBC;if(manager->f4||manager->f8)busy=1;if(busy)break;
 arg0->f70=1;break;

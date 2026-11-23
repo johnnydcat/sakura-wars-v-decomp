@@ -142,8 +142,8 @@ Ret80022978 fn_80022978(void *, void *, s32, s32);
 static inline void SetVec4_80031B38(Obj803E6978_f34 *p, f32 x, f32 y, f32 z, f32 w) {
     p->f0 = x;
     p->f4 = y;
-    ((Obj803E6978 *)p)->f8 = z;
-    ((Obj803E6978 *)p)->fC = w;
+    (&p->f4)[1] = z;
+    (&p->f4)[2] = w;
 }
 
 static inline u32 SwapU32_80048E44(u32 x) {
@@ -306,7 +306,7 @@ void fn_80051530(Obj803E6978 *arg0) {
 void fn_800537EC(Obj803E6978 *); s32 fn_80053948(Obj803E6978 *); s32 fn_800539CC(Obj803E6978 *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
 u32 offset; f32 *values; f32 *previous;
-T_Obj803E6978_2C *initial;T80051530_data *data; struct {void *p;} typeData; T_Obj803E6978_2C *tail;
+T_Obj803E6978_2C *initial;T80051530_data *data; struct {T_fn_80051530_p *p;} typeData; T_Obj803E6978_2C *tail;
 f32 *p;
 u32 startFrame, endFrame;
 s32 kind,i,count; s32 trackIndex; T_Obj803E6978_2C *trackData; s32 allocationSize;
@@ -346,9 +346,9 @@ if(!arg0->f34)goto fail;
 fn_800537EC(arg0);
 arg0->f30=fn_800241D8(arg0->f28);
 if(!arg0->f30)goto fail;
-typeData.p=arg0->f2C;
-arg0->f7C=SwapU32_80048E44(((T_fn_80051530_p *)typeData.p)->f44);
-kind=(s32)SwapU32_80048E44(((T_fn_80051530_p *)typeData.p)->f0);
+typeData.p=(T_fn_80051530_p *)arg0->f2C;
+arg0->f7C=SwapU32_80048E44(typeData.p->f44);
+kind=(s32)SwapU32_80048E44(typeData.p->f0);
 if(kind==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */
 if(kind==1)goto type1;
 if(kind==2)goto type2;
@@ -921,7 +921,7 @@ f32 vec[4];
 f32 x,y,angle,a;
 u32 v, lo, hi;
 s32 valid;
-x=fn_803A10FC(arg1,(u8*)arg0+0x58);
+x=fn_803A10FC(arg1,arg0->f58);
 y=fn_803A10FC(arg1,&arg0->f68);
 vec[0]=x;vec[1]=y;vec[2]=lbl_805714E8[0];vec[3]=lbl_805714EC[0];
 fn_803A1100((s32)vec,(s32)vec);
@@ -1075,9 +1075,9 @@ f32 *e=((T_fn_800539CC_off *)((u8*)table->f4+off))->f0->f4;
 arg0->fA0+=SwapF32p_8004747C(e);
 }
 {
-void **nodes=arg0->f2C->f38->f4;
-f32 *e0=((T_fn_8005268C_pair_f0 *)nodes[0])->f4;
-f32 *e1=((T_fn_8005268C_pair_f0 *)nodes[1])->f4;
+T_fn_8005268C_pair_f0 **nodes=(T_fn_8005268C_pair_f0 **)arg0->f2C->f38->f4;
+f32 *e0=nodes[0]->f4;
+f32 *e1=nodes[1]->f4;
 arg0->fB4=(SwapF32p_8004747C(e1+1)-SwapF32p_8004747C(e0+1))/SwapF32p_8004747C(e1);
 arg0->fB8=(SwapF32p_8004747C(e1+2)-SwapF32p_8004747C(e0+2))/SwapF32p_8004747C(e1);
 }

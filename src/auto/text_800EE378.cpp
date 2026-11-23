@@ -14,7 +14,8 @@ typedef struct T_800EE378_3 T_800EE378_3;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800EE678_obj_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    char fC[1]; /* the text */
 struct T_fn_800EE678_obj { T_fn_800EE678_obj_MEMBERS };
 #define T_800EE378_3_MEMBERS \
     u8 p0[0x4]; \
@@ -257,7 +258,7 @@ void fn_800EE678(Obj803F7948 *arg0) {
     fn_803ACA8C(&str);
     fn_800B9C4C(&arg0->fA8[7]);
     if (str != 0) {
-        text = (u8 *) str + 0xC;
+        text = str->fC;
     } else {
         text = lbl_8056FC10;
     }
@@ -540,7 +541,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f6D8 = old + dt;
         {
         s32 j;
-        for (j = 0, q = (V_fn_800EEAD8_q *)((u8 *) arg0 + 0xA8); j < 6; j++, q = (V_fn_800EEAD8_q *)((u8 *)q + 0xA0)) {
+        for (j = 0, q = (V_fn_800EEAD8_q *)arg0->fA8; j < 6; j++, q = (V_fn_800EEAD8_q *)((Obj803EC724 *)q + 1)) {
             t1 = 2.0f * (f32) j + 1.0f;
             t2 = 2.0f * (f32) j + 15.0f;
             if (old < t1 && arg0->f6D8 >= t1) {
@@ -605,7 +606,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f58++;
         break;
     case 31:
-        if (((T_800EE378_3 *)arg0->f6DC)->f4 & 0x80000000) break;
+        { T_800EE378_3 *t = (T_800EE378_3 *)arg0->f6DC; if (t->f4 & 0x80000000) break; }
         goto case9;
     case 50:
     case50:
@@ -620,7 +621,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
             delete ((Obj803DFE00V *)arg0->f98);
             arg0->f98 = 0;
         }
-        for (j = 0, q = (V_fn_800EEAD8_q *)((u8 *) arg0 + 0xA8); j < 8; j++, q = (V_fn_800EEAD8_q *)((u8 *)q + 0xA0)) {
+        for (j = 0, q = (V_fn_800EEAD8_q *)arg0->fA8; j < 8; j++, q = (V_fn_800EEAD8_q *)((Obj803EC724 *)q + 1)) {
             fn_800B9C4C(q);
         }
         arg0->f4 &= ~0x4000;

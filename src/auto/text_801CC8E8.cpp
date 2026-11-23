@@ -143,7 +143,6 @@ struct ActorVt {
     virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
 };
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 struct ObjBaseC {
     u8 pad[0xC];
@@ -167,9 +166,6 @@ M2C_UNK fn_8000D810(void *);
 
 void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 
-#define U(p,o) M2C_FIELD(p,u32*,o)
-
-#undef U
 
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
@@ -356,7 +352,7 @@ s32 fn_801CCA8C(Obj80407188 *arg0) {
     case 0:
         owned = ((DelObjC *)arg0->f38);
         if (owned != NULL) {
-            inner = ((Obj80439418 *)owned)->f0;
+            inner = arg0->f38_o->f0;
             flag = inner != NULL ? inner->f4 & 0x80000000 : 0;
             if (flag != 0) {
                 break;

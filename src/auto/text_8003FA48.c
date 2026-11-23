@@ -1,5 +1,6 @@
 /* Functions from 0x8003FA48 to 0x800416C4, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80041550: first parameter of fn_80041550 */
@@ -414,12 +415,12 @@ if(p->f24) {
 fn_8039E28C(p->f28);
 p=&arg0->f40[i];
 { f32 x,y,z;z=p->f60;y=p->f5C;x=p->f58; *(s32*)&va.x=0;*(s32*)&va.y=0;*(s32*)&va.z=0;va.w=0;va.x=x;va.y=y;va.z=z; }
-fn_8039E338((s32)(u8 *)p+0x28,(s32)(u8 *)p+0x28,(s32)&va);
+fn_8039E338((s32)p+offsetof(Obj803E5C98_part,f28),(s32)p+offsetof(Obj803E5C98_part,f28),(s32)&va);
 p=&arg0->f40[i];
-fn_8039EA48((s32)(u8 *)p+0x28,(s32)(u8 *)p+0x28,p->f98,p->f9C,p->fA0);
+fn_8039EA48((s32)p+offsetof(Obj803E5C98_part,f28),(s32)p+offsetof(Obj803E5C98_part,f28),p->f98,p->f9C,p->fA0);
 p=&arg0->f40[i];
 { f32 x,y,z;z=p->f90;y=p->f8C;x=p->f88; *(s32*)&vb.x=0;*(s32*)&vb.y=0;*(s32*)&vb.z=0;vb.w=0;vb.x=x;vb.y=y;vb.z=z; }
-fn_8039E3D0((s32)(u8 *)p+0x28,(s32)(u8 *)p+0x28,&vb);
+fn_8039E3D0((s32)p+offsetof(Obj803E5C98_part,f28),(s32)p+offsetof(Obj803E5C98_part,f28),&vb);
 head=(void*)arg0->f30;
 if(!head) {head=&arg0->f40[i];arg0->f34 = (s32)head;arg0->f30 = (s32)head;}
 else {Obj803E5C98_part *node =&arg0->f40[i];node->f4=head;arg0->f30 = (s32)node;}

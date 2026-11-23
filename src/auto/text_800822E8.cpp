@@ -1,5 +1,6 @@
 /* Functions from 0x800822E8 to 0x80082954, found by decomp-toolkit. */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -25,7 +26,8 @@ typedef struct T_fn_80082434_str1 T_fn_80082434_str1;
 typedef struct T_fn_800827EC_temp_r3 T_fn_800827EC_temp_r3;
 #define T_fn_80082434_str1_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    char fC[1]; /* the text */
 struct T_fn_80082434_str1 { T_fn_80082434_str1_MEMBERS };
 #define T_fn_800827EC_temp_r3_MEMBERS \
     u8 p0[0x1C]; \
@@ -36,7 +38,6 @@ void fn_800823EC(void *arg0);
 void fn_80082434(S80082434 *arg0);
 void fn_800827EC(S80082434 *arg0);
 void *fn_8008234C(Obj803E9128 *arg0, s32 arg1);
-extern void *lbl_803E90C0[];
 extern void *lbl_803E9128[];
 extern void fn_800074F8();
 extern void fn_8006B61C();
@@ -56,11 +57,15 @@ extern u8 lbl_8056F200[];
 extern u8 lbl_8056F208[];
 extern u8 lbl_8056F210[];
 extern u8 lbl_8056F218[];
-/* fn_800828A8 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((M2C_UNK *)lbl_803E90C0)
+/* fn_800828A8 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((M2C_UNK *)&lbl_803E90C0)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E90C0, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-void *lbl_803E90C0[0x1A] = { (void *)0x00000001, (void *)&lbl_8056F1F8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F200, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x011A1000, (void *)&lbl_8056F208, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x011A1001, (void *)&lbl_8056F210, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F218, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+typedef union PmfU_800822E8 { PtmfConst raw; Pmf fn; } PmfU_800822E8;
+/* one entry of the handler table: message id, name, handler */
+typedef struct T_803E90C0_ent { u32 id; u8 *name; PmfU_800822E8 pmf; } T_803E90C0_ent;
+typedef struct T_803E90C0 { T_803E90C0_ent e[5]; u32 end; } T_803E90C0;
+T_803E90C0 lbl_803E90C0 = { { { 0x00000001, lbl_8056F1F8 }, { 0x00000002, lbl_8056F200 }, { 0x011A1000, lbl_8056F208 }, { 0x011A1001, lbl_8056F210 }, { 0x00000000, lbl_8056F218 } } };
 void *lbl_803E9128[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8008234C, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
 static PtmfConst lbl_803E90C0_ptmfA8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800823C0 };
 static PtmfConst lbl_803E90C0_ptmfB4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800823EC };
@@ -77,7 +82,7 @@ void *fn_800822E8(Obj803E9128 *arg0, M2C_UNK arg1) {
     arg0->f10 = ((M2C_UNK *)lbl_803E9128);
     fn_800823B8(arg0);
     arg0->f0 = 0x5049574D;
-    fn_8009518C(arg0, ((M2C_UNK *)lbl_803E90C0));
+    fn_8009518C(arg0, ((M2C_UNK *)&lbl_803E90C0));
     return arg0;
 }
 
@@ -130,10 +135,10 @@ void fn_80082434(S80082434 *arg0) {
  void *fn_800BFEDC(void*,s32,s32,u32); void *fn_800C0510(void*,s32,s32,u32); void *fn_800BF600(void*,s32,s32,u32); void *fn_800C015C(void*,s32,s32,u32); void *fn_800BE6E0(void*,s32,s32,u32);
  void fn_800BFF78(void*,f32); void fn_800C05D8(void*,s32,s32,s32);
  void fn_800BF724(void*,u32,s32,f32,f32,f32); void fn_800C01F0(void*,f32,f32,f32,u32);
- void fn_8008F074(void**,s32); void fn_8008EE00(void**,s32,...);
+ void fn_8008F074(T_fn_80082434_str1**,s32); void fn_8008EE00(T_fn_80082434_str1**,s32,...);
  void fn_800BE8E4(void*,void*,void*,f32,f32); void fn_8037D0E8(void*,s32);
  s32 fn_800C124C(s32,void*); void fn_800C11A4(s32); s32 fn_800C11D4(s32); void fn_8009429C(void*,s32*);
- void *sp10,*spC; s32 sp8; s32 manager; Obj803DFE00V *obj;
+ T_fn_80082434_str1 *sp10,*spC; s32 sp8; s32 manager; Obj803DFE00V *obj;
     T_fn_80082434_str1 *str1;
     void *str2; u32 color; f32 x,y;
  manager=fn_800C136C();
@@ -152,11 +157,11 @@ void fn_80082434(S80082434 *arg0) {
  fn_800C01F0(obj,(f32)arg0->f3C,(f32)arg0->f40,(f32)arg0->f44,0xFF000000|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF));break;
  case 5: obj=(Obj803DFE00V *)fn_8001787C(0x694);if(obj) obj=(Obj803DFE00V *)fn_800BE6E0(obj,manager,fn_8000FD20(),0xFFFF);
  fn_8008F074(&sp10,6);fn_8008EE00(&spC,6,arg0->f3C);
- str2=spC?(u8*)spC+12:lbl_8056FC10;
+ str2=spC?spC->fC:lbl_8056FC10;
  x=(f32)arg0->f40; y=(f32)arg0->f44;
- fn_800BE8E4(obj,sp10?(u8*)sp10+12:lbl_8056FC10,str2,x,y);
- str1=(T_fn_80082434_str1 *)spC; if(str1 && --str1->f8==0)fn_8037D0E8(str1,0);
- str1=(T_fn_80082434_str1 *)sp10; if(str1 && --str1->f8==0)fn_8037D0E8(str1,0);
+ fn_800BE8E4(obj,sp10?sp10->fC:lbl_8056FC10,str2,x,y);
+ str1=spC; if(str1 && --str1->f8==0)fn_8037D0E8(str1,0);
+ str1=sp10; if(str1 && --str1->f8==0)fn_8037D0E8(str1,0);
  break;
  }
  if(fn_800C124C(manager,obj)==0) {
@@ -209,11 +214,11 @@ void fn_800827EC(S80082434 *arg0) {
 void fn_800828A8(void) {
     extern const Pmf lbl_803C9750;
 
-    *(PtmfConst *)((u8 *)lbl_803E90C0 + 0x8) = lbl_803E90C0_ptmfA8;
-    *(PtmfConst *)((u8 *)lbl_803E90C0 + 0x1C) = lbl_803E90C0_ptmfB4;
-    *(PtmfConst *)((u8 *)lbl_803E90C0 + 0x30) = lbl_803E90C0_ptmfC0;
-    *(PtmfConst *)((u8 *)lbl_803E90C0 + 0x44) = lbl_803E90C0_ptmfCC;
-    *(Pmf *)((u8 *)lbl_803E90C0 + 0x58) = lbl_803C9750;
+    *(PtmfConst *)((u32)&lbl_803E90C0 + offsetof(T_803E90C0, e[0].pmf)) = lbl_803E90C0_ptmfA8;
+    *(PtmfConst *)((u32)&lbl_803E90C0 + offsetof(T_803E90C0, e[1].pmf)) = lbl_803E90C0_ptmfB4;
+    *(PtmfConst *)((u32)&lbl_803E90C0 + offsetof(T_803E90C0, e[2].pmf)) = lbl_803E90C0_ptmfC0;
+    *(PtmfConst *)((u32)&lbl_803E90C0 + offsetof(T_803E90C0, e[3].pmf)) = lbl_803E90C0_ptmfCC;
+    *(Pmf *)((u32)&lbl_803E90C0 + offsetof(T_803E90C0, e[4].pmf)) = lbl_803C9750;
 }
 
 #pragma force_active on

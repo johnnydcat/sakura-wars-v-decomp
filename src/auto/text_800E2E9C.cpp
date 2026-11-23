@@ -7,13 +7,11 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct T_fn_800E33E4_slot T_fn_800E33E4_slot;
 typedef struct T_fn_800E33E4_slot_fAC T_fn_800E33E4_slot_fAC;
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-typedef struct T_fn_800E33E4_slot { u8 p0[0xAC]; union { struct T_fn_800E33E4_slot_fAC *fAC; void *fAC_1; }; } T_fn_800E33E4_slot;
 #define T_fn_800E33E4_slot_fAC_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -263,7 +261,7 @@ typedef struct T800E33E4_a_elem {
     s32 fC;
 } T800E33E4_a_elem;
 s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1) {
-    struct Str { u8 pad[8]; s32 ref; };
+    struct Str { u8 pad[8]; s32 ref; char fC[1]; };
     s32 fn_800E35D8(Obj803F7158 *);
     void *fn_8001787C(s32);
     void fn_8037D0E8(void *, s32);
@@ -274,14 +272,14 @@ s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1) {
     struct Str *s;
     void *p;
     void *text;
-    T_fn_800E33E4_slot *slot;
+    T_fn_800E33E4_slot_fAC **slot;
     s32 i;
 
     if (arg1 > fn_800E35D8(arg0)) {
         return 1;
     }
-    slot = (T_fn_800E33E4_slot *)((u8 *)arg0 + arg1 * 4);
-    if (slot->fAC == NULL) {
+    slot = (T_fn_800E33E4_slot_fAC **)&arg0->fAC + arg1;
+    if (*slot == NULL) {
         i = arg0->f9C;
         switch (arg1) {
         case 1:
@@ -304,19 +302,19 @@ s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1) {
         p = fn_8001787C(0x48);
         if (p != NULL) {
             if (str != NULL) {
-                text = (u8 *)str + 0xC;
+                text = str->fC;
             } else {
                 text = lbl_8056FC10;
             }
             p = fn_800BC744(p, (s32)arg0, (s32)(lbl_803BA9B8 + 0x13), (s32)text, 0);
         }
-        slot->fAC_1 = p;
+        *slot = (T_fn_800E33E4_slot_fAC *)p;
         s = str;
         if (s != NULL && --s->ref == 0) {
             fn_8037D0E8(s, 0);
         }
     }
-    return (slot->fAC->f4 >> 0x1D) & 1;
+    return ((*slot)->f4 >> 0x1D) & 1;
 }
 
 s32 fn_800E3554(struct T800E3554_a *arg0, s32 arg1);
@@ -373,6 +371,7 @@ void fn_800E3618(Obj803F7158 *arg0) {
     s32 sp8;
     u32 flags;
     void *p;
+    Obj803F79D0 *o;
     switch (arg0->f58) {
     case -1:
     cancel:
@@ -386,7 +385,8 @@ void fn_800E3618(Obj803F7158 *arg0) {
         arg0->f94 = p;
         arg0->f58++;
     case 1:
-        flags = ((Obj803F79D0 *)arg0->f94)->f4;
+        o = (Obj803F79D0 *)arg0->f94;
+        flags = o->f4;
         if (!(flags & 0x80000000)) {
             if (!(flags & 0x40000000) && (flags & 0x20000000)) {
                 sp8 = 0;

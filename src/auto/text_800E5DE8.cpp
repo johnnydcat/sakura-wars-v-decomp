@@ -206,34 +206,27 @@ void fn_800E60F4(void) {
 
 }
 
-typedef struct T800E60F8_e {
-    u8 p0[0x8];
-    s32 f8;
-} T800E60F8_e;
-s32 fn_800E60F8(Obj803F7440 *arg0) {
-    s32 n;
-    s32 offset;
-    s32 count;
-    s32 i;
-
-    n = arg0->fA8;
-    count = 0;
-    offset = 0;
-    for (i = 0; i < n; i++) {
-        if (((T800E60F8_e *)((u8 *) arg0->fA4 + offset))->f8 == 0) {
-            count += 1;
-        }
-        offset += 0x10;
-    }
-    return count;
-}
-
 typedef struct Obj803F7440_fA4 {
     s32 f0;
     u8 p4[0x4];
     s32 f8;
     u8 pC[0x4];
 } Obj803F7440_fA4;
+s32 fn_800E60F8(Obj803F7440 *arg0) {
+    s32 n;
+    s32 count;
+    s32 i;
+
+    n = arg0->fA8;
+    count = 0;
+    for (i = 0; i < n; i++) {
+        if (arg0->fA4[i].f8 == 0) {
+            count += 1;
+        }
+    }
+    return count;
+}
+
 void fn_800E6138(Obj803F7440 *arg0) {
 s32 fn_8007F764(s32,s32,s32,s32);
 void *fn_8007F8AC(s32,s32);
@@ -314,10 +307,6 @@ typedef struct Obj803F7440_f98 {
     u8 pF4[0x2C];
     VMotion *f120;
 } Obj803F7440_f98;
-typedef struct T800E63AC_e_3 {
-    u8 p0[0x120];
-    s32 f120;
-} T800E63AC_e_3;
 void fn_800E63AC(Obj803F7440 *arg0) {
 s32 fn_80092B6C(s32,s32); u8 fn_80092D70(s32); void fn_80092CA4(f32*,f32*,s32);
 void *fn_8007F8AC(s32,s32); M2C_UNK fn_80094A08(void*,s32,s32,s32*,s32*);
@@ -375,18 +364,18 @@ case 15:state15:arg0->f58=15;
 do{if(++arg0->fAC>=arg0->fA8)arg0->fAC=0;}while(arg0->fA4[arg0->fAC].f8);
 
 if(arg0->f98->f120)(arg0->f98)->f120->v03(3,1);
-if((arg0->f98)->f120)fn_8001B480(((T800E63AC_e_3 *)arg0->f98)->f120,3,0,0);
+if((arg0->f98)->f120)fn_8001B480((s32)arg0->f98->f120,3,0,0);
 fn_800E6138(arg0);fn_800E6280(arg0);arg0->f58++;break;
 case 20:state20:arg0->f58=20;
 do{if(--arg0->fAC<0)arg0->fAC=arg0->fA8-1;}while(arg0->fA4[arg0->fAC].f8);
 
 if(arg0->f98->f120)(arg0->f98)->f120->v03(2,1);
-if((arg0->f98)->f120)fn_8001B480(((T800E63AC_e_3 *)arg0->f98)->f120,2,0,0);
+if((arg0->f98)->f120)fn_8001B480((s32)arg0->f98->f120,2,0,0);
 fn_800E6138(arg0);fn_800E6280(arg0);arg0->f58++;break;
 case 30:state30:arg0->f58=30;arg0->f4&=~0x8000;
 
 if(arg0->f98->f120)(arg0->f98)->f120->v03(4,1);
-if((arg0->f98)->f120)fn_8001B480(((T800E63AC_e_3 *)arg0->f98)->f120,4,0,0);
+if((arg0->f98)->f120)fn_8001B480((s32)arg0->f98->f120,4,0,0);
 p=(T800E63AC_position *)fn_8001787C(0x8C);if(p)p=(T800E63AC_position *)fn_800CC838(p,(s32)arg0,13);
 arg0->fBC=(Obj803DFE00 *)p;arg0->f58++;break;
 case 31:

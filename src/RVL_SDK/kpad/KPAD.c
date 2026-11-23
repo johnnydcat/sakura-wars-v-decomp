@@ -200,16 +200,17 @@ void KPADSetFSStickClamp(s8 arg0, s8 arg1) {
 
 /* KPADSetBtnRepeat: stripped by the game's linker; its literals 0.0f and 0.5f start the file's .sdata2 pool */
 void KPADSetBtnRepeat(s32 chan, f32 delay_sec, f32 pulse_sec) {
-    u8 *p = (u8 *)&inside_kpads[chan];
+    u16 *d;
+    KPADInsideStatus *p = &inside_kpads[chan];
     if (pulse_sec != 0.0f) {
-        ((KPADInsideStatus *)p)->btn_repeat_delay = (u16)(s32)(delay_sec * kp_wbc_ave_count + 0.5f);
-        ((KPADInsideStatus *)p)->btn_repeat_pulse = (u16)(s32)(pulse_sec * kp_wbc_ave_count + 0.5f);
+        *(d = &p->btn_repeat_delay) = (u16)(s32)(delay_sec * kp_wbc_ave_count + 0.5f);
+        p->btn_repeat_pulse = (u16)(s32)(pulse_sec * kp_wbc_ave_count + 0.5f);
     } else {
-        ((KPADInsideStatus *)p)->btn_repeat_delay = 0x9C40;
-        ((KPADInsideStatus *)p)->btn_repeat_pulse = 0;
+        *(d = &p->btn_repeat_delay) = 0x9C40;
+        p->btn_repeat_pulse = 0;
     }
-    ((KPADInsideStatus *)p)->btn_repeat_time = 0;
-    ((KPADInsideStatus *)p)->btn_repeat_next = ((KPADInsideStatus *)p)->btn_repeat_delay;
+    p->btn_repeat_time = 0;
+    p->btn_repeat_next = *d;
 }
 
 void KPADSetPosParam(s32 arg0, f32 farg0, f32 farg1) {
@@ -1006,9 +1007,6 @@ x=out->x;y=out->y;len=x*x+y*y;
  }
 }
 
-typedef struct T_lbl_80570668 {
-    u32 f0;
-} T_lbl_80570668;
 
 void read_kpad_ext(KPADInsideStatus *arg0, KPADUnifiedWpadStatus *status) {
     s32 WBCGetBatteryLevel(u8);
@@ -1052,7 +1050,7 @@ void read_kpad_ext(KPADInsideStatus *arg0, KPADUnifiedWpadStatus *status) {
             u32 y;
             f32 zero;
  arg0->exResetReq=0;
- zero=0.0f;x=((T_lbl_80570668 *)(&Vec2_0))->f0;y=lbl_8057066C;half=-1.0f;one=1.0f;
+ zero=0.0f;x=Vec2_0;y=lbl_8057066C;half=-1.0f;one=1.0f;
             p->fs.stick = *(Vec2 *)&Vec2_0;
             p->fs.acc.x = p->fs.acc.z = zero;
             p->fs.acc.y = half;

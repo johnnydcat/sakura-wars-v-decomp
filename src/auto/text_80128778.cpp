@@ -531,28 +531,21 @@ void fn_80129440(Obj803FE440 *arg0) {
     fn_8018CD3C(arg0);
 }
 
-typedef struct V_fn_80129488_p {
-    u8 p0[0x88];
-    union { Obj80406E20V * p; void * p2; } f88;
-} V_fn_80129488_p;
 void fn_80129488(Obj803FE440 *arg0) {
     M2C_UNK fn_8012A9F4(Obj803FE440 *);
     extern T_lbl_8056FF68 *lbl_8056FF68;
     Obj80406E20V *obj;
-    V_fn_80129488_p *p;
     s32 i;
     s32 n;
 
-    p = (V_fn_80129488_p *)arg0;
     for (i = 0; i < 5; i++) {
-        obj = p->f88.p;
+        obj = (Obj80406E20V *)arg0->f88[i];
         if (obj != NULL && (obj->f4 & 0x08000000)) {
             if (obj != NULL) {
                 obj->m800074F8();
-                p->f88.p2 = NULL;
+                arg0->f88[i] = 0;
             }
         }
-        p = (V_fn_80129488_p *)((char *) p + 4);
     }
     if ((lbl_8056FF68->f0 == 1) && (lbl_8056FF68->fC == 1) && ((u32)arg0->f60 == 4)) {
         n = arg0->f9C + 1;
@@ -564,14 +557,6 @@ void fn_80129488(Obj803FE440 *arg0) {
     fn_8018CEA4(arg0);
 }
 
-typedef struct V_fn_80129560_arg0_temp_r29_4 {
-    u8 p0[0x88];
-    struct V_fn_80129560_arg0_temp_r29_4__f88 *f88;
-} V_fn_80129560_arg0_temp_r29_4;
-typedef struct V_fn_80129560_arg0_temp_r29_4__f88 {
-    u8 p0[0x104];
-    s32 f104;
-} V_fn_80129560_arg0_temp_r29_4__f88;
 void fn_80129560(Obj803FE440 *arg0, s32 arg1) {
 /* m2c */
 void *fn_8001787C(s32);                               /* extern */
@@ -1217,7 +1202,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
         temp_r5_14 = (arg0->f88[4]);
         var_r14_2 = (s32)(0x3D);
         temp_r5_14->f50 = (s32) ((s32)temp_r5_14->f50 | 8);
-        ((V_fn_80129560_arg0_temp_r29_4 *)((u8 *)arg0 + (temp_r29 * 4)))->f88->f104 = 0xE;
+        arg0->f88[temp_r29]->f104 = 0xE;
         if (temp_r23 != 0) {
             var_r14_2 = (s32)(0x16);
         }
@@ -1386,7 +1371,7 @@ T_fn_80129560_var_r4_6 *var_r4_8;
 
         }
         var_r16_3 = (s32)(0x3D);
-        ((V_fn_80129560_arg0_temp_r29_4 *)((u8 *)arg0 + (temp_r28 * 4)))->f88->f104 = (s32) (temp_r20 + 9);
+        arg0->f88[temp_r28]->f104 = (s32) (temp_r20 + 9);
         if (temp_r23 != 0) {
             var_r16_3 = (s32)(0x16);
         }

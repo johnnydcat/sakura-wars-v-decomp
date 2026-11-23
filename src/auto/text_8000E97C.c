@@ -646,7 +646,7 @@ void fn_8000E97C(void) {
 void fn_8000E998(void);
 #pragma cplusplus reset
 void fn_8000E998(void) {
- extern void *lbl_8043B948[4];
+ extern T_8000E97C_0 *lbl_8043B948[4];
  extern s32 lbl_8056FC58;
  extern s32 lbl_8056FC64;
  s32 fn_8000F1B8(void);
@@ -658,12 +658,12 @@ void fn_8000E998(void) {
  void *p;
  if(fn_8000F1B8()) {
  if(lbl_8043B948[1]) {
- if(lbl_8056FC58==0 && (((T_8000E97C_0 *)lbl_8043B948[1])->f4C&0x41000LL)) {
+ if(lbl_8056FC58==0 && (lbl_8043B948[1]->f4C&0x41000LL)) {
  timer=lbl_8056FC64;
  if(timer>0) lbl_8056FC64=--timer;
  if(timer==0) fn_8000EA84(1);
  else { fn_8000EA84(0); active=1; }
- } else if(lbl_8056FC58!=0 && (((T_8000E97C_0 *)lbl_8043B948[1])->f54&0x82000LL)) {
+ } else if(lbl_8056FC58!=0 && (lbl_8043B948[1]->f54&0x82000LL)) {
  fn_8000EA88(); lbl_8056FC64=3;
  } else lbl_8056FC64=3;
  }
@@ -745,7 +745,7 @@ M2C_UNK fn_8000ED4C(void *arg0, ...);
 
 s32 fn_8000F1B8(void);
 
-extern void *lbl_8043B948[4];
+extern T_8000E97C_0 *lbl_8043B948[4];
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

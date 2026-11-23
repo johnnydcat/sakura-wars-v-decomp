@@ -149,16 +149,19 @@ typedef struct T_fn_80093988_p T_fn_80093988_p;
     u8 p0[0x8]; \
     s32 f8;
 struct T_AssignEvent80093760_obj { T_AssignEvent80093760_obj_MEMBERS };
-#define T_fn_80092E80_dst_MEMBERS \
-    u8 p0[0x18]; \
-    f32 f18;
-struct T_fn_80092E80_dst { T_fn_80092E80_dst_MEMBERS };
-#define T_fn_80093988_p_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4; \
-    u8 p8[0x8]; \
-    f32 f10;
-struct T_fn_80093988_p { T_fn_80093988_p_MEMBERS };
+/* colour-curve parameters: a type, then a per-channel exponent and gain */
+struct T_fn_80093988_p {
+    s32 type;
+    f32 exponent[3];
+    f32 gain[3];
+    f32 f1C;
+};
+/* the curve object: the parameters at 0x14, the three 256-entry channel tables at 0x34 */
+struct T_fn_80092E80_dst {
+    u8 p0[0x14];
+    struct T_fn_80093988_p params;
+    u8 table[3][256];
+};
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 extern u8 lbl_803EAAD8[];
@@ -253,35 +256,34 @@ void *fn_8037EDD0(void *,const void *,u32);
 void *fn_8037EEDC(void *,s32,u32);
 f64 pow(f32,f32);
 
-u8 *dst=(u8*)arg0;
+T_fn_80092E80_dst *dst=(T_fn_80092E80_dst*)arg0;
 u8 *table;
 s32 count;
 s32 channel,i;
 T_fn_80093988_p *src =arg1;
 f32 exponent,gain,value;
-fn_8037EDD0(dst+0x14,src,0x20);
-switch(*(s32*)src) {
+fn_8037EDD0(&dst->params,src,0x20);
+switch(src->type) {
 case 1:
-for(channel=0;channel<3;channel++,src = (T_fn_80093988_p *)&src->f4,dst+=256) {
-exponent=src->f4;
-gain=src->f10;
+for(channel=0;channel<3;channel++) {
+exponent=src->exponent[channel];
+gain=src->gain[channel];
 for(i=0;i<256;i++) {
 value=(f32)pow((f32)i/255.0f,exponent);
 value=value*gain;
 value=255.0f*value;
 if(value>255.0f) value=255.0f;
 if(value<0.0f) value=0.0f;
-dst[i+0x34]=(u8)(s32)value;
+dst->table[channel][i]=(u8)(s32)value;
 }
 } break;
 case 2:
-for(channel=0;channel<3;channel++,dst+=256) {
-for(i=0;i<256;i++) dst[i+0x34]=255-i;
+for(channel=0;channel<3;channel++) {
+for(i=0;i<256;i++) dst->table[channel][i]=255-i;
 } break;
 case 4:
-table=dst+0x34;
-for(count=0;count<3;count++,dst+=4,table+=256) {
-fn_8037EEDC(table,(u8)(s32)((T_fn_80092E80_dst *)dst)->f18,256);
+for(count=0;count<3;count++) {
+fn_8037EEDC(dst->table[count],(u8)(s32)dst->params.exponent[count],256);
 }
 break;
 }
