@@ -30,7 +30,7 @@
     u8 p180[0x4]; \
     void *f184; \
     u8 p188[0xB0]; \
-    void *f238; \
+    struct S801A67E0_f238 *f238; /* the parameter block (cls/S801A67E0.h) */ \
     u8 p23C[0x8]; \
     f32 f244[4]; \
     f32 f254[4]; \

@@ -64,8 +64,8 @@ typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 
         }; \
         struct T_AbsFile_AddRequest_p f54_n; \
     }; \
-    char name[0x20]; /* the [Abs][LoadFile] messages print it; IzFile_ctor's (IzFile_ctor) second string */ \
-    char fileName[0x20]; /* "device+path", parsed by IzFile_ctor (IzFile_ctor); AbsManager.f7C: strncpy 31 */ \
+    char name[0x20]; /* the file name (AbsMakeAbdName: "<scene>.abd" / AbsMakeAbr*: ".abr"; "[Abs][LoadFile] Load start: %s.") */ \
+    char dirName[0x20]; /* "device+directory" (IzFile_ctor parses the device before the +; SlgMakeStageEventDir "def+SLG/S%02d/E" is strncpy'd here) */ \
     union { struct IzFile *fC0; s32 fC0_1; }; \
     union { struct S800C35D4_owner *fC4; s32 fC4_1; struct S800C35D4_owner *fC4_2; }; \
     union { s32 fC8; struct S800C3220 *fC8_1; }; \

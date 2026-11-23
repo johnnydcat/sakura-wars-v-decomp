@@ -14,14 +14,6 @@ typedef struct StrPool_803BFFA0 { char s0[36]; char s24[35]; char s47[52]; char 
 #include "cls/GameGlobals.h"
 #include "cls/SlgFreeCursorUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T80152990_child: object behind SlgArmsInformation_createTexture:child (inferred from its accesses, s51) */
-#define T80152990_child_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48; \
-    u8 p4C[0x4]; \
-    f32 f50; \
-    s32 f54;
-typedef struct T80152990_child { T80152990_child_MEMBERS } T80152990_child;
 /* S_UnitPosition_8014EDB0: first parameter of UnitPosition */
 #define S_UnitPosition_8014EDB0_MEMBERS \
     u8 p0[0x94]; \
@@ -2373,10 +2365,6 @@ extern "C" void *GnkTask_New(s32);
 extern "C" void *ArmsSysGetResourcePreLoad(s32);
 extern "C" void *SlgArmsInfoBeam_ctor(void*,s32,void*);
 
-typedef struct Obj80402300_f360 {
-    u8 p0[0x54];
-    s32 f54;
-} Obj80402300_f360;
 s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  extern T_lbl_8056FFBC *gSlgWork;
  
@@ -2386,7 +2374,7 @@ s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  item=(S801C0EEC *)(arg0->f1B8[arg0->f344]);
  s32 stream;
  SlgArmsInfoBeam *obj;
- T80152990_child *child;
+ SlgArmsInfoBeam *child;
  s32 mode;
  SlgArmsInformation_releaseTexture((void*)arg0);
  if(item->fAC&0x190B)return 0;
@@ -2407,14 +2395,14 @@ s32 SlgArmsInformation_createTexture(SlgArmsInformation *arg0) {
  arg0->f360=obj;
  if(!obj)return 0;
  obj->f4C=arg0->f364;
- child=(T80152990_child *)arg0->f360;
+ child=(SlgArmsInfoBeam *)arg0->f360;
  {s32 r=SlgUnits_FindById(&gSlgWork->f64_s,item->f90);
- child->f48=r;
- if(r)child->f50=0.0f;}
+ child->actor=(SlgUnit *)r;
+ if(r)child->phase=0.0f;}
  mode=3;if(arg0->f48==3)mode=0;
  {
- Obj80402300_f360 *vObj80402300_f360 = (Obj80402300_f360 *)arg0->f360;
- vObj80402300_f360->f54=mode;
+ SlgArmsInfoBeam *beam = (SlgArmsInfoBeam *)arg0->f360;
+ beam->f54=mode;
  }
  arg0->f4|=2;return 1;
 }
@@ -2474,7 +2462,7 @@ arg0->f36C=obj;if(!obj)return 0;
 AbkPlayer_Start(obj,gSlgWork->f64_s.f0->f70,i,0,0,0);
 mgr=(T_fn_80152C04_mgr *)(item->f46C);
 if(mgr){SlgUnit_UpdateTransform(mgr);position=(u8*)mgr+0x150;}else{SlgUnit_UpdateTransform(item);position=item->f150;}
-IzMtx_Copy(&arg0->f36C->f10,position);done=1;
+IzMtx_Copy(arg0->f36C->f10_m,position);done=1;
 }else{
 if(!list)return 0;
 for(i=0;i<AbkData_GetChunkCount(list);i++){
@@ -2485,7 +2473,7 @@ if(ok){
 obj=(AbkPlayer *)AbkNew(0xD0);if(obj)obj=(AbkPlayer *)AbkPlayer_ctor(obj,1.0f);
 arg0->f36C=obj;if(!obj)return 0;
 AbkPlayer_Start(obj,list,i,0,0,0);
-IzMtx_Copy(&arg0->f36C->f10,UnitPosition(item));
+IzMtx_Copy(arg0->f36C->f10_m,UnitPosition(item));
 
 SlgArmsInformation_setAbkPose(arg0,(ModelPose152F *)arg0->f36C,kind.v,high.v);done=1;break;
 }}}

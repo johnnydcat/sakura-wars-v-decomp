@@ -33,7 +33,13 @@ struct S803B00B0 { S803B00B0_MEMBERS };
     s32 f40; \
     s32 f44; \
     void *f48;
-typedef struct MlSfdDraw { Obj80439FD0_MEMBERS } MlSfdDraw;
+/* a complete MlSfdDraw: its MlSfdControl virtual base follows at 0x50 (MlSfdDraw_ctor: f0 = &f50 when arg1 != 0); the
+   subclasses place it themselves (MlSfdPlayer.f68) */
+typedef struct MlSfdDraw {
+    Obj80439FD0_MEMBERS
+    u8 p4C[0x4];
+    struct S803B00B0 f50; /* the MlSfdControl virtual base */
+} MlSfdDraw;
 /* MlSfdPlayer: vtable MlSfdPlayer_vtbl (auto/text_803B0BC0.cpp); ctor/dtor MlSfdPlayer_ctor, MlSfdPlayer_dtor; alloc size 0x1D0; base MlSfdDraw */
 #define Obj8043A020_MEMBERS \
     Obj80439FD0_MEMBERS \

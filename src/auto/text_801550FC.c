@@ -55,13 +55,13 @@ void *SlgArmsInfoBeam_ctor(SlgArmsInfoBeam *arg0, s32 arg1, s32 arg2) {
     extern void *SlgArmsInfoBeam_vtbl[];
 
     GnkTask_ctor2();
-    SlgMsgNode_ctor((s32)&arg0->f34, arg2);
+    SlgMsgNode_ctor((s32)&arg0->f34_node, arg2);
     arg0->f10 = ((M2C_UNK *)SlgArmsInfoBeam_vtbl);
     arg0->f34 = ((M2C_UNK *)SlgArmsInfoBeam_vtbl) + 14;
     arg0->actor = 0;
     arg0->f4C = 0;
     arg0->phase = 0.0f;
-    arg0->kind = 0;
+    arg0->f54 = 0;
     return arg0;
 }
 
@@ -177,7 +177,7 @@ void SlgArmsInfoBeam_Draw(SlgArmsInfoBeam *arg0) {
  flags=data->f40;
  fixed=0;
  size=0.0f;
- switch(arg0->kind) {
+ switch(arg0->f54) {
  case 0:
  fixed=flags&8;size=data->f2F4;
  if(actor->f45C==2){color0=0xFF40FFFF;color1=0x40FFFF;}
@@ -272,7 +272,7 @@ SlgArmsInfoBeam *SlgArmsInfoBeam_dtor(SlgArmsInfoBeam *arg0, s32 arg1) {
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        SlgMsgNode_dtor(&arg0->f34, 0);
+        SlgMsgNode_dtor(&arg0->f34_node, 0);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);

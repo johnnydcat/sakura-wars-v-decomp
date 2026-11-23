@@ -90,12 +90,12 @@ M2C_UNK MlSfdDraw_ctor(MlSfdDraw *arg0, s32 arg1) {
     u32 x;
 
     if (arg1 != 0) {
-        arg0->f0 = (S803B00B0 *)((u8 *) arg0 + 0x50);
-        MlSfdControl_ctor((u8 *) arg0 + 0x50);
+        arg0->f0 = &arg0->f50;
+        MlSfdControl_ctor(&arg0->f50);
     }
     arg0->f48 = ((u8 *)MlSfdDraw_vtbl);
     arg0->f0->f10 = &MlSfdDraw_vtbl[7];
-    arg0->f0->f160 = (u8 *) arg0 + 0x50 - ((u8 *)arg0->f0);
+    arg0->f0->f160 = (u8 *)&arg0->f50 - (u8 *)arg0->f0;
     x = IzFourCC(0x53464444);
     arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f4 = 0;
@@ -125,10 +125,10 @@ void *MlSfdDraw_dtor(VInit *arg0, s32 arg1) {
     if (arg0 != NULL) {
         self->f48 = ((u8 *)MlSfdDraw_vtbl);
         (self->f0)->f10 = &MlSfdDraw_vtbl[7];
-        (self->f0)->f160 = (s32) arg0 + 0x50 - (s32) self->f0;
+        (self->f0)->f160 = (s32)&self->f50 - (s32) self->f0;
         arg0->init();
         if (arg1 != 0) {
-            MlSfdControl_dtor((char *) arg0 + 0x50, 0);
+            MlSfdControl_dtor(&self->f50, 0);
         }
         if (arg1 > 0) {
             GnkDelete(arg0);

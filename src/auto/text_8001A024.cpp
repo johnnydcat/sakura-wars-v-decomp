@@ -65,7 +65,7 @@ arg0->fC0=0.0f;
 arg0->fC4=0.0f;
 arg0->fC8=0;
 arg0->fCC=0;
-((M2C_UNK (*)(void *))IzMtx_Identity)(&arg0->f10);
+((M2C_UNK (*)(void *))IzMtx_Identity)(arg0->f10_m);
 ((M2C_UNK (*)(void *))IzMtx_Identity)(arg0->f40);
 arg0->f70=0;
 arg0->f74=0;
@@ -113,7 +113,7 @@ void AbkPlayer_CheckVisible(AbkPlayer *arg0) {
     arg0->fB8 = 0;
     if (((s32)arg0->fC->f4) & 3) {
         temp_r31 = gHyCurrentEnv;
-        IzMtx_GetTrans(sp8, &arg0->f10);
+        IzMtx_GetTrans(sp8, arg0->f10_m);
         temp_r30 = temp_r31->f28;
         if (HyScreen_IsSphereVisible(temp_r30, HyCamera_GetViewMatrixPtr(temp_r31->f24), sp8, arg0->fC->fC) == 0) {
             arg0->fB8 = 1;
@@ -133,7 +133,7 @@ void AbkPlayer_CheckDistance(AbkPlayer *arg0) {
     arg0->fBC = 0;
     if (((s32)arg0->fC->f4) & 0x18) {
         HyCamera_GetPosition(gHyCurrentEnv->f24, sp18);
-        IzMtx_GetTrans(sp8, &arg0->f10);
+        IzMtx_GetTrans(sp8, arg0->f10_m);
         if (arg0->fC->f10 > 0.0f && IzVecDistanceSq(sp18, sp8) > arg0->fC->f10) {
             arg0->fBC = 1;
         }
@@ -177,7 +177,7 @@ void AbkPlayer_CreateScene(AbkPlayer *arg0, u32 arg1, s32 arg2) {
     AbkData_SelectScene(arg0->f70, arg1);
     ptr = AbkNew(0xB4);
     if (ptr != 0) {
-        ptr = AbkScene_ctor((void *)ptr, &arg0->f10, (s32)arg0->fAC, arg2);
+        ptr = AbkScene_ctor((void *)ptr, arg0->f10_m, (s32)arg0->fAC, arg2);
     }
     arg0->fAC[arg1] = (AbkScene *)ptr;
     if (arg0->fAC[arg1] == 0) {
@@ -435,14 +435,12 @@ s32 IzHeap_Alloc(s32,s32,s32);
 u32 i;
 Obj803E50A0_fC *p;
 u32 flags=arg0->f0;
-    Obj803E50A0_fC *self;
 if (!(flags&0x10000000) && !(flags&0x80000000) && !(flags&0x08000000) && arg1) {
 varg0->f0|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 AbkData_SelectChunk((void*)arg1,arg2);
 arg0->f70=arg1;
 arg0->f8=arg2;
-    self = (Obj803E50A0_fC *)arg1->fC;
-arg0->fB0=self->f24;
+arg0->fB0=arg1->fC->f24;
 p=(Obj803E50A0_fC *)arg1->fC;
 arg0->fC=p;
 arg0->f7C=arg3;
@@ -764,8 +762,6 @@ return 1;
 }return 0;
 }
 
-/* AbkData.fC is the scene-list chunk (Obj803E5148_fC in auto/text_8001E134.cpp = Obj803E50A0_fC) */
-static inline Obj803E50A0_fC *AbkData_SceneHdr(AbkData *d) { return (Obj803E50A0_fC *)d->fC; }
 
 s32 fn_8001B8D0(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
 s32 AbkData_SelectScene(void *,u32);
@@ -775,7 +771,7 @@ AbkData *obj;
 u32 i;
 obj=arg0->f70;
 if(obj) {
-for(i=0;i<AbkData_SceneHdr(obj)->f24;i++) {
+for(i=0;i<obj->fC->f24;i++) {
 if(arg0->fAC[i]) {
 AbkData_SelectScene(obj,i);
 if(obj->f10->f4==arg1) {

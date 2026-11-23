@@ -1534,8 +1534,8 @@ if(p) {delete p; arg0->f654=0;}
 q=((DelObj0*)arg0->f1C);
 if(q && !(((ScriptCommand5720 *)q)->f2BC&1)) delete q;
 for(i=0,offset=0;i<arg0->f6A4;offset+=8,i++) {
-q=M2C_FIELD((u8*)arg0+offset,DelObj0**,0x668);
-if(q) {delete q; M2C_FIELD((u8*)arg0+offset,void**,0x668)=0;}
+q=(DelObj0 *)((ScrProcess_f664 *)((u8 *)arg0->f664+offset))->f4;
+if(q) {delete q; ((ScrProcess_f664 *)((u8 *)arg0->f664+offset))->f4=0;}
 }
 if(arg0->f658) {
 __destroy_new_array(arg0->f658,Variant_dtor);

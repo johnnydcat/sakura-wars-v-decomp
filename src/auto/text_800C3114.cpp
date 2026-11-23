@@ -829,7 +829,7 @@ void *AbsFile_ctor(AbsFile *arg0, s32 arg1, s32 arg2) {
     arg0->f18_1 = 0;
     arg0->fCC = 0;
     arg0->fD0 = 0;
-    arg0->fileName[0] = 0;
+    arg0->dirName[0] = 0;
     arg0->name[0] = 0;
     arg0->f50 = &arg0->f54_n;
     arg0->f78 = &arg0->f28_n;
@@ -938,7 +938,7 @@ case 2:arg0->fC8=arg0->f20;AbsMakeAbrNameO(owner,(s32)arg0->name,sel->f18);break
 case 3:arg0->fC8=arg0->f20;AbsMakeAbrNameT(owner,(s32)arg0->name,sel->f18);break;
 }
 IzInfo(lbl_803B9898.s0,arg0->name);
-p=(IzFile *)GnkNew(16);if(p)p=(IzFile *)IzFile_ctor(p,arg0->fileName,(s32)arg0->name,0);
+p=(IzFile *)GnkNew(16);if(p)p=(IzFile *)IzFile_ctor(p,arg0->dirName,(s32)arg0->name,0);
 arg0->f18=p;
 if(!p){IzWarning(lbl_803B9898.s20);goto finish;}
 ++arg0->f14_1;

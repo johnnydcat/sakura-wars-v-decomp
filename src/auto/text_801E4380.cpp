@@ -1167,7 +1167,7 @@ matrix=HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_CopyTranslate(matrix,matrix,(s32*)po
 transform=AmvPuppet_GetAngle(p->fA0[0]);
 matrix=HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_CopyRotY(matrix,matrix,transform);
 v=out;for(j=0;j<count;j++) {
-IzVec_Copy((s32)arg1+0x2c,(s32)v);
+IzVec_Copy((s32)arg1->f2C,(s32)v);
 HyObject_DrawFxDir(p->fA0[0]->f5C);
 v+=4;
 }

@@ -24,13 +24,6 @@ typedef struct S801C6278_f54 {
 } S801C6278_f54;
 typedef struct Vfn_801C6B74_0 { u8 p0[0x34]; f32 f34; f32 f38; u8 p3C[0x4]; u32 f40; s32 f44; s32 f48; f32 f4C; s32 f50; s32 f54; s32 f58; } Vfn_801C6B74_0;
 /* TileSearchC835C: first parameter of SlgThinkCtrl_Release, SlgThinkCtrl_DeletePath */
-#define T_fn_801C6F0C_found_MEMBERS \
-    union { struct T_fn_801C6F0C_found_f0 *f0; u32 f0_id; }; \
-    s32 f4; \
-    s16 f8; \
-    s16 fA; \
-    union { s32 fC; u32 fC_u; }; /* kind (0-2 actor, 3 tile) */
-struct T_fn_801C6F0C_found { T_fn_801C6F0C_found_MEMBERS };
 typedef struct TileSearchC835C {
     u8 p0[0x4];
     u32 f4;
@@ -106,7 +99,6 @@ typedef struct T_fn_801C6614_dst T_fn_801C6614_dst;
 typedef struct T_fn_801C6614_src T_fn_801C6614_src;
 typedef struct T_fn_801C6B74_obj T_fn_801C6B74_obj;
 typedef struct T_fn_801C6B74_resource T_fn_801C6B74_resource;
-typedef struct T_fn_801C6F0C_found T_fn_801C6F0C_found;
 typedef struct T_fn_801C6F0C_o T_fn_801C6F0C_o;
 typedef struct T_fn_801C8110_arg0 T_fn_801C8110_arg0;
 typedef struct T_fn_801C8110_arg0_f4C T_fn_801C8110_arg0_f4C;
@@ -485,7 +477,7 @@ void *SlgThinkCtrl_ctor(SlgThinkCtrl *arg0,T_fn_801C61A4_arg1 *arg1) {
     if (arg1 != 0) {
         base = (s32)arg1 + 0x34;
     }
-    SlgMsgNode_ctor((s32) arg0 + 0x34, base);
+    SlgMsgNode_ctor((s32)&arg0->f34_node, base);
     arg0->f10 = SlgThinkCtrl_vtbl;
     arg0->f34 = &SlgThinkCtrl_vtbl[14];
     arg0->f4C = (s32)arg1;

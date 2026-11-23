@@ -58,7 +58,6 @@ typedef struct S800222C8 { S800222C8_MEMBERS } S800222C8;
     s32 f28;
 typedef struct S8002128C_mgr { S8002128C_mgr_MEMBERS } S8002128C_mgr;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5148_fC Obj803E5148_fC;
 typedef struct T_fn_8001F974_q T_fn_8001F974_q;
 typedef struct T_fn_80020070_arg1 T_fn_80020070_arg1;
 typedef struct T_fn_80020754_arg3 T_fn_80020754_arg3;
@@ -71,25 +70,6 @@ typedef struct T_LightTbl80022134 { u8 p0[0x4]; s32 f4[8]; u8 p24[0x8]; s32 f2C[
 typedef struct T_fn_80020754_arg1 T_fn_80020754_arg1;
 typedef struct T_8001E134_24 T_8001E134_24;
 typedef struct T_8001E134_25 T_8001E134_25;
-#define Obj803E5148_fC_MEMBERS \
-    union { u32 f0; f32 f0_f; }; \
-    u32 f4; \
-    u32 f8; \
-    union { f32 fC; u32 fC_u; }; \
-    union { f32 f10; u32 f10_u; }; \
-    union { f32 f14; u32 f14_u; }; \
-    union { f32 f18; u32 f18_u; }; \
-    u32 f1C; \
-    struct Obj803E5148_fC **f20; \
-    u32 f24; \
-    struct T_8001E134_24 **f28; \
-    u8 p2C[0x14]; \
-    u32 f40; \
-    void **f44; \
-    u8 p48[0x6C]; \
-    u32 fB4; \
-    void **fB8;
-struct Obj803E5148_fC { Obj803E5148_fC_MEMBERS };
 #define T_fn_8001F974_p_2_MEMBERS \
     u32 f0; \
     u32 f4; \

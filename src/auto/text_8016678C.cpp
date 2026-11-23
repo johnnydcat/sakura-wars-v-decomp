@@ -759,7 +759,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
  cam = gSlgWork->f68;
  SlgUnit_UpdateTransform(cam);
  HyObject_GetNodeWorldMatrix(cam->f1A8, sp8, cam->f150, 0);
- IzMtx_Copy(&arg0->f198->f34->f10, (s32)sp8);
+ IzMtx_Copy(arg0->f198->f34->f10_m, (s32)sp8);
  if (fn_801C113C(cam) == 0) {
   if (arg0->f19C) {
    ((Obj803DFE00V *)arg0->f19C)->m800074F8();
@@ -772,7 +772,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
   arg0->f19C->f48 = 0x1B57;
   arg0->f19C->f44 = 1;
   SlgArmsAcrobata_Start(arg0->f19C, res, 6, 0);
-  IzMtx_Copy(&arg0->f19C->f34->f10, (s32)sp8);
+  IzMtx_Copy(arg0->f19C->f34->f10_m, (s32)sp8);
   fn_8001AEA4(arg0->f19C->f34, cam->f1A8);
   arg0->f19C->f38 = 12.0f;
  }

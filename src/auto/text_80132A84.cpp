@@ -708,21 +708,16 @@ M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0
     return (M2C_UNK) arg0;
 }
 
-/* SlgUnitChar10019Thinker: a GnkTask with a SlgMsgNode second base at 0x34 (SlgUnitChar10019Thinker_dtor) */
-typedef struct SlgUnitChar10019Thinker {
-    Obj803DFE00_MEMBERS
-    struct SlgMsgNode f34;
-} SlgUnitChar10019Thinker;
 M2C_UNK SlgUnitChar10019Thinker_dtor(s32 arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    SlgUnitChar10019Thinker *p;
+    SlgThinkCtrl *p; /* SlgUnitChar10019Thinker, an SlgThinkCtrl */
 
-    p = (SlgUnitChar10019Thinker *) arg0;
+    p = (SlgThinkCtrl *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            SlgMsgNode_dtor(&p->f34, 0);
+            SlgMsgNode_dtor(&p->f34_node, 0);
             GnkTask_dtor(p, 0);
         }
         if (arg1 > 0) {

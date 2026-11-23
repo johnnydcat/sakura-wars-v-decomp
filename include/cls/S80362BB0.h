@@ -10,7 +10,11 @@ typedef struct S80362BB0_f120 S80362BB0_f120;
     u8 p14[0x8]; \
     union { u32 f1C; f32 f1C_f; }; \
     s32 f20; \
-    u8 p24[0x14]; \
+    f32 f24; \
+    f32 f28; \
+    f32 f2C; \
+    f32 f30; \
+    u32 f34; /* RGBA colour */ \
     f32 f38; \
     union { f32 f3C; u32 f3C_u; }; \
     u8 p40[0x2]; \
@@ -44,7 +48,8 @@ struct S80362BB0_f180 { S80362BB0_f180_MEMBERS };
     s32 f20; \
     s32 f24; \
     s32 f28; \
-    u8 p2C[0xC8]; \
+    f32 f2C[4]; /* vector (fn_801E61C4: IzVec_Copy before HyObject_DrawFxDir) */ \
+    u8 p3C[0xB8]; \
     struct S80362BB0 *fF4; \
     u8 pF8[0x14]; \
     s32 f10C; \

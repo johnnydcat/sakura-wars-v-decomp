@@ -646,11 +646,6 @@ return result;
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_8001C848_f88 {
-    u8 pad0[0x74];
-    void (*f74)(f32,s32,s32,s32);
-} T_fn_8001C848_f88;
-
 typedef struct T_fn_8001C848_deref_arg1 {
     u8 pad0[0x9C];
     void* f9C;
@@ -669,7 +664,7 @@ if(fn_8001C394(arg0, desc, (unsigned long)arg2, arg3)){
 tail=(AbkObject *)(*(void**)arg1);
 if(tail)while((next=tail->f9C)!=0)tail=next;
 if(desc->f0&1){
-callback=((T_fn_8001C848_f88 *)arg0->f88)->f74;
+callback=arg0->f88->f74;
 if(callback)callback(arg0->f68,2,desc->f44,desc->f48);
 }
 count=fn_8001C524(arg0,desc);

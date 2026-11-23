@@ -409,7 +409,7 @@ void *SlgThinkCtrl_dtor(SlgThinkCtrl *arg0, s32 arg1) {
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
-        SlgMsgNode_dtor(&arg0->f34, 0);
+        SlgMsgNode_dtor(&arg0->f34_node, 0);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);

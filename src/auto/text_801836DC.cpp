@@ -650,7 +650,7 @@ void SlgEvent_AbsPlayStart(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
  if(p) {
  SlgEnvCtrl_RequestGarbageCollection(gSlgRoot?gSlgRoot->f6C:0);
  SlgEvent_LoadAbr(arg0,arg4);
- strncpy((s32)arg0->f58->f7C->fileName,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
+ strncpy((s32)arg0->f58->f7C->dirName,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
  p=arg0->f58;p->f64=10;
  q=p->f7C;q->fD4=10;
  gAbsMessageCallback=SlgEvent_SimpleNoticeCallback;

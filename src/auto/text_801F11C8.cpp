@@ -157,7 +157,6 @@ typedef struct T_AmvMap_dtor_base T_AmvMap_dtor_base;
 typedef struct T_AmvMap_SetupTags_p T_AmvMap_SetupTags_p;
 typedef struct T_AmvMap_Draw_p T_AmvMap_Draw_p;
 typedef struct T_AmvMap_DrawTags_temp_r24 T_AmvMap_DrawTags_temp_r24;
-typedef struct T_fn_801F2CC0_obj T_fn_801F2CC0_obj;
 typedef struct T_fn_801F2CC0_entry T_fn_801F2CC0_entry;
 typedef struct T_fn_801F2E3C_obj T_fn_801F2E3C_obj;
 typedef struct T_801F11C8_11 T_801F11C8_11;
@@ -193,18 +192,6 @@ struct T_AmvMap_Draw_p { T_AmvMap_Draw_p_MEMBERS };
     s32 f8; \
     s32 fC;
 struct T_AmvMap_DrawTags_temp_r24 { T_AmvMap_DrawTags_temp_r24_MEMBERS };
-#define T_fn_801F2CC0_obj_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10; \
-    u8 p14[0x10]; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C; \
-    f32 f30; \
-    u32 f34; \
-    u8 p38[0xA]; \
-    s16 f42;
-struct T_fn_801F2CC0_obj { T_fn_801F2CC0_obj_MEMBERS };
 #define T_fn_801F2CC0_entry_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -1254,13 +1241,13 @@ void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
     f32 f28;
     s32 index;
     T_fn_801F2CC0_entry *entry;
-    T_fn_801F2CC0_obj *obj;
+    S80362BB0_f120 *obj;
 
     AmvControl_GetMapType(((s32)arg0->f34));
     index = arg0->f1B4;
     index += AmvControl_GetMapType(((s32)arg0->f34)) * 6;
     HyEnv_CommitAttr(arg1);
-    obj = (T_fn_801F2CC0_obj *)(arg1->f120);
+    obj = arg1->f120;
     index <<= 5;
     entry = (T_fn_801F2CC0_entry *)((const u8 *)lbl_803C73A8 + index);
     f31 = entry->f0;
@@ -1269,7 +1256,7 @@ void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
     f29 = entry->f8;
     f30 = entry->f4;
     HyEnv_CommitAttr(arg1);
-    obj = (T_fn_801F2CC0_obj *)(arg1->f120);
+    obj = arg1->f120;
     entry = (T_fn_801F2CC0_entry *)((const u8 *)lbl_803C73A8 + index);
     obj->f28 = f31;
     obj->f24 = f30;
@@ -1280,7 +1267,7 @@ void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
     color[2] = entry->f1C;
     color[3] = entry->f10;
     HyEnv_CommitAttr(arg1);
-    ((T_fn_801F2CC0_obj *)arg1->f120)->f34 = __cvt_fp2unsigned(255.0f * color[0]) | (__cvt_fp2unsigned(255.0f * color[1]) << 8) | ((__cvt_fp2unsigned(255.0f * color[3]) << 24) | (__cvt_fp2unsigned(255.0f * color[2]) << 16));
+    arg1->f120->f34 = __cvt_fp2unsigned(255.0f * color[0]) | (__cvt_fp2unsigned(255.0f * color[1]) << 8) | ((__cvt_fp2unsigned(255.0f * color[3]) << 24) | (__cvt_fp2unsigned(255.0f * color[2]) << 16));
 }
 #pragma global_optimizer reset
 void fn_801F2E3C(AmvMap *arg0) {

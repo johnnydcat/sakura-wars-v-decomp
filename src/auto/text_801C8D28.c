@@ -398,7 +398,7 @@ else IzMtx_Copy(mat,(s32)arg0->f150);
 if(arg0->f184)IzMtx_Concat((s32)mat,(s32)parent->f150,arg0->f184);
 else IzMtx_Copy(mat,(s32)parent->f150);
 }
-{ S801A67E0_f238 *prm = arg0->f238; part=&prm->f280; }
+part=&arg0->f238->f280;
 IzMtx_MultVec(arg0->f244,mat,part->f14.a);
 IzMtx_MultVec(arg0->f254,mat,part->f14.b);
 b=V4_Add((struct V4*)(arg0->f244),(struct V4*)(arg0->f254));
@@ -424,7 +424,7 @@ CollCalcBounds(arg0->f32C,arg0->f2E0);
 #pragma cplusplus on
 if(active)((ActorVt*)arg0)->v48();
 #pragma cplusplus reset
-{ S801A67E0_f238 *prm2 = arg0->f238; IzMtx_MultVec(arg0->f4AC,mat,prm2->f79C); }
+IzMtx_MultVec(arg0->f4AC,mat,arg0->f238->f79C);
 }
 }
 

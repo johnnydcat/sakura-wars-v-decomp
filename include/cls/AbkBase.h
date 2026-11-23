@@ -26,7 +26,8 @@ typedef struct Obj803E5138_f88 Obj803E5138_f88;
     u8 p64[0x8]; \
     s32 f6C; \
     s32 f70; \
-    u8 p74[0x8]; \
+    void (*f74)(f32, s32, s32, s32); /* scene event callback (fn_8001C848) */ \
+    u8 p78[0x4]; \
     f32 f7C;
 struct Obj803E5138_f88 { Obj803E5138_f88_MEMBERS };
 /* Obj803E5148_f10_link: Obj803E5148_f10.f34[j] (auto/text_8001A024.cpp AbkPlayer_UpdateLinks) */
@@ -162,8 +163,7 @@ typedef struct Obj803E50A0_slot {
     Obj803E50C8_MEMBERS \
     u32 f8; \
     struct Obj803E50A0_fC *fC; \
-    s32 f10; \
-    u8 p14[0x2C]; \
+    union { s32 f10; f32 f10_m[3][4]; }; /* f10_m: the world matrix (IzMtx_Identity in AbkPlayer_ctor; IzMtx_Copy targets) */ \
     f32 f40[3][4]; /* model matrix */ \
     struct AbkData *f70; \
     s32 f74; \
@@ -223,6 +223,27 @@ typedef struct Obj803E5138_fB0 {
     u32 fAC; \
     struct Obj803E5138_fB0 *fB0; /* fAC entries */
 typedef struct AbkScene { Obj803E5138_MEMBERS } AbkScene;
+/* Obj803E5148_fC: AbkData.fC, the selected chunk (AbkGetABDASubChunk; the same data AbkPlayer.fC views as Obj803E50A0_fC) */
+typedef struct Obj803E5148_fC Obj803E5148_fC;
+#define Obj803E5148_fC_MEMBERS \
+    union { u32 f0; f32 f0_f; }; \
+    u32 f4; \
+    u32 f8; \
+    union { f32 fC; u32 fC_u; }; \
+    union { f32 f10; u32 f10_u; }; \
+    union { f32 f14; u32 f14_u; }; \
+    union { f32 f18; u32 f18_u; }; \
+    u32 f1C; \
+    struct Obj803E5148_fC **f20; \
+    u32 f24; \
+    struct T_8001E134_24 **f28; \
+    u8 p2C[0x14]; \
+    u32 f40; \
+    void **f44; \
+    u8 p48[0x6C]; \
+    u32 fB4; \
+    void **fB8;
+struct Obj803E5148_fC { Obj803E5148_fC_MEMBERS };
 /* AbkData: vtable AbkData_vtbl (auto/text_8001E134.cpp); ctor/dtor AbkData_ctor, AbkData_dtor; alloc size 0x3C; base AbkBase */
 #define Obj803E5148_MEMBERS \
     Obj803E50C8_MEMBERS \
