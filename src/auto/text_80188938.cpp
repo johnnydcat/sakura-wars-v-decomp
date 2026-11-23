@@ -188,7 +188,6 @@ Ret801C8D28 fn_801C8D28(void *);
 void fn_801C19C8(void *,s32);
 void fn_801CBE8C(void *);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 static inline void Actor_v44(Obj80406E20V *p, s32 a, s32 b, s32 c) { p->m801BE074(a, b, c); }
 
@@ -251,8 +250,8 @@ void *fn_80188938(Obj80405360 *arg0) {
     Obj80406E20 *obj;
 
     ((M2C_UNK (*)(void *))fn_801BE204)(arg0);
-    arg0->f10 = ((u8 *)lbl_80405360);
-    arg0->f34 = ((u8 *)lbl_80405360) + 0x38;
+    arg0->f10 = lbl_80405360;
+    arg0->f34 = &lbl_80405360[14];
     arg0->f0 = 0x41455241;
     arg0->f60 = 0;
     obj = arg0->f4C;
@@ -711,7 +710,7 @@ if(idx>=0)((TrackObj*)created->f14)->v03(idx,1);
 created->f110 = 0x2328;
 obj=arg0->f4C;fn_801C8D28(obj);
 data=(arg0->f4C)->f3D4_p;
-fn_8039EA48((s32)mtx,(s32)obj+0x150,data->f60,data->f64,data->f68);
+fn_8039EA48((s32)mtx,(s32)obj->f150,data->f60,data->f64,data->f68);
 fn_8039E270(created->f114,(s32)mtx);
 created->fE8|=2;
 }
@@ -793,7 +792,7 @@ created->f110 = 0x2328;
 obj=arg0->f4C;
 fn_801C8D28(obj);
 data=(arg0->f4C)->f3D4_p;
-fn_8039EA48((s32)mtx,(s32)obj+0x150,data->f70,data->f74,data->f78);
+fn_8039EA48((s32)mtx,(s32)obj->f150,data->f70,data->f74,data->f78);
 fn_8039E270((u8*)&created->f114,(s32)mtx);
 created->fE8|=2;
 }

@@ -111,9 +111,11 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p0[0x48]; \
     s32 f48;
 struct T_lbl_8056FF88_f9C { T_lbl_8056FF88_f9C_MEMBERS };
+/* UnitRec17C_800EF448: a 0x17C-byte record of the stage's unit table (T_lbl_8056FFBC_f50.f20) */
+typedef struct UnitRec17C_800EF448 { u8 p0[0xD0]; u8 fD0[0x3C]; /* collision capsule (fn_800A8AD0) */ u8 p10C[0x70]; } UnitRec17C_800EF448;
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
-    void *f20;
+    struct UnitRec17C_800EF448 *f20;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 typedef struct T_fn_800EFDBC_temp_r27_2 {
     u8 p0[0x14];
@@ -659,7 +661,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;extern T_lbl_8056FF88 *lbl_8056FF88; extern 
     f32 temp_f30;
     s32 var_r3;
     s32 inactive;
-    void *var_r6;
+    UnitRec17C_800EF448 *var_r6;
     void *var_r6_2;
     S_SelectionIsInactive_800EF448 *temp_r27;
     u32 var_r26;
@@ -686,11 +688,11 @@ for (;var_r26<temp_r25;var_r26++) {
     if (fn_800A8A70(temp_r27_2->f14, var_r26) & 0x02000000) {
         temp_r4 = lbl_8056FFBC->f50;
         if (temp_r4 != 0) {
-            var_r6 = (u8*) temp_r4->f20 + (lbl_8056FF68->f8 * 0x17C);
+            var_r6 = &temp_r4->f20[lbl_8056FF68->f8];
         } else {
             var_r6 = 0;
         }
-        if (fn_800A8AD0((u8*)&temp_r27_2->f14, &sp8, var_r26, (s32)(var_r6 ? (u8*)var_r6+0xD0 : 0)) != 0) {
+        if (fn_800A8AD0((u8*)&temp_r27_2->f14, &sp8, var_r26, (s32)(var_r6 ? var_r6->fD0 : 0)) != 0) {
             fn_801C8D28(arg0);
             if (fn_803767F0(arg0->f244, (s32)&sp8) != 0) {
                 return (void*)fn_8019F2E8(lbl_8056FFBC->f64, 0x4E26, 0);

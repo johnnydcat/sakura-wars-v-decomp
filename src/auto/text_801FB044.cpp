@@ -4,6 +4,10 @@
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C8CD8 {
+    /* 0x000 */ char s0[0x25]; /* "[AMV] AMWorld Error (_nAreaFlag = 0)" */
+    /* 0x025 */ char s25[0x2B]; /* "[AMV] AMWorld Error (_PHASE_CREATE_OBJECT)" */
+} Str803C8CD8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T_S801FB884_8C: what S801FB884.f8C points to (struct conversion, step 5) */
@@ -56,7 +60,7 @@ struct DelObj801F4 {
 s32 fn_801FC2E4(void *, s32);
 void fn_800179FC(void *, const char *, ...);
 
-extern const char lbl_803C8CD8[];
+extern const Str803C8CD8 lbl_803C8CD8;
 
 /* base class constructed by fn_800177E8 (vtable pointer at 0x10) */
 struct Base800177E8 {
@@ -136,7 +140,7 @@ Lwma801FB044::Lwma801FB044(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         unk4 &= 0xDFFFFFFF;
         return;
     }
-    fn_800179FC(this, lbl_803C8CD8);
+    fn_800179FC(this, lbl_803C8CD8.s0);
     unk4 |= 0x40000000;
 }
 
@@ -202,7 +206,7 @@ void *fn_800B8988(void*,void*);T801FB304_e *fn_800BE474(void*,s32);
 s32 fn_801E6190(s32);void fn_801E7A70(s32);void fn_801FB8AC(Obj80409D10 *);void fn_801FBC30(Obj80409D10 *);void fn_801FBEF8(Obj80409D10 *);
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 
-extern const char lbl_803C8CD8[];extern T_fn_801FBC30_pad *lbl_8043B948[];
+extern const Str803C8CD8 lbl_803C8CD8;extern T_fn_801FBC30_pad *lbl_8043B948[];
 u32 state,flags;u32 a;u32 b;u32 sa;u32 sb;
 void *part, *p; Obj803EC4D8 *obj; void *resource;
 s32 size,i;
@@ -259,7 +263,7 @@ return;
 row=(Holder801F *)arg0;for(i=3;i!=0;i--){s32 j;for(j=0;j<7;j++)row->items[j]->f128|=0x8000;row=(Holder801F *)((Step801F *)row+1);}
 fn_801FBC30(arg0);return;
 error:
-fn_800179FC(arg0,lbl_803C8CD8+0x25);arg0->fA0=-1;
+fn_800179FC(arg0,lbl_803C8CD8.s25);arg0->fA0=-1;
 }
 void fn_801FB768(Obj80409D10 *arg0) {
     M2C_UNK fn_8000FB90(s32);
@@ -523,8 +527,9 @@ M2C_UNK fn_80017884(void *);
 extern u8 lbl_80409DF0[];
 extern T_fn_801FBC30_pad *lbl_8043B948[];
 
-extern const char lbl_803C8CD8[80] = 
-    "[AMV] AMWorld Error (_nAreaFlag = 0)\0"
-    "[AMV] AMWorld Error (_PHASE_CREATE_OBJECT)";
+extern const Str803C8CD8 lbl_803C8CD8 = {
+    "[AMV] AMWorld Error (_nAreaFlag = 0)",
+    "[AMV] AMWorld Error (_PHASE_CREATE_OBJECT)"
+};
 
 } /* extern "C" */

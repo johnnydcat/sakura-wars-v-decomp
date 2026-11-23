@@ -21,7 +21,9 @@ typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
 #define Obj80406F80_f4C_MEMBERS \
-    u8 p0[0x90]; \
+    u8 p0[0x34]; \
+    void *f34; /* the base subobject built by fn_8019A248 */ \
+    u8 p38[0x58]; \
     s32 f90;
 struct Obj80406F80_f4C { Obj80406F80_f4C_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
@@ -116,23 +118,27 @@ void *lbl_80406F80[22] = {
     &fn_800F02DC, 0
 };  /* 0x80406F80 size 0x58 */
 
+typedef struct Str803C45E8 {
+    /* 0x000 */ char s0[0x25]; /* "[SLG][State] Start. Unit:%d State:%s" */
+    /* 0x025 */ char s25[0x23]; /* "[SLG][State] End. Unit:%d State:%s" */
+} Str803C45E8;
 M2C_UNK fn_801BE204(Obj80406F80 *arg0, Obj80406F80_f4C *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
 
-    extern const char lbl_803C45E8[];
+    extern const Str803C45E8 lbl_803C45E8;
     s32 src;
     s32 temp;
 
     fn_800177E8(arg0, (s32)arg1);
     src = (s32)arg1;
     if (arg1 != 0) {
-        src = (s32)arg1 + 0x34;
+        src = (s32)&arg1->f34;
     }
-    fn_8019A248((s32) arg0 + 0x34, src);
+    fn_8019A248((s32) &arg0->f34, src);
     arg0->f10 = lbl_80406F80;
-    arg0->f34 = lbl_80406F80 + 14;
+    arg0->f34 = &lbl_80406F80[14];
     arg0->f0 = 0x42535553;
     arg0->f4C = (void *)arg1;
     arg0->f50 = arg2;
@@ -142,7 +148,7 @@ M2C_UNK fn_801BE204(Obj80406F80 *arg0, Obj80406F80_f4C *arg1, s32 arg2, s32 arg3
     arg0->f5C = 0.0f;
     temp = (s32)lbl_80406F08[arg2];
     if (temp != 0) {
-        fn_8000ECA8(lbl_803C45E8, arg1->f90, temp);
+        fn_8000ECA8(lbl_803C45E8.s0, arg1->f90, temp);
     }
     return (s32) arg0;
 }
@@ -150,12 +156,12 @@ M2C_UNK fn_801BE204(Obj80406F80 *arg0, Obj80406F80_f4C *arg1, s32 arg2, s32 arg3
 M2C_UNK fn_801BE2D0(Obj80406F80 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     
-    extern const char lbl_803C45E8[];
+    extern const Str803C45E8 lbl_803C45E8;
     s32 temp;
 
     temp = (s32)lbl_80406F08[arg0->f50];
     if (temp != 0) {
-        fn_8000ECA8(lbl_803C45E8 + 0x25, arg0->f4C->f90, temp);
+        fn_8000ECA8(lbl_803C45E8.s25, arg0->f4C->f90, temp);
     }
     arg0->f18 |= 0x80000000;
 }
@@ -199,6 +205,7 @@ __declspec(section ".rodata") unsigned char lbl_803C45A8[10] = "AREA MOVE";
 __declspec(section ".rodata") unsigned char lbl_803C45B4[14] = "GENERATE UNIT";
 __declspec(section ".rodata") unsigned char lbl_803C45C8[16] = "COUNTERATTACKED";
 __declspec(section ".rodata") unsigned char lbl_803C45D8[16] = "EXTERN OPERATED";
-const char lbl_803C45E8[72] = 
-    "[SLG][State] Start. Unit:%d State:%s\0"
-    "[SLG][State] End. Unit:%d State:%s";
+const Str803C45E8 lbl_803C45E8 = {
+    "[SLG][State] Start. Unit:%d State:%s",
+    "[SLG][State] End. Unit:%d State:%s"
+};

@@ -24,9 +24,11 @@ typedef struct T_fn_8005268C_pair_f0 T_fn_8005268C_pair_f0;
 #define S800241D8_f30_MEMBERS \
     u32 f0;
 struct S800241D8_f30 { S800241D8_f30_MEMBERS };
+/* T_lbl_805709A0_f24: the camera object of lbl_805709A0 (two vectors at 0xC0 and 0xD0) */
+typedef struct T_lbl_805709A0_f24 { u8 p0[0xC0]; f32 fC0[4]; f32 fD0[4]; } T_lbl_805709A0_f24;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x24]; \
-    s32 f24;
+    T_lbl_805709A0_f24 *f24;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 #define Obj803E6978_f8_MEMBERS \
     u8 p0[0x10]; \
@@ -116,7 +118,7 @@ s32 fn_8000D760(s32);
 
 s32 fn_80381544(f32);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -369,7 +371,7 @@ arg0->f4C[1]=lbl_805714EC[0]/fn_80381560(arg0->f88);
 for(i=2,offset=8;i<arg0->f88;i++,offset+=4){
 values=arg0->f4C;
 previous=(f32*)((u8*)values+offset);
-M2C_FIELD(values,f32*,offset)=values[1]+previous[-1];
+*previous=values[1]+previous[-1];
 }
 typeEnd:
 if(!arg0->f54)goto fail;
@@ -380,7 +382,7 @@ trackData=arg0->f2C;
 trackData=(T_Obj803E6978_2C *)trackData->fA4;
 count=SwapU32_80048E44(trackData->f0);
 for(trackIndex=0,off=0;trackIndex<count;trackIndex++,off+=4){
-p=((T_fn_80051530_deref_off *)(*(void**)((u8*)arg0->f2C->fA4->f4+off)))->f4;
+p=((T_fn_80051530_deref_off *)*(void**)((u8*)arg0->f2C->fA4->f4+off))->f4;
 swapRaw=*p; swapWord=__lwbrx(&swapRaw,0); frameTime=*(f32*)&swapWord;
 if(frameTime<lbl_805714E8[0])goto fail;
 v2=*p; w2=__lwbrx(&v2,0); u2=w2; frameTime=*(f32*)&u2;
@@ -436,7 +438,7 @@ void fn_80051A70(Obj803E6978 *arg0, void *arg1, f32 farg0) {
     f32 fn_80381560(s32);
     s32 fn_8039E1C8(s32);
     M2C_UNK fn_8039E528(f32 *, void *);
-    extern s32 lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     u32 v70[4];
     f32 v60[4];
     f32 v50[4];
@@ -536,7 +538,7 @@ f32 step;
         arg0->fBC = 1;
     }
     if ((s32) ABDA_SWAP32(arg0->f2C->f5C) >= 1) {
-        fn_803A1240(m40, (u8 *) ((T_lbl_805709A0 *)((void *) lbl_805709A0))->f24 + 0xD0, (u8 *) ((T_lbl_805709A0 *)((void *) lbl_805709A0))->f24 + 0xC0);
+        fn_803A1240(m40, lbl_805709A0->f24->fD0, lbl_805709A0->f24->fC0);
         arg0->f68 = lbl_805714E8[0];
         arg0->f6C = lbl_805714EC[0];
         arg0->f70 = lbl_805714E8[0];
@@ -1058,7 +1060,7 @@ u32 j;
 s32 off;
 for(j=0,off=0;j<count;off+=4,j++) {
 T_T_Obj803E6978_2C_38 *table = arg0->f2C->f38;
-f32 *e=((T_fn_800539CC_off *)((u8*)table->f4+off))->f0->f4;
+f32 *e=((T_fn_8005268C_pair_f0 **)table->f4)[j]->f4;
 arg0->fA0+=SwapF32p_8004747C(e);
 }
 {

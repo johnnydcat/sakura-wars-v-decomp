@@ -41,7 +41,7 @@ extern const f32 lbl_8057284C;
 extern void *lbl_803FC858[];
 extern void *lbl_803FC8AC[];
 
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 
@@ -87,7 +87,7 @@ const s32 lbl_803BCA40[];
 
 M2C_UNK fn_801B3040(void *, s32, s32);
 
-s32 fn_8019F2E8(s32, s32, s32);
+s32 fn_8019F2E8(S8019F284 *, s32, s32);
 
 /* T_fn_801156CC_arg0: what arg0 of fn_801156CC points to */
 typedef struct T_fn_801156CC_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_801156CC_arg0;
@@ -95,8 +95,8 @@ void *fn_801156CC(T_fn_801156CC_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
 
     fn_801A3E10();
-    arg0->f10 = ((u8 *)lbl_803FC8AC);
-    arg0->f34 = ((u8 *)lbl_803FC8AC) + 0x38;
+    arg0->f10 = lbl_803FC8AC;
+    arg0->f34 = &lbl_803FC8AC[14];
     arg0->f4CC = 0;
     return arg0;
 }
@@ -138,13 +138,13 @@ void *fn_80115808(Obj803FC858 *arg0) {
     M2C_UNK fn_80192BB8(void *);
 
     f32 v;
-    u8 *p;
+    void **p;
 
     fn_80192BB8(arg0);
-    p = ((u8 *)lbl_803FC858);
+    p = lbl_803FC858;
     v = lbl_80572838;
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34 = &p[14];
     arg0->f74 = v;
     arg0->f7C = 0;
     arg0->f78 = 0;
@@ -209,7 +209,7 @@ else if(result[2]>lbl_80572848 && result[0]<lbl_80572844) row=table.v+3;
 else if(result[0]<lbl_80572840) row=table.v+2;
 else row=table.v+1;
 chosen=row[arg0->f4C->f94-0xFA6];
-created=fn_8019F2E8(lbl_8056FFBC+0x64,chosen,0);
+created=fn_8019F2E8(&lbl_8056FFBC->f64_s,chosen,0);
 if(created) {
 if(chosen>=0xFAE && chosen<=0xFB0) {
 if(lbl_8056FF6C==0) lbl_8056FF68->f24C=1;

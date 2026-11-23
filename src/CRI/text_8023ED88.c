@@ -164,9 +164,27 @@ void gcCiEntryErrFunc(s32 arg0, s32 arg1) {
     lbl_804552C0[0] = arg1;
 }
 
+typedef struct Str803CD380 {
+    /* 0x000 */ u8 s0[0x29]; /* "E0092901:fname is null.(gcCiGetFileSize)" */
+    /* 0x029 */ u8 s29[0x2D]; /* "E0040201:can't open a file.(gcCiGetFileSize)" */
+    /* 0x056 */ u8 s56[0x2E]; /* "E0040202:can't close a file.(gcCiGetFileSize)" */
+    /* 0x084 */ u8 s84[0x22]; /* "E0092908:fname is null.(gcCiOpen)" */
+    /* 0x0A6 */ u8 sA6[0x22]; /* "E0092909:rw is illigal.(gcCiOpen)" */
+    /* 0x0C8 */ u8 sC8[0x2F]; /* "E0092910:not enough handle resource.(gcCiOpen)" */
+    /* 0x0F7 */ u8 sF7[0x21]; /* "E0092911:DVDOpen fail.(gcCiOpen)" */
+    /* 0x118 */ u8 s118[0x18]; /* "E0092912:handl is null." */
+    /* 0x130 */ u8 s130[0x1E]; /* "E0092913:nsct < 0.(gcCiReqRd)" */
+    /* 0x14E */ u8 s14E[0x21]; /* "E0092914:buf is null.(gcCiReqRd)" */
+    /* 0x16F */ u8 s16F[0x1B]; /* "E0092917:DVDCancel failed." */
+    /* 0x18A */ u8 s18A[0x1D]; /* "E0092918:DVDCancel time out." */
+    /* 0x1A7 */ u8 s1A7[0x18]; /* "E0040301:handl is null." */
+    /* 0x1BF */ u8 s1BF[0x18]; /* "E0040302:handl is null." */
+    /* 0x1D7 */ u8 s1D7[0x1A]; /* "E0040303:invalidate size." */
+    /* 0x1F1 */ u8 pad1F1[0x7];
+} Str803CD380;
 s32 gcCiGetFileSize(s32 arg0) {
 
-    extern u8 lbl_803CD380[];
+    extern Str803CD380 lbl_803CD380;
     
     M2C_UNK strcpy(void *, void *);
     s32 strcat(void *, void *);
@@ -183,7 +201,7 @@ s32 gcCiGetFileSize(s32 arg0) {
     s32 size;
 
     if (arg0 == 0) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -200,7 +218,7 @@ s32 gcCiGetFileSize(s32 arg0) {
         }
     }
     if (DVDOpen(buf, &st) == 0) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base + 0x29;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -213,7 +231,7 @@ s32 gcCiGetFileSize(s32 arg0) {
         size = 0x7FFFFFFF;
     }
     if (DVDClose(&st) == 0) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base + 0x56;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -225,7 +243,7 @@ s32 gcCiGetFileSize(s32 arg0) {
 }
 
 void *gcCiOpen(void *arg0, s32 arg1, s32 arg2) {
-extern u8 lbl_803CD380[];
+extern Str803CD380 lbl_803CD380;
 M2C_UNK strcpy(void *, void *);
 s32 strcat(void *, void *);
 u32 strlen(s8 *);
@@ -242,13 +260,13 @@ u8 *msg;
 s32 v,block;
 if(!arg0) {
 cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
-msg=lbl_803CD380+0x84;
+msg=lbl_803CD380.s84;
 if(cb) cb(lbl_804552C0[0],msg,0);
 return 0;
 }
 if(arg2) {
 cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
-msg=lbl_803CD380+0xa6;
+msg=lbl_803CD380.sA6;
 if(cb) cb(lbl_804552C0[0],msg,0);
 return 0;
 }
@@ -259,7 +277,7 @@ if((s8)p->f0==0) {slots=lbl_804552D0; slot=&slots[i]; break;}
 }
 if(!slot) {
 cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
-msg=lbl_803CD380+0xc8;
+msg=lbl_803CD380.sC8;
 if(cb) cb(lbl_804552C0[0],msg,0);
 return 0;
 }
@@ -271,7 +289,7 @@ if(buf[i]=='\\') buf[i]='/';
 }
 if(DVDOpen(buf,&slot->f28)==0) {
 cb=(*(void (**)(s32,u8*,s32))lbl_804552BC);
-msg=lbl_803CD380+0xf7;
+msg=lbl_803CD380.sF7;
 if(cb) cb(lbl_804552C0[0],msg,0);
 memset(slot,0,0x64);
 return 0;
@@ -306,7 +324,7 @@ void gcCiClose(Obj80411EE8 *arg0) {
 
 s32 gcCiSeek(Obj80411EE8 *arg0, s32 arg1, s32 arg2) {
 
-    extern u8 lbl_803CD380[];
+    extern Str803CD380 lbl_803CD380;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
@@ -314,7 +332,7 @@ s32 gcCiSeek(Obj80411EE8 *arg0, s32 arg1, s32 arg2) {
     s32 value;
 
     if (arg0 == NULL) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base + 0x118;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -341,13 +359,13 @@ s32 gcCiSeek(Obj80411EE8 *arg0, s32 arg1, s32 arg2) {
 
 s32 gcCiTell(Obj80411EE8 *arg0) {
 
-    extern u8 lbl_803CD380[];
+    extern Str803CD380 lbl_803CD380;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base + 0x118;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -362,7 +380,7 @@ s32 gcCiTell(Obj80411EE8 *arg0) {
 
 s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
 {
-  extern u8 lbl_803CD380[];
+  extern Str803CD380 lbl_803CD380;
   M2C_UNK DCInvalidateRange(void *, u32);
   s32 DVDReadAsyncPrio(void *, s32, s32, s32, void (*)(void), s32);
   s32 DVDReadPrio(void *, s32, s32, s32, s32);
@@ -386,7 +404,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   if (!arg0)
   {
     cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
-    msg = lbl_803CD380 + 0x118;
+    msg = lbl_803CD380.s118;
     if (cb)
     {
       cb(lbl_804552C0[0], msg, 0);
@@ -396,7 +414,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   if (arg1 < 0)
   {
     cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
-    msg = lbl_803CD380 + 0x130;
+    msg = lbl_803CD380.s130;
     if (cb)
     {
       cb(lbl_804552C0[0], msg, arg0);
@@ -406,7 +424,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   if (!arg2)
   {
     cb = *((void (**)(s32, u8 *, void *)) lbl_804552BC);
-    msg = lbl_803CD380 + 0x14E;
+    msg = lbl_803CD380.s14E;
     if (cb)
     {
       cb(lbl_804552C0[0], msg, arg0);
@@ -496,7 +514,7 @@ void gcCiStopTr(void *object);
 
 static inline s32 CriIdle8023F7E4(s32 s){ s32 r=1; if(s!=0 && s!=10) r=0; return r; }
 void gcCiStopTr(void *object) {
-extern u8 lbl_803CD380[];
+extern Str803CD380 lbl_803CD380;
 u32 OSGetTick(void);
 void DVDGetDriveStatus(void);
 s32 DVDCancel(void *);
@@ -509,7 +527,7 @@ u32 start;
 Obj80411EE8 *arg0=object;
 s32 result;
 if (!arg0) {
-msg=lbl_803CD380+0x118;
+msg=lbl_803CD380.s118;
 cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
 if(cb) cb(lbl_804552C0[0],msg,0);
 } else if(arg0->f2>1) {
@@ -518,7 +536,7 @@ sub=&lbl_804552C4; sub->f8=1;
 result=DVDCancel(&arg0->f28);
 sub->f8=0;
 if(result<0) {
-msg=lbl_803CD380+0x16f;
+msg=lbl_803CD380.s16F;
 cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
 if(cb) cb(lbl_804552C0[0],msg,arg0);
 } else {
@@ -530,7 +548,7 @@ arg0->fC=result; lbl_804552C4.f0=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 elapsed=now>=start ? now-start : wrap+now;
 if((elapsed << __cntlzw(elapsed ^ 2000)) >> 31) {
-msg=lbl_803CD380+0x18a;
+msg=lbl_803CD380.s18A;
 cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
 if(cb) cb(lbl_804552C0[0],msg,arg0);
 break;
@@ -545,13 +563,13 @@ DVDGetCommandBlockStatus(&arg0->f28); DVDGetDriveStatus();
 
 s32 gcCiGetStat(T_fn_8023F994_arg0 *arg0) {
 
-    extern u8 lbl_803CD380[];
+    extern Str803CD380 lbl_803CD380;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base + 0x118;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -564,13 +582,13 @@ s32 gcCiGetStat(T_fn_8023F994_arg0 *arg0) {
 
 s32 gcCiGetSctLen(Obj80411EE8 *arg0) {
 
-    extern u8 lbl_803CD380[];
+    extern Str803CD380 lbl_803CD380;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base + 0x1A7;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -585,21 +603,21 @@ s32 gcCiGetSctLen(Obj80411EE8 *arg0) {
 
 void gcCiSetSctLen(Obj80411EE8 *arg0, s32 arg1) {
 
-extern u8 lbl_803CD380[];
+extern Str803CD380 lbl_803CD380;
 s32 old;
 s32 count, pos;
 void (*cb)(s32,u8 *,s32);
 u8 *base;
 u8 *msg;
 if (!arg0) {
-base=lbl_803CD380; msg=base+0x1BF;
+base=lbl_803CD380.s0; msg=base+0x1BF;
 cb=(void (*)(s32,u8 *,s32))lbl_804552BC[0];
 if(cb) cb(lbl_804552C0[0],msg,0);
 return;
 }
 old=arg0->f10;
 if(old % 32) {
-base=lbl_803CD380; msg=base+0x1D7;
+base=lbl_803CD380.s0; msg=base+0x1D7;
 cb=(void (*)(s32,u8 *,s32))lbl_804552BC[0];
 if(cb) cb(lbl_804552C0[0],msg,0);
 return;
@@ -617,13 +635,13 @@ arg0->f20= arg0->f24 * arg1;
 
 s32 gcCiGetNumTr(Obj80411EE8 *arg0) {
 
-    extern u8 lbl_803CD380[];
+    extern Str803CD380 lbl_803CD380;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD380;
+        base = lbl_803CD380.s0;
         msg = base + 0x118;
         cb = (void (*)(s32, u8 *, s32)) lbl_804552BC[0];
         if (cb != NULL) {
@@ -648,6 +666,22 @@ void gcci_rd_cbfn(void) {
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 /* .rodata of this file (0x803CD380-0x803CD578), in ROM order; after the code so that the functions see only their extern declarations */
-__declspec(section ".rodata") u8 lbl_803CD380[0x1F8] = "E0092901:fname is null.(gcCiGetFileSize)\0E0040201:can't open a file.(gcCiGetFileSize)\0E0040202:can't close a file.(gcCiGetFileSize)\0E0092908:fname is null.(gcCiOpen)\0E0092909:rw is illigal.(gcCiOpen)\0E0092910:not enough handle resource.(gcCiOpen)\0E0092911:DVDOpen fail.(gcCiOpen)\0E0092912:handl is null.\0E0092913:nsct < 0.(gcCiReqRd)\0E0092914:buf is null.(gcCiReqRd)\0E0092917:DVDCancel failed.\0E0092918:DVDCancel time out.\0E0040301:handl is null.\0E0040302:handl is null.\0E0040303:invalidate size.\0\0\0\0\0\0\0";
+__declspec(section ".rodata") Str803CD380 lbl_803CD380 = {
+    "E0092901:fname is null.(gcCiGetFileSize)",
+    "E0040201:can't open a file.(gcCiGetFileSize)",
+    "E0040202:can't close a file.(gcCiGetFileSize)",
+    "E0092908:fname is null.(gcCiOpen)",
+    "E0092909:rw is illigal.(gcCiOpen)",
+    "E0092910:not enough handle resource.(gcCiOpen)",
+    "E0092911:DVDOpen fail.(gcCiOpen)",
+    "E0092912:handl is null.",
+    "E0092913:nsct < 0.(gcCiReqRd)",
+    "E0092914:buf is null.(gcCiReqRd)",
+    "E0092917:DVDCancel failed.",
+    "E0092918:DVDCancel time out.",
+    "E0040301:handl is null.",
+    "E0040302:handl is null.",
+    "E0040303:invalidate size."
+};
 
 __declspec(section ".data") void *lbl_80411EE8[26] = { &gcCiExecServer, &gcCiEntryErrFunc, &gcCiGetFileSize, 0, &gcCiOpen, &gcCiClose, &gcCiSeek, &gcCiTell, &gcCiReqRd, 0, &gcCiStopTr, &gcCiGetStat, &gcCiGetSctLen, &gcCiSetSctLen, &gcCiGetNumTr, 0, &fn_8023FB7C, 0, 0, 0, 0, 0, 0, 0, 0, 0 };

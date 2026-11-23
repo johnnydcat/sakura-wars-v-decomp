@@ -126,17 +126,19 @@ u32 fn_800B0960(S800B0960 *arg0) {
     return result;
 }
 
+/* RelocTbl_800B065C: the relocated table Obj803EC338.f4 points to: a count, then the entries (fn_800B071C) */
+typedef struct RelocTbl_800B065C { u32 count; s32 entries[1]; } RelocTbl_800B065C;
 s32 fn_800B098C(Obj803EC338 *arg0, u32 arg1) {
     u32 fn_800B0960(S800B0960 *arg0);
-    s32 temp_r4;
+    RelocTbl_800B065C *temp_r4;
     s32 var_r31;
     u32 temp_r3;
 
     var_r31 = 0;
     temp_r3 = fn_800B0960((S800B0960 *)arg0);
-    temp_r4 = arg0->f4;
+    temp_r4 = (RelocTbl_800B065C *)arg0->f4_p;
     if ((temp_r4 != 0) && (arg1 < temp_r3)) {
-        var_r31 = M2C_FIELD((temp_r4 + (arg1 * 4)), s32 *, 4);
+        var_r31 = temp_r4->entries[arg1];
     }
     return var_r31;
 }

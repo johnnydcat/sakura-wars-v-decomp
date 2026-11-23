@@ -241,12 +241,19 @@ else {tail->f10=(long)e;tail=e;}
 #pragma cplusplus off
 void fn_80011194(S80011194 *arg0);
 #pragma cplusplus reset
+typedef struct Str803B40A8 {
+    /* 0x000 */ char s0[0x14]; /* "[Gnk]%s Checking..." */
+    /* 0x014 */ char s14[0x31]; /* "[Gnk][Err](Leak)Code:0x%08X, Adr:0x%08X, Size:%d" */
+    /* 0x045 */ char s45[0x31]; /* "[Gnk][War]/Lost/Code:0x%08X, Adr:0x%08X, Size:%d" */
+    /* 0x076 */ char s76[0xC]; /* "[Gnk]...OK." */
+    /* 0x082 */ u8 pad82[0x6];
+} Str803B40A8;
 void fn_80011194(S80011194 *arg0) {
 s32 fn_8037D184(s32,s32);
 s32 fn_8037D194(s32,s32);
 s32 fn_8037D1A4(s32,s32);
 s32 fn_8037D4B4(s32,s32);
-extern const char lbl_803B40A8[];
+extern const Str803B40A8 lbl_803B40A8;
 u32 size;
 T_fn_80011194_node_f8 *entry;
 T_fn_80011194_node_f8 *check;
@@ -256,7 +263,7 @@ s32 found;
 s32 changed;
 if(arg0->f4!=0) {
 for(node=arg0->f0;node;node=node->fC) {
-fn_8000ECA8(lbl_803B40A8,node->f4);
+fn_8000ECA8(lbl_803B40A8.s0,node->f4);
 changed=0;
 for(item=fn_8037D4B4(node->f0,0);item;item=fn_8037D1A4(item,0)) {
 entry=node->f8;
@@ -270,17 +277,17 @@ entry=entry->f10;
 if(!found) {
 changed=1;
 size=fn_8037D184(item,0);
-fn_8000ECA8(lbl_803B40A8+0x14,fn_8037D194(item,0),item,size);
+fn_8000ECA8(lbl_803B40A8.s14,fn_8037D194(item,0),item,size);
 }
 }
 for(check=node->f8;check;check=check->f10) {
 if(check->fC==0) {
 changed=1;
-fn_8000ECA8(lbl_803B40A8+0x45,check->f8,((s32)check->f0),check->f4);
+fn_8000ECA8(lbl_803B40A8.s45,check->f8,((s32)check->f0),check->f4);
 }
 check->fC=0;
 }
-if(!changed)fn_8000ECA8(lbl_803B40A8+0x76);
+if(!changed)fn_8000ECA8(lbl_803B40A8.s76);
 }
 }
 }
@@ -313,8 +320,9 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-const char lbl_803B40A8[136] = 
-    "[Gnk]%s Checking...\0"
-    "[Gnk][Err](Leak)Code:0x%08X, Adr:0x%08X, Size:%d\0"
-    "[Gnk][War]/Lost/Code:0x%08X, Adr:0x%08X, Size:%d\0"
-    "[Gnk]...OK.\0\0\0\0\0\0";
+const Str803B40A8 lbl_803B40A8 = {
+    "[Gnk]%s Checking...",
+    "[Gnk][Err](Leak)Code:0x%08X, Adr:0x%08X, Size:%d",
+    "[Gnk][War]/Lost/Code:0x%08X, Adr:0x%08X, Size:%d",
+    "[Gnk]...OK."
+};

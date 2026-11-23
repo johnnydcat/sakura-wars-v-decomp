@@ -33,7 +33,7 @@ typedef struct S80060A94 { S80060A94_MEMBERS } S80060A94;
 /* Obj803E70D0: first parameter of fn_80060E00 */
 typedef struct Obj803E70D0 {
     s32 f0;
-    union { void *f4; s32 f4_1; };
+    union { void *f4; s32 f4_1; struct S_SavedNode80060E50_node *f4_n; };
     union { struct Obj803E70D0_f8 *f8; s32 f8_1; };
     s32 fC;
     union { u32 f10; s32 f10_1; };
@@ -50,7 +50,7 @@ typedef struct Obj803E70D0 {
 /* Obj803E70D0_f8: pointer type inferred from use (tinf): pointee of Obj803E70D0.f8 */
 #define Obj803E70D0_f8_MEMBERS \
     u32 f0; \
-    void *f4;
+    struct T_SavedNode80060E50_group **f4;
 typedef struct Obj803E70D0_f8 { Obj803E70D0_f8_MEMBERS } Obj803E70D0_f8;
 /* S80060674_p1: pointer type inferred from use (tinf): fn_80060674:arg1 */
 #define S80060674_p1_MEMBERS \
@@ -407,11 +407,11 @@ void *fn_80060E50(Obj803E70D0 *arg0) {
  for(;i<count;offset+=4,i++) {
  sel=self->f0;
  if(sel<0||i==(u32)sel) {
- group=(T_SavedNode80060E50_group *)(*(void**)((u8*)self->f8->f4+offset));
+ group=*(T_SavedNode80060E50_group **)((u8*)self->f8->f4+offset);
  node=(S_SavedNode80060E50_node *)(SavedNode80060E50(self, group, i));
  for(;node!=(void*)(group->f70);node=node->f48) {
  if(node!=self->f4&&TestCollision80060E50((CollisionNode80060E50 *)(self->f4),node,self->fC)&&
- ((self->fAC&2)||fn_80060A8C((u8*)self->f4+0x4C,node->f4C))) {
+ ((self->fAC&2)||fn_80060A8C(self->f4_n->f4C,node->f4C))) {
  if(!(self->fAC&1)) {
  if(!fn_80061D94(self->f4,node,self->fC,(s32)result)) continue;
  result->f84=1;

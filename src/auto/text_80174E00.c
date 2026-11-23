@@ -442,6 +442,14 @@ void fn_80175364(s32 *arg0, u32 arg1) {
     }
 }
 
+typedef struct Str803C1220 {
+    /* 0x000 */ char s0[0x1E]; /* "[SLG][Collision] Initialized." */
+    /* 0x01E */ char s1E[0x1A]; /* "[SLG][Collision] Release." */
+    /* 0x038 */ char s38[0x30]; /* "[SLG][Collision] Load collision model complete." */
+    /* 0x068 */ char s68[0x39]; /* "[Error][SLG][Collision] Fail in loading collision model." */
+    /* 0x0A1 */ char sA1[0x2A]; /* "[SLG][Collision] Release collision model." */
+    /* 0x0CB */ u8 padCB[0x5];
+} Str803C1220;
 void *fn_80175410(Obj80403858 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *);
     M2C_UNK fn_8019A248(s32, s32);
@@ -449,7 +457,7 @@ void *fn_80175410(Obj80403858 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8006343C(s32, M2C_UNK);
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern void *lbl_80403858[];
-    extern const u8 lbl_803C1220[];
+    extern const Str803C1220 lbl_803C1220;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
 
     fn_800177E8(arg0);
@@ -465,18 +473,18 @@ void *fn_80175410(Obj80403858 *arg0, s32 arg1, s32 arg2) {
     arg0->f114 = 0;
     arg0->f120 = 0;
     arg0->f110->fC = arg0;
-    fn_8000ECA8((const char *)lbl_803C1220);
+    fn_8000ECA8(lbl_803C1220.s0);
     return arg0;
 }
 
 void fn_801754C8(Obj80403858 *arg0) {
     void fn_80175938(void);
     M2C_UNK fn_8000ECA8(const char *, ...);
-    extern const u8 lbl_803C1220[];
+    extern const Str803C1220 lbl_803C1220;
 
     fn_80175938();
     (arg0->f110)->fC = 0;
-    fn_8000ECA8((const char *)lbl_803C1220 + 0x1E);
+    fn_8000ECA8(lbl_803C1220.s1E);
     arg0->f18 |= 0x80000000;
 }
 
@@ -489,7 +497,7 @@ s32 fn_80175520(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  void fn_8039E270(void*,s32);
  void fn_80175BA8(S80175A60 *,u32);
  void fn_801757AC(Obj80403858 *);
- extern const u8 lbl_803C1220[];
+ extern const Str803C1220 lbl_803C1220;
  u32 count;
  T_fn_80175520_res *res;
  s32 off2;
@@ -566,10 +574,10 @@ s32 fn_80175520(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  arg0->f120=0;
  fn_80175BA8(arg0,0);
  arg0->f4|=0x20000000;
- fn_8000ECA8((const char*)lbl_803C1220+0x38);
+ fn_8000ECA8(lbl_803C1220.s38);
  return 1;
  fail:
- fn_8000ED4C((const char*)lbl_803C1220+0x68);
+ fn_8000ED4C(lbl_803C1220.s68);
  fn_801757AC((Obj80403858 *)arg0);
  return 0;
 }
@@ -580,7 +588,7 @@ void fn_801757AC(Obj80403858 *arg0) {
     void fn_8006063C(void *, void *);
     void fn_80175C1C(S80175A60 *arg0, u32 arg1);
     void fn_80175CB0(S80175A60 *arg0, s32 arg1, s32 arg2);
-    extern const u8 lbl_803C1220[];
+    extern const Str803C1220 lbl_803C1220;
     T_fn_801757AC_item *item2;
     u32 n;
     u32 i;
@@ -630,7 +638,7 @@ void fn_801757AC(Obj80403858 *arg0) {
         arg0->f114 = NULL;
     }
     arg0->f4 &= ~0x20000000;
-    fn_8000ECA8((const char *) lbl_803C1220 + 0xA1);
+    fn_8000ECA8(lbl_803C1220.sA1);
 }
 
 void fn_80175938(void);
@@ -851,4 +859,10 @@ void * lbl_80403858[26] = { 0x0, 0x0, (void *)fn_80175D04, (void *)fn_803ABC60, 
 void * lbl_804038C0[4] = { 0x0, 0x0, (void *)fn_80174ED8, 0x0 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-const u8 lbl_803C1220[208] = "[SLG][Collision] Initialized.\000[SLG][Collision] Release.\000[SLG][Collision] Load collision model complete.\000[Error][SLG][Collision] Fail in loading collision model.\000[SLG][Collision] Release collision model.";
+const Str803C1220 lbl_803C1220 = {
+    "[SLG][Collision] Initialized.",
+    "[SLG][Collision] Release.",
+    "[SLG][Collision] Load collision model complete.",
+    "[Error][SLG][Collision] Fail in loading collision model.",
+    "[SLG][Collision] Release collision model."
+};

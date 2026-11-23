@@ -1,12 +1,19 @@
 /* Functions from 0x800F0BA0 to 0x800F0E94, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F7E18: vtable lbl_803F7E18 (auto/text_800F0BA0.c) */
 #define Obj803F7E18_MEMBERS \
-    u8 p0[0x4C]; \
+    u8 p0[0x10]; \
+    void *f10; \
+    u8 p14[0x20]; \
+    void *f34; /* the base subobject built by fn_8019A248 */ \
+    u8 p38[0x14]; \
     struct T_fn_800F0CA8_obj *f4C;
 typedef struct Obj803F7E18 { Obj803F7E18_MEMBERS } Obj803F7E18;
+/* T_fn_800F0BA0_arg0: the object of vtable lbl_803F7E78 (what arg0 of fn_800F0BA0 points to) */
+typedef struct T_fn_800F0BA0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x2A8]; s32 f2E0; } T_fn_800F0BA0_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
@@ -40,8 +47,8 @@ s32 fn_800F0554(void);
 void * fn_800F0BE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_800F0CA8(Obj803F7E18 *arg0, s32 arg1);
 void fn_800F0D20(void);
-M2C_UNK fn_800F0D24(void *arg0, s32 arg1);
-s32 fn_800F0D9C(void *arg0, s32 arg1);
+M2C_UNK fn_800F0D24(T_fn_800F0BA0_arg0 *arg0, s32 arg1);
+s32 fn_800F0D9C(Obj803F7E18 *arg0, s32 arg1);
 void fn_800F0E0C(s32 arg0);
 void fn_800F0E14(s32 arg0, s32 arg1);
 void fn_800F0E1C(s32 arg0, s32 arg1);
@@ -109,13 +116,11 @@ void *fn_8001787C(s32);
 
 extern M2C_UNK lbl_8056FF88;
 
-/* T_fn_800F0BA0_arg0: what arg0 of fn_800F0BA0 points to */
-typedef struct T_fn_800F0BA0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_800F0BA0_arg0;
 void *fn_800F0BA0(T_fn_800F0BA0_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
     arg0->f10 = lbl_803F7E78;
-    arg0->f34 = ((u8 *)lbl_803F7E78) + 0x38;
+    arg0->f34 = &lbl_803F7E78[14];
     return arg0;
 }
 
@@ -134,12 +139,12 @@ void *fn_800F0BE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-void * fn_800F0C64(void *arg0);
-void *fn_800F0C64(void *arg0) {
+void * fn_800F0C64(Obj803F7E18 *arg0);
+void *fn_800F0C64(Obj803F7E18 *arg0) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = lbl_803F7E18;
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F7E18) + 0x38;
+    arg0->f10 = lbl_803F7E18;
+    arg0->f34 = &lbl_803F7E18[14];
     return arg0;
 }
 
@@ -183,15 +188,15 @@ void fn_800F0D20(void) {
 
 }
 
-M2C_UNK fn_800F0D24(void *arg0, s32 arg1) {
+M2C_UNK fn_800F0D24(T_fn_800F0BA0_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -201,7 +206,7 @@ M2C_UNK fn_800F0D24(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-s32 fn_800F0D9C(void *arg0, s32 arg1) {
+s32 fn_800F0D9C(Obj803F7E18 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -209,7 +214,7 @@ s32 fn_800F0D9C(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *) arg0 + 0x34, 0);
+                fn_8019A2F0(&arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -222,17 +227,17 @@ s32 fn_800F0D9C(void *arg0, s32 arg1) {
 
 void fn_800F0E0C(s32 arg0) {
     M2C_UNK fn_800F0D24();
-    fn_800F0D24(arg0 - 0x34);
+    fn_800F0D24((T_fn_800F0BA0_arg0 *)(arg0 - offsetof(T_fn_800F0BA0_arg0, f34)));
 }
 
 void fn_800F0E14(s32 arg0, s32 arg1) {
-    s32 fn_800F0D9C(void *, s32);
-    fn_800F0D9C((char *) arg0 - 0x34, arg1);
+    s32 fn_800F0D9C(Obj803F7E18 *, s32);
+    fn_800F0D9C((Obj803F7E18 *)((char *) arg0 - offsetof(Obj803F7E18, f34)), arg1);
 }
 
 void fn_800F0E1C(s32 arg0, s32 arg1) {
     void fn_800F0CA8(Obj803F7E18 *, s32);
-    fn_800F0CA8((Obj803F7E18 *)((char *) arg0 - 0x34), arg1);
+    fn_800F0CA8((Obj803F7E18 *)((char *) arg0 - offsetof(Obj803F7E18, f34)), arg1);
 }
 
 void fn_800F0E24(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

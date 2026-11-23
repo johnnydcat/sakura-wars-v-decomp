@@ -1,5 +1,6 @@
 /* Functions from 0x8019AFF0 to 0x8019B438, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_8019AFF0: first parameter of fn_80197728 */
@@ -51,7 +52,7 @@ void fn_8019A3D0(void *arg0, s32 arg1);
 
 extern void fn_800074F8();
 M2C_UNK fn_8019B2C4(void *arg0, s32 arg1);
-M2C_UNK fn_8019B3C0(s32 arg0, s32 arg1);
+M2C_UNK fn_8019B3C0(Obj80405E90 *arg0, s32 arg1);
 void fn_8019B428(s32 arg0, s32 arg1);
 void fn_8019B430(s32 arg0, s32 arg1);
 extern void fn_803ABC64();
@@ -79,7 +80,7 @@ void *fn_8019AFF0(Obj80405E90 *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FF7C;
 
     fn_800177E8(arg0, arg1);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32) &arg0->f34, arg2);
     arg0->f10 = lbl_80405E90;
     arg0->f34 = &lbl_80405E90[14];
     lbl_8056FF78 = 0;
@@ -224,29 +225,28 @@ void fn_8019B310(void) {
     }
 }
 
-M2C_UNK fn_8019B3C0(s32 arg0, s32 arg1) {
+M2C_UNK fn_8019B3C0(Obj80405E90 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        fn_8019A2F0(&arg0->f34, 0);
+        fn_80017824(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            fn_80017884(arg0);
         }
     }
-    return arg0;
+    return (M2C_UNK)arg0;
 }
 
 void fn_8019B428(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019B3C0(s32, s32);
-    fn_8019B3C0(arg0 - 0x34, arg1);
+    fn_8019B3C0((Obj80405E90 *)(arg0 - offsetof(Obj80405E90, f34)), arg1);
 }
 
 void fn_8019B430(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019B2C4(void *, s32);
-    fn_8019B2C4((void *) (arg0 - 0x34), arg1);
+    fn_8019B2C4((void *) (arg0 - offsetof(Obj80405E90, f34)), arg1);
 }
 
 s32 lbl_8056FF78 = 0;

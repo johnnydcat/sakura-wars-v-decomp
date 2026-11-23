@@ -8,6 +8,11 @@
 #include "cpp/Obj80406E20.hpp"
 #include "cls/Obj80407188.h"
 
+typedef struct Str803C2EF8 {
+    /* 0x000 */ char s0[0x27]; /* "[Error][SLG][Unit] Fail in AreaMove()." */
+    /* 0x027 */ char s27[0xD]; /* "def+SLG/UNIT" */
+    /* 0x034 */ u8 pad34[0x4];
+} Str803C2EF8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S801A60F4: first parameter of fn_801A60F4 */
@@ -82,7 +87,13 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     void *f20; \
     u8 p24[0x20]; \
     u32 f44; \
-    void *f48;
+    void *f48; \
+    u8 p4C[0x76C]; \
+    Pair8 f7B8[7][9]; /* per category: a 3x3 table */
+typedef struct Pair8 {
+    u32 unk0;
+    u32 unk4;
+} Pair8;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 #define T_lbl_8056FFBC_f64_MEMBERS \
     u8 p0[0x38]; \
@@ -161,10 +172,6 @@ M2C_UNK fn_80362BB0(void *);
 
 typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
-typedef struct Pair8 {
-    u32 unk0;
-    u32 unk4;
-} Pair8;
 
 M2C_UNK fn_803ABC60();
 
@@ -200,7 +207,6 @@ void fn_8035F18C(s32);
 
 extern s32 lbl_805709A0;
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 static inline s32 Actor_v39(Obj80406E20V *p) { return p->m801A8D50(); } 
 
@@ -216,7 +222,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1);
 
 void fn_8019A3D0(void *arg0, s32 arg1);
 
-M2C_UNK fn_8000ED4C(char *, ...);
+M2C_UNK fn_8000ED4C(const char *, ...);
 s32 fn_80142D94(void *, void *, void *, void *, s32, s32, f32);
 M2C_UNK fn_8016A040(void *, void *, void *);
 s32 fn_801CC868(s32, s32);
@@ -329,7 +335,7 @@ s32 fn_801A62EC(S801A62EC *arg0, void *__restrict arg1) {
     T_fn_801A62EC_arg1 *self = (T_fn_801A62EC_arg1 *)arg1;
     extern T_lbl_8056FF88 *lbl_8056FF88;
     
-    extern const char lbl_803C2EF8[];
+    extern const Str803C2EF8 lbl_803C2EF8;
     f32 pos[4];
     void *model;
     S8016A040 *entry;
@@ -375,7 +381,7 @@ s32 fn_801A62EC(S801A62EC *arg0, void *__restrict arg1) {
     if (fn_80142D94(obj, pos, (u8 *) model + 0x294, pos, 0,
                     fn_801CC868(flag != 0, arg0->f94),
                     1.10000002f) == 0) {
-        fn_8000ED4C((char *) lbl_803C2EF8);
+        fn_8000ED4C(lbl_803C2EF8.s0);
         return 0;
     }
     arg0->f474 = pos[0];
@@ -441,7 +447,7 @@ for(j=1;j<7;j++) if(j!=obj->f94) value+=fn_80169A2C(((s32)lbl_8056FFBC->f50),obj
 value/=5;
 } else value=fn_80169A2C(((s32)lbl_8056FFBC->f50),obj->f94,category);
 if(value<=1) col=0; else if(value<=3) col=1; else col=2;
-return (s32)&((Pair8 (*)[9])((u8*)lbl_8056FFBC->f50+0x7B8))[arg1][row*3+col];
+return (s32)&lbl_8056FFBC->f50->f7B8[arg1][row*3+col];
 }
 }
 }
@@ -456,14 +462,14 @@ s32 fn_801A672C(volatile S801A672C *arg0) {
     void *fn_801CC8E8(void *, void *, const char *, s32);
     void fn_801CCE20(void *, s32, s32);
     s32 fn_801CD344(Arg801CD344, s32);
-    extern const char lbl_803C2EF8[];
+    extern const Str803C2EF8 lbl_803C2EF8;
     s32 temp_r31;
     Obj80407188 *var_r3;
     if (arg0->fB4 & 8) return 1;
     arg0->fB4 = arg0->fB4 | 8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r31 = fn_801CD344((Arg801CD344)arg0->f21C, 8);
     var_r3 = (Obj80407188 *)(fn_8001787C(0x58));
-    if (var_r3 != NULL) var_r3 = (Obj80407188 *)(fn_801CC8E8(var_r3, ((S801A672C *)arg0), lbl_803C2EF8 + 0x27, temp_r31));
+    if (var_r3 != NULL) var_r3 = (Obj80407188 *)(fn_801CC8E8(var_r3, ((S801A672C *)arg0), lbl_803C2EF8.s27, temp_r31));
     arg0->f4BC = var_r3;
     if (var_r3 == NULL) return 0;
     fn_801CCE20(arg0->f4BC, fn_800116AC(), 0);
@@ -521,7 +527,7 @@ void *fn_801A6888(Obj80406490 *arg0, s32 arg1, s32 arg2) {
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32) &arg0->f34, arg2);
     arg0->f10 = lbl_80406490;
-    arg0->f34.f0 = lbl_80406490 + 14;
+    arg0->f34.f0 = &lbl_80406490[14];
     arg0->f48 = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
@@ -647,9 +653,10 @@ void fn_801A6B88(Obj80406490 *arg0) {
     }
 }
 
-extern const char lbl_803C2EF8[56] = 
-    "[Error][SLG][Unit] Fail in AreaMove().\0"
-    "def+SLG/UNIT\0\0\0\0";
+extern const Str803C2EF8 lbl_803C2EF8 = {
+    "[Error][SLG][Unit] Fail in AreaMove().",
+    "def+SLG/UNIT"
+};
 
 s8 lbl_8056FFD8 = 0;
 s32 lbl_8056FFE0[2] = {0};

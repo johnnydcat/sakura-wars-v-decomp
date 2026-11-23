@@ -45,8 +45,14 @@ struct T_fn_80063C2C_arg1 { T_fn_80063C2C_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
+typedef struct Str803B7D60 {
+    /* 0x000 */ char s0[0x1]; /* "" */
+    /* 0x001 */ char s1[0xB]; /* "----------" */
+    /* 0x00C */ char sC[0x2]; /* ">" */
+    /* 0x00E */ u8 padE[0x2];
+} Str803B7D60;
 extern "C" {
-extern char lbl_803B7D60[];
+extern Str803B7D60 lbl_803B7D60;
 extern void fn_803ABC60();
 extern void fn_803ABC64();
 extern void fn_803ABC6C();
@@ -142,7 +148,7 @@ void *fn_800636FC(Obj803E70F0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80063CA8(void *, s32, s32, s32, char *);
     void fn_80063A78(struct Obj803E71D0V *);
 
-    fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D60);
+    fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D60.s0);
     arg0->f10 = lbl_803E70F0;
     arg0->f0 = 0x4E4D4447;
     arg0->fF0 = 0;
@@ -169,13 +175,15 @@ void fn_80063770(Obj803E70F0 *arg0) {
     }
     fn_800643CC(arg0);
     if (!(arg0->f4 & 0x20000000)) {
-        ((volatile Obj803E70F0 *)arg0)->f4 |= 0x20000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        volatile Obj803E70F0 *flags = arg0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        flags->f4 |= 0x20000000;
         return;
     }
     temp_r31 = arg0->f38->f8;
     if (temp_r31 != NULL) {
         fn_80063A94(temp_r31, temp_r31->fF0);
-        if ((((volatile Obj803E70F0 *)arg0)->f38)->f48 != 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        volatile Obj803E70F0 *self = arg0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        if (self->f38->f48 != 0) {
             temp_r3 = arg0->f38;
             if (((s32)temp_r3->f28) != 0
                 && !(temp_r3->f0->f18 & 0x8000)) {
@@ -223,11 +231,11 @@ void fn_80063884(Obj803E71D0 *arg0) {
   o->f1C += o->fC;
   if (((s32)arg0->fE4) != 0 && arg0->f38->f8 == arg0) {
    fn_800642FC(arg0);
-   fn_80063FF4(arg0, lbl_803B7D60 + 1);
+   fn_80063FF4(arg0, lbl_803B7D60.s1);
    o = arg0->f38;
    o->f1C += o->fC;
    o = arg0->f38;
-   fn_8039F0F0((f32)o->f18, (f32)(o->f1C + o->fC * arg0->fF0), lbl_803B7D60 + 0xC);
+   fn_8039F0F0((f32)o->f18, (f32)(o->f1C + o->fC * arg0->fF0), lbl_803B7D60.sC);
    o = arg0->f38;
    o->f18 += o->fC * 2;
   }
@@ -374,7 +382,10 @@ void *lbl_803E70F0[20] = {
 };
 
 /* .rodata 0x803B7D60-0x803B7D70 */
-__declspec(section ".rodata") char lbl_803B7D60[0x10] =
-    "\0----------\0>";
+__declspec(section ".rodata") Str803B7D60 lbl_803B7D60 = {
+    "",
+    "----------",
+    ">"
+};
 
 } /* extern "C" */

@@ -32,7 +32,7 @@ typedef struct T_fn_801B8264_result T_fn_801B8264_result;
 typedef struct T_fn_801B9A90_node T_fn_801B9A90_node;
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x50];
-    struct S8019F284 *f50;
+    struct T_Stage_801B7410 *f50; /* the stage data */
     u8 p54[0x10];
     u8 f64[0x4];
     void *f68;
@@ -129,6 +129,13 @@ typedef struct T_Area17C {
     f32 fD0[3][4];
     u8 p100[0x7C];
 } T_Area17C;
+/* T_Stage_801B7410: the stage data (lbl_8056FFBC->f50): the area records at f20, 0x24-byte rows at 0xC8 (fn_80169A2C picks one) */
+typedef struct T_Stage_801B7410 {
+    u8 p0[0x20];
+    T_Area17C *f20;
+    u8 p24[0xA4];
+    u8 fC8[1][0x24];
+} T_Stage_801B7410;
 typedef struct T_fn_801B7410_item {
     u8 p0[0x54];
     void *f54;
@@ -797,6 +804,7 @@ void fn_801B8538(Obj803FBC00 *arg0) {
     void *posQ;
     V_fn_801B7C8C_arg0 *p;
     S8019F284 *x29;
+    T_Stage_801B7410 *sd;
     f32 (*corner)[4];
     Obj803FBC00 *self;
     Obj80406808 *q;
@@ -818,14 +826,14 @@ void fn_801B8538(Obj803FBC00 *arg0) {
     struct V4 offset;
     struct V4 sep;
     struct V4 result0, neg; V4Bits litA; struct V4 result1; V4Bits litB; struct V4 result2, result3, result4, result5, result6, result7, result8;
-    S8019F284 *stage;
+    T_Stage_801B7410 *stage;
     T_Area17C *entry;
 
     T_lbl_8056FFBC *manager;
     S8019F284_rec *other; S8019F284_rec *cur3; S8019F284_rec *cur2; S8019F284_rec *cur;
      Obj803FBC00_f398 *t398; struct { S8019F284 *p; } t8c, t8d;
     
-     S8019F284 *stage2; T_lbl_8056FFBC *mgr3;
+     T_Stage_801B7410 *stage2; T_lbl_8056FFBC *mgr3;
     void *src;
     u32 flags, mask, flags2, mask2;
     s32 state;
@@ -1027,9 +1035,8 @@ blockB:
     p = fn_8019F630(arg0->f8C, 0);
     if ((s32) p != 0) {
         p = fn_8019F630(self->f8C, 0);
-        x29 = lbl_8056FFBC->f50;
-        self->f8C->f2F58 =
-            (u8 *) x29 + fn_80169A2C((s32) x29, self->f94, p->f94) * 0x24 + 0xC8;
+        sd = lbl_8056FFBC->f50;
+        self->f8C->f2F58 = sd->fC8[fn_80169A2C((s32) sd, self->f94, p->f94)];
     }
     p = fn_8019F630(self->f8C, 0);
     if ((s32) p == 0) {
@@ -1103,10 +1110,10 @@ blockB:
         pos.x=sum.x; pos.y=sum.y; pos.z=sum.z; pos.w=sum.w;
         manager=lbl_8056FFBC;
         stage=manager->f50;
-        entry=stage ? &((T_Area17C*)stage->f20)[lbl_8056FF68->f8] : NULL;
+        entry=stage ? &stage->f20[lbl_8056FF68->f8] : NULL;
         f30=entry->f4[2].f20;
         stage2=manager->f50;
-        f31 = fn_80377790(&pos, (stage2 ? &((T_Area17C*)stage2->f20)[lbl_8056FF68->f8] : (T_Area17C *)0)->f70, (f32 *) &closest);
+        f31 = fn_80377790(&pos, (stage2 ? &stage2->f20[lbl_8056FF68->f8] : (T_Area17C *)0)->f70, (f32 *) &closest);
         closest.x = closest.x - pos.x;
         closest.y = closest.y - pos.y;
         closest.z = closest.z - pos.z;
@@ -1453,7 +1460,7 @@ void *fn_801B99F0(Obj80406B90 *arg0, s32 arg1) {
     arg0->fC = 0;
     fn_8019A248((s32)&arg0->f14, arg1);
     arg0->f10 = lbl_80406B90;
-    arg0->f14 = lbl_80406B90 + 3;
+    arg0->f14 = &lbl_80406B90[3];
     arg0->f0 = 0x524D5553;
     lbl_80570008 = (s32) arg0;
     fn_8037EEDC(&arg0->f28, 0, 0x20);
@@ -1475,7 +1482,7 @@ void *fn_801B9A90(Obj80406B90 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         node = ((void *)arg0->f44);
         arg0->f10 = lbl_80406B90;
-        arg0->f14 = lbl_80406B90 + 3;
+        arg0->f14 = &lbl_80406B90[3];
         while (node != NULL) {
             next = node->f1C;
             fn_8000D810(node);

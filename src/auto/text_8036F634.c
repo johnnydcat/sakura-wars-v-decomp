@@ -10,10 +10,12 @@ typedef struct S8036F7A4 {
     s32 f14C;
 } S8036F7A4;
 /* S8036FA90: first parameter of fn_8036FA90 */
+/* S8036FA90_fC: the draw context of a draw-list node (its view block at 0x30) */
+typedef struct S8036FA90_fC { u8 p0[0x30]; u8 f30[0x2C]; } S8036FA90_fC;
 #define S8036FA90_MEMBERS \
     u8 p0[0x8]; \
     void * *f8; \
-    s32 fC;
+    S8036FA90_fC *fC;
 typedef struct S8036FA90 { S8036FA90_MEMBERS } S8036FA90;
 
 ;
@@ -127,33 +129,33 @@ f32 fn_8036F7A4(S8036F7A4 *arg0) {
     return ret;
 }
 
-void fn_8036F7C0(s32 arg0) {
+void fn_8036F7C0(Obj80438A40 *arg0) {
     M2C_UNK fn_80390094(s32);
-    fn_80390094(arg0 + 0x40);
+    fn_80390094((s32)&arg0->f40);
 }
 
-void fn_8036F7C8(s32 arg0, s32 arg1) {
+void fn_8036F7C8(s32 arg0, Obj80438A40 *arg1) {
     M2C_UNK fn_803900B8(s32, s32);
     M2C_UNK fn_803900E0(s32, s32);
 
-    fn_803900B8(arg0, arg1 + 0x40);
-    fn_803900E0(arg0, arg1 + 0x40);
+    fn_803900B8(arg0, (s32)&arg1->f40);
+    fn_803900E0(arg0, (s32)&arg1->f40);
 }
 
-void fn_8036F810(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
+void fn_8036F810(s32 arg0, Obj80438A40 *arg1, Obj80438A40 *arg2, f32 farg0) {
     M2C_UNK fn_803900B8(s32, s32);
     M2C_UNK fn_80390154(s32, s32, s32, f32);
 
-    fn_803900B8(arg0, arg1 + 0x40);
-    fn_80390154(arg0, arg1 + 0x40, arg2 + 0x3C, farg0);
+    fn_803900B8(arg0, (s32)&arg1->f40);
+    fn_80390154(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, farg0);
 }
 
-void fn_8036F878(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2) {
+void fn_8036F878(s32 arg0, Obj80438A40 *arg1, Obj80438A40 *arg2, Obj80438A40 *arg3, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_803900B8(s32, s32);
     M2C_UNK fn_80390234(s32, s32, s32, s32, f32, f32, f32);
 
-    fn_803900B8(arg0, arg1 + 0x40);
-    fn_80390234(arg0, arg1 + 0x40, arg2 + 0x3C, arg3 + 0x3C, farg0, farg1, farg2);
+    fn_803900B8(arg0, (s32)&arg1->f40);
+    fn_80390234(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, (s32)&arg3->f3C, farg0, farg1, farg2);
 }
 
 s32 fn_8036F910(s32 arg0, s32 arg1) {
@@ -161,42 +163,42 @@ s32 fn_8036F910(s32 arg0, s32 arg1) {
     return fn_803907A8(arg0, arg1);
 }
 
-s32 fn_8036F914(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+s32 fn_8036F914(s32 arg0, Obj80438A40 *arg1, s32 arg2, s32 arg3) {
     s32 fn_803908F0(s32, void *, s32, s32);
-    return fn_803908F0(arg0, (char *) arg1 + 0x40, arg2, arg3);
+    return fn_803908F0(arg0, &arg1->f40, arg2, arg3);
 }
 
-void fn_8036F91C(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
+void fn_8036F91C(s32 arg0, Obj80438A40 *arg1, Obj80438A40 *arg2, f32 farg0) {
     M2C_UNK fn_8039040C(s32, s32);
     M2C_UNK fn_80390434(s32, s32, s32, f32);
 
-    fn_8039040C(arg0, arg1 + 0x40);
-    fn_80390434(arg0, arg1 + 0x40, arg2 + 0x3C, farg0);
+    fn_8039040C(arg0, (s32)&arg1->f40);
+    fn_80390434(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, farg0);
 }
 
-void fn_8036F984(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2) {
+void fn_8036F984(s32 arg0, Obj80438A40 *arg1, Obj80438A40 *arg2, Obj80438A40 *arg3, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_8039040C(s32, s32);
     M2C_UNK fn_803904C0(s32, s32, s32, s32, f32, f32, f32);
 
-    fn_8039040C(arg0, arg1 + 0x40);
-    fn_803904C0(arg0, arg1 + 0x40, arg2 + 0x3C, arg3 + 0x3C, farg0, farg1, farg2);
+    fn_8039040C(arg0, (s32)&arg1->f40);
+    fn_803904C0(arg0, (s32)&arg1->f40, (s32)&arg2->f3C, (s32)&arg3->f3C, farg0, farg1, farg2);
 }
 
-void fn_8036FA1C(s32 arg0, s32 arg1, s32 arg2) {
+void fn_8036FA1C(s32 arg0, Obj80438A40 *arg1, s32 arg2) {
     M2C_UNK fn_803900B8(s32, s32);
     M2C_UNK fn_80390640(s32, s32, s32);
-    fn_803900B8(arg0, arg1 + 0x40);
-    fn_80390640(arg0, arg1 + 0x40, arg2);
+    fn_803900B8(arg0, (s32)&arg1->f40);
+    fn_80390640(arg0, (s32)&arg1->f40, arg2);
 }
 
-void fn_8036FA74(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 weight, f32 blend) {
+void fn_8036FA74(void *arg0, Obj80438A40 *arg1, void *arg2, Obj80438A40 *arg3, f32 weight, f32 blend) {
     M2C_UNK fn_803906C0(void *, s32, void *, s32);
-    fn_803906C0(arg0, arg1 + 0x40, arg2, arg3 + 0x3C);
+    fn_803906C0(arg0, (s32)&arg1->f40, arg2, (s32)&arg3->f3C);
 }
 
-void fn_8036FA80(s32 arg0, s32 arg1, s32 arg2, f32 weight) {
+void fn_8036FA80(s32 arg0, s32 arg1, Obj80438A40 *arg2, f32 weight) {
     M2C_UNK fn_8039099C(s32, s32, s32);
-    fn_8039099C(arg0, arg2 + 0x3C, arg1);
+    fn_8039099C(arg0, (s32)&arg2->f3C, arg1);
 }
 
 s32 fn_8036FA90(S8036FA90 *arg0, s32 arg1) {
@@ -210,7 +212,7 @@ s32 fn_8036FA90(S8036FA90 *arg0, s32 arg1) {
     if (temp_r31->f4C != 0) {
         fn_80373B24(temp_r31->f4C, 1);
     }
-    fn_8039290C(temp_r31, arg0->fC + 0x30);
+    fn_8039290C(temp_r31, (s32)arg0->fC->f30);
     return 1;
 }
 

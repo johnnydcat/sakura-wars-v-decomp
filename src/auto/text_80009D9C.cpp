@@ -18,7 +18,7 @@ typedef struct T_fn_8000B3AC_arg0 T_fn_8000B3AC_arg0;
 typedef struct T_fn_8000B440_arg0 T_fn_8000B440_arg0;
 #define T_fn_8000A034_obj_MEMBERS \
     u8 p0[0x48]; \
-    u64 f48; \
+    union { u64 f48; struct { u32 f48_hi; s32 f4C; }; }; \
     u8 p50[0x4]; \
     s32 f54;
 struct T_fn_8000A034_obj { T_fn_8000A034_obj_MEMBERS };
@@ -64,7 +64,7 @@ struct T_fn_8000B1DC_arg0 { T_fn_8000B1DC_arg0_MEMBERS };
 #define T_fn_8000B214_arg0_MEMBERS \
     u8 p0[0x64]; \
     s32 f64; \
-    u8 *f68;
+    union { u8 *f68; s32 *f68_h; struct DelObj4 **f68_o; }; /* the effect handles */
 struct T_fn_8000B214_arg0 { T_fn_8000B214_arg0_MEMBERS };
 #define T_fn_8000B3AC_arg0_MEMBERS \
     u8 p0[0x64]; \
@@ -75,11 +75,6 @@ struct T_fn_8000B3AC_arg0 { T_fn_8000B3AC_arg0_MEMBERS };
     s32 f78;
 struct T_fn_8000B440_arg0 { T_fn_8000B440_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8000A034_obj_2 T_fn_8000A034_obj_2;
-#define T_fn_8000A034_obj_2_MEMBERS \
-    u8 p0[0x4C]; \
-    s32 f4C;
-struct T_fn_8000A034_obj_2 { T_fn_8000A034_obj_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -343,7 +338,7 @@ void fn_8000A034(Obj803DCA40 *arg0) {
         }
         fn_800174CC();
         obj = (T_fn_8000A034_obj *)lbl_8043B948[1];
-        if ((((T_fn_8000A034_obj_2 *)obj)->f4C & 0x400000) && (obj->f54 & 0x400)) {
+        if ((obj->f4C & 0x400000) && (obj->f54 & 0x400)) {
             arg0->f40 = 1;
             arg0->f38 = 0x78;
             if (fn_8000F1B8() != 0) {
@@ -457,7 +452,7 @@ void *lbl_803DCBC0[14] = {
 
 /* unit-local structs (m2 fork A) */
 #define N_fn_8000A500_temp_r3_MEMBERS \
-    u8 p0[0x34]; \
+    Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
     s32 f3C;
@@ -470,11 +465,11 @@ void *fn_8000A500(s32 arg0) {
     temp_r3 = (N_fn_8000A500_temp_r3 *)fn_8001787C(0x40);
     if (temp_r3 != NULL) {
         fn_800177E8(temp_r3, arg0);
-        ((Obj803DFE00 *)temp_r3)->f10 = (u8 *)lbl_803DCBC0;
+        temp_r3->f10 = (u8 *)lbl_803DCBC0;
         temp_r3->f34 = 0;
         temp_r3->f3C = 0;
         temp_r3->f38 = 0;
-        ((Obj803DFE00 *)temp_r3)->f4 |= 0x20000000;
+        temp_r3->f4 |= 0x20000000;
     }
     return temp_r3;
 }
@@ -640,6 +635,8 @@ static inline u32 LoaderBusy_8000A8E4(void *loader) {
 }
 struct LoaderVt_8000A8E4 { u8 pad[0xC]; virtual void Delete(s32); };
 #pragma push
+/* the global lbl_8043B210 (0x60 bytes): f0 a count, f44 a scale */
+typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; u8 p48[0x18]; } T_lbl_8043B210;
 void fn_8000A8E4(Obj803DCDA0 *arg0) {
     void *fn_8000D760(s32);
     void *fn_8037A0D0(void *, s32, s32, s32);
@@ -660,7 +657,7 @@ void fn_8000A8E4(Obj803DCDA0 *arg0) {
     void fn_8001A7F8(void *, f32);
     void fn_8000ED4C(const char *, ...);
     void fn_8001FEC0(void *, void *, s32, s32);
-    extern u8 lbl_8043B210[];
+    extern T_lbl_8043B210 lbl_8043B210;
     LoaderVt_8000A8E4 *p;
     u32 n;
     u32 a, b;
@@ -753,7 +750,7 @@ void fn_8000A8E4(Obj803DCDA0 *arg0) {
             u32 i;
             for (i = 0, n = 0; i < fn_8001ED38(arg0->f64); n += 4, i++) {
                 p = (LoaderVt_8000A8E4 *)arg0->f68[i];
-                if (p) fn_8001A7F8(p, (f32)*(u32 *)lbl_8043B210 * *(f32 *)(lbl_8043B210 + 0x44));
+                if (p) fn_8001A7F8(p, (f32)lbl_8043B210.f0 * lbl_8043B210.f44);
             }
         }
         fn_8000FC40();
@@ -873,10 +870,10 @@ if(obj) { delete obj; arg0->f4C=0; }
 if(arg0->f68) {
 i=0;
 while(i<fn_8001ED38(arg0->f64)) {
-entry=((DelObj4 **)arg0->f68)[i];
+entry=(DelObj4 *)arg0->f68[i];
 if(entry) {
 delete entry;
-((void **)arg0->f68)[i]=0;
+arg0->f68[i]=0;
 }
 i++;
 }
@@ -924,9 +921,9 @@ s32 fn_8000B214(T_fn_8000B214_arg0 *arg0, u32 arg1) {
         if (temp_r3 != 0) {
             temp_r3 = fn_8001A024(1.0f);
         }
-        ((s32 *)arg0->f68)[arg1] = temp_r3;
-        fn_8001AC78(((s32 *)arg0->f68)[arg1], arg0->f64, arg1, 0, 0, 0);
-        return ((s32 *)arg0->f68)[arg1];
+        arg0->f68_h[arg1] = temp_r3;
+        fn_8001AC78(arg0->f68_h[arg1], arg0->f64, arg1, 0, 0, 0);
+        return arg0->f68_h[arg1];
     }
     return 0;
 }

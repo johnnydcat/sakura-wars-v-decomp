@@ -253,14 +253,14 @@ s32 fn_800F7FB4(Obj80406808 *arg0, Obj80406808 *arg1) {
     f32 vec[4];
     UnkVec4_1045 copy;
     UnkVec4_1045 delta;
-    void *p;
+    Obj80406808 *p;
     s32 n;
     s32 state;
     s32 offset;
     f32 deg;
 
-    if (arg0 == NULL || (p = (void *)arg0->f46C) == NULL || arg1 == NULL) return 0;
-    fn_803A1240(&delta, &arg1->fBC, (u8 *) p + 0xBC);
+    if (arg0 == NULL || (p = arg0->f46C_p) == NULL || arg1 == NULL) return 0;
+    fn_803A1240(&delta, &arg1->fBC, &p->fBC);
     *(UnkVec4_1045Words *)&copy = *(UnkVec4_1045Words *)&delta;
     vec[0] = copy.x;
     vec[1] = copy.y;
@@ -628,7 +628,7 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
     Obj803EC3F8_entry *entry;
     Obj80406808 *obj;
     void *cam;
-    void *owner;
+    Obj80406808 *owner;
     s32 value;
     S801CBC9C *p;
 
@@ -679,10 +679,10 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
         fn_801CBC9C((void *)arg0->f4C->f46C, cam);
         fn_801C8D28((void *)arg0->f4C->f46C);
         obj = arg0->f4C;
-        owner = (void *)obj->f46C;
+        owner = obj->f46C_p;
         if (owner != NULL) {
             fn_801C8D28(owner);
-            p = (S801CBC9C *)((u8 *) owner + 0x150);
+            p = (S801CBC9C *)&owner->f150;
         } else {
             fn_801C8D28(obj);
             p = (S801CBC9C *)&obj->f150;

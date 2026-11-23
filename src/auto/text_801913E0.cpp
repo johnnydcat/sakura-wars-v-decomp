@@ -87,8 +87,8 @@ void *fn_801913E0(Obj80405648 *arg0) {
     R_fn_800A6B60 *obj;
 
     ((M2C_UNK (*)(void *))fn_801BE204)(arg0);
-    arg0->f10 = ((u8 *)lbl_80405648);
-    arg0->f34 = ((u8 *)lbl_80405648) + 0x38;
+    arg0->f10 = lbl_80405648;
+    arg0->f34 = &lbl_80405648[14];
     arg0->f0 = 0x4E544742;
     obj = (R_fn_800A6B60 *)(fn_800A6B60());
     obj->f18 = (s32) (obj->f18 | 0x0EF08000);

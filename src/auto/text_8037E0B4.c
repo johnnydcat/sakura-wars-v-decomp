@@ -566,21 +566,22 @@ void fn_8037EB04(Obj80439658 *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  if(t<0.0f)t=0.0f;
  else { f32 end=arg0->f14[arg0->f1C].f0;if(t>=end)t=end-0.0001f; }
  if(arg0->f20||arg0->f24) {
- struct { u8 *v; } wrapBase;
- wrapBase.v=((u8*)arg0->f14);
- t=((T8037E640_a_elem *)wrapBase.v)->f0+(f32)atan2(t,((T8037E640_a_elem *)wrapBase.v)[arg0->f1C].f0-((T8037E640_a_elem *)wrapBase.v)->f0);
+ struct { T8037E640_a_elem *v; } wrapBase;
+ wrapBase.v=arg0->f14;
+ t=wrapBase.v->f0+(f32)atan2(t,wrapBase.v[arg0->f1C].f0-wrapBase.v->f0);
  }
- base=((u8*)arg0->f14);
- if(t<((T8037E640_a_elem *)base)->f0) {
- *arg1=((T8037E640_a_elem *)base)->f8;
+ {T8037E640_a_elem *first=arg0->f14;
+ base=(u8*)first;
+ if(t<first->f0) {
+ *arg1=first->f8;
  *arg2=arg0->f14->fC;
  *arg3=arg0->f14->f10;return;
  }
- if(t>((T8037E640_a_elem *)base)[arg0->f1C].f0) {
- *arg1=((T8037E640_a_elem *)base)[arg0->f1C].f8;
+ if(t>first[arg0->f1C].f0) {
+ *arg1=first[arg0->f1C].f8;
  *arg2=arg0->f14[arg0->f1C].fC;
  *arg3=arg0->f14[arg0->f1C].f10;return;
- }
+ }}
  for(i=0,offset=0;i<arg0->f1C&&((T8037EB04_e_2 *)(base+offset))->f58<t;offset+=0x58,i++) {}
 
  off.v=i*0x58; next.v=(i+1)*0x58;

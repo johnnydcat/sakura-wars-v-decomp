@@ -166,18 +166,23 @@ void fn_8000F2D4(void) {
 #pragma cplusplus off
 void * fn_8000F2D8(void);
 #pragma cplusplus reset
+typedef struct Str803B3AD8 {
+    /* 0x000 */ char s0[0xA]; /* "Japanease" */
+    /* 0x00A */ char sA[0x5]; /* "NTSC" */
+    /* 0x00F */ u8 padF[0x1];
+} Str803B3AD8;
 void *fn_8000F2D8(void) {
-    extern u8 lbl_803B3AD8[];
+    extern Str803B3AD8 lbl_803B3AD8;
 
-    return &lbl_803B3AD8;
+    return &lbl_803B3AD8.s0;
 }
 
 #pragma cplusplus off
 void * fn_8000F2E4(void);
 #pragma cplusplus reset
 void *fn_8000F2E4(void) {
-    extern u8 lbl_803B3AD8[];
-    return lbl_803B3AD8 + 0xA;
+    extern Str803B3AD8 lbl_803B3AD8;
+    return lbl_803B3AD8.sA;
 }
 
 void * fn_8001480C(void *arg0, s32 arg1);
@@ -201,6 +206,7 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-__declspec(section ".rodata") u8 lbl_803B3AD8[16] = 
-    "Japanease\0"
-    "NTSC\0";
+__declspec(section ".rodata") Str803B3AD8 lbl_803B3AD8 = {
+    "Japanease",
+    "NTSC"
+};

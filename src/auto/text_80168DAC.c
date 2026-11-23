@@ -423,7 +423,14 @@ struct T_fn_8016A260_var_r24_u8_3 { T_fn_8016A260_var_r24_u8_3_MEMBERS };
 /* the loader walks several record arrays with one cursor */
 typedef union U8016A260 { struct T_fn_8016A260_var_r24_u8 r; struct T_fn_8016A260_var_r24_u8_2 r2; struct T_fn_8016A260_var_r24_u8_3 r3; } U8016A260;
 
-extern const char lbl_803C0CA8[];
+typedef struct Str803C0CA8 {
+    /* 0x000 */ char s0[0x39]; /* "[SLG][GINF] Load only common game information completed." */
+    /* 0x039 */ char s39[0x2D]; /* "[Error}[SLG][GameInfo] Not Found CameraInfo." */
+    /* 0x066 */ char s66[0x2D]; /* "[SLG][GINF] Load game information completed." */
+    /* 0x093 */ char s93[0x31]; /* "[Error][SLG][GINF] Load game information failed." */
+    /* 0x0C4 */ u8 padC4[0x4];
+} Str803C0CA8;
+extern const Str803C0CA8 lbl_803C0CA8;
 extern s32 lbl_8056FF6C;
 extern T_lbl_805709A0 *lbl_805709A0;
 extern const f32 lbl_805731D0; extern const f32 lbl_805731D4; extern const f32 lbl_805731D8; extern const f32 lbl_805731DC;
@@ -1114,7 +1121,7 @@ s32 stack2e0[4];
 QuatA040 stack2d0;
 s32 stack2c0[4];
 QuatA040 stack2b0;
-f32 stack2a0[4];
+union { f32 f[4]; u32 u[4]; } stack2a0;
 s32 stack298[2];
 ScriptWord16D1F8 temp_ret;
 ScriptWord16D1F8 temp_ret_2;
@@ -1991,7 +1998,7 @@ arg0->fB90 = fn_801CD9C0(arg0);
 arg0->fB94 = fn_801CD9C0(arg0);
 arg0->fB98 = fn_80381544(lbl_805731D0 * fn_801CD9C0(arg0));
 if (arg2 == 0) {
-fn_8000ECA8(lbl_803C0CA8);
+fn_8000ECA8(lbl_803C0CA8.s0);
 return 1;
 }
 temp_ret_64.v = fn_803AD5E0(arg2, 0);
@@ -2134,14 +2141,14 @@ if ((s32) temp_r27->f0 == 2) {
 matB = temp_r27->fD0;
 temp_f2 = (temp_f30 * temp_r27->f88) + temp_r27->f78;
 temp_f1_5 = (temp_f30 * temp_r27->f80) + temp_r27->f70;
-((u32 *)stack2a0)[1] = 0;
-((u32 *)stack2a0)[0] = 0;
-((u32 *)stack2a0)[2] = 0;
-*(u32 *)&stack2a0[3] = 0;
-stack2a0[0] = temp_f1_5;
-stack2a0[1] = temp_f31;
-stack2a0[2] = temp_f2;
-fn_8039E338(matB, matB, &stack2a0[0]);
+stack2a0.u[1] = 0;
+stack2a0.u[0] = 0;
+stack2a0.u[2] = 0;
+stack2a0.u[3] = 0;
+stack2a0.f[0] = temp_f1_5;
+stack2a0.f[1] = temp_f31;
+stack2a0.f[2] = temp_f2;
+fn_8039E338(matB, matB, &stack2a0.f[0]);
 } else {
 fn_8039E544(temp_r27->fD0, &temp_r27->f70);
 }
@@ -2167,14 +2174,14 @@ temp_r27->f48 = fn_801CD9C0(arg0);
 temp_r27->f100 = fn_801CD99C(arg0);
 temp_r3_97 = fn_801CD8C4(arg0, &stack298[0], fn_801CD7AC(arg0));
 if ((temp_r3_97 < 0) || ((u32) temp_r3_97 >= (u32) arg0->f218)) {
-fn_8000ED4C(lbl_803C0CA8 + 0x39);
+fn_8000ED4C(lbl_803C0CA8.s39);
 goto block_197;
 }
 temp_r4_81 = arg0->f214;
 temp_r27->f140 = (void *) (temp_r4_81 + (temp_r3_97 * 0xE4));
 temp_r3_98 = fn_801CD8C4(arg0, &stack298[0], fn_801CD7AC(arg0));
 if ((temp_r3_98 < 0) || ((u32) temp_r3_98 >= (u32) arg0->f218)) {
-fn_8000ED4C(lbl_803C0CA8 + 0x39);
+fn_8000ED4C(lbl_803C0CA8.s39);
 goto block_197;
 }
 temp_r27->f144 = (void *) (arg0->f214 + (temp_r3_98 * 0xE4));
@@ -2393,11 +2400,11 @@ last_test:
 if (var_r21_3 < (u32)arg0->fB7C) goto last_body;
 
 block_196:
-fn_8000ECA8(lbl_803C0CA8 + 0x66);
+fn_8000ECA8(lbl_803C0CA8.s66);
 return 1;
 
 block_197:
-fn_8000ECA8(lbl_803C0CA8 + 0x93);
+fn_8000ECA8(lbl_803C0CA8.s93);
 return 0;
 }
 
@@ -2417,4 +2424,9 @@ const f32 lbl_805731DC = 0.5f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
 const char lbl_803C0C78[43] = "[Error}[SLG][GameInfo] return fail: Create";
-const char lbl_803C0CA8[200] = "[SLG][GINF] Load only common game information completed.\000[Error}[SLG][GameInfo] Not Found CameraInfo.\000[SLG][GINF] Load game information completed.\000[Error][SLG][GINF] Load game information failed.";
+const Str803C0CA8 lbl_803C0CA8 = {
+    "[SLG][GINF] Load only common game information completed.",
+    "[Error}[SLG][GameInfo] Not Found CameraInfo.",
+    "[SLG][GINF] Load game information completed.",
+    "[Error][SLG][GINF] Load game information failed."
+};

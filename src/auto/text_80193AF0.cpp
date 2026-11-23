@@ -92,7 +92,6 @@ void fn_801C02F0(void *,s32);
 
 void fn_801C19C8(void *,s32);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 M2C_UNK fn_801C19FC(s32);
 

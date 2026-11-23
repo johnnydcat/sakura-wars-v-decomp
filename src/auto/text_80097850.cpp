@@ -4,6 +4,11 @@
 #include "cls/Obj803EAD30.h"
 #include "cls/Obj803EC450.h"
 
+typedef struct Str803B8890 {
+    /* 0x000 */ char s0[0x14]; /* "[Effect]No Resource" */
+    /* 0x014 */ char s14[0x17]; /* "[Effect]Unknown Status" */
+    /* 0x02B */ u8 pad2B[0x5];
+} Str803B8890;
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
@@ -142,7 +147,7 @@ void *fn_800978B4(Obj803EAF50 *arg0, s32 arg1) {
 void fn_8000ED4C(const char *, ...);
 s32 fn_800AEC00(s32, s32, s32);
 s32 fn_8009794C(Obj803EAF50 *arg0, T_fn_8009794C_arg1 *arg1);
-extern u8 lbl_803B8890[];
+extern Str803B8890 lbl_803B8890;
 s32 fn_8009794C(Obj803EAF50 *arg0, T_fn_8009794C_arg1 *arg1) {
     Obj *child;
     s32 res;
@@ -157,7 +162,7 @@ s32 fn_8009794C(Obj803EAF50 *arg0, T_fn_8009794C_arg1 *arg1) {
     res = arg1->f8->f38;
     arg0->f20 = res;
     if (res == 0) {
-        fn_8000ED4C((const char *) lbl_803B8890);
+        fn_8000ED4C(lbl_803B8890.s0);
         return 0;
     }
     id = arg1->fC;
@@ -209,7 +214,7 @@ s32 fn_80097AA4(S80097AA4 *arg0, T_fn_80097AA4_arg1 *arg1) {
 s32 fn_80097AC8(Obj803EAF50 *arg0, T_fn_80097AC8_arg1 *arg1) {
 M2C_UNK fn_800AE038(s32,s32);
 M2C_UNK fn_800AE0E4(void *);
-extern u8 lbl_803B8890[];
+extern Str803B8890 lbl_803B8890;
 Obj803EC290 *obj=arg0->f1C;
 s32 mode;
 if(!obj) return 0;
@@ -250,7 +255,7 @@ break;
 case 4:
 fn_800AE0E4(obj);
 break;
-default: fn_8000ED4C((const char *)lbl_803B8890+0x14); return 0;
+default: fn_8000ED4C(lbl_803B8890.s14); return 0;
 }
 arg0->f28=arg1->f8;
 return 1;
@@ -433,6 +438,9 @@ __declspec(section ".ctors") static void (*const lbl_803B3100)(void) = fn_80097F
 /* .rodata 803B8878-803B88C0 */
 __declspec(section ".rodata") char lbl_803B8878[0x9] = "creation";
 __declspec(section ".rodata") char lbl_803B8884[0xA] = "getstatus";
-__declspec(section ".rodata") u8 lbl_803B8890[0x30] = "[Effect]No Resource\0[Effect]Unknown Status";
+__declspec(section ".rodata") Str803B8890 lbl_803B8890 = {
+    "[Effect]No Resource",
+    "[Effect]Unknown Status"
+};
 
 } /* extern "C" */

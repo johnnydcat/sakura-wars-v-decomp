@@ -293,7 +293,7 @@ s32 fn_800F92E0(void) {
     s32 flag;
     void *tmp;
 
-    first.p = (void *) fn_8019F2E8((s32)lbl_8056FFBC + 0x64, 0x1389, 0);
+    first.p = (void *) fn_8019F2E8((s32)&lbl_8056FFBC->f64_s, 0x1389, 0);
     if (first.p != NULL) {
         ratio = F92E0Ratio((Obj803F9368 *)first.p, 0.0f);
         if (ratio <= 0.5f) {
@@ -306,7 +306,7 @@ s32 fn_800F92E0(void) {
     }
     count = 0;
     for (i = 0; i < 6; i++) {
-        tmp = (void *) fn_8019F2E8((s32)lbl_8056FFBC + 0x64, ids[i], 0);
+        tmp = (void *) fn_8019F2E8((s32)&lbl_8056FFBC->f64_s, ids[i], 0);
         if (tmp != NULL) {
             objs[count] = tmp;
             count++;
@@ -347,7 +347,7 @@ s32 fn_800F95D4(void) {
     s16 total;
     s16 cur;
 
-    obj = (Obj803F9368 *)fn_8019F2E8((s32)lbl_8056FFBC + 0x64, 0x1389, 0);
+    obj = (Obj803F9368 *)fn_8019F2E8((s32)&lbl_8056FFBC->f64_s, 0x1389, 0);
     if (obj == NULL) {
         return 0;
     }

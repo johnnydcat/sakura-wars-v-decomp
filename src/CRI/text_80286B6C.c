@@ -75,7 +75,20 @@ struct T_fn_80287340_arg1 { T_fn_80287340_arg1_MEMBERS };
 __declspec(section ".rodata") const f32 lbl_803D2220 = 0.5f;
 __declspec(section ".rodata") const f32 lbl_803D2224 = 1.164f;
 
-extern u8 lbl_803D2230[];
+typedef struct Str803D2230 {
+    /* 0x000 */ char s0[0x30]; /* "E201312: sfxcnv_IsCnvUpHalf : compo is invalid." */
+    /* 0x030 */ char s30[0x32]; /* "E201311: sfxcnv_MakeTable : compo is not support." */
+    /* 0x062 */ char s62[0x2C]; /* "E202282: SFX_MakeTblZ16 : zclip is not set." */
+    /* 0x08E */ char s8E[0x2C]; /* "E202281: SFX_MakeTblZ32 : zclip is not set." */
+    /* 0x0BA */ char sBA[0x6]; /* "COMPO" */
+    /* 0x0C0 */ char sC0[0x3A]; /* "E4111902: sfxcnv_ChkCompoByCbFunc : compo is not support." */
+    /* 0x0FA */ char sFA[0x3E]; /* "E05070806: please set pitch by mwPlyFxSetOutBufPitchHeight()" */
+    /* 0x138 */ char s138[0x3A]; /* "E4111901: sfxcnv_MakeCftSrcBuf : frame format is invalid." */
+    /* 0x172 */ char s172[0x3E]; /* "E05070807: please set pitch by mwPlyFxSetOutBufPitchHeight()" */
+    /* 0x1B0 */ char s1B0[0x42]; /* "E4011801: sfxcnv_ExecCopyAlphaByCbFunc : frame format is inv" */
+    /* 0x1F2 */ char s1F2[0x3E]; /* "E05070809: please set pitch by mwPlyFxSetOutBufPitchHeight()" */
+} Str803D2230;
+extern Str803D2230 lbl_803D2230;
 
 void sfxcnv_MakeCftSrcBuf(void *, void *, void *);
 
@@ -134,7 +147,7 @@ break; case 4: fn_80287DC0(arg0->f30,arg1->f4C,arg0->f38);
 break; case 5: fn_80287DEC(arg0->f30,arg1->f4C,arg0->f38);
 break; case 21: { void (*cb)(s32)=arg0->f70; s32 value=arg0->f38; if(cb) cb(value); }
 break; case 1: fn_80286CF0(arg0->f38);
-break; default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0x30));
+break; default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s30));
 }
 }
 }
@@ -182,7 +195,7 @@ void sfxcnv_ChkCompoByCbFunc(S802869F0 *arg0,T_fn_80287340_arg1 *arg1,void *arg2
  void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *,s32 *,s32 *);
  s32 fn_80287C20(s32,s32,s32);
  s32 mode=arg0->f4; s32 kind;
- if(mode==0) { s32 value=fn_80287828(arg1,lbl_803D2230+0xBA); mode=value; arg0->f4=value; }
+ if(mode==0) { s32 value=fn_80287828(arg1,lbl_803D2230.sBA); mode=value; arg0->f4=value; }
  switch(mode) {
  case 0x11:
  if(arg1->f90!=1) {sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,0);return;}
@@ -196,7 +209,7 @@ void sfxcnv_ChkCompoByCbFunc(S802869F0 *arg0,T_fn_80287340_arg1 *arg1,void *arg2
  if(mode==0x51) kind=4; else if(mode==0x61) kind=5; else {kind=5;if(arg1->f94==0x51)kind=4;}
  sfxcnv_MakeTable(arg0,arg1,kind);sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,1);return;
  case 0x101: sfxcnv_ExecCnvByCbFunc(arg0,arg1,arg2,0);return;
- default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0xC0));return;
+ default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.sC0));return;
  }
 }
 
@@ -215,7 +228,7 @@ params[1] = arg0->f50;
 value=arg0->fC;
 if(value==0) {
 params[6]=arg1->f48;
-fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0xFA));
+fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.sFA));
 } else params[6]=value;
 if(fn_80286AA8(arg0,arg1)==1) params[7]=1; else params[7]=0;
 if(fn_802869F0(arg0)==1) {
@@ -262,7 +275,7 @@ void sfxcnv_MakeCftSrcBuf(void *arg0, void *src, void *dst) {
         arg2[12] = arg1[10];
         break;
     default:
-        fn_80287C20((s32) arg0, (s32) arg1, (s32) (lbl_803D2230 + 0x138));
+        fn_80287C20((s32) arg0, (s32) arg1, (s32) (lbl_803D2230.s138));
         break;
     }
 }
@@ -290,11 +303,11 @@ void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *arg0, s32 *arg1, s32 *arg2) {
  value=arg0->f8;
  if(value==0) {
  output[4]=info[2]*4;
- fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0x172));
+ fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s172));
  } else if(arg0->f10==0 && arg0->f74!=0) {
  output[4]=value/arg0->f74;
  } else output[4]=value;
- } else fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0x1B0));
+ } else fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230.s1B0));
  }
  params[0]=fn_80287C54()==1 ? arg0->f38:0;
  callback=arg0->f6C;
@@ -305,40 +318,42 @@ void fn_80287618(S80287618 *arg0, s32 arg1) {
     arg0->f74 = arg1;
 }
 
-void fn_80287620(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, s32 *arg3, u32 arg4, u32 arg5, s32 arg6, s32 arg7) {
+/* S802876B4_out: the 0x64-byte output of fn_80287620: a count and up to six 16-byte plane records */
+typedef struct S802876B4_plane { s32 f0; s32 f4; s32 f8; s32 fC; } S802876B4_plane;
+typedef struct S802876B4_out { s32 n; S802876B4_plane pl[6]; } S802876B4_out;
+void fn_80287620(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, S802876B4_out *arg3, u32 arg4, u32 arg5, s32 arg6, s32 arg7) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    void fn_802876B4(s32, T_fn_80287620_arg1 *, s32, s32 *, s32);
+    void fn_802876B4(s32, T_fn_80287620_arg1 *, s32, S802876B4_out *, s32);
 
     arg1->f44 = arg6;
     arg1->f48 = arg7;
     fn_802869F8(arg1, arg4, arg5);
     memset(arg3, 0, 0x64);
     fn_802876B4(arg0, arg1, arg2, arg3, 0);
-    *arg3 = 1;
+    arg3->n = 1;
 }
 
-void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, s32 *arg3, s32 arg4);
+void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, S802876B4_out *arg3, s32 arg4);
 
-void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, s32 *arg3, s32 arg4) {
+void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, S802876B4_out *arg3, s32 arg4) {
     S80287620 *self = (S80287620 *)arg0;
 s32 fn_80287C20(s32,s32,s32);
-extern u8 lbl_803D2230[];
-s32 offset=arg4*16;
+extern Str803D2230 lbl_803D2230;
 s32 value;
 s32 mode;
-*(s32 *)((u8 *)arg3 + 4 + offset)=arg2;
-*(s32 *)((u8 *)arg3 + 8 + offset)=arg1->f44;
+arg3->pl[arg4].f0=arg2;
+arg3->pl[arg4].f4=arg1->f44;
 switch(self->f4) {
 case 0x11: case 0x31: case 0x41: case 0x51: case 0x61: case 0x71: case 0xf1: case 0x111: case 0x1001: mode=0; break;
 case 0x21: case 0x101: mode=1; break;
-default: fn_80287C20(0,0,(s32)lbl_803D2230); mode=0; break;
+default: fn_80287C20(0,0,(s32)lbl_803D2230.s0); mode=0; break;
 }
-if(mode==1) *(s32 *)((u8 *)arg3 + 12 + offset)=arg1->f48/2;
-else *(s32 *)((u8 *)arg3 + 12 + offset)=arg1->f48;
+if(mode==1) arg3->pl[arg4].f8=arg1->f48/2;
+else arg3->pl[arg4].f8=arg1->f48;
 value=self->f8;
-if(!value) { value=arg1->f44; fn_80287C20(arg0,(s32)arg1,(s32)(lbl_803D2230+0x1f2)); }
+if(!value) { value=arg1->f44; fn_80287C20(arg0,(s32)arg1,(s32)(lbl_803D2230.s1F2)); }
 else if(self->f10==0) { s32 divisor=self->f74; if(divisor) value/=divisor; }
-*(s32 *)((u8 *)arg3 + 16 + offset)=value;
+arg3->pl[arg4].fC=value;
 }
 
 s32 fn_80287828(void);
@@ -358,4 +373,16 @@ s32 fn_80287E18(void *arg0);
 void fn_80288B94(void *arg0, s32 arg1, u8 *arg2);
 
 /* .rodata of this file (0x803D2230-0x803D2460), in ROM order; after the code so that the functions see only their extern declarations */
-__declspec(section ".rodata") u8 lbl_803D2230[0x230] = "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.\0E201311: sfxcnv_MakeTable : compo is not support.\0E202282: SFX_MakeTblZ16 : zclip is not set.\0E202281: SFX_MakeTblZ32 : zclip is not set.\0COMPO\0E4111902: sfxcnv_ChkCompoByCbFunc : compo is not support.\0E05070806: please set pitch by mwPlyFxSetOutBufPitchHeight().\0E4111901: sfxcnv_MakeCftSrcBuf : frame format is invalid.\0E05070807: please set pitch by mwPlyFxSetOutBufPitchHeight().\0E4011801: sfxcnv_ExecCopyAlphaByCbFunc : frame format is invalid.\0E05070809: please set pitch by mwPlyFxSetOutBufPitchHeight().";
+__declspec(section ".rodata") Str803D2230 lbl_803D2230 = {
+    "E201312: sfxcnv_IsCnvUpHalf : compo is invalid.",
+    "E201311: sfxcnv_MakeTable : compo is not support.",
+    "E202282: SFX_MakeTblZ16 : zclip is not set.",
+    "E202281: SFX_MakeTblZ32 : zclip is not set.",
+    "COMPO",
+    "E4111902: sfxcnv_ChkCompoByCbFunc : compo is not support.",
+    "E05070806: please set pitch by mwPlyFxSetOutBufPitchHeight().",
+    "E4111901: sfxcnv_MakeCftSrcBuf : frame format is invalid.",
+    "E05070807: please set pitch by mwPlyFxSetOutBufPitchHeight().",
+    "E4011801: sfxcnv_ExecCopyAlphaByCbFunc : frame format is invalid.",
+    "E05070809: please set pitch by mwPlyFxSetOutBufPitchHeight()."
+};

@@ -182,13 +182,19 @@ void ADXSJD_Stop(ADXSJD_OBJ *arg0) {
     arg0->stat = 0;
 }
 
+typedef struct Str803CB248 {
+    /* 0x000 */ char s0[0x1E]; /* "E03010901 ADXB_DecodeHeader: " */
+    /* 0x01E */ char s1E[0x21]; /* "Can not decode this file format." */
+    /* 0x03F */ char s3F[0x21]; /* "E07021901 adxsjd_decexec_start: " */
+    /* 0x060 */ char s60[0x30]; /* "8 or 4bit WAV file can't playback continuously." */
+} Str803CB248;
 void adxsjd_decode_prep(ADXSJD_OBJ *arg0) {
  s32 ADXB_GetTotalNumSmpl(ADXB); s32 ADXB_GetSfreq(ADXB); s32 ADXB_DecodeHeader();
  s32 ADXB_GetFormat(ADXB); s32 ADXB_GetNumChan(ADXB);
  void SJ_SplitChunk(SJCK *,s32,SJCK *,SJCK *);
  M2C_UNK *fn_80234DF4(void); M2C_UNK ADXERR_CallErrFunc2(s32,s32); void fn_802353C0(void *); M2C_UNK ADXB_SetDefPrm(ADXB);
  M2C_UNK memcpy();
- extern u8 lbl_803CB248[];
+ extern Str803CB248 lbl_803CB248;
  SJCK range, rest;
  ADXB_OBJ *handle; struct SJ_OBJ *stream; s32 n; s32 a, b, c; s32 type;
  stream=arg0->sji;handle=arg0->adxb;
@@ -215,7 +221,7 @@ void adxsjd_decode_prep(ADXSJD_OBJ *arg0) {
   }
   if(n<0){
    SJ_UngetChunk(stream, 1, &range);
-   if(fn_80234DF4()==0) ADXERR_CallErrFunc2((s32)lbl_803CB248,(s32)(lbl_803CB248+0x1E));
+   if(fn_80234DF4()==0) ADXERR_CallErrFunc2((s32)lbl_803CB248.s0,(s32)(lbl_803CB248.s1E));
    arg0->stat=4;
    return;
   }
@@ -262,7 +268,7 @@ void adxsjd_get_wr(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  info=self->outck;
  i=0;
  first=self->sjo[0];
- for(;i<ADXB_GetNumChan(self->adxb);info++,objects=(ADXSJD_OBJ *)((u8 *)objects + 4),i++) {
+ for(;i<ADXB_GetNumChan(self->adxb);info++,objects=(ADXSJD_OBJ *)((SJ *)objects + 1),i++) {
  SJ obj=objects->sjo[0]; /* sjo[i]: line i of a handle shifted by i words */
  SJ_GetChunk(obj,0,0x4000,info);
  }
@@ -284,7 +290,7 @@ s32 ADXB_GetFormat(ADXB);s32 ADXB_GetNumChan(ADXB);s32 fn_80235620(void*);s32 AD
 void ADXB_EntryData(ADXB,s32,s32);void ADXB_Start(ADXB);
 s32 ADX_DecodeFooter(u16*,s32,s16*);M2C_UNK ADXERR_CallErrFunc2(s32,s32);
 void SJ_SplitChunk(SJCK*,s32,SJCK*,SJCK*);
-extern u8 lbl_803CB248[];
+extern Str803CB248 lbl_803CB248;
 SJCK rest,tail;
 s16 header;
 s32 stop=0;
@@ -354,7 +360,7 @@ if(samples+(arg0->inck.len/bytes)/2>total) {
 SJ_SplitChunk(&arg0->inck,bytes*(total-samples)*2,&arg0->inck,&tail);
 SJ_UngetChunk(stream, 1, &tail);
 }
-} else ADXERR_CallErrFunc2((s32)(lbl_803CB248+0x3F),(s32)(lbl_803CB248+0x60));
+} else ADXERR_CallErrFunc2((s32)(lbl_803CB248.s3F),(s32)(lbl_803CB248.s60));
 }
 if(ADXB_GetFormat(handle)==10) {
 SJ_UngetChunk(stream, 1, &arg0->inck);
@@ -383,7 +389,7 @@ void adxsjd_decexec_end(ADXSJD_OBJ *arg0) {
  SJ_PutChunk(stream, 0, &first);
  SJ_UngetChunk(stream, 1, &rest);
  p=arg0;range=arg0->outck;size=samples*2;
- for(i=0;i<ADXB_GetNumChan(arg0->adxb);range++,p=(ADXSJD_OBJ *)((u8 *)p + 4),i++) {
+ for(i=0;i<ADXB_GetNumChan(arg0->adxb);range++,p=(ADXSJD_OBJ *)((SJ *)p + 1),i++) {
  void (*callback)(s32,s32,s32,s32);
  SJ_SplitChunk(range,size,&first,&rest);
  callback=arg0->outfn;
@@ -457,14 +463,14 @@ void adxsjd_pad_out(ADXSJD_OBJ *arg0) {
  s32 j;
  s32 i,size,half;
  size=arg0->pad_nsmpl*2;
- for(i=0,p=arg0;i<arg0->nch;p=(ADXSJD_OBJ *)((u8 *)p + 4),i++){
+ for(i=0,p=arg0;i<arg0->nch;p=(ADXSJD_OBJ *)((SJ *)p + 1),i++){
  SJ_GetChunk(p->sjo[0], 0, 0x7FFFFFFF, &range);
  size=size<range.len?size:range.len;
  SJ_UngetChunk(p->sjo[0], 0, &range);
  }
  half=size/2; whole=half*2;
  if(whole>0){
- for(j=0,q=arg0;j<arg0->nch;q=(ADXSJD_OBJ *)((u8 *)q + 4),j++){
+ for(j=0,q=arg0;j<arg0->nch;q=(ADXSJD_OBJ *)((SJ *)q + 1),j++){
  SJ_GetChunk(q->sjo[0], 0, whole, &range);
  memset((void*)range.data,0,whole);
  SJ_PutChunk(q->sjo[0], 1, &range);
@@ -485,7 +491,7 @@ void adxsjd_skip_out(ADXSJD_OBJ *arg0) {
     s32 whole;
 
     size = arg0->skip_nsmpl * 2;
-    for (i = 0, p = arg0; i < arg0->nch; p=(ADXSJD_OBJ *)((u8 *)p + 4), i++) {
+    for (i = 0, p = arg0; i < arg0->nch; p=(ADXSJD_OBJ *)((SJ *)p + 1), i++) {
         SJ_GetChunk(p->sjo[0], 1, 0x7FFFFFFF, &range);
         size = size < range.len ? size : range.len;
         SJ_UngetChunk(p->sjo[0], 1, &range);
@@ -493,7 +499,7 @@ void adxsjd_skip_out(ADXSJD_OBJ *arg0) {
     half = size / 2;
     whole = half * 2;
     if (whole > 0) {
-        for (j = 0, p = arg0; j < arg0->nch; p=(ADXSJD_OBJ *)((u8 *)p + 4), j++) {
+        for (j = 0, p = arg0; j < arg0->nch; p=(ADXSJD_OBJ *)((SJ *)p + 1), j++) {
             SJ_GetChunk(p->sjo[0], 1, whole, &range);
             SJ_PutChunk(p->sjo[0], 0, &range);
         }
@@ -787,8 +793,9 @@ s32 SJRBF_GetXtrSize(SJ arg0);
 
 void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
-__declspec(section ".rodata") u8 lbl_803CB248[144] = 
-    "E03010901 ADXB_DecodeHeader: \0"
-    "Can not decode this file format.\0"
-    "E07021901 adxsjd_decexec_start: \0"
-    "8 or 4bit WAV file can't playback continuously.";
+__declspec(section ".rodata") Str803CB248 lbl_803CB248 = {
+    "E03010901 ADXB_DecodeHeader: ",
+    "Can not decode this file format.",
+    "E07021901 adxsjd_decexec_start: ",
+    "8 or 4bit WAV file can't playback continuously."
+};

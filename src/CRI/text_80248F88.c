@@ -274,10 +274,10 @@ void fn_8024935C(void) {
     s32 enabled;
     s32 priority;
 
-    CriCreateThread4935C(lbl_80462210, fn_80249158, lbl_80462B90 + 0x1000, 0x1000, lbl_804621A8[1]);
-    CriCreateThread4935C(lbl_80463B90, fn_80249188, lbl_80463EA8 + 0x2000, 0x2000, lbl_804621A8[3]);
-    CriCreateThread4935C(lbl_80465EA8, fn_80249230, lbl_804661C0 + 0x2000, 0x2000, lbl_804621A8[4]);
-    CriCreateThread4935C(lbl_80462530, fn_80249288, lbl_804681C0 + 0x2000, 0x2000, lbl_804621A8[6]);
+    CriCreateThread4935C(lbl_80462210, fn_80249158, lbl_80462B90 + sizeof(lbl_80462B90), 0x1000, lbl_804621A8[1]);
+    CriCreateThread4935C(lbl_80463B90, fn_80249188, lbl_80463EA8 + sizeof(lbl_80463EA8), 0x2000, lbl_804621A8[3]);
+    CriCreateThread4935C(lbl_80465EA8, fn_80249230, lbl_804661C0 + sizeof(lbl_804661C0), 0x2000, lbl_804621A8[4]);
+    CriCreateThread4935C(lbl_80462530, fn_80249288, lbl_804681C0 + sizeof(lbl_804681C0), 0x2000, lbl_804621A8[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (lbl_804621A8[5] != 0x10) {
         enabled = OSDisableInterrupts();

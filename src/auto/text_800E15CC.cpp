@@ -4,6 +4,11 @@
 #include "cpp/Obj803DFE00.hpp"
 #include "nw4r/snd_AxManager.h"
 
+typedef struct Str803BA740 {
+    /* 0x000 */ char s0[0xF]; /* "def+IF/CAUTION" */
+    /* 0x00F */ char sF[0xC]; /* "mccheck.gtp" */
+    /* 0x01B */ u8 pad1B[0x5];
+} Str803BA740;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EDC48: vtable lbl_803EDC48 (auto/text_800E15CC.c); ctor/dtor fn_800E15CC, fn_800E164C; alloc size 0x54; base Obj803DFE00 */
@@ -43,7 +48,7 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_fn_800E1720_fp { T_fn_800E1720_fp_MEMBERS };
-extern const u8 lbl_803BA740[];
+extern const Str803BA740 lbl_803BA740;
 
 extern u8 lbl_803B9758[];
 
@@ -212,7 +217,7 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         q = (Obj803DFE00V *)fn_8001787C(0xC8);
         p = q;
         if (q != NULL) {
-            p = (Obj803DFE00V *)fn_800C83A8(q, (s32) arg0, (s32) lbl_803BA740, (s32) (lbl_803BA740 + 0xF), fn_80010EB0());
+            p = (Obj803DFE00V *)fn_800C83A8(q, (s32) arg0, (s32) lbl_803BA740.s0, (s32) (lbl_803BA740.sF), fn_80010EB0());
         }
         arg0->f44 = p;
         arg0->f34 = 3;
@@ -316,9 +321,9 @@ void fn_800E1720(Obj803EDC48 *arg0) {
 }
 
 /* .rodata 803BA740-803BA760 */
-extern const u8 lbl_803BA740[32] = {
-    0x64, 0x65, 0x66, 0x2B, 0x49, 0x46, 0x2F, 0x43, 0x41, 0x55, 0x54, 0x49, 0x4F, 0x4E, 0, 0x6D,
-    0x63, 0x63, 0x68, 0x65, 0x63, 0x6B, 0x2E, 0x67, 0x74, 0x70, 0, 0, 0, 0, 0, 0
+extern const Str803BA740 lbl_803BA740 = {
+    "def+IF/CAUTION",
+    "mccheck.gtp"
 };
 
 } /* extern "C" */

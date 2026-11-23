@@ -54,6 +54,8 @@ typedef struct T8007DF10_node { T8007DF10_node_MEMBERS } T8007DF10_node;
     u8 p14[0x538]; \
     void *f54C;
 typedef struct T8007E744_p { T8007E744_p_MEMBERS } T8007E744_p;
+/* S8007D0B8_map: a 20-byte record of the face map at Obj803E8C50.f3C (f38 entries) */
+typedef struct S8007D0B8_map { s32 f0; s32 f4; u8 p8[0xC]; } S8007D0B8_map;
 /* sync chunk payload: two floats stored byte-swapped */
 typedef struct SyncChunk8007 { Obj803E8C50_f32 f0; Obj803E8C50_f32 f4; } SyncChunk8007;
 /* S_ChunkNext_8007CB78: first parameter of ChunkNext, ChunkSize */
@@ -444,7 +446,7 @@ p=(V_fn_8007D0B8_p *)((u8*)fn_8001787C(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn
 node->fC=1;node->f10=obj->fD4;obj->fD4=node;
 }else if(obj->f34>=2){
 count=obj->f38;p=(V_fn_8007D0B8_p *)((obj->f3C));
-for(i=0;i<count;p = (V_fn_8007D0B8_p *)((u8 *)p + 20),i++){id1=((T8007E744_p *)p)->f0;id2=((T8007E744_p *)p)->f4;if(((s32)(entry)->f4)==id1)break;}
+for(i=0;i<count;p = (V_fn_8007D0B8_p *)((S8007D0B8_map *)p + 1),i++){id1=((S8007D0B8_map *)p)->f0;id2=((S8007D0B8_map *)p)->f4;if(((s32)(entry)->f4)==id1)break;}
 if(i<count){
 count=entry->f8;it=items;for(j=0;j<count;it++,j++)if(id2==it->f2)break;
 if(j==count){j=0;id2=items->f2;}

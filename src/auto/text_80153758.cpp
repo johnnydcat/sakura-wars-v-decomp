@@ -68,7 +68,7 @@ void *fn_80153768(V_fn_801539C8_arg0 *arg0, s32 arg1, s32 arg2, u32 *arg3, u32 a
     u32 j;
     fn_8014B41C(arg0,arg1,arg2,(s32)arg3);
     arg0->f10=lbl_80402370;
-    arg0->f34=((u8 *)lbl_80402370)+0x38;
+    arg0->f34=&lbl_80402370[14];
     arg0->f0=0x41494153;
     arg0->f4C=0;
     arg0->f198=arg3;
@@ -95,7 +95,7 @@ M2C_UNK fn_80153940(V_fn_801539C8_arg0 *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         arg0->f10 = lbl_80402370;
-        arg0->f34 = ((u8 *)lbl_80402370) + 0x38;
+        arg0->f34 = &lbl_80402370[14];
         fn_80154FC4(arg0);
         fn_8000ECA8("[SLG][SlgArmsInfoActionOrder] Released.");
         fn_8014B4FC((void *) arg0, 0);

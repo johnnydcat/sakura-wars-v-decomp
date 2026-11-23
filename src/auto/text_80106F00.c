@@ -1,5 +1,6 @@
 /* Functions from 0x80106F00 to 0x801078EC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8019F284.h"
 struct S_fn_8010768C_arg0;
 struct S_fn_8010768C_arg0;
 struct S_fn_8010768C_arg0;
@@ -58,8 +59,11 @@ struct Obj803FB110_f8C { Obj803FB110_f8C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
-    u8 p14[0xBA0]; \
-    struct Obj80406E20 *fBB4;
+    u8 p14[0x50]; \
+    union { \
+        S8019F284 f64_s; /* the stage actor manager */ \
+        struct { u8 p64[0xB50]; struct Obj80406E20 *fBB4; }; /* f64_s.fB50[0] */ \
+    };
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define Obj803FB110_f46C_MEMBERS \
     u8 p0[0x90]; \
@@ -471,7 +475,7 @@ void fn_80107370(Obj803FB050 *arg0, s32 arg1) {
     obj->fF8 = (s32)arg0;
     obj->fA4 |= 0x02000000;
     obj->fB0 |= 0x40;
-    if (fn_8019F2E8((s32)lbl_8056FFBC + 0x64, 0x7D1, 0)) {
+    if (fn_8019F2E8((s32)&lbl_8056FFBC->f64_s, 0x7D1, 0)) {
         fn_801B4074((s32)arg0->f4C, 0x16, 0xA, 1);
     }
     arg0->f88 = 0;

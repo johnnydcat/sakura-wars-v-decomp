@@ -1014,13 +1014,13 @@ extern "C" void fn_80126108(BattleCursor8012 *arg0, s32 arg1) {
         }
         fn_801B417C(OWNI, 0x29CC);
         break;
-    case 0x2D: { void *o,*m;
+    case 0x2D: { Obj80406E20 *o; void *m;
         fn_801B3A84(OWNI, 50020);
         p = (Obj803FD3A0 *)fn_801B3700(OWN, GetActorEffectId17888((S_ActorSubResFDC48_80125270 *)OWN, resId.v, 1), 0x271A, 0);
         m = fn_8036B098(OWN->f1A8, 1);
         o = OWN;
         fn_801C8D28(o);
-        fn_8039E2A8(mtxA, (u8 *) o + 0x150, m);
+        fn_8039E2A8(mtxA, o->f150, m);
         if (p != NULL) {
             fn_8039E270(&p->f114, mtxA);
             p->fE8_1 |= 2;
@@ -1053,13 +1053,13 @@ extern "C" void fn_80126108(BattleCursor8012 *arg0, s32 arg1) {
         fn_801B4074(OWNI, eff, 0x1A4, 1);
         fn_801B417C(OWNI, 0x29CC);
         break;
-    case 0x2F: { void *o,*m;
+    case 0x2F: { Obj80406E20 *o; void *m;
         fn_801B3A84(OWNI, 50020);
         p = (Obj803FD3A0 *)fn_801B3700(OWN, GetActorEffectId17888((S_ActorSubResFDC48_80125270 *)OWN, resId.v, 3), 0x272E, 0);
         m = fn_8036B098(OWN->f1A8, 1);
         o = OWN;
         fn_801C8D28(o);
-        fn_8039E2A8(mtxB, (u8 *) o + 0x150, m);
+        fn_8039E2A8(mtxB, o->f150, m);
         if (p != NULL) {
             fn_8039E270(&p->f114, mtxB);
             p->fE8_1 |= 2;

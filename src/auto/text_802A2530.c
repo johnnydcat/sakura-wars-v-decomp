@@ -52,7 +52,7 @@ struct VFileSys {
     virtual void s3();
     virtual s32 openId(s32, s32, s32, s32);
     virtual s32 openPath(s32, s32, char *, s32, s32);
-    s32 unk4;
+    SoundArchiveFileReader *mFileReader; /* the SoundArchive seen as a C++ class */
     char root[256];
 };
 
@@ -137,15 +137,15 @@ u32 GetPlayerCount__Q34nw4r3snd12SoundArchiveCFv(SoundArchive *arg0) {
 }
 
 s32 GetGroupCount__Q34nw4r3snd12SoundArchiveCFv(SoundArchive *arg0) {
-    s32 GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const void *);
+    s32 GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const SoundArchiveFileReader *);
     return GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(arg0->mFileReader);
 }
 
 void ConvertLabelStringToSoundId__Q34nw4r3snd12SoundArchiveCFPCc(arg0, arg1)
 SoundArchive *arg0;
-s32 arg1;
+const char *arg1;
 {
-    M2C_UNK ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(const SoundArchiveFileReader *, const SoundArchiveFileStringTree *, s32);
+    M2C_UNK ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(const SoundArchiveFileReader *, const SoundArchiveFileStringTree *, const char *);
     SoundArchiveFileReader *temp_r3;
 
     temp_r3 = arg0->mFileReader;
@@ -192,9 +192,9 @@ s32 ReadBankInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8BankIn
     return ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo(arg0->mFileReader, arg1, arg2);
 }
 
-s32 detail_ReadGroupInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(void *arg0, s32 arg1, s32 *arg2) {
+s32 detail_ReadGroupInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(struct VFileSys *arg0, s32 arg1, s32 *arg2) {
     M2C_UNK ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo();
-    return ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(((SoundArchive *)arg0)->mFileReader, arg1, arg2);
+    return ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, arg2);
 }
 
 s32 detail_ReadGroupItemInfo__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(SoundArchive *arg0, u32 arg1, u32 arg2, void *out) {
@@ -231,7 +231,7 @@ extern "C" s32 detail_OpenFileStream__Q34nw4r3snd12SoundArchiveCFUlPvi(VFileSys 
  char *path;
  s32 c;
  s32 len2;
- if(!ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(self->unk4,arg1,direct)) return 0;
+ if(!ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(self->mFileReader,arg1,direct)) return 0;
  path=(char*)direct[2];
  if(path) {
  b=direct[0];
@@ -244,9 +244,9 @@ extern "C" s32 detail_OpenFileStream__Q34nw4r3snd12SoundArchiveCFUlPvi(VFileSys 
  }
  return self->openPath(arg2,arg3,full,0,b);
  }
- if(!ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(self->unk4,arg1,0,index)) return 0;
- if(!ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(self->unk4,index[0],&info)) return 0;
- if(!ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(self->unk4,index[0],index[1],entry)) return 0;
+ if(!ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(self->mFileReader,arg1,0,index)) return 0;
+ if(!ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(self->mFileReader,index[0],&info)) return 0;
+ if(!ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(self->mFileReader,index[0],index[1],entry)) return 0;
  path=info.path; b=info.unk8+entry[1]; c=entry[2];
  if(path) {
  if(*path=='/') { full=path; } else {
@@ -270,7 +270,7 @@ extern "C" s32 detail_OpenGroupStream__Q34nw4r3snd12SoundArchiveCFUlPvi(VFileSys
     s32 len1;
     s32 len2;
 
-    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->unk4, arg1, &info) == 0) {
+    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, &info) == 0) {
         return 0;
     }
     name = info.path;
@@ -303,7 +303,7 @@ extern "C" s32 detail_OpenGroupWaveDataStream__Q34nw4r3snd12SoundArchiveCFUlPvi(
     s32 len1;
     s32 len2;
 
-    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->unk4, arg1, &info) == 0) {
+    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(arg0->mFileReader, arg1, &info) == 0) {
         return 0;
     }
     name = info.path;
@@ -629,11 +629,11 @@ s32 GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const SoundArc
     return *p;
 }
 
-s32 GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const void *arg0) {
+s32 GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(const SoundArchiveFileReader *arg0) {
     const SoundArchiveFileInfo *h;
     s32 *p;
 
-    h = ((const SoundArchiveFileReader *) arg0)->mInfo;
+    h = arg0->mInfo;
     p = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(h->groupTableRef.refType, h->groupTableRef.value, h);
     if (p == NULL) {
         return 0;
@@ -702,9 +702,9 @@ arg3[0]=p[0]; arg3[1]=p[1];
 return 1;
 }
 
-s32 ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(const SoundArchiveFileReader *arg0, const SoundArchiveFileStringTree *arg1, s32 arg2) {
-    s32 strlen(s32);
-    s32 strcmp(s32, s32);
+s32 ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(const SoundArchiveFileReader *arg0, const SoundArchiveFileStringTree *arg1, const char *arg2) {
+    s32 strlen(const char *);
+    s32 strcmp(const char *, const char *);
     const SoundArchiveFileStringTreeNode *node;
     s32 index;
     s32 key;
@@ -724,7 +724,7 @@ s32 ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4
     len = strlen(arg2);
     while (!(node->flags & STRING_TREE_NODE_FLAG_LEAF)) {
         mask = node->bit & 7;
-        if ((node->bit >> 3) < len && ((1 << (7 - mask)) & ((s8 *) arg2)[node->bit >> 3])) {
+        if ((node->bit >> 3) < len && ((1 << (7 - mask)) & arg2[node->bit >> 3])) {
             index = node->rightIdx;
         } else {
             index = node->leftIdx;
@@ -748,7 +748,7 @@ s32 ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4
             }
         }
     }
-    if (strcmp(arg2, (s32) path) == 0) {
+    if (strcmp(arg2, path) == 0) {
         return node->id;
     }
     return -1;

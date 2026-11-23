@@ -35,7 +35,9 @@ struct T_lbl_8056FF88_f80 { T_lbl_8056FF88_f80_MEMBERS };
 struct T_fn_8012C060_p { T_fn_8012C060_p_MEMBERS };
 #define T_fn_8012C16C_flagsBase_MEMBERS \
     u8 p0[0xE8]; \
-    u32 fE8;
+    u32 fE8; \
+    u8 pEC[0x28]; \
+    u8 f114[0x30];
 struct T_fn_8012C16C_flagsBase { T_fn_8012C16C_flagsBase_MEMBERS };
 M2C_UNK fn_801C19C8(void *, s32);
 
@@ -102,8 +104,8 @@ void *fn_8012C060(Obj803FE8A0 *arg0) {
     T_fn_8012C060_p *p;
 
     fn_801A3E10(arg0);
-    arg0->f10 = ((u8 *)lbl_803FE8A0);
-    arg0->f34 = ((u8 *)lbl_803FE8A0) + 0x38;
+    arg0->f10 = lbl_803FE8A0;
+    arg0->f34 = &lbl_803FE8A0[14];
     if (arg0->f21C == NULL) {
         var_r4 = 0;
     } else {
@@ -150,7 +152,7 @@ extern T_lbl_805709A0 *lbl_805709A0;
   extern u32 lbl_8056FF10;
   extern f32 lbl_8044AE30[4];
   T_fn_8012C16C_flagsBase *obj;
-  s8 *flagsBase;
+  volatile T_fn_8012C16C_flagsBase *flagsBase;
   u32 key;
   s32 cam;
   s32 rz;
@@ -161,12 +163,12 @@ extern T_lbl_805709A0 *lbl_805709A0;
   f32 pos[4];
   u8 mtx[0x30];
   obj = (T_fn_8012C16C_flagsBase *)fn_801B4334((s32) arg0, 100000);
-  flagsBase = (s8 *) obj;
+  flagsBase = obj;
   if (obj != NULL)
   {
     if (ActorVt_IsActive((Obj80406E20V *)arg0) == 0)
     {
-      *((u32 *) (flagsBase + 0xE8)) |= 8;
+      flagsBase->fE8 |= 8;
       return;
     }
     obj->fE8 &= ~8;
@@ -201,8 +203,8 @@ extern T_lbl_805709A0 *lbl_805709A0;
     fn_8039E28C(mtx);
     fn_8039E544(mtx, lbl_8044AE30);
     fn_8039EA48(mtx, mtx, rx, ry, rz);
-    fn_8039E270((u8 *)obj + 0x114, mtx);
-    *((u32 *) (flagsBase + 0xE8)) |= 2;
+    fn_8039E270(obj->f114, mtx);
+    flagsBase->fE8 |= 2;
     lbl_8044AE30[0] = pos[0];
     lbl_8044AE30[1] = pos[1];
     lbl_8044AE30[2] = pos[2];

@@ -1,7 +1,23 @@
 /* Functions from 0x803926FC to 0x8039593C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* Tex80392E38: the texture header fn_80392E38 detiles (format bits at 0x20, image at 0x2C, done flag at 0x58) */
+typedef struct Tex80392E38 {
+    u8 p0[0x4];
+    u16 f4; /* width */
+    u16 f6; /* height */
+    u8 p8[0x18];
+    u8 f20; /* bits per pixel */
+    u8 p21[0xB];
+    u8 *f2C; /* the image */
+    u8 p30[0x28];
+    s32 f58; /* detiled */
+} Tex80392E38;
 /* Vtx80395254: a 24-byte vertex {position, texture coordinate, RGBA colour} drawn by fn_80395254 */
 struct Vtx80395254 { f32 x, y, z, u, v; u32 color; };
+/* VtxC8039544C: a 16-byte vertex {position, RGBA colour} drawn by fn_8039544C, fn_80395500 */
+struct VtxC8039544C { f32 x, y, z; u32 color; };
+/* Sprite80395690: a billboard drawn by fn_80395690 {centre, half size, uv rectangle, RGBA colour, rotation} */
+struct Sprite80395690 { f32 x, y, z, w, h, u0, v0, u1, v1; u32 color; s32 angle; };
 #include "cls/S8039289C.h"
 #include "cls/S8039290C.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -10,6 +26,14 @@ typedef struct S80392C3C {
     void *f0;
     struct S80392C3C_f4 *f4;
 } S80392C3C;
+/* T_lbl_8056DE40: the current vertex-entry stream: its block list, the write index and the block's entry count */
+typedef struct T_lbl_8056DE40 {
+    S80392C3C *f0; /* the list */
+    s32 f4; /* next entry */
+    s32 f8;
+    s32 fC; /* entries per block */
+    s32 f10;
+} T_lbl_8056DE40;
 /* S80392D14: first parameter of fn_80392D14; merged: S80392D70 */
 #define S80392D14_MEMBERS \
     s32 f0; \
@@ -46,7 +70,6 @@ typedef struct S8039290C_f0_fC S8039290C_f0_fC;
 typedef struct T_fn_8039290C_last T_fn_8039290C_last;
 typedef struct T_fn_80392D14_p T_fn_80392D14_p;
 typedef struct T_fn_80392D70_temp_r4 T_fn_80392D70_temp_r4;
-typedef struct T_fn_803934F8_q T_fn_803934F8_q;
 typedef struct T_fn_803942C4_arg1_f4 T_fn_803942C4_arg1_f4;
 typedef struct T_fn_803942C4_mapping T_fn_803942C4_mapping;
 typedef struct T_fn_803942C4_arg1_f0 T_fn_803942C4_arg1_f0;
@@ -72,9 +95,11 @@ struct T_lbl_8056E4A0 { T_lbl_8056E4A0_MEMBERS };
     u8 p0[0x38]; \
     u32 f38;
 struct T_lbl_8056E558 { T_lbl_8056E558_MEMBERS };
+/* GXTexObj_803926FC: a GX texture object (opaque, 0x20 bytes) */
+typedef struct GXTexObj_803926FC { u32 data[8]; } GXTexObj_803926FC;
 typedef struct T_lbl_8056DE54 {
     u8 p0[0x8];
-    u8 f8[0x80];
+    GXTexObj_803926FC f8[4]; /* one per texture stage */
     s32 f88;
     s32 f8C;
     s32 f90;
@@ -104,10 +129,6 @@ struct T_fn_80392D14_p { T_fn_80392D14_p_MEMBERS };
     u8 p8[0x24]; \
     s32 f2C;
 struct T_fn_80392D70_temp_r4 { T_fn_80392D70_temp_r4_MEMBERS };
-#define T_fn_803934F8_q_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-struct T_fn_803934F8_q { T_fn_803934F8_q_MEMBERS };
 #define T_fn_803942C4_arg1_f4_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
@@ -139,7 +160,20 @@ typedef struct T_fn_803942C4_arg1_2 T_fn_803942C4_arg1_2;
     void *f4;
 struct T_fn_803942C4_arg1_2 { T_fn_803942C4_arg1_2_MEMBERS };
 
-extern s32 lbl_8056E020[];
+/* T_lbl_8056E020: the GX render state (0x400 bytes), as this unit uses it */
+typedef struct T_lbl_8056E020 {
+    s32 f0;
+    s32 f4[16]; /* per draw pass: z-update off */
+    s32 f44; /* (fn_80392A1C) */
+    s32 f48; /* texture coordinate mode */
+    u8 p4C[0x8];
+    union { s32 f54; u8 f54_b; }; /* alpha reference (its first byte) */
+    s32 f58;
+    u8 p5C[0xC];
+    s32 f68[16]; /* per draw pass: z-compare mode */
+    u8 pA8[0x358];
+} T_lbl_8056E020;
+extern T_lbl_8056E020 lbl_8056E020;
 extern T_lbl_8056E4A0 lbl_8056E4A0;
 extern T_lbl_8056E558 lbl_8056E558;
 
@@ -222,10 +256,10 @@ s32 fn_80388CAC(s32 arg0);
 
 
 void fn_803926FC(s32 arg0) {
-    extern s32 lbl_8056E020[];
+    extern T_lbl_8056E020 lbl_8056E020;
     extern s32 lbl_80570B54;
     lbl_80570B54 = arg0;
-    lbl_8056E020[0x44 / 4] = arg0;
+    lbl_8056E020.f44 = arg0;
 }
 
 void fn_80392710(s32 arg0) {
@@ -238,7 +272,7 @@ void fn_80392710(s32 arg0) {
 }
 
 void fn_80392750(s32 arg0) {
-    extern s32 lbl_8056E020[];
+    extern T_lbl_8056E020 lbl_8056E020;
     extern s64 lbl_80570B60;
     s32 var_r4;
 
@@ -253,12 +287,12 @@ void fn_80392750(s32 arg0) {
     } else {
         return;
     }
-    lbl_8056E020[0x48 / 4] = var_r4;
+    lbl_8056E020.f48 = var_r4;
     lbl_80570B60 = var_r4;
 }
 
 void fn_803927B0(s64 arg0) {
-    extern s32 lbl_8056E020[];
+    extern T_lbl_8056E020 lbl_8056E020;
     extern s64 lbl_80570B60;
     s32 var_r4;
 
@@ -273,7 +307,7 @@ void fn_803927B0(s64 arg0) {
     } else {
         return;
     }
-    lbl_8056E020[0x48 / 4] = var_r4;
+    lbl_8056E020.f48 = var_r4;
     lbl_80570B60 = var_r4;
 }
 
@@ -345,14 +379,14 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
     void fn_80394D28(S8039290C *, s32, s32, s32);
     void fn_80394E74(T_fn_803942C4_arg1_2 *);
     void fn_80395004(s32 *);
-    void fn_80395104(s32, f32 *, u32);
+    void fn_80395104(s32, struct Vtx80395254 *, u32);
     void fn_80395254(S8039290C *, struct Vtx80395254 *, s32);
-    void fn_8039544C(S8039290C *, f32 *, u32);
-    void fn_80395500(S8039290C *, f32 *, u32);
-    void fn_80395690(S8039290C *, f32 *, f32 *);
+    void fn_8039544C(S8039290C *, struct VtxC8039544C *, u32);
+    void fn_80395500(S8039290C *, struct VtxC8039544C *, u32);
+    void fn_80395690(S8039290C *, struct Sprite80395690 *, f32 *);
     void fn_80392D14(S80392D14 *, void **, s32);
     void fn_80392D70(S80392D14 *, void **);
-    s32 fn_80392E38(u8 *);
+    s32 fn_80392E38(Tex80392E38 *);
     extern const s32 lbl_8056FB94;
     extern s32 lbl_80570B74;
     
@@ -421,7 +455,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                 if (primary != 0) {
                     fn_80395254(arg0, (struct Vtx80395254 *)node->fC, node->f8);
                 } else {
-                    fn_80395104((s32) arg0, (f32 *) node->fC, node->f8);
+                    fn_80395104((s32) arg0, (struct Vtx80395254 *) node->fC, node->f8);
                 }
                 break;
             case 2:
@@ -431,9 +465,9 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                     fn_80394E74((T_fn_803942C4_arg1_2 *)last);
                 }
                 if (primary != 0) {
-                    fn_80395500(arg0, (f32 *) node->fC, node->f8);
+                    fn_80395500(arg0, (struct VtxC8039544C *) node->fC, node->f8);
                 } else {
-                    fn_8039544C(arg0, (f32 *) node->fC, node->f8);
+                    fn_8039544C(arg0, (struct VtxC8039544C *) node->fC, node->f8);
                 }
                 break;
             case 3: {
@@ -444,7 +478,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                     active = 0;
                     fn_80394E74((T_fn_803942C4_arg1_2 *)last);
                 }
-                fn_80395690(arg0, (f32 *) part, (f32 *) out);
+                fn_80395690(arg0, (struct Sprite80395690 *) part, (f32 *) out);
                 break;
             }
             case 6:
@@ -563,22 +597,22 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
 
 extern s32 lbl_80570B70;
 
-s32 fn_80392E38(u8 *arg0);
-s32 fn_80392E38(u8 *arg0) {
+s32 fn_80392E38(Tex80392E38 *arg0);
+s32 fn_80392E38(Tex80392E38 *arg0) {
  M2C_UNK memcpy(); void DCFlushRange(void *,u32);
  u32 so; u32 sy,y,x; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u16 fullHeight,fullWidth; u8 fmt;
- if (*(s32 *)(arg0+0x58)!=0) return 0;
- fmt=arg0[0x20]; fullWidth=*(u16*)(arg0+4); fullHeight=*(u16*)(arg0+6); *(s32 *)(arg0+0x58)=1; step=8/fmt;
+ if (arg0->f58!=0) return 0;
+ fmt=arg0->f20; fullWidth=arg0->f4; fullHeight=arg0->f6; arg0->f58=1; step=8/fmt;
  w=(u32)fullWidth>>2; h=(u32)fullHeight>>2;
  if(step<=0)step=1; bpp=fmt>>3; if(bpp<=0)bpp=1;
  size=fullWidth * fullHeight * fmt/8;
  rowSize=(u32)(w*h*fmt)>>3;
- fn_80388C98(); dst=(u8*)fn_80388CAC(size); lbl_80570B70=(s32)dst; src=*(u8**)(arg0+0x2C);
+ fn_80388C98(); dst=(u8*)fn_80388CAC(size); lbl_80570B70=(s32)dst; src=arg0->f2C;
  for(i=0;i<16;i++){sx=w*(i&3);syb=h*(i>>2);
  for(y=0;y<h;y++){sy=syb+y;for(x=0;x<w;x+=step){
  u32 d;
- so=fn_80392D90(arg0[0x20],*(u16*)(arg0+4),*(u16*)(arg0+6),sx+x,sy);
- d=fn_80392D90(arg0[0x20],w,h,x,y);
+ so=fn_80392D90(arg0->f20,arg0->f4,arg0->f6,sx+x,sy);
+ d=fn_80392D90(arg0->f20,w,h,x,y);
  {s32 k; for(k=0;k<bpp;k++) dst[d+k]=src[so+k];}
  }}dst+=rowSize;}
  memcpy(src,lbl_80570B70,size);DCFlushRange(src,size);return 0;
@@ -616,13 +650,13 @@ s32 fn_803930D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     return 1;
 }
 
-void fn_8039316C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK fn_8039318C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void fn_8039316C(M2C_UNK arg0, Vertex8039318C *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    M2C_UNK fn_8039318C(M2C_UNK, Vertex8039318C *, M2C_UNK, M2C_UNK, M2C_UNK);
     fn_8039318C(arg0, arg1, arg2, arg3, 0);
 }
 
-void fn_80393174(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK fn_803932D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void fn_80393174(M2C_UNK arg0, const struct VtxC8039544C *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    M2C_UNK fn_803932D0(M2C_UNK, const struct VtxC8039544C *, M2C_UNK, M2C_UNK, M2C_UNK);
     fn_803932D0(arg0, arg1, arg2, arg3, 0);
 }
 
@@ -631,42 +665,42 @@ void fn_8039317C(s32 arg0, s32 arg1, s32 arg2) {
     fn_80393404(arg0, arg1, arg2, 0);
 }
 
-void fn_80393184(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_803934F8(s32, s32, s32, s32, s32, s32);
+void fn_80393184(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    M2C_UNK fn_803934F8(s32, const struct VtxC8039544C *, s32, s32, s32, s32);
 
     fn_803934F8(arg0, arg1, arg2, arg3, arg4, 0);
 }
 
-s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 fn_8039318C(s32 arg0, Vertex8039318C *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 fn_8039318C(s32 arg0, Vertex8039318C *arg1, s32 arg2, s32 arg3, s32 arg4) {
    M2C_UNK fn_8039E5C8();
   Vertex8039318C *dst; Vertex8039318C *src; s32 total; s32 k; s32 i; s32 j;
  f32 v[3]; Vertex8039318C buf[256];
  total=0;
  if(arg4==0) {
- for(k=0;k<arg2;k+=arg3) { total+=fn_803930D4((void *)arg0,(void *)arg1,arg3,0x18,1); arg1+=arg3*0x18; }
+ for(k=0;k<arg2;k+=arg3) { total+=fn_803930D4((void *)arg0,(void *)arg1,arg3,0x18,1); arg1+=arg3; }
  } else if(arg3<256) {
  for(i=0;i<arg2;i+=arg3) {
  dst=buf;
  for(j=0;j<arg3;j++) {
- src=&((Vertex8039318C *)arg1)[i+j];
- { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; ((volatile f32 *)v)[0]=x; ((volatile f32 *)v)[1]=y; ((volatile f32 *)v)[2]=z; } /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+ src=&arg1[i+j];
+ { f32 z; f32 y; f32 x; volatile f32 *out=v; x=src->x; y=src->y; z=src->z; out[0]=x; out[1]=y; out[2]=z; } /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
  fn_8039E5C8(v,arg4,v);
  dst->x=v[0]; dst->y=v[1]; dst->z=v[2]; dst->u=src->u; dst->v=src->v; dst->c=src->c; dst++;
  }
- total+=fn_803930D4((void *)arg0,buf,arg3,0x18,1);
+ total+=fn_803930D4((void *)arg0,buf,arg3,sizeof(Vertex8039318C),1);
  }
  }
  return total;
 }
 
-s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    typedef struct { f32 x, y, z; u32 c; } V;
+s32 fn_803932D0(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 fn_803932D0(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    typedef struct VtxC8039544C V;
     M2C_UNK fn_8039E5C8();
     s32 i;
     s32 total;
-    V *src;
+    const V *src;
     s32 k;
     s32 j;
     f32 v[3];
@@ -676,26 +710,27 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg4 == 0) {
         for (i = 0; i < arg2; i += arg3) {
             total += fn_803930D4((void *)arg0, (void *)arg1, arg3, 0x10, 2);
-            arg1 += arg3 * 0x10;
+            arg1 += arg3;
         }
     } else if (arg3 < 0x100) {
         for (k = 0; k < arg2; k += arg3) {
             for (j = 0; j < arg3; j++) {
-                src = &((V *)arg1)[k + j];
+                src = &arg1[k + j];
                 {
                     f32 z, y, x;
+                    volatile f32 *out = v;
                     x = src->x;
                     y = src->y;
                     z = src->z;
-                    ((volatile f32 *)v)[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+                    out[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
                     v[1] = y;
-                    ((volatile f32 *)v)[2] = z;
+                    out[2] = z;
                 }
                 fn_8039E5C8(v, arg4, v);
                 buf[j].x = v[0];
                 buf[j].y = v[1];
                 buf[j].z = v[2];
-                buf[j].c = src->c;
+                buf[j].color = src->color;
             }
             total += fn_803930D4((void *)arg0, buf, arg3, 0x10, 2);
         }
@@ -723,12 +758,12 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
     return sum;
 }
 
-s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 fn_803934F8(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 fn_803934F8(s32 arg0, const struct VtxC8039544C *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E5C8();
     f32 vec[3];
-    f32 buf[256][4];
-    f32 *q;
+    struct VtxC8039544C buf[256];
+    struct VtxC8039544C *q;
     s32 total;
     s32 i;
     s32 j;
@@ -739,24 +774,27 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     total = 0;
     if (arg3 < 0x100) {
         for (i = 0; i < arg2; i += arg3) {
-            q = buf[0];
+            q = buf;
             for (j = 0; j < arg3; j++) {
                 s32 k = i + j;
 
-                x = ((f32 (*)[4]) arg1)[k][0];
-                y = ((f32 (*)[4]) arg1)[k][1];
-                z = ((f32 (*)[4]) arg1)[k][2];
-                ((volatile f32 *)vec)[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+                x = arg1[k].x;
+                y = arg1[k].y;
+                z = arg1[k].z;
+                {
+                volatile f32 *out = vec;
+                out[0] = x; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
                 vec[1] = y;
-                ((volatile f32 *)vec)[2] = z;
+                out[2] = z;
+                }
                 if (arg5 != 0) {
                     fn_8039E5C8(vec, arg5, vec);
                 }
-                q[0] = vec[0];
-                q[1] = vec[1];
-                q[2] = vec[2];
-                ((T_fn_803934F8_q *)q)->fC = arg4;
-                q += 4;
+                q->x = vec[0];
+                q->y = vec[1];
+                q->z = vec[2];
+                q->color = arg4;
+                q++;
             }
             total += fn_803930D4((void *) arg0, buf, arg3, 0x10, 2);
         }
@@ -764,21 +802,21 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return total;
 }
 
-s32 fn_803935F0(s32 arg0, s32 arg1) {
-    extern s32 lbl_8056DE40[5];
+s32 fn_803935F0(S80392C3C *arg0, s32 arg1) {
+    extern T_lbl_8056DE40 lbl_8056DE40;
 
-    lbl_8056DE40[0] = arg0;
-    lbl_8056DE40[1] = 0;
-    lbl_8056DE40[3] = arg1;
+    lbl_8056DE40.f0 = arg0;
+    lbl_8056DE40.f4 = 0;
+    lbl_8056DE40.fC = arg1;
     return 1;
 }
 
-s32 fn_80393610(s32 arg0) {
-    extern s32 lbl_8056DE40[5];
+s32 fn_80393610(S80392C3C *arg0) {
+    extern T_lbl_8056DE40 lbl_8056DE40;
 
-    lbl_8056DE40[0] = arg0;
-    lbl_8056DE40[1] = 0;
-    lbl_8056DE40[3] = 0;
+    lbl_8056DE40.f0 = arg0;
+    lbl_8056DE40.f4 = 0;
+    lbl_8056DE40.fC = 0;
     return 1;
 }
 
@@ -787,23 +825,23 @@ s32 fn_80393630(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
         f32 a, b, c, d, e;
         s32 f;
     } Entry;
-    extern s32 lbl_8056DE40[5];
-    s32 *state = lbl_8056DE40;
+    extern T_lbl_8056DE40 lbl_8056DE40;
+    T_lbl_8056DE40 *state = &lbl_8056DE40;
     Entry *entry;
 
-    if (state[1] == 0) {
-        fn_803930D4((void *) state[0], NULL, state[3], 0x18, 1);
+    if (state->f4 == 0) {
+        fn_803930D4(state->f0, NULL, state->fC, sizeof(Entry), 1);
     }
-    entry = (Entry *) *(s32 *) (*(s32 *) (state[0] + 4) + 0xC) + state[1];
+    entry = (Entry *) state->f0->f4->fC + state->f4;
     entry->a = a;
     entry->b = b;
     entry->c = c;
     entry->d = d;
     entry->e = e;
     entry->f = arg0;
-    state[1]++;
-    if (state[1] >= state[3]) {
-        state[1] = 0;
+    state->f4++;
+    if (state->f4 >= state->fC) {
+        state->f4 = 0;
     }
     return 1;
 }
@@ -822,7 +860,7 @@ void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3,
 
 s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 farg8) {
     M2C_UNK fn_80393404(s32, Params *, s32, s32);
-    extern s32 lbl_8056DE40[5];
+    extern T_lbl_8056DE40 lbl_8056DE40;
     Params params;
 
     params.i[0] = arg0;
@@ -837,7 +875,7 @@ s32 fn_80393784(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2, f
     params.f[6] = farg6;
     params.f[7] = farg7;
     params.f[8] = farg8;
-    fn_80393404(lbl_8056DE40[0], &params, 1, 0);
+    fn_80393404((s32)lbl_8056DE40.f0, &params, 1, 0);
     return 1;
 }
 
@@ -909,11 +947,11 @@ void fn_8039384C(s32 arg0) {
 
 void fn_80393934(s32 arg0) {
     extern T_lbl_8056DE54 lbl_8056DE54;
-    M2C_UNK GXInitTexObjFilter(u8 *, s32, s32);
-    M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
+    M2C_UNK GXInitTexObjFilter(GXTexObj_803926FC *, s32, s32);
+    M2C_UNK GXLoadTexObj(GXTexObj_803926FC *, M2C_UNK);
     T_lbl_8056DE54 *base;
-    u8 *p;
-    u8 *q;
+    GXTexObj_803926FC *p;
+    GXTexObj_803926FC *q;
     s32 a;
     s32 b;
     u32 i;
@@ -945,18 +983,18 @@ void fn_80393934(s32 arg0) {
     for (; i < ((u32)base->f90); i++) {
         GXInitTexObjFilter(p, a, b);
         GXLoadTexObj(q, i);
-        p += 0x20;
-        q += 0x20;
+        p++;
+        q++;
     }
 }
 
 void fn_803939FC(s32 arg0) {
     extern T_lbl_8056DE54 lbl_8056DE54;
-    M2C_UNK GXInitTexObjWrapMode(u8 *, s32, s32);
-    M2C_UNK GXLoadTexObj(u8 *, M2C_UNK);
+    M2C_UNK GXInitTexObjWrapMode(GXTexObj_803926FC *, s32, s32);
+    M2C_UNK GXLoadTexObj(GXTexObj_803926FC *, M2C_UNK);
     T_lbl_8056DE54 *base;
-    u8 *p;
-    u8 *q;
+    GXTexObj_803926FC *p;
+    GXTexObj_803926FC *q;
     s32 a;
     s32 b;
     u32 i;
@@ -983,13 +1021,13 @@ void fn_803939FC(s32 arg0) {
     }
     base = &lbl_8056DE54;
     i = 0;
-    p = (u8 *)&base->f8;
+    p = base->f8;
     q = p;
     for (; i < ((u32)base->f90); i++) {
         GXInitTexObjWrapMode(p, a, b);
         GXLoadTexObj(q, i);
-        p += 0x20;
-        q += 0x20;
+        p++;
+        q++;
     }
 }
 
@@ -1014,17 +1052,17 @@ M2C_UNK fn_80393AFC(s32 arg0) {
     void GXSetZMode(s32, s32, s32);
     void GXSetAlphaCompare(s32, s32, s32, s32, s32);
     void GXSetZCompLoc(s32);
-    extern s32 lbl_8056E020[];
-    s32 *p = lbl_8056E020;
+    extern T_lbl_8056E020 lbl_8056E020;
+    T_lbl_8056E020 *p = &lbl_8056E020;
 
-    GXSetZMode((u8) p[arg0 + 26], 3, (u8) (p[arg0 + 1] == 0));
+    GXSetZMode((u8) p->f68[arg0], 3, (u8) (p->f4[arg0] == 0));
     switch (arg0) {
     case 0:
         GXSetAlphaCompare(7, 0, 0, 7, 0);
         GXSetZCompLoc(1);
         break;
     case 1:
-        GXSetAlphaCompare(6, ((u8 *) p)[0x54], 0, 7, 0);
+        GXSetAlphaCompare(6, p->f54_b, 0, 7, 0);
         GXSetZCompLoc(0);
         break;
     case 2:
@@ -1215,15 +1253,15 @@ void fn_80394E74(T_fn_803942C4_arg1_2 *arg0);
 
 void fn_80395004(s32 *arg0);
 
-void fn_80395104(s32 arg0, f32 *arg1, u32 arg2);
+void fn_80395104(s32 arg0, struct Vtx80395254 *arg1, u32 arg2);
 
 void fn_80395254(S8039290C *arg0, struct Vtx80395254 *vertices, s32 arg2);
 
-void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2);
+void fn_8039544C(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2);
 
-void fn_80395500(S8039290C *arg0, f32 *arg1, u32 arg2);
+void fn_80395500(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2);
 
-void fn_80395690(S8039290C *arg0, f32 *arg1, f32 *arg2);
+void fn_80395690(S8039290C *arg0, struct Sprite80395690 *arg1, f32 *arg2);
 
 s32 fn_8039A8B0(s32 arg0, s32 arg1);
 
@@ -1289,10 +1327,10 @@ extern const f32 lbl_805759D0[2];
 #pragma opt_common_subs off
 void fn_803942C4(s32 arg0, T_fn_803942C4_arg1_2 *arg1, u32 arg2) {
 M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
-M2C_UNK GXInitTexObj(u8 *, s32, u16, u16, s32, s32, s32, s32);
-M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, s32, s32);
-M2C_UNK GXInitTexObjLOD(u8 *, s32, s32, f32, f32, f32, s32, s32, s32);
-M2C_UNK GXLoadTexObj(u8 *, s32);
+M2C_UNK GXInitTexObj(GXTexObj_803926FC *, s32, u16, u16, s32, s32, s32, s32);
+M2C_UNK GXInitTexObjCI(GXTexObj_803926FC *, s32, u16, u16, s32, s32, s32, s32, s32);
+M2C_UNK GXInitTexObjLOD(GXTexObj_803926FC *, s32, s32, f32, f32, f32, s32, s32, s32);
+M2C_UNK GXLoadTexObj(GXTexObj_803926FC *, s32);
 M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
 M2C_UNK GXLoadTlut(void *, s32);
 M2C_UNK GXSetTevColorIn(s32, s32, s32, s32, s32);
@@ -1308,7 +1346,7 @@ s32 fn_80393C04(s32, s32);
 s32 fn_80393C0C(s32, s32);
 s32 fn_80393C14(s32, u32, s32, s32, s32);
 extern T_lbl_8056DE54 lbl_8056DE54;
-extern s32 lbl_8056E020[];
+extern T_lbl_8056E020 lbl_8056E020;
 extern T_lbl_8056E4A0 lbl_8056E4A0;
 extern T_lbl_8056EAF0 lbl_8056EAF0;
 extern u8 lbl_8056FBAC;
@@ -1330,9 +1368,9 @@ extern u8 lbl_8056FBAC;
     T_fn_803942C4_mapping *mapping;
     u32 mode;
     u8 *temp_r5;
-    s32 *state;
+    T_lbl_8056E020 *state;
     s32 sp8;
-    u8 *temp_r30;
+    GXTexObj_803926FC *temp_r30;
     u32 var_r29;
     u32 flags=arg2;
     u32 var_r28;
@@ -1342,8 +1380,8 @@ extern u8 lbl_8056FBAC;
 
     table = lbl_803DB500;
     if (arg1 != 0) {
-        temp_r5 = ((u8 *)&lbl_8056DE54) + (lbl_8056DE54.f90 << 5);
-        temp_r30 = temp_r5 + 8;
+        temp_r5 = (u8 *)&lbl_8056DE54.f8[lbl_8056DE54.f90];
+        temp_r30 = (GXTexObj_803926FC *)temp_r5;
         ctx->stage = fn_80393BFC(0, lbl_8056DE54.f94);
         ctx->coord = fn_80393C0C(0, lbl_8056DE54.f88);
         ctx->mapping = (T_fn_803942C4_mapping *)((u8*)&table + (lbl_8056DE54.f90 * 0xC));
@@ -1365,11 +1403,11 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
         var_r26 = 1;
 
         { mode=((u32)lbl_8056E4A0.f2C);
-        state=lbl_8056E020;
+        state=&lbl_8056E020;
         switch(mode) { case 0:var_r27=0;var_r26=0;break;case 1:var_r27=1;var_r26=1;break;case 2:var_r27=1;var_r26=1;break;case 3:var_r27=1;var_r26=1;break; }
         if(flags==0x80) {var_r29=0;var_r28=0;}
         else {
-        s32 mode2=state[18];
+        s32 mode2=state->f48;
         switch(mode2) { case 0:var_r29=1;var_r28=1;break;case 1:var_r29=0;var_r28=1;break;case 2:var_r29=1;var_r28=0;break;case 3:var_r29=0;var_r28=0;break; }
         }}
         coordLocal.value=ctx->coord;
@@ -1386,11 +1424,11 @@ t20=lbl_803DB548;ctx->settings=t20;} else {
                 sp8 = mapping->f4;
                 GXInitTexObjCI(temp_r30, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
                 sp8 = mapping->f8;
-                GXInitTexObjCI(temp_r30 + 0x20, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
+                GXInitTexObjCI(temp_r30 + 1, temp_r25->f2C, temp_r25->f4, temp_r25->f6, temp_r25->f14, var_r29, var_r28, 0, sp8);
                 GXInitTexObjLOD(temp_r30, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
-                GXInitTexObjLOD(temp_r30 + 0x20, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
+                GXInitTexObjLOD(temp_r30 + 1, var_r27, var_r26, lbl_805759B0, lbl_805759B0, lbl_805759B0, 1, 1, 0);
                 GXLoadTexObj(temp_r30, fn_80393C04(mapping->f0, 0));
-                GXLoadTexObj(temp_r30 + 0x20, fn_80393C04(mapping->f0, 1));
+                GXLoadTexObj(temp_r30 + 1, fn_80393C04(mapping->f0, 1));
                 temp_r8 = lbl_8056DE54.f90;
                 lbl_8056DE54.f90 = (s32) (temp_r8 + 2);
                 GXSetTevSwapModeTable(1, 0, 3, 3, 3);
@@ -1496,7 +1534,7 @@ void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r31;
     s32 var_r3;
     T_lbl_8056E4A0 *a;
-    s32 *b;
+    T_lbl_8056E020 *b;
     T_lbl_8056E558 *c;
 
     fn_80394B80(arg1);
@@ -1504,7 +1542,7 @@ void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     GXLoadPosMtxImm(arg3, 0);
     GXSetCurrentMtx(0);
     a = &lbl_8056E4A0;
-    b = lbl_8056E020;
+    b = &lbl_8056E020;
     c = &lbl_8056E558;
     var_r3 = arg0->f10;
     if (a->fC & 1) {
@@ -1520,7 +1558,7 @@ void fn_80394D28(S8039290C *arg0, s32 arg1, s32 arg2, s32 arg3) {
             break;
         }
     }
-    temp_r31 = b[0x44 / 4];
+    temp_r31 = b->f44;
     fn_80393AFC(var_r3);
     fn_8039384C(temp_r31);
     fn_8039D0D4();
@@ -1564,7 +1602,7 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetNumTexGens(u8);
     M2C_UNK GXSetNumTevStages(u8);
-    extern s32 lbl_8056E020[];
+    extern T_lbl_8056E020 lbl_8056E020;
     extern T_lbl_8056DE54 lbl_8056DE54;
     s32 a;
     T_lbl_8056DE54 *base;
@@ -1577,7 +1615,7 @@ void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     if(all) fn_80393EFC();
     fn_803941C8();
     fn_803940E4();
-    if(lbl_8056E020[0x58/4]) {
+    if(lbl_8056E020.f58) {
         base=&lbl_8056DE54;
         a=fn_80393C0C(0,base->f88);
         if(fn_8039A8B0(fn_80393BFC(0,base->f94),a)) {
@@ -1636,7 +1674,7 @@ void fn_80395050(f32 *arg0, f32 *arg1) {
     arg0[2] = arg0[2] * lbl_8056FBB4;
 }
 
-void fn_80395104(s32 arg0, f32 *arg1, u32 arg2) {
+void fn_80395104(s32 arg0, struct Vtx80395254 *arg1, u32 arg2) {
     f32 v[3];
     u32 i;
     u32 alpha;
@@ -1650,20 +1688,20 @@ void fn_80395104(s32 arg0, f32 *arg1, u32 arg2) {
     GXSetVtxDesc(11,1);
     GXSetVtxDesc(13,1);
     GXBegin(0x98,0,(u16)arg2);
-    for(i=0;i<arg2;i++,arg1+=6) {
-        alpha = ((u32 *)arg1)[5] >> 24;
-        if(arg0) fn_80395050(v,arg1);
-        else {v[0]=arg1[0]; v[1]=arg1[1]; v[2]=arg1[2];}
+    for(i=0;i<arg2;i++,arg1++) {
+        alpha = arg1->color >> 24;
+        if(arg0) fn_80395050(v,&arg1->x);
+        else {v[0]=arg1->x; v[1]=arg1->y; v[2]=arg1->z;}
         z=v[2]; y=v[1]; x=v[0];
         *(volatile f32 *)0xCC008000=x;
         *(volatile f32 *)0xCC008000=y;
         *(volatile f32 *)0xCC008000=z;
-        color=((u32 *)arg1)[5];
+        color=arg1->color;
         *(volatile u8 *)0xCC008000=color;
         *(volatile u8 *)0xCC008000=color>>8;
         *(volatile u8 *)0xCC008000=color>>16;
         *(volatile u8 *)0xCC008000=alpha;
-        t=arg1[4]; u=arg1[3];
+        t=arg1->v; u=arg1->u;
         *(volatile f32 *)0xCC008000=u;
         *(volatile f32 *)0xCC008000=t;
     }
@@ -1686,7 +1724,7 @@ color=vertices->color;
 t=vertices->v;u=vertices->u;*(volatile f32*)0xCC008000=u;*(volatile f32*)0xCC008000=t;
 }}
 
-void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2) {
+void fn_8039544C(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
     f32 v[3];
     u32 i;
     u32 color;
@@ -1694,15 +1732,15 @@ void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2) {
 
     GXBegin(0x98, 0, (u16)arg2);
     for (i = 0; i < arg2; i++) {
-        fn_80395050(v, arg1);
+        fn_80395050(v, &arg1->x);
         z = v[2];
         y = v[1];
         x = v[0];
         *(volatile f32 *)0xCC008000 = x;
         *(volatile f32 *)0xCC008000 = y;
         *(volatile f32 *)0xCC008000 = z;
-        color = *(u32 *)(arg1 + 3);
-        arg1 += 4;
+        color = arg1->color;
+        arg1++;
         *(volatile u8 *)0xCC008000 = color;
         *(volatile u8 *)0xCC008000 = color >> 8;
         *(volatile u8 *)0xCC008000 = color >> 16;
@@ -1710,15 +1748,15 @@ void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2) {
     }
 }
 
-void fn_80395500(S8039290C *arg0, f32 *arg1, u32 arg2) {
+void fn_80395500(S8039290C *arg0, struct VtxC8039544C *arg1, u32 arg2) {
 s32 i; u32 color; f32 x,y,z;
 GXBegin(0x98,0,(u16)arg2);
 for(i=0;i<arg2;i++) {
-z=arg1[2]; y=arg1[1]; x=arg1[0];
+z=arg1->z; y=arg1->y; x=arg1->x;
 *(volatile f32*)0xCC008000=x;
 *(volatile f32*)0xCC008000=y;
 *(volatile f32*)0xCC008000=z;
-color=((u32*)arg1)[3]; arg1+=4;
+color=arg1->color; arg1++;
 *(volatile u8*)0xCC008000=color;
 *(volatile u8*)0xCC008000=color>>8;
 *(volatile u8*)0xCC008000=color>>16;
@@ -1726,38 +1764,38 @@ color=((u32*)arg1)[3]; arg1+=4;
 }
 }
 
-void fn_80395690(S8039290C *arg0, f32 *arg1, f32 *arg2) {
+void fn_80395690(S8039290C *arg0, struct Sprite80395690 *arg1, f32 *arg2) {
 void fn_8039E414();
 void fn_8039E290(void *);
 void fn_8039EA04(s32,s32,s32);
 void fn_8039E6D0(f32 (*)[4],s32,f32 (*)[4],s32);
 void fn_80395254(S8039290C *,struct Vtx80395254 *,s32);
-f32 v[4][6];
+struct Vtx80395254 v[4];
 f32 p[4][4];
 f32 m[12], n[12];
 s32 i;
 f32 ny,nx,z,x,y,u,t,b;
 fn_8039E414(m,arg2);
 fn_8039E290(m);
-x=arg1[3]; y=arg1[4]; nx=-x; ny=-y;
+x=arg1->w; y=arg1->h; nx=-x; ny=-y;
 z=lbl_805759B0;
 p[0][2]=p[1][2]=p[2][2]=p[3][2]=z;
 p[0][0]=nx; p[0][1]=ny;
 p[1][0]=nx; p[1][1]=y;
 p[2][0]=x; p[2][1]=ny;
 p[3][0]=x; p[3][1]=y;
-fn_8039EA04((s32)n,(s32)m,((s32*)arg1)[10]);
+fn_8039EA04((s32)n,(s32)m,arg1->angle);
 fn_8039E6D0(p,(s32)n,p,4);
 for(i=0;i<4;i++) {
-v[i][0]=arg1[0]+p[i][0]; v[i][1]=arg1[1]+p[i][1]; v[i][2]=arg1[2]+p[i][2];
-((u32*)v[i])[5]=((u32*)arg1)[9];
+v[i].x=arg1->x+p[i][0]; v[i].y=arg1->y+p[i][1]; v[i].z=arg1->z+p[i][2];
+v[i].color=arg1->color;
 }
-t=arg1[6]; u=arg1[5];
-v[0][3]=u; v[0][4]=t;
-b=arg1[8]; v[1][4]=b; v[1][3]=u;
-u=arg1[7]; v[2][3]=u; v[2][4]=t;
-v[3][3]=u; v[3][4]=b;
-fn_80395254(arg0,(struct Vtx80395254 *)v,4);
+t=arg1->v0; u=arg1->u0;
+v[0].u=u; v[0].v=t;
+b=arg1->v1; v[1].v=b; v[1].u=u;
+u=arg1->u1; v[2].u=u; v[2].v=t;
+v[3].u=u; v[3].v=b;
+fn_80395254(arg0,v,4);
 }
 
 s32 fn_80395830(S80395830 *arg0, void *arg1) {
@@ -1849,7 +1887,7 @@ s32 lbl_80570B58;  /* 0x80570B58 */
 s32 lbl_80570B54;  /* 0x80570B54 */
 s32 lbl_80570B50;  /* 0x80570B50 */
 
-s32 lbl_8056DE40[5] = {0};  /* 0x8056DE40 */
+T_lbl_8056DE40 lbl_8056DE40 = {0};  /* 0x8056DE40 */
 T_lbl_8056DE54 lbl_8056DE54 = {0};  /* 0x8056DE54 */
 f32 lbl_8056DEF0[16] = {0};  /* 0x8056DEF0 */
 f32 lbl_8056DF30[16] = {0};  /* 0x8056DF30 */
