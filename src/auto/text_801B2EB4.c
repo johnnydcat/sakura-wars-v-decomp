@@ -1,5 +1,6 @@
 /* Functions from 0x801B2EB4 to 0x801B3688, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnit.h"
 #include "cls/S801B3040.h"
@@ -68,7 +69,6 @@ typedef struct EmbeddedAt14 {
 M2C_UNK IzMtx_Identity(s32);
 void IzMtx_CopyTranslate(void *,void *,void *);
 
-static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; }
 
 M2C_UNK HyEnv_PushMatrix(s32);
 M2C_UNK HyEnv_PopMatrix(s32);
@@ -137,7 +137,7 @@ EmbeddedAt14 *SlgUnitAbk_ctor(EmbeddedAt14 *arg0, SlgMassUnit *arg1, s32 arg2, s
     obj->f10C = 1;
     obj->f110 = 0x1B58;
     obj->f144 = 0;
-    IzMtx_Identity((s32) arg0 + 0x114);
+    IzMtx_Identity((s32) obj->f114);
     AbkPlayer_Start(&arg0->sub, arg2, arg3, 0, 0, 0);
     return arg0;
 }
@@ -229,13 +229,13 @@ if(mode==3)goto mode3;
 if(mode==4)goto mode4;
 goto update;
 mode0:
-if(arg0->fE8&2)IzMtx_Copy(arg0->f24,(s32)arg0+0x114);
+if(arg0->fE8&2)IzMtx_Copy(arg0->f24,(s32)arg0->f114);
 goto update;
 mode1:
 p=(void*)SlgUnits_FindEntryById(gSlgWork->f64,arg0->f148);
 if(!p)goto failed;
 if(arg0->f14C<0 || !p->f1A8){
-SlgUnit_UpdateTransform(p);dest=(u8*)&arg0->f24;IzMtx_Copy(dest,(s32)p+0x150);
+SlgUnit_UpdateTransform(p);dest=(u8*)&arg0->f24;IzMtx_Copy(dest,(s32)p->f150);
 }else{SlgUnit_UpdateTransform(p);dest=(u8*)&arg0->f24;HyObject_ConcatNodeMatrix(p->f1A8,dest,p->f150,arg0->f14C);}
 if(arg0->fE8&2)IzMtx_Concat((s32)dest,(s32)dest,arg0->f114);
 ((M2C_UNK(*)(void*,void*))fn_8001AEA4)((u8*)&arg0->f14,p->f1A8);
@@ -245,13 +245,13 @@ p=(void*)SlgUnits_FindEntryById(gSlgWork->f64,arg0->f148);
 if(!p)goto failed;
 source=p->f3EC;if(!source)goto failed;
 source=GnuCod_GetNodeMatrix(source,arg0->f14C,0);if(!source)goto failed;
-if(arg0->fE8&2)IzMtx_Concat((s32)arg0+0x24,(s32)source,(u8*)&arg0->f114);
+if(arg0->fE8&2)IzMtx_Concat((s32)arg0->f24,(s32)source,(u8*)&arg0->f114);
 else IzMtx_Copy((u8*)&arg0->f24,(s32)source);
 ((M2C_UNK(*)(void*,void*))fn_8001AEA4)((u8*)&arg0->f14,p->f1A8);
 goto update;
 mode3:
 source=((void *)arg0->f148);if(!source)goto failed;
-if(arg0->f14C<0)IzMtx_Copy((u8*)&arg0->f24,(s32)arg0+0x114);
+if(arg0->f14C<0)IzMtx_Copy((u8*)&arg0->f24,(s32)arg0->f114);
 else HyObject_ConcatNodeMatrix(source,(u8*)&arg0->f24,(u8*)&arg0->f114,arg0->f14C);
 ((M2C_UNK(*)(void*,void*))fn_8001AEA4)((u8*)&arg0->f14,((void *)arg0->f148));
 goto update;
@@ -316,7 +316,7 @@ if(0.0f!=old) {
 HyEnv_PushMatrix((s32)gHyCurrentEnv);
 IzMtx_Identity(HyEnv_GetMatrix((s32)gHyCurrentEnv));
 SlgUnitAbk_SetCurrentCallback(arg0);
-AbkPlayer_Draw((s32)arg0+0x14);
+AbkPlayer_Draw((s32)&arg0->f14);
 HyEnv_PopMatrix((s32)gHyCurrentEnv);
 }
 }
@@ -355,7 +355,7 @@ void SlgUnitAbk_Update(SlgUnitAbk *arg0) {
         return;
     }
     SlgUnitAbk_SetCurrentCallback(arg0);
-    AbkPlayer_Update((s32) arg0 + 0x14);
+    AbkPlayer_Update((s32) &arg0->f14);
 }
 
 void fn_801B3608(S801B3608 *arg0, s32 arg1) {
@@ -396,7 +396,7 @@ void SlgUnitAbk_SetCurrentCallback(SlgUnitAbk *arg0) {
 
 void SlgUnitAbk_dtor_thunk(void *arg0, s32 arg1) {
     void *SlgUnitAbk_dtor(SlgUnitAbk *, s32);
-    SlgUnitAbk_dtor((SlgUnitAbk *)((u8 *) arg0 - 0x14), arg1);
+    SlgUnitAbk_dtor((SlgUnitAbk *)((u8 *) arg0 - offsetof(SlgUnitAbk, f14)), arg1);
 }
 
 void *gSlgUnitAbkCallbackObj = 0;

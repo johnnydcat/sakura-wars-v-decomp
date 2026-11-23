@@ -103,12 +103,14 @@ void EnableMetroTRKInterrupts(void) {
     EnableEXI2Interrupts();
 }
 
+/* lbl_805700A8: the locked cache base (lc_base); the locked cache is 16 KB */
+#define TRK_LOCKED_CACHE_SIZE 0x4000
 u8 *TRKTargetTranslate(u8 *arg0) {
     extern ProcessorState_PPC gTRKCPUState;
     extern s32 lbl_805700A8;
 
     if (arg0 >= (u8 *) lbl_805700A8) {
-        if (arg0 < (u8 *) (lbl_805700A8 + 0x4000) && (gTRKCPUState.Extended1.DBAT3U & 3)) {
+        if (arg0 < (u8 *) (lbl_805700A8 + TRK_LOCKED_CACHE_SIZE) && (gTRKCPUState.Extended1.DBAT3U & 3)) {
             return arg0;
         }
     }

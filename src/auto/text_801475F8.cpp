@@ -106,9 +106,9 @@ void *SlgThinkManager_ctor(SlgThinkManager *arg0, s32 arg1) {
     if (arg1 != 0) {
         var_r6 = arg1 + 0x34;
     }
-    SlgMsgNode_ctor((s32) arg0 + 0x14, var_r6);
+    SlgMsgNode_ctor((s32) &arg0->f14, var_r6);
     arg0->f10 = ((u8 *)SlgThinkManager_vtbl);
-    arg0->f14 = ((u8 *)SlgThinkManager_vtbl) + 0xC;
+    arg0->f14 = (u8 *)&SlgThinkManager_vtbl[3];
     arg0->f0 = 0x4D414E53;
     arg0->f2C = 0;
     arg0->f28 = arg1;
@@ -124,7 +124,7 @@ M2C_UNK SlgThinkManager_dtor(SlgThinkManager *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         arg0->f10 = ((u8 *)SlgThinkManager_vtbl);
-        arg0->f14 = ((u8 *)SlgThinkManager_vtbl) + 0xC;
+        arg0->f14 = (u8 *)&SlgThinkManager_vtbl[3];
         SlgThinkManager_Clear(arg0);
         SlgMsgNode_dtor((void *) &arg0->f14, 0);
         if (arg0 != 0) {

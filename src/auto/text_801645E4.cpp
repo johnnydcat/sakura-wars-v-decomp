@@ -16,8 +16,6 @@ extern "C" {
 typedef struct Vfn_80165724_arg1 { u8 p0[0x134]; void *f134; } Vfn_80165724_arg1;
 typedef struct Vfn_801652EC_arg1 { u8 p0[0x14]; void *f14; u8 p18[0x40]; void *f58; s32 f5C; } Vfn_801652EC_arg1;
 typedef struct Vfn_80165234_p { u8 p0[0xA0]; struct SlgArmsSprite *fA0; } Vfn_80165234_p;
-typedef struct Vfn_801647BC_0 { s32 f0; } Vfn_801647BC_0;
-typedef struct Vfn_801647BC_n { u8 p0[0xA0]; struct SlgArmsSprite *fA0; union { u32 fA4; volatile u32 fA4_1; }; } Vfn_801647BC_n;
 /* S80164EF0: first parameter of fn_80164EF0 */
 #define S80164EF0_MEMBERS \
     u8 p0[0xF0]; \
@@ -247,7 +245,8 @@ void SlgArmsSprite_Update(SlgArmsSprite *arg0) {
         if (arg0->f160 != 0 && same) {
             arg0->f168 += 1;
             if ((u32)arg0->f164 > arg0->f168) {
-                SlgArmsSprite_SetAction(arg0, ((Vfn_801647BC_0 *)(arg0->f160 + arg0->f168 * 4))->f0, 0, -1, 0.0f, 0.0f);
+                { s32 *ids = (s32 *)arg0->f160; SlgArmsSprite_SetAction(arg0, ids[arg0->f168], 0, -1, 0.0f, 0.0f); }
+
             } else {
                 arg0->f168 = 0;
                 arg0->f164 = 0;
@@ -313,7 +312,7 @@ void SlgArmsSprite_Update(SlgArmsSprite *arg0) {
         }
     }
     if ((arg0->f13C & 2) && same) {
-        ((volatile SlgArmsSprite *)arg0)->f13C &= ~2; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        { volatile SlgArmsSprite *v = arg0; v->f13C &= ~2; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->fF0 &= ~0x8000;
     }
     {
@@ -338,24 +337,24 @@ void SlgArmsSprite_Update(SlgArmsSprite *arg0) {
             n = arg0->f1D4;
             if (f) {
                 while (n != NULL) {
-                    if (n->fA4_u & 0x40) ((Vfn_801647BC_n *)n)->fA4_1 &= ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                    if (n->fA4_u & 0x40) { volatile SlgArmsSprite *v = n; v->fA4_u &= ~1; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n = n->fA0_p;
                 }
             } else {
                 while (n != NULL) {
-                    if (n->fA4_u & 0x40) ((Vfn_801647BC_n *)n)->fA4_1 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                    if (n->fA4_u & 0x40) { volatile SlgArmsSprite *v = n; v->fA4_u |= 1; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n = n->fA0_p;
                 }
             }
             n2 = (SlgArmsSprite *)(arg0->f1DC);
             if (f) {
                 while (n2 != NULL) {
-                    if (n2->f4 & 2) ((volatile SlgArmsSprite *)n2)->f4 &= ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                    if (n2->f4 & 2) { volatile SlgArmsSprite *v = n2; v->f4 &= ~1; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n2 = (SlgArmsSprite *)n2->f14;
                 }
             } else {
                 while (n2 != NULL) {
-                    if (n2->f4 & 2) ((volatile SlgArmsSprite *)n2)->f4 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+                    if (n2->f4 & 2) { volatile SlgArmsSprite *v = n2; v->f4 |= 1; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
                     n2 = (SlgArmsSprite *)n2->f14;
                 }
             }

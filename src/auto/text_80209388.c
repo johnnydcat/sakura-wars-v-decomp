@@ -18,7 +18,7 @@ typedef struct S_VariantStr80209388_80209388 {
     u8 p0[0x10];
     s32 f10;
     union { s32 f14; f32 f14_1; };
-    void *f18;
+    union { void *f18; VariantObj *f18_o; };
     s32 f1C;
     s32 f20;
     s32 f24;
@@ -43,18 +43,16 @@ typedef struct S_VariantStr80209388_80209388 {
 #define S80209AF4_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
-    u8 p14[0x3C]; \
-    s32 f50; \
-    struct S_ReleaseObject09AF4_80209388 *f54; \
-    u8 p58[0x8]; \
-    s32 f60; \
-    s32 f64; \
-    struct S_ReleaseObject09AF4_80209388 *f68; \
-    u8 p6C[0x8]; \
-    s32 f74; \
+    Variant f14; /* the face parameters (AdvScrInst_Face posts them with command 0x10021002) */ \
+    Variant f28; \
+    Variant f3C; \
+    Variant f50; \
+    Variant f64; \
     u8 p78[0x21C]; \
     struct S80209AF4_f294 *f294; \
-    u8 p298[0x24]; \
+    u8 p298[0x4]; \
+    Variant f29C; \
+    u8 p2B0[0xC]; \
     u16 f2BC; \
     u8 p2BE[0x2]; \
     s32 f2C0;
@@ -424,7 +422,9 @@ typedef struct T_80209388_32_f38 T_80209388_32_f38;
 typedef struct T_80209388_34 T_80209388_34;
 #define S8020C704_f294_MEMBERS \
     u8 p0[0x628]; \
-    s32 f628;
+    s32 f628; \
+    u8 p62C[0x4]; \
+    u8 f630[0x20]; /* embedded object (ScrFuncRef_GetLabel) */
 struct S8020C704_f294 { S8020C704_f294_MEMBERS };
 #define S8020E2E4_f294_f650_MEMBERS \
     u8 p0[0x14]; \
@@ -502,7 +502,7 @@ static inline const char *VariantStr80209388(S_VariantStr80209388_80209388 *self
  extern u32 lbl_8056ED60[2];
  extern void *gIzEmptyString;
  if (self->f24 != 2) return (const char *)lbl_8056ED60;
- if (self->f18 != NULL) return ((char *)self->f18) + 0xC;
+ if (self->f18 != NULL) return self->f18_o->fC;
  return (const char *)gIzEmptyString;
 }
 
@@ -703,9 +703,9 @@ void AdvScrInst_Face(S80209AF4 *arg0)
     case 0:
       if ((arg0->f10) < 4)
     {
-      obj = arg0->f54;
-      arg0->f50 = 0;
-      arg0->f60 = 0;
+      obj = arg0->f50.obj;
+      arg0->f50.value.i = 0;
+      arg0->f50.type = 0;
       if (obj)
       {
         count = (obj->f8) - 1;
@@ -715,13 +715,13 @@ void AdvScrInst_Face(S80209AF4 *arg0)
           IzFree(obj, 0);
         }
       }
-      arg0->f54 = 0;
+      arg0->f50.obj = 0;
     }
       if ((arg0->f10) < 5)
     {
-      obj = arg0->f68;
-      arg0->f64 = 0;
-      arg0->f74 = 0;
+      obj = arg0->f64.obj;
+      arg0->f64.value.i = 0;
+      arg0->f64.type = 0;
       if (obj)
       {
         count = (obj->f8) - 1;
@@ -731,31 +731,31 @@ void AdvScrInst_Face(S80209AF4 *arg0)
           IzFree(obj, 0);
         }
       }
-      arg0->f68 = 0;
+      arg0->f64.obj = 0;
     }
-      value = VariantInt((Variant *) (((u8 *) arg0) + 20));
+      value = VariantInt(&arg0->f14);
       if (value != ((manager->fB0) ? (manager->fB0->f8) : (0)))
     {
       goto send;
     }
-      value = VariantInt((Variant *) (((u8 *) arg0) + 40));
+      value = VariantInt(&arg0->f28);
       new_var2 = (s8 *) q;
       if (value != ((manager->fB0) ? (manager->fB0->fA) : (0)))
     {
       goto send;
     }
-      value = VariantInt((Variant *) (((u8 *) arg0) + 60));
+      value = VariantInt(&arg0->f3C);
       if (value != ((manager->fB0) ? (manager->fB0->fC) : (0)))
     {
       goto send;
     }
-      value = VariantInt((Variant *)&arg0->f50);
-      new_var = ((u8 *) arg0) + 40;
+      value = VariantInt(&arg0->f50);
+      new_var = (u8 *)&arg0->f28;
       if (value != ((manager->fB0) ? (manager->fB0->fE) : (0)))
     {
       goto send;
     }
-      value = VariantInt((Variant *)&arg0->f64);
+      value = VariantInt(&arg0->f64);
       if (value != (*((s32 *) (new_var2 + 0xf0))))
     {
       goto send;
@@ -765,7 +765,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
       v.value.i = 0;
       v.type = 0;
       arg0->f2BC |= 0x80;
-      ScrValue_Assign(((s32) arg0) + 0x29c, &v);
+      ScrValue_Assign((s32)&arg0->f29C, &v);
       if ((&v.obj) != 0)
       {
         obj = v.obj;
@@ -782,11 +782,11 @@ void AdvScrInst_Face(S80209AF4 *arg0)
       return;
     }
       send:
-    ta = VariantInt((Variant *) (((u8 *) arg0) + 20));
-      tb = VariantInt((Variant *) (((u8 *) arg0) + 40));
-      tc = VariantInt((Variant *) (((u8 *) arg0) + 60));
-      td = VariantInt((Variant *)&arg0->f50);
-      te = VariantInt((Variant *)&arg0->f64);
+    ta = VariantInt(&arg0->f14);
+      tb = VariantInt(&arg0->f28);
+      tc = VariantInt(&arg0->f3C);
+      td = VariantInt(&arg0->f50);
+      te = VariantInt(&arg0->f64);
       f = te;
       e = td;
       d = tc;
@@ -810,7 +810,7 @@ void AdvScrInst_Face(S80209AF4 *arg0)
         w.value.i = 0;
         w.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign(((s32) arg0) + 0x29c, &w);
+        ScrValue_Assign((s32)&arg0->f29C, &w);
         if ((&w.obj) != 0)
         {
           obj = w.obj;
@@ -1617,7 +1617,7 @@ void AdvScrInst_CheckDl(S8020C704 *arg0) {
         } else {
             value = 0;
         }
-        result = ScrFuncRef_GetLabel((s32)arg0->f294 + 0x630, value);
+        result = ScrFuncRef_GetLabel((s32)arg0->f294->f630, value);
         if (result < 0) {
             IzWarning(lbl_803C962C.s0);
         } else {

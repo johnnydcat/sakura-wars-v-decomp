@@ -1106,7 +1106,7 @@ M2C_UNK SlgUnitEntAxThinker_dtor(s32 arg0, s32 arg1) {
 
 void SlgUnitEntAx_dtorThunk(s32 arg0, s32 arg1) {
     s32 SlgUnitEntAx_dtor(void *, s32);
-    SlgUnitEntAx_dtor((char *) arg0 - 0x34, arg1);
+    SlgUnitEntAx_dtor((char *) arg0 - offsetof(SlgUnitEntAx, f34), arg1);
 }
 
 void SlgUnitEntAx_OnMessageThunk(s32 arg0, s32 arg1) {

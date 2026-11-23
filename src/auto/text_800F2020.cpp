@@ -1,5 +1,6 @@
 /* Functions from 0x800F2020 to 0x800F2BCC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitDoukokuI.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
@@ -598,7 +599,7 @@ void SlgUnitDoukokuI_OnMessageThunk(s32 arg0) {
 
 void SlgUnitDoukokuIStateMove_dtorThunk(s32 arg0, s32 arg1) {
     s32 SlgUnitDoukokuIStateMove_dtor(SlgUnitDoukokuIStateMove *, s32);
-    SlgUnitDoukokuIStateMove_dtor((SlgUnitDoukokuIStateMove *)((char *) arg0 - 0x34), arg1);
+    SlgUnitDoukokuIStateMove_dtor((SlgUnitDoukokuIStateMove *)((char *) arg0 - offsetof(SlgUnitDoukokuIStateMove, f34)), arg1);
 }
 
 void SlgUnitDoukokuIStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {

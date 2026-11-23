@@ -3,7 +3,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S80388290: first parameter of HyLightData_GetType */
 #define S80388290_MEMBERS \
-    u8 p0[0xC]; \
+    struct S803886F0 *f0[3]; /* the three mesh objects (fn_8039B500 fills them) */ \
     s32 fC;
 typedef struct S80388290 { S80388290_MEMBERS } S80388290;
 /* S803882CC: first parameter of HyLightMotionData_Init, HyLightMotionData_Release */
@@ -226,7 +226,7 @@ void IzModel_DrawNodeMeshes(S8038852C *arg0, S8038852C *end, s32 *arg2, s32 arg3
             obj = arg2;
             for (i = 0; i < 3; i++) {
                 if (slot[i].a != 0 && HyIsRenderPass(obj[i]) != 0) {
-                    IzModel_DrawMesh((void *)obj[i], (void *)((s32)slot + i * 8), arg3, i);
+                    IzModel_DrawMesh((void *)obj[i], (void *)((s32)slot + i * sizeof(Slot)), arg3, i);
                 }
             }
         }
@@ -271,7 +271,7 @@ void IzModel_DrawMeshEx(S803886F0 *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4,
 
 void IzModel_DrawNodeMeshesEx(S8038852C *arg0, S8038852C *end, S80388290 *arg2, s32 arg3, s32 arg4) {
     s32 HyIsRenderPass(s32);
-    void **obj;
+    S803886F0 **obj;
     s32 count;
     u32 i;
     Slot *slot;
@@ -280,10 +280,10 @@ void IzModel_DrawNodeMeshesEx(S8038852C *arg0, S8038852C *end, S80388290 *arg2, 
     for (; arg0 != end; arg0++) {
         if (arg0->f18 != 0) {
             slot = arg0->f20;
-            obj = (void **)arg2;
+            obj = arg2->f0;
             for (i = 0; i < 3; i++) {
-                if (slot[i].a != 0 && HyIsRenderPass(((S803886F0 *)obj[i])->f10) != 0) {
-                    IzModel_DrawMeshEx(obj[i], count, (s32)slot + i * 8, arg3, i, arg4);
+                if (slot[i].a != 0 && HyIsRenderPass(obj[i]->f10) != 0) {
+                    IzModel_DrawMeshEx(obj[i], count, (s32)slot + i * sizeof(Slot), arg3, i, arg4);
                 }
             }
         }

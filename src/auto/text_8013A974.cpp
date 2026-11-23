@@ -412,12 +412,13 @@ void SlgThinkThundercloud_Phase2(SlgThinkThundercloud *arg0) {
             u32 off;
             s32 done;
             u32 j;
-            u8 *stage;
-            stage = (u8 *)gSlgWork;
-            count = (u32 *)((T_lbl_8056FFBC *)stage)->fBB4;
+            T_lbl_8056FFBC *stage;
+            stage = gSlgWork;
+            count = (u32 *)stage->fBB4; /* one past fBB0: the target pre-decrements to it */
             *--count = 0;
             list = (void **)stage;
-            list += 0x2ED;
+            list += offsetof(T_lbl_8056FFBC, fBB4) / sizeof(void *);
+
             i = 0;
             base2 = gSlgWork;
             n = base2->f3B4;
@@ -578,7 +579,7 @@ void SlgUnitThundercloud_dtorThunk(s32 arg0) {
 
 void SlgUnitThundercloud_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitThundercloud_OnMessage(void *, s32);
-    SlgUnitThundercloud_OnMessage((void *)(arg0 - 0x34), arg1);
+    SlgUnitThundercloud_OnMessage((void *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgThinkThundercloud_dtorThunk(s32 arg0, s32 arg1) {

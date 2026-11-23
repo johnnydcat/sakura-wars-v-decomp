@@ -24,7 +24,8 @@ typedef struct S8009BE50 { S8009BE50_MEMBERS } S8009BE50;
 /* S8009B1B0_obj: pointer type inferred from use (tinf): ScrValue_SaveHsl:obj */
 #define S8009B1B0_obj_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    char fC[1]; /* the characters (IzStringRep) */
 typedef struct S8009B1B0_obj { S8009B1B0_obj_MEMBERS } S8009B1B0_obj;
 /* S8009B1B0_p: pointer type inferred from use (tinf): ScrValue_SaveHsl:p, ScrValue_SaveHsl:root */
 #define S8009B1B0_p_MEMBERS \
@@ -162,7 +163,7 @@ static inline u32 Swap32(u32 v) {
 
 static inline s32 ScriptEntryName(S8009B1B0_obj *entry) {
     if (entry != NULL) {
-        return (s32) entry + 0xC;
+        return (s32) entry->fC;
     }
     return gIzEmptyString;
 }
@@ -535,12 +536,12 @@ s32 ScrFlagStore_Save(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u3
     extern Str803B8A98 lbl_803B8A98;
     extern s32 gIzEmptyString;
     S8009BE50_p3 *base = arg3;
-    S8009BE50_hdr *hdr = (S8009BE50_hdr *)(((u8 *)base) + 0x10);
+    S8009BE50_hdr *hdr = (S8009BE50_hdr *)(base + 1); /* the block after the chunk header */
     S8009BE50_node *node;
     s32 k;
     const s32 *keyp = arg1;
     s32 i;
-    S8009BE50_hdr *p = (S8009BE50_hdr *)(((u8 *)hdr) + 0x10);
+    S8009BE50_hdr *p = hdr + 1;
     u8 *end;
     S8009BDB0_node_f8 *str;
     s32 len;

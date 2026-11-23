@@ -36,7 +36,7 @@ struct T_fn_802713E4_p1 { T_fn_802713E4_p1_MEMBERS };
 
 extern const u8 lbl_803D1BD8[];
 static inline s32 CriTryContainer70EA4(u8 *src,s32 size,T_CriTryContainer70EA4_out *out,s32 *rate) {
-s32 fn_802713E4(void*,s32,s32*);
+s32 fn_802713E4(u8*,s32,s32*);
 void fn_80271598(s32,s32,SFD_OBJ *);void fn_8027169C(s32,s32,void*);s32 fn_80271C88(s32,s32,SFD_OBJ *);
 s32 result=fn_802713E4(src,size,rate);
 if(!result)return 0;
@@ -228,8 +228,8 @@ SFLIB_UnlockCs(&lock);
 }
 #pragma pop
 
-s32 fn_802713E4(void *arg0, s32 arg1, s32 *arg2);
-s32 fn_802713E4(void *arg0, s32 arg1, s32 *arg2) {
+s32 fn_802713E4(u8 *arg0, s32 arg1, s32 *arg2);
+s32 fn_802713E4(u8 *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8026D440(u8 *);
     s32 fn_8026D4B4(s32, s32, s32);
     s32 p1;
@@ -242,9 +242,9 @@ s32 fn_802713E4(void *arg0, s32 arg1, s32 *arg2) {
     *arg2 = 0;
     base = (s32) arg0;
     if (arg1 >= 0x1004
-        && fn_8026D440((u8 *) arg0) == 0x10000
-        && fn_8026D440((u8 *) arg0 + 0x800) == 0x10000
-        && fn_8026D440((u8 *) arg0 + 0x1000) == 0x10000) {
+        && fn_8026D440(arg0) == 0x10000
+        && fn_8026D440(arg0 + 0x800) == 0x10000
+        && fn_8026D440(arg0 + 0x1000) == 0x10000) {
         p1 = base;
         stride = 0x800;
     } else {
@@ -489,7 +489,7 @@ void fn_80271E0C(SFD_HDRINF *arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_80271E20(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+s32 fn_80271E20(SFD_OBJ *arg0, s32 arg1, u8 *arg2, u8 *arg3, s32 *arg4) {
     void fn_8026C190(void *, const void *, u32);
     void *fn_80282778(s32, s32, void *);
     void fn_8028280C(void *);
@@ -521,8 +521,8 @@ s32 fn_80271E20(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     if (arg1 != 2) {
         return 0;
     }
-    p = (u8 *)arg2 - 6;
-    q = (u8 *)arg3 + 6;
+    p = arg2 - 6;
+    q = arg3 + 6;
     b0 = p[0];
     b1 = p[1];
     mark = b1;

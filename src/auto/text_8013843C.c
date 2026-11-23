@@ -19,6 +19,8 @@ typedef struct S_SelValue8013AC4C_8013843C { S_SelValue8013AC4C_8013843C_MEMBERS
 typedef struct SlgUnitKodokuThinker { Obj803FFF30_MEMBERS } SlgUnitKodokuThinker;
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgThinkCtrl.h"
+/* the two log lines of SlgThinkKodokuOsen (one .data object) */
+typedef struct SlgThinkKodokuOsenStrings { char start[0x20]; char end[0x20]; } SlgThinkKodokuOsenStrings;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -62,7 +64,9 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 struct T_fn_8013843C_obj { T_fn_8013843C_obj_MEMBERS };
 #define T_fn_80138540_p_MEMBERS \
     u8 p0[0xE8]; \
-    s32 fE8;
+    s32 fE8; \
+    u8 pEC[0x28]; \
+    u8 f114[0x30];
 struct T_fn_80138540_p { T_fn_80138540_p_MEMBERS };
 typedef struct T_fn_801388CC_obj {
     u8 p0[0x14];
@@ -310,7 +314,8 @@ void SlgUnitKodoku_Phase2Pre(s32 arg0) {
         }
         p->fE8 &= ~8;
         SlgUnit_UpdateTransform((void *)arg0);
-        IzMtx_Copy((void *)((s32)p + 0x114), (void *)(arg0 + 0x150));
+        { SlgUnit *unit = (SlgUnit *)arg0; IzMtx_Copy(p->f114, unit->f150); }
+
         p->fE8 |= 2;
         IzTask_Phase2Pre((void *)arg0);
     }
@@ -529,7 +534,7 @@ extern "C" void *SlgThinkKodokuOsen_ctor(SlgThinkKodokuOsen *arg0, void *arg1, s
     s32 SlgUnit_FindFirstAbk(s32, s32);
     void fn_8001B480(void *, s32, s32, s32);
     
-    extern const u8 SlgThinkKodokuOsen_strings[];
+    extern const SlgThinkKodokuOsenStrings SlgThinkKodokuOsen_strings;
     extern const f32 lbl_80572D58;
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FF68 *gSlgFlag;
@@ -578,7 +583,7 @@ extern "C" void *SlgThinkKodokuOsen_ctor(SlgThinkKodokuOsen *arg0, void *arg1, s
         }
         obj->m801BE074(a, 1, -1);
     }
-    GnkPrintf(((u8 *)SlgThinkKodokuOsen_strings));
+    GnkPrintf((void *)SlgThinkKodokuOsen_strings.start);
     return arg0;
     #pragma cplusplus reset
 }
@@ -587,14 +592,14 @@ extern "C" void *SlgThinkKodokuOsen_ctor(SlgThinkKodokuOsen *arg0, void *arg1, s
 #pragma cplusplus on
 extern "C" void *SlgThinkKodokuOsen_dtor(SlgThinkKodokuOsen *arg0, s32 arg1) {
     
-    extern const u8 SlgThinkKodokuOsen_strings[];
+    extern const SlgThinkKodokuOsenStrings SlgThinkKodokuOsen_strings;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)SlgThinkKodokuOsen_vtbl);
         arg0->f14 = &SlgThinkKodokuOsen_vtbl[3];
         ((Obj80406E20V *)arg0->f2C)->m801BE0F0(0x19);
         ((Obj80406E20V *)arg0->f2C)->m801BE0F0(0x1A);
-        GnkPrintf(((u8 *)SlgThinkKodokuOsen_strings) + 0x20);
+        GnkPrintf((void *)SlgThinkKodokuOsen_strings.end);
         SlgThinkBase_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -785,7 +790,7 @@ s32 AbkPlayer_IsScenePlaying(void *,s32);
 const u32 lbl_803BF458[4] = {
     0x3F800000, 0x3F800000, 0x3F800000, 0
 };
-const u8 SlgThinkKodokuOsen_strings[64] = "[SLG][Think] Start Kodoku osen.\0[SLG][Think] End Kodoku osen.";
+const SlgThinkKodokuOsenStrings SlgThinkKodokuOsen_strings = { "[SLG][Think] Start Kodoku osen.", "[SLG][Think] End Kodoku osen." };
 
 /* data (moved from auto_data/sdata2_80572CD8.c) */
 const f32 lbl_80572D58 = 0.0f;

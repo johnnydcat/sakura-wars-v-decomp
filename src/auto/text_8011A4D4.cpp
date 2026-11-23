@@ -385,7 +385,7 @@ s32 flags=(s32)arg0->f4;
 if (!(flags&0x20000000) || (flags&0x08000000)) return;
 if(arg0->f98==1 && arg0->f110!=0 && arg0->f11C==0) {
 HyEnv_PushMatrix(gHyCurrentEnv);
-HyEnv_SetMatrix(gHyCurrentEnv,(s32)arg0+0x54);
+HyEnv_SetMatrix(gHyCurrentEnv,(s32)arg0->f54);
 HyObject_Draw((s32)arg0->f110);
 HyEnv_PopMatrix(gHyCurrentEnv);
 }
@@ -429,12 +429,13 @@ void SlgUnitShot_Phase4Pre(SlgUnitShot *arg0) {
         }
         var_f1 = arg0->f8C * var_f2 + arg0->f88;
         arg0->f88 = var_f1;
-        if (((volatile SlgUnitShot *)arg0)->f50 & 2) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        { const SlgUnitShot *c = arg0; /* a const view of the flags: the target re-reads f50 here (CSE keys on the access type) */
+        if (c->f50 & 2) {
             if (var_f1 >= arg0->f90) {
                 arg0->f8C = lbl_805728E0;
                 arg0->f50 &= ~2;
             }
-        }
+        } }
         switch (arg0->f98) {
         case 0:
             if (arg0->f88 >= arg0->f94) {

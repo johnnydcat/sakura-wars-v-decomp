@@ -53,7 +53,6 @@ typedef struct Tgroup_find_w_id_f80 Tgroup_find_w_id_f80;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_801499A8_10 T_801499A8_10;
-typedef struct T_801499A8_11 T_801499A8_11;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -101,10 +100,6 @@ struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
     u8 p0[0xA4]; \
     s32 fA4;
 struct T_801499A8_10 { T_801499A8_10_MEMBERS };
-#define T_801499A8_11_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4;
-struct T_801499A8_11 { T_801499A8_11_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -674,11 +669,10 @@ void SlgArmsAreaView_UpdateOpen(SlgArmsAreaView *arg0) {
  arg0->f4C=1;
  arg0->f4=flags&~6;
  }
- if(!(arg0->f60[index]->fF0&0x8000)) ((T_801499A8_11 *)arg0->f58[0])->fA4|=1;
- if(!(arg0->f60[SlgArmsAreaViewPanels[1].slot]->fF0&0x8000)) ((T_801499A8_11 *)arg0->f58[1])->fA4|=1;
- if(!(arg0->f60[SlgArmsAreaViewPanels[2].slot]->fF0&0x8000)) ((T_801499A8_11 *)arg0->f58[2])->fA4|=1;
+ if(!(arg0->f60[index]->fF0&0x8000)) { Tgroup_find_w_id *text=(Tgroup_find_w_id *)arg0->f58[0]; text->fA4|=1; }
+ if(!(arg0->f60[SlgArmsAreaViewPanels[1].slot]->fF0&0x8000)) { Tgroup_find_w_id *text=(Tgroup_find_w_id *)arg0->f58[1]; text->fA4|=1; }
+ if(!(arg0->f60[SlgArmsAreaViewPanels[2].slot]->fF0&0x8000)) { Tgroup_find_w_id *text=(Tgroup_find_w_id *)arg0->f58[2]; text->fA4|=1; }
 }
-
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 s32 SlgArmsAreaView_SetupArea(SlgArmsAreaView *self,s32 which,s32 actor) {
  

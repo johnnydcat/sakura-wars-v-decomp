@@ -301,7 +301,7 @@ s32 DVDReadPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 p
     enabled = OSDisableInterrupts();
 
     for (;;) {
-        state = ((DVDCommandBlock*)block)->state;
+        state = block->state;
 
         if (state == 0) {
             retVal = (s32)block->transferredSize;

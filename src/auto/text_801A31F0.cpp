@@ -346,7 +346,8 @@ Actor801A3494::Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 &
     : Actor801A3E10(arg1, arg2, arg3, (void *)&arg4)  {
     u32 i;
     void *obj;
-    M2C_FIELD(this, u32 *, 0) = 0x544E554D;
+    SlgMassUnit *self = (SlgMassUnit *)this;
+    self->f0 = 0x544E554D;
     mItems = 0;
     mCount = arg4. count;
     mItems = (void **)GnkNewArray(mCount * 4);
@@ -354,14 +355,14 @@ Actor801A3494::Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 &
         IzMemSet(mItems, 0, mCount * 4);
         for (i = 0; i < mCount; i++) {
             obj = GnkNew(0x10C);
-            if (obj != NULL) obj = SlgMassUnitMember_ctor((S801A31F0 *)obj, (T_fn_801A31F0_arg1 *)this, (S801A67E0_f238 *)M2C_FIELD(this, void **, 0x238), &arg4 . entries[i].f0);
+            if (obj != NULL) obj = SlgMassUnitMember_ctor((S801A31F0 *)obj, (T_fn_801A31F0_arg1 *)this, self->f238, &arg4 . entries[i].f0);
             mItems[i] = obj;
             if (mItems[i] == NULL) goto fail;
         }
         return;
     }
 fail:
-    M2C_FIELD(this, u32 *, 4) |= 0x40000000;
+    self->f4 |= 0x40000000;
 }
 
 M2C_UNK GnkDeleteArray(void *);
@@ -557,7 +558,7 @@ s32 SlgMassUnit_SaveState(SlgMassUnit *arg0, u8 *arg1) {
     return (base + arg0->f4D0 + 0xF) & ~0xF;
 }
 
-s32 SlgMassUnit_LoadState(SlgMassUnit *arg0, s32 arg1) {
+s32 SlgMassUnit_LoadState(SlgMassUnit *arg0, u8 *arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r3;
     u8 *var_r29;
@@ -566,7 +567,7 @@ s32 SlgMassUnit_LoadState(SlgMassUnit *arg0, s32 arg1) {
     u8 temp_r3_2;
 
     temp_r3 = SlgUnit_LoadState();
-    var_r29 = (u8 *) arg1 + temp_r3;
+    var_r29 = arg1 + temp_r3;
     for (i = 0; i < arg0->f4D0; i++, var_r29++) {
         temp_r27 = (S801A33A8 *)arg0->f4CC[i];
         temp_r27->f0 = *var_r29;

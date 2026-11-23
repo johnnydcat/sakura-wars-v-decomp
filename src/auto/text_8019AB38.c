@@ -180,7 +180,7 @@ void *fn_8019ADFC(Obj80405E40 *arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056FF70;
 
     GnkTask_ctor2(arg0, arg1);
-    SlgMsgNode_ctor((s32) arg0 + 0x34, arg2);
+    SlgMsgNode_ctor((s32) &arg0->f34, arg2);
     arg0->f10 = lbl_80405E40;
     arg0->f34 = &lbl_80405E40[14];
     lbl_8056FF70 = 0;

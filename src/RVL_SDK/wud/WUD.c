@@ -4,13 +4,7 @@
 #include "revolution/sc.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_802D15A0_row T_fn_802D15A0_row;
 typedef struct T_fn_802D2130_arg1 T_fn_802D2130_arg1;
-#define T_fn_802D15A0_row_MEMBERS \
-    u8 p0[0x70]; \
-    u8 *f70; \
-    u8 *f74;
-struct T_fn_802D15A0_row { T_fn_802D15A0_row_MEMBERS };
 #define T_fn_802D2130_arg1_MEMBERS \
     u8 p0[0x100]; \
     u32 f100;
@@ -261,10 +255,10 @@ s32 __wudSyncPrepareSearch(void) {
  }
  if(base->syncSkipChecks) {
  loopbase=(u8 *)&lbl_804AA480;
- for(i=0,offset=0;i<16;i++,offset+=0x60) {
+ for(i=0,offset=0;i<16;i++,offset+=sizeof(WUDDevInfo)) {
  level=OSDisableInterrupts();
- if((u32)i<=9) { lb=(u8*)((u32)loopbase+offset); dev=(WUDDevInfo*)((u32)lb+0xE4); }
- else dev=(WUDDevInfo*)((u32)loopbase+(i-10)*0x60+0x4A4);
+ if((u32)i<=9) { lb=(u8*)((u32)loopbase+offset); dev=((WUDCB*)lb)->stdDevs; }
+ else dev=&((WUDCB*)loopbase)->smpDevs[i-10];
  OSRestoreInterrupts(level);
  if(dev->status==9) {
  *(u8*)&data[4]=0; data[0]=0; data[1]=0; data[2]=1; data[3]=0;
@@ -287,32 +281,31 @@ void WUDiMoveBottomStdDevInfoPtr(WUDDevInfo *);
 void WUDiRemoveDevice(void*);
 void BTA_HhOpen(void*,s32,s32);
 
-u8 *str=lbl_80419158;
 s32 level;
 WUDDevInfoList *node;
 WUDDevInfo *found;
 WUDDevInfo *dev;
 s32 result=255;
-if(memcmp(lbl_804AABD0.devName,str+0x268,16)==0) {
+if(memcmp(lbl_804AABD0.devName,lbl_804193C0,16)==0) {
 lbl_804AACD8.status=2;
 BTA_HhOpen(lbl_804AACD8.devAddr,0,18);
 result=6;
 }
-if(_linkedWBC && memcmp(lbl_804AABD0.devName,str+0x27C,16)==0) {
+if(_linkedWBC && memcmp(lbl_804AABD0.devName,lbl_804193D4,16)==0) {
 found=0;
 level=OSDisableInterrupts();
 node=((WUDDevInfoList*)lbl_804AA480.stdListHead);
 while(node) {
 dev=node->devInfo;
-if(memcmp(dev->devName,str+0x27C,16)==0) found=dev;
+if(memcmp(dev->devName,lbl_804193D4,16)==0) found=dev;
 node=node->next;
 }
 OSRestoreInterrupts(level);
 if(found) {
-WUD_DEBUGPrint((s32)(str+0x290));
+WUD_DEBUGPrint((s32)(lbl_804193E8));
 if(found->status>1) return result;
 if(memcmp(lbl_804AABD0.devAddr,found->devAddr,6)!=0) {
-WUD_DEBUGPrint((s32)(str+0x2B8));
+WUD_DEBUGPrint((s32)(lbl_80419410));
 WUDiMoveBottomStdDevInfoPtr(found);
 WUDiRemoveDevice(found->devAddr);
 }
@@ -421,9 +414,10 @@ s32 __wudSyncStoredDevInfoToNand(void) {
  i=0;
  node=state->stdListHead;
  for(;node!=0;) {
- offset=i*0x46;
+ offset=i*sizeof(SCBtDeviceInfo);
  memcpy(lbl_804AAD38.s.regist[0].addr+offset,node->devInfo->devAddr,6);
  memcpy((u8 *)&lbl_804AAD38.s.regist[0].info+offset,node->devInfo,0x40);
+
  node=node->next;
  i++;
  }
@@ -491,7 +485,7 @@ s32 __wudSyncDone(void) {
     void BTM_SetPowerMode(u8, s32, void *);
     void WUD_DEBUGPrint(s32, ...);
     
-    u8 (*offset)[0x60];
+    WUDDevInfo *offset; /* a byte offset into stdDevs, stepped by one record */
     WUDCB *base=&lbl_804AA480;
     WUDSyncDeviceCallback cb;
     s16 data[5];
@@ -542,8 +536,7 @@ void NANDSeekAsync(void*,s32,s32,void (*)(s32),void*);
 void NANDWriteAsync(void*,void*,s32,void (*)(s32),void*);
 void NANDCloseAsync(void*,void (*)(s32),void*);
 extern s32 _linkedWBC;
-    u8 *str=lbl_80419158;
-    u8 *save;
+    WUDWbcNandRec *save;
     WUDDevInfo *dev;
     WUDCB *cb;
     u8 temp_r30;
@@ -640,10 +633,10 @@ extern s32 _linkedWBC;
     case 0x4:
         var_r29 = 1;
         if ((s32) lbl_805703D7 != 0) {
-            if (memcmp(lbl_804AABD0.devName, str + 0x268, 0x10) == 0) {
+            if (memcmp(lbl_804AABD0.devName, lbl_804193C0, 0x10) == 0) {
                 var_r29 = 5;
             }
-            if (((s32) _linkedWBC != 0) && (memcmp(lbl_804AABD0.devName, str + 0x27C, 0x10) == 0)) {
+            if (((s32) _linkedWBC != 0) && (memcmp(lbl_804AABD0.devName, lbl_804193D4, 0x10) == 0)) {
                 var_r29 = 5;
             }
             if ((s8) lbl_805703D6 < (s8) lbl_804AA480.syncRssi) {
@@ -754,7 +747,7 @@ extern s32 _linkedWBC;
             var_r25 = 0;
             for (var_r26=0;var_r26<10;var_r26++) {
                 if (!cb->stdDevs[var_r26].status) {
-                    WUD_DEBUGPrint((s32)(str+0x2CC),var_r26);
+                    WUD_DEBUGPrint((s32)(lbl_80419424),var_r26);
                     var_r25=&cb->stdDevs[var_r26];
                     break;
                 }
@@ -792,13 +785,13 @@ extern s32 _linkedWBC;
         }
         if (var_r0_7 != 0) {
             var_r0_8 = 7;
-        } else if (((s32) _linkedWBC != 0) && (memcmp(&lbl_804AACD8, str + 0x27C, 0x10) == 0)) {
+        } else if (((s32) _linkedWBC != 0) && (memcmp(&lbl_804AACD8, lbl_804193D4, 0x10) == 0)) {
             var_r0_8 = 0x16;
         } else {
             temp_r29_7 = WUDiGetDevInfo(lbl_804AACD8.devAddr);
-            WUD_DEBUGPrint((s32)(str + 0x360));
-            WUD_DEBUGPrint((s32)(str + 0x378), temp_r29_7->devAddr[0], temp_r29_7->devAddr[1], temp_r29_7->devAddr[2], temp_r29_7->devAddr[3], temp_r29_7->devAddr[4], temp_r29_7->devAddr[5]);
-            WUD_DEBUGPrint((s32)(str + 0x3A0), temp_r29_7->linkKey[0], temp_r29_7->linkKey[1], temp_r29_7->linkKey[2], temp_r29_7->linkKey[3], temp_r29_7->linkKey[4], temp_r29_7->linkKey[5], temp_r29_7->linkKey[6], temp_r29_7->linkKey[7], temp_r29_7->linkKey[8], temp_r29_7->linkKey[9], temp_r29_7->linkKey[10], temp_r29_7->linkKey[11], temp_r29_7->linkKey[12], temp_r29_7->linkKey[13], temp_r29_7->linkKey[14], temp_r29_7->linkKey[15]);
+            WUD_DEBUGPrint((s32)(lbl_804194B8));
+            WUD_DEBUGPrint((s32)(lbl_804194D0), temp_r29_7->devAddr[0], temp_r29_7->devAddr[1], temp_r29_7->devAddr[2], temp_r29_7->devAddr[3], temp_r29_7->devAddr[4], temp_r29_7->devAddr[5]);
+            WUD_DEBUGPrint((s32)(lbl_804194F8), temp_r29_7->linkKey[0], temp_r29_7->linkKey[1], temp_r29_7->linkKey[2], temp_r29_7->linkKey[3], temp_r29_7->linkKey[4], temp_r29_7->linkKey[5], temp_r29_7->linkKey[6], temp_r29_7->linkKey[7], temp_r29_7->linkKey[8], temp_r29_7->linkKey[9], temp_r29_7->linkKey[10], temp_r29_7->linkKey[11], temp_r29_7->linkKey[12], temp_r29_7->linkKey[13], temp_r29_7->linkKey[14], temp_r29_7->linkKey[15]);
             state->linkKeyState = 2U;
             BTM_WriteStoredLinkKey(1, temp_r29_7->devAddr, temp_r29_7->linkKey, &__wudLinkKeyEventStackCallback);
             var_r0_8 = 8;
@@ -868,7 +861,7 @@ extern s32 _linkedWBC;
         temp_r25 = state->linkedNum;
         OSRestoreInterrupts(level);
         if ((temp_r25 == 4) && (level = OSDisableInterrupts(), temp_r25 = state->connectedNum, OSRestoreInterrupts(level), ((temp_r25 == 4) != 0))) {
-            WUD_DEBUGPrint((s32)(str + 0x3F8));
+            WUD_DEBUGPrint((s32)(lbl_80419550));
             BTA_DmSearchCancel();
             var_r0_14 = 0x1A;
         } else {
@@ -897,9 +890,9 @@ extern s32 _linkedWBC;
         state->syncState = var_r26_2;
         return;
     case 0x64:
-        temp_r25_6 = str + 0x428;
+        temp_r25_6 = lbl_80419580;
         if ((u8) lbl_805703C4 == 0) {
-            WUD_DEBUGPrint((s32)(str + 0x454), temp_r25_6);
+            WUD_DEBUGPrint((s32)(lbl_804195AC), temp_r25_6);
             lbl_805703C4 = 1;
             NANDOpenAsync(temp_r25_6, lbl_804AB280, 2, &__wudOpenWiiFitCallback, lbl_804AB30C);
         }
@@ -912,15 +905,15 @@ extern s32 _linkedWBC;
         break;
     case 0x66:
         if ((u8) lbl_805703C4 == 0) {
-            WUD_DEBUGPrint((s32)(str + 0x468));
-            save = lbl_804AB1A0.devAddr;
-            WUD_DEBUGPrint((s32)(str + 0x478), lbl_804AB1A0.devAddr[0], save[1], save[2], save[3], save[4], save[5]);
-            sp8 = (s32) save[13];
-            WUD_DEBUGPrint((s32)(str + 0x498), save[6], save[7], save[8], save[9], save[10], save[11], save[12], sp8);
-            sp8 = (s32) save[21];
-            WUD_DEBUGPrint((s32)(str + 0x498), save[14], save[15], save[16], save[17], save[18], save[19], save[20], sp8);
-            WUD_DEBUGPrint((s32)" %s\n", save + 0x16);
-            WUD_DEBUGPrint((s32)(str + 0x4C4), save[128], save[129], save[130], save[131]);
+            WUD_DEBUGPrint((s32)(lbl_804195C0));
+            save = &lbl_804AB1A0;
+            WUD_DEBUGPrint((s32)(lbl_804195D0), lbl_804AB1A0.devAddr[0], save->devAddr[1], save->devAddr[2], save->devAddr[3], save->devAddr[4], save->devAddr[5]);
+            sp8 = (s32) save->linkKey[7];
+            WUD_DEBUGPrint((s32)(lbl_804195F0), save->linkKey[0], save->linkKey[1], save->linkKey[2], save->linkKey[3], save->linkKey[4], save->linkKey[5], save->linkKey[6], sp8);
+            sp8 = (s32) save->linkKey[15];
+            WUD_DEBUGPrint((s32)(lbl_804195F0), save->linkKey[8], save->linkKey[9], save->linkKey[10], save->linkKey[11], save->linkKey[12], save->linkKey[13], save->linkKey[14], sp8);
+            WUD_DEBUGPrint((s32)" %s\n", save->devName);
+            WUD_DEBUGPrint((s32)(lbl_8041961C), save->checksum[0], save->checksum[1], save->checksum[2], save->checksum[3]);
             lbl_805703C4 = 1;
             NANDWriteAsync(lbl_804AB280, save, 0x84, &__wudUpdateWiiFitCallback, lbl_804AB30C);
             return;
@@ -934,7 +927,7 @@ extern s32 _linkedWBC;
         }
         break;
     default:
-        WUD_DEBUGPrint((s32)(str + 0x4D8));
+        WUD_DEBUGPrint((s32)(lbl_80419630));
         break;
     case 6: case 13: case 26: break;
     }
@@ -1001,11 +994,11 @@ s32 __wudDeleteCleanupDatabase(void) {
  u32 zero[4];
  u32 busy;
  s32 offset,i,level;
- u8 *base=(u8 *)&lbl_804AA480;
- level=OSDisableInterrupts();busy=base[0x6e5];OSRestoreInterrupts(level);
+ WUDCB *base=&lbl_804AA480;
+ level=OSDisableInterrupts();busy=base->linkedNum;OSRestoreInterrupts(level);
  if(busy)return 3;
- for(i=0,offset=0;i<10;i++,offset+=0x60)if((base+offset)[0x13d]==1)WUDiRemoveDevice(base+offset+0x124);
- for(i=0,offset=0;i<6;i++,offset+=0x60)if((base+offset)[0x4fd]==1)WUDiRemoveDevice(base+offset+0x4e4);
+ for(i=0;i<10;i++)if(base->stdDevs[i].status==1)WUDiRemoveDevice(base->stdDevs[i].devAddr);
+ for(i=0;i<6;i++)if(base->smpDevs[i].status==1)WUDiRemoveDevice(base->smpDevs[i].devAddr);
  if(_linkedWBC){
  if(SCGetProductGameRegion()==0){
  zero[0]=0;zero[1]=0;zero[2]=0;zero[3]=0;
@@ -1036,7 +1029,6 @@ void __wudDeleteHandler(void) {
  void NANDWriteAsync(void *,void *,s32,void (*)(s32),void *);
  void NANDCloseAsync(void *,void (*)(s32),void *);
  
- u8 *str=lbl_80419158;
  u8 *data;
  WUDCB *state=&lbl_804AA480;
  s32 result,level;
@@ -1063,21 +1055,21 @@ void __wudDeleteHandler(void) {
  if(cb)cb(1);
  state->deleteState=0;break;
  case 100:
- data=str+0x428;
+ data=lbl_80419580;
  if(*(u8 *)&lbl_805703C4 == 0){
- WUD_DEBUGPrint((s32)(str+0x454),data);lbl_805703C4=1;
+ WUD_DEBUGPrint((s32)(lbl_804195AC),data);lbl_805703C4=1;
  NANDOpenAsync(data,lbl_804AB280,2,__wudOpenWiiFitCallback,lbl_804AB30C);
  }break;
  case 101:
  if(*(u8 *)&lbl_805703C4 == 0){lbl_805703C4=1;NANDSeekAsync(lbl_804AB280,0x4af18,0,__wudSeekWiiFitCallback,lbl_804AB30C);}break;
  case 102:
  if(*(u8 *)&lbl_805703C4 == 0){
- WUD_DEBUGPrint((s32)(str+0x468));data=lbl_804AB1A0.devAddr;
- WUD_DEBUGPrint((s32)(str+0x478),data[0],data[1],data[2],data[3],data[4],data[5]);
- WUD_DEBUGPrint((s32)(str+0x498),data[6],data[7],data[8],data[9],data[10],data[11],data[12],data[13]);
- WUD_DEBUGPrint((s32)(str+0x498),data[14],data[15],data[16],data[17],data[18],data[19],data[20],data[21]);
+ WUD_DEBUGPrint((s32)(lbl_804195C0));data=lbl_804AB1A0.devAddr;
+ WUD_DEBUGPrint((s32)(lbl_804195D0),data[0],data[1],data[2],data[3],data[4],data[5]);
+ WUD_DEBUGPrint((s32)(lbl_804195F0),data[6],data[7],data[8],data[9],data[10],data[11],data[12],data[13]);
+ WUD_DEBUGPrint((s32)(lbl_804195F0),data[14],data[15],data[16],data[17],data[18],data[19],data[20],data[21]);
  WUD_DEBUGPrint((s32)" %s\n",data+22);
- WUD_DEBUGPrint((s32)(str+0x4c4),data[128],data[129],data[130],data[131]);
+ WUD_DEBUGPrint((s32)(lbl_8041961C),data[128],data[129],data[130],data[131]);
  lbl_805703C4=1;NANDWriteAsync(lbl_804AB280,data,0x84,__wudUpdateWiiFitCallback,lbl_804AB30C);
  }break;
  case 103:
@@ -1103,7 +1095,7 @@ s32 __wudStackCheckDeviceInfo(void) {
     s32 level;
     WUDDevInfo *p;
     void *q;
-    u8 (*offset)[0x60];
+    WUDDevInfo *offset; /* a byte offset into stdDevs, stepped by one record */
     WUDCB *base=&lbl_804AA480;
     s32 i;
 
@@ -1148,7 +1140,6 @@ void __wudStackHandler(void) {
         u16 d;
         u16 e;
     } info;
-    u8 *str = lbl_80419158;
     WUDCB *base=&lbl_804AA480;
     u8 next;
 
@@ -1167,12 +1158,12 @@ void __wudStackHandler(void) {
         if (base->linkKeyState == 0) {
             OSCancelAlarm(base->alarm);
             BTM_ReadLocalVersion(&info);
-            WUD_DEBUGPrint((s32)(str + 0x524), info.a);
-            WUD_DEBUGPrint((s32)(str + 0x53C), info.b);
-            WUD_DEBUGPrint((s32)(str + 0x554), info.c);
-            WUD_DEBUGPrint((s32)(str + 0x56C), info.e);
-            WUD_DEBUGPrint((s32)(str + 0x584), info.d);
-            WUD_DEBUGPrint((s32)(str + 0x59C), info.b & 0xFFF);
+            WUD_DEBUGPrint((s32)(lbl_8041967C), info.a);
+            WUD_DEBUGPrint((s32)(lbl_80419694), info.b);
+            WUD_DEBUGPrint((s32)(lbl_804196AC), info.c);
+            WUD_DEBUGPrint((s32)(lbl_804196C4), info.e);
+            WUD_DEBUGPrint((s32)(lbl_804196DC), info.d);
+            WUD_DEBUGPrint((s32)(lbl_804196F4), info.b & 0xFFF);
             if ((info.b & 0xFFF) == 0xA7) {
                 __wudAppendRuntimePatch();
             } else {
@@ -1201,7 +1192,7 @@ void __wudInitFlushCallback(s32 arg0) {
     lbl_804AA480.initState = 5;
 }
 
-static inline WUDDevInfo *AllocDevSlotWithStrings_802CEA50(u8 *str) {
+static inline WUDDevInfo *AllocDevSlotWithStrings_802CEA50(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     void WUD_DEBUGPrint(s32, ...);
@@ -1215,7 +1206,7 @@ static inline WUDDevInfo *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     if (lbl_804AA480.syncType == 0) {
         base=&lbl_804AA480;
         q = (u8 *)base; dev = 0;
-        for (n = 0; n < 10; q += sizeof(WUDDevInfo), n++) if (((WUDCB *)q)->stdDevs[0].status == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = &base->stdDevs[n]; break; }
+        for (n = 0; n < 10; q += sizeof(WUDDevInfo), n++) if (((WUDCB *)q)->stdDevs[0].status == 0) { WUD_DEBUGPrint((s32)(lbl_80419424), n); dev = &base->stdDevs[n]; break; }
     } else { base=&lbl_804AA480; dev = base->smpListTail->devInfo; }
     OSRestoreInterrupts(level);
     return dev;
@@ -1239,7 +1230,6 @@ s32 __wudInitDevInfo(void) {
     void SCFlushAsync(s32);
     
     extern s32 _linkedWBC;
-    u8 *str;
     s32 n;
     u8 *k;
     s32 j;
@@ -1254,7 +1244,6 @@ s32 __wudInitDevInfo(void) {
     s32 count;
     s32 added;
 
-    str = lbl_80419158;
     memset(&lbl_804AAD38.s, 0, sizeof(SCBtDeviceInfoArray));
     memset(&lbl_804AC3E0.s, 0, sizeof(SCBtCmpDevInfoArray));
     memset(empty, 0, 6);
@@ -1267,11 +1256,11 @@ s32 __wudInitDevInfo(void) {
     key = (u8 *)&lbl_804AAD38.s.devices[0].info;
     for (i = 0, added = 0; i < 10; i++, key += 0x46, addr += 0x46) {
         if (count == 0) break;
-        if (memcmp(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
+        if (memcmp(key, lbl_804193C0, 0x10) != 0) memset(addr, 0, 0x46);
         if (memcmp(addr, empty, 6) == 0) {
             if (i >= 9) continue;
             for (j = i + 1, k = (u8 *)&lbl_804AAD38.s.devices[j].info; j < 10; k += 0x46, j++) {
-                if (memcmp(k, str + 0x268, 0x10) == 0) {
+                if (memcmp(k, lbl_804193C0, 0x10) == 0) {
                     memcpy(addr, &lbl_804AAD38.s.devices[j], 0x46);
                     memset(&lbl_804AAD38.s.devices[j], 0, 0x46);
                     goto found;
@@ -1283,7 +1272,7 @@ s32 __wudInitDevInfo(void) {
         level = OSDisableInterrupts();
         if (lbl_804AA480.syncType == 0) {
             q = (u8 *)&lbl_804AA480; dev = 0;
-            for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev=&lbl_804AA480.stdDevs[n]; break; }
+            for (n = 0; n < 10; q += sizeof(WUDDevInfo), n++) if (((WUDCB *)q)->stdDevs[0].status == 0) { WUD_DEBUGPrint((s32)(lbl_80419424), n); dev=&lbl_804AA480.stdDevs[n]; break; }
         } else dev=lbl_804AA480.smpListTail->devInfo;
         OSRestoreInterrupts(level);
         if (dev) {
@@ -1295,14 +1284,14 @@ s32 __wudInitDevInfo(void) {
             dev->subclass = 2;
             dev->hhAttrMask = 0x8074;
             dev->appID = 3;
-            WUD_DEBUGPrint((s32)(str + 0x378), dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
-            WUD_DEBUGPrint((s32)(str + 0x5F0), dev);
+            WUD_DEBUGPrint((s32)(lbl_804194D0), dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
+            WUD_DEBUGPrint((s32)(lbl_80419748), dev);
             added++;
             count--;
         }
     }
-    if (_linkedWBC != 0 && memcmp(lbl_804AAD38.s.devices[14].info.devName, str + 0x27C, 0x10) == 0) {
-        dev = AllocDevSlotWithStrings_802CEA50(str);
+    if (_linkedWBC != 0 && memcmp(lbl_804AAD38.s.devices[14].info.devName, lbl_804193D4, 0x10) == 0) {
+        dev = AllocDevSlotWithStrings_802CEA50();
         if (dev == NULL) {
             OSRestoreInterrupts(OSDisableInterrupts());
             added--;
@@ -1317,8 +1306,8 @@ s32 __wudInitDevInfo(void) {
         dev->hhAttrMask = 0x8074;
         dev->appID = 3;
         dev->unk_0x5C = 3;
-        WUD_DEBUGPrint((s32)(str + 0x378), dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
-        WUD_DEBUGPrint((s32)(str + 0x5F0), dev);
+        WUD_DEBUGPrint((s32)(lbl_804194D0), dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
+        WUD_DEBUGPrint((s32)(lbl_80419748), dev);
         memset(&lbl_804AAD38.s.devices[(u8)added], 0, 0x46);
         memcpy(lbl_804AAD38.s.devices[(u8)added].addr, lbl_804AAD38.s.devices[14].addr, 6);
         memcpy(lbl_804AAD38.s.devices[(u8)added].info.devName, lbl_804AAD38.s.devices[14].info.devName, 0x13);
@@ -1352,7 +1341,7 @@ s32 __wudInitDevInfo(void) {
             }
         chk:
             if (known) continue;
-            dev3 = AllocDevSlotWithStrings_802CEA50(str);
+            dev3 = AllocDevSlotWithStrings_802CEA50();
             if (dev3) {
                 memcpy(dev3->devAddr, addr3, 6);
                 memcpy(dev3, key3, 0x40);
@@ -1360,13 +1349,13 @@ s32 __wudInitDevInfo(void) {
                 dev3->status = 1;
                 dev3->unk_0x5B = 1;
                 dev3->unk_0x5C = 3;
-                if (memcmp(dev3->devName, str + 0x5FC, 0x13) == 0) {
+                if (memcmp(dev3->devName, lbl_80419754, 0x13) == 0) {
                     dev3->subclass = 2;
                     dev3->hhAttrMask = 0x8074;
                     dev3->appID = 3;
                 }
-                WUD_DEBUGPrint((s32)(str + 0x378), dev3->devAddr[0], dev3->devAddr[1], dev3->devAddr[2], dev3->devAddr[3], dev3->devAddr[4], dev3->devAddr[5]);
-                WUD_DEBUGPrint((s32)(str + 0x5F0), dev3);
+                WUD_DEBUGPrint((s32)(lbl_804194D0), dev3->devAddr[0], dev3->devAddr[1], dev3->devAddr[2], dev3->devAddr[3], dev3->devAddr[4], dev3->devAddr[5]);
+                WUD_DEBUGPrint((s32)(lbl_80419748), dev3);
                 WUDiMoveTopSmpDevInfoPtr(dev3);
                 cnt--;
             }
@@ -1444,26 +1433,25 @@ u8 __wudGetDevInfoFromWiiFit(void) {
     void SCFlushAsync(s32);
     u32 empty[4]={0,0,0,0};
     u32 stored;
-    u8 *str=lbl_80419158;
-    u8 *path=str+0x428;
+    u8 *path=lbl_80419580;
     char *game="RFNJ";
     s32 status=2;
     s32 result,state;
     u32 checksum;
     SCBtDeviceInfoArray *config; u8 *header;
     if(*(u8*)&lbl_805703C4)return 2;
-    if(!lbl_805703B8 || ((u32)lbl_805703B8&31))OSPanic("WUD.c",0xA90,(char*)str+0x610);
+    if(!lbl_805703B8 || ((u32)lbl_805703B8&31))OSPanic("WUD.c",0xA90,(char*)lbl_80419768);
     switch(lbl_805703C0) {
     case 0:
         result=NANDInit();
         if(result==0)state=1;
         else state=255;
         lbl_805703C0=state;
-        WUD_DEBUGPrint((s32)(str+0x668),result);
+        WUD_DEBUGPrint((s32)(lbl_804197C0),result);
         break;
     case 1:
         if(SCGetProductGameRegion()==0) {
-            WUD_DEBUGPrint((s32)(str+0x454),path);
+            WUD_DEBUGPrint((s32)(lbl_804195AC),path);
             lbl_805703C4=1;lbl_805703BC=0;
             NANDOpenAsync(path,lbl_804AB280,1,__wudNandResultCallback,lbl_804AB30C);
         }else lbl_805703C0=6;
@@ -1479,14 +1467,14 @@ u8 __wudGetDevInfoFromWiiFit(void) {
     case 4:
         memcpy(&lbl_804AB1A0,&lbl_805703B8->rec,128);
         memcpy(&stored,lbl_805703B8->rec.checksum,4);
-        WUD_DEBUGPrint((s32)(str+0x678),stored,stored);
+        WUD_DEBUGPrint((s32)(lbl_804197D0),stored,stored);
         lbl_805703BC=RestoreChecksumCF140(lbl_805703B8->body,sizeof(lbl_805703B8->body),0);
         checksum=RestoreChecksumCF140(&lbl_805703B8->rec,128,lbl_805703BC);
-        WUD_DEBUGPrint((s32)(str+0x688),checksum,checksum);
-        if(stored!=checksum){lbl_805703C0=5;WUD_DEBUGPrint((s32)(str+0x698));break;}
-        if(memcmp(lbl_804AB1A0.devAddr,empty,6)==0){lbl_805703C0=5;WUD_DEBUGPrint((s32)(str+0x6B8));break;}
+        WUD_DEBUGPrint((s32)(lbl_804197E0),checksum,checksum);
+        if(stored!=checksum){lbl_805703C0=5;WUD_DEBUGPrint((s32)(lbl_804197F0));break;}
+        if(memcmp(lbl_804AB1A0.devAddr,empty,6)==0){lbl_805703C0=5;WUD_DEBUGPrint((s32)(lbl_80419810));break;}
         if(memcmp((void*)OSGetAppGamename(),game,4)!=0 &&
-           memcmp(lbl_804AB1A0.linkKey,empty,16)==0){lbl_805703C0=5;WUD_DEBUGPrint((s32)(str+0x6DC));break;}
+           memcmp(lbl_804AB1A0.linkKey,empty,16)==0){lbl_805703C0=5;WUD_DEBUGPrint((s32)(lbl_80419834));break;}
         memset(lbl_805703B8,0,sizeof(WUDWbcSaveFile));
         memset(&lbl_804AAD38.s,0,sizeof(SCBtDeviceInfoArray));
         SCGetBtDeviceInfoArray(&lbl_804AAD38.s);
@@ -1495,10 +1483,10 @@ u8 __wudGetDevInfoFromWiiFit(void) {
         header=lbl_804AB1A0.devAddr;
         memcpy(&config->devices[14].info,header+0x16,0x40);
         memcpy(config->devices[14].info.at_0x14,header+6,16);
-        WUD_DEBUGPrint((s32)(str+0x70C));
-        WUD_DEBUGPrint((s32)(str+0x478),lbl_804AB1A0.devAddr[0],header[1],header[2],header[3],header[4],header[5]);
-        WUD_DEBUGPrint((s32)(str+0x498),header[6],header[7],header[8],header[9],header[10],header[11],header[12],header[13]);
-        WUD_DEBUGPrint((s32)(str+0x498),header[14],header[15],header[16],header[17],header[18],header[19],header[20],header[21]);
+        WUD_DEBUGPrint((s32)(lbl_80419864));
+        WUD_DEBUGPrint((s32)(lbl_804195D0),lbl_804AB1A0.devAddr[0],header[1],header[2],header[3],header[4],header[5]);
+        WUD_DEBUGPrint((s32)(lbl_804195F0),header[6],header[7],header[8],header[9],header[10],header[11],header[12],header[13]);
+        WUD_DEBUGPrint((s32)(lbl_804195F0),header[14],header[15],header[16],header[17],header[18],header[19],header[20],header[21]);
         WUD_DEBUGPrint((s32)" %s\n",header+22);
         SCSetBtDeviceInfoArray(config);
         lbl_805703C4=1;
@@ -1745,14 +1733,10 @@ void * WUDiGetDevInfo(void *arg0);
 void WUDiMoveTopSmpDevInfoPtr(WUDDevInfo *dev);
 
 void WUDiMoveBottomSmpDevInfoPtr(WUDDevInfo *dev);
-#define ENT(n) ((u8 **)(base+0x1C+(n)*12))
-#undef ENT
 
 void WUDiMoveTopStdDevInfoPtr(WUDDevInfo *dev);
 
 void WUDiMoveBottomStdDevInfoPtr(WUDDevInfo *dev);
-#define ENT(n) ((u8 **)(base+0x6C+(n)*12))
-#undef ENT
 
 void WUDiMoveTopOfUnusedStdDevice(WUDDevInfo *arg0);
 
@@ -2005,7 +1989,6 @@ void __wudInstallPatchCallback(s32 arg0) {
  M2C_UNK memcpy(void*,void*,s32);
  void __wudModuleRebootCallback(void);
  
- u8 *base=lbl_80419158;
  u8 msg[0x100];
  s32 n;
  u8 count;
@@ -2013,7 +1996,7 @@ void __wudInstallPatchCallback(s32 arg0) {
  s32 start=lbl_805703C5;
  s32 end=lbl_805703C6;
  if((((u32)end==(u32)start)&&(arg0!=0))||(arg0==0)) {
-  WUD_DEBUGPrint((s32)(base+0x8B0));
+  WUD_DEBUGPrint((s32)(lbl_80419A08));
   BTM_DeviceReset(__wudModuleRebootCallback);
   return;
  }
@@ -2022,12 +2005,9 @@ void __wudInstallPatchCallback(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- { struct { u8 *p; } records;
- records.p=base+0x1A4;
- memcpy(msg+1,records.p+start*0xD+1,bytes);
- }
+ memcpy(msg+1,&lbl_804192FC.cmds[start],bytes);
  lbl_805703C5=(u8)(lbl_805703C5+count);
- WUD_DEBUGPrint((s32)(base+0x8C0));
+ WUD_DEBUGPrint((s32)(lbl_80419A18));
  BTM_VendorSpecificCommand(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))__wudInstallPatchCallback);
 }
 #pragma pop
@@ -2161,19 +2141,19 @@ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 void WUD_DEBUGPrint(s32,...); void *WUDiGetDevInfo(void *);
 s32 memcmp(void*,void*,s32); s32 BTA_DmRemoveDevice(void*); void BTA_HhRemoveDev(u8); M2C_UNK memset(void*,s32,s32);
 
-u8 *str=lbl_80419158; WUDCB *base=&lbl_804AA480;
+WUDCB *base=&lbl_804AA480;
 WUDDevInfo *p; s32 level; u8 type; s32 status;
 level=OSDisableInterrupts();
-WUD_DEBUGPrint((s32)(str+0x9a8));
+WUD_DEBUGPrint((s32)(lbl_80419B00));
 p=WUDiGetDevInfo(arg0);
 if(p) {
-WUD_DEBUGPrint((s32)(str+0x9c0),p->devHandle,p->devAddr[0],p->devAddr[1],p->devAddr[2],p->devAddr[3],p->devAddr[4],p->devAddr[5]);
-WUD_DEBUGPrint((s32)(str+0x9f8));
-if(memcmp(p->devName,str+0x268,16)==0 || (memcmp(p->devName,str+0x27c,16)==0 && _linkedWBC)) {
-WUD_DEBUGPrint((s32)(str+0xa1c));WUD_DEBUGPrint((s32)(str+0xa30),p->devHandle);BTA_HhRemoveDev(p->devHandle);
+WUD_DEBUGPrint((s32)(lbl_80419B18),p->devHandle,p->devAddr[0],p->devAddr[1],p->devAddr[2],p->devAddr[3],p->devAddr[4],p->devAddr[5]);
+WUD_DEBUGPrint((s32)(lbl_80419B50));
+if(memcmp(p->devName,lbl_804193C0,16)==0 || (memcmp(p->devName,lbl_804193D4,16)==0 && _linkedWBC)) {
+WUD_DEBUGPrint((s32)(lbl_80419B74));WUD_DEBUGPrint((s32)(lbl_80419B88),p->devHandle);BTA_HhRemoveDev(p->devHandle);
 }
 status=BTA_DmRemoveDevice(p->devAddr);
-WUD_DEBUGPrint((s32)(str+0xa40),(u8)status);
+WUD_DEBUGPrint((s32)(lbl_80419B98),(u8)status);
 type=p->unk_0x5B;
 if(type==0 || type==2 || (u8)(type+0xfc)<=1U) base->devNums--; else base->devSmpNums--;
 memset(p,0,0x60);
@@ -2183,15 +2163,16 @@ OSRestoreInterrupts(level);
 
 void *WUDiGetDevInfo(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); s32 memcmp(void *,void *,s32);
- u8 *base=(u8 *)&lbl_804AA480; u8 *result=NULL; s32 level; s32 i; u8 *p; u32 address;
- level=OSDisableInterrupts(); p=base+0x124;
- for(i=0;i<10;i++,p+=0x60) {
- if(memcmp(p,arg0,6)==0) {address=(u32)base+i*0x60; result=(u8 *)(address+0xE4); break;}
+ WUDCB *base=&lbl_804AA480; u8 *result=NULL; s32 level; s32 i; u8 *p; u32 address;
+ level=OSDisableInterrupts(); p=base->stdDevs[0].devAddr;
+ for(i=0;i<10;i++,p+=sizeof(WUDDevInfo)) {
+ if(memcmp(p,arg0,6)==0) {result=(u8 *)&base->stdDevs[i]; break;}
  }
- if(!result) {p=base+0x4E4;
- for(i=0;i<6;i++,p+=0x60) {
- if(memcmp(p,arg0,6)==0) {address=(u32)base+i*0x60; result=(u8 *)(address+0x4A4); break;}
+ if(!result) {p=base->smpDevs[0].devAddr;
+ for(i=0;i<6;i++,p+=sizeof(WUDDevInfo)) {
+ if(memcmp(p,arg0,6)==0) {result=(u8 *)&base->smpDevs[i]; break;}
  }}
+
  OSRestoreInterrupts(level); return result;
 }
 
@@ -2310,26 +2291,26 @@ void WUDiMoveTopOfDisconnectedSmpDevice(WUDDevInfo *arg0) {
 void WUDiMoveTopStdDevInfoPtr(WUDDevInfo *dev) {
  s32 memcmp(void *,void *,s32);
  M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
- T_fn_802D15A0_row *row;
+ WUDCB *row;
  s32 offset;
  u8 *scan;
- u8 **entry;
- u8 *base=(u8 *)&lbl_804AA480;
+ WUDDevInfoList *entry;
+ WUDCB *base=&lbl_804AA480;
  M2C_UNK level;
  s32 i;
  level=OSDisableInterrupts();
- for(i=0,scan=base;i<10;i++,scan+=12) {
- if(memcmp(*(u8**)(scan+0x6C)+0x40,dev->devAddr,6)==0) {
- offset=i*12; entry=(u8**)(base+0x6C+offset);
- if(memcmp(**(u8 ***)(base+0x64)+0x40,entry[0]+0x40,6)!=0) {
- row=(T_fn_802D15A0_row *)(base+offset);
- ((u8**)row->f70)[2]=row->f74;
- if(memcmp(**(u8 ***)(base+0x68)+0x40,entry[0]+0x40,6)==0) *(u8**)(base+0x68)=row->f70;
- else ((u8**)row->f74)[1]=row->f70;
- row->f74=*(u8**)(base+0x64);
- (*(u8***)(base+0x64))[1]=(u8*)entry;
- *(u8***)(base+0x64)=entry;
- row->f70=0;
+ for(i=0,scan=(u8 *)base;i<10;i++,scan+=sizeof(WUDDevInfoList)) {
+ if(memcmp(((WUDCB *)scan)->stdList[0].devInfo->devAddr,dev->devAddr,6)==0) {
+ offset=i*sizeof(WUDDevInfoList); entry=(WUDDevInfoList *)((u8 *)base->stdList+offset);
+ if(memcmp(base->stdListHead->devInfo->devAddr,entry->devInfo->devAddr,6)!=0) {
+ row=(WUDCB *)((u8 *)base+offset);
+ row->stdList[0].prev->next=row->stdList[0].next;
+ if(memcmp(base->stdListTail->devInfo->devAddr,entry->devInfo->devAddr,6)==0) base->stdListTail=row->stdList[0].prev;
+ else row->stdList[0].next->prev=row->stdList[0].prev;
+ row->stdList[0].next=base->stdListHead;
+ base->stdListHead->prev=entry;
+ base->stdListHead=entry;
+ row->stdList[0].prev=0;
  }
  break;
  }
@@ -2505,6 +2486,14 @@ void __wudCleanupStackCallback(s32 arg0) {
     WUD_DEBUGPrint((s32) lbl_80419BB4);
 }
 
+/* WUDLinkKeyEvt: the BTA security event data of a link key notification (__wudSecurityEventStackCallback case 3):
+   the device address first, the 16-byte link key at 0xFF, then whether a key was delivered */
+typedef struct WUDLinkKeyEvt {
+    /* 0x000 */ u8 bdAddr[6];
+    /* 0x006 */ u8 unk_0x6[0xF9];
+    /* 0x0FF */ u8 key[16];
+    /* 0x10F */ u8 keyPresent;
+} WUDLinkKeyEvt;
 void __wudSecurityEventStackCallback(u32 arg0, u8 *arg1) {
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
@@ -2525,7 +2514,7 @@ void __wudSecurityEventStackCallback(u32 arg0, u8 *arg1) {
     void WUDiHidHostEventCallback(u32, u8 *);
     void __wudStackHandler0(s32, s32);
 
-    u8 *p = (u8 *)&lbl_804AA480;
+    union { WUDCB *cb; u8 *b; } p;
     u8 *data = arg1;
     WUDDevInfo *q;
     WUDDevInfo *dev;
@@ -2537,53 +2526,55 @@ void __wudSecurityEventStackCallback(u32 arg0, u8 *arg1) {
     u32 status;
     u8 tmp[6];
 
+    p.cb = &lbl_804AA480;
     WUD_DEBUGPrint((s32) lbl_80419BD4);
     switch (arg0) {
     case 0:
-        memcpy(p + 0x702, data, 6);
+        memcpy(p.cb->hostAddr, data, 6);
         WUD_DEBUGPrint((s32) lbl_80419BF0);
-        WUD_DEBUGPrint((s32) lbl_80419C00, p[0x702], p[0x703], p[0x704], p[0x705], p[0x706], p[0x707]);
+        WUD_DEBUGPrint((s32) lbl_80419C00, p.cb->hostAddr[0], p.cb->hostAddr[1], p.cb->hostAddr[2], p.cb->hostAddr[3], p.cb->hostAddr[4], p.cb->hostAddr[5]);
         BTA_HhEnable(0x12, (void *) WUDiHidHostEventCallback);
-        p[0xF] = 1;
-        OSCreateAlarm(p + 0x710);
-        OSSetPeriodicAlarm(p + 0x710, OSGetTime(), (u64) ((*(u32 *) 0x800000F8 / 4) / 1000 * 10), (void (*)(void)) __wudStackHandler0);
-        p[0x708] = 2;
+        p.cb->stackState = 1;
+        OSCreateAlarm(p.cb->alarm);
+        OSSetPeriodicAlarm(p.cb->alarm, OSGetTime(), (u64) ((*(u32 *) 0x800000F8 / 4) / 1000 * 10), (void (*)(void)) __wudStackHandler0);
+        p.cb->libStatus = 2;
         return;
     case 1:
         WUD_DEBUGPrint((s32) lbl_80419C28);
         BTA_CleanUp(__wudCleanupStackCallback);
         return;
     case 2: {
-        struct {u8 *p;} device;
+        struct {WUDDevInfo *p;} device;
         WUD_DEBUGPrint((s32) lbl_80419C3C);
-        if (p[0x6e9] == 0) {
-            p = p + 0x702;
+        if (p.cb->syncType == 0) {
+            p.b = p.cb->hostAddr;
         } else {
-            p = data;
+            p.b = data;
         }
-        device.p = (u8 *)&lbl_804AACD8;
-        if (device.p[0x5b] == 4) {
-            WUDiRemoveDevice(device.p + 0x40);
-            btm_remove_acl(device.p + 0x40);
+        device.p = &lbl_804AACD8;
+        if (device.p->unk_0x5B == 4) {
+            WUDiRemoveDevice(device.p->devAddr);
+            btm_remove_acl(device.p->devAddr);
         }
         lbl_804AACD8.unk_0x5A = 1;
         level = OSDisableInterrupts();
         for (i = 0; i < 6; i++) {
-            tmp[i] = p[5 - i];
+            tmp[i] = p.b[5 - i];
         }
         OSRestoreInterrupts(level);
         BTA_DmPinReply(data, 1, 6, tmp);
         return;
     }
-    case 3:
+    case 3: {
+        WUDLinkKeyEvt *evt = (WUDLinkKeyEvt *)data;
         WUD_DEBUGPrint((s32) lbl_80419C50);
         WUD_DEBUGPrint((s32) lbl_80419C68, data[0], data[1], data[2], data[3], data[4], data[5]);
         WUD_DEBUGPrint((s32) lbl_80419C90,
-            data[0xff], data[0x100], data[0x101], data[0x102], data[0x103], data[0x104], data[0x105],
-            data[0x106], data[0x107], data[0x108], data[0x109], data[0x10a], data[0x10b], data[0x10c],
-            data[0x10d], data[0x10e]);
-        WUD_DEBUGPrint((s32) lbl_80419CEC, data[0x10f]);
-        if (data[0x10f] == 0) {
+            evt->key[0], evt->key[1], evt->key[2], evt->key[3], evt->key[4], evt->key[5], evt->key[6],
+            evt->key[7], evt->key[8], evt->key[9], evt->key[10], evt->key[11], evt->key[12], evt->key[13],
+            evt->key[14], evt->key[15]);
+        WUD_DEBUGPrint((s32) lbl_80419CEC, evt->keyPresent);
+        if (evt->keyPresent == 0) {
             return;
         }
         q=WUDiGetDevInfo(data);
@@ -2592,8 +2583,9 @@ void __wudSecurityEventStackCallback(u32 arg0, u8 *arg1) {
             dev->status = 0xc;
             if (q == NULL) q=dev;
         }
-        memcpy(q->linkKey, data + 0xff, 0x10);
+        memcpy(q->linkKey, evt->key, 0x10);
         return;
+    }
     case 4:
         WUD_DEBUGPrint((s32) lbl_80419CFC);
         return;
@@ -2621,7 +2613,7 @@ reject5:
         status=3;
         if(q->status==2) status=0xc;
         q->status=status;
-        p[0x6e5]++;
+        p.cb->linkedNum++;
         return;
     case 6:
         WUD_DEBUGPrint((s32) lbl_80419D98);
@@ -2630,9 +2622,9 @@ reject5:
         q=WUDiGetDevInfo(data);
         if(q != NULL) {
             q->status=1;
-            p[0x6e5]--;
+            p.cb->linkedNum--;
             dev=&lbl_804AACD8;
-            if(memcmp(dev->devAddr,data,6)==0) p[0xc]=0xff;
+            if(memcmp(dev->devAddr,data,6)==0) p.cb->syncState=0xff;
             if(data[6]==0x15) {
                 for(i=0;(u32)i<4;i++) {
                     buf=lbl_804AAD38.s.devices[(u8)i+0xa].addr;
@@ -2645,13 +2637,13 @@ reject5:
         } else {
             dev=&lbl_804AACD8;
             if(memcmp(dev->devAddr,data,6)==0) {
-                p[0xc]=0xff;
-                p[0x6e5]--;
+                p.cb->syncState=0xff;
+                p.cb->linkedNum--;
             } else WUD_DEBUGPrint((s32)lbl_80419DBC);
         }
-        if (p[0x6e5] >= 0xfa) {
+        if (p.cb->linkedNum >= 0xfa) {
             OSReport((const char *) lbl_80419DD8);
-            p[0x6e5] = 0;
+            p.cb->linkedNum = 0;
         }
         return;
     case 7:
@@ -2709,7 +2701,6 @@ void __wudSearchEventStackCallback(s32 arg0, u8 *arg1) {
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     M2C_UNK memcpy(void *, void *, s32);
     M2C_UNK memset(void *, s32, s32);
-    u8 *str = lbl_80419158;
     u16 v;
     u8 x;
     s32 level;
@@ -2717,7 +2708,7 @@ void __wudSearchEventStackCallback(s32 arg0, u8 *arg1) {
 
     switch (arg0) {
     case 0:
-        WUD_DEBUGPrint((s32)(str + 0xCFC), arg1[0], arg1[1], arg1[2], arg1[3], arg1[4], arg1[5], arg1[6], arg1[7], arg1[8], (s8)arg1[9]);
+        WUD_DEBUGPrint((s32)(lbl_80419E54), arg1[0], arg1[1], arg1[2], arg1[3], arg1[4], arg1[5], arg1[6], arg1[7], arg1[8], (s8)arg1[9]);
         lbl_805703D6 = arg1[9];
         if (lbl_804AA480.syncSkipChecks == 1 || (lbl_804AA480.syncSkipChecks == 0 && (level = OSDisableInterrupts(), x = lbl_804AA480.linkedNum, OSRestoreInterrupts(level), x < 3))) {
             v = 0x1900;
@@ -2727,7 +2718,7 @@ void __wudSearchEventStackCallback(s32 arg0, u8 *arg1) {
         BTM_WritePageTimeout(v);
         return;
     case 1:
-        WUD_DEBUGPrint((s32)(str + 0xD40));
+        WUD_DEBUGPrint((s32)(lbl_80419E98));
         return;
     case 2:
         memcpy(lbl_804AABD0.devAddr, arg1, 6);
@@ -2735,21 +2726,21 @@ void __wudSearchEventStackCallback(s32 arg0, u8 *arg1) {
         t = arg1p->f100;
         lbl_804AABD0.services = t;
         lbl_805703D7 = lbl_805703D7 + 1;
-        WUD_DEBUGPrint((s32)(str + 0xD54), lbl_804AABD0.devAddr[0], lbl_804AABD0.devAddr[1], lbl_804AABD0.devAddr[2], lbl_804AABD0.devAddr[3], lbl_804AABD0.devAddr[4], lbl_804AABD0.devAddr[5], (s32)(lbl_804AABD0.devName), t);
+        WUD_DEBUGPrint((s32)(lbl_80419EAC), lbl_804AABD0.devAddr[0], lbl_804AABD0.devAddr[1], lbl_804AABD0.devAddr[2], lbl_804AABD0.devAddr[3], lbl_804AABD0.devAddr[4], lbl_804AABD0.devAddr[5], (s32)(lbl_804AABD0.devName), t);
         return;
     case 3:
-        WUD_DEBUGPrint((s32)(str + 0xD94));
+        WUD_DEBUGPrint((s32)(lbl_80419EEC));
         lbl_804AA480.syncState = 4;
         return;
     case 4:
-        WUD_DEBUGPrint((s32)(str + 0xDA8));
-        BTM_VendorSpecificCommand(0xFC4C, 0x1C, str + 0x200, 0);
+        WUD_DEBUGPrint((s32)(lbl_80419F00));
+        BTM_VendorSpecificCommand(0xFC4C, 0x1C, lbl_80419358, 0);
         lbl_805703D7 = 0;
         memset(&lbl_804AABD0, 0, sizeof(lbl_804AABD0));
         lbl_804AA480.syncState = 4;
         return;
     default:
-        WUD_DEBUGPrint((s32)(str + 0xDB8));
+        WUD_DEBUGPrint((s32)(lbl_80419F10));
         return;
     }
 }
@@ -2767,31 +2758,30 @@ void OSCreateAlarm(void*);s64 OSGetTime(void);void OSSetPeriodicAlarm(void*,s64,
 void OSPanic(const char*,s32,const char*,...);
 void (*cb2)(s32,s32);
 s32 state; WUDCB *p;
-u8 *str=lbl_80419158;
 s32 level,result;void (*cb)(s32);
 s32 inner;
 WUDCB *base=&lbl_804AA480;
 switch(arg1[0]){
 case 8:{
-WUD_DEBUGPrint((s32)(str+0xDE8));
+WUD_DEBUGPrint((s32)(lbl_80419F40));
 if(!WudBusy802CFE00()){
 level=OSDisableInterrupts();cb2=base->syncStdCB;OSRestoreInterrupts(level);
 if(cb2)cb2(0,0);else __wudStartSyncDevice(0,3,0,0);
 }}break;
 case 9:
-WUD_DEBUGPrint((s32)(str+0xE00));
+WUD_DEBUGPrint((s32)(lbl_80419F58));
 level=OSDisableInterrupts();cb=base->clearDevCB;
 result=-(u32)(WudBusy802CFE00()!=0);OSRestoreInterrupts(level);
 if(cb)cb(result);else {
 p=&lbl_804AA480;
-WUD_DEBUGPrint((s32)(str+0x800));
+WUD_DEBUGPrint((s32)(lbl_80419958));
 level=OSDisableInterrupts();state=(s8)(p->libStatus);OSRestoreInterrupts(level);
 if((u32)state==3 && !WudBusy802CFE00()){
 inner=OSDisableInterrupts();p->deleteState=1;OSCreateAlarm(p->alarm);
 OSSetPeriodicAlarm(p->alarm,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))__wudDeleteHandler0);OSRestoreInterrupts(inner);
 }}break;
 case 10:base->serialPortStatus=arg1[1];break;
-case 16:OSPanic("WUD.c",0x14DE,(char*)str+0xE18);break;
+case 16:OSPanic("WUD.c",0x14DE,(char*)lbl_80419F70);break;
 }
 }
 
@@ -2812,23 +2802,23 @@ void __wudLinkKeyEventStackCallback(u8 *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSPanic(const char*,s32,const char*,...);
  s32 j; s32 type;
- const u8 *str=lbl_80419158; u8 *p; WUDCB *base=&lbl_804AA480;
+ u8 *p; WUDCB *base=&lbl_804AA480;
  s32 i; s32 level; WUDDevInfo *dev; u8 *q;
  switch(type=arg0[0]) {
  case 1:
-  WUD_DEBUGPrint((s32)(str+0xE7C));
+  WUD_DEBUGPrint((s32)(lbl_80419FD4));
   p=arg0+2;
   for(i=0;i<arg0[1];i++) {
    dev=WUDiGetDevInfo(p);
-   WUD_DEBUGPrint((s32)(str+0xE9C),p[0],p[1],p[2],p[3],p[4],p[5]);
-   WUD_DEBUGPrint((s32)(str+0xEC8),p[6],p[7],p[8],p[9],p[10],p[11],p[12],p[13],p[14],p[15],p[16],p[17],p[18],p[19],p[20],p[21]);
+   WUD_DEBUGPrint((s32)(lbl_80419FF4),p[0],p[1],p[2],p[3],p[4],p[5]);
+   WUD_DEBUGPrint((s32)(lbl_8041A020),p[6],p[7],p[8],p[9],p[10],p[11],p[12],p[13],p[14],p[15],p[16],p[17],p[18],p[19],p[20],p[21]);
    if(dev==0) {
     WUDDevInfo *allocated;
-    WUD_DEBUGPrint((s32)(str+0xF24));
+    WUD_DEBUGPrint((s32)(lbl_8041A07C));
     level=OSDisableInterrupts();
     if(lbl_804AA480.syncType==0) {
      q=(u8 *)base; allocated=0; /* q walks the device slots, indexed from the control block */
-     for(j=0;j<10;q+=sizeof(WUDDevInfo),j++) if(((WUDCB *)q)->stdDevs[0].status==0) {WUD_DEBUGPrint((s32)(str+0x2CC),j);allocated=&base->stdDevs[j];break;}
+     for(j=0;j<10;q+=sizeof(WUDDevInfo),j++) if(((WUDCB *)q)->stdDevs[0].status==0) {WUD_DEBUGPrint((s32)(lbl_80419424),j);allocated=&base->stdDevs[j];break;}
     } else allocated=base->smpListTail->devInfo;
     OSRestoreInterrupts(level);
     if(allocated==0) {
@@ -2843,29 +2833,29 @@ void __wudLinkKeyEventStackCallback(u8 *arg0) {
     memcpy(dev->devAddr,p,6); memcpy(dev->linkKey,p+6,0x10);
     if(dev->unk_0x5C==2) dev->unk_0x5C=3;
     memcpy(base->pairAddr,p,6);
-    WUD_DEBUGPrint((s32)(str+0xF48),base->pairAddr[0],base->pairAddr[1],base->pairAddr[2],base->pairAddr[3],base->pairAddr[4],base->pairAddr[5]);
+    WUD_DEBUGPrint((s32)(lbl_8041A0A0),base->pairAddr[0],base->pairAddr[1],base->pairAddr[2],base->pairAddr[3],base->pairAddr[4],base->pairAddr[5]);
    }
    p+=0x16;
   }
   break;
  case 2:
-  WUD_DEBUGPrint((s32)(str+0xF70));
-  WUD_DEBUGPrint((s32)(str+0xF94),arg0[1],*(u16*)(arg0+2),*(u16*)(arg0+4));
+  WUD_DEBUGPrint((s32)(lbl_8041A0C8));
+  WUD_DEBUGPrint((s32)(lbl_8041A0EC),arg0[1],*(u16*)(arg0+2),*(u16*)(arg0+4));
   base->linkKeyState=0;
   break;
  case 3:
-  WUD_DEBUGPrint((s32)(str+0xFC0));
-  WUD_DEBUGPrint((s32)(str+0xFE4),arg0[1],arg0[2]);
+  WUD_DEBUGPrint((s32)(lbl_8041A118));
+  WUD_DEBUGPrint((s32)(lbl_8041A13C),arg0[1],arg0[2]);
   base->linkKeyState=0;
   break;
  case 4:
-  WUD_DEBUGPrint((s32)(str+0x1000));
-  WUD_DEBUGPrint((s32)(str+0xFE4),arg0[1],*(u16*)(arg0+2));
-  if(*(u16*)(arg0+2)==0) WUD_DEBUGPrint((s32)(str+0x1024));
+  WUD_DEBUGPrint((s32)(lbl_8041A158));
+  WUD_DEBUGPrint((s32)(lbl_8041A13C),arg0[1],*(u16*)(arg0+2));
+  if(*(u16*)(arg0+2)==0) WUD_DEBUGPrint((s32)(lbl_8041A17C));
   base->linkKeyState=0;
   break;
  default:
-  OSPanic("WUD.c",0x157A,(char*)str+0x1044);
+  OSPanic("WUD.c",0x157A,(char*)lbl_8041A19C);
   break;
  }
 }
@@ -2873,24 +2863,23 @@ void __wudPowerMangeEventStackCallback(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  void WUD_DEBUGPrint(s32,...);
  s32 memcmp(void*,void*,s32);
  
- u8 *base=lbl_80419158;
  WUDDevInfo *p;
- WUD_DEBUGPrint((s32)(base+0x1054));
- WUD_DEBUGPrint((s32)(base+0x1078),arg3);
+ WUD_DEBUGPrint((s32)(lbl_8041A1AC));
+ WUD_DEBUGPrint((s32)(lbl_8041A1D0),arg3);
  p=WUDiGetDevInfo(arg0);
  if(p!=NULL){
  } else if(memcmp(lbl_804AACD8.devAddr,arg0,6)==0){
  p=&lbl_804AACD8;
  } else {
- WUD_DEBUGPrint((s32)(base+0x108C));
- WUD_DEBUGPrint((s32)(base+0x10D0),arg0[0],arg0[1],arg0[2],arg0[3],arg0[4],arg0[5],arg1);
+ WUD_DEBUGPrint((s32)(lbl_8041A1E4));
+ WUD_DEBUGPrint((s32)(lbl_8041A228),arg0[0],arg0[1],arg0[2],arg0[3],arg0[4],arg0[5],arg1);
  return;
  }
  switch(arg1) {
  case 0:p->status=8;break;
  case 2:p->status=9;break;
  }
- WUD_DEBUGPrint((s32)(base+0x10D0),p->devAddr[0],p->devAddr[1],p->devAddr[2],p->devAddr[3],p->devAddr[4],p->devAddr[5],p->status);
+ WUD_DEBUGPrint((s32)(lbl_8041A228),p->devAddr[0],p->devAddr[1],p->devAddr[2],p->devAddr[3],p->devAddr[4],p->devAddr[5],p->status);
 }
 
 s32 _WUDGetDevAddr(u32 arg0) {

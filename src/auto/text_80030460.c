@@ -17,7 +17,8 @@
 typedef struct T_Obj803E57E0_2C { T_Obj803E57E0_2C_MEMBERS } T_Obj803E57E0_2C;
 /* T_Obj803E57E0_28: what AbkAction202.f28 points to (struct conversion, step 5) */
 #define T_Obj803E57E0_28_MEMBERS \
-    u8 p0[0x56]; \
+    u8 p0[0x10]; \
+    u8 f10[0x46]; /* the second record (fn_80022E7C) */ \
     u16 f56; \
     u16 f58;
 typedef struct T_Obj803E57E0_28 { T_Obj803E57E0_28_MEMBERS } T_Obj803E57E0_28;
@@ -192,7 +193,7 @@ void AbkAction202_CalcPost(AbkAction202 *arg0) {
             arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f28;
-            fn_80022E7C(arg0, (s32)arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
+            fn_80022E7C(arg0, (s32)arg0->f28->f10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
         }
     }
 }

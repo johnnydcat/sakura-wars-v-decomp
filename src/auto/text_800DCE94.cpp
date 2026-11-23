@@ -850,7 +850,8 @@ void SysMainMenu_State9(PmfState800DCE94 *arg0) {
     case 1:
         if (arg0->f70 != 0
             && !(arg0->f70->f4 & 0x80000000)) {
-            ((T_SysMainMenu_State8_p_2 *)arg0->f70)->f4 |= 0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            { volatile Obj803ED904_f54 *task = arg0->f70; task->f4 |= 0x10000000; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+
             arg0->f44 = 30.0f;
             arg0->f4C++;
         }

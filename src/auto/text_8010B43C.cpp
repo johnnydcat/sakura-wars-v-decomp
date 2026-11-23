@@ -1,6 +1,7 @@
 /* Functions from 0x8010B43C to 0x8010C708, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
+#include "cls/GameGlobals.h"
 #include "cls/IzBase.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/SlgFreeCursorUnit.h"
@@ -72,21 +73,6 @@ typedef struct T_fn_8010BA78_obj T_fn_8010BA78_obj;
     s32 fF4; \
     s32 fF8;
 struct Obj803FB980_f46C { Obj803FB980_f46C_MEMBERS };
-typedef struct T_lbl_8056FFBC {
-    u8 p0[0x10];
-    s32 f10;
-    u8 p14[0x54];
-    s32 f68;
-    struct T_lbl_8056FFBC_f6C *f6C;
-    u8 p70[0x1B8];
-    u8 f228[0x18C];
-    u32 f3B4;
-    u8 p3B8[0x7F8];
-    u32 fBB0;
-    s32 fBB4;
-    u8 pBB8[0x188];
-    s32 *fD40;
-} T_lbl_8056FFBC;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     struct SlgUnitTn1TeStateAtkNormal *f88;
@@ -410,7 +396,7 @@ void SlgUnitYubirobo_OnMessage(SlgUnitYubirobo *arg0, s32 arg1) {
         }
         break;
     case 0x4D:
-        r = (void *) SlgUnits_FindByCharId((s32)gSlgWork + 0x64, gSlgFlag->f2A0, 0);
+        r = (void *) SlgUnits_FindByCharId((s32)&gSlgWork->f64_s, gSlgFlag->f2A0, 0);
         if (r != NULL && SlgUnit_IsBoardedOn(arg0, r) != 0) {
             SlgUnit_Unboard(arg0);
         }
@@ -422,14 +408,14 @@ void SlgUnitYubirobo_Slot60(SlgUnitYubirobo *arg0) {
     s32 fn_8010BA78(SlgUnitYubirobo *);
     M2C_UNK SlgUnit_Slot60(void *);
     extern T_lbl_8056FFBC *gSlgWork;
-    s32 *temp_r3;
+    void **temp_r3;
     s32 var_r0;
 
     SlgUnit_Slot60(arg0);
     if (arg0->f8C->f4 == arg0) {
         temp_r3 = gSlgWork->fD40;
         if (temp_r3 != NULL) {
-            var_r0 = *temp_r3;
+            var_r0 = (s32)*temp_r3;
         } else {
             var_r0 = 0;
         }
@@ -512,7 +498,7 @@ s32 SlgUnitYubirobo_ResumeChar(SlgUnitYubirobo *arg0, s32 *arg1) {
     s32 temp_r3;
 
     if (*arg1 >= 0) {
-        temp_r3 = SlgUnits_FindById((s32)gSlgWork + 0x64, *arg1);
+        temp_r3 = SlgUnits_FindById((s32)&gSlgWork->f64_s, *arg1);
         if ((varg0->fAC & 2) && temp_r3 != 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->fAC &= ~2;
             SlgUnit_Board((s32) arg0, temp_r3);
@@ -762,7 +748,7 @@ M2C_UNK fn_8010C0B4(SlgUnitYubiroboStateAtkNormal *arg0) {
     if (!(((volatile u32 *)((u8 *)&arg0->f4))[0] & 1)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 1;
         SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x45, 0, -1);
-        SlgUnit_Board((s32)arg0->f4C, gSlgWork->fBB4);
+        SlgUnit_Board((s32)arg0->f4C, (s32)gSlgWork->fBB4[0]);
         temp_r3 = (Obj803FB8C0_f4C *)arg0->f4C;
         temp_r3->fA4 |= 0x02000000;
         temp_r3->fB0 |= 0x40;

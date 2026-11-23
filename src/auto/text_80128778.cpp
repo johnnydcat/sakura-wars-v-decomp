@@ -2012,7 +2012,7 @@ void SlgUnitTaigaStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
 }
 void SlgUnitTaigaStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitTaigaStateAtkSpecial_dtor(void *, s32);
-    SlgUnitTaigaStateAtkSpecial_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitTaigaStateAtkSpecial_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitChar30005_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
