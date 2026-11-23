@@ -192,7 +192,7 @@ void *fn_80111190(Obj803FC0FC *arg0) {
  fn_801A3E10(arg0);
  id=arg0->f94;
  arg0->f10=lbl_803FC0FC;
- arg0->f34=((u8 *)lbl_803FC0FC)+0x38;
+ arg0->f34=&lbl_803FC0FC[14];
  if(id>=0x1B63) {if((s32)(u32)id<=0x1B64) fn_8036BD48(arg0->f1A8,2,1);}
  return arg0;
 }
@@ -329,7 +329,7 @@ void *fn_80111540(Obj803FC0A8 *arg0, Obj803FC0FC *unused1, s32 unused2, s32 unus
 
     fn_80192BB8(arg0);
     arg0->f10 = lbl_803FC0A8;
-    arg0->f34 = ((u8 *)lbl_803FC0A8) + 0x38;
+    arg0->f34 = &lbl_803FC0A8[14];
     arg0->f74 = 0;
     arg0->f78 = lbl_805727D0;
     arg0->f7C = 0;

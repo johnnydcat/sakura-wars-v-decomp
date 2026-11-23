@@ -344,18 +344,18 @@ void fn_80369EA0(T_fn_80369EA0_arg0 *arg0, s32 arg1, T_fn_80369EA0_arg2 *arg2) {
     if (arg2 != NULL) {
         switch (arg2->f94) {
         case 2:
-            fn_80388100((s32) arg2 + 0x3C, (s32) lbl_803D8D68);
+            fn_80388100((s32)&arg2->f3C, (s32) lbl_803D8D68);
             fn_803881A8(arg2->f3C, 3);
             break;
         case 3:
             fn_803881A8((u8 *)&arg2->f3C, 3);
             break;
         case 4:
-            fn_80388100((s32) arg2 + 0x3C, (s32) lbl_803D8D68);
+            fn_80388100((s32)&arg2->f3C, (s32) lbl_803D8D68);
             fn_803881A8((u8 *)&arg2->f3C, 4);
             break;
         case 6:
-            fn_80388100((s32) arg2 + 0x3C, (s32) lbl_803D8D68);
+            fn_80388100((s32)&arg2->f3C, (s32) lbl_803D8D68);
             fn_803881A8((u8 *)&arg2->f3C, 7);
             break;
         case 5:

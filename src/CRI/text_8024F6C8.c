@@ -2,6 +2,54 @@
 #include "common.h"
 #include "cri/sj.h"
 #include "cri/mwsfd.h"
+/* the trace object attached at lbl_8046E738 (see MWSFD_TRREC): slot 0x24 of its vtable receives each trace block */
+typedef struct MwsfdTraceIf MwsfdTraceIf;
+typedef struct MwsfdTraceVtbl {
+    u8 pad0[0x24];
+    void (*trace)(MwsfdTraceIf *, MWSFD_TRBLK *);
+} MwsfdTraceVtbl;
+struct MwsfdTraceIf {
+    MwsfdTraceVtbl *vt;
+};
+struct Pool_lbl_803CF5AC {
+    char s0[37];
+    char s25[45];
+    char s52[51];
+    char s85[52];
+    char sB9[34];
+    char sDB[33];
+    char sFC[33];
+    char s11D[31];
+    char s13C[40];
+    char s164[40];
+    char s18C[38];
+    char s1B2[25];
+    char s1CB[25];
+    char s1E4[43];
+    char s20F[40];
+    char s237[40];
+    char s25F[53];
+    char s294[109];
+    char s301[30];
+    char s31F[48];
+    char s34F[52];
+    char s383[61];
+    char s3C0[43];
+    char s3EB[35];
+    char s40E[42];
+    char s438[80];
+    char s488[57];
+    char s4C1[35];
+    char s4E4[34];
+    char s506[41];
+    char s52F[27];
+    char s54A[40];
+    char s572[33];
+    char s593[37];
+    char s5B8[211];
+    char s68B[39];
+    char s6B2[42];
+};
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8024F6C8: first parameter of criProcess8026E334 */
 /* MWPLY_OBJ: first parameter of fn_802507D8 */
@@ -44,7 +92,7 @@ extern s32 lbl_804124B0[];
 s32 SJRBF_Create(s32, s32, s32);
 
 s32 MWSFD_Malloc(void *, s32);
-extern const char lbl_803CF5AC[];
+extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
 s32 MWSFLIB_SetErrCode(s32);
 M2C_UNK MWSFSVM_Error(s32, ...);
 M2C_UNK SFD_SetCond(s32, M2C_UNK, s32);
@@ -154,18 +202,18 @@ s32 mwPlyCalcWorkCprmSfd(MWSFD_CRPRM *arg0) {
  s32 count,h,w,size,extra,result,total;
  s32 type, frame;
  t2=0;
- if(!arg0) {MWSFSVM_Error((s32)(lbl_803CF5AC+0x25));return 0;}
+ if(!arg0) {MWSFSVM_Error((s32)(lbl_803CF5AC.s25));return 0;}
  type=arg0->mode;
- if(type==7 || type==6 || type==10) {MWSFSVM_Error((s32)(lbl_803CF5AC+0x52));return 0;}
+ if(type==7 || type==6 || type==10) {MWSFSVM_Error((s32)(lbl_803CF5AC.s52));return 0;}
  if(type==9 || type==8 || type==11) {
- if(fn_80255568()==0) {MWSFSVM_Error((s32)(lbl_803CF5AC+0x85));return 0;}
+ if(fn_80255568()==0) {MWSFSVM_Error((s32)(lbl_803CF5AC.s85));return 0;}
  }
  fn_8024F6C8(arg0,&a,&b,&c,&d,&e,&f);
  if(fn_8024FA7C(arg0)==1) {extra=0;size=0;}
  else {
  count=arg0->nfrm_pool_wk;
  w=arg0->max_width;h=arg0->max_height;
- if(((u32)arg0->buffmt)>3) MWSFSVM_Error((s32)lbl_803CF5AC);
+ if(((u32)arg0->buffmt)>3) MWSFSVM_Error((s32)lbl_803CF5AC.s0);
  w=(w+15)/16*16;h=(h+15)/16*16;
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
@@ -183,7 +231,7 @@ s32 fn_8024FA7C(MWSFD_CRPRM *arg0);
 
 s32 fn_8024FA7C(MWSFD_CRPRM *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
-    extern const char lbl_803CF5AC[];
+    extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
     s32 ok = 1;
     s32 *ptr;
     s32 count;
@@ -206,16 +254,16 @@ s32 fn_8024FA7C(MWSFD_CRPRM *arg0) {
         q10 = (h + 0xF) / 0x10;
         w10 = q10 * 0x10;
         if (size < w10 * h9 + w10 / 2 * h10 * 2 + 0x20) {
-            MWSFSVM_Error((s32) (lbl_803CF5AC + 0xB9));
+            MWSFSVM_Error((s32) (lbl_803CF5AC.sB9));
             ok = 0;
         }
         if (ptr == NULL) {
-            MWSFSVM_Error((s32) (lbl_803CF5AC + 0xDB));
+            MWSFSVM_Error((s32) (lbl_803CF5AC.sDB));
             ok = 0;
         }
         for (i = 0; i < count; i++) {
             if (*ptr == 0) {
-                MWSFSVM_Error((s32) (lbl_803CF5AC + 0xFC));
+                MWSFSVM_Error((s32) (lbl_803CF5AC.sFC));
                 ok = 0;
             }
             ptr++;
@@ -266,7 +314,7 @@ void MWSFCRE_SetSupplySj(MWPLY_OBJ *arg0) {
     }
     if (fn_8027D8C8(obj, (s32)info) != 0) {
         MWSFLIB_SetErrCode(-0x138);
-        MWSFSVM_Error((s32)(lbl_803CF5AC + 0x11D));
+        MWSFSVM_Error((s32)(lbl_803CF5AC.s11D));
     }
 }
 
@@ -296,10 +344,6 @@ s32 fn_8024FD34(void *arg0, MWSFD_CRPRM *arg1, s32 *arg2) {
 
 #pragma use_lmw_stmw on
 
-typedef struct T_fn_8024FE80_i {
-    u8 pad0[0x8];
-    s32 f8;
-} T_fn_8024FE80_i;
 s32 fn_8024FE80(void *arg0, MWSFD_CRPRM *arg1, s32 *arg2) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 count;
@@ -313,7 +357,7 @@ s32 fn_8024FE80(void *arg0, MWSFD_CRPRM *arg1, s32 *arg2) {
     w = arg1->max_width;
     h = arg1->max_height;
     if (((u32)arg1->buffmt) > 3) {
-        MWSFSVM_Error((s32) lbl_803CF5AC);
+        MWSFSVM_Error((s32) lbl_803CF5AC.s0);
     }
     q9 = (w + 0xF) / 0x10;
     w9 = q9 * 0x10;
@@ -327,7 +371,7 @@ s32 fn_8024FE80(void *arg0, MWSFD_CRPRM *arg1, s32 *arg2) {
             ret = -1;
         } else {
             for (i = 0; i < count; i++, arg2++) {
-                *arg2 = ((T_fn_8024FE80_i *)(((u8 *)arg1->x30) + i * 4))->f8;
+                *arg2 = arg1->x30[i + 2];
                 if (*arg2 == 0) {
                     ret = -1;
                 }
@@ -353,7 +397,7 @@ static inline s32 HasAudio80250168(MWSFD_CRPRM *cfg) {
 }
 
 void fn_8024FFE8(s32 arg0, s32 arg1, CriConfig80 *arg2, MWPLY_OBJ *arg3) {
-extern const char lbl_803CF5AC[];
+extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
 if(arg0==1) goto case1; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if(arg0==2) goto case2;
 if(arg0==3) goto case3;
@@ -376,9 +420,9 @@ return; } case3: {
 arg3->rbf_buf=lbl_8046E67C;
 arg3->rbf_bsize=lbl_8046E680[0]-lbl_804124B0[0];
 arg3->rbf_xsize=lbl_804124B0[0];
-return; } case8: MWSFSVM_Error((s32)(lbl_803CF5AC+0x13c));
-return; case9: MWSFSVM_Error((s32)(lbl_803CF5AC+0x164));
-return; case11: MWSFSVM_Error((s32)(lbl_803CF5AC+0x18c));
+return; } case8: MWSFSVM_Error((s32)(lbl_803CF5AC.s13C));
+return; case9: MWSFSVM_Error((s32)(lbl_803CF5AC.s164));
+return; case11: MWSFSVM_Error((s32)(lbl_803CF5AC.s18C));
 return;
 }
 
@@ -390,7 +434,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s32 fn_8027C31C(void *, s32);
     s32 SFD_SetErrFn(void *, s32, s32);
     void MWSFLIB_SfdErrFunc();
-    extern const char lbl_803CF5AC[];
+    extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
     extern s32 lbl_8046E678[];
     extern s32 lbl_80413818[];
     extern s32 lbl_8041383C[];
@@ -428,7 +472,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
         vbuf = a1->nfrm_pool_wk;
         abuf = a1->max_width;
         r18 = a1->max_height;
-        if (((u32)a1->buffmt) > 3) MWSFSVM_Error((s32)lbl_803CF5AC);
+        if (((u32)a1->buffmt) > 3) MWSFSVM_Error((s32)lbl_803CF5AC.s0);
         w16 = (abuf + 15) / 16 * 16;
         h16 = (r18 + 15) / 16 * 16;
         hh = h16 / 2;
@@ -459,12 +503,12 @@ s32 fn_80250168(void *arg0, void *arg1) {
     a0->uni_wksize = 0x120;
     a0->uni_buf = MWSFD_Malloc(a0, 0x120);
     if (vbuf == 0 || abuf == 0 || r18 != 0 || r19 != 0 || p21 == 0 || p26 == 0 || p20 == 0 || p23 == 0 || a0->uni_buf == 0 || p22 == 0) {
-        MWSFSVM_Error((s32)(lbl_803CF5AC + 0x1B2));
+        MWSFSVM_Error((s32)(lbl_803CF5AC.s1B2));
         fn_80255404(a0);
         return 0;
     }
     if (HasAudio80250168(a1) == 1 && (p31 == 0 || p30 == 0)) {
-        MWSFSVM_Error((s32)(lbl_803CF5AC + 0x1CB));
+        MWSFSVM_Error((s32)(lbl_803CF5AC.s1CB));
         fn_80255404(a0);
         return 0;
     }
@@ -496,7 +540,7 @@ mode0: mode=3; goto mode_done;
 mode1: mode=1; goto mode_done;
 mode2: mode=2; goto mode_done;
 mode3: mode=3; goto mode_done;
-mode_default: MWSFSVM_Error((s32)lbl_803CF5AC); mode=3;
+mode_default: MWSFSVM_Error((s32)lbl_803CF5AC.s0); mode=3;
 mode_done:;
     s.words[1] = vbuf;
     s.words[2] = g[3];
@@ -516,18 +560,18 @@ mode_done:;
     handle = (void *)fn_8027C31C(&s, 0);
     if (handle == 0) {
         MWSFLIB_SetErrCode(-0x131);
-        MWSFSVM_Error((s32)(lbl_803CF5AC + 0x1E4));
+        MWSFSVM_Error((s32)(lbl_803CF5AC.s1E4));
         return 0;
     }
     if (SFD_SetErrFn(handle, (s32)MWSFLIB_SfdErrFunc, (s32)a0) != 0) {
         MWSFLIB_SetErrCode(-0x12F);
-        MWSFSVM_Error((s32)(lbl_803CF5AC + 0x20F));
+        MWSFSVM_Error((s32)(lbl_803CF5AC.s20F));
         return 0;
     }
     *(s32 *)p26 = 1;
     a0->x634 = p26;
     if (p26 == 0) {
-        MWSFSVM_Error((s32)(lbl_803CF5AC + 0x237));
+        MWSFSVM_Error((s32)(lbl_803CF5AC.s237));
         return 0;
     }
     q = &a0->x4A4;
@@ -550,7 +594,7 @@ void mwsfcre_AttachPicUsrBuf(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_GetUsePicUsr();
     void fn_80279FD4(s32, s32, s32, s32);
-    extern const char lbl_803CF5AC[];
+    extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
     s32 data;
     s32 count;
     s32 extra;
@@ -558,14 +602,14 @@ void mwsfcre_AttachPicUsrBuf(MWPLY_OBJ *arg0) {
 
     p = arg0->x4BC;
     if (p == NULL) {
-        MWSFSVM_Error((s32) (lbl_803CF5AC + 0x25F));
+        MWSFSVM_Error((s32) (lbl_803CF5AC.s25F));
         return;
     }
     extra = arg0->prm.nfrm_pool_wk;
     count = p->f8;
     data = p->f0;
     if (p->f4 < (extra + 3) * count) {
-        MWSFSVM_Error((s32) (lbl_803CF5AC + 0x294));
+        MWSFSVM_Error((s32) (lbl_803CF5AC.s294));
         return;
     }
     if (MWSFD_GetUsePicUsr() == 1) {
@@ -600,53 +644,45 @@ s32 MWSFCRE_ResetSfdHn(MWPLY_OBJ *arg0) {
 s32 SFD_Stop(void *);
 void MWSFLIB_SfdErrFunc();
 M2C_UNK MWSFSVM_Error(s32,...);
-extern const char lbl_803CF5AC[];
+extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
 void *p=(void *)arg0->sfd;
 arg0->sfd=0;
-if(SFD_Stop(p)) { MWSFSVM_Error((s32)(lbl_803CF5AC+0x31F)); return -1; }
+if(SFD_Stop(p)) { MWSFSVM_Error((s32)(lbl_803CF5AC.s31F)); return -1; }
 arg0->sfd=(s32)p;
 if(SFD_SetErrFn(p,(s32)MWSFLIB_SfdErrFunc,(s32)arg0)) {
-MWSFLIB_SetErrCode(-0x12F); MWSFSVM_Error((s32)(lbl_803CF5AC+0x34F)); return -1;
+MWSFLIB_SetErrCode(-0x12F); MWSFSVM_Error((s32)(lbl_803CF5AC.s34F)); return -1;
 }
 mwsfcre_AttachPicUsrBuf(arg0); return 0;
 }
 
-typedef struct T_fn_80250A2C_deref_obj {
-    u8 pad0[0x24];
-    void (*f24)(void *,void *);
-} T_fn_80250A2C_deref_obj;
 s32 fn_80250A2C(MWSFD_CRPRM *arg0) {
  s32 fn_80250B48(MWSFD_CRPRM *);
  int sprintf(char *, const char *, ...);
- extern const char lbl_803CF5AC[];
+ extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
  extern MWSFD_TRREC lbl_80412660;
- extern void *lbl_8046E738[];
+ extern MwsfdTraceIf *lbl_8046E738[];
  char buf[512];
  s32 result;
- void *obj;
+ MwsfdTraceIf *obj;
  if(lbl_8046E738[0]) {
- sprintf(buf,(char *)lbl_803CF5AC+0x383,arg0->mode,arg0->max_bps,arg0->max_width,arg0->max_height,arg0->nfrm_pool_wk,arg0->nsec,arg0->work,arg0->wksize,arg0->compo,arg0->buffmt,arg0->x28,arg0->x2C,(s32)arg0->x30);
+ sprintf(buf,(char *)lbl_803CF5AC.s383,arg0->mode,arg0->max_bps,arg0->max_width,arg0->max_height,arg0->nfrm_pool_wk,arg0->nsec,arg0->work,arg0->wksize,arg0->compo,arg0->buffmt,arg0->x28,arg0->x2C,(s32)arg0->x30);
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_80412660.in.arg[0].val=buf;
- ((T_fn_80250A2C_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412660.in);
+ obj->vt->trace(obj,&lbl_80412660.in);
  }
  }
  result=fn_80250B48(arg0);
  obj=lbl_8046E738[0];
  if(obj) {
  lbl_80412660.out.arg[0].val=(void *)result;
- ((T_fn_80250A2C_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412660.out);
+ obj->vt->trace(obj,&lbl_80412660.out);
  }
  return result;
 }
 
 s32 fn_80250B48(MWSFD_CRPRM *arg0);
 
-typedef struct T_fn_80250B48_deref_obj {
-    u8 pad0[0x24];
-    void (*f24)(void *, void *);
-} T_fn_80250B48_deref_obj;
 s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  void *MWSFLIB_GetLibWorkPtr();
  void fn_80255554();
@@ -657,19 +693,20 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  void fn_80252F08();
  s32 fn_8027E83C();
  s32 fn_80251420(MWPLY_OBJ *);
- extern const char lbl_803CF5AC[];
+ extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
  extern MWSFD_TRREC lbl_80412734;
- extern void *lbl_8046E738[];
+ extern MwsfdTraceIf *lbl_8046E738[];
  s32 sp20,sp1C,sp18,sp14,sp10,spC,sp8;
  MWSFD_LIBWORK *state; MWSFD_LIBWORK *base; MWPLY_OBJ *p;
  s32 i,ok,handle,flag;
  s32 tmp504,tmp5c,tmpc8; SJ tmp524;
  MWSFD_LIBWORK *obj;
+ MwsfdTraceIf *tr;
 
- if (arg0==NULL) { MWSFSVM_Error((s32)(lbl_803CF5AC+0x3C0)); return 0; }
+ if (arg0==NULL) { MWSFSVM_Error((s32)(lbl_803CF5AC.s3C0)); return 0; }
  ok=1;
- if (arg0->buffmt!=0 && arg0->buffmt!=3) { MWSFSVM_Error((s32)(lbl_803CF5AC+0x3EB)); ok=0; }
- if (arg0->nfrm_pool_wk>0xE) { MWSFSVM_Error((s32)(lbl_803CF5AC+0x40E)); ok=0; }
+ if (arg0->buffmt!=0 && arg0->buffmt!=3) { MWSFSVM_Error((s32)(lbl_803CF5AC.s3EB)); ok=0; }
+ if (arg0->nfrm_pool_wk>0xE) { MWSFSVM_Error((s32)(lbl_803CF5AC.s40E)); ok=0; }
  if (ok!=1) return 0;
  base=MWSFLIB_GetLibWorkPtr();
  i=0;
@@ -680,14 +717,14 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
   if (i==8) break;
   p++;
  }
- if (i==8) { MWSFLIB_SetErrCode(-0xB); MWSFSVM_Error((s32)(lbl_803CF5AC+0x438)); return 0; }
+ if (i==8) { MWSFLIB_SetErrCode(-0xB); MWSFSVM_Error((s32)(lbl_803CF5AC.s438)); return 0; }
  state=MWSFLIB_GetLibWorkPtr();
  flag=0;
  if (arg0->work==0) {
   if (state->malloc_fn==0) flag=-1;
   if (state->free_fn==0) flag=-1;
  }
- if (flag==-1) { MWSFSVM_Error((s32)(lbl_803CF5AC+0x488)); return 0; }
+ if (flag==-1) { MWSFSVM_Error((s32)(lbl_803CF5AC.s488)); return 0; }
  if (p!=NULL) memset(p,0,0x690);
  p->cwk_buf=arg0->work;
  p->cwk_size=arg0->wksize;
@@ -731,17 +768,17 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  handle=fn_80250168(p,&p->prm);
  p->sfd=handle;
  if (handle==0) {
-  MWSFSVM_Error((s32)(lbl_803CF5AC+0x4C1));
+  MWSFSVM_Error((s32)(lbl_803CF5AC.s4C1));
   mwPlyRequestStop(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.in);
+   tr->vt->trace(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.out);
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
+   tr->vt->trace(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -753,17 +790,17 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  tmp504=SJRBF_Create(p->rbf_buf,p->rbf_bsize,p->rbf_xsize);
  p->sji=tmp504;
  if (tmp504==0) {
-  MWSFSVM_Error((s32)(lbl_803CF5AC+0x4E4));
+  MWSFSVM_Error((s32)(lbl_803CF5AC.s4E4));
   mwPlyRequestStop(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.in);
+   tr->vt->trace(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.out);
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
+   tr->vt->trace(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -772,17 +809,17 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  tmp524=SJUNI_Create(1,p->uni_buf,p->uni_wksize);
  p->uni_sj= tmp524;
  if (tmp524==0) {
-  MWSFSVM_Error((s32)(lbl_803CF5AC+0x506));
+  MWSFSVM_Error((s32)(lbl_803CF5AC.s506));
   mwPlyRequestStop(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.in);
+   tr->vt->trace(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.out);
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
+   tr->vt->trace(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -811,15 +848,15 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  p->stm=tmp5c;
  if (tmp5c==0) {
   mwPlyRequestStop(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.in);
+   tr->vt->trace(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.out);
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
+   tr->vt->trace(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -831,15 +868,15 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  LSC_SetStmHndl((void *)p->lsc,p->stm);
  if (fn_80251420(p)==-1) {
   mwPlyRequestStop(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.in);
+   tr->vt->trace(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.out);
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
+   tr->vt->trace(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -847,17 +884,17 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  }
  tmpc8=((s32 (*)(s32,s32,s32,s32))fn_8024E944)(p->sfx_wk,p->sfx_wksiz,arg0->max_width,arg0->max_height);
  if (tmpc8==0) {
-  MWSFSVM_Error((s32)(lbl_803CF5AC+0x52F));
+  MWSFSVM_Error((s32)(lbl_803CF5AC.s52F));
   mwPlyRequestStop(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.in);
+   tr->vt->trace(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.out);
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
+   tr->vt->trace(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -867,17 +904,17 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  ((void (*)(void *,s32))fn_8024EAFC)(p,p->prm.compo);
  p->x4C0= fn_8024EC00(p);
  if (fn_8024ECB0(p)!=0) {
-  MWSFSVM_Error((s32)(lbl_803CF5AC+0x54A));
+  MWSFSVM_Error((s32)(lbl_803CF5AC.s54A));
   mwPlyRequestStop(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
    lbl_80412734.in.arg[0].val=p;
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.in);
+   tr->vt->trace(tr,&lbl_80412734.in);
   }
   MWSFCRE_DestroySfd(p);
-  obj=lbl_8046E738[0];
-  if (obj!=NULL) {
-   ((T_fn_80250B48_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80412734.out);
+  tr=lbl_8046E738[0];
+  if (tr!=NULL) {
+   tr->vt->trace(tr,&lbl_80412734.out);
   }
   obj=MWSFLIB_GetLibWorkPtr();
   obj->nhn-=1;
@@ -909,7 +946,7 @@ s32 fn_80251420(MWPLY_OBJ *arg0) {
     void fn_80255404(void *);
     s32 fn_8024EBDC(void *);
     M2C_UNK MWSFSVM_Error(s32, ...);
-    extern const char lbl_803CF5AC[];
+    extern const struct Pool_lbl_803CF5AC lbl_803CF5AC;
     MWSFD_CRPRM *p;
     s32 temp;
     s32 result;
@@ -919,7 +956,7 @@ s32 fn_80251420(MWPLY_OBJ *arg0) {
     temp = fn_8024E93C(arg0->prm.max_width, p->max_height);
     result = MWSFD_Malloc(arg0, temp);
     if (result == 0) {
-        MWSFSVM_Error((s32) (lbl_803CF5AC + 0x572));
+        MWSFSVM_Error((s32) (lbl_803CF5AC.s572));
         fn_80255404(arg0);
         return -1;
     }
@@ -928,7 +965,7 @@ s32 fn_80251420(MWPLY_OBJ *arg0) {
     if (fn_8024EBDC(p) == 1) {
         result2 = MWSFD_Malloc(arg0, 0x20000);
         if (result2 == 0) {
-            MWSFSVM_Error((s32) (lbl_803CF5AC + 0x593));
+            MWSFSVM_Error((s32) (lbl_803CF5AC.s593));
             fn_80255404(arg0);
             return -1;
         }
@@ -941,28 +978,25 @@ s32 fn_80251420(MWPLY_OBJ *arg0) {
     return 0;
 }
 
-typedef struct T_fn_80251514_deref_p {
-    u8 pad0[0x24];
-    void (*f24)(void *, void *);
-} T_fn_80251514_deref_p;
 M2C_UNK mwSfdDestroy(void *arg0) {
     void *MWSFLIB_GetLibWorkPtr();
     void mwPlyRequestStop();
     M2C_UNK MWSFCRE_DestroySfd(MWPLY_OBJ *);
     extern MWSFD_TRREC lbl_80412734;
-    extern void *lbl_8046E738[];
+    extern MwsfdTraceIf *lbl_8046E738[];
     MWSFD_LIBWORK *p;
+    MwsfdTraceIf *tr;
 
     mwPlyRequestStop();
-    p = lbl_8046E738[0];
-    if (p != NULL) {
+    tr = lbl_8046E738[0];
+    if (tr != NULL) {
         lbl_80412734.in.arg[0].val = arg0;
-        ((T_fn_80251514_deref_p *)(*(void **)p))->f24(p, &lbl_80412734.in);
+        tr->vt->trace(tr, &lbl_80412734.in);
     }
     MWSFCRE_DestroySfd(arg0);
-    p = lbl_8046E738[0];
-    if (p != NULL) {
-        ((T_fn_80251514_deref_p *)(*(void **)p))->f24(p, &lbl_80412734.out);
+    tr = lbl_8046E738[0];
+    if (tr != NULL) {
+        tr->vt->trace(tr, &lbl_80412734.out);
     }
     p = MWSFLIB_GetLibWorkPtr();
     p->nhn -= 1;
@@ -989,7 +1023,7 @@ M2C_UNK MWSFCRE_DestroySfd(MWPLY_OBJ *arg0) {
         if (((s32)arg0->sfx) != 0) {
             ((void (*)(s32)) fn_8024E948)((s32)arg0->sfx);
         }
-        if (((u8 *)arg0->lsc) != 0) {
+        if (arg0->lsc != 0) {
             LSC_Destroy((u8 *)arg0->lsc);
         }
         if (arg0->stm != 0) {
@@ -1009,13 +1043,13 @@ M2C_UNK MWSFCRE_DestroySfd(MWPLY_OBJ *arg0) {
         }
         if (arg0->sfd != 0 && fn_8027C940(arg0->sfd) != 0) {
             MWSFLIB_SetErrCode(-0x132);
-            MWSFSVM_Error((s32) (lbl_803CF5AC + 0x301));
+            MWSFSVM_Error((s32) (lbl_803CF5AC.s301));
         }
-        fn_80254F70((s32) arg0 + 0x5D8);
-        fn_80254F70((s32) arg0 + 0x600);
+        fn_80254F70((s32) &arg0->sst[0]);
+        fn_80254F70((s32) &arg0->sst[1]);
         fn_80255404(arg0);
         if (fn_80255560(arg0) != 0) {
-            MWSFSVM_Error((s32) (lbl_803CF5AC + 0x5B8));
+            MWSFSVM_Error((s32) (lbl_803CF5AC.s5B8));
         }
         memset(arg0, 0, 0x690);
         arg0->used = 0;
@@ -1031,17 +1065,17 @@ void fn_80251710(s32 arg0, s32 arg1, s32 arg2) {
     p->mem_obj = arg2;
 }
 
-s32 fn_80251760(void *arg0, s32 arg1) {
+s32 fn_80251760(MWPLY_OBJ *arg0, s32 arg1) {
     u32 temp_r5;
     s32 var_r6;
 
-    temp_r5 = (*(u32 *)((char *)(arg0) + 0x54C)) + arg1;
-    if (temp_r5 > (u32) (*(u32 *)((char *)(arg0) + 0x544))) {
+    temp_r5 = arg0->cwk_used + arg1;
+    if (temp_r5 > (u32) arg0->cwk_size) {
         var_r6 = 0;
     } else {
-        var_r6 = (*(s32 *)((char *)(arg0) + 0x548));
-        (*(u32 *)((char *)(arg0) + 0x54C)) = temp_r5;
-        (*(s32 *)((char *)(arg0) + 0x548)) = (s32) (var_r6 + arg1);
+        var_r6 = arg0->cwk_ptr;
+        arg0->cwk_used = temp_r5;
+        arg0->cwk_ptr = (s32) (var_r6 + arg1);
     }
     return var_r6;
 }
@@ -1066,7 +1100,9 @@ M2C_UNK fn_802517D8(s32 arg0) {
 
 typedef struct T_fn_80251818_data T_fn_80251818_data;
 #define T_fn_80251818_data_MEMBERS \
-    u8 p0[0x4]; \
+    u8 f0; \
+    u8 f1; \
+    u8 p2[0x2]; \
     s32 f4; \
     s32 f8; \
     s32 fC; \
@@ -1075,35 +1111,38 @@ typedef struct T_fn_80251818_data T_fn_80251818_data;
     s32 f18; \
     u8 p1C[0x4]; \
     s32 f20; \
-    u8 p24[0x8]; \
-    s32 f2C;
+    u8 p24[0x4]; \
+    u8 f28; \
+    u8 p29[0x3]; \
+    s32 f2C; \
+    u8 p30[0x10];
 struct T_fn_80251818_data { T_fn_80251818_data_MEMBERS };
 void mwPlyGetHdrInf(s32 arg0,s32 arg1,CriInfo72 *arg2) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 
 void fn_80270EA4(s32,s32,void *);
 CriInfo72 info;
-u8 data[64];
+T_fn_80251818_data data;
 s32 kind;
-if(!arg0 || !arg2) {MWSFSVM_Error((s32)(lbl_803CF5AC+0x68B));return;}
+if(!arg0 || !arg2) {MWSFSVM_Error((s32)(lbl_803CF5AC.s68B));return;}
 memset(&info,0,0x48);
 memset(arg2,0,0x48);
-if(arg1<=0) {MWSFSVM_Error((s32)(lbl_803CF5AC+0x6B2));return;}
-fn_80270EA4(arg0,arg1,data);
-if((s32)data[0]!=1 || (s32)data[1]!=1) {*arg2=info;arg2->words[0]=0;return;}
+if(arg1<=0) {MWSFSVM_Error((s32)(lbl_803CF5AC.s6B2));return;}
+fn_80270EA4(arg0,arg1,&data);
+if((s32)data.f0!=1 || (s32)data.f1!=1) {*arg2=info;arg2->words[0]=0;return;}
 kind=0;
-if(((T_fn_80251818_data *)data)->f4==0) {
-if(((T_fn_80251818_data *)data)->f8!=0 && ((T_fn_80251818_data *)data)->fC==0) kind=2;
+if(data.f4==0) {
+if(data.f8!=0 && data.fC==0) kind=2;
 } else {
 kind=1;
-if(((T_fn_80251818_data *)data)->fC==0) kind=3;
+if(data.fC==0) kind=3;
 }
 info.words[1]=kind;
-info.words[2]=((T_fn_80251818_data *)data)->f14;
-info.words[3]=((T_fn_80251818_data *)data)->f18;
-info.words[6]=((T_fn_80251818_data *)data)->f20;
-info.words[13]=((T_fn_80251818_data *)data)->f2C;
-info.words[14]=(s8)data[0x28];
+info.words[2]=data.f14;
+info.words[3]=data.f18;
+info.words[6]=data.f20;
+info.words[13]=data.f2C;
+info.words[14]=(s8)data.f28;
 fn_8024C624(arg0,arg1,&info);
 info.words[0]=info.words[1]!=0;
 *arg2=info;
@@ -1160,4 +1199,42 @@ s32 lbl_8046E680[0x2C] = {0};
 
 /* .rodata of this file (0x803CF5A8-0x803CFC88), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") const f32 lbl_803CF5A8 = 0.5f;
-const char lbl_803CF5AC[0x6DC] = "E206011 MwsfdCrePrm: illigal buffmt.\0E1122613 mwPlyCalcWorkCprmSfd: cprm is NULL.\0E7092501 mwPlyCalcWorkCprmSfd: M4V is not support.\0E7092502 mwPlyCalcWorkCprmSfd: H264 is not support.\0E6081102 outer_frmpool_size error\0E9102201 outer_frmpool_ptr error\0E6081103 outer_frmpool_ptr error\0E20010703B MWSFCRE_SetSupplySj\0E09101602 ENV_ASVD_H264 is not support.\0E09101601 ENV_ASVD_H264 is not support.\0E09101601 ENV_H264_TS is not support.\0E2053002 not enough work\0E4041301 not enough work\0E20010703C mwPlyCreateSofdec: create error\0E20010703D mwPlyCreateSofdec: set errcb\0E410142 mwPlyCreateSofdec: can't skghn.\0E02120501 Internal Error: mwsfcre_AttachPicUsrBuf().\0E02120502 mwsfcre_AttachPicUsrBuf(): usrdatbuf is short.\0E02120503 mwPlyAttachPicUsrBuf(): bufsize is short.\0E20010703E MWSFCRE_DestroySfd\0E0203261 MWSFCRE_ResetSfdHn: SFD_Stop() failed.\0E0203262 MWSFCRE_ResetSfdHn: SFD_SetErrFn() failed.\0%ld, %ld, %ld, %ld, %ld, %ld, %p, %ld, %ld, %d, %ld, %ld, %p\0E1122612 mwPlyCreateSofdec : cprm is NULL.\0E3012102 Buffer format is invalid.\0E4110901 Number of frame pool exceeds 14.\0E4061801 mwPlyCreateSofdec: Number of MWPLY handles exceeds its maximum number.\0E2053006 mwPlyCreateSofdec: Didn't set malloc/free func.\0E2012 mwPlyCreate:can't create SFD\0E2013 mwPlyCreate:can't create SJ\0E08102901 mwPlyCreate:can't create uniSJ\0E201185 can't create SfxHn\0E201212 mwPlyCreate: can't set AddInfSJ\0E2053003 not enough work: sfx_wk\0E2053004 not enough work: ainfsj_buf\0E2053005 forgot free.\0E410251 mwPlyGetHdrInfWithKey: parameter is illigal.\0E7060501 mwPlyGetHdrAudioDetail(): NULL pointer\0E7060502 mwPlyGetHdrAudioDetail(): bsize is too small.\0E7060503 SFH_Create return NULL.\0E204161 mwPlyGetHdrInf(): NULL pointer\0E204162 mwPlyGetHdrInf(): bufsize error\0\0";
+const struct Pool_lbl_803CF5AC lbl_803CF5AC = {
+    "E206011 MwsfdCrePrm: illigal buffmt.",
+    "E1122613 mwPlyCalcWorkCprmSfd: cprm is NULL.",
+    "E7092501 mwPlyCalcWorkCprmSfd: M4V is not support.",
+    "E7092502 mwPlyCalcWorkCprmSfd: H264 is not support.",
+    "E6081102 outer_frmpool_size error",
+    "E9102201 outer_frmpool_ptr error",
+    "E6081103 outer_frmpool_ptr error",
+    "E20010703B MWSFCRE_SetSupplySj",
+    "E09101602 ENV_ASVD_H264 is not support.",
+    "E09101601 ENV_ASVD_H264 is not support.",
+    "E09101601 ENV_H264_TS is not support.",
+    "E2053002 not enough work",
+    "E4041301 not enough work",
+    "E20010703C mwPlyCreateSofdec: create error",
+    "E20010703D mwPlyCreateSofdec: set errcb",
+    "E410142 mwPlyCreateSofdec: can't skghn.",
+    "E02120501 Internal Error: mwsfcre_AttachPicUsrBuf().",
+    "E02120502 mwsfcre_AttachPicUsrBuf(): usrdatbuf is short.\0E02120503 mwPlyAttachPicUsrBuf(): bufsize is short.",
+    "E20010703E MWSFCRE_DestroySfd",
+    "E0203261 MWSFCRE_ResetSfdHn: SFD_Stop() failed.",
+    "E0203262 MWSFCRE_ResetSfdHn: SFD_SetErrFn() failed.",
+    "%ld, %ld, %ld, %ld, %ld, %ld, %p, %ld, %ld, %d, %ld, %ld, %p",
+    "E1122612 mwPlyCreateSofdec : cprm is NULL.",
+    "E3012102 Buffer format is invalid.",
+    "E4110901 Number of frame pool exceeds 14.",
+    "E4061801 mwPlyCreateSofdec: Number of MWPLY handles exceeds its maximum number.",
+    "E2053006 mwPlyCreateSofdec: Didn't set malloc/free func.",
+    "E2012 mwPlyCreate:can't create SFD",
+    "E2013 mwPlyCreate:can't create SJ",
+    "E08102901 mwPlyCreate:can't create uniSJ",
+    "E201185 can't create SfxHn",
+    "E201212 mwPlyCreate: can't set AddInfSJ",
+    "E2053003 not enough work: sfx_wk",
+    "E2053004 not enough work: ainfsj_buf",
+    "E2053005 forgot free.\0E410251 mwPlyGetHdrInfWithKey: parameter is illigal.\0E7060501 mwPlyGetHdrAudioDetail(): NULL pointer\0E7060502 mwPlyGetHdrAudioDetail(): bsize is too small.\0E7060503 SFH_Create return NULL.",
+    "E204161 mwPlyGetHdrInf(): NULL pointer",
+    "E204162 mwPlyGetHdrInf(): bufsize error\0\0"
+};

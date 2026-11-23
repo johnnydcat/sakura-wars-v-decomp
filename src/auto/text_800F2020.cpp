@@ -17,7 +17,8 @@ typedef struct T_fn_800F2194_arg0 T_fn_800F2194_arg0;
 typedef struct T_fn_800F2598_arg0 T_fn_800F2598_arg0;
 typedef struct T_fn_800F2930_arg0 T_fn_800F2930_arg0;
 #define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0xD40]; \
+    u8 p0[0x64]; \
+    u8 f64[0xCDC]; /* embedded object */ \
     s32 *fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define Obj80406F80_f4C_MEMBERS \
@@ -270,7 +271,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 s32 offset; u32 i; T_fn_800F283C_arg1 *obj; s32 flagsB; s32 flagsA;
 fn_803ABC68(arg0);
 if(arg0->f4CC>=0) {
-obj=(T_fn_800F283C_arg1 *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f4CC);
+obj=(T_fn_800F283C_arg1 *)fn_8019F284((s32)&lbl_8056FFBC->f64,arg0->f4CC);
 if(obj!=NULL) {
 obj->fBC=arg0->fBC;
 obj->fC0=arg0->fC0;
@@ -310,13 +311,14 @@ void fn_800F2330(Obj803F8594 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     Obj80406E20V *obj;
 
+    Obj80406E20V *arg0_s = (Obj80406E20V *)arg0;
     if (arg0->f4CC >= 0) {
-        obj = (Obj80406E20V *) fn_8019F284(((s32)lbl_8056FFBC) + 0x64, arg0->f4CC);
+        obj = (Obj80406E20V *) fn_8019F284((s32)&lbl_8056FFBC->f64, arg0->f4CC);
         if (obj != NULL) {
             obj->f54 &= ~0x10000;
             obj->f54 &= ~2;
             obj->m801C01AC();
-            ((Obj80406E20V *) arg0)->m801BFB38();
+            arg0_s->m801BFB38();
             arg0->f60 &= ~0x20;
         }
     }
@@ -479,7 +481,7 @@ void *fn_800F283C(Obj803F8498 *arg0, T_fn_800F283C_arg1 *arg1, s32 unused2, s32 
     arg0->f10 = ((u8 *)lbl_803F8498);
     arg0->f34 = &lbl_803F8498[14];
     if (arg1->f4CC >= 0) {
-        obj = (T_fn_800F283C_arg1 *)fn_8019F284(((s32)lbl_8056FFBC) + 0x64, arg1->f4CC);
+        obj = (T_fn_800F283C_arg1 *)fn_8019F284((s32)&lbl_8056FFBC->f64, arg1->f4CC);
         arg1->f4CC = -1;
         obj->fBC = arg1->fBC;
         obj->fC0 = arg1->fC0;

@@ -5,6 +5,11 @@
 #include "cls/Obj803EC724.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DF4E0.hpp"
+struct Pool_lbl_803C0C08 {
+    char s0[43];
+    char s2B[32];
+    char s4B[37];
+};
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -262,7 +267,7 @@ void *fn_80168818(Obj80403530 *arg0, s32 arg1, s32 arg2) {
     s32 *p;
 
     fn_800177E8(arg0);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32)&arg0->f34, arg2);
     arg0->f10 = lbl_80403530;
     arg0->f34 = &lbl_80403530[14];
     arg0->f0 = 0x20315342;
@@ -295,7 +300,7 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     M2C_UNK fn_8019DFC4(s32);
     extern T_lbl_8056FF88 *lbl_8056FF88;
     extern T_lbl_8056FF90 *lbl_8056FF90;
-    extern const char lbl_803C0C08[];
+    extern const struct Pool_lbl_803C0C08 lbl_803C0C08;
     void *bufA;
     void *bufB;
     u32 *b;
@@ -349,7 +354,7 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     }
     size = fn_801CCFB4(arg1, 3);
     if (size > lbl_8056FF90->fC) {
-        fn_8000ED4C(lbl_803C0C08);
+        fn_8000ED4C(lbl_803C0C08.s0);
         goto fail;
     }
     fn_8037EDD0(lbl_8056FF90->f8, (s32)arg1, size);
@@ -371,10 +376,10 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
         fn_8019DFC4(0);
         lbl_8056FFBC->f0 = 1;
     }
-    fn_8000ECA8(lbl_803C0C08 + 0x2B);
+    fn_8000ECA8(lbl_803C0C08.s2B);
     return 1;
 fail:
-    fn_8000ED4C(lbl_803C0C08 + 0x4B);
+    fn_8000ED4C(lbl_803C0C08.s4B);
     if (bufA) fn_8037D0E8(bufA, 0);
     if (bufB) fn_8037D0E8(bufB, 0);
     return 0;
@@ -458,6 +463,10 @@ void *lbl_80403530[20] = {
 
 /* data (moved from auto_data/rodata_803C0250.c) */
 extern const char lbl_803C0B80[136] = "[SLG][SlgArmsText] pCnk is NULL.\000[SLG][SlgArmsText] GnuTextGtpaInitParam it failed.\000[SLG][SlgArmsText] GnuTextGtpaPrint it failed.";
-extern const char lbl_803C0C08[112] = "[Error][SLG][BS1] File size is over memory\000[SLG][BS1 ] Load BS1 completed.\000[Error][SLG][BS1 ] Load BS1 failed.";
+extern const struct Pool_lbl_803C0C08 lbl_803C0C08 = {
+    "[Error][SLG][BS1] File size is over memory",
+    "[SLG][BS1 ] Load BS1 completed.",
+    "[Error][SLG][BS1 ] Load BS1 failed.\0"
+};
 
 } /* extern "C" */

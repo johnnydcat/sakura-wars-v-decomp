@@ -417,6 +417,21 @@ s32 fn_8019F8C0(void *);
 
 #pragma cplusplus on
 #include "cpp/Obj80406E20.hpp"
+struct Pool_lbl_803C4670 {
+    char s0[28];
+    char s1C[46];
+    char s4A[24];
+    char s62[51];
+    char s95[53];
+    char sCA[61];
+    char s107[59];
+    char s142[54];
+    char s178[38];
+    char s19E[47];
+    char s1CD[53];
+    char s202[13];
+    char s20F[57];
+};
 
 extern "C" Ret801C8D28 fn_801C8D28(void *);
 
@@ -634,12 +649,12 @@ void fn_801C577C(Obj80406FD8 *);
 M2C_UNK fn_8000ECA8(const char *,...);
 M2C_UNK fn_8000ED4C(char *,...);
 
-extern const char lbl_803C4670[];
+extern const struct Pool_lbl_803C4670 lbl_803C4670;
 
 extern Obj80406FD8 *lbl_80570010;
 void *p; s32 parent; s32 parent4;
 fn_800177E8(arg0,arg1);
-fn_8019A248((s32)arg0+0x34,(s32)arg2);
+fn_8019A248((s32)&arg0->f34,(s32)arg2);
 arg0->f10=lbl_80406FD8;
 arg0->f34=lbl_80406FD8 + 14;
 arg0->f0=0x534E5553;
@@ -672,23 +687,23 @@ arg0->f48->f2F58=0;
 p=fn_8000D760(0x8C); if(p) p=fn_8016C240(p);
 arg0->f48->f0=p;
 if(!arg0->f48->f0) goto fail;
-p=fn_8000D760(0x48); if(p) {parent4=(s32)arg0; if(arg0) parent4=(s32)arg0+0x34; p=fn_801B99F0(p,parent4);}
+p=fn_8000D760(0x48); if(p) {parent4=(s32)arg0; if(arg0) parent4=(s32)&arg0->f34; p=fn_801B99F0(p,parent4);}
 arg0->f7C= (s32)(p); if(!p) goto fail;
 p=fn_8001787C(0x34); if(p) p=(void*)fn_800177E8(p,(s32)arg0);
 arg0->f74= (s32)(p); if(!p) goto fail;
 p=fn_8001787C(0x34); if(p) p=(void*)fn_800177E8(p,(s32)arg0);
 arg0->f78=p; if(!p) goto fail;
-p=fn_8001787C(0x6A0); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)arg0+0x34; p=fn_801A9248(p,(s32)arg0,parent);}
+p=fn_8001787C(0x6A0); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)&arg0->f34; p=fn_801A9248(p,(s32)arg0,parent);}
 arg0->f54=p; if(!p) goto fail;
-p=fn_8001787C(0x5C); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)arg0+0x34; p=fn_80163F20(p,arg0->f74,parent);}
+p=fn_8001787C(0x5C); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)&arg0->f34; p=fn_80163F20(p,arg0->f74,parent);}
 arg0->f94= (s32)(p); if(!p) goto fail;
-p=fn_8001787C(0x108); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)arg0+0x34; p=fn_801A6888(p,(s32)arg0,parent);}
+p=fn_8001787C(0x108); if(p) {parent=(s32)arg0; if(arg0) parent=(s32)&arg0->f34; p=fn_801A6888(p,(s32)arg0,parent);}
 arg0->f98=p; if(!p) goto fail;
-fn_8000ECA8(lbl_803C4670);
+fn_8000ECA8(lbl_803C4670.s0);
 return arg0;
 fail:
 fn_801C577C(arg0);
-fn_8000ED4C((char*)lbl_803C4670+0x1C);
+fn_8000ED4C((char*)lbl_803C4670.s1C);
 arg0->f4|=0x40000000;
 return arg0;
 }
@@ -697,12 +712,12 @@ return arg0;
 void fn_801C1F98(Obj80406FD8 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void fn_801C577C(Obj80406FD8 *);
-    extern const char lbl_803C4670[];
+    extern const struct Pool_lbl_803C4670 lbl_803C4670;
     extern Obj80406FD8 *lbl_80570010;
 
     fn_801C577C(arg0);
     lbl_80570010 = NULL;
-    fn_8000ECA8(lbl_803C4670 + 0x4A);
+    fn_8000ECA8(lbl_803C4670.s4A);
     arg0->f18 |= 0x80000000;
 }
 
@@ -1160,7 +1175,7 @@ void fn_801C2AEC(T_fn_801C2AEC_arg0 *arg0,const T_fn_801C2AEC_arg1 *arg1) {
 s32 fn_801C2B50(Obj80406FD8 *arg0) {
 void *fn_80140C68(void*,void*,s32,void*,void*,s32);
 extern T_lbl_8056FF68 *lbl_8056FF68; extern s32 lbl_8056FF6C;
-extern const char lbl_803C4670[];
+extern const struct Pool_lbl_803C4670 lbl_803C4670;
 void fn_801C2DEC(Obj80406FD8 *);
 M2C_UNK fn_800A6B68(void*,s32,s32);
 M2C_UNK fn_8037D0E8(void*,M2C_UNK);
@@ -1168,10 +1183,10 @@ Variant v;
 s32 stride, off; T_fn_801C2B50_data *data; u32 i; s32 value; T_fn_801C2B50_obj *obj; T_fn_801C2B50_entry *entry; void *table; S_Actor_TypeEntry_801C1D1C *resource; void *base; T_fn_801C2B50_actor *actor; S8019F284 *manager; u32 index,id;
 data=*(void**)arg0->f48;
 if(!(data->f4&0x20000000)) return 0;
-if(lbl_8056FF68->f20C>=data->f5C) {fn_8000ED4C((char*)lbl_803C4670+0x62);return 0;}
+if(lbl_8056FF68->f20C>=data->f5C) {fn_8000ED4C((char*)lbl_803C4670.s62);return 0;}
 fn_801C2DEC(arg0);
 arg0->f48->f1C0=data->f50[lbl_8056FF68->f20C];
-if(arg0->f48->f1C0>99) {fn_8000ED4C((char*)lbl_803C4670+0x95,99,arg0->f48->f1C0);arg0->f48->f1C0=99;}
+if(arg0->f48->f1C0>99) {fn_8000ED4C((char*)lbl_803C4670.s95,99,arg0->f48->f1C0);arg0->f48->f1C0=99;}
 fn_800A6B68(&v,1,5);
 if(v.type==0)i=v.value.i;else if(v.type==1)i=(s32)v.value.f;else i=0;
 if((s32)&v.obj!=0){obj=v.obj;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);}
@@ -1263,7 +1278,7 @@ extern "C" M2C_UNK fn_800A6B68(void *,s32,s32);
 
 extern "C" void fn_8016FB80(s32);
 extern "C" void fn_801C2FA8(Obj80406FD8 *arg0,s32 arg1,s32 arg2) {
-extern const char lbl_803C4670[];
+extern const struct Pool_lbl_803C4670 lbl_803C4670;
 extern s32 lbl_8056FF6C;
 extern T_lbl_8056FF68 *lbl_8056FF68;
 extern S8019C7D0 *lbl_8056FF88;
@@ -1275,15 +1290,15 @@ S801A67E0 *p;
 u32 i,count;
 s32 offset;
 manager=arg0->f48;
-if(&manager->f1C4==NULL) {fn_8000ED4C((char*)lbl_803C4670+0xCA);return;}
+if(&manager->f1C4==NULL) {fn_8000ED4C((char*)lbl_803C4670.sCA);return;}
 S801A67E0 *obj =0;
 count=manager->f1C0;
 for(i=0,offset=0;i<count;i++,offset+=4) {
 p=(S801A67E0 *)(M2C_FIELD((void*)((u32)manager+offset),void**,0x34));
 if((u32)arg1==((u32)p->f90)){obj=p;break;}
 }
-if(!obj){fn_8000ED4C((char*)lbl_803C4670+0x107);return;}
-if(obj->fAC&1){fn_8000ED4C((char*)lbl_803C4670+0x142);arg0->f48->f4=0;return;}
+if(!obj){fn_8000ED4C((char*)lbl_803C4670.s107);return;}
+if(obj->fAC&1){fn_8000ED4C((char*)lbl_803C4670.s142);arg0->f48->f4=0;return;}
 if(obj->f3F8!=3){
 manager->f4_1=obj;
 if(!lbl_8056FF6C) lbl_8056FF68->f1C=arg1;
@@ -1332,7 +1347,7 @@ extern "C" M2C_UNK fn_801C6614(void *);
 #pragma opt_loop_invariants off
 extern "C" void fn_801C3378(Obj80406FD8 *arg0) {
 
-extern const char lbl_803C4670[];
+extern const struct Pool_lbl_803C4670 lbl_803C4670;
 extern T_lbl_8044AF00 lbl_8044AF00;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern T_lbl_8056FF68 *lbl_8056FF68;
@@ -1344,15 +1359,15 @@ s32 count;
 s32 mode;
 BOOL unset;
 fn_801C319C(arg0);
-mode=fn_8019F8C0((void*)((s32)arg0+0x34));
+mode=fn_8019F8C0((void*)(&arg0->f34));
 first=1;
 for(;;) {
 count=arg0->f48->f4E0;
 for(i=0,off=0;i<(u32)count;off+=4,i++) {
 obj=fn_8019F284(&lbl_8056FFBC->f64,*(s32*)((u8 *)arg0->f48->f354 + off));
 if(lbl_8056FF68->f10<=obj->f98) {
-((StateObj*)((s32)arg0+0x34))->SetState(7);
-((StateObj*)((s32)arg0+0x34))->SetState(6);
+((StateObj*)(&arg0->f34))->SetState(7);
+((StateObj*)(&arg0->f34))->SetState(6);
 }
 if(fn_801C128C(obj)) {
 lbl_8044AF00.f630=0;
@@ -1364,7 +1379,7 @@ obj->f7C=value;
 if(!fn_801C6614(obj)) {
 obj->f98=fn_801BEBE8(obj);
 obj->f9C++;
-fn_8000ECA8(lbl_803C4670+0x178,obj->f90,obj->f94);
+fn_8000ECA8(lbl_803C4670.s178,obj->f90,obj->f94);
 continue;
 }
 }else fn_801C6614(obj);
@@ -1379,7 +1394,7 @@ return;
 }
 if(first){first=0;fn_801C319C(arg0);}else break;
 }
-fn_8000ED4C((char*)lbl_803C4670+0x19E);
+fn_8000ED4C((char*)lbl_803C4670.s19E);
 }
 #pragma pop
 #pragma cplusplus off
@@ -1451,7 +1466,7 @@ void *fn_801C39F0(Obj80406FD8 *arg0, s32 arg1, u32 arg2, s32 arg3, const Vec4Cop
 extern s32 lbl_8056FF6C;
 extern T_lbl_8056FF68 *lbl_8056FF68;
 
-extern const char lbl_803C4670[];
+extern const struct Pool_lbl_803C4670 lbl_803C4670;
 void *fn_80140C68(void *,void *,s32,void *,void *,s32);
 struct { s32 zero; u32 entry[4]; s32 id; Vec4Copy pos; u32 rot[4]; Vec4Copy scale; s32 flag; s32 tail[2]; } data;
 
@@ -1477,7 +1492,7 @@ table=game->f64;
 base=table->f54;
 if(!base || arg2>=table->f58) entry=NULL;
 else entry=(S801C39F0_entry *)((u8*)base+arg2*16);
-if(!entry) { fn_8000ED4C((char*)lbl_803C4670+0x1CD,arg2); return NULL; }
+if(!entry) { fn_8000ED4C((char*)lbl_803C4670.s1CD,arg2); return NULL; }
 base=game->f50;
 if(base) resource=(S801A67E0 *)(base->f20+arg3*0x17C); else resource=NULL;
 fn_8037EEDC(((u8*)&data),0,0x54);
@@ -1640,7 +1655,7 @@ void *fn_801CC8E8(void *,void *,const char *,s32);
 void fn_801CCE20(void *,s32,s32);
 void fn_801CCE4C(void *,s32,s32);
 void *fn_8001787C(s32); s32 fn_800116AC(void);
-extern T_lbl_8056FFBC *lbl_8056FFBC; extern const char lbl_803C4670[];
+extern T_lbl_8056FFBC *lbl_8056FFBC; extern const struct Pool_lbl_803C4670 lbl_803C4670;
 T_fn_801C410C_p *p; s32 value; void *obj; s32 check;
 arg0->f9C=arg1;
 arg0->fA0=arg2;
@@ -1650,7 +1665,7 @@ check=fn_801CC084(p->f94)==0;
 if(check) {
 value=(s32)fn_801CD5DC(p->f94,M2C_FIELD(lbl_8056FFBC->f50->f20,s32 *,arg2*0x17C)!=0);
 obj=fn_8001787C(0x58);
-if(obj) obj=fn_801CC8E8(obj,arg0,lbl_803C4670+0x202,value);
+if(obj) obj=fn_801CC8E8(obj,arg0,lbl_803C4670.s202,value);
 arg0->f60=obj;
 if(arg3) fn_801CCE4C(arg0->f60,fn_800116AC(),0);
 else fn_801CCE20(arg0->f60,fn_800116AC(),0);
@@ -1995,7 +2010,7 @@ extern "C" void fn_801C4808(Obj80406FD8 *arg0) { Body801C4808(arg0); }
 extern "C" void *fn_801CE0D8(void);
 #pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 extern "C" void fn_801C4BD0(Obj80406FD8 *arg0, u32 arg1) {
-extern const char lbl_803C4670[];
+extern const struct Pool_lbl_803C4670 lbl_803C4670;
 
 extern s32 lbl_8056FF6C;
 
@@ -2004,7 +2019,7 @@ S8019F284 *p;
 s32 id;
 obj=(T_fn_801C4BD0_obj *)fn_8019F284(&lbl_8056FFBC->f64,arg1);
 if(obj) {
-fn_8000ECA8(lbl_803C4670+0x20F,((void*(*)(s32))fn_801CE0D8)(obj->f94),obj->f90);
+fn_8000ECA8(lbl_803C4670.s20F,((void*(*)(s32))fn_801CE0D8)(obj->f94),obj->f90);
 fn_801A5B18(obj,2,0,0,1,0.0f);
 id=obj->f94;
 if(!lbl_8056FF6C) lbl_8056FF68->f24=id;
@@ -2192,17 +2207,18 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 void * fn_801CE0D8(void);
 
 #pragma cplusplus off
-const char lbl_803C4670[584] = 
-    "[SLG][UnitSys] Initialized.\0"
-    "[Error][SLG][UnitSys] Fail in initialization.\0"
-    "[SLG][UnitSys] Release.\0"
-    "[Error][SLG][UnitSys] Illigal unit mapping id : %d\0"
-    "[Error][SLG][UnitSys] Unit placeing num over %d.: %d\0"
-    "[Error][SLG][UnitSys] Cannot set active before mapping unit.\0"
-    "[Error][SLG][UnitSys] Cannot set active to not exist unit.\0"
-    "[Error][SLG][UnitSys] Appoint to active dead unit.:%d\0"
-    "[SLG][Unit] Skip Unit Turn:%d Char:%d\0"
-    "[Error][SLG][Unit] Turn target unit not found.\0"
-    "[Error][SLG][Unit] Generate number is not found.: %d\0"
-    "def+SLG/UNIT\0"
-    "[SLG][UnitSys] PulloutUnit() UnitName=%s, UnitId=%d.\0\0\0\0";
+const struct Pool_lbl_803C4670 lbl_803C4670 = {
+    "[SLG][UnitSys] Initialized.",
+    "[Error][SLG][UnitSys] Fail in initialization.",
+    "[SLG][UnitSys] Release.",
+    "[Error][SLG][UnitSys] Illigal unit mapping id : %d",
+    "[Error][SLG][UnitSys] Unit placeing num over %d.: %d",
+    "[Error][SLG][UnitSys] Cannot set active before mapping unit.",
+    "[Error][SLG][UnitSys] Cannot set active to not exist unit.",
+    "[Error][SLG][UnitSys] Appoint to active dead unit.:%d",
+    "[SLG][Unit] Skip Unit Turn:%d Char:%d",
+    "[Error][SLG][Unit] Turn target unit not found.",
+    "[Error][SLG][Unit] Generate number is not found.: %d",
+    "def+SLG/UNIT",
+    "[SLG][UnitSys] PulloutUnit() UnitName=%s, UnitId=%d.\0\0\0\0"
+};

@@ -24,6 +24,24 @@ typedef struct Vfn_80146524_arg0 { u8 p0[0x38]; f32 f38; f32 f3C; f32 f40; f32 f
     struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_80146298 { S_SelValue8013AC4C_80146298_MEMBERS } S_SelValue8013AC4C_80146298;
 #include "cls/Obj80406F80.h"
+struct Pool_lbl_803BF8B0 {
+    char s0[31];
+    char s1F[29];
+    char s3C[25];
+    char s55[23];
+    char s6C[34];
+    char s8E[100];
+    char sF2[26];
+    char s10C[78];
+    char s15A[25];
+    char s173[23];
+    char s18A[29];
+    char s1A7[27];
+    char s1C2[34];
+    char s1E4[32];
+    char s204[40];
+    char s22C[44];
+};
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804053F0_f400 Obj804053F0_f400;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -38,7 +56,8 @@ struct Obj804053F0_f400 { Obj804053F0_f400_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
-    u8 p14[0xB9C]; \
+    u8 p14[0x50]; \
+    u8 f64[0xB4C]; /* embedded object */ \
     s32 fBB0; \
     s32 fBB4; \
     u8 pBB8[0x188]; \
@@ -128,14 +147,14 @@ void *fn_80146298(Obj8040138C *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 1, arg2);
     arg0->f10 = ((u8 *)lbl_8040138C);
-    arg0->f14 = ((u8 *)lbl_8040138C) + 0xC;
+    arg0->f14 = &lbl_8040138C[3];
     arg0->f0 = 0x5442414E;
     arg0->f34 = 0;
-    fn_8000ECA8((void *) lbl_803BF8B0);
+    fn_8000ECA8((void *)lbl_803BF8B0.s0);
     return arg0;
 }
 
@@ -144,12 +163,12 @@ M2C_UNK fn_80146308(Obj8040138C *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_8040138C);
-        arg0->f14 = ((u8 *)lbl_8040138C) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x1F));
+        arg0->f14 = &lbl_8040138C[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s1F);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -188,14 +207,14 @@ void *fn_8014642C(Obj80401360 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 2, arg2);
     arg0->f10 = ((u8 *)lbl_80401360);
-    arg0->f14 = ((u8 *)lbl_80401360) + 0xC;
+    arg0->f14 = &lbl_80401360[3];
     arg0->f0 = 0x564D414E;
     arg0->f34 = 0;
-    fn_8000ECA8((void *) (lbl_803BF8B0 + 0x3C));
+    fn_8000ECA8((void *)lbl_803BF8B0.s3C);
     return arg0;
 }
 
@@ -204,12 +223,12 @@ M2C_UNK fn_801464A0(Obj80401360 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80401360);
-        arg0->f14 = ((u8 *)lbl_80401360) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x55));
+        arg0->f14 = &lbl_80401360[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s55);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -270,17 +289,17 @@ void *fn_80146690(Obj80401334 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 3, arg2);
     arg0->f10 = ((u8 *)lbl_80401334);
-    arg0->f14 = ((u8 *)lbl_80401334) + 0xC;
+    arg0->f14 = &lbl_80401334[3];
     arg0->f0 = 0x4E41414E;
     arg0->f34 = 0;
     arg0->f40_f = 0.0f;
     arg0->f3C = 0;
     arg0->f38 = 0;
-    fn_8000ECA8((void *) (lbl_803BF8B0 + 0x6C));
+    fn_8000ECA8((void *)lbl_803BF8B0.s6C);
     return arg0;
 }
 
@@ -289,12 +308,12 @@ void *fn_80146714(Obj80401334 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80401334);
-        arg0->f14 = ((u8 *)lbl_80401334) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x8E));
+        arg0->f14 = &lbl_80401334[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s8E);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -441,14 +460,14 @@ void *fn_80146C80(Obj80401308 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 5, arg2);
     arg0->f10 = ((u8 *)lbl_80401308);
-    arg0->f14 = ((u8 *)lbl_80401308) + 0xC;
+    arg0->f14 = &lbl_80401308[3];
     arg0->f0 = 0x4447414E;
     arg0->f34 = 0;
-    fn_8000ECA8((void *) (lbl_803BF8B0 + 0xF2));
+    fn_8000ECA8((void *)lbl_803BF8B0.sF2);
     return arg0;
 }
 
@@ -457,12 +476,12 @@ void *fn_80146CF4(Obj80401308 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80401308);
-        arg0->f14 = ((u8 *)lbl_80401308) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x10C));
+        arg0->f14 = &lbl_80401308[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s10C);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -497,14 +516,14 @@ void *fn_80146E14(Obj804012DC *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 7, arg2);
     arg0->f10 = ((u8 *)lbl_804012DC);
-    arg0->f14 = ((u8 *)lbl_804012DC) + 0xC;
+    arg0->f14 = &lbl_804012DC[3];
     arg0->f0 = 0x4C594E53;
     arg0->f34 = 0;
-    fn_8000ECA8((void *) (lbl_803BF8B0 + 0x15A));
+    fn_8000ECA8((void *)lbl_803BF8B0.s15A);
     return arg0;
 }
 
@@ -513,12 +532,12 @@ void *fn_80146E88(Obj804012DC *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_804012DC);
-        arg0->f14 = ((u8 *)lbl_804012DC) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x173));
+        arg0->f14 = &lbl_804012DC[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s173);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -553,14 +572,14 @@ void *fn_80146FA8(Obj804012B0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 8, arg2);
     arg0->f10 = ((u8 *)lbl_804012B0);
-    arg0->f14 = ((u8 *)lbl_804012B0) + 0xC;
+    arg0->f14 = &lbl_804012B0[3];
     arg0->f0 = 0x4E41414E;
     arg0->f34 = 0;
-    fn_8000ECA8((void *) (lbl_803BF8B0 + 0x18A));
+    fn_8000ECA8((void *)lbl_803BF8B0.s18A);
     return arg0;
 }
 
@@ -569,12 +588,12 @@ void *fn_8014701C(Obj804012B0 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_804012B0);
-        arg0->f14 = ((u8 *)lbl_804012B0) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x1A7));
+        arg0->f14 = &lbl_804012B0[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s1A7);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -609,14 +628,14 @@ void *fn_80147138(Obj80401284 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 9, arg2);
     arg0->f10 = ((u8 *)lbl_80401284);
-    arg0->f14 = ((u8 *)lbl_80401284) + 0xC;
+    arg0->f14 = &lbl_80401284[3];
     arg0->f0 = 0x5547414E;
     arg0->f34 = 0;
-    fn_8000ECA8((void *) (lbl_803BF8B0 + 0x1C2));
+    fn_8000ECA8((void *)lbl_803BF8B0.s1C2);
     return arg0;
 }
 
@@ -625,12 +644,12 @@ void *fn_801471AC(Obj80401284 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80401284);
-        arg0->f14 = ((u8 *)lbl_80401284) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x1E4));
+        arg0->f14 = &lbl_80401284[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s1E4);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -665,14 +684,14 @@ void *fn_801472CC(Obj80401258 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     fn_801474CC(arg0, arg1, 0xF, arg2);
     arg0->f10 = ((u8 *)lbl_80401258);
-    arg0->f14 = ((u8 *)lbl_80401258) + 0xC;
+    arg0->f14 = &lbl_80401258[3];
     arg0->f0 = 0x4D414F41;
     arg0->f34 = 0;
-    fn_8000ECA8((void *) (lbl_803BF8B0 + 0x204));
+    fn_8000ECA8((void *)lbl_803BF8B0.s204);
     return arg0;
 }
 
@@ -681,12 +700,12 @@ void *fn_80147340(Obj80401258 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BF8B0[];
+    extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0;
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80401258);
-        arg0->f14 = ((u8 *)lbl_80401258) + 0xC;
-        fn_8000ECA8((void *) (lbl_803BF8B0 + 0x22C));
+        arg0->f14 = &lbl_80401258[3];
+        fn_8000ECA8((void *)lbl_803BF8B0.s22C);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -708,7 +727,7 @@ extern T_lbl_8056FF68 *lbl_8056FF68;
         /* fallthrough */
     case 1:
         {
-            s32 temp_r3 = fn_8019F284((s32)lbl_8056FFBC + 0x64, lbl_8056FF68->f20);
+            s32 temp_r3 = fn_8019F284((s32)&lbl_8056FFBC->f64, lbl_8056FF68->f20);
             lbl_8056FFBC->fBB0 = 1;
             lbl_8056FFBC->fBB4 = temp_r3;
             fn_801A5B18(arg0->f2C, 0xE, 1, 1, 1, 0.0f);
@@ -766,6 +785,23 @@ void fn_801474C4(s32 arg0, s32 arg1) {
 }
 
 /* data (moved from auto_data/rodata_803BF608.c) */
-extern const u8 lbl_803BF8B0[600] = "[SLG][Think] Start begin turn.\0[SLG][Think] End begin turn.\0[SLG][Think] Start move.\0[SLG][Think] End move.\0[SLG][Think] Start attack normal.\0[SLG][Think] End attack normal.\0[SLG][Think] Start attack special.\0[SLG][Think] End attack special.\0[SLG][Think] Start guard.\0[SLG][Think] End guard.\0[SLG][Think] Start recover.\0[SLG][Think] End recover.\0[SLG][Think] Start yell.\0[SLG][Think] End yell.\0[SLG][Think] Start end turn.\0[SLG][Think] End end turn.\0[SLG][Think] Start generate unit.\0[SLG][Think] End generate unit.\0[SLG][Think] Start cannon force attack.\0[SLG][Think] End cannon force attack.";
+extern const struct Pool_lbl_803BF8B0 lbl_803BF8B0 = {
+    "[SLG][Think] Start begin turn.",
+    "[SLG][Think] End begin turn.",
+    "[SLG][Think] Start move.",
+    "[SLG][Think] End move.",
+    "[SLG][Think] Start attack normal.",
+    "[SLG][Think] End attack normal.\0[SLG][Think] Start attack special.\0[SLG][Think] End attack special.",
+    "[SLG][Think] Start guard.",
+    "[SLG][Think] End guard.\0[SLG][Think] Start recover.\0[SLG][Think] End recover.",
+    "[SLG][Think] Start yell.",
+    "[SLG][Think] End yell.",
+    "[SLG][Think] Start end turn.",
+    "[SLG][Think] End end turn.",
+    "[SLG][Think] Start generate unit.",
+    "[SLG][Think] End generate unit.",
+    "[SLG][Think] Start cannon force attack.",
+    "[SLG][Think] End cannon force attack.\0\0\0\0\0\0"
+};
 
 } /* extern "C" */

@@ -269,7 +269,7 @@ while (DVDLowIntType == 0) {}
 if ((u32)DVDLowIntType != 1) { OSReport("\nOSExec(): Failed to exec %d in %d\n",DVDLowIntType,0x3F5); __OSReturnToMenuForError(); }
 
 }
-title=*(u64 *)((u8 *)tmd+0x184);
+title=*(u64 *)(&tmd[97]);
 rc=ESP_InitLib();if(rc!=0){OSReport("\nOSExec(): Failed to exec %d in %d\n",rc,0x400);__OSHotResetForError();}
 rc=ESP_GetTicketViews(title,0,&count);if(count!=1 || rc!=0){OSReport("\nOSExec(): Failed to exec %d in %d\n",rc,0x409);__OSHotResetForError();}
 views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);

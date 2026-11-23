@@ -32,6 +32,12 @@ typedef struct S80098230 {
 typedef struct S80098334 { S80098334_MEMBERS } S80098334;
 #include "cls/Obj803EC450.h"
 #include "cls/Obj80409D10.h"
+struct Pool_lbl_803B88D8 {
+    char s0[20];
+    char s14[22];
+    char s2A[18];
+    char s3C[28];
+};
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80098114_arg1 T_fn_80098114_arg1;
 typedef struct T_fn_80098114_arg1_f8 T_fn_80098114_arg1_f8;
@@ -142,7 +148,7 @@ void *fn_800B8988(void *, s32);
 s32 fn_800B8A9C(void *, s32);
 void fn_8000ED4C(const char *, ...);
 s32 fn_80098114(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
-    extern const char lbl_803B88D8[];
+    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
     Obj803DFE00V *child = arg0->f1C;
     s32 res;
     Obj803EC4D8 *obj;
@@ -151,17 +157,17 @@ s32 fn_80098114(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
         arg0->f1C = 0;
     }
     res = arg1->f8->f38;
-    if (res == 0) { fn_8000ED4C(lbl_803B88D8); return 0; }
+    if (res == 0) { fn_8000ED4C(lbl_803B88D8.s0); return 0; }
     obj = (Obj803EC4D8 *)fn_8000D760(0x134);
     if (obj != NULL) obj = (Obj803EC4D8 *)fn_800B8988(obj, res);
     arg0->f1C = (Obj803DFE00V *)obj;
     if (arg0->f4 & 0x8000)
         obj->f128 |= 0x2000;
     if (fn_800B8A9C(arg0->f1C, arg1->fC) == 0) {
-        fn_8000ED4C(lbl_803B88D8 + 0x14); return 0;
+        fn_8000ED4C(lbl_803B88D8.s14); return 0;
     }
     ((Obj803EC4D8 *)arg0->f1C)->f128 &= 0x7FFF;
-    M2C_FIELD(arg0->f1C, s32 *, 0xF0) &= ~0x8000;
+    ((Obj803EC4D8 *)arg0->f1C)->fF0 &= ~0x8000;
     return 1;
 }
 
@@ -177,18 +183,18 @@ s32 fn_80098230(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
     M2C_UNK fn_80096D40(s32, s32, s32 *);
     s32 fn_800B8A9C(void *, s32);
     M2C_UNK fn_800B8B6C(void *, f32);
-    extern const char lbl_803B88D8[];
+    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
 
     s32 sp8;
     S80098230_f1C *p;
 
     p = arg0->f1C;
     if (p == NULL) {
-        fn_8000ED4C(lbl_803B88D8 + 0x2A);
+        fn_8000ED4C(lbl_803B88D8.s2A);
         return 0;
     }
     if (fn_800B8A9C(p, arg1->f8) == 0) {
-        fn_8000ED4C(lbl_803B88D8 + 0x14);
+        fn_8000ED4C(lbl_803B88D8.s14);
         return 0;
     }
     if (arg1->f4 >= 2) {
@@ -207,11 +213,11 @@ s32 fn_80098230(S80098230 *arg0, T_fn_80098230_arg1 *arg1) {
 s32 fn_80098334(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
     void fn_8000ED4C(const char *, ...);
     M2C_UNK fn_800B8B6C(void *, f32);
-    extern const char lbl_803B88D8[];
+    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
     Obj80409D10 *p = arg0->f1C;
 
     if (p == NULL) {
-        fn_8000ED4C(lbl_803B88D8 + 0x2A);
+        fn_8000ED4C(lbl_803B88D8.s2A);
         return 0;
     }
     fn_800B8B6C(p, arg1->f8);
@@ -220,11 +226,11 @@ s32 fn_80098334(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
 
 s32 fn_80098384(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
     void fn_8000ED4C(const char *, ...);
-    extern const char lbl_803B88D8[];
+    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
     Obj80409D10 *p = arg0->f1C;
 
     if (p == NULL) {
-        fn_8000ED4C(lbl_803B88D8 + 0x2A);
+        fn_8000ED4C(lbl_803B88D8.s2A);
         return 0;
     }
     p->f11C = arg1->f8;
@@ -233,13 +239,13 @@ s32 fn_80098384(S80098334 *arg0, T_fn_80098334_arg1 *arg1) {
 
 s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
     M2C_UNK fn_800B8B6C(void *, f32);
-    extern const char lbl_803B88D8[];
+    extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
 
     Obj80409D10 *obj;
 
     obj = arg0->f1C;
     if (obj == NULL) {
-        fn_8000ED4C(lbl_803B88D8 + 0x2A);
+        fn_8000ED4C(lbl_803B88D8.s2A);
         return 0;
     }
     switch (arg1->f8) {
@@ -274,7 +280,7 @@ s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
         arg0->f1C->fF0 |= 0x8000;
         break;
     default:
-        fn_8000ED4C(lbl_803B88D8 + 0x3C);
+        fn_8000ED4C(lbl_803B88D8.s3C);
         return 0;
     }
     return 1;
@@ -416,6 +422,11 @@ __declspec(section ".ctors") static void (*const lbl_803B3104)(void) = fn_800987
 /* .rodata 803B88C0-803B8930 */
 __declspec(section ".rodata") char lbl_803B88C0[0x9] = "checkend";
 __declspec(section ".rodata") char lbl_803B88CC[0xC] = "setendframe";
-extern const char lbl_803B88D8[0x58] = "[Sprite]No Resource\0[Sprite]Action Number\0[Sprite]No Sprite\0[Sprite]Unknown Status";
+extern const struct Pool_lbl_803B88D8 lbl_803B88D8 = {
+    "[Sprite]No Resource",
+    "[Sprite]Action Number",
+    "[Sprite]No Sprite",
+    "[Sprite]Unknown Status\0\0\0\0\0"
+};
 
 } /* extern "C" */

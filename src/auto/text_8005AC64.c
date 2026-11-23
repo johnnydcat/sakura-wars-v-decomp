@@ -172,14 +172,16 @@ typedef struct T_fn_8005AC64_arg0 {
     u8 pad0[0x4];
     void * f4;
 } T_fn_8005AC64_arg0;
-M2C_UNK fn_8005AC64(Obj803E6CF8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+M2C_UNK fn_8005AC64(Obj803E6CF8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {    T_fn_8005AC64_arg0 *arg0_s;
+
     void *fn_80022978();
     s32 fn_8005B1CC(Obj803E6CF8 *, f32);
     
     u32 raw;
 
     fn_80022978(arg0, arg1, arg2, arg3);
-    ((T_fn_8005AC64_arg0 *)arg0)->f4 = lbl_803E6CF8;
+    arg0_s = (T_fn_8005AC64_arg0 *)arg0;
+    arg0_s->f4 = lbl_803E6CF8;
     raw = **arg0->f2C;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
         arg0->f0 |= 0x40000000;
@@ -348,9 +350,9 @@ void fn_8005B174(Obj803E6CF8 *arg0, s32 arg1) {
     }
     raw = arg0->f68->f1C;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
-        fn_8039E338(arg1, arg1, (s32) arg0 + 0x30);
+        fn_8039E338(arg1, arg1, (s32)&arg0->f30);
     } else {
-        fn_8039E544(arg1, (s32) arg0 + 0x30);
+        fn_8039E544(arg1, &arg0->f30);
     }
 }
 
@@ -479,13 +481,14 @@ void fn_8005B4CC(Obj803E6CF8 *arg0, Vec4_8003EB0C *arg1, s32 arg2, Arg8005B4CC *
  f32 matrix[12];
  u32 value;
  T_Obj803E6CF8_68 *data;
+    T_fn_8005B4CC_arg0 *arg0_s = (T_fn_8005B4CC_arg0 *)arg0;
  data = arg0->f68;
  value = data->f1C;
  switch ((s32)ABDA_SWAP32(value)) {
  case -1: {
  void *p = arg0->f24->f40;
  if (p) {
- if (((T_fn_8005B4CC_arg0 *)arg0)->f8->f10->f18==1) arg2=arg0->f20;
+ if (arg0_s->f8->f10->f18==1) arg2=arg0->f20;
  value=data->f20;
  fn_8036B194(p,matrix,arg2,ABDA_SWAP32(value));
  fn_8039E5C8((f32 *)arg1,matrix,(f32 *)arg3);

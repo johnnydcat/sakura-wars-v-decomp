@@ -64,6 +64,8 @@ struct T_fn_8013AC4C_table_f18 { T_fn_8013AC4C_table_f18_MEMBERS };
     f32 f150[4]; /* position */
 struct T_fn_8013AC4C_elem { T_fn_8013AC4C_elem_MEMBERS };
 #include "cls/S8019C7D0.h"
+#include "cls/Obj80406E20.h"
+#include "cls/Obj80406F80.h"
 
 extern void *lbl_80400418[];
 extern void *lbl_80400474[];
@@ -88,8 +90,8 @@ void fn_8013AC4C(Obj80400474 *arg0);
 s32 fn_8013B2D4(s32 arg0, s32 arg1);
 s32 fn_8013B2EC(s32 arg0, s32 arg1);
 s32 fn_8013B304(Obj80400418 *arg0, s32 arg1);
-M2C_UNK fn_8013B364(void *arg0, s32 arg1);
-M2C_UNK fn_8013B3DC(void *arg0, s32 arg1);
+M2C_UNK fn_8013B364(Obj80406E20 *, s32);
+M2C_UNK fn_8013B3DC(Obj80406F80 *, s32);
 void fn_8013B448(s32 arg0);
 void fn_8013B450(s32 arg0, s32 arg1);
 void fn_8013B458(s32 arg0, s32 arg1);
@@ -194,7 +196,7 @@ void *fn_8013A974(T_fn_8013A974_arg0 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     fn_801A3E10(arg0);
     arg0->f10 = ((u8 *)lbl_804004A0);
-    arg0->f34 = ((u8 *)lbl_804004A0) + 0x38;
+    arg0->f34 = &lbl_804004A0[14];
     return arg0;
 }
 
@@ -217,7 +219,7 @@ void *fn_8013A9F8(s32 arg0) {
     if (temp_r3 != NULL) {
         fn_801C61A4(temp_r3, arg0);
         temp_r3->f10 = ((u8 *)lbl_80400418);
-        temp_r3->f34 = ((u8 *)lbl_80400418) + 0x38;
+        temp_r3->f34 = &lbl_80400418[14];
     }
     return temp_r3;
 }
@@ -259,7 +261,7 @@ void *fn_8013AB4C(Obj80400474 *arg0, s32 arg1, s32 arg2) {
 
     fn_801474CC(arg0, arg1, 0xA, arg2);
     arg0->f10 = ((u8 *)lbl_80400474);
-    arg0->f14 = ((u8 *)lbl_80400474) + 0xC;
+    arg0->f14 = &lbl_80400474[3];
     arg0->f0 = 0x4354324E;
     arg0->f34 = 0;
     fn_8000ECA8((void *)("[SLG][Think] Start thundercloud."));
@@ -276,7 +278,7 @@ M2C_UNK fn_8013ABBC(Obj80400474 *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         arg0->f10 = ((u8 *)lbl_80400474);
-        arg0->f14 = ((u8 *)lbl_80400474) + 0xC;
+        arg0->f14 = &lbl_80400474[3];
         fn_801B3A84(((s32)arg0->f2C), 0x2968);
         fn_8000ECA8((void *)("[SLG][Think] End thundercloud."));
         fn_80147574((void *)arg0, (long)0);
@@ -381,7 +383,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
         }
         p = (Obj80406808 *)fn_801B3700(arg0->f2C, value, 0x2968, 0);
         if (p) {
-            ((V4 *)((u8 *)p + 0x14))->v03((s32)src, 1);
+            ((V4 *)(&p->f14))->v03((s32)src, 1);
         }
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         if (owner->f21C == NULL) value = 0;
@@ -397,7 +399,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
         }
         p = (Obj80406808 *)fn_801B3700(arg0->f2C, value, 0x2968, 0);
         if (p) {
-            ((V4 *)((u8 *)p + 0x14))->v03((s32)src, 1);
+            ((V4 *)(&p->f14))->v03((s32)src, 1);
         }
         if (lbl_8056FF68->f240 == 0) {
             ((Obj80406E20V *)arg0->f2C)->m801BE074(0x1B, 1, -1);
@@ -552,15 +554,15 @@ out:
     return (s32) temp_r3;
 }
 
-M2C_UNK fn_8013B364(void *arg0, s32 arg1) {
+M2C_UNK fn_8013B364(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -570,13 +572,13 @@ M2C_UNK fn_8013B364(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_8013B3DC(void *arg0, s32 arg1) {
+M2C_UNK fn_8013B3DC(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -587,7 +589,7 @@ M2C_UNK fn_8013B3DC(void *arg0, s32 arg1) {
 }
 
 void fn_8013B448(s32 arg0) {
-    M2C_UNK fn_8013B364(void *arg0, s32 arg1);
+    M2C_UNK fn_8013B364(Obj80406E20 *, s32);
     ((M2C_UNK (*)(s32))fn_8013B364)(arg0 - 0x34);
 }
 
@@ -602,7 +604,7 @@ void fn_8013B458(s32 arg0, s32 arg1) {
 }
 
 void fn_8013B460(s32 arg0) {
-    M2C_UNK fn_8013B3DC(void *arg0, s32 arg1);
+    M2C_UNK fn_8013B3DC(Obj80406F80 *, s32);
     ((M2C_UNK (*)(s32))fn_8013B3DC)(arg0 - 0x34);
 }
 

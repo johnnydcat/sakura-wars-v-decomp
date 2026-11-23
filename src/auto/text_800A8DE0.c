@@ -1,5 +1,12 @@
 /* Functions from 0x800A8DE0 to 0x800AA028, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct Pool_lbl_803B8E98 {
+    char s0[38];
+    char s26[28];
+    char s42[41];
+    char s6B[32];
+    char s8B[53];
+};
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_800A9B78_0 { u8 p0[0x4]; s32 f4; } Vfn_800A9B78_0;
@@ -313,13 +320,13 @@ void *fn_800A97BC(S800A9274 *arg0, s32 arg1, s32 arg2) {
     void *fn_800A99EC(S800A9274 *, s32);
     void fn_800A8E30(void *);
     void fn_800A8F28(S800A8E30 *, s32);
-    extern char lbl_803B8E98[];
+    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
     T_fn_800A9E84_p *entry;
     u8 sp8[8];
 
     entry = fn_800A99EC(arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
-        fn_8000ED4C(lbl_803B8E98, arg1, arg2);
+        fn_8000ED4C(lbl_803B8E98.s0, arg1, arg2);
         fn_800A8E30(sp8);
         fn_800A8F28((S800A8E30 *)sp8, 0);
         return sp8;
@@ -331,13 +338,13 @@ void fn_800A9850(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void *fn_800A9994(S800A9274 *, s32);
     s32 *fn_800A90C8(s32 *, s32 *);
-    extern char lbl_803B8E98[];
+    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
     T_fn_800A9D0C_entry *entry;
     s32 *item;
 
     entry = fn_800A9994(arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
-        fn_8000ED4C(lbl_803B8E98, arg1, arg2);
+        fn_8000ED4C(lbl_803B8E98.s0, arg1, arg2);
         return;
     }
     item = (s32 *) (((u8 *)entry->fC) + arg2 * 8);
@@ -349,12 +356,12 @@ void fn_800A9850(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 u16 fn_800A9910(S800A9274 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void *fn_800A99EC(S800A9274 *, s32);
-    extern char lbl_803B8E98[];
+    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
     T_fn_800A9E84_p *entry;
 
     entry = fn_800A99EC(arg0, arg1);
     if (entry == NULL || arg2 < 0 || arg2 >= entry->f4) {
-        fn_8000ED4C(lbl_803B8E98, arg1, arg2);
+        fn_8000ED4C(lbl_803B8E98.s0, arg1, arg2);
         return 0x7516;
     }
     return ((Vfn_800A9910_0 *)(entry->fC + arg2 * 8))->f4;
@@ -426,10 +433,10 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
 s32 fn_800A9B78(void **arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void *fn_800A99EC(S800A9274 *, s32);
-    extern char lbl_803B8E98[];
+    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
 
     if (fn_800A99EC((S800A9274 *)arg0, arg1) == NULL) {
-        fn_8000ED4C(lbl_803B8E98 + 0x26, arg1);
+        fn_8000ED4C(lbl_803B8E98.s26, arg1);
         return -1;
     }
     return (((Vfn_800A9B78_0 *)(*arg0))->f4 * 8 + 0x2F) & ~0xF;
@@ -440,7 +447,7 @@ s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
     void *fn_800A99EC(S800A9274 *, s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     M2C_UNK fn_8037EEDC(s32, u8, s32);
-    extern char lbl_803B8E98[];
+    extern struct Pool_lbl_803B8E98 lbl_803B8E98;
     extern s32 lbl_8056FE4C;
     s32 size;
     T_fn_800A9E84_p *entry;
@@ -448,12 +455,12 @@ s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
 
     size = fn_800A9B78(arg0, arg1);
     if (size < 0 || arg3 < size) {
-        fn_8000ED4C(lbl_803B8E98 + 0x42);
+        fn_8000ED4C(lbl_803B8E98.s42);
         return -1;
     }
     entry = fn_800A99EC((S800A9274 *)arg0, arg1);
     if (entry == NULL) {
-        fn_8000ED4C(lbl_803B8E98 + 0x26, arg1);
+        fn_8000ED4C(lbl_803B8E98.s26, arg1);
         return -1;
     }
     fn_8037EEDC((s32)arg2, 0, size);
@@ -474,20 +481,20 @@ s32 fn_800A9BEC(void **arg0, s32 arg1, T_fn_800A9BEC_arg2 *arg2, s32 arg3) {
 s32 fn_800A9D0C(void *arg0, T_fn_800A9D0C_arg1 *arg1) {
 M2C_UNK fn_8000ED4C(char *,...);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
-extern char lbl_803B8E98[];
+extern struct Pool_lbl_803B8E98 lbl_803B8E98;
 s32 offset, i;
 s32 j, offset2;
 T_fn_800A9D0C_entry *entry;
 if(!arg1 || arg1->f0!=0x47434152) {
-fn_8000ED4C(lbl_803B8E98+0x6B); return 0;
+fn_8000ED4C(lbl_803B8E98.s6B); return 0;
 }
 entry=fn_800A9994(arg0,arg1->f10);
 if(!entry || entry->f4!=arg1->f14) {
-fn_8000ED4C(lbl_803B8E98+0x26,arg1->f10); return 0;
+fn_8000ED4C(lbl_803B8E98.s26,arg1->f10); return 0;
 }
 fn_8037EDD0(entry->fC,(s32)arg1+0x20,entry->f4*8);
 if(arg1->f1C!=0 && (u32)arg1->f1C!=(u32)fn_800A9A78(arg0,entry->f0)) {
-fn_8000ED4C(lbl_803B8E98+0x8B);
+fn_8000ED4C(lbl_803B8E98.s8B);
 for(i=0,offset=0;i<entry->f4;offset+=8,i++)
 fn_800A8F28((S800A8E30 *)(entry->fC+offset),0);
 entry->f8=fn_800A9A78(arg0,entry->f0); return 0;
@@ -500,18 +507,18 @@ entry->f8=fn_800A9A78(arg0,entry->f0); return 1;
 s32 fn_800A9E84(S800A9274 *arg0, u32 *arg1) {
 void *fn_800A99EC(S800A9274 *,s32);
 M2C_UNK fn_8000ED4C(char*,...);
-extern char lbl_803B8E98[];
+extern struct Pool_lbl_803B8E98 lbl_803B8E98;
 T_fn_800A9E84_p *p;
 s32 i;
 u32 *entries;
 u32 sum;
-if(!arg1 || arg1[0]!=0x47434152) { fn_8000ED4C(lbl_803B8E98+0x6b); return 0; }
+if(!arg1 || arg1[0]!=0x47434152) { fn_8000ED4C(lbl_803B8E98.s6B); return 0; }
 p=fn_800A99EC(arg0,arg1[4]);
-if(!p || p->f4!=(s32)arg1[5]) { fn_8000ED4C(lbl_803B8E98+0x26,arg1[4]); return 0; }
+if(!p || p->f4!=(s32)arg1[5]) { fn_8000ED4C(lbl_803B8E98.s26,arg1[4]); return 0; }
 entries=arg1+8;
 sum=0;
 for(i=0;i<(s32)arg1[5];i++) sum+=entries[i*2];
-if(arg1[7] && arg1[7]!=sum) { fn_8000ED4C(lbl_803B8E98+0x8b); return 0; }
+if(arg1[7] && arg1[7]!=sum) { fn_8000ED4C(lbl_803B8E98.s8B); return 0; }
 return 1;
 }
 
@@ -524,7 +531,13 @@ M2C_UNK fn_800B071C(void *arg0, void *arg1);
 u8 lbl_803EC7C0[];
 
 /* .rodata 803B8E98-803B8F58 */
-__declspec(section ".rodata") char lbl_803B8E98[0xC0] = "[ERR][Cipher] id %d, index %d invalid\0[ERR][Cipher] id %d invalid\0[ERR][Cipher] save fail. not enough work\0[ERR][Cipher] save data invalid\0[ERR][Cipher] save data changed by illigal access";
+__declspec(section ".rodata") struct Pool_lbl_803B8E98 lbl_803B8E98 = {
+    "[ERR][Cipher] id %d, index %d invalid",
+    "[ERR][Cipher] id %d invalid",
+    "[ERR][Cipher] save fail. not enough work",
+    "[ERR][Cipher] save data invalid",
+    "[ERR][Cipher] save data changed by illigal access\0\0\0"
+};
 
 s32 lbl_8056FE48 = 0;
 s32 lbl_8056FE4C = 0;

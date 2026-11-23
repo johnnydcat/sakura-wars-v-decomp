@@ -596,6 +596,7 @@ static void l2c_csm_config(tL2C_CCB *p_ccb, UINT16 event, void *p_data)
 
 static void l2c_csm_open(tL2C_CCB *p_ccb, UINT16 event, void *p_data)
 {
+    BT_HDR *p_data_s = (BT_HDR *)p_data;
 	tL2CA_DISCONNECT_IND_CB *disconnect_ind =
 		p_ccb->p_rcb->api.pL2CA_DisconnectInd_Cb;
 	UINT16 local_cid = p_ccb->local_cid;
@@ -675,7 +676,7 @@ static void l2c_csm_open(tL2C_CCB *p_ccb, UINT16 event, void *p_data)
 		break;
 
 	case L2CEVT_L2CA_DATA_WRITE:
-		((BT_HDR *)p_data)->event = p_ccb->local_cid;
+		p_data_s->event = p_ccb->local_cid;
 		forward_peer_data(p_ccb, p_data);
 		break;
 

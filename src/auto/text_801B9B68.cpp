@@ -197,9 +197,10 @@ void fn_801B9DB8(void *arg0, T_fn_801B9B68_p *arg1) {
     extern void *lbl_8056FFBC;
     Obj80406E20 *p;
 
+    T_fn_801B9B68_p *arg1_s = (T_fn_801B9B68_p *)arg1;
     p = (Obj80406E20 *)fn_8019F1A4((s32) lbl_8056FFBC + (unsigned)0x64, ((s32)arg1->f4));
     if (p != NULL) {
-        if (p->f3F8 != ((T_fn_801B9B68_p *)arg1)->f8) {
+        if (p->f3F8 != arg1_s->f8) {
             fn_801A5B68(p, arg1->f8, arg1->fC, arg1->f10);
         } else {
             Obj80406E20_f400 *sub;

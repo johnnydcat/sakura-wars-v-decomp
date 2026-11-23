@@ -4,6 +4,10 @@
 #include "cls/S8024D19C.h"
 #include "cls/S80282BF8.h"
 #include "cls/S80282E88.h"
+struct Pool_lbl_803D21C8 {
+    char s0[25];
+    char s19[7];
+};
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80282EF4: first parameter of criProcess8026E334 */
 /* pointee structs (pointer analysis, s58) */
@@ -45,12 +49,12 @@ s32 fn_80282748(s32 arg0, s32 arg1);
 s32 fn_80282EF4(S8024D19C *arg0, s32 *arg1) {
     M2C_UNK memcmp(void *, void *, s32);
     s32 fn_802831D4(S8024D19C *, s32, s32 *);
-    extern const u8 lbl_803D21C8[];
+    extern const struct Pool_lbl_803D21C8 lbl_803D21C8;
     s32 spC;
     s32 sp8;
 
     *arg1 = 0;
-    if (memcmp(arg0->f4 + 0x20, (void *) lbl_803D21C8, 0x18) != 0) {
+    if (memcmp(arg0->f4 + 0x20, (void *)lbl_803D21C8.s0, 0x18) != 0) {
         arg0->f0 = -1;
         return 0;
     }
@@ -133,7 +137,7 @@ return result;
 s32 fn_802831D4(S8024D19C *arg0,s32 arg1,s32 *arg2);
 
 s32 fn_802831D4(S8024D19C *arg0,s32 arg1,s32 *arg2) {
-extern const u8 lbl_803D21C8[];
+extern const struct Pool_lbl_803D21C8 lbl_803D21C8;
 s32 c;
 s8 *p,*q;
 s32 digit,digit2;
@@ -149,7 +153,7 @@ second=fn_80282404(arg0->f4+0x39,fn_80282748(0x39,0x3A));
 memset(buf,0,32);
 memcpy(buf,arg0->f4+0x60,32);
 major=0; minor=0;
-p=(s8*)strstr(buf,(u8*)lbl_803D21C8+0x19);
+p=(s8*)strstr(buf,(u8*)lbl_803D21C8.s19);
 if(!p) ok=0;
 else {
 p+=4; major=0;
@@ -909,5 +913,8 @@ s32 fn_80284CA4(s32 arg0);
 
 /* .rodata of this file (0x803D21C8-0x803D21E8), in ROM order; after the code so that the functions see only their extern declarations */
 
-const u8 lbl_803D21C8[0x20] = "SofdecStream            \0Ver.\0\0";
+const struct Pool_lbl_803D21C8 lbl_803D21C8 = {
+    "SofdecStream            ",
+    "Ver.\0\0"
+};
 

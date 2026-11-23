@@ -5,6 +5,24 @@
 #include "cls/Obj803B34A0.h"
 #include "cls/S80362C34.h"
 #include "cls/S80362BB0.h"
+struct Pool_lbl_803B3F30 {
+    u8 s0[47];
+    u8 s2F[44];
+    u8 s5B[2];
+    u8 s5D[5];
+    u8 s62[1];
+    u8 s63[13];
+    u8 s70[28];
+    u8 s8C[11];
+    u8 s97[37];
+    u8 sBC[51];
+    u8 sEF[33];
+};
+struct Pool_lbl_803B4040 {
+    char s0[35];
+    char s23[5];
+    char s28[32];
+};
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -213,7 +231,7 @@ s32 fn_80010514(const S80010514 *arg0) {
  void fn_803B0E0C(s32, f32);
  void fn_8037BF8C(void);
  void fn_8037C1B8(void);
- extern const u8 lbl_803B3F30[];
+ extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
  extern s32 lbl_8056FC90;
  extern s32 lbl_8056FC94;
  extern s32 lbl_8056FC98;
@@ -226,11 +244,11 @@ s32 fn_80010514(const S80010514 *arg0) {
  lbl_8056FC94 = arg0->f38;
  size = (arg0->f40 + 1) * 0x3C;
  size = size + arg0->f44 * (arg0->f48 * 0x30 + 0x4C) + 0x10D0;
- fn_8000ECA8(lbl_803B3F30, size, fn_8000F60C(3));
+ fn_8000ECA8(lbl_803B3F30.s0, size, fn_8000F60C(3));
  if (size > fn_8000F60C(3)) {
-  fn_80379EB8((u8 *)lbl_803B3F30 + 0x2F);
+  fn_80379EB8((u8 *)lbl_803B3F30.s2F);
  }
- info.name = lbl_803B3F30 + 0x5B;
+ info.name = lbl_803B3F30.s5B;
  info.a = arg0->f3C;
  info.b = arg0->f38 == 2;
  info.c = fn_8000F660(3);
@@ -244,7 +262,7 @@ s32 fn_80010514(const S80010514 *arg0) {
  fn_8037BF8C();
  fn_8000D6C8();
  fn_8037C1B8();
- while (!fn_80010738(lbl_803B3F30 + 0x5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C)) {
+ while (!fn_80010738(lbl_803B3F30.s5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C)) {
   fn_800106B4();
  }
  return 1;
@@ -288,16 +306,16 @@ void fn_800106B8(u32 arg0);
 void fn_800106B8(u32 arg0) {
     s32 fn_80010738(const u8 *, s32, s32, s32, s32);
     M2C_UNK fn_800108A8(const u8 *);
-    extern const u8 lbl_803B3F30[];
+    extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
     extern s32 lbl_8056FC90;
     extern s32 lbl_8056FC94;
     extern s32 lbl_8056FC98;
     extern s32 lbl_8056FC9C;
 
     if ((u32) lbl_8056FC9C != arg0) {
-        fn_800108A8(lbl_803B3F30 + 0x5D);
+        fn_800108A8(lbl_803B3F30.s5D);
         lbl_8056FC9C = arg0;
-        while (fn_80010738(lbl_803B3F30 + 0x5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C) == 0) {
+        while (fn_80010738(lbl_803B3F30.s5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C) == 0) {
             fn_800106B4();
         }
     }
@@ -314,23 +332,23 @@ s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_80010738(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 snprintf(char *, u32, const char *, ...);
 s32 fn_8037C0A0(const u8 *, s32, char *, s32);
-extern const u8 lbl_803B3F30[];
+extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
 char buffer[256];
 const char *name;
 if(arg1==3) name=fn_8000D61C(arg3,arg4);
-else name=(const char*)lbl_803B3F30+0x62;
+else name=(const char*)lbl_803B3F30.s62;
 if((u32)fn_8000D5C4()==2) {
-if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30+0x63,arg4);
-else snprintf(buffer,255,(const char*)lbl_803B3F30+0x5B);
+if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30.s63,arg4);
+else snprintf(buffer,255,(const char*)lbl_803B3F30.s5B);
 } else {
-if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30+0x70,name,arg3+1,arg4);
-else snprintf(buffer,255,(const char*)lbl_803B3F30+0x8C,name,arg3+1);
+if(arg2==2) snprintf(buffer,255,(const char*)lbl_803B3F30.s70,name,arg3+1,arg4);
+else snprintf(buffer,255,(const char*)lbl_803B3F30.s8C,name,arg3+1);
 }
 if(fn_8037C0A0(arg0,arg1,buffer,arg2)) {
-fn_8000ECA8(lbl_803B3F30+0x97,arg0,buffer);
+fn_8000ECA8(lbl_803B3F30.s97,arg0,buffer);
 return 1;
 }
-fn_8000ED4C((void*)(lbl_803B3F30+0xBC),arg0,buffer);
+fn_8000ED4C((void*)lbl_803B3F30.sBC,arg0,buffer);
 return 0;
 }
 
@@ -339,10 +357,10 @@ M2C_UNK fn_800108A8(const u8 *arg0);
 M2C_UNK fn_800108A8(const u8 *arg0) {
     M2C_UNK fn_8000ECA8(const void *, ...);
     M2C_UNK fn_8037C108();
-    extern const u8 lbl_803B3F30[];
+    extern const struct Pool_lbl_803B3F30 lbl_803B3F30;
 
     fn_8037C108();
-    fn_8000ECA8(lbl_803B3F30 + 0xEF, arg0);
+    fn_8000ECA8(lbl_803B3F30.sEF, arg0);
 }
 
 void fn_800108EC(s32 arg0);
@@ -399,7 +417,7 @@ void fn_800109EC(Obj803DFC40 *arg0) {
     M2C_UNK fn_8037A3FC(void *, s32, s32, s32);
     void *fn_800BE474(s32, s32);
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    extern char lbl_803B4040[];
+    extern struct Pool_lbl_803B4040 lbl_803B4040;
     extern s32 lbl_8056FCA4;
     T_fn_800109EC_info *info;
     DelObjC *obj;
@@ -418,7 +436,7 @@ void fn_800109EC(Obj803DFC40 *arg0) {
     case -1:
     error:
         arg0->f34 = -1;
-        fn_8000ED4C(lbl_803B4040);
+        fn_8000ED4C(lbl_803B4040.s0);
         arg0->f4 = (arg0->f4 | 0x40000000) & ~0x80000000;
         break;
     case 0:
@@ -433,7 +451,7 @@ void fn_800109EC(Obj803DFC40 *arg0) {
         }
         obj = (DelObjC *)fn_8000D760(0x10);
         if (obj) {
-            obj = (DelObjC *)(fn_8037A0D0(obj, lbl_803B4040 + 0x23, info->f18, 0));
+            obj = (DelObjC *)(fn_8037A0D0(obj, lbl_803B4040.s23, info->f18, 0));
         }
         arg0->f3C = obj;
         fn_8037A3FC(arg0->f3C, fn_8000F660(1), 0, 0);
@@ -463,7 +481,7 @@ void fn_800109EC(Obj803DFC40 *arg0) {
                     if (size <= (u32) entry[1]) {
                         fn_8037EDD0(entry[0], hdr, size + ABDA_SWAP32(hdr->f8));
                     } else {
-                        fn_8000ED4C(lbl_803B4040 + 0x28);
+                        fn_8000ED4C(lbl_803B4040.s28);
                         *(s32 *) entry[0] = 0;
                     }
                 } else {
@@ -561,20 +579,23 @@ void *lbl_803DFC40[14] = {
 };
 
 extern const u32 lbl_803B3E58[4];
-extern const u8 lbl_803B3F30[272] = 
-    "[Gnk][File] ROFS work size: 0x%08X(MAX:0x%08X)\0"
-    "[Error][Gnk][File] ROFS work is not enough.\0"
-    "/\0"
-    "def+\0\0"
-    "/layer%d.cvm\0"
-    "%s/DISK%d_IMAGE/layer%d.cvm\0"
-    "%s/DISK%d/\0"
-    "[Gnk][File] Device Assign [%s]->[%s]\0"
-    "[Error][Gnk][File] Failed Device Assign [%s]->[%s]\0"
-    "[Gnk][File] Device UnAssign [%s]";
-__declspec(section ".rodata") char lbl_803B4040[72] = 
-    "[Gnk][Err]Illegal first read data.\0"
-    "def+\0"
-    "[Gnk][Err]first read data size.";
+extern const struct Pool_lbl_803B3F30 lbl_803B3F30 = {
+    {0x5B, 0x47, 0x6E, 0x6B, 0x5D, 0x5B, 0x46, 0x69, 0x6C, 0x65, 0x5D, 0x20, 0x52, 0x4F, 0x46, 0x53, 0x20, 0x77, 0x6F, 0x72, 0x6B, 0x20, 0x73, 0x69, 0x7A, 0x65, 0x3A, 0x20, 0x30, 0x78, 0x25, 0x30, 0x38, 0x58, 0x28, 0x4D, 0x41, 0x58, 0x3A, 0x30, 0x78, 0x25, 0x30, 0x38, 0x58, 0x29, 0x00},
+    {0x5B, 0x45, 0x72, 0x72, 0x6F, 0x72, 0x5D, 0x5B, 0x47, 0x6E, 0x6B, 0x5D, 0x5B, 0x46, 0x69, 0x6C, 0x65, 0x5D, 0x20, 0x52, 0x4F, 0x46, 0x53, 0x20, 0x77, 0x6F, 0x72, 0x6B, 0x20, 0x69, 0x73, 0x20, 0x6E, 0x6F, 0x74, 0x20, 0x65, 0x6E, 0x6F, 0x75, 0x67, 0x68, 0x2E, 0x00},
+    {0x2F, 0x00},
+    {0x64, 0x65, 0x66, 0x2B, 0x00},
+    {0x00},
+    {0x2F, 0x6C, 0x61, 0x79, 0x65, 0x72, 0x25, 0x64, 0x2E, 0x63, 0x76, 0x6D, 0x00},
+    {0x25, 0x73, 0x2F, 0x44, 0x49, 0x53, 0x4B, 0x25, 0x64, 0x5F, 0x49, 0x4D, 0x41, 0x47, 0x45, 0x2F, 0x6C, 0x61, 0x79, 0x65, 0x72, 0x25, 0x64, 0x2E, 0x63, 0x76, 0x6D, 0x00},
+    {0x25, 0x73, 0x2F, 0x44, 0x49, 0x53, 0x4B, 0x25, 0x64, 0x2F, 0x00},
+    {0x5B, 0x47, 0x6E, 0x6B, 0x5D, 0x5B, 0x46, 0x69, 0x6C, 0x65, 0x5D, 0x20, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x20, 0x41, 0x73, 0x73, 0x69, 0x67, 0x6E, 0x20, 0x5B, 0x25, 0x73, 0x5D, 0x2D, 0x3E, 0x5B, 0x25, 0x73, 0x5D, 0x00},
+    {0x5B, 0x45, 0x72, 0x72, 0x6F, 0x72, 0x5D, 0x5B, 0x47, 0x6E, 0x6B, 0x5D, 0x5B, 0x46, 0x69, 0x6C, 0x65, 0x5D, 0x20, 0x46, 0x61, 0x69, 0x6C, 0x65, 0x64, 0x20, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x20, 0x41, 0x73, 0x73, 0x69, 0x67, 0x6E, 0x20, 0x5B, 0x25, 0x73, 0x5D, 0x2D, 0x3E, 0x5B, 0x25, 0x73, 0x5D, 0x00},
+    {0x5B, 0x47, 0x6E, 0x6B, 0x5D, 0x5B, 0x46, 0x69, 0x6C, 0x65, 0x5D, 0x20, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65, 0x20, 0x55, 0x6E, 0x41, 0x73, 0x73, 0x69, 0x67, 0x6E, 0x20, 0x5B, 0x25, 0x73, 0x5D, 0x00}
+};
+__declspec(section ".rodata") struct Pool_lbl_803B4040 lbl_803B4040 = {
+    "[Gnk][Err]Illegal first read data.",
+    "def+",
+    "[Gnk][Err]first read data size."
+};
 
 } /* extern "C" */

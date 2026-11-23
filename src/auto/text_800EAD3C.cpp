@@ -135,11 +135,7 @@ M2C_UNK fn_800BC65C(s32 arg0, s32 arg1, s32 arg2);
 
 extern u8 lbl_803EC7C0[];
 
-typedef struct T_m_FREE_VAR_obj {
-    u8 pad0[0x8];
-    s32 f8;
-} T_m_FREE_VAR_obj;
-#define FREE_VAR(v) if (&v.obj != NULL) { obj = v.obj; if (obj != NULL && --((T_m_FREE_VAR_obj *)obj)->f8 == 0) fn_8037D0E8(obj, 0); }
+#define FREE_VAR(v) if (&v.obj != NULL) { obj = v.obj; if (obj != NULL && --obj->f8 == 0) fn_8037D0E8(obj, 0); }
 
 #undef FREE_VAR
 
@@ -203,7 +199,8 @@ typedef struct T_fn_800EAEF8_f40 {
     u8 pad0[0x54];
     u32 f54;
 } T_fn_800EAEF8_f40;
-void fn_800EAEF8(Obj803F7748 *arg0) {
+void fn_800EAEF8(Obj803F7748 *arg0) {    T_lbl_8043B210 *lbl_8043B210_s;
+
 void *fn_8001A024(f32);
 M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *fn_8001BB14(M2C_UNK);
@@ -282,7 +279,8 @@ break;
 if(((void*)arg0->f3C)) {
 fn_8000FC28();
 fn_8000FCF8();
-fn_8001A7F8(((s32)arg0->f3C),(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44);
+    lbl_8043B210_s = (T_lbl_8043B210 *)lbl_8043B210;
+fn_8001A7F8(((s32)arg0->f3C),(f32)(u32)lbl_8043B210[0]*lbl_8043B210_s->f44);
 fn_8000FC40();
 }
 }

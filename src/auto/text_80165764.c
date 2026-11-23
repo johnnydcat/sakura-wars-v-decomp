@@ -3,6 +3,17 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/S801663DC.h"
 #include "cls/S8014B3B8.h"
+#include "cls/Obj80406F80.h"
+struct Pool_lbl_803C0978 {
+    char s0[34];
+    char s22[30];
+    char s40[103];
+    char sA7[13];
+    char sB4[58];
+    char sEE[54];
+    char s124[61];
+    char s161[63];
+};
 /* structs of this unit (struct conversion, hgen) */
 /* S_GetArg80165A94_80165764: first parameter of GetArg80165A94 */
 #define S_GetArg80165A94_80165764_MEMBERS \
@@ -216,15 +227,15 @@ void *fn_80165764(Obj80403440 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8036ECB0(void *, void *, void *);
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern void *lbl_80403440[];
-    extern const char lbl_803C0978[];
+    extern const struct Pool_lbl_803C0978 lbl_803C0978;
 
     fn_800177E8(arg0);
-    fn_8019A248((s32)arg0 + 0x34, arg2);
+    fn_8019A248((s32)&arg0->f34, arg2);
     arg0->f10 = ((u8 *)lbl_80403440);
-    arg0->f34 = ((u8 *)lbl_80403440) + 0x38;
+    arg0->f34 = &lbl_80403440[14];
     arg0->f0 = 0x59534153;
-    fn_8037EEDC((s32)arg0 + 0x48, 0, 0x14);
-    fn_8037EEDC((s32)arg0 + 0x5C, 0, 0x18);
+    fn_8037EEDC((s32)&arg0->f48, 0, 0x14);
+    fn_8037EEDC((s32)&arg0->f5C, 0, 0x18);
     arg0->f74 = 0;
     arg0->f78 = 0;
     arg0->f7C = 0.0f;
@@ -241,17 +252,17 @@ void *fn_80165764(Obj80403440 *arg0, s32 arg1, s32 arg2) {
     fn_8036ECB0(((V_fn_80165764_fn_8000FBB0_1 *)(fn_8000FBB0(1)))->f28, &arg0->unkA8, &arg0->unkAC);
     arg0->fB0 = arg0->unkA8;
     arg0->fB4 = arg0->unkAC;
-    fn_8000ECA8(lbl_803C0978);
+    fn_8000ECA8(lbl_803C0978.s0);
     return arg0;
 }
 
-void *fn_80165860(void *arg0, s32 arg1) {
+void *fn_80165860(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_8019A2F0(&arg0->f34, 0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -263,10 +274,10 @@ void *fn_80165860(void *arg0, s32 arg1) {
 void fn_801658C8(Obj80403440 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void fn_80165FF8(Obj80403440 *);
-    extern const char lbl_803C0978[];
+    extern const struct Pool_lbl_803C0978 lbl_803C0978;
 
     fn_80165FF8(arg0);
-    fn_8000ECA8(lbl_803C0978 + 0x22);
+    fn_8000ECA8(lbl_803C0978.s22);
     arg0->f18 |= 0x80000000;
 }
 
@@ -314,7 +325,7 @@ extern "C" s32 fn_80165A94(S80165A94 *arg0,const T_GetArg80165A94_args *arg1c) {
     void *fn_80370FFC(void *, s32, s32);
     s32 fn_803718D8(void *);
     M2C_UNK OSSleepTicks(s32, u32);
-    extern const char lbl_803C0978[];
+    extern const struct Pool_lbl_803C0978 lbl_803C0978;
     S80165A94 *p;
     s32 i;
     void *obj;
@@ -323,7 +334,7 @@ extern "C" s32 fn_80165A94(S80165A94 *arg0,const T_GetArg80165A94_args *arg1c) {
 
     n = arg1c->f68;
     if (n != 11) {
-        fn_8000ED4C(lbl_803C0978 + 0x40, n, 11);
+        fn_8000ED4C(lbl_803C0978.s40, n, 11);
         arg0->f4 |= 0x40000000;
         return 0;
     }
@@ -376,38 +387,40 @@ extern "C" s32 fn_80165A94(S80165A94 *arg0,const T_GetArg80165A94_args *arg1c) {
 
 s32 fn_80165DB8(S80165DB8 *arg0) { s32 i; for(i=0;i<5;i++){ T_fn_80165DB8_p *p=arg0->f48; u32 flags; if(p==NULL)return 0; flags=p->f4; if(flags&0x40000000)return 0; if(!(flags&0x20000000))return 0; arg0=(S80165DB8 *)arg0->f4; } return 1; }
 
-M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {
+M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {    Obj80403440 *arg0_s;
+
     void fn_80165F88(s32, s32);
     s32 fn_801CD488(s32, void *);
     void *fn_8001787C(s32);
     void *fn_8015EFE8(void *, s32, const char *, s32);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
-    extern const char lbl_803C0978[];
+    extern const struct Pool_lbl_803C0978 lbl_803C0978;
     const char *name;
     s32 id;
     void *obj;
 
     fn_80165F88(arg0, arg1);
-    name = lbl_803C0978 + 0xA7;
+    arg0_s = (Obj80403440 *)arg0;
+    name = lbl_803C0978.sA7;
     id = fn_801CD488(arg1, lbl_8056FFBC->f68);
     obj = fn_8001787C(0x5C);
     if (obj != NULL) {
         obj = fn_8015EFE8(obj, arg0, name, id);
     }
-    ((Obj80403440 *)arg0)->f5C[arg1] = obj;
-    fn_8000ECA8(lbl_803C0978 + 0xB4, id);
+    arg0_s->f5C[arg1] = obj;
+    fn_8000ECA8(lbl_803C0978.sB4, id);
 }
 
 #pragma cplusplus on
 extern "C" void fn_80165F88(s32 arg0, s32 arg1) {
-    extern const char lbl_803C0978[];
+    extern const struct Pool_lbl_803C0978 lbl_803C0978;
     VChild *child;
     Obj80403440 *base;
 
     base = (Obj80403440 *)arg0;
     child = ((VChild *)base->f5C[arg1]);
     if (child) {
-        fn_8000ECA8(lbl_803C0978 + 0xEE);
+        fn_8000ECA8(lbl_803C0978.sEE);
     }
     child = ((VChild *)base->f5C[arg1]);
     if (child) {
@@ -580,7 +593,7 @@ f32 fn_80381560(s32);
 M2C_UNK fn_8039E414(void*,void*);
 M2C_UNK fn_8039E750(void*,void*,void*);
 
-extern const char lbl_803C0978[];
+extern const struct Pool_lbl_803C0978 lbl_803C0978;
 f32 mat[12];
 QuatA040 q;
 T_lbl_8056FFBC_f50 *data; T_lbl_8056FF88_f90 *sub;
@@ -605,10 +618,10 @@ else if((u32)(angle-90)<=179 || angle<=-90) flag=0;else flag=1;
 } else flag=((V_fn_801663DC_fn_801C116C_arg0 *)(fn_801C116C(arg0)))->f100==0;
 if(flag) {sub=Mgr_getSub2(); y=data->f98C;x=data->f988;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=1.0f;sub->f84=0.0f;
-Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); fn_8000ECA8(lbl_803C0978+0x124);}
+Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); fn_8000ECA8(lbl_803C0978.s124);}
 else {sub=Mgr_getSub2(); y=data->f984;x=data->f980;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=1.0f;sub->f84=0.0f;
-Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); fn_8000ECA8(lbl_803C0978+0x161);}
+Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); fn_8000ECA8(lbl_803C0978.s161);}
 }
 
 void fn_801666F4(void) {
@@ -630,7 +643,7 @@ void fn_801666F4(void) {
 }
 
 void fn_80166784(s32 arg0, s32 arg1) {
-    void *fn_80165860(void *, s32);
+    void *fn_80165860(Obj80406F80 *, s32);
     fn_80165860((void *) (arg0 - 0x34), arg1);
 }
 
@@ -657,4 +670,13 @@ void *lbl_80403440[20] = {
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-const char lbl_803C0978[416] = "[SLG][SlgArmsSystem] Initialized.\000[SLG][SlgArmsSystem] Release.\000[SLG][SlgArmsSystem] CreateResourceInGarden() The number of resources is different.(Gro3=%d. Define=%d\000def+SLG/ARMS\000[SLG][SlgArmsSystem] CreateResourcePreLoad() filename=%s.\000[SLG][SlgArmsSystem] DeleteResourcePreLoad() type=%d.\000[SLG][SlgArmsSystem] ArmsSysSetScreenCenterTypeCoop() right.\000[SLG][SlgArmsSystem] ArmsSysSetScreenCenterTypeCoop() left.";
+const struct Pool_lbl_803C0978 lbl_803C0978 = {
+    "[SLG][SlgArmsSystem] Initialized.",
+    "[SLG][SlgArmsSystem] Release.",
+    "[SLG][SlgArmsSystem] CreateResourceInGarden() The number of resources is different.(Gro3=%d. Define=%d",
+    "def+SLG/ARMS",
+    "[SLG][SlgArmsSystem] CreateResourcePreLoad() filename=%s.",
+    "[SLG][SlgArmsSystem] DeleteResourcePreLoad() type=%d.",
+    "[SLG][SlgArmsSystem] ArmsSysSetScreenCenterTypeCoop() right.",
+    "[SLG][SlgArmsSystem] ArmsSysSetScreenCenterTypeCoop() left.\0\0\0"
+};

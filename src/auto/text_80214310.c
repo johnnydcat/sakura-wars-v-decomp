@@ -6,7 +6,8 @@
 typedef struct T_StrRef_release_obj T_StrRef_release_obj;
 #define T_StrRef_release_obj_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; /* reference count */ \
+    char fC[4]; /* the text */
 struct T_StrRef_release_obj { T_StrRef_release_obj_MEMBERS };
 
 s32 strlen(u8 *);
@@ -108,16 +109,16 @@ void fn_802143DC(Obj8040B4D8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_803AC664(void **, const char *, ...);
     
     extern char *lbl_8056FC10;
-    void *fmt;
+    T_StrRef_release_obj *fmt;
     void *pos;
     void *neg;
     char *s;
 
     fmt = NULL;
     if (arg2 >= 0) {
-        fn_803AC664(&fmt, "%s +%d", fn_802007B8(arg1), arg2);
+        fn_803AC664((void **)&fmt, "%s +%d", fn_802007B8(arg1), arg2);
         if (fmt != NULL) {
-            s = (char *) fmt + 0xC;
+            s = fmt->fC;
         } else {
             s = lbl_8056FC10;
         }
@@ -125,9 +126,9 @@ void fn_802143DC(Obj8040B4D8 *arg0, s32 arg1, s32 arg2) {
         fn_8006AE00(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
-        fn_803AC664(&fmt, "%s -%d", fn_802007B8(arg1), -arg2);
+        fn_803AC664((void **)&fmt, "%s -%d", fn_802007B8(arg1), -arg2);
         if (fmt != NULL) {
-            s = (char *) fmt + 0xC;
+            s = fmt->fC;
         } else {
             s = lbl_8056FC10;
         }
@@ -135,7 +136,7 @@ void fn_802143DC(Obj8040B4D8 *arg0, s32 arg1, s32 arg2) {
         fn_8006AE00(arg0->f94, &neg, 0xFF8080FF);
         StrRef_release(&neg);
     }
-    StrRef_release(&fmt);
+    StrRef_release((void **)&fmt);
 }
 
 void fn_80214608(Obj8040B4D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -144,16 +145,16 @@ void fn_80214608(Obj8040B4D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803AC664(void **, const char *, ...);
     
     extern char *lbl_8056FC10;
-    void *fmt;
+    T_StrRef_release_obj *fmt;
     void *pos;
     void *neg;
     char *s;
 
     fmt = NULL;
     if (arg3 >= 0) {
-        fn_803AC664(&fmt, "%s+%s +%d", fn_802007B8(arg1), fn_802007B8(arg2), arg3);
+        fn_803AC664((void **)&fmt, "%s+%s +%d", fn_802007B8(arg1), fn_802007B8(arg2), arg3);
         if (fmt != NULL) {
-            s = (char *) fmt + 0xC;
+            s = fmt->fC;
         } else {
             s = lbl_8056FC10;
         }
@@ -161,9 +162,9 @@ void fn_80214608(Obj8040B4D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_8006AE00(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
-        fn_803AC664(&fmt, "%s+%s -%d", fn_802007B8(arg1), fn_802007B8(arg2), -arg3);
+        fn_803AC664((void **)&fmt, "%s+%s -%d", fn_802007B8(arg1), fn_802007B8(arg2), -arg3);
         if (fmt != NULL) {
-            s = (char *) fmt + 0xC;
+            s = fmt->fC;
         } else {
             s = lbl_8056FC10;
         }
@@ -171,5 +172,5 @@ void fn_80214608(Obj8040B4D8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_8006AE00(arg0->f94, &neg, 0xFF8080FF);
         StrRef_release(&neg);
     }
-    StrRef_release(&fmt);
+    StrRef_release((void **)&fmt);
 }

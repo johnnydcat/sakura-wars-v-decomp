@@ -3,6 +3,15 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/S80015350.h"
 #include "cls/Obj80439668.h"
+struct Pool_lbl_803B72F0 {
+    char s0[32];
+    char s20[36];
+    char s44[29];
+    char s61[22];
+    char s77[20];
+    char s8B[36];
+    char sAF[41];
+};
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -230,7 +239,7 @@ extern s32 lbl_8056FD20;
 extern s32 lbl_8056FD24;
 extern s32 lbl_8056FD28;
 extern s32 lbl_8056FD2C;
-extern char lbl_803B72F0[];
+extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 s32 p; void *q;
 lbl_8056FD10=0;lbl_8056FD14=0;
 lbl_8056EC60=fn_8000D5EC();lbl_8056EC64=a;
@@ -241,9 +250,9 @@ q=fn_8001787C(0x48);if(q) q=fn_80015DA8((Obj803DFD28 *)q, lbl_8056FD10, a, b);
 lbl_8056FD14=(s32)q;
 if(q) {
 lbl_8056FD1C=0;lbl_8056FD18=0;lbl_8056FD24=0;lbl_8056FD20=0;lbl_8056FD28=0;lbl_8056FD2C=0;
-fn_8000ECA8(lbl_803B72F0);return 1;
+fn_8000ECA8(lbl_803B72F0.s0);return 1;
 }}
-fn_8000ED4C(lbl_803B72F0+0x20);return 0;
+fn_8000ED4C(lbl_803B72F0.s20);return 0;
 }
 
 void fn_80015A54(void) {
@@ -376,7 +385,7 @@ void fn_80015CE4(void) {
 
 extern s32 lbl_8056FD14;
 extern s32 lbl_8056FD10;
-extern char lbl_803B72F0[];
+extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 
 s32 fn_80015D0C(void) {
     VTask *task = (VTask *) lbl_8056FD14;
@@ -391,7 +400,7 @@ s32 fn_80015D0C(void) {
         delete obj;
         lbl_8056FD10 = 0;
     }
-    fn_8000ECA8(lbl_803B72F0 + 0x44);
+    fn_8000ECA8(lbl_803B72F0.s44);
     return 1;
 }
 
@@ -410,7 +419,7 @@ void *fn_80015DA8(Obj803DFD28 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_800177AC(void *);
     M2C_UNK fn_8000ECA8(const void *, ...);
     
-    extern char lbl_803B72F0[];
+    extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 
     fn_800177AC(arg0);
     arg0->f10 = lbl_803DFD28;
@@ -421,7 +430,7 @@ void *fn_80015DA8(Obj803DFD28 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f44 = 0;
     arg0->f4 = ((s32)arg0->f44) | 0x80000000;
     arg0->f0 = 0x544F5247;
-    fn_8000ECA8(lbl_803B72F0 + 0x61);
+    fn_8000ECA8(lbl_803B72F0.s61);
     return arg0;
 }
 
@@ -441,7 +450,7 @@ void *fn_80015E3C(Obj803DFD28 *arg0, s32 arg1) {
             obj->v11();
             arg0->f40 = 0;
         }
-        fn_8000ECA8(lbl_803B72F0 + 0x77);
+        fn_8000ECA8(lbl_803B72F0.s77);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -463,7 +472,7 @@ void fn_800160A8(s32);
 void *fn_800160D8(void *,s32,s32);
 s32 fn_80016904(void *);
 s32 fn_800169EC(void *);
-extern char lbl_803B72F0[];
+extern struct Pool_lbl_803B72F0 lbl_803B72F0;
 VTask *p;
 T_fn_80015F04_entry *entry;
 u32 state=((u32)arg0->f34);
@@ -475,7 +484,7 @@ arg0->f40=p;
 if(!p) {
 arg0->f4|=0x40000000;
 arg0->f34=5;
-fn_8000ED4C((char*)lbl_803B72F0+0x8B);return;
+fn_8000ED4C((char*)lbl_803B72F0.s8B);return;
 }
 fn_8001743C();
 entry=(T_fn_80015F04_entry *)(fn_80017BB0()->f8);
@@ -498,7 +507,7 @@ arg0->f44=p;
 if(!p){
 arg0->f4|=0x40000000;
 arg0->f34=5;
-fn_8000ED4C((char*)lbl_803B72F0+0xAF);return;
+fn_8000ED4C((char*)lbl_803B72F0.sAF);return;
 }
 fn_80016904(p);return;
 case 3:
@@ -580,13 +589,14 @@ extern const u8 lbl_803B70A0[144];
 extern const s32 lbl_803B7130[6];
 extern const Unk80015350Entry lbl_803B7148[12];
 extern const char lbl_803B7268[136];
-__declspec(section ".rodata") char lbl_803B72F0[216] = 
-    "[Gnk]Root sequence initialized.\0"
-    "[Gnk][Err]Root sequence init error.\0"
-    "[Gnk]Root sequence released.\0"
-    "[Gnk]Root task start.\0"
-    "[Gnk]Root task end.\0"
-    "[Gnk][Err]Permanence Create Error.\n\0"
-    "[Gnk][Err]Sequence Create Error.\n\0\0\0\0\0\0\0";
+__declspec(section ".rodata") struct Pool_lbl_803B72F0 lbl_803B72F0 = {
+    "[Gnk]Root sequence initialized.",
+    "[Gnk][Err]Root sequence init error.",
+    "[Gnk]Root sequence released.",
+    "[Gnk]Root task start.",
+    "[Gnk]Root task end.",
+    "[Gnk][Err]Permanence Create Error.\012",
+    "[Gnk][Err]Sequence Create Error.\012\0\0\0\0\0\0\0"
+};
 
 } /* extern "C" */

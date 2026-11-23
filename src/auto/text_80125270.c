@@ -115,20 +115,26 @@ typedef struct S_MakeLast6108_80125270 { S_MakeLast6108_80125270_MEMBERS } S_Mak
 /* S_ActorSubResFDC48_80125270: first parameter of fn_801253E4 */
 /* Obj803FE1C0: vtable lbl_803FE1C0 (auto/text_80125270.c) */
 #define Obj803FE1C0_MEMBERS \
-    u8 p0[0x34]; \
+    u8 p0[0x10]; \
+    void *f10; \
+    u8 p14[0x20]; \
     void *f34; \
-    u8 p38[0x14]; \
+    u8 p38[0x10]; \
+    s32 f48; \
     Obj80406E20 *f4C; \
     u8 p50[0x10]; \
     u32 f60;
 typedef struct Obj803FE1C0 { Obj803FE1C0_MEMBERS } Obj803FE1C0;
 /* Obj803FE220: vtable lbl_803FE220 (auto/text_80125270.c) */
 #define Obj803FE220_MEMBERS \
-    u8 p0[0x34]; \
+    u8 p0[0x10]; \
+    void *f10; \
+    u8 p14[0x20]; \
     void *f34; \
     u8 p38[0x14]; \
     S_ActorSubResFDC48_80125270 *f4C; \
-    u8 p50[0x50]; \
+    u8 p50[0x10]; \
+    u8 f60[0x40]; /* embedded object */ \
     s32 fA0;
 typedef struct Obj803FE220 { Obj803FE220_MEMBERS } Obj803FE220;
 /* Obj803FE278: vtable lbl_803FE278 (auto/text_80125270.c); ctor/dtor fn_80125538 */
@@ -606,7 +612,7 @@ s32 fn_801253E4(S_ActorSubResFDC48_80125270 *arg0) {
     info.f1C = tmp.f1C;
     info.f20 = tmp.f20;
     workT->f1C = 1;
-    fn_8006063C((u8 *) work + 0x28, &info);
+    fn_8006063C(&work[10], &info);
     { s32 limit = workT->f5E; s32 value = arg0->f90; workT->f5C = value; value = (s16)value; if (limit < 0) workT->f5E = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     lbl_8056FFBC->f60->fF4 &= 0xFFFFFFEF;
     obj = lbl_8056FFBC->f60;
@@ -711,14 +717,14 @@ M2C_UNK fn_80125830(Obj803FE278 *arg0, s32 arg1) {
     }
 }
 
-void * fn_8012585C(void *arg0);
-void *fn_8012585C(void *arg0) {
+void * fn_8012585C(Obj803FE220 *arg0);
+void *fn_8012585C(Obj803FE220 *arg0) {
     M2C_UNK fn_80195D74();
 
     fn_80195D74();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FE220);
-    *(void **)((char *)arg0 + 0x34) = &lbl_803FE220[14];
-    *(s32 *)((char *)arg0 + 0xA0) = 0;
+    arg0->f10 = lbl_803FE220;
+    arg0->f34 = &lbl_803FE220[14];
+    arg0->fA0 = 0;
     return arg0;
 }
 
@@ -729,7 +735,7 @@ void *fn_801258A8(Obj80405B10 *arg0, s32 arg1) {
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8037E394((char *) arg0 + 0x60, -1);
+        fn_8037E394(&arg0->f60, -1);
         if (arg0 != NULL) {
             fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
@@ -786,13 +792,13 @@ void fn_801259E0(Obj803FE220 *arg0) {
     dst->fB0 |= 0x40;
 }
 
-void * fn_80125A84(void *arg0);
-void *fn_80125A84(void *arg0) {
+void * fn_80125A84(Obj803FE1C0 *arg0);
+void *fn_80125A84(Obj803FE1C0 *arg0) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FE1C0);
-    *(void **)((char *)arg0 + 0x34) = &lbl_803FE1C0[14];
-    *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 8;
+    arg0->f10 = lbl_803FE1C0;
+    arg0->f34 = &lbl_803FE1C0[14];
+    arg0->f48 = arg0->f48 | 8;
     return arg0;
 }
 
@@ -1644,7 +1650,7 @@ M2C_UNK fn_801289F4(Obj803FE220 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8037E394((char *) arg0 + 0x60, -1);
+            fn_8037E394(&arg0->f60, -1);
             if (arg0 != NULL) {
                 fn_8019A2F0(&arg0->f34, 0);
                 fn_80017824(arg0, 0);

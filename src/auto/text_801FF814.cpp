@@ -2,6 +2,10 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
+struct Pool_lbl_803C9024 {
+    char s0[13];
+    char sD[31];
+};
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -192,7 +196,7 @@ struct Obj : ObjBase {
 };
 
 void fn_80093DC0(void *);
-extern const char lbl_803C9024[];
+extern const struct Pool_lbl_803C9024 lbl_803C9024;
 
 void fn_801FF910(T801FF910_arg0 *);
 
@@ -328,7 +332,7 @@ void fn_801FFAA0(Obj8040A078 *arg0) {
     if (p != NULL) {
         child = (Obj *)p->f38;
         if (child != NULL) {
-            child->load(lbl_803C9024);
+            child->load(lbl_803C9024.s0);
         }
     }
 }
@@ -626,7 +630,7 @@ void fn_802002D8(Obj8040A100 *arg0) {
     case 1:
         p = arg0->f98;
         if (p->f38->f80 < 0) {
-            fn_800179FC(arg0, lbl_803C9024 + 0xD);
+            fn_800179FC(arg0, lbl_803C9024.sD);
             spC = -1;
             fn_8009429C(arg0, &spC);
             break;
@@ -782,8 +786,9 @@ __declspec(section ".ctors") static void (*const lbl_803B3180)(void) = (void (*)
 __declspec(section ".rodata") u8 lbl_803C9000[9] = "faceload";
 __declspec(section ".rodata") u8 lbl_803C900C[10] = "facepurge";
 __declspec(section ".rodata") u8 lbl_803C9018[9] = "lipsface";
-extern const char lbl_803C9024[44] = 
-    "FaceResource\0"
-    "LipsFace not Initialized\0\0\0\0\0\0";
+extern const struct Pool_lbl_803C9024 lbl_803C9024 = {
+    "FaceResource",
+    "LipsFace not Initialized\0\0\0\0\0\0"
+};
 
 } /* extern "C" */

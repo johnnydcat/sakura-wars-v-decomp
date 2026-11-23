@@ -8,6 +8,11 @@
 #include "cls/Obj803DF4D0.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj80439724.h"
+struct Pool_lbl_803DE018 {
+    char s0[13];
+    char sD[11];
+    char s18[24];
+};
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -218,10 +223,11 @@ void *lbl_803DDFE0[14] = {
     fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
     fn_803ABC88, fn_800074F8
 };
-char lbl_803DE018[0x30] =
-    "def+SOUND/SE\0"
-    "s2a_01.sdb\0"
-    "ADV SE Request %d\n";
+struct Pool_lbl_803DE018 lbl_803DE018 = {
+    "def+SOUND/SE",
+    "s2a_01.sdb",
+    "ADV SE Request %d\012\0\0\0\0\0"
+};
 extern void *lbl_803DE048[14];
 extern char lbl_803DE080[0x98];
 extern char lbl_803DE118[11];
@@ -617,7 +623,7 @@ if (fn_8000CE9C()) {
 arg0->f48 = ((s32 (*)(void))fn_800121E8)();
 p = (VTask *)fn_8001787C(0x68);
 if (p != 0) {
-p = (VTask *)fn_8000D224((Unk8000D224 *)p, (s32)arg0, (s32)lbl_803DE018, (s32)(lbl_803DE018 + 0xD));
+p = (VTask *)fn_8000D224((Unk8000D224 *)p, (s32)arg0, (s32)lbl_803DE018.s0, (s32)(lbl_803DE018.sD));
 }
 arg0->f40 = p;
 arg0->f34 = 1;
@@ -650,7 +656,7 @@ switch (arg0->f38) {
 case 1:
 p = (VTask *)fn_8001787C(0x68);
 if (p != 0) {
-p = (VTask *)fn_8000D224((Unk8000D224 *)p, (s32)arg0, (s32)lbl_803DE018, (s32)lbl_803DDF6C[arg0->f44]);
+p = (VTask *)fn_8000D224((Unk8000D224 *)p, (s32)arg0, (s32)lbl_803DE018.s0, (s32)lbl_803DDF6C[arg0->f44]);
 }
 arg0->f40 = p;
 arg0->f38 = 2;
@@ -680,7 +686,7 @@ id%=20000U;
 id+=fn_80012194(1);
 fn_80011F5C(arg2,id,arg3);
 } else if(id-1000U<=7999U) {
-OSReport(lbl_803DE018+0x18);
+OSReport(lbl_803DE018.s18);
 id=id-(id/1000U)*1000U;
 id+=fn_80012194(lbl_803B3948[obj->f44]);
 fn_80011F5C(arg2,id,arg3);

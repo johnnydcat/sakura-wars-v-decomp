@@ -64,7 +64,7 @@ typedef struct T_fn_803A2A5C_arg1 T_fn_803A2A5C_arg1;
     s32 f14; \
     s32 f18; \
     s32 f1C; \
-    u8 p20[0x18]; \
+    u8 f20[0x18]; /* embedded object */ \
     union { f32 f38; u32 f38_u; }; \
     union { f32 f3C; u32 f3C_u; }; \
     u32 f40; \
@@ -165,7 +165,7 @@ struct T_fn_803A1E58_p_f4 { T_fn_803A1E58_p_f4_MEMBERS };
     s32 f14; \
     s32 f18; \
     s32 f1C; \
-    u8 p20[0x30]; \
+    u8 f20[0x30]; /* embedded object */ \
     s32 f50; \
     s32 f54; \
     s16 f58; \
@@ -455,19 +455,19 @@ void fn_803A15A0(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
-void fn_803A15A8(void *arg0, void *arg1) {
+void fn_803A15A8(f32 (*arg0)[4], void *arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC((s8 *) arg0 + 0x10, arg1, 0x10);
+    fn_8039EBFC(arg0[1], arg1, 0x10);
 }
 
-void fn_803A15B4(void *arg0, void *arg1) {
+void fn_803A15B4(f32 (*arg0)[4], void *arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC((s8 *) arg0 + 0x20, arg1, 0x10);
+    fn_8039EBFC(arg0[2], arg1, 0x10);
 }
 
-void fn_803A15C0(void *arg0, s32 arg1) {
+void fn_803A15C0(f32 (*arg0)[4], s32 arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
+    fn_8039EBFC(arg0[3], arg1, 0x10);
 }
 
 void fn_803A15CC(M2C_UNK arg0, M2C_UNK arg1) {
@@ -476,19 +476,19 @@ void fn_803A15CC(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
-void fn_803A15D4(void *arg0, void *arg1) {
+void fn_803A15D4(void *arg0, f32 (*arg1)[4]) {
     void fn_8039EBFC();
-    fn_8039EBFC(arg0, (s8 *) arg1 + 0x10, 0x10);
+    fn_8039EBFC(arg0, arg1[1], 0x10);
 }
 
-void fn_803A15E0(void *arg0, void *arg1) {
+void fn_803A15E0(void *arg0, f32 (*arg1)[4]) {
     void fn_8039EBFC();
-    fn_8039EBFC(arg0, (s8 *) arg1 + 0x20, 0x10);
+    fn_8039EBFC(arg0, arg1[2], 0x10);
 }
 
-void fn_803A15EC(s32 arg0, void *arg1) {
+void fn_803A15EC(s32 arg0, f32 (*arg1)[4]) {
     void fn_8039EBFC();
-    fn_8039EBFC(arg0, (s8 *) arg1 + 0x30, 0x10);
+    fn_8039EBFC(arg0, arg1[3], 0x10);
 }
 
 void fn_803A15F8(S803A15F8 *arg0) {
@@ -546,7 +546,7 @@ void fn_803A1754(void *arg0) {
         block = (s32 *)p[0];
         if (block != NULL) {
             *block = 0x44504C53;
-            p[6] = (s32)block + 0x20;
+            p[6] = (s32)&block[8];
             p[9] = p[3] - 0x20;
         }
         p++;
@@ -892,7 +892,7 @@ b=p->f4; p->f4=__lwbrx(&b,0);
 c=p->f14; p->f14=__lwbrx(&c,0);
 d=p->f18; p->f18=__lwbrx(&d,0);
 fn_803A1CFC(p->f1C,p->f18);
-fn_803A1ED4(((u8 *)p)+0x20,3);
+fn_803A1ED4(&p->f20,3);
 e=p->f38; p->f38_u=__lwbrx(&e,0);
 f=p->f3C; p->f3C_u=__lwbrx(&f,0);
 g=p->f40; p->f40=__lwbrx(&g,0);
@@ -1005,7 +1005,7 @@ p->f4=SwapU32(p->f4);
 p->f14=SwapU32(p->f14);
 p->f18=SwapU32(p->f18);
 fn_803A1CFC(p->f1C,p->f18);
-fn_803A1ED4(((u8 *)p)+0x20,3);
+fn_803A1ED4(&p->f20,3);
 p->f50=SwapU32(p->f50);
 p->f54=SwapU32(p->f54);
 p->f58=SwapS16(p->f58);

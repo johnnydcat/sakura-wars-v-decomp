@@ -18,6 +18,11 @@ typedef void Ret801C3E70;
 #include "cls/Obj803EC328.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/S801A54EC.h"
+struct Pool_lbl_803C2E68 {
+    char s0[41];
+    char s29[59];
+    char s64[44];
+};
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -323,7 +328,7 @@ void fn_801BBE88(void*);Ret801C8D28 fn_801C8D28(void*);
 s32 fn_801B2D10(void*,s32);void fn_801B3040(void*,s32,s32);
 void *fn_801B3700(void*,void*,s32,s32);void *fn_801BAF78(void*,s32,s32,s32);
 M2C_UNK fn_8000ECA8(const char*,...);M2C_UNK fn_8000ED4C(char*,...);
-extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];
+extern u8 lbl_80406E20[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
 
     BOOL ordinary;
     Obj803EC3F8 *command; void *handle;
@@ -787,7 +792,7 @@ block_115:
                     var_r0_7 = (s32)(fn_801BAF78(arg0, 1, 0, 0));
                 }
                 arg0->f400 = (void *)var_r0_7;
-                fn_8000ECA8(lbl_803C2E68, arg3, arg0->f94);
+                fn_8000ECA8(lbl_803C2E68.s0, arg3, arg0->f94);
                 return arg0;
             }
             goto block_118;
@@ -795,7 +800,7 @@ block_115:
         goto loop_16;
     }
 block_118:
-    fn_8000ED4C((char*)lbl_803C2E68 + 0x29, arg3, arg0->f94);
+    fn_8000ED4C((char*)lbl_803C2E68.s29, arg3, arg0->f94);
     arg0->f4 = (s32) (arg0->f4 | 0x40000000);
     return arg0;
 }
@@ -804,10 +809,10 @@ block_118:
 void fn_801A47CC(Obj80406E20 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void fn_801A4820(Obj80406E20 *);
-    extern const char lbl_803C2E68[];
+    extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
 
     fn_801A4820(arg0);
-    fn_8000ECA8(lbl_803C2E68 + 0x64, arg0->f90, arg0->f94);
+    fn_8000ECA8(lbl_803C2E68.s64, arg0->f90, arg0->f94);
     arg0->f18 |= 0x80000000;
 }
 
@@ -1464,10 +1469,11 @@ void fn_801BBE88(void *arg0);
 
 f32 fn_801BC04C(const void *arg0);
 
-extern const char lbl_803C2E68[144] = 
-    "[SLG][Unit] Initialized. Unit:%d Char:%d\0"
-    "[Error][SLG][Unit] Fail in initialization. Unit:%d Char:%d\0"
-    "[SLG][Unit] Release. Unit:%d Char:%d\0\0\0\0\0\0\0";
+extern const struct Pool_lbl_803C2E68 lbl_803C2E68 = {
+    "[SLG][Unit] Initialized. Unit:%d Char:%d",
+    "[Error][SLG][Unit] Fail in initialization. Unit:%d Char:%d",
+    "[SLG][Unit] Release. Unit:%d Char:%d\0\0\0\0\0\0\0"
+};
 
 struct V4 lbl_8044AE40 = {0};
 

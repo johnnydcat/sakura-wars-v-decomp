@@ -142,6 +142,18 @@ typedef struct Obj8040A4C4 {
 } Obj8040A4C4;
 /* Obj8040A4C4: vtable lbl_8040A4DC (auto/text_80202280.c) */
 #include "cls/Obj803EC724.h"
+struct Pool_lbl_803C9200 {
+    char s0[20];
+    char s14[25];
+    char s2D[5];
+    char s32[5];
+    char s37[25];
+    char s50[16];
+    char s60[15];
+    char s6F[15];
+    char s7E[12];
+    char s8A[6];
+};
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj8040A478_f98_f38 Obj8040A478_f98_f38;
@@ -389,7 +401,8 @@ typedef struct V_fn_8020244C_arg0 {
     union { Obj803DFE00V * p; void * p2; } f1180;
 } V_fn_8020244C_arg0;
 typedef struct V_fn_8020244C_cur {
-    u8 p0[0xB0];
+    u8 p0[0x4];
+    u8 f4[0xAC]; /* embedded object */
     union { Obj803DFE00V * p; void * p2; } fB0;
 } V_fn_8020244C_cur;
 M2C_UNK fn_8020244C(Obj8040A4C4 *arg0) {
@@ -440,7 +453,7 @@ M2C_UNK fn_8020244C(Obj8040A4C4 *arg0) {
                 delete p;
                 cur->fB0.p2 = NULL;
             }
-            cur = (V_fn_8020244C_cur *)((u8 *)cur + 4);
+            cur = (V_fn_8020244C_cur *)(&cur->f4);
         }
         slot += 0x28;
     }
@@ -452,7 +465,7 @@ void fn_802025B8(void *arg0, u32 arg1, u16 arg2) {
     typedef struct Slot { u16 id; u16 val; } Slot;
     typedef struct SlotOwner { u8 pad[0x1158]; Slot slots[6]; s32 count; } SlotOwner;
     M2C_UNK fn_800179FC(void *, const char *, ...);
-    extern const char lbl_803C9200[];
+    extern const struct Pool_lbl_803C9200 lbl_803C9200;
     SlotOwner *o = (SlotOwner *)arg0;
     s32 count = o->count;
     s32 i;
@@ -464,7 +477,7 @@ void fn_802025B8(void *arg0, u32 arg1, u16 arg2) {
     }
     if (i == count) {
         if (count >= 6) {
-            fn_800179FC(arg0, lbl_803C9200);
+            fn_800179FC(arg0, lbl_803C9200.s0);
             return;
         }
         o->count++;
@@ -629,7 +642,7 @@ void fn_802029FC(Obj8040A4C4 *arg0, s32 arg1) {
     void fn_800BB240(void *, s8 *);
     f32 fn_800B9EA0(void *);
     
-    extern const char lbl_803C9200[];
+    extern const struct Pool_lbl_803C9200 lbl_803C9200;
     extern s8 *lbl_8056FC10;
     void *str;
     u8 sp20[4];
@@ -700,7 +713,7 @@ void fn_802029FC(Obj8040A4C4 *arg0, s32 arg1) {
         if (s != NULL) {
             RcStr_Assign(&str, s);
         } else {
-            s = (s8 *)lbl_803C9200 + 0x14;
+            s = ((s8 *)&lbl_803C9200 + 0x14);
             RcStr_Assign(&str, s);
         }
     } else {
@@ -713,9 +726,9 @@ void fn_802029FC(Obj8040A4C4 *arg0, s32 arg1) {
         RcStr_Release(&t1C);
     }
     if (slot->f0_1->f2 == 1) {
-        RcStr_InitFlag(&t14, (s8 *)lbl_803C9200 + 0x2D);
+        RcStr_InitFlag(&t14, ((s8 *)&lbl_803C9200 + 0x2D));
         fn_803AC57C(&t10, &t14, &str);
-        RcStr_InitFlag(&tC, (s8 *)lbl_803C9200 + 0x32);
+        RcStr_InitFlag(&tC, ((s8 *)&lbl_803C9200 + 0x32));
         fn_803AC57C(&t8, &t10, &tC);
         RcStr_Release(&str);
         q = (T_RcStr_Release_str *)t8;
@@ -892,7 +905,7 @@ f32 fn_80203464(Obj8040A4C4 *arg0, s32 arg1, s32 arg2) {
 
 f32 fn_80203544(Obj8040A4C4 *arg0, T80203544_arg1 *arg1, T80203544_arg1 *arg2) {
     M2C_UNK fn_800179FC(void *, const char *, ...);
-    extern const char lbl_803C9200[];
+    extern const struct Pool_lbl_803C9200 lbl_803C9200;
 
     if (arg1 == NULL || arg2 == NULL) {
         return 0.0f;
@@ -909,7 +922,7 @@ f32 fn_80203544(Obj8040A4C4 *arg0, T80203544_arg1 *arg1, T80203544_arg1 *arg2) {
     if (arg1->f2 == 1 && arg2->f2 == 0) {
         return 27.0f;
     }
-    fn_800179FC(arg0, lbl_803C9200 + 0x37);
+    fn_800179FC(arg0, lbl_803C9200.s37);
     return 0.0f;
 }
 
@@ -1036,6 +1049,7 @@ void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
     typedef struct Event0396C { s32 unk0, unk4; T_RcStr_Release_str *str; s32 unkC, unk10; } Event0396C;
     typedef struct Slot { u16 id; u16 val; } Slot;
     typedef struct SlotOwner { u8 pad[0x1158]; Slot slots[6]; s32 count; } SlotOwner;
+    SlotOwner *arg0_s = (SlotOwner *)arg0;
     Event0396C *fn_803AF448(void *);
     void *fn_803ACD98(void *, s8 *, s32, s32);
     s32 strlen(s8 *);
@@ -1048,7 +1062,7 @@ void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
     s32 i;
     Event0396C *p;
 
-    if (((SlotOwner *) arg0)->count > 0) {
+    if (arg0_s->count > 0) {
         p = fn_803AF448(arg1);
         p->unk4 = 1;
         p->unk10 = 2;
@@ -1067,7 +1081,7 @@ void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
         } else {
             p->str = 0;
         }
-        for (cursor=(T_fn_8020396C_cursor *)arg0,i = 0; i < ((SlotOwner *) arg0)->count; cursor = (T_fn_8020396C_cursor *)(cursor->f4),i++) {
+        for (cursor=(T_fn_8020396C_cursor *)arg0,i = 0; i < arg0_s->count; cursor = (T_fn_8020396C_cursor *)(cursor->f4),i++) {
             v = cursor->f1158;
             q = fn_803AF448(p);
             q->unk4 = 0;
@@ -1100,7 +1114,7 @@ void *fn_800ABAC8(void*,void*,s32,s32,s32);s32 fn_800AC080(void*);void *fn_800AC
 void *fn_80010E2C(s32,s32);M2C_UNK fn_8037EDD0(void*,void*,s32);
 void fn_800B071C(void*,void*);u32 fn_800B0A58(void*,s32,s32,s32);
 M2C_UNK fn_800179FC(void*,const char*,...);M2C_UNK fn_8009429C(void*,s32*);
-extern const char lbl_803C9200[];
+extern const struct Pool_lbl_803C9200 lbl_803C9200;
 u32 parser[3];s32 fail,done;T80203AE8_p *p; s32 spr,size,tex,data;u32 flags,v;
 switch(arg0->f58){
 case -1:
@@ -1113,27 +1127,27 @@ case 0:
 fn_8020244C((Obj8040A4C4 *)arg0);fn_802023F0(arg0);
 if(!arg0->f117C)goto reset;
 p=(T80203AE8_p *)(fn_8001787C(0x168));
-if(p)p=(T80203AE8_p *)(fn_800AEEC0(p,arg0,lbl_803C9200+0x50,lbl_803C9200+0x60,1,0,0));
+if(p)p=(T80203AE8_p *)(fn_800AEEC0(p,arg0,lbl_803C9200.s50,lbl_803C9200.s60,1,0,0));
 arg0->f94=p;arg0->f58++;
 case 1:
 flags=arg0->f94->f4;
 if(flags&0x80000000)break;
-if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(arg0,lbl_803C9200+0x6f);goto reset;}
+if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(arg0,lbl_803C9200.s6F);goto reset;}
 arg0->f58++;
 case 2:
 p=(T80203AE8_p *)(fn_8001787C(0x164));if(p)p=(T80203AE8_p *)(fn_80097004(p,arg0,11));
 arg0->f98=p;
 p=arg0->f94;spr=fn_800A8C9C(p->f48,0x48535052,p->f4C);
 p=arg0->f94;tex=fn_800A8C9C(p->f48,0x48544558,p->f4C);
-if(!spr||!tex){fn_800179FC(arg0,lbl_803C9200+0x7e);goto reset;}
-p=(T80203AE8_p *)(fn_8001787C(0x3c));if(p)p=(T80203AE8_p *)(fn_800985C4(p,arg0,spr,tex,lbl_803C9200+0x8a));
+if(!spr||!tex){fn_800179FC(arg0,lbl_803C9200.s7E);goto reset;}
+p=(T80203AE8_p *)(fn_8001787C(0x3c));if(p)p=(T80203AE8_p *)(fn_800985C4(p,arg0,spr,tex,lbl_803C9200.s8A));
 arg0->f1140=p;
 fn_8009625C(arg0->f98->f40,0,p,0);
 arg0->f58++;
 case 3:
 if(arg0->f98->f40->f4&0x80000000)break;
 p=arg0->f94;data=fn_800A8C9C(p->f48,0x47545041,p->f4C);
-if(!data){fn_800179FC(arg0,lbl_803C9200+0x7e);goto reset;}
+if(!data){fn_800179FC(arg0,lbl_803C9200.s7E);goto reset;}
 p=(T80203AE8_p *)(fn_8001787C(0x58));if(p)p=(T80203AE8_p *)(fn_800ABAC8(p,arg0,data,0,0));
 arg0->fA0=p;arg0->f58++;
 case 4:
@@ -1620,8 +1634,8 @@ static inline u32 swap32(u32 v) {
 }
 
 void fn_802055AC(void) {
-    *(u32 *)(((u8 *)lbl_8040A260) + 0xD4) = swap32(0x41444B41);
-    *(u32 *)(((u8 *)lbl_8040A260) + 0xF0) = swap32(0x41444B42);
+    *(u32 *)(&lbl_8040A260[53]) = swap32(0x41444B41);
+    *(u32 *)(&lbl_8040A260[60]) = swap32(0x41444B42);
     (*(Unk802055ACTable *)lbl_8040A394).entries[0].v = (*(Vec3u32 *)lbl_8040A4B8);
     (*(Unk802055ACTable *)lbl_8040A394).entries[1].v = (*(Vec3u32 *)lbl_8040A4C4);
     (*(Unk802055ACTable *)lbl_8040A394).entries[2].v = (*(Vec3u32 *)lbl_8040A4D0);
@@ -1634,6 +1648,17 @@ __declspec(section ".ctors") static void (*const lbl_803B3188)(void) = (void (*)
 #pragma force_active reset
 
 extern const struct Cmd lbl_803C91F0 = { { { 1, 0, 0 } }, 0 };
-extern const char lbl_803C9200[144] = { 77, 101, 115, 108, 111, 103, 32, 82, 101, 112, 108, 97, 99, 101, 32, 70, 117, 108, 108, 0, -125, 71, -125, -119, -127, 91, -127, 73, -125, 101, -125, 76, -125, 88, -125, 103, -106, -94, -117, 76, -119, -81, -127, 66, 0, -127, -102, -127, 64, 0, -127, 64, -127, -102, 0, 67, 97, 110, 39, 116, 32, 67, 97, 108, 99, 117, 114, 97, 116, 101, 32, 68, 105, 115, 116, 97, 110, 99, 101, 0, 100, 101, 102, 43, 65, 68, 86, 47, 77, 69, 83, 83, 65, 71, 69, 0, 65, 68, 86, 95, 76, 79, 71, 87, 73, 78, 46, 66, 70, 88, 0, 70, 97, 105, 108, 32, 76, 111, 97, 100, 32, 70, 105, 108, 101, 0, 67, 104, 117, 110, 107, 32, 69, 114, 114, 111, 114, 0, 0, 0, 0, 0, 0, 0 };
+extern const struct Pool_lbl_803C9200 lbl_803C9200 = {
+    "Meslog Replace Full",
+    "\203G\203\211\201[\201I\203e\203L\203X\203g\226\242\213L\211\257\201B",
+    "\201\232\201@",
+    "\201@\201\232",
+    "Can't Calcurate Distance",
+    "def+ADV/MESSAGE",
+    "ADV_LOGWIN.BFX",
+    "Fail Load File",
+    "Chunk Error",
+    "\0\0\0\0\0"
+};
 
 } /* extern "C" */

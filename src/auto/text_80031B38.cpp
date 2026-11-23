@@ -122,8 +122,9 @@ s32 fn_80022D84(void *arg0);
 M2C_UNK fn_80031B38(Obj803E58E0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0, arg1, arg2, arg3);
+    Obj803E5180V *arg0_s = (Obj803E5180V *)arg0;
     arg0->f4_p = lbl_803E58E0;
-    ((Obj803E5180V *) arg0)->m80021C54();
+    arg0_s->m80021C54();
     SetVec4_80031B38((Obj803E58E0 *)(arg0->f3C),
                      SwapF32p_8004747C(&arg0->f2C->f8),
                      SwapF32p_8004747C(&arg0->f2C->fC),

@@ -284,9 +284,9 @@ void *fn_8017EEC0(s32 arg0) {
         temp_r3->f29C = 0;
         temp_r3->f2AC = 0;
         temp_r3->f2B0 = 0;
-        fn_8019A248((s32) temp_r3 + 0x2C0, arg0);
+        fn_8019A248((s32)&temp_r3->f2C0, arg0);
         temp_r3->f0 = lbl_80404D28;
-        temp_r3->f2C0 = (char *) lbl_80404D28 + 0x1C;
+        temp_r3->f2C0 = &lbl_80404D28[7];
     }
     return temp_r3;
 }
@@ -1558,10 +1558,11 @@ void *fn_801830B4(Obj80404D28 *arg0, s32 arg1) {
     s32 count;
     Inner_80178FB4 *temp;
 
+    Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
     if (arg0 != NULL) {
         fn_8019A2F0(arg0->f2C0, 0);
         if (arg0 != NULL) {
-            if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
+            if (&arg0_s->field2B0 != NULL) {
                 obj = arg0->f2B0;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
@@ -1668,41 +1669,41 @@ static PtmfConst lbl_80404938_ptmf5D4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80182C
 static PtmfConst lbl_80404938_ptmf5E0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80182F4C };
 
 void fn_80183204(void) {
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x8) = *(Pmf *)&lbl_80404938_ptmf448;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x24) = *(Pmf *)&lbl_80404938_ptmf454;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x40) = *(Pmf *)&lbl_80404938_ptmf460;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x5C) = *(Pmf *)&lbl_80404938_ptmf46C;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x78) = *(Pmf *)&lbl_80404938_ptmf478;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x94) = *(Pmf *)&lbl_80404938_ptmf484;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0xB0) = *(Pmf *)&lbl_80404938_ptmf490;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0xCC) = *(Pmf *)&lbl_80404938_ptmf49C;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0xE8) = *(Pmf *)&lbl_80404938_ptmf4A8;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x104) = *(Pmf *)&lbl_80404938_ptmf4B4;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x120) = *(Pmf *)&lbl_80404938_ptmf4C0;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x13C) = *(Pmf *)&lbl_80404938_ptmf4CC;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x158) = *(Pmf *)&lbl_80404938_ptmf4D8;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x174) = *(Pmf *)&lbl_80404938_ptmf4E4;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x190) = *(Pmf *)&lbl_80404938_ptmf4F0;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x1AC) = *(Pmf *)&lbl_80404938_ptmf4FC;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x1C8) = *(Pmf *)&lbl_80404938_ptmf508;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x1E4) = *(Pmf *)&lbl_80404938_ptmf514;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x200) = *(Pmf *)&lbl_80404938_ptmf520;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x21C) = *(Pmf *)&lbl_80404938_ptmf52C;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x238) = *(Pmf *)&lbl_80404938_ptmf538;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x254) = *(Pmf *)&lbl_80404938_ptmf544;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x270) = *(Pmf *)&lbl_80404938_ptmf550;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x28C) = *(Pmf *)&lbl_80404938_ptmf55C;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x2A8) = *(Pmf *)&lbl_80404938_ptmf568;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x2C4) = *(Pmf *)&lbl_80404938_ptmf574;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x2E0) = *(Pmf *)&lbl_80404938_ptmf580;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x2FC) = *(Pmf *)&lbl_80404938_ptmf58C;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x318) = *(Pmf *)&lbl_80404938_ptmf598;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x334) = *(Pmf *)&lbl_80404938_ptmf5A4;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x350) = *(Pmf *)&lbl_80404938_ptmf5B0;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x36C) = *(Pmf *)&lbl_80404938_ptmf5BC;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x388) = *(Pmf *)&lbl_80404938_ptmf5C8;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x3A4) = *(Pmf *)&lbl_80404938_ptmf5D4;
-    *(Pmf *)(((u8 *)lbl_80404938) + 0x3C0) = *(Pmf *)&lbl_80404938_ptmf5E0;
+    *(Pmf *)(&lbl_80404938[2]) = *(Pmf *)&lbl_80404938_ptmf448;
+    *(Pmf *)(&lbl_80404938[9]) = *(Pmf *)&lbl_80404938_ptmf454;
+    *(Pmf *)(&lbl_80404938[16]) = *(Pmf *)&lbl_80404938_ptmf460;
+    *(Pmf *)(&lbl_80404938[23]) = *(Pmf *)&lbl_80404938_ptmf46C;
+    *(Pmf *)(&lbl_80404938[30]) = *(Pmf *)&lbl_80404938_ptmf478;
+    *(Pmf *)(&lbl_80404938[37]) = *(Pmf *)&lbl_80404938_ptmf484;
+    *(Pmf *)(&lbl_80404938[44]) = *(Pmf *)&lbl_80404938_ptmf490;
+    *(Pmf *)(&lbl_80404938[51]) = *(Pmf *)&lbl_80404938_ptmf49C;
+    *(Pmf *)(&lbl_80404938[58]) = *(Pmf *)&lbl_80404938_ptmf4A8;
+    *(Pmf *)(&lbl_80404938[65]) = *(Pmf *)&lbl_80404938_ptmf4B4;
+    *(Pmf *)(&lbl_80404938[72]) = *(Pmf *)&lbl_80404938_ptmf4C0;
+    *(Pmf *)(&lbl_80404938[79]) = *(Pmf *)&lbl_80404938_ptmf4CC;
+    *(Pmf *)(&lbl_80404938[86]) = *(Pmf *)&lbl_80404938_ptmf4D8;
+    *(Pmf *)(&lbl_80404938[93]) = *(Pmf *)&lbl_80404938_ptmf4E4;
+    *(Pmf *)(&lbl_80404938[100]) = *(Pmf *)&lbl_80404938_ptmf4F0;
+    *(Pmf *)(&lbl_80404938[107]) = *(Pmf *)&lbl_80404938_ptmf4FC;
+    *(Pmf *)(&lbl_80404938[114]) = *(Pmf *)&lbl_80404938_ptmf508;
+    *(Pmf *)(&lbl_80404938[121]) = *(Pmf *)&lbl_80404938_ptmf514;
+    *(Pmf *)(&lbl_80404938[128]) = *(Pmf *)&lbl_80404938_ptmf520;
+    *(Pmf *)(&lbl_80404938[135]) = *(Pmf *)&lbl_80404938_ptmf52C;
+    *(Pmf *)(&lbl_80404938[142]) = *(Pmf *)&lbl_80404938_ptmf538;
+    *(Pmf *)(&lbl_80404938[149]) = *(Pmf *)&lbl_80404938_ptmf544;
+    *(Pmf *)(&lbl_80404938[156]) = *(Pmf *)&lbl_80404938_ptmf550;
+    *(Pmf *)(&lbl_80404938[163]) = *(Pmf *)&lbl_80404938_ptmf55C;
+    *(Pmf *)(&lbl_80404938[170]) = *(Pmf *)&lbl_80404938_ptmf568;
+    *(Pmf *)(&lbl_80404938[177]) = *(Pmf *)&lbl_80404938_ptmf574;
+    *(Pmf *)(&lbl_80404938[184]) = *(Pmf *)&lbl_80404938_ptmf580;
+    *(Pmf *)(&lbl_80404938[191]) = *(Pmf *)&lbl_80404938_ptmf58C;
+    *(Pmf *)(&lbl_80404938[198]) = *(Pmf *)&lbl_80404938_ptmf598;
+    *(Pmf *)(&lbl_80404938[205]) = *(Pmf *)&lbl_80404938_ptmf5A4;
+    *(Pmf *)(&lbl_80404938[212]) = *(Pmf *)&lbl_80404938_ptmf5B0;
+    *(Pmf *)(&lbl_80404938[219]) = *(Pmf *)&lbl_80404938_ptmf5BC;
+    *(Pmf *)(&lbl_80404938[226]) = *(Pmf *)&lbl_80404938_ptmf5C8;
+    *(Pmf *)(&lbl_80404938[233]) = *(Pmf *)&lbl_80404938_ptmf5D4;
+    *(Pmf *)(&lbl_80404938[240]) = *(Pmf *)&lbl_80404938_ptmf5E0;
 }
 /* ---- moved from auto/text_801836DC.c (functions 0x801836DC-0x801836EC: same original file) ---- */
 void fn_801836DC(s32 arg0) {

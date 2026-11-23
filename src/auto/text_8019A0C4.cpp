@@ -9,6 +9,10 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/S801A54EC.h"
+struct Pool_lbl_803C24F0 {
+    char s0[28];
+    char s1C[52];
+};
 /* pointee structs (pointer analysis, s58) */
 typedef struct S801A54EC_f1A8 S801A54EC_f1A8;
 typedef struct Obj80405DD8_f10 Obj80405DD8_f10;
@@ -284,13 +288,13 @@ void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  M2C_UNK fn_8000ECA8(const char *,...);
  M2C_UNK fn_8000ED4C(char *,...);
  
- extern const char lbl_803C24F0[];
+ extern const struct Pool_lbl_803C24F0 lbl_803C24F0;
  
  s32 spC,sp8;
  void *p;
  void *q;
  fn_800177E8(arg0,(s32)arg1);
- fn_8019A248((s32)arg0+0x34,arg2);
+ fn_8019A248((s32)&arg0->f34,arg2);
  arg0->f10=lbl_80405DF0;
  arg0->f34=&lbl_80405DF0[14];
  arg0->f0=0x4E434553;
@@ -321,11 +325,11 @@ void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  arg0->f64 = (s32)q;
  if(q) {
  arg0->f4|=0x20000000;
- fn_8000ECA8(lbl_803C24F0);
+ fn_8000ECA8(lbl_803C24F0.s0);
  return arg0;
  }
  }
- fn_8000ED4C((char *)lbl_803C24F0+0x1C);
+ fn_8000ED4C((char *)lbl_803C24F0.s1C);
  arg0->f4|=0x40000000;
  return arg0;
 }
@@ -369,9 +373,10 @@ void * fn_8019F0FC(void *arg0, s32 arg1);
 
 extern const s32 lbl_803C24D0[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
 
-extern const char lbl_803C24F0[80] = 
-    "[SLG][EnvCtrl] Initialized.\0"
-    "[Error][SLG][EnvCtrl] Fail in initialization.\0\0\0\0\0\0";
+extern const struct Pool_lbl_803C24F0 lbl_803C24F0 = {
+    "[SLG][EnvCtrl] Initialized.",
+    "[Error][SLG][EnvCtrl] Fail in initialization.\0\0\0\0\0\0"
+};
 
 struct UpdateObj *lbl_8056FF60 = 0;
 
