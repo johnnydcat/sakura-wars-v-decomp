@@ -34,17 +34,12 @@ typedef struct S80023BB0 { S80023BB0_MEMBERS } S80023BB0;
 typedef struct S80023D54 { S80023D54_MEMBERS } S80023D54;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_80023824_arg0 T_fn_80023824_arg0;
 typedef struct T_fn_8002393C_p T_fn_8002393C_p;
 typedef struct T_fn_800239E8_p T_fn_800239E8_p;
 typedef struct T_fn_80023A38_slot T_fn_80023A38_slot;
 typedef struct T_fn_80023A38_slot_f8 T_fn_80023A38_slot_f8;
 typedef struct T_fn_80023BB0_chunk T_fn_80023BB0_chunk;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_80023824_arg0_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -164,15 +159,15 @@ t=0.0f;
 p=(unsigned char *)buf;
 for(i=0;i<arg2;p+=16,i++) { fn_8037EAF8(arg0,p,t); t+=step; }
 ctx=(S80362BB0 *)(void*)lbl_805709A0;
-old=((S80362BB0_f120 *)ctx->f120)->f20;
+old=ctx->f120->f20;
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f20=arg3;
+ctx->f120->f20=arg3;
 if(arg1) { fn_80362950((void*)lbl_805709A0); fn_8036298C((void*)lbl_805709A0,(void*)arg1); }
 fn_80362440(buf,arg2,0);
 if(arg1) fn_80362968((void*)lbl_805709A0);
 restore=(S80362BB0 *)(void*)lbl_805709A0;
 fn_80362BB0(restore);
-((S80362BB0_f120 *)restore->f120)->f20=old;
+restore->f120->f20=old;
 fn_8000D82C((s32)buf);
 }
 }

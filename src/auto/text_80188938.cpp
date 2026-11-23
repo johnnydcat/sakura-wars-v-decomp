@@ -45,69 +45,7 @@ typedef struct S_Actor_SetPosFrom_80188938 {
     void *f21C;
 } S_Actor_SetPosFrom_80188938;
 #include "cls/Obj803DFE00.h"
-/* Obj80406FD8: vtable lbl_80406FD8 (auto/text_801C1D1C.c); ctor/dtor fn_801C1D1C; alloc size 0xB4; base Obj803DFE00 (as in cls/Obj80406FD8.h; member types as this unit uses them) */
-typedef struct Obj80406FD8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    void *f48;
-    s32 f4C;
-    void *f50;
-    void *f54;
-    s32 f58;
-    f32 f5C;
-    void *f60;
-    f32 f64;
-    s32 f68;
-    u8 p6C[0x4];
-    s32 f70;
-    s32 f74;
-    void *f78;
-    s32 f7C;
-    void *f80;
-    void *f84;
-    void *f88;
-    void *f8C;
-    void *f90;
-    s32 f94;
-    void *f98;
-    s32 f9C;
-    s32 fA0;
-    u32 fA4;
-    f32 fA8;
-    u32 fAC;
-    u32 fB0;
-    u8 pB4[0x8];
-    f32 fBC;
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    u8 pCC[0x20];
-    s32 fEC;
-    s32 fF0;
-    s32 fF4;
-    s32 fF8;
-    u8 pFC[0x378];
-    f32 f474;
-    f32 f478;
-    f32 f47C;
-    f32 f480;
-    s32 f484;
-    s32 f488;
-    s32 f48C;
-    s32 f490;
-} Obj80406FD8;
+#include "cls/Obj80406FD8.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
 
@@ -461,7 +399,7 @@ void fn_80188C68(Obj80405360 *arg0) {
             if (fn_801A6850() != 0) {
                 fn_80189340(arg0);
                 r3 = (Obj80406FD8 *)arg0->f4C;
-                if (r3->fAC & 0x20) {
+                if (r3->fAC_u & 0x20) {
                     arg0->f60 = 3;
                     return;
                 }
@@ -569,15 +507,15 @@ advance3:
                 r3->fC0 = r3->f478;
                 r3->fC4 = r3->f47C;
                 r3->fC8 = r3->f480;
-                r3->fA4 |= 0x02000000;
-                r3->fB0 |= 0x40;
+                r3->fA4_u |= 0x02000000;
+                r3->fB0_u |= 0x40;
                 r3 = (Obj80406FD8 *)arg0->f4C;
                 r3->fEC = r3->f484;
                 r3->fF0 = r3->f488;
                 r3->fF4 = r3->f48C;
                 r3->fF8 = r3->f490;
-                r3->fA4 |= 0x02000000;
-                r3->fB0 |= 0x40;
+                r3->fA4_u |= 0x02000000;
+                r3->fB0_u |= 0x40;
                 fn_801CAC58(arg0->f4C);
                 fn_801CBE8C(arg0->f4C);
             }
@@ -588,9 +526,9 @@ advance3:
             fn_801B3A84((s32) arg0->f4C, arg0->f74);
             if ((void *)arg0->f80 != 0) {
                 r3 = (Obj80406FD8 *)arg0->f4C;
-                r3->fAC |= 0x10;
+                r3->fAC_u |= 0x10;
                 r3 = (Obj80406FD8 *)arg0->f4C;
-                r3->fAC |= 0x20;
+                r3->fAC_u |= 0x20;
                 if (lbl_80570010 != 0) lbl_80570010->f58 |= 8;
                 fn_801BE980(arg0->f4C);
                 fn_801C2F74(r31);

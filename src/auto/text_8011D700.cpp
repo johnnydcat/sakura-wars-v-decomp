@@ -5,13 +5,7 @@
 #include "cls/Obj80406F80.h"
 #include "cls/Obj804057D8.h"
 #include "cls/Obj80406808.h"
-/* S801AF724: first parameter of fn_801AF724 (as in cls/S801AF724.h; member types as this unit uses them) */
-typedef struct S801AF724 {
-    u8 p0[0x88];
-    S801AF724 *f88;
-    u8 p8C[0x3C8];
-    u32 f454;
-} S801AF724;
+#include "cls/S801AF724.h"
 #include "cls/S801B3040.h"
 /* T_fn_8011DEB4_other: first parameter of fn_801B444C (as in cls/T_fn_8011DEB4_other.h; member types as this unit uses them) */
 typedef struct T_fn_8011DEB4_other {
@@ -31,27 +25,7 @@ typedef struct T_fn_8011DEB4_other {
     u8 p3E4[0x88];
     void *f46C;
 } T_fn_8011DEB4_other;
-/* S801C0370: first parameter of fn_801C0370 (as in cls/S801C0370.h; member types as this unit uses them) */
-typedef struct S801C0370 {
-    u8 p0[0x54];
-    u32 f54;
-    u8 p58[0x3C];
-    s32 f94;
-    u8 p98[0x14];
-    u32 fAC;
-    u32 fB0;
-    u32 fB4;
-    u8 pB8[0xF0];
-    struct S801C0370_f1A8 *f1A8;
-    u8 p1AC[0x8];
-    s32 f1B4;
-    u8 p1B8[0x10];
-    f32 f1C8;
-    u8 p1CC[0x4];
-    f32 f1D0;
-    u8 p1D4[0x280];
-    u32 f454;
-} S801C0370;
+#include "cls/S801C0370.h"
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
@@ -90,74 +64,9 @@ typedef struct Obj803FD7E0 {
     s32 f58;
 typedef struct Obj803FD834 { Obj803FD834_MEMBERS } Obj803FD834;
 #include "cls/Obj803DFE00.h"
-/* Obj803FD3A0: vtable lbl_803FD3A0 (auto/text_8011A4D4.c); ctor/dtor fn_8011A4D4; alloc size 0x124; base Obj803DFE00 (as in cls/Obj803FD3A0.h; member types as this unit uses them) */
-typedef struct Obj803FD3A0 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    u8 *f34;
-    u8 p38[0x10];
-    void *f48;
-    struct Obj803F8594 *f4C;
-    u32 f50;
-    u8 p54[0x30];
-    s32 f84;
-    f32 f88;
-    f32 f8C;
-    union { f32 f90; s32 f90_1; };
-    f32 f94;
-    s32 f98;
-    f32 f9C;
-    f32 fA0;
-    union { f32 fA4; u32 fA4_1; };
-    f32 fA8;
-    f32 fAC;
-    union { s32 fB0; u32 fB0_1; };
-    s32 fB4;
-    s32 fB8;
-    union { s32 fBC; f32 fBC_1; };
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    f32 fCC;
-    f32 fD0;
-    f32 fD4;
-    f32 fD8;
-    f32 fDC;
-    f32 fE0;
-    f32 fE4;
-    f32 fE8;
-    union { f32 fEC; s32 fEC_1; };
-    s32 fF0;
-    s32 fF4;
-    s32 fF8;
-    s32 fFC;
-    s32 f100;
-    s32 f104;
-    s32 f108;
-    void *f10C;
-    void *f110;
-    s32 f114;
-    s32 f118;
-    s32 f11C;
-    void *f120;
-    u8 p124[0x20];
-    s32 f144;
-    u8 p148[0xD4];
-    void *f21C;
-} Obj803FD3A0;
+#include "cls/Obj803FD3A0.h"
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S801C0370_f1A8 S801C0370_f1A8;
 typedef struct Obj803FD7E0_f4C Obj803FD7E0_f4C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FD780_f4C Obj803FD780_f4C;
@@ -185,10 +94,6 @@ typedef struct T_fn_8011F1A8_item_f46C T_fn_8011F1A8_item_f46C;
 typedef struct T_fn_8011F1A8_entry T_fn_8011F1A8_entry;
 typedef struct T_fn_8011F1A8_item2 T_fn_8011F1A8_item2;
 typedef struct T_fn_8011F1A8_item2_f46C T_fn_8011F1A8_item2_f46C;
-#define S801C0370_f1A8_MEMBERS \
-    u8 p0[0x48]; \
-    s32 f48;
-struct S801C0370_f1A8 { S801C0370_f1A8_MEMBERS };
 #define Obj803FD7E0_f4C_MEMBERS \
     u8 p0[0x1B4]; \
     s32 f1B4; \
@@ -659,7 +564,7 @@ T_lbl_8056FFBC_fBB4 *other; S801AF724 *owner;
 if(arg1==0x30){
 owner=(S801AF724 *)lbl_8056FF88;
 other=((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB4;
-if(owner) owner=owner->f88; else owner=0;
+if(owner) owner=((T_lbl_8056FF88 *)owner)->f88; else owner=0;
 fn_801AF724(owner,arg0->f4C->f90,other->f90,0,1,33.0f,0.0f,0.0f);
 if(lbl_8056FF88) owner=lbl_8056FF88->f88; else owner=0;
 fn_801AF724(owner,arg0->f4C->f90,other->f90,0,1,38.0f,0.0f,0.0f);

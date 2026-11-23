@@ -568,7 +568,7 @@ s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
   s32 tableIndex;
   u32 tableValue;
   s32 rowOff;
-  u32 cValue;
+  void (*cValue)(void *);
   s32 col;
   u32 bBase;
   arg0->fD58 = 3;
@@ -756,12 +756,12 @@ s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
   rowOff = sel * 0x14;
   tableIndex = idx + rowOff;
   bBase = (u32) table802580C8B;
-  arg0->fC64 = *((u32 *)(lbl_80471E28 + tableIndex));
-  arg0->fC70 = *((u32 *) ((rowOff + (col * 0x28)) + (idx + bBase)));
-  arg0->fC78 = *((u32 *) (table802580C8D + tableIndex));
-  cValue = *((u32 *) (table802580C8C + tableIndex));
+  arg0->fC64 = *((void (**)(void *))(lbl_80471E28 + tableIndex));
+  arg0->fC70 = *((void (**)(void *)) ((rowOff + (col * 0x28)) + (idx + bBase)));
+  arg0->fC78 = *((void (**)(void *)) (table802580C8D + tableIndex));
+  cValue = *((void (**)(void *)) (table802580C8C + tableIndex));
   arg0->fC7C = cValue;
-  arg0->fC80 = *((u32 *) (table802580C8E + tableIndex));
+  arg0->fC80 = *((void (**)(void *)) (table802580C8E + tableIndex));
   arg0->fC74 = cValue;
   for (;;)
   {

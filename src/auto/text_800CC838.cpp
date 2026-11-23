@@ -1,54 +1,7 @@
 /* Functions from 0x800CC838 to 0x800CD074, a part of text_800CA060.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803ECDB8: vtable lbl_803ECDB8 (auto/text_800CC838.cpp); ctor/dtor fn_800CC838, fn_800CC898; alloc size 0x8C; base Obj803DFE00 (as in cls/Obj803ECDB8.h; member types as this unit uses them) */
-typedef struct Obj803ECDB8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    s32 f38;
-    struct Obj803DFE00V *f3C;
-    struct Obj803DFE00V *f40;
-    s32 f44;
-    struct Obj803DFE00V *f48;
-    struct Obj803DFE00V *f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    s32 f5C;
-    s32 f60;
-    s32 f64;
-    s32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    struct Obj803DFE00V *f78;
-    struct Obj803DFE00V *f7C;
-    struct Obj80439350 *f80;
-    u8 f84;
-    u8 p85[0x3];
-    f32 f88;
-    u8 p8C[0x14];
-    f32 fA0;
-    u8 pA4[0x14];
-    void *fB8;
-    u8 pBC[0xC];
-    void *fC8;
-    u8 pCC[0x18];
-    s32 fE4;
-    u8 pE8[0x8];
-    u32 fF0;
-} Obj803ECDB8;
+#include "cls/Obj803ECDB8.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/Obj80438A40.h"
 

@@ -1,41 +1,7 @@
 /* Functions from 0x803B0058 to 0x803B0BC0, a part of text_803AF7D8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* Obj80439FD0: vtable lbl_80439FD0 (auto/text_803B0058.cpp); ctor/dtor fn_803B00E4, fn_803B01F0 (as in cls/Obj80439FD0.h; member types as this unit uses them) */
-typedef struct Obj80439FD0 {
-    struct S803B00B0 *f0;
-    s32 f4;
-    f32 f8;
-    f32 fC;
-    f32 f10;
-    union { u32 f14; f32 f14_1; };
-    f32 f18;
-    f32 f1C;
-    f32 f20;
-    f32 f24;
-    s32 f28;
-    s32 f2C;
-    s32 f30;
-    s32 f34;
-    struct S80362BB0 *f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    void *f48;
-} Obj80439FD0;
-/* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
-typedef struct S80362BB0 {
-    u8 p0[0x14];
-    f32 f14;
-    u8 p18[0x8];
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    u8 p2C[0xF4];
-    struct S80362BB0_f120 *f120;
-    s32 f124;
-    u8 p128[0x58];
-    void *f180;
-} S80362BB0;
+#include "cls/Obj80439FD0.h"
+#include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -46,16 +12,6 @@ typedef struct Vfn_803B0354_0 { u8 p0[0x10]; u32 f10; } Vfn_803B0354_0;
 typedef struct Vfn_803B0354_1 { u8 p0[0x20]; s32 f20; } Vfn_803B0354_1;
 typedef struct Vfn_803B02B4_0 { u8 p0[0xC]; s32 fC; u8 p10[0x10]; s32 f20; } Vfn_803B02B4_0;
 typedef struct Vfn_803B028C_0 { u8 p0[0x8]; s32 f8; } Vfn_803B028C_0;
-/* S803B00B0: first parameter of fn_803B00B0 */
-#define S803B00B0_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    u8 p8[0x8]; \
-    void *f10; \
-    s32 f14; \
-    u8 p18[0x148]; \
-    s32 f160;
-typedef struct S803B00B0 { S803B00B0_MEMBERS } S803B00B0;
 /* S803B00DC: first parameter of fn_803B00DC */
 #define S803B00DC_MEMBERS \
     u8 p0[0x18]; \
@@ -82,16 +38,8 @@ typedef struct S803B033C { S803B033C_MEMBERS } S803B033C;
     s32 f40;
 typedef struct S803B0344 { S803B0344_MEMBERS } S803B0344;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_803B0058_arg0 T_fn_803B0058_arg0;
 typedef struct T_803B0058_2 T_803B0058_2;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42; \
-    u8 p44[0x8]; \
-    u8 f4C; \
-    u8 f4D;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_803B0058_arg0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;

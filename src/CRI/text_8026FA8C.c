@@ -6,7 +6,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8026FA8C: first parameter of criProcess8026E334 */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80243920_f0 S80243920_f0;
 typedef struct T_fn_8026FB30_arg1 T_fn_8026FB30_arg1;
 typedef struct T_fn_8026FF2C_temp_r10 T_fn_8026FF2C_temp_r10;
 typedef struct T_fn_8027000C_temp_r8 T_fn_8027000C_temp_r8;
@@ -19,12 +18,6 @@ typedef struct T_fn_8027089C_entry T_fn_8027089C_entry;
 typedef struct T_fn_802708D4_entry T_fn_802708D4_entry;
 typedef struct T_fn_802708F4_entry T_fn_802708F4_entry;
 typedef struct T_fn_80270924_entry T_fn_80270924_entry;
-#define S80243920_f0_MEMBERS \
-    u8 p0[0x10]; \
-    void *f10; \
-    u8 p14[0x10]; \
-    void *f24;
-struct S80243920_f0 { S80243920_f0_MEMBERS };
 #define T_fn_8026FB30_arg1_MEMBERS \
     u8 p0[0x32C]; \
     s32 f32C; \

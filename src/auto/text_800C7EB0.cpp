@@ -63,7 +63,6 @@ typedef struct Obj803ECB58 { Obj803ECB58_MEMBERS } Obj803ECB58;
 #include "cls/Obj803EC724.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ECB48_f80 Obj803ECB48_f80;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800C81A0_temp_r3 T_fn_800C81A0_temp_r3;
 typedef struct T_fn_800C8220_temp_r3 T_fn_800C8220_temp_r3;
@@ -77,12 +76,6 @@ typedef struct T_800C7EB0_14 T_800C7EB0_14;
     u8 p58[0xC]; \
     u32 f64;
 struct Obj803ECB48_f80 { Obj803ECB48_f80_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10; \
-    u8 p14[0x2E]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
@@ -1127,9 +1120,9 @@ if(arg0->f58) {
 fn_8000FC28(); fn_8000FCF8();
 p=(S80362BB0 *)lbl_805709A0;
 fn_80362950(p); fn_80363004(p); fn_80362BB0(p);
-((S80362BB0_f120 *)p->f120)->f10&=~0x40;
+p->f120->f10&=~0x40;
 fn_80362BB0(p);
-((S80362BB0_f120 *)p->f120)->f42=0xffff;
+p->f120->f42=0xffff;
 fn_80362980(p); fn_8039E28C();
 if(arg0->fAC) fn_800BA014(arg0->fAC);
 if(arg0->fA8) fn_800BA014(arg0->fA8);

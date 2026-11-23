@@ -4,19 +4,7 @@
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803ED3F0.h"
 #include "cls/Obj80439668.h"
-/* S800D85C8: first parameter of fn_800D85C8 (as in cls/S800D85C8.h; member types as this unit uses them) */
-typedef struct S800D85C8 {
-    u8 p0[0x14];
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    u8 p20[0xC];
-    s32 f2C;
-    struct T_fn_800D125C_node *f30;
-    u32 f34;
-    u8 p38[0x4];
-    S800D85C8 *f3C;
-} S800D85C8;
+#include "cls/S800D85C8.h"
 #include "cls/S800D861C.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -945,7 +933,7 @@ T_fn_800D125C_node *node;
 S800D85C8 *list;
 s32 id;
 u32 one = 1;
-node=arg0->f50->f30;
+node=arg0->f50->f30_p;
 while(node) {
 if(arg1==1) {
 list=arg0->f50;

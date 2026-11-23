@@ -35,12 +35,7 @@ typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
     s32 f70;
 typedef struct S_GetCount977C8_801963BC_f64 { S_GetCount977C8_801963BC_f64_MEMBERS } S_GetCount977C8_801963BC_f64;
 /* S80362BB0_f120: object pointed to by S80362BB0.f120 (pointee struct, s52) */
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x3C]; \
-    f32 f3C; \
-    u8 p40[0x2]; \
-    u16 f42;
-typedef struct S80362BB0_f120 { S80362BB0_f120_MEMBERS } S80362BB0_f120;
+
 /* Obj80405B68: first parameter of Actor_MarkStarted */
 /* S_Actor_SetPosFrom_801963BC: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S_Actor_SetPosFrom_801963BC_MEMBERS \
@@ -540,9 +535,9 @@ BOOL check;
 ((void (*)(s32))fn_801BE33C)((s32)arg0);
 if(!(arg0->f48&5) && arg0->f68 && ((ActorVt*)arg0)->v20()) {
 gfx=lbl_805709A0;
-saved=((S80362BB0_f120 *)((S80362BB0 *)gfx)->f120)->f42;
+saved=((S80362BB0 *)gfx)->f120->f42;
 ((M2C_UNK (*)(s32))fn_80362BB0)(gfx);
-((S80362BB0_f120 *)((S80362BB0 *)gfx)->f120)->f42 = 6000;
+((S80362BB0 *)gfx)->f120->f42 = 6000;
 fn_80362950(lbl_805709A0);
 fn_8036298C(lbl_805709A0,(u8*)arg0->f4C+0x368);
 check=Actor_IsZero(arg0->f4C);
@@ -556,7 +551,7 @@ fn_8036B788(arg0->f68);
 fn_80362968(lbl_805709A0);
 gfx=lbl_805709A0;
 fn_80362BB0((void *)gfx);
-((S80362BB0_f120 *)((S80362BB0 *)gfx)->f120)->f42 = saved&0xffff;
+((S80362BB0 *)gfx)->f120->f42 = saved&0xffff;
 }
 }
 

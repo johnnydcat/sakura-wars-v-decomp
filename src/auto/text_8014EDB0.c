@@ -8,17 +8,7 @@
 #include "cls/S80362BB0.h"
 #include "cls/S801663DC.h"
 #include "cls/Obj803E50C8.h"
-/* S801C0EEC: local copy of cls/S801C0EEC.h (this unit declares more of its fields) */
-/* S801C0EEC: first parameter of fn_801C0EEC */
-#define S801C0EEC_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90; \
-    s32 f94; \
-    u8 p98[0x14]; \
-    u32 fAC; \
-    u8 pB0[0x16C]; \
-    void *f21C;
-typedef struct S801C0EEC { S801C0EEC_MEMBERS } S801C0EEC;
+#include "cls/S801C0EEC.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T80152990_child: object behind fn_80152990:child (inferred from its accesses, s51) */
 #define T80152990_child_MEMBERS \
@@ -103,7 +93,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj80402300_f368 Obj80402300_f368;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_80401D78 T_lbl_80401D78;
 typedef struct T_lbl_80402168 T_lbl_80402168;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -210,10 +199,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x40]; \
     s32 f40;
 struct Obj80402300_f368 { Obj80402300_f368_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_lbl_80401D78_MEMBERS \
     u8 p0[0x2C]; \
     u32 f2C; \
@@ -1770,9 +1755,9 @@ fn_8000FC28(); fn_8000FB90(1);
 v=arg0->f368;
 if(v && v->f40) {
 mgr=lbl_805709A0;
-saved=((S80362BB0_f120 *)mgr->f120)->f42;
+saved=mgr->f120->f42;
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f42=6000;
+mgr->f120->f42=6000;
 fn_80362950(lbl_805709A0);
 child=obj->f46C;
 if(child) { fn_801C8D28(child); v=(Obj80402300_f368 *)((u8 *)child+0x150); }
@@ -1790,7 +1775,7 @@ fn_80362968(lbl_805709A0);
 {
 u32 restore=(u32)lbl_805709A0;
 fn_80362BB0((void *)restore);
-((S80362BB0_f120 *)((S80362BB0 *)((void *)restore))->f120)->f42=(u64)saved & 0xFFFFULL;
+((S80362BB0 *)((void *)restore))->f120->f42=(u64)saved & 0xFFFFULL;
 }
 }
 if(arg0->f36C) { fn_8001A974(arg0->f36C); fn_8001AAF0(arg0->f36C); }

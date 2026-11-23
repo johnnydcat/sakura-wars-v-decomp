@@ -3,13 +3,6 @@
 #include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10; \
-    u8 p14[0x2E]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 extern const char lbl_803B9118[];
 
 M2C_UNK fn_8000FC28();
@@ -53,9 +46,9 @@ u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
 fn_80362950(mgr); fn_80363004(mgr); fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f10&=~0x40;
+mgr->f120->f10&=~0x40;
 fn_80362BB0(mgr); fn_8035E06C(mgr->f120,0,0x800);
-fn_80362BB0(mgr); ((S80362BB0_f120 *)mgr->f120)->f42=0xffff;
+fn_80362BB0(mgr); mgr->f120->f42=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 (void)0.0f; /* pool order: the original creates 0.0f before 2.0f */
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-5.0f,2.0f+y);

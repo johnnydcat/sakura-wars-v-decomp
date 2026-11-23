@@ -58,7 +58,6 @@ typedef struct S801A6844 { S801A6844_MEMBERS } S801A6844;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct S801A6850_f4BC S801A6850_f4BC;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
@@ -88,10 +87,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x4]; \
     u32 f4;
 struct S801A6850_f4BC { S801A6850_f4BC_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
     void *f20; \
@@ -629,9 +624,9 @@ void fn_801A6A88(Obj80406490 *arg0) {
         return;
     }
     temp_r31 = (S80362BB0 *)(void *) lbl_805709A0;
-    saved = ((S80362BB0_f120 *)temp_r31->f120)->f42;
+    saved = temp_r31->f120->f42;
     fn_80362BB0(temp_r31);
-    ((S80362BB0_f120 *)temp_r31->f120)->f42 = 0x1B58;
+    temp_r31->f120->f42 = 0x1B58;
     if (mgr->f3B4 == 1 && arg0->f4C != 0) {
         if (arg0->f54 == 0) {
             fn_801A7298(arg0);
@@ -642,7 +637,7 @@ void fn_801A6A88(Obj80406490 *arg0) {
     {
         S80362BB0 *gfx= (S80362BB0 *)(void *) lbl_805709A0;
         fn_80362BB0(gfx);
-        ((S80362BB0_f120 *)gfx->f120)->f42 = saved & 0xFFFF;
+        gfx->f120->f42 = saved & 0xFFFF;
     }
 }
 

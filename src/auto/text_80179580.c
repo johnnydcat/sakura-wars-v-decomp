@@ -72,7 +72,6 @@ typedef struct T_fn_8017980C_obj T_fn_8017980C_obj;
 typedef struct T_fn_80179980_obj T_fn_80179980_obj;
 typedef struct T_fn_80179A58_obj T_fn_80179A58_obj;
 typedef struct T_fn_80179B4C_obj T_fn_80179B4C_obj;
-typedef struct T_fn_80179C40_var_r31 T_fn_80179C40_var_r31;
 typedef struct T_fn_80179C40_obj T_fn_80179C40_obj;
 typedef struct T_fn_80179C40_self T_fn_80179C40_self;
 #define T_lbl_8056FFBC_MEMBERS \
@@ -132,15 +131,6 @@ struct T_fn_80179A58_obj { T_fn_80179A58_obj_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_80179B4C_obj { T_fn_80179B4C_obj_MEMBERS };
-#define T_fn_80179C40_var_r31_MEMBERS \
-    u8 p0[0x50]; \
-    void *f50; \
-    u8 p54[0xC]; \
-    s32 f60; \
-    u8 p64[0x1C]; \
-    s32 f80; \
-    s32 f84;
-struct T_fn_80179C40_var_r31 { T_fn_80179C40_var_r31_MEMBERS };
 #define T_fn_80179C40_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -579,7 +569,7 @@ extern T_lbl_8056FFC8 *lbl_8056FFC8;
  Cmd_80179C40 *self=(Cmd_80179C40*)arg0;
  f32 f0;
  Variant v;
- T_fn_80179C40_var_r31 *var_r31; T_fn_80179C40_obj *obj;
+ S8019C7D0_f8C *var_r31; T_fn_80179C40_obj *obj;
  s32 r4,count;
  var_r31=lbl_8056FF88?lbl_8056FF88->f8C:0;
  if(!(self->flags&1)){

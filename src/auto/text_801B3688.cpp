@@ -28,7 +28,6 @@ typedef struct S801A57C4 { S801A57C4_MEMBERS } S801A57C4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_8056FFBC_f54 T_lbl_8056FFBC_f54;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801B3688_var_r31 T_fn_801B3688_var_r31;
@@ -58,12 +57,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x3C]; \
-    f32 f3C; \
-    u8 p40[0x2]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_lbl_8056FFBC_f54_MEMBERS \
     u8 p0[0x44]; \
     u32 f44; \
@@ -536,7 +529,7 @@ arg1=fn_8000FCE0();
 {
 u32 state;
 zero=0.0f;
-state=((S80362BB0_f120 *)((S80362BB0 *)lbl_805709A0)->f120)->f42;
+state=((S80362BB0 *)lbl_805709A0)->f120->f42;
 while(e) {
 if((s32)arg0==e->f104) {
 if(!(e->fE8&0x20) && fn_8001B544(&e->f14)) goto remove;
@@ -585,28 +578,28 @@ f32 value;
 old=fn_8000FCE0();
 for(s32 i=0;i<4;i++) {
 fn_8000FB90(i);
-state=(S80362BB0_f120 *)(((S80362BB0 *)lbl_805709A0)->f120);
+state=((S80362BB0 *)lbl_805709A0)->f120;
 saved[i]=state->f42;
 values[i]=state->f3C;
 }
 while(p) {
-fn_801B33BC(p,values[((N_fn_801B3DF0_p *)p)->f10C]);
-p=(S80362BB0 *)(((N_fn_801B3DF0_p *)p)->fF4);
+fn_801B33BC(p,values[p->f10C]);
+p=p->fF4;
 }
 for(s32 i=0;i<4;i++) {
 u32 sv;
 fn_8000FB90(i);
 sv=saved[i];
 p=(S80362BB0 *)lbl_805709A0;
-if(sv!=((S80362BB0_f120 *)p->f120)->f42) {
+if(sv!=p->f120->f42) {
 fn_80362BB0(p);
-((S80362BB0_f120 *)p->f120)->f42=(u64)saved[i]&0xFFFF;
+p->f120->f42=(u64)saved[i]&0xFFFF;
 }
 p=(S80362BB0 *)lbl_805709A0;
 value=values[i];
-if(value!=((S80362BB0_f120 *)p->f120)->f3C) {
+if(value!=p->f120->f3C) {
 fn_80362BB0(p);
-((S80362BB0_f120 *)p->f120)->f3C=value;
+p->f120->f3C=value;
 }
 }
 if(old!=fn_8000FCE0()) fn_8000FB90(old);

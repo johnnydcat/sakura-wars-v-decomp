@@ -32,12 +32,10 @@ typedef struct S801C39F0_entry { S801C39F0_entry_MEMBERS } S801C39F0_entry;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj80406FD8_f50 Obj80406FD8_f50;
-typedef struct S80362BB0_f180 S80362BB0_f180;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8044AF00 T_lbl_8044AF00;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct S_Body801C4808_801C1D1C_f48 S_Body801C4808_801C1D1C_f48;
-typedef struct Obj80406FD8_f88 Obj80406FD8_f88;
 typedef struct Obj80406FD8_f50_f1A8 Obj80406FD8_f50_f1A8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
@@ -127,10 +125,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 pB4[0xF4]; \
     struct Obj80406FD8_f50_f1A8 *f1A8;
 struct Obj80406FD8_f50 { Obj80406FD8_f50_MEMBERS };
-#define S80362BB0_f180_MEMBERS \
-    u8 p0[0xC]; \
-    void *fC;
-struct S80362BB0_f180 { S80362BB0_f180_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -164,10 +158,6 @@ struct T_lbl_8056FFE8 { T_lbl_8056FFE8_MEMBERS };
     s32 f2F14; \
     s32 f2F18;
 struct S_Body801C4808_801C1D1C_f48 { S_Body801C4808_801C1D1C_f48_MEMBERS };
-#define Obj80406FD8_f88_MEMBERS \
-    u8 p0[0x1C]; \
-    struct Obj80406FD8_f88 *f1C;
-struct Obj80406FD8_f88 { Obj80406FD8_f88_MEMBERS };
 #define Obj80406FD8_f50_f1A8_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -1071,7 +1061,7 @@ if(p->fB0&0x400) fn_801B1968(p);
 }
 }
 fn_8019B20C();
-camera=((S80362BB0_f180 *)gfx->f180)->fC;
+camera=gfx->f180->fC;
 if(camera) {
 fn_80369B88((s32)camera,&direction);
 fn_80369B0C((s32)camera,&temp);
@@ -1091,7 +1081,7 @@ p=lbl_8056FFBC->f60;
 p->fF4&=~16;
 fn_8039E28C(fn_80362980(lbl_805709A0));
 fn_80362BB0((s32)gfx);
-p=gfx->f120;
+p=(S801B0EA0 *)gfx->f120;
 p->f42=4000;
 fn_8036E2B0(p);
 fn_8036E4CC(1,1);
@@ -2312,9 +2302,9 @@ extern "C" s32 fn_801C55D4(S_Body801C4808_801C1D1C *arg0) {
     return 1;
 }
 extern "C" void fn_801C577C(Obj80406FD8 *arg0) {
- Obj80406FD8_f88 *node; Obj80406FD8_f88 *next; Obj80406E20V *p; DelObj *owned;
+ S801AF724_f88 *node; S801AF724_f88 *next; Obj80406E20V *p; DelObj *owned;
  fn_801C2A04((Obj80406FD8 *)arg0);
- node=(Obj80406FD8_f88 *)arg0->f88;
+ node=arg0->f88;
  while(node) {next=node->f1C; if(node) fn_8000D810(node); node=next;}
  arg0->f88=0;
 p=((Obj80406E20V *)arg0->f98); if(p) {p->m800074F8(); arg0->f98=0;}

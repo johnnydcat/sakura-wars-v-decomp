@@ -51,28 +51,7 @@
     s32 f78; \
     s32 f7C;
 typedef struct Obj80439F30 { Obj80439F30_MEMBERS } Obj80439F30;
-/* Obj803EBFB0: local copy of cls/Obj803EBFB0.h (this unit declares more of its fields) */
-/* Obj803EBFB0: vtable lbl_803EBFB0 (auto/text_800A2FC0.c); ctor/dtor fn_800A4924, fn_800A4B0C, fn_800A5030; alloc size 0x6A8; base Obj803DF4E0 */
-#define Obj803EBFB0_MEMBERS \
-    Obj803DF4E0_MEMBERS \
-    u8 p80[0x4A4]; \
-    s32 f524; \
-    s32 f528; \
-    u8 p52C[0xFC]; \
-    u32 f628; \
-    u8 p62C[0x10]; \
-    s32 f63C; \
-    void *f640; \
-    u8 p644[0x8]; \
-    s32 f64C; \
-    struct Obj803EBFBC *f650; \
-    void *f654; \
-    s32 f658; \
-    s32 f65C; \
-    s32 f660; \
-    u8 p664[0x40]; \
-    s32 f6A4;
-typedef struct Obj803EBFB0 { Obj803EBFB0_MEMBERS } Obj803EBFB0;
+#include "cls/Obj803EBFB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T800A6D68_cur: object behind fn_800A6D68:cur, fn_800A7038:arg1, fn_800A73C4:arg1, fn_800A78AC:arg1 (+5 more) (inferred from its accesses, s51) */
 #define T800A6D68_cur_MEMBERS \
@@ -165,12 +144,9 @@ typedef struct Obj803EC088 { Obj803EC088_MEMBERS } Obj803EC088;
     Obj803DF4E0_MEMBERS
 typedef struct Obj803EC0C0 { Obj803EC0C0_MEMBERS } Obj803EC0C0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803EC000_f38 Obj803EC000_f38;
-typedef struct Obj803EBFB0_f640 Obj803EBFB0_f640;
 typedef struct Obj803EC088_f3C Obj803EC088_f3C;
 typedef struct T_lbl_803B8C08 T_lbl_803B8C08;
 typedef struct Obj803EBFC8_f48 Obj803EBFC8_f48;
-typedef struct Obj803EC000_f5C Obj803EC000_f5C;
 typedef struct T_ReleaseEntryA5C9C_ptr T_ReleaseEntryA5C9C_ptr;
 typedef struct T_fn_800A3FE8_release_ptr T_fn_800A3FE8_release_ptr;
 typedef struct T_fn_800A34C0_arg1 T_fn_800A34C0_arg1;
@@ -200,14 +176,6 @@ typedef struct T_fn_800A4198_temp_r3 T_fn_800A4198_temp_r3;
 typedef struct T_fn_800A5464_arg1_f650 T_fn_800A5464_arg1_f650;
 typedef struct T_fn_800A653C_buf T_fn_800A653C_buf;
 typedef struct T_fn_800A73C4_hdr T_fn_800A73C4_hdr;
-#define Obj803EC000_f38_MEMBERS \
-    u8 p0[0x44]; \
-    struct Obj803EC000_f38 *f44;
-struct Obj803EC000_f38 { Obj803EC000_f38_MEMBERS };
-#define Obj803EBFB0_f640_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct Obj803EBFB0_f640 { Obj803EBFB0_f640_MEMBERS };
 #define Obj803EC088_f3C_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -222,13 +190,6 @@ struct T_lbl_803B8C08 { T_lbl_803B8C08_MEMBERS };
 #define Obj803EBFC8_f48_MEMBERS \
     void *f0;
 struct Obj803EBFC8_f48 { Obj803EBFC8_f48_MEMBERS };
-#define Obj803EC000_f5C_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    u32 f8; \
-    u16 fC; \
-    u16 fE;
-struct Obj803EC000_f5C { Obj803EC000_f5C_MEMBERS };
 #define T_ReleaseEntryA5C9C_ptr_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -1288,11 +1249,11 @@ fn_800179FC((s32)arg0,(void *)(lbl_803B8C60+0x9D),buffer[1]);
 fn_8000D82C(buffer[0]); return -1;
 }
 fn_8037EDD0(arg0->f4C,buffer[0],buffer[1]);
-header=(Obj803EC000_f5C *)arg0->f5C;
+header=arg0->f5C;
 arg0->f4C+=buffer[1];
 x=((u32)arg0->f4C)-((u32)((void *)header)+16);
 header->f4=(((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)));
-header=(Obj803EC000_f5C *)arg0->f5C;
+header=arg0->f5C;
 b=header->f8;
 a=header->f4;
 fn_8000D82C(buffer[0]);

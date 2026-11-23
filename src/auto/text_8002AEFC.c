@@ -32,7 +32,6 @@ typedef struct Obj803E55E0 { Obj803E55E0_MEMBERS } Obj803E55E0;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct Obj803E55A0_f30 Obj803E55A0_f30;
 typedef struct Obj803E55E0_f20 Obj803E55E0_f20;
 typedef struct Obj803E55A0_fA4 Obj803E55A0_fA4;
@@ -45,10 +44,6 @@ typedef struct T_8002AEFC_11 T_8002AEFC_11;
     u8 p0[0x120]; \
     struct T_lbl_805709A0_f120 *f120;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x4C]; \
-    u8 f4C;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define Obj803E55A0_f30_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C; \
@@ -487,7 +482,7 @@ f32 fn_8036EBA0(),fn_8036EBA8();
     falloff=lbl_805710AC[0];
     baseAlpha=(s16)(packed>>24);
     fn_80363004((void*)context);fn_80362BB0((void*)context);
-    ((S80362BB0_f120 *)((S80362BB0 *)((void*)context))->f120)->f4C=4;
+    ((S80362BB0 *)((void*)context))->f120->f4C=4;
     fn_80362950((void*)context);fn_8039E28C(matrix);fn_8036298C((void*)context,matrix);
     fn_8039EBA4(rotation);fn_8039E560(rotation,arg1);
     for(i=0,indexOffset=0,colorOffset=0;(s16)i<arg0->fA8;indexOffset+=4,colorOffset+=16,i++){
@@ -587,7 +582,7 @@ screen[0]=lbl_805710A8[0];screen[1]=lbl_805710A8[0];screen[2]=lbl_805710A8[0];((
 screen[4]=lbl_805710A8[0];screen[5]=height;screen[6]=lbl_805710A8[0];((u32*)screen)[7]=packed;
 screen[8]=width;screen[9]=lbl_805710A8[0];screen[10]=lbl_805710A8[0];((u32*)screen)[11]=packed;
 screen[12]=width;screen[13]=height;screen[14]=lbl_805710A8[0];((u32*)screen)[15]=packed;
-fn_80362408(screen,4,4,1);fn_80362968((void*)context);fn_80362BB0((void*)context);((S80362BB0_f120 *)((S80362BB0 *)((void*)context))->f120)->f4C=saved;fn_80363074((void*)context);
+fn_80362408(screen,4,4,1);fn_80362968((void*)context);fn_80362BB0((void*)context);((S80362BB0 *)((void*)context))->f120->f4C=saved;fn_80363074((void*)context);
 }
 
 void fn_8002C320(Obj803E55A0 *arg0) {

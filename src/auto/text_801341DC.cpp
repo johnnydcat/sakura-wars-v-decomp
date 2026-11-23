@@ -56,7 +56,7 @@ typedef struct Obj803FF960 { Obj803FF960_MEMBERS } Obj803FF960;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct S80362BB0_f120 S80362BB0_f120;
+
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj803FF8A0_f4C Obj803FF8A0_f4C;
 typedef struct Obj803FF900_f4C Obj803FF900_f4C;
@@ -83,10 +83,7 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 pBB4[0x18C]; \
     void **fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
+
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     void *f88; \
@@ -590,9 +587,9 @@ void fn_801349E4(Obj803FF900 *arg0) {
     fn_80196964(arg0);
     if (arg0->f68 && ((struct ActorVt *)arg0)->v20()) {
         gfx = (S80362BB0 *)lbl_805709A0;
-        saved = ((S80362BB0_f120 *)gfx->f120)->f42;
+        saved = gfx->f120->f42;
         fn_80362BB0((void *)gfx);
-        ((S80362BB0_f120 *)gfx->f120)->f42 = 6000;
+        gfx->f120->f42 = 6000;
         fn_80362950(lbl_805709A0);
         fn_8036298C(lbl_805709A0, (s32)arg0->f4C + 0x368);
         fn_8036AFF0(((Obj803FF900_f4C *)arg0->f4C)->f1A8, mtx, 2);
@@ -609,7 +606,7 @@ void fn_801349E4(Obj803FF900 *arg0) {
         fn_80362968(lbl_805709A0);
         gfx = (S80362BB0 *)lbl_805709A0;
         fn_80362BB0((void *)gfx);
-        ((S80362BB0_f120 *)gfx->f120)->f42 = saved & 0xffff;
+        gfx->f120->f42 = saved & 0xffff;
     }
 }
 

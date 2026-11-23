@@ -5,11 +5,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8037A0D0_obj: pointer type inferred from use (tinf): fn_8037A0D0:obj, fn_8037A394:temp_r4_2 */
-#define S8037A0D0_obj_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S8037A0D0_obj { S8037A0D0_obj_MEMBERS } S8037A0D0_obj;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8037A468_temp_r3 T_fn_8037A468_temp_r3;
 #define T_fn_8037A468_temp_r3_MEMBERS \
@@ -75,7 +70,7 @@ void *fn_8037A0D0(Obj80439418 *arg0,char *arg1,s32 arg2,s32 arg3){
  extern void *lbl_80439418[4];
  extern const u8 lbl_803DA0D8[];
  u8 key[17];char name[17];
- s32 ctx,type; char *src,*dst;char ch;s32 n;S8037A0D0_obj *obj;
+ s32 ctx,type; char *src,*dst;char ch;s32 n;Obj80439418_f0 *obj;
  arg0->fC=((u8 *)lbl_80439418);
  arg0->f0=0;arg0->f4=0;arg0->f8=0;
  ctx=fn_8037BF84();
@@ -87,11 +82,11 @@ void *fn_8037A0D0(Obj80439418 *arg0,char *arg1,s32 arg2,s32 arg3){
  else{name[n]=0;fn_8037C520((void*)ctx,key,name);type=fn_8037CA3C((void*)ctx,(s32)key);}
  arg0->f4=type;
  switch(type){
- default:obj=(S8037A0D0_obj *)fn_8000D760(0xC4);if(obj)obj=(S8037A0D0_obj *)((void*(*)(void*,char*,s32))fn_803815B8)(obj,arg1,arg2);arg0->f0=obj;break;
- case 1:obj=(S8037A0D0_obj *)fn_8000D760(0x9C);if(obj)obj=(S8037A0D0_obj *)fn_803750B8(obj,(s32)arg1,arg2,0);arg0->f0=obj;break;
- case 2:obj=(S8037A0D0_obj *)fn_8000D760(0x9C);if(obj)obj=(S8037A0D0_obj *)fn_803750B8(obj,(s32)arg1,arg2,arg3);arg0->f0=obj;break;
+ default:obj=(Obj80439418_f0 *)fn_8000D760(0xC4);if(obj)obj=(Obj80439418_f0 *)((void*(*)(void*,char*,s32))fn_803815B8)(obj,arg1,arg2);arg0->f0=obj;break;
+ case 1:obj=(Obj80439418_f0 *)fn_8000D760(0x9C);if(obj)obj=(Obj80439418_f0 *)fn_803750B8(obj,(s32)arg1,arg2,0);arg0->f0=obj;break;
+ case 2:obj=(Obj80439418_f0 *)fn_8000D760(0x9C);if(obj)obj=(Obj80439418_f0 *)fn_803750B8(obj,(s32)arg1,arg2,arg3);arg0->f0=obj;break;
  }
- obj=(S8037A0D0_obj *)arg0->f0;
+ obj=arg0->f0;
  if(!obj){fn_80379EB8((u8  *)lbl_803DA0D8+0x50);arg0->f8=1;}
  else if(obj->f4&0x40000000){fn_80379EB8((u8  *)lbl_803DA0D8+0x50);arg0->f8=1;}
  return arg0;
@@ -122,12 +117,12 @@ void *fn_8037A2E0(Obj80439418 *arg0, s32 arg1) {
 
 s32 fn_8037A394(Obj80439418 *arg0) {
     s32 temp_r4;
-    S8037A0D0_obj *temp_r4_2;
+    Obj80439418_f0 *temp_r4_2;
 
     if ((s32) arg0->f8 != 0) {
         return 1;
     }
-    temp_r4_2 = (S8037A0D0_obj *)arg0->f0;
+    temp_r4_2 = arg0->f0;
     if (temp_r4_2 != NULL) {
         temp_r4 = (s32)temp_r4_2->f4 & 0x40000000;
         if (temp_r4 != 0) {

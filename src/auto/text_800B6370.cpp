@@ -128,12 +128,7 @@ typedef struct S800B74E0_p1 { S800B74E0_p1_MEMBERS } S800B74E0_p1;
 typedef struct S800B7588 { S800B7588_MEMBERS } S800B7588;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_800B6D98_buf T_fn_800B6D98_buf;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_800B6D98_buf_MEMBERS \
     u8 p0[0x30]; \
     u32 f30;
@@ -573,7 +568,7 @@ fn_800B68AC((S800B6758 *)lbl_8056FE70);
 if(arg0->fF0&0x1000) {
 u32 restore=(u32)lbl_805709A0;
 fn_80362BB0((void *)restore);
-((S80362BB0_f120 *)((S80362BB0 *)((void *)restore))->f120)->f42=saved&0xFFFF;
+((S80362BB0 *)((void *)restore))->f120->f42=saved&0xFFFF;
 }
 if(arg0->fF0&0x2000) { fn_80362968(lbl_805709A0); fn_8000FC40(); }
 fn_80362968(lbl_805709A0);

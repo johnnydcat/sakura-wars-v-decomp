@@ -7,20 +7,7 @@
 #include "cls/S801B3630.h"
 #include "cls/Obj80406178.h"
 #include "cls/Obj804063A8.h"
-/* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
-typedef struct S80362BB0 {
-    u8 p0[0x14];
-    f32 f14;
-    u8 p18[0x8];
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    u8 p2C[0xF4];
-    struct S80362BB0_f120 *f120;
-    s32 f124;
-    u8 p128[0x58];
-    void *f180;
-} S80362BB0;
+#include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_801B2EB4: first parameter of fn_80197728 */
 #define S_fn_80197728_801B2EB4_MEMBERS \
@@ -37,16 +24,9 @@ typedef struct S801B3608 { S801B3608_MEMBERS } S801B3608;
 /* Obj80406AA8: first parameter of fn_801B3670 */
 #include "cls/S800AA4B4.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801B3080_p T_fn_801B3080_p;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x3C]; \
-    f32 f3C; \
-    u8 p40[0x2]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \

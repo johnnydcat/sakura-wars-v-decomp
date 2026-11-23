@@ -16,7 +16,6 @@ typedef struct S800CA540 { S800CA540_MEMBERS } S800CA540;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ECCA0_f60 Obj803ECCA0_f60;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct Obj80439418_f0 Obj80439418_f0;
 typedef struct T_fn_800CAABC_temp_r3 T_fn_800CAABC_temp_r3;
 typedef struct T_fn_800CAB6C_item T_fn_800CAB6C_item;
 #define Obj803ECCA0_f60_MEMBERS \
@@ -29,10 +28,6 @@ struct Obj803ECCA0_f60 { Obj803ECCA0_f60_MEMBERS };
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define Obj80439418_f0_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj80439418_f0 { Obj80439418_f0_MEMBERS };
 #define T_fn_800CAABC_temp_r3_MEMBERS \
     u8 p0[0x5]; \
     s8 f5; \
@@ -758,7 +753,7 @@ void fn_800CB060(const void *input) {
             break;
         }
         p = (Obj80439418 *)arg0->f58;
-        if ((p->f0 ? ((Obj80439418_f0 *)p->f0)->f4 & 0x80000000 : 0) != 0) break;
+        if ((p->f0 ? p->f0->f4 & 0x80000000 : 0) != 0) break;
         a = fn_8037A468(p);
         arg0->f5C = (void *)(a);
         if (a == 0) {
@@ -782,7 +777,7 @@ void fn_800CB060(const void *input) {
             break;
         }
         q = ((DelObjC *)arg0->f58);
-        if ((((Obj80439418 *)q)->f0 ? ((Obj80439418_f0 *)((Obj80439418 *)q)->f0)->f4 & 0x80000000 : 0) != 0) break;
+        if ((((Obj80439418 *)q)->f0 ? ((Obj80439418 *)q)->f0->f4 & 0x80000000 : 0) != 0) break;
         if (q) { delete q; arg0->f58 = 0; }
         arg0->f4 &= ~0x80000000;
         arg0->f4 &= ~0x10000000;

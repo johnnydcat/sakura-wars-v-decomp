@@ -5,8 +5,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E51D0_f8 Obj803E51D0_f8;
-typedef struct S800241D8_f20 S800241D8_f20;
-typedef struct S800241D8_f28 S800241D8_f28;
 typedef struct S800241D8_f28_f8 S800241D8_f28_f8;
 typedef struct T_fn_800240FC_arg1 T_fn_800240FC_arg1;
 #define Obj803E51D0_f8_MEMBERS \
@@ -15,14 +13,6 @@ typedef struct T_fn_800240FC_arg1 T_fn_800240FC_arg1;
     u8 p5C[0x18]; \
     s32 f74;
 struct Obj803E51D0_f8 { Obj803E51D0_f8_MEMBERS };
-#define S800241D8_f20_MEMBERS \
-    u8 p0[0x44]; \
-    s32 f44;
-struct S800241D8_f20 { S800241D8_f20_MEMBERS };
-#define S800241D8_f28_MEMBERS \
-    u8 p0[0x8]; \
-    struct S800241D8_f28_f8 *f8;
-struct S800241D8_f28 { S800241D8_f28_MEMBERS };
 #define S800241D8_f28_f8_MEMBERS \
     u8 p0[0x58]; \
     s32 f58;
@@ -161,10 +151,10 @@ s32 fn_800241D8(S800241D8 *arg0) {
     var_r4 = 0;
     switch (temp_r0) {                              /* irregular */
     case 0:
-        var_r4 = ((S800241D8_f20 *)arg0->f20)->f44;
+        var_r4 = arg0->f20->f44;
         break;
     case 4:
-        var_r4 = ((S800241D8_f28 *)arg0->f28)->f8->f58;
+        var_r4 = arg0->f28->f8->f58;
         break;
     case 8:
         var_r4 = arg0->f34;

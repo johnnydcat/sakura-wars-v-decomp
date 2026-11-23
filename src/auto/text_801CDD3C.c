@@ -2,16 +2,7 @@
 #include "common.h"
 
 #include "ActorSpawnVt.h"
-/* S801CE068: first parameter of fn_801CE068 (as in cls/S801CE068.h; member types as this unit uses them) */
-typedef struct S801CE068 {
-    u8 p0[0x10];
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    u8 p1C[0x4];
-    u8 f20[0x8];
-    f32 f28;
-} S801CE068;
+#include "cls/S801CE068.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_801CDD3C: first parameter of fn_80197728 */
 #define S_fn_80197728_801CDD3C_MEMBERS \

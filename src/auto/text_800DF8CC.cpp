@@ -2,16 +2,7 @@
 #include "common.h"
 #include "cls/Obj80439668.h"
 #include "cpp/Obj803DFE00.hpp"
-/* Obj80439418: local copy of cls/Obj80439418.h (this unit declares more of its fields) */
-/* Obj80439418: vtable lbl_80439418 (auto/text_8037A0D0.cpp); ctor/dtor fn_8037A0D0, fn_8037A2E0; alloc size 0x10 */
-#define Obj80439418_MEMBERS \
-    void *f0; \
-    u32 f4; \
-    s32 f8; \
-    void *fC; \
-    u8 p10[0x54]; \
-    s32 f64;
-typedef struct Obj80439418 { Obj80439418_MEMBERS } Obj80439418;
+#include "cls/Obj80439418.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -70,13 +61,8 @@ typedef struct Obj803EDB70 { Obj803EDB70_MEMBERS } Obj803EDB70;
     s32 f98;
 typedef struct S800DFDFC_e { S800DFDFC_e_MEMBERS } S800DFDFC_e;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80439418_f0 Obj80439418_f0;
 typedef struct T_fn_800DF998_e T_fn_800DF998_e;
 typedef struct T_800DF8CC_2 T_800DF8CC_2;
-#define Obj80439418_f0_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj80439418_f0 { Obj80439418_f0_MEMBERS };
 #define T_fn_800DF998_e_MEMBERS \
     u8 p0[0x84]; \
     s32 f84; \
@@ -443,7 +429,7 @@ void fn_800DFDFC(Obj803EDB70 *arg0) {
     case 2:
         if (fn_8037A394(arg0->f40) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0xB; break; }
         p = arg0->f40;
-        h = (Obj80439418_f0 *)p->f0;
+        h = p->f0;
         w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
         arg0->f44 = fn_8037A468(p);
@@ -455,7 +441,7 @@ void fn_800DFDFC(Obj803EDB70 *arg0) {
     case 3:
         if (fn_8037A394(arg0->f40) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0xB; break; }
         p = arg0->f40;
-        h = (Obj80439418_f0 *)p->f0;
+        h = p->f0;
         w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
         if (p) { delete (DelObjC *)p; arg0->f40 = 0; }

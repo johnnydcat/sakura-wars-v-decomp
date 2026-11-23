@@ -5,7 +5,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5BA0_f20 Obj803E5BA0_f20;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct Obj803E5BA0_f24 Obj803E5BA0_f24;
 typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 typedef struct T_fn_800374D8_data T_fn_800374D8_data;
@@ -19,10 +18,6 @@ typedef struct T_800374D8_10 T_800374D8_10;
     u8 p0[0x94]; \
     s32 f94;
 struct Obj803E5BA0_f20 { Obj803E5BA0_f20_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x4C]; \
-    s8 f4C;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define Obj803E5BA0_f24_MEMBERS \
     u8 p0[0x30]; \
     f32 f30;
@@ -542,9 +537,9 @@ void fn_800382F8(Obj803E5BA0 *arg0) {
     fn_803629A8(manager,fn_800241D8(arg0->f28),index);
     manager2=(void *)lbl_805709A0;
     slot=arg0->f38;
-    saved=((S80362BB0_f120 *)manager2->f120)->f4C;
+    saved=manager2->f120->f4C_s;
     fn_80362BB0(manager2);
-    ((S80362BB0_f120 *)manager2->f120)->f4C=slot;
+    manager2->f120->f4C_s=slot;
     raw=*arg0->f2C->f118;
     count=ABDA_SWAP32(raw);
     fn_80362950((void *)lbl_805709A0);
@@ -564,7 +559,7 @@ void fn_800382F8(Obj803E5BA0 *arg0) {
     fn_80362968((void *)lbl_805709A0);
     manager3=(void *)lbl_805709A0;
     fn_80362BB0(manager3);
-    ((S80362BB0_f120 *)manager3->f120)->f4C=saved;
+    manager3->f120->f4C_s=saved;
 }
 #pragma global_optimizer reset
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */

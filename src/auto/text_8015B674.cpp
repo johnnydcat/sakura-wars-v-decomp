@@ -1,47 +1,6 @@
 /* Functions from 0x8015B674 to 0x8015C634, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* Obj80402B20: vtable lbl_80402B20 (auto/text_80156ED0.cpp); ctor/dtor fn_80156ED8; alloc size 0x228 (as in cls/Obj80402B20.h; member types as this unit uses them) */
-typedef struct Obj80402B20 {
-    u32 f0;
-    u32 f4;
-    u8 p8[0x8];
-    void *f10;
-    u8 p14[0x4];
-    u32 f18;
-    u8 p1C[0x18];
-    void *f34;
-    u8 p38[0x14];
-    s32 f4C;
-    s32 f50;
-    f32 f54;
-    u8 p58[0x8];
-    void **f60;
-    s32 f64;
-    struct T_8015B674_8 *f68;
-    u8 p6C[0x4];
-    void **f70;
-    u8 p74[0x114];
-    u32 f188;
-    u8 p18C[0x8];
-    s32 f194;
-    s32 f198;
-    s32 f19C;
-    u8 p1A0[0x8];
-    f32 f1A8;
-    f32 f1AC;
-    f32 f1B0;
-    f32 f1B4;
-    f32 f1B8;
-    f32 f1BC;
-    u8 p1C0[0x4C];
-    f32 f20C;
-    s32 f210;
-    s32 f214;
-    s32 f218;
-    s32 f21C;
-    s32 f220;
-    void *f224;
-} Obj80402B20;
+#include "cls/Obj80402B20.h"
 #include "cls/Obj803EC450.h"
 
 extern "C" {

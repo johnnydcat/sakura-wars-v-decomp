@@ -5,7 +5,7 @@
 #define Obj80407188_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
-    void *f38; \
+    union { void *f38; s32 f38_s; }; \
     s32 f3C; \
     s32 f40; \
     s32 f44; \

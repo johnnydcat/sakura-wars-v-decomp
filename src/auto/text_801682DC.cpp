@@ -17,14 +17,9 @@ extern "C" {
     void *f4C;
 typedef struct Obj80403530 { Obj80403530_MEMBERS } Obj80403530;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_8056FF90 T_lbl_8056FF90;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_lbl_8056FF90_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -177,9 +172,9 @@ void fn_801684B0(Obj80403520 *arg0) {
     if (flags & 2) {
         mgr = (S80362BB0 *)lbl_805709A0;
         val = ((u32)arg0->fB0);
-        prev = ((S80362BB0_f120 *)mgr->f120)->f42;
+        prev = mgr->f120->f42;
         fn_80362BB0(mgr);
-        ((S80362BB0_f120 *)mgr->f120)->f42 = val & (u64)0xFFFF;
+        mgr->f120->f42 = val & (u64)0xFFFF;
     }
     if (self->fA4 & 4) {
         ((volatile Obj80403520 *)self)->fA4 &= ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -193,7 +188,7 @@ void fn_801684B0(Obj80403520 *arg0) {
     if (self->fA4 & 2) {
         mgr2 = (S80362BB0 *)lbl_805709A0;
         fn_80362BB0(mgr2);
-        ((S80362BB0_f120 *)mgr2->f120)->f42 = prev & (u64)0xFFFF;
+        mgr2->f120->f42 = prev & (u64)0xFFFF;
     }
 }
 #pragma pop

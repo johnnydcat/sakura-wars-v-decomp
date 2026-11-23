@@ -6,7 +6,8 @@
     s32 f10; \
     s32 f14; \
     s32 f18; \
-    u8 p1C[0xC]; \
+    u8 p1C[0x4]; \
+    u8 f20[0x8]; \
     f32 f28;
 typedef struct S801CE068 { S801CE068_MEMBERS } S801CE068;
 #endif

@@ -15,18 +15,20 @@
     s32 f50; \
     f32 f54; \
     u8 p58[0x8]; \
-    void * *f60; \
+    union { void * *f60; struct Obj80402B20_f60 * f60_p; }; \
     s32 f64; \
-    void *f68; \
+    union { struct T_8015B674_8 *f68; struct T_80157C6C_12 * f68_p; }; \
     u8 p6C[0x4]; \
     void * *f70; \
     u8 p74[0x114]; \
     u32 f188; \
-    u8 p18C[0x8]; \
+    f32 f18C; \
+    u8 p190[0x4]; \
     s32 f194; \
-    s32 f198; \
+    union { s32 f198; volatile u32 f198_u; }; \
     s32 f19C; \
-    u8 p1A0[0x8]; \
+    f32 f1A0[1]; \
+    u8 p1A4[0x4]; \
     f32 f1A8; \
     f32 f1AC; \
     f32 f1B0; \

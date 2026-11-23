@@ -74,7 +74,6 @@ typedef struct T801E2260_p { T801E2260_p_MEMBERS } T801E2260_p;
     s32 fF0;
 typedef struct T801E22B4_p { T801E22B4_p_MEMBERS } T801E22B4_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_releaseRef_ref T_releaseRef_ref;
 typedef struct T_fn_801E0874_b T_fn_801E0874_b;
 typedef struct T_fn_801E14B0_obj T_fn_801E14B0_obj;
@@ -82,10 +81,6 @@ typedef struct T_fn_801E1B4C_temp_r3 T_fn_801E1B4C_temp_r3;
 typedef struct T_fn_801E1F7C_p T_fn_801E1F7C_p;
 typedef struct T_fn_801E2010_child T_fn_801E2010_child;
 typedef struct T_801E0474_7 T_801E0474_7;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_releaseRef_ref_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -313,7 +308,7 @@ fn_8000FC28(); fn_8000FB90(2);
 flags=self->fD4;
 fn_80362BB0(a);
 mask=0x10000;
-((S80362BB0_f120 *)a->f120)->f42=flags&(mask-1);
+a->f120->f42=flags&(mask-1);
 p=(T801E05BC_flags *)self->f9C;
 kind=p->f114;
 equal=p->f118==p->f124;

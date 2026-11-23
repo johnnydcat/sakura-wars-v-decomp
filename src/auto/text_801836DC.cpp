@@ -39,30 +39,7 @@ typedef struct Obj803ECB00 {
     s32 f80;
 } Obj803ECB00;
 #include "cls/Obj803DFE00.h"
-/* Obj80407188: vtable lbl_80407188 (auto/text_801C8D28.c); ctor/dtor fn_801CC8E8; alloc size 0x58; base Obj803DFE00 (as in cls/Obj80407188.h; member types as this unit uses them) */
-typedef struct Obj80407188 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    u32 f4C;
-    s32 f50;
-    s32 f54;
-} Obj80407188;
+#include "cls/Obj80407188.h"
 #include "cls/S800A4098.h"
 #include "cls/S800A40AC.h"
 #include "cpp/Obj803DF4E0.hpp"
@@ -491,12 +468,12 @@ fn_800C53A8(arg0->f58,lbl_805732F0);
 handle=arg0->f98;
 if(handle) {
 p=(Obj80407188 *)fn_800A3CB4(fn_800A6B60(),handle);
-if(p && ((s32)p->f38)<=0) (p)->f38++;
+if(p && ((s32)p->f38_s)<=0) (p)->f38_s++;
 }
 handle=arg0->fA0;
 if(handle) {
 p=(Obj80407188 *)fn_800A3CB4(fn_800A6B60(),handle);
-if(p && ((s32)p->f38)<=0) (p)->f38++;
+if(p && ((s32)p->f38_s)<=0) (p)->f38_s++;
 }
 return;
 fail:

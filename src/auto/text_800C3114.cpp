@@ -577,78 +577,12 @@ typedef struct S_ScnElem18_f14 { S_ScnElem18_f14_MEMBERS } S_ScnElem18_f14;
     u8 p34[0xC]; \
     s32 f40;
 typedef struct S_ScnPair2C_2_f14 { S_ScnPair2C_2_f14_MEMBERS } S_ScnPair2C_2_f14;
-/* Obj803E50A0: vtable lbl_803E50A0 (auto/text_8001A024.cpp); ctor/dtor fn_8001A024, fn_8001A104; alloc size 0xD0; base Obj803E50C8 (as in cls/Obj803E50C8.h; member types as this unit uses them) */
-typedef struct Obj803E50A0 {
-    u32 f0;
-    void *f4;
-    u32 f8;
-    void *fC;
-    s32 f10;
-    u8 p14[0x5C];
-    struct Obj803E5148 *f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    s32 f80;
-    void *f84;
-    f32 f88;
-    f32 f8C;
-    s32 f90;
-    f32 f94;
-    f32 f98;
-    f32 f9C;
-    f32 fA0;
-    s32 fA4;
-    s32 fA8;
-    void **fAC;
-    u32 fB0;
-    void *fB4;
-    s32 fB8;
-    s32 fBC;
-    f32 fC0;
-    f32 fC4;
-    s32 fC8;
-    s32 fCC;
-} Obj803E50A0;
-/* Obj803E5148: vtable lbl_803E5148 (auto/text_8001E134.cpp); ctor/dtor fn_8001E1F0, fn_8001E2D0; alloc size 0x3C; base Obj803E50C8 (as in cls/Obj803E50C8.h; member types as this unit uses them) */
-typedef struct Obj803E5148 {
-    u32 f0;
-    void *f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    s32 f18;
-    struct ScnPair *f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    s32 f2C;
-    u32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    u32 f40;
-} Obj803E5148;
+#include "cls/Obj803E50C8.h"
 #include "cls/Obj803ECA74.h"
-/* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
-typedef struct S80362BB0 {
-    u8 p0[0x14];
-    f32 f14;
-    u8 p18[0x8];
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    u8 p2C[0xF4];
-    struct S80362BB0_f120 *f120;
-    s32 f124;
-    u8 p128[0x58];
-    void *f180;
-} S80362BB0;
+#include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5148_f14 Obj803E5148_f14;
 typedef struct S800C53A8_own_f14 S800C53A8_own_f14;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct S800C79B4_old_f18 S800C79B4_old_f18;
 typedef struct T_fn_800C3A38_q T_fn_800C3A38_q;
 typedef struct T_fn_800C3B1C_q T_fn_800C3B1C_q;
@@ -684,10 +618,6 @@ struct Obj803E5148_f14 { Obj803E5148_f14_MEMBERS };
     u8 p0[0x3C]; \
     s32 *f3C;
 struct S800C53A8_own_f14 { S800C53A8_own_f14_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define S800C79B4_old_f18_MEMBERS \
     u8 p0[0x14]; \
     struct S800C7494_temp_r7 *f14;

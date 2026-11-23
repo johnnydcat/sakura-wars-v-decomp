@@ -17,7 +17,6 @@ typedef struct Obj80405E40 { Obj80405E40_MEMBERS } Obj80405E40;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
 typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
 typedef struct T_fn_8019AB38_obj T_fn_8019AB38_obj;
@@ -31,10 +30,6 @@ typedef struct T_fn_8019AB38_obj T_fn_8019AB38_obj;
     s32 f2C; \
     s32 f30;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_Actor_SetRotFrom_src_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -261,16 +256,16 @@ void fn_8019AEC4(void) {
     if (lbl_8056FF74 == 2) {
         early = (S80362BB0 *)lbl_805709A0;
         fn_80362BB0((long)early);
-        ((S80362BB0_f120 *)early->f120)->f10 |= 0x40;
+        early->f120->f10 |= 0x40;
     }
     if (lbl_8056FF70 != 0) {
         if (lbl_8056FF74 != 0) {
             early = (S80362BB0 *)lbl_805709A0;
             fn_80362BB0((long)early);
-            ((S80362BB0_f120 *)early->f120)->f10 &= ~0x40;
+            early->f120->f10 &= ~0x40;
         } else {
             p = (S80362BB0 *)lbl_805709A0;
-            flags = ((S80362BB0_f120 *)p->f120)->f10;
+            flags = p->f120->f10;
             fn_8001A974(lbl_8056FF70);
             fn_80362BB0((long)p);
             fn_8035E06C(((s32)p->f120), 0, flags | 0x40);

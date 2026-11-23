@@ -1,30 +1,51 @@
 #ifndef CLS_OBJ803FD3A0_H
 #define CLS_OBJ803FD3A0_H
 #include "cls/Obj803DFE00.h"
+typedef struct Obj803FD3A0_f48 Obj803FD3A0_f48;
+#define Obj803FD3A0_f48_MEMBERS \
+    u8 p0[0x94]; \
+    s32 f94; \
+    u8 p98[0x58]; \
+    s32 fF0; \
+    u8 pF4[0x144]; \
+    struct Obj803FD3A0_f48_f238 *f238;
+struct Obj803FD3A0_f48 { Obj803FD3A0_f48_MEMBERS };
+typedef struct Obj803FD3A0_f10C Obj803FD3A0_f10C;
+#define Obj803FD3A0_f10C_MEMBERS \
+    s32 f0; \
+    void *f4; \
+    f32 f8;
+struct Obj803FD3A0_f10C { Obj803FD3A0_f10C_MEMBERS };
+typedef struct Obj803FD3A0_f21C Obj803FD3A0_f21C;
+#define Obj803FD3A0_f21C_MEMBERS \
+    u8 p0[0x18]; \
+    struct Obj803FD3A0_f21C_f18 *f18; \
+    u8 *f1C;
+struct Obj803FD3A0_f21C { Obj803FD3A0_f21C_MEMBERS };
 /* Obj803FD3A0: vtable lbl_803FD3A0 (auto/text_8011A4D4.cpp); ctor/dtor fn_8011A4D4; alloc size 0x124; base Obj803DFE00 */
 #define Obj803FD3A0_MEMBERS \
     Obj803DFE00_MEMBERS \
     u8 *f34; \
     u8 p38[0x10]; \
-    void *f48; \
+    struct Obj803FD3A0_f48 *f48; \
     struct Obj803F8594 *f4C; \
     u32 f50; \
     u8 p54[0x30]; \
     s32 f84; \
     f32 f88; \
     f32 f8C; \
-    f32 f90; \
+    union { f32 f90; s32 f90_1; }; \
     f32 f94; \
     s32 f98; \
     f32 f9C; \
     f32 fA0; \
-    f32 fA4; \
+    union { f32 fA4; u32 fA4_1; }; \
     f32 fA8; \
     f32 fAC; \
-    s32 fB0; \
+    union { s32 fB0; u32 fB0_1; }; \
     s32 fB4; \
     s32 fB8; \
-    s32 fBC; \
+    union { s32 fBC; f32 fBC_1; }; \
     f32 fC0; \
     f32 fC4; \
     f32 fC8; \
@@ -36,7 +57,7 @@
     f32 fE0; \
     f32 fE4; \
     f32 fE8; \
-    f32 fEC; \
+    union { f32 fEC; s32 fEC_1; }; \
     s32 fF0; \
     s32 fF4; \
     s32 fF8; \
@@ -44,13 +65,15 @@
     s32 f100; \
     s32 f104; \
     s32 f108; \
-    void *f10C; \
+    struct Obj803FD3A0_f10C *f10C; \
     void *f110; \
     s32 f114; \
     s32 f118; \
     s32 f11C; \
-    void *f120; \
+    struct Obj803FD3A0_f10C *f120; \
     u8 p124[0x20]; \
-    s32 f144;
+    s32 f144; \
+    u8 p148[0xD4]; \
+    struct Obj803FD3A0_f21C *f21C;
 typedef struct Obj803FD3A0 { Obj803FD3A0_MEMBERS } Obj803FD3A0;
 #endif

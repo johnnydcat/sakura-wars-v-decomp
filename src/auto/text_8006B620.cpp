@@ -31,7 +31,6 @@ typedef struct Obj803E7928 { Obj803E7928_MEMBERS } Obj803E7928;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 typedef struct S8006CC90_f0 S8006CC90_f0;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_8006B8CC_obj T_fn_8006B8CC_obj;
 typedef struct T_fn_8006BA14_item T_fn_8006BA14_item;
 typedef struct T_fn_8006BA14_item_fA8 T_fn_8006BA14_item_fA8;
@@ -58,10 +57,6 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct S8006CC90_f0 { S8006CC90_f0_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_8006B8CC_obj_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -1338,9 +1333,9 @@ void fn_8006E780(Obj803E79AC *arg0) {
   fn_8000FC28();
   fn_8000FCF8();
   ctx=(S80362BB0 *)lbl_805709A0;
-  old=((S80362BB0_f120 *)ctx->f120)->f42;
+  old=ctx->f120->f42;
   fn_80362BB0(ctx);
-  ((S80362BB0_f120 *)ctx->f120)->f42=0;
+  ctx->f120->f42=0;
   fn_80362950((void *)lbl_805709A0);
   fn_8036298C((void *)lbl_805709A0,(u8 *)o+0x14);
   fn_8036E2B0();
@@ -1350,7 +1345,7 @@ void fn_8006E780(Obj803E79AC *arg0) {
   fn_80362968((void *)lbl_805709A0);
   ctx=(S80362BB0 *)lbl_805709A0;
   fn_80362BB0(ctx);
-  ((S80362BB0_f120 *)ctx->f120)->f42=(u64)old & 0xFFFFULL;
+  ctx->f120->f42=(u64)old & 0xFFFFULL;
   fn_8000FC40();
  } else {
   fn_8039F0F0((f32)ps->x,(f32)ps->y,"Pos   (---, ---)");

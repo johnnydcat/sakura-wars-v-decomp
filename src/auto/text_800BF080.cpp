@@ -21,14 +21,7 @@ typedef struct S800BF478 { S800BF478_MEMBERS } S800BF478;
     s32 f64;
 typedef struct S800BF484 { S800BF484_MEMBERS } S800BF484;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_800BF260_arg0 T_fn_800BF260_arg0;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42; \
-    u8 p44[0x9]; \
-    u8 f4D;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_800BF260_arg0_MEMBERS \
     u8 p0[0x64]; \
     s32 f64;
@@ -183,13 +176,13 @@ fn_8000FB90(arg0->f6C);
 fn_80363004(lbl_805709A0);
 mgr=lbl_805709A0;
 value=arg0->f70;
-saved=((S80362BB0_f120 *)((S80362BB0 *)mgr)->f120)->f42;
+saved=((S80362BB0 *)mgr)->f120->f42;
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)((S80362BB0 *)mgr)->f120)->f42=value&0xffff;
+((S80362BB0 *)mgr)->f120->f42=value&0xffff;
 {
 u32 restore=(u32)lbl_805709A0;
 fn_80362BB0((void *)restore);
-((S80362BB0_f120 *)((S80362BB0 *)((void *)restore))->f120)->f4D&=0xf8;
+((S80362BB0 *)((void *)restore))->f120->f4D&=0xf8;
 }
 fn_80362998(lbl_805709A0,arg0->f34);
 fn_80362950(lbl_805709A0);
@@ -211,7 +204,7 @@ fn_80362968(lbl_805709A0);
 {
 u32 restore=(u32)lbl_805709A0;
 fn_80362BB0((void *)restore);
-((S80362BB0_f120 *)((S80362BB0 *)((void *)restore))->f120)->f42=saved&0xffff;
+((S80362BB0 *)((void *)restore))->f120->f42=saved&0xffff;
 }
 fn_80363074(lbl_805709A0);
 fn_8000FC40();

@@ -56,11 +56,6 @@ typedef struct S_Actor_SetPosFrom_801C8D28 { S_Actor_SetPosFrom_801C8D28_MEMBERS
 typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80197728_801C8D28;
 #include "cls/Obj80439418.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80439418_f0 Obj80439418_f0;
-#define Obj80439418_f0_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj80439418_f0 { Obj80439418_f0_MEMBERS };
 
 typedef const void *Arg801CD344;
 
@@ -361,7 +356,7 @@ s32 fn_801CCA8C(Obj80407188 *arg0) {
     case 0:
         owned = ((DelObjC *)arg0->f38);
         if (owned != NULL) {
-            inner = (Obj80439418_f0 *)(((Obj80439418 *)owned)->f0);
+            inner = ((Obj80439418 *)owned)->f0;
             flag = inner != NULL ? inner->f4 & 0x80000000 : 0;
             if (flag != 0) {
                 break;

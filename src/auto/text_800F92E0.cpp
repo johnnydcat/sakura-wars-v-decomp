@@ -972,7 +972,7 @@ void fn_800FA3A8(Obj803F9218 *arg0) {
     case 0:
         q = (S801B69D8 *)(void *)arg0->f68;
         if (q != NULL) {
-            q = (S801B69D8 *)q->f464;
+            q = q->f464;
             if (q != NULL) {
                 if (fn_801B69D8(q) == 0) {
                     break;

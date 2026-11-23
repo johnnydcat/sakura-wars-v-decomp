@@ -6,17 +6,7 @@
 
 extern "C" {
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80439FD0_f0 Obj80439FD0_f0;
 typedef struct T_fn_803B0CB4_base T_fn_803B0CB4_base;
-#define Obj80439FD0_f0_MEMBERS \
-    u32 f0; \
-    u8 p4[0xC]; \
-    void *f10; \
-    u8 p14[0x8]; \
-    s32 f1C; \
-    u8 p20[0x140]; \
-    s32 f160;
-struct Obj80439FD0_f0 { Obj80439FD0_f0_MEMBERS };
 #define T_fn_803B0CB4_base_MEMBERS \
     u8 p0[0x160]; \
     s32 f160;
@@ -88,20 +78,20 @@ void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 x;
 
     if (arg1 != 0) {
-        ((Obj8043A020 *)arg0)->f0 = (u8 *) arg0 + 0x68;
+        ((Obj8043A020 *)arg0)->f0 = (S803B00B0 *)((u8 *) arg0 + 0x68);
         ((Obj8043A020 *)arg0)->f50 = (u8 *) arg0 + 0x68;
         fn_803B1ECC((u8 *) arg0 + 0x68);
     }
     fn_803B00E4(arg0, 0);
     fn_803B1438((u8 *) arg0 + 0x50, 0);
     ((Obj8043A020 *)arg0)->f48 = ((u8 *)lbl_8043A020);
-    ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f10 = ((u8 *)lbl_8043A020) + 0x34;
+    ((Obj8043A020 *)arg0)->f0->f10 = ((u8 *)lbl_8043A020) + 0x34;
     ((Obj8043A020 *)arg0)->f60 = ((u8 *)lbl_8043A020) + 0x1C;
-    ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f160 = (u8 *) arg0 + 0x68 - ((u8 *)((Obj80439FD0 *)arg0)->f0);
+    ((Obj8043A020 *)arg0)->f0->f160 = (u8 *) arg0 + 0x68 - ((u8 *)((Obj80439FD0 *)arg0)->f0);
     x = fn_8037EF34(0x53464457);
-    ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
+    ((Obj8043A020 *)arg0)->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     if (fn_803B20BC(((Obj8043A020 *)arg0)->f0, arg2, arg3) == 0) {
-        ((Obj80439FD0_f0 *)((Obj8043A020 *)arg0)->f0)->f1C = 1;
+        ((Obj8043A020 *)arg0)->f0->f1C = 1;
     }
     return arg0;
 }
@@ -114,7 +104,7 @@ void *fn_803B0CB4(Obj8043A020 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f48 = ((u8 *)lbl_8043A020);
-        ((Obj80439FD0_f0 *)arg0->f0)->f10 = ((u8 *)lbl_8043A020) + 0x34;
+        arg0->f0->f10 = ((u8 *)lbl_8043A020) + 0x34;
         arg0->f60 = ((u8 *)lbl_8043A020) + 0x1C;
         base = ((s32)arg0->f0);
         ((T_fn_803B0CB4_base *)base)->f160 = (s32) arg0 + 0x68 - base;

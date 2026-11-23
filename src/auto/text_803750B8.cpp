@@ -7,22 +7,12 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804393A0_f24 Obj804393A0_f24;
-typedef struct Obj804393A0_f8C Obj804393A0_f8C;
 #define Obj804393A0_f24_MEMBERS \
     u32 f0; \
     u32 f4; \
     u32 f8; \
     void *fC;
 struct Obj804393A0_f24 { Obj804393A0_f24_MEMBERS };
-#define Obj804393A0_f8C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x10]; \
-    s32 f18; \
-    s32 f1C; \
-    u8 p20[0x8]; \
-    s32 f28;
-struct Obj804393A0_f8C { Obj804393A0_f8C_MEMBERS };
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -100,7 +90,7 @@ void *fn_80375144(Obj804393A0 *arg0, Obj804393A0_f8C *arg1, s32 arg2) {
         arg0->f8C = arg1;
         arg0->f90 = arg1->f28;
     } else {
-        arg0->f8C = NULL;
+        arg0->f8C = 0;
         arg0->f4 |= 0x40000000;
         arg0->f90 = -1;
     }
@@ -167,7 +157,7 @@ u32 t;
 switch(arg0->f38) {
 default: return fn_8037AA3C(arg0,1);
 case 0:
-p=(Obj804393A0_f8C *)arg0->f8C;
+p=arg0->f8C;
 if(p) { if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10); }
 else if(arg0->f88) return 1;
 arg0->f38++;
@@ -213,7 +203,7 @@ s32 fn_8037547C(Obj804393A0 *arg0) {
     default:
         return fn_8037AA3C(arg0, 1);
     case 0:
-        p = (Obj804393A0_f8C *)arg0->f8C;
+        p = arg0->f8C;
         if (p != NULL && !(((s32)p->f4) & 0x20000000)) {
             return fn_8037AA3C(arg0, 0xA);
         }
@@ -242,7 +232,7 @@ s32 fn_80375530(Obj804393A0 *arg0) {
     default:
         return fn_8037AA3C(arg0, 1);
     case 0:
-        p = (Obj804393A0_f8C *)arg0->f8C;
+        p = arg0->f8C;
         if (p != NULL) {
             if (!(((s32)p->f4) & 0x20000000)) {
                 return fn_8037AA3C(arg0, 0xA);
@@ -269,7 +259,7 @@ Obj804393A0_f8C *p;
 switch(arg0->f38) {
 default: return fn_8037AA3C(arg0,1);
 case 0:
-p=(Obj804393A0_f8C *)arg0->f8C;
+p=arg0->f8C;
 arg0->f84=2;
 if(p) {
 if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10);
@@ -305,7 +295,7 @@ u32 size;
 switch(arg0->f38) {
 default: return fn_8037AA3C(arg0,1);
 case 0:
-child=(Obj804393A0_f8C *)arg0->f8C;
+child=arg0->f8C;
 if(child && !(child->f4&0x20000000)) return fn_8037AA3C(arg0,10);
 arg0->f84=2;
 arg0->f38=0;
@@ -345,7 +335,7 @@ Obj804393A0_f8C *p;
 switch(arg0->f38) {
 default: return fn_8037AA3C(arg0,1);
 case 0:
-p=(Obj804393A0_f8C *)arg0->f8C;
+p=arg0->f8C;
 if(p) { if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10); }
 else if(arg0->f88) return 1;
 arg0->f38++;
@@ -397,7 +387,7 @@ s32 ret=0;
 switch(arg0->f38) {
 default: return fn_8037AA3C(arg0,1);
 case 0:
-p=(Obj804393A0_f8C *)arg0->f8C;
+p=arg0->f8C;
 arg0->f84=2;
 if(p) {
 if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10);

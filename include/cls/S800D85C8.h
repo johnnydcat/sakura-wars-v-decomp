@@ -8,9 +8,9 @@
     s32 f1C; \
     u8 p20[0xC]; \
     s32 f2C; \
-    void *f30; \
+    union { void *f30; struct T_fn_800D125C_node * f30_p; }; \
     u32 f34; \
     u8 p38[0x4]; \
-    void *f3C;
+    struct S800D85C8 *f3C;
 typedef struct S800D85C8 { S800D85C8_MEMBERS } S800D85C8;
 #endif

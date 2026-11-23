@@ -200,7 +200,6 @@ typedef struct Obj80408900_801E4380 {
     void *f560;
 } Obj80408900_801E4380;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct Obj80408900_fB0 Obj80408900_fB0;
 typedef struct T_lbl_80408858 T_lbl_80408858;
 typedef struct T_fn_801E45C4_sub T_fn_801E45C4_sub;
@@ -220,10 +219,6 @@ typedef struct T_fn_801EC764_slot T_fn_801EC764_slot;
 typedef struct T_fn_801ECAA8_b T_fn_801ECAA8_b;
 typedef struct T_801E4380_18 T_801E4380_18;
 typedef struct T_801E4380_19 T_801E4380_19;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define Obj80408900_fB0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -1236,7 +1231,7 @@ color[3]=0.829999983f;color[0]=0.0700000003f;color[1]=0.0700000003f;color[2]=0.0
 } else {color[3]=alpha;color[0]=0.0599999987f;color[1]=0.0799999982f;color[2]=0.100000001f;}
 } else {color[3]=0.699999988f;color[0]=0.150000006f;color[1]=0.100000001f;color[2]=0.150000006f;} 
 colorDone:
-fn_80362BB0(arg1);((S80362BB0_f120 *)arg1->f120)->f42=0x82;
+fn_80362BB0(arg1);arg1->f120->f42=0x82;
 if(arg0->f468>=4) {fn_80362BB0(arg1);fn_8035E06C(arg1->f120,-1,0x2000000);}
 fn_803632F4(arg1,color,arg0->fD4,0,1);
 p=arg0;i=0;

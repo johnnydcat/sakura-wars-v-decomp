@@ -63,7 +63,6 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043BA68 T_lbl_8043BA68;
 typedef struct S80362C34_f180 S80362C34_f180;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_80067A98_ret T_fn_80067A98_ret;
 typedef struct T_fn_80067BC4_p T_fn_80067BC4_p;
 #define T_lbl_8043BA68_MEMBERS \
@@ -99,12 +98,6 @@ struct T_lbl_8043BA68 { T_lbl_8043BA68_MEMBERS };
     u8 p0[0x4]; \
     struct Obj80438C20 *f4;
 struct S80362C34_f180 { S80362C34_f180_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20; \
-    u8 p24[0x18]; \
-    f32 f3C;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_80067A98_ret_MEMBERS \
     u8 p0[0x4]; \
     struct Obj80438C20 *f4;
@@ -415,11 +408,11 @@ fn_80369C2C((s32)obj,pos);
 ((M2C_UNK (*)(void*))fn_8039E28C)((void*)fn_80362980((void*)lbl_805709A0));
 fn_80363004((void*)lbl_805709A0);
 { void *ctx=(void*)lbl_805709A0;fn_80362BB0(ctx);
-((S80362BB0_f120 *)((S80362BB0 *)ctx)->f120)->f20=-1;
+((S80362BB0 *)ctx)->f120->f20=-1;
 scale[0]=outer;scale[1]=outer;scale[2]=outer;scale[3]=1.0f;
 fn_8036D658(pos,scale,0); }
 { void *ctx=(void*)lbl_805709A0;fn_80362BB0(ctx);
-((S80362BB0_f120 *)((S80362BB0 *)ctx)->f120)->f20=0xFFFF0000;
+((S80362BB0 *)ctx)->f120->f20=0xFFFF0000;
 scale[0]=inner;scale[1]=inner;scale[2]=inner;scale[3]=1.0f;
 fn_8036D658(pos,scale,0); }
 fn_80363074((void*)lbl_805709A0);
@@ -523,7 +516,7 @@ if (!arg1) {
  sp10.unk0=obj2->m80063C24(&sp8); sp10.unk4=1; obj2->m80063C2C(&sp10);
  switch(type) {
 case 0:
- fn_8006814C(arg0,((S80362BB0_f120 *)((S80362BB0 *)lbl_805709A0)->f120)->f3C);
+ fn_8006814C(arg0,((S80362BB0 *)lbl_805709A0)->f120->f3C);
  fn_800681C0(arg0,(s32)arg1);
  break;
 case 1:fn_800681C0(arg0,(s32)arg1);break;
@@ -627,7 +620,7 @@ f32 value;
 p=fn_8001787C(0xF0);
 if(p) {
 str=lbl_803B8170;
-value=((S80362BB0_f120 *)((S80362BB0 *)lbl_805709A0)->f120)->f3C;
+value=((S80362BB0 *)lbl_805709A0)->f120->f3C;
 p=fn_80064FA0(p,arg0,-0x283A,str+0x4A,str+0x54,0,0.0f,1.0f,value,0.01f);
 }
 arg0->fFC=p;
@@ -781,7 +774,7 @@ void fn_80068830(void *arg0, f32 farg0) {
 
     obj = (void *) lbl_805709A0;
     fn_80362BB0(obj);
-    ((S80362BB0_f120 *)obj->f120)->f3C = farg0;
+    obj->f120->f3C = farg0;
 }
 
 void fn_80068874(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {

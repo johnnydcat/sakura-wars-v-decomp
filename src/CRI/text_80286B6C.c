@@ -132,7 +132,7 @@ switch(arg2) { case 11: case 13: fn_80288B94(arg0->f24,arg1->f4C,((u8*)arg0->f38
 break; case 2: fn_80287D68(arg0->f30,arg1->f4C,arg0->f38);
 break; case 4: fn_80287DC0(arg0->f30,arg1->f4C,arg0->f38);
 break; case 5: fn_80287DEC(arg0->f30,arg1->f4C,arg0->f38);
-break; case 21: { void (*cb)(s32)=((V_fn_80286B6C_arg0 *)arg0)->f70; s32 value=arg0->f38; if(cb) cb(value); }
+break; case 21: { void (*cb)(s32)=arg0->f70; s32 value=arg0->f38; if(cb) cb(value); }
 break; case 1: fn_80286CF0(arg0->f38);
 break; default: fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0x30));
 }

@@ -292,7 +292,7 @@ s32 fn_8037C320(Obj80439638 *arg0) {
     var_r31 = (S8037A748 *)(arg0->f14);
     while (var_r31 != NULL) {
         fn_8037A844(var_r31);
-        var_r31 = (S8037A748 *)var_r31->f18;
+        var_r31 = var_r31->f18;
     }
     return 1;
 }

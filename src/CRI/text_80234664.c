@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/adx.h"
 #include "cri/sj.h"
+#include "cls/S80233FB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* ADXB_OBJ: first parameter of adxb_DefGetWr, adxb_DefAddWr, ADXB_DecodeHeaderAdx, ADXB_DecodeHeader, adxb_SetKey, fn_802353C0, ADXB_SetDefPrm, ADXB_GetPcmBuf, ADXB_GetOutBps, ADXB_GetLpStartPos, ADXB_GetLpStartOfst, ADXB_GetLpEndPos, ADXB_GetAinfLen, ADXB_GetDefOutVol, ADXB_Reset, ADXB_GetNumChan, ADXB_Stop */
 /* ADXB_OBJ: first parameter of ADXB_Destroy */
@@ -18,15 +19,7 @@
 /* ADXB_OBJ: first parameter of ADXB_GetDecDtLen */
 /* ADXB_OBJ: first parameter of ADXB_GetDecNumSmpl */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80233FB0_f8 S80233FB0_f8;
 typedef struct T_fn_80235478_arg1 T_fn_80235478_arg1;
-#define S80233FB0_f8_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0xC]; \
-    s16 *f20; \
-    s16 *f24;
-struct S80233FB0_f8 { S80233FB0_f8_MEMBERS };
 #define T_fn_80235478_arg1_MEMBERS \
     u8 f0; \
     u8 f1;

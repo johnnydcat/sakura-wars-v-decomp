@@ -11,13 +11,10 @@ extern "C" {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj80406FD8_f60 Obj80406FD8_f60;
 typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj80406E20_f240 Obj80406E20_f240;
-typedef struct Obj80406FD8_f78 Obj80406FD8_f78;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
-typedef struct Obj80406FD8_f60_f4 Obj80406FD8_f60_f4;
 typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
 typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
 typedef struct T_Body801C4808_obj T_Body801C4808_obj;
@@ -44,18 +41,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     s32 f2FC0; \
     s32 f2FC4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj80406FD8_f60_MEMBERS \
-    u8 p0[0x4]; \
-    struct Obj80406FD8_f60_f4 *f4; \
-    s32 f8; \
-    u8 pC[0x30]; \
-    void *f3C; \
-    u8 p40[0x14]; \
-    u32 f54; \
-    u8 p58[0x2F04]; \
-    s32 f2F5C; \
-    s32 f2F60;
-struct Obj80406FD8_f60 { Obj80406FD8_f60_MEMBERS };
 #define T_lbl_80570010_MEMBERS \
     u8 p0[0x58]; \
     s32 f58;
@@ -70,10 +55,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u32 f8; \
     u32 fC;
 struct Obj80406E20_f240 { Obj80406E20_f240_MEMBERS };
-#define Obj80406FD8_f78_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct Obj80406FD8_f78 { Obj80406FD8_f78_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
     void *f20; \
@@ -81,10 +62,6 @@ struct Obj80406FD8_f78 { Obj80406FD8_f78_MEMBERS };
     s32 f1D4; \
     s32 f1D8;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
-#define Obj80406FD8_f60_f4_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94;
-struct Obj80406FD8_f60_f4 { Obj80406FD8_f60_f4_MEMBERS };
 #define T_Actor_SetRotFrom_src_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -340,8 +317,8 @@ hp=old->f6E;mp=old->f74;a=old->f7A;b=old->f7C;
 flags=((s32)old->fA4);status=old->fAC;team=old->f3B4;
 fn_801B3BDC(old);
 enabled=((T801C5960_a_elem *)lbl_8056FFBC->f50->f20)[((Obj80406FD8 *)self)->fA0].f0!=0;
-fn_801A5D48(old,((Obj80406FD8_f60 *)((Obj80406FD8 *)self)->f60)->f3C,enabled,1,1);
-p=(Obj80406FD8_f60 *)(((Obj80406FD8 *)self)->f60);
+fn_801A5D48(old,((Obj80406FD8 *)self)->f60->f3C,enabled,1,1);
+p=((Obj80406FD8 *)self)->f60;
 if(p){
 ((Obj803DFE00V*)p)->m800074F8();
 ((Obj80406FD8 *)self)->f60=0;
@@ -444,15 +421,15 @@ void fn_801C5D5C(Obj80406FD8 *arg0, s32 arg1) {
         break;
     case 0x53:
     case 0x72:
-        p = (Obj80406FD8_f78 *)arg0->f54;
+        p = arg0->f54;
         p->f18 &= 0xF10F7FFF;
         break;
     case 0x57:
-        p = (Obj80406FD8_f78 *)arg0->f78;
+        p = arg0->f78;
         p->f18 |= 0x0ED00000;
         break;
     case 0x5B:
-        p = (Obj80406FD8_f78 *)arg0->f78;
+        p = arg0->f78;
         p->f18 &= 0xF12FFFFF;
         break;
     }
@@ -505,7 +482,7 @@ if(!lbl_8056FF6C) lbl_8056FF68->f284=0;
 if(!lbl_8056FF6C) lbl_8056FF68->f288=0;
 }
 }
-((Obj80406FD8_f78 *)arg0->f54)->f18|=0x0EF08000;
+arg0->f54->f18|=0x0EF08000;
 }
 void fn_801C5FF8(void);
 
@@ -530,7 +507,7 @@ void fn_801C602C(Obj80406FD8 *arg0);
 void fn_801C602C(Obj80406FD8 *arg0) {
     Obj80406FD8_f78 *temp_r4;
 
-    temp_r4 = (Obj80406FD8_f78 *)arg0->f54;
+    temp_r4 = arg0->f54;
     temp_r4->f18 = (s32) (((s32)temp_r4->f18) & 0xF10F7FFF);
 }
 

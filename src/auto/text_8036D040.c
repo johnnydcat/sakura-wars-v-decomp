@@ -17,14 +17,9 @@ typedef struct S8036D230 { S8036D230_MEMBERS } S8036D230;
 #include "cls/S8039289C.h"
 #include "cls/S8039290C.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_8036D058_obj T_fn_8036D058_obj;
 typedef struct T_fn_8036D058_obj_f8 T_fn_8036D058_obj_f8;
 typedef struct T_fn_8036D2D0_p T_fn_8036D2D0_p;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_8036D058_obj_MEMBERS \
     u8 p0[0x8]; \
     struct T_fn_8036D058_obj_f8 *f8;
@@ -208,7 +203,7 @@ f32 negHeight,zero,y,height,radius,len;
 ctx=(void*)lbl_805709A0;
 ready=fn_8036D230((void*)arg0,(S8036D230 *)arg1,arg2);
 if(!ready) return ready;
-color=((S80362BB0_f120 *)ctx->f120)->f20;
+color=ctx->f120->f20;
 fn_80371EA0(delta,(s32)arg1,arg0);
 len=fn_80371EB4(delta);
 radius=lbl_8057570C*len;
@@ -272,7 +267,7 @@ s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
     S80362BB0 *ctx;
     s32 i;
     ctx = (void *)lbl_805709A0;
-    saved = ((S80362BB0_f120 *)ctx->f120)->f20;
+    saved = ctx->f120->f20;
     fn_8036D1E4(colors, (u32 *)arg2);
     cp = colors;
     rp = results;
@@ -287,12 +282,12 @@ s32 fn_8036D508(void *arg0, void *arg1, s32 arg2, void *arg3) {
         fn_8039EA48(matrix,matrix,x,y,z);
         value=*cp;
         fn_80362BB0(ctx);
-        ((S80362BB0_f120 *)ctx->f120)->f20=value;
+        ctx->f120->f20=value;
         *rp=fn_8036D7F0((const f32 *)arg1,0x10,(s32)arg3);
         fn_80362968(ctx);
     }
     fn_80362BB0(ctx);
-    ((S80362BB0_f120 *)ctx->f120)->f20=saved;
+    ctx->f120->f20=saved;
     if(results[0] && results[1] && results[2]) return 1;
     return 0;
 }

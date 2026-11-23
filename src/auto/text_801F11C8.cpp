@@ -96,7 +96,6 @@ typedef struct S801F3848 { S801F3848_MEMBERS } S801F3848;
 #include "cls/Obj803EC724.h"
 #include "cls/Obj80438A40.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_SetEffectPosition_p T_SetEffectPosition_p;
 typedef struct T_fn_801F1338_base T_fn_801F1338_base;
 typedef struct T_fn_801F1B84_p T_fn_801F1B84_p;
@@ -107,10 +106,6 @@ typedef struct T_fn_801F2CC0_obj T_fn_801F2CC0_obj;
 typedef struct T_fn_801F2CC0_entry T_fn_801F2CC0_entry;
 typedef struct T_fn_801F2E3C_obj T_fn_801F2E3C_obj;
 typedef struct T_801F11C8_11 T_801F11C8_11;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_SetEffectPosition_p_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -1081,7 +1076,7 @@ extern const f32 lbl_80574404;
             fn_8039E338(temp_r3, temp_r3, &pos);
             temp_r16 = (S80362BB0 *)fn_8000FBB0(2);
             fn_80362BB0(temp_r16);
-            ((S80362BB0_f120 *)temp_r16->f120)->f42 = 0xA3;
+            temp_r16->f120->f42 = 0xA3;
             temp_r0_4 = var_r19->f74[0].f4;
             if (temp_r0_4 <= 1U) goto low_state;
             switch ((s32)temp_r0_4) {
@@ -1134,7 +1129,7 @@ state_done:
                 temp_f16 = 24.0f * (f32) temp_r5;
                 temp_r16_2 = (S80362BB0 *)fn_8000FBB0(2);
                 fn_80362BB0(temp_r16_2);
-                ((S80362BB0_f120 *)temp_r16_2->f120)->f42 = 0xA4;
+                temp_r16_2->f120->f42 = 0xA4;
                 fn_800BBAC0(temp_r24->f0, 1);
                 temp_r3_3 = temp_r24->f0;
                 M2C_FIELD(temp_r3_3, f32 *, 0x24) = temp_f18;
@@ -1145,7 +1140,7 @@ state_done:
                 fn_800BA014(temp_r24->f0);
                 temp_r16_3 = (S80362BB0 *)fn_8000FBB0(2);
                 fn_80362BB0(temp_r16_3);
-                ((S80362BB0_f120 *)temp_r16_3->f120)->f42 = 0xA6;
+                temp_r16_3->f120->f42 = 0xA6;
                 fn_800BBAC0(temp_r24->f0, 1);
                 temp_r3_4 = temp_r24->f0;
                 M2C_FIELD(temp_r3_4, f32 *, 0x24) = temp_f18;

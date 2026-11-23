@@ -1,13 +1,25 @@
 #ifndef CLS_OBJ80439FD0_H
 #define CLS_OBJ80439FD0_H
+typedef struct S803B00B0 S803B00B0;
+#define S803B00B0_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    u8 p8[0x8]; \
+    void *f10; \
+    s32 f14; \
+    u8 p18[0x4]; \
+    s32 f1C; \
+    u8 p20[0x140]; \
+    s32 f160;
+struct S803B00B0 { S803B00B0_MEMBERS };
 /* Obj80439FD0: vtable lbl_80439FD0 (auto/text_803B0058.cpp); ctor/dtor fn_803B00E4, fn_803B01F0 */
 #define Obj80439FD0_MEMBERS \
-    void *f0; \
+    struct S803B00B0 *f0; \
     s32 f4; \
     f32 f8; \
     f32 fC; \
     f32 f10; \
-    u32 f14; \
+    union { u32 f14; f32 f14_1; }; \
     f32 f18; \
     f32 f1C; \
     f32 f20; \

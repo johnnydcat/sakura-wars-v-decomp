@@ -1,8 +1,15 @@
 #ifndef CLS_S8039290C_H
 #define CLS_S8039290C_H
+typedef struct S8039290C_f0 S8039290C_f0;
+#define S8039290C_f0_MEMBERS \
+    u32 f0; \
+    struct S8039290C_f0 *f4; \
+    s32 f8; \
+    struct S8039290C_f0_fC *fC;
+struct S8039290C_f0 { S8039290C_f0_MEMBERS };
 /* S8039290C: first parameter of fn_8039290C, fn_80394D28, fn_80395254 */
 #define S8039290C_MEMBERS \
-    s32 f0; \
+    struct S8039290C_f0 *f0; \
     void *f4; \
     s32 f8; \
     s32 fC; \

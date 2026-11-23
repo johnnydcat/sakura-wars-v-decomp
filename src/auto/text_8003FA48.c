@@ -10,16 +10,11 @@ typedef struct S80041550 { S80041550_MEMBERS } S80041550;
 #include "cls/S800241D8.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_8003FD68_q T_fn_8003FD68_q;
 typedef struct T_fn_80040410_arg0 T_fn_80040410_arg0;
 typedef struct T_fn_80040424_node T_fn_80040424_node;
 typedef struct T_fn_80041564_arg0 T_fn_80041564_arg0;
 typedef struct T_fn_80041590_arg1 T_fn_80041590_arg1;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x4C]; \
-    s8 f4C;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_8003FD68_q_MEMBERS \
     u8 p0[0x98]; \
     s32 f98; \
@@ -461,9 +456,9 @@ if (!(arg0->f0&0x40000000)) {
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 slot=arg0->f44;
-old=((S80362BB0_f120 *)ctx->f120)->f4C;
+old=ctx->f120->f4C_s;
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f4C=slot;
+ctx->f120->f4C_s=slot;
 arg0->f30 = (s32)0;
 arg0->f34 = (s32)0;
 for(i=0,offset=0;i<(s32)ABDA_SWAP32(arg0->f2C->f0);offset+=0xC0,i++) {
@@ -493,13 +488,13 @@ p=(u8*)arg0->f28;
 current=(void*)lbl_805709A0;
 flag=((T80040424_p_2 *)p)->f58&2;
 { f32 w,z,y,x;x=((f32*)p)[0];y=((f32*)p)[1];z=((f32*)p)[2];w=((f32*)p)[3]; value.x=x;value.y=y;value.z=z;value.w=w; }
-if(flag) { f32 *v=current->f120; f32 w,z,y,x;x=v[0];y=v[1];z=v[2];w=v[3];saved.x=x;saved.y=y;saved.z=z;saved.w=w; }
+if(flag) { f32 *v=(f32 *)current->f120; f32 w,z,y,x;x=v[0];y=v[1];z=v[2];w=v[3];saved.x=x;saved.y=y;saved.z=z;saved.w=w; }
 fn_80362BB0(current);
-{ f32 *v=current->f120; v[0]=value.x;v[1]=value.y;v[2]=value.z;v[3]=value.w; }
+{ f32 *v=(f32 *)current->f120; v[0]=value.x;v[1]=value.y;v[2]=value.z;v[3]=value.w; }
 if(arg0->f30) fn_8036B878(arg0->f38,arg0->f30);
-if(flag) {fn_80362BB0(current);{ f32 *v=current->f120; v[0]=saved.x;v[1]=saved.y;v[2]=saved.z;v[3]=saved.w; }}
+if(flag) {fn_80362BB0(current);{ f32 *v=(f32 *)current->f120; v[0]=saved.x;v[1]=saved.y;v[2]=saved.z;v[3]=saved.w; }}
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f4C=old;
+ctx->f120->f4C_s=old;
 fn_80363074(ctx);
 }
 }

@@ -7,9 +7,9 @@
     s32 f8; \
     s32 fC; \
     u8 *f10; \
-    s32 f14; \
-    void *f18; \
-    void *f1C; \
+    union { s32 f14; struct Elem118 * f14_p; }; \
+    struct Obj80439668 *f18; \
+    struct Obj80439668 *f1C; \
     s32 f20; \
     f32 f24; \
     f32 f28; \

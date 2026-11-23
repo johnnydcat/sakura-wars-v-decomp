@@ -5,6 +5,6 @@
     u8 p0[0x98]; \
     f32 f98; \
     u8 p9C[0x3C8]; \
-    void *f464;
+    struct S801B69D8 *f464;
 typedef struct S801B69D8 { S801B69D8_MEMBERS } S801B69D8;
 #endif

@@ -46,8 +46,6 @@ typedef struct Obj803ECF68 { Obj803ECF68_MEMBERS } Obj803ECF68;
 typedef struct Obj803ECECC_f7C Obj803ECECC_f7C;
 typedef struct Obj803ECF08_f78 Obj803ECF08_f78;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct Obj80439418_f0 Obj80439418_f0;
-typedef struct Obj80439418_f0_f0 Obj80439418_f0_f0;
 typedef struct T_fn_800CD074_var T_fn_800CD074_var;
 typedef struct T_fn_800CD770_input T_fn_800CD770_input;
 typedef struct T_fn_800CD770_arg0 T_fn_800CD770_arg0;
@@ -65,14 +63,6 @@ struct Obj803ECF08_f78 { Obj803ECF08_f78_MEMBERS };
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define Obj80439418_f0_MEMBERS \
-    struct Obj80439418_f0_f0 *f0; \
-    u32 f4;
-struct Obj80439418_f0 { Obj80439418_f0_MEMBERS };
-#define Obj80439418_f0_f0_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct Obj80439418_f0_f0 { Obj80439418_f0_f0_MEMBERS };
 #define T_fn_800CD074_var_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -1187,7 +1177,7 @@ void fn_800CF2D4(Obj803ECF68 *arg0) {
  arg0->f34++;
  case 1:
  if(fn_8037A394(arg0->f38)){OSReport(lbl_803B9F08+43);arg0->f34=100;return;}
- obj=(Obj80439418 *)arg0->f38;p=(Obj80439418_f0 *)obj->f0;
+ obj=(Obj80439418 *)arg0->f38;p=obj->f0;
  busy=p?p->f4&0x80000000:0;
  if(!busy){
  value=fn_8037A468(obj);arg0->f3C=value;
@@ -1199,7 +1189,7 @@ void fn_800CF2D4(Obj803ECF68 *arg0) {
  fn_8037A3FC(arg0->f38,value,0,0);arg0->f34++;
  case 3:
  if(fn_8037A394(arg0->f38)){OSReport(lbl_803B9F08+104);arg0->f34=100;return;}
- obj=(Obj80439418 *)arg0->f38;p=(Obj80439418_f0 *)obj->f0;
+ obj=(Obj80439418 *)arg0->f38;p=obj->f0;
  busy=p?p->f4&0x80000000:0;
  if(!busy){
  delete (DelObjC*)obj;

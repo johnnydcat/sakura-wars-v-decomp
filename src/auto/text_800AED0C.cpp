@@ -13,16 +13,6 @@ extern "C" {
     Obj803DF4E0_MEMBERS
 typedef struct Obj803EC2B0 { Obj803EC2B0_MEMBERS } Obj803EC2B0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
-typedef struct Obj80439418_f0 Obj80439418_f0;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
-#define Obj80439418_f0_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj80439418_f0 { Obj80439418_f0_MEMBERS };
 extern const char lbl_803B9168[];
 extern void *lbl_803EC2F0[];
 
@@ -111,11 +101,11 @@ M2C_UNK fn_800AED0C(Obj803EC2B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f0 = 0x47484347;
     fn_8000FC28();
     fn_8000FB90(arg1);
-    arg0->f14 = (void *)(((S80362BB0_f120 *)lbl_805709A0->f120)->f42);
+    arg0->f14 = (void *)(lbl_805709A0->f120->f42);
     mgr = (S80362BB0 *)lbl_805709A0;
     fn_80362BB0(mgr);
     value = (u32)arg2;
-    ((S80362BB0_f120 *)mgr->f120)->f42 = value & 0xFFFF;
+    mgr->f120->f42 = value & 0xFFFF;
     if (arg3) {
         arg0->f4 |= 0x8000;
         fn_80362950(lbl_805709A0);
@@ -141,7 +131,7 @@ if(arg0->f4&0x8000) fn_80362968(lbl_805709A0);
 p=(S80362BB0 *)lbl_805709A0;
 value=(u32)arg0->f14;
 fn_80362BB0(p);
-((S80362BB0_f120 *)p->f120)->f42=value & 0xFFFF;
+p->f120->f42=value & 0xFFFF;
 fn_8000FC40();
 if(arg0){arg0->f10=lbl_803DF4E0;arg0->f0=0x44414544;}
 if(arg1>0) fn_8000D810(arg0);
@@ -285,7 +275,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
             break;
         }
         p = arg0->f5C;
-        w = (p->f0 != NULL) ? (((Obj80439418_f0 *)p->f0)->f4 & 0x80000000U) : 0;
+        w = (p->f0 != NULL) ? (p->f0->f4 & 0x80000000U) : 0;
         if (w != 0) {
             if (--arg0->f44 < 0) {
                 fn_800AF4F4(arg0);
@@ -322,7 +312,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
             break;
         }
         p = arg0->f5C;
-        w = (p->f0 != NULL) ? (((Obj80439418_f0 *)p->f0)->f4 & 0x80000000U) : 0;
+        w = (p->f0 != NULL) ? (p->f0->f4 & 0x80000000U) : 0;
         if (w != 0) {
             if (--arg0->f44 < 0) {
                 fn_800AF4F4(arg0);

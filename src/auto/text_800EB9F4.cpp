@@ -56,16 +56,11 @@ typedef struct S800EC114_temp_r4 { S800EC114_temp_r4_MEMBERS } S800EC114_temp_r4
 #include "cls/Obj80439668.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_800EC114_sp8 T_fn_800EC114_sp8;
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_800EC114_sp8_MEMBERS \
     u8 p0[0x8]; \
     f32 f8;
@@ -343,7 +338,7 @@ void fn_800EC114(Obj803F7780 *arg0) {
         fn_80362968(lbl_805709A0);
         temp_r29 = (S80362BB0 *)lbl_805709A0;
         ((M2C_UNK (*)(void *))fn_80362BB0)(temp_r29);
-        ((S80362BB0_f120 *)temp_r29->f120)->f42 = saved.value & 0xFFFF;
+        temp_r29->f120->f42 = saved.value & 0xFFFF;
         fn_8000FC40();
     }
 }

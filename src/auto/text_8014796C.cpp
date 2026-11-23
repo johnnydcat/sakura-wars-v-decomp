@@ -3,31 +3,12 @@
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80401408.h"
-/* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
-typedef struct S80362BB0 {
-    u8 p0[0x14];
-    f32 f14;
-    u8 p18[0x8];
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    u8 p2C[0xF4];
-    struct S80362BB0_f120 *f120;
-    s32 f124;
-    u8 p128[0x58];
-    void *f180;
-} S80362BB0;
+#include "cls/S80362BB0.h"
 #include "cls/Obj803E50C8.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S80362BB0_f120: object pointed to by S80362BB0.f120 (pointee struct, s52) */
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x3C]; \
-    f32 f3C; \
-    u8 p40[0x2]; \
-    u16 f42;
-typedef struct S80362BB0_f120 { S80362BB0_f120_MEMBERS } S80362BB0_f120;
 /* S_SelValue8013AC4C_8014796C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8014796C_MEMBERS \
     u8 p0[0x21C]; \

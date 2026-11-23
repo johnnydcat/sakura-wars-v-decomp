@@ -13,7 +13,7 @@
     s32 fB28; \
     u8 pB2C[0x24]; \
     s32 fB50; \
-    u8 pB54[0x4]; \
+    void (*fB54)(void *); \
     void *fB58; \
     u8 pB5C[0x8]; \
     s32 fB64; \
@@ -25,16 +25,17 @@
     u8 pBC8[0x94]; \
     u32 fC5C; \
     u32 fC60; \
-    u32 fC64; \
-    u8 pC68[0x8]; \
-    u32 fC70; \
-    u32 fC74; \
-    u32 fC78; \
-    u32 fC7C; \
-    u32 fC80; \
+    void (*fC64)(void *); \
+    void (*fC68)(void *); \
+    void (*fC6C)(void *); \
+    void (*fC70)(void *); \
+    void (*fC74)(void *); \
+    void (*fC78)(void *); \
+    void (*fC7C)(void *); \
+    void (*fC80)(void *); \
     u8 pC84[0x8]; \
     u32 fC8C; \
-    u32 fC90; \
+    s32 fC90; \
     u32 fC94; \
     u32 fC98; \
     u32 fC9C; \
@@ -43,7 +44,7 @@
     s32 fCA8; \
     s32 fCAC; \
     u8 pCB0[0x4]; \
-    u32 fCB4; \
+    s32 fCB4; \
     u32 fCB8; \
     u32 fCBC; \
     u32 fCC0; \

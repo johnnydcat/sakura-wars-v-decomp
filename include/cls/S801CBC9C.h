@@ -16,9 +16,12 @@
     f32 fC4; \
     u8 pC8[0x20]; \
     u32 fE8; \
-    u8 pEC[0x4]; \
+    s32 fEC; \
     s32 fF0; \
-    u8 pF4[0x368]; \
+    s32 fF4; \
+    s32 fF8; \
+    u8 pFC[0x18]; \
+    u8 f114[0x348]; \
     s32 f45C;
 typedef struct S801CBC9C { S801CBC9C_MEMBERS } S801CBC9C;
 #endif

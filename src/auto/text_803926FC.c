@@ -35,7 +35,6 @@ typedef struct S8039592C { S8039592C_MEMBERS } S8039592C;
     f32 f8;
 typedef struct S80395934 { S80395934_MEMBERS } S80395934;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S8039290C_f0 S8039290C_f0;
 typedef struct S80392C3C_f4 S80392C3C_f4;
 typedef struct T_lbl_8056EAF0 T_lbl_8056EAF0;
 typedef struct T_lbl_8056E4A0 T_lbl_8056E4A0;
@@ -50,12 +49,6 @@ typedef struct T_fn_803942C4_arg1_f4 T_fn_803942C4_arg1_f4;
 typedef struct T_fn_803942C4_mapping T_fn_803942C4_mapping;
 typedef struct T_fn_803942C4_arg1_f0 T_fn_803942C4_arg1_f0;
 typedef struct T_fn_803942C4_mapping3 T_fn_803942C4_mapping3;
-#define S8039290C_f0_MEMBERS \
-    u32 f0; \
-    struct S8039290C_f0 *f4; \
-    s32 f8; \
-    struct S8039290C_f0_fC *fC;
-struct S8039290C_f0 { S8039290C_f0_MEMBERS };
 #define S80392C3C_f4_MEMBERS \
     s32 f0; \
     struct S80392C3C_f4 *f4; \

@@ -62,7 +62,7 @@ typedef struct T_lbl_8044AF00 T_lbl_8044AF00;
 typedef struct Obj803EC3F8_f20 Obj803EC3F8_f20;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S801C1BB8_f468 S801C1BB8_f468;
+
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -136,10 +136,7 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S801C1BB8_f468_MEMBERS \
-    u8 p0[0x50]; \
-    struct S801C1BB8_f468_f50 *f50;
-struct S801C1BB8_f468 { S801C1BB8_f468_MEMBERS };
+
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
@@ -461,8 +458,8 @@ static inline void *Actor_MotionResSecond(Obj803FBC00 *p, s32 id) {
     return result;
 }
 
-M2C_UNK fn_8036AF3C(s32, f32);
-M2C_UNK fn_8036AF68(s32, f32);
+M2C_UNK fn_8036AF3C(void *, f32);
+M2C_UNK fn_8036AF68(void *, f32);
 M2C_UNK fn_8036B39C(void *, f32);
 
 s32 *fn_801C116C(void *);
@@ -1309,8 +1306,8 @@ void fn_801C02F0(void *arg0, s32 arg1) {
 }
 
 void fn_801C0370(S801C0370 *arg0) {
-    M2C_UNK fn_8036AF3C(s32, f32);
-    M2C_UNK fn_8036AF68(s32, f32);
+    M2C_UNK fn_8036AF3C(void *, f32);
+    M2C_UNK fn_8036AF68(void *, f32);
 
     arg0->f1C8 = 0.0f;
     fn_8036AF3C(arg0->f1A8, 0.0f);
@@ -2002,7 +1999,7 @@ s32 fn_801C1BB8(S801C1BB8 *arg0) {
     S801C1BB8_f468 *temp_r3_2;
     S801C1BB8_f468_f50 *temp_r3_3;
 
-    temp_r3_2 = (S801C1BB8_f468 *)arg0->f468;
+    temp_r3_2 = arg0->f468;
     if (temp_r3_2 == NULL) {
         return 0;
     }

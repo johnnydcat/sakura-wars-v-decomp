@@ -6,11 +6,11 @@
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
-    s32 f3C; \
-    s32 f40; \
+    struct Obj803DFE00V *f3C; \
+    struct Obj803DFE00V *f40; \
     s32 f44; \
-    s32 f48; \
-    s32 f4C; \
+    struct Obj803DFE00V *f48; \
+    struct Obj803DFE00V *f4C; \
     s32 f50; \
     s32 f54; \
     s32 f58; \
@@ -21,8 +21,8 @@
     s32 f6C; \
     s32 f70; \
     s32 f74; \
-    s32 f78; \
-    void *f7C; \
+    struct Obj803DFE00V *f78; \
+    struct Obj803DFE00V *f7C; \
     struct Obj80439350 *f80; \
     u8 f84; \
     u8 p85[0x3]; \

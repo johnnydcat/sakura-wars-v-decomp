@@ -1,6 +1,16 @@
 #ifndef CLS_OBJ804395E4_H
 #define CLS_OBJ804395E4_H
 #include "cls/Obj803DF4E0.h"
+typedef struct Obj804393A0_f8C Obj804393A0_f8C;
+#define Obj804393A0_f8C_MEMBERS \
+    u8 p0[0x4]; \
+    u32 f4; \
+    u8 p8[0x10]; \
+    s32 f18; \
+    s32 f1C; \
+    u8 p20[0x8]; \
+    s32 f28;
+struct Obj804393A0_f8C { Obj804393A0_f8C_MEMBERS };
 /* Obj804395E4: vtable lbl_804395E4 (auto/text_8037A490.c); ctor/dtor fn_8037A490, fn_8037A5AC; base Obj803DF4E0 */
 #define Obj804395E4_MEMBERS \
     Obj803DF4E0_MEMBERS
@@ -11,7 +21,7 @@ typedef struct Obj804395E4 { Obj804395E4_MEMBERS } Obj804395E4;
     u8 p80[0x4]; \
     s32 f84; \
     s32 f88; \
-    void *f8C; \
+    struct Obj804393A0_f8C *f8C; \
     s32 f90; \
     s32 f94; \
     s32 f98;

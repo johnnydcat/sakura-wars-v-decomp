@@ -33,7 +33,6 @@ typedef struct Obj803F7710 { Obj803F7710_MEMBERS } Obj803F7710;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct Obj803F7710_f44 Obj803F7710_f44;
 typedef struct T_fn_800E947C_v T_fn_800E947C_v;
 typedef struct T_fn_800EA2E0_obj T_fn_800EA2E0_obj;
@@ -42,10 +41,6 @@ typedef struct T_fn_800EAB58_ref T_fn_800EAB58_ref;
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define Obj803F7710_f44_MEMBERS \
     u8 p0[0x44]; \
     s32 f44; \
@@ -370,14 +365,14 @@ void fn_800E9990(Obj803F7710 *arg0) {
         fn_8001A974(arg0->f48);
         fn_8001AAF0(arg0->f48);
         temp_r30 = (S80362BB0 *)lbl_805709A0;
-        temp_r4 = (S80362BB0_f120 *)temp_r30->f120;
+        temp_r4 = temp_r30->f120;
         temp_r29 = temp_r4->f42;
         fn_80362BB0(temp_r30, temp_r4);
-        ((S80362BB0_f120 *)temp_r30->f120)->f42 = (u64) ((u32) temp_r29 + 100) & 0xFFFF;
+        temp_r30->f120->f42 = (u64) ((u32) temp_r29 + 100) & 0xFFFF;
         fn_800BA014(arg0->f64);
         temp_r30 = (S80362BB0 *)lbl_805709A0;
         ((M2C_UNK (*)(void *))fn_80362BB0)(temp_r30);
-        ((S80362BB0_f120 *)temp_r30->f120)->f42 = temp_r29 & 0xFFFF;
+        temp_r30->f120->f42 = temp_r29 & 0xFFFF;
         fn_8000FC40();
     }
 }

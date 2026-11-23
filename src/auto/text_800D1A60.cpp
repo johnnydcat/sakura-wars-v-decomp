@@ -31,7 +31,6 @@ typedef struct Obj803ED0F0 { Obj803ED0F0_MEMBERS } Obj803ED0F0;
     Obj803DFE00V *f50;
 typedef struct Obj803ED120 { Obj803ED120_MEMBERS } Obj803ED120;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct Obj803ED060_f64 Obj803ED060_f64;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800D2064_base T_fn_800D2064_base;
@@ -39,12 +38,6 @@ typedef struct T_fn_800D2ECC_entry T_fn_800D2ECC_entry;
 typedef struct T_fn_800D3114_base T_fn_800D3114_base;
 typedef struct T_fn_800D3114_ent T_fn_800D3114_ent;
 typedef struct T_fn_800D3968_slot T_fn_800D3968_slot;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10; \
-    u8 p14[0x2E]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define Obj803ED060_f64_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -402,10 +395,10 @@ M2C_UNK fn_800D1E4C(void *arg0) {
     fn_80362950(mgr);
     fn_80363004(mgr);
     fn_80362BB0(mgr);
-    obj = (S80362BB0_f120 *)mgr->f120;
+    obj = mgr->f120;
     obj->f10 &= ~0x40;
     fn_80362BB0(mgr);
-    obj = (S80362BB0_f120 *)mgr->f120;
+    obj = mgr->f120;
     obj->f42 = 50;
     for (i = 0; i < 8; i++) {
         if (p->a[i] != 0) {

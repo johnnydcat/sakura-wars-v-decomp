@@ -719,7 +719,7 @@ void fn_8005514C(Obj803E69B8 *arg0) {
  M2C_UNK fn_80362428(void *,s32,s32);
  f32 vertices[24], matrix[12], pos[4];
  extern S80362BB0 *lbl_805709A0;
- S80362BB0 *ctx; S8036B8D8 *p; T_Obj803E69B8_34 *v; s32 slot,depth,index,m; f32 z;
+ S80362BB0 *ctx; S80362BB0_f120 *p; T_Obj803E69B8_34 *v; s32 slot,depth,index,m; f32 z;
  if(!(arg0->f0&0x40000000) && arg0->f68) {
  ctx=(void*)lbl_805709A0; fn_8039E28C(matrix);
  depth=arg0->f44+((V_fn_8005514C_ctx_f120 *)ctx->f120)->f42;

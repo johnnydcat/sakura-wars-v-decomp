@@ -9,7 +9,6 @@
 typedef struct Vfn_8000A8E4_1 { u8 p0[0x4]; u32 f4; u32 f8; } Vfn_8000A8E4_1;
 typedef struct VLoaderBusy_8000A8E4_0 { u8 p0[0x4]; u32 f4; } VLoaderBusy_8000A8E4_0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_8000A034_arg0 T_fn_8000A034_arg0;
 typedef struct T_fn_8000A034_obj T_fn_8000A034_obj;
 typedef struct T_fn_8000A1E8_arg0 T_fn_8000A1E8_arg0;
@@ -22,10 +21,6 @@ typedef struct T_fn_8000B214_arg0 T_fn_8000B214_arg0;
 typedef struct T_fn_8000B3AC_arg0 T_fn_8000B3AC_arg0;
 typedef struct T_fn_8000B440_arg0 T_fn_8000B440_arg0;
 typedef struct T_fn_8000A034_arg0_f48 T_fn_8000A034_arg0_f48;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_fn_8000A034_arg0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -911,7 +906,7 @@ void fn_8000AF10(Obj803DCDA0 *arg0) {
         fn_80363004(obj);
         val = ((T_fn_8000AF10_arg0 *)arg0)->f74;
         fn_80362BB0(obj);
-        ((S80362BB0_f120 *)((S80362BB0 *)obj)->f120)->f42 = val & 0xFFFF;
+        ((S80362BB0 *)obj)->f120->f42 = val & 0xFFFF;
         for (i = 0; i < fn_8001ED38(arg0->f64); i++) {
             if (((T_fn_8000AF10_arg0 *)arg0)->f68[i] != NULL) {
                 fn_8001A974(((T_fn_8000AF10_arg0 *)arg0)->f68[i]);

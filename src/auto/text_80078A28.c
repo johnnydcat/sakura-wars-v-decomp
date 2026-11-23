@@ -4,12 +4,7 @@
 #include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_803E87C8 T_lbl_803E87C8;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x4D]; \
-    u8 f4D;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 #define T_lbl_803E87C8_MEMBERS \
     u8 unused;
 struct T_lbl_803E87C8 { T_lbl_803E87C8_MEMBERS };
@@ -230,7 +225,7 @@ void fn_80078D50(Obj803E87F0 *arg0) {
         gfx = lbl_805709A0;
         fn_80362998(gfx, tex);
         fn_80362BB0(gfx);
-        ((S80362BB0_f120 *)gfx->f120)->f4D &= 0xF8;
+        gfx->f120->f4D &= 0xF8;
         fn_80362980(lbl_805709A0);
         fn_8039E28C();
         quad = *(const Quad78D50 *)lbl_803B8558;

@@ -135,7 +135,7 @@ typedef struct ChainObj {
 
 M2C_UNK fn_8000D810(void *);
 
-typedef struct {
+typedef struct Elem118 {
     u8 pad0[0x30];
     s16 unk30[12];
     u8 unk48[0xD0];
@@ -197,7 +197,7 @@ void *fn_8037EF38(Obj80439668 *arg0,u32 arg1) {
  arg0->f8=0;arg0->fC=0;arg0->f10=(u8 *)lbl_80439668;
  do {fn_8037F57C((S8037F57C *)p);p+=0x28;}while(p<end);
  arg0->f0=0x43444150;zero=0;
- arg0->f18= (void *)(zero);arg0->f1C= (void *)(zero);
+ arg0->f18= (Obj80439668 *)(zero);arg0->f1C= (Obj80439668 *)(zero);
  arg0->f20=arg1;
  arg0->f14=fn_8037F9D0();
  ((T_fn_8037EF38_arg0 *)arg0)->f6C=zero;
@@ -250,13 +250,13 @@ void *fn_8037F1A8(Obj80439668 *arg0, s32 arg1) {
         if (((void *)arg0->f14) != NULL) {
             if (arg0->f1C == NULL) {
                 ((T_fn_8037F1A8_f14 *)arg0->f14)->f488 = arg0->f18;
-                temp = (Obj80439668 *)arg0->f18;
+                temp = arg0->f18;
                 if (temp != NULL) {
-                    temp->f1C = NULL;
+                    temp->f1C = 0;
                 }
             } else {
-                ((Obj80439668 *)arg0->f1C)->f18 = arg0->f18;
-                temp = (Obj80439668 *)arg0->f18;
+                arg0->f1C->f18 = arg0->f18;
+                temp = arg0->f18;
                 if (temp != NULL) {
                     temp->f1C = arg0->f1C;
                 }
@@ -490,93 +490,11 @@ s32 fn_8037F874(Obj80439668 *arg0) {
     return temp_r4->f1A & 0x40;
 }
 
-/* Obj80439668Ex: Obj80439668 as this unit uses it (the header struct plus the members this unit accesses) */
-#define Obj80439668Ex_MEMBERS \
-    u32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    u8 *f10; \
-    Elem118 * f14; \
-    void *f18; \
-    void *f1C; \
-    s32 f20; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C; \
-    f32 f30; \
-    f32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    u64 f48; \
-    u64 f50; \
-    u64 f58; \
-    u64 f60; \
-    u64 f68; \
-    u16 f70; \
-    u16 f72; \
-    u16 f74; \
-    u16 f76; \
-    u32 f78; \
-    u32 f7C; \
-    u32 f80; \
-    u32 f84; \
-    u8 p88[0x10]; \
-    u16 f98; \
-    u16 f9A; \
-    u16 f9C; \
-    u16 f9E; \
-    u32 fA0; \
-    u32 fA4; \
-    u32 fA8; \
-    u32 fAC; \
-    u8 pB0[0x10]; \
-    u16 fC0; \
-    u16 fC2; \
-    u16 fC4; \
-    u16 fC6; \
-    u32 fC8; \
-    u32 fCC; \
-    u32 fD0; \
-    u32 fD4; \
-    u8 pD8[0x10]; \
-    u16 fE8; \
-    u16 fEA; \
-    u16 fEC; \
-    u16 fEE; \
-    u32 fF0; \
-    u32 fF4; \
-    u32 fF8; \
-    u32 fFC; \
-    u8 p100[0x10]; \
-    u16 f110; \
-    u16 f112; \
-    u16 f114; \
-    u16 f116; \
-    u32 f118; \
-    u32 f11C; \
-    u32 f120; \
-    u32 f124; \
-    u8 p128[0x10]; \
-    u16 f138; \
-    u16 f13A; \
-    u16 f13C; \
-    u16 f13E; \
-    u32 f140; \
-    u32 f144; \
-    u32 f148; \
-    u32 f14C; \
-    u8 p150[0x60]; \
-    void *f1B0; \
-    s32 f1B4;
-typedef struct Obj80439668Ex { Obj80439668Ex_MEMBERS } Obj80439668Ex;
-s32 fn_8037F8BC(Obj80439668Ex *arg0, s32 arg1) {
+s32 fn_8037F8BC(Obj80439668 *arg0, s32 arg1) {
     if (arg0->f4 & 0x40000000) {
         return 0;
     }
-    return arg0->f14[arg0->f20].unk48[arg1] != 0;
+    return arg0->f14_p[arg0->f20].unk48[arg1] != 0;
 }
 
 typedef struct T_fn_8037F8F8_x118 {
@@ -587,8 +505,8 @@ s64 fn_8037F8F8(Obj80439668 *arg0) {
     return ((T_fn_8037F8F8_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->f28;
 }
 
-s16 fn_8037F914(Obj80439668Ex *arg0, s32 arg1) {
-    return arg0->f14[arg0->f20].unk30[arg1];
+s16 fn_8037F914(Obj80439668 *arg0, s32 arg1) {
+    return arg0->f14_p[arg0->f20].unk30[arg1];
 }
 
 void fn_8037F934(Obj80439668 *arg0, f32 *arg1, f32 *arg2) {

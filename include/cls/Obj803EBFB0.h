@@ -1,6 +1,11 @@
 #ifndef CLS_OBJ803EBFB0_H
 #define CLS_OBJ803EBFB0_H
 #include "cls/Obj803DF4E0.h"
+typedef struct Obj803EBFB0_f640 Obj803EBFB0_f640;
+#define Obj803EBFB0_f640_MEMBERS \
+    u8 p0[0x8]; \
+    s32 f8;
+struct Obj803EBFB0_f640 { Obj803EBFB0_f640_MEMBERS };
 /* Obj803EBFB0: vtable lbl_803EBFB0 (auto/text_800A2FC0.c); ctor/dtor fn_800A4924, fn_800A4B0C, fn_800A5030; alloc size 0x6A8; base Obj803DF4E0 */
 #define Obj803EBFB0_MEMBERS \
     Obj803DF4E0_MEMBERS \
@@ -11,7 +16,7 @@
     u32 f628; \
     u8 p62C[0x10]; \
     s32 f63C; \
-    void *f640; \
+    struct Obj803EBFB0_f640 *f640; \
     u8 p644[0x8]; \
     s32 f64C; \
     struct Obj803EBFBC *f650; \

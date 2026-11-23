@@ -78,7 +78,6 @@ typedef struct Obj803ED5F8_f5C Obj803ED5F8_f5C;
 typedef struct Obj803ED658_f50 Obj803ED658_f50;
 typedef struct Obj803ED658_fA4 Obj803ED658_fA4;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct S80362BB0_f120 S80362BB0_f120;
 #define Obj803ED5F8_f5C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -97,12 +96,6 @@ struct Obj803ED658_fA4 { Obj803ED658_fA4_MEMBERS };
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10; \
-    u8 p14[0x2E]; \
-    u16 f42;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 extern const char lbl_803BA588[];
 
 void *fn_800D88EC(void);
@@ -695,10 +688,10 @@ void fn_800DB058(void *arg0) {
     fn_80362950(mgr);
     fn_80363004(mgr);
     fn_80362BB0(mgr);
-    obj = (S80362BB0_f120 *)mgr->f120;
+    obj = mgr->f120;
     obj->f10 &= ~0x40;
     fn_80362BB0(mgr);
-    obj = (S80362BB0_f120 *)mgr->f120;
+    obj = mgr->f120;
     obj->f42 = 0xFFFF;
     fn_80362980(mgr);
     fn_8039E28C();

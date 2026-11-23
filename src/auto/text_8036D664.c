@@ -33,11 +33,6 @@ typedef struct S8036E17C { S8036E17C_MEMBERS } S8036E17C;
 #include "cls/S80362BB0.h"
 #include "cls/S8039290C.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362BB0_f120 S80362BB0_f120;
-#define S80362BB0_f120_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct S80362BB0_f120 { S80362BB0_f120_MEMBERS };
 
 typedef struct { f32 x,y,z,w; } V4_8036DB68;
 
@@ -118,12 +113,12 @@ p[2]=zero;
 p[0]=buf[0];
 n=arg0->f8;
 p[1]=buf[1];p[2]=buf[2];p[3]=buf[3];
-saved=((S80362BB0_f120 *)ctx->f120)->f20;
+saved=ctx->f120->f20;
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f20=n;
+ctx->f120->f20=n;
 result=fn_80362440(buf,total,arg1);
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f20=saved;
+ctx->f120->f20=saved;
 return result;
 }
 
@@ -145,7 +140,7 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
     params.y = arg0[1];
     params.unkC = 0.0f;
     params.unk10 = 0.0f;
-    params.unk8 = ((S80362BB0_f120 *)lbl_805709A0->f120)->f20;
+    params.unk8 = lbl_805709A0->f120->f20;
     params.unk18 = arg1;
     fn_8036D664((S8036D664 *)(&params), arg2);
 }
@@ -195,13 +190,13 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=1.0f;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=1.0f;
-saved=((S80362BB0_f120 *)ctx->f120)->f20;
+saved=ctx->f120->f20;
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f20=color;
+ctx->f120->f20=color;
 r1=fn_80362440(buf,10,arg1);
 r2=fn_80362438(buf+40,6,2,arg1);
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f20=saved;
+ctx->f120->f20=saved;
 if(r1 && r2) return 1;
 return 0;
 }
@@ -253,7 +248,7 @@ if(0.0f==arg0->f4)return 0;
 if(0.0f==arg0->f8)return 0;
 tmp=arg0->f10;
 fn_80362BB0(ctx);
-((S80362BB0_f120 *)ctx->f120)->f20=tmp;
+ctx->f120->f20=tmp;
 n1=arg0->f14+1;
 n2=arg0->f18+1;
 astep=0x10000/n2;
