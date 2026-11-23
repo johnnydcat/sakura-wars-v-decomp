@@ -46,13 +46,18 @@ typedef struct T_fn_801BC3EC_obj T_fn_801BC3EC_obj;
     u8 p48[0x8]; \
     void *f50; \
     u8 p54[0x10]; \
-    struct T_lbl_8056FFBC_f64 *f64; \
-    struct T_lbl_8056FFBC_f68 *f68; \
-    u8 p6C[0x4DC]; \
-    s32 f548; \
-    u8 p54C[0x664]; \
-    s32 fBB0; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4;
+    union { \
+        struct { \
+            struct T_lbl_8056FFBC_f64 *f64; \
+            struct T_lbl_8056FFBC_f68 *f68; \
+            u8 p6C[0x4DC]; \
+            s32 f548; \
+            u8 p54C[0x664]; \
+            s32 fBB0; \
+            struct T_lbl_8056FFBC_fBB4 *fBB4; \
+        }; \
+        S8019F284 f64_s; /* the squad, embedded at 0x64 (the members above are its fields) */ \
+    };
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 typedef struct S_Actor_SetPosFrom_801BC2B8_f46C {
     u8 p0[0xBC];
@@ -330,7 +335,7 @@ Variant v;
 T_fn_801BC3EC_obj *obj;
 s32 result;
 s32 count;
-if(((S8019F284 *)&lbl_8056FFBC->f64)->f4==arg0) {
+if(lbl_8056FFBC->f64_s.f4==arg0) {
 fn_800A6B68(&v,1,5);
 if(v.type==0) result=v.value.i;
 else if(v.type==1) result=(s32)v.value.f;
@@ -376,7 +381,7 @@ s32 mode;
 S8019F284 *members;
 BOOL cond;
 f32 one,zero;
-group=(S8019F284 *)(&lbl_8056FFBC->f64);
+group=&lbl_8056FFBC->f64_s;
 first=(S801A67E0 *)group->f4;
 if((void *)first==arg0) {
 if(arg0->f3B4==1 && (cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {p=(T_lbl_8056FFBC_fBB4 *)((u8*)lbl_8056FFBC->f50+(arg0->f94-1)*0x14);

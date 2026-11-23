@@ -71,7 +71,7 @@ void *fn_80187714(Obj80405118 *arg0, s32 arg1) {
     fn_8019A248((s32) arg0, arg1);
     fn_800A8744((s32) arg0 + 0x14);
     arg0->f0 = ((u8 *)lbl_80405118);
-    arg0->f24 = ((u8 *)lbl_80405118) + 0x14;
+    arg0->f24 = &lbl_80405118[5];
     arg0->f3C = 0;
     return arg0;
 }
@@ -85,7 +85,7 @@ void *fn_80187768(Obj80405118 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f0 = ((u8 *)lbl_80405118);
-        arg0->f24 = ((u8 *)lbl_80405118) + 0x14;
+        arg0->f24 = &lbl_80405118[5];
         fn_80187980(arg0);
         fn_800A8784((u8 *) arg0 + 0x14, 0);
         fn_8019A2F0(arg0, 0);

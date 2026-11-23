@@ -39,7 +39,6 @@ typedef struct Obj803E92C0_f34 Obj803E92C0_f34;
 typedef struct T_fn_80083740_b T_fn_80083740_b;
 typedef struct T_fn_80083740_b_fA8 T_fn_80083740_b_fA8;
 typedef struct T_fn_80083914_p T_fn_80083914_p;
-typedef struct T_fn_80083914_entry T_fn_80083914_entry;
 typedef struct T_fn_80083914_found T_fn_80083914_found;
 typedef struct T_fn_80083A9C_obj T_fn_80083A9C_obj;
 typedef struct T_fn_80083A9C_current T_fn_80083A9C_current;
@@ -61,12 +60,9 @@ struct T_fn_80083740_b { T_fn_80083740_b_MEMBERS };
 struct T_fn_80083740_b_fA8 { T_fn_80083740_b_fA8_MEMBERS };
 #define T_fn_80083914_p_MEMBERS \
     u16 f0; \
-    u16 f2;
+    u16 f2; \
+    s32 f4[1]; /* per-row offsets of the run-length rows */
 struct T_fn_80083914_p { T_fn_80083914_p_MEMBERS };
-#define T_fn_80083914_entry_MEMBERS \
-    u8 f0; \
-    u8 f1;
-struct T_fn_80083914_entry { T_fn_80083914_entry_MEMBERS };
 #define T_fn_80083914_found_MEMBERS \
     u8 f0; \
     u8 f1; \
@@ -410,10 +406,6 @@ void fn_80083878(Obj803E92C0 *arg0) {
     fn_8037EEDC((s32)arg0->f58, 0, 8);
 }
 
-typedef struct V_fn_80083888_arg0_arg1_32_4 {
-    u8 p0[0x58];
-    s32 f58;
-} V_fn_80083888_arg0_arg1_32_4;
 void fn_80083888(Obj803E92C0 *arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
         arg0->f58[arg1 / 32] |= 1 << (arg1 % 32);
@@ -431,7 +423,7 @@ s32 fn_80083914(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     u32 v;
     u32 off;
     T_fn_80083914_p *p;
-    u8 *tab;
+    s32 *tab;
     s32 n;
     u8 *entry;
     s32 q;
@@ -450,19 +442,19 @@ s32 fn_80083914(s32 arg0, s32 arg1, T80083914_arg2 *arg2) {
     p = (T_fn_80083914_p *)((u8 *) arg2 + off);
     n = p->f0;
     m = p->f2;
-    tab = (u8 *)p + 4;
+    tab = p->f4;
     if (arg0 < 0 || arg1 < 0 || arg0 >= n || arg1 >= m) {
         return 0x3F;
     }
     q = arg0 / 4;
-    entry = (u8 *)p + M2C_FIELD(tab, s32 *, arg1 * 4);
+    entry = (u8 *)p + tab[arg1];
     r = arg0 % 4;
     found = (T_fn_80083914_found *)NULL;
     total = 0;
     while (found == NULL) {
-        c = ((T_fn_80083914_entry *)entry)->f0;
+        c = entry[0];
         if (c == 0) {
-            cnt = ((T_fn_80083914_entry *)entry)->f1;
+            cnt = entry[1];
             if (cnt + total <= q) {
                 total += cnt;
                 entry += cnt * 3 + 2;

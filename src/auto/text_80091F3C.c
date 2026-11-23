@@ -256,9 +256,9 @@ extern T_lbl_8043B210 lbl_8043B210;
 void fn_800924D8(void) {
     extern const PtmfConst lbl_803C9750;
 
-    *(PtmfConst *)((u8 *)lbl_803EA948 + 0x8) = lbl_803EA948_ptmfA8;
-    *(PtmfConst *)((u8 *)lbl_803EA948 + 0x1C) = lbl_803EA948_ptmfB4;
-    *(PtmfConst *)((u8 *)lbl_803EA948 + 0x30) = lbl_803C9750;
+    *(PtmfConst *)(&lbl_803EA948[2]) = lbl_803EA948_ptmfA8;
+    *(PtmfConst *)(&lbl_803EA948[7]) = lbl_803EA948_ptmfB4;
+    *(PtmfConst *)(&lbl_803EA948[12]) = lbl_803C9750;
 }
 
 #pragma force_active on

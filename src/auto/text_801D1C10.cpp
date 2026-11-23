@@ -5,6 +5,7 @@
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
+typedef struct Str803C4EE0 { char s0[0xF]; char sF[0xE]; char s1D[0x16]; char s33[0x13]; char s46[0x2]; } Str803C4EE0; /* lbl_803C4EE0: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* VOwner: object behind fn_801D1CD4:arg0, fn_801D1FD8:arg0 (inferred from its accesses, s51) */
 typedef struct VOwner {
@@ -235,7 +236,7 @@ void fn_801D1F3C(Obj80407648 *arg0) {
     void *fn_8001787C(s32);
     void fn_8009429C(void *, s32 *);
     void *fn_800AE494(void *, void *, char *, char *, s32);
-    extern const char lbl_803C4EE0[];
+    extern const Str803C4EE0 lbl_803C4EE0;
     s32 sp8;
     Obj80407608 *p;
 
@@ -243,7 +244,7 @@ void fn_801D1F3C(Obj80407648 *arg0) {
     case 0:
         p = (Obj80407608 *)fn_8001787C(0x164);
         if (p != NULL) {
-            p = (Obj80407608 *)fn_800AE494(p, arg0, (char *)lbl_803C4EE0, (char *)lbl_803C4EE0 + 0xF, 1);
+            p = (Obj80407608 *)fn_800AE494(p, arg0, (char *)lbl_803C4EE0.s0, (char *)lbl_803C4EE0.sF, 1);
         }
         arg0->f94 = p;
         arg0->f58 += 1;
@@ -324,7 +325,7 @@ void fn_800179FC(void*,const char*,...);void fn_803AC664(void**,const char*,...)
 void *fn_8001787C(s32);void *fn_800BC744(void*,void*,const char*,const char*,s32);
 void fn_8037D0E8(void*,s32);void fn_8000CD34(s32,s32,s32);
 void *fn_800AEC00(void*,s32,s32);void fn_8001FFA0(void*,void*,u32,s32,s32,s32);void fn_8001B480(void*,s32,s32,s32);
-extern const char lbl_803C4EE0[];extern const char *lbl_8056FC10;extern T_lbl_8043B210 lbl_8043B210;
+extern const Str803C4EE0 lbl_803C4EE0;extern const char *lbl_8056FC10;extern T_lbl_8043B210 lbl_8043B210;
 
 void *str;s32 error0,request,error11,error16,done21,done31;
 Owner801D2100 *owner=(Owner801D2100 *)fn_80095D1C(0x100d);void *value;T801D2100_loaded *p;
@@ -343,7 +344,7 @@ case 11:
 value=(u32)arg0->fA4<=7?owner->slots[arg0->fA4]:0;
 arg0->fA0=value;
 if(value)goto show;
-fn_800179FC(arg0,lbl_803C4EE0+0x1d,arg0->fA4);
+fn_800179FC(arg0,lbl_803C4EE0.s1D,arg0->fA4);
 error11=-1;fn_8009429C(arg0,&error11);break;
 case 15:
 load:
@@ -351,9 +352,9 @@ arg0->f58=15;
 {Obj803DFE00V *child = (Obj803DFE00V *)arg0->f9C;if(child){
 child->m800074F8();
 arg0->f9C=0;}}
-str=0;fn_803AC664(&str,lbl_803C4EE0+0x33,arg0->fA4);
+str=0;fn_803AC664(&str,lbl_803C4EE0.s33,arg0->fA4);
 p=(T801D2100_loaded *)fn_8001787C(0x48);
-if(p)p=(T801D2100_loaded *)fn_800BC744(p,arg0,lbl_803C4EE0,str?(char*)str+12:lbl_8056FC10,1);
+if(p)p=(T801D2100_loaded *)fn_800BC744(p,arg0,lbl_803C4EE0.s0,str?(char*)str+12:lbl_8056FC10,1);
 arg0->f9C=p;arg0->f58++;
 {Obj80407608 *text =(Obj80407608 *)str;if(text && --text->f8==0)fn_8037D0E8(text,0);}
 break;
@@ -361,7 +362,7 @@ case 16:
 {T801D2100_loaded *loaded;u32 status;loaded=arg0->f9C;status=loaded->f4;
 if(status&0x80000000)break;
 if((status&0x40000000)||!(status&0x20000000)){
-fn_800179FC(arg0,lbl_803C4EE0+0x1d,arg0->fA4);
+fn_800179FC(arg0,lbl_803C4EE0.s1D,arg0->fA4);
 {Obj803DFE00V *child = (Obj803DFE00V *)arg0->f9C;if(child){
 child->m800074F8();
 arg0->f9C=0;}}
@@ -430,10 +431,6 @@ void fn_801D25BC(void) {
 __declspec(section ".ctors") static void (*const lbl_803B3148)(void) = (void (*)(void))fn_801D25BC;
 #pragma force_active reset
 
-extern const char lbl_803C4EE0[72] = 
-    "def+ADV/CAMERA\0"
-    "ADV_PHOTO.BFX\0"
-    "photoId %d not found.\0"
-    "ADV_PHOTO_%04d.HTX\0\0";
+extern const Str803C4EE0 lbl_803C4EE0 = { "def+ADV/CAMERA", "ADV_PHOTO.BFX", "photoId %d not found.", "ADV_PHOTO_%04d.HTX", "" };
 
 } /* extern "C" */

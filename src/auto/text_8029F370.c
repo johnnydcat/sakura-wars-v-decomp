@@ -6,7 +6,6 @@
 
 extern s8 lbl_80570188;
 
-typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
 
@@ -142,8 +141,8 @@ M2C_UNK __ct__Q44nw4r3snd6detail9SeqPlayerFv(SeqPlayer *arg0) {
     arg0->mPlayerCallback.mLinkNext = 0;
     arg0->mPlayerCallback.mLinkPrev = 0;
     arg0->base.vtable = ((u8 *)lbl_80415C70);
-    arg0->mDisposeCallback.vtable = ((u8 *)lbl_80415C70) + 0x24;
-    arg0->mPlayerCallback.vtable = ((u8 *)lbl_80415C70) + 0x38;
+    arg0->mDisposeCallback.vtable = &lbl_80415C70[9];
+    arg0->mPlayerCallback.vtable = &lbl_80415C70[14];
     arg0->mActiveFlag = 0;
     arg0->mStartedFlag = 0;
     arg0->mPauseFlag = 0;
@@ -188,8 +187,8 @@ extern void *lbl_80415C70[];
 s32 i; void *part; void *part2; s32 offset; void *p; 
 if(arg0) {
 self->base.vtable=((u8 *)lbl_80415C70);
-self->mDisposeCallback.vtable=((u8 *)lbl_80415C70)+0x24;
-self->mPlayerCallback.vtable=((u8 *)lbl_80415C70)+0x38;
+self->mDisposeCallback.vtable=&lbl_80415C70[9];
+self->mPlayerCallback.vtable=&lbl_80415C70[14];
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 if(self->mStartedFlag) {
@@ -706,11 +705,11 @@ void *p,*part,*part2;SeqPlayer *walk;
 s32 first;
 s32 offset,count;
 
-offset=0;first=0;
+first=0;
 do{
-p=M2C_FIELD((s32)arg0+offset,void**,0x100);
+p=arg0->mTracks[first];
 if(p){ReleaseAllChannel__Q44nw4r3snd6detail8SeqTrackFi(p,127);FreeAllChannel__Q44nw4r3snd6detail8SeqTrackFv(p);}
-first++;offset+=4;
+first++;
 }while(first<16);
 count=0;
 while(arg0->mSkipTickCounter!=0 || arg0->mSkipTimeCounter*(arg0->mTempoRatio*(f32)(arg0->mParserParam.timebase*arg0->mParserParam.tempo)/60000.0f)>=1.0f){

@@ -327,11 +327,11 @@ void fn_8006B770(Obj803E7A40 *arg0) {
  handle=fn_80095D1C(0x105);
  if(handle) {
  changed=0;
- if(M2C_FIELD(arg0->f38->f28,s32 *,0x64)&8) {
+ if(arg0->f38->f28->f60&8) {
  if(++arg0->fF0>=arg0->fF8) arg0->fF0=0;
  changed=1; fn_800643FC(arg0,2);
  }
- if(M2C_FIELD(arg0->f38->f28,s32 *,0x64)&4) {
+ if(arg0->f38->f28->f60&4) {
  if(--arg0->fF0<0) arg0->fF0=arg0->fF8-1;
  changed=1; fn_800643FC(arg0,2);
  }
@@ -429,19 +429,19 @@ void fn_8006BA14(Obj803E79F8 *arg0) {
 void fn_8006BC0C(Obj803E79F8 *arg0) {
 void fn_800643FC(void *,s32);
 s32 temp_r0; s32 temp_r4;
-if(M2C_FIELD(arg0->f38->f28,s32 *,0x64)&8){
+if(arg0->f38->f28->f60&8){
 temp_r4=arg0->fF0+1;
 arg0->fF0=temp_r4;
 if(temp_r4>=arg0->f100)arg0->fF0=-2;
 fn_800643FC(arg0,2);
 }
-if(M2C_FIELD(arg0->f38->f28,s32 *,0x64)&4){
+if(arg0->f38->f28->f60&4){
 temp_r0=arg0->fF0-1;
 arg0->fF0=temp_r0;
 if(temp_r0 < -2)arg0->fF0=arg0->f100-1;
 fn_800643FC(arg0,2);
 }
-if(M2C_FIELD(arg0->f38->f28,s32 *,0x54)& (s64)0x100010)fn_800643FC(arg0,1);
+if(arg0->f38->f28->f50&0x100010)fn_800643FC(arg0,1);
 }
 
 void fn_8006BCDC(Obj803E79F8 *arg0) {
@@ -1075,13 +1075,6 @@ s16 fn_8037F754(void*,s32);
    a function compiled before it owned the literal and the game's linker stripped it. Ours is unreferenced and stripped too. */
 extern "C++" f32 StickStep8006B620(f32 v) { return 0.01f * v; }
 static inline f32 AddScaledD4F8(f32 base, f32 delta, f32 scale) { return delta * scale + base; }
-typedef struct T_fn_8006D4F8_control {
-    u8 p0[0x74];
-    u32 f74;
-    u8 p78[0xAC];
-    s32 f124;
-    VValue *f128;
-} T_fn_8006D4F8_control;
 void fn_8006D4F8(Obj803E79AC *arg0) {
 u64 value158;
 u64 value150;
@@ -1120,7 +1113,7 @@ s32 set25[2];
 s32 set26[2];
  extern s32 lbl_8056FDF8;
  s32 first;
- u8 *control;
+ s32 *color;
  f32 *out;
  Obj803E8960 *group;
  Obj8040A4D0 *manager =(Obj8040A4D0 *)fn_80095D1C(0x105);
@@ -1131,7 +1124,8 @@ s32 set26[2];
     VValue *vT;
  VValue *v_t;
  if(!manager) {fn_80063770(arg0);return;}
- group=(Obj803E8960 *)fn_8007F8AC((s32)manager,((Obj803E71D0 *)arg0->f108)->fF4);
+ Obj803E71D0 *link=(Obj803E71D0 *)arg0->f108;
+ group=(Obj803E8960 *)fn_8007F8AC((s32)manager,link->fF4);
  obj=0;
  if(group) obj=group->fB8;
  fn_80063770(arg0);
@@ -1175,7 +1169,7 @@ case 7:case 8:case 9:case 10:
  if(obj) {
  value158=((VValue*)arg0->f10C)->v13();s32 index=fn_800B4718(&value158);
  if(index<0) {{valued0=((VValue*)arg0->f110)->v13();s32 value=fn_800B4718(&valued0);obj->f74&=0x00FFFFFF;obj->f74|=(((u32)value&255)<<24);obj->f78=(((u32)obj->f78)&0x00FFFFFF)|(((u32)value&255)<<24);obj->f7C=(((u32)obj->f7C)&0x00FFFFFF)|(((u32)value&255)<<24);obj->f80=(((u32)obj->f80)&0x00FFFFFF)|(((u32)value&255)<<24);}{valuec8=((VValue*)arg0->f114)->v13();s32 value=fn_800B4718(&valuec8);obj->f74&=0xFFFFFF00;obj->f74|=(((u32)value&255)<<0);obj->f78=(((u32)obj->f78)&0xFFFFFF00)|(((u32)value&255)<<0);obj->f7C=(((u32)obj->f7C)&0xFFFFFF00)|(((u32)value&255)<<0);obj->f80=(((u32)obj->f80)&0xFFFFFF00)|(((u32)value&255)<<0);}{valuec0=((VValue*)arg0->f118)->v13();s32 value=fn_800B4718(&valuec0);obj->f74&=0xFFFF00FF;obj->f74|=(((u32)value&255)<<8);obj->f78&=0xFFFF00FF;obj->f78|=(((u32)value&255)<<8);obj->f7C&=0xFFFF00FF;obj->f7C|=(((u32)value&255)<<8);obj->f80&=0xFFFF00FF;obj->f80|=(((u32)value&255)<<8);}{valueb8=((VValue*)arg0->f11C)->v13();s32 value=fn_800B4718(&valueb8);obj->f74&=0xFF00FFFF;obj->f74|=(((u32)value&255)<<16);obj->f78&=0xFF00FFFF;obj->f78|=(((u32)value&255)<<16);obj->f7C&=0xFF00FFFF;obj->f7C|=(((u32)value&255)<<16);obj->f80&=0xFF00FFFF;obj->f80|=(((u32)value&255)<<16);}}
- else {{valueb0=((VValue*)arg0->f110)->v13();s32 value=fn_800B4718(&valueb0);control=(u8*)obj+index*4;((T_fn_8006D4F8_control *)control)->f74&=0x00FFFFFF;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<24);}{valuea8=((VValue*)arg0->f114)->v13();s32 value=fn_800B4718(&valuea8);((T_fn_8006D4F8_control *)control)->f74&=0xFFFFFF00;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<0);}{valuea0=((VValue*)arg0->f118)->v13();s32 value=fn_800B4718(&valuea0);((T_fn_8006D4F8_control *)control)->f74&=0xFFFF00FF;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<8);}{value98=((VValue*)arg0->f11C)->v13();s32 value=fn_800B4718(&value98);((T_fn_8006D4F8_control *)control)->f74&=0xFF00FFFF;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<16);}}
+ else {{valueb0=((VValue*)arg0->f110)->v13();s32 value=fn_800B4718(&valueb0);color=&(&obj->f74)[index];*color&=0x00FFFFFF;*color|=(((u32)value&255)<<24);}{valuea8=((VValue*)arg0->f114)->v13();s32 value=fn_800B4718(&valuea8);*color&=0xFFFFFF00;*color|=(((u32)value&255)<<0);}{valuea0=((VValue*)arg0->f118)->v13();s32 value=fn_800B4718(&valuea0);*color&=0xFFFF00FF;*color|=(((u32)value&255)<<8);}{value98=((VValue*)arg0->f11C)->v13();s32 value=fn_800B4718(&value98);*color&=0xFF00FFFF;*color|=(((u32)value&255)<<16);}}
  }break;
 case 11:
  if(obj) {
@@ -1187,8 +1181,8 @@ case 12:case 13:case 14:case 15:case 16:case 17:case 18:case 19:
  else {
  value140=((VValue*)arg0->f124)->v13();s32 type=fn_800B4718(&value140);
  struct {s32 type;f32 values[7];} blend;blend.type=type;
- control=(u8*)arg0;out=(f32*)&blend;
- for(s32 i=0;i<7;i++,control+=4) {value138=((T_fn_8006D4F8_control *)control)->f128->v13();f32 f=fn_800B4758(&value138);if(blend.type==1)f/=100.0f;*++out=f;}
+ out=(f32*)&blend;
+ for(s32 i=0;i<7;i++) {value138=((VValue *)(&arg0->f128)[i])->v13();f32 f=fn_800B4758(&value138);if(blend.type==1)f/=100.0f;*++out=f;}
  fn_80079A98(group,&blend);
  }
  }break;
@@ -1202,12 +1196,12 @@ case 22:case 23:
  }break;
 case 24:case 25:
  if(action==1) {
- value78=((VValue*)arg0->f158)->v13();s32 y=fn_800B4718(&value78);value80=((VValue*)arg0->f154)->v13();s32 x=fn_800B4718(&value80);s32 sum=x+y;void *control=arg0->f160;
- if(control) {((T_fn_8006D4F8_control *)control)->f124=sum;fn_8006C4A4((Obj803E7960 *)arg0->f160,sum);}
+ value78=((VValue*)arg0->f158)->v13();s32 y=fn_800B4718(&value78);value80=((VValue*)arg0->f154)->v13();s32 x=fn_800B4718(&value80);s32 sum=x+y;Obj803E7960 *control=(Obj803E7960 *)arg0->f160;
+ if(control) {control->f124=sum;fn_8006C4A4((Obj803E7960 *)arg0->f160,sum);}
  s32 c,b,a;a=0;b=0;c=sum;fn_800944BC((s32)manager,0x1051003,&c,&b,&a);
  f32 f;s32 e,d;d=0;e=2;f=1.0f;fn_800944BC((s32)manager,0x1051002,&f,&e,&d);fn_80094348((s32)manager,0x1051005);
  }break;
-case 26: {value70=M2C_FIELD(arg0,VValue**,0x15C)->v13();s32 value=fn_800B4718(&value70);lbl_8056FDF8=value;}break;
+case 26: {value70=(*(VValue **)&arg0->f15C)->v13();s32 value=fn_800B4718(&value70);lbl_8056FDF8=value;}break;
 case 21:
  {value68=((VValue*)arg0->f148)->v13();s32 enabled=fn_800B4718(&value68);if(enabled) manager->f4|=0x80;else manager->f4&=~0x80;}break;
 
@@ -1222,7 +1216,8 @@ if(obj) {
  {VValue *ctl=((VValue*)arg0->f118);set25[0]=((*color>>8)&255);set25[1]=1;ctl->v14(set25);}
  {VValue *ctl=((VValue*)arg0->f11C);set26[0]=((*color>>16)&255);set26[1]=1;ctl->v14(set26);}
 }
-group=(Obj803E8960 *)fn_8007F8AC((s32)manager,((Obj803E71D0 *)arg0->f108)->fF4);
+link=(Obj803E71D0 *)arg0->f108;
+group=(Obj803E8960 *)fn_8007F8AC((s32)manager,link->fF4);
 Obj803E71D0 *display =(Obj803E71D0 *)arg0->f144;
 display->fF4=group?group->fA0:0;
 if(!group) return;

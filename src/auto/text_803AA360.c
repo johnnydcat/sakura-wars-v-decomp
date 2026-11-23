@@ -167,7 +167,9 @@ typedef struct S803AB124 { S803AB124_MEMBERS } S803AB124;
 typedef struct S803AB440 { S803AB440_MEMBERS } S803AB440;
 /* S803AB48C: first parameter of fn_803AB48C */
 #define S803AB48C_MEMBERS \
-    u32 f0;
+    u32 f0; \
+    u8 p4[0xC]; \
+    struct { u8 b[0x10]; } f10[1]; /* 0x10-byte entries */
 typedef struct S803AB48C { S803AB48C_MEMBERS } S803AB48C;
 /* S803AB6A4: first parameter of fn_803AB6A4 */
 #define S803AB6A4_MEMBERS \
@@ -196,7 +198,8 @@ typedef struct S803AD450 { S803AD450_MEMBERS } S803AD450;
 /* S803AE4B4: first parameter of fn_803AE4B4 */
 #define S803AE4B4_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    s32 fC[0x40]; /* hash buckets */
 typedef struct S803AE4B4 { S803AE4B4_MEMBERS } S803AE4B4;
 /* Obj80439F68: vtable lbl_80439F68 (auto/text_803AA360.c); ctor/dtor fn_803AB584, fn_803AB5C0; alloc size 0x24; base Obj803DF4E0 */
 #define Obj80439F68_MEMBERS \
@@ -236,7 +239,7 @@ struct T_fn_803AA400_entry { T_fn_803AA400_entry_MEMBERS };
     s32 f14; \
     s32 f18; \
     u32 f1C; \
-    void *f20; \
+    u16 *f20; /* vertex indices */ \
     u8 p24[0x8]; \
     s32 f2C; \
     s32 f30;
@@ -561,7 +564,7 @@ s32 fn_803AA760(T_fn_803AA760_arg0 *arg0, s32 arg1, s32 arg2) {
     }
     GXBegin(0x98, 0, (u16)count);
     for (i = 0; i < count; i++) {
-        v = ((u16 *)((T_fn_803AA760_arg0 *)((void *)arg0))->f20)[i];
+        v = arg0->f20[i];
         if (arg0->f8 != 0) {
             *(volatile u16 *)0xCC008000 = v;
         }
@@ -582,8 +585,8 @@ s32 fn_803AA760(T_fn_803AA760_arg0 *arg0, s32 arg1, s32 arg2) {
     arg0->f2C = rv;
     if (rv != 0) {
         arg0->f30 = fn_803A27C4(rv);
-        fn_8039EBFC((void *)((T_fn_803AA760_arg0 *)((void *)arg0))->f30, (void *)arg1, arg0->f2C);
-        DCFlushRange((void *)((T_fn_803AA760_arg0 *)((void *)arg0))->f30, arg0->f2C);
+        fn_8039EBFC((void *)arg0->f30, (void *)arg1, arg0->f2C);
+        DCFlushRange((void *)arg0->f30, arg0->f2C);
     }
 }
 
@@ -692,16 +695,15 @@ void fn_803AABF8(S803AABF8 *arg0) {
     typedef struct { u8 pad[0x20]; L l[3]; u8 pad2[0x28]; } E;
     void fn_803A27D4(s32);
     M2C_UNK fn_803AA978(Obj80439F30 *);
-    u32 ioff;
     L *l;
     u32 koff;
     u32 moff;
     u32 noff;
     u32 i;
 
-    for (i = 0, ioff = 0; i < arg0->f4; i++) {
+    for (i = 0; i < arg0->f4; i++) {
         u32 j;
-        E *e = (E *)((u8 *)arg0->fC + ioff);
+        E *e = (E *)arg0->fC + i;
         l = e->l;
         for (j = 0; j < 3; j++, l++) {
             u32 k;
@@ -727,7 +729,6 @@ void fn_803AABF8(S803AABF8 *arg0) {
                 }
             }
         }
-        ioff += 0x60;
     }
 }
 
@@ -818,16 +819,15 @@ void fn_803AAF30(S803AABF8 *arg0) {
     typedef struct { u8 pad[0x20]; L l[3]; u8 pad2[0x28]; } E;
     void fn_803A27D4(s32);
     M2C_UNK fn_803AA978(Obj80439F30 *);
-    u32 ioff;
     L *l;
     u32 koff;
     u32 moff;
     u32 noff;
     u32 i;
 
-    for (i = 0, ioff = 0; i < arg0->f4; i++) {
+    for (i = 0; i < arg0->f4; i++) {
         u32 j;
-        E *e = (E *)((u8 *)arg0->fC + ioff);
+        E *e = (E *)arg0->fC + i;
         l = e->l;
         for (j = 0; j < 3; j++, l++) {
             u32 k;
@@ -853,7 +853,6 @@ void fn_803AAF30(S803AABF8 *arg0) {
                 }
             }
         }
-        ioff += 0x60;
     }
 }
 
@@ -1052,7 +1051,7 @@ s32 fn_803AB48C(S803AB48C *arg0, s32 arg1) {
     if ((arg0 == 0) || ((u32) arg1 > arg0->f0)) {
         return 0;
     }
-    return (s32) ((u8 *) arg0 + (arg1 * 0x10) + 0x10);
+    return (s32) &arg0->f10[arg1];
 }
 
 #pragma dont_inline off
@@ -2963,8 +2962,8 @@ s32 fn_803AE4B4(S803AE4B4 *arg0, void *arg1) {
     } else {
         hash = (str[0] ^ str[1]) & 0x3F;
     }
-    slot = (s32 *)((u8 *)arg0 + hash * 4);
-    node = (s32 *)slot[3];
+    slot = &arg0->fC[hash];
+    node = (s32 *)*slot;
     if (node == NULL) {
         node = fn_8000D760(0xC);
         if (node != NULL) {
@@ -2983,7 +2982,7 @@ s32 fn_803AE4B4(S803AE4B4 *arg0, void *arg1) {
             node[1] = 0;
             node[2] = idx;
         }
-        slot[3] = (s32)node;
+        *slot = (s32)node;
         return ++arg0->f8 - 1;
     }
     {

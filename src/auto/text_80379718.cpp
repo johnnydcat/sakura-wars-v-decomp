@@ -25,6 +25,7 @@ class StreamTarget { public: u8 pad[0x3C]; StreamMethod method; };
 
 #include "stdarg.h"
 #include "cls/Obj803DF4E0.h"
+typedef struct Str803DA0B8 { char s0[0x3]; char s3[0xA]; char sD[0x2]; char sF[0x11]; } Str803DA0B8; /* lbl_803DA0B8: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80379718_self { u8 p0[0x34]; volatile s32 f34; volatile s32 f38; } Vfn_80379718_self;
@@ -362,17 +363,17 @@ void fn_80379BCC(char *arg0, s32 arg1) {
     M2C_UNK sprintf(char *, const char *, ...);
     M2C_UNK strcpy(void *, s32);
     extern const ErrName80379 lbl_803DA090[];
-    extern const char lbl_803DA0B8[];
+    extern const Str803DA0B8 lbl_803DA0B8;
     s32 i;
 
     for (i = 0; lbl_803DA090[i].id != 5; i++) {
         if (arg1 == lbl_803DA090[i].id) {
             strcpy(arg0, (s32) lbl_803DA090[i].name);
-            strcat(arg0, lbl_803DA0B8);
+            strcat(arg0, lbl_803DA0B8.s0);
             return;
         }
     }
-    sprintf(arg0, lbl_803DA0B8 + 3, arg1);
+    sprintf(arg0, lbl_803DA0B8.s3, arg1);
 }
 
 M2C_UNK fn_80379C6C(void *fmt, ...) {
@@ -388,7 +389,7 @@ M2C_UNK fn_80379C6C(void *fmt, ...) {
 M2C_UNK fn_80379D08(void *fmt, ...) {
     M2C_UNK vsprintf(char *, void *, va_list);
     extern s32 lbl_80510670[];
-    extern const char lbl_803DA0B8[];
+    extern const Str803DA0B8 lbl_803DA0B8;
     va_list ap;
     char buf[0x200];
 
@@ -396,7 +397,7 @@ M2C_UNK fn_80379D08(void *fmt, ...) {
         __builtin_va_info(&ap);
         vsprintf(buf, fmt, ap);
         fn_80379BA0((s32) buf);
-        fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
+        fn_80379BA0((s32) (lbl_803DA0B8.sD));
     }
 }
 
@@ -405,17 +406,17 @@ M2C_UNK fn_80379DBC(void *fmt, ...) {
     M2C_UNK sprintf(char *, const char *, ...);
     s32 strlen(s32);
     extern s32 lbl_80510670[];
-    extern const char lbl_803DA0B8[];
+    extern const Str803DA0B8 lbl_803DA0B8;
     va_list ap;
     char buf[0x200];
 
     if (lbl_80510670[2] >= 1) {
-        sprintf(buf, lbl_803DA0B8 + 0xF, 0);
+        sprintf(buf, lbl_803DA0B8.sF, 0);
         fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
         __builtin_va_info(&ap);
         vsprintf(buf, fmt, ap);
         fn_80379BA0((s32) buf);
-        fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
+        fn_80379BA0((s32) (lbl_803DA0B8.sD));
     }
 }
 
@@ -424,17 +425,17 @@ M2C_UNK fn_80379EB8(void *fmt, ...) {
     M2C_UNK sprintf(char *, const char *, ...);
     s32 strlen(s32);
     extern s32 lbl_80510670[];
-    extern const char lbl_803DA0B8[];
+    extern const Str803DA0B8 lbl_803DA0B8;
     va_list ap;
     char buf[0x200];
 
     if (lbl_80510670[2] >= 2) {
-        sprintf(buf, lbl_803DA0B8 + 0xF, 0);
+        sprintf(buf, lbl_803DA0B8.sF, 0);
         fn_80379BA0((s32) (buf + strlen((s32) buf) - 9));
         __builtin_va_info(&ap);
         vsprintf(buf, fmt, ap);
         fn_80379BA0((s32) buf);
-        fn_80379BA0((s32) (lbl_803DA0B8 + 0xD));
+        fn_80379BA0((s32) (lbl_803DA0B8.sD));
     }
 }
 
@@ -508,7 +509,7 @@ extern const char lbl_803DA084[11] = "File Write";
 extern const ErrName80379 lbl_803DA090[5] = {
     { 1, lbl_803DA058 }, { 2, lbl_803DA06C }, { 3, lbl_803DA078 }, { 4, lbl_803DA084 }, { 5, 0 }
 };
-extern const char lbl_803DA0B8[0x20] = ": \0Code %d: \0\n\0" "00000000%x/";
+extern const Str803DA0B8 lbl_803DA0B8 = { ": ", "Code %d: ", "\012", "00000000%x/" };
 
 #pragma force_active on
 void *lbl_80439408[4] = {

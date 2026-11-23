@@ -192,7 +192,7 @@ void *fn_80132A84(Obj803FF628 *arg0) {
 
     fn_801A3E10(arg0);
     arg0->f10 = ((u8 *)lbl_803FF628);
-    arg0->f34 = ((u8 *)lbl_803FF628) + 0x38;
+    arg0->f34 = &lbl_803FF628[14];
     arg0->f4CC = 0;
     obj->f4D4 = 0;
     arg0->f4E8 = 0;
@@ -229,7 +229,7 @@ void *fn_80132B48(s32 arg0) {
     if (temp_r3 != NULL) {
         fn_801C61A4(temp_r3, arg0);
         temp_r3->f10 = ((u8 *)lbl_803FF570);
-        temp_r3->f34 = ((u8 *)lbl_803FF570) + 0x38;
+        temp_r3->f34 = &lbl_803FF570[14];
     }
     return temp_r3;
 }
@@ -381,7 +381,7 @@ void fn_80133174(Obj803FF628 *arg0, s32 arg1);
 s32 fn_80133628(s32 arg0, s32 arg1);
 s32 fn_8013365C(s32 arg0, s32 arg1);
 void fn_8013397C(Obj803FF5CC *arg0);
-M2C_UNK fn_80133A10(void *arg0, s32 arg1);
+M2C_UNK fn_80133A10(Obj80406E20 *arg0, s32 arg1);
 M2C_UNK fn_80133A88(void *arg0, s32 arg1);
 M2C_UNK fn_80133AF8(s32 arg0, s32 arg1);
 void fn_80133B64(s32 arg0);
@@ -703,7 +703,7 @@ void *fn_80133930(T_fn_80133930_arg0 *arg0, s32 unused1, s32 unused2, s32 unused
 
     fn_8018C9F0();
     arg0->f10 = ((u8 *)lbl_803FF5CC);
-    arg0->f34 = ((u8 *)lbl_803FF5CC) + 0x38;
+    arg0->f34 = &lbl_803FF5CC[14];
     arg0->f88 = 0;
     return arg0;
 }
@@ -729,15 +729,15 @@ void fn_8013397C(Obj803FF5CC *arg0) {
     }
 }
 
-M2C_UNK fn_80133A10(void *arg0, s32 arg1) {
+M2C_UNK fn_80133A10(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -785,7 +785,7 @@ M2C_UNK fn_80133AF8(s32 arg0, s32 arg1) {
 }
 
 void fn_80133B64(s32 arg0) {
-    M2C_UNK fn_80133A10(void *arg0, s32 arg1);
+    M2C_UNK fn_80133A10(Obj80406E20 *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))fn_80133A10)(arg0 - 0x34);
 }
 

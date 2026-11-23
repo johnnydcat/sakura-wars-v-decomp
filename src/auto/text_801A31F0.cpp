@@ -204,7 +204,7 @@ Ret801C8D28 fn_801C8D28(void *);
 
 M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
+
 
 M2C_UNK fn_80175CA0(s32, void *, s32, s32);
 

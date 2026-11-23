@@ -97,7 +97,7 @@ M2C_UNK fn_803B00E4(Obj80439FD0 *arg0, s32 arg1) {
         fn_803B1ECC((u8 *) arg0 + 0x50);
     }
     arg0->f48 = ((u8 *)lbl_80439FD0);
-    arg0->f0->f10 = ((u8 *)lbl_80439FD0) + 0x1C;
+    arg0->f0->f10 = &lbl_80439FD0[7];
     arg0->f0->f160 = (u8 *) arg0 + 0x50 - ((u8 *)arg0->f0);
     x = fn_8037EF34(0x53464444);
     arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -127,7 +127,7 @@ void *fn_803B01F0(VInit *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         self->f48 = ((u8 *)lbl_80439FD0);
-        (self->f0)->f10 = ((u8 *)lbl_80439FD0) + 0x1C;
+        (self->f0)->f10 = &lbl_80439FD0[7];
         (self->f0)->f160 = (s32) arg0 + 0x50 - (s32) self->f0;
         arg0->init();
         if (arg1 != 0) {

@@ -111,7 +111,7 @@ void *fn_8013A74C(T_fn_8013A74C_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
     arg0->f10 = ((u8 *)lbl_80400330);
-    arg0->f34 = ((u8 *)lbl_80400330) + 0x38;
+    arg0->f34 = &lbl_80400330[14];
     return arg0;
 }
 

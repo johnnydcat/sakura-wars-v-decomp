@@ -4,6 +4,7 @@
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
+typedef struct Str803BB998 { char s0[0x8]; char s8[0x12]; char s1A[0x14]; char s2E[0x12]; } Str803BB998; /* lbl_803BB998: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* T800E74D4_p: object behind fn_800E74D4:p (inferred from its accesses, s51) */
 #define T800E74D4_p_MEMBERS \
@@ -33,7 +34,7 @@ struct T_fn_800E76A0_obj { T_fn_800E76A0_obj_MEMBERS };
     u32 f4; \
     u32 f8;
 struct T_fn_800E773C_gtp { T_fn_800E773C_gtp_MEMBERS };
-extern const char lbl_803BB998[];
+extern const Str803BB998 lbl_803BB998;
 
 extern u8 lbl_803B9758[];
 
@@ -287,7 +288,7 @@ void *text;
 T_fn_800E76A0_obj *obj;
 s32 count;
 str=0;
-fn_803AC664(&str,lbl_803BB998,arg0->f260+1,arg0->f264);
+fn_803AC664(&str,lbl_803BB998.s0,arg0->f260+1,arg0->f264);
 fn_800B9C4C((void *)((s32)arg0+0x1B8));
 if(str) text=(u8 *)str+0xC; else text=lbl_8056FC10;
 fn_800BB240((u8 *)arg0+0x1B8,text);
@@ -338,7 +339,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
     case 0:
         p = (Obj803F7620_f94 *)fn_8001787C(0x168);
         if (p != NULL) {
-            p = (Obj803F7620_f94 *)fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BB998 + 8), (s32)(lbl_803BB998 + 0x1A), 1, 0, 0);
+            p = (Obj803F7620_f94 *)fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BB998.s8), (s32)(lbl_803BB998.s1A), 1, 0, 0);
         }
         arg0->f94 = p;
         arg0->f58++;
@@ -354,7 +355,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
         gtp = (T_fn_800E773C_gtp *)(unsigned char *)((void *(*)(void *, u32, void *)) fn_800A8C9C)(arg0->f94->f48, 0x47545041, arg0->f94->f4C);
         p = (Obj803F7620_f94 *)fn_8001787C(0x164);
         if (p != NULL) {
-            p = (Obj803F7620_f94 *)fn_800AE494(p, (s32)arg0, (s32)(lbl_803BB998 + 8), (s32)(lbl_803BB998 + 0x1A), 1);
+            p = (Obj803F7620_f94 *)fn_800AE494(p, (s32)arg0, (s32)(lbl_803BB998.s8), (s32)(lbl_803BB998.s1A), 1);
         }
         arg0->f98 = p;
         p = (Obj803F7620_f94 *)fn_8001787C(0x48);
@@ -365,7 +366,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
         size = Swap32_B071C(gtp->f4) + Swap32_B071C(gtp->f8);
         arg0->fA0 = fn_80010E2C(size, 0);
         if (arg0->fA0 == 0) {
-            fn_800179FC((s32)arg0, (void *)(lbl_803BB998 + 0x2E));
+            fn_800179FC((s32)arg0, (void *)(lbl_803BB998.s2E));
             goto fail;
         }
         fn_8037EDD0(arg0->fA0, (s32)gtp, size);
@@ -658,6 +659,6 @@ void fn_8009429C(void *,s32 *);
 M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
 
 /* .rodata 803BB998-803BB9D8 */
-extern const char lbl_803BB998[64] = "%2d/%2d\0" "def+LONGDAY/PHOTO\0LD_PHOTO_VIEWER.BFX\0HeapAllocFail";
+extern const Str803BB998 lbl_803BB998 = { "%2d/%2d", "def+LONGDAY/PHOTO", "LD_PHOTO_VIEWER.BFX", "HeapAllocFail" };
 
 } /* extern "C" */

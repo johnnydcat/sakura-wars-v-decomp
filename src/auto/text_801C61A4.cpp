@@ -330,6 +330,7 @@ typedef void Ret801C8D28;
 static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
 
 #include "ActorSpawnVt.h"
+typedef struct Str803C48B8 { char s0[0x37]; char s37[0x29]; } Str803C48B8; /* lbl_803C48B8: string pool, one object */
 
 M2C_UNK fn_8037EDD0(s32, s32, s32);
 
@@ -1426,7 +1427,7 @@ extern const f32 lbl_8057388C;
 extern const f32 lbl_80573888;
 extern const s16 lbl_80573898[4];
 extern const s16 lbl_805738A0[4];
-extern const char lbl_803C48B8[];
+extern const Str803C48B8 lbl_803C48B8;
 f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
@@ -1531,7 +1532,7 @@ if((s16)best2>e){best2=e;bestx=wnx.v;besty=wny.v;cell->f4|=0x80000000;break;}
 if((s16)best2!=0)goto fail;
 success:
 chosen->f4|=0x40000000;
-fn_8000ECA8(lbl_803C48B8,arg1->f90,(s16)bestx,(s16)besty);
+fn_8000ECA8(lbl_803C48B8.s0,arg1->f90,(s16)bestx,(s16)besty);
 return 1;
 fail:
 fn_801C8B90(arg0);return 0;
@@ -1540,7 +1541,7 @@ fn_801C8B90(arg0);return 0;
 s32 fn_801C8958(TileSearchC835C *arg0, s16 arg1, s16 arg2) {
 extern const s16 lbl_805738A8[4];
 extern const s16 lbl_805738B0[4];
-extern const char lbl_803C48B8[];
+extern const Str803C48B8 lbl_803C48B8;
 S801C6278_f54 *map; S801C6278_f54 *m; DelObj *obj; T_fn_801C8958_cell *entry;
 s32 idx;
 s32 x,y;
@@ -1595,7 +1596,7 @@ break;
 }while(i<4);
 if(best!=0)goto fail;
 success:
-fn_8000ECA8(lbl_803C48B8+0x37,(s16)x,(s16)y);
+fn_8000ECA8(lbl_803C48B8.s37,(s16)x,(s16)y);
 return 1;
 fail:
 fn_801C8B90(arg0);
@@ -1686,8 +1687,6 @@ extern const s16 lbl_805738A0[4] = { 0, -1, 0, 1 };  /* 0x805738A0 size 0x8 */
 extern const s16 lbl_805738A8[4] = { -1, 0, 1, 0 };  /* 0x805738A8 size 0x8 */
 extern const s16 lbl_805738B0[4] = { 0, -1, 0, 1 };  /* 0x805738B0 size 0x8 */
 
-extern const char lbl_803C48B8[96] = 
-    "[SLG][Think] Target candidacy unit id: %d : ( %d, %d )\0"
-    "[SLG][Think] Goal candidacy: ( %d, %d )\0";
+extern const Str803C48B8 lbl_803C48B8 = { "[SLG][Think] Target candidacy unit id: %d : ( %d, %d )", "[SLG][Think] Goal candidacy: ( %d, %d )" };
 
 } /* extern "C" */

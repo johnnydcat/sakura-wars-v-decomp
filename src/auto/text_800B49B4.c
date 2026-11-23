@@ -1,6 +1,7 @@
 /* Functions from 0x800B49B4 to 0x800B6370, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+typedef struct Str803B9430 { char s0[0x18]; char s18[0x20]; char s38[0x1A]; char s52[0x1C]; char s6E[0x7]; char s75[0xB]; } Str803B9430; /* lbl_803B9430: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* T800B4E48_arg1: object behind fn_800B4E48:arg1 (inferred from its accesses, s51) */
 #define T800B4E48_arg1_MEMBERS \
@@ -106,7 +107,7 @@ struct T_fn_800B5000_temp_r3_f0 { T_fn_800B5000_temp_r3_f0_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_800B5738_str { T_fn_800B5738_str_MEMBERS };
-extern const char lbl_803B9430[];
+extern const Str803B9430 lbl_803B9430;
 extern void *lbl_803EC408[];
 extern void *lbl_803EC440[];
 typedef const void *Arg800B4E48T;
@@ -236,10 +237,10 @@ s32 fn_800B4AC8(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
         arg0->fC+=8;
     }
     if(start==end) return 0;
-    if(start>end) { fn_8000ED4C((char *)lbl_803B9430); return 0; }
+    if(start>end) { fn_8000ED4C((char *)lbl_803B9430.s0); return 0; }
     count=arg0->f10;
     if(count>0 && ((V_fn_800B4AC8_arg0_f8_count_1_20 *)(((u8 *)arg0->f8)+(count-1)*20))->f10>start) {
-        fn_8000ED4C((char *)lbl_803B9430); return 0;
+        fn_8000ED4C((char *)lbl_803B9430.s0); return 0;
     }
     if(blend<0.0f) blend=0.0f;
     if(blend>1.0f) blend=1.0f;
@@ -272,7 +273,7 @@ T_fn_800B4CC0_p *p;
 s32 count,i,n;
 f32 d,duration,end,start;
 count=(s32)arg0->f10;
-if(count==0) {fn_8000ED4C((char *)lbl_803B9430+24); return 0.0f;}
+if(count==0) {fn_8000ED4C((char *)lbl_803B9430.s18); return 0.0f;}
 if(t<0.0f) t=0.0f;
 duration=arg0->f4_1;
 if(t>duration) {
@@ -463,7 +464,7 @@ void *fn_800B5224(Obj803EC408 *arg0, u32 arg1) {
             return node;
         }
     }
-    fn_8000ED4C((char *)lbl_803B9430 + 0x38);
+    fn_8000ED4C((char *)lbl_803B9430.s38);
     return NULL;
 }
 
@@ -621,7 +622,7 @@ void fn_800B527C(Obj803EC408 *arg0, TransformB527C *obj, u32 arg2, u32 arg3, f32
     }
   }
 
-  fn_8000ED4C((char *)lbl_803B9430 + 0x52);
+  fn_8000ED4C((char *)lbl_803B9430.s52);
 }
 #pragma push
 #pragma optimization_level 2
@@ -685,7 +686,7 @@ ReleaseValueB5738(group);
 entry->f4=0; entry->f10=0; entry->fC=value; ReleaseValueB5738(entry); entry->f8=0;}
     item=arg0->f34;
     if(item) {
-        actionName.p=lbl_803B9430+0x6E;
+        actionName.p=lbl_803B9430.s6E;
         for(;item;item=item->f24) {
             node=fn_803AF448(group);
 node->f4=1; node->f10=2;
@@ -699,7 +700,7 @@ ReleaseValueB5738(node);
             AppendIntB5738(node, item->fC);
             i=0;
             if(item->f10>0) {
-                keyName.p=lbl_803B9430+0x75;
+                keyName.p=lbl_803B9430.s75;
                 for(;i<item->f10;i++) {
                     TAppendIntB5738_parent *child=fn_803AF448(node);
 child->f4=1; child->f10=2;
@@ -763,7 +764,7 @@ outer.words[0]=t12.words[0];outer.words[1]=t12.words[1];
 arg0->f4&=0xffff0000;
 t13.value=fn_803AD394(&outer);
 arg0->f4|=(u16)t13.words[1];
-t14.value=fn_803AD6E0(arg1,(s32)(lbl_803B9430+0x6e),0);
+t14.value=fn_803AD6E0(arg1,(s32)(lbl_803B9430.s6E),0);
 outer.words[0]=t14.words[0];outer.words[1]=t14.words[1];
 while(fn_803AD36C(&outer)!=0xc0){
 t15.value=fn_803AD5E0(&outer,0);
@@ -792,7 +793,7 @@ t25.value=fn_803AD7F8(&inner);
 inner.words[0]=t25.words[0];inner.words[1]=t25.words[1];
 t26.value=fn_803AD394(&inner);
 fn_800B4A54((void *)node,t24.words[1],t26.words[1],a);
-t27.value=fn_803AD6E0(&outer,(s32)(lbl_803B9430+0x75),0);
+t27.value=fn_803AD6E0(&outer,(s32)(lbl_803B9430.s75),0);
 inner.words[0]=t27.words[0];inner.words[1]=t27.words[1];
 while(fn_803AD36C(&inner)!=0xc0){
 t28.value=fn_803AD5E0(&inner,0);
@@ -852,4 +853,4 @@ void *lbl_803EC440[4] = {
 };
 
 /* .rodata 803B9430-803B94B0 */
-const char lbl_803B9430[128] = "KeyFrame - Time Invalid\0KeyFrame -GetFrame Key Not Set.\0parts action:id not found\0parts action:type not found\0" "Action\0Key";
+const Str803B9430 lbl_803B9430 = { "KeyFrame - Time Invalid", "KeyFrame -GetFrame Key Not Set.", "parts action:id not found", "parts action:type not found", "Action", "Key" };

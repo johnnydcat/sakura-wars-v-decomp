@@ -204,6 +204,7 @@ static inline BOOL Actor_fn_801C113C_Is0(Obj803F8E34 *arg0) {
 
 #pragma cplusplus on
 #include "cpp/Obj80406E20.hpp"
+typedef struct Str803C3518 { char s0[0x1E]; char s1E[0x1A]; } Str803C3518; /* lbl_803C3518: string pool, one object */
 
 extern "C" Ret801C8D28 fn_801C8D28(void *);
 
@@ -1442,7 +1443,7 @@ void *fn_801B99F0(Obj80406B90 *arg0, s32 arg1) {
     extern u8 lbl_803DF4E0[16];
     
     extern s32 lbl_80570008;
-    extern const char lbl_803C3518[];
+    extern const Str803C3518 lbl_803C3518;
     M2C_UNK fn_8000ECA8(const char *, ...);
 
     arg0->f10 = lbl_803DF4E0;
@@ -1456,7 +1457,7 @@ void *fn_801B99F0(Obj80406B90 *arg0, s32 arg1) {
     arg0->f0 = 0x524D5553;
     lbl_80570008 = (s32) arg0;
     fn_8037EEDC(&arg0->f28, 0, 0x20);
-    fn_8000ECA8(lbl_803C3518);
+    fn_8000ECA8(lbl_803C3518.s0);
     return arg0;
 }
 
@@ -1465,7 +1466,7 @@ void *fn_801B9A90(Obj80406B90 *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_8019A2F0(void *, s32);
     extern s32 lbl_80570008;
-    extern const char lbl_803C3518[];
+    extern const Str803C3518 lbl_803C3518;
     
     extern u8 lbl_803DF4E0[];
     T_fn_801B9A90_node *next;
@@ -1482,7 +1483,7 @@ void *fn_801B9A90(Obj80406B90 *arg0, s32 arg1) {
         }
         lbl_80570008 = 0;
         arg0->f44 = 0;
-        fn_8000ECA8(lbl_803C3518 + 0x1E);
+        fn_8000ECA8(lbl_803C3518.s1E);
         fn_8019A2F0((void *) ((s32)&arg0->f14), 0);
         if (arg0 != NULL) {
             arg0->f10 = lbl_803DF4E0;
@@ -1504,9 +1505,7 @@ void fn_801CAC58(void *arg0);
 
 void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
-const char lbl_803C3518[56] = 
-    "[SLG][MsgRouter] Initialized.\0"
-    "[SLG][MsgRouter] Release.";
+const Str803C3518 lbl_803C3518 = { "[SLG][MsgRouter] Initialized.", "[SLG][MsgRouter] Release." };
 
 s8 lbl_80570000 = 0;
 /* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */

@@ -8,6 +8,7 @@
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
+typedef struct Str803BA658 { char s0[0xD]; char sD[0x13]; } Str803BA658; /* lbl_803BA658: string pool, one object */
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 /* the state handler (pointer to member function) every object of this unit keeps at 0x34 */
 typedef struct PmfState800DCE94 {
@@ -139,7 +140,7 @@ typedef struct T_fn_800DDF50_p_2 T_fn_800DDF50_p_2;
     u8 p0[0x4]; \
     volatile u32 f4;
 struct T_fn_800DDF50_p_2 { T_fn_800DDF50_p_2_MEMBERS };
-extern const char lbl_803BA658[];
+extern const Str803BA658 lbl_803BA658;
 
 void fn_800C9FE4(void *arg0);
 
@@ -399,7 +400,7 @@ Obj803ED904_f54 *p;
 switch(arg0->f4C) {
 case 0:
 p=(Obj803ED904_f54 *)(fn_8001787C(0x80));
-if(p) p=(Obj803ED904_f54 *)(fn_8000A7C0(p,arg0,0,lbl_803BA658,lbl_803BA658+0xD,2));
+if(p) p=(Obj803ED904_f54 *)(fn_8000A7C0(p,arg0,0,lbl_803BA658.s0,lbl_803BA658.sD,2));
 arg0->f54=p;
 arg0->f4C++;
 break;
@@ -1328,7 +1329,7 @@ void fn_800DF4FC(Obj803EDAB0 *arg0) {
 }
 
 /* .rodata 803BA658-803BA678 */
-extern const char lbl_803BA658[32] = "def+IF/TITLE\0mainmenu.dia";
+extern const Str803BA658 lbl_803BA658 = { "def+IF/TITLE", "mainmenu.dia" };
 
 s32 lbl_8056F4C0 = 1;
 

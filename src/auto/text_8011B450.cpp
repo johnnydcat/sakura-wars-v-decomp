@@ -435,7 +435,7 @@ void *fn_8011B450(T_fn_8011B450_arg0 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     fn_801A3E10(arg0);
     arg0->f10 = ((u8 *)lbl_803FD5B4);
-    arg0->f34 = ((u8 *)lbl_803FD5B4) + 0x38;
+    arg0->f34 = &lbl_803FD5B4[14];
     return arg0;
 }
 
@@ -488,7 +488,7 @@ void *fn_8011B618(T_fn_8011D3D0_arg0 *arg0, void *unused1, s32 unused2, s32 unus
 
     fn_801913E0(arg0);
     arg0->f10 = ((u8 *)lbl_803FD560);
-    arg0->f34 = ((u8 *)lbl_803FD560) + 0x38;
+    arg0->f34 = &lbl_803FD560[14];
     arg0->f60 = 0;
     return arg0;
 }
@@ -517,7 +517,7 @@ void *fn_8011B6F0(S8011B6F0 *arg0) {
 
     fn_8018C9F0(arg0);
     *(void **)(arg0->f10) = ((u8 *)lbl_803FD500);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FD500) + 0x38;
+    *(void **)((char *)arg0 + 0x34) = &lbl_803FD500[14];
     fn_8037EEDC((s32) arg0 + 0x88, 0, 0x18);
     arg0->f194 = lbl_805728E8;
     arg0->f1A8 = lbl_805728EC;
@@ -808,7 +808,7 @@ void fn_8011CFD4(M2C_UNK arg0, Vec4 *arg1) {
     T_lbl_8056FFBC_fBB4 *temp_r31;
     S8011CFD4_temp_r30 *temp_r30;
 
-    temp_r31 = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->fBB4;
+    temp_r31 = lbl_8056FFBC->fBB4;
     temp_r30 = (S8011CFD4_temp_r30 *)temp_r31->f46C;
     if (temp_r30 != NULL) {
         fn_801C8D28(temp_r30);
@@ -857,7 +857,7 @@ void fn_8011D138(Obj803FD500 *arg0) {
     S8011D138_temp_r3_3 *temp_r3_3;
 
     var_r29 = 0U;
-    temp_r30 = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->fBB0;
+    temp_r30 = lbl_8056FFBC->fBB0;
     var_r31 = (void **)&lbl_8056FFBC->fBB4;
     while (var_r29 < temp_r30) {
         temp_r3 = fn_801CC084(((T_fn_8011D138_deref_var_r31 *)(*var_r31))->f94);
@@ -881,7 +881,7 @@ void *fn_8011D1F0(T_fn_8011D3D0_arg0 *arg0) {
     M2C_UNK fn_8018D934();
     fn_8018D934();
     arg0->f10 = ((u8 *)lbl_803FD478);
-    arg0->f34 = ((u8 *)lbl_803FD478) + 0x38;
+    arg0->f34 = &lbl_803FD478[14];
     return arg0;
 }
 
@@ -935,7 +935,7 @@ void *fn_8011D3D0(T_fn_8011D3D0_arg0 *arg0) {
     
     fn_8018D934();
     arg0->f10 = ((u8 *)lbl_803FD3F0);
-    arg0->f34 = ((u8 *)lbl_803FD3F0) + 0x38;
+    arg0->f34 = &lbl_803FD3F0[14];
     arg0->f78 = lbl_803BD090;
     return arg0;
 }

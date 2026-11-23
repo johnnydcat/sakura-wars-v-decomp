@@ -80,7 +80,9 @@ struct T_fn_800B84E4_p { T_fn_800B84E4_p_MEMBERS };
     u8 f4C;
 struct T_800B8218_3 { T_800B8218_3_MEMBERS };
 extern const f32 lbl_803B9510[];
-extern const char lbl_803B9520[];
+/* lbl_803B9520: the error messages, one object */
+typedef struct Errors800B8218 { char nullPointer[0xD]; char fileRead[0xF]; char chunk[0xC]; char melt[0xA]; char createTexture[0x14]; char actionNumber[0x22]; } Errors800B8218;
+extern const Errors800B8218 lbl_803B9520;
 extern void *lbl_803EC4D8[];
 extern void *lbl_803EC4F8[];
 
@@ -177,7 +179,7 @@ fn_800B84BC(arg0);
 arg0->f38=arg2;
 arg0->f3C=arg3;
 if(arg2==0 || arg3==0) {
-fn_800179FC((s32)arg0,(void *)lbl_803B9520);
+fn_800179FC((s32)arg0,(void *)lbl_803B9520.nullPointer);
 arg0->f4|=0x40000000;
 return arg0;
 }
@@ -287,7 +289,7 @@ p=(Obj80439300 *)arg0->f34;
 flags=p->f4;
 if(flags&0x80000000) return;
 if((flags&0x40000000)||!(flags&0x20000000)){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520+0xd);goto error;
+fn_800179FC((s32)arg0,(char *)lbl_803B9520.fileRead);goto error;
 }
 arg0->f38= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(((void *)p->f48),0x48535052,p->f4C));
 p=(Obj80439300 *)arg0->f34;
@@ -298,7 +300,7 @@ stage2:
 arg0->f44=2;
 p=(Obj80439300 *)arg0->f38;
 if(!p||!(q=(V_fn_800B8598_q *)arg0->f3C)||((u32)p->f0)!=0x48535052||q->f0!=0x48544558){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520+0x1c);goto error;
+fn_800179FC((s32)arg0,(char *)lbl_803B9520.chunk);goto error;
 }
 if(!fn_800AC12C(p)) goto stage4;
 p=(Obj80439300 *)fn_8001787C(0x58);
@@ -310,7 +312,7 @@ p=(Obj80439300 *)arg0->f40;
 flags=p->f4;
 if(flags&0x80000000) return;
 if((flags&0x40000000)||!(flags&0x20000000)){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520+0x28);goto error;
+fn_800179FC((s32)arg0,(char *)lbl_803B9520.melt);goto error;
 }
 arg0->f38=fn_800AC05C(p);
 ++arg0->f44;
@@ -326,7 +328,7 @@ p=(Obj80439300 *)arg0->f4C;
 flags=p->f4;
 if(flags&0x80000000) return;
 if((flags&0x40000000)||!(flags&0x20000000)){
-fn_800179FC((s32)arg0,(char *)lbl_803B9520+0x32);goto error;
+fn_800179FC((s32)arg0,(char *)lbl_803B9520.createTexture);goto error;
 }
 p=(Obj80439300 *)fn_8000D760(0x80);
 if(p) {
@@ -463,7 +465,7 @@ s32 fn_800B8A9C(Obj803EC4D8 *arg0, s32 arg1) {
         return 0;
     }
     if (arg1 < 0 || arg1 >= fn_8036FD00(p->f48)) {
-        fn_8000ED4C((char *)lbl_803B9520 + 0x46);
+        fn_8000ED4C((char *)lbl_803B9520.actionNumber);
         return 0;
     }
     arg0->f114 = arg1;
@@ -656,6 +658,6 @@ void *lbl_803EC4F8[14] = {
 extern const f32 lbl_803B9510[4] = {
     1.0f, 1.0f, 1.0f, 1.0f
 };
-extern const char lbl_803B9520[104] = "Null Pointer\0" "Fail File Read\0" "Chunk Error\0" "Fail Melt\0" "Fail Create Texture\0[ERR] SPRITE-Action Number";
+extern const Errors800B8218 lbl_803B9520 = { "Null Pointer", "Fail File Read", "Chunk Error", "Fail Melt", "Fail Create Texture", "[ERR] SPRITE-Action Number" };
 
 } /* extern "C" */

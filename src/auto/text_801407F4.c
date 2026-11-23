@@ -1,5 +1,6 @@
 /* Functions from 0x801407F4 to 0x80140A2C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -29,7 +30,7 @@ s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 void fn_80140850(void *arg0, s32 arg1);
 s32 fn_8014092C(void);
-M2C_UNK fn_80140934(void *arg0, s32 arg1);
+M2C_UNK fn_80140934(Obj80406E20 *arg0, s32 arg1);
 void fn_801409AC(s32 arg0, s32 arg1);
 void fn_801409B4(s32 arg0);
 M2C_UNK fn_801A47CC(s32);
@@ -101,7 +102,7 @@ void *fn_801407F4(T_fn_801407F4_arg0 *arg0) {
     
     fn_801A3E10();
     arg0->f10 = ((u8 *)lbl_80400FC0);
-    arg0->f34 = ((u8 *)lbl_80400FC0) + 0x38;
+    arg0->f34 = &lbl_80400FC0[14];
     if (arg0->f94 == 0x4E3F) {
         arg0->fB0 |= 4;
     }
@@ -150,15 +151,15 @@ s32 fn_8014092C(void) {
     return 0;
 }
 
-M2C_UNK fn_80140934(void *arg0, s32 arg1) {
+M2C_UNK fn_80140934(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -168,8 +169,8 @@ M2C_UNK fn_80140934(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 void fn_801409AC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80140934(void *, s32);
-    fn_80140934((void *)(arg0 - 0x34), arg1);
+    M2C_UNK fn_80140934(Obj80406E20 *, s32);
+    fn_80140934((Obj80406E20 *)(arg0 - 0x34), arg1);
 }
 
 void fn_801409B4(s32 arg0) {

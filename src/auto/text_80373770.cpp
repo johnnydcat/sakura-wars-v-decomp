@@ -6,6 +6,8 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
+/* lbl_803D9DF0: the error messages, one object */
+typedef struct TexErrors80373770 { char badFormat[0x14]; char bufferCreate[0x1E]; char bufferFull[0x15]; char memoryCreate[0x21]; } TexErrors80373770;
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80374E8C_arg0 {
     u8 p0[0x4];
@@ -20,6 +22,8 @@ typedef struct Vfn_80374E8C_arg0 {
     u32 f78;
     u8 p7C[0x18];
     s32 f94;
+    u8 p98[0x2C];
+    u8 fC4[0x18];
 } Vfn_80374E8C_arg0;
 typedef struct ChainObj {
     u8 p0[0x4];
@@ -47,10 +51,7 @@ typedef struct Vfn_8037486C_arg0 {
     u8 p60[0x4];
     void *f64;
 } Vfn_8037486C_arg0;
-typedef struct Vfn_803745D0_1 { u64 f0; } Vfn_803745D0_1;
 typedef struct Vfn_8037404C_temp_r4 { u8 p0[0x34]; void *f34; } Vfn_8037404C_temp_r4;
-typedef struct Vfn_80373D78_1 { s64 f0; } Vfn_80373D78_1;
-typedef struct Vfn_80373B24_0 { u8 p0[0x4]; s32 f4; } Vfn_80373B24_0;
 typedef struct Obj80439380 {
     s32 f0;
     u32 f4;
@@ -363,16 +364,16 @@ s32 fn_80373B24(Obj80439390 *arg0, s32 arg1) {
     M2C_UNK fn_80374E8C(Vfn_80374E8C_arg0 *, s32);
     M2C_UNK fn_8039FF94(void *, s32);
     s32 i;
-    s32 *p;
+    Vfn_80374E8C_arg0 **p;
 
     if (arg0->f40 == 0) {
         fn_8036A57C(3, 0x30);
         return 0;
     }
-    p = (s32 *)arg0->f44;
+    p = (Vfn_80374E8C_arg0 **)arg0->f44;
     for (i = 0; i < arg0->f3C; i++, p++) {
-        if (!(((Vfn_80373B24_0 *)(*p))->f4 & 0x20000000)) {
-            fn_80374E8C((Vfn_80374E8C_arg0 *)(*p), arg1);
+        if (!((*p)->f4 & 0x20000000)) {
+            fn_80374E8C(*p, arg1);
         }
     }
     fn_8039FF94((void *)arg0->f40, arg0->f3C);
@@ -489,13 +490,13 @@ void *fn_80373D78(Obj80439390 *arg0, void *arg1,T_fn_80373D78_src *arg2) {
     arg0->fDE = arg2->fDE;
     arg0->fE0 = arg2->fE0;
     arg0->fE4 = 1;
-    id = ((Vfn_80373D78_1 *)(&lbl_80570A20))->f0++;
+    id = lbl_80570A20++;
     arg0->f54 = (s32)id;
     arg0->f50 = (s32)(id >> 32);
     if (arg2->f64 != 0) {
         obj = fn_8000D760(0x40);
         if ((s32)obj != 0) {
-            obj = fn_8036C9D0(obj, ((void *)((T_fn_80373D78_src *)((void *)arg2))->f64));
+            obj = fn_8036C9D0(obj, ((void *)arg2->f64));
         }
         self->f64 = obj;
         if ((s32)obj == 0) {
@@ -820,7 +821,7 @@ fn_8037EDD0(p,(void*)arg2,size);
 }
 arg0->fE4=0;
 fn_803733D0((s32)arg0,arg0->f48);
-id=((Vfn_803745D0_1 *)(&lbl_80570A20))->f0++;
+id=lbl_80570A20++;
 arg0->f54=(u32)id;arg0->f50=id>>32;
 if(arg3)arg0->f4|=0x2000;
 else arg0->f4&=~0x2000;
@@ -840,7 +841,7 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  s32 fn_80398380(void*);s32 fn_8039838C(void*);
  M2C_UNK fn_8037EDD0(void*,void*,s32);
  extern void * lbl_80439390[];
- extern const char lbl_803D9DF0[];
+ extern const TexErrors80373770 lbl_803D9DF0;
  extern Counter80570A20 lbl_80570A20;
  s32 d,c,b,a;
  s32 count,headerSize;
@@ -881,13 +882,13 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  fn_80398434(&arg0->f68);
  }else if(type==0xF3000000){
  if(!fn_80373BCC(arg4,&a,&c,&b,&d)){
- fn_80379EB8((u8 *)lbl_803D9DF0);arg0->f4|=0x40000000;return arg0;
+ fn_80379EB8((u8 *)lbl_803D9DF0.badFormat);arg0->f4|=0x40000000;return arg0;
  }
  id=lbl_80570A20++;
  arg0->f54=(s32)id;arg0->f50=(s32)(id>>32);
  arg0->fDC=d;arg0->fDE=c;arg0->fE0=b;
  if(!fn_803985B8(&arg0->f68,a,arg2,arg3,0)){
- fn_80379EB8((u8 *)lbl_803D9DF0+0x14);arg0->f4|=0x40000000;return arg0;
+ fn_80379EB8((u8 *)lbl_803D9DF0.bufferCreate);arg0->f4|=0x40000000;return arg0;
  }
  if(arg0->f74){
  p=(T_fn_803745D0_p *)(((void*(*)(void*,s32))fn_80373AEC)((void *)arg0->f3C,arg0->f74));
@@ -895,7 +896,7 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  }
  }else{
  if(!fn_80373BCC(arg4,&a,&c,&b,&d)){
- fn_80379EB8((u8 *)lbl_803D9DF0);arg0->f4|=0x40000000;return arg0;
+ fn_80379EB8((u8 *)lbl_803D9DF0.badFormat);arg0->f4|=0x40000000;return arg0;
  }
  headerSize=(d*b)/8;dataSize=(u32)(arg3*(arg2*c))>>3;
  total=headerSize+dataSize;size=20;if(type!=0xF4000000)size=total;
@@ -912,7 +913,7 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  ((Obj80439390 *)((u8*)arg0+offset))->f48=0;
  }
  }
- fn_80379EB8((u8 *)lbl_803D9DF0+0x32);arg0->f4|=0x40000000;return arg0;
+ fn_80379EB8((u8 *)lbl_803D9DF0.bufferFull);arg0->f4|=0x40000000;return arg0;
  }
  if(type==0xF4000000)p->f10=0;
  }
@@ -920,7 +921,7 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  arg0->f54=(s32)id;arg0->f50=(s32)(id>>32);
  arg0->fDC=d;arg0->fDE=c;arg0->fE0=b;
  if(!fn_803984B8(&arg0->f68,a,arg2,arg3,0,arg5)){
- fn_80379EB8((u8 *)lbl_803D9DF0+0x47);arg0->f4|=0x40000000;return arg0;
+ fn_80379EB8((u8 *)lbl_803D9DF0.memoryCreate);arg0->f4|=0x40000000;return arg0;
  }
  }
  if(fn_80398380(&arg0->f68))arg0->f4|=0x800;
@@ -963,7 +964,7 @@ void *fn_80374CF4(Obj80439390 *arg0, s32 arg1) {
             fn_80398398(&arg0->f68);
         }
         if ((s32)arg0->f4 & 0x400) {
-            fn_803983A0((u8 *)arg0 + 0xC4);
+            fn_803983A0(arg0->fC4);
         }
         fn_80373FB8(obj);
         fn_80371920(arg0);
@@ -1007,7 +1008,7 @@ M2C_UNK fn_80374E8C(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
 
     if ((arg0->f40 & 0xFF000000) == 0xF3000000) {
         if (arg0->f4 & 0x400) {
-            fn_8039840C(arg0->f14, arg0->f68, (u8 *)arg0 + 0xC4);
+            fn_8039840C(arg0->f14, arg0->f68, arg0->fC4);
         } else {
             fn_8039840C(arg0->f14, arg0->f68, NULL);
         }
@@ -1016,7 +1017,7 @@ M2C_UNK fn_80374E8C(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
         fn_8039840C(arg0->f14, arg0->f68,
                     (u8 *)temp->f3C + 0x3C);
     } else if (arg0->f4 & 0x400) {
-        fn_8039840C(arg0->f14, arg0->f68, (u8 *)arg0 + 0xC4);
+        fn_8039840C(arg0->f14, arg0->f68, arg0->fC4);
     } else if ((arg0->f40 & 0xFF000000) == 0xF4000000) {
         arg0->f94 = fn_80374378((Obj80439390 *)arg0);
         fn_8039840C(arg0->f14, arg0->f68, NULL);
@@ -1027,38 +1028,40 @@ M2C_UNK fn_80374E8C(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
     return 1;
 }
 
-s32 fn_80374F9C(const s32 *arg0) {
+s32 fn_80374F9C(const Obj80439390 *arg0) {
     M2C_UNK fn_8036A57C(M2C_UNK, M2C_UNK);
 
-    if (arg0[0x40 / 4] == 0) {
+    if (arg0->f40 == 0) {
         fn_8036A57C(2, 0x23);
     }
-    return arg0[0x40 / 4];
+    return arg0->f40;
 }
 
-s32 fn_80374FE0(void *arg0) {
+s32 fn_80374FE0(Obj80439390 *arg0) {
     s32 fn_803983A8(void *);
     s32 fn_803983B0(void *);
 
-    return fn_803983B0((u8 *)arg0 + 0x68) + fn_803983A8((u8 *)arg0 + 0xC4);
+    return fn_803983B0(&arg0->f68) + fn_803983A8(arg0->fC4);
 }
 
-void *fn_80375028(s32 *arg0) {
+/* fn_80375028's argument: the texture object and its load parameter */
+typedef struct S80375028_arg { Obj80439390 *f0; s32 f4; } S80375028_arg;
+void *fn_80375028(S80375028_arg *arg0) {
     s32 fn_8039828C(void *, void *, s32);
     s32 fn_80398380(void *);
     s32 fn_8039838C(void *);
     M2C_UNK fn_8036A57C(M2C_UNK, M2C_UNK);
-    u8 *obj = (u8 *)arg0[0];
+    Obj80439390 *obj = arg0->f0;
 
-    if (fn_8039828C(obj + 0x68, obj + 0xC4, arg0[1]) == 0) {
+    if (fn_8039828C(&obj->f68, obj->fC4, arg0->f4) == 0) {
         fn_8036A57C(3, 0x1B);
         return NULL;
     }
-    if (fn_80398380(obj + 0x68) != 0) {
-        ((S80375028_obj *)obj)->f4 |= 0x800;
+    if (fn_80398380(&obj->f68) != 0) {
+        obj->f4 |= 0x800;
     }
-    if (fn_8039838C(obj + 0xC4) != 0) {
-        ((S80375028_obj *)obj)->f4 |= 0x400;
+    if (fn_8039838C(obj->fC4) != 0) {
+        obj->f4 |= 0x400;
     }
     return obj;
 }
@@ -1080,6 +1083,6 @@ void *lbl_80439390[4] = {
     0, 0, &fn_80374CF4, 0
 };
 
-extern const char lbl_803D9DF0[0x68] = "Bad texture format.\0Buffer texture cannot create.\0Texture buffer full.\0Memory texture cannot create.";
+extern const TexErrors80373770 lbl_803D9DF0 = { "Bad texture format.", "Buffer texture cannot create.", "Texture buffer full.", "Memory texture cannot create." };
 
 } /* extern "C" */

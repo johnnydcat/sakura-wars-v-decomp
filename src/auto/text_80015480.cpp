@@ -5,6 +5,7 @@
 #include "cls/Obj80439668.h"
 
 extern "C" {
+typedef struct Str803B7268 { char s0[0x15]; char s15[0x1A]; char s2F[0x20]; char s4F[0x1B]; char s6A[0x1C]; char s86[0x2]; } Str803B7268; /* lbl_803B7268: string pool, one object */
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
@@ -73,7 +74,7 @@ extern s32 lbl_8056FDA0;
 
 extern const s32 lbl_803B7130[6];
 
-extern const char lbl_803B7268[];
+extern const Str803B7268 lbl_803B7268;
 typedef struct Entry80015574 { const char *name; void *(*create)(void *); } Entry80015574;
 
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
@@ -245,16 +246,16 @@ void *fn_803ABBE4(void *, u32, void *);
  case 0: fn_8001741C(); arg0->f50=1;
  case 1:
  if(arg0->f40[index].name)
- fn_8000ECA8(lbl_803B7268,arg0->f40[index].name);
- else fn_8000ECA8(lbl_803B7268+0x15);
+ fn_8000ECA8(lbl_803B7268.s0,arg0->f40[index].name);
+ else fn_8000ECA8(lbl_803B7268.s15);
  if(arg0->f40[index].create) {
  ((void **)arg0->f48)[index]=arg0->f40[index].create(arg0->f3C);
  ((u32 *)arg0->f4C)[index]=((T_80015480_0 *)((void **)arg0->f48)[index])->f14;
- } else { fn_8000ECA8(lbl_803B7268+0x2F); arg0->f50=3; break; }
+ } else { fn_8000ECA8(lbl_803B7268.s2F); arg0->f50=3; break; }
  arg0->f50=2;
  case 2:
  if(((T_80015480_0 *)((void **)arg0->f48)[index])->f4&0x20000000) {
- fn_8000ECA8(lbl_803B7268+0x4F); arg0->f50=3;
+ fn_8000ECA8(lbl_803B7268.s4F); arg0->f50=3;
  } break;
  case 3:
  if((arg0->f5C=index+1)>=((u32)arg0->f44)) {
@@ -268,12 +269,12 @@ void *fn_803ABBE4(void *, u32, void *);
  case 6:
  ((VTask**)arg0->f48)[arg0->f64]->v11();
  if(arg0->f40[arg0->f64].name)
- fn_8000ECA8(lbl_803B7268,arg0->f40[arg0->f64].name);
- else fn_8000ECA8(lbl_803B7268+0x15);
+ fn_8000ECA8(lbl_803B7268.s0,arg0->f40[arg0->f64].name);
+ else fn_8000ECA8(lbl_803B7268.s15);
  arg0->f50=7;
  case 7:
  if(fn_803ABBE4(arg0->f3C,((u32 *)arg0->f4C)[arg0->f64],arg0->f3C)) break;
- fn_8000ECA8(lbl_803B7268+0x6A);
+ fn_8000ECA8(lbl_803B7268.s6A);
  if(--arg0->f64>=0) {arg0->f50=6; break;}
  if(arg0->f48) fn_80010E90(arg0->f48,0);
  arg0->f48=0;
@@ -394,11 +395,6 @@ extern s32 lbl_8056EC64;
 extern const u8 lbl_803B70A0[144];
 extern const s32 lbl_803B7130[6];
 extern const Unk80015350Entry lbl_803B7148[12];
-extern const char lbl_803B7268[136] = 
-    "[Gnk]Permanence : %s\0"
-    "[Gnk]Permanence : unknown\0"
-    "[Gnk]No startup function, skip.\0"
-    "[Gnk]Permanence...Started.\0"
-    "[Gnk]Permanence...Finished.\0\0";
+extern const Str803B7268 lbl_803B7268 = { "[Gnk]Permanence : %s", "[Gnk]Permanence : unknown", "[Gnk]No startup function, skip.", "[Gnk]Permanence...Started.", "[Gnk]Permanence...Finished.", "" };
 
 } /* extern "C" */

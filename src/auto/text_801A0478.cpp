@@ -8,6 +8,7 @@ typedef const void *Arg801A1444;
 
 #include "ActorSpawnVt.h"
 #include "cls/Obj803DFE00.h"
+typedef struct Str803C2BB0 { char s0[0x26]; char s26[0x13]; char s39[0x22]; char s5B[0xD]; char s68[0x1D]; char s85[0x23]; char sA8[0x19]; char sC1[0x2D]; char sEE[0x22]; } Str803C2BB0; /* lbl_803C2BB0: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_801A18C8_1_0 { u8 p0[0x48]; void*f48; } Vfn_801A18C8_1_0;
@@ -262,7 +263,7 @@ void __construct_array(void*,void (*)(void*),void *(*)(void*,s32),s32,s32);
 void memset(void*,s32,u32);
 
 extern s32 lbl_8056F520;
-extern const char lbl_803C2BB0[];
+extern const Str803C2BB0 lbl_803C2BB0;
 s32 i;
 fn_800177E8(arg0,(s32)arg1);
 fn_8019A248((s32)arg0+0x34,(s32)arg2);
@@ -318,7 +319,7 @@ if(arg4) arg0->f4|=1;
 memset(arg0->f114,0,8);
 arg0->f11C=-1;
 arg0->f4&=~0x20000000;
-fn_8000ECA8(lbl_803C2BB0,arg0->f4C);
+fn_8000ECA8(lbl_803C2BB0.s0,arg0->f4C);
 return arg0;
 }
 #pragma global_optimizer reset
@@ -351,9 +352,9 @@ void *fn_801A0684(void *arg0, s32 arg1) {
 void fn_801A06E0(S_Actor_MarkStarted_801A0478 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_801A0730(S_Actor_MarkStarted_801A0478 *);
-    extern const char lbl_803C2BB0[];
+    extern const Str803C2BB0 lbl_803C2BB0;
 
-    fn_8000ECA8(lbl_803C2BB0 + 0x26, lbl_803C2BB0);
+    fn_8000ECA8(lbl_803C2BB0.s26, lbl_803C2BB0.s0);
     fn_801A0730(arg0);
     arg0->f18 = arg0->f18 | 0x80000000;
 }
@@ -361,13 +362,13 @@ void fn_801A06E0(S_Actor_MarkStarted_801A0478 *arg0) {
 M2C_UNK fn_800121FC(void *);
 void fn_801A0EB0(S_Actor_MarkStarted_801A0478 *);
 void memset(void *, s32, u32);
-extern const char lbl_803C2BB0[];
+extern const Str803C2BB0 lbl_803C2BB0;
 M2C_UNK fn_801A0730(S_Actor_MarkStarted_801A0478 *arg0) {
     u8 *p;
     s32 i;
     u32 flags;
     Obj803DFE00V *obj;
-    fn_8000ECA8(lbl_803C2BB0 + 0x39, arg0->f4C);
+    fn_8000ECA8(lbl_803C2BB0.s39, arg0->f4C);
     obj = (Obj803DFE00V *)arg0->f50;
     if (obj != NULL) {
         obj->m800074F8();
@@ -519,7 +520,7 @@ s32 fn_801A0B1C(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
         s32 v118;
         s32 v11c;
     };
-    extern const char lbl_803C2BB0[];
+    extern const Str803C2BB0 lbl_803C2BB0;
     struct Self *self = (Self *)arg0;
     Obj80406E20V *obj;
 
@@ -536,7 +537,7 @@ s32 fn_801A0B1C(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     self->v11c = fn_800121E8();
     obj = (Obj80406E20V *)fn_8001787C(0x68);
     if (obj != 0) {
-        obj = (Obj80406E20V *)fn_8000D224((s32) obj, (s32) arg0, lbl_803C2BB0 + 0x5B, arg1);
+        obj = (Obj80406E20V *)fn_8000D224((s32) obj, (s32) arg0, lbl_803C2BB0.s5B, arg1);
     }
     self->child = obj;
     self->v114 = arg1;
@@ -846,7 +847,7 @@ void *fn_801A150C(Obj80406210 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
     
     extern const Tbl3 lbl_803C2BA0;
-    extern const char lbl_803C2BB0[];
+    extern const Str803C2BB0 lbl_803C2BB0;
     Tbl3 tbl;
     s32 *p;
     s32 off;
@@ -877,21 +878,21 @@ void *fn_801A150C(Obj80406210 *arg0, s32 arg1, s32 arg2) {
             goto fail;
         }
     }
-    fn_8000ECA8(lbl_803C2BB0 + 0x68);
+    fn_8000ECA8(lbl_803C2BB0.s68);
     return arg0;
 fail:
-    fn_8000ED4C((char *) lbl_803C2BB0 + 0x85);
+    fn_8000ED4C((char *) lbl_803C2BB0.s85);
     arg0->f4 |= 0x40000000;
     return arg0;
 }
 #pragma global_optimizer reset
 
 void fn_801A164C(Obj80406210 *arg0) {
-    extern const char lbl_803C2BB0[];
+    extern const Str803C2BB0 lbl_803C2BB0;
     Obj80406E20V **slot;
     s32 i;
 
-    fn_8000ECA8(lbl_803C2BB0 + 0xA8);
+    fn_8000ECA8(lbl_803C2BB0.sA8);
     if (arg0->f54 != -1) {
         fn_800121F0(arg0->f54);
     }
@@ -921,7 +922,7 @@ s32 fn_801A1760(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_801A0C08(S_Actor_MarkStarted_801A0478 *arg0);
-    extern const char lbl_803C2BB0[];
+    extern const Str803C2BB0 lbl_803C2BB0;
 
     switch (arg1) {
     case 0:
@@ -936,11 +937,11 @@ s32 fn_801A1760(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
             goto done;
         }
     fail:
-        fn_8000ECA8(lbl_803C2BB0 + 0xC1, arg1);
+        fn_8000ECA8(lbl_803C2BB0.sC1, arg1);
         return 1;
     }
 done:
-    fn_8000ED4C((char *) lbl_803C2BB0 + 0xEE);
+    fn_8000ED4C((char *) lbl_803C2BB0.sEE);
     arg0->f4 |= 0x40000000;
     return 0;
 }
@@ -1022,16 +1023,7 @@ void fn_801A1A10(s32 arg0, s32 arg1) {
 M2C_UNK fn_8000ED4C(char *, ...);
 
 extern const Tbl3 lbl_803C2BA0 = { { 1, 1, 1 } };
-extern const char lbl_803C2BB0[272] = 
-    "[SLG][Sound] Initialized(m_uType=%d).\0"
-    "[SLG][Sound] Kill.\0"
-    "[SLG][Sound] Release(m_uType=%d).\0"
-    "def+SOUND/SE\0"
-    "[SLG][SoundMan] Initialized.\0"
-    "[SLG][SoundMan] Initialized Error.\0"
-    "[SLG][SoundMan] Release.\0"
-    "[SLG][Sound] _canTransfer() success(nSe=%d).\0"
-    "[SLG][Sound] _canTransfer() fail.";
+extern const Str803C2BB0 lbl_803C2BB0 = { "[SLG][Sound] Initialized(m_uType=%d).", "[SLG][Sound] Kill.", "[SLG][Sound] Release(m_uType=%d).", "def+SOUND/SE", "[SLG][SoundMan] Initialized.", "[SLG][SoundMan] Initialized Error.", "[SLG][SoundMan] Release.", "[SLG][Sound] _canTransfer() success(nSe=%d).", "[SLG][Sound] _canTransfer() fail." };
 
 s32 lbl_8056F520 = 1;
 

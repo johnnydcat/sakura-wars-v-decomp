@@ -440,7 +440,7 @@ s32 direction,threshold,id;
 u32 index;
 fn_801963BC();
 arg0->f10=((u8 *)lbl_803FF900);
-arg0->f34=((u8 *)lbl_803FF900)+0x38;
+arg0->f34=&lbl_803FF900[14];
 arg0->f70=0;
 arg0->f74=0;
 arg0->f78=0;
@@ -608,7 +608,7 @@ void *fn_80134B8C(T_fn_80134B8C_arg0 *arg0, void *unused1, s32 unused2, s32 unus
 
     fn_8018C9F0();
     arg0->f10 = ((u8 *)lbl_803FF8A0);
-    arg0->f34 = ((u8 *)lbl_803FF8A0) + 0x38;
+    arg0->f34 = &lbl_803FF8A0[14];
     arg0->f48 = arg0->f48 | 0x20;
     return arg0;
 }

@@ -26,9 +26,11 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC_2 T_lbl_8056FFBC_2;
+/* what lbl_8056FFBC->f50 points to: 0x10-byte per-unit records at 0x220 */
+typedef struct T_lbl_8056FFBC_2_f50 { u8 p0[0x220]; struct { s16 f0; u8 p2[0xE]; } f220[1]; } T_lbl_8056FFBC_2_f50;
 #define T_lbl_8056FFBC_2_MEMBERS \
     u8 p0[0x50]; \
-    u8 *f50;
+    T_lbl_8056FFBC_2_f50 *f50;
 struct T_lbl_8056FFBC_2 { T_lbl_8056FFBC_2_MEMBERS };
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
@@ -89,10 +91,6 @@ M2C_UNK fn_801A64EC(Arg801A64EC, s32);
 
 s32 fn_801C11E8(void *);
 void fn_801B6AC4(void *);
-typedef struct V_fn_80199F04_lbl_8056FFBC__f50_index_16 {
-    u8 p0[0x220];
-    s16 f220;
-} V_fn_80199F04_lbl_8056FFBC__f50_index_16;
 void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     
     extern T_lbl_8056FF88 *lbl_8056FF88;
@@ -127,7 +125,7 @@ void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     p->fA0 += value;
     index = fn_801C0B18(arg0->f4C);
     fn_801BFED8(arg0->f4C,
-                ((V_fn_80199F04_lbl_8056FFBC__f50_index_16 *)(lbl_8056FFBC->f50 + index * 16))->f220);
+                lbl_8056FFBC->f50->f220[index].f0);
     p = (Obj80406E20 *)arg0->f4C;
     p->fA4 |= 2;
     if (!(arg0->f48 & 0x11)) {

@@ -18,6 +18,9 @@ typedef struct S80383FE0_mesh { S80383FE0_mesh_MEMBERS } S80383FE0_mesh;
     u16 *f4; \
     struct S80383FE0_mesh *f8;
 typedef struct S80383FE0_p1 { S80383FE0_p1_MEMBERS } S80383FE0_p1;
+typedef struct { u8 pad[0xC]; } TagSub;
+typedef struct { s32 f0; u32 key; u32 count; TagSub *subs; } TagItem;
+typedef struct { u32 count; TagItem *items; } TagTable;
 /* S80384504_node: pointer type inferred from use (tinf): fn_80384504:node */
 typedef struct S80384504_node {
     u8 p0[0x4];
@@ -25,7 +28,7 @@ typedef struct S80384504_node {
     u8 p8[0x10];
     s32 f18;
     u8 p1C[0x4];
-    u8 f20[0x20];
+    TagTable f20[4];
     s32 f40;
     s32 *f44;
     u8 p48[0xC];
@@ -88,7 +91,8 @@ struct T_fn_803846C0_q { T_fn_803846C0_q_MEMBERS };
     s32 f8;
 struct T_fn_803861A4_temp_r31 { T_fn_803861A4_temp_r31_MEMBERS };
 
-extern u8 lbl_8056CF70[1536];
+typedef union Mtx48W { struct { u32 w; } w0; u32 w[12]; } Mtx48W; /* a 3x4 matrix as words (the first copied as a one-word struct) */
+extern Mtx48W lbl_8056CF70[32];
 
 extern const f32 lbl_80575870;
 void fn_8038B6A8(void *, void *, void *);
@@ -104,9 +108,6 @@ typedef struct HitRecord60 HitRecord60;
 class HitTest { public: virtual s32 test(void *); };
 #pragma cplusplus reset
 
-typedef struct { u8 pad[0xC]; } TagSub;
-typedef struct { s32 f0; u32 key; u32 count; TagSub *subs; } TagItem;
-typedef struct { u32 count; TagItem *items; } TagTable;
 
 typedef struct ChainOwner {
     u8 pad0[0x1C];
@@ -172,7 +173,7 @@ typedef struct { u32 w; } W4;
 #pragma cplusplus reset
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_propagation off
-extern "C" s32 fn_80383FE0(S80383FE0 *arg0, S80383FE0_p1 *arg1, void *arg2) {
+extern "C" s32 fn_80383FE0(S80383FE0 *arg0, S80383FE0_p1 *arg1, Mtx48W *arg2) {
     HitTest *arg0_s = (HitTest *)arg0;
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
@@ -193,7 +194,7 @@ if(!mesh) return 0;
 nearest=lbl_80575870;
 
 for(u32 j=0;j<(u32)arg1->f0;j++){
-u16 *pair=arg1->f4+j*2;u16 sv;dstIndex=pair[1];u32 d=(u16)__lhbrx(&dstIndex,0);sv=arg1->f4[j*2];srcIndex=sv;u32 s=(u16)__lhbrx(&srcIndex,0);*(W4*)(lbl_8056CF70+d*48)=*(W4*)((u8*)arg2+s*48);((u32*)(lbl_8056CF70+d*48))[1]=((u32*)((u8*)arg2+s*48))[1];((u32*)(lbl_8056CF70+d*48))[2]=((u32*)((u8*)arg2+s*48))[2];((u32*)(lbl_8056CF70+d*48))[3]=((u32*)((u8*)arg2+s*48))[3];((u32*)(lbl_8056CF70+d*48))[4]=((u32*)((u8*)arg2+s*48))[4];((u32*)(lbl_8056CF70+d*48))[5]=((u32*)((u8*)arg2+s*48))[5];((u32*)(lbl_8056CF70+d*48))[6]=((u32*)((u8*)arg2+s*48))[6];((u32*)(lbl_8056CF70+d*48))[7]=((u32*)((u8*)arg2+s*48))[7];((u32*)(lbl_8056CF70+d*48))[8]=((u32*)((u8*)arg2+s*48))[8];((u32*)(lbl_8056CF70+d*48))[9]=((u32*)((u8*)arg2+s*48))[9];((u32*)(lbl_8056CF70+d*48))[10]=((u32*)((u8*)arg2+s*48))[10];((u32*)(lbl_8056CF70+d*48))[11]=((u32*)((u8*)arg2+s*48))[11];}
+u16 *pair=arg1->f4+j*2;u16 sv;dstIndex=pair[1];u32 d=(u16)__lhbrx(&dstIndex,0);sv=arg1->f4[j*2];srcIndex=sv;u32 s=(u16)__lhbrx(&srcIndex,0);lbl_8056CF70[d].w0=arg2[s].w0;lbl_8056CF70[d].w[1]=arg2[s].w[1];lbl_8056CF70[d].w[2]=arg2[s].w[2];lbl_8056CF70[d].w[3]=arg2[s].w[3];lbl_8056CF70[d].w[4]=arg2[s].w[4];lbl_8056CF70[d].w[5]=arg2[s].w[5];lbl_8056CF70[d].w[6]=arg2[s].w[6];lbl_8056CF70[d].w[7]=arg2[s].w[7];lbl_8056CF70[d].w[8]=arg2[s].w[8];lbl_8056CF70[d].w[9]=arg2[s].w[9];lbl_8056CF70[d].w[10]=arg2[s].w[10];lbl_8056CF70[d].w[11]=arg2[s].w[11];}
 if(mesh->f1C){
 vertices=(CollVec4*)fn_80388CAC(0);
 fn_8038B6A8(vertices,mesh,lbl_8056CF70);
@@ -277,7 +278,7 @@ return result;
 #pragma pop
 
 s32 fn_80384414(S80383FE0 *arg0, TagTable *arg1, s32 arg2) {
-    s32 fn_80383FE0(S80383FE0 *, S80383FE0_p1 *, void *);
+    s32 fn_80383FE0(S80383FE0 *, S80383FE0_p1 *, Mtx48W *);
     u32 mask;
     u32 match;
     TagItem *item;
@@ -300,7 +301,7 @@ s32 fn_80384414(S80383FE0 *arg0, TagTable *arg1, s32 arg2) {
         if (match == (key & mask)) {
             arg0->f70 = key;
             for (j = 0; j < item->count; j++) {
-                if (fn_80383FE0(arg0, (S80383FE0_p1 *)(&item->subs[j]), (void *)arg2) != 0) {
+                if (fn_80383FE0(arg0, (S80383FE0_p1 *)(&item->subs[j]), (Mtx48W *)arg2) != 0) {
                     if (fn_80383F80() != 0) {
                         return 1;
                     }
@@ -339,9 +340,9 @@ void fn_80384504(S80383FE0 *arg0,const S80384504_p1 *arg1, s32 arg2, s32 arg3, s
  arg0->f6C=value;
  filter=(unsigned long *)arg0->f74;
  if(filter[1]==(value&filter[0])) {
- if(!(node->f4&0x800000)) result=fn_80384414((void*)arg0,(TagTable*)node->f20,arg2);
- if(!(node->f4&0x400000)) result=fn_80384414((void*)arg0,(TagTable*)((u8 *)node + 0x28),arg2);
- if(!(node->f4&0x200000)) result=fn_80384414((void*)arg0,(TagTable*)((u8 *)node + 0x30),arg2);
+ if(!(node->f4&0x800000)) result=fn_80384414((void*)arg0,&node->f20[0],arg2);
+ if(!(node->f4&0x400000)) result=fn_80384414((void*)arg0,&node->f20[1],arg2);
+ if(!(node->f4&0x200000)) result=fn_80384414((void*)arg0,&node->f20[2],arg2);
  if(result != 0) { if(fn_80383F80()!=0) return; }
  }
  }
@@ -691,4 +692,4 @@ const f32 lbl_80575878 = 0.0f;
 const f32 lbl_8057587C = 1.0f;
 
 #pragma force_active on
-u8 lbl_8056CF70[1536] = {0};  /* 0x8056CF70 */
+Mtx48W lbl_8056CF70[32] = {0};  /* 0x8056CF70 */

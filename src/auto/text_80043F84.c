@@ -81,7 +81,7 @@ struct T_80043F84_7 { T_80043F84_7_MEMBERS };
     f32 f10; \
     f32 f14; \
     u32 f18; \
-    u8 p1C[0x4]; \
+    u32 f1C; \
     u32 f20;
 struct T_80043F84_8 { T_80043F84_8_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
@@ -97,7 +97,7 @@ s32 fn_80381544(f32);
 
 extern s32 lbl_8056FDA0;
 
-typedef struct Unk80044218 { u32 flags; u8 p4[0x28]; void *data; s32 angles[4]; f32 current[4]; f32 start[4]; f32 end[4]; u32 index; struct V_fn_80044218_arg0_key *key; f32 duration; f32 elapsed; } Unk80044218;
+typedef struct Unk80044218 { u32 flags; u8 p4[0x28]; void *data; s32 angles[4]; f32 current[4]; f32 start[4]; f32 end[4]; u32 index; struct T_80043F84_8 *key; f32 duration; f32 elapsed; } Unk80044218;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -243,10 +243,6 @@ void fn_800440F4(Obj803E5F38 *arg0) {
     arg0->f0 |= 0x10000000;
 }
 
-typedef struct V_fn_80044218_arg0_key {
-    u8 p0[0x1C];
-    u32 f1C;
-} V_fn_80044218_arg0_key;
 void fn_80044218(Unk80044218 *arg0, f32 farg0) {
     Obj803E5F38 *vObj803E5F38;
 void fn_80044504(Obj803E5F38 *);
@@ -284,17 +280,17 @@ fn_80044504((Obj803E5F38 *)arg0);
 farg0=arg0->duration-arg0->elapsed;
 arg0->elapsed=1.0f;
 arg0->duration=farg0;
-rawf=(((Obj803E5F38 *)arg0)->f74)->f10;
+rawf=arg0->key->f10;
 v0=rawf; u0=__lwbrx(&v0,0);
 c=*(f32*)&u0;
 if(0.0f==c) {
 { xv2=arg0->end[0];yv2=arg0->end[1];zv2=arg0->end[2];wv2=arg0->end[3]; arg0->current[0]=xv2;arg0->current[1]=yv2;arg0->current[2]=zv2;arg0->current[3]=wv2; } goto integrate;
 }
-v3=(((Obj803E5F38 *)arg0)->f74)->f14; index=__lwbrx(&v3,0); u3=index; c=*(f32*)&u3;
-mode=(((Obj803E5F38 *)arg0)->f74)->f18;
+v3=arg0->key->f14; index=__lwbrx(&v3,0); u3=index; c=*(f32*)&u3;
+mode=arg0->key->f18;
 v2=rawf; index=__lwbrx(&v2,0); u2=index; b=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
-kind=(((Obj803E5F38 *)arg0)->f74)->fC;
+kind=arg0->key->fC;
 fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),*(f32*)&u1-farg0,b,c);
 fn_803A1308((u8*)&arg0->current,(u8*)&arg0->start,(u8*)&arg0->end);
 integrate:

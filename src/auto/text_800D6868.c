@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803ED438.h"
+typedef struct Str803BA128 { char s0[0x1D]; char s1D[0x1F]; char s3C[0x1C]; char s58[0x19]; char s71[0x29]; char s9A[0x1F]; char sB9[0x1F]; char sD8[0xF]; char sE7[0xF]; char sF6[0x12]; char s108[0x12]; char s11A[0x14]; char s12E[0x14]; char s142[0x15]; char s157[0x18]; char s16F[0x1E]; char s18D[0x21]; char s1AE[0x27]; char s1D5[0x18]; char s1ED[0x21]; char s20E[0x21]; char s22F[0x13]; char s242[0x13]; char s255[0x11]; char s266[0x13]; char s279[0x14]; char s28D[0x16]; char s2A3[0x13]; char s2B6[0x27]; char s2DD[0x18]; char s2F5[0x21]; char s316[0x19]; char s32F[0x16]; char s345[0x19]; char s35E[0x19]; char s377[0x21]; } Str803BA128; /* lbl_803BA128: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
 /* S800D74F0: first parameter of fn_800D74F0, fn_800D7588, fn_800D7A78, fn_800D7B60 */
 #define S800D74F0_MEMBERS \
@@ -18,7 +19,7 @@ typedef struct T_fn_800D6918_pad T_fn_800D6918_pad;
     s32 f40;
 struct T_fn_800D6918_pad { T_fn_800D6918_pad_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-extern const char lbl_803BA128[];
+extern const Str803BA128 lbl_803BA128;
 
 extern void *lbl_803ED348[];
 
@@ -148,7 +149,7 @@ extern const f32 lbl_8057208C;
     temp_r5 = arg0->f4C;
     switch (temp_r5) {
     case 0x0:
-        fn_8001788C((s32)arg0,(void*)(lbl_803BA128));
+        fn_8001788C((s32)arg0,(void*)(lbl_803BA128.s0));
         if ((s32) arg0->f74 != 0) {
             fn_800D6448();
         }
@@ -407,7 +408,7 @@ extern const f32 lbl_8057208C;
         return;
     case 0x8FD:
         if (!(arg0->f70->f4 & 0x80000000)) {
-            fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0x1D));
+            fn_8001788C((s32)arg0,(void*)(lbl_803BA128.s1D));
             arg0->f4 = (s32) (arg0->f4 & 0x3FFFFFFF);
             arg0->f4C = (s32) (arg0->f4C + 1);
             return;
@@ -419,7 +420,7 @@ extern const f32 lbl_8057208C;
         return;
     case 0x961:
         if (!(arg0->f70->f4 & 0x80000000)) {
-            fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0x3C));
+            fn_8001788C((s32)arg0,(void*)(lbl_803BA128.s3C));
             arg0->f4 = (s32) ((arg0->f4 | 0x40000000) & 0x7FFFFFFF);
             arg0->f4C = (s32) (arg0->f4C + 1);
             return;
@@ -445,7 +446,7 @@ extern const f32 lbl_8057208C;
         break;
     case 0xBBA:
         if (!(arg0->f70->f4 & 0x80000000)) {
-            fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0x58));
+            fn_8001788C((s32)arg0,(void*)(lbl_803BA128.s58));
             arg0->f4C = 0x7D0;
             return;
         }
@@ -453,7 +454,7 @@ extern const f32 lbl_8057208C;
     case 0xBBB:
         if (!(arg0->f70->f4 & 0x80000000)) {
             lbl_8056FCE4 = 1;
-            fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0x71));
+            fn_8001788C((s32)arg0,(void*)(lbl_803BA128.s71));
             arg0->f4C = (s32) (arg0->f4C + 1);
             return;
         }
@@ -464,7 +465,7 @@ extern const f32 lbl_8057208C;
         return;
     case 0xC1D:
         if (!(arg0->f70->f4 & 0x80000000)) {
-            fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0x9A));
+            fn_8001788C((s32)arg0,(void*)(lbl_803BA128.s9A));
             arg0->f4C = 0x834;
             return;
         }
@@ -478,7 +479,7 @@ extern const f32 lbl_8057208C;
         break;
     case 0xC81:
         if (!(arg0->f70->f4 & 0x80000000)) {
-            fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0xB9));
+            fn_8001788C((s32)arg0,(void*)(lbl_803BA128.sB9));
             {s32 i; arg0->f4C++; for(i=0;i<4;i++){void *pad=GetPadD6918(i); ((T_fn_800D6918_pad *)pad)->f40=0;}}
             lbl_8056FCE8 = 1;
             fn_80019518();
@@ -494,10 +495,10 @@ M2C_UNK fn_800D80E4(void *, s32);
 
 if(arg0->f6C==0 && fn_8000C10C()==0) {
 if(fn_8000C21C()!=0) {
-fn_8001788C((s32)arg0,(void *)(lbl_803BA128+0x11A));
+fn_8001788C((s32)arg0,(void *)(lbl_803BA128.s11A));
 fn_800D80E4(arg0,9);
 } else {
-fn_8001788C((s32)arg0,(void *)(lbl_803BA128+0x12E));
+fn_8001788C((s32)arg0,(void *)(lbl_803BA128.s12E));
 fn_800D80E4(arg0,10);
 }
 }
@@ -542,7 +543,7 @@ void fn_800D7588(S800D74F0 *arg0) {
             break;
         }
         if (fn_800D62E8() == 0) {
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x142));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s142));
             fn_800D80E4(arg0, 0xB);
             break;
         }
@@ -552,10 +553,10 @@ void fn_800D7588(S800D74F0 *arg0) {
         switch (fn_8000C3EC()) {
         case 8:
         case 9:
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x157));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s157));
             fn_800D80E4(arg0, 0);
         case 6:
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x16F));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s16F));
             fn_800D80E4(arg0, 0);
             break;
         case 0:
@@ -563,7 +564,7 @@ void fn_800D7588(S800D74F0 *arg0) {
             arg0->f6C = 0x12C;
             break;
         default:
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x18D), fn_8000C3EC());
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s18D), fn_8000C3EC());
             arg0->f64 = 1;
             fn_800D80E4(arg0, 0);
             break;
@@ -588,7 +589,7 @@ void fn_800D7588(S800D74F0 *arg0) {
             arg0->f6C = 0x190;
             break;
         case 2:
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x16F));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s16F));
             fn_800D80E4(arg0, 0xD);
             break;
         }
@@ -624,16 +625,16 @@ void fn_800D7588(S800D74F0 *arg0) {
         }
         switch (fn_8000C3EC()) {
         case 0:
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x1AE));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s1AE));
             break;
         case 6:
         case 8:
         case 9:
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x1D5));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s1D5));
             fn_800D80E4(arg0, 0);
             break;
         default:
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x1ED), fn_8000C3EC());
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s1ED), fn_8000C3EC());
             fn_800D80E4(arg0, 0);
             arg0->f6C = 0x258;
             break;
@@ -645,7 +646,7 @@ void fn_800D7588(S800D74F0 *arg0) {
         break;
     case 0x1F5:
         if (fn_800C9FA4(arg0->f70) == 1) {
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x20E));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s20E));
             fn_800D80E4(arg0, 0xC);
         }
         break;
@@ -655,7 +656,7 @@ void fn_800D7588(S800D74F0 *arg0) {
         break;
     case 0x259:
         if (fn_800C9FA4(arg0->f70) == 1) {
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x16F));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s16F));
             fn_800D80E4(arg0, 0xD);
         }
         break;
@@ -684,7 +685,7 @@ void fn_800D7A78(S800D74F0 *arg0) {
             break;
         }
         if (fn_8000C270() != 0) {
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x22F));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s22F));
             fn_800D80E4(arg0, 7);
         } else {
             arg0->f6C = 0x64;
@@ -696,7 +697,7 @@ void fn_800D7A78(S800D74F0 *arg0) {
         break;
     case 0x65:
         if (fn_800C9FA4(arg0->f70) == 1) {
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x242));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s242));
             fn_800D80E4(arg0, 8);
         }
         break;
@@ -752,11 +753,11 @@ void fn_800D7B60(S800D74F0 *arg0) {
             }
             switch (fn_8000C3EC()) {
             case 0:
-                fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x2B6));
+                fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s2B6));
                 break;
             case 8:
             case 9:
-                fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x2DD));
+                fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s2DD));
                 fn_800D80E4(arg0, 0);
                 break;
             case 5:
@@ -765,7 +766,7 @@ void fn_800D7B60(S800D74F0 *arg0) {
                 arg0->f6C = 0xC8;
                 break;
             default:
-                fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x2F5), fn_8000C3EC());
+                fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s2F5), fn_8000C3EC());
                 fn_800D80E4(arg0, 0);
                 break;
             }
@@ -777,7 +778,7 @@ void fn_800D7B60(S800D74F0 *arg0) {
         break;
     case 0x65:
         if (fn_800C9FA4(arg0->f70) == 1) {
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x316));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s316));
             fn_800D80E4(arg0, 0xE);
         }
         break;
@@ -787,7 +788,7 @@ void fn_800D7B60(S800D74F0 *arg0) {
         break;
     case 0xC9:
         if (fn_800C9FA4(arg0->f70) == 1) {
-            fn_8001788C((s32)arg0, (void *)(lbl_803BA128 + 0x32F));
+            fn_8001788C((s32)arg0, (void *)(lbl_803BA128.s32F));
             fn_800D80E4(arg0, 0xF);
         }
         break;
@@ -842,7 +843,7 @@ void *lbl_803ED348[14] = {
 };
 
 /* .rodata 803BA128-803BA4C0 */
-const char lbl_803BA128[920] = "Memcard Check Sequence Start\0Memcard Check Sequence Success\0Memcard Check Sequence Fail\0NAND ERROR : NOT VOLUME.\0NAND ERROR : Return to Wii Data Maneger.\0Nand ERROR RETURN TO WII MENU.\0NAND ERROR : State of holding.\0SlotCheck > OK\0SlotCheck > NG\0SlotCheck > Retry\0SlotCheck > Error\0" "DataExistCheck > OK\0" "DataExistCheck > NG\0" "DataBrokenCheck > OK\0" "DataBrokenCheck > Error\0" "DataBrokenCheck > Delete Fail\0" "DataBrokenCheck --> default (%d)\0" "DataDeleteCheck --> GNU_NAND_STATUS_OK\0" "DataDeleteCheck > Error\0" "DataDeleteCheck --> default (%d)\0" "DataBrokenCheck > Delete Success\0" "CapacityCheck > OK\0" "CapacityCheck > NG\0" "FormatCheck > OK\0" "FormatCheck > FAIL\0" "FormatCheck > Error\0" "FormatCheck > Success\0" "FormatCheck > Fail\0" "DataCreateCheck --> GNU_NAND_STATUS_OK\0" "DataCreateCheck > Error\0" "DataCreateCheck --> default (%d)\0GameFileCreate > Success\0GameFileCreate > Fail\0" "AnotherGameLink(%d) > OK\0" "AnotherGameLink(%d) > NG\0" "AnotherGameLink(%d) > Error";
+const Str803BA128 lbl_803BA128 = { "Memcard Check Sequence Start", "Memcard Check Sequence Success", "Memcard Check Sequence Fail", "NAND ERROR : NOT VOLUME.", "NAND ERROR : Return to Wii Data Maneger.", "Nand ERROR RETURN TO WII MENU.", "NAND ERROR : State of holding.", "SlotCheck > OK", "SlotCheck > NG", "SlotCheck > Retry", "SlotCheck > Error", "DataExistCheck > OK", "DataExistCheck > NG", "DataBrokenCheck > OK", "DataBrokenCheck > Error", "DataBrokenCheck > Delete Fail", "DataBrokenCheck --> default (%d)", "DataDeleteCheck --> GNU_NAND_STATUS_OK", "DataDeleteCheck > Error", "DataDeleteCheck --> default (%d)", "DataBrokenCheck > Delete Success", "CapacityCheck > OK", "CapacityCheck > NG", "FormatCheck > OK", "FormatCheck > FAIL", "FormatCheck > Error", "FormatCheck > Success", "FormatCheck > Fail", "DataCreateCheck --> GNU_NAND_STATUS_OK", "DataCreateCheck > Error", "DataCreateCheck --> default (%d)", "GameFileCreate > Success", "GameFileCreate > Fail", "AnotherGameLink(%d) > OK", "AnotherGameLink(%d) > NG", "AnotherGameLink(%d) > Error" };
 
 /* .sdata2 80572088-80572090 */
 const f32 lbl_80572088 = 120.0f;

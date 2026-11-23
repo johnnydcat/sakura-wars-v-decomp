@@ -136,9 +136,11 @@ typedef struct ChainObj {
 M2C_UNK fn_8000D810(void *);
 
 typedef struct Elem118 {
-    u8 pad0[0x30];
+    u8 pad0[0x18];
+    u8 f18[0x10]; /* sub-object (fn_80380F88) */
+    s64 f28;
     s16 unk30[12];
-    u8 unk48[0xD0];
+    union { u8 unk48[0xD0]; struct { u8 p48[0x7C]; u8 fC4; }; };
 } Elem118;
 
 extern u8 lbl_80439320[];
@@ -505,12 +507,8 @@ s32 fn_8037F8BC(Obj80439668 *arg0, s32 arg1) {
     return arg0->f14_p[arg0->f20].unk48[arg1] != 0;
 }
 
-typedef struct T_fn_8037F8F8_x118 {
-    u8 pad0[0x28];
-    s64 f28;
-} T_fn_8037F8F8_x118;
 s64 fn_8037F8F8(Obj80439668 *arg0) {
-    return ((T_fn_8037F8F8_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->f28;
+    return arg0->f14_p[arg0->f20].f28;
 }
 
 s16 fn_8037F914(Obj80439668 *arg0, s32 arg1) {
@@ -533,17 +531,13 @@ s32 fn_8037F958(Obj80439668 *arg0) {
     return ((T_fn_8037F958_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->f120;
 }
 
-typedef struct T_fn_8037F970_x118 {
-    u8 pad0[0xC4];
-    u8 fC4;
-} T_fn_8037F970_x118;
 u8 fn_8037F970(Obj80439668 *arg0) {
-    return ((T_fn_8037F970_x118 *)(arg0->f14 + (arg0->f20 * 0x118)))->fC4;
+    return arg0->f14_p[arg0->f20].fC4;
 }
 
 void fn_8037F988(Obj80439668 *arg0, s32 arg1, s32 arg2) {
     void fn_80380F88(void *, s32, s32);
-    fn_80380F88(((u8 *)arg0->f14) + (arg0->f20 * 0x118) + 0x18, arg1, arg2);
+    fn_80380F88(arg0->f14_p[arg0->f20].f18, arg1, arg2);
 }
 
 typedef struct T_fn_8037F9A0_x118 {

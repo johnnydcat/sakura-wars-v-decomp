@@ -68,14 +68,17 @@ typedef struct T801B4C0C_arg0 {
     s16 f6A;
     s16 f6C;
     s16 f6E;
-    u8 p70[0x18];
-    u8 f88[0x1F0];
+    s32 f70[6];
+    u8 f88[0x10];
+    f32 f98[15][4];
+    f32 f188[15][4];
     s16 f278;
     s16 f27A;
     s16 f27C;
     u8 p27E[0x2];
     u8 f280[0x14];
-    u8 f294[0x48];
+    f32 f294[9];
+    f32 f2B8[9];
     f32 f2DC;
     f32 f2E0;
     f32 f2E4;
@@ -96,8 +99,11 @@ typedef struct T801B4C0C_arg0 {
     f32 f320;
     f32 f324;
     s32 f328;
-    u8 p32C[0x1C];
-    u8 f348[0x20];
+    f32 f32C[5];
+    u8 f340[5];
+    u8 p345[3];
+    f32 f348[4];
+    f32 f358[4];
     f32 f368;
     f32 f36C;
     f32 f370;
@@ -111,9 +117,13 @@ typedef struct T801B4C0C_arg0 {
     s32 f39C;
     s32 f3A0;
     f32 f3A4;
-    u8 p3A8[0x8];
+    f32 f3A8[2];
     u8 f3B0[0x1A4];
-    u8 f554[0x230];
+    u8 f554[0xB8];
+    u8 f60C[0xC8];
+    u8 f6D4[0x30];
+    u8 f704[0x30];
+    f32 f734[5][4];
     s32 f784;
     s32 f788;
     f32 f78C;
@@ -169,6 +179,8 @@ struct T_801B447C_4 { T_801B447C_4_MEMBERS };
 
 typedef void Ret801C8D28;
 
+/* what S801B447C.f240 points to: a table whose u32 entries start at 0x8 */
+typedef struct S801B447C_f240 { u8 p0[0x8]; u32 f8[1]; } S801B447C_f240;
 typedef struct Obj4C0C { u8 pad[0x14]; s32 hi; s32 lo; } Obj4C0C;
 typedef union Word801CE { s64 v; struct { s32 hi, lo; } i; } Word801CE;
 
@@ -177,7 +189,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 extern T_lbl_8056FF68 *lbl_8056FF68;
 extern S8019C7D0 *lbl_8056FF88;
 
-typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
+typedef struct Vec4Copy { union { f32 x; u32 xi; }; union { f32 y; u32 yi; }; union { f32 z; u32 zi; }; union { f32 w; u32 wi; }; } Vec4Copy;
 typedef struct Vec4CopyWords { u32 w[sizeof(Vec4Copy) / 4]; } Vec4CopyWords; /* Vec4Copy as words: C++ would copy it member by member */
 
 s32 *fn_801C116C(void *);
@@ -186,7 +198,7 @@ void fn_8037EEDC(void *, s32, s32);
 
 Ret801C8D28 fn_801C8D28(void *);
 
- static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
+
 
 s32 fn_801866F0(void *, s32);
 
@@ -210,8 +222,8 @@ s32 fn_801B447C(S801B447C *arg0,T801B447C_arg1 *arg1,Vec4Copy *out,const Vec4Cop
 s32 fn_801C113C(void*);s32 fn_801CB5FC(void*,s32,void*,s32,s32,s32);f32 fn_80377728(void*,void*);
 extern S8019C7D0 *lbl_8056FF88;
 Vec4Copy proposed,saved;f32 w,z,y,x,radius1,radius0;u32 d,c,b,a;void *obj; void *mgr; T_lbl_8056FFBC_f64 *table; void *model; T801B447C_other *other;void **list;u32 index,i;s32 result;
-a=((u32*)pos)[0];b=((u32*)pos)[1];c=((u32*)pos)[2];d=((u32*)pos)[3];
-((u32*)&proposed)[0]=a;((u32*)&proposed)[1]=b;((u32*)&proposed)[2]=c;((u32*)&proposed)[3]=d;
+a=pos->xi;b=pos->yi;c=pos->zi;d=pos->wi;
+proposed.xi=a;proposed.yi=b;proposed.zi=c;proposed.wi=d;
 if(!fn_801CB5FC(arg0,arg1->f454,&proposed,0,0,0))return 0;
 if(lbl_8056FF88)mgr=lbl_8056FF88->f80;else mgr=0;
 obj=(void*)fn_801866F0(mgr,arg1->f454);
@@ -223,7 +235,7 @@ arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 fn_801C8D28(arg0);
 index=fn_801C113C(arg1);
 table=lbl_8056FFBC->f64;
-index=((T_lbl_8056FF68 *)((u8*)arg0->f240+index*4))->f8;
+index=((S801B447C_f240 *)arg0->f240)->f8[index];
 model=table->f38;
 if(!model||index>=table->f3C)model=0;else model=((void**)model)[index];
 result=fn_80142D94(obj,&proposed,(u8*)model+0x294,(void*)pos,0,arg1->f45C,1.10000002f);
@@ -347,10 +359,6 @@ void fn_801CDB44(void *, f32 *);
 void fn_801CDB94(void *, f32 *);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct V_fn_801B4C0C_arg0_j {
-    u8 p0[0x340];
-    u8 f340;
-} V_fn_801B4C0C_arg0_j;
 s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     s32 t1;
     s32 t0;
@@ -529,7 +537,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p = (T_fn_801B4C0C_p *)(&p->f4);
     } while (i < 6);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    p = (T_fn_801B4C0C_p *)((u8 *)arg0 + 0x98);
+    p = (T_fn_801B4C0C_p *)arg0->f98;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -537,7 +545,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p = (T_fn_801B4C0C_p *)(p->f10);
     } while (i < 0xF);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    p = (T_fn_801B4C0C_p *)((u8 *)arg0 + 0x188);
+    p = (T_fn_801B4C0C_p *)arg0->f188;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -545,9 +553,9 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p = (T_fn_801B4C0C_p *)(p->f10);
     } while (i < 0xF);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    fn_801CDB94(arg0, (f32 *)arg0->f294);
+    fn_801CDB94(arg0, arg0->f294);
     fn_801CDB44(arg0, (f32 *)arg0->f280);
-    fn_801CDB94(arg0, (f32 *)((u8 *)arg0 + 0x2B8));
+    fn_801CDB94(arg0, arg0->f2B8);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
     arg0->f2DC = fn_801CD9C0(arg0);
     arg0->f2E0 = fn_801CD9C0(arg0);
@@ -568,12 +576,12 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
     j = 0;
     do {
-        ((V_fn_801B4C0C_arg0_j *)((u8 *)arg0 + j))->f340 = fn_801CD99C(arg0);
+        arg0->f340[j] = fn_801CD99C(arg0);
         j += 1;
     } while (j < 5);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    fn_801CDA38(arg0, (f32 *)arg0->f348);
-    fn_801CDA38(arg0, (f32 *)((u8 *)arg0 + 0x358));
+    fn_801CDA38(arg0, arg0->f348);
+    fn_801CDA38(arg0, arg0->f358);
     arg0->f368 = fn_801CD9C0(arg0);
     arg0->f36C = fn_801CD9C0(arg0);
     arg0->f370 = fn_801CD9C0(arg0);
@@ -595,7 +603,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p = (T_fn_801B4C0C_p *)&p->f8;
     } while (i < 0x17);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    p = (T_fn_801B4C0C_p *)((u8 *)arg0 + 0x6D4);
+    p = (T_fn_801B4C0C_p *)arg0->f6D4;
     i = 0;
     do {
         p->f0 = fn_801CD99C(arg0);
@@ -604,7 +612,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p = (T_fn_801B4C0C_p *)(&p->f8);
     } while (i < 6);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    p = (T_fn_801B4C0C_p *)((u8 *)arg0 + 0x704);
+    p = (T_fn_801B4C0C_p *)arg0->f704;
     i = 0;
     do {
         p->f0 = fn_801CD99C(arg0);
@@ -624,7 +632,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p = (T_fn_801B4C0C_p *)(p->fC);
     } while (i < 0x23);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    p = (T_fn_801B4C0C_p *)((u8 *)arg0 + 0x60C);
+    p = (T_fn_801B4C0C_p *)arg0->f60C;
     i = 0;
     do {
         Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
@@ -634,12 +642,12 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p = (T_fn_801B4C0C_p *)(&p->f8);
     } while (i < 0x19);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    fn_801CDA38(arg0, (f32 *)((u8 *)arg0 + 0x734));
-    fn_801CDA38(arg0, (f32 *)((u8 *)arg0 + 0x744));
-    fn_801CDA38(arg0, (f32 *)((u8 *)arg0 + 0x754));
-    fn_801CDA38(arg0, (f32 *)((u8 *)arg0 + 0x764));
+    fn_801CDA38(arg0, arg0->f734[0]);
+    fn_801CDA38(arg0, arg0->f734[1]);
+    fn_801CDA38(arg0, arg0->f734[2]);
+    fn_801CDA38(arg0, arg0->f734[3]);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
-    fn_801CDA38(arg0, (f32 *)((u8 *)arg0 + 0x774));
+    fn_801CDA38(arg0, arg0->f734[4]);
     Seek801B4C0C(object, (s32)((u8 *)&arg0->f14));
     p = (T_fn_801B4C0C_p *)arg0;
     t0 = 0;
