@@ -655,7 +655,8 @@ arg0->f34=ScrSystem_RegisterModule(manager,p);
 p=(AdvDebug *)GnkNew(4); if(p) p->f0=(s32)AmvScrInstSet_vtbl;
 arg0->f38=ScrSystem_RegisterModule(manager,p);
 } else { arg0->f34=0; arg0->f38=0; }
-p=((T_AdvSystem_ctor_x105 *)MrsGetUnit(0x105))->f3D4;
+T_AdvSystem_ctor_x105 *u105=(T_AdvSystem_ctor_x105 *)MrsGetUnit(0x105);
+p=u105->f3D4;
 p->fE4=2;
 scene=(void*)MrsGetUnit(0x115);
 MrsScript_InitDefine(scene,SysReservedGetAddr(7));
@@ -683,7 +684,8 @@ void AdvSystem_Phase2Pre(AdvSystem *arg0) {
         break;
     case 1:
         for (i = 0; i < 2; i++) {
-            if (((T_AdvSystem_Phase2Pre_i *)MrsGetUnit(lbl_80574830[i]))->f4 & 0x80000000) {
+            T_AdvSystem_Phase2Pre_i *unit = (T_AdvSystem_Phase2Pre_i *)MrsGetUnit(lbl_80574830[i]);
+            if (unit->f4 & 0x80000000) {
                 break;
             }
         }
@@ -707,7 +709,7 @@ void *AdvSystem_dtor(u8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         self->f10 = AdvSystem_vtbl;
-        AdvSystem_ReleaseModules((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)self))))));
+        AdvSystem_ReleaseModules((AdvSystem *)self);
         mgr = ScrSystem_Get();
         if (mgr != NULL) {
             i = 0;
@@ -741,7 +743,8 @@ void AdvSystem_PauseModules(AdvSystem *arg0) {
     AdvDebug *child;
     s32 MrsUnitManager_Get(void);
 
-    if (!(((volatile AdvSystem *)arg0)->f4 & 0x8000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    volatile AdvSystem *varg0 = arg0;
+    if (!(varg0->f4 & 0x8000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f4 |= 0x8000;
         if (MrsUnitManager_Get() != 0) {
             MrsUnitManager_PauseUnits(MrsUnitManager_Get(), (const char *)AdvModuleIdList, 0x13);
@@ -759,7 +762,8 @@ void MrsResume(void);
 void MrsUnitManager_ResumeUnits(s32, const char *, s32);
 s32 MrsUnitManager_Get(void);
 AdvDebug *child;
-if (((volatile AdvSystem *)arg0)->f4 & 0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+volatile AdvSystem *varg0 = arg0;
+if (varg0->f4 & 0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4 &= ~0x8000;
 if (MrsUnitManager_Get() != 0) MrsUnitManager_ResumeUnits(MrsUnitManager_Get(), (const char *)AdvModuleIdList, 0x13);
 MrsResume();
@@ -794,7 +798,7 @@ void AdvSystemPause(void) {
     extern s32 gAdvSystem;
 
     if (gAdvSystem != 0) {
-        AdvSystem_PauseModules((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)gAdvSystem)))))));
+        AdvSystem_PauseModules((AdvSystem *)gAdvSystem);
     }
 }
 
@@ -803,7 +807,7 @@ void AdvSystemResume(void) {
     extern s32 gAdvSystem;
 
     if (gAdvSystem != 0) {
-        AdvSystem_ReleaseModules((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)((AdvSystem *)gAdvSystem)))))));
+        AdvSystem_ReleaseModules((AdvSystem *)gAdvSystem);
     }
 }
 

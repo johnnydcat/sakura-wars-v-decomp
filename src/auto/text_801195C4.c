@@ -29,7 +29,7 @@ typedef struct SlgUnitUkikumo4002StateAtkNormal { Obj803FD120_MEMBERS } SlgUnitU
     u8 p0[0x90]; \
     s32 f90; \
     u8 p94[0x3D8]; \
-    void *f46C;
+    struct Obj803FD180_f46C *f46C;
 typedef struct S8011988C_p { S8011988C_p_MEMBERS } S8011988C_p;
 #include "cls/S801C19C8.h"
 /* pointee structs (pointer analysis, s58) */
@@ -41,7 +41,9 @@ typedef struct T_fn_80119944_p T_fn_80119944_p;
 typedef struct T_fn_80119B6C_obj T_fn_80119B6C_obj;
 #define Obj803FD180_f46C_MEMBERS \
     u8 p0[0x90]; \
-    s32 f90;
+    s32 f90; \
+    u8 p94[0x28]; \
+    f32 fBC[4];
 struct Obj803FD180_f46C { Obj803FD180_f46C_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
@@ -380,9 +382,9 @@ void SlgUnitUkikumo4002StateAtkNormal_OnMessage(SlgUnitUkikumo4002StateAtkNormal
     SlgUnitSys_FlushDamage(gSlgMain != 0 ? gSlgMain->f88 : NULL, 0);
     if (arg1 == 0x2C) {
         owner = gSlgMain != 0 ? gSlgMain->f88 : NULL;
-        IzStdMemcpy(&q, (u8 *)arg0->f4C->f46C + 0xBC, 0x10);
+        IzStdMemcpy(&q, arg0->f4C->f46C->fBC, 0x10);
         bp = b.v;
-        objs = (void **)(((s32)gSlgWork) + 0xBB4);
+        objs = gSlgWork->f64_s.fB50;
         for (i = 0; i < gSlgWork->fBB0; i++) {
             IzVec_Add(&out.x, &q.x, (s32)bp);
             p = *objs;

@@ -60,7 +60,7 @@ static void rfc_port_sm_state_closed(tPORT* p_port, UINT16 event, void* p_data);
 static void rfc_port_sm_sabme_wait_ua(tPORT* p_port, UINT16 event, void* p_data);
 static void rfc_port_sm_term_wait_sec_check(tPORT* p_port, UINT16 event, void* p_data);
 static void rfc_port_sm_orig_wait_sec_check(tPORT* p_port, UINT16 event, void* p_data);
-static void rfc_port_sm_opened(tPORT* p_port, UINT16 event, void* p_data);
+static void rfc_port_sm_opened(tPORT* p_port, UINT16 event, BT_HDR *p_data);
 static void rfc_port_sm_disc_wait_ua(tPORT* p_port, UINT16 event, void* p_data);
 static void rfc_port_uplink_data(tPORT* p_port, BT_HDR* p_buf);
 
@@ -311,7 +311,7 @@ static void rfc_port_sm_orig_wait_sec_check(tPORT* p_port, UINT16 event, void* p
     RFCOMM_TRACE(WARNING, "Port state orig_wait_sec_check Event ignored %d", event);
 }
 
-static void rfc_port_sm_opened(tPORT* p_port, UINT16 event, void* p_data) {
+static void rfc_port_sm_opened(tPORT* p_port, UINT16 event, BT_HDR *p_data) {
     switch (event) {
     case RFC_EVENT_OPEN:
         RFCOMM_TRACE(ERROR, "Port error state %d event %d", p_port->rfc.state, event);
@@ -329,12 +329,12 @@ static void rfc_port_sm_opened(tPORT* p_port, UINT16 event, void* p_data) {
         return;
 
     case RFC_EVENT_DATA:
-        if (p_port->rfc.p_mcb->flow == PORT_FC_CREDIT && ((BT_HDR*)p_data)->len < p_port->peer_mtu && !p_port->rx.user_fc &&
+        if (p_port->rfc.p_mcb->flow == PORT_FC_CREDIT && p_data->len < p_port->peer_mtu && !p_port->rx.user_fc &&
             p_port->credit_rx_max > p_port->credit_rx) {
-            ((BT_HDR*)p_data)->layer_specific = (UINT8)(p_port->credit_rx_max - p_port->credit_rx);
+            p_data->layer_specific = (UINT8)(p_port->credit_rx_max - p_port->credit_rx);
             p_port->credit_rx = p_port->credit_rx_max;
         } else {
-            ((BT_HDR*)p_data)->layer_specific = 0;
+            p_data->layer_specific = 0;
         }
 
         rfc_send_buf_uih(p_port->rfc.p_mcb, p_port->dlci, p_data);

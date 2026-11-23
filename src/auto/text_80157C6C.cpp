@@ -202,11 +202,6 @@ typedef struct S80159B94_obj { S80159B94_obj_MEMBERS } S80159B94_obj;
     u8 pD8[0x18]; \
     u32 fF0;
 typedef struct S8015A0F0_n { S8015A0F0_n_MEMBERS } S8015A0F0_n;
-/* S8015A0F0_node: pointer type inferred from use (tinf): fn_8015A0F0:node */
-#define S8015A0F0_node_MEMBERS \
-    u8 p0[0xD4]; \
-    s32 fD4;
-typedef struct S8015A0F0_node { S8015A0F0_node_MEMBERS } S8015A0F0_node;
 /* S8015A8C0_obj: pointer type inferred from use (tinf): fn_8015A8C0:obj */
 #define S8015A8C0_obj_MEMBERS \
     u8 p0[0x50]; \
@@ -683,17 +678,17 @@ void SlgArmsMainGauge_Close(SlgArmsMainGauge *arg0){
     SlgArmsMainGauge *p = arg0;
     SlgArmsMainGauge *self = arg0;
 extern const char SlgArmsMainGaugeStrings2[];
-Motion8015 motion;T8015B1E0_obj *obj; S80158268_data *data;f32 inv,x;s16 rem,pad,count,step;s32 start;
+Motion8015 motion;T8015B1E0_obj *obj;SlgArmsSprite *spr; S80158268_data *data;f32 inv,x;s16 rem,pad,count,step;s32 start;
 if(arg0->f4&8)return;
 varg0->f4|=8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 data=(S80158268_data *)SlgUnits_FindById(&gSlgWork->f64_s,arg0->f198);
 step=data->f7E;count=data->f78;
 rem=count%step;pad=rem ? rem : step;
 inv=1.0f/IzItoF((s16)((s16)(count+(step-pad))/step));
-obj=(T8015B1E0_obj *)arg0->f60_p->f24;
-x=obj->f9C;
+spr=arg0->f60_p->f24;
+x=spr->f9C;
 motion.a=0.0f;motion.type=1;motion.x=x;motion.y=0.0f;motion.b=inv;motion.c=0.0f;
-IzMemCopy((u8*)obj+0x16C,&motion,0x18);
+IzMemCopy(&spr->f16C,&motion,0x18);
 fn_80158BFC(arg0,0);fn_80158BFC(arg0,1);
 obj=(T8015B1E0_obj *)(arg0->f68_p->f0->f50->f4);
 obj->f4&=~1;
@@ -1285,7 +1280,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     Rot8015 sub;
     s32 angle;
     s32 current;
-    S8015A0F0_node *node;
+    SlgArmsSprite *node;
     s32 offset;
     s32 i;
 
@@ -1299,7 +1294,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             fn_8015A0F0(self, 360, 0, 1.0f);
         }
         angle = AngleFixed8015(self->rot + delta);
-        node = (S8015A0F0_node *)self->nodes[12];
+        node = (SlgArmsSprite *)self->nodes[12];
         current = node->fD4;
         base.a = 0.0f;
         base.type = 1;
@@ -1307,16 +1302,16 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         base.angle = angle;
         base.b = speed;
         base.c = 0.0f;
-        IzMemCopy((u8 *)node + 0x19C, &base, 0x18);
+        IzMemCopy(&node->f19C, &base, 0x18);
         for (i = 13, offset = 0x34; i < 21; i++, offset += 4) {
-            node = (S8015A0F0_node *)M2C_FIELD(self->nodes, void **, offset);
+            node = (SlgArmsSprite *)M2C_FIELD(self->nodes, void **, offset);
             sub.cur = node->fD4;
             sub.a = 0.0f;
             sub.type = 1;
             sub.angle = AngleFixed8015(lbl_803C0250[i - 13][0]) + angle;
             sub.b = speed;
             sub.c = 0.0f;
-            IzMemCopy((u8 *)node + 0x19C, &sub, 0x18);
+            IzMemCopy(&node->f19C, &sub, 0x18);
         }
     } else {
         s32 a = AngleFixed8015(self->rot + delta);
@@ -1347,10 +1342,6 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
 }
 
 #pragma push
-typedef struct T8015A540_e {
-    u8 p0[0x34];
-    void* f34;
-} T8015A540_e;
 f32 fn_8015A540(SlgArmsMainGauge *arg0, f32 t) {
  M2C_UNK SlgArmsSprite_SetAction(void *,s32,s32,s32,f32,f32);
  M2C_UNK SlgArmsSprite_SetActionDelayed(void *,s32,s32,f32,f32,f32);
@@ -1367,15 +1358,14 @@ f32 fn_8015A540(SlgArmsMainGauge *arg0, f32 t) {
  self=arg0;
  actor.p=(void*)SlgUnits_FindById(&gSlgWork->f64_s,self->f198);
  row.p=lbl_803C0250;
- for(i=0,offset.v=0;i<8;i++,row.p++,offset.v+=4) {
+ for(i=0,offset.v=0;i<8;i++,row.p++,offset.v++) {
  selected=0; mod=i%4;
  if(self->f220==i) {selected=1; id=lbl_803C0250[self->f220][1];}
  else {
  id=(*row.p)[3];
  if(actor.p && ((mod==0 && ((Obj80406E20V*)actor.p)->m801A7B10(0,0)) || (mod==3 && ((Obj80406E20V*)actor.p)->m801A8368(0,0)) || (mod==2 && ((Obj80406E20V*)actor.p)->m801A8000(0,0)) || (mod==1 && ((Obj80406E20V*)actor.p)->m801A80F4(0,0,1)))) id=(*row.p)[2];
  }
- T8015A540_e *vT8015A540_e = (T8015A540_e *)((u8*)self->f60+offset.v);
- obj=(SlgArmsSprite *)(vT8015A540_e->f34);
+ obj=self->f60[offset.v+13];
  obj->f150=(-1.0f);
  if(t>0.001f && selected) SlgArmsSprite_SetActionDelayed(obj,id,0,t,0.0f,0.0f);
  else SlgArmsSprite_SetAction(obj,id,0,-1,0.0f,0.0f);
@@ -1646,17 +1636,13 @@ void fn_8015AF6C(SlgArmsMainGauge *arg0) {
     }
 }
 
-typedef struct T8015AFBC_obj {
-    u8 p0[0xA0];
-    f32 fA0;
-} T8015AFBC_obj;
 M2C_UNK fn_8015AFBC(SlgArmsMainGauge *arg0, s32 arg1) {
     M2C_UNK IzMemCopy(void*,void*,u32);
     void fn_8015B62C(SlgArmsMainGauge *, f32);
 
     S8015AFBC_buf buf;
     s32 i;
-    T8015AFBC_obj *obj;
+    SlgArmsSprite *obj;
     f32 c;
     f32 b;
     f32 a;
@@ -1668,7 +1654,7 @@ M2C_UNK fn_8015AFBC(SlgArmsMainGauge *arg0, s32 arg1) {
     c = 0.25f;
     for (i = 0; i < arg0->f64; i++) {
         v = a + arg0->f1A0[i];
-        obj = (T8015AFBC_obj *)arg0->f60[i];
+        obj = arg0->f60[i];
         w = obj->fA0;
         buf.f10 = w;
         buf.f4 = b;
@@ -1676,7 +1662,7 @@ M2C_UNK fn_8015AFBC(SlgArmsMainGauge *arg0, s32 arg1) {
         buf.f14 = v;
         buf.f8 = c;
         buf.fC = b;
-        IzMemCopy((u8 *) obj + 0x184, &buf, 0x18);
+        IzMemCopy(&obj->f184, &buf, 0x18);
     }
     if (arg1 != 0) {
         fn_8015B62C(arg0, 4.0f);
@@ -1689,7 +1675,7 @@ M2C_UNK fn_8015B0A8(SlgArmsMainGauge *arg0) {
 
     S8015AFBC_buf buf;
     s32 i;
-    T8015AFBC_obj *obj;
+    SlgArmsSprite *obj;
     f32 b;
     f32 a;
     f32 v;
@@ -1698,8 +1684,8 @@ M2C_UNK fn_8015B0A8(SlgArmsMainGauge *arg0) {
     a = 0.0f;
     b = 0.25f;
     for (i = 0; i < arg0->f64; i++) {
-        v = ((f32 *) arg0)[i + 0x68];
-        obj = (T8015AFBC_obj *)arg0->f60[i];
+        v = arg0->f1A0[i];
+        obj = arg0->f60[i];
         w = obj->fA0;
         buf.f10 = w;
         buf.f4 = a;
@@ -1707,7 +1693,7 @@ M2C_UNK fn_8015B0A8(SlgArmsMainGauge *arg0) {
         buf.f14 = v;
         buf.f8 = b;
         buf.fC = a;
-        IzMemCopy((u8 *) obj + 0x184, &buf, 0x18);
+        IzMemCopy(&obj->f184, &buf, 0x18);
     }
     fn_8015B62C(arg0, (-1.0f));
 }

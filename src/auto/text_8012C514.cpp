@@ -591,6 +591,7 @@ M2C_UNK SlgUnitChar10009_SetMotionSet2(SlgUnitChar10009 *arg0) {
 /* T_fn_8012CCA0_arg0: what arg0 of SlgUnitChar10009StateBeginTurn_ctor points to */
 typedef struct T_fn_8012CCA0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x10]; s32 f48; } T_fn_8012CCA0_arg0;
 void *SlgUnitChar10009StateBeginTurn_ctor(T_fn_8012CCA0_arg0 *arg0, ActorVt *arg1) {
+    T_fn_8012CCA0_arg1 *self = (T_fn_8012CCA0_arg1 *)arg1;
 
     s32 v;
 
@@ -598,7 +599,7 @@ void *SlgUnitChar10009StateBeginTurn_ctor(T_fn_8012CCA0_arg0 *arg0, ActorVt *arg
     arg0->f10 = SlgUnitChar10009StateBeginTurn_vtbl;
     arg0->f34 = &SlgUnitChar10009StateBeginTurn_vtbl[14];
     arg0->f48 |= 0x10;
-    v = ((T_fn_8012CCA0_arg1 *)arg1)->f4CC;
+    v = self->f4CC;
     if (v == 0) {
         arg1->v44(0x1A, 1, -1);
     } else if (v == 1) {

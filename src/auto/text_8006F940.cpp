@@ -463,16 +463,21 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
         arg0->f58++;
     case 1:
         o = arg0->fB8;
-        if (o != 0 && arg0->f38 == ((T_fn_8006FFBC_o *)o)->f38 &&
-            arg0->f3C == ((T_fn_8006FFBC_o *)o)->f3C) {
-            ((T_fn_8006FFBC_e_2 *)arg0->fB4)->f4 = o;
+        {
+        T_fn_8006FFBC_o *vT_fn_8006FFBC_o = (T_fn_8006FFBC_o *)o;
+        if (o != 0 && arg0->f38 == vT_fn_8006FFBC_o->f38 &&
+            arg0->f3C == vT_fn_8006FFBC_o->f3C) {
+            T_fn_8006FFBC_e_2 *vT_fn_8006FFBC_e_2 = (T_fn_8006FFBC_e_2 *)arg0->fB4;
+            vT_fn_8006FFBC_e_2->f4 = o;
             arg0->fB8 = 0;
         } else {
             p = GnkTask_New(0x58);
             if (p != 0) {
                 p = MrsGrLoader_ctor(p, arg0, arg0->f38, arg0->f3C, 2, 1);
             }
-            ((T_fn_8006FFBC_e_2 *)arg0->fB4)->f4 = p;
+            T_fn_8006FFBC_e_2 *vT_fn_8006FFBC_e_22 = (T_fn_8006FFBC_e_2 *)arg0->fB4;
+            vT_fn_8006FFBC_e_22->f4 = p;
+        }
         }
         arg0->f58++;
     case 2:
@@ -535,7 +540,10 @@ void MrsFaceResource_load(S8006FFBC *arg0) {
         if (p != 0) {
             p = GnuTexture_ctor2(p, arg0, chunk);
         }
-        ((T_fn_8006FFBC_e_2 *)arg0->fB4)->f0 = p;
+        {
+        T_fn_8006FFBC_e_2 *vT_fn_8006FFBC_e_23 = (T_fn_8006FFBC_e_2 *)arg0->fB4;
+        vT_fn_8006FFBC_e_23->f0 = p;
+        }
         arg0->f58++;
     case 4:
         flags = arg0->fB4->f0->f4;

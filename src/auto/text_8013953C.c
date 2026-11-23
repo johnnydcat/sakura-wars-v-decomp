@@ -32,8 +32,10 @@ typedef struct Obj8040014C_f4C { Obj8040014C_f4C_MEMBERS } Obj8040014C_f4C;
 /* S8013A178_f4C: object pointed to by S8013A178.f4C (pointee struct, s52) */
 #define S8013A178_f4C_MEMBERS \
     u8 p0[0x238]; \
-    struct S801A67E0_f238 *f238;
-typedef struct S8013A178_f4C { S8013A178_f4C_MEMBERS } S8013A178_f4C;
+    struct S801A67E0_f238 *f238; \
+    u8 p23C[0x290]; \
+    struct T_fn_8013A178_state f4CC;
+typedef struct S8013A178_f4C S8013A178_f4C;
 /* S_SelValue8013AC4C_8013953C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013953C_MEMBERS \
     u8 p0[0x21C]; \
@@ -237,6 +239,7 @@ typedef struct T_fn_8013A178_state {
     union { u8 f30[0x20]; struct { Vec4i_ED64 f30_1; Vec4i_ED64 f40; }; };
     f32 f50;
 } T_fn_8013A178_state;
+struct S8013A178_f4C { S8013A178_f4C_MEMBERS };
 
 extern T_lbl_8056FF40 *gSlgPadSys;
 extern T_lbl_8056FFC8 *gSlgRoot;
@@ -835,7 +838,7 @@ u32 old;
 f30 = IzFRand(1.0f);
 f31 = GnuValue_GetFloat((s32)arg0->f4C->f238->f7AC[2]);
 f1 = GnuValue_GetFloat((s32)arg0->f4C->f238->f7AC[3]);
-state = (T_fn_8013A178_state *)((u8*)arg0->f4C + 0x4cc);
+state = &arg0->f4C->f4CC;
 r30 = 1;
 if (f30 <= f31) {
 res = fn_801391B0((void *)arg0->f4C,state);

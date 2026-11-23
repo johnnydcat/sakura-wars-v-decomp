@@ -429,7 +429,10 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 s32 d;
                 rhs=(SortEntry801B7410 *)(*pb);
                 lhs=(T_fn_801B7410_lhs *)(*pa);
-                d = ((SortEntry801B7410 *)rhs)->order - lhs->f38;
+                {
+                SortEntry801B7410 *vSortEntry801B7410 = (SortEntry801B7410 *)rhs;
+                d = vSortEntry801B7410->order - lhs->f38;
+                }
                 { s32 sign=d; d=(u16)d | 0xFFFF0000; if(sign>=0)d=(u16)sign; }
                 if (d < 0x12) {
                     { f32 t = (f32) rhs->order; t += 36.0f; rhs->order = (s32) t; }

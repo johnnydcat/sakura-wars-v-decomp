@@ -89,7 +89,6 @@ typedef struct T_fn_8017F518_item T_fn_8017F518_item;
 typedef struct T_fn_80181390_item T_fn_80181390_item;
 typedef struct T_fn_80181534_actor T_fn_80181534_actor;
 typedef struct T_fn_8018191C_actor T_fn_8018191C_actor;
-typedef struct T_fn_80182490_entry T_fn_80182490_entry;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -117,9 +116,11 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x48]; \
     s32 f48;
 struct S801A67E0_f1A8 { S801A67E0_f1A8_MEMBERS };
+/* T_8017EEB0_slot: a 0x17C-byte record of the stage data's table f20, one per field (fD0: the field's transform) */
+typedef struct T_8017EEB0_slot { u8 p0[0xD0]; u8 fD0[0xAC]; } T_8017EEB0_slot;
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
-    void *f20; \
+    struct T_8017EEB0_slot *f20; \
     f32 f24; \
     f32 f28; \
     u8 p2C[0x7C]; \
@@ -150,15 +151,12 @@ struct T_fn_80181534_actor { T_fn_80181534_actor_MEMBERS };
     u8 f244[0x210]; \
     s32 f454;
 struct T_fn_8018191C_actor { T_fn_8018191C_actor_MEMBERS };
-#define T_fn_80182490_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_80182490_entry { T_fn_80182490_entry_MEMBERS };
-/* SlgEventScrInstUnitSet: vtable SlgEventScrInstUnitSet_vtbl (auto/text_8017EEB0.c) */
-#define Obj80404D58_MEMBERS
-typedef struct SlgEventScrInstUnitSet { u8 unused; } SlgEventScrInstUnitSet;
+#include "cls/SlgWorkRef.h"
+/* SlgEventScrInstUnitSet: vtable SlgEventScrInstUnitSet_vtbl (auto/text_8017EEB0.c); a script instruction set with a SlgMsgNode second base at 4 */
+#define Obj80404D58_MEMBERS \
+    void *f0; \
+    struct SlgMsgNode f4;
+typedef struct SlgEventScrInstUnitSet { Obj80404D58_MEMBERS } SlgEventScrInstUnitSet;
 extern void *SlgEventScrUnitCmdTable[0xFC];
 extern void *SlgEventScrInstUnit_vtbl[0xC];
 static inline f32 ActorRatio80180CB0(S_ActorRatio80180CB0_8017EEB0 *value) {
@@ -581,7 +579,8 @@ void SlgEventScrInstUnit_slgUnitGetExistEnemyNum(S_GetIntValue_8017EEB0 *arg0) {
 
     total = 0;
     for (i = 0; i < gSlgWork->f3B4; i++) {
-        if (((S801A67E0_f1A8 *)(((void **) (gSlgWork->f228))[i]))->f48 == 1) {
+        S801A67E0_f1A8 *vS801A67E0_f1A8 = (S801A67E0_f1A8 *)(((void **) (gSlgWork->f228))[i]);
+        if (vS801A67E0_f1A8->f48 == 1) {
             total++;
         }
     }
@@ -1006,7 +1005,7 @@ void SlgUnit_UpdateTransform(void*);s32 IzCollCapsuleCapsule(void*,void*);
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF88 *gSlgMain;
 u8 box[36];Variant e,d,c,b,a;Obj80404D28_f2B0 *obj;s32 count;
-SlgUnit *value; T_fn_80181534_actor *actor; T_lbl_8056FFBC_f50 *sys; s32 id,manager,mask,flags;u32 i,n;void *base;
+SlgUnit *value; T_fn_80181534_actor *actor; T_lbl_8056FFBC_f50 *sys; s32 id,manager,mask,flags;u32 i,n;T_8017EEB0_slot *base;
 value=(SlgUnit *)SlgUnits_FindById(gSlgWork->f64,GetIntValue(arg0));
 if(!value){e.obj_r=0;e.value.i=0;e.type=0;
 if(e.obj_r){if(--e.obj_r->f8==0)IzFree(0,0);}
@@ -1040,8 +1039,8 @@ for(i=0;i<n;i++){
 flags=GnuCcol_GetShapeAttr(actor->f14,i);
 if(flags&mask){
 sys=gSlgWork->f50;
-base=sys?(u8 *)sys->f20+id:0;
-if(GnuCcol_GetShapeWorld(actor->f14,box,i,base?(u8*)base+0xD0:0)){
+base=sys?(T_8017EEB0_slot *)((u8 *)sys->f20+id):0;
+if(GnuCcol_GetShapeWorld(actor->f14,box,i,base?base->fD0:0)){
 SlgUnit_UpdateTransform(value);
 if(IzCollCapsuleCapsule(&value->f244,box)){b.obj_r=0;b.value.i=1;b.type=0;
 if(b.obj_r){if(--b.obj_r->f8==0)IzFree(0,0);}
@@ -1073,7 +1072,7 @@ void SlgEventScrInstUnit_slgUnitGetCharNumIntersectPrimCol(S_GetIntValue_8017EEB
  extern T_lbl_8056FF88 *gSlgMain;
  extern T_lbl_8056FFBC *gSlgWork;
  u8 box[0x24]; Variant v;
- s32 id; u32 j,n; T_fn_80181534_actor *data; u32 total; void **list; s32 count; s32 mask; u32 i; T_fn_8018191C_actor *actor; void *p; Obj80404D28_f2B0 *obj; T_lbl_8056FFBC_f50 *owner; s32 ref,flags;
+ s32 id; u32 j,n; T_fn_80181534_actor *data; u32 total; void **list; s32 count; s32 mask; u32 i; T_fn_8018191C_actor *actor; T_8017EEB0_slot *p; Obj80404D28_f2B0 *obj; T_lbl_8056FFBC_f50 *owner; s32 ref,flags;
  count=0;
  mask=0x1000000 << (GetIntValue((S_GetIntValue_8017EEB0 *)(&arg0->f14))-1);
  total=gSlgWork->f3B4;
@@ -1090,8 +1089,8 @@ void SlgEventScrInstUnit_slgUnitGetCharNumIntersectPrimCol(S_GetIntValue_8017EEB
  flags=GnuCcol_GetShapeAttr(data->f14,i);
  if(flags & mask){
  owner=gSlgWork->f50;
- p=owner ? (u8*)owner->f20+id:NULL;
- if(GnuCcol_GetShapeWorld(data->f14,box,j,p?(u8*)p+0xD0:NULL)){
+ p=owner ? (T_8017EEB0_slot *)((u8*)owner->f20+id):0;
+ if(GnuCcol_GetShapeWorld(data->f14,box,j,p?p->fD0:NULL)){
  SlgUnit_UpdateTransform(actor);
  if(IzCollCapsuleCapsule(actor->f244,box)){count++;break;}
  }
@@ -1216,7 +1215,8 @@ if(&b.obj_r!=NULL) {obj=b.obj_r;if(obj!=NULL) {count=obj->f8-1;obj->f8=count;if(
 arg0->f2D4++;
 case 1:SlgUnit_RequestState(value,5,0,0,1,0.0f);arg0->f2D4++;return;
 case 2:
-if(((S801A67E0_f1A8 *)value->f1A8)->f48==0)ready=1;
+S801A67E0_f1A8 *vS801A67E0_f1A82 = (S801A67E0_f1A8 *)value->f1A8;
+if(vS801A67E0_f1A82->f48==0)ready=1;
 else ready=(u32)value->fB0&0x80000000;
 if(ready && SlgUnit_IsAbkFinished(value,8)) {a.obj_r=(Obj80404D28_f2B0 *)NULL; a.value.i=1; a.type=0;
 if(a.obj_r!=NULL) {if(--a.obj_r->f8==0)IzFree(0,0);}
@@ -1586,12 +1586,12 @@ void *SlgEventScrInstUnitSet_GetCmdTable(void) {
     return &SlgEventScrUnitCmdTable;
 }
 
-void *SlgEventScrInstUnitSet_dtor(void *arg0, s32 arg1) {
+void *SlgEventScrInstUnitSet_dtor(SlgEventScrInstUnitSet *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        SlgMsgNode_dtor((char *)arg0 + 4, 0);
+        SlgMsgNode_dtor(&arg0->f4, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
         }

@@ -70,7 +70,9 @@ extern S80388290 lbl_8056E4A0;
 
 M2C_UNK IzVec_Normalize(f32 *,f32 *);
 
-extern s32 lbl_8056E500[];
+/* T_lbl_8056E500: the 0x58-byte draw state at 0x8056E500 (f40: a scale the model drawers save, override and restore) */
+typedef struct T_lbl_8056E500 { u8 p0[0x40]; f32 f40; u8 p44[0x14]; } T_lbl_8056E500;
+extern T_lbl_8056E500 lbl_8056E500;
 
 extern u8 lbl_8056E420[128];
 
@@ -231,8 +233,10 @@ void IzModel_DrawNodeMeshes(S8038852C *arg0, S8038852C *end, s32 *arg2, s32 arg3
     }
 }
 
+/* T_lbl_80570BB0: the scratch work area lbl_80570BB0 points to (fFC00: the culling context of IzCull_ClassifyBox / IzCull_ClipPoints) */
+typedef struct T_lbl_80570BB0 { u8 p0[0xFC00]; u8 fFC00[4]; /* size unknown */ } T_lbl_80570BB0;
 void IzModel_DrawNodes(S803885D4 *arg0,void *arg1,void *arg2){
-extern s32 lbl_80570BB0;
+extern T_lbl_80570BB0 *lbl_80570BB0;
 void fn_8039B420(s32*,s32*,s32*);
 s32 IzCull_ClassifyBox(s32,s32,s32,s32,void*);
 s32 IzCull_ClipPoints(s32,s32,s32,s32,void*);
@@ -240,7 +244,7 @@ s32 saved[3];
 s32 bytes;
 s32 q;
 S8038852C *p,*end;
-s32 context=lbl_80570BB0+0xFC00;
+s32 context=(s32)&lbl_80570BB0->fFC00;
 s32 n,result;
 fn_8039B420(&saved[0],&saved[1],&saved[2]);
 p=arg0->fC;
@@ -287,7 +291,7 @@ void IzModel_DrawNodeMeshesEx(S8038852C *arg0, S8038852C *end, S80388290 *arg2, 
 }
 
 void IzModel_DrawNodesEx(S803885D4 *arg0, void *arg1, void *arg2) {
-extern s32 lbl_80570BB0;
+extern T_lbl_80570BB0 *lbl_80570BB0;
 extern s32 lbl_80570C00;
 extern S8038F81C lbl_8056EB40;
 void fn_8039B500(s32*,s32*,s32*);
@@ -298,7 +302,7 @@ s32 saved[4];
 s32 bytes;
 S8038852C *p,*end;
 s32 q;
-s32 context=lbl_80570BB0+0xFC00;
+s32 context=(s32)&lbl_80570BB0->fFC00;
 s32 n,result;
 saved[3]=lbl_80570C00;
 if(lbl_8056E020[250]==30) {
@@ -331,7 +335,7 @@ void IzPose_CalcWorldMatrices(s32,s32,s32,s32,s32,s32 *);
 void IzModel_BeginDraw();
 void IzModel_DrawNodes(S803885D4 *,void *,void *);
 void IzModel_DrawNodesEx(S803885D4 *,void *,void *);
-extern s32 lbl_8056E500[];
+extern T_lbl_8056E500 lbl_8056E500;
 extern u8 gIzModelMtx[48];
 extern f32 lbl_8056FB08;
 u8 *buf;
@@ -348,12 +352,12 @@ end=buf+n*0x30;
 idx=(u16*)IzScratch_Alloc(p->f4*2);
 IzNodeFlags_Copy(idx,p->f8,p->f4);
 IzPose_CalcWorldMatrices((s32)buf,p->f10,((s32)p->fC),(s32)idx,p->f4,(s32*)gIzModelMtx);
-saved=((f32*)lbl_8056E500)[16];
-((f32*)lbl_8056E500)[16]=lbl_8056FB08;
+saved=lbl_8056E500.f40;
+lbl_8056E500.f40=lbl_8056FB08;
 ((void (*)(void*))IzModel_BeginDraw)(buf+p->f16*0x30);
 if(p->f0&0x8000) IzModel_DrawNodesEx(p,buf,end);
 else IzModel_DrawNodes(p,buf,end);
-((f32*)lbl_8056E500)[16]=saved;
+lbl_8056E500.f40=saved;
 }
 
 void IzModel_DrawCulledMtx(void **arg0, s32 arg1, s32 arg2) {
@@ -365,7 +369,7 @@ void IzModel_BeginDraw();
 void IzMtx_Concat(s32,s32,s32);
 extern u8 gIzModelMtx[48];
 extern f32 lbl_8056FB08;
-extern s32 lbl_8056E500[];
+extern T_lbl_8056E500 lbl_8056E500;
 
 s32 mtx[12];
 f32 scale;
@@ -380,8 +384,8 @@ n = p->f4 + p->f14;
 buf = (u8*)IzScratch_Alloc(n*0x60);
 idx = IzScratch_Alloc(p->f4*2);
 IzNodeFlags_Copy((u16*)idx,p->f8,p->f4);
-scale = ((f32*)lbl_8056E500)[16];
-((f32*)lbl_8056E500)[16] = lbl_8056FB08;
+scale = lbl_8056E500.f40;
+lbl_8056E500.f40 = lbl_8056FB08;
 end = buf+n*0x30;
 buf2 = buf;
 IzModel_BeginDraw(gIzModelMtx);
@@ -392,7 +396,7 @@ if(p->f0&0x8000) IzModel_DrawNodesEx(p,buf2,end);
 else IzModel_DrawNodes(p,buf2,end);
 arg2--; arg1+=0x30;
 }
-((f32*)lbl_8056E500)[16] = scale;
+lbl_8056E500.f40 = scale;
 }
 
 void IzScratch_Reset(void);

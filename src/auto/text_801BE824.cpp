@@ -776,6 +776,7 @@ ActorUpdate23((Obj80406E20V *)arg0);
 #pragma opt_common_subs reset
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801BF250(SlgUnitTn2 *arg0) {
+    SlgUnitTn2 *arg0_t = (SlgUnitTn2 *)arg0;
     SlgUnitTn2 *arg0T = arg0;
     SlgUnitTn2 *q = arg0;
     SlgUnitTn2 *p = arg0;
@@ -897,8 +898,9 @@ void fn_801BF250(SlgUnitTn2 *arg0) {
         else if (v & 4) arg0->f3B0 = (v & ~4) | 2;
     }
     e=arg0->f8C;
+    volatile SlgUnitTn2 *varg0 = arg0;
     if(e->f4==arg0)
-        ((volatile SlgUnitTn2 *)arg0)->f8C->f4E4=arg0->f238_p->f70[arg0->f3B8]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        varg0->f8C->f4E4=arg0->f238_p->f70[arg0->f3B8]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 }
 #pragma opt_common_subs reset
 

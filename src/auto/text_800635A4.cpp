@@ -260,8 +260,9 @@ typedef struct T_fn_80063A78_f38 {
 } T_fn_80063A78_f38;
 void GnkDebugMenu_Activate(Obj803E71D0V *arg0) {
     GnkDebugMenuBase *vObj803E71D0;
+    T_fn_80063A78_f38 *self = (T_fn_80063A78_f38 *)vObj803E71D0->f38;
     vObj803E71D0 = (GnkDebugMenuBase *)arg0;
-    ((T_fn_80063A78_f38 *)vObj803E71D0->f38)->f8 = arg0;
+    self->f8 = arg0;
     arg0->m80063A90();
 }
 

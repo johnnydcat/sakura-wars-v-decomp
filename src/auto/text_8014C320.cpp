@@ -300,7 +300,7 @@ fn_8014DAE0(arg0);
 break;
 case 0x19:
 if (arg0->f4 & 8) {
-((volatile SlgArmsCommandMenu *)arg0)->f4 &= ~8u; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+volatile SlgArmsCommandMenu *varg0 = arg0; varg0->f4 &= ~8u; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f1E8 = -1;
 arg0->f4C = 2;
 arg0->f54 = 0.0f;
@@ -1374,7 +1374,7 @@ void SlgArmsCommandMenu_dtor_thunk(s32 arg0) {
 
 void SlgArmsCommandMenu_Procedure_thunk(s32 arg0, s32 arg1) {
     void SlgArmsCommandMenu_Procedure(SlgArmsCommandMenu *, s32);
-    SlgArmsCommandMenu_Procedure((SlgArmsCommandMenu *)(arg0 - offsetof(SlgArmsCommandMenu, f34)), arg1);
+    SlgArmsCommandMenu_Procedure((SlgArmsCommandMenu *)((SlgArmsCommandMenu *)(arg0 - offsetof(SlgArmsCommandMenu, f34))), arg1);
 }
 
 void * SlgArmsHelpMe_ctor(void *arg0);

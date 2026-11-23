@@ -15,8 +15,12 @@ typedef struct Vfn_80133174_out {
     void *f4D8;
 } Vfn_80133174_out;
 /* SlgUnitChar10019StateAtkNormal: vtable SlgUnitChar10019StateAtkNormal_vtbl (auto/text_80132A84.c) */
+#include "cls/GnkTask.h"
+#include "cls/SlgWorkRef.h"
 typedef struct SlgUnitChar10019StateAtkNormal {
-    u8 p0[0x4C];
+    Obj803DFE00_MEMBERS
+    struct SlgMsgNode f34;
+    u8 p48[0x4];
     struct T_fn_8013397C_p *f4C;
     u8 p50[0x38];
     s32 f88;
@@ -321,7 +325,7 @@ s32 SlgUnitChar10019_SuspendChar(s32 arg0, s32 arg1);
 s32 SlgUnitChar10019_ResumeChar(s32 arg0, s32 arg1);
 void SlgUnitChar10019StateAtkNormal_Phase2Pre(SlgUnitChar10019StateAtkNormal *arg0);
 M2C_UNK SlgUnitChar10019_dtor(SlgUnit *arg0, s32 arg1);
-M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(void *arg0, s32 arg1);
+M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1);
 M2C_UNK SlgUnitChar10019Thinker_dtor(s32 arg0, s32 arg1);
 void SlgUnitChar10019_dtorThunk(s32 arg0);
 void SlgUnitChar10019_OnMessageThunk(s32 arg0);
@@ -686,14 +690,14 @@ M2C_UNK SlgUnitChar10019_dtor(SlgUnit *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(void *arg0, s32 arg1) {
+M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                SlgMsgNode_dtor((char *)arg0 + 0x34, 0);
+                SlgMsgNode_dtor(&arg0->f34, 0);
                 GnkTask_dtor(arg0, 0);
             }
         }
@@ -704,16 +708,21 @@ M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+/* SlgUnitChar10019Thinker: a GnkTask with a SlgMsgNode second base at 0x34 (SlgUnitChar10019Thinker_dtor) */
+typedef struct SlgUnitChar10019Thinker {
+    Obj803DFE00_MEMBERS
+    struct SlgMsgNode f34;
+} SlgUnitChar10019Thinker;
 M2C_UNK SlgUnitChar10019Thinker_dtor(s32 arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void *p;
+    SlgUnitChar10019Thinker *p;
 
-    p = (void *) arg0;
+    p = (SlgUnitChar10019Thinker *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            SlgMsgNode_dtor((char *) p + 0x34, 0);
+            SlgMsgNode_dtor(&p->f34, 0);
             GnkTask_dtor(p, 0);
         }
         if (arg1 > 0) {
@@ -734,7 +743,7 @@ void SlgUnitChar10019_OnMessageThunk(s32 arg0) {
 }
 
 void SlgUnitChar10019StateAtkNormal_dtorThunk(s32 arg0) {
-    M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(void *arg0, s32 arg1);
+    M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))SlgUnitChar10019StateAtkNormal_dtor)(arg0 - 0x34);
 }
 

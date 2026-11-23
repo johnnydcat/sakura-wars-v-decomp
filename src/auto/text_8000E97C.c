@@ -684,6 +684,13 @@ void fn_8000EA88(void);
 void fn_8000EA88(void) {
 
 }
+typedef struct Str803B39E0 {
+    /* 0x000 */ char s0[0x3];
+    /* 0x003 */ char s3[0x2E];
+    /* 0x031 */ char s31[0x33];
+    /* 0x064 */ char s64[0x2F];
+    /* 0x093 */ char s93[0x25];
+} Str803B39E0;
 
 #pragma cplusplus off
 s32 GnkDebugHstFileLoad(s32 arg0,s32 arg1);
@@ -696,21 +703,21 @@ s32 GnkDebugHstFileLoad(s32 arg0,s32 arg1) {
  M2C_UNK DVDClose(void *);
  s32 DVDReadPrio(void *,s32,u32,s32,s32);
  M2C_UNK GnkErrorf(void *,...);
- extern char lbl_803B39E0[];
+ extern Str803B39E0 lbl_803B39E0;
  char path[512];
  u32 file[16];
  s32 ok=1;
  path[511]=0;
  fn_80248F80();
- sprintf(path,lbl_803B39E0,arg0);
+ sprintf(path,lbl_803B39E0.s0,arg0);
  if(!DVDOpen(path,file)) {
- GnkErrorf(lbl_803B39E0+3,path);
+ GnkErrorf(lbl_803B39E0.s3,path);
  ok=0;
  } else {
  u32 size=file[13];
- if(!arg1) {GnkErrorf(lbl_803B39E0+0x31,path);ok=0;}
+ if(!arg1) {GnkErrorf(lbl_803B39E0.s31,path);ok=0;}
  else if(DVDReadPrio(file,arg1,(size+31)&~31U,0,2)<0) {
- GnkErrorf(lbl_803B39E0+0x64,path);ok=0;
+ GnkErrorf(lbl_803B39E0.s64,path);ok=0;
  }
  }
  DVDClose(file);
@@ -757,12 +764,13 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 extern const u32 lbl_803B3948[30];
-__declspec(section ".rodata") char lbl_803B39E0[184] = 
-    "%s\0"
-    "[Gnk][Err]GnkDebugHstFileLoad Open Error. %s\n\0"
-    "[Gnk][Err]GnkDebugHstFileLoad Buff Addr Error. %s\n\0"
-    "[Gnk][Err]GnkDebugHstFileLoad Read Error. %s\n\0\0"
-    "[Gnk][Err]Read Buf Alloc Error.\0\0\0\0\0";
+__declspec(section ".rodata") Str803B39E0 lbl_803B39E0 = {
+    "%s",
+    "[Gnk][Err]GnkDebugHstFileLoad Open Error. %s\012",
+    "[Gnk][Err]GnkDebugHstFileLoad Buff Addr Error. %s\012",
+    "[Gnk][Err]GnkDebugHstFileLoad Read Error. %s\012",
+    "[Gnk][Err]Read Buf Alloc Error."
+};
 extern const u8 lbl_803B3A98[40];
 
 /* .sbss of this file */

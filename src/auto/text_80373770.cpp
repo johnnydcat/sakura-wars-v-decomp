@@ -112,6 +112,7 @@ typedef struct S803745D0_p2 { S803745D0_p2_MEMBERS } S803745D0_p2;
     s32 f4;
 typedef struct S80375028_obj { S80375028_obj_MEMBERS } S80375028_obj;
 #include "cls/HyBase.h"
+#include "cls/HyPaletteUnit.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80373D78_src T_fn_80373D78_src;
 typedef struct T_fn_803745D0_p T_fn_803745D0_p;
@@ -1015,8 +1016,8 @@ M2C_UNK HyTexUnit_InitTexObj(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
         }
     } else if (HyTexUnit_NeedsPalette(arg0) != 0 &&
                (temp = (HyPalette *)(arg0->f64)) != NULL) {
-        IzTexObj_Bind(arg0->f14, arg0->f68,
-                    (u8 *)temp->f3C + 0x3C);
+        HyPaletteUnit *unit = (HyPaletteUnit *)temp->f3C;
+        IzTexObj_Bind(arg0->f14, arg0->f68, unit->f3C);
     } else if (arg0->f4 & 0x400) {
         IzTexObj_Bind(arg0->f14, arg0->f68, arg0->fC4);
     } else if ((arg0->f40 & 0xFF000000) == 0xF4000000) {

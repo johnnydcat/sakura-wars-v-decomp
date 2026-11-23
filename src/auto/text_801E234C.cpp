@@ -348,7 +348,7 @@ typedef struct T_AmvCamera_Phase2Pre_fn_8000FBB0 {
 
 void AmvCamera_Phase2Pre(AmvCamera *arg0) {
     void *GnkNew(s32);
-    void *GnkEnvGet(s32);
+    T_AmvCamera_Phase2Pre_fn_8000FBB0 *GnkEnvGet(s32);
     char *GnkMainHeapAlloc(s32, s32);
     M2C_UNK GnkTagErrorf(void *, void *, ...);
     void *GnuCameraCtrl_ctor(void *, s32, s32);
@@ -373,8 +373,8 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
         s32 v;
         p = (S801E241C_p *)GnkNew(0x148);
         if (p != NULL) {
-            v = ((T_AmvCamera_Phase2Pre_fn_8000FBB0 *)GnkEnvGet(1))->f28;
-            p = (S801E241C_p *)GnuCameraCtrl_ctor(p, ((T_AmvCamera_Phase2Pre_fn_8000FBB0 *)GnkEnvGet(1))->f24, v);
+            v = GnkEnvGet(1)->f28;
+            p = (S801E241C_p *)GnuCameraCtrl_ctor(p, GnkEnvGet(1)->f24, v);
         }
         arg0->f38 = (Obj803DFE00V *)p;
         arg0->f48 = GnkMainHeapAlloc(0x108, 0);
@@ -472,9 +472,9 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
         GnuCameraCtrl_SetTarget(arg0->f38, (void *)((s32)arg0 + 0x60));
         GnuCameraCtrl_Update(arg0->f38);
         t = arg0->f38->f14;
-        ((T_AmvCamera_Phase2Pre_fn_8000FBB0 *)GnkEnvGet(0))->f24 = t;
+        GnkEnvGet(0)->f24 = t;
         u = arg0->f38->f18;
-        ((T_AmvCamera_Phase2Pre_fn_8000FBB0 *)GnkEnvGet(0))->f28 = u;
+        GnkEnvGet(0)->f28 = u;
         break;
     }
     }

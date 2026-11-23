@@ -163,6 +163,7 @@ s32 HyObject_SetNodeOverride(s32,s32,s32,s32); M2C_UNK IzMtx_MultVecRot(); M2C_U
 extern T_lbl_8056FF68 *gSlgFlag;
 f32 matrix[12]; DirectionTable15860 table; Vec4i_ED64 input; f32 result[4];
 S801B3040 *effect; s32 model; s32 *row; s32 chosen,created; f32 delta;
+    SlgUnit *self;
 IzTask_Phase2Pre(arg0);
 effect=(void*)SlgUnit_FindFirstAbk((s32)arg0->f4C,4);
 if(arg0->f78==0 && effect) {
@@ -198,7 +199,8 @@ case 4012: fn_801B2D98(model,65,1); fn_801B2D98(model,67,1); break;
 case 4013: fn_801B2D98(model,61,1); fn_801B2D98(model,63,1); break;
 }
 input=lbl_803BCFB8;
-IzMtx_MultVecRot(result,HyObject_SetNodeOverride(((SlgUnit *)arg0->f4C->f46C)->f1A8,0x48,0,0),&input);
+    self = (SlgUnit *)arg0->f4C->f46C;
+IzMtx_MultVecRot(result,HyObject_SetNodeOverride(self->f1A8,0x48,0,0),&input);
 table=lbl_803BCFC8;
 if(result[2]<lbl_80572840) row=table.v;
 else if(result[2]<lbl_80572844 && result[0]>lbl_80572848) row=table.v+7;

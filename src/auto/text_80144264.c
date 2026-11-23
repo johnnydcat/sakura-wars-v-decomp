@@ -13,7 +13,6 @@ typedef struct S_SelValue8013AC4C_80144264 { S_SelValue8013AC4C_80144264_MEMBERS
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80406E20_f4 Obj80406E20_f4;
 typedef struct T_fn_80144624_r T_fn_80144624_r;
-typedef struct T_fn_80145118_cell T_fn_80145118_cell;
 typedef struct T_fn_80144624_n1 T_fn_80144624_n1;
 typedef struct T_fn_80144624_n2 T_fn_80144624_n2;
 #define Obj80406E20_f4_MEMBERS \
@@ -24,10 +23,6 @@ struct Obj80406E20_f4 { Obj80406E20_f4_MEMBERS };
     u8 p0[0x94]; \
     s32 f94;
 struct T_fn_80144624_r { T_fn_80144624_r_MEMBERS };
-#define T_fn_80145118_cell_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_fn_80145118_cell { T_fn_80145118_cell_MEMBERS };
 #define T_fn_80144624_n1_MEMBERS \
     u8 p0[0x82]; \
     s16 f82; \
@@ -171,6 +166,8 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  void SlgGridDistCalc_Examine(SlgGridDistCalc *,void *);
  extern T_lbl_8056FFBC *gSlgWork;
  SlgUnit *actor; Obj80401200_f44 *data; void *heap; SlgUnit *obj; u32 count; void **list,**cursor; void *owner; u32 i; void *owner2; u32 j; SlgUnit *currentActor;
+    SlgUnit *self;
+    SlgUnit *p;
  obj=gSlgWork->f64_s.f4; arg0->f38=obj;
  data=((void *)obj->f23C); arg0->f44=data;
  arg0->f48=data->f1C;
@@ -185,7 +182,8 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  ((Obj80406E20V*)arg0->f38)->m801C01AC();
  currentActor=arg0->f38; owner=currentActor->f46C; if(!owner) owner=currentActor;
  for(cursor=list,i=0;i<count;cursor++,i++) {
- if(((SlgUnit *)*cursor)->f46C==owner && fn_801BFF68((s32)*cursor,1)) ((Obj80406E20V *)*cursor)->m801C01AC();
+    self = (SlgUnit *)*cursor;
+ if(self->f46C==owner && fn_801BFF68((s32)*cursor,1)) ((Obj80406E20V *)*cursor)->m801C01AC();
  }
  }
  SlgGrid_ClearDist(arg0->f34);
@@ -199,7 +197,8 @@ void SlgGridDistCalc_Run(SlgGridDistCalc *arg0) {
  ((Obj80406E20V*)arg0->f38)->m801BFFF8();
  currentActor=arg0->f38; owner2=currentActor->f46C; if(!owner2) owner2=currentActor;
  for(j=0;j<count;list++,j++) {
- if(((SlgUnit *)*list)->f46C==owner2 && fn_801BFF68((s32)*list,1)) ((Obj80406E20V *)*list)->m801BFFF8();
+    p = (SlgUnit *)*list;
+ if(p->f46C==owner2 && fn_801BFF68((s32)*list,1)) ((Obj80406E20V *)*list)->m801BFFF8();
  }
  }
  heap=arg0->f186A54;
@@ -509,8 +508,8 @@ extern "C" s32 SlgGridDistCalc_IsAreaBlocked(const SlgGridDistCalc *arg0,s32 arg
  s32 SlgGrid_GetCellIndex(void *,s16,s32);
  s32 SlgGridCell_HasUnitOfKind(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
- S80142D30 *map; T_fn_80145118_cell *cell; s32 n;
- map=(S80142D30 *)(arg0->f34);
+ Obj80401200_f34 *map; Obj80401200_cell *cell; s32 n;
+ map=arg0->f34;
  xmin=arg1-arg3; xmax=arg1+arg3;
  n=map->f7C;
  if(n==0) {
@@ -522,10 +521,10 @@ extern "C" s32 SlgGridDistCalc_IsAreaBlocked(const SlgGridDistCalc *arg0,s32 arg
  y=lo<0?0:lo; ymax=limit<hi?limit:hi;}
  for(;y<=ymax;y++) {
  for(x=xmin;x<=xmax;x++) {
- map=(S80142D30 *)(arg0->f34);
+ map=arg0->f34;
  n=SlgGrid_GetCellIndex(map,x,y);
  if(n<0 || n>=map->f48) cell=0;
- else cell=(T_fn_80145118_cell *)((u8 *)map->f4C+n*16);
+ else cell=&map->f4C[n];
  if((cell->f4&0x227)!=1) return 1;
  if(arg5 && SlgGridCell_HasUnitOfKind((void *const *)cell,arg0->f38->f45C)) return 1;
  }
@@ -539,10 +538,10 @@ s32 SlgGridDistCalc_HitUnitInArea(SlgGridDistCalc *arg0, s32 arg1, s32 arg2, s32
  s32 SlgGrid_GetCellIndex(void *,s16,s32);
  s32 SlgGridCell_HitUnitCapsule(void *const *,s32,s32,u32);
  extern s32 gSlgGridHitStamp;
- S80142D30 *map; void *cell; s32 n;
+ Obj80401200_f34 *map; void *cell; s32 n;
  s16 ymax,y,x,xmin,xmax;
  if(++gSlgGridHitStamp==0) gSlgGridHitStamp++;
- map=(S80142D30 *)((arg0->f34));
+ map=arg0->f34;
  xmin=arg1-arg3;
  xmax=arg1+arg3;
  arg1=map->f7C;
@@ -555,10 +554,10 @@ s32 SlgGridDistCalc_HitUnitInArea(SlgGridDistCalc *arg0, s32 arg1, s32 arg2, s32
  y=lo<0?0:lo; ymax=limit<hi?limit:hi;}
  for(;y<=ymax;y++) {
  for(x=xmin;x<=xmax;x++) {
- map=(S80142D30 *)((arg0->f34));
+ map=arg0->f34;
  n=SlgGrid_GetCellIndex(map,x,y);
  if(n<0 || n>=map->f48) cell=0;
- else cell=(u8 *)map->f4C+n*16;
+ else cell=&map->f4C[n];
  if(SlgGridCell_HitUnitCapsule((void *const *)cell,arg0->f38->f45C,arg5,gSlgGridHitStamp)) return 1;
  }
  } return 0;

@@ -437,7 +437,10 @@ p=arg0->f54;
 flags=p->f4;
 if(flags&0x40000000) { GnkErrorf((char*)lbl_803BBC90.s31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
-arg0->f58=((s32 *)((GnuFile *)p)->f48);
+{
+GnuFile *vGnuFile = (GnuFile *)p;
+arg0->f58=((s32 *)vGnuFile->f48);
+}
 while((chunk=arg0->f58)!=0) {
 if((u32)*chunk==0x47545041) break;
 arg0->f58=GnuChunk_Next((s32*)arg0->f58_u);

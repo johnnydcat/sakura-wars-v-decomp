@@ -14,7 +14,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x14]; \
-    struct Obj803DFE00V * f1C;
+    GnuSpriteParts *  f1C;
 typedef struct S80098114 { S80098114_MEMBERS } S80098114;
 /* S80098230: first parameter of MrsSpriteObj_put */
 /* S80098230_f1C: what S80098230.f1C points to */
@@ -144,7 +144,7 @@ s32 GnuSpriteParts_SetAction(void *, s32);
 void GnkErrorf(const char *, ...);
 s32 MrsSpriteObj_init(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
     extern const struct Pool_lbl_803B88D8 lbl_803B88D8;
-    Obj803DFE00V *child = arg0->f1C;
+    Obj803DFE00V *child = (Obj803DFE00V *)arg0->f1C;
     s32 res;
     GnuSpriteParts *obj;
     if (child != NULL) {
@@ -155,14 +155,14 @@ s32 MrsSpriteObj_init(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
     if (res == 0) { GnkErrorf(lbl_803B88D8.s0); return 0; }
     obj = (GnuSpriteParts *)GnkNew(0x134);
     if (obj != NULL) obj = (GnuSpriteParts *)GnuSpriteParts_ctor(obj, res);
-    arg0->f1C = (Obj803DFE00V *)obj;
+    arg0->f1C = (GnuSpriteParts *)((Obj803DFE00V *)obj);
     if (arg0->f4 & 0x8000)
         obj->f128 |= 0x2000;
     if (GnuSpriteParts_SetAction(arg0->f1C, arg1->fC) == 0) {
         GnkErrorf(lbl_803B88D8.s14); return 0;
     }
-    ((GnuSpriteParts *)arg0->f1C)->f128 &= 0x7FFF;
-    ((GnuSpriteParts *)arg0->f1C)->fF0 &= ~0x8000;
+    arg0->f1C->f128 &= 0x7FFF;
+    arg0->f1C->fF0 &= ~0x8000;
     return 1;
 }
 

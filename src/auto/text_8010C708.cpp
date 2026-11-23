@@ -84,10 +84,7 @@ typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_lbl_8056FFBC_fBB4_f46C T_lbl_8056FFBC_fBB4_f46C;
 typedef struct T_lbl_8056FFBC_fD40 T_lbl_8056FFBC_fD40;
 typedef struct T_lbl_8056FFBC_f5C T_lbl_8056FFBC_f5C;
-typedef struct T_fn_8010C708_obj2 T_fn_8010C708_obj2;
 typedef struct T_fn_8010C9A0_value T_fn_8010C9A0_value;
-typedef struct T_fn_8010CC1C_eff T_fn_8010CC1C_eff;
-typedef struct T_fn_8010D838_actor T_fn_8010D838_actor;
 typedef struct T_fn_8010DC68_temp_r28 T_fn_8010DC68_temp_r28;
 typedef struct T_fn_8010DD08_obj T_fn_8010DD08_obj;
 typedef struct T_fn_8010DEF8_temp_r3 T_fn_8010DEF8_temp_r3;
@@ -103,7 +100,7 @@ typedef struct T_fn_8010E650_entry_f0 T_fn_8010E650_entry_f0;
     u8 p14[0x30]; \
     s32 f44; \
     u8 p48[0x8]; \
-    f32 f50; \
+    union { f32 f50; struct T_lbl_8056FFBC_f50 *f50_p; /* the stage data */ }; \
     u8 p54[0x8]; \
     struct T_lbl_8056FFBC_f5C *f5C; \
     u8 p60[0x4]; \
@@ -146,9 +143,11 @@ struct T_lbl_803C4918 { T_lbl_803C4918_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
+/* T_8010C708_slot: a 0x17C-byte record of the stage data's table f20 (GetSlot_8010C708) */
+typedef struct T_8010C708_slot { u8 p0[0x94]; f32 f94; u8 p98[0xE4]; } T_8010C708_slot;
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
-    void *f20;
+    struct T_8010C708_slot *f20;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 #define T_lbl_8056FFBC_f6C_MEMBERS \
     u8 p0[0x94]; \
@@ -178,23 +177,11 @@ struct T_lbl_8056FFBC_fD40 { T_lbl_8056FFBC_fD40_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFBC_f5C { T_lbl_8056FFBC_f5C_MEMBERS };
-#define T_fn_8010C708_obj2_MEMBERS \
-    u8 p0[0x94]; \
-    f32 f94;
-struct T_fn_8010C708_obj2 { T_fn_8010C708_obj2_MEMBERS };
 #define T_fn_8010C9A0_value_MEMBERS \
     s32 f0; \
     u8 p4[0x8]; \
     s32 fC;
 struct T_fn_8010C9A0_value { T_fn_8010C9A0_value_MEMBERS };
-#define T_fn_8010CC1C_eff_MEMBERS \
-    u8 p0[0xE8]; \
-    u32 fE8;
-struct T_fn_8010CC1C_eff { T_fn_8010CC1C_eff_MEMBERS };
-#define T_fn_8010D838_actor_MEMBERS \
-    u8 p0[0x238]; \
-    void *f238;
-struct T_fn_8010D838_actor { T_fn_8010D838_actor_MEMBERS };
 #define T_fn_8010DC68_temp_r28_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -241,14 +228,6 @@ struct T_fn_8010E650_entry { T_fn_8010E650_entry_MEMBERS };
     u8 p0[0x4]; \
     s32 f4;
 struct T_fn_8010E650_entry_f0 { T_fn_8010E650_entry_f0_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC_2 T_lbl_8056FFBC_2;
-#define T_lbl_8056FFBC_2_MEMBERS \
-    u8 p0[0x50]; \
-    T_lbl_8056FFBC_f50 *f50; \
-    u8 p54[0x18]; \
-    struct T_lbl_8056FFBC_f6C *f6C;
-struct T_lbl_8056FFBC_2 { T_lbl_8056FFBC_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -440,9 +419,9 @@ extern const s32 lbl_803BCA40[];
 M2C_UNK SlgThinkBase_ctor(void *, s32, s32, s32);
 M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
-static inline u8 *GetSlot_8010C708(u32 n) {
+static inline T_8010C708_slot *GetSlot_8010C708(u32 n) {
     extern T_lbl_8056FFBC *gSlgWork;
-    return (u8 *) ((T_lbl_8056FFBC_2 *)((void *) gSlgWork))->f50->f20 + n * 0x17C;
+    return &gSlgWork->f50_p->f20[n];
 }
 
 #pragma push
@@ -462,8 +441,8 @@ void SlgThinkTn2Zugatakai_ShiftUnits(SlgThinkTn2Zugatakai *arg0) {
         s32 spec[8];
     } buf;
     f32 f31, f30, x, z, y, f3, xs;
-    T_fn_8010C708_obj2 *obj2;
-    T_fn_8010C708_obj2 *obj1;
+    T_8010C708_slot *obj2;
+    T_8010C708_slot *obj1;
     u32 count;
     unsigned i;
     S8010C890 *p;
@@ -487,8 +466,8 @@ void SlgThinkTn2Zugatakai_ShiftUnits(SlgThinkTn2Zugatakai *arg0) {
         p = (S8010C890 *)buf.items[i];
         state = ((s32)p->f454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
-        obj1 = (T_fn_8010C708_obj2 *)GetSlot_8010C708(state);
-        obj2 = (T_fn_8010C708_obj2 *)GetSlot_8010C708(t);
+        obj1 = GetSlot_8010C708(state);
+        obj2 = GetSlot_8010C708(t);
         fn_801C16CC(p, t);
         f3 = obj2->f94;
         y = obj1->f94;
@@ -1023,11 +1002,11 @@ void *SlgUnit_CreateAbkFromDesc(void *,s32,s32,s32);
 M2C_UNK SlgUnitAbk_AttachToUnit(void *,s32,s32);
 u32 GnuValue_GetInt(void *);
 extern T_lbl_8056FFBC *gSlgWork;
-UnkSelectionOwner *p; GnuMdlInfo_entry *entry; T_fn_8010D838_actor *actor; GnuMdlInfo *table;
+UnkSelectionOwner *p; GnuMdlInfo_entry *entry; SlgUnit *actor; GnuMdlInfo *table;
 u32 index;
 s32 value;
 if((u32)SlgUnitTn2_GetPartIndex((s32)arg0,arg1)>5) return 0;
-actor=(T_fn_8010D838_actor *)SlgUnits_FindByCharId(&gSlgWork->f64, arg1, 0);
+actor=(SlgUnit *)SlgUnits_FindByCharId(&gSlgWork->f64, arg1, 0);
 if(!actor) return 0;
 p=(UnkSelectionOwner *)SlgUnit_FindFirstAbk((s32)arg0,0x186A0);
 if(!p) {
@@ -1046,7 +1025,7 @@ p=(UnkSelectionOwner *)SlgUnit_CreateAbkFromDesc(arg0,value,0x186A0,0);
 SlgUnitAbk_AttachToUnit(p,arg0->f90,-1);
 }
 if(!p) return 0;
-SelectionSet(p,GnuValue_GetInt((u8*)actor->f238+0x7AC));
+SelectionSet(p,GnuValue_GetInt(actor->f238_p->f7AC));
 return 1;
 }
 
@@ -1277,16 +1256,12 @@ void SlgUnitTn2StateAtkSpecial_Phase4Pre(SlgUnitTn2StateAtkSpecial *arg0) {
     arg0->fA8 = arg0->fA8 + v;
 }
 
-typedef struct T_fn_8010DEF8_deref_var_r30 {
-    u8 pad0[0x94];
-    s32 f94;
-} T_fn_8010DEF8_deref_var_r30;
 void SlgUnitTn2StateAtkSpecial_Slot78(SlgUnitTn2StateAtkSpecial *arg0) {
     s32 SlgGetCharCategory(s32);
     s32 SlgUnit_FindFirstAbk(s32, s32);
     void *SlgUnit_FindNextAbk(s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    void **var_r30;
+    SlgUnit **var_r30;
     u32 temp_r29;
     u32 var_r28;
     s32 flag;
@@ -1294,11 +1269,11 @@ void SlgUnitTn2StateAtkSpecial_Slot78(SlgUnitTn2StateAtkSpecial *arg0) {
 
     var_r28 = 0;
     temp_r29 = ((s32)gSlgWork->f3B4);
-    var_r30 = &gSlgWork->f228;
+    var_r30 = (SlgUnit **)&gSlgWork->f228;
     while (var_r28 < temp_r29) {
-        flag = SlgGetCharCategory(((T_fn_8010DEF8_deref_var_r30 *)(*var_r30))->f94) == 0;
-        if (flag || ((T_fn_8010DEF8_deref_var_r30 *)(*var_r30))->f94 == 0x271A) {
-            temp_r3 = (T_fn_8010DEF8_temp_r3 *)(*var_r30);
+        flag = SlgGetCharCategory((*var_r30)->f94) == 0;
+        if (flag || (*var_r30)->f94 == 0x271A) {
+            temp_r3 = (T_fn_8010DEF8_temp_r3 *)*var_r30;
             temp_r3->fB0 |= 1;
         }
         var_r30++;
@@ -1442,11 +1417,6 @@ typedef struct T_Task8010E278__Task8010E278_obj {
 
 
 
-typedef struct T_Task8010E278__Task8010E278_p {
-    u8 p0[0x14];
-    u8 f14[0xD4];
-    u32 fE8;
-} T_Task8010E278__Task8010E278_p;
 
 Task8010E278::Task8010E278(void *arg1, s32 arg2) : Task801474CC(arg1, 0xA, arg2) {    Obj80406E20V *unk2C_s;
 

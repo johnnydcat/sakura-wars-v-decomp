@@ -38,8 +38,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj804063A8_f1A8 Obj804063A8_f1A8;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
-typedef struct T_fn_80198AD4_entry T_fn_80198AD4_entry;
-typedef struct T_80198840_9 T_80198840_9;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     void *f9C;
@@ -65,16 +63,6 @@ struct Obj804063A8_f1A8 { Obj804063A8_f1A8_MEMBERS };
     u8 p0[0x70]; \
     s32 f70;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
-#define T_fn_80198AD4_entry_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_80198AD4_entry { T_fn_80198AD4_entry_MEMBERS };
-#define T_80198840_9_MEMBERS \
-    u8 p0[0xC]; \
-    f32 fC;
-struct T_80198840_9 { T_80198840_9_MEMBERS };
 
 void SlgUnitAbk_AttachToUnit(void *, s32, s32);
 

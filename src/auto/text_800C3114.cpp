@@ -41,7 +41,6 @@ typedef struct Vfn_800C6EC8_1_3 {
     s32 f24;
 } Vfn_800C6EC8_1_3;
 typedef struct T_fn_800C6CBC_group_f14 { u8 p0[0x14]; u32 f14; u8 p18[0x4]; u32 f1C; } T_fn_800C6CBC_group_f14;
-typedef struct Vfn_800C6158_1_0 { struct S800C6158_q *f0; } Vfn_800C6158_1_0;
 typedef struct Vfn_800C35D4_1_1 { u8 p0[0x24]; void*f24; } Vfn_800C35D4_1_1;
 typedef struct Vfn_800C79B4_owner { u8 p0[0x14]; struct T_800C3114_36 *f14; u8 p18[0x4]; void **f1C; } Vfn_800C79B4_owner;
 typedef struct Vfn_800C7938_temp_r3 { u8 p0[0x4]; s32 f4; } Vfn_800C7938_temp_r3;
@@ -53,7 +52,6 @@ typedef struct Vfn_800C685C_0 { u8 p0[0x14]; struct T_800C3114_36 *f14; u8 p18[0
 typedef struct Vfn_800C685C_root { u8 p0[0x14]; struct T_800C3114_36 *f14; void *f18; } Vfn_800C685C_root;
 typedef struct Vfn_800C6740_obj { u8 p0[0x14]; struct T_800C3114_36 *f14; u8 p18[0x4]; void **f1C; s32 *f20; } Vfn_800C6740_obj;
 typedef struct Vfn_800C6158_p { u8 p0[0x14]; struct T_800C3114_36 *f14; struct S800C6158_b **f18; struct S800C6158_q **f1C; } Vfn_800C6158_p;
-typedef struct Vfn_800C6158_4 { s32 f0; s32 f4; } Vfn_800C6158_4;
 typedef struct S_ScnIndexValueC59B0_800C3114 { u8 p0[0x14]; struct S_ScnElem1C_800C3114 *f14; u8 p18[0x30]; s32 f48; s32 f4C; } S_ScnIndexValueC59B0_800C3114;
 typedef struct Vfn_800C53A8_0 { u8 *f0; } Vfn_800C53A8_0;
 typedef struct S800C507C { u8 p0[0x20]; u32 f20; union { struct S800C507C_p **f24; u32 f24_1; u32 *f24_w; }; } S800C507C;
@@ -1255,7 +1253,7 @@ static inline s32 ScnPair2Co(AbkData *o, u32 i, u32 off, s32 k) {
 }
 #define PAIRO(o, off) ((ScnPair *)((u8 *)o->f1C + (off)))
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-#define PAIR2Q(o,i,k) if ((i) >= ((ScnGrp *)o)->f14->f30) v = 0; else { qq = ((ScnGrp *)o)->f2C; v = qq[(i)*2+(k)]; }
+#define PAIR2Q(o,i,k) if ((i) >= ((ScnGrp *)o)->f14->f30) v = 0; else { ScnGrp *vScnGrp = (ScnGrp *)o; qq = vScnGrp->f2C; v = qq[(i)*2+(k)]; }
 s32 AbsLoadFileResources(AbsFile *arg0) {
     void *AbkNew(s32);
     s32 *AbkData_ctor(void *, u32 *);

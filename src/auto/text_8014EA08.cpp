@@ -6,7 +6,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_releaseRef_ref T_releaseRef_ref;
-typedef struct T_fn_8014EB9C_p T_fn_8014EB9C_p;
 #define T_releaseRef_ref_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
