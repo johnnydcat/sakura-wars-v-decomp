@@ -86,7 +86,7 @@ static tBTM_STATUS bta_dm_pin_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAM
 static tBTM_STATUS bta_dm_link_key_request_cback(BD_ADDR bd_addr, LINK_KEY key);
 static tBTM_STATUS bta_dm_new_link_key_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, LINK_KEY key, UINT8 key_type);
 static tBTM_STATUS bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev_class, BD_NAME bd_name, int result);
-static void bta_dm_local_addr_cback(BD_ADDR bd_addr);
+static void bta_dm_local_addr_cback(tBTA_DM_SEC *bd_addr);
 
 static void bta_dm_signal_strength_timer_cback(TIMER_LIST_ENT* p_tle);
 static void bta_dm_acl_change_cback(BD_ADDR p_bda, DEV_CLASS p_dc, BD_NAME p_bdn, BD_FEATURES features, BOOLEAN is_new);
@@ -752,11 +752,12 @@ void bta_dm_inq_results_cb(tBTM_INQ_RESULTS* p_inq) {
 }
 
 void bta_dm_inq_cmpl_cb(void* p_result) {
+    tBTM_INQUIRY_CMPL *p_result_s = (tBTM_INQUIRY_CMPL *)p_result;
     tBTA_DM_MSG* p_msg;
 
     if ((p_msg = GKI_getbuf(sizeof *p_msg)) != NULL) {
         p_msg->inq_cmpl.hdr.event = BTA_DM_INQUIRY_CMPL_EVT;
-        p_msg->inq_cmpl.num = ((tBTM_INQUIRY_CMPL*)p_result)->num_resp;
+        p_msg->inq_cmpl.num = p_result_s->num_resp;
         bta_sys_sendmsg(p_msg);
     }
 }
@@ -930,9 +931,9 @@ tBTM_STATUS bta_dm_authentication_complete_cback(BD_ADDR bd_addr, DEV_CLASS dev_
     return BTM_SUCCESS;
 }
 
-void bta_dm_local_addr_cback(BD_ADDR bd_addr) {
+void bta_dm_local_addr_cback(tBTA_DM_SEC *bd_addr) {
     if (bta_dm_cb.p_sec_cback)
-        (*bta_dm_cb.p_sec_cback)(BTA_DM_INQ_RES_EVT, (tBTA_DM_SEC*)bd_addr);
+        (*bta_dm_cb.p_sec_cback)(BTA_DM_INQ_RES_EVT, bd_addr);
 }
 
 void bta_dm_signal_strength(tBTA_DM_MSG* p_data) {

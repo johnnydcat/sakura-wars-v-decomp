@@ -15,10 +15,16 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     void *fC;
 typedef struct T800956C0_node { T800956C0_node_MEMBERS } T800956C0_node;
 /* Obj803EAC18_f94: object behind fn_8009560C:node, fn_800956C0:next, fn_800956C0:p, fn_800957B4:next (+4 more) (inferred from its accesses, s51) */
+typedef struct Entry95508 { /* a 12-byte registration record */
+    u16 id;
+    u8 p2[0x2];
+    s32 (*f4)(void *); /* factory */
+    s32 f8; /* name */
+} Entry95508;
 typedef struct Obj803EAC18_f94 {
-    u8 *f0;
+    Entry95508 *f0;
     s32 f4;
-    u8 *f8;
+    union { u8 *f8; Obj803EAB08V **f8_o; s32 *f8_s; };
     Obj803EAC18_f94 *fC;
 } Obj803EAC18_f94;
 /* pointee structs (pointer analysis, s58) */
@@ -59,13 +65,13 @@ M2C_UNK fn_80095508(Obj803EAC18 *arg0, void *arg1) {
     M2C_UNK fn_803AD26C(void *, void *);
     M2C_UNK fn_8009518C(void *, void *);
 
-    extern s32 lbl_8056FE20;
+    extern Obj803EAC18 *lbl_8056FE20;
 
     fn_80093C3C(arg0, arg1, 0x102);
     arg0->f10 = lbl_803EAC18;
     fn_803AD26C((u8 *) arg0 + 0x9C, lbl_803EAC18);
     if (lbl_8056FE20 == 0) {
-        lbl_8056FE20 = (s32) arg0;
+        lbl_8056FE20 = arg0;
     }
     arg0->f94 = 0;
     arg0->f98 = 0;
@@ -79,7 +85,7 @@ void *fn_80095588(Obj803EAC18 *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
 
-    extern s32 lbl_8056FE20;
+    extern Obj803EAC18 *lbl_8056FE20;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EAC18;
@@ -114,16 +120,16 @@ void fn_8009560C(Obj803EAC18 *arg0) {
     fn_8000ECA8((char *)lbl_803EAB98);
     while (node != NULL) {
         for (i = 0, ofs4 = 0, ofs = 0; i < node->f4; ofs4 += 4, ofs += 0xC, i++) {
-            obj = *(Obj803EAB08V **) (node->f8 + ofs4);
+            obj = node->f8_o[i];
             if (obj != NULL) {
-                obj->m80093DC0(M2C_FIELD(node->f0 + ofs, s32 *, 0x8));
+                obj->m80093DC0(node->f0[i].f8);
             }
         }
         node = node->fC;
     }
 }
 
-s32 fn_800956C0(Obj803EAC18 *arg0, void *arg1, s32 arg2) {
+s32 fn_800956C0(Obj803EAC18 *arg0, Entry95508 *arg1, s32 arg2) {
     T800956C0_node *node;
     s32 i;
     Obj803EAC18_f94 *p;
@@ -139,8 +145,8 @@ s32 fn_800956C0(Obj803EAC18 *arg0, void *arg1, s32 arg2) {
     node->f8 = fn_8000D7B8(arg2 * 4);
     node->fC = NULL;
     for (i = 0; i < arg2; i++) {
-        ((s32 *)node->f8)[i] = M2C_FIELD(arg1, s32 (**)(void *), 4)(arg0);
-        arg1 = (u8 *)arg1 + 0xC;
+        ((s32 *)node->f8)[i] = arg1->f4(arg0);
+        arg1++;
     }
     p = arg0->f94;
     if (p == NULL) {
@@ -166,7 +172,7 @@ M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
     while (node != NULL) {
         next = node->fC;
         for (i = 0, ofs = 0; i < node->f4; ofs += 4, i++) {
-            obj = *(Obj803EAB08V **) (node->f8 + ofs);
+            obj = node->f8_o[i];
             obj->m800074F8();
         }
         fn_8000D82C(node->f8);
@@ -177,26 +183,14 @@ M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
     arg0->f98 = 0;
 }
 
-/* T_fn_80095848_arg0: what arg0 of fn_80095848 points to */
-typedef struct T_fn_80095848_arg0 { u8 p0[0x4]; } T_fn_80095848_arg0;
-s32 fn_80095848(T_fn_80095848_arg0 *arg0, u32 arg1) {
-    typedef struct Key {
-        u16 id;
-        u8 pad[0xA];
-    } Key;
-    typedef struct Table {
-        Key *keys;
-        int count;
-        s32 *values;
-        struct Table *next;
-    } Table;
-    Table *t;
+s32 fn_80095848(Obj803EAC18 *arg0, u32 arg1) {
+    Obj803EAC18_f94 *t;
     s32 i;
 
-    for (t = M2C_FIELD(arg0, Table **, 0x94); t != NULL; t = t->next) {
-        for (i = 0; i < t->count; i++) {
-            if (t->keys[i].id == arg1) {
-                return t->values[i];
+    for (t = arg0->f94; t != NULL; t = t->fC) {
+        for (i = 0; i < t->f4; i++) {
+            if (t->f0[i].id == arg1) {
+                return t->f8_s[i];
             }
         }
     }
@@ -220,8 +214,8 @@ s32 fn_800958D0(Obj803EAC18 *arg0, s32 arg1) {
     for (node = arg0->f94; node != NULL; node = node->fC) {
         count = node->f4;
         for (i = 0, ofs = 0; i < count; ofs += 0xC, i++) {
-            if (strcmp(M2C_FIELD(node->f0 + ofs, s32 *, 0x8), arg1) == 0) {
-                return ((s32 *)node->f8)[i];
+            if (strcmp(node->f0[i].f8, arg1) == 0) {
+                return node->f8_s[i];
             }
         }
     }
@@ -257,8 +251,8 @@ void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
  node=arg0->f94;
  while(node != NULL) {
  for(i=0,ofs=0,ofs4=0;i<node->f4;ofs+=12,ofs4+=4,i++) {
- obj=*(Obj803EAB08V **)(node->f8+ofs4);
- obj->m8006B61C(data,(s8 *)M2C_FIELD(node->f0+ofs,s32 *,8));
+ obj=node->f8_o[i];
+ obj->m8006B61C(data,(s8 *)node->f0[i].f8);
  }
  node=node->fC;
  }
@@ -304,8 +298,8 @@ void fn_80095AB4(Obj803EAC18 *arg0) {
 }
 #pragma global_optimizer reset
 
-void fn_80095BD4(T_fn_80095848_arg0 *arg0, u16 *arg1, s32 arg2) {
-    s32 fn_80095848(T_fn_80095848_arg0 *, u32);
+void fn_80095BD4(Obj803EAC18 *arg0, u16 *arg1, s32 arg2) {
+    s32 fn_80095848(Obj803EAC18 *, u32);
     u16 *p;
     s32 i;
     T_fn_80095C58_obj *obj;
@@ -320,8 +314,8 @@ void fn_80095BD4(T_fn_80095848_arg0 *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
-void fn_80095C58(T_fn_80095848_arg0 *arg0, u16 *arg1, s32 arg2) {
-    s32 fn_80095848(T_fn_80095848_arg0 *, u32);
+void fn_80095C58(Obj803EAC18 *arg0, u16 *arg1, s32 arg2) {
+    s32 fn_80095848(Obj803EAC18 *, u32);
     u32 mask;
     u16 *p;
     s32 i;
@@ -350,19 +344,19 @@ void fn_80095CC8(void *arg0) {
 }
 
 void *fn_80095D08(void) {
-    extern s32 lbl_8056FE20;
-    if ((void *) lbl_8056FE20 == NULL) {
+    extern Obj803EAC18 *lbl_8056FE20;
+    if (lbl_8056FE20 == NULL) {
         return NULL;
     }
-    return (void *) lbl_8056FE20;
+    return lbl_8056FE20;
 }
 
 s32 fn_80095D1C(s32 arg0) {
-    s32 fn_80095848(T_fn_80095848_arg0 *, u32);
-    extern s32 lbl_8056FE20;
+    s32 fn_80095848(Obj803EAC18 *, u32);
+    extern Obj803EAC18 *lbl_8056FE20;
 
     if (lbl_8056FE20 != 0) {
-        return fn_80095848((T_fn_80095848_arg0 *) lbl_8056FE20, arg0);
+        return fn_80095848(lbl_8056FE20, arg0);
     }
     return 0;
 }
@@ -419,7 +413,7 @@ void fn_80095D3C(void) {
 __declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = fn_80095D3C;
 #pragma force_active reset
 
-s32 lbl_8056FE20 = 0;
+Obj803EAC18 *lbl_8056FE20 = 0;
 
 #pragma explicit_zero_data on
 char lbl_8056F468[6] = "start";

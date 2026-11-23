@@ -456,13 +456,14 @@ void fn_8011225C(Obj803FC1E0 *arg0) {
 }
 
 M2C_UNK fn_80112374(Obj803FC1E0 *arg0, s32 arg1) {
+    Vfn_80112374_arg0 *arg0_s = (Vfn_80112374_arg0 *)arg0;
     M2C_UNK fn_801B3040(void *, s32, s32);
     s32 fn_801B4334(s32, s32);
     void *fn_801B437C(s32);
 
     if (arg1 == 0x2C) {
         fn_801B4334((s32)arg0->f4C, 0x16);
-        fn_801B3040(fn_801B437C(((Vfn_80112374_arg0 *)arg0)->f4C), arg0->f4C->f90, -1);
+        fn_801B3040(fn_801B437C(arg0_s->f4C), arg0->f4C->f90, -1);
         arg0->f8C = lbl_805727E0;
     }
 }

@@ -5,7 +5,9 @@
 /* S_criProcess8026E334_8026B7B4: first parameter of criProcess8026E334 */
 /* S8026B930: first parameter of fn_8026BCBC */
 #define S8026B930_MEMBERS \
-    s16 f0;
+    s16 f0; \
+    u8 p2[0x7E]; \
+    s16 f80;
 typedef struct S8026B930 { S8026B930_MEMBERS } S8026B930;
 /* pointee structs (pointer analysis, s58) */
 /* This file's .rodata from 0x803D1648: the DCT basis (c(k)/2 cos(k pi/16)), then a small table, then the
@@ -134,7 +136,7 @@ void fn_8026BCBC(S8026B930 *arg0, s32 arg1) {
     }
     s = ((s16 *) arg0)[arg1];
     c = lbl_80474160 + arg1 * 0x40;
-    q = (s16 *) ((u8 *) arg0 + 0x80);
+    q = &arg0->f80;
     arg1 = 0x10;
     do {
         t = c[0] * s;

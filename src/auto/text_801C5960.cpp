@@ -270,7 +270,7 @@ M2C_UNK fn_800A6B68(void*,s32,s32); M2C_UNK fn_8037D0E8(void*,s32);
 
 struct {s32 zero;u32 entry[4];s32 id;Vec4Copy pos;u32 rot[4];Vec4Copy scale;s32 flag;s32 unk4C;s32 unk50;} data;
 Variant v;
-Obj80406FD8 *self; Obj80406E20 *old; s32 enabled; void **list; void *table; Obj803FB980 *actor; s32 value; s32 newflags;
+Obj80406FD8 *self; Obj80406E20 *old; s32 enabled; void **list; void *table; Obj80406E20V *actor; s32 value; s32 newflags;
 void **walk; u32 i,count; Obj80406FD8_f60 *p; void *base;
 self=arg0;
 old=(Obj80406E20 *)fn_8019F1A4((u8*)&lbl_8056FFBC->f64,((u32)self->f9C));
@@ -310,7 +310,7 @@ self->f48->f34[self->f9C]=0;
 }
 base=self;if(self)base=&self->f34;
 self->f48->f34[self->f9C]=fn_80140C68(self->f78,base,self->f9C,table,&data,enabled);
-actor=(Obj803FB980 *)(self->f48->f34[self->f9C]);
+actor=(Obj80406E20V *)(self->f48->f34[self->f9C]);
 if(!actor)return 0;
 list[index]=actor;
 fn_800A6B68(&v,1,5);
@@ -321,7 +321,7 @@ fn_801C2FA8(self,self->f9C,0);
 if(state==24 && team!=actor->f3B4)fn_801C04AC(actor,team,0);
 }
 if(fn_801BFF68(actor,1)){
-((Obj80406E20V*)actor)->m801BFFF8();
+actor->m801BFFF8();
 }
 actor->f240=info;
 actor->f6E=hp;actor->f74=mp;actor->f7A=a;actor->f7C=b;

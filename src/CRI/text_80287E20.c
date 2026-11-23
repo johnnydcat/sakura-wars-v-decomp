@@ -111,11 +111,11 @@ s32 fn_80287C54(void);
 
 static inline u8 *fn_80287E70_FindFree(void) {
     s32 i;
-    u8 *e = (u8 *) lbl_8048A698 + 0xC;
+    T_fn_80287E70_e *e = (T_fn_80287E70_e *)((u8 *) lbl_8048A698 + 0xC);
 
-    for (i = 0; i < lbl_8048A698[2]; i++, e += 0x4C) {
-        if (((T_fn_80287E70_e *)e)->f0 == 0) {
-            return e;
+    for (i = 0; i < lbl_8048A698[2]; i++, e++) {
+        if (e->f0 == 0) {
+            return (u8 *)e;
         }
     }
     return NULL;
@@ -291,11 +291,12 @@ typedef struct S80287F10_80287E20 {
     Fn f44;
 } S80287F10_80287E20;
 void fn_80288B94(S80287F10 *arg0, s32 arg1, u8 *arg2) {
+    S80287F10_80287E20 *arg0_s = (S80287F10_80287E20 *)arg0;
     void fn_80287FF4();
     void fn_80288474(void *, s32, s32, u8 *);
     void fn_80288144(void *, s32, s32, u8 *);
     void fn_80288C80(S80287F10 *, u8 *, u8 *);
-    void fn_80288E60(S80287F10 *, u8 *, u8 *);
+    void fn_80288E60(S80287F10 *, T_fn_80288E60_src *, T_fn_80288E60_dst *);
     s32 sa;
     s32 sb;
     s32 a;
@@ -313,12 +314,12 @@ void fn_80288B94(S80287F10 *arg0, s32 arg1, u8 *arg2) {
     } else {
         fn_80288144(arg0, a, b, work);
     }
-    cb = ((S80287F10_80287E20 *)arg0)->f44;
+    cb = arg0_s->f44;
     if (cb == NULL) {
         if (arg0->f4 == 0x10) {
             fn_80288C80(arg0, work, arg2);
         } else {
-            fn_80288E60(arg0, work, arg2);
+            fn_80288E60(arg0, (T_fn_80288E60_src *)work, (T_fn_80288E60_dst *)arg2);
         }
     } else {
         cb(work, arg2, arg0->f3C, arg0->f40);
@@ -336,7 +337,7 @@ f64 nearValue=arg0->f3C;
 f64 farValue=arg0->f40;
 f64 scale,a,b;
 struct {f64 value;} t;
-const f32 *constants=lbl_803D2500;
+T_lbl_803D2500 *constants =(T_lbl_803D2500 *)lbl_803D2500;
 u32 one;
 s32 i;
 union { f64 d; u32 w[2]; } u;
@@ -361,10 +362,10 @@ dst[15]=src[15]>>15;
 src+=16;dst+=16;
 }
 } else {
-scale=((T_lbl_803D2500 *)constants)->f10/(farValue-nearValue);
-a=((T_lbl_803D2500 *)constants)->f18*farValue;
+scale=constants->f10/(farValue-nearValue);
+a=constants->f18*farValue;
 a=a*scale;
-t.value=((T_lbl_803D2500 *)constants)->f18*scale;
+t.value=constants->f18*scale;
 t.value*=nearValue;
 b=farValue*t.value;
 one=1;
@@ -372,15 +373,15 @@ for(i=0;i<256;i++) {
 if(*src==0) *src=one;
 u.w[1]=*src;
 u.w[0]=0x43300000;
-*dst=(s16)(a-b/(farValue*(u.d-((T_lbl_803D2500 *)constants)->f28)/((T_lbl_803D2500 *)constants)->f20));
+*dst=(s16)(a-b/(farValue*(u.d-constants->f28)/constants->f20));
 src++; dst++;
 }
 }
 }
 
-void fn_80288E60(S80287F10 *arg0, u8 *arg1, u8 *arg2);
+void fn_80288E60(S80287F10 *arg0, T_fn_80288E60_src *arg1, T_fn_80288E60_dst *arg2);
 
-void fn_80288E60(S80287F10 *arg0, u8 *arg1, u8 *arg2) {
+void fn_80288E60(S80287F10 *arg0, T_fn_80288E60_src *arg1, T_fn_80288E60_dst *arg2) {
     extern const f32 lbl_803D2500[];
     s32 __cvt_fp2unsigned(f64);
     u32 *src;
@@ -390,37 +391,37 @@ void fn_80288E60(S80287F10 *arg0, u8 *arg1, u8 *arg2) {
     f64 scale, a, b;
     struct { f64 value; } t;
     struct { f64 value; } x;
-    const f32 *constants = lbl_803D2500;
+    T_lbl_803D2500 *constants = (T_lbl_803D2500 *)lbl_803D2500;
     s32 i;
     union { f64 d; u32 w[2]; } u;
 
     if (lbl_8048A698[1] == 1) {
         for (i = 0; i < 16; i++) {
-            ((T_fn_80288E60_dst *)arg2)->f0 = (s32) ((((T_fn_80288E60_src *)arg1)->f0 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f4 = (s32) ((((T_fn_80288E60_src *)arg1)->f4 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f8 = (s32) ((((T_fn_80288E60_src *)arg1)->f8 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->fC = (s32) ((((T_fn_80288E60_src *)arg1)->fC << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f10 = (s32) ((((T_fn_80288E60_src *)arg1)->f10 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f14 = (s32) ((((T_fn_80288E60_src *)arg1)->f14 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f18 = (s32) ((((T_fn_80288E60_src *)arg1)->f18 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f1C = (s32) ((((T_fn_80288E60_src *)arg1)->f1C << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f20 = (s32) ((((T_fn_80288E60_src *)arg1)->f20 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f24 = (s32) ((((T_fn_80288E60_src *)arg1)->f24 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f28 = (s32) ((((T_fn_80288E60_src *)arg1)->f28 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f2C = (s32) ((((T_fn_80288E60_src *)arg1)->f2C << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f30 = (s32) ((((T_fn_80288E60_src *)arg1)->f30 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f34 = (s32) ((((T_fn_80288E60_src *)arg1)->f34 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f38 = (s32) ((((T_fn_80288E60_src *)arg1)->f38 << 1) & 0xFFFFFF00);
-            ((T_fn_80288E60_dst *)arg2)->f3C = (s32) ((((T_fn_80288E60_src *)arg1)->f3C << 1) & 0xFFFFFF00);
-            arg1 += 0x40;
-            arg2 += 0x40;
+            arg2->f0 = (s32) ((arg1->f0 << 1) & 0xFFFFFF00);
+            arg2->f4 = (s32) ((arg1->f4 << 1) & 0xFFFFFF00);
+            arg2->f8 = (s32) ((arg1->f8 << 1) & 0xFFFFFF00);
+            arg2->fC = (s32) ((arg1->fC << 1) & 0xFFFFFF00);
+            arg2->f10 = (s32) ((arg1->f10 << 1) & 0xFFFFFF00);
+            arg2->f14 = (s32) ((arg1->f14 << 1) & 0xFFFFFF00);
+            arg2->f18 = (s32) ((arg1->f18 << 1) & 0xFFFFFF00);
+            arg2->f1C = (s32) ((arg1->f1C << 1) & 0xFFFFFF00);
+            arg2->f20 = (s32) ((arg1->f20 << 1) & 0xFFFFFF00);
+            arg2->f24 = (s32) ((arg1->f24 << 1) & 0xFFFFFF00);
+            arg2->f28 = (s32) ((arg1->f28 << 1) & 0xFFFFFF00);
+            arg2->f2C = (s32) ((arg1->f2C << 1) & 0xFFFFFF00);
+            arg2->f30 = (s32) ((arg1->f30 << 1) & 0xFFFFFF00);
+            arg2->f34 = (s32) ((arg1->f34 << 1) & 0xFFFFFF00);
+            arg2->f38 = (s32) ((arg1->f38 << 1) & 0xFFFFFF00);
+            arg2->f3C = (s32) ((arg1->f3C << 1) & 0xFFFFFF00);
+            arg1++;
+            arg2++;
         }
     } else {
         src = (u32 *) arg1;
         dst = (s32 *) arg2;
-        scale = ((T_lbl_803D2500 *)constants)->f10 / (farValue - nearValue);
-        t.value = ((T_lbl_803D2500 *)constants)->f30 * scale;
-        x.value = ((T_lbl_803D2500 *)constants)->f30 * farValue;
+        scale = constants->f10 / (farValue - nearValue);
+        t.value = constants->f30 * scale;
+        x.value = constants->f30 * farValue;
         t.value *= nearValue;
         a = x.value * scale;
         b = farValue * t.value;
@@ -430,7 +431,7 @@ void fn_80288E60(S80287F10 *arg0, u8 *arg1, u8 *arg2) {
             }
             u.w[1] = *src;
             u.w[0] = 0x43300000;
-            *dst = __cvt_fp2unsigned(a - b / (farValue * (u.d - ((T_lbl_803D2500 *)constants)->f28) / ((T_lbl_803D2500 *)constants)->f20));
+            *dst = __cvt_fp2unsigned(a - b / (farValue * (u.d - constants->f28) / constants->f20));
             src++;
             dst++;
         }

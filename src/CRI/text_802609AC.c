@@ -850,7 +850,7 @@ case 253:
 case 255:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=6;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -870,7 +870,7 @@ case 249:
 case 251:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=6;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -888,7 +888,7 @@ case 238:
 case 239:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -907,7 +907,7 @@ case 236:
 case 237:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -924,7 +924,7 @@ continue;
 case 235:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -942,7 +942,7 @@ continue;
 case 234:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -959,7 +959,7 @@ continue;
 case 233:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -977,7 +977,7 @@ continue;
 case 232:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1015,7 +1015,7 @@ case 221:
 case 223:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=6;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1034,7 +1034,7 @@ case 217:
 case 219:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=6;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1051,7 +1051,7 @@ case 206:
 case 207:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1069,7 +1069,7 @@ case 204:
 case 205:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1085,7 +1085,7 @@ continue;
 case 203:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1102,7 +1102,7 @@ continue;
 case 202:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1118,7 +1118,7 @@ continue;
 case 201:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1135,7 +1135,7 @@ continue;
 case 200:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1170,7 +1170,7 @@ case 126:
 case 127:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1189,7 +1189,7 @@ case 124:
 case 125:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1206,7 +1206,7 @@ continue;
 case 119:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1224,7 +1224,7 @@ continue;
 case 118:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1259,7 +1259,7 @@ case 110:
 case 111:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1277,7 +1277,7 @@ case 108:
 case 109:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1293,7 +1293,7 @@ continue;
 case 103:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1310,7 +1310,7 @@ continue;
 case 102:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1342,7 +1342,7 @@ continue;
 case 95:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[3];index=(s8)raw;
+raw=scan[3];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1360,7 +1360,7 @@ continue;
 case 94:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[3];index=(s8)raw;
+raw=scan[3];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1392,7 +1392,7 @@ continue;
 case 87:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[3];index=(s8)raw;
+raw=scan[3];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1409,7 +1409,7 @@ continue;
 case 86:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[3];index=(s8)raw;
+raw=scan[3];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1439,7 +1439,7 @@ continue;
 case 79:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*4)*arg1->f20[index])>>4)-1)|1;
@@ -1457,7 +1457,7 @@ continue;
 case 78:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*4)*arg1->f20[index])>>4)-1)|1;
@@ -1489,7 +1489,7 @@ continue;
 case 71:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*4)*arg1->f20[index])>>4)-1)|1;
@@ -1506,7 +1506,7 @@ continue;
 case 70:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*4)*arg1->f20[index])>>4)-1)|1;
@@ -1927,13 +1927,13 @@ continue;
 case 254:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
  quant=-quant;
  *dest=(quant*arg0->f9B4[index]+0x400)>>11;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1945,13 +1945,13 @@ goto finish;
 case 250:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
  quant=-quant;
  *dest=(quant*arg0->f9B4[index]+0x400)>>11;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1969,7 +1969,7 @@ case 246:
 case 247:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=5;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1981,12 +1981,12 @@ goto finish;
 case 222:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
  *dest=(quant*arg0->f9B4[index]+0x400)>>11;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -1998,12 +1998,12 @@ goto finish;
 case 218:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
  *dest=(quant*arg0->f9B4[index]+0x400)>>11;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2021,7 +2021,7 @@ case 214:
 case 215:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=5;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2040,7 +2040,7 @@ case 122:
 case 123:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=6;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2055,7 +2055,7 @@ case 106:
 case 107:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=6;
-raw=((u8 *)scan)[2];index=(s8)raw;
+raw=scan[2];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2067,7 +2067,7 @@ case 92:
 case 93:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[3];index=(s8)raw;
+raw=scan[3];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2080,7 +2080,7 @@ case 84:
 case 85:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[3];index=(s8)raw;
+raw=scan[3];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2092,7 +2092,7 @@ case 76:
 case 77:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*4)*arg1->f20[index])>>4)-1)|1;
@@ -2105,7 +2105,7 @@ case 68:
 case 69:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=7;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*4)*arg1->f20[index])>>4)-1)|1;
@@ -2116,7 +2116,7 @@ goto finish;
 case 62:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[4];index=(s8)raw;
+raw=scan[4];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2128,7 +2128,7 @@ goto finish;
 case 58:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[4];index=(s8)raw;
+raw=scan[4];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2139,7 +2139,7 @@ goto finish;
 case 54:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[5];index=(s8)raw;
+raw=scan[5];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2151,7 +2151,7 @@ goto finish;
 case 50:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[5];index=(s8)raw;
+raw=scan[5];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*2)*arg1->f20[index])>>4)-1)|1;
@@ -2162,7 +2162,7 @@ goto finish;
 case 46:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*6)*arg1->f20[index])>>4)-1)|1;
@@ -2174,7 +2174,7 @@ goto finish;
 case 42:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
-raw=((u8 *)scan)[1];index=(s8)raw;
+raw=scan[1];index=(s8)raw;
  arg1->f14=index;
  dest=arg1->f1C+index;
  quant=((((arg1->f24*6)*arg1->f20[index])>>4)-1)|1;
@@ -2644,7 +2644,7 @@ typedef struct V_fn_8026B0B4_range_start {
     u8 f3;
 } V_fn_8026B0B4_range_start;
 s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
-    typedef struct { u8 *start; s32 size; } Range8026B0B4;
+    typedef struct { V_fn_8026B0B4_range_start *start; s32 size; } Range8026B0B4;
     typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Out8026B0B4;
     void fn_8026B214(S80256B18 *, void **, void *, s16);
     u32 min;
@@ -2668,8 +2668,8 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
         }
         ((V_fn_8026B0B4_arg1 *)*arg1)->f18(arg1, 1, 0x7FFFFFFF, &range);
         ((V_fn_8026B0B4_arg1 *)*arg1)->f1C(arg1, 1, &range);
-        if (range.size >= 4 && (fn_802573D0(range.start) & 1)) {
-            u32 v = ((V_fn_8026B0B4_range_start *)range.start)->f3 | 0x100;
+        if (range.size >= 4 && (fn_802573D0((u8 *)range.start) & 1)) {
+            u32 v = range.start->f3 | 0x100;
             if (min <= v) {
                 min = v;
             } else {
@@ -2709,6 +2709,7 @@ typedef struct V_fn_8026B214_arg0 {
     void (*fC60)(void *,void **);
 } V_fn_8026B214_arg0;
 void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
+    V_fn_8026B214_arg0 *arg0_s = (V_fn_8026B214_arg0 *)arg0;
     BufRange sp8;
     u32 acc,next;
     s32 bits;
@@ -2782,7 +2783,7 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
     SJ_SplitChunk((BufRange*)(&arg0->fD2C),((u32)p+((bits-mask+7)>>3)-8)-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
     ((V_fn_8026B214_arg1 *)*arg1)->f20(arg1,0,&arg0->fD2C);
     ((V_fn_8026B214_arg1 *)*arg1)->f1C(arg1,1,&sp8);
-    ((V_fn_8026B214_arg0 *)arg0)->fC60(arg0,arg1);
+    arg0_s->fC60(arg0,arg1);
     if(arg0->fCD8>=arg0->fCE4) ((s32 *)arg2)[5]=1;
     ((s32 *)arg2)[0]=arg0->fBE8-t27;
     ((s32 *)arg2)[1]=arg0->fBEC-t26;

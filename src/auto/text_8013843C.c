@@ -215,7 +215,8 @@ struct UnkSelectionOwner {
     UnkSelection selection;
 };
 extern "C" static inline void SelectionSet(T_fn_801388CC_obj *obj, s32 value) {
-    ((UnkSelectionOwner *)obj)->selection.v03(value, 1);
+    UnkSelectionOwner *obj_s = (UnkSelectionOwner *)obj;
+    obj_s->selection.v03(value, 1);
 }
 
 struct Unk4CC {
@@ -226,7 +227,8 @@ struct Unk4CC {
 };
 
 static inline void CallUnk4CCV06(void *obj, s32 arg) {
-    ((Unk4CC *) obj)->v06(arg);
+    Unk4CC *obj_v = (Unk4CC *)obj;
+    obj_v->v06(arg);
 }
 
 extern "C" M2C_UNK fn_801A47CC(s32);
@@ -538,7 +540,7 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
     extern const f32 lbl_80572D58;
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FF68 *lbl_8056FF68;
-    Obj80406808 *obj;
+    Obj80406E20V *obj;
     s32 ret;
     s32 count;
     s32 len;
@@ -548,7 +550,7 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
     arg0->f14 = ((u8 *)lbl_803FFF8C) + 0xC;
     arg0->f34 = 0;
     arg0->f38_f = lbl_80572D58;
-    obj = (Obj80406808 *)arg0->f2C;
+    obj = (Obj80406E20V *)arg0->f2C;
     count = obj->f9C;
     ret = fn_801B4334((s32) obj, 0x2710);
     if (ret != 0 && count != 0) {
@@ -566,22 +568,22 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
         if (lbl_8056FF6C == 0) {
             lbl_8056FF68->f250 = 1;
         }
-        obj = (Obj80406808 *)arg0->f2C;
+        obj = (Obj80406E20V *)arg0->f2C;
         obj->f48 = 2;
-        obj = (Obj80406808 *)arg0->f2C;
+        obj = (Obj80406E20V *)arg0->f2C;
         obj->f54 |= 0x10;
-        obj = (Obj80406808 *)arg0->f2C;
+        obj = (Obj80406E20V *)arg0->f2C;
         obj->fAC |= 0x200;
-        obj = (Obj80406808 *)arg0->f2C;
-        ((Obj80406E20V *) obj)->m801BE074(0x1B, 1, -1);
+        obj = (Obj80406E20V *)arg0->f2C;
+        obj->m801BE074(0x1B, 1, -1);
     } else {
         s32 a;
         a = 0x1A;
-        obj = (Obj80406808 *)arg0->f2C;
+        obj = (Obj80406E20V *)arg0->f2C;
         if ((u32) count == 1) {
             a = 0x19;
         }
-        ((Obj80406E20V *) obj)->m801BE074(a, 1, -1);
+        obj->m801BE074(a, 1, -1);
     }
     fn_8000ECA8(((u8 *)lbl_803BF468));
     return arg0;

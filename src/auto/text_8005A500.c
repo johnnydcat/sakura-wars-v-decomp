@@ -145,13 +145,14 @@ typedef struct V_fn_8005A500_arg0 {
     s32 f74;
 } V_fn_8005A500_arg0;
 void *fn_8005A500(Obj803E6CB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    V_fn_8005A500_arg0 *arg0_s = (V_fn_8005A500_arg0 *)arg0;
     void *fn_80022978();
     void fn_8005AA7C(Obj803E6CB8 *, f32);
 
     u32 raw;
 
     fn_80022978(arg0, arg1, arg2, arg3);
-    ((V_fn_8005A500_arg0 *)arg0)->f4 = lbl_803E6CB8;
+    arg0_s->f4 = lbl_803E6CB8;
     raw = **arg0->f2C;
     if ((((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 0) {
         arg0->f0 |= 0x40000000;

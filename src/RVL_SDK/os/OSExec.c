@@ -88,29 +88,29 @@ s32 PackArgs(void *arg0, s32 arg1, s32 *arg2) {
     u32 j;
     s32 n;
     u32 offset;
-    u8 *base;
+    T_fn_8034D510_base *base;
 
     base = arg0;
     memset(base, 0, 0x2000);
     if (arg1 == 0) {
-        ((T_fn_8034D510_base *)base)->f8 = 0;
+        base->f8 = 0;
     } else {
-        top = base + 0x2000;
+        top = (u8 *)base + 0x2000;
         n = arg1;
         while (--arg1 >= 0) {
             s = (u8 *)arg2[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            arg2[arg1] = top - base;
+            arg2[arg1] = top - (u8 *)base;
         }
-        offset = (u32)(top - base) & ~3;
-        dst = (s32 *)(base + offset);
+        offset = (u32)(top - (u8 *)base) & ~3;
+        dst = (s32 *)((u8 *)base + offset);
         dst -= n + 1;
         for (j = 0; j < n + 1; j++) {
             dst[j] = arg2[j];
         }
         dst[-1] = n;
-        ((T_fn_8034D510_base *)base)->f8 = (u8 *)(dst - 1) - base;
+        base->f8 = (u8 *)(dst - 1) - (u8 *)base;
     }
     return 1;
 }
@@ -147,33 +147,33 @@ s32 PackInstallerArgs(void *arg0,s32 arg1,s32 *arg2) {
  s32 *dst;
  u32 j;
  u32 offset;
- u8 *base;
+ T_fn_8034D510_base *base;
  u8 *top;
  base=arg0;
  memset(base,0,0x2000);
- if(arg1==0) ((T_fn_8034D510_base *)base)->f8=0;
+ if(arg1==0) base->f8=0;
  else {
- top=base+0x2000;
+ top=(u8 *)base+0x2000;
  n=arg1;
  while(--arg1>=0) {
  if(arg1<2 || arg1%2) {
  s=(u8*)arg2[arg1];
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
- arg2[arg1]=top-base;
+ arg2[arg1]=top-(u8 *)base;
  } else {
  s=(u8*)arg2[arg1];
  top-=wcslen(s)*4+1;
  Utf16ToArg((s8*)top,(s8*)s);
- arg2[arg1]=top-base;
+ arg2[arg1]=top-(u8 *)base;
  }
  }
- offset=(u32)(top-base)&~3;
- dst=(s32*)(base+offset);
+ offset=(u32)(top-(u8 *)base)&~3;
+ dst=(s32*)((u8 *)base+offset);
  dst-=n+1;
  for(j=0;j<(u32)(n+1);j++) dst[j]=arg2[j];
  dst[-1]=n;
- ((T_fn_8034D510_base *)base)->f8=(u8*)(dst-1)-base;
+ base->f8=(u8*)(dst-1)-(u8 *)base;
  }
  return 1;
 }
@@ -359,7 +359,7 @@ u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
 void (*finish)(void);s32 (*mainfn)(void**,u32*,u32*);void (*init)(void*);
-ImgHeader *header; s32 *params,*copy; u8 *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
+ImgHeader *header; s32 *params,*copy; T_fn_8034DED0_lowmem *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
 OSDisableInterrupts();
 if(__OSInReboot)lbl_80570718=*(s32*)0x80003194;
 __OSRestoreCodeExecOnMEM1(0xBA2CF);
@@ -394,7 +394,7 @@ while(mainfn(&dest,&size,&fileOffset)){
 loadOffset=fileOffset>>__DVDLayoutFormat;loadSize=size;loadDest=dest;DVDReadAbsAsyncPrio(bc0,loadDest,loadSize,loadOffset,0,0);while(DVDGetCommandBlockStatus(bc0)!=0){if(DVDGetCommandBlockStatus(bc0)>2||DVDGetCommandBlockStatus(bc0)<0)__OSReturnToMenuForError();}
 }
 entry=((s32(*)(void))finish)();
-lowmem=(u8*)0x80000000; ((T_fn_8034DED0_lowmem *)lowmem)->f3180=((T_fn_8034DED0_lowmem *)lowmem)->f0;lowmem[0x3184]=0x80;
+lowmem=(T_fn_8034DED0_lowmem *)0x80000000; lowmem->f3180=lowmem->f0;((u8 *)lowmem)[0x3184]=0x80;
 copy=SaveExecParamsDED0(params);
 *(volatile u32*)0xCC003024=7;OSDisableInterrupts();((void(*)(u32))Run)(entry);
 }else{

@@ -44,7 +44,6 @@ typedef struct T_fn_801B4214_p T_fn_801B4214_p;
 typedef struct T_fn_801B4334_p T_fn_801B4334_p;
 typedef struct T_fn_801B437C_cur T_fn_801B437C_cur;
 typedef struct T_fn_801B444C_p T_fn_801B444C_p;
-typedef struct T_801B3688_23 T_801B3688_23;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x54]; \
     struct T_lbl_8056FFBC_f54 *f54;
@@ -156,10 +155,6 @@ struct T_fn_801B437C_cur { T_fn_801B437C_cur_MEMBERS };
     u8 pF8[0x8]; \
     f32 f100;
 struct T_fn_801B444C_p { T_fn_801B444C_p_MEMBERS };
-#define T_801B3688_23_MEMBERS \
-    u8 p0[0x42]; \
-    u16 f42;
-struct T_801B3688_23 { T_801B3688_23_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -177,7 +172,7 @@ extern void *lbl_8056FF88;
 
 M2C_UNK fn_80362BB0(s32);
 
-s32 *fn_801C116C(void *);
+Vfn_801B3780_0 *fn_801C116C(void *);
 
 typedef struct EmbeddedAt14 {
     u8 pad[0x14];
@@ -298,7 +293,7 @@ prev=(N_fn_801B3780_cur *)cur; cur=(S801B3040 *)(cur->fF4);
 if(!prev) arg0->f3E0=p;
 else prev->fF4=p;
 p->fF4=cur;
-index=((Vfn_801B3780_0 *)(fn_801C116C(arg0)))->f13C;
+index=fn_801C116C(arg0)->f13C;
 table=lbl_8056FFBC->f54;
 if(table) {
 data=table->f48;
@@ -484,9 +479,10 @@ e=next;
 }
 if((u32)arg1!=fn_8000FCE0()) fn_8000FB90(arg1);
 mgr=lbl_805709A0;
-if(state!=((T_801B3688_23 *)((S80362BB0 *)mgr)->f120)->f42) {
+    S80362BB0 *mgr_s = (S80362BB0 *)mgr;
+if(state!=(mgr_s->f120)->f42) {
 fn_80362BB0(mgr);
-((T_801B3688_23 *)((S80362BB0 *)mgr)->f120)->f42=(u64)state&0xFFFF;
+(mgr_s->f120)->f42=(u64)state&0xFFFF;
 }
 }
 }

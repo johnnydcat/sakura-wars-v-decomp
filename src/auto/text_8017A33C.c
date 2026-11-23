@@ -963,6 +963,7 @@ if(count==0)fn_8037D0E8(obj,0);
 }
 
 void *fn_8017BCF0(Obj80404240 *arg0, s32 arg1) {
+    Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     M2C_UNK fn_8000D810(void *);
@@ -975,7 +976,7 @@ void *fn_8017BCF0(Obj80404240 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         fn_8019A2F0((char *)&arg0->f2C0, 0);
         if (arg0 != NULL) {
-            if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
+            if (&arg0_s->field2B0 != NULL) {
                 obj = arg0->f2B0;
                 if (obj != NULL) {
                     count = obj->f8 - 1;

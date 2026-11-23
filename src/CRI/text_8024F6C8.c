@@ -15,11 +15,14 @@ typedef struct T_fn_802517D8_p T_fn_802517D8_p;
     s32 f8;
 struct S8024BC74_f4BC { S8024BC74_f4BC_MEMBERS };
 #define T_fn_80251794_p_MEMBERS \
-    u8 p0[0x30]; \
+    u8 p0[0x28]; \
+    void (*f28)(s32, s32); \
+    u8 p2C[0x4]; \
     s32 f30;
 struct T_fn_80251794_p { T_fn_80251794_p_MEMBERS };
 #define T_fn_802517D8_p_MEMBERS \
-    u8 p0[0x30]; \
+    u8 p0[0x2C]; \
+    void (*f2C)(s32, s32); \
     s32 f30;
 struct T_fn_802517D8_p { T_fn_802517D8_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
@@ -653,7 +656,7 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  void MWSFSVR_SetHnMwplySvrFlg();
  void fn_80252F08();
  s32 fn_8027E83C();
- s32 fn_80251420(void *);
+ s32 fn_80251420(MWPLY_OBJ *);
  extern const char lbl_803CF5AC[];
  extern MWSFD_TRREC lbl_80412734;
  extern void *lbl_8046E738[];
@@ -898,30 +901,30 @@ s32 fn_80250B48(MWSFD_CRPRM *arg0) {
  return (s32)p;
 }
 
-s32 fn_80251420(void *arg0);
+s32 fn_80251420(MWPLY_OBJ *arg0);
 
-s32 fn_80251420(void *arg0) {
+s32 fn_80251420(MWPLY_OBJ *arg0) {
     s32 fn_8024E93C();
     s32 MWSFD_Malloc(void *, s32);
     void fn_80255404(void *);
     s32 fn_8024EBDC(void *);
     M2C_UNK MWSFSVM_Error(s32, ...);
     extern const char lbl_803CF5AC[];
-    void *p;
+    MWSFD_CRPRM *p;
     s32 temp;
     s32 result;
     s32 result2;
 
-    p = (u8 *) arg0 + 8;
-    temp = fn_8024E93C(((MWPLY_OBJ *)arg0)->prm.max_width, ((MWSFD_CRPRM *)p)->max_height);
+    p = &arg0->prm;
+    temp = fn_8024E93C(arg0->prm.max_width, p->max_height);
     result = MWSFD_Malloc(arg0, temp);
     if (result == 0) {
         MWSFSVM_Error((s32) (lbl_803CF5AC + 0x572));
         fn_80255404(arg0);
         return -1;
     }
-    ((MWPLY_OBJ *)arg0)->sfx_wk = result;
-    ((MWPLY_OBJ *)arg0)->sfx_wksiz = temp;
+    arg0->sfx_wk = result;
+    arg0->sfx_wksiz = temp;
     if (fn_8024EBDC(p) == 1) {
         result2 = MWSFD_Malloc(arg0, 0x20000);
         if (result2 == 0) {
@@ -929,11 +932,11 @@ s32 fn_80251420(void *arg0) {
             fn_80255404(arg0);
             return -1;
         }
-        ((MWPLY_OBJ *)arg0)->x4C4 = result2;
-        ((MWPLY_OBJ *)arg0)->x4C8 = 0x20000;
+        arg0->x4C4 = result2;
+        arg0->x4C8 = 0x20000;
     } else {
-        ((MWPLY_OBJ *)arg0)->x4C4 = 0;
-        ((MWPLY_OBJ *)arg0)->x4C8 = 0;
+        arg0->x4C4 = 0;
+        arg0->x4C8 = 0;
     }
     return 0;
 }
@@ -1043,30 +1046,22 @@ s32 fn_80251760(void *arg0, s32 arg1) {
     return var_r6;
 }
 
-typedef struct T_fn_80251794_p_2 {
-    u8 pad0[0x28];
-    void (*f28)(s32, s32);
-} T_fn_80251794_p_2;
 void fn_80251794(s32 arg0) {
     void *MWSFLIB_GetLibWorkPtr();
     T_fn_80251794_p *p = MWSFLIB_GetLibWorkPtr();
 
-    ((T_fn_80251794_p_2 *)p)->f28(p->f30, arg0);
+    p->f28(p->f30, arg0);
 }
 
 void fn_802517D4(void) {
 
 }
 
-typedef struct T_fn_802517D8_p_2 {
-    u8 pad0[0x2C];
-    void (*f2C)(s32, s32);
-} T_fn_802517D8_p_2;
 M2C_UNK fn_802517D8(s32 arg0) {
     void *MWSFLIB_GetLibWorkPtr();
     T_fn_802517D8_p *p = MWSFLIB_GetLibWorkPtr();
 
-    ((T_fn_802517D8_p_2 *)p)->f2C(p->f30, arg0);
+    p->f2C(p->f30, arg0);
 }
 
 typedef struct T_fn_80251818_data T_fn_80251818_data;

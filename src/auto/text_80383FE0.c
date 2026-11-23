@@ -132,7 +132,7 @@ typedef struct CollVec4 {
     f32 z;
     f32 w;
 } CollVec4;
-typedef struct HitRecord60 { u32 words[9]; f32 distance; u32 id; u32 tag; union { u32 triangle[12]; CollVec4 f30; }; } HitRecord60;
+typedef struct HitRecord60 { union { u32 words[9]; struct { CollVec4 v0; CollVec4 v10; }; }; f32 distance; u32 id; u32 tag; union { u32 triangle[12]; struct { CollVec4 f30; CollVec4 f40; CollVec4 f50; }; }; } HitRecord60;
 typedef struct S80383FE0 {
     u8 p0[0x8];
     CollVec4 f8;
@@ -141,18 +141,10 @@ typedef struct S80383FE0 {
     f32 f2C;
     u32 f30;
     u32 f34;
-    f32 f38;
-    f32 f3C;
-    f32 f40;
-    f32 f44;
-    f32 f48;
-    f32 f4C;
-    f32 f50;
-    f32 f54;
-    f32 f58;
-    f32 f5C;
-    f32 f60;
-    f32 f64;
+    union {
+        struct { f32 f38; f32 f3C; f32 f40; f32 f44; f32 f48; f32 f4C; f32 f50; f32 f54; f32 f58; f32 f5C; f32 f60; f32 f64; };
+        struct { CollVec4 v38; CollVec4 v48; CollVec4 v58; }; /* the hit triangle */
+    };
     void *f68;
     u32 f6C;
     u32 f70;
@@ -181,6 +173,7 @@ typedef struct { u32 w; } W4;
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma opt_propagation off
 extern "C" s32 fn_80383FE0(S80383FE0 *arg0, S80383FE0_p1 *arg1, void *arg2) {
+    HitTest *arg0_s = (HitTest *)arg0;
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
 extern void (*lbl_80570AC4)(void *);
@@ -243,7 +236,7 @@ tri[2].y=v2->y;
 tri[2].z=v2->z;
 tri[2].w=v2->w;
 }
-if(((HitTest*)arg0)->test(tri)){
+if(arg0_s->test(tri)){
 arg0->f38=((f32*)tri)[0];
 arg0->f3C=((f32*)tri)[1];
 arg0->f40=((f32*)tri)[2];
@@ -259,15 +252,15 @@ arg0->f64=((f32*)tri)[11];
 arg0->f34=arg0->f6C;
 arg0->f30=arg0->f70;
 dst=(HitRecord60*)&lbl_8056B770[lbl_80570AC0];
-*(CollVec4*)dst=arg0->f8;
-*(CollVec4*)((u8*)dst+16)=arg0->f18;
+dst->v0=arg0->f8;
+dst->v10=arg0->f18;
 dst->words[8]=arg0->f28;
 dst->distance=arg0->f2C;
 dst->id=arg0->f30;
 dst->tag=arg0->f34;
-dst->f30=M2C_FIELD(arg0,CollVec4*,56);
-*(CollVec4*)((u8*)dst+64)=M2C_FIELD(arg0,CollVec4*,72);
-*(CollVec4*)((u8*)dst+80)=M2C_FIELD(arg0,CollVec4*,88);
+dst->f30=arg0->v38;
+dst->f40=arg0->v48;
+dst->f50=arg0->v58;
 if(lbl_80570AC4)fn_80383FCC(dst);
 if(nearest>arg0->f2C){
 nearest=arg0->f2C;result=1;

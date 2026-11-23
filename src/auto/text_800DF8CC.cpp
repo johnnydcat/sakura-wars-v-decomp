@@ -194,7 +194,7 @@ typedef struct V_fn_800DF998_obj_off {
     s32 f94;
     s32 f98;
 } V_fn_800DF998_obj_off;
-void *fn_800DF998(void *arg0, void *arg1, s32 arg2,T_800DF8CC_2 *arg3) {
+void *fn_800DF998(Obj803EDB70 *arg0, void *arg1, s32 arg2,T_800DF8CC_2 *arg3) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK __construct_array(void*,void*,void*,s32,s32);
     void *fn_800DF8F8(void *, s32);
@@ -220,6 +220,7 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2,T_800DF8CC_2 *arg3) {
     void fn_800DFDF0(Obj803EDB70 *);
 
     u8 *obj = (u8 *)arg0;
+    Obj803EDB70 *self = arg0;
     s32 *p;
     s32 off;
     u32 v;
@@ -229,47 +230,47 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2,T_800DF8CC_2 *arg3) {
     f32 zero;
 
     fn_800177E8(arg0, (s32)arg1);
-    ((Obj803EDB70 *)obj)->f10 = lbl_803EDB70;
+    self->f10 = lbl_803EDB70;
     fn_800DF938((S800DF8D8 *)(obj + 0x6C), (void *)(lbl_803EDB70));
     __construct_array(obj + 0x84, fn_800DF8D8, fn_800DF8F8, 0x18, 5);
-    ((Obj803EDB70 *)obj)->f4 = 0;
-    ((Obj803EDB70 *)obj)->f34 = 0;
-    ((Obj803EDB70 *)obj)->f38 = 0;
-    ((Obj803EDB70 *)obj)->f3C = 0;
-    ((Obj803EDB70 *)obj)->f40 = 0;
-    ((Obj803EDB70 *)obj)->f44 = 0;
-    ((Obj803EDB70 *)obj)->f48 = 0;
-    ((Obj803EDB70 *)obj)->f4C = arg2;
-    ((Obj803EDB70 *)obj)->f50 = arg3;
-    ((Obj803EDB70 *)obj)->f54 = 0;
-    ((Obj803EDB70 *)obj)->f58 = 0;
-    ((Obj803EDB70 *)obj)->f5C = 0;
-    fn_800DFDF0((Obj803EDB70 *)obj);
+    self->f4 = 0;
+    self->f34 = 0;
+    self->f38 = 0;
+    self->f3C = 0;
+    self->f40 = 0;
+    self->f44 = 0;
+    self->f48 = 0;
+    self->f4C = arg2;
+    self->f50 = arg3;
+    self->f54 = 0;
+    self->f58 = 0;
+    self->f5C = 0;
+    fn_800DFDF0(self);
     q = (Obj803DFCB0 *)fn_8000D760(0x218);
     if (q != NULL) {
         q = (Obj803DFCB0 *)fn_8001480C(q, 0);
     }
-    ((Obj803EDB70 *)obj)->f3C = q;
+    self->f3C = q;
     zero = 35.0f;
     q->f30 = zero;
     q->f34 = zero;
-    ((Obj803EDB70 *)obj)->f3C->f1B0 = fn_800D88EC();
-    ((Obj803EDB70 *)obj)->f60 = fn_800081D0();
-    ((Obj803EDB70 *)obj)->f64 = fn_80008058() == 1 ? 0 : fn_800081D0();
+    self->f3C->f1B0 = fn_800D88EC();
+    self->f60 = fn_800081D0();
+    self->f64 = fn_80008058() == 1 ? 0 : fn_800081D0();
     fn_80008738();
     v = fn_80007D5C();
-    ((Obj803EDB70 *)obj)->f6C = v;
-    if (((Obj803EDB70 *)obj)->f60 != 0) {
+    self->f6C = v;
+    if (self->f60 != 0) {
         v = v > ((u32 (*)(void *))fn_800DFDB4)(obj) ? v : ((u32 (*)(void *))fn_800DFDB4)(obj);
     }
-    ((Obj803EDB70 *)obj)->f74 = v;
-    ((Obj803EDB70 *)obj)->f70 = v != ((u32)((Obj803EDB70 *)obj)->f6C);
-    if (((Obj803EDB70 *)obj)->f60 != 0) {
+    self->f74 = v;
+    self->f70 = v != ((u32)self->f6C);
+    if (self->f60 != 0) {
         fn_80007DF4(v);
     }
-    ((Obj803EDB70 *)obj)->f78 = ((s32 (*)(void *))fn_800DFDD8)(obj);
-    ((Obj803EDB70 *)obj)->f7C = ((s32 (*)(void *))fn_800DFDE0)(obj);
-    ((Obj803EDB70 *)obj)->f80 = ((s32 (*)(void *))fn_800DFDE8)(obj);
+    self->f78 = ((s32 (*)(void *))fn_800DFDD8)(obj);
+    self->f7C = ((s32 (*)(void *))fn_800DFDE0)(obj);
+    self->f80 = ((s32 (*)(void *))fn_800DFDE8)(obj);
     {
         struct Ids { s32 values[5]; } table = *(const struct Ids *)lbl_803BA698;
         fn_80007BE4(table.values, 5);
@@ -284,7 +285,7 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2,T_800DF8CC_2 *arg3) {
             ((V_fn_800DF998_obj_off *)(obj + off))->f98 = ((s32 (*)(void *, s32))fn_800DFD80)(obj, *p);
         }
     }
-    ((Obj803EDB70 *)obj)->f4 = (((Obj803EDB70 *)obj)->f4 | 0x80000000) & ~0x20000000;
+    self->f4 = (self->f4 | 0x80000000) & ~0x20000000;
     return obj;
 }
 

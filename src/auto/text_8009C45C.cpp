@@ -558,14 +558,14 @@ void *fn_8009D2B8(S8009D2B8 *arg0) {
 
 void *fn_8009D308(S8009D308 *arg0, s32 arg1) {
     s32 i;
-    s32 zero;
+    ScrTable *zero;
 
     if (arg0 != NULL) {
         zero = 0;
         for (i = 0; i < arg0->f4; i++) {
             if (arg0->f0[i].f50 != NULL) {
                 delete arg0->f0[i].f50;
-                arg0->f0[i].f50 = (ScrTable *)zero;
+                arg0->f0[i].f50 = zero;
             }
         }
         if (((s32)arg0->f0) != 0) {

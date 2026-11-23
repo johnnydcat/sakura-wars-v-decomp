@@ -2,11 +2,34 @@
 #include "common.h"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8035DF8C: first parameter of fn_8035E06C */
+/* Cfg8035DF8C: first parameter of fn_8035E06C */
 #define S8035DF8C_MEMBERS \
     u8 p0[0x10]; \
-    s32 f10;
-typedef struct S8035DF8C { S8035DF8C_MEMBERS } S8035DF8C;
+    s32 unk10; \
+    s32 unk14; \
+    s32 unk18; \
+    f32 unk1C; \
+    s32 unk20; \
+    f32 unk24; \
+    f32 unk28; \
+    f32 unk2C; \
+    f32 unk30; \
+    s32 unk34; \
+    f32 unk38; \
+    f32 unk3C; \
+    u16 unk40; \
+    u16 unk42; \
+    u8 unk44; \
+    u8 unk45; \
+    u8 unk46; \
+    u8 unk47; \
+    u8 unk48; \
+    u8 unk49; \
+    u8 unk4A; \
+    u8 unk4B; \
+    u8 unk4C; \
+    u8 unk4D;
+typedef struct Cfg8035DF8C { S8035DF8C_MEMBERS } Cfg8035DF8C;
 /* S8035E080: first parameter of fn_8035E080 */
 #define S8035E080_MEMBERS \
     u8 p0[0x4C]; \
@@ -108,33 +131,6 @@ struct Slot3Obj : ObjBase {
 };
 
 #pragma cplusplus reset
-typedef struct Cfg8035DF8C {
-    u8 pad0[0x10];
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    f32 unk1C;
-    s32 unk20;
-    f32 unk24;
-    f32 unk28;
-    f32 unk2C;
-    f32 unk30;
-    s32 unk34;
-    f32 unk38;
-    f32 unk3C;
-    u16 unk40;
-    u16 unk42;
-    u8 unk44;
-    u8 unk45;
-    u8 unk46;
-    u8 unk47;
-    u8 unk48;
-    u8 unk49;
-    u8 unk4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
-} Cfg8035DF8C;
 
 Obj804389A0 *fn_8035DB80(Obj804389A0 *arg0) {
     M2C_UNK fn_8035F2E4(void *, s32);
@@ -306,7 +302,7 @@ void fn_8035DF88(void) {
 }
 
 Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
-    void fn_8035E06C(void *arg0, s32 arg1, s32 arg2);
+    void fn_8035E06C(Cfg8035DF8C *arg0, s32 arg1, s32 arg2);
 
     arg0->unk42 = 0x7F;
     arg0->unk4C = 3;
@@ -314,7 +310,7 @@ Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
     arg0->unk18 = 0;
     arg0->unk4D = 0;
     arg0->unk10 = 0;
-    fn_8035E06C(arg0, -1, 0);
+    fn_8035E06C((Cfg8035DF8C *)arg0, -1, 0);
     arg0->unk1C = 0.5f;
     arg0->unk20 = -1;
     arg0->unk24 = -65536.0f;
@@ -337,8 +333,8 @@ Cfg8035DF8C *fn_8035DF8C(Cfg8035DF8C *arg0) {
     return arg0;
 }
 
-void fn_8035E06C(void *arg0, s32 arg1, s32 arg2) {
-    ((S8035DF8C *)arg0)->f10 = (s32) (arg2 | (((S8035DF8C *)arg0)->f10 & arg1));
+void fn_8035E06C(Cfg8035DF8C *arg0, s32 arg1, s32 arg2) { Cfg8035DF8C *obj = arg0;
+    obj->unk10 = (s32) (arg2 | (obj->unk10 & arg1));
 }
 
 static const s32 lbl_803D8738[7] = {1, 2, 3, 4, 5, 6, 7};
@@ -363,8 +359,8 @@ void fn_8039B610(s32, s32);
 void fn_8039D30C(f32);
 
 
-void fn_8035E0C8(const void *arg0) {
-    s32 flags = ((S8035E0C8 *)arg0)->f10;
+void fn_8035E0C8(const S8035E0C8 *arg0) {
+    s32 flags = arg0->f10;
 
     if (flags & 8) {
         fn_8039B610(1, 2);
@@ -375,7 +371,7 @@ void fn_8035E0C8(const void *arg0) {
     } else {
         fn_8039B610(0, 0);
     }
-    fn_8039D30C(((S8035E0C8 *)arg0)->f38);
+    fn_8039D30C(arg0->f38);
 }
 
 #pragma dont_inline on
@@ -474,14 +470,14 @@ void fn_8035E3D8(S8035E3D8 *arg0) {
     fn_8039D29C(arg0->f4B, arg0->f4A);
 }
 
-void fn_8035E42C(const void *arg0) {
+void fn_8035E42C(const T_fn_8035E42C_arg0 *arg0) {
     M2C_UNK fn_8039D374(f32);
     M2C_UNK fn_8039D398(f32);
     M2C_UNK fn_8039D3AC(s32);
 
-    fn_8039D374(((T_fn_8035E42C_arg0 *)arg0)->f1C);
-    fn_8039D398(((T_fn_8035E42C_arg0 *)arg0)->f3C);
-    fn_8039D3AC((((T_fn_8035E42C_arg0 *)arg0)->f10 >> 22) & 1);
+    fn_8039D374(arg0->f1C);
+    fn_8039D398(arg0->f3C);
+    fn_8039D3AC((arg0->f10 >> 22) & 1);
 }
 
 s32 fn_8035E470(void) {

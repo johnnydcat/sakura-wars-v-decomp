@@ -9,7 +9,9 @@
 typedef struct S802923D8 { S802923D8_MEMBERS } S802923D8;
 /* S80292A0C: first parameter of fn_80292A0C */
 #define S80292A0C_MEMBERS \
-    u8 p0[0x30]; \
+    u8 p0[0x20]; \
+    u8 f20[0x5]; \
+    u8 f25[0xB]; \
     u32 f30;
 typedef struct S80292A0C { S80292A0C_MEMBERS } S80292A0C;
 /* S80292B64: first parameter of fn_80292B64, fn_80292BC8, fn_80292C2C, fn_80292C90, fn_80292CF4, fn_80292D58, fn_80292DBC, fn_80292E20, fn_80292E84 */
@@ -27,21 +29,12 @@ typedef struct S80292B64 { S80292B64_MEMBERS } S80292B64;
 typedef struct T_fn_80292B64_arg2 T_fn_80292B64_arg2;
 typedef struct T_fn_80292B64_arg1 T_fn_80292B64_arg1;
 typedef struct T_fn_80292BC8_arg2 T_fn_80292BC8_arg2;
-typedef struct T_fn_80292BC8_arg1 T_fn_80292BC8_arg1;
 typedef struct T_fn_80292C2C_arg2 T_fn_80292C2C_arg2;
-typedef struct T_fn_80292C2C_arg1 T_fn_80292C2C_arg1;
 typedef struct T_fn_80292C90_arg2 T_fn_80292C90_arg2;
-typedef struct T_fn_80292C90_arg1 T_fn_80292C90_arg1;
 typedef struct T_fn_80292CF4_arg2 T_fn_80292CF4_arg2;
-typedef struct T_fn_80292CF4_arg1 T_fn_80292CF4_arg1;
 typedef struct T_fn_80292D58_arg2 T_fn_80292D58_arg2;
-typedef struct T_fn_80292D58_arg1 T_fn_80292D58_arg1;
-typedef struct T_fn_80292DBC_arg2 T_fn_80292DBC_arg2;
-typedef struct T_fn_80292DBC_arg1 T_fn_80292DBC_arg1;
 typedef struct T_fn_80292E20_arg2 T_fn_80292E20_arg2;
-typedef struct T_fn_80292E20_arg1 T_fn_80292E20_arg1;
 typedef struct T_fn_80292E84_arg2 T_fn_80292E84_arg2;
-typedef struct T_fn_80292E84_arg1 T_fn_80292E84_arg1;
 #define T_fn_80292B64_arg2_MEMBERS \
     s8 f0; \
     u8 f1; \
@@ -68,12 +61,6 @@ struct T_fn_80292B64_arg1 { T_fn_80292B64_arg1_MEMBERS };
     u8 f6; \
     s8 f7;
 struct T_fn_80292BC8_arg2 { T_fn_80292BC8_arg2_MEMBERS };
-#define T_fn_80292BC8_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292BC8_arg1 { T_fn_80292BC8_arg1_MEMBERS };
 #define T_fn_80292C2C_arg2_MEMBERS \
     u8 f0; \
     s8 f1; \
@@ -84,12 +71,6 @@ struct T_fn_80292BC8_arg1 { T_fn_80292BC8_arg1_MEMBERS };
     s8 f6; \
     u8 f7;
 struct T_fn_80292C2C_arg2 { T_fn_80292C2C_arg2_MEMBERS };
-#define T_fn_80292C2C_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292C2C_arg1 { T_fn_80292C2C_arg1_MEMBERS };
 #define T_fn_80292C90_arg2_MEMBERS \
     s8 f0; \
     u8 f1; \
@@ -100,12 +81,6 @@ struct T_fn_80292C2C_arg1 { T_fn_80292C2C_arg1_MEMBERS };
     u8 f6; \
     s8 f7;
 struct T_fn_80292C90_arg2 { T_fn_80292C90_arg2_MEMBERS };
-#define T_fn_80292C90_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292C90_arg1 { T_fn_80292C90_arg1_MEMBERS };
 #define T_fn_80292CF4_arg2_MEMBERS \
     u8 f0; \
     s8 f1; \
@@ -116,12 +91,6 @@ struct T_fn_80292C90_arg1 { T_fn_80292C90_arg1_MEMBERS };
     u8 f6; \
     s8 f7;
 struct T_fn_80292CF4_arg2 { T_fn_80292CF4_arg2_MEMBERS };
-#define T_fn_80292CF4_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292CF4_arg1 { T_fn_80292CF4_arg1_MEMBERS };
 #define T_fn_80292D58_arg2_MEMBERS \
     u8 f0; \
     s8 f1; \
@@ -132,28 +101,6 @@ struct T_fn_80292CF4_arg1 { T_fn_80292CF4_arg1_MEMBERS };
     u8 f6; \
     s8 f7;
 struct T_fn_80292D58_arg2 { T_fn_80292D58_arg2_MEMBERS };
-#define T_fn_80292D58_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292D58_arg1 { T_fn_80292D58_arg1_MEMBERS };
-#define T_fn_80292DBC_arg2_MEMBERS \
-    s8 f0; \
-    u8 f1; \
-    s8 f2; \
-    u8 f3; \
-    u8 f4; \
-    s8 f5; \
-    u8 f6; \
-    s8 f7;
-struct T_fn_80292DBC_arg2 { T_fn_80292DBC_arg2_MEMBERS };
-#define T_fn_80292DBC_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292DBC_arg1 { T_fn_80292DBC_arg1_MEMBERS };
 #define T_fn_80292E20_arg2_MEMBERS \
     u8 f0; \
     s8 f1; \
@@ -164,12 +111,6 @@ struct T_fn_80292DBC_arg1 { T_fn_80292DBC_arg1_MEMBERS };
     s8 f6; \
     s8 f7;
 struct T_fn_80292E20_arg2 { T_fn_80292E20_arg2_MEMBERS };
-#define T_fn_80292E20_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292E20_arg1 { T_fn_80292E20_arg1_MEMBERS };
 #define T_fn_80292E84_arg2_MEMBERS \
     u8 f0; \
     s8 f1; \
@@ -180,12 +121,6 @@ struct T_fn_80292E20_arg1 { T_fn_80292E20_arg1_MEMBERS };
     u8 f6; \
     s8 f7;
 struct T_fn_80292E84_arg2 { T_fn_80292E84_arg2_MEMBERS };
-#define T_fn_80292E84_arg1_MEMBERS \
-    u8 f0; \
-    u8 f1; \
-    u8 f2; \
-    u8 f3;
-struct T_fn_80292E84_arg1 { T_fn_80292E84_arg1_MEMBERS };
 
 extern const s16 lbl_803CBCC0[];
 
@@ -230,9 +165,9 @@ s32 fn_80291C34(u8 *str, s32 len, u16 *arg2, u16 *arg3, u16 *arg4) {
     return 0;
 }
 
-void fn_802923D8(void *arg0, u8 *dst) {
-    u8 *a = ((S802923D8 *)arg0)->f0;
-    u8 *b = ((S802923D8 *)arg0)->f4;
+void fn_802923D8(S802923D8 *arg0, u8 *dst) {
+    u8 *a = arg0->f0;
+    u8 *b = arg0->f4;
     s32 n = 8;
 
     while (n > 0) {
@@ -377,13 +312,13 @@ s32 fn_80292A0C(S80292A0C *arg0, s32 arg1, void *arg2) {
     }
     if (arg0 != NULL) {
         if (arg0->f30 & 0x10) {
-            ptrs[0] = (u8 *)arg0 + 0x25;
-            ptrs[1] = (u8 *)arg0 + 0x20;
+            ptrs[0] = arg0->f25;
+            ptrs[1] = arg0->f20;
         } else {
             ptrs[0] = NULL;
             ptrs[1] = NULL;
         }
-        fn_802923D8(ptrs, arg2);
+        fn_802923D8((S802923D8 *)ptrs, arg2);
         if (ptrs[0] != NULL && ptrs[1] != NULL) {
             for (i = 0; i < 8; i += 2) {
                 s32 v;
@@ -418,7 +353,7 @@ void fn_80292B64(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292B64_arg2 *
     arg2->f7 = (s8) (arg0->f5 ^ arg1->f1);
 }
 
-void fn_80292BC8(S80292B64 *arg0, T_fn_80292BC8_arg1 *arg1, T_fn_80292BC8_arg2 *arg2) {
+void fn_80292BC8(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292BC8_arg2 *arg2) {
     arg2->f0 = (s8) (arg0->f2 ^ arg1->f1);
     arg2->f1 = (u8) arg0->f7;
     arg2->f2 = (u8) arg0->f5;
@@ -429,7 +364,7 @@ void fn_80292BC8(S80292B64 *arg0, T_fn_80292BC8_arg1 *arg1, T_fn_80292BC8_arg2 *
     arg2->f7 = (s8) (arg0->f1 ^ arg1->f3);
 }
 
-void fn_80292C2C(S80292B64 *arg0, T_fn_80292C2C_arg1 *arg1, T_fn_80292C2C_arg2 *arg2) {
+void fn_80292C2C(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292C2C_arg2 *arg2) {
     arg2->f0 = (u8) arg0->f1;
     arg2->f1 = (s8) (arg0->f7 ^ arg1->f2);
     arg2->f2 = (u8) arg0->f6;
@@ -440,7 +375,7 @@ void fn_80292C2C(S80292B64 *arg0, T_fn_80292C2C_arg1 *arg1, T_fn_80292C2C_arg2 *
     arg2->f7 = (u8) arg0->f4;
 }
 
-void fn_80292C90(S80292B64 *arg0, T_fn_80292C90_arg1 *arg1, T_fn_80292C90_arg2 *arg2) {
+void fn_80292C90(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292C90_arg2 *arg2) {
     arg2->f0 = (s8) (arg0->f3 + arg1->f2);
     arg2->f1 = (u8) arg0->f6;
     arg2->f2 = (u8) arg0->f0;
@@ -451,7 +386,7 @@ void fn_80292C90(S80292B64 *arg0, T_fn_80292C90_arg1 *arg1, T_fn_80292C90_arg2 *
     arg2->f7 = (s8) (arg0->f5 + arg1->f3);
 }
 
-void fn_80292CF4(S80292B64 *arg0, T_fn_80292CF4_arg1 *arg1, T_fn_80292CF4_arg2 *arg2) {
+void fn_80292CF4(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292CF4_arg2 *arg2) {
     arg2->f0 = (u8) arg0->f7;
     arg2->f1 = (s8) (arg0->f0 + arg1->f3);
     arg2->f2 = (s8) (arg0->f2 + arg1->f0);
@@ -462,7 +397,7 @@ void fn_80292CF4(S80292B64 *arg0, T_fn_80292CF4_arg1 *arg1, T_fn_80292CF4_arg2 *
     arg2->f7 = (s8) (arg0->f1 + arg1->f2);
 }
 
-void fn_80292D58(S80292B64 *arg0, T_fn_80292D58_arg1 *arg1, T_fn_80292D58_arg2 *arg2) {
+void fn_80292D58(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292D58_arg2 *arg2) {
     arg2->f0 = (u8) arg0->f2;
     arg2->f1 = (s8) (arg0->f3 + arg1->f2);
     arg2->f2 = (u8) arg0->f6;
@@ -473,7 +408,7 @@ void fn_80292D58(S80292B64 *arg0, T_fn_80292D58_arg1 *arg1, T_fn_80292D58_arg2 *
     arg2->f7 = (s8) (arg0->f5 + arg1->f3);
 }
 
-void fn_80292DBC(S80292B64 *arg0, T_fn_80292DBC_arg1 *arg1, T_fn_80292DBC_arg2 *arg2) {
+void fn_80292DBC(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292B64_arg2 *arg2) {
     arg2->f0 = (s8) (arg0->f3 + arg1->f0);
     arg2->f1 = (u8) arg0->f7;
     arg2->f2 = (s8) (arg0->f2 ^ arg1->f1);
@@ -484,7 +419,7 @@ void fn_80292DBC(S80292B64 *arg0, T_fn_80292DBC_arg1 *arg1, T_fn_80292DBC_arg2 *
     arg2->f7 = (s8) (arg0->f4 + arg1->f3);
 }
 
-void fn_80292E20(S80292B64 *arg0, T_fn_80292E20_arg1 *arg1, T_fn_80292E20_arg2 *arg2) {
+void fn_80292E20(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292E20_arg2 *arg2) {
     arg2->f0 = (u8) arg0->f7;
     arg2->f1 = (s8) (arg0->f4 ^ arg1->f3);
     arg2->f2 = (u8) arg0->f3;
@@ -495,7 +430,7 @@ void fn_80292E20(S80292B64 *arg0, T_fn_80292E20_arg1 *arg1, T_fn_80292E20_arg2 *
     arg2->f7 = (s8) (arg0->f6 ^ arg1->f0);
 }
 
-void fn_80292E84(S80292B64 *arg0, T_fn_80292E84_arg1 *arg1, T_fn_80292E84_arg2 *arg2) {
+void fn_80292E84(S80292B64 *arg0, T_fn_80292B64_arg1 *arg1, T_fn_80292E84_arg2 *arg2) {
     arg2->f0 = (u8) arg0->f3;
     arg2->f1 = (s8) (arg0->f0 ^ arg1->f1);
     arg2->f2 = (u8) arg0->f6;

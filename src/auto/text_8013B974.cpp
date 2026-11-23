@@ -745,6 +745,7 @@ typedef struct Obj8040071C_8013B974_2 {
     void*volatile f3C;
 } Obj8040071C_8013B974_2;
 void fn_8013C420(Obj8040071C *arg0) {
+    Obj8040071C_8013B974_2 *arg0_s = (Obj8040071C_8013B974_2 *)arg0;
 u32 fn_801B2D10(void*,s32);
 void *fn_801C39F0(s32,s32,s32,s32,void*,void*,s32);
 M2C_UNK fn_801B27DC(void*,s32);
@@ -767,7 +768,7 @@ extern s32 lbl_8056FF6C;
 extern T_lbl_8056FF88 *lbl_8056FF88;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-T8013C420_e *owner; T8013C420_e *own4; Obj803EC3F8 *tbl; T_fn_8013C420_entry *entry; T8013C420_p *p; S801B27DC_f1E0 *obj; void *effect;
+Obj80406E20V *owner; T8013C420_e *own4; Obj803EC3F8 *tbl; T_fn_8013C420_entry *entry; T8013C420_p *p; S801B27DC_f1E0 *obj; void *effect;
 u32 index;
 s32 state,val,vA,vB,vC,vD,tmp,value,ok; Obj803EC338 *anim;
 f32 f1,g3,g2,g1,g0,fc3,fc2,fc1,fc0;
@@ -791,13 +792,13 @@ case 1: {
 f32 sp48[4] = {5000.0f, 80.0f, 0.0f, 0.0f};
 s32 sp38[4] = {0, 0xC000, 0, 0};
 if(*(s32*)&lbl_8056FF88!=0)val=lbl_8056FF88->f88; else val=0;
-owner=arg0->f2C;
+owner=(Obj80406E20V *)arg0->f2C;
 effect=fn_801C39F0(val,owner->f90,0,owner->f454,sp48,sp38,-1);
-((Obj8040071C_8013B974_2 *)arg0)->f3C=effect; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+arg0_s->f3C=effect; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 ((volatile Obj8040071C *)arg0)->f34=2;
 }
 case 2:
-owner=arg0->f2C;
+owner=(Obj80406E20V *)arg0->f2C;
 if(owner->f21C==0) val=0;
 else {
 index=fn_801B2D10(owner,0x44);
@@ -808,7 +809,7 @@ if(entry!=0){ if(entry->f8==0) val=0; else val=((s32)entry->f0); }
 else val=0;
 }
 if(val==0)break;
-owner=arg0->f2C;
+owner=(Obj80406E20V *)arg0->f2C;
 if(owner->f21C==0) p=0;
 else {
 index=fn_801B2D10(owner,0x44);
@@ -819,7 +820,7 @@ if(entry!=0){ if(entry->f8==0) p=0; else p=entry->f0; }
 else p=0;
 }
 vA=p->f4;
-owner=arg0->f2C;
+owner=(Obj80406E20V *)arg0->f2C;
 if(owner->f21C==0) vC=0;
 else {
 index=fn_801B2D10(owner,0x44);
@@ -846,12 +847,12 @@ if(vA==0||vB==0||effect==0)break;
 fn_801B27DC(arg0->f2C,vA);
 fn_801B3040(effect,arg0->f2C->f90,-1);
 arg0->f38=0.0f;
-owner=arg0->f2C;
+owner=(Obj80406E20V *)arg0->f2C;
 owner->fB0&=~4;
 if(lbl_8056FF6C==0)lbl_8056FF68->f248=1;
 fn_801A1818(0x40,1,1,-1,0.0f);
-owner=arg0->f2C;
-((Obj80406E20V*)owner)->m801BE074(0x1A,1,-1);
+owner=(Obj80406E20V *)arg0->f2C;
+owner->m801BE074(0x1A,1,-1);
 arg0->f34=3;
 }
 case 3: {
@@ -891,7 +892,7 @@ if(ok==0)break;
 fn_801B27DC(arg0->f2C,0);
 obj=0;
 arg0->f2C->f1E0=obj;
-owner=arg0->f2C;
+owner=(Obj80406E20V *)arg0->f2C;
 owner->fAC|=0x200;
 if(lbl_8056FF68->f258==0){
 fn_8016FB80(0);

@@ -335,6 +335,7 @@ s32 fn_80011DF4(s32, s32, s32, s32);
 s32 fn_80011F10(s32);
 
 void *fn_800DCE94(Obj803ED8F8 *arg0, s32 arg1) {
+    PmfState800DCE94 *arg0_s = (PmfState800DCE94 *)arg0;
     void *fn_800D7E74(void *, s32);
     M2C_UNK fn_800DF2B0(Obj803ED8F8 *);
     void *fn_8000D760(s32);
@@ -367,7 +368,7 @@ void *fn_800DCE94(Obj803ED8F8 *arg0, s32 arg1) {
     p->f34 = 12.0f;
     arg0->f74 = fn_800D6754();
     arg0->f40 = 1;
-    ((PmfState800DCE94 *)arg0)->f34 = *(Pmf *)lbl_803ED8F8;
+    arg0_s->f34 = *(Pmf *)lbl_803ED8F8;
     arg0->f4C = 0;
     arg0->f4 |= 0x80000000;
     arg0->f4 &= ~0x30000000;
@@ -390,6 +391,7 @@ return arg0;
 }
 
 void fn_800DD048(Obj803ED904 *arg0) {
+    PmfState800DCE94 *arg0_v = (PmfState800DCE94 *)arg0;
 void *fn_8001787C(s32);
 void *fn_8000A7C0(void *, void *, s32, const char *, const char *, s32);
 
@@ -405,7 +407,7 @@ case 1:
 if(arg0->f54->f4&0x20000000) {
 arg0->f4|=0x20000000;
 arg0->f64=1;
-((PmfState800DCE94 *)arg0)->f34 = *(Pmf *)lbl_803ED904;
+arg0_v->f34 = *(Pmf *)lbl_803ED904;
 arg0->f4C=0;
 }
 break;

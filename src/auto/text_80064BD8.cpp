@@ -442,6 +442,7 @@ return 0;
 #pragma global_optimizer reset
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_8006574C(Obj803E72A8 *arg0) {
+    Unk80064A44 *arg0_s = (Unk80064A44 *)arg0;
 Unk80064A44Value sp18,sp10,sp8;
 void *next;
 void *node=((void*)arg0->fF0);
@@ -451,11 +452,11 @@ arg0->fF4_b=0;
 arg0->f13C=0;
 arg0->fC4=-1;
 arg0->fC8=1;
-sp18.value=fn_800B4718(&((Unk80064A44 *)arg0)->current);sp18.type=1;
+sp18.value=fn_800B4718(&arg0_s->current);sp18.type=1;
 ((Obj803E71D0V *)arg0)->m80063C2C(&sp18);
 arg0->fCC=-1;
 arg0->fD0=1;
-sp10.value=fn_800B4718(&((Unk80064A44 *)arg0)->current);sp10.type=1;
+sp10.value=fn_800B4718(&arg0_s->current);sp10.type=1;
 ((Obj803E71D0V *)arg0)->m80063C2C(&sp10);
 sp8.value=-1;sp8.type=1;
 ((Obj803E71D0V *)arg0)->m80063C2C(&sp8);
@@ -524,6 +525,7 @@ s32 fn_80065930(Obj803E72A8 *arg0, const Unk80065930 *arg1, u32 arg2) {
 }
 
 void *fn_800659C0(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Obj803E71D0V *arg0_v = (Obj803E71D0V *)arg0;
     s32 fn_8006560C(Obj803E72A8 *, s32, char *, T_fn_8006560C_value *);
 
     Unk80064A44Value a,b,c,ta,tb;
@@ -535,7 +537,7 @@ void *fn_800659C0(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     b.value=1; b.type=1; *(Unk80064A44ValueWords *)&tb = *(Unk80064A44ValueWords *)&b;
     fn_8006560C(arg0,arg0->f13C,lbl_803B7D78+12,(T_fn_8006560C_value *)(&tb));
     c.value=arg4!=0; c.type=1;
-    ((Obj803E71D0V *)arg0)->m80063C2C(&c);
+    arg0_v->m80063C2C(&c);
     return arg0;
 }
 

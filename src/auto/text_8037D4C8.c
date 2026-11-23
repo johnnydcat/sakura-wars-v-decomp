@@ -172,7 +172,8 @@ typedef struct V_fn_8037D63C_heap {
     u32 f24;
 } V_fn_8037D63C_heap;
 void *fn_8037D63C(s32 arg0,s32 size,s32 tag){
- T_fn_8037D63C_block *heap =fn_8037D4C8((s32*)arg0,tag); T_fn_8037D63C_block *block; u8 *alloc; V_fn_8037D63C_next *next; u8 **link; T_fn_8037D63C_block *freeNext; u8 **freeLink; u32 rem;
+ T_fn_8037D63C_block *heap =fn_8037D4C8((s32*)arg0,tag);
+    V_fn_8037D63C_heap *heap_s = (V_fn_8037D63C_heap *)heap; T_fn_8037D63C_block *block; u8 *alloc; V_fn_8037D63C_next *next; u8 **link; T_fn_8037D63C_block *freeNext; u8 **freeLink; u32 rem;
  if(!heap)goto fail;
 {
  link=(u8**)&heap->f18;
@@ -189,8 +190,8 @@ if(!block){fail:return NULL;}
  block->f20=heap->f30++;
  block->f28=0;block->f2C=0;
  next=(V_fn_8037D63C_next *)(((u8*)heap->f1C));block->fC_1=((u8 *)next);if(next)next->f8=((u8 *)block);
- ((V_fn_8037D63C_heap *)heap)->f1C=((u8 *)block);block->f8=NULL;
- ((V_fn_8037D63C_heap *)heap)->f24++;heap->f28--;
+ heap_s->f1C=((u8 *)block);block->f8=NULL;
+ heap_s->f24++;heap->f28--;
  }else{
  ((T_fn_8037D63C_block *)alloc)->f4=tag;((T_fn_8037D63C_block *)alloc)->f0=0x80485A49;((T_fn_8037D63C_block *)alloc)->f18_1=(u8 *)heap;
  ((T_fn_8037D63C_block *)alloc)->f20=heap->f30++;
@@ -200,11 +201,11 @@ if(!block){fail:return NULL;}
  ((T_fn_8037D63C_block *)alloc)->f10_1=((u8 *)block);block->f14_1=alloc;
  block->f1C_1=alloc-(((u8 *)block)+0x30);
  next=(V_fn_8037D63C_next *)(((u8*)heap->f1C));((T_fn_8037D63C_block *)alloc)->fC_1=((u8 *)next);if(next)next->f8=alloc;
- ((V_fn_8037D63C_heap *)heap)->f1C=alloc;((T_fn_8037D63C_block *)alloc)->f8=NULL;
+ heap_s->f1C=alloc;((T_fn_8037D63C_block *)alloc)->f8=NULL;
  freeLink=(u8**)&heap->f18;block->f8=NULL;
  while((freeNext=(T_fn_8037D63C_block *)(*freeLink))!=NULL){if(((u32)freeNext->f1C)>=((u32)block->f1C))break;block->f8_1=((u8 *)freeNext);freeLink=(u8**)(*freeLink+12);}
  block->fC_1=((u8 *)freeNext);if(freeNext)(freeNext)->f8_1=((u8 *)block);*freeLink=((u8 *)block);
- ((V_fn_8037D63C_heap *)heap)->f20++;((V_fn_8037D63C_heap *)heap)->f24++;
+ heap_s->f20++;heap_s->f24++;
  }
  return alloc+0x30;
 }

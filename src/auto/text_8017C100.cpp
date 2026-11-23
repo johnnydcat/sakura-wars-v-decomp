@@ -1519,6 +1519,7 @@ M2C_UNK fn_8000D810(void *);
 M2C_UNK __destroy_arr(void *, void *, s32, s32);
 M2C_UNK fn_80007508();
 void *fn_8017E8B0(Obj80404750 *arg0, s32 arg1) {
+    Obj_80178FB4 *arg0_s = (Obj_80178FB4 *)arg0;
     Obj_8017E8B0 *p = (Obj_8017E8B0 *) arg0;
     Obj803DFE00V *child;
     Obj80404750_f2B0 *obj;
@@ -1535,7 +1536,7 @@ void *fn_8017E8B0(Obj80404750 *arg0, s32 arg1) {
         }
         fn_8019A2F0(&p->subVt, 0);
         if (arg0 != NULL) {
-            if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
+            if (&arg0_s->field2B0 != NULL) {
                 obj = (Obj80404750_f2B0 *)arg0->f2B0;
                 if (obj != NULL) {
                     count = obj->f8 - 1;

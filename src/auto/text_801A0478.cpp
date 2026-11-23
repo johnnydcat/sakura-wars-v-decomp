@@ -129,7 +129,8 @@ struct T_fn_801A0810_entry { T_fn_801A0810_entry_MEMBERS };
 #define T_fn_801A0A58_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
-    s32 f8;
+    s32 f8; \
+    u8 pC[0xC];
 struct T_fn_801A0A58_entry { T_fn_801A0A58_entry_MEMBERS };
 typedef struct T_fn_801A10EC_entry {
     u8 p0[0x54];
@@ -427,7 +428,7 @@ void fn_801A0810(S_Actor_MarkStarted_801A0478 *arg0) {
             entry->fC = -1.0f;
             entry->f10 = 0;
             entry->f14 = 0;
-            entry = (T_fn_801A0810_entry *)((u8 *)entry + 0x18);
+            entry++;
         }
         arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
         arg0->f48 = arg0->f48 + 1;
@@ -456,7 +457,7 @@ void fn_801A0810(S_Actor_MarkStarted_801A0478 *arg0) {
                     }
                 }
             }
-            entry = (T_fn_801A0810_entry *)((u8 *)entry + 0x18);
+            entry++;
         }
         break;
     }
@@ -491,7 +492,7 @@ void fn_801A0A58(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
             if (valid != 0 && fn_801A0478(entry->f8, (s32 *) lbl_803C2B10) != 0) {
                 fn_801A1038((s32) arg0, entry->f8, 0.0f, 3.0f);
             }
-            entry = (T_fn_801A0A58_entry *)((u8 *)entry + 0x18);
+            entry++;
         }
     }
 }

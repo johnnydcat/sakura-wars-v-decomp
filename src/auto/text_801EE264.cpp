@@ -178,7 +178,7 @@ typedef struct V_fn_801EE3FC_fn_800119B4 {
     s32 fC;
 } V_fn_801EE3FC_fn_800119B4;
 void fn_801EE3FC(Obj80408A00 *arg0) {
- s32 fn_801E61B4(s32); s32 fn_801E6190(s32); void *fn_800119B4(void);
+ s32 fn_801E61B4(s32); s32 fn_801E6190(s32); V_fn_801EE3FC_fn_800119B4 *fn_800119B4(void);
  void strncpy(void*,s32,s32); void strcat(void*,void*);
  s32 strlen(const char*); s32 fn_8000D848(void*,s32); s32 fn_8000D860(s32);
  void fn_8000D858(s32,s32,s32); void fn_8000D850(s32);
@@ -201,8 +201,8 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  case 0:
  if(fn_801E61B4(arg0->f34)){
  u8 *buf;
- strncpy(path,((V_fn_801EE3FC_fn_800119B4 *)(fn_800119B4()))->fC,256);
- end=strlen((char*)((V_fn_801EE3FC_fn_800119B4 *)(fn_800119B4()))->fC);
+ strncpy(path,fn_800119B4()->fC,256);
+ end=strlen((char*)fn_800119B4()->fC);
  buf=path;
  if((s32)M2C_FIELD(end+(s32)buf,u8*,-1)!='\\') strcat(buf,lbl_803C6B18);
  strcat(path,(void*)lbl_80408988[arg0->f44]);

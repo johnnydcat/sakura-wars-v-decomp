@@ -249,6 +249,8 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB* p_cb, UINT16 event, tBTA_HH_DATA* p_data)
 }
 
 BOOLEAN bta_hh_hdl_event(BT_HDR* p_msg) {
+    tBTA_HH_API_CONN *p_msg_v = (tBTA_HH_API_CONN *)p_msg;
+    tBTA_HH_MAINT_DEV *p_msg_s = (tBTA_HH_MAINT_DEV *)p_msg;
     UINT8 index = BTA_HH_MAX_KNOWN;
     tBTA_HH_DEV_CB* p_cb = NULL;
 
@@ -271,10 +273,10 @@ BOOLEAN bta_hh_hdl_event(BT_HDR* p_msg) {
 
     default:
         if (p_msg->event == BTA_HH_API_OPEN_EVT) {
-            index = bta_hh_find_cb(((tBTA_HH_API_CONN*)p_msg)->bd_addr);
+            index = bta_hh_find_cb(p_msg_v->bd_addr);
         } else if (p_msg->event == BTA_HH_API_MAINT_DEV_EVT) {
-            if (((tBTA_HH_MAINT_DEV*)p_msg)->sub_event == BTA_HH_ADD_DEV_EVT)
-                index = bta_hh_find_cb(((tBTA_HH_MAINT_DEV*)p_msg)->bda);
+            if (p_msg_s->sub_event == BTA_HH_ADD_DEV_EVT)
+                index = bta_hh_find_cb(p_msg_s->bda);
             else
                 index = bta_hh_cb.cb_index[p_msg->layer_specific];
         } else if (p_msg->layer_specific < BTA_HH_MAX_KNOWN) {
