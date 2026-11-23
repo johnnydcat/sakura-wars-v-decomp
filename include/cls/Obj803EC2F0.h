@@ -14,7 +14,7 @@
     s32 f50; \
     s32 f54; \
     void *f58; \
-    void *f5C; \
+    struct Obj80439418 *f5C; \
     s32 f60; \
     s32 f64;
 typedef struct Obj803EC2F0 { Obj803EC2F0_MEMBERS } Obj803EC2F0;

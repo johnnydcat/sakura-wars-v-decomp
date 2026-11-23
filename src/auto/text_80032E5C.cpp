@@ -16,30 +16,17 @@ extern "C" {
     struct Obj803E5A20_f2C * f2C;
 typedef struct Obj803E5A20 { Obj803E5A20_MEMBERS } Obj803E5A20;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E59E0_f24 Obj803E59E0_f24;
 typedef struct T_Obj803E59E0_2C_f14 T_Obj803E59E0_2C_f14;
-typedef struct Obj803E59E0_f4C Obj803E59E0_f4C;
 typedef struct Obj803E5A20_f2C Obj803E5A20_f2C;
 typedef struct Obj803E5A20_f28 Obj803E5A20_f28;
 typedef struct Obj803E5A20_f20 Obj803E5A20_f20;
 typedef struct Obj803E5A20_f24 Obj803E5A20_f24;
 typedef struct T_fn_80033F1C_temp_r5 T_fn_80033F1C_temp_r5;
 typedef struct T_80032E5C_8 T_80032E5C_8;
-#define Obj803E59E0_f24_MEMBERS \
-    u8 p0[0x30]; \
-    f32 f30;
-struct Obj803E59E0_f24 { Obj803E59E0_f24_MEMBERS };
 #define T_Obj803E59E0_2C_f14_MEMBERS \
     u8 p0[0x4]; \
     struct T_80032E5C_8 **f4;
 struct T_Obj803E59E0_2C_f14 { T_Obj803E59E0_2C_f14_MEMBERS };
-#define Obj803E59E0_f4C_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    u32 **fC; \
-    u32 f10; \
-    u32 **f14;
-struct Obj803E59E0_f4C { Obj803E59E0_f4C_MEMBERS };
 #define Obj803E5A20_f2C_MEMBERS \
     u8 p0[0xC]; \
     u32 fC;
@@ -206,7 +193,7 @@ void fn_8003305C(Obj803E59E0 *arg0) {
  f32 t;
  s32 n;
  if (arg0->f0 & 0x40000000) return;
- arg0->f4C = arg0->f28->f30;
+ arg0->f4C = (Obj803E59E0_f4C *)arg0->f28->f30;
  fn_80033738(arg0);
  t = arg0->fD0 * fn_80022D94(arg0) + arg0->f40;
  arg0->f40 = t;
@@ -389,7 +376,7 @@ void fn_8003362C(Obj803E59E0 *arg0) {
     }
     case 1: {
         s32 v;
-        other = (Obj803E59E0_f24 *)arg0->f24;
+        other = arg0->f24;
         obj = arg0->f28;
         off = obj->f56;
         v = fn_8038155C(obj, other, other->f30);
@@ -500,7 +487,7 @@ void fn_80033738(Obj803E59E0 *arg0) {
         e = self->f3C;
         raw = e->fC;
         if (ABDA_SWAP32(raw) == 0) {
-            t = (Obj803E59E0_f4C *)self->f4C;
+            t = self->f4C;
             a = e->f0;
             b = t->f8;
             if (ABDA_SWAP32(a) >= ABDA_SWAP32(b)) {
@@ -513,7 +500,7 @@ void fn_80033738(Obj803E59E0 *arg0) {
                 fn_80033C74(self);
             }
         } else {
-            t = (Obj803E59E0_f4C *)self->f4C;
+            t = self->f4C;
             a = e->f0;
             b = t->f10;
             if (ABDA_SWAP32(a) >= ABDA_SWAP32(b)) {

@@ -1,27 +1,7 @@
 /* Functions from 0x8014796C to 0x80147DFC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj80401408: vtable lbl_80401408 (auto/text_8014796C.cpp); ctor/dtor fn_8014796C; alloc size 0x4C; base Obj803DFE00 (as in cls/Obj80401408.h; member types as this unit uses them) */
-typedef struct Obj80401408 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    f32 f38;
-    s32 f3C;
-    f32 f40;
-    s32 f44;
-    u32 f48;
-} Obj80401408;
+#include "cls/Obj80401408.h"
 /* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
 typedef struct S80362BB0 {
     u8 p0[0x14];

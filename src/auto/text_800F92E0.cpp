@@ -98,7 +98,6 @@ typedef struct T_fn_800F9DE0_entry T_fn_800F9DE0_entry;
 typedef struct T_fn_800FA0FC_entry T_fn_800FA0FC_entry;
 typedef struct T_fn_800FA4C0_var_r4 T_fn_800FA4C0_var_r4;
 typedef struct T_800F92E0_24 T_800F92E0_24;
-typedef struct T_800F92E0_25 T_800F92E0_25;
 typedef struct T_800F92E0_26 T_800F92E0_26;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x3C]; \
@@ -222,10 +221,6 @@ struct T_fn_800FA4C0_var_r4 { T_fn_800FA4C0_var_r4_MEMBERS };
     u8 p0[0x8]; \
     u32 f8;
 struct T_800F92E0_24 { T_800F92E0_24_MEMBERS };
-#define T_800F92E0_25_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-struct T_800F92E0_25 { T_800F92E0_25_MEMBERS };
 #define T_800F92E0_26_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -839,7 +834,7 @@ if(entry){if((u8)choice>=entry->f9)value=0;else value=entry->f4+((u8)choice)*12;
 else value=0;
 }
 effect=fn_801B3700(arg0->f4C,value,0xC351,1);
-fn_801B3040(effect,((T_800F92E0_25 *)arg0->f4C->f46C)->f90,-1);
+fn_801B3040(effect,arg0->f4C->f46C->f90,-1);
 fn_801C11E8(arg0->f78);
 p=(T_fn_800F9DE0_p *)arg0->f78;
 delta=0.25f*(f32)p->f6C;

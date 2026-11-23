@@ -117,24 +117,7 @@ typedef struct Obj803DFB00 {
     s32 f7C;
 } Obj803DFB00;
 #include "cls/Obj803ED438.h"
-/* Obj8043978C: vtable lbl_8043978C (auto/text_80381C84.cpp); ctor/dtor fn_8038215C, fn_8038224C; alloc size 0xB8; base Obj80439724 (as in cls/Obj80439724.h; member types as this unit uses them) */
-typedef struct Obj8043978C {
-    struct Obj8043978C_f0 *f0;
-    u32 f4;
-    u8 p8[0x8];
-    void *f10;
-    u8 p14[0x40];
-    s32 f54;
-    s32 f58;
-    s32 f5C;
-    s32 f60;
-    s32 f64;
-    s32 f68;
-    u8 p6C[0x3C];
-    u64 fA8;
-    s32 fB0;
-    s32 fB4;
-} Obj8043978C;
+#include "cls/Obj80439724.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -987,7 +970,7 @@ p=(Obj8043978C *)fn_8000D760(0xB8);
 if(p) {
 fn_8038215C(p,arg1,arg2,16);
 p->f10=lbl_803DF4A0;
-p->f0=(Obj8043978C_f0 *)0x54425547;
+p->f0=0x54425547;
 p->fB4=0;
 }
 arg0->f18=p;
@@ -1104,7 +1087,7 @@ void fn_8000DDB4(Obj803DF4C4 *arg0, Obj803DF4D0 *arg1) {
  if(prev) {
  fn_8038215C(prev,arg0->f1C,arg0->f20,0x10);
  prev->f10=lbl_803DF4A0;
- prev->f0=(Obj8043978C_f0 *)0x54425547;
+ prev->f0=0x54425547;
  prev->fB4=0;
  }
  arg0->f18=prev;
@@ -1117,12 +1100,12 @@ void fn_8000DDB4(Obj803DF4C4 *arg0, Obj803DF4D0 *arg1) {
  if(((void *)node->f0)==arg1) {
  if(!prev) {
  arg0->f14=((void *)node->f4);
- node->f0->f1C|=0x8000;
+ ((Obj8043978C_f0 *)node->f0)->f1C|=0x8000;
  fn_8000D810(node);
  node=(Obj8043978C *)(arg0->f14);
  } else {
  prev->f4=(u32)((void *)node->f4);
- node->f0->f1C|=0x8000;
+ ((Obj8043978C_f0 *)node->f0)->f1C|=0x8000;
  fn_8000D810(node);
  node=(Obj8043978C *)prev->f4;
  }

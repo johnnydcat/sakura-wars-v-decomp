@@ -1,37 +1,6 @@
 /* Functions from 0x80062138 to 0x80062F30, a part of text_80061188.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* S80060C20: first parameter of fn_800617C8, fn_80061830 (as in cls/S80060C20.h; member types as this unit uses them) */
-typedef struct S80060C20 {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-    f32 fC;
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    f32 f1C;
-    f32 f20;
-    f32 f24;
-    u8 p28[0x8];
-    s32 f30;
-    u8 p34[0x2C];
-    f32 f60;
-    f32 f64;
-    f32 f68;
-    f32 f6C;
-    f32 f70;
-    f32 f74;
-    struct S80060C20 *f78;
-    struct S80060C20_f7C *f7C;
-    struct S80060C20 *f80;
-    s32 f84;
-    void *f88;
-} S80060C20;
-/* S80060C20_f7C: object pointed to by S80060C20.f7C (pointee struct, s52) (as in cls/S80060C20.h; member types as this unit uses them) */
-typedef struct S80060C20_f7C {
-    u8 p0[0x80];
-    void *f80;
-} S80060C20_f7C;
+#include "cls/S80060C20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80062B5C: first parameter of fn_80062B5C */
 #define S80062B5C_MEMBERS \
@@ -160,7 +129,7 @@ s32 fn_80062138(void *arg0, void *arg1, s32 arg2, void *arg3)
             p->f80 = after;
             if (after)
             {
-              after->f7C = (S80060C20_f7C *)p;
+              after->f7C = p;
             }
             fn_800617C8(next, 1);
             continue;
@@ -335,7 +304,7 @@ if(nx) {
 S80060C20 *after=nx->f80;
 fn_80061750(p,nx);
 p->f80 = after;
-if(after) after->f7C = (S80060C20_f7C *)p;
+if(after) after->f7C = p;
 fn_800617C8(nx,1);
 next=nx;
 continue;

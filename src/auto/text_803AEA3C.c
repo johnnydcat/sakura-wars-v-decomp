@@ -3,24 +3,7 @@
 #include "cls/S803AF2B4.h"
 #include "cls/S803AF3A8.h"
 #include "cls/S803AF53C.h"
-/* Obj80439F90: local copy of cls/Obj80439F90.h (this unit declares more of its fields) */
-/* Obj80439F90: vtable lbl_80439F90 (auto/text_803AEA3C.c); ctor/dtor fn_803AEFB4, fn_803AEFF4; alloc size 0x30 */
-#define Obj80439F90_MEMBERS \
-    u8 *f0; \
-    s32 f4; \
-    u32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18; \
-    void *f1C; \
-    void *f20; \
-    void *f24; \
-    void *f28; \
-    s32 f2C; \
-    u8 p30[0x68]; \
-    void *f98;
-typedef struct Obj80439F90 { Obj80439F90_MEMBERS } Obj80439F90;
+#include "cls/Obj80439F90.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S803AF1FC: first parameter of fn_803AF1FC, fn_803AF2EC */
 #define S803AF1FC_MEMBERS \

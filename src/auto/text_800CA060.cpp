@@ -211,7 +211,7 @@ void *fn_800CA060(Obj803ECCA0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
  arg0->f54 = (s32)p;
  p->f30=20.0f;
  p->f34=15.0f;
- arg0->f40 = (void *)1;
+ arg0->f40 = (Obj803DFCB0 *)1;
  *(Vec12Words *)&(arg0->f34) = *(Vec12Words *)((Vec12 *)lbl_803ECB90);
  arg0->f4C=0;
  arg0->f4|=0x80000000;
@@ -592,7 +592,7 @@ void *fn_800CAB6C(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  arg0->f34=0;
  arg0->f38=0;
  arg0->f3C=0;
- arg0->f40 = (void *)0;
+ arg0->f40 = 0;
  ((V_fn_800CAB6C_arg0 *)arg0)->f44=arg2;
  arg0->f48=arg3;
  arg0->f4C=0;
@@ -636,7 +636,7 @@ void *fn_800CAB6C(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  arg0->fB8=0;
  if(arg0->f78 && arg0->f7C) arg0->fB8=fn_800CB008((s32)arg0,5,6)+1;
  fn_800CB04C(arg0);
- p=(Obj803DFCB0 *)arg0->f40;
+ p=arg0->f40;
  if(p) {
  delete (Obj803DFE00V*)p;
  arg0->f40=0;
@@ -647,7 +647,7 @@ void *fn_800CAB6C(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  { f32 value=35.0f;
  p->f30=value;
  p->f34=value; }
- ((Obj803DFCB0 *)arg0->f40)->f1B0=fn_800D88EC();
+ arg0->f40->f1B0=fn_800D88EC();
  arg0->f4=0;
  arg0->f4|=0x80000000;
  return arg0;
@@ -843,12 +843,12 @@ void fn_800CB060(const void *input) {
         if (arg0->fBC > 0) arg0->fBC--;
         if (arg0->f38 > 0) { arg0->f38--; break; }
         pad = ((V_fn_800CB060_p *)arg0->f40)->f64;
-        if (((Obj803DFCB0 *)arg0->f40)->f60 & 0x200020) {
+        if (arg0->f40->f60 & 0x200020) {
             fn_800D8980(0x9C45, 0, 0);
             arg0->f34 = 9;
             break;
         }
-        if ((((Obj803DFCB0 *)arg0->f40)->f60 & 0x100010) || (arg0->fC0 == 0 && arg0->fBC <= 0)) {
+        if ((arg0->f40->f60 & 0x100010) || (arg0->fC0 == 0 && arg0->fBC <= 0)) {
             arg0->fC0 = 1;
             if (arg0->f64 == 0) {
                 fn_800D8980(0x9C48, 0, 0);

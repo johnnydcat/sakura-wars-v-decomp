@@ -1,16 +1,6 @@
 /* Functions from 0x80047A64 to 0x80047CB0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* Obj803E61F8: vtable lbl_803E61F8 (auto/text_80047A64.c); ctor/dtor fn_80047A64, fn_80047AB4; alloc size 0x40; base Obj803E5180 (as in cls/Obj803E5180.h; member types as this unit uses them) */
-typedef struct Obj803E61F8 {
-    u32 f0;
-    void *f4;
-    u8 p8[0x24];
-    void *f2C;
-    f32 f30;
-    f32 f34;
-    f32 f38;
-    f32 f3C;
-} Obj803E61F8;
+#include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SetScaledVec80047B9C_80047A64: first parameter of SetScaledVec80047B9C */
 #define S_SetScaledVec80047B9C_80047A64_MEMBERS \

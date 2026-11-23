@@ -8,15 +8,6 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T80061B38_end: object behind fn_800619A4:arg0, fn_800619A4:cur, fn_80061B38:arg0, fn_80061B38:end (+1 more) (inferred from its accesses, s51) */
-#define T80061B38_end_MEMBERS \
-    u8 p0[0x70]; \
-    f32 f70; \
-    f32 f74; \
-    u8 p78[0x4]; \
-    void *f7C; \
-    void *f80;
-typedef struct T80061B38_end { T80061B38_end_MEMBERS } T80061B38_end;
 /* T80061C28_arg2: object behind fn_80061C28:arg2 (inferred from its accesses, s51) */
 #define T80061C28_arg2_MEMBERS \
     u8 p0[0x60]; \
@@ -460,42 +451,42 @@ void fn_800619A4(void *arg0) {
  f32 fn_8039DF18(f32);
  f32 fn_803A10FC(void *,void *);
  
- T80061B38_end *cur; void *vec; S80060C20 *candidate; S80060C20 *previous; S80060C20 *next; void *othervec;
+ S80060C20 *cur; void *vec; S80060C20 *candidate; S80060C20 *previous; S80060C20 *next; void *othervec;
  S80060C20 *candidate2; S80060C20 *previous2; S80060C20 *next2;
  f32 epsilon;
  f32 one;
  f32 height,height2;
  one=1.0f;
  epsilon=0.01f;
- cur=(T80061B38_end *)arg0;
- while(cur && (candidate=(S80060C20 *)cur->f80)!=0) {
- height=cur->f70; previous=(S80060C20 *)cur; vec=(u8*)cur+0x60;
+ cur=(S80060C20 *)arg0;
+ while(cur && (candidate=cur->f80)!=0) {
+ height=cur->f70; previous=cur; vec=(u8*)cur+0x60;
  while(candidate) {
  othervec=&candidate->f60;
  next=candidate->f80;
  if(fn_8039DF18(height-candidate->f70)<epsilon && one-fn_803A10FC(vec,othervec)<epsilon) {
  fn_800617C8(candidate,1);
  previous->f80 = next;
- if(next) next->f7C = (S80060C20_f7C *)previous;
+ if(next) next->f7C = previous;
  } else previous=candidate;
  candidate=next;
  }
- cur=(T80061B38_end *)cur->f80;
+ cur=cur->f80;
  }
- epsilon=0.01f; cur=(T80061B38_end *)arg0;
- while(cur && (candidate2=(S80060C20 *)cur->f80)!=0) {
- height2=cur->f70; previous2=(S80060C20 *)cur;
+ epsilon=0.01f; cur=(S80060C20 *)arg0;
+ while(cur && (candidate2=cur->f80)!=0) {
+ height2=cur->f70; previous2=cur;
  while(candidate2) {
  next2=candidate2->f80;
  if(fn_8039DF18(height2-candidate2->f70)<epsilon) {
  if(cur->f74<candidate2->f74) fn_80061C28(arg0, (Obj803EC830 *)cur, (void *)candidate2);
  fn_800617C8(candidate2,1);
  previous2->f80 = next2;
- if(next2) next2->f7C = (S80060C20_f7C *)previous2;
+ if(next2) next2->f7C = previous2;
  } else previous2=candidate2;
  candidate2=next2;
  }
- cur=(T80061B38_end *)cur->f80;
+ cur=cur->f80;
  }
 }
 
@@ -504,20 +495,20 @@ void fn_80061B38(void *arg0) {
    f32 fn_8039DF18(f32);
    
    f32 threshold;
-   T80061B38_end *end; S80060C20 *cur; S80060C20 *next;
-   end=(T80061B38_end *)arg0;
-   while(end->f80) end=(T80061B38_end *)end->f80;
+   S80060C20 *end; S80060C20 *cur; S80060C20 *next;
+   end=(S80060C20 *)arg0;
+   while(end->f80) end=end->f80;
    threshold=0.01f;
    while(arg0!=end) {
    cur=(S80060C20 *)arg0;
    while(cur!=(void *)end) {
-   next=(S80060C20 *)cur->f80;
+   next=cur->f80;
    if(fn_8039DF18(next->f70-cur->f70)<threshold) {
    if(next->f74>cur->f74) fn_80061C28(arg0, (Obj803EC830 *)cur, (void *)next);
    } else if(cur->f70<next->f70) fn_80061C28(arg0, (Obj803EC830 *)cur, (void *)next);
    cur=next;
    }
-   end=(T80061B38_end *)end->f7C;
+   end=end->f7C;
    }
   }
   

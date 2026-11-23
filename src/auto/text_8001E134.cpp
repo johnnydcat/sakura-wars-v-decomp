@@ -1906,7 +1906,7 @@ state->f44=previous!=0;
 state->f46=enabled!=0;
 }}
 {S80022C50 *node;s32 index;
-for(node=(S80022C50 *)arg0->fC8,index=0;node;node=(S80022C50 *)node->f1C,index++){
+for(node=(S80022C50 *)arg0->fC8,index=0;node;node=node->f1C,index++){
 fn_8001F8E8((Obj803E5148Ex *)arg0->fC0, (unsigned long)arg0->fD8, (unsigned long)index);
 if(node->f14&0x40){
 if(((T_fn_80021654_fC0 *)arg0->fC0)->f18->f0&4)scale=((Obj803E5160_fB8 *)arg0->fB8)->f78;
@@ -2053,7 +2053,7 @@ M2C_UNK fn_80021DE0(Obj803E5160 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
 
     i = 0;
-    for (p = (S80022A98 *)arg0->fC8; p != NULL; p = (S80022A98 *)p->f1C) {
+    for (p = (S80022A98 *)arg0->fC8; p != NULL; p = p->f1C) {
         fn_8001F8E8((Obj803E5148Ex *)arg0->fC0, (unsigned long)arg0->fD8, (unsigned long)i);
         fn_80022A98(p, arg1, arg2, arg3);
         i++;

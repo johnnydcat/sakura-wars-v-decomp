@@ -163,7 +163,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         arg0->f34 = 1;
     case 1:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = (Obj80439418 *)arg0->f4C;
+        p = arg0->f4C;
         h = (Obj80439418 *)(p->f0);
         w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
@@ -177,7 +177,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         arg0->f34 = 3;
     case 3:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = (Obj80439418 *)arg0->f4C;
+        p = arg0->f4C;
         p = (Obj80439418 *)p->f0;
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
@@ -202,7 +202,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         arg0->f34 = 6;
     case 6:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = (Obj80439418 *)arg0->f4C;
+        p = arg0->f4C;
         h = (Obj80439418 *)(p->f0);
         w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
@@ -216,7 +216,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         arg0->f34 = 8;
     case 8:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = (Obj80439418 *)arg0->f4C;
+        p = arg0->f4C;
         p = (Obj80439418 *)p->f0;
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;

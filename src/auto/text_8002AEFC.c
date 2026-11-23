@@ -31,8 +31,6 @@ typedef struct Obj803E55E0 { Obj803E55E0_MEMBERS } Obj803E55E0;
 #include "cls/S800241D8.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E55A0_f8 Obj803E55A0_f8;
-typedef struct Obj803E55A0_f24 Obj803E55A0_f24;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct Obj803E55A0_f30 Obj803E55A0_f30;
@@ -43,14 +41,6 @@ typedef struct T_lbl_805709A0_f120 T_lbl_805709A0_f120;
 typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 typedef struct T_fn_8002B340_v T_fn_8002B340_v;
 typedef struct T_8002AEFC_11 T_8002AEFC_11;
-#define Obj803E55A0_f8_MEMBERS \
-    u8 p0[0x10]; \
-    struct Obj803E55A0_f8_f10 *f10;
-struct Obj803E55A0_f8 { Obj803E55A0_f8_MEMBERS };
-#define Obj803E55A0_f24_MEMBERS \
-    u8 p0[0x40]; \
-    s32 f40;
-struct Obj803E55A0_f24 { Obj803E55A0_f24_MEMBERS };
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x120]; \
     struct T_lbl_805709A0_f120 *f120;
@@ -267,58 +257,7 @@ void fn_8002359C(void *arg0);
 
 s32 fn_800241D8(void *arg0);
 
-/* Obj803E55A0Ex: Obj803E55A0 as this unit uses it (the header struct plus the members this unit accesses) */
-#define Obj803E55A0Ex_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    struct Obj803E55A0_f8 *f8; \
-    f32 fC; \
-    u8 p10[0x4]; \
-    u32 f14; \
-    u8 p18[0x8]; \
-    s32 f20; \
-    Obj803E55A0_f24 *f24; \
-    struct T_fn_8002B424_f28 *f28; \
-    struct T_Obj803E55A0_2C *f2C; \
-    s32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    s32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    s32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    f32 f74; \
-    s32 f78; \
-    f32 f7C; \
-    f32 f80; \
-    f32 f84; \
-    f32 f88; \
-    f32 f8C; \
-    s32 f90; \
-    f32 f94; \
-    f32 f98; \
-    f32 f9C; \
-    f32 fA0; \
-    void *fA4; \
-    s32 fA8; \
-    s32 fAC; \
-    f32 fB0; \
-    f32 fB4; \
-    f32 fB8; \
-    s32 fBC; \
-    s32 fC0;
-typedef struct Obj803E55A0Ex { Obj803E55A0Ex_MEMBERS } Obj803E55A0Ex;
-M2C_UNK fn_8002AEFC(Obj803E55A0Ex *arg0, s32 arg1, s32 arg2, s32 arg3) {
+M2C_UNK fn_8002AEFC(Obj803E55A0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     
     f32 other;
     f32 one;
@@ -367,7 +306,7 @@ M2C_UNK fn_8002AEFC(Obj803E55A0Ex *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (M2C_UNK) arg0;
 }
 
-void *fn_8002AFE0(Obj803E55A0Ex *arg0, s32 arg1) {
+void *fn_8002AFE0(Obj803E55A0 *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
 
@@ -391,7 +330,7 @@ void *fn_8002AFE0(Obj803E55A0Ex *arg0, s32 arg1) {
 }
 
 void fn_8002B08C(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8002AEFC(Obj803E55A0Ex *, s32, s32, s32);
+    M2C_UNK fn_8002AEFC(Obj803E55A0 *, s32, s32, s32);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0xC4);
@@ -411,7 +350,7 @@ f32 fn_8002B0F4(void *self, f32 farg0, f32 farg1) {
     return farg0 + fn_8039E128(d);
 }
 
-void fn_8002B134(Obj803E55A0Ex *arg0) {
+void fn_8002B134(Obj803E55A0 *arg0) {
  s32 fn_8037D2CC(s32,s32,s32);
  u32 n;
  u8 i;
@@ -442,7 +381,7 @@ void fn_8002B134(Obj803E55A0Ex *arg0) {
  arg0->f0|=0x40000000;
 }
 
-void fn_8002B340(Obj803E55A0Ex *arg0, void *arg1) {
+void fn_8002B340(Obj803E55A0 *arg0, void *arg1) {
     M2C_UNK fn_8036B194();
     M2C_UNK fn_8039E528(f32 *, void *);
     M2C_UNK fn_8039EBA4();
@@ -484,15 +423,11 @@ typedef struct T_fn_8002B424_indexOffset_2 {
     f32 f0;
 } T_fn_8002B424_indexOffset_2;
 
-typedef struct T_fn_8002B424_f28 {
-    u8 pad0[0x58];
-    u16 f58;
-} T_fn_8002B424_f28;
 typedef struct T_fn_8002B424_f0 {
     u8 pad0[0x4];
     void* f4;
 } T_fn_8002B424_f0;
-void fn_8002B424(Obj803E55A0Ex *arg0, s32 arg1, f32 farg0) {
+void fn_8002B424(Obj803E55A0 *arg0, s32 arg1, f32 farg0) {
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
     f32 fn_8036ED3C(s32);
@@ -655,7 +590,7 @@ screen[12]=width;screen[13]=height;screen[14]=lbl_805710A8[0];((u32*)screen)[15]
 fn_80362408(screen,4,4,1);fn_80362968((void*)context);fn_80362BB0((void*)context);((S80362BB0_f120 *)((S80362BB0 *)((void*)context))->f120)->f4C=saved;fn_80363074((void*)context);
 }
 
-void fn_8002C320(Obj803E55A0Ex *arg0) {
+void fn_8002C320(Obj803E55A0 *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {

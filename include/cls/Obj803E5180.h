@@ -45,7 +45,7 @@ typedef struct Obj803E51E0 { Obj803E51E0_MEMBERS } Obj803E51E0;
 #define T_Obj803E5260_2C_MEMBERS \
     u8 p0[0x4]; \
     f32 f4; \
-    u8 p8[0x4]; \
+    f32 f8; \
     f32 fC; \
     u32 f10; \
     u32 f14; \
@@ -231,17 +231,32 @@ typedef struct T_T_Obj803E55A0_2C_24 { T_T_Obj803E55A0_2C_24_MEMBERS } T_T_Obj80
     u32 f20; \
     struct T_T_Obj803E55A0_2C_24 *f24;
 typedef struct T_Obj803E55A0_2C { T_Obj803E55A0_2C_MEMBERS } T_Obj803E55A0_2C;
+/* Obj803E55A0_f8: what Obj803E55A0.f8 points to */
+#define Obj803E55A0_f8_MEMBERS \
+    u8 p0[0x10]; \
+    struct Obj803E55A0_f8_f10 *f10;
+typedef struct Obj803E55A0_f8 { Obj803E55A0_f8_MEMBERS } Obj803E55A0_f8;
+/* Obj803E55A0_f24: what Obj803E55A0.f24 points to */
+#define Obj803E55A0_f24_MEMBERS \
+    u8 p0[0x40]; \
+    s32 f40;
+typedef struct Obj803E55A0_f24 { Obj803E55A0_f24_MEMBERS } Obj803E55A0_f24;
+/* Obj803E55A0_f28: what Obj803E55A0.f28 points to */
+#define Obj803E55A0_f28_MEMBERS \
+    u8 p0[0x58]; \
+    u16 f58;
+typedef struct Obj803E55A0_f28 { Obj803E55A0_f28_MEMBERS } Obj803E55A0_f28;
 /* Obj803E55A0: vtable lbl_803E55A0 (auto/text_8002AEFC.c); ctor/dtor fn_8002AEFC, fn_8002AFE0; alloc size 0xC4; base Obj803E5180 */
 #define Obj803E55A0_MEMBERS \
     Obj803E5180_MEMBERS \
-    f32 f8; \
+    struct Obj803E55A0_f8 *f8; \
     f32 fC; \
     u8 p10[0x4]; \
     u32 f14; \
     u8 p18[0x8]; \
     s32 f20; \
-    void *f24; \
-    void *f28; \
+    struct Obj803E55A0_f24 *f24; \
+    struct Obj803E55A0_f28 *f28; \
     struct T_Obj803E55A0_2C *f2C; \
     s32 f30; \
     f32 f34; \
@@ -305,6 +320,45 @@ typedef struct T_Obj803E5660_20 { T_Obj803E5660_20_MEMBERS } T_Obj803E5660_20;
     s32 f34; \
     s32 f38;
 typedef struct Obj803E5660 { Obj803E5660_MEMBERS } Obj803E5660;
+/* Obj803E56E0_f2C: what Obj803E56E0.f2C points to (byte-swapped emitter data) */
+#define Obj803E56E0_f2C_MEMBERS \
+    u32 f0; \
+    u32 f4; \
+    u32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    u32 f18; \
+    f32 f1C; \
+    f32 f20; \
+    f32 f24; \
+    f32 f28; \
+    f32 f2C; \
+    u32 f30; \
+    u32 f34; \
+    f32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    u32 f48; \
+    u8 p4C[0x4]; \
+    f32 f50; \
+    f32 f54; \
+    f32 f58; \
+    f32 f5C; \
+    u8 p60[0x8]; \
+    f32 f68; \
+    f32 f6C; \
+    f32 f70; \
+    f32 f74; \
+    f32 f78; \
+    f32 f7C; \
+    f32 f80; \
+    f32 f84; \
+    f32 f88; \
+    u32 f8C; \
+    struct Obj803E56E0_f2C_f90 *f90;
+typedef struct Obj803E56E0_f2C { Obj803E56E0_f2C_MEMBERS } Obj803E56E0_f2C;
 /* Obj803E56E0: vtable lbl_803E56E0 (auto/text_8002CD30.cpp); ctor/dtor fn_8002D208, fn_8002D278; alloc size 0x94; base Obj803E5180 */
 #define Obj803E56E0_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -312,10 +366,10 @@ typedef struct Obj803E5660 { Obj803E5660_MEMBERS } Obj803E5660;
     u8 pC[0x8]; \
     s32 f14; \
     u8 p18[0x14]; \
-    u8 *f2C; \
+    struct Obj803E56E0_f2C *f2C; \
     s32 f30; \
     s32 f34; \
-    void *f38; \
+    struct S8002CD4C *f38; \
     s32 f3C; \
     f32 f40; \
     u8 p44[0x40]; \
@@ -457,13 +511,26 @@ typedef struct T_Obj803E59E0_28 { T_Obj803E59E0_28_MEMBERS } T_Obj803E59E0_28;
     u8 p0[0x74]; \
     s32 f74;
 typedef struct T_Obj803E59E0_20 { T_Obj803E59E0_20_MEMBERS } T_Obj803E59E0_20;
+/* Obj803E59E0_f24: what Obj803E59E0.f24 points to */
+#define Obj803E59E0_f24_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+typedef struct Obj803E59E0_f24 { Obj803E59E0_f24_MEMBERS } Obj803E59E0_f24;
+/* Obj803E59E0_f4C: what Obj803E59E0.f4C points to */
+#define Obj803E59E0_f4C_MEMBERS \
+    u8 p0[0x8]; \
+    u32 f8; \
+    u32 **fC; \
+    u32 f10; \
+    u32 **f14;
+typedef struct Obj803E59E0_f4C { Obj803E59E0_f4C_MEMBERS } Obj803E59E0_f4C;
 /* Obj803E59E0: vtable lbl_803E59E0 (auto/text_80032E5C.cpp); ctor/dtor fn_80032E5C, fn_80032F88; alloc size 0xD8; base Obj803E5180 */
 #define Obj803E59E0_MEMBERS \
     Obj803E5180_MEMBERS \
     void *f8; \
     u8 pC[0x14]; \
     struct T_Obj803E59E0_20 *f20; \
-    void *f24; \
+    struct Obj803E59E0_f24 *f24; \
     struct T_Obj803E59E0_28 *f28; \
     struct T_Obj803E59E0_2C *f2C; \
     u32 f30; \
@@ -473,7 +540,7 @@ typedef struct T_Obj803E59E0_20 { T_Obj803E59E0_20_MEMBERS } T_Obj803E59E0_20;
     f32 f40; \
     f32 f44; \
     s32 f48; \
-    s32 f4C; \
+    struct Obj803E59E0_f4C *f4C; \
     s32 f50; \
     f32 f54; \
     f32 f58; \
@@ -490,8 +557,10 @@ typedef struct Obj803E59E0 { Obj803E59E0_MEMBERS } Obj803E59E0;
 #define T_Obj803E5B20_54_MEMBERS \
     u32 f0; \
     u32 **f4; \
-    u8 p8[0x4]; \
-    void **fC;
+    u32 f8; \
+    void **fC; \
+    u32 f10; \
+    void **f14;
 typedef struct T_Obj803E5B20_54 { T_Obj803E5B20_54_MEMBERS } T_Obj803E5B20_54;
 /* T_Obj803E5B20_3C: what Obj803E5B20.f3C points to (struct conversion, step 5) */
 #define T_Obj803E5B20_3C_MEMBERS \
@@ -536,13 +605,18 @@ typedef struct T_Obj803E5B20_28 { T_Obj803E5B20_28_MEMBERS } T_Obj803E5B20_28;
     u8 p0[0x74]; \
     void *f74;
 typedef struct T_Obj803E5B20_20 { T_Obj803E5B20_20_MEMBERS } T_Obj803E5B20_20;
+/* Obj803E5B20_f24: what Obj803E5B20.f24 points to */
+#define Obj803E5B20_f24_MEMBERS \
+    u8 p0[0x30]; \
+    f32 f30;
+typedef struct Obj803E5B20_f24 { Obj803E5B20_f24_MEMBERS } Obj803E5B20_f24;
 /* Obj803E5B20: vtable lbl_803E5B20 (auto/text_80034B20.cpp); ctor/dtor fn_80034B20, fn_80034C00; alloc size 0x74; base Obj803E5180 */
 #define Obj803E5B20_MEMBERS \
     Obj803E5180_MEMBERS \
     void *f8; \
     u8 pC[0x14]; \
     struct T_Obj803E5B20_20 *f20; \
-    void *f24; \
+    struct Obj803E5B20_f24 *f24; \
     struct T_Obj803E5B20_28 *f28; \
     struct T_Obj803E5B20_2C *f2C; \
     s32 f30; \
@@ -819,6 +893,30 @@ typedef struct T_T_Obj803E5BE0_28_30 { T_T_Obj803E5BE0_28_30_MEMBERS } T_T_Obj80
     s32 f34; \
     u32 f38;
 typedef struct T_Obj803E5BE0_28 { T_Obj803E5BE0_28_MEMBERS } T_Obj803E5BE0_28;
+/* Obj803E5BE0_fD0: element of the pool at Obj803E5BE0.fCC; the lists at fD0 (active) and fD4 (free) */
+#define Obj803E5BE0_fD0_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    f32 f1C; \
+    u8 p20[0x10]; \
+    f32 f30; \
+    u8 p34[0x1C]; \
+    f32 f50; \
+    f32 f54; \
+    f32 f58; \
+    f32 f5C; \
+    s32 f60; \
+    s32 f64; \
+    s32 f68; \
+    s32 f6C; \
+    struct Obj803E5BE0_fD0 *f70; \
+    struct Obj803E5BE0_fD0 *f74;
+typedef struct Obj803E5BE0_fD0 { Obj803E5BE0_fD0_MEMBERS } Obj803E5BE0_fD0;
 /* Obj803E5BE0: vtable lbl_803E5BE0 (auto/text_80038B54.cpp); ctor/dtor fn_80038B54, fn_80038C3C; alloc size 0xE0; base Obj803E5180 */
 #define Obj803E5BE0_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -854,8 +952,8 @@ typedef struct T_Obj803E5BE0_28 { T_Obj803E5BE0_28_MEMBERS } T_Obj803E5BE0_28;
     u32 fC4; \
     s32 fC8; \
     s32 fCC; \
-    void *fD0; \
-    void *fD4; \
+    struct Obj803E5BE0_fD0 *fD0; \
+    struct Obj803E5BE0_fD0 *fD4; \
     s32 fD8; \
     s32 fDC;
 typedef struct Obj803E5BE0 { Obj803E5BE0_MEMBERS } Obj803E5BE0;
@@ -916,6 +1014,27 @@ typedef struct T_T_Obj803E5C58_28_30 { T_T_Obj803E5C58_28_30_MEMBERS } T_T_Obj80
     void *f34; \
     s32 f38;
 typedef struct T_Obj803E5C58_28 { T_Obj803E5C58_28_MEMBERS } T_Obj803E5C58_28;
+/* Obj803E5C58_f9C: element of the pool at Obj803E5C58.f98; the lists at f9C (active) and fA0 (free) */
+#define Obj803E5C58_f9C_MEMBERS \
+    u8 p0[0x10]; \
+    f32 f10; \
+    u8 p14[0xC]; \
+    f32 f20; \
+    f32 f24; \
+    f32 f28; \
+    u8 p2C[0x4]; \
+    f32 f30; \
+    f32 f34; \
+    f32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s32 f50; \
+    struct Obj803E5C58_f9C *f54; \
+    struct Obj803E5C58_f9C *f58;
+typedef struct Obj803E5C58_f9C { Obj803E5C58_f9C_MEMBERS } Obj803E5C58_f9C;
 /* Obj803E5C58: vtable lbl_803E5C58 (auto/text_8003C6F8.cpp); ctor/dtor fn_8003C6F8, fn_8003C7E4; alloc size 0xA8; base Obj803E5180 */
 #define Obj803E5C58_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -949,8 +1068,8 @@ typedef struct T_Obj803E5C58_28 { T_Obj803E5C58_28_MEMBERS } T_Obj803E5C58_28;
     s32 f90; \
     s32 f94; \
     s32 f98; \
-    void *f9C; \
-    void *fA0; \
+    struct Obj803E5C58_f9C *f9C; \
+    struct Obj803E5C58_f9C *fA0; \
     s32 fA4;
 typedef struct Obj803E5C58 { Obj803E5C58_MEMBERS } Obj803E5C58;
 /* T_Obj803E5C98_2C: what Obj803E5C98.f2C points to (struct conversion, step 5) */
@@ -1177,6 +1296,29 @@ typedef struct T_Obj803E6978_2C { T_Obj803E6978_2C_MEMBERS } T_Obj803E6978_2C;
     u8 p0[0x40]; \
     s32 f40;
 typedef struct T_Obj803E6978_24 { T_Obj803E6978_24_MEMBERS } T_Obj803E6978_24;
+/* Obj803E6978_f34: element of the pool at Obj803E6978.f34; the lists at f38 (active) and f3C (free) */
+#define Obj803E6978_f34_MEMBERS \
+    f32 f0; \
+    f32 f4; \
+    u8 p8[0x8]; \
+    f32 f10; \
+    u8 p14[0xC]; \
+    f32 f20; \
+    f32 f24; \
+    f32 f28; \
+    u8 p2C[0x4]; \
+    f32 f30; \
+    f32 f34; \
+    f32 f38; \
+    f32 f3C; \
+    f32 f40; \
+    f32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s32 f50; \
+    struct Obj803E6978_f34 *f54; \
+    struct Obj803E6978_f34 *f58;
+typedef struct Obj803E6978_f34 { Obj803E6978_f34_MEMBERS } Obj803E6978_f34;
 /* Obj803E6978: vtable lbl_803E6978 (auto/text_80051248.cpp); ctor/dtor fn_80051248, fn_80051344; alloc size 0xC0; base Obj803E5180 */
 #define Obj803E6978_MEMBERS \
     Obj803E5180_MEMBERS \
@@ -1191,8 +1333,8 @@ typedef struct T_Obj803E6978_24 { T_Obj803E6978_24_MEMBERS } T_Obj803E6978_24;
     struct T_Obj803E6978_2C *f2C; \
     s32 f30; \
     s32 f34; \
-    void *f38; \
-    void *f3C; \
+    struct Obj803E6978_f34 *f38; \
+    struct Obj803E6978_f34 *f3C; \
     void *f40; \
     void *f44; \
     s32 f48; \

@@ -21,15 +21,10 @@
     f32 f6C; \
     f32 f70; \
     f32 f74; \
-    void *f78; \
-    struct S80060C20_f7C *f7C; \
+    struct S80060C20 *f78; \
+    struct S80060C20 *f7C; \
     struct S80060C20 *f80; \
     s32 f84; \
-    void *f88;
+    struct S80060C20 *f88;
 typedef struct S80060C20 { S80060C20_MEMBERS } S80060C20;
-/* S80060C20_f7C: object pointed to by S80060C20.f7C (pointee struct, s52) */
-#define S80060C20_f7C_MEMBERS \
-    u8 p0[0x80]; \
-    void *f80;
-typedef struct S80060C20_f7C { S80060C20_f7C_MEMBERS } S80060C20_f7C;
 #endif

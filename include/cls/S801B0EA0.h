@@ -60,8 +60,8 @@ typedef struct T_S801B0EA0_21C { T_S801B0EA0_21C_MEMBERS } T_S801B0EA0_21C;
     u8 p25C[0x8]; \
     f32 f264; \
     u8 p268[0x188]; \
-    void *f3F0; \
-    void *f3F4; \
+    struct Obj803EBFBC *f3F0; \
+    struct Obj803EBFBC *f3F4; \
     u8 p3F8[0x5C]; \
     s32 f454;
 typedef struct S801B0EA0 { S801B0EA0_MEMBERS } S801B0EA0;

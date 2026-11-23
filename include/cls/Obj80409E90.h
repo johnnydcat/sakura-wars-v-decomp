@@ -25,7 +25,7 @@
     void *f7C; \
     void *f80; \
     void *f84; \
-    void *f88; \
+    struct Obj803E71D0 *f88; \
     u8 p8C[0x58]; \
     s32 fE4;
 typedef struct Obj80409E90 { Obj80409E90_MEMBERS } Obj80409E90;

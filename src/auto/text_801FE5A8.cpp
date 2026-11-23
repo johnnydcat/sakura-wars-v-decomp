@@ -1,43 +1,6 @@
 /* Functions from 0x801FE5A8 to 0x801FF218, found by decomp-toolkit. */
 #include "common.h"
-/* Obj80409E90: vtable lbl_80409E90 (auto/text_801FE5A8.cpp); ctor/dtor fn_801FE5A8, fn_801FEBB8; alloc size 0x4/0x94; base Obj803DFE00 (as in cls/Obj80409E90.h; member types as this unit uses them) */
-typedef struct Obj80409E90 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0xC];
-    void *f38;
-    void *f3C;
-    void *f40;
-    void *f44;
-    u8 p48[0x4];
-    void *f4C;
-    struct VChild *f50;
-    struct VChild *f54;
-    struct VChild *f58;
-    struct VChild *f5C;
-    void *f60;
-    void *f64;
-    void *f68;
-    void *f6C;
-    void *f70;
-    void *f74;
-    void *f78;
-    void *f7C;
-    void *f80;
-    void *f84;
-    struct Obj803E71D0 *f88;
-    u8 p8C[0x58];
-    s32 fE4;
-} Obj80409E90;
+#include "cls/Obj80409E90.h"
 #include "cls/Obj803DFE00.h"
 /* Obj803E71D0: vtable lbl_803E71D0 (auto/text_80063CA8.cpp); ctor/dtor fn_80063CA8, fn_80063E80; base Obj803DFE00 (as in cls/Obj803E71D0.h; member types as this unit uses them) */
 typedef struct Obj803E71D0 {
@@ -249,7 +212,7 @@ void *fn_801FE5A8(Obj80409E90 *arg0) {
     arg0->f38 = p;
     p = fn_8001787C(0x140);
     if (p != NULL) p = fn_800659C0(p, grp, 0xA, lbl_803C8DD8 + 0x81, lbl_80570030, 1);
-    arg0->f5C = (VChild *)p;
+    arg0->f5C = p;
     p = fn_8001787C(0x140);
     if (p != NULL) p = fn_800659C0(p, grp, 0xB, lbl_803C8DD8 + 0x91, lbl_80570038, 1);
     arg0->f60 = p;
@@ -261,13 +224,13 @@ void *fn_801FE5A8(Obj80409E90 *arg0) {
     arg0->f4C = p;
     obj = fn_8001787C(0xF0);
     if (obj != NULL) obj = fn_80064CAC(obj, grp, 7, lbl_803C8DD8 + 0xB3, lbl_803C8DD8 + 0xBF, 0, 1, fn_80010730(), 1, 0);
-    arg0->f50 = (VChild *)obj;
+    arg0->f50 = obj;
     p = fn_8001787C(0x140);
     if (p != NULL) p = fn_80065364(p, grp, 8, lbl_803C8DD8 + 0xC2, (u8 *)&lbl_8044BB58, 7, 1);
-    arg0->f54 = (VChild *)p;
+    arg0->f54 = p;
     p = fn_8001787C(0x140);
     if (p != NULL) p = fn_800659C0(p, grp, 9, lbl_803C8DD8 + 0xCD, 0, 1);
-    arg0->f58 = (VChild *)p;
+    arg0->f58 = p;
     grp3 = fn_8001787C(0xF4);
     if (grp3 != NULL) grp3 = fn_800636FC(grp3, arg0->f88, -1, lbl_803C8DD8 + 0xD6);
     p = fn_8001787C(0x164);
@@ -323,7 +286,7 @@ obj=((VChild *)arg0->f44); a=obj->get(); lbl_80570020=fn_800B4718(&a)!=0;
 obj=((VChild *)arg0->f3C); b=obj->get(); lbl_80570024=fn_800B4718(&b)!=0;
 obj=((VChild *)arg0->f40); c=obj->get(); lbl_80570028=fn_800B4718(&c)!=0;
 obj=((VChild *)arg0->f38); d=obj->get(); lbl_8057002C=fn_800B4718(&d)!=0;
-obj=arg0->f5C; e=obj->get(); lbl_80570030=fn_800B4718(&e)!=0;
+obj=(VChild *)arg0->f5C; e=obj->get(); lbl_80570030=fn_800B4718(&e)!=0;
 obj=((VChild *)arg0->f60); f=obj->get(); lbl_80570038=fn_800B4718(&f)!=0;
 obj=((VChild *)arg0->f64); g=obj->get(); lbl_80570034=fn_800B4718(&g)!=0;
 fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
@@ -379,7 +342,7 @@ void fn_801FED8C(Obj80409E90 *arg0) {
     fn_80360E18(0xC);
     {
         u64 v;
-        v = self->f58->get();
+        v = ((VChild *)self->f58)->get();
         if (fn_800B4718(&v) != 0) {
             fn_8039F0F0(320.0f, 320.0f, lbl_803C8DD8 + 0x17c, fn_80367514((void *) fn_80363EEC()));
         }
@@ -399,7 +362,7 @@ void fn_801FED8C(Obj80409E90 *arg0) {
         h = fn_80095D1C(0x100a);
         if (h != 0) {
             u64 v;
-            v = self->f5C->get();
+            v = ((VChild *)self->f5C)->get();
             if (fn_800B4718(&v) != 0) {
                 fn_801FE164(h);
             } else {
@@ -410,7 +373,7 @@ void fn_801FED8C(Obj80409E90 *arg0) {
     case 7:
         if ((self->f88)->f38->f38 == 1) {
             u64 v;
-            v = self->f50->get();
+            v = ((VChild *)self->f50)->get();
             fn_800B4718(&v);
             fn_800106B8();
         }
@@ -418,7 +381,7 @@ void fn_801FED8C(Obj80409E90 *arg0) {
     case 8:
         if ((self->f88)->f38->f38 == 1) {
             u64 v;
-            v = self->f54->get();
+            v = ((VChild *)self->f54)->get();
             fn_800B4718(&v);
             fn_800E5C68();
         }

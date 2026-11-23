@@ -2,7 +2,7 @@
 #define CLS_OBJ80439F84_H
 /* Obj80439F84: vtable lbl_80439F84 (auto/text_803AA360.c); ctor/dtor fn_803AD000 */
 #define Obj80439F84_MEMBERS \
-    void *f0; \
+    union { void *f0; s32 f0_1; }; \
     s32 f4; \
     s32 f8; \
     u8 fC; \

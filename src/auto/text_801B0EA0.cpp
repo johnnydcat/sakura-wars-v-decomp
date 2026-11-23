@@ -871,9 +871,9 @@ if(index>=table->f18->f8)entry=0;
 else entry=(T_fn_801B1B48_entry *)(table->f1C+index*12);
 if(entry){if(!entry->f8)motion=0;else motion=entry->f0;}else motion=0;}
 n=motion->f0;
-if(n==((u32)((Obj80439240Ex *)arg0->f1A8)->f40))resource=(Obj803EBFBC *)arg0->f3F0;
+if(n==((u32)((Obj80439240Ex *)arg0->f1A8)->f40))resource=arg0->f3F0;
 else goto alternate;
-}else{alternate:resource=(Obj803EBFBC *)arg0->f3F4;}
+}else{alternate:resource=arg0->f3F4;}
 
 if(!resource){fn_80174E6C(query,-1);return;}
 tag=0x53484457;fn_800A89D4(resource,fn_8037EF34(__lwbrx(&tag,0)));

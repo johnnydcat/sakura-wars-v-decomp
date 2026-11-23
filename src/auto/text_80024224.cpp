@@ -137,31 +137,8 @@ void fn_800233D8(void);
 #pragma push
 #pragma opt_strength_reduction off
 /* Constructor uses the offset loop form. */
-/* Obj803E51E0Ex: Obj803E51E0 as this unit uses it (the header struct plus the members this unit accesses) */
-#define Obj803E51E0Ex_MEMBERS \
-    volatile u32 f0; \
-    void *f4; \
-    u8 p8[0x24]; \
-    struct T_Obj803E51E0_2C *f2C; \
-    s32 f30; \
-    s32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    u8 *f40; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    u8 p58[0x20]; \
-    f32 f78; \
-    u8 p7C[0x20]; \
-    f32 f9C; \
-    u8 pA0[0x20]; \
-    f32 fC0;
-typedef struct Obj803E51E0Ex { Obj803E51E0Ex_MEMBERS } Obj803E51E0Ex;
-s32 fn_80024224(Obj803E51E0Ex *arg0, s32 arg1, s32 arg2, s32 arg3) {
-void fn_80024ABC(Obj803E51E0Ex *,s32);
+s32 fn_80024224(Obj803E51E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_80024ABC(Obj803E51E0 *,s32);
 s32 fn_8037D2CC(s32,s32,s32);
 
 s32 off,i;
@@ -215,7 +192,7 @@ return (s32)arg0;
 /* Restore the surrounding C compilation state. */
 #pragma pop
 
-M2C_UNK fn_800243F4(Obj803E51E0Ex *arg0, s32 arg1) {
+M2C_UNK fn_800243F4(Obj803E51E0 *arg0, s32 arg1) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C(void *);
@@ -237,12 +214,12 @@ M2C_UNK fn_800243F4(Obj803E51E0Ex *arg0, s32 arg1) {
 }
 
 void fn_80024480(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80024224(Obj803E51E0Ex *, s32, s32, s32);
+    M2C_UNK fn_80024224(Obj803E51E0 *, s32, s32, s32);
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0xE4);
     if (ptr != NULL) {
-        fn_80024224((Obj803E51E0Ex *)ptr, arg0, arg1, arg2);
+        fn_80024224((Obj803E51E0 *)ptr, arg0, arg1, arg2);
     }
 }
 
@@ -254,7 +231,7 @@ typedef struct V_fn_800244E8_p {
     u8 p0[0x70];
     f32 f70;
 } V_fn_800244E8_p;
-void fn_800244E8(Obj803E51E0Ex *arg0) {
+void fn_800244E8(Obj803E51E0 *arg0) {
     f32 fn_80022DB8(void *, u32);
     u8 *p;
     s32 i;
@@ -277,7 +254,7 @@ typedef struct V_fn_80024560_arg0_f2C_a4 {
     u8 p0[0x14];
     V_fn_80024560_arg0_f2C_a4_e a[1];
 } V_fn_80024560_arg0_f2C_a4;
-void fn_80024560(Obj803E51E0Ex *arg0, void *arg1, f32 arg2) {
+void fn_80024560(Obj803E51E0 *arg0, void *arg1, f32 arg2) {
     extern T_lbl_805709A0 *lbl_805709A0;
     
     M2C_UNK fn_8035E844(s32, f32 *);
@@ -285,7 +262,7 @@ void fn_80024560(Obj803E51E0Ex *arg0, void *arg1, f32 arg2) {
     f32 fn_803A10FC(void *, void *);
     void fn_803A12B0(void *, void *, f32);
     M2C_UNK fn_803A11D0(void*,void*,void*);
-    void fn_80024ABC(Obj803E51E0Ex *, s32);
+    void fn_80024ABC(Obj803E51E0 *, s32);
     f32 fn_80377728(void *, void *);
     f32 fn_80381560(s32);
     void fn_80024AA8(void *, T_fn_80024AA8_arg1 *, f32, f32, f32, f32);
@@ -303,7 +280,7 @@ void fn_80024560(Obj803E51E0Ex *arg0, void *arg1, f32 arg2) {
     T_fn_80024560_ch *ch;
     f32 step, pos;
 
-    if (!(arg0->f0 & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (!(*(volatile u32 *)&arg0->f0 & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         cam = lbl_805709A0->f24;
         if (cam != 0) {
             fn_8035E844(cam, d);
@@ -402,9 +379,9 @@ void fn_80024AA8(void *arg0, T_fn_80024AA8_arg1 *arg1, f32 farg0, f32 farg1, f32
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80024ABC(Obj803E51E0Ex *arg0, s32 arg1);
+void fn_80024ABC(Obj803E51E0 *arg0, s32 arg1);
 
-void fn_80024ABC(Obj803E51E0Ex *arg0, s32 arg1) {
+void fn_80024ABC(Obj803E51E0 *arg0, s32 arg1) {
 
 u32 index;
 f32 duration;

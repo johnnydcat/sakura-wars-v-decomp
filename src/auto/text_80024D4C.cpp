@@ -366,34 +366,6 @@ extern const f32 lbl_80571018[1] = {2.0f};
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-/* T_Obj803E5260_2CEx: T_Obj803E5260_2C as this unit uses it (the header struct plus the members this unit accesses) */
-#define T_Obj803E5260_2CEx_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u32 f10; \
-    u32 f14; \
-    f32 f18; \
-    u32 f1C; \
-    u32 f20; \
-    u8 p24[0x4]; \
-    f32 f28; \
-    f32 f2C; \
-    u8 p30[0x4]; \
-    u32 f34; \
-    u8 p38[0xC]; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    u8 p54[0x4]; \
-    f32 f58; \
-    f32 f5C; \
-    f32 f60; \
-    f32 f64; \
-    u32 f68;
-typedef struct T_Obj803E5260_2CEx { T_Obj803E5260_2CEx_MEMBERS } T_Obj803E5260_2CEx;
 void fn_80024FE0(Obj803E5260 *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(Obj803E5260 *,f32);
@@ -413,7 +385,7 @@ f32 value6[2];
 f32 value7[2];
 f32 value8[2];
 f32 value9[2];
-T_Obj803E5260_2CEx *data; u32 count; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
+T_Obj803E5260_2C *data; u32 count; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
 
 if((s32)ABDA_SWAP32(arg0->f2C->f68)<1) goto fail;
 value1[0]=arg0->f2C->fC; (*(u32*)&value1[1])=__lwbrx(&value1[0],0); low0=(*(f32*)&(*(u32*)&value1[1]));
@@ -448,7 +420,7 @@ arg0->f70=fn_800241D8(arg0->f28);
 if(!arg0->f70)goto fail;
 fn_8036EB8C(lbl_805709A0->f28,(u8*)arg0+0x5C,(u8*)arg0+0x60);
 
-data=(T_Obj803E5260_2CEx *)arg0->f2C;
+data=arg0->f2C;
 value3[0]=data->f28; (*(u32*)&value3[1])=__lwbrx(&value3[0],0);
 arg0->f54=(*(f32*)&(*(u32*)&value3[1]))*lbl_80571014[0];
 value5[0]=data->f2C; (*(u32*)&value5[1])=__lwbrx(&value5[0],0); low5=(*(f32*)&(*(u32*)&value5[1]));
@@ -570,7 +542,7 @@ void fn_8002576C(Obj803E5260 *arg0, f32 farg0) {
     f32 fn_80381560(s32);
     extern const f32 lbl_80571008;
     extern const f32 lbl_80571010[1];
-    T_Obj803E5260_2CEx *data;
+    T_Obj803E5260_2C *data;
     f32 scale;
     f32 t;
     s32 i;
@@ -580,7 +552,7 @@ void fn_8002576C(Obj803E5260 *arg0, f32 farg0) {
 
     arg0->f3C = 0;
     scale = lbl_80571010[0] / fn_80381560(arg0->f38 - 1);
-    data = (T_Obj803E5260_2CEx *)arg0->f2C;
+    data = arg0->f2C;
     arg0->f4C = ReadSwapF32(&data->f4);
     scale *= fn_80381560(SwapU32_80048E44(data->f68));
     for (i = 0; i < arg0->f40; i++) {
@@ -876,7 +848,7 @@ void fn_800264C8(void *arg0) {
     f32 f;
     T_fn_800264C8_entry *entry;
     for (i = 0; i < self->f34 / 2; i++) {
-        v = ((T_Obj803E5260_2CEx *)self->f2C)->f8;
+        v = self->f2C->f8;
         u = __lwbrx(&v, 0);
         f = *(f32 *)&u;
         val = fn_80381544(255.0f * (((T_fn_800264C8_i *)(((u8 *)self->f78) + i * 4))->f0 - self->f50 * (self->f4C - f)));

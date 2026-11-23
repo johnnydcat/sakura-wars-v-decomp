@@ -7,7 +7,7 @@
     s32 f34; \
     s32 f38; \
     s32 f3C; \
-    void *f40; \
+    struct Obj803DFCB0 *f40; \
     f32 f44; \
     s32 f48; \
     s32 f4C; \

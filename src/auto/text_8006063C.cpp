@@ -333,7 +333,7 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
 
     e = (S80060C20 *)arg0->fA0;
     while (e != NULL) {
-        next = (S80060C20 *)e->f88;
+        next = e->f88;
         if (e != NULL) {
             fn_800617C8(e, 0);
             fn_8000D810(e);

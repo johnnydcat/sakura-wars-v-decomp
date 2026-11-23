@@ -20,7 +20,6 @@ typedef struct S80022E70 { S80022E70_MEMBERS } S80022E70;
 #include "cls/Obj803E50C8.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E50C8_f8 Obj803E50C8_f8;
-typedef struct S80022A98_fC S80022A98_fC;
 typedef struct Obj803E52A0_f20 Obj803E52A0_f20;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct Obj803E50C8_f20 Obj803E50C8_f20;
@@ -37,10 +36,6 @@ typedef struct T_fn_80022E60_arg0 T_fn_80022E60_arg0;
     void *f14; \
     struct Obj803E50C8_fC *f18;
 struct Obj803E50C8_f8 { Obj803E50C8_f8_MEMBERS };
-#define S80022A98_fC_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct S80022A98_fC { S80022A98_fC_MEMBERS };
 #define Obj803E52A0_f20_MEMBERS \
     u8 p0[0x98]; \
     s32 f98;
@@ -162,7 +157,7 @@ M2C_UNK fn_80022A28(Obj803E5180 *arg0, s32 arg1) {
 }
 
 void fn_80022A98(S80022A98 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (((S80022A98_fC *)arg0->fC)->f8 == arg1) {
+    if (arg0->fC->f8 == arg1) {
         ((Obj803E5180V *) arg0)->m80022AC4(arg2, (void *)arg3);
     }
 }

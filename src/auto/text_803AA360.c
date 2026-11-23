@@ -1,23 +1,7 @@
 /* Functions from 0x803AA360 to 0x803AE7C4, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj80439F84: vtable lbl_80439F84 (auto/text_803AA360.c); ctor/dtor fn_803AD000 (as in cls/Obj80439F84.h; member types as this unit uses them) */
-typedef struct Obj80439F84 {
-    union { void *f0; s32 f0_1; };
-    s32 f4;
-    s32 f8;
-    u8 fC;
-    s8 fD;
-    u8 pE[0x2];
-    s32 f10;
-    s32 f14;
-    u8 p18[0x4];
-    s32 f1C;
-    u8 p20[0x40];
-    s32 f60;
-    u8 p64[0x174];
-    s32 f1D8;
-} Obj80439F84;
+#include "cls/Obj80439F84.h"
 /* Obj80439F30: vtable lbl_80439F30 (auto/text_803AA360.c); ctor/dtor fn_803AB86C, fn_803AB950, fn_803ABA38; base Obj803DF4E0 (as in cls/Obj80439F30.h; member types as this unit uses them) */
 typedef struct Obj80439F30 {
     s32 f0;

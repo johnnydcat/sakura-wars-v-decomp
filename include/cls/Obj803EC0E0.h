@@ -14,7 +14,7 @@
     struct Obj804026CC *f50; \
     f32 f54; \
     s32 f58; \
-    void *f5C;
+    struct Obj803EC0E0_f5C *f5C;
 typedef struct Obj803EC0E0 { Obj803EC0E0_MEMBERS } Obj803EC0E0;
 /* Obj803EC0E0_f4C: object pointed to by Obj803EC0E0.f4C (pointee struct, s52) */
 #define Obj803EC0E0_f4C_MEMBERS \

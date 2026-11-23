@@ -1,14 +1,6 @@
 /* Functions from 0x800299FC to 0x8002A794, a part of text_800299FC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* Obj803E5460: vtable lbl_803E5460 (auto/text_800299FC.c); ctor/dtor fn_8002A31C; alloc size 0x34 (as in cls/Obj803E5460.h; member types as this unit uses them) */
-typedef struct Obj803E5460 {
-    s32 f0;
-    void *f4;
-    u8 p8[0x20];
-    struct T_Obj803E5460_28 *f28;
-    struct T_SwapF32p_8004747C_p *f2C;
-    s32 f30;
-} Obj803E5460;
+#include "cls/Obj803E5460.h"
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj803E54A0_2C: what Obj803E54A0.f2C points to (struct conversion, step 5) */
@@ -45,7 +37,6 @@ typedef struct T_fn_800299FC_q T_fn_800299FC_q;
 typedef struct T_fn_80029CDC_track T_fn_80029CDC_track;
 typedef struct T_fn_8002A190_track T_fn_8002A190_track;
 typedef struct T_fn_8002A190_state T_fn_8002A190_state;
-typedef struct T_SwapF32p_8004747C_p T_SwapF32p_8004747C_p;
 typedef struct T_fn_8002A4B8_found T_fn_8002A4B8_found;
 typedef struct T_800299FC_8 T_800299FC_8;
 typedef struct T_800299FC_9 T_800299FC_9;
@@ -82,10 +73,6 @@ struct T_fn_8002A190_track { T_fn_8002A190_track_MEMBERS };
     f32 *f64; \
     f32 f68;
 struct T_fn_8002A190_state { T_fn_8002A190_state_MEMBERS };
-#define T_SwapF32p_8004747C_p_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_SwapF32p_8004747C_p { T_SwapF32p_8004747C_p_MEMBERS };
 #define T_fn_8002A4B8_found_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C;

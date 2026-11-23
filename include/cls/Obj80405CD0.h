@@ -1,5 +1,10 @@
 #ifndef CLS_OBJ80405CD0_H
 #define CLS_OBJ80405CD0_H
+/* T_Obj80405CD0_4C_46C: what T_Obj80405CD0_4C.f46C points to */
+#define T_Obj80405CD0_4C_46C_MEMBERS \
+    u8 p0[0x90]; \
+    s32 f90;
+typedef struct T_Obj80405CD0_4C_46C { T_Obj80405CD0_4C_46C_MEMBERS } T_Obj80405CD0_4C_46C;
 /* T_Obj80405CD0_4C: what Obj80405CD0.f4C points to (struct conversion, step 5) */
 #define T_Obj80405CD0_4C_MEMBERS \
     u8 p0[0x70]; \
@@ -22,7 +27,7 @@
     u8 p3BC[0x20]; \
     f32 f3DC; \
     u8 p3E0[0x8C]; \
-    void *f46C;
+    struct T_Obj80405CD0_4C_46C *f46C;
 typedef struct T_Obj80405CD0_4C { T_Obj80405CD0_4C_MEMBERS } T_Obj80405CD0_4C;
 /* Obj80405CD0: vtable lbl_80405CD0 (auto/text_80199648.cpp); ctor/dtor fn_80199648 */
 #define Obj80405CD0_MEMBERS \

@@ -182,7 +182,7 @@ void *fn_800AEEC0(Obj803EC2F0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         var_r3 = fn_800A81E0(var_r3, (s32)arg0);
     }
     arg0->f58 = var_r3;
-    arg0->f5C = (void *)0;
+    arg0->f5C = 0;
     arg0->f3C = 0;
     if (arg2 != 0) {
         arg0->f3C = fn_80010E2C(strlen(arg2) + 1, 0);
@@ -223,7 +223,7 @@ void *fn_800AEFCC(Obj803EC2F0 *arg0, s32 arg1) {
         p = arg0->f5C;
         if (p != NULL) {
             delete (DelObjC *) p;
-            arg0->f5C = NULL;
+            arg0->f5C = 0;
         }
         if ((Obj803DFE00V *)arg0->f58 != NULL) {
             ((Obj803DFE00V *)arg0->f58)->m800074F8();
@@ -284,7 +284,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
             fn_800AF4F4(arg0);
             break;
         }
-        p = (Obj80439418 *)arg0->f5C;
+        p = arg0->f5C;
         w = (p->f0 != NULL) ? (((Obj80439418_f0 *)p->f0)->f4 & 0x80000000U) : 0;
         if (w != 0) {
             if (--arg0->f44 < 0) {
@@ -321,7 +321,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
             fn_800AF4F4(arg0);
             break;
         }
-        p = (Obj80439418 *)arg0->f5C;
+        p = arg0->f5C;
         w = (p->f0 != NULL) ? (((Obj80439418_f0 *)p->f0)->f4 & 0x80000000U) : 0;
         if (w != 0) {
             if (--arg0->f44 < 0) {
@@ -392,7 +392,7 @@ void fn_800AF4F4(Obj803EC2F0 *arg0) {
 
     if (owned != NULL) {
         delete owned;
-        arg0->f5C = NULL;
+        arg0->f5C = 0;
     }
     p = (void *)arg0->f48;
     if (p != NULL) {

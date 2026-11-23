@@ -5,7 +5,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct Obj803E5BE0_fD0 Obj803E5BE0_fD0;
 typedef struct T_fn_80038DA4_e T_fn_80038DA4_e;
 typedef struct T_fn_8003C680_arg1 T_fn_8003C680_arg1;
 typedef struct T_80038B54_4 T_80038B54_4;
@@ -14,29 +13,6 @@ typedef struct T_80038B54_5 T_80038B54_5;
     u8 p0[0x24]; \
     void *f24;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define Obj803E5BE0_fD0_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    u8 p20[0x10]; \
-    f32 f30; \
-    u8 p34[0x1C]; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    s32 f60; \
-    s32 f64; \
-    s32 f68; \
-    s32 f6C; \
-    struct Obj803E5BE0_fD0 *f70; \
-    struct Obj803E5BE0_fD0 *f74;
-struct Obj803E5BE0_fD0 { Obj803E5BE0_fD0_MEMBERS };
 #define T_fn_80038DA4_e_MEMBERS \
     u8 p0[0x4]; \
     f32 f4; \
@@ -56,34 +32,6 @@ struct T_80038B54_4 { T_80038B54_4_MEMBERS };
     u8 p0[0x4]; \
     f32 *f4;
 struct T_80038B54_5 { T_80038B54_5_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5BE0_fD0_2 Obj803E5BE0_fD0_2;
-#define Obj803E5BE0_fD0_2_MEMBERS \
-    u8 p0[0x70]; \
-    struct Obj803E5BE0_fD0_2 *f70; \
-    struct Obj803E5BE0_fD0_2 *f74;
-struct Obj803E5BE0_fD0_2 { Obj803E5BE0_fD0_2_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5BE0_fD0_3 Obj803E5BE0_fD0_3;
-#define Obj803E5BE0_fD0_3_MEMBERS \
-    u8 p0[0x70]; \
-    struct Obj803E5BE0_fD0_3 *f70; \
-    struct Obj803E5BE0_fD0_3 *f74;
-struct Obj803E5BE0_fD0_3 { Obj803E5BE0_fD0_3_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5BE0_fD0_4 Obj803E5BE0_fD0_4;
-#define Obj803E5BE0_fD0_4_MEMBERS \
-    u8 p0[0x70]; \
-    struct Obj803E5BE0_fD0_4 *f70; \
-    struct Obj803E5BE0_fD0_4 *f74;
-struct Obj803E5BE0_fD0_4 { Obj803E5BE0_fD0_4_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5BE0_fD0_5 Obj803E5BE0_fD0_5;
-#define Obj803E5BE0_fD0_5_MEMBERS \
-    u8 p0[0x70]; \
-    struct Obj803E5BE0_fD0_5 *f70; \
-    struct Obj803E5BE0_fD0_5 *f74;
-struct Obj803E5BE0_fD0_5 { Obj803E5BE0_fD0_5_MEMBERS };
 
 extern "C" {
 extern f32 lbl_803B7B38[];
@@ -318,8 +266,8 @@ void *fn_80038B54(Obj803E5BE0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     arg0->f14 |= 0x40;
     arg0->fC8 = 0;
     arg0->fCC = 0;
-    arg0->fD0 = (void *)0;
-    arg0->fD4 = (void *)0;
+    arg0->fD0 = 0;
+    arg0->fD4 = 0;
     arg0->fD8 = 0;
     arg0->fDC = 0;
     arg0->f80 = 0;
@@ -633,7 +581,7 @@ fn_8036E4CC(1,1);
 fn_8036E4D0(arg0->fC8,arg0->f80);
 fn_8036E664(arg0->f84);
 fn_8036E93C(4);
-for(p=(Obj803E5BE0_fD0 *)arg0->fD0;p;p=p->f74)
+for(p=arg0->fD0;p;p=p->f74)
 fn_8003C028(arg0,p,arg0->f9C);
 fn_8036E950();
 fn_8036E3A4();
@@ -662,7 +610,7 @@ s32 fn_800398CC(Obj803E5BE0 *arg0, Obj803E5BE0_fD0 *arg1, s32 arg2) {
     M2C_UNK fn_803A1018(), fn_803A11D0(), fn_8039EBFC();
     M2C_UNK fn_8039E5C8(f32 *,void *,f32 *);
     f32 fn_803A1194(void *), fn_8039E128(f32), fn_8039DFA8(s32), fn_8039DFF4(s32);
-    s32 fn_8039E1C8(s32), fn_8003B680(void *);
+    s32 fn_8039E1C8(s32), fn_8003B680(Obj803E5BE0 *);
     
     f32 position[4], offset[4], direction[4], rotation[4], forward[4], side[4], origin[4];
     f32 x,y,z,radius,width,height,sine,cosine;
@@ -832,14 +780,14 @@ void *fn_8003A98C(Obj803E5BE0 *arg0) {
     Obj803E5BE0_fD0 *temp_r4;
     Obj803E5BE0_fD0 *temp_r5;
 
-    temp_r4 = (Obj803E5BE0_fD0 *)arg0->fD4;
+    temp_r4 = arg0->fD4;
     if (temp_r4 != NULL) {
         temp_r5 = temp_r4->f74;
         if (temp_r5 != NULL) {
             arg0->fD4 = temp_r5;
             temp_r5->f70 = 0;
         } else {
-            arg0->fD4 = NULL;
+            arg0->fD4 = 0;
         }
     }
     return temp_r4;
@@ -852,9 +800,9 @@ typedef struct T_fn_8003A9C4_cur {
 void fn_8003A9C4(Obj803E5BE0 *arg0) {
     Obj803E5BE0_fD0 *p;
     Obj803E5BE0_fD0 *t;
-    T_fn_8003A9C4_cur *cur;
+    Obj803E5BE0_fD0 *cur;
 
-    p = (Obj803E5BE0_fD0 *)arg0->fD0;
+    p = arg0->fD0;
     while (p != NULL) {
         if (p->f6C != 0) {
             t = p->f70;
@@ -869,10 +817,10 @@ void fn_8003A9C4(Obj803E5BE0 *arg0) {
                 if (p->f74 != NULL) {
                     arg0->fD0 = p->f74;
                 } else {
-                    arg0->fD0 = NULL;
+                    arg0->fD0 = 0;
                 }
             }
-            cur = (T_fn_8003A9C4_cur *)p;
+            cur = p;
             p = p->f74;
             cur->f74 = arg0->fD4;
             arg0->fD4 = cur;
@@ -1055,32 +1003,32 @@ break;
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-s32 fn_8003B680(void *arg0) {
+s32 fn_8003B680(Obj803E5BE0 *arg0) {
     s32 fn_8039E1C8(s32);
     u32 a0, b0, a1, b1, a2, b2, a3, b3;
     s32 r, m;
-    switch (*(s32 *)((u8 *)arg0 + 0x8C)) {
+    switch (arg0->f8C) {
     case 0:
-    a0 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xF8);
-    b0 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xFC);
+    a0 = arg0->f2C->fF8;
+    b0 = arg0->f2C->fFC;
     return fn_8039E1C8(SwapU32_80048E44(b0) - SwapU32_80048E44(a0) + 1) + SwapU32_80048E44(a0);
     case 1:
-    a1 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xF8);
-    b1 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xFC);
-    r = SwapU32_80048E44(a1) + fn_8039E1C8(SwapU32_80048E44(b1) + (*(s32 *)((u8 *)arg0 + 0x88) - SwapU32_80048E44(a1)) + 1);
-    m = *(s32 *)((u8 *)arg0 + 0x88);
+    a1 = arg0->f2C->fF8;
+    b1 = arg0->f2C->fFC;
+    r = SwapU32_80048E44(a1) + fn_8039E1C8(SwapU32_80048E44(b1) + (arg0->f88 - SwapU32_80048E44(a1)) + 1);
+    m = arg0->f88;
     if (r >= m) r -= m;
     return r;
     case 2:
-    a2 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xFC);
-    b2 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xF8);
-    r = SwapU32_80048E44(a2) + fn_8039E1C8(SwapU32_80048E44(b2) + (*(s32 *)((u8 *)arg0 + 0x88) - SwapU32_80048E44(a2)) + 1);
-    m = *(s32 *)((u8 *)arg0 + 0x88);
+    a2 = arg0->f2C->fFC;
+    b2 = arg0->f2C->fF8;
+    r = SwapU32_80048E44(a2) + fn_8039E1C8(SwapU32_80048E44(b2) + (arg0->f88 - SwapU32_80048E44(a2)) + 1);
+    m = arg0->f88;
     if (r >= m) r -= m;
     return r;
     case 3:
-    a3 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xFC);
-    b3 = *(u32 *)(*(u8 **)((u8 *)arg0 + 0x2C) + 0xF8);
+    a3 = arg0->f2C->fFC;
+    b3 = arg0->f2C->fF8;
     return fn_8039E1C8(SwapU32_80048E44(b3) - SwapU32_80048E44(a3) + 1) + SwapU32_80048E44(a3);
     }
     return 1;
@@ -1215,8 +1163,8 @@ void fn_8003BE84(Obj803E5BE0 *arg0) {
             ((T_fn_8003A9C4_cur *)(base + off))->f74 = base + (u32) (i + 1) * 0x78;
         }
     }
-    arg0->fD4 = (void *)arg0->fCC;
-    arg0->fD0 = (void *)0;
+    arg0->fD4 = (Obj803E5BE0_fD0 *)arg0->fCC;
+    arg0->fD0 = 0;
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */

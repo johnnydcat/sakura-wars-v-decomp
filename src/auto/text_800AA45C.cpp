@@ -1,62 +1,10 @@
 /* Functions from 0x800AA45C to 0x800AC25C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* S800AA4B4: first parameter of fn_800AA4B4 (as in cls/S800AA4B4.h; member types as this unit uses them) */
-typedef struct S800AA4B4 {
-    u8 p0[0x4];
-    u32 f4;
-    u8 p8[0xC];
-    u32 f14;
-    u8 *f18;
-    struct S8036AFC8 *f1C;
-} S800AA4B4;
+#include "cls/S800AA4B4.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803EC0D0.h"
-/* Obj803EC0E0: vtable lbl_803EC0E0 (auto/text_800AA45C.c); ctor/dtor fn_800AA77C, fn_800AA83C; alloc size 0x60; base Obj803DFE00 (as in cls/Obj803EC0E0.h; member types as this unit uses them) */
-typedef struct Obj803EC0E0 {
-    s32 f0;
-    union { u32 f4; s32 f4_1; volatile s32 f4_2; };
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    struct Obj803EC724 *f34;
-    struct Obj803EC724 *f38;
-    struct Obj803EC0E0_f3C *f3C;
-    struct Obj803DFE00 *f40;
-    s32 f44;
-    s32 f48;
-    struct Obj803EC0E0_f4C *f4C;
-    struct Obj804026CC *f50;
-    f32 f54;
-    s32 f58;
-    struct VChild *f5C;
-} Obj803EC0E0;
-/* Obj803EC0E0_f4C: object pointed to by Obj803EC0E0.f4C (pointee struct, s52) (as in cls/Obj803EC0E0.h; member types as this unit uses them) */
-typedef struct Obj803EC0E0_f4C {
-    u8 p0[0xF0];
-    s32 fF0;
-} Obj803EC0E0_f4C;
-/* Obj803EC0E0_f3C: object pointed to by Obj803EC0E0.f3C (pointee struct, s52) (as in cls/Obj803EC0E0.h; member types as this unit uses them) */
-typedef struct Obj803EC0E0_f3C {
-    u8 p0[0x24];
-    f32 f24;
-    f32 f28;
-    f32 f2C;
-    f32 f30;
-    u8 p34[0x70];
-    f32 fA4;
-    u8 pA8[0xC];
-    f32 fB4;
-    u8 pB8[0x38];
-    s32 fF0;
-} Obj803EC0E0_f3C;
+#include "cls/Obj803EC0E0.h"
 /* Obj803EC1C8: vtable lbl_803EC1C8 (auto/text_800AA45C.c); ctor/dtor fn_800AB698; alloc size 0x2038; base Obj803DF4D0 (as in cls/Obj803DF4D0.h; member types as this unit uses them) */
 typedef struct Obj803EC1C8 {
     s32 f0;
@@ -339,7 +287,7 @@ M2C_UNK fn_8000D82C(s32);
 M2C_UNK fn_80017824(void *, s32);
 M2C_UNK fn_80017884(void *);
 
-struct VChild {
+struct Obj803EC0E0_f5C {
     u8 pad[0x10];
     virtual void v00();
     virtual void v01(s32 arg);
@@ -517,7 +465,7 @@ M2C_UNK fn_800AA77C(Obj803EC0E0 *arg0, s32 arg1) {
     if (temp_r3 != 0) {
         temp_r3 = fn_80381E04(temp_r3);
     }
-    arg0->f5C = (VChild *)temp_r3;
+    arg0->f5C = (Obj803EC0E0_f5C *)temp_r3;
     fn_800AAAB8(arg0);
     arg0->f58 = 0;
     fn_800AB0C4(arg0, 0);
@@ -793,9 +741,9 @@ void fn_800AB130(Obj803EC0E0 *arg0) {
     if ((s32)arg0->f4 & 0x2000) {
         pad = (T_fn_800AB130_pad *)lbl_8043B948[1];
         if ((pad->f48 & 0x20800) || arg0->f54 > 0.0f) {
-            arg0->f4_1 |= 0x8000;
+            arg0->f4 |= 0x8000;
         } else {
-            arg0->f4_2 &= ~0x8000;
+            *(volatile u32 *)&arg0->f4 &= ~0x8000;
         }
         if (((s32)arg0->f4 & 0x8000) && !(pad->f48 & 0x10400)) {
             arg0->f4C->fF0 |= 0x8000;
@@ -873,7 +821,7 @@ void fn_800AB390(Obj803EC0E0 *arg0) {
 }
 
 void fn_800AB44C(Obj803EC0E0 *arg0) {
-    VChild *child;
+    Obj803EC0E0_f5C *child;
 
     child = arg0->f5C;
     if (child != 0) {
@@ -881,7 +829,7 @@ void fn_800AB44C(Obj803EC0E0 *arg0) {
     }
 }
 void fn_800AB470(Obj803EC0E0 *arg0) {
-    VChild *child;
+    Obj803EC0E0_f5C *child;
 
     child = arg0->f5C;
     if (child != 0) {

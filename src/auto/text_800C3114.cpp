@@ -664,41 +664,7 @@ typedef struct Obj803E5148 {
     s32 f3C;
     u32 f40;
 } Obj803E5148;
-/* Obj803ECA74: vtable lbl_803ECA74 (auto/text_800C1374.cpp); ctor/dtor fn_800C16A4, fn_800C1894; alloc size 0x24; base Obj803DF4E0 (as in cls/Obj803ECA74.h; member types as this unit uses them) */
-typedef struct Obj803ECA74 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    Obj803ECA74 *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803ECA74;
+#include "cls/Obj803ECA74.h"
 /* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
 typedef struct S80362BB0 {
     u8 p0[0x14];
@@ -1115,7 +1081,7 @@ void fn_800C31C8(Obj803ECA80 *arg0) {
 
     e = arg0->f14;
     while (e != NULL) {
-        next = e->f10;
+        next = (Obj803ECA74 *)e->f10;
         fn_8000D810(e);
         e = next;
     }
