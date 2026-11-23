@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/GnuParts.h"
 #include "cls/SlgArmsAcrobata.h"
+#include "cls/AbkBase.h"
 #include "cls/S8019E6A8.h"
 #include "cls/S801A67E0.h"
 #include "cpp/GnkTask.hpp"
@@ -758,7 +759,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
  cam = gSlgWork->f68;
  SlgUnit_UpdateTransform(cam);
  HyObject_GetNodeWorldMatrix(cam->f1A8, sp8, cam->f150, 0);
- IzMtx_Copy((u8 *)arg0->f198->f34 + 0x10, (s32)sp8);
+ IzMtx_Copy(&arg0->f198->f34->f10, (s32)sp8);
  if (fn_801C113C(cam) == 0) {
   if (arg0->f19C) {
    ((Obj803DFE00V *)arg0->f19C)->m800074F8();
@@ -771,7 +772,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
   arg0->f19C->f48 = 0x1B57;
   arg0->f19C->f44 = 1;
   SlgArmsAcrobata_Start(arg0->f19C, res, 6, 0);
-  IzMtx_Copy((u8 *)arg0->f19C->f34 + 0x10, (s32)sp8);
+  IzMtx_Copy(&arg0->f19C->f34->f10, (s32)sp8);
   fn_8001AEA4(arg0->f19C->f34, cam->f1A8);
   arg0->f19C->f38 = 12.0f;
  }
@@ -815,12 +816,12 @@ void SlgArmsTactics_MoveSelect(SlgArmsTactics *arg0, s32 arg1) {
     SlgArmsSprite *temp_r3;
 
     if (arg1 != 0) {
-        if (--((s32 *)arg0)[0x14] < 0) {
-            ((s32 *)arg0)[0x14] = 2;
+        if (--arg0->f50 < 0) {
+            arg0->f50 = 2;
         }
     } else {
-        if (++((s32 *)arg0)[0x14] >= 3) {
-            ((s32 *)arg0)[0x14] = 0;
+        if (++arg0->f50 >= 3) {
+            arg0->f50 = 0;
         }
     }
     SlgArmsSprite_SetAction(arg0->f60[1], arg0->f50 + 2, 0, -1, 0.0f, 0.0f);

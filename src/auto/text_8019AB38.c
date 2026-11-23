@@ -153,7 +153,7 @@ void SlgFlag_Backup(void) {
 
 extern void IzTask_Kill();
 void fn_8019AE68(s32 arg0, s32 arg1);
-M2C_UNK fn_8019AF78(s32 arg0, s32 arg1);
+M2C_UNK fn_8019AF78(Obj80405E40 *arg0, s32 arg1);
 void fn_8019AFE0(s32 arg0, s32 arg1);
 void fn_8019AFE8(s32 arg0, s32 arg1);
 extern void IzTask_Phase1Post();
@@ -246,24 +246,24 @@ void fn_8019AEC4(void) {
     }
 }
 
-M2C_UNK fn_8019AF78(s32 arg0, s32 arg1) {
+M2C_UNK fn_8019AF78(Obj80405E40 *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        SlgMsgNode_dtor((char *) arg0 + 0x34, 0);
+        SlgMsgNode_dtor(&arg0->f34, 0);
         GnkTask_dtor((void *) arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete((void *) arg0);
         }
     }
-    return arg0;
+    return (M2C_UNK)arg0;
 }
 
 void fn_8019AFE0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019AF78(s32, s32);
-    fn_8019AF78(arg0 - 0x34, arg1);
+    M2C_UNK fn_8019AF78(Obj80405E40 *, s32);
+    fn_8019AF78((Obj80405E40 *)(arg0 - 0x34), arg1);
 }
 
 void fn_8019AFE8(s32 arg0, s32 arg1) {

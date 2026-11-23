@@ -340,6 +340,7 @@ s32 HyCamera_ApplyMotion(void *arg0, void *arg1) {
     return ret;
 }
 
+struct CamView { u8 pad0[0x90]; f32 view[3][4]; };
 s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
     f32 HyCameraMotion_GetFrame(void *);
     M2C_UNK HyCamera_UpdateMatrix();
@@ -352,6 +353,7 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
     u8 sp38[0x60];
     s32 ret = 0;
     void *p;
+    struct CamView *cv = (struct CamView *)arg0;
 
     if ((arg0->f4 & 0x20000000) && (arg1->f4 & 0x20000000)) {
         if (HyCamData_Init(sp38, 0) == 0) {
@@ -364,7 +366,7 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
         HyCamMotionData_Eval(sp38, arg1->f3C);
         HyCamData_CalcViewMtx(sp8, sp38);
         HyCamData_Release(sp38);
-        p = (u8 *) arg0 + 0x90;
+        p = cv->view;
         IzMtx_Concat(p, sp8, p);
         arg0->fF4 = 0;
         ret = 1;
@@ -470,7 +472,7 @@ M2C_UNK HyCamera_Init(void *arg0, u8 *arg1) {
     obj->fE8 = up[2];
     obj->fEC = up[3];
     obj->fF0 = 0;
-    HyCamData_Clear((u8 *) arg0 + 0x3C);
+    HyCamData_Clear(&obj->f3C);
     obj->f4 &= ~0x20000000;
 }
 

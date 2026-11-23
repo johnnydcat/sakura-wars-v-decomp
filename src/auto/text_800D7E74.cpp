@@ -1619,8 +1619,8 @@ arg0->f58=0;
 }
 s32 buffer=SysHeapAllocRandom(arg0->f54,arg0->f50->f4C);
 arg0->f58=buffer;
-p=(Obj803DFE00V *)arg0->f50;
-IzMemCopy(buffer,((GnuFile *)p)->f48,((GnuFile *)p)->f4C);
+{GnuFile *file=arg0->f50;
+IzMemCopy(buffer,file->f48,file->f4C);}
 p=(Obj803DFE00V *)arg0->f50;
 if(p) { p->m800074F8(); arg0->f50=0; }
 arg0->f4C++;

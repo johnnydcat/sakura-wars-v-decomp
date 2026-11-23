@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/GnkTask.h"
 #include "cls/MrsUnit.h"
+#include "cls/Variant.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_AmvScrInst_MvReady_obj: object behind AmvScrInst_MvReady:obj (inferred from its accesses, s51) */
 #define T_AmvScrInst_MvReady_obj_MEMBERS \
@@ -12,33 +13,38 @@ typedef struct T_AmvScrInst_MvReady_obj { T_AmvScrInst_MvReady_obj_MEMBERS } T_A
 #define S801F7ACC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
-    union { s32 f14; f32 f14_f; }; \
-    void *f18; \
-    u8 p1C[0x8]; \
-    s32 f24; \
-    union { s32 f28; f32 f28_f; }; \
-    T_AmvScrInst_MvReady_obj *f2C; \
-    u8 p30[0x8]; \
-    s32 f38; \
-    union { s32 f3C; f32 f3C_f; }; \
-    u8 p40[0xC]; \
-    s32 f4C; \
-    union { s32 f50; f32 f50_f; }; \
-    T_AmvScrInst_MvReady_obj *f54; \
-    u8 p58[0x8]; \
-    s32 f60; \
-    union { s32 f64; f32 f64_f; }; \
-    T_AmvScrInst_MvReady_obj *f68; \
-    u8 p6C[0x8]; \
-    s32 f74; \
-    union { s32 f78; f32 f78_f; }; \
-    T_AmvScrInst_MvReady_obj *f7C; \
-    u8 p80[0x8]; \
-    s32 f88; \
-    union { s32 f8C; f32 f8C_f; }; \
-    T_AmvScrInst_MvReady_obj *f90; \
-    u8 p94[0x8]; \
-    s32 f9C; \
+    union { \
+        struct { \
+            union { s32 f14; f32 f14_f; }; \
+            void *f18; \
+            u8 p1C[0x8]; \
+            s32 f24; \
+            union { s32 f28; f32 f28_f; }; \
+            T_AmvScrInst_MvReady_obj *f2C; \
+            u8 p30[0x8]; \
+            s32 f38; \
+            union { s32 f3C; f32 f3C_f; }; \
+            u8 p40[0xC]; \
+            s32 f4C; \
+            union { s32 f50; f32 f50_f; }; \
+            T_AmvScrInst_MvReady_obj *f54; \
+            u8 p58[0x8]; \
+            s32 f60; \
+            union { s32 f64; f32 f64_f; }; \
+            T_AmvScrInst_MvReady_obj *f68; \
+            u8 p6C[0x8]; \
+            s32 f74; \
+            union { s32 f78; f32 f78_f; }; \
+            T_AmvScrInst_MvReady_obj *f7C; \
+            u8 p80[0x8]; \
+            s32 f88; \
+            union { s32 f8C; f32 f8C_f; }; \
+            T_AmvScrInst_MvReady_obj *f90; \
+            u8 p94[0x8]; \
+            s32 f9C; \
+        }; \
+        Variant f14_v[7]; /* the command arguments */ \
+    }; \
     u8 pA0[0x1F4]; \
     struct S801F7ACC_f294 *f294; \
     u8 p298[0x24]; \
@@ -211,7 +217,6 @@ static const RouteNode7ADC sRoute5_801F7ADC[19] = {
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
 
-#include "cls/Variant.h"
 
 static inline s32 VariantInt2E3C(const Variant *v) {
     if (v->type == 0) return v->value.i;
@@ -1298,7 +1303,7 @@ void AmvScrInst_MvSetPupMode(S801F7ACC *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
     void *AmvControl_FindPuppet(s32, s32);
     M2C_UNK fn_801E98FC(s32, s32, s32, s32);
-    void *AmvControl_GetPuppetInfo(s32, s32);
+    V_AmvScrInst_MvSetPupMode_AmvControl_GetPuppetInfo_mgr_VariantInt2E3C_arg0_0x14 *AmvControl_GetPuppetInfo(s32, s32);
     Variant v1;
     Variant v2;
     Variant v3;
@@ -1308,7 +1313,7 @@ void AmvScrInst_MvSetPupMode(S801F7ACC *arg0) {
     s32 count;
 
     mgr = MrsGetUnit(0x1014);
-    tgt = AmvControl_FindPuppet(mgr, VariantInt2E3C((Variant *)(&arg0->f14)));
+    tgt = AmvControl_FindPuppet(mgr, VariantInt2E3C(&arg0->f14_v[0]));
     if (tgt == NULL) {
         v1.obj = NULL;
         v1.value.i = -1;
@@ -1327,9 +1332,9 @@ void AmvScrInst_MvSetPupMode(S801F7ACC *arg0) {
         }
     }
     if (arg0->f10 < 4) {
-        obj = ((Variant *)(&arg0->f50))->obj;
-        ((Variant *)(&arg0->f50))->value.i = 0;
-        ((Variant *)(&arg0->f50))->type = 0;
+        obj = arg0->f14_v[3].obj;
+        arg0->f14_v[3].value.i = 0;
+        arg0->f14_v[3].type = 0;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1337,27 +1342,27 @@ void AmvScrInst_MvSetPupMode(S801F7ACC *arg0) {
                 IzFree(obj, 0);
             }
         }
-        ((Variant *)(&arg0->f50))->obj = NULL;
+        arg0->f14_v[3].obj = NULL;
     }
     if (tgt != NULL) {
-        s32 kind = ((Variant *)(&arg0->f28))->type;
-        switch (VariantIntOfType93E8((Variant *)(&arg0->f28), kind)) {
+        s32 kind = arg0->f14_v[1].type;
+        switch (VariantIntOfType93E8(&arg0->f14_v[1], kind)) {
         case 2:
         case 3:
-            fn_801E98FC(mgr, VariantInt2E3C((Variant *)(&arg0->f14)), VariantIntOfType93E8((Variant *)(&arg0->f28), kind), VariantInt2E3C((Variant *)(&arg0->f3C)));
-            AmvPuppet_SetMode(tgt, VariantInt2E3C((Variant *)(&arg0->f28)), VariantInt2E3C((Variant *)(&arg0->f3C)), 0);
+            fn_801E98FC(mgr, VariantInt2E3C(&arg0->f14_v[0]), VariantIntOfType93E8(&arg0->f14_v[1], kind), VariantInt2E3C(&arg0->f14_v[2]));
+            AmvPuppet_SetMode(tgt, VariantInt2E3C(&arg0->f14_v[1]), VariantInt2E3C(&arg0->f14_v[2]), 0);
             break;
         case 4:
-            fn_801E98FC(mgr, VariantInt2E3C((Variant *)(&arg0->f14)), VariantIntOfType93E8((Variant *)(&arg0->f28), kind), VariantInt2E3C((Variant *)(&arg0->f3C)));
-            AmvPuppet_SetMode(tgt, VariantInt2E3C((Variant *)(&arg0->f28)), VariantInt2E3C((Variant *)(&arg0->f3C)), VariantInt2E3C((Variant *)(&arg0->f50)));
-            if (VariantInt2E3C((Variant *)(&arg0->f50)) != 0) {
-                ((V_AmvScrInst_MvSetPupMode_AmvControl_GetPuppetInfo_mgr_VariantInt2E3C_arg0_0x14 *)(AmvControl_GetPuppetInfo(mgr, VariantInt2E3C((Variant *)(&arg0->f14)))))->f10 |= 0x400;
+            fn_801E98FC(mgr, VariantInt2E3C(&arg0->f14_v[0]), VariantIntOfType93E8(&arg0->f14_v[1], kind), VariantInt2E3C(&arg0->f14_v[2]));
+            AmvPuppet_SetMode(tgt, VariantInt2E3C(&arg0->f14_v[1]), VariantInt2E3C(&arg0->f14_v[2]), VariantInt2E3C(&arg0->f14_v[3]));
+            if (VariantInt2E3C(&arg0->f14_v[3]) != 0) {
+                AmvControl_GetPuppetInfo(mgr, VariantInt2E3C(&arg0->f14_v[0]))->f10 |= 0x400;
                 AmvPuppet_SetFlag(tgt, 0xA, 1);
             }
             break;
         case 6:
-            fn_801E98FC(mgr, VariantInt2E3C((Variant *)(&arg0->f14)), VariantIntOfType93E8((Variant *)(&arg0->f28), kind), -1);
-            AmvPuppet_SetMode(tgt, VariantInt2E3C((Variant *)(&arg0->f28)), 0, 0);
+            fn_801E98FC(mgr, VariantInt2E3C(&arg0->f14_v[0]), VariantIntOfType93E8(&arg0->f14_v[1], kind), -1);
+            AmvPuppet_SetMode(tgt, VariantInt2E3C(&arg0->f14_v[1]), 0, 0);
             break;
         }
         v2.obj = NULL;

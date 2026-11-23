@@ -7,7 +7,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_800E9D58_0 { u8 p0[0x57]; u8 f57; } Vfn_800E9D58_0;
 /* LdPotInput: first parameter of TaskIsActive */
 typedef struct LdPotInput {
     s32 f0;
@@ -30,8 +29,8 @@ typedef struct LdPotInput {
     struct VEntry *f48;
     struct GnkPadClient *f4C;
     s32 f50;
-    s32 f54;
-    u8 p58[0xC];
+    s32 f54; /* digits entered (1-based) */
+    u8 f58[0xC]; /* the password digits */
     struct DelObj10 *f64;
     s32 f68;
     s32 f6C;
@@ -537,7 +536,7 @@ default: return;
 add: {
 if(arg0->f54>12){SysRequestAdvSE(3,0,0);return;}
 SysRequestAdvSE(1,0,0);
-((Vfn_800E9D58_0 *)(arg0->f54+(s32)arg0))->f57=fn_800E9A48((s32)arg0,arg0->f3C);
+((LdPotInput *)(arg0->f54 + (s32)arg0))->f58[-1]=fn_800E9A48((s32)arg0,arg0->f3C);
 fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
 fn_8001B8D0((s32)arg0->f48,4,arg0->f54,(s8)fn_800E9A48((s32)arg0,arg0->f3C));
 

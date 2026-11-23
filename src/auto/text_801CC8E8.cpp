@@ -55,6 +55,7 @@ typedef struct S_Actor_SetPosFrom_801C8D28 { S_Actor_SetPosFrom_801C8D28_MEMBERS
     s32 f60;
 typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80197728_801C8D28;
 #include "cls/IzFile.h"
+typedef struct StrPool_803C4978 { char s0[48]; char s30[58]; char s6A[44]; char s96[44]; char sC2[39]; char sE9[44]; char s115[35]; } StrPool_803C4978;
 /* pointee structs (pointer analysis, s58) */
 
 typedef const void *Arg801CD344;
@@ -295,7 +296,7 @@ M2C_UNK GnkErrorf(char *, ...);
 M2C_UNK GnkTask_ctor2(void *, s32);
 void *IzFile_ctor(void *, const char *, s32, s32);
 s32 IzFile_IsError(void *);
-extern char lbl_803C4978[];
+extern StrPool_803C4978 lbl_803C4978;
 
 extern s32 gSlgFileCount;
 s32 temp; void *obj;
@@ -315,10 +316,10 @@ arg0->f38=obj;
 if(obj && IzFile_IsError(obj)==0) {
 temp=gSlgFileCount+1; gSlgFileCount=temp;
 arg0->f34=temp;
-GnkPrintf(lbl_803C4978,arg2,arg3,temp); return arg0;
+GnkPrintf(lbl_803C4978.s0,arg2,arg3,temp); return arg0;
 }
 arg0->f4|=0x40000000;
-GnkErrorf(lbl_803C4978+0x30,arg2,arg3); return arg0;
+GnkErrorf(lbl_803C4978.s30,arg2,arg3); return arg0;
 }
 
 void SlgFile_Kill(SlgFile *arg0) {
@@ -385,7 +386,7 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
     s32 IzHeap_Alloc(s32, s32, s32);
     M2C_UNK GnkPrintf(const char *, ...);
     M2C_UNK GnkErrorf(char *, ...);
-    extern char lbl_803C4978[];
+    extern StrPool_803C4978 lbl_803C4978;
     extern void *gSlgFileReading;
     DelObjC *owned;
     Obj80439418_f0 *inner;
@@ -408,7 +409,7 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
     case 3:
         if (IzFile_IsError(arg0->f38)) {
             arg0->f44 = 2;
-            GnkErrorf(lbl_803C4978 + 0x6A, arg0->f34);
+            GnkErrorf(lbl_803C4978.s6A, arg0->f34);
             break;
         }
         inner = arg0->f38_o->f0;
@@ -419,7 +420,7 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
         arg0->f4 &= ~0x40000000;
         arg0->f48 = IzFile_GetSize(arg0->f38);
         if (arg0->f4C != 0 && ((u32)arg0->f48) > arg0->f4C) {
-            GnkErrorf(lbl_803C4978 + 0x96);
+            GnkErrorf(lbl_803C4978.s96);
             arg0->f4 |= 0x40000000;
             arg0->f44 = 0;
             break;
@@ -430,7 +431,7 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
             buffer = IzHeap_Alloc(arg0->f40, arg0->f48, IzMemGetTag(arg0, 0));
             arg0->f3C = buffer;
             if (buffer == 0) {
-                GnkPrintf(lbl_803C4978 + 0xC2, arg0->f34);
+                GnkPrintf(lbl_803C4978.sC2, arg0->f34);
                 break;
             }
         }
@@ -442,7 +443,7 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
     case 6:
         if (IzFile_IsError(arg0->f38)) {
             arg0->f44 = 5;
-            GnkErrorf(lbl_803C4978 + 0xE9, arg0->f34);
+            GnkErrorf(lbl_803C4978.sE9, arg0->f34);
             break;
         }
         inner = arg0->f38_o->f0;
@@ -458,7 +459,7 @@ void SlgFile_Phase2Pre(SlgFile *arg0) {
         }
         arg0->f4 &= ~0x80000000;
         gSlgFileReading = NULL;
-        GnkPrintf(lbl_803C4978 + 0x115, arg0->f34);
+        GnkPrintf(lbl_803C4978.s115, arg0->f34);
         arg0->f44 = 0;
         break;
     }
@@ -480,7 +481,7 @@ s32 IzFile_GetSize(void *);
 s32 IzMemGetTag(void *,s32);
 s32 IzHeap_Alloc(s32,s32,s32);
 void SlgFile_ReadSync(SlgFile *arg0,s32 arg1,s32 arg2) {
-extern char lbl_803C4978[];
+extern StrPool_803C4978 lbl_803C4978;
 s32 buffer;
 DelObjC *p;
 arg0->f40=arg1;
@@ -499,7 +500,7 @@ if(!IzFile_IsError(arg0->f38)) {
 p=((DelObjC *)arg0->f38);
 if(p) {delete p; arg0->f38=0;}
 arg0->f44=0;
-GnkPrintf(lbl_803C4978+0x115,arg0->f34);
+GnkPrintf(lbl_803C4978.s115,arg0->f34);
 arg0->f4&=0x7FFFFFFF;
 }
 }
@@ -566,14 +567,7 @@ void SlgMtxMakeFromAxes(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
 M2C_UNK IzHslNode_Init(void *);
 
-__declspec(section ".rodata") char lbl_803C4978[312] = 
-    "[SLG][File] Read start: dir=%s, file=%s, id=%d.\0"
-    "[Error][SLG][File] Failed reading start: dir=%s, file=%s.\0"
-    "[SLG][File] Retry read size request: id=%d.\0"
-    "[Error][SLG][File] file size is over limit.\0"
-    "[SLG][File] Retry alloc buffer: id=%d.\0"
-    "[SLG][File] Retry read file request: id=%d.\0"
-    "[SLG][File] Read end: id=%d.\0\0\0\0\0\0";
+__declspec(section ".rodata") StrPool_803C4978 lbl_803C4978 = { "[SLG][File] Read start: dir=%s, file=%s, id=%d.", "[Error][SLG][File] Failed reading start: dir=%s, file=%s.", "[SLG][File] Retry read size request: id=%d.", "[Error][SLG][File] file size is over limit.", "[SLG][File] Retry alloc buffer: id=%d.", "[SLG][File] Retry read file request: id=%d.", "[SLG][File] Read end: id=%d.\000\000\000\000\000\000" };
 
 s32 gSlgFileCount = 0;
 void *gSlgFileReading = 0;

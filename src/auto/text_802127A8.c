@@ -76,19 +76,19 @@ void MrsUnit_PrintStatus(void);
 Key8056F580 lbl_8056F580 = {"BankId", 0};
 /* {id, name, pointer-to-member} table filled by the static initialiser at the end of the file; const so mwcc lets
  * the initialiser's epilogue restores pass its stores (a C++ table of PTMFs in the original). */
-__declspec(section ".data") const M2C_UNK AdvSound_CommandTable[20] = {
-    3, (s32)"loadhsl", 0, 0, 0,
-    0x100F1000, (s32)"loadbank", 0, 0, 0,
-    0x100F1001, (s32)"wait", 0, 0, 0,
-    0, (s32)"", 0, 0, 0,
+typedef struct { s32 a, b, c; } Ptmf_802131C4;
+typedef struct { s32 id; s32 name; Ptmf_802131C4 fn; } Ent_802131C4;
+__declspec(section ".data") const Ent_802131C4 AdvSound_CommandTable[4] = {
+    { 3, (s32)"loadhsl" },
+    { 0x100F1000, (s32)"loadbank" },
+    { 0x100F1001, (s32)"wait" },
+    { 0, (s32)"" },
 };
 M2C_UNK AdvSound_vtbl[16] = {
     0, 0, (s32)AdvSound_dtor, (s32)MrsUnit_Phase1Pre, (s32)IzTask_Phase1Post, (s32)AdvSound_Phase2Pre, (s32)IzTask_Phase2Post,
     (s32)IzTask_Phase3Pre, (s32)IzTask_Phase3Post, (s32)IzTask_Phase4Pre, (s32)IzTask_Phase4Post, (s32)IzTask_CanDelete, (s32)IzTask_Slot30,
     (s32)IzTask_Kill, (s32)AdvSound_SaveHsl, (s32)MrsUnit_PrintStatus,
 };
-typedef struct { s32 a, b, c; } Ptmf_802131C4;
-typedef struct { s32 id; s32 name; Ptmf_802131C4 fn; } Ent_802131C4;
 static Ptmf_802131C4 lbl_8040B398 = { 0, -1, (s32)AdvSound_State0 };
 static Ptmf_802131C4 lbl_8040B3A4 = { 0, -1, (s32)AdvSound_State1 };
 static Ptmf_802131C4 lbl_8040B3B0 = { 0, -1, (s32)AdvSound_State2 };
@@ -529,10 +529,11 @@ zero=0;MrsUnit_SetResult(arg0,&zero);break;
 extern const Ptmf_802131C4 lbl_803C9750;
 
 void AdvSound_SInit(void) {
-    ((Ent_802131C4 *)AdvSound_CommandTable)[0].fn = lbl_8040B398;
-    ((Ent_802131C4 *)AdvSound_CommandTable)[1].fn = lbl_8040B3A4;
-    ((Ent_802131C4 *)AdvSound_CommandTable)[2].fn = lbl_8040B3B0;
-    ((Ent_802131C4 *)AdvSound_CommandTable)[3].fn = lbl_803C9750;
+    Ent_802131C4 *t = (Ent_802131C4 *)AdvSound_CommandTable;
+    t[0].fn = lbl_8040B398;
+    t[1].fn = lbl_8040B3A4;
+    t[2].fn = lbl_8040B3B0;
+    t[3].fn = lbl_803C9750;
 }
 
 #pragma force_active on

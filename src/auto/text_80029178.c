@@ -3,7 +3,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E53E0_f2C: object pointed to by AbkAction612.f2C (pointee struct, s52) */
 #define Obj803E53E0_f2C_MEMBERS \
-    u8 p0[0x4]; \
+    u32 f0; /* type (byte-swapped) */ \
     f32 f4; \
     f32 f8; \
     f32 fC; \
@@ -163,7 +163,7 @@ void AbkAction612_CalcUpdate(AbkAction612 *arg0,s32 arg1) {
  void fn_8002970C(AbkAction612 *,s32);
  M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
  M2C_UNK IzMtx_Concat(s32,s32,void *);
- u32 x=*(u32 *)arg0->f2C;
+ u32 x=arg0->f2C->f0;
  s32 type=ABDA_SWAP32(x);
  switch(type) {
  case 0:
@@ -238,20 +238,20 @@ void fn_800294B4(AbkAction612 *arg0) {
  M2C_UNK IzMtx_Identity();
 
  f32 sp48[4], sp38[4], sp28[4];
- f32 *p;
+ Obj803E53E0_f2C *p;
 u32 swap;
  u32 u3; f32 v3; u32 u2; f32 v2; u32 u1; f32 v1; u32 u0; f32 v0;
  f32 z,y,x;
  Obj800293D0 *obj = (Obj800293D0 *)arg0;
  HyCamera_GetPosition(gHyCurrentEnv->f24,sp48);
- p=(f32 *)arg0->f2C;
- v1=p[4]; swap=__lwbrx(&v1,0); u1=swap; z=*(f32 *)&u1;
- v2=p[3]; swap=__lwbrx(&v2,0); u2=swap; y=*(f32 *)&u2;
- v3=p[2]; u3=__lwbrx(&v3,0); x=*(f32 *)&u3;
+ p=arg0->f2C;
+ v1=p->f10; swap=__lwbrx(&v1,0); u1=swap; z=*(f32 *)&u1;
+ v2=p->fC; swap=__lwbrx(&v2,0); u2=swap; y=*(f32 *)&u2;
+ v3=p->f8; u3=__lwbrx(&v3,0); x=*(f32 *)&u3;
  sp38[0]=x; sp38[1]=y; sp38[2]=z; sp38[3]=1.0f;
  IzVec_Sub(sp28,sp38,sp48);
  IzVec_Normalize((s32)sp28,(s32)sp28);
- v0=((f32 *)arg0->f2C)[1]; u0=__lwbrx(&v0,0);
+ v0=arg0->f2C->f4; u0=__lwbrx(&v0,0);
  IzVec_Scale(sp28,sp28,*(f32 *)&u0);
  IzVec_Add(&obj->unk30,sp48,sp28);
  IzMtx_Identity(&obj->unk40);

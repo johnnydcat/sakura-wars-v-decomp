@@ -61,7 +61,9 @@ typedef struct HyFont {
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x5C]; \
-    struct Obj80439330_f3C_f64 *f64;
+    struct Obj80439330_f3C_f64 *f64; \
+    u8 p68[0x5C]; \
+    u8 fC4[0x18];
 struct Obj80439330_f3C { Obj80439330_f3C_MEMBERS };
 #define Obj80439330_f3C_f64_MEMBERS \
     u8 p0[0x3C]; \
@@ -131,7 +133,7 @@ typedef struct FontAtlas643B4 {
     void *unkE44;
     s32 material;
     u8 *widths;
-    f32 *uv;
+    f32 (*uv)[4];
     u16 atlasHeight;
     u16 padE56;
     f32 scaleX;
@@ -379,7 +381,7 @@ void *HyTexSurface_ctor2(void*,s32,s32,u32,s32,s32,s32);
 void *IzMalloc(s32,s32); void IzFree(void*,s32);
 M2C_UNK HyTexUnit_SetPalette(s32,s32);
 FontAtlas643B4 *self=(FontAtlas643B4*)arg0;
-s32 rows,i; s32 offset,count; u8 *src; s32 x,y,j,step; s32 rounded; f32 width,height; s32 bytes; FontAtlas643B4_texture *obj;
+s32 rows,i; s32 count; u8 *src; s32 x,y,j,step; s32 rounded; f32 width,height; s32 bytes; FontAtlas643B4_texture *obj;
 if(!self->data)return 0;
 if(self->texture)return 0;
 if(self->pixels)return 0;
@@ -406,9 +408,9 @@ HyFont_BlitGlyph(arg0,src,self->mode,self->width,self->height,self->pixels,self-
 src=(u8*)HyFont_NextGlyphData((void*)arg0,(s32)src,self->mode,self->width,self->height);
 }
 } else {
-x=0;y=0;j=0;offset=0;
-for(;j<count;offset+=16,j++){
-u8 *widths=self->widths;f32 *uv=(f32*)((u8*)self->uv+offset);
+x=0;y=0;j=0;
+for(;j<count;j++){
+u8 *widths=self->widths;f32 *uv=self->uv[j];
 s32 h=self->height+1;step=widths[j]+1;
 if(x+step>self->atlasWidth){x=0;y+=h;}
 uv[0]=(f32)x*self->scaleX;uv[1]=(f32)y*self->scaleY;
@@ -495,7 +497,7 @@ void HyFont_SetPalette(HyFont *arg0, s32 arg1) {
     obj = arg0->fE40_1;
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
-        IzMemCopy((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
+        IzMemCopy((s32)sub->fC4, (s32)((sub->f64)->f3C + 0x3C), 0x18);
         {
         HyTexSurface *vObj80439330 = (HyTexSurface *)((u8 *)(arg0)->fE40_1);
         sub = (Obj80439330_f3C *)(((u8 *)vObj80439330->f3C));
@@ -505,7 +507,7 @@ void HyFont_SetPalette(HyFont *arg0, s32 arg1) {
     obj = arg0->fE44_2;
     if (obj != NULL) {
         sub = (Obj80439330_f3C *)((obj->f3C));
-        IzMemCopy((s32)((u8 *)sub + 0xC4), (s32)((sub->f64)->f3C + 0x3C), 0x18);
+        IzMemCopy((s32)sub->fC4, (s32)((sub->f64)->f3C + 0x3C), 0x18);
         {
         HyTexSurface *vObj804393302 = (HyTexSurface *)((u8 *)(arg0)->fE44_2);
         sub = (Obj80439330_f3C *)(((u8 *)vObj804393302->f3C));
@@ -824,6 +826,8 @@ s32 HyFont_ParseWidthTable(HyFont *arg0, T_fn_80365220_arg1 *arg1) {
 
 u8 * HyFont_FindGlyphHashed(HyFont *arg0, u32 arg1);
 
+typedef struct HyFontGlyphRec { u32 hdr[4]; u8 data[1]; } HyFontGlyphRec;
+
 u8 *HyFont_FindGlyphHashed(HyFont *arg0, u32 arg1) {
     HyFont *self = arg0;
     u8 *base = arg0->fDAC_1;
@@ -842,8 +846,8 @@ u8 *HyFont_FindGlyphHashed(HyFont *arg0, u32 arg1) {
             break;
         }
         if (arg1 == key) {
-            entry = (u32 *)(base + entry[1]);
-            ret = (u8 *)entry + 0x10;
+            { HyFontGlyphRec *rec = (HyFontGlyphRec *)(base + entry[1]);
+            ret = rec->data; }
             break;
         }
         entry += 2;

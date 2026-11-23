@@ -1,6 +1,18 @@
 /* Functions from 0x8002FB00 to 0x80030460, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
+/* T_fn_8002FE7C_p: AbkAction205.keys[i], the playback state of one key track */
+#define T_fn_8002FE7C_p_MEMBERS \
+    struct T_fn_8002FE7C_p_f0 *f0; /* current key's frame data */ \
+    f32 f4; /* current value */ \
+    f32 f8; /* from */ \
+    f32 fC; /* to */ \
+    u32 f10; /* key index */ \
+    f32 f14; /* duration */ \
+    f32 f18; /* remaining */ \
+    f32 f1C; /* time */ \
+    f32 f20; /* ease parameter */
+struct T_fn_8002FE7C_p { T_fn_8002FE7C_p_MEMBERS };
 /* AbkAction205: vtable AbkAction205_vtbl (auto/text_8002FB00.c); ctor/dtor AbkAction205_ctor; alloc size 0xD0 */
 typedef struct AbkAction205 {
     u32 f0;
@@ -13,25 +25,14 @@ typedef struct AbkAction205 {
     f32 f34;
     f32 f38;
     f32 f3C;
-    u8 f40[0x4];
-    f32 f44;
-    u8 p48[0x20];
-    f32 f68;
-    u8 p6C[0x20];
-    f32 f8C;
-    u8 p90[0x20];
-    f32 fB0;
+    struct T_fn_8002FE7C_p keys[4]; /* one animated key track per parameter (f30..f3C) */
 } AbkAction205;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8002FB00_e T_fn_8002FB00_e;
 typedef struct T_fn_8002FD28_q T_fn_8002FD28_q;
-typedef struct T_fn_8002FD28_dst T_fn_8002FD28_dst;
 typedef struct T_fn_8002FD28_p T_fn_8002FD28_p;
-typedef struct T_fn_8002FD28_obj T_fn_8002FD28_obj;
 typedef struct T_fn_8002FE7C_p T_fn_8002FE7C_p;
 typedef struct T_fn_8002FE7C_p_f0 T_fn_8002FE7C_p_f0;
-typedef struct T_fn_800301E0_arg1 T_fn_800301E0_arg1;
-typedef struct T_fn_800301E0_obj T_fn_800301E0_obj;
 typedef struct T_8002FB00_12 T_8002FB00_12;
 typedef struct T_8002FB00_14 T_8002FB00_14;
 typedef struct T_8002FB00_15 T_8002FB00_15;
@@ -45,61 +46,27 @@ typedef struct T_8002FB00_15 T_8002FB00_15;
     f32 f5C;
 struct T_fn_8002FB00_e { T_fn_8002FB00_e_MEMBERS };
 #define T_fn_8002FD28_q_MEMBERS \
-    u8 p0[0x10]; \
+    struct T_fn_8002FD28_p *f0[4]; /* one key track per parameter */ \
     u32 f10; \
     u32 f14; \
     u32 f18; \
     u32 f1C;
 struct T_fn_8002FD28_q { T_fn_8002FD28_q_MEMBERS };
-#define T_fn_8002FD28_dst_MEMBERS \
-    u8 p0[0x1C]; \
-    f32 f1C; \
-    u8 p20[0x4];
-struct T_fn_8002FD28_dst { T_fn_8002FD28_dst_MEMBERS };
 #define T_fn_8002FD28_p_MEMBERS \
-    u32 f0; \
-    void *f4;
+    u32 f0; /* key count (byte-swapped) */ \
+    struct T_8002FB00_15 **f4; /* the keys */
 struct T_fn_8002FD28_p { T_fn_8002FD28_p_MEMBERS };
-#define T_fn_8002FD28_obj_MEMBERS \
-    u8 p0[0x10]; \
-    f32 f10; \
-    u8 p14[0xC]; \
-    u32 f20;
-struct T_fn_8002FD28_obj { T_fn_8002FD28_obj_MEMBERS };
-#define T_fn_8002FE7C_p_MEMBERS \
-    struct T_fn_8002FE7C_p_f0 *f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20;
-struct T_fn_8002FE7C_p { T_fn_8002FE7C_p_MEMBERS };
 #define T_fn_8002FE7C_p_f0_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    u8 pC[0x10]; \
-    u32 f1C; \
-    u32 f20;
+    f32 f0; /* to: min */ \
+    f32 f4; /* to: max */ \
+    u32 f8; /* ease kind */ \
+    f32 fC; /* duration: min */ \
+    f32 f10; /* duration: max */ \
+    f32 f14; /* ease parameter: min */ \
+    f32 f18; /* ease parameter: max */ \
+    u32 f1C; /* ease mode */ \
+    u32 f20; /* enabled */
 struct T_fn_8002FE7C_p_f0 { T_fn_8002FE7C_p_f0_MEMBERS };
-#define T_fn_800301E0_arg1_MEMBERS \
-    u8 p0[0x40]; \
-    f32 *f40; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    s32 f50; \
-    f32 f54; \
-    f32 f58; \
-    u8 p5C[0x4]; \
-    f32 f60;
-struct T_fn_800301E0_arg1 { T_fn_800301E0_arg1_MEMBERS };
-#define T_fn_800301E0_obj_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_8002FB00_15 **f4;
-struct T_fn_800301E0_obj { T_fn_800301E0_obj_MEMBERS };
 #define T_8002FB00_12_MEMBERS \
     u8 p0[0x56]; \
     u16 f56; \
@@ -111,7 +78,7 @@ struct T_8002FB00_12 { T_8002FB00_12_MEMBERS };
 struct T_8002FB00_14 { T_8002FB00_14_MEMBERS };
 #define T_8002FB00_15_MEMBERS \
     u8 p0[0x4]; \
-    void *f4;
+    struct T_fn_8002FE7C_p_f0 *f4; /* the key's frame data */
 struct T_8002FB00_15 { T_8002FB00_15_MEMBERS };
 extern void *AbkAction205_vtbl[16];
 
@@ -243,25 +210,25 @@ f64 atan2(f32,f32);
 
 u32 u0; f32 v0;
 f32 sum;
-T_fn_8002FD28_dst *dst;
+T_fn_8002FE7C_p *dst;
 s32 offset,i;
 T_fn_8002FD28_p *p; T_fn_8002FD28_q *q;
 s32 off;
 s32 ok;
 u32 j,raw,count;
-T_fn_8002FD28_obj *obj;
+T_fn_8002FE7C_p_f0 *obj;
 if(arg0->f0&0x40000000) return;
-dst=(T_fn_8002FD28_dst *)arg0->f40; i=0; offset=0;
+dst=arg0->keys; i=0; offset=0;
 do {
 q=arg0->f2C;
 raw=q->f14;
-p=M2C_FIELD(q,void**,offset);
+p=*(T_fn_8002FD28_p **)((u8 *)q->f0+offset);
 dst->f1C=AbkAction_GetTime(arg0,ABDA_SWAP32(raw));
 ok=1; sum=0.0f;
 raw=p->f0; count=ABDA_SWAP32(raw);
 off=0;
 for(j=0;j<count;j++) {
-obj=M2C_FIELD(M2C_FIELD(p->f4,void**,off),void**,4);
+obj=(*(T_8002FB00_15 **)((u8 *)p->f4+off))->f4;
 raw=obj->f20;
 if(ABDA_SWAP32(raw)==0) {ok=0;break;}
 v0=obj->f10; u0=__lwbrx(&v0,0); sum+=*(f32*)&u0; off+=4;
@@ -287,7 +254,7 @@ f32 x,y,z,w;
 f32 zero,total,t,base;
 if(!(arg0->f0&0x40000000)) {
 zero=0.0f;
-p=(T_fn_8002FE7C_p *)&arg0->f40;
+p=arg0->keys;
 i=0; offset=0;
 do {
 if(p->f0) {
@@ -300,7 +267,7 @@ if((__rlwimi((raw>>8)&0xFF00,raw,8,24,31)|__rlwimi((raw<<8)&0xFF0000,raw,24,0,7)
 p->f4=p->fC; goto next;
 }
 p->f1C-=p->f18;
-rawCount=**(u32 **)(offset+((u32)arg0->f2C));
+rawCount=(*(T_fn_8002FD28_p **)(offset+(u32)arg0->f2C->f0))->f0;
 index=p->f10;
 if(index==ABDA_SWAP32(rawCount)-1) p->f10=0;
 else p->f10=index+1;
@@ -325,10 +292,10 @@ p->f4=t*(p->fC-p->f8)+p->f8;
 next:
 i++; p++; offset+=4;
 } while(i<4);
-w=arg0->fB0;
-z=arg0->f8C;
-y=arg0->f68;
-x=arg0->f44;
+w=arg0->keys[3].f4;
+z=arg0->keys[2].f4;
+y=arg0->keys[1].f4;
+x=arg0->keys[0].f4;
 arg0->f3C=w;
 arg0->f30=x;
 arg0->f34=y;
@@ -365,28 +332,28 @@ void AbkAction205_CalcPost(AbkAction205 *arg0) {
     }
 }
 
-s32 AbkAction205_LoadKey(AbkAction205 *arg0, T_fn_800301E0_arg1 *arg1, s32 arg2, T_fn_8002FB00_e *arg3);
-s32 AbkAction205_LoadKey(AbkAction205 *arg0, T_fn_800301E0_arg1 *arg1, s32 arg2, T_fn_8002FB00_e *arg3) {
+s32 AbkAction205_LoadKey(AbkAction205 *arg0, s32 arg1, s32 arg2, T_fn_8002FE7C_p *arg3);
+s32 AbkAction205_LoadKey(AbkAction205 *arg0, s32 arg1, s32 arg2, T_fn_8002FE7C_p *arg3) {
     
     f32 AbkAction205_RandRange(AbkAction205 *, s32, f32, f32);
-    s32 off=0; u32 v; T_fn_800301E0_obj *obj; f64 t; f32 low;
+    s32 off=0; u32 v; T_fn_8002FD28_p *obj; f64 t; f32 low; T_fn_8002FE7C_p *key;
     v = arg0->f2C->f10;
     switch ((s32)SwapU32_80048E44(v)) {
-    case 0: off=arg0->f28->f56; off=IzFtoU(AbkAction_GetLocalTime(arg0))+(((s32)arg1)+off); break;
-    case 1: low=arg0->f24->f30; off=arg0->f28->f56; off=IzFtoU(low)+(((s32)arg1)+off); break;
+    case 0: off=arg0->f28->f56; off=IzFtoU(AbkAction_GetLocalTime(arg0))+(arg1+off); break;
+    case 1: low=arg0->f24->f30; off=arg0->f28->f56; off=IzFtoU(low)+(arg1+off); break;
     }
-    obj = ((void**)arg0->f2C)[((s32)arg1)];
-    arg1 = (T_fn_800301E0_arg1 *)((s32)((u8 *) arg0 + ((s32)arg1) * 0x24));
-    arg1->f48 = arg1->f4C;
-    arg1->f40 = obj->f4[arg1->f50]->f4;
+    obj = arg0->f2C->f0[arg1];
+    key = &arg0->keys[arg1];
+    key->f8 = key->fC;
+    key->f0 = obj->f4[key->f10]->f4;
     if (arg2 != 0) {
-        t = arg1->f54 = AbkAction205_RandRange(arg0, off, SwapF32p_8004747C(arg1->f40 + 3), SwapF32p_8004747C(arg1->f40 + 4));
-        arg1->f58 = (f32) t;
+        t = key->f14 = AbkAction205_RandRange(arg0, off, SwapF32p_8004747C(&key->f0->fC), SwapF32p_8004747C(&key->f0->f10));
+        key->f18 = (f32) t;
     }
-    arg1->f4C = AbkAction205_RandRange(arg0, off + 1, SwapF32p_8004747C(arg1->f40), SwapF32p_8004747C(arg1->f40 + 1));
-    arg1->f60 = AbkAction205_RandRange(arg0, off + 2, SwapF32p_8004747C(arg1->f40 + 5), SwapF32p_8004747C(arg1->f40 + 6));
-    if (0.0f == arg1->f58) {
-        arg1->f44 = arg1->f4C;
+    key->fC = AbkAction205_RandRange(arg0, off + 1, SwapF32p_8004747C(&key->f0->f0), SwapF32p_8004747C(&key->f0->f4));
+    key->f20 = AbkAction205_RandRange(arg0, off + 2, SwapF32p_8004747C(&key->f0->f14), SwapF32p_8004747C(&key->f0->f18));
+    if (0.0f == key->f18) {
+        key->f4 = key->fC;
         return 0;
     }
     return 1;

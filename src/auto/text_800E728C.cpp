@@ -178,8 +178,8 @@ if(q) {q->m800074F8(); arg0->f94=0;}
 q=((Obj803DFE00V *)arg0->f258);
 if(q) {q->m800074F8(); arg0->f258=0;}
 if(arg0->fA0) {GnkMainHeapFree(arg0->fA0,0); arg0->fA0=0;}
-GnuTextBuf_dtor((u8 *)arg0+0x1b8,-1);
-GnuTextParts_dtor((u8 *)arg0+0xa4,-1);
+GnuTextBuf_dtor(&arg0->f1B8,-1);
+GnuTextParts_dtor(&arg0->fA4,-1);
 if(arg0) MrsUnit_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 }

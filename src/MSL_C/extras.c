@@ -2,15 +2,26 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_802247E0_table T_fn_802247E0_table;
-#define T_fn_802247E0_table_MEMBERS \
-    u8 p0[0x10]; \
-    u8 *f10;
-struct T_fn_802247E0_table { T_fn_802247E0_table_MEMBERS };
+/* MSL locale (MSL_Common locale.h) */
+struct _loc_ctype_cmpt {
+    char CmptName[8];
+    const u16 *ctype_map_ptr;
+    const u8 *upper_map_ptr;
+    const u8 *lower_map_ptr;
+};
+struct __locale {
+    struct __locale *next_locale;
+    char locale_name[48];
+    void *coll_cmpt_ptr;
+    struct _loc_ctype_cmpt *ctype_cmpt_ptr;
+    void *mon_cmpt_ptr;
+    void *num_cmpt_ptr;
+    void *time_cmpt_ptr;
+};
 
-extern u8 _current_locale[72];
+extern struct __locale _current_locale;
 
-static inline s32 ctypeLower2(s32 c, T_fn_802247E0_table *table) {
+static inline s32 ctypeLower2(s32 c, const struct _loc_ctype_cmpt *table) {
     s32 out;
 
     out = 1;
@@ -20,20 +31,16 @@ static inline s32 ctypeLower2(s32 c, T_fn_802247E0_table *table) {
     if (out != 0) {
         return c;
     }
-    return table->f10[c];
+    return table->lower_map_ptr[c];
 }
 
-typedef struct V_fn_802247E0_current_locale {
-    u8 p0[0x38];
-    u8 * f38;
-} V_fn_802247E0_current_locale;
 s32 stricmp(s8 *arg0, s8 *arg1) {
-    u8 *table = ((V_fn_802247E0_current_locale *)_current_locale)->f38;
+    struct _loc_ctype_cmpt *table = _current_locale.ctype_cmpt_ptr;
     for (;;) {
         s8 a;
         s8 b;
-        a = ctypeLower2(*arg0++, (T_fn_802247E0_table *)(table));
-        b = ctypeLower2(*arg1++, (T_fn_802247E0_table *)(table));
+        a = ctypeLower2(*arg0++, table);
+        b = ctypeLower2(*arg1++, table);
         if (a < b) return -1;
         if (a > b) return 1;
         if (a == 0) return 0;

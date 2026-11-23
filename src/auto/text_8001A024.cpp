@@ -215,7 +215,7 @@ s32 AbkPlayer_FindScene(AbkPlayer *arg0, s32 arg1) {
     for (i = 0; i < arg0->fB0; i++) {
         AbkData_SelectScene(arg0->f70, i);
         if (arg1 == (arg0->f70->f10)->f4) {
-            return ((s32 *)arg0->fAC)[i];
+            return (s32)arg0->fAC[i];
         }
     }
     return 0;
@@ -764,6 +764,9 @@ return 1;
 }return 0;
 }
 
+/* AbkData.fC is the scene-list chunk (Obj803E5148_fC in auto/text_8001E134.cpp = Obj803E50A0_fC) */
+static inline Obj803E50A0_fC *AbkData_SceneHdr(AbkData *d) { return (Obj803E50A0_fC *)d->fC; }
+
 s32 fn_8001B8D0(AbkPlayer *arg0,s32 arg1,s32 arg2,s8 arg3) {
 s32 AbkData_SelectScene(void *,u32);
 void fn_8001DE18(void *,u32,s8);
@@ -772,7 +775,7 @@ AbkData *obj;
 u32 i;
 obj=arg0->f70;
 if(obj) {
-for(i=0;i<((Obj803E50A0_fC *)obj->fC)->f24;i++) {
+for(i=0;i<AbkData_SceneHdr(obj)->f24;i++) {
 if(arg0->fAC[i]) {
 AbkData_SelectScene(obj,i);
 if(obj->f10->f4==arg1) {

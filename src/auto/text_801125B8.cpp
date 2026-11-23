@@ -20,7 +20,6 @@ typedef struct Str803BCF10 {
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80113F1C_0 { u8 p0[0x94]; s32 f94; } Vfn_80113F1C_0;
 typedef struct Vfn_801137E4_0 { u8 p0[0x18]; s32 f18; } Vfn_801137E4_0;
 typedef struct Vfn_80112F6C_0 { u8 p0[0xC0]; s32 fC0; } Vfn_80112F6C_0;
 typedef struct Vfn_80112E48_row {
@@ -97,9 +96,7 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_80112F6C_p T_fn_80112F6C_p;
-typedef struct T_fn_80113214_obj T_fn_80113214_obj;
 typedef struct T_fn_801132F0_table T_fn_801132F0_table;
-typedef struct T_fn_80113F1C_actor T_fn_80113F1C_actor;
 typedef struct T_fn_80112F6C_q T_fn_80112F6C_q;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x64]; \
@@ -141,22 +138,11 @@ struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
     f32 f90; \
     s32 f94;
 struct T_fn_80112F6C_p { T_fn_80112F6C_p_MEMBERS };
-#define T_fn_80113214_obj_MEMBERS \
-    u8 p0[0xB0]; \
-    s32 fB0;
-struct T_fn_80113214_obj { T_fn_80113214_obj_MEMBERS };
 #define T_fn_801132F0_table_MEMBERS \
     u8 p0[0x80]; \
     u32 f80; \
     void **f84;
 struct T_fn_801132F0_table { T_fn_801132F0_table_MEMBERS };
-#define T_fn_80113F1C_actor_MEMBERS \
-    u8 p0[0xBC]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-struct T_fn_80113F1C_actor { T_fn_80113F1C_actor_MEMBERS };
 #define T_fn_80112F6C_q_MEMBERS \
     u8 p0[0x2C]; \
     u8 f2C[0x74]; \
@@ -739,11 +725,11 @@ void *SlgUnitTenkafubuStateAtkSpecial_ctor(SlgUnitTenkafubuStateAtkSpecial *arg0
     M2C_UNK SlgUnitStateAtkSpecial_ctor(void *);
     s32 SlgGetCharCategory(s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    void **p;
+    SlgUnit **p;
     s32 count;
     s32 i;
     s32 flag;
-    T_fn_80113214_obj *obj;
+    SlgUnit *obj;
     SlgFreeCursorUnit *data;
     SlgUnitStateAtkSpecial_ctor(arg0);
     arg0->f10 = SlgUnitTenkafubuStateAtkSpecial_vtbl;
@@ -758,11 +744,11 @@ void *SlgUnitTenkafubuStateAtkSpecial_ctor(SlgUnitTenkafubuStateAtkSpecial *arg0
     arg0->fB0 = data->fF8;
     i = 0;
     count = gSlgWork->f3B4;
-    p = &gSlgWork->f228;
+    p = (SlgUnit **)&gSlgWork->f228;
     while(i < count) {
-        flag = SlgGetCharCategory(((Vfn_80113F1C_0 *)(*p))->f94) == 0;
+        flag = SlgGetCharCategory((*p)->f94) == 0;
         if(flag) {
-            obj = (T_fn_80113214_obj *)(*p);
+            obj = *p;
             obj->fB0 |= 4;
         }
         p++;
@@ -781,11 +767,11 @@ void SlgUnitTenkafubuStateAtkSpecial_Kill(SlgUnitTenkafubuStateAtkSpecial *arg0)
     extern T_lbl_8056FF68 *gSlgFlag;
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
     u8 sp8[0x38];
-    void **p;
+    SlgUnit **p;
     s32 count;
     s32 i;
     s32 flag;
-    T_fn_80113214_obj *obj;
+    SlgUnit *obj;
     SlgFreeCursorUnit *data;
     u32 index;
     void **entries;
@@ -801,7 +787,7 @@ void SlgUnitTenkafubuStateAtkSpecial_Kill(SlgUnitTenkafubuStateAtkSpecial *arg0)
     data->fB0|=0x40;
     if(arg0->fB8) {
         IzMtx_SetIdentity(sp8);
-        table=(T_fn_801132F0_table *)(gSlgMain ? ((void*)((T_lbl_8056FF88 *)((void*)gSlgMain))->f80):0);
+        table=(T_fn_801132F0_table *)(gSlgMain ? gSlgMain->f80 : 0);
         base=gSlgFlag;
         index=(&base->f0)[(u32)(base->f8+0xB0)]&15;
         if(index<table->f80) {
@@ -812,10 +798,10 @@ void SlgUnitTenkafubuStateAtkSpecial_Kill(SlgUnitTenkafubuStateAtkSpecial *arg0)
     if(!arg0->fBC) {
         i=0;
         count=gSlgWork->f3B4;
-        p=&gSlgWork->f228;
+        p = (SlgUnit **)&gSlgWork->f228;
         while(i<count) {
-            flag=SlgGetCharCategory(((Vfn_80113F1C_0 *)(*p))->f94)==0;
-            if(flag) { obj=(T_fn_80113214_obj *)(*p); obj->fB0&=~4; }
+            flag=SlgGetCharCategory((*p)->f94)==0;
+            if(flag) { obj=*p; obj->fB0&=~4; }
             p++; i++;
         }
     }
@@ -833,11 +819,11 @@ void SlgUnitTenkafubuStateAtkSpecial_Phase2Pre(SlgUnitTenkafubuStateAtkSpecial *
     extern T_lbl_8056FF68 *gSlgFlag;
     u8 sp8[0x38];
     T_fn_801132F0_table *table;
-    void **p;
+    SlgUnit **p;
     s32 count;
     s32 i;
     s32 flag;
-    T_fn_80113214_obj *obj;
+    SlgUnit *obj;
     SlgFreeCursorUnit *data;
     u32 index;
     void **entries;
@@ -870,11 +856,11 @@ void SlgUnitTenkafubuStateAtkSpecial_Phase2Pre(SlgUnitTenkafubuStateAtkSpecial *
     if (arg0->fBC == 0 && arg0->fB4 >= 0x96) {
         i = 0;
         count = gSlgWork->f3B4;
-        p = &gSlgWork->f228;
+        p = (SlgUnit **)&gSlgWork->f228;
         while (i < count) {
-            flag = SlgGetCharCategory(((Vfn_80113F1C_0 *)(*p))->f94) == 0;
+            flag = SlgGetCharCategory((*p)->f94) == 0;
             if (flag) {
-                obj = (T_fn_80113214_obj *)(*p);
+                obj = *p;
                 obj->fB0 &= ~4;
             }
             p++;
@@ -912,20 +898,20 @@ void SlgUnitTenkafubuStateDestroy_Kill(SlgUnitTenkafubuStateDestroy *arg0) {
     M2C_UNK SlgUnitStateDestroy_Kill();
     s32 SlgGetCharCategory(s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    void **var_r31;
+    SlgUnit **var_r31;
     s32 temp_r30;
     s32 i;
     s32 flag;
-    T_fn_80113214_obj *temp_r3;
+    SlgUnit *temp_r3;
 
     SlgUnitStateDestroy_Kill();
     i = 0;
     temp_r30 = gSlgWork->f3B4;
-    var_r31 = &gSlgWork->f228;
+    var_r31 = (SlgUnit **)&gSlgWork->f228;
     while (i < temp_r30) {
-        flag = SlgGetCharCategory(((Vfn_80113F1C_0 *)(*var_r31))->f94) == 0;
+        flag = SlgGetCharCategory((*var_r31)->f94) == 0;
         if (flag) {
-            temp_r3 = (T_fn_80113214_obj *)(*var_r31);
+            temp_r3 = *var_r31;
             temp_r3->fB0 &= ~4;
         }
         var_r31++;
@@ -939,21 +925,21 @@ void SlgUnitTenkafubuStateDestroy_Phase2Pre(SlgUnitTenkafubuStateDestroy *arg0) 
     s32 SlgGetCharCategory(s32);
     M2C_UNK SlgUnit_FindFirstAbk(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
-    void **var_r31;
+    SlgUnit **var_r31;
     s32 temp_r30;
     s32 i;
     s32 flag;
-    T_fn_80113214_obj *temp_r3;
+    SlgUnit *temp_r3;
 
     IzTask_Phase2Pre(arg0);
     if (arg0->f74 == 0 && SlgUnit_FindFirstAbk((void *)arg0->f4C, (long)4) != 0) {
         i = 0;
         temp_r30 = gSlgWork->f3B4;
-        var_r31 = &gSlgWork->f228;
+        var_r31 = (SlgUnit **)&gSlgWork->f228;
         while (i < temp_r30) {
-            flag = SlgGetCharCategory(((Vfn_80113F1C_0 *)(*var_r31))->f94) == 0;
+            flag = SlgGetCharCategory((*var_r31)->f94) == 0;
             if (flag) {
-                temp_r3 = (T_fn_80113214_obj *)(*var_r31);
+                temp_r3 = *var_r31;
                 temp_r3->fB0 |= 4;
             }
             var_r31++;
@@ -1029,7 +1015,7 @@ f32 IzVecDistance(void*,void*);
 s32 SlgUnits_FindByCharId(s32,s32,s32);
 extern T_lbl_8056FFBC *gSlgWork;
 extern const f32 SlgThinkTenkafubuCustom1_Positions[];
-SlgUnit *lastOwner; SlgUnit *owner; S_GetActorAnimationA9B8_801125B8_f21C *tbl; GnuMdlInfo_entry *entry; GnuMdlInfo_item *p; S801B3040 *effect; void *obj;
+SlgUnit *lastOwner; SlgUnit *owner; S_GetActorAnimationA9B8_801125B8_f21C *tbl; GnuMdlInfo_entry *entry; GnuMdlInfo_item *p; S801B3040 *effect; SlgUnit *obj;
 u32 index;
 s32 state,val,vA,vB,vC,idx,count,r28,value;
 f32 spv[4],sp8[4];
@@ -1118,10 +1104,10 @@ owner->fC8=tbl->fC;
 owner->fA4|=0x02000000;
 owner->fB0|=0x40;
 }
-obj=(void*)SlgUnits_FindByCharId((s32)&gSlgWork->f64_s,1,0);
+obj=(SlgUnit *)SlgUnits_FindByCharId((s32)&gSlgWork->f64_s,1,0);
 if(obj!=0){
 owner=arg0->f2C;
-IzVec_Sub(sp8,(u8*)obj+0xBC,&owner->fBC);
+IzVec_Sub(sp8,&obj->fBC,&owner->fBC);
 IzVec_Normalize(sp8,sp8);
 value=SlgDirToYaw(sp8);
 owner=arg0->f2C;
@@ -1174,16 +1160,16 @@ s32 SlgThinkTenkafubuCustom1_IsPosBlocked(SlgThinkTenkafubuCustom1 *arg0, void *
     f32 IzVecDistance(void *, void *);
     f32 pos[4];
     f32 other[4];
-    void **var_r31;
+    SlgUnit **var_r31;
     s32 count;
     s32 i;
     SlgUnit *temp_r6;
-    T_fn_80113F1C_actor *actor;
+    SlgUnit *actor;
     BOOL check;
 
     temp_r6 = arg0->f2C;
     count = gSlgWork->f3B4;
-    var_r31 = &gSlgWork->f228;
+    var_r31 = (SlgUnit **)&gSlgWork->f228;
     pos[0] = temp_r6->fBC;
     pos[1] = temp_r6->fC0;
     pos[2] = temp_r6->fC4;
@@ -1194,9 +1180,9 @@ s32 SlgThinkTenkafubuCustom1_IsPosBlocked(SlgThinkTenkafubuCustom1 *arg0, void *
     i = 0;
     pos[1] = lbl_805727EC;
     while (i < count) {
-        check = SlgGetCharCategory(((Vfn_80113F1C_0 *)(*var_r31))->f94) == 0;
+        check = SlgGetCharCategory((*var_r31)->f94) == 0;
         if (check) {
-            actor = (T_fn_80113F1C_actor *)(*var_r31);
+            actor = *var_r31;
             other[0] = actor->fBC;
             other[1] = actor->fC0;
             other[2] = actor->fC4;
@@ -1276,12 +1262,12 @@ M2C_UNK SlgUnitTenkafubuThinker_dtor(s32 arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void *p;
+    SlgUnitTenkafubuThinker *p;
 
-    p = (void *) arg0;
+    p = (SlgUnitTenkafubuThinker *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            SlgMsgNode_dtor((char *) p + 0x34, 0);
+            SlgMsgNode_dtor(p->f34, 0);
             GnkTask_dtor(p, 0);
         }
         if (arg1 > 0) {

@@ -5,12 +5,13 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S8038DA18: first parameter of HyModelData_Bind */
 #define S8038DA18_MEMBERS \
-    s32 f0; \
-    u8 *f4; \
+    void *f0; /* the current object */ \
+    u8 *f4; /* the HMDL chunk */ \
     s32 f8; \
-    s16 fC; \
+    s16 fC; /* object count */ \
     u8 pE[0x2]; \
-    s32 f10;
+    void *f10[4]; /* the objects (KFMD chunks) */ \
+    s32 f20[4];
 typedef struct S8038DA18 { S8038DA18_MEMBERS } S8038DA18;
 /* S803A1360: first parameter of HyCamData_Init */
 #define S803A1360_MEMBERS \
@@ -96,7 +97,8 @@ struct T_fn_803A1744_temp_r5 { T_fn_803A1744_temp_r5_MEMBERS };
     u8 p0[0x8]; \
     s32 f8; \
     u16 fC; \
-    u16 fE;
+    u16 fE; \
+    u8 f10[1]; /* the image data */
 struct T_fn_803A193C_arg2 { T_fn_803A193C_arg2_MEMBERS };
 typedef struct T_fn_803A1B84_p {
     u8 p0[0x4];
@@ -630,7 +632,7 @@ s32 IzTexInfo_InitFromHtsfImage(S8039828C *arg0, s32 arg1, T_fn_803A193C_arg2 *a
     arg0->f0 = ((s32 *)arg2)[-2];
     arg0->f4 = arg2->fC;
     arg0->f6 = arg2->fE;
-    arg0->f8 = (u8 *) arg2 + 0x10;
+    arg0->f8 = arg2->f10;
     arg0->f10 = arg2->f8;
     arg0->f18 = ((s32 *)arg2)[-1];
     return 1;
@@ -664,15 +666,16 @@ s32 HyModelData_Bind(S8038DA18 *arg0, s32 arg1) {
     T803A19DC_p *p; u8 *end;
     u32 a, b;
     s16 count;
+    T803A19DC_p *hdr = (T803A19DC_p *)arg1;
     if (IzChunk_GetMagic((s32 *)arg1) == 0x484D444C) {
         p = (T803A19DC_p *)IzChunk_GetData((u8 *)arg1);
-        a = ((u32 *)arg1)[1];
-        b = ((u32 *)arg1)[2];
+        a = hdr->f4;
+        b = hdr->f8;
         arg0->f4 = (u8 *)arg1;
         end = (u8 *)(((((a & 0xFF) << 24) | ((a & 0xFF00) << 8) | ((a & 0xFF0000) >> 8) | ((a & 0xFF000000) >> 24)) + (u32)arg1) + (((b & 0xFF) << 24) | ((b & 0xFF00) << 8) | ((b & 0xFF0000) >> 8) | ((b & 0xFF000000) >> 24)));
         while (((u8 *)p) < end && IzChunk_GetMagic((s32 *)p) == 0x4B464D44 && arg0->fC < 4) {
             if (!(p->fC & 0x100)) IzChunk_Relocate(((u8 *)p),1);
-            ((void **)arg0)[4 + arg0->fC] = HyModelData_SetupObject((S8038D90C *)IzChunk_GetData(((u8 *)p)));
+            arg0->f10[arg0->fC] = HyModelData_SetupObject((S8038D90C *)IzChunk_GetData(((u8 *)p)));
             arg0->fC++;
             do {
                 a = p->f4;
@@ -682,10 +685,10 @@ s32 HyModelData_Bind(S8038DA18 *arg0, s32 arg1) {
         }
         count = arg0->fC;
         if (count > 0) {
-            arg0->f0 = arg0->f10;
+            arg0->f0 = arg0->f10[0];
             if (count > 1) {
                 arg0->f8 = 1;
-                IzStdCopyWords((s32 *)((u8 *)((s32)arg0)+32),((const s32 *)lbl_803DB948),4);
+                IzStdCopyWords(arg0->f20,((const s32 *)lbl_803DB948),4);
             }
             return 1;
         }
@@ -1163,34 +1166,34 @@ void IzVif_ReadS(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, u8 *arg
     }
 }
 
-M2C_UNK IzVif_ReadV(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+M2C_UNK IzVif_ReadV(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     u32 i;
 
     if (arg0 == 0 || arg1 == 0 || arg2 == 0 || arg3 == 0 || arg4 == 0 || arg6 == 0) {
         return;
     }
     for (i = 0; (s32) i < arg7; i++, arg4 += 1, arg0 += 4) {
-        IzVif_WriteElement((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *(u8 *) arg4, 1, arg5, i, ((s32 (*)(s32, s32)) arg6)(((T_fn_803A288C_arg2 *)((void *) arg2))->f14, arg3));
+        IzVif_WriteElement((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *(u8 *) arg4, 1, arg5, i, ((s32 (*)(s32, s32)) arg6)(arg2->f14, arg3));
     }
     for (; i < 4; i++, arg4 += 1, arg0 += 4) {
         IzVif_WriteElement((s32 *) arg0, (T_fn_803A2A5C_arg1 *)((u8 *) arg1), *(u8 *) arg4, 1, arg5, i, 0);
     }
 }
 
-void IzVif_ReadV2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK IzVif_ReadV(s32, s32, s32, s32, s32, s32, s32, s32);
+void IzVif_ReadV2(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK IzVif_ReadV(s32, s32, T_fn_803A288C_arg2 *, s32, s32, s32, s32, s32);
 
     IzVif_ReadV(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 2);
 }
 
-void IzVif_ReadV3(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK IzVif_ReadV(s32, s32, s32, s32, s32, s32, s32, s32);
+void IzVif_ReadV3(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK IzVif_ReadV(s32, s32, T_fn_803A288C_arg2 *, s32, s32, s32, s32, s32);
 
     IzVif_ReadV(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 3);
 }
 
-void IzVif_ReadV4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    M2C_UNK IzVif_ReadV(s32, s32, s32, s32, s32, s32, s32, s32);
+void IzVif_ReadV4(s32 arg0, s32 arg1, T_fn_803A288C_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    M2C_UNK IzVif_ReadV(s32, s32, T_fn_803A288C_arg2 *, s32, s32, s32, s32, s32);
 
     IzVif_ReadV(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 4);
 }

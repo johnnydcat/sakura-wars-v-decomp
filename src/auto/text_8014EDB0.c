@@ -206,7 +206,9 @@ struct T_fn_801518D4_obj { T_fn_801518D4_obj_MEMBERS };
 struct T_fn_801515D4_temp_r4 { T_fn_801515D4_temp_r4_MEMBERS };
 #define T_fn_80151828_obj_MEMBERS \
     u8 p0[0x9C]; \
-    f32 f9C;
+    f32 f9C; \
+    u8 pA0[0xCC]; \
+    struct { s32 a; f32 b; f32 c; f32 d; f32 e; f32 f; } f16C; /* slide parameters */
 struct T_fn_80151828_obj { T_fn_80151828_obj_MEMBERS };
 #define T_fn_80151C38_entry_MEMBERS \
     u8 p0[0xE8]; \
@@ -1880,7 +1882,7 @@ void SlgArmsInformation_slideOut(SlgArmsInformation *arg0) {
         params.f = -700.0f;
         params.c = 0.200000003f;
         params.d = 0.0f;
-        IzMemCopy((u8 *) obj + 0x16C, &params, 0x18);
+        IzMemCopy(&obj->f16C, &params, 0x18);
     }
 }
 

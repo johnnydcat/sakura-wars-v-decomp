@@ -1,5 +1,6 @@
 /* Functions from 0x803AEA3C to 0x803AF7D8, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803DBE28 { char s0[2]; char s2[3]; char s5[3]; char s8[5]; char sD[3]; } StrPool_803DBE28;
 #include "cls/S803AF2B4.h"
 #include "cls/S803AF3A8.h"
 #include "cls/S803AF53C.h"
@@ -232,13 +233,13 @@ M2C_UNK IzHslValue_ToString(IzHslElement *arg0);
 
 M2C_UNK IzHslValue_ToString(IzHslElement *arg0) {
     void IzString_Format(s32, s32, ...);
-    extern const u32 lbl_803DBE28[4];
+    extern const StrPool_803DBE28 lbl_803DBE28;
     u32 type = arg0->f8;
 
     if (type == 0) {
-        IzString_Format((s32)arg0, (s32)(((const char *)lbl_803DBE28) + 2), arg0->f4);
+        IzString_Format((s32)arg0, (s32)lbl_803DBE28.s2, arg0->f4);
     } else if (type == 1) {
-        IzString_Format((s32)arg0, (s32)(((const char *)lbl_803DBE28) + 5), arg0->f4_f);
+        IzString_Format((s32)arg0, (s32)lbl_803DBE28.s5, arg0->f4_f);
     }
 }
 
@@ -278,7 +279,7 @@ void *IzHslElement_ctorRoot(void *arg0) {
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
     extern void *IzHslElement_vtbl[4];
-    extern const u32 lbl_803DBE28[4];
+    extern const StrPool_803DBE28 lbl_803DBE28;
     const char *s;
     Obj803AEEB8 *self = arg0;
     T_ReleaseRefAEFF4_ref *obj;
@@ -295,7 +296,7 @@ void *IzHslElement_ctorRoot(void *arg0) {
     self->unk1C = 0;
     self->unk18 = 0;
     self->unk2C = 0;
-    s = ((const char *)lbl_803DBE28) + 8;
+    s = lbl_803DBE28.s8;
     self->unk4 = 1;
     self->unk10 = 2;
     obj = (void *) self->unk8;
@@ -588,11 +589,11 @@ void IzHslElement_sinit(void) {
     unsigned long strlen(const char *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     void fn_8006CC90();
-    extern const u32 lbl_803DBE28[4];
+    extern const StrPool_803DBE28 lbl_803DBE28;
     extern u8 lbl_8056EB90[0xC];
     extern u8 gIzHslEmptyAttr[0xC];
     s32 *self = (s32 *)gIzHslEmptyAttr;
-    const char *str = ((const char *)lbl_803DBE28) + 0xD;
+    const char *str = lbl_803DBE28.sD;
     u32 flag;
     s32 len;
     s32 res;
@@ -625,9 +626,7 @@ void *IzHslElement_vtbl[4] = {
     0, 0, &IzHslElement_dtor, 0
 };  /* 0x80439F90 size 0x10 */
 
-const u32 lbl_803DBE28[4] = {
-    0x22002564, 0x00256600, 0x524F4F54, 0
-};  /* 0x803DBE28 size 0x10 */
+const StrPool_803DBE28 lbl_803DBE28 = { "\"", "%d", "%f", "ROOT", "" };  /* 0x803DBE28 size 0x10 */
 
 u8 lbl_8056EB90[0xC] = {0};  /* 0x8056EB90 */
 u8 gIzHslEmptyAttr[0xC] = {0};  /* 0x8056EB9C */

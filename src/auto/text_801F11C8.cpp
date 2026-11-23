@@ -60,17 +60,18 @@ typedef struct AmvMap {
     s32 f50;
     s32 f54;
     s32 f58;
-    s32 f5C;
-    s32 f60;
-    s32 f64;
-    s32 f68;
+    union {
+        struct { s32 f5C; s32 f60; s32 f64; s32 f68; };
+        s32 f5C_a[4]; /* the AbkPlayers of the f1B8 nodes */
+        struct VSlot *f5C_v[4];
+    };
     s32 f6C;
     struct HySprite *f70;
     Obj804096C8_Slot f74[19];
-    s32 f1A4;
-    s32 f1A8;
-    s32 f1AC;
-    s32 f1B0;
+    union {
+        struct { s32 f1A4; s32 f1A8; s32 f1AC; s32 f1B0; };
+        s32 f1A4_a[4]; /* per node: the last fn_8001B480 mode */
+    };
     s32 f1B4;
     s32 f1B8;
     s32 f1BC;
@@ -78,7 +79,7 @@ typedef struct AmvMap {
     s32 f1C4;
     s32 f1C8;
     s32 f1CC;
-    struct S801E417C *f1D0;
+    struct HyModel *f1D0;
     Obj803DFE00V *f1D4;
     void *f1D8;
     s32 f1DC;
@@ -153,7 +154,6 @@ typedef struct S801F3848 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_SetEffectPosition_p T_SetEffectPosition_p;
 typedef struct T_AmvMap_dtor_base T_AmvMap_dtor_base;
-typedef struct T_fn_801F1B84_p T_fn_801F1B84_p;
 typedef struct T_AmvMap_SetupTags_p T_AmvMap_SetupTags_p;
 typedef struct T_AmvMap_Draw_p T_AmvMap_Draw_p;
 typedef struct T_AmvMap_DrawTags_temp_r24 T_AmvMap_DrawTags_temp_r24;
@@ -173,12 +173,6 @@ typedef struct T_AmvMap_dtor_base {
     u8 p40[0x1C];
     Obj803DFE00V *f5C;
 } T_AmvMap_dtor_base;
-#define T_fn_801F1B84_p_MEMBERS \
-    u8 p0[0x5C]; \
-    s32 f5C; \
-    u8 p60[0x144]; \
-    s32 f1A4;
-struct T_fn_801F1B84_p { T_fn_801F1B84_p_MEMBERS };
 #define T_AmvMap_SetupTags_p_MEMBERS \
     u8 p0[0x45C]; \
     s32 f45C; \
@@ -358,7 +352,7 @@ void *AmvMap_dtor(AmvMap *arg0, s32 arg1) {
         p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)((Obj803DFE00V *)arg0->f1D0)))));
         if (p != NULL) {
             CallVChildV3(p);
-            arg0->f1D0 = (S801E417C *)NULL;
+            arg0->f1D0 = (HyModel *)NULL;
         }
         p = (Obj803DFE00V *)((DelObj4 *)((Obj803DFE00V *)((DelObj4 *)((DelObj4 *)arg0->f1D4))));
         if (p != NULL) {
@@ -416,6 +410,7 @@ typedef struct V_AmvMap_Phase2Pre_fn_800BE474_data_i {
     u32 f4;
     u32 f8;
 } V_AmvMap_Phase2Pre_fn_800BE474_data_i;
+static inline V_AmvMap_Phase2Pre_fn_800BE474_data_i *AmvMap_GetChunk(s32 data, s32 i) { s32 GnuChunk_GetChild(s32, s32); return (V_AmvMap_Phase2Pre_fn_800BE474_data_i *)GnuChunk_GetChild(data, i); }
 void AmvMap_Phase2Pre(AmvMap *arg0) {
     void *GnkNew(s32);
     M2C_UNK GnkEnvSelect(s32);
@@ -495,8 +490,8 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
                 u32 size;
                 u32 x;
                 for (q = (u8 *)arg0, j = 0, i = arg0->f1B8 + 1; j < arg0->f1B8; q += 4, j++, i++) {
-                    size = ((V_AmvMap_Phase2Pre_fn_800BE474_data_i *)(GnuChunk_GetChild(data, i)))->f8;
-                    x = ((V_AmvMap_Phase2Pre_fn_800BE474_data_i *)(GnuChunk_GetChild(data, i)))->f4;
+                    size = AmvMap_GetChunk(data, i)->f8;
+                    x = AmvMap_GetChunk(data, i)->f4;
                     size = (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))) +
                            (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
                     r = GnkMainHeapAlloc(size, 0);
@@ -676,31 +671,24 @@ void AmvMap_GetCollisionNo(AmvMap *arg0, void * arg1) {
 
 void fn_801F1B84(AmvMap *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
-    T_fn_801F1B84_p *p;
 
     if (arg1 < arg0->f1B8) {
-        p = (T_fn_801F1B84_p *)((u8 *) arg0 + arg1 * 4);
-        if (p->f5C != 0) {
-            if (arg4 != p->f1A4) {
-                p->f1A4 = arg4;
-                fn_8001B480(p->f5C, arg2, arg3, arg4);
+        if (arg0->f5C_a[arg1] != 0) {
+            if (arg4 != arg0->f1A4_a[arg1]) {
+                arg0->f1A4_a[arg1] = arg4;
+                fn_8001B480(arg0->f5C_a[arg1], arg2, arg3, arg4);
             }
         }
     }
 }
 
-typedef struct V_AmvMap_ShowNode_arg0_arg1_4 {
-    u8 p0[0x5C];
-    VSlot* f5C;
-} V_AmvMap_ShowNode_arg0_arg1_4;
 void AmvMap_ShowNode(AmvMap *arg0, s32 arg1, s32 arg2) {
     VSlot *child;
 
     if (arg1 >= arg0->f1B8) {
         return;
     }
-    V_AmvMap_ShowNode_arg0_arg1_4 *vV_fn_801F1BCC_arg0_arg1_4 = (V_AmvMap_ShowNode_arg0_arg1_4 *)((u8 *) arg0 + arg1 * 4);
-    child = vV_fn_801F1BCC_arg0_arg1_4->f5C;
+    child = arg0->f5C_v[arg1];
     if (child != NULL) {
         child->v3(arg2, 1);
     }
@@ -710,8 +698,7 @@ void AmvMap_HideNode(AmvMap *arg0, s32 arg1, s32 arg2) {
     VSlot *child;
 
     if (arg1 < arg0->f1B8) {
-        V_AmvMap_ShowNode_arg0_arg1_4 *vV_fn_801F1BCC_arg0_arg1_42 = (V_AmvMap_ShowNode_arg0_arg1_4 *)((s32 *) arg0 + arg1);
-        child = vV_fn_801F1BCC_arg0_arg1_42->f5C;
+        child = arg0->f5C_v[arg1];
         if (child != NULL) {
             child->set(arg2);
         }
@@ -826,16 +813,18 @@ s32 AmvMap_SetupTags(AmvMap *arg0, s32 arg1) {
 }
 #pragma opt_strength_reduction reset
 
-typedef struct V_AmvMap_GetTagIndex_fn_801E6A6C_arg0_f34_arg {
-    u8 p0[0x30];
-    s32 f30;
-} V_AmvMap_GetTagIndex_fn_801E6A6C_arg0_f34_arg;
+/* the 0x24-byte records returned by fn_801E6A6C (record k's id at +0xC; the tags start at record 1) */
+typedef struct AmvTagRec801E {
+    u8 p0[0xC];
+    s32 fC; /* id */
+    u8 p10[0x14];
+} AmvTagRec801E;
 s32 AmvMap_GetTagIndex(AmvMap *arg0, s32 arg1) {
-    u8 *fn_801E6A6C(s32);
+    AmvTagRec801E *fn_801E6A6C(s32);
     s32 temp_r4;
 
     if (arg1 >= 0x384) {
-        return ((V_AmvMap_GetTagIndex_fn_801E6A6C_arg0_f34_arg *)((fn_801E6A6C(((s32)arg0->f34)) + ((arg1 % 100) * 0x24))))->f30 + 9;
+        return fn_801E6A6C(((s32)arg0->f34))[(arg1 % 100) + 1].fC + 9;
     }
     temp_r4 = arg1 % 100;
     if (temp_r4 >= 0x5A) {
@@ -1015,7 +1004,7 @@ void AmvMap_Draw(AmvMap *arg0) {
     HyEnv_PopAttr(obj);
     GnkEnvPop();
     for (i = 0; i < self->f1B8; i++) {
-        AbkPlayer_Update(((s32 *)self)[i + 0x17]);
+        AbkPlayer_Update(self->f5C_a[i]);
     }
 }
 
@@ -1023,16 +1012,12 @@ typedef struct V_AmvMap_DrawTags_temp_r18_p {
     u8 p0[0x120];
     s32 f120;
 } V_AmvMap_DrawTags_temp_r18_p;
-typedef struct V_AmvMap_DrawTags_fn_8000FBB0_1 {
-    u8 p0[0x24];
-    s32 f24;
-    void* f28;
-} V_AmvMap_DrawTags_fn_8000FBB0_1;
 typedef struct V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34 {
     u8 p0[0x90];
     s32 f90;
     s32 f94;
 } V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34;
+static inline S80362BB0 *AmvMap_GetEnv(s32 i) { void *GnkEnvGet(s32); return (S80362BB0 *)GnkEnvGet(i); }
 void AmvMap_DrawTags(AmvMap *arg0) {
 s32 GnkEnvSelect(s32);
 void *GnkEnvGet(s32);
@@ -1110,7 +1095,7 @@ extern const f32 lbl_80574404;
     HyAttr_SetFlags(self->f120, -1, 0x800);
     GnkEnvSelect(2);
     HyEnv_PushMatrix(gHyCurrentEnv);
-    camera = ((V_AmvMap_DrawTags_fn_8000FBB0_1 *)(GnkEnvGet(1)))->f28;
+    camera = (void *)AmvMap_GetEnv(1)->f28;
     var_r19 = arg0;
     i = 0;
     do {
@@ -1147,7 +1132,7 @@ extern const f32 lbl_80574404;
             if ((s32) var_r19->f74[0].f4 == 2) {
                 AmvControl_GetNearestLobbyPos(((s32)arg0->f34), sp20);
                 sp20[1] += lbl_803C75E8[AmvControl_GetNearLobbyChar(((s32)arg0->f34))];
-                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(((V_AmvMap_DrawTags_fn_8000FBB0_1 *)(GnkEnvGet(1)))->f24), sp20, &spC, &sp8);
+                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(AmvMap_GetEnv(1)->f24), sp20, &spC, &sp8);
             } else if (((s32) arg0->f1B4 == 4) && ((s32) (AmvControl_GetCamera(((s32)arg0->f34)))->f90 != 0)) {
                 spC = 310.0f;
                 sp8 = 145.0f;
@@ -1155,7 +1140,7 @@ extern const f32 lbl_80574404;
                 spC = 300.0f;
                 sp8 = 150.0f;
             } else {
-                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(((V_AmvMap_DrawTags_fn_8000FBB0_1 *)(GnkEnvGet(1)))->f24), lbl_803C7010 + ((i + (arg0->f1B4 * 9)) * 0x10), &spC, &sp8);
+                HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(AmvMap_GetEnv(1)->f24), lbl_803C7010 + ((i + (arg0->f1B4 * 9)) * 0x10), &spC, &sp8);
             }
             IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
             y = sp8;
@@ -1405,11 +1390,11 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
         arg0->f1C4 = 2;
         obj = (S801E417C *)GnkNew(0x98);
         if (obj != NULL) obj = (S801E417C *)HyModel_ctor(obj, GnuChunk_GetChild(arg1, idx));
-        arg0->f1D0 = obj;
+        arg0->f1D0 = (HyModel *)obj;
         obj = (S801E417C *)GnkNew(0x48);
         if (obj != NULL) obj = (S801E417C *)HyTexture_ctor(obj, GnuChunk_GetChild(arg1, idx + 1), 0);
         arg0->f1D4 = (Obj803DFE00V *)obj;
-        while (((u32)((HyTexture *)arg0->f1D0)->f90) != 0) {
+        while (((u32)arg0->f1D0->f90) != 0) {
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
         }
         while (HyTexture_IsReady(arg0->f1D4) == 0) {
@@ -1447,8 +1432,8 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
         arg0->f1C4 = 3;
         obj = (S801E417C *)GnkNew(0x98);
         if (obj != NULL) obj = (S801E417C *)HyModel_ctor(obj, GnuChunk_GetChild(arg1, idx));
-        arg0->f1D0 = obj;
-        while (((u32)((HyTexture *)arg0->f1D0)->f90) != 0) {
+        arg0->f1D0 = (HyModel *)obj;
+        while (((u32)arg0->f1D0->f90) != 0) {
             OSSleepTicks(0, (*(u32 *)0x800000F8 >> 2) / 1000000);
         }
         obj = (S801E417C *)GnkNew(0x48);
@@ -1665,7 +1650,7 @@ M2C_UNK IzMtx_Identity(f32*);
 void IzMtx_CopyTranslate(void*,void*,void*);
 M2C_UNK IzMtx_CopyRotY(f32*,f32*,s32);
 void IzMtx_CopyRotZ(void*,void*,s32);
-f32 v[4];
+union { f32 f[4]; s32 i[4]; } v;
 f32 x;
 AmvMap *p =arg0;
 u8 *m=(u8*)&arg0->f204;
@@ -1688,9 +1673,9 @@ IzMtx_Identity((f32*)m);
 IzMtx_CopyTranslate(m,m,pos);
 IzMtx_CopyRotY((f32*)m,(f32*)m,(p->f248<<16)/360);
 x=-p->f23C;
-((s32*)v)[0]=0;((s32*)v)[1]=0;((s32*)v)[2]=0;((s32*)v)[3]=0;
-v[0]=x;
-IzMtx_CopyTranslate(m,m,v);
+v.i[0]=0;v.i[1]=0;v.i[2]=0;v.i[3]=0;
+v.f[0]=x;
+IzMtx_CopyTranslate(m,m,v.f);
 IzMtx_CopyRotZ(m,m,p->f234);
 i++;p = (AmvMap *)&p->f6C;m+=0x6C;pos+=0x6C;
 }while(i<3);

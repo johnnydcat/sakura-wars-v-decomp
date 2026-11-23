@@ -2,22 +2,28 @@
 #include "common.h"
 #include "cls/HySysParam.h"
 #include "cls/AdvCameraCollision.h"
+#include "cls/IzHslElement.h"
 #include "cpp/GnkTask.hpp"
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
+typedef struct T_AdvCameraCollision_GetRate_selected {
+    f32 f0; /* rect */
+    u8 p4[0xC];
+    s32 f10; /* visible */
+} T_AdvCameraCollision_GetRate_selected;
 typedef struct S801CE254_next {
     s32 f0;
     f32 f4;
     f32 f8;
     f32 fC;
     f32 f10;
-    f32 f14;
-    u8 p18[0xC];
-    s32 f24;
-    u8 p28[0x12C];
+    union {
+        struct { f32 f14; u8 p18[0xC]; s32 f24; };
+        struct T_AdvCameraCollision_GetRate_selected f14_a[16]; /* per-rect state */
+    };
     s32 f154;
     union { struct S801CE254_next *f158; void *f158_1; };
 } S801CE254_next;
@@ -35,18 +41,11 @@ typedef struct StrPool_803C4D3C { char s0[33]; char s21[16]; char s31[6]; char s
 typedef struct SlgUnit SlgUnit;
 typedef struct SlgUnit SlgUnit;
 typedef struct T_AdvCameraCollision_ProjectRect_obj T_AdvCameraCollision_ProjectRect_obj;
-typedef struct T_AdvCameraCollision_GetRate_selected T_AdvCameraCollision_GetRate_selected;
 typedef struct T_AdvCameraCollision_ProjectRect_obj {
     u8 p0[0x44];
     u8 f44[0x74];
     struct T_AdvCameraCollision_ProjectRect_obj *fB8;
 } T_AdvCameraCollision_ProjectRect_obj;
-#define T_AdvCameraCollision_GetRate_selected_MEMBERS \
-    u8 p0[0x14]; \
-    f32 f14; \
-    u8 p18[0xC]; \
-    s32 f24;
-struct T_AdvCameraCollision_GetRate_selected { T_AdvCameraCollision_GetRate_selected_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -74,10 +73,10 @@ extern void *gSlgMain;
 
 void *GnkTask_New(s32);
 
-typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
+typedef struct Vec4Copy { union { struct { f32 x, y, z, w; }; u32 bits[4]; }; } Vec4Copy;
 
 static inline void Vec4Copy_Init(Vec4Copy *v, f32 x, f32 y, f32 z) {
-((u32 *)v)[0]=0; ((u32 *)v)[1]=0; ((u32 *)v)[2]=0; ((u32 *)v)[3]=0;
+v->bits[0]=0; v->bits[1]=0; v->bits[2]=0; v->bits[3]=0;
 v->x=x; v->y=y; v->z=z;
 }
 static inline void Vec4Copy_Set(Vec4Copy *v, f32 x, f32 y, f32 z, f32 w) {
@@ -316,8 +315,8 @@ void AdvCameraCollision_AddInfo(AdvCameraCollision *arg0, u32 arg1, f32 farg0, f
 s32 AdvCameraCollision_ParseHsl(AdvCameraCollision *arg0, s32 arg1, s32 arg2, Pose801CE *arg3) {
     void *IzHslElement_GetChildNamed(void *, s32, s32);
     s32 IzHslElement_CountChildrenNamed(void *, s32);
-    void *IzHslElement_GetChild(void *, s32);
-    void *IzHslElement_GetNext(void *);
+    IzHslElement *IzHslElement_GetChild(void *, s32);
+    IzHslElement *IzHslElement_GetNext(void *);
     void *IzHslElement_GetNextNamed(void *, s32);
     void *IzHslElement_GetAttr(void *, s32);
     s32 IzHslValue_GetInt(void *);
@@ -335,7 +334,7 @@ s32 AdvCameraCollision_ParseHsl(AdvCameraCollision *arg0, s32 arg1, s32 arg2, Po
     Pose801CE *pose;
     s32 count;
     s32 i, j;
-    void *node, *item, *v;
+    void *node, *item; IzHslElement *v;
     f32 fBottom, fTop;
 
     pose = arg3;
@@ -369,13 +368,13 @@ s32 AdvCameraCollision_ParseHsl(AdvCameraCollision *arg0, s32 arg1, s32 arg2, Po
                     item = IzHslElement_GetChildNamed(node, (s32)(lbl_803C4D3C.s3F), j);
                     v = IzHslElement_GetChild(item, 0);
                     pose = &arg3[IzHslValue_GetInt(IzHslElement_GetAttr(item, (s32)(lbl_803C4D3C.s49)))];
-                    pose->x = (f32)IzHslValue_GetInt((u8 *)v + 8);
+                    pose->x = (f32)IzHslValue_GetInt(&v->f8);
                     v = IzHslElement_GetNext(v);
-                    pose->y = (f32)IzHslValue_GetInt((u8 *)v + 8);
+                    pose->y = (f32)IzHslValue_GetInt(&v->f8);
                     v = IzHslElement_GetNext(v);
-                    pose->z = (f32)IzHslValue_GetInt((u8 *)v + 8);
+                    pose->z = (f32)IzHslValue_GetInt(&v->f8);
                     v = IzHslElement_GetNext(v);
-                    pose->w = (f32)IzHslValue_GetInt((u8 *)v + 8);
+                    pose->w = (f32)IzHslValue_GetInt(&v->f8);
                     pose->flag = 1;
                     j++;
                 }
@@ -596,9 +595,9 @@ if((u32)found->f0==arg1)break;
 found=found->f158;
 }
 if(!found)return 0.0f;
-selected=(T_AdvCameraCollision_GetRate_selected *)((u8*)found+arg2*0x14);
-if(!selected->f24)return 0.0f;
-AdvCameraCollision_ProjectRect(arg0,rect,&selected->f14,found->f0);
+if(!found->f14_a[arg2].f10)return 0.0f;
+selected=&found->f14_a[arg2];
+AdvCameraCollision_ProjectRect(arg0,rect,&selected->f0,found->f0);
 node=arg0->f34;
 out=others[0];
 count=0;

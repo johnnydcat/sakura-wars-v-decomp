@@ -6,6 +6,7 @@
 #include "cls/SlgUnit.h"
 #include "cls/S8019C7D0.h"
 #include "cls/SlgArmsAcrobata.h"
+#include "cls/AbkBase.h"
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
@@ -366,10 +367,10 @@ void SlgUnitStateHelpMe_CreateArmsAcrobata(SlgUnitStateHelpMe *arg0, u32 arg1) {
  switch(arg1) {
  case 0:
  obj=arg0->f68; SlgUnit_UpdateTransform(obj);
- IzMtx_Copy((u8*)(*slot)->f34+0x10,(s32)((u8*)obj+0x150)); break;
+ IzMtx_Copy(&(*slot)->f34->f10,(s32)((u8*)obj+0x150)); break;
  case 1:
  obj=arg0->f4C; SlgUnit_UpdateTransform(obj);
- IzMtx_Copy((u8*)(*slot)->f34+0x10,(s32)((u8*)obj+0x150));
+ IzMtx_Copy(&(*slot)->f34->f10,(s32)((u8*)obj+0x150));
  fn_8001AEA4((*slot)->f34,arg0->f4C->f1A8); break;
  }
 }

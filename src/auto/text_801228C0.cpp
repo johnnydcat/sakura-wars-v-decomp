@@ -252,8 +252,6 @@ M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 M2C_UNK IzTask_Phase2Pre(void *);
 M2C_UNK SlgUnitStateAtkSpecial_Kill(void *);
 
-/* T801228C0_item: one 40-byte item of an GnuMdlInfo_entry list (entry->f0, entry->f8 items) */
-typedef struct T801228C0_item { u8 p0[0x4]; s32 f4; u8 p8[0x20]; } T801228C0_item;
 static inline void *GetActorAnimationA9B8(S_ActorSubResFDC48_801228C0 *owner,s32 id,s32 variant) {
 if(!owner->f21C) return 0;
 u32 index=SlgUnit_RemapResId(owner,id);
@@ -263,7 +261,7 @@ if(index>=data->f18->f8) entry=0;
 else entry=&data->f1C[index];
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
-return &((T801228C0_item *)entry->f0)[(u8)variant];
+return &entry->f0[(u8)variant];
 }
 return 0;
 }
