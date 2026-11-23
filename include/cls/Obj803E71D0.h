@@ -1,6 +1,7 @@
 #ifndef CLS_OBJ803E71D0_H
 #define CLS_OBJ803E71D0_H
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj803DF4E0.h"
 /* Obj803E71D0_f38: the shared block f38 points to (0x58 bytes, allocated by the first node of a chain); each unit
    completes it with the members it uses */
 struct Obj803E71D0_f38;
@@ -51,12 +52,15 @@ struct Obj803E71D0_f38;
     s32 f13C;
 #define Obj803E71D0_MEMBERS_FROM_F144 \
     void *f144; \
+    Obj803E71D0_MEMBERS_F148
+/* f148..f188 (Obj803E74C0 overlays an embedded object on them) */
+#define Obj803E71D0_MEMBERS_F148 \
     u32 f148; \
     u32 f14C; \
     u32 f150; \
     u32 f154; \
     void *f158; \
-    f32 f15C; \
+    union { f32 f15C; void *f15C_p; }; \
     union { void *f160; f32 f160_f; }; \
     f32 f164; \
     f32 f168; \
@@ -86,10 +90,19 @@ typedef struct Obj803E7188 { Obj803E7188_MEMBERS } Obj803E7188;
     Obj803E71D0_MEMBERS
 typedef struct Obj803E73C8 { Obj803E73C8_MEMBERS } Obj803E73C8;
 /* Obj803E74C0: vtable lbl_803E74C0 (auto/text_80066FA4.c); ctor/dtor fn_8006729C; base Obj803E71D0 */
+/* Obj803E74C0_slot: an entry of the 9-entry table at Obj803E74C0.f144: an id and the object made for it */
+typedef struct Obj803E74C0_slot {
+    s32 id;
+    void *obj;
+} Obj803E74C0_slot;
 #define Obj803E74C0_MEMBERS \
     Obj803E71D0_MEMBERS_TO_F13C \
     struct S80362C34 *f140;   /* the model whose f180 holds the animation slots */ \
-    Obj803E71D0_MEMBERS_FROM_F144
+    struct Obj803E74C0_slot *f144;   /* 9 entries (fn_8000D7B8(0x48)) */ \
+    union { \
+        struct { Obj803E71D0_MEMBERS_F148 }; \
+        struct Obj803DF4E0 f148_o;   /* the embedded transform object (ctor fn_80069C8C; its vtable at f158) */ \
+    };
 typedef struct Obj803E74C0 { Obj803E74C0_MEMBERS } Obj803E74C0;
 /* Obj803E7960: vtable lbl_803E7960 (auto/text_8006B620.cpp); ctor/dtor fn_8006BDC4; base Obj803E71D0 */
 #define Obj803E7960_MEMBERS \

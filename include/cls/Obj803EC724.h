@@ -1,9 +1,14 @@
 #ifndef CLS_OBJ803EC724_H
 #define CLS_OBJ803EC724_H
 #include "cls/Obj803DF4E0.h"
+/* Obj803EC724_cell: one character cell of the text grid Obj803EC724.f14 ((f1C + 1) * f20 cells, row-major) */
+typedef struct Obj803EC724_cell {
+    u8 f0;      /* the character byte (0x0A ends the line) */
+    s8 f1;      /* the glyph cache entry (Obj803EC750), -1 when none */
+} Obj803EC724_cell;
 /* Obj803EC724_line: a text line (Obj803EC724.f18 is an array of f20 of them) */
 typedef struct Obj803EC724_line {
-    u8 *f0;     /* the line's cells in f14 (2 bytes per cell) */
+    union { u8 *f0; struct Obj803EC724_cell *f0_c; }; /* the line's cells in f14 (2 bytes per cell; the text code walks them as bytes) */
     f32 f4;
     f32 f8;
     u16 fC;     /* vertical alignment: 0 top, 1 centre, 2 bottom */
@@ -21,7 +26,7 @@ typedef struct Obj803EC724_line {
     s32 f8; \
     s32 fC; \
     void *f10; \
-    void *f14; \
+    struct Obj803EC724_cell *f14; \
     struct Obj803EC724_line *f18; \
     s32 f1C; \
     s32 f20; \
@@ -40,8 +45,8 @@ typedef struct Obj803EC724_line {
     f32 f4C; \
     f32 f50; \
     f32 f54; \
-    s32 f58; \
-    s32 f5C; \
+    struct Obj803EC724 *f58; \
+    struct Obj803EC724 *f5C; \
     s32 f60; \
     struct Obj803EC724 *f64; \
     s32 f68; \

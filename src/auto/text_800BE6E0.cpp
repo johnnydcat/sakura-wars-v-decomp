@@ -90,7 +90,7 @@ void *fn_800BE734(Obj803EC840 *arg0, s32 arg1) {
  arg0->f10=lbl_803EC840;
  u32 flags=arg0->f688->f4;
  if(!(flags&0x80000000) && (flags&0x20000000) && arg0->f680) {
- while(fn_803718D8((void *)arg0->f680)==0)
+ while(fn_803718D8(arg0->f680)==0)
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  }
  p=(Obj803DFE00V *)arg0->f688;
@@ -165,12 +165,12 @@ void fn_800BEA34(Obj803EC840 *arg0) {
  void *fn_80370FFC(void *, s32, s32);
     void *fn_8036C860(void *, s32, s32, void *);
     s32 fn_803718D8(void *);
-    void fn_803744FC(s32, s32);
+    void fn_803744FC(s32, Obj80439270 *);
 
     extern void *lbl_8056FC10;
     Obj803DFE00V *t;
     Obj80439350 *src;
-    s32 dst;
+    Obj80439270 *dst;
     s32 p;
     u32 flags;
     s32 i, j, off;
@@ -212,19 +212,19 @@ void fn_800BEA34(Obj803EC840 *arg0) {
             if (p != 0) {
                 p = (s32) fn_80370FFC((void *) p, arg0->f688->f48, 0);
             }
-            arg0->f680 = p;
+            arg0->f680 = (Obj80439350 *)p;
             p = (s32) fn_8000D760(0x40);
             if (p != 0) {
                 p = (s32) fn_8036C860((void *) p, 2, 0x100, (u8 *)&arg0->f274);
             }
-            arg0->f684 = p;
+            arg0->f684 = (Obj80439270 *)p;
             goto finish;
         }
-        if (fn_803718D8((void *) arg0->f680) == 0) {
+        if (fn_803718D8(arg0->f680) == 0) {
             break;
         }
         dst = arg0->f684;
-        src = (Obj80439350 *)arg0->f680;
+        src = arg0->f680;
         for (j = 0, off = 0; j < src->f3C; off += 4, j++) {
             fn_803744FC(M2C_FIELD(src->f44, s32 *, off), dst);
         }
@@ -277,7 +277,7 @@ void fn_800BED00(Obj803EC840 *arg0) {
             p->f74 = v;
             arg0->f274[((((i << 1) & 0x10) | ((i >> 1) & 8)) | (i & 0xE7))] = (s32) (r << 24);
         }
-        fn_8036CDEC(((void *)((Obj80439350 *)(arg0->f684))->f3C), (u8 *)&arg0->f274);
+        fn_8036CDEC((void *)arg0->f684->f3C, (u8 *)&arg0->f274);
         if (arg0->f674 == arg0->f678) {
             arg0->f38++;
         }
@@ -292,7 +292,7 @@ void fn_800BEEE8(Obj803EC840 *arg0) {
 M2C_UNK fn_8036E2B0();
 M2C_UNK fn_8036E3A4();
 M2C_UNK fn_8036E4CC(s32,u32);
-M2C_UNK fn_8036E4D0(s32,s32);
+M2C_UNK fn_8036E4D0(void *,s32);
 M2C_UNK fn_8036E664(s32);
 M2C_UNK fn_8036E564(s32);
 M2C_UNK fn_8036E6F8(s32,s32,s32);

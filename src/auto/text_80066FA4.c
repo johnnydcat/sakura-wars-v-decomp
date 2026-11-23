@@ -60,8 +60,6 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 #include "cpp/Obj803E71D0.hpp"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
-/* an entry of the 9-entry table at Obj803E74C0.f144: an id and the object made for it */
-typedef struct Slot80066FA4 { s32 id; void *obj; } Slot80066FA4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80362C34_f180 S80362C34_f180;
 typedef struct T_fn_80067BC4_p T_fn_80067BC4_p;
@@ -94,7 +92,7 @@ extern "C" f32 fn_800B4758(void *);
 extern "C" M2C_UNK fn_80017884(void *);
 
 extern "C" void *fn_80067E34(Obj803E74C0 *, s32);
-extern "C" Slot80066FA4 *fn_80067A98(Obj803E74C0 *, s32);
+extern "C" Obj803E74C0_slot *fn_80067A98(Obj803E74C0 *, s32);
 extern "C" void fn_80067E64(Obj803E74C0 *, s32, s32);
 
 #pragma cplusplus reset
@@ -175,15 +173,15 @@ const u8 *p8,*p10,*p12,*p14,*p16,*p18,*p20,*p22;
 SelPod7EE0 *table; s32 off,i;
 fn_800636FC(self,arg1,arg3,arg4);
 self->f10=lbl_803E74C0;
-fn_80069C8C(&self->f148);
+fn_80069C8C(&self->f148_o);
 self->f0 = 0x474C4447;
 arg2=DefaultContext_80066FA4(arg2);
 self->f140 = (S80362C34 *)arg2;
 fn_8037EEDC(&self->fF4,0,0x4C);
 zero.value=0;
-self->f144 = (void *)zero.value;
+self->f144 = (Obj803E74C0_slot *)zero.value;
 p=(Obj803E71D0V *)fn_8000D7B8(0x48);
-self->f144=p;
+self->f144=(Obj803E74C0_slot *)p;
 fn_8037EEDC(p,0,0x48);
 if(!lbl_8056FDD8){
 p8=lbl_803B8170+8; p10=lbl_803B8170+10; p12=lbl_803B8170+12; p14=lbl_803B8170+14;
@@ -203,7 +201,7 @@ lbl_8056FDD8=1;
 table=lbl_8043BA68;
 for(i=0,off=0;i<9;i++,table++,off+=8){
 s32 value=fn_800B4718(&table->value);
-M2C_FIELD(((u8*)(self)->f144)+off,s32*,0)=value;
+((Obj803E74C0_slot *)((u8 *)self->f144+off))->id=value; /* the target walks the table with a byte counter */
 }
 p=(Obj803E71D0V *)fn_8001787C(0x140);
 if(p)p=(Obj803E71D0V *)fn_80065364(p,(s32)self,-0x283C,(s32)(lbl_803B8170+0x18),(const Unk80065930*)lbl_8043BA68,9,1);
@@ -247,18 +245,18 @@ void *fn_8006723C(Obj803DF4E0 *arg0, s32 arg1) {
 extern "C" void *fn_8006729C(Obj803E74C0 *arg0, s32 arg1) {
  extern u8  lbl_803DF4E0[];
  s32 i;
- Slot80066FA4 *slot;
+ Obj803E74C0_slot *slot;
  if(arg0) {
  arg0->f10=lbl_803E74C0;
  if(arg0->f144) {
  for(i=0;i<9;i++) {
- slot=(Slot80066FA4 *)arg0->f144;
+ slot=arg0->f144;
  Obj803E71D0V *p=(Obj803E71D0V *)slot[i].obj;
  if(p) p->m803ABC68();
  }
  fn_8000D82C(((s32)arg0->f144));
  }
- Obj803DF4E0 *p=(Obj803DF4E0 *)&arg0->f148;
+ Obj803DF4E0 *p=&arg0->f148_o;
  if(p) { if(p) { p->f10=lbl_803DF4E0; p->f0=0x44414544; } }
  if(arg0) fn_80063E80(arg0,0);
  if(arg1>0) fn_80017884(arg0);
@@ -315,7 +313,7 @@ extern "C" void fn_80067390(Obj803E74C0 *arg0) {
  e=((Obj803E71D0V*)arg0->f12C)->m80063C40(); f32 x=fn_800B4758(&e);
  rotation[0]=x; rotation[1]=y; rotation[2]=z; rotation[3]=1.0f;
  arg0->f15C=(f32)(f64)x; arg0->f160_f=rotation[1]; arg0->f164=rotation[2]; arg0->f168=rotation[3];
- ((VTransform67390 *)(&arg0->f148))->v01(arg0->f38->f28);
+ ((VTransform67390 *)&arg0->f148_o)->v01(arg0->f38->f28);
  rotation[0]=arg0->f15C; rotation[1]=arg0->f160_f; rotation[2]=arg0->f164; rotation[3]=arg0->f168;
  FloatValue8006C694 a,b,c;
  Obj803E71D0V *control;
@@ -355,7 +353,7 @@ b=((Obj803E71D0V*)arg0->fF8)->m80063C40();mode=fn_800B4718(&b);
 obj=fn_80067E34(arg0,id);
 if(obj) {
 switch(mode) {
-case 2: case 3: fn_80069CFC(&arg0->f148);break;
+case 2: case 3: fn_80069CFC(&arg0->f148_o);break;
 case 4: case 5: case 6:
 if(fn_80362950((void*)lbl_805709A0)){
 fn_80369CA4((s32)obj,&outer,&inner);
@@ -381,8 +379,8 @@ break;
 
 #pragma cplusplus off
 
-Slot80066FA4 *fn_80067A98(Obj803E74C0 *arg0, s32 arg1) {
-    Slot80066FA4 *p = arg0->f144;
+Obj803E74C0_slot *fn_80067A98(Obj803E74C0 *arg0, s32 arg1) {
+    Obj803E74C0_slot *p = arg0->f144;
 
     if (arg1 == p[0].id) {
         return &p[0];

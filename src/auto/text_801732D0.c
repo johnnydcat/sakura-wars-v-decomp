@@ -27,7 +27,6 @@ typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFBC_f68_f3D4 T_lbl_8056FFBC_f68_f3D4;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_80174094_obj T_fn_80174094_obj;
-typedef struct T_801732D0_14 T_801732D0_14;
 #define T_lbl_8056FF30_MEMBERS \
     u8 p0[0x4C]; \
     u32 f4C;
@@ -139,14 +138,6 @@ struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
     u8 p0[0xF0]; \
     u32 fF0;
 struct T_fn_80174094_obj { T_fn_80174094_obj_MEMBERS };
-/* T_801732D0_14: the camera parameters Obj804037E8::f58 points to */
-#define T_801732D0_14_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10;
-struct T_801732D0_14 { T_801732D0_14_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -211,7 +202,7 @@ extern T_lbl_8056FF30 *lbl_8056FF30;
 s32 fn_80381544(f32); M2C_UNK fn_800B167C(struct Obj803EC338 *, void *); M2C_UNK fn_800B15F8(struct Obj803EC338 *, void *); void fn_80171F90(void*,void*,void*,void*);
 s32 fn_8037F970(s32); s32 fn_801887C4(void);
 f32 pos[4],rot[4];
-T_lbl_8056FFBC_f68 *target; T_lbl_8056FFC8 *clock; T_801732D0_14 *prm; u32 flags; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;
+T_lbl_8056FFBC_f68 *target; T_lbl_8056FFC8 *clock; Obj804037E8_cam *prm; u32 flags; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;
 if(!(arg0->f4&0x20000000))return;
 active=lbl_8056FF30?lbl_8056FF30->f4C&8:0;
 if(!active)return;
@@ -284,7 +275,7 @@ arg0->f4|=2;
 void fn_80173718(Obj804037E8 *arg0) {
 extern T_lbl_8056FF30 *lbl_8056FF30;
 s32 fn_8037F970(s32);s32 fn_80381544(f32);s32 fn_801887C4(void);M2C_UNK fn_80173150(void*);
-u8 mode; s32 held,active; void *target; T_801732D0_14 *prm; f32 axis; s32 lower,upper,limit,angle,wrapped; f32 value;
+u8 mode; s32 held,active; void *target; Obj804037E8_cam *prm; f32 axis; s32 lower,upper,limit,angle,wrapped; f32 value;
 if(!(arg0->f4&0x20000000))return;
 mode=lbl_8056FF40?fn_8037F970(lbl_8056FF40->f4C):0;
 if(mode==1 && PadHeld73718(0x20))goto toggle;

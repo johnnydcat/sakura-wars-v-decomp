@@ -2,14 +2,37 @@
 #define CLS_OBJ804037E8_H
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80406178.h"
-/* Obj804037E8_f54: an entry of the table Obj804037E8::f54 points to */
+/* Obj804037E8_cam: one 0x2C-byte per-actor-kind limit record of an Obj804037E8_f54 (Obj804037E8::f58 points to one) */
+typedef struct Obj804037E8_cam {
+    f32 f0; /* yaw rate */
+    f32 f4; /* zoom rate */
+    f32 f8; /* yaw limit (degrees) */
+    f32 fC; /* pitch limit, up */
+    f32 f10; /* pitch limit, down */
+    s32 f14; /* horizontal offset enabled */
+    s32 f18; /* vertical offset enabled (negative angle) */
+    s32 f1C; /* vertical offset enabled (positive angle) */
+    f32 f20; /* horizontal offset */
+    f32 f24; /* vertical offset (positive angle) */
+    f32 f28; /* vertical offset (negative angle) */
+} Obj804037E8_cam;
+/* Obj804037E8_f54: an entry of the table Obj804037E8::f54 points to (a scene camera setting) */
 typedef struct Obj804037E8_f54 {
-    u8 p0[0x4];
+    f32 f0;
     s32 f4;
     s32 f8;
     u8 pC[0x10];
     f32 f1C;
     s32 f20;
+    f32 f24; /* f24..f2C, f30..f38: two 3-key tables interpolated by fn_8037E0B4 */
+    f32 f28;
+    f32 f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C[3];
+    f32 f48[3];
+    struct Obj804037E8_cam f54[1]; /* indexed by the target actor's kind (Obj803FBC00::f45C) */
 } Obj804037E8_f54;
 /* Obj804037E8_v4: four words copied as one block (f6C..f78 -> f118..f124) */
 typedef struct Obj804037E8_v4 {
@@ -23,7 +46,7 @@ typedef struct Obj804037E8_v4 {
     s32 f4C; \
     struct Obj803EC338 *f50; \
     struct Obj804037E8_f54 *f54; \
-    void *f58; \
+    struct Obj804037E8_cam *f58; \
     f32 f5C; \
     s32 f60; \
     s32 f64; \

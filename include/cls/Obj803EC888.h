@@ -30,8 +30,8 @@ typedef struct Obj803EC888 { Obj803EC888_MEMBERS } Obj803EC888;
     f32 f674; \
     f32 f678; \
     f32 f67C; \
-    s32 f680; \
-    s32 f684; \
+    struct Obj80439350 *f680; /* fn_80370FFC object (alloc 0x48) */ \
+    struct Obj80439270 *f684; /* fn_8036C860 object (alloc 0x40) */ \
     struct Obj80439350 *f688; \
     s32 f68C; \
     s32 f690;

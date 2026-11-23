@@ -860,7 +860,7 @@ arg0->f160 = 0;
 VAt10_8006CD08 *obj;
 obj = (VAt10_8006CD08 *)fn_8001787C(0x140);
 if (obj) obj = (VAt10_8006CD08 *)fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, (const Unk80065930 *)sGrid8006EDB4, 2, 1);
-*(void **)&arg0->f15C = obj;
+arg0->f15C_p = obj;
 if (lbl_8056FDF8 == 0) {
 a0[0] = 0; a0[1] = 1;
 obj->v16(a0);
@@ -1201,7 +1201,7 @@ case 24:case 25:
  s32 c,b,a;a=0;b=0;c=sum;fn_800944BC((s32)manager,0x1051003,&c,&b,&a);
  f32 f;s32 e,d;d=0;e=2;f=1.0f;fn_800944BC((s32)manager,0x1051002,&f,&e,&d);fn_80094348((s32)manager,0x1051005);
  }break;
-case 26: {value70=(*(VValue **)&arg0->f15C)->v13();s32 value=fn_800B4718(&value70);lbl_8056FDF8=value;}break;
+case 26: {value70=((VValue *)arg0->f15C_p)->v13();s32 value=fn_800B4718(&value70);lbl_8056FDF8=value;}break;
 case 21:
  {value68=((VValue*)arg0->f148)->v13();s32 enabled=fn_800B4718(&value68);if(enabled) manager->f4|=0x80;else manager->f4&=~0x80;}break;
 

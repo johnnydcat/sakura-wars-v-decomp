@@ -1,6 +1,13 @@
 #ifndef CLS_OBJ803EC3F8_H
 #define CLS_OBJ803EC3F8_H
 #include "cls/Obj803DF4E0.h"
+/* Obj803EC3F8_f14: the loaded 'MDLI' file image Obj803EC3F8::f14 points to (f4 + f8 = file size, f8 = offset of the
+   table header f18; both big-endian on disk) */
+typedef struct Obj803EC3F8_f14 {
+    u32 f0;
+    u32 f4;
+    u32 f8;
+} Obj803EC3F8_f14;
 /* Obj803EC3F8_f18: the table header Obj803EC3F8::f18 points to (f8 = number of 12-byte entries at f1C) */
 typedef struct Obj803EC3F8_f18 {
     void *f0;
@@ -8,17 +15,40 @@ typedef struct Obj803EC3F8_f18 {
     u32 f8;
     u8 fC;
 } Obj803EC3F8_f18;
-/* Obj803EC3F8_item: one 40-byte item (an animation / resource variant) of an entry's f0 array */
+/* Obj803EC3F8_item: one 40-byte item (an animation / resource variant) of an entry's f0 array; f0..fC are
+   filled from the f20..f23-th object tables at the f24..f27-th index (fn_800B43DC); f10..f1C are byte-swapped on load */
 typedef struct Obj803EC3F8_item {
     s32 f0;
     s32 f4;
-    u8 p8[0x20];
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    u32 f14;
+    u32 f18;
+    u32 f1C;
+    u8 f20;
+    u8 f21;
+    u8 f22;
+    u8 f23;
+    u8 f24;
+    u8 f25;
+    u8 f26;
+    u8 f27;
 } Obj803EC3F8_item;
+/* Obj803EC3F8_rec: one 12-byte value record of an entry's f4 array (f0 = the value set for table f8, when f9 >= 0;
+   f4 byte-swapped on load) */
+typedef struct Obj803EC3F8_rec {
+    s32 f0;
+    u32 f4;
+    u8 f8;
+    s8 f9;
+    u8 pA[0x2];
+} Obj803EC3F8_rec;
 /* Obj803EC3F8_entry: one 12-byte entry of the table Obj803EC3F8::f1C (f8 = count of the 40-byte items at f0,
-   f9 > 1 when f4 holds a value) */
+   f9 = count of the 12-byte records at f4; the users read f4 as a byte address: f4 + n * 12) */
 typedef struct Obj803EC3F8_entry {
     struct Obj803EC3F8_item *f0;
-    s32 f4;
+    union { s32 f4; struct Obj803EC3F8_rec *f4_p; };
     u8 f8;
     u8 f9;
     u8 pA[0x2];
@@ -31,7 +61,7 @@ typedef struct Obj803EC3F8_entry {
     s32 f8; \
     s32 fC; \
     void *f10; \
-    void *f14; \
+    struct Obj803EC3F8_f14 *f14; \
     struct Obj803EC3F8_f18 *f18; \
     struct Obj803EC3F8_entry *f1C; \
     s32 *f20;    /* f18->fC values */ \
