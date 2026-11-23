@@ -1,5 +1,6 @@
 #ifndef CLS_OBJ803D1470_H
 #define CLS_OBJ803D1470_H
+#include "cri/sj.h"
 /* Obj803D1470: vtable lbl_803D1470 (CRI/text_802580C8.c); ctor/dtor fn_80258D30 */
 #define Obj803D1470_MEMBERS \
     u8 p0[0x980]; \
@@ -63,8 +64,7 @@
     s32 fCF4; \
     s32 fCF8; \
     u8 pCFC[0x30]; \
-    u32 fD2C; \
-    s32 fD30; \
+    union { SJCK fD2C_ck; /* the current chunk */ struct { u32 fD2C; s32 fD30; }; }; \
     s32 fD34; \
     u8 pD38[0x10]; \
     s32 fD48; \

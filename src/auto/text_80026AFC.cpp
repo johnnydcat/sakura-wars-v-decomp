@@ -48,7 +48,6 @@ typedef struct Obj803E52A0_f58 Obj803E52A0_f58;
 typedef struct Obj803E52A0_f8 Obj803E52A0_f8;
 typedef struct Obj803E52A0_f8_f10 Obj803E52A0_f8_f10;
 typedef struct T_fn_800282CC_entry T_fn_800282CC_entry;
-typedef struct T_fn_800273AC_state T_fn_800273AC_state;
 typedef struct T_fn_80028380_v T_fn_80028380_v;
 #define T_Obj803E52A0_24_f40_MEMBERS \
     u8 p0[0x4C]; \
@@ -70,12 +69,6 @@ struct Obj803E52A0_f8_f10 { Obj803E52A0_f8_f10_MEMBERS };
     u8 p0[0x14]; \
     u32 f14;
 struct T_fn_800282CC_entry { T_fn_800282CC_entry_MEMBERS };
-#define T_fn_800273AC_state_MEMBERS \
-    u8 p0[0x1C]; \
-    f32 f1C; \
-    u8 p20[0x2D]; \
-    u8 f4D;
-struct T_fn_800273AC_state { T_fn_800273AC_state_MEMBERS };
 #define T_fn_80028380_v_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -438,16 +431,16 @@ S_SetSlot_800373F4_80026AFC *current;
 s32 slot;
 S80362BB0 *ctx;
 s32 old;
-S_SetSlot_800373F4_80026AFC *restore; T_fn_800273AC_state *state;
+S_SetSlot_800373F4_80026AFC *restore; S80362BB0_f120 *state;
 if((arg0->f0&0x40000000) || ((Obj803E52A0_f58 *)arg0->f58)->f4==0) return;
 ctx=(S80362BB0 *)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,arg0->f34,arg0->f70);
 fn_80362BB0(ctx);
-state=(T_fn_800273AC_state *)ctx->f120;
+state=ctx->f120;
 state->f4D=(state->f4D&0xF8)|1;
 fn_80362BB0(ctx);
-state=(T_fn_800273AC_state *)ctx->f120;
+state=ctx->f120;
 state->f4D=(state->f4D&0xC7)|0x18;
 current=(S_SetSlot_800373F4_80026AFC *)lbl_805709A0;
 slot=arg0->f74;
@@ -809,7 +802,7 @@ r[1].z=((Vfn_80028888_0 *)((u8*)arg0->f30+(i*48)))->f20;
 r[1].color=0xFF0000FF;
 }
 fn_80362BB0(ctx);
-((T_fn_800273AC_state *)ctx->f120)->f1C=1.0f;
+ctx->f120->f1C_f=1.0f;
 fn_80362458(a,arg0->f60,0);
 fn_80362458(b,arg0->f60,0);
 fn_80362450(c,arg0->f5C,2,0);

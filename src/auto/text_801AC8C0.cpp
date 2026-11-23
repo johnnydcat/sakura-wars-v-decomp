@@ -585,7 +585,7 @@ s32 fn_801ACF80(Obj80406808 *arg0) {
  arg0->f4D4=0;
  i=0; best=10000000.0f;
  for (; i<(list=arg0->f8C)->fCE4; i++) {
- item=(Obj80406808_f4D4 *)*list->fCE8[i];
+ item=(Obj80406808_f4D4 *)list->fCE8[i]->f0;
  manager=lbl_8056FF88 ? lbl_8056FF88->f88:0;
  value=fn_801C3C78(manager,fn_801C113C(arg0),arg0,item,a,b,0,0);
  if (Actor_IsZero(arg0)) value-=item->f298;

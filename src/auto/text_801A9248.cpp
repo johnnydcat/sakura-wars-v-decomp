@@ -760,7 +760,7 @@ void fn_801AA21C(Obj80406718 *arg0) {
     if (!check) {
         for (i = 0; i < p->fCE4; i++) {
             if (p->fCE8[i] != NULL) {
-                fn_801A9A14(arg0, (T_lbl_8056FFBC_f68 *)(*p->fCE8[i]), 1);
+                fn_801A9A14(arg0, (T_lbl_8056FFBC_f68 *)p->fCE8[i]->f0, 1);
             }
         }
     }

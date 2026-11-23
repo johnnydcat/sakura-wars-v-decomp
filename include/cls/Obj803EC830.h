@@ -1,6 +1,8 @@
 #ifndef CLS_OBJ803EC830_H
 #define CLS_OBJ803EC830_H
 #include "cls/Obj803DF4E0.h"
+/* Obj803EC830_f3C: Obj803EC830.f3C[i], a 4-float record (fn_800BE044) */
+typedef struct Obj803EC830_f3C { f32 f0; f32 f4; f32 f8; f32 fC; } Obj803EC830_f3C;
 /* Obj803EC830: vtable lbl_803EC830 (auto/text_800BC65C.cpp); ctor/dtor fn_800BDDF8, fn_800BDEA8; alloc size 0x58; base Obj803DF4E0.
  * Own member list (the Obj803DF4E0 members typed as this class uses them: floats at 0x20..0x38 and 0x4C). */
 #define Obj803EC830_MEMBERS \
@@ -19,13 +21,16 @@
     f32 f30; \
     f32 f34; \
     f32 f38; \
-    s32 f3C; \
+    struct Obj803EC830_f3C *f3C; \
     s32 f40; \
-    s32 f44; \
-    s32 f48; \
+    f32 f44; \
+    f32 f48; \
     f32 f4C; \
     s32 f50; \
-    s32 f54; \
+    u8 f54; \
+    u8 f55; \
+    u8 f56; \
+    u8 f57; \
     s32 f58; \
     f32 f5C; \
     s32 f60; \

@@ -598,7 +598,7 @@ fn_8039E9C0(arg0->f54,arg0->f54,arg0->f48->fF0);
 } else {
 owner=arg0->f48;
 fn_801C8D28(owner);
-fn_8039E270(arg0->f54,(u8*)owner+0x150);
+fn_8039E270(arg0->f54,owner->f150);
 }
 { f32 w,z,y,x; x=arg0->fD0; y=arg0->fD4; z=arg0->fD8; w=arg0->fDC; arg0->fE0=x; arg0->fE4=y; arg0->fE8=z; arg0->fEC=w; }
 fn_8036B194((s32)arg0->f110,matrix,arg0->f54,arg0->f10C[arg0->f118].f18);

@@ -59,13 +59,6 @@ typedef struct S8000FAB4_temp_r31 {
     u8 p0[0x1C];
     struct S8000FAB4_temp_r31_f1C *f1C;
 } S8000FAB4_temp_r31;
-/* S8000FD50_q: pointer type inferred from use (tinf): fn_8000FD50:q */
-#define S8000FD50_q_MEMBERS \
-    u8 p0[0x38]; \
-    f32 f38; \
-    u8 p3C[0x11]; \
-    u8 f4D;
-typedef struct S8000FD50_q { S8000FD50_q_MEMBERS } S8000FD50_q;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S8000FAB4_temp_r31_f1C S8000FAB4_temp_r31_f1C;
 #define S8000FAB4_temp_r31_f1C_MEMBERS \
@@ -342,7 +335,7 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Vec4_8003EB0C a;
     u32 b[4];
     Vec4_8003EB0C c;
-    S80362BB0 *p; S8000FD50_q *q; void *v;
+    S80362BB0 *p; S80362BB0_f120 *q; void *v;
     S80362C34 *p3; S80362BB0 *p4;
     VTask *q2;
     Unk8000F39C *cfg;
@@ -379,7 +372,7 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
             p=(S80362BB0 *)arg0->f0;
             fn_80362BB0(p);
-            q=(S8000FD50_q *)p->f120;
+            q=p->f120;
             q->f4D=(arg2&7)|(q->f4D&0xF8);
             if((s32)cfg->unk18==2 || (s32)cfg->unk18==4 || (s32)cfg->unk18==6) {
                 fn_8036ECA4((void *)arg0->f4,(f32)cfg->unk4/2.0f,(f32)cfg->unk6);
@@ -400,7 +393,7 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             fn_80369E98(p3->f180,(s32)q2);
             p4=(S80362BB0 *)arg0->f0;
             fn_80362BB0(p4);
-            ((S8000FD50_q *)p4->f120)->f38=0.5f;
+            p4->f120->f38=0.5f;
             return 1;
         }
     }

@@ -117,7 +117,6 @@ typedef struct T_Actor_MotionRes_entry T_Actor_MotionRes_entry;
 typedef struct T_fn_801B1148_seg T_fn_801B1148_seg;
 typedef struct T_fn_801B1148_slot T_fn_801B1148_slot;
 typedef struct T_fn_801B1148_entry T_fn_801B1148_entry;
-typedef struct T_fn_801B1968_state T_fn_801B1968_state;
 typedef struct T_fn_801B1B48_arg1 T_fn_801B1B48_arg1;
 typedef struct T_fn_801B1B48_entry T_fn_801B1B48_entry;
 typedef struct T_fn_801B1B48_entry_f0 T_fn_801B1B48_entry_f0;
@@ -176,16 +175,6 @@ struct T_fn_801B1148_slot { T_fn_801B1148_slot_MEMBERS };
     u8 p0[0x4]; \
     u32 f4;
 struct T_fn_801B1148_entry { T_fn_801B1148_entry_MEMBERS };
-#define T_fn_801B1968_state_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x34]; \
-    u8 f44; \
-    u8 f45; \
-    u8 f46;
-struct T_fn_801B1968_state { T_fn_801B1968_state_MEMBERS };
 #define T_fn_801B1B48_arg1_MEMBERS \
     u8 p0[0x20]; \
     f32 f20;
@@ -679,7 +668,7 @@ struct V4 color;
 f32 w,z,y,x;
 T_S801B0EA0_238 *src=arg0->f238;
 S80362BB0 *mgr;
-T_fn_801B1968_state *state;
+S80362BB0_f120 *state;
 w=arg0->f1A4*(src->f398*arg0->f194);
 z=arg0->f1A0*(src->f394*arg0->f190);
 y=arg0->f19C*(src->f390*arg0->f18C);
@@ -693,7 +682,7 @@ if(1.0f!=color.w) {
 fn_80362BB0((void *)mgr);
 fn_8035E06C(((s32)mgr->f120),-1,8);
 fn_80362BB0((void *)mgr);
-state=(T_fn_801B1968_state *)mgr->f120;
+state=mgr->f120;
 state->f45=0;
 state->f44=0;
 state->f46=0;
@@ -701,7 +690,7 @@ state->f46=0;
 fn_80362BB0((void *)mgr);
 fn_8035E06C(((s32)mgr->f120),-1,1);
 fn_80362BB0((void *)mgr);
-state=(T_fn_801B1968_state *)mgr->f120;
+state=mgr->f120;
 state->f0=color.x;
 state->f4=color.y;
 state->f8=color.z;

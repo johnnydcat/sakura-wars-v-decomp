@@ -1,6 +1,7 @@
 /* Functions from 0x80156ED8 to 0x80157C7C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj80402B20.h"
+#include "cls/Obj803EC450.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -8,12 +9,6 @@ extern "C" {
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80157160_arg0 { u8 p0[0x4]; volatile u32 f4; } Vfn_80157160_arg0;
 typedef struct T_lbl_804027B8 { s32 enabled; s32 f4[8]; } T_lbl_804027B8;
-/* S80156ED8_table: pointer type inferred from use (tinf): fn_80156ED8:table */
-typedef struct S80156ED8_table {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-} S80156ED8_table;
 /* S80157160_obj: pointer type inferred from use (tinf): fn_80157160:obj */
 #define S80157160_obj_MEMBERS \
     u8 p0[0x54]; \
@@ -46,7 +41,6 @@ typedef struct T_fn_80157160_actor T_fn_80157160_actor;
 typedef struct T_fn_801578CC_p T_fn_801578CC_p;
 typedef struct T_fn_801578CC_r T_fn_801578CC_r;
 typedef struct T_fn_801578CC_q T_fn_801578CC_q;
-typedef struct T_80156ED0_9 T_80156ED0_9;
 typedef struct T_80156ED0_10 T_80156ED0_10;
 typedef struct T_80156ED0_11 T_80156ED0_11;
 #define S80157160_world_f5C_MEMBERS \
@@ -96,14 +90,6 @@ struct T_fn_801578CC_r { T_fn_801578CC_r_MEMBERS };
     u8 p0[0x74]; \
     s32 f74;
 struct T_fn_801578CC_q { T_fn_801578CC_q_MEMBERS };
-#define T_80156ED0_9_MEMBERS \
-    u8 p0[0xE8]; \
-    s32 fE8; \
-    u8 pEC[0x4]; \
-    u32 fF0; \
-    u8 pF4[0x48]; \
-    u32 f13C;
-struct T_80156ED0_9 { T_80156ED0_9_MEMBERS };
 #define T_80156ED0_10_MEMBERS \
     u8 p0[0x1C]; \
     void *f1C;
@@ -196,7 +182,7 @@ void *fn_80156ED8(Obj80402B20 *arg0, s32 arg1, s32 arg2)
   s32 mode;
   s32 value;
   void *p;
-  S80156ED8_table *table;
+  Obj80402B20_v3 *table;
   T_lbl_80402718 *slot;
   struct 
   {
@@ -228,7 +214,7 @@ void *fn_80156ED8(Obj80402B20 *arg0, s32 arg1, s32 arg2)
     arg0->f194 = 0;
     arg0->f198 = 0;
     arg0->f19C = 0;
-    table = (S80156ED8_table *)arg0->f1A0;
+    table = arg0->f1A0_v;
     for (i = 0; i < 9; i++, table++)
     {
       table->f0 = 0.0f;
@@ -348,7 +334,7 @@ void fn_80157160(Obj80402B20 *arg0) {
             fn_80158774(arg0, 0);
             fn_80158774(arg0, 1);
             for (i = 0; i < 27; i++) {
-                arg0->f1A0[i] = ((S80157160_obj *)arg0->f60[i])->fA0;
+                arg0->f1A0[i] = arg0->f60[i]->fA0;
             }
             arg0->f4C = 4;
             break;
@@ -583,9 +569,9 @@ T_fn_801578CC_q *q;
 T_fn_801578CC_r *r;
 fn_8014B810(arg0, 0x1b, arg1, 0);
 for (i = 0; i < arg0->f64; i++) {
-((T_80156ED0_9 *)arg0->f60[i])->fE8 = i + 300;
-((T_80156ED0_9 *)arg0->f60[i])->fF0 |= 0x1000;
-((T_80156ED0_9 *)arg0->f60[i])->f13C |= 4;
+arg0->f60[i]->fE8 = i + 300;
+arg0->f60[i]->fF0 |= 0x1000;
+arg0->f60[i]->f13C |= 4;
 }
 fn_8014BD84(arg0, 3);
 fn_8014BE10(arg0, 2);

@@ -224,7 +224,7 @@ arg0->f210=0;
 arg0->f214=0;
 arg0->f200=0;
 arg0->f20C=0;
-fn_8037EEDC((u8 *)arg0+0x1f0,0,16);
+fn_8037EEDC(arg0->f1F0,0,16);
 p=lbl_8056FD08;
 if(!p) lbl_8056FD08=(ListNode214 *)arg0;
 else {
@@ -497,24 +497,24 @@ void fn_80014FB4(Obj803DFCB0 *arg0) {
  Vec4_8003EB0C *p=entry->f0;
  p->x=value.x;p->y=value.y;p->z=value.z;p->w=value.w;
  }
- M2C_FIELD((u8*)arg0+axes[0]*2,s16*,0x1f0)=entry->f4;
- M2C_FIELD((u8*)arg0+axes[1]*2,s16*,0x1f0)=entry->f6;
+ arg0->f1F0[axes[0]]=entry->f4;
+ arg0->f1F0[axes[1]]=entry->f6;
  axis++;offset+=8;axes+=2;
  }while(axis<3);
  }
  fn_8037F260(arg0);
 }
 
-u64 fn_800152F4(Obj80439668 *arg0) {
+u64 fn_800152F4(Obj803DFCB0 *arg0) {
     u64 fn_8037F8F8(void *);
-    return M2C_FIELD(arg0, u64 *, 0x1E8) | fn_8037F8F8(arg0);
+    return arg0->f1E8_64 | fn_8037F8F8(arg0);
 }
 
-s32 fn_80015330(void *arg0, s32 arg1) {
+s32 fn_80015330(Obj803DFCB0 *arg0, s32 arg1) {
     s32 fn_8037F914(void *, s32);
     s16 val;
 
-    val = *(s16 *) ((char *) arg0 + arg1 * 2 + 0x1F0);
+    val = arg0->f1F0[arg1];
     if (val == 0) {
         return fn_8037F914(arg0, arg1);
     }

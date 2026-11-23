@@ -124,7 +124,6 @@ s32 fn_8039E1C8(s32);
 
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 /* word array: C++ would copy a multi-member struct member by member (different code) */
-struct Unk803ED228 { s32 w[3]; };
 extern struct Obj803ED438_Ptmf lbl_803ED158;
 extern u32 lbl_803ED188[14];
 
@@ -260,7 +259,7 @@ obj->f8=count;
 if(count==0) fn_8037D0E8(obj,0);
 }}
 }
-*(struct Unk803ED228 *)((u8*)arg0+0x34)=*(struct Unk803ED228 *)&lbl_803ED158;
+arg0->f34=lbl_803ED158;
 arg0->f4C=0;
 arg0->f4|=0x80000000;
 return arg0;
@@ -276,7 +275,7 @@ Obj803ED438_Ptmf tmp1,tmp2,tmp3; Obj803DFE00V *obj; void *p;
 switch(arg0->f4C) {
 case 0: if(fn_800D62DC()==0) { arg0->f70= (Obj803ECB10 *)(fn_800D6754()); arg0->f4C=100; } break;
 case 100: tmp1=menuStateD43A0_1; fn_800D8064((s32)arg0,&tmp1,0); arg0->f4C++; break;
-case 101: if(!__ptmf_test((s32)arg0+0x50)) arg0->f4C=200; break;
+case 101: if(!__ptmf_test((s32)&arg0->f50)) arg0->f4C=200; break;
 case 200: fn_800C9F20(arg0->f70,0,83); arg0->f4C++; break;
 case 201: switch(fn_800C9FA4(arg0->f70)) { case 1: arg0->f4C=300; break; case 2: arg0->f4C=700; break; } break;
 case 700: fn_800C9F20(arg0->f70,0,86); arg0->f4C++; break;
@@ -288,7 +287,7 @@ case 401: if(!(arg0->f74->f4&0x80000000)) { switch(arg0->f74->f74) { case 1: arg
 case 500: fn_800C9F20(arg0->f70,0,40); arg0->f4C++; break;
 case 501: switch(fn_800C9FA4(arg0->f70)) { case 1: arg0->f4C=600; break; case 2: arg0->f4C=700; break; default: if(fn_8000C308()) arg0->f4C=300; break; } break;
 case 600: tmp2=menuStateD43A0_2; fn_800D8064((s32)arg0,&tmp2,0); arg0->f4C++; break;
-case 601: if(!__ptmf_test((s32)arg0+0x50)) { if(arg0->f64==0) arg0->f4C=900; else arg0->f4C=800; } break;
+case 601: if(!__ptmf_test((s32)&arg0->f50)) { if(arg0->f64==0) arg0->f4C=900; else arg0->f4C=800; } break;
 case 800: fn_800C9F20(arg0->f70,0,84); arg0->f4C++; break;
 case 801: if(fn_800C9FA4(arg0->f70)) { if(fn_800C9FA4(arg0->f70)==1) arg0->f4C=1000; else arg0->f4C=200; } break;
 case 900: fn_800C9F20(arg0->f70,0,34); arg0->f4C++; break;
@@ -296,7 +295,7 @@ case 901: if(fn_800C9FA4(arg0->f70)) arg0->f4C=1100; break;
 case 1000: fn_800C9F20(arg0->f70,0,85); arg0->f4C++; break;
 case 1001: if(fn_800C9FA4(arg0->f70)) arg0->f4C=1200; break;
 case 1100: tmp3=menuStateD43A0_3; fn_800D8064((s32)arg0,&tmp3,0); arg0->f4C++; break;
-case 1101: if(!__ptmf_test((s32)arg0+0x50)) arg0->f4C++; break;
+case 1101: if(!__ptmf_test((s32)&arg0->f50)) arg0->f4C++; break;
 case 1102: fn_800C9F20(arg0->f70,0,35); arg0->f4C++; break;
 case 1103: if(fn_800C9FA4(arg0->f70)) arg0->f4C=1200; break;
 case 1200: fn_800C9F70((s32)arg0->f70); arg0->f4C++; break;
@@ -487,7 +486,7 @@ case 401: if(!(arg0->f74->f4&0x80000000)) { switch(arg0->f74->f74) { case 1: arg
 case 500: fn_800C9F20(arg0->f70,0,0x28); arg0->f4C++; break;
 case 501: switch(fn_800C9FA4(arg0->f70)) { case 1: arg0->f4C=600; break; case 2: arg0->f4C=200; break; default: if(fn_8000C308()) arg0->f4C=300; break; } break;
 case 600: tmp=lbl_803ED1CC; fn_800D8064((s32)arg0,&tmp,0); arg0->f4C++; break;
-case 601: if(!__ptmf_test((s32)arg0+0x50)) { if(arg0->f64==0) arg0->f4|=0x08000000; arg0->f4C=700; } break;
+case 601: if(!__ptmf_test((s32)&arg0->f50)) { if(arg0->f64==0) arg0->f4|=0x08000000; arg0->f4C=700; } break;
 case 700: if(arg0->f4&0x08000000) fn_800C9F20(arg0->f70,0,0x24); else fn_800C9F20(arg0->f70,0,0x25); arg0->f4C++; break;
 case 701: if(fn_800C9FA4(arg0->f70)) { if(arg0->f4&0x08000000) arg0->f4C=800; else arg0->f4C=100; } break;
 case 800: fn_800C9F70((s32)arg0->f70); arg0->f4C++; break;

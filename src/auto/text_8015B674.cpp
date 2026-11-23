@@ -90,7 +90,6 @@ struct T_lbl_8056FF88_f88_f1D4 { T_lbl_8056FF88_f88_f1D4_MEMBERS };
     struct Obj80403420 *f60; \
     struct Obj80403420 *f64;
 struct T_8015B674_7 { T_8015B674_7_MEMBERS };
-struct Obj80402B20_f60 { T_8015B674_7_MEMBERS }; /* what Obj80402B20.f60 points to */
 #define T_8015B674_8_MEMBERS \
     u8 p0[0x8]; \
     struct T_8015B674_8_f8 *f8;

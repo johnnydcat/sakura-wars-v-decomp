@@ -7,7 +7,9 @@ typedef struct Obj803FD3A0_f48 Obj803FD3A0_f48;
     s32 f94; \
     u8 p98[0x58]; \
     s32 fF0; \
-    u8 pF4[0x144]; \
+    u8 pF4[0x5C]; \
+    f32 f150[3][4]; /* the owner's matrix */ \
+    u8 p180[0xB8]; \
     struct Obj803FD3A0_f48_f238 *f238;
 struct Obj803FD3A0_f48 { Obj803FD3A0_f48_MEMBERS };
 typedef struct Obj803FD3A0_f10C Obj803FD3A0_f10C;

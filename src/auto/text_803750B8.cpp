@@ -116,10 +116,6 @@ void *fn_803751E4(Obj804393A0 *arg0, s32 arg1) {
 
 s32 fn_80375250(Obj804393A0 *arg0, void *unused1);
 
-typedef struct Obj804393A0_803750B8 {
-    u8 p0[0x16];
-    s16 f16;
-} Obj804393A0_803750B8;
 s32 fn_80375250(Obj804393A0 *arg0, void *unused1) {
     M2C_UNK ADXF_Close(s32);
     void fn_80375EC0(void);
@@ -130,17 +126,13 @@ s32 fn_80375250(Obj804393A0 *arg0, void *unused1) {
         ADXF_Close(handle);
         arg0->f88 = 0;
         arg0->f84 = 1;
-        ((Obj804393A0_803750B8 *)arg0)->f16 = 0;
+        arg0->f16 = 0;
         fn_80375EC0();
         return 1;
     }
     return 0;
 }
 
-typedef struct Obj804393A0_803750B8_2 {
-    u8 p0[0x16];
-    u16 f16;
-} Obj804393A0_803750B8_2;
 s32 fn_803752B0(Obj804393A0 *arg0) {
 s32 ADXF_Open(s32,s32);
 s32 fn_8022B43C(s32);
@@ -184,7 +176,7 @@ return fn_8037AA3C(arg0,10);
 }
 return 0;
 }
-((Obj804393A0_803750B8_2 *)arg0)->f16=1;
+arg0->f16=1;
 return 1;
 }
 }
@@ -356,7 +348,7 @@ return fn_8037AA3C(arg0,10);
 }
 return 0;
 }
-((Obj804393A0_803750B8_2 *)arg0)->f16=1;
+arg0->f16=1;
 fn_80248F78();
 fn_80248F7C();
 return 1;

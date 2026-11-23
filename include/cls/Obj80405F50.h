@@ -1,6 +1,8 @@
 #ifndef CLS_OBJ80405F50_H
 #define CLS_OBJ80405F50_H
 #include "cls/Obj803DFE00.h"
+/* Obj80405F50_f48_f64: what Obj80405F50_f48.f64 points to (moved here from auto/text_8019B438.cpp) */
+typedef struct Obj80405F50_f48_f64 { u8 p0[0x1C]; s32 f1C; u8 p20[0x54]; s32 f74; } Obj80405F50_f48_f64;
 typedef struct Obj80405F50_f48 Obj80405F50_f48;
 #define Obj80405F50_f48_MEMBERS \
     s32 f0; \

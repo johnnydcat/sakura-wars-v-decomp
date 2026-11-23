@@ -5,7 +5,7 @@
 #define Obj803EC338_MEMBERS \
     /* the Obj803DF4E0 members, with 0x1C..0x7C as the floats this class keeps there (0x34..0x58 are read as words by units that pass other resources as this type) */ \
     s32 f0; \
-    u32 f4; \
+    union { u32 f4; u32 *f4_p; /* fn_800B071C: the relocated table (count, entries) */ }; \
     s32 f8; \
     s32 fC; \
     void *f10; \

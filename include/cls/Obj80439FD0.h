@@ -40,6 +40,9 @@ typedef struct Obj80439FD0 { Obj80439FD0_MEMBERS } Obj80439FD0;
     u8 p4C[0x4]; \
     void *f50; \
     u8 p54[0xC]; \
-    void *f60;
+    void *f60; \
+    u8 p64[0x4]; \
+    struct S803B00B0 f68; /* embedded; f0 points at it */ \
+    u8 p1CC[0x4];
 typedef struct Obj8043A020 { Obj8043A020_MEMBERS } Obj8043A020;
 #endif

@@ -5,7 +5,7 @@
 #define Obj80407188_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
-    union { void *f38; s32 f38_s; }; \
+    union { void *f38; s32 f38_s; struct Obj80439418 *f38_o; }; \
     union { s32 f3C; void *f3C_p; }; \
     s32 f40; \
     s32 f44; \

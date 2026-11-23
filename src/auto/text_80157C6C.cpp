@@ -89,20 +89,6 @@ typedef struct T8015B1E0_obj { T8015B1E0_obj_MEMBERS } T8015B1E0_obj;
     s32 f188; \
     f32 f18C;
 typedef struct S_setScale18C_80157C6C { S_setScale18C_80157C6C_MEMBERS } S_setScale18C_80157C6C;
-#define Obj80402B20_f60_MEMBERS \
-    void *f0; \
-    void *f4; \
-    u8 p8[0x1C]; \
-    T8015B1E0_obj *f24; \
-    u8 p28[0x4]; \
-    Obj80403420 *f2C; \
-    u8 p30[0x28]; \
-    T8015B1E0_obj *f58; \
-    struct Obj80403420 *f5C; \
-    u8 p60[0x4]; \
-    struct Obj80403420 *f64; \
-    void *f68;
-struct Obj80402B20_f60 { Obj80402B20_f60_MEMBERS };
 /* S80158064_r: pointer type inferred from use (tinf): fn_80158064:r */
 #define S80158064_r_MEMBERS \
     u8 p0[0x7A]; \
@@ -272,7 +258,6 @@ typedef struct S8015B170_p1 { S8015B170_p1_MEMBERS } S8015B170_p1;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct Obj80402B20_f60 Obj80402B20_f60;
 typedef struct T_fn_80157C7C_group T_fn_80157C7C_group;
 typedef struct T_80157C6C_11 T_80157C6C_11;
 typedef struct T_80157C6C_12 T_80157C6C_12;
@@ -669,7 +654,7 @@ void fn_80158268(Obj80402B20 *arg0) {
   rem=count%step;
   pad=rem ? rem : step;
   n=fn_80381560((s16)((s16)(count+(step-pad))/step));
-  obj=(Obj80403420 *)(arg0->f60_p->f24);
+  obj=arg0->f60_p->f24;
   x=obj->f9C;
   InitMotion8015(&motion,1.0f/n,x,45.0f*n);
   fn_8037EDD0(&obj->f16C,&motion,0x18);
@@ -708,7 +693,7 @@ data=(S80158268_data *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198);
 step=data->f7E;count=data->f78;
 rem=count%step;pad=rem ? rem : step;
 inv=1.0f/fn_80381560((s16)((s16)(count+(step-pad))/step));
-obj=arg0->f60_p->f24;
+obj=(T8015B1E0_obj *)arg0->f60_p->f24;
 x=obj->f9C;
 motion.a=0.0f;motion.type=1;motion.x=x;motion.y=0.0f;motion.b=inv;motion.c=0.0f;
 fn_8037EDD0((u8*)obj+0x16C,&motion,0x18);
@@ -731,7 +716,7 @@ obj->f78=start;obj->f7C=0xFFFFFF;
 obj->f70=0.2f;obj->f74=0.0f;
 fn_8015AE78(arg0);
 fn_80165394(arg0->f60_p->f58,0x36,0,-1,0.0f,0.0f);
-obj=arg0->f60_p->f58;
+obj=(T8015B1E0_obj *)arg0->f60_p->f58;
 obj->f128&=0xBFFF;
 if((fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198)->f54&0x100000) &&
 !(arg0->f4&0x10) && (arg0->f188&1) && fn_801A18C8(7)==0)fn_801A1818(7,0,1,-1,0.0f);
@@ -746,7 +731,7 @@ M2C_UNK fn_80165394(void *,s32,s32,s32,f32,f32);
 S801A67E0 *fn_8019F284(s32, s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 Obj80403420 *model; void *obj; void *active; s32 flag; S8019F284 *manager;
-model=(Obj80403420 *)arg0->f60_p->f58;
+model=arg0->f60_p->f58;
 obj=(void*)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198);
 flag=1;
 manager=(S8019F284 *)(((s32)lbl_8056FFBC)+0x64);
@@ -853,12 +838,6 @@ void fn_80158A6C(Obj80402B20 *arg0, s32 arg1) {
 #pragma pop
 
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
-typedef struct T80158BFC_e {
-    u8 p0[0xF0];
-    u32 fF0;
-    u8 pF4[0x5C];
-    f32 f150;
-} T80158BFC_e;
 void fn_80158BFC(Obj80402B20 *arg0,s32 arg1) {
 extern struct Entry804027B8 lbl_804027B8[];
 
@@ -871,13 +850,13 @@ s32 level;
 S80158268_data *data;
 s16 total,n,d,r;
 s32 adjust;
-((T80158BFC_e *)arg0->f60[e->index])->f150=scale;
-((T80158BFC_e *)arg0->f60[e->f8])->f150=scale;
-((T80158BFC_e *)arg0->f60[e->f14])->f150=scale;
+arg0->f60[e->index]->f150=scale;
+arg0->f60[e->f8]->f150=scale;
+arg0->f60[e->f14]->f150=scale;
 if(!e->enabled || !(obj->fF0&0x8000)) {
-((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;
-((T80158BFC_e *)arg0->f60[e->f8])->fF0&=~0x8000;
-((T80158BFC_e *)arg0->f60[e->f14])->fF0&=~0x8000;
+arg0->f60[e->index]->fF0&=~0x8000;
+arg0->f60[e->f8]->fF0&=~0x8000;
+arg0->f60[e->f14]->fF0&=~0x8000;
 return;
 }
 data=(S80158268_data *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198);
@@ -900,11 +879,11 @@ M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 void fn_80159420(Obj80402B20 *,s32,s32,f32);
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
 S80158268_data *data; Obj803EC4D8 *obj; S80158774_lastObj *positionObj; s16 rem,count,step,level; s32 adjust; f32 pos,frame,zero; u32 flags;
-if(arg2<1 || arg2>10) {((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;return;}
+if(arg2<1 || arg2>10) {arg0->f60[e->index]->fF0&=~0x8000;return;}
 data=(S80158268_data *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198);
 step=data->f7E;count=data->f78;rem=count%step;adjust=rem?(s32)rem:(s32)step;
-if(arg2>(s16)((s16)(count+(step-adjust))/step)) {((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;return;}
-if((arg1==0 && !(fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198)->f60&0x10)) || (arg1==1 && !(fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198)->f60&0x20))) {((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;return;}
+if(arg2>(s16)((s16)(count+(step-adjust))/step)) {arg0->f60[e->index]->fF0&=~0x8000;return;}
+if((arg1==0 && !(fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198)->f60&0x10)) || (arg1==1 && !(fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198)->f60&0x20))) {arg0->f60[e->index]->fF0&=~0x8000;return;}
 pos=45.0f*fn_80381560(arg2-1)+130.0f;
 positionObj=(S80158774_lastObj *)arg0->f60[e->index];
 positionObj->f9C=pos;flags=positionObj->fF0;positionObj->fA0=408.0f;positionObj->fF0=flags|0x80000000;
@@ -1766,7 +1745,7 @@ void fn_8015B1E0(Obj80402B20 *arg0, S8015B170_p1 *arg1) {
         rem = count % step;
         scale = 45.0f * fn_80381560((s16)((s16)(count + (step - (rem ? rem : step))) / step));
     }
-    obj = arg0->f60_p->f24;
+    obj = (T8015B1E0_obj *)arg0->f60_p->f24;
     obj->f9C = scale;
     obj->fF0 |= 0x80000000;
     if (arg0->f198_u != (u32)arg0->f19C) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */

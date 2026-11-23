@@ -387,7 +387,7 @@ static inline void *FindObject(s32 id) {
 extern S8019C7D0 *lbl_8056FF88;
 
 static inline s32 GetFieldA8(void) {
-    return (void *) lbl_8056FF88 != NULL ? ((s32)((S8019C7D0 *)((void *) lbl_8056FF88))->fA8) : 0;
+    return (void *) lbl_8056FF88 != NULL ? ((s32)lbl_8056FF88->fA8) : 0;
 }
 
 typedef struct {
@@ -541,7 +541,7 @@ void fn_8010C890(S8010C890 *arg0) {
     s32 ret;
     u32 saved;
 
-    ret = fn_801866F0((void *) (lbl_8056FF88 != 0 ? ((s32)((S8019C7D0 *)((void *) lbl_8056FF88))->f80) : 0), arg0->f454);
+    ret = fn_801866F0((void *) (lbl_8056FF88 != 0 ? ((s32)lbl_8056FF88->f80) : 0), arg0->f454);
     if (ret != 0) {
         saved = lbl_8056FF68->f8;
         if (saved != (u32) arg0->f454) {
@@ -1266,7 +1266,7 @@ void fn_8010DD08(Obj803FBB1C *arg0) {
             arg0->fAC = f1;
             if (f1 < lbl_80572780) {
                 arg0->fAC = lbl_8057278C;
-                fn_80186400((void *) lbl_8056FF88 != NULL ? ((s32)((S8019C7D0 *)((void *) lbl_8056FF88))->f80) : 0, lbl_80572780, lbl_805727A0);
+                fn_80186400((void *) lbl_8056FF88 != NULL ? ((s32)lbl_8056FF88->f80) : 0, lbl_80572780, lbl_805727A0);
             }
         }
     }
@@ -1643,7 +1643,7 @@ M2C_UNK fn_8010E7F8(Obj803FBAC4 *arg0, s32 arg1) {
         ((Obj80406E20V *)arg0->f2C)->m801BE0F0(0x1A);
         g = lbl_8056FF88;
         if ((g ? ((s32)g->fA8) : 0) != 0) {
-            fn_801A2FA0(g ? ((s32)((S8019C7D0 *)((void *) lbl_8056FF88))->fA8) : 0,
+            fn_801A2FA0(g ? ((s32)lbl_8056FF88->fA8) : 0,
                         ((Obj80406808_f238 *)((void *)arg0->f2C->f238))->f5E4);
         }
         fn_8000ECA8(((u8 *)((u8 *)lbl_803BCBA0)) + 0x60);

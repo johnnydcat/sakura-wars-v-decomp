@@ -97,9 +97,8 @@ typedef struct Obj80439668 { Obj80439668_MEMBERS } Obj80439668;
     s32 f1DC; \
     f32 f1E0; \
     u8 p1E4[0x4]; \
-    s32 f1E8; \
-    s32 f1EC; \
-    u8 p1F0[0x10]; \
+    union { struct { s32 f1E8; s32 f1EC; }; u64 f1E8_64; /* fn_800152F4 */ }; \
+    s16 f1F0[8]; /* axis values */ \
     s32 f200; \
     s32 f204; \
     f32 f208; \

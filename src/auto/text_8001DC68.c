@@ -1,27 +1,6 @@
 /* Functions from 0x8001DC68 to 0x8001E134, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8001DC68: first parameter of fn_8001DC68 */
-#define S8001DC68_MEMBERS \
-    u32 f0; \
-    u8 p4[0x88]; \
-    struct Obj803E5148 *f8C; \
-    u8 p90[0x1C]; \
-    u32 fAC; \
-    u8 *fB0;
-typedef struct S8001DC68 { S8001DC68_MEMBERS } S8001DC68;
-/* S8001DD18: first parameter of fn_8001DD18; merged: S8001DE18 */
-#define S8001DD18_MEMBERS \
-    u32 f0; \
-    u8 p4[0x88]; \
-    struct Obj803E5148 *f8C; \
-    struct S8001DD18_f90 *f90; \
-    u8 p94[0x4]; \
-    struct Obj803E5160 **f98; \
-    u8 p9C[0x10]; \
-    u32 fAC; \
-    void *fB0;
-typedef struct S8001DD18 { S8001DD18_MEMBERS } S8001DD18;
 /* S8001DF18: first parameter of fn_8001DF18 */
 #define S8001DF18_MEMBERS \
     u32 f0; \
@@ -42,17 +21,8 @@ typedef struct S8001DF18 { S8001DF18_MEMBERS } S8001DF18;
 typedef struct S8001E0A4 { S8001E0A4_MEMBERS } S8001E0A4;
 #include "cls/Obj803E50C8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5148_f14 Obj803E5148_f14;
-typedef struct S8001DD18_f90 S8001DD18_f90;
 typedef struct T_fn_8001DF18_chunk T_fn_8001DF18_chunk;
 typedef struct T_fn_8001E0A4_p T_fn_8001E0A4_p;
-#define Obj803E5148_f14_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803E5148_f14 { Obj803E5148_f14_MEMBERS };
-#define S8001DD18_f90_MEMBERS \
-    u32 f0;
-struct S8001DD18_f90 { S8001DD18_f90_MEMBERS };
 #define T_fn_8001DF18_chunk_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -70,42 +40,30 @@ s32 fn_8001F110(void *, u32);
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
 
-typedef struct V_fn_8001DC68_arg0_fB0_off {
-    s32 f0;
-    s32 f4;
-    u8 p8[0x2];
-    u8 fA;
-} V_fn_8001DC68_arg0_fB0_off;
-void fn_8001DC68(S8001DC68 *arg0, s32 arg1, s32 arg2) {
+void fn_8001DC68(Obj803E5138 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8001F110(void *, u32);
-    s32 off;
     u32 i;
 
-    if (!(arg0->f0 & 0x40000000) && ((s32)arg0->fB0) != 0) {
-        for (i = 0, off = 0; i < arg0->fAC; i++) {
+    if (!(arg0->f0 & 0x40000000) && arg0->fB0 != 0) {
+        for (i = 0; i < arg0->fAC; i++) {
             fn_8001F110(arg0->f8C, i);
-            if (((Obj803E5148_f14 *)arg0->f8C->f14)->f4 == (u32) arg1) {
-                ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->fA |= 1;
-                ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->f0 = arg1;
-                ((V_fn_8001DC68_arg0_fB0_off *)(arg0->fB0 + off))->f4 = arg2;
+            if (arg0->f8C->f14_p->f4 == (u32) arg1) {
+                arg0->fB0[i].fA |= 1;
+                arg0->fB0[i].f0 = arg1;
+                arg0->fB0[i].f4 = arg2;
             }
-            off += 0xC;
         }
     }
 }
 
-typedef struct V_fn_8001DD18_arg0_fB0_offset {
-    u8 p0[0x8];
-    s8 f8;
-} V_fn_8001DD18_arg0_fB0_offset;
-void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
+void fn_8001DD18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
     void fn_80020A60(void *, s8, s8);
     Obj803E5160 *node;
     u32 offset;
 
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        ((V_fn_8001DD18_arg0_fB0_offset *)(((u8 *)arg0->fB0) + offset))->f8 = arg2;
+        ((Obj803E5138_fB0 *)((u8 *)arg0->fB0 + offset))->f8 = arg2;
         if (arg0->f98) {
             fn_8001F110(arg0->f8C, arg1);
             if (arg0->fB0) {
@@ -127,16 +85,12 @@ void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
 
 void fn_80020A60(void *, s8, s8);
 
-typedef struct V_fn_8001DE18_arg0_fB0_offset {
-    u8 p0[0x9];
-    s8 f9;
-} V_fn_8001DE18_arg0_fB0_offset;
-void fn_8001DE18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
+void fn_8001DE18(Obj803E5138 *arg0, u32 arg1, s8 arg2) {
     Obj803E5160 *node;
     u32 offset;
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
-        ((V_fn_8001DE18_arg0_fB0_offset *)(((u8 *)arg0->fB0)+offset))->f9 = arg2;
+        ((Obj803E5138_fB0 *)((u8 *)arg0->fB0+offset))->f9 = arg2;
         if (arg0->f98) {
             fn_8001F110(arg0->f8C,arg1);
             if (arg0->fB0) {

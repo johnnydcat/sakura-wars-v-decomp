@@ -540,7 +540,7 @@ s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1)
   s32 col;
   u32 bBase;
   arg0->fD58 = 3;
-  SJ_GetChunk(arg1, 1, 0x7FFFFFFF, (SJCK *)&arg0->fD2C);
+  SJ_GetChunk(arg1, 1, 0x7FFFFFFF, &arg0->fD2C_ck);
   addr = arg0->fD2C;
   aligned = (u32 *) (addr & (~3));
   first = aligned[1];
@@ -760,8 +760,8 @@ s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1)
     }
   }
 
-  SJ_SplitChunk((SJCK *)&arg0->fD2C, ((((u32) p) + ((bits + 7) >> 3)) - 8) - (arg0->fD2C), (SJCK *)&arg0->fD2C, &sp8);
-  SJ_PutChunk(arg1, 0, (SJCK *)&arg0->fD2C);
+  SJ_SplitChunk(&arg0->fD2C_ck, ((((u32) p) + ((bits + 7) >> 3)) - 8) - (arg0->fD2C), &arg0->fD2C_ck, &sp8);
+  SJ_PutChunk(arg1, 0, &arg0->fD2C_ck);
   SJ_UngetChunk(arg1, 1, &sp8);
   return 0;
 }

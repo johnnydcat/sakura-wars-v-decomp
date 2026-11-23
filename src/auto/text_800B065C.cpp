@@ -19,7 +19,6 @@ typedef struct S800B111C { S800B111C_MEMBERS } S800B111C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800B071C_arg1 T_fn_800B071C_arg1;
 typedef struct T_fn_800B111C_end T_fn_800B111C_end;
-typedef struct T_fn_800B071C_base T_fn_800B071C_base;
 #define T_fn_800B071C_arg1_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -33,9 +32,6 @@ struct T_fn_800B071C_arg1 { T_fn_800B071C_arg1_MEMBERS };
     f32 f8; \
     f32 fC;
 struct T_fn_800B111C_end { T_fn_800B111C_end_MEMBERS };
-#define T_fn_800B071C_base_MEMBERS \
-    u32 f0;
-struct T_fn_800B071C_base { T_fn_800B071C_base_MEMBERS };
 extern const char lbl_803B91D8[];
 extern void *lbl_803EC338[];
 
@@ -96,10 +92,10 @@ arg0->f4=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0
 } else {
 x=arg1->f8;
 arg0->f4=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
-x=((T_fn_800B071C_base *)(arg0->f4))->f0;
+x=*arg0->f4_p;
 count=(x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
 for(i=0,n=0;i<count;i++,n+=4){
-base=((u32 *)arg0->f4);
+base=arg0->f4_p;
 entry=(u32*)((u8*)base+n);
 x=entry[1];
 entry[1]=(u32)base+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));

@@ -15,7 +15,6 @@ extern "C" {
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct Obj80405F50_f48_f64 Obj80405F50_f48_f64;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8019B858_obj T_fn_8019B858_obj;
 typedef struct T_fn_8019CB10_obj T_fn_8019CB10_obj;
@@ -57,12 +56,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     s32 f294; \
     s32 f298;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define Obj80405F50_f48_f64_MEMBERS \
-    u8 p0[0x1C]; \
-    s32 f1C; \
-    u8 p20[0x54]; \
-    s32 f74;
-struct Obj80405F50_f48_f64 { Obj80405F50_f48_f64_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;

@@ -415,7 +415,7 @@ void fn_801CCB74(Obj80407188 *arg0) {
             fn_8000ED4C(lbl_803C4978 + 0x6A, arg0->f34);
             break;
         }
-        inner = (((Obj80439418 *)arg0->f38)->f0);
+        inner = arg0->f38_o->f0;
         flag = inner != NULL ? inner->f4 & 0x80000000 : 0;
         if (flag != 0) {
             break;
@@ -449,7 +449,7 @@ void fn_801CCB74(Obj80407188 *arg0) {
             fn_8000ED4C(lbl_803C4978 + 0xE9, arg0->f34);
             break;
         }
-        inner = (((Obj80439418 *)arg0->f38)->f0);
+        inner = arg0->f38_o->f0;
         flag = inner != NULL ? inner->f4 & 0x80000000 : 0;
         if (flag != 0) {
             break;

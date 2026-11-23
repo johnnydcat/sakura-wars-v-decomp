@@ -2,16 +2,23 @@
 #define CLS_S80362BB0_H
 typedef struct S80362BB0_f120 S80362BB0_f120;
 #define S80362BB0_f120_MEMBERS \
-    u8 p0[0x10]; \
+    f32 f0; /* colour */ \
+    f32 f4; \
+    f32 f8; \
+    f32 fC; \
     u32 f10; \
     u8 p14[0x8]; \
-    u32 f1C; \
+    union { u32 f1C; f32 f1C_f; }; \
     s32 f20; \
-    u8 p24[0x18]; \
+    u8 p24[0x14]; \
+    f32 f38; \
     union { f32 f3C; u32 f3C_u; }; \
     u8 p40[0x2]; \
     u16 f42; \
-    u8 p44[0x8]; \
+    u8 f44; \
+    u8 f45; \
+    u8 f46; \
+    u8 p47[0x5]; \
     union { u8 f4C; s8 f4C_s; }; \
     u8 f4D; \
     u8 p4E[0x2]; \

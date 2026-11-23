@@ -701,7 +701,7 @@ s32 fn_8019F648(S8019F284 *arg0, u32 arg1) {
     T_fn_8019F1A4_elem *elem;
 
     for (i = 0; i < arg0->fB4C; i++) {
-        elem = (void *)arg0->fB50[i];
+        elem = arg0->fB50[i];
         if (elem != NULL && arg1 == elem->f90) {
             return i;
         }

@@ -2014,8 +2014,8 @@ if(obj==arg0->f50)arg0->f50=0;
 p=arg0->f48;
 if(obj==p->f8)p->f8=0;
 p=arg0->f48;
-{void **e=p->fCDC_v;
-if(e&&*e==obj){p->fCDC_1=0;arg0->f48->fCE0=-1;}}
+{S8019F284_rec *e=p->fCDC_r;
+if(e&&e->f0==obj){p->fCDC_r=0;arg0->f48->fCE0=-1;}}
 {S8019F284 *q;u32 m,k;
 q=arg0->f48;m=q->fB4C;
 for(k=0;k<m;k++)if(*(u32*)((u8 *)q->fB50 + (s32)(k*4))==(u32)obj)break;
