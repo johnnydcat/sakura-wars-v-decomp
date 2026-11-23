@@ -37,9 +37,11 @@ struct T_fn_8006560C_node { T_fn_8006560C_node_MEMBERS };
 struct T_fn_8006560C_value { T_fn_8006560C_value_MEMBERS };
 #define T_fn_8006583C_node_MEMBERS \
     struct T_fn_8006583C_node *f0; \
-    u8 p4[0x40]; \
-    s64 f44;
+    char f4[0x40]; /* the name */ \
+    s64 f44; /* 4-aligned: the node is 0x4C bytes */
+#pragma pack(push, 4)
 struct T_fn_8006583C_node { T_fn_8006583C_node_MEMBERS };
+#pragma pack(pop)
 #define T_fn_800658B8_node_MEMBERS \
     struct T_fn_800658B8_node *f0;
 struct T_fn_800658B8_node { T_fn_800658B8_node_MEMBERS };
@@ -383,17 +385,17 @@ M2C_UNK fn_800654F8(Obj803E72A8 *arg0, s32 arg1) {
 void fn_8006556C(Obj803E72A8 *arg0) {
     M2C_UNK fn_80063F04(void *);
     s32 fn_80064378(void *arg0);
-    void *fn_8006583C(Obj803E72A8 *);
+    T_fn_8006583C_node *fn_8006583C(Obj803E72A8 *);
     void fn_80063F18(void *, void *, ...);
     
-    void *temp_r31;
+    T_fn_8006583C_node *temp_r31;
     Obj803E71D0_f38 *temp_r4;
 
     if (fn_80064378(arg0) != 0) {
         temp_r31 = fn_8006583C(arg0);
         fn_80063F04(arg0);
         if (temp_r31 != 0) {
-            fn_80063F18(arg0, arg0->f7C, (u8 *) temp_r31 + 4);
+            fn_80063F18(arg0, arg0->f7C, temp_r31->f4);
         } else {
             fn_80063F18(arg0, arg0->f7C, (u8 *)lbl_803B7D78.s4);
         }
@@ -464,9 +466,9 @@ sp8.value=-1;sp8.type=1;
 }
 #pragma global_optimizer reset
 
-void * fn_8006583C(Obj803E72A8 *arg0);
+T_fn_8006583C_node *fn_8006583C(Obj803E72A8 *arg0);
 
-void *fn_8006583C(Obj803E72A8 *arg0) {
+T_fn_8006583C_node *fn_8006583C(Obj803E72A8 *arg0) {
     s32 fn_800B4718(void *);
     T_fn_8006583C_node *node;
     s32 n;
@@ -480,8 +482,8 @@ void *fn_8006583C(Obj803E72A8 *arg0) {
 }
 
 s64 fn_8006588C(Obj803E72A8 *arg0) {
-    void *fn_8006583C(Obj803E72A8 *);
-    return M2C_FIELD(fn_8006583C(arg0), s64 *, 0x44);
+    T_fn_8006583C_node *fn_8006583C(Obj803E72A8 *);
+    return fn_8006583C(arg0)->f44;
 }
 
 s32 fn_800658B8(const Obj803E72A8 *arg0, s32 arg1) {

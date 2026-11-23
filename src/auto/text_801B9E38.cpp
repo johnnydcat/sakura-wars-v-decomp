@@ -195,7 +195,8 @@ s32 fn_8019F8C0(void *);
 
 void *fn_801B4334(void *, s32);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
+
+
 
 struct ObjBase {
     u8 pad[0x10];
@@ -259,7 +260,7 @@ void *fn_801B9E38(Obj80406BD0 *arg0,S_Actor_SetPosFrom_801B9E38 *arg1) {
     }
     fn_8019A248((s32) arg0 + 0x34, src);
     arg0->f10 = lbl_80406BD0;
-    arg0->f34 = lbl_80406BD0 + 14;
+    arg0->f34 = &lbl_80406BD0[14];
     arg0->f0 = 0x434D5553;
     arg0->f48 = arg1;
     arg0->f50 = 0;
@@ -385,7 +386,8 @@ void fn_801BA068(Obj80406BD0 *arg0) {
             } else {
                 a = arg0->f48;
                 if (a->f94 == 1) {
-                    if (((Obj80406E20V *)a)->m801A86D4(0, 1, 1) || ((Obj80406E20V *)arg0->f48)->m801A8AB8(0, 1, 1)) mode = 3;
+                    Obj80406E20V *vObj80406E20V = (Obj80406E20V *)a;
+                    if (vObj80406E20V->m801A86D4(0, 1, 1) || ((Obj80406E20V *)arg0->f48)->m801A8AB8(0, 1, 1)) mode = 3;
                     else mode = 1;
                 } else {
                     zero = fn_801CC084(a->f94) == 0;
@@ -398,7 +400,8 @@ void fn_801BA068(Obj80406BD0 *arg0) {
                 }
             }
         }
-        ((Sub14Vt *)(obj->f14))->v03(mode, 1);
+        Sub14Vt *vSub14Vt = (Sub14Vt *)(obj->f14);
+        vSub14Vt->v03(mode, 1);
         if (arg0->f4C == 1 && slot >= 0) {
             s32 st;
             s32 address=arg0->f48->f238;
@@ -406,10 +409,12 @@ void fn_801BA068(Obj80406BD0 *arg0) {
             p=(Obj80407188 *)(address+0x554);
             st = fn_8019F8C0(&arg0->f34);
             if (p && st != 0x15 && st != 0x16) {
-                fn_801A2CF0(lbl_8056FF88 ? lbl_8056FF88->fA8 : 0, p->f0, 0, ((T801BA068_p *)p)->f4);
+                T801BA068_p *vT801BA068_p = (T801BA068_p *)p;
+                fn_801A2CF0(lbl_8056FF88 ? lbl_8056FF88->fA8 : 0, p->f0, 0, vT801BA068_p->f4);
             }
         }
-        ((StateObj *)(&arg0->f34))->SetState(0x5C);
+        StateObj *vStateObj = (StateObj *)(&arg0->f34);
+        vStateObj->SetState(0x5C);
         {
             s32 s = arg0->f50;
             arg0->f58 = 10.0f;
@@ -419,14 +424,16 @@ void fn_801BA068(Obj80406BD0 *arg0) {
         if (fn_80188810()) { fn_801BACF8(arg0); break; }
         if (arg0->f58 > 0.0f) break;
         arg0->f58 = 80.0f;
-        ((StateObj *)(&arg0->f34))->SetState(0x5D);
+        StateObj *vStateObj2 = (StateObj *)(&arg0->f34);
+        vStateObj2->SetState(0x5D);
         arg0->f50++;
     case 5:
         if (fn_80188810()) fn_801BACF8(arg0);
         break;
     case 6:
         if (arg0->f58 > 0.0f) break;
-        ((StateObj *)(&arg0->f34))->SetState(0x5F);
+        StateObj *vStateObj3 = (StateObj *)(&arg0->f34);
+        vStateObj3->SetState(0x5F);
         arg0->f4 |= 0x08000000;
         arg0->f50++;
     case 7:
@@ -593,7 +600,7 @@ p=arg0->f48->f228;
 if(p) { delete (DelObj*)p; arg0->f48->f228=0; }
 }
 p=(S_Actor_SetPosFrom_801B9E38 *)arg0->f54;
-if(p) { ((Obj80406E20V*)p)->m800074F8(); arg0->f54=0; }
+if(p) { Obj80406E20V *vObj80406E20V2 = (Obj80406E20V *)p; vObj80406E20V2->m800074F8(); arg0->f54=0; }
 if(arg0->f5C) { fn_8037D0E8(arg0->f5C,0); arg0->f5C=0; }
 }
 
@@ -618,7 +625,8 @@ void fn_801BACF8(Obj80406BD0 *arg0) {
             if (temp_r3 != NULL) {
                 arg0->f58 = 10.0f;
                 fn_8001B480((u8 *) temp_r3 + 0x14, 0xA, 0, 1);
-                ((StateObj *) (&arg0->f34))->SetState(0x5E);
+                StateObj *vStateObj4 = (StateObj *)(&arg0->f34);
+                vStateObj4->SetState(0x5E);
             }
             break;
         }

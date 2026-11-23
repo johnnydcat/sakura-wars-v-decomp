@@ -1,5 +1,6 @@
 /* Functions from 0x801B447C to 0x801B5E54, a part of text_801B3688.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803C34B8 { char s0[39]; char s27[57]; } StrPool_803C34B8;
 #include "cls/S801B447C.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
@@ -332,7 +333,7 @@ s32 fn_801B4B80(Obj4C0C *arg0, s32 arg1) {
     M2C_UNK fn_803AD26C(void *);
     M2C_UNK fn_803AD27C(void *, s32);
     s32 fn_803AD31C(void *, s32);
-    extern char lbl_803C34B8[];
+    extern StrPool_803C34B8 lbl_803C34B8;
     u8 sp8[0x10];
 
     fn_803AD26C(sp8);
@@ -340,7 +341,7 @@ s32 fn_801B4B80(Obj4C0C *arg0, s32 arg1) {
     if (fn_803AD31C(sp8, arg1) != 0 && fn_801B4C0C(arg0, sp8) != 0) {
         return 1;
     }
-    fn_8000ED4C(lbl_803C34B8);
+    fn_8000ED4C(lbl_803C34B8.s0);
     return 0;
 }
 
@@ -375,7 +376,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
     void fn_801CDA38(void *, f32 *);
     void fn_801CDB44(void *, f32 *);
     void fn_801CDB94(void *, f32 *);
-    extern char lbl_803C34B8[];
+    extern StrPool_803C34B8 lbl_803C34B8;
 
     Seek801B4C0C(object, (s32)arg1);
     Seek801B4C0C(object, (s32)(arg0->f14));
@@ -656,7 +657,7 @@ s32 fn_801B4C0C(Obj4C0C * object, void *arg1) {
         p->f7B0 = 2;
         p = (T_fn_801B4C0C_p *)(&p->f8);
     } while (t0 < 0xA);
-    fn_8000ECA8(lbl_803C34B8 + 0x27, arg0->f1C);
+    fn_8000ECA8(lbl_803C34B8.s27, arg0->f1C);
     return 1;
 }
 
@@ -670,8 +671,6 @@ void *lbl_80406AE0[4] = {
 };  /* 0x80406AE0 size 0x10 */
 
 __declspec(section ".rodata") char lbl_803C3488[41] = "[Error][SLG][Unit] Fail in HelpMeCalc().";
-__declspec(section ".rodata") char lbl_803C34B8[96] = 
-    "[Error}[SLG][UINF] return fail: Create\0"
-    "[SLG][UINF] Load unit information completed. CharId:%d\0\0";
+__declspec(section ".rodata") StrPool_803C34B8 lbl_803C34B8 = { "[Error}[SLG][UINF] return fail: Create", "[SLG][UINF] Load unit information completed. CharId:%d\000\000" };
 
 } /* extern "C" */

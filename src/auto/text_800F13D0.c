@@ -252,7 +252,7 @@ void fn_800F14E4(void *arg0) {
 
     self = arg0;
     count = lbl_8056FFBC->fBB0;
-    list = (void **) (((s32)lbl_8056FFBC) + 0xBB4);
+    list = (void **) ((s32)&lbl_8056FFBC->fBB4);
     obj = GetCamera_800F14E4();
     if (obj == NULL) {
         return;
@@ -307,8 +307,11 @@ u8 *src=owner->f46C; if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8
                 break;
             }
             angle = base + offset;
-            fn_801AF724(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, actor->f90, 0, 1,
+            {
+            T_fn_800F14E4_owner_2 *vT_fn_800F14E4_owner_2 = (T_fn_800F14E4_owner_2 *)self->owner;
+            fn_801AF724(obj, vT_fn_800F14E4_owner_2->f90, actor->f90, 0, 1,
                 angle, distance, lbl_805723E0);
+            }
             eff = fn_801B3700(self->owner, value, self->mode + 0x2774, 0);
             if (eff != NULL) {
                 eff->fFC = angle;

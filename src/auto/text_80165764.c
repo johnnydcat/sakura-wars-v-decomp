@@ -115,7 +115,8 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     f32 f98C;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 typedef struct T_lbl_8056FF88_f90 {
-    u8 p0[0x78];
+    u8 p0[0x5C];
+    struct T_fn_80165DB8_p *f5C[7];
     s32 f78;
     f32 f7C;
     f32 f80;
@@ -181,13 +182,13 @@ struct VChild : DelBase10 {
 
 extern T_lbl_8056FF88 *lbl_8056FF88;
 
-static inline void *Mgr_get(void) {
+static inline T_lbl_8056FF88 *Mgr_get(void) {
     return lbl_8056FF88;
 }
 
 static inline void *Mgr_getSub2(void) {
     if (Mgr_get() != NULL) {
-        return ((T_lbl_8056FF88 *)Mgr_get())->f90;
+        return Mgr_get()->f90;
     }
     return NULL;
 }
@@ -204,15 +205,16 @@ static inline void Ramp_set(S_Ramp_set_80165764 *arg0, f32 end, f32 start, f32 z
 
 #pragma cplusplus off
 
-typedef struct V_fn_80165764_fn_8000FBB0_1 {
+/* T_fn_8000FBB0_ret: the object fn_8000FBB0 returns */
+typedef struct T_fn_8000FBB0_ret {
     u8 p0[0x28];
-    void* f28;
-} V_fn_80165764_fn_8000FBB0_1;
+    union { void *f28; s32 f28_s; };
+} T_fn_8000FBB0_ret;
 void *fn_80165764(Obj80403440 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *);
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
-    void *fn_8000FBB0(s32);
+    T_fn_8000FBB0_ret *fn_8000FBB0(s32);
     M2C_UNK fn_8036ECB0(void *, void *, void *);
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern void *lbl_80403440[];
@@ -238,7 +240,7 @@ void *fn_80165764(Obj80403440 *arg0, s32 arg1, s32 arg2) {
     arg0->f9C = 0.0f;
     arg0->fA0 = 0.0f;
     arg0->fA4 = 0.0f;
-    fn_8036ECB0(((V_fn_80165764_fn_8000FBB0_1 *)(fn_8000FBB0(1)))->f28, &arg0->unkA8, &arg0->unkAC);
+    fn_8036ECB0(fn_8000FBB0(1)->f28, &arg0->unkA8, &arg0->unkAC);
     arg0->fB0 = arg0->unkA8;
     arg0->fB4 = arg0->unkAC;
     fn_8000ECA8(lbl_803C0978.s0);
@@ -270,13 +272,9 @@ void fn_801658C8(Obj80403440 *arg0) {
     arg0->f18 |= 0x80000000;
 }
 
-typedef struct V_fn_80165914_fn_8000FBB0_1 {
-    u8 p0[0x28];
-    s32 f28;
-} V_fn_80165914_fn_8000FBB0_1;
 void fn_80165914(Obj80403440 *arg0){
 s32 fn_8014B3B8(void*);
-void *fn_8000FBB0(s32);
+T_fn_8000FBB0_ret *fn_8000FBB0(s32);
 void fn_8036ECA4(s32,f32,f32);
 
 f32 lo,hi;
@@ -297,7 +295,7 @@ else {f32 b,t,a;b=p->f14;a=p->f10;t=p->f4;v=t*(b-a)+a;}
 arg0->fB4=v;}
 changed=1;
 }i++;p++;}while(i<2);
-if(changed)fn_8036ECA4(((V_fn_80165914_fn_8000FBB0_1 *)(fn_8000FBB0(1)))->f28,arg0->fB0,arg0->fB4);
+if(changed)fn_8036ECA4(fn_8000FBB0(1)->f28_s,arg0->fB0,arg0->fB4);
 }
 
 static inline s32 GetArg80165A94(S_GetArg80165A94_80165764 *args, u32 n) {
@@ -329,12 +327,18 @@ extern "C" s32 fn_80165A94(S80165A94 *arg0,const T_GetArg80165A94_args *arg1c) {
     }
     for (i = 0, p = arg0; i < 5; i++, p = (S80165A94 *)&p->f4) {
         if (((VChild*)p->f48) != NULL) {
-            ((VChild*)p->f48)->destroy();
+            {
+            VChild *vVChild = (VChild *)p->f48;
+            vVChild->destroy();
+            }
             p->f48 = NULL;
         }
     }
     if (((VChild*)arg0->f74) != NULL) {
-        ((VChild*)arg0->f74)->slot3();
+        {
+        VChild *vVChild2 = (VChild *)arg0->f74;
+        vVChild2->slot3();
+        }
         arg0->f74 = NULL;
     }
     obj = fn_8001787C(0x5C);
@@ -423,28 +427,33 @@ extern "C" void fn_80165FF8(Obj80403440 *arg0) {
 
     for (i = 0; i < 5; i++) {
         if (arg0->f48[i] != NULL) {
-            ((VChild *)arg0->f48[i])->destroy();
+            {
+            VChild *vVChild = (VChild *)arg0->f48[i];
+            vVChild->destroy();
+            }
             arg0->f48[i] = NULL;
         }
     }
     for (i = 0; i < 6; i++) {
         if (arg0->f5C[i] != NULL) {
-            ((VChild *)arg0->f5C[i])->destroy();
+            {
+            VChild *vVChild2 = (VChild *)arg0->f5C[i];
+            vVChild2->destroy();
+            }
             arg0->f5C[i] = NULL;
         }
     }
     if (((VChild*)arg0->f74) != NULL) {
-        ((VChild*)arg0->f74)->slot3();
+        {
+        VChild *vVChild3 = (VChild *)arg0->f74;
+        vVChild3->slot3();
+        }
         arg0->f74 = (s32)NULL;
     }
 }
 
 #pragma cplusplus reset
 
-typedef struct V_fn_801660D4_void_const_lbl_8056FF88 {
-    u8 p0[0x90];
-    s32 f90;
-} V_fn_801660D4_void_const_lbl_8056FF88;
 void fn_801660D4(s32 arg0) {
     M2C_UNK fn_80165EDC(s32, s32);
     extern T_lbl_8056FF88 *lbl_8056FF88;
@@ -460,7 +469,7 @@ void fn_801660D4(s32 arg0) {
     }
     if (var_r0 != 0) {
         if (var_r5 != NULL) {
-            var_r3 = ((V_fn_801660D4_void_const_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f90;
+            var_r3 = (s32)(*(T_lbl_8056FF88 * const *)&lbl_8056FF88)->f90;
         } else {
             var_r3 = 0;
         }
@@ -483,7 +492,7 @@ void fn_80166118(s32 arg0) {
     }
     if (var_r0 != 0) {
         if (var_r5 != NULL) {
-            var_r3 = ((V_fn_801660D4_void_const_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f90;
+            var_r3 = (s32)(*(T_lbl_8056FF88 * const *)&lbl_8056FF88)->f90;
         } else {
             var_r3 = 0;
         }
@@ -519,7 +528,7 @@ void fn_8016615C(void) {
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-s32 fn_801661D0(s32 arg0) { T_lbl_8056FF88 *mgr=lbl_8056FF88; void *sub; T_fn_80165DB8_p *obj; u32 flags; sub=mgr?mgr->f90:NULL; if(sub==NULL) return 0; sub=mgr?lbl_8056FF88->f90:NULL; obj=*(void**)((u8*)sub+arg0*4+0x5C); if(obj==NULL) return 0; flags=obj->f4; return (flags & 0x40000000)?0:(flags & 0x20000000); }
+s32 fn_801661D0(s32 arg0) { T_lbl_8056FF88 *mgr=lbl_8056FF88; T_lbl_8056FF88_f90 *sub; T_fn_80165DB8_p *obj; u32 flags; sub=mgr?mgr->f90:NULL; if(sub==NULL) return 0; sub=mgr?lbl_8056FF88->f90:NULL; obj=sub->f5C[arg0]; if(obj==NULL) return 0; flags=obj->f4; return (flags & 0x40000000)?0:(flags & 0x20000000); }
 
 typedef struct V_fn_80166244_b_arg0_4 {
     u8 p0[0x5C];
@@ -532,7 +541,10 @@ T_lbl_8056FF88 *mgr=lbl_8056FF88;
 if(mgr) a=((s32)mgr->f90);else a=0;
 if(!a)return 0;
 if(mgr)b=((s32)lbl_8056FF88->f90);else b=0;
-return ((V_fn_80166244_b_arg0_4 *)(b+arg0*4))->f5C;
+{
+V_fn_80166244_b_arg0_4 *vV_fn_80166244_b_arg0_4 = (V_fn_80166244_b_arg0_4 *)(b+arg0*4);
+return vV_fn_80166244_b_arg0_4->f5C;
+}
 }
 void fn_80166294(void) {
 extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -570,12 +582,16 @@ sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,0.25f);
 }
 }
-typedef struct V_fn_801663DC_fn_801C116C_arg0 {
-    u8 p0[0x100];
+/* T_fn_801C116C_ret: the unit's data block fn_801C116C returns */
+typedef struct T_fn_801C116C_ret {
+    s32 f0;
+    u8 p4[0x9C];
+    f32 fA0[12];
+    u8 pD0[0x30];
     s32 f100;
-} V_fn_801663DC_fn_801C116C_arg0;
+} T_fn_801C116C_ret;
 void fn_801663DC(S801663DC *arg0) {
-s32 *fn_801C116C(void *);
+T_fn_801C116C_ret *fn_801C116C(void *);
 f64 asin(f32,f32);
 s32 fn_80381544(f32);
 f32 fn_80381560(s32);
@@ -590,13 +606,13 @@ s32 state,angle,dir,flag;
 f32 x,y,z;
 if(!Mgr_getSub2()) return;
 data=lbl_8056FFBC->f50;
-state=*fn_801C116C(arg0);
+state=fn_801C116C(arg0)->f0;
 if((u32)(state-1)>1) { if(state==0) {sub=Mgr_getSub2(); y=data->f97C;x=data->f978;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=0.25f;sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)sub->f90,y,sub->fB4,0.0f,0.25f);} return; }
-if(*fn_801C116C(arg0)==1) {
+if(fn_801C116C(arg0)->f0==1) {
 q=conjugateA040((QuatA040*)arg0->f434);
-sub=(T_lbl_8056FF88_f90 *)((u8*)fn_801C116C(arg0)+0xA0);
+sub=(T_lbl_8056FF88_f90 *)fn_801C116C(arg0)->fA0;
 fn_8039E414(mat,sub);
 fn_8039E750(&q,mat,&q);
 y=q.y; x=q.x;
@@ -604,7 +620,7 @@ dir=fn_80381544(10430.378f*(f32)asin(x,y));
 angle=(s32)(0.005493164f*fn_80381560(arg0->fF0));
 if(-dir<0) { if((u32)(angle-90)<=179) flag=1;else flag=0; }
 else if((u32)(angle-90)<=179 || angle<=-90) flag=0;else flag=1;
-} else flag=((V_fn_801663DC_fn_801C116C_arg0 *)(fn_801C116C(arg0)))->f100==0;
+} else flag=fn_801C116C(arg0)->f100==0;
 if(flag) {sub=Mgr_getSub2(); y=data->f98C;x=data->f988;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=1.0f;sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); fn_8000ECA8(lbl_803C0978.s124);}

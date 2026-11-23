@@ -1,5 +1,6 @@
 /* Functions from 0x801143CC to 0x801156CC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803BCF70 { char s0[37]; char s25[35]; } StrPool_803BCF70;
 #include "cls/GameGlobals.h"
 struct Obj803FC658;
 struct Obj803FC658;
@@ -297,9 +298,9 @@ void fn_801147B0(Obj803FC734 *arg0) {
 
     fn_803ABC68(arg0);
     if (!(arg0->f4 & 0x40000000)) {
-        fn_8019F2E8((void *)((s32)lbl_8056FFBC + 0x64), 0xFB6, 0);
+        fn_8019F2E8((void *)((s32)&lbl_8056FFBC->f64_s), 0xFB6, 0);
         fn_80114908(arg0);
-        if (fn_8019F2E8((void *)((s32)lbl_8056FFBC + 0x64), self->f4D4 + 0xFA6, 0) != 0) {
+        if (fn_8019F2E8((void *)((s32)&lbl_8056FFBC->f64_s), self->f4D4 + 0xFA6, 0) != 0) {
             arg0->f48 = 2;
             arg0->f54 &= 0xFFFFDFFF;
             arg0->f54 &= 0xFFF7FFFF;
@@ -472,7 +473,7 @@ void fn_80114BB8(Obj803FC6E0 *arg0) {
  fn_803ABC68(arg0);
  active=fn_801B4334((s32)arg0->f4C,4);
  if(arg0->f74==0 && active!=0) {
- if(fn_8019F2E8((void *)((s32)lbl_8056FFBC + 0x64), 0xfa2, 0)==0)fn_801B4100((s32)arg0->f4C,4,7);
+ if(fn_8019F2E8((void *)((s32)&lbl_8056FFBC->f64_s), 0xfa2, 0)==0)fn_801B4100((s32)arg0->f4C,4,7);
  arg0->f74=1;
  }
  if((lbl_8056FFC8->f5C->f18&0x0ed00000)==0x0ed00000)step=lbl_80572830;
@@ -531,7 +532,7 @@ void *fn_80114F28(Obj803FC6B4 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const void *, ...);
     R_fn_800A6B60 *fn_800A6B60();
     
-    extern const u8 lbl_803BCF70[];
+    extern const StrPool_803BCF70 lbl_803BCF70;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     arg0->f10 = ((u8 *)lbl_803FC6B4);
@@ -541,7 +542,7 @@ void *fn_80114F28(Obj803FC6B4 *arg0, void *arg1, s32 arg2) {
     arg0->f38 = 0;
     arg0->f3C = 0;
     fn_800A6B60()->f18 |= 0x0EF08000;
-    fn_8000ECA8((lbl_803BCF70));
+    fn_8000ECA8(lbl_803BCF70.s0);
     return arg0;
 }
 
@@ -557,7 +558,7 @@ void *fn_80114FB4(Obj803FC6B4 *arg0, s32 arg1) {
     M2C_UNK fn_8039E338(void *, void *, void *);
     M2C_UNK fn_8039EBA4(void *);
     
-    extern const u8 lbl_803BCF70[];
+    extern const StrPool_803BCF70 lbl_803BCF70;
     f32 mtx[3][4];
     Obj803EC3F8 *table;
     u32 index;
@@ -600,7 +601,7 @@ void *fn_80114FB4(Obj803FC6B4 *arg0, s32 arg1) {
         }
         temp_r3 = fn_800A6B60();
         temp_r3->f18 &= 0xF10F7FFF;
-        fn_8000ECA8((lbl_803BCF70) + 0x25);
+        fn_8000ECA8(lbl_803BCF70.s25);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -662,7 +663,8 @@ void fn_80115128(Obj803FC6B4 *arg0) {
   if(p==0) return;
   fn_801B27DC(arg0->f2C,name);
   fn_801B3A84((s32)arg0->f2C,0x2B5C);
-  fn_801B3040(p,((Obj80406E20 *)arg0->f2C)->f90,-1);
+  Obj80406E20 *vObj80406E20 = (Obj80406E20 *)arg0->f2C;
+  fn_801B3040(p,vObj80406E20->f90,-1);
   arg0->f38=0;
   obj1=(Obj80406808 *)arg0->f2C;
   fn_801BFED8(obj1,obj1->f7E);
@@ -671,7 +673,8 @@ void fn_80115128(Obj803FC6B4 *arg0) {
   count=arg0->f38+1;
   arg0->f38=count;
   if(count==0x3A) {
-   ((Obj80406E20V*)arg0->f2C)->m801BE074(0x19,1,-1);
+   Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f2C;
+   vObj80406E20V->m801BE074(0x19,1,-1);
   }
   if(arg0->f38==0x96) {
    fn_801153D8(arg0);
@@ -844,6 +847,6 @@ extern const f32 lbl_80572834 = 180.0f;  /* 0x80572834 */
 
 /* data (moved from auto_data/rodata_803BC810.c) */
 extern const UnkVec4_1045 lbl_803BCF60 = { -0.71f, 0.0f, -0.71f, 0.0f };
-extern const u8 lbl_803BCF70[72] = "[SLG][Think] Start Ukikumo Custom 1.\000[SLG][Think] End Ukikumo Custom 1.";
+extern const StrPool_803BCF70 lbl_803BCF70 = { "[SLG][Think] Start Ukikumo Custom 1.", "[SLG][Think] End Ukikumo Custom 1." };
 
 } /* extern "C" */

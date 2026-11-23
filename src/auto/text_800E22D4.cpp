@@ -1,5 +1,6 @@
 /* Functions from 0x800E22D4 to 0x800E2E9C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803BA988 { char s0[20]; char s14[28]; } StrPool_803BA988;
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 /* S800E26B0_slot: pointer type inferred from use (tinf): fn_800E26B0:slot */
@@ -21,7 +22,7 @@ extern const s32 lbl_803BA7B8[];
 /* ItemDef800E22D4: one of the 72 item definitions (id, type, two flag tests: variable and bit) */
 typedef struct ItemDef800E22D4 { s8 id; s8 type; s8 var1; s8 bit1; s8 var2; s8 bit2; } ItemDef800E22D4;
 extern const ItemDef800E22D4 lbl_803BA7D8[];
-extern const char lbl_803BA988[];
+extern const StrPool_803BA988 lbl_803BA988;
 extern M2C_UNK lbl_803F7040[];
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
@@ -348,7 +349,7 @@ void fn_800E26B0(Obj803F7040 *arg0) {
         obj = fn_8001787C(0x224);
         if (obj != NULL) {
             count = arg0->f514;
-            obj = fn_800E3D24(obj, arg0, lbl_803BA988, (s32)(lbl_803BA988 + 0x14), arg0->f94, count, 0, -1, 0x3B, 0, 0, 0);
+            obj = fn_800E3D24(obj, arg0, lbl_803BA988.s0, (s32)(lbl_803BA988.s14), arg0->f94, count, 0, -1, 0x3B, 0, 0, 0);
         }
         arg0->f53C = (Obj803F79D0 *)obj;
         obj = fn_8001787C(0xB8);
@@ -554,6 +555,6 @@ extern const ItemDef800E22D4 lbl_803BA7D8[72] = {
     {-1, -1, -1, -1, -1, -1},
     {-1, -1, -1, -1, -1, -1},
 };
-extern const char lbl_803BA988[48] = "def+LONGDAY/BROMIDE\0LD_BROMIDE_VIEWER.BF1";
+extern const StrPool_803BA988 lbl_803BA988 = { "def+LONGDAY/BROMIDE", "LD_BROMIDE_VIEWER.BF1\000\000\000\000\000\000" };
 
 } /* extern "C" */

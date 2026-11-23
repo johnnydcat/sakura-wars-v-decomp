@@ -208,15 +208,18 @@ if(!block){fail:return NULL;}
  heap_s->f1C=((u8 *)block);block->f8=NULL;
  heap_s->f24++;heap->f28--;
  }else{
- ((T_fn_8037D63C_block *)alloc)->f4=tag;((T_fn_8037D63C_block *)alloc)->f0=0x80485A49;((T_fn_8037D63C_block *)alloc)->f18_1=(u8 *)heap;
- ((T_fn_8037D63C_block *)alloc)->f20=heap->f30++;
- ((T_fn_8037D63C_block *)alloc)->f28=0;((T_fn_8037D63C_block *)alloc)->f2C=0;
- ((T_fn_8037D63C_block *)alloc)->f1C_1=(u32)(((u8 *)block)+((u32)block->f1C)+0x30)-(u32)(alloc+0x30);
- next=(V_fn_8037D63C_next *)(((u8*)block->f14));((T_fn_8037D63C_block *)alloc)->f14_1=((u8 *)next);if(next)next->f10=alloc;
- ((T_fn_8037D63C_block *)alloc)->f10_1=((u8 *)block);block->f14_1=alloc;
+ {
+ T_fn_8037D63C_block *vT_fn_8037D63C_block = (T_fn_8037D63C_block *)alloc;
+ vT_fn_8037D63C_block->f4=tag;vT_fn_8037D63C_block->f0=0x80485A49;vT_fn_8037D63C_block->f18_1=(u8 *)heap;
+ vT_fn_8037D63C_block->f20=heap->f30++;
+ vT_fn_8037D63C_block->f28=0;vT_fn_8037D63C_block->f2C=0;
+ vT_fn_8037D63C_block->f1C_1=(u32)(((u8 *)block)+((u32)block->f1C)+0x30)-(u32)(alloc+0x30);
+ next=(V_fn_8037D63C_next *)(((u8*)block->f14));vT_fn_8037D63C_block->f14_1=((u8 *)next);if(next)next->f10=alloc;
+ vT_fn_8037D63C_block->f10_1=((u8 *)block);block->f14_1=alloc;
  block->f1C_1=alloc-(((u8 *)block)+0x30);
- next=(V_fn_8037D63C_next *)(((u8*)heap->f1C));((T_fn_8037D63C_block *)alloc)->fC_1=((u8 *)next);if(next)next->f8=alloc;
- heap_s->f1C=alloc;((T_fn_8037D63C_block *)alloc)->f8=NULL;
+ next=(V_fn_8037D63C_next *)(((u8*)heap->f1C));vT_fn_8037D63C_block->fC_1=((u8 *)next);if(next)next->f8=alloc;
+ heap_s->f1C=alloc;vT_fn_8037D63C_block->f8=NULL;
+ }
  freeLink=(u8**)&heap->f18;block->f8=NULL;
  while((freeNext=(T_fn_8037D63C_block *)(*freeLink))!=NULL){if(((u32)freeNext->f1C)>=((u32)block->f1C))break;block->f8_1=((u8 *)freeNext);freeLink=(u8**)(*freeLink+12);}
  block->fC_1=((u8 *)freeNext);if(freeNext)(freeNext)->f8_1=((u8 *)block);*freeLink=((u8 *)block);

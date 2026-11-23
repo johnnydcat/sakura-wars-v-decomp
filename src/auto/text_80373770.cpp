@@ -950,10 +950,11 @@ void *fn_80374CF4(Obj80439390 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = lbl_80439390;
         for (i = 0, offset = 0; i < 2; i++, offset += 4) {
-            if (((Obj80439390 *)((u32)arg0 + offset))->f48 != 0) {
+            Obj80439390 *vObj80439390 = (Obj80439390 *)((u32)arg0 + offset);
+            if (vObj80439390->f48 != 0) {
                 fn_80373B0C(arg0->f3C,
-                            ((Obj80439390 *)((u32)arg0 + offset))->f48
-                                - ((Obj80439390 *)((u32)arg0 + offset))->f58);
+                            vObj80439390->f48
+                                - vObj80439390->f58);
             }
         }
         child = obj->f64;

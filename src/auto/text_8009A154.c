@@ -1,5 +1,6 @@
 /* Functions from 0x8009A154 to 0x8009A680, a part of text_80098F00.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803B8A28 { char s0[39]; char s27[33]; } StrPool_803B8A28;
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -307,7 +308,7 @@ M2C_UNK fn_8009A2A0(Obj803EB2A8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     u32 fn_8009A634(Obj803EB2A8 *);
     M2C_UNK fn_803ACC50(void *);
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
-    extern const u8 lbl_803B8A28[];
+    extern const StrPool_803B8A28 lbl_803B8A28;
     A2A0Node *temp;
     T_StrRef_release_obj *obj;
     void *str;
@@ -317,7 +318,7 @@ M2C_UNK fn_8009A2A0(Obj803EB2A8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     if (arg2 == 0) {
         arg2 = (s32) fn_8009A634(arg0);
     } else if ((u32) (arg2 - 1) > 0x7FFFFFFEU) {
-        fn_8000ED4C((const char *) lbl_803B8A28, arg2);
+        fn_8000ED4C((const char *) lbl_803B8A28.s0, arg2);
         return 0;
     }
     temp = (A2A0Node *) fn_8000D760(0x10);
@@ -398,7 +399,7 @@ void fn_8009A498(Obj803EB2A8 *arg0, u32 arg1) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void fn_8000D810();
     M2C_UNK fn_8000ED4C(const char *, ...);
-    extern const u8 lbl_803B8A28[];
+    extern const StrPool_803B8A28 lbl_803B8A28;
     Entry *prev = NULL;
     Entry *p = arg0->f34;
     T_StrRef_release_obj *obj;
@@ -429,7 +430,7 @@ void fn_8009A498(Obj803EB2A8 *arg0, u32 arg1) {
         prev = p;
         p = p->next;
     }
-    fn_8000ED4C((const char *)lbl_803B8A28 + 0x27);
+    fn_8000ED4C((const char *)lbl_803B8A28.s27);
 }
 
 #pragma cplusplus off
@@ -483,7 +484,10 @@ s32 fn_8009A5AC(void) {
         return 0;
     }
     x = temp_r3->f8;
-    return ((V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *)((u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))))->f4;
+    {
+    V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *vV_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 = (V_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000 *)((u8 *) temp_r3 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    return vV_fn_8009A5AC_temp_r3_x_24_x_8_0xFF00_x_24_x_8_0xFF0000->f4;
+    }
 }
 
 #pragma cplusplus off
@@ -559,7 +563,7 @@ s32 fn_8000ED4C(const char *,...);
 
 /* .rodata 803B8960-803B8A98 */
 extern const char lbl_803B8960[0xC8];
-const u8 lbl_803B8A28[0x48] = "script:user binary Id %d. out of range\0script:binary id not found";
+const StrPool_803B8A28 lbl_803B8A28 = { "script:user binary Id %d. out of range", "script:binary id not found\000\000\000\000\000\000" };
 extern const char lbl_803B8A70[0x22];
 
 /* .data 803EB2A8-803EB318 (moved from auto_data/data_803EB2A8.c) */

@@ -123,12 +123,15 @@ void fn_80140850(void *arg0, s32 arg1) {
     case 12:
         if (state->unk94 == 0x4E3F) {
             count = lbl_8056FFBC->fBB0;
-            list = (void **) ((s32)lbl_8056FFBC + 0xBB4);
+            list = (void **) ((s32)&lbl_8056FFBC->fBB4);
             for (i = 0; i < count; i++) {
-                if (((V_fn_80140850_list *)*list)->f90 == state->unk90) {
+                {
+                V_fn_80140850_list *vV_fn_80140850_list = (V_fn_80140850_list *)*list;
+                if (vV_fn_80140850_list->f90 == state->unk90) {
                     state->unkB0 &= ~4;
                     state->flags |= 1;
                     break;
+                }
                 }
                 list++;
             }

@@ -271,7 +271,8 @@ void fn_80148040(SlgArmsAreaCorDiagram *arg0) {
 
     if (lbl_8056FFBC->f64.f4 != 0) {
         arg0->f48 = 2;
-        arg0->f194 = ((SlgUnit *)lbl_8056FFBC->f64.f4)->f90;
+        SlgUnit *vSlgUnit = (SlgUnit *)lbl_8056FFBC->f64.f4;
+        arg0->f194 = vSlgUnit->f90;
         fn_80148220(arg0);
     }
 }

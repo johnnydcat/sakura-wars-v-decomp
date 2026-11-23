@@ -1,5 +1,6 @@
 /* Functions from 0x80238448 to 0x80238790, a part of text_802379C8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803CC630 { char s0[38]; char s26[43]; char s51[45]; char s7E[42]; } StrPool_803CC630;
 #include "cri/sj.h"
 #include "cri/adx.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -55,7 +56,7 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8023A8B8(void *, s32);
     void fn_8023ACC8(s32 *);
     void fn_8023ACBC(void *, s32, s32);
-    extern const u8 lbl_803CC630[];
+    extern const StrPool_803CC630 lbl_803CC630;
     extern void (*lbl_80453668[])(void *);
     extern void (*lbl_80453A9C[])(s32);
     extern void (*lbl_80453A98[])(void *);
@@ -70,11 +71,11 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
 
     ctx = (void *) arg0;
     if (arg0 == 0 || arg1 == 0) {
-        ADXERR_CallErrFunc1((s32) lbl_803CC630);
+        ADXERR_CallErrFunc1((s32) lbl_803CC630.s0);
         return;
     }
     if (arg2 < 0x2000) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CC630 + 0x26));
+        ADXERR_CallErrFunc1((s32) (lbl_803CC630.s26));
         return;
     }
     ADXT_Stop();
@@ -87,7 +88,7 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     temp_r30 = temp_r29->adxb;
     result = fn_8023A62C((s32)ctx->sjf, 1, arg0 + 0x18, arg1, arg2);
     if (result == 0) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CC630 + 0x51));
+        ADXERR_CallErrFunc1((s32) (lbl_803CC630.s51));
         return;
     }
     fn_80248F80();
@@ -112,12 +113,12 @@ void fn_802385D8(ADXT_OBJ *arg0) {
     void fn_8023A5EC(void);
     void fn_8023A838(void *);
     void fn_8023A944(void *);
-    extern const u8 lbl_803CC630[];
+    extern const StrPool_803CC630 lbl_803CC630;
     ADXB_OBJ *obj;
     void *sub;
 
     if (arg0 == NULL) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CC630 + 0x7E));
+        ADXERR_CallErrFunc1((s32) (lbl_803CC630.s7E));
         return;
     }
     ADXT_Stop(arg0);
@@ -229,7 +230,7 @@ void fn_80248F84(void);
 
 /* .rodata of this file (0x803CC628-0x803CC6D8), in ROM order; after the code so that the functions see only their extern declarations */
 
-const u8 lbl_803CC630[0xA8] = "E2005092203 : NULL pointer is passed.\0E2005092204 : Work area size is too short.\0E2005092202 : AHXSJD_Create function failed.\0E2005092205 : NULL pointer is passed.\0\0\0\0";
+const StrPool_803CC630 lbl_803CC630 = { "E2005092203 : NULL pointer is passed.", "E2005092204 : Work area size is too short.", "E2005092202 : AHXSJD_Create function failed.", "E2005092205 : NULL pointer is passed.\000\000\000\000" };
 
 u32 lbl_8040C410[2080] = {
     0x3F3504F4, 0xBF3504F4, 0xBF3504F4, 0x3F3504F4, 0x3F3504F4, 0xBF3504F4, 0xBF3504F4, 0x3F3504F4,

@@ -7,11 +7,8 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_803B09DC_0 { u8 p0[0x20]; s32 f20; s32 f24; } Vfn_803B09DC_0;
-typedef struct Vfn_803B0354_0 { u8 p0[0x10]; u32 f10; } Vfn_803B0354_0;
-typedef struct Vfn_803B0354_1 { u8 p0[0x20]; s32 f20; } Vfn_803B0354_1;
-typedef struct Vfn_803B02B4_0 { u8 p0[0xC]; s32 fC; u8 p10[0x10]; s32 f20; } Vfn_803B02B4_0;
-typedef struct Vfn_803B028C_0 { u8 p0[0x8]; s32 f8; } Vfn_803B028C_0;
+/* T_fn_803B27B0_ret: the sound channel record fn_803B27B0 returns for a handle */
+typedef struct T_fn_803B27B0_ret { u8 p0[0x8]; s32 f8; s32 fC; u32 f10; u8 p14[0xC]; s32 f20; s32 f24; } T_fn_803B27B0_ret;
 /* S803B00DC: first parameter of fn_803B00DC */
 #define S803B00DC_MEMBERS \
     u8 p0[0x18]; \
@@ -141,16 +138,16 @@ void *fn_803B01F0(VInit *arg0, s32 arg1) {
 }
 
 s32 fn_803B028C(const s32 *arg0) {
-    s32 fn_803B27B0(s32);
-    return ((Vfn_803B028C_0 *)(fn_803B27B0(*arg0)))->f8;
+    T_fn_803B27B0_ret *fn_803B27B0(s32);
+    return fn_803B27B0(*arg0)->f8;
 }
 
 s32 fn_803B02B4(s32 *arg0) {
-    s32 fn_803B27B0(s32);
-    if (((Vfn_803B02B4_0 *)(fn_803B27B0(*arg0)))->f20 == 0x21) {
-        return ((Vfn_803B02B4_0 *)(fn_803B27B0(*arg0)))->fC / 2;
+    T_fn_803B27B0_ret *fn_803B27B0(s32);
+    if (fn_803B27B0(*arg0)->f20 == 0x21) {
+        return fn_803B27B0(*arg0)->fC / 2;
     }
-    return ((Vfn_803B02B4_0 *)(fn_803B27B0(*arg0)))->fC;
+    return fn_803B27B0(*arg0)->fC;
 }
 
 void fn_803B0318(S803B0318 *arg0, f32 farg0) {
@@ -204,7 +201,7 @@ void fn_803B0354(Obj80439FD0 *arg0) {
     M2C_UNK fn_8039E338(s32, s32, f32 *);
     s32 fn_803B028C(const s32 *);
     s32 fn_803B02B4(s32 *);
-    s32 fn_803B27B0(s32);
+    T_fn_803B27B0_ret *fn_803B27B0(s32);
     struct {
         f32 x, y, z, u, v;
         u32 color;
@@ -224,7 +221,7 @@ void fn_803B0354(Obj80439FD0 *arg0) {
     S80362BB0 *saved;
     S80362BB0 *cur;
     s32 flag;
-    struct {void *value;} obj;
+    struct {S80362BB0_f120 *value;} obj;
     f32 vx, vy, vz;
     f32 *q;
     s32 value;
@@ -317,7 +314,7 @@ void fn_803B0354(Obj80439FD0 *arg0) {
         fn_8035E06C(cur->f120, -1, 0x800);
         fn_80362BB0(cur);
         obj.value = cur->f120;
-        ((Vfn_803B0354_0 *)(obj.value))->f10 &= ~0x40;
+        obj.value->f10 &= ~0x40;
         value = arg0->f44;
         fn_80362BB0(cur);
         cur->f120->f4C = value;
@@ -327,10 +324,10 @@ void fn_803B0354(Obj80439FD0 *arg0) {
         value = arg0->f3C;
         fn_80362BB0(cur);
         obj.value = cur->f120;
-        ((S80362BB0_f120 *)obj.value)->f4D = (value & 7) | (((S80362BB0_f120 *)obj.value)->f4D & 0xF8);
+        obj.value->f4D = (value & 7) | (obj.value->f4D & 0xF8);
         fn_80362BB0(cur);
         obj.value = cur->f120;
-        ((S80362BB0_f120 *)obj.value)->f4D = (((S80362BB0_f120 *)obj.value)->f4D & 0xC7) | 0x18;
+        obj.value->f4D = (obj.value->f4D & 0xC7) | 0x18;
         fn_80362950(cur);
         fn_8039E28C(fn_80362980(lbl_805709A0));
         vz = arg0->f20;
@@ -346,7 +343,7 @@ void fn_803B0354(Obj80439FD0 *arg0) {
         vec.value[2] = vz;
         fn_8039E338(value, value, vec.value);
         flag = 0;
-        if (((Vfn_803B0354_1 *)(fn_803B27B0(*(s32 *)arg0)))->f20 == 0x11) {
+        if (fn_803B27B0(*(s32 *)arg0)->f20 == 0x11) {
             if ((((u32)arg0->f28) >> 24) != 0xFF || (((u32)arg0->f2C) >> 24) != 0xFF ||
                 (((u32)arg0->f30) >> 24) != 0xFF || (((u32)arg0->f34) >> 24) != 0xFF) {
                 flag = 1;
@@ -370,7 +367,7 @@ void fn_803B0354(Obj80439FD0 *arg0) {
 s32 fn_803B09DC(Obj80439FD0 *arg0) {
     void *fn_8000D760(s32);
     void *fn_80370B34(void *,s32,u32,u32,s32,s32,s32);
-    s32 fn_803B27B0(s32);
+    T_fn_803B27B0_ret *fn_803B27B0(s32);
     
     s32 width;
     u32 height;
@@ -378,9 +375,9 @@ s32 fn_803B09DC(Obj80439FD0 *arg0) {
     u32 size;
     width=fn_803B028C((const long *)arg0);
     height=fn_803B02B4((long *)arg0);
-    if(((Vfn_803B09DC_0 *)(fn_803B27B0(((s32)arg0->f0))))->f20==0x21)
+    if(fn_803B27B0(((s32)arg0->f0))->f20==0x21)
         fn_803B27B0(((s32)arg0->f0));
-    switch(((Vfn_803B09DC_0 *)(fn_803B27B0(((s32)arg0->f0))))->f24) {
+    switch(fn_803B27B0(((s32)arg0->f0))->f24) {
     case 2:
     case 0:
         obj=fn_8000D760(0x40);
@@ -420,7 +417,7 @@ void Obj803B0058::key() {}
 void fn_803B256C(void *arg0);
 
 void fn_803B26D4(FlagObj *arg0);
-s32 fn_803B27B0(s32 arg0);
+T_fn_803B27B0_ret *fn_803B27B0(s32 arg0);
 
 #pragma force_active on
 extern void fn_803B0B70();

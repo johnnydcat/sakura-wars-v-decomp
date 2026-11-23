@@ -1,5 +1,6 @@
 /* Functions from 0x801CD6E4 to 0x801CDA38, a part of text_801C8D28.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803C4C58 { char s0[49]; char s31[111]; } StrPool_803C4C58;
 
 typedef void Ret801C8D28;
 
@@ -383,7 +384,7 @@ s32 fn_801CD8C4(void *arg0, s32 arg1, const char *arg2) {
     void *fn_803AD450(void *);
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803AD7F8(void *);
-    extern const char lbl_803C4C58[];
+    extern const StrPool_803C4C58 lbl_803C4C58;
     union Time it;
     union Time first;
     union Time next;
@@ -406,7 +407,7 @@ s32 fn_801CD8C4(void *arg0, s32 arg1, const char *arg2) {
         it.w[1] = next.w[1];
     }
     if (fn_803AD36C(&it) == 0xC0) {
-        fn_8000ED4C((char *) lbl_803C4C58, arg2);
+        fn_8000ED4C((char *) lbl_803C4C58.s0, arg2);
         count = -1;
     }
     return count;
@@ -438,20 +439,13 @@ void fn_801CD9E8(void *arg0, f32 *arg1);
 void fn_801CD9E8(void *arg0, f32 *arg1) {
     M2C_UNK fn_801CD7AC();
     M2C_UNK sscanf(s32, const char *, ...);
-    extern const char lbl_803C4C58[];
+    extern const StrPool_803C4C58 lbl_803C4C58;
 
-    sscanf(fn_801CD7AC(arg0), lbl_803C4C58 + 0x31, arg1, arg1 + 1, arg1 + 2, arg1 + 3);
+    sscanf(fn_801CD7AC(arg0), lbl_803C4C58.s31, arg1, arg1 + 1, arg1 + 2, arg1 + 3);
 }
 
 void fn_801CDF8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
 M2C_UNK fn_803AD26C(void *);
 
-const char lbl_803C4C58[160] = 
-    "[Error}[SLG][GameInfo] Not found same symbol: %s\0"
-    "(%f,%f,%f,%f)\0"
-    "(0x%x,0x%x,0x%x,0x%x)\0"
-    "(%f,%f,%f)\0"
-    "((%f,%f,%f),%f)\0"
-    "((%f,%f,%f), (%f,%f,%f),%f)\0"
-    "((%f,%f,%f), %f)\0\0\0";
+const StrPool_803C4C58 lbl_803C4C58 = { "[Error}[SLG][GameInfo] Not found same symbol: %s", "(%f,%f,%f,%f)\000(0x%x,0x%x,0x%x,0x%x)\000(%f,%f,%f)\000((%f,%f,%f),%f)\000((%f,%f,%f), (%f,%f,%f),%f)\000((%f,%f,%f), %f)\000\000\000" };

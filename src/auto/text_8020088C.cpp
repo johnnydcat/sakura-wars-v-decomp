@@ -1,5 +1,6 @@
 /* Functions from 0x8020088C to 0x80200D74 (a part of text_802007B8.c cut where an original source file begins, and its static initialiser fn_80200CD4, was text_80200CD4.c). */
 #include "common.h"
+typedef struct StrPool_803C9090 { char s0[15]; char sF[13]; char s1C[20]; } StrPool_803C9090;
 #include "cls/Obj803EAB08.h"
 #include "cls/Obj803EC450.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -93,7 +94,7 @@ void fn_80200A78(Obj8040A188 *arg0) {
     s32 fn_801D5200(void *, f32 *);
     void fn_800B8B6C(void *, f32);
     M2C_UNK fn_8009429C(void *, s32 *);
-    extern char lbl_803C9090[];
+    extern StrPool_803C9090 lbl_803C9090;
     f32 sp10;
     s32 spC;
     s32 sp8;
@@ -105,14 +106,14 @@ void fn_80200A78(Obj8040A188 *arg0) {
     case -1:
     reset:
         arg0->f58 = -1;
-        fn_800179FC(arg0, lbl_803C9090);
+        fn_800179FC(arg0, lbl_803C9090.s0);
         spC = -1;
         fn_8009429C(arg0, &spC);
         break;
     case 0:
         p = fn_8001787C(0x5C);
         if (p != NULL) {
-            p = fn_800B8218(p, arg0, lbl_803C9090 + 0xF, lbl_803C9090 + 0x1C, 1);
+            p = fn_800B8218(p, arg0, lbl_803C9090.sF, lbl_803C9090.s1C, 1);
         }
         arg0->f94 = (Obj803DFE00 *)p;
         arg0->f58 += 1;
@@ -223,9 +224,6 @@ void fn_80200CD4(void) {
 __declspec(section ".ctors") static void (*const lbl_803B3184)(void) = fn_80200CD4;
 #pragma force_active reset
 
-__declspec(section ".rodata") char lbl_803C9090[48] = 
-    "File load fail\0"
-    "def+ADV/FURO\0"
-    "ADV_FURO_SUBARU.BFX";
+__declspec(section ".rodata") StrPool_803C9090 lbl_803C9090 = { "File load fail", "def+ADV/FURO", "ADV_FURO_SUBARU.BFX" };
 
 } /* extern "C" */

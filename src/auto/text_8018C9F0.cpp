@@ -205,7 +205,8 @@ p->fA0+=value;
 fn_801CBE8C(arg0->f4C);
 value=arg0->f4C->f3B8;
 if(!lbl_8056FF6C) lbl_8056FF68->f3C=value;
-((Obj80406E20V *)arg0->f4C)->m8019A3D0(12);
+Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
+vObj80406E20V->m8019A3D0(12);
 if(arg0->f78) {
 fn_801A5B18(arg0->f4C,0x1C,0,0,1,0.0f);
 return arg0;
@@ -338,6 +339,7 @@ void fn_8018CEA4(Obj804054A0 *arg0) {
     if (arg0->f48 & 3) {
         return;
     }
+    VtStageUnit *vVtStageUnit2 = (VtStageUnit *)arg0;
     if (arg0->f4 & 0x20000000) {
         if (lbl_8056FF40 == 0 || fn_80188764() == 0) {
             active = 0;
@@ -350,7 +352,7 @@ void fn_8018CEA4(Obj804054A0 *arg0) {
             }
             for (i = 0; i < arg0->f70; i++) {
                 arg0->f60++;
-                ((VtStageUnit *)arg0)->v14();
+                vVtStageUnit2->v14();
             }
             fn_801BFED8(arg0->f4C, (s16)((s16)arg0->f70 * arg0->f4C->f7E));
             arg0->f70 = 0;
@@ -424,9 +426,10 @@ void fn_8018CEA4(Obj804054A0 *arg0) {
         arg0->f60++;
     }
     fn_801C128C(arg0->f4C);
-    ((VtStageUnit *)arg0)->v13();
+    vVtStageUnit2->v13();
     arg0->f64 = 0.0f;
-    arg0->f68 = (((T_fn_8018CEA4_f6C *)arg0->f6C)->f8[arg0->f60]);
+    T_fn_8018CEA4_f6C *vT_fn_8018CEA4_f6C = (T_fn_8018CEA4_f6C *)arg0->f6C;
+    arg0->f68 = (vT_fn_8018CEA4_f6C->f8[arg0->f60]);
     unit = arg0->f4C;
     if (unit->fAC & 4) {
         key = unit->f94 + 50000;
@@ -445,12 +448,13 @@ void fn_8018CEA4(Obj804054A0 *arg0) {
         base = 0x3D;
     }
     fn_801B1148((s32)arg0->f4C, base + arg0->f60, 1, -1);
-    n = ((T_fn_8018CEA4_f60 *)((u8 *)arg0->f6C + arg0->f60))->f1C;
+    T_fn_8018CEA4_f60 *vT_fn_8018CEA4_f60 = (T_fn_8018CEA4_f60 *)((u8 *)arg0->f6C + arg0->f60);
+    n = vT_fn_8018CEA4_f60->f1C;
     if (n > 1) {
         fn_801B42C4(arg0->f4C, -1, -1, 700, fn_8039E1C8(n));
     }
     fn_801BFED8(arg0->f4C, arg0->f4C->f7E);
-    ((VtStageUnit *)arg0)->v14();
+    vVtStageUnit2->v14();
     cond = fn_801CC084(arg0->f4C->f94) == 0;
     if (cond) {
         cond = fn_801C113C(arg0->f4C) == 1;
@@ -465,7 +469,8 @@ void fn_8018CEA4(Obj804054A0 *arg0) {
     if (!(arg0->f48 & 0x11)) {
         ((VtStageUnit *)arg0->f4C)->v2C(arg0->f60 + 10, 1, -1);
     }
-    ((VtStageUnit *)arg0->f4C)->v12(arg0->f60 + 0x2C);
+    VtStageUnit *vVtStageUnit = (VtStageUnit *)arg0->f4C;
+    vVtStageUnit->v12(arg0->f60 + 0x2C);
     arg0->f4 |= 0x20000000;
 }
 

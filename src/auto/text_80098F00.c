@@ -1,5 +1,6 @@
 /* Functions from 0x80098F00 to 0x8009A154, a part of text_80098F00.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803B8960 { char s0[1]; char s1[15]; char s10[20]; char s24[9]; char s2D[9]; char s36[9]; char s3F[18]; char s51[20]; char s65[27]; char s80[14]; char s8E[15]; char s9D[43]; } StrPool_803B8960;
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -266,14 +267,14 @@ void fn_8009906C(s32 *arg0, s32 arg1) {
 s32 fn_80099074(s32 *arg0, s32 arg1) {
     s32 fn_800A6B60(void);
     u8 *fn_800A414C(s32, s32);
-    extern const char lbl_803B8960[];
+    extern const StrPool_803B8960 lbl_803B8960;
     T_fn_80099074_p *p;
     u8 *base;
     s32 count;
 
     p = (T_fn_80099074_p *)fn_800A414C(fn_800A6B60(), *arg0);
     if (p == NULL) {
-        return (s32) lbl_803B8960;
+        return (s32) lbl_803B8960.s0;
     }
     base = (u8 *)p + p->f8;
     count = p->fC;
@@ -351,7 +352,7 @@ M2C_UNK fn_8000ECA8(const char *,...);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 M2C_UNK fn_8037EEDC(s32,s32,s32);
 M2C_UNK fn_8037EDD0(s32,void *,u32);
-extern const char lbl_803B8960[];
+extern const StrPool_803B8960 lbl_803B8960;
 Str80098F00 *ref;
 s32 bits,bytes;
 u32 id;
@@ -365,21 +366,21 @@ id=fn_80099B90(arg1);
 len=ref ? ref->f4 : 0;
 if(len<=0) {{Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return 0;}
 if(fn_80099BD4(((void * *)arg0),arg1)) {{Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return 0;}
-if(!info) {fn_8000ED4C(lbl_803B8960+1); {Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return 0;}
+if(!info) {fn_8000ED4C(lbl_803B8960.s1); {Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return 0;}
 bits=info->f18;
 bytes=(((bits+7)/8)+0x27)&~3;
 dest=(void *)fn_80099D4C(((void * *)arg0));
 total=(bytes+((u8*)dest-(u8*)*((void * *)arg0))+0x33)&~15;
 if(total>arg0->f4) {
-fn_8000ED4C(lbl_803B8960+0x10);
-fn_8000ED4C(lbl_803B8960+0x24,total);
-fn_8000ED4C(lbl_803B8960+0x2D,arg0->f4);
-fn_8000ED4C(lbl_803B8960+0x36,bytes+0x24);
+fn_8000ED4C(lbl_803B8960.s10);
+fn_8000ED4C(lbl_803B8960.s24,total);
+fn_8000ED4C(lbl_803B8960.s2D,arg0->f4);
+fn_8000ED4C(lbl_803B8960.s36,bytes+0x24);
 {Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return 0;
 }
-fn_8000ECA8(lbl_803B8960+0x3F);
-fn_8000ECA8(lbl_803B8960+0x24,total);
-fn_8000ECA8(lbl_803B8960+0x2D,arg0->f4);
+fn_8000ECA8(lbl_803B8960.s3F);
+fn_8000ECA8(lbl_803B8960.s24,total);
+fn_8000ECA8(lbl_803B8960.s2D,arg0->f4);
 fn_8037EEDC((s32)dest,0,bytes);
 len=ref ? ref->f4 : 0;
 str=ref ? ref->fC : (void*)lbl_8056FC10;
@@ -397,7 +398,7 @@ void fn_800994A0(void **arg0,s32 arg1,s32 arg2,s32 arg3) {
  void *fn_80099BD4(void**,s32);
  s32 fn_80099A24(s32,s32*,s32*);
  M2C_UNK fn_8000ED4C(const char*,...);
- extern const char lbl_803B8960[];
+ extern const StrPool_803B8960 lbl_803B8960;
  Str80098F00 *ref;
  s32 byte;
  s32 bit;
@@ -405,8 +406,8 @@ void fn_800994A0(void **arg0,s32 arg1,s32 arg2,s32 arg3) {
  fn_80099AA4((void **)&ref,arg1);
  if((ref?ref->f4:0)<=0) {{Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return;}
  entry=fn_80099BD4(arg0,arg1);
- if(!entry) {fn_8000ED4C(lbl_803B8960+0x51); {Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return;}
- if(arg2<0 || arg2>=entry->f1C) {fn_8000ED4C(lbl_803B8960+0x65); {Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return;}
+ if(!entry) {fn_8000ED4C(lbl_803B8960.s51); {Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return;}
+ if(arg2<0 || arg2>=entry->f1C) {fn_8000ED4C(lbl_803B8960.s65); {Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return;}
  if(!fn_80099A24(arg2,&byte,&bit)) {{Str80098F00 *p=ref; if(p && --p->f8==0) fn_8037D0E8(p,0);} return;}
  if(arg3) entry->f24[byte]=(1<<bit)|entry->f24[byte];
  else entry->f24[byte]&=~(1<<bit);
@@ -416,13 +417,13 @@ void fn_800994A0(void **arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 fn_80099690(void **arg0,s32 arg1,s32 arg2) {
 void fn_80099AA4(void **,s32); void *fn_80099BD4(void**,s32); s32 fn_80099A24(s32,s32*,s32*); M2C_UNK fn_8000ED4C(const char*,...);
 
-extern const char lbl_803B8960[];
+extern const StrPool_803B8960 lbl_803B8960;
 Str80098F00 *sp10; s32 spC; s32 sp8; T_fn_8009920C_dest *obj; Str80098F00 *ref; s32 result;
 fn_80099AA4((void **)&sp10,arg1);
 if ((sp10 ? sp10->f4:0)<=0) {ref=sp10; if (ref != NULL && --ref->f8==0) fn_8037D0E8(ref,0); return 0;}
 obj=fn_80099BD4(arg0,arg1);
-if(!obj) {fn_8000ED4C(lbl_803B8960+0x51); ref=sp10; if (ref != NULL && --ref->f8==0) fn_8037D0E8(ref,0); return 0;}
-if(arg2<0 || arg2>=obj->f1C) {fn_8000ED4C(lbl_803B8960+0x65); ref=sp10; if (ref != NULL && --ref->f8==0) fn_8037D0E8(ref,0); return 0;}
+if(!obj) {fn_8000ED4C(lbl_803B8960.s51); ref=sp10; if (ref != NULL && --ref->f8==0) fn_8037D0E8(ref,0); return 0;}
+if(arg2<0 || arg2>=obj->f1C) {fn_8000ED4C(lbl_803B8960.s65); ref=sp10; if (ref != NULL && --ref->f8==0) fn_8037D0E8(ref,0); return 0;}
 if(!fn_80099A24(arg2,&spC,&sp8)) {ref=sp10; if (ref != NULL && --ref->f8==0) fn_8037D0E8(ref,0); return 0;}
 result=((1<<sp8)&obj->f24[spC])!=0;
 ref=sp10; if (ref != NULL && --ref->f8==0) fn_8037D0E8(ref,0); return result;
@@ -458,13 +459,13 @@ s32 fn_800998A0(s32 *arg0, T_fn_800998A0_arg1 *arg1, s32 arg2) {
 s32 fn_80099970(Obj803EB2E0 *arg0, T_fn_80099970_arg1 *arg1) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     M2C_UNK fn_8037EDD0(s32, void *, u32);
-    extern const char lbl_803B8960[];
+    extern const StrPool_803B8960 lbl_803B8960;
     u32 raw;
     u32 size;
     u32 offset;
 
     if (arg1 == NULL || arg1->f0 != 0x534D4D4B) {
-        fn_8000ED4C(lbl_803B8960 + 0x80);
+        fn_8000ED4C(lbl_803B8960.s80);
         return 0;
     }
     raw = arg1->f4;
@@ -472,7 +473,7 @@ s32 fn_80099970(Obj803EB2E0 *arg0, T_fn_80099970_arg1 *arg1) {
     size = (size & ~0xFF00) | ((raw >> 8) & 0xFF00);
     size = (size & ~0xFF) | (raw >> 24);
     if (size > arg0->f4) {
-        fn_8000ED4C(lbl_803B8960 + 0x8E);
+        fn_8000ED4C(lbl_803B8960.s8E);
         return 0;
     }
     raw = arg1->f8;
@@ -566,7 +567,7 @@ void *fn_80099BD4(void **arg0,s32 arg1) {
 s32 strcmp(s32,s32);
 M2C_UNK fn_8000ED4C(const char*,...);
 M2C_UNK fn_8037EDD0(s32,void*,u32);
-extern const char lbl_803B8960[];
+extern const StrPool_803B8960 lbl_803B8960;
 u32 fn_80099B90(s32);
 void *tmp;
 u32 id;
@@ -596,7 +597,7 @@ if(len>0) {
 void *start;
 T_fn_8009920C_dest *end;
 s32 next;
-fn_8000ED4C(lbl_803B8960+0x9d);
+fn_8000ED4C(lbl_803B8960.s9D);
 start=(u8*)entry+entry->f20;
 end=start;
 while((next=end->f20)!=0) end=(T_fn_8009920C_dest *)((u8*)end+next);
@@ -730,7 +731,7 @@ s32 fn_8009A06C(s32 *arg0, s32 *arg1) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000ED4C(const char *, ...);
     M2C_UNK fn_8037EDD0(s32, void *, u32);
-    extern const char lbl_803B8960[];
+    extern const StrPool_803B8960 lbl_803B8960;
     s32 *p;
     u32 x;
     s32 size;
@@ -742,7 +743,7 @@ s32 fn_8009A06C(s32 *arg0, s32 *arg1) {
         arg0[0] = 0;
     }
     if (arg1 == NULL || *(u32 *) arg1 != 0x53424152) {
-        fn_8000ED4C(lbl_803B8960 + 0x80);
+        fn_8000ED4C(lbl_803B8960.s80);
         return 0;
     }
     x = arg1[2];
@@ -830,7 +831,7 @@ M2C_UNK fn_8037EDD0(s32, void *, u32);
 s32 fn_8000ED4C(const char *,...);
 
 /* .rodata 803B8960-803B8A98 */
-const char lbl_803B8960[0xC8] = "\0illigal script\0Message Mark Full!!\0USE : %d\0WORK: %d\0NEED: %d\0Message Mark Add.\0" "container not found\0Message Number outof range\0illegal chunk\0work Too Large\0Script Changed! Message Mark Erased.";
+const StrPool_803B8960 lbl_803B8960 = { "", "illigal script", "Message Mark Full!!", "USE : %d", "WORK: %d", "NEED: %d", "Message Mark Add.", "container not found", "Message Number outof range", "illegal chunk", "work Too Large", "Script Changed! Message Mark Erased.\000\000\000\000\000\000" };
 extern const u8 lbl_803B8A28[0x48];
 extern const char lbl_803B8A70[0x22];
 

@@ -1,5 +1,6 @@
 /* Functions from 0x8023D288 to 0x8023ED88, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803CC7D0 { u8 s0[34]; u8 s22[36]; u8 s46[33]; u8 s67[34]; u8 s89[37]; u8 sAE[37]; u8 sD3[30]; u8 sF1[36]; u8 s115[6]; u8 s11B[32]; u8 s13B[29]; u8 s158[23]; u8 s16F[30]; u8 s18D[26]; u8 s1A7[24]; u8 s1BF[25]; u8 s1D8[23]; u8 s1EF[25]; u8 s208[23]; u8 s21F[26]; u8 s239[74]; u8 s283[27]; u8 s29E[25]; u8 s2B7[28]; u8 s2D3[26]; u8 s2ED[37]; u8 s312[39]; u8 s339[36]; u8 s35D[374]; u8 s4D3[30]; u8 s4F1[86]; u8 s547[29]; u8 s564[1035]; u8 s96F[39]; u8 s996[39]; u8 s9BD[40]; u8 s9E5[36]; u8 sA09[37]; u8 sA2E[37]; u8 sA53[34]; u8 sA75[41]; u8 sA9E[41]; u8 sAC7[182]; u8 sB7D[51]; } StrPool_803CC7D0;
 #include "cri/sj.h"
 #include "cls/Obj803D27F8.h"
 #include "local/text_8023D288.h"
@@ -51,11 +52,11 @@ for(;;){if(strncmp(name,entry->name,len)==0){u32 off=i<<4;u8 *slots=(u8 *)base->
 }
 
 static inline s32 CriOpenNameE338(CVFS_WORK *base,s8 *name,CVFS_DEVIF *found,s8 *file){
-extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
-if((s32)name==0){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x312,0);}
-if(!found){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x339,0);}
+extern const StrPool_803CC7D0 lbl_803CC7D0;void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
+if((s32)name==0){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s312,0);}
+if(!found){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s339,0);}
  open=found->GetFileSize;if(open)return open(file);
- cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x35D,0);return 0;
+ cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s35D,0);return 0;
  }
 
 static inline s32 CriFindEmptyRegistration(CVFS_DEV *dev) {
@@ -148,7 +149,7 @@ void fn_8023D33C(void) {
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 void cvFsAddDev(void *arg0, void *arg1, M2C_UNK arg2) {
-extern const u8 lbl_803CC7D0[];
+extern const StrPool_803CC7D0 lbl_803CC7D0;
 s32 strncmp(void*,s8*,s32);
 u32 strlen(s8*);
 M2C_UNK memcpy(void*,const void*,u32);
@@ -157,13 +158,13 @@ CVFS_WORK *base=(CVFS_WORK *)lbl_80454E30;
 u32 n,j;
 u8 *p;
 void (*cb)(s32,const u8*,s32);
-if(!arg0) {cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0,0);return;}
-if(!arg1) {cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x22,0);return;}
+if(!arg0) {cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s0,0);return;}
+if(!arg1) {cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s22,0);return;}
 n=strlen((s8*)arg0)+1;p=arg0;
 for(j=0;j<n;j++) {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32;p++;}
 result=((CVFS_DEVIF *(*)(void))arg1)();
 result=CriRegisterNamedEntry(base,arg0,result);
-if(!result){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x46,0);}
+if(!result){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s46,0);}
 else {void (*set)(void(*)(void),s32)=result->EntryErrFunc;if(set)set(fn_8023D33C,0);}
 }
 
@@ -178,7 +179,7 @@ void cvFsDelDev(s32 arg0) {
         u8 pad[0x148];
         struct Slot slots[32];
     };
-    extern const u8 lbl_803CC7D0[];
+    extern const StrPool_803CC7D0 lbl_803CC7D0;
     u32 strlen(s8 *);
     s32 strncmp(void *, s8 *, s32);
     struct Table *table = (struct Table *) lbl_80454E30;
@@ -188,7 +189,7 @@ void cvFsDelDev(s32 arg0) {
 
     if (arg0 == 0) {
         if (table->func != NULL) {
-            table->func(table->ctx, lbl_803CC7D0 + 0x67, 0);
+            table->func(table->ctx, lbl_803CC7D0.s67, 0);
         }
         return;
     }
@@ -205,7 +206,7 @@ void cvFsDelDev(s32 arg0) {
 }
 
 void cvFsSetDefDev(void *arg0) {
- extern const u8 lbl_803CC7D0[];
+ extern const StrPool_803CC7D0 lbl_803CC7D0;
  u32 strlen(s8 *);
  M2C_UNK memcpy();
  s32 strncmp(void *,s8 *,s32);
@@ -217,7 +218,7 @@ void cvFsSetDefDev(void *arg0) {
  void (*cb)(s32,const u8*,s32);
  if(arg0==0) {
  cb=base->errfunc;
- if(cb) cb(base->errobj,lbl_803CC7D0+0x89,0);
+ if(cb) cb(base->errobj,lbl_803CC7D0.s89,0);
  } else {
  length=strlen((s8*)arg0);
  if(length==0) {base->defdev[0]=0;return;}
@@ -231,24 +232,24 @@ void cvFsSetDefDev(void *arg0) {
  }
  if(found==1) {memcpy(base->defdev,arg0,length+1);return;}
  cb=base->errfunc;
- if(cb) cb(base->errobj,lbl_803CC7D0+0xAE,0);
+ if(cb) cb(base->errobj,lbl_803CC7D0.sAE,0);
  }
 }
 
 s32 cvFsOpen(s32 a0, s32 arg1, s32 arg2) {
-extern const u8 lbl_803CC7D0[];
+extern const StrPool_803CC7D0 lbl_803CC7D0;
 u32 strlen(s8*);s32 strncmp(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);void fn_8023DCEC(s8*,s8*,s8*);
 s8 path[0x12C],file[0x12C];CVFS_WORK *base = (CVFS_WORK *)lbl_80454E30;
 s8 *name;CVFS_DEVIF *found;CVFS_HN *slot;s32 i;s32 len,ret;CVFS_HN *p;CVFS_DEVIF *dev;
 void (*cb)(s32,const u8*,s32);s32 (*query)(s32,s32,s32,s32);s32 (*open)(s8*,s32,s32);
-if(!a0){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0xD3,0);return 0;}
+if(!a0){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.sD3,0);return 0;}
 fn_8023DCEC(path,file,(s8*)a0);
-if(!file[0]){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0xD3,0);return 0;}
+if(!file[0]){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.sD3,0);return 0;}
 for(i=0,p=base->hn;i<40;p++,i++){if(p->hn==0)break;}
 {u8 *slots;u32 off;off=i<<3;slots=(u8 *)base->hn;slot=(CVFS_HN *)(slots+off);}
 if(i==40)slot=0;
-if(!slot){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0xF1,0);return 0;}
+if(!slot){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.sF1,0);return 0;}
 name=path;
 if(!path[0]){len=strlen(base->defdev);if(!base->defdev[0])path[0]=0;else memcpy(name,base->defdev,len+1);if(!path[0]){found=0;goto done;}}
 {
@@ -259,19 +260,19 @@ l=strlen(lookup);entry=base->dev;k=0;
 for(;;){if(strncmp(lookup,entry->name,l)==0){u32 off=k<<4;u8 *slots=(u8 *)base->dev;{ CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); dev=vCVFS_DEV->devif; }break;}k++;entry++;if(k>=32){dev=0;break;}}
 }
 if(!dev)ret=0;else {query=dev->OptFn;if(query)ret=query(0,100,0,0);else ret=0;}
-if(ret==1){fn_80249918(base->fname,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base->fname);}
+if(ret==1){fn_80249918(base->fname,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0.s115),lookup,base->fname);}
 }
 found=CriLookupNameE338a(base,name);
 if(!found){len=strlen(base->defdev);if(!base->defdev[0])path[0]=0;else memcpy(name,base->defdev,len+1);found=CriLookupNameE338c(base,name);
 if(!found)found=0;else fn_80249918(file,0x129,(s8*)a0);}
 done:
 slot->devif=found;
-if((s32)path==0){slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x11B,0);return 0;}
-if(!slot->devif){slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x13B,0);return 0;}
+if((s32)path==0){slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s11B,0);return 0;}
+if(!slot->devif){slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s13B,0);return 0;}
 open=slot->devif->Open;
 if(open)slot->hn=open(file,arg1,arg2);
-else{slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x158,0);return 0;}
-if(!slot->hn){slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x16F,0);return 0;}
+else{slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s158,0);return 0;}
+if(!slot->hn){slot->hn=0;slot->devif=0;cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s16F,0);return 0;}
 return (s32)slot;
 }
 
@@ -313,10 +314,10 @@ p++;
 
 void cvFsClose(s32 arg) {
 CVFS_HN *arg0=(void *)arg;
-extern const u8 lbl_803CC7D0[];
+extern const StrPool_803CC7D0 lbl_803CC7D0;
 void (*cb)(s32,const u8 *,s32);
 void (*func)(s32);
-if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x18D,0); }
+if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s18D,0); }
 else {
 func=arg0->devif->Close;
 if(func) {
@@ -325,37 +326,37 @@ arg0->hn=0;
 arg0->devif=0;
 return;
 }
-cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x1A7,0);
+cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s1A7,0);
 }
 }
 
 s32 cvFsTell(CVFS_HN *arg0) {
-extern const u8 lbl_803CC7D0[];
+extern const StrPool_803CC7D0 lbl_803CC7D0;
 void (*cb)(s32,const u8 *,s32);
 s32 (*func)(s32);
 s32 ret;
-if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x1BF,0); return 0; }
+if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s1BF,0); return 0; }
 func=arg0->devif->Tell;
 if(func) ret=func(arg0->hn);
-else { ret=0; cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x1D8,0); }
+else { ret=0; cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s1D8,0); }
 return ret;
 }
 
 s32 cvFsSeek(s32 arg, s32 arg1, s32 arg2) {
 CVFS_HN *arg0=(void *)arg;
-extern const u8 lbl_803CC7D0[];
+extern const StrPool_803CC7D0 lbl_803CC7D0;
 void (*cb)(s32,const u8 *,s32);
 s32 (*func)(s32,s32,s32);
 s32 ret;
-if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x1EF,0); return 0; }
+if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s1EF,0); return 0; }
 func=arg0->devif->Seek;
 if(func) ret=func(arg0->hn,arg1,arg2);
-else { ret=0; cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x208,0); }
+else { ret=0; cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s208,0); }
 return ret;
 }
 
 M2C_UNK cvFsReqRd(CVFS_HN *arg0, s32 arg1, s32 arg2) {
-    extern const u8 lbl_803CC7D0[];
+    extern const StrPool_803CC7D0 lbl_803CC7D0;
     s32 (*func)(s32, s32, s32);
     void (*cb)(s32, const u8 *, s32);
     s32 ret;
@@ -363,7 +364,7 @@ M2C_UNK cvFsReqRd(CVFS_HN *arg0, s32 arg1, s32 arg2) {
     if (arg0 == NULL) {
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x21F, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s21F, 0);
         }
         return 0;
     }
@@ -374,21 +375,21 @@ M2C_UNK cvFsReqRd(CVFS_HN *arg0, s32 arg1, s32 arg2) {
         ret = 0;
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x239, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s239, 0);
         }
     }
     return ret;
 }
 
 void cvFsStopTr(CVFS_HN *arg0) {
-    extern const u8 lbl_803CC7D0[];
+    extern const StrPool_803CC7D0 lbl_803CC7D0;
     void (*func)(s32);
     void (*cb)(s32, const u8 *, s32);
 
     if (arg0 == NULL) {
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x283, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s283, 0);
         }
         return;
     }
@@ -398,7 +399,7 @@ void cvFsStopTr(CVFS_HN *arg0) {
     } else {
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x29E, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s29E, 0);
         }
     }
 }
@@ -423,7 +424,7 @@ void cvFsExecServer(void) {
 }
 
 s32 cvFsGetStat(CVFS_HN *arg0) {
-    extern const u8 lbl_803CC7D0[];
+    extern const StrPool_803CC7D0 lbl_803CC7D0;
     s32 (*func)(s32);
     void (*cb)(s32, const u8 *, s32);
     s32 ret = 3;
@@ -431,7 +432,7 @@ s32 cvFsGetStat(CVFS_HN *arg0) {
     if (arg0 == NULL) {
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x2B7, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s2B7, 0);
         }
         return 3;
     }
@@ -441,22 +442,22 @@ s32 cvFsGetStat(CVFS_HN *arg0) {
     } else {
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x2D3, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s2D3, 0);
         }
     }
     return ret;
 }
 
 s32 cvFsGetFileSize(s32 a0){
-extern const u8 lbl_803CC7D0[];
+extern const StrPool_803CC7D0 lbl_803CC7D0;
 u32 strlen(s8*);s32 strncmp(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);
 s8 path[0x12C],file[0x12C];CVFS_WORK *base = (CVFS_WORK *)lbl_80454E30;
 s8 *name; s8 *arg0=(s8*)a0;CVFS_DEVIF *found;s32 len,ret;u32 j; s8 *lookup; s32 len2; u32 i; CVFS_DEV *entry;
 void (*cb)(s32,const u8*,s32);s32 (*query)(s32,s32,s32,s32);s32 (*open)(s8*);
-if(!arg0){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x2ED,0);return 0;}
+if(!arg0){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s2ED,0);return 0;}
 fn_8023DCEC(path,file,arg0);
-if(!file[0]){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0+0x2ED,0);return 0;}
+if(!file[0]){cb=base->errfunc;if(cb)cb(base->errobj,lbl_803CC7D0.s2ED,0);return 0;}
 name=path;
 if(!path[0]){len=strlen(base->defdev);if(!base->defdev[0])path[0]=0;else memcpy(name,base->defdev,len+1);if(!path[0]){found=0;goto done;}}
 {
@@ -465,7 +466,7 @@ if(!lookup)lookup=base->defdev;
 len2=strlen(lookup);entry = base->dev;i=0;
 for(;;){if(strncmp(lookup,entry->name,len2)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;{ CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); found=vCVFS_DEV->devif; }break;}i++;entry++;if(i>=32){found=0;break;}}
 if(!found)ret=0;else {query=found->OptFn;if(query)ret=query(0,100,0,0);else ret=0;}
-if(ret==1){fn_80249918(base->fname,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base->fname);}
+if(ret==1){fn_80249918(base->fname,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0.s115),lookup,base->fname);}
 }
 found=CriLookupNameE338a(base,name);
 if(!found){len=strlen(base->defdev);if(!base->defdev[0])path[0]=0;else memcpy(name,base->defdev,len+1);found=CriLookupNameE338c(base,name);
@@ -475,19 +476,19 @@ return CriOpenNameE338(base,path,found,file);
 }
 
 s32 cvFsGetSctLen(CVFS_HN *arg0) {
-extern const u8 lbl_803CC7D0[];
+extern const StrPool_803CC7D0 lbl_803CC7D0;
 void (*cb)(s32,const u8 *,s32);
 s32 (*func)(s32);
 s32 ret=0;
-if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x4D3,0); return 0; }
+if(!arg0) { cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s4D3,0); return 0; }
 func=arg0->devif->GetSctLen;
 if(func) ret=func(arg0->hn);
-else {  cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0+0x4F1,0); }
+else {  cb=(void (*)(s32,const u8 *,s32))lbl_80454E30[0]; if(cb) cb(lbl_80454E34[0],lbl_803CC7D0.s4F1,0); }
 return ret;
 }
 
 s32 cvFsGetNumTr(CVFS_HN *arg0) {
-    extern const u8 lbl_803CC7D0[];
+    extern const StrPool_803CC7D0 lbl_803CC7D0;
     s32 (*func)(s32);
     void (*cb)(s32, const u8 *, s32);
     s32 ret = 0;
@@ -495,7 +496,7 @@ s32 cvFsGetNumTr(CVFS_HN *arg0) {
     if (arg0 == NULL) {
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x547, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s547, 0);
         }
         return 0;
     }
@@ -505,7 +506,7 @@ s32 cvFsGetNumTr(CVFS_HN *arg0) {
     } else {
         cb = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (cb != NULL) {
-            cb(lbl_80454E34[0], lbl_803CC7D0 + 0x564, 0);
+            cb(lbl_80454E34[0], lbl_803CC7D0.s564, 0);
         }
     }
     return ret;
@@ -523,7 +524,7 @@ void fn_8023E840(s32 arg0, s32 arg1) {
 }
 
 s32 cvFsAddVolumeEx(void *name, s32 arg1, s32 arg2, s32 arg3) {
-    extern const u8 lbl_803CC7D0[];
+    extern const StrPool_803CC7D0 lbl_803CC7D0;
     u32 strlen(s8 *);
     s32 strncmp(void *, s8 *, s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -539,24 +540,24 @@ s32 cvFsAddVolumeEx(void *name, s32 arg1, s32 arg2, s32 arg3) {
 
     if (name == 0) {
         cb = base->errfunc;
-        if (cb) cb(base->errobj, lbl_803CC7D0 + 0x96F, 0);
+        if (cb) cb(base->errobj, lbl_803CC7D0.s96F, 0);
         return -1;
     }
     if (arg1 == 0) {
         cb = base->errfunc;
-        if (cb) cb(base->errobj, lbl_803CC7D0 + 0x996, 0);
+        if (cb) cb(base->errobj, lbl_803CC7D0.s996, 0);
         return -1;
     }
     if (arg2 == 0) {
         cb = base->errfunc;
-        if (cb) cb(base->errobj, lbl_803CC7D0 + 0x9BD, 0);
+        if (cb) cb(base->errobj, lbl_803CC7D0.s9BD, 0);
         return -1;
     }
     len = strlen((s8 *)name); entry = base->dev; i = 0;
     for (;;) { if (strncmp(name, entry->name, len) == 0) { off = i << 4; slots = (u8 *)base->dev; { CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots + off); found = vCVFS_DEV->devif; } break; } i++; entry++; if (i >= 32) { found = 0; break; } }
     if (found == 0) {
         cb = base->errfunc;
-        if (cb) cb(base->errobj, lbl_803CC7D0 + 0x9E5, 0);
+        if (cb) cb(base->errobj, lbl_803CC7D0.s9E5, 0);
         return -1;
     }
     memset(args, 0, 0x14);
@@ -569,42 +570,42 @@ s32 cvFsAddVolumeEx(void *name, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 s32 cvFsDelVolume(u8 *arg0,s32 arg1) {
- extern const u8 lbl_803CC7D0[];
+ extern const StrPool_803CC7D0 lbl_803CC7D0;
 u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
 s32 params[5]; CVFS_WORK *base = (CVFS_WORK *)lbl_80454E30; u32 i, off; u8 *slots; CVFS_DEVIF *found; s32 len; CVFS_DEV *entry;
-if(!arg0) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+2569,0); return -1; }
-if(!arg1) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+2606,0); return -1; }
+if(!arg0) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0.sA09,0); return -1; }
+if(!arg1) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0.sA2E,0); return -1; }
 len=strlen((s8*)arg0); entry = base->dev; i=0;
 for(;;) { if(strncmp((void*)arg0,entry->name,len)==0) {off=i<<4; slots = (u8 *)base->dev; { CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); found=vCVFS_DEV->devif; }break;} i++;entry++;if(i>=32) {found=0;break;} }
-if(!found) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+2643,0); return -1; }
+if(!found) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0.sA53,0); return -1; }
 memset(params,0,20);params[1]=arg1;
 if(found->OptFn) return found->OptFn((s32)params,3,0,0);
 return -1;
 }
 
 s32 cvFsGetVolumeInfo(u8 *arg0,s32 arg1,s32 *arg2) {
- extern const u8 lbl_803CC7D0[];
+ extern const StrPool_803CC7D0 lbl_803CC7D0;
 u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
 s32 params[5]; CVFS_WORK *base = (CVFS_WORK *)lbl_80454E30; u32 i, off; u8 *slots; CVFS_DEVIF *found; s32 len; CVFS_DEV *entry;
-if(!arg0) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+0xA75,0); return -1; }
-if(!arg1) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+0xA9E,0); return -1; }
+if(!arg0) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0.sA75,0); return -1; }
+if(!arg1) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0.sA9E,0); return -1; }
 len=strlen((s8*)arg0); entry = base->dev; i=0;
 for(;;) { if(strncmp((void*)arg0,entry->name,len)==0) {off=i<<4; slots = (u8 *)base->dev; { CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); found=vCVFS_DEV->devif; }break;} i++;entry++;if(i>=32) {found=0;break;} }
-if(!found) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+0xAC7,0); return -1; }
+if(!found) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0.sAC7,0); return -1; }
 memset(params,0,20);params[1]=arg1;params[2]=(s32)arg2;
 if(found->OptFn) return found->OptFn((s32)params,5,0,0);
 return -1;
 }
 
 s32 cvFsIsAvailableRetry(CVFS_HN *arg0) {
-    extern const u8 lbl_803CC7D0[];
+    extern const StrPool_803CC7D0 lbl_803CC7D0;
     void (*func)(s32, const u8 *, s32);
     s32 (*method)(s32, s32, s32, s32);
 
     if (arg0 == NULL) {
         func = (void (*)(s32, const u8 *, s32)) lbl_80454E30[0];
         if (func != NULL) {
-            func(lbl_80454E34[0], lbl_803CC7D0 + 0xB7D, 0);
+            func(lbl_80454E34[0], lbl_803CC7D0.sB7D, 0);
         }
         return 0;
     }
@@ -620,4 +621,4 @@ void fn_80249918(void *arg0, s32 arg1, void *arg2);
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 
 /* .rodata of this file (0x803CC7D0-0x803CD380), in ROM order; after the code so that the functions see only their extern declarations */
-const u8 lbl_803CC7D0[0xBB0] = "cvFsAddDev #1:illegal device name\0cvFsAddDev #2:illegal I/F func name\0cvFsAddDev #3:can not add device\0cvFsDelDev #1:illegal device name\0cvFsSetDefDev #1:illegal device name\0cvFsSetDefDev #2:unknown device name\0cvFsOpen #1:illegal file name\0cvFsOpen #3:can not allocate handle\0%s:%s\0cvFsOpen #2:illegal device name\0cvFsOpen #4:device not found\0cvFsOpen #5:vtbl error\0cvFsOpen #6:can not open file\0cvFsClose #1:handle error\0cvFsClose #2:vtbl error\0cvFsTell #1:handle error\0cvFsTell #2:vtbl error\0cvFsSeek #1:handle error\0cvFsSeek #2:vtbl error\0cvFsReqRd #1:handle error\0cvFsReqRd #2:vtbl error\0cvFsReqWr #1:handle error\0cvFsReqWr #2:vtbl error\0cvFsStopTr #1:handle error\0cvFsStopTr #2:vtbl error\0cvFsGetStat #1:handle error\0cvFsGetStat #2:vtbl error\0cvFsGetFileSize #1:illegal file name\0cvFsGetFileSize #2:illegal device name\0cvFsGetFileSize #3:device not found\0cvFsGetFileSize #4:vtbl error\0cvFsGetFileSizeEx #1:illegal file name\0cvFsGetFileSizeEx #2:illegal device name\0cvFsGetFileSizeEx #3:device not found\0cvFsGetFileSizeEx #4:vtbl error\0cvFsGetFileSizeByHndl #1:illegal file handle\0cvFsGetFileSizeByHndl #2:command not found\0cvFsIsFileOpened #1:illegal file handle\0cvFsGetFreeSize #5:device not found\0cvFsGetFreeSize #6:vtbl error\0cvFsGetSctLen #1:handle error\0cvFsGetSctLen #2:vtbl error\0cvFsSetSctLen #3:handle error\0cvFsSetSctLen #4:vtbl error\0cvFsGetNumTr #1:handle error\0cvFsGetNumTr #2:vtbl error\0cvFsChangeDir #1:illegal directory name\0cvFsChangeDir #2:illegal device name\0cvFsChangeDir #3:device not found\0cvFsChangeDir #4:vtbl error\0cvFsIsExistFile #1:illegal file name\0cvFsIsExistFile #2:illegal device name\0cvFsIsExistFile #3:device not found\0cvFsIsExistFile #4:vtbl error\0cvFsGetMaxByteRate #1:handle error\0cvFsGetMaxByteRate #2:vtbl error\0cvFsMakeDir #1:illegal directory name\0cvFsMakeDir #2:illegal device name\0cvFsMakeDir #3:device not found\0cvFsMakeDir #4:vtbl error\0cvFsRemoveDir #1:illegal directory name\0cvFsRemoveDir #2:illegal device name\0cvFsRemoveDir #3:device not found\0cvFsRemoveDir #4:vtbl error\0cvFsDeleteFile #1:illegal file name\0cvFsDeleteFile #2:illegal device name\0cvFsDeleteFile #3:device not found\0cvFsDeleteFile #4:vtbl error\0cvFsGetDevName #1:vtbl error\0cvFsOptFn1 #1:handle error\0cvFsOptFn1 #2:vtbl error\0cvFsOptFn2 #1:handle error\0cvFsOptFn2 #2:vtbl error\0cvFsSetCurVolume #1:illegal device name\0cvFsSetCurVolume #2:illegal image handle\0cvFsSetCurVolume #3:device not found\0cvFsAddVolumeEx #1:illegal device name\0cvFsAddVolumeEx #2:illegal volume name\0cvFsAddVolumeEx #3:illegal image handle\0cvFsAddVolumeEx #3:device not found\0cvFsDelVolume #1:illegal device name\0cvFsDelVolume #2:illegal volume name\0cvFsDelVolume #3:device not found\0cvFsGetVolumeInfo #1:illegal device name\0cvFsGetVolumeInfo #2:illegal volume name\0cvFsGetVolumeInfo #3:device not found\0cvFsSetDefVol #1:illegal device name\0cvFsSetDefVol #2:illegal volume name\0cvFsSetDefVol #3:device not found\0cvFsReqClose #1:illegal file handle\0cvFsIsAvailableRetry #1:illegal file handle\0\0\0\0\0\0\0";
+const StrPool_803CC7D0 lbl_803CC7D0 = { "cvFsAddDev #1:illegal device name", "cvFsAddDev #2:illegal I/F func name", "cvFsAddDev #3:can not add device", "cvFsDelDev #1:illegal device name", "cvFsSetDefDev #1:illegal device name", "cvFsSetDefDev #2:unknown device name", "cvFsOpen #1:illegal file name", "cvFsOpen #3:can not allocate handle", "%s:%s", "cvFsOpen #2:illegal device name", "cvFsOpen #4:device not found", "cvFsOpen #5:vtbl error", "cvFsOpen #6:can not open file", "cvFsClose #1:handle error", "cvFsClose #2:vtbl error", "cvFsTell #1:handle error", "cvFsTell #2:vtbl error", "cvFsSeek #1:handle error", "cvFsSeek #2:vtbl error", "cvFsReqRd #1:handle error", "cvFsReqRd #2:vtbl error\000cvFsReqWr #1:handle error\000cvFsReqWr #2:vtbl error", "cvFsStopTr #1:handle error", "cvFsStopTr #2:vtbl error", "cvFsGetStat #1:handle error", "cvFsGetStat #2:vtbl error", "cvFsGetFileSize #1:illegal file name", "cvFsGetFileSize #2:illegal device name", "cvFsGetFileSize #3:device not found", "cvFsGetFileSize #4:vtbl error\000cvFsGetFileSizeEx #1:illegal file name\000cvFsGetFileSizeEx #2:illegal device name\000cvFsGetFileSizeEx #3:device not found\000cvFsGetFileSizeEx #4:vtbl error\000cvFsGetFileSizeByHndl #1:illegal file handle\000cvFsGetFileSizeByHndl #2:command not found\000cvFsIsFileOpened #1:illegal file handle\000cvFsGetFreeSize #5:device not found\000cvFsGetFreeSize #6:vtbl error", "cvFsGetSctLen #1:handle error", "cvFsGetSctLen #2:vtbl error\000cvFsSetSctLen #3:handle error\000cvFsSetSctLen #4:vtbl error", "cvFsGetNumTr #1:handle error", "cvFsGetNumTr #2:vtbl error\000cvFsChangeDir #1:illegal directory name\000cvFsChangeDir #2:illegal device name\000cvFsChangeDir #3:device not found\000cvFsChangeDir #4:vtbl error\000cvFsIsExistFile #1:illegal file name\000cvFsIsExistFile #2:illegal device name\000cvFsIsExistFile #3:device not found\000cvFsIsExistFile #4:vtbl error\000cvFsGetMaxByteRate #1:handle error\000cvFsGetMaxByteRate #2:vtbl error\000cvFsMakeDir #1:illegal directory name\000cvFsMakeDir #2:illegal device name\000cvFsMakeDir #3:device not found\000cvFsMakeDir #4:vtbl error\000cvFsRemoveDir #1:illegal directory name\000cvFsRemoveDir #2:illegal device name\000cvFsRemoveDir #3:device not found\000cvFsRemoveDir #4:vtbl error\000cvFsDeleteFile #1:illegal file name\000cvFsDeleteFile #2:illegal device name\000cvFsDeleteFile #3:device not found\000cvFsDeleteFile #4:vtbl error\000cvFsGetDevName #1:vtbl error\000cvFsOptFn1 #1:handle error\000cvFsOptFn1 #2:vtbl error\000cvFsOptFn2 #1:handle error\000cvFsOptFn2 #2:vtbl error\000cvFsSetCurVolume #1:illegal device name\000cvFsSetCurVolume #2:illegal image handle\000cvFsSetCurVolume #3:device not found", "cvFsAddVolumeEx #1:illegal device name", "cvFsAddVolumeEx #2:illegal volume name", "cvFsAddVolumeEx #3:illegal image handle", "cvFsAddVolumeEx #3:device not found", "cvFsDelVolume #1:illegal device name", "cvFsDelVolume #2:illegal volume name", "cvFsDelVolume #3:device not found", "cvFsGetVolumeInfo #1:illegal device name", "cvFsGetVolumeInfo #2:illegal volume name", "cvFsGetVolumeInfo #3:device not found\000cvFsSetDefVol #1:illegal device name\000cvFsSetDefVol #2:illegal volume name\000cvFsSetDefVol #3:device not found\000cvFsReqClose #1:illegal file handle", "cvFsIsAvailableRetry #1:illegal file handle\000\000\000\000\000\000\000" };

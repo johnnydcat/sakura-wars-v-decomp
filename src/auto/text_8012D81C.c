@@ -1,5 +1,6 @@
 /* Functions from 0x8012D81C to 0x8012DE60, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 struct S_fn_8012DC04_arg0;
 struct S_fn_8012DC04_arg0;
 typedef struct S_fn_8012DC04_arg0 {
@@ -144,7 +145,7 @@ void *lbl_803FEC34[0x15] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_
 void *lbl_803FEC88[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8012DC7C, (void *)fn_8018CEA4, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018D4E0, (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_8012DA58, (void *)0x00000000, (void *)0x00000000, (void *)fn_8012DDD0, (void *)fn_8019A3D0, (void *)fn_8012DDD8, (void *)fn_8012D9DC, (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_8018D578, (void *)fn_8012DA98 };
 void *lbl_803FECE8[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8012DC04, (void *)fn_801A54E8, (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_801A5778, (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801A47CC, (void *)0x00000000, (void *)0x00000000, (void *)fn_8012DDC8, (void *)fn_800F0478, (void *)fn_800F0470, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_8012D860, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)fn_8012D934, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4, (void *)fn_800F054C, (void *)0x00000000 };
 
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -184,7 +185,7 @@ void *fn_8012D81C(T_fn_8012D81C_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
     arg0->f10 = ((u8 *)lbl_803FECE8);
-    arg0->f34 = ((u8 *)lbl_803FECE8) + 0x38;
+    arg0->f34 = &lbl_803FECE8[14];
     return arg0;
 }
 
@@ -208,7 +209,7 @@ void *fn_8012D860(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (obj != NULL) {
             fn_80192BB8(obj, arg0, arg1, arg2, arg3);
             obj->f10 = ((u8 *)lbl_803FEC34);
-            obj->f34 = ((u8 *)lbl_803FEC34) + 0x38;
+            obj->f34 = &lbl_803FEC34[14];
             mgr = obj->f4C;
             if ((u32)mgr->fAC & 0x40) {
                 obj->f48 |= 0x18;
@@ -229,7 +230,7 @@ void *fn_8012D934(s32 arg0) {
     if (temp_r3 != NULL) {
         fn_801C61A4(temp_r3, arg0);
         temp_r3->f10 = ((u8 *)lbl_803FEBD8);
-        temp_r3->f34 = ((u8 *)lbl_803FEBD8) + 0x38;
+        temp_r3->f34 = &lbl_803FEBD8[14];
     }
     return temp_r3;
 }
@@ -239,7 +240,7 @@ void *fn_8012D998(Obj80405854 *arg0) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
     arg0->f10 = ((u8 *)lbl_803FEC88);
-    arg0->f34 = ((u8 *)lbl_803FEC88) + 0x38;
+    arg0->f34 = &lbl_803FEC88[14];
     return arg0;
 }
 
@@ -320,10 +321,10 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
 void fn_8012DBA8(S8012DBA8 *arg0);
 void fn_8012DBA8(S8012DBA8 *arg0) {
     s32 fn_8019F284(s32, s32);
-    extern s32 lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     Obj80406E20 *temp_r3;
 
-    temp_r3 = (Obj80406E20 *)fn_8019F284(lbl_8056FFBC + 0x64, arg0->fF0);
+    temp_r3 = (Obj80406E20 *)fn_8019F284((s32)&lbl_8056FFBC->f64_s, arg0->fF0);
     if (temp_r3 != 0) {
         temp_r3->fB0 |= 4;
     }

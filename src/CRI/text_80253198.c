@@ -20,17 +20,6 @@ typedef struct S802532F0 { S802532F0_MEMBERS } S802532F0;
     u8 p644[0x8]; \
     s32 f64C;
 typedef struct S80253370 { S80253370_MEMBERS } S80253370;
-/* S802533D8: first parameter of mwPlyGetStat, fn_802537B4 */
-#define S802533D8_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    u8 p8[0x50]; \
-    void *f58; \
-    u8 p5C[0x57C]; \
-    s32 f5D8; \
-    u8 p5DC[0x24]; \
-    s32 f600;
-typedef struct S802533D8 { S802533D8_MEMBERS } S802533D8;
 /* S80253520: first parameter of mwPlyGetTime */
 #define S80253520_MEMBERS \
     s32 f0; \

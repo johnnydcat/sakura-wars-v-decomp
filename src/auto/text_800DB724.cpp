@@ -1,5 +1,6 @@
 /* Functions from 0x800DB724 to 0x800DCA10, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803BA620 { char s0[13]; char sD[19]; } StrPool_803BA620;
 #include "cls/Obj803ED734.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803EDC10.h"
@@ -38,7 +39,7 @@ struct S800DC998_f54 { S800DC998_f54_MEMBERS };
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-extern const char lbl_803BA620[];
+extern const StrPool_803BA620 lbl_803BA620;
 
 extern u32 lbl_803ED858[14];
 extern s32 lbl_8044AE00[4];
@@ -291,7 +292,8 @@ extern Obj803ED438_Ptmf lbl_803ED758;
         arg0->f4C++;
         break;
     case 3:
-        if (!(((Obj803ECB10 *)arg0->f64)->f4 & 0x80000000)) {
+        Obj803ECB10 *vObj803ECB10 = (Obj803ECB10 *)arg0->f64;
+        if (!(vObj803ECB10->f4 & 0x80000000)) {
             if (fn_800DB77C() != 0) {
                 obj0->f34 = *&lbl_803ED74C;
                 arg0->f4C = 0;
@@ -351,7 +353,8 @@ void fn_800DBD68(Vfn_800DB784_arg0 *arg0) {
         arg0->f4C++;
         break;
     case 1:
-        if (((Vfn_800DBD68_0 *)(arg0->f54))->f4 & 0x20000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        Vfn_800DBD68_0 *vVfn_800DBD68_0 = (Vfn_800DBD68_0 *)(arg0->f54);
+        if (vVfn_800DBD68_0->f4 & 0x20000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             arg0->f54->f4 |= 0x10000000;
             arg0->f4C = 10;
         }
@@ -360,7 +363,7 @@ void fn_800DBD68(Vfn_800DB784_arg0 *arg0) {
         if (arg0->f78 == NULL) {
             p = (Obj803DFE00V *)fn_8001787C(0x80);
             if (p != NULL) {
-                p = (Obj803DFE00V *)fn_8000A7C0(p, arg0, 0, lbl_803BA620, lbl_803BA620 + 0xD, 2);
+                p = (Obj803DFE00V *)fn_8000A7C0(p, arg0, 0, lbl_803BA620.s0, lbl_803BA620.sD, 2);
             }
             arg0->f78 = (Obj803ED8F8 *)p;
         }
@@ -492,7 +495,7 @@ case 0:
 fn_800193F8();
 if(!arg0->f78) {
 p=(Obj803DFE00V *)fn_8001787C(0x80);
-if(p) p=(Obj803DFE00V *)fn_8000A7C0(p,arg0,0,lbl_803BA620,lbl_803BA620+13,2);
+if(p) p=(Obj803DFE00V *)fn_8000A7C0(p,arg0,0,lbl_803BA620.s0,lbl_803BA620.sD,2);
 arg0->f78=(Obj803ED8F8 *)p;
 }
 arg0->f4C++; break;
@@ -527,8 +530,9 @@ case 7:
 if(fn_8000F1B8() && (arg0->f70->f50&0x82000)) {
 fn_800160A8(1010);
 ((void (*)(void))fn_8001595C)();
-((struct St*)arg0)->pos=lbl_803C9750;
-((struct St*)arg0)->state=0;
+struct St *vSt = (struct St *)arg0;
+vSt->pos=lbl_803C9750;
+vSt->state=0;
 break;
 }
 if((arg0->f70->f50&0x41000) || (arg0->f70->f50&0x100010)) {
@@ -627,7 +631,8 @@ switch(arg0->f4C) {
 case 0:
 fn_800E22A0();
 if((arg0->f60)) {
-((Obj803DFE00V*)arg0->f60)->m800074F8();
+Obj803DFE00V *vObj803DFE00V = (Obj803DFE00V *)arg0->f60;
+vObj803DFE00V->m800074F8();
 arg0->f60=0;
 }
 p=(Obj803EDC10 *)fn_8001787C(0x6C);
@@ -658,10 +663,12 @@ arg0->f4C++;
 break;
 case 3:
 lbl_8056F4B8=0;
-((Vfn_800DB784_arg0 *)arg0)->f34=lbl_803ED848;
+Vfn_800DB784_arg0 *vVfn_800DB784_arg0 = (Vfn_800DB784_arg0 *)arg0;
+vVfn_800DB784_arg0->f34=lbl_803ED848;
 arg0->f4C=0;
 if((arg0->f60)) {
-((Obj803DFE00V*)arg0->f60)->m800074F8();
+Obj803DFE00V *vObj803DFE00V2 = (Obj803DFE00V *)arg0->f60;
+vObj803DFE00V2->m800074F8();
 arg0->f60=0;
 }
 break;
@@ -730,7 +737,7 @@ void * fn_800DF564(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void * fn_800E15CC(void *arg0, s32 arg1, s32 arg2);
 
 /* .rodata 803BA620-803BA640 */
-extern const char lbl_803BA620[32] = "def+IF/TITLE\0maintitle.dia";
+extern const StrPool_803BA620 lbl_803BA620 = { "def+IF/TITLE", "maintitle.dia\000\000\000\000\000" };
 
 s32 lbl_8056FEE0 = 0;
 

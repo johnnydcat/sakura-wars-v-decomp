@@ -302,7 +302,8 @@ void fn_8002D068(S8002CD4C *arg0, Obj803E56E0_vtx *arg1, s32 arg2, s32 arg3) {
 
     fn_8039E414(mtx, (void *) arg3);
     p = (s32)lbl_805709A0->f24;
-    fn_803A1240(&sp8, &((Obj804389C0 *)p)->fD0, &((Obj804389C0 *)p)->fC0);
+    Obj804389C0 *vObj804389C0 = (Obj804389C0 *)p;
+    fn_803A1240(&sp8, &vObj804389C0->fD0, &vObj804389C0->fC0);
     *(Vec4_8003EB0CWords *)&sp18 = *(Vec4_8003EB0CWords *)&sp8;
     fn_8039E750(&sp18, mtx, &sp18);
     fn_803A1100((s32) &sp18, (s32) &sp18);
@@ -469,7 +470,8 @@ void fn_8002D3C4(Obj803E56E0 *arg0) {
         inc = 1.0f;
         for (;;) {
             if (!(v < SwapF32p_8004747C(&arg0->f2C->f44))) break;
-            ((Obj_8002D3C4 *)arg0)->vf2(0, 1.0f);
+            Obj_8002D3C4 *vObj_8002D3C4 = (Obj_8002D3C4 *)arg0;
+            vObj_8002D3C4->vf2(0, 1.0f);
             v += inc;
         }
     }

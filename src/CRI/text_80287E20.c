@@ -1,5 +1,6 @@
 /* Functions from 0x80287E20 to 0x80289070, a part of text_802813A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803D253C { u8 s0[6]; u8 s6[8]; u8 sE[7]; u8 s15[8]; u8 s1D[4]; u8 s21[8]; u8 s29[459]; } StrPool_803D253C;
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80287E20: first parameter of criProcess8026E334 */
@@ -81,7 +82,15 @@ struct T_fn_80288E60_src { T_fn_80288E60_src_MEMBERS };
     s32 f3C;
 struct T_fn_80288E60_dst { T_fn_80288E60_dst_MEMBERS };
 /* .bss of this file (0x8048A698-0x8048A908), in ROM order */
-s32 lbl_8048A698[0x9C] = {0};
+/* lbl_8048A698: the table of eight 0x4C-byte entries fn_80287E70 walks (f0 = count in use, f4 = state, f8 = capacity) */
+typedef struct T_lbl_8048A698 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    struct T_fn_80287E70_e fC[8];
+    s32 f26C;
+} T_lbl_8048A698;
+T_lbl_8048A698 lbl_8048A698 = {0};
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -111,9 +120,9 @@ s32 fn_80287C54(void);
 
 static inline u8 *fn_80287E70_FindFree(void) {
     s32 i;
-    T_fn_80287E70_e *e = (T_fn_80287E70_e *)((u8 *) lbl_8048A698 + 0xC);
+    T_fn_80287E70_e *e = lbl_8048A698.fC;
 
-    for (i = 0; i < lbl_8048A698[2]; i++, e++) {
+    for (i = 0; i < lbl_8048A698.f8; i++, e++) {
         if (e->f0 == 0) {
             return (u8 *)e;
         }
@@ -124,9 +133,9 @@ static inline u8 *fn_80287E70_FindFree(void) {
 void fn_80287E20(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-    memset(lbl_8048A698, 0, 0x26C);
-    lbl_8048A698[2] = 8;
-    lbl_8048A698[1] = 0;
+    memset(&lbl_8048A698, 0, 0x26C);
+    lbl_8048A698.f8 = 8;
+    lbl_8048A698.f4 = 0;
 }
 
 void fn_80287E6C(void) {
@@ -143,7 +152,7 @@ u8 *fn_80287E70(void) {
         e->f44 = 0;
         e->f48 = 0;
         e->f4 = 0;
-        lbl_8048A698[0]++;
+        lbl_8048A698.f0++;
         e->f0 = 1;
     }
     return ((u8 *)e);
@@ -153,7 +162,7 @@ void fn_80287EEC(s32 *arg0) {
 
     if (arg0 != NULL) {
         *arg0 = 0;
-        lbl_8048A698[0] -= 1;
+        lbl_8048A698.f0 -= 1;
     }
 }
 
@@ -169,7 +178,7 @@ M2C_UNK fn_80287F24(S80287F10 *arg0);
 
 M2C_UNK fn_80287F24(S80287F10 *arg0) {
 s32 SJ_SearchTag(s32 *,const u8 *,const u8 *,s32 *);
-extern const u8 lbl_803D253C[];
+extern const StrPool_803D253C lbl_803D253C;
 s32 input[2];
 s32 output[2];
 s32 value=arg0->fC;
@@ -184,33 +193,33 @@ return;
 }
 input[0]=value;
 input[1]=arg0->f10;
-SJ_SearchTag(input,lbl_803D253C,lbl_803D253C+6,output);
+SJ_SearchTag(input,lbl_803D253C.s0,lbl_803D253C.s6,output);
 arg0->f18=1;
 arg0->f1C=output[0];
 arg0->f20=output[1];
-SJ_SearchTag(input,lbl_803D253C+14,lbl_803D253C+6,output);
+SJ_SearchTag(input,lbl_803D253C.sE,lbl_803D253C.s6,output);
 arg0->f28=1;
 arg0->f2C=output[0];
 arg0->f30=output[1];
 }
 
 void fn_80287FF4(S80287F10 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-extern const u8 lbl_803D253C[];
+extern const StrPool_803D253C lbl_803D253C;
 s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
 s32 sscanf(const void *, const void *, ...);
 s32 out1[2], in1[2], out2[2], in2[2], stride, a, b, c;
 s32 p, q;
-const u8 *sep = lbl_803D253C + 6;
-const u8 *key = lbl_803D253C + 0x15;
+const u8 *sep = lbl_803D253C.s6;
+const u8 *key = lbl_803D253C.s15;
 if (arg0->f28!=1 || arg0->f2C==0) p=0;
 else { in1[0]=arg0->f2C; in1[1]=arg0->f30; SJ_SearchTag(in1,key,sep,out1); p=out1[0]; }
 if (!p) { *arg2=0; *arg3=0x7fffffff; return; }
-sscanf((void*)p,lbl_803D253C+0x1d,&stride);
-sep=lbl_803D253C+6; key=lbl_803D253C+0x21;
+sscanf((void*)p,lbl_803D253C.s1D,&stride);
+sep=lbl_803D253C.s6; key=lbl_803D253C.s21;
 if (arg0->f28!=1 || arg0->f2C==0) q=0;
 else { in2[0]=arg0->f2C; in2[1]=arg0->f30; SJ_SearchTag(in2,key,sep,out2); q=out2[0]; }
 if (!q) { *arg2=0x7fffffff; return; }
-sscanf((void*)(q+stride*arg1),lbl_803D253C+0x29,&a,&b,&c);
+sscanf((void*)(q+stride*arg1),lbl_803D253C.s29,&a,&b,&c);
 *arg2=b; *arg3=c;
 }
 
@@ -341,7 +350,7 @@ T_lbl_803D2500 *constants =(T_lbl_803D2500 *)lbl_803D2500;
 u32 one;
 s32 i;
 union { f64 d; u32 w[2]; } u;
-if(lbl_8048A698[1]==1) {
+if(lbl_8048A698.f4==1) {
 for(i=0;i<16;i++) {
 dst[0]=src[0]>>15;
 dst[1]=src[1]>>15;
@@ -395,7 +404,7 @@ void fn_80288E60(S80287F10 *arg0, T_fn_80288E60_src *arg1, T_fn_80288E60_dst *ar
     s32 i;
     union { f64 d; u32 w[2]; } u;
 
-    if (lbl_8048A698[1] == 1) {
+    if (lbl_8048A698.f4 == 1) {
         for (i = 0; i < 16; i++) {
             arg2->f0 = (s32) ((arg1->f0 << 1) & 0xFFFFFF00);
             arg2->f4 = (s32) ((arg1->f4 << 1) & 0xFFFFFF00);
@@ -457,21 +466,5 @@ void fn_8028909C(void);
 const f64 lbl_803D2510[5] = {1.0, 65535.0, 2147483647.0, 4503599627370496.0, 16777215.0};
 const f32 lbl_803D2538 = -14.0f;
 /* string pool of this file (the code addresses the strings from its start) */
-const u8 lbl_803D253C[0x1F4] =
-    "ZMHDR\0"
-    "SFXINFE\0"
-    "ZMVFRM\0"
-    "ZMFSIZE\0"
-    "%lx\0"
-    "ZMFDATA\0"
-    "%lx %lx %lx\0"
-    "E201314: SFXZ_SetZclip : zclip is invalid.\0"
-    "COMPO\0"
-    "E201315: sfxcnv_CnvFrmZcmn : zclip is not set.\0"
-    "E201191: SFX_CnvFrmZcmn : frmfmt is not support.\0"
-    "E05070810: please set pitch by mwPlyFxSetOutBufPitchHeight().\0"
-    "E05070811: please set pitch by mwPlyFxSetOutBufPitchHeight().\0"
-    "E201313: sfxcnv_CnvZbitToCft : zbit is invalid.\0"
-    "E05070812: please set pitch by mwPlyFxSetOutBufPitchHeight().\0"
-    "E05070813: please set pitch by mwPlyFxSetOutBufPitchHeight().";
+const StrPool_803D253C lbl_803D253C = { "ZMHDR", "SFXINFE", "ZMVFRM", "ZMFSIZE", "%lx", "ZMFDATA", "%lx %lx %lx\000E201314: SFXZ_SetZclip : zclip is invalid.\000COMPO\000E201315: sfxcnv_CnvFrmZcmn : zclip is not set.\000E201191: SFX_CnvFrmZcmn : frmfmt is not support.\000E05070810: please set pitch by mwPlyFxSetOutBufPitchHeight().\000E05070811: please set pitch by mwPlyFxSetOutBufPitchHeight().\000E201313: sfxcnv_CnvZbitToCft : zbit is invalid.\000E05070812: please set pitch by mwPlyFxSetOutBufPitchHeight().\000E05070813: please set pitch by mwPlyFxSetOutBufPitchHeight().\000\000\000\000\000\000" };
 #pragma force_active reset

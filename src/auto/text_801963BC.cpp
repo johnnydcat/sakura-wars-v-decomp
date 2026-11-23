@@ -344,7 +344,8 @@ obj=(Obj80406E20 *)arg0->f4C;
 kind=obj->f3FC;
 if((kind>=14 && kind<=17)||kind==19||kind==24) obj->fB0&=~0x10000000;
 else fn_801C02F0(obj,5);
-((ActorVt *)arg0->f4C)->v18(0x1C);
+ActorVt *vActorVt = (ActorVt *)arg0->f4C;
+vActorVt->v18(0x1C);
 fn_801BD3B4(arg0->f4C,arg3);
 return arg0;
 }
@@ -375,7 +376,8 @@ void fn_801965AC(Obj803F8AD8 *arg0) {
     T_fn_801965AC_obj *obj;
     s32 state;
 
-    ((ActorVt *)arg0->f4C)->v45(6);
+    ActorVt *vActorVt2 = (ActorVt *)arg0->f4C;
+    vActorVt2->v45(6);
     fn_801A0DC8(GetUnk9C()->f48, 0x1C);
     obj = (T_fn_801965AC_obj *)(lbl_8056FF88 != NULL ? lbl_8056FF88->f80 : NULL);
     if (obj != NULL) {
@@ -385,7 +387,8 @@ void fn_801965AC(Obj803F8AD8 *arg0) {
     if ((u32) (state - 0xE) > 3 && state != 0xB) {
         lbl_8056FFBC->f64_s.fB4C = 0;
     }
-    ((ActorVt *)arg0->f4C)->v18(0x1D);
+    ActorVt *vActorVt3 = (ActorVt *)arg0->f4C;
+    vActorVt3->v18(0x1D);
 }
 
 void fn_801BD6F0(void *);
@@ -400,7 +403,8 @@ if(!(flags&3)){
 if(!(((volatile Obj80405B68 *)arg0)->f4&0x20000000)){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 Actor_MarkStarted(arg0);
 if(!(flags&0x11)){
-((ActorVt *)arg0->f4C)->v44(6,1,-1);
+ActorVt *vActorVt4 = (ActorVt *)arg0->f4C;
+vActorVt4->v44(6,1,-1);
 p=lbl_8056FF88?lbl_8056FF88->f9C:0;
 fn_801A0C20(p->f48,8,0,1,-1,0.0f);
 }
@@ -421,13 +425,16 @@ goto after;
 normal:
 if(arg0->f60 || lbl_8056FFBC->f64_s.fCDC_s!=(u32)arg0->f58){
 fn_80196AF4(arg0,arg0->f58);
-((ActorVt *)arg0->f4C)->v18(0x1D);
-((ActorVt *)arg0->f4C)->v18(0x1C);
+ActorVt *vActorVt5 = (ActorVt *)arg0->f4C;
+vActorVt5->v18(0x1D);
+ActorVt *vActorVt6 = (ActorVt *)arg0->f4C;
+vActorVt6->v18(0x1C);
 arg0->f60=0;
 }goto after;
 special:fn_801974BC(arg0);
 after:
-valid=((ActorVt*)arg0)->v20();
+ActorVt *vActorVt7 = (ActorVt *)arg0;
+valid=vActorVt7->v20();
 if(valid){
 q=(R_fn_801B4334 *)fn_801B4334(arg0->f4C,0x2A94);
 if(lbl_8056FF68->f0==9 && Actor_fn_801C113C_Is1(arg0->f4C)){
@@ -462,7 +469,8 @@ u64 saved;
 s32 mat;
 BOOL check;
 ((void (*)(s32))fn_801BE33C)((s32)arg0);
-if(!(arg0->f48&5) && arg0->f68 && ((ActorVt*)arg0)->v20()) {
+ActorVt *vActorVt8 = (ActorVt *)arg0;
+if(!(arg0->f48&5) && arg0->f68 && vActorVt8->v20()) {
 gfx=(S80362BB0 *)lbl_805709A0;
 saved=gfx->f120->f42;
 ((M2C_UNK (*)(s32))fn_80362BB0)((s32)gfx);
@@ -618,7 +626,8 @@ void fn_801974BC(Obj80405B68 *arg0) {
         arg0->f4C->fB0 |= 0x08000000;
     }
     if (arg0->f68 != NULL) {
-        ((ActorVt *) arg0->f68)->v03();
+        ActorVt *vActorVt9 = (ActorVt *)arg0->f68;
+        vActorVt9->v03();
         arg0->f68 = NULL;
     }
     lbl_8056FFBC->f64_s.fB4C = 0;
@@ -639,7 +648,8 @@ void fn_801974BC(Obj80405B68 *arg0) {
                 continue;
             }
 selected:
-            if (((ActorVt *) arg0->f4C)->v43(e) == 0) {
+            ActorVt *vActorVt10 = (ActorVt *)arg0->f4C;
+            if (vActorVt10->v43(e) == 0) {
                 continue;
             }
             if (Actor_fn_801C113C_Is0(arg0->f4C)) {

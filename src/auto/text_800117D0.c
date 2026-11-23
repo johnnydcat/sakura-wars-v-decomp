@@ -1,5 +1,6 @@
 /* Functions from 0x800117D0 to 0x80011BC4, a part of text_80010CC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803B4130 { char s0[22]; char s16[34]; } StrPool_803B4130;
 #include "cls/Obj803B34A0.h"
 #include "cls/Obj80406178.h"
 #include "cls/Obj80439648.h"
@@ -154,7 +155,7 @@ void fn_800117D0(s32 arg0, s32 arg1) {
     void fn_800E2274(void);
     extern s32 lbl_8056FCD0;
     extern s32 lbl_8056FCD4;
-    extern u8 lbl_803B4130[];
+    extern StrPool_803B4130 lbl_803B4130;
 
     lbl_8056FCD0 = arg0;
     lbl_8056FCD4 = arg1;
@@ -187,7 +188,7 @@ void fn_800117D0(s32 arg0, s32 arg1) {
         fn_80019F80();
         fn_800E2234();
         if (fn_80015970(sp8[0], sp8[11]) != 0) {
-            fn_8000ECA8(lbl_803B4130);
+            fn_8000ECA8(lbl_803B4130.s0);
             do {
                 if (fn_80016F4C() != 0) {
                     fn_80016F70(sp8);
@@ -216,7 +217,7 @@ void fn_800117D0(s32 arg0, s32 arg1) {
             }
             return;
         }
-        fn_8000ED4C(lbl_803B4130 + 0x16);
+        fn_8000ED4C(lbl_803B4130.s16);
         break;
     }
     }
@@ -505,9 +506,7 @@ static f32 fn_80059F90(f32 arg0) {
 extern u8 lbl_8043B320[40];
 
 extern const char lbl_803B40A8[136];
-__declspec(section ".rodata") u8 lbl_803B4130[56] = 
-    "[Gnk]Main loop start.\0"
-    "[Gnk][Err]Main loop can't run!!.\0";
+__declspec(section ".rodata") StrPool_803B4130 lbl_803B4130 = { "[Gnk]Main loop start.", "[Gnk][Err]Main loop can't run!!.\000" };
 
 /* .sbss of this file */
 s32 lbl_8056FCD0 = 0;

@@ -14,7 +14,6 @@ typedef struct StrPool_803C2668 { char s0[91]; char s5B[66]; char s9D[321]; char
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_8019E6A8_0 { u8 p0[0x4]; s32 f4; } Vfn_8019E6A8_0;
 typedef struct Obj804060F0 {
     s32 f0;
     union { u32 f4; volatile s32 f4_1; };
@@ -43,7 +42,6 @@ typedef struct Obj804060F0 {
     s32 f70;
     s32 f74;
 } Obj804060F0;
-typedef struct Vfn_8019E22C_1 { u8 p0[0x4]; u32 f4; } Vfn_8019E22C_1;
 typedef struct Vfn_8019D3C4_entry { u8 p0[0x20]; void *f20; u8 p24[0x24]; s32 f48; u8 p4C[0x8]; u32 f54; u8 p58[0x3A0]; s32 f3F8; } Vfn_8019D3C4_entry;
 typedef struct Vfn_8019D3C4_q { u8 p0[0x3F8]; s32 f3F8; } Vfn_8019D3C4_q;
 /* S8019D298: first parameter of fn_8019D298, fn_8019D3C4, fn_8019D67C */
@@ -156,7 +154,7 @@ s32 fn_80188764(void);
 
 void fn_8037EEDC(void *, s32, s32);
 
-void *fn_80095D1C(s32);
+S800951E0 *fn_80095D1C(s32);
 
 static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; } 
 
@@ -349,7 +347,8 @@ void fn_8019D3C4(S8019D298 *arg0) {
         entry = (Vfn_8019D3C4_entry *)NULL;
     }
     if (entry != NULL) {
-        value = ((Obj803DFE00 *)entry)->f0;
+        Obj803DFE00 *vObj803DFE00 = (Obj803DFE00 *)entry;
+        value = vObj803DFE00->f0;
     } else {
         value = 0;
     }
@@ -763,7 +762,7 @@ void *fn_8019E080(Obj804060F0 *arg0, s32 arg1, s32 arg2) {
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32) arg0 + 0x34, arg2);
     arg0->f10 = lbl_804060F0;
-    arg0->f34 = lbl_804060F0 + 14;
+    arg0->f34 = &lbl_804060F0[14];
     arg0->f0 = 0x4E574D53;
     lbl_8056FFB0 = (s32) arg0;
     p = fn_8000D760(0xA0);
@@ -914,14 +913,14 @@ fn_80095228(fn_80095D1C(0x1000),arg0->f5C);
 arg0->f5C=0;arg0->f4=(((s32)arg0->f4)&~4)|0x08000000;
 }
 finish:
-if((((s32)arg0->f4)&8) && (((Vfn_8019E22C_1 *)(fn_80095D1C(0x1000)))->f4&0x40)){
+if((((s32)arg0->f4)&8) && (fn_80095D1C(0x1000)->f4&0x40)){
 fn_8019E820(arg0);arg0->f4&=~8;
 }
 }
 #pragma global_optimizer reset
 
 void fn_8019E5EC(Obj804060F0 *arg0) {
-    void *fn_80095D1C(s32);
+    S800951E0 *fn_80095D1C(s32);
     M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
     M2C_UNK fn_800AEDE4(void *, s32);
     M2C_UNK fn_800BA014(s32);
@@ -949,11 +948,11 @@ void fn_8019E5EC(Obj804060F0 *arg0) {
 
 void fn_8019E6A8(Obj804060F0 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    void *fn_80095D1C(M2C_UNK);
+    S800951E0 *fn_80095D1C(M2C_UNK);
     void fn_8019E820(Obj804060F0 *);
     extern const StrPool_803C2878 lbl_803C2878;
 
-    if (((Vfn_8019E6A8_0 *)(fn_80095D1C(0x1000)))->f4 & 0x40) {
+    if ((s32)fn_80095D1C(0x1000)->f4 & 0x40) {
         fn_8019E820(arg0);
     } else {
         arg0->f4 |= 8;
@@ -1006,7 +1005,7 @@ void fn_8019E820(Obj804060F0 *arg0);
 void fn_8019E820(Obj804060F0 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_800943B0(void *, s32, s32 *);
-    void *fn_80095D1C(M2C_UNK);
+    S800951E0 *fn_80095D1C(M2C_UNK);
     extern const StrPool_803C2878 lbl_803C2878;
     s32 sp8;
     void *p;

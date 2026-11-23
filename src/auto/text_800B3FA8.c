@@ -156,8 +156,14 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, Obj803EC3F8_f14 *arg1) {
             base->f4_p = (Obj803EC3F8_rec *)end;
             for (j = 0, off = 0; j < base->f9; off += 0xC, j++) {
                 e = (u8 *) base->f4_p + off;
-                sp8 = ((Obj803EC3F8_rec *)e)->f4;
-                ((Obj803EC3F8_rec *)e)->f4 = __lwbrx(&sp8, 0);
+                {
+                Obj803EC3F8_rec *vObj803EC3F8_rec = (Obj803EC3F8_rec *)e;
+                sp8 = vObj803EC3F8_rec->f4;
+                }
+                {
+                Obj803EC3F8_rec *vObj803EC3F8_rec2 = (Obj803EC3F8_rec *)e;
+                vObj803EC3F8_rec2->f4 = __lwbrx(&sp8, 0);
+                }
             }
             end += base->f9 * 0xC;
         }

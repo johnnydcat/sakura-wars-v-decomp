@@ -1,5 +1,6 @@
 /* Functions from 0x8000F60C to 0x8000FAB4, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803B3DD0 { char s0[35]; char s23[30]; char s41[23]; char s58[23]; char s6F[25]; } StrPool_803B3DD0;
 
 extern s32 lbl_8056FDA0;
 
@@ -9,12 +10,12 @@ M2C_UNK fn_8000ED4C(void *arg0, ...);
 
 s32 fn_8000F60C(u32 arg0) {
     M2C_UNK fn_8000ED4C(void *, ...);
-    extern char lbl_803B3DD0[];
+    extern StrPool_803B3DD0 lbl_803B3DD0;
     extern s32 lbl_8043B270[];
     u32 idx;
 
     if (arg0 >= 0x16U) {
-        fn_8000ED4C(lbl_803B3DD0);
+        fn_8000ED4C(lbl_803B3DD0.s0);
         return 0;
     }
     idx = arg0 * 2 + 1;
@@ -23,11 +24,11 @@ s32 fn_8000F60C(u32 arg0) {
 
 s32 fn_8000F660(u32 arg0) {
     M2C_UNK fn_8000ED4C(void *, ...);
-    extern char lbl_803B3DD0[];
+    extern StrPool_803B3DD0 lbl_803B3DD0;
     extern s32 lbl_8043B270[];
 
     if (arg0 >= 0x16U) {
-        fn_8000ED4C(lbl_803B3DD0);
+        fn_8000ED4C(lbl_803B3DD0.s0);
         return 0;
     }
     return lbl_8043B270[arg0 * 2];
@@ -40,14 +41,14 @@ void fn_8000F6AC(s32 arg0) {
 extern s32 lbl_8043B270[];
 extern u32 lbl_80570C10;
 extern u32 lbl_80570C18;
-extern char lbl_803B3DD0[];
+extern StrPool_803B3DD0 lbl_803B3DD0;
 
 void fn_80388BF0(s32,s32);
 void fn_803B0DFC(s32);
 void fn_80398640(s32);
 u32 i,a,b; s32 end; s32 offset; s32 base; s32 length;
 lbl_8043B270[3]=0x16BD000;
-for(i=0;i<22;i++) {if(!((s32(*)[2])lbl_8043B270)[i][1]) {fn_8000ED4C(lbl_803B3DD0);return;}}
+for(i=0;i<22;i++) {if(!((s32(*)[2])lbl_8043B270)[i][1]) {fn_8000ED4C(lbl_803B3DD0.s0);return;}}
 a=lbl_80570C10;b=lbl_80570C18;
 i=0;
 goto dispatch;
@@ -105,7 +106,7 @@ void fn_8000F8D8(void) {
 M2C_UNK fn_8000ECA8(const void *, ...);
 s32 fn_8000F60C(u32);
 s32 fn_8000F660(u32);
-extern char lbl_803B3DD0[];
+extern StrPool_803B3DD0 lbl_803B3DD0;
 extern char *lbl_803DFBE8[];
 
 f32 total, low, high;
@@ -114,7 +115,7 @@ total = 0.0f;
 low = total;
 high = total;
 for (i = 0; i < 22; i++) {
-fn_8000ECA8(lbl_803B3DD0 + 0x23, lbl_803DFBE8[i], fn_8000F660(i), fn_8000F660(i) + fn_8000F60C(i) - 1, fn_8000F60C(i), (f32)(u32)fn_8000F60C(i) / 1024.0f / 1024.0f);
+fn_8000ECA8(lbl_803B3DD0.s23, lbl_803DFBE8[i], fn_8000F660(i), fn_8000F660(i) + fn_8000F60C(i) - 1, fn_8000F60C(i), (f32)(u32)fn_8000F60C(i) / 1024.0f / 1024.0f);
 total += (f32)(u32)fn_8000F60C(i) / 1024.0f / 1024.0f;
 if ((u32)fn_8000F660(i) >= 0x90000000) {
 high += (f32)(u32)fn_8000F60C(i) / 1024.0f / 1024.0f;
@@ -122,9 +123,9 @@ high += (f32)(u32)fn_8000F60C(i) / 1024.0f / 1024.0f;
 low += (f32)(u32)fn_8000F60C(i) / 1024.0f / 1024.0f;
 }
 }
-fn_8000ECA8(lbl_803B3DD0 + 0x41, low);
-fn_8000ECA8(lbl_803B3DD0 + 0x58, high);
-fn_8000ECA8(lbl_803B3DD0 + 0x6F, total);
+fn_8000ECA8(lbl_803B3DD0.s41, low);
+fn_8000ECA8(lbl_803B3DD0.s58, high);
+fn_8000ECA8(lbl_803B3DD0.s6F, total);
 }
 
 static f32 fn_80059F90(f32 arg0) {
@@ -192,9 +193,4 @@ __declspec(section ".rodata") unsigned char lbl_803B3D50[29] = "[Gnk]WRAM:User1 
 __declspec(section ".rodata") unsigned char lbl_803B3D70[29] = "[Gnk]WRAM:User2           : ";
 __declspec(section ".rodata") unsigned char lbl_803B3D90[29] = "[Gnk]WRAM:User3           : ";
 __declspec(section ".rodata") unsigned char lbl_803B3DB0[29] = "[Gnk]WRAM:User4           : ";
-__declspec(section ".rodata") char lbl_803B3DD0[136] = 
-    "[Gnk][Err]Memory Mapping ID Error.\0"
-    "%s0x%08x-0x%08x,0x%08x,%.2fMB\0"
-    "Mem1 Use Size [%.2f]MB\0"
-    "Mem2 Use Size [%.2f]MB\0"
-    "Total Size [%.2f]MB\0\0\0\0\0";
+__declspec(section ".rodata") StrPool_803B3DD0 lbl_803B3DD0 = { "[Gnk][Err]Memory Mapping ID Error.", "%s0x%08x-0x%08x,0x%08x,%.2fMB", "Mem1 Use Size [%.2f]MB", "Mem2 Use Size [%.2f]MB", "Total Size [%.2f]MB\000\000\000\000\000" };

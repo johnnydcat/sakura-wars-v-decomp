@@ -1,5 +1,6 @@
 /* Functions from 0x800AED0C to 0x800AF588, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803B9168 { char s0[6]; char s6[33]; char s27[25]; char s40[48]; } StrPool_803B9168;
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803EC2F0.h"
 #include "cls/Obj80439418.h"
@@ -13,7 +14,7 @@ extern "C" {
     Obj803DF4E0_MEMBERS
 typedef struct Obj803EC2B0 { Obj803EC2B0_MEMBERS } Obj803EC2B0;
 /* pointee structs (pointer analysis, s58) */
-extern const char lbl_803B9168[];
+extern const StrPool_803B9168 lbl_803B9168;
 extern void *lbl_803EC2F0[];
 
 s32 strlen();
@@ -236,7 +237,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
     switch (arg0->f34) {
     case 0:
         arg0->f4 |= 0x80000000;
-        sprintf((s32) arg0->f68, (void *) lbl_803B9168, arg0->f3C, arg0->f40);
+        sprintf((s32) arg0->f68, (void *) lbl_803B9168.s0, arg0->f3C, arg0->f40);
         if (arg0->f38 != 0) {
             fn_800A8570(arg0->f58, (s32) arg0->f68, 0, 0);
             arg0->f34 = 1;
@@ -325,7 +326,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
         w = arg0->f58->f4;
         if ((w & 0x80000000) == 0) {
             if (w & 0x40000000) {
-                fn_8000ECA8(lbl_803B9168 + 6);
+                fn_8000ECA8(lbl_803B9168.s6);
             }
             w = arg0->f4;
             arg0->f34 = 10;
@@ -366,7 +367,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
         break;
     case 11:
         if (arg0->f50 == 0) {
-            fn_8000ED4C((char *) (lbl_803B9168 + 0x27));
+            fn_8000ED4C((char *) (lbl_803B9168.s27));
             w = arg0->f4;
             arg0->f50 = 1;
             arg0->f4 = (w & 0x7FFFFFFF) | 0x40000000;
@@ -389,7 +390,7 @@ void fn_800AF4F4(Obj803EC2F0 *arg0) {
         fn_8001169C(p);
         arg0->f48 = (s32)NULL;
     }
-    fn_800179FC((s32) arg0, (void *) (lbl_803B9168 + 0x40), arg0->f68);
+    fn_800179FC((s32) arg0, (void *) (lbl_803B9168.s40), arg0->f68);
     arg0->f34 = 2;
 }
 
@@ -416,6 +417,6 @@ void *lbl_803EC2F0[14] = {
 };
 
 /* .rodata 803B9168-803B91D8 */
-extern const char lbl_803B9168[112] = "%s/%s\0[GnuFile][War]Cache write error.\0[GnuFile]Critical error.\0[Gnk][War] %s File Read Error...Retrying.";
+extern const StrPool_803B9168 lbl_803B9168 = { "%s/%s", "[GnuFile][War]Cache write error.", "[GnuFile]Critical error.", "[Gnk][War] %s File Read Error...Retrying.\000\000\000\000\000\000" };
 
 } /* extern "C" */

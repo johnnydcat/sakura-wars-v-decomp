@@ -1,5 +1,6 @@
 /* Functions from 0x80132A84 to 0x80133BF4, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S8019C7D0.h"
 #include "cls/S8019F2E8.h"
@@ -24,29 +25,12 @@ typedef struct Obj803FF5CC {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct S8019F2E8_f4 S8019F2E8_f4;
+typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_8013397C_p T_fn_8013397C_p;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    u8 pC[0x23C]; \
-    u32 f248; \
-    s32 f24C;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    u8 pC[0x58]; \
-    u8 f64[0x4]; \
-    struct S8019F2E8_f4 *f68; \
-    u8 p6C[0x1BC]; \
-    u8 f228[0x18C]; \
-    s32 f3B4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define S8019F2E8_f4_MEMBERS \
     u8 p0[0x94]; \
     s32 f94;
-struct S8019F2E8_f4 { S8019F2E8_f4_MEMBERS };
+struct T_lbl_8056FFBC_f68 { S8019F2E8_f4_MEMBERS };
 #define T_fn_8013397C_p_MEMBERS \
     u8 p0[0x4CC]; \
     s32 f4CC;
@@ -232,10 +216,10 @@ fn_803ABC68(arg0);
 if(arg0->f4&0x40000000) return;
 fn_8013381C(arg0);
 if(arg0->f4CC==11) return;
-obj=(Obj80406E20 *)fn_8019F2E8((void *)((s32)lbl_8056FFBC + 0x64), arg0->f4D0, 0);
+obj=(Obj80406E20 *)fn_8019F2E8((void *)((s32)&lbl_8056FFBC->f64_s), arg0->f4D0, 0);
 arg0->f4D4=obj;
 if(!obj)return;
-list=(void**)((s32)lbl_8056FFBC + 0x228);
+list=(void**)lbl_8056FFBC->f228;
 count=lbl_8056FFBC->f3B4;
 switch(arg0->f4CC){
 case 0:
@@ -415,8 +399,8 @@ void fn_80133174(Obj803FF628 *arg0, s32 arg1) {
     Vfn_80133174_out *out;
     Obj80406E20 *item;
     Obj80406E20 *temp;
-    S8019F2E8_f4 *mg8;
-    S8019F2E8_f4 *mgr;
+    T_lbl_8056FFBC_f68 *mg8;
+    T_lbl_8056FFBC_f68 *mgr;
     void **activeList;
     s32 activeCount;
     void **list;
@@ -468,7 +452,8 @@ void fn_80133174(Obj803FF628 *arg0, s32 arg1) {
             count = lbl_8056FFBC->f3B4;
             list = (void **) (lbl_8056FFBC->f228);
             for (i = 0; i < count; i++) {
-                ((Obj80406E20 *)list[i])->fA4 &= ~0x01000000;
+                Obj80406E20 *vObj80406E20 = (Obj80406E20 *)list[i];
+                vObj80406E20->fA4 &= ~0x01000000;
             }
             fn_801C6614(arg0);
             return;
@@ -508,7 +493,7 @@ void fn_80133174(Obj803FF628 *arg0, s32 arg1) {
     case 0xF:
         n = 0;
         base = (S8019F2E8 *)(lbl_8056FFBC->f64);
-        mgr = (S8019F2E8_f4 *)base->f4;
+        mgr = (T_lbl_8056FFBC_f68 *)base->f4;
         activeList = (void **) (((u8 *)base) + 0x1C4);
         activeCount = base->f350;
         arg0->f4D4 = (Obj80406E20 *)fn_8019F2E8(base, arg0->f4D0, 0);

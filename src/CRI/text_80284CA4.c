@@ -1,5 +1,6 @@
 /* Functions from 0x80284CA4 to 0x8028678C, a part of text_802822F0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct StrPool_803D21E8 { u8 s0[25]; u8 s19[7]; } StrPool_803D21E8;
 #include "cri/sj.h"
 #include "cls/S8024D19C.h"
 #include "cls/S80282BF8.h"
@@ -79,7 +80,7 @@ s32 fn_80284CA4(s32 arg0) {
 }
 
 s32 fn_80284D18(S80284D18 *arg0,s32 *arg1) {
-extern u8 lbl_803D21E8[];
+extern StrPool_803D21E8 lbl_803D21E8;
 s32 fn_802824F0();
 u8 buf[64];
 s32 minor,major,ok,c;
@@ -87,7 +88,7 @@ s8 *p,*q;
 s32 digit,digit2;
 s32 a,b,x,y;
 *arg1=0;
-if(memcmp(arg0->f4+32,lbl_803D21E8,24)!=0) {
+if(memcmp(arg0->f4+32,lbl_803D21E8.s0,24)!=0) {
 arg0->f0=-1;return 0;
 }
 a=fn_802824F0(arg0->f4+0x38,fn_80282748(0x38,0x39));
@@ -97,7 +98,7 @@ x=0;y=0;
 memset(buf,0,64);
 memcpy(buf,arg0->f4+64,64);
 major=0;minor=0;
-p=(s8*)strstr(buf,lbl_803D21E8+0x19);
+p=(s8*)strstr(buf,lbl_803D21E8.s19);
 if(!p) ok=0;
 else {
 p+=4;major=0;
@@ -232,7 +233,7 @@ return result;
 }
 
 s32 fn_802852A8(S8024D19C *arg0,s32 arg1,s32 *arg2) {
-extern u8 lbl_803D21E8[];
+extern StrPool_803D21E8 lbl_803D21E8;
 u8 buf[64];
 s32 major,minor,ok,c;
 s8 *p,*q;
@@ -241,7 +242,7 @@ s32 digit,digit2;
 memset(buf,0,64);
 memcpy(buf,arg0->f4+0x40,64);
 major=0; minor=0;
-p=(s8*)strstr(buf,lbl_803D21E8+0x19);
+p=(s8*)strstr(buf,lbl_803D21E8.s19);
 if(!p) ok=0;
 else {
 p+=4; major=0;
@@ -853,4 +854,4 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 
 /* .rodata of this file (0x803D21E8-0x803D2208), in ROM order; after the code so that the functions see only their extern declarations */
 
-__declspec(section ".rodata") u8 lbl_803D21E8[0x20] = "SofdecStream2           \0Ver.\0\0";
+__declspec(section ".rodata") StrPool_803D21E8 lbl_803D21E8 = { "SofdecStream2           ", "Ver.\000\000" };

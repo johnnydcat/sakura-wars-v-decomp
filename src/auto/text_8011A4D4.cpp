@@ -96,7 +96,9 @@ M2C_UNK fn_8039E270(void *, void *);
 void *fn_8000D7B8(s32);
 void *fn_8036A790(void *);
 M2C_UNK fn_8036AFA8(void *, s32, s32);
-void *fn_801C116C(void);
+/* T_fn_801C116C_ret: the unit's data block fn_801C116C returns */
+typedef struct T_fn_801C116C_ret { s32 f0; u8 p4[0x138]; u32 f13C; } T_fn_801C116C_ret;
+T_fn_801C116C_ret *fn_801C116C(void);
 M2C_UNK fn_8037EDD0(s32, s32, s32);
 s32 fn_8000D760(s32);
 M2C_UNK fn_8000D82C(s32);
@@ -140,7 +142,7 @@ void *fn_8011A4D4(Obj803FD3A0 *arg0, s32 arg1, Obj803F8594 *arg2, s32 arg3, s32 
     }
     fn_8019A248((s32)&arg0->f34, base);
     arg0->f10 = ((u8 *)lbl_803FD3A0);
-    arg0->f34 = ((u8 *)lbl_803FD3A0) + 0x38;
+    arg0->f34 = (u8 *)&lbl_803FD3A0[14];
     arg0->f48 = (Obj803FD3A0_f48 *)(arg1);
     arg0->f4C = arg2;
     arg0->f50 = 0;
@@ -242,8 +244,10 @@ void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
         if (p != NULL) {
             cfg = arg0->f48->f238;
             if (cfg->f39C == 3) {
-                u32 idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
-                T_lbl_8056FFBC_f54 *list = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f54;
+                u32 idx = fn_801C116C()->f13C;
+
+                T_lbl_8056FFBC *vT_lbl_8056FFBC = (T_lbl_8056FFBC *)((void *) lbl_8056FFBC);
+                T_lbl_8056FFBC_f54 *list = vT_lbl_8056FFBC->f54;
                 if (list != NULL) {
                     void **arr = list->f48;
                     if (arr == NULL || idx >= list->f44) {
