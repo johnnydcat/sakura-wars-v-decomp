@@ -1035,7 +1035,7 @@ case 1:
 if(!GetActorAnimationA9B8((S_GetActorAnimationA9B8_801125B8 *)arg0->f2C, (long)0x48, (long)0))break;
 p=(Obj803EC3F8_item *)GetActorAnimationA9B8((S_GetActorAnimationA9B8_801125B8 *)arg0->f2C, (long)0x48, (long)0);
 vA=p->f4;
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 if(owner->f21C==0) p=0;
 else {
 index=fn_801B2D10(owner,0x48);
@@ -1046,7 +1046,7 @@ if(entry!=0){ if(entry->f8<=1) p=0; else p=&entry->f0[1]; }
 else p=0;
 }
 vB=p->f4;
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 if(owner->f21C==0) vC=0;
 else {
 index=fn_801B2D10(owner,0x48);
@@ -1059,10 +1059,10 @@ else vC=0;
 effect=(S801B3040 *)fn_801B3700(arg0->f2C,vC,0x2711,0);
 if(vA!=0&&vB!=0&&effect!=0){
 fn_801B27DC(arg0->f2C,vA);
-fn_801B3040(effect,((Obj80406E20 *)arg0->f2C)->f90,-1);
+fn_801B3040(effect,arg0->f2C->f90,-1);
 effect->fFC = lbl_80572814;
 arg0->f34=2;
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 ((Obj80406E20V*)owner)->m801BE074(0x1A,1,-1);
 arg0->f38=0;
 }
@@ -1072,19 +1072,19 @@ arg0->f38++;
 state=arg0->f38;
 if(0x14<=state){
 if(0x1E>=state){
-((Obj80406E20 *)arg0->f2C)->f1A4 = lbl_805727E8-lbl_8057280C*fn_80381560(state-0x14);
+arg0->f2C->f1A4 = lbl_805727E8-lbl_8057280C*fn_80381560(state-0x14);
 }
 }
 state=arg0->f38;
 if(0x32<=state){
 if(0x3C>=state){
-((Obj80406E20 *)arg0->f2C)->f1A4 = lbl_8057280C*fn_80381560(state-0x32);
+arg0->f2C->f1A4 = lbl_8057280C*fn_80381560(state-0x32);
 }
 }
 state=arg0->f38;
 if(state==0x2D){
 idx=fn_8039E1C8(0x19);
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 spv[0]=owner->fBC;
 spv[1]=owner->fC0;
 spv[2]=owner->fC4;
@@ -1101,7 +1101,7 @@ while(fn_80113F1C(arg0,spv)!=0){
 ++idx;
 if(idx>=0x19)idx=0;
 if(idx==count)break;
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 tbl=(S_GetActorAnimationA9B8_801125B8_f21C *)&lbl_803BCD80[idx*4];
 owner->fBC=tbl->f0;
 owner->fC0=tbl->f4;
@@ -1112,11 +1112,11 @@ owner->fB0|=0x40;
 }
 obj=(void*)fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,1,0);
 if(obj!=0){
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 fn_803A1240(sp8,(u8*)obj+0xBC,&owner->fBC);
 fn_803A1100(sp8,sp8);
 value=fn_801045C4(sp8);
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 owner->fEC=0;
 owner->fF0=value;
 owner->fF4=0;
@@ -1125,20 +1125,20 @@ owner->fB0|=0x40;
 }
 fn_801C8D28(arg0->f2C);
 fn_801CBE8C((s32)arg0->f2C);
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 owner->fDC=owner->fBC;
 owner->fE0=owner->fC0;
 owner->fE4=owner->fC4;
 owner->fE8=owner->fC8;
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 value=fn_80381544(fn_80377728(spv,&owner->fBC)/lbl_80572818)+1;
-owner=(Obj80406E20 *)arg0->f2C;
+owner=arg0->f2C;
 fn_801BFED8(owner,(s16)((s16)value*owner->f7E));
 fn_801C6614(arg0->f2C);
 }
 state=arg0->f38;
 if(state==0x32){
-lastOwner=(Obj80406E20 *)arg0->f2C;
+lastOwner=arg0->f2C;
 if(lastOwner->f21C==0) p=0;
 else {
 index=fn_801B2D10(lastOwner,0x48);
@@ -1153,7 +1153,7 @@ fn_801B27DC(arg0->f2C,p->f4);
 if(arg0->f38>=0x4D){
 fn_801B28A4((s32)arg0->f2C);
 arg0->f38=0;
-((Obj80406E20 *)arg0->f2C)->f1A4 = lbl_805727E8;
+arg0->f2C->f1A4 = lbl_805727E8;
 arg0->f34=1;
 arg0->f4|=0x08000000;
 }
@@ -1173,7 +1173,7 @@ s32 fn_80113F1C(Obj803FC524 *arg0, void *arg1) {
     T_fn_80113F1C_actor *actor;
     BOOL check;
 
-    temp_r6 = (Obj80406E20 *)arg0->f2C;
+    temp_r6 = arg0->f2C;
     count = lbl_8056FFBC->f3B4;
     var_r31 = &lbl_8056FFBC->f228;
     pos[0] = temp_r6->fBC;

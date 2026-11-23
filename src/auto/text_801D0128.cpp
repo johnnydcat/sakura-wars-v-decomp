@@ -84,7 +84,6 @@ typedef struct Obj80407510 { Obj80407510_MEMBERS } Obj80407510;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80407488_fC8 Obj80407488_fC8;
 typedef struct Obj80407510_fCC Obj80407510_fCC;
-typedef struct Obj804074E0_fCC Obj804074E0_fCC;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj80407488_f34 Obj80407488_f34;
 typedef struct Obj80407504_fCC Obj80407504_fCC;
@@ -107,13 +106,6 @@ struct Obj80407488_fC8 { Obj80407488_fC8_MEMBERS };
     u8 p8[0x58]; \
     s32 f60;
 struct Obj80407510_fCC { Obj80407510_fCC_MEMBERS };
-#define Obj804074E0_fCC_MEMBERS \
-    u8 p0[0x5C]; \
-    f32 f5C; \
-    u8 p60[0xC]; \
-    s32 f6C; \
-    s32 f70;
-struct Obj804074E0_fCC { Obj804074E0_fCC_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u32 f0; \
     u8 p4[0x40]; \
@@ -886,7 +878,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
                 arg0->f4 |= 0x400;
                 break;
             }
-            ((Obj804074E0_fCC *)arg0->fCC)->f6C = 1;
+            arg0->fCC->f6C = 1;
             arg0->fAC = 0.0f;
             arg0->f4 |= 0x400;
             arg0->fA8 = 0.0f;
@@ -894,7 +886,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
             goto stateA;
         }
         if (fn_80092B6C(0xC0)) {
-            ((Obj804074E0_fCC *)arg0->fCC)->f70 = 1;
+            arg0->fCC->f70 = 1;
             goto state14;
         }
         if ((arg0->f4 & 0x800) && fn_80092B6C(0x200020)) {
@@ -927,7 +919,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
         s32 n;
         f32 f;
         s32 c;
-        ((Obj804074E0_fCC *)arg0->fCC)->f5C = 1.0f;
+        arg0->fCC->f5C = 1.0f;
         fn_801CFE44(arg0->fCC, 1, 0, 0);
         fn_8000CD34(0x4E64, 0, 0);
         c = 1;

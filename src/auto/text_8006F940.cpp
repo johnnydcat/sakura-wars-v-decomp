@@ -107,7 +107,6 @@ typedef struct T_fn_8006FFBC_cur T_fn_8006FFBC_cur;
 typedef struct T_fn_8006FFBC_o T_fn_8006FFBC_o;
 typedef struct T_fn_80070748_obj T_fn_80070748_obj;
 typedef struct T_fn_80070A14_arg1 T_fn_80070A14_arg1;
-typedef struct T_8006F940_10 T_8006F940_10;
 #define Obj803E7E70_fB0_MEMBERS \
     u8 p0[0x8]; \
     u16 f8; \
@@ -164,10 +163,6 @@ struct T_fn_80070748_obj { T_fn_80070748_obj_MEMBERS };
     u8 p0[0x8]; \
     struct TPushIntArg6FBD4_str *f8;
 struct T_fn_80070A14_arg1 { T_fn_80070A14_arg1_MEMBERS };
-#define T_8006F940_10_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_8006F940_10 { T_8006F940_10_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8006FFBC_e_2 T_fn_8006FFBC_e_2;
 #define T_fn_8006FFBC_e_2_MEMBERS \
@@ -267,7 +262,7 @@ M2C_UNK fn_8006FA7C(Obj803E7E70 *arg0) {
     arg0->fB0 = 0;
     arg0->fB4 = 0;
     arg0->fB8 = 0;
-    fn_8006FB40((s32) arg0, (T8006FB40_arg1 *)((char *) arg0 + 0x9C));
+    fn_8006FB40((s32) arg0, (T8006FB40_arg1 *)arg0->f9C);
 }
 
 void fn_8006FA9C(Obj803E7E70 *arg0) {
@@ -280,7 +275,7 @@ void fn_8006FA9C(Obj803E7E70 *arg0) {
             fn_8006FB64(arg0, (T_fn_8006FFBC_e *)((arg0->f94) + ofs));
         }
     }
-    fn_8006FB64(arg0, (T_fn_8006FFBC_e *)((u8 *)arg0 + 0x9C));
+    fn_8006FB64(arg0, (T_fn_8006FFBC_e *)arg0->f9C);
     obj = ((Obj803DFE00V *)arg0->fB8);
     if (obj != 0) {
         obj->m800074F8();
@@ -855,7 +850,7 @@ void *fn_80070AD0(Obj803E7E00 *arg0, M2C_UNK arg1, s32 arg2) {
     if (p != 0) {
         p = (Obj803E7E70 *)(fn_8006F940(p, (void *)arg0, arg2));
     }
-    arg0->f38 = p;
+    arg0->f38 = (Obj803DFE00 *)p;
     return arg0;
 }
 
@@ -881,17 +876,17 @@ s32 fn_80070BD8(s32 arg0, s32 arg1) {
 }
 
 void fn_80070BE8(Obj803E7E00 *arg0) {
-    if (((T_8006F940_10 *)(arg0)->f38)->f4 & 0x80000000) {
+    if ((arg0)->f38->f4 & 0x80000000) {
         arg0->f4 = arg0->f4 | 0x80000000;
     } else {
         arg0->f4 = arg0->f4 & 0x7FFFFFFF;
     }
-    if (((T_8006F940_10 *)(arg0)->f38)->f4 & 0x20000000) {
+    if ((arg0)->f38->f4 & 0x20000000) {
         arg0->f4 = arg0->f4 | 0x20000000;
     } else {
         arg0->f4 = arg0->f4 & 0xDFFFFFFF;
     }
-    if (((T_8006F940_10 *)(arg0)->f38)->f4 & 0x40000000) {
+    if ((arg0)->f38->f4 & 0x40000000) {
         arg0->f4 = arg0->f4 | 0x40000000;
         return;
     }

@@ -9,7 +9,7 @@
     void *f34; \
     u8 p38[0x10]; \
     s32 f48; \
-    void *f4C; \
+    struct S801C0370 *f4C; \
     u8 p50[0x8]; \
     s32 f58;
 typedef struct Obj804057D8 { Obj804057D8_MEMBERS } Obj804057D8;

@@ -33,7 +33,6 @@ typedef struct T_fn_8013F7CC_cur T_fn_8013F7CC_cur;
 typedef struct T_fn_8013F7CC_p T_fn_8013F7CC_p;
 typedef struct T_fn_8013FE0C_obj T_fn_8013FE0C_obj;
 typedef struct T_fn_8013FE0C_table T_fn_8013FE0C_table;
-typedef struct T_fn_8014026C_o T_fn_8014026C_o;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     void *f80;
@@ -87,10 +86,6 @@ struct T_fn_8013FE0C_obj { T_fn_8013FE0C_obj_MEMBERS };
     u32 f80; \
     void **f84;
 struct T_fn_8013FE0C_table { T_fn_8013FE0C_table_MEMBERS };
-#define T_fn_8014026C_o_MEMBERS \
-    u8 p0[0xB0]; \
-    u32 fB0;
-struct T_fn_8014026C_o { T_fn_8014026C_o_MEMBERS };
 
 extern void *lbl_80400E50[];
 extern void *lbl_80400EAC[];
@@ -689,7 +684,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     arg0->f14 = &lbl_80400EAC[3];
     arg0->f34 = 0;
     arg0->f38_f = 0.0f;
-    obj = (Obj80406808 *)arg0->f2C;
+    obj = arg0->f2C;
     if (obj->f21C == NULL) {
         value = 0;
     } else {
@@ -715,7 +710,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     fn_801C8D28(actor);
     fn_8039E270(&obj->f114, (u8 *) actor + 0x150);
     obj->fE8_1 |= 2;
-    if (((u32)((Obj80406808 *)arg0->f2C)->f9C) == 4U) {
+    if (((u32)arg0->f2C->f9C) == 4U) {
         val = 2;
     } else {
         val = fn_8039E1C8(2);
@@ -725,7 +720,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     i = 0;
     p = (void **) ((s32)lbl_8056FFBC + 0x228);
     while (i < lbl_8056FFBC->f3B4) {
-        T_fn_8014026C_o *o = (T_fn_8014026C_o *)(*p);
+        Obj80406808 *o = (Obj80406808 *)(*p);
         if (o != arg0->f2C) {
             o->fB0 |= 1;
         }
@@ -740,14 +735,14 @@ void *fn_80140420(Obj80400EAC *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     void **p;
     u32 i;
-    T_fn_8014026C_o *obj;
+    Obj80406808 *obj;
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80400EAC);
         arg0->f14 = &lbl_80400EAC[3];
         p = (void **)((s32)lbl_8056FFBC + 0x228);
         if (p != NULL) {
             for (i = 0; i < lbl_8056FFBC->f3B4; p++, i++) {
-                obj = (T_fn_8014026C_o *)*p;
+                obj = (Obj80406808 *)*p;
                 if (obj != arg0->f2C) {
                     obj->fB0 &= ~1;
                 }
@@ -778,7 +773,7 @@ void fn_801404FC(Obj80400EAC *arg0) {
  } else {
  start:
  fn_801A5B18(arg0->f2C,6,0,0,1,0.0f);
- p=(Obj80406808 *)arg0->f2C;
+ p=arg0->f2C;
  fn_801BFED8(p,p->f7E);
  arg0->f4|=0x08000000;
  arg0->f34++;

@@ -1,5 +1,10 @@
 #ifndef CLS_OBJ80401BA0_H
 #define CLS_OBJ80401BA0_H
+/* Obj80401BA0_f194: (moved here from auto/text_801499A8.cpp, was Obj80401BA0_f194) */
+typedef struct Obj80401BA0_f194 {
+    u8 p0[0x454];
+    s32 f454;
+} Obj80401BA0_f194;
 /* Obj80401BA0: vtable lbl_80401BA0 (auto/text_801499A8.cpp); ctor/dtor fn_801499B8; alloc size 0x19C */
 #define Obj80401BA0_MEMBERS \
     s32 f0; \
@@ -24,7 +29,7 @@
     u8 p16C[0x1C]; \
     s32 f188; \
     u8 p18C[0x8]; \
-    void *f194; \
+    struct Obj80401BA0_f194 *f194; \
     f32 f198;
 typedef struct Obj80401BA0 { Obj80401BA0_MEMBERS } Obj80401BA0;
 #endif

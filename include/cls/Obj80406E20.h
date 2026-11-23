@@ -5,6 +5,32 @@
 #include "cls/S8019F284.h"
 #include "cls/Obj803E70C4.h"
 #include "cls/Obj80438A40.h"
+/* Obj80406E20_f240: the actor's placement record (an entry of the map's unit table; fn_801A3E10's last argument) */
+typedef struct Obj80406E20_f240 {
+    u8 p0[0x4];
+    s32 f4; /* unit id */
+    u32 f8[2];
+    volatile s32 f10;
+    u32 f14;
+    f32 f18; /* position */
+    f32 f1C;
+    f32 f20;
+    f32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    f32 f38;
+    f32 f3C;
+    f32 f40;
+    f32 f44;
+    s32 f48;
+} Obj80406E20_f240;
+/* Obj80406E20_f3F0: the objects at Obj80406E20.f3F0 / f3F4 (f20 is set to the actor's f1A8) */
+typedef struct Obj80406E20_f3F0 {
+    u8 p0[0x20];
+    void *f20;
+} Obj80406E20_f3F0;
 /* Obj80406E20: vtable lbl_80406E20 (auto/text_801BD224.cpp); ctor/dtor fn_801A3E10; base Obj803DFE00 */
 /* Obj80406E20_HEAD_MEMBERS: the members of the actor base, 0x0-0x4CC */
 #define Obj80406E20_HEAD_MEMBERS \
@@ -16,7 +42,7 @@
 #define Obj80406E20_HEAD38_MEMBERS \
     s32 f38; \
     u8 p3C[0x4]; \
-    void *f40; \
+    struct Obj803DFE00 *f40; \
     u8 p44[0x4]; \
     s32 f48; \
     s32 f4C; \
@@ -116,10 +142,10 @@
     s32 f1E0; \
     u8 p1E4[0x8]; \
     void *f1EC; \
-    u8 p1F0[0x8]; \
-    s32 f1F8; \
-    s32 f1FC; \
-    u8 p200[0x18]; \
+    union { \
+        void *f1F0[10]; /* Obj80406E20V objects, released by fn_801A4820 */ \
+        struct { u8 p1F0[0x8]; s32 f1F8; s32 f1FC; }; \
+    }; \
     s32 f218; \
     struct Obj803EC3F8 *f21C; \
     void *f220; \
@@ -130,7 +156,7 @@
     s32 f234; \
     void *f238; \
     s32 f23C; \
-    void *f240; \
+    struct Obj80406E20_f240 *f240; \
     u8 p244[0x20]; \
     f32 f264; \
     f32 f268; \
@@ -182,8 +208,8 @@
     s32 f3E4; \
     void *f3E8; \
     s32 f3EC; \
-    void *f3F0; \
-    void *f3F4; \
+    struct Obj80406E20_f3F0 *f3F0; \
+    struct Obj80406E20_f3F0 *f3F4; \
     s32 f3F8; \
     s32 f3FC; \
     void *f400; \
@@ -211,7 +237,7 @@
     f32 f4B0; \
     f32 f4B4; \
     f32 f4B8; \
-    void *f4BC; \
+    struct Obj80407188 *f4BC; \
     s32 f4C0; \
     s32 f4C4; \
     s32 f4C8;
@@ -340,7 +366,21 @@ typedef struct Obj803FA008 { Obj803FA008_MEMBERS } Obj803FA008;
 typedef struct Obj803FA2B8 { Obj803FA2B8_MEMBERS } Obj803FA2B8;
 /* Obj803FA7D8: vtable lbl_803FA7D8 (auto/text_80102CBC.cpp); ctor/dtor fn_80102CBC; alloc size 0x5A8; base Obj80406E20 */
 #define Obj803FA7D8_MEMBERS \
-    Obj80406E20_MEMBERS
+    Obj80406E20_HEAD_MEMBERS \
+    /* own tail */ \
+    s32 f4CC[8]; /* per unit slot (1..7): a countdown, -1 = idle */ \
+    struct Obj80406E20 **f4EC; /* the unit table at lbl_8056FFBC + 0xBB4, f4F0 entries */ \
+    s32 f4F0; \
+    s32 f4F4; \
+    s32 f4F8; \
+    s32 f4FC; \
+    s32 f500; \
+    s32 f504; \
+    s32 f508; \
+    u8 f50C[0x80]; /* block the units' f3D4 point at; cleared with f58C..f5A7 (0x9C bytes) */ \
+    s32 f58C; \
+    s32 f590; \
+    u8 p594[0x14];
 typedef struct Obj803FA7D8 { Obj803FA7D8_MEMBERS } Obj803FA7D8;
 /* Obj803FAD10: vtable lbl_803FAD10 (auto/text_80104E44.c); ctor/dtor fn_80104E44; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803FAD10_MEMBERS \

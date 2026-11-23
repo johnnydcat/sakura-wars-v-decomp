@@ -9,12 +9,12 @@ typedef struct Obj803EAD30 { Obj803EAD30_MEMBERS } Obj803EAD30;
 /* Obj803E7E00: vtable lbl_803E7E00 (auto/text_8006F940.cpp); ctor/dtor fn_80070AD0, fn_80070B48; alloc size 0x3C; base Obj803EAD30 */
 #define Obj803E7E00_MEMBERS \
     Obj803EAD30_MEMBERS \
-    void *f38;
+    struct Obj803DFE00 *f38;
 typedef struct Obj803E7E00 { Obj803E7E00_MEMBERS } Obj803E7E00;
 /* Obj803EAF14: vtable lbl_803EAF14 (auto/text_80097850.cpp); ctor/dtor fn_80097D50, fn_80097DE0; alloc size 0x3C; base Obj803EAD30 */
 #define Obj803EAF14_MEMBERS \
     Obj803EAD30_MEMBERS \
-    void *f38;
+    struct Obj803DFE00 *f38;
 typedef struct Obj803EAF14 { Obj803EAF14_MEMBERS } Obj803EAF14;
 /* Obj803EB074: vtable lbl_803EB074 (auto/text_8009802C.cpp); ctor/dtor fn_800985C4, fn_80098654; alloc size 0x3C; base Obj803EAD30 */
 #define Obj803EB074_MEMBERS \

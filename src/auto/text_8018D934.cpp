@@ -752,7 +752,7 @@ if(index>=table->f18->f8)p=(S801B3040 *)0;
 else p=(S801B3040 *)&table->f1C[index];
 if(p){if(((V_fn_8018E66C_p *)p)->f9==0)resource=0;else resource=((void*)p->f4);}else resource=0;}
 for(i=0;i<count;list++,i++){
-actor=(S8018DC50_p *)(*list);p=(S801B3040 *)((Obj80406E20 *)arg0->f4C)->f1BC;
+actor=(S8018DC50_p *)(*list);p=(S801B3040 *)arg0->f4C->f1BC;
 if(((V_fn_8018E66C_p *)p)->f8==0)p=(S801B3040 *)0;else p=(S801B3040 *)p->f0;
 if(p)scale=fn_80381588(p->f1C>>16);else scale=5.0f;
 source=(Obj80406E20 *)arg0->f4C;mode=1;

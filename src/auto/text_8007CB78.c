@@ -15,21 +15,6 @@
     u32 f20; \
     u32 f24;
 typedef struct TChunkSize_p_ { TChunkSize_p__MEMBERS } TChunkSize_p_;
-/* T_fn_8007DF10_q: one 16-byte animation item */
-#define T_fn_8007DF10_q_MEMBERS \
-    s16 f0; \
-    s16 f2; \
-    s16 f4; \
-    s16 f6; \
-    u8 p8[0x8];
-struct T_fn_8007DF10_q { T_fn_8007DF10_q_MEMBERS };
-/* T8007D0B8_entry: object behind fn_8007D0B8:entry (inferred from its accesses, s51) */
-#define T8007D0B8_entry_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    s32 f8; \
-    struct T_fn_8007DF10_q fC[1];
-typedef struct T8007D0B8_entry { T8007D0B8_entry_MEMBERS } T8007D0B8_entry;
 /* T8007DF10_arg0: object behind fn_8007DF10:arg0, fn_8007DF10:arg0_ (inferred from its accesses, s51) */
 #define T8007DF10_arg0_MEMBERS \
     u8 p0[0x4]; \
@@ -47,7 +32,7 @@ typedef struct T8007D0B8_entry { T8007D0B8_entry_MEMBERS } T8007D0B8_entry;
     struct T8007DF10_node * fD4; \
     u8 pD8[0xC]; \
     s32 fE4; \
-    struct T8007D0B8_entry *fE8[16]; \
+    struct Obj803E8C50_anim *fE8[16]; \
     u8 p128[0x410]; \
     struct T8007DF10_node * f538;
 typedef struct T8007DF10_arg0 { T8007DF10_arg0_MEMBERS } T8007DF10_arg0;
@@ -69,27 +54,8 @@ typedef struct T8007DF10_node { T8007DF10_node_MEMBERS } T8007DF10_node;
     u8 p14[0x538]; \
     void *f54C;
 typedef struct T8007E744_p { T8007E744_p_MEMBERS } T8007E744_p;
-/* a float word byte-swapped in place as an integer */
-typedef union F32Bits8007 { f32 f; u32 u; } F32Bits8007;
 /* sync chunk payload: two floats stored byte-swapped */
-typedef struct SyncChunk8007 { F32Bits8007 f0; F32Bits8007 f4; } SyncChunk8007;
-/* TChunkSize_p: object behind ChunkSize:p, fn_8007D0B8:effectHeader, fn_8007D0B8:header, fn_8007D0B8:new_var (inferred from its accesses, s51) */
-#define TChunkSize_p_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    s16 f8; \
-    s16 fA; \
-    s16 fC; \
-    s16 fE; \
-    F32Bits8007 f10; \
-    F32Bits8007 f14; \
-    F32Bits8007 f18; \
-    F32Bits8007 f1C; \
-    F32Bits8007 f20; \
-    F32Bits8007 f24; \
-    u32 f28; \
-    u32 f2C;
-typedef struct TChunkSize_p { TChunkSize_p_MEMBERS } TChunkSize_p;
+typedef struct SyncChunk8007 { Obj803E8C50_f32 f0; Obj803E8C50_f32 f4; } SyncChunk8007;
 /* S_ChunkNext_8007CB78: first parameter of ChunkNext, ChunkSize */
 #define S_ChunkNext_8007CB78_MEMBERS \
     u8 p0[0x4]; \
@@ -107,7 +73,6 @@ typedef struct S_ChunkPayload_8007CB78 { S_ChunkPayload_8007CB78_MEMBERS } S_Chu
     T8007E744_p *f94;
 typedef struct S8007E744 { S8007E744_MEMBERS } S8007E744;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8007DF10_q T_fn_8007DF10_q;
 
 
 /* pointee structs (pointer analysis, s58) */
@@ -197,33 +162,33 @@ void fn_8007CBF8(Obj803E8C50 *arg0) {
     arg0->f534 = 0;
     arg0->fE0 = 0;
     arg0->fE4 = 0;
-    arg0->fE8 = 0;
-    arg0->fEC = 0;
-    arg0->fF0 = 0;
-    arg0->fF4 = 0;
-    arg0->fF8 = 0;
-    arg0->fFC = 0;
-    arg0->f100 = 0;
-    arg0->f104 = 0;
-    arg0->f108 = 0;
-    arg0->f10C = 0;
-    arg0->f110 = 0;
-    arg0->f114 = 0;
-    arg0->f118 = 0;
-    arg0->f11C = 0;
-    arg0->f120 = 0;
-    arg0->f124 = 0;
+    arg0->fE8[0] = 0;
+    arg0->fE8[1] = 0;
+    arg0->fE8[2] = 0;
+    arg0->fE8[3] = 0;
+    arg0->fE8[4] = 0;
+    arg0->fE8[5] = 0;
+    arg0->fE8[6] = 0;
+    arg0->fE8[7] = 0;
+    arg0->fE8[8] = 0;
+    arg0->fE8[9] = 0;
+    arg0->fE8[10] = 0;
+    arg0->fE8[11] = 0;
+    arg0->fE8[12] = 0;
+    arg0->fE8[13] = 0;
+    arg0->fE8[14] = 0;
+    arg0->fE8[15] = 0;
     arg0->f528 = 0;
     arg0->f52C = 1.0f;
     arg0->f530 = 0.0f;
     arg0->f538 = 0;
     arg0->f540 = 0;
     arg0->f53C = 0;
-    fn_8037EEDC(arg0->pA0, 0, 0x30);
-    arg0->fAC = 0x280;
-    arg0->fAE = 0x1E0;
-    arg0->fB0 = 1.0f;
-    arg0->fB4 = 1.0f;
+    fn_8037EEDC(&arg0->fA0, 0, 0x30);
+    arg0->fA0.fC = 0x280;
+    arg0->fA0.fE = 0x1E0;
+    arg0->fA0.f10.f = 1.0f;
+    arg0->fA0.f14.f = 1.0f;
 }
 
 void *fn_8007CCD8(Obj803E8C50 *arg0, s32 arg1) {
@@ -378,20 +343,20 @@ T8007E744_p *chunk; u8 *end;
 s32 resultError,resultEarly,resultDone;
 u32 v0,v1;f32 f0,f1,f2,f3,f4,f5;u32 v2,v3,a,b,c,d;f32 f6,f7;
 s16 h0,h1,h2,h3,j0,j1,j2,j3;u16 h4,h5;
-TChunkSize_p *header;
+Obj803E8C50_plane *header;
 SyncChunk8007 *sync;
-T8007D0B8_entry *entry;
-T_fn_8007DF10_q *items;
+Obj803E8C50_anim *entry;
+Obj803E8C50_animItem *items;
 u8 *found;
 T8007E744_p *node;
 V_fn_8007D0B8_p *p;
-T_fn_8007DF10_q *it;
+Obj803E8C50_animItem *it;
 T8007E744_p *prev;
-T_fn_8007DF10_q *it2;
+Obj803E8C50_animItem *it2;
 s32 size,id1,id2,i,j,index,count;
 u32 flags;
 Obj803E8C50 *obj=arg0;
-TChunkSize_p *new_var;
+Obj803E8C50_plane *new_var;
 switch(obj->f58){
 case -1:
 error:
@@ -419,7 +384,7 @@ obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 20:
 plane:
 obj->f58=20;
-header=(TChunkSize_p *)(ChunkPayload((S_ChunkPayload_8007CB78 *)obj->f540));
+header=(Obj803E8C50_plane *)(ChunkPayload((S_ChunkPayload_8007CB78 *)obj->f540));
 v0=header->f0;header->f0=__lwbrx(&v0,0);
 v1=header->f4;header->f4=__lwbrx(&v1,0);
 h0=header->f8;header->f8=__lhbrx(&h0,0);
@@ -434,9 +399,9 @@ f4=header->f20.f;header->f20.u=__lwbrx(&f4,0);
 f5=header->f24.f;header->f24.u=__lwbrx(&f5,0);
 v2=header->f28;header->f28=__lwbrx(&v2,0);
 v3=header->f2C;header->f2C=__lwbrx(&v3,0);
-fn_8037EDD0(obj->pA0,header,0x30);
+fn_8037EDD0(&obj->fA0,header,0x30);
 if(header->f2C){
-fn_8037EDD0(obj->p128,(u8 *)header+header->f0,header->f2C);
+fn_8037EDD0(obj->f128,(u8 *)header+header->f0,header->f2C);
 obj->f528=0;
 flags=header->f28&0xf00;
 if(flags==0x100||flags==0x800)goto pal16; /* goto ladder: a switch compiles to a different compare sequence */
@@ -457,7 +422,7 @@ goto unknown;
 graphic:{p=(V_fn_8007D0B8_p *)((u8*)fn_8001787C(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_800AC25C(p,obj,chunk));obj->fD0=p;}
 continue;
 animation:{
-entry=(T8007D0B8_entry *)(ChunkPayload((S_ChunkPayload_8007CB78 *)chunk));
+entry=(Obj803E8C50_anim *)(ChunkPayload((S_ChunkPayload_8007CB78 *)chunk));
 a=entry->f0;entry->f0=__lwbrx(&a,0);
 b=entry->f4;entry->f4=__lwbrx(&b,0);
 c=entry->f8;entry->f8=__lwbrx(&c,0);
@@ -469,10 +434,10 @@ j2=it2->f4;it2->f4=__lhbrx(&j2,0);
 j3=it2->f6;it2->f6=__lhbrx(&j3,0);
 }
 size=(u8 *)items+entry->f8*16-(u8 *)entry;
-M2C_FIELD((u8*)obj+obj->fE4*4,void**,0xe8)=fn_80010E2C(size,0);
-fn_8037EDD0(M2C_FIELD((u8*)obj+obj->fE4*4,void**,0xe8),entry,size);
+obj->fE8[obj->fE4]=fn_80010E2C(size,0);
+fn_8037EDD0(obj->fE8[obj->fE4],entry,size);
 if(obj->f4&0x4000){
-M2C_FIELD(M2C_FIELD((u8*)obj+obj->fE4*4,void**,0xe8),s32*,4)=obj->f94;
+obj->fE8[obj->fE4]->f4=obj->f94;
 found=(u8*)fn_800A8D38((u8 *)entry+entry->f0,0x4d444347,0,0);
 node=(T8007E744_p *)((u8*)fn_8000D760(20));node->f0=entry->f4;node->f4=items->f2;
 p=(V_fn_8007D0B8_p *)((u8*)fn_8001787C(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_800AC25C(p,obj,found));node->f8=(T8007E744_p *)p;
@@ -531,9 +496,9 @@ case 40:
 camera:
 obj->f58=40;
 if(obj->f534){fn_800179FC(obj,"Create Multiple Click");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
-header=(TChunkSize_p *)obj->f540;size=ChunkSize((S_ChunkNext_8007CB78 *)header);
+header=(Obj803E8C50_plane *)obj->f540;size=ChunkSize((S_ChunkNext_8007CB78 *)header);
 p=(V_fn_8007D0B8_p *)((u8*)fn_80010E2C(size,0));obj->f534=p;if(p)fn_8037EDD0(p,obj->f540,size);
-new_var=(TChunkSize_p *)(ChunkPayload(obj->f534));header=new_var;
+new_var=(Obj803E8C50_plane *)(ChunkPayload(obj->f534));header=new_var;
 h4=((TChunkSize_p_ *)header)->f0;((TChunkSize_p_ *)header)->f0=__lhbrx(&h4,0);
 h5=((TChunkSize_p_ *)header)->f2;((TChunkSize_p_ *)header)->f2=__lhbrx(&h5,0);
 p=(V_fn_8007D0B8_p *)&header->f4;for(i=0;i<((TChunkSize_p_ *)header)->f2;i++,p++){d=((u32)((T8007E744_p *)p)->f0);((T8007E744_p *)p)->f0=__lwbrx(&d,0);}
@@ -542,7 +507,7 @@ case 50:
 palette:
 obj->f58=50;
 if(obj->fE0){fn_800179FC(obj,"Create Multiple Palette");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
-header=(TChunkSize_p *)obj->f540;size=ChunkSize((S_ChunkNext_8007CB78 *)header);
+header=(Obj803E8C50_plane *)obj->f540;size=ChunkSize((S_ChunkNext_8007CB78 *)header);
 p=(V_fn_8007D0B8_p *)((u8*)fn_80010E2C(size,0));obj->fE0=p;if(p)fn_8037EDD0(p,obj->f540,size);
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 60:
@@ -582,13 +547,13 @@ void fn_8007DF10(void *arg0_) {
     void *found;
     T8007DF10_arg0 *arg0 = arg0_;
     T8007DF10_node *p;
-    T8007D0B8_entry *anim;
-    T8007D0B8_entry *entry;
+    Obj803E8C50_anim *anim;
+    Obj803E8C50_anim *entry;
     T8007DF10_node *node;
     struct {S_ChunkPayload_8007CB78 *value;} chunk;
-    T_fn_8007DF10_q *q;
-    T_fn_8007DF10_q *items;
-    TChunkSize_p *pay;
+    Obj803E8C50_animItem *q;
+    Obj803E8C50_animItem *items;
+    Obj803E8C50_plane *pay;
     S_ChunkPayload_8007CB78 *plchunk;
     s32 count, i, j, n;
     u32 raw;
@@ -669,7 +634,7 @@ void fn_8007DF10(void *arg0_) {
         if (arg0->f538 != NULL) {
             plchunk = fn_80077FA8(arg0->f538);
             raw = plchunk->f8;
-            pay = (TChunkSize_p *)(((u8 *)plchunk) + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+            pay = (Obj803E8C50_plane *)(((u8 *)plchunk) + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
             v0 = pay->f0; pay->f0 = __lwbrx(&v0, 0);
             v1 = pay->f4; pay->f4 = __lwbrx(&v1, 0);
             h0 = pay->f8; pay->f8 = __lhbrx(&h0, 0);
@@ -690,7 +655,7 @@ void fn_8007DF10(void *arg0_) {
             found = NULL;
             while (chunk.value != NULL) {
                 raw = chunk.value->f8;
-                anim = (T8007D0B8_entry *)((u8 *) chunk.value + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+                anim = (Obj803E8C50_anim *)((u8 *) chunk.value + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
                 a = anim->f0; anim->f0 = __lwbrx(pa, 0);
                 b = anim->f4; anim->f4 = __lwbrx(pb, 0);
                 c = anim->f8; anim->f8 = __lwbrx(pc, 0);

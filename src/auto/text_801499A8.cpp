@@ -50,7 +50,6 @@ typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Tgroup_find_w_id_f80 Tgroup_find_w_id_f80;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct Obj80401BA0_f194 Obj80401BA0_f194;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_801499A8_10 T_801499A8_10;
@@ -97,10 +96,6 @@ struct Tgroup_find_w_id_f80 { Tgroup_find_w_id_f80_MEMBERS };
     u8 p10[0x238]; \
     s32 f248;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define Obj80401BA0_f194_MEMBERS \
-    u8 p0[0x454]; \
-    s32 f454;
-struct Obj80401BA0_f194 { Obj80401BA0_f194_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -488,7 +483,7 @@ void fn_8014A244(Obj80401BA0 *arg0, s32 arg1) {
     if (temp_r3 == 0) {
         return;
     }
-    arg0->f194 = (void *)temp_r3;
+    arg0->f194 = (Obj80401BA0_f194 *)temp_r3;
     arg0->f4C = 1;
 }
 
@@ -502,7 +497,7 @@ flag=0;
 if ((u32)(value-2)<=1) flag=1;
 if(flag) return;
 result=lbl_8056FFBC->f68;
-if(result){arg0->f194=(void *)result;arg0->f198=farg0;}
+if(result){arg0->f194=(Obj80401BA0_f194 *)result;arg0->f198=farg0;}
 }
 #pragma global_optimizer reset
 
@@ -518,7 +513,7 @@ void fn_8014A30C(Obj80401BA0 *arg0) {
     if (self->f4 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         temp_r5 = lbl_8056FFBC->f68;
         if (temp_r5 != 0) {
-            arg0->f194 = (void *)temp_r5;
+            arg0->f194 = (Obj80401BA0_f194 *)temp_r5;
             arg0->f4 |= 4;
             arg0->f4C = 1;
         }
@@ -630,14 +625,14 @@ void fn_8014A4C4(Obj80401BA0 *arg0)
       {
         arg0->f4 &= ~2;
         ret = fn_8014AF38(arg0, 0);
-        id = fn_8014AAD4(arg0, 1, ((Obj80401BA0_f194 *)(arg0->f194))->f454);
+        id = fn_8014AAD4(arg0, 1, arg0->f194->f454);
         removed = ret | fn_8014AF38(arg0, 2);
       }
     }
     else
     {
       arg0->f4 |= 2;
-      id = fn_8014AAD4(arg0, 1, ((Obj80401BA0_f194 *)(arg0->f194))->f454);
+      id = fn_8014AAD4(arg0, 1, arg0->f194->f454);
     }
     arg0->f198 = (-1.0f);
     arg0->f4 &= ~8;

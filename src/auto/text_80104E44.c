@@ -691,7 +691,7 @@ offset=lbl_8057265C;
 base=lbl_80572658;
 for(i=0;i<4;i++){
 f32 x=base+(scale*fn_80381560(i)+offset);
-if(((Obj803FACE4_f2C *)arg0->f2C)->fBC<x){
+if(arg0->f2C->fBC<x){
 arg0->f3C=i;
 break;
 }

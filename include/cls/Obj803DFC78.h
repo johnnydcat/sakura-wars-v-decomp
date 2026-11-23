@@ -12,6 +12,16 @@ typedef struct T_Obj803DFC78_44 { T_Obj803DFC78_44_MEMBERS } T_Obj803DFC78_44;
 #define T_Obj803DFC78_6C_MEMBERS \
     void *f0;
 typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
+/* Obj803DFC78_Stream: an ADX stream slot of Obj803DFC78 (0x118 bytes) */
+typedef struct Obj803DFC78_Stream {
+    s32 f0; /* ADXT handle */
+    s32 f4; /* work buffer */
+    u32 f8; /* work size */
+    f32 fC; /* volume */
+    f32 f10; /* target volume */
+    f32 f14; /* fade speed */
+    char f18[0x100]; /* file name */
+} Obj803DFC78_Stream;
 /* Obj803DFC78: vtable lbl_803DFC78 (auto/text_80011DF4.cpp); ctor/dtor fn_80012208, fn_80012554; alloc size 0x7A0; base Obj803DFE00 */
 #define Obj803DFC78_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -63,14 +73,7 @@ typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
     u8 f2E0[0xC]; /* nw4r::snd::SoundArchivePlayer (0x2E0-0x3CC), its SoundStartable base at 0x2EC */ \
     u8 f2EC[0xE0]; \
     u8 f3CC[0x2C]; /* nw4r::snd::SoundHeap (0x3CC-0x418) */ \
-    s32 f3F8; \
-    s32 f3FC; \
-    s32 f400; \
-    s32 f404; \
-    s32 f408; \
-    s32 f40C; \
-    s32 f410; \
-    s32 f414; \
+    void *f3F8[8]; /* sound handles (each points at the sound), siblings of f418 */ \
     void *f418[8]; /* sound handles (__construct_array 4 x 8) */ \
     s32 f438; \
     s32 f43C; \
@@ -78,15 +81,8 @@ typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
     s32 f444; \
     s32 f448; \
     s32 f44C; \
-    u8 p450[0x18]; \
-    char f468[0x218]; /* file name buffer */ \
-    s32 f680; \
-    s32 f684; \
-    u32 f688; \
-    f32 f68C; \
-    f32 f690; \
-    f32 f694; \
-    char f698[0x100]; /* message text */ \
+    Obj803DFC78_Stream f450[2]; /* the two voice streams */ \
+    Obj803DFC78_Stream f680[1]; /* the music stream */ \
     s32 f798; \
     s32 f79C;
 typedef struct Obj803DFC78 { Obj803DFC78_MEMBERS } Obj803DFC78;

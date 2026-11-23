@@ -19,11 +19,75 @@ typedef struct Obj803F89F4 { Obj803F89F4_MEMBERS } Obj803F89F4;
 typedef struct Obj803F9D84 { Obj803F9D84_MEMBERS } Obj803F9D84;
 /* Obj803FA28C: vtable lbl_803FA28C (auto/text_8010106C.cpp); ctor/dtor fn_8010131C, fn_801013D0; alloc size 0x40; base Obj804013B8 */
 #define Obj803FA28C_MEMBERS \
-    Obj804013B8_MEMBERS
+    /* Obj804013B8 (cls) members, with f2C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f20; f32 f20_f; }; \
+    s32 f24; \
+    s32 f28; \
+    struct Obj80406808 *f2C; \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    union { s32 f40; f32 f40_f; }; \
+    union { s32 f44; f32 f44_f; }; \
+    union { s32 f48; f32 f48_f; }; \
+    union { s32 f4C; f32 f4C_f; }; \
+    union { s32 f50; f32 f50_f; }; \
+    union { s32 f54; f32 f54_f; }; \
+    union { s32 f58; f32 f58_f; }; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    union { s32 f70; f32 f70_f; }; \
+    union { s32 f74; f32 f74_f; }; \
+    union { s32 f78; f32 f78_f; }; \
+    union { s32 f7C; f32 f7C_f; };
 typedef struct Obj803FA28C { Obj803FA28C_MEMBERS } Obj803FA28C;
 /* Obj803FACE4: vtable lbl_803FACE4 (auto/text_80104E44.c); ctor/dtor fn_80105974, fn_80105A74; alloc size 0x44; base Obj804013B8 */
 #define Obj803FACE4_MEMBERS \
-    Obj804013B8_MEMBERS
+    /* Obj804013B8 (cls) members, with f2C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f20; f32 f20_f; }; \
+    s32 f24; \
+    s32 f28; \
+    struct Obj80406808 *f2C; \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    union { s32 f40; f32 f40_f; }; \
+    union { s32 f44; f32 f44_f; }; \
+    union { s32 f48; f32 f48_f; }; \
+    union { s32 f4C; f32 f4C_f; }; \
+    union { s32 f50; f32 f50_f; }; \
+    union { s32 f54; f32 f54_f; }; \
+    union { s32 f58; f32 f58_f; }; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    union { s32 f70; f32 f70_f; }; \
+    union { s32 f74; f32 f74_f; }; \
+    union { s32 f78; f32 f78_f; }; \
+    union { s32 f7C; f32 f7C_f; };
 typedef struct Obj803FACE4 { Obj803FACE4_MEMBERS } Obj803FACE4;
 /* Obj803FB560: vtable lbl_803FB560 (auto/text_80108880.cpp); ctor/dtor fn_80108C0C, fn_80108D5C; alloc size 0xFC; base Obj804013B8 */
 #define Obj803FB560_MEMBERS \
@@ -151,7 +215,39 @@ typedef struct Obj803FBAC4 { Obj803FBAC4_MEMBERS } Obj803FBAC4;
 typedef struct Obj803FBF44 { Obj803FBF44_MEMBERS } Obj803FBF44;
 /* Obj803FC524: vtable lbl_803FC524 (auto/text_801125B8.cpp); ctor/dtor fn_801137E4, fn_80113868; alloc size 0x3C; base Obj804013B8 */
 #define Obj803FC524_MEMBERS \
-    Obj804013B8_MEMBERS
+    /* Obj804013B8 (cls) members, with f2C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f20; f32 f20_f; }; \
+    s32 f24; \
+    s32 f28; \
+    struct Obj80406E20 *f2C; \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    union { s32 f40; f32 f40_f; }; \
+    union { s32 f44; f32 f44_f; }; \
+    union { s32 f48; f32 f48_f; }; \
+    union { s32 f4C; f32 f4C_f; }; \
+    union { s32 f50; f32 f50_f; }; \
+    union { s32 f54; f32 f54_f; }; \
+    union { s32 f58; f32 f58_f; }; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    union { s32 f70; f32 f70_f; }; \
+    union { s32 f74; f32 f74_f; }; \
+    union { s32 f78; f32 f78_f; }; \
+    union { s32 f7C; f32 f7C_f; };
 typedef struct Obj803FC524 { Obj803FC524_MEMBERS } Obj803FC524;
 /* Obj803FC6B4: vtable lbl_803FC6B4 (auto/text_801143CC.cpp); ctor/dtor fn_80114F28, fn_80114FB4; alloc size 0x40; base Obj804013B8 */
 #define Obj803FC6B4_MEMBERS \
@@ -167,7 +263,39 @@ typedef struct Obj803FEF5C { Obj803FEF5C_MEMBERS } Obj803FEF5C;
 typedef struct Obj803FF234 { Obj803FF234_MEMBERS } Obj803FF234;
 /* Obj803FFE1C: vtable lbl_803FFE1C (auto/text_80137D1C.cpp); ctor/dtor fn_80137DC4, fn_80137E30; alloc size 0x3C; base Obj804013B8 */
 #define Obj803FFE1C_MEMBERS \
-    Obj804013B8_MEMBERS
+    /* Obj804013B8 (cls) members, with f2C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f20; f32 f20_f; }; \
+    s32 f24; \
+    s32 f28; \
+    struct Obj80406808 *f2C; \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    union { s32 f40; f32 f40_f; }; \
+    union { s32 f44; f32 f44_f; }; \
+    union { s32 f48; f32 f48_f; }; \
+    union { s32 f4C; f32 f4C_f; }; \
+    union { s32 f50; f32 f50_f; }; \
+    union { s32 f54; f32 f54_f; }; \
+    union { s32 f58; f32 f58_f; }; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    union { s32 f70; f32 f70_f; }; \
+    union { s32 f74; f32 f74_f; }; \
+    union { s32 f78; f32 f78_f; }; \
+    union { s32 f7C; f32 f7C_f; };
 typedef struct Obj803FFE1C { Obj803FFE1C_MEMBERS } Obj803FFE1C;
 /* Obj803FFF8C: vtable lbl_803FFF8C (auto/text_8013843C.c); ctor/dtor fn_80138B60, fn_80138CF4; alloc size 0x3C; base Obj804013B8 */
 #define Obj803FFF8C_MEMBERS \
@@ -183,11 +311,75 @@ typedef struct Obj80400474 { Obj80400474_MEMBERS } Obj80400474;
 typedef struct Obj8040071C { Obj8040071C_MEMBERS } Obj8040071C;
 /* Obj80400D3C: vtable lbl_80400D3C (auto/text_8013E738.c); ctor/dtor fn_8013E800, fn_8013E878; alloc size 0x40; base Obj804013B8 */
 #define Obj80400D3C_MEMBERS \
-    Obj804013B8_MEMBERS
+    /* Obj804013B8 (cls) members, with f2C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f20; f32 f20_f; }; \
+    s32 f24; \
+    s32 f28; \
+    struct Obj80406808 *f2C; \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    union { s32 f40; f32 f40_f; }; \
+    union { s32 f44; f32 f44_f; }; \
+    union { s32 f48; f32 f48_f; }; \
+    union { s32 f4C; f32 f4C_f; }; \
+    union { s32 f50; f32 f50_f; }; \
+    union { s32 f54; f32 f54_f; }; \
+    union { s32 f58; f32 f58_f; }; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    union { s32 f70; f32 f70_f; }; \
+    union { s32 f74; f32 f74_f; }; \
+    union { s32 f78; f32 f78_f; }; \
+    union { s32 f7C; f32 f7C_f; };
 typedef struct Obj80400D3C { Obj80400D3C_MEMBERS } Obj80400D3C;
 /* Obj80400EAC: vtable lbl_80400EAC (auto/text_8013FA10.cpp); ctor/dtor fn_8014026C, fn_80140420; alloc size 0x3C; base Obj804013B8 */
 #define Obj80400EAC_MEMBERS \
-    Obj804013B8_MEMBERS
+    /* Obj804013B8 (cls) members, with f2C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f20; f32 f20_f; }; \
+    s32 f24; \
+    s32 f28; \
+    struct Obj80406808 *f2C; \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { s32 f3C; f32 f3C_f; }; \
+    union { s32 f40; f32 f40_f; }; \
+    union { s32 f44; f32 f44_f; }; \
+    union { s32 f48; f32 f48_f; }; \
+    union { s32 f4C; f32 f4C_f; }; \
+    union { s32 f50; f32 f50_f; }; \
+    union { s32 f54; f32 f54_f; }; \
+    union { s32 f58; f32 f58_f; }; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    union { s32 f70; f32 f70_f; }; \
+    union { s32 f74; f32 f74_f; }; \
+    union { s32 f78; f32 f78_f; }; \
+    union { s32 f7C; f32 f7C_f; };
 typedef struct Obj80400EAC { Obj80400EAC_MEMBERS } Obj80400EAC;
 /* Obj80401258: vtable lbl_80401258 (auto/text_80146298.cpp); ctor/dtor fn_801472CC, fn_80147340; alloc size 0x38; base Obj804013B8 */
 #define Obj80401258_MEMBERS \

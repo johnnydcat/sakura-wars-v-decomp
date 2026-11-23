@@ -51,7 +51,6 @@ typedef struct Obj803FDC20 { Obj803FDC20_MEMBERS } Obj803FDC20;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FDBC0_f88 Obj803FDBC0_f88;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_lbl_8056FFBC_fBB4_f46C T_lbl_8056FFBC_fBB4_f46C;
 typedef struct T_fn_80120BCC_owner T_fn_80120BCC_owner;
@@ -71,10 +70,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 pBB8[0x188]; \
     void **fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FDBC0_f88_MEMBERS \
-    u8 p0[0x104]; \
-    s32 f104;
-struct Obj803FDBC0_f88 { Obj803FDBC0_f88_MEMBERS };
 typedef struct T_lbl_8056FFBC_fBB4 {
     u8 p0[0x90];
     s32 f90;
@@ -1038,7 +1033,7 @@ void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
                 fn_8011AFD0(((T_lbl_8056FF88 *)slot)->f88,actorScale);
             }
         }
-        ((Obj803FDBC0_f88 *)arg0->f88)->f104 = n + 9;
+        arg0->f88->f104 = n + 9;
         fn_801B4100(OWNI, 0x16, 0x190);
         fn_801B4100(OWNI, 0x16, 0x1A4);
         fn_801B4074(OWNI, 0x16, 0x1C2, 1);

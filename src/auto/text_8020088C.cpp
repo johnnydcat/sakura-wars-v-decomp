@@ -59,7 +59,7 @@ void fn_80200960(Obj8040A188 *arg0, void *) {
     obj = ((Obj803DFE00V *)arg0->f94);
     if (obj != NULL) {
         obj->m800074F8();
-        arg0->f94 = NULL;
+        arg0->f94 = 0;
     }
     owned = ((Obj803DFE00V *)arg0->f98);
     if (owned != NULL) {
@@ -114,11 +114,11 @@ void fn_80200A78(Obj8040A188 *arg0) {
         if (p != NULL) {
             p = fn_800B8218(p, arg0, lbl_803C9090 + 0xF, lbl_803C9090 + 0x1C, 1);
         }
-        arg0->f94 = p;
+        arg0->f94 = (Obj803DFE00 *)p;
         arg0->f58 += 1;
         break;
     case 1:
-        flags = ((Obj803DFE00 *)arg0->f94)->f4;
+        flags = arg0->f94->f4;
         if (flags & 0x80000000) {
             break;
         }

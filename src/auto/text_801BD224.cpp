@@ -429,7 +429,7 @@ s32 fn_801BD224(Obj80406E20 *arg0) {
     if (var_r3 != NULL) {
         var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C3618, temp_r31);
     }
-    arg0->f4BC = var_r3;
+    arg0->f4BC = (Obj80407188 *)var_r3;
     if (var_r3 == NULL) {
         return 0;
     }
@@ -457,7 +457,7 @@ void fn_801BD2D4(Obj80406E20 *arg0) {
         child = (Obj80406E20V *)arg0->f4BC;
         if (child != NULL) {
             child->m800074F8();
-            arg0->f4BC = NULL;
+            arg0->f4BC = 0;
         }
         arg0->fB4 &= 0xFFFFFFEF;
     }
@@ -469,7 +469,7 @@ s32 fn_801BD37C(Obj80406E20 *arg0) {
     if (!(arg0->fB4 & 0x10)) {
         return 0;
     }
-    temp_r3 = (Obj80407188 *)arg0->f4BC;
+    temp_r3 = arg0->f4BC;
     if (temp_r3 != NULL) {
         return ((u32) temp_r3->f4 >> 0x1FU) ^ 1;
     }

@@ -320,7 +320,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
     fn_801CBE8C(arg0);
     fn_801C8D28(arg0);
     pos = ((W4View *)arg0)->fBC;
-    fn_801CAD48((void *)arg0, (void *)(&pos), (long)((u8 *)arg0 + 0x444), (long)&arg0->f434, (long)((u8 *)arg0 + 0x404));
+    fn_801CAD48((void *)arg0, (void *)(&pos), (long)&arg0->f444, (long)&arg0->f434, (long)arg0->f404);
     fn_801C8D28(arg0);
     fn_8039E528(vec, arg0->f150);
     vec[0] = 0.0f;

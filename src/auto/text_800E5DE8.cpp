@@ -292,10 +292,10 @@ return;
 case 0:
 p=fn_8001787C(0x164);
 if(p) p=fn_800AE494(p,(s32)arg0,(s32)lbl_803BB698,(s32)(lbl_803BB698+0x10),1);
-arg0->f94=p;
+arg0->f94=(Obj803DFE00 *)p;
 arg0->f58++;
 case 1:
-flags=((Obj803DFE00 *)arg0->f94)->f4;
+flags=arg0->f94->f4;
 if(!(flags&0x80000000)) {
 if(!(flags&0x40000000) && (flags&0x20000000)) {
 sp8=0;fn_8009429C(arg0,&sp8);
@@ -388,9 +388,9 @@ case 30:state30:arg0->f58=30;arg0->f4&=~0x8000;
 if(arg0->f98->f120)(arg0->f98)->f120->v03(4,1);
 if((arg0->f98)->f120)fn_8001B480(((T800E63AC_e_3 *)arg0->f98)->f120,4,0,0);
 p=(T800E63AC_position *)fn_8001787C(0x8C);if(p)p=(T800E63AC_position *)fn_800CC838(p,(s32)arg0,13);
-arg0->fBC=(Obj803DFE00V *)p;arg0->f58++;break;
+arg0->fBC=(Obj803DFE00 *)p;arg0->f58++;break;
 case 31:
-if(((Obj803DFE00 *)arg0->fBC)->f4&0x80000000)break;
+if(arg0->fBC->f4&0x80000000)break;
 if(arg0->fBC){((Obj803DFE00V *)arg0->fBC)->m800074F8();arg0->fBC=0;}
 arg0->f4|=0x8000;goto state10;
 case 50:state50:arg0->f58=50;fn_800C1188((void*)fn_800C136C(),1);

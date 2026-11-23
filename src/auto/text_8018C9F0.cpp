@@ -530,7 +530,7 @@ if(p) { if(!p->f9) resource=0; else resource=p->f4; } else resource=0;
 ((void(*)(void*,s32))fn_801AF97C)((void*)manager,0);
 for(i=0;i<count;list++,i++) {
 actor=(T_fn_8018D578_actor *)(*list);
-p=(T_fn_8018D578_p *)((Obj80406E20 *)arg0->f4C)->f1BC;
+p=(T_fn_8018D578_p *)arg0->f4C->f1BC;
 if(p->f8==0) p=(T_fn_8018D578_p *)0; else p=p->f0;
 if(p) scale=fn_80381588(p->f1C>>16); else scale=0.0f;
 mode=0; enabled=1;

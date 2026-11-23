@@ -63,7 +63,6 @@ typedef struct S801ADCD8 { S801ADCD8_MEMBERS } S801ADCD8;
 typedef struct Obj804067B8 { Obj804067B8_MEMBERS } Obj804067B8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct Obj80406808_f240 Obj80406808_f240;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
@@ -84,17 +83,6 @@ typedef struct T_fn_801ADDAC_child T_fn_801ADDAC_child;
     u8 p0[0x88]; \
     void *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define Obj80406808_f240_MEMBERS \
-    u8 p0[0x18]; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s32 f34;
-struct Obj80406808_f240 { Obj80406808_f240_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -347,16 +335,16 @@ Actor801AC8C0::Actor801AC8C0(s32 arg1, s32 arg2, u32 arg3, const Param801AC8C0 *
       unk4E4(arg4->unk54) {
     Obj80406808 *self = (Obj80406808 *)this; /* the C view of this actor (cls/Obj80406808.h) */
     /* SyncFromSrcAC8C0 with this->unk240 re-read instead of held in a local (register order) */
-    self->fBC = ((Obj80406808_f240 *)self->f240)->f18;
-    self->fC0 = ((Obj80406808_f240 *)self->f240)->f1C;
-    self->fC4 = ((Obj80406808_f240 *)self->f240)->f20;
-    self->fC8 = ((Obj80406808_f240 *)self->f240)->f24;
+    self->fBC = self->f240->f18;
+    self->fC0 = self->f240->f1C;
+    self->fC4 = self->f240->f20;
+    self->fC8 = self->f240->f24;
     self->fA4 |= 0x02000000;
     self->fB0 |= 0x40;
-    self->fEC = ((Obj80406808_f240 *)self->f240)->f28;
-    self->fF0 = ((Obj80406808_f240 *)self->f240)->f2C;
-    self->fF4 = ((Obj80406808_f240 *)self->f240)->f30;
-    self->fF8 = ((Obj80406808_f240 *)self->f240)->f34;
+    self->fEC = self->f240->f28;
+    self->fF0 = self->f240->f2C;
+    self->fF4 = self->f240->f30;
+    self->fF8 = self->f240->f34;
     self->fA4 |= 0x02000000;
     self->fB0 |= 0x40;
     fn_801CAC58(this);
@@ -369,10 +357,10 @@ M2C_UNK fn_801AC9B4(Obj80406808 *arg0, s32 arg1) {
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
     Ret801BC2B8 fn_801BC2B8(void *, s32);
-    Obj80406808_f240 *src;
+    Obj80406E20_f240 *src;
 
     if (arg1 == 0xB) {
-        src = (Obj80406808_f240 *)arg0->f240;
+        src = arg0->f240;
         arg0->fBC = src->f18;
         arg0->fC0 = src->f1C;
         arg0->fC4 = src->f20;
@@ -616,7 +604,7 @@ M2C_UNK fn_801ADF3C(s32 arg0, s32 arg1);
 void fn_801ADFA8(void);
 void fn_801ADFAC(void);
 void fn_801ADFB0(void);
-M2C_UNK fn_801ADFB4(void *arg0, s32 arg1);
+M2C_UNK fn_801ADFB4(Obj80406808 *arg0, s32 arg1);
 void fn_801AE02C(s32 arg0, s32 arg1);
 void fn_801AE034(s32 arg0, s32 arg1);
 void fn_801AE03C(s32 arg0, s32 arg1);
@@ -1146,15 +1134,15 @@ void fn_801ADFB0(void) {
 
 }
 
-M2C_UNK fn_801ADFB4(void *arg0, s32 arg1) {
+M2C_UNK fn_801ADFB4(Obj80406808 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -1165,8 +1153,8 @@ M2C_UNK fn_801ADFB4(void *arg0, s32 arg1) {
 }
 
 void fn_801AE02C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801ADFB4(void *, s32);
-    fn_801ADFB4((void *) (arg0 - 0x34), arg1);
+    M2C_UNK fn_801ADFB4(Obj80406808 *, s32);
+    fn_801ADFB4((Obj80406808 *) (arg0 - 0x34), arg1);
 }
 
 void fn_801AE034(s32 arg0, s32 arg1) {

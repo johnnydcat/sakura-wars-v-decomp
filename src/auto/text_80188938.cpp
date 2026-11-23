@@ -598,7 +598,7 @@ void *q;
     arg0->f64 = fn_801C113C(arg0->f4C);
     table = lbl_8056FFBC->f50->f20;
     arg0->f68 = table[((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f84].f0 != 0;
-    handle = (void *)((Obj80407188 *)(arg0->f4C)->f4BC)->f3C;
+    handle = (void *)arg0->f4C->f4BC->f3C;
     p = fn_8000D760(0x7C);
     if (p != 0) {
         p = fn_800AF588(p, fn_800BE474(handle, 0), fn_800BE474(handle, 2));

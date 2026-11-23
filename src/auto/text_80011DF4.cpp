@@ -22,7 +22,6 @@ s32 lbl_8056FD00 = 0;
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80013DC4_0 { u8 p0[0x694]; f32 f694; } Vfn_80013DC4_0;
-typedef struct Vfn_80013D24_0 { u8 p0[0x680]; s32 f680; } Vfn_80013D24_0;
 typedef struct Vfn_80013860_0 { u8 p0[0x4]; u32 f4; } Vfn_80013860_0;
 typedef struct Vfn_80013480_0 {
     u8 p0[0x118];
@@ -1172,33 +1171,33 @@ s32 fn_80012208(Obj803DFC78 *arg0, s32 arg1) {
  arg0->fD8=0;
  AIInit(0); AXInit(); MIXInit(); AXRegisterCallback(fn_80011C48); InitSoundSystem__Q34nw4r3snd11SoundSystemFll(3,4);
  if(GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(GetInstance__Q44nw4r3snd6detail9AxManagerFv())==2) { arg0->f40=1; SetOutputMode__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd10OutputMode(GetInstance__Q44nw4r3snd6detail9AxManagerFv(),0); }
- base=fn_8000F660(13); size2=fn_8000F60C(13); zero=(0.0f); p=(Vfn_80012208_p *)arg0; buf=(u8 *)&arg0->f468; size=size2>>1;
+ base=fn_8000F660(13); size2=fn_8000F60C(13); zero=(0.0f); p=(Vfn_80012208_p *)arg0; buf=(u8 *)arg0->f450[0].f18; size=size2>>1;
  for(i=0;i<2;i++) {
  p->f450=0; p->f454=base+i*size; p->f458=size;
  p->f45C=zero; p->f460=zero; p->f464=zero;
  memset(buf,0,0x100); p = (Vfn_80012208_p *)(p->f118); buf+=0x118;
  }
  base2=fn_8000F660(12); size2=fn_8000F60C(12);
- p=(Vfn_80012208_p *)arg0; buf2=(u8 *)&arg0->f698;
+ p=(Vfn_80012208_p *)arg0; buf2=(u8 *)&arg0->f680[0].f18;
  for(k=0;k<1;k++) {
  p->f680=0; p->f684=base2+k*size2; p->f688=size2;
  p->f68C=(0.0f); p->f690=(0.0f); p->f694=(0.0f);
  memset(buf2,0,0x100);
  p = (Vfn_80012208_p *)(p->f118); buf2+=0x118;
  }
- arg0->f3F8=0;
- arg0->f3FC=0;
- arg0->f400=0;
- arg0->f404=0;
- arg0->f408=0;
- arg0->f40C=0;
- arg0->f410=0;
- arg0->f414=0;
+ arg0->f3F8[0]=0;
+ arg0->f3F8[1]=0;
+ arg0->f3F8[2]=0;
+ arg0->f3F8[3]=0;
+ arg0->f3F8[4]=0;
+ arg0->f3F8[5]=0;
+ arg0->f3F8[6]=0;
+ arg0->f3F8[7]=0;
  arg0->f438=0;
  arg0->f43C=0;
  arg0->f0=0x4D534D47;
  for(i=0,off=0;i<2;i++,off+=0x118) { ((Vfn_80012208_p *)((u8*)arg0+off))->f450=ADXT_Create(2,((Vfn_80012208_p *)((u8*)arg0+off))->f454,((Vfn_80012208_p *)((u8*)arg0+off))->f458); }
- arg0->f680=ADXT_Create(2,arg0->f684,arg0->f688);
+ arg0->f680[0].f0=ADXT_Create(2,arg0->f680[0].f4,arg0->f680[0].f8);
  table=lbl_803B5D08; out=lbl_8043B348;
  for(j=0;j<0x180;j++) { *out=fn_800145BC((char*)table->a); table++; out++; }
  arg0->f4=(arg0->f4|0x20000000)&0x7FFFFFFF;
@@ -1462,27 +1461,27 @@ void fn_80012D2C(Obj803DFC78 *arg0) {
     s32 ADXT_GetStat(s32);
     void fn_80012DF4(Obj803DFC78 *, s32, f32);
     f32 zero = (0.0f);
-    s32 *h = &arg0->f680;
+    s32 *h = &arg0->f680[0].f0;
     f32 speed;
     f32 v;
 
     if (*h != 0 && ADXT_GetStat(*h) == 3) {
-        speed = arg0->f694;
+        speed = arg0->f680[0].f14;
         if (zero != speed) {
-            v = arg0->f68C;
+            v = arg0->f680[0].fC;
             v += speed;
             if (speed > zero) {
-                if (v >= arg0->f690) {
-                    v = arg0->f690;
-                    arg0->f694 = zero;
+                if (v >= arg0->f680[0].f10) {
+                    v = arg0->f680[0].f10;
+                    arg0->f680[0].f14 = zero;
                 }
             } else if (speed < zero) {
-                if (v <= arg0->f690) {
-                    v = arg0->f690;
-                    arg0->f694 = zero;
+                if (v <= arg0->f680[0].f10) {
+                    v = arg0->f680[0].f10;
+                    arg0->f680[0].f14 = zero;
                 }
             }
-            arg0->f68C = v;
+            arg0->f680[0].fC = v;
             fn_80012DF4(arg0, (s32) h, v);
         }
     }
@@ -1701,7 +1700,7 @@ void fn_80013384(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 >= 2) {
         return;
     }
-    temp = ((Vfn_80013480_0 *)((u8 *) arg0 + arg1 * 0x118))->f450;
+    temp = ((Obj803DFC78 *)arg0)->f450[arg1].f0;
     if (temp != 0) {
         ADXT_Pause(temp, arg2 != 0);
         return;
@@ -1713,7 +1712,7 @@ M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     s32 ADXT_GetStat(s32);
     if (arg1 < 0) goto done;
     if (arg1 >= 2) goto done;
-    arg0 = ((Vfn_80013480_0 *)(arg0 + arg1 * 0x118))->f450;
+    arg0 = ((Obj803DFC78 *)arg0)->f450[arg1].f0;
     if (arg0 != 0) arg0 = ADXT_GetStat(arg0);
 done:
     return arg0 == 3;
@@ -1726,7 +1725,7 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     s32 ADXT_GetStat(s32);
     if (arg1 < 0) goto done;
     if (arg1 >= 2) goto done;
-    arg0 = ((Vfn_80013480_0 *)(arg0 + arg1 * 0x118))->f450;
+    arg0 = ((Obj803DFC78 *)arg0)->f450[arg1].f0;
     if (arg0 != 0) arg0 = ADXT_GetStat(arg0);
 done:
     return arg0 == 5;
@@ -1753,7 +1752,7 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     Obj803DFC78 *obj = (Obj803DFC78 *)arg0;
 
     if (0 <= arg1 && arg1 < 2) {
-        s32 t = ADXT_GetOutVol(((Vfn_80013480_0 *)(arg0 + arg1 * 0x118))->f450);
+        s32 t = ADXT_GetOutVol(((Obj803DFC78 *)arg0)->f450[arg1].f0);
         return (1.0f) - fn_8039DF20((f32) (t - obj->f79C) / (f32) (obj->f798 - obj->f79C));
     }
     return (0.0f);
@@ -2005,24 +2004,24 @@ s32 fn_80013A44(Obj803DFC78 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C;
     extern const f32 lbl_80570E5C;
-    if(ADXT_GetStat(arg0->f680)==5 || ADXT_GetStat(arg0->f680)==0)
+    if(ADXT_GetStat(arg0->f680[0].f0)==5 || ADXT_GetStat(arg0->f680[0].f0)==0)
         fn_80013BF8((void*)arg0,0);
-    sprintf(arg0->f698,lbl_803B6F6C+0x61,arg1,arg2);
-    if(arg4) ADXT_StartFnameRangeLp(arg0->f680,arg0->f698);
-    else ADXT_StartFnameRange(arg0->f680,arg0->f698);
-    ADXT_Pause(arg0->f680,arg3);
+    sprintf(arg0->f680[0].f18,lbl_803B6F6C+0x61,arg1,arg2);
+    if(arg4) ADXT_StartFnameRangeLp(arg0->f680[0].f0,arg0->f680[0].f18);
+    else ADXT_StartFnameRange(arg0->f680[0].f0,arg0->f680[0].f18);
+    ADXT_Pause(arg0->f680[0].f0,arg3);
     if(arg0->f40==0) {
-        ADXT_SetOutPan(arg0->f680,0,0);
-        ADXT_SetOutPan(arg0->f680,1,0);
+        ADXT_SetOutPan(arg0->f680[0].f0,0,0);
+        ADXT_SetOutPan(arg0->f680[0].f0,1,0);
     } else {
-        ADXT_SetOutPan(arg0->f680,0,-128);
-        ADXT_SetOutPan(arg0->f680,1,-128);
+        ADXT_SetOutPan(arg0->f680[0].f0,0,-128);
+        ADXT_SetOutPan(arg0->f680[0].f0,1,-128);
     }
     {
     f32 a = (1.0f);
     f32 b = (0.0f);
-    arg0->f68C = a;
-    arg0->f694 = b;
+    arg0->f680[0].fC = a;
+    arg0->f680[0].f14 = b;
     fn_80013D00((s32)arg0,0,a);
     }
     return 0;
@@ -2069,7 +2068,7 @@ void fn_80013C0C(s32 arg0, s32 arg1) {
     M2C_UNK ADXT_Pause(s32, s32);
 
     if (arg1 == 0) {
-        arg0 = ((Vfn_80013D24_0 *)((char *) arg0 + arg1 * 0x118))->f680;
+        arg0 = ((Obj803DFC78 *)arg0)->f680[arg1].f0;
         if (arg0 != 0) {
             ADXT_Pause(arg0, 0);
         }
@@ -2081,7 +2080,7 @@ void fn_80013C34(s32 arg0, s32 arg1) {
     M2C_UNK ADXT_Pause(s32, s32);
 
     if (arg1 == 0) {
-        arg0 = ((Vfn_80013D24_0 *)((char *) arg0 + arg1 * 0x118))->f680;
+        arg0 = ((Obj803DFC78 *)arg0)->f680[arg1].f0;
         if (arg0 != 0) {
             arg1=1;
             ADXT_Pause(arg0, arg1);
@@ -2094,7 +2093,7 @@ s32 fn_80013C5C(void *arg0, s32 arg1) {
     s32 temp;
 
     if (arg1 == 0) {
-        temp = ((Vfn_80013D24_0 *)((char *) arg0 + arg1 * 0x118))->f680;
+        temp = ((Obj803DFC78 *)arg0)->f680[arg1].f0;
         if (temp != 0) {
             return ADXT_GetStatPause(temp);
         }
@@ -2125,7 +2124,7 @@ M2C_UNK fn_80013D00(s32 arg0, s32 arg1, f32 farg0) {
     s32 *p;
 
     if (arg1 == 0) {
-        p = (s32 *) (arg0 + arg1 * 0x118 + 0x680);
+        p = &((Obj803DFC78 *)arg0)->f680[arg1].f0;
         if (*p != 0) {
             fn_80012DF4((Obj803DFC78 *)arg0, (s32) p, farg0);
         }
@@ -2140,8 +2139,8 @@ f32 fn_80013D24(s32 arg0, s32 arg1) {
     s32 t;
     Obj803DFC78 *obj = (Obj803DFC78 *)arg0;
 
-    if (arg1 == 0 && ((Vfn_80013D24_0 *)(arg0 + arg1 * 0x118))->f680 != 0) {
-        t = ADXT_GetOutVol(((Vfn_80013D24_0 *)(arg0 + arg1 * 0x118))->f680);
+    if (arg1 == 0 && ((Obj803DFC78 *)arg0)->f680[arg1].f0 != 0) {
+        t = ADXT_GetOutVol(((Obj803DFC78 *)arg0)->f680[arg1].f0);
         return (1.0f) - fn_8039DF20((f32) (t - obj->f79C) / (f32) (obj->f798 - obj->f79C));
     }
     return (0.0f);
@@ -2186,8 +2185,8 @@ M2C_UNK fn_80013ECC(s32 arg0, f32 farg0) {
     if (obj->f150 < (0.0f)) {
         obj->f150 = (0.0f);
     }
-    if (obj->f680 != 0) {
-        fn_80013D00(arg0, 0, obj->f150 * obj->f68C);
+    if (obj->f680[0].f0 != 0) {
+        fn_80013D00(arg0, 0, obj->f150 * obj->f680[0].fC);
     }
 }
 

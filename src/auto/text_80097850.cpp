@@ -301,7 +301,7 @@ void *fn_80097D50(Obj803EAF14 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (temp_r3 != NULL) {
         var_r4 = fn_800AE3C4(temp_r3, arg0, arg2, arg3);
     }
-    arg0->f38 = var_r4;
+    arg0->f38 = (Obj803DFE00 *)var_r4;
     arg0->f4 = ((s32)arg0->f4) | 0x80000000;
     return arg0;
 }
@@ -315,7 +315,7 @@ void *fn_80097DE0(Obj803EAF14 *arg0, s32 arg1) {
         arg0->f10 = lbl_803EAF14;
         if (child != NULL) {
             child->destroy();
-            arg0->f38 = NULL;
+            arg0->f38 = 0;
         }
         fn_800960FC(arg0, 0);
         if (arg1 > 0) {
@@ -330,17 +330,17 @@ s32 fn_80097E70(M2C_UNK arg0, s32 arg1) {
 }
 
 void fn_80097E80(Obj803EAF14 *arg0) {
-    if (((T_80097850_7 *)arg0->f38)->f4 & 0x80000000) {
+    if (arg0->f38->f4 & 0x80000000) {
         arg0->f4 = arg0->f4 | 0x80000000;
     } else {
         arg0->f4 = arg0->f4 & 0x7FFFFFFF;
     }
-    if (((T_80097850_7 *)arg0->f38)->f4 & 0x20000000) {
+    if (arg0->f38->f4 & 0x20000000) {
         arg0->f4 = arg0->f4 | 0x20000000;
     } else {
         arg0->f4 = arg0->f4 & 0xDFFFFFFF;
     }
-    if (((T_80097850_7 *)arg0->f38)->f4 & 0x40000000) {
+    if (arg0->f38->f4 & 0x40000000) {
         arg0->f4 = arg0->f4 | 0x40000000;
         return;
     }

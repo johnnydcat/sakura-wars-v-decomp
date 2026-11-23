@@ -496,7 +496,7 @@ void *fn_80129314(Obj803FE440 *arg0, void *unused1, s32 unused2, s32 unused3, s3
     fn_8018C9F0(arg0);
     arg0->f10 = ((u8 *)lbl_803FE440);
     arg0->f34 = &lbl_803FE440[14];
-    fn_8037EEDC((s32) arg0 + 0x88, 0, 0x14);
+    fn_8037EEDC((s32)arg0->f88, 0, 0x14);
     arg0->f9C = 0;
     return arg0;
 }
@@ -1207,14 +1207,14 @@ T_fn_80129560_var_r4_6 *var_r4_8;
             }
             var_r17_2 = (Obj803FD3A0 *)(fn_8011A4D4((u8 *)(var_r17_2), (s32)(temp_r18_3), (u8 *)(temp_r16[4 - ((4U / temp_r14_6) * temp_r14_6)]), (s32)(0x4E24), (s32)(var_r7_2), (s32)(4U)));
         }
-        arg0->f98 = var_r17_2;
+        arg0->f88[4] = var_r17_2;
         fn_8011A72C((u8 *)(var_r17_2), (u8 *)(&steps), (s32)(1));
         var_f1_4 = (f32)(lbl_80572B20);
-        arg0->f98->fF8 = 0xC350;
+        arg0->f88[4]->fF8 = 0xC350;
         temp_f0 = (f32)(temp_r16[4 - ((4U / temp_r14_6) * temp_r14_6)]->f298);
         var_f1_4 = var_f1_4 > temp_f0 ? var_f1_4 : temp_f0;
-        fn_8011AFD0((arg0->f98), (f32)(var_f1_4));
-        temp_r5_14 = (arg0->f98);
+        fn_8011AFD0((arg0->f88[4]), (f32)(var_f1_4));
+        temp_r5_14 = (arg0->f88[4]);
         var_r14_2 = (s32)(0x3D);
         temp_r5_14->f50 = (s32) ((s32)temp_r5_14->f50 | 8);
         ((V_fn_80129560_arg0_temp_r29_4 *)((u8 *)arg0 + (temp_r29 * 4)))->f88->f104 = 0xE;

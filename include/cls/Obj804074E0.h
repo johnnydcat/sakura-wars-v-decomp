@@ -1,5 +1,13 @@
 #ifndef CLS_OBJ804074E0_H
 #define CLS_OBJ804074E0_H
+/* Obj804074E0_fCC: (moved here from auto/text_801D0128.cpp, was Obj804074E0_fCC) */
+typedef struct Obj804074E0_fCC {
+    u8 p0[0x5C];
+    f32 f5C;
+    u8 p60[0xC];
+    s32 f6C;
+    s32 f70;
+} Obj804074E0_fCC;
 /* Obj804074E0: vtable lbl_804074E0 (auto/text_801D0128.cpp) */
 #define Obj804074E0_MEMBERS \
     u8 p0[0x4]; \
@@ -25,7 +33,7 @@
     f32 fC0; \
     f32 fC4; \
     f32 fC8; \
-    void *fCC; \
+    struct Obj804074E0_fCC *fCC; \
     void *fD0;
 typedef struct Obj804074E0 { Obj804074E0_MEMBERS } Obj804074E0;
 #endif

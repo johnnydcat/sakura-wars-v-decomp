@@ -388,7 +388,7 @@ extern "C" void fn_801B4214(void *, s32);
 
 extern "C" {
 static inline void LoaderSetState191A08(StateHolder *p,s32 state) { p->state.SetState(state); }
-static inline void LoaderDestroy191A08(Obj803DFE00V *p) { p->m800074F8(); }
+static inline void LoaderDestroy191A08(Obj80407188 *p) { ((Obj803DFE00V *)p)->m800074F8(); }
 
 }
 
@@ -463,7 +463,7 @@ void *fn_80189FE0(Obj804053F0 *arg0) {
     arg0->f78 = 0;
     fn_8037EEDC(&arg0->f7C, 0, 0xC);
     fn_8037EEDC(&arg0->f88, 0, 0xC);
-    fn_8037EEDC((u8 *) arg0 + 0x94, 0, 0xC);
+    fn_8037EEDC(arg0->f94, 0, 0xC);
     obj = fn_800A6B60();
     obj->f18 |= 0x0EF08000;
     arg0->f88 = (Obj804053F0_f88 *)arg0->f4C;
@@ -649,7 +649,7 @@ extern "C" void fn_8018A680(BattleSlots8018 *arg0) {
         Obj80406E20V *p64 = (Obj80406E20V *)(obj)->f64;
         if (p64) {
             p64->m800074F8();
-            obj->f64 = NULL;
+            obj->f64 = 0;
         }
     }
 }
@@ -750,7 +750,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
         if (!fn_8018C2FC(arg0, 0)) break;
         arg0->f60++;
     case 2:
-        if (((Obj80407188 *)arg0->f64)->f4 & 0x80000000) break;
+        if (arg0->f64->f4 & 0x80000000) break;
         if (!fn_8018C398(arg0, 0)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
@@ -776,7 +776,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
         if (!fn_8018C2FC(arg0, 1)) break;
         arg0->f60++;
     case 5:
-        if (((Obj80407188 *)arg0->f64)->f4 & 0x80000000) break;
+        if (arg0->f64->f4 & 0x80000000) break;
         if (!fn_8018C398(arg0, 1)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
@@ -801,7 +801,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
         if (!fn_8018C2FC(arg0, 2)) break;
         arg0->f60++;
     case 8:
-        if (((Obj80407188 *)arg0->f64)->f4 & 0x80000000) break;
+        if (arg0->f64->f4 & 0x80000000) break;
         if (!fn_8018C398(arg0, 2)) break;
         if (arg0->f64) {
             LoaderDestroy191A08(arg0->f64);
@@ -1238,7 +1238,7 @@ s32 ready;
 offset=arg1*4;
 obj=((BattleSlots8018 *)arg0)->f88[arg1];
 ready=0;
-handle=(void *)((Obj80407188 *)arg0->f64)->f3C;
+handle=(void *)arg0->f64->f3C;
 if(obj->f228) {
 if(!fn_800B065C(obj->f228)) return 0;
 ready=1;

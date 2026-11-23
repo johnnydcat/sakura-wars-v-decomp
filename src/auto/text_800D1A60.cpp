@@ -300,14 +300,14 @@ arg0->f458=fn_800160C8()==100;
 arg0->f45C=0;
 arg0->f464=0;
 fn_800D2D08(arg0);
-p=(Obj803DFCB0 *)arg0->f50;
+p=arg0->f50;
 if(p) { delete (Obj803DFE00V*)p; arg0->f50=0; }
 p=(Obj803DFCB0 *)(fn_8000D760(0x218));
 if(p) p=(Obj803DFCB0 *)(fn_8001480C(p,0));
 arg0->f50=p;
 p->f30=12.0f;
 p->f34=6.0f;
-{ void *timer = fn_800D88EC(); Obj803DFCB0 *snd = (Obj803DFCB0 *)arg0->f50; snd->f1B0 = timer; }
+{ void *timer = fn_800D88EC(); Obj803DFCB0 *snd = arg0->f50; snd->f1B0 = timer; }
 p=(Obj803DFCB0 *)arg0->f64;
 if(p) { ((Obj803DFE00V*)p)->m800074F8(); arg0->f64 = 0; }
 p=(Obj803DFCB0 *)(fn_8001787C(0x80));

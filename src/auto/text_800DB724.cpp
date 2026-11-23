@@ -18,7 +18,6 @@ typedef struct Vfn_800DBBF0_1_arg0 { u8 p0[0x68]; Obj803DFE00V *f68; } Vfn_800DB
 typedef struct Obj803ED770_f70 Obj803ED770_f70;
 typedef struct Obj803ED728_f80 Obj803ED728_f80;
 typedef struct S800DC998_f54 S800DC998_f54;
-typedef struct S800DC998_f70 S800DC998_f70;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 #define Obj803ED770_f70_MEMBERS \
     u8 p0[0x50]; \
@@ -35,10 +34,6 @@ struct Obj803ED728_f80 { Obj803ED728_f80_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct S800DC998_f54 { S800DC998_f54_MEMBERS };
-#define S800DC998_f70_MEMBERS \
-    u8 p0[0x40]; \
-    s32 f40;
-struct S800DC998_f70 { S800DC998_f70_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
@@ -195,7 +190,7 @@ M2C_UNK fn_800DB784(Obj803ED728 *arg0, s32 arg1) {
  fn_800D62F4(arg0,(s32)p,(s32)p);
  p=(Obj803DFCB0 *)fn_8000D760(0x218);
  if(p) p=(Obj803DFCB0 *)fn_8001480C(p,0);
- arg0->f70=p;
+ arg0->f70=(Obj803ED728_f70 *)p;
  p->f30=26.0f;
  p->f34=12.0f;
  p=(Obj803DFCB0 *)fn_8001787C(0x50);
@@ -642,7 +637,7 @@ fn_8001941C(0);
 arg0->f4C++;
 break;
 case 1:
-p=(Obj803EDC10 *)arg0->f60;
+p=arg0->f60;
 if((bool)(p->f4&0x20000000)) {
 ((volatile Obj803EDC10 *)p)->f4|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4C++;
@@ -656,7 +651,7 @@ arg0->f8C=1;
 fn_8001941C(1);
 }
 }
-if(!(((Obj803EDC10 *)arg0->f60)->f4&0x80000000)) {
+if(!(arg0->f60->f4&0x80000000)) {
 fn_800193F8();
 arg0->f4C++;
 }
@@ -691,7 +686,7 @@ void fn_800DC788(Obj803ED728 *arg0) {
  child=(S800DC998_f54 *)arg0->f5C; if(child) child->f18|=0x0EF08000;
  child=(S800DC998_f54 *)arg0->f64; if(child) child->f18|=0x0EF08000;
  child=(S800DC998_f54 *)arg0->f68; if(child) child->f18|=0x0EF08000;
- ((S800DC998_f70 *)arg0->f70)->f40=0;
+ arg0->f70->f40=0;
  arg0->f80->f40=1;
  } else if(mode==0 && ((u32)state->f40)==1) {
  child=(S800DC998_f54 *)arg0->f54; if(child) child->f18&=~0x0EF08000;
@@ -700,7 +695,7 @@ void fn_800DC788(Obj803ED728 *arg0) {
  child=(S800DC998_f54 *)arg0->f5C; if(child) child->f18&=~0x0EF08000;
  child=(S800DC998_f54 *)arg0->f64; if(child) child->f18&=~0x0EF08000;
  child=(S800DC998_f54 *)arg0->f68; if(child) child->f18&=~0x0EF08000;
- ((S800DC998_f70 *)arg0->f70)->f40=1;
+ arg0->f70->f40=1;
  arg0->f80->f40=0;
  }
  }

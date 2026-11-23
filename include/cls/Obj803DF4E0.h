@@ -29,7 +29,7 @@
     s32 f60; \
     f32 f64; \
     f32 f68; \
-    s32 f6C; \
+    union { s32 f6C; f32 f6C_f; }; \
     union { s32 f70; f32 f70_f; }; \
     union { s32 f74; f32 f74_f; }; \
     union { s32 f78; f32 f78_f; }; \

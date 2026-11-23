@@ -498,12 +498,12 @@ radius=actor->f264;V4_CopyFloats(&high.center,&pos);high.radius=radius;
 *(struct Quat *)&second=*(struct Quat*)&high.center;second.f10=high.radius;second.f40=0;fn_8006063C(second.p4C,&second);
 test=fn_801CC084(actor->f94)==8;
 if(test){flags[0]|=0x100;fn_801BB434(actor,&second,&actor->f3BC,&pos,flags,1,1);}
-else {fn_801BB434(actor,&second,&actor->f3BC,&pos,flags,1,-1);fn_801BB434(actor,(u8*)actor+0x2E0,&actor->f3BC,&pos,flags,1,-1);}
+else {fn_801BB434(actor,&second,&actor->f3BC,&pos,flags,1,-1);fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,-1);}
 fn_80174E6C(&second,-1);
 }else {
 test=fn_801CC084(actor->f94)==8;
-if(test){flags[0]|=0x100;fn_801BB434(actor,(u8*)actor+0x2E0,&actor->f3BC,&pos,flags,1,1);}
-else fn_801BB434(actor,(u8*)actor+0x2E0,&actor->f3BC,&pos,flags,1,-1);
+if(test){flags[0]|=0x100;fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,1);}
+else fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,-1);
 }
 }
 sum=V4_Add((struct V4*)&actor->fBC,(struct V4*)&actor->f3BC);V4_CopyFloats(&pos,&sum);
@@ -523,10 +523,10 @@ scaled=V4_Scale(&dir,actor->f3D0*fn_80381560(actor->f7A));
 added=V4_Add((struct V4*)&actor->fCC,&scaled);V4_CopyFloats(&dest,&added);dest.y=pos.y;
 }}else{dest.x=actor->fBC;dest.y=actor->fC0;dest.z=actor->fC4;dest.w=actor->fC8;}
 if(*fn_801C116C(actor)==0){lift=actor->f264;dest.y+=lift;}
-fn_80061DD8((u8*)actor+0x2E0,&dest);fn_80060A94((u8*)actor+0x32C,&dest);
+fn_80061DD8(&actor->f2E0,&dest);fn_80060A94((u8*)actor+0x32C,&dest);
 fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
 world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
-hit=fn_80060E00(world->f48,sub,(u8*)actor+0x2E0,flags,-1);
+hit=fn_80060E00(world->f48,sub,&actor->f2E0,flags,-1);
 if(hit){
 correction=V4_Scale((struct V4*)hit->f60,hit->f70);
 { x=actor->f3BC+correction.x;y=actor->f3C0+correction.y;z=actor->f3C4+correction.z;actor->f3BC=x;actor->f3C0=y;actor->f3C4=z; }
@@ -540,7 +540,7 @@ delta=V4_Sub((T_fn_801CB5FC_pointArg *)(&dest),&actor->fBC);V4_CopyFloats((struc
 actor->f7C=0;
 }
 }
-fn_80061DD8((u8*)actor+0x2E0,&actor->fBC);fn_80060A94((u8*)actor+0x32C,&actor->fBC);
+fn_80061DD8(&actor->f2E0,&actor->fBC);fn_80060A94((u8*)actor+0x32C,&actor->fBC);
 actor->fA4|=0x02000000;actor->fB0|=0x40;
 ActorFinish951B4(actor);
 fn_801B7C8C((s32)actor);

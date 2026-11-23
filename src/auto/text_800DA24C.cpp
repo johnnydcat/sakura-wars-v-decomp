@@ -216,14 +216,14 @@ for(i=0;i<14;i++) obj->f70[i]=0;
 arg0->fA8=arg4;
 arg0->fC4=0;
 arg0->fC8=0;
-p=(Obj803DFCB0 *)arg0->f50;
+p=arg0->f50;
 if(p) { delete (Obj803DFE00V *)p; arg0->f50=0; }
 p=(Obj803DFCB0 *)(fn_8000D760(0x218));
 if(p) p=(Obj803DFCB0 *)(fn_8001480C(p,0));
 arg0->f50=p;
 p->f30=26.0f;
 p->f34=12.0f;
-((Obj803DFCB0 *)arg0->f50)->f1B0=fn_800D88EC();
+arg0->f50->f1B0=fn_800D88EC();
 arg0->f4=(arg0->f4&0xDFFFFFFF)|0x80000000;
 lbl_8056FED8=(s32)arg0;
 arg0->f40=1;
@@ -275,12 +275,12 @@ switch(arg0->f4C) {
 case 0:
 p=fn_8001787C(0x80);
 if(p) p=fn_8000A7C0(p,arg0,arg0->f58,lbl_803BA588,lbl_803BA588+13,3);
-arg0->f5C=p;
+arg0->f5C=(Obj803DFE00 *)p;
 fn_8000B440(p,1000);
 arg0->f4C++;
 break;
 case 1:
-if(((Obj803ED5F8_f5C *)arg0->f5C)->f4&0x20000000) {
+if(arg0->f5C->f4&0x20000000) {
 n=fn_800081A4()?0:fn_80008058();
 if(n<0 || 8<n) { fn_800179FC((s32)arg0,(void*)(lbl_803BA588+0x1b),lbl_803BA588+0x33,n); n=0; }
 snprintf(lbl_8044ADF0,15,lbl_803BA588+0x35,lbl_803BA588+0x33,n);
@@ -288,7 +288,7 @@ fn_8000B1DC(arg0->f5C,lbl_803BA588,lbl_8044ADF0,1,0);
 arg0->f4C++;
 } break;
 case 2:
-if(((Obj803ED5F8_f5C *)arg0->f5C)->f4&0x20000000) {
+if(arg0->f5C->f4&0x20000000) {
 arg0->f34=lbl_803ED604;
 arg0->f4C=0;
 } break;

@@ -356,7 +356,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  u32 index;
  switch(arg0->f34) {
  case 0:
- owner=(Obj80406808 *)arg0->f2C;n=arg0->f38;
+ owner=arg0->f2C;n=arg0->f38;
  if(!owner->f21C)item=0;
  else {
  index=fn_801B2D10(owner,0x44);table=owner->f21C;
@@ -368,7 +368,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  }else item=0;
  }
  value=item->f4;
- owner=(Obj80406808 *)arg0->f2C; owner=(Obj80406808 *)owner->f46C;
+ owner=arg0->f2C; owner=(Obj80406808 *)owner->f46C;
  if(!value)return;
  if(!(owner->f1C8<2.0f))return;
  fn_801B27DC(owner,value);
@@ -383,11 +383,11 @@ void fn_80101478(Obj803FA28C *arg0) {
  if(!pressed)break;
  }
  if(arg0->f38==0) {
- owner=(Obj80406808 *)arg0->f2C;n=0x4000;owner->f4CC+=0x4000;
+ owner=arg0->f2C;n=0x4000;owner->f4CC+=0x4000;
  }else {
- owner=(Obj80406808 *)arg0->f2C;n=-0x4000;owner->f4CC-=0x4000;
+ owner=arg0->f2C;n=-0x4000;owner->f4CC-=0x4000;
  }
- owner=(Obj80406808 *)arg0->f2C; owner=(Obj80406808 *)owner->f46C; h=fn_8036B1F4((s32)owner->f1A8,7,0,0);
+ owner=arg0->f2C; owner=(Obj80406808 *)owner->f46C; h=fn_8036B1F4((s32)owner->f1A8,7,0,0);
  fn_8039E97C(h,h,n);
  obj=(T_fn_80101478_obj *)fn_8019F2E8((s32)lbl_8056FFBC + 0x64,0x3ef,0);
  if(obj){mat=obj->f184;if(mat)fn_8039E9C0(mat,mat,-n);}
@@ -398,7 +398,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  last=(T_fn_80101478_last *)fn_8019F2E8((s32)lbl_8056FFBC + 0x64,0x3f5,0);
  if(last){mat=last->f184;if(mat)fn_8039E9C0(mat,mat,-n);}
  if(last){last->fA4|=0x02000000;last->fB0|=0x40;}
- owner=(Obj80406808 *)arg0->f2C; fn_801B28A4(owner->f46C);
+ owner=arg0->f2C; fn_801B28A4(owner->f46C);
  arg0->f34=2;
  break;
  case 2: arg0->f4|=0x08000000;break;

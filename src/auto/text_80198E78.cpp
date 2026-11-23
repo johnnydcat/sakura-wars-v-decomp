@@ -180,7 +180,7 @@ if(&b.obj!=0){released=(T_fn_80198E78_released *)b.obj;if(released&&--released->
 if(arg0->f68->f94==1){
 if(!lbl_8056FF6C)lbl_8056FF68->f298++;
 }else if(!lbl_8056FF6C)lbl_8056FF68->f28--;
-resource=(void *)((Obj80407188 *)((Obj80406E20 *)arg0->f4C)->f4BC)->f3C;
+resource=(void *)arg0->f4C->f4BC->f3C;
 p=(void*)fn_8000D760(0x7C);
 if(p){part=fn_800BE474(resource,2);p=fn_800AF588(p,fn_800BE474(resource,0),part);}
 arg0->f4C->f228 = p;

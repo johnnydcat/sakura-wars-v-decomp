@@ -577,7 +577,7 @@ if(p->f398){
 if(p->f184)fn_8039E2A8((s32)matrix,(s32)p+0x368,((void *)p->f184));else fn_8039E270((u32)matrix, (u32)((u8*)p+0x368));
 p=(Obj80439240 *)arg0->f4C;if(p->f3B4==3 && p->f94==5 && Actor_IsZero(p)){
 ((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;vec.x=1.0f;fn_8039E338(matrix,matrix,&vec);}
-if(!fn_801B8264(candidate,((Obj80406E20_f398 *)((Obj80406E20 *)arg0->f4C)->f398)->f0,matrix))continue;
+if(!fn_801B8264(candidate,((Obj80406E20_f398 *)arg0->f4C->f398)->f0,matrix))continue;
 }
 candidate->fA4|=0x01000000;
 if(special<0){test=fn_801CC084(candidate->f94)==3;if(test)special=*count;}
@@ -615,7 +615,7 @@ p=(Obj80439240 *)arg0->f4C;
 if(p->f3B4==3 && lbl_8056FFC8->f64 && !arg0->f64){
 if(((Obj80406808 *)p)->fAC&4)sound=-1;else if(p->f3B8==3)sound=0x992;else sound=((T_801963BC_14 *)p->f238)->f278;
 if(sound>=0){fn_8019ECE0(lbl_8056FFC8->f64,sound,0,-1.0f);arg0->f64=1;}}
-if((void *)((Obj80406E20 *)arg0->f4C)->f39C){
+if((void *)arg0->f4C->f39C){
 p=(Obj80439240 *)arg0->f68;if(p){ActorDelete96AF4((Obj803DFE00V *)p);arg0->f68=0;}
 p=(Obj80439240 *)fn_8000D760(0x150);if(p)p=(Obj80439240 *)fn_8036A790(p);arg0->f68=p;
 if(p){vObj80406E20 = (Obj80406E20 *)arg0->f4C; resource=(Obj80406E20_f398 *)vObj80406E20->f39C;if(resource)fn_8036AE90(p,resource->f0);}

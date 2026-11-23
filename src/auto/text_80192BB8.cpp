@@ -561,7 +561,7 @@ case 6:
     if (fn_801CC084(t) == 0 && t != 1) {
         fn_801A2270(t);
     }
-    e = (N_fn_80192DD4_e *)fn_8019F284(&lbl_8056FFBC->f64, ((Obj80406E20 *)arg0->f4C)->f4C0);
+    e = (N_fn_80192DD4_e *)fn_8019F284(&lbl_8056FFBC->f64, arg0->f4C->f4C0);
     cond = fn_801CC084(arg0->f4C->f94) == 3;
     if (cond) goto count;
     {
@@ -593,7 +593,7 @@ count:
     }
 done6:
     fn_801BE51C(arg0->f4C);
-    ((Obj80406E20 *)arg0->f4C)->f4 |= 0x08000000;
+    arg0->f4C->f4 |= 0x08000000;
     arg0->f60++;
     }
 }

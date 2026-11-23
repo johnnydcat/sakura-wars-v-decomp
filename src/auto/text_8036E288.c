@@ -585,10 +585,8 @@ void fn_8036EB88(void) {
 }
 
 void fn_8036EB8C(Obj804392A0 *arg0, f32 *arg1, f32 *arg2) {
-    S8036EBA8 *vS8036EBA8;
     *arg1 = arg0->f68;
-    vS8036EBA8 = (S8036EBA8 *)arg0;
-    *arg2 = vS8036EBA8->f6C;
+    *arg2 = arg0->f6C_f;
 }
 
 f32 fn_8036EBA0(S8036EBA0 *arg0) {

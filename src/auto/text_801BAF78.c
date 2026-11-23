@@ -23,7 +23,6 @@ typedef struct T_fn_801BB434_query T_fn_801BB434_query;
 typedef struct T_fn_801BB434_var_r28 T_fn_801BB434_var_r28;
 typedef struct T_fn_801BB434_var_r28_f78 T_fn_801BB434_var_r28_f78;
 typedef struct T_fn_801BB434_temp_r3_5 T_fn_801BB434_temp_r3_5;
-typedef struct T_fn_801BBE88_src T_fn_801BBE88_src;
 typedef struct T_fn_801BC04C_arg0 T_fn_801BC04C_arg0;
 typedef struct T_fn_801BC04C_arg0_f8C T_fn_801BC04C_arg0_f8C;
 #define T_lbl_8056FF88_MEMBERS \
@@ -97,22 +96,6 @@ struct T_fn_801BB434_var_r28_f78 { T_fn_801BB434_var_r28_f78_MEMBERS };
     f32 f68; \
     f32 f6C;
 struct T_fn_801BB434_temp_r3_5 { T_fn_801BB434_temp_r3_5_MEMBERS };
-#define T_fn_801BBE88_src_MEMBERS \
-    u8 p0[0x18]; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    s32 f48;
-struct T_fn_801BBE88_src { T_fn_801BBE88_src_MEMBERS };
 #define T_fn_801BC04C_arg0_MEMBERS \
     u8 p0[0x8C]; \
     struct T_fn_801BC04C_arg0_f8C *f8C; \
@@ -705,10 +688,10 @@ void fn_801BBE88(Obj80406E20 *arg0) {
     s32 rot[4];
     u8 mtx[0x30];
     s32 state;
-    T_fn_801BBE88_src *p;
+    Obj80406E20_f240 *p;
     f32 g3, g2, g1, g0;
     s32 i3, i2, i1, i0;
-    T_fn_801BBE88_src *src;
+    Obj80406E20_f240 *src;
     f32 y;
 
     state = fn_801C116C(arg0)->f0;
@@ -722,10 +705,10 @@ void fn_801BBE88(Obj80406E20 *arg0) {
         }
     } else if (arg0->f45C == 0) {
         fn_8039E5C8(&arg0->fCC, fn_801C116C(arg0)->fA0,
-                    (u8 *) arg0->f240 + 0x18);
+                    &arg0->f240->f18);
     } else {
         fn_8039EA04(mtx, fn_801C116C(arg0)->fA0,
-                    ((T_fn_801BBE88_src *)arg0->f240)->f48);
+                    arg0->f240->f48);
         if (!(((u32)arg0->f54) & 0x400)) {
             y = fn_801C1198(arg0)->f20;
             rot[1] = 0;
@@ -735,7 +718,7 @@ void fn_801BBE88(Obj80406E20 *arg0) {
             *(f32 *) &rot[1] = y;
             fn_8039E338(mtx, mtx, rot);
         }
-        fn_8039E5C8(&arg0->fCC, mtx, (u8 *) arg0->f240 + 0x18);
+        fn_8039E5C8(&arg0->fCC, mtx, &arg0->f240->f18);
     }
     src = arg0->f240;
     arg0->fFC = i0 = src->f28;

@@ -3,40 +3,61 @@
 #include "cls/Obj803EC3F8.h"
 #include "cls/S8019F284.h"
 #include "cls/Obj80438A40.h"
+#include "cls/Obj803E70C4.h"
 /* Obj80406808: vtable lbl_80406808 (auto/text_801AC8C0.cpp) */
 #define Obj80406808_MEMBERS \
-    u8 p0[0x10]; \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    void *fC; \
     s32 f10; \
-    u8 p14[0x4]; \
+    s32 f14; \
     u32 f18; \
-    u8 p1C[0x28]; \
+    s32 f1C; \
+    f32 f20; \
+    void *f24; \
+    s32 f28; \
+    u8 p2C[0x8]; \
+    void *f34; \
+    s32 f38; \
+    u8 p3C[0x4]; \
+    void *f40; \
     s32 f44; \
     s32 f48; \
-    u8 p4C[0x8]; \
+    s32 f4C; \
+    s32 f50; \
     u32 f54; \
-    u8 p58[0x16]; \
+    s32 f58; \
+    s32 f5C; \
+    s32 f60; \
+    s32 f64; \
+    s32 f68; \
+    s16 f6C; \
     s16 f6E; \
-    u8 p70[0x2]; \
+    s16 f70; \
     s16 f72; \
     s16 f74; \
-    u8 p76[0x4]; \
+    s16 f76; \
+    s16 f78; \
     s16 f7A; \
     s16 f7C; \
     s16 f7E; \
     void *f80; \
-    u8 p84[0x4]; \
+    s16 f84; \
+    s16 f86; \
     s32 f88; \
     struct S8019F284 *f8C; \
     s32 f90; \
     s32 f94; \
-    u8 p98[0x4]; \
+    s32 f98; \
     s32 f9C; \
     s32 fA0; \
     u32 fA4; \
     s32 fA8; \
     u32 fAC; \
     u32 fB0; \
-    u8 pB4[0x8]; \
+    s32 fB4; \
+    u32 fB8; \
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
@@ -69,32 +90,48 @@
     f32 f130; \
     f32 f134; \
     f32 f138; \
-    u8 p13C[0x14]; \
+    u8 p13C[0x10]; \
+    s32 f14C; \
     u8 f150[0x34]; \
     struct Obj80405D28 *f184; \
-    u8 p188[0x1C]; \
+    f32 f188; \
+    f32 f18C; \
+    f32 f190; \
+    f32 f194; \
+    f32 f198; \
+    f32 f19C; \
+    f32 f1A0; \
     f32 f1A4; \
     struct Obj80439240 *f1A8; \
-    u8 p1AC[0x1C]; \
+    u8 *f1AC; \
+    u32 f1B0; \
+    s32 f1B4; \
+    s32 f1B8; \
+    s32 f1BC; \
+    s32 f1C0; \
+    f32 f1C4; \
     f32 f1C8; \
-    u8 p1CC[0x4]; \
+    f32 f1CC; \
     f32 f1D0; \
     u8 p1D4[0x4]; \
     f32 f1D8; \
-    u8 p1DC[0x4]; \
+    s32 f1DC; \
     s32 f1E0; \
     s32 f1E4; \
     s32 f1E8; \
     s32 f1EC; \
-    u8 p1F0[0x2C]; \
+    u8 p1F0[0x28]; \
+    s32 f218; \
     struct Obj803EC3F8 *f21C; \
-    u8 p220[0x8]; \
+    void *f220; \
+    s32 f224; \
     void *f228; \
-    u8 p22C[0x8]; \
+    s32 f22C; \
+    s32 f230; \
     void *f234; \
     s32 f238; \
-    u8 p23C[0x4]; \
-    void *f240; \
+    s32 f23C; \
+    struct Obj80406E20_f240 *f240; /* the placement record (cls/Obj80406E20.h) */ \
     f32 f244; \
     f32 f248; \
     f32 f24C; \
@@ -121,12 +158,23 @@
     f32 f2A0; \
     f32 f2A4; \
     f32 f2A8; \
-    u8 p2AC[0xF4]; \
+    u8 p2AC[0x34]; \
+    struct Obj803E70C4 f2E0; \
+    s32 f350; \
+    u8 p354[0x4]; \
+    s32 f358; \
+    u8 p35C[0x4]; \
+    s16 f360; \
+    s16 f362; \
+    u8 p364[0x4]; \
+    f32 f368[3][4]; \
+    s32 f398; \
+    s32 f39C; \
     f32 f3A0; \
     f32 f3A4; \
     f32 f3A8; \
     f32 f3AC; \
-    u8 p3B0[0x4]; \
+    s32 f3B0; \
     u32 f3B4; \
     s32 f3B8; \
     f32 f3BC; \
@@ -135,29 +183,45 @@
     f32 f3C8; \
     u8 p3CC[0x4]; \
     f32 f3D0; \
-    u8 p3D4[0x8]; \
+    s32 f3D4; \
+    f32 f3D8; \
     f32 f3DC; \
-    u8 p3E0[0x18]; \
+    s32 f3E0; \
+    s32 f3E4; \
+    void *f3E8; \
+    s32 f3EC; \
+    struct Obj80406E20_f3F0 *f3F0; \
+    struct Obj80406E20_f3F0 *f3F4; \
     s32 f3F8; \
-    u8 p3FC[0x38]; \
+    s32 f3FC; \
+    void *f400; \
+    f32 f404[3][4]; \
     f32 f434; \
     f32 f438; \
     f32 f43C; \
     f32 f440; \
-    u8 p444[0x10]; \
+    f32 f444; \
+    f32 f448; \
+    f32 f44C; \
+    f32 f450; \
     u32 f454; \
-    u8 p458[0x4]; \
+    s32 f458; \
     s32 f45C; \
-    u8 p460[0x4]; \
+    s32 f460; \
     s32 f464; \
-    u8 p468[0x4]; \
+    s32 f468; \
     s32 f46C; \
-    u8 p470[0x3C]; \
+    s32 f470; \
+    u8 p474[0x30]; \
+    s32 f4A4; \
+    s32 f4A8; \
     f32 f4AC; \
     f32 f4B0; \
     f32 f4B4; \
     f32 f4B8; \
-    u8 p4BC[0xC]; \
+    struct Obj80407188 *f4BC; \
+    s32 f4C0; \
+    s32 f4C4; \
     s32 f4C8; \
     s32 f4CC; \
     union { f32 f4D0; s32 f4D0_1; }; \

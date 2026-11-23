@@ -104,7 +104,7 @@ extern "C" void *fn_80192420(Obj80405728 *arg0) {
     obj = lbl_8056FFBC->f50;
     val = obj == NULL ? 0 : obj->f208;
     arg0->f4C->fA0 += val;
-    ((Obj80406E20 *)arg0->f4C)->fB4 |= 2;
+    arg0->f4C->fB4 |= 2;
     arg0->f60 = 0;
     arg0->f64 = 12.0f;
     ((StateHolder *) arg0)->state.SetState(0x47);
@@ -121,7 +121,7 @@ void fn_801924D4(void) {
 extern "C" void fn_80192608(Obj80405728 *);
 extern "C" void fn_801924D8(Obj80405728 *arg0) {
     fn_80192608(arg0);
-    ((Obj80406E20 *)arg0->f4C)->fB4 &= ~2;
+    arg0->f4C->fB4 &= ~2;
     ((StateObj *)&arg0->f34)->SetState(0x48);
 }
 #pragma cplusplus reset

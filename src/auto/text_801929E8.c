@@ -73,16 +73,16 @@ void fn_80192A78(Obj804057D8 *arg0) {
             fn_801C02F0(arg0->f4C, 5);
             fn_801C0370(arg0->f4C);
             fn_801B3A84((s32)arg0->f4C,
-                        ((S801C0370 *)arg0->f4C)->f1B4);
+                        arg0->f4C->f1B4);
             arg0->f58 = 1;
         }
-        if (((S801C0370 *)arg0->f4C)->f1A8->f48 == 0) {
+        if (arg0->f4C->f1A8->f48 == 0) {
             flags = 1;
         } else {
-            flags = ((S801C0370 *)arg0->f4C)->fB0 & 0x80000000;
+            flags = arg0->f4C->fB0 & 0x80000000;
         }
         if (flags != 0 && fn_801B3688(arg0->f4C, 3) != 0) {
-            if (((S801C0370 *)arg0->f4C)->f8C->f4
+            if (arg0->f4C->f8C->f4
                 == (u32)arg0->f4C) {
                 ((void (*)(void *, s32, s32, s32, s32, f32)) fn_801BE378)(arg0, 6, 0, 0, 0, 0.0f);
             } else {

@@ -110,7 +110,7 @@ void *fn_8007F45C(Obj803E8E68 *arg0, void *arg1) {
 
     fn_80093C3C(arg0, arg1, 0x105);
     arg0->f10 = (void *)lbl_803E8E68;
-    fn_80092DF0(arg0->p9C);
+    fn_80092DF0(arg0->f9C);
     fn_8007F504(arg0);
     arg0->f98 = 1;
     child = fn_8000D760(0x110);
@@ -134,7 +134,7 @@ void *fn_8007F510(Obj803E8E68 *arg0, s32 arg1) {
         arg0->f10 = (u8 *)lbl_803E8E68;
         fn_8007F5A8(arg0);
         delete ((Obj803DFE00V *)arg0->f3D4);
-        fn_80092E20(arg0->p9C, -1);
+        fn_80092E20(arg0->f9C, -1);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -379,7 +379,7 @@ fn_8007FCF0(self);
 
 void fn_8007FCE8(Obj803E8E68 *arg0, void *arg1) {
     M2C_UNK fn_80092E80(void *, void *);
-    fn_80092E80(arg0->p9C, arg1);
+    fn_80092E80(arg0->f9C, arg1);
 }
 
 void fn_8007FCF0(Obj803E8E68 *arg0) {
@@ -431,7 +431,7 @@ p=PushStrArg7FD54(arg1,arg2);
 PushIntArgOld(p, arg0->f3D0);
 PushIntArgOld(p, arg0->f98);
 PushIntArgOld(p, arg0->f4 & 0xFFFF);
-fn_80093760(arg0->p9C,p);
+fn_80093760(arg0->f9C,p);
 count=fn_8007FAB4(arg0);
 list=(Obj**)__alloca(count*4);
 node=(Obj *)(fn_8007F9D4(arg0,-1));
@@ -504,7 +504,7 @@ void fn_80080128(Obj803E8E68 *arg0) {
  t5.v=fn_803AD7F8(&x);x=t5;
  t6.v=fn_803AD394(&x);arg0->f4|=(u16)t6.i.lo;
  t7.v=fn_803AD6E0(&src,lbl_8056F1B8,0);y=t7;
- if(fn_803AD36C(&y)!=0xc0) {copy=y.i;fn_80093988(arg0->p9C,&copy);}
+ if(fn_803AD36C(&y)!=0xc0) {copy=y.i;fn_80093988(arg0->f9C,&copy);}
  t8.v=fn_803AD6E0(&src,lbl_8056F1AC,0);y=t8;
  while(fn_803AD36C(&y)!=0xc0) {
  node=(T8007F658_found *)(fn_8007F8AC(arg0,fn_8007F764(arg0,0,0,0)));

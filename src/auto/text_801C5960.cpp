@@ -14,7 +14,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct Obj80406E20_f240 Obj80406E20_f240;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct Obj80406E20 Obj80406E20;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
@@ -49,12 +48,6 @@ struct T_lbl_80570010 { T_lbl_80570010_MEMBERS };
     u8 p0[0x9C]; \
     void *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define Obj80406E20_f240_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u32 f8; \
-    u32 fC;
-struct Obj80406E20_f240 { Obj80406E20_f240_MEMBERS };
 typedef struct T_lbl_8056FFBC_f50 {
     u8 p0[0x20];
     struct T801C5960_a_elem *f20;
@@ -291,8 +284,8 @@ self->f60=0;
 index=0;count=lbl_8056FFBC->f3B4;list=(void**)lbl_8056FFBC->f228;
 walk=list;
 for(i=0;i<count;walk++,i++){if(*walk && *walk==old){index=i;break;}}
-info=(Obj80406E20_f240 *)old->f240;table=lbl_8056FFBC->f64;
-data.entry[0]=info->f4;data.entry[1]=info->f8;data.entry[2]=info->fC;
+info=old->f240;table=lbl_8056FFBC->f64;
+data.entry[0]=info->f4;data.entry[1]=info->f8[0];data.entry[2]=info->f8[1];
 data.id=self->fA0;
 data.pos.x=old->fBC;data.pos.y=old->fC0;data.pos.z=old->fC4;data.pos.w=old->fC8;
 data.rot[0]=((u32)old->fEC);data.rot[1]=((u32)old->fF0);data.rot[2]=((u32)old->fF4);data.rot[3]=((u32)old->fF8);

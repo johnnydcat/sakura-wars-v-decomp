@@ -147,7 +147,7 @@ Obj80406808 *actor; void *effect; void *resource;
 fn_801BE204(arg0,arg1,arg2,arg3,arg4);
 arg0->f10=lbl_80405B10;
 arg0->f34=&lbl_80405B10[14];
-fn_8037E2BC((u8*)arg0+0x60);
+fn_8037E2BC(arg0->f60);
 arg0->f0 = 0x504D554A;
 if(arg4==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg4==1u)goto type1;
@@ -173,7 +173,7 @@ fn_8037ED84(points[2],arg0->f8C*lbl_8057347C,delta.x*lbl_8057347C+actor->fBC,lbl
 }
 target=lbl_8056FFBC;
 fn_8037ED84(points[3],arg0->f8C,target->f74,target->f78,target->f7C,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
-fn_8037E458((u8*)arg0+0x60,points,4);
+fn_8037E458(arg0->f60,points,4);
 fn_801CBC9C(arg0->f4C,(u8*)lbl_8056FFBC+0x74);
 Actor_fn_801B3A84(arg0->f4C,12);
 Actor_fn_801B3A84(arg0->f4C,10);
@@ -236,7 +236,7 @@ void fn_80196304(Obj80405B10 *arg0) {
 
     fn_803ABC68();
     if (!(arg0->f48 & 3)) {
-        fn_8037EAF8((u8 *) arg0 + 0x60, sp8, arg0->f5C);
+        fn_8037EAF8(arg0->f60, sp8, arg0->f5C);
         dst = arg0->f4C;
         dst->fBC = sp8[0];
         dst->fC0 = sp8[1];

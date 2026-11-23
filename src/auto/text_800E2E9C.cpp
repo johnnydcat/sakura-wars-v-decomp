@@ -409,7 +409,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
     s32 fn_80092B6C(s32, s32);
     void fn_8009429C(void *, s32 *);
             
-    Obj803E8C50 *p;
+    Obj803EC290 *p;
     Obj803F7158 *q;
     s32 i;
     f32 dt;
@@ -421,7 +421,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
     switch (arg0->f58) {
     case 0:
         arg0->f9C = arg0->f38;
-        p = (Obj803E8C50 *)fn_800AEC00(arg0->f94, 0, 0);
+        p = (Obj803EC290 *)fn_800AEC00(arg0->f94, 0, 0);
         arg0->f98 = (Obj803F7158_f98 *)p;
         p->fE4 = 3;
         arg0->f98->fE8 = 0;
@@ -470,8 +470,8 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         }
         fn_800E3108(arg0);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(0xC, 1);
-        if (arg0->f98->f120 != NULL) fn_8001B480(((Obj803E8C50 *)arg0->f98)->f120, 0xC, 0, 0);
-        if (arg0->f98->f120 != NULL) fn_8001B480(((Obj803E8C50 *)arg0->f98)->f120, 0, 0, 1);
+        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xC, 0, 0);
+        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0, 0, 1);
         arg0->fA0 = 15.0f;
         arg0->f58++;
         break;
@@ -482,7 +482,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
             break;
         }
         if (fn_800E35D8(arg0) == 2) {
-            p = (Obj803E8C50 *)arg0->fAC;
+            p = (Obj803EC290 *)arg0->fAC;
             arg0->fAC = arg0->fB0;
             arg0->fB0 = p;
         } else {
@@ -510,8 +510,8 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         }
         fn_800E3108(arg0);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(0xB, 1);
-        if (arg0->f98->f120 != NULL) fn_8001B480(((Obj803E8C50 *)arg0->f98)->f120, 0xB, 0, 0);
-        if (arg0->f98->f120 != NULL) fn_8001B480(((Obj803E8C50 *)arg0->f98)->f120, 0, 0, 2);
+        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xB, 0, 0);
+        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0, 0, 2);
         arg0->fA0 = 15.0f;
         arg0->f58++;
         break;
@@ -522,7 +522,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
             break;
         }
         if (fn_800E35D8(arg0) == 2) {
-            p = (Obj803E8C50 *)arg0->fAC;
+            p = (Obj803EC290 *)arg0->fAC;
             arg0->fAC = arg0->fB0;
             arg0->fB0 = p;
         } else {
@@ -546,7 +546,7 @@ void fn_800E36EC(Obj803F7158 *arg0) {
     state50:
         arg0->f58 = 50;
         arg0->f4 &= ~0x8000;
-        if (arg0->f98->f120 != NULL) fn_8001B480(((Obj803E8C50 *)arg0->f98)->f120, 0xD, 0, 1);
+        if (arg0->f98->f120 != NULL) fn_8001B480((s32)arg0->f98->f120, 0xD, 0, 1);
         arg0->fA0 = 20.0f;
         arg0->f58++;
         break;

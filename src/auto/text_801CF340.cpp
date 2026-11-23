@@ -50,15 +50,10 @@ typedef struct Obj80407358 {
     s32 f90;
 } Obj80407358;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct Obj803DFE00_f38 Obj803DFE00_f38;
 typedef struct T_fn_801CF5A4_m T_fn_801CF5A4_m;
 typedef struct T_fn_801CFAAC_m T_fn_801CFAAC_m;
 typedef struct T_fn_801CFFEC_arg1 T_fn_801CFFEC_arg1;
-#define Obj803DFE00_f40_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803DFE00_f40 { Obj803DFE00_f40_MEMBERS };
 #define Obj803DFE00_f38_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \
@@ -305,7 +300,7 @@ arg0->f3C=0;
 arg0->f48++;
 state2:
 p=arg0->f34;
-if(((Obj803DFE00_f40 *)p->f40)->f4&0x80000000)return;
+if(p->f40->f4&0x80000000)return;
 fn_800972B8(p,10,lbl_80407240,3,3);
 i=0;offset=0;do{mode=3;fn_80096D40(M2C_FIELD(M2C_FIELD(arg0->f34,void**,0x38),s32*,offset),3,&mode);i++;offset+=4;}while(i<10);
 self=(s32)arg0;callback=(s32)fn_801CFFDC;

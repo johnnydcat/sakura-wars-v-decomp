@@ -411,7 +411,7 @@ void fn_800755D4(Obj803E84A0 *arg0) {
     }
     if (arg0->f94 != NULL) {
         fn_800762B4((S800762B4 *)(arg0->f94), 1);
-        arg0->f94 = NULL;
+        arg0->f94 = 0;
     }
 }
 
@@ -574,13 +574,6 @@ void fn_80075FE8(Obj803E84A0 *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-typedef struct V_fn_80076030_arg0_f94 {
-    u8 p0[0x4];
-    void* f4;
-    s32 f8;
-    s32 fC;
-    void* f10;
-} V_fn_80076030_arg0_f94;
 void fn_80076030(Obj803E84A0 *arg0) {
 void *fn_8000D760(s32);
 void *fn_8001787C(s32);
@@ -605,7 +598,7 @@ switch(arg0->f58) {
 case 0:
 if(arg0->f34<2) arg0->f3C=0;
 p=(S80076298 *)fn_80075F44(arg0,arg0->f38);
-arg0->f94=p;
+arg0->f94=(Obj803E84A0_f94 *)p;
 if(p) {
 p->fC++;
 arg0->f94=0;
@@ -613,7 +606,7 @@ sp18=1; fn_8009429C(arg0,&sp18); return;
 }
 p=(S80076298 *)fn_8000D760(0x14);
 if(p) p=(S80076298 *)fn_80076298(p);
-arg0->f94=p;
+arg0->f94=(Obj803E84A0_f94 *)p;
 a=0;b=0;
 p->f0=arg0->f38;
 obj=fn_8001787C(0x164);
@@ -624,12 +617,12 @@ fn_8008F074(&sp10,8); b=1;
 if(sp10) str2=(u8 *)sp10+12; else str2=lbl_8056FC10;
 obj=fn_800AE494(obj,arg0,str2,str,1);
 }
-((V_fn_80076030_arg0_f94 *)arg0->f94)->f4=obj;
+arg0->f94->f4=obj;
 if(b) { p=(S80076298 *)sp10; if(p && --p->f8==0) fn_8037D0E8(p,0); }
 if(a) { p=(S80076298 *)sp14; if(p && --p->f8==0) fn_8037D0E8(p,0); }
-((V_fn_80076030_arg0_f94 *)arg0->f94)->f8=0;
-((V_fn_80076030_arg0_f94 *)arg0->f94)->fC=arg0->f3C;
-((V_fn_80076030_arg0_f94 *)arg0->f94)->f10=0;
+arg0->f94->f8=0;
+arg0->f94->fC=arg0->f3C;
+arg0->f94->f10=0;
 arg0->f58++;
 case 1:
 p=(S80076298 *)arg0->f94;

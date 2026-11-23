@@ -144,7 +144,6 @@ typedef struct Obj8040A4C4 {
 #include "cls/Obj803EC724.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct Obj8040A478_f98 Obj8040A478_f98;
 typedef struct Obj8040A478_f98_f38 Obj8040A478_f98_f38;
 typedef struct T_RcStr_Release_str T_RcStr_Release_str;
 typedef struct T_fn_802029FC_slot_f0 T_fn_802029FC_slot_f0;
@@ -160,10 +159,6 @@ typedef struct T_80202280_17 T_80202280_17;
     u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define Obj8040A478_f98_MEMBERS \
-    u8 p0[0x38]; \
-    struct Obj8040A478_f98_f38 *f38;
-struct Obj8040A478_f98 { Obj8040A478_f98_MEMBERS };
 #define Obj8040A478_f98_f38_MEMBERS \
     s32 f0;
 struct Obj8040A478_f98_f38 { Obj8040A478_f98_f38_MEMBERS };
@@ -1014,7 +1009,7 @@ void fn_80203768(Obj8040A478 *arg0) {
             }
         }
         t = arg0->f113C;
-        p = (T80203768_p *)fn_80096C94(((Obj8040A478_f98 *)arg0->f98)->f38->f0);
+        p = (T80203768_p *)fn_80096C94(arg0->f98->f38->f0);
         p->fA0 = t;
         p->fF0 |= 0x80000000;
         if ((arg0->f4 & 0x200) && arg0->f1180 == 0 && fn_80092B6C(0xC0ULL) != 0) {

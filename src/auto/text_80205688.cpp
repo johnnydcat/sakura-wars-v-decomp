@@ -171,7 +171,7 @@ typedef struct Obj8040A794 { Obj8040A794_MEMBERS } Obj8040A794;
     f32 fA0; \
     struct T_80205688_25 *fA4; \
     u8 pA8[0x8]; \
-    struct T_fn_802061D0_p *fB0; \
+    struct Obj8040A730_fB0 *fB0; \
     T802061D0_q *fB4; \
     void *fB8; \
     void *fBC; \
@@ -218,14 +218,12 @@ typedef struct Obj8040A7AC { Obj8040A7AC_MEMBERS } Obj8040A7AC;
     s32 f110;
 typedef struct Obj8040A7B8 { Obj8040A7B8_MEMBERS } Obj8040A7B8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj8040A730_fA4 Obj8040A730_fA4;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T80208E28_self_fA4 T80208E28_self_fA4;
 typedef struct Obj8040A788_fB0 Obj8040A788_fB0;
 typedef struct Obj8040A7AC_fA4 Obj8040A7AC_fA4;
 typedef struct Obj8040A730_fA4_f38 Obj8040A730_fA4_f38;
 typedef struct T80208E28_self_fA4_f38 T80208E28_self_fA4_f38;
-typedef struct T_fn_802061D0_p T_fn_802061D0_p;
 typedef struct T_fn_802061D0_p_f38 T_fn_802061D0_p_f38;
 typedef struct T_fn_802064AC_obj T_fn_802064AC_obj;
 typedef struct T_fn_80206618_ghsl T_fn_80206618_ghsl;
@@ -233,10 +231,6 @@ typedef struct T_fn_80207050_p30 T_fn_80207050_p30;
 typedef struct T_fn_8020923C_temp_r3_2 T_fn_8020923C_temp_r3_2;
 typedef struct T_80205688_23 T_80205688_23;
 typedef struct T_80205688_25 T_80205688_25;
-#define Obj8040A730_fA4_MEMBERS \
-    u8 p0[0x38]; \
-    struct Obj8040A730_fA4_f38 *f38;
-struct Obj8040A730_fA4 { Obj8040A730_fA4_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u32 f0; \
     u8 p4[0x40]; \
@@ -263,10 +257,6 @@ struct Obj8040A730_fA4_f38 { Obj8040A730_fA4_f38_MEMBERS };
 #define T80208E28_self_fA4_f38_MEMBERS \
     union { struct { u8 p0[0x1C]; s32 f1C; }; s32 h[8]; };
 struct T80208E28_self_fA4_f38 { T80208E28_self_fA4_f38_MEMBERS };
-#define T_fn_802061D0_p_MEMBERS \
-    u8 p0[0x38]; \
-    struct T_fn_802061D0_p_f38 *f38;
-struct T_fn_802061D0_p { T_fn_802061D0_p_MEMBERS };
 #define T_fn_802061D0_p_f38_MEMBERS \
     u8 p0[0xB0]; \
     struct T802061D0_q *fB0;
@@ -569,7 +559,7 @@ if (f > 1.0f) f = 1.0f;
 if (f < 0.0f) f = 0.0f;
 arg0->fC4 = f;
 if (!(arg0->f4 & 0x40)) {
-obj = (T80205F0C_obj *)fn_80096C94(((Obj8040A730_fA4 *)arg0->fA4)->f38->f0);
+obj = (T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f0);
 obj->fF0 &= ~0x8000;
 return;
 }
@@ -602,7 +592,7 @@ T80205F0C_obj *obj;
 u32 alpha;
 u32 flags;
 if(arg0->f4&0x40){
-obj=(T80205F0C_obj *)fn_80096C94(((Obj8040A730_fA4 *)arg0->fA4)->f38->f0);
+obj=(T80205F0C_obj *)fn_80096C94(arg0->fA4->f38->f0);
 obj->fF0|=0x8000;
 alpha=__cvt_fp2unsigned(255.0f*(arg0->f94*arg0->f98));
 obj->f74=(obj->f74&0xFFFFFF)|(alpha<<24);
@@ -675,13 +665,13 @@ void fn_802061D0(Obj8040A730 *arg0) {
     void *fn_80095D1C(M2C_UNK);
     M2C_UNK fn_8007FFAC(void *, s32, s32);
     void *mgr;
-    T_fn_802061D0_p *p;
+    Obj8040A730_fB0 *p;
     T802061D0_q *q;
     s32 id;
     s32 val;
 
     mgr = fn_80095D1C(0x105);
-    p = (T_fn_802061D0_p *)arg0->fB0;
+    p = arg0->fB0;
     if (p != NULL) {
         id = arg0->f10C;
         if (id == 0) {
@@ -721,7 +711,7 @@ value=fn_8006F794((u8*)arg0+0xCC);
 if(value==6) value=-1;
 id=arg0->f10C;
 if(id==0) {
-p=((T_fn_802061D0_p *)(arg0)->fB0)->f38->fB0;
+p=((Obj8040A730_fB0 *)(arg0)->fB0)->f38->fB0;
 if(p) id=p->f8; else id=0;
 }
 if(id!=-2) fn_8007FFAC(mgr,id,value);

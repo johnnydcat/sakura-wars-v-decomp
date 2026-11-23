@@ -330,7 +330,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
     base.value = &lbl_8056FFBC->f228;
     switch (arg0->f34) {
     case 0:
-        obj = (Obj80406808 *)arg0->f2C;
+        obj = arg0->f2C;
         if (obj->f21C == 0) {
             val = 0;
         } else {
@@ -352,7 +352,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             }
         }
         if (val == 0) break;
-        obj = (Obj80406808 *)arg0->f2C;
+        obj = arg0->f2C;
         if (obj->f21C == 0) {
             val = 0;
         } else {
@@ -374,7 +374,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             }
         }
         e1 = fn_801B3700(arg0->f2C, val, 0x4E20, 1);
-        obj = (Obj80406808 *)arg0->f2C;
+        obj = arg0->f2C;
         if (obj->f21C == 0) {
             val = 0;
         } else {
@@ -400,20 +400,20 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             fn_801A5B18(arg0->f2C, 6, 0, 0, 1, 0.0f);
             arg0->f38 = 0;
             arg0->f34 = 1;
-            fn_801BFED8(arg0->f2C, ((Obj80406808 *)arg0->f2C)->f7E);
+            fn_801BFED8(arg0->f2C, arg0->f2C->f7E);
             ActorVt_v44_19((Obj80406E20V *)arg0->f2C);
         }
         break;
     case 1:
         dir = (*(const UnkVec4_1045 *)lbl_803BF640);
-        scale = 2.0f * ((Obj80406808 *)arg0->f2C)->f4D0;
+        scale = 2.0f * arg0->f2C->f4D0;
         do {
             arg0->f38++;
             for (i = 0; i < n; i++) {
                 p = (Obj80406808 *)base.value[i];
                 if (IsTypeCategory(p->f94, 4)) continue;
                 if (IsTypeCategory(p->f94, 5)) continue;
-                if (p->f94 == ((Obj80406808 *)arg0->f2C)->f94) continue;
+                if (p->f94 == arg0->f2C->f94) continue;
                 if (p->f94 == 0x44C) continue;
                 if (fn_8013F544(arg0, p) != 0) continue;
                 fn_803A1240(&t, &dir, &p->fBC);
@@ -468,7 +468,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             obj = (Obj80406808 *)base.value[i];
             if (IsTypeCategory(obj->f94, 4)) continue;
             if (IsTypeCategory(obj->f94, 5)) continue;
-            if (obj->f94 == ((Obj80406808 *)arg0->f2C)->f94) continue;
+            if (obj->f94 == arg0->f2C->f94) continue;
             if (obj->f94 == 0x44C) continue;
             if (fn_8013F544(arg0, obj) != 0) continue;
             v18.v[0] = obj->fBC;
@@ -493,11 +493,11 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
     case 3:
         for (i = 0; i < n; i++) {
             p = (Obj80406808 *)base.value[(u32)i];
-            if (p->f94 == ((Obj80406808 *)arg0->f2C)->f94) continue;
+            if (p->f94 == arg0->f2C->f94) continue;
             if (p->f94 == 0x44C) continue;
             if (p->fC0 < -200.0f) {
             fn_801AF724(lbl_8056FF88 != 0 ? lbl_8056FF88->f88 : 0,
-                        ((Obj80406808 *)arg0->f2C)->f90, p->f90, 0, 1,
+                        arg0->f2C->f90, p->f90, 0, 1,
                         0.0f, -10000.0f, 0.0f);
             p->fA4 |= 0x8000;
             if (IsTypeCategory(p->f94, 0)) {

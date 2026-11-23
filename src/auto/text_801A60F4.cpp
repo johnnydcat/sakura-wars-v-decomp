@@ -47,18 +47,10 @@ typedef struct S801A62EC {
     u8 p220[0x29C]; \
     Obj80407188 *f4BC;
 typedef struct S801A672C { S801A672C_MEMBERS } S801A672C;
-/* S801A6844: first parameter of fn_801A6844, fn_801A6850 */
-#define S801A6844_MEMBERS \
-    u8 p0[0xB4]; \
-    s32 fB4; \
-    u8 pB8[0x404]; \
-    struct S801A6850_f4BC *f4BC;
-typedef struct S801A6844 { S801A6844_MEMBERS } S801A6844;
 #include "cls/Obj804050C8.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct S801A6850_f4BC S801A6850_f4BC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
@@ -85,10 +77,6 @@ typedef struct T_lbl_8056FFBC {
     u8 p0[0x80]; \
     struct Obj804050C8 *f80;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define S801A6850_f4BC_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct S801A6850_f4BC { S801A6850_f4BC_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
     void *f20; \
@@ -494,12 +482,12 @@ void fn_801A67E0(S801A67E0 *arg0) {
     }
 }
 
-s32 fn_801A6844(S801A6844 *arg0) {
+s32 fn_801A6844(Obj80406E20 *arg0) {
     return arg0->fB4 & 8;
 }
 
-s32 fn_801A6850(S801A6844 *arg0) {
-    S801A6850_f4BC *temp_r3;
+s32 fn_801A6850(Obj80406E20 *arg0) {
+    Obj80407188 *temp_r3;
 
     if (!(arg0->fB4 & 8)) {
         return 0;

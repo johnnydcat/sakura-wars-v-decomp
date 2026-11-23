@@ -6,20 +6,19 @@
     u32 f4; \
     u8 p8[0x8]; \
     void *f10; \
-    u8 p14[0x4]; \
-    u32 f18; \
-    u8 p1C[0x18]; \
-    void *f34; \
-    u8 p38[0x14]; \
-    s32 f4C; \
-    u8 p50[0x4]; \
-    f32 f54; \
-    u8 p58[0x8]; \
-    void * *f60; \
-    s32 f64; \
-    u8 p68[0x24]; \
-    void *f8C; \
-    s32 f90; \
+    union { /* world matrix (fn_8039E2A8 / fn_8039E270 target) */ \
+        f32 f14[3][4]; \
+        struct { u8 p14[0x4]; u32 f18; u8 p1C[0x18]; void *f34; u8 p38[0xC]; }; \
+    }; \
+    union { /* local matrix */ \
+        f32 f44[3][4]; \
+        struct { u8 p44[0x8]; s32 f4C; u8 p50[0x4]; f32 f54; u8 p58[0x8]; void **f60; s32 f64; u8 p68[0xC]; }; \
+    }; \
+    f32 f74[4]; \
+    union { \
+        f32 f84[4]; /* copy of f74 */ \
+        struct { u8 p84[0x8]; void *f8C; s32 f90; }; \
+    }; \
     s32 f94; \
     s32 f98; \
     f32 f9C; \

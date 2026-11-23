@@ -38,11 +38,6 @@ typedef struct Obj803F9084_f8C { Obj803F9084_f8C_MEMBERS } Obj803F9084_f8C;
     u8 p220[0x24C]; \
     struct T_800F7F44_10 *f46C;
 typedef struct Obj803F8F18_f4C { Obj803F8F18_f4C_MEMBERS } Obj803F8F18_f4C;
-/* S800F7FB4: first parameter of fn_800F7FB4 */
-#define S800F7FB4_MEMBERS \
-    u8 p0[0x46C]; \
-    void *f46C;
-typedef struct S800F7FB4 { S800F7FB4_MEMBERS } S800F7FB4;
 /* S800F832C: first parameter of fn_800F832C */
 #define S800F832C_MEMBERS \
     u8 p0[0x46C]; \
@@ -248,7 +243,7 @@ void fn_800F7F44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 typedef struct UnkVec4_1045Words { u32 w[sizeof(UnkVec4_1045) / 4]; } UnkVec4_1045Words; /* UnkVec4_1045 as words: C++ would copy it member by member */
-s32 fn_800F7FB4(S800F7FB4 *arg0, Obj80406808 *arg1) {
+s32 fn_800F7FB4(Obj80406808 *arg0, Obj80406808 *arg1) {
     M2C_UNK fn_803A1240(void *, void *, void *);
     M2C_UNK fn_80371F58(void *, void *);
     f32 fn_80381560(s32);
@@ -264,7 +259,7 @@ s32 fn_800F7FB4(S800F7FB4 *arg0, Obj80406808 *arg1) {
     s32 offset;
     f32 deg;
 
-    if (arg0 == NULL || (p = arg0->f46C) == NULL || arg1 == NULL) return 0;
+    if (arg0 == NULL || (p = (void *)arg0->f46C) == NULL || arg1 == NULL) return 0;
     fn_803A1240(&delta, &arg1->fBC, (u8 *) p + 0xBC);
     *(UnkVec4_1045Words *)&copy = *(UnkVec4_1045Words *)&delta;
     vec[0] = copy.x;
@@ -645,10 +640,10 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
     arg0->f70 = 0;
     arg0->f80 = 0;
     if (arg0->f4C->f3B4 == 0) {
-        *(s32 *)arg5 = fn_800F7FB4((S800F7FB4 *)arg0->f4C, lbl_8056FFBC->fBB4);
+        *(s32 *)arg5 = fn_800F7FB4(arg0->f4C, lbl_8056FFBC->fBB4);
         fn_8039E28C(mtx);
         fn_8039E9C0(mtx, mtx, fn_80381544(182.044449f * fn_800F8184(*(s32 *)arg5)));
-        fn_8039E2A8(pos, (u8 *)arg0->f4C + 0x368, mtx);
+        fn_8039E2A8(pos, arg0->f4C->f368, mtx);
         obj = arg0->f4C;
         if (obj->f21C == NULL) {
             value = 0;

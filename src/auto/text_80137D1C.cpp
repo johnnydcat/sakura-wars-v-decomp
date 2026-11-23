@@ -270,7 +270,7 @@ scan=(void**)(lbl_8056FFBC->f228);
 for(i=0;i<total;scan++,i++) {
 actor=(Obj80406808 *)(*scan);
 actor->fA4&=~0x01000000;
-owner=(Obj80406808 *)arg0->f2C;
+owner=arg0->f2C;
 if(owner!=actor && owner->f454==actor->f454 && SelectionIsInactive(actor)) {
 actor->fA4|=0x01000000;
 selected[*count]=actor;
@@ -278,16 +278,16 @@ selected[*count]=actor;
 }
 }
 if(*count==0) {arg0->f34=4;goto update;}
-actor=(Obj80406808 *)arg0->f2C;
+actor=arg0->f2C;
 fn_801BFED8(actor,actor->f7E);
 fn_801B1148(((s32)arg0->f2C),0x43,1,-1);
 ((Obj80406E20V *)arg0->f2C)->m8019A3D0(12);
 ((Obj80406E20V *)arg0->f2C)->m8019A3D0(16);
 owner=(Obj80406808 *)(lbl_8056FF88?lbl_8056FF88->f88:0);
 if(!owner) return;
-angle=-fn_800B4758(((Obj80406808 *)arg0->f2C)->f238+0x7ac);
+angle=-fn_800B4758(arg0->f2C->f238+0x7ac);
 for(j=0;j<(u32)*count;selected++,j++) {
-fn_801AF724(owner,((Obj80406808 *)arg0->f2C)->f90,((Obj80406808 *)(*selected))->f90,0,1,0.0f,angle,0.0f);
+fn_801AF724(owner,arg0->f2C->f90,((Obj80406808 *)(*selected))->f90,0,1,0.0f,angle,0.0f);
 }
 ((Obj80406E20V *)arg0->f2C)->m801BE074(0x19,1,-1);
 arg0->f38_f=0.0f;
