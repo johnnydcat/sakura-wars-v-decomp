@@ -1,5 +1,6 @@
 /* Functions from 0x800CF5F4 to 0x800D1A60, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803ED3F0.h"
@@ -25,7 +26,6 @@ typedef struct Vfn_800D0314_0 { u8 p0[0x2C]; s32 f2C; } Vfn_800D0314_0;
 typedef struct S800D125C { S800D125C_MEMBERS } S800D125C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED028_f60 Obj803ED028_f60;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800D125C_node T_fn_800D125C_node;
 #define Obj803ED028_f60_MEMBERS \
     u8 p0[0x4]; \
@@ -33,10 +33,6 @@ typedef struct T_fn_800D125C_node T_fn_800D125C_node;
     u8 p8[0x5C]; \
     s32 f64;
 struct Obj803ED028_f60 { Obj803ED028_f60_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800D125C_node_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
@@ -1124,7 +1120,7 @@ void SysOption_Phase2Pre(SysOption *arg0) {
 
     arg0->f70 = AbkGetHeap();
     AbkSetHeap(arg0->f5C);
-    fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44);
+    fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44);
     SysTaskBase_RunState(arg0);
 }
 

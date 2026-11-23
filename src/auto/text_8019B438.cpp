@@ -1,5 +1,6 @@
 /* Functions from 0x8019B438 to 0x8019D048, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S8019C7D0.h"
 #include "cls/S80362BB0.h"
@@ -16,7 +17,6 @@ extern "C" {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8019B858_obj T_fn_8019B858_obj;
 typedef struct T_fn_8019CB10_obj T_fn_8019CB10_obj;
@@ -32,33 +32,7 @@ struct T_lbl_8056FF94 { T_lbl_8056FF94_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x4]; \
-    s32 f10; \
-    s32 f14; \
-    u8 p18[0x4]; \
-    s32 f1C; \
-    s32 f20; \
-    u8 p24[0x4]; \
-    s32 f28; \
-    s32 f2C; \
-    u8 p30[0x4]; \
-    s32 f34; \
-    u8 p38[0x4]; \
-    s32 f3C; \
-    u8 p40[0x1C0]; \
-    s32 f200; \
-    s32 f204; \
-    s32 f208; \
-    s32 f20C; \
-    u8 p210[0x84]; \
-    s32 f294; \
-    s32 f298;
 /* w: the same object as a word table (f8 + 0xB0 indexes the current entry) */
-struct T_lbl_8056FF68 { union { struct { T_lbl_8056FF68_MEMBERS }; u32 w[0x100]; }; };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -412,7 +386,7 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
             arg0->f80->f18 |= 0x0EF08000;
             if (arg0->f94) arg0->f94->f18 |= 0x0EF08000;
             p = (SlgFile *)GnkTask_New(0x58);
-            if (p) { idx = gSlgFlag->f8 + 0xB0; g = gSlgFlag->f0; p = (SlgFile *)SlgFile_ctor(p, arg0, SlgMakeStageDir(g), (s32)SlgMakeMapPath(g, gSlgFlag->w[idx] & 0xF, 0)); }
+            if (p) { idx = gSlgFlag->f8 + 0xB0; g = gSlgFlag->f0; p = (SlgFile *)SlgFile_ctor(p, arg0, SlgMakeStageDir(g), (s32)SlgMakeMapPath(g, gSlgFlag->uw[idx] & 0xF, 0)); }
             arg0->f50 = p;
             fn_801CCE20(arg0->f50, GnkGetBufferHeap(), 0);
             arg0->f4C++;
@@ -430,7 +404,7 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
             break;
     case 7:
             p = (SlgFile *)GnkTask_New(0x58);
-            if (p) { idx = gSlgFlag->f8 + 0xB0; g = gSlgFlag->f0; p = (SlgFile *)SlgFile_ctor(p, arg0, SlgMakeStageDir(g), (s32)SlgMakeMapPath(g, gSlgFlag->w[idx] & 0xF, 1)); }
+            if (p) { idx = gSlgFlag->f8 + 0xB0; g = gSlgFlag->f0; p = (SlgFile *)SlgFile_ctor(p, arg0, SlgMakeStageDir(g), (s32)SlgMakeMapPath(g, gSlgFlag->uw[idx] & 0xF, 1)); }
             arg0->f50 = p;
             fn_801CCE20(arg0->f50, GnkGetBufferHeap(), 0);
             arg0->f4C++;
@@ -704,8 +678,8 @@ obj->state.SetState(10);
 }
 reload=0;
 if(arg7 || (arg1!=-1 && arg1!=gSlgFlag->f4))reload=1;
-if(arg3<0)arg3=gSlgFlag->w[(u32)(arg2+0xB0)]&15;
-if(arg4<0)arg4=(gSlgFlag->w[(u32)(arg2+0xB0)]>>4)&15;
+if(arg3<0)arg3=gSlgFlag->uw[(u32)(arg2+0xB0)]&15;
+if(arg4<0)arg4=(gSlgFlag->uw[(u32)(arg2+0xB0)]>>4)&15;
 if(arg5<0)arg5=gSlgFlag->f208;
 if(arg6<0)arg6=gSlgFlag->f20C;
 if(((s32)arg0->f88)){

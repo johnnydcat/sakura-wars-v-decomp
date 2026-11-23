@@ -1,5 +1,6 @@
 /* Functions from 0x800067A0 to 0x80009D9C, a part of text_800067A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Variant.h"
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -28,21 +29,8 @@ M2C_UNK GnkTask_Delete(void *);
 M2C_UNK fn_8001BA44();
 
 /* a reference-counted object a Variant can hold */
-typedef struct RefObj {
-    u8 pad0[8];
-    s32 refs;
-} RefObj;
+typedef VariantObj RefObj;
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    RefObj *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
 
 M2C_UNK IzFree(void *, s32);
 M2C_UNK ScrReadFlag(void *, s32, s32);
@@ -51,12 +39,12 @@ M2C_UNK ScrWriteFlag(s32, s32, Variant *);
 struct VarTmp08BB0 {
     Variant data;
     VarTmp08BB0() {}
-    VarTmp08BB0(s32 v) { data.obj = 0; data.value.i = v; data.type = 0; }
+    VarTmp08BB0(s32 v) { data.obj_r = 0; data.value.i = v; data.type = 0; }
     VarTmp08BB0(s32 kind, s32 id) { ScrReadFlag(&data, kind, id); }
     ~VarTmp08BB0() {
-        if (&data.obj != 0 && data.obj != 0) {
-            RefObj *p = data.obj;
-            if (--p->refs == 0) IzFree(p, 0);
+        if (&data.obj_r != 0 && data.obj_r != 0) {
+            RefObj *p = data.obj_r;
+            if (--p->f8 == 0) IzFree(p, 0);
         }
     }
     s32 Int() const {
@@ -316,7 +304,7 @@ void *fn_80007508(T_fn_80007508_arg0_6 *arg0, s32 arg1) {
         if ((void *) ((char *) (unsigned)arg0 + 4) != NULL) {
             obj = arg0->f4;
             if (obj != NULL) {
-                if (--obj->refs == 0) {
+                if (--obj->f8 == 0) {
                     IzFree(obj, 0);
                 }
             }
@@ -339,7 +327,7 @@ void *fn_80007584(T_fn_80007584_arg0_6 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         obj = arg0->f0;
         if (obj != NULL) {
-            if (--obj->refs == 0) {
+            if (--obj->f8 == 0) {
                 IzFree(obj, 0);
             }
         }
@@ -368,11 +356,11 @@ s32 fn_800075F8(void) {
         value = 0;
     }
     result = value != 0;
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -397,11 +385,11 @@ s32 fn_8000769C(s32 arg0) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -426,11 +414,11 @@ s32 fn_80007758(s32 arg0) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -461,11 +449,11 @@ s32 fn_80007824(s32 arg0) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -496,11 +484,11 @@ s32 fn_800078F0(s32 arg0) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -519,7 +507,7 @@ ScrReadFlag(&v,1,arg0*16+1);
 if(v.type==0) result=v.value.i;
 else if(v.type==1) result=(s32)v.value.f;
 else result=0;
-if(&v.obj!=NULL) { obj=v.obj; if(obj) {count=obj->refs-1;obj->refs=count;if(count==0) IzFree(obj,0);} }
+if(&v.obj_r!=NULL) { obj=v.obj_r; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);} }
 active=0;cond=arg0==3;
 if(cond) {
 ScrReadFlag(&v2,1,11);active=1;
@@ -528,7 +516,7 @@ else if(v2.type==1) value=(s32)v2.value.f;
 else value=0;
 cond=value==0;
 }
-if(active && &v2.obj!=NULL) {obj=v2.obj;if(obj) {count=obj->refs-1;obj->refs=count;if(count==0) IzFree(obj,0);}}
+if(active && &v2.obj_r!=NULL) {obj=v2.obj_r;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 if(cond) result=result<9?result:9;
 active=0;cond2=arg0==6;
 if(cond2) {
@@ -538,7 +526,7 @@ else if(v3.type==1) value=(s32)v3.value.f;
 else value=0;
 cond2=value==0;
 }
-if(active && &v3.obj!=NULL) {obj=v3.obj;if(obj) {count=obj->refs-1;obj->refs=count;if(count==0) IzFree(obj,0);}}
+if(active && &v3.obj_r!=NULL) {obj=v3.obj_r;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 if(cond2) result=result<9?result:9;
 return result;
 }
@@ -576,7 +564,7 @@ void fn_80007BE4(s32 *arg0, s32 arg1) {
  if(v.type==0) selected=v.value.i;
  else if(v.type==1) selected=(s32)v.value.f;
  else selected=0;
- if(&v.obj!=NULL) { obj=v.obj; if(obj!=NULL) { if(--obj->refs==0) IzFree(obj,0); }}
+ if(&v.obj_r!=NULL) { obj=v.obj_r; if(obj!=NULL) { if(--obj->f8==0) IzFree(obj,0); }}
  changed=1;
  while(changed) {
  p=base; changed=0;
@@ -609,11 +597,11 @@ s32 fn_80007D5C(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -638,23 +626,23 @@ void fn_80007DF4(s32 arg0) {
     if (v.type == 0) value = v.value.i;
     else if (v.type == 1) value = (s32) v.value.f;
     else value = 0;
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) IzFree(obj, 0);
         }
     }
-    v2.obj = 0;
+    v2.obj_r = 0;
     v2.value.i = value > arg0 ? value : arg0;
     v2.type = 0;
     ScrWriteFlag(1, 0x11, &v2);
-    if (&v2.obj != NULL) {
-        obj = v2.obj;
+    if (&v2.obj_r != NULL) {
+        obj = v2.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) IzFree(obj, 0);
         }
     }
@@ -662,24 +650,24 @@ void fn_80007DF4(s32 arg0) {
     if (v3.type == 0) value = v3.value.i;
     else if (v3.type == 1) value = (s32) v3.value.f;
     else value = 0;
-    if (&v3.obj != NULL) {
-        obj = v3.obj;
+    if (&v3.obj_r != NULL) {
+        obj = v3.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) IzFree(obj, 0);
         }
     }
-    v4.obj = 0;
+    v4.obj_r = 0;
     if (value > arg0) arg0 = value;
     v4.value.i = arg0;
     v4.type = 0;
     ScrWriteFlag(0, 0x14, &v4);
-    if (&v4.obj != NULL) {
-        obj = v4.obj;
+    if (&v4.obj_r != NULL) {
+        obj = v4.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) IzFree(obj, 0);
         }
     }
@@ -701,11 +689,11 @@ s32 fn_80007FC0(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -766,11 +754,11 @@ s32 fn_800081D0(void) {
         value = 0;
     }
     result = value != 0;
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -795,11 +783,11 @@ s32 fn_80008274(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -824,11 +812,11 @@ s32 fn_8000830C(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -844,7 +832,7 @@ extern const ChoiceList083A4 lbl_803B3220;
 ChoiceList083A4 list; Variant v; s32 result; RefObj *obj; s32 count; s32 selected;
 ScrReadFlag(&v,1,0x10);
 if(v.type==0) result=v.value.i; else if(v.type==1) result=(s32)v.value.f; else result=0;
-if(&v.obj!=NULL) { obj=v.obj; if(obj) { count=obj->refs-1; obj->refs=count; if(count==0) IzFree(obj,0); } }
+if(&v.obj_r!=NULL) { obj=v.obj_r; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 list=lbl_803B3220;
 fn_80007BE4(list.entries,5);
 selected=list.entries[0];
@@ -878,15 +866,15 @@ void fn_80008580(void) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
     ScrWriteFlag(1, 5, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -910,11 +898,11 @@ s32 fn_800085EC(s32 arg0) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -930,15 +918,15 @@ void fn_8000868C(s32 arg0, s32 arg1) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = arg1;
     v.type = 0;
     ScrWriteFlag(1, arg0 * 0x10 + 0xF, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -981,44 +969,44 @@ s32 value, i;
 s32 count;
 RefObj *obj;
 if(fn_80007D5C() > 8) count=8; else count=fn_80007D5C();
-a.obj=0; a.value.i=count; a.type=0;
+a.obj_r=0; a.value.i=count; a.type=0;
 ScrWriteFlag(0,144,&a);
-if (&a.obj != NULL) { obj=a.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&a.obj_r != NULL) { obj=a.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 b.value.i = fn_800085EC(2);
-b.obj=0; b.type=0;
+b.obj_r=0; b.type=0;
 ScrWriteFlag(0,145,&b);
-if (&b.obj != NULL) { obj=b.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&b.obj_r != NULL) { obj=b.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 c.value.i = fn_800085EC(3);
-c.obj=0; c.type=0;
+c.obj_r=0; c.type=0;
 ScrWriteFlag(0,146,&c);
-if (&c.obj != NULL) { obj=c.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&c.obj_r != NULL) { obj=c.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 d.value.i = fn_800085EC(4);
-d.obj=0; d.type=0;
+d.obj_r=0; d.type=0;
 ScrWriteFlag(0,147,&d);
-if (&d.obj != NULL) { obj=d.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&d.obj_r != NULL) { obj=d.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 e.value.i = fn_800085EC(5);
-e.obj=0; e.type=0;
+e.obj_r=0; e.type=0;
 ScrWriteFlag(0,148,&e);
-if (&e.obj != NULL) { obj=e.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&e.obj_r != NULL) { obj=e.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 f.value.i = fn_800085EC(6);
-f.obj=0; f.type=0;
+f.obj_r=0; f.type=0;
 ScrWriteFlag(0,149,&f);
-if (&f.obj != NULL) { obj=f.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&f.obj_r != NULL) { obj=f.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 for(i=0;i<=9;i++) {
 ScrReadFlag(&g,1,i+0xA0);
 if(g.type==0) value=g.value.i;
 else if(g.type==1) value=(s32)g.value.f;
 else value=0;
-if (&g.obj != NULL) { obj=g.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&g.obj_r != NULL) { obj=g.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 
-h.obj=0; h.value.i=value; h.type=0;
+h.obj_r=0; h.value.i=value; h.type=0;
 ScrWriteFlag(0,i+0x96,&h);
-if (&h.obj != NULL) { obj=h.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&h.obj_r != NULL) { obj=h.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 
 }
-j.obj=0; j.value.i=1; j.type=0;
+j.obj_r=0; j.value.i=1; j.type=0;
 ScrWriteFlag(0,0,&j);
-if (&j.obj != NULL) { obj=j.obj; if(obj && --obj->refs==0) IzFree(obj,0); }
+if (&j.obj_r != NULL) { obj=j.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 
 }
 s32 fn_80008B0C(void) {
@@ -1039,11 +1027,11 @@ s32 fn_80008B0C(void) {
         value = 0;
     }
     result = value != 0;
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1144,12 +1132,12 @@ extern const f32 lbl_803B32C8[3],lbl_803B32D4[3][3];
 Variant a,b,c; s32 y,x,t; RefObj *obj; s32 count;
 switch(fn_800093DC()){case 0:x=0;break;case 1:x=1;break;case 2:x=2;break;}
 switch(fn_80009614()){case 0:y=0;break;case 1:y=1;break;case 2:y=2;break;}
-a.value.f=lbl_803B32C8[x]; a.obj=0; a.type=1; ScrWriteFlag(3,8,&a);
-if(&a.obj!=NULL){obj=a.obj; if(obj){count=obj->refs-1;obj->refs=count;if(!count)IzFree(obj,0);}}
-t=fn_800094F8()!=0; b.obj=0; b.value.i=t; b.type=0; ScrWriteFlag(3,12,&b);
-if(&b.obj!=NULL){obj=b.obj; if(obj){count=obj->refs-1;obj->refs=count;if(!count)IzFree(obj,0);}}
-c.value.f=lbl_803B32D4[x][y]; c.obj=0; c.type=1; ScrWriteFlag(3,9,&c);
-if(&c.obj!=NULL){obj=c.obj; if(obj){count=obj->refs-1;obj->refs=count;if(!count)IzFree(obj,0);}}
+a.value.f=lbl_803B32C8[x]; a.obj_r=0; a.type=1; ScrWriteFlag(3,8,&a);
+if(&a.obj_r!=NULL){obj=a.obj_r; if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
+t=fn_800094F8()!=0; b.obj_r=0; b.value.i=t; b.type=0; ScrWriteFlag(3,12,&b);
+if(&b.obj_r!=NULL){obj=b.obj_r; if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
+c.value.f=lbl_803B32D4[x][y]; c.obj_r=0; c.type=1; ScrWriteFlag(3,9,&c);
+if(&c.obj_r!=NULL){obj=c.obj_r; if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 }
 
 void fn_80009360(s32 arg0) {
@@ -1161,14 +1149,14 @@ void fn_80009360(s32 arg0) {
     s32 count;
 
     v.value.i = fn_80009128(lbl_803B3238, arg0);
-    v.obj = 0;
+    v.obj_r = 0;
     v.type = 0;
     ScrWriteFlag(0, 0xB1, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1192,11 +1180,11 @@ s32 fn_800093DC(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1214,14 +1202,14 @@ void fn_80009480(s32 arg0) {
     s32 count;
 
     v.value.i = arg0 != 0;
-    v.obj = 0;
+    v.obj_r = 0;
     v.type = 0;
     ScrWriteFlag(0, 0xB2, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1246,11 +1234,11 @@ s32 fn_800094F8(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1268,14 +1256,14 @@ void fn_80009598(s32 arg0) {
     s32 count;
 
     v.value.i = fn_80009128(lbl_803B3258, arg0);
-    v.obj = 0;
+    v.obj_r = 0;
     v.type = 0;
     ScrWriteFlag(0, 9, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1300,11 +1288,11 @@ s32 fn_80009614(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1323,15 +1311,15 @@ void fn_800096B8(s32 arg0) {
     s32 count;
 
     flag = arg0 != 0;
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = flag;
     v.type = 0;
     ScrWriteFlag(0, 0xB4, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1356,11 +1344,11 @@ s32 fn_80009740(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1377,15 +1365,15 @@ void fn_800097E0(s32 arg0) {
     s32 count;
 
     arg0 = arg0 != 0;
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = arg0;
     v.type = 0;
     ScrWriteFlag(0, 0xB5, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1409,11 +1397,11 @@ s32 fn_80009854(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1432,15 +1420,15 @@ void fn_800098F4(s32 arg0) {
     s32 count;
 
     flag = arg0 != 0;
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = flag;
     v.type = 0;
     ScrWriteFlag(0, 0xB6, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1465,11 +1453,11 @@ s32 fn_8000997C(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1487,14 +1475,14 @@ void fn_80009A1C(s32 arg0) {
     s32 count;
 
     v.value.i = fn_80009128(lbl_803B3278, arg0);
-    v.obj = 0;
+    v.obj_r = 0;
     v.type = 0;
     ScrWriteFlag(0, 0xB7, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1519,11 +1507,11 @@ s32 fn_80009A94(void) {
     } else {
         result = 0;
     }
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }
@@ -1544,7 +1532,7 @@ M2C_UNK ScrReadFlag(void *,s32,s32); M2C_UNK IzFree(void *,s32);
 s32 v[5]; RefObj *obj; s32 result; s32 count;
 ScrReadFlag(v,0,0x24);
 if(v[4]==0) result=v[0]; else if(v[4]==1) result=(s32)*(f32 *)v; else result=0;
-if(&v[1]!=NULL){obj=(RefObj *)v[1];if(obj!=NULL){count=obj->refs-1;obj->refs=count;if(count==0)IzFree(obj,0);}}
+if(&v[1]!=NULL){obj=(RefObj *)v[1];if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 switch(arg0){
 case 0:return 1;
 case 1:return 1;
@@ -1596,15 +1584,15 @@ void fn_80009D30(void) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0x3039;
     v.type = 0;
     ScrWriteFlag(0, 0xB0, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
-            count = obj->refs - 1;
-            obj->refs = count;
+            count = obj->f8 - 1;
+            obj->f8 = count;
             if (count == 0) {
                 IzFree(obj, 0);
             }

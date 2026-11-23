@@ -1,5 +1,6 @@
 /* Functions from 0x8016FDC8 to 0x801732D0, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/HyBase.h"
 #include "cls/SlgCameraSys.h"
 #include "cls/Obj803E70C4.h"
@@ -13,7 +14,6 @@
 #include "cls/Obj80406E20.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
@@ -46,10 +46,6 @@ typedef struct T_fn_80173150_index T_fn_80173150_index;
     f32 f30A4; \
     f32 f30A8;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFE8_MEMBERS \
     u8 p0[0x140]; \
     void *f140;
@@ -1384,12 +1380,12 @@ extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF30 *gSlgCameraSys;
 
 f32 matrix[12];QuatA040 rot,a,b,sum,tmp;
-void *actorData; Obj804037E8_cam *verticalData; Obj804037E8_cam *verticalData2; Obj804037E8_cam *horizontalData; Obj804037E8_cam *horizontalData2; T_fn_801723EC_sceneData *sceneData; T_fn_801723EC_sceneEntry *sceneEntry; Obj80406808 *p; Obj804037E8_f54 *q; T_lbl_8056FF30 *g; s32 actorId;s32 angle,flag;f32 value,dx,dz;
-actorData=arg1->f238;
+S801A67E0_f238 *actorData; Obj804037E8_cam *verticalData; Obj804037E8_cam *verticalData2; Obj804037E8_cam *horizontalData; Obj804037E8_cam *horizontalData2; T_fn_801723EC_sceneData *sceneData; T_fn_801723EC_sceneEntry *sceneEntry; Obj80406808 *p; Obj804037E8_f54 *q; T_lbl_8056FF30 *g; s32 actorId;s32 angle,flag;f32 value,dx,dz;
+actorData=arg1->f238_p;
 if(arg0->f4&0x100){
-assignA040(&a,(QuatA040*)((u8*)actorData+0x734));assignA040(&b,(QuatA040*)((u8*)actorData+0x744));
+assignA040(&a,(QuatA040*)actorData->f734);assignA040(&b,(QuatA040*)actorData->f744);
 }else{
-assignA040(&a,(QuatA040*)((u8*)actorData+0x754));assignA040(&b,(QuatA040*)((u8*)actorData+0x764));
+assignA040(&a,(QuatA040*)actorData->f754);assignA040(&b,(QuatA040*)actorData->f764);
 }
 if(0.0f==a.x&&0.0f==a.y&&0.0f==a.z&&0.0f==b.x&&0.0f==b.y&&0.0f==b.z){fn_801718B8(arg0,(Obj80406808 *)arg1,arg2,((void *)arg3));return;}
 p=arg1->f46C;

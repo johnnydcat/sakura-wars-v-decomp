@@ -1,5 +1,6 @@
 /* Functions from 0x80091F3C to 0x8009253C, a part of text_8008F6C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* MrsMovie: first parameter of MrsMovie_Init */
@@ -17,13 +18,7 @@
     f32 f94;
 typedef struct S80092178 { S80092178_MEMBERS } S80092178;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_8009202C_p T_fn_8009202C_p;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 typedef struct T_fn_8009202C_p {
     u8 p0[0x4];
     u8 f4[0x34];

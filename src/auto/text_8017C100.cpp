@@ -1,5 +1,6 @@
 /* Functions from 0x8017C110 to 0x8017EEC0, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/Variant.h"
 #include "cls/GameGlobals.h"
 #include "cls/Obj803ED438.h"
 #include "cls/SlgEvent.h"
@@ -19,18 +20,8 @@ typedef struct Str803C1AC0 {
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
-typedef struct RefObj RefObj;
+typedef VariantObj RefObj;
 /* script value: an int or a float, with an optional reference-counted object */
-typedef struct Variant {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    RefObj *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
 /* T_lbl_8056FF88: the object gSlgMain points to */
 typedef struct T_lbl_8056FF88 {
     u8 p0[0x4];
@@ -87,10 +78,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_8017C1C4_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct RefObj { T_fn_8017C1C4_obj_MEMBERS };
 #define T_8017C100_37_MEMBERS \
     u8 p0[0x3C]; \
     u32 f3C; \
@@ -197,19 +184,19 @@ void fn_8017C1C4(SlgEventScrInstSys *arg0) {
     }
     GnkSetNextSequence(value);
     GnkChangeSequence();
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -227,19 +214,19 @@ void fn_8017C2BC(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -257,19 +244,19 @@ void fn_8017C350(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -324,19 +311,19 @@ skip:
         param = 0;
     }
     fn_801C4808(param);
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -360,19 +347,19 @@ void fn_8017C554(SlgEventScrInstSys *arg0) {
         GnkErrorf(lbl_803C1AC0.s55);
     }
     ((VSlotObj *)&arg0->f2C0)->v0C(1);
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -405,7 +392,7 @@ void fn_8017C630(SlgEventScrInstSys *arg0) {
         if (arg0->f14[1].type != 2) {
             name = lbl_8056ED60;
         } else {
-            name = arg0->f14[1].obj;
+            name = arg0->f14[1].obj_r;
             if (name) name = (u8 *) name + 0xC;
             else name = gIzEmptyString;
         }
@@ -415,19 +402,19 @@ void fn_8017C630(SlgEventScrInstSys *arg0) {
     }
     param = (SlgEvent *)(gSlgMain ? gSlgMain->f98 : NULL);
     if (param->f64 == 0) {
-        v.obj = 0;
+        v.obj_r = 0;
         v.value.i = 1;
         v.type = 0;
-        if (v.obj != NULL) {
-            if (--v.obj->f8 == 0) {
+        if (v.obj_r != NULL) {
+            if (--v.obj_r->f8 == 0) {
                 IzFree(0, 0);
             }
         }
-        v.obj = 0;
+        v.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &v);
-        if (&v.obj != NULL) {
-            obj = v.obj;
+        if (&v.obj_r != NULL) {
+            obj = v.obj_r;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -448,21 +435,21 @@ extern T_lbl_8056FFBC *gSlgWork;
 Variant b; Variant a; RefObj *obj; s32 count;
 if(gSlgWork->f4!=0) {
 GnkErrorf(lbl_803C1AC0.s79);
-b.obj = 0; b.value.i = 0; b.type = 0;
-if (b.obj != NULL) { if (--b.obj->f8 == 0) IzFree(0, 0); }
-b.obj = 0;
+b.obj_r = 0; b.value.i = 0; b.type = 0;
+if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
+b.obj_r = 0;
 arg0->f2BC |= 0x80;
 ScrValue_Assign((s32)&arg0->f29C, &b);
-if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
+if (&b.obj_r != NULL) { obj = b.obj_r; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 } else {
 gSlgWork->f4=1;
 ((VSlotObj *)&arg0->f2C0)->v0C(2);
-a.obj = 0; a.value.i = 1; a.type = 0;
-if (a.obj != NULL) { if (--a.obj->f8 == 0) IzFree(0, 0); }
-a.obj = 0;
+a.obj_r = 0; a.value.i = 1; a.type = 0;
+if (a.obj_r != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
+a.obj_r = 0;
 arg0->f2BC |= 0x80;
 ScrValue_Assign((s32)&arg0->f29C, &a);
-if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
+if (&a.obj_r != NULL) { obj = a.obj_r; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 }
 
@@ -475,21 +462,21 @@ extern T_lbl_8056FFBC *gSlgWork;
 Variant b; Variant a; RefObj *obj; s32 count;
 if(gSlgWork->f4==0) {
 GnkErrorf(lbl_803C1AC0.sA9);
-b.obj = 0; b.value.i = 0; b.type = 0;
-if (b.obj != NULL) { if (--b.obj->f8 == 0) IzFree(0, 0); }
-b.obj = 0;
+b.obj_r = 0; b.value.i = 0; b.type = 0;
+if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
+b.obj_r = 0;
 arg0->f2BC |= 0x80;
 ScrValue_Assign((s32)&arg0->f29C, &b);
-if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
+if (&b.obj_r != NULL) { obj = b.obj_r; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 } else {
 gSlgWork->f4=0;
 ((VSlotObj *)&arg0->f2C0)->v0C(3);
-a.obj = 0; a.value.i = 1; a.type = 0;
-if (a.obj != NULL) { if (--a.obj->f8 == 0) IzFree(0, 0); }
-a.obj = 0;
+a.obj_r = 0; a.value.i = 1; a.type = 0;
+if (a.obj_r != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
+a.obj_r = 0;
 arg0->f2BC |= 0x80;
 ScrValue_Assign((s32)&arg0->f29C, &a);
-if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
+if (&a.obj_r != NULL) { obj = a.obj_r; if (obj != NULL) { count = obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 }
 
@@ -501,21 +488,21 @@ void fn_8017CA90(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
     v.value.i = gSlgWork->f4;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -535,7 +522,7 @@ void fn_8017CB34(SlgEventScrInstSys *arg0) {
     s32 count;
     s32 value;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
     if (arg0->f14[0].type == 0) {
@@ -547,7 +534,7 @@ void fn_8017CB34(SlgEventScrInstSys *arg0) {
     }
     v.value.i = SlgFlag_Get(value);
     v.type = 0;
-    obj = v.obj;
+    obj = v.obj_r;
     if (obj != NULL) {
         count = obj->f8 - 1;
         obj->f8 = count;
@@ -555,11 +542,11 @@ void fn_8017CB34(SlgEventScrInstSys *arg0) {
             IzFree(obj, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -587,19 +574,19 @@ void fn_8017CC28(SlgEventScrInstSys *arg0) {
         value = 0;
     }
     SlgFlag_Set(value, 1);
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -628,19 +615,19 @@ void fn_8017CD04(SlgEventScrInstSys *arg0) {
         value = 0;
     }
     flag = (gSlgWork->f18 & (1 << value)) != 0;
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = flag;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -670,12 +657,12 @@ void fn_8017CDEC(SlgEventScrInstSys *arg0) {
         else if (type == 1) value = (s32)arg0->f14[0].value.f;
         else value = 0;
         if (gSlgFlag->f4 == value) {
-            b.obj = 0; b.value.i = 1; b.type = 0;
-            if (b.obj != NULL) { if (--b.obj->f8 == 0) IzFree(0, 0); }
-            b.obj = 0;
+            b.obj_r = 0; b.value.i = 1; b.type = 0;
+            if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
+            b.obj_r = 0;
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &b);
-            if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
+            if (&b.obj_r != NULL) { obj = b.obj_r; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         } else {
             if (type == 0) value = arg0->f14[0].value.i;
             else if (type == 1) value = (s32)arg0->f14[0].value.f;
@@ -684,12 +671,12 @@ void fn_8017CDEC(SlgEventScrInstSys *arg0) {
             arg0->f2D4 |= 1;
         }
     } else if (gSlgMain->f4 & 0x20000000) {
-        a.obj = 0; a.value.i = 1; a.type = 0;
-        if (a.obj != NULL) { if (--a.obj->f8 == 0) IzFree(0, 0); }
-        a.obj = 0;
+        a.obj_r = 0; a.value.i = 1; a.type = 0;
+        if (a.obj_r != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
+        a.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &a);
-        if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
+        if (&a.obj_r != NULL) { obj = a.obj_r; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
     }
 }
 
@@ -714,20 +701,20 @@ void fn_8017CFB0(SlgEventScrInstSys *arg0) {
                         VariantInt(&arg0->f14[5]), 0);
         arg0->f2D4 |= 1;
         if (result == 0) {
-            b.obj = 0; b.value.i = 1; b.type = 0;
-            if (b.obj != NULL) { if (--b.obj->f8 == 0) IzFree(0, 0); }
-            b.obj = 0;
+            b.obj_r = 0; b.value.i = 1; b.type = 0;
+            if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
+            b.obj_r = 0;
             arg0->f2BC |= 0x80;
             ScrValue_Assign((s32)&arg0->f29C, &b);
-            if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
+            if (&b.obj_r != NULL) { obj = b.obj_r; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         }
     } else if (gSlgMain->f4 & 0x20000000) {
-        a.obj = 0; a.value.i = 1; a.type = 0;
-        if (a.obj != NULL) { if (--a.obj->f8 == 0) IzFree(0, 0); }
-        a.obj = 0;
+        a.obj_r = 0; a.value.i = 1; a.type = 0;
+        if (a.obj_r != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
+        a.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &a);
-        if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
+        if (&a.obj_r != NULL) { obj = a.obj_r; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
     }
 }
 
@@ -749,19 +736,19 @@ void fn_8017D240(SlgEventScrInstSys *arg0) {
         value = 0;
     }
     fn_8019C804(gSlgMain, -1, -1, -1, -1, -1, value, 0);
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -790,19 +777,19 @@ void fn_8017D334(SlgEventScrInstSys *arg0) {
         value = 0;
     }
     fn_8019C804(gSlgMain, -1, -1, -1, value, -1, -1, 0);
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -820,19 +807,19 @@ void fn_8017D428(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -851,21 +838,21 @@ void fn_8017D4C0(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
     v.value.i = gSlgFlag->f14;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -905,19 +892,19 @@ void fn_8017D564(SlgEventScrInstSys *arg0) {
         arg0->f2D4 |= 1;
     }
     if (arg0->f2DC <= 0.0f) {
-        v.obj = 0;
+        v.obj_r = 0;
         v.value.i = 1;
         v.type = 0;
-        if (v.obj != NULL) {
-            if (--v.obj->f8 == 0) {
+        if (v.obj_r != NULL) {
+            if (--v.obj_r->f8 == 0) {
                 IzFree(0, 0);
             }
         }
-        v.obj = 0;
+        v.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &v);
-        if (&v.obj != NULL) {
-            obj = v.obj;
+        if (&v.obj_r != NULL) {
+            obj = v.obj_r;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -965,19 +952,19 @@ void fn_8017D6BC(SlgEventScrInstSys *arg0) {
         arg0->f2D4 |= 1;
     }
     if (arg0->f2DC <= 0.0f) {
-        v.obj = 0;
+        v.obj_r = 0;
         v.value.i = 1;
         v.type = 0;
-        if (v.obj != NULL) {
-            if (--v.obj->f8 == 0) {
+        if (v.obj_r != NULL) {
+            if (--v.obj_r->f8 == 0) {
                 IzFree(0, 0);
             }
         }
-        v.obj = 0;
+        v.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &v);
-        if (&v.obj != NULL) {
-            obj = v.obj;
+        if (&v.obj_r != NULL) {
+            obj = v.obj_r;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -1023,19 +1010,19 @@ void fn_8017D814(SlgEventScrInstSys *arg0) {
         arg0->f2D4 |= 1;
     }
     if (arg0->f2DC <= 0.0f) {
-        v.obj = 0;
+        v.obj_r = 0;
         v.value.i = 1;
         v.type = 0;
-        if (v.obj != NULL) {
-            if (--v.obj->f8 == 0) {
+        if (v.obj_r != NULL) {
+            if (--v.obj_r->f8 == 0) {
                 IzFree(0, 0);
             }
         }
-        v.obj = 0;
+        v.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &v);
-        if (&v.obj != NULL) {
-            obj = v.obj;
+        if (&v.obj_r != NULL) {
+            obj = v.obj_r;
             if (obj != NULL) {
                 count = obj->f8 - 1;
                 obj->f8 = count;
@@ -1065,19 +1052,19 @@ void fn_8017D954(SlgEventScrInstSys *arg0) {
 
     fn_8036C3AC();
     fn_80373900();
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1096,21 +1083,21 @@ void fn_8017D9FC(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
     v.value.i = gSlgFlag->fC;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1141,19 +1128,19 @@ void fn_8017DAA0(SlgEventScrInstSys *arg0) {
     if (lbl_8056FF6C == 0) {
         gSlgFlag->fC = value;
     }
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1173,7 +1160,7 @@ void fn_8017DB80(SlgEventScrInstSys *arg0) {
     s32 count;
     s32 value;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
     if (arg0->f14[0].type == 0) {
@@ -1183,9 +1170,9 @@ void fn_8017DB80(SlgEventScrInstSys *arg0) {
     } else {
         value = 0;
     }
-    v.value.i = ((s32 *) gSlgFlag)[value];
+    v.value.i = gSlgFlag->w[value];
     v.type = 0;
-    obj = v.obj;
+    obj = v.obj_r;
     if (obj != NULL) {
         count = obj->f8 - 1;
         obj->f8 = count;
@@ -1193,11 +1180,11 @@ void fn_8017DB80(SlgEventScrInstSys *arg0) {
             IzFree(obj, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1224,18 +1211,18 @@ else index=0;
 if(arg0->f14[1].type==0) value=arg0->f14[1].value.i;
 else if(arg0->f14[1].type==1) value=(s32)arg0->f14[1].value.f;
 else value=0;
-if(lbl_8056FF6C==0) ((s32 *)gSlgFlag)[index]=value;
-v.obj=0;
+if(lbl_8056FF6C==0) gSlgFlag->w[index]=value;
+v.obj_r=0;
 v.value.i=1;
 v.type=0;
-if(v.obj!=NULL) {
-if(--v.obj->f8==0) IzFree(0,0);
+if(v.obj_r!=NULL) {
+if(--v.obj_r->f8==0) IzFree(0,0);
 }
-v.obj=0;
+v.obj_r=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
-if(&v.obj!=NULL) {
-obj=(RefObj *)v.obj;
+if(&v.obj_r!=NULL) {
+obj=(RefObj *)v.obj_r;
 if(obj!=NULL) {
 count=obj->f8-1;
 obj->f8=count;
@@ -1262,15 +1249,15 @@ if(arg0->f14[0].type==0) amount=(f32)arg0->f14[0].value.i;
 else if(arg0->f14[0].type==1) amount=arg0->f14[0].value.f;
 else amount=0.0f;
 fn_8019FC44(color,e,amount);
-v.obj=0;v.value.i=1;v.type=0;
-if(v.obj!=NULL){
-if(--v.obj->f8==0)IzFree(0,0);
+v.obj_r=0;v.value.i=1;v.type=0;
+if(v.obj_r!=NULL){
+if(--v.obj_r->f8==0)IzFree(0,0);
 }
-v.obj=0;
+v.obj_r=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&v);
-if(&v.obj!=NULL){
-obj=(RefObj *)v.obj;
+if(&v.obj_r!=NULL){
+obj=(RefObj *)v.obj_r;
 if(obj!=NULL){
 count=obj->f8-1;
 obj->f8=count;
@@ -1287,21 +1274,21 @@ void fn_8017DFA0(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
     v.value.i = gSlgFlag->f8;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1319,19 +1306,19 @@ void fn_8017E044(SlgEventScrInstSys *arg0) {
     RefObj *obj;
     s32 count;
 
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 0;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -1385,16 +1372,16 @@ if(p){p->m800074F8();arg0->f2E0=0;}
 if(gSlgWork->f3C!=-1){GnkMsStopBGM(gSlgWork->f3C);fn_80011F40(1.0f);}
 if(fn_800D98EC()==0){GnkErrorf(lbl_803C1AC0.s28,lbl_803C1AC0.s3A,0x4F1);*(s32*)0=-1;}
 if(arg0->f2D4==0){
-a.obj=(RefObj *)0;a.value.i=2;a.type=0;ScrWriteFlag(1,5,&a);
-if(&a.obj!=NULL){obj=(RefObj *)a.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+a.obj_r=(RefObj *)0;a.value.i=2;a.type=0;ScrWriteFlag(1,5,&a);
+if(&a.obj_r!=NULL){obj=(RefObj *)a.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 GnkSetNextSequence(fn_800160C8());
 }else if((u32)arg0->f2D4==1)GnkSetNextSequence(1);
 p=(Obj803DFE00V *)ScrSystem_Get();p->f18|=0x0EF08000;
 GnkChangeSequence();lbl_8056F520=1;
-b.obj=(RefObj *)0;b.value.i=1;b.type=0;
-if(b.obj!=NULL){if(--b.obj->f8==0)IzFree(0,0);}b.obj=(RefObj *)0;
+b.obj_r=(RefObj *)0;b.value.i=1;b.type=0;
+if(b.obj_r!=NULL){if(--b.obj_r->f8==0)IzFree(0,0);}b.obj_r=(RefObj *)0;
 arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&b);
-if(&b.obj!=NULL){obj=(RefObj *)b.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+if(&b.obj_r!=NULL){obj=(RefObj *)b.obj_r;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 break;
 }
 }
@@ -1421,22 +1408,22 @@ void SlgEventScrInstSys_Save(SlgEventScrInstSys *arg0) {
     size = fn_8019CEF0(mgr, fn_800D9798() + 0x980) + 0x980;
     if (size > fn_800D97D4()) {
         GnkErrorf(lbl_803C1AC0.sD7, size, fn_800D97D4());
-        b.obj = 0; b.value.i = 0; b.type = 0;
-        if (b.obj != NULL) { if (--b.obj->f8 == 0) IzFree(0, 0); }
-        b.obj = 0;
+        b.obj_r = 0; b.value.i = 0; b.type = 0;
+        if (b.obj_r != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
+        b.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &b);
-        if (&b.obj != NULL) { obj = b.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
+        if (&b.obj_r != NULL) { obj = b.obj_r; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
     } else {
         lbl_8056FF6C = 1;
         gSlgMain->f4 |= 8;
         GnkPrintf(lbl_803C1AC0.s113, size, fn_800D97D4());
-        a.obj = 0; a.value.i = 1; a.type = 0;
-        if (a.obj != NULL) { if (--a.obj->f8 == 0) IzFree(0, 0); }
-        a.obj = 0;
+        a.obj_r = 0; a.value.i = 1; a.type = 0;
+        if (a.obj_r != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
+        a.obj_r = 0;
         arg0->f2BC |= 0x80;
         ScrValue_Assign((s32)&arg0->f29C, &a);
-        if (&a.obj != NULL) { obj = a.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
+        if (&a.obj_r != NULL) { obj = a.obj_r; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
     }
 }
 
@@ -1451,9 +1438,9 @@ Obj803DFE00V *p;
 void *sub; s32 count;
 switch(arg0->f2D8) {
 case 0:
-a.obj=0; a.value.i=1; a.type=0;
+a.obj_r=0; a.value.i=1; a.type=0;
 ScrWriteFlag(1,5,&a);
-if(&a.obj!=NULL) {obj=(RefObj *)a.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+if(&a.obj_r!=NULL) {obj=(RefObj *)a.obj_r; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 p=gSlgMain->f88;
 if(p) {p->m800074F8();gSlgMain->f88=0;}
 p=(Obj803DFE00V *)GnkTask_New(0xB4);
@@ -1464,12 +1451,12 @@ fn_8019C7D0((void*)gSlgMain,gSlgFlag->f8,1);
 arg0->f2D8++;
 case 1:
 if(gSlgMain->f4&0x20000000) {
-b.obj=0;b.value.i=1;b.type=0;
-if(b.obj!=NULL){if(--b.obj->f8==0)IzFree(0,0);}
-b.obj=0;
+b.obj_r=0;b.value.i=1;b.type=0;
+if(b.obj_r!=NULL){if(--b.obj_r->f8==0)IzFree(0,0);}
+b.obj_r=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)&arg0->f29C,&b);
-if(&b.obj!=NULL) {obj=(RefObj *)b.obj; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+if(&b.obj_r!=NULL) {obj=(RefObj *)b.obj_r; if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 break;
 }
@@ -1484,19 +1471,19 @@ void fn_8017E810(SlgEventScrInstSys *arg0) {
     s32 count;
 
     gSlgWork->f4C = 1;
-    v.obj = 0;
+    v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;
-    if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+    if (v.obj_r != NULL) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
-    v.obj = 0;
+    v.obj_r = 0;
     arg0->f2BC |= 0x80;
     ScrValue_Assign((s32)&arg0->f29C, &v);
-    if (&v.obj != NULL) {
-        obj = v.obj;
+    if (&v.obj_r != NULL) {
+        obj = v.obj_r;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;

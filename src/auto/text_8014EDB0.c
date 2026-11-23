@@ -1099,7 +1099,7 @@ s32 SlgArmsInformation_Change(SlgArmsInformation *arg0) {
     if (var_r25 & 8) {
         fn_80152358(arg0, (s32)var_r28);
     }
-    if ((u32) var_r28->f454 != (u32) ((s32)gSlgFlag->f8)) {
+    if ((u32) var_r28->f454 != (u32) gSlgFlag->f8) {
         fn_8019C7D0(gSlgMain,((u32)var_r28->f454),0);
     }
     fn_801A1818(5, 0, 1, -1, 0.0f);

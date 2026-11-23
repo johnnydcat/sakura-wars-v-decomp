@@ -1,5 +1,6 @@
 /* Functions from 0x800E927C to 0x800EAD3C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/IzPadClient.h"
 
@@ -39,14 +40,9 @@ typedef struct Obj803F7710 {
 #include "cls/Obj803ED438.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj803F7710_f44 Obj803F7710_f44;
 typedef struct T_fn_800E947C_v T_fn_800E947C_v;
 typedef struct Obj803DFCB0 Obj803DFCB0;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 typedef struct Obj803F7710_f44 {
     u8 p0[0x44];
     struct T_fn_800E947C_v *f44;
@@ -315,7 +311,7 @@ if(owned) {delete owned;arg0->f48=0;}
 arg0->f34=0;break;
 }
 if(-1.0f!=arg0->f38) {
-arg0->f38-=(f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44;
+arg0->f38-=(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44;
 if(arg0->f38<=0.0f) {
 arg0->f38=-1.0f;
 fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
@@ -323,7 +319,7 @@ fn_8001B480((s32)arg0->f48,3,fn_800E9A48((s32)arg0,arg0->f3C),2);
 }
 if(((void*)arg0->f48)) {
 GnkEnvPush();fn_8000FCF8();
-AbkPlayer_Calc((s32)arg0->f48,(f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
+AbkPlayer_Calc((s32)arg0->f48,(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44);
 GnkEnvPop();
 }
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x801499A8 to 0x8014B318, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/GameState.h"
 #include "local/text_801499A8.h"
 #include "cls/Obj804018F0.h"
 #include "cls/SlgArmsAreaView.h"
@@ -49,7 +50,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Tgroup_find_w_id_f80 Tgroup_find_w_id_f80;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_801499A8_10 T_801499A8_10;
@@ -89,13 +89,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     s32 f4C; \
     s32 f50;
 struct Tgroup_find_w_id_f80 { Tgroup_find_w_id_f80_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    s32 fC; \
-    u8 p10[0x238]; \
-    s32 f248;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;

@@ -1,5 +1,6 @@
 /* Functions from 0x80128CFC to 0x8012B42C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "local/offsetof.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/SlgUnitStateBase.h"
@@ -94,7 +95,6 @@ typedef union S8012A9F4_b { f32 f[4]; s32 i[4]; } S8012A9F4_b;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_fn_80129560_temp_r14 T_fn_80129560_temp_r14;
 typedef struct T_fn_80129560_temp_r14_f21C T_fn_80129560_temp_r14_f21C;
 typedef struct T_fn_80129560_temp_r14_f21C_f18 T_fn_80129560_temp_r14_f21C_f18;
@@ -122,13 +122,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p84[0x4]; \
     void *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; \
-    s32 fC; \
-    u8 p10[0x234]; \
-    s32 f244;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_fn_80129560_temp_r14_MEMBERS \
     u8 p0[0x21C]; \
     struct T_fn_80129560_temp_r14_f21C *f21C;

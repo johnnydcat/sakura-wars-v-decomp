@@ -1,5 +1,6 @@
 /* Functions from 0x801A9248 to 0x801AB1EC, a part of text_801A789C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
 
@@ -71,7 +72,6 @@ typedef struct SlgUnitCursor {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
@@ -102,10 +102,6 @@ typedef struct T_lbl_8056FFBC {
         };
     };
 } T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct T_lbl_8056FFE8 {
     u8 p0[0x140];
     struct T_lbl_8056FFBC_f68 *f140;

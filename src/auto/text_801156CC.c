@@ -177,7 +177,7 @@ case 4011: IzMtx_CopyRotY(matrix,matrix,57344); break;
 case 4012: IzMtx_CopyRotY(matrix,matrix,49152); break;
 case 4013: IzMtx_CopyRotY(matrix,matrix,40960); break;
 }
-SlgUnitAbk_AttachToUnit(effect,((Obj80406E20 *)arg0->f4C->f46C)->f90,-1);
+SlgUnitAbk_AttachToUnit(effect,arg0->f4C->f46C_p->f90,-1);
 IzMtx_Copy(&effect->f114,matrix);
 effect->fE8|=2;
 arg0->f78=1;

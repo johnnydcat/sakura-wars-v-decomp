@@ -308,7 +308,7 @@ void fn_801A94AC(void *, s32);
 static inline void ResetSlot_801C4808(s32 slot) {
  extern s32 lbl_8056FF6C;
  extern T_lbl_8056FF68 *gSlgFlag;
- if (!lbl_8056FF6C) (&gSlgFlag->f0)[slot]=0;
+ if (!lbl_8056FF6C) gSlgFlag->w[slot]=0;
 }
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
@@ -897,7 +897,7 @@ for(offset=0,j=0;offset<count;j+=4,++offset) {
 p=*(void**)((u8*)arg0->f48->f34+j);
 if(p->fB0&0x1000) {
 entry=gSlgWork->f50;
-if(entry) { id=gSlgFlag->f8+0xB0; entry=(S_Actor_TypeEntry_801C1D1C *)&entry->f40[(u32)(&gSlgFlag->f0)[(u32)id]&15]; }
+if(entry) { id=gSlgFlag->f8+0xB0; entry=(S_Actor_TypeEntry_801C1D1C *)&entry->f40[(u32)gSlgFlag->w[(u32)id]&15]; }
 else entry=0;
 fn_801B1B48(p,entry,&direction,&position,params);
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x801228C0 to 0x80125000, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803FD3A0.h"
@@ -101,7 +102,6 @@ typedef union Vec4_80124678 { f32 f[4]; S80124678_b i; } Vec4_80124678;
 typedef struct Obj803FDF68_f8C Obj803FDF68_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_fD40 T_lbl_8056FFBC_fD40;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_lbl_8056FFBC_fBB4_f46C T_lbl_8056FFBC_fBB4_f46C;
@@ -125,11 +125,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p0[0x88]; \
     void *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; \
-    s32 fC;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct T_lbl_8056FFBC_fD40 {
     struct T_fn_801232D4_lead *f0;
 } T_lbl_8056FFBC_fD40;

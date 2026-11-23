@@ -1,5 +1,6 @@
 /* Functions from 0x800DA24C to 0x800DB724, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803ECDB8.h"
 #include "cls/IzPadClient.h"
@@ -90,7 +91,6 @@ typedef struct SysStartMenu { Obj803ED6F0_MEMBERS } SysStartMenu;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED5F8_f5C Obj803ED5F8_f5C;
 typedef struct Obj803ED658_f50 Obj803ED658_f50;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 #define Obj803ED5F8_f5C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -101,12 +101,6 @@ struct Obj803ED5F8_f5C { Obj803ED5F8_f5C_MEMBERS };
     u8 p58[0xC]; \
     s32 f64;
 struct Obj803ED658_f50 { Obj803ED658_f50_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; /* frame count */ \
-    u8 p4[0x40]; \
-    f32 f44; \
-    u8 p48[0x18];
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern const Str803BA588 lbl_803BA588;
 
 void *fn_800D88EC(void);

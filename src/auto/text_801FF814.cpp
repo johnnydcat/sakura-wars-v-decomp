@@ -1,5 +1,6 @@
 /* Functions from 0x801FF814 to 0x802007B8, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 struct Pool_lbl_803C9024 {
@@ -113,7 +114,6 @@ typedef struct Obj8040A0F4 { Obj8040A0F4_MEMBERS } Obj8040A0F4;
 typedef struct Obj8040A100 { Obj8040A100_MEMBERS } Obj8040A100;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj8040A0B8_f9C Obj8040A0B8_f9C;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj8040A0E8_f98 Obj8040A0E8_f98;
 typedef struct Obj8040A0F4_f98 Obj8040A0F4_f98;
 typedef struct T_fn_802002D8_p T_fn_802002D8_p;
@@ -125,11 +125,6 @@ typedef struct T_801FF814_9 T_801FF814_9;
     u8 p0[0xB0]; \
     s32 fB0;
 struct Obj8040A0B8_f9C { Obj8040A0B8_f9C_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj8040A0E8_f98_MEMBERS \
     u8 p0[0x38]; \
     s32 f38;
@@ -426,7 +421,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         arg0->f4 |= 0x10;
         arg0->f58++;
     case 2:
-        step = (f32)(&lbl_8043B210)->f0 * lbl_8043B210.f44;
+        step = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f94 = arg0->f94 - step * fn_80091DE0();
         if (arg0->f94 < 0.0f) arg0->f94 = 0.0f;
         arg0->fA0 = arg0->f94 / duration;
@@ -587,7 +582,7 @@ arg0->fA4=1.0f;
 arg0->f4|=0x10;
 arg0->f58++;
 case 1:
-step=(f32)(&lbl_8043B210)->f0*lbl_8043B210.f44;
+step=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 arg0->f94=arg0->f94-step*fn_80091DE0();
 if(arg0->f94<0.0f) arg0->f94=0.0f;
 arg0->fA0=arg0->f94/duration;

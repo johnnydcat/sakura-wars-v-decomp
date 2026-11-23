@@ -1,5 +1,6 @@
 /* Functions from 0x80147DFC to 0x801499A8, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/S8019F284.h"
 
@@ -50,7 +51,6 @@ typedef struct S_fn_80148AF0_Find_80147DFC {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_fn_80148220_manager T_fn_80148220_manager;
 typedef struct T_fn_80149350_sel T_fn_80149350_sel;
 /* the battle world (gSlgWork): the unit table at +0x64, whose f4 is the selected unit */
@@ -74,14 +74,6 @@ typedef struct SlgUnit {
     u8 p0[0x90]; \
     struct T_fn_80148220_manager *f90;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC; \
-    u8 p10[0x230]; \
-    s32 f240; \
-    u8 p244[0x4]; \
-    s32 f248;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_fn_80148220_manager_MEMBERS \
     u8 p0[0x54]; \
     s32 f54;

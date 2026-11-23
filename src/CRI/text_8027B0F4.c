@@ -1067,10 +1067,9 @@ s32 fn_8027CDF8(S8026E948 *arg0);
 
 s32 fn_8027CDF8(S8026E948 *arg0) {
     typedef struct { s32 w[0x50 / 4]; } Hdr50;
-    typedef struct { s32 w[0x5C / 4]; } Blk5C;
-    typedef struct { s32 a, b, c, d; } Q4;
-    typedef struct { s32 a, b, c; } T3;
-    typedef struct { u8 p0[0xD3C]; Blk5C fD3C; u8 pD98[0x5D0]; T3 f1368; T3 f1374; Q4 f1380; u8 p1390[0x2610]; Q4 f39A0; } View8027CDF8;
+    typedef S8026E948_blk5C Blk5C;
+    typedef S8026E948_rec16 Q4;
+    typedef S8026E948_rec12 T3;
     typedef void (*Hook)(T3 *);
     s32 SFLIB_SetErr(s32, s32);
     s32 SFLIB_CheckHn(void *);
@@ -1137,7 +1136,7 @@ s32 fn_8027CDF8(S8026E948 *arg0) {
     fn_80271E0C(&arg0->f88);
     fn_8026FE60(arg0);
     s300 = arg0->f64;
-    blk = ((View8027CDF8 *)arg0)->fD3C;
+    blk = arg0->fD3C;
     s2FC = arg0->fA0C;
     s2F8 = arg0->f1078;
     s2F4 = arg0->f108C;
@@ -1148,10 +1147,10 @@ s32 fn_8027CDF8(S8026E948 *arg0) {
     vdb0 = arg0->fDB0;
     v1048 = arg0->f1048;
     v104C = arg0->f104C;
-    v1368 = ((View8027CDF8 *)arg0)->f1368;
-    v1374 = ((View8027CDF8 *)arg0)->f1374;
+    v1368 = arg0->f1368;
+    v1374 = arg0->f1374;
     cfg = (void *)arg0->f2670;
-    v1380 = ((View8027CDF8 *)arg0)->f1380;
+    v1380 = arg0->f1380_r;
     v1390 = arg0->f1390;
     if (cfg != NULL) {
         cdd0 = cfg->fDD0;
@@ -1167,7 +1166,7 @@ s32 fn_8027CDF8(S8026E948 *arg0) {
         cdd0 = 0;
     }
     v1468 = arg0->f1468 * 16;
-    v39A0 = ((View8027CDF8 *)arg0)->f39A0;
+    v39A0 = arg0->f39A0;
     v1464 = arg0->f1464;
     s304 = fn_80274EA8(arg0, work, 0x40);
     SFLIB_LockCs(lock);
@@ -1178,13 +1177,13 @@ s32 fn_8027CDF8(S8026E948 *arg0) {
     if (err != 0) {
         return err;
     }
-    fn_8026C190(buf, (u8 *)arg0 + 0xBAC, 0x190);
+    fn_8026C190(buf, arg0->fBAC, 0x190);
     arg0 = (void *)fn_8027C594((S8027C31C *)&hdr, 0);
     if (arg0 == NULL) {
         return SFLIB_SetErr(0, 0xFF000202);
     }
-    fn_8026C190((u8 *)arg0 + 0xA1C, buf, 0x190);
-    fn_8026C190((u8 *)arg0 + 0xBAC, buf, 0x190);
+    fn_8026C190(arg0->fA1C, buf, 0x190);
+    fn_8026C190(arg0->fBAC, buf, 0x190);
     fn_80274F40(arg0, work, s304);
     if (a3c != 0) {
         if (SFLIB_CheckHn(arg0) != 0) {
@@ -1225,7 +1224,7 @@ s32 fn_8027CDF8(S8026E948 *arg0) {
         }
     }
     arg0->f64 = s300;
-    ((View8027CDF8 *)arg0)->fD3C = blk;
+    arg0->fD3C = blk;
     if (arg0->fD84 != 0) {
         fn_80274FBC(arg0, arg0->fD8C, arg0->fD84, arg0->fD88);
     }
@@ -1245,13 +1244,13 @@ s32 fn_8027CDF8(S8026E948 *arg0) {
         fn_8027AFA0((s32)arg0, v1048, v104C);
     }
     if (v1368.a != 0) {
-        ((View8027CDF8 *)arg0)->f1368 = v1368;
+        arg0->f1368 = v1368;
         if (lbl_80489FE0[0] != NULL) {
             lbl_80489FE0[0](&v1368);
         }
     }
     if (v1374.a != 0) {
-        ((View8027CDF8 *)arg0)->f1374 = v1374;
+        arg0->f1374 = v1374;
         if (lbl_80489FE0[0] != NULL) {
             lbl_80489FE0[0](&v1374);
         }

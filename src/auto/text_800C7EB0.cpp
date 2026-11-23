@@ -1,5 +1,6 @@
 /* Functions from 0x800C7EB0 to 0x800CA060, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 struct Pool_lbl_803B9B58 {
     char s0[0xF];
     char sF[0xC];
@@ -49,7 +50,6 @@ typedef struct SysCaution { Obj803ECB58_MEMBERS } SysCaution;
 #include "cls/IzPadClient.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ECB48_f80 Obj803ECB48_f80;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800C81A0_temp_r3 T_fn_800C81A0_temp_r3;
 typedef struct T_fn_800C9FE4_arg0 T_fn_800C9FE4_arg0;
 #define Obj803ECB48_f80_MEMBERS \
@@ -58,10 +58,6 @@ typedef struct T_fn_800C9FE4_arg0 T_fn_800C9FE4_arg0;
     u8 p58[0xC]; \
     u32 f64;
 struct Obj803ECB48_f80 { Obj803ECB48_f80_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800C81A0_temp_r3_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;
@@ -1189,7 +1185,7 @@ void SysCaution_Phase2Pre(Obj803ECB3C *arg0) {
     extern T_lbl_8043B210 lbl_8043B210;
 
     SysCaution_Update(arg0);
-    fn_800D7EF0(arg0, &lbl_8043B210, (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44);
+    fn_800D7EF0(arg0, &lbl_8043B210, (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44);
     SysTaskBase_RunState(arg0);
 }
 

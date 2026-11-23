@@ -1,5 +1,6 @@
 /* Functions from 0x801353AC to 0x8013743C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "local/offsetof.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/SlgUnitStateBase.h"
@@ -71,7 +72,6 @@ typedef struct SlgUnitGene { Obj803FFBA0_MEMBERS } SlgUnitGene;
 #include "cls/SlgHsl.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -88,13 +88,6 @@ typedef struct T_lbl_8056FFBC {
     u8 f228[0x18C];
     u32 f3B4;
 } T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    u8 pC[0x23C]; \
-    s32 f248; \
-    s32 f24C;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x80]; \
     u64 f80;

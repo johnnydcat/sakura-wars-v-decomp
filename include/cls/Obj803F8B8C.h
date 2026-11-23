@@ -1,22 +1,14 @@
 #ifndef CLS_OBJ803F8B8C_H
 #define CLS_OBJ803F8B8C_H
-/* Obj803F8B8C_f21C_f18: object pointed to by Obj803F8B8C_f21C.f18 (pointee struct, s52; moved here in wave 2) */
-#define Obj803F8B8C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-typedef struct Obj803F8B8C_f21C_f18 { Obj803F8B8C_f21C_f18_MEMBERS } Obj803F8B8C_f21C_f18;
-/* Obj803F8B8C_f21C: object pointed to by Obj803F8B8C.f21C (pointee struct, s52; moved here in wave 2) */
-#define Obj803F8B8C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803F8B8C_f21C_f18 *f18; \
-    u8 *f1C;
-typedef struct Obj803F8B8C_f21C { Obj803F8B8C_f21C_MEMBERS } Obj803F8B8C_f21C;
 /* Obj803F8B8C_f8C: object pointed to by Obj803F8B8C.f8C (pointee struct, s52; moved here in wave 2) */
 #define Obj803F8B8C_f8C_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \
-    u8 p8[0x4E8]; \
-    f32 f4F0;
+    u8 p8[0x4E4]; \
+    union { \
+        f32 f4EC[5][4]; /* five vectors (SlgUnitEntAx_BroadcastMessage copies a row of the parameter block's motion table here) */ \
+        struct { f32 f4EC_x; f32 f4F0; }; \
+    };
 typedef struct Obj803F8B8C_f8C { Obj803F8B8C_f8C_MEMBERS } Obj803F8B8C_f8C;
 /* Obj803F8B8C: vtable SlgUnitEntAx_vtbl (auto/text_800F5190.cpp); ctor/dtor SlgUnitEntAx_ctor; alloc size 0x4FC */
 #define Obj803F8B8C_MEMBERS \
@@ -36,13 +28,17 @@ typedef struct Obj803F8B8C_f8C { Obj803F8B8C_f8C_MEMBERS } Obj803F8B8C_f8C;
     s32 fB0; \
     u8 pB4[0xC]; \
     f32 fC0; \
-    u8 pC4[0xC0]; \
+    u8 pC4[0x8C]; \
+    u8 f150[0x30]; /* the actor's matrix (as Obj80406E20.f150) */ \
+    u8 p180[0x4]; \
     struct SlgUnitStateStay *f184; \
     u8 p188[0x94]; \
-    struct Obj803F8B8C_f21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x18]; \
-    u8 *f238; \
+    union { u8 *f238; struct S801A67E0_f238 *f238_p; /* the unit's parameter block */ }; \
     u8 p23C[0x230]; \
-    s32 f46C;
+    union { s32 f46C; struct Obj80406E20 *f46C_p; /* the parent actor */ }; \
+    u8 p470[0x5C]; \
+    f32 f4CC[3][4]; /* a matrix (reset by the ctor) */
 typedef struct Obj803F8B8C { Obj803F8B8C_MEMBERS } Obj803F8B8C;
 #endif

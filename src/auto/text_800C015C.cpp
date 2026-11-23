@@ -1,5 +1,6 @@
 /* Functions from 0x800C015C to 0x800C0510, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -32,12 +33,6 @@ extern "C" {
     u32 f90;
 typedef struct Obj803EC960 { Obj803EC960_MEMBERS } Obj803EC960;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern void *lbl_803EC960[];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);

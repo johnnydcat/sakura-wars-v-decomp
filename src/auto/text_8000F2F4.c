@@ -1,5 +1,6 @@
 /* Functions from 0x8000F2F4 to 0x8000F60C, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8000F540: first parameter of fn_8000F540 */
 #define S8000F540_MEMBERS \
@@ -37,33 +38,6 @@ typedef struct S8000F540 { S8000F540_MEMBERS } S8000F540;
 typedef struct S8000F540_p1 { S8000F540_p1_MEMBERS } S8000F540_p1;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8000F2F4_base T_fn_8000F2F4_base;
-typedef struct Unk8000F39C {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    u32 unk18;
-    u32 unk1C;
-    u32 unk20;
-    u32 unk24;
-    u32 unk28;
-    u32 unk2C;
-    u32 unk30;
-    u32 unk34;
-    u32 unk38;
-    u32 unk3C;
-    f32 unk40;
-    f32 unk44;
-    f32 unk48;
-    f32 unk4C;
-    union { u32 unk50; s32 f50; };
-    union { u32 unk54; s32 f54; };
-    union { u32 unk58; s32 f58; };
-    union { u32 unk5C; s32 f5C; };
-} Unk8000F39C;
 #define T_fn_8000F2F4_base_MEMBERS \
     u8 p0[0x8]; \
     void *f8;
@@ -114,54 +88,54 @@ s32 GnkApplySequenceParam(s32 arg0) {
 }
 
 void fn_8000F39C(const void *arg0) {
-extern Unk8000F39C lbl_8043B210;
-const Unk8000F39C *src = (const Unk8000F39C *)arg0;
-lbl_8043B210.unk0 = src->unk0;
-lbl_8043B210.unk4 = src->unk4;
-lbl_8043B210.unk6 = src->unk6;
-lbl_8043B210.unk8 = src->unk8;
-lbl_8043B210.unkC = src->unkC;
-lbl_8043B210.unk10 = src->unk10;
-lbl_8043B210.unk14 = src->unk14;
-lbl_8043B210.unk18 = src->unk18;
-lbl_8043B210.unk1C = src->unk1C;
-lbl_8043B210.unk20 = src->unk20;
-lbl_8043B210.unk24 = src->unk24;
-lbl_8043B210.unk28 = src->unk28;
-lbl_8043B210.unk2C = src->unk2C;
-lbl_8043B210.unk30 = src->unk30;
-lbl_8043B210.unk34 = src->unk34;
-lbl_8043B210.unk38 = src->unk38;
-lbl_8043B210.unk3C = src->unk3C;
-lbl_8043B210.unk50 = src->unk50;
-lbl_8043B210.unk54 = src->unk54;
-lbl_8043B210.unk58 = src->unk58;
-lbl_8043B210.unk5C = src->unk5C;
-lbl_8043B210.unk40 = 60.0f/(f32)src->unk0;
-lbl_8043B210.unk44 = 1.0f;
-lbl_8043B210.unk48 = 0.0f;
-lbl_8043B210.unk4C = 0.0f;
+extern T_lbl_8043B210 lbl_8043B210;
+const T_lbl_8043B210 *src = (const T_lbl_8043B210 *)arg0;
+lbl_8043B210.f0 = src->f0;
+lbl_8043B210.f4 = src->f4;
+lbl_8043B210.f6 = src->f6;
+lbl_8043B210.f8 = src->f8;
+lbl_8043B210.fC = src->fC;
+lbl_8043B210.f10 = src->f10;
+lbl_8043B210.f14 = src->f14;
+lbl_8043B210.f18 = src->f18;
+lbl_8043B210.f1C = src->f1C;
+lbl_8043B210.f20 = src->f20;
+lbl_8043B210.f24 = src->f24;
+lbl_8043B210.f28 = src->f28;
+lbl_8043B210.f2C = src->f2C;
+lbl_8043B210.f30 = src->f30;
+lbl_8043B210.f34 = src->f34;
+lbl_8043B210.f38 = src->f38;
+lbl_8043B210.f3C = src->f3C;
+lbl_8043B210.f50 = src->f50;
+lbl_8043B210.f54 = src->f54;
+lbl_8043B210.f58 = src->f58;
+lbl_8043B210.f5C = src->f5C;
+lbl_8043B210.f40 = 60.0f/(f32)src->f0;
+lbl_8043B210.f44 = 1.0f;
+lbl_8043B210.f48 = 0.0f;
+lbl_8043B210.f4C = 0.0f;
 }
 
 void fn_8000F4B0(s32 arg0) {
     s32 GnkMemMapGetSize(u32);
     s32 GnkMemMapGetAddr(u32);
-    extern Unk8000F39C lbl_8043B210;
+    extern T_lbl_8043B210 lbl_8043B210;
     s32 temp;
     s32 size;
 
     temp = GnkMemMapGetSize(1);
     size = GnkMemMapGetAddr(1);
     temp = (size + temp) - arg0;
-    lbl_8043B210.f58 = temp;
-    lbl_8043B210.f5C = arg0;
-    lbl_8043B210.f50 = GnkMemMapGetAddr(1);
-    lbl_8043B210.f54 = temp - GnkMemMapGetAddr(1);
+    lbl_8043B210.f58_s = temp;
+    lbl_8043B210.f5C_s = arg0;
+    lbl_8043B210.f50_s = GnkMemMapGetAddr(1);
+    lbl_8043B210.f54_s = temp - GnkMemMapGetAddr(1);
 }
 
 s32 fn_8000F530(void) {
-    extern Unk8000F39C lbl_8043B210;
-    return lbl_8043B210.f54;
+    extern T_lbl_8043B210 lbl_8043B210;
+    return lbl_8043B210.f54_s;
 }
 
 s32 fn_8000F540(S8000F540 *arg0, S8000F540_p1 *arg1) {

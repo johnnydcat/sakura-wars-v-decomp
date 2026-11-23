@@ -70,14 +70,14 @@ typedef struct Obj804053F0_f70 { Obj804053F0_f70_MEMBERS } Obj804053F0_f70;
     u8 p0[0x94]; \
     s32 f94; \
     u8 p98[0x1A0]; \
-    u8 *f238;
+    struct S801A67E0_f238 *f238; /* the unit's parameter block */
 typedef struct Obj804053F0_f88 { Obj804053F0_f88_MEMBERS } Obj804053F0_f88;
 /* Obj804053F0_f8C: object pointed to by SlgUnitStateAtkCoop.f8C (pointee struct, s52; moved here in wave 2) */
 #define Obj804053F0_f8C_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
     u8 p98[0x1A0]; \
-    u8 *f238;
+    struct S801A67E0_f238 *f238; /* the unit's parameter block */
 typedef struct Obj804053F0_f8C { Obj804053F0_f8C_MEMBERS } Obj804053F0_f8C;
 /* Obj804053F0_f90: object pointed to by SlgUnitStateAtkCoop.f90 (pointee struct, s52; moved here in wave 2) */
 #define Obj804053F0_f90_MEMBERS \
@@ -85,25 +85,32 @@ typedef struct Obj804053F0_f8C { Obj804053F0_f8C_MEMBERS } Obj804053F0_f8C;
     s32 f90; \
     s32 f94; \
     u8 p98[0x1A0]; \
-    struct HyObject *f238;
+    struct S801A67E0_f238 *f238; /* the unit's parameter block */
 typedef struct Obj804053F0_f90 { Obj804053F0_f90_MEMBERS } Obj804053F0_f90;
+/* Obj804053F0_f6C: the combat scene settings behind SlgUnitStateAtkCoop.f6C (gSlgWork->f50->fBC) */
+#define Obj804053F0_f6C_MEMBERS \
+    s16 f0; \
+    s16 f2; \
+    f32 f4; \
+    f32 f8;
+typedef struct Obj804053F0_f6C { Obj804053F0_f6C_MEMBERS } Obj804053F0_f6C;
 /* SlgUnitStateAtkCoop: vtable SlgUnitStateAtkCoop_vtbl (auto/text_80189FE0.c); ctor/dtor SlgUnitStateAtkCoop_ctor; base SlgUnitStateBase */
 #define Obj804053F0_MEMBERS \
     Obj80406F80_MEMBERS \
     s32 f60; \
     struct SlgFile *f64; \
     f32 f68; \
-    void *f6C; \
+    struct Obj804053F0_f6C *f6C; \
     struct Obj804053F0_f70 *f70; \
     s32 f74; \
     s32 f78; \
-    s16 f7C; \
-    s16 f7E; \
-    u8 p80[0x8]; \
-    struct Obj804053F0_f88 *f88; \
-    struct Obj804053F0_f8C *f8C; \
-    struct Obj804053F0_f90 *f90; \
-    u8 f94[0xC]; \
+    /* the three combatant slots (attacker, defender, third), each as an array of three */ \
+    union { struct { s16 f7C; s16 f7E; u8 p80[0x8]; }; void *f7C_a[3]; }; \
+    union { \
+        struct { struct Obj804053F0_f88 *f88; struct Obj804053F0_f8C *f8C; struct Obj804053F0_f90 *f90; }; \
+        struct Obj80406E20 *f88_a[3]; /* the actors */ \
+    }; \
+    union { u8 f94[0xC]; struct Obj803DFE00 *f94_a[3]; /* their scene objects */ }; \
     u8 pA0[0x4]; \
     u32 fA4; \
     u8 pA8[0x4]; \

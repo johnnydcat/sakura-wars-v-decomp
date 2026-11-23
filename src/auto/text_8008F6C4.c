@@ -1012,16 +1012,6 @@ f32 fn_8009195C(void) {
 }
 
 s32 fn_80091B58(void) {
-    typedef struct {
-        union {
-            f32 f;
-            s32 i;
-        } value;
-        Obj80439F90_f8 *obj;
-        s32 unk8;
-        s32 unkC;
-        s32 type;
-    } Variant;
     s32 fn_800914AC(void);
     void ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);

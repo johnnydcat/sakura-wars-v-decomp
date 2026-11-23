@@ -1,5 +1,6 @@
 /* Functions from 0x80095DDC to 0x80096004, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EACE8: vtable lbl_803EACE8 (auto/text_80095DDC.c) */
@@ -15,13 +16,7 @@
     f32 f94;
 typedef struct Obj803EACE8 { Obj803EACE8_MEMBERS } Obj803EACE8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_80095EDC_obj T_fn_80095EDC_obj;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_80095EDC_obj_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C;

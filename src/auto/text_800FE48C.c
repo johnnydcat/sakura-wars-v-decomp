@@ -531,7 +531,7 @@ void fn_800FED64(SlgUnitGaranLeftArm2 *arg0, s32 arg1) {
             }
             ((s32 (*)(s32, void *, void *, void *, s32, s32, f32))fn_80142D94)(
                 fn_801866F0(p, arg0->f454),
-                &out, (u8 *)obj->f238 + 0x294, &a, 0, 2, 1.10000002f);
+                &out, &obj->f238_p->f294, &a, 0, 2, 1.10000002f);
             obj->fBC = out.v[0];
             obj->fC0 = out.v[1];
             obj->fC4 = out.v[2];

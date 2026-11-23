@@ -1,5 +1,6 @@
 /* Functions from 0x80016F70 to 0x800171F8, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/S80010514.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80016F70: first parameter of fn_80016F70 */
@@ -69,7 +70,7 @@ s32 GnkGetSystemParam(void);
 
 s32 GnkMiyakoInit(s32 arg0);
 
-extern s32 lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 typedef struct Pad80016F70 { u8 pad00[0x2C]; f32 x2C; } Pad80016F70;
 extern Pad80016F70 *gGnkPads[4];
 static inline Pad80016F70 *GetPad80016F70(s32 i) {
@@ -82,7 +83,7 @@ s32 fn_80016F70(S80016F70 *arg0) {
     s32 GnkMiyakoInit(s32);
     void GnkVSyncInit(void);
     s32 fn_8001067C(void);
-    extern s32 lbl_8043B210[24];
+    extern T_lbl_8043B210 lbl_8043B210;
     s32 i;
 
     GnkVSyncRelease();
@@ -93,7 +94,7 @@ s32 fn_80016F70(S80016F70 *arg0) {
     fn_8001067C();
     for (i = 0; i < 4; i++) {
         Pad80016F70 *pad = GetPad80016F70(i);
-        pad->x2C = (f32) (u32) lbl_8043B210[0];
+        pad->x2C = (f32) lbl_8043B210.f0;
     }
     return 1;
 }

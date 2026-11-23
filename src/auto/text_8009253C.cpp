@@ -1,19 +1,14 @@
 /* Functions from 0x8009253C to 0x80092DF0, a part of text_8009253C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803B82F8.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/IzPadClient.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_80092CA4_p T_fn_80092CA4_p;
 typedef struct T_fn_80092CDC_p T_fn_80092CDC_p;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define MrsPad_f94_MEMBERS \
     u8 p0[0x48]; \
     u64 f48; \
@@ -200,7 +195,7 @@ void fn_80092828(Sub8009 *arg0) {
             idx1 = 5;
             idx2 = 4;
         }
-        scale = (f32)(&lbl_8043B210)->f0;
+        scale = (f32)lbl_8043B210.f0;
         p->obj->f2C = scale * lbl_8043B210.f44;
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);

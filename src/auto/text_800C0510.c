@@ -1,5 +1,6 @@
 /* Functions from 0x800C0510 to 0x800C1374, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/GnuWipe.h"
@@ -58,7 +59,6 @@ extern const f32 lbl_80571F4C;
 
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 
-typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; } T_lbl_8043B210;
 extern T_lbl_8043B210 lbl_8043B210;
 
 #pragma cplusplus on

@@ -1,5 +1,6 @@
 /* Functions from 0x80188938 to 0x80189FE0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
@@ -62,11 +63,10 @@ typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
-typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
-typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
+typedef Obj80406E20_f3D4_rot T_Actor_SetRotFrom_src;
+typedef Obj80406E20_f3D4_pos T_Actor_SetPosFrom_src;
 typedef struct T_fn_80189F14_e T_fn_80189F14_e;
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x80]; \
@@ -85,10 +85,6 @@ typedef struct T_lbl_8056FFBC {
     u8 f228[0x18C];
     u32 f3B4;
 } T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x240]; \
-    s32 f240;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct T_lbl_8056FFBC_f50 {
     u8 p0[0x20];
     struct T80189340_a_elem *f20;
@@ -99,18 +95,6 @@ typedef struct T_lbl_8056FFBC_f50 {
     u8 p0[0x70]; \
     s32 f70;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
-#define T_Actor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_Actor_SetRotFrom_src { T_Actor_SetRotFrom_src_MEMBERS };
-#define T_Actor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_Actor_SetPosFrom_src { T_Actor_SetPosFrom_src_MEMBERS };
 #define T_fn_80189F14_e_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -698,8 +682,8 @@ f32 value;
 if(arg0->f70<0)fn_8019FC44(lbl_805738F8,1,lbl_80573320);
 else {
 if(!arg0->f88){
-Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetRotFrom_src *)((arg0->f4C)->f3D4+0x10));
-Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetPosFrom_src *)((arg0->f4C)->f3D4+0x40));
+Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f10);
+Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f40);
 }
 if(!arg0->f64){arg0->f6C=0x39;kind=0x12;}
 else {arg0->f6C=0x3B;kind=0x14;}
@@ -775,8 +759,8 @@ fn_8019C7D0(gSlgMain,(arg0->f4C)->f3D4_p->f84,0);
 SlgUnit_AreaMove(arg0->f4C,(void *)(arg0->f4C)->f3D4);
 if(arg0->f4C->fAC&0x100) fn_801BE754((s32)arg0->f4C);
 else fn_801C16CC((Obj80406E20V *)arg0->f4C,(arg0->f4C)->f3D4_p->f84);
-Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetRotFrom_src *)((arg0->f4C)->f3D4+0x20));
-Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetPosFrom_src *)((arg0->f4C)->f3D4+0x50));
+Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f20);
+Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f50);
 fn_801CBE8C(arg0->f4C);
 if(arg0->f78<0) {
 fn_8019FC44(lbl_805738F0,1,lbl_80573338);

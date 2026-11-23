@@ -1,5 +1,6 @@
 /* Functions from 0x801FC3FC to 0x801FE5A8 (incl. its static initialiser fn_801FE4FC, was text_801FE4FC.c), a part of text_801FB044.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/MrsUnit.h"
 #include "cls/GnuParts.h"
@@ -134,7 +135,6 @@ typedef struct Obj80409E4C { Obj80409E4C_MEMBERS } Obj80409E4C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct TPushStringArg801FD_q_f8 TPushStringArg801FD_q_f8;
 typedef struct Obj80409E4C_f2F0 Obj80409E4C_f2F0;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_801FCEF0_p T_fn_801FCEF0_p;
 typedef struct T_fn_801FCEF0_view T_fn_801FCEF0_view;
 #define TPushStringArg801FD_q_f8_MEMBERS \
@@ -145,10 +145,6 @@ struct TPushStringArg801FD_q_f8 { TPushStringArg801FD_q_f8_MEMBERS };
     u8 p0[0x54]; \
     s32 f54;
 struct Obj80409E4C_f2F0 { Obj80409E4C_f2F0_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_801FCEF0_p_MEMBERS \
     u8 p0[0xB8]; \
     void *fB8;
@@ -1247,7 +1243,7 @@ void AdvClick_State3(Obj80409E4C *arg0) {
         if (!(arg0->f4 & 0x8000)) {
             fn_80092CDC(&sp14, &sp10, 0);
             fn_801FCEF0(arg0, sp14, sp10);
-            temp_f2 = (f32) ((u32 *)&lbl_8043B210)[0];
+            temp_f2 = (f32) lbl_8043B210.f0;
             temp_f1 = temp_f2 * lbl_8043B210.f44;
             arg0->fC0 = (f32) (arg0->fC0 - temp_f1);
             if ((fn_80092B6C(0x01000000) == 0) || (!(arg0->fC0 <= 0.0f)) || ((s32) arg0->fAC == 0)) {

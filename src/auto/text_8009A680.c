@@ -1,5 +1,6 @@
 /* Functions from 0x8009A680 to 0x8009AFF8, a part of text_80098F00.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -337,7 +338,7 @@ void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *,MrsDebugFlagEditor *,s32,s
 M2C_UNK ScrValue_Assign(s32,Variant*);
 void fn_8009ABB8(MrsDebugFlagEditor *);
 void fn_8009AC60(MrsDebugFlagEditor *);
-extern u8 lbl_8043B210[];
+extern T_lbl_8043B210 lbl_8043B210;
 
 Variant v;
 s32 b,a,count;
@@ -365,7 +366,7 @@ ScrValue_Assign((s32)dest,&v);
 p->f1B8=60.0f;
 }
 if(0.0f<p->f1B8)
-p->f1B8-=(f32)(*(u32*)&lbl_8043B210[0])*(*(f32*)&lbl_8043B210[0x44]);
+p->f1B8-=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 if(&v.obj!=NULL) {
 obj=v.obj;
 if(obj!=NULL) {

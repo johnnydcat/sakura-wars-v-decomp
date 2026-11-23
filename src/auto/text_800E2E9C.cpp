@@ -1,5 +1,6 @@
 /* Functions from 0x800E2E9C to 0x800E3D24, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 struct Pool_lbl_803BA9B8 {
     char s0[0x13];
     char s13[0x14];
@@ -11,11 +12,6 @@ struct Pool_lbl_803BA9B8 {
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 extern const struct Pool_lbl_803BA9B8 lbl_803BA9B8;
 
@@ -463,7 +459,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         arg0->f58++;
         break;
     case 16:
-        dt = (f32)(u32)((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+        dt = (f32)(u32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->fA0 -= dt;
         if (arg0->fA0 > 0.0f) {
             break;
@@ -503,7 +499,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         arg0->f58++;
         break;
     case 21:
-        dt = (f32)(u32)((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+        dt = (f32)(u32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->fA0 -= dt;
         if (arg0->fA0 > 0.0f) {
             break;
@@ -538,7 +534,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         arg0->f58++;
         break;
     case 51:
-        dt = (f32)(u32)((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+        dt = (f32)(u32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->fA0 -= dt;
         if (arg0->fA0 > 0.0f) {
             break;

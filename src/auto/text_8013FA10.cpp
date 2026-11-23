@@ -300,7 +300,7 @@ void fn_8013F7CC(void) {
 
     if (GetFF88Field80() != NULL) {
         cur = GetFF88Field80();
-        index = (&gSlgFlag->f0)[(u32)(gSlgFlag->f8 + 0xB0)] & 0xF;
+        index = gSlgFlag->w[(u32)(gSlgFlag->f8 + 0xB0)] & 0xF;
         if (index >= (u32) cur->f80) {
             slot = 0;
         } else {

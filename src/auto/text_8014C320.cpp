@@ -1,6 +1,8 @@
 /* Functions from 0x8014C320 to 0x8014EA08, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "local/offsetof.h"
+#include "cls/GameState.h"
 #include "common.h"
+#include "cls/Variant.h"
 struct Pool_lbl_803BFDF0 {
     char s0[0x24];
     char s24[0x20];
@@ -68,9 +70,8 @@ typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct RefObj8014 RefObj8014;
+typedef VariantObj RefObj8014;
 typedef struct T_fn_8014CDCC_q T_fn_8014CDCC_q;
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x84]; \
@@ -101,19 +102,10 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x88]; \
     struct T_fn_8014CDCC_q *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; \
-    s32 fC;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_releaseRef_ref_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct RefObj8014 { T_releaseRef_ref_MEMBERS };
 #define T_fn_8014CDCC_q_MEMBERS \
     u8 p0[0x90]; \
     struct SlgArmsSimpleWindow *f90;
@@ -136,13 +128,6 @@ static inline bool MenuRepeat8014(u64 mask) {
 
 typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
 
-typedef struct Variant {
-    union { f32 f; s32 i; } value;
-    RefObj8014 *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
 
 M2C_UNK IzFree(void *, s32);
 
@@ -432,7 +417,7 @@ case 7:
 if(p->f1E4){p->f1E4->m800074F8();p->f1E4=0;}
  child=(MenuWindow8014 *)GnkTask_New(0x1D4);if(child){parent=arg0;if(arg0)parent=&p->f34;child=(MenuWindow8014 *)((Ctor3_8014C320)SlgArmsHelpMe_ctor)(child,arg0,parent);}p->f1E4=child;break;
 default:a=0;b=1;break;}
-if(a){fn_8014E7F0(arg0); first.obj=0;first.value.i=1;first.type=0;ScrWriteFlag(2,6,&first);releaseRef(&first.obj);second.obj=0;second.value.i=1;second.type=0;ScrWriteFlag(2,7,&second);releaseRef(&second.obj);}
+if(a){fn_8014E7F0(arg0); first.obj_r=0;first.value.i=1;first.type=0;ScrWriteFlag(2,6,&first);releaseRef(&first.obj_r);second.obj_r=0;second.value.i=1;second.type=0;ScrWriteFlag(2,7,&second);releaseRef(&second.obj_r);}
                 if (b != 0) fn_8014E918(arg0);
                 GnkPrintf(lbl_803BFDF0.sE7, p->f50);
             }
@@ -1331,13 +1316,13 @@ void fn_8014E7F0(SlgArmsCommandMenu *arg0) {
         else if (a.type == 1) value = (s32)a.value.f;
         else value = 0;
         arg0->f1EC = value;
-        releaseRef(&a.obj);
+        releaseRef(&a.obj_r);
         ScrReadFlag(&b, 2, 7);
         if (b.type == 0) value = b.value.i;
         else if (b.type == 1) value = (s32)b.value.f;
         else value = 0;
         arg0->f1F0 = value;
-        releaseRef(&b.obj);
+        releaseRef(&b.obj_r);
         arg0->f4 |= 4;
     }
 }

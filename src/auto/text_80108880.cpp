@@ -1,5 +1,6 @@
 /* Functions from 0x80108880 to 0x8010A540, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/Obj80406808.h"
@@ -43,7 +44,6 @@ typedef struct SlgUnitKusakageTail {
 } SlgUnitKusakageTail;
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FB5E0_f8C Obj803FB5E0_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FB5E0_f46C Obj803FB5E0_f46C;
@@ -53,13 +53,6 @@ typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80108E04_entry T_fn_80108E04_entry;
 typedef struct T_fn_80108E04_entry_f4 T_fn_80108E04_entry_f4;
 typedef struct T_fn_80108E04_res T_fn_80108E04_res;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x248]; \
-    s32 f248; \
-    s32 f24C; \
-    u8 p250[0x4]; \
-    s32 f254;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define Obj803FB5E0_f8C_MEMBERS \
     u8 p0[0x4]; \
     void *f4;

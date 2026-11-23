@@ -1,5 +1,6 @@
 /* Functions from 0x800CA060 to 0x800CC838, a part of text_800CA060.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803ECCA0.h"
 #include "cls/IzFile.h"
 #include "cls/IzPadClient.h"
@@ -20,12 +21,7 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Obj803ED438.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800CAABC_temp_r3 T_fn_800CAABC_temp_r3;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800CAABC_temp_r3_MEMBERS \
     u8 p0[0x5]; \
     s8 f5; \
@@ -521,7 +517,7 @@ void SysContinue_Phase2Pre(void *arg0) {
     M2C_UNK SysTaskBase_RunState(void *);
     extern T_lbl_8043B210 lbl_8043B210;
 
-    fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44);
+    fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44);
     SysTaskBase_RunState(arg0);
 }
 

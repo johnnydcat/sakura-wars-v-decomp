@@ -1,5 +1,6 @@
 /* Functions from 0x800BC65C to 0x800BE6E0, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34A0.h"
 #include "cls/Obj803B34F0.h"
@@ -155,7 +156,7 @@ typedef struct BDRecord { u16 a,b; BDRecordPart parts[2]; } BDRecord;
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 M2C_UNK GnkDelete(void *);
 
@@ -773,7 +774,7 @@ void GnuVibration_Phase2Pre(GnuVibration *arg0) {
     s32 WPADIsMotorEnabled(void);
     s32 fn_8037F874(s32);
     u8 IzPadClient_GetDeviceType(s32);
-    const u32 *timing = (const u32 *)lbl_8043B210;
+    const T_lbl_8043B210 *timing = &lbl_8043B210;
     s32 state;
     s32 i;
     u32 interval;
@@ -799,7 +800,7 @@ void GnuVibration_Phase2Pre(GnuVibration *arg0) {
         arg0->f7E = 1;
         arg0->f78 = 2;
     case 2:
-        interval = 6U / timing[0];
+        interval = 6U / timing->f0;
         if (interval == 0) interval = 1;
         if (arg0->f88 != 0) interval = 1;
         if (arg0->f7C % interval == 0) {

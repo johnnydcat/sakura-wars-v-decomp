@@ -1,5 +1,6 @@
 /* Functions from 0x800EF448 to 0x800F0508, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj80409F88.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj803DFE00.h"
@@ -69,7 +70,6 @@ typedef struct SlgUnitDoukoku1Custom1 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_800EFDBC_temp_r27_2 T_fn_800EFDBC_temp_r27_2;
@@ -99,14 +99,6 @@ typedef struct T_lbl_8056FFBC {
     u8 p8C[0x10]; \
     struct T_lbl_8056FF88_f9C *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    u8 pC[0x30]; \
-    s32 f3C; \
-    u8 p40[0x200]; \
-    s32 f240;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF88_f9C_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;

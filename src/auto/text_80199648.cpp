@@ -1,5 +1,6 @@
 /* Functions from 0x80199648 to 0x80199E2C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/SlgUnitStateRecover.h"
 #include "cpp/Obj80406E20.hpp"
@@ -31,7 +32,6 @@ typedef struct S80199718_list { S80199718_list_MEMBERS } S80199718_list;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801996B4_arg0 T_fn_801996B4_arg0;
 typedef struct T_fn_80199718_current T_fn_80199718_current;
@@ -54,11 +54,7 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C;
 /* the game state words; from 0, one 16-word record per unit kind (word (u32)(kind * 16 + 3): a counter) */
-struct T_lbl_8056FF68 { union { struct { T_lbl_8056FF68_MEMBERS }; u32 w[0x100]; }; };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -324,7 +320,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
         {
             T_Obj80405CD0_4C *p = arg0->f4C;
             s32 kind = p->f94;
-            if (gSlgFlag->w[(u32)(kind * 16 + 3)] < data->f194) {
+            if (gSlgFlag->uw[(u32)(kind * 16 + 3)] < data->f194) {
                 inRange = 0;
                 if (2 <= kind) { if (7 > kind) inRange = 1; }
                 if (inRange) {

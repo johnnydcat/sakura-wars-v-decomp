@@ -1,5 +1,6 @@
 /* Functions from 0x80146298 to 0x801474CC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/Obj803F8594.h"
@@ -7,7 +8,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80147230_0 { u8 p0[0x400]; struct Obj804053F0_f400 *f400; } Vfn_80147230_0;
 typedef struct Vfn_80146798_arg0 { u8 p0[0x44]; f32 f44; f32 f48; f32 f4C; f32 f50; } Vfn_80146798_arg0;
 typedef struct Vfn_80146798_p4 {
     u8 p0[0x7C];
@@ -46,7 +46,6 @@ struct Pool_lbl_803BF8B0 {
 typedef struct Obj804053F0_f400 Obj804053F0_f400;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80146798_entryFirst T_fn_80146798_entryFirst;
 #define Obj804053F0_f400_MEMBERS \
@@ -72,10 +71,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -192,7 +187,7 @@ void SlgThinkBeginTurn_Phase2(SlgThinkBeginTurn *arg0) {
         arg0->f34 = arg0->f34 + 1;
         return;
     case 2:
-        if (((Vfn_80147230_0 *)(arg0->f2C))->f400->f4 & 0x08000000) {
+        if (arg0->f2C_a->f400_o->f4 & 0x08000000) {
             arg0->f4 |= 0x08000000;
         }
         return;
@@ -392,7 +387,7 @@ fn_801A5B18(arg0->f2C,9,n,((s32)gSlgWork->fD40),1,0.0f);
 arg0->f34++;
 return;
 case 4:
-if(!(((u32)(((Vfn_80146798_p4 *)(arg0->f2C))->f400)->f4)&0x08000000))return;
+if(!(arg0->f2C_a->f400_o->f4&0x08000000))return;
 arg0->f34=state+1;
 case 5:
 action=arg0->f54;
@@ -402,7 +397,7 @@ else fn_801A5B18(arg0->f2C,15,0,0,1,0.0f);
 arg0->f34++;
 return;
 case 6:
-if(arg0->f54==2){if(!(((u32)(((Vfn_80146798_p4 *)(arg0->f2C))->f400)->f4)&0x08000000))goto end;goto done;}
+if(arg0->f54==2){if(!(arg0->f2C_a->f400_o->f4&0x08000000))goto end;goto done;}
 else if(gSlgWork->f10!=0)return;
 done:
 arg0->f34++;
@@ -505,7 +500,7 @@ void SlgThinkGuard_Phase2(SlgThinkGuard *arg0) {
         arg0->f34 = arg0->f34 + 1;
         return;
     case 2:
-        if (((Vfn_80147230_0 *)(arg0->f2C))->f400->f4 & 0x08000000) {
+        if (arg0->f2C_a->f400_o->f4 & 0x08000000) {
             arg0->f4 |= 0x08000000;
         }
         return;
@@ -561,7 +556,7 @@ void SlgThinkYell_Phase2(SlgThinkYell *arg0) {
         arg0->f34 = arg0->f34 + 1;
         return;
     case 2:
-        if (((Vfn_80147230_0 *)(arg0->f2C))->f400->f4 & 0x08000000) {
+        if (arg0->f2C_a->f400_o->f4 & 0x08000000) {
             arg0->f4 |= 0x08000000;
         }
         return;
@@ -673,7 +668,7 @@ void SlgThinkGenerateUnit_Phase2(SlgThinkGenerateUnit *arg0) {
         arg0->f34 = arg0->f34 + 1;
         return;
     case 2:
-        if (((Vfn_80147230_0 *)(arg0->f2C))->f400->f4 & 0x08000000) {
+        if (arg0->f2C_a->f400_o->f4 & 0x08000000) {
             arg0->f4 |= 0x08000000;
         }
         return;

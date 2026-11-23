@@ -28,15 +28,20 @@ typedef struct SlgAiInfo { Obj80401190_MEMBERS } SlgAiInfo;
     s32 f2C; \
     u32 f30;
 typedef struct SlgAiCommonInfo { Obj804011A0_MEMBERS } SlgAiCommonInfo;
+/* Obj80403590_row: a 0x54-byte row of the lists at SlgGarden.f4C (f50 is a buffer freed by the dtor) */
+#define Obj80403590_row_MEMBERS \
+    u8 p0[0x50]; \
+    void *f50;
+typedef struct Obj80403590_row { Obj80403590_row_MEMBERS } Obj80403590_row;
 /* SlgGarden: vtable SlgGarden_vtbl (auto/text_8016C240.cpp); ctor/dtor SlgGarden_ctor, SlgGarden_dtor; alloc size 0x8C; base SlgHsl */
 #define Obj80403590_MEMBERS \
     Obj804071F8_MEMBERS \
     u8 p18[0x4]; \
     s32 f1C; \
     void * *f20; \
-    s32 f24; \
+    union { s32 f24; struct DelObj10 **f24_p; /* owned objects (deleted by the dtor) */ }; \
     void * *f28; \
-    s32 f2C; \
+    union { s32 f2C; struct DelObj4 **f2C_p; /* owned objects (deleted by the dtor) */ }; \
     void * *f30; \
     s32 f34; \
     s32 f38; \
@@ -44,8 +49,8 @@ typedef struct SlgAiCommonInfo { Obj804011A0_MEMBERS } SlgAiCommonInfo;
     void *f40; \
     void * *f44; \
     u32 f48; \
-    void * *f4C; \
-    void *f50; \
+    union { void * *f4C; struct Obj80403590_row **f4C_p; /* lists of rows */ }; \
+    union { void *f50; u32 *f50_p; /* their row counts */ }; \
     void *f54; \
     s32 f58; \
     u32 f5C; \

@@ -155,16 +155,12 @@ M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
 s32 SlgUnits_FindByCharId(s32, s32, s32);
 
-typedef struct Obj803FCA68_80115F28 {
-    u8 p0[0x4E0];
-    f32 f4E0;
-} Obj803FCA68_80115F28;
 void *SlgUnitUkikumo4017_ctor(SlgUnitUkikumo4017 *arg0) {
 M2C_UNK SlgUnit_ctor(void *);
 M2C_UNK fn_801C1B48(void *, u8 *);
 M2C_UNK fn_8011641C(SlgUnitUkikumo4017 *);
 
-s32 id; Obj803FCA68_80115F28 *obj = (Obj803FCA68_80115F28 *)arg0;
+s32 id; SlgUnitUkikumo4017 *obj = arg0;
 SlgUnit_ctor(arg0);
 arg0->f10=SlgUnitUkikumo4017_vtbl;
 arg0->f34=&SlgUnitUkikumo4017_vtbl[14];

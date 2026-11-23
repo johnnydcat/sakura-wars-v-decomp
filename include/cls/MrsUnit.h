@@ -795,12 +795,26 @@ typedef struct Obj8040A478_f98 {
     u8 p0[0x38];
     struct Obj8040A478_f98_f38 *f38;
 } Obj8040A478_f98;
+/* Obj8040A478_rec: a 0x28-byte slot record of AdvLogWin.fA4 */
+typedef struct Obj8040A478_rec {
+    union { void *f0; struct T_fn_802029FC_slot_f0 *f0_1; };
+    struct GnuTextBuf *f4;
+    struct GnuTextBuf *f8;
+    s32 fC;
+    union { struct GnuSpriteParts *f10; void *f10_1; };
+    union { struct GnuSpriteParts *f14; void *f14_1; };
+    f32 f18;
+    u8 p1C[0x4];
+    f32 f20;
+    s32 f24;
+} Obj8040A478_rec;
 /* AdvLogWin: vtable AdvLogWin_vtbl (auto/text_80202280.cpp); ctor/dtor AdvLogWin_ctor, AdvLogWin_dtor; alloc size 0x1184; base MrsUnit */
 #define Obj8040A478_MEMBERS \
     MrsUnit_MEMBERS \
     u8 p91[0x7]; \
     struct Obj8040A478_f98 *f98; \
-    u8 p9C[0x1C0]; \
+    u8 p9C[0x8]; \
+    Obj8040A478_rec fA4[11]; /* one per text slot; f4 / f8 point at f370[i] / fA50[i] (fn_802023F0) */ \
     GnuTextParts f25C; \
     GnuTextBuf f370[11]; /* __construct_array(fn_800E3FA8, GnuTextBuf_dtor, 0xA0, 11) */ \
     GnuTextBuf fA50[11]; \
@@ -831,7 +845,7 @@ typedef struct Obj8040A730_fB0 {
     u8 p91[0x3]; \
     f32 f94; \
     f32 f98; \
-    u8 p9C[0x4]; \
+    f32 f9C; \
     f32 fA0; \
     struct Obj8040A730_fA4 *fA4; \
     u8 pA8[0x8]; \
@@ -979,12 +993,14 @@ typedef struct Obj803F72C0_fBC {
     s32 *f21C; \
     void *f220;
 typedef struct Obj803F72C0 { Obj803F72C0_MEMBERS } Obj803F72C0;
+/* Obj803F7328_slot: an item slot of Obj803F7328.f98 (fn_800E597C fills them from the item table) */
+typedef struct Obj803F7328_slot { s32 idx; s32 val; s32 state; s32 pad; } Obj803F7328_slot;
 /* Obj803F7328: vtable lbl_803F7328 (auto/text_800E57D4.cpp); ctor/dtor fn_800E57D4, fn_800E5824; alloc size 0x5A8; base LdViewerBase */
 #define Obj803F7328_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
     s32 f94; \
-    u8 p98[0x500]; \
+    struct Obj803F7328_slot f98[0x50]; /* the item slots (handed to the child built by fn_800E3D24 / LdEbgViewer_ctor) */ \
     void *f598; \
     s32 f59C; \
     s32 f5A0; \
@@ -1027,7 +1043,8 @@ typedef struct LdMovieViewer { Obj803F7508_MEMBERS } LdMovieViewer;
     void *f98; \
     struct Obj803F7620_f9C *f9C; \
     s32 fA0; \
-    u8 pA4[0x1B4]; \
+    GnuTextParts fA4; /* built by GnuTextParts_ctor */ \
+    GnuTextBuf f1B8; /* built by GnuTextBuf_ctor(p, 1, 1); the text window */ \
     void *f258; \
     s32 f25C; \
     s32 f260; \

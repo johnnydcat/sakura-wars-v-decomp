@@ -1,5 +1,6 @@
 /* Functions from 0x800DCE94 to 0x800DF564, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803ED3F0.h"
 #include "cls/IzPadClient.h"
@@ -92,7 +93,6 @@ typedef struct Obj803EDA4C { Obj803EDA4C_MEMBERS } Obj803EDA4C;
 typedef struct SysMainMenu { Obj803EDAB0_MEMBERS } SysMainMenu;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED904_f54 Obj803ED904_f54;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800DD168_node T_fn_800DD168_node;
 typedef struct T_fn_800DD498_arg0 T_fn_800DD498_arg0;
 typedef struct T_fn_800DD498_arg0_f5C T_fn_800DD498_arg0_f5C;
@@ -101,12 +101,6 @@ typedef struct T_fn_800DD498_node T_fn_800DD498_node;
     u8 p0[0x4]; \
     u32 f4;
 struct Obj803ED904_f54 { Obj803ED904_f54_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; /* frame count */ \
-    u8 p4[0x40]; \
-    f32 f44; /* frame time */ \
-    u8 p48[0x18];
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800DD168_node_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \

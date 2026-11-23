@@ -1,5 +1,6 @@
 /* Functions from 0x8019D048 to 0x8019E8AC, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S8019E6A8.h"
@@ -56,7 +57,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF30 T_lbl_8056FF30;
 typedef struct S8019D298_f8C S8019D298_f8C;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct S800951E0_fBC S800951E0_fBC;
@@ -88,11 +88,6 @@ struct S8019D298_f8C { S8019D298_f8C_MEMBERS };
     u8 p0[0x140]; \
     void *f140;
 struct T_lbl_8056FFE8 { T_lbl_8056FFE8_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_80570010_MEMBERS \
     u8 p0[0x58]; \
     s32 f58;

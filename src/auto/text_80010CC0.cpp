@@ -1,5 +1,6 @@
 /* Functions from 0x80010CC0 to 0x80010EB8, a part of text_80010CC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803B34A0.h"
 #include "cls/SlgWorkRef.h"
 #include "cls/IzHeap.h"
@@ -17,12 +18,6 @@ typedef struct S80010EB8 { S80010EB8_MEMBERS } S80010EB8;
     s32 f4;
 typedef struct S80011194 { S80011194_MEMBERS } S80011194;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x3C]; \
-    f32 f40;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
 s32 GnkNew(s32);
 
@@ -92,7 +87,7 @@ void GnkSetFrameInterval(u32 arg0) {
 M2C_UNK *fn_80010D10(void) {
     extern T_lbl_8043B210 lbl_8043B210;
 
-    return *(M2C_UNK **) &lbl_8043B210;
+    return (M2C_UNK *)lbl_8043B210.f0;
 }
 
 s32 GnkMainHeapInit(s32 arg0) {

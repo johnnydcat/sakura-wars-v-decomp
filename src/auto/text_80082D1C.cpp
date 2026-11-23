@@ -33,6 +33,7 @@ typedef struct T80083914_arg2 { T80083914_arg2_MEMBERS } T80083914_arg2;
     u32 f58[2]; /* palette entries in use (64 bits) */
 typedef struct MrsClickLayerDebug { MrsClickLayerDebug_MEMBERS } MrsClickLayerDebug;
 #include "cls/HyBase.h"
+#include "cls/HyTexUnit.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct MrsClickLayer_f38 MrsClickLayer_f38;
 typedef struct MrsClickLayerDebug_f34 MrsClickLayerDebug_f34;
@@ -333,10 +334,10 @@ u32 color;
 if(arg0->f38) {
 fn_800AED0C(state,arg0->f34->f3D0,0xFFFE,1,1);
 HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_Identity();
-u0=arg0->f40/(f32)IzTexInfo_GetWidth((u8 *)arg0->f38->f3C+0x68);
-v0=arg0->f44/(f32)IzTexInfo_GetHeight((u8 *)arg0->f38->f3C+0x68);
-u1=arg0->f48/(f32)IzTexInfo_GetWidth((u8 *)arg0->f38->f3C+0x68);
-v1=arg0->f4C/(f32)IzTexInfo_GetHeight((u8 *)arg0->f38->f3C+0x68);
+u0=arg0->f40/(f32)IzTexInfo_GetWidth(arg0->f38->f3C_tex->f68_o);
+v0=arg0->f44/(f32)IzTexInfo_GetHeight(arg0->f38->f3C_tex->f68_o);
+u1=arg0->f48/(f32)IzTexInfo_GetWidth(arg0->f38->f3C_tex->f68_o);
+v1=arg0->f4C/(f32)IzTexInfo_GetHeight(arg0->f38->f3C_tex->f68_o);
 arg0->f50+=1.0f;
 while(arg0->f50>60.0f) arg0->f50-=60.0f;
 color=(s32)(2.0f*IzFAbs(arg0->f50-30.0f)+120.0f)<<24;

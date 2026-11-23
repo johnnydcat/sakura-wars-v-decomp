@@ -1,5 +1,6 @@
 /* Functions from 0x800CC838 to 0x800CD074, a part of text_800CA060.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803ECDB8.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -20,14 +21,7 @@ typedef struct S800CCE88_mgr { S800CCE88_mgr_MEMBERS } S800CCE88_mgr;
     u8 f4D;
 typedef struct S800CCE88_state { S800CCE88_state_MEMBERS } S800CCE88_state;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_800CC838_1 T_800CC838_1;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; /* frame step count */ \
-    u8 p4[0x40]; \
-    f32 f44; /* seconds per frame */ \
-    u8 p48[0x18];
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_800CC838_1_MEMBERS \
     u8 p0[0x50]; \
     u64 f50;

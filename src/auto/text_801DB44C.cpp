@@ -1,5 +1,6 @@
 /* Functions from 0x801DB44C to 0x801DEE7C, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 /* S801DB44C: first parameter of fn_801DB44C, fn_801DB6C4 */
 #define S801DB44C_MEMBERS \
@@ -166,7 +167,6 @@ typedef struct T801DE220_obj { T801DE220_obj_MEMBERS } T801DE220_obj;
     f32 f134;
 typedef struct S801DE220_p { S801DE220_p_MEMBERS } S801DE220_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T801DB44C_arg7_f38 T801DB44C_arg7_f38;
 typedef struct T_lbl_803C5368 T_lbl_803C5368;
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
@@ -174,11 +174,6 @@ typedef struct Obj803DFE00_f38 Obj803DFE00_f38;
 typedef struct T_fn_801DBB24_temp_r3 T_fn_801DBB24_temp_r3;
 typedef struct T_fn_801DBCE0_temp_r3_2 T_fn_801DBCE0_temp_r3_2;
 typedef struct T_fn_801DE220_ent T_fn_801DE220_ent;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T801DB44C_arg7_f38_MEMBERS \
     s32 h[17]; /* handles */
 struct T801DB44C_arg7_f38 { T801DB44C_arg7_f38_MEMBERS };

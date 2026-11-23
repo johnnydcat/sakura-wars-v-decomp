@@ -1,5 +1,6 @@
 /* Functions from 0x801D9CC8 to 0x801DB44C, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -91,18 +92,12 @@ typedef struct T801DA6D0_item { void *str; s32 id; } T801DA6D0_item;
 typedef struct Obj80408060 { Obj80408060_MEMBERS } Obj80408060;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T801DB0DC_q3_f38 T801DB0DC_q3_f38;
 typedef struct T_fn_801DA0B8_temp_r3_2 T_fn_801DA0B8_temp_r3_2;
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 struct Obj803DFE00_f40 { Obj803DFE00_f40_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T801DB0DC_q3_f38_MEMBERS \
     s32 f0; \
     s32 f4; \

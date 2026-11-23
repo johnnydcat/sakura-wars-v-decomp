@@ -1,5 +1,6 @@
 /* Functions from 0x80011BC4 to 0x800145BC: one original file - the C wrappers around the singleton gGnkMsManager (they were the end of text_80010CC0.c), then its methods (from text_8000B5C4.c, cut where an original source file begins; its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj803DF4E0.hpp"
 
@@ -75,7 +76,6 @@ typedef struct S80011194 { S80011194_MEMBERS } S80011194;
 typedef struct T_Obj803DFC78_6C_f0 T_Obj803DFC78_6C_f0;
 typedef struct Obj803DFC78_f4C Obj803DFC78_f4C;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_80012C94_sp8 T_fn_80012C94_sp8;
 typedef struct T_fn_80013C84_p T_fn_80013C84_p;
 typedef struct T_fn_800140E4_p T_fn_800140E4_p;
@@ -93,11 +93,6 @@ struct Obj803DFC78_f4C { Obj803DFC78_f4C_MEMBERS };
     u8 p0[0x28]; \
     s32 f28;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    s32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_80012C94_sp8_MEMBERS \
     u8 p0[0x18]; \
     s32 f18; \
@@ -1330,21 +1325,21 @@ void GnkMsManager_Phase2Pre(Obj803DFC78 *arg0) {
         arg0->f84 = 0;
         r = GnkGetBufferHeap();
         v = fn_80012C94((s32)arg0, r);
-        MlSfdWork_RegistHeap((s32)((u8 *)arg0->f6C + 0x50), r, v, v, 0, 0x7F);
+        MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, v, 0, 0x7F);
         r = HyTexSystem_GetHeap();
         v = fn_80012C94((s32)arg0, r);
         v = (u32)((0.8f) * (f32)v);
         w = v > 0x1E0000U ? 0x1E0000U : v;
-        MlSfdWork_RegistHeap((s32)((u8 *)arg0->f6C + 0x50), r, v, w, 0, 0x7E);
+        MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, w, 0, 0x7E);
         r = HyObjManager_GetHeap();
         v = fn_80012C94((s32)arg0, r);
         v = (u32)((0.8f) * (f32)v);
         w = v > 0x1E0000U ? 0x1E0000U : v;
-        MlSfdWork_RegistHeap((s32)((u8 *)arg0->f6C + 0x50), r, v, w, 0, 0x7C);
+        MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, w, 0, 0x7C);
         r = GnkGetMainHeap();
         v = fn_80012C94((s32)arg0, r);
         v = v >> 1;
-        MlSfdWork_RegistHeap((s32)((u8 *)arg0->f6C + 0x50), r, v, v, 0, 0x7B);
+        MlSfdWork_RegistHeap((s32)arg0->f6C->f50, r, v, v, 0, 0x7B);
         arg0->fB8 = 2;
     case 2:
         if (!MlSfdControl_Start((s32)arg0->f6C->f0, (s32)&arg0->f70, arg0->fC8)) break;

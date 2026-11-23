@@ -1,5 +1,6 @@
 /* Functions from 0x80174E00 to 0x80175DA4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S801752C8.h"
 #include "cls/S80175A60.h"
@@ -38,7 +39,6 @@ typedef struct SlgCollision {
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct Obj80403858_f110 Obj80403858_f110;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_80174ED8_arg1 T_fn_80174ED8_arg1;
@@ -74,10 +74,6 @@ struct Obj80403858_f110 { Obj80403858_f110_MEMBERS };
     struct Obj80403858_f110 f54; \
     S8019F284 f64;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     void *f88;
@@ -664,7 +660,7 @@ void SlgCollision_Phase2Pre(SlgCollision *arg0) {
 
     list = arg0->f114;
     if (list != NULL) {
-        tbl = (T_fn_8017593C_tbl *)(list + ((s32)gSlgFlag->f8) * 8);
+        tbl = (T_fn_8017593C_tbl *)(list + gSlgFlag->f8 * 8);
         for (i = 0; i < tbl->f4; i++) {
             entry = tbl->f0[i];
             obj = (T_fn_8017593C_obj *)SlgUnits_FindById(&gSlgWork->f64, entry->f90);

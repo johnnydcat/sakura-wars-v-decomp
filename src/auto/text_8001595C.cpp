@@ -1,5 +1,6 @@
 /* Functions from 0x8001595C to 0x80016094, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S80015350.h"
 #include "cls/IzPadClient.h"
@@ -546,7 +547,7 @@ void GnkAssistPermanence_RequestChange(void *arg0);
 
 s32 fn_800169EC(void *arg0);
 
-extern s32 lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 void fn_800173EC(void);
 

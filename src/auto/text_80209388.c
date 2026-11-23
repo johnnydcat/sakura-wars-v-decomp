@@ -2480,7 +2480,7 @@ void AdvScrInst_CameraGetPositionZ(S8020CB90 *arg0) {
     S_ReleaseObject09AF4_80209388 *obj;
     s32 count;
 
-    v.value.f = M2C_FIELD(MrsGetUnit(0x1009), f32 *, 0x9C);
+    v.value.f = ((AdvMessage *)MrsGetUnit(0x1009))->f9C;
     v.obj = NULL;
     v.type = 1;
     arg0->f2BC |= 0x80;

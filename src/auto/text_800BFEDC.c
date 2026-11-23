@@ -1,5 +1,6 @@
 /* Functions from 0x800BFEDC to 0x800C015C, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/GnuWipe.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800BFF78: first parameter of fn_800BFF78 */
@@ -8,11 +9,6 @@
     f32 f7C;
 typedef struct S800BFF78 { S800BFF78_MEMBERS } S800BFF78;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern void *lbl_803EC918[];
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
@@ -102,7 +98,7 @@ arg0->f78=255;
 arg0->f80=arg0->f7C;
 arg0->step=state+1;
 case 1:
-time=arg0->f80-arg0->speed*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
+time=arg0->f80-arg0->speed*((f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44);
 arg0->f80=time;
 if(time<0.0f) arg0->f80=0.0f;
 value=__cvt_fp2unsigned(255.0f*(arg0->f80/arg0->f7C));

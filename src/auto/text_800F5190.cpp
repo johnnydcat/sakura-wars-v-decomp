@@ -169,7 +169,7 @@ void *SlgUnitEntAx_ctor(Obj803F8B8C *arg0) {
     SlgUnit_ctor(arg0);
     arg0->f10 = SlgUnitEntAx_vtbl;
     arg0->f34 = (u8 *)&SlgUnitEntAx_vtbl[14];
-    IzMtx_Identity((u8 *) arg0 + 0x4CC);
+    IzMtx_Identity(arg0->f4CC);
     ((M2C_UNK (*)(void *))fn_801C1B48)(arg0);
     return arg0;
 }
@@ -194,7 +194,7 @@ void IzMtx_CopyRotY(void*,void*,s32);
 extern T_lbl_8056FFBC *gSlgWork;
 
 u8 matrix[48];
-SlgUnitStateStay *p; S801CBC9C *eff; void *parent; Obj803EC3F8 *tbl; Obj803EC3F8_entry *ent; void *pos;
+SlgUnitStateStay *p; S801CBC9C *eff; Obj80406E20 *parent; Obj803EC3F8 *tbl; Obj803EC3F8_entry *ent; void *pos;
 u32 idx;
 s32 val,angle;
 if(arg0->f4&0x40000000)return NULL;
@@ -205,22 +205,22 @@ if(angle<=0){
 if(SlgUnit_FindFirstAbk((s32)arg0,0x5208)==0){
 SlgUnit_DeleteAbk((s32)arg0,0x5209);
 if(arg0->f21C==0) val=0; else {
-idx=fn_801B2D10(arg0,0x43);tbl=(Obj803EC3F8 *)arg0->f21C;
+idx=fn_801B2D10(arg0,0x43);tbl=arg0->f21C;
 if(idx>=tbl->f18->f8)ent=0;
 else ent=&tbl->f1C[idx];
 if(ent){if(ent->f9<=2)val=0;else val=(s32)&ent->f4_p[2];}else val=0;
 }
 eff=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(arg0,val,0x5208,1);
-parent=(void *)arg0->f46C;if(parent){fn_801C8D28(parent);pos=(u8*)parent+0x150;}else{fn_801C8D28(arg0);pos=(u8*)arg0+0x150;}
+parent=arg0->f46C_p;if(parent){fn_801C8D28(parent);pos=parent->f150;}else{fn_801C8D28(arg0);pos=arg0->f150;}
 IzMtx_Copy(eff->f114,pos);eff->fE8|=2;
 }
 }else if(SlgUnit_FindFirstAbk((s32)arg0,0x5209)==0){
 SlgUnit_DeleteAbk((s32)arg0,0x5208);
 angle*=45;if(arg0->f94==0x138C)angle=-angle;
-parent=(void *)arg0->f46C;if(parent){fn_801C8D28(parent);pos=(u8*)parent+0x150;}else{fn_801C8D28(arg0);pos=(u8*)arg0+0x150;}
+parent=arg0->f46C_p;if(parent){fn_801C8D28(parent);pos=parent->f150;}else{fn_801C8D28(arg0);pos=arg0->f150;}
 IzMtx_CopyRotY(matrix,pos,(angle<<16)/360);
 if(arg0->f21C==0) val=0; else {
-idx=fn_801B2D10(arg0,0x43);tbl=(Obj803EC3F8 *)arg0->f21C;
+idx=fn_801B2D10(arg0,0x43);tbl=arg0->f21C;
 if(idx>=tbl->f18->f8)ent=0;
 else ent=&tbl->f1C[idx];
 if(ent){if(ent->f9==0)val=0;else val=ent->f4;}else val=0;
@@ -244,10 +244,10 @@ p->f34=&SlgUnitEntAxStateStay_vtbl[14];
 SlgUnit_CheckMdlNumber(p->f4C,2,0,-1);
 p->f48|=2;}return p;
 case9:
-IzMtx_Identity((u8*)arg0+0x4CC);
+IzMtx_Identity(arg0->f4CC);
 p=arg0->f184;
 if(p){
-IzMtx_Copy((u8*)arg0+0x4CC,p);IzMtx_Identity(p);
+IzMtx_Copy(arg0->f4CC,p);IzMtx_Identity(p);
 IzMtx_CopyRotY(p,p,fn_800F4E98(arg0));
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 }
@@ -329,7 +329,7 @@ void SlgUnitEntAx_BroadcastMessage(Obj803F8B8C *arg0, s32 arg1) {
     s32 i;
 
     if (arg1 == 0x10) {
-        tbl = (Vec4 *) (arg0->f238 + 0x98);
+        tbl = (Vec4 *) arg0->f238_p->f98;
         type = fn_800F4C0C(arg0);
         if (type == 0) {
             idx = 0;
@@ -339,17 +339,17 @@ void SlgUnitEntAx_BroadcastMessage(Obj803F8B8C *arg0, s32 arg1) {
             idx = (type == 2) ? 10 : 0;
         }
         for (i = 0; i < 5; i++) {
-            dst = (Vec4 *) ((u8 *) arg0->f8C + 0x4EC) + i;
+            dst = (Vec4 *) arg0->f8C->f4EC[i];
             dst->x = tbl[idx + i].x;
             dst->y = tbl[idx + i].y;
             dst->z = tbl[idx + i].z;
             dst->w = tbl[idx + i].w;
         }
-        obj = (Obj80406E20 *)arg0->f46C;
+        obj = arg0->f46C_p;
         arg0->fC0 = arg0->f8C->f4F0 + obj->fC0;
         fn_801C8D28(obj);
         fn_801C8D28(arg0);
-        IzMtx_Copy((u8 *) arg0 + 0x150, &obj->f150);
+        IzMtx_Copy(arg0->f150, &obj->f150);
         fn_8019A3D0(&arg0->f34, arg1);
     } else {
         ((M2C_UNK (*)(void *, s32)) fn_801BC388)(arg0, arg1);

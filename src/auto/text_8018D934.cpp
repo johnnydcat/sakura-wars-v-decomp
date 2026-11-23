@@ -1,5 +1,6 @@
 /* Functions from 0x8018D934 to 0x8018F848, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803FD698.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/Obj80406808.h"
@@ -93,7 +94,6 @@ typedef struct S8018EA3C_p { S8018EA3C_p_MEMBERS } S8018EA3C_p;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
@@ -126,13 +126,6 @@ typedef struct T_lbl_8056FFBC {
     u32 fBB0;
     void *fBB4;
 } T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x38]; \
-    s32 f3C; \
-    u8 p40[0x244]; \
-    s32 f284;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x80]; \
     u64 f80;
@@ -969,7 +962,7 @@ void fn_8018EE94(SlgUnitStateAtkSpecial *arg0) {
 
     arg0->f64 = 0.0f;
     self->v23();
-    if (*(s32 *)fn_801C116C(arg0->f4C) != 2 || arg0->f4C->f94 == 0x7D0 || *(s32 *)gSlgFlag == 9) {
+    if (*(s32 *)fn_801C116C(arg0->f4C) != 2 || arg0->f4C->f94 == 0x7D0 || gSlgFlag->f0 == 9) {
         fn_80186400(gSlgMain != NULL ? gSlgMain->f80 : NULL, 1.0f, 0.0f);
     }
     fn_801C3994(gSlgMain != NULL ? gSlgMain->f88 : NULL, 1.0f, 0.0f);

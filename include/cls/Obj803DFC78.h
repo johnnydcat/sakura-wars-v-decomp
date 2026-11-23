@@ -10,7 +10,9 @@
 typedef struct T_Obj803DFC78_44 { T_Obj803DFC78_44_MEMBERS } T_Obj803DFC78_44;
 /* T_Obj803DFC78_6C: what Obj803DFC78.f6C points to (struct conversion, step 5) */
 #define T_Obj803DFC78_6C_MEMBERS \
-    void *f0;
+    void *f0; \
+    u8 p4[0x4C]; \
+    u8 f50[0x8]; /* an embedded work allocator (MlSfdWork_RegistHeap MlSfdWork_RegistHeap's first parameter; its size is not known) */
 typedef struct T_Obj803DFC78_6C { T_Obj803DFC78_6C_MEMBERS } T_Obj803DFC78_6C;
 /* Obj803DFC78_Stream: an ADX stream slot of Obj803DFC78 (0x118 bytes) */
 typedef struct Obj803DFC78_Stream {

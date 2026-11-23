@@ -1,5 +1,6 @@
 /* Functions from 0x800BE6E0 to 0x800BF080, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/GnuWipe.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -7,16 +8,11 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct GnuWipeTexture_f690 GnuWipeTexture_f690;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct HyTexture HyTexture;
 #define GnuWipeTexture_f690_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct GnuWipeTexture_f690 { GnuWipeTexture_f690_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
 extern "C" {
 extern const u8 lbl_803B9748[];
@@ -219,7 +215,7 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
         dst = arg0->f684;
         src = arg0->f680;
         for (j = 0, off = 0; j < src->f3C; off += 4, j++) {
-            HyTexUnit_SetPalette(M2C_FIELD(src->f44, s32 *, off), dst);
+            HyTexUnit_SetPalette(M2C_FIELD(src->f44_p, s32 *, off), dst);
         }
         t = (Obj803DFE00V *)arg0->f688;
         if (t != NULL) {
@@ -250,7 +246,7 @@ void GnuWipeTexture_Update(GnuWipeTexture *arg0) {
         arg0->step++;
         /* fallthrough */
     case 1:
-        arg0->f674 = arg0->speed * ((f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44) + arg0->f674;
+        arg0->f674 = arg0->speed * ((f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44) + arg0->f674;
         if (arg0->f674 >= arg0->f678) {
             arg0->f674 = arg0->f678;
         }

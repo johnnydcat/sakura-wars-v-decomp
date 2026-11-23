@@ -1,5 +1,6 @@
 /* Functions from 0x801AE04C to 0x801AF724, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgCursorInvol.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/SlgUnitCursorBase.h"
@@ -19,7 +20,6 @@ typedef struct S_IsAtIndex_801AE04C { S_IsAtIndex_801AE04C_MEMBERS } S_IsAtIndex
 typedef struct Obj80406940 { Obj80406768_MEMBERS } Obj80406940;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct S801A67E0_f468 S801A67E0_f468;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
@@ -51,10 +51,6 @@ typedef struct T_lbl_8056FFBC {
     u8 p2FB8[0xF4];
     f32 f30AC[4]; /* a rotation (HyVecToAnglesV turns it into three angles) */
 } T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define S801A67E0_f468_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;

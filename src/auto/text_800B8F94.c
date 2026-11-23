@@ -1,5 +1,6 @@
 /* Functions from 0x800B8F94 to 0x800BC65C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/GnuTextBuf.h"
@@ -117,7 +118,6 @@ typedef struct HyFont { Obj80438AF8_MEMBERS } HyFont;
     void *f1610;
 typedef struct S800B94D8_2 { S800B94D8_2_MEMBERS } S800B94D8_2;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct S800BC1CC_f110 S800BC1CC_f110;
 typedef struct T_fn_800B8F94_base T_fn_800B8F94_base;
 typedef struct GnuTextParts GnuTextParts;
@@ -127,10 +127,6 @@ typedef struct T_fn_800BBE84_var_r4 T_fn_800BBE84_var_r4;
 typedef struct T_fn_800BBF10_q T_fn_800BBF10_q;
 typedef struct T_fn_800BA140_arg2 T_fn_800BA140_arg2;
 typedef struct T_fn_800BB44C_glyph T_fn_800BB44C_glyph;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define S800BC1CC_f110_MEMBERS \
     u8 p0[0x60]; \
     struct S800BC1CC_f110 *f60; \
@@ -1613,7 +1609,7 @@ M2C_UNK fn_800BBCE0(GnuTextBuf *arg0) {
     f32 temp_f1;
 
     if (arg0->f4 & 0x1800) {
-        temp_f1 = (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+        temp_f1 = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f94 = arg0->f94 + temp_f1;
     }
 }

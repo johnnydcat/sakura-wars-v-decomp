@@ -1,5 +1,6 @@
 /* Functions from 0x801C61A4 to 0x801C8D28, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803FBA68.h"
 #include "cls/Obj803FEBD8.h"
 #include "cls/Obj80406E20.h"
@@ -92,12 +93,9 @@ typedef struct S801C6278_f50 S801C6278_f50;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj80406E20_f23C Obj80406E20_f23C;
 typedef struct T_lbl_8044AF00 T_lbl_8044AF00;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct S801C6278_f4C S801C6278_f4C;
-typedef struct Obj803FEBD8_f5C Obj803FEBD8_f5C;
 typedef struct Obj803FEBD8_f4C Obj803FEBD8_f4C;
 typedef struct S801C6278_f4C_f23C S801C6278_f4C_f23C;
-typedef struct Obj803FEBD8_f5C_f20 Obj803FEBD8_f5C_f20;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f50_f140 T_lbl_8056FFBC_f50_f140;
@@ -159,14 +157,6 @@ struct Obj80406E20_f23C { Obj80406E20_f23C_MEMBERS };
     s32 f630; \
     s32 f634;
 struct T_lbl_8044AF00 { T_lbl_8044AF00_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    u8 pC[0x8]; \
-    u32 f14; \
-    u8 p18[0x18]; \
-    s32 f30;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define S801C6278_f4C_MEMBERS \
     u8 p0[0x60]; \
     u32 f60; \
@@ -181,10 +171,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p458[0x14]; \
     void *f46C;
 struct S801C6278_f4C { S801C6278_f4C_MEMBERS };
-#define Obj803FEBD8_f5C_MEMBERS \
-    u8 p0[0x20]; \
-    struct Obj803FEBD8_f5C_f20 *f20;
-struct Obj803FEBD8_f5C { Obj803FEBD8_f5C_MEMBERS };
 #define Obj803FEBD8_f4C_MEMBERS \
     u8 p0[0x7A]; \
     s16 f7A; \
@@ -203,15 +189,6 @@ struct Obj803FEBD8_f4C { Obj803FEBD8_f4C_MEMBERS };
     u8 p20[0x8]; \
     s32 f28;
 struct S801C6278_f4C_f23C { S801C6278_f4C_f23C_MEMBERS };
-#define Obj803FEBD8_f5C_f20_MEMBERS \
-    f32 f0; \
-    u8 p4[0x8]; \
-    f32 fC; \
-    f32 f10; \
-    s32 f14; \
-    s32 f18; \
-    s32 f1C;
-struct Obj803FEBD8_f5C_f20 { Obj803FEBD8_f5C_f20_MEMBERS };
 #define T_lbl_8056FFBC_f68_MEMBERS \
     u8 p0[0xBC]; \
     u8 fBC[0x2E8]; \
@@ -1219,9 +1196,9 @@ Obj803FEBD8_f4C *actor;
 f32 ratio,range,distance,term;
 if(!arg2) return 0;
 if(arg1->f48==3) return 0;
-if(((Obj803FEBD8_f5C *)arg0->f5C)->f20->f1C==arg1->f94) total=5000;
+if(arg0->f5C_p->f20->f1C==arg1->f94) total=5000;
 if(arg2==2) total+=1000;
-weights=((Obj803FEBD8_f5C *)arg0->f5C)->f20;
+weights=arg0->f5C_p->f20;
 ratio=IzItoF(arg1->f6E*100/arg1->f6C);
 total+=IzFtoI(weights->f0*ratio);
 total+=IzFtoI(weights->f0*(lbl_80573888-ratio));

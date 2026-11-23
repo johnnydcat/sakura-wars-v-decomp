@@ -1,5 +1,6 @@
 /* Functions from 0x801732D0 to 0x801746AC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgCameraSys.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80174094_801732D0: first parameter of fn_80174094 */
@@ -19,7 +20,6 @@ typedef struct T_lbl_8056FF30 T_lbl_8056FF30;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -60,10 +60,6 @@ struct T_lbl_8056FFE8 { T_lbl_8056FFE8_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C; \

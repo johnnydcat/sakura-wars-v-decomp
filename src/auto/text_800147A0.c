@@ -1,5 +1,6 @@
 /* Functions from 0x800147A0 to 0x80015480, a part of text_800147A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S80015350.h"
 #include "cls/IzPadClient.h"
@@ -205,7 +206,7 @@ void fn_800148F4(Obj803DFCB0 *arg0,void *arg1);
 void fn_800148F4(Obj803DFCB0 *arg0,void *arg1) {
 extern ListNode214 *lbl_8056FD08;
 extern const u8 lbl_803B70A0[];
-extern s32 lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 void *IzMemSet(void *,s32,u32);
 ListNode214 *p; ListNode214 *next;
 arg0->f1BC=0;
@@ -234,7 +235,7 @@ p->f214=arg0;
 }
 arg0->f38=0;
 arg0->f1B0=(void *)lbl_803B70A0;
-arg0->f2C=(f32)(u32)lbl_8043B210[0];
+arg0->f2C=(f32)lbl_8043B210.f0;
 arg0->f70[1].center=0;
 arg0->f70[1].deadZone=48;
 arg0->f70[1].hysteresis=2;
@@ -608,7 +609,7 @@ void GnkAssistPermanence_RequestChange(void *arg0);
 
 s32 fn_800169EC(void *arg0);
 
-extern s32 lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 void fn_800173EC(void);
 

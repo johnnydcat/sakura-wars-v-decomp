@@ -1,5 +1,6 @@
 /* Functions from 0x801D1C10 to 0x801D2668, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj80407660.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -62,17 +63,11 @@ typedef struct Obj8040766C { Obj8040766C_MEMBERS } Obj8040766C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80407608_f98 Obj80407608_f98;
 typedef struct AdvPhoto AdvPhoto;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct AdvPhoto AdvPhoto;
 #define Obj80407608_f98_MEMBERS \
     u8 p0[0xF0]; \
     s32 fF0;
 struct Obj80407608_f98 { Obj80407608_f98_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern void *lbl_80407520[];
 extern void *AdvPhoto_vtbl[];
 extern void *lbl_80407648[];

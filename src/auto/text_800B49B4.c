@@ -1,5 +1,6 @@
 /* Functions from 0x800B49B4 to 0x800B6370, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 typedef struct Str803B9430 { char s0[0x18]; char s18[0x20]; char s38[0x1A]; char s52[0x1C]; char s6E[0x7]; char s75[0xB]; } Str803B9430; /* lbl_803B9430: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
@@ -128,7 +129,6 @@ M2C_UNK IzHeap_Free(s32, s32, s32);
 typedef union ScriptValue { u64 value; u32 words[2]; struct { u32 tag; f32 f; } num; } ScriptValue;
 
 /* T_lbl_8043B210: the frame timer (same layout as auto/text_80205688.cpp's T_lbl_8043B210): f0 frame count, f44 seconds per frame */
-typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; } T_lbl_8043B210;
 extern T_lbl_8043B210 lbl_8043B210;
 
 M2C_UNK GnkDelete(void *);

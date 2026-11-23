@@ -1,5 +1,6 @@
 /* Functions from 0x8013A974 to 0x8013B4D8, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "local/offsetof.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/Obj80406808.h"
@@ -20,17 +21,11 @@ typedef struct SlgUnitThundercloudThinker {
 } SlgUnitThundercloudThinker;
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_e T_lbl_8056FFBC_e;
 typedef struct T_fn_8013AC4C_table T_fn_8013AC4C_table;
 typedef struct T_fn_8013AC4C_table_f18 T_fn_8013AC4C_table_f18;
 typedef struct T_fn_8013AC4C_elem T_fn_8013AC4C_elem;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x240]; \
-    s32 f240; \
-    s32 f244;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \

@@ -1,5 +1,6 @@
 /* Functions from 0x800F7F44 to 0x800F92E0, a part of text_800F6F60.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/S801B27DC.h"
 #include "cls/Obj803EC3F8.h"
@@ -90,14 +91,9 @@ typedef struct SlgUnitEntHead {
     s32 f4CC;
 } SlgUnitEntHead;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_fn_800F87CC_entry T_fn_800F87CC_entry;
 typedef struct T_800F7F44_10 T_800F7F44_10;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x240]; \
-    s32 f240;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x10];
     s32 f10;

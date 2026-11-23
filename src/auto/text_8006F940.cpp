@@ -90,12 +90,6 @@ typedef struct S80070A14 { S80070A14_MEMBERS } S80070A14;
     u8 p0[0x10C]; \
     u32 f10C;
 typedef struct S80070A60 { S80070A60_MEMBERS } S80070A60;
-/* Obj803E7E50: vtable lbl_803E7E50 (auto/text_8006F940.c); base GnuParts (GnuParts_ctor); embedded at 0x1C of
-   Obj803E7E40 */
-#define Obj803E7E50_MEMBERS \
-    GnuParts_MEMBERS \
-    void *f110;
-typedef struct Obj803E7E50 { Obj803E7E50_MEMBERS } Obj803E7E50;
 /* pointee structs (pointer analysis, s58) */
 typedef struct MrsFaceResource_fB0 MrsFaceResource_fB0;
 typedef struct Obj803E7E50_f110 Obj803E7E50_f110;
@@ -759,7 +753,7 @@ void *fn_800708C8(Obj803E7E40 *arg0) {
 
     MrsResObject_ctor(arg0);
     arg0->f10 = lbl_803E7E40;
-    p = (Obj803E7E50 *)((u8 *)arg0 + 0x1C);
+    p = &arg0->f1C;
     GnuParts_ctor(p);
     p->f10 = lbl_803E7E50;
     p->f110 = 0;
@@ -782,17 +776,13 @@ void *fn_80070950(void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct T_fn_800709A8_arg0 {
-    u8 p0[0x1C];
-    char f1C;
-} T_fn_800709A8_arg0;
-void *fn_800709A8(T_fn_800709A8_arg0 *arg0, s32 arg1) {
+void *fn_800709A8(Obj803E7E40 *arg0, s32 arg1) {
     M2C_UNK GnuParts_dtor(void *, s32);
     M2C_UNK MrsResObject_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != 0) {
-        if ((char *) arg0 + 0x1C != 0) {
+        if (&arg0->f1C != 0) {
             GnuParts_dtor(&arg0->f1C, 0);
         }
         MrsResObject_dtor(arg0, 0);

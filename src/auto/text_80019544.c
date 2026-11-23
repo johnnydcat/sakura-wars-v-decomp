@@ -1,5 +1,6 @@
 /* Functions from 0x80019544 to 0x8001A024, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/S802B8B90.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800195F0: first parameter of WdcError_Load, WdcError_Check, WdcError_Draw; merged: S80019544 */
@@ -23,14 +24,9 @@
     s32 f38;
 typedef struct S800195F0 { S800195F0_MEMBERS } S800195F0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_80019C60_temp_r3 T_fn_80019C60_temp_r3;
 typedef struct T_fn_80019C60_temp_r3_f4 T_fn_80019C60_temp_r3_f4;
 typedef struct T_fn_80019C60_temp_r3_f0 T_fn_80019C60_temp_r3_f0;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_80019C60_temp_r3_MEMBERS \
     struct T_fn_80019C60_temp_r3_f0 *f0; \
     struct T_fn_80019C60_temp_r3_f4 *f4;
@@ -202,7 +198,7 @@ GnkMsPauseVoice(0,1); GnkMsPauseVoice(1,1); GnkMsPauseAllSounds(1);
 if(fn_800BDBBC()) { arg0->f38=1; fn_800BDBA0(1); }
 arg0->f10=1; arg0->f14=15.0f;
 case 1:
-time=arg0->f14-(f32)(u32)((s32 *)&lbl_8043B210)[0]*lbl_8043B210.f44;
+time=arg0->f14-(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44;
 arg0->f14=time;
 if(time<0.0f) { arg0->f10=2; arg0->fD=255; }
 else arg0->fD=(s32)(255.9f*(1.0f-time/15.0f));
@@ -211,7 +207,7 @@ case 2:
 if(state!=0 && state!=1) break;
 arg0->f10=3; arg0->f14=15.0f;
 case 3:
-time=arg0->f14-(f32)(u32)((s32 *)&lbl_8043B210)[0]*lbl_8043B210.f44;
+time=arg0->f14-(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44;
 arg0->f14=time;
 if(time<0.0f) {
 arg0->f4=0; arg0->f10=0; arg0->f14=0.0f; arg0->fD=0;

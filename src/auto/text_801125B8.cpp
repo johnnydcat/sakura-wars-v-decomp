@@ -1,5 +1,6 @@
 /* Functions from 0x801125B8 to 0x801143CC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/S8019F284.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/SlgUnitStateBase.h"
@@ -94,7 +95,6 @@ typedef struct SlgUnitTenkafubu { Obj803FC550_MEMBERS } SlgUnitTenkafubu;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_80112F6C_p T_fn_80112F6C_p;
 typedef struct T_fn_80113214_obj T_fn_80113214_obj;
@@ -122,11 +122,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p84[0x4]; \
     void *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; /* the start of the word table (cls/GameGlobals.h) */ \
-    u8 p4[0x4]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_fBB4_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;

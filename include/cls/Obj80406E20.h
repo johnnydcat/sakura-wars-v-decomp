@@ -38,8 +38,15 @@ typedef struct Obj80406E20_f398 {
     u8 p4[0x8];
 } Obj80406E20_f398;
 /* Obj80406E20_f3D4: the per-unit data block at Obj80406E20.f3D4 */
+typedef struct Obj80406E20_f3D4_rot { f32 f0; f32 f4; f32 f8; f32 fC; } Obj80406E20_f3D4_rot; /* copied to the actor's fBC..fC8 */
+typedef struct Obj80406E20_f3D4_pos { s32 f0; s32 f4; s32 f8; s32 fC; } Obj80406E20_f3D4_pos; /* copied to the actor's fEC..fF8 */
 typedef struct Obj80406E20_f3D4 {
-    u8 p0[0x60];
+    u8 p0[0x10];
+    Obj80406E20_f3D4_rot f10; /* the two source records of Actor_SetRotFrom / Actor_SetPosFrom (auto/text_80188938.cpp) */
+    Obj80406E20_f3D4_rot f20;
+    u8 p30[0x10];
+    Obj80406E20_f3D4_pos f40;
+    Obj80406E20_f3D4_pos f50;
     s32 f60;
     s32 f64;
     s32 f68;
@@ -253,7 +260,7 @@ typedef struct Obj80406E20_f3D4 {
     struct Obj80406E20_f3F0 *f3F4; \
     s32 f3F8; \
     s32 f3FC; \
-    void *f400; \
+    union { void *f400; struct Obj803DFE00 *f400_o; /* an owned object (Obj80406E20V; f4 = its flags) */ }; \
     f32 f404[3][4]; \
     f32 f434; \
     f32 f438; \
@@ -496,7 +503,14 @@ typedef struct SlgUnitTn2God { Obj803FBFC4_MEMBERS } SlgUnitTn2God;
 typedef struct SlgUnitUkikumo { Obj803FC734_MEMBERS } SlgUnitUkikumo;
 /* SlgUnitUkikumo4017: vtable SlgUnitUkikumo4017_vtbl (auto/text_80115F28.c); ctor/dtor SlgUnitUkikumo4017_ctor; alloc size 0x4E4; base Obj80406E20 */
 #define Obj803FCA68_MEMBERS \
-    Obj80406E20_MEMBERS
+    Obj80406E20_HEAD_MEMBERS \
+    /* Obj80406E20_TAIL_MEMBERS (cls) up to the alloc size, with f4E0 as this class uses it */ \
+    s32 f4CC; \
+    s32 f4D0; \
+    f32 f4D4; \
+    f32 f4D8; \
+    f32 f4DC; \
+    f32 f4E0;
 typedef struct SlgUnitUkikumo4017 { Obj803FCA68_MEMBERS } SlgUnitUkikumo4017;
 /* SlgUnitUkikumo4014: vtable SlgUnitUkikumo4014_vtbl (auto/text_80116D8C.cpp); ctor/dtor SlgUnitUkikumo4014_ctor; alloc size 0x4E4; base Obj80406E20 */
 #define Obj803FCC94_MEMBERS \

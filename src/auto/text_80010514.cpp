@@ -1,5 +1,6 @@
 /* Functions from 0x80010514 to 0x80010CC0, a part of text_8000FAB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S80010514.h"
 #include "cls/Obj803B34A0.h"
@@ -528,7 +529,7 @@ extern char lbl_803B72F0[];
 
 s32 GnkGetSystemParam(void);
 
-extern s32 lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 extern u8 GnkSystemMonitor_vtbl[];
 extern void *gGnkSystemMonitor;

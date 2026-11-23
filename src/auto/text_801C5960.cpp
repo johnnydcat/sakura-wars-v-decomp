@@ -1,5 +1,6 @@
 /* Functions from 0x801C5960 to 0x801C61A4, a part of text_801C1D1C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgUnitSys.h"
 #include "cls/S8019F284.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -10,24 +11,12 @@ extern "C" {
 #include "cls/SlgUnitStateBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct Obj80406E20 Obj80406E20;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0[1]; \
-    u8 p4[0xC]; \
-    s32 f10; \
-    s32 f14; \
-    u8 p18[0x24]; \
-    s32 f3C; \
-    u8 p40[0x244]; \
-    s32 f284; \
-    s32 f288;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x50];
     struct T_lbl_8056FFBC_f50 *f50;
@@ -72,7 +61,7 @@ void SlgUnitSys_SetActive(void *, s32, s32);
 static inline void ResetSlot_801C4808(s32 slot) {
  extern s32 lbl_8056FF6C;
  extern T_lbl_8056FF68 *gSlgFlag;
- if (!lbl_8056FF6C) gSlgFlag->f0[slot]=0;
+ if (!lbl_8056FF6C) gSlgFlag->w[slot]=0;
 }
 
 s32 SlgUnits_FindById(void *, s32);
@@ -422,7 +411,7 @@ gSlgWork->f2FC0=0;
 gSlgWork->f2FC4=0;
 if(gSlgUnitSys) gSlgUnitSys->f58|=2;
 id=arg0->f48_r->f4->f94;
-if(!fn_801CC084(id) && !lbl_8056FF6C) ((s32 *)gSlgFlag)[id*16+2]=0;
+if(!fn_801CC084(id) && !lbl_8056FF6C) gSlgFlag->w[id*16+2]=0;
 if(gSlgFlag->f284) {
 p=SlgUnits_FindByCharId((u8 *)&gSlgWork->f64,gSlgFlag->f284,0);
 if(!p || !fn_801BD37C(p)) {

@@ -476,7 +476,7 @@ saved=gfx->f120->f42;
 ((M2C_UNK (*)(s32))HyEnv_CommitAttr)((s32)gfx);
 gfx->f120->f42 = 6000;
 HyEnv_PushMatrix(gHyCurrentEnv);
-{Obj80406808 *actor=(Obj80406808 *)arg0->f4C;HyEnv_SetMatrix(gHyCurrentEnv,actor->f368);}
+{Obj80406E20 *actor=arg0->f4C;HyEnv_SetMatrix(gHyCurrentEnv,actor->f368);}
 check=Actor_IsZero(arg0->f4C);
 if(check) {
 mat=HyEnv_GetMatrix(gHyCurrentEnv);

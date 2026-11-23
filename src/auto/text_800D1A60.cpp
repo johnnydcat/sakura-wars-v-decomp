@@ -1,5 +1,6 @@
 /* Functions from 0x800D1A60 to 0x800D4234, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803ED438.h"
 #include "cls/IzPadClient.h"
 #include "cls/S80362BB0.h"
@@ -23,7 +24,6 @@ typedef struct Obj803ED0F0 Obj803ED0F0;
 typedef struct SysSaveLoad { Obj803ED120_MEMBERS } SysSaveLoad;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED060_f64 Obj803ED060_f64;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800D2064_base T_fn_800D2064_base;
 typedef struct T_fn_800D2ECC_entry T_fn_800D2ECC_entry;
 typedef struct T_fn_800D3114_ent T_fn_800D3114_ent;
@@ -34,11 +34,6 @@ typedef struct T_fn_800D3968_slot T_fn_800D3968_slot;
     u8 p8[0x5C]; \
     s32 f64;
 struct Obj803ED060_f64 { Obj803ED060_f64_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    s32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800D2064_base_MEMBERS \
     u8 p0[0x530F4]; \
     u8 f530F4;

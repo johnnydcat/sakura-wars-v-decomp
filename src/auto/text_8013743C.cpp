@@ -1,5 +1,6 @@
 /* Functions from 0x8013743C to 0x80137D1C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803FFCDC.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj803EC3F8.h"
@@ -29,7 +30,6 @@ typedef struct SlgUnitChar10007StateDestroy { Obj803FFC88_MEMBERS } SlgUnitChar1
 typedef struct Obj80406808_f240 Obj80406808_f240;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FFC88_f4C Obj803FFC88_f4C;
 typedef struct T_lbl_8056FF88_f80 T_lbl_8056FF88_f80;
 typedef struct T_fn_801379A4_q T_fn_801379A4_q;
@@ -52,11 +52,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 f64[0x1C0]; /* embedded object */ \
     s32 f224;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define Obj803FFC88_f4C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \

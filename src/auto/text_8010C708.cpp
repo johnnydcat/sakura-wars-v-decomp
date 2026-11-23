@@ -1,5 +1,6 @@
 /* Functions from 0x8010C708 to 0x8010EDAC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803FBA68.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/Obj80406E20.h"
@@ -74,7 +75,6 @@ typedef struct SlgUnitTn2StateAtkSpecial { Obj803FBB1C_MEMBERS } SlgUnitTn2State
 #include "cls/S8019C7D0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FBBA0_f4C Obj803FBBA0_f4C;
 typedef struct T_lbl_803C4918 T_lbl_803C4918;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
@@ -125,13 +125,6 @@ typedef struct T_fn_8010E650_entry_f0 T_fn_8010E650_entry_f0;
     u8 pBB8[0x188]; \
     struct T_lbl_8056FFBC_fD40 *fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    u8 pC[0x234]; \
-    s32 f240; \
-    s32 f244;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define Obj803FBBA0_f4C_MEMBERS \
     u8 p0[0xE8]; \
     u32 fE8; \
@@ -1719,7 +1712,7 @@ s32 SlgUnitTn2Thinker_CreateThink(Obj803FBA68 *arg0, s32 arg1) {
         if (p != 0) {
             q = arg0;
             if (arg0 != NULL) {
-                q = (u8 *) arg0 + 0x34;
+                q = &arg0->f34;
             }
             p = (SlgThinkTn2Zugatakai *)(SlgThinkTn2Zugazen_ctor((s32)p, q, arg0->f4C));
         }
@@ -1729,7 +1722,7 @@ s32 SlgUnitTn2Thinker_CreateThink(Obj803FBA68 *arg0, s32 arg1) {
         if (p != 0) {
             q = arg0;
             if (arg0 != NULL) {
-                q = (u8 *) arg0 + 0x34;
+                q = &arg0->f34;
             }
             p = (SlgThinkTn2Zugatakai *)(SlgThinkTn2Zugatakai_ctor(p, q, arg0->f4C));
         }

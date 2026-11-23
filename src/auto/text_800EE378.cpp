@@ -1,17 +1,13 @@
 /* Functions from 0x800EE378 to 0x800EF33C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/GnuTextBuf.h"
 typedef struct StrPool_803BC1A8 { char s0[6]; char s6[18]; char s18[20]; char s2C[12]; } StrPool_803BC1A8;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800EE678_obj T_fn_800EE678_obj;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800EE678_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -533,7 +529,7 @@ void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
         break;
     case 16:
         old = arg0->f6D8;
-        dt = (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+        dt = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f6D8 = old + dt;
         {
         s32 j;

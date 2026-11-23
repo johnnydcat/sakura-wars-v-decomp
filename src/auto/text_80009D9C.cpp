@@ -1,5 +1,6 @@
 /* Functions from 0x80009D9C to 0x8000B448, a part of text_800067A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/Obj803E50C8.h"
@@ -636,7 +637,6 @@ static inline u32 LoaderBusy_8000A8E4(void *loader) {
 struct LoaderVt_8000A8E4 { u8 pad[0xC]; virtual void Delete(s32); };
 #pragma push
 /* the global lbl_8043B210 (0x60 bytes): f0 a count, f44 a scale */
-typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; u8 p48[0x18]; } T_lbl_8043B210;
 void SysDiamantePlayer_Phase2Pre(Obj803DCDA0 *arg0) {
     void *GnkNew(s32);
     void *IzFile_ctor(void *, s32, s32, s32);

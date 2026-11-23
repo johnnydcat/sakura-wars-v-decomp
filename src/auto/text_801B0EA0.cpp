@@ -1,5 +1,6 @@
 /* Functions from 0x801B0EA0 to 0x801B2EB4, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/S800F4BA8.h"
 #include "cls/S801B0EA0.h"
@@ -111,7 +112,6 @@ typedef struct S801B1B48_collision { S801B1B48_collision_MEMBERS } S801B1B48_col
 #include "cls/S80061720.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f54 T_lbl_8056FFBC_f54;
 typedef struct T_Actor_MotionRes_entry T_Actor_MotionRes_entry;
 typedef struct T_fn_801B1148_seg T_fn_801B1148_seg;
@@ -136,17 +136,6 @@ typedef struct T_fn_801B2E58_p T_fn_801B2E58_p;
     struct S80175A60 *f60; \
     S8019F284 f64;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    union { \
-        u32 fw[0xB1]; /* the object as words (fn_801B0EA0 indexes it by f8 + 0xB0) */ \
-        struct { \
-            u8 p0[0x8]; \
-            s32 f8; \
-            u8 pC[0x27C]; \
-            s32 f288; \
-        }; \
-    };
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_f54_MEMBERS \
     u8 p0[0x44]; \
     u32 f44; \
@@ -426,7 +415,7 @@ void fn_801B0EA0(u8 *arg0) {
                 p = ((u8 *)gSlgWork->f50);
                 if (p != NULL) {
                     t = gSlgFlag->f8 + 0xB0;
-                    t = gSlgFlag->fw[t] & 0xF;
+                    t = gSlgFlag->uw[t] & 0xF;
                     p = *(u8 **)(p + 0x40) + t * 0x28;
                 } else {
                     p = (u8 *)NULL;

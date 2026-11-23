@@ -7,7 +7,7 @@
     u8 p14[0x20]; \
     u8 *f34; \
     u8 p38[0x14]; \
-    void *f4C; \
+    struct Obj80406E20 *f4C; /* the owning actor */ \
     u8 p50[0x18]; \
     s32 f68; \
     s32 f6C; \

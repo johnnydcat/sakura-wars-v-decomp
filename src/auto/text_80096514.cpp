@@ -1,5 +1,6 @@
 /* Functions from 0x80096514 to 0x80097670, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/MrsResObject.h"
@@ -642,17 +643,13 @@ void MrsResSet_Phase3Pre(MrsResSet *arg0) {
     }
 }
 
-typedef struct V_fn_80097380_lbl_8043B210 {
-    u8 p0[0x44];
-    f32 f44;
-} V_fn_80097380_lbl_8043B210;
 void MrsResSet_Phase4Pre(MrsResSet *arg0) {
-    extern V_fn_80097380_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 lbl_8043B210;
 
     f32 step;
 
     if (arg0->f160 > 0.0f) {
-        step = (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+        step = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f160 -= step;
     }
     if (arg0->f160 <= 0.0f) {

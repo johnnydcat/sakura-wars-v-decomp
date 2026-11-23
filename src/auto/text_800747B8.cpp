@@ -1,5 +1,6 @@
 /* Functions from 0x800747B8 to 0x8007513C, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -51,7 +52,6 @@ typedef struct MsgTbl_800747B8 {
 } MsgTbl_800747B8;
 extern MsgTbl_800747B8 MrsBlur_CommandTable;
 /* lbl_8043B210: the frame timer (f0 frames, f44 seconds per frame) */
-typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; } T_lbl_8043B210;
 extern void *MrsBlur_vtbl[];
 void *IzHslElement_AddChild(void *);
 void IzFree(void *, s32);

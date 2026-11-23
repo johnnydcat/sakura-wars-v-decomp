@@ -1,5 +1,6 @@
 /* Functions from 0x801D73BC to 0x801D78C8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -30,11 +31,6 @@ typedef struct Obj80407A48 {
 static inline s32 GetEntry_801D77C4(const s32 *table, s32 i) { return table[i]; }
 /* Obj80407A48: vtable lbl_80407A48 (auto/text_801D73BC.c); ctor/dtor fn_801D73BC, fn_801D7408; alloc size 0x60 */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern const u32 lbl_803C50B0[48];
 
 void * fn_801D7408(Obj80407A48 *arg0, s32 arg1);
@@ -55,7 +51,7 @@ void *lbl_80407A48[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8
 static inline f32 FrameStep_801D7708(void) {
     extern T_lbl_8043B210 lbl_8043B210;
 
-    return (f32) ((u32 *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+    return (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
 }
 
 void *fn_801D73BC(Obj80407A48 *arg0, void *owner) {

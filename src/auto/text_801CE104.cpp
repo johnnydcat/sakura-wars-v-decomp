@@ -1,5 +1,6 @@
 /* Functions from 0x801CE104 to 0x801CF340, a part of text_801CDD3C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj80407208.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
@@ -31,16 +32,10 @@ typedef struct S_fn_80197728_801CE104 { S_fn_80197728_801CE104_MEMBERS } S_fn_80
 #include "cls/GnuDebugConsole.h"
 typedef struct StrPool_803C4D3C { char s0[33]; char s21[16]; char s31[6]; char s37[4]; char s3B[4]; char s3F[10]; char s49[3]; char s4C[8]; } StrPool_803C4D3C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj80406E20 Obj80406E20;
 typedef struct Obj80406E20 Obj80406E20;
 typedef struct T_fn_801CEF94_obj T_fn_801CEF94_obj;
 typedef struct T_fn_801CF128_selected T_fn_801CF128_selected;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 typedef struct T_fn_801CEF94_obj {
     u8 p0[0x44];
     u8 f44[0x74];

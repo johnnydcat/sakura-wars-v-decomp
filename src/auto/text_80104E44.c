@@ -1,5 +1,6 @@
 /* Functions from 0x80104E44 to 0x80106484, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/Obj80406E20.h"
 #include "cls/SlgUnitStateBase.h"
@@ -45,7 +46,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803FACE4_f2C Obj803FACE4_f2C;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801056B0_obj T_fn_801056B0_obj;
@@ -74,12 +74,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0xBC]; \
     f32 fBC;
 struct Obj803FACE4_f2C { Obj803FACE4_f2C_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x248]; \
-    s32 f248; \
-    u8 p24C[0x8]; \
-    s32 f254;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x80]; \
     u64 f80;

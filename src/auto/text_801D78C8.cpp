@@ -1,5 +1,6 @@
 /* Functions from 0x801D78C8 to 0x801D9CC8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -114,7 +115,6 @@ typedef struct Obj80407DD0 {
     s32 f48;
 typedef struct S801D8390_p { S801D8390_p_MEMBERS } S801D8390_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct T801D97B0_arg0_f94 T801D97B0_arg0_f94;
 typedef struct T801D97B0_arg0_f94_f38 T801D97B0_arg0_f94_f38;
@@ -122,11 +122,6 @@ typedef struct AdvMessage AdvMessage;
 typedef struct T_fn_801D8390_slot T_fn_801D8390_slot;
 typedef struct T_fn_801D8390_next T_fn_801D8390_next;
 typedef struct T_fn_801D98C0_value T_fn_801D98C0_value;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;

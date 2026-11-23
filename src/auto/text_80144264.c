@@ -12,7 +12,6 @@
 typedef struct S_SelValue8013AC4C_80144264 { S_SelValue8013AC4C_80144264_MEMBERS } S_SelValue8013AC4C_80144264;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80406E20_f4 Obj80406E20_f4;
-typedef struct Obj80401200_f44 Obj80401200_f44;
 typedef struct T_fn_80144624_r T_fn_80144624_r;
 typedef struct T_fn_80145118_cell T_fn_80145118_cell;
 typedef struct T_fn_80144624_n1 T_fn_80144624_n1;
@@ -21,16 +20,6 @@ typedef struct T_fn_80144624_n2 T_fn_80144624_n2;
     u8 p0[0x4]; \
     s32 f4;
 struct Obj80406E20_f4 { Obj80406E20_f4_MEMBERS };
-#define Obj80401200_f44_MEMBERS \
-    u8 p0[0x1C]; \
-    s32 f1C; \
-    s32 f20; \
-    struct Obj80401200_f50 *f24; \
-    u8 p28[0x34]; \
-    u32 f5C; \
-    u8 p60[0x4]; \
-    s16 f64;
-struct Obj80401200_f44 { Obj80401200_f44_MEMBERS };
 #define T_fn_80144624_r_MEMBERS \
     u8 p0[0x94]; \
     s32 f94;
@@ -401,7 +390,7 @@ nx=x+(s16)-((dir>>2)&1);
 nx+=(s16)((dir>>3)&1);
 ny=y+(s16)-(dir&1);
 ny+=(s16)((dir>>1)&1);
-cam=(TileCapsule*)((u8*)arg0->f38->f238+0x294);
+cam=(TileCapsule*)&arg0->f38->f238_p->f294;
 TileVecSet(v.c,TileVecScale(TileVecAdd(cam->a,cam->b),0.5f));
 if(!arg0->f34->f7C)v.r=cam->r;
 else {TileVecSubTo(d,cam->b,cam->a); v.r=cam->r+0.5f*TileVecLen(d);}
@@ -422,7 +411,7 @@ cell.ptr->f4|=0x0C000000;
 }
 }
 if(linkedFlags.value&0x08000000)cell.ptr->f4|=0x08000000;
-if(((Obj80401200_f44 *)arg0->f44)->f5C&2){
+if(arg0->f44_p->f5C&2){
 if(IzFAbs(cell.ptr->f8-arg0->f38->fD0)>0.001f)
 cell.ptr->f4|=0x0C000000;
 }
@@ -443,7 +432,7 @@ mask=1<<(arg0->f50->f4-1);
 for(n2=*(void***)cell.ptr;n2;n2=(void**)n2[1]){
 ob2=(T_fn_80144624_n2 *)n2[0];
 if(ob2->f84==2&&(ob2->f78>>24)==mask){
-cam2=(TileCapsule*)((u8*)arg0->f38->f238+0x294);
+cam2=(TileCapsule*)&arg0->f38->f238_p->f294;
 box=*(TileCapsule*)ob2;
 box.a.y=0.0f;box.b.y=0.0f;
 TileVecSetFlat(seg.a,TileVecAdd(cam2->a,pos),0.0f);
@@ -488,7 +477,7 @@ if(saved.v!=arg0->f38->f3B4)fn_801C06D0(arg0->f38,saved.v);
 }
 }
 cell.ptr->fE=depth;
-if(((Obj80401200_f44 *)arg0->f44)->f64-depth>0){
+if(arg0->f44_p->f64-depth>0){
 if(link)flag=((cell.ptr->f4>>27)&1)^1;
 else flag=1;
 nd=depth+1;

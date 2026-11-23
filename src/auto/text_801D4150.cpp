@@ -1,5 +1,6 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -134,15 +135,8 @@ typedef struct Plaa801D4150 {
     s32 f1F8;
 } Plaa801D4150;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct T_fn_801D67D0_temp_r3_2 T_fn_801D67D0_temp_r3_2;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44; \
-    u8 p48[0x18];
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;

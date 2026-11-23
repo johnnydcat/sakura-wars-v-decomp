@@ -40,6 +40,17 @@ typedef struct Obj80401200_f50 {
     s32 f0;
     s32 f4;
 } Obj80401200_f50;
+/* Obj80401200_f44: object pointed to by SlgGridDistCalc.f44 (moved here from text_80144264.c) */
+#define Obj80401200_f44_MEMBERS \
+    u8 p0[0x1C]; \
+    s32 f1C; \
+    s32 f20; \
+    struct Obj80401200_f50 *f24; \
+    u8 p28[0x34]; \
+    u32 f5C; \
+    u8 p60[0x4]; \
+    s16 f64;
+typedef struct Obj80401200_f44 { Obj80401200_f44_MEMBERS } Obj80401200_f44;
 /* SlgGridDistCalc: vtable SlgGridDistCalc_vtbl (auto/text_80144264.c); ctor/dtor SlgGridDistCalc_ctor, SlgGridDistCalc_dtor; base SlgMsgNode */
 #define Obj80401200_MEMBERS \
     Obj80405DD8_MEMBERS \
@@ -52,7 +63,7 @@ typedef struct Obj80401200_f50 {
     s16 f3E; \
     s16 f40; \
     s16 f42; \
-    void *f44; \
+    union { void *f44; struct Obj80401200_f44 *f44_p; /* the map data */ }; \
     s32 f48; \
     s32 f4C; \
     struct Obj80401200_f50 *f50; \

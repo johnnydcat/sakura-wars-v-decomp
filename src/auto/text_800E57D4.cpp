@@ -183,29 +183,27 @@ void fn_800E597C(Obj803F7328 *arg0) {
         e = &((const ItemTable803BB5B8 *)lbl_803BB5B8)[arg0->f5A0];
         arg0->f94 = e->count;
         {
-            struct Slot { s32 idx; s32 val; s32 state; s32 pad; };
-            struct Obj { u8 pad[0x98]; struct Slot slots[1]; } *o = (struct Obj *)arg0;
             for (i = 0; i < arg0->f94; i++) {
                 if (fn_800785A0(((struct Item *)e->tbl)[i].id) != 0) {
-                    o->slots[i].state = 0;
-                    o->slots[i].idx = i;
-                    o->slots[i].val = ((struct Item *)e->tbl)[i].val;
+                    arg0->f98[i].state = 0;
+                    arg0->f98[i].idx = i;
+                    arg0->f98[i].val = ((struct Item *)e->tbl)[i].val;
                 } else {
-                    o->slots[i].state = 2;
-                    o->slots[i].idx = -1;
-                    o->slots[i].val = -1;
+                    arg0->f98[i].state = 2;
+                    arg0->f98[i].idx = -1;
+                    arg0->f98[i].val = -1;
                 }
             }
         }
         p = GnkTask_New(0x224);
         if (p != NULL) {
-            p = fn_800E3D24(p, arg0, lbl_8056F4C8, e->unk0, (u8 *)arg0 + 0x98, arg0->f94, 0, -1,
+            p = fn_800E3D24(p, arg0, lbl_8056F4C8, e->unk0, arg0->f98, arg0->f94, 0, -1,
                             arg0->f94, 0, 0, 0);
         }
         arg0->f59C = (s32)p;
         p = GnkTask_New(0xC0);
         if (p != NULL) {
-            p = LdEbgViewer_ctor(p, (s32)arg0, (s32)((u8 *)arg0 + 0x98), arg0->f94, (s32)e->tbl);
+            p = LdEbgViewer_ctor(p, (s32)arg0, (s32)arg0->f98, arg0->f94, (s32)e->tbl);
         }
         arg0->f598 = p;
         MrsUnit_PostCommandWait0(arg0, arg0->f59C, 0x20001000);

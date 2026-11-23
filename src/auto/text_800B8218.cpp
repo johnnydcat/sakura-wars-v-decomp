@@ -1,5 +1,6 @@
 /* Functions from 0x800B8218 to 0x800B8F94, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80409D10.h"
 #include "cls/GnuParts.h"
@@ -62,13 +63,8 @@ typedef struct S800B8F0C_temp_r3 { S800B8F0C_temp_r3_MEMBERS } S800B8F0C_temp_r3
     s32 f48;
 typedef struct S800B8988_p1 { S800B8988_p1_MEMBERS } S800B8988_p1;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800B84E4_p T_fn_800B84E4_p;
 typedef struct T_800B8218_3 T_800B8218_3;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800B84E4_p_MEMBERS \
     u8 p0[0x110]; \
     s32 f110; \
@@ -555,7 +551,7 @@ void fn_800B8CB0(Obj80409D10 *arg0) {
     extern T_lbl_8043B210 lbl_8043B210;
 
     if (arg0->f128 & 0x8000) {
-        fn_800B8B6C(arg0, arg0->f11C * ((f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44) + arg0->f118);
+        fn_800B8B6C(arg0, arg0->f11C * ((f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44) + arg0->f118);
     }
 }
 

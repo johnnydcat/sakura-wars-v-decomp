@@ -1,5 +1,6 @@
 /* Functions from 0x801A3E10 to 0x801A60F4, a part of text_801A3E10.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/Obj80406808.h"
@@ -28,7 +29,6 @@ struct Pool_lbl_803C2E68 {
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct GnuGro3_f58 GnuGro3_f58;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct S801A54EC_f1BC S801A54EC_f1BC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -65,11 +65,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     s32 f8; \
     s32 fC;
 struct GnuGro3_f58 { GnuGro3_f58_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x78]; \
     u64 f78; \

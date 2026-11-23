@@ -1,5 +1,6 @@
 /* Functions from 0x801BE824 to 0x801C1D1C, a part of text_801BE388.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/S801A54EC.h"
 #include "cls/S801A67E0.h"
 #include "cls/S801BE6E0.h"
@@ -69,7 +70,6 @@ typedef struct Obj803EC3F8_f20 Obj803EC3F8_f20;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct S801C1BB8_f468_f50 S801C1BB8_f468_f50;
@@ -145,21 +145,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
 
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    u8 pC[0x4]; \
-    s32 f10; \
-    u8 p14[0x4]; \
-    s32 f18; \
-    u8 p1C[0x4]; \
-    s32 f20; \
-    u8 p24[0xC]; \
-    s32 f30; \
-    u8 p34[0x8]; \
-    s32 f3C;
-struct T_lbl_8056FF68 { union { struct { T_lbl_8056FF68_MEMBERS }; s32 w[0x100]; u32 uw[0x100]; }; };
 #define T_lbl_8056FFBC_f64_MEMBERS \
     u8 p0[0x70]; \
     s32 f70;

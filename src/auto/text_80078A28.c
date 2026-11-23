@@ -1,5 +1,6 @@
 /* Functions from 0x80078A28 to 0x80079480, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -132,16 +133,9 @@ arg0->fAC=0.0f;
 arg0->f4|=0x8000;
 }
 
-/* T80078C94_e: lbl_8043B210 (frame counter at 0, frame time at 0x44) */
-typedef struct T80078C94_e {
-    u32 f0;
-    u8 p4[0x40];
-    f32 f44;
-    u8 p48[0x18];
-} T80078C94_e;
 void MrsMosaic_Phase2Pre(MrsMosaic *arg0) {
     void fn_80078B00(MrsMosaic *, f32);
-    extern T80078C94_e lbl_8043B210;
+    extern T_lbl_8043B210 lbl_8043B210;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;

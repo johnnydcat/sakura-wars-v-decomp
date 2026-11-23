@@ -1,5 +1,6 @@
 /* Functions from 0x80202280 to 0x80205688, a part of text_80200D74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj8040A4D0.h"
 #include "cls/MrsUnit.h"
 #include "cls/GnuParts.h"
@@ -89,9 +90,11 @@ typedef struct S_Menu_Repeat_80202280 { S_Menu_Repeat_80202280_MEMBERS } S_Menu_
     T80203AE8_p *f98; \
     void *f9C; \
     T80203AE8_p *fA0; \
-    u8 pA4[0x1B8]; \
+    Obj8040A478_rec fA4[11]; \
     u8 f25C[0x114]; \
-    u8 f370[0xDD0]; \
+    GnuTextBuf f370[11]; \
+    GnuTextBuf fA50[11]; \
+    u8 p1130[0x10]; \
     T80203AE8_p *f1140; \
     u32 f1144; \
     u32 f1148; \
@@ -155,7 +158,6 @@ struct Pool_lbl_803C9200 {
     char s8A[6];
 };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj8040A478_f98_f38 Obj8040A478_f98_f38;
 typedef struct T_RcStr_Release_str T_RcStr_Release_str;
 typedef struct T_fn_802029FC_slot_f0 T_fn_802029FC_slot_f0;
@@ -166,11 +168,6 @@ typedef struct T_80202280_13 T_80202280_13;
 typedef struct T_80202280_14 T_80202280_14;
 typedef struct T_80202280_15 T_80202280_15;
 typedef struct T_80202280_17 T_80202280_17;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj8040A478_f98_f38_MEMBERS \
     s32 f0;
 struct Obj8040A478_f98_f38 { Obj8040A478_f98_f38_MEMBERS };
@@ -178,18 +175,7 @@ struct Obj8040A478_f98_f38 { Obj8040A478_f98_f38_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_RcStr_Release_str { T_RcStr_Release_str_MEMBERS };
-typedef struct T_fn_802029FC_pp {
-    union { void *f0; struct T_fn_802029FC_slot_f0 *f0_1; };
-    struct GnuTextBuf *f4;
-    struct GnuTextBuf *f8;
-    u8 pC[0x4];
-    union { struct GnuSpriteParts *f10; void *f10_1; };
-    union { struct GnuSpriteParts *f14; void *f14_1; };
-    f32 f18;
-    u8 p1C[0x4];
-    f32 f20;
-    s32 f24;
-} T_fn_802029FC_pp;
+typedef Obj8040A478_rec T_fn_802029FC_pp;
 #define T_fn_802029FC_slot_f0_MEMBERS \
     s16 f0; \
     s16 f2; \
@@ -373,7 +359,6 @@ void *AdvLogWin_dtor(AdvLogWin *arg0, s32 arg1) {
 }
 
 void fn_802023F0(Obj8040A4B8 *arg0) {
-    typedef struct { u8 pad[0xA0]; } Elem;
     s32 i;
 
     arg0->f94 = 0;
@@ -384,8 +369,8 @@ void fn_802023F0(Obj8040A4B8 *arg0) {
     arg0->f1140 = 0;
     arg0->f114C = -1;
     for (i = 0; i < 0xB; i++) {
-        M2C_FIELD((u8 *) arg0 + i * 0x28, Elem **, 0xA8) = (Elem *) (arg0->f370) + i;
-        M2C_FIELD((u8 *) arg0 + i * 0x28, Elem **, 0xAC) = (Elem *) ((u8 *) arg0 + 0xA50) + i;
+        M2C_FIELD((u8 *) arg0 + i * 0x28, GnuTextBuf **, 0xA8) = arg0->f370 + i;
+        M2C_FIELD((u8 *) arg0 + i * 0x28, GnuTextBuf **, 0xAC) = (GnuTextBuf *) ((u8 *) arg0 + 0xA50) + i; /* fA4[i].f8 = &fA50[i]: the member forms compile differently */
         M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB0) = 0;
         M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB4) = 0;
         M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB8) = 0;
@@ -1224,7 +1209,7 @@ s32 fn_80092B6C(u64);
 s32 fn_80092B34(u64);
 static inline f32 Menu_FrameDelta(void) {
     extern T_lbl_8043B210 lbl_8043B210;
-    return (f32)((u32 *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+    return (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
 }
 static inline s32 Menu_Trigger(S_Menu_Repeat_80202280 *self, u64 mask) {
     if (self->f4 & 0x400) return 0;

@@ -1,5 +1,6 @@
 /* Functions from 0x801B7410 to 0x801B9B68, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgMsgRouter.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406808.h"
@@ -23,7 +24,6 @@ typedef struct Obj804053F0_f238 Obj804053F0_f238;
 typedef struct Obj804053F0_f8C_fCDC Obj804053F0_f8C_fCDC;
 typedef struct T_lbl_8044AEE8 T_lbl_8044AEE8;
 typedef struct Obj803FBC00_f398 Obj803FBC00_f398;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f2FBC T_lbl_8056FFBC_f2FBC;
 typedef struct T_fn_801B7410_item T_fn_801B7410_item;
 typedef struct T_fn_801B7410_lhs T_fn_801B7410_lhs;
@@ -78,10 +78,6 @@ struct T_lbl_8044AEE8 { T_lbl_8044AEE8_MEMBERS };
 #define Obj803FBC00_f398_MEMBERS \
     s32 f0;
 struct Obj803FBC00_f398 { Obj803FBC00_f398_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct V_fn_801B7C8C_arg0 {
     u8 p0[0x94];
     s32 f94;

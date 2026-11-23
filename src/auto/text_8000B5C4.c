@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8000CD24, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/S8000B7A4.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803DFE00.h"
@@ -96,15 +97,9 @@ typedef struct SysSoundGroupLoader { Obj803DE048_MEMBERS } SysSoundGroupLoader;
     Obj803DF4E0_MEMBERS
 typedef struct Obj803DF4C4 { Obj803DF4C4_MEMBERS } Obj803DF4C4;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_8000B7A4_temp_r31 T_fn_8000B7A4_temp_r31;
 typedef struct T_fn_8000B914_temp_r31 T_fn_8000B914_temp_r31;
 typedef struct T_fn_8000C3FC_arg0 T_fn_8000C3FC_arg0;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_8000B7A4_temp_r31_MEMBERS \
     u8 p0[0x1F4]; \
     s32 f1F4;

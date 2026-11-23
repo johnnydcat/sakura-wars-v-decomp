@@ -1,5 +1,6 @@
 /* Functions from 0x801B447C to 0x801B5E54, a part of text_801B3688.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 typedef struct StrPool_803C34B8 { char s0[39]; char s27[57]; } StrPool_803C34B8;
 #include "cls/S801B447C.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -138,7 +139,6 @@ typedef struct T801B4C0C_arg0 {
 #include "cls/S8019C7D0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_fn_801B4C0C_p T_fn_801B4C0C_p;
 typedef struct T_801B447C_4 T_801B447C_4;
@@ -149,10 +149,6 @@ typedef struct T_lbl_8056FFBC {
     u8 f228[0x18C];
     u32 f3B4;
 } T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_f64_MEMBERS \
     u8 p0[0x38]; \
     void *f38; \

@@ -1,5 +1,6 @@
 /* Functions from 0x80189FE0 to 0x8018C8FC, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "local/offsetof.h"
 
 #include "cls/SlgUnitStateBase.h"
@@ -21,17 +22,10 @@ typedef struct T8018A8E0_actorA { T8018A8E0_actorA_MEMBERS } T8018A8E0_actorA;
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
 /* Obj804053F0_f6C: object pointed to by SlgUnitStateAtkCoop.f6C (pointee struct, s52) */
-#define Obj804053F0_f6C_MEMBERS \
-    s16 f0; \
-    s16 f2; \
-    f32 f4; \
-    f32 f8;
-typedef struct Obj804053F0_f6C { Obj804053F0_f6C_MEMBERS } Obj804053F0_f6C;
 #include "cls/Obj803EC3F8.h"
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj80406F80_f94 Obj80406F80_f94;
@@ -60,18 +54,6 @@ typedef union Vec4Bits8018 { f32 f[4]; u32 i[4]; } Vec4Bits8018;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 /* the battle statistics (gSlgFlag): single counters, overlaid by per-unit-kind rows of 16 words
    (w[kind * 16 + 4], w[kind * 16 + 5]) */
-struct T_lbl_8056FF68 {
-    union {
-        struct {
-            u8 p0[0x3C];
-            s32 f3C;
-            u8 p40[0x24C];
-            s32 f28C;
-            s32 f290;
-        } s;
-        s32 w[0xA5];
-    } u;
-};
 #define T_lbl_8056FF40_MEMBERS \
     u8 p0[0x84]; \
     u32 f84;
@@ -92,7 +74,8 @@ struct Obj80406F80_f94 { Obj80406F80_f94_MEMBERS };
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0xBC]; \
-    u8 fBC[0xC0]; \
+    Obj804053F0_f6C fBC; /* the combat scene settings */ \
+    u8 pC8[0xB4]; \
     s32 f17C; \
     s32 f180; \
     s32 f184; \
@@ -370,7 +353,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     arg0->f0 = 0x434B5441;
     arg0->f60 = 0;
     arg0->f64 = 0;
-    arg0->f6C = gSlgWork->f50->fBC;
+    arg0->f6C = &gSlgWork->f50->fBC;
     arg0->f70 = (void *)(((s32)gSlgWork->f2FBC));
     arg0->f74 = 0;
     arg0->f78 = 0;
@@ -386,8 +369,8 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0xC);
 #pragma cplusplus reset
     first = arg0->f8C->f94;
-    if (!lbl_8056FF6C) gSlgFlag->u.s.f28C = first;
-    if (!lbl_8056FF6C) gSlgFlag->u.s.f290 = 0;
+    if (!lbl_8056FF6C) gSlgFlag->f28C = first;
+    if (!lbl_8056FF6C) gSlgFlag->f290 = 0;
     actorA = arg0->f88;
     kind = actorA->f94;
     if (IsKind2To6(kind)) {
@@ -397,7 +380,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
             result = fn_801A23B4(actorA->f94, actorB->f94);
             stage = gSlgWork->f50;
             if (result >= 0
-                && (u32) gSlgFlag->u.w[(arg0->f4C->f94 * 16) + 4]
+                && (u32) gSlgFlag->w[(arg0->f4C->f94 * 16) + 4]
                        < (u32) stage->f180) {
                 gSlgWork->f2FC0 = 1;
                 base = stage->f17C;
@@ -408,7 +391,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
                 ScrWriteFlag(1, result, &b);
                 if (&b.obj != 0) { released = b.obj; if (released && --released->f8 == 0) IzFree(released, 0); }
                 idx = arg0->f4C->f94;
-                if (!lbl_8056FF6C) gSlgFlag->u.w[(idx * 16) + 4]++;
+                if (!lbl_8056FF6C) gSlgFlag->w[(idx * 16) + 4]++;
             }
         }
     }
@@ -440,7 +423,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
                 (s16) (arg0->f70->f1A * arg0->f4C->f7E));
     fn_801CBE8C(arg0->f4C);
     last = arg0->f4C->f3B8;
-    if (!lbl_8056FF6C) gSlgFlag->u.s.f3C = last;
+    if (!lbl_8056FF6C) gSlgFlag->f3C = last;
 #pragma cplusplus on
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x39);
     return arg0;
@@ -646,7 +629,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     void *stage;
     s32 base, value, count, kind, idx3;
     s32 okv0,okv1,okv2,okv3; s32 ty0,ty1,ty2,ty3;
-    Obj80406808 *mgr; S801CBC9C *v; T8018A8E0_actorA *actorA; void *p; Obj804053F0_f90 *actorB; Obj804053F0_f90 *actorB2;
+    Obj80406808 *mgr; S801CBC9C *v; T8018A8E0_actorA *actorA; void *p; S801A67E0_f238_snd *snd; Obj804053F0_f90 *actorB; Obj804053F0_f90 *actorB2;
     IzTask_Phase1Pre();
     if (arg0->f48 & 3) return;
     if (gSlgPadSys == 0 || fn_80188764() == 0) kind=0;
@@ -655,7 +638,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         fn_801A5B18(arg0->f8C, 2, 0, 0, 1, 0.0f);
         if (arg0->f90) fn_801A5B18(arg0->f90, 2, 0, 0, 1, 0.0f);
         value = arg0->f4C->f3B8;
-        if (!lbl_8056FF6C) gSlgFlag->u.s.f3C = value;
+        if (!lbl_8056FF6C) gSlgFlag->f3C = value;
         fn_801C04AC(arg0->f4C, 0, 0);
         fn_801BFC14((s32) arg0->f4C);
         return;
@@ -684,12 +667,12 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         if (arg0->f68 < 13.0f) break;
         if (!fn_8018C560(arg0, 0)) break;
         if (arg0->f70->f1C == 0)
-            p = arg0->f88->f238 + 0x5BC;
+            snd = &arg0->f88->f238->f5BC;
         else {
             idx3 = arg0->f8C->f94; idx3 = (s32)(u32)idx3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
-            p = arg0->f88->f238 + 0x6D4 + (idx3 - 1) * 8;
+            snd = &arg0->f88->f238->f60C[25] + (idx3 - 1);
         }
-        SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
+        SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), snd->f0, 0, snd->f4);
         if (!(arg0->f48 & 0x11))
             fn_801A0C20(GetUnk9C()->f48, 0x26, 0, 1, -1, 0.0f);
         { Obj804053F0_f6C *cfg = arg0->f6C; fn_8019CE94(gSlgMain, cfg->f4, cfg->f8); }
@@ -711,12 +694,12 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
         if (arg0->f68 < 40.0f) break;
         if (!fn_8018C560(arg0, 1)) break;
         if (arg0->f70->f1C == 0)
-            p = arg0->f8C->f238 + 0x5C4;
+            snd = &arg0->f8C->f238->f5C4;
         else {
             idx3 = arg0->f88->f94; idx3 = (s32)(u32)idx3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
-            p = arg0->f8C->f238 + 0x704 + (idx3 - 1) * 8;
+            snd = &arg0->f8C->f238->f60C[31] + (idx3 - 1);
         }
-        SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
+        SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), snd->f0, 0, snd->f4);
         if (!(arg0->f48 & 0x11))
             fn_801A0C20(GetUnk9C()->f48, 0x26, 0, 1, -1, 0.0f);
         if (!arg0->f74) goto L_case10;
@@ -750,7 +733,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             gSlgWork->f2F74 = 1;
             gSlgWork->f2F80 = arg0->f90->f90;
             value=arg0->f90->f94;
-            if (!lbl_8056FF6C) gSlgFlag->u.s.f290 = value;
+            if (!lbl_8056FF6C) gSlgFlag->f290 = value;
             actorA = (T8018A8E0_actorA *)(arg0->f8C);
             count9 = 0;
             stage9 = gSlgWork->f50;
@@ -759,7 +742,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                 okv1=0; if ((ty1 = actorB->f94) >= 2 && ty1 < 7) okv1=1; if (okv1) {
                     kind9a = fn_801A23B4(actorA->f94, actorB->f94);
                     if (kind9a >= 0
-                        && (u32) gSlgFlag->u.w[(s32)(((arg0->f4C)->f94 * 16) + 5)]
+                        && (u32) gSlgFlag->w[(s32)(((arg0->f4C)->f94 * 16) + 5)]
  < (u32) stage9->f188) {
                         count9 = 1;
                         base9a = stage9->f184;
@@ -778,7 +761,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
                 okv3=0; if ((ty3 = actorB2->f94) >= 2 && ty3 < 7) okv3=1; if (okv3) {
                     kind9b = fn_801A23B4(actorB2->f94, actorA->f94);
                     if (kind9b >= 0
-                        && (u32) gSlgFlag->u.w[(s32)(((arg0->f4C)->f94 * 16) + 5)]
+                        && (u32) gSlgFlag->w[(s32)(((arg0->f4C)->f94 * 16) + 5)]
  < (u32) stage9->f188) {
                         count9 = 1;
                         base9b = stage9->f184;
@@ -794,15 +777,15 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             if (count9) {
             gSlgWork->f2FC0 = 1;
             value=arg0->f4C->f94;
-            if (!lbl_8056FF6C) gSlgFlag->u.w[(s32)(value*16+5)]
+            if (!lbl_8056FF6C) gSlgFlag->w[(s32)(value*16+5)]
 ++;
             }
             LoaderSetState191A08(((void *)arg0),0x3A);
         }
         if (arg0->f68 < 100.0f) break;
         if (!fn_8018C560(arg0, 2)) break;
-        p=arg0->f90->f238;
-        SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), M2C_FIELD(p,s32*,0x5CC), 0, M2C_FIELD(p,f32*,0x5D0));
+        snd=&arg0->f90->f238->f5CC;
+        SlgVoiceMan_Play((gSlgMain ? gSlgMain->fA8 : 0), snd->f0, 0, snd->f4);
         if (!(arg0->f48 & 0x11))
             fn_801A0C20(GetUnk9C()->f48, 0x25, 0, 1, -1, 0.0f);
         goto L_case11;
@@ -1036,7 +1019,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
             fn_801A5B18(arg0->f90,2,0,0,1,0.0f);
         }
         value=arg0->f4C->f3B8;
-        if(!lbl_8056FF6C)gSlgFlag->u.s.f3C=value;
+        if(!lbl_8056FF6C)gSlgFlag->f3C=value;
         fn_801C04AC(arg0->f4C,0,0);
         fn_801BFC14((s32)arg0->f4C);
         break;
@@ -1134,10 +1117,7 @@ s32 fn_8018C2FC(SlgUnitStateAtkCoop *arg0, s32 arg1) {
     s32 temp_r31;
     void *var_r3;
 
-    {
-    BattleSlots8018 *vBattleSlots8018 = (BattleSlots8018 *)arg0;
-    temp_r31 = SlgMakeUnitResPath(vBattleSlots8018->f88[arg1]->f21C, 3);
-    }
+    temp_r31 = SlgMakeUnitResPath(arg0->f88_a[arg1]->f21C, 3);
     var_r3 = GnkTask_New(0x58);
     if (var_r3 != NULL) {
         var_r3 = SlgFile_ctor(var_r3, arg0, lbl_803C2210, temp_r31);
@@ -1171,7 +1151,7 @@ Obj80406E20 *obj;
 void *handle;
 s32 ready;
 offset=arg1*4;
-obj=((BattleSlots8018 *)arg0)->f88[arg1];
+obj=arg0->f88_a[arg1];
 ready=0;
 handle=(void *)arg0->f64->f3C;
 if(obj->f228) {
@@ -1209,7 +1189,7 @@ return 0;
 extern "C" s32 fn_8018C560(SlgUnitStateAtkCoop *arg0,s32 arg1) {
 s32 fn_801B2D10(void *,s32);
 void *SlgUnit_CreateAbkFromDesc(void *,void *,s32,s32);
-Obj80406E20 *obj =((BattleSlots8018 *)arg0)->f88[arg1];
+Obj80406E20 *obj =arg0->f88_a[arg1];
 Obj803EC3F8_entry *entry; S801CBC9C *p; Obj803EC3F8 *data;
 u32 index;
 s32 resource;
@@ -1280,7 +1260,7 @@ void fn_8018C740(SlgUnitStateAtkCoop *arg0, s32 arg1) {
  s32 fn_800B065C(s32);
  void *fn_800BE474(void *,u32);
  void OSSleepTicks(s64);
- Obj80406E20 *p = ((BattleSlots8018 *)arg0)->f88[arg1];
+ Obj80406E20 *p = arg0->f88_a[arg1];
  SlgFile *q;
  void *handle;
  if(p) {

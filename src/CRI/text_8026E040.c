@@ -932,7 +932,7 @@ s32 fn_8026F228(S8026F228 *arg0, s32 *arg1, s32 *arg2) {
 
     p = arg0->f20AC;
     handle = p->f0;
-    base = (u8 *) arg0 + 0x1098;
+    base = arg0->f1098;
     if (fn_8027F670(arg0, arg1, arg2) == 0) {
         return 0;
     }

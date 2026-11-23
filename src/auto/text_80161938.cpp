@@ -1,5 +1,6 @@
 /* Functions from 0x80161938 to 0x80163DF0, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgArmsSimpleWindow.h"
 #include "cls/S801C0370.h"
 #include "cls/S8019C7D0.h"
@@ -67,7 +68,6 @@ typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
 /* Str803C0790: this unit's string pool */
 typedef struct Str803C0790 { char f0[0x22]; char f22[0x34]; char f56[0x22]; } Str803C0790;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct Obj80403380_f1FC Obj80403380_f1FC;
@@ -83,13 +83,6 @@ typedef struct T_fn_80162FC8_obj_f34 T_fn_80162FC8_obj_f34;
 typedef struct T_80161938_20 T_80161938_20;
 typedef struct T_80161938_21 T_80161938_21;
 typedef struct SlgArmsAcrobata SlgArmsAcrobata;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    s32 fC; \
-    u8 p10[0x238]; \
-    s32 f248;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 /* UnitRec80161938: one of the three 0x24-byte records of a unit's data (two vectors and a scale) */
 typedef struct UnitRec80161938 { QuatA040 f0; QuatA040 f10; f32 f20; } UnitRec80161938;
 /* UnitData80161938: a unit's 0x17C-byte data record (StageData80161938.f20[index]) */

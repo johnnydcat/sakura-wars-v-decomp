@@ -8,6 +8,10 @@ typedef struct Obj80406E20_f244 {
 } Obj80406E20_f244;
 /* S801A67E0_f238_snd: an 8-byte {sound id, volume} row of the parameter block's sound table */
 typedef struct S801A67E0_f238_snd { s32 f0; f32 f4; } S801A67E0_f238_snd;
+/* S801A67E0_capsule: a hit capsule (two end points and a radius; 0x24 bytes) */
+typedef struct S801A67E0_capsule { f32 a[4]; f32 b[4]; f32 r; } S801A67E0_capsule;
+/* S801A67E0_f238_hit: the hit volumes at S801A67E0_f238.f280 (fn_801C8F18 transforms f14.a / f14.b; 0x5C bytes) */
+typedef struct S801A67E0_f238_hit { u8 p0[0x10]; f32 f10; S801A67E0_capsule f14; S801A67E0_capsule f38; } S801A67E0_f238_hit;
 /* S801A67E0_f238: the unit's parameter block (Obj80406E20.f238 / Obj80406808.f238 / S801A67E0.f238): the actor
  * ctor SlgUnit_ctor copies f1C..f6E into the actor; the motion tables at 0x98/0x188 are copied into S8019F284.f4EC */
 typedef struct S801A67E0_f238 {
@@ -51,6 +55,8 @@ typedef struct S801A67E0_f238 {
         struct { f32 f98_f; f32 f9C; f32 fA0; f32 fA4; }; /* the first row read as a position */
         struct { u8 p98_s[0x1E0]; s16 f278; s16 f27A; s16 f27C; }; /* sound ids of the other unit kinds */
         struct { u8 p98_t[0x244]; f32 f2DC; f32 f2E0; };
+        struct { u8 p98_h[0x1E8]; S801A67E0_f238_hit f280; }; /* the hit volumes (f294 = f280.f14) */
+        struct { u8 p98_c[0x1FC]; S801A67E0_capsule f294; S801A67E0_capsule f2B8; };
     };
     u8 p2E8[0x8];
     f32 f2F0;
@@ -84,20 +90,33 @@ typedef struct S801A67E0_f238 {
     u8 p4FC[0x90];
     S801A67E0_f238_snd f58C; /* the sounds picked by fn_801B05AC */
     S801A67E0_f238_snd f594;
-    u8 p59C[0x48];
+    u8 p59C[0x20];
+    S801A67E0_f238_snd f5BC; /* sounds of the combat scene (SlgUnitStateAtkCoop_Phase1Pre) */
+    S801A67E0_f238_snd f5C4;
+    S801A67E0_f238_snd f5CC;
+    S801A67E0_f238_snd f5D4[2]; /* the battle BGM: [0] while the HP ratio is >= the threshold, [1] below (SlgUnitStateDestroy_Phase1Pre) */
     s32 f5E4;
     f32 f5E8;
     s32 f5EC;
     f32 f5F0;
     u8 p5F4[0x18];
-    S801A67E0_f238_snd f60C[47];
+    union {
+        S801A67E0_f238_snd f60C[47];
+        struct {
+            u8 p60C_c[0x128];
+            f32 f734[4]; /* camera vectors (fn_801723EC): f734 / f744 when SlgCameraSys.f4 & 0x100, else f754 / f764 */
+            f32 f744[4];
+            f32 f754[4];
+            f32 f764[4];
+        };
+    };
     s32 f784;
     s32 f788;
     f32 f78C;
     f32 f790;
     f32 f794;
     f32 f798;
-    u8 p79C[0x10];
+    f32 f79C[4]; /* a point transformed with the actor (fn_801C8F18) */
     u8 f7AC[6][8]; /* six 8-byte counters (GnuValue_GetInt / GnuValue_GetFloat) */
     u8 p7DC[0x20];
     f32 f7FC;

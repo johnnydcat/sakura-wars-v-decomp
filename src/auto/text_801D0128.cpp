@@ -1,5 +1,6 @@
 /* Functions from 0x801D0128 to 0x801D1B10, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj804074E0.h"
 #include "cls/MrsUnit.h"
 #include "cls/ScrHandle.h"
@@ -102,7 +103,6 @@ typedef struct Obj80407504 { Obj80407504_MEMBERS } Obj80407504;
 typedef struct Obj80407510 { Obj80407510_MEMBERS } Obj80407510;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80407488_fC8 Obj80407488_fC8;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj80407488_f34 Obj80407488_f34;
 typedef struct Obj80407488_f34_f38 Obj80407488_f34_f38;
 typedef struct T_fn_801D0330_obj T_fn_801D0330_obj;
@@ -117,11 +117,6 @@ typedef struct T_fn_801D1618_p T_fn_801D1618_p;
     u8 p0[0x4]; \
     s32 f4;
 struct Obj80407488_fC8 { Obj80407488_fC8_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj80407488_f34_MEMBERS \
     u8 p0[0x38]; \
     struct Obj80407488_f34_f38 *f38;
@@ -893,7 +888,7 @@ void AdvCamera_StateSuspendScript(Obj804074E0 *arg0) {
             break;
         }
         {
-            f32 d = (f32)(&lbl_8043B210)->f0 * lbl_8043B210.f44;
+            f32 d = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
             arg0->fBC += d;
         }
         if ((arg0->f3C >= 0.0f && arg0->fBC >= arg0->f3C) ||
@@ -1009,12 +1004,12 @@ fn_801CFFB0(arg0->fCC,0,(f32)(f64)angle);
  arg0->fA4=zero;arg0->fA8=zero;arg0->fAC=zero;arg0->fB0=unit;arg0->fBC=zero;
  SysRequestAdvSE(0x4E72,0,0);arg0->f58++;
  case 1:
- step=(f32)(&lbl_8043B210)->f0*lbl_8043B210.f44;
+ step=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
  arg0->fBC+=(f32)step;
  if(arg0->fBC<12.0f)return;
  {s32 state=arg0->f58+1;arg0->fBC=0.0f;arg0->f58=state;}
  case 2:
- step=(f32)(&lbl_8043B210)->f0*lbl_8043B210.f44;
+ step=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
  arg0->fBC+=(f32)step;
  if(arg0->fBC>16.0f)arg0->fBC=16.0f;
  t=arg0->fBC*lbl_80573A58;

@@ -1,5 +1,6 @@
 /* Functions from 0x800EB9F4 to 0x800EC200, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803F7780.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -52,11 +53,6 @@ typedef struct S800EC114_temp_r31 { S800EC114_temp_r31_MEMBERS } S800EC114_temp_
 typedef struct S800EC114_temp_r4 { S800EC114_temp_r4_MEMBERS } S800EC114_temp_r4;
 #include "cls/IzPadClient.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
 extern u8 lbl_803B9758[];
 
@@ -282,7 +278,7 @@ break;
 }
 if(arg0->f44) {
 GnkEnvPush(); fn_8000FCF8();
-AbkPlayer_Calc(arg0->f44,(f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
+AbkPlayer_Calc(arg0->f44,(f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44);
 GnkEnvPop();
 }
 }

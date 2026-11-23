@@ -1,5 +1,6 @@
 /* Functions from 0x80071708 to 0x800747B8, a part of text_80070DA4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cls/IzStrIter.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -112,16 +113,10 @@ typedef struct S80073830 { S80073830_MEMBERS } S80073830;
     void *f37C;
 typedef struct S80073E44 { S80073E44_MEMBERS } S80073E44;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_80071CB4_cell T_fn_80071CB4_cell;
 typedef struct T_fn_80071CB4_entry T_fn_80071CB4_entry;
 typedef struct T_fn_80073678_entry T_fn_80073678_entry;
 typedef struct T_fn_80073E44_data T_fn_80073E44_data;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_80071CB4_cell_MEMBERS \
     struct MrsUnit_Str *f0; \
     f32 f4; \

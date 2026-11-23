@@ -1,5 +1,6 @@
 /* Functions from 0x80080D2C to 0x80081320, a part of text_80080D2C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T80081260_obj: object behind MrsShake_dtor:temp_r31, MrsShake_dtor:var_r5, fn_80081054:arg0, fn_800810D0:obj (+1 more) (inferred from its accesses, s51) */
@@ -43,14 +44,8 @@ typedef struct S8008101C { S8008101C_MEMBERS } S8008101C;
     struct S800810A8 *f2C;
 typedef struct S800810A8 { S800810A8_MEMBERS } S800810A8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800810D0_p T_fn_800810D0_p;
 typedef struct T_fn_80081260_p T_fn_80081260_p;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800810D0_p_MEMBERS \
     u8 p0[0xBC]; \
     void *fBC;

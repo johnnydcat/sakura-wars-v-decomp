@@ -1,12 +1,12 @@
 /* Functions from 0x80068988 to 0x80069C8C, a part of text_800635A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 typedef struct StrPool_803B8218 { char s0[10]; char sA[14]; char s18[3]; char s1B[15]; char s2A[12]; char s36[5]; char s3B[11]; char s46[11]; char s51[11]; char s5C[11]; char s67[13]; char s74[13]; char s81[11]; char s8C[11]; char s97[11]; char sA2[3]; char sA5[11]; char sB0[11]; char sBB[11]; char sC6[10]; char sD0[9]; char sD9[7]; } StrPool_803B8218;
 #include "cls/Obj803E71D0.h"
 #include "cpp/Obj803E71D0.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 #define Obj803E71D0_f38_MEMBERS \
     u8 p0[0x8]; \
@@ -18,15 +18,6 @@ typedef struct T_lbl_805709A0 T_lbl_805709A0;
     u8 p3C[0x10]; \
     s32 f4C;
 struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x4]; \
-    u16 f4; \
-    u16 f6; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x28]; \
     s32 f28;

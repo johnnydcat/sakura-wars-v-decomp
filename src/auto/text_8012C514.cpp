@@ -1,5 +1,6 @@
 /* Functions from 0x8012C514 to 0x8012D81C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/Obj80406808.h"
 #include "cls/SlgThinkCtrl.h"
@@ -66,7 +67,6 @@ typedef struct SlgUnitChar10009Thinker { Obj803FE988_MEMBERS } SlgUnitChar10009T
     s32 f4D0;
 typedef struct SlgUnitChar10009 { Obj803FEAF4_MEMBERS } SlgUnitChar10009;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -80,11 +80,6 @@ typedef struct T_fn_8012D144_g_f50 T_fn_8012D144_g_f50;
 typedef struct T_fn_8012D3B4_temp_r26 T_fn_8012D3B4_temp_r26;
 typedef struct T_fn_8012D3B4_ctx T_fn_8012D3B4_ctx;
 typedef struct T_fn_8012D50C_p T_fn_8012D50C_p;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x23C]; \
-    s32 f240;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x228]; \
     void *f228[99]; /* the unit table (f64_s.f1C4) */ \

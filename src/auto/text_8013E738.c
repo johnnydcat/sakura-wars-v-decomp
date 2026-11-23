@@ -1,5 +1,6 @@
 /* Functions from 0x8013E738 to 0x8013F7CC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -18,20 +19,11 @@ typedef struct SlgUnitQuickSandThinker { Obj80400CE0_MEMBERS } SlgUnitQuickSandT
 #include "cls/Obj80406808.h"
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
 typedef struct T_fn_8013F3E0_work T_fn_8013F3E0_work;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C; \
-    u8 p40[0x200]; \
-    s32 f240; \
-    u8 p244[0x4]; \
-    s32 f248;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \

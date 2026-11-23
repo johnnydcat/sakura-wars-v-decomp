@@ -1,5 +1,6 @@
 /* Functions from 0x80076490 to 0x80076D70, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T800767DC_p: object behind PushFloatArg80078F1C:list, PushIntArg80078F1C:list, PushIntArg80078F1C:q, MrsEnvFade_SaveHsl:p (inferred from its accesses, s51) */
@@ -124,12 +125,8 @@ arg0->fAC=0.0f;
 arg0->f4|=0x8000;
 }
 
-typedef struct V_fn_8007660C_lbl_8043B210 {
-    u8 p0[0x44];
-    f32 f44;
-} V_fn_8007660C_lbl_8043B210;
 void MrsEnvFade_Phase2Pre(MrsEnvFade *arg0) {
-    extern V_fn_8007660C_lbl_8043B210 lbl_8043B210;
+    extern T_lbl_8043B210 lbl_8043B210;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -137,7 +134,7 @@ void MrsEnvFade_Phase2Pre(MrsEnvFade *arg0) {
     f32 temp_f4;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+        temp_f2 = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->fAC = arg0->fAC + temp_f2;
         if (arg0->fAC > arg0->fA8) {
             arg0->fAC = arg0->fA8;

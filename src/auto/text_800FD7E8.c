@@ -397,7 +397,7 @@ void SlgUnitGaran1002StateAtkNormal_OnMessage(SlgUnitGaran1002StateAtkNormal *ar
 {
   extern T_lbl_8056FF88 *gSlgMain;
   extern T_lbl_8056FFBC *gSlgWork;
-  extern void *gSlgFlag;
+  extern T_lbl_8056FF68 *gSlgFlag;
 
   s32 res;
 
@@ -436,7 +436,7 @@ void SlgUnitGaran1002StateAtkNormal_OnMessage(SlgUnitGaran1002StateAtkNormal *ar
       saved.v[2] = actor->fC4;
       saved.v[3] = actor->fC8;
       value = 64.0f + ((1750.0f - saved.v[1]) / 100.0f);
-      if ((*((s32 *) gSlgFlag)) >= 6)
+      if (gSlgFlag->f0 >= 6)
       {
         value += 6.0f;
       }
@@ -469,7 +469,7 @@ void SlgUnitGaran1002StateAtkNormal_OnMessage(SlgUnitGaran1002StateAtkNormal *ar
       saved.v[2] = actor->fC4;
       saved.v[3] = actor->fC8;
       value = 57.0f + ((1750.0f - saved.v[1]) / 80.0f);
-      if ((*((s32 *) gSlgFlag)) >= 6)
+      if (gSlgFlag->f0 >= 6)
       {
         value += 8.0f;
       }
@@ -504,7 +504,7 @@ void SlgUnitGaran1002StateAtkNormal_OnMessage(SlgUnitGaran1002StateAtkNormal *ar
       saved.v[2] = actor->fC4;
       saved.v[3] = actor->fC8;
       value = 58.0f + ((1750.0f - saved.v[1]) / 90.0f);
-      if ((*((s32 *) gSlgFlag)) >= 6)
+      if (gSlgFlag->f0 >= 6)
       {
         value += 6.0f;
       }

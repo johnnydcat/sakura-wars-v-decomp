@@ -1,5 +1,6 @@
 /* Functions from 0x8018507C to 0x80187714, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj80406E20.h"
 
 extern "C" {
@@ -25,7 +26,6 @@ typedef struct S801867D0 { S801867D0_MEMBERS } S801867D0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80362BB0 S80362BB0;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct S80362BB0_f120_f5C S80362BB0_f120_f5C;
 typedef struct T_fn_801855E0_elem T_fn_801855E0_elem;
@@ -45,17 +45,7 @@ typedef struct T_fn_801875BC_entry T_fn_801875BC_entry;
     struct S80362BB0_f120 *f50; \
     struct Obj804050C8_f48 f54;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    u8 pC[0x1F4]; \
-    s32 f200; \
-    u32 f204; \
-    u8 p208[0x3C]; \
-    s32 f244;
 /* w: the same object as a word table (f8 + 0xB0 indexes the current entry) */
-struct T_lbl_8056FF68 { union { struct { T_lbl_8056FF68_MEMBERS }; u32 w[0x100]; }; };
 #define S80362BB0_f120_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -284,7 +274,7 @@ f32 delta;
 if((arg0->f4&0x20000000) && !(((u32)arg0->f4C)&1) && lbl_805732FC!=arg0->f48->f8) {
 delta=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? lbl_805732FC:gSlgRoot->f50);
 if(lbl_8056FF78) AbkPlayer_Calc((void*)lbl_8056FF78,delta);
-index=gSlgFlag->w[gSlgFlag->f8+0xB0]&15;
+index=gSlgFlag->uw[gSlgFlag->f8+0xB0]&15;
 if(gSlgWork->f44) IzMtx_Identity((s32)mat);
 else {
 IzMtx_Copy(mat,(s32)arg0->f84[index]);
@@ -294,7 +284,7 @@ for(i=0,offset=0;i<arg0->f5C;offset+=4,i++) {
 item=((V_fn_801851E8_u8_arg0_f54_offset *)(((u8*)arg0->f54)+offset))->f0;
 if(item) {
 flags=((V_fn_801851E8_u8_arg0_f58_offset *)(((u8*)arg0->f58)+offset))->f0;
-if((u8)flags==gSlgFlag->f204) {
+if((u8)flags==gSlgFlag->f204_u) {
 kind=flags>>24;
 if(kind==0 || kind==4) {
 IzMtx_Copy(item->f10,(s32)mat);
@@ -368,7 +358,7 @@ void SlgMapSys_Phase3Pre(SlgMapSys *arg0) {
             item=arg0->f54[i];
             if (item!=0) {
                 flags=arg0->f58[i];
-                if ((u8)flags==gSlgFlag->f204) {
+                if ((u8)flags==gSlgFlag->f204_u) {
                     kind=flags>>24;
                     if (kind==0 || kind==4) AbkPlayer_Draw(item);
                 }
@@ -430,7 +420,7 @@ void SlgMapSys_Phase4Pre(SlgMapSys *arg0) {
                 item = arg0->f54[i];
                 if (item != 0) {
                     flags = arg0->f58[i];
-                    if ((u8) flags == gSlgFlag->f204) {
+                    if ((u8) flags == gSlgFlag->f204_u) {
                         kind = flags >> 24;
                         if (kind == 0 || kind == 4) fn_8001AAF0(item);
                     }
@@ -441,7 +431,7 @@ void SlgMapSys_Phase4Pre(SlgMapSys *arg0) {
             obj = (T_lbl_8056FFC8 *)(gSlgWork->f50);
             if (obj != NULL) {
                 t = gSlgFlag->f8 + 0xB0;
-                t = gSlgFlag->w[t] & 0xF;
+                t = gSlgFlag->uw[t] & 0xF;
                 elem = (T_fn_801855E0_elem *)(obj->f40 + t * 0x28);
             } else {
                 elem = (T_fn_801855E0_elem *)NULL;
@@ -666,8 +656,8 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
                 for (j = 0; j < count; j++) {
                     stage = mgr->f50;
                     e = stage != NULL ? &((T_fn_80185888_entry *)stage->f20)[j] : 0;
-                    if ((gSlgFlag->w[(u32)(gSlgFlag->f8 + 0xB0)] & 0xF) ==
-                        (gSlgFlag->w[(u32)(j + 0xB0)] & 0xF) &&
+                    if ((gSlgFlag->uw[(u32)(gSlgFlag->f8 + 0xB0)] & 0xF) ==
+                        (gSlgFlag->uw[(u32)(j + 0xB0)] & 0xF) &&
                         e->f150 == n) {
                         found = j;
                         entry = e;
@@ -846,7 +836,7 @@ void fn_801863A4(SlgMapSys *arg0, u32 arg1) {
     u32 word;
 
     if (lbl_8056FF6C == 0) {
-        gSlgFlag->f204 = arg1;
+        gSlgFlag->f204_u = arg1;
     }
     if (lbl_8056FF6C == 0) {
         p = gSlgFlag;
@@ -894,7 +884,7 @@ void fn_8018645C(SlgMapSys *arg0, s32 arg1) {
         obj = *(ClipObj **) (((u8*)arg0->f54) + off);
         if (obj != NULL) {
             tag = *(s32 *) (((u8*)arg0->f58) + off);
-            if (tag == gSlgFlag->f204) {
+            if (tag == gSlgFlag->f204_u) {
                 obj->v03(arg1, 1);
             }
         }
@@ -912,7 +902,7 @@ void fn_80186504(SlgMapSys *arg0, s32 arg1) {
         obj = *(ClipObj **) (((u8*)arg0->f54) + off);
         if (obj != NULL) {
             tag = *(s32 *) (((u8*)arg0->f58) + off);
-            if (tag == gSlgFlag->f204) {
+            if (tag == gSlgFlag->f204_u) {
                 obj->v06(arg1);
             }
         }
@@ -1077,12 +1067,12 @@ void fn_801868B0(SlgMapSys *arg0) {
 
     if ((arg0->f4 & 0x20000000) != 0) {
         fn_801867F0(arg0);
-        if (((s32)gSlgFlag->f204) >= 0) {
+        if (gSlgFlag->f204 >= 0) {
             for (i = 0; i < arg0->f5C; i++) {
                 temp = arg0->f58[i];
                 tag = temp >> 24;
                 if (tag != 0 && tag != 4 && tag != 0xA
-                    && (u8) temp == (u32) ((s32)gSlgFlag->f204)
+                    && (u8) temp == (u32) gSlgFlag->f204
                     && fn_8001ED08(arg0->f60, i) != 0) {
                     temp_r3 = AbkNew(0xD0);
                     if (temp_r3 != 0) {
@@ -1143,7 +1133,7 @@ void fn_80186AA4(s32 arg0) {
         fn_801869F4(self);
         for (i=0;i<self->f5C;i++) {
             temp=self->f58[i];
-            if ((temp>>24)==0 && (u8)temp==(u32)((s32)gSlgFlag->f204) && fn_8001ED08(self->f60,i)!=0) {
+            if ((temp>>24)==0 && (u8)temp==(u32)gSlgFlag->f204 && fn_8001ED08(self->f60,i)!=0) {
                 obj=AbkNew(0xD0);
                 if(obj) obj=AbkPlayer_ctor((void*)obj,lbl_80573308);
                 self->f54[i]=obj;
@@ -1155,7 +1145,7 @@ void fn_80186AA4(s32 arg0) {
         lbl_8056FF7C=self->fA8;
         state=gSlgFlag->f200;
         if(gSlgFlag->f0==1 && state==0) {
-            if(((s32)gSlgFlag->f204)!=gSlgFlag->f244) fn_8018645C(self,0);
+            if(gSlgFlag->f204!=gSlgFlag->f244) fn_8018645C(self,0);
             else fn_8018645C(self,2);
         }
     }
@@ -1205,7 +1195,7 @@ void fn_80186CA0(V_fn_80186CA0_arg0 *arg0) { SlgMapSys *self = (SlgMapSys *)arg0
         for (i=0;i<self->f5C;i++) {
             union { u32 w; Ent e; } temp;
             temp.w = self->f58[i];
-            if (temp.e.kind==4 && temp.e.lo==(u32)((s32)gSlgFlag->f204)
+            if (temp.e.kind==4 && temp.e.lo==(u32)gSlgFlag->f204
                 && (temp.e.b==0 || temp.e.b==(u32)(gSlgFlag->f8+1))
                 && fn_8001ED08(self->f60,i)!=0) {
                 obj=AbkNew(0xD0);
@@ -1219,7 +1209,7 @@ void fn_80186CA0(V_fn_80186CA0_arg0 *arg0) { SlgMapSys *self = (SlgMapSys *)arg0
         lbl_8056FF7C=self->fB4;
         state=gSlgFlag->f200;
         if(gSlgFlag->f0==1 && state==0) {
-            if(((s32)gSlgFlag->f204)!=gSlgFlag->f244) fn_8018645C(self,0);
+            if(gSlgFlag->f204!=gSlgFlag->f244) fn_8018645C(self,0);
             else fn_8018645C(self,2);
         }
     }

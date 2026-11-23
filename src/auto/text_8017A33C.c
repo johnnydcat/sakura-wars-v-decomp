@@ -1,19 +1,11 @@
 /* Functions from 0x8017A34C to 0x8017C110, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/Variant.h"
+#include "cls/HySysParam.h"
 #include "cls/GameGlobals.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Obj80404240_f2B0 Obj80404240_f2B0;
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    Obj80404240_f2B0 *obj; /* reference-counted (f8) */
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
 /* S8017A400: first parameter of fn_8017A400, fn_8017A58C, fn_8017A6C4, fn_8017A7F4, fn_8017A944, fn_8017AB40, fn_8017AC78, fn_8017AD40, fn_8017AEE4, fn_8017AFD8, fn_8017B098, fn_8017B1C0, fn_8017B274, fn_8017B38C, fn_8017B444, fn_8017B4F8, fn_8017B6CC, fn_8017B828, fn_8017B9E4, fn_8017BB14, fn_8017BBC8 (merged: same object) */
 typedef struct StrRep8017A33C { s32 f0; s32 f4; s32 f8; char fC[4]; } StrRep8017A33C;
 typedef struct S8017A400 {
@@ -55,18 +47,12 @@ typedef struct Obj80404240 {
     s32 f2D4;
 } Obj80404240;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj80404240_f2B0 Obj80404240_f2B0;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_fn_8017B274_manager T_fn_8017B274_manager;
 typedef struct T_fn_8017B828_param T_fn_8017B828_param;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x98]; \
     s32 f98; \
@@ -167,7 +153,7 @@ void fn_8017A400(S8017A400 *arg0) {
         b.value.i = 0;
         b.type = 0;
         if (b.obj != NULL) {
-            if (--b.obj->f8 == 0) IzFree(0, 0);
+            if (--b.obj_r->f8 == 0) IzFree(0, 0);
         }
         b.obj = NULL;
         arg0->f2BC |= 0x80;
@@ -185,7 +171,7 @@ void fn_8017A400(S8017A400 *arg0) {
         a.value.i = 1;
         a.type = 0;
         if (a.obj != NULL) {
-            if (--a.obj->f8 == 0) IzFree(0, 0);
+            if (--a.obj_r->f8 == 0) IzFree(0, 0);
         }
         a.obj = NULL;
         arg0->f2BC |= 0x80;
@@ -213,7 +199,7 @@ b.obj=NULL;
 b.value.i=1;
 b.type=0;
 if(b.obj!=NULL) {
-if(--b.obj->f8==0) IzFree(0,0);
+if(--b.obj_r->f8==0) IzFree(0,0);
 }
 b.obj=NULL;
 arg0->f2BC|=0x80;
@@ -231,7 +217,7 @@ a.obj=NULL;
 a.value.i=1;
 a.type=0;
 if(a.obj!=NULL) {
-if(--a.obj->f8==0) IzFree(0,0);
+if(--a.obj_r->f8==0) IzFree(0,0);
 }
 a.obj=NULL;
 arg0->f2BC|=0x80;
@@ -255,12 +241,12 @@ extern T_lbl_8056FFBC *gSlgWork;
 Variant b; Variant a; Obj80404240_f2B0 *obj; s32 count; s32 value;
 value=gSlgWork->f3C;
 if(value == -1) { b.obj = NULL; b.value.i = 1; b.type = 0;
-if (b.obj != NULL) { if (--b.obj->f8 == 0) IzFree(0, 0); }
+if (b.obj != NULL) { if (--b.obj_r->f8 == 0) IzFree(0, 0); }
 b.obj = NULL;
 arg0->f2BC |= 0x80;
 ScrValue_Assign(&arg0->f29C, &b);
 if (&b.obj != NULL) { obj=b.obj; if (obj != NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } } } else { GnkMsResumeBGM(value); a.obj = NULL; a.value.i = 1; a.type = 0;
-if (a.obj != NULL) { if (--a.obj->f8 == 0) IzFree(0, 0); }
+if (a.obj != NULL) { if (--a.obj_r->f8 == 0) IzFree(0, 0); }
 a.obj = NULL;
 arg0->f2BC |= 0x80;
 ScrValue_Assign(&arg0->f29C, &a);
@@ -281,7 +267,7 @@ b.obj=NULL;
 b.value.i=1;
 b.type=0;
 if(b.obj!=NULL) {
-if(--b.obj->f8==0) IzFree(0,0);
+if(--b.obj_r->f8==0) IzFree(0,0);
 }
 b.obj=NULL;
 arg0->f2BC|=0x80;
@@ -302,7 +288,7 @@ a.obj=NULL;
 a.value.i=1;
 a.type=0;
 if(a.obj!=NULL) {
-if(--a.obj->f8==0) IzFree(0,0);
+if(--a.obj_r->f8==0) IzFree(0,0);
 }
 a.obj=NULL;
 arg0->f2BC|=0x80;
@@ -339,7 +325,7 @@ void fn_8017A944(S8017A400 *arg0) {
         b.value.i = 1;
         b.type = 0;
         if (b.obj != NULL) {
-            if (--b.obj->f8 == 0) IzFree(0, 0);
+            if (--b.obj_r->f8 == 0) IzFree(0, 0);
         }
         b.obj = NULL;
         arg0->f2BC |= 0x80;
@@ -377,7 +363,7 @@ void fn_8017A944(S8017A400 *arg0) {
         a.value.i = 1;
         a.type = 0;
         if (a.obj != NULL) {
-            if (--a.obj->f8 == 0) IzFree(0, 0);
+            if (--a.obj_r->f8 == 0) IzFree(0, 0);
         }
         a.obj = NULL;
         arg0->f2BC |= 0x80;
@@ -420,7 +406,7 @@ param=gSlgMain?gSlgMain->f9C:NULL;
 if(fn_801A0BFC(param->f50)) {
 v.obj=NULL;v.value.i=1;v.type=0;
 if(v.obj!=NULL) {
-if(--v.obj->f8==0) IzFree(0,0);
+if(--v.obj_r->f8==0) IzFree(0,0);
 }
 v.obj=NULL;
 arg0->f2BC|=0x80;
@@ -459,7 +445,7 @@ void fn_8017AC78(S8017A400 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -493,7 +479,7 @@ if(arg0->f24==0) a=arg0->f14; else if(arg0->f24==1) a=(s32)arg0->f14_f;else a=0;
 result=fn_801A0C20(manager->f50,a,b,1,-1,0.0f);
 }
 v.obj=NULL;v.value.i=result;v.type=0;
-if(v.obj!=NULL){if(--v.obj->f8==0)IzFree(0,0);}
+if(v.obj!=NULL){if(--v.obj_r->f8==0)IzFree(0,0);}
 v.obj=NULL; arg0->f2BC|=0x80;ScrValue_Assign(&arg0->f29C, &v);
 if(&v.obj!=NULL){obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
@@ -521,7 +507,7 @@ void fn_8017AEE4(S8017A400 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -560,7 +546,7 @@ void fn_8017AFD8(S8017A400 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -603,7 +589,7 @@ v.obj=NULL;
 v.value.i=1;
 v.type=0;
 if(v.obj!=NULL) {
-if(--v.obj->f8==0) IzFree(0,0);
+if(--v.obj_r->f8==0) IzFree(0,0);
 }
 v.obj=NULL;
 arg0->f2BC|=0x80;
@@ -632,7 +618,7 @@ void fn_8017B1C0(S8017A400 *arg0) {
         v.value.i = 1;
         v.type = 0;
         if (v.obj != NULL) {
-            if (--v.obj->f8 == 0) {
+            if (--v.obj_r->f8 == 0) {
                 IzFree(0, 0);
             }
         }
@@ -671,7 +657,7 @@ void fn_8017B274(S8017A400 *arg0) {
  } else fn_8019EEA4(gSlgRoot->f64);
  v.obj=NULL; v.value.i=1; v.type=0;
  if(v.obj!=NULL) {
- if(--v.obj->f8==0) IzFree(0,0);
+ if(--v.obj_r->f8==0) IzFree(0,0);
  }
  v.obj=NULL;
  arg0->f2BC|=0x80;
@@ -702,7 +688,7 @@ void fn_8017B38C(S8017A400 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -735,7 +721,7 @@ void fn_8017B444(S8017A400 *arg0) {
         v.value.i = 1;
         v.type = 0;
         if (v.obj != NULL) {
-            if (--v.obj->f8 == 0) {
+            if (--v.obj_r->f8 == 0) {
                 IzFree(0, 0);
             }
         }
@@ -772,7 +758,7 @@ amount=VariantFloatB4F8((Variant*)&arg0->f14);
 fn_8019EF2C(gSlgRoot->f64,color,amount);
 v.obj=NULL;v.value.i=1;v.type=0;
 if(v.obj!=NULL){
-if(--v.obj->f8==0)IzFree(0,0);
+if(--v.obj_r->f8==0)IzFree(0,0);
 }
 v.obj=NULL;
 arg0->f2BC|=0x80;
@@ -809,7 +795,7 @@ else c=0;
 fn_80184A00(param,a,b,c);
 v.obj=NULL;v.value.i=1;v.type=0;
 if(v.obj!=NULL){
-if(--v.obj->f8==0)IzFree(0,0);
+if(--v.obj_r->f8==0)IzFree(0,0);
 }
 v.obj=NULL;
 arg0->f2BC|=0x80;
@@ -853,7 +839,7 @@ void fn_8017B828(S8017A400 *arg0) {
  else level=0.0f;
  fn_801A1038(param->f50,value,level,amount);
  v.obj=NULL; v.value.i=1; v.type=0;
- if(v.obj!=NULL) {if(--v.obj->f8==0) IzFree(0,0);}
+ if(v.obj!=NULL) {if(--v.obj_r->f8==0) IzFree(0,0);}
  v.obj=NULL;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &v);
@@ -880,7 +866,7 @@ void fn_8017B9E4(S8017A400 *arg0) {
  else value=0;
  if(lbl_8056FFD0!=NULL) fn_801A2734(lbl_8056FFD0,value,amount);
  v.obj=NULL; v.value.i=1; v.type=0;
- if(v.obj!=NULL) {if(--v.obj->f8==0) IzFree(0,0);}
+ if(v.obj!=NULL) {if(--v.obj_r->f8==0) IzFree(0,0);}
  v.obj=NULL;
  arg0->f2BC|=0x80;
  ScrValue_Assign(&arg0->f29C, &v);
@@ -903,7 +889,7 @@ void fn_8017BB14(S8017A400 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -941,7 +927,7 @@ else b=0;
 fn_80184AB8(param,a,b);
 v.obj=NULL;v.value.i=1;v.type=0;
 if(v.obj!=NULL){
-if(--v.obj->f8==0)IzFree(0,0);
+if(--v.obj_r->f8==0)IzFree(0,0);
 }
 v.obj=NULL;
 arg0->f2BC|=0x80;

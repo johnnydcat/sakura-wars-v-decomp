@@ -1,5 +1,6 @@
 /* Functions from 0x800CD074 to 0x800CF5F4, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803ED438.h"
 #include "cls/IzFile.h"
@@ -58,7 +59,6 @@ typedef struct SysMcIcon { Obj803ECF68_MEMBERS } SysMcIcon;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ECECC_f7C Obj803ECECC_f7C;
 typedef struct Obj803ECF08_f78 Obj803ECF08_f78;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800CD074_var T_fn_800CD074_var;
 typedef struct T_fn_800CD770_input T_fn_800CD770_input;
 #define Obj803ECECC_f7C_MEMBERS \
@@ -71,12 +71,6 @@ struct Obj803ECECC_f7C { Obj803ECECC_f7C_MEMBERS };
     u8 p8[0x10]; \
     u32 f18;
 struct Obj803ECF08_f78 { Obj803ECF08_f78_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44; \
-    u8 p48[0x18];
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800CD074_var_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;

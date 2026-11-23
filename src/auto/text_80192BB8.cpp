@@ -1,6 +1,7 @@
 /* Functions from 0x80192BB8 to 0x80193AF0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/SlgUnitStateBase.h"
+#include "cls/GameState.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S801B3630.h"
@@ -128,7 +129,7 @@ M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
 extern T_lbl_8056FFBC *gSlgWork;
 
 M2C_UNK IzTask_Phase2Pre();
-extern s32 gSlgFlag;
+extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FF88 *gSlgMain;
 
 s32 SlgUnit_IsAbkFinished(const void *, s32);
@@ -299,9 +300,9 @@ static inline s32 UnitSlotValue_80192DD4(Obj80406E20 *unit) {
     return 0;
 }
 
-static inline void UnitPlayBgm_80192DD4(s32 *pos) {
+static inline void UnitPlayBgm_80192DD4(S801A67E0_f238_snd *pos) {
     if ((gSlgMain != 0 ? gSlgMain->fA8 : 0) != 0) {
-        SlgVoiceMan_Play(gSlgMain != 0 ? ((Vfn_80192DD4_2 *)(*(void * const *)&gSlgMain))->fA8 : 0, pos[0], 0, ((f32 *)pos)[1]);
+        SlgVoiceMan_Play(gSlgMain != 0 ? ((Vfn_80192DD4_2 *)(*(void * const *)&gSlgMain))->fA8 : 0, pos->f0, 0, pos->f4);
     }
 }
 
@@ -358,7 +359,8 @@ void SlgUnitStateDestroy_Phase1Pre(SlgUnitStateDestroy *arg0) {
     void *tmp;
     f32 r;
     f32 snd;
-    s32 *position;
+    S801A67E0_f238_snd *position;
+    S801A67E0_f238 *prm;
     BOOL cond;
     s32 flag;
     s32 obj3c;
@@ -501,7 +503,7 @@ case 5: c5:
                 k = 0x21;
                 goto sdone;
             s12:
-                if (*(s32 *)gSlgFlag == 1 && (arg0->f4C->fAC & 0x40)) goto sdone;
+                if (gSlgFlag->f0 == 1 && (arg0->f4C->fAC & 0x40)) goto sdone;
                 snd = lbl_80573428;
                 k = 0x1F;
                 goto sdone;
@@ -526,13 +528,13 @@ case 5: c5:
         }
     }
     p = (S_UnitHpRatio_80192DD4_80192BB8 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64, arg0->f4C->f238_p->f800, 0);
-    a = (N_fn_80192DD4_a *)arg0->f4C->f238;
-    if (p != 0 && a != 0) {
+    prm = arg0->f4C->f238_p;
+    if (p != 0 && prm != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position = (s32 *)((u8 *)a + 0x5D4);
+            position = &prm->f5D4[0];
         } else {
-            position = (s32 *)((u8 *)a + 0x5DC);
+            position = &prm->f5D4[1];
         }
         UnitPlayBgm_80192DD4(position);
     }
@@ -544,16 +546,16 @@ case 6:
         return;
     }
     p = (S_UnitHpRatio_80192DD4_80192BB8 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64, arg0->f4C->f238_p->f800, 0);
-    a = (N_fn_80192DD4_a *)arg0->f4C->f238;
-    if (p != 0 && a != 0) {
+    prm = arg0->f4C->f238_p;
+    if (p != 0 && prm != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position = (s32 *)((u8 *)a + 0x5D4);
+            position = &prm->f5D4[0];
         } else {
-            position = (s32 *)((u8 *)a + 0x5DC);
+            position = &prm->f5D4[1];
         }
         if ((gSlgMain != 0 ? gSlgMain->fA8 : 0) != 0) {
-            fn_801A2FA0(gSlgMain != 0 ? ((Vfn_80192DD4_2 *)(*(void * const *)&gSlgMain))->fA8 : 0, position[0]);
+            fn_801A2FA0(gSlgMain != 0 ? ((Vfn_80192DD4_2 *)(*(void * const *)&gSlgMain))->fA8 : 0, position->f0);
         }
     }
     fn_80192CE0(arg0);
@@ -581,15 +583,15 @@ count:
             t = e->f94;
             if (lbl_8056FF6C == 0) {
                 idx = t * 16;
-                ((s32 *)gSlgFlag)[idx]++;
+                gSlgFlag->w[idx]++;
             }
             if (lbl_8056FF6C == 0) {
                 idx = t * 16 + 1;
-                ((s32 *)gSlgFlag)[idx]++;
+                gSlgFlag->w[idx]++;
             }
             if (lbl_8056FF6C == 0) {
                 idx = t * 16 + 2;
-                ((s32 *)gSlgFlag)[idx]++;
+                gSlgFlag->w[idx]++;
             }
         }
     }

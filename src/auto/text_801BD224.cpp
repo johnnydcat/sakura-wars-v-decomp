@@ -1,5 +1,6 @@
 /* Functions from 0x801BD224 to 0x801BE204, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803F7D34.h"
 #include "cls/Obj803FE2D0.h"
 #include "cls/SlgMassUnit.h"
@@ -106,7 +107,6 @@ typedef struct T801BDD0C_arg0 { T801BDD0C_arg0_MEMBERS } T801BDD0C_arg0;
     s32 fF0;
 typedef struct S801BD8C8 { S801BD8C8_MEMBERS } S801BD8C8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
@@ -117,19 +117,6 @@ typedef struct T_fn_801BD9DC_arg1 T_fn_801BD9DC_arg1;
 typedef struct T_fn_801BD9DC_node T_fn_801BD9DC_node;
 typedef struct T_fn_801BD9DC_p T_fn_801BD9DC_p;
 typedef struct T_fn_801BE074_b T_fn_801BE074_b;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x24]; \
-    s32 f28; \
-    u8 p2C[0x4]; \
-    s32 f30; \
-    s32 f34; \
-    u8 p38[0x24C]; \
-    s32 f284; \
-    s32 f288; \
-    u8 p28C[0xC]; \
-    s32 f298;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x50];
     struct Obj80406E20 *f50;

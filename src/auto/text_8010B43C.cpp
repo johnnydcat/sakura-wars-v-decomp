@@ -1,5 +1,6 @@
 /* Functions from 0x8010B43C to 0x8010C708, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/Obj80406808.h"
@@ -45,7 +46,6 @@ typedef struct SlgUnitYubiroboStateAtkNormal2 {
 typedef struct Obj803FB980_f46C Obj803FB980_f46C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FB980_f8C Obj803FB980_f8C;
 typedef struct Obj803FB8C0_f4C Obj803FB8C0_f4C;
 typedef struct Obj803FB838_f4C Obj803FB838_f4C;
@@ -90,10 +90,6 @@ typedef struct T_lbl_8056FFBC {
     u8 p0[0x88]; \
     struct SlgUnitTn1TeStateAtkNormal *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x2A0]; \
-    s32 f2A0;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define Obj803FB980_f8C_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \

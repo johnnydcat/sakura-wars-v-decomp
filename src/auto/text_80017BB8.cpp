@@ -1,5 +1,6 @@
 /* Functions from 0x80017BB8 to 0x80019338, a part of text_80017464.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/S80019320.h"
 #include "cls/IzFile.h"
 
@@ -127,11 +128,6 @@ typedef struct S80017DB8_p { S80017DB8_p_MEMBERS } S80017DB8_p;
 typedef struct S800182E4_temp_r3 { S800182E4_temp_r3_MEMBERS } S800182E4_temp_r3;
 #include "cls/IzPadClient.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
 s32 fn_800194F4(void);
 
@@ -169,7 +165,7 @@ void GnkMsGetBGMVolume(s32 arg0);
 
 void GnkMsPauseAllSounds(s32 arg0);
 
-extern s32 lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 extern Obj803DFCB0 *gGnkPads[4];
 
 void GnkVSyncInit(void) {
@@ -396,7 +392,7 @@ case 5: strcpy(arg1,lbl_803B7618.s169); break;
 void GnkHbm_Calc(S80017D64 *arg0);
 
 void GnkHbm_Calc(S80017D64 *arg0) {
-    extern Obj803DFCB0 *gGnkPads[4]; extern Str803B7618 lbl_803B7618; extern s32 lbl_8043B210[24];
+    extern Obj803DFCB0 *gGnkPads[4]; extern Str803B7618 lbl_803B7618; extern T_lbl_8043B210 lbl_8043B210;
     extern s32 lbl_8056FCD8;
     extern s32 lbl_8056FCE0;
     
@@ -565,8 +561,7 @@ block_43:
                 arg0->f2F78 = 1;
                 arg0->f2F7C = (f32) 15.0f;
             case 1:                                 /* switch 3 */
-                T_lbl_8043B210 *vT_lbl_8043B210 = (T_lbl_8043B210 *)lbl_8043B210;
-                temp_f2_2 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * vT_lbl_8043B210->f44);
+                temp_f2_2 = arg0->f2F7C - ((f32)lbl_8043B210.f0 * lbl_8043B210.f44);
                 arg0->f2F7C = temp_f2_2;
                 if (temp_f2_2 < 0.0f) {
                     arg0->f2F78 = 2;
@@ -579,8 +574,7 @@ block_43:
             }
             break;
         case 2:                                     /* switch 3 */
-            T_lbl_8043B210 *vT_lbl_8043B2102 = (T_lbl_8043B210 *)lbl_8043B210;
-            temp_f1 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * vT_lbl_8043B2102->f44);
+            temp_f1 = arg0->f2F7C - ((f32)lbl_8043B210.f0 * lbl_8043B210.f44);
             arg0->f2F7C = temp_f1;
             if (temp_f1 < 0.0f) {
                 arg0->f2F78 = 3;
@@ -589,8 +583,7 @@ block_43:
             }
             break;
         case 3:                                     /* switch 3 */
-            T_lbl_8043B210 *vT_lbl_8043B2103 = (T_lbl_8043B210 *)lbl_8043B210;
-            temp_f2_3 = arg0->f2F7C - ((f32) (u32)lbl_8043B210[0] * vT_lbl_8043B2103->f44);
+            temp_f2_3 = arg0->f2F7C - ((f32)lbl_8043B210.f0 * lbl_8043B210.f44);
             arg0->f2F7C = temp_f2_3;
             if (temp_f2_3 < 0.0f) {
                 arg0->f2F74 = 0;

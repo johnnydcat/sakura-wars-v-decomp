@@ -1,5 +1,6 @@
 /* Functions from 0x8000D224 to 0x8000D6D8, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/S8000B7A4.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803DFE00.h"
@@ -1027,7 +1028,7 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 u8 lbl_8043A210[4096] = {0};
-s32 lbl_8043B210[24] = {0};
+T_lbl_8043B210 lbl_8043B210 = {0};
 
 extern const u32 lbl_803B3948[30];
 extern const u8 lbl_803B3A98[40];

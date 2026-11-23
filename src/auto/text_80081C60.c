@@ -1,5 +1,6 @@
 /* Functions from 0x80081C60 to 0x800822E8, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T80081E5C_p: object behind PushFloatArg80081E5C:list, PushIntArg80081E5C:list, PushIntArg80081E5C:q, MrsSmooth_SaveHsl:p (inferred from its accesses, s51) */
@@ -99,14 +100,8 @@ void fn_80081D10(MrsSmooth *arg0, f32 farg0, f32 farg1) {
     arg0->f4 |= 0x8000;
 }
 
-typedef struct T80081D4C_e {
-    M2C_UNK f0;
-    u8 p4[0x40];
-    f32 f44;
-    u8 p48[0x18];
-} T80081D4C_e;
 void MrsSmooth_Phase2Pre(MrsSmooth *arg0) {
-    extern T80081D4C_e lbl_8043B210;
+    extern T_lbl_8043B210 lbl_8043B210;
     f32 temp_f2;
     f32 temp_f1;
     f32 max;

@@ -1,5 +1,6 @@
 /* Functions from 0x800E3D24 to 0x800E57D4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cls/Obj803ED438.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -24,16 +25,10 @@ typedef struct Obj803F72C0_fC0 { Obj803F72C0_fC0_MEMBERS } Obj803F72C0_fC0;
     struct Obj803F72C0_f21C *f21C;
 typedef struct T800E4A6C_arg0 { T800E4A6C_arg0_MEMBERS } T800E4A6C_arg0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj803F72C0_f21C Obj803F72C0_f21C;
 typedef struct T_fn_800E4204_map T_fn_800E4204_map;
 typedef struct T_fn_800E4204_atlas T_fn_800E4204_atlas;
 typedef struct T_fn_800E4A6C_value T_fn_800E4A6C_value;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj803F72C0_f21C_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

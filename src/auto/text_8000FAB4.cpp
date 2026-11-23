@@ -1,5 +1,6 @@
 /* Functions from 0x8000FAB4 to 0x80010514, a part of text_8000FAB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S80010514.h"
 #include "cls/Obj803B34A0.h"
@@ -85,14 +86,6 @@ extern s32 lbl_8056FDA0;
 
 extern const u32 lbl_803B3E58[4];
 
-typedef struct Unk8000F39C {
-    u32 unk0;
-    u16 unk4, unk6;
-    f32 unk8, unkC, unk10, unk14;
-    u32 unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
-    f32 unk40, unk44, unk48, unk4C;
-    u32 unk50, unk54, unk58, unk5C;
-} Unk8000F39C;
 
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
@@ -339,14 +332,14 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8036ECC4(void *, f32, f32);
     void HyScreen_SetScale(void *, f32, f32);
     void fn_8036ED04(void *, f32, f32);
-    extern Unk8000F39C lbl_8043B210;
+    extern T_lbl_8043B210 lbl_8043B210;
     Vec4_8003EB0C a;
     u32 b[4];
     Vec4_8003EB0C c;
     S80362BB0 *p; S80362BB0_f120 *q; void *v;
     S80362C34 *p3; S80362BB0 *p4;
     VTask *q2;
-    Unk8000F39C *cfg;
+    T_lbl_8043B210 *cfg;
     if (arg0) {
         *(Vec4_8003EB0CWords *)&a = *(Vec4_8003EB0CWords *)lbl_803B3E58;
         b[0]=0; b[1]=0; b[2]=0; b[3]=0;
@@ -382,15 +375,15 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             HyEnv_CommitAttr(p);
             q=p->f120;
             q->f4D=(arg2&7)|(q->f4D&0xF8);
-            if((s32)cfg->unk18==2 || (s32)cfg->unk18==4 || (s32)cfg->unk18==6) {
-                HyScreen_SetCenter((void *)arg0->f4,(f32)cfg->unk4/2.0f,(f32)cfg->unk6);
-                fn_8036ECC4((void *)arg0->f4,cfg->unk48,cfg->unk4C);
+            if((s32)cfg->f18==2 || (s32)cfg->f18==4 || (s32)cfg->f18==6) {
+                HyScreen_SetCenter((void *)arg0->f4,(f32)cfg->f4/2.0f,(f32)cfg->f6);
+                fn_8036ECC4((void *)arg0->f4,cfg->f48,cfg->f4C);
             } else {
-                HyScreen_SetCenter((void *)arg0->f4,(f32)cfg->unk4/2.0f,(f32)cfg->unk6/2.0f);
-                fn_8036ECC4((void *)arg0->f4,cfg->unk48,cfg->unk4C);
+                HyScreen_SetCenter((void *)arg0->f4,(f32)cfg->f4/2.0f,(f32)cfg->f6/2.0f);
+                fn_8036ECC4((void *)arg0->f4,cfg->f48,cfg->f4C);
             }
-            HyScreen_SetScale((void *)arg0->f4,cfg->unk8,cfg->unkC);
-            fn_8036ED04((void *)arg0->f4,cfg->unk10,cfg->unk14);
+            HyScreen_SetScale((void *)arg0->f4,cfg->f8,cfg->fC);
+            fn_8036ED04((void *)arg0->f4,cfg->f10,cfg->f14);
             c.w=1.0f; c.x=1.0f; c.y=1.0f; c.z=1.0f;
             HyLight_SetAmbient(arg0->fC,&c);
             arg0->f0->f28=(void *)arg0->f4;
@@ -632,7 +625,7 @@ void GnkMainHeapFree(s32 arg0, s32 arg1);
 
 s32 GnkGetSystemParam(void);
 
-extern Unk8000F39C lbl_8043B210;
+extern T_lbl_8043B210 lbl_8043B210;
 
 static f32 fn_80059F90(f32 arg0) {
     u32 u;

@@ -1,5 +1,6 @@
 /* Functions from 0x800ADEE0 to 0x800AED0C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/GnuParts.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -79,13 +80,8 @@ typedef struct S800AE5E8_next { S800AE5E8_next_MEMBERS } S800AE5E8_next;
     S800AECB8_var_r5 *f8;
 typedef struct S800AECB8_var_r5 { S800AECB8_var_r5_MEMBERS } S800AECB8_var_r5;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800AE768_temp_r3 T_fn_800AE768_temp_r3;
 typedef struct T_fn_800ADEE0_arg1 T_fn_800ADEE0_arg1;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800AE768_temp_r3_MEMBERS \
     u8 p0[0x110]; \
     s32 f110;
@@ -264,7 +260,7 @@ HyAttr_SetFlags(mgr->f120,-1,8);
 HyEnv_SetMatrix(mgr,result);
 enabled=(mgr->f120->f10>>11)&1;
 if(enabled) { HyEnv_CommitAttr(mgr); HyAttr_SetFlags(mgr->f120,-0x801,0); }
-AbkPlayer_Calc((s32)arg0->f120,arg0->f114*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44));
+AbkPlayer_Calc((s32)arg0->f120,arg0->f114*((f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44));
 AbkPlayer_Draw((s32)arg0->f120);
 fn_8001AAF0((s32)arg0->f120);
 if(enabled) { HyEnv_CommitAttr(mgr); HyAttr_SetFlags(mgr->f120,-1,0x800); }

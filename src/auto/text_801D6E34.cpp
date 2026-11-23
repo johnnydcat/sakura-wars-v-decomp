@@ -1,5 +1,6 @@
 /* Functions from 0x801D6E34 to 0x801D73BC, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/GnuParts.h"
 #include "cpp/Obj803DF4E0.hpp"
 
@@ -27,12 +28,6 @@ typedef struct Obj80407A10 { Obj80407A10_MEMBERS } Obj80407A10;
     s32 f38;
 typedef struct S801D73A4 { S801D73A4_MEMBERS } S801D73A4;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
 void *fn_801D6E78(Obj80407A10 *arg0, s32 arg1);
 void fn_801D7060(Obj80407A10 *arg0);

@@ -1,5 +1,6 @@
 /* Functions from 0x80187CF0 to 0x80188938, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/IzPadClient.h"
@@ -40,7 +41,6 @@ typedef struct SlgPadSys {
 } SlgPadSys;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF30 T_lbl_8056FF30;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
@@ -63,10 +63,6 @@ typedef struct T_lbl_8056FFBC {
     u8 f3084[0x20];
     f32 f30A4;
 } T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF30_MEMBERS \
     u8 p0[0x70]; \
     s32 f70;

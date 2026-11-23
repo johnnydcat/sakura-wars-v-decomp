@@ -1,5 +1,6 @@
 /* Functions from 0x800E8938 to 0x800E927C, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -32,14 +33,8 @@ typedef struct LdPotHelp {
 } LdPotHelp;
 #include "cls/Obj803E50C8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj803F76B0_f38 Obj803F76B0_f38;
 typedef struct Obj803F76B0_f50 Obj803F76B0_f50;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj803F76B0_f38_MEMBERS \
     u8 p0[0x44]; \
     struct AbkPlayer *f44; \

@@ -58,7 +58,6 @@ struct Pool_lbl_803C0D70 {
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct Obj803EC830 Obj803EC830;
 typedef struct SlgGarden SlgGarden;
-typedef struct T_fn_8016C368_row T_fn_8016C368_row;
 typedef struct Obj803EC830 Obj803EC830;
 typedef struct T_fn_8016E9B4_arg0 T_fn_8016E9B4_arg0;
 typedef struct T_fn_8016EB3C_arg0 T_fn_8016EB3C_arg0;
@@ -70,10 +69,6 @@ typedef struct T_8016C240_23 T_8016C240_23;
     u8 p0[0xC]; \
     s32 fC;
 struct T_lbl_8056FF94 { T_lbl_8056FF94_MEMBERS };
-#define T_fn_8016C368_row_MEMBERS \
-    u8 p0[0x50]; \
-    void *f50;
-struct T_fn_8016C368_row { T_fn_8016C368_row_MEMBERS };
 #define T_fn_8016E9B4_arg0_MEMBERS \
     u8 p0[0x6C]; \
     struct DelObj10 * f6C;
@@ -200,7 +195,7 @@ void fn_8016C368(SlgGarden *arg0, void *unused1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK GnkDeleteArray(s32);
     u32 k, i, n, j;
-    T_fn_8016C368_row *row;
+    Obj80403590_row *row;
 
     if (arg0->f40) {
         delete (DelObj10 *) arg0->f40;
@@ -234,9 +229,9 @@ void fn_8016C368(SlgGarden *arg0, void *unused1) {
     arg0->f3C = 0;
     if (arg0->f4C) {
         for (i = 0; i < arg0->f5C; i++) {
-            n = ((u32 *)arg0->f50)[i];
+            n = arg0->f50_p[i];
             for (j = 0; j < n; j++) {
-                row = (T_fn_8016C368_row *)((u8 *) arg0->f4C[i] + j * 0x54);
+                row = &arg0->f4C_p[i][j];
                 if (row->f50) {
                     GnkDeleteArray((s32) row->f50);
                     row->f50 = 0;
@@ -278,9 +273,9 @@ void fn_8016C368(SlgGarden *arg0, void *unused1) {
     if (arg0->f24) {
         u32 m;
         for (m = 0; m < ((u32)arg0->f34); m++) {
-            if (((void **)arg0->f24)[m]) {
-                delete (DelObj10 *) ((void **)arg0->f24)[m];
-                ((void **)arg0->f24)[m] = 0;
+            if (arg0->f24_p[m]) {
+                delete arg0->f24_p[m];
+                arg0->f24_p[m] = 0;
             }
         }
         if (arg0->f24) {
@@ -304,9 +299,9 @@ void fn_8016C368(SlgGarden *arg0, void *unused1) {
     if (arg0->f2C) {
         u32 m;
         for (m = 0; m < ((u32)arg0->f34); m++) {
-            if (((void **)arg0->f2C)[m]) {
-                delete (DelObj4 *) ((void **)arg0->f2C)[m];
-                ((void **)arg0->f2C)[m] = 0;
+            if (arg0->f2C_p[m]) {
+                delete arg0->f2C_p[m];
+                arg0->f2C_p[m] = 0;
             }
         }
         if (arg0->f2C) {
@@ -378,10 +373,10 @@ void *IzHeap_Alloc(s32,s32,s32);
 M2C_UNK IzMemCopy(s32,s32,s32);
 extern s32 lbl_8056FF98;
 DelObj10 *x;
-if ((arg0->f24) != 0 && ((s32 *)arg0->f24)[arg1] != 0) {
-if (((DelObj10 **)arg0->f24)[arg1] != 0) {
-delete ((DelObj10 **)arg0->f24)[arg1];
-((DelObj10 **)arg0->f24)[arg1]=0;
+if ((arg0->f24) != 0 && arg0->f24_p[arg1] != 0) {
+if (arg0->f24_p[arg1] != 0) {
+delete arg0->f24_p[arg1];
+arg0->f24_p[arg1]=0;
 }
 }
 if ((arg0->f20) != 0 && arg0->f20[arg1] != 0) {
@@ -390,10 +385,10 @@ GnkDelete(arg0->f20[arg1]);
 arg0->f20[arg1]=0;
 }
 }
-if ((arg0->f2C) != 0 && ((s32 *)arg0->f2C)[arg1] != 0) {
-if (((DelObj4 **)arg0->f2C)[arg1] != 0) {
-delete ((DelObj4 **)arg0->f2C)[arg1];
-((DelObj4 **)arg0->f2C)[arg1]=0;
+if ((arg0->f2C) != 0 && arg0->f2C_p[arg1] != 0) {
+if (arg0->f2C_p[arg1] != 0) {
+delete arg0->f2C_p[arg1];
+arg0->f2C_p[arg1]=0;
 }
 }
 if ((arg0->f28) != 0 && arg0->f28[arg1] != 0) {
@@ -427,9 +422,9 @@ IzMemCopy(*(s32*)((u8*)arg0->f20+off3),(s32)arg3,s3);
 if ((arg0->f24) != 0 && (arg0->f20) != 0 && arg0->f20[arg1] != 0) {
 x=(DelObj10 *)GnkNew(0x7C);
 if(x) x=(DelObj10 *)GnuGro3_ctor(x,(s32)arg0->f20[arg1],0);
-((DelObj10 **)arg0->f24)[arg1]=x;
-if(!((DelObj10 **)arg0->f24)[arg1]) return 0;
-if(arg5) *arg5=(s32)((DelObj10 **)arg0->f24)[arg1];
+arg0->f24_p[arg1]=x;
+if(!arg0->f24_p[arg1]) return 0;
+if(arg5) *arg5=(s32)arg0->f24_p[arg1];
 }
 if (arg4 != 0 && (arg0->f28) != 0) {
 u32 a4,b4,s4;
@@ -442,9 +437,9 @@ IzMemCopy((s32)arg0->f28[arg1],(s32)arg4,s4);
 if ((arg0->f2C) != 0 && (arg0->f28) != 0 && arg0->f28[arg1] != 0) {
 x=(DelObj10 *)AbkNew(0x3C);
 if(x) x=(DelObj10 *)AbkData_ctor(x,arg0->f28[arg1]);
-((DelObj4 **)arg0->f2C)[arg1]=(DelObj4*)x;
-if(!((DelObj4 **)arg0->f2C)[arg1]) return 0;
-if(arg6) *arg6=(s32)((DelObj4 **)arg0->f2C)[arg1];
+arg0->f2C_p[arg1]=(DelObj4*)x;
+if(!arg0->f2C_p[arg1]) return 0;
+if(arg6) *arg6=(s32)arg0->f2C_p[arg1];
 }
 return 1;
 }

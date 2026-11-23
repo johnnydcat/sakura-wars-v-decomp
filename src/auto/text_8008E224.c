@@ -1,5 +1,6 @@
 /* Functions from 0x8008E224 to 0x8008EE00, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T8008E31C_str: object behind MrsBgm_SaveHsl:str (inferred from its accesses, s51) */
@@ -25,12 +26,6 @@ typedef struct Pair { s32 hi,lo; } Pair;
     s32 fA0;
 typedef struct S8008E634 { S8008E634_MEMBERS } S8008E634;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 typedef struct { u32 a, b, c; } Ptmf_8008ED1C;
 typedef struct { u32 id; u32 name; Ptmf_8008ED1C fn; } Ent_8008ED1C;
 extern const Ent_8008ED1C MrsBgm_CommandTable[];

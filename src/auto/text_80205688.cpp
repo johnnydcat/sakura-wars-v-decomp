@@ -1,5 +1,6 @@
 /* Functions from 0x80205688 to 0x80209288, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/S802063A0.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -235,7 +236,6 @@ typedef struct Obj8040A7AC { Obj8040A7AC_MEMBERS } Obj8040A7AC;
     s32 f110;
 typedef struct Obj8040A7B8 { Obj8040A7B8_MEMBERS } Obj8040A7B8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T80208E28_self_fA4 T80208E28_self_fA4;
 typedef struct Obj8040A788_fB0 Obj8040A788_fB0;
 typedef struct Obj8040A7AC_fA4 Obj8040A7AC_fA4;
@@ -248,11 +248,6 @@ typedef struct T_fn_80207050_p30 T_fn_80207050_p30;
 typedef struct T_fn_8020923C_temp_r3_2 T_fn_8020923C_temp_r3_2;
 typedef struct T_80205688_23 T_80205688_23;
 typedef struct T_80205688_25 T_80205688_25;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T80208E28_self_fA4_MEMBERS \
     u8 p0[0x38]; \
     struct T80208E28_self_fA4_f38 *f38; \

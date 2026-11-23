@@ -1,5 +1,6 @@
 /* Functions from 0x800F2FF8 to 0x800F5190, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 typedef struct StrPool_803BC2D0 { char s0[72]; } StrPool_803BC2D0;
 #include "cls/S800F4BA8.h"
 #include "cls/S800F4EEC.h"
@@ -28,7 +29,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct Obj803F8860_f4C Obj803F8860_f4C;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_800F35AC_var_r3 T_fn_800F35AC_var_r3;
@@ -61,16 +61,6 @@ struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
     u8 p0[0xB0]; \
     s32 fB0;
 struct Obj803F8860_f4C { Obj803F8860_f4C_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C; \
-    u8 p40[0x200]; \
-    s32 f240; \
-    u8 p244[0x4]; \
-    u32 f248; \
-    u8 p24C[0x3C]; \
-    s32 f288;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -1068,7 +1058,7 @@ s32 SlgUnitEntThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
         if (fn_8019F8C0(arg0 + 0x34) != 0xD) {
             return 0;
         }
-        return ((s32)gSlgFlag->f248) != 0x3F;
+        return gSlgFlag->f248 != 0x3F;
     }
     return fn_801C8110(arg0, arg1);
 }

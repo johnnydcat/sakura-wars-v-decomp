@@ -1,5 +1,6 @@
 /* Functions from 0x8018F848 to 0x801913E0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 typedef struct S_fn_8019136C_arg0 {
     u8 p0[0x34];
     char f34[0x4];
@@ -52,7 +53,6 @@ typedef struct S_Actor_SubResource_8018F848 { S_Actor_SubResource_8018F848_MEMBE
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -71,12 +71,6 @@ typedef struct T_8018F848_11 T_8018F848_11;
     u8 p60[0x4]; \
     void *f64;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x30]; \
-    s32 f30; \
-    u8 p34[0x8]; \
-    s32 f3C;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x3C];
     s32 f3C;

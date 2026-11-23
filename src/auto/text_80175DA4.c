@@ -1,5 +1,6 @@
 /* Functions from 0x80175DA4 to 0x80179580, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Variant.h"
 #include "cls/SlgEvent.h"
 #include "cls/Obj803ECB00.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -153,16 +154,6 @@ void *GnkNew(s32);
 
 extern T_lbl_8056FF88 *gSlgMain;
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    struct Obj80403C88_f2B0 *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
 
 M2C_UNK IzFree(void *,M2C_UNK);
 
@@ -835,7 +826,7 @@ T_fn_80176B74_target *target=gSlgMain ? gSlgMain->f98:NULL;
 target=target->f58;
 if(target==NULL) {
 b.obj=NULL; b.value.i=-1; b.type=0;
-if(b.obj!=NULL) { if(--b.obj->f8==0) IzFree(0,0); }
+if(b.obj!=NULL) { if(--b.obj_r->f8==0) IzFree(0,0); }
 b.obj=NULL;
 arg0->f2BC|=0x80;
 ScrValue_Assign(arg0->f29C,&b);
@@ -872,7 +863,7 @@ T_fn_80176D08_target *target=gSlgMain ? gSlgMain->f98:NULL;
 target=target->f58;
 if(target==NULL) {
 b.obj=NULL; b.value.i=-1; b.type=0;
-if(b.obj!=NULL) { if(--b.obj->f8==0) IzFree(0,0); }
+if(b.obj!=NULL) { if(--b.obj_r->f8==0) IzFree(0,0); }
 b.obj=NULL;
 arg0->f2BC|=0x80;
 ScrValue_Assign(arg0->f29C,&b);

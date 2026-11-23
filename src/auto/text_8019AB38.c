@@ -1,5 +1,6 @@
 /* Functions from 0x8019AB38 to 0x8019AFF0, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameState.h"
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_8019AB38: first parameter of fn_80197728 */
@@ -16,21 +17,7 @@ typedef struct S_fn_80197728_8019AB38 { S_fn_80197728_8019AB38_MEMBERS } S_fn_80
 typedef struct Obj80405E40 { Obj80405E40_MEMBERS } Obj80405E40;
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_fn_8019AB38_obj T_fn_8019AB38_obj;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0xC]; \
-    s32 f18; \
-    u8 p1C[0x10]; \
-    s32 f2C; \
-    s32 f30; \
-    u8 p34[0x2CC]; \
-    u8 f300[0x100]; \
-    u8 p400[0xC0];
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_fn_8019AB38_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;

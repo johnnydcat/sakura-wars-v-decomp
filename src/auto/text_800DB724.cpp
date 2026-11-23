@@ -1,5 +1,6 @@
 /* Functions from 0x800DB724 to 0x800DCA10, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 typedef struct StrPool_803BA620 { char s0[13]; char sD[19]; } StrPool_803BA620;
 #include "cls/Obj803ED734.h"
 #include "cls/Obj803ED438.h"
@@ -19,7 +20,6 @@ typedef struct Vfn_800DBBF0_1_arg0 { u8 p0[0x68]; Obj803DFE00V *f68; } Vfn_800DB
 typedef struct Obj803ED770_f70 Obj803ED770_f70;
 typedef struct Obj803ED728_f80 Obj803ED728_f80;
 typedef struct S800DC998_f54 S800DC998_f54;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 #define Obj803ED770_f70_MEMBERS \
     u8 p0[0x50]; \
     u64 f50;
@@ -35,10 +35,6 @@ struct Obj803ED728_f80 { Obj803ED728_f80_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct S800DC998_f54 { S800DC998_f54_MEMBERS };
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern const StrPool_803BA620 lbl_803BA620;
 
 extern u32 SysMainTitle_vtbl[14];
@@ -715,7 +711,7 @@ void SysMainTitle_Phase2Pre(Obj803ED728 *arg0) {
     extern T_lbl_8043B210 lbl_8043B210;
 
     if (arg0->f80->f40 == 0) {
-        fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44);
+        fn_800D7EF0(arg0, ((M2C_UNK *)&lbl_8043B210), (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44);
         SysTaskBase_RunState(arg0);
     }
     fn_800DC788(arg0);

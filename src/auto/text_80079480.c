@@ -1,5 +1,6 @@
 /* Functions from 0x80079480 to 0x8007BEA0, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cls/GnuParts.h"
 #include "cls/HyBase.h"
@@ -73,7 +74,6 @@ typedef struct MrsPlaneParts {
     S80079C30 *f110;
 } MrsPlaneParts;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_80079C30_temp_r7 T_fn_80079C30_temp_r7;
 typedef struct T_fn_8007AFAC_value T_fn_8007AFAC_value;
 typedef struct T_fn_8007BB70_arg0 T_fn_8007BB70_arg0;
@@ -81,11 +81,6 @@ typedef struct T_fn_8007BB70_arg0_fC4 T_fn_8007BB70_arg0_fC4;
 typedef struct T_AppendGroup79_str T_AppendGroup79_str;
 typedef struct T_fn_8007AFAC_value_fD8 T_fn_8007AFAC_value_fD8;
 typedef struct T_80079480_8 T_80079480_8;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x40]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_80079C30_temp_r7_MEMBERS \
     u8 p0[0xC]; \
     s16 fC; \

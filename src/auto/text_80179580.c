@@ -1,5 +1,6 @@
 /* Functions from 0x80179580 to 0x8017A34C, a part of text_80179570.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Variant.h"
 #include "cls/GameGlobals.h"
 #include "cls/S8019C7D0.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -145,16 +146,6 @@ typedef struct {
     void *field2B0;
 } Obj_80178FB4;
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    struct T_lbl_8056FFBC_f68 *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
 
 typedef struct {
     u8 pad0[0x10];
@@ -272,7 +263,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF68 *gSlgFlag;
 Variant b;Variant a;T_lbl_8056FFBC_f68 *obj; s32 count,value;u32 param=gSlgMain?((u32)gSlgMain->f8C):0;
 if(!param) {b.obj=NULL; b.value.i=0; b.type=0;
-if(b.obj!=NULL) {if(--b.obj->f8==0) IzFree(0,0);}
+if(b.obj!=NULL) {if(--b.obj_r->f8==0) IzFree(0,0);}
 b.obj=NULL; arg0->f2BC|=0x80;
 ScrValue_Assign((s32)arg0+0x29C,&b);
 if(&b.obj!=NULL) {obj=b.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}} else {
@@ -283,7 +274,7 @@ if(value<0) {fn_8016FB80(1);obj=gSlgWork->f68;}
 else {fn_8016FB80(2);fn_8016F954(value);obj=SlgUnits_FindEntryById(gSlgWork->f64,value);}
 if(obj && obj->f454!=gSlgFlag->f8) fn_8019C7D0(gSlgMain,obj->f454,0);
 a.obj=NULL; a.value.i=1; a.type=0;
-if(a.obj!=NULL) {if(--a.obj->f8==0) IzFree(0,0);}
+if(a.obj!=NULL) {if(--a.obj_r->f8==0) IzFree(0,0);}
 a.obj=NULL; arg0->f2BC|=0x80;
 ScrValue_Assign((s32)arg0+0x29C,&a);
 if(&a.obj!=NULL) {obj=a.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
@@ -323,7 +314,7 @@ void fn_8017980C(S80179634 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -363,7 +354,7 @@ void fn_80179980(S80179634 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -405,7 +396,7 @@ void fn_80179A58(S80179634 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -447,7 +438,7 @@ void fn_80179B4C(S80179634 *arg0) {
     v.value.i = 1;
     v.type = 0;
     if (v.obj != NULL) {
-        if (--v.obj->f8 == 0) {
+        if (--v.obj_r->f8 == 0) {
             IzFree(0, 0);
         }
     }
@@ -513,7 +504,7 @@ extern T_lbl_8056FFC8 *gSlgRoot;
  fn_8016FB80(self->saved2DC);
  v.obj=NULL;v.value.i=1;v.type=0;
  if(v.obj!=NULL){
-  if(--v.obj->f8==0){
+  if(--v.obj_r->f8==0){
    IzFree(0,0);
   }
  }

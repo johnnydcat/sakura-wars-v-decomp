@@ -1,5 +1,6 @@
 /* Functions from 0x800E728C to 0x800E85D8, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/MrsUnit.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -18,13 +19,8 @@ typedef struct Str803BB998 { char s0[0x8]; char s8[0x12]; char s1A[0x14]; char s
     s32 f98[1];
 typedef struct T800E74D4_p { T800E74D4_p_MEMBERS } T800E74D4_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800E76A0_obj T_fn_800E76A0_obj;
 typedef struct T_fn_800E773C_gtp T_fn_800E773C_gtp;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800E76A0_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -51,7 +47,7 @@ s32 MrsGetUnit(s32);
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 void *GnkTask_New(s32);
 
@@ -150,8 +146,8 @@ void *LdPhotoViewer_ctor(LdPhotoViewer *arg0) {
 
     ((M2C_UNK (*)(void *))LdViewerBase_ctor)(arg0);
     arg0->f10 = ((u8 *)LdPhotoViewer_vtbl);
-    GnuTextParts_ctor((u8 *) arg0 + 0xA4);
-    GnuTextBuf_ctor((u8 *) arg0 + 0x1B8, 1, 1);
+    GnuTextParts_ctor(&arg0->fA4);
+    GnuTextBuf_ctor(&arg0->f1B8, 1, 1);
     zero = 0;
     arg0->f98 = (void *)zero;
     arg0->f9C = (Obj803F7620_f9C *)zero;
@@ -207,7 +203,7 @@ void LdPhotoViewer_Phase3Pre(LdPhotoViewer *arg0) {
     HyEnv_GetMatrix(gHyCurrentEnv);
     IzMtx_Identity();
     if (arg0->f4 & 0x4000) {
-        fn_800BA014((u8 *) arg0 + 0x1B8);
+        fn_800BA014(&arg0->f1B8);
     }
     fn_800AEDE4(sp8, -1);
 }
@@ -290,9 +286,9 @@ T_fn_800E76A0_obj *obj;
 s32 count;
 str=0;
 IzString_Format(&str,lbl_803BB998.s0,arg0->f260+1,arg0->f264);
-GnuTextBuf_Clear((void *)((s32)arg0+0x1B8));
+GnuTextBuf_Clear(&arg0->f1B8);
 if(str) text=str->fC; else text=gIzEmptyString;
-GnuTextBuf_Print((u8 *)arg0+0x1B8,text);
+GnuTextBuf_Print(&arg0->f1B8,text);
 obj=str;
 if(obj) {
 count=obj->f8-1;
@@ -381,7 +377,7 @@ void LdPhotoViewer_StateLoad(LdPhotoViewer *arg0) {
         f = vT_fn_800E773C_f982->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        GnuTextBuf_SetText((s32)arg0 + 0x1B8, arg0->fA0, 0);
+        GnuTextBuf_SetText((s32)&arg0->f1B8, arg0->fA0, 0);
         LdPhotoViewer_SetPageText(arg0);
         if (arg0->f94 != NULL) {
             ((Obj803DFE00V *)arg0->f94)->m800074F8();
@@ -526,8 +522,7 @@ void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
         arg0->f58++;
         break;
     case 18:
-        T_lbl_8043B210 *vT_lbl_8043B210 = (T_lbl_8043B210 *)lbl_8043B210;
-        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B210->f44;
+        dt = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -550,8 +545,7 @@ void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
         arg0->f58++;
         break;
     case 19:
-        T_lbl_8043B210 *vT_lbl_8043B2102 = (T_lbl_8043B210 *)lbl_8043B210;
-        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2102->f44;
+        dt = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -585,8 +579,7 @@ void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
         arg0->f58++;
         break;
     case 23:
-        T_lbl_8043B210 *vT_lbl_8043B2103 = (T_lbl_8043B210 *)lbl_8043B210;
-        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2103->f44;
+        dt = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -609,8 +602,7 @@ void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
         arg0->f58++;
         break;
     case 24:
-        T_lbl_8043B210 *vT_lbl_8043B2104 = (T_lbl_8043B210 *)lbl_8043B210;
-        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2104->f44;
+        dt = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;
@@ -625,8 +617,7 @@ void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
         arg0->f58++;
         break;
     case 51:
-        T_lbl_8043B210 *vT_lbl_8043B2105 = (T_lbl_8043B210 *)lbl_8043B210;
-        dt = (f32)(u32)lbl_8043B210[0] * vT_lbl_8043B2105->f44;
+        dt = (f32)lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->f270 -= dt;
         if (arg0->f270 > 0.0f) {
             break;

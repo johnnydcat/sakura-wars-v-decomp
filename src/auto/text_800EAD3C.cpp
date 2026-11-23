@@ -1,5 +1,6 @@
 /* Functions from 0x800EAD3C to 0x800EB9F4, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/IzPadClient.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -31,7 +32,6 @@ typedef struct Obj803F7748 {
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F7748_f38 Obj803F7748_f38;
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800EAEF8_v T_fn_800EAEF8_v;
 typedef struct T_fn_800EB1A4_self T_fn_800EB1A4_self;
 typedef struct T_fn_800EB2A8_obj T_fn_800EB2A8_obj;
@@ -44,10 +44,6 @@ typedef struct Obj803F7748_f38 {
     u8 p54[0x4];
     struct T_fn_800EAEF8_v *f58;
 } Obj803F7748_f38;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 typedef struct T_fn_800EAEF8_v {
     u8 p0[0x8];
     T_fn_800EAEF8_v *f8;
@@ -93,7 +89,7 @@ M2C_UNK GnkEnvPop();
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 M2C_UNK GnkTask_dtor(void *, s32);
 M2C_UNK GnkTask_Delete(void *);
@@ -197,7 +193,6 @@ void fn_800EAE3C(Obj803F7748 *arg0) {
 }
 
 void fn_800EAEF8(Obj803F7748 *arg0) {    volatile Obj803F7748 *varg0 = arg0;
-    T_lbl_8043B210 *lbl_8043B210_s;
 
 void *AbkPlayer_ctor(f32);
 M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
@@ -211,7 +206,7 @@ void fn_800EB2A8(Obj803F7748 *);
 void fn_800EB24C(Obj803F7748 *);
 M2C_UNK AbkPlayer_Calc(s32,f32);
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 void *p;
 Obj803F7748_f38 *o;
 T_fn_800EAEF8_v *v;
@@ -277,8 +272,7 @@ break;
 if(((void*)arg0->f3C)) {
 GnkEnvPush();
 fn_8000FCF8();
-    lbl_8043B210_s = (T_lbl_8043B210 *)lbl_8043B210;
-AbkPlayer_Calc(((s32)arg0->f3C),(f32)(u32)lbl_8043B210[0]*lbl_8043B210_s->f44);
+AbkPlayer_Calc(((s32)arg0->f3C),(f32)lbl_8043B210.f0*lbl_8043B210.f44);
 GnkEnvPop();
 }
 }

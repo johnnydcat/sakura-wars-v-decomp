@@ -56,7 +56,7 @@ void SlgUnitSys_SetActive(void *, s32, s32);
 static inline void ResetSlot_801C4808(s32 slot) {
  extern s32 lbl_8056FF6C;
  extern T_lbl_8056FF68 *gSlgFlag;
- if (!lbl_8056FF6C) ((s32 *)gSlgFlag)[slot]=0;
+ if (!lbl_8056FF6C) gSlgFlag->w[slot]=0;
 }
 
 #include "ActorSpawnVt.h"
@@ -129,7 +129,7 @@ void fn_801BE388(SlgUnitYubirobo *arg0, s32 arg1) {
         return;
     }
     if (lbl_8056FF6C == 0) {
-        *(s32 *) (((s32)gSlgFlag) + (index + 0x90) * 4) = arg1 != 0;
+        gSlgFlag->w[(u32)(index + 0x90)] = arg1 != 0;
     }
 }
 

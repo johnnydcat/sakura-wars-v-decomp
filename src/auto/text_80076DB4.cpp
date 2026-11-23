@@ -1,5 +1,6 @@
 /* Functions from 0x80076DB4 to 0x80078680, a part of text_80076DB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -38,14 +39,9 @@ typedef struct S800772C8 { S800772C8_MEMBERS } S800772C8;
 /* MrsGrLoader: vtable MrsGrLoader_vtbl (auto/text_80076DB4.c); ctor/dtor MrsGrLoader_ctor, MrsGrLoader_dtor; alloc size 0x58 */
 #include "cls/GnuFile.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_lbl_8056FE00 T_lbl_8056FE00;
 typedef struct T_fn_8007752C_temp_r3 T_fn_8007752C_temp_r3;
 typedef struct T_fn_8007823C_table T_fn_8007823C_table;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_lbl_8056FE00_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -274,7 +270,7 @@ f32 fn_8007738C(void) {
 
 f32 fn_800773EC(void) {
     extern T_lbl_8043B210 lbl_8043B210;
-    return (f32) ((u32 *)&lbl_8043B210)[0] * lbl_8043B210.f44;
+    return (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
 }
 
 void *MrsBlink_dtor(void *arg0, s32 arg1) {

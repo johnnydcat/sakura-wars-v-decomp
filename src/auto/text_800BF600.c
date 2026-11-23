@@ -1,14 +1,10 @@
 /* Functions from 0x800BF600 to 0x800BFEDC, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/HySysParam.h"
 #include "cls/GnuWipe.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800BFCB8_p T_fn_800BFCB8_p;
-#define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800BFCB8_p_MEMBERS \
     u8 p0[0x5A0]; \
     s32 f5A0; \
@@ -225,7 +221,7 @@ f32 IzUtoF(s32);
 s32 a,b,offset,done,i;
 f32 x,y,denom;
 done=0; i=0; offset=0;
-arg0->f90=arg0->speed*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44)+arg0->f90;
+arg0->f90=arg0->speed*((f32)(u32)lbl_8043B210.f0*lbl_8043B210.f44)+arg0->f90;
 while(i<arg0->f88) {
 denom=IzUtoF(arg0->f80);
 x=1.0f-(arg0->f90-IzUtoF(i))/denom;
