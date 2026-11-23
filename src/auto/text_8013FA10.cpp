@@ -57,7 +57,7 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 #define T_fn_8013F7CC_cur_MEMBERS \
     u8 p0[0x80]; \
     u32 f80; \
-    void *f84;
+    u32 *f84;
 struct T_fn_8013F7CC_cur { T_fn_8013F7CC_cur_MEMBERS };
 #define T_fn_8013F7CC_p_MEMBERS \
     u8 p0[0x9C]; \
@@ -265,9 +265,9 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013FA10 *owner, s32 id, s
     return entry->f4;
 }
 
-static inline void *GetFF88Field80(void) {
+static inline T_fn_8013F7CC_cur *GetFF88Field80(void) {
     extern T_lbl_8056FF88 *lbl_8056FF88;
-    return lbl_8056FF88 != 0 ? ((Obj80406808 *)(*(void **) &lbl_8056FF88))->f80 : NULL;
+    return lbl_8056FF88 != 0 ? (T_fn_8013F7CC_cur *)((Obj80406808 *)(*(void **) &lbl_8056FF88))->f80 : 0;
 }
 
 void fn_8013F95C(void);
@@ -288,9 +288,9 @@ void fn_8013F7CC(void) {
     extern const f32 lbl_80572E9C;
     struct { s32 a; f32 b; } buf;
     u32 index;
-    void *list;
+    u32 *list;
     T_fn_8013F7CC_p *p;
-    void *cur;
+    T_fn_8013F7CC_cur *cur;
     u32 slot;
     s32 n;
     s32 diff;
@@ -300,19 +300,19 @@ void fn_8013F7CC(void) {
 
     if (GetFF88Field80() != NULL) {
         cur = GetFF88Field80();
-        index = M2C_FIELD(lbl_8056FF68, u32 *, (lbl_8056FF68->f8 + 0xB0) * 4) & 0xF;
-        if (index >= (u32) ((T_fn_8013F7CC_cur *)cur)->f80) {
+        index = (&lbl_8056FF68->f0)[(u32)(lbl_8056FF68->f8 + 0xB0)] & 0xF;
+        if (index >= (u32) cur->f80) {
             slot = 0;
         } else {
-            list = ((T_fn_8013F7CC_cur *)cur)->f84;
+            list = cur->f84;
             if (list != NULL) {
-                slot = ((s32 *)list)[index];
+                slot = list[index];
             } else {
                 slot = 0;
             }
         }
         if (slot != 0) {
-            p = (T_fn_8013F7CC_p *)fn_8019F2E8((void *)((s32)lbl_8056FFBC + 0x64), (long)0x4E3A, (long)0);
+            p = (T_fn_8013F7CC_p *)fn_8019F2E8((void *)((s32)&lbl_8056FFBC->f64_s), (long)0x4E3A, (long)0);
             if (p != NULL) {
                 diff = lbl_8056FF68->f244 - p->f9C;
                 n = diff + 1;
@@ -562,7 +562,7 @@ s32 fn_8013FE0C(Obj80400ED8 *arg0) {
     table = (T_fn_8013FE0C_table *)(lbl_8056FF88 ? lbl_8056FF88->f80 : 0);
     base = (T_lbl_8056FF68 *)lbl_8056FF68;
     idx = base->f8 + 0xB0;
-    index = ((u32 *) base)[idx] & 15;
+    index = (&base->f0)[idx] & 15;
     if (index < table->f80) {
         entries = table->f84;
         if (entries && entries[index]) fn_8039E270(entries[index], matrix);
@@ -610,7 +610,7 @@ case 0x4E3E:base=13;break;
 case 0x4E3F:base=40;break;
 default:return;
 }
-actor=(Obj80400ED8 *)fn_8019F2E8((s32)lbl_8056FFBC + 0x64,arg1,0);
+actor=(Obj80400ED8 *)fn_8019F2E8((s32)&lbl_8056FFBC->f64_s,arg1,0);
 owner=(UnkSelectionOwner*)fn_801B4334((s32)arg0,0x186A1);
 ratio=0.0f;
 if(actor) ratio=ActorRatio40024(actor,ratio);
@@ -651,7 +651,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     s32 value;
     Obj803EC3F8_entry *entry;
     Obj80406808 *obj;
-    void *actor;
+    Obj80406E20 *actor;
     s32 val;
     void **p;
     u32 i;
@@ -683,9 +683,9 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
         }
     }
     obj = (Obj80406808 *)fn_801B3700(arg0->f2C, value, 0x186A2, 1);
-    actor = arg0->f2C;
+    actor = (Obj80406E20 *)arg0->f2C;
     fn_801C8D28(actor);
-    fn_8039E270(&obj->f114, (u8 *) actor + 0x150);
+    fn_8039E270(&obj->f114, actor->f150);
     obj->fE8_1 |= 2;
     if (((u32)arg0->f2C->f9C) == 4U) {
         val = 2;
@@ -695,7 +695,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     ((V4 *) (&obj->f14))->v03(val + 0x2710, 1);
     fn_8013F7CC();
     i = 0;
-    p = (void **) ((s32)lbl_8056FFBC + 0x228);
+    p = (void **)lbl_8056FFBC->f228;
     while (i < lbl_8056FFBC->f3B4) {
         Obj80406808 *o = (Obj80406808 *)(*p);
         if (o != arg0->f2C) {
@@ -716,7 +716,7 @@ void *fn_80140420(Obj80400EAC *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80400EAC);
         arg0->f14 = &lbl_80400EAC[3];
-        p = (void **)((s32)lbl_8056FFBC + 0x228);
+        p = (void **)lbl_8056FFBC->f228;
         if (p != NULL) {
             for (i = 0; i < lbl_8056FFBC->f3B4; p++, i++) {
                 obj = (Obj80406808 *)*p;

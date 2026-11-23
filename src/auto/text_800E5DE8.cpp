@@ -4,6 +4,11 @@
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803BB698 {
+    /* 0x000 */ char s0[0x10]; /* "def+LONGDAY/EBG" */
+    /* 0x010 */ char s10[0xF]; /* "LD_EBG_BIG.BFX" */
+    /* 0x01F */ u8 pad1F[0x1];
+} Str803BB698;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T800E5DE8_p: object behind fn_800E5DE8:p (inferred from its accesses, s51) */
@@ -45,7 +50,7 @@ typedef struct T_fn_800E63AC_q T_fn_800E63AC_q;
     s16 fA; \
     s16 fC;
 struct T_fn_800E63AC_q { T_fn_800E63AC_q_MEMBERS };
-extern const u8 lbl_803BB698[];
+extern const Str803BB698 lbl_803BB698;
 extern const char lbl_803BB6B8[];
 extern const char lbl_803BB6CC[];
 
@@ -284,7 +289,7 @@ fn_8009429C(arg0,&spC);
 return;
 case 0:
 p=fn_8001787C(0x164);
-if(p) p=fn_800AE494(p,(s32)arg0,(s32)lbl_803BB698,(s32)(lbl_803BB698+0x10),1);
+if(p) p=fn_800AE494(p,(s32)arg0,(s32)lbl_803BB698.s0,(s32)(lbl_803BB698.s10),1);
 arg0->f94=(Obj803DFE00 *)p;
 arg0->f58++;
 case 1:
@@ -412,9 +417,9 @@ extern const f32 lbl_80572284 = 640.0f;
 extern const f32 lbl_80572288 = 480.0f;
 
 /* .rodata 803BB698-803BB6E8 */
-extern const u8 lbl_803BB698[32] = {
-    0x64, 0x65, 0x66, 0x2B, 0x4C, 0x4F, 0x4E, 0x47, 0x44, 0x41, 0x59, 0x2F, 0x45, 0x42, 0x47, 0,
-    0x4C, 0x44, 0x5F, 0x45, 0x42, 0x47, 0x5F, 0x42, 0x49, 0x47, 0x2E, 0x42, 0x46, 0x58, 0, 0
+extern const Str803BB698 lbl_803BB698 = {
+    "def+LONGDAY/EBG",
+    "LD_EBG_BIG.BFX"
 };
 extern const char lbl_803BB6B8[20] = "LD_MOVIE_VIEWER.BF1";
 extern const char lbl_803BB6CC[21] = "LD_BATTLE_VIEWER.BF1";

@@ -3,6 +3,15 @@
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C4FFC {
+    /* 0x000 */ char s0[0x18]; /* "Too Many Scroll Planes!" */
+    /* 0x018 */ char s18[0x6]; /* "%d:%d" */
+    /* 0x01E */ char s1E[0xD]; /* "def+ADV/LIPS" */
+    /* 0x02B */ char s2B[0xE]; /* "ADV_ALIPS.BFX" */
+    /* 0x039 */ char s39[0xF]; /* "Fail Load File" */
+    /* 0x048 */ char s48[0xC]; /* "Chunk Error" */
+    /* 0x054 */ u8 pad54[0x8];
+} Str803C4FFC;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* a reference-counted string (StrRef_init / StrRef_release); the text starts at fC */
@@ -468,10 +477,10 @@ void fn_801D48D8(Plaa801D4150 *arg0) {
 
 s32 fn_801D4910(Plaa801D4150 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     void fn_800179FC(void *, const char *, ...);
-    extern const char lbl_803C4FFC[];
+    extern const Str803C4FFC lbl_803C4FFC;
 
     if (arg0->f1D4 >= 8) {
-        fn_800179FC(arg0, lbl_803C4FFC);
+        fn_800179FC(arg0, lbl_803C4FFC.s0);
         return 0;
     }
     arg0->fF4[arg0->f1D4].id = arg1;
@@ -491,7 +500,7 @@ void fn_801D49CC(Plaa801D4150 *arg0) {
     M2C_UNK fn_80360E3C(void);
     M2C_UNK fn_80360EA0(void);
     M2C_UNK fn_8039F0F0(f32, f32, const char *, ...);
-    extern const char lbl_803C4FFC[];
+    extern const Str803C4FFC lbl_803C4FFC;
 
     s32 spC;
     s32 sp8;
@@ -500,7 +509,7 @@ void fn_801D49CC(Plaa801D4150 *arg0) {
         fn_801D472C(arg0, &spC, &sp8, fn_801D6A84(arg0));
         fn_80360E3C();
         fn_80360E18(0xE);
-        fn_8039F0F0(480.0f, 360.0f, lbl_803C4FFC + 0x18, spC, sp8);
+        fn_8039F0F0(480.0f, 360.0f, lbl_803C4FFC.s18, spC, sp8);
         fn_80360EA0();
     }
 }
@@ -641,7 +650,7 @@ void fn_800972B8(void*,s32,void*,s32,s32);
 s32 fn_80095D1C(s32);
 void fn_800179FC(void*,const char*,...);
 M2C_UNK fn_8009429C(void*,s32*);
-extern const char lbl_803C4FFC[];
+extern const Str803C4FFC lbl_803C4FFC;
 
 void *fn_801D6E34(void *,void *); void fn_801D6F6C(void *,s32,s32);
 void *fn_801D73BC(void *,void *); void fn_801D74F8(void *,s32);
@@ -663,14 +672,14 @@ break;
 case 0:
 fn_801D42DC(arg0);fn_801D4290(arg0);
 p=(Obj803DFE00V *)(fn_8001787C(0x168));
-if(p)p=(Obj803DFE00V *)(fn_800AEEC0(p,arg0,lbl_803C4FFC+0x1E,lbl_803C4FFC+0x2B,1,0,0));
+if(p)p=(Obj803DFE00V *)(fn_800AEEC0(p,arg0,lbl_803C4FFC.s1E,lbl_803C4FFC.s2B,1,0,0));
 arg0->f98=(T801D5278_p *)p;
 arg0->f58++;
 case 1:
 flags=arg0->f98->f4;
 if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)) {
-fn_800179FC(arg0,lbl_803C4FFC+0x39);goto reset;
+fn_800179FC(arg0,lbl_803C4FFC.s39);goto reset;
 }
 arg0->f58++;
 case 2:
@@ -681,21 +690,21 @@ file=arg0->f98;
 spr=fn_800A8C9C(file->f48,0x48535052,file->f4C);
 file=arg0->f98;
 tex=fn_800A8C9C(file->f48,0x48544558,file->f4C);
-if(!spr || !tex) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
+if(!spr || !tex) {fn_800179FC(arg0,lbl_803C4FFC.s48);goto reset;}
 p=(Obj803DFE00V *)(fn_8001787C(0x3C));
-if(p)p=(Obj803DFE00V *)(fn_800985C4(p,arg0,spr,tex,lbl_803C4FFC+0x54));
+if(p)p=(Obj803DFE00V *)(fn_800985C4(p,arg0,spr,tex,lbl_803C4FFC.s0+0x54));
 fn_8009625C(arg0->f94->f40,0,p,1);
 file=arg0->f98;
 data=fn_800A8C9C(file->f48,0x41424441,file->f4C);
 file=arg0->f98;
 res=fn_800A8C9C(file->f48,0x41425253,file->f4C);
-if(!data || !res) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
+if(!data || !res) {fn_800179FC(arg0,lbl_803C4FFC.s48);goto reset;}
 p=(Obj803DFE00V *)(fn_8001787C(0x3C));
-if(p)p=(Obj803DFE00V *)(fn_80097D50(p,arg0,data,res,lbl_803C4FFC+0x54));
+if(p)p=(Obj803DFE00V *)(fn_80097D50(p,arg0,data,res,lbl_803C4FFC.s0+0x54));
 fn_8009625C(arg0->f94->f40,1,p,1);
 file=arg0->f98;
 gtpa=fn_800A8C9C(file->f48,0x47545041,file->f4C);
-if(!gtpa) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
+if(!gtpa) {fn_800179FC(arg0,lbl_803C4FFC.s48);goto reset;}
 p=(Obj803DFE00V *)(fn_8001787C(0x40));
 if(p)p=(Obj803DFE00V *)(fn_80098C14(p,arg0,gtpa,0));
 fn_8009625C(arg0->f94->f40,2,p,1);
@@ -703,15 +712,15 @@ file=arg0->f98;
 spr2=fn_800A8D38(file->f48,0x48535052,1,file->f4C);
 file=arg0->f98;
 tex2=fn_800A8D38(file->f48,0x48544558,1,file->f4C);
-if(!spr2 || !tex2) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
+if(!spr2 || !tex2) {fn_800179FC(arg0,lbl_803C4FFC.s48);goto reset;}
 p=(Obj803DFE00V *)(fn_8001787C(0x3C));
-if(p)p=(Obj803DFE00V *)(fn_800985C4(p,arg0,spr2,tex2,lbl_803C4FFC+0x54));
+if(p)p=(Obj803DFE00V *)(fn_800985C4(p,arg0,spr2,tex2,lbl_803C4FFC.s0+0x54));
 fn_8009625C(arg0->f94->f40,3,p,1);
 file=arg0->f98;
 spr3=fn_800A8D38(file->f48,0x48535052,1,file->f4C);
 file=arg0->f98;
 tex3=fn_800A8D38(file->f48,0x48544558,1,file->f4C);
-if(!spr3 || !tex3) {fn_800179FC(arg0,lbl_803C4FFC+0x48);goto reset;}
+if(!spr3 || !tex3) {fn_800179FC(arg0,lbl_803C4FFC.s48);goto reset;}
 p=(Obj803DFE00V *)(fn_8001787C(0x5C));
 if(p)p=(Obj803DFE00V *)(fn_800B82D0(p,arg0,spr3,tex3));
 arg0->f1E4=p;
@@ -1276,12 +1285,13 @@ __declspec(section ".ctors") static void (*const lbl_803B3150)(void) = (void (*)
 #pragma force_active reset
 
 extern const u32 lbl_803C4FE0[7] = { 0xC8EFC38F, 0xC8DD928A, 0xC8C198B6, 0xC8C79ADA, 0xC89F91E9, 0xC8DAF8FF, 0xC8746AFF };
-extern const char lbl_803C4FFC[92] = 
-    "Too Many Scroll Planes!\0"
-    "%d:%d\0"
-    "def+ADV/LIPS\0"
-    "ADV_ALIPS.BFX\0"
-    "Fail Load File\0"
-    "Chunk Error\0\0\0\0\0\0\0\0";
+extern const Str803C4FFC lbl_803C4FFC = {
+    "Too Many Scroll Planes!",
+    "%d:%d",
+    "def+ADV/LIPS",
+    "ADV_ALIPS.BFX",
+    "Fail Load File",
+    "Chunk Error"
+};
 
 } /* extern "C" */

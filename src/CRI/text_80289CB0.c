@@ -45,10 +45,15 @@ s32 cvFsGetNumTr(void *arg0);
 
 s32 cvFsIsAvailableRetry(void *arg0);
 
+typedef struct Str803D2868 {
+    /* 0x000 */ char s0[0xB]; /* "pfs_cvfs.c" */
+    /* 0x00B */ char sB[0xC]; /* "pfsCvfsSeek" */
+    /* 0x017 */ u8 pad17[0x1];
+} Str803D2868;
 void pfsCvfsSeek(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK cvFsSeek(s32, s32, s32);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
-    extern const char lbl_803D2868[24];
+    extern const Str803D2868 lbl_803D2868;
     s32 mode;
 
     switch (arg2) {
@@ -62,7 +67,7 @@ void pfsCvfsSeek(s32 arg0, s32 arg1, s32 arg2) {
         mode = 2;
         break;
     default:
-        fn_8028FD98(lbl_803D2868, 0x8A, lbl_803D2868 + 0xB, 0, -100);
+        fn_8028FD98(lbl_803D2868.s0, 0x8A, lbl_803D2868.sB, 0, -100);
         return;
     }
     cvFsSeek(arg0, arg1, mode);
@@ -137,6 +142,7 @@ extern void *lbl_803D27F8[];
 s32 fn_8028FD98(const char *arg0,s32 arg1,const char *arg2,s32 arg3,s32 arg4);
 
 __declspec(section ".rodata") void *lbl_803D27F8[28] = { &fn_80289D98, 0, 0, 0, 0, 0, &pfsCvfsSeek, &fn_80289D04, &fn_80289D08, 0, &fn_80289D0C, &fn_80289D10, &fn_80289D68, 0, &fn_80289D6C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &fn_80289D70, &fn_80289DBC };
-const char lbl_803D2868[24] = 
-    "pfs_cvfs.c\0"
-    "pfsCvfsSeek\0";
+const Str803D2868 lbl_803D2868 = {
+    "pfs_cvfs.c",
+    "pfsCvfsSeek"
+};

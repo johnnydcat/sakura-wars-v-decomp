@@ -9,6 +9,13 @@
 #include "cls/Obj803ED438.h"
 #include "cls/Obj80439724.h"
 
+typedef struct Str803DE080 {
+    /* 0x000 */ char s0[0x2E]; /* "Warning!! : Sound Group [%d] is loading yet!\n" */
+    /* 0x02E */ char s2E[0x1D]; /* "Sound Group [%d] is loaded.\n" */
+    /* 0x04B */ char s4B[0x20]; /* "Sound Group [%d] can not load.\n" */
+    /* 0x06B */ char s6B[0x2A]; /* "[Goz][War] %s File Read Error...Retrying." */
+    /* 0x095 */ u8 pad95[0x3];
+} Str803DE080;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S8000C4E0: first parameter of fn_8000C4E0, fn_8000C5EC, fn_8000CB78 */
@@ -197,11 +204,12 @@ void *lbl_803DE048[14] = {
     fn_803ABC74, fn_803ABC78, fn_803ABC7C, fn_803ABC80,
     fn_803ABC88, fn_800074F8
 };
-char lbl_803DE080[0x98] =
-    "Warning!! : Sound Group [%d] is loading yet!\n\0"
-    "Sound Group [%d] is loaded.\n\0"
-    "Sound Group [%d] can not load.\n\0"
-    "[Goz][War] %s File Read Error...Retrying.";
+Str803DE080 lbl_803DE080 = {
+    "Warning!! : Sound Group [%d] is loading yet!\n",
+    "Sound Group [%d] is loaded.\n",
+    "Sound Group [%d] can not load.\n",
+    "[Goz][War] %s File Read Error...Retrying."
+};
 char lbl_803DE118[11] = "BGM001.adx";
 char lbl_803DE124[11] = "BGM002.adx";
 char lbl_803DE130[11] = "BGM003.adx";
@@ -743,7 +751,7 @@ if(lbl_8056FC40==arg0) {
 if(arg0->f34==2) {
 if(OSGetIdleThread()!=0) { DVDCancelAll(); OSSetIdleFunction(0,0,0,0); }
 fn_80011F48(arg0->f58,0);
-OSReport(lbl_803DE080,arg0->f58);
+OSReport(lbl_803DE080.s0,arg0->f58);
 arg0->f34=5;
 }
 lbl_8056FC40=NULL;
@@ -762,21 +770,21 @@ void fn_8000D418(Unk8000D224 *arg0) {
         if (lbl_8056FC40 == 0) {
             lbl_8056FC40 = arg0;
             if (OSGetIdleThread() != 0) OSSetIdleFunction(0, 0, 0, 0);
-            arg0->unk64 = OSSetIdleFunction((s32)fn_8000D544, (s32)&arg0->unk58, (s32)(lbl_8043A210 + 0x1000), 0x1000);
+            arg0->unk64 = OSSetIdleFunction((s32)fn_8000D544, (s32)&arg0->unk58, (s32)(lbl_8043A210 + sizeof(lbl_8043A210)), sizeof(lbl_8043A210));
             arg0->unk34 = 2;
         }
         break;
     case 2:
         if (OSGetIdleThread() == 0) {
             if (self->f60 != 0) {
-                OSReport(lbl_803DE080 + 0x2E, arg0->unk58.unk0);
+                OSReport(lbl_803DE080.s2E, arg0->unk58.unk0);
                 arg0->unk34 = 5;
                 lbl_8056FC40 = 0;
                 arg0->unk64 = 0;
                 arg0->unk4 &= 0x7FFFFFFF;
                 return;
             }
-            OSReport(lbl_803DE080 + 0x4B, arg0->unk58.unk0);
+            OSReport(lbl_803DE080.s4B, arg0->unk58.unk0);
             arg0->unk34 = 5;
             lbl_8056FC40 = 0;
             arg0->unk64 = 0;

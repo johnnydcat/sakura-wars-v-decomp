@@ -185,7 +185,7 @@ void *fn_80116D8C(Obj803FCC94 *arg0) {
     s32 id;
     fn_801A3E10(arg0);
     arg0->f10 = lbl_803FCC94;
-    arg0->f34 = ((u8 *)lbl_803FCC94) + 0x38;
+    arg0->f34 = &lbl_803FCC94[14];
     fn_801C1B48(arg0, ((u8 *)lbl_803FCC94));
     id = arg0->f94;
     arg0->f4CC = -1;
@@ -223,7 +223,7 @@ void *fn_80116E6C(s32 arg0) {
     if (temp_r3 != NULL) {
         fn_801C61A4(temp_r3, arg0);
         temp_r3->f10 = lbl_803FCB90;
-        temp_r3->f34 = ((u8 *)lbl_803FCB90) + 0x38;
+        temp_r3->f34 = &lbl_803FCB90[14];
     }
     return temp_r3;
 }
@@ -313,7 +313,7 @@ void fn_801170B8(Obj803FCC94 *arg0) {
     fn_803ABC68(arg0);
     if (!(arg0->f4 & 0x40000000)) {
         fn_80117164(arg0);
-        if (fn_8019F2E8((void *)(((s32)lbl_8056FFBC) + 0x64), arg0->f4D0 + 0xFA6, 0) != 0) {
+        if (fn_8019F2E8((void *)((s32)&lbl_8056FFBC->f64_s), arg0->f4D0 + 0xFA6, 0) != 0) {
             arg0->f48 = 2;
             arg0->fAC |= 0x200;
             arg0->f54 &= 0xFFFFDFFF;
@@ -480,7 +480,7 @@ void *fn_80117560(Obj803FCBEC *arg0, Obj803FCC94 *unused1, s32 unused2, s32 unus
 
     fn_80194B70(arg0);
     arg0->f10 = lbl_803FCBEC;
-    arg0->f34 = ((u8 *)lbl_803FCBEC) + 0x38;
+    arg0->f34 = &lbl_803FCBEC[14];
     arg0->f4C->f84 = 0xF;
     arg0->f94 = -1;
     if ((s32)arg0->f4C->f184 == 0) {
@@ -628,7 +628,7 @@ void fn_80117888(Obj803FCBEC *arg0) {
         fn_801B3040(a, arg0->f94, -1);
         fn_8016FB80(2);
         fn_8016F954(arg0->f94);
-        b = (S801B3040 *)fn_8019F284(((s32)lbl_8056FFBC) + 0x64, arg0->f94);
+        b = (S801B3040 *)fn_8019F284((s32)&lbl_8056FFBC->f64_s, arg0->f94);
         if (b != NULL) {
             b->fB0 &= ~4;
         }

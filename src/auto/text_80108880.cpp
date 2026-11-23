@@ -7,6 +7,11 @@
 #include "cls/S801B3040.h"
 #include "cpp/Obj80406E20.hpp"
 
+typedef struct Str803BC9E8 {
+    /* 0x000 */ char s0[0x22]; /* "[SLG][Think] Start Kusakage Tail." */
+    /* 0x022 */ char s22[0x20]; /* "[SLG][Think] End Kusakage Tail." */
+    /* 0x042 */ u8 pad42[0x6];
+} Str803BC9E8;
 extern "C" {
 s32 fn_801C4220(void *);
 void fn_801C410C(void *, s32, s32, s32);
@@ -358,7 +363,7 @@ s32 fn_80108C0C(Obj803FB560 *arg0, void *arg1, s32 arg2) {
 M2C_UNK fn_801474CC(void *,s32,s32,s32);
 M2C_UNK fn_8019F2E8(s32, s32, s32);
 void *fn_800A6B60();
-extern void *lbl_803FB560[]; extern const u8 lbl_803BC9E8[];
+extern void *lbl_803FB560[]; extern const Str803BC9E8 lbl_803BC9E8;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 T_lbl_8056FFC8_f5C *obj; BOOL inactive;
 fn_801474CC((void*)arg0,(s32)arg1,10,arg2);
@@ -376,7 +381,7 @@ obj=(T_lbl_8056FFC8_f5C *)fn_8019F2E8((s32)&lbl_8056FFBC->f64,6,0);
 if(obj && SelectionStateIs(obj,0)) arg0->fF8=1; else arg0->fF8=0;
 obj=(T_lbl_8056FFC8_f5C *)fn_800A6B60();
 obj->f18|=0x0EF08000;
-fn_8000ECA8(((u8 *)lbl_803BC9E8));
+fn_8000ECA8(((u8 *)lbl_803BC9E8.s0));
 return (s32)arg0;
 }
 
@@ -387,7 +392,7 @@ M2C_UNK fn_80108D5C(Obj803FB560 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     extern void *lbl_803FB560[];
-    extern const u8 lbl_803BC9E8[];
+    extern const Str803BC9E8 lbl_803BC9E8;
     T_lbl_8056FFC8_f5C *temp_r3;
 
     if (arg0 != NULL) {
@@ -396,7 +401,7 @@ M2C_UNK fn_80108D5C(Obj803FB560 *arg0, s32 arg1) {
         fn_801B3A84(((s32)arg0->f2C), 0x2710);
         temp_r3 = (T_lbl_8056FFC8_f5C *)fn_800A6B60();
         temp_r3->f18 &= 0xF10F7FFF;
-        fn_8000ECA8(((u8 *)lbl_803BC9E8) + 0x22);
+        fn_8000ECA8(((u8 *)lbl_803BC9E8.s0) + 0x22);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -1171,6 +1176,9 @@ extern const f32 lbl_8057270C = -250.0f;  /* 0x8057270C */
 extern const f32 lbl_80572710 = -15.0f;
 
 /* data (moved from auto_data/rodata_803BC810.c) */
-extern const u8 lbl_803BC9E8[72] = "[SLG][Think] Start Kusakage Tail.\000[SLG][Think] End Kusakage Tail.";
+extern const Str803BC9E8 lbl_803BC9E8 = {
+    "[SLG][Think] Start Kusakage Tail.",
+    "[SLG][Think] End Kusakage Tail."
+};
 
 } /* extern "C" */

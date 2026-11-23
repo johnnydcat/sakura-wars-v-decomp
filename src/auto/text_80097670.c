@@ -26,7 +26,7 @@ typedef struct Obj803EAE50 { Obj803EAE50_MEMBERS } Obj803EAE50;
     s32 fC;
 typedef struct S800977B0_p1 { S800977B0_p1_MEMBERS } S800977B0_p1;
 extern const u8 lbl_80571AA8[];
-extern void * lbl_803EADD8[];
+extern struct T_lbl_803EADD8 lbl_803EADD8;
 extern void * lbl_803EAE18[];
 extern void * lbl_803EAE28[];
 
@@ -58,7 +58,7 @@ M2C_UNK fn_80097670(Obj803EAE18 *arg0, s32 arg1) {
     p->f114 = 0;
     p->f10 = lbl_803EAE28;
     p->f110 = 0;
-    arg0->f18 = lbl_803EADD8;
+    arg0->f18 = &lbl_803EADD8;
     return (M2C_UNK) arg0;
 }
 
@@ -118,36 +118,38 @@ s32 fn_800977E4(s32 arg0) {
 }
 
 /* ---- text_800977EC.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
-extern void *lbl_803EAE44[];
-extern void *lbl_803EAE50[];
-
-typedef struct { f32 x, y, z; } Vec800977EC;
-typedef struct {
-    u32 unk0, unk4;
-    Vec800977EC v8;
-    u8 pad14[8];
-    Vec800977EC v1C;
-    u8 pad28[8];
-    Vec800977EC v30;
-    u8 pad3C[0x30];
-} Obj800977EC;
-extern const Vec800977EC lbl_803C9750;
+/* a pointer to member function: {this adjustment, vtable offset (-1: not virtual), function} */
+typedef struct { s32 this_delta; s32 vtbl_off; void *func; } Ptmf800977EC;
+/* lbl_803EADD8: the static table the initialiser fills (three member-function pointers) */
+typedef struct T_lbl_803EADD8 {
+    u32 unk0;
+    void *unk4;
+    Ptmf800977EC v8;
+    u32 f14;
+    const char *f18;
+    Ptmf800977EC v1C;
+    u8 pad28[0x8];
+    Ptmf800977EC v30;
+    u8 pad3C[0x4];
+} T_lbl_803EADD8;
+typedef struct { Ptmf800977EC ptmf; u8 pad[0x4]; } Ptmf800977EC_padded;
+extern const Ptmf800977EC lbl_803C9750;
 
 extern void fn_800B7230();
 extern void fn_800B74E0();
 extern void fn_800B7520();
 extern const char lbl_803B8868[];
 
-void *lbl_803EADD8[0x10] = { (void *)0x00000001, (void *)&lbl_80571AA8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000100, (void *)&lbl_803B8868, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+T_lbl_803EADD8 lbl_803EADD8 = { 1, (void *)&lbl_80571AA8, { 0, 0, 0 }, 0x100, lbl_803B8868, { 0, 0, 0 }, { 0 }, { 0, 0, 0 }, { 0 } };
 void *lbl_803EAE18[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8009773C, (void *)fn_800977E4 };
 void *lbl_803EAE28[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800976E4, (void *)fn_800977C8, (void *)fn_800B74E0, (void *)fn_800B7520, (void *)fn_800B7230 };
-void *lbl_803EAE44[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800977A8 };
-void *lbl_803EAE50[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)fn_800977B0, (void *)0x00000000 };
+Ptmf800977EC lbl_803EAE44 = { 0, -1, (void *)fn_800977A8 };
+Ptmf800977EC_padded lbl_803EAE50 = { { 0, -1, (void *)fn_800977B0 }, { 0 } };
 
 void fn_800977EC(void) {
-    ((Obj800977EC *)lbl_803EADD8)[0].v8 = (*(Vec800977EC *)lbl_803EAE44);
-    ((Obj800977EC *)lbl_803EADD8)[0].v1C = (*(Vec800977EC *)lbl_803EAE50);
-    ((Obj800977EC *)lbl_803EADD8)[0].v30 = lbl_803C9750;
+    lbl_803EADD8.v8 = lbl_803EAE44;
+    lbl_803EADD8.v1C = lbl_803EAE50.ptmf;
+    lbl_803EADD8.v30 = lbl_803C9750;
 }
 
 #pragma force_active on

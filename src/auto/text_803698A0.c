@@ -133,7 +133,7 @@ void fn_803699FC(Obj80438C20 *arg0, const f32 *arg1) {
     fn_80369D3C(arg0, 0);
 }
 
-s32 fn_80369A9C(S80369938 *arg0, S8036A1C8 *arg1) {
+s32 fn_80369A9C(S8036A1C8 *arg0, S8036A1C8 *arg1) {
     f32 fn_8036A1C8(void *);
     M2C_UNK fn_80388418(void *, void *);
     s32 result;
@@ -141,7 +141,7 @@ s32 fn_80369A9C(S80369938 *arg0, S8036A1C8 *arg1) {
     result = 0;
     if ((arg0->f4 & 0x20000000) && (arg1->f4 & 0x20000000)) {
         fn_8036A1C8(arg1);
-        fn_80388418((u8 *) arg0 + 0x3C, arg1->f3C);
+        fn_80388418(arg0->f3C, arg1->f3C);
         result = 1;
     }
     return result;
@@ -169,14 +169,14 @@ void fn_80369B24(s32 arg0, s32 arg1) {
     fn_80388220(arg1, arg0 + 0x3C, arg0);
 }
 
-void fn_80369B34(void *arg0,const T_lbl_803D8D38 *arg1) {
+void fn_80369B34(S8036A1C8 *arg0,const T_lbl_803D8D38 *arg1) {
 void fn_8038810C(void*,void*);
 CollVec4 vec;
 f32 z,y,x;
 x=arg1->f0;y=arg1->f4;z=arg1->f8;
 ((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;
 vec.x=x;vec.y=y;vec.z=z;
-fn_8038810C((u8*)arg0+0x3C,&vec);
+fn_8038810C(arg0->f3C,&vec);
 }
 
 void fn_80369B88(s32 arg0, T_lbl_803D8D38 *arg1) {

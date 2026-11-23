@@ -341,6 +341,55 @@ s32 ADXF_LoadPartitionNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, T_fn_8022C98C_entry *arg7, s32 a8, s32 a9, s32 a10);
 
+typedef struct Str803CA7C8 {
+    /* 0x000 */ char s0[0x37]; /* "E9040801:partition ID is range outside.(adxf_ChkPrmPt)" */
+    /* 0x037 */ char s37[0x2A]; /* "E9040802:'ptinfo' is NULL.(adxf_ChkPrmPt)" */
+    /* 0x061 */ char s61[0x3C]; /* "E20040917 : It is impossible to load AFS files in parallel." */
+    /* 0x09D */ char s9D[0x26]; /* "E2005121504 : NULL pointer is passed." */
+    /* 0x0C3 */ char sC3[0x2B]; /* "E1110701:'tmpbuf' is null.(load partition)" */
+    /* 0x0EE */ char sEE[0x28]; /* "E1110702:'tbsize' <= 0.(load partition)" */
+    /* 0x116 */ char s116[0x2F]; /* "E0042401:multi-load partition.(load partition)" */
+    /* 0x145 */ char s145[0x2A]; /* "E9040804:can't open file.(load partition)" */
+    /* 0x16F */ char s16F[0x27]; /* "E9040832:'adxf' is NULL.(adxf_GetStat)" */
+    /* 0x196 */ char s196[0x33]; /* "E0041303:illigal parameter 'ptid'.(adxf_GetPtStat)" */
+    /* 0x1C9 */ char s1C9[0x34]; /* "E0120401:'buf' isn't 32byte alignment.(adxf_ReadNw)" */
+    /* 0x1FD */ char s1FD[0x4]; /* "AFS" */
+    /* 0x201 */ char s201[0x37]; /* "E0040701:Unacceptable format(not AFS).(adxf_GetPtStat)" */
+    /* 0x238 */ char s238[0x36]; /* "E0040702:Unacceptable number of file.(adxf_GetPtStat)" */
+    /* 0x26E */ char s26E[0x44]; /* "E2122501:AFS file has 128MB or more of inside file.(adxf_Get" */
+    /* 0x2B2 */ char s2B2[0x34]; /* "E04041201:not enough ADXF handle (adxf_CreateAdxFs)" */
+    /* 0x2E6 */ char s2E6[0x35]; /* "E02111001:can't create stm handle (adxf_CreateAdxFs)" */
+    /* 0x31B */ char s31B[0x3B]; /* "E9081901:illigal parameter fname=null.(adxf_SetFileInfoEx)" */
+    /* 0x356 */ char s356[0x2B]; /* "E9040828:'adxf' is NULL.(adxf_GetFsizeSct)" */
+    /* 0x381 */ char s381[0x26]; /* "E2005121501 : NULL pointer is passed." */
+    /* 0x3A7 */ char s3A7[0x26]; /* "E2005121502 : NULL pointer is passed." */
+    /* 0x3CD */ char s3CD[0x26]; /* "E2005121503 : NULL pointer is passed." */
+    /* 0x3F3 */ char s3F3[0x28]; /* "E9040811:'adxf' is NULL.(adxf_ReadSj32)" */
+    /* 0x41B */ char s41B[0x2B]; /* "E9040812:'nsct'is negative.(adxf_ReadSj32)" */
+    /* 0x446 */ char s446[0x25]; /* "E9040813:'sj'is NULL.(adxf_ReadSj32)" */
+    /* 0x46B */ char s46B[0x28]; /* "E9040816:'adxf' is NULL.(adxf_ReadNw32)" */
+    /* 0x493 */ char s493[0x2C]; /* "E9040817:'nsct' is negative.(adxf_ReadNw32)" */
+    /* 0x4BF */ char s4BF[0x2F]; /* "E2006080701:Buffer size must be less than 2GB." */
+    /* 0x4EE */ char s4EE[0x27]; /* "E9040818:'buf' is NULL.(adxf_ReadNw32)" */
+    /* 0x515 */ char s515[0x2B]; /* "E9040821:'sj' must be NULL.(adxf_ReadNw32)" */
+    /* 0x540 */ char s540[0x24]; /* "E9040822:'adxf' is NULL.(adxf_Stop)" */
+    /* 0x564 */ char s564[0x29]; /* "E9040823:'adxf->stm' is NULL.(adxf_Stop)" */
+    /* 0x58D */ char s58D[0x26]; /* "E2092301:'adxf' is NULL.(adxf_StopNw)" */
+    /* 0x5B3 */ char s5B3[0x2B]; /* "E2092302:'adxf->stm' is NULL.(adxf_StopNw)" */
+    /* 0x5DE */ char s5DE[0x24]; /* "E9040825:'adxf' is NULL.(adxf_Seek)" */
+    /* 0x602 */ char s602[0x27]; /* "E9040826:'type' is illigal.(adxf_Seek)" */
+    /* 0x629 */ char s629[0x24]; /* "E9040827:'adxf' is NULL.(ADXF_Tell)" */
+    /* 0x64D */ char s64D[0x2F]; /* "E2005101910:'adxf' is NULL.(adxf_GetFsizeByte)" */
+    /* 0x67C */ char s67C[0x31]; /* "E2005101911:'adxf' is NULL.(adxf_GetFsizeByte64)" */
+    /* 0x6AD */ char s6AD[0x2C]; /* "E9040830:'adxf' is NULL.(adxf_GetNumReqSct)" */
+    /* 0x6D9 */ char s6D9[0x2D]; /* "E9040831:'adxf' is NULL.(adxf_GetNumReadSct)" */
+    /* 0x706 */ char s706[0x27]; /* "E9040828:Partition ID is out of range." */
+    /* 0x72D */ char s72D[0x33]; /* "E2008110501:Loading of partition is not completed." */
+    /* 0x760 */ char s760[0x22]; /* "E9040828:File ID is out of range." */
+    /* 0x782 */ char s782[0x2C]; /* "E0041201:state is reading(ADXF_SetReqRdSct)" */
+    /* 0x7AE */ char s7AE[0x25]; /* "E2005072901: NULL pointer is passed." */
+    /* 0x7D3 */ u8 pad7D3[0x5];
+} Str803CA7C8;
 s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, T_fn_8022C98C_entry *arg7, s32 a8, s32 a9, s32 a10) {
     M2C_UNK ADXERR_CallErrFunc1(s32);
     void *adxf_CreateAdxFs(void);
@@ -353,7 +402,7 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     s32 adxf_GetFnameRangeEx(s32, s32, s32, s32, s32, s32, s32 *);
     void ADXSTM_BindFileNw(void *, s32, s32, s32, s64);
     void fn_80249920(s32, M2C_UNK, s32, s32);
-    extern const u8 lbl_803CA7C8[];
+    extern const Str803CA7C8 lbl_803CA7C8;
     S8022B43C *p;
     CriLogEntry *entry;
     void *handle;
@@ -365,7 +414,7 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 
     sp8 = arg4;
     if (lbl_8044ED6C == 2) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x61));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s61));
         return -1;
     }
     p = lbl_8044ED64;
@@ -383,7 +432,7 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         if (p != NULL) {
             for (;;) {
                 if (p == NULL) {
-                    ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x9D));
+                    ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s9D));
                     ret = 0;
                 } else {
                     ret = fn_8022F00C(p->f4);
@@ -418,20 +467,20 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     lbl_8044ED68 = -1;
     lbl_8044ED6C = 1;
     if (a8 == 0) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0xC3));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.sC3));
         lbl_8044ED6C = 4;
         return -3;
     }
     if (a9 <= 0) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0xEE));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.sEE));
         lbl_8044ED6C = 4;
         return -3;
     }
     if ((u32) arg0 > 0xFF) {
-        ADXERR_CallErrFunc1((s32) lbl_803CA7C8);
+        ADXERR_CallErrFunc1((s32) lbl_803CA7C8.s0);
         ret = -3;
     } else if ((void *) arg7 == NULL) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x37));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s37));
         ret = -3;
     } else {
         ret = 0;
@@ -441,7 +490,7 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         return ret;
     }
     if (lbl_8044ED68 >= 0) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x116));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s116));
         lbl_8044ED6C = 4;
         return -1;
     }
@@ -481,7 +530,7 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         lbl_8044ED58 = lbl_8044ED58 % 16 + 1;
         lbl_8044ED64 = p;
         if (p == NULL) {
-            ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x145));
+            ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s145));
             lbl_8044ED6C = 4;
             return -1;
         }
@@ -522,7 +571,7 @@ s32 adxf_LoadPtBothNw(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         lbl_8044ED58 = lbl_8044ED58 % 16 + 1;
         lbl_8044ED64 = p;
         if (p == NULL) {
-            ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x145));
+            ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s145));
             lbl_8044ED6C = 4;
             return -1;
         }
@@ -554,7 +603,7 @@ s32 ADXF_GetPtStat(s32 arg0) {
 s32 adxf_GetPtStat(s32 arg0);
 
 s32 adxf_GetPtStat(s32 arg0) {
-extern const u8 lbl_803CA7C8[];
+extern const Str803CA7C8 lbl_803CA7C8;
 M2C_UNK ADXERR_CallErrFunc1(s32); void ADXCRS_Enter(void); void ADXCRS_Leave(void);
 s32 fn_8022F00C(void*); s32 fn_8022F04C(void*); s32 fn_8022BF7C(S8022B43C *);
 M2C_UNK ADXT_ExecFsSvr(void); void ADXSTM_ReleaseFile(void*); M2C_UNK ADXSTM_Destroy();
@@ -658,7 +707,7 @@ s32 fn_8022BC30(S8022B43C *,s32,s32);
     var_r26 = 0;
     var_r27 = 0;
     if (arg0 != game) {
-        ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x196));
+        ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s196));
         return -3;
     }
     active=lbl_8044ED64;
@@ -666,7 +715,7 @@ s32 fn_8022BC30(S8022B43C *,s32,s32);
         return lbl_8044ED6C;
     }
     if (lbl_8044ED64 == 0) {
-        ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x16F));
+        ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s16F));
         var_r31 = -3;
     } else {
         var_r31 = lbl_8044ED64->f1;
@@ -679,7 +728,7 @@ s32 fn_8022BC30(S8022B43C *,s32,s32);
     cur = lbl_8044ED64;
     ADXCRS_Enter();
     if (cur == 0) {
-        ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x9D));
+        ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));
         var_r25 = 0;
     } else {
         var_r25 = fn_8022F00C(cur->f4);
@@ -691,7 +740,7 @@ s32 fn_8022BC30(S8022B43C *,s32,s32);
     if (var_r31 == 1) {
         readBuffer=(s32)lbl_8044ED70; readSize=lbl_8044ED74; readHandle=lbl_8044ED64;
         if (readBuffer & 0x1F) {
-            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x1C9));
+            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s1C9));
             var_r3 = -3;
         } else {
             var_r3 = fn_8022BC30((S8022B43C *)((s32)readHandle),readSize,readBuffer);
@@ -712,7 +761,7 @@ s32 fn_8022BC30(S8022B43C *,s32,s32);
             if (first != 0) {
 loop_22:
                 if (first == 0) {
-                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x9D));
+                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));
                     var_r3_2 = 0;
                 } else {
                     var_r3_2 = fn_8022F00C(first->f4);
@@ -761,8 +810,8 @@ loop_22:
     }
     if ((s32) temp_r30->f8 == 0) {
         temp_r4 = lbl_8044ED70;
-        if (memcmp((void*)temp_r4, (void*)(lbl_803CA7C8 + 0x1FD), 3) != 0) {
-            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x201));
+        if (memcmp((void*)temp_r4, lbl_803CA7C8.s1FD, 3) != 0) {
+            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s201));
             lbl_8044ED6C = 4;
             p = lbl_8044ED64;
             temp_r7_3.value = lbl_8044ED58 % 16;
@@ -779,7 +828,7 @@ loop_22:
             if (p != 0) {
 loop_43:
                 if (p == 0) {
-                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x9D));
+                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));
                     var_r3_3 = 0;
                 } else {
                     var_r3_3 = fn_8022F00C(p->f4);
@@ -816,7 +865,7 @@ loop_43:
         }
         temp_r5 = __rlwimi(__rlwimi(__rlwimi(temp_r4->f4,temp_r4->f5,8,16,23),temp_r4->f6,16,8,15),temp_r4->f7,24,0,7);
         if (temp_r5 > 0x10000) {
-            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x238));
+            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s238));
             lbl_8044ED6C = 4;
             p = lbl_8044ED64;
             temp_r7_5.value = lbl_8044ED58 % 16;
@@ -833,7 +882,7 @@ loop_43:
             if (p != 0) {
 loop_57:
                 if (p == 0) {
-                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x9D));
+                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));
                     var_r3_4 = 0;
                 } else {
                     var_r3_4 = fn_8022F00C(p->f4);
@@ -900,7 +949,7 @@ block_77:
             var_r7 += 1;
         }
         if (var_r7 & 0xFFFF0000) {
-            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x26E));
+            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s26E));
             lbl_8044ED6C = 4;
             p = lbl_8044ED64;
             temp_r7_8.value = lbl_8044ED58 % 16;
@@ -917,7 +966,7 @@ block_77:
             if (p != 0) {
 loop_84:
                 if (p == 0) {
-                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x9D));
+                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));
                     var_r3_6 = 0;
                 } else {
                     var_r3_6 = fn_8022F00C(p->f4);
@@ -971,7 +1020,7 @@ block_97:
             if (p != 0) {
 loop_100:
                 if (p == 0) {
-                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x9D));
+                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));
                     var_r3_7 = 0;
                 } else {
                     var_r3_7 = fn_8022F00C(p->f4);
@@ -1011,7 +1060,7 @@ block_113:
     if (var_r27_2 >= temp_r29) {
         readBuffer=(s32)lbl_8044ED70; readSize=lbl_8044ED74; readHandle=lbl_8044ED64;
         if (readBuffer & 0x1F) {
-            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x1C9));
+            ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s1C9));
             var_r3_8 = -3;
         } else {
             var_r3_8 = fn_8022BC30((S8022B43C *)((s32)readHandle),readSize,readBuffer);
@@ -1033,7 +1082,7 @@ block_113:
             if (p != 0) {
 loop_120:
                 if (p == 0) {
-                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x9D));
+                    ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));
                     var_r3_9 = 0;
                 } else {
                     var_r3_9 = fn_8022F00C(p->f4);
@@ -1068,7 +1117,7 @@ loop_120:
             lbl_8044ED74 = 0;
         } else {
             if (lbl_8044ED64 == 0) {
-                ADXERR_CallErrFunc1((s32)(lbl_803CA7C8 + 0x16F));
+                ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s16F));
                 var_r0 = -3;
             } else {
                 var_r0 = (s8) lbl_8044ED64->f1;
@@ -1084,7 +1133,7 @@ void * adxf_CreateAdxFs(void);
 
 void *adxf_CreateAdxFs(void) {
     extern S8022B43C lbl_8044E4F8[16];
-    extern const u8 lbl_803CA7C8[];
+    extern const Str803CA7C8 lbl_803CA7C8;
     M2C_UNK ADXERR_CallErrFunc1(s32);
     s32 ADXSTM_Create(s32,s32);
     s32 i;
@@ -1096,9 +1145,9 @@ void *adxf_CreateAdxFs(void) {
             break;
         }
     }
-    if (!p) { ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x2B2)); return 0; }
+    if (!p) { ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s2B2)); return 0; }
     p->f4= (void *)(((s32 (*)(s32,s32))ADXSTM_Create)(0,0x100));
-    if (!((s32)p->f4)) { ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x2E6)); return 0; }
+    if (!((s32)p->f4)) { ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s2E6)); return 0; }
     p->f1=1;
     p->f14=0;
     p->f18=0;
@@ -1118,10 +1167,10 @@ void *ADXF_Open(s32 arg0,s32 arg1) {
  void ADXCRS_Leave(void);
  M2C_UNK ADXERR_CallErrFunc1(s32);
  void ADXSTM_BindFileNw(void*,s32,s32,s32,s64);
- extern const u8 lbl_803CA7C8[];
+ extern const Str803CA7C8 lbl_803CA7C8;
  S8022B43C *result; u16 serial; s32 index; T_fn_8022B2A0_entry *entry;
  ADXCRS_Enter();
- if(!arg0) { ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x3CD)); result=0; }
+ if(!arg0) { ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s3CD)); result=0; }
  else {
  index=lbl_8044ED58%16;
  entry=(T_fn_8022B2A0_entry *)(lbl_8044EC38+index*16);
@@ -1136,7 +1185,7 @@ void *ADXF_Open(s32 arg0,s32 arg1) {
  lbl_8044ED58=index+1;
  result=adxf_CreateAdxFs();
  if(result) {
- if(!arg0) ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x381));
+ if(!arg0) ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s381));
  else {
  result->f30=arg1;
  result->f10=0;
@@ -1163,12 +1212,12 @@ s32 fn_8022B43C(S8022B43C *arg0) {
     void ADXCRS_Leave(void);
     M2C_UNK ADXERR_CallErrFunc1(s32);
     s32 fn_8022F00C(void *);
-    extern const u8 lbl_803CA7C8[];
+    extern const Str803CA7C8 lbl_803CA7C8;
     s32 var_r31;
 
     ADXCRS_Enter();
     if (arg0 == NULL) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x9D));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s9D));
         var_r31 = 0;
     } else {
         var_r31 = fn_8022F00C(arg0->f4);
@@ -1185,7 +1234,7 @@ M2C_UNK ADXERR_CallErrFunc1(s32);M2C_UNK ADXT_ExecFsSvr(void);s32 fn_8022BF7C(S8
 M2C_UNK ADXSTM_Destroy();void ADXSTM_ReleaseFile(void*);s32 fn_8022F00C(void*);s32 fn_8022F04C(void*);s32 ADXSTM_GetStat(void*);
 s32 adxf_GetFnameRangeEx(s32,s32,s32,s32,s32,s32,s32*);
 void ADXSTM_BindFile(void*,s32,s32,s32,s64);
-extern T_fn_8022C98C_entry *lbl_8044E838[];extern const u8 lbl_803CA7C8[];
+extern T_fn_8022C98C_entry *lbl_8044E838[];extern const Str803CA7C8 lbl_803CA7C8;
 s32 sp14,sp10,spC,sp8;
 T_fn_8022C98C_entry *device;
 void *handle; T_fn_8022B49C_entry *entry; s32 index; u16 serial;s32 status;S8022B43C *p;
@@ -1217,7 +1266,7 @@ lbl_8044ED38.f6=serial;
 entry->fC=-1;lbl_8044ED58=lbl_8044ED58%16+1;
 if(p){
 for(;;){
-if(!p){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x9D));status=0;}else status=fn_8022F00C(p->f4);
+if(!p){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));status=0;}else status=fn_8022F00C(p->f4);
 if(status==1||fn_8022F04C(p->f4)==0)break;
 ADXT_ExecFsSvr();
 }
@@ -1255,7 +1304,7 @@ M2C_UNK ADXSTM_Destroy();
 void ADXSTM_ReleaseFile(void *);
 s32 fn_8022F00C(void *);
 s32 fn_8022F04C(void *);
-extern const u8 lbl_803CA7C8[];
+extern const Str803CA7C8 lbl_803CA7C8;
 void *handle;
 s32 status;
 u16 serial; T_fn_8022B7E4_entry *entry;
@@ -1272,7 +1321,7 @@ entry->fC=-1;
 lbl_8044ED58=lbl_8044ED58%16+1;
 if(arg0) {
 for(;;) {
-if(!arg0) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x9D));status=0;}
+if(!arg0) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));status=0;}
 else status=fn_8022F00C(arg0->f4);
 if(status==1 || fn_8022F04C(arg0->f4)==0) break;
 ADXT_ExecFsSvr();
@@ -1300,7 +1349,7 @@ void ADXF_CloseAll(void) {
 void ADXCRS_Enter(void); void ADXCRS_Leave(void);
 M2C_UNK ADXERR_CallErrFunc1(s32); M2C_UNK ADXT_ExecFsSvr(void); s32 fn_8022BF7C(S8022B43C *);
 M2C_UNK ADXSTM_Destroy(); void ADXSTM_ReleaseFile(void *); s32 fn_8022F00C(void *); s32 fn_8022F04C(void *);
-extern const u8 lbl_803CA7C8[]; extern S8022B43C lbl_8044E4F8[16];
+extern const Str803CA7C8 lbl_803CA7C8; extern S8022B43C lbl_8044E4F8[16];
 void *handle; s32 status; u16 serial; T_fn_8022B988_entry *entry; s32 i; S8022B43C *p;
 ADXCRS_Enter();
 for(i=0,p=lbl_8044E4F8;i<16;i++,p++) {
@@ -1317,7 +1366,7 @@ entry->fC=-1;
 lbl_8044ED58=lbl_8044ED58%16+1;
 if(p) {
 for(;;) {
-if(!p){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x9D));status=0;} else status=fn_8022F00C(p->f4);
+if(!p){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));status=0;} else status=fn_8022F00C(p->f4);
 if(status==1 || fn_8022F04C(p->f4)==0)break;
 ADXT_ExecFsSvr();
 }
@@ -1384,7 +1433,7 @@ s32 fn_8022BC30(S8022B43C *arg0,s32 arg1,s32 arg2);
 s32 fn_8022BC30(S8022B43C *arg0,s32 arg1,s32 arg2) {
 s32 fn_8022F00C(void *);s32 fn_8022F04C(void *);
 void ADXCRS_Lock(void);void ADXCRS_Unlock(void);
-M2C_UNK ADXERR_CallErrFunc1(s32);extern const u8 lbl_803CA7C8[];
+M2C_UNK ADXERR_CallErrFunc1(s32);extern const Str803CA7C8 lbl_803CA7C8;
 void ADXF_Ocbi(s32,s32);
 s32 adxf_read_sj32(S8022B43C *,s32,void *);
 u16 serial;s32 index;T_fn_8022BC30_entry *entry;s32 index2;T_fn_8022BC30_entry2 *entry2;
@@ -1396,18 +1445,18 @@ entry->f0=4;entry->f1=0;
 entry->f2=serial;
 entry->f4=((s32)arg0);entry->f8=arg1;entry->fC=arg2;
 lbl_8044ED58=index+1;
-if(!((s32)arg0)){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x46B));return -3;}
-if(arg1<0){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x493));return -3;}
-if(arg1>=0x100000){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x4BF));return -3;}
-if(!arg2){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x4EE));return -3;}
+if(!((s32)arg0)){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s46B));return -3;}
+if(arg1<0){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s493));return -3;}
+if(arg1>=0x100000){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s4BF));return -3;}
+if(!arg2){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s4EE));return -3;}
 if((s32)arg0->f1==2)return 0;
 ADXCRS_Lock();
 active=fn_8022F04C(arg0->f4);
-if(!((s32)arg0)){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x9D));status=0;}else status=fn_8022F00C(arg0->f4);
+if(!((s32)arg0)){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));status=0;}else status=fn_8022F00C(arg0->f4);
 ADXCRS_Unlock();
 if(!active && !status){arg0->f1=4;return -1;}
 ADXCRS_Lock();
-if(arg0->f8){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x515));ADXCRS_Unlock();return -1;}
+if(arg0->f8){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s515));ADXCRS_Unlock();return -1;}
 ADXCRS_Unlock();
 bytes=arg1<<11;
 buffer=(void *)SJRBF_Create(arg2,bytes,0);
@@ -1438,12 +1487,12 @@ s32 fn_8022BEFC(s32 arg0, s32 arg1, s32 arg2) {
     void ADXCRS_Leave(void);
     M2C_UNK ADXERR_CallErrFunc1(s32);
     s32 fn_8022BC30(S8022B43C *, s32, s32);
-    extern const u8 lbl_803CA7C8[];
+    extern const Str803CA7C8 lbl_803CA7C8;
     s32 var_r31;
 
     ADXCRS_Enter();
     if (arg2 & 0x1F) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x1C9));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s1C9));
         var_r31 = -3;
     } else {
         var_r31 = fn_8022BC30((S8022B43C *)arg0, arg1, arg2);
@@ -1458,7 +1507,7 @@ s32 fn_8022BF7C(S8022B43C *arg0);
 s32 fn_8022BF7C(S8022B43C *arg0) {
  void ADXSTM_Stop(); void ADXCRS_Lock(void); void ADXCRS_Unlock(void);
  s32 ADXSTM_Tell(void*); void ADXF_Ocbi(s32,s32);
- M2C_UNK ADXERR_CallErrFunc1(s32); extern const u8 lbl_803CA7C8[];
+ M2C_UNK ADXERR_CallErrFunc1(s32); extern const Str803CA7C8 lbl_803CA7C8;
  u16 serial; T_fn_8022BF7C_entry *entry; s32 index2; T_fn_8022BF7C_entry2 *entry2; struct SJ_OBJ *child; s8 state;
  entry=(T_fn_8022BF7C_entry *)(lbl_8044EC38+(lbl_8044ED58%16)*16);
  serial=lbl_8044ED38.fA+1;
@@ -1466,11 +1515,11 @@ s32 fn_8022BF7C(S8022B43C *arg0) {
  entry->f0=5; entry->f1=0;
  entry->f2=serial; entry->f4=arg0;
  entry->f8=-1; entry->fC=-1; lbl_8044ED58=lbl_8044ED58%16+1;
- if(!arg0) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x540));return -3;}
+ if(!arg0) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s540));return -3;}
  state=(s8)arg0->f1;
  if(state==1) return arg0->f10;
  if(state==3) {arg0->f1=1;return arg0->f10;}
- if(!arg0->f4) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x564));return -1;}
+ if(!arg0->f4) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s564));return -1;}
  ADXSTM_Stop((s32)arg0->f4); ADXCRS_Lock();
  arg0->f1C=ADXSTM_Tell(arg0->f4)-arg0->f10;
  if(arg0->f8 && arg0->f2==0) {
@@ -1573,11 +1622,11 @@ s32 adxf_Seek(S8022B43C *arg0, s32 arg1, s32 arg2) {
  M2C_UNK ADXERR_CallErrFunc1(s32); M2C_UNK ADXT_ExecFsSvr(void);
  s32 fn_8022BF7C(S8022B43C *); s32 fn_8022F00C(void *); s32 fn_8022F04C(void *);
  s64 fn_8022FD58(void *);
- extern const u8 lbl_803CA7C8[];
+ extern const Str803CA7C8 lbl_803CA7C8;
  T_fn_8022C480_entry *entry; s32 index; u16 serial;
  s32 result, status, pos, end;
  s32 index2; T_fn_8022C480_entry2 *entry2;
- if(!((s32)arg0)) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x5DE));return -3;}
+ if(!((s32)arg0)) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s5DE));return -3;}
  lbl_8044ED58%=16;
  index=lbl_8044ED58;
  entry=(T_fn_8022C480_entry *)(lbl_8044EC38+index*16);
@@ -1589,11 +1638,11 @@ s32 adxf_Seek(S8022B43C *arg0, s32 arg1, s32 arg2) {
  entry->fC=arg2; lbl_8044ED58=index+1;
  result=arg0->fC;
  if(result==0xFFFFF) {
- if(!((s32)arg0)) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x356));result=-3;}
+ if(!((s32)arg0)) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s356));result=-3;}
  else {
  if(result==0xFFFFF) {
  for(;;) {
- if(!((s32)arg0)){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x9D));status=0;}
+ if(!((s32)arg0)){ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));status=0;}
  else status=fn_8022F00C(arg0->f4);
  if(status==1 || fn_8022F04C(arg0->f4)==0)break;
  ADXT_ExecFsSvr();
@@ -1609,7 +1658,7 @@ s32 adxf_Seek(S8022B43C *arg0, s32 arg1, s32 arg2) {
  if(arg2==0)arg0->f10=arg1;
  else if(arg2==1)arg0->f10+=arg1;
  else if(arg2==2)arg0->f10=arg0->fC+arg1;
- else{ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x602));return -3;}
+ else{ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s602));return -3;}
  pos=arg0->f10;
  if(pos<0)arg0->f10=0;
  else {end=arg0->fC; if(pos>end)arg0->f10=end;}
@@ -1630,17 +1679,17 @@ M2C_UNK ADXT_ExecFsSvr(void);
 s32 fn_8022F00C(void *);
 s32 fn_8022F04C(void *);
 s64 fn_8022FD58(void *);
-extern const u8 lbl_803CA7C8[];
+extern const Str803CA7C8 lbl_803CA7C8;
 s32 status, result;
 ADXCRS_Enter();
 if(arg0==0) {
-ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x356));
+ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s356));
 result=-3;
 } else {
 result=arg0->fC;
 if(result==0xFFFFF) {
 for(;;) {
-if(arg0==0) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8+0x9D));status=0;}
+if(arg0==0) {ADXERR_CallErrFunc1((s32)(lbl_803CA7C8.s9D));status=0;}
 else status=fn_8022F00C(arg0->f4);
 if(status==1 || fn_8022F04C(arg0->f4)==0) break;
 ADXT_ExecFsSvr();
@@ -1658,12 +1707,12 @@ s32 ADXF_GetStat(S8022B43C *arg0) {
     void ADXCRS_Enter(void);
     void ADXCRS_Leave(void);
     M2C_UNK ADXERR_CallErrFunc1(s32);
-    extern const u8 lbl_803CA7C8[];
+    extern const Str803CA7C8 lbl_803CA7C8;
     s32 var_r31;
 
     ADXCRS_Enter();
     if (arg0 == NULL) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x16F));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s16F));
         var_r31 = -3;
     } else {
         var_r31 = arg0->stat;
@@ -1674,27 +1723,27 @@ s32 ADXF_GetStat(S8022B43C *arg0) {
 
 s32 adxf_ChkPrmGfr(u32 arg0, s32 arg1) {
     M2C_UNK ADXERR_CallErrFunc1(s32);
-    extern const u8 lbl_803CA7C8[];
+    extern const Str803CA7C8 lbl_803CA7C8;
     extern T_fn_8022C98C_entry *lbl_8044E838[];
     T_fn_8022C98C_entry *temp_r3;
     s32 temp_r0;
 
     if (arg0 > 0xFF) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x706));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s706));
         return -3;
     }
     temp_r3 = lbl_8044E838[arg0];
     if (temp_r3 == NULL) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x706));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s706));
         return -3;
     }
     temp_r0 = temp_r3->f8;
     if (temp_r0 <= 0) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x72D));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s72D));
         return -3;
     }
     if (arg1 < 0 || arg1 >= temp_r0) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8 + 0x760));
+        ADXERR_CallErrFunc1((s32) (lbl_803CA7C8.s760));
         return -3;
     }
     return 0;
@@ -1892,50 +1941,51 @@ M2C_UNK ADXERR_CallErrFunc1(s32 arg0);
 
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 
-const u8 lbl_803CA7C8[2008] = 
-    "E9040801:partition ID is range outside.(adxf_ChkPrmPt)\0"
-    "E9040802:'ptinfo' is NULL.(adxf_ChkPrmPt)\0"
-    "E20040917 : It is impossible to load AFS files in parallel.\0"
-    "E2005121504 : NULL pointer is passed.\0"
-    "E1110701:'tmpbuf' is null.(load partition)\0"
-    "E1110702:'tbsize' <= 0.(load partition)\0"
-    "E0042401:multi-load partition.(load partition)\0"
-    "E9040804:can't open file.(load partition)\0"
-    "E9040832:'adxf' is NULL.(adxf_GetStat)\0"
-    "E0041303:illigal parameter 'ptid'.(adxf_GetPtStat)\0"
-    "E0120401:'buf' isn't 32byte alignment.(adxf_ReadNw)\0"
-    "AFS\0"
-    "E0040701:Unacceptable format(not AFS).(adxf_GetPtStat)\0"
-    "E0040702:Unacceptable number of file.(adxf_GetPtStat)\0"
-    "E2122501:AFS file has 128MB or more of inside file.(adxf_GetPtStat)\0"
-    "E04041201:not enough ADXF handle (adxf_CreateAdxFs)\0"
-    "E02111001:can't create stm handle (adxf_CreateAdxFs)\0"
-    "E9081901:illigal parameter fname=null.(adxf_SetFileInfoEx)\0"
-    "E9040828:'adxf' is NULL.(adxf_GetFsizeSct)\0"
-    "E2005121501 : NULL pointer is passed.\0"
-    "E2005121502 : NULL pointer is passed.\0"
-    "E2005121503 : NULL pointer is passed.\0"
-    "E9040811:'adxf' is NULL.(adxf_ReadSj32)\0"
-    "E9040812:'nsct'is negative.(adxf_ReadSj32)\0"
-    "E9040813:'sj'is NULL.(adxf_ReadSj32)\0"
-    "E9040816:'adxf' is NULL.(adxf_ReadNw32)\0"
-    "E9040817:'nsct' is negative.(adxf_ReadNw32)\0"
-    "E2006080701:Buffer size must be less than 2GB.\0"
-    "E9040818:'buf' is NULL.(adxf_ReadNw32)\0"
-    "E9040821:'sj' must be NULL.(adxf_ReadNw32)\0"
-    "E9040822:'adxf' is NULL.(adxf_Stop)\0"
-    "E9040823:'adxf->stm' is NULL.(adxf_Stop)\0"
-    "E2092301:'adxf' is NULL.(adxf_StopNw)\0"
-    "E2092302:'adxf->stm' is NULL.(adxf_StopNw)\0"
-    "E9040825:'adxf' is NULL.(adxf_Seek)\0"
-    "E9040826:'type' is illigal.(adxf_Seek)\0"
-    "E9040827:'adxf' is NULL.(ADXF_Tell)\0"
-    "E2005101910:'adxf' is NULL.(adxf_GetFsizeByte)\0"
-    "E2005101911:'adxf' is NULL.(adxf_GetFsizeByte64)\0"
-    "E9040830:'adxf' is NULL.(adxf_GetNumReqSct)\0"
-    "E9040831:'adxf' is NULL.(adxf_GetNumReadSct)\0"
-    "E9040828:Partition ID is out of range.\0"
-    "E2008110501:Loading of partition is not completed.\0"
-    "E9040828:File ID is out of range.\0"
-    "E0041201:state is reading(ADXF_SetReqRdSct)\0"
-    "E2005072901: NULL pointer is passed.\0\0\0\0\0";
+const Str803CA7C8 lbl_803CA7C8 = {
+    "E9040801:partition ID is range outside.(adxf_ChkPrmPt)",
+    "E9040802:'ptinfo' is NULL.(adxf_ChkPrmPt)",
+    "E20040917 : It is impossible to load AFS files in parallel.",
+    "E2005121504 : NULL pointer is passed.",
+    "E1110701:'tmpbuf' is null.(load partition)",
+    "E1110702:'tbsize' <= 0.(load partition)",
+    "E0042401:multi-load partition.(load partition)",
+    "E9040804:can't open file.(load partition)",
+    "E9040832:'adxf' is NULL.(adxf_GetStat)",
+    "E0041303:illigal parameter 'ptid'.(adxf_GetPtStat)",
+    "E0120401:'buf' isn't 32byte alignment.(adxf_ReadNw)",
+    "AFS",
+    "E0040701:Unacceptable format(not AFS).(adxf_GetPtStat)",
+    "E0040702:Unacceptable number of file.(adxf_GetPtStat)",
+    "E2122501:AFS file has 128MB or more of inside file.(adxf_GetPtStat)",
+    "E04041201:not enough ADXF handle (adxf_CreateAdxFs)",
+    "E02111001:can't create stm handle (adxf_CreateAdxFs)",
+    "E9081901:illigal parameter fname=null.(adxf_SetFileInfoEx)",
+    "E9040828:'adxf' is NULL.(adxf_GetFsizeSct)",
+    "E2005121501 : NULL pointer is passed.",
+    "E2005121502 : NULL pointer is passed.",
+    "E2005121503 : NULL pointer is passed.",
+    "E9040811:'adxf' is NULL.(adxf_ReadSj32)",
+    "E9040812:'nsct'is negative.(adxf_ReadSj32)",
+    "E9040813:'sj'is NULL.(adxf_ReadSj32)",
+    "E9040816:'adxf' is NULL.(adxf_ReadNw32)",
+    "E9040817:'nsct' is negative.(adxf_ReadNw32)",
+    "E2006080701:Buffer size must be less than 2GB.",
+    "E9040818:'buf' is NULL.(adxf_ReadNw32)",
+    "E9040821:'sj' must be NULL.(adxf_ReadNw32)",
+    "E9040822:'adxf' is NULL.(adxf_Stop)",
+    "E9040823:'adxf->stm' is NULL.(adxf_Stop)",
+    "E2092301:'adxf' is NULL.(adxf_StopNw)",
+    "E2092302:'adxf->stm' is NULL.(adxf_StopNw)",
+    "E9040825:'adxf' is NULL.(adxf_Seek)",
+    "E9040826:'type' is illigal.(adxf_Seek)",
+    "E9040827:'adxf' is NULL.(ADXF_Tell)",
+    "E2005101910:'adxf' is NULL.(adxf_GetFsizeByte)",
+    "E2005101911:'adxf' is NULL.(adxf_GetFsizeByte64)",
+    "E9040830:'adxf' is NULL.(adxf_GetNumReqSct)",
+    "E9040831:'adxf' is NULL.(adxf_GetNumReadSct)",
+    "E9040828:Partition ID is out of range.",
+    "E2008110501:Loading of partition is not completed.",
+    "E9040828:File ID is out of range.",
+    "E0041201:state is reading(ADXF_SetReqRdSct)",
+    "E2005072901: NULL pointer is passed."
+};

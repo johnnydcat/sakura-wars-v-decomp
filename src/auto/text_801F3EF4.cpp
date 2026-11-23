@@ -4,6 +4,12 @@
 #include "cls/S80362BB0.h"
 #include "cls/S80362C34.h"
 
+typedef struct Str803C7A98 {
+    /* 0x000 */ char s0[0x1E]; /* "[AMV] Create Puppet Error (1)" */
+    /* 0x01E */ char s1E[0x1E]; /* "[AMV] Create Puppet Error (2)" */
+    /* 0x03C */ char s3C[0x1E]; /* "[AMV] Create Puppet Error (3)" */
+    /* 0x05A */ u8 pad5A[0x6];
+} Str803C7A98;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S801F50E4: first parameter of fn_801F50E4; merged: S801F531C */
@@ -198,7 +204,11 @@ extern const AnimEntry7708 lbl_803C7708[18] = {
 static const TexV4_801F4A54 src803C7A68 = { { 1.0f, 1.0f, 1.0f, 1.0f } };
 static const TexV4_801F4A54 src803C7A78 = { { 1.0f, 1.0f, 1.0f, 0.0f } };
 extern const TexV4_801F4A54 lbl_803C7A88 = { { 0.0f, 1.0f, 0.0f, 0.0f } };
-extern const char lbl_803C7A98[0x60] = "[AMV] Create Puppet Error (1)\0[AMV] Create Puppet Error (2)\0[AMV] Create Puppet Error (3)";
+extern const Str803C7A98 lbl_803C7A98 = {
+    "[AMV] Create Puppet Error (1)",
+    "[AMV] Create Puppet Error (2)",
+    "[AMV] Create Puppet Error (3)"
+};
 
 struct VChild {
     u8 pad[0x10];
@@ -454,7 +464,7 @@ M2C_UNK fn_803A1100(f32*,f32*);extern const f32 lbl_80574488,lbl_80574490;
             }
             arg0->f3C = var_r28;
             if (((s32) ((void*)arg0->f68) == 0) || ((s32) ((void*)arg0->f6C) == 0) || ((s32) arg0->f38 == 0) || ((s32) arg0->f40 == 0) || ((s32)var_r28 == 0)) {
-                fn_800179FC(arg0, (void *)lbl_803C7A98);
+                fn_800179FC(arg0, (void *)lbl_803C7A98.s0);
                 goto block_49;
             }
 while ((s32) arg0->f38->f90 != 0) {
@@ -480,7 +490,7 @@ while(i<var_r29) {
             }
             var_r27->f44 = (Obj80438A40 *)var_r28;
             if ((s32)var_r28 == 0) {
-                fn_800179FC(arg0, (void *)(lbl_803C7A98 + 0x1E));
+                fn_800179FC(arg0, (void *)lbl_803C7A98.s1E);
                 goto block_49;
             }
             var_r27 = (Obj80409700 *)(&var_r27->f4);
@@ -497,7 +507,7 @@ while(i<var_r29) {
                 }
                 arg0->f5C = (VChild *)(s32)(var_r3_4);
                 if (((s32) ((void*)arg0->f58) == 0) || ((s32)var_r3_4 == 0)) {
-                    fn_800179FC(arg0, (void *)(lbl_803C7A98 + 0x3C));
+                    fn_800179FC(arg0, (void *)lbl_803C7A98.s3C);
                     goto block_49;
                 }
                 arg0->f70 = 1;

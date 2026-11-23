@@ -111,8 +111,26 @@ void mfCiEntryErrFunc(s32 arg0, s32 arg1) {
     lbl_8045AB9C[0] = arg1;
 }
 
+typedef struct Str803CD9D4 {
+    /* 0x000 */ u8 s0[0x3E]; /* "E01100308:length of '%s' is over %d bytes.(mfci_get_adr_size" */
+    /* 0x03E */ u8 s3E[0x23]; /* "E01100301:fname is null.(mfCiOpen)" */
+    /* 0x061 */ u8 s61[0x23]; /* "E01100302:rw is illigal.(mfCiOpen)" */
+    /* 0x084 */ u8 s84[0x30]; /* "E01100303:not enough handle resource.(mfCiOpen)" */
+    /* 0x0B4 */ u8 sB4[0x18]; /* "E0092912:handl is null." */
+    /* 0x0CC */ u8 sCC[0x19]; /* "E01100305:handl is null." */
+    /* 0x0E5 */ u8 sE5[0x19]; /* "E01100306:handl is null." */
+    /* 0x0FE */ u8 sFE[0x19]; /* "E01100307:handl is null." */
+    /* 0x117 */ u8 s117[0x1F]; /* "E01100308:nsct < 0.(mfCiReqRd)" */
+    /* 0x136 */ u8 s136[0x22]; /* "E01100309:buf is null.(mfCiReqRd)" */
+    /* 0x158 */ u8 s158[0x18]; /* "E0040301:handl is null." */
+    /* 0x170 */ u8 s170[0x18]; /* "E0040302:handl is null." */
+    /* 0x188 */ u8 s188[0x2E]; /* "E1041001:invalid entry number.(mfCiOpenEntry)" */
+    /* 0x1B6 */ u8 s1B6[0x27]; /* "E1041002:rw is illigal.(mfCiOpenEntry)" */
+    /* 0x1DD */ u8 s1DD[0x34]; /* "E1041002:not enough handle resource.(mfCiOpenEntry)" */
+    /* 0x211 */ u8 pad211[0x3];
+} Str803CD9D4;
 s32 mfCiGetFileSize(u8 *arg0) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     u32 strlen(s8 *);
     void fn_80249940(s32, s32, s32, ...);
     void (*cb)(s32, u8 *, s32);
@@ -122,7 +140,7 @@ s32 mfCiGetFileSize(u8 *arg0) {
 
     base = lbl_8045AB98;
     if (strlen((s8 *) arg0) >= 0x12) {
-        fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4, arg0, 0x12);
+        fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4.s0, arg0, 0x12);
         cb = (void (*)(s32, u8 *, s32)) base[0];
         if (cb != NULL) {
             cb(base[1], (u8 *) (base + 2), 0);
@@ -142,7 +160,7 @@ s32 mfCiGetFileSize(u8 *arg0) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 void *mfCiOpen(void *arg0, s32 arg1, s32 arg2) {
-extern u8 lbl_803CD9D4[];
+extern Str803CD9D4 lbl_803CD9D4;
 void fn_80249918(void *,s32,void *);
 void fn_80249940(s32,s32,s32,...);
 u32 strlen(s8 *);
@@ -158,13 +176,13 @@ u8 *msg;
 base=lbl_8045AB98;
 if(!arg0) {
 cb=(void(*)(s32,u8 *,s32))base[0];
-msg=lbl_803CD9D4+0x3E;
+msg=lbl_803CD9D4.s3E;
 if(cb) cb(base[1],msg,0);
 return 0;
 }
 if(arg2) {
 cb=(void(*)(s32,u8 *,s32))base[0];
-msg=lbl_803CD9D4+0x61;
+msg=lbl_803CD9D4.s61;
 if(cb) cb(base[1],msg,0);
 return 0;
 }
@@ -175,14 +193,14 @@ if((s8)p->f0==0) {i*=0x38; slots=(Obj80411F50 *)((u8*)base+0x138); slot=(Obj8041
 }
 if(!slot) {
 cb=(void(*)(s32,u8 *,s32))base[0];
-msg=lbl_803CD9D4+0x84;
+msg=lbl_803CD9D4.s84;
 if(cb) cb(base[1],msg,0);
 return 0;
 }
 fn_80249918(slot->f1C,0x12,arg0);
 slot->f4=0x800;
 if(strlen((s8*)slot->f1C)>=0x12) {
-fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4,slot->f1C,0x12);
+fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4.s0,slot->f1C,0x12);
 cb=(void(*)(s32,u8 *,s32))base[0];
 if(cb) cb(base[1],(u8*)base+8,0);
 }
@@ -203,7 +221,7 @@ return slot;
 
 void mfCiClose(Obj80411F50 *arg0) {
 #pragma global_optimizer reset
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     M2C_UNK fn_80244D08();
     M2C_UNK fn_80244D70();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -213,7 +231,7 @@ void mfCiClose(Obj80411F50 *arg0) {
 
     if (arg0 != NULL) {
         if (arg0 == NULL) {
-            base = lbl_803CD9D4;
+            base = lbl_803CD9D4.s0;
             msg = base + 0xB4;
             cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
             if (cb != NULL) {
@@ -232,13 +250,13 @@ void mfCiClose(Obj80411F50 *arg0) {
 }
 
 s32 mfCiSeek(Obj80411F50 *arg0, s32 arg1, s32 arg2) {
-extern u8 lbl_803CD9D4[];
+extern Str803CD9D4 lbl_803CD9D4;
 M2C_UNK fn_80244D08(); M2C_UNK fn_80244D70();
 void (*cb)(s32,u8 *,s32);
 u8 *base; u8 *msg;
 s32 limit; s32 value;
 if(arg0 == NULL) {
-base=lbl_803CD9D4; msg=base+0xCC;
+base=lbl_803CD9D4.s0; msg=base+0xCC;
 cb=(void (*)(s32,u8 *,s32))lbl_8045AB98[0];
 if(cb != NULL) cb(lbl_8045AB9C[0],msg,0);
 return 0;
@@ -256,13 +274,13 @@ return arg0->f10;
 }
 
 s32 mfCiTell(Obj80411F50 *arg0) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4;
+        base = lbl_803CD9D4.s0;
         msg = base + 0xE5;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
@@ -276,7 +294,7 @@ s32 mfCiTell(Obj80411F50 *arg0) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 mfCiReqRd(void *a0,s32 arg1,s32 a2) {
-extern u8 lbl_803CD9D4[];
+extern Str803CD9D4 lbl_803CD9D4;
 M2C_UNK fn_80244D08(); M2C_UNK fn_80244D70();
 u32 strlen(s8 *);
 void fn_80249940(s32,s32,s32,...);
@@ -291,15 +309,15 @@ s32 transferred,position,completed;
 CriMemoryFile41178 *arg0=a0;
 s32 arg2=a2;
 if(!arg0) {
-cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4+0xFE;
+cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4.sFE;
 if(cb) cb(base[1],msg,0);return 0;
 }
 if(arg1<0) {
-cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4+0x117;
+cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4.s117;
 if(cb) cb(base[1],msg,arg0);return 0;
 }
 if(!arg2) {
-cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4+0x136;
+cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4.s136;
 if(cb) cb(base[1],msg,arg0);return 0;
 }
 if(!arg1) {arg0->state=1;return 0;}
@@ -317,7 +335,7 @@ arg0->offset=offset;
 arg0->bytes=bytes;
 arg0->state=2;
 if(strlen((s8*)arg0->name)>=0x12) {
-fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4,arg0->name,0x12);
+fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4.s0,arg0->name,0x12);
 cb=(void(*)(s32,u8*,void*))base[0];
 if(cb) cb(base[1],(u8*)base+8,0);
 }
@@ -344,7 +362,7 @@ return arg0->requested;
 
 void mfCiStopTr(Obj80411F50 *arg0) {
 #pragma global_optimizer on
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     M2C_UNK fn_80244D08();
     M2C_UNK fn_80244D70();
     void (*cb)(s32, u8 *, s32);
@@ -352,7 +370,7 @@ void mfCiStopTr(Obj80411F50 *arg0) {
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4;
+        base = lbl_803CD9D4.s0;
         msg = base + 0xB4;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
@@ -366,13 +384,13 @@ void mfCiStopTr(Obj80411F50 *arg0) {
 }
 
 s32 mfCiGetStat(T_fn_80241484_arg0 *arg0) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4;
+        base = lbl_803CD9D4.s0;
         msg = base + 0xB4;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
@@ -384,13 +402,13 @@ s32 mfCiGetStat(T_fn_80241484_arg0 *arg0) {
 }
 
 s32 mfCiGetSctLen(Obj80411F50 *arg0) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4;
+        base = lbl_803CD9D4.s0;
         msg = base + 0x158;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
@@ -402,7 +420,7 @@ s32 mfCiGetSctLen(Obj80411F50 *arg0) {
 }
 
 void mfCiSetSctLen(Obj80411F50 *arg0, s32 arg1) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
@@ -411,7 +429,7 @@ void mfCiSetSctLen(Obj80411F50 *arg0, s32 arg1) {
     s32 size;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4;
+        base = lbl_803CD9D4.s0;
         msg = base + 0x170;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
@@ -431,13 +449,13 @@ void mfCiSetSctLen(Obj80411F50 *arg0, s32 arg1) {
 }
 
 s32 mfCiGetNumTr(Obj80411F50 *arg0) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
     u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4;
+        base = lbl_803CD9D4.s0;
         msg = base + 0xB4;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
@@ -449,12 +467,12 @@ s32 mfCiGetNumTr(Obj80411F50 *arg0) {
 }
 
 static inline s32 CriGetRuntimeValue_802415C0(s32 *base, Obj80411F50 *arg0) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
     u8 *msg;
 
     if (arg0 == NULL) {
-        msg = lbl_803CD9D4 + 0xB4;
+        msg = lbl_803CD9D4.sB4;
         cb = (void (*)(s32, u8 *, s32)) base[0];
         if (cb != NULL) {
             cb(base[1], msg, 0);
@@ -464,7 +482,7 @@ static inline s32 CriGetRuntimeValue_802415C0(s32 *base, Obj80411F50 *arg0) {
     return arg0->f14;
 }
 static inline s32 CriParseHex_80240CB8(s32 *base, u8 *arg0) {
-    extern u8 lbl_803CD9D4[];
+    extern Str803CD9D4 lbl_803CD9D4;
     u32 strlen(s8 *);
     void fn_80249940(s32, s32, s32, ...);
     void (*cb)(s32, u8 *, s32);
@@ -472,7 +490,7 @@ static inline s32 CriParseHex_80240CB8(s32 *base, u8 *arg0) {
     u8 *p;
 
     if (strlen((s8 *) arg0) >= 0x12) {
-        fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4, arg0, 0x12);
+        fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4.s0, arg0, 0x12);
         cb = (void (*)(s32, u8 *, s32)) base[0];
         if (cb != NULL) {
             cb(base[1], (u8 *) (base + 2), 0);
@@ -534,6 +552,22 @@ void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
 /* .rodata of this file (0x803CD9A0-0x803CDBE8), in ROM order; after the code so that the functions see only their extern declarations */
 const char lbl_803CD9A0[0x2F] = "\nMFCI/WII Ver.1.23 Build:Oct 28 2009 21:11:24\n";
 __declspec(section ".rodata") const volatile s32 lbl_803CD9D0 = (s32)lbl_803CD9A0;
-__declspec(section ".rodata") u8 lbl_803CD9D4[0x214] = "E01100308:length of '%s' is over %d bytes.(mfci_get_adr_size)\0E01100301:fname is null.(mfCiOpen)\0E01100302:rw is illigal.(mfCiOpen)\0E01100303:not enough handle resource.(mfCiOpen)\0E0092912:handl is null.\0E01100305:handl is null.\0E01100306:handl is null.\0E01100307:handl is null.\0E01100308:nsct < 0.(mfCiReqRd)\0E01100309:buf is null.(mfCiReqRd)\0E0040301:handl is null.\0E0040302:handl is null.\0E1041001:invalid entry number.(mfCiOpenEntry)\0E1041002:rw is illigal.(mfCiOpenEntry)\0E1041002:not enough handle resource.(mfCiOpenEntry)\0\0\0";
+__declspec(section ".rodata") Str803CD9D4 lbl_803CD9D4 = {
+    "E01100308:length of '%s' is over %d bytes.(mfci_get_adr_size)",
+    "E01100301:fname is null.(mfCiOpen)",
+    "E01100302:rw is illigal.(mfCiOpen)",
+    "E01100303:not enough handle resource.(mfCiOpen)",
+    "E0092912:handl is null.",
+    "E01100305:handl is null.",
+    "E01100306:handl is null.",
+    "E01100307:handl is null.",
+    "E01100308:nsct < 0.(mfCiReqRd)",
+    "E01100309:buf is null.(mfCiReqRd)",
+    "E0040301:handl is null.",
+    "E0040302:handl is null.",
+    "E1041001:invalid entry number.(mfCiOpenEntry)",
+    "E1041002:rw is illigal.(mfCiOpenEntry)",
+    "E1041002:not enough handle resource.(mfCiOpenEntry)"
+};
 
 __declspec(section ".data") void *lbl_80411F50[26] = { &mfCiExecServer, &mfCiEntryErrFunc, &mfCiGetFileSize, 0, &mfCiOpen, &mfCiClose, &mfCiSeek, &mfCiTell, &mfCiReqRd, 0, &mfCiStopTr, &mfCiGetStat, &mfCiGetSctLen, &mfCiSetSctLen, &mfCiGetNumTr, 0, 0, 0, 0, 0, 0, 0, 0, 0, &mfCiOptFn, 0 };

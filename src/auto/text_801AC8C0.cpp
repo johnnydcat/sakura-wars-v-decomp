@@ -5,6 +5,11 @@
 #include "cpp/Obj80406E20.hpp"
 #include "cls/Obj80406808.h"
 
+typedef struct Str803C33B8 {
+    /* 0x000 */ char s0[0x48]; /* "[SLG][FreeCursor] SlgFreeCursor::_createFreeCursor() UINF is" */
+    /* 0x048 */ char s48[0x2F]; /* "[SLG][FreeCursor] Created free cursor(uId=%d)." */
+    /* 0x077 */ u8 pad77[0x1];
+} Str803C33B8;
 extern "C" {
 struct Quat {
     s32 v[4];
@@ -470,7 +475,7 @@ void fn_801ACBDC(Obj80406808 *arg0) {
  check = fn_801C113C(arg0) == 0;
  if (check) {
   flag = 0;
-  if (lbl_8056FFBC->f30A4 >= fn_800B4758(arg0->f238 + 0x7D4)
+  if (lbl_8056FFBC->f30A4 >= fn_800B4758((s32)arg0->f238_p->f7AC[5])
       && SWCALL_801C9A28(arg0, &pos, &dir)) {
    T_lbl_8056FFBC *g = lbl_8056FFBC;
    flag = 1;
@@ -516,7 +521,7 @@ void fn_801ACE48(Obj80406808 *arg0) {
     if (arg0->f4D8 == 0) {
         return;
     }
-    if (arg0->f4D0 < fn_800B4758(arg0->f238 + 0x7C4)) {
+    if (arg0->f4D0 < fn_800B4758((s32)arg0->f238_p->f7AC[3])) {
         return;
     }
     if (fn_801ACF80(arg0) != 0) {
@@ -544,7 +549,7 @@ void fn_801ACEB4(Obj80406808 *arg0, T_fn_801ACEB4_arg1 *arg1) {
     } else {
         scale = lbl_8056FFC8->f50;
     }
-    value = fn_800B4758(arg0->f238 + 0x7BC);
+    value = fn_800B4758((s32)arg0->f238_p->f7AC[2]);
     value *= scale;
     fn_803A12B0((struct Quat *) &sp8, src, value);
     *(V4Words *)&sp18 = *(V4Words *)&sp8;
@@ -569,7 +574,7 @@ s32 fn_801ACF80(Obj80406808 *arg0) {
  u32 i;
  Obj80406808_f4D4 *item;
  S8019F284 *list;
- limit=fn_800B4758(arg0->f238+0x7B4);
+ limit=fn_800B4758((s32)arg0->f238_p->f7AC[1]);
  arg0->f4D4=0;
  i=0; best=10000000.0f;
  for (; i<(list=arg0->f8C)->fCE4; i++) {
@@ -669,7 +674,7 @@ void *fn_801AD110(Obj804067B8 *arg0) {
 
     ((s32 (*)(void))fn_801AB1EC)();
     arg0->f10 = lbl_804067B8;
-    arg0->f34 = lbl_804067B8 + 14;
+    arg0->f34 = &lbl_804067B8[14];
     lbl_8056FFE8 = arg0;
     arg0->f150 = 0;
     fn_8037EEDC(&arg0->fE8, 0, 0x58);
@@ -1074,7 +1079,7 @@ void *fn_801AC8C0(void *, void *, void *, u32, void *);
 void fn_801ADDAC(Obj804067B8 *arg0) {
 extern T_lbl_8056FF68 *lbl_8056FF68;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
-extern char lbl_803C33B8[];
+extern Str803C33B8 lbl_803C33B8;
 s32 index = lbl_8056FF68->f8;
 arg0->fFC=index;
 T_lbl_8056FFBC_f50 *table = (lbl_8056FFBC->f50);
@@ -1082,7 +1087,7 @@ s32 *entry;
 if(table) entry=(s32*)(table->f20+index*0x17C); else entry=0;
 s32 type=entry ? *entry : 0;
 s32 *slot = &(&arg0->fF0)[type];
-if(*slot<0) { fn_8000ED4C(lbl_803C33B8); *slot=0; }
+if(*slot<0) { fn_8000ED4C(lbl_803C33B8.s0); *slot=0; }
 u32 id=0;
 u32 count=lbl_8056FFBC->f3B4;
 void **base=&lbl_8056FFBC->f228;
@@ -1100,7 +1105,7 @@ if(obj) {void *sub=arg0; if(arg0)sub=&arg0->f34; obj=(Obj80406E20V *)fn_801AC8C0
 arg0->f140=obj;
 if(!obj) { arg0->f4|=0x40000000; return;}
 arg0->fD4|=4;
-fn_8000ECA8(lbl_803C33B8+0x48,id);
+fn_8000ECA8(lbl_803C33B8.s48,id);
 }
 
 M2C_UNK fn_801ADF3C(s32 arg0, s32 arg1) {
@@ -1186,8 +1191,9 @@ s32 fn_801C9A28(void *actor, void *pointArg, void *dirArg);
 
 s32 fn_801CAD48(s32 arg0, struct V4 *arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4);
 
-__declspec(section ".rodata") char lbl_803C33B8[120] = 
-    "[SLG][FreeCursor] SlgFreeCursor::_createFreeCursor() UINF is not found.\0"
-    "[SLG][FreeCursor] Created free cursor(uId=%d).\0";
+__declspec(section ".rodata") Str803C33B8 lbl_803C33B8 = {
+    "[SLG][FreeCursor] SlgFreeCursor::_createFreeCursor() UINF is not found.",
+    "[SLG][FreeCursor] Created free cursor(uId=%d)."
+};
 
 } /* extern "C" */

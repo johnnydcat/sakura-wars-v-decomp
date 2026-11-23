@@ -7,6 +7,19 @@
 #include "cls/Obj803ED438.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803BA020 {
+    /* 0x000 */ char s0[0x65]; /* "SaveData Version Info \n GameFile    : %x.%x \n SystemFile  " */
+    /* 0x065 */ char s65[0xF]; /* "def+IF/CAUTION" */
+    /* 0x074 */ char s74[0xC]; /* "mccheck.gtp" */
+    /* 0x080 */ char s80[0x14]; /* "CmdStart post error" */
+    /* 0x094 */ char s94[0xE]; /* "CmdStart post" */
+    /* 0x0A2 */ char sA2[0x12]; /* "CmdEnd post error" */
+    /* 0x0B4 */ char sB4[0xC]; /* "CmdEnd post" */
+    /* 0x0C0 */ char sC0[0x15]; /* "CmdMcSave post error" */
+    /* 0x0D5 */ char sD5[0xF]; /* "CmdMcSave post" */
+    /* 0x0E4 */ char sE4[0x15]; /* "CmdMcLoad post error" */
+    /* 0x0F9 */ char sF9[0xF]; /* "CmdMcLoad post" */
+} Str803BA020;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T800D59B0_q: object behind fn_800D59B0:q (inferred from its accesses, s51) */
@@ -107,7 +120,7 @@ struct T_fn_800D5774_value { T_fn_800D5774_value_MEMBERS };
     u8 p0[0x4]; \
     s8 f4;
 struct T_fn_800D66FC_temp_r3 { T_fn_800D66FC_temp_r3_MEMBERS };
-extern const u8 lbl_803BA020[];
+extern const Str803BA020 lbl_803BA020;
 
 M2C_UNK fn_8001788C(s32,void*,...);
 
@@ -650,7 +663,7 @@ void fn_800D5694(S800D5694 *arg0) {
 
     switch (arg0->f6C) {
     case 0:
-        fn_8001788C((s32)arg0, (void *)lbl_803BA020, 0x1B, 6, 1, 1, 0x11);
+        fn_8001788C((s32)arg0, (void *)lbl_803BA020.s0, 0x1B, 6, 1, 1, 0x11);
         fn_800D6448();
         fn_8000BDBC(arg0);
         fn_800D9C6C((s32)arg0);
@@ -697,7 +710,7 @@ value=(T_fn_800D5774_value *)(fn_800D8794(arg0->f84,0x53100));
 arg0->f88=(s32)value;
 if(value) {
 p=(Obj803DFE00V *)(fn_8001787C(0xc8));
-if(p) p=(Obj803DFE00V *)(fn_800C83A8(p,(s32)arg0,(s32)(lbl_803BA020+0x65),(s32)(lbl_803BA020+0x74),arg0->f90));
+if(p) p=(Obj803DFE00V *)(fn_800C83A8(p,(s32)arg0,(s32)(lbl_803BA020.s65),(s32)(lbl_803BA020.s74),arg0->f90));
 arg0->f8C=p;
 arg0->f6C++;
 }
@@ -896,14 +909,14 @@ extern Obj803ED438_Ptmf lbl_803ED21C;
 Obj803ED438_Ptmf tmp;
     Obj803ED288 *obj = (Obj803ED288 *)arg0;
 if (__ptmf_test(arg0+0x50)!=0 || obj->f84!=0) {
-fn_800179FC(arg0,(void *)(lbl_803BA020+0x80));
+fn_800179FC(arg0,(void *)lbl_803BA020.s80);
 return;
 }
 obj->f84=arg1;
 obj->f90=arg2;
 tmp=lbl_803ED21C;
 fn_800D8064(arg0,&tmp,0);
-fn_8001788C(arg0,(void *)(lbl_803BA020+0x94));
+fn_8001788C(arg0,(void *)lbl_803BA020.s94);
 }
 
 M2C_UNK __ptmf_test(s32);
@@ -916,7 +929,7 @@ void fn_800D6068(s32 arg0) {
     Obj803DFE00V *obj;
     Obj803ED288 *self = (Obj803ED288 *)arg0;
     if (__ptmf_test(arg0 + 0x50) != 0 || self->f84 == 0) {
-        fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xA2));
+        fn_800179FC(arg0, (void *)lbl_803BA020.sA2);
         return;
     }
     if (self->f84 != 0) {
@@ -927,7 +940,7 @@ void fn_800D6068(s32 arg0) {
         obj->m800074F8();
         self->f8C = (Obj803DFE00V *)NULL;
     }
-    fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xB4));
+    fn_8001788C(arg0, (void *)lbl_803BA020.sB4);
     }
 }
 #pragma global_optimizer reset
@@ -942,13 +955,13 @@ M2C_UNK fn_800D6134(s32 arg0, s32 arg1) { Obj803ED288 *obj = (Obj803ED288 *)arg0
     Obj803ED438_Ptmf tmp;
 
     if (__ptmf_test(arg0 + 0x50) != 0 || obj->f84 == 0) {
-        fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xC0));
+        fn_800179FC(arg0, (void *)lbl_803BA020.sC0);
         return;
     }
     obj->f94 = arg1;
     tmp = lbl_803ED234;
     fn_800D8064(arg0, &tmp, 0);
-    fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xD5));
+    fn_8001788C(arg0, (void *)lbl_803BA020.sD5);
 }
 
 void fn_800D61E8(s32 arg0, s32 arg1) { Obj803ED288 *obj = (Obj803ED288 *)arg0;
@@ -961,13 +974,13 @@ void fn_800D61E8(s32 arg0, s32 arg1) { Obj803ED288 *obj = (Obj803ED288 *)arg0;
     Obj803ED438_Ptmf tmp;
 
     if (__ptmf_test(arg0 + 0x50) != 0 || obj->f84 == 0) {
-        fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xE4));
+        fn_800179FC(arg0, (void *)lbl_803BA020.sE4);
         return;
     }
     obj->f94 = arg1;
     tmp = lbl_803ED240;
     fn_800D8064(arg0, &tmp, 0);
-    fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xF9));
+    fn_8001788C(arg0, (void *)lbl_803BA020.sF9);
 }
 
 void fn_800D629C(void *arg0) {
@@ -1250,24 +1263,18 @@ char lbl_803ED2C0[] = "SysSaveLoadInit";
 char lbl_803ED2D0[] = "SysSaveLoadInit Error";
 
 /* .rodata 803BA020-803BA128 */
-extern const u8 lbl_803BA020[264] = {
-    0x53, 0x61, 0x76, 0x65, 0x44, 0x61, 0x74, 0x61, 0x20, 0x56, 0x65, 0x72, 0x73, 0x69, 0x6F, 0x6E,
-    0x20, 0x49, 0x6E, 0x66, 0x6F, 0x20, 0x0A, 0x20, 0x47, 0x61, 0x6D, 0x65, 0x46, 0x69, 0x6C, 0x65,
-    0x20, 0x20, 0x20, 0x20, 0x3A, 0x20, 0x25, 0x78, 0x2E, 0x25, 0x78, 0x20, 0x0A, 0x20, 0x53, 0x79,
-    0x73, 0x74, 0x65, 0x6D, 0x46, 0x69, 0x6C, 0x65, 0x20, 0x20, 0x3A, 0x20, 0x25, 0x78, 0x20, 0x0A,
-    0x20, 0x50, 0x6C, 0x61, 0x79, 0x46, 0x69, 0x6C, 0x65, 0x20, 0x20, 0x20, 0x20, 0x3A, 0x20, 0x25,
-    0x78, 0x20, 0x0A, 0x20, 0x53, 0x75, 0x73, 0x70, 0x65, 0x6E, 0x64, 0x46, 0x69, 0x6C, 0x65, 0x20,
-    0x3A, 0x20, 0x25, 0x78, 0, 0x64, 0x65, 0x66, 0x2B, 0x49, 0x46, 0x2F, 0x43, 0x41, 0x55, 0x54,
-    0x49, 0x4F, 0x4E, 0, 0x6D, 0x63, 0x63, 0x68, 0x65, 0x63, 0x6B, 0x2E, 0x67, 0x74, 0x70, 0,
-    0x43, 0x6D, 0x64, 0x53, 0x74, 0x61, 0x72, 0x74, 0x20, 0x70, 0x6F, 0x73, 0x74, 0x20, 0x65, 0x72,
-    0x72, 0x6F, 0x72, 0, 0x43, 0x6D, 0x64, 0x53, 0x74, 0x61, 0x72, 0x74, 0x20, 0x70, 0x6F, 0x73,
-    0x74, 0, 0x43, 0x6D, 0x64, 0x45, 0x6E, 0x64, 0x20, 0x70, 0x6F, 0x73, 0x74, 0x20, 0x65, 0x72,
-    0x72, 0x6F, 0x72, 0, 0x43, 0x6D, 0x64, 0x45, 0x6E, 0x64, 0x20, 0x70, 0x6F, 0x73, 0x74, 0,
-    0x43, 0x6D, 0x64, 0x4D, 0x63, 0x53, 0x61, 0x76, 0x65, 0x20, 0x70, 0x6F, 0x73, 0x74, 0x20, 0x65,
-    0x72, 0x72, 0x6F, 0x72, 0, 0x43, 0x6D, 0x64, 0x4D, 0x63, 0x53, 0x61, 0x76, 0x65, 0x20, 0x70,
-    0x6F, 0x73, 0x74, 0, 0x43, 0x6D, 0x64, 0x4D, 0x63, 0x4C, 0x6F, 0x61, 0x64, 0x20, 0x70, 0x6F,
-    0x73, 0x74, 0x20, 0x65, 0x72, 0x72, 0x6F, 0x72, 0, 0x43, 0x6D, 0x64, 0x4D, 0x63, 0x4C, 0x6F,
-    0x61, 0x64, 0x20, 0x70, 0x6F, 0x73, 0x74, 0
+extern const Str803BA020 lbl_803BA020 = {
+    "SaveData Version Info \n GameFile    : %x.%x \n SystemFile  : %x \n PlayFile    : %x \n SuspendFile : %x",
+    "def+IF/CAUTION",
+    "mccheck.gtp",
+    "CmdStart post error",
+    "CmdStart post",
+    "CmdEnd post error",
+    "CmdEnd post",
+    "CmdMcSave post error",
+    "CmdMcSave post",
+    "CmdMcLoad post error",
+    "CmdMcLoad post"
 };
 
 T_lbl_8056FEB0 *lbl_8056FEB0 = 0;

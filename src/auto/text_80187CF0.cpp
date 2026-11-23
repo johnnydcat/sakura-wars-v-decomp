@@ -383,7 +383,7 @@ void fn_80188148(Obj80405310 *arg0) {
  f32 *src,*dst;
  s32 *entry;
  s32 mode,angle;
- void *actor;
+ Obj80406E20 *actor;
  if(table) {
  src=(float *)arg0->f48;
  dst=src+10;
@@ -401,9 +401,9 @@ void fn_80188148(Obj80405310 *arg0) {
  } else {
  {f32 w,z,x,y; y=src[1];x=-src[0];z=lbl_80573310;w=lbl_80573314;dst[0]=x;dst[1]=y;dst[2]=z;dst[3]=w;
  dst[1]=y*lbl_8056FFBC->f50->f1C0;}
- if(lbl_8056FFBC->f90) actor=lbl_8056FFE8?lbl_8056FFE8->f140:NULL;
- else actor=lbl_8056FFBC->f68;
- if(actor) fn_8039E750(dst,(u8 *)actor+0x404,dst);
+ if(lbl_8056FFBC->f90) actor=lbl_8056FFE8?(Obj80406E20 *)lbl_8056FFE8->f140:0;
+ else actor=(Obj80406E20 *)lbl_8056FFBC->f68;
+ if(actor) fn_8039E750(dst,actor->f404,dst);
  }
  }
 }

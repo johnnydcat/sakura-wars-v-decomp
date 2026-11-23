@@ -279,6 +279,7 @@ typedef struct V_fn_801A3E10_arg0_var_r26 {
     void* f1F0;
 } V_fn_801A3E10_arg0_var_r26;
 void *fn_801A3E10(Obj80406E20 *arg0, s32 arg1, s32 arg2, s32 arg3, Obj80406E20_f240 *arg4) {
+    Obj80406E20 *self = arg0;
 M2C_UNK fn_800177E8(void*,s32);M2C_UNK fn_8019A248(s32,s32);void fn_80174E00(void*,s32);
 void *fn_8000D760(s32);void *fn_8001787C(s32);
 void *fn_8035DD74(void*);void *fn_8036A790(void*);
@@ -293,7 +294,7 @@ void fn_801BBE88(void*);Ret801C8D28 fn_801C8D28(void*);
 s32 fn_801B2D10(void*,s32);void fn_801B3040(void*,s32,s32);
 void *fn_801B3700(void*,void*,s32,s32);void *fn_801BAF78(void*,s32,s32,s32);
 M2C_UNK fn_8000ECA8(const char*,...);M2C_UNK fn_8000ED4C(char*,...);
-extern u8 lbl_80406E20[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
+extern void *lbl_80406E20[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
 
     BOOL ordinary;
     Obj803EC3F8 *command; void *handle;
@@ -361,8 +362,8 @@ extern u8 lbl_80406E20[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
 
     fn_800177E8(arg0,arg1);
     fn_8019A248((s32)&arg0->f34, arg2);
-    arg0->f10 = lbl_80406E20;
-    arg0->f34 = (void *) (lbl_80406E20 + 0x38);
+    arg0->f10 = (u8 *)lbl_80406E20;
+    arg0->f34 = &lbl_80406E20[14];
     fn_80174E00(&arg0->f2E0, 0);
     arg0->f0 = 0x544E5553;
     arg0->f8C = (S8019F284 *) &lbl_8056FFBC->f64;
@@ -1149,7 +1150,7 @@ void fn_801A5624(Obj803FBC00 *arg0) {
  if(arg0->f8C->f4==arg0 && *fn_801C116C(arg0)==2) {
  dt=(lbl_8056FFC8->f5C->f18&0x0ED00000)==0x0ED00000?0.0f:lbl_8056FFC8->f50;
  p=lbl_8056FFBC->f50;
- if(p) { idx=M2C_FIELD(lbl_8056FF68,u32*,(lbl_8056FF68->f8+0xB0)*4)&15; q=&p->f40[idx]; }
+ if(p) { idx=(&lbl_8056FF68->f0)[(u32)(lbl_8056FF68->f8+0xB0)]&15; q=&p->f40[idx]; }
  else q=0;
  fn_803A12B0(&v,&q->f10,dt);
  *(V4Words *)&copy=*(V4Words *)&v;

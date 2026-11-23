@@ -1,5 +1,6 @@
 /* Functions from 0x8012B734 to 0x8012BCAC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S801C1BB8.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -10,19 +11,13 @@
 typedef struct S_SelValue8013AC4C_8012B734 { S_SelValue8013AC4C_8012B734_MEMBERS } S_SelValue8013AC4C_8012B734;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88_f80 T_lbl_8056FF88_f80;
 typedef struct T_fn_8012B734_p T_fn_8012B734_p;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     struct T_lbl_8056FF88_f80 *f80;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x44]; \
-    s32 f44; \
-    u8 p48[0x20]; \
-    struct S801C1BB8 *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+
 #define T_lbl_8056FF88_f80_MEMBERS \
     u8 p0[0x4C]; \
     u32 f4C;
@@ -205,7 +200,7 @@ void fn_8012B93C(u8 *arg0) {
     s32 idx;
 
     idx = *(s32 *)(arg0 + 0x454);
-    mgr = *(u8 **)((s32)lbl_8056FFBC + 0x50);
+    mgr = (u8 *)lbl_8056FFBC->f50;
     if (mgr != NULL) {
         data = *(u8 **)(mgr + 0x20) + idx * 0x17C;
     } else {
@@ -273,7 +268,7 @@ s32 fn_8012BADC(Obj803FE6D0 *arg0) {
     if (lbl_8056FFBC->f44 != 0) {
         return 0;
     }
-    p = lbl_8056FFBC->f68;
+    p = (S801C1BB8 *)lbl_8056FFBC->f68;
     if (p != NULL) {
         kind = p->f94;
         if (kind == 0x1B58) {

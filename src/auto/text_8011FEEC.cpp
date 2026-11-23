@@ -245,7 +245,7 @@ void *fn_8011FEEC(T_fn_8011FEEC_arg0 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     fn_801A3E10(arg0);
     arg0->f10 = ((u8 *)lbl_803FDC80);
-    arg0->f34 = ((u8 *)lbl_803FDC80) + 0x38;
+    arg0->f34 = &lbl_803FDC80[14];
     return arg0;
 }
 
@@ -273,7 +273,7 @@ void *fn_80120054(Obj803FDBC0 *arg0, void *unused1, s32 unused2, s32 unused3, s3
     M2C_UNK fn_8018C9F0(void *);
     fn_8018C9F0(arg0);
     arg0->f10 = ((u8 *)lbl_803FDC20);
-    arg0->f34 = ((u8 *)lbl_803FDC20) + 0x38;
+    arg0->f34 = &lbl_803FDC20[14];
     arg0->f48 = arg0->f48 | 8;
     return arg0;
 }
@@ -514,7 +514,7 @@ void *fn_8012080C(Obj803FDBC0 *arg0) {
 
     fn_8018C9F0(arg0);
     arg0->f10 = ((u8 *)lbl_803FDBC0);
-    arg0->f34 = ((u8 *)lbl_803FDBC0) + 0x38;
+    arg0->f34 = &lbl_803FDBC0[14];
     fn_8037EEDC((s32)arg0->f88_a, 0, 0x3C);
     arg0->fD8 = -1;
     return arg0;
@@ -1069,7 +1069,7 @@ void *fn_80121E34(Obj803FDB38 *arg0) {
 
     fn_8018D934(arg0);
     arg0->f10 = ((u8 *)lbl_803FDB38);
-    arg0->f34 = ((u8 *)lbl_803FDB38) + 0x38;
+    arg0->f34 = &lbl_803FDB38[14];
     arg0->fA8 = ((s32)lbl_8056FFBC->fBB0);
     arg0->fA4 = lbl_8056FFBC->fBB4;
     arg0->fAC = -1;

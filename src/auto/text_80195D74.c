@@ -27,7 +27,7 @@ struct T_Actor_SubResource_entry { T_Actor_SubResource_entry_MEMBERS };
 
 void fn_801B3040(void *, s32, s32);
 
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
 
@@ -80,7 +80,6 @@ static inline void Actor_fn_801B3A84(Obj80406808 *arg0, s32 arg1) {
 #pragma cplusplus on
 #include "cpp/Obj80406E20.hpp"
 
-extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
 
 extern "C" { static inline void Actor_v44(Obj80406E20V *p, s32 a, s32 b, s32 c) { p->m801BE074(a, b, c); }
 
@@ -143,8 +142,8 @@ arg0->f0 = 0x504D554A;
 if(arg4==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */
 if(arg4==1u)goto type1;
 goto typeDone;
-type0:arg0->f8C=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f1C4;goto typeDone;
-type1:arg0->f8C=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f1C8;
+type0:arg0->f8C=lbl_8056FFBC->f50->f1C4;goto typeDone;
+type1:arg0->f8C=lbl_8056FFBC->f50->f1C8;
 typeDone:
 target=lbl_8056FFBC;
 delta=V4_Sub((struct V4 *)&target->f74,&arg0->f4C->fBC);
@@ -165,11 +164,11 @@ fn_8037ED84(points[2],arg0->f8C*lbl_8057347C,delta.x*lbl_8057347C+actor->fBC,lbl
 target=lbl_8056FFBC;
 fn_8037ED84(points[3],arg0->f8C,target->f74,target->f78,target->f7C,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 fn_8037E458(arg0->f60,points,4);
-fn_801CBC9C(arg0->f4C,(u8*)lbl_8056FFBC+0x74);
+fn_801CBC9C(arg0->f4C,&lbl_8056FFBC->f74);
 Actor_fn_801B3A84(arg0->f4C,12);
 Actor_fn_801B3A84(arg0->f4C,10);
 effect=0;
-if(((T_lbl_8056FFBC *)lbl_8056FFBC)->f78>=actor->fC0){
+if(lbl_8056FFBC->f78>=actor->fC0){
 resource=Actor_SubResource(arg0->f4C,14);
 if(resource)effect=fn_801B3700(arg0->f4C,resource,12,0);
 }else{
@@ -194,7 +193,7 @@ void fn_8019623C(void) {
 void fn_80196240(Obj80405B10 *arg0) {
     T_lbl_8056FFBC *srcp;
     M2C_UNK fn_801B43D8(void *, s32);
-    extern void *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     Obj80406808 *dst;
     void *src;
 

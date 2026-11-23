@@ -976,7 +976,7 @@ if(count==0)fn_8037D0E8(obj,0);
 void fn_80181490(S_GetIntValue_8017EEB0 *arg0) {
     typedef struct {
         s32 f0;
-        void *ptr;
+        struct Obj80404D28_f2B0 * ptr;
         s32 f8;
         s32 fC;
         void *f10;
@@ -988,17 +988,17 @@ void fn_80181490(S_GetIntValue_8017EEB0 *arg0) {
     Obj80404D28_f2B0 *obj;
     s32 count;
 
-    v.ptr = NULL;
+    v.ptr = (Obj80404D28_f2B0 *)(NULL);
     v.f0 = 0;
     v.f10 = NULL;
     v.f0 = lbl_8056FF68->f0[0 * 0x10 + 15];
     v.f10 = NULL;
     if (v.ptr != NULL) {
-        if (--((Obj80404D28_f2B0 *)v.ptr)->f8 == 0) {
+        if (--v.ptr->f8 == 0) {
             fn_8037D0E8(NULL, 0);
         }
     }
-    v.ptr = NULL;
+    v.ptr = (Obj80404D28_f2B0 *)(NULL);
     arg0->f2BC = (u16) (arg0->f2BC | 0x80);
     fn_8009AE54(arg0->f29C, &v);
     if (((char *) &v + 4 != NULL) && (v.ptr != NULL)) {
@@ -1245,7 +1245,7 @@ break;
 void fn_80182104(S_GetIntValue_8017EEB0 *arg0) {
     typedef struct {
         s32 f0;
-        void *ptr;
+        struct Obj80404D28_f2B0 * ptr;
         s32 f8;
         s32 fC;
         void *f10;
@@ -1265,15 +1265,15 @@ void fn_80182104(S_GetIntValue_8017EEB0 *arg0) {
         var_r3 = 0;
     }
     fn_801C3378(var_r3);
-    v.ptr = NULL;
+    v.ptr = (Obj80404D28_f2B0 *)(NULL);
     v.f0 = 1;
     v.f10 = NULL;
     if (v.ptr != NULL) {
-        if (--((Obj80404D28_f2B0 *)v.ptr)->f8 == 0) {
+        if (--v.ptr->f8 == 0) {
             fn_8037D0E8(NULL, 0);
         }
     }
-    v.ptr = NULL;
+    v.ptr = (Obj80404D28_f2B0 *)(NULL);
     arg0->f2BC = (u16) (arg0->f2BC | 0x80);
     fn_8009AE54(arg0->f29C, &v);
     if (((char *) &v + 4 != NULL) && (v.ptr != NULL)) {

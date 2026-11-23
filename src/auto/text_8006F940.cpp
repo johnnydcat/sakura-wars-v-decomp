@@ -90,11 +90,10 @@ typedef struct S80070A14 { S80070A14_MEMBERS } S80070A14;
     u8 p0[0x10C]; \
     u32 f10C;
 typedef struct S80070A60 { S80070A60_MEMBERS } S80070A60;
-/* Obj803E7E50: vtable lbl_803E7E50 (auto/text_8006F940.c) */
+/* Obj803E7E50: vtable lbl_803E7E50 (auto/text_8006F940.c); base Obj803EC450 (fn_800B694C); embedded at 0x1C of
+   Obj803E7E40 */
 #define Obj803E7E50_MEMBERS \
-    u8 p0[0x84]; \
-    u32 f84; \
-    u8 p88[0x88]; \
+    Obj803EC450_MEMBERS \
     void *f110;
 typedef struct Obj803E7E50 { Obj803E7E50_MEMBERS } Obj803E7E50;
 /* pointee structs (pointer analysis, s58) */
@@ -756,14 +755,14 @@ void fn_80070748(Obj803E7E50 *arg0)
 void *fn_800708C8(Obj803E7E40 *arg0) {
     M2C_UNK fn_80096928(void *);
     M2C_UNK fn_800B694C(void *);
-    Obj803EC450 *p;
+    Obj803E7E50 *p;
 
     fn_80096928(arg0);
     arg0->f10 = lbl_803E7E40;
-    p = (Obj803EC450 *)((u8 *)arg0 + 0x1C);
+    p = (Obj803E7E50 *)((u8 *)arg0 + 0x1C);
     fn_800B694C(p);
     p->f10 = lbl_803E7E50;
-    M2C_FIELD(p, s32 *, 0x110) = 0;
+    p->f110 = 0;
     p->f0 = 0x4543464D;
     arg0->f0 = 0x5449464D;
     arg0->f18 = (void *)&lbl_803E7D98;

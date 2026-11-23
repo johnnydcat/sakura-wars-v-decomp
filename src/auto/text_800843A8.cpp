@@ -84,7 +84,7 @@ void fn_80084B64(Obj803E94F0 *arg0);
 void fn_80084C48(Obj803E94F0 *arg0);
 void *fn_80084464(Obj803E94F0 *arg0, s32 arg1);
 void fn_8008462C(Obj803E94F0 *arg0);
-extern void *lbl_803E9448[];
+struct Rec803E9448; extern struct Rec803E9448 lbl_803E9448[];
 extern void *lbl_803E94F0[];
 extern void fn_800074F8();
 extern void fn_8006B61C();
@@ -108,7 +108,9 @@ extern u8 lbl_8056F2B0[];
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E9448, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-void *lbl_803E9448[0x1E] = { (void *)0x00000001, (void *)&lbl_8056F288, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F290, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1000, (void *)&lbl_8056F298, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1001, (void *)&lbl_8056F2A0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1002, (void *)&lbl_8056F2A8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F2B0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+/* Rec803E9448: a {command id, handler state, member-function handler} row of the command table */
+typedef struct Rec803E9448 { u32 id; void *state; PtmfConst fn; } Rec803E9448;
+Rec803E9448 lbl_803E9448[6] = { { 0x00000001, (void *)&lbl_8056F288, { 0, 0, 0 } }, { 0x00000002, (void *)&lbl_8056F290, { 0, 0, 0 } }, { 0x010B1000, (void *)&lbl_8056F298, { 0, 0, 0 } }, { 0x010B1001, (void *)&lbl_8056F2A0, { 0, 0, 0 } }, { 0x010B1002, (void *)&lbl_8056F2A8, { 0, 0, 0 } }, { 0x00000000, (void *)&lbl_8056F2B0, { 0, 0, 0 } } };
 char lbl_803E94C0[] = "NC %d, Face %d not Found.";
 char lbl_803E94E0[] = "illigal Command";
 void *lbl_803E94F0[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80084464, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_8008462C, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
@@ -596,12 +598,12 @@ void fn_80084FBC(Obj803E94F0 *arg0) {
 void fn_80085004(void) {
     extern const Pmf lbl_803C9750;
 
-    *(Pmf *)((u8 *)lbl_803E9448 + 0x8) = *(Pmf *)&lbl_803E9448_ptmfE8;
-    *(Pmf *)((u8 *)lbl_803E9448 + 0x1C) = *(Pmf *)&lbl_803E9448_ptmfF4;
-    *(Pmf *)((u8 *)lbl_803E9448 + 0x30) = *(Pmf *)&lbl_803E9448_ptmf100;
-    *(Pmf *)((u8 *)lbl_803E9448 + 0x44) = *(Pmf *)&lbl_803E9448_ptmf10C;
-    *(Pmf *)((u8 *)lbl_803E9448 + 0x58) = *(Pmf *)&lbl_803E9448_ptmf118;
-    *(Pmf *)((u8 *)lbl_803E9448 + 0x6C) = lbl_803C9750;
+    *(Pmf *)&lbl_803E9448[0].fn = *(Pmf *)&lbl_803E9448_ptmfE8;
+    *(Pmf *)&lbl_803E9448[1].fn = *(Pmf *)&lbl_803E9448_ptmfF4;
+    *(Pmf *)&lbl_803E9448[2].fn = *(Pmf *)&lbl_803E9448_ptmf100;
+    *(Pmf *)&lbl_803E9448[3].fn = *(Pmf *)&lbl_803E9448_ptmf10C;
+    *(Pmf *)&lbl_803E9448[4].fn = *(Pmf *)&lbl_803E9448_ptmf118;
+    *(Pmf *)&lbl_803E9448[5].fn = lbl_803C9750;
 }
 
 #pragma force_active on

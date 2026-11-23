@@ -20,9 +20,58 @@ void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,.
 #endif
 
 /* SI transfer compilation settings. */
+/* the SDK's studio parameter block (revolution/AX/AXSPB.h), 0x78 bytes; the buffer is padded to 0x80 */
+#pragma pack(push, 1)
+typedef struct _AXSTUDIO {
+    s32 L;
+    s16 dL;
+    s32 R;
+    s16 dR;
+    s32 S;
+    s16 dS;
+    s32 AuxAL;
+    s16 dAuxAL;
+    s32 AuxAR;
+    s16 dAuxAR;
+    s32 AuxAS;
+    s16 dAuxAS;
+    s32 AuxBL;
+    s16 dAuxBL;
+    s32 AuxBR;
+    s16 dAuxBR;
+    s32 AuxBS;
+    s16 dAuxBS;
+    s32 AuxCL;
+    s16 dAuxCL;
+    s32 AuxCR;
+    s16 dAuxCR;
+    s32 AuxCS;
+    s16 dAuxCS;
+    s32 Main0;
+    s16 dMain0;
+    s32 Aux0;
+    s16 dAux0;
+    s32 Main1;
+    s16 dMain1;
+    s32 Aux1;
+    s16 dAux1;
+    s32 Main2;
+    s16 dMain2;
+    s32 Aux2;
+    s16 dAux2;
+    s32 Main3;
+    s16 dMain3;
+    s32 Aux3;
+    s16 dAux3;
+} AXSTUDIO;
+#pragma pack(pop)
+typedef struct AXStudioBuf {
+    AXSTUDIO studio;
+    u8 pad78[0x8];
+} AXStudioBuf;
 
 void *__AXGetStudio(void) {
-    extern u8 lbl_804FB680[0x80];
+    extern AXStudioBuf lbl_804FB680;
 
     return &lbl_804FB680;
 }
@@ -91,29 +140,29 @@ extern s32 __AXSpbAux2;
 extern s32 __AXSpbAux3;
 
 void __AXPrintStudio(void) {
-    extern u8 lbl_804FB680[0x80];
+    extern AXStudioBuf lbl_804FB680;
     M2C_UNK DCFlushRange(void *, s32);
-    __AXDepopFadeMain(&__AXSpbAL, (s32*)(lbl_804FB680 + 0), (s16*)(lbl_804FB680 + 4));
-    __AXDepopFadeMain(&__AXSpbAR, (s32*)(lbl_804FB680 + 6), (s16*)(lbl_804FB680 + 0xA));
-    __AXDepopFadeMain(&__AXSpbAS, (s32*)(lbl_804FB680 + 0xC), (s16*)(lbl_804FB680 + 0x10));
-    __AXDepopFadeMain(&__AXSpbAAL, (s32*)(lbl_804FB680 + 0x12), (s16*)(lbl_804FB680 + 0x16));
-    __AXDepopFadeMain(&__AXSpbAAR, (s32*)(lbl_804FB680 + 0x18), (s16*)(lbl_804FB680 + 0x1C));
-    __AXDepopFadeMain(&__AXSpbAAS, (s32*)(lbl_804FB680 + 0x1E), (s16*)(lbl_804FB680 + 0x22));
-    __AXDepopFadeMain(&__AXSpbABL, (s32*)(lbl_804FB680 + 0x24), (s16*)(lbl_804FB680 + 0x28));
-    __AXDepopFadeMain(&__AXSpbABR, (s32*)(lbl_804FB680 + 0x2A), (s16*)(lbl_804FB680 + 0x2E));
-    __AXDepopFadeMain(&__AXSpbABS, (s32*)(lbl_804FB680 + 0x30), (s16*)(lbl_804FB680 + 0x34));
-    __AXDepopFadeMain(&__AXSpbACL, (s32*)(lbl_804FB680 + 0x36), (s16*)(lbl_804FB680 + 0x3A));
-    __AXDepopFadeMain(&__AXSpbACR, (s32*)(lbl_804FB680 + 0x3C), (s16*)(lbl_804FB680 + 0x40));
-    __AXDepopFadeMain(&__AXSpbACS, (s32*)(lbl_804FB680 + 0x42), (s16*)(lbl_804FB680 + 0x46));
-    __AXDepopFadeRmt(&__AXSpbMain0, (s32*)(lbl_804FB680 + 0x48), (s16*)(lbl_804FB680 + 0x4C));
-    __AXDepopFadeRmt(&__AXSpbMain1, (s32*)(lbl_804FB680 + 0x54), (s16*)(lbl_804FB680 + 0x58));
-    __AXDepopFadeRmt(&__AXSpbMain2, (s32*)(lbl_804FB680 + 0x60), (s16*)(lbl_804FB680 + 0x64));
-    __AXDepopFadeRmt(&__AXSpbMain3, (s32*)(lbl_804FB680 + 0x6C), (s16*)(lbl_804FB680 + 0x70));
-    __AXDepopFadeRmt(&__AXSpbAux0, (s32*)(lbl_804FB680 + 0x4E), (s16*)(lbl_804FB680 + 0x52));
-    __AXDepopFadeRmt(&__AXSpbAux1, (s32*)(lbl_804FB680 + 0x5A), (s16*)(lbl_804FB680 + 0x5E));
-    __AXDepopFadeRmt(&__AXSpbAux2, (s32*)(lbl_804FB680 + 0x66), (s16*)(lbl_804FB680 + 0x6A));
-    __AXDepopFadeRmt(&__AXSpbAux3, (s32*)(lbl_804FB680 + 0x72), (s16*)(lbl_804FB680 + 0x76));
-    DCFlushRange(lbl_804FB680, 0x78);
+    __AXDepopFadeMain(&__AXSpbAL, &lbl_804FB680.studio.L, &lbl_804FB680.studio.dL);
+    __AXDepopFadeMain(&__AXSpbAR, &lbl_804FB680.studio.R, &lbl_804FB680.studio.dR);
+    __AXDepopFadeMain(&__AXSpbAS, &lbl_804FB680.studio.S, &lbl_804FB680.studio.dS);
+    __AXDepopFadeMain(&__AXSpbAAL, &lbl_804FB680.studio.AuxAL, &lbl_804FB680.studio.dAuxAL);
+    __AXDepopFadeMain(&__AXSpbAAR, &lbl_804FB680.studio.AuxAR, &lbl_804FB680.studio.dAuxAR);
+    __AXDepopFadeMain(&__AXSpbAAS, &lbl_804FB680.studio.AuxAS, &lbl_804FB680.studio.dAuxAS);
+    __AXDepopFadeMain(&__AXSpbABL, &lbl_804FB680.studio.AuxBL, &lbl_804FB680.studio.dAuxBL);
+    __AXDepopFadeMain(&__AXSpbABR, &lbl_804FB680.studio.AuxBR, &lbl_804FB680.studio.dAuxBR);
+    __AXDepopFadeMain(&__AXSpbABS, &lbl_804FB680.studio.AuxBS, &lbl_804FB680.studio.dAuxBS);
+    __AXDepopFadeMain(&__AXSpbACL, &lbl_804FB680.studio.AuxCL, &lbl_804FB680.studio.dAuxCL);
+    __AXDepopFadeMain(&__AXSpbACR, &lbl_804FB680.studio.AuxCR, &lbl_804FB680.studio.dAuxCR);
+    __AXDepopFadeMain(&__AXSpbACS, &lbl_804FB680.studio.AuxCS, &lbl_804FB680.studio.dAuxCS);
+    __AXDepopFadeRmt(&__AXSpbMain0, &lbl_804FB680.studio.Main0, &lbl_804FB680.studio.dMain0);
+    __AXDepopFadeRmt(&__AXSpbMain1, &lbl_804FB680.studio.Main1, &lbl_804FB680.studio.dMain1);
+    __AXDepopFadeRmt(&__AXSpbMain2, &lbl_804FB680.studio.Main2, &lbl_804FB680.studio.dMain2);
+    __AXDepopFadeRmt(&__AXSpbMain3, &lbl_804FB680.studio.Main3, &lbl_804FB680.studio.dMain3);
+    __AXDepopFadeRmt(&__AXSpbAux0, &lbl_804FB680.studio.Aux0, &lbl_804FB680.studio.dAux0);
+    __AXDepopFadeRmt(&__AXSpbAux1, &lbl_804FB680.studio.Aux1, &lbl_804FB680.studio.dAux1);
+    __AXDepopFadeRmt(&__AXSpbAux2, &lbl_804FB680.studio.Aux2, &lbl_804FB680.studio.dAux2);
+    __AXDepopFadeRmt(&__AXSpbAux3, &lbl_804FB680.studio.Aux3, &lbl_804FB680.studio.dAux3);
+    DCFlushRange(&lbl_804FB680, sizeof(AXSTUDIO));
 }
 
 void __AXSPBInit(void) {
@@ -207,7 +256,7 @@ void __AXDepopVoice(S8035CA60 *arg0) {
 }
 
 #pragma force_active on
-u8 lbl_804FB680[0x80] = {0};  /* 0x804FB680 */
+AXStudioBuf lbl_804FB680 = {0};  /* 0x804FB680 */
 
 s32 __AXSpbAux3 = 0;  /* 0x805708F8 */
 s32 __AXSpbAux2 = 0;  /* 0x805708FC */

@@ -211,24 +211,48 @@ void *lbl_803DDC78[14] = {
     fn_803ABC74, fn_8000C3FC, fn_803ABC7C, fn_8000B764,
     fn_803ABC88, fn_800074F8
 };
-u8 lbl_803DDCB0[0x70] =
-    "BISLPM-67003\0"
-    "BISLPM-65900\0"
-    "BISLPM-65531\0"
-    "[SYS] GnuMcManager not exist\0"
-    "[SYS] MemCardInfo\0"
-    " Data Size : %d byte";
-u8 lbl_803DDD20[0xF0] =
-    "SystemFile Info\n version : %x\0"
-    "PlayFile[%d] Info\n version : %x\0"
-    "SuspendFile Info\n version : %x\0"
-    "GameFile Info\n version : %x.x%x\0"
-    "GameFile Version Error\0"
-    "GameFile Error\0"
-    "SystemFile Error\0"
-    "PlayFile Error\0"
-    "Adv SuspendFile Error\0"
-    "Slg SuspendFile Error";
+typedef struct Str803DDCB0 {
+    /* 0x000 */ char s0[0xD]; /* "BISLPM-67003" */
+    /* 0x00D */ char sD[0xD]; /* "BISLPM-65900" */
+    /* 0x01A */ char s1A[0xD]; /* "BISLPM-65531" */
+    /* 0x027 */ char s27[0x1D]; /* "[SYS] GnuMcManager not exist" */
+    /* 0x044 */ char s44[0x12]; /* "[SYS] MemCardInfo" */
+    /* 0x056 */ char s56[0x15]; /* " Data Size : %d byte" */
+    /* 0x06B */ u8 pad6B[0x5];
+} Str803DDCB0;
+Str803DDCB0 lbl_803DDCB0 = {
+    "BISLPM-67003",
+    "BISLPM-65900",
+    "BISLPM-65531",
+    "[SYS] GnuMcManager not exist",
+    "[SYS] MemCardInfo",
+    " Data Size : %d byte"
+};
+typedef struct Str803DDD20 {
+    /* 0x000 */ char s0[0x1E]; /* "SystemFile Info\n version : %x" */
+    /* 0x01E */ char s1E[0x20]; /* "PlayFile[%d] Info\n version : %x" */
+    /* 0x03E */ char s3E[0x1F]; /* "SuspendFile Info\n version : %x" */
+    /* 0x05D */ char s5D[0x20]; /* "GameFile Info\n version : %x.x%x" */
+    /* 0x07D */ char s7D[0x17]; /* "GameFile Version Error" */
+    /* 0x094 */ char s94[0xF]; /* "GameFile Error" */
+    /* 0x0A3 */ char sA3[0x11]; /* "SystemFile Error" */
+    /* 0x0B4 */ char sB4[0xF]; /* "PlayFile Error" */
+    /* 0x0C3 */ char sC3[0x16]; /* "Adv SuspendFile Error" */
+    /* 0x0D9 */ char sD9[0x16]; /* "Slg SuspendFile Error" */
+    /* 0x0EF */ u8 padEF[0x1];
+} Str803DDD20;
+Str803DDD20 lbl_803DDD20 = {
+    "SystemFile Info\n version : %x",
+    "PlayFile[%d] Info\n version : %x",
+    "SuspendFile Info\n version : %x",
+    "GameFile Info\n version : %x.x%x",
+    "GameFile Version Error",
+    "GameFile Error",
+    "SystemFile Error",
+    "PlayFile Error",
+    "Adv SuspendFile Error",
+    "Slg SuspendFile Error"
+};
 extern char lbl_803DDE10[12];
 extern char lbl_803DDE1C[11];
 extern char lbl_803DDE28[11];
@@ -764,14 +788,14 @@ void fn_8000BDBC(s32 arg0) {
 
     temp_r3 = fn_800B35FC();
     if (temp_r3 == 0) {
-        fn_8000ED4C(lbl_803DDCB0 + 0x27);
+        fn_8000ED4C(lbl_803DDCB0.s27);
         return;
     }
     lbl_8056F4A0 = 0;
     fn_800B1874(temp_r3, lbl_803DDBE8);
     fn_800B187C(temp_r3, 0, 0);
-    fn_8000ECA8(lbl_803DDCB0 + 0x44);
-    fn_8000ECA8(lbl_803DDCB0 + 0x56, 0x53100);
+    fn_8000ECA8(lbl_803DDCB0.s44);
+    fn_8000ECA8(lbl_803DDCB0.s56, 0x53100);
     temp = fn_8001787C(0xE8);
     if (temp != NULL) {
         fn_8000B5C4(temp, arg0);
@@ -1065,7 +1089,7 @@ s32 fn_8000C684(S8000C684 *arg0) {
     if (arg0 == NULL) {
         return 0;
     }
-    fn_8000ECA8(lbl_803DDD20, arg0->f10.f0);
+    fn_8000ECA8(lbl_803DDD20.s0, arg0->f10.f0);
     if (fn_80214040(arg0->f10.f14) == 0) {
         return 0;
     }
@@ -1111,7 +1135,7 @@ s32 fn_8000C7EC(S8000C4E0 *arg0, s32 arg1) {
         return 0;
     }
     entry = &arg0->fD3C4[arg1];
-    fn_8000ECA8(lbl_803DDD20 + 0x1E, arg1, entry->f0);
+    fn_8000ECA8(lbl_803DDD20.s1E, arg1, entry->f0);
     if (entry->f4 == 0) {
         return 0;
     }
@@ -1192,7 +1216,7 @@ SaveTail8000B5C4 *p;
 s32 value;
 if (arg0 == NULL) return 0;
 p = &arg0->f42A04;
-fn_8000ECA8(lbl_803DDD20 + 0x3E, p->f0);
+fn_8000ECA8(lbl_803DDD20.s3E, p->f0);
 if (p->f4 == 0) return 0;
 fn_800D9CB4(p->f8);
 if (p->f7 == 0) {
@@ -1246,30 +1270,30 @@ s32 fn_8000CB78(S8000C4E0 *arg0) {
  s32 i;
  SaveTail8000B5C4 *tail;
  if(!arg0) return 0;
- fn_8000ECA8(lbl_803DDD20+0x5D,arg0->f0,arg0->f2);
+ fn_8000ECA8(lbl_803DDD20.s5D,arg0->f0,arg0->f2);
  if(arg0->f0!=0x1B) {
- fn_8000ECA8(lbl_803DDD20+0x7D); return 0;
+ fn_8000ECA8(lbl_803DDD20.s7D); return 0;
  }
  if(arg0->fC!=(u32)fn_8000C480(arg0)) {
- fn_8000ECA8(lbl_803DDD20+0x94); return 0;
+ fn_8000ECA8(lbl_803DDD20.s94); return 0;
  }
  if(!fn_8021419C(arg0->f10.f14)) {
- fn_8000ECA8(lbl_803DDD20+0xA3); return 0;
+ fn_8000ECA8(lbl_803DDD20.sA3); return 0;
  }
  entry=arg0->fD3C4;
  for(i=0;i<48;i++,entry++) {
  if(entry->f4 && !fn_80214144(entry->fC)) {
- fn_8000ECA8(lbl_803DDD20+0xB4); return 0;
+ fn_8000ECA8(lbl_803DDD20.sB4); return 0;
  }
  }
  tail=&arg0->f42A04;
  if(tail->f4) {
  if(!tail->f7) {
  if(!fn_802141F4(tail->f10.all)) {
- fn_8000ECA8(lbl_803DDD20+0xC3); return 0;
+ fn_8000ECA8(lbl_803DDD20.sC3); return 0;
  }
  } else if(!fn_80214144(tail->f10.part.a) || !fn_80214144(tail->f10.part.b)) {
- fn_8000ECA8(lbl_803DDD20+0xD9); return 0;
+ fn_8000ECA8(lbl_803DDD20.sD9); return 0;
  }
  }
  return 1;

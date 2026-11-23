@@ -196,7 +196,7 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
     f32 y;
 
     count = lbl_8056FFBC->fBB0;
-    list = (void **) ((s32)lbl_8056FFBC + 0xBB4);
+    list = (void **)&lbl_8056FFBC->fBB4;
     if ((void *) lbl_8056FF88 != NULL) {
         obj = lbl_8056FF88->f88;
     } else {
@@ -207,7 +207,7 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
         for (i = 0; i < count; i++) {
             actor = (S801A67E0 *)list[i];
             height = actor->f264;
-            height = fn_80377728((void *) ((s32)lbl_8056FFBC + 0x550), &actor->fBC) - height;
+            height = fn_80377728(lbl_8056FFBC->f64_s.f4EC[0], &actor->fBC) - height;
             distance = fn_801AFD10(obj, arg0->f4C, actor, 0, arg0->f60, 1);
             if ((arg0->f4C->f94 == 0x65 &&
                  (u32) arg0->f60 <= 1) ||

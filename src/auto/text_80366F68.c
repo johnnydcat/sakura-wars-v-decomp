@@ -64,7 +64,8 @@ M2C_UNK fn_8039F0F0(void *, ...);
 #pragma cplusplus on
 
 class HashCache { public: u8 pad[16]; virtual void v0(); virtual s32 load(u32, u32, u32); };
-static inline s32 HashCacheLoad(void *cache, u32 id, u32 key, u32 value) { return ((HashCache*)cache)->load(id,key,value); }
+static inline s32 HashCacheLoad(void *cache, u32 id, u32 key, u32 value) {
+    HashCache *self = (HashCache *)cache; return self->load(id,key,value); }
 #pragma cplusplus reset
 
 typedef struct ChainOwner {
@@ -1011,6 +1012,7 @@ s32 fn_8036969C(void) {
 }
 
 void *fn_803696A4(Obj80438C20 *arg0) {
+    Obj80438C20 *self = arg0;
     M2C_UNK fn_8035F2E4(void *, s32);
     void fn_803698A0(void *, u8 *);
 

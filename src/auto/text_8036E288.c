@@ -504,6 +504,7 @@ typedef struct V_fn_8036F064_arg0 {
     f32 f7C;
 } V_fn_8036F064_arg0;
 void *fn_8036E988(Obj804392A0 *arg0) {
+    V_fn_8036F064_arg0 *self = (V_fn_8036F064_arg0 *)arg0;
     M2C_UNK fn_8035F2E4(void *, s32);
     M2C_UNK fn_8036F064(Obj804392A0 *, u8 *);
     extern void * lbl_804392A0[];
@@ -515,7 +516,7 @@ void *fn_8036E988(Obj804392A0 *arg0) {
         return arg0;
     }
     arg0->f1C = 0;
-    arg0->f4 = (s32) (((V_fn_8036F064_arg0 *)arg0)->f4 | 0x20000000); /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+    arg0->f4 = (s32) (self->f4 | 0x20000000); /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
     return arg0;
 }
 typedef struct V_fn_8036ED24_arg0 {

@@ -6,6 +6,15 @@ typedef struct S_fn_800239E8_arg0 {
 } S_fn_800239E8_arg0;
 #include "cls/Obj803E50C8.h"
 
+typedef struct Str803B7A18 {
+    /* 0x000 */ u8 s0[0x1F]; /* "[Abk][Err]ABRS chunk is NULL.\n" */
+    /* 0x01F */ u8 s1F[0x1A]; /* "[Abk][Err]ABRS is wrong.\n" */
+    /* 0x039 */ u8 s39[0x3E]; /* "[Abk][Err]ABRS(Acrobata Resource Data) Version is incorrect." */
+    /* 0x077 */ u8 s77[0x25]; /* "[Abk][Err] -> Kurleen : Ver%8d R%d.\n" */
+    /* 0x09C */ u8 s9C[0x25]; /* "[Abk][Err] -> ABRS    : Ver%8d R%d.\n" */
+    /* 0x0C1 */ u8 sC1[0x1B]; /* "[Abk][Err]Not found POF0.\n" */
+    /* 0x0DC */ u8 padDC[0x4];
+} Str803B7A18;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -78,7 +87,7 @@ struct T_fn_80023BB0_chunk { T_fn_80023BB0_chunk_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 extern const u8 lbl_803B7918[];
-extern u8 lbl_803B7A18[];
+extern Str803B7A18 lbl_803B7A18;
 extern void *lbl_803E51C0[4];
 
 M2C_UNK fn_80362950(void*);
@@ -400,31 +409,31 @@ void *fn_80023BB0(S80023BB0 *arg0) {
     T_fn_80023BB0_chunk *chunk;
 
     if (!arg0) {
-        fn_80379EB8(lbl_803B7A18);
+        fn_80379EB8(lbl_803B7A18.s0);
         goto fail;
     }
     if (arg0->f0 != 0x41425253) {
-        fn_80379EB8(lbl_803B7A18 + 0x1F);
+        fn_80379EB8(lbl_803B7A18.s1F);
         goto fail;
     }
     flags = arg0->fC;
     if (!(ABDA_SWAP16(flags) & 0x100)) {
         version = arg0->f10;
         if (ABDA_SWAP32(version) != 0x77820D59) {
-            fn_80379EB8(lbl_803B7A18 + 0x39);
-            fn_80379EB8(lbl_803B7A18 + 0x77, 0x131F0C6, 1);
+            fn_80379EB8(lbl_803B7A18.s39);
+            fn_80379EB8(lbl_803B7A18.s77, 0x131F0C6, 1);
             report = arg0->f10;
             swapped = report << 24;
             swapped = (swapped & 0xFF000000) | ((report << 8) & 0xFF0000);
             swapped = (swapped & ~0xFF00) | ((report >> 8) & 0xFF00);
             swapped = (swapped & ~0xFF) | (report >> 24);
-            fn_80379EB8(lbl_803B7A18 + 0x9C, swapped / 100, swapped % 100);
+            fn_80379EB8(lbl_803B7A18.s9C, swapped / 100, swapped % 100);
             goto fail;
         }
         offset = arg0->f18;
         chunk = (T_fn_80023BB0_chunk *)((u8 *) arg0 + ABDA_SWAP32(offset));
         if (chunk->f0 != 0x504F4630) {
-            fn_80379EB8(lbl_803B7A18 + 0xC1);
+            fn_80379EB8(lbl_803B7A18.sC1);
             goto fail;
         }
         chunkOffset = chunk->f8;
@@ -540,11 +549,14 @@ extern const u8 lbl_803B7918[0x100] = {
     0xF6, 0xA2, 0xCA, 0xAF, 0x98, 0x28, 0xB4, 0x13,
     0xE6, 0x6B, 0x55, 0xAB, 0xC2, 0x61, 0xE8, 0x20
 };
-__declspec(section ".rodata") u8 lbl_803B7A18[0xE0] =
-    "[Abk][Err]ABRS chunk is NULL.\n\0[Abk][Err]ABRS is wrong.\n\0"
-    "[Abk][Err]ABRS(Acrobata Resource Data) Version is incorrect.\n\0"
-    "[Abk][Err] -> Kurleen : Ver%8d R%d.\n\0[Abk][Err] -> ABRS    : Ver%8d R%d.\n\0"
-    "[Abk][Err]Not found POF0.\n";
+__declspec(section ".rodata") Str803B7A18 lbl_803B7A18 = {
+    "[Abk][Err]ABRS chunk is NULL.\n",
+    "[Abk][Err]ABRS is wrong.\n",
+    "[Abk][Err]ABRS(Acrobata Resource Data) Version is incorrect.\n",
+    "[Abk][Err] -> Kurleen : Ver%8d R%d.\n",
+    "[Abk][Err] -> ABRS    : Ver%8d R%d.\n",
+    "[Abk][Err]Not found POF0.\n"
+};
 
 /* the file's .sbss, in address order (folded from the data-only unit auto_data/sbss_8056FD40.c) */
 extern __declspec(section ".sdata") const u8 lbl_8056FDC0[8] = {0}; /* an 8-byte LookupState80023428 (index byte first) */

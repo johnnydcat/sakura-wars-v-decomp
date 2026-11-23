@@ -39,6 +39,18 @@ typedef struct T8022CFE0_vt {
     u8 p0[0x14];
     void (*f14)(void *, void *);
 } T8022CFE0_vt;
+typedef struct Str803CB0A0 {
+    /* 0x000 */ char s0[0x30]; /* "E02080848 adxt_EntryFnameRange: parameter error" */
+    /* 0x030 */ char s30[0x1B]; /* "E4063001:Can't entry file " */
+    /* 0x04B */ char s4B[0x29]; /* "E02080855 adxt_EntryAfs: parameter error" */
+    /* 0x074 */ char s74[0x25]; /* "E0071301 adxt_EntryAfs: can't entry " */
+    /* 0x099 */ char s99[0x2E]; /* "E02080850 adxt_StartSeamless: parameter error" */
+    /* 0x0C7 */ char sC7[0x2E]; /* "E02080851 adxt_SetSeamlessLp: parameter error" */
+    /* 0x0F5 */ char sF5[0x32]; /* "E02080852 adxt_StartFnameRangeLp: parameter error" */
+    /* 0x127 */ char s127[0x2A]; /* "E0405100 adxt_StartAfsLp: parameter error" */
+    /* 0x151 */ char s151[0x2C]; /* "E02080854 adxt_GetNumFiles: parameter error" */
+    /* 0x17D */ char s17D[0x2B]; /* "E02080849 adxt_ResetEntry: parameter error" */
+} Str803CB0A0;
 void ADXT_StartFnameRangeLp(S8022CFE0 *arg0, void *arg1) {
     void adxt_start_sj(void *, s32);
     M2C_UNK ADXT_StopWithoutLsc(s32);
@@ -55,7 +67,7 @@ void ADXT_StartFnameRangeLp(S8022CFE0 *arg0, void *arg1) {
     M2C_UNK LSC_SetFlowLimit(void *, s32);
     void LSC_SetLpFlg(u8 *, s32);
     void fn_80249918(void *, s32, void *);
-    extern const char lbl_803CB0A0[];
+    extern const Str803CB0A0 lbl_803CB0A0;
     s32 h94;
     s32 b0;
     s32 p94;
@@ -65,7 +77,7 @@ void ADXT_StartFnameRangeLp(S8022CFE0 *arg0, void *arg1) {
 
     ADXCRS_Enter();
     if (arg0 == NULL || arg1 == NULL) {
-        ADXERR_CallErrFunc1((s32) (lbl_803CB0A0 + 0xF5));
+        ADXERR_CallErrFunc1((s32) (lbl_803CB0A0.sF5));
     } else {
         fn_80249918(arg0->fAC, 0x100, arg1);
         arg0->fB0 = (s32)arg0->fAC;
@@ -74,14 +86,14 @@ void ADXT_StartFnameRangeLp(S8022CFE0 *arg0, void *arg1) {
         b0 = arg0->fB0;
         p94 = arg0->f94;
         if (arg0 == NULL) {
-            ADXERR_CallErrFunc1((s32) lbl_803CB0A0);
+            ADXERR_CallErrFunc1((s32) lbl_803CB0A0.s0);
         } else if (fn_802404C0(p94, b0, 0, 0, 0xFFFFF) < 0) {
-            ADXERR_CallErrFunc2((s32) (lbl_803CB0A0 + 0x30), b0);
+            ADXERR_CallErrFunc2((s32) (lbl_803CB0A0.s30), b0);
         }
         LSC_SetLpFlg((u8 *) h94, 1);
         c94 = arg0->f94;
         if (arg0 == NULL) {
-            ADXERR_CallErrFunc1((s32) (lbl_803CB0A0 + 0x99));
+            ADXERR_CallErrFunc1((s32) (lbl_803CB0A0.s99));
         } else {
             ADXT_StopWithoutLsc((s32) arg0);
             ADXCRS_Lock();
@@ -123,14 +135,15 @@ void LSC_SetLpFlg(u8 *arg0, s32 arg1);
 
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
-const char lbl_803CB0A0[424] = 
-    "E02080848 adxt_EntryFnameRange: parameter error\0"
-    "E4063001:Can't entry file \0"
-    "E02080855 adxt_EntryAfs: parameter error\0"
-    "E0071301 adxt_EntryAfs: can't entry \0"
-    "E02080850 adxt_StartSeamless: parameter error\0"
-    "E02080851 adxt_SetSeamlessLp: parameter error\0"
-    "E02080852 adxt_StartFnameRangeLp: parameter error\0"
-    "E0405100 adxt_StartAfsLp: parameter error\0"
-    "E02080854 adxt_GetNumFiles: parameter error\0"
-    "E02080849 adxt_ResetEntry: parameter error";
+const Str803CB0A0 lbl_803CB0A0 = {
+    "E02080848 adxt_EntryFnameRange: parameter error",
+    "E4063001:Can't entry file ",
+    "E02080855 adxt_EntryAfs: parameter error",
+    "E0071301 adxt_EntryAfs: can't entry ",
+    "E02080850 adxt_StartSeamless: parameter error",
+    "E02080851 adxt_SetSeamlessLp: parameter error",
+    "E02080852 adxt_StartFnameRangeLp: parameter error",
+    "E0405100 adxt_StartAfsLp: parameter error",
+    "E02080854 adxt_GetNumFiles: parameter error",
+    "E02080849 adxt_ResetEntry: parameter error"
+};

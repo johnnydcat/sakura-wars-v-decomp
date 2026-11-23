@@ -1,5 +1,6 @@
 /* Functions from 0x80119E18 to 0x8011A4D4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cls/S801B27DC.h"
@@ -342,7 +343,7 @@ extern void fn_803ABC88();
 void *lbl_803FD268[0x15] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8011A454, (void *)fn_80192DD4, (void *)fn_803ABC64, (void *)fn_80119FC8, (void *)fn_803ABC6C, (void *)fn_8019379C, (void *)fn_803ABC74, (void *)fn_801937C8, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_80192CA0, (void *)0x00000000, (void *)0x00000000, (void *)fn_8011A4CC, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_80192CDC, (void *)fn_800F02DC };
 void *lbl_803FD2BC[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80119E68, (void *)fn_801A54E8, (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_801A5778, (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801A47CC, (void *)0x00000000, (void *)0x00000000, (void *)fn_8011A4C4, (void *)fn_800F0478, (void *)fn_800F0470, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_80119EE0, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)fn_800F0554, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4, (void *)fn_800F054C };
 
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
@@ -470,7 +471,7 @@ M2C_UNK fn_8019F2E8();M2C_UNK fn_801B27DC(void*,s32);M2C_UNK fn_801B28A4(s32);M2
             fn_801B2D98((s32)temp_r31, 0x1F, 1);
             fn_801B2D98((s32)temp_r31, 0x1D, 0);
             fn_801B2D98((s32)temp_r31, 0x20, 0);
-            if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0xFA4, 0) != 0) {
+            if (fn_8019F2E8((s32)&lbl_8056FFBC->f64_s, 0xFA4, 0) != 0) {
                 fn_801B2C3C((s32)temp_r31, 2, 0x45);
                 fn_801B2C3C((s32)temp_r31, 9, 0x45);
                 fn_801B2C3C((s32)temp_r31, 3, 0x45);
@@ -533,7 +534,7 @@ M2C_UNK fn_8019F2E8();M2C_UNK fn_801B27DC(void*,s32);M2C_UNK fn_801B28A4(s32);M2
             fn_801B2D98((s32)temp_r31, 0x26, 1);
             fn_801B2D98((s32)temp_r31, 0x24, 0);
             fn_801B2D98((s32)temp_r31, 0x27, 0);
-            if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0xFA3, 0) != 0) {
+            if (fn_8019F2E8((s32)&lbl_8056FFBC->f64_s, 0xFA3, 0) != 0) {
                 fn_801B2C3C((s32)temp_r31, 2, 0x46);
                 fn_801B2C3C((s32)temp_r31, 9, 0x46);
                 fn_801B2C3C((s32)temp_r31, 3, 0x46);

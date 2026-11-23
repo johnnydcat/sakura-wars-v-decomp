@@ -229,7 +229,7 @@ void *fn_8014233C(Obj804011B0 *arg0, s32 arg1, s32 arg2) {
     fn_800177E8(arg0);
     fn_8019A248((s32) arg0 + 0x34, arg2);
     arg0->f10 = ((u8 *)lbl_804011B0);
-    arg0->f34 = ((u8 *)lbl_804011B0) + 0x38;
+    arg0->f34 = &lbl_804011B0[14];
     arg0->f0 = 0x44524753;
     arg0->f4C = 0;
     arg0->f48 = 0;
@@ -756,7 +756,7 @@ s32 fn_80143794(Obj804011B0 *arg0, Obj804038C0 *arg1, s32 arg2, s32 arg3, s32 ar
         ry = fn_80381544(RoundAway80142D94(height / arg0->f74));
     } else {
         if (arg1->f82 < 0) obj = 0;
-        else obj = (T_fn_80143794_obj *)fn_8019F1A4((s32)lbl_8056FFBC + 0x64, arg1->f82);
+        else obj = (T_fn_80143794_obj *)fn_8019F1A4((s32)&lbl_8056FFBC->f64_s, arg1->f82);
         kind = obj ? obj->f45C : 0;
         if (kind == 1) rx = fn_80381544(RoundAway80142D94(height / arg0->f58));
         else rx = fn_80381544(RoundAway80142D94(height / arg0->f54));

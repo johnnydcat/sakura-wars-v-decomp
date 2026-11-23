@@ -10,7 +10,7 @@ typedef struct Obj803E63B8 {
     u8 p10[0x14];
     struct Obj803E63B8_f24 *f24;
     struct Obj803E63B8_f28 *f28;
-    f32 *f2C;
+    struct Obj803E63B8_f2C *  f2C;
     f32 f30;
     f32 f34;
     f32 f38;
@@ -161,7 +161,7 @@ void fn_8004A3EC(Obj803E63B8 *arg0, f32 farg0) {
     Vec4 sp8;
     u32 raw;
 
-    raw = ((Obj803E63B8_f2C *)arg0->f2C)->f18;
+    raw = arg0->f2C->f18;
     if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (0.0f != farg0) && ((arg0->f0 & 1) != 0)) {
         fn_8004A524(arg0);
     }
@@ -196,14 +196,14 @@ f32 fn_8004A720(Obj803E63B8 *,s32,f32,f32);
 s32 fn_8038155C();
 
 s32 off=0,result; u16 base; Obj803E63B8_f28 *obj; Obj803E63B8_f24 *other; f32 t;
-switch((s32)SwapU32_80048E44(((Obj803E63B8_f2C *)arg0->f2C)->f18)) {
+switch((s32)SwapU32_80048E44(arg0->f2C->f18)) {
 case 0: base=(arg0->f28)->f56; fn_80022D94(arg0); result=fn_8038155C(); off=result+base; break;
 case 1: other=arg0->f24; obj=arg0->f28; base=obj->f56; result=fn_8038155C(obj,other,other->f30); off=result+base; break;
 }
-if(SwapU32_80048E44(((Obj803E63B8_f2C *)arg0->f2C)->f1C)) {
-t=fn_8004A720(arg0,off,SwapF32p_8004747C(arg0->f2C+0),SwapF32p_8004747C(arg0->f2C+3));
+if(SwapU32_80048E44(arg0->f2C->f1C)) {
+t=fn_8004A720(arg0,off,SwapF32p_8004747C((float *)arg0->f2C+0),SwapF32p_8004747C((float *)arg0->f2C+3));
 SetVec4_80031B38((Obj803E63B8 *)&arg0->f40,t,t,t,1.0f);
-} else SetVec4_80031B38((Obj803E63B8 *)&arg0->f40,fn_8004A720(arg0,off,SwapF32p_8004747C(arg0->f2C+0),SwapF32p_8004747C(arg0->f2C+3)),fn_8004A720(arg0,off+1,SwapF32p_8004747C(arg0->f2C+1),SwapF32p_8004747C(arg0->f2C+4)),fn_8004A720(arg0,off+2,SwapF32p_8004747C(arg0->f2C+2),SwapF32p_8004747C(arg0->f2C+5)),1.0f);
+} else SetVec4_80031B38((Obj803E63B8 *)&arg0->f40,fn_8004A720(arg0,off,SwapF32p_8004747C((float *)arg0->f2C+0),SwapF32p_8004747C((float *)arg0->f2C+3)),fn_8004A720(arg0,off+1,SwapF32p_8004747C((float *)arg0->f2C+1),SwapF32p_8004747C((float *)arg0->f2C+4)),fn_8004A720(arg0,off+2,SwapF32p_8004747C((float *)arg0->f2C+2),SwapF32p_8004747C((float *)arg0->f2C+5)),1.0f);
 }
 
 f32 fn_8004A720(Obj803E63B8 *arg0, s32 arg1, f32 farg0, f32 farg1);

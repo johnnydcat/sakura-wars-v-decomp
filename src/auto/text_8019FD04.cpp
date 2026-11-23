@@ -4,6 +4,12 @@
 #include "cpp/Obj80406E20.hpp"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803C2A58 {
+    /* 0x000 */ char s0[0x19]; /* "[SLG][Root] Initialized." */
+    /* 0x019 */ char s19[0x15]; /* "[SLG][Root] Release." */
+    /* 0x02E */ char s2E[0x6]; /* "PAUSE" */
+    /* 0x034 */ u8 pad34[0x4];
+} Str803C2A58;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj804061C0_78: what Obj804061C0.f78 points to (struct conversion, step 5) */
@@ -67,7 +73,6 @@ void *fn_80095D1C(s32);
 extern s32 lbl_805709A0;
 
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 
 M2C_UNK fn_8000ECA8(const char *, ...);
@@ -101,7 +106,7 @@ M2C_UNK fn_8019FD04(s32 arg0) {
     void *fn_8019FD64(Obj804061C0 *, s32);
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern void *lbl_8056FFC8;
-    extern const char lbl_803C2A58[];
+    extern const Str803C2A58 lbl_803C2A58;
     void *obj;
 
     obj = fn_8001787C(0x7C);
@@ -109,7 +114,7 @@ M2C_UNK fn_8019FD04(s32 arg0) {
         obj = fn_8019FD64((Obj804061C0 *)obj, arg0);
     }
     lbl_8056FFC8 = obj;
-    fn_8000ECA8(lbl_803C2A58);
+    fn_8000ECA8(lbl_803C2A58.s0);
     return (M2C_UNK) lbl_8056FFC8;
 }
 
@@ -192,7 +197,7 @@ void *fn_8019FD64(Obj804061C0 *arg0, s32 arg1) {
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32)arg0 + 0x34, 0);
     arg0->f10 = lbl_804061C0;
-    arg0->f34 = lbl_804061C0 + 14;
+    arg0->f34 = &lbl_804061C0[14];
     arg0->f0 = 0x544F5253;
     fn_8038C2A4();
     arg0->f48 = 0;
@@ -377,7 +382,7 @@ void fn_801A0330(Obj804061C0 *arg0) {
     M2C_UNK fn_80360E3C();
     M2C_UNK fn_80363004(s32);
     void fn_8039F0F0(f32, f32, const char *, ...);
-    extern const char lbl_803C2A58[];
+    extern const Str803C2A58 lbl_803C2A58;
     extern s32 lbl_805709A0;
 
     u32 temp_r0;
@@ -391,7 +396,7 @@ void fn_801A0330(Obj804061C0 *arg0) {
         temp_r0 = arg0->f4C + 1;
         arg0->f4C = temp_r0;
         if (temp_r0 < 0x1E) {
-            fn_8039F0F0(24.0f, 420.0f, lbl_803C2A58 + 0x2E);
+            fn_8039F0F0(24.0f, 420.0f, lbl_803C2A58.s2E);
         } else if (temp_r0 > 0x3C) {
             arg0->f4C = 0;
         }
@@ -437,13 +442,11 @@ void fn_801A0470(s32 arg0, s32 arg1) {
     fn_801A0408(arg0 - 0x34, arg1);
 }
 
-extern const char lbl_803C2A58[56] = 
-    "[SLG][Root] Initialized.\0"
-    "[SLG][Root] Release.\0"
-    "PAUSE\0"
-    "\0"
-    "\0"
-    "\0";
+extern const Str803C2A58 lbl_803C2A58 = {
+    "[SLG][Root] Initialized.",
+    "[SLG][Root] Release.",
+    "PAUSE"
+};
 
 void *lbl_8056FFC8 = 0;
 

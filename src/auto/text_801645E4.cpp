@@ -214,6 +214,7 @@ void *fn_80164720(Obj80403420 *arg0, s32 arg1) {
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void fn_801647BC(Obj80403420 *arg0) {
+    Obj80403420 *self = arg0;
     s32 fn_8014B3B8(void *);
     M2C_UNK fn_80165394(Obj80403420 *, s32, s32, s32, f32, f32);
     M2C_UNK fn_8000D82C(s32);
@@ -346,7 +347,7 @@ void fn_801647BC(Obj80403420 *arg0) {
                     n = n->fA0_p;
                 }
             }
-            n2 = arg0->f1DC;
+            n2 = (Obj80403420 *)(arg0->f1DC);
             if (f) {
                 while (n2 != NULL) {
                     if (n2->f4 & 2) ((volatile Obj80403420 *)n2)->f4 &= ~1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -501,6 +502,7 @@ void fn_80164FE4(Obj80403420 *arg0, void *arg1) {
 }
 
 void fn_80165058(Obj80403420 *arg0,Obj803EC4D8 *arg1) {
+    VModel *self = (VModel *)arg1;
 
 extern Str803C0888 lbl_803C0888;
 u8 matrix[0x30],combined[0x30];
@@ -509,7 +511,7 @@ S80165058_bone *bone;
 f32 scale;
 switch(arg0->f140) {
 case 1:
-((VModel*)arg1)->slot4();
+self->slot4();
 bone=(S80165058_bone *)fn_800B8BF4(arg1,arg0->f1E4);
 fn_8039759C(matrix,(s32)bone);
 fn_8039E2A8(combined,&arg1->f44,matrix);
@@ -606,10 +608,11 @@ void fn_801652EC(Obj80403420 *arg0, Vfn_801652EC_arg1 *arg1, s32 arg2) {
 M2C_UNK fn_800B8B6C(void *, f32);
 M2C_UNK fn_800B8A9C(void *, s32);
 M2C_UNK fn_80165394(Obj80403420 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
+    VModel *self = (VModel *)arg0;
 
 f32 sp48[12]; f32 sp18[12]; f32 sp8[3]; void *p;
 if(arg3 != -1) {
-((VModel *)arg0)->slot4();
+self->slot4();
 p=&arg0->f44;
 if(p != NULL) {
 fn_8039759C(sp48,fn_800B8BF4(arg0,arg3));

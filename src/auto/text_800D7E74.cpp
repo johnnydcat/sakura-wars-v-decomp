@@ -299,7 +299,9 @@ void fn_800D62F4(void *arg0,s32 arg1,s32 arg2);
 
 void fn_800D63C0(s32 arg0);
 
-u16 * fn_800D6420(void);
+/* the state block fn_800D6420 returns (0x42A04 into the save work area fn_800D63D8): the mode id, then a flag byte */
+typedef struct SaveState800D6420 { u16 f0; u8 p2[0x2]; u8 f4; } SaveState800D6420;
+SaveState800D6420 *fn_800D6420(void);
 
 s32 fn_800D657C(void);
 
@@ -648,6 +650,7 @@ s32 fn_800D8640(Obj803ED3F0 *arg0, s32 arg1) {
 }
 
 void *fn_800D8670(Obj803ED3F0 *arg0, Obj803ED3F0 *arg1) {
+    Obj803ED3F0 *self = arg0;
     Obj803ED3F0 *fn_800D85C8(Obj803ED3F0 *, s32);
 
     if (((volatile Obj803ED3F0 *)arg0)->f34 <= 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -877,6 +880,7 @@ void *fn_800D8CA8(Obj803ED380 *arg0, s32 arg1) {
 }
 
 void fn_800D8D14(Obj803ED3B8 *arg0) {
+    Obj803ED3B8 *self = arg0;
 
     Obj803DFE00V *p;
     s32 state;
@@ -953,7 +957,7 @@ void *fn_800D8E94(Obj803ED400 *arg0, void *parent) {
 }
 
 void fn_800D8F24(Obj803ED490 *arg0) {
-s32 __ptmf_test(s32); s32 fn_8000C308(void); s32 fn_800D62DC(void); s32 fn_800D6754(void); u16 *fn_800D6420(void);
+s32 __ptmf_test(s32); s32 fn_8000C308(void); s32 fn_800D62DC(void); s32 fn_800D6754(void); SaveState800D6420 *fn_800D6420(void);
 void *fn_800D6868(void*,s32,s32,s32,s32); void *fn_800D992C(Obj803ED400 *,s32,s32); void fn_800D8064(Obj803ED490 *,T_fn_800D8064_arg1 *,s32);
 
     Vec12 tmp;
@@ -1059,7 +1063,7 @@ temp_r3_4->m800074F8();
         }
         break;
     case 0x190:                                     /* switch 1 */
-        temp_r0_3 = M2C_FIELD(fn_800D6420(),u8*,4);
+        temp_r0_3 = fn_800D6420()->f4;
         arg0->f78 = (s32) temp_r0_3;
         if ((s32) temp_r0_3 == 0) {
             arg0->f4C = 0x1F4;

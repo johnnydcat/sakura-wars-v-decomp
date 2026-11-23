@@ -467,7 +467,7 @@ void *fn_8012E008(s32 arg0) {
     if (temp_r3 != NULL) {
         fn_801C61A4(temp_r3, arg0);
         temp_r3->f10 = ((u8 *)lbl_803FEF00);
-        temp_r3->f34 = ((u8 *)lbl_803FEF00) + 0x38;
+        temp_r3->f34 = &lbl_803FEF00[14];
         temp_r3->f294 = 0;
     }
     return temp_r3;
@@ -843,7 +843,7 @@ void *fn_8012EAAC(Obj803FEF5C *arg0, void *arg1, s32 arg2) {
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     arg0->f10 = ((u8 *)lbl_803FEF5C);
-    arg0->f14 = ((u8 *)lbl_803FEF5C) + 0xC;
+    arg0->f14 = &lbl_803FEF5C[3];
     arg0->f0 = 0x5351374D;
     arg0->f48 = 0;
     arg0->f4C = 0;
@@ -906,7 +906,7 @@ void *fn_8012EC8C(Obj803FEF5C *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_803FEF5C);
-        arg0->f14 = ((u8 *)lbl_803FEF5C) + 0xC;
+        arg0->f14 = &lbl_803FEF5C[3];
         fn_8000ECA8((void *) "[SLG][Think] End Meteorite.");
         fn_80147574(arg0, 0);
         if (arg1 > 0) {

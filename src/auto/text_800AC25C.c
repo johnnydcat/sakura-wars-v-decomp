@@ -311,7 +311,7 @@ extern "C" void fn_800AC3D8(Obj803EC1F8 *arg0) {
 #pragma cplusplus reset
 
 /* T_fn_800AC524_child: what child of fn_800AC524 points to */
-typedef struct T_fn_800AC524_child { u8 p0[0x10]; u8 *f10; } T_fn_800AC524_child;
+typedef struct T_fn_800AC524_child { u8 p0[0x10]; void (**f10)(void *); /* vtable */ } T_fn_800AC524_child;
 void *fn_800AC524(Obj803EC1D8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800B694C(void *);
 
@@ -327,7 +327,7 @@ void *fn_800AC524(Obj803EC1D8 *arg0, s32 arg1, s32 arg2) {
     arg0->f110 = (void *)(arg1);
     child = arg0->f114;
     if (child != NULL) {
-        M2C_FIELD(child->f10, void (**)(void *), 0x14)(child);
+        child->f10[5](child); /* the destructor slot */
         arg0->f114 = NULL;
     }
     return arg0;

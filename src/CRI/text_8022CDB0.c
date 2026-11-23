@@ -17,7 +17,14 @@ u8 lbl_80450E30[16][0xC4] = {0};/* +0x20: ADXT handles */
 
 extern u8 lbl_803CAFA0[];
 
-extern u8 lbl_803CAFF8[];
+typedef struct Str803CAFF8 {
+    /* 0x000 */ char s0[0xF]; /* "adxt_exec_tsvr" */
+    /* 0x00F */ char sF[0x10]; /* "adxt_exec_fssvr" */
+    /* 0x01F */ char s1F[0x14]; /* "adxt_exec_main_thrd" */
+    /* 0x033 */ char s33[0x4B]; /* "E2006100201: ADXT_Finish function has been executed before i" */
+    /* 0x07E */ char s7E[0x2A]; /* "E2005041230: ADXT handle is still active." */
+} Str803CAFF8;
+extern Str803CAFF8 lbl_803CAFF8;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -85,9 +92,9 @@ void ADXT_Init(void) {
  ((void (*)(s32,s32))ADXRNA_EntryErrFunc)((s32)adxini_rnaerr_cbfn,0);
  LSC_EntryErrFunc((s32)adxini_lscerr_cbfn,0);
  memset(lbl_80450E30,0,0xC40);
- SVM_SetCbSvrId(2,1,(s32)adxt_exec_tsvr,0,(s32)lbl_803CAFF8);
- lbl_80450E20[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(4,(s32)adxt_exec_fssvr,0,lbl_803CAFF8+0xF);
- lbl_80450E18[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(5,(s32)adxt_exec_main_thrd,0,lbl_803CAFF8+0x1F);
+ SVM_SetCbSvrId(2,1,(s32)adxt_exec_tsvr,0,(s32)lbl_803CAFF8.s0);
+ lbl_80450E20[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(4,(s32)adxt_exec_fssvr,0,lbl_803CAFF8.sF);
+ lbl_80450E18[0] = ((s32 (*)(s32,s32,s32,void *))SVM_SetCbSvr)(5,(s32)adxt_exec_main_thrd,0,lbl_803CAFF8.s1F);
  lbl_80450E24[0]=0; lbl_80450E1C[0]=0;
  ADXT_SetDefSvrFreq(0x3C); ADXCRS_Unlock();
  }
@@ -116,7 +123,7 @@ M2C_UNK ADXT_Destroy(s32);
 u8 *p;
 s32 i;
 if(lbl_80450E10[0]<=0) {
-SVM_CallErr1((s32)(lbl_803CAFF8+0x33));
+SVM_CallErr1((s32)(lbl_803CAFF8.s33));
 return;
 }
 if(--lbl_80450E10[0]==0) {
@@ -141,7 +148,7 @@ p=lbl_80450E30[0];
 i=0;
 do {
 if((s8)*p!=0) {
-SVM_CallErr1((s32)(lbl_803CAFF8+0x7E));
+SVM_CallErr1((s32)(lbl_803CAFF8.s7E));
 ADXT_Destroy((s32)p);
 }
 i++;
@@ -181,9 +188,10 @@ void ADXRNA_Finish(void);
 __declspec(section ".rodata") u8 lbl_803CAFA0[88] = 
     "\nADXT/WII Ver.10.94 Build:Oct 28 2009 21:11:20\n\0"
     "Append: MW4302 WII30Jul2008Patch04\n\0\0\0\0";
-__declspec(section ".rodata") u8 lbl_803CAFF8[168] = 
-    "adxt_exec_tsvr\0"
-    "adxt_exec_fssvr\0"
-    "adxt_exec_main_thrd\0"
-    "E2006100201: ADXT_Finish function has been executed before initialization.\0"
-    "E2005041230: ADXT handle is still active.";
+__declspec(section ".rodata") Str803CAFF8 lbl_803CAFF8 = {
+    "adxt_exec_tsvr",
+    "adxt_exec_fssvr",
+    "adxt_exec_main_thrd",
+    "E2006100201: ADXT_Finish function has been executed before initialization.",
+    "E2005041230: ADXT handle is still active."
+};

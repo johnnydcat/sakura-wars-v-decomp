@@ -20,7 +20,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803DFC40: first parameter of fn_8001026C */
 typedef struct Obj803DFC40 {
-    struct DelObj10 *f0;
+    struct V_fn_8000FD50_arg0_f0 * f0;
     struct VTask *f4;
     struct VTask *f8;
     union { struct VTask *fC; s32 fC_1; };
@@ -359,7 +359,7 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         arg0->f14=1;
         v=(void *)fn_8000D760(0x1F4);
         if(v) v=fn_803624D8(v,0x400);
-        arg0->f0= (DelObj10 *)((s32)(v));
+        arg0->f0= (V_fn_8000FD50_arg0_f0 *)((DelObj10 *)((s32)(v)));
         v=(void *)fn_8000D760(0x88);
         if(v) v=fn_8036E988(v);
         arg0->f4= (VTask *)((u32)(v));
@@ -393,8 +393,8 @@ s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             fn_8036ED04((void *)arg0->f4,cfg->unk10,cfg->unk14);
             c.w=1.0f; c.x=1.0f; c.y=1.0f; c.z=1.0f;
             fn_803699FC(arg0->fC,&c);
-            ((V_fn_8000FD50_arg0_f0 *)arg0->f0)->f28=(void *)arg0->f4;
-            ((V_fn_8000FD50_arg0_f0 *)arg0->f0)->f24=(void *)arg0->f8;
+            arg0->f0->f28=(void *)arg0->f4;
+            arg0->f0->f24=(void *)arg0->f8;
             p3=(S80362C34 *)arg0->f0;
             q2=arg0->fC;
             fn_80362C34(p3);
@@ -413,7 +413,7 @@ void fn_8001003C(Obj803DFC40 *arg0) {
 DelObj10 *p;
 VTask *q;
 if(arg0) {
-p=arg0->f0;
+p=(DelObj10 *)arg0->f0;
 if(p) {delete p; arg0->f0=0;}
 q=arg0->f4;
 if(q) {q->v03(); arg0->f4=0;}
@@ -443,7 +443,7 @@ s32 fn_80010104(Obj803DFC40 *arg0, s32 *input, s32 arg2) {
  for(i=0,off=0;i<(u32)arg2;input=(s32 *)((u8*)input+12),off+=24,i++) {
  if(!fn_8000FD50((Obj803DFC40 *)(((s32)arg0->f8)+off), input[0], input[1], input[2])) goto fail;
  }
- arg0->f0=(DelObj10 *)1;
+ arg0->f0=(V_fn_8000FD50_arg0_f0 *)((DelObj10 *)1);
  fn_8000ECA8(lbl_803B3E68.s0);
  return (s32)arg0;
 fail:

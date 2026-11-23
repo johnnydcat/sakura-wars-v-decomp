@@ -402,6 +402,7 @@ s32 fn_800ECD8C(Obj803F77B8 *,s32);
 Obj803DFE00V *p;
 u32 flags;
 s32 *chunk;
+    Obj803EC2F0 *self;
 if(arg0->f4&0x40000000) return;
 switch(arg0->f34) {
 case 0:
@@ -441,7 +442,8 @@ while((chunk=arg0->f58)!=0) {
 if((u32)*chunk==0x47545041) break;
 arg0->f58=fn_800BE5A4((s32*)arg0->f58_u);
 }
-if(!fn_800ECD8C(arg0,((Obj803EC2F0 *)arg0->f38)->f48)) {
+    self = (Obj803EC2F0 *)arg0->f38;
+if(!fn_800ECD8C(arg0,self->f48)) {
 arg0->f4|=0x40000000;
 return;
 }

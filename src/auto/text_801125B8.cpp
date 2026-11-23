@@ -1,5 +1,6 @@
 /* Functions from 0x801125B8 to 0x801143CC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/S8019F284.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
@@ -10,6 +11,11 @@
 #include "cls/Obj803EC3F8.h"
 #include "cpp/Obj80406E20.hpp"
 
+typedef struct Str803BCF10 {
+    /* 0x000 */ char s0[0x27]; /* "[SLG][Think] Start Tenkafubu Custom 1." */
+    /* 0x027 */ char s27[0x25]; /* "[SLG][Think] End Tenkafubu Custom 1." */
+    /* 0x04C */ u8 pad4C[0x4];
+} Str803BCF10;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
@@ -96,13 +102,19 @@ typedef struct T_fn_801132F0_table T_fn_801132F0_table;
 typedef struct T_fn_80113F1C_actor T_fn_80113F1C_actor;
 typedef struct T_fn_80112F6C_q T_fn_80112F6C_q;
 #define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x228]; \
-    void * f228; \
-    u8 p22C[0x188]; \
-    s32 f3B4; \
-    u8 p3B8[0x7F8]; \
-    u32 fBB0; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4;
+    u8 p0[0x64]; \
+    union { \
+        S8019F284 f64_s; /* the stage actor manager (cls/GameGlobals.h) */ \
+        struct { \
+            u8 p64[0x1C4]; \
+            void * f228; \
+            u8 p22C[0x188]; \
+            s32 f3B4; \
+            u8 p3B8[0x7F8]; \
+            u32 fBB0; \
+            struct T_lbl_8056FFBC_fBB4 *fBB4; \
+        }; \
+    };
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
@@ -111,7 +123,8 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     void *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
+    s32 f0; /* the start of the word table (cls/GameGlobals.h) */ \
+    u8 p4[0x4]; \
     s32 f8;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_fBB4_MEMBERS \
@@ -378,7 +391,7 @@ M2C_UNK fn_801125B8(Obj803FC550 *arg0) {
 
     fn_801A3E10(arg0);
     arg0->f10 = lbl_803FC550;
-    arg0->f34 = ((u8 *)lbl_803FC550) + 0x38;
+    arg0->f34 = &lbl_803FC550[14];
     arg0->f4CC = -1;
     arg0->f4D0 = 1;
     arg0->f4D4 = lbl_805727E8;
@@ -400,7 +413,7 @@ void *fn_8011262C(s32 arg0) {
     if (temp_r3 != NULL) {
         fn_801C61A4(temp_r3, arg0);
         temp_r3->f10 = lbl_803FC4C8;
-        temp_r3->f34 = ((u8 *)lbl_803FC4C8) + 0x38;
+        temp_r3->f34 = &lbl_803FC4C8[14];
         temp_r3->f294 = 0;
     }
     return temp_r3;
@@ -495,7 +508,7 @@ void fn_80112F6C(Obj803FC468 *);
 Obj80406808 *p; s32 pad; s16 rem; s16 size; s16 value; s16 count;
 fn_8018C9F0(arg0,arg1,arg2,arg3,arg4);
 arg0->f10=lbl_803FC468;
-arg0->f34=((u8 *)lbl_803FC468)+0x38;
+arg0->f34=&lbl_803FC468[14];
 arg0->f8C=0;
 p=arg0->f4C;
 size=p->f7E;
@@ -659,7 +672,7 @@ void fn_80112F6C(Obj803FC468 *arg0) {
     p = (T_fn_80112F6C_p *)((u8 *)arg0 + 0x2C);
     for (i = 1; i < 8; i++) {
         p->f6C = i;
-        obj = (Obj80406E20 *)fn_8019F2E8((void *)(((s32)lbl_8056FFBC) + 0x64), i, (long)0);
+        obj = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64_s, i, (long)0);
         if (obj != NULL) {
             j = i - 1;
             o->recs[j].pos[0] = obj->fBC;
@@ -740,7 +753,7 @@ void *fn_80113214(Obj803FC3E0 *arg0, Obj803FC550 *unused1, s32 unused2, s32 unus
     fn_8018D934(arg0);
     arg0->f10 = lbl_803FC3E0;
     data = arg0->f4C;
-    arg0->f34 = ((u8 *)lbl_803FC3E0) + 0x38;
+    arg0->f34 = &lbl_803FC3E0[14];
     arg0->fB4 = 0;
     arg0->fB8 = 0;
     arg0->fBC = 0;
@@ -795,7 +808,7 @@ void fn_801132F0(Obj803FC3E0 *arg0) {
         fn_8039EBA4(sp8);
         table=(T_fn_801132F0_table *)(lbl_8056FF88 ? ((void*)((T_lbl_8056FF88 *)((void*)lbl_8056FF88))->f80):0);
         base=lbl_8056FF68;
-        index=((u32*)base)[base->f8+0xB0]&15;
+        index=(&base->f0)[(u32)(base->f8+0xB0)]&15;
         if(index<table->f80) {
             entries=table->f84;
             if(entries && entries[index]) fn_8039E270(entries[index],sp8);
@@ -843,7 +856,7 @@ void fn_80113434(Obj803FC3E0 *arg0) {
             fn_8039EBA4(sp8);
             fn_8039E9C0(sp8, sp8, 0x2000);
             base = lbl_8056FF68;
-            index = ((u32 *)base)[base->f8 + 0xB0] & 15;
+            index = (&base->f0)[(u32)(base->f8 + 0xB0)] & 15;
             if (index < table->f80) {
                 entries = table->f84;
                 if (entries && entries[index]) {
@@ -894,7 +907,7 @@ void *fn_8011361C(T_fn_8011361C_arg0 *arg0, Obj803FC550 *unused1, s32 unused2, s
 
     fn_80192BB8();
     arg0->f10 = lbl_803FC388;
-    arg0->f34 = ((u8 *)lbl_803FC388) + 0x38;
+    arg0->f34 = &lbl_803FC388[14];
     arg0->f74 = 0;
     arg0->f48 |= 0x10;
     return arg0;
@@ -962,15 +975,15 @@ M2C_UNK fn_801137E4(Obj803FC524 *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(void *, ...);
     R_fn_800A6B60 *fn_800A6B60();
     
-    extern const u8 lbl_803BCF10[];
+    extern const Str803BCF10 lbl_803BCF10;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     arg0->f10 = lbl_803FC524;
-    arg0->f14 = ((u8 *)lbl_803FC524) + 0xC;
+    arg0->f14 = &lbl_803FC524[3];
     arg0->f0 = 0x43335442;
     arg0->f34 = 0;
     fn_800A6B60()->f18 |= 0x0EF08000;
-    fn_8000ECA8(((u8 *)lbl_803BCF10));
+    fn_8000ECA8(((u8 *)lbl_803BCF10.s0));
     return (M2C_UNK) arg0;
 }
 
@@ -981,16 +994,16 @@ void *fn_80113868(Obj803FC524 *arg0, s32 arg1) {
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     
-    extern const u8 lbl_803BCF10[];
+    extern const Str803BCF10 lbl_803BCF10;
     R_fn_800A6B60 *temp_r3;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803FC524;
-        arg0->f14 = ((u8 *)lbl_803FC524) + 0xC;
+        arg0->f14 = &lbl_803FC524[3];
         fn_801B3A84((s32)arg0->f2C, 0x2711);
         temp_r3 = fn_800A6B60();
         temp_r3->f18 &= 0xF10F7FFF;
-        fn_8000ECA8(((u8 *)lbl_803BCF10) + 0x27);
+        fn_8000ECA8(((u8 *)lbl_803BCF10.s0) + 0x27);
         fn_80147574(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -1110,7 +1123,7 @@ owner->fC8=tbl->fC;
 owner->fA4|=0x02000000;
 owner->fB0|=0x40;
 }
-obj=(void*)fn_8019F2E8(((s32)lbl_8056FFBC)+0x64,1,0);
+obj=(void*)fn_8019F2E8((s32)&lbl_8056FFBC->f64_s,1,0);
 if(obj!=0){
 owner=arg0->f2C;
 fn_803A1240(sp8,(u8*)obj+0xBC,&owner->fBC);
@@ -1412,6 +1425,9 @@ extern const f32 lbl_8057281C = 50.0f;  /* 0x8057281C */
 
 /* data (moved from auto_data/rodata_803BC810.c) */
 extern const f32 lbl_803BCD80[100] = { -280.0f, 1.7f, 40.0f, 0.0f, -220.0f, 5.8f, -59.7f, 0.0f, -234.0f, 5.0f, 54.5f, 0.0f, -154.0f, 0.0f, -35.3f, 0.0f, -151.0f, 7.3f, 74.6f, 0.0f, -150.8f, 3.5f, 214.6f, 0.0f, -129.8f, 1.1f, -139.0f, 0.0f, -128.0f, 0.0f, 169.4f, 0.0f, -113.0f, 3.8f, -239.0f, 0.0f, -28.8f, 0.4f, 144.4f, 0.0f, -27.0f, 8.6f, -267.0f, 0.0f, -5.6f, 0.0f, -111.3f, 0.0f, 27.7f, -5.0f, 64.2f, 0.0f, 52.2f, 0.0f, -56.6f, 0.0f, 52.3f, 19.9f, -182.0f, 0.0f, 64.5f, 3.7f, 214.6f, 0.0f, 84.0f, 9.5f, 239.2f, 0.0f, 86.0f, -0.5f, 99.2f, 0.0f, 119.4f, 0.0f, 170.6f, 0.0f, 133.0f, 21.8f, -223.7f, 0.0f, 149.7f, 0.0f, 20.2f, 0.0f, 207.0f, 5.8f, 66.8f, 0.0f, 215.7f, 4.7f, -72.4f, 0.0f, 242.0f, 12.7f, -3.4f, 0.0f, 270.0f, 13.6f, 113.0f, 0.0f };
-extern const u8 lbl_803BCF10[80] = "[SLG][Think] Start Tenkafubu Custom 1.\000[SLG][Think] End Tenkafubu Custom 1.";
+extern const Str803BCF10 lbl_803BCF10 = {
+    "[SLG][Think] Start Tenkafubu Custom 1.",
+    "[SLG][Think] End Tenkafubu Custom 1."
+};
 
 } /* extern "C" */
