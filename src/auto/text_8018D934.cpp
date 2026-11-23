@@ -698,17 +698,12 @@ void SlgUnitStateAtkSpecial_Phase4Pre(SlgUnitGeminiStateAtkSpecial *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct V_fn_8018E66C_p {
-    u8 p0[0x8];
-    u8 f8;
-    u8 f9;
-} V_fn_8018E66C_p;
 void SlgUnitStateAtkSpecial_Slot80(SlgUnitSubaruStateAtkSpecial *arg0){
 void *SlgUnitSys_AddDamage(s32,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
 s32 SlgUnit_RemapResId(void*,s32); void *SlgUnit_CreateAbkFromDesc(void*,void*,s32,s32); void SlgUnitAbk_AttachToUnit(void*,s32,s32); f32 IzUtoF(u32);
 extern T_lbl_8056FF88 *gSlgMain; 
-s32 mode; f32 amount,scale; void **list; u32 count; s32 manager; void *resource; u32 i,index; S8018DC50_p *actor; S801B3040 *p; GnuMdlInfo *table; SlgUnit *source; T_lbl_8056FFBC *world;
+ GnuMdlInfo_entry *entry;s32 mode; f32 amount,scale; void **list; u32 count; s32 manager; void *resource; u32 i,index; S8018DC50_p *actor; S801B3040 *p; GnuMdlInfo *table; SlgUnit *source; T_lbl_8056FFBC *world;
 if(!(arg0->f48&0x21)){
 world=gSlgWork;
 count=world->fBB0;list=(void* *)&world->fBB4;
@@ -717,12 +712,12 @@ if(manager){
 actor=(S8018DC50_p *)arg0->f4C;
 if(!actor->f21C)resource=0;
 else{index=SlgUnit_RemapResId(actor,0x22);table=actor->f21C;
-if(index>=table->f18->f8)p=(S801B3040 *)0;
-else p=(S801B3040 *)&table->f1C[index];
-if(p){if(((V_fn_8018E66C_p *)p)->f9==0)resource=0;else resource=((void*)p->f4);}else resource=0;}
+if(index>=table->f18->f8)entry=0;
+else entry=&table->f1C[index];
+if(entry){if(entry->f9==0)resource=0;else resource=((void*)entry->f4);}else resource=0;}
 for(i=0;i<count;list++,i++){
-actor=(S8018DC50_p *)(*list);p=(S801B3040 *)arg0->f4C->f1BC;
-if(((V_fn_8018E66C_p *)p)->f8==0)p=(S801B3040 *)0;else p=(S801B3040 *)p->f0;
+actor=(S8018DC50_p *)(*list);entry=arg0->f4C->f1BC;
+if(entry->f8==0)p=(S801B3040 *)0;else p=(S801B3040 *)entry->f0;
 if(p)scale=IzUtoF(p->f1C>>16);else scale=5.0f;
 source=(SlgUnit *)arg0->f4C;mode=1;
 if(source->f94==5){

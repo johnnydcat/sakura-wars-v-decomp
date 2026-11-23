@@ -180,6 +180,8 @@ struct T_fn_801B1B48_arg1 { T_fn_801B1B48_arg1_MEMBERS };
     u8 p9[0x33]; \
     S801B0EA0_f1F0_f3C *f3C;
 struct T_fn_801B1B48_entry { T_fn_801B1B48_entry_MEMBERS };
+/* S8017_StageRec: one 0x17C-byte record of the stage table S80175A60.f20 (indexed by gSlgFlag->f8); fD0: its model matrix */
+typedef struct S8017_StageRec { u8 p0[0xD0]; f32 fD0[3][4]; u8 p100[0x7C]; } S8017_StageRec;
 #define T_fn_801B1B48_entry_f0_MEMBERS \
     u32 f0;
 struct T_fn_801B1B48_entry_f0 { T_fn_801B1B48_entry_f0_MEMBERS };
@@ -834,7 +836,7 @@ i=0;if(count){matrix=arg0->f150;for(;i<count;i++){
  for(j=0;j<arg0->f218;object=(S801B0EA0 *)((u8*)((void *)object)+4),j++){
  stage=gSlgWork->f50;
  if(stage)entry=(T_fn_801B1B48_entry *)(stage->f20+gSlgFlag->f8*0x17C);else entry=0;
- if(entry)transform=(u8*)((void *)entry)+0xD0;else transform=0;
+ if(entry){S8017_StageRec *rec=(S8017_StageRec *)entry;transform=rec->fD0;}else transform=0;
  res=object->f1F0[0]->f3C;
  if(!res)collision=0;else if(!res->f3C)collision=0;
  else{IzRender_SetModelMtx(transform);collision=(S801B1B48_collision *)(IzCollCache_QuerySegment(res->f3C,test,(s32)arg4));}

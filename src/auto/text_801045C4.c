@@ -1,5 +1,6 @@
 /* Functions from 0x801045C4 to 0x80104E44, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -515,32 +516,32 @@ s32 SlgUnitIwaCanStateDestroy_dtor(SlgUnitIwaCanStateDestroy *arg0, s32 arg1) {
 
 void SlgUnitIwaCan_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitIwaCan_dtor(SlgUnit *, s32);
-    SlgUnitIwaCan_dtor((SlgUnit *)((char *)arg0 - 0x34), arg1);
+    SlgUnitIwaCan_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitIwaCan_OnMessageThunk(s32 arg0) {
     M2C_UNK SlgUnitIwaCan_OnMessage();
-    SlgUnitIwaCan_OnMessage(arg0 - 0x34);
+    SlgUnitIwaCan_OnMessage(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitIwaCanStateLockon_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitIwaCanStateLockon_dtor(SlgUnitStateBase *, s32);
-    SlgUnitIwaCanStateLockon_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitIwaCanStateLockon_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitIwaCanStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitIwaCanStateAtkNormal_dtor(SlgUnitStateBase *, s32);
-    SlgUnitIwaCanStateAtkNormal_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitIwaCanStateAtkNormal_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitIwaCanStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitIwaCanStateAtkNormal_OnMessage(SlgUnitIwaCanStateAtkNormal *, s32);
-    SlgUnitIwaCanStateAtkNormal_OnMessage((void *)(arg0 - 0x34), arg1);
+    SlgUnitIwaCanStateAtkNormal_OnMessage((SlgUnitIwaCanStateAtkNormal *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitIwaCanStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitIwaCanStateDestroy_dtor(SlgUnitIwaCanStateDestroy *, s32);
-    SlgUnitIwaCanStateDestroy_dtor((SlgUnitIwaCanStateDestroy *)((char *)arg0 - 0x34), arg1);
+    SlgUnitIwaCanStateDestroy_dtor((SlgUnitIwaCanStateDestroy *)(arg0 - offsetof(SlgUnitIwaCanStateDestroy, f34)), arg1);
 }
 
 void SlgUnitKusakage_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

@@ -128,6 +128,23 @@ void *__vt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallback[] = {
 
 extern "C" void *__vt__Q34nw4r3snd18SoundArchivePlayer[];
 
+/* The parts of a SoundArchivePlayer the written-out destructor touches (its members are private, the vtable
+   pointers are the compiler's): the two vtable pointers of the bases and the three SoundInstanceManagers. */
+struct SoundInstanceManagerLayout {
+	void *mPool;							// MemoryPool<Sound>, at 0x0
+	nw4r::ut::detail::LinkListImpl mPriorityList;	// at 0x4
+	OSMutex mMutex;							// at 0x10
+};
+struct SoundArchivePlayerLayout {
+	u8 mDisposeCallbackLink[0x8];			// DisposeCallback's LinkListNode, at 0x0
+	void **mDisposeCallbackVtbl;			// at 0x8
+	void **mSoundStartableVtbl;				// at 0xC
+	u8 p10[0x34];
+	SoundInstanceManagerLayout mSeqSoundInstanceManager;	// at 0x44
+	SoundInstanceManagerLayout mStrmSoundInstanceManager;	// at 0x6C
+	SoundInstanceManagerLayout mWaveSoundInstanceManager;	// at 0x94
+};
+
 /* SoundArchivePlayer::~SoundArchivePlayer() { DisposeCallbackManager::GetInstance().UnregisterDisposeCallback(this); }
    written out (with its member destructors: the SoundInstanceManagers' priority lists) so that this part of the file
    needs no vtable of its own. */
@@ -135,13 +152,14 @@ extern "C" void *__dt__Q34nw4r3snd18SoundArchivePlayerFv(void *p, int flag)
 {
 	if (p)
 	{
-		*(void **)((u8 *)p + 0x8) = __vt__Q34nw4r3snd18SoundArchivePlayer;
-		*(void **)((u8 *)p + 0xC) = &__vt__Q34nw4r3snd18SoundArchivePlayer[5];
+		SoundArchivePlayerLayout *self = static_cast<SoundArchivePlayerLayout *>(p);
+		self->mDisposeCallbackVtbl = __vt__Q34nw4r3snd18SoundArchivePlayer;
+		self->mSoundStartableVtbl = &__vt__Q34nw4r3snd18SoundArchivePlayer[5];
 		nw4r::snd::detail::DisposeCallbackManager::GetInstance().UnregisterDisposeCallback(
 			static_cast<nw4r::snd::detail::DisposeCallback *>(static_cast<nw4r::snd::SoundArchivePlayer *>(p)));
-		{ u8 *m = (u8 *)p + 0x94; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
-		{ u8 *m = (u8 *)p + 0x6C; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
-		{ u8 *m = (u8 *)p + 0x44; if (m) { u8 *l = m + 4; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
+		{ SoundInstanceManagerLayout *m = &self->mWaveSoundInstanceManager; if (m) { nw4r::ut::detail::LinkListImpl *l = &m->mPriorityList; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
+		{ SoundInstanceManagerLayout *m = &self->mStrmSoundInstanceManager; if (m) { nw4r::ut::detail::LinkListImpl *l = &m->mPriorityList; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
+		{ SoundInstanceManagerLayout *m = &self->mSeqSoundInstanceManager; if (m) { nw4r::ut::detail::LinkListImpl *l = &m->mPriorityList; if (l) __dt__Q44nw4r2ut6detail12LinkListImplFv(l, 0); } }
 		if (flag > 0)
 			GnkDelete(p);
 	}

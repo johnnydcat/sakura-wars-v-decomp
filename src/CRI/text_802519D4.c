@@ -187,7 +187,7 @@ void mwsflib_LscErrFunc(M2C_UNK arg0, s32 arg1) {
 }
 
 void mwPlyInitSfdFx(MWSFD_INIT_PRM *arg0) {
-extern u8 lbl_804124B8[];
+extern MWSFD_TRREC lbl_804124B8;
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 void fn_80251C54(S80251C54 *);
@@ -199,7 +199,7 @@ MWSFD_TROBJ *obj;
 s32 *cfg;
 if(!arg0) {MWSFSVM_Error((s32)lbl_803CFFB0.s0);return;}
 obj=lbl_8046E738[0];
-if(obj) obj->vt->f24(obj,lbl_804124B8+4);
+if(obj) obj->vt->f24(obj,&lbl_804124B8.in);
 memset(config,0,32);
 *(f32 *)config=*(f32 *)arg0;
 config[1]=1;config[2]=1;
@@ -228,7 +228,7 @@ MWSFSVM_EntryIdleFunc((s32)MWSFSVR_IdleThrdProc,0,(s32)(lbl_803CFFB0.s93));
 }
 lbl_8046E730++;
 obj=lbl_8046E738[0];
-if(obj) obj->vt->f24(obj,lbl_804124B8+0x6C);
+if(obj) obj->vt->f24(obj,&lbl_804124B8.out);
 }
  
  void fn_80251C54(S80251C54 *arg0);
@@ -270,14 +270,14 @@ void mwPlyFinishSfdFx(void) {
     s32 fn_80272AA0(void);
     typedef void (*Fn)(void *, void *);
 
-    extern u8 lbl_8041258C[];
+    extern MWSFD_TRREC lbl_8041258C;
     MWPLY_OBJ *entry;
     s32 i, count;
     MWSFD_TROBJ *obj;
     MWSFD_LIBWORK *p;
     obj = lbl_8046E738[0];
     if (obj != NULL) {
-        obj->vt->f24(obj, lbl_8041258C + 4);
+        obj->vt->f24(obj, &lbl_8041258C.in);
     }
     p = &lbl_8046E740;
     if (--lbl_8046E730 == 0) {
@@ -313,7 +313,7 @@ void mwPlyFinishSfdFx(void) {
     }
     obj = lbl_8046E738[0];
     if (obj != NULL) {
-        obj->vt->f24(obj, lbl_8041258C + 0x6C);
+        obj->vt->f24(obj, &lbl_8041258C.out);
     }
 }
 

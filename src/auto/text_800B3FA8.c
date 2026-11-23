@@ -11,6 +11,8 @@ struct T_fn_800B4718_arg0 { T_fn_800B4718_arg0_MEMBERS };
 
 extern void *GnuMdlInfo_vtbl[];
 
+/* GnuMdlInfo_obj: one of the 2 * f18->fC 32-byte objects after the f18 header tables (f18->f0[i] / f18->f4[i] point to them) */
+typedef struct GnuMdlInfo_obj { u8 data[0x20]; } GnuMdlInfo_obj;
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
@@ -75,6 +77,7 @@ s32 GnuMdlInfo_Load(GnuMdlInfo *arg0, GnuMdlInfo_f14 *arg1) {
     GnuMdlInfo_f14 *p;
     GnuMdlInfo_f18 *v;
     GnuMdlInfo_entry *base;
+    GnuMdlInfo_obj *obj;
     u8 *end;
     u32 i;
     u32 j;
@@ -104,21 +107,22 @@ s32 GnuMdlInfo_Load(GnuMdlInfo *arg0, GnuMdlInfo_f14 *arg1) {
     hdr = p->f8;
     v = (GnuMdlInfo_f18 *)((u8 *) p + Swap32_B071C(hdr));
     arg0->f18 = v;
-    t1 = ((u8 *)v) + 0x10;
+    t1 = (u8 *)(v + 1);
     v->f0 = t1;
     t2 = t1 + arg0->f18->fC * 4;
     arg0->f18->f4 = t2;
-    base = (GnuMdlInfo_entry *)(t2 + arg0->f18->fC * 4);
+    obj = (GnuMdlInfo_obj *)(t2 + arg0->f18->fC * 4);
     sp1C = arg0->f18->f8;
     arg0->f18->f8 = __lwbrx(&sp1C, 0);
     for (i = 0; i < arg0->f18->fC; i++) {
-        ((void **) arg0->f18->f0)[i] = base;
-        base = (GnuMdlInfo_entry *)((u8 *)base + 0x20);
+        ((void **) arg0->f18->f0)[i] = obj;
+        obj++;
     }
     for (i = 0; i < arg0->f18->fC; i++) {
-        ((void **) arg0->f18->f4)[i] = base;
-        base = (GnuMdlInfo_entry *)((u8 *)base + 0x20);
+        ((void **) arg0->f18->f4)[i] = obj;
+        obj++;
     }
+    base = (GnuMdlInfo_entry *)obj;
     if (arg0->f18->fC != 0) {
         arg0->f20 = (s32 *)GnkNewArray(arg0->f18->fC * 4);
         if (arg0->f20 == 0) {
@@ -130,7 +134,7 @@ s32 GnuMdlInfo_Load(GnuMdlInfo *arg0, GnuMdlInfo_f14 *arg1) {
         }
     }
     arg0->f1C = base;
-    end = (u8 *)base + ((s32)arg0->f18->f8) * 0xC;
+    end = (u8 *)(base + (s32)arg0->f18->f8);
     for (i = 0; i < ((s32)arg0->f18->f8); i++) {
         if (base->f8 != 0) {
             u32 k;

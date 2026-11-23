@@ -176,10 +176,6 @@ typedef struct V_fn_8037D63C_next {
     u8 pC[0x4];
     u8 * f10;
 } V_fn_8037D63C_next;
-typedef struct V_fn_8037D63C_link {
-    u8 p0[0xC];
-    u8 * fC;
-} V_fn_8037D63C_link;
 typedef struct V_fn_8037D63C_heap {
     u8 p0[0x1C];
     u8 * f1C;
@@ -188,15 +184,15 @@ typedef struct V_fn_8037D63C_heap {
 } V_fn_8037D63C_heap;
 void *IzHeapArea_Alloc(s32 arg0,s32 size,s32 tag){
  T_fn_8037D63C_block *heap =IzHeapArea_Check((s32*)arg0,tag);
-    V_fn_8037D63C_heap *heap_s = (V_fn_8037D63C_heap *)heap; T_fn_8037D63C_block *block; u8 *alloc; V_fn_8037D63C_next *next; u8 **link; T_fn_8037D63C_block *freeNext; u8 **freeLink; u32 rem;
+    V_fn_8037D63C_heap *heap_s = (V_fn_8037D63C_heap *)heap; T_fn_8037D63C_block *block; u8 *alloc; V_fn_8037D63C_next *next; T_fn_8037D63C_block **link; T_fn_8037D63C_block *freeNext; u8 **freeLink; u32 rem;
  if(!heap)goto fail;
 {
- link=(u8**)&heap->f18;
- while((block=(T_fn_8037D63C_block *)(*link))!=NULL){if(((u32)block->f1C)>=(u32)size)break;link=(u8**)(&block->fC);}
+ link=&heap->f18;
+ while((block=*link)!=NULL){if(((u32)block->f1C)>=(u32)size)break;link=&block->fC;}
  }
 if(!block){fail:return NULL;}
  next=(V_fn_8037D63C_next *)(((u8*)block->fC));if(next)next->f8=((u8*)block->f8);
- *link=((V_fn_8037D63C_link *)*link)->fC;
+ *link=(*link)->fC;
  alloc=((u8 *)block)+(((u32)block->f1C)-size)+sizeof(BlockHead8037);
  rem=(u32)alloc%((u32)heap->f10);if(rem)alloc-=rem;
  alloc-=sizeof(BlockHead8037);
@@ -243,7 +239,7 @@ void IzHeapArea_Free(void *arg0, s32 arg1) {
         IzInfo(lbl_803DA3E8.s49, arg1);
         return;
     }
-    node = (T_fn_8037D88C_node *)((u8 *)arg0 - sizeof(BlockHead8037));
+    node = (T_fn_8037D88C_node *)((BlockHead8037 *)arg0 - 1);
     magic = node->f0;
     heap = (T_fn_8037D88C_node_f18 *)(((u8 *)node->f18));
     if (magic != 0x80485A49) {
@@ -530,15 +526,18 @@ void *IzSysAlloc(s32 arg0, s32 arg1, s32 arg2) {
     if (temp_r0 != 0) {
         var_r30 -= temp_r0;
     }
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f4 = arg2;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f0 = IzFourCC(0x21555345);
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f18 = 0;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f1C = arg0;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f10 = temp_r3;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f24 = 0;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f20 = 0;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f28 = 0;
-    ((V_fn_8037DF48_var_r30 *)var_r30)[-1].f2C = 0;
+    {
+    V_fn_8037DF48_var_r30 *blk = (V_fn_8037DF48_var_r30 *)var_r30 - 1;
+    blk->f4 = arg2;
+    blk->f0 = IzFourCC(0x21555345);
+    blk->f18 = 0;
+    blk->f1C = arg0;
+    blk->f10 = temp_r3;
+    blk->f24 = 0;
+    blk->f20 = 0;
+    blk->f28 = 0;
+    blk->f2C = 0;
+    }
     return (void *)var_r30;
 }
 

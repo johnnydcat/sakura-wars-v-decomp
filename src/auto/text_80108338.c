@@ -1,5 +1,6 @@
 /* Functions from 0x80108338 to 0x80108880, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
@@ -273,12 +274,12 @@ s32 SlgUnitKusakageScaleStateDestroy_dtor(SlgUnitKusakageScaleStateDestroy *arg0
 
 void SlgUnitKusakageScale_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitKusakageScale_dtor();
-    SlgUnitKusakageScale_dtor(arg0 - 0x34);
+    SlgUnitKusakageScale_dtor(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitKusakageScaleStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitKusakageScaleStateDestroy_dtor(SlgUnitKusakageScaleStateDestroy *, s32);
-    SlgUnitKusakageScaleStateDestroy_dtor((SlgUnitKusakageScaleStateDestroy *)((char *)arg0 - 0x34), arg1);
+    SlgUnitKusakageScaleStateDestroy_dtor((SlgUnitKusakageScaleStateDestroy *)(arg0 - offsetof(SlgUnitKusakageScaleStateDestroy, f34)), arg1);
 }
 
 void SlgUnitKusakageTail_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

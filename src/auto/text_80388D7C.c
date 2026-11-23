@@ -18,9 +18,9 @@ typedef struct S803893C8 { S803893C8_MEMBERS } S803893C8;
 #define S8038A7F0_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
-    u8 *f8; \
+    union { u8 *f8; union MeshVtx8038 *f8_v; /* positions (fC: the matrix index) */ }; \
     u8 pC[0x8]; \
-    u8 *f14; \
+    union { u8 *f14; union MeshVtx8038 *f14_v; /* normals */ }; \
     u8 p18[0x4]; \
     s32 f1C; \
     u16 *f20;
@@ -253,7 +253,7 @@ struct T_fn_8038C190_arg1 { T_fn_8038C190_arg1_MEMBERS };
 struct T_fn_8038C190_entry { T_fn_8038C190_entry_MEMBERS };
 #define T_fn_8038C8B4_arg1_MEMBERS \
     u32 f0; \
-    void *f4;
+    struct T_fn_8038C8B4_group *f4; /* f0 groups */
 struct T_fn_8038C8B4_arg1 { T_fn_8038C8B4_arg1_MEMBERS };
 #define T_fn_8038C8B4_group_MEMBERS \
     u8 p0[0x8]; \
@@ -319,6 +319,8 @@ f32 IzFSqrt(f32);
 M2C_UNK IzVec_Normalize(f32 *,f32 *);
 
 typedef struct { f32 x, y, z, w; } V4M;
+/* MeshVtx8038: a 16-byte vertex of S8038A7F0.f8 / f14 (fC of a position: the index of its 0x30-byte matrix) */
+typedef union MeshVtx8038 { V4M v; struct { u8 p0[0xC]; s32 fC; } s; } MeshVtx8038;
 /* lbl_8056E558: the render/light settings block (0x60 bytes, defined in auto/text_803926FC.c's file) */
 struct T_lbl_8056E558 {
     u8 p0[0x2C];
@@ -385,7 +387,7 @@ extern s32 lbl_8056FB60;
 
 /* MeshSkin_80388D7C: one 0x18-byte skinning record of Mesh803898D0.items (up to four bone weights) */
 typedef struct MeshSkin_80388D7C { f32 w[4]; u8 bone[4]; u32 n; } MeshSkin_80388D7C;
-typedef struct Mesh803898D0 { u32 count, unk4; void *vertices, *colors, *texcoords, *unk14, *unk18; u32 unk1c, unk20, count24; MeshSkin_80388D7C *items; u32 unk2c, unk30, unk34; } Mesh803898D0;
+typedef struct Mesh803898D0 { union { struct { u32 count, unk4; union { void *vertices; MeshVtx8038 *vertices_v; }; void *colors, *texcoords, *unk14, *unk18; u32 unk1c; union { u32 unk20; u16 *unk20_p; /* unk1c vertex indices */ }; u32 count24; MeshSkin_80388D7C *items; u32 unk2c, unk30, unk34; }; MeshBlock89A68 blk[2]; /* copied as two 7-word blocks */ }; } Mesh803898D0;
 
 extern T_lbl_8056E500 lbl_8056E500;
 
@@ -562,7 +564,7 @@ if(!arg0->fC || 0.0f==arg2->f6C[slot]) flags&=~2048U;
 if(!(void *)arg0->f10 || 0.0f==arg2->f90[slot]) flags&=~4096U;
 if(!(void *)arg0->f18 || 0.0f==arg2->fB4[slot]) flags&=~8192U;
 if(!(void *)arg0->f28 || 0.0f==arg2->f48[slot]) flags&=~1024U;
-m200=flags&512; src16=src*16; dst16=dst*16; weights=(f32*)((u8*)((void *)arg2)+slot*4);
+m200=flags&512; src16=src*16; dst16=dst*16; weights=&arg2->f0[slot];
 m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
@@ -738,7 +740,7 @@ void IzMesh_ApplyMorph(Mesh803898D0 *arg0, T_fn_80389A68_cursor *arg1) {
  }
  }
  {
- MeshBlock89A68 *d =(void *)arg0; MeshBlock89A68 *s = (MeshBlock89A68 *)((u32*)&out);
+ MeshBlock89A68 *d =(void *)arg0; MeshBlock89A68 *s = &out.blk[0];
  d[0]=s[0];
  d[1]=s[1];
  }
@@ -1062,7 +1064,7 @@ void *IzMesh_BlendMatrices(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     return result;
 }
 
-void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
+void fn_8038A7F0(S8038A7F0 *arg0, f32 *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 IzScratch_Alloc(s32);
     f32 IzFRand(f32);
@@ -1174,12 +1176,12 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
         if ((tri[0] - tri[2]) * ((tri[0] - tri[1]) * (tri[1] - tri[2])) == 0) {
             continue;
         }
-        CP(tv[0].pos, ((V4M *)arg0->f8)[tri[0]]);
-        CP(tv[0].nrm, ((V4M *)arg0->f14)[tri[0]]);
-        CP(tv[1].pos, ((V4M *)arg0->f8)[tri[1]]);
-        CP(tv[1].nrm, ((V4M *)arg0->f14)[tri[1]]);
-        CP(tv[2].pos, ((V4M *)arg0->f8)[tri[2]]);
-        CP(tv[2].nrm, ((V4M *)arg0->f14)[tri[2]]);
+        CP(tv[0].pos, arg0->f8_v[tri[0]].v);
+        CP(tv[0].nrm, arg0->f14_v[tri[0]].v);
+        CP(tv[1].pos, arg0->f8_v[tri[1]].v);
+        CP(tv[1].nrm, arg0->f14_v[tri[1]].v);
+        CP(tv[2].pos, arg0->f8_v[tri[2]].v);
+        CP(tv[2].nrm, arg0->f14_v[tri[2]].v);
         center.x = f30 * (tv[2].pos.x + (tv[0].pos.x + tv[1].pos.x));
         center.y = f30 * (tv[2].pos.y + (tv[0].pos.y + tv[1].pos.y));
         center.z = f30 * (tv[2].pos.z + (tv[0].pos.z + tv[1].pos.z));
@@ -1217,8 +1219,8 @@ void fn_8038A7F0(S8038A7F0 *arg0, void *arg1) {
         s32 j;
         for (j = 0; j < 3; j++) {
             k = (outIdx + j) * 16;
-            IzMtx_MultVec((f32 *)(buf1 + k), (s32)arg1 + ((T_fn_8038B430_src *)(arg0->f8 + tri[j] * 16))->fC * 0x30, &tv[j].pos.x);
-            IzMtx_MultVecRot((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + ((T_fn_8038B430_src *)(arg0->f8 + tri[j] * 16))->fC * 0x30), &tv[j].nrm.x);
+            IzMtx_MultVec((f32 *)(buf1 + k), (s32)(arg1 + arg0->f8_v[tri[j]].s.fC * 12), &tv[j].pos.x);
+            IzMtx_MultVecRot((f32 *)(buf2 + k), arg1 + arg0->f8_v[tri[j]].s.fC * 12, &tv[j].nrm.x);
             ((T_fn_8038B430_src *)(buf1 + boff.value + j * 16))->fC = tri[j];
         }
         }
@@ -1236,7 +1238,7 @@ void IzMesh_SkinRigid(Mesh803898D0 *arg0, const f32 *arg1) {
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
     f32 *vertices, *normals;
-    f32 *src, *normal, *dst, *out;
+    MeshVtx8038 *src; f32 *normal, *dst, *out;
     u32 i;
     level = OSDisableInterrupts();
     vertices = (f32 *)IzScratch_AllocRing(arg0->count * 16);
@@ -1246,11 +1248,11 @@ void IzMesh_SkinRigid(Mesh803898D0 *arg0, const f32 *arg1) {
     normal = arg0->unk14;
     dst = vertices;
     for (i = 0; i < arg0->count; i++) {
-        const f32 *m = arg1 + ((s32 *)src)[3]*12;
-        f32 x = src[0], y = src[1], z = src[2];
+        const f32 *m = arg1 + src->s.fC*12;
+        f32 x = src->v.x, y = src->v.y, z = src->v.z;
         f32 nx = normal[0], ny = normal[1], nz = normal[2];
         f32 dx,dy,dz,ox,oy,oz;
-        src += 4;
+        src++;
         dx = m[3] + (m[2]*z + (m[0]*x + m[1]*y));
         dy = m[7] + (m[6]*z + (m[4]*x + m[5]*y));
         dz = m[11] + (m[10]*z + (m[8]*x + m[9]*y));
@@ -1419,7 +1421,7 @@ void IzMesh_Submit(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
  count=arg0->unk1c;
  GXBegin(lbl_8056FB60,0,(u16)count);
  for(i=0;i<count;i++){
- index=((u16*)arg0->unk20)[i];
+ index=arg0->unk20_p[i];
  for(j=0;j<list.count;j++) ((void (*)(s32,u16))list.emit[j])((s32)arg0,index);
  }
 }
@@ -1515,7 +1517,7 @@ u8 *IzMesh_GatherMatrices(S8038BD7C *arg0, u8 *arg1) {
 
 void IzMesh_Draw(s32 arg0,S8038BD7C *arg1,s32 arg2,s32 arg3){
  void IzMtx_Identity();void IzMtx_ClearTrans(void*);void IzStdMemcpy();void IzMtx_SetTrans(void*,const void*);
- void IzMesh_ApplyMorph(Mesh803898D0 *,T_fn_80389A68_cursor *);void fn_8038A7F0(S8038A7F0 *,void*);
+ void IzMesh_ApplyMorph(Mesh803898D0 *,T_fn_80389A68_cursor *);void fn_8038A7F0(S8038A7F0 *,f32 *);
  int GXLoadPosMtxImm();int GXLoadNrmMtxImm();int GXLoadTexMtxImm();int GXSetCurrentMtx();void GXInvalidateVtxCache(void);
  void IzScratch_Mark(void);void IzScratch_Restore(void);void IzMesh_Submit();
  extern s32 gIzMorphWork;
@@ -1547,7 +1549,7 @@ body:
  IzMtx_Identity(world);fn_8038A7F0((S8038A7F0 *)&mesh,selected);
  }else if(mesh.unk4 || mesh.count24){
  IzMtx_Identity(world);IzMesh_SkinRigid(&mesh,selected);
- }else IzStdMemcpy(world,matrices+((T_fn_8038B430_src *)mesh.vertices)->fC*48,48);
+ }else IzStdMemcpy(world,matrices+mesh.vertices_v->s.fC*48,48);
  IzStdMemcpy(normal,world,48);IzMtx_ClearTrans(normal);
  if(mesh.unk1c){
  GXLoadPosMtxImm(world,0);GXLoadNrmMtxImm(normal,0);
@@ -1853,7 +1855,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  T_fn_8038C8B4_group *group;
  s32 count=0;
  for(i=0;i<arg1->f0;i++){
- group=(T_fn_8038C8B4_group *)((u8*)arg1->f4+i*16);
+ group=&arg1->f4[i];
  for(j=0;j<group->f8;j++)count++;
  }
  buffer=(Mesh803898D0*)IzScratch_Alloc(count*56);
@@ -1872,7 +1874,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  else{
  f32 *selected,*normals,*vertices;
  u32 k;
- IzScratch_BuildDList((s32)original);((MeshBlock89A68*)out)[0]=((MeshBlock89A68*)original)[0];((MeshBlock89A68*)out)[1]=((MeshBlock89A68*)original)[1];
+ IzScratch_BuildDList((s32)original);out->blk[0]=original->blk[0];out->blk[1]=original->blk[1];
  if(original->count24)selected=IzMesh_BlendMatrices(original,(f32(*)[12])matrices);else selected=(f32*)matrices;
  IzMesh_SkinRigid(out,selected);
  normals=out->unk14;vertices=out->vertices;
@@ -1894,7 +1896,7 @@ void fn_8038C8B4(S8038BD7C *arg0, T_fn_8038C8B4_arg1 *arg1, u8 *arg2) {
  else{GXSetCullMode(lbl_8056FB80[mode]);GXSetBlendMode(3,1,1,5);}
  out=buffer;
  for(i=0;i<arg1->f0;i++){
- group=(T_fn_8038C8B4_group *)((u8*)arg1->f4+i*16);
+ group=&arg1->f4[i];
  for(j=0,offset=0;j<group->f8;offset+=12,j++){
  T_fn_8038C8B4_item *item = (T_fn_8038C8B4_item *)((u8*)group->fC+offset);
  Mesh803898D0 *original=item->f8;

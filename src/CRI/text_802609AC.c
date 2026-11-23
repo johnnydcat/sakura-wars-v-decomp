@@ -54,7 +54,7 @@ s32 fn_802573D0(u8 *arg0);
 
 s32 fn_80257BE8(void *arg0, s32 arg1);
 
-s32 fn_8025975C(void *arg0, s32 arg1, void **arg2);
+s32 fn_8025975C(void *arg0, s32 arg1, SJ arg2);
 
 /* This file's data (.rodata 0x803D1600-0x803D1648, .bss 0x80473A00-0x80473E58). */
 
@@ -2634,22 +2634,12 @@ void fn_8026B0B0(void) {
 
 }
 
-typedef struct V_fn_8026B0B4_arg1 {
-    u8 p0[0x18];
-    void (*f18)(void **, s32, s32, void *);
-    void (*f1C)(void **, s32, void *);
-} V_fn_8026B0B4_arg1;
-typedef struct V_fn_8026B0B4_range_start {
-    u8 p0[0x3];
-    u8 f3;
-} V_fn_8026B0B4_range_start;
 typedef struct Out8026B0B4 { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Out8026B0B4;
 s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
-    typedef struct { V_fn_8026B0B4_range_start *start; s32 size; } Range8026B0B4;
-    void fn_8026B214(S80256B18 *, void **, Out8026B0B4 *, s16);
+    void fn_8026B214(S80256B18 *, SJ, Out8026B0B4 *, s16);
     u32 min;
-    void **arg1 = (void **) arg1p;
-    Range8026B0B4 range;
+    SJ arg1 = (SJ) arg1p;
+    SJCK range;
     Out8026B0B4 out;
     s32 sum;
     s32 ret;
@@ -2666,10 +2656,10 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
         if (ret != 0) {
             return fn_80257BE8(arg0, ret);
         }
-        ((V_fn_8026B0B4_arg1 *)*arg1)->f18(arg1, 1, 0x7FFFFFFF, &range);
-        ((V_fn_8026B0B4_arg1 *)*arg1)->f1C(arg1, 1, &range);
-        if (range.size >= 4 && (fn_802573D0((u8 *)range.start) & 1)) {
-            u32 v = range.start->f3 | 0x100;
+        SJ_GetChunk(arg1, 1, 0x7FFFFFFF, &range);
+        SJ_UngetChunk(arg1, 1, &range);
+        if (range.len >= 4 && (fn_802573D0(range.data) & 1)) {
+            u32 v = range.data[3] | 0x100;
             if (min <= v) {
                 min = v;
             } else {
@@ -2696,15 +2686,9 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3);
+void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3);
 
-typedef struct V_fn_8026B214_arg1 {
-    u8 p0[0x18];
-    void (*f18)(void *,s32,s32,void *);
-    void (*f1C)(void *,s32,void *);
-    void (*f20)(void *,s32,void *);
-} V_fn_8026B214_arg1;
-void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3) {
+void fn_8026B214(S80256B18 *arg0, SJ arg1, Out8026B0B4 *arg2, s16 arg3) {
     BufRange sp8;
     u32 acc,next;
     s32 bits;
@@ -2723,7 +2707,7 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3) {
     t27=arg0->fBE8;
     arg0->fD48=arg0->fB50;
     t26=arg0->fBEC;
-    ((V_fn_8026B214_arg1 *)*arg1)->f18(arg1,1,0x7FFFFFFF,&arg0->fD2C);
+    SJ_GetChunk(arg1,1,0x7FFFFFFF,(SJCK *)&arg0->fD2C);
     addr=arg0->fD2C;
     aligned=(u32*)(addr&~3);
     bits=(addr-(u32)aligned)*8;
@@ -2776,9 +2760,9 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3) {
     mask=bits&7;
     arg0->fD34=mask;
     SJ_SplitChunk((BufRange*)(&arg0->fD2C),((u32)p+((bits-mask+7)>>3)-8)-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
-    ((V_fn_8026B214_arg1 *)*arg1)->f20(arg1,0,&arg0->fD2C);
-    ((V_fn_8026B214_arg1 *)*arg1)->f1C(arg1,1,&sp8);
-    arg0->fC60(arg0,arg1);
+    SJ_PutChunk(arg1,0,(SJCK *)&arg0->fD2C);
+    SJ_UngetChunk(arg1,1,(SJCK *)&sp8);
+    arg0->fC60(arg0,(void **)arg1);
     if(arg0->fCD8>=arg0->fCE4) arg2->unk14=1;
     arg2->unk0=arg0->fBE8-t27;
     arg2->unk4=arg0->fBEC-t26;

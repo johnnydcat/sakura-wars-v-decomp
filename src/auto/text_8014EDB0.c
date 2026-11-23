@@ -2461,7 +2461,7 @@ obj=(AbkPlayer *)AbkNew(0xD0);if(obj)obj=(AbkPlayer *)AbkPlayer_ctor(obj,1.0f);
 arg0->f36C=obj;if(!obj)return 0;
 AbkPlayer_Start(obj,gSlgWork->f64_s.f0->f70,i,0,0,0);
 mgr=(T_fn_80152C04_mgr *)(item->f46C);
-if(mgr){SlgUnit_UpdateTransform(mgr);position=(u8*)mgr+0x150;}else{SlgUnit_UpdateTransform(item);position=item->f150;}
+if(mgr){SlgUnit_UpdateTransform(mgr);{S_UnitPosition_8014EDB0 *unit=(S_UnitPosition_8014EDB0*)mgr;position=unit->f150;}}else{SlgUnit_UpdateTransform(item);position=item->f150;}
 IzMtx_Copy(arg0->f36C->f10_m,position);done=1;
 }else{
 if(!list)return 0;

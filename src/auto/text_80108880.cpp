@@ -1,5 +1,6 @@
 /* Functions from 0x80108880 to 0x8010A540, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/SlgUnitStateBase.h"
@@ -18,7 +19,8 @@ s32 SlgUnitSys_IsUnitStaticLoaded(void *);
 void SlgUnitSys_LoadUnitStatic(void *, s32, s32, s32);
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80108E04_arg0 { u8 p0[0x38]; union { f32 f38; f32 f38_1; }; } Vfn_80108E04_arg0;
+typedef struct Vec4_80108E04 { f32 x, y, z, w; } Vec4_80108E04;
+typedef struct Vfn_80108E04_arg0 { u8 p0[0x38]; union { f32 f38; f32 f38_1; }; u8 p3C[0x4]; Vec4_80108E04 f40[10]; /* saved positions */ } Vfn_80108E04_arg0;
 typedef struct Vfn_80108E04_o { u8 p0[0x40]; f32 f40; f32 f44; f32 f48; f32 f4C; u8 p50[0x54]; u32 fA4; u8 pA8[0x8]; u32 fB0; } Vfn_80108E04_o;
 /* SlgFreeCursorUnit: first parameter of NudgeActorPos80108E04 */
 /* SlgUnitKusakageTailThinker: vtable SlgUnitKusakageTailThinker_vtbl (auto/text_80108880.c) */
@@ -435,7 +437,7 @@ static inline void NudgeActorPos80108E04(SlgFreeCursorUnit *p) {
 /* the actor this task object works on (IzBase::f2C is untyped in the task base) */
 static inline SlgUnit *Target_80108E04(SlgThinkKusakageTail *o) { return (SlgUnit *)o->f2C; }
 void SlgThinkKusakageTail_Phase2(SlgThinkKusakageTail *arg0) { Vfn_80108E04_arg0 *obj = (Vfn_80108E04_arg0 *)arg0;
-    typedef struct { f32 x, y, z, w; } Vec4_80108E04;
+    
     M2C_UNK SlgUnits_FindByCharId(s32, s32, s32);
     M2C_UNK IzMtx_SetIdentity(void *);
     M2C_UNK IzMtx_Identity(void *);
@@ -708,11 +710,10 @@ for(i=0,j=0,slot=r27;i<r24;slot++,i++){
 if ((u32)__cntlzw(fn_801C113C(*slot)) >> 5){
 p=*slot;
 if(p->f94!=0x4E21){
-o=(SlgUnitSys *)((u8*)arg0+j*16);
-o->f40=p->fBC;
-o->f44=p->fC0;
-((Vfn_80108E04_o *)o)->f48=p->fC4;
-((Vfn_80108E04_o *)o)->f4C=p->fC8;
+obj->f40[j].x=p->fBC;
+obj->f40[j].y=p->fC0;
+obj->f40[j].z=p->fC4;
+obj->f40[j].w=p->fC8;
 if(++j==10)j=9;
 }}}
 SlgSeStop(0x40);
@@ -745,7 +746,7 @@ for(i=0,j=0;i<r24;r27++,i++){
 if ((u32)__cntlzw(fn_801C113C(*r27)) >> 5){
 p=*r27;
 if(p->f94!=0x4E21){
-IzVec_Add((f32*)&work.transformed,(f32*)((u8*)arg0+j*16+0x40),(s32)work.matrix3);
+IzVec_Add(&work.transformed.x,&obj->f40[j].x,(s32)work.matrix3);
 p=*r27;
 p->fBC=work.transformed.x;
 p->fC0=work.transformed.y;
@@ -1016,22 +1017,21 @@ void *SlgUnitKusakageTailThinker_dtor(void *arg0, s32 arg1) {
 
 void SlgUnitKusakageTail_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitKusakageTail_dtor(void *, s32);
-    SlgUnitKusakageTail_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitKusakageTail_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitKusakageTailStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitKusakageTailStateDestroy_dtor(void *, s32);
-    SlgUnitKusakageTailStateDestroy_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitKusakageTailStateDestroy_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgThinkKusakageTail_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgThinkKusakageTail_dtor(SlgThinkKusakageTail *arg0, s32 arg1);
-    SlgThinkKusakageTail_dtor((SlgThinkKusakageTail *)(arg0 - 0x14), arg1);
+    SlgThinkKusakageTail_dtor((SlgThinkKusakageTail *)(arg0 - offsetof(IzBase, f14)), arg1);
 }
 
 void SlgUnitKusakageTailThinker_dtorThunk(s32 arg0, s32 arg1) {
-    void *SlgUnitKusakageTailThinker_dtor(void *, s32);
-    SlgUnitKusakageTailThinker_dtor((char *) arg0 - 0x34, arg1);
+    SlgUnitKusakageTailThinker_dtor((SlgUnitKusakageTailThinker *)(arg0 - offsetof(SlgUnitKusakageTailThinker, f34)), arg1);
 }
 
 void SlgUnitTn1Te_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

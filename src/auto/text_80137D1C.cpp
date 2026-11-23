@@ -68,7 +68,7 @@ s32 SlgUnitHellThinker_GetThinkCost(s32 arg0, s32 arg1);
 s32 SlgUnitHellThinker_IsThinkEnabled(s32 arg0, s32 arg1);
 s32 SlgUnitHellThinker_CreateThink(SlgUnitHellThinker *arg0, s32 arg1);
 M2C_UNK SlgUnitHell_dtor(SlgUnit *arg0, s32 arg1);
-void * SlgUnitHellThinker_dtor(void *arg0, s32 arg1);
+void * SlgUnitHellThinker_dtor(SlgUnitHellThinker *arg0, s32 arg1);
 void SlgUnitHell_dtorThunk(s32 arg0, s32 arg1);
 void SlgThinkHellDamage_dtorThunk(s32 arg0, s32 arg1);
 void SlgUnitHellThinker_dtorThunk(s32 arg0, s32 arg1);
@@ -237,9 +237,9 @@ M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
 extern T_lbl_8056FF88 *gSlgMain;extern T_lbl_8056FFBC *gSlgWork;
 
 void **scan;
-s32 *count;
+u32 *count;
 void **selected;
-u8 *stage;
+T_lbl_8056FFBC *stage;
 u32 total;
 u32 i;
 u32 j;
@@ -254,11 +254,11 @@ case 0:
 SlgUnit_RequestState(arg0->f2C,6,0,0,1,0.0f);
 arg0->f34++;
 case 1:
-stage=(u8*)gSlgWork;
-count=(s32*)((T_lbl_8056FFBC *)stage)->fBB4;
+stage=gSlgWork;
+count=(u32 *)stage->fBB4;
 *--count=0;
-selected=(void**)stage;
-selected+=0x2ED;
+selected=(void**)&stage->fBB0;
+selected++;
 total=gSlgWork->f3B4;
 scan=(void**)(gSlgWork->f228);
 for(i=0;i<total;scan++,i++) {
@@ -368,14 +368,14 @@ M2C_UNK SlgUnitHell_dtor(SlgUnit *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
-void *SlgUnitHellThinker_dtor(void *arg0, s32 arg1) {
+void *SlgUnitHellThinker_dtor(SlgUnitHellThinker *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            SlgMsgNode_dtor((char *) arg0 + 0x34, 0);
+            SlgMsgNode_dtor(arg0->f34, 0);
             GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {
@@ -395,8 +395,7 @@ void SlgThinkHellDamage_dtorThunk(s32 arg0, s32 arg1) {
 }
 
 void SlgUnitHellThinker_dtorThunk(s32 arg0, s32 arg1) {
-    void *SlgUnitHellThinker_dtor(void *, s32);
-    SlgUnitHellThinker_dtor((char *) arg0 - offsetof(SlgUnitHellThinker, f34), arg1);
+    SlgUnitHellThinker_dtor((SlgUnitHellThinker *)(arg0 - offsetof(SlgUnitHellThinker, f34)), arg1);
 }
 
 void SlgUnitKodoku_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
