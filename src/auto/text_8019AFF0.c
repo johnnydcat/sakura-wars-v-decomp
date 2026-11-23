@@ -212,8 +212,14 @@ void fn_8019B310(void) {
         lbl_8056F518 = 1;
         fn_8001A974((s32) lbl_8056FF7C);
         if (lbl_8056FF80 == 2) {
-            src = ((T_lbl_805709A0 *)lbl_805709A0)->f24;
-            obj = ((S80362C34_f180 *)lbl_805709A0->f180)->fC;
+            {
+            T_lbl_805709A0 *vT_lbl_805709A0 = (T_lbl_805709A0 *)lbl_805709A0;
+            src = vT_lbl_805709A0->f24;
+            }
+            {
+            S80362C34_f180 *vS80362C34_f180 = (S80362C34_f180 *)lbl_805709A0->f180;
+            obj = vS80362C34_f180->fC;
+            }
             if (obj != 0 && src != 0) {
                 fn_803A1240(&a, src + 0xD0, src + 0xC0);
                 b = a;

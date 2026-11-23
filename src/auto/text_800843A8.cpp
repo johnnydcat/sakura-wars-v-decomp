@@ -319,7 +319,8 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  table=((u8 *)arg0->f48);
  arg0->fD8=arg0->f3C;
  n=arg0->f44;
- record=((V_fn_800847F0_owner_index_4 *)((u8*)owner+index*4))->fE8;
+ V_fn_800847F0_owner_index_4 *vV_fn_800847F0_owner_index_4 = (V_fn_800847F0_owner_index_4 *)((u8*)owner+index*4);
+ record=vV_fn_800847F0_owner_index_4->fE8;
  arg0->fB4=record->f4;
  arg0->fCC=record->f8;
  arg0->fD0=record->fC;
@@ -337,22 +338,26 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  break;
  }
  }
- if(((T_800843A8_3 *)arg0->fE0)->f4&0x4000)
+ T_800843A8_3 *vT_800843A8_3 = (T_800843A8_3 *)arg0->fE0;
+ if(vT_800843A8_3->f4&0x4000)
  arg0->fC8=((T_800843A8_4 *)arg0->fD0)->f2;
  n=arg0->fCC;
  for(i=0;i<n;i++) {
- if(arg0->fC8==((T_800843A8_4 *)(((u8 *)arg0->fD0)+i*16))->f2)break;
+ T_800843A8_4 *vT_800843A8_42 = (T_800843A8_4 *)(((u8 *)arg0->fD0)+i*16);
+ if(arg0->fC8==vT_800843A8_42->f2)break;
  }
  if(i==n) {
  fn_800179FC(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
  i=0;
- arg0->fC8=((T_800843A8_4 *)arg0->fD0)->f2;
+ T_800843A8_4 *vT_800843A8_4 = (T_800843A8_4 *)arg0->fD0;
+ arg0->fC8=vT_800843A8_4->f2;
  arg0->f4|=0x2000;
  }
  entry=(T_fn_800847F0_entry *)(((u8 *)arg0->fD0)+i*16);
  if(entry->f0==1) {
- arg0->fD4=((T_fn_800847F0_entry_2 *)entry)->f4;
- arg0->fD6=((T_fn_800847F0_entry_2 *)entry)->f6;
+ T_fn_800847F0_entry_2 *vT_fn_800847F0_entry_2 = (T_fn_800847F0_entry_2 *)entry;
+ arg0->fD4=vT_fn_800847F0_entry_2->f4;
+ arg0->fD6=vT_fn_800847F0_entry_2->f6;
  }
  arg0->f58++;
  case 1:

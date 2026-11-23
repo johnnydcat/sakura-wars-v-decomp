@@ -525,7 +525,8 @@ void fn_80157C7C(Obj80402B20 *arg0)
   index = (((Model *)(arg0->f60_p)->f68))->find(key);
   fn_801652EC((arg0->f60_p)->f68, (arg0->f68_p)->f0, index);
   fn_801652EC((arg0->f60_p)->f68, (arg0->f68_p)->f4, index);
-  node = ((T_fn_80157C7C_group *)(arg0->f60_p))->f2C;
+  T_fn_80157C7C_group *vT_fn_80157C7C_group = (T_fn_80157C7C_group *)(arg0->f60_p);
+  node = vT_fn_80157C7C_group->f2C;
   node->fF0 &= ~0x8000;
   for (i = 13; i < 21; i++) {
     angle = AngleFixed8015(lbl_803C0250[i - 13][0]);
@@ -536,9 +537,11 @@ void fn_80157C7C(Obj80402B20 *arg0)
   fn_80148020(arg0->f224, lbl_8056FFBC->f68);
   sp8 = 0x4147534B;
   key = __lwbrx(&sp8, 0);
-  index = (((T80157C7C_e *)arg0->f60_p)->f58)->find(key);
+  T80157C7C_e *vT80157C7C_e = (T80157C7C_e *)arg0->f60_p;
+  index = (vT80157C7C_e->f58)->find(key);
   group = (T_fn_80157C7C_group *)fn_80148070(arg0->f224);
-  fn_80164F2C(((T80157C7C_e *)arg0->f60_p)->f58, group, index);
+  T80157C7C_e *vT80157C7C_e2 = (T80157C7C_e *)arg0->f60_p;
+  fn_80164F2C(vT80157C7C_e2->f58, group, index);
 }
 #pragma pop
 
@@ -668,7 +671,8 @@ void fn_80158268(Obj80402B20 *arg0) {
    && !(arg0->f4&0x10)
    && (arg0->f188&1)
    && fn_801A18C8(6)==0) fn_801A1818(6,0,1,-1,0.0f);
-  ((Sub34V*)(&arg0->f34))->m8019A3D0(0x72);
+  Sub34V *vSub34V = (Sub34V *)(&arg0->f34);
+  vSub34V->m8019A3D0(0x72);
   arg0->f4|=0x80;
  }
 }
@@ -1201,7 +1205,8 @@ void fn_80159B94(Obj80402B20 *arg0, s32 arg1, f32 farg0) {
         }
         if (0.0f != speed) {
             f32 frame;
-            obj = (S80159B94_obj *)(((void **)((S801595B4_obj *)((void **)arg0->f68_p->f8))->f50)[arg1]);
+            S801595B4_obj *vS801595B4_obj = (S801595B4_obj *)((void **)arg0->f68_p->f8);
+            obj = (S80159B94_obj *)(((void **)vS801595B4_obj->f50)[arg1]);
             frame = obj->f1C;
             obj->f24 = 0.0f;
             obj->f20 = 1;
@@ -1376,7 +1381,8 @@ f32 fn_8015A540(Obj80402B20 *arg0, f32 t) {
  id=(*row.p)[3];
  if(actor.p && ((mod==0 && ((Obj80406E20V*)actor.p)->m801A7B10(0,0)) || (mod==3 && ((Obj80406E20V*)actor.p)->m801A8368(0,0)) || (mod==2 && ((Obj80406E20V*)actor.p)->m801A8000(0,0)) || (mod==1 && ((Obj80406E20V*)actor.p)->m801A80F4(0,0,1)))) id=(*row.p)[2];
  }
- obj=(Obj80403420 *)(((T8015A540_e *)((u8*)self->f60+offset.v))->f34);
+ T8015A540_e *vT8015A540_e = (T8015A540_e *)((u8*)self->f60+offset.v);
+ obj=(Obj80403420 *)(vT8015A540_e->f34);
  obj->f150=(-1.0f);
  if(t>0.001f && selected) fn_801654C8(obj,id,0,t,0.0f,0.0f);
  else fn_80165394(obj,id,0,-1,0.0f,0.0f);

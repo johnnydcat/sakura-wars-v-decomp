@@ -497,7 +497,9 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
     lastTex = -1;
     hdr = (u8 *)data + data->f10;
     hdr += arg0->f11C * 8;
-    strip = (S800AC6A4_strip *)(hdr + ((S800AC6A4_hdr *)hdr)->f4);
+    {
+    S800AC6A4_hdr *vS800AC6A4_hdr = (S800AC6A4_hdr *)hdr;
+    strip = (S800AC6A4_strip *)(hdr + vS800AC6A4_hdr->f4);
     fn_8036E2B0();
     fn_8036E4CC(3, 1);
     if (vis) {
@@ -506,7 +508,7 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
         for (i = 1; i < 4; i++) {
             if (col != (&arg0->f84)[i]) { multi = 1; break; }
         }
-        for (k = 0; k < ((S800AC6A4_hdr *)hdr)->f2; k++) {
+        for (k = 0; k < vS800AC6A4_hdr->f2; k++) {
             cull = 1;
             if (data->f4 < 400) {
                 { f32 x,y; y=strip->f14; x=strip->f10; quad[0][0]=x; quad[0][1]=y; }
@@ -568,7 +570,10 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
             a = 0;
             b = 0;
             if (arg0->f124 == 1) {
-                tex = ((Obj803EC1F8 *)arg0->f114)->f44_2[strip->f0];
+                {
+                Obj803EC1F8 *vObj803EC1F8 = (Obj803EC1F8 *)arg0->f114;
+                tex = vObj803EC1F8->f44_2[strip->f0];
+                }
                 a = fn_800AD814(arg0, strip->vtx[0].u, strip->vtx[0].v, tex->f68.w, tex->f68.h);
                 b = fn_800AD814(arg0, strip->vtx[2].u, strip->vtx[2].v, tex->f68.w, tex->f68.h);
                 j = 1;
@@ -646,8 +651,8 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
     }
     if (arg0->f120 & 0x80) {
         fn_8036E4CC(8, 1);
-        strip = (S800AC6A4_strip *)(hdr + ((S800AC6A4_hdr *)hdr)->f4);
-        for (k = 0; k < ((S800AC6A4_hdr *)hdr)->f2; k++) {
+        strip = (S800AC6A4_strip *)(hdr + vS800AC6A4_hdr->f4);
+        for (k = 0; k < vS800AC6A4_hdr->f2; k++) {
             tri[0][2] = tri[1][2] = tri[2][2] = 0.0f;
             for (j = 0; j < strip->f4 - 2; j++) {
                 { f32 x,y; y=strip->vtx[0].y; x=strip->vtx[0].x; tri[0][0]=x; tri[0][1]=y; }
@@ -660,6 +665,7 @@ void fn_800AC6A4(Obj803EC1D8 *arg0) {
             fn_8036E770(tri, 2, 2, -1);
             strip = (S800AC6A4_strip *)(&strip->vtx[1] + (strip->f4 - 1));
         }
+    }
     }
     fn_8036E3A4();
 }
@@ -791,16 +797,34 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
     }
     for (; j < (group->f2); j++)
     {
-      k = ((T_fn_800AD508_record *)record)->f0;
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record = (T_fn_800AD508_record *)record;
+      k = vT_fn_800AD508_record->f0;
+      }
       a = k;
       k = __lwbrx(&a, 0);
-      ((T_fn_800AD508_record *)record)->f0 = k;
-      k = ((T_fn_800AD508_record *)record)->f4;
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record2 = (T_fn_800AD508_record *)record;
+      vT_fn_800AD508_record2->f0 = k;
+      }
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record3 = (T_fn_800AD508_record *)record;
+      k = vT_fn_800AD508_record3->f4;
+      }
       b = k;
       k = __lwbrx(&b, 0);
-      ((T_fn_800AD508_record *)record)->f4 = k;
-      k = ((T_fn_800AD508_record *)record)->f8;
-      pw = (u32 *) (((T_fn_800AD508_record *)record)->fC);
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record4 = (T_fn_800AD508_record *)record;
+      vT_fn_800AD508_record4->f4 = k;
+      }
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record5 = (T_fn_800AD508_record *)record;
+      k = vT_fn_800AD508_record5->f8;
+      }
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record6 = (T_fn_800AD508_record *)record;
+      pw = (u32 *) (vT_fn_800AD508_record6->fC);
+      }
       original.value = (((u64) ((u32) k)) << 32) | ((u32) pw);
       lo = original.words[0];
       k = __lwbrx(&lo, 0);
@@ -808,24 +832,41 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
       hi = original.words[1];
       pw = (u32 *) __lwbrx(&hi, 0);
       swapped.words[0] = (u32) pw;
-      ((T_fn_800AD508_record_2 *)record)->f8 = swapped.value;
-      f0 = ((T_fn_800AD508_record *)record)->f10;
+      {
+      T_fn_800AD508_record_2 *vT_fn_800AD508_record_2 = (T_fn_800AD508_record_2 *)record;
+      vT_fn_800AD508_record_2->f8 = swapped.value;
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record7 = (T_fn_800AD508_record *)record;
+      f0 = vT_fn_800AD508_record7->f10;
+      }
       k = __lwbrx(&f0, 0);
-      ((T_fn_800AD508_record_2 *)record)->f10 = k;
-      f1 = ((T_fn_800AD508_record *)record)->f14;
+      vT_fn_800AD508_record_2->f10 = k;
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record8 = (T_fn_800AD508_record *)record;
+      f1 = vT_fn_800AD508_record8->f14;
+      }
       k = __lwbrx(&f1, 0);
-      ((T_fn_800AD508_record_2 *)record)->f14 = k;
-      f2 = ((T_fn_800AD508_record *)record)->f18;
+      vT_fn_800AD508_record_2->f14 = k;
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record9 = (T_fn_800AD508_record *)record;
+      f2 = vT_fn_800AD508_record9->f18;
+      }
       k = __lwbrx(&f2, 0);
-      ((T_fn_800AD508_record_2 *)record)->f18 = k;
-      f3 = ((T_fn_800AD508_record *)record)->f1C;
+      vT_fn_800AD508_record_2->f18 = k;
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record10 = (T_fn_800AD508_record *)record;
+      f3 = vT_fn_800AD508_record10->f1C;
+      }
       k = __lwbrx(&f3, 0);
-      ((T_fn_800AD508_record_2 *)record)->f1C = k;
+      vT_fn_800AD508_record_2->f1C = k;
+      }
       px = (u32 *) (record + 0x20);
       py = (u32 *) (record + 0x24);
       pz = (u32 *) (record + 0x28);
       pw = (u32 *) (record + 0x2C);
-      for (k = 0, v = (StripVtx *) record; k < (((s32)((T_fn_800AD508_record *)record)->f4)); px += 4, v++, py += 4, pz += 4, pw += 4, k++)
+      {
+      T_fn_800AD508_record *vT_fn_800AD508_record11 = (T_fn_800AD508_record *)record;
+      for (k = 0, v = (StripVtx *) record; k < (((s32)vT_fn_800AD508_record11->f4)); px += 4, v++, py += 4, pz += 4, pw += 4, k++)
       {
         v0 = *((f32 *) px);
         *px = __lwbrx(&v0, 0);
@@ -835,6 +876,7 @@ void fn_800AD508(Obj803EC1F8 *arg0,S800AD508_arg1 *data)
         *pz = __lwbrx(&v2, 0);
         v3 = v[2].v;
         *pw = __lwbrx(&v3, 0);
+      }
       }
 
       record = record + (((((s32)((T_fn_800AD508_record *)record)->f4)) - 1) * 16);

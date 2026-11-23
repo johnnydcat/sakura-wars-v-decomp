@@ -375,7 +375,8 @@ if(!(arg0->f4C->fAC&0x20) && fn_800BE474(arg0->f68,4)) {
 p=(S801B3040 *)arg0->f4C;ld=(T_fn_80191A08_p *)p;end=ld->f460;
 if(end && (p->f54&1)) {
 if(!fn_801BA7E0(end,fn_800BE474(arg0->f68,4)))return;
-((T_fn_80191A08_end *)arg0->f4C->f460)->f4|=1;
+T_fn_80191A08_end *vT_fn_80191A08_end = (T_fn_80191A08_end *)arg0->f4C->f460;
+vT_fn_80191A08_end->f4|=1;
 }}
 arg0->f60++;
 case 6:

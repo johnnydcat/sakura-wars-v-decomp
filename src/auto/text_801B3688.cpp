@@ -458,7 +458,8 @@ arg1=fn_8000FCE0();
 {
 u32 state;
 zero=0.0f;
-state=((S80362BB0 *)lbl_805709A0)->f120->f42;
+S80362BB0 *vS80362BB0 = (S80362BB0 *)lbl_805709A0;
+state=vS80362BB0->f120->f42;
 while(e) {
 if((s32)arg0==e->f104) {
 if(!(e->fE8&0x20) && fn_8001B544(&e->f14)) goto remove;
@@ -473,7 +474,8 @@ if(expired) goto remove;
 prev=(N_fn_801B3780_cur *)e; e=(Obj80406AA8 *)e->fF4; continue;
 remove:
 next=(Obj80406AA8 *)e->fF4;
-if(prev) prev->fF4=next; else ((Vfn_801B3C70_0 *)(level.value))->f3E0=next;
+Vfn_801B3C70_0 *vVfn_801B3C70_0 = (Vfn_801B3C70_0 *)(level.value);
+if(prev) prev->fF4=next; else vVfn_801B3C70_0->f3E0=next;
 delete (ListObj*)e;
 e=next;
 }
@@ -502,7 +504,8 @@ f32 value;
 old=fn_8000FCE0();
 for(s32 i=0;i<4;i++) {
 fn_8000FB90(i);
-state=((S80362BB0 *)lbl_805709A0)->f120;
+S80362BB0 *vS80362BB02 = (S80362BB0 *)lbl_805709A0;
+state=vS80362BB02->f120;
 saved[i]=state->f42;
 values[i]=state->f3C;
 }
@@ -558,7 +561,8 @@ M2C_UNK fn_801B3FF8(S801A5624 *arg0, s32 arg1, s32 arg2) {
 
     for (p = arg0->f3E0; p != NULL; p = p->fF4) {
         if (arg1 < 0 || arg1 == p->fEC) {
-            ((ChildVt *) p->f14)->s1(arg2);
+            ChildVt *vChildVt = (ChildVt *)p->f14;
+            vChildVt->s1(arg2);
         }
     }
 }
@@ -568,7 +572,8 @@ void fn_801B4074(T_fn_801B4074_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     for (p = arg0->f3E0; p != NULL; p = p->fF4) {
         if (arg1 < 0 || arg1 == p->fEC) {
-            ((ChildVt *) p->f14)->s3(arg2, arg3);
+            ChildVt *vChildVt2 = (ChildVt *)p->f14;
+            vChildVt2->s3(arg2, arg3);
         }
     }
 }
@@ -578,7 +583,8 @@ void fn_801B4100(T_fn_801B4100_arg0 *arg0, s32 arg1, s32 arg2) {
 
     for (p = arg0->f3E0; p != NULL; p = p->fF4) {
         if (arg1 < 0 || arg1 == p->fEC) {
-            ((ChildVt *) p->f14)->s6(arg2);
+            ChildVt *vChildVt3 = (ChildVt *)p->f14;
+            vChildVt3->s6(arg2);
         }
     }
 }

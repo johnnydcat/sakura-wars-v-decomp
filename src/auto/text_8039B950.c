@@ -5,8 +5,27 @@
 #define T8039BBA8_base020_MEMBERS \
     u8 p0[0xAC]; \
     u32 fAC; \
-    u32 fB0;
+    u32 fB0; \
+    u8 fB4[0x34]; \
+    u8 fE8[0x10]; \
+    u8 fF8[0x10]; \
+    u8 f108[0x10]; \
+    u8 f118[0x50]; \
+    u8 f168[0x10]; \
+    u8 f178[0x10]; \
+    u8 f188[0x10];
 typedef struct T8039BBA8_base020 { T8039BBA8_base020_MEMBERS } T8039BBA8_base020;
+/* T8039BBA8_base678: object behind fn_8039BBA8:base678 (lbl_8056E678) */
+typedef struct T8039BBA8_base678 {
+    u8 p0[0x78];
+    u8 f78[0x10];
+    u8 f88[0x10];
+    u8 f98[0x10];
+    u8 fA8[0x50];
+    u8 fF8[0x10];
+    u8 f108[0x10];
+    u8 f118[0x10];
+} T8039BBA8_base678;
 typedef struct Color4f {
     f32 r;
     f32 g;
@@ -109,7 +128,7 @@ void fn_8039B950(void) {
         fn_8039EBFC(d, lightDefaultC8039, 0x20);
         d += 0x20;
     }
-    d = (u8 *)p + 0x168;
+    d = (u8 *)&p->f108[96];
     for (j = 0; j < 8; j++) {
         fn_8039EBFC(d, lightDefaultD8039, 0x50);
         d += 0x50;
@@ -148,7 +167,10 @@ void fn_8039BA50(s32 arg0, s8 *arg1) {
             fn_8039EBFC(base + (arg0 - 7) * 0x50 + 0x168, arg1, 0x50);
         }
     }
-    ((T_lbl_8056E020 *)base)->fB0 |= 1 << arg0;
+    {
+    T_lbl_8056E020 *vT_lbl_8056E020 = (T_lbl_8056E020 *)base;
+    vT_lbl_8056E020->fB0 |= 1 << arg0;
+    }
 }
 
 void fn_8039BB28(s32 arg0, s32 arg1) {
@@ -180,7 +202,7 @@ void fn_8039BB6C(s32 arg0) {
     }
 }
 
-static inline u8 *LightSlot8039BBA8(u8 *base, s32 n) { return base + (n << 5) + 0x98; }
+static inline u8 *LightSlot8039BBA8(T8039BBA8_base678 *base, s32 n) { return base->f98 + (n << 5); }
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
 Ret8039BBA8 fn_8039BBA8(void *arg0) {
@@ -213,7 +235,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     u8 *p20, *p21, *p22, *p23;
     u32 bits, mask1;
     s32 k;
-    u8 *base020, *base678;
+    T8039BBA8_base020 *base020; T8039BBA8_base678 *base678;
     s32 n, i;
     T_lbl_8056E4A0 *p15;
     u8 *baseB7D0;
@@ -223,39 +245,39 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     f32 sp8[4];
     f32 f30, f29, f4, f3;
 
-    base020 = (u8 *) lbl_8056E020;
+    base020 = (T8039BBA8_base020 *) lbl_8056E020;
     baseB7D0 = (u8 *) lbl_803DB7D0;
-    base678 = lbl_8056E678;
-    if (((T8039BBA8_base020 *)base020)->fB0 & 2) {
-        ((T8039BBA8_base020 *)base020)->fB0 = (((T8039BBA8_base020 *)base020)->fB0 & ~2) | (((T8039BBA8_base020 *)base020)->fAC & 0x7FF0);
+    base678 = (T8039BBA8_base678 *)lbl_8056E678;
+    if (base020->fB0 & 2) {
+        base020->fB0 = (base020->fB0 & ~2) | (base020->fAC & 0x7FF0);
     }
-    if (((T8039BBA8_base020 *)base020)->fB0 & 4) {
-        ((T8039BBA8_base020 *)base020)->fB0 &= ~4;
-        if (((T8039BBA8_base020 *)base020)->fAC & 4) {
-            fn_803A0C68(base678 + 0x78, base020 + 0xE8);
+    if (base020->fB0 & 4) {
+        base020->fB0 &= ~4;
+        if (base020->fAC & 4) {
+            fn_803A0C68(base678->f78, base020->fE8);
         } else {
-            fn_803A0C68(base678 + 0x78, lightDefaultA8039);
+            fn_803A0C68(base678->f78, lightDefaultA8039);
         }
     }
-    if (((T8039BBA8_base020 *)base020)->fB0 & 8) {
-        ((T8039BBA8_base020 *)base020)->fB0 &= ~8;
-        if (((T8039BBA8_base020 *)base020)->fAC & 8) {
-            fn_803A0C68(base678 + 0x88, base020 + 0xF8);
+    if (base020->fB0 & 8) {
+        base020->fB0 &= ~8;
+        if (base020->fAC & 8) {
+            fn_803A0C68(base678->f88, base020->fF8);
         } else {
-            fn_803A0C68(base678 + 0x88, lightDefaultB8039);
+            fn_803A0C68(base678->f88, lightDefaultB8039);
         }
     }
-    p20 = base020 + 0x108;
-    p21 = base678 + 0x98;
-    p22 = base020 + 0x118;
-    bits = (((T8039BBA8_base020 *)base020)->fB0 >> 4) & 7;
-    p23 = base678 + 0xA8;
+    p20 = base020->f108;
+    p21 = base678->f98;
+    p22 = base020->f118;
+    bits = (base020->fB0 >> 4) & 7;
+    p23 = base678->fA8;
     i = 0;
     n = 0;
     mask1 = 0x10;
     k = 0;
     for (; k < 3; k++, bits >>= 1, mask1 <<= 1) {
-        if (((T8039BBA8_base020 *)base020)->fAC & mask1) {
+        if (base020->fAC & mask1) {
             if (bits & 1) {
                 fn_8039E750(p21, lbl_8056EA90, p20);
                 fn_803A0C68(p23, p22);
@@ -267,26 +289,26 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         p20 += 0x20;
         p22 += 0x20;
     }
-    if (((T8039BBA8_base020 *)base020)->fB0 & 0x7F80) {
+    if (base020->fB0 & 0x7F80) {
         p23b = (T_lbl_8056E020 *)base020;
         p22b = (T_lbl_8056E678 *)base678;
-        count = (((T8039BBA8_base020 *)base020)->fB0 & 0x7F80) >> 7;
-        p31 = (T_fn_8039BBA8_p31 *)(base020 + 0x168);
-        p30 = base678 + (n << 5) + 0x98;
-        p29 = base678 + (n << 5) + 0xA8;
-        p28 = base020 + 0x188;
-        p27 = base678 + 0x118;
-        p26 = base678 + 0xF8;
-        p25 = base020 + 0x178;
-        p24 = base678 + 0x108;
+        count = (base020->fB0 & 0x7F80) >> 7;
+        p31 = (T_fn_8039BBA8_p31 *)base020->f168;
+        p30 = base678->f98 + (n << 5);
+        p29 = base678->fA8 + (n << 5);
+        p28 = base020->f188;
+        p27 = base678->f118;
+        p26 = base678->fF8;
+        p25 = base020->f178;
+        p24 = base678->f108;
         p15 = &lbl_8056E4A0;
         mask = 0x80;
         while (count != 0) {
             if (count & 1) {
                 u32 type = (u8) p31->fC;
                 if (type == 0x12) {
-                    if (n < 3 && (((T8039BBA8_base020 *)base020)->fAC & mask)) {
-                        fn_8039E528(sp38, base020 + 0xB4);
+                    if (n < 3 && (base020->fAC & mask)) {
+                        fn_8039E528(sp38, base020->fB4);
                         fn_8039E5C8(sp28, (s32) lbl_8056EA90, &p31->f10);
                         fn_803A1240(sp18, sp28, sp38);
                         f30 = fn_803A10FC(sp18, sp18);
@@ -310,7 +332,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
                     }
                 } else if (type != 0) {
                     s32 bit = 1 << (0xF - i);
-                    if (((T8039BBA8_base020 *)base020)->fAC & mask) {
+                    if (base020->fAC & mask) {
                         p15->f28 |= bit;
                         fn_8039EBFC(p27, p28, 0x30);
                         fn_8039E750(p26, lbl_8056EA90, p31);
@@ -324,7 +346,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
                     p24 += 0x50;
                     p22b = (T_lbl_8056E678 *)p22b->f50;
                     i += 1;
-                    ((T8039BBA8_base020 *)base020)->fB0 &= ~mask;
+                    base020->fB0 &= ~mask;
                 }
             }
             count >>= 1;

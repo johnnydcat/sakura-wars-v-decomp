@@ -609,7 +609,8 @@ void fn_801A6A88(Obj80406490 *arg0) {
     if (mgr == NULL) {
         return;
     }
-    if (Game_IsBusy() || ((T_lbl_8056FFBC *)lbl_8056FFBC)->f4 != NULL) {
+    T_lbl_8056FFBC *vT_lbl_8056FFBC = (T_lbl_8056FFBC *)lbl_8056FFBC;
+    if (Game_IsBusy() || vT_lbl_8056FFBC->f4 != NULL) {
         return;
     }
     temp_r31 = (S80362BB0 *)lbl_805709A0;

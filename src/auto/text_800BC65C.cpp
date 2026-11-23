@@ -376,7 +376,8 @@ void fn_800BCA14(Obj803EC788 *arg0) {
             fn_800179FC((s32) arg0, (char *)lbl_803B96E8);
             goto fail;
         }
-        arg0->f40 = ((S800BCA14_p *)p)->f48;
+        S800BCA14_p *vS800BCA14_p = (S800BCA14_p *)p;
+        arg0->f40 = vS800BCA14_p->f48;
         arg0->f44++;
         goto state2;
     state2:
@@ -986,7 +987,8 @@ s32 fn_800BDBBC(void) {
     if (lbl_8056FE88 == 0) {
         return 0;
     }
-    return ((T_lbl_8056FE88 *)lbl_8056FE88)->f84;
+    T_lbl_8056FE88 *vT_lbl_8056FE88 = (T_lbl_8056FE88 *)lbl_8056FE88;
+    return vT_lbl_8056FE88->f84;
 }
 
 

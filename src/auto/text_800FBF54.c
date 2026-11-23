@@ -82,7 +82,10 @@ M2C_UNK fn_801C19FC(s32);
 extern M2C_UNK lbl_8056FF88;
 
 static inline void *GetField88(void) {
-    return (void *) lbl_8056FF88 != NULL ? ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f88 : NULL;
+    {
+    T_lbl_8056FF88 *vT_lbl_8056FF88 = (T_lbl_8056FF88 *)((void *) lbl_8056FF88);
+    return (void *) lbl_8056FF88 != NULL ? vT_lbl_8056FF88->f88 : NULL;
+    }
 }
 
 void fn_800F0240(void);
@@ -403,7 +406,7 @@ else {
 index=fn_801B2D10(p,0x16);table=p->f21C;
 if(index>=table->f18->f8)entry=0;
 else entry=&table->f1C[index];
-if(entry){if(entry->f8 == 0)p=(V_fn_800FC6F0_p *)(NULL);else p=(V_fn_800FC6F0_p *)((u8*)entry->f0+0);}else p=(V_fn_800FC6F0_p *)(NULL);
+if(entry){if(entry->f8 == 0)p=(V_fn_800FC6F0_p *)(NULL);else p=(V_fn_800FC6F0_p *)((u8*)&entry->f0->f0);}else p=(V_fn_800FC6F0_p *)(NULL);
 }break;
 case 1009:
 if(!p->f21C)p=(V_fn_800FC6F0_p *)(NULL);
@@ -422,7 +425,10 @@ else entry=&table->f1C[index];
 if(entry){if(entry->f8 <= 2)p=(V_fn_800FC6F0_p *)(NULL);else p=(V_fn_800FC6F0_p *)((u8*)entry->f0+80);}else p=(V_fn_800FC6F0_p *)(NULL);
 }break;
 }
-fn_8036AEF4(((Obj80406E20 *)(self)->f4C->f46C)->f1A8,p->f4);
+{
+Obj80406E20 *vObj80406E20 = (Obj80406E20 *)(self)->f4C->f46C;
+fn_8036AEF4(vObj80406E20->f1A8,p->f4);
+}
 rate=((lbl_8056FFC8->f5C->f18&0xed00000)==0xed00000)?0.0f:lbl_8056FFC8->f50;
 self->f88+=rate;
 if(self->f88>=fn_8035FA74(p->f4))(self)->f88=0.0f;

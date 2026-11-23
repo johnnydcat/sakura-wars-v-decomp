@@ -70,8 +70,8 @@ typedef struct Obj803ECA44 {
     s32 fC;
     void *f10;
     struct Obj803ECAB0 *f14;
-    void *f18;
-    s32 f1C;
+    struct Obj803ECA38 **f18;
+    struct Obj803ECA38 **f1C;
     s32 f20;
     s32 f24;
     s32 f28;
@@ -332,7 +332,6 @@ s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
 M2C_UNK fn_8037EEDC(s32,u8,s32);
 
-s32 off;
 Obj803ECAB0 *src =(Obj803ECAB0 *)arg1;
 Obj803ECA68 *obj;
 Obj803ECA44 *sub;
@@ -352,9 +351,9 @@ u32 i;
 arg0->f18=(Obj803ECA68 **)fn_8000D7B8((u32)src->f10*4);
 if(arg0->f18==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)arg0->f18,0,(u32)arg0->f14->f10*4);
-for(i=0,off=0;src=arg0->f14,i<(u32)src->f10;off+=4,i++){
+for(i=0;src=arg0->f14,i<(u32)src->f10;i++){
 obj=(Obj803ECA68 *)(fn_8000D760(0x30));
-if(obj!=0) obj=(Obj803ECA68 *)(fn_800C1A40(obj,(Obj803DF4E0 *)(*(void**)((u8 *)arg0->f14->f14+off))));
+if(obj!=0) obj=(Obj803ECA68 *)(fn_800C1A40(obj,(Obj803DF4E0 *)arg0->f14->f14_r[i]));
 arg0->f18[i]=obj;
 if(arg0->f18[i]==0) goto fail;
 }
@@ -363,9 +362,9 @@ if((u32)src->f18!=0) {
 arg0->f1C = (Obj803ECA44 **)fn_8000D7B8((u32)src->f18*4);
 if(arg0->f1C==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)arg0->f1C,0,(u32)arg0->f14->f18*4);
-for(arg1=0,off=0;(u32)arg1<(u32)arg0->f14->f18;off+=4,arg1++){
+for(arg1=0;(u32)arg1<(u32)arg0->f14->f18;arg1++){
 sub=(Obj803ECA44 *)(fn_8000D760(0x24));
-if(sub!=0) sub=(Obj803ECA44 *)(fn_800C29F0(sub,(Obj803ECAB0 *)(*(void**)((u8 *)arg0->f14->f1C+off))));
+if(sub!=0) sub=(Obj803ECA44 *)(fn_800C29F0(sub,(Obj803ECAB0 *)arg0->f14->f1C_r[arg1]));
 arg0->f1C[arg1]=sub;
 if(arg0->f1C[arg1]==0) goto fail;
 }
@@ -919,7 +918,6 @@ void *fn_800C2D44(Obj803ECA38 *,s32);
 void *fn_800C2DD4(Obj803ECA44 *,Obj803ECAB0 *);
 M2C_UNK fn_8037EEDC(s32,u8,s32);
 
-s32 off;
 u32 i;
 Obj803ECA38 *obj;
     Obj803ECA44 *self = arg0;
@@ -933,27 +931,27 @@ self->f18=0;
 self->f1C = 0;
 self->f20=-1;
 if((u32)arg1->f14!=0) {
-self->f18=(void*)fn_8000D7B8((u32)arg1->f14*4);
+self->f18=(Obj803ECA38 **)fn_8000D7B8((u32)arg1->f14*4);
 if(self->f18==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)self->f18,0,(u32)(self->f14)->f14*4);
-for(i=0,off=0;arg1=self->f14,i<(u32)arg1->f14;off+=4,i++){
+for(i=0;arg1=self->f14,i<(u32)arg1->f14;i++){
 obj=(Obj803ECA38 *)(fn_8000D760(0x18));
-if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2D44(obj, *(s32*)((u8 *)self->f14->f18+off)));
-*(void**)((u8 *)self->f18+off)=obj;
-if(*(void**)((u8 *)self->f18+off)==0) goto fail;
+if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2D44(obj, (s32)self->f14->f18_r[i]));
+self->f18[i]=obj;
+if(self->f18[i]==0) goto fail;
 }
 }
 if((u32)arg1->f1C!=0) {
 u32 j;
 s32 offset;
-self->f1C = (s32)((void*)fn_8000D7B8((u32)arg1->f1C*4));
-if((void *)self->f1C==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
-fn_8037EEDC(self->f1C,0,(u32)(self->f14)->f1C*4);
-for(j=0,offset=0;j<(u32)(self->f14)->f1C;offset+=4,j++){
+self->f1C = (Obj803ECA38 **)fn_8000D7B8((u32)arg1->f1C*4);
+if(self->f1C==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
+fn_8037EEDC((s32)self->f1C,0,(u32)(self->f14)->f1C*4);
+for(j=0;j<(u32)(self->f14)->f1C;j++){
 obj=(Obj803ECA38 *)(fn_8000D760(0x1c));
-if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2DD4((Obj803ECA44 *)obj, (Obj803ECAB0 *)(*(void**)((u8 *)self->f14->f20+offset))));
-*(void**)((u8 *)self->f1C+offset)=obj;
-if(*(void**)((u8 *)self->f1C+offset)==0) goto fail;
+if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2DD4((Obj803ECA44 *)obj, (Obj803ECAB0 *)self->f14->f20_r[j]));
+self->f1C[j]=obj;
+if(self->f1C[j]==0) goto fail;
 }
 }
 return arg0;
@@ -984,7 +982,7 @@ void *fn_800C2B9C(Obj803ECA44 *arg0, s32 arg1) {
                     child->v00(1);
                 }
             }
-            fn_8000D82C(arg0->f1C);
+            fn_8000D82C((s32)arg0->f1C);
         }
         if (arg0 != NULL) {
             arg0->f10 = lbl_803DF4E0;
@@ -1001,7 +999,8 @@ s32 fn_800C2CF0(Obj803ECA28 *arg0, s32 arg1) {
     u32 i;
 
     for (i = 0; i < (u32)arg0->f14->f1C; i++) {
-        if (arg1 == ((Obj804050C8_e *)((void **)arg0->f1C)[i])->f14->f14) {
+        Obj804050C8_e *vObj804050C8_e = (Obj804050C8_e *)((void **)arg0->f1C)[i];
+        if (arg1 == vObj804050C8_e->f14->f14) {
             arg0->f20 = arg1;
             arg0->f4 |= 1;
             break;
@@ -1051,14 +1050,14 @@ arg0->f0 = 0x4E434241;
 arg0->f14=arg1;
 arg0->f18=0;
 if(arg1->f20!=0) {
-arg0->f18=(void*)fn_8000D7B8(arg1->f20*4);
+arg0->f18=(Obj803ECA38 **)fn_8000D7B8(arg1->f20*4);
 if(arg0->f18==0) goto fail; /* goto ladder: a switch compiles to a different compare sequence */
 fn_8037EEDC((s32)arg0->f18,0,(u32)(arg0->f14)->f20*4);
-for(i=0,off=0;i<(u32)(arg0->f14)->f20;off+=4,i++){
+for(i=0;i<(u32)(arg0->f14)->f20;i++){
 obj=(Obj803ECA38 *)(fn_8000D760(0x18));
-if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2FD4(obj, *(s32*)((u8 *)(arg0->f14)->f24+off)));
-*(void**)((u8 *)arg0->f18+off)=obj;
-if(*(void**)((u8 *)arg0->f18+off)==0) goto fail;
+if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2FD4(obj, ((s32 *)((arg0->f14)->f24))[i]));
+arg0->f18[i]=obj;
+if(arg0->f18[i]==0) goto fail;
 }
 }
 return arg0;

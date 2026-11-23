@@ -80,8 +80,14 @@ s32 fn_80376020(void *arg0, s32 arg1);
 
 void fn_80376098(void *arg0, void *arg1);
 
+typedef struct StrPool_803D9F30 {
+    char s0[0x1C];
+    char s1C[0x33];
+    char s4F[0x36];
+    char pad85[0x3];
+} StrPool_803D9F30;
 void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg3) {
-    extern const char lbl_803D9F30[]; extern void * lbl_804393F8[];
+    extern const StrPool_803D9F30 lbl_803D9F30; extern void * lbl_804393F8[];
     extern void *lbl_80570A60;
     void *fn_8037CF7C(s32, s32);
     s32 fn_8037BF84(void);
@@ -112,7 +118,7 @@ void *fn_80376110(Obj804393F8 *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg
         }
         context=fn_8037BF84();
         if (context==0) {
-            fn_80379EB8((u8 *)lbl_803D9F30);
+            fn_80379EB8((u8 *)lbl_803D9F30.s0);
             arg0->f4|=0x40000000;
             return arg0;
         }
@@ -193,18 +199,18 @@ void fn_803763D4(Obj804393F8 *arg0) {
     s32 ADXF_GetPtStat(s32);
     M2C_UNK fn_80379EB8(void *, ...);
     M2C_UNK fn_80379D08(void *, ...);
-    extern const char lbl_803D9F30[];
+    extern const StrPool_803D9F30 lbl_803D9F30;
 
     if (arg0->f4 & 0x80000000) {
         switch (ADXF_GetPtStat(arg0->f28)) {
         case 4:
-            fn_80379EB8((u8 *)lbl_803D9F30 + 0x1C, arg0->f28);
+            fn_80379EB8((u8 *)lbl_803D9F30.s1C, arg0->f28);
             arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x60000000;
             break;
         case 2:
             break;
         default:
-            fn_80379D08((u8 *)lbl_803D9F30 + 0x4F, arg0->f28);
+            fn_80379D08((u8 *)lbl_803D9F30.s4F, arg0->f28);
             arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
             break;
         }
@@ -235,5 +241,10 @@ void *lbl_804393F8[4] = {
     0, 0, &fn_803762A4, 0
 };
 
-const char lbl_803D9F30[0x88] = "File server does not exist.\0[ADX] AFS partition loading is failed. ( id = %d )\0[ADX] AFS partition loading is completed. ( id = %d )";
+const StrPool_803D9F30 lbl_803D9F30 = {
+    "File server does not exist.",
+    "[ADX] AFS partition loading is failed. ( id = %d )",
+    "[ADX] AFS partition loading is completed. ( id = %d )",
+    {0}
+};
 

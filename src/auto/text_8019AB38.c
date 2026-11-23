@@ -78,6 +78,12 @@ M2C_UNK fn_8019A2F0(void *arg0, s32 arg1);
 
 void fn_8019A3D0(void *arg0, s32 arg1);
 
+typedef struct StrPool_803C2540 {
+    char s0[0x31];
+    char s31[0x1A];
+    char s4B[0x26];
+    char pad71[0x7];
+} StrPool_803C2540;
 s32 fn_8019AB38(void){
 s32 fn_800D9798(void);
 s32 fn_800D97D4(void);
@@ -87,14 +93,14 @@ void fn_8037EEDC(void*,s32,s32);
 void fn_8019ADEC(void);
 extern T_lbl_8056FF68 *lbl_8056FF68;
 extern s32 lbl_8056FF6C;
-extern const char lbl_803C2540[120];
+extern const StrPool_803C2540 lbl_803C2540;
 Variant a,b;
 s32 value;
 T_fn_8019AB38_obj *obj;
 lbl_8056FF68=0;
 lbl_8056FF68=(T_lbl_8056FF68 *)fn_800D9798();
 if(lbl_8056FF68){
-fn_8000ECA8(lbl_803C2540,lbl_8056FF68,fn_800D97D4());
+fn_8000ECA8(lbl_803C2540.s0,lbl_8056FF68,fn_800D97D4());
 if(lbl_8056FF6C==0){
 fn_800A6B68(&a,1,5);
 if(a.type==0)value=a.value.i;
@@ -115,7 +121,7 @@ else if(b.type==1)value=(s32)b.value.f;
 else value=0;
 if(&b.obj!=NULL){obj=b.obj;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);}
 if(value==2)fn_8019ADEC();
-else fn_8000ECA8(lbl_803C2540+0x31);
+else fn_8000ECA8(lbl_803C2540.s31);
 }
 }
 return 1;
@@ -130,11 +136,11 @@ void fn_8019AD44(void) {
 
 u8 fn_8019AD50(u32 arg0) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    extern const char lbl_803C2540[120];
+    extern const StrPool_803C2540 lbl_803C2540;
     extern T_lbl_8056FF68 *lbl_8056FF68;
 
     if (arg0 > 0xFFU) {
-        fn_8000ED4C((char *) lbl_803C2540 + 0x4B);
+        fn_8000ED4C((char *) lbl_803C2540.s4B);
         return 0;
     }
     return lbl_8056FF68->f300[arg0];
@@ -144,10 +150,10 @@ void fn_8019AD9C(u32 arg0, s32 arg1) {
 M2C_UNK fn_8000ED4C(char *, ...);
 extern T_lbl_8056FF68 *lbl_8056FF68;
 extern s32 lbl_8056FF6C;
-extern const char lbl_803C2540[120];
+extern const StrPool_803C2540 lbl_803C2540;
 u8 *p;
 if(lbl_8056FF6C==0) {
-if(arg0>0xFF) { fn_8000ED4C((char*)lbl_803C2540+0x4B); return; }
+if(arg0>0xFF) { fn_8000ED4C((char*)lbl_803C2540.s4B); return; }
 p=&lbl_8056FF68->f300[arg0];
 p[0]=p[0]+arg1;
 }
@@ -287,16 +293,12 @@ void fn_8019AFE8(s32 arg0, s32 arg1) {
     fn_8019AE68(arg0 - 0x34, arg1);
 }
 
-const char lbl_803C2540[120] = 
-    "[SLG][Flag] Initialized. Addr:0x%08X Size:0x%08X\0"
-    "[SLG][Flag] Resume start.\0"
-    "[Error][SLG][Flag] Over index number.\0"
-    "\0"
-    "\0"
-    "\0"
-    "\0"
-    "\0"
-    "\0";
+const StrPool_803C2540 lbl_803C2540 = {
+    "[SLG][Flag] Initialized. Addr:0x%08X Size:0x%08X",
+    "[SLG][Flag] Resume start.",
+    "[Error][SLG][Flag] Over index number.",
+    {0}
+};
 
 T_lbl_8056FF68 *lbl_8056FF68 = 0;
 s32 lbl_8056FF6C = 0;

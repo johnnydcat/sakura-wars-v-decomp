@@ -86,7 +86,6 @@ extern bool sStaticInitFlag__Q44nw4r3snd6detail10StrmPlayer;	// StrmPlayer::sSta
 extern OSMutex sLoadBufferMutex__Q44nw4r3snd6detail10StrmPlayer;	// StrmPlayer::sLoadBufferMutex
 }
 
-#define SAKENS_W(p, off) (*(u32 *)((u8 *)(p) + (off)))
 
 namespace {
 /* StrmPlayer's layout as its constructor and destructor see it */
@@ -179,16 +178,18 @@ extern "C" void *__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(void *
 /* StrmPlayer::~StrmPlayer() { Shutdown(); } */
 extern "C" void *__dt__Q44nw4r3snd6detail10StrmPlayerFv(void *p, int flag)
 {
-	if (p)
+	StrmPlayerLayout *self = static_cast<StrmPlayerLayout *>(p);
+
+	if (self)
 	{
-		SAKENS_W(p, 0x0) = (u32)__vt__Q44nw4r3snd6detail10StrmPlayer;
-		SAKENS_W(p, 0xBC) = (u32)&__vt__Q44nw4r3snd6detail10StrmPlayer[9];
+		self->vtable = __vt__Q44nw4r3snd6detail10StrmPlayer;
+		self->callbackVtable = &__vt__Q44nw4r3snd6detail10StrmPlayer[9];
 		static_cast<nw4r::snd::detail::StrmPlayer *>(p)->Shutdown();
-		__destroy_arr((u8 *)p + 0x184, (void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, 0x34, 0x20);
-		if ((u8 *)p + 0x174)
-			__dt__Q44nw4r2ut6detail12LinkListImplFv((u8 *)p + 0x174, 0);
-		if ((u8 *)p + 0x154)
-			__dt__Q44nw4r3snd6detail4TaskFv((u8 *)p + 0x154, 0);
+		__destroy_arr(self->taskArea, (void *)&__dt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv, 0x34, 0x20);
+		if (&self->taskListSize)
+			__dt__Q44nw4r2ut6detail12LinkListImplFv(&self->taskListSize, 0);
+		if (&self->headerTaskVtable)
+			__dt__Q44nw4r3snd6detail4TaskFv(&self->headerTaskVtable, 0);
 		if (flag > 0)
 			fn_8000D810(p);
 	}

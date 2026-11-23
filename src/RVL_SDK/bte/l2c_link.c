@@ -378,8 +378,11 @@ void l2c_link_check_send_pkts(tL2C_LCB* p_lcb, tL2C_CCB* p_ccb, BT_HDR* p_buf) {
         if (!p_lcb->link_xmit_data_q.p_first)
             break;
 
-        if (((BT_HDR*)p_lcb->link_xmit_data_q.p_first)->layer_specific)
+        {
+        BT_HDR *vBT_HDR = (BT_HDR *)p_lcb->link_xmit_data_q.p_first;
+        if (vBT_HDR->layer_specific)
             break;
+        }
 
         if (p_lcb->partial_segment_being_sent)
             return;

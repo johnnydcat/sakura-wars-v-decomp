@@ -546,7 +546,8 @@ void fn_8011DD50(Obj803FD720 *arg0) {
     fn_801B3A84(((s32)arg0->f4C), 0xC350);
     for (i = 0; i < 5; i++) {
         if (arg0->f88[i] != 0) {
-            ((Obj80406E20V *)arg0->f88[i])->m800074F8();
+            Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f88[i];
+            vObj80406E20V->m800074F8();
             arg0->f88[i] = 0;
         }
     }

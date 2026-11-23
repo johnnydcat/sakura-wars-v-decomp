@@ -6,7 +6,7 @@
     u32 f0; \
     void *f4; \
     u8 p8[0x24]; \
-    f32 *f2C; \
+    struct T_80047824_0 *f2C; \
     f32 f30; \
     f32 f34; \
     f32 f38; \
@@ -15,7 +15,7 @@ typedef struct Obj803E61B8 { Obj803E61B8_MEMBERS } Obj803E61B8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_80047824_0 T_80047824_0;
 #define T_80047824_0_MEMBERS \
-    u8 p0[0xC]; \
+    f32 f0[3]; \
     u32 fC;
 struct T_80047824_0 { T_80047824_0_MEMBERS };
 extern void *lbl_803E61B8[16];
@@ -121,10 +121,10 @@ void fn_80047944(Obj803E61B8 *arg0) {
     u32 raw;
     f32 scale;
     f32 t;
-    raw = ((T_80047824_0 *)arg0->f2C)->fC;
+    raw = arg0->f2C->fC;
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     scale = 0.5f * (t * t);
-    SetVec4_80046DF0(&arg0->f30, scale * SwapF32Pair_8005F35C(arg0->f2C + 0) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 1) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 2) + 1.0f, 1.0f);
+    SetVec4_80046DF0(&arg0->f30, scale * SwapF32Pair_8005F35C(&arg0->f2C->f0[0]) + 1.0f, scale * SwapF32Pair_8005F35C(&arg0->f2C->f0[1]) + 1.0f, scale * SwapF32Pair_8005F35C(&arg0->f2C->f0[2]) + 1.0f, 1.0f);
 }
 
 void fn_80047A04(Obj803E61B8 *arg0) {

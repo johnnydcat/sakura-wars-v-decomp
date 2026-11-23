@@ -980,12 +980,14 @@ void fn_8000DDB4(Obj803DF4C4 *arg0, Obj803DF4D0 *arg1) {
  if(((void *)node->f0)==arg1) {
  if(!prev) {
  arg0->f14=((void *)node->f4);
- ((Obj8043978C_fB4 *)node->f0)->f1C|=0x8000;
+ Obj8043978C_fB4 *vObj8043978C_fB4 = (Obj8043978C_fB4 *)node->f0;
+ vObj8043978C_fB4->f1C|=0x8000;
  fn_8000D810(node);
  node=(Obj8043978C *)(arg0->f14);
  } else {
  prev->f4=(u32)((void *)node->f4);
- ((Obj8043978C_fB4 *)node->f0)->f1C|=0x8000;
+ Obj8043978C_fB4 *vObj8043978C_fB42 = (Obj8043978C_fB4 *)node->f0;
+ vObj8043978C_fB42->f1C|=0x8000;
  fn_8000D810(node);
  node=(Obj8043978C *)prev->f4;
  }
@@ -1034,7 +1036,8 @@ void fn_8000DFC0(Obj803DF4A0 *arg0) {
         temp_r3 = (Obj *)arg0->fB4;
         if (temp_r3 != NULL) {
             temp_r3->v01();
-            ((Obj803DF4A0_fB4 *)arg0->fB4)->f4 |= 0x08000000;
+            Obj803DF4A0_fB4 *vObj803DF4A0_fB4 = (Obj803DF4A0_fB4 *)arg0->fB4;
+            vObj803DF4A0_fB4->f4 |= 0x08000000;
             arg0->fB4 = 0;
         }
         fn_803827BC(arg0);

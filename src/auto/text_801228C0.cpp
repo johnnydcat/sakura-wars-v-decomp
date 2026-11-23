@@ -498,7 +498,8 @@ void *fn_80122BE0(T_fn_80122BE0_arg0 *arg0) {
 }
 
 void fn_80122C2C(Obj803FDE50 *arg0) {
-    ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x13);
+    Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
+    vObj80406E20V->m801BE0F0(0x13);
     fn_8018CC3C(arg0);
 }
 
@@ -693,7 +694,8 @@ void fn_80123058(void) {
 
 void fn_8012305C(Obj803FDE50 *arg0, s32 arg1) {
     if (arg1 == 0x30) {
-        ((Obj80406E20V *)arg0->f4C)->m801BE074(0x13, 1, -1);
+        Obj80406E20V *vObj80406E20V2 = (Obj80406E20V *)arg0->f4C;
+        vObj80406E20V2->m801BE074(0x13, 1, -1);
     }
 }
 
@@ -735,7 +737,8 @@ void fn_801230E4(Obj803FDDF0 *arg0) {
     fn_8018CC3C(arg0);
 }
 void fn_801231B4(Obj803FDDF0 *arg0) {
-    ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x1A);
+    Obj80406E20V *vObj80406E20V3 = (Obj80406E20V *)arg0->f4C;
+    vObj80406E20V3->m801BE0F0(0x1A);
     fn_8018CD3C(arg0);
 }
 typedef struct T_fn_801231FC_p {
@@ -895,7 +898,7 @@ vfn_801232D4_v->f88=(T_fn_801232D4_f88 *)effect48;
 fn_8011A72C(effect48,steps,2);
 vfn_801232D4_v = (T_fn_801232D4_v *)slot48.v;
 vfn_801232D4_v->f88->fF8=0xc350;
-value=actor48->f298;fn_8011AFD0(((T_fn_801232D4_v *)slot48.v)->f88,value);
+value=actor48->f298;T_fn_801232D4_v *vT_fn_801232D4_v = (T_fn_801232D4_v *)slot48.v; fn_8011AFD0(vT_fn_801232D4_v->f88,value);
 vfn_801232D4_v = (T_fn_801232D4_v *)slot48.v;
 vfn_801232D4_v->f88->f50|=4;
 i++;variant48+=2;slot48.v+=4;
@@ -1136,7 +1139,8 @@ void *fn_801247D4(Obj803FDD68 *arg0, Obj803FDF68 *unused1, s32 unused2, s32 unus
 
 void fn_80124870(Obj803FDF08 *arg0) {
     if (Actor_IsKind(arg0, 1)) {
-        ((Obj80406E20V *)arg0->f4C)->m801BE0F0(0x1C);
+        Obj80406E20V *vObj80406E20V4 = (Obj80406E20V *)arg0->f4C;
+        vObj80406E20V4->m801BE0F0(0x1C);
     }
     fn_8018DC50(arg0);
 }
@@ -1175,7 +1179,8 @@ void fn_80124978(Obj803FDF08 *arg0) {
 
 void fn_801249C0(Obj803FDF08 *arg0) {
     if (Actor_IsKind(arg0, 1)) {
-        ((Obj80406E20V *)arg0->f4C)->m801BE074(0x1C, 1, -1);
+        Obj80406E20V *vObj80406E20V5 = (Obj80406E20V *)arg0->f4C;
+        vObj80406E20V5->m801BE074(0x1C, 1, -1);
     }
 }
 

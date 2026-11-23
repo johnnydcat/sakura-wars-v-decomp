@@ -216,7 +216,8 @@ void *fn_800AEFCC(Obj803EC2F0 *arg0, s32 arg1) {
             arg0->f5C = 0;
         }
         if (arg0->f58 != 0) {
-            ((Obj803DFE00V *)arg0->f58)->m800074F8();
+            Obj803DFE00V *vObj803DFE00V = (Obj803DFE00V *)arg0->f58;
+            vObj803DFE00V->m800074F8();
             arg0->f58 = 0;
         }
         fn_80017824(arg0, 0);

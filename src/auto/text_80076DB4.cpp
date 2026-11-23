@@ -90,8 +90,8 @@ typedef struct ObjBits {
 M2C_UNK fn_8037D0E8(void *, s32);
 
 typedef struct RefCounted80076DB4 { u8 p0[0x8]; s32 f8; } RefCounted80076DB4;
-#define REF_RELEASE(o) do { void *ref_ = (o); if (ref_ != NULL) { s32 cnt_ = ((RefCounted80076DB4 *)ref_)->f8 - 1; ((RefCounted80076DB4 *)ref_)->f8 = cnt_; if (cnt_ == 0) fn_8037D0E8(ref_, 0); } } while (0)
-#define REF_SET(dst, src) do { void *new_; REF_RELEASE(dst); new_ = (src); if (new_ != NULL) ((RefCounted80076DB4 *)new_)->f8++; (dst) = new_; } while (0)
+#define REF_RELEASE(o) do { void *ref_ = (o); if (ref_ != NULL) { RefCounted80076DB4 *vRefCounted80076DB4 = (RefCounted80076DB4 *)ref_; s32 cnt_ = vRefCounted80076DB4->f8 - 1; vRefCounted80076DB4->f8 = cnt_; if (cnt_ == 0) fn_8037D0E8(ref_, 0); } } while (0)
+#define REF_SET(dst, src) do { void *new_; REF_RELEASE(dst); new_ = (src); RefCounted80076DB4 *vRefCounted80076DB42 = (RefCounted80076DB4 *)new_; if (new_ != NULL) vRefCounted80076DB42->f8++; (dst) = new_; } while (0)
 #define REF_STR(o) ((o) != NULL ? (void *)((u8 *)(o) + 0xC) : lbl_8056FC10)
 extern void *lbl_8056FC10;
 
@@ -684,11 +684,13 @@ u32 searchKey;
 s32 mid,low;
 u32 count,offset;
 T_fn_8007823C_table *table;
-if(lbl_8056FE00==NULL || ((T_lbl_8056FE00 *)lbl_8056FE00)->f0!=0x4D475254) return NULL;
+T_lbl_8056FE00 *vT_lbl_8056FE00 = (T_lbl_8056FE00 *)lbl_8056FE00;
+if(lbl_8056FE00==NULL || vT_lbl_8056FE00->f0!=0x4D475254) return NULL;
 if(!fn_80078364(arg0,&key,arg1,arg2,arg3)) return NULL;
 low=0;
 searchKey=key;
-table=(T_fn_8007823C_table *)(lbl_8056FE00+Swap32_8007823C(((T_lbl_8056FE00 *)lbl_8056FE00)->f8));
+T_lbl_8056FE00 *vT_lbl_8056FE002 = (T_lbl_8056FE00 *)lbl_8056FE00;
+table=(T_fn_8007823C_table *)(lbl_8056FE00+Swap32_8007823C(vT_lbl_8056FE002->f8));
 count=table->f0;
 offset=table->f4;
 entries=((u8 *)table)+Swap32_8007823C(offset);

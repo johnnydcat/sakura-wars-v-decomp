@@ -282,7 +282,7 @@ o=arg0->f1E8[j];
 if(o) {
 res=fn_8019F284(&lbl_8056FFBC->f64,o->fD8);
 if(res) {
-lhs=res->f90;rhs=((T_fn_801A9504_res *)(list.p[i]))->f90;
+lhs=res->f90;T_fn_801A9504_res *vT_fn_801A9504_res = (T_fn_801A9504_res *)(list.p[i]); rhs=vT_fn_801A9504_res->f90;
 if(rhs==lhs){found=1;break;}
 }
 }
@@ -319,7 +319,8 @@ if(o && (res=fn_8019F284(&lbl_8056FFBC->f64,o->fD8))!=NULL) {
 sp8[n]=(void*)fn_8019F284(&lbl_8056FFBC->f64,(arg0->f1E8[i])->fD8);n++;
 } else sp8[i]=NULL;
 }
-fn_801606E4(((Vfn_801A9504_3 *)((lbl_8056FF88 ? lbl_8056FF88->f88:NULL)))->f90,sp8,n);
+Vfn_801A9504_3 *vVfn_801A9504_3 = (Vfn_801A9504_3 *)((lbl_8056FF88 ? lbl_8056FF88->f88:NULL));
+fn_801606E4(vVfn_801A9504_3->f90,sp8,n);
 }
 }
 }
@@ -617,7 +618,8 @@ void fn_801A9A14(Obj80406718 *arg0, T_lbl_8056FFBC_f68 *arg1, s32 arg2) {
     case 6:
         object.p = arg0->f508;
         if (object.p != NULL) {
-            ((Obj80406E20V *)object.p)->m800074F8();
+            Obj80406E20V *vObj80406E20V = (Obj80406E20V *)object.p;
+            vObj80406E20V->m800074F8();
             arg0->f508 = 0;
         }
         fn_803A1010((long)(&param.pos), (long)(&tmp));
@@ -641,8 +643,10 @@ void fn_801A9A14(Obj80406718 *arg0, T_lbl_8056FFBC_f68 *arg1, s32 arg2) {
         for (j = 0; j < 99; j++) {
             object.p = arg0->f50C[j];
             if (object.p != NULL) {
-                id.value = fn_8019F284(&lbl_8056FFBC->f64, ((Vfn_801A9A14_1 *)(object.p))->fD8)->f90;
-                if (id.value == ((T_fn_801A9504_res *)(param.actor))->f90) {
+                Vfn_801A9A14_1 *vVfn_801A9A14_1 = (Vfn_801A9A14_1 *)(object.p);
+                id.value = fn_8019F284(&lbl_8056FFBC->f64, vVfn_801A9A14_1->fD8)->f90;
+                T_fn_801A9504_res *vT_fn_801A9504_res2 = (T_fn_801A9504_res *)(param.actor);
+                if (id.value == vT_fn_801A9504_res2->f90) {
                 found = 1;
                 break;
             }
@@ -675,7 +679,8 @@ void fn_801A9A14(Obj80406718 *arg0, T_lbl_8056FFBC_f68 *arg1, s32 arg2) {
     case 8:
         object.p = arg0->f69C;
         if (object.p != NULL) {
-            ((Obj80406E20V *)object.p)->m800074F8();
+            Obj80406E20V *vObj80406E20V2 = (Obj80406E20V *)object.p;
+            vObj80406E20V2->m800074F8();
             arg0->f69C = 0;
         }
         if (camera.p->f3B4 != 2) {
@@ -1122,7 +1127,8 @@ void fn_801AAF1C(Obj80406718 *arg0) {
                     i = 0;
                     offset = 0;
                     for (; i < obj->f8C->fB4C; offset += 4, i++) {
-                        entry = ((Vfn_801AAF1C_0 *)((u8 *) obj->f8C + offset))->fB50;
+                        Vfn_801AAF1C_0 *vVfn_801AAF1C_0 = (Vfn_801AAF1C_0 *)((u8 *) obj->f8C + offset);
+                        entry = vVfn_801AAF1C_0->fB50;
                         if (entry != obj) {
                             fn_801A9A14(arg0, entry, 4);
                         }

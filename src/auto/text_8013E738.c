@@ -262,7 +262,10 @@ extern "C" M2C_UNK fn_8013E878(Obj80400D3C *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)lbl_80400D3C);
         arg0->f14 = &lbl_80400D3C[3];
-        ((Obj80406E20V *)arg0->f2C)->m801BE0F0(0x19);
+        {
+        Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f2C;
+        vObj80406E20V->m801BE0F0(0x19);
+        }
         fn_8000ECA8("[SLG][Think] End QuickSand.");
         fn_80147574(arg0, 0);
         if (arg1 > 0) {

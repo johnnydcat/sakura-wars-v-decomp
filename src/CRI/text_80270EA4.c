@@ -90,9 +90,12 @@ s32 fn_802713E4(void*,s32,s32*);
 void fn_80271598(s32,s32,SFD_OBJ *);void fn_8027169C(s32,s32,void*);s32 fn_80271C88(s32,s32,SFD_OBJ *);
 s32 result=fn_802713E4(src,size,rate);
 if(!result)return 0;
-((SFD_OBJ *)out)->x10=result;
+{
+SFD_OBJ *vSFD_OBJ = (SFD_OBJ *)out;
+vSFD_OBJ->x10=result;
 if(result==-1)return 1;
-if(*rate>=1)((SFD_OBJ *)out)->x1C=*rate*50;
+if(*rate>=1)vSFD_OBJ->x1C=*rate*50;
+}
 out->f4=lbl_803D1BD8;
 fn_80271598((s32)src,size,(SFD_OBJ *)(out));fn_8027169C((s32)src,size,out);fn_80271C88((s32)src,size,(SFD_OBJ *)(out));
 return 1;
@@ -115,9 +118,12 @@ static inline s32 CriScanAdx7169C(u8 *src,s32 size,T_CriTryContainer70EA4_out *o
  p=lbl_804761B8;
  while(count>0){
  if(fn_8026E040(p,count,length)){
- M2C_FIELD(out,const u8**,12)=(const u8*)lbl_803D1778;
- ((Obj803D1778 *)out)->f28=p[7];
- ((Obj803D1778 *)out)->f2C=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
+ {
+ Obj803D1778 *vObj803D1778 = (Obj803D1778 *)out;
+ vObj803D1778->fC=(u8 *)lbl_803D1778;
+ vObj803D1778->f28=p[7];
+ vObj803D1778->f2C=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
+ }
  return 1;
  }
  p+=4;count-=4;
@@ -156,7 +162,7 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  }
  return 0;
  }
- static inline s32 CriScanAdx7169Cc(u8 *src,s32 size,void *out,s32 *length){
+ static inline s32 CriScanAdx7169Cc(u8 *src,s32 size,Obj803D1778 *out,s32 *length){
  s32 count;
  struct { u8 *p; } ptr;
  count=0x800;if(size<0x800)count=size;
@@ -165,16 +171,16 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  ptr.p=lbl_804761B8;
  while(count>0){
  if(fn_8026E040(ptr.p,count,length)){
- M2C_FIELD(out,const u8**,12)=(const u8*)lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=ptr.p[7];
- M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
+ out->fC=(u8 *)lbl_803D1778;
+ out->f28=ptr.p[7];
+ out->f2C=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
  return 1;
  }
  ptr.p+=4;count-=4;
  }
  return 0;
  }
- static inline s32 CriScanAdx7169Cd(u8 *src,s32 size,void *out,s32 *length){
+ static inline s32 CriScanAdx7169Cd(u8 *src,s32 size,Obj803D1778 *out,s32 *length){
  u8 *p;
  struct { s32 count; } cnt;
  cnt.count=0x800;if(size<0x800)cnt.count=size;
@@ -183,9 +189,9 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  p=lbl_804761B8;
  while(cnt.count>0){
  if(fn_8026E040(p,cnt.count,length)){
- M2C_FIELD(out,const u8**,12)=(const u8*)lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
+ out->fC=(u8 *)lbl_803D1778;
+ out->f28=p[7];
+ out->f2C=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
  return 1;
  }
  p+=4;cnt.count-=4;
@@ -242,7 +248,9 @@ s32 l0,l1,l2,l3,rate;
 SFLIB_LockCs(&lock);
 memset(arg2,0,0x40);
 arg2->f0=0;arg2->f1=0;
-((V_fn_80270EA4_arg2 *)arg2)->f4=0;
+{
+V_fn_80270EA4_arg2 *vV_fn_80270EA4_arg2 = (V_fn_80270EA4_arg2 *)arg2;
+vV_fn_80270EA4_arg2->f4=0;
 arg2->f8=0;
 arg2->fC=0;
 arg2->f10=0;
@@ -256,10 +264,11 @@ if(!CriTryContainer70EA4((u8*)arg0,arg1,arg2,&rate) && !fn_80271B58((s32)arg0,ar
 if(!CriTryAdxFour7169C((u8*)arg0,arg1,arg2,&l0,&l1,&l2,&l3)) {
 arg0=(s32)CriScanMpeg7169C((u8*)arg0,arg1,&header);
 if(arg0) {
-((V_fn_80270EA4_arg2 *)arg2)->fC=0;
+vV_fn_80270EA4_arg2->fC=0;
 arg2->f28=lbl_803D1850[header.mode];
 arg2->f2C=lbl_803D1860[header.rate];
 lbl_804769B8=header;
+}
 }
 }
 }
@@ -309,16 +318,19 @@ s32 fn_802713E4(void *arg0, s32 arg1, s32 *arg2) {
         }
         stride = p2 - p1;
     }
-    kind = ((T_fn_802713E4_p1 *)((void *) p1))->f4 >> 6;
+    {
+    T_fn_802713E4_p1 *hdr = (T_fn_802713E4_p1 *)p1;
+    kind = hdr->f4 >> 6;
     *arg2 = 0;
     if (kind == 0) {
         if (arg1 - (p1 - base) >= 0xC) {
-            *arg2 = ((((T_fn_802713E4_p1 *)((void *) p1))->f9 << 16) | (((T_fn_802713E4_p1 *)((void *) p1))->fA << 8) | ((T_fn_802713E4_p1 *)((void *) p1))->fB) >> 1 & 0x3FFFFF;
+            *arg2 = ((hdr->f9 << 16) | (hdr->fA << 8) | hdr->fB) >> 1 & 0x3FFFFF;
         }
     } else if ((u8) kind == 1) {
         if (arg1 - (p1 - base) >= 0xD) {
-            *arg2 = ((((T_fn_802713E4_p1 *)((void *) p1))->fA << 16) | (((T_fn_802713E4_p1 *)((void *) p1))->fB << 8) | ((T_fn_802713E4_p1 *)((void *) p1))->fC) >> 2 & 0x3FFFFF;
+            *arg2 = ((hdr->fA << 16) | (hdr->fB << 8) | hdr->fC) >> 2 & 0x3FFFFF;
         }
+    }
     }
     return stride;
 }
@@ -385,7 +397,9 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  u8 *payload;
  s32 size;
  u8 *end=(u8*)(arg0+arg1),*p;
- s32 limit=((T_CriTryContainer70EA4_out *)arg2)->f10,packetSize,handle,step,found,skip,available;
+ {
+ T_CriTryContainer70EA4_out *vT_CriTryContainer70EA4_out = (T_CriTryContainer70EA4_out *)arg2;
+ s32 limit=vT_CriTryContainer70EA4_out->f10,packetSize,handle,step,found,skip,available;
  while(arg1>0){
  p=(u8*)fn_8026D4B4(arg0,arg1,0x40000);
  if(!p)break;
@@ -396,16 +410,19 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  else{fn_8026C298((void*)handle,(s32)p,end-p,&offset,&flags);fn_8026DFA8((s32*)handle);payload=p+offset;}
  available=end-payload;size=limit;if(available<limit)size=available;
  if(size>0){
- if(CriScanAdx7169Cc(payload,size,arg2,&l0))found=1;
- else if(CriScanAdx7169Cd(payload+2,size-2,arg2,&l1))found=1;
+ if(CriScanAdx7169Cc(payload,size,(Obj803D1778 *)arg2,&l0))found=1;
+ else if(CriScanAdx7169Cd(payload+2,size-2,(Obj803D1778 *)arg2,&l1))found=1;
  else if(CriScanAdx7169C(payload+1,size-1,arg2,&l2))found=1;
  else found=CriScanAdx7169C(payload+3,size-3,arg2,&l3)!=0;
  if(found)break;
  payload=CriScanMpeg7169Db(payload,size,&header);
  if(payload){
- ((V_fn_8027169C_arg2 *)arg2)->fC=0;
- ((T_CriTryContainer70EA4_out *)arg2)->f28=lbl_803D1850[header.mode];
- ((T_CriTryContainer70EA4_out *)arg2)->f2C=lbl_803D1860[header.rate];
+ {
+ V_fn_8027169C_arg2 *vV_fn_8027169C_arg2 = (V_fn_8027169C_arg2 *)arg2;
+ vV_fn_8027169C_arg2->fC=0;
+ }
+ vT_CriTryContainer70EA4_out->f28=lbl_803D1850[header.mode];
+ vT_CriTryContainer70EA4_out->f2C=lbl_803D1860[header.rate];
  lbl_804769B8=header;
  found=1;
  }else found=0;
@@ -413,6 +430,7 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  }
  }
  step=(s32)p-arg0;step=step+packetSize+6;arg0+=step;arg1-=step;
+ }
  }
 }
 

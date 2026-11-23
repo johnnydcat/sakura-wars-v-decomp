@@ -442,10 +442,11 @@ void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
     DelObj4 *next;
 
     while (arg1 != NULL) {
-        if (((T_fn_8001BFA0_arg1 *)arg1)->fA4 != NULL) {
-            fn_8001BFA0(arg0, ((T_fn_8001BFA0_arg1 *)arg1)->fA4, arg2 + 1);
+        T_fn_8001BFA0_arg1 *vT_fn_8001BFA0_arg1 = (T_fn_8001BFA0_arg1 *)arg1;
+        if (vT_fn_8001BFA0_arg1->fA4 != NULL) {
+            fn_8001BFA0(arg0, vT_fn_8001BFA0_arg1->fA4, arg2 + 1);
         }
-        next = ((T_fn_8001BFA0_arg1 *)arg1)->f9C;
+        next = vT_fn_8001BFA0_arg1->f9C;
         delete arg1;
         arg1 = next;
     }
@@ -770,7 +771,7 @@ void fn_8001CD14(Obj803E5138 *arg0,Obj803E5160 *arg1, void *arg2, u32 arg3) {
         fn_80021654(arg1, arg2);
         if (arg1->fA4 != NULL) {
             if (*((u32 *)arg0->f90) & 0x100) {
-                fn_8001CD14(arg0, arg1->fA4, (u8 *) arg1 + 8, arg3 + 1);
+                fn_8001CD14(arg0, arg1->fA4, (u8 *)arg1->f8, arg3 + 1);
             } else {
                 fn_8001CD14(arg0, arg1->fA4, arg2, arg3 + 1);
             }
@@ -784,7 +785,7 @@ void fn_8001CDC8(Obj803E5138 *arg0,Obj803E5160 *arg1, void *arg2, u32 arg3) {
         fn_80021AC0(arg1);
         if (arg1->fA4 != NULL) {
             if (*((u32 *)arg0->f90) & 0x100) {
-                fn_8001CDC8(arg0, arg1->fA4, (u8 *) arg1 + 8, arg3 + 1);
+                fn_8001CDC8(arg0, arg1->fA4, (u8 *)arg1->f8, arg3 + 1);
             } else {
                 fn_8001CDC8(arg0, arg1->fA4, arg2, arg3 + 1);
             }

@@ -41,13 +41,13 @@ static inline CVFS_DEVIF *CriLookupNameE338c(CVFS_WORK *base,s8 *name) {
 u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 s32 len;u32 i;CVFS_DEV *entry;
 len=strlen(name);entry=base->dev;i=0;
-for(;;){if(strncmp(name,entry->name,len)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;return ((CVFS_DEV *)(slots+off))->devif;}i++;entry++;if(i>=32)return 0;}
+for(;;){if(strncmp(name,entry->name,len)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;{ CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); return vCVFS_DEV->devif; }}i++;entry++;if(i>=32)return 0;}
 }
 static inline CVFS_DEVIF *CriLookupNameE338a(CVFS_WORK *base,s8 *name) {
 u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 CVFS_DEV *entry;s32 len;u32 i;
 len=strlen(name);entry=base->dev;i=0;
-for(;;){if(strncmp(name,entry->name,len)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;return ((CVFS_DEV *)(slots+off))->devif;}i++;entry++;if(i>=32)return 0;}
+for(;;){if(strncmp(name,entry->name,len)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;{ CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); return vCVFS_DEV->devif; }}i++;entry++;if(i>=32)return 0;}
 }
 
 static inline s32 CriOpenNameE338(CVFS_WORK *base,s8 *name,CVFS_DEVIF *found,s8 *file){
@@ -74,7 +74,7 @@ void *found;
 s32 slot;
 length=strlen((s8*)name);i=0;entry=base->dev;
 for(;;) {
-   if(strncmp(name,entry->name,length)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;found=((CVFS_DEV *)(slots+off))->devif;break;}
+   if(strncmp(name,entry->name,length)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;{ CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); found=vCVFS_DEV->devif; }break;}
   i++;entry++;if(i>=32){found=0;break;}
  }
  if(found) return registered;
@@ -256,7 +256,7 @@ s8 *lookup=name;
 if(!lookup)lookup=base->defdev;
 {s32 l;u32 k;CVFS_DEV *entry;
 l=strlen(lookup);entry=base->dev;k=0;
-for(;;){if(strncmp(lookup,entry->name,l)==0){u32 off=k<<4;u8 *slots=(u8 *)base->dev;dev=((CVFS_DEV *)(slots+off))->devif;break;}k++;entry++;if(k>=32){dev=0;break;}}
+for(;;){if(strncmp(lookup,entry->name,l)==0){u32 off=k<<4;u8 *slots=(u8 *)base->dev;{ CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); dev=vCVFS_DEV->devif; }break;}k++;entry++;if(k>=32){dev=0;break;}}
 }
 if(!dev)ret=0;else {query=dev->OptFn;if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base->fname,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base->fname);}
@@ -463,7 +463,7 @@ if(!path[0]){len=strlen(base->defdev);if(!base->defdev[0])path[0]=0;else memcpy(
 lookup=name;
 if(!lookup)lookup=base->defdev;
 len2=strlen(lookup);entry = base->dev;i=0;
-for(;;){if(strncmp(lookup,entry->name,len2)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;found=((CVFS_DEV *)(slots+off))->devif;break;}i++;entry++;if(i>=32){found=0;break;}}
+for(;;){if(strncmp(lookup,entry->name,len2)==0){u32 off=i<<4;u8 *slots=(u8 *)base->dev;{ CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); found=vCVFS_DEV->devif; }break;}i++;entry++;if(i>=32){found=0;break;}}
 if(!found)ret=0;else {query=found->OptFn;if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base->fname,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base->fname);}
 }
@@ -553,7 +553,7 @@ s32 cvFsAddVolumeEx(void *name, s32 arg1, s32 arg2, s32 arg3) {
         return -1;
     }
     len = strlen((s8 *)name); entry = base->dev; i = 0;
-    for (;;) { if (strncmp(name, entry->name, len) == 0) { off = i << 4; slots = (u8 *)base->dev; found = ((CVFS_DEV *)(slots + off))->devif; break; } i++; entry++; if (i >= 32) { found = 0; break; } }
+    for (;;) { if (strncmp(name, entry->name, len) == 0) { off = i << 4; slots = (u8 *)base->dev; { CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots + off); found = vCVFS_DEV->devif; } break; } i++; entry++; if (i >= 32) { found = 0; break; } }
     if (found == 0) {
         cb = base->errfunc;
         if (cb) cb(base->errobj, lbl_803CC7D0 + 0x9E5, 0);
@@ -575,7 +575,7 @@ s32 params[5]; CVFS_WORK *base = (CVFS_WORK *)lbl_80454E30; u32 i, off; u8 *slot
 if(!arg0) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+2569,0); return -1; }
 if(!arg1) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+2606,0); return -1; }
 len=strlen((s8*)arg0); entry = base->dev; i=0;
-for(;;) { if(strncmp((void*)arg0,entry->name,len)==0) {off=i<<4; slots = (u8 *)base->dev; found=((CVFS_DEV *)(slots+off))->devif;break;} i++;entry++;if(i>=32) {found=0;break;} }
+for(;;) { if(strncmp((void*)arg0,entry->name,len)==0) {off=i<<4; slots = (u8 *)base->dev; { CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); found=vCVFS_DEV->devif; }break;} i++;entry++;if(i>=32) {found=0;break;} }
 if(!found) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+2643,0); return -1; }
 memset(params,0,20);params[1]=arg1;
 if(found->OptFn) return found->OptFn((s32)params,3,0,0);
@@ -589,7 +589,7 @@ s32 params[5]; CVFS_WORK *base = (CVFS_WORK *)lbl_80454E30; u32 i, off; u8 *slot
 if(!arg0) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+0xA75,0); return -1; }
 if(!arg1) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+0xA9E,0); return -1; }
 len=strlen((s8*)arg0); entry = base->dev; i=0;
-for(;;) { if(strncmp((void*)arg0,entry->name,len)==0) {off=i<<4; slots = (u8 *)base->dev; found=((CVFS_DEV *)(slots+off))->devif;break;} i++;entry++;if(i>=32) {found=0;break;} }
+for(;;) { if(strncmp((void*)arg0,entry->name,len)==0) {off=i<<4; slots = (u8 *)base->dev; { CVFS_DEV *vCVFS_DEV = (CVFS_DEV *)(slots+off); found=vCVFS_DEV->devif; }break;} i++;entry++;if(i>=32) {found=0;break;} }
 if(!found) { if(base->errfunc) base->errfunc(base->errobj,lbl_803CC7D0+0xAC7,0); return -1; }
 memset(params,0,20);params[1]=arg1;params[2]=(s32)arg2;
 if(found->OptFn) return found->OptFn((s32)params,5,0,0);

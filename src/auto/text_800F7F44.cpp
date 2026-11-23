@@ -639,6 +639,7 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
     arg0->f74 = 0;
     arg0->f70 = 0;
     arg0->f80 = 0;
+    Obj80406E20 *vObj80406E20 = (Obj80406E20 *)arg0->f4C;
     if (arg0->f4C->f3B4 == 0) {
         *(s32 *)arg5 = fn_800F7FB4(arg0->f4C, lbl_8056FFBC->fBB4);
         fn_8039E28C(mtx);
@@ -665,7 +666,7 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
                 value = 0;
             }
         }
-    } else if (((Obj80406E20 *)arg0->f4C)->f3B4 == 3) {
+    } else if (vObj80406E20->f3B4 == 3) {
         p = (S801CBC9C *)arg0->f4C->f46C;
         arg0->f70 = p->fEC;
         arg0->f74 = p->fF0;
