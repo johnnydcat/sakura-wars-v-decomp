@@ -9,7 +9,9 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 /* structs of this unit (struct conversion, hgen) */
 /* S80083E58: first parameter of fn_80083E58, fn_80083FDC, fn_8008405C */
 #define S80083E58_MEMBERS \
-    u8 p0[0x34]; \
+    u32 f0; \
+    struct { u32 pad0 : 16; u32 loaded : 1; } f4; /* the task flags word */ \
+    u8 p8[0x2C]; \
     s32 f34; \
     void *f38; \
     s32 f3C; \
@@ -164,7 +166,6 @@ void fn_80083E10(Obj803E93D8 *arg0) {
 }
 
 void fn_80083E58(void *arg0) { S80083E58 *obj = (S80083E58 *)arg0;
-    struct Flags80083E58 { u32 unk0; u32 pad0 : 16; u32 loaded : 1; };
     void fn_80083D58(Obj803E93D8 *arg0);
     u32 fn_8001FEB8(s32, s32);
     void fn_8009429C(void *, s32 *);
@@ -199,7 +200,7 @@ void fn_80083E58(void *arg0) { S80083E58 *obj = (S80083E58 *)arg0;
         obj->fBF = 0;
         obj->f94 = (s8)a;
         obj->f98 = (s8)b;
-        ((struct Flags80083E58 *)arg0)->loaded = 1;
+        obj->f4.loaded = 1;
         sp8 = 0;
         fn_8009429C(arg0, &sp8);
     }

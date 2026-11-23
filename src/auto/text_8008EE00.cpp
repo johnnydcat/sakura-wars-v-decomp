@@ -32,7 +32,20 @@ extern char lbl_803EA7F0[];
 extern char lbl_803EA7FC[];
 extern char lbl_803EA808[];
 extern void *lbl_803EA814[];
-extern M2C_UNK lbl_803EA838[];
+/* lbl_803EA838: this class's message table (the two handler member-function pointers are filled in by fn_8008F680;
+   spelled as three words, see there) followed by its format strings */
+typedef struct { s32 w[3]; } S3W_8008EE00;
+typedef struct MsgTbl_8008EE00 {
+    s32 flags;
+    const u8 *name0;
+    S3W_8008EE00 fn0;
+    s32 x14;
+    const u8 *name1;
+    S3W_8008EE00 fn1;
+    char fmt0[32];
+    char fmt1[20];
+} MsgTbl_8008EE00;
+extern MsgTbl_8008EE00 lbl_803EA838;
 extern char lbl_803EA894[];
 extern u8 lbl_803EA8B0[];
 extern u8 lbl_803EA8D0[];
@@ -198,7 +211,7 @@ void *fn_8008F1B4(Obj803EA8E8 *arg0, s32 arg1) {
         temp_r3 = fn_800A81E0(temp_r3, arg0);
     }
     arg0->fC4 = temp_r3;
-    fn_8009518C(arg0, lbl_803EA838);
+    fn_8009518C(arg0, &lbl_803EA838);
     arg0->f0 = 0x4D454D4D;
     arg0->f4 |= 0x20000000;
     return arg0;
@@ -365,14 +378,11 @@ s32 fn_8008F638(void) {
 /* ---- text_8008F680.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
 void fn_8008F680(void) {
-    typedef struct {
-        s32 w[3]; /* a word array: C++ would copy three members one by one (different code) */
-    } S3;
+    /* S3W_8008EE00 is a word array: C++ would copy three members one by one (different code) */
+    extern S3W_8008EE00 lbl_803C9750;
 
-    extern S3 lbl_803C9750;
-
-    M2C_FIELD(lbl_803EA838, S3 *, 8) = *(S3 *)lbl_803EA928;
-    M2C_FIELD(lbl_803EA838, S3 *, 0x1C) = lbl_803C9750;
+    lbl_803EA838.fn0 = *(S3W_8008EE00 *)lbl_803EA928;
+    lbl_803EA838.fn1 = lbl_803C9750;
 }
 
 #pragma force_active on
@@ -441,13 +451,11 @@ void *lbl_803EA814[9] = {
     &lbl_803EA814
 };
 #pragma force_active reset
-M2C_UNK lbl_803EA838[23] = {
-    0x01031000, (M2C_UNK)&lbl_8056F3C8, 0, 0,
-    0, 0, (M2C_UNK)&lbl_8056F3D0, 0,
-    0, 0, 0x4D415253, 0x3A25733A,
-    0x30782530, 0x38782D30, 0x78253038, 0x782C3078,
-    0x25303878, 0, 0x4D415253, 0x3A257320,
-    0x3A204E6F, 0x204D656D, 0x6F727900
+MsgTbl_8008EE00 lbl_803EA838 = {
+    0x01031000, lbl_8056F3C8, { 0, 0, 0 },
+    0, lbl_8056F3D0, { 0, 0, 0 },
+    "MARS:%s:0x%08x-0x%08x,0x%08x",
+    "MARS:%s : No Memory"
 };
 char lbl_803EA894[25] = "MARS Memory Map Changed!";
 u8 lbl_803EA8B0[30] = "Mars Memory Manager not Exist";

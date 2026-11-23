@@ -9,8 +9,10 @@
 /* SFD_OBJ: first parameter of fn_80272E84 */
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80272E84_f2024 S80272E84_f2024;
+/* S80272E84_f2024: the MPV transfer work at SFD_OBJ.tr[1].hn (T_fn_802739F4_state in text_80272F0C.c) */
 #define S80272E84_f2024_MEMBERS \
-    u8 p0[0x150]; \
+    u8 p0[0x40]; \
+    s32 f40[68]; \
     s32 f150; \
     s32 f154;
 struct S80272E84_f2024 { S80272E84_f2024_MEMBERS };
@@ -107,7 +109,7 @@ s32 fn_80272E7C(void) {
 s32 fn_80272E84(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 SFLIB_CheckHn();
-    u8 *temp_r5;
+    S80272E84_f2024 *temp_r5;
 
     if (SFLIB_CheckHn() != 0) {
         return SFLIB_SetErr(0, 0xFF000171);
@@ -116,9 +118,9 @@ s32 fn_80272E84(SFD_OBJ *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         return 0;
     }
     temp_r5 = arg0->tr[1].hn;
-    ((S80272E84_f2024 *)temp_r5)->f150 = arg3;
-    ((S80272E84_f2024 *)temp_r5)->f154 = arg4;
-    ((s32 *) (temp_r5 + 0x40))[arg1 - 0xBC] = arg2;
+    temp_r5->f150 = arg3;
+    temp_r5->f154 = arg4;
+    temp_r5->f40[arg1 - 0xBC] = arg2;
     return 0;
 }
 

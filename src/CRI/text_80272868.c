@@ -3,6 +3,7 @@
 #include "cri/sfd.h"
 #include "cri/sj.h"
 #include "cls/S8026E948.h"
+#include "local/text_80272868.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 /* S_criProcess8026E334_80272868: first parameter of criProcess8026E334 */
@@ -20,39 +21,12 @@ typedef struct S_inline_80272D28_80272868 { S_inline_80272D28_80272868_MEMBERS }
     s32 f10;
 typedef struct S80272BC8 { S80272BC8_MEMBERS } S80272BC8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80414498 T_lbl_80414498;
-typedef struct T_lbl_8041456C T_lbl_8041456C;
-typedef struct T_lbl_80414DB4 T_lbl_80414DB4;
 typedef struct T_fn_80272890_temp_r3 T_fn_80272890_temp_r3;
-typedef struct T_fn_802728E4_obj T_fn_802728E4_obj;
-typedef struct T_fn_802728E4_obj_f0 T_fn_802728E4_obj_f0;
-#define T_lbl_80414498_MEMBERS \
-    u8 p0[0xC]; \
-    void *fC; \
-    u8 p10[0x64]; \
-    void *f74;
-struct T_lbl_80414498 { T_lbl_80414498_MEMBERS };
-#define T_lbl_8041456C_MEMBERS \
-    u8 p0[0x74]; \
-    void *f74;
-struct T_lbl_8041456C { T_lbl_8041456C_MEMBERS };
-#define T_lbl_80414DB4_MEMBERS \
-    u8 p0[0xC]; \
-    struct SFD_OBJ *fC; \
-    u8 p10[0x8]; \
-    s32 *f18;
-struct T_lbl_80414DB4 { T_lbl_80414DB4_MEMBERS };
 #define T_fn_80272890_temp_r3_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     s32 f18;
 struct T_fn_80272890_temp_r3 { T_fn_80272890_temp_r3_MEMBERS };
-#define T_fn_802728E4_obj_MEMBERS \
-    struct T_fn_802728E4_obj_f0 *f0;
-struct T_fn_802728E4_obj { T_fn_802728E4_obj_MEMBERS };
-#define T_fn_802728E4_obj_f0_MEMBERS \
-    u8 unused;
-struct T_fn_802728E4_obj_f0 { T_fn_802728E4_obj_f0_MEMBERS };
 
 void fn_8026C190(void *, const void *, u32);
 
@@ -151,18 +125,16 @@ s32 SFD_Init(s32 *arg0) {
     void fn_8028678C(s32);
     s32 fn_802729C4(s32 *);
     extern s32 lbl_80477258[];
-    extern void *lbl_80414498[];
+    extern SFTRC_FN lbl_80414498;
     extern u8 lbl_803D1870[];
-    typedef void (*Fn)(void *, void *);
-    typedef struct { u8 p0[0x24]; Fn f24; } FnVtbl;
     s32 result;
-    T_fn_802728E4_obj *obj;
+    SFD_TRACER *obj;
     s32 *g = lbl_80477258;
 
     obj = (void *) g[5];
     if (obj != NULL) {
-        ((T_lbl_80414498 *)lbl_80414498)->fC = arg0 + 1;
-        ((FnVtbl *)obj->f0)->f24(obj, (u8 *)lbl_80414498 + 4);
+        lbl_80414498.call.arg[0].val = arg0 + 1;
+        obj->vtbl->Trace(obj, &lbl_80414498.call);
     }
     g[0xCD] = 0x39B0;
     ((void **) g)[0xCE] = lbl_803D1870;
@@ -176,8 +148,8 @@ s32 SFD_Init(s32 *arg0) {
     }
     obj = (void *) g[5];
     if (obj != NULL) {
-        ((T_lbl_80414498 *)lbl_80414498)->f74 = &result;
-        ((FnVtbl *)obj->f0)->f24(obj, (u8 *)lbl_80414498 + 0x6C);
+        lbl_80414498.ret.arg[0].val = &result;
+        obj->vtbl->Trace(obj, &lbl_80414498.ret);
     }
     return result;
 }
@@ -243,7 +215,7 @@ s32 fn_80272AA0(void) {
     s32 fn_8028072C(void **);
     void fn_80286844(void);
     extern SFD_TRACER *lbl_8047726C[];
-    extern void *lbl_8041456C[];
+    extern SFTRC_FN lbl_8041456C;
     extern SFLIB_WORK lbl_80477270;
     typedef void (*Fn)(void *, void *);
     typedef struct { u8 p0[0x24]; Fn f24; } FnVtbl;
@@ -257,7 +229,7 @@ s32 fn_80272AA0(void) {
 
     obj = lbl_8047726C[0];
     if (obj != NULL) {
-        obj->vtbl->Trace(obj, (u8 *)lbl_8041456C + 4);
+        obj->vtbl->Trace(obj, &lbl_8041456C.call);
     }
     ret = 0;
     i = 0;
@@ -286,8 +258,8 @@ s32 fn_80272AA0(void) {
     }
     obj = lbl_8047726C[0];
     if (obj != NULL) {
-        ((T_lbl_8041456C *)lbl_8041456C)->f74 = &result;
-        obj->vtbl->Trace(obj, (u8 *)lbl_8041456C + 0x6C);
+        lbl_8041456C.ret.arg[0].val = &result;
+        obj->vtbl->Trace(obj, &lbl_8041456C.ret);
     }
     return result;
 }
@@ -306,7 +278,7 @@ M2C_UNK fn_80272BE4(void *arg0, u32 arg1) {
 }
 
 s32 SFLIB_SetErr(s32 arg0raw,s32 arg1){
- extern void *lbl_80414DB4[];
+ extern SFTRC_FN lbl_80414DB4;
  extern s32 lbl_80477258[];
  extern SFD_TRACER *lbl_8047726C[];
  SFD_OBJ *arg0=(void*)arg0raw;
@@ -317,9 +289,9 @@ s32 SFLIB_SetErr(s32 arg0raw,s32 arg1){
  if(arg1==0)return 0;
  obj=lbl_8047726C[0];
  if(obj){
- ((T_lbl_80414DB4 *)lbl_80414DB4)->fC=arg0;
- ((T_lbl_80414DB4 *)lbl_80414DB4)->f18=&value;
- obj->vtbl->Trace(obj,(u8 *)lbl_80414DB4 + 4);
+ lbl_80414DB4.call.arg[0].val=arg0;
+ lbl_80414DB4.call.arg[1].val=&value;
+ obj->vtbl->Trace(obj,&lbl_80414DB4.call);
  }
  if(arg0==0){
  error=value;
@@ -333,7 +305,7 @@ s32 SFLIB_SetErr(s32 arg0raw,s32 arg1){
  if(n>0)arg0->x54=-n;
  }
  obj=lbl_8047726C[0];
- if(obj)obj->vtbl->Trace(obj,(u8 *)lbl_80414DB4 + 0x6C);
+ if(obj)obj->vtbl->Trace(obj,&lbl_80414DB4.ret);
  return value;
 }
 
@@ -456,329 +428,118 @@ __declspec(section ".rodata") const char lbl_803D1B8C[7] = "vtunit";
 
 /* .data of this file (0x80414498-0x804155A0): the trace records of the SFD modules (text_80272868.c .. text_8027DE08.c
    use them; they point at this file's trace labels, and records start at 4 mod 8, so they are one file's data) */
-void *lbl_80414498[53] = {
-    (void *)lbl_803D18C8, 0, (void *)1, 0,
-    (void *)4, (void *)lbl_803D18D4, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)1, 0, (void *)5, (void *)lbl_803D18E0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414498 = {
+    lbl_803D18C8,
+    { 0, 1, { { 0, 4, lbl_803D18D4 } } },
+    { 0, 1, { { 0, 5, lbl_803D18E0 } } }
 };
-void *lbl_8041456C[53] = {
-    (void *)lbl_803D18EC, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)1, 0, (void *)5, (void *)lbl_803D18E0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_8041456C = {
+    lbl_803D18EC,
+    { 0, 0 },
+    { 0, 1, { { 0, 5, lbl_803D18E0 } } }
 };
-void *lbl_80414640[53] = {
-    (void *)lbl_803D18F8, 0, (void *)1, 0,
-    (void *)0x0000000A, (void *)lbl_803D1904, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)1, 0, (void *)0x0000000B, (void *)lbl_803D1914,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414640 = {
+    lbl_803D18F8,
+    { 0, 1, { { 0, 0xa, lbl_803D1904 } } },
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } }
 };
-void *lbl_80414714[53] = {
-    (void *)lbl_803D191C, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414714 = {
+    lbl_803D191C,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 0 }
 };
-void *lbl_804147E8[53] = {
-    (void *)lbl_803D1928, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-     0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_804147E8 = {
+    lbl_803D1928,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 0 }
 };
-void *lbl_804148BC[53] = {
-    (void *)lbl_803D1934, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_804148BC = {
+    lbl_803D1934,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 0 }
 };
-void *lbl_80414990[53] = {
-    (void *)lbl_803D1940, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414990 = {
+    lbl_803D1940,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 0 }
 };
-void *lbl_80414A64[53] = {
-    (void *)lbl_803D1950, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414A64 = {
+    lbl_803D1950,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 0 }
 };
-void *lbl_80414B38[53] = {
-    (void *)lbl_803D1960, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)3, 0, (void *)0x0000000B, (void *)lbl_803D196C,
-    0, (void *)4, (void *)lbl_803D1974, 0,
-    (void *)4, (void *)lbl_803D197C, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414B38 = {
+    lbl_803D1960,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 3, { { 0, 0xB, lbl_803D196C }, { 0, 4, lbl_803D1974 }, { 0, 4, lbl_803D197C } } }
 };
-void *lbl_80414C0C[53] = {
-    (void *)lbl_803D1984, 0, (void *)2, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)0x0000000B,
-    (void *)lbl_803D196C, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414C0C = {
+    lbl_803D1984,
+    { 0, 2, { { 0, 0xB, lbl_803D1914 }, { 0, 0xB, lbl_803D196C } } },
+    { 0, 0 }
 };
-void *lbl_80414CE0[53] = {
-    (void *)lbl_803D1990, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
- 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414CE0 = {
+    lbl_803D1990,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 0 }
 };
-void *lbl_80414DB4[53] = {
-    (void *)lbl_803D199C, 0, (void *)2, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)5,
-    (void *)lbl_803D18E0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414DB4 = {
+    lbl_803D199C,
+    { 0, 2, { { 0, 0xB, lbl_803D1914 }, { 0, 5, lbl_803D18E0 } } },
+    { 0, 0 }
 };
-void *lbl_80414E88[53] = {
-    (void *)lbl_803D19AC, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)3, 0, (void *)6, (void *)lbl_803D19C0,
-    0, (void *)6, (void *)lbl_803D19CC, 0,
-    (void *)6, (void *)lbl_803D19D8, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414E88 = {
+    lbl_803D19AC,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 3, { { 0, 6, lbl_803D19C0 }, { 0, 6, lbl_803D19CC }, { 0, 6, lbl_803D19D8 } } }
 };
-void *lbl_80414F5C[53] = {
-    (void *)lbl_803D19E4, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)3, 0, (void *)6, (void *)lbl_803D19C0,
-    0, (void *)6, (void *)lbl_803D19CC, 0,
-    (void *)6, (void *)lbl_803D19D8, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80414F5C = {
+    lbl_803D19E4,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 3, { { 0, 6, lbl_803D19C0 }, { 0, 6, lbl_803D19CC }, { 0, 6, lbl_803D19D8 } } }
 };
-void *lbl_80415030[53] = {
-    (void *)lbl_803D19F8, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)3, 0, (void *)6, (void *)lbl_803D19C0,
-    0, (void *)6, (void *)lbl_803D19CC, 0,
-    (void *)6, (void *)lbl_803D19D8, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80415030 = {
+    lbl_803D19F8,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } },
+    { 0, 3, { { 0, 6, lbl_803D19C0 }, { 0, 6, lbl_803D19CC }, { 0, 6, lbl_803D19D8 } } }
 };
-void *lbl_80415104[53] = {
-    (void *)lbl_803D1A0C, 0, (void *)2, 0,
-    (void *)0x0000000B, (void *)lbl_803D1A20, 0, (void *)4,
-    (void *)lbl_803D1A28, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)3, 0, (void *)4, (void *)lbl_803D1A30,
-    0, (void *)4, (void *)lbl_803D1A38, 0,
-    (void *)4, (void *)lbl_803D1A40, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_80415104 = {
+    lbl_803D1A0C,
+    { 0, 2, { { 0, 0xB, lbl_803D1A20 }, { 0, 4, lbl_803D1A28 } } },
+    { 0, 3, { { 0, 4, lbl_803D1A30 }, { 0, 4, lbl_803D1A38 }, { 0, 4, lbl_803D1A40 } } }
 };
-void *lbl_804151D8[53] = {
-    (void *)lbl_803D1A48, 0, (void *)4, 0,
-    (void *)0x0000000B, (void *)lbl_803D1A20, 0, (void *)4,
-    (void *)lbl_803D197C, 0, (void *)4, (void *)lbl_803D1A58,
-    0, (void *)4, (void *)lbl_803D1A64, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    (void *)4, 0, (void *)4, (void *)lbl_803D1A30,
-    0, (void *)4, (void *)lbl_803D1A78, 0,
-    (void *)4, (void *)lbl_803D1A80, 0, (void *)4,
-    (void *)lbl_803D1A88, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0
+SFTRC_FN lbl_804151D8 = {
+    lbl_803D1A48,
+    { 0, 4, { { 0, 0xB, lbl_803D1A20 }, { 0, 4, lbl_803D197C }, { 0, 4, lbl_803D1A58 }, { 0, 4, lbl_803D1A64 } } },
+    { 0, 4, { { 0, 4, lbl_803D1A30 }, { 0, 4, lbl_803D1A78 }, { 0, 4, lbl_803D1A80 }, { 0, 4, lbl_803D1A88 } } }
 };
-void *lbl_804152AC[27] = {
-    (void *)lbl_803D1A94, 0, (void *)4, 0,
-    (void *)4, (void *)lbl_803D197C, 0, (void *)4,
-    (void *)lbl_803D1A58, 0, (void *)4, (void *)lbl_803D1A64,
-    0, (void *)4, (void *)lbl_803D1AAC, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0
+SFTRC_FN1 lbl_804152AC = {
+    lbl_803D1A94,
+    { 0, 4, { { 0, 4, lbl_803D197C }, { 0, 4, lbl_803D1A58 }, { 0, 4, lbl_803D1A64 }, { 0, 4, lbl_803D1AAC } } }
 };
-void *lbl_80415318[27] = {
-    (void *)lbl_803D1ABC, 0, (void *)5, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)4,
-    (void *)lbl_803D1AD0, 0, (void *)4, (void *)lbl_803D1AD8,
-    0, (void *)4, (void *)lbl_803D1AE0, 0,
-    (void *)4, (void *)lbl_803D1AEC, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0
+SFTRC_FN1 lbl_80415318 = {
+    lbl_803D1ABC,
+    { 0, 5, { { 0, 0xB, lbl_803D1914 }, { 0, 4, lbl_803D1AD0 }, { 0, 4, lbl_803D1AD8 }, { 0, 4, lbl_803D1AE0 }, { 0, 4, lbl_803D1AEC } } }
 };
-void *lbl_80415384[27] = {
-    (void *)lbl_803D1AF4, 0, (void *)2, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)0x0000000A,
-    (void *)lbl_803D1B00, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0
+SFTRC_FN1 lbl_80415384 = {
+    lbl_803D1AF4,
+    { 0, 2, { { 0, 0xB, lbl_803D1914 }, { 0, 0xa, lbl_803D1B00 } } }
 };
-void *lbl_804153F0[27] = {
-    (void *)lbl_803D1B08, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0
+SFTRC_FN1 lbl_804153F0 = {
+    lbl_803D1B08,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } }
 };
-void *lbl_8041545C[27] = {
-    (void *)lbl_803D1B18, 0, (void *)1, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0
+SFTRC_FN1 lbl_8041545C = {
+    lbl_803D1B18,
+    { 0, 1, { { 0, 0xB, lbl_803D1914 } } }
 };
-void *lbl_804154C8[27] = {
-    (void *)lbl_803D1B28, 0, (void *)5, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)4,
-    (void *)lbl_803D1B38, 0, (void *)4, (void *)lbl_803D1B44,
-    0, (void *)4, (void *)lbl_803D1B50, 0,
-    (void *)4, (void *)lbl_803D1B5C, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0
+SFTRC_FN1 lbl_804154C8 = {
+    lbl_803D1B28,
+    { 0, 5, { { 0, 0xB, lbl_803D1914 }, { 0, 4, lbl_803D1B38 }, { 0, 4, lbl_803D1B44 }, { 0, 4, lbl_803D1B50 }, { 0, 4, lbl_803D1B5C } } }
 };
-void *lbl_80415534[27] = {
-    (void *)lbl_803D1B70, 0, (void *)3, 0,
-    (void *)0x0000000B, (void *)lbl_803D1914, 0, (void *)4,
-    (void *)lbl_803D1B84, 0, (void *)4, (void *)lbl_803D1B8C,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0
+SFTRC_FN1 lbl_80415534 = {
+    lbl_803D1B70,
+    { 0, 3, { { 0, 0xB, lbl_803D1914 }, { 0, 4, lbl_803D1B84 }, { 0, 4, lbl_803D1B8C } } }
 };
 
 s32 lbl_80477258[5] = {0};

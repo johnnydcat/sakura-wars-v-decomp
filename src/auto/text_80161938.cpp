@@ -1038,7 +1038,7 @@ void fn_801635C0(Obj80403380 *self, s32 arg1, s32 arg2) {
     VMotion4 *m;
     u32 n;
     Obj80403380_f1FC *base;
-    void *u;
+    S801C0370 *u;
     struct { void *p; } m1s;
     void *m2;
     s32 old;
@@ -1099,11 +1099,11 @@ void fn_801635C0(Obj80403380 *self, s32 arg1, s32 arg2) {
             n = lbl_8056FFBC->f224;
             for (i = 0; i < n; i++) {
                 base = (Obj80403380_f1FC *)(lbl_8056FFBC->f64);
-                u = i >= base->f1C0 ? 0 : M2C_FIELD((u8 *)base + i * 4, void **, 0x34);
+                u = i >= base->f1C0 ? 0 : (S801C0370 *)base->f34[i];
                 if (u == 0) continue;
-                ok = fn_801CC084(((S801C0370 *)u)->f94) == 0;
-                if (ok && self->f1C8 == ((S801C0370 *)u)->f454) {
-                    m->set(((S801C0370 *)u)->f94 - 1, 1);
+                ok = fn_801CC084(u->f94) == 0;
+                if (ok && self->f1C8 == u->f454) {
+                    m->set(u->f94 - 1, 1);
                 }
             }
         }
@@ -1114,15 +1114,15 @@ void fn_801635C0(Obj80403380 *self, s32 arg1, s32 arg2) {
     n2 = lbl_8056FFBC->f224;
     for (arg2 = 0; (u32)arg2 < n2; arg2++) {
         base = (Obj80403380_f1FC *)(lbl_8056FFBC->f64);
-        u = (u32)arg2 >= base->f1C0 ? 0 : M2C_FIELD((u8 *)base + arg2 * 4, void **, 0x34);
+        u = (u32)arg2 >= base->f1C0 ? 0 : (S801C0370 *)base->f34[arg2];
         if (u == 0) continue;
         if (*(void **)(self->f1B0 + arg2 * 4) == 0) continue;
         m1s.p = M2C_FIELD(*(void **)(self->f1B0 + arg2 * 4), void **, 0x34);
-        id = ((S801C0370 *)u)->f94;
+        id = u->f94;
         if (m1s.p == 0) continue;
         if (*(void **)(self->f1B4 + arg2 * 4) != 0) m2 = M2C_FIELD(*(void **)(self->f1B4 + arg2 * 4), void **, 0x34); else m2 = 0;
-        if ((!(((S801C0370 *)u)->fAC & 1) || (((S801C0370 *)u)->f54 & 0x800)) &&
-            (self->f1C8 == ((S801C0370 *)u)->f454 || (k = fn_801CC724(id)) == 1 || k == 6)) {
+        if ((!(u->fAC & 1) || (u->f54 & 0x800)) &&
+            (self->f1C8 == u->f454 || (k = fn_801CC724(id)) == 1 || k == 6)) {
             M2C_FIELD(*(void **)(self->f1B0 + arg2 * 4), u32 *, 0x18) &= 0xF10F7FFF;
             fn_8001AE30(m1s.p);
             if (*(void **)(self->f1B4 + arg2 * 4) != 0) {
@@ -1150,16 +1150,16 @@ void fn_801635C0(Obj80403380 *self, s32 arg1, s32 arg2) {
             }
             k = fn_801CC724(id);
             if (k == 0 || k == 1 || k == 3 || k == 4 || k == 6) {
-                ((S801C0370 *)u)->fB4 |= 4;
+                u->fB4 |= 4;
                 if (fn_801CC6C0(id) != 0) {
                     fn_801C0370(u);
-                    ((S801C0370 *)u)->fB0 |= 0x04000000;
+                    u->fB0 |= 0x04000000;
                 }
             }
             if (id == 0x4E21 && self->f1C8 == 3) {
-                ((S801C0370 *)u)->fB4 |= 4;
+                u->fB4 |= 4;
             }
-            if ((((S801C0370 *)u)->fAC & 1) || (!(((S801C0370 *)u)->f54 & 0x2000) && id != 0x4E23)) {
+            if ((u->fAC & 1) || (!(u->f54 & 0x2000) && id != 0x4E23)) {
                 M2C_FIELD(*(void **)(self->f1B0 + arg2 * 4), u32 *, 0x18) |= 0x0EF08000;
                 if (*(void **)(self->f1B4 + arg2 * 4) != 0) {
                     M2C_FIELD(*(void **)(self->f1B4 + arg2 * 4), u32 *, 0x18) |= 0x0EF08000;
@@ -1170,7 +1170,7 @@ void fn_801635C0(Obj80403380 *self, s32 arg1, s32 arg2) {
             if (*(void **)(self->f1B4 + arg2 * 4) != 0) {
                 M2C_FIELD(*(void **)(self->f1B4 + arg2 * 4), u32 *, 0x18) |= 0x0EF08000;
             }
-            ((S801C0370 *)u)->fB4 &= ~4;
+            u->fB4 &= ~4;
         }
     }
     fn_801480E4(self->f1FC, self->f1C8);

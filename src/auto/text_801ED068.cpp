@@ -5,15 +5,13 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_801ED598_0 { u8 p0[0x38]; union { void *f38; void *volatile f38_1; }; } Vfn_801ED598_0;
 typedef struct Vfn_801ED068_0 { u8 p0[0x24]; void*f24; } Vfn_801ED068_0;
-typedef struct Vfn_801ED068_1 { u8 p0[0x38]; struct T_fn_801ED598_temp_b *f38; } Vfn_801ED068_1;
 /* T801EDD38_temp_r4: object behind fn_801ED068:group, fn_801ED068:settings, fn_801ED598:a2, fn_801ED598:temp_r4 (+2 more) (inferred from its accesses, s51) */
 #define T801EDD38_temp_r4_MEMBERS \
     u8 p0[0x18]; \
     u32 f18; \
     u8 p1C[0x1C]; \
-    struct T_fn_801ED598_temp_b *f38;
+    union { struct T_fn_801ED598_temp_b *f38; struct T_fn_801ED598_temp_b *volatile f38_v; /* volatile reads: fn_801ED598 */ };
 typedef struct T801EDD38_temp_r4 { T801EDD38_temp_r4_MEMBERS } T801EDD38_temp_r4;
 /* Obj80408950: vtable lbl_80408950 (auto/text_801ED068.c); ctor/dtor fn_801ED068, fn_801ED4F0; alloc size 0x50; base Obj803DFE00 */
 typedef struct Obj80408950 {
@@ -69,11 +67,6 @@ struct T_fn_801ED748_child_f38 { T_fn_801ED748_child_f38_MEMBERS };
     s32 f54;
 struct T_fn_801ED598_temp_b_f28 { T_fn_801ED598_temp_b_f28_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_801ED598_temp_b_2 T_fn_801ED598_temp_b_2;
-#define T_fn_801ED598_temp_b_2_MEMBERS \
-    u8 p0[0x28]; \
-    s32 f28;
-struct T_fn_801ED598_temp_b_2 { T_fn_801ED598_temp_b_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 struct SelOpt801EDDF0 {
     const char *name;
@@ -257,9 +250,9 @@ p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,10,"Mode(Push R3)",debugChoices
 p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,11,"Goal",debugChoicesFourth,36,1);
 p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,12,"CTron Voice",debugChoicesFifth,9,1);
 if(arg0->f34) {
-((Vfn_801ED068_1 *)(arg0->f34))->f38->f48=0;
-((Vfn_801ED068_1 *)(arg0->f34))->f38->f4C=0;
-((T_fn_801ED598_temp_b_2 *)(arg0->f34)->f38)->f28=0;
+(arg0->f34)->f38->f48=0;
+(arg0->f34)->f38->f4C=0;
+((arg0->f34)->f38)->f28=0;
 }
 fn_8001788C(arg0,"[AMV][Debug] Initialized.");
 return arg0;
@@ -287,9 +280,9 @@ void *fn_801ED4F0(Obj80408950 *arg0, s32 arg1) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801ED598(Obj80408950 *arg0) {
-    extern void *lbl_8043B948[];
+    extern T_fn_801ED598_temp_b_f28 *lbl_8043B948[];
 
-    void **objs;
+    T_fn_801ED598_temp_b_f28 **objs;
     T801EDD38_temp_r4 *temp_r4;
     T_fn_801ED598_temp_b *temp_b;
     T801EDD38_temp_r4 *a2;
@@ -303,28 +296,28 @@ void fn_801ED598(Obj80408950 *arg0) {
         fn_801E6198(arg0->f38) != 0) {
         ((arg0->f34)->f38)->f48 = 0;
         ((arg0->f34)->f38)->f4C = 0;
-        ((T_fn_801ED598_temp_b_2 *)(arg0->f34)->f38)->f28 = 0;
+        ((arg0->f34)->f38)->f28 = 0;
         return;
     }
-    if ((((T_fn_801ED598_temp_b_f28 *)lbl_8043B948[1])->f4C & 0x400000) &&
-        (((T_fn_801ED598_temp_b_f28 *)lbl_8043B948[1])->f54 & 0x400)) {
+    if ((lbl_8043B948[1]->f4C & 0x400000) &&
+        (lbl_8043B948[1]->f54 & 0x400)) {
         ((arg0->f34)->f38)->f48 =
-            !((T_fn_801ED598_temp_b *)((Vfn_801ED598_0 *)(arg0->f34))->f38_1)->f48; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            !(arg0->f34)->f38_v->f48; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         ((arg0->f34)->f38)->f4C =
-            ((T_fn_801ED598_temp_b *)((Vfn_801ED598_0 *)(arg0->f34))->f38_1)->f48;
+            (arg0->f34)->f38_v->f48;
     }
     temp_r4 = arg0->f34;
     mask = 0x0EF08000;
     if ((mask & temp_r4->f18) == 0x0EF08000) {
         return;
     }
-    if ((((volatile T801EDD38_temp_r4 *)temp_r4)->f38)->f48 == 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if ((temp_r4->f38_v)->f48 == 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return;
     }
     objs = lbl_8043B948;
     temp_b = temp_r4->f38;
     temp_b->f28 = objs[1];
-    if (((T_fn_801ED598_temp_b_f28 *)objs[1])->f4C & 0x400000) {
+    if (objs[1]->f4C & 0x400000) {
         v0 = (s32) (-20.0f * fn_8037F78C(objs[1], 0));
         v1 = (s32) (20.0f * fn_8037F78C(objs[1], 1));
         a2 = arg0->f34;
@@ -337,13 +330,13 @@ void fn_801ED598(Obj80408950 *arg0) {
 }
 
 void fn_801ED748(Obj80408950 *arg0) {
- extern void *lbl_8043B948[];
+ extern T_fn_801ED598_temp_b_f28 *lbl_8043B948[];
  u64 a,b,c,d,e,f,g,h,i;
  s32 value;
  void *obj;
  T_fn_801ED748_child *child;
  if(fn_801EDD38(arg0)!=0) {
-  if(((u32)((T_fn_801ED598_temp_b_f28 *)lbl_8043B948[1])->f54)&0x800000) {
+  if(((u32)lbl_8043B948[1]->f54)&0x800000) {
    child=(T_fn_801ED748_child *)fn_8006418C(arg0->f34,1);
    if(child->f38->f4==child) {
     a=fn_8006418C(arg0->f34,1)->get();

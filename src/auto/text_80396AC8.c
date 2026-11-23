@@ -67,11 +67,11 @@ void fn_80396BE0(S80396BE0 *arg0, f32 farg0, f32 farg1) {
     arg0->f18 = (f32) (arg0->f18 * farg1);
 }
 
-void fn_80396C2C(S80396C2C *arg0, const void *arg1) {
-    arg0->f0 = ((S80396C2C *)arg1)->f0;
-    arg0->f4 = ((S80396C2C *)arg1)->f4;
-    arg0->f10 = ((S80396C2C *)arg1)->f10;
-    arg0->f14 = ((S80396C2C *)arg1)->f14;
+void fn_80396C2C(S80396C2C *arg0, const S80396C2C *arg1) {
+    arg0->f0 = arg1->f0;
+    arg0->f4 = arg1->f4;
+    arg0->f10 = arg1->f10;
+    arg0->f14 = arg1->f14;
 }
 
 void fn_80396C50(S80396C2C *arg0) {
@@ -124,18 +124,18 @@ void fn_80396D54(void *arg0) {
 }
 
 void fn_80396D58(void *arg0) {
-    void fn_80396C2C(S80396C2C *, const void *);
+    void fn_80396C2C(S80396C2C *, const S80396C2C *);
     void fn_80396C50(S80396C2C *);
 
-    fn_80396C2C(arg0, (u8 *) arg0 + 0x60);
+    fn_80396C2C(arg0, (const S80396C2C *)((u8 *) arg0 + 0x60));
     fn_80396C50((S80396C2C *)((u8 *) arg0 + 0x30));
 }
 
 void fn_80396D90(void *arg0) {
-    void fn_80396C2C(S80396C2C *, const void *);
+    void fn_80396C2C(S80396C2C *, const S80396C2C *);
     void fn_80396C50(S80396C2C *);
 
-    fn_80396C2C(arg0, (u8 *) arg0 + 0x30);
+    fn_80396C2C(arg0, (const S80396C2C *)((u8 *) arg0 + 0x30));
     fn_80396C50((S80396C2C *)((u8 *) arg0 + 0x60));
 }
 

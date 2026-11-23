@@ -69,7 +69,7 @@ struct T_fn_800F6FAC_eff { T_fn_800F6FAC_eff_MEMBERS };
 #define T_fn_800F780C_table_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_800F780C_table_f18 *f18; \
-    void *f1C;
+    struct Obj803EC3F8_entry *f1C;
 struct T_fn_800F780C_table { T_fn_800F780C_table_MEMBERS };
 #define T_fn_800F780C_table_f18_MEMBERS \
     u8 p0[0x8]; \
@@ -577,7 +577,7 @@ actor0=arg0->f4C;
 if(!actor0->f21C)entry=0;
 else {index=fn_801B2D10(actor0,0x44);table=(T_fn_800F780C_table *)actor0->f21C;
 if(index>=table->f18->f8)entry=0;
-else entry=(Obj803EC3F8_entry *)((u8*)table->f1C+index*12);}
+else entry=&table->f1C[index];}
 if((u8)type>=entry->f8)item=0;
 else item=(T_fn_800F780C_item *)((u8*)entry->f0+(u8)type*40);
 owner=(S801B27DC *)arg0->f4C->f46C;
@@ -587,7 +587,7 @@ effect=(N_fn_800F780C_effect *)arg0->f4C;
 if(!effect->f21C)value=0;
 else {index=fn_801B2D10(effect,0x43);table=(T_fn_800F780C_table *)(effect->f21C);
 if(index>=table->f18->f8)entry=0;
-else entry=(Obj803EC3F8_entry *)((u8*)table->f1C+index*12);
+else entry=&table->f1C[index];
 if(entry){if(entry->f9<=2)value=0;else value=entry->f4+24;}else value=0;}
 effect=(N_fn_800F780C_effect *)fn_801B3700(arg0->f4C,value,0x7531,1);
 actor2=arg0->f4C;parent=(Obj80405D28 *)actor2->f46C;
@@ -599,7 +599,7 @@ actor3=arg0->f4C;
 if(!actor3->f21C)value=0;
 else {index=fn_801B2D10(actor3,0x44);table=(T_fn_800F780C_table *)(actor3->f21C);
 if(index>=table->f18->f8)entry=0;
-else entry=(Obj803EC3F8_entry *)((u8*)table->f1C+index*12);
+else entry=&table->f1C[index];
 if(entry){if((u8)type>=entry->f9)value=0;else value=entry->f4+(u8)type*12;}else value=0;}
 effect=(N_fn_800F780C_effect *)fn_801B3700(arg0->f4C,value,0x7d00,0);
 fn_801B3040(effect,owner->f90,-1);

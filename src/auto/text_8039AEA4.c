@@ -156,15 +156,19 @@ void fn_8039B1F8(void) {
 
 }
 
+/* the blocks' members this file reads (other units see them through their labels) */
+typedef struct SakensB0_8039AEA4 { u8 p0[0x5C]; s32 f5C; u8 p60[0x50]; s32 fB0; u8 pB4[0x34C]; } SakensB0_8039AEA4; /* lbl_8056E020 */
+typedef struct SakensB2_8039AEA4 { u8 p0[0xC]; u32 fC; u8 p10[0x50]; } SakensB2_8039AEA4;
+typedef struct SakensB4_8039AEA4 { u8 p0[0x38]; u32 f38; u8 p3C[0x24]; } SakensB4_8039AEA4;
 /* fn_8039B1FC's buffers; their game labels (lbl_8056E020...) are linker aliases (ldscript.tpl): functions below
    that use the labels address them as separate externs */
 u8 sakens_8039B1FC_b6[0x378];
 u8 sakens_8039B1FC_b5[0xC0];
-u8 sakens_8039B1FC_b4[0x60];
+SakensB4_8039AEA4 sakens_8039B1FC_b4;
 u8 sakens_8039B1FC_b3[0x58];
-u8 sakens_8039B1FC_b2[0x60];
+SakensB2_8039AEA4 sakens_8039B1FC_b2;
 u8 sakens_8039B1FC_b1[0x80];
-u8 sakens_8039B1FC_b0[0x400];
+SakensB0_8039AEA4 sakens_8039B1FC_b0;
 
 M2C_UNK fn_8039B1FC(void) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
@@ -174,11 +178,11 @@ M2C_UNK fn_8039B1FC(void) {
     void fn_8039BF98(void);
     void fn_8039B950(void);
 
-    fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b0, 0x400);
+    fn_8039EBF0((M2C_UNK) &sakens_8039B1FC_b0, 0x400);
     fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b1, 0x80);
-    fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b2, 0x60);
+    fn_8039EBF0((M2C_UNK) &sakens_8039B1FC_b2, 0x60);
     fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b3, 0x54);
-    fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b4, 0x60);
+    fn_8039EBF0((M2C_UNK) &sakens_8039B1FC_b4, 0x60);
     fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b5, 0xC0);
     fn_8039EBF0((M2C_UNK) sakens_8039B1FC_b6, 0x378);
     fn_8039CDAC();
@@ -230,8 +234,8 @@ Ret8039BBA8 fn_8039BBA8(void *);
 
 M2C_UNK fn_8039B318(void) {
 
-    s32 *state = (s32 *)sakens_8039B1FC_b0;
-    if (state[0x2C] != 0) {
+    SakensB0_8039AEA4 *state = &sakens_8039B1FC_b0;
+    if (state->fB0 != 0) {
         fn_8039BBA8(state);
     }
     if (fn_8039B2F8(0x10) == 0) {
@@ -240,7 +244,7 @@ M2C_UNK fn_8039B318(void) {
     }
     if (fn_8039B2F8(1) == 0) {
         fn_8039B2E4(1);
-        fn_8039B314(sakens_8039B1FC_b2, 6, 0x20);
+        fn_8039B314(&sakens_8039B1FC_b2, 6, 0x20);
     }
     if (fn_8039B2F8(2) == 0) {
         fn_8039B2E4(2);
@@ -248,7 +252,7 @@ M2C_UNK fn_8039B318(void) {
     }
     if (fn_8039B2F8(4) == 0) {
         fn_8039B2E4(4);
-        fn_8039B314(sakens_8039B1FC_b4, 6, 0x2D);
+        fn_8039B314(&sakens_8039B1FC_b4, 6, 0x2D);
     }
     if (fn_8039B2F8(8) == 0) {
         fn_8039B2E4(8);
@@ -256,18 +260,6 @@ M2C_UNK fn_8039B318(void) {
     }
 }
 
-typedef struct T8039B420_sakens_8039B1FC_b0 {
-    u8 p0[0x5C];
-    s32 f5C;
-} T8039B420_sakens_8039B1FC_b0;
-typedef struct T8039B420_sakens_8039B1FC_b2 {
-    u8 p0[0xC];
-    u32 fC;
-} T8039B420_sakens_8039B1FC_b2;
-typedef struct T8039B420_sakens_8039B1FC_b4 {
-    u8 p0[0x38];
-    u32 f38;
-} T8039B420_sakens_8039B1FC_b4;
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     u32 mode;
     s32 v;
@@ -275,9 +267,9 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg0 = 0;
     *arg1 = 1;
     *arg2 = 2;
-    if (((T8039B420_sakens_8039B1FC_b0 *)sakens_8039B1FC_b0)->f5C != 0) {
-        if (((T8039B420_sakens_8039B1FC_b2 *)sakens_8039B1FC_b2)->fC & 1) {
-            mode = ((T8039B420_sakens_8039B1FC_b4 *)sakens_8039B1FC_b4)->f38;
+    if (sakens_8039B1FC_b0.f5C != 0) {
+        if (sakens_8039B1FC_b2.fC & 1) {
+            mode = sakens_8039B1FC_b4.f38;
             if (mode == 2) {
                 *arg1 = 2;
                 *arg0 = 2;
@@ -299,8 +291,8 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
         *arg1 = v;
         return;
     }
-    if (((T8039B420_sakens_8039B1FC_b2 *)sakens_8039B1FC_b2)->fC & 1) {
-        mode = ((T8039B420_sakens_8039B1FC_b4 *)sakens_8039B1FC_b4)->f38;
+    if (sakens_8039B1FC_b2.fC & 1) {
+        mode = sakens_8039B1FC_b4.f38;
         if (mode == 2) {
             *arg1 = 2;
             *arg0 = 2;
@@ -323,9 +315,9 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = lbl_8056EB40[1];
     v = lbl_8056EB40[2];
     *arg2 = v;
-    if (((T8039B420_sakens_8039B1FC_b0 *)sakens_8039B1FC_b0)->f5C != 0) {
-        if (((T8039B420_sakens_8039B1FC_b2 *)sakens_8039B1FC_b2)->fC & 1) {
-            mode = ((T8039B420_sakens_8039B1FC_b4 *)sakens_8039B1FC_b4)->f38;
+    if (sakens_8039B1FC_b0.f5C != 0) {
+        if (sakens_8039B1FC_b2.fC & 1) {
+            mode = sakens_8039B1FC_b4.f38;
             if (mode == 2) {
                 *arg1 = v;
                 *arg0 = v;
@@ -343,8 +335,8 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
             *arg2 = v;
             *arg1 = v;
         }
-    } else if (((T8039B420_sakens_8039B1FC_b2 *)sakens_8039B1FC_b2)->fC & 1) {
-        mode = ((T8039B420_sakens_8039B1FC_b4 *)sakens_8039B1FC_b4)->f38;
+    } else if (sakens_8039B1FC_b2.fC & 1) {
+        mode = sakens_8039B1FC_b4.f38;
         if (mode == 2) {
             *arg1 = v;
             *arg0 = v;

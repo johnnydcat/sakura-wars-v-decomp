@@ -216,25 +216,23 @@ void GXSetZCompLoc(u32 arg0) {
 static u32 lbl_804227A8[8] = {0, 1, 2, 3, 4, 4, 4, 5};
 
 void GXSetPixelFmt(s32 arg0, s32 arg1) {
-u32 old, reg, format;
-u32 *gx=(u32 *)__GXData; /* the original indexes the state block as words here (a GXData * allocates differently) */
-old=gx[139]; /* peCtrl */
-format=lbl_804227A8[arg0];
-reg=__rlwimi(old,format,0,29,31);
-reg=__rlwimi(reg,arg1,3,26,28);
-gx[139]=reg;
-if(old!=reg){
+u32 old;
+GXData *gx=__GXData;
+old=gx->peCtrl;
+gx->peCtrl=__rlwimi(gx->peCtrl,lbl_804227A8[arg0],0,29,31);
+gx->peCtrl=__rlwimi(gx->peCtrl,arg1,3,26,28);
+if(old!=gx->peCtrl){
 *(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=((GXData *)gx)->peCtrl;
-((GXData *)gx)->genMode=__rlwimi(((GXData *)gx)->genMode,arg0==2,9,22,22);
-((GXData *)gx)->dirtyState|=4;
+*(volatile u32*)0xCC008000=gx->peCtrl;
+gx->genMode=__rlwimi(gx->genMode,arg0==2,9,22,22);
+gx->dirtyState|=4;
 }
 if(lbl_804227A8[arg0]==4){
-((GXData *)gx)->cmode1=__rlwimi(__rlwimi(((GXData *)gx)->cmode1,arg0-4,9,21,22),0x42,24,0,7);
+gx->cmode1=__rlwimi(__rlwimi(gx->cmode1,arg0-4,9,21,22),0x42,24,0,7);
 *(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=((GXData *)gx)->cmode1;
+*(volatile u32*)0xCC008000=gx->cmode1;
 }
-((GXData *)gx)->bpSentNot=0;
+gx->bpSentNot=0;
 }
 
 M2C_UNK GXSetDither(M2C_UNK arg0) {

@@ -38,7 +38,20 @@ struct T80074BE0_p_f8 { T80074BE0_p_f8_MEMBERS };
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803E8380[];
+/* lbl_803E8380: this class's message table: two named handlers (the member function pointers are filled in by
+   fn_800750F8 at startup; their 12 bytes are spelled S3 so the static data stays zero) */
+typedef struct { s32 unk0; s32 unk4; void *unk8; } S3;
+typedef struct MsgTbl_800747B8 {
+    s32 count;
+    const u8 *name0;
+    S3 fn0;
+    s32 x14;
+    const u8 *name1;
+    S3 fn1;
+} MsgTbl_800747B8;
+extern MsgTbl_800747B8 lbl_803E8380;
+/* lbl_8043B210: the frame timer (f0 frames, f44 seconds per frame) */
+typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; } T_lbl_8043B210;
 extern void *lbl_803E83A8[];
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
@@ -84,7 +97,7 @@ void *fn_800747B8(Obj803E83A8 *arg0, M2C_UNK arg1) {
     arg0->f98 = fn_8000FD20();
     arg0->f9C = 0;
     arg0->f0 = 0x524C424D;
-    fn_8009518C(arg0, lbl_803E8380);
+    fn_8009518C(arg0, &lbl_803E8380);
     return arg0;
 }
 
@@ -150,7 +163,7 @@ void fn_8007490C(Obj803E83A8 *arg0, f32 arg1, f32 arg2) {
 }
 
 void fn_80074988(Obj803E83A8 *arg0) {
-    extern M2C_UNK lbl_8043B210[24];
+    extern T_lbl_8043B210 lbl_8043B210;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
@@ -158,7 +171,7 @@ void fn_80074988(Obj803E83A8 *arg0) {
     f32 temp_f4;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
+        temp_f2 = (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->fB0 = arg0->fB0 + temp_f2;
         if (arg0->fB0 > arg0->fAC) {
             arg0->fB0 = arg0->fAC;
@@ -324,18 +337,13 @@ zero=0;fn_8009429C(arg0,&zero);
 }
 
 /* ---- auto/text_800750F8.c (merged: same original file) ---- */
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    void *unk8;
-} S3;
 extern S3 lbl_803E83E8;
 
 void fn_800750F8(void) {
     extern const Pmf lbl_803C9750;
 
-    *(Pmf *)&(M2C_FIELD(lbl_803E8380, S3 *, 8)) = *(Pmf *)&lbl_803E83E8;
-    *(Pmf *)&(M2C_FIELD(lbl_803E8380, S3 *, 0x1C)) = lbl_803C9750;
+    *(Pmf *)&lbl_803E8380.fn0 = *(Pmf *)&lbl_803E83E8;
+    *(Pmf *)&lbl_803E8380.fn1 = lbl_803C9750;
 }
 
 #pragma force_active on
@@ -355,10 +363,9 @@ extern void fn_803ABC88();
 extern void fn_800074F8();
 extern u8 lbl_8056EFF0[];
 extern u8 lbl_8056EFF8[];
-void *lbl_803E8380[10] = {
-    (void *)3, &lbl_8056EFF0, 0, 0,
-    0, 0, &lbl_8056EFF8, 0,
-    0, 0
+MsgTbl_800747B8 lbl_803E8380 = {
+    3, lbl_8056EFF0, { 0, 0, 0 },
+    0, lbl_8056EFF8, { 0, 0, 0 }
 };
 void *lbl_803E83A8[16] = {
     0, 0, &fn_80074848, &fn_80093E54,

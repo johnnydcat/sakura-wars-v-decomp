@@ -1,180 +1,63 @@
 /* Functions from 0x80247580 to 0x80248F88, a part of text_80247514.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
-/* structs of this unit (struct conversion, hgen) */
-/* T_S_criProcess8026E334_80247580_20AC: what S_criProcess8026E334_80247580.f20AC points to (struct conversion, step 5) */
-/* S_criProcess8026E334_80247580: first parameter of criProcess8026E334 */
-/* S8024815C: first parameter of axrna_update_play, AXRNA_Destroy, AXRNA_SetPlaySw, AXRNA_GetNumData */
-#define S8024815C_MEMBERS \
-    u8 p0[0x2]; \
-    s8 f2; \
-    u8 f3; \
-    s32 f4; \
-    u8 p8[0x10]; \
-    s32 f18; \
-    u8 p1C[0xC]; \
-    void ***f28; \
-    u8 p2C[0x4]; \
-    void *f30; \
-    u8 p34[0x2C]; \
-    s32 f60; \
-    s32 f64; \
-    u8 p68[0x8]; \
-    u32 f70; \
-    s32 f74; \
-    u8 p78[0x2C]; \
-    s32 fA4; \
-    s32 fA8; \
-    u8 pAC[0x8]; \
-    s32 fB4; \
-    u8 pB8[0x4]; \
-    s32 fBC; \
-    s32 fC0; \
-    s32 fC4;
-typedef struct S8024815C { S8024815C_MEMBERS } S8024815C;
-/* S80248AF8: first parameter of AXRNA_SetNumChan */
-#define S80248AF8_MEMBERS \
-    u8 p0[0x3]; \
-    s8 f3;
-typedef struct S80248AF8 { S80248AF8_MEMBERS } S80248AF8;
-/* S80248B08: first parameter of AXRNA_SetSfreq */
-#define S80248B08_MEMBERS \
-    u8 p0[0x2]; \
-    s8 f2; \
-    u8 p3[0x19]; \
-    s32 f1C; \
-    u8 p20[0x80]; \
-    s32 fA0;
-typedef struct S80248B08 { S80248B08_MEMBERS } S80248B08;
-/* S80248BF4: first parameter of AXRNA_SetOutVol */
-#define S80248BF4_MEMBERS \
-    u8 p0[0x2]; \
-    s8 f2; \
-    u8 p3[0x5]; \
-    s32 f8; \
-    u8 pC[0x70]; \
-    s32 f7C;
-typedef struct S80248BF4 { S80248BF4_MEMBERS } S80248BF4;
-/* S80248CA4: first parameter of AXRNA_SetOutPan; merged: S80248D7C */
-#define S80248CA4_MEMBERS \
-    u8 p0[0x2]; \
-    s8 f2; \
-    u8 p3[0x5]; \
-    s32 f8; \
-    u8 pC[0x74]; \
-    s32 f80;
-typedef struct S80248CA4 { S80248CA4_MEMBERS } S80248CA4;
-/* S80248D5C: first parameter of AXRNA_SetBitPerSmpl */
-#define S80248D5C_MEMBERS \
-    u8 p0[0x78]; \
-    s32 f78;
-typedef struct S80248D5C { S80248D5C_MEMBERS } S80248D5C;
-/* S80248E40: first parameter of fn_80248E40 */
-#define S80248E40_MEMBERS \
-    u8 p0[0x2]; \
-    s8 f2; \
-    u8 p3[0x95]; \
-    s32 f98; \
-    u8 p9C[0x34]; \
-    s32 fD0; \
-    s32 fD4; \
-    s32 fD8; \
-    s32 fDC; \
-    u8 fE0;
-typedef struct S80248E40 { S80248E40_MEMBERS } S80248E40;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8041240C T_lbl_8041240C;
-typedef struct T_fn_80247B38_p T_fn_80247B38_p;
-typedef struct T_fn_80247BFC_a T_fn_80247BFC_a;
-typedef struct T_fn_80247EFC_p T_fn_80247EFC_p;
-typedef struct T_fn_80248D7C_q T_fn_80248D7C_q;
-typedef struct T_fn_80248E40_p T_fn_80248E40_p;
-#define T_lbl_8041240C_MEMBERS \
-    s32 f0; \
-    u8 p4[0x38]; \
-    s32 f3C; \
-    u8 p40[0x38]; \
-    s32 f78;
-struct T_lbl_8041240C { T_lbl_8041240C_MEMBERS };
-#define T_fn_80247B38_p_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    u8 pC[0x24]; \
-    void *f30;
-struct T_fn_80247B38_p { T_fn_80247B38_p_MEMBERS };
-#define T_fn_80247BFC_a_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x28]; \
-    void *f30; \
-    u8 p34[0x24]; \
-    s32 f58; \
-    u8 p5C[0x4]; \
-    s32 f60; \
-    s32 f64; \
-    volatile s32 f68; \
-    u8 p6C[0x4]; \
-    s32 f70; \
-    s32 f74; \
-    u8 p78[0x2C]; \
-    s32 fA4; \
-    u8 pA8[0xC]; \
-    s32 fB4; \
-    u8 pB8[0xC]; \
-    s32 fC4; \
-    void *fC8;
-struct T_fn_80247BFC_a { T_fn_80247BFC_a_MEMBERS };
-#define T_fn_80247EFC_p_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    u8 pC[0x4]; \
-    u32 f10;
-struct T_fn_80247EFC_p { T_fn_80247EFC_p_MEMBERS };
-#define T_fn_80248D7C_q_MEMBERS \
-    u8 p0[0xD0]; \
-    s32 fD0;
-struct T_fn_80248D7C_q { T_fn_80248D7C_q_MEMBERS };
-#define T_fn_80248E40_p_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8; \
-    s32 fC; \
-    u8 p10[0x8]; \
-    s32 f18; \
-    u8 p1C[0xC]; \
-    s32 f28; \
-    u8 p2C[0x4C]; \
-    s32 f78; \
-    s32 f7C; \
-    s32 f80; \
-    s32 f84; \
-    s32 f88; \
-    s32 f8C; \
-    s32 f90; \
-    s32 f94; \
-    s32 f98; \
-    s16 f9C; \
-    s16 f9E; \
-    s32 fA0; \
-    u8 pA4[0x10]; \
-    s32 fB4;
-struct T_fn_80248E40_p { T_fn_80248E40_p_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8024815C_obj_2 T_fn_8024815C_obj_2;
-typedef struct T_fn_80247BFC_a_2 T_fn_80247BFC_a_2;
-#define T_fn_8024815C_obj_2_MEMBERS \
-    u8 unused;
-struct T_fn_8024815C_obj_2 { T_fn_8024815C_obj_2_MEMBERS };
-#define T_fn_80247BFC_a_2_MEMBERS \
-    u8 p0[0x58]; \
-    volatile s32 f58;
-struct T_fn_80247BFC_a_2 { T_fn_80247BFC_a_2_MEMBERS };
+#include "revolution/ax.h"
+/* AXRNA: one AX playback handle, an element of lbl_80461350[16] (0xE4 bytes); per-channel fields are [2] arrays
+   indexed by the channel. Some loops walk a channel cursor `AXRNA *p` one s32 at a time (p->x[0] is then the
+   channel's x[i]), which is how the original steps its per-channel arrays */
+typedef union AXRNA_Busy { s32 n; volatile s32 v; } AXRNA_Busy;
+typedef struct AXRNA {
+    s8 used;            /* 0x00 */
+    u8 flags;           /* 0x01: bit0 trans sw, bit1 play sw */
+    s8 maxnch;          /* 0x02 */
+    s8 nch;             /* 0x03 */
+    s32 playpos;        /* 0x04 */
+    s32 voice[2];       /* 0x08 */
+    s32 abuf[2];        /* 0x10 */
+    s32 bufsmpl;        /* 0x18 */
+    s32 sfreq;          /* 0x1C */
+    u8 p20[0x8];
+    SJ sjin[2];         /* 0x28: input joints */
+    SJ sjout[2];        /* 0x30: ring buffer joints (A-RAM side) */
+    SJCK src[2];        /* 0x38 */
+    SJCK dst[2];        /* 0x48 */
+    AXRNA_Busy busy[2]; /* 0x58 */
+    s32 f60;            /* 0x60 */
+    s32 f64;            /* 0x64 */
+    AXRNA_Busy fbusy[2];/* 0x68 */
+    u32 f70;            /* 0x70 */
+    s32 f74;            /* 0x74 */
+    s32 bitpersmpl;     /* 0x78 */
+    s32 outvol;         /* 0x7C */
+    s32 pan[2];         /* 0x80 */
+    s32 f88;            /* 0x88 */
+    s32 f8C;            /* 0x8C */
+    s32 f90;            /* 0x90 */
+    s32 f94;            /* 0x94 */
+    s32 fader;          /* 0x98 */
+    s16 f9C;            /* 0x9C */
+    s16 f9E;            /* 0x9E */
+    s32 srctype;        /* 0xA0 */
+    s32 fA4;            /* 0xA4 */
+    s32 fA8;            /* 0xA8 */
+    u8 pAC[0x8];
+    s32 tsmode;         /* 0xB4 */
+    u8 pB8[0x4];
+    s32 tsunit;         /* 0xBC */
+    s32 tsrate;         /* 0xC0 */
+    s32 tscount;        /* 0xC4 */
+    SJ sjts[2];         /* 0xC8: time stretch joints */
+    s32 rmtvol[4];      /* 0xD0 */
+    u8 rmtsw;           /* 0xE0 */
+    u8 pE1[0x3];
+} AXRNA;
 /* .bss of this file (0x80461348-0x80462198), in ROM order */
 
 s32 lbl_80461348 = 0;
 s32 lbl_8046134C[1] = {0};
-u8 lbl_80461350[0xE40] = {0};
+AXRNA lbl_80461350[16] = {0};
 s32 lbl_80462190[1] = {0};
-void *lbl_80462194[1] = {0};
+s16 *lbl_80462194[1] = {0};
 
 typedef void Ret80247EFC;
 
@@ -209,16 +92,12 @@ SJ_Destroy(obj);
 }
 }
 
-typedef struct {
-    s32 start;
-    s32 size;
-} BufRange;
 
   ;
 
 s32 fn_8022D1BC(void);
 
-void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
 M2C_UNK fn_80244D08(void);
 
@@ -242,210 +121,185 @@ void AXRNA_Init(void) {
 
     (void)lbl_803CE2DC;
     if (lbl_80461348 == 0) {
-        memset(lbl_80461350, 0, 0xE40);
+        memset(lbl_80461350, 0, sizeof(lbl_80461350));
     }
     lbl_80461348 = lbl_80461348 + 1;
 }
 
 void AXRNA_Finish(void) {
-    M2C_UNK AXRNA_Destroy(s32);
+    M2C_UNK AXRNA_Destroy(AXRNA *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    u8 *p;
+    AXRNA *p;
     s32 i;
 
     if (--lbl_80461348 == 0) {
         p = lbl_80461350;
         for (i = 0; i < 0x10; i++) {
-            if ((s32) *p == 1) {
-                AXRNA_Destroy((s32)p);
+            if ((s32) p->used == 1) {
+                AXRNA_Destroy(p);
             }
-            p += 0xE4;
+            p++;
         }
-        memset(lbl_80461350, 0, 0xE40);
+        memset(lbl_80461350, 0, sizeof(lbl_80461350));
     }
 }
 
 void axrna_voice_drop(u32 arg0) {
-    typedef struct Entry {
-        u8 pad0[8];
-        u32 handle[2];
-        u8 pad10[0xD4];
-    } Entry;
     M2C_UNK MIXReleaseChannel(u32);
-    Entry *tbl;
+    AXRNA *tbl;
     s32 i;
     s32 j;
 
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
-            if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
-                tbl = (Entry *)lbl_80461350;
-                MIXReleaseChannel(tbl[i].handle[j]);
-                tbl[i].handle[j] = 0;
+            if (arg0 == lbl_80461350[i].voice[j]) {
+                tbl = lbl_80461350;
+                MIXReleaseChannel(tbl[i].voice[j]);
+                tbl[i].voice[j] = 0;
                 return;
             }
         }
     }
 }
 
-typedef struct T_fn_802476F4_xe4 {
-    s8 f0;
-} T_fn_802476F4_xe4;
-
-typedef struct T_fn_802476F4_i {
-    u8 pad0[0x8];
-    s32 f8;
-    u8 padC[0x4];
-    s32 f10;
-    u8 pad14[0x1C];
-    s32 f30;
-} T_fn_802476F4_i;
 s32 AXRNA_Create(s32 *arg0, s32 arg1, s32 arg2) {
 s32 SJRBF_Create(s32,s32,s32);
-M2C_UNK AXRNA_Destroy(s32);
-void AXRNA_SetSfreq(void *,s32);
-void fn_80248D7C(void *,u32,s32);
-void fn_80248E40(void *,s32);
+M2C_UNK AXRNA_Destroy(AXRNA *);
+void AXRNA_SetSfreq(AXRNA *,s32);
+void fn_80248D7C(AXRNA *,u32,s32);
+void fn_80248E40(AXRNA *,s32);
 M2C_UNK MIXSetPan(s32,s32);
 void MIXInitChannel(s32,s32,s32,s32,s32,s32,s32,s32,s32);
 s32 AXAcquireVoice(s32,void (*)(u32),s32);
 extern const u8 lbl_803CE2E0[];
-extern u8 lbl_8041240C[];
+extern s32 lbl_8041240C[];
 extern s32 lbl_80412408[];
 u32 i;
 s32 k,result;
 s32 *src;
 u32 j;
-T_fn_80248E40_p *q;
 s32 buffer;
-u8 *p;
+AXRNA *p;
 if(arg1<=0){RNAERR_CallErrFunc((s32)lbl_803CE2E0);return 0;}
 if(!arg0){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x28));return 0;}
 src=arg0;
 for(i=0;i<(u32)arg1;i++,src++){
 if(!*src){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x4e));return 0;}
 }
-for(i=0;i<16;i++)if(((T_fn_802476F4_xe4 *)(lbl_80461350+i*0xe4))->f0==0)break;
+for(i=0;i<16;i++)if(lbl_80461350[i].used==0)break;
 if(i==16){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x76));return 0;}
-p=lbl_80461350+i*0xe4;
-p[3]=arg1;p[2]=arg1;
-q = (T_fn_80248E40_p *)p;
-for(j=0;j<(u32)(s8)p[2];arg0++,q = (T_fn_80248E40_p *)((u8 *)q + 4),j++)q->f28=*arg0;
-((T_fn_80248E40_p *)p)->f7C=0;
-((T_fn_80248E40_p *)p)->f88=0x7f;
-((T_fn_80248E40_p *)p)->f8C=-0x3c0;
-((T_fn_80248E40_p *)p)->f90=-0x3c0;
-((T_fn_80248E40_p *)p)->f94=-0x3c0;
-((T_fn_80248E40_p *)p)->f98=0;
-for(i=0;i<(u32)(s8)p[2];i++){
-((T_fn_802476F4_i *)(p+i*4))->f10=arg2+i*0x2000;
-((T_fn_80248E40_p *)p)->f18=0x1000;
-result=SJRBF_Create(((T_fn_802476F4_i *)(p+i*4))->f10,0x2000,0);
-((T_fn_802476F4_i *)(p+i*4))->f30=result;
-if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x97));AXRNA_Destroy((s32)p);return 0;}
+p=&lbl_80461350[i];
+p->nch=arg1;p->maxnch=arg1;
+for(j=0;j<(u32)p->maxnch;arg0++,j++)p->sjin[j]=(SJ)*arg0;
+p->outvol=0;
+p->f88=0x7f;
+p->f8C=-0x3c0;
+p->f90=-0x3c0;
+p->f94=-0x3c0;
+p->fader=0;
+for(i=0;i<(u32)p->maxnch;i++){
+p->abuf[i]=arg2+i*0x2000;
+p->bufsmpl=0x1000;
+result=SJRBF_Create(p->abuf[i],0x2000,0);
+p->sjout[i]=(SJ)result;
+if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x97));AXRNA_Destroy(p);return 0;}
 result=AXAcquireVoice(0x1f,axrna_voice_drop,0);
-((T_fn_802476F4_i *)(p+i*4))->f8=result;
-if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0xb2));AXRNA_Destroy((s32)p);return 0;}
+p->voice[i]=result;
+if(!result){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0xb2));AXRNA_Destroy(p);return 0;}
 GCRNA_LockCs();
-if(((T_fn_802476F4_i *)(p+i*4))->f8)MIXInitChannel(((T_fn_802476F4_i *)(p+i*4))->f8,3,((T_fn_80248E40_p *)p)->f7C,((T_fn_80248E40_p *)p)->f8C,((T_fn_80248E40_p *)p)->f90,((T_fn_80248E40_p *)p)->f94,0x40,((T_fn_80248E40_p *)p)->f88,((T_fn_80248E40_p *)p)->f98);
+if(p->voice[i])MIXInitChannel(p->voice[i],3,p->outvol,p->f8C,p->f90,p->f94,0x40,p->f88,p->fader);
 GCRNA_UnlockCs();
 }
-result=lbl_8046134C[0];if(p)((T_fn_80248E40_p *)p)->f9C=result;
-result=lbl_80412408[0];if(p){((T_fn_80248E40_p *)p)->fA0=result;((T_fn_80248E40_p *)p)->f9E=1;}
-((T_fn_80248E40_p *)p)->f9E=0;
+result=lbl_8046134C[0];if(p)p->f9C=result;
+result=lbl_80412408[0];if(p){p->srctype=result;p->f9E=1;}
+p->f9E=0;
 AXRNA_SetSfreq(p,0xbb80);
-if(p)((T_fn_80248E40_p *)p)->f78=16;
-if((s8)p[2]==2){
-if(p && (s8)p[2]>0 && ((T_fn_80248E40_p *)p)->f80!=-15){
-((T_fn_80248E40_p *)p)->f80=-15;GCRNA_LockCs();
-if(((T_fn_80248E40_p *)p)->f8)MIXSetPan(((T_fn_80248E40_p *)p)->f8,((T_lbl_8041240C *)lbl_8041240C)->f0);
+if(p)p->bitpersmpl=16;
+if(p->maxnch==2){
+if(p && p->maxnch>0 && p->pan[0]!=-15){
+p->pan[0]=-15;GCRNA_LockCs();
+if(p->voice[0])MIXSetPan(p->voice[0],lbl_8041240C[0]);
 GCRNA_UnlockCs();
 }
-if(p && (s8)p[2]>1 && ((T_fn_80248E40_p *)p)->f84!=15){
-((T_fn_80248E40_p *)p)->f84=15;GCRNA_LockCs();
-if(((T_fn_80248E40_p *)p)->fC)MIXSetPan(((T_fn_80248E40_p *)p)->fC,((T_lbl_8041240C *)lbl_8041240C)->f78);
+if(p && p->maxnch>1 && p->pan[1]!=15){
+p->pan[1]=15;GCRNA_LockCs();
+if(p->voice[1])MIXSetPan(p->voice[1],lbl_8041240C[30]);
 GCRNA_UnlockCs();
 }
-}else if(p && (s8)p[2]>0 && ((T_fn_80248E40_p *)p)->f80!=0){
-((T_fn_80248E40_p *)p)->f80=0;GCRNA_LockCs();
-if(((T_fn_80248E40_p *)p)->f8)MIXSetPan(((T_fn_80248E40_p *)p)->f8,((T_lbl_8041240C *)lbl_8041240C)->f3C);
+}else if(p && p->maxnch>0 && p->pan[0]!=0){
+p->pan[0]=0;GCRNA_LockCs();
+if(p->voice[0])MIXSetPan(p->voice[0],lbl_8041240C[15]);
 GCRNA_UnlockCs();
 }
-((T_fn_80248E40_p *)p)->fB4=0;
+p->tsmode=0;
 for(k=0;k<4;k++)fn_80248D7C(p,k,0);
 fn_80248E40(p,16);
-p[1]=0;p[0]=1;
+p->flags=0;p->used=1;
 return (s32)p;
 }
 
-M2C_UNK AXRNA_Destroy(s32 arg0);
+M2C_UNK AXRNA_Destroy(AXRNA *arg0);
 
-M2C_UNK AXRNA_Destroy(s32 arg0) {
-Ret80247EFC AXRNA_SetPlaySw(s32,s32);
-void AXRNA_SetTransSw(s32,s32);
+M2C_UNK AXRNA_Destroy(AXRNA *arg0) {
+Ret80247EFC AXRNA_SetPlaySw(AXRNA *,s32);
+void AXRNA_SetTransSw(AXRNA *,s32);
 M2C_UNK MIXReleaseChannel(u32);
 void AXFreeVoice(u32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-u8 *p;
 s32 i;
 struct SJ_OBJ *obj;
 if(arg0) {
-AXRNA_SetPlaySw((s32)arg0,0);
-AXRNA_SetTransSw((s32)arg0,0);
-p=(u8 *)arg0;
-for(i=0;i<((S8024815C *)arg0)->f2;p+=4,i++) {
-obj=((T_fn_80247B38_p *)p)->f30;
+AXRNA_SetPlaySw(arg0,0);
+AXRNA_SetTransSw(arg0,0);
+for(i=0;i<arg0->maxnch;i++) {
+obj=arg0->sjout[i];
 if(obj) { SJ_Destroy(obj); }
 GCRNA_LockCs();
-if(((T_fn_80247B38_p *)p)->f8) {
-MIXReleaseChannel(((T_fn_80247B38_p *)p)->f8);
-AXFreeVoice(((T_fn_80247B38_p *)p)->f8);
+if(arg0->voice[i]) {
+MIXReleaseChannel(arg0->voice[i]);
+AXFreeVoice(arg0->voice[i]);
 }
 GCRNA_UnlockCs();
 }
-memset((void *)arg0,0,0xE4);
+memset((void *)arg0,0,sizeof(AXRNA));
 }
 }
 
-void AXRNA_SetTransSw(s32 arg0,s32 arg1);
+void AXRNA_SetTransSw(AXRNA *arg0,s32 arg1);
 
-void AXRNA_SetTransSw(s32 arg0,s32 arg1) {
+void AXRNA_SetTransSw(AXRNA *arg0,s32 arg1) {
  extern const u8 lbl_803CE2E0[];
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
- u8 *base=(u8*)arg0;
- u8 *p;
- u8 *a,*b,*c;
- s32 i,k,j,state;
+ AXRNA *base=arg0;
+ AXRNA *p;
+ s32 i,j,state;
  u8 flags;
- void *obj;
- void **vt;
  if(base==0)return;
- if(base==0)state=-1;else state=base[1]&1;
+ if(base==0)state=-1;else state=base->flags&1;
  if(arg1==state)return;
  if(arg1==1) {
  GCRNA_LockCs();
  p=base;
- a=p;b=p+0x38;c=p+0x48;
- for(i=0;i<(s8)p[3];a+=4,b+=8,c+=8,i++) {
- obj=((T_fn_80247BFC_a *)a)->f30;vt=*(void***)obj;((void(*)(void*,void**))vt[5])(obj,vt);
- memset(b,0,8);memset(c,0,8);
- if(((T_fn_80247BFC_a *)p)->fB4==1){obj=((T_fn_80247BFC_a *)a)->fC8;vt=*(void***)obj;((void(*)(void*,void**))vt[5])(obj,vt);}
- ((T_fn_80247BFC_a *)a)->f58=0;
+ for(i=0;i<p->nch;i++) {
+ SJ_Reset(p->sjout[i]);
+ memset(&p->src[i],0,8);memset(&p->dst[i],0,8);
+ if(p->tsmode==1){SJ_Reset(p->sjts[i]);}
+ p->busy[i].v=0;
  }
- { flags=p[1];
- ((T_fn_80247BFC_a *)p)->f60=0;((T_fn_80247BFC_a *)p)->f64=0;
- ((T_fn_80247BFC_a *)p)->f70=0;((T_fn_80247BFC_a *)p)->f74=0;
- ((T_fn_80247BFC_a *)p)->f4=-1;((T_fn_80247BFC_a *)p)->fA4=0;((T_fn_80247BFC_a *)p)->fC4=0;
- p[1]=flags|1; }
+ { flags=p->flags;
+ p->f60=0;p->f64=0;
+ p->f70=0;p->f74=0;
+ p->playpos=-1;p->fA4=0;p->tscount=0;
+ p->flags=flags|1; }
  GCRNA_UnlockCs();
  }else if(arg1==0) {
- for(i=0,p=base;i<(s8)base[3];p+=4,i++) {
- for(j=0;j<200;j++)if(((T_fn_80247BFC_a_2 *)p)->f58==0)break; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+ for(i=0,p=base;i<base->nch;i++) {
+ for(j=0;j<200;j++)if(p->busy[i].v==0)break;
  if(j==200){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0xd5));return;}
- for(j=0;j<200;j++)if(((T_fn_80247BFC_a *)p)->f68==0)break;
+ for(j=0;j<200;j++)if(p->fbusy[i].v==0)break;
  if(j==200){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x10b));return;}
  }
- base[1]&=2;
+ base->flags&=2;
  }else RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x142));
 }
 
@@ -453,7 +307,7 @@ Ret80247EFC AXRNA_SetPlaySw();
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-Ret80247EFC AXRNA_SetPlaySw(S8024815C *arg0, s32 arg1) {
+Ret80247EFC AXRNA_SetPlaySw(AXRNA *arg0, s32 arg1) {
 void GCRNA_LockCs(void); void GCRNA_UnlockCs(void);
 M2C_UNK AXSetVoiceState(s32, s32);
 M2C_UNK AXSetVoiceAddr(s32, u16 *);
@@ -464,10 +318,10 @@ s32 size;
 u32 raw, end, addr;
 s32 h;
 u16 ten, one;
-u8 *p;
+AXRNA *p; /* channel cursor: p->x[0] is arg0->x[i] (the per-channel members are s32 arrays) */
 s32 i;
-if ((u8 *)arg0 == NULL) return;
-if (arg1 == ((u8 *)arg0 == NULL ? -1 : (((u8 *)arg0)[1] >> 1) & 1)) return;
+if (arg0 == NULL) return;
+if (arg1 == (arg0 == NULL ? -1 : (arg0->flags >> 1) & 1)) return;
 GCRNA_LockCs();
 if (arg1 == 1) {
 if (arg0->fA4 == 0 || arg0->fA4 > 0x800) {
@@ -475,12 +329,12 @@ arg1 = 0;
 } else {
 arg1 = 0x800;
 }
-p = (u8 *)arg0;
-for (i = 0, one = 1, ten = 10; i < (s8)((u8 *)arg0)[3]; i++) {
-h = ((T_fn_80247EFC_p *)p)->f8;
+p = arg0;
+for (i = 0, one = 1, ten = 10; i < arg0->nch; i++) {
+h = p->voice[0];
 if (h != 0) {
-size = arg0->f18 * 2;
-raw = ((T_fn_80247EFC_p *)p)->f10;
+size = arg0->bufsmpl * 2;
+raw = p->abuf[0];
 addr = raw + 0x80000000;
 size = addr + size;
 end = size - 2;
@@ -494,101 +348,64 @@ cmd[5] = end >> 1;
 cmd[6] = current >> 17;
 cmd[7] = current >> 1;
 AXSetVoiceAddr(h, cmd);
-AXSetVoiceState(((T_fn_80247EFC_p *)p)->f8, 1);
+AXSetVoiceState(p->voice[0], 1);
 }
-p += 4;
+p = (AXRNA *)((s32 *)p + 1);
 }
-((u8 *)arg0)[1] |= 2;
+arg0->flags |= 2;
 } else if (arg1 == 0) {
-p = (u8 *)arg0;
-for (i = 0; i < (s8)((u8 *)arg0)[3]; i++) {
-h = ((T_fn_80247EFC_p *)p)->f8;
+p = arg0;
+for (i = 0; i < arg0->nch; i++) {
+h = p->voice[0];
 if (h != 0) {
 AXSetVoiceState(h, 0);
 }
-p += 4;
+p = (AXRNA *)((s32 *)p + 1);
 }
-((u8 *)arg0)[1] &= 1;
+arg0->flags &= 1;
 } else {
 RNAERR_CallErrFunc((s32)(lbl_803CE2E0 + 0x163));
 }
 GCRNA_UnlockCs();
 }
 
-typedef struct T_fn_8024808C_arg0 {
-    u8 pad0[0x30];
-    u8 * f30;
-} T_fn_8024808C_arg0;
-
-typedef struct T_fn_8024808C_deref_obj {
-    u8 pad0[0x24];
-    u32 (*f24)(void *, s32);
-} T_fn_8024808C_deref_obj;
-s32 AXRNA_GetNumData(u8 *arg0) {
-    u8 *obj;
+s32 AXRNA_GetNumData(AXRNA *arg0) {
+    SJ obj;
 
     if (arg0 == NULL) {
         return -1;
     }
-    obj = ((T_fn_8024808C_arg0 *)(arg0 + (((s8)arg0[3] - 1) * 4)))->f30;
-    return (0x1000 - (((T_fn_8024808C_deref_obj *)(*(void **)obj))->f24(obj, 0) >> 1)) - ((S8024815C *)arg0)->f74;
+    obj = arg0->sjout[arg0->nch - 1];
+    return (0x1000 - ((u32)SJ_GetNumData(obj, 0) >> 1)) - arg0->f74;
 }
 
-typedef struct T_fn_80248100_arg0 {
-    u8 pad0[0x30];
-    u8 * f30;
-} T_fn_80248100_arg0;
-
-typedef struct T_fn_80248100_deref_obj {
-    u8 pad0[0x24];
-    u32 (*f24)(void *, s32);
-} T_fn_80248100_deref_obj;
-s32 AXRNA_GetNumRoom(u8 *arg0) {
-    u8 *obj;
+s32 AXRNA_GetNumRoom(AXRNA *arg0) {
+    SJ obj;
 
     if (arg0 == NULL) {
         return -1;
     }
-    obj = ((T_fn_80248100_arg0 *)(arg0 + (((s8)arg0[3] - 1) * 4)))->f30;
-    return ((T_fn_80248100_deref_obj *)(*(void **)obj))->f24(obj, 0) >> 1;
+    obj = arg0->sjout[arg0->nch - 1];
+    return (u32)SJ_GetNumData(obj, 0) >> 1;
 }
 
-typedef struct T_fn_8024815C_arg0 {
-    u8 pad0[0x8];
-    void * f8[2];
-    s32 f10[1];
-} T_fn_8024815C_arg0;
-
-#pragma pack(push, 2)
-typedef struct T_fn_8024815C_obj_3 {
-    u8 pad0[0xA2];
-    s32 fA2;
-} T_fn_8024815C_obj_3;
-#pragma pack(pop)
-
-typedef struct T_fn_8024815C_deref_f30 {
-    u8 pad0[0x18];
-    void * f18;
-    u8 pad1C[0x4];
-    void * f20;
-} T_fn_8024815C_deref_f30;
-void axrna_update_play(void *arg0) {
-    T_fn_8024815C_obj_2 *obj;
+void axrna_update_play(AXRNA *arg0) {
+    AXVPB *obj;
     s32 cur;
-    s32 buf[2];
-    u8 *p;
+    SJCK buf;
+    AXRNA *p; /* channel cursor: p->x[0] is arg0->x[i] */
     s32 i;
     s32 delta;
     s32 step;
     s32 target;
 
-    cur = ((S8024815C *)arg0)->f4;
-    obj = (((T_fn_8024815C_arg0 *)arg0)->f8[((s8) ((S8024815C *)arg0)->f3 - 1)]);
+    cur = arg0->playpos;
+    obj = (AXVPB *)arg0->voice[arg0->nch - 1];
     if (obj != NULL) {
-        target = (((T_fn_8024815C_arg0 *)arg0)->f10[((s8) ((S8024815C *)arg0)->f3 - 1)]);
-        target = ((T_fn_8024815C_obj_3 *)obj)->fA2 - (s32) (((u32) target + 0x80000000U) >> 1);
-        ((S8024815C *)arg0)->fA4 = target;
-        if (target < 0 || target > ((S8024815C *)arg0)->f18) {
+        target = arg0->abuf[arg0->nch - 1];
+        target = *(s32 *)&obj->pb.addr.currentAddressHi - (s32) (((u32) target + 0x80000000U) >> 1);
+        arg0->fA4 = target;
+        if (target < 0 || target > arg0->bufsmpl) {
             for (;;) {
             }
         }
@@ -597,7 +414,7 @@ void axrna_update_play(void *arg0) {
                 delta = 0;
             } else {
                 cur = 0;
-                ((S8024815C *)arg0)->f4 = 0;
+                arg0->playpos = 0;
             }
         }
         if (cur != -1) {
@@ -608,202 +425,157 @@ void axrna_update_play(void *arg0) {
         }
         delta = delta / 0x800 * 0x800;
         if (delta > 0) {
-            p = (u8 *) arg0;
+            p = arg0;
             step = delta * 2;
-            for (i = 0; i < (s8)((S8024815C *)arg0)->f3; i++) {
-                ((void (*)(void *, s32, s32, void *)) ((T_fn_8024815C_deref_f30 *)(*(void **) ((S8024815C *)p)->f30))->f18)(((S8024815C *)p)->f30, 1, step, buf);
-                ((void (*)(void *, s32, void *)) ((T_fn_8024815C_deref_f30 *)(*(void **) ((S8024815C *)p)->f30))->f20)(((S8024815C *)p)->f30, 0, buf);
-                p += 4;
+            for (i = 0; i < arg0->nch; i++) {
+                SJ_GetChunk(p->sjout[0], 1, step, &buf);
+                SJ_PutChunk(p->sjout[0], 0, &buf);
+                p = (AXRNA *)((s32 *)p + 1);
             }
-            ((S8024815C *)arg0)->f4 += delta;
-            if (((S8024815C *)arg0)->f4 >= 0x1000) {
-                ((S8024815C *)arg0)->f4 -= 0x1000;
+            arg0->playpos += delta;
+            if (arg0->playpos >= 0x1000) {
+                arg0->playpos -= 0x1000;
             }
         }
-        ((S8024815C *)arg0)->fA8 += delta;
+        arg0->fA8 += delta;
     }
 }
 
-typedef struct T_fn_802482AC_i {
-    u8 pad0[0x8];
-    s32 f8;
-    u8 padC[0x1C];
-    void *** f28;
-    u8 pad2C[0x4];
-    void *** f30;
-    u8 pad34[0x24];
-    s32 f58;
-} T_fn_802482AC_i;
-
-typedef struct T_fn_802482AC_i_2 {
-    u8 pad0[0x38];
-    BufRange f38;
-    u8 pad40[0x8];
-    BufRange f48;
-} T_fn_802482AC_i_2;
-void fn_802482AC(void *arg0_) {
+void fn_802482AC(AXRNA *arg0) {
  M2C_UNK memcpy();
- BufRange src, srcrest, dst, dstrest;
+ SJCK src, srcrest, dst, dstrest;
  s32 size, i;
- u8 *arg0 = arg0_;
- for(i=0;i<(s8)arg0[3];i++) {
- if(((T_fn_802482AC_i *)(arg0+i*4))->f8!=0 && ((T_fn_802482AC_i *)(arg0+i*4))->f58==0) {
- void ***o=((T_fn_802482AC_i *)(arg0+i*4))->f30;
- ((void (*)(void *,s32,s32,BufRange *))(*o)[6])(o,0,0x2000,&dst);
- o=((T_fn_802482AC_i *)(arg0+i*4))->f28;
- ((void (*)(void *,s32,s32,BufRange *))(*o)[6])(o,1,dst.size,&src);
- size=dst.size; if(src.size<size) size=src.size;
+ for(i=0;i<arg0->nch;i++) {
+ if(arg0->voice[i]!=0 && arg0->busy[i].n==0) {
+ SJ_GetChunk(arg0->sjout[i],0,0x2000,&dst);
+ SJ_GetChunk(arg0->sjin[i],1,dst.len,&src);
+ size=dst.len; if(src.len<size) size=src.len;
  size=size/32*32;
  SJ_SplitChunk(&dst,size,&dst,&dstrest);
- o=((T_fn_802482AC_i *)(arg0+i*4))->f30;
- ((void (*)(void *,s32,BufRange *))(*o)[7])(o,0,&dstrest);
+ SJ_UngetChunk(arg0->sjout[i],0,&dstrest);
  SJ_SplitChunk(&src,size,&src,&srcrest);
- o=((T_fn_802482AC_i *)(arg0+i*4))->f28;
- ((void (*)(void *,s32,BufRange *))(*o)[7])(o,1,&srcrest);
+ SJ_UngetChunk(arg0->sjin[i],1,&srcrest);
  if(size==0) return;
- ((T_fn_802482AC_i_2 *)(arg0+i*8))->f38=src;
- ((T_fn_802482AC_i_2 *)(arg0+i*8))->f48=dst;
- ((S8024815C *)arg0)->f60=(u32)size>>1;
- DCFlushRange((void *)((T_fn_802482AC_i_2 *)(arg0+i*8))->f38.start,((T_fn_802482AC_i_2 *)(arg0+i*8))->f38.size);
- ((T_fn_802482AC_i *)(arg0+i*4))->f58=1;
- memcpy((void *)dst.start,(void *)src.start,size);
- DCFlushRange((void *)dst.start,size);
- if(((T_fn_802482AC_i *)(arg0+i*4))->f58==1) {
- o=((T_fn_802482AC_i *)(arg0+i*4))->f28;
- ((void (*)(void *,s32,BufRange *))(*o)[8])(o,0,&((BufRange *)(arg0+0x38))[i]);
- o=((T_fn_802482AC_i *)(arg0+i*4))->f30;
- ((void (*)(void *,s32,BufRange *))(*o)[8])(o,1,&((BufRange *)(arg0+0x48))[i]);
- ((T_fn_802482AC_i *)(arg0+i*4))->f58=0;
- if(i==(s8)arg0[3]-1) ((S8024815C *)arg0)->f64+=((S8024815C *)arg0)->f60;
+ arg0->src[i]=src;
+ arg0->dst[i]=dst;
+ arg0->f60=(u32)size>>1;
+ DCFlushRange(arg0->src[i].data,arg0->src[i].len);
+ arg0->busy[i].n=1;
+ memcpy(dst.data,src.data,size);
+ DCFlushRange(dst.data,size);
+ if(arg0->busy[i].n==1) {
+ SJ_PutChunk(arg0->sjin[i],0,&arg0->src[i]);
+ SJ_PutChunk(arg0->sjout[i],1,&arg0->dst[i]);
+ arg0->busy[i].n=0;
+ if(i==arg0->nch-1) arg0->f64+=arg0->f60;
  }
  }
  }
 }
 
-typedef struct T_fn_802484B8_i {
-    u8 pad0[0x28];
-    void *** f28;
-    u8 pad2C[0x4];
-    void *** f30;
-    u8 pad34[0x94];
-    void *** fC8;
-} T_fn_802484B8_i;
-void fn_802484B8(void *arg0_) {
+void fn_802484B8(AXRNA *arg0) {
  M2C_UNK memcpy();
  M2C_UNK memset();
  extern const u8 lbl_803CE2E0[];
  void RNAERR_CallErrFunc(s32);
  void fn_802499DC(s16 *,s32,s16 *,s32);
- BufRange src,a,ar,b,br;
+ SJCK src,a,ar,b,br;
  s32 i,r25,r24,size,half;
- void ***o;
- u8 *arg0=arg0_;
- r25=((S8024815C *)arg0)->fBC;
- r24=(r25*((S8024815C *)arg0)->fC0/100)&~3;
- if((s8)arg0[3]>1) {
+ SJ o;
+ r25=arg0->tsunit;
+ r24=(r25*arg0->tsrate/100)&~3;
+ if(arg0->nch>1) {
   RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x450));
   return;
  }
- for(i=0;i<(s8)arg0[3];i++) {
-  o=((T_fn_802484B8_i *)(arg0+i*4))->fC8;
-  if((u32)((s32 (*)(void *,s32))(*o)[9])(o,0)>=(u32)(r24*2)) {
-   o=((S8024815C *)arg0)->f28;
-   if((u32)((s32 (*)(void *,s32))(*o)[9])(o,1)>=(u32)(r25*2) || ((S8024815C *)arg0)->fC4>2) {
-    o=((T_fn_802484B8_i *)(arg0+i*4))->fC8;
-    ((void (*)(void *,s32,s32,BufRange *))(*o)[6])(o,0,r24*2,&b);
-    if((u32)b.size<(u32)(r24*2)) {
+ for(i=0;i<arg0->nch;i++) {
+  o=arg0->sjts[i];
+  if((u32)SJ_GetNumData(o, 0)>=(u32)(r24*2)) {
+   o=arg0->sjin[0];
+   if((u32)SJ_GetNumData(o, 1)>=(u32)(r25*2) || arg0->tscount>2) {
+    o=arg0->sjts[i];
+    SJ_GetChunk(o, 0,r24*2,&b);
+    if((u32)b.len<(u32)(r24*2)) {
      RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x488));
-     o=((T_fn_802484B8_i *)(arg0+i*4))->fC8;
-     ((void (*)(void *,s32,BufRange *))(*o)[7])(o,0,&b);
+     o=arg0->sjts[i];
+     SJ_UngetChunk(o, 0,&b);
      return;
     }
-    o=((T_fn_802484B8_i *)(arg0+i*4))->f28;
-    ((void (*)(void *,s32,s32,BufRange *))(*o)[6])(o,1,r25*2,&src);
-    memcpy(lbl_80462194[0],(void *)src.start,src.size);
-    o=((T_fn_802484B8_i *)(arg0+i*4))->f28;
-    ((void (*)(void *,s32,BufRange *))(*o)[8])(o,0,&src);
-    half=(u32)src.size>>1;
+    o=arg0->sjin[i];
+    SJ_GetChunk(o, 1,r25*2,&src);
+    memcpy(lbl_80462194[0],src.data,src.len);
+    o=arg0->sjin[i];
+    SJ_PutChunk(o, 0,&src);
+    half=(u32)src.len>>1;
     if(half<r25) {
-     o=((T_fn_802484B8_i *)(arg0+i*4))->f28;
-     ((void (*)(void *,s32,s32,BufRange *))(*o)[6])(o,1,(r25-half)*2,&src);
-     memcpy((u8 *)lbl_80462194[0]+half*2,(void *)src.start,src.size);
-     o=((T_fn_802484B8_i *)(arg0+i*4))->f28;
-     ((void (*)(void *,s32,BufRange *))(*o)[8])(o,0,&src);
-     half+=(u32)src.size>>1;
-     if(half<r25) memset((u8 *)lbl_80462194[0]+half*2,0,(r25-half)*2);
+     o=arg0->sjin[i];
+     SJ_GetChunk(o, 1,(r25-half)*2,&src);
+     memcpy(lbl_80462194[0]+half,src.data,src.len);
+     o=arg0->sjin[i];
+     SJ_PutChunk(o, 0,&src);
+     half+=(u32)src.len>>1;
+     if(half<r25) memset(lbl_80462194[0]+half,0,(r25-half)*2);
     }
-    fn_802499DC((s16 *)lbl_80462194[0],r25,(s16 *)b.start,r24);
-    o=((T_fn_802484B8_i *)(arg0+i*4))->fC8;
-    ((void (*)(void *,s32,BufRange *))(*o)[8])(o,1,&b);
-    ((S8024815C *)arg0)->fC4=0;
+    fn_802499DC(lbl_80462194[0],r25,(s16 *)b.data,r24);
+    o=arg0->sjts[i];
+    SJ_PutChunk(o, 1,&b);
+    arg0->tscount=0;
    } else {
-    ((S8024815C *)arg0)->fC4++;
+    arg0->tscount++;
    }
   }
-  o=((T_fn_802484B8_i *)(arg0+i*4))->f30;
-  ((void (*)(void *,s32,s32,BufRange *))(*o)[6])(o,0,0x2000,&a);
-  o=((T_fn_802484B8_i *)(arg0+i*4))->fC8;
-  ((void (*)(void *,s32,s32,BufRange *))(*o)[6])(o,1,a.size,&b);
-  size=a.size;
-  if(b.size<size) size=b.size;
+  o=arg0->sjout[i];
+  SJ_GetChunk(o, 0,0x2000,&a);
+  o=arg0->sjts[i];
+  SJ_GetChunk(o, 1,a.len,&b);
+  size=a.len;
+  if(b.len<size) size=b.len;
   size=size/32*32;
   SJ_SplitChunk(&a,size,&a,&ar);
-  o=((T_fn_802484B8_i *)(arg0+i*4))->f30;
-  ((void (*)(void *,s32,BufRange *))(*o)[7])(o,0,&ar);
+  o=arg0->sjout[i];
+  SJ_UngetChunk(o, 0,&ar);
   SJ_SplitChunk(&b,size,&b,&br);
-  o=((T_fn_802484B8_i *)(arg0+i*4))->fC8;
-  ((void (*)(void *,s32,BufRange *))(*o)[7])(o,1,&br);
-  memcpy((void *)a.start,(void *)b.start,size);
-  DCFlushRange((void *)a.start,size);
-  o=((T_fn_802484B8_i *)(arg0+i*4))->fC8;
-  ((void (*)(void *,s32,BufRange *))(*o)[8])(o,0,&b);
-  o=((T_fn_802484B8_i *)(arg0+i*4))->f30;
-  ((void (*)(void *,s32,BufRange *))(*o)[8])(o,1,&a);
-  ((S8024815C *)arg0)->f60=(u32)size>>1;
-  if(i==(s8)arg0[3]-1) ((S8024815C *)arg0)->f64+=(u32)size>>1;
-  if(((S8024815C *)arg0)->f64>0xBB80) lbl_80462190[0]++;
+  o=arg0->sjts[i];
+  SJ_UngetChunk(o, 1,&br);
+  memcpy(a.data,b.data,size);
+  DCFlushRange(a.data,size);
+  o=arg0->sjts[i];
+  SJ_PutChunk(o, 0,&b);
+  o=arg0->sjout[i];
+  SJ_PutChunk(o, 1,&a);
+  arg0->f60=(u32)size>>1;
+  if(i==arg0->nch-1) arg0->f64+=(u32)size>>1;
+  if(arg0->f64>0xBB80) lbl_80462190[0]++;
  }
 }
 
-typedef struct T_fn_80248894_i {
-    u8 pad0[0x30];
-    void *** f30;
-    u8 pad34[0x34];
-    s32 f68;
-} T_fn_80248894_i;
-
-typedef struct T_fn_80248894_i_2 {
-    u8 pad0[0x48];
-    BufRange f48;
-} T_fn_80248894_i_2;
-void fn_80248894(void *arg0_) {
-    BufRange range;
-    BufRange rest;
+void fn_80248894(AXRNA *arg0) {
+    SJCK range;
+    SJCK rest;
     s32 size;
     s32 i;
-    u8 *arg0 = arg0_;
-    for (i = 0; i < (s8)arg0[3]; i++) {
-        if (((T_fn_80248894_i *)(arg0 + i * 4))->f68 == 0) {
-            void ***o = ((T_fn_80248894_i *)(arg0 + i * 4))->f30;
-            ((void (*)(void *, s32, s32, BufRange *))(*o)[6])(o, 0, 0x2000, &range);
-            size = range.size / 32 * 32;
+    for (i = 0; i < arg0->nch; i++) {
+        if (arg0->fbusy[i].n == 0) {
+            SJ o = arg0->sjout[i];
+            SJ_GetChunk(o, 0, 0x2000, &range);
+            size = range.len / 32 * 32;
             SJ_SplitChunk(&range, size, &range, &rest);
-            o = ((T_fn_80248894_i *)(arg0 + i * 4))->f30;
-            ((void (*)(void *, s32, BufRange *))(*o)[7])(o, 0, &rest);
+            o = arg0->sjout[i];
+            SJ_UngetChunk(o, 0, &rest);
             if (size == 0) {
                 return;
             }
-            ((T_fn_80248894_i_2 *)(arg0 + i * 8))->f48 = range;
-            ((S8024815C *)arg0)->f70 = (u32)size >> 1;
-            ((T_fn_80248894_i *)(arg0 + i * 4))->f68 = 1;
-            memset((void *)range.start, 0, size);
-            DCFlushRange((void *)range.start, size);
-            if (((T_fn_80248894_i *)(arg0 + i * 4))->f68 == 1) {
-                o = ((T_fn_80248894_i *)(arg0 + i * 4))->f30;
-                ((void (*)(void *, s32, BufRange *))(*o)[8])(o, 1, &((BufRange *)(arg0 + 0x48))[i]);
-                ((T_fn_80248894_i *)(arg0 + i * 4))->f68 = 0;
-                if (i == (s8)arg0[3] - 1) {
-                    ((S8024815C *)arg0)->f74 += ((s32)((S8024815C *)arg0)->f70);
+            arg0->dst[i] = range;
+            arg0->f70 = (u32)size >> 1;
+            arg0->fbusy[i].n = 1;
+            memset(range.data, 0, size);
+            DCFlushRange(range.data, size);
+            if (arg0->fbusy[i].n == 1) {
+                o = arg0->sjout[i];
+                SJ_PutChunk(o, 1, &arg0->dst[i]);
+                arg0->fbusy[i].n = 0;
+                if (i == arg0->nch - 1) {
+                    arg0->f74 += ((s32)arg0->f70);
                 }
             }
         }
@@ -812,52 +584,52 @@ void fn_80248894(void *arg0_) {
 
 void AXRNA_ExecServer(void) {
 void GCRNA_LockCs(void); void GCRNA_UnlockCs(void);
-void axrna_update_play(void *); void fn_802484B8(void *); void fn_802482AC(void *); void fn_80248894(void *);
-u8 *p;
+void axrna_update_play(AXRNA *); void fn_802484B8(AXRNA *); void fn_802482AC(AXRNA *); void fn_80248894(AXRNA *);
+AXRNA *p;
 u32 i;
 GCRNA_LockCs();
-for(i=0,p=lbl_80461350;i<16;i++,p+=0xE4) {
-if((s32)p[0]==1 && p!=0) {
-if((p==0?-1:((p[1]>>1)&1))==1) axrna_update_play(p);
-if((p==0?-1:(p[1]&1))==1) {
-if(((S8024815C *)p)->fB4==1) fn_802484B8(p); else fn_802482AC(p);
-} else if((p==0?-1:((p[1]>>1)&1))==1 && ((S8024815C *)p)->f74<((S8024815C *)p)->f18) fn_80248894(p);
+for(i=0,p=lbl_80461350;i<16;i++,p++) {
+if((s32)p->used==1 && p!=0) {
+if((p==0?-1:((p->flags>>1)&1))==1) axrna_update_play(p);
+if((p==0?-1:(p->flags&1))==1) {
+if(p->tsmode==1) fn_802484B8(p); else fn_802482AC(p);
+} else if((p==0?-1:((p->flags>>1)&1))==1 && p->f74<p->bufsmpl) fn_80248894(p);
 }
 }
 GCRNA_UnlockCs();
 }
 
-void AXRNA_SetNumChan(S80248AF8 *arg0, s32 arg1) {
+void AXRNA_SetNumChan(AXRNA *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        arg0->f3 = arg1;
+        arg0->nch = arg1;
     }
 }
 
-void AXRNA_SetSfreq(void *arg0,s32 arg1);
+void AXRNA_SetSfreq(AXRNA *arg0,s32 arg1);
 
-void AXRNA_SetSfreq(void *arg0,s32 arg1){
+void AXRNA_SetSfreq(AXRNA *arg0,s32 arg1){
  void fn_D980(s32,u16 *);
  extern const u8 lbl_803CE2E0[];
- s16 buf[7]; T_fn_80248E40_p *p; s32 whole; u16 frac; s32 i;
+ s16 buf[7]; AXRNA *p; s32 whole; u16 frac; s32 i;
  if(arg0!=NULL){
  if(arg1==0x7D1C)RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x4B5));
- ((S80248B08 *)arg0)->f1C=arg1;
+ arg0->sfreq=arg1;
  whole=arg1/32000;frac=(u16)((arg1<<8)/125);p=arg0;
- for(i=0;i<((S80248B08 *)arg0)->f2;i++){
+ for(i=0;i<arg0->maxnch;i++){
  GCRNA_LockCs();
- if(p->f8!=0){
+ if(p->voice[0]!=0){
  buf[0]=whole;buf[1]=frac;buf[2]=0;buf[3]=0;buf[4]=0;buf[5]=0;buf[6]=0;
- AXSetVoiceSrcType(p->f8,((S80248B08 *)arg0)->fA0);
- AXSetVoiceSrc(p->f8,(u16 *)buf);
+ AXSetVoiceSrcType(p->voice[0],arg0->srctype);
+ AXSetVoiceSrc(p->voice[0],(u16 *)buf);
  }
- GCRNA_UnlockCs();p = (T_fn_80248E40_p *)((u8 *)p + 4);
+ GCRNA_UnlockCs();p = (AXRNA *)((s32 *)p + 1);
  }
  }
 }
 
-void AXRNA_SetOutVol(S80248BF4 *arg0, s32 arg1) {
+void AXRNA_SetOutVol(AXRNA *arg0, s32 arg1) {
     M2C_UNK MIXSetInput(s32, s32);
-    S80248BF4 *p;
+    AXRNA *p;
     s32 vol;
     s32 i;
     s32 temp;
@@ -868,34 +640,30 @@ void AXRNA_SetOutVol(S80248BF4 *arg0, s32 arg1) {
         if (temp > -0x3C0) {
             vol = temp;
         }
-        if (vol != arg0->f7C) {
-            arg0->f7C = vol;
+        if (vol != arg0->outvol) {
+            arg0->outvol = vol;
             p = arg0;
-            for (i = 0; i < arg0->f2; i++) {
+            for (i = 0; i < arg0->maxnch; i++) {
                 GCRNA_LockCs();
-                if (p->f8 != 0) {
-                    MIXSetInput(p->f8, vol);
+                if (p->voice[0] != 0) {
+                    MIXSetInput(p->voice[0], vol);
                 }
                 GCRNA_UnlockCs();
-                p = (S80248BF4 *)((u8 *)p + 4);
+                p = (AXRNA *)((s32 *)p + 1);
             }
         }
     }
 }
 
-typedef struct T_fn_80248CA4_v {
-    u8 pad0[0x3C];
-    s32 f3C;
-} T_fn_80248CA4_v;
-void AXRNA_SetOutPan(S80248CA4 *arg0, s32 arg1, s32 arg2) {
+void AXRNA_SetOutPan(AXRNA *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MIXSetPan(s32, s32);
-    extern u8 lbl_8041240C[];
+    extern s32 lbl_8041240C[];
     s32 v;
     s32 temp;
     s32 offs;
-    u8 *p;
+    AXRNA *p; /* channel view: p->x[0] is arg0->x[arg1] */
 
-    if (arg0 != NULL && arg1 < arg0->f2) {
+    if (arg0 != NULL && arg1 < arg0->maxnch) {
         temp = 0xF;
         if (arg2 < 0xF) {
             temp = arg2;
@@ -905,24 +673,24 @@ void AXRNA_SetOutPan(S80248CA4 *arg0, s32 arg1, s32 arg2) {
             v = temp;
         }
         offs = arg1 * 4;
-        p = (u8 *) arg0;
-        p += offs;
-        if (v != ((S80248CA4 *)p)->f80) {
-            ((S80248CA4 *)p)->f80 = v;
+        p = arg0;
+        p = (AXRNA *)((u8 *)p + offs);
+        if (v != p->pan[0]) {
+            p->pan[0] = v;
             GCRNA_LockCs();
-            p = (u8 *) arg0;
-            p += offs;
-            if (((S80248CA4 *)p)->f8 != 0) {
-                MIXSetPan(((S80248CA4 *)p)->f8, ((T_fn_80248CA4_v *)(lbl_8041240C + v * 4))->f3C);
+            p = arg0;
+        p = (AXRNA *)((u8 *)p + offs);
+            if (p->voice[0] != 0) {
+                MIXSetPan(p->voice[0], lbl_8041240C[v + 15]);
             }
             GCRNA_UnlockCs();
         }
     }
 }
 
-void AXRNA_SetBitPerSmpl(S80248D5C *arg0, s32 arg1) {
+void AXRNA_SetBitPerSmpl(AXRNA *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        arg0->f78 = arg1;
+        arg0->bitpersmpl = arg1;
     }
 }
 
@@ -934,15 +702,15 @@ s32 AXRNA_DiscardData(void) {
     return 0;
 }
 
-void fn_80248D7C(void *arg0, u32 arg1, s32 arg2);
+void fn_80248D7C(AXRNA *arg0, u32 arg1, s32 arg2);
 
-void fn_80248D7C(void *arg0, u32 arg1, s32 arg2) {
+void fn_80248D7C(AXRNA *arg0, u32 arg1, s32 arg2) {
     M2C_UNK MIXRmtSetFader(s32, u32, s32);
     extern const u8 lbl_803CE2E0[];
     s32 vol;
     s32 temp;
-    u8 *q;
-    T_fn_80248E40_p *p;
+    s32 *q;
+    AXRNA *p;
     s32 i;
 
     if (arg0 != NULL) {
@@ -955,17 +723,17 @@ void fn_80248D7C(void *arg0, u32 arg1, s32 arg2) {
         if (temp > -0x3C0) {
             vol = temp;
         }
-        q = (u8 *) arg0 + arg1 * 4;
-        if (vol != ((T_fn_80248D7C_q *)q)->fD0) {
-            ((T_fn_80248D7C_q *)q)->fD0 = vol;
+        q = &arg0->rmtvol[arg1];
+        if (vol != *q) {
+            *q = vol;
             p = arg0;
-            for (i = 0; i < ((S80248CA4 *)arg0)->f2; i++) {
+            for (i = 0; i < arg0->maxnch; i++) {
                 GCRNA_LockCs();
-                if (p->f8 != 0) {
-                    MIXRmtSetFader(p->f8, arg1, ((T_fn_80248D7C_q *)q)->fD0);
+                if (p->voice[0] != 0) {
+                    MIXRmtSetFader(p->voice[0], arg1, *q);
                 }
                 GCRNA_UnlockCs();
-                p = (T_fn_80248E40_p *)((u8 *)p + 4);
+                p = (AXRNA *)((s32 *)p + 1);
             }
         }
     }
@@ -974,30 +742,30 @@ void fn_80248D7C(void *arg0, u32 arg1, s32 arg2) {
 void MIXSetFader(s32,s32);
 void MIXRmtSetVolumes(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void AXSetVoiceRmtOn(s32,s32);
-void fn_80248E40(void *arg0, s32 arg1);
+void fn_80248E40(AXRNA *arg0, s32 arg1);
 
-void fn_80248E40(void *arg0, s32 arg1) {
- T_fn_80248E40_p *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
+void fn_80248E40(AXRNA *arg0, s32 arg1) {
+ AXRNA *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
- ((S80248E40 *)arg0)->fE0=arg1&31;
+ arg0->rmtsw=arg1&31;
  {struct{s32 v;} z; z.v=0; p=arg0; i=0; if(z.v==0){ m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
 }}
- while(i<((S80248E40 *)arg0)->f2) {
+ while(i<arg0->maxnch) {
  GCRNA_LockCs();
- if(p->f8) {
- if(m16) MIXSetFader(p->f8,((S80248E40 *)arg0)->f98);
- else MIXSetFader(p->f8,-960);
- if(m1) a=((S80248E40 *)arg0)->fD0;
- if(m2) b=((S80248E40 *)arg0)->fD4;
- if(m4) c=((S80248E40 *)arg0)->fD8;
- if(m8) d=((S80248E40 *)arg0)->fDC;
+ if(p->voice[0]) {
+ if(m16) MIXSetFader(p->voice[0],arg0->fader);
+ else MIXSetFader(p->voice[0],-960);
+ if(m1) a=arg0->rmtvol[0];
+ if(m2) b=arg0->rmtvol[1];
+ if(m4) c=arg0->rmtvol[2];
+ if(m8) d=arg0->rmtvol[3];
  if(m15) {
- MIXRmtSetVolumes(p->f8,0,a,b,c,d,-960,-960,-960,-960);
- AXSetVoiceRmtOn(p->f8,1);
- } else AXSetVoiceRmtOn(p->f8,0);
+ MIXRmtSetVolumes(p->voice[0],0,a,b,c,d,-960,-960,-960,-960);
+ AXSetVoiceRmtOn(p->voice[0],1);
+ } else AXSetVoiceRmtOn(p->voice[0],0);
  }
- GCRNA_UnlockCs(); p = (T_fn_80248E40_p *)((u8 *)p + 4); i++;
+ GCRNA_UnlockCs(); p = (AXRNA *)((s32 *)p + 1); i++;
  }
  }
 }
@@ -1031,35 +799,7 @@ __declspec(section ".rodata") const char *const volatile lbl_803CE2DC = lbl_803C
 const u8 lbl_803CE2E0[0x550] = "E1070301:Invalid parameter(maxnch<=0).\n\0E1070302:Invalid parameter(sj=null).\n\0E1070303:Invalid parameter(sj[]=null).\n\0E1070304:Not enough RNA handle.\n\0E1070306:Can't create SJ.\n\0E1070307:Can't acquire voice(AX).\n\0E2071701:DMA transfer(data) to A-RAM did not finish.\n\0E2071701:DMA transfer(flash) to A-RAM did not finish.\n\0E1070308:Invalid parameter(sw).\n\0E1070309:Invalid parameter(sw).\n\0E8020801:Invalid parameter(work=NULL).\n\0E8020802:Invalid parameter(size or max_unit_len).\n\0E8020803:ADXWII_InitTS() was not called.\n\0E8022501:Invalid parameter(60<=unit_len<=100).\n\0E8020804:Invalid parameter(work=NULL).\n\0E8020805:Invalid parameter(size or max_unit_len).\n\0E8020806:Invalid parameter(adxt=NULL).\n\0E8020807:Invalid parameter(adxt=NULL).\n\0E8020808:ADXWII_InitTS() was not called.\n\0E8020809:Invalid parameter(adxt=NULL).\n\0E8020811:Invalid parameter(unit_len<60 or unit_len>100).\n\0E8022001:ADXWII_AttachTS() was not called.\n\0E8022502:Invalid parameter(unit_len > max_unit_len).\n\0E8021902:ADXWII_InitTS() was not called.\n\0E8021903:Invalid parameter(adxt=NULL).\n\0E8022002:ADXWII_AttachTS() was not called.\n\0E8021901:Too many channels(Time Stretch is only mono).\n\0E8021902:TS output buffer is discontinuous.\n\0E6112701:Invalid sampling frequency(32028Hz).\n\0E8043001:Invalid parameter(wpadno<0 or wpadno>3).\n\0E8043002:Invalid parameter(wpadno<0 or wpadno>3).\n\0\0\0\0\0\0";
 
 __declspec(section ".data") s32 lbl_80412408[1] = { 1 };
-u8 lbl_8041240C[124] = 
-    "\0\0\0\0\0\0\0"
-    "\004\0\0\0"
-    "\010\0\0\0"
-    "\014\0\0\0"
-    "\020\0\0\0"
-    "\024\0\0\0"
-    "\030\0\0\0"
-    "\034\0\0\0"
-    "!\0\0\0"
-    "%\0\0\0"
-    ")\0\0\0"
-    "-\0\0\0"
-    "1\0\0\0"
-    "5\0\0\0"
-    "9\0\0\0"
-    "@\0\0\0"
-    "D\0\0\0"
-    "H\0\0\0"
-    "L\0\0\0"
-    "Q\0\0\0"
-    "U\0\0\0"
-    "Y\0\0\0"
-    "]\0\0\0"
-    "b\0\0\0"
-    "f\0\0\0"
-    "j\0\0\0"
-    "n\0\0\0"
-    "s\0\0\0"
-    "w\0\0\0"
-    "{\0\0\0"
-    "\177";
+s32 lbl_8041240C[31] = { /* pan table: -15..15 -> 0..0x7F */
+    0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x21, 0x25, 0x29, 0x2D, 0x31, 0x35, 0x39, 0x40,
+    0x44, 0x48, 0x4C, 0x51, 0x55, 0x59, 0x5D, 0x62, 0x66, 0x6A, 0x6E, 0x73, 0x77, 0x7B, 0x7F
+};

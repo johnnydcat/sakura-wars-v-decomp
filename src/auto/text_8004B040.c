@@ -145,11 +145,6 @@ SetVec4_80031B38((Obj803E6438 *)arg0->f44,
 arg0->f0|=0x10000000;
 }
 
-typedef struct V_fn_8004B364_sp30 {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-} V_fn_8004B364_sp30;
 void fn_8004B364(Obj803E6438 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
@@ -163,7 +158,7 @@ void fn_8004B364(Obj803E6438 *arg0) {
         f32 w;
     } Vec4;
     Vec4 sp40;
-    Vec4 sp30;
+    union { Vec4 v; s32 w[4]; } sp30; /* the call below also passes its words */
     Vec4 sp20;
     Vec4 sp10;
     u32 spC;
@@ -181,8 +176,8 @@ void fn_8004B364(Obj803E6438 *arg0) {
     temp_f3 = *(f32 *) &spC;
     fn_8039DFA8(fn_80381544(182.04445f * (temp_f2 * temp_f1 + temp_f3)));
     ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)&arg0->f54);
-    sp30 = sp20;
-    fn_803A11D0(&sp10, (char *)&arg0->f44, &sp30, ((V_fn_8004B364_sp30 *)&sp30)->f8, ((V_fn_8004B364_sp30 *)&sp30)->f4, ((V_fn_8004B364_sp30 *)&sp30)->f0);
+    sp30.v = sp20;
+    fn_803A11D0(&sp10, (char *)&arg0->f44, &sp30.v, sp30.w[2], sp30.w[1], sp30.w[0]);
     sp40 = sp10;
     arg0->f30 = sp40.x;
     arg0->f34 = sp40.y;

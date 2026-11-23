@@ -177,7 +177,7 @@ typedef struct T_fn_8027FECC_arg1 T_fn_8027FECC_arg1;
     s32 f164; \
     s32 f168; \
     s32 f16C; \
-    u8 p170[0x14]; \
+    s32 f170[5]; \
     s32 f184; \
     s32 f188; \
     s32 f18C; \
@@ -209,7 +209,7 @@ typedef struct T_fn_8027FECC_arg1 T_fn_8027FECC_arg1;
     s32 f1F4; \
     s32 f1F8; \
     s32 f1FC; \
-    u8 p200[0x80]; \
+    volatile s32 f200[32]; /* volatile: see fn_8027E92C */ \
     s32 f280; \
     s32 f284; \
     s32 f288; \
@@ -221,7 +221,7 @@ typedef struct T_fn_8027FECC_arg1 T_fn_8027FECC_arg1;
     s32 f2A0; \
     s32 f2A4; \
     s32 f2A8; \
-    u8 p2AC[0x4]; \
+    volatile s32 f2AC; \
     s32 f2B0; \
     s32 f2B4; \
     s32 f2B8; \
@@ -231,7 +231,7 @@ typedef struct T_fn_8027FECC_arg1 T_fn_8027FECC_arg1;
     s32 f2C8; \
     s32 f2CC; \
     s32 f2D0; \
-    u8 p2D4[0x4]; \
+    volatile s32 f2D4; \
     s32 f2D8; \
     u8 p2DC[0x8]; \
     s32 f2E4; \
@@ -391,14 +391,13 @@ s32 fn_8027F494(S8027F380 *, s32 *, s32 *);
 s32 fn_8027F518(S8027F380 *, s32 *, s32 *);
 typedef struct { s32 v; } W_E92C; static inline W_E92C Wr_E92C(s32 x) { W_E92C w; w.v = x; return w; }
 /* fn_8027E92C: byte-exact hack form (hidden 100-instruction block splits + scheduling):
-   - x2AC is a volatile member pair (store + reload); the volatile chain from x200 keeps the store in place and
+   - x2AC is a volatile member (store + reload); the volatile chain from x200 (f200[], volatile members) keeps the store in place and
      must START the hidden block (target block starts at the x200 store);
-   - the five `+ Wr_E92C(0).v` offsets add pre-optimisation instructions (folded away later) and the chained
+   - the five `+ Wr_E92C(0).v` (zero) byte offsets on f170[] add pre-optimisation instructions (folded away later) and the chained
      `a = b = 0` assignments remove some, so the hidden splits fall at the x200 store and after the x2D8 load. */
-struct E92C_V { volatile s32 w[0x600 / 4]; };
 
 void fn_8027E92C(S8027E92C *arg0, T_fn_8027E92C_arg1 *arg1) {
-s32 fn_8027F380(void *, s32 *, s32 *);
+s32 fn_8027F380(SFD_OBJ *, s32 *, s32 *);
 s32 fn_8027F3E8(S8027F380 *, s32 *, s32 *);
 s32 fn_8027F458(S8027F380 *, s32 *, s32 *);
 s32 fn_8027F494(S8027F380 *, s32 *, s32 *);
@@ -502,11 +501,11 @@ s32 fn_8027F518(S8027F380 *, s32 *, s32 *);
     arg1->f164 = 0;
     arg1->f168 = 0;
     arg1->f16C = 0;
-    *(s32 *)((u8 *)arg1 + (0x170 + Wr_E92C(0).v)) = 0;
-    *(s32 *)((u8 *)arg1 + (0x174 + Wr_E92C(0).v)) = 0;
-    *(s32 *)((u8 *)arg1 + (0x178 + Wr_E92C(0).v)) = 0;
-    *(s32 *)((u8 *)arg1 + (0x17C + Wr_E92C(0).v)) = 0;
-    *(s32 *)((u8 *)arg1 + (0x180 + Wr_E92C(0).v)) = 0;
+    *(s32 *)((u8 *)&arg1->f170[0] + Wr_E92C(0).v) = 0;
+    *(s32 *)((u8 *)&arg1->f170[1] + Wr_E92C(0).v) = 0;
+    *(s32 *)((u8 *)&arg1->f170[2] + Wr_E92C(0).v) = 0;
+    *(s32 *)((u8 *)&arg1->f170[3] + Wr_E92C(0).v) = 0;
+    *(s32 *)((u8 *)&arg1->f170[4] + Wr_E92C(0).v) = 0;
     arg1->f188 = arg1->f184 = 0;
     arg1->f190 = arg1->f18C = 0;
     arg1->f194 = 0;
@@ -536,24 +535,24 @@ s32 fn_8027F518(S8027F380 *, s32 *, s32 *);
     arg1->f1F4 = 0;
     arg1->f1F8 = 0;
     arg1->f1FC = 0;
-    ((struct E92C_V *)arg1)->w[0x204 / 4] = ((struct E92C_V *)arg1)->w[0x200 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x20C / 4] = ((struct E92C_V *)arg1)->w[0x208 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x214 / 4] = ((struct E92C_V *)arg1)->w[0x210 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x21C / 4] = ((struct E92C_V *)arg1)->w[0x218 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x224 / 4] = ((struct E92C_V *)arg1)->w[0x220 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x22C / 4] = ((struct E92C_V *)arg1)->w[0x228 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x234 / 4] = ((struct E92C_V *)arg1)->w[0x230 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x23C / 4] = ((struct E92C_V *)arg1)->w[0x238 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x244 / 4] = ((struct E92C_V *)arg1)->w[0x240 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x24C / 4] = ((struct E92C_V *)arg1)->w[0x248 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x254 / 4] = ((struct E92C_V *)arg1)->w[0x250 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x25C / 4] = ((struct E92C_V *)arg1)->w[0x258 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x264 / 4] = ((struct E92C_V *)arg1)->w[0x260 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x26C / 4] = ((struct E92C_V *)arg1)->w[0x268 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x274 / 4] = ((struct E92C_V *)arg1)->w[0x270 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x27C / 4] = ((struct E92C_V *)arg1)->w[0x278 / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x2AC / 4] = 0;
-    ((struct E92C_V *)arg1)->w[0x2D4 / 4] = -1;
+    arg1->f200[1] = arg1->f200[0] = 0;
+    arg1->f200[3] = arg1->f200[2] = 0;
+    arg1->f200[5] = arg1->f200[4] = 0;
+    arg1->f200[7] = arg1->f200[6] = 0;
+    arg1->f200[9] = arg1->f200[8] = 0;
+    arg1->f200[11] = arg1->f200[10] = 0;
+    arg1->f200[13] = arg1->f200[12] = 0;
+    arg1->f200[15] = arg1->f200[14] = 0;
+    arg1->f200[17] = arg1->f200[16] = 0;
+    arg1->f200[19] = arg1->f200[18] = 0;
+    arg1->f200[21] = arg1->f200[20] = 0;
+    arg1->f200[23] = arg1->f200[22] = 0;
+    arg1->f200[25] = arg1->f200[24] = 0;
+    arg1->f200[27] = arg1->f200[26] = 0;
+    arg1->f200[29] = arg1->f200[28] = 0;
+    arg1->f200[31] = arg1->f200[30] = 0;
+    arg1->f2AC = 0;
+    arg1->f2D4 = -1;
     arg1->f2E8 = -5;
     arg1->f2EC = 0;
     arg1->f2F0 = 1;
@@ -577,7 +576,7 @@ s32 fn_8027F518(S8027F380 *, s32 *, s32 *);
     arg1->f2C8 = -1;
     arg1->f2CC = 0;
     arg1->f2D0 = -1;
-    arg1->f2D8 = ((struct E92C_V *)arg1)->w[0x2AC / 4];
+    arg1->f2D8 = arg1->f2AC;
     arg1->f2E4 = 0;
     arg1->f2F4 = -1;
     arg1->f2F8 = 0;
@@ -678,7 +677,7 @@ void fn_8027EDBC(void) {
     s32 SFLIB_CheckHn(void *);
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
-    s32 fn_8027F380(void *, s32 *, s32 *);
+    s32 fn_8027F380(SFD_OBJ *, s32 *, s32 *);
     extern SFD_TRACER *lbl_8047726C[];
     extern SFLIB_WORK lbl_80477270;
     extern u8 lbl_80415534[];
@@ -686,8 +685,8 @@ void fn_8027EDBC(void) {
     s32 y;
     M2C_UNK lockB;
     M2C_UNK lockA;
-    s32 (*cb)(void *, s32 *, s32 *);
-    u8 *state;
+    s32 (*cb)(SFD_OBJ *, s32 *, s32 *);
+    SFLIB_WORK *state;
     s32 step;
     void **slots;
     s32 i;
@@ -700,16 +699,16 @@ void fn_8027EDBC(void) {
     s32 *px;
     u8 *message;
 
-    state=(u8 *)&lbl_80477270;
+    state=&lbl_80477270;
     px=&x;
     py=&y;
-    ((SFLIB_WORK *)state)->tim.vcnt++;
-    slots = (void **) (state + 0x1FC);
+    state->tim.vcnt++;
+    slots = (void **) state->hn;
     message=lbl_80415534;
     for (i = 0; i < 8; i++, slots++) {
         p = *slots;
         if (SFLIB_CheckHn(p) == -1) continue;
-        step = p->x1048 * ((SFLIB_WORK *)state)->tim.x10 / p->x104C;
+        step = p->x1048 * state->tim.x10 / p->x104C;
         if (p->x54 != 4) ok = 0;
         else if (p->x5C != 0) ok = 0;
         else ok = p->plyinf.bpa == 0;
@@ -732,7 +731,7 @@ void fn_8027EDBC(void) {
         if (ok) p->x106C += step;
         if (fn_8027E748((s32) p, 0x47) != 1) continue;
         SFLIB_LockCs(&lockB);
-        cb = ((s32 (**)(void *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
+        cb = ((s32 (**)(SFD_OBJ *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
         if (cb == NULL) cb = fn_8027F380;
         cb(p, &x, &y);
         SFLIB_UnlockCs(&lockB);
@@ -892,13 +891,13 @@ s32 fn_8027F368(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-s32 fn_8027F380(void *arg0, s32 *arg1, s32 *arg2);
+s32 fn_8027F380(SFD_OBJ *arg0, s32 *arg1, s32 *arg2);
 
-s32 fn_8027F380(void *arg0, s32 *arg1, s32 *arg2) {
+s32 fn_8027F380(SFD_OBJ *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r0;
     s32 var_r3;
 
-    temp_r0 = ((S8027F380 *)arg0)->f54;
+    temp_r0 = arg0->x54;
     if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
         *arg1 = -1;
         var_r3 = 0;

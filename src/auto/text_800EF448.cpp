@@ -762,21 +762,21 @@ typedef struct T_fn_800F0104_fn_800A6B60 {
 M2C_UNK fn_800F0104(Obj803F7A8C *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
-    void *fn_800A6B60();
+    T_fn_800F0104_fn_800A6B60 *fn_800A6B60();
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     arg0->f10 = ((u8 *)lbl_803F7A8C);
     arg0->f14 = &lbl_803F7A8C[3];
     arg0->f0 = 0x4349445A;
     arg0->f34 = 0;
-    ((T_fn_800F0104_fn_800A6B60 *)fn_800A6B60())->f18 |= 0x0EF08000;
+    fn_800A6B60()->f18 |= 0x0EF08000;
     fn_8000ECA8((void *)lbl_803BC218);
     return (M2C_UNK) arg0;
 }
 
 void *fn_800F0188(Obj803F7A8C *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, s32);
-    void *fn_800A6B60();
+    T_fn_800F0104_fn_800A6B60 *fn_800A6B60();
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);

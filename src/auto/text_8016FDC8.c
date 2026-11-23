@@ -9,26 +9,6 @@
 #include "cls/S8037686C.h"
 #include "cls/S801C8D28.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T801712F8_out: object behind fn_801712F8:out (inferred from its accesses, s51) */
-#define T801712F8_out_MEMBERS \
-    u8 p0[0x30]; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    u8 p5C[0x14]; \
-    f32 f70; \
-    f32 f74; \
-    f32 f78; \
-    f32 f7C;
-typedef struct T801712F8_out { T801712F8_out_MEMBERS } T801712F8_out;
 /* S80170358: first parameter of fn_80170358 */
 /* S80170BC4: first parameter of fn_80170BC4, fn_801718B8, fn_80172034, fn_801723EC, fn_80170C50, fn_801711A0, fn_80171E40, fn_80171EE4 */
 #define S80170BC4_MEMBERS \
@@ -48,7 +28,7 @@ typedef struct S80170BC4 { S80170BC4_MEMBERS } S80170BC4;
 /* S801712F8: first parameter of fn_801712F8 */
 #define S801712F8_MEMBERS \
     u8 p0[0x50]; \
-    T801712F8_out *f50; \
+    struct Obj803EC338 *f50; \
     u8 p54[0x8]; \
     f32 f5C; \
     u8 p60[0xC]; \
@@ -272,6 +252,17 @@ extern T_lbl_8056FFC8 *lbl_8056FFC8;
 f32 fn_80381560(s32);
 
 typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
+/* CollShape8: the 0x88-byte collision query shape (fn_80174E00 init, fn_8006063C prepares .work, fn_80060E00 tests it) */
+typedef struct CollShape8 {
+    union {
+        struct { QuatA040 origin, dir; } ray; /* type 4 */
+        struct { QuatA040 c; f32 r; } sph;    /* type 0 */
+    } u;
+    u8 p20[0x20];
+    s32 type;
+    u8 p44[0x8];
+    u8 work[0x3C];
+} CollShape8;
 
 static inline QuatA040 conjugateA040(const QuatA040 *q) {
  QuatA040 r; r.x=-q->x; r.y=-q->y; r.z=-q->z; r.w=q->w; return r;
@@ -599,7 +590,7 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
     T_lbl_8056FFBC_f60 *w; void *p;
     s32 saved;
     f32 radius, len, s, best, dx, dz, vx, vz;
-    u8 shape[0x88];
+    CollShape8 shape;
     s32 hit[5];
     Ray8 ray;
     Hit8 hitA, hitB;
@@ -630,7 +621,7 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
     fn_803A1100(&c78, &c78);
     lbl_8056FFBC->f60->fF4 |= 8;
     lbl_8056FFBC->f60->fF4 &= ~0x10;
-    fn_80174E00(shape, 3);
+    fn_80174E00(&shape, 3);
     assignA040(&ray.origin, &rot);
     fn_803A1240(&t18, &pos, &rot);
     c48 = t18;
@@ -641,13 +632,13 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
     ray.dir.x *= s;
     ray.dir.y *= s;
     ray.dir.z *= s;
-    *(Ray8 *)shape = ray;
-    ((Obj804038C0 *)shape)->f40 = 4;
-    fn_8006063C(shape + 0x4C, shape);
+    *(Ray8 *)&shape.u.ray = ray;
+    shape.type = 4;
+    fn_8006063C(shape.work, &shape);
     w = lbl_8056FFBC->f60;
     p = w;
     if (w) p = (u8 *)w + 0x104;
-    res = (QuatA040 *)fn_80060E00((s32)(w->f48), p, (s32)shape, (s32)hit, 1);
+    res = (QuatA040 *)fn_80060E00((s32)(w->f48), p, (s32)&shape, (s32)hit, 1);
     if (res) {
         best = ((T_fn_80170570_res *)res)->f24;
         assignA040(&hitA.p, &res[0]);
@@ -682,13 +673,13 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
             ray.dir.x *= s;
             ray.dir.y *= s;
             ray.dir.z *= s;
-            *(Ray8 *)shape = ray;
-            ((Obj804038C0 *)shape)->f40 = 4;
-            fn_8006063C(shape + 0x4C, shape);
+            *(Ray8 *)&shape.u.ray = ray;
+            shape.type = 4;
+            fn_8006063C(shape.work, &shape);
             w = lbl_8056FFBC->f60;
             p = w;
             if (w) p = (u8 *)w + 0x104;
-            res = (QuatA040 *)fn_80060E00((s32)(w->f48), p, (s32)shape, (s32)hit, 1);
+            res = (QuatA040 *)fn_80060E00((s32)(w->f48), p, (s32)&shape, (s32)hit, 1);
             if (res) {
                 assignA040(&hitB.p, &res[0]);
                 assignA040(&hitB.n, &res[1]);
@@ -711,7 +702,7 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
     dz = pos.z - rot.z;
     dx = pos.x - rot.x;
     arg0->f70 = fn_80381544(10430.3779f * (f32)asin(dx, dz));
-    fn_80174E6C(shape, -1);
+    fn_80174E6C(&shape, -1);
 }
 
 void fn_80170BC4(S80170BC4 *arg0, void *arg1);
@@ -956,7 +947,7 @@ M2C_UNK fn_803A1308(void *,void *,void *,f32);
 f32 mtx[12],pos[4],rot[4];
 u32 move[4];
 f32 t;
-Obj803FBC00 *cam; T_fn_801723EC_q *data; T801712F8_out *out;
+Obj803FBC00 *cam; T_fn_801723EC_q *data; Obj803EC338 *out;
 s32 sum,angle;
 u16 start;
 cam=lbl_8056FFBC->f68;
@@ -991,15 +982,15 @@ out->f70=rot[0];
 out->f74=rot[1];
 out->f78=rot[2];
 out->f7C=rot[3];
-((Obj803EC338 *)out)->f90=rot[0];
-((Obj803EC338 *)out)->f94=rot[1];
-((Obj803EC338 *)out)->f98=rot[2];
-((Obj803EC338 *)out)->f9C=rot[3];
-((Obj803EC338 *)out)->f80=rot[0];
-((Obj803EC338 *)out)->f84=rot[1];
-((Obj803EC338 *)out)->f88=rot[2];
-((Obj803EC338 *)out)->f8C=rot[3];
-((Obj803EC338 *)out)->fAC=1;
+out->f90=rot[0];
+out->f94=rot[1];
+out->f98=rot[2];
+out->f9C=rot[3];
+out->f80=rot[0];
+out->f84=rot[1];
+out->f88=rot[2];
+out->f8C=rot[3];
+out->fAC=1;
 out=arg0->f50;
 out->f30=pos[0];
 out->f34=pos[1];
@@ -1008,12 +999,12 @@ out->f3C=pos[3];
 out->f50=pos[0];
 out->f54=pos[1];
 out->f58=pos[2];
-((Obj803EC338 *)out)->f5C=pos[3];
+out->f5C=pos[3];
 out->f40=pos[0];
 out->f44=pos[1];
 out->f48=pos[2];
 out->f4C=pos[3];
-((Obj803EC338 *)out)->f6C=1;
+out->f6C=1;
 }
 }
 
@@ -1546,7 +1537,7 @@ M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg
     u32 off, i, count;
     s32 flags;
     f32 radius, distance, y, cur;
-    u8 shape[0x88];
+    CollShape8 shape;
     CollCapsule cap2, cap;
     s32 hit[5];
     Ray8 ray;
@@ -1567,7 +1558,7 @@ M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg
     fn_803A1240(&t88, arg1, arg2);
     c128 = t88;
     fn_803A1100(&c128, &c128);
-    fn_80174E00(shape, 3);
+    fn_80174E00(&shape, 3);
     assignA040(&ray.origin, obj2);
     fn_803A12B0(&t68, &c128, radius);
     cE8 = t68;
@@ -1576,14 +1567,14 @@ M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg
     fn_803A11D0(&t58, &cF8, &cE8);
     c108 = t58;
     assignA040(&ray.dir, &c108);
-    *(Ray8 *) shape = ray;
-    ((Obj804038C0 *)shape)->f40 = 4;
-    fn_8006063C(shape + 0x4C, shape);
+    *(Ray8 *)&shape.u.ray = ray;
+    shape.type = 4;
+    fn_8006063C(shape.work, &shape);
     if (arg3 != 0 && type == 0) {
         world = lbl_8056FFBC->f60;
         p = world;
         if (world) p = (u8 *) world + 0x104;
-        res = (T_fn_801727E0_res *)(fn_80060E00((s32) (world->f48), p, (s32) shape, (s32) hit, 1));
+        res = (T_fn_801727E0_res *)(fn_80060E00((s32) (world->f48), p, (s32)&shape, (s32) hit, 1));
         if (res) {
             { f32 z=arg1->f8 - arg2->f8; f32 x=arg1->f0 - arg2->f0; c128.y=0.0f; c128.x=x; c128.z=z; c128.w=1.0f; }
             fn_803A1100(&c128, &c128);
@@ -1602,14 +1593,14 @@ M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg
         sph170.c.z = arg1->f8;
         sph170.c.w = arg1->fC;
         sph170.r = 2.0f * radius;
-        *(QuatA040 *) shape = sph170.c;
-        ((Obj804038C0 *)shape)->f10 = sph170.r;
-        ((Obj804038C0 *)shape)->f40 = 0;
-        fn_8006063C(shape + 0x4C, shape);
+        shape.u.sph.c = sph170.c;
+        shape.u.sph.r = sph170.r;
+        shape.type = 0;
+        fn_8006063C(shape.work, &shape);
         world = lbl_8056FFBC->f60;
         p = world;
         if (world) p = (u8 *) world + 0x104;
-        res = (T_fn_801727E0_res *)(fn_80060E00((s32) (world->f48), p, (s32) shape, (s32) hit, 0));
+        res = (T_fn_801727E0_res *)(fn_80060E00((s32) (world->f48), p, (s32)&shape, (s32) hit, 0));
         if (res) {
             hitShape = res->f78;
             if (hitShape->f40 == 0) {
@@ -1674,13 +1665,13 @@ M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg
         fn_803A1240(&t28, arg1, arg2);
         cB8 = t28;
         assignA040(&ray.dir, &cB8);
-        *(Ray8 *) shape = ray;
-        ((Obj804038C0 *)shape)->f40 = 4;
-        fn_8006063C(shape + 0x4C, shape);
+        *(Ray8 *)&shape.u.ray = ray;
+        shape.type = 4;
+        fn_8006063C(shape.work, &shape);
         world = lbl_8056FFBC->f60;
         p = world;
         if (world) p = (u8 *) world + 0x104;
-        res = (T_fn_801727E0_res *)(fn_80060E00((s32) (world->f48), p, (s32) shape, (s32) hit, 1));
+        res = (T_fn_801727E0_res *)(fn_80060E00((s32) (world->f48), p, (s32)&shape, (s32) hit, 1));
         if (res) {
             fn_803A12B0(&t18, res->f10, radius);
             c98 = t18;
@@ -1689,7 +1680,7 @@ M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg
             assignA040(obj1, &cA8);
         }
     }
-    fn_80174E6C(shape, -1);
+    fn_80174E6C(&shape, -1);
 }
 
 M2C_UNK fn_80173150(Obj804037E8 *arg0) {

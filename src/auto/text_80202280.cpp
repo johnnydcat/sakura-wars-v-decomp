@@ -31,7 +31,12 @@ typedef struct T802030EC_arg1 { T802030EC_arg1_MEMBERS } T802030EC_arg1;
 typedef struct T80203208_arg1 { T80203208_arg1_MEMBERS } T80203208_arg1;
 /* T80203324_p: object behind fn_80203324:p (inferred from its accesses, s51) */
 #define T80203324_p_MEMBERS \
-    u8 p0[0xA0]; \
+    u8 p0[0x74]; \
+    s32 f74; \
+    s32 f78; \
+    s32 f7C; \
+    s32 f80; \
+    u8 p84[0x1C]; \
     f32 fA0; \
     u8 pA4[0x4C]; \
     u32 fF0;
@@ -1253,7 +1258,7 @@ reset:
             fn_80096DC8((arg0->f98->f38)->f4, 2, &textId0, &enabled0); }
             fn_8000CD34(4, 0, 0);
             p = (T80203324_p *)fn_80096C94((arg0->f98->f38)->f0);
-            ((s32 *)p)[0x74/4] &= 0xFFFFFF; ((s32 *)p)[0x78/4] &= 0xFFFFFF; ((s32 *)p)[0x7c/4] &= 0xFFFFFF; ((s32 *)p)[0x80/4] &= 0xFFFFFF;
+            p->f74 &= 0xFFFFFF; p->f78 &= 0xFFFFFF; p->f7C &= 0xFFFFFF; p->f80 &= 0xFFFFFF;
             p = (T80203324_p *)fn_80096C94((arg0->f98->f38)->f0);
             p->fA0 = 0.0f;
             p->fF0 |= 0x80000000;
@@ -1301,11 +1306,11 @@ reset:
         }
         alpha = __cvt_fp2unsigned(255.0f * (1.0f - arg0->f1130 / 15.0f));
         p = (T80203324_p *)fn_80096C94((arg0->f98->f38)->f0);
-        ((s32 *)p)[0x74/4] &= 0xFFFFFF;
-        ((s32 *)p)[0x74/4] |= alpha << 24;
-        ((s32 *)p)[0x78/4] = (((s32 *)p)[0x78/4] & 0xFFFFFF) | (alpha << 24);
-        ((s32 *)p)[0x7c/4] = (((s32 *)p)[0x7c/4] & 0xFFFFFF) | (alpha << 24);
-        ((s32 *)p)[0x80/4] = (((s32 *)p)[0x80/4] & 0xFFFFFF) | (alpha << 24);
+        p->f74 &= 0xFFFFFF;
+        p->f74 |= alpha << 24;
+        p->f78 = (p->f78 & 0xFFFFFF) | (alpha << 24);
+        p->f7C = (p->f7C & 0xFFFFFF) | (alpha << 24);
+        p->f80 = (p->f80 & 0xFFFFFF) | (alpha << 24);
         if (arg0->f1130 > 0.0f)break;
         arg0->f1130 = 0.0f;
         arg0->f58++;
@@ -1518,11 +1523,11 @@ confirm:
         if(arg0->f1130<0.0f) arg0->f1130=0.0f;
         alpha=__cvt_fp2unsigned(255.0f*(arg0->f1130/15.0f));
         p=(T80203324_p *)fn_80096C94((arg0->f98->f38)->f0);
-        ((s32 *)p)[0x74/4]&=0xffffff;
-        ((s32 *)p)[0x74/4]|=alpha<<24;
-        ((s32 *)p)[0x78/4]=(((s32 *)p)[0x78/4]&0xffffff)|(alpha<<24);
-        ((s32 *)p)[0x7c/4]=(((s32 *)p)[0x7c/4]&0xffffff)|(alpha<<24);
-        ((s32 *)p)[0x80/4]=(((s32 *)p)[0x80/4]&0xffffff)|(alpha<<24);
+        p->f74&=0xffffff;
+        p->f74|=alpha<<24;
+        p->f78=(p->f78&0xffffff)|(alpha<<24);
+        p->f7C=(p->f7C&0xffffff)|(alpha<<24);
+        p->f80=(p->f80&0xffffff)|(alpha<<24);
         if(arg0->f1130>0.0f)break;
         arg0->f58++;
     case 22:

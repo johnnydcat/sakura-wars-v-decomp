@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cpp/Obj803DFE00.hpp"
+#include "nw4r/snd_AxManager.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -149,10 +150,6 @@ if(arg1>0) fn_80017884(arg0);
 return arg0;
 }
 
-typedef struct T_fn_800E1720_p {
-    u8 pad0[0x1C];
-    f32 f1C;
-} T_fn_800E1720_p;
 void fn_800E1720(Obj803EDC48 *arg0) {
     s32 fn_80010EB0(void);
     void fn_80011CAC(s32, s32);
@@ -187,6 +184,7 @@ void fn_800E1720(Obj803EDC48 *arg0) {
     s32 r;
     f32 f, f31;
     Obj803DFE00V *p;
+    AxManager *ax;
     Obj803DFE00V *q;
     u32 flags;
     T_fn_800E1720_fp *fp;
@@ -247,12 +245,12 @@ void fn_800E1720(Obj803EDC48 *arg0) {
         }
         arg0->f48 = (f32) fn_80011CF4(0);
         arg0->f4C = (f32) fn_80011CF4(1);
-        p = (Obj803DFE00V *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
-        r = ((s32)p->f24);
-        if (p->f28 >= r) {
-            f = p->f20;
+        ax = (AxManager *)GetInstance__Q44nw4r3snd6detail9AxManagerFv();
+        r = ax->mMasterVolume.mFrame;
+        if (ax->mMasterVolume.mCounter >= r) {
+            f = ax->mMasterVolume.mTarget;
         } else {
-            f = ((T_fn_800E1720_p *)p)->f1C + ((f32) p->f28 * (p->f20 - ((T_fn_800E1720_p *)p)->f1C)) / (f32) r;
+            f = ax->mMasterVolume.mOrigin + ((f32) ax->mMasterVolume.mCounter * (ax->mMasterVolume.mTarget - ax->mMasterVolume.mOrigin)) / (f32) r;
         }
         arg0->f50 = f;
         fn_80011CE8(0, 0.0f);

@@ -2,48 +2,6 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8024AADC_u T_fn_8024AADC_u;
-typedef struct T_fn_8024AADC_v T_fn_8024AADC_v;
-typedef struct T_fn_8024AADC_p T_fn_8024AADC_p;
-typedef struct T_fn_8024AED8_u T_fn_8024AED8_u;
-typedef struct T_fn_8024AED8_v T_fn_8024AED8_v;
-typedef struct T_fn_8024AED8_p T_fn_8024AED8_p;
-#define T_fn_8024AADC_u_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_8024AADC_u { T_fn_8024AADC_u_MEMBERS };
-#define T_fn_8024AADC_v_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_8024AADC_v { T_fn_8024AADC_v_MEMBERS };
-#define T_fn_8024AADC_p_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_8024AADC_p { T_fn_8024AADC_p_MEMBERS };
-#define T_fn_8024AED8_u_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_8024AED8_u { T_fn_8024AED8_u_MEMBERS };
-#define T_fn_8024AED8_v_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_8024AED8_v { T_fn_8024AED8_v_MEMBERS };
-#define T_fn_8024AED8_p_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_fn_8024AED8_p { T_fn_8024AED8_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -56,6 +14,9 @@ f32 lbl_8046D100[256];
 f32 lbl_8046D500[256];
 u32 lbl_8046D900[2]; /* saved GQR (fn_80249E70 stores it at lbl_8046C500+0x1400) */
 
+/* colour conversion table filled by fn_8024AADC / fn_8024AED8: per 8-bit value one 4-float entry for Y, U and V */
+typedef struct CSC_ENT { f32 f0; f32 f4; f32 f8; f32 fC; } CSC_ENT;
+typedef struct CSC_TBL { CSC_ENT y[256]; CSC_ENT u[256]; CSC_ENT v[256]; } CSC_TBL;
 typedef const s32 *Arg8024B4D8;
 
 #pragma push
@@ -867,85 +828,65 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, LutEntry *arg3) {
     }
 }
 
-typedef struct T_fn_8024AADC_arg0_e0 {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-    f32 fC;
-} T_fn_8024AADC_arg0_e0;
-
-typedef struct T_fn_8024AADC_arg0 {
-    T_fn_8024AADC_arg0_e0 f0[1];
-} T_fn_8024AADC_arg0;
-void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
-u8 *u=(u8*)arg0+0x1000;
-u8 *v=(u8*)arg0+0x2000;
+void fn_8024AADC(CSC_TBL *arg0,u32 arg1,u32 arg2,u32 arg3) {
+CSC_ENT *u=arg0->u;
+CSC_ENT *v=arg0->v;
 s32 i,j,k;
-u8 *p;
+CSC_ENT *p;
 f32 x;
 for(i=0;i<256;i++){
-((T_fn_8024AADC_u *)u)->fC=2.017f*(f32)(i-128)+0.5f;
-((T_fn_8024AADC_u *)u)->f8=-0.392f*(f32)(i-128)+0.5f;
-((T_fn_8024AADC_u *)u)->f4=0.0f;((T_fn_8024AADC_u *)u)->f0=0.0f;
-((T_fn_8024AADC_v *)v)->fC=0.0f;
-((T_fn_8024AADC_v *)v)->f8=-0.813f*(f32)(i-128)+0.5f;
-((T_fn_8024AADC_v *)v)->f4=1.596f*(f32)(i-128)+0.5f;
-((T_fn_8024AADC_v *)v)->f0=0.0f;
-u+=16;v+=16;
+u->fC=2.017f*(f32)(i-128)+0.5f;
+u->f8=-0.392f*(f32)(i-128)+0.5f;
+u->f4=0.0f;u->f0=0.0f;
+v->fC=0.0f;
+v->f8=-0.813f*(f32)(i-128)+0.5f;
+v->f4=1.596f*(f32)(i-128)+0.5f;
+v->f0=0.0f;
+u=(CSC_ENT *)((u8 *)u+sizeof(CSC_ENT));v=(CSC_ENT *)((u8 *)v+sizeof(CSC_ENT)); /* a byte step: u++ changes the loop code */
 }
-p=arg0;
+p=arg0->y;
 for(i=0;i<9;i++){
-((T_fn_8024AADC_p *)p)->fC=0.0f;((T_fn_8024AADC_p *)p)->f8=0.0f;((T_fn_8024AADC_p *)p)->f4=0.0f;((T_fn_8024AADC_p *)p)->f0=(f32)arg1;p+=16;
+p->fC=0.0f;p->f8=0.0f;p->f4=0.0f;p->f0=(f32)arg1;p++;
 }
 for(j=9;j<134;j++){
 x=2.3181818f*((f32)j-16.0f<0.0f?0.0f:((f32)j-16.0f>lbl_803CE960[0]?lbl_803CE960[0]:(f32)j-16.0f))+0.5f;
-(((T_fn_8024AADC_arg0 *)arg0)->f0[j].fC)=x;(((T_fn_8024AADC_arg0 *)arg0)->f0[j].f8)=x;(((T_fn_8024AADC_arg0 *)arg0)->f0[j].f4)=x;(((T_fn_8024AADC_arg0 *)arg0)->f0[j].f0)=(f32)arg2;
+arg0->y[j].fC=x;arg0->y[j].f8=x;arg0->y[j].f4=x;arg0->y[j].f0=(f32)arg2;
 }
-p=(u8*)arg0+0x860;
+p=&arg0->y[134];
 for(k=134;k<256;k++){
 x=2.3181818f*(251.0f-(f32)k<0.0f?0.0f:(251.0f-(f32)k>lbl_803CE960[0]?lbl_803CE960[0]:251.0f-(f32)k))+0.5f;
-((T_fn_8024AADC_p *)p)->fC=x;((T_fn_8024AADC_p *)p)->f8=x;((T_fn_8024AADC_p *)p)->f4=x;((T_fn_8024AADC_p *)p)->f0=(f32)arg3;p+=16;
+p->fC=x;p->f8=x;p->f4=x;p->f0=(f32)arg3;p++;
 }
 }
 
-typedef struct T_fn_8024AED8_arg0_e0 {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-    f32 fC;
-} T_fn_8024AED8_arg0_e0;
-
-typedef struct T_fn_8024AED8_arg0 {
-    T_fn_8024AED8_arg0_e0 f0[1];
-} T_fn_8024AED8_arg0;
-void fn_8024AED8(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
-u8 *u=(u8*)arg0+0x1000;
-u8 *v=(u8*)arg0+0x2000;
+void fn_8024AED8(CSC_TBL *arg0,u32 arg1,u32 arg2,u32 arg3) {
+CSC_ENT *u=arg0->u;
+CSC_ENT *v=arg0->v;
 s32 i,j,k;
-u8 *p;
+CSC_ENT *p;
 f32 x;
 for(i=0;i<256;i++){
-((T_fn_8024AED8_u *)u)->fC=2.01723218f*(f32)(i-128);
-((T_fn_8024AED8_u *)u)->f8=-0.391607136f*(f32)(i-128);
-((T_fn_8024AED8_u *)u)->f4=0.0f;((T_fn_8024AED8_u *)u)->f0=0.0f;
-((T_fn_8024AED8_v *)v)->fC=0.0f;
-((T_fn_8024AED8_v *)v)->f8=-0.812812448f*(f32)(i-128);
-M2C_FIELD(v,f32*,4)=1.59602666f*(f32)(i-128);
-((T_fn_8024AED8_v *)v)->f0=0.0f;
-u+=16;v+=16;
+u->fC=2.01723218f*(f32)(i-128);
+u->f8=-0.391607136f*(f32)(i-128);
+u->f4=0.0f;u->f0=0.0f;
+v->fC=0.0f;
+v->f8=-0.812812448f*(f32)(i-128);
+v->f4=1.59602666f*(f32)(i-128);
+v->f0=0.0f;
+u=(CSC_ENT *)((u8 *)u+sizeof(CSC_ENT));v=(CSC_ENT *)((u8 *)v+sizeof(CSC_ENT)); /* a byte step: u++ changes the loop code */
 }
-p=arg0;
+p=arg0->y;
 for(i=0;i<48;i++){
-((T_fn_8024AED8_p *)p)->fC=-18.1301365f;((T_fn_8024AED8_p *)p)->f8=-18.1301365f;((T_fn_8024AED8_p *)p)->f4=-18.1301365f;((T_fn_8024AED8_p *)p)->f0=(f32)arg1;p+=16;
+p->fC=-18.1301365f;p->f8=-18.1301365f;p->f4=-18.1301365f;p->f0=(f32)arg1;p++;
 }
 for(j=48;j<130;j++){
 x=4.6363635f*((f32)j-68.0f<0.0f?0.0f:((f32)j-68.0f>lbl_803CE960[0]?lbl_803CE960[0]:(f32)j-68.0f))+0.5f;
-(((T_fn_8024AED8_arg0 *)arg0)->f0[j].fC)=x;(((T_fn_8024AED8_arg0 *)arg0)->f0[j].f8)=x;(((T_fn_8024AED8_arg0 *)arg0)->f0[j].f4)=x;(((T_fn_8024AED8_arg0 *)arg0)->f0[j].f0)=(f32)arg2;
+arg0->y[j].fC=x;arg0->y[j].f8=x;arg0->y[j].f4=x;arg0->y[j].f0=(f32)arg2;
 }
-p=(u8*)arg0+0x820;
+p=&arg0->y[130];
 for(k=130;k<256;k++){
 x=2.2972972f*(247.0f-(f32)k<0.0f?0.0f:(247.0f-(f32)k>lbl_803CE960[0]?lbl_803CE960[0]:247.0f-(f32)k))+0.5f;
-((T_fn_8024AED8_p *)p)->fC=x;((T_fn_8024AED8_p *)p)->f8=x;((T_fn_8024AED8_p *)p)->f4=x;((T_fn_8024AED8_p *)p)->f0=(f32)arg3;p+=16;
+p->fC=x;p->f8=x;p->f4=x;p->f0=(f32)arg3;p++;
 }
 }
 

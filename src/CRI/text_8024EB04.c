@@ -13,10 +13,6 @@
     s32 f4C4; \
     s32 f4C8;
 typedef struct S8024EC00 { S8024EC00_MEMBERS } S8024EC00;
-/* S8024EC90_child: pointer type inferred from use (tinf): fn_8024EC90:child, fn_8024ED58:child, fn_8024EE30:obj */
-#define S8024EC90_child_MEMBERS \
-    void *f0;
-typedef struct S8024EC90_child { S8024EC90_child_MEMBERS } S8024EC90_child;
 /* S8024EFDC_p: first parameter of pointer type inferred from use (tinf): fn_8024EFDC:p, pointer type inferred from use (tinf): fn_8024F338:p */
 #define S8024EFDC_p_MEMBERS \
     u8 p0[0xE0]; \
@@ -60,7 +56,7 @@ s32 SJ_SearchTag(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3);
 
 void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2);
 
-s32 mwPlyFxGetCompoMode(s32 arg0) {
+s32 mwPlyFxGetCompoMode(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(s32 *);
     extern s8 lbl_803CF0A8[];
@@ -69,10 +65,10 @@ s32 mwPlyFxGetCompoMode(s32 arg0) {
         MWSFSVM_Error((s32) (lbl_803CF0A8 + 0x201));
         return 0;
     }
-    return ((MWPLY_OBJ *)arg0)->compo_fix;
+    return arg0->compo_fix;
 }
 
-void MWSFSFX_SetOutBufSize(s32 arg0, s32 arg1, s32 arg2) {
+void MWSFSFX_SetOutBufSize(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(s32 *);
     void fn_80286900(void *, s32, s32);
@@ -84,7 +80,7 @@ void MWSFSFX_SetOutBufSize(s32 arg0, s32 arg1, s32 arg2) {
         MWSFSVM_Error((s32) (lbl_803CF0A8 + 0x232));
         return;
     }
-    temp_r31 = ((MWPLY_OBJ *)arg0)->sfx;
+    temp_r31 = arg0->sfx;
     fn_80286900(temp_r31, arg1, arg2);
     fn_8028690C(temp_r31, 0);
 }
@@ -125,17 +121,11 @@ s32 fn_8024EC00(S8024EC00 *arg0) {
     return var_r3;
 }
 
-typedef struct T8024EC90_e {
-    u8 p0[0xC];
-    void (*fC)(void *);
-    u8 p10[0x4];
-    void (*f14)(void *);
-} T8024EC90_e;
 void fn_8024EC90(MWPLY_OBJ *arg0) {
-    S8024EC90_child *child = arg0->x4C0;
+    SJ child = arg0->x4C0;
 
     if (child != NULL) {
-        ((T8024EC90_e *)child->f0)->fC(child);
+        SJ_Destroy(child);
     }
 }
 
@@ -171,10 +161,10 @@ void fn_8024ED3C(MWPLY_OBJ *arg0) {
 }
 
 void fn_8024ED58(MWPLY_OBJ *arg0) {
-    S8024EC90_child *child = arg0->x4C0;
+    SJ child = arg0->x4C0;
 
     if (child != NULL) {
-        ((T8024EC90_e *)child->f0)->f14(child);
+        SJ_Reset(child);
     }
 }
 
@@ -208,21 +198,14 @@ void fn_8024ED78(MWPLY_OBJ *arg0) {
 
 void fn_8024EE30(MWPLY_OBJ *arg0);
 
-typedef struct T8024EE30_vt {
-    u8 p0[0x14];
-    void (*f14)(void*);
-    void (*f18)(void*,s32,s32,s32*);
-    u8 p1C[0x4];
-    void (*f20)(void*,s32,s32*);
-    s32 (*f24)(void*,s32);
-} T8024EE30_vt;
 void fn_8024EE30(MWPLY_OBJ *arg0) {
 M2C_UNK memcpy();
 s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
 extern s8 lbl_803CF0A8[];
 s32 fn_80280D10(s32,s32,s32,s32);
 
- s32 in[2], out[2], buf[2];
+ s32 in[2], out[2];
+ SJCK buf;
  s32 n, mode, flag;
  struct SJ_OBJ *obj=arg0->x4C0;
  n=SJ_GetNumData(obj, 1);
@@ -233,8 +216,8 @@ s32 fn_80280D10(s32,s32,s32,s32);
  memcpy(arg0->x4CC,(void*)out[0],out[1]);
  arg0->x4DC=(s32)arg0->x4CC;
  arg0->x4E0=out[1]; arg0->x4D8=1;
- ((T8024EE30_vt *)(*(void**)obj))->f18(obj,1,0x7FFFFFFF,buf);
- ((T8024EE30_vt *)(*(void**)obj))->f20(obj,0,buf);
+ SJ_GetChunk(obj,1,0x7FFFFFFF,&buf);
+ SJ_PutChunk(obj,0,&buf);
  SJ_Reset(obj);
  return;
  }

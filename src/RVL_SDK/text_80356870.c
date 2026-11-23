@@ -2,7 +2,18 @@
 #include "common.h"
 #include "revolution/esp.h"
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct V__OSInitPlayTime___OSExpireAlarm { u8 p0[0x8]; s64 f8; } V__OSInitPlayTime___OSExpireAlarm;
+/* OSAlarm (OS library alarm, 0x30 bytes) */
+typedef struct OSAlarm OSAlarm;
+struct OSAlarm {
+    /* 0x00 */ void (*handler)(OSAlarm *alarm, void *context);
+    /* 0x04 */ u32 tag;
+    /* 0x08 */ s64 fire;
+    /* 0x10 */ OSAlarm *prev;
+    /* 0x14 */ OSAlarm *next;
+    /* 0x18 */ s64 period;
+    /* 0x20 */ s64 start;
+    /* 0x28 */ void *userData;
+};
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80357050_params T_fn_80357050_params;
 #define T_fn_80357050_params_MEMBERS \
@@ -81,7 +92,7 @@ s32 __OSReadStateFlags(void *arg0);
 s32 __OSCreateNandbootInfo(void);
 
 s32 __OSWriteNandbootInfo(s32 *arg0);
-u8 __OSExpireAlarm[48] __attribute__((aligned(8)));
+OSAlarm __OSExpireAlarm;
 s64 __OSExpireTime;
 void (*__OSExpireCallback)(void);
 s32 __OSExpireSetExpiredFlag;
@@ -304,11 +315,11 @@ success:
  {
  if(type==0) {} else if(type==1) {
  if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
- OSCreateAlarm(__OSExpireAlarm);
+ OSCreateAlarm(&__OSExpireAlarm);
  duration=PlayTimeWithGrace((u32)remain,20);
  rate=*(u32 *)0x800000F8>>2;
- OSSetAlarm(__OSExpireAlarm,duration*rate,__OSPlayTimeAlarmExpired);
- __OSExpireTime=((V__OSInitPlayTime___OSExpireAlarm *)__OSExpireAlarm)->f8;
+ OSSetAlarm(&__OSExpireAlarm,duration*rate,__OSPlayTimeAlarmExpired);
+ __OSExpireTime=__OSExpireAlarm.fire;
  OSReport("PlayTime: %d seconds left\n",remain);
  }
  }
@@ -328,7 +339,7 @@ void __OSRelaunchTitle(s32 arg0) {
  u32 count=1;
  s32 expired,remain,ret;
  void *ticket,*views,*buffer;
- u8 *params;
+ T_fn_80357050_params *params;
  OSSetArenaLo(0x81280000);OSSetArenaHi(0x812F0000);
  if(ESP_InitLib()!=0)__OSReturnToMenuForError();
  if(ESP_GetTitleId(title)!=0)__OSReturnToMenuForError();
@@ -348,12 +359,12 @@ void __OSRelaunchTitle(s32 arg0) {
  __OSGetPlayTime(ticket,&expired,&remain);
  if(remain==0){__OSWriteExpiredFlag();__OSReturnToMenuForError();}
  }
- buffer=OSAllocFromMEM1ArenaLo(0x2000,64);params=(u8*)buffer+0xFE0;
+ buffer=OSAllocFromMEM1ArenaLo(0x2000,64);params=(T_fn_80357050_params *)((u8*)buffer+0xFE0);
  memset(buffer,0,0x2000);
- ((T_fn_80357050_params *)params)->f18=title[0];
- ((T_fn_80357050_params *)params)->fA=OSGetAppType();
- ((T_fn_80357050_params *)params)->fB=1;
- ((T_fn_80357050_params *)params)->fC=arg0|0x80000000;
+ params->f18=title[0];
+ params->fA=OSGetAppType();
+ params->fB=1;
+ params->fC=arg0|0x80000000;
  __OSCreateNandbootInfo();__OSWriteNandbootInfo((s32*)params);
  __OSReadStateFlags(flags);flags[5]=3;__OSWriteStateFlags(flags);
  if(ESP_LaunchTitle(title[0],ticket)!=0)__OSReturnToMenuForError();

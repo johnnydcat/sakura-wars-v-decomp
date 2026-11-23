@@ -2,6 +2,8 @@
 #include "common.h"
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
+/* RibbonVtx_800582EC: one 0x18-byte vertex of the strip at Obj803E6BB8.f6C (position, texture coordinate s at 0x10) */
+typedef struct RibbonVtx_800582EC { f32 x, y, z, w; f32 s; f32 t; } RibbonVtx_800582EC;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_Obj803E6BB8_2C_f2C T_Obj803E6BB8_2C_f2C;
 typedef struct T_Obj803E6BB8_2C_f30 T_Obj803E6BB8_2C_f30;
@@ -202,7 +204,7 @@ void fn_8002359C(void *arg0);
 void *fn_800582EC(Obj803E6BB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(Obj803E6BB8 *,f32*,f32*);
 
-u8 *v;
+T_fn_800582EC_v *v;
 u32 i,mask;
 u32 count,groups,divisor,quotient;
 T_Obj803E6BB8_2C *data; void *values;
@@ -224,7 +226,7 @@ arg0->f148=quotient;
 value=SwapF32Pair_8005F35C((f32*)arg0->f2C+1);
 arg0->f14C=0.0f!=value;
 if(quotient==0) {arg0->f144=arg0->f74;arg0->f148=1;}
-zero=0.0f;v=(u8 *)&arg0->f84;i=0;
+zero=0.0f;v=(T_fn_800582EC_v *)&arg0->f84;i=0;
 goto dispatch;
 for(;;) {
 case0:
@@ -232,12 +234,12 @@ values=arg0->f2C->f1C->f4;mask=2;goto body;
 case1: values=arg0->f2C->f20->f4;mask=4;goto body;
 case2: values=arg0->f2C->f24->f4;mask=8;
 body:
-SetTrackVec4_800582EC((f32*)(v+0x10),SwapF32p_8004747C((f32*)values+3),SwapF32p_8004747C((f32*)values+5),SwapF32p_8004747C((f32*)values+7),SwapF32p_8004747C((f32*)values+9));
-SetTrackVec4_800582EC((f32*)(v+0x20),SwapF32p_8004747C((f32*)values+4),SwapF32p_8004747C((f32*)values+6),SwapF32p_8004747C((f32*)values+8),SwapF32p_8004747C((f32*)values+10));
-fn_80059C58(arg0,(f32*)(v+0x20),(f32*)(v+0x10));
-if(zero!=((T_fn_800582EC_v *)v)->f20||zero!=((T_fn_800582EC_v *)v)->f24||zero!=((T_fn_800582EC_v *)v)->f28||zero!=((T_fn_800582EC_v *)v)->f2C) arg0->f0|=mask;
-else {((T_fn_800582EC_v *)v)->f0=((T_fn_800582EC_v *)v)->f10;((T_fn_800582EC_v *)v)->f4=((T_fn_800582EC_v *)v)->f14;((T_fn_800582EC_v *)v)->f8=((T_fn_800582EC_v *)v)->f18;((T_fn_800582EC_v *)v)->fC=((T_fn_800582EC_v *)v)->f1C;}
-i++;v+=0x30;
+SetTrackVec4_800582EC(&v->f10,SwapF32p_8004747C((f32*)values+3),SwapF32p_8004747C((f32*)values+5),SwapF32p_8004747C((f32*)values+7),SwapF32p_8004747C((f32*)values+9));
+SetTrackVec4_800582EC(&v->f20,SwapF32p_8004747C((f32*)values+4),SwapF32p_8004747C((f32*)values+6),SwapF32p_8004747C((f32*)values+8),SwapF32p_8004747C((f32*)values+10));
+fn_80059C58(arg0,&v->f20,&v->f10);
+if(zero!=v->f20||zero!=v->f24||zero!=v->f28||zero!=v->f2C) arg0->f0|=mask;
+else {v->f0=v->f10;v->f4=v->f14;v->f8=v->f18;v->fC=v->f1C;}
+i++;v++;
 dispatch:
 if(i==0)goto case0; /* goto ladder: a switch compiles to a different compare sequence */
 if(i==1)goto case1;
@@ -412,7 +414,7 @@ T_fn_80058CF0_texture *texture;
 u32 frame;
 u32 frames;
 s32 remaining;
-u8 *vertices;
+RibbonVtx_800582EC *vertices;
 u32 i;
 T_Obj803E6BB8_28 *data;
 s32 count;
@@ -441,20 +443,20 @@ fn_8036E2B0();
 fn_8036E4CC(1,1);
 fn_8036E624(1);
 remaining=(s32)arg0->f74;
-vertices=(u8*)arg0->f6C;
+vertices=(RibbonVtx_800582EC *)arg0->f6C;
 zero=0.0f;
 for(i=0;i<arg0->f144;i++){
 fn_8036E4D0((s32)texture,frame);
 fn_8036E664((s32)arg0->f30);
 if(i!=arg0->f144-1)count=arg0->f148*2+2;
 else count=(remaining-1)*2+2;
-((Obj803E6BB8_f6C *)vertices)->f10=zero;
-((Obj803E6BB8_f6C *)vertices)->f28=zero;
-M2C_FIELD(vertices+count*0x18,f32*,-0x20)=arg0->f180;
-M2C_FIELD(vertices+count*0x18,f32*,-8)=arg0->f180;
+vertices[0].s=zero;
+vertices[1].s=zero;
+vertices[count-2].s=arg0->f180;
+vertices[count-1].s=arg0->f180;
 fn_8036E6F8((s32)vertices,count,count);
 remaining-=arg0->f148;
-vertices+=(arg0->f148<<1)*0x18;
+vertices+=arg0->f148<<1;
 frame++;
 if(frame>=frames)frame=0;
 }
