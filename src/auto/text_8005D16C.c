@@ -19,22 +19,23 @@ typedef struct Obj803E6E38_f2C { Obj803E6E38_f2C_MEMBERS } Obj803E6E38_f2C;
     u16 f56;
 typedef struct Obj803E6E38_f28 { Obj803E6E38_f28_MEMBERS } Obj803E6E38_f28;
 /* Obj803E6E38: vtable lbl_803E6E38 (auto/text_8005D16C.c); ctor/dtor fn_8005D16C; alloc size 0x50 */
-#define Obj803E6E38_MEMBERS \
-    union { u32 f0; f32 f0_f; }; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x4]; \
-    s32 f14; \
-    u8 p18[0xC]; \
-    struct Obj803E6E38_f24 *f24; \
-    Obj803E6E38_f28 *f28; \
-    Obj803E6E38_f2C *f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
+typedef struct Obj803E6E38 {
+    union { u32 f0; f32 f0_f; };
+    union { f32 f4; void *f4_1; };
+    f32 f8;
+    f32 fC;
+    u8 p10[0x4];
+    s32 f14;
+    u8 p18[0xC];
+    struct Obj803E6E38_f24 *f24;
+    Obj803E6E38_f28 *f28;
+    Obj803E6E38_f2C *f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
     f32 f3C;
-typedef struct Obj803E6E38 { Obj803E6E38_MEMBERS } Obj803E6E38;
+    u8 f40[0x10];
+} Obj803E6E38;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6E38_f24 Obj803E6E38_f24;
 #define Obj803E6E38_f24_MEMBERS \
@@ -114,10 +115,6 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-typedef struct T_fn_8005D16C_arg0 {
-    u8 pad0[0x4];
-    void * f4;
-} T_fn_8005D16C_arg0;
 M2C_UNK fn_8005D16C(Obj803E6E38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     u32 raw;
@@ -126,7 +123,7 @@ M2C_UNK fn_8005D16C(Obj803E6E38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
     zero = 0.0f;
-    ((T_fn_8005D16C_arg0 *)arg0)->f4 = lbl_803E6E38;
+    arg0->f4_1 = lbl_803E6E38;
     arg0->f38 = zero;
     arg0->f34 = zero;
     arg0->f30 = zero;
@@ -191,7 +188,7 @@ void fn_8005D2F8(Obj803E6E38 *arg0, f32 farg0) {
     if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (0.0f != farg0) && ((arg0->f0 & 1) != 0)) {
         fn_8005D4A0(arg0);
     }
-    fn_803A12B0(&sp8, (char *) arg0 + 0x40, farg0);
+    fn_803A12B0(&sp8, (char *)arg0->f40, farg0);
     sp18 = sp8;
     arg0->f30 = sp18.x;
     arg0->f34 = sp18.y;
@@ -270,7 +267,7 @@ void fn_8005D4A0(Obj803E6E38 *arg0) {
         off = converted + base;
         break;
     }
-    SetVec4_80031B38((Obj803E6E38 *)((u8 *)arg0 + 0x40), fn_8005D62C(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->fC)), fn_8005D62C(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f4), SwapF32p_8004747C(&arg0->f2C->f10)), fn_8005D62C(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->f14)), 1.0f);
+    SetVec4_80031B38((Obj803E6E38 *)&arg0->f40, fn_8005D62C(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->fC)), fn_8005D62C(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f4), SwapF32p_8004747C(&arg0->f2C->f10)), fn_8005D62C(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->f14)), 1.0f);
 }
 
 f32 fn_8005D62C(Obj803E6E38 *arg0, s32 arg1, f32 farg0, f32 farg1);

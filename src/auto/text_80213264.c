@@ -28,7 +28,7 @@ typedef struct S80213CA4 { S80213CA4_MEMBERS } S80213CA4;
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    u8 *f94; \
+    S80213CA4 *f94; \
     s32 f98; \
     s32 f9C;
 typedef struct Obj8040B4BC { Obj8040B4BC_MEMBERS } Obj8040B4BC;
@@ -44,22 +44,12 @@ typedef struct Obj8040B4BC { Obj8040B4BC_MEMBERS } Obj8040B4BC;
 typedef struct Obj8040B4C8 { Obj8040B4C8_MEMBERS } Obj8040B4C8;
 #include "cls/Obj80439F90.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj8040B4BC_f94 Obj8040B4BC_f94;
 typedef struct Obj8040B4C8_f94 Obj8040B4C8_f94;
 typedef struct T_fn_802133E0_chunk T_fn_802133E0_chunk;
 typedef struct T_fn_802133E0_buffer T_fn_802133E0_buffer;
-typedef struct T_fn_802133E0_copy T_fn_802133E0_copy;
 typedef struct T_fn_802137F0_owner T_fn_802137F0_owner;
 typedef struct T_fn_802137F0_sys T_fn_802137F0_sys;
 typedef struct T_fn_80213CA4_data T_fn_80213CA4_data;
-typedef struct T_fn_80213EF4_data T_fn_80213EF4_data;
-#define Obj8040B4BC_f94_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    u32 f8; \
-    u16 fC; \
-    u16 fE;
-struct Obj8040B4BC_f94 { Obj8040B4BC_f94_MEMBERS };
 #define Obj8040B4C8_f94_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
@@ -74,13 +64,6 @@ struct T_fn_802133E0_chunk { T_fn_802133E0_chunk_MEMBERS };
     void *f0; \
     s32 f4;
 struct T_fn_802133E0_buffer { T_fn_802133E0_buffer_MEMBERS };
-#define T_fn_802133E0_copy_MEMBERS \
-    u32 f0; \
-    u32 f4; \
-    u32 f8; \
-    u16 fC; \
-    u16 fE;
-struct T_fn_802133E0_copy { T_fn_802133E0_copy_MEMBERS };
 #define T_fn_802137F0_owner_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -89,26 +72,13 @@ struct T_fn_802133E0_copy { T_fn_802133E0_copy_MEMBERS };
     u32 f88; \
     u32 f8C;
 struct T_fn_802137F0_owner { T_fn_802137F0_owner_MEMBERS };
-#define T_fn_802137F0_sys_MEMBERS \
-    u8 p0[0xBC]; \
-    struct T_fn_802137F0_owner *fBC;
-struct T_fn_802137F0_sys { T_fn_802137F0_sys_MEMBERS };
+typedef struct T_fn_802137F0_sys { u8 p0[0xBC]; union { struct T_fn_802137F0_owner *fBC; void *fBC_1; }; } T_fn_802137F0_sys;
 #define T_fn_80213CA4_data_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
 struct T_fn_80213CA4_data { T_fn_80213CA4_data_MEMBERS };
-#define T_fn_80213EF4_data_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u32 f8;
-struct T_fn_80213EF4_data { T_fn_80213EF4_data_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_802137F0_sys_2 T_fn_802137F0_sys_2;
-#define T_fn_802137F0_sys_2_MEMBERS \
-    u8 p0[0xBC]; \
-    void *fBC;
-struct T_fn_802137F0_sys_2 { T_fn_802137F0_sys_2_MEMBERS };
 extern void *lbl_8040B3C0[];
 extern void *lbl_8040B458[];
 extern void *lbl_8040B4A4[];
@@ -233,7 +203,7 @@ void fn_8000D82C(void*);void fn_803AEFF4(void*,s32);void *fn_8037EDD0(void*,cons
 s32 fn_800D9760(void);void *fn_800D9724(void);
 extern char lbl_803C96B0[];extern u8 lbl_803E7A88[];
 u8 buffer[0x114];u8 path[0x30];s32 error,invalid,success;
-u8 *chunk; Obj8040B4BC_f94 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; T_fn_802133E0_copy *copy;void *dest;
+T_fn_802133E0_chunk *chunk; S80213CA4 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; S80213CA4 *copy;void *dest;
 switch(arg0->f58) {
 case -1:
 fail:
@@ -241,23 +211,23 @@ arg0->f58=1;
 fn_800179FC(arg0,lbl_803C96B0);
 arg0->f9C=-1;error=-1;fn_8009429C(arg0,&error);return;
 case 0:
-arg0->f94=(u8 *)(fn_8008F528(3));
-capacity=fn_8008F504(3);data=(Obj8040B4BC_f94 *)arg0->f94;
+arg0->f94=(S80213CA4 *)(fn_8008F528(3));
+capacity=fn_8008F504(3);data=arg0->f94;
 arg0->f98=capacity;arg0->f9C=0;
 if(!((u8 *)data) || (u32)capacity<=0x20) {invalid=-1;fn_8009429C(arg0,&invalid);return;}
 data->f0=0x41535650;data->f4=0;data->f8=0x10000000;
 data->fE=0;data->fC=0;
 arg0->f9C=0x10;
-chunk=((u8 *)data)+swapSaveWord(data->f8);
-((T_fn_802133E0_chunk *)chunk)->f0=0;
-chunk[4]=fn_80010730();chunk[5]=0;chunk[6]=0;chunk[7]=0;
-((T_fn_802133E0_chunk *)chunk)->f8=0;((T_fn_802133E0_chunk *)chunk)->fC=0;
+chunk=(T_fn_802133E0_chunk *)(((u8 *)data)+swapSaveWord(data->f8));
+chunk->f0=0;
+((u8 *)chunk)[4]=fn_80010730();((u8 *)chunk)[5]=0;((u8 *)chunk)[6]=0;((u8 *)chunk)[7]=0;
+chunk->f8=0;chunk->fC=0;
 position=arg0->f9C+0x10;arg0->f9C=position;
-result=fn_800A3420(fn_800A6B18(),arg0->f94+position,arg0->f98-position);
+result=fn_800A3420(fn_800A6B18(),((u8 *)arg0->f94)+position,arg0->f98-position);
 used=arg0->f9C+result;limit=arg0->f98;
 arg0->f9C=used;
 if(used>limit || result<=0)goto fail;
-if(!fn_800A41FC(fn_800A6B60(),arg0->f94+used,limit-used))goto fail;
+if(!fn_800A41FC(fn_800A6B60(),((u8 *)arg0->f94)+used,limit-used))goto fail;
 arg0->f58++;return;
 case 1:
 result=fn_800A42D4(fn_800A6B60());
@@ -265,15 +235,15 @@ position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 2:
-result=fn_80071328(fn_80095D1C(0x114),arg0->f94+arg0->f9C);
+result=fn_80071328(fn_80095D1C(0x114),((u8 *)arg0->f94)+arg0->f9C);
 position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 manager=fn_80095D1C(0x100d);
 position=arg0->f9C;
-result=fn_801D3280(manager,arg0->f94+position,2,arg0->f98-position);
+result=fn_801D3280(manager,((u8 *)arg0->f94)+position,2,arg0->f98-position);
 used2=arg0->f9C+result;limit2=arg0->f98;arg0->f9C=used2;
 if(used2>limit2||result<=0)goto fail;
-result=fn_801D3280(manager,arg0->f94+used2,0,limit2-used2);
+result=fn_801D3280(manager,((u8 *)arg0->f94)+used2,0,limit2-used2);
 position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
@@ -281,17 +251,17 @@ case 3:
 fn_803AEEB8(path);((Obj80439F90 *)path)->f0=lbl_803E7A88;
 SaveManagerPath(fn_80095D08(),path,lbl_803C96B0+0x14);
 fn_803AE0A4(buffer,path,0,0x40000);
-copy=(T_fn_802133E0_copy *)(arg0->f94+arg0->f9C);
+copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
 bytes=((T_fn_802133E0_buffer *)buffer)->f4;
 if((arg0->f9C+=bytes)>arg0->f98||bytes<=0) {
 fn_8000D82C(((T_fn_802133E0_buffer *)buffer)->f0);fn_803AEFF4(path,0);goto fail;}
 fn_8037EDD0(copy,((T_fn_802133E0_buffer *)buffer)->f0,((T_fn_802133E0_buffer *)buffer)->f4);
 fn_8000D82C(((T_fn_802133E0_buffer *)buffer)->f0);fn_803AEFF4(path,0);
-copy=(T_fn_802133E0_copy *)(arg0->f94+arg0->f9C);
+copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
 if((arg0->f9C+=0x10)>arg0->f98)goto fail;
 copy->f0=0x454f4643;copy->f4=0;copy->f8=0x10000000;
 copy->fE=0;copy->fC=0;
-((Obj8040B4BC_f94 *)((void *)arg0->f94))->f4=swapSaveWord(arg0->f9C-0x10);
+arg0->f94->f4=swapSaveWord(arg0->f9C-0x10);
 capacity=fn_800D9760();dest=fn_800D9724();
 if(!dest || capacity<arg0->f9C)goto fail;
 fn_8037EDD0(dest,(void *)arg0->f94,arg0->f9C);
@@ -348,7 +318,7 @@ assigned=copy;param=&owner->f88;fn_8009497C(arg0,owner,3,&param);arg0->f58++;bre
 case 3:
 {u8 *data=arg0->f94;
 chunk=swapSaveWord(((Obj8040B4C8_f94 *)data)->f8)+data+0x10;}
-owner=(T_fn_802137F0_owner *)(void*)fn_800A6B60();owner->f4|=0x8000;
+owner=(T_fn_802137F0_owner *)fn_800A6B60();owner->f4|=0x8000;
 p=fn_800A8C9C(chunk,0x53535645,0);if(!fn_800A440C(fn_800A6B60(),p))goto recover;
 fn_800BF4E8(arg0->fA0);arg0->f58++;break;
 case 4:
@@ -365,11 +335,11 @@ arg0->f58=10;
 {void *child=arg0->fA0;if(child){
 ((Obj803DFE00V*)child)->m800074F8();
 arg0->fA0=0;}}
-{T_fn_802137F0_sys *sys =(T_fn_802137F0_sys *)(u8*)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0+0x1c;
+{T_fn_802137F0_sys *sys =(T_fn_802137F0_sys *)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0+0x1c;
 owner=sys->fBC;if(owner&&--owner->f8==0)fn_8037D0E8(owner,0);
 if(p&&*(char*)p){len=strlen((char*)p);
-if(!p||len<=0)name=0;else name=fn_803ACD98((void**)(((u8 *)sys)+0xbc),(char*)p,len,0);
-((T_fn_802137F0_sys_2 *)sys)->fBC=name;}
+if(!p||len<=0)name=0;else name=fn_803ACD98((void**)(&sys->fBC),(char*)p,len,0);
+sys->fBC_1=name;}
 else sys->fBC=0;
 fn_80094904(arg0,sys,0x10001000);}arg0->f58++;break;
 case 11:
@@ -459,7 +429,7 @@ s32 fn_801D3280(s32,void*,s32,s32);
 M2C_UNK fn_8000ED4C(char*,...);
 extern char lbl_803C96B0[];
 s32 total=0;
-T_fn_80213EF4_data *data =(T_fn_80213EF4_data *)((u8*)arg0+0x10);
+T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)((u8*)arg0+0x10);
 s32 result;
 s32 manager;
 arg0->f0=0x41535653;
@@ -559,12 +529,12 @@ typedef struct S3 {
 
 void fn_80214264(void) {
     extern const S3 lbl_803C9750;
-    S3 *d = (S3 *)((s32 *)((M2C_UNK *)lbl_8040B3C0));
+    S3 *d = (S3 *)lbl_8040B3C0;
     d[0].c = 0;
-    *(S3 *)((u8 *)d + 8) = *(S3 *)((u8 *)lbl_8040B4A4);
-    *(S3 *)((u8 *)d + 0x1C) = *(S3 *)((u8 *)lbl_8040B4B0);
-    *(S3 *)((u8 *)d + 0x30) = *(S3 *)((u8 *)lbl_8040B4BC);
-    *(S3 *)((u8 *)d + 0x44) = *(S3 *)((u8 *)lbl_8040B4C8);
+    *(S3 *)(&d->c) = *(S3 *)lbl_8040B4A4;
+    *(S3 *)((u8 *)d + 0x1C) = *(S3 *)lbl_8040B4B0;
+    *(S3 *)((u8 *)d + 0x30) = *(S3 *)lbl_8040B4BC;
+    *(S3 *)((u8 *)d + 0x44) = *(S3 *)lbl_8040B4C8;
     *(S3 *)((u8 *)d + 0x58) = lbl_803C9750;
 }
 

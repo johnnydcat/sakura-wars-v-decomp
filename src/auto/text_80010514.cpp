@@ -38,21 +38,6 @@ typedef struct S80010404 { S80010404_MEMBERS } S80010404;
     u8 p0[0x8]; \
     s32 f8;
 typedef struct S80010468 { S80010468_MEMBERS } S80010468;
-/* S8001047C: first parameter of fn_8001047C */
-#define S8001047C_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S8001047C { S8001047C_MEMBERS } S8001047C;
-/* S80010490: first parameter of fn_80010490 */
-#define S80010490_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S80010490 { S80010490_MEMBERS } S80010490;
-/* S800104A4: first parameter of fn_800104A4 */
-#define S800104A4_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct S800104A4 { S800104A4_MEMBERS } S800104A4;
 /* S80010500: first parameter of fn_80010500 */
 #define S80010500_MEMBERS \
     u8 p0[0x4]; \
@@ -193,14 +178,14 @@ s32 fn_80010404(S80010404 *arg0);
 void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2);
 void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8001047C(S8001047C *arg0, s32 arg1);
-s32 fn_8001047C(S8001047C *arg0, s32 arg1);
+s32 fn_8001047C(S80010468 *arg0, s32 arg1);
+s32 fn_8001047C(S80010468 *arg0, s32 arg1);
 
-void fn_80010490(S80010490 *arg0, s32 arg1, s32 arg2);
-void fn_80010490(S80010490 *arg0, s32 arg1, s32 arg2);
+void fn_80010490(S80010468 *arg0, s32 arg1, s32 arg2);
+void fn_80010490(S80010468 *arg0, s32 arg1, s32 arg2);
 
-s32 fn_800104A4(S800104A4 *arg0, s32 arg1);
-s32 fn_800104A4(S800104A4 *arg0, s32 arg1);
+s32 fn_800104A4(S80010468 *arg0, s32 arg1);
+s32 fn_800104A4(S80010468 *arg0, s32 arg1);
 
 void fn_800104B8(Obj803DFC40 *arg0);
 void fn_800104B8(Obj803DFC40 *arg0);
@@ -428,7 +413,7 @@ void fn_800109EC(Obj803DFC40 *arg0) {
     u32 off;
     s32 busy;
 
-    info = (T_fn_800109EC_info *)(void *) fn_80017BB0();
+    info = (T_fn_800109EC_info *)fn_80017BB0();
     switch (arg0->f34) {
     case -1:
     error:

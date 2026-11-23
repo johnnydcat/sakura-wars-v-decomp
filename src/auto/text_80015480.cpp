@@ -209,7 +209,7 @@ void *fn_80015480(Obj803DFCF0 *arg0) {
 void *fn_80015504(Obj803DFCF0 *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_80015570(void *, void *);
+    void fn_80015570(Obj803DFCF0 *, void *);
 
     if (arg0 != 0) {
         arg0->f10 = lbl_803DFCF0;
@@ -222,7 +222,7 @@ void *fn_80015504(Obj803DFCF0 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80015570(void * unused0, void * unused1) {
+void fn_80015570(Obj803DFCF0 *unused0, void * unused1) {
 
 }
 
@@ -266,7 +266,7 @@ void *fn_803ABBE4(void *, u32, void *);
  arg0->f64=((u32)arg0->f44)-1;
  arg0->f50=6;
  case 6:
- ((VTask**)((void **)arg0->f48))[arg0->f64]->v11();
+ ((VTask**)arg0->f48)[arg0->f64]->v11();
  if(arg0->f40[arg0->f64].name)
  fn_8000ECA8(lbl_803B7268,arg0->f40[arg0->f64].name);
  else fn_8000ECA8(lbl_803B7268+0x15);

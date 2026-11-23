@@ -30,31 +30,23 @@ typedef struct S8006085C { S8006085C_MEMBERS } S8006085C;
     f32 f14; \
     f32 f18;
 typedef struct S80060A94 { S80060A94_MEMBERS } S80060A94;
-/* S80060E00: first parameter of fn_80060E00 */
-#define S80060E00_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14;
-typedef struct S80060E00 { S80060E00_MEMBERS } S80060E00;
-/* Obj803E70D0: first parameter of vtable lbl_803E70D0 (auto/text_8006063C.c); ctor/dtor fn_80060BCC, fn_80060C78, SavedNode80060E50 */
-#define Obj803E70D0_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    struct Obj803E70D0_f8 *f8; \
-    s32 fC; \
-    u32 f10; \
-    struct S_SavedNode80060E50_node *f14; \
-    u8 p18[0x88]; \
-    void *fA0; \
-    struct S80060D60_var_r31 *fA4; \
-    s32 fA8; \
-    u32 fAC; \
-    u8 pB0[0x8]; \
+/* Obj803E70D0: first parameter of fn_80060E00 */
+typedef struct Obj803E70D0 {
+    s32 f0;
+    union { void *f4; s32 f4_1; };
+    union { struct Obj803E70D0_f8 *f8; s32 f8_1; };
+    s32 fC;
+    union { u32 f10; s32 f10_1; };
+    union { struct S_SavedNode80060E50_node *f14; s32 f14_1; };
+    u8 f18[0x88];
+    struct S80060C20 *fA0;
+    struct S80060D60_var_r31 *fA4;
+    s32 fA8;
+    u32 fAC;
+    u8 pB0[0x8];
     void *fB8;
-typedef struct Obj803E70D0 { Obj803E70D0_MEMBERS } Obj803E70D0;
+} Obj803E70D0;
+/* Obj803E70D0: first parameter of vtable lbl_803E70D0 (auto/text_8006063C.c); ctor/dtor fn_80060BCC, fn_80060C78, SavedNode80060E50 */
 /* Obj803E70D0_f8: pointer type inferred from use (tinf): pointee of Obj803E70D0.f8 */
 #define Obj803E70D0_f8_MEMBERS \
     u32 f0; \
@@ -89,10 +81,11 @@ typedef struct T_SavedNode80060E50_group T_SavedNode80060E50_group;
     u8 p0[0x40]; \
     s32 f40;
 struct T_fn_8006063C_arg1 { T_fn_8006063C_arg1_MEMBERS };
-#define T_fn_800606C4_arg1_MEMBERS \
-    u8 p0[0x20]; \
+typedef struct T_fn_800606C4_arg1 {
+    u8 p0[0x10];
+    u8 f10[0x10];
     f32 f20;
-struct T_fn_800606C4_arg1 { T_fn_800606C4_arg1_MEMBERS };
+} T_fn_800606C4_arg1;
 #define T_fn_800607BC_arg1_MEMBERS \
     u8 p0[0x30]; \
     s32 f30;
@@ -164,7 +157,7 @@ f32 fn_80377728(void *,void *);
 
 Vec4_80048EF0 sp38,sp28,sp18,sp8;
 f32 r;
-fn_803A11D0(&sp18,arg1,(char *)arg1+0x10);
+fn_803A11D0(&sp18,arg1,(char *)arg1->f10);
 sp28=sp18;
 fn_803A12B0(&sp8,&sp28,0.5f);
 sp38=sp8;
@@ -247,7 +240,7 @@ if (p[4]>0.0f) x=p[0]+p[4]; else x=p[0];
 }
 
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };
-static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,void *b,s32 c) { return a->test(b,c); } 
+static inline s32 TestCollision80060E50(CollisionNode80060E50 *a,S_SavedNode80060E50_node *b,s32 c) { return a->test(b,c); } 
 
 s32 fn_80060A8C(void *a, void *b) {
     return 1;
@@ -283,7 +276,7 @@ void *fn_80060BCC(Obj803E70D0 *arg0) {
     M2C_UNK fn_80061720(void *);
 
     arg0->fB8 = lbl_803E70D0;
-    fn_80061720((char *) arg0 + 0x18);
+    fn_80061720((char *)arg0->f18);
     arg0->fA0 = 0;
     arg0->fA4 = 0;
     arg0->fA8 = 0;
@@ -314,7 +307,7 @@ void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->fB8 = lbl_803E70D0;
         fn_80060CE8(arg0);
-        temp_r3 = (u8 *) arg0 + 0x18;
+        temp_r3 = (u8 *)&arg0->f18;
         if (temp_r3 != NULL) {
             fn_800617C8(temp_r3, 0);
         }
@@ -331,7 +324,7 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
     S80060C20 *e;
     S80060C20 *next;
 
-    e = (S80060C20 *)arg0->fA0;
+    e = arg0->fA0;
     while (e != NULL) {
         next = e->f88;
         if (e != NULL) {
@@ -340,7 +333,7 @@ M2C_UNK fn_80060CE8(Obj803E70D0 *arg0) {
         }
         e = next;
     }
-    arg0->fA0 = NULL;
+    arg0->fA0 = 0;
     arg0->fA4 = (S80060D60_var_r31 *)NULL;
 }
 
@@ -350,7 +343,7 @@ void *fn_80060D60(Obj803E70D0 *arg0) {
     S80060D60_var_r31 *var_r31;
 
     if (((s32)arg0->fAC & 4) && arg0->fA4 != NULL) {
-        var_r31 = (S80060D60_var_r31 *)((void *) fn_8000D760(0x8C));
+        var_r31 = (S80060D60_var_r31 *)fn_8000D760(0x8C);
         if (var_r31 != NULL) {
             fn_80061720(var_r31);
         }
@@ -360,7 +353,7 @@ void *fn_80060D60(Obj803E70D0 *arg0) {
         arg0->fA4->f88 = var_r31;
         arg0->fA4 = arg0->fA4->f88;
     } else {
-        var_r31 = (S80060D60_var_r31 *)((u8 *) arg0 + 0x18);
+        var_r31 = (S80060D60_var_r31 *)&arg0->f18;
         arg0->fA4 = var_r31;
     }
     var_r31->f84 = 0;
@@ -368,21 +361,21 @@ void *fn_80060D60(Obj803E70D0 *arg0) {
     return var_r31;
 }
 
-void fn_80060E00(S80060E00 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void fn_80060E00(Obj803E70D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80060CE8(Obj803E70D0 *arg0);
-    void *fn_80060E50(void *);
+    void *fn_80060E50(Obj803E70D0 *);
     arg0->f0 = arg4;
-    arg0->f8 = arg1;
+    arg0->f8_1 = arg1;
     arg0->fC = arg3;
-    arg0->f4 = arg2;
-    arg0->f10 = 0;
-    arg0->f14 = 0;
-    fn_80060CE8((Obj803E70D0 *)arg0);
+    arg0->f4_1 = arg2;
+    arg0->f10_1 = 0;
+    arg0->f14_1 = 0;
+    fn_80060CE8(arg0);
     fn_80060E50(arg0);
 }
 
 static inline void *SavedNode80060E50(Obj803E70D0 *self,T_SavedNode80060E50_group *group, u32 i) {
-    void *node;
+    S_SavedNode80060E50_node *node;
     if (i == self->f10) {
         node = self->f14;
         if (node) return node;
@@ -390,32 +383,32 @@ static inline void *SavedNode80060E50(Obj803E70D0 *self,T_SavedNode80060E50_grou
     return group->f48;
 }
 
-void *fn_80060E50(void *arg0) {
+void *fn_80060E50(Obj803E70D0 *arg0) {
  s32 fn_8035F198(void); s32 fn_8035F190(void);
  void fn_8035F194(s32); void fn_8035F18C(s32);
  s32 fn_80061D94(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
- u32 count; s32 sel; u32 offset; S_SavedNode80060E50_node *node; void *self;
+ u32 count; s32 sel; u32 offset; S_SavedNode80060E50_node *node; Obj803E70D0 *self;
  s32 old1; s32 old2; S80060D60_var_r31 *old; S80060D60_var_r31 *result; u32 i; T_SavedNode80060E50_group *group;
  self=arg0;
- old1=fn_8035F198(); fn_8035F194(((Obj803E70D0 *)self)->fAC&8);
- old2=fn_8035F190(); fn_8035F18C(((Obj803E70D0 *)self)->fAC&16);
- old=((Obj803E70D0 *)self)->fA4; result=(S80060D60_var_r31 *)(fn_80060D60((Obj803E70D0 *)self));
- i=((Obj803E70D0 *)self)->f10; count=((Obj803E70D0 *)self)->f8->f0;
+ old1=fn_8035F198(); fn_8035F194(self->fAC&8);
+ old2=fn_8035F190(); fn_8035F18C(self->fAC&16);
+ old=self->fA4; result=(S80060D60_var_r31 *)(fn_80060D60(self));
+ i=self->f10; count=self->f8->f0;
  offset=i*4;
  for(;i<count;offset+=4,i++) {
- sel=((Obj803E70D0 *)self)->f0;
+ sel=self->f0;
  if(sel<0||i==(u32)sel) {
- group=(T_SavedNode80060E50_group *)(*(void**)((u8*)((Obj803E70D0 *)self)->f8->f4+offset));
- node=(S_SavedNode80060E50_node *)(SavedNode80060E50((Obj803E70D0 *)self, group, i));
+ group=(T_SavedNode80060E50_group *)(*(void**)((u8*)self->f8->f4+offset));
+ node=(S_SavedNode80060E50_node *)(SavedNode80060E50(self, group, i));
  for(;node!=(void*)((u8*)group+0x70);node=node->f48) {
- if(node!=((Obj803E70D0 *)self)->f4&&TestCollision80060E50((CollisionNode80060E50 *)(((Obj803E70D0 *)self)->f4),node,((Obj803E70D0 *)self)->fC)&&
- ((((Obj803E70D0 *)self)->fAC&2)||fn_80060A8C((u8*)((Obj803E70D0 *)self)->f4+0x4C,(u8*)node+0x4C))) {
- if(!(((Obj803E70D0 *)self)->fAC&1)) {
- if(!fn_80061D94(((Obj803E70D0 *)self)->f4,node,((Obj803E70D0 *)self)->fC,(s32)result)) continue;
+ if(node!=self->f4&&TestCollision80060E50((CollisionNode80060E50 *)(self->f4),node,self->fC)&&
+ ((self->fAC&2)||fn_80060A8C((u8*)self->f4+0x4C,(u8*)node+0x4C))) {
+ if(!(self->fAC&1)) {
+ if(!fn_80061D94(self->f4,node,self->fC,(s32)result)) continue;
  result->f84=1;
  }
- ((Obj803E70D0 *)self)->f10=i; ((Obj803E70D0 *)self)->f14=node->f48;
+ self->f10=i; self->f14=node->f48;
  fn_8035F194(old1);fn_8035F18C(old2);return result;
  }
  }

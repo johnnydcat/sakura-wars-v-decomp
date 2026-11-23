@@ -116,7 +116,7 @@ void *lbl_80406F80[22] = {
     &fn_800F02DC, 0
 };  /* 0x80406F80 size 0x58 */
 
-M2C_UNK fn_801BE204(Obj80406F80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+M2C_UNK fn_801BE204(Obj80406F80 *arg0, Obj80406F80_f4C *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
@@ -125,10 +125,10 @@ M2C_UNK fn_801BE204(Obj80406F80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 src;
     s32 temp;
 
-    fn_800177E8(arg0, arg1);
-    src = arg1;
+    fn_800177E8(arg0, (s32)arg1);
+    src = (s32)arg1;
     if (arg1 != 0) {
-        src = arg1 + 0x34;
+        src = (s32)arg1 + 0x34;
     }
     fn_8019A248((s32) arg0 + 0x34, src);
     arg0->f10 = lbl_80406F80;
@@ -142,7 +142,7 @@ M2C_UNK fn_801BE204(Obj80406F80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f5C = 0.0f;
     temp = (s32)lbl_80406F08[arg2];
     if (temp != 0) {
-        fn_8000ECA8(lbl_803C45E8, ((Obj80406F80_f4C *)arg1)->f90, temp);
+        fn_8000ECA8(lbl_803C45E8, arg1->f90, temp);
     }
     return (s32) arg0;
 }

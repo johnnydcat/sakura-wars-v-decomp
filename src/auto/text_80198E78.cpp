@@ -66,7 +66,7 @@ s32 fn_800B065C(s32);
 void *fn_800BE474(void *,u32);
 void OSSleepTicks(s64);
 
-static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
+static inline BOOL Actor_IsZero(Obj80406808 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
 M2C_UNK fn_803ABC60();
 
@@ -76,12 +76,12 @@ void fn_800B469C(void *, u32);
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 
-static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
+static inline void Actor_fn_801B3A84(Obj80406808 *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     fn_801B3A84((s32) arg0, arg1);
 }
 
-static inline BOOL Actor_fn_801C113C_Is1(void *arg0) {
+static inline BOOL Actor_fn_801C113C_Is1(Obj80406808 *arg0) {
     s32 fn_801C113C(void *);
 
     return fn_801C113C(arg0) == 1;
@@ -208,15 +208,15 @@ void fn_801991B0(Obj80405C78 *arg0) {
     Actor_fn_801B3A84(arg0->f4C, arg0->f64);
     fn_800B4568(arg0->f4C->f21C, 4);
     fn_800B469C(arg0->f4C->f21C, 4);
-    owned = (Obj803DFE00V *)((Obj80406E20 *)arg0->f4C)->f228;
+    owned = (Obj803DFE00V *)arg0->f4C->f228;
     if (owned != NULL) {
         delete owned;
-        ((Obj80406E20 *)arg0->f4C)->f228 = (s32)NULL;
+        arg0->f4C->f228 = (s32)NULL;
     }
-    owned4 = (DelObj4 *)((Obj80406E20 *)arg0->f4C)->f234;
+    owned4 = (DelObj4 *)arg0->f4C->f234;
     if (owned4 != NULL) {
         delete owned4;
-        ((Obj80406E20 *)arg0->f4C)->f234 = (s32)NULL;
+        arg0->f4C->f234 = (s32)NULL;
     }
     fn_801BD2D4(arg0->f4C);
     ((void (*)(void *)) fn_801BE2D0)(arg0);
@@ -234,8 +234,8 @@ void fn_8019927C(Obj80405C78 *arg0) {
         fn_801C16CC((Obj80406E20V *) actor, arg0->f60);
     }
     fn_801B4214(arg0->f4C, 0x283C);
-    ((Obj80406E20 *)arg0->f68)->fB0 &= ~2;
-    ((Obj80406E20 *)arg0->f4C)->fB0 &= ~2;
+    arg0->f68->fB0 &= ~2;
+    arg0->f4C->fB0 &= ~2;
     count = fn_8019F364((u8 *) lbl_8056FFBC + 0x64, 0x1770);
     for (i = 0; i < count; i++) {
         obj = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 0x1770, i);
@@ -243,7 +243,7 @@ void fn_8019927C(Obj80405C78 *arg0) {
             obj->fB0 &= ~2;
         }
     }
-    ((Obj80406E20 *)arg0->f4C)->fA4 &= ~0x400000;
+    arg0->f4C->fA4 &= ~0x400000;
 }
 
 void fn_80199368(Obj80405C78 *arg0) {

@@ -243,11 +243,11 @@ s32 fn_80379958(S80379958 *arg0) {
 s32 fn_803799B4(S80379958 *arg0) {
     s32 fn_80379958(S80379958 *);
     s32 var_r31;
-    u32 var_r30;
+    u32 i;
 
     var_r31 = 0;
-    for (var_r30 = 0; var_r30 < 32; var_r30++) {
-        var_r31 |= fn_80379958(arg0) << var_r30;
+    for (i = 0; i < 32; i++) {
+        var_r31 |= fn_80379958(arg0) << i;
     }
     return var_r31;
 }

@@ -30,23 +30,23 @@ typedef struct T_T_Obj803E6538_2C_0 { T_T_Obj803E6538_2C_0_MEMBERS } T_T_Obj803E
     u32 f8;
 typedef struct T_Obj803E6538_2C { T_Obj803E6538_2C_MEMBERS } T_Obj803E6538_2C;
 /* Obj803E6538: vtable lbl_803E6538 (auto/text_8004BDE8.c); ctor/dtor fn_8004BDE8; alloc size 0x54 */
-#define Obj803E6538_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x14]; \
-    void *f1C; \
-    u8 p20[0xC]; \
-    struct T_Obj803E6538_2C *f2C; \
-    struct Obj803E6538_f30 *f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    u32 f44; \
-    struct T_Obj803E6538_48 *f48; \
-    f32 f4C; \
+typedef struct Obj803E6538 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x14];
+    struct Obj803E6538_f30 *f1C;
+    u8 p20[0xC];
+    struct T_Obj803E6538_2C *f2C;
+    struct Obj803E6538_f30 *f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    f32 f40;
+    u32 f44;
+    struct T_Obj803E6538_48 *f48;
+    f32 f4C;
     f32 f50;
-typedef struct Obj803E6538 { Obj803E6538_MEMBERS } Obj803E6538;
+} Obj803E6538;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6538_f30 Obj803E6538_f30;
 typedef struct T_fn_8004BF84_obj T_fn_8004BF84_obj;
@@ -180,7 +180,7 @@ void fn_8004BF1C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8004BDE8(Obj803E6538 *, void *, M2C_UNK, M2C_UNK);
     Obj803E6538 *ptr;
 
-    ptr = (Obj803E6538 *)(void *) fn_8001BB14(0x54);
+    ptr = (Obj803E6538 *)fn_8001BB14(0x54);
     if (ptr != NULL) {
         fn_8004BDE8(ptr, arg0, arg1, arg2);
     }
@@ -198,7 +198,7 @@ f64 atan2(f32, f32);
 T_T_Obj803E6538_2C_0 *p; T_Obj803E6538_2C *q;
 u32 i; u32 raw; u32 count;
 f32 sum; u32 u0; f32 v0; s32 ok; T_fn_8004BF84_obj *obj;
-arg0->f30 = (Obj803E6538_f30 *)arg0->f1C;
+arg0->f30 = arg0->f1C;
 while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
 arg0->f30 = arg0->f30->f1C;
 }
@@ -212,7 +212,7 @@ sum = 0.0f; ok = 1;
 raw = p->f0;
 count = ABDA_SWAP32(raw);
 for (i = 0; i < count; i++) {
-obj = ((T_8004BDE8_3 *)((void **) p->f4)[i])->f4;
+obj = (p->f4[i])->f4;
 u0 = obj->f14;
 if (ABDA_SWAP32(u0) == 0) { ok = 0; break; }
 v0 = obj->f8;
@@ -321,7 +321,7 @@ void fn_8004C408(Obj803E6538 *arg0) {
 
     list = arg0->f2C->f4;
     arg0->f3C = arg0->f40;
-    arg0->f48 = (T_Obj803E6538_48 *)((T_8004BDE8_4 *)list->f4[(s32)arg0->f44])->f4;
+    arg0->f48 = ((T_8004BDE8_4 *)list->f4[(s32)arg0->f44])->f4;
     arg0->f4C = SwapF32p_8004747C(&arg0->f48->f8);
     arg0->f40 = SwapF32p_8004747C((f32 *)arg0->f48);
     if (0.0f == arg0->f4C) {

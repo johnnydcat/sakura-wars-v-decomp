@@ -201,7 +201,7 @@ M2C_UNK fn_801B3A84(s32, s32);
 
 M2C_UNK fn_801C19FC(s32);
 
-static inline void Actor_Call19C8(void *arg0, s32 arg1) {
+static inline void Actor_Call19C8(S8011988C_p *arg0, s32 arg1) {
     M2C_UNK fn_801C19C8(void *, s32);
     fn_801C19C8(arg0, arg1);
 }
@@ -245,7 +245,7 @@ s32 fn_8011961C(Obj803FD180 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     temp_r6 = arg0->f4CC;
     if ((u32) ((Obj803FD180_f8C *)arg0->f8C)->f4 == (u32) arg0 &&
-        ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f10 != 2) {
+        lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;
         } else {
@@ -327,7 +327,7 @@ void fn_80119850(Obj803FD120 *arg0) {
 void fn_8011988C(Obj803FD120 *arg0) {
     M2C_UNK fn_803ABC68(void *);
     s32 count;
-    void *p;
+    S8011988C_p *p;
 
     fn_803ABC68(arg0);
     p = arg0->f4C;
@@ -365,10 +365,6 @@ typedef struct F5 {
 typedef struct V5 {
     Vec4f v[5];
 } V5;
-typedef struct T80119944_e {
-    u8 p0[0x90];
-    s32 f90;
-} T80119944_e;
 void fn_80119944(Obj803FD120 *arg0, s32 arg1) {
     extern const F5 lbl_803BD028;
     extern const V5 lbl_803BD040;
@@ -414,7 +410,7 @@ void fn_80119944(Obj803FD120 *arg0, s32 arg1) {
             ap = a.v;
             for (j = 0; j < 5; j++) {
                 fn_801AF724(owner, arg0->f4C->f90,
-                            ((T80119944_e *)(*objs))->f90, 0, 1, *ap, lbl_805728C0, lbl_805728C0);
+                            ((Obj803FD180_f46C *)(*objs))->f90, 0, 1, *ap, lbl_805728C0, lbl_805728C0);
                 ap++;
             }
             bp++;

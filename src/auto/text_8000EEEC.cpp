@@ -16,7 +16,7 @@ typedef struct S8000F1A8 { S8000F1A8_MEMBERS } S8000F1A8;
     s32 f34; \
     s32 f38; \
     s32 f3C; \
-    void *f40;
+    struct DelObj10 * f40;
 typedef struct Obj803DFB20 { Obj803DFB20_MEMBERS } Obj803DFB20;
 /* Obj803DFB58: vtable lbl_803DFB58 (auto/text_8000EEEC.c); ctor/dtor fn_8000F210; alloc size 0x34 */
 #define Obj803DFB58_MEMBERS \
@@ -43,11 +43,11 @@ void *fn_8001787C(s32);
 void fn_8000EEEC(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_8000EF54(Obj803DFB20 *, s32);
-    void *temp_r3;
+    Obj803DFB20 *temp_r3;
 
-    temp_r3 = fn_8001787C(0x44);
+    temp_r3 = (Obj803DFB20 *)fn_8001787C(0x44);
     if (temp_r3 != 0) {
-        fn_8000EF54((Obj803DFB20 *)temp_r3, arg0);
+        fn_8000EF54(temp_r3, arg0);
     }
 }
 
@@ -91,18 +91,18 @@ M2C_UNK fn_8000EF54(Obj803DFB20 *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     void *fn_8001480C(void *, s32);
     extern void *lbl_8056FC78;
-    s32 temp_r3;
-    void *var_r3;
+    DelObj10 *temp_r3;
+    DelObj10 *var_r3;
 
     fn_800177E8(arg0);
     arg0->f10 = (u8 *)lbl_803DFB20;
     arg0->f34 = 0;
     arg0->f38 = 0x3C;
     arg0->f3C = 0;
-    temp_r3 = fn_8000D760(0x218);
-    var_r3 = (void *) temp_r3;
+    temp_r3 = (DelObj10 *)fn_8000D760(0x218);
+    var_r3 = temp_r3;
     if (temp_r3 != 0) {
-        var_r3 = fn_8001480C((void *) temp_r3, 1);
+        var_r3 = (DelObj10 *)fn_8001480C((void *) temp_r3, 1);
     }
     arg0->f40 = var_r3;
     arg0->f0 = 0x44504453;
@@ -115,10 +115,10 @@ void *fn_8000EFE0(Obj803DFB20 *arg0, s32 arg1) {
     DelObj10 *child;
 
     if (arg0 != NULL) {
-        child = ((DelObj10 *)arg0->f40);
+        child = arg0->f40;
         arg0->f10 = (u8 *)lbl_803DFB20;
         delete child;
-        arg0->f40 = NULL;
+        arg0->f40 = 0;
         if (lbl_8056FC78 == arg0) {
             lbl_8056FC78 = NULL;
         }

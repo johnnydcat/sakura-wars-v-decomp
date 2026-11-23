@@ -2,29 +2,28 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E6338: vtable lbl_803E6338 (auto/text_80049324.c); ctor/dtor fn_80049324; alloc size 0x50 */
-#define Obj803E6338_MEMBERS \
-    u32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x14]; \
-    struct Obj803E6338_f24 *f24; \
-    struct Obj803E6338_f28 *f28; \
-    struct Obj803E6338_f2C *f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    f32 f48; \
+typedef struct Obj803E6338 {
+    union { u32 f0; f32 f0_1; };
+    union { f32 f4; void *f4_1; };
+    f32 f8;
+    f32 fC;
+    u8 p10[0x14];
+    struct Obj803E6338_f24 *f24;
+    struct Obj803E6338_f28 *f28;
+    struct Obj803E6338_f2C *f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    f32 f40;
+    f32 f44;
+    f32 f48;
     f32 f4C;
-typedef struct Obj803E6338 { Obj803E6338_MEMBERS } Obj803E6338;
+} Obj803E6338;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6338_f28 Obj803E6338_f28;
 typedef struct Obj803E6338_f24 Obj803E6338_f24;
 typedef struct Obj803E6338_f2C Obj803E6338_f2C;
-typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 #define Obj803E6338_f28_MEMBERS \
     u8 p0[0x56]; \
     u16 f56;
@@ -44,9 +43,6 @@ struct Obj803E6338_f24 { Obj803E6338_f24_MEMBERS };
     u32 f1C; \
     u32 f20;
 struct Obj803E6338_f2C { Obj803E6338_f2C_MEMBERS };
-#define T_SetVec4_80031B38_p_MEMBERS \
-    f32 f0;
-struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 extern void *lbl_803E6338[16];
 
 s32 fn_8038155C();
@@ -61,7 +57,7 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(Obj803E6338 *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
+    p->f0_1 = x;
     p->f4 = y;
     p->f8 = z;
     p->fC = w;
@@ -113,15 +109,11 @@ void fn_800233D8(void);
 
 f32 fn_800233F0(s32 arg0);
 
-typedef struct T_fn_80049324_arg0 {
-    u8 pad0[0x4];
-    void * f4;
-} T_fn_80049324_arg0;
 M2C_UNK fn_80049324(Obj803E6338 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    ((T_fn_80049324_arg0 *)arg0)->f4 = lbl_803E6338;
+    arg0->f4_1 = lbl_803E6338;
     arg0->f30 = 1.0f;
     arg0->f34 = 1.0f;
     arg0->f38 = 1.0f;

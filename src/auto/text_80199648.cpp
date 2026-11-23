@@ -69,12 +69,12 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_801996B4_arg0_MEMBERS \
-    u8 p0[0x4C]; \
-    s32 f4C; \
-    u8 p50[0x14]; \
+typedef struct T_fn_801996B4_arg0 {
+    u8 p0[0x4C];
+    Obj80406E20V *f4C;
+    u8 p50[0x14];
     s32 f64;
-struct T_fn_801996B4_arg0 { T_fn_801996B4_arg0_MEMBERS };
+} T_fn_801996B4_arg0;
 #define T_fn_80199718_tbl_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_80199718_tbl_f18 *f18; \
@@ -121,7 +121,7 @@ extern T_lbl_8056FF88 *lbl_8056FF88;
 
 s32 fn_801B3688(const void *, s32);
 
-static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
+static inline BOOL Actor_IsOne(T_Obj80405CD0_4C *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
 
 s32 fn_801B2D10(void *, s32);
 
@@ -215,11 +215,11 @@ void fn_801996B0(void) {
 
 M2C_UNK fn_8000CD34(s32, s32, s32);
 void fn_801996B4(T_fn_801996B4_arg0 *arg0) {
-    fn_801C19FC(arg0->f4C);
+    fn_801C19FC((s32)arg0->f4C);
     if (arg0->f64 != 0) {
         fn_8000CD34(0x1B, 0, 0);
     }
-    ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x24);
+    arg0->f4C->m8019A3D0(0x24);
 }
 
 typedef struct T_fn_80199718_f50 {
@@ -258,7 +258,7 @@ void fn_80199718(Obj80405CD0 *arg0) {
     void **it;
     struct {u32 value;} i;
     T80199718_data *actor;
-    void *current;
+    T_fn_80199718_current *current;
     s32 ok;
     s32 id;
     f32 offset;
@@ -304,7 +304,7 @@ void fn_80199718(Obj80405CD0 *arg0) {
         arg0->f60++;
     case 1:
         if (!(arg0->f48 & 0x21)) {
-            current = (list->fB50[arg0->f6C]);
+            current = (T_fn_80199718_current *)((list->fB50[arg0->f6C]));
             if (!(arg0->f48 & 9)) {
                 s32 animId;
                 it = (void **)arg0->f4C;
@@ -313,17 +313,17 @@ void fn_80199718(Obj80405CD0 *arg0) {
                 } else {
                     u32 idx = fn_801B2D10(it, 0x13);
                     T_fn_80199718_tbl *tbl = ((S80199718_it *)it)->f21C;
-                    u8 *e;
+                    T_fn_80199718_e *e;
                     if (idx >= tbl->f18->f8) {
                         e = 0;
                     } else {
-                        e = tbl->f1C + idx * 0xC;
+                        e = (T_fn_80199718_e *)(tbl->f1C + idx * 0xC);
                     }
                     if (e != 0) {
-                        if (e[9] == 0) {
+                        if (((u8 *)e)[9] == 0) {
                             animId = 0;
                         } else {
-                            animId = ((T_fn_80199718_e *)e)->f4;
+                            animId = e->f4;
                         }
                     } else {
                         animId = 0;
@@ -331,12 +331,12 @@ void fn_80199718(Obj80405CD0 *arg0) {
                 }
                 actor = (T80199718_data *)fn_801B3700(arg0->f4C, (void *)animId, 0x13, 0);
                 if (actor != NULL) {
-                    fn_801B3040(actor, ((T_fn_80199718_current *)current)->f90, -1);
+                    fn_801B3040(actor, current->f90, -1);
                     actor->fFC = 0.0f;
                 }
             }
-            if (((T_fn_80199718_current *)current)->f464 != NULL) {
-                fn_801B6AC4(((T_fn_80199718_current *)current)->f464);
+            if (current->f464 != NULL) {
+                fn_801B6AC4(current->f464);
             }
             if (!(arg0->f48 & 0x11)) {
                 fn_801A0C20(((T_fn_80199718_NULL *)(lbl_8056FF88 != NULL ? lbl_8056FF88->f9C : NULL))->f48, 0x14, 0, 1, -1, 0.0f);
@@ -344,20 +344,20 @@ void fn_80199718(Obj80405CD0 *arg0) {
             if (!(arg0->f48 & 0x101)) {
                 fn_801C19C8(arg0->f4C, 2);
             }
-            if (current == arg0->f4C) {
+            if ((void *)current == arg0->f4C) {
                 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x25);
             }
         }
         {
-            void *p = arg0->f4C;
-            s32 kind = ((T_Obj80405CD0_4C *)p)->f94;
+            T_Obj80405CD0_4C *p = arg0->f4C;
+            s32 kind = p->f94;
             if (*(u32 *)(lbl_8056FF68 + (kind * 16 + 3) * 4) < data->f194) {
                 inRange = 0;
                 if (2 <= kind) { if (7 > kind) inRange = 1; }
                 if (inRange) {
                     s32 kind2;
                     T_fn_80199718_other *other = (T_fn_80199718_other *)((list->fB50[arg0->f6C]));
-                    if (p != other) {
+                    if ((void *)p != other) {
                         inRange = 0;
                         kind2 = other->f94;
                         if (2 <= kind2) { if (7 > kind2) inRange = 1; }
@@ -421,8 +421,8 @@ void fn_80199718(Obj80405CD0 *arg0) {
         }
         if (ok && fn_801B3688(arg0->f4C, 0x13)) {
             if (!Actor_IsOne(arg0->f4C)) {
-                void *p = arg0->f4C;
-                if (!(((T_80199648_12 *)((T_Obj80405CD0_4C *)p)->f1A8)->f48 == 0 ? 1 : (((T_Obj80405CD0_4C *)p)->fB0 & 0x80000000))) {
+                T_Obj80405CD0_4C *p = arg0->f4C;
+                if (!(((T_80199648_12 *)p->f1A8)->f48 == 0 ? 1 : (p->fB0 & 0x80000000))) {
                     return;
                 }
             }

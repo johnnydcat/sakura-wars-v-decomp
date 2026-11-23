@@ -29,18 +29,18 @@ struct Obj803E6BB8_f24 { Obj803E6BB8_f24_MEMBERS };
     u8 p0[0x24]; \
     u8 *f24;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define Obj803E6BB8_f70_MEMBERS \
-    u8 p0[0x10]; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    u8 p20[0x10]; \
-    void *f30; \
-    f32 f34; \
-    u8 p38[0x10]; \
+typedef struct Obj803E6BB8_f70 {
+    u8 p0[0x10];
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    f32 f1C;
+    u8 f20[0x10];
+    u32 f30;
+    f32 f34;
+    u8 f38[0x10];
     s32 f48;
-struct Obj803E6BB8_f70 { Obj803E6BB8_f70_MEMBERS };
+} Obj803E6BB8_f70;
 #define Obj803E6BB8_f6C_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -79,14 +79,11 @@ struct T_fn_800582EC_v { T_fn_800582EC_v_MEMBERS };
 struct T_fn_80058CF0_texture { T_fn_80058CF0_texture_MEMBERS };
 #define T_fn_80058EAC_point_MEMBERS \
     f32 f0; \
-    f32 f4;
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
 struct T_fn_80058EAC_point { T_fn_80058EAC_point_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E6BB8_f70_2 Obj803E6BB8_f70_2;
-#define Obj803E6BB8_f70_2_MEMBERS \
-    u8 p0[0x30]; \
-    u32 f30;
-struct Obj803E6BB8_f70_2 { Obj803E6BB8_f70_2_MEMBERS };
 
 extern void *lbl_803E6BB8[16];
 
@@ -133,8 +130,8 @@ typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 static inline void SetVec4_80031B38(T_fn_80058EAC_point *p, f32 x, f32 y, f32 z, f32 w) {
     p->f0 = x;
     p->f4 = y;
-    ((Obj803E6BB8 *)p)->f8 = z;
-    ((Obj803E6BB8 *)p)->fC = w;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32_80048E44(u32 x) {
@@ -203,7 +200,7 @@ void fn_800233D8(void);
 void fn_8002359C(void *arg0);
 
 void *fn_800582EC(Obj803E6BB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(void*,f32*,f32*);
+void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(Obj803E6BB8 *,f32*,f32*);
 
 u8 *v;
 u32 i,mask;
@@ -294,7 +291,8 @@ void fn_80058768(Obj803E6BB8 *arg0,s32 arg1){
 s32 fn_8037D2CC(s32,s32,s32);f32 fn_80381588(u32);f32 fn_80381560(s32);
 M2C_UNK fn_80058C48(Obj803E6BB8 *);void fn_80058EAC(Obj803E6BB8 *,s32,s32);void fn_80059364(Obj803E6BB8 *);
 extern s32 lbl_8056FDA0;
-u32 start,end,last;u8 *item,*matrix;s32 groups;u32 i,a,b,total; s32 left;T_Obj803E6BB8_2C_f2C_f4 *data; f32 *values;
+u32 start,end,last;Obj803E6BB8_f70 *item;
+    Obj803E6BB8_f6C *matrix;s32 groups;u32 i,a,b,total; s32 left;T_Obj803E6BB8_2C_f2C_f4 *data; f32 *values;
 f32 step,pos,one,zero,progress;
 if(arg0->f0&0x40000000)return;
 if(!(arg0->f60=fn_8037D2CC(lbl_8056FDA0,arg0->f64*0x58,0)))goto fail;
@@ -311,23 +309,23 @@ step=fn_80381560(ABDA_SWAP32(arg0->f2C->fC));
 pos=0.0f;left=0;
 groups=(s32)arg0->f144-1;i=0;progress=pos;
 arg0->f180=step;zero=pos;
-item=(u8*)arg0->f70;matrix=(u8*)arg0->f6C;
+item=(Obj803E6BB8_f70 *)arg0->f70;matrix=(Obj803E6BB8_f6C *)arg0->f6C;
 one=1.0f;
 for(;i<(total=arg0->f74);){
-if(i==0)((Obj803E6BB8_f70_2 *)item)->f30=(u32)arg0->f2C->f1C->f4;
-else if(i==total-1)((Obj803E6BB8_f70_2 *)item)->f30=(u32)arg0->f2C->f24->f4;
-else ((Obj803E6BB8_f70_2 *)item)->f30=(u32)arg0->f2C->f20->f4;
-if(i<start)((Obj803E6BB8_f70 *)item)->f48=-1;
-else if(i>=last)((Obj803E6BB8_f70 *)item)->f48=1;
-else ((Obj803E6BB8_f70 *)item)->f48=0;
+if(i==0)(item)->f30=(u32)arg0->f2C->f1C->f4;
+else if(i==total-1)(item)->f30=(u32)arg0->f2C->f24->f4;
+else item->f30=(u32)arg0->f2C->f20->f4;
+if(i<start)(item)->f48=-1;
+else if(i>=last)(item)->f48=1;
+else item->f48=0;
 if(!left){
 if(!groups){step=arg0->f180/fn_80381588(arg0->f74-i-1);left=arg0->f74-i;}
 else{step=arg0->f180/fn_80381588((u32)arg0->f148);groups--;left=arg0->f148;}
 pos=0.0f;
 }
-if(!(arg0->f0&0x10))((Obj803E6BB8_f70 *)item)->f34=arg0->f7C;
-((Obj803E6BB8_f6C *)matrix)->fC=zero;progress+=one;left--;i++;
-((Obj803E6BB8_f6C *)matrix)->f10=pos;item+=0x4C;((Obj803E6BB8_f6C *)matrix)->f24=one;((Obj803E6BB8_f6C *)matrix)->f28=pos;pos+=step;matrix+=0x30;
+if(!(arg0->f0&0x10))(item)->f34=arg0->f7C;
+matrix->fC=zero;progress+=one;left--;i++;
+matrix->f10=pos;item++;matrix->f24=one;matrix->f28=pos;pos+=step;matrix++;
 }
 values=arg0->f2C->f28->f4;
 if(ReadSwapF32(values)<=0.0f)fn_80058EAC(arg0,arg1,1);else arg0->f0|=0x20;
@@ -482,7 +480,7 @@ s32 tableOffset,vectorOffset,curveOffset;u32 i;f32 *data;f32 *point;void *handle
 f32 one=1.0f;
 for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<((volatile Obj803E6BB8 *)arg0)->f64;tableOffset+=4,vectorOffset+=16,curveOffset+=0x58,i++){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 point=(f32*)((u8*)arg0->f68+vectorOffset);
-data=((T80058EAC_e *)M2C_FIELD(((T_Obj803E6BB8_2C_f30 *)((void*)arg0->f2C->f30))->f4,void**,tableOffset))->f4;
+data=((T80058EAC_e *)M2C_FIELD(((T_Obj803E6BB8_2C_f30 *)arg0->f2C->f30)->f4,void**,tableOffset))->f4;
 if(arg2){
 SetVec4_80031B38((T_fn_80058EAC_point *)point,SwapF32Pair_8005F35C(data+3),SwapF32Pair_8005F35C(data+5),SwapF32Pair_8005F35C(data+7),one);
 if(0.0f!=SwapF32Pair_8005F35C(data+4)||0.0f!=SwapF32Pair_8005F35C(data+6)||0.0f!=SwapF32Pair_8005F35C(data+8)){
@@ -523,15 +521,15 @@ typedef struct Obj803E6BB8_800582EC {
 } Obj803E6BB8_800582EC;
 void fn_80059364(Obj803E6BB8 *arg0) {
 f32 fn_8039E128(f32);
-void fn_80059B48(void *, f32 *, const f32 *, const f32 *);
+void fn_80059B48(Obj803E6BB8 *, f32 *, const f32 *, const f32 *);
 
 Vec4_80048EF0 d1, d2, pos;
 f32 one, zero;
-u8 *e;
+Obj803E6BB8_f70 *e;
 u32 i;
-if (arg0->f0 & 2) fn_80059B48(arg0,(f32*)(&arg0->f84),(f32*)((u8*)arg0+0x94),(f32*)((u8*)arg0+0xA4));
-if (arg0->f0 & 4) fn_80059B48(arg0,(f32*)(&arg0->fB4),(f32*)((u8*)arg0+0xC4),(f32*)((u8*)arg0+0xD4));
-if (arg0->f0 & 8) fn_80059B48(arg0,(f32*)(&arg0->fE4),(f32*)((u8*)arg0+0xF4),(f32*)((u8*)arg0+0x104));
+if (arg0->f0 & 2) fn_80059B48(arg0,(&arg0->f84),(f32*)((u8*)arg0+0x94),(f32*)((u8*)arg0+0xA4));
+if (arg0->f0 & 4) fn_80059B48(arg0,(&arg0->fB4),(f32*)((u8*)arg0+0xC4),(f32*)((u8*)arg0+0xD4));
+if (arg0->f0 & 8) fn_80059B48(arg0,(&arg0->fE4),(f32*)((u8*)arg0+0xF4),(f32*)((u8*)arg0+0x104));
 d1.x=(arg0->fB4-arg0->f84);
 d1.y=(arg0->fB8-arg0->f88);
 d1.z=(arg0->fBC-arg0->f8C);
@@ -543,24 +541,24 @@ d2.w=(arg0->fF0-arg0->fC0);
 d1.x/=arg0->f178; d1.y/=arg0->f178; d1.z/=arg0->f178; d1.w/=arg0->f178;
 d2.x/=arg0->f17C; d2.y/=arg0->f17C; d2.z/=arg0->f17C; d2.w/=arg0->f17C;
 pos=((Obj803E6BB8_800582EC *)arg0)->f84;
-e=(u8*)arg0->f70;
+e=(Obj803E6BB8_f70 *)arg0->f70;
 one=1.0f;
 zero=0.0f;
-for(i=0;i<arg0->f74;i++,e+=0x4C) {
-if(arg0->f0&0x10) ((Obj803E6BB8_f70 *)e)->f34=arg0->f80*(fn_8039E128(2.0f)-one)+arg0->f7C;
-if(SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+0)!=zero ||
-   SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+1)!=zero ||
-   SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+2)!=zero) {
-SetVec4_80031B38((T_fn_80058EAC_point *)(e+0x10), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+0)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+1)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+2)*(fn_8039E128(2.0f)-one), one);
+for(i=0;i<arg0->f74;i++,e++) {
+if(arg0->f0&0x10) e->f34=arg0->f80*(fn_8039E128(2.0f)-one)+arg0->f7C;
+if(SwapF32Pair_8005F35C((f32*)e->f30+0)!=zero ||
+   SwapF32Pair_8005F35C((f32*)e->f30+1)!=zero ||
+   SwapF32Pair_8005F35C((f32*)e->f30+2)!=zero) {
+SetVec4_80031B38((T_fn_80058EAC_point *)(&e->f10), SwapF32Pair_8005F35C((f32*)e->f30+0)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)e->f30+1)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)e->f30+2)*(fn_8039E128(2.0f)-one), one);
 } else {
-((Obj803E6BB8_f70 *)e)->f18=zero;
-((Obj803E6BB8_f70 *)e)->f14=zero;
-((Obj803E6BB8_f70 *)e)->f10=zero;
-((Obj803E6BB8_f70 *)e)->f1C=one;
+e->f18=zero;
+e->f14=zero;
+e->f10=zero;
+e->f1C=one;
 }
-CopyVec4_80014FB4((Vec4_8003EB0C *)(e+0x38), (const Vec4_8003EB0C *)&pos);
-if(((Obj803E6BB8_f70 *)e)->f48!=0) {
-if(((Obj803E6BB8_f70 *)e)->f48<0) {
+CopyVec4_80014FB4((Vec4_8003EB0C *)(e->f38), (const Vec4_8003EB0C *)&pos);
+if(e->f48!=0) {
+if(e->f48<0) {
 pos.x+=d1.x; pos.y+=d1.y; pos.z+=d1.z; pos.w+=d1.w;
 } else {
 pos.x+=d2.x; pos.y+=d2.y; pos.z+=d2.z; pos.w+=d2.w;
@@ -582,7 +580,10 @@ void fn_80059708(Obj803E6BB8 *arg0, s32 arg1) {
  Vec4_8003EB0C view, direction, side, color;
  Vec4_8003EB0C sum, delta0, delta1;
  Vec4_8003EB0C tview, tsum, tdelta0, tdelta1;
- u8 *node, *previous, *out, *camera;
+ Obj803E6BB8_f70 *node;
+ u8 *previous;
+ Obj803E6BB8_f6C *out;
+ u8 *camera;
  u32 i;
  Vec4_8003EB0C *position;
  camera=lbl_805709A0->f24;
@@ -592,7 +593,7 @@ void fn_80059708(Obj803E6BB8 *arg0, s32 arg1) {
  fn_803A1100((s32)&view,(s32)&view);
  if(arg0->f14C) {
   f32 scale;
-  fn_8039E5C8((f32 *)(&arg0->f160),(u8 *)arg0+0x114,(f32 *)(camera+0xC0));
+  fn_8039E5C8((&arg0->f160),(u8 *)arg0+0x114,(f32 *)(camera+0xC0));
   arg0->f160-=arg0->f150;
   arg0->f164-=arg0->f154;
   arg0->f168-=arg0->f158;
@@ -600,12 +601,12 @@ void fn_80059708(Obj803E6BB8 *arg0, s32 arg1) {
   scale=SwapF32p_8004747C(&arg0->f2C->f4);
   arg0->f160*=scale;arg0->f164*=scale;arg0->f168*=scale;
  }
- node=(u8 *)arg0->f70;
+ node=(Obj803E6BB8_f70 *)arg0->f70;
  previous=0;
- out=(u8 *)arg0->f6C;
- for(i=0;i<arg0->f74;i++,node+=0x4C,out+=0x30) {
-  position=(Vec4_8003EB0C *)(node+0x20);
-  fn_803A11D0(&tsum,node,node+0x10);
+ out=(Obj803E6BB8_f6C *)arg0->f6C;
+ for(i=0;i<arg0->f74;i++,node++,out++) {
+  position=(Vec4_8003EB0C *)(node->f20);
+  fn_803A11D0(&tsum,node,&node->f10);
   sum=tsum;
   CopyVec4_80014FB4(position,&sum);
   if(i==0) {
@@ -619,35 +620,35 @@ void fn_80059708(Obj803E6BB8 *arg0, s32 arg1) {
   }
   fn_803A1018(&side,&view,&direction);
   fn_803A1100((s32)&side,(s32)&side);
-  { f32 width=((Obj803E6BB8_f70 *)node)->f34;
+  { f32 width=node->f34;
   side.x*=width;side.y*=width;side.z*=width; }
   if(arg0->f28->f58&2) {
    u32 raw=arg0->f2C->f14;
-   fn_80022E7C(arg0,(f32 *)&color,ABDA_SWAP32(raw),(f32 *)(node+0x38),(f32 *)arg0->f28);
+   fn_80022E7C(arg0,(f32 *)&color,ABDA_SWAP32(raw),(f32 *)(node->f38),(f32 *)arg0->f28);
    fn_8002359C(&color);
   } else {
-   CopyVec4_80014FB4(&color,(Vec4_8003EB0C *)(node+0x38));
+   CopyVec4_80014FB4(&color,(Vec4_8003EB0C *)(node->f38));
   }
   previous=(u8 *)position;
  { u32 packed=PackColor8002B424(255.0f,&color.x);
  f32 z=position->z+side.z, x=position->x+side.x, y=position->y+side.y;
- ((Obj803E6BB8_f6C *)out)->f0=x;
- ((Obj803E6BB8_f6C *)out)->f4=y;
- ((Obj803E6BB8_f6C *)out)->f8=z;
- ((Obj803E6BB8_f6C *)out)->f14=packed;
+ out->f0=x;
+ out->f4=y;
+ out->f8=z;
+ out->f14=packed;
  }
  { u32 packed=PackColor8002B424(255.0f,&color.x);
  f32 z=position->z-side.z, x=position->x-side.x, y=position->y-side.y;
- ((Obj803E6BB8_f6C *)out)->f18=x;
- ((Obj803E6BB8_f6C *)out)->f1C=y;
- ((Obj803E6BB8_f6C *)out)->f20=z;
- ((Obj803E6BB8_f6C *)out)->f2C=packed;
+ out->f18=x;
+ out->f1C=y;
+ out->f20=z;
+ out->f2C=packed;
  }
  }
 }
-void fn_80059B48(void *arg0, f32 *out, const f32 *base, const f32 *spread);
+void fn_80059B48(Obj803E6BB8 *arg0, f32 *out, const f32 *base, const f32 *spread);
 
-void fn_80059B48(void *arg0, f32 *out, const f32 *base, const f32 *spread) {
+void fn_80059B48(Obj803E6BB8 *arg0, f32 *out, const f32 *base, const f32 *spread) {
 f32 fn_8039E128(f32);
 
 Vec4_80048EF0 offset;
@@ -663,9 +664,9 @@ oy=base[1]+offset.y;
 ox=base[0]+offset.x;
 out[3]=ow; out[1]=oy; out[0]=ox; out[2]=oz;
 }
-void fn_80059C58(void *arg0, f32 *a, f32 *b);
+void fn_80059C58(Obj803E6BB8 *arg0, f32 *a, f32 *b);
 
-void fn_80059C58(void *arg0, f32 *a, f32 *b) {
+void fn_80059C58(Obj803E6BB8 *arg0, f32 *a, f32 *b) {
     
     if (a[0] > b[0]) a[0] = b[0];
     if (a[0] + b[0] > 1.0f) a[0] = 1.0f - b[0];

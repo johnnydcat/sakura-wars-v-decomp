@@ -72,11 +72,11 @@ void *fn_80059D7C(Obj803E6BF8 *arg0, s32 arg1) {
 }
 void fn_80059DE8(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80059D2C(Obj803E6BF8 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E6BF8 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x34);
+    ptr = (Obj803E6BF8 *)fn_8001BB14(0x34);
     if (ptr != NULL) {
-        fn_80059D2C((Obj803E6BF8 *)ptr, arg0, arg1, arg2);
+        fn_80059D2C(ptr, arg0, arg1, arg2);
     }
 }
 

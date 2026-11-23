@@ -154,9 +154,9 @@ void fn_8039E9C0(void *,void *,s32);
 void fn_8039EA04(void *,void *,s32);
 Vec4_8003EB0C v, a,b,c;
 f32 scale,sine,cosine;
-scale=farg0*SwapF32p_8004747C(&((Obj803E5CD8_f2C *)arg0->f2C)->fC);
-if(abda_swap32s(((Obj803E5CD8_f2C *)arg0->f2C)->f10)) {
-switch(abda_swap32s(((Obj803E5CD8_f2C *)arg0->f2C)->f0)) {
+scale=farg0*SwapF32p_8004747C(&(arg0->f2C)->fC);
+if(abda_swap32s((arg0->f2C)->f10)) {
+switch(abda_swap32s((arg0->f2C)->f0)) {
 case 0:
 fn_8039E97C(arg1,arg1,arg0->f30);
 ((u32*)&a)[2]=0; ((u32*)&a)[0]=0; ((u32*)&a)[1]=0; ((u32*)&a)[3]=0; a.z=scale;
@@ -173,7 +173,7 @@ fn_8039E338((s32)arg1,(s32)arg1,(s32)&c); break;
 } else {
 sine=scale*fn_8039DFA8(arg0->f30);
 cosine=scale*fn_8039DFF4(arg0->f30);
-switch(abda_swap32s(((Obj803E5CD8_f2C *)arg0->f2C)->f0)) {
+switch(abda_swap32s((arg0->f2C)->f0)) {
 case 0: v.x=0.0f; v.y=sine; v.z=cosine; v.w=1.0f; break;
 case 1: v.x=sine; v.y=0.0f; v.z=cosine; v.w=1.0f; break;
 case 2: v.x=cosine; v.y=sine; v.z=0.0f; v.w=1.0f; break;

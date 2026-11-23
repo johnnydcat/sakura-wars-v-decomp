@@ -14,9 +14,40 @@ extern "C" {
     struct T_fn_8037074C_child *f28;
 typedef struct S80370814 { S80370814_MEMBERS } S80370814;
 /* Obj80439320: vtable lbl_80439320 (auto/text_8037059C.c); ctor/dtor fn_803705F4, fn_8037074C; alloc size 0x34; base Obj803DF4E0 */
-#define Obj80439320_MEMBERS \
-    Obj803DF4E0_MEMBERS
-typedef struct Obj80439320 { Obj80439320_MEMBERS } Obj80439320;
+typedef struct Obj80439320 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    s32 fC;
+    void *f10;
+    void *f14;
+    void *f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    Obj804395E4V *f28;
+    void *f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+    s32 f58;
+    f32 f5C;
+    s32 f60;
+    f32 f64;
+    f32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    s32 f78;
+    s32 f7C;
+} Obj80439320;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80439320_f18 Obj80439320_f18;
 typedef struct T_fn_8037074C_child T_fn_8037074C_child;
@@ -83,7 +114,7 @@ void fn_803705B4(void) {
     extern s32 lbl_80570A18;
     S80370814 *var_r31;
 
-    var_r31 = (S80370814 *)(void *) lbl_80570A18;
+    var_r31 = (S80370814 *)lbl_80570A18;
     while (var_r31 != NULL) {
         fn_80370814(var_r31);
         var_r31 = var_r31->f18;
@@ -110,11 +141,11 @@ void *fn_803705F4(Obj80439320 *arg0, s32 arg1, s32 arg2) {
     arg0->f30 = arg2;
     arg0->f1C = 0;
     arg0->f2C = (void *)(1);
-    obj = (Obj80439330 *)(Obj804395E4V *)fn_8000D760(0x40);
+    obj = (Obj80439330 *)fn_8000D760(0x40);
     if (obj != NULL) {
-        obj = (Obj80439330 *)(Obj804395E4V *)fn_80370CB8(obj, arg1);
+        obj = (Obj80439330 *)fn_80370CB8(obj, arg1);
     }
-    arg0->f28 = (s32)(obj);
+    arg0->f28 = (Obj804395E4V *)((s32)(obj));
     if (obj == NULL) {
         fn_8036A57C(3, 0x74);
         arg0->f4 |= 0x40000000;
@@ -130,7 +161,7 @@ void *fn_803705F4(Obj80439320 *arg0, s32 arg1, s32 arg2) {
     if (ret == 0) {
         fn_8036A57C(3, 0x75);
         arg0->f4 |= 0x40000000;
-        ((Obj804395E4V *)arg0->f28)->slot3();
+        arg0->f28->slot3();
         arg0->f28 = 0;
         return arg0;
     }
@@ -144,7 +175,7 @@ void *fn_8037074C(Obj80439320 *arg0, s32 arg1) {
     Obj804395E4V *child;
 
     if (arg0 != NULL) {
-        child = ((Obj804395E4V *)arg0->f28);
+        child = arg0->f28;
         arg0->f10 = lbl_80439320;
         if (child != NULL) {
             child->slot3();
@@ -209,7 +240,7 @@ void fn_80370928(Obj80439320 *arg0) {
     if (arg0->f1C == 0) {
         arg0->f1C = 1;
         arg0->f14 = NULL;
-        temp_r4 = (Obj80439320_f18 *)((void *) lbl_80570A18);
+        temp_r4 = (Obj80439320_f18 *)lbl_80570A18;
         arg0->f18 = temp_r4;
         if (temp_r4 != NULL) {
             temp_r4->f14 = arg0;

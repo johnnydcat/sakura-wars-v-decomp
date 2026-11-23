@@ -18,11 +18,6 @@ typedef struct Obj803FA608 { Obj803FA608_MEMBERS } Obj803FA608;
     u8 p0[0x90]; \
     s32 f90;
 typedef struct Obj803FA5A8_f4C { Obj803FA5A8_f4C_MEMBERS } Obj803FA5A8_f4C;
-/* S80102964_obj: pointer type inferred from use (tinf): fn_80102964:obj */
-#define S80102964_obj_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-typedef struct S80102964_obj { S80102964_obj_MEMBERS } S80102964_obj;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -121,17 +116,19 @@ extern T_lbl_8056FF88 *lbl_8056FF88;
 
 M2C_UNK fn_801A3E10(void *a);
 
-void *fn_80102848(void *arg0) {
+/* T_fn_80102848_arg0: what arg0 of fn_80102848 points to */
+typedef struct T_fn_80102848_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80102848_arg0;
+void *fn_80102848(T_fn_80102848_arg0 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     fn_801A3E10(arg0);
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FA608);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FA608) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803FA608);
+    arg0->f34 = ((u8 *)lbl_803FA608) + 0x38;
     return arg0;
 }
 
 s32 fn_8010288C(Obj803FA608 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
-    void *fn_80102920(void *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
+    void *fn_80102920(struct T_fn_80102920_arg0 *arg0, Obj803FA608 *unused1, s32 unused2, s32 unused3, s32 unused4);
     void *temp_r3;
 
     if (arg0->f4 & 0x40000000) {
@@ -140,18 +137,20 @@ s32 fn_8010288C(Obj803FA608 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 0xE) {
         temp_r3 = fn_8001787C(0x88);
         if (temp_r3 != NULL) {
-            temp_r3 = fn_80102920(temp_r3, arg0, arg1, arg2, arg3);
+            temp_r3 = fn_80102920((T_fn_80102920_arg0 *)temp_r3, arg0, arg1, arg2, arg3);
         }
         return (s32) temp_r3;
     }
     return 0;
 }
 
-void *fn_80102920(void *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+/* T_fn_80102920_arg0: what arg0 of fn_80102920 points to */
+typedef struct T_fn_80102920_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_80102920_arg0;
+void *fn_80102920(T_fn_80102920_arg0 *arg0, Obj803FA608 *unused1, s32 unused2, s32 unused3, s32 unused4) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FA5A8);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FA5A8) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803FA5A8);
+    arg0->f34 = ((u8 *)lbl_803FA5A8) + 0x38;
     return arg0;
 }
 
@@ -171,9 +170,9 @@ void fn_80102964(Obj803FA5A8 *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2C:
     case 0x2D:
-        { S80102964_obj *obj;
+        { Obj803FA5A8_f4C *obj;
         for (u32 i = 0; i < n; ++i) {
-            obj = (S80102964_obj *)(*objs);
+            obj = (Obj803FA5A8_f4C *)(*objs);
             fn_801AF724(owner, arg0->f4C->f90, obj->f90, 0, 1, 1.0f, 0.0f, 0.0f);
             fn_801AF724(owner, arg0->f4C->f90, obj->f90, 0, 1, 8.0f, 0.0f, 0.0f);
             ++objs;
@@ -181,9 +180,9 @@ void fn_80102964(Obj803FA5A8 *arg0, s32 arg1) {
         }
         break;
     case 0x2E:
-        { u32 i; S80102964_obj *obj;
+        { u32 i; Obj803FA5A8_f4C *obj;
         for (i = 0; i < n; ++i) {
-            obj = (S80102964_obj *)(*objs);
+            obj = (Obj803FA5A8_f4C *)(*objs);
             fn_801AF724(owner, arg0->f4C->f90, obj->f90, 0, 1, 16.0f, 0.0f, 0.0f);
             fn_801AF724(owner, arg0->f4C->f90, obj->f90, 0, 1, 23.0f, 0.0f, 0.0f);
             fn_801AF724(owner, arg0->f4C->f90, obj->f90, 0, 1, 30.0f, 0.0f, 0.0f);

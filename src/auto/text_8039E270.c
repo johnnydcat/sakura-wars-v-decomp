@@ -18,25 +18,8 @@
     f32 f2C;
 typedef struct S801CDD3C { S801CDD3C_MEMBERS } S801CDD3C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803DB7A0 T_lbl_803DB7A0;
 typedef struct T_fn_8039E37C_arg1 T_fn_8039E37C_arg1;
 typedef struct T_fn_8039E528_arg1 T_fn_8039E528_arg1;
-typedef struct T_fn_8039E544_arg1 T_fn_8039E544_arg1;
-typedef struct T_fn_8039EB40_arg1 T_fn_8039EB40_arg1;
-#define T_lbl_803DB7A0_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C;
-struct T_lbl_803DB7A0 { T_lbl_803DB7A0_MEMBERS };
 #define T_fn_8039E37C_arg1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -50,25 +33,6 @@ struct T_fn_8039E37C_arg1 { T_fn_8039E37C_arg1_MEMBERS };
     u8 p20[0xC]; \
     f32 f2C;
 struct T_fn_8039E528_arg1 { T_fn_8039E528_arg1_MEMBERS };
-#define T_fn_8039E544_arg1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8;
-struct T_fn_8039E544_arg1 { T_fn_8039E544_arg1_MEMBERS };
-#define T_fn_8039EB40_arg1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C;
-struct T_fn_8039EB40_arg1 { T_fn_8039EB40_arg1_MEMBERS };
 
 extern const s32 lbl_803DB7A0[12];
 
@@ -98,15 +62,15 @@ void fn_8039E28C(void) {
 }
 
 void fn_8039E290(void *arg0) {
-    void fn_8039E5AC(S801CDD3C *, const void *);
+    void fn_8039E5AC(S801CDD3C *, const S801CDD3C *);
     
-    fn_8039E5AC(arg0, ((s32 *)lbl_803DB7A0));
+    fn_8039E5AC(arg0, (S801CDD3C *)(lbl_803DB7A0));
 }
 
 void fn_8039E29C(void *arg0) {
-    void fn_8039E560(S801CDD3C *, const void *);
+    void fn_8039E560(S801CDD3C *, const S801CDD3C *);
     
-    fn_8039E560(arg0, ((s32 *)lbl_803DB7A0));
+    fn_8039E560(arg0, (S801CDD3C *)(lbl_803DB7A0));
 }
 
 void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
@@ -238,38 +202,38 @@ void fn_8039E508(void *arg0, void *arg1) {
     }
 }
 
-void fn_8039E528(S8039E528 *arg0, const void *arg1) {
-    arg0->f0 = ((T_fn_8039E528_arg1 *)arg1)->fC;
-    arg0->f4 = ((T_fn_8039E528_arg1 *)arg1)->f1C;
-    arg0->f8 = ((T_fn_8039E528_arg1 *)arg1)->f2C;
+void fn_8039E528(S8039E528 *arg0,const T_fn_8039E528_arg1 *arg1) {
+    arg0->f0 = arg1->fC;
+    arg0->f4 = arg1->f1C;
+    arg0->f8 = arg1->f2C;
 }
 
-void fn_8039E544(S801CDD3C *arg0, const void *arg1) {
-    arg0->fC = ((T_fn_8039E544_arg1 *)arg1)->f0;
-    arg0->f1C = ((T_fn_8039E544_arg1 *)arg1)->f4;
-    arg0->f2C = ((T_fn_8039E544_arg1 *)arg1)->f8;
+void fn_8039E544(S801CDD3C *arg0,const T_fn_8039E37C_arg1 *arg1) {
+    arg0->fC = arg1->f0;
+    arg0->f1C = arg1->f4;
+    arg0->f2C = arg1->f8;
 }
 
-void fn_8039E560(S801CDD3C *arg0, const void *arg1);
+void fn_8039E560(S801CDD3C *arg0, const S801CDD3C *arg1);
 
-void fn_8039E560(S801CDD3C *arg0, const void *arg1) {
-    arg0->f0 = ((T_lbl_803DB7A0 *)arg1)->f0;
-    arg0->f4 = ((T_lbl_803DB7A0 *)arg1)->f4;
-    arg0->f8 = ((T_lbl_803DB7A0 *)arg1)->f8;
-    arg0->f10 = ((T_lbl_803DB7A0 *)arg1)->f10;
-    arg0->f14 = ((T_lbl_803DB7A0 *)arg1)->f14;
-    arg0->f18 = ((T_lbl_803DB7A0 *)arg1)->f18;
-    arg0->f20 = ((T_lbl_803DB7A0 *)arg1)->f20;
-    arg0->f24 = ((T_lbl_803DB7A0 *)arg1)->f24;
-    arg0->f28 = ((T_lbl_803DB7A0 *)arg1)->f28;
+void fn_8039E560(S801CDD3C *arg0,const S801CDD3C *arg1) {
+    arg0->f0 = arg1->f0;
+    arg0->f4 = arg1->f4;
+    arg0->f8 = arg1->f8;
+    arg0->f10 = arg1->f10;
+    arg0->f14 = arg1->f14;
+    arg0->f18 = arg1->f18;
+    arg0->f20 = arg1->f20;
+    arg0->f24 = arg1->f24;
+    arg0->f28 = arg1->f28;
 }
 
-void fn_8039E5AC(S801CDD3C *arg0, const void *arg1);
+void fn_8039E5AC(S801CDD3C *arg0, const S801CDD3C *arg1);
 
-void fn_8039E5AC(S801CDD3C *arg0, const void *arg1) {
-    arg0->fC = ((T_lbl_803DB7A0 *)arg1)->fC;
-    arg0->f1C = ((T_lbl_803DB7A0 *)arg1)->f1C;
-    arg0->f2C = ((T_lbl_803DB7A0 *)arg1)->f2C;
+void fn_8039E5AC(S801CDD3C *arg0,const S801CDD3C *arg1) {
+    arg0->fC = arg1->fC;
+    arg0->f1C = arg1->f1C;
+    arg0->f2C = arg1->f2C;
 }
 
 M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2) {
@@ -422,19 +386,19 @@ void fn_8039EAA8(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     fn_8039E820(arg0, a);
 }
 
-void fn_8039EB40(S801CDD3C *arg0, const void *arg1) {
-    arg0->f0 = ((T_fn_8039EB40_arg1 *)arg1)->f0;
-    arg0->f4 = ((T_fn_8039EB40_arg1 *)arg1)->f4;
-    arg0->f8 = ((T_fn_8039EB40_arg1 *)arg1)->f8;
-    arg0->fC = ((T_fn_8039EB40_arg1 *)arg1)->fC;
-    arg0->f10 = ((T_fn_8039EB40_arg1 *)arg1)->f10;
-    arg0->f14 = ((T_fn_8039EB40_arg1 *)arg1)->f14;
-    arg0->f18 = ((T_fn_8039EB40_arg1 *)arg1)->f18;
-    arg0->f1C = ((T_fn_8039EB40_arg1 *)arg1)->f1C;
-    arg0->f20 = ((T_fn_8039EB40_arg1 *)arg1)->f20;
-    arg0->f24 = ((T_fn_8039EB40_arg1 *)arg1)->f24;
-    arg0->f28 = ((T_fn_8039EB40_arg1 *)arg1)->f28;
-    arg0->f2C = ((T_fn_8039EB40_arg1 *)arg1)->f2C;
+void fn_8039EB40(S801CDD3C *arg0,const S801CDD3C *arg1) {
+    arg0->f0 = arg1->f0;
+    arg0->f4 = arg1->f4;
+    arg0->f8 = arg1->f8;
+    arg0->fC = arg1->fC;
+    arg0->f10 = arg1->f10;
+    arg0->f14 = arg1->f14;
+    arg0->f18 = arg1->f18;
+    arg0->f1C = arg1->f1C;
+    arg0->f20 = arg1->f20;
+    arg0->f24 = arg1->f24;
+    arg0->f28 = arg1->f28;
+    arg0->f2C = arg1->f2C;
 }
 
 void fn_8039EBA4(void) {

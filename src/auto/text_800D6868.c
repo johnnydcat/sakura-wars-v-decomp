@@ -12,24 +12,7 @@
     Obj803ECB10 *f70;
 typedef struct S800D74F0 { S800D74F0_MEMBERS } S800D74F0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800D6918_arg0 T_fn_800D6918_arg0;
 typedef struct T_fn_800D6918_pad T_fn_800D6918_pad;
-typedef struct T_fn_800D6918_arg0 {
-    u8 unused;
-    u8 p1[0x3];
-    s32 f4;
-    u8 p8[0x38];
-    s32 f40;
-    f32 f44;
-    u8 p48[0x4];
-    s32 f4C;
-    u8 p50[0x10];
-    s32 f60;
-    u8 p64[0xC];
-    struct Obj803ECB10 *f70;
-    s32 f74;
-    s32 f78;
-} T_fn_800D6918_arg0;
 #define T_fn_800D6918_pad_MEMBERS \
     u8 p0[0x40]; \
     s32 f40;
@@ -126,10 +109,24 @@ void *fn_800D6868(Obj803ED348 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
    (the target colours it before the element loads) */
 extern void *lbl_8043B948[4];
 static inline void *GetPadD6918(s32 i) { return lbl_8043B948[i]; }
-typedef struct T_fn_800D6918_arg0_2_800D6868 {
-    u8 p0[0x34];
+typedef struct T_fn_800D6918_arg0 T_fn_800D6918_arg0;
+typedef struct T_fn_800D6918_arg0 {
+    u8 unused;
+    u8 p1[0x3];
+    s32 f4;
+    u8 p8[0x2C];
     Triple f34;
-} T_fn_800D6918_arg0_2_800D6868;
+    s32 f40;
+    f32 f44;
+    u8 p48[0x4];
+    s32 f4C;
+    u8 p50[0x10];
+    s32 f60;
+    u8 p64[0xC];
+    struct Obj803ECB10 *f70;
+    s32 f74;
+    s32 f78;
+} T_fn_800D6918_arg0;
 void fn_800D6918(void *self) {
 
 extern Triple lbl_803ED2E8;
@@ -382,7 +379,7 @@ extern const f32 lbl_8057208C;
             arg0->f4C = 0x960;
             return;
         case 2:
-            ((T_fn_800D6918_arg0_2_800D6868 *)arg0)->f34=menuStateD6918_6;
+            arg0->f34=menuStateD6918_6;
             arg0->f4C = 0;
             return;
         }
@@ -408,7 +405,7 @@ extern const f32 lbl_8057208C;
             arg0->f4C = 0x960;
             return;
         case 2:
-            ((T_fn_800D6918_arg0_2_800D6868 *)arg0)->f34=menuStateD6918_7;
+            arg0->f34=menuStateD6918_7;
             arg0->f4C = 0;
             return;
         }

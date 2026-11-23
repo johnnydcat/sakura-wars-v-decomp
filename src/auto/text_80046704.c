@@ -2,23 +2,23 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E60F8: vtable lbl_803E60F8 (auto/text_80046704.c); ctor/dtor fn_80046704; alloc size 0x50 */
-#define Obj803E60F8_MEMBERS \
-    union { u32 f0; f32 f0_f; }; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x14]; \
-    struct T_fn_80046998_other *f24; \
-    struct T_fn_80046998_obj *f28; \
-    struct T_fn_80046B24_obj *f2C; \
-    s32 f30; \
-    s32 f34; \
-    s32 f38; \
-    u8 p3C[0x4]; \
-    f32 f40; \
-    f32 f44; \
+typedef struct Obj803E60F8 {
+    union { u32 f0; f32 f0_f; };
+    union { f32 f4; void *f4_1; };
+    f32 f8;
+    f32 fC;
+    u8 p10[0x14];
+    struct T_fn_80046998_other *f24;
+    struct T_fn_80046998_obj *f28;
+    struct T_fn_80046B24_obj *f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    u8 p3C[0x4];
+    f32 f40;
+    f32 f44;
     f32 f48;
-typedef struct Obj803E60F8 { Obj803E60F8_MEMBERS } Obj803E60F8;
+} Obj803E60F8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80046998_obj T_fn_80046998_obj;
 typedef struct T_fn_80046998_other T_fn_80046998_other;
@@ -111,15 +111,11 @@ void fn_800233D8(void);
 
 f32 fn_800233F0(s32 arg0);
 
-typedef struct V_fn_80046704_arg0 {
-    u8 p0[0x4];
-    void * f4;
-} V_fn_80046704_arg0;
 M2C_UNK fn_80046704(Obj803E60F8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    ((V_fn_80046704_arg0 *)arg0)->f4 = lbl_803E60F8;
+    arg0->f4_1 = lbl_803E60F8;
     arg0->f38 = 0;
     arg0->f34 = 0;
     arg0->f30 = 0;
@@ -162,7 +158,7 @@ void fn_80046810(s32 *arg0) {
 void fn_80046848(Obj803E60F8 *arg0, f32 farg0) {
 void fn_80046998(); s32 fn_80381544(f32);
 s32 y; s32 z; u32 raw;
-raw=((T_fn_80046B24_obj *)arg0->f2C)->f18;
+raw=(arg0->f2C)->f18;
 if((s32)(((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==3 && lbl_80571398[0]!=farg0 && (arg0->f0&1)) fn_80046998(arg0);
 z=fn_80381544(lbl_8057139C[0]*(arg0->f48*farg0));
 y=fn_80381544(lbl_8057139C[0]*(arg0->f44*farg0));
@@ -200,7 +196,7 @@ void fn_80046998(Obj803E60F8 *arg0) {
     s32 base, converted;
 
     off = 0;
-    raw = ((T_fn_80046B24_obj *)arg0->f2C)->f18;
+    raw = (arg0->f2C)->f18;
     type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     switch (type) {
     case 0:
@@ -218,7 +214,7 @@ void fn_80046998(Obj803E60F8 *arg0) {
         off = converted + base;
         break;
     }
-    SetVec4_80031B38((Obj803E60F8 *)(&arg0->f40), fn_80046B24(arg0, off, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f0), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->fC)), fn_80046B24(arg0, off + 1, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f4), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f10)), fn_80046B24(arg0, off + 2, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f8), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f14)), lbl_805713A0[0]);
+    SetVec4_80031B38((Obj803E60F8 *)(&arg0->f40), fn_80046B24(arg0, off, SwapF32p_8004747C(&(arg0->f2C)->f0), SwapF32p_8004747C(&(arg0->f2C)->fC)), fn_80046B24(arg0, off + 1, SwapF32p_8004747C(&(arg0->f2C)->f4), SwapF32p_8004747C(&(arg0->f2C)->f10)), fn_80046B24(arg0, off + 2, SwapF32p_8004747C(&(arg0->f2C)->f8), SwapF32p_8004747C(&(arg0->f2C)->f14)), lbl_805713A0[0]);
 }
 
 f32 fn_80046B24(Obj803E60F8 *arg0, s32 arg1, f32 farg0, f32 farg1);

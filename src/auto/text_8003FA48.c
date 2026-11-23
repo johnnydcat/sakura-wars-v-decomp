@@ -10,33 +10,60 @@ typedef struct S80041550 { S80041550_MEMBERS } S80041550;
 #include "cls/S800241D8.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8003FD68_q T_fn_8003FD68_q;
+/* Particle: one 0xC0-byte record of the particle array Obj803E5C98.f40 */
+typedef struct Particle {
+    u32 f0;     /* 0x80000000: ... */
+    void *f4;   /* next in the list */
+    void *f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    f32 f18;
+    s32 f1C;
+    f32 f20;    /* age */
+    s32 f24;    /* active */
+    u8 f28[0x30];   /* matrix */
+    f32 f58;
+    f32 f5C;
+    f32 f60;
+    u8 p64[0x24];
+    f32 f88;
+    f32 f8C;
+    f32 f90;
+    u8 p94[0x4];
+    s32 f98;
+    s32 f9C;
+    s32 fA0;
+    u8 pA4[0x4];
+    s32 fA8;
+    s32 fAC;
+    s32 fB0;
+    u8 pB4[0x4];
+    f32 fB8;
+    f32 fBC;
+} Particle;
+/* ParticleSrc: what Obj803E5C98.f28 points to here (colour + flags) */
+typedef struct ParticleSrc {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    u8 p10[0x48];
+    u16 f58;
+} ParticleSrc;
 typedef struct T_fn_80040410_arg0 T_fn_80040410_arg0;
-typedef struct T_fn_80040424_node T_fn_80040424_node;
 typedef struct T_fn_80041564_arg0 T_fn_80041564_arg0;
 typedef struct T_fn_80041590_arg1 T_fn_80041590_arg1;
-#define T_fn_8003FD68_q_MEMBERS \
-    u8 p0[0x98]; \
-    s32 f98; \
-    s32 f9C; \
-    s32 fA0; \
-    u8 pA4[0x4]; \
-    s32 fA8; \
-    s32 fAC; \
-    s32 fB0;
-struct T_fn_8003FD68_q { T_fn_8003FD68_q_MEMBERS };
 #define T_fn_80040410_arg0_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8;
 struct T_fn_80040410_arg0 { T_fn_80040410_arg0_MEMBERS };
-#define T_fn_80040424_node_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80040424_node { T_fn_80040424_node_MEMBERS };
 #define T_fn_80041564_arg0_MEMBERS \
     f32 f0; \
-    f32 f4;
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
 struct T_fn_80041564_arg0 { T_fn_80041564_arg0_MEMBERS };
 #define T_fn_80041590_arg1_MEMBERS \
     const f32 f0; \
@@ -214,7 +241,7 @@ void fn_8003FC3C(Obj803E5C98 *arg0) {
         for (i = 0, off = 0;
              (s32) i < (s32) ABDA_SWAP32(arg0->f2C->f0);
              i++, off += 0xC0) {
-            ((S80041550 *)((u8 *) (void *)arg0->f40 + off))->f24 = 0;
+            ((Particle *)(arg0->f40 + off))->f24 = 0;
         }
         q = arg0->f28;
         arg0->f38 = ((s32)q->f20);
@@ -235,19 +262,6 @@ u32 fn_8003FD4C(u32 *arg0) {
     return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
 }
 
-typedef struct T8003FD68_a_elem {
-    u8 p0[0x24];
-    s32 f24;
-    u8 p28[0x98];
-} T8003FD68_a_elem;
-typedef struct T8003FD68_e {
-    u8 p0[0x20];
-    f32 f20;
-    s32 f24;
-    u8 p28[0x90];
-    f32 fB8;
-    f32 fBC;
-} T8003FD68_e;
 void fn_8003FD68(Obj803E5C98 *arg0, f32 farg0) {
     s32 fn_80040754(Obj803E5C98 *, s32);
     f32 fn_803A1194(void *);
@@ -258,7 +272,7 @@ void fn_8003FD68(Obj803E5C98 *arg0, f32 farg0) {
     Obj803E5C98 *self;
     Vec4_8003EB0C b, a;
     T_Obj803E5C98_2C *p;
-    T_fn_8003FD68_q *q;
+    Particle *q;
     s32 off, i, start, j, k;
     s32 dx, dy, dz;
     f32 t;
@@ -284,9 +298,9 @@ void fn_8003FD68(Obj803E5C98 *arg0, f32 farg0) {
             while (k < (s32) ABDA_SWAP32(self->f2C->fC)) {
                 if (self->f48 < (s32) ABDA_SWAP32(self->f2C->f0)) {
                     for (j = start; j < (s32) ABDA_SWAP32(self->f2C->f0); j++) {
-                        if (((T8003FD68_a_elem *)self->f40)[j].f24 == 0) {
+                        if (((Particle *)self->f40)[j].f24 == 0) {
                             fn_80040754(self, j);
-                            ((T8003FD68_a_elem *)self->f40)[j].f24 = 1;
+                            ((Particle *)self->f40)[j].f24 = 1;
                             self->f48 += 1;
                             self->f4C += 1;
                             start = j;
@@ -309,37 +323,37 @@ void fn_8003FD68(Obj803E5C98 *arg0, f32 farg0) {
         i = 0;
         off = 0;
         while (i < (s32) ABDA_SWAP32(self->f2C->f0)) {
-            if (((T8003FD68_e *)(self->f40 + off))->f24 != 0) {
+            if (((Particle *)(self->f40 + off))->f24 != 0) {
                 fn_803A12B0(&a, self->f40 + off + 0x78, farg0);
                 fn_803A11D0(self->f40 + off + 0x68,
                             self->f40 + off + 0x68, &a);
                 fn_803A12B0(&b, self->f40 + off + 0x68, farg0);
                 fn_803A11D0(self->f40 + off + 0x58,
                             self->f40 + off + 0x58, &b);
-                q = (T_fn_8003FD68_q *)(self->f40 + off);
+                q = (Particle *)(self->f40 + off);
                 dz = (s32) (farg0 * (f32) q->fB0);
                 dy = (s32) (farg0 * (f32) q->fAC);
                 dx = (s32) (farg0 * (f32) q->fA8);
                 q->f98 += dx;
                 q->f9C += dy;
                 q->fA0 += dz;
-                if (((T8003FD68_e *)(self->f40 + off))->f20 <
+                if (((Particle *)(self->f40 + off))->f20 <
                     SwapF32p_8004747C(&self->f2C->fDC)) {
-                    r = ((T8003FD68_e *)(self->f40 + off))->f20 /
+                    r = ((Particle *)(self->f40 + off))->f20 /
                         SwapF32p_8004747C(&self->f2C->fDC);
-                    ((T8003FD68_e *)(self->f40 + off))->fBC =
+                    ((Particle *)(self->f40 + off))->fBC =
                         r *
                         (SwapF32p_8004747C(&self->f2C->fD4) -
                          SwapF32p_8004747C(&self->f2C->fD0)) +
                         SwapF32p_8004747C(&self->f2C->fD0);
                 }
                 if ((s32) SwapU32_80048E44(self->f2C->f18) == 1) {
-                    if (((T8003FD68_e *)(self->f40 + off))->fB8 <
+                    if (((Particle *)(self->f40 + off))->fB8 <
                         SwapF32p_8004747C(&self->f2C->fE0)) {
                         r = (SwapF32p_8004747C(&self->f2C->fE0) -
-                             ((T8003FD68_e *)(self->f40 + off))->fB8) /
+                             ((Particle *)(self->f40 + off))->fB8) /
                             SwapF32p_8004747C(&self->f2C->fE0);
-                        ((T8003FD68_e *)(self->f40 + off))->fBC =
+                        ((Particle *)(self->f40 + off))->fBC =
                             r *
                             (SwapF32p_8004747C(&self->f2C->fD8) -
                              SwapF32p_8004747C(&self->f2C->fD4)) +
@@ -348,36 +362,36 @@ void fn_8003FD68(Obj803E5C98 *arg0, f32 farg0) {
                 }
                 switch ((s32) ABDA_SWAP32(self->f2C->f18)) {
                 case 1:
-                    ((T8003FD68_e *)(self->f40 + off))->fB8 -= farg0;
-                    if (((T8003FD68_e *)(self->f40 + off))->fB8 <= 0.0f) {
-                        ((T8003FD68_e *)(self->f40 + off))->fBC = 0.0f;
-                        ((T8003FD68_e *)(self->f40 + off))->f24 = 0;
+                    ((Particle *)(self->f40 + off))->fB8 -= farg0;
+                    if (((Particle *)(self->f40 + off))->fB8 <= 0.0f) {
+                        ((Particle *)(self->f40 + off))->fBC = 0.0f;
+                        ((Particle *)(self->f40 + off))->f24 = 0;
                         self->f48 -= 1;
                     }
                     break;
                 case 2:
                     t = fn_803A1194(self->f40 + off + 0x68);
-                    if (t >= ((T8003FD68_e *)(self->f40 + off))->fB8) {
-                        ((T8003FD68_e *)(self->f40 + off))->fBC = 0.0f;
-                        ((T8003FD68_e *)(self->f40 + off))->f24 = 0;
+                    if (t >= ((Particle *)(self->f40 + off))->fB8) {
+                        ((Particle *)(self->f40 + off))->fBC = 0.0f;
+                        ((Particle *)(self->f40 + off))->f24 = 0;
                         self->f48 -= 1;
                     }
                     break;
                 case 3:
                     t = fn_803A1194(self->f40 + off + 0x68);
-                    if (t <= ((T8003FD68_e *)(self->f40 + off))->fB8) {
-                        ((T8003FD68_e *)(self->f40 + off))->fBC = 0.0f;
-                        ((T8003FD68_e *)(self->f40 + off))->f24 = 0;
+                    if (t <= ((Particle *)(self->f40 + off))->fB8) {
+                        ((Particle *)(self->f40 + off))->fBC = 0.0f;
+                        ((Particle *)(self->f40 + off))->f24 = 0;
                         self->f48 -= 1;
                     }
                     break;
                 }
-                if (((T8003FD68_e *)(self->f40 + off))->fBC < 0.0f) {
-                    ((T8003FD68_e *)(self->f40 + off))->fBC = 0.0f;
-                    ((T8003FD68_e *)(self->f40 + off))->f24 = 0;
+                if (((Particle *)(self->f40 + off))->fBC < 0.0f) {
+                    ((Particle *)(self->f40 + off))->fBC = 0.0f;
+                    ((Particle *)(self->f40 + off))->f24 = 0;
                     self->f48 -= 1;
                 }
-                ((T8003FD68_e *)(self->f40 + off))->f20 += farg0;
+                ((Particle *)(self->f40 + off))->f20 += farg0;
             }
             off += 0xC0;
             i++;
@@ -391,10 +405,10 @@ void fn_80040404(s32 arg0, s32 arg1) {
     ((M2C_UNK (*)(void *, void *, void *)) fn_803A11D0)((void *) arg0, (void *) arg0, (void *) arg1);
 }
 
-void fn_80040410(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((T_fn_80040410_arg0 *)arg0)->f0 = arg1;
-    ((T_fn_80040410_arg0 *)arg0)->f4 = arg2;
-    ((T_fn_80040410_arg0 *)arg0)->f8 = arg3;
+void fn_80040410(T_fn_80040410_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    arg0->f0 = arg1;
+    arg0->f4 = arg2;
+    arg0->f8 = arg3;
 }
 
 void fn_80040420(void) {
@@ -402,37 +416,6 @@ void fn_80040420(void) {
     fn_803A1194();
 }
 
-typedef struct T80040424_p {
-    u8 p0[0x8];
-    void* f8;
-    u8 pC[0xC];
-    f32 f18;
-    u8 p1C[0x8];
-    s32 f24;
-    u8 p28[0x30];
-    f32 f58;
-    f32 f5C;
-    f32 f60;
-    u8 p64[0x24];
-    f32 f88;
-    f32 f8C;
-    f32 f90;
-    u8 p94[0x4];
-    s32 f98;
-    s32 f9C;
-    s32 fA0;
-    u8 pA4[0x18];
-    f32 fBC;
-} T80040424_p;
-typedef struct T80040424_p_2 {
-    u8 p0[0x58];
-    u16 f58;
-} T80040424_p_2;
-typedef struct T80040424_e {
-    u32 f0;
-    u8 p4[0x18];
-    s32 f1C;
-} T80040424_e;
 void fn_80040424(Obj803E5C98 *arg0) {
 M2C_UNK fn_80363004(void *);
 M2C_UNK fn_80363074(void *);
@@ -450,8 +433,9 @@ s32 i;
 S80362BB0 *current;
 s32 flag;
 s32 old;
+ParticleSrc *src;
 void *head;
-u8 *p;
+Particle *p;
 if (!(arg0->f0&0x40000000)) {
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
@@ -462,32 +446,32 @@ ctx->f120->f4C_s=slot;
 arg0->f30 = (s32)0;
 arg0->f34 = (s32)0;
 for(i=0,offset=0;i<(s32)ABDA_SWAP32(arg0->f2C->f0);offset+=0xC0,i++) {
-p=arg0->f40+offset;
-if(((T80040424_p *)p)->f24) {
-fn_8039E28C(p+0x28);
-p=arg0->f40+offset;
-{ f32 x,y,z;z=((T80040424_p *)p)->f60;y=((T80040424_p *)p)->f5C;x=((T80040424_p *)p)->f58; *(s32*)&va.x=0;*(s32*)&va.y=0;*(s32*)&va.z=0;va.w=0;va.x=x;va.y=y;va.z=z; }
-fn_8039E338((s32)p+0x28,(s32)p+0x28,(s32)&va);
-p=arg0->f40+offset;
-fn_8039EA48((s32)p+0x28,(s32)p+0x28,((T80040424_p *)p)->f98,((T80040424_p *)p)->f9C,((T80040424_p *)p)->fA0);
-p=arg0->f40+offset;
-{ f32 x,y,z;z=((T80040424_p *)p)->f90;y=((T80040424_p *)p)->f8C;x=((T80040424_p *)p)->f88; *(s32*)&vb.x=0;*(s32*)&vb.y=0;*(s32*)&vb.z=0;vb.w=0;vb.x=x;vb.y=y;vb.z=z; }
-fn_8039E3D0((s32)p+0x28,(s32)p+0x28,&vb);
+p=(Particle *)(arg0->f40+offset);
+if(p->f24) {
+fn_8039E28C(p->f28);
+p=(Particle *)(arg0->f40+offset);
+{ f32 x,y,z;z=p->f60;y=p->f5C;x=p->f58; *(s32*)&va.x=0;*(s32*)&va.y=0;*(s32*)&va.z=0;va.w=0;va.x=x;va.y=y;va.z=z; }
+fn_8039E338((s32)(u8 *)p+0x28,(s32)(u8 *)p+0x28,(s32)&va);
+p=(Particle *)(arg0->f40+offset);
+fn_8039EA48((s32)(u8 *)p+0x28,(s32)(u8 *)p+0x28,p->f98,p->f9C,p->fA0);
+p=(Particle *)(arg0->f40+offset);
+{ f32 x,y,z;z=p->f90;y=p->f8C;x=p->f88; *(s32*)&vb.x=0;*(s32*)&vb.y=0;*(s32*)&vb.z=0;vb.w=0;vb.x=x;vb.y=y;vb.z=z; }
+fn_8039E3D0((s32)(u8 *)p+0x28,(s32)(u8 *)p+0x28,&vb);
 head=(void*)arg0->f30;
 if(!head) {head=arg0->f40+offset;arg0->f34 = (s32)head;arg0->f30 = (s32)head;}
-else {T_fn_80040424_node *node =(T_fn_80040424_node *)(arg0->f40+offset);node->f4=head;arg0->f30 = (s32)node;}
-if(ABDA_SWAP32(arg0->f2C->fCC)==0) ((T80040424_e *)(arg0->f40+offset))->f0=0;
-else ((T80040424_e *)(arg0->f40+offset))->f0=0x80000000;
-p=arg0->f40+offset;
-((T80040424_p *)p)->f18=((T80040424_p *)p)->fBC;
-((T80040424_e *)(arg0->f40+offset))->f1C=arg0->f44;
-p=arg0->f40+offset;
-((T80040424_p *)p)->f8=p+0x28;
+else {Particle *node =(Particle *)(arg0->f40+offset);node->f4=head;arg0->f30 = (s32)node;}
+if(ABDA_SWAP32(arg0->f2C->fCC)==0) ((Particle *)(arg0->f40+offset))->f0=0;
+else ((Particle *)(arg0->f40+offset))->f0=0x80000000;
+p=(Particle *)(arg0->f40+offset);
+p->f18=p->fBC;
+((Particle *)(arg0->f40+offset))->f1C=arg0->f44;
+p=(Particle *)(arg0->f40+offset);
+p->f8=p->f28;
 }}
-p=(u8*)arg0->f28;
+src=arg0->f28;
 current=(void*)lbl_805709A0;
-flag=((T80040424_p_2 *)p)->f58&2;
-{ f32 w,z,y,x;x=((f32*)p)[0];y=((f32*)p)[1];z=((f32*)p)[2];w=((f32*)p)[3]; value.x=x;value.y=y;value.z=z;value.w=w; }
+flag=src->f58&2;
+{ f32 w,z,y,x;x=src->f0;y=src->f4;z=src->f8;w=src->fC; value.x=x;value.y=y;value.z=z;value.w=w; }
 if(flag) { f32 *v=(f32 *)current->f120; f32 w,z,y,x;x=v[0];y=v[1];z=v[2];w=v[3];saved.x=x;saved.y=y;saved.z=z;saved.w=w; }
 fn_80362BB0(current);
 { f32 *v=(f32 *)current->f120; v[0]=value.x;v[1]=value.y;v[2]=value.z;v[3]=value.w; }
@@ -517,25 +501,11 @@ void fn_80040750(void) {
 }
 
 s32 fn_80040754(Obj803E5C98 *arg0, s32 arg1);
-typedef struct T80040754_PART {
-    s32 f0;
-    s32 f4;
-    u8 p8[0x4];
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    f32 f18;
-    s32 f1C;
-    f32 f20;
-    u8 p24[0x94];
-    f32 fB8;
-    f32 fBC;
-} T80040754_PART;
 s32 fn_80040754(Obj803E5C98 *arg0, s32 arg1) {
     f32 fn_8003FB24(const f32 *);
     u32 fn_8003FD4C(u32 *);
     void fn_80040404(s32, s32);
-    void fn_80040410(void *, s32, s32, s32);
+    void fn_80040410(T_fn_80040410_arg0 *, s32, s32, s32);
     void fn_80040420(void);
     s32 fn_80040708(void);
     s32 fn_80041550(S80041550 *);
@@ -545,7 +515,7 @@ s32 fn_80040754(Obj803E5C98 *arg0, s32 arg1) {
     void fn_8004157C(void);
     void fn_80041580(s32, f32);
     void fn_80041588(s32, s32);
-    void fn_80041590(T_fn_80041564_arg0 *, const void *);
+    void fn_80041590(T_fn_80041564_arg0 *, const T_fn_80041590_arg1 *);
     void fn_800415C4(T_fn_80041564_arg0 *, f32, f32, f32);
     void fn_800415EC(s32);
     f32 fn_800415F4(f32, f32);
@@ -577,15 +547,15 @@ s32 fn_80040754(Obj803E5C98 *arg0, s32 arg1) {
 #define H(x) ((x) / 2.0f)
 
     off = arg1 * 0xC0;
-    ((T80040754_PART *)PART)->f0 = 0;
-    ((T80040754_PART *)PART)->f18 = 1.0f;
-    ((T80040754_PART *)PART)->f1C = 2;
-    ((T80040754_PART *)PART)->f14 = 0;
-    ((T80040754_PART *)PART)->f10 = 0;
-    ((T80040754_PART *)PART)->fC = 0;
-    ((T80040754_PART *)PART)->f4 = 0;
-    ((T80040754_PART *)PART)->fB8 = F(0x1C);
-    ((T80040754_PART *)PART)->f20 = 0.0f;
+    ((Particle *)PART)->f0 = 0;
+    ((Particle *)PART)->f18 = 1.0f;
+    ((Particle *)PART)->f1C = 2;
+    ((Particle *)PART)->f14 = 0;
+    ((Particle *)PART)->f10 = 0;
+    ((Particle *)PART)->fC = 0;
+    ((Particle *)PART)->f4 = 0;
+    ((Particle *)PART)->fB8 = F(0x1C);
+    ((Particle *)PART)->f20 = 0.0f;
     if (D(0x34) != 0) {
         cam = fn_80041550((void *) fn_80040708());
         fn_8035E844(cam, (f32 *) &v58);
@@ -598,9 +568,9 @@ s32 fn_80040754(Obj803E5C98 *arg0, s32 arg1) {
         fn_80041580((s32) &v28, F(0x28));
         fn_80041580((s32) &v38, -F(0x30));
         fn_80041588((s32) (PART + 0x58), (s32) &v58);
-        fn_80041590((T_fn_80041564_arg0 *)(PART + 0x58), &v28);
+        fn_80041590((T_fn_80041564_arg0 *)(PART + 0x58), (T_fn_80041590_arg1 *)(&v28));
         fn_800415C4((T_fn_80041564_arg0 *)(PART + 0x58), 0.0f, F(0x2C), 0.0f);
-        fn_80041590((T_fn_80041564_arg0 *)(PART + 0x58), &v38);
+        fn_80041590((T_fn_80041564_arg0 *)(PART + 0x58), (T_fn_80041590_arg1 *)(&v38));
     } else {
         fn_80041564((T_fn_80041564_arg0 *)(PART + 0x58), F(0x28), F(0x2C), F(0x30));
     }
@@ -659,16 +629,16 @@ s32 fn_80040754(Obj803E5C98 *arg0, s32 arg1) {
         fn_80041588((s32) (PART + 0x68), (s32) &v68);
     }
     fn_80041564((T_fn_80041564_arg0 *)(PART + 0x78), RANGE(F(0x84), F(0x88)), RANGE(F(0x8C), F(0x90)), RANGE(F(0x94), F(0x98)));
-    fn_80040410(PART + 0x98,
+    fn_80040410((T_fn_80040410_arg0 *)(PART + 0x98),
                 IRANGE((s32) (182.044449f * (f32) (s32) D(0x9C)), (s32) (182.044449f * (f32) (s32) D(0xA0))),
                 IRANGE((s32) (182.044449f * (f32) (s32) D(0xA4)), (s32) (182.044449f * (f32) (s32) D(0xA8))),
                 IRANGE((s32) (182.044449f * (f32) (s32) D(0xAC)), (s32) (182.044449f * (f32) (s32) D(0xB0))));
-    fn_80040410(PART + 0xA8,
+    fn_80040410((T_fn_80040410_arg0 *)(PART + 0xA8),
                 IRANGE((s32) (182.044449f * (f32) (s32) D(0xB4)), (s32) (182.044449f * (f32) (s32) D(0xB8))),
                 IRANGE((s32) (182.044449f * (f32) (s32) D(0xBC)), (s32) (182.044449f * (f32) (s32) D(0xC0))),
                 IRANGE((s32) (182.044449f * (f32) (s32) D(0xC4)), (s32) (182.044449f * (f32) (s32) D(0xC8))));
     fn_80041564((T_fn_80041564_arg0 *)(PART + 0x88), RANGE(F(0x48), F(0x4C)), RANGE(F(0x50), F(0x54)), RANGE(F(0x58), F(0x5C)));
-    ((T80040754_PART *)PART)->fBC = F(0xD0);
+    ((Particle *)PART)->fBC = F(0xD0);
     return 1;
 #undef DEF
 #undef PART
@@ -703,8 +673,8 @@ void fn_80041564(T_fn_80041564_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
 
     arg0->f0 = farg0;
     arg0->f4 = farg1;
-    ((Obj803E5C98 *)arg0)->f8 = farg2;
-    ((Obj803E5C98 *)arg0)->fC = 1.0f;
+    arg0->f8 = farg2;
+    arg0->fC = 1.0f;
 }
 
 void fn_8004157C(void);
@@ -726,18 +696,18 @@ void fn_80041588(s32 arg0, s32 arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
-void fn_80041590(T_fn_80041564_arg0 *arg0, const void *arg1);
-void fn_80041590(T_fn_80041564_arg0 *arg0, const void *arg1) {
-    arg0->f0 += ((T_fn_80041590_arg1 *)arg1)->f0;
-    arg0->f4 += ((T_fn_80041590_arg1 *)arg1)->f4;
-    ((Obj803E5C98 *)arg0)->f8 += ((T_fn_80041590_arg1 *)arg1)->f8;
+void fn_80041590(T_fn_80041564_arg0 *arg0, const T_fn_80041590_arg1 *arg1);
+void fn_80041590(T_fn_80041564_arg0 *arg0,const T_fn_80041590_arg1 *arg1) {
+    arg0->f0 += arg1->f0;
+    arg0->f4 += arg1->f4;
+    arg0->f8 += arg1->f8;
 }
 
 void fn_800415C4(T_fn_80041564_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2);
 void fn_800415C4(T_fn_80041564_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
     arg0->f0 = (f32) (arg0->f0 + farg0);
     arg0->f4 = (f32) (arg0->f4 + farg1);
-    ((Obj803E5C98 *)arg0)->f8 = (f32) (((Obj803E5C98 *)arg0)->f8 + farg2);
+    arg0->f8 = (f32) (arg0->f8 + farg2);
 }
 
 void fn_800415EC(s32 arg0);
@@ -766,10 +736,10 @@ f32 fn_800415F4(f32 farg0, f32 farg1) {
 void fn_80041654(T_fn_80041564_arg0 *arg0);
 void fn_80041654(T_fn_80041564_arg0 *arg0) {
 
-    ((Obj803E5C98 *)arg0)->f8 = 0.0f;
+    arg0->f8 = 0.0f;
     arg0->f4 = 0.0f;
     arg0->f0 = 0.0f;
-    ((Obj803E5C98 *)arg0)->fC = 1.0f;
+    arg0->fC = 1.0f;
 }
 
 s32 fn_80041670(Obj803E5C98 *arg0, s32 arg1, s32 arg2);

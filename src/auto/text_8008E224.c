@@ -24,22 +24,12 @@ typedef struct T8008E31C_str { T8008E31C_str_MEMBERS } T8008E31C_str;
     s32 fA0;
 typedef struct S8008E634 { S8008E634_MEMBERS } S8008E634;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803EBFB0_e Obj803EBFB0_e;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct Obj803EBFB0_e_2 Obj803EBFB0_e_2;
-#define Obj803EBFB0_e_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct Obj803EBFB0_e { Obj803EBFB0_e_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u32 f0; \
     u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define Obj803EBFB0_e_2_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct Obj803EBFB0_e_2 { Obj803EBFB0_e_2_MEMBERS };
 extern const u32 lbl_803EA4A0[];
 extern u32 lbl_803EA52C[];
 extern u32 lbl_803EA538[];
@@ -205,7 +195,7 @@ extern T_lbl_8043B210 lbl_8043B210;
 s32 value[5];
 s32 sp10,spC,sp8;
 s32 state,flags;
-Obj803EBFB0_e *obj;
+T8008E31C_str *obj;
 f32 duration,elapsed;
 state=arg0->f58;
 switch(state) {
@@ -253,7 +243,7 @@ extern T_lbl_8043B210 lbl_8043B210;
 s32 temp[5],zero0,zero2;
 f32 duration,target,delta,rate,current,elapsed,ticks;
 s32 state,done;
-Obj803EBFB0_e_2 *str;
+T8008E31C_str *str;
 state=arg0->f58;
 switch(state) {
 case 0:

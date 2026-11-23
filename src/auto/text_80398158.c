@@ -112,14 +112,26 @@ typedef struct S803983C0 { S803983C0_MEMBERS } S803983C0;
     u8 p18[0x4]; \
     s32 f1C;
 typedef struct S80398434 { S80398434_MEMBERS } S80398434;
-/* S803984B8: first parameter of fn_803984B8 */
-#define S803984B8_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0x4]; \
-    s32 f1C; \
-    u8 f20;
-typedef struct S803984B8 { S803984B8_MEMBERS } S803984B8;
+/* TextureInfo8F60: first parameter of fn_803984B8 */
+typedef struct TextureInfo8F60 {
+    u8 p0[0x4];
+    u16 width;
+    u16 height;
+    u8 p8[0xC];
+    union { u32 format; s32 f14; };
+    u32 pad18;
+    union { u32 flags; s32 f1C; };
+    u8 bits;
+    u8 mips;
+    u8 logw;
+    u8 logh;
+    u8 sizes[7];
+    u8 pad2b;
+    u8 *levels[7];
+    u16 total;
+    u16 offsets[7];
+    u32 unk58;
+} TextureInfo8F60;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056EAF0 T_lbl_8056EAF0;
 #define T_lbl_8056EAF0_MEMBERS \
@@ -313,23 +325,23 @@ s32 fn_80398434(S80398434 *arg0) {
     return 1;
 }
 
-s32 fn_803984B8(S803984B8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 fn_803984B8(TextureInfo8F60 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_80382D68(s32, s32);
     M2C_UNK fn_80398F60();
 
     arg1 &= 0xF;
     arg0->f1C = 0;
     if (arg1 == 3) {
-        arg0->f20 = 0x20;
+        arg0->bits = 0x20;
         arg0->f14 = 6;
     } else if (arg1 == 2) {
-        arg0->f20 = 0x10;
+        arg0->bits = 0x10;
         arg0->f14 = 4;
     } else if (arg1 == 1) {
-        arg0->f20 = 8;
+        arg0->bits = 8;
         arg0->f14 = 9;
     } else if (arg1 == 0) {
-        arg0->f20 = 4;
+        arg0->bits = 4;
         arg0->f14 = 8;
     } else {
         fn_80382D68(3, 0x1B);
@@ -370,7 +382,6 @@ s32 fn_80398648(void) {
     return lbl_80570B90;
 }
 
-typedef struct TextureInfo8F60 { u8 pad0[4];u16 width,height;u8 pad8[12];u32 format;u32 pad18;u32 flags;u8 bits,mips,logw,logh;u8 sizes[7];u8 pad2b;u8 *levels[7];u16 total,offsets[7];u32 unk58; } TextureInfo8F60;
 
 void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
     ((u8 *) arg1)[arg0] = arg2;

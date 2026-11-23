@@ -7,7 +7,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_801B9DB8_0 { u8 p0[0x8]; s32 f8; } Vfn_801B9DB8_0;
 /* S_fn_80197728_801B9B68: first parameter of fn_80197728 */
 #define S_fn_80197728_801B9B68_MEMBERS \
     u8 p0[0x4C]; \
@@ -16,10 +15,10 @@ typedef struct Vfn_801B9DB8_0 { u8 p0[0x8]; s32 f8; } Vfn_801B9DB8_0;
     s32 f60;
 typedef struct S_fn_80197728_801B9B68 { S_fn_80197728_801B9B68_MEMBERS } S_fn_80197728_801B9B68;
 /* S801B9B68: first parameter of fn_801B9B68, fn_801B9C84 (merged) */
-#define S801B9B68_MEMBERS \
-    u8 p0[0x44]; \
-    void *f44;
-typedef struct S801B9B68 { S801B9B68_MEMBERS } S801B9B68;
+typedef struct S801B9B68 {
+    u8 p0[0x44];
+    struct T_fn_801B9B68_p *f44;
+} S801B9B68;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj80406E20_f400 Obj80406E20_f400;
@@ -55,7 +54,7 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 struct T_fn_801B9B68_p { T_fn_801B9B68_p_MEMBERS };
 #define T_fn_801B9B68_obj_MEMBERS \
     u8 p0[0x400]; \
-    void *f400;
+    struct ReadyActor *f400;
 struct T_fn_801B9B68_obj { T_fn_801B9B68_obj_MEMBERS };
 #define T_fn_801B9D28_p_MEMBERS \
     f32 f0; \
@@ -123,11 +122,11 @@ extern void *lbl_8056FFBC;
 
 f32 limit; s32 take; T_fn_801B9B68_obj *obj; T_fn_801B9B68_p *p; T_fn_801B9B68_p *q;
 limit=0.0f;
-p=(T_fn_801B9B68_p *)arg0->f44;
+p=arg0->f44;
 while(p) {
 if(p->f0<=limit && p->f18==0) {
-obj=(T_fn_801B9B68_obj *)((void*)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,p->f4));
-if(obj && !((ReadyActor*)obj->f400)->IsReady()) goto next;
+obj=(T_fn_801B9B68_obj *)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,p->f4);
+if(obj && !obj->f400->IsReady()) goto next;
 q=p->f1C; take=1;
 while(q) {
 if(q->f4==p->f4 && q->f18==0) {
@@ -140,19 +139,19 @@ if(take) fn_801B9DB8((void*)arg0,p);
 p->f18=1;
 }
 next:
-p=(T_fn_801B9B68_p *)p->f1C;
+p=p->f1C;
 }
 }
 void fn_801B9C84(S801B9B68 *arg0) {
     M2C_UNK fn_8000D810(void *);
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     
     T_fn_801B9B68_p *p;
-    void *next;
-    void *q;
+    T_fn_801B9B68_p *next;
+    T_lbl_8056FFC8 *q;
     f32 v;
 
-    for (p = (T_fn_801B9B68_p *)arg0->f44; p != NULL; p = (T_fn_801B9B68_p *)next) {
+    for (p = arg0->f44; p != NULL; p = next) {
         next = p->f1C;
         if (p->f18 != 0) {
             if (p == arg0->f44) {
@@ -161,10 +160,10 @@ void fn_801B9C84(S801B9B68 *arg0) {
             fn_8000D810(p);
         } else {
             q = lbl_8056FFC8;
-            if ((((T_lbl_8056FFC8 *)q)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
+            if ((q->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                 v = 0.0f;
             } else {
-                v = ((T_lbl_8056FFC8 *)q)->f50;
+                v = q->f50;
             }
             p->f0 = p->f0 - v;
         }
@@ -176,9 +175,9 @@ M2C_UNK fn_801B9D28(s32 arg0, T_fn_801B9D28_arg1 *arg1) {
     T_fn_801B9D28_p *p;
     T_fn_801B9D28_p *n;
 
-    p = (T_fn_801B9D28_p *)((void *) (arg0 + 0x28));
+    p = (T_fn_801B9D28_p *)(arg0 + 0x28);
     while (p->f1C != NULL) {
-        p = (T_fn_801B9D28_p *)p->f1C;
+        p = p->f1C;
     }
     n = (T_fn_801B9D28_p *)fn_8000D760(0x20);
     p->f1C_p = n;
@@ -200,7 +199,7 @@ void fn_801B9DB8(void *arg0, T_fn_801B9B68_p *arg1) {
 
     p = (Obj80406E20 *)fn_8019F1A4((s32) lbl_8056FFBC + (unsigned)0x64, ((s32)arg1->f4));
     if (p != NULL) {
-        if (p->f3F8 != ((Vfn_801B9DB8_0 *)((int)arg1))->f8) {
+        if (p->f3F8 != ((T_fn_801B9B68_p *)arg1)->f8) {
             fn_801A5B68(p, arg1->f8, arg1->fC, arg1->f10);
         } else {
             ((Obj80406E20_f400 *)p->f400)->f54 = arg1->fC;

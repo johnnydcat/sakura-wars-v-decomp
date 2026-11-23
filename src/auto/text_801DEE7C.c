@@ -7,16 +7,16 @@
     s32 f4;
 typedef struct S801DF114 { S801DF114_MEMBERS } S801DF114;
 /* S801DF164: first parameter of fn_801DF164 */
-#define S801DF164_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x50]; \
-    s32 f58; \
-    u8 p5C[0x38]; \
-    s32 f94; \
-    u8 p98[0x40]; \
+typedef struct S801DF164 {
+    u8 p0[0x4];
+    s32 f4;
+    u8 p8[0x50];
+    s32 f58;
+    u8 p5C[0x38];
+    s32 f94;
+    u8 f98[0x40];
     s32 fD8;
-typedef struct S801DF164 { S801DF164_MEMBERS } S801DF164;
+} S801DF164;
 /* Obj80408440: vtable lbl_80408440 (auto/text_801DEE7C.c) */
 #define Obj80408440_MEMBERS \
     u8 p0[0x4]; \
@@ -204,13 +204,13 @@ L_one:
     fn_800943B0(t, 0x10021004, &spC);
     fn_800B9C4C((s32)arg0 + 0x98);
     arg0->fD8 = 0xFFC0C0C0;
-    ((void (*)(void *, void *))fn_800BB240)((u8 *)arg0 + 0x98, "\203X\203e\203B\203b\203N\203\212\203b\203v\203X\012");
+    ((void (*)(void *, void *))fn_800BB240)(arg0->f98, "\203X\203e\203B\203b\203N\203\212\203b\203v\203X\012");
     p = (s32 *)&tab;
     for (i = 0; i < 4; i++) {
         tab = *(DrawRotation *)lbl_803C5820;
         if (i == arg0->f94) arg0->fD8 = 0xFF206000;
         else arg0->fD8 = 0xFFC0C0C0;
-        ((void (*)(void *, void *))fn_800BB240)((u8 *)arg0 + 0x98, (void *)*p);
+        ((void (*)(void *, void *))fn_800BB240)((u8 *)&arg0->f98, (void *)*p);
         p++;
     }
     return;

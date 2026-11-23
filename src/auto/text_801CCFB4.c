@@ -59,8 +59,6 @@ typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80
 typedef struct S801CD344 { S801CD344_MEMBERS } S801CD344;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
-typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
 typedef struct T_fn_801CCFB4_p T_fn_801CCFB4_p;
 typedef struct T_fn_801CD344_table T_fn_801CD344_table;
 #define T_lbl_8056FF68_MEMBERS \
@@ -68,18 +66,6 @@ typedef struct T_fn_801CD344_table T_fn_801CD344_table;
     u8 p4[0x1FC]; \
     s32 f200;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_Actor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_Actor_SetRotFrom_src { T_Actor_SetRotFrom_src_MEMBERS };
-#define T_Actor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_Actor_SetPosFrom_src { T_Actor_SetPosFrom_src_MEMBERS };
 #define T_fn_801CCFB4_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -109,14 +95,7 @@ f32 fn_80381560(s32);
 
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 
-typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
-typedef struct RayCA56C { Vec4Copy start, delta; } RayCA56C;
-typedef struct CapsuleCA56C { RayCA56C ray; f32 radius; } CapsuleCA56C;
 
-typedef struct Pair8 {
-    u32 unk0;
-    u32 unk4;
-} Pair8;
 
 M2C_UNK fn_803ABC60();
 void fn_801BFC14(s32);
@@ -138,7 +117,6 @@ struct Quat {
 struct V4 {
     f32 x, y, z, w;
 };
-typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
 
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
@@ -305,23 +283,27 @@ void * fn_801CCF5C(void *arg0, s32 arg1);
 
 s32 fn_801CCFB4(void *arg0, u32 arg1);
 
+typedef struct V_fn_801CCFB4_unsigned_arg0 {
+    u8 p0[0x8];
+    u32 f8;
+} V_fn_801CCFB4_unsigned_arg0;
 s32 fn_801CCFB4(void *arg0, u32 arg1) {
     void *fn_800BE474(void *, u32);
     u32 b;
-    u8 *p;
+    T_fn_801CCFB4_p *p;
     u32 a;
     u32 i;
     s32 result;
 
-    a = M2C_FIELD((unsigned)arg0, u32 *, 8);
+    a = ((V_fn_801CCFB4_unsigned_arg0 *)((unsigned)arg0))->f8;
     i = 0;
     result = ((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000));
     for (; i <= arg1; i++) {
         if (fn_800BE474(arg0, i) != NULL) {
             p = fn_800BE474(arg0, i);
-            a = ((T_fn_801CCFB4_p *)p)->f4;
-            b = ((T_fn_801CCFB4_p *)p)->f8;
-            result = ((p - (u8 *) arg0) + (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
+            a = p->f4;
+            b = p->f8;
+            result = (((u8 *)p - (u8 *) arg0) + (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
                       + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))) + 0xF) & ~0xF;
         }
     }
