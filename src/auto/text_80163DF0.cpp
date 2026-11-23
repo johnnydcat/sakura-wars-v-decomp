@@ -35,7 +35,7 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 
 typedef struct ResourceUpdate64154 { u32 unk0, flags; u8 pad8[0x40]; s32 state; void *child; void **items; u32 count; s32 *keys; } ResourceUpdate64154;
 
-extern void *lbl_8056FF68;
+extern T_lbl_8056FF68 *lbl_8056FF68;
 extern void *lbl_8056FFBC;
 
 M2C_UNK fn_8000D82C(s32);
@@ -81,10 +81,10 @@ void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
     }
     fn_80164EF0(obj);
     obj->fE8 = arg1;
-    ((Obj80403420 *)obj)->fF0 |= 0x1000;
+    obj->fF0 |= 0x1000;
     obj->f1F0 = lbl_80573150;
     obj->f1F4 = lbl_80573150;
-    ((Obj80403420 *)obj)->f13C |= 0x20;
+    obj->f13C |= 0x20;
     idx = fn_801C173C(arg0);
     if (idx >= 0 && idx < fn_800B8B4C(obj)) {
         fn_80165394(obj, idx, 0, -1, lbl_80573154, lbl_80573154);
@@ -101,7 +101,7 @@ void *fn_80163F20(Obj804033D0 *arg0, s32 arg1, s32 arg2) {
 
     fn_800177E8(arg0);
     fn_8019A248((s32) arg0 + 0x34, arg2);
-    arg0->f10 = ((u8 *)lbl_804033D0);
+    arg0->f10 = lbl_804033D0;
     arg0->f34 = ((u8 *)lbl_804033D0) + 0x38;
     arg0->f0 = 0x4E534153;
     lbl_8056FF28 = arg0;
@@ -129,30 +129,30 @@ void *fn_80163FB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_80164018(void *arg0) {
-    void fn_80164050(void *);
+void fn_80164018(Obj804033D0 *arg0) {
+    void fn_80164050(Obj804033D0 *);
     fn_80164050(arg0);
-    ((Obj804033D0 *)arg0)->f18 = (s32) (((s32)((Obj804033D0 *)arg0)->f18) | 0x80000000);
+    arg0->f18 = (s32) (((s32)arg0->f18) | 0x80000000);
 }
 
-void fn_80164050(void *arg0){
+void fn_80164050(Obj804033D0 *arg0){
 u32 i;
 Obj803DFE00V *obj;
 u32 flags;
-if(((Obj804033D0 *)arg0)->f50!=0){
-for(i=0;i<((Obj804033D0 *)arg0)->f54;i++){
-obj=((Obj803DFE00V**)((Obj804033D0 *)arg0)->f50)[i];
-if(obj){obj->m800074F8();((Obj803DFE00V**)((Obj804033D0 *)arg0)->f50)[i]=0;}
+if(arg0->f50!=0){
+for(i=0;i<arg0->f54;i++){
+obj=((Obj803DFE00V**)arg0->f50)[i];
+if(obj){obj->m800074F8();((Obj803DFE00V**)arg0->f50)[i]=0;}
 }
-if(((Obj804033D0 *)arg0)->f50){fn_8000D82C((s32)((Obj804033D0 *)arg0)->f50);((Obj804033D0 *)arg0)->f50=0;}
+if(arg0->f50){fn_8000D82C((s32)arg0->f50);arg0->f50=0;}
 }
-if((void*)((Obj804033D0 *)arg0)->f58){fn_8000D82C(((Obj804033D0 *)arg0)->f58);((Obj804033D0 *)arg0)->f58 = (s32)0;}
-obj=(Obj803DFE00V*)((Obj804033D0 *)arg0)->f4C;
-((Obj804033D0 *)arg0)->f54=0;
-if(obj){obj->m800074F8();((Obj804033D0 *)arg0)->f4C = (s32)0;}
-flags=((Obj804033D0 *)arg0)->f4;
-((Obj804033D0 *)arg0)->f48=0;
-((Obj804033D0 *)arg0)->f4=flags&0xDFFFFFFF;
+if((void*)arg0->f58){fn_8000D82C(arg0->f58);arg0->f58 = 0;}
+obj=(Obj803DFE00V*)arg0->f4C;
+arg0->f54=0;
+if(obj){obj->m800074F8();arg0->f4C = 0;}
+flags=arg0->f4;
+arg0->f48=0;
+arg0->f4=flags&0xDFFFFFFF;
 }
 
 typedef struct T80164154_e {
@@ -172,18 +172,18 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  s32 fn_801CD534(s32,s32);
  M2C_UNK fn_8037EEDC(s32,s32,s32);
  extern const char lbl_803C0808[];
- extern void *lbl_8056FF68;
+ extern T_lbl_8056FF68 *lbl_8056FF68;
  s32 second;
  u32 count, flags;
  s32 ready;
- void *child;
+ Obj80407188 *child;
  void *created;
  s32 index;
  s32 offset;
  s32 manager;
  u32 i;
  s32 next;
- s32 data;
+ Obj803EC830 *data;
  s32 busy;
  s32 *sys;
  u32 j;
@@ -197,21 +197,21 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  if(busy || !sys[0]) break;
  arg0->state++;
  case 1:
- child=fn_8001787C(0x58);
+ child=(Obj80407188 *)fn_8001787C(0x58);
  if(child){
- manager=((T_lbl_8056FF68 *)lbl_8056FF68)->f0;
- second=fn_801CD534(manager,((T_lbl_8056FF68 *)lbl_8056FF68)->f208);
- child=fn_801CC8E8(child,arg0,fn_801CD08C(manager),second);
+ manager=lbl_8056FF68->f0;
+ second=fn_801CD534(manager,lbl_8056FF68->f208);
+ child=(Obj80407188 *)fn_801CC8E8(child,arg0,fn_801CD08C(manager),second);
  }
  arg0->child=child;
  if(!child) goto error;
  fn_801CCE20(arg0->child,fn_800116AC(),0);
  arg0->state++;
  case 2:
- child=arg0->child;
- if(((Obj80407188 *)child)->f4&0x80000000) break;
- data=((Obj80407188 *)child)->f3C;
- flags=((u32)((Obj803EC830 *)data)->f10);
+ child=(Obj80407188 *)arg0->child;
+ if(child->f4&0x80000000) break;
+ data=(Obj803EC830 *)child->f3C;
+ flags=((u32)data->f10);
  count=__rlwimi((flags>>8)&0xFF00,flags,8,24,31)|__rlwimi((flags<<8)&0xFF0000,flags,24,0,7);
  arg0->count=count>>1;
  arg0->items=(void**)fn_8000D7B8((count*2)&~3);
@@ -221,10 +221,10 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  if(!((s32)arg0->keys)) goto error;
  for(i=0,index=0,offset=0;i<arg0->count;index+=2,offset+=4,i++){
  next=index+1;
- M2C_FIELD(arg0->keys,s32*,offset)=fn_800BE4E4(data,index);
- if(fn_800BE474(data,index)){
+ M2C_FIELD(arg0->keys,s32*,offset)=fn_800BE4E4(((s32)data),index);
+ if(fn_800BE474(((s32)data),index)){
  created=fn_8001787C(0x5C);
- if(created){second=fn_800BE474(data,next);created=fn_800B82D0(created,arg0,fn_800BE474(data,index),second);}
+ if(created){second=fn_800BE474(((s32)data),next);created=fn_800B82D0(created,arg0,fn_800BE474(((s32)data),index),second);}
  M2C_FIELD(arg0->items,void**,offset)=created;
  if(!M2C_FIELD(arg0->items,void**,offset)) goto error;
  }
@@ -233,16 +233,16 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  case 3:
  ready=1;
  for(j=0;j<arg0->count;j++){
- child=arg0->items[j];
- if(child && !(((Obj80407188 *)child)->f4&0x20000000)){
+ child=(Obj80407188 *)arg0->items[j];
+ if(child && !(child->f4&0x20000000)){
  if(((T80164154_e *)arg0->items[j])->f4&0x40000000){
- fn_8000ED4C(lbl_803C0808+0x49);fn_80164050(arg0);
+ fn_8000ED4C(lbl_803C0808+0x49);fn_80164050(((Obj804033D0 *)arg0));
  }
  ready=0;break;
  }
  }
  if(ready){
- child=arg0->child;
+ child=(Obj80407188 *)arg0->child;
  if(child){
  ((Obj803DFE00V*)child)->m800074F8();
  arg0->child=0;
@@ -252,13 +252,13 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  }
  break;
  case 5:
- child=arg0->child;
- if(!child || !(((Obj80407188 *)child)->f4&0x80000000)) fn_80164050(arg0);
+ child=(Obj80407188 *)arg0->child;
+ if(!child || !(child->f4&0x80000000)) fn_80164050(((Obj804033D0 *)arg0));
  break;
  }
  return;
  error:
- child=arg0->child;
+ child=(Obj80407188 *)arg0->child;
  arg0->flags|=0x40000000;
  if(child){
  ((Obj803DFE00V*)child)->m800074F8();

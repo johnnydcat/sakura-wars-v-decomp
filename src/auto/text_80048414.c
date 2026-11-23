@@ -279,7 +279,7 @@ v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 raw=arg0->f64->fC;
 t=fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
-fn_803A1308((u8*)arg0+0x30,(u8*)arg0+0x40,(u8*)arg0+0x50,t);
+fn_803A1308(&arg0->f30,&arg0->f40,&arg0->f50,t);
 }
 }
 
@@ -295,7 +295,7 @@ void fn_80048908(Obj803E6278 *arg0,s32 arg1) {
 M2C_UNK fn_8039E3D0(s32,s32,void*);
 u32 flags=arg0->f0;
 if ((flags&0x40000000) || !(flags&0x10000000)) return;
-fn_8039E3D0(arg1,arg1,(char*)arg0+0x30);
+fn_8039E3D0(arg1,arg1,&arg0->f30);
 }
 
 s32 fn_80048934(Obj803E6278 *arg0);
@@ -314,13 +314,13 @@ s32 fn_80048934(Obj803E6278 *arg0) {
     arr = header->f4;
     arg0->f64 = ((T_80048414_2 *)arr[(s32)arg0->f60])->f4;
     arg0->f68 = SwapF32p_8004747C(&arg0->f64->f10);
-    SetVec4_80031B38((char *) arg0 + 0x50,
+    SetVec4_80031B38(&arg0->f50,
                      SwapF32p_8004747C(&arg0->f64->f0),
                      SwapF32p_8004747C(&arg0->f64->f4),
                      SwapF32p_8004747C(&arg0->f64->f8),
                      1.0f);
     if (0.0f == arg0->f68) {
-        SetVec4_80031B38((char *) arg0 + 0x30,
+        SetVec4_80031B38(&arg0->f30,
                          arg0->f50, arg0->f54,
                          arg0->f58, arg0->f5C);
         return 0;

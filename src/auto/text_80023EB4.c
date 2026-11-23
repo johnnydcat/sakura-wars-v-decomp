@@ -123,12 +123,12 @@ void fn_80024060(Obj803E51D0 *arg0, s32 arg1, s32 arg2) {
     arg0->f28 = (f32) (f64) end - arg0->f2C;
 }
 
-void fn_800240FC(Obj803E51D0 *arg0, const void *arg1) {
+void fn_800240FC(Obj803E51D0 *arg0, const T_fn_800240FC_arg1 *arg1) {
     if (arg0->f8 != 0) {
-        arg0->f14 = ((T_fn_800240FC_arg1 *)arg1)->f0;
-        arg0->f18 = ((T_fn_800240FC_arg1 *)arg1)->f4;
-        arg0->f1C = ((T_fn_800240FC_arg1 *)arg1)->f8;
-        arg0->f20 = ((T_fn_800240FC_arg1 *)arg1)->fC;
+        arg0->f14 = arg1->f0;
+        arg0->f18 = arg1->f4;
+        arg0->f1C = arg1->f8;
+        arg0->f20 = arg1->fC;
     }
 }
 

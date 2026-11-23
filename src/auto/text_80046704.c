@@ -3,7 +3,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E60F8: vtable lbl_803E60F8 (auto/text_80046704.c); ctor/dtor fn_80046704; alloc size 0x50 */
 #define Obj803E60F8_MEMBERS \
-    u32 f0; \
+    union { u32 f0; f32 f0_f; }; \
     f32 f4; \
     f32 f8; \
     f32 fC; \
@@ -20,13 +20,9 @@
     f32 f48;
 typedef struct Obj803E60F8 { Obj803E60F8_MEMBERS } Obj803E60F8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 typedef struct T_fn_80046998_obj T_fn_80046998_obj;
 typedef struct T_fn_80046998_other T_fn_80046998_other;
 typedef struct T_fn_80046B24_obj T_fn_80046B24_obj;
-#define T_SetVec4_80031B38_p_MEMBERS \
-    f32 f0;
-struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 #define T_fn_80046998_obj_MEMBERS \
     u8 p0[0x56]; \
     u16 f56;
@@ -64,11 +60,11 @@ extern s32 lbl_8056FDA0;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E60F8 *)p)->f4 = y;
-    ((Obj803E60F8 *)p)->f8 = z;
-    ((Obj803E60F8 *)p)->fC = w;
+static inline void SetVec4_80031B38(Obj803E60F8 *p, f32 x, f32 y, f32 z, f32 w) {
+    p->f0_f = x;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -222,7 +218,7 @@ void fn_80046998(Obj803E60F8 *arg0) {
         off = converted + base;
         break;
     }
-    SetVec4_80031B38((u8 *)arg0 + 0x40, fn_80046B24(arg0, off, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f0), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->fC)), fn_80046B24(arg0, off + 1, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f4), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f10)), fn_80046B24(arg0, off + 2, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f8), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f14)), lbl_805713A0[0]);
+    SetVec4_80031B38((Obj803E60F8 *)(&arg0->f40), fn_80046B24(arg0, off, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f0), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->fC)), fn_80046B24(arg0, off + 1, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f4), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f10)), fn_80046B24(arg0, off + 2, SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f8), SwapF32p_8004747C(&((T_fn_80046B24_obj *)arg0->f2C)->f14)), lbl_805713A0[0]);
 }
 
 f32 fn_80046B24(Obj803E60F8 *arg0, s32 arg1, f32 farg0, f32 farg1);

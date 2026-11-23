@@ -100,7 +100,7 @@ typedef struct V_fn_8001DD18_arg0_fB0_offset {
 } V_fn_8001DD18_arg0_fB0_offset;
 void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
     void fn_80020A60(void *, s8, s8);
-    void *node;
+    Obj803E5160 *node;
     u32 offset;
 
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
@@ -111,14 +111,14 @@ void fn_8001DD18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
             if (arg0->fB0) {
                 if (arg0->f90->f0 & 0x100) {
                     node = *arg0->f98;
-                    while (((Obj803E5160 *)node)->fB4 != arg1) node = ((Obj803E5160 *)node)->fA4;
+                    while (node->fB4 != arg1) node = node->fA4;
                 } else {
                     node = arg0->f98[arg1];
                 }
                 while (node) {
                     u8 *entry = (u8 *) offset + ((u32)arg0->fB0);
                     fn_80020A60(node, (s8) entry[8], (s8) entry[9]);
-                    node = ((Obj803E5160 *)node)->f9C;
+                    node = node->f9C;
                 }
             }
         }
@@ -132,7 +132,7 @@ typedef struct V_fn_8001DE18_arg0_fB0_offset {
     s8 f9;
 } V_fn_8001DE18_arg0_fB0_offset;
 void fn_8001DE18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
-    void *node;
+    Obj803E5160 *node;
     u32 offset;
     if (!(arg0->f0 & 0x40000000) && arg1 < arg0->fAC && arg0->fB0) {
         offset = arg1 * 12;
@@ -142,41 +142,41 @@ void fn_8001DE18(S8001DD18 *arg0, u32 arg1, s8 arg2) {
             if (arg0->fB0) {
                 if (arg0->f90->f0 & 0x100) {
                     node = *arg0->f98;
-                    while (((Obj803E5160 *)node)->fB4 != arg1) node = ((Obj803E5160 *)node)->fA4;
+                    while (node->fB4 != arg1) node = node->fA4;
                 } else node = arg0->f98[arg1];
                 while (node) {
                     u8 *entry = (u8 *)(offset + ((u32)arg0->fB0));
                     fn_80020A60(node,(s8)entry[8],(s8)entry[9]);
-                    node = ((Obj803E5160 *)node)->f9C;
+                    node = node->f9C;
                 }
             }
         }
     }
 }
 
-s32 fn_8001DF18(s32 arg0) {
+s32 fn_8001DF18(S8001DF18 *arg0) {
 void fn_80379EB8(u8 *,...);
 void fn_803767E8(s32,void *);
 extern u8 lbl_803B7808[];
 u32 version,report,swapped,chunkOffset,offset;
 u16 flags;
-void *chunk;
+T_fn_8001DF18_chunk *chunk;
 if(!arg0) {
 fn_80379EB8(lbl_803B7808);
 goto fail;
 }
-offset=((S8001DF18 *)arg0)->f18;
-if(((S8001DF18 *)arg0)->f0!=0x41424441) {
+offset=arg0->f18;
+if(arg0->f0!=0x41424441) {
 fn_80379EB8(lbl_803B7808+0x1F);
 goto fail;
 }
-flags=((S8001DF18 *)arg0)->fC;
+flags=arg0->fC;
 if(!(ABDA_SWAP16(flags)&0x100)) {
-version=((S8001DF18 *)arg0)->f10;
+version=arg0->f10;
 if(ABDA_SWAP32(version)!=0x77820D59) {
 fn_80379EB8(lbl_803B7808+0x39);
 fn_80379EB8(lbl_803B7808+0x75,0x131F0C6,1);
-report=((S8001DF18 *)arg0)->f10;
+report=arg0->f10;
 swapped=((report<<8)&0xFF0000);
 swapped |= report<<24;
 swapped=(swapped&~0xFF00)|((report>>8)&0xFF00);
@@ -184,16 +184,16 @@ swapped=(swapped&~0xFF)|(report>>24);
 fn_80379EB8(lbl_803B7808+0x9A,swapped/100,swapped%100);
 goto fail;
 }
-chunk=(u8 *)arg0+ABDA_SWAP32(offset);
-if(((T_fn_8001DF18_chunk *)chunk)->f0!=0x504F4630) {
+chunk=(T_fn_8001DF18_chunk *)((u8 *)((s32)arg0)+ABDA_SWAP32(offset));
+if(chunk->f0!=0x504F4630) {
 fn_80379EB8(lbl_803B7808+0xBF);
 goto fail;
 }
-chunkOffset=((T_fn_8001DF18_chunk *)chunk)->f8;
-fn_803767E8(arg0,(u8 *)chunk+ABDA_SWAP32(chunkOffset));
-((S8001DF18 *)arg0)->fC=1;
+chunkOffset=chunk->f8;
+fn_803767E8(((s32)arg0),(u8 *)((void *)chunk)+ABDA_SWAP32(chunkOffset));
+arg0->fC=1;
 }
-return arg0;
+return ((s32)arg0);
 fail:
 return 0;
 }
@@ -202,20 +202,20 @@ typedef struct V_fn_8001E0A4_arg0_arg1_8 {
     u8 p0[0x20];
     u8 * f20;
 } V_fn_8001E0A4_arg0_arg1_8;
-s32 fn_8001E0A4(s32 arg0, u32 arg1) {
+s32 fn_8001E0A4(S8001E0A4 *arg0, u32 arg1) {
     s32 flags;
     u32 x;
-    u8 *p;
+    T_fn_8001E0A4_p *p;
 
-    if (arg0 != 0 && ((S8001E0A4 *)arg0)->f0 == 0x41424441) {
-        flags = ((S8001E0A4 *)arg0)->fC;
+    if (arg0 != 0 && arg0->f0 == 0x41424441) {
+        flags = arg0->fC;
         if (!(!ABDA_SWAP16(flags) & 0x100)) {
-            x = ((S8001E0A4 *)arg0)->f14;
+            x = arg0->f14;
             if (arg1 < ABDA_SWAP32(x)) {
-                p = ((V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) arg0 + (arg1 * 8)))->f20;
+                p = (T_fn_8001E0A4_p *)(((V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) ((s32)arg0) + (arg1 * 8)))->f20);
                 if (p != NULL) {
-                    x = ((T_fn_8001E0A4_p *)p)->f8;
-                    return (s32) (p + ABDA_SWAP32(x));
+                    x = p->f8;
+                    return (s32) (((u8 *)p) + ABDA_SWAP32(x));
                 }
             }
         }

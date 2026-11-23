@@ -112,10 +112,10 @@ s32 fn_80098990(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(s32, s32, s32);
     M2C_UNK fn_800BC65C(s32, s32, s32);
     extern const char lbl_803B8948[];
-    s32 unk8;
+    T_fn_80098990_unk8 *unk8;
 
-    unk8 = arg1->unk8;
-    arg0->unk1D0 = ((T_fn_80098990_unk8 *)unk8)->f38;
+    unk8 = (T_fn_80098990_unk8 *)arg1->unk8;
+    arg0->unk1D0 = unk8->f38;
     if (arg0->unk1D0 == 0) {
         fn_8000ED4C(lbl_803B8948);
         return 0;
@@ -204,10 +204,10 @@ s32 fn_80098B54(s32 arg0) {
     return 1;
 }
 
-s32 fn_80098B7C(void *arg0, const void *arg1) {
+s32 fn_80098B7C(void *arg0, const T_fn_80098B7C_arg1 *arg1) {
 M2C_UNK fn_800BB284(void *,s32,f32,f32);
-f32 x=(f32)((T_fn_80098B7C_arg1 *)arg1)->f8;
-f32 y=(f32)((T_fn_80098B7C_arg1 *)arg1)->fC;
+f32 x=(f32)arg1->f8;
+f32 y=(f32)arg1->fC;
 fn_800BB284((u8*)arg0+0x130,1,x,y);
 return 1;
 }

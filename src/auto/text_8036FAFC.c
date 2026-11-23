@@ -10,7 +10,7 @@
     f32 f6C; \
     s32 f70; \
     s32 f74; \
-    void *f78;
+    struct T_8036FAFC_3 *f78;
 typedef struct S8036FD00 { S8036FD00_MEMBERS } S8036FD00;
 #include "cls/S8039289C.h"
 /* pointee structs (pointer analysis, s58) */
@@ -139,7 +139,42 @@ void fn_8036FAFC(void *arg0, void *arg1) {
     }
 }
 
-void *fn_8036FBC0(Obj80439300 *arg0) {
+/* Obj80439300Ex: Obj80439300 as this unit uses it (the header struct plus the members this unit accesses) */
+#define Obj80439300Ex_MEMBERS \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24; \
+    s32 f28; \
+    void *f2C; \
+    s32 f30; \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    f32 f6C; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    s32 f7C;
+typedef struct Obj80439300Ex { Obj80439300Ex_MEMBERS } Obj80439300Ex;
+void *fn_8036FBC0(Obj80439300Ex *arg0) {
     void fn_8036FAFC(void *, void *);
     M2C_UNK fn_8035F2E4();
     extern void * lbl_80439300[];
@@ -150,7 +185,7 @@ void *fn_8036FBC0(Obj80439300 *arg0) {
     return arg0;
 }
 
-void *fn_8036FC04(Obj80439300 *arg0, s32 arg1, s32 arg2) {
+void *fn_8036FC04(Obj80439300Ex *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8035F2E4(void *, s32);
     void fn_8036FAFC(void *, void *);
     extern void * lbl_80439300[];
@@ -164,7 +199,7 @@ void *fn_8036FC04(Obj80439300 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_8036FC64(Obj80439300 *arg0, s32 arg1) {
+void *fn_8036FC64(Obj80439300Ex *arg0, s32 arg1) {
     void fn_8037D0E8(s32, s32);
     M2C_UNK fn_80397F90(void *);
     M2C_UNK fn_8035F3D4(void *, s32);
@@ -177,7 +212,7 @@ void *fn_8036FC64(Obj80439300 *arg0, s32 arg1) {
             fn_8037D0E8(arg0->f78, 0);
         }
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_80397F90((s8 *) arg0 + 0x3C);
+            fn_80397F90(&arg0->f3C);
         }
         fn_8035F3D4(arg0, 0);
         if (arg1 > 0) {
@@ -292,7 +327,7 @@ s32 fn_8036FE6C(S8036FD00 *arg0, s32 arg1) {
         arg0->f74 = 0;
         fn_8036FDE4(arg0);
     }
-    return ((T_8036FAFC_3 *)arg0->f78)->f8 + (arg1 * 0xA0);
+    return arg0->f78->f8 + (arg1 * 0xA0);
 }
 
 void fn_8036FEC8(s32 arg0) {
@@ -307,11 +342,7 @@ void fn_8036FED0(s32 arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-typedef struct V_fn_8036FED8_arg0 {
-    u8 p0[0x6C];
-    f32 f6C;
-} V_fn_8036FED8_arg0;
-s32 fn_8036FED8(Obj80439300 *arg0,s32 arg1){
+s32 fn_8036FED8(Obj80439300Ex *arg0,s32 arg1){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
 void fn_80392908(s32);
@@ -319,57 +350,57 @@ M2C_UNK fn_803967D4(void*,void*,void*,void*,f32,f32);
 M2C_UNK fn_80396A64(void*,void*,void*,f32);
 extern s32 lbl_805709A0;
 extern const f32 lbl_80575768;
-s32 mgr=lbl_805709A0;
-s32 handle;
+T_lbl_805709A0 *mgr = (T_lbl_805709A0 *)lbl_805709A0;
+S8039289C *handle;
 T_fn_8036FED8_obj *obj;
 s32 mode;
 if(arg0->f78&&arg0->f74){
 arg0->f74=0;fn_8036FDE4(arg0);}
 if(!(arg0->f4&0x20000000))return 0;
-handle=fn_80372F34(0x58);if(!handle)return 0;
-fn_8039289C(handle,3,(mode=0,arg1&&(mode=2),mode));
+handle=(S8039289C *)fn_80372F34(0x58);if(!handle)return 0;
+fn_8039289C(((s32)handle),3,(mode=0,arg1&&(mode=2),mode));
 if(!((void *)arg0->f78))
-fn_803967D4((void*)handle,(u8*)arg0+0x3C,((void *)arg0->f70),(u8*)arg0+0x5C,((V_fn_8036FED8_arg0 *)arg0)->f6C,lbl_80575768);
-else fn_80396A64((void*)handle,(u8*)arg0+0x3C,((void *)arg0->f78),lbl_80575768);
-fn_80392908(handle);
-((T_lbl_805709A0 *)mgr)->f124=1;
-((S8039289C *)handle)->f48=((T_lbl_805709A0 *)mgr)->f120;
-((S8039289C *)handle)->f4C=arg0->f58;
-obj=fn_80362AA4(mgr,7,2);if(!obj)return 0;
+fn_803967D4(handle,&arg0->f3C,((void *)arg0->f70),&arg0->f5C,arg0->f6C,lbl_80575768);
+else fn_80396A64(handle,&arg0->f3C,((void *)arg0->f78),lbl_80575768);
+fn_80392908(((s32)handle));
+mgr->f124=1;
+handle->f48=mgr->f120;
+handle->f4C=arg0->f58;
+obj=fn_80362AA4(((s32)mgr),7,2);if(!obj)return 0;
 obj->f8->f4=fn_8036FA90;
-obj->f8->f0=handle;
+obj->f8->f0=((s32)handle);
 return 1;}
 #pragma global_optimizer reset
 
-void fn_80370024(void *arg0, void *arg1, f32 farg0) {
+void fn_80370024(LazyMesh *arg0, void *arg1, f32 farg0) {
     s32 fn_8036FDE4(void *);
     M2C_UNK fn_803967D4(void *, void *, void *, void *, f32, f32);
     M2C_UNK fn_80396A64(void *, void *, void *, f32);
 
-    if (((LazyMesh *) arg0)->unk78 != NULL && ((LazyMesh *) arg0)->unk74 != 0) {
-        ((LazyMesh *) arg0)->unk74 = 0;
+    if (arg0->unk78 != NULL && arg0->unk74 != 0) {
+        arg0->unk74 = 0;
         fn_8036FDE4(arg0);
     }
-    if (((LazyMesh *) arg0)->unk78 == NULL) {
-        fn_803967D4(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk70, ((LazyMesh *) arg0)->unk5C, ((LazyMesh *) arg0)->unk6C, farg0);
+    if (arg0->unk78 == NULL) {
+        fn_803967D4(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg0->unk6C, farg0);
     } else {
-        fn_80396A64(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk78, farg0);
+        fn_80396A64(arg1, arg0->unk3C, arg0->unk78, farg0);
     }
 }
 
-void fn_803700CC(void *arg0, void *arg1, s32 arg2, f32 farg0) {
+void fn_803700CC(LazyMesh *arg0, void *arg1, s32 arg2, f32 farg0) {
     s32 fn_8036FDE4(void *);
     M2C_UNK fn_803968D4(void *, void *, void *, void *, s32, f32, f32);
     M2C_UNK fn_80396A94(void *, void *, void *, s32, f32);
 
-    if (((LazyMesh *) arg0)->unk78 != NULL && ((LazyMesh *) arg0)->unk74 != 0) {
-        ((LazyMesh *) arg0)->unk74 = 0;
+    if (arg0->unk78 != NULL && arg0->unk74 != 0) {
+        arg0->unk74 = 0;
         fn_8036FDE4(arg0);
     }
-    if (((LazyMesh *) arg0)->unk78 == NULL) {
-        fn_803968D4(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk70, ((LazyMesh *) arg0)->unk5C, arg2, ((LazyMesh *) arg0)->unk6C, farg0);
+    if (arg0->unk78 == NULL) {
+        fn_803968D4(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg2, arg0->unk6C, farg0);
     } else {
-        fn_80396A94(arg1, ((LazyMesh *) arg0)->unk3C, ((LazyMesh *) arg0)->unk78, arg2, farg0);
+        fn_80396A94(arg1, arg0->unk3C, arg0->unk78, arg2, farg0);
     }
 }
 

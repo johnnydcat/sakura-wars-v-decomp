@@ -57,24 +57,10 @@ typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80
 #include "cls/Obj80439418.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80439418_f0 Obj80439418_f0;
-typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
-typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
 #define Obj80439418_f0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 struct Obj80439418_f0 { Obj80439418_f0_MEMBERS };
-#define T_Actor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_Actor_SetRotFrom_src { T_Actor_SetRotFrom_src_MEMBERS };
-#define T_Actor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_Actor_SetPosFrom_src { T_Actor_SetPosFrom_src_MEMBERS };
 
 typedef const void *Arg801CD344;
 
@@ -93,14 +79,7 @@ f32 fn_80381560(s32);
 
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
-typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
-typedef struct RayCA56C { Vec4Copy start, delta; } RayCA56C;
-typedef struct CapsuleCA56C { RayCA56C ray; f32 radius; } CapsuleCA56C;
 
-typedef struct Pair8 {
-    u32 unk0;
-    u32 unk4;
-} Pair8;
 
 M2C_UNK fn_803ABC60();
 void fn_801BFC14(s32);
@@ -122,7 +101,6 @@ struct Quat {
 struct V4 {
     f32 x, y, z, w;
 };
-typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
 
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
@@ -376,15 +354,15 @@ s32 fn_801CCA8C(Obj80407188 *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     extern void *lbl_8057001C;
     DelObjC *owned;
-    void *inner;
+    Obj80439418_f0 *inner;
     u32 flag;
 
     switch (arg0->f54) {
     case 0:
         owned = ((DelObjC *)arg0->f38);
         if (owned != NULL) {
-            inner = ((Obj80439418 *)owned)->f0;
-            flag = inner != NULL ? ((Obj80439418_f0 *)inner)->f4 & 0x80000000 : 0;
+            inner = (Obj80439418_f0 *)(((Obj80439418 *)owned)->f0);
+            flag = inner != NULL ? inner->f4 & 0x80000000 : 0;
             if (flag != 0) {
                 break;
             }
@@ -419,7 +397,7 @@ void fn_801CCB74(Obj80407188 *arg0) {
     extern char lbl_803C4978[];
     extern void *lbl_8057001C;
     DelObjC *owned;
-    void *inner;
+    Obj80439418_f0 *inner;
     u32 flag;
     s32 buffer;
 
@@ -442,8 +420,8 @@ void fn_801CCB74(Obj80407188 *arg0) {
             fn_8000ED4C(lbl_803C4978 + 0x6A, arg0->f34);
             break;
         }
-        inner = ((Obj80439418 *)arg0->f38)->f0;
-        flag = inner != NULL ? ((Obj80439418_f0 *)inner)->f4 & 0x80000000 : 0;
+        inner = (Obj80439418_f0 *)(((Obj80439418 *)arg0->f38)->f0);
+        flag = inner != NULL ? inner->f4 & 0x80000000 : 0;
         if (flag != 0) {
             break;
         }
@@ -476,8 +454,8 @@ void fn_801CCB74(Obj80407188 *arg0) {
             fn_8000ED4C(lbl_803C4978 + 0xE9, arg0->f34);
             break;
         }
-        inner = ((Obj80439418 *)arg0->f38)->f0;
-        flag = inner != NULL ? ((Obj80439418_f0 *)inner)->f4 & 0x80000000 : 0;
+        inner = (Obj80439418_f0 *)(((Obj80439418 *)arg0->f38)->f0);
+        flag = inner != NULL ? inner->f4 & 0x80000000 : 0;
         if (flag != 0) {
             break;
         }

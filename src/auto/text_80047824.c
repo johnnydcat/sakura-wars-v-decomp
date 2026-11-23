@@ -139,7 +139,7 @@ void fn_80047A44(Obj803E61B8 *arg0, s32 arg1) {
     M2C_UNK fn_8039E3D0(s32, s32, void *);
 
     if (arg0->f0 & 0x10000000) {
-        fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
+        fn_8039E3D0(arg1, arg1, &arg0->f30);
     }
 }
 

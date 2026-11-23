@@ -109,23 +109,23 @@ s32 fn_800116B4(s32 arg0) {
     s32 fn_8000D760(s32);
     s32 fn_8037D1B4(s32, s32, s32, s32);
     extern s32 lbl_8056FCC8;
-    s32 obj;
+    Obj80439648 *obj;
 
     if (lbl_8056FCC8 == 0) {
-        obj = fn_8000D760(0x24);
+        obj = (Obj80439648 *)fn_8000D760(0x24);
         if (obj != 0) {
-            obj = fn_8037D1B4(obj, fn_8000F660(9), fn_8000F60C(9), 0x10);
+            obj = (Obj80439648 *)fn_8037D1B4(((s32)obj), fn_8000F660(9), fn_8000F60C(9), 0x10);
         }
-        lbl_8056FCC8 = obj;
+        lbl_8056FCC8 = ((s32)obj);
         if (obj != 0) {
             if (arg0 != 0) {
                 u8 *p;
-                ((Obj80439648 *)obj)->f18 = 3;
+                obj->f18 = 3;
                 p = (u8 *) lbl_8056FCC8;
                 p[0x20] = 0xEA;
                 p[0x21] = 0;
             } else {
-                ((Obj80439648 *)obj)->f18 = 0;
+                obj->f18 = 0;
             }
             return 1;
         }

@@ -18,7 +18,7 @@ M2C_UNK fn_8039E040(f32 *arg0, f32 *arg1, s32 arg2);
 
 s32 fn_8039E0C4(void);
 
-void fn_8039F67C(S8039F67C *arg0, const void *arg1, s32 arg2) {
+void fn_8039F67C(S8039F67C *arg0, const T_fn_8039F67C_arg1 *arg1, s32 arg2) {
     f32 fn_8039DF20(f32);
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
     f32 s;
@@ -28,9 +28,9 @@ void fn_8039F67C(S8039F67C *arg0, const void *arg1, s32 arg2) {
     f32 z;
     f32 t;
 
-    x = ((T_fn_8039F67C_arg1 *)arg1)->f0;
-    y = ((T_fn_8039F67C_arg1 *)arg1)->f4;
-    z = ((T_fn_8039F67C_arg1 *)arg1)->f8;
+    x = arg1->f0;
+    y = arg1->f4;
+    z = arg1->f8;
     fn_8039E040(&s, &c, arg2 >> 1);
     t = s / fn_8039DF20(x * x + y * y + z * z);
     arg0->f0 = x * t;
@@ -152,7 +152,7 @@ void fn_8039FAA4(f32 *out, void *m) {
     f32 angles[3];
     Order order = lbl_803DB870;
 
-    fn_8039F8DC(angles, (f32 *)m, order.v);
+    fn_8039F8DC(angles, m, order.v);
     out[0] = angles[2];
     out[1] = angles[1];
     out[2] = angles[0];

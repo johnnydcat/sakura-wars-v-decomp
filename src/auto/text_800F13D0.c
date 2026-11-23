@@ -5,7 +5,7 @@
 /* S_GetParam_800F14E4_800F13D0_f21C: object pointed to by S_GetParam_800F14E4_800F13D0.f21C (pointee struct, s52) */
 #define S_GetParam_800F14E4_800F13D0_f21C_MEMBERS \
     u8 p0[0x18]; \
-    void *f18; \
+    struct S_GetParam_800F14E4_800F13D0_f21C_f18 *f18; \
     void *f1C;
 typedef struct S_GetParam_800F14E4_800F13D0_f21C { S_GetParam_800F14E4_800F13D0_f21C_MEMBERS } S_GetParam_800F14E4_800F13D0_f21C;
 /* S_GetParam_800F14E4_800F13D0: first parameter of GetParam_800F14E4 */
@@ -121,7 +121,7 @@ extern void fn_803ABC88();
 void *lbl_803F80A0[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800F19D0, (void *)fn_8018CEA4, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018D4E0, (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_8018CC3C, (void *)0x00000000, (void *)0x00000000, (void *)fn_800F1A48, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_8018CD3C, (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_800F14E4 };
 void *lbl_803F80FC[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800F1958, (void *)fn_801A54E8, (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_801A5778, (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801A47CC, (void *)0x00000000, (void *)0x00000000, (void *)fn_800F1A40, (void *)fn_800F0478, (void *)fn_800F0470, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_800F1414, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)fn_800F0554, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4, (void *)fn_800F054C };
 
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
@@ -149,7 +149,7 @@ typedef struct {
 void *fn_800F13D0(void *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F80FC);
+    *(void **)((char *)arg0 + 0x10) = lbl_803F80FC;
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F80FC) + 0x38;
     return arg0;
 }
@@ -174,7 +174,7 @@ void *fn_800F1494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
 
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F80A0);
+    *(void **)((char *)arg0 + 0x10) = lbl_803F80A0;
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F80A0) + 0x38;
     *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 0x20;
     return arg0;
@@ -188,21 +188,21 @@ static inline void *GetCamera_800F14E4(void) {
     return NULL;
 }
 
-static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
+static inline s32 GetParam_800F14E4(S_GetParam_800F14E4_800F13D0 *owner, s32 key) {
     u32 fn_801B2D10(void *, s32);
     S_GetParam_800F14E4_800F13D0_f21C *table;
-    void *entry;
+    T_GetParam_800F14E4_entry *entry;
     u32 index;
-    if (((S_GetParam_800F14E4_800F13D0 *)owner)->f21C == NULL) {
+    if (owner->f21C == NULL) {
         return 0;
     }
     index = fn_801B2D10(owner, key);
-    table = ((S_GetParam_800F14E4_800F13D0 *)owner)->f21C;
-    if (index >= ((S_GetParam_800F14E4_800F13D0_f21C_f18 *)table->f18)->f8) entry = NULL;
-    else entry = (u8 *) table->f1C + index * 12;
+    table = owner->f21C;
+    if (index >= table->f18->f8) entry = NULL;
+    else entry = (T_GetParam_800F14E4_entry *)((u8 *) table->f1C + index * 12);
     if (entry) {
-        if (((T_GetParam_800F14E4_entry *)entry)->f9 == 0) return 0;
-        return ((T_GetParam_800F14E4_entry *)entry)->f4;
+        if (entry->f9 == 0) return 0;
+        return entry->f4;
     }
     return 0;
 }
@@ -228,7 +228,7 @@ void fn_800F14E4(void *arg0) {
     void fn_8039E9C0(void *, void *, s32);
     M2C_UNK fn_8039E750(void *, void *, void *);
     M2C_UNK fn_803A1240(void *, void *, void *);
-    extern s32 lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
 
     extern const f32 lbl_805723D0;    extern const f32 lbl_805723D4;    extern const f32 lbl_805723D8;    extern const f32 lbl_805723DC;    extern const f32 lbl_805723E0;    extern const f32 lbl_805723E4;
     Vec4 dir;
@@ -241,7 +241,7 @@ void fn_800F14E4(void *arg0) {
     u32 count;
     void **list;
     u32 i;
-    u8 *actor;
+    S801A67E0 *actor;
 
     Self *self;
     S801B3040 *eff;
@@ -251,8 +251,8 @@ void fn_800F14E4(void *arg0) {
     f32 base, distance, offset, angle, height, scale;
 
     self = arg0;
-    count = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
-    list = (void **) (lbl_8056FFBC + 0xBB4);
+    count = lbl_8056FFBC->fBB0;
+    list = (void **) (((s32)lbl_8056FFBC) + 0xBB4);
     obj = GetCamera_800F14E4();
     if (obj == NULL) {
         return;
@@ -269,11 +269,11 @@ u8 *src=((T_fn_800F14E4_owner *)owner)->f46C; if(src) {fn_801C8D28(src);matrix=s
             fn_8039E414(mtx, matrix);
         }
         base = lbl_803BC2B8[self->mode];
-        value = GetParam_800F14E4(self->owner, self->mode + 0x1B);
+        value = GetParam_800F14E4((S_GetParam_800F14E4_800F13D0 *)self->owner, self->mode + 0x1B);
         for (i = 0; i < count; list++, i++) {
             actor = *list;
             distance = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
-            fn_803A1240(&tmp, actor + 0xBC, self->owner + 0xBC);
+            fn_803A1240(&tmp, ((u8 *)actor) + 0xBC, self->owner + 0xBC);
             dir = tmp;
             fn_8039E750(&dir, mtx, &dir);
             rawi = fn_8039E0C4(*(f32 *) &dir.v[0], *(f32 *) &dir.v[2]);
@@ -307,12 +307,12 @@ u8 *src=((T_fn_800F14E4_owner *)owner)->f46C; if(src) {fn_801C8D28(src);matrix=s
                 break;
             }
             angle = base + offset;
-            fn_801AF724(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, ((S801A67E0 *)actor)->f90, 0, 1,
+            fn_801AF724(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, actor->f90, 0, 1,
                 angle, distance, lbl_805723E0);
             eff = fn_801B3700(self->owner, value, self->mode + 0x2774, 0);
             if (eff != NULL) {
                 eff->fFC = angle;
-                fn_801B3040(eff, ((S801A67E0 *)actor)->f90, -1);
+                fn_801B3040(eff, actor->f90, -1);
             }
         }
     } else {
@@ -320,9 +320,9 @@ u8 *src=((T_fn_800F14E4_owner *)owner)->f46C; if(src) {fn_801C8D28(src);matrix=s
         for (i = 0; i < count; list++, i++) {
             actor = *list;
             offset = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
-            angle = ((S801A67E0 *)actor)->f264;
-            fn_801AF724(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, ((S801A67E0 *)actor)->f90, 0, 1,
-                height + lbl_805723E4 * (fn_80377728(self->owner + 0xBC, actor + 0xBC) - angle),
+            angle = actor->f264;
+            fn_801AF724(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, actor->f90, 0, 1,
+                height + lbl_805723E4 * (fn_80377728(self->owner + 0xBC, ((u8 *)actor) + 0xBC) - angle),
                 offset, lbl_805723E0);
         }
     }

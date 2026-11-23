@@ -186,34 +186,34 @@ void fn_800B3ACC(f32 *m, s32 arg1) {
     m[15] = lbl_80571DB8;
 }
 
-void fn_800B3BD8(S800B3BD8 *arg0, void *arg1) {
-    arg0->f0 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f0;
-    arg0->f4 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f10;
-    arg0->f8 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f20;
-    arg0->fC = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f30;
-    arg0->f10 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f4;
-    arg0->f14 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f14;
-    arg0->f18 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f24;
-    arg0->f1C = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f34;
-    arg0->f20 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f8;
-    arg0->f24 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f18;
-    arg0->f28 = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f28;
-    arg0->f2C = (f32) ((T_fn_800B3BD8_arg1 *)arg1)->f38;
+void fn_800B3BD8(S800B3BD8 *arg0, T_fn_800B3BD8_arg1 *arg1) {
+    arg0->f0 = (f32) arg1->f0;
+    arg0->f4 = (f32) arg1->f10;
+    arg0->f8 = (f32) arg1->f20;
+    arg0->fC = (f32) arg1->f30;
+    arg0->f10 = (f32) arg1->f4;
+    arg0->f14 = (f32) arg1->f14;
+    arg0->f18 = (f32) arg1->f24;
+    arg0->f1C = (f32) arg1->f34;
+    arg0->f20 = (f32) arg1->f8;
+    arg0->f24 = (f32) arg1->f18;
+    arg0->f28 = (f32) arg1->f28;
+    arg0->f2C = (f32) arg1->f38;
 }
 
-void fn_800B3C3C(void *arg0, void *arg1) {
-    ((S800B3BD8 *)arg0)->f0 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f0;
-    ((S800B3BD8 *)arg0)->f10 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f4;
-    ((S800B3BD8 *)arg0)->f20 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f8;
-    ((S800B3BD8 *)arg0)->f30 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->fC;
-    ((S800B3BD8 *)arg0)->f4 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f10;
-    ((S800B3BD8 *)arg0)->f14 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f14;
-    ((S800B3BD8 *)arg0)->f24 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f18;
-    ((S800B3BD8 *)arg0)->f34 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f1C;
-    ((S800B3BD8 *)arg0)->f8 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f20;
-    ((S800B3BD8 *)arg0)->f18 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f24;
-    ((S800B3BD8 *)arg0)->f28 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f28;
-    ((S800B3BD8 *)arg0)->f38 = (f32) ((T_fn_800B3CA0_arg3 *)arg1)->f2C;
+void fn_800B3C3C(S800B3BD8 *arg0, T_fn_800B3CA0_arg3 *arg1) {
+    arg0->f0 = (f32) arg1->f0;
+    arg0->f10 = (f32) arg1->f4;
+    arg0->f20 = (f32) arg1->f8;
+    arg0->f30 = (f32) arg1->fC;
+    arg0->f4 = (f32) arg1->f10;
+    arg0->f14 = (f32) arg1->f14;
+    arg0->f24 = (f32) arg1->f18;
+    arg0->f34 = (f32) arg1->f1C;
+    arg0->f8 = (f32) arg1->f20;
+    arg0->f18 = (f32) arg1->f24;
+    arg0->f28 = (f32) arg1->f28;
+    arg0->f38 = (f32) arg1->f2C;
 }
 
 void fn_800B3CA0(void *arg0,s32 arg1,s32 arg2,void *arg3,void *arg4) {
@@ -235,9 +235,9 @@ fn_80293720(sp1C0);
 fn_80293720(sp140);
 fn_80293720(sp80);
 fn_80293720(spC0);
-fn_800B3C3C(sp140,sp10);
-fn_800B3C3C(spC0,arg4);
-fn_800B3C3C(sp80,arg3);
+fn_800B3C3C((S800B3BD8 *)sp140,(T_fn_800B3CA0_arg3 *)sp10);
+fn_800B3C3C((S800B3BD8 *)spC0,arg4);
+fn_800B3C3C((S800B3BD8 *)sp80,arg3);
 fn_80346750(sp140,sp180);
 fn_800B39D0(sp200,arg1);
 fn_800B3ACC(sp1C0,arg1);
@@ -253,14 +253,14 @@ fn_80381A0C(sp100,sp40);
 fn_80381A0C(sp100,sp200);
 fn_80381A0C(sp100,sp140);
 fn_80381A0C(sp100,sp80);
-fn_800B3BD8(arg0,sp100);
+fn_800B3BD8(arg0,(T_fn_800B3BD8_arg1 *)sp100);
 }
 
 void fn_800B3E2C(T_fn_800B3E2C_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_8036EB8C(s32, f32 *, f32 *);
     M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
     M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
-    extern void *lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     f32 sp1C;
     f32 sp18;
     f32 sp14;
@@ -271,7 +271,7 @@ void fn_800B3E2C(T_fn_800B3E2C_arg0 *arg0, s32 arg1) {
 
     var_r31 = arg1;
     if (arg1 == 0) {
-        var_r31 = ((T_lbl_805709A0 *)lbl_805709A0)->f28;
+        var_r31 = lbl_805709A0->f28;
     }
     fn_8036EB8C(var_r31, &sp1C, &sp18);
     fn_8036ED10(var_r31, &sp14, &sp10);

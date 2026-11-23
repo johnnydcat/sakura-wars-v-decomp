@@ -25,7 +25,7 @@ M2C_UNK fn_8037D388(s32, s32, s32);
 
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 
 
@@ -185,7 +185,7 @@ s32 next;
  pair=&trig[0][0];
  for(j=0,next=1;j<60;j+=2,next+=2,pair+=2){
  c=pair[0];s=pair[1];
- vertex=(QuadVertex*)((((u8 *)((Obj803EC8D0 *)self)->f8C)+offset)+j*24);
+ vertex=(QuadVertex*)((((u8 *)self->f8C)+offset)+j*24);
  x=inner*c+(self->f3C+self->f74);
  vertex->x=x;
  y=inner*s+(self->f40+self->f78);
@@ -195,7 +195,7 @@ s32 next;
  top=self->f40;vmax=self->f5C;v=self->f54;
  vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
- vertex=(QuadVertex*)((((u8 *)((Obj803EC8D0 *)self)->f8C)+offset)+next*24);
+ vertex=(QuadVertex*)((((u8 *)self->f8C)+offset)+next*24);
  x=outer*c+(self->f3C+self->f74);
  vertex->x=x;
  y=outer*s+(self->f40+self->f78);
@@ -206,10 +206,10 @@ s32 next;
  vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
  }
- ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5A0=255;
- ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5A4=255;
- ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5A8=255;
- ((T800BF750_e *)(((u8 *)((Obj803EC8D0 *)self)->f8C)+offset))->f5AC=255;
+ ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5A0=255;
+ ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5A4=255;
+ ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5A8=255;
+ ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5AC=255;
  }
  fn_800BF56C(self);
 }
@@ -232,7 +232,7 @@ f32 fn_80381588(s32);
 s32 a,b,offset,done,i;
 f32 x,y,denom;
 done=0; i=0; offset=0;
-arg0->f90=arg0->f60*((f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44)+arg0->f90;
+arg0->f90=arg0->f60*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44)+arg0->f90;
 while(i<arg0->f88) {
 denom=fn_80381588(arg0->f80);
 x=1.0f-(arg0->f90-fn_80381588(i))/denom;
@@ -268,19 +268,19 @@ s32 i;
 VoiceEntry18 *base;
 s32 n;
 u32 a,b;
-void *p;
+T_fn_800BFCB8_p *p;
 fn_8036E2B0();
 fn_8036E4CC(3,1);
 fn_8036E564(arg0->f34);
 for(i=0,offset=0;i<arg0->f88;offset+=0x5B0,i++){
-p=(u8*)arg0->f8C+offset;
-a=fn_800BF5A0(arg0,((T_fn_800BFCB8_p *)p)->f5A8,((T_fn_800BFCB8_p *)p)->f5A0,255);
-p=(u8*)arg0->f8C+offset;
-b=fn_800BF5A0(arg0,((T_fn_800BFCB8_p *)p)->f5AC,((T_fn_800BFCB8_p *)p)->f5A4,255);
-p=(u8*)arg0->f8C+offset;
-((T_fn_800BFCB8_p *)p)->f5A8=((T_fn_800BFCB8_p *)p)->f5A0;
-p=(u8*)arg0->f8C+offset;
-((T_fn_800BFCB8_p *)p)->f5AC=((T_fn_800BFCB8_p *)p)->f5A4;
+p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+a=fn_800BF5A0(arg0,p->f5A8,p->f5A0,255);
+p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+b=fn_800BF5A0(arg0,p->f5AC,p->f5A4,255);
+p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+p->f5A8=p->f5A0;
+p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+p->f5AC=p->f5A4;
 if(a || b){
 base=(VoiceEntry18*)((u8*)arg0->f8C+offset);
 for(n=0;n<30;n++){

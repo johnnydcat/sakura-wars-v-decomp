@@ -130,17 +130,17 @@ void *lbl_80406370[14] = {
     &fn_803ABC88, &fn_801A2834
 };  /* 0x80406370 size 0x38 */
 
-void *fn_801A27D4(void *arg0, s32 arg1) {
+void *fn_801A27D4(Obj80406370 *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
 
     fn_800177E8(arg0, arg1);
-    ((Obj80406370 *)arg0)->f10 = lbl_80406370;
-    ((Obj80406370 *)arg0)->f34 = 0;
-    ((Obj80406370 *)arg0)->f38 = 0;
-    ((Obj80406370 *)arg0)->f3C = 0.0f;
-    ((Obj80406370 *)arg0)->f40 = -1;
-    ((Obj80406370 *)arg0)->f44 = 0;
-    ((Obj80406370 *)arg0)->f144 = -1;
+    arg0->f10 = lbl_80406370;
+    arg0->f34 = 0;
+    arg0->f38 = 0;
+    arg0->f3C = 0.0f;
+    arg0->f40 = -1;
+    arg0->f44 = 0;
+    arg0->f144 = -1;
     return arg0;
 }
 
@@ -169,7 +169,7 @@ void fn_801A286C(Obj80406370 *arg0) {
                 if (arg0->f38 == 0) {
                     arg0->f144 = fn_80011C84(arg0->f40, 1, 0);
                 } else if (arg0->f38 == 1) {
-                    arg0->f144 = fn_80011C60(lbl_803C2D68, (u8 *) arg0 + 0x44, 1, 0);
+                    arg0->f144 = fn_80011C60(lbl_803C2D68, &arg0->f44, 1, 0);
                 }
             }
             if (arg0->f3C > 0.0f) {
@@ -302,29 +302,29 @@ void fn_801A2C50(Obj80406338 *arg0) {
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-s32 fn_801A2CF0(void *arg0,s32 arg1,s32 arg2,f32 farg0) {
+s32 fn_801A2CF0(S801A2CF0 *arg0,s32 arg1,s32 arg2,f32 farg0) {
 void *fn_8001787C(s32);
 M2C_UNK fn_8000ED4C(char *,...);
 extern const u8 lbl_803C2D68[];
 u32 i;
 T801A2E48_p *p;
 void *created;
-void *scan;
+T_fn_801A2CF0_scan *scan;
 if(arg1<0) return -1;
 fn_801A2FA0(arg0,arg1);
-scan=arg0;
-for(i=0;i<2;scan=(u8*)scan+4,i++) {
-if(!((T_fn_801A2CF0_scan *)scan)->f34) {
+scan=(T_fn_801A2CF0_scan *)arg0;
+for(i=0;i<2;scan=(T_fn_801A2CF0_scan *)((u8*)((void *)scan)+4),i++) {
+if(!scan->f34) {
 created=fn_8001787C(0x14C);
-if(created) created=fn_801A27D4(created,(s32)arg0);
-((void **)((u8*)arg0+i*4))[0x34/4]=created;
+if(created) created=fn_801A27D4((Obj80406370 *)created,(s32)arg0);
+((void **)((u8*)((void *)arg0)+i*4))[0x34/4]=created;
 if(!created) return -1;
 return fn_801A29C0(created,arg1,arg2,farg0);
 }
 }
 fn_8000ED4C((char*)lbl_803C2D68+0x60,arg1);
-for(i=0;i<2;i++,arg0=(u8*)arg0+4) {
-p=((S801A2CF0 *)arg0)->f34;
+for(i=0;i<2;i++,arg0=(S801A2CF0 *)((u8*)((void *)arg0)+4)) {
+p=arg0->f34;
 if(p) {
 switch(p->f38) {
 case 0: fn_8000ED4C((char*)lbl_803C2D68+0x8A,i,p->f40); break;
@@ -336,7 +336,7 @@ return -1;
 }
 #pragma opt_strength_reduction reset
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
+s32 fn_801A2E48(S801A2CF0 *arg0, const char *arg1, s32 arg2, f32 farg0) {
     void fn_801A302C(void *, s32);
     void *fn_8001787C(s32);
     M2C_UNK fn_8000ED4C(char *, ...);
@@ -344,25 +344,25 @@ s32 fn_801A2E48(void *arg0, const char *arg1, s32 arg2, f32 farg0) {
     u32 i;
     T801A2E48_p *p;
     void *created;
-    void *scan;
+    T_fn_801A2E48_scan *scan;
 
     if (arg1 == 0) {
         return -1;
     }
     fn_801A302C(arg0, (s32) arg1);
-    scan = arg0;
-    for (i = 0; i < 2; scan = (u8 *) scan + 4, i++) {
-        if (!((T_fn_801A2E48_scan *)scan)->f34) {
+    scan = (T_fn_801A2E48_scan *)arg0;
+    for (i = 0; i < 2; scan = (T_fn_801A2E48_scan *)((u8 *) ((void *)scan) + 4), i++) {
+        if (!scan->f34) {
             created = fn_8001787C(0x14C);
-            if (created) created = fn_801A27D4(created, (s32) arg0);
-            ((void **) ((u8 *) arg0 + i * 4))[0x34 / 4] = created;
+            if (created) created = fn_801A27D4((Obj80406370 *)created, (s32) arg0);
+            ((void **) ((u8 *) ((void *)arg0) + i * 4))[0x34 / 4] = created;
             if (!created) return -1;
             return fn_801A2A88(created, arg1, arg2, farg0);
         }
     }
     fn_8000ED4C((char *) lbl_803C2D68 + 0xCF, arg1);
-    for (i = 0; i < 2; i++, arg0 = (u8 *) arg0 + 4) {
-        p = ((S801A2CF0 *)arg0)->f34;
+    for (i = 0; i < 2; i++, arg0 = (S801A2CF0 *)((u8 *) ((void *)arg0) + 4)) {
+        p = arg0->f34;
         if (p) {
             switch (p->f38) {
             case 0: fn_8000ED4C((char *) lbl_803C2D68 + 0x8A, i, p->f40); break;

@@ -99,9 +99,9 @@ f32 scale[4];
 s32 rotation[3];
 } Transform7230;
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
-void fn_800AECB8(void *, u32);
+void fn_800AECB8(S800AECB8 *, u32);
 M2C_UNK fn_8000D810(void *);
 
 void *fn_8001787C(s32);
@@ -169,7 +169,7 @@ if(arg0) {
 p=((DelObj4 *)arg0->f120);
 arg0->f10=lbl_803EC290;
 if(p) {delete p; arg0->f120=0;}
-if(arg0->f110) fn_800AECB8(arg0->f110,(u32)arg0);
+if(arg0->f110) fn_800AECB8((S800AECB8 *)arg0->f110,(u32)arg0);
 fn_800B6A00(arg0,0);
 if(arg1>0) fn_8000D810(arg0);
 }
@@ -218,7 +218,7 @@ M2C_UNK fn_8001A7F8(s32,f32);
 M2C_UNK fn_8001A974(s32);
 M2C_UNK fn_8001AAF0(s32);
 s32 fn_8001B544(s32);
-extern void *lbl_805709A0;
+extern T800AE144_lbl_805709A0 *lbl_805709A0;
 u8 result[0x30],matrix[0x30];
 f32 base;
 Vec4B111C color;
@@ -240,7 +240,7 @@ color.w=0.003921568859368563f*((s32)(c>>24)-255);color.z=0.003921568859368563f*(
 sa=1.0f+color.w;p->fA0=sa;sb=1.0f+color.x;p->f94=sb;sg=1.0f+color.y;p->f98=sg;sr=1.0f+color.z;p->f9C=sr;
 }
 fn_8039E28C(matrix);
-fn_800B3CA0(result,((T800AE144_lbl_805709A0 *)lbl_805709A0)->f28,((T800AE144_lbl_805709A0 *)lbl_805709A0)->f24,matrix,(u8*)arg0+0x14);
+fn_800B3CA0(result,lbl_805709A0->f28,lbl_805709A0->f24,matrix,(u8*)arg0+0x14);
 mgr=(S800AE144_mgr *)lbl_805709A0;
 fn_80362950(mgr);
 flags=mgr->f120->f10;
@@ -249,7 +249,7 @@ fn_8035E06C(mgr->f120,-1,8);
 fn_8036298C(mgr,result);
 enabled=(mgr->f120->f10>>11)&1;
 if(enabled) { fn_80362BB0(mgr); fn_8035E06C(mgr->f120,-0x801,0); }
-fn_8001A7F8((s32)arg0->f120,arg0->f114*((f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44));
+fn_8001A7F8((s32)arg0->f120,arg0->f114*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44));
 fn_8001A974((s32)arg0->f120);
 fn_8001AAF0((s32)arg0->f120);
 if(enabled) { fn_80362BB0(mgr); fn_8035E06C(mgr->f120,-1,0x800); }
@@ -341,7 +341,7 @@ void fn_800AE5C0(Obj803EC258 *arg0) {
 s32 fn_80020690(s32 *,s32,s32);
 void fn_800AE768(void *,void **);
 void fn_800AE5E8(Obj803EC258 *arg0) {
-void *node;
+S800AE5E8_next *node;
 void *next;
 Obj803DFE00V *p;
 DelObj4 *obj;
@@ -357,10 +357,10 @@ p=(Obj803DFE00V *)arg0->f44;
 if(p) {p->m800074F8(); arg0->f44=0;}
 node=arg0->f50;
 while(node) {
-next=((S800AE5E8_next *)node)->f8;
+next=node->f8;
 fn_800AE768(arg0,(void **)node);
 fn_8000D810(node);
-node=next;
+node=(S800AE5E8_next *)next;
 }
 obj=(DelObj4 *)arg0->f34;
 arg0->f50=0;
@@ -373,11 +373,11 @@ arg0->f4&=~0x4000;
 }
 
 void fn_800AE768(void *arg0, void **arg1) {
-    void *temp_r3;
+    T_fn_800AE768_temp_r3 *temp_r3;
 
-    temp_r3 = *arg1;
+    temp_r3 = (T_fn_800AE768_temp_r3 *)(*arg1);
     if (temp_r3 != NULL) {
-        ((T_fn_800AE768_temp_r3 *)temp_r3)->f110 = 0;
+        temp_r3->f110 = 0;
     }
 }
 
@@ -410,7 +410,7 @@ s32 fn_800AE780(Obj803EC258 *arg0, u32 *arg1, u32 *arg2) {
 void fn_800AE84C(Obj803EC258 *arg0) {
 
  s32 fn_80010E2C(s32,s32);
- void *p; u32 flags,a,b,size; s32 memory;
+ S800AE3C4_p2 *p; u32 flags,a,b,size; s32 memory;
  if(arg0->f4&0x20000000)return;
  switch(arg0->f4C) {
  case -1:
@@ -422,26 +422,26 @@ void fn_800AE84C(Obj803EC258 *arg0) {
  case 0:
  p=arg0->f48;
  if(!p)goto stage2;
- flags=((S800AE3C4_p2 *)p)->f4;
+ flags=p->f4;
  if(flags&0x80000000)break;
  if((flags&0x40000000)||!(flags&0x20000000))goto error;
  arg0->f4C++;
  case 1:
  p=arg0->f48;
- arg0->f38= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(((S800AE3C4_p2 *)p)->f48,0x41424441,((S800AE3C4_p2 *)p)->f4C));
+ arg0->f38= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(p->f48,0x41424441,p->f4C));
  p=arg0->f48;
- arg0->f3C= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(((S800AE3C4_p2 *)p)->f48,0x41425253,((S800AE3C4_p2 *)p)->f4C));
+ arg0->f3C= (s32)(((void*(*)(void*,u32,s32))fn_800A8C9C)(p->f48,0x41425253,p->f4C));
  if(!(void *)arg0->f38||!(void *)arg0->f3C) {fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x23);goto error;}
  arg0->f4C++;
  case 2:
  stage2:
  arg0->f4C=2;
  if(!fn_800AC12C((void *)arg0->f38))goto stage4;
- p=fn_8001787C(0x58);
- if(p)p=fn_800ABAC8(p,(s32)arg0,arg0->f38,0,0);
- arg0->f40=(S800AE3C4_p2 *)p;arg0->f4C++;
+ p=(S800AE3C4_p2 *)fn_8001787C(0x58);
+ if(p)p=(S800AE3C4_p2 *)fn_800ABAC8(p,(s32)arg0,arg0->f38,0,0);
+ arg0->f40=p;arg0->f4C++;
  case 3:
- p=arg0->f40;flags=((S800AE3C4_p2 *)p)->f4;
+ p=arg0->f40;flags=p->f4;
  if(flags&0x80000000)break;
  if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x37);goto error;}
  arg0->f38=fn_800AC05C(p);arg0->f4C++;
@@ -449,18 +449,18 @@ void fn_800AE84C(Obj803EC258 *arg0) {
  stage4:
  arg0->f4C=4;
  if(!fn_800AC12C((void *)arg0->f3C))goto stage6;
- p=fn_8001787C(0x58);
- if(p)p=fn_800ABAC8(p,(s32)arg0,arg0->f3C,0,0);
- arg0->f44=(S800AE3C4_p2 *)p;arg0->f4C++;
+ p=(S800AE3C4_p2 *)fn_8001787C(0x58);
+ if(p)p=(S800AE3C4_p2 *)fn_800ABAC8(p,(s32)arg0,arg0->f3C,0,0);
+ arg0->f44=p;arg0->f4C++;
  case 5:
- p=arg0->f44;flags=((S800AE3C4_p2 *)p)->f4;
+ p=arg0->f44;flags=p->f4;
  if(flags&0x80000000)break;
  if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC((s32)arg0,(char *)lbl_803B9120+0x37);goto error;}
  arg0->f3C=fn_800AC05C(p);arg0->f4C++;
  case 6:
  stage6:
  arg0->f4C=6;
- p=(void *)arg0->f38;a=((S800AE3C4_p2 *)p)->f4;b=((S800AE3C4_p2 *)p)->f8;
+ p=(S800AE3C4_p2 *)arg0->f38;a=p->f4;b=p->f8;
  size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
  memory=fn_80010E2C(size,0);
  ((M2C_UNK(*)(s32,s32,s32))fn_8037EDD0)(memory,arg0->f38,size);
@@ -515,26 +515,26 @@ void *fn_800AEC00(Obj803EC258 *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-void fn_800AECB8(void *arg0, u32 arg1) {
+void fn_800AECB8(S800AECB8 *arg0, u32 arg1) {
     M2C_UNK fn_8000D810(void *);
-    S800AECB8_var_r5 *var_r5;
+    S800AECB8_var_r5 *node;
     S800AECB8_var_r5 *var_r6;
 
-    var_r5 = ((S800AECB8 *)arg0)->f50;
+    node = arg0->f50;
     var_r6 = (S800AECB8_var_r5 *)NULL;
-    while (var_r5 != NULL) {
-        if (var_r5->f0 == arg1) {
+    while (node != NULL) {
+        if (node->f0 == arg1) {
             if (var_r6 == NULL) {
-                ((S800AECB8 *)arg0)->f50 = var_r5->f8;
-                fn_8000D810(var_r5);
+                arg0->f50 = node->f8;
+                fn_8000D810(node);
                 return;
             }
-            var_r6->f8 = var_r5->f8;
-            fn_8000D810(var_r5);
+            var_r6->f8 = node->f8;
+            fn_8000D810(node);
             return;
         }
-        var_r6 = var_r5;
-        var_r5 = var_r5->f8;
+        var_r6 = node;
+        node = node->f8;
     }
 }
 

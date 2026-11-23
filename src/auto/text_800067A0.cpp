@@ -3,55 +3,10 @@
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80007508_arg0 T_fn_80007508_arg0;
-typedef struct T_fn_80007584_arg0 T_fn_80007584_arg0;
-#define T_fn_80007508_arg0_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80007508_arg0 { T_fn_80007508_arg0_MEMBERS };
-#define T_fn_80007584_arg0_MEMBERS \
-    void *f0;
-struct T_fn_80007584_arg0 { T_fn_80007584_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80007508_arg0_2 T_fn_80007508_arg0_2;
-typedef struct T_fn_80007584_arg0_2 T_fn_80007584_arg0_2;
-#define T_fn_80007508_arg0_2_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80007508_arg0_2 { T_fn_80007508_arg0_2_MEMBERS };
-#define T_fn_80007584_arg0_2_MEMBERS \
-    void *f0;
-struct T_fn_80007584_arg0_2 { T_fn_80007584_arg0_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80007508_arg0_3 T_fn_80007508_arg0_3;
-typedef struct T_fn_80007584_arg0_3 T_fn_80007584_arg0_3;
-#define T_fn_80007508_arg0_3_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80007508_arg0_3 { T_fn_80007508_arg0_3_MEMBERS };
-#define T_fn_80007584_arg0_3_MEMBERS \
-    void *f0;
-struct T_fn_80007584_arg0_3 { T_fn_80007584_arg0_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80007508_arg0_4 T_fn_80007508_arg0_4;
-typedef struct T_fn_80007584_arg0_4 T_fn_80007584_arg0_4;
-#define T_fn_80007508_arg0_4_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80007508_arg0_4 { T_fn_80007508_arg0_4_MEMBERS };
-#define T_fn_80007584_arg0_4_MEMBERS \
-    void *f0;
-struct T_fn_80007584_arg0_4 { T_fn_80007584_arg0_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80007508_arg0_5 T_fn_80007508_arg0_5;
-typedef struct T_fn_80007584_arg0_5 T_fn_80007584_arg0_5;
-#define T_fn_80007508_arg0_5_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80007508_arg0_5 { T_fn_80007508_arg0_5_MEMBERS };
-#define T_fn_80007584_arg0_5_MEMBERS \
-    void *f0;
-struct T_fn_80007584_arg0_5 { T_fn_80007584_arg0_5_MEMBERS };
 
 /* the task class of vtable lbl_803DC9E0 (constructed in fn_800067E4); fields named by offset */
 typedef struct Obj803DC9E0 {

@@ -23,7 +23,7 @@ extern void *lbl_803E52E0[16];
 
 M2C_UNK fn_8035E844(s32,f32*);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -108,11 +108,11 @@ void fn_80028C20(Unk80028C20 *arg0, void *arg1) {
     M2C_UNK fn_8035E844(s32, f32 *);
     M2C_UNK fn_8039E528(f32 *, void *);
     M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
-    extern s32 lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     s32 ctx;
     u32 raw;
 
-    ctx = ((T_lbl_805709A0 *)lbl_805709A0)->f24;
+    ctx = lbl_805709A0->f24;
     raw = *(u32 *) arg0->unk2C;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 0) {
         fn_8035E844(ctx, arg0->unk30);

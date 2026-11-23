@@ -194,8 +194,8 @@ void fn_8004BCA8(Obj803E64F8 *arg0) {
  u32 off;
  u32 count;
  u32 i;
- u32 val;
- void *obj;
+ T_fn_8004BCA8_val *val;
+ Obj803E5180V *obj;
  flags=((u32)arg0->f0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  data=arg0->f2C;
@@ -209,13 +209,13 @@ void fn_8004BCA8(Obj803E64F8 *arg0) {
  value=fn_80023768(arg0->f34,((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),vb,va);
  i = 0;
  off = 0;
- val = ((Obj803E64F8_f2C_f0 *)((u32 *)arg0->f2C->f0))->f0;
- count = ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF);
+ val = (T_fn_8004BCA8_val *)(((Obj803E64F8_f2C_f0 *)((u32 *)arg0->f2C->f0))->f0);
+ count = ((((u32)val) << 24) & 0xFF000000) | ((((u32)val) << 8) & 0xFF0000) | ((((u32)val) >> 8) & 0xFF00) | ((((u32)val) >> 24) & 0xFF);
  while (i < count) {
-  obj = arg0->f30;
-  val = ((T_fn_8004BCA8_off *)((u8 *) ((Obj803E64F8_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off))->f0;
-  val = ((T_fn_8004BCA8_val *)val)->f4->f0;
-  ((Obj803E5180V *)obj)->m800233D8(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
+  obj = (Obj803E5180V *)arg0->f30;
+  val = (T_fn_8004BCA8_val *)(((T_fn_8004BCA8_off *)((u8 *) ((Obj803E64F8_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off))->f0);
+  val = (T_fn_8004BCA8_val *)val->f4->f0;
+  obj->m800233D8(((((u32)val) << 24) & 0xFF000000) | ((((u32)val) << 8) & 0xFF0000) | ((((u32)val) >> 8) & 0xFF00) | ((((u32)val) >> 24) & 0xFF), value);
   off += 4;
   i += 1;
  }

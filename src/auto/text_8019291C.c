@@ -36,7 +36,7 @@ void *fn_8019291C(Obj80405780 *arg0) {
     M2C_UNK fn_801BE204();
     extern void *lbl_80405780[];
     fn_801BE204();
-    arg0->f10 = ((u8 *)lbl_80405780);
+    arg0->f10 = lbl_80405780;
     arg0->f34 = ((u8 *)lbl_80405780) + 0x38;
     arg0->f0 = 0x44544143;
     return arg0;

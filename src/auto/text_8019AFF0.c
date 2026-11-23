@@ -2,30 +2,6 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_8019AFF0: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_8019AFF0_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_8019AFF0 { S_Actor_SetPosFrom_8019AFF0_MEMBERS } S_Actor_SetPosFrom_8019AFF0;
-/* S_Actor_SetRotFrom_8019AFF0: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_8019AFF0_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_8019AFF0 { S_Actor_SetRotFrom_8019AFF0_MEMBERS } S_Actor_SetRotFrom_8019AFF0;
 /* S_fn_80197728_8019AFF0: first parameter of fn_80197728 */
 #define S_fn_80197728_8019AFF0_MEMBERS \
     u8 p0[0x4C]; \
@@ -41,24 +17,10 @@ typedef struct Obj80405E90 { Obj80405E90_MEMBERS } Obj80405E90;
 #include "cls/S80362C34.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80362C34_f180 S80362C34_f180;
-typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
-typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
 #define S80362C34_f180_MEMBERS \
     u8 p0[0xC]; \
     s32 fC;
 struct S80362C34_f180 { S80362C34_f180_MEMBERS };
-#define T_Actor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_Actor_SetRotFrom_src { T_Actor_SetRotFrom_src_MEMBERS };
-#define T_Actor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_Actor_SetPosFrom_src { T_Actor_SetPosFrom_src_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 #define T_lbl_805709A0_MEMBERS \

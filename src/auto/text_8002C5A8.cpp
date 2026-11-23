@@ -15,9 +15,9 @@ typedef struct Vfn_8002C738_0 { u8 p0[0x30]; f32 f30; } Vfn_8002C738_0;
     u8 p8[0xC]; \
     s32 f14; \
     u8 p18[0x8]; \
-    void *f20; \
+    struct Obj803E5620_f20 *f20; \
     u8 p24[0x4]; \
-    void *f28; \
+    struct Obj803E5620_f28 *f28; \
     u8 p2C[0x4]; \
     f32 f30; \
     f32 f34; \
@@ -31,9 +31,9 @@ typedef struct Obj803E5620 { Obj803E5620_MEMBERS } Obj803E5620;
     u8 p8[0xC]; \
     s32 f14; \
     u8 p18[0x8]; \
-    void *f20; \
+    struct Obj803E56A0_f20 *f20; \
     u8 p24[0x4]; \
-    void *f28;
+    struct Obj803E56A0_f28 *f28;
 typedef struct Obj803E56A0 { Obj803E56A0_MEMBERS } Obj803E56A0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5620_f28 Obj803E5620_f28;
@@ -176,8 +176,8 @@ void fn_8002C6D8(Obj803E5620 *arg0) {
 s32 fn_8002246C(s32,s32);
 M2C_UNK fn_80369C7C(s32,f32,f32);
 s32 idx;
-if ((arg0->f0&0x40000000) || (idx=((Obj803E5620_f28 *)arg0->f28)->f4C) < 0) return;
-fn_80369C7C(fn_8002246C(((Obj803E5620_f20 *)arg0->f20)->f64,idx),arg0->f38,arg0->f3C);
+if ((arg0->f0&0x40000000) || (idx=arg0->f28->f4C) < 0) return;
+fn_80369C7C(fn_8002246C(arg0->f20->f64,idx),arg0->f38,arg0->f3C);
 }
 
 void fn_8002C738(void *arg0, u32 arg1, f32 farg0) {
@@ -372,8 +372,8 @@ s32 fn_80369D44(void *);
 M2C_UNK fn_80369B34(void *, M2C_UNK);
 M2C_UNK fn_80369BD8(void *, M2C_UNK);
 f32 sp8[4]; void *h; s32 n;
-if ((arg0->f0&0x40000000) || (n=((Obj803E56A0_f28 *)arg0->f28)->f4C)<0) return;
-h=(void *)fn_8002246C(((Obj803E56A0_f20 *)arg0->f20)->f64,n);
+if ((arg0->f0&0x40000000) || (n=arg0->f28->f4C)<0) return;
+h=(void *)fn_8002246C(arg0->f20->f64,n);
 fn_8039E528(sp8,arg1);
 switch(fn_80369D44(h)){
 case 2:fn_80369B34(h,(M2C_UNK)sp8);break;

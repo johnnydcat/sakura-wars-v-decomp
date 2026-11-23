@@ -9,11 +9,8 @@ typedef struct T_fn_8037D88C_node_f18 T_fn_8037D88C_node_f18;
 typedef struct T_fn_8037DAC4_arg0 T_fn_8037DAC4_arg0;
 typedef struct T_fn_8037DB84_arg0 T_fn_8037DB84_arg0;
 typedef struct T_fn_8037DC10_arg0 T_fn_8037DC10_arg0;
-typedef struct T_fn_8037DC98_arg0 T_fn_8037DC98_arg0;
 typedef struct T_fn_8037DD20_arg1 T_fn_8037DD20_arg1;
 typedef struct T_fn_8037DE9C_arg0 T_fn_8037DE9C_arg0;
-typedef struct T_fn_8037DF48_var_r30 T_fn_8037DF48_var_r30;
-typedef struct T_fn_8037DFEC_arg0 T_fn_8037DFEC_arg0;
 #define T_fn_8037D63C_block_MEMBERS \
     u32 f0; \
     u32 f4; \
@@ -57,9 +54,6 @@ struct T_fn_8037DB84_arg0 { T_fn_8037DB84_arg0_MEMBERS };
 #define T_fn_8037DC10_arg0_MEMBERS \
     u8 unused;
 struct T_fn_8037DC10_arg0 { T_fn_8037DC10_arg0_MEMBERS };
-#define T_fn_8037DC98_arg0_MEMBERS \
-    u8 unused;
-struct T_fn_8037DC98_arg0 { T_fn_8037DC98_arg0_MEMBERS };
 #define T_fn_8037DD20_arg1_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -73,120 +67,10 @@ struct T_fn_8037DD20_arg1 { T_fn_8037DD20_arg1_MEMBERS };
 #define T_fn_8037DE9C_arg0_MEMBERS \
     u8 unused;
 struct T_fn_8037DE9C_arg0 { T_fn_8037DE9C_arg0_MEMBERS };
-#define T_fn_8037DF48_var_r30_MEMBERS \
-    u8 unused;
-struct T_fn_8037DF48_var_r30 { T_fn_8037DF48_var_r30_MEMBERS };
-#define T_fn_8037DFEC_arg0_MEMBERS \
-    u8 unused;
-struct T_fn_8037DFEC_arg0 { T_fn_8037DFEC_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8037D88C_heap T_fn_8037D88C_heap;
-typedef struct T_fn_8037D88C_heap_f1C T_fn_8037D88C_heap_f1C;
-typedef struct T_fn_8037DC98_arg0_2 T_fn_8037DC98_arg0_2;
-typedef struct T_fn_8037DF48_var_r30_2 T_fn_8037DF48_var_r30_2;
-typedef struct T_fn_8037DFEC_arg0_2 T_fn_8037DFEC_arg0_2;
-#define T_fn_8037D88C_heap_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_8037D88C_heap_f1C *f18; \
-    struct T_fn_8037D88C_heap_f1C *f1C;
-struct T_fn_8037D88C_heap { T_fn_8037D88C_heap_MEMBERS };
-#define T_fn_8037D88C_heap_f1C_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_8037D88C_heap_f1C *f8; \
-    struct T_fn_8037D88C_heap_f1C *fC; \
-    struct T_fn_8037D88C_heap_f1C *f10; \
-    struct T_fn_8037D88C_heap_f1C *f14;
-struct T_fn_8037D88C_heap_f1C { T_fn_8037D88C_heap_f1C_MEMBERS };
-#define T_fn_8037DC98_arg0_2_MEMBERS \
-    u8 unused;
-struct T_fn_8037DC98_arg0_2 { T_fn_8037DC98_arg0_2_MEMBERS };
-#define T_fn_8037DF48_var_r30_2_MEMBERS \
-    u8 unused;
-struct T_fn_8037DF48_var_r30_2 { T_fn_8037DF48_var_r30_2_MEMBERS };
-#define T_fn_8037DFEC_arg0_2_MEMBERS \
-    u8 unused;
-struct T_fn_8037DFEC_arg0_2 { T_fn_8037DFEC_arg0_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8037D88C_heap_2 T_fn_8037D88C_heap_2;
-typedef struct T_fn_8037D88C_heap_2_f1C T_fn_8037D88C_heap_2_f1C;
-typedef struct T_fn_8037DC98_arg0_3 T_fn_8037DC98_arg0_3;
-typedef struct T_fn_8037DF48_var_r30_3 T_fn_8037DF48_var_r30_3;
-typedef struct T_fn_8037DFEC_arg0_3 T_fn_8037DFEC_arg0_3;
-#define T_fn_8037D88C_heap_2_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_8037D88C_heap_2_f1C *f18; \
-    struct T_fn_8037D88C_heap_2_f1C *f1C;
-struct T_fn_8037D88C_heap_2 { T_fn_8037D88C_heap_2_MEMBERS };
-#define T_fn_8037D88C_heap_2_f1C_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_8037D88C_heap_2_f1C *f8; \
-    struct T_fn_8037D88C_heap_2_f1C *fC; \
-    struct T_fn_8037D88C_heap_2_f1C *f10; \
-    struct T_fn_8037D88C_heap_2_f1C *f14;
-struct T_fn_8037D88C_heap_2_f1C { T_fn_8037D88C_heap_2_f1C_MEMBERS };
-#define T_fn_8037DC98_arg0_3_MEMBERS \
-    u8 unused;
-struct T_fn_8037DC98_arg0_3 { T_fn_8037DC98_arg0_3_MEMBERS };
-#define T_fn_8037DF48_var_r30_3_MEMBERS \
-    u8 unused;
-struct T_fn_8037DF48_var_r30_3 { T_fn_8037DF48_var_r30_3_MEMBERS };
-#define T_fn_8037DFEC_arg0_3_MEMBERS \
-    u8 unused;
-struct T_fn_8037DFEC_arg0_3 { T_fn_8037DFEC_arg0_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8037D88C_heap_3 T_fn_8037D88C_heap_3;
-typedef struct T_fn_8037D88C_heap_3_f1C T_fn_8037D88C_heap_3_f1C;
-typedef struct T_fn_8037DC98_arg0_4 T_fn_8037DC98_arg0_4;
-typedef struct T_fn_8037DF48_var_r30_4 T_fn_8037DF48_var_r30_4;
-typedef struct T_fn_8037DFEC_arg0_4 T_fn_8037DFEC_arg0_4;
-#define T_fn_8037D88C_heap_3_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_8037D88C_heap_3_f1C *f18; \
-    struct T_fn_8037D88C_heap_3_f1C *f1C;
-struct T_fn_8037D88C_heap_3 { T_fn_8037D88C_heap_3_MEMBERS };
-#define T_fn_8037D88C_heap_3_f1C_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_8037D88C_heap_3_f1C *f8; \
-    struct T_fn_8037D88C_heap_3_f1C *fC; \
-    struct T_fn_8037D88C_heap_3_f1C *f10; \
-    struct T_fn_8037D88C_heap_3_f1C *f14;
-struct T_fn_8037D88C_heap_3_f1C { T_fn_8037D88C_heap_3_f1C_MEMBERS };
-#define T_fn_8037DC98_arg0_4_MEMBERS \
-    u8 unused;
-struct T_fn_8037DC98_arg0_4 { T_fn_8037DC98_arg0_4_MEMBERS };
-#define T_fn_8037DF48_var_r30_4_MEMBERS \
-    u8 unused;
-struct T_fn_8037DF48_var_r30_4 { T_fn_8037DF48_var_r30_4_MEMBERS };
-#define T_fn_8037DFEC_arg0_4_MEMBERS \
-    u8 unused;
-struct T_fn_8037DFEC_arg0_4 { T_fn_8037DFEC_arg0_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8037D88C_heap_4 T_fn_8037D88C_heap_4;
-typedef struct T_fn_8037D88C_heap_4_f1C T_fn_8037D88C_heap_4_f1C;
-typedef struct T_fn_8037DC98_arg0_5 T_fn_8037DC98_arg0_5;
-typedef struct T_fn_8037DF48_var_r30_5 T_fn_8037DF48_var_r30_5;
-typedef struct T_fn_8037DFEC_arg0_5 T_fn_8037DFEC_arg0_5;
-#define T_fn_8037D88C_heap_4_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_8037D88C_heap_4_f1C *f18; \
-    struct T_fn_8037D88C_heap_4_f1C *f1C;
-struct T_fn_8037D88C_heap_4 { T_fn_8037D88C_heap_4_MEMBERS };
-#define T_fn_8037D88C_heap_4_f1C_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_8037D88C_heap_4_f1C *f8; \
-    struct T_fn_8037D88C_heap_4_f1C *fC; \
-    struct T_fn_8037D88C_heap_4_f1C *f10; \
-    struct T_fn_8037D88C_heap_4_f1C *f14;
-struct T_fn_8037D88C_heap_4_f1C { T_fn_8037D88C_heap_4_f1C_MEMBERS };
-#define T_fn_8037DC98_arg0_5_MEMBERS \
-    u8 unused;
-struct T_fn_8037DC98_arg0_5 { T_fn_8037DC98_arg0_5_MEMBERS };
-#define T_fn_8037DF48_var_r30_5_MEMBERS \
-    u8 unused;
-struct T_fn_8037DF48_var_r30_5 { T_fn_8037DF48_var_r30_5_MEMBERS };
-#define T_fn_8037DFEC_arg0_5_MEMBERS \
-    u8 unused;
-struct T_fn_8037DFEC_arg0_5 { T_fn_8037DFEC_arg0_5_MEMBERS };
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -254,7 +138,7 @@ void *fn_8037D4C8(s32 *arg0, s32 arg1) {
 
 s32 fn_8037D510(void *arg0, s32 arg1, s32 arg2, s32 name) {
 extern const u8 lbl_803DA3E8[];
-HeapHead8037 *heap=(HeapHead8037*)arg0; u32 size=arg1, align=arg2, hdr, rem; BlockHead8037 *blk;
+HeapHead8037 *heap=arg0; u32 size=arg1, align=arg2, hdr, rem; BlockHead8037 *blk;
 if(!heap){fn_80379EB8((u8 *)lbl_803DA3E8+0x17,name);return 0;}
 hdr=0x70; rem=(u32)((u8*)heap+0x70)%align;
 if(rem)hdr=align-rem+0x70;
@@ -327,49 +211,43 @@ typedef struct V_fn_8037D63C_freeNext {
     u8 * f8;
 } V_fn_8037D63C_freeNext;
 void *fn_8037D63C(s32 arg0,s32 size,s32 tag){
- u8 *heap=fn_8037D4C8((s32*)arg0,tag); u8 *block,*alloc,*next; u8 **link; u8 *freeNext; u8 **freeLink; u32 rem;
+ u8 *heap=fn_8037D4C8((s32*)arg0,tag); T_fn_8037D63C_block *block; u8 *alloc; V_fn_8037D63C_next *next; u8 **link; T_fn_8037D63C_block *freeNext; u8 **freeLink; u32 rem;
  if(!heap)goto fail;
 {
  link=(u8**)(heap+0x18);
- while((block=*link)!=NULL){if(((u32)((T_fn_8037D63C_block *)block)->f1C)>=(u32)size)break;link=(u8**)(block+12);}
+ while((block=(T_fn_8037D63C_block *)(*link))!=NULL){if(((u32)block->f1C)>=(u32)size)break;link=(u8**)(((u8 *)block)+12);}
  }
 if(!block){fail:return NULL;}
- next=((u8*)((T_fn_8037D63C_block *)block)->fC);if(next)((V_fn_8037D63C_next *)next)->f8=((u8*)((T_fn_8037D63C_block *)block)->f8);
+ next=(V_fn_8037D63C_next *)(((u8*)block->fC));if(next)next->f8=((u8*)block->f8);
  *link=((V_fn_8037D63C_link *)*link)->fC;
- alloc=block+(((u32)((T_fn_8037D63C_block *)block)->f1C)-size)+0x30;
+ alloc=((u8 *)block)+(((u32)block->f1C)-size)+0x30;
  rem=(u32)alloc%((u32)((T_fn_8037D63C_block *)heap)->f10);if(rem)alloc-=rem;
  alloc-=0x30;
- if(block+0x60>=alloc){
- ((T_fn_8037D63C_block *)block)->f4=tag;((T_fn_8037D63C_block *)block)->f0|=0x80000000;alloc=block;
- ((T_fn_8037D63C_block *)block)->f20=((T_fn_8037D63C_block *)heap)->f30++;
- ((T_fn_8037D63C_block *)block)->f28=0;((T_fn_8037D63C_block *)block)->f2C=0;
- next=((u8*)((T_fn_8037D63C_block *)heap)->f1C);((V_fn_8037D63C_block *)block)->fC=next;if(next)((V_fn_8037D63C_next *)next)->f8=block;
- ((V_fn_8037D63C_heap *)heap)->f1C=block;((T_fn_8037D63C_block *)block)->f8=NULL;
+ if(((u8 *)block)+0x60>=alloc){
+ block->f4=tag;block->f0|=0x80000000;alloc=((u8 *)block);
+ block->f20=((T_fn_8037D63C_block *)heap)->f30++;
+ block->f28=0;block->f2C=0;
+ next=(V_fn_8037D63C_next *)(((u8*)((T_fn_8037D63C_block *)heap)->f1C));((V_fn_8037D63C_block *)block)->fC=((u8 *)next);if(next)next->f8=((u8 *)block);
+ ((V_fn_8037D63C_heap *)heap)->f1C=((u8 *)block);block->f8=NULL;
  ((V_fn_8037D63C_heap *)heap)->f24++;((T_fn_8037D63C_block *)heap)->f28--;
  }else{
  ((T_fn_8037D63C_block *)alloc)->f4=tag;((T_fn_8037D63C_block *)alloc)->f0=0x80485A49;((V_fn_8037D63C_alloc *)alloc)->f18=heap;
  ((T_fn_8037D63C_block *)alloc)->f20=((T_fn_8037D63C_block *)heap)->f30++;
  ((T_fn_8037D63C_block *)alloc)->f28=0;((T_fn_8037D63C_block *)alloc)->f2C=0;
- ((V_fn_8037D63C_alloc *)alloc)->f1C=(u32)(block+((u32)((T_fn_8037D63C_block *)block)->f1C)+0x30)-(u32)(alloc+0x30);
- next=((u8*)((T_fn_8037D63C_block *)block)->f14);((V_fn_8037D63C_alloc *)alloc)->f14=next;if(next)((V_fn_8037D63C_next *)next)->f10=alloc;
- ((V_fn_8037D63C_alloc *)alloc)->f10=block;((V_fn_8037D63C_block *)block)->f14=alloc;
- ((V_fn_8037D63C_block *)block)->f1C=alloc-(block+0x30);
- next=((u8*)((T_fn_8037D63C_block *)heap)->f1C);((V_fn_8037D63C_alloc *)alloc)->fC=next;if(next)((V_fn_8037D63C_next *)next)->f8=alloc;
+ ((V_fn_8037D63C_alloc *)alloc)->f1C=(u32)(((u8 *)block)+((u32)block->f1C)+0x30)-(u32)(alloc+0x30);
+ next=(V_fn_8037D63C_next *)(((u8*)block->f14));((V_fn_8037D63C_alloc *)alloc)->f14=((u8 *)next);if(next)next->f10=alloc;
+ ((V_fn_8037D63C_alloc *)alloc)->f10=((u8 *)block);((V_fn_8037D63C_block *)block)->f14=alloc;
+ ((V_fn_8037D63C_block *)block)->f1C=alloc-(((u8 *)block)+0x30);
+ next=(V_fn_8037D63C_next *)(((u8*)((T_fn_8037D63C_block *)heap)->f1C));((V_fn_8037D63C_alloc *)alloc)->fC=((u8 *)next);if(next)next->f8=alloc;
  ((V_fn_8037D63C_heap *)heap)->f1C=alloc;((T_fn_8037D63C_block *)alloc)->f8=NULL;
- freeLink=(u8**)(heap+0x18);((T_fn_8037D63C_block *)block)->f8=NULL;
- while((freeNext=*freeLink)!=NULL){if(((u32)((T_fn_8037D63C_block *)freeNext)->f1C)>=((u32)((T_fn_8037D63C_block *)block)->f1C))break;((V_fn_8037D63C_block *)block)->f8=freeNext;freeLink=(u8**)(*freeLink+12);}
- ((V_fn_8037D63C_block *)block)->fC=freeNext;if(freeNext)((V_fn_8037D63C_freeNext *)freeNext)->f8=block;*freeLink=block;
+ freeLink=(u8**)(heap+0x18);block->f8=NULL;
+ while((freeNext=(T_fn_8037D63C_block *)(*freeLink))!=NULL){if(((u32)freeNext->f1C)>=((u32)block->f1C))break;((V_fn_8037D63C_block *)block)->f8=((u8 *)freeNext);freeLink=(u8**)(*freeLink+12);}
+ ((V_fn_8037D63C_block *)block)->fC=((u8 *)freeNext);if(freeNext)((V_fn_8037D63C_freeNext *)freeNext)->f8=((u8 *)block);*freeLink=((u8 *)block);
  ((V_fn_8037D63C_heap *)heap)->f20++;((V_fn_8037D63C_heap *)heap)->f24++;
  }
  return alloc+0x30;
 }
 
-typedef struct V_fn_8037D88C_block {
-    u8 p0[0x8];
-    u8 * f8;
-    u8 * fC;
-    u8 * f10;
-} V_fn_8037D88C_block;
 typedef struct V_fn_8037D88C_heap {
     u8 p0[0x18];
     u8 * f18;
@@ -390,98 +268,98 @@ void fn_8037D88C(void *arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
     extern const u8 lbl_803DA3E8[];
-    u8 *heap;
-    u8 *block;
-    u8 *node;
+    T_fn_8037D88C_node_f18 *heap;
+    T_fn_8037D88C_node *block;
+    T_fn_8037D88C_node *node;
     u32 magic;
-    u8 *next;
+    T_fn_8037D88C_node *next;
     u8 **link;
 
     if (arg0 == 0) {
         fn_80379D08((u8 *)lbl_803DA3E8 + 0x49, arg1);
         return;
     }
-    node = (u8 *)arg0 - 0x30;
-    magic = ((T_fn_8037D88C_node *)node)->f0;
-    heap = ((u8 *)((T_fn_8037D88C_node *)node)->f18);
+    node = (T_fn_8037D88C_node *)((u8 *)arg0 - 0x30);
+    magic = node->f0;
+    heap = (T_fn_8037D88C_node_f18 *)(((u8 *)node->f18));
     if (magic != 0x80485A49) {
         fn_80379DBC((u8 *)lbl_803DA3E8 + 0x66, arg1);
         return;
     }
-    if (((T_fn_8037D88C_node *)node)->f28 != 0) {
-        ((T_fn_8037D88C_node *)node)->f28--;
+    if (node->f28 != 0) {
+        node->f28--;
         return;
     }
-    block = ((u8 *)((T_fn_8037D88C_node *)node)->fC);
-    ((T_fn_8037D88C_node *)node)->f0 = magic & 0x7FFFFFFF;
-    if (((u8 *)((T_fn_8037D88C_node *)node)->fC) == NULL) goto unlinked;
-    ((V_fn_8037D88C_block *)block)->f8 = ((u8 *)((T_fn_8037D88C_node *)node)->f8);
+    block = (T_fn_8037D88C_node *)(((u8 *)node->fC));
+    node->f0 = magic & 0x7FFFFFFF;
+    if (((u8 *)node->fC) == NULL) goto unlinked;
+    block->f8 = ((T_fn_8037D88C_node *)node->f8);
 unlinked:
-    block = ((u8 *)((T_fn_8037D88C_node *)node)->f8);
+    block = (T_fn_8037D88C_node *)(((u8 *)node->f8));
     if (block != NULL) {
-        ((V_fn_8037D88C_block *)block)->fC = ((u8 *)((T_fn_8037D88C_node *)node)->fC);
+        block->fC = ((T_fn_8037D88C_node *)node->fC);
     } else {
-        ((V_fn_8037D88C_heap *)heap)->f1C = ((u8 *)((T_fn_8037D88C_node *)node)->fC);
+        ((V_fn_8037D88C_heap *)heap)->f1C = ((u8 *)node->fC);
     }
-    next = ((u8 *)((T_fn_8037D88C_node *)node)->f14);
-    if (next != NULL && !(((T_fn_8037D88C_node *)next)->f0 & 0x80000000)) {
-        block = ((u8 *)((T_fn_8037D88C_node *)next)->fC);
+    next = (T_fn_8037D88C_node *)(((u8 *)node->f14));
+    if (next != NULL && !(next->f0 & 0x80000000)) {
+        block = (T_fn_8037D88C_node *)(((u8 *)next->fC));
         if (block != NULL) {
-            ((V_fn_8037D88C_block *)block)->f8 = ((u8 *)((T_fn_8037D88C_node *)next)->f8);
+            block->f8 = ((T_fn_8037D88C_node *)next->f8);
         }
-        block = ((u8 *)((T_fn_8037D88C_node *)next)->f8);
+        block = (T_fn_8037D88C_node *)(((u8 *)next->f8));
         if (block != NULL) {
-            ((V_fn_8037D88C_block *)block)->fC = ((u8 *)((T_fn_8037D88C_node *)next)->fC);
+            block->fC = ((T_fn_8037D88C_node *)next->fC);
         } else {
-            ((V_fn_8037D88C_heap *)heap)->f18 = ((u8 *)((T_fn_8037D88C_node *)next)->fC);
+            ((V_fn_8037D88C_heap *)heap)->f18 = ((u8 *)next->fC);
         }
-        block = ((u8 *)((T_fn_8037D88C_node *)next)->f14);
-        ((V_fn_8037D88C_node *)node)->f14 = block;
+        block = (T_fn_8037D88C_node *)(((u8 *)next->f14));
+        ((V_fn_8037D88C_node *)node)->f14 = ((u8 *)block);
         if (block != NULL) {
-            ((V_fn_8037D88C_block *)block)->f10 = node;
+            block->f10 = node;
         }
-        ((T_fn_8037D88C_node *)node)->f1C = (u32)(next + ((T_fn_8037D88C_node *)next)->f1C + 0x30) - (u32)(node + 0x30);
-        ((T_fn_8037D88C_node *)next)->f0 = 0;
-        ((T_fn_8037D88C_node_f18 *)heap)->f28--;
-        ((T_fn_8037D88C_node_f18 *)heap)->f20--;
+        node->f1C = (u32)(((u8 *)next) + next->f1C + 0x30) - (u32)(((u8 *)node) + 0x30);
+        next->f0 = 0;
+        heap->f28--;
+        heap->f20--;
     }
-    next = ((u8 *)((T_fn_8037D88C_node *)node)->f10);
-    if (next != NULL && !(((T_fn_8037D88C_node *)next)->f0 & 0x80000000)) {
-        block = ((u8 *)((T_fn_8037D88C_node *)next)->fC);
+    next = (T_fn_8037D88C_node *)(((u8 *)node->f10));
+    if (next != NULL && !(next->f0 & 0x80000000)) {
+        block = (T_fn_8037D88C_node *)(((u8 *)next->fC));
         if (block != NULL) {
-            ((V_fn_8037D88C_block *)block)->f8 = ((u8 *)((T_fn_8037D88C_node *)next)->f8);
+            block->f8 = ((T_fn_8037D88C_node *)next->f8);
         }
-        block = ((u8 *)((T_fn_8037D88C_node *)next)->f8);
+        block = (T_fn_8037D88C_node *)(((u8 *)next->f8));
         if (block != NULL) {
-            ((V_fn_8037D88C_block *)block)->fC = ((u8 *)((T_fn_8037D88C_node *)next)->fC);
+            block->fC = ((T_fn_8037D88C_node *)next->fC);
         } else {
-            ((V_fn_8037D88C_heap *)heap)->f18 = ((u8 *)((T_fn_8037D88C_node *)next)->fC);
+            ((V_fn_8037D88C_heap *)heap)->f18 = ((u8 *)next->fC);
         }
-        block = ((u8 *)((T_fn_8037D88C_node *)node)->f14);
-        ((V_fn_8037D88C_next *)next)->f14 = block;
+        block = (T_fn_8037D88C_node *)(((u8 *)node->f14));
+        ((V_fn_8037D88C_next *)next)->f14 = ((u8 *)block);
         if (block != NULL) {
-            ((V_fn_8037D88C_block *)block)->f10 = next;
+            block->f10 = next;
         }
-        ((T_fn_8037D88C_node *)next)->f1C = (u32)(node + ((T_fn_8037D88C_node *)node)->f1C + 0x30) - (u32)(next + 0x30);
-        ((T_fn_8037D88C_node *)node)->f0 = 0;
-        node = next;
-        ((T_fn_8037D88C_node_f18 *)heap)->f28--;
-        ((T_fn_8037D88C_node_f18 *)heap)->f20--;
+        next->f1C = (u32)(((u8 *)node) + node->f1C + 0x30) - (u32)(((u8 *)next) + 0x30);
+        node->f0 = 0;
+        node = (T_fn_8037D88C_node *)((u8 *)next);
+        heap->f28--;
+        heap->f20--;
     }
-    ((T_fn_8037D88C_node_f18 *)heap)->f24--;
-    ((T_fn_8037D88C_node_f18 *)heap)->f28++;
-    ((T_fn_8037D88C_node *)node)->f8 = NULL;
-    link = (u8 **)(heap + 0x18);
-    while ((block = *link) != NULL) {
-        if (((T_fn_8037D88C_node *)block)->f1C >= ((T_fn_8037D88C_node *)node)->f1C) break;
-        ((V_fn_8037D88C_node *)node)->f8 = block;
+    heap->f24--;
+    heap->f28++;
+    node->f8 = NULL;
+    link = (u8 **)(((u8 *)heap) + 0x18);
+    while ((block = (T_fn_8037D88C_node *)(*link)) != NULL) {
+        if (block->f1C >= node->f1C) break;
+        ((V_fn_8037D88C_node *)node)->f8 = ((u8 *)block);
         link = (u8 **)(*link + 0xC);
     }
-    ((V_fn_8037D88C_node *)node)->fC = block;
+    ((V_fn_8037D88C_node *)node)->fC = ((u8 *)block);
     if (block != NULL) {
-        ((V_fn_8037D88C_block *)block)->f8 = node;
+        block->f8 = node;
     }
-    *link = node;
+    *link = ((u8 *)node);
 }
 
 typedef struct V_fn_8037DAC4_arg0 {
@@ -636,15 +514,15 @@ s32 fn_8037DE20(s32 arg0, s32 arg1) {
 
 s32 fn_8037DE54(s32 arg0, s32 arg1) {
     void *fn_8037D4C8();
-    T_fn_8037D63C_block *temp_r3;
+    T_fn_8037D63C_block *node;
 
-    temp_r3 = fn_8037D4C8();
-    if (temp_r3 == NULL) {
+    node = fn_8037D4C8();
+    if (node == NULL) {
         return 0;
     }
-    temp_r3 = temp_r3->f1C;
-    if (temp_r3 != NULL) {
-        return (s32)temp_r3 + 0x30;
+    node = node->f1C;
+    if (node != NULL) {
+        return (s32)node + 0x30;
     }
     return 0;
 }

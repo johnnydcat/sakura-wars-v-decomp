@@ -125,10 +125,52 @@ void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
     }
 }
 
-typedef struct Obj803E7F80_80070DA4 {
-    u8 p0[0xA4];
-    void **fA4;
-} Obj803E7F80_80070DA4;
+/* Obj803E7F80Ex: Obj803E7F80 as this unit uses it (the header struct plus the members this unit accesses) */
+#define Obj803E7F80Ex_MEMBERS \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    void *fC; \
+    void *f10; \
+    s32 f14; \
+    u32 f18; \
+    s32 f1C; \
+    f32 f20; \
+    void *f24; \
+    s32 f28; \
+    u8 p2C[0x8]; \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    u32 f48; \
+    u32 f4C; \
+    u32 f50; \
+    u32 f54; \
+    s32 f58; \
+    s32 f5C; \
+    u8 *f60; \
+    u8 *f64; \
+    void *f68; \
+    void *f6C; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    void *f7C; \
+    s32 f80; \
+    u16 f84; \
+    u8 p86[0xA]; \
+    u8 f90; \
+    u8 p91[0x3]; \
+    s32 f94; \
+    s32 f98; \
+    s32 f9C; \
+    s32 fA0; \
+    void **fA4; \
+    s32 fA8; \
+    s32 fAC;
+typedef struct Obj803E7F80Ex { Obj803E7F80Ex_MEMBERS } Obj803E7F80Ex;
 s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     s32 fn_8000D7B8(s32);
     void **fn_80215470(s32, void *, void *, s32, s32);
@@ -168,7 +210,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
         arg0->fA4 = (s32)arr;
         arg0->fAC += 10;
     }
-    p = &((Obj803E7F80_80070DA4 *)arg0)->fA4[arg0->fA8];
+    p = &((Obj803E7F80Ex *)arg0)->fA4[arg0->fA8];
     str = *p;
     if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
     if (arg1 != NULL && *(s8 *)arg1 != 0) {
@@ -249,11 +291,7 @@ void fn_800712C0(Obj803E7F80 *arg0) {
     arg0->fA8 = 0;
 }
 
-typedef struct Obj803E7F80_80070DA4_2 {
-    u8 p0[0xA4];
-    u8 **fA4;
-} Obj803E7F80_80070DA4_2;
-s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
+s32 fn_80071328(Obj803E7F80Ex *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     s32 i;
@@ -274,13 +312,13 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     ((u16 *)arg1)[6] = 0;
     v = arg1[2];
     hdr = (s32 *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
-    hdr[0] = fn_800711FC(arg0);
+    hdr[0] = fn_800711FC(((Obj803E7F80 *)arg0));
     ent = (u8 *)hdr + 0x10;
     off = 0x10;
     hdr[1] = arg0->fA8;
     hdr[2] = off;
     for (i = 0; i < hdr[0]; i++) {
-        fn_8037EDD0(ent + i * 0x10, fn_80071224(arg0, i), 0x10);
+        fn_8037EDD0(ent + i * 0x10, fn_80071224(((Obj803E7F80 *)arg0), i), 0x10);
     }
     n = hdr[0] * 0x10;
     off += n;
@@ -288,8 +326,8 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     off += hdr[1] * 4;
     for (j = 0; j < hdr[1]; j++) {
         ((s32 *)(ent + n))[j] = off;
-        len = ((Obj803E7F80_80070DA4_2 *)arg0)->fA4[j] != NULL ? ((T_80070DA4_2 *)((Obj803E7F80_80070DA4_2 *)arg0)->fA4[j])->f4 : 0;
-        src = ((u8 * *)((Obj803E7F80_80070DA4_2 *)arg0)->fA4)[j];
+        len = arg0->fA4[j] != NULL ? ((T_80070DA4_2 *)arg0->fA4[j])->f4 : 0;
+        src = ((u8 * *)arg0->fA4)[j];
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
         off += (((u8 **)arg0->fA4)[j] != NULL ? ((T_80070DA4_2 *)((u8 **)arg0->fA4)[j])->f4 : 0) + 1;
@@ -314,7 +352,7 @@ s32 fn_8007160C(void *arg0, u32 *arg1) {
     M2C_UNK fn_800179FC(void *, char *, ...);
     s32 fn_8007100C(Obj803E7F80 *, void *);
     u32 v;
-    u8 *hdr;
+    T_fn_8007160C_hdr *hdr;
     s32 i;
     u8 *p;
 
@@ -323,16 +361,16 @@ s32 fn_8007160C(void *arg0, u32 *arg1) {
         return 0;
     }
     v = arg1[2];
-    hdr = (u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000)));
+    hdr = (T_fn_8007160C_hdr *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
     fn_800712C0(arg0);
-    p = hdr + ((T_fn_8007160C_hdr *)hdr)->f8;
-    for (i = 0; i < ((T_fn_8007160C_hdr *)hdr)->f0; i++) {
+    p = ((u8 *)hdr) + hdr->f8;
+    for (i = 0; i < hdr->f0; i++) {
         fn_80070F78(arg0, p);
         p += 0x10;
     }
-    p = hdr + ((T_fn_8007160C_hdr *)hdr)->fC;
-    for (i = 0; i < ((T_fn_8007160C_hdr *)hdr)->f4; i++) {
-        fn_8007100C(arg0, hdr + *(s32 *)p);
+    p = ((u8 *)hdr) + hdr->fC;
+    for (i = 0; i < hdr->f4; i++) {
+        fn_8007100C(arg0, ((u8 *)hdr) + *(s32 *)p);
         p += 4;
     }
     return 1;

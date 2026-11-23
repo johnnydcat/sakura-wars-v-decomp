@@ -28,7 +28,7 @@ extern void *lbl_803E6478[16];
 
 s32 fn_80381544(f32);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -98,26 +98,26 @@ s32 fn_8004B5C4(void) {
 
 void fn_8004B5CC(Obj803E6478 *arg0) {
     
-    extern s32 lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     s32 fn_80381544(f32);
     f32 x;
     void *p;
 
     if (!(arg0->f0 & 0x40000000)) {
         x = arg0->f30;
-        p = ((T_lbl_805709A0 *)lbl_805709A0)->f28;
+        p = lbl_805709A0->f28;
         fn_8036EBB0(p, fn_80381544(182.04445f * x));
     }
 }
 
 void fn_8004B620(s32 arg0, u32 arg1, f32 farg0) {
-    s32 p;
+    T_fn_8004B620_p *p;
     f32 f;
 
     if (arg1 < 1U) {
-        p = arg0 + (arg1 * 4);
-        f = (f32) ((T_fn_8004B620_p *)p)->f30;
-        ((T_fn_8004B620_p *)p)->f30 = (f32) (f + farg0);
+        p = (T_fn_8004B620_p *)(arg0 + (arg1 * 4));
+        f = (f32) p->f30;
+        p->f30 = (f32) (f + farg0);
     }
 }
 

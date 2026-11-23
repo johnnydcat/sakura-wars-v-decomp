@@ -8,8 +8,8 @@ f32 fn_8039E128(f32 farg0) {
     extern u64 lbl_80570BD0;
     s64 value;
 
-    *(s64 *)&lbl_80570BD0 = *(s64 *)&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
-    value = *(s64 *)&lbl_80570BD0;
+    *(s64 *)&lbl_80570BD0 = *&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
+    value = *&lbl_80570BD0;
     return ((f32) (u32) (*(u32 *)&value & 0x7FFFFFFF) * farg0) / lbl_80575B70[0];
 }
 

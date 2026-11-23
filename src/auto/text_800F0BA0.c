@@ -42,7 +42,7 @@ void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 void * fn_800F0BE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void fn_800F0CA8(void *arg0, s32 arg1);
+void fn_800F0CA8(Obj803F7E18 *arg0, s32 arg1);
 void fn_800F0D20(void);
 M2C_UNK fn_800F0D24(void *arg0, s32 arg1);
 s32 fn_800F0D9C(void *arg0, s32 arg1);
@@ -116,7 +116,7 @@ extern M2C_UNK lbl_8056FF88;
 void *fn_800F0BA0(void *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F7E78);
+    *(void **)((char *)arg0 + 0x10) = lbl_803F7E78;
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F7E78) + 0x38;
     return arg0;
 }
@@ -140,7 +140,7 @@ void * fn_800F0C64(void *arg0);
 void *fn_800F0C64(void *arg0) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F7E18);
+    *(void **)((char *)arg0 + 0x10) = lbl_803F7E18;
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F7E18) + 0x38;
     return arg0;
 }
@@ -148,7 +148,7 @@ void *fn_800F0C64(void *arg0) {
 #pragma push
 #pragma cats on
 
-void fn_800F0CA8(void *arg0, s32 arg1) {
+void fn_800F0CA8(Obj803F7E18 *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
@@ -158,7 +158,7 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     s32 type;
     T_lbl_8056FF88 *p;
 
-    obj = ((Obj803F7E18 *)arg0)->f4C;
+    obj = arg0->f4C;
     type = obj->f94;
     if (type == 0x66) {
         if (arg1 != 0x2E) goto out;
@@ -233,8 +233,8 @@ void fn_800F0E14(s32 arg0, s32 arg1) {
 }
 
 void fn_800F0E1C(s32 arg0, s32 arg1) {
-    void fn_800F0CA8(void *, s32);
-    fn_800F0CA8((char *) arg0 - 0x34, arg1);
+    void fn_800F0CA8(Obj803F7E18 *, s32);
+    fn_800F0CA8((Obj803F7E18 *)((char *) arg0 - 0x34), arg1);
 }
 
 void fn_800F0E24(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

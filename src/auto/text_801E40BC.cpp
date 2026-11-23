@@ -7,8 +7,8 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S801E417C: first parameter of fn_801E417C */
 #define S801E417C_MEMBERS \
-    void *f0; \
-    void *f4;
+    Obj80438A40V *f0; \
+    Obj80438A40V *f4;
 typedef struct S801E417C { S801E417C_MEMBERS } S801E417C;
 /* S801E4214: first parameter of fn_801E4214 */
 #define S801E4214_MEMBERS \
@@ -73,15 +73,15 @@ void *fn_801E417C(S801E417C *arg0, s32 arg1) {
     Obj80438A40V *child;
 
     if (arg0 != NULL) {
-        child = ((Obj80438A40V*)arg0->f4);
+        child = arg0->f4;
         if (child != NULL) {
             child->m8035F48C();
-            arg0->f4 = NULL;
+            arg0->f4 = 0;
         }
-        child = ((Obj80438A40V*)arg0->f0);
+        child = arg0->f0;
         if (child != NULL) {
             child->m8035F48C();
-            arg0->f0 = NULL;
+            arg0->f0 = 0;
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);
@@ -130,12 +130,12 @@ s32 fn_801E4294(S801E4294 *arg0) {
     return 0;
 }
 
-s32 fn_801E42BC(s32 *arg0, void *arg1) {
+s32 fn_801E42BC(s32 *arg0, T_fn_801E42BC_arg1 *arg1) {
     void *fn_8035F1AC(s32, s32, f32 *, s32 *);
 
     s32 out[4];
     f32 ray[8];
-    void *hit;
+    T_fn_801E42BC_hit *hit;
     f32 height;
     f32 y;
     f32 x;
@@ -147,9 +147,9 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     out[1] = 0;
     out[2] = 0;
     out[3] = 0;
-    y = ((T_fn_801E42BC_arg1 *)arg1)->f4;
-    z = ((T_fn_801E42BC_arg1 *)arg1)->f8;
-    x = ((T_fn_801E42BC_arg1 *)arg1)->f0;
+    y = arg1->f4;
+    z = arg1->f8;
+    x = arg1->f0;
     low = y - height;
     height = height + y;
     ray[0] = x;
@@ -160,10 +160,10 @@ s32 fn_801E42BC(s32 *arg0, void *arg1) {
     ray[5] = height;
     ray[6] = z;
     ray[7] = 1.0f;
-    hit = fn_8035F1AC(*arg0, 0, ray, out);
+    hit = (T_fn_801E42BC_hit *)fn_8035F1AC(*arg0, 0, ray, out);
     if (hit != NULL) {
-        ((T_fn_801E42BC_arg1 *)arg1)->f4 = ((T_fn_801E42BC_hit *)hit)->f4;
-        return ((T_fn_801E42BC_hit *)hit)->f28;
+        arg1->f4 = hit->f4;
+        return hit->f28;
     }
     return -1;
 }

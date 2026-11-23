@@ -4,7 +4,7 @@
 /* T_S_SelValue8013AC4C_8013DA50_21C: what S_SelValue8013AC4C_8013DA50.f21C points to (struct conversion, step 5) */
 #define T_S_SelValue8013AC4C_8013DA50_21C_MEMBERS \
     u8 p0[0x18]; \
-    void *f18; \
+    struct T_S_SelValue8013AC4C_8013DA50_21C_f18 *f18; \
     void *f1C;
 typedef struct T_S_SelValue8013AC4C_8013DA50_21C { T_S_SelValue8013AC4C_8013DA50_21C_MEMBERS } T_S_SelValue8013AC4C_8013DA50_21C;
 /* S_SelValue8013AC4C_8013DA50: first parameter of SelValue8013AC4C */
@@ -151,22 +151,22 @@ f32 fn_800B4758(s32);
 #pragma push
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DA50 *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
     T_S_SelValue8013AC4C_8013DA50_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((T_S_SelValue8013AC4C_8013DA50_21C_f18 *)table->f18)->f8) entry = NULL;
-    else entry = (u8 *)table->f1C + index * 12;
+    if (index >= table->f18->f8) entry = NULL;
+    else entry = (T_SelValue8013AC4C_entry *)table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
 #pragma pop
@@ -260,7 +260,7 @@ void fn_8013DBF4(void) {
 }
 
 static inline void AddField244Bits(s32 mask) {
-    extern void *lbl_8056FF68;
+    extern T_lbl_8056FF68 *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     T_lbl_8056FF68 *p;
     s32 cur;
@@ -277,13 +277,13 @@ static inline void AddField244Bits(s32 mask) {
 void fn_8013DBF8(Obj8040096C *arg0, s32 arg1)
 {
   M2C_UNK fn_801BC2B8(s32);
-  extern void *lbl_8056FF68;
+  extern T_lbl_8056FF68 *lbl_8056FF68;
   extern s32 lbl_8056FF6C;
   fn_801BC2B8((s32) arg0);
   switch (arg1)
   {
     case 0:
-      if ((((T_lbl_8056FF68 *)lbl_8056FF68)->f248) & (arg0->f4CC))
+      if ((lbl_8056FF68->f248) & (arg0->f4CC))
     {
       arg0->fAC &= ~0x2000;
     }
@@ -298,7 +298,7 @@ void fn_8013DBF8(Obj8040096C *arg0, s32 arg1)
 
     case 16:
     {
-      f32 *v = (f32 *)((u8 *)arg0 + 0xBC);
+      f32 *v = (f32 *)(&arg0->fBC);
       f32 z = v[2] + lbl_80572E20[0];
       f32 x = v[0] + lbl_80572E20[0];
       f32 y = v[1] + lbl_80572E24[0];
@@ -323,7 +323,7 @@ void *fn_8013DD10(void *arg0) {
     M2C_UNK fn_80192BB8();
     
     fn_80192BB8();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_80400918);
+    *(void **)((char *)arg0 + 0x10) = lbl_80400918;
     *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_80400918) + 0x38;
     *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 8;
     return arg0;

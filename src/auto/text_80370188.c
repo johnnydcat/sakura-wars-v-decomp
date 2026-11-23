@@ -191,30 +191,30 @@ s32 fn_803704CC(s32 arg0) {
 void fn_80370504(void) {
     extern PoolNode *lbl_80570A10;
     void (*fn)();
-    void *p;
+    S80370348_node *p;
 
-    p = lbl_80570A10;
+    p = (S80370348_node *)lbl_80570A10;
     while (p != NULL) {
-        fn = ((S80370348_node *)p)->f4_fn;
+        fn = p->f4_fn;
         if (fn != NULL) {
             fn();
         }
-        p = ((S80370348_node *)p)->fC;
+        p = p->fC;
     }
 }
 
 M2C_UNK fn_80370550(void) {
     extern PoolNode *lbl_80570A0C;
     void (*fn)();
-    void *p;
+    S80370348_node *p;
 
-    p = lbl_80570A0C;
+    p = (S80370348_node *)lbl_80570A0C;
     while (p != NULL) {
-        fn = ((S80370348_node *)p)->f4_fn;
+        fn = p->f4_fn;
         if (fn != NULL) {
             fn();
         }
-        p = ((S80370348_node *)p)->fC;
+        p = p->fC;
     }
 }
 

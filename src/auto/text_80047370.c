@@ -8,7 +8,7 @@
     f32 f8; \
     f32 fC; \
     u8 p10[0x1C]; \
-    void *f2C; \
+    struct Obj803E6178_f2C *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38; \
@@ -17,7 +17,6 @@
 typedef struct Obj803E6178 { Obj803E6178_MEMBERS } Obj803E6178;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6178_f2C Obj803E6178_f2C;
-typedef struct Obj803E5180_f2C Obj803E5180_f2C;
 typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 #define Obj803E6178_f2C_MEMBERS \
     f32 f0; \
@@ -26,13 +25,10 @@ typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
     f32 fC; \
     f32 f10; \
     f32 f14; \
-    f32 f18;
-struct Obj803E6178_f2C { Obj803E6178_f2C_MEMBERS };
-#define Obj803E5180_f2C_MEMBERS \
-    u8 p0[0x1C]; \
+    f32 f18; \
     f32 f1C; \
     u32 f20;
-struct Obj803E5180_f2C { Obj803E5180_f2C_MEMBERS };
+struct Obj803E6178_f2C { Obj803E6178_f2C_MEMBERS };
 #define T_SetVec4_80031B38_p_MEMBERS \
     f32 f0;
 struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
@@ -144,16 +140,16 @@ s32 fn_80047474(void) {
 void fn_8004747C(Obj803E6178 *arg0) {
 f32 fn_8039DF18(f32);
 
-arg0->f40=360.0f/SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f0);
+arg0->f40=360.0f/SwapF32Pair_8005F35C(&arg0->f2C->f0);
 SetVec4_80031B38((u8*)arg0+0x54,
- 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f4)-SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f8)),
- 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->fC)-SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f10)),
- 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f14)-SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f18)),
+ 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&arg0->f2C->f4)-SwapF32Pair_8005F35C(&arg0->f2C->f8)),
+ 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&arg0->f2C->fC)-SwapF32Pair_8005F35C(&arg0->f2C->f10)),
+ 0.5f*fn_8039DF18(SwapF32Pair_8005F35C(&arg0->f2C->f14)-SwapF32Pair_8005F35C(&arg0->f2C->f18)),
  1.0f);
 SetVec4_80031B38((u8*)arg0+0x44,
- 0.5f*(SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f4)+SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f8)),
- 0.5f*(SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->fC)+SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f10)),
- 0.5f*(SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f14)+SwapF32Pair_8005F35C(&((Obj803E6178_f2C *)arg0->f2C)->f18)),
+ 0.5f*(SwapF32Pair_8005F35C(&arg0->f2C->f4)+SwapF32Pair_8005F35C(&arg0->f2C->f8)),
+ 0.5f*(SwapF32Pair_8005F35C(&arg0->f2C->fC)+SwapF32Pair_8005F35C(&arg0->f2C->f10)),
+ 0.5f*(SwapF32Pair_8005F35C(&arg0->f2C->f14)+SwapF32Pair_8005F35C(&arg0->f2C->f18)),
  1.0f);
 arg0->f0|=0x10000000;
 }
@@ -166,14 +162,14 @@ static inline V4_80047690 Add_80047690(void *a, V4_80047690 b) { V4_80047690 r; 
 static inline f32 SwapF_80047690(f32 *p) { f32 v = *p; u32 u = __lwbrx(&v, 0); return *(f32 *)&u; }
 static inline void SetI3_80047690(s32 *p, s32 x, s32 y, s32 z) { p[0] = x; p[1] = y; p[2] = z; }
 
-void fn_80047690(u8 *self) {
+void fn_80047690(Obj803E6178 *self) {
     f32 fn_80022DB8(void *, u32);
-    u32 raw = ((Obj803E5180_f2C *)((Obj803E6178 *)self)->f2C)->f20;
+    u32 raw = ((Obj803E6178_f2C *)self->f2C)->f20;
     f32 t = fn_80022DB8(self, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    f32 base = SwapF_80047690(&((Obj803E5180_f2C *)((Obj803E6178 *)self)->f2C)->f1C);
-    f32 s = fn_8039DFA8(Angle_80047690(((Obj803E6178 *)self)->f40 * t + base));
-    V4_80047690 v = Add_80047690(self + 0x44, Scale_80047690(self + 0x54, s));
-    SetI3_80047690((s32 *)(self + 0x30), Angle_80047690(v.x), Angle_80047690(v.y), Angle_80047690(v.z));
+    f32 base = SwapF_80047690(&((Obj803E6178_f2C *)self->f2C)->f1C);
+    f32 s = fn_8039DFA8(Angle_80047690(self->f40 * t + base));
+    V4_80047690 v = Add_80047690(((u8 *)self) + 0x44, Scale_80047690(((u8 *)self) + 0x54, s));
+    SetI3_80047690((s32 *)(((u8 *)self) + 0x30), Angle_80047690(v.x), Angle_80047690(v.y), Angle_80047690(v.z));
 }
 
 void fn_800477BC(Obj803E6178 *arg0) {
