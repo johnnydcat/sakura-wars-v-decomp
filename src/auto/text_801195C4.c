@@ -216,7 +216,7 @@ void *fn_801195C4(Obj803FD180 *arg0) {
 
     fn_801A3E10(arg0);
     arg0->f10 = lbl_803FD180;
-    arg0->f34 = ((u8 *)lbl_803FD180) + 0x38;
+    arg0->f34 = &lbl_803FD180[14];
     arg0->f4CC = -1;
     arg0->fA4 = (s32) (arg0->fA4 | 0x200000);
     return arg0;
@@ -304,7 +304,7 @@ void *fn_80119804(Obj803FD120 *arg0) {
 
     fn_8018C9F0();
     arg0->f10 = lbl_803FD120;
-    arg0->f34 = ((u8 *)lbl_803FD120) + 0x38;
+    arg0->f34 = &lbl_803FD120[14];
     arg0->f88 = -1;
     return arg0;
 }

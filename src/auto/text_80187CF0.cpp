@@ -1,5 +1,6 @@
 /* Functions from 0x80187CF0 to 0x80188938, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406F80.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80439668.h"
 #include "cpp/Obj80406E20.hpp"
@@ -87,9 +88,11 @@ typedef struct Obj80405310_f48 {
     f32 f20;
     f32 f24;
 } Obj80405310_f48;
+/* a 0x17C-byte record of the table at T_lbl_8056FFBC_f50.f20 (indexed by lbl_8056FF68->f8) */
+typedef struct Rec17C_80187CF0 { s32 f0; u8 p4[0x178]; } Rec17C_80187CF0;
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
-    void *f20; \
+    struct Rec17C_80187CF0 *f20; \
     u8 p24[0x19C]; \
     f32 f1C0; \
     u8 p1C4[0x9C8]; \
@@ -192,7 +195,7 @@ Obj803DFCB0 *p;
 fn_800177E8(arg0,(s32)arg1);
 fn_8019A248((s32)arg0+0x34,(s32)arg2);
 arg0->f10=((u8 *)lbl_80405310);
-arg0->f34=((u8 *)lbl_80405310)+0x38;
+arg0->f34=&lbl_80405310[14];
 arg0->f0=0x44415053;
 lbl_8056FF40=arg0;
 arg0->f48=(Obj80405310_f48 *)lbl_8056FFBC->f3084;
@@ -384,7 +387,7 @@ void fn_80188148(Obj80405310 *arg0) {
  if(table) {
  src=(float *)arg0->f48;
  dst=src+10;
- entry=table?(s32 *)(((s32)table->f20)+lbl_8056FF68->f8*0x17C):0;
+ entry=table?&table->f20[lbl_8056FF68->f8].f0:0;
  mode=entry?*entry:0;
  if(1 > mode || 2 < mode) {
  if(mode==0) {
@@ -548,7 +551,7 @@ extern const f32 lbl_8057331C;
     arg0->f48->f24 = fn_803A1194((struct Quat *)temp_r30);
     temp_r4_2 = lbl_8056FFBC->f50;
     if ((s32)temp_r4_2 != 0) {
-        var_r3 = (s32 *)((u8 *)temp_r4_2->f20 + (lbl_8056FF68->f8 * 0x17C));
+        var_r3 = &temp_r4_2->f20[lbl_8056FF68->f8].f0;
     } else {
         var_r3 = 0;
     }
@@ -655,24 +658,24 @@ s32 fn_801888A0(void) {
     return (lbl_8056FF40->f80 & 0x41000) != 0;
 }
 
-M2C_UNK fn_801888C0(s32 arg0, s32 arg1) {
+M2C_UNK fn_801888C0(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        fn_8019A2F0(&arg0->f34, 0);
+        fn_80017824(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            fn_80017884(arg0);
         }
     }
-    return arg0;
+    return (M2C_UNK)arg0;
 }
 
 void fn_80188928(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801888C0(s32, s32);
-    fn_801888C0(arg0 - 0x34, arg1);
+    M2C_UNK fn_801888C0(Obj80406F80 *, s32);
+    fn_801888C0((Obj80406F80 *)(arg0 - 0x34), arg1);
 }
 
 void fn_80188930(s32 arg0, u32 arg1) {

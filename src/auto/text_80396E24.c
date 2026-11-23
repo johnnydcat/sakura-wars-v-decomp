@@ -239,7 +239,7 @@ void fn_8039722C(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) {
     base=a->f24;
     baseFlags=a->f2C;
     masks=b->f18;
-    track=(T_fn_8039722C_obj_f1C_f1C *)(((u8*)b->f1C));
+    track=b->f1C;
     for(;count>0;count--,masks++,base+=0x40,baseFlags++,out+=16,flags++) {
         mask=*masks;
         *flags=*baseFlags | (mask & 0xF0);
@@ -265,7 +265,7 @@ void fn_8039722C(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) {
                 case 5: case 8: case 9: case 10: case 11: *(s32*)dst=fn_803970B4((S80396F34 *)track,index,t); break;
                 case 7: *flags |= fn_80397160((S80397160 *)out,track,index,t); break;
                 }
-                track = (T_fn_8039722C_obj_f1C_f1C *)((u8 *)track + 0x10);
+                track++;
             }
         }
     }
@@ -281,7 +281,7 @@ void fn_8039740C(S8039740C *arg0, s32 arg1) {
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void fn_80397450(s32 arg0, T_fn_80397450_arg1 *arg1, T_fn_80397450_arg2 *arg2, T_fn_80397450_arg3 *arg3, s32 arg4, s32 arg5) {
+void fn_80397450(S8039740C *arg0, T_fn_80397450_arg1 *arg1, T_fn_80397450_arg2 *arg2, T_fn_80397450_arg3 *arg3, s32 arg4, s32 arg5) {
     void fn_8039EBFC();
     void fn_8039740C(S8039740C *, s32);
     void fn_80396D54(void *);
@@ -295,12 +295,12 @@ void fn_80397450(s32 arg0, T_fn_80397450_arg1 *arg1, T_fn_80397450_arg2 *arg2, T
     S8039740C *out;
     u32 b, a, c;
 
-    out = (void *)arg0;
+    out = arg0;
     if (arg4 > 0) {
-        fn_8039740C((void *)arg0, arg5);
+        fn_8039740C(arg0, arg5);
     }
     while (arg4 > 0) {
-        fn_8039EBFC(out, (u8 *)arg0 + arg2->f8 * 0xA0, 0xA0);
+        fn_8039EBFC(out, &arg0[arg2->f8], 0xA0);
         if (!(arg3->f0 & 0x08000000)) {
             fn_80396D54(out);
         }
@@ -329,7 +329,7 @@ void fn_80397450(s32 arg0, T_fn_80397450_arg1 *arg1, T_fn_80397450_arg2 *arg2, T
         out->f9C = (s32)arg2;
         arg2++;
         out->f98 = (s32)arg1;
-        out = (S8039740C *)((u8 *)out + 0xA0);
+        out++;
         arg1++;
     }
 }

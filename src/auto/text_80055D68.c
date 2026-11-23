@@ -172,36 +172,37 @@ void fn_80055F08(Obj803E6A78 *arg0) {
     arg0->f3C = fn_80022D94(arg0);
 }
 
-void fn_80055F40(void *arg0, f32 dt) {
+void fn_80055F40(Obj803E6A78 *arg0, f32 dt) {
  M2C_UNK fn_800560E0();
  void fn_8036B2A0(s32, f32, f32);
  Obj803E6A78_f2C *data;
  T_fn_80055F40_obj *obj;
- if ((((Obj803E6A78 *)arg0)->f0&0x40000000) || (((Obj803E6A78 *)arg0)->f0&0x08000000)) return;
+ if ((arg0->f0&0x40000000) || (arg0->f0&0x08000000)) return;
  {
  u32 start;
+ const Obj803E6A78 *cself=arg0;
  s32 changed;
- start=((Obj803E6A78 *)arg0)->f34; changed=0;
- while(((Obj803E6A78 *)arg0)->f3C>=((Obj803E6A78 *)arg0)->f38) {
- data=((Obj803E6A78 *)arg0)->f2C;
- if(((Obj803E6A78 *)arg0)->f34==SwapU32_80048E44(data->f0->f0)-1) {
- if(!SwapU32_80048E44(data->f4)) {((Obj803E6A78 *)arg0)->f0|=0x08000000;return;}
- ((Obj803E6A78 *)arg0)->f34=0;
- } else ((Obj803E6A78 *)arg0)->f34++;
- ((Obj803E6A78 *)arg0)->f3C-=((Obj803E6A78 *)arg0)->f38;
+ start=cself->f34; changed=0;
+ while(arg0->f3C>=arg0->f38) {
+ data=arg0->f2C;
+ if(arg0->f34==SwapU32_80048E44(data->f0->f0)-1) {
+ if(!SwapU32_80048E44(data->f4)) {arg0->f0|=0x08000000;return;}
+ arg0->f34=0;
+ } else arg0->f34++;
+ arg0->f3C-=arg0->f38;
  changed|=fn_800560E0(arg0);
- if(start==((Obj803E6A78 *)arg0)->f34&&!changed) {((Obj803E6A78 *)arg0)->f0|=0x40000000;return;}
+ if(start==arg0->f34&&!changed) {arg0->f0|=0x40000000;return;}
  }
- {f32 remaining=((Obj803E6A78 *)arg0)->f38-((Obj803E6A78 *)arg0)->f3C;
- ((Obj803E6A78 *)arg0)->f3C=dt;
- obj=((Obj803E6A78 *)arg0)->f28;
- ((Obj803E6A78 *)arg0)->f38=remaining;}
+ {f32 remaining=arg0->f38-arg0->f3C;
+ arg0->f3C=dt;
+ obj=arg0->f28;
+ arg0->f38=remaining;}
  if(obj->f2C==8) {
- obj->f3C=((Obj803E6A78 *)arg0)->f40;
- (((Obj803E6A78 *)arg0)->f28)->f40=((Obj803E6A78 *)arg0)->f44;
- (((Obj803E6A78 *)arg0)->f28)->f44=((Obj803E6A78 *)arg0)->f48;
- (((Obj803E6A78 *)arg0)->f28)->f48=((Obj803E6A78 *)arg0)->f4C;
- } else {obj=obj->f20; if(obj) fn_8036B2A0((s32)obj,((Obj803E6A78 *)arg0)->f40,((Obj803E6A78 *)arg0)->f44);}
+ obj->f3C=arg0->f40;
+ (arg0->f28)->f40=arg0->f44;
+ (arg0->f28)->f44=arg0->f48;
+ (arg0->f28)->f48=arg0->f4C;
+ } else {obj=obj->f20; if(obj) fn_8036B2A0((s32)obj,arg0->f40,arg0->f44);}
 }
 }
 

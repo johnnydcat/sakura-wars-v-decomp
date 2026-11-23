@@ -686,7 +686,7 @@ extern "C" void *fn_8014EDB0(Obj80402300 *arg0, s32 arg1, s32 arg2) {
 
     fn_8014B41C(arg0, arg1, arg2);
     arg0->vt10 = lbl_80402300;
-    arg0->vt34 = ((u8 *)lbl_80402300) + 0x38;
+    arg0->vt34 = &lbl_80402300[14];
     scene = (T_fn_8015351C_elem *)lbl_8056FFBC->f68;
     arg0->f0 = 0x46494153;
     arg0->f48 = 0;
@@ -1541,6 +1541,7 @@ void fn_80150858(Obj80402300 *arg0, s32 arg1) {
 }
 
 void fn_801508C0(Obj80402300 *arg0) {
+    volatile Obj80402300 *varg0 = arg0;
 s32 fn_8000D760(s32);
 s32 fn_800B071C(s32,s32);
 void fn_8000FB90(s32);
@@ -1561,7 +1562,7 @@ void fn_80151C38(Obj80402300 *);
  Obj804026CC *child;
  f32 time;
  u32 flags;
- if((arg0->f4&0x40000000) || arg0->f4C==3 || (state=((volatile Obj80402300 *)arg0)->f4C)==1)return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+ if((arg0->f4&0x40000000) || arg0->f4C==3 || (state=varg0->f4C)==1)return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  switch (state) {
  default: goto cleanup;
  case 0: {
@@ -1575,7 +1576,7 @@ void fn_80151C38(Obj80402300 *);
  if(alloc)alloc=fn_800B071C(alloc,arg0->f1B4);
  arg0->f1B0= (void *)(alloc);
  fn_80151C38(arg0);
- if(((volatile Obj80402300 *)arg0)->f4&1){flags=arg0->f4;arg0->f4C=6;arg0->f4=flags&~1U;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+ if(varg0->f4&1){flags=arg0->f4;arg0->f4C=6;arg0->f4=flags&~1U;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  else arg0->f4C=1;
  }
  }goto cleanup;

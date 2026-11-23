@@ -1001,22 +1001,17 @@ s32 fn_8003F26C(Obj803E5C58 *arg0, f32 *arg1) {
     return fn_80381544(lbl_80571274[0] * (c - lbl_80571234[0]));
 }
 
-typedef struct V_fn_8003F57C_base_off {
-    u8 p0[0x58];
-    void * f58;
-} V_fn_8003F57C_base_off;
 void fn_8003F57C(Obj803E5C58 *arg0) {
-    s32 off;
     u32 raw;
     s32 i;
-    u8 *base;
+    Obj803E5C58_f9C *base;
 
-    for (i = 0, off = 0; raw = arg0->f2C->f50, i < (s32) ABDA_SWAP32(raw); off += 0x5C, i++) {
+    for (i = 0; raw = arg0->f2C->f50, i < (s32) ABDA_SWAP32(raw); i++) {
         if (i == (s32) ABDA_SWAP32(raw) - 1) {
             arg0->f98[i].f58 = 0;
         } else {
-            base = (u8 *)arg0->f98;
-            ((V_fn_8003F57C_base_off *)(base + off))->f58 = base + (u32) (i + 1) * 0x5C;
+            base = arg0->f98;
+            base[i].f58 = base + (u32) (i + 1);
         }
     }
     arg0->fA0 = (Obj803E5C58_f9C *)arg0->f98;
@@ -1088,7 +1083,7 @@ u32 i;
 s32 offset;
 for(i=0,offset=0;i<count;i++,offset+=4) {
 T_T_Obj803E5C58_2C_40 *table = arg0->f2C->f40;
-Obj803E5C58_key *node = *(Obj803E5C58_key **)((u8*)table->f4+offset);
+Obj803E5C58_key *node = table->f4[i];
 arg0->f5C+=SwapF32p_8004747C(node->f4);
 }
 nodes=arg0->f2C->f40->f4;

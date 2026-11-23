@@ -2643,10 +2643,10 @@ typedef struct V_fn_8026B0B4_range_start {
     u8 p0[0x3];
     u8 f3;
 } V_fn_8026B0B4_range_start;
+typedef struct Out8026B0B4 { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Out8026B0B4;
 s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
     typedef struct { V_fn_8026B0B4_range_start *start; s32 size; } Range8026B0B4;
-    typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Out8026B0B4;
-    void fn_8026B214(S80256B18 *, void **, void *, s16);
+    void fn_8026B214(S80256B18 *, void **, Out8026B0B4 *, s16);
     u32 min;
     void **arg1 = (void **) arg1p;
     Range8026B0B4 range;
@@ -2696,7 +2696,7 @@ s32 fn_8026B0B4(S80256B18 *arg0, s32 arg1p) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3);
+void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3);
 
 typedef struct V_fn_8026B214_arg1 {
     u8 p0[0x18];
@@ -2708,7 +2708,7 @@ typedef struct V_fn_8026B214_arg0 {
     u8 p0[0xC60];
     void (*fC60)(void *,void **);
 } V_fn_8026B214_arg0;
-void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
+void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3) {
     V_fn_8026B214_arg0 *arg0_s = (V_fn_8026B214_arg0 *)arg0;
     BufRange sp8;
     u32 acc,next;
@@ -2718,12 +2718,12 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
     u32 w1,first,addr,word;
     s32 val,mask;
     u32 *aligned;
-    ((s32 *)arg2)[0]=0;
-    ((s32 *)arg2)[1]=0;
-    ((s32 *)arg2)[2]=0;
-    ((s32 *)arg2)[3]=-1;
-    ((s32 *)arg2)[4]=-1;
-    ((s32 *)arg2)[5]=0;
+    arg2->unk0=0;
+    arg2->unk4=0;
+    arg2->unk8=0;
+    arg2->unkC=-1;
+    arg2->unk10=-1;
+    arg2->unk14=0;
     arg0->fDA4=0;
     t27=arg0->fBE8;
     arg0->fD48=arg0->fB50;
@@ -2784,9 +2784,9 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, void *arg2, s16 arg3) {
     ((V_fn_8026B214_arg1 *)*arg1)->f20(arg1,0,&arg0->fD2C);
     ((V_fn_8026B214_arg1 *)*arg1)->f1C(arg1,1,&sp8);
     arg0_s->fC60(arg0,arg1);
-    if(arg0->fCD8>=arg0->fCE4) ((s32 *)arg2)[5]=1;
-    ((s32 *)arg2)[0]=arg0->fBE8-t27;
-    ((s32 *)arg2)[1]=arg0->fBEC-t26;
-    ((s32 *)arg2)[2]=arg0->fDA4;
+    if(arg0->fCD8>=arg0->fCE4) arg2->unk14=1;
+    arg2->unk0=arg0->fBE8-t27;
+    arg2->unk4=arg0->fBEC-t26;
+    arg2->unk8=arg0->fDA4;
 }
 

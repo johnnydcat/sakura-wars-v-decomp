@@ -67,7 +67,7 @@ typedef struct S8027F1F8 { S8027F1F8_MEMBERS } S8027F1F8;
     s32 (*f1074)(s32, s32 *, s32 *); \
     s32 f1078; \
     s32 (*f107C)(s32, s32 *, s32 *); \
-    u8 p1080[0x10]; \
+    volatile s32 f1080[4]; \
     s32 f1090;
 typedef struct S8027F380 { S8027F380_MEMBERS } S8027F380;
 /* SFD_OBJ: first parameter of fn_8027FE28 */
@@ -1000,7 +1000,7 @@ s32 fn_8027F518(S8027F380 *arg0, s32 *arg1, s32 *arg2) {
         return 0;
     }
     temp_r3 = temp_r12(arg0->f1090, &spC, &sp8);
-    ts = (s32 *)((char *)arg0 + 0x1080);
+    ts = arg0->f1080;
     if (arg0->f54 != 4) {
         var_r0 = 0;
     } else if (arg0->f5C != 0) {
@@ -1199,6 +1199,7 @@ void fn_8027FC4C(s32 arg0, T_fn_8027FC4C_arg1 *arg1, s32 *arg2, s32 *arg3, s32 a
 }
 
 M2C_UNK fn_8027FD00(SFD_OBJ *arg0, s32 arg1) {
+volatile SFD_OBJ *va = arg0;
 extern const s32 lbl_803D1EE0[];
 extern SFLIB_WORK lbl_80477270;
 s32 fn_802865DC(s32,s32,s32);
@@ -1211,8 +1212,8 @@ if(index==0) {scale=0;rate=0x7512;}
 else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(lbl_80477270.tim.x0C,scale,rate);
 SFLIB_LockCs(&lock1);
-((volatile SFD_OBJ *)arg0)->x1044=((volatile SFD_OBJ *)arg0)->x1044+result;
-((volatile SFD_OBJ *)arg0)->x106C=((volatile SFD_OBJ *)arg0)->x106C+result;
+va->x1044=va->x1044+result;
+va->x106C=va->x106C+result;
 SFLIB_UnlockCs(&lock1);
 result=fn_802865DC(arg0->x1088,scale,rate);
 SFLIB_LockCs(&lock2);
@@ -1290,6 +1291,7 @@ s32 fn_8027FF24(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
 void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4);
 
 void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
+    volatile SFD_OBJ *va = arg0;
     void fn_80280070(SFD_OBJ *, s32, s32, s32, s32, s32 *);
     s32 fn_80286470(s32, s32, s32, s32);
     extern SFLIB_WORK lbl_80477270;
@@ -1313,7 +1315,7 @@ void fn_8027FF64(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
             *arg3 = 1;
             return;
         }
-        counter = ((volatile SFD_OBJ *)arg0)->x106C;
+        counter = va->x106C;
         if (fn_80286470(arg1, arg2, counter, g->tim.x0C) != 0) {
             *arg3 = 1;
             return;

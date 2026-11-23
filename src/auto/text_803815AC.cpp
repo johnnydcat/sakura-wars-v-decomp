@@ -2,11 +2,18 @@
 #include "common.h"
 #include "cls/Obj804395E4.h"
 #include "cpp/Obj803DF4E0.hpp"
+struct Pool_lbl_803DA8A8 {
+    char s0[18];
+    char s12[16];
+    char s22[32];
+    char s42[23];
+    char s59[31];
+};
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK fn_80379EB8(const void *, ...);
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
    uses the order the code first names each object). */
@@ -48,7 +55,7 @@ M2C_UNK fn_8000D810(void *);
 
 extern u8 lbl_80439320[];
 
-M2C_UNK fn_80379D08(void *fmt, ...);
+M2C_UNK fn_80379D08(const void *fmt, ...);
 
 void * fn_8037A490(void *arg0, s32 arg1, s32 arg2);
 M2C_UNK fn_8037A5AC(void *arg0, s32 arg1);
@@ -97,12 +104,12 @@ typedef struct T_fn_80381668_arg0 {
 } T_fn_80381668_arg0;
 s32 fn_80381668(Obj804396D0 *arg0, void *unused1) {
     s32 DVDClose(void *);
-    M2C_UNK fn_80379EB8(void *, ...);
-    extern const u8 lbl_803DA8A8[];
+    M2C_UNK fn_80379EB8(const void *, ...);
+    extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8;
 
     if (arg0->fB8 != 0 && ((s32)arg0->f2C) == 2) {
         if (DVDClose((u8 *)arg0 + 0x84) == 0) {
-            fn_80379EB8((u8 *)lbl_803DA8A8);
+            fn_80379EB8(lbl_803DA8A8.s0);
             return 0;
         }
         arg0->fB8 = 0;
@@ -114,9 +121,9 @@ s32 fn_80381668(Obj804396D0 *arg0, void *unused1) {
 
 s32 fn_803816E8(Obj804396D0 *arg0) {
     s32 fn_8037AA3C(void *, s32);
-    M2C_UNK fn_80379D08(void *, ...);
+    M2C_UNK fn_80379D08(const void *, ...);
     s32 DVDOpen(s32, void *);
-    extern const u8 lbl_803DA8A8[];
+    extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8;
 
     switch (arg0->f38) {
     default:
@@ -127,9 +134,9 @@ s32 fn_803816E8(Obj804396D0 *arg0) {
         }
         arg0->f38++;
     case 1:
-        fn_80379D08((u8 *)lbl_803DA8A8 + 0x12, arg0->f20);
+        fn_80379D08(lbl_803DA8A8.s12, arg0->f20);
         if (DVDOpen(arg0->f20, (u8 *)arg0 + 0x84) == 0) {
-            fn_80379D08((u8 *)lbl_803DA8A8 + 0x22, arg0->f20);
+            fn_80379D08(lbl_803DA8A8.s22, arg0->f20);
             return fn_8037AA3C(arg0, 0xA);
         }
         ((T_fn_80381668_arg0 *)arg0)->f16 = 1;
@@ -142,8 +149,8 @@ s32 fn_803817AC(void) {
 }
 
 s32 fn_803817B4(Obj804396D0 *arg0) {
-    M2C_UNK fn_80379D08(void *, ...);
-    extern const u8 lbl_803DA8A8[];
+    M2C_UNK fn_80379D08(const void *, ...);
+    extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8;
     s32 stage;
     s32 size;
 
@@ -164,7 +171,7 @@ s32 fn_803817B4(Obj804396D0 *arg0) {
         }
         stage = arg0->f38;
         arg0->f38 = stage + 1;
-        fn_80379D08((u8 *)lbl_803DA8A8 + 0x42, arg0->f20, size, lbl_803DA8A8, stage);
+        fn_80379D08(lbl_803DA8A8.s42, arg0->f20, size, lbl_803DA8A8.s0, stage);
         return 1;
     }
 }
@@ -175,9 +182,9 @@ s32 fn_80381850(void) {
 
 s32 fn_80381858(Obj804396D0 *arg0) {
     extern s32 lbl_80570AA0;
-    extern const u8 lbl_803DA8A8[];
+    extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8;
     s32 fn_8037AA3C(void *, s32);
-    M2C_UNK fn_80379D08(void *, ...);
+    M2C_UNK fn_80379D08(const void *, ...);
     M2C_UNK DVDReadAsyncPrio(void *, s32, s32, s32, void *, s32);
     void fn_803815AC();
 
@@ -195,7 +202,7 @@ s32 fn_80381858(Obj804396D0 *arg0) {
         if (lbl_80570AA0 != 2) {
             return 0;
         }
-        fn_80379D08((u8 *)lbl_803DA8A8 + 0x59, arg0->f20, arg0->f54);
+        fn_80379D08(lbl_803DA8A8.s59, arg0->f20, arg0->f54);
         lbl_80570AA0 = 0;
         arg0->f38++;
         return 1;
@@ -268,7 +275,13 @@ void fn_80381A0C(f32 *a, f32 *b) {
  fn_8037EDD0(a,t,0x40);
 }
 
-extern const u8 lbl_803DA8A8[0x78] = "File close error.\0IZFS: [%s] Open\0IZFS: [%s] **** Open error ****\0IZFS: [%s]   Size = %d\0IZFS: [%s]   Read (size = %d)";
+extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8 = {
+    "File close error.",
+    "IZFS: [%s] Open",
+    "IZFS: [%s] **** Open error ****",
+    "IZFS: [%s]   Size = %d",
+    "IZFS: [%s]   Read (size = %d)\0"
+};
 
 void *lbl_804396D0[18] = {
     0, 0, &fn_803815FC, &fn_80381668,

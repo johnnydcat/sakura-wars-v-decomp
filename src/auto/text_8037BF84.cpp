@@ -45,16 +45,32 @@ typedef struct Obj80439638 {
     s32 f7C;
 } Obj80439638;
 #include "cls/S8037A748.h"
+struct Pool_lbl_803DA1F8 {
+    char s0[27];
+    char s1B[27];
+    char s36[27];
+    char s51[29];
+    char s6E[21];
+    char s83[25];
+    char s9C[43];
+    char sC7[27];
+    char sE2[20];
+    char sF6[17];
+    char s107[15];
+    char s116[16];
+    char s126[22];
+    char s13C[21];
+    char s151[26];
+    char s16B[109];
+};
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8037C248_node T_fn_8037C248_node;
 typedef struct T_fn_8037C364_arg0 T_fn_8037C364_arg0;
-typedef struct T_fn_8037C364_arg0_f14 T_fn_8037C364_arg0_f14;
 typedef struct T_fn_8037C47C_arg1 T_fn_8037C47C_arg1;
-typedef struct T_fn_8037C8E0_node T_fn_8037C8E0_node;
 typedef struct T_fn_8037CBC0_node T_fn_8037CBC0_node;
 typedef struct T_fn_8037C248_node {
     s32 f0;
-    u8 p4[0x4];
+    s32 f4;
     s32 f8;
     u8 pC[0x4];
     T_fn_8037C248_node *f10;
@@ -63,24 +79,11 @@ typedef struct T_fn_8037C248_node {
     u8 p0[0x14]; \
     struct Obj * f14;
 struct T_fn_8037C364_arg0 { T_fn_8037C364_arg0_MEMBERS };
-#define T_fn_8037C364_arg0_f14_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x10]; \
-    struct T_fn_8037C364_arg0_f14 *f18;
-struct T_fn_8037C364_arg0_f14 { T_fn_8037C364_arg0_f14_MEMBERS };
 #define T_fn_8037C47C_arg1_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_8037C47C_arg1 *f18; \
     struct T_fn_8037C47C_arg1 *f1C;
 struct T_fn_8037C47C_arg1 { T_fn_8037C47C_arg1_MEMBERS };
-#define T_fn_8037C8E0_node_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x4]; \
-    void *f10;
-struct T_fn_8037C8E0_node { T_fn_8037C8E0_node_MEMBERS };
 #define T_fn_8037CBC0_node_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -93,7 +96,7 @@ struct T_fn_8037CBC0_node { T_fn_8037CBC0_node_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK fn_80379EB8(const void *, ...);
 
 extern const s32 lbl_803DA1E8[];
 typedef struct MountNode8037 { char *name; s32 type, mode; char *path; struct MountNode8037 *next; } MountNode8037;
@@ -127,7 +130,7 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-struct ObjBase { u8 pad[0x10]; };
+struct ObjBase { u8 pad[0x4]; s32 f4; u8 pad8[0x8]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
 
 struct Obj : ObjBase {
@@ -140,6 +143,8 @@ struct Obj : ObjBase {
     virtual void slot6();
     virtual void slot7();
     virtual void slot8();
+    u8 p14[0x4];
+    Obj *f18;
 };
 
 void *fn_8000D760(s32);
@@ -150,7 +155,7 @@ extern u8 lbl_80439320[];
 
 void *fn_8037CF7C(s32,s32);
 
-M2C_UNK fn_80379D08(void *fmt, ...);
+M2C_UNK fn_80379D08(const void *fmt, ...);
 
 s32 fn_8037A844(void *arg0);
 
@@ -161,14 +166,14 @@ s32 fn_8037BF84(void) {
 
 s32 fn_8037BF8C(void) {
     void *fn_8000D760(M2C_UNK);
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     void *fn_8037C208(Obj80439638 *);
     extern s32 lbl_80570A80;
-    extern const u8 lbl_803DA1F8[];
+    extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
     Obj80439638 *var_r3;
 
     if (lbl_80570A80 != 0) {
-        fn_80379EB8((u8 *)lbl_803DA1F8);
+        fn_80379EB8(lbl_803DA1F8.s0);
         return 0;
     }
     var_r3 = (Obj80439638 *)fn_8000D760(0x28);
@@ -180,80 +185,80 @@ s32 fn_8037BF8C(void) {
 }
 
 s32 fn_8037BFF0(void) {
- M2C_UNK fn_80379EB8(void *, ...);
+ M2C_UNK fn_80379EB8(const void *, ...);
  extern s32 lbl_80570A80;
- extern const u8 lbl_803DA1F8[];
+ extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
  if (lbl_80570A80 != 0) {
  delete (DelObj10 *)lbl_80570A80;
  lbl_80570A80=0;
  return 1;
  }
- fn_80379EB8((u8 *)lbl_803DA1F8+0x1B);
+ fn_80379EB8(lbl_803DA1F8.s1B);
  return 0;
 }
 
 s32 fn_8037C058(void) {
     s32 fn_8037C320(Obj80439638 *);
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     extern s32 lbl_80570A80;
-    extern const u8 lbl_803DA1F8[];
+    extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
     if (lbl_80570A80 != 0) {
         return fn_8037C320((Obj80439638 *)lbl_80570A80);
     }
-    fn_80379EB8((u8 *)lbl_803DA1F8 + 0x1B);
+    fn_80379EB8(lbl_803DA1F8.s1B);
     return 0;
 }
 
 s32 fn_8037C0A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     s32 fn_8037C52C(Obj80439638 *, s32, s32, s32, s32);
     extern s32 lbl_80570A80;
-    extern const u8 lbl_803DA1F8[];
+    extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
     if (lbl_80570A80 != 0) {
         return fn_8037C52C((Obj80439638 *)lbl_80570A80, arg0, arg1, arg2, arg3);
     }
-    fn_80379EB8((u8 *)lbl_803DA1F8 + 0x1B);
+    fn_80379EB8(lbl_803DA1F8.s1B);
     return 0;
 }
 
 s32 fn_8037C108(s32 arg0) {
     s32 fn_8037C8E0(s32, s32);
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     extern s32 lbl_80570A80;
-    extern const u8 lbl_803DA1F8[];
+    extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
     if (lbl_80570A80 != 0) {
         return fn_8037C8E0(lbl_80570A80, arg0);
     }
-    fn_80379EB8((u8 *)lbl_803DA1F8 + 0x1B);
+    fn_80379EB8(lbl_803DA1F8.s1B);
     return 0;
 }
 
 s32 fn_8037C158(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     s32 fn_8037CBC0(S8037CBC0 *, s32, s32, s32);
     extern s32 lbl_80570A80;
-    extern const u8 lbl_803DA1F8[];
+    extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
     if (lbl_80570A80 != 0) {
         return fn_8037CBC0((S8037CBC0 *)lbl_80570A80, arg0, arg1, arg2);
     }
-    fn_80379EB8((u8 *)lbl_803DA1F8 + 0x1B);
+    fn_80379EB8(lbl_803DA1F8.s1B);
     return -1;
 }
 
 s32 fn_8037C1B8(s32 arg0) {
     s32 fn_8037C3D0(Obj80439638 *, s32);
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     extern s32 lbl_80570A80;
-    extern const u8 lbl_803DA1F8[];
+    extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 
     if (lbl_80570A80 != 0) {
         return fn_8037C3D0((Obj80439638 *)lbl_80570A80, arg0);
     }
-    fn_80379EB8((u8 *)lbl_803DA1F8 + 0x1B);
+    fn_80379EB8(lbl_803DA1F8.s1B);
     return 0;
 }
 
@@ -325,8 +330,8 @@ s32 fn_8037C320(Obj80439638 *arg0) {
 s32 fn_8037C364(T_fn_8037C364_arg0 *arg0) {
     Obj *p;
 
-    for (p = arg0->f14; p != NULL; p = ((Obj *)((T_fn_8037C364_arg0_f14 *)p)->f18)) {
-        if (!(((T_fn_8037C364_arg0_f14 *)p)->f4 & 0x80000000) && p->slot1() != 0) {
+    for (p = arg0->f14; p != NULL; p = p->f18) {
+        if (!(p->f4 & 0x80000000) && p->slot1() != 0) {
             return 1;
         }
     }
@@ -426,7 +431,7 @@ void fn_8037C520(void *arg0, u8 *dst, char *src) {
 s32 fn_8037C52C(Obj80439638 *arg0, s32 name, s32 arg2, s32 arg3, s32 arg4);
 
 s32 fn_8037C52C(Obj80439638 *arg0, s32 name, s32 arg2, s32 arg3, s32 arg4) {
-extern const u8 lbl_803DA1F8[];
+extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
 s32 strcmp(s32,u8 *);
@@ -443,16 +448,16 @@ MountNode8037 **link;
 MountNode8037 *entry;
 
 n=strlen((s32)arg1);
-if(n>16){fn_80379EB8((u8 *)lbl_803DA1F8+0x36);return 0;}
-if(n<=0 || (s32)*(u8*)(n+name-1)!='+'){fn_80379EB8((u8 *)lbl_803DA1F8+0x51);return 0;}
+if(n>16){fn_80379EB8(lbl_803DA1F8.s36);return 0;}
+if(n<=0 || (s32)*(u8*)(n+name-1)!='+'){fn_80379EB8(lbl_803DA1F8.s51);return 0;}
 fn_8037C4C8(buf,(char*)arg1);
 for(i=0;lbl_803DA1E8[i]!=6;i++) if(arg2==lbl_803DA1E8[i])break;
-if(lbl_803DA1E8[i]==6){fn_80379EB8((u8 *)lbl_803DA1F8+0x6E);return 0;}
+if(lbl_803DA1E8[i]==6){fn_80379EB8(lbl_803DA1F8.s6E);return 0;}
 n=strlen((s32)arg3);
 total=strlen((s32)buf);
 total+=n;
 entry=(MountNode8037 *)fn_8037CF7C(total+0x16,0);
-if(!entry){fn_80379EB8((u8 *)lbl_803DA1F8+0x83);return 0;}
+if(!entry){fn_80379EB8(lbl_803DA1F8.s83);return 0;}
 entry->name=(char*)(entry+1);
 entry->path=entry->name+strlen((s32)buf)+1;
 entry->type=arg2;entry->mode=arg4;entry->next=0;
@@ -466,89 +471,82 @@ while((s8)*(char*)arg3){u8 c=*(char*)arg3;*out=c;arg3++;if((s8)c=='\\')*out='/';
 link=(MountNode8037* *)&arg0->f18;
 while((node=*link)!=0){if(strcmp((s32)node->name,buf)==0)break;link=&node->next;}
 if(node){
-fn_80379D08((u8 *)lbl_803DA1F8+0x9C);
+fn_80379D08(lbl_803DA1F8.s9C);
 entry->next=(*link)->next;
 if((*link)->mode==2)fn_80229B9C((s32)(*link)->name);
 if(arg4==2 && fn_80229AC4(entry->name,entry->path,arg0->f24)!=0){
-fn_80379EB8((u8 *)lbl_803DA1F8+0xC7,entry->name);
+fn_80379EB8(lbl_803DA1F8.sC7,entry->name);
 if((*link)->mode==2){*link=(*link)->next;fn_8037D0E8((s32)*link,0);}
 fn_8037D0E8((s32)entry,0);return 0;
 }
 fn_8037D0E8((s32)*link,0);
 }else if(arg4==2 && fn_80229AC4(entry->name,entry->path,arg0->f24)!=0){
-fn_80379EB8((u8 *)lbl_803DA1F8+0xC7,entry->name);fn_8037D0E8((s32)entry,0);return 0;
+fn_80379EB8(lbl_803DA1F8.sC7,entry->name);fn_8037D0E8((s32)entry,0);return 0;
 }
 *link=entry;
 switch(entry->type){
-case 1:fn_80379D08((u8 *)lbl_803DA1F8+0xE2,entry->name,lbl_803DA1F8+0xF6);break;
-case 2:fn_80379D08((u8 *)lbl_803DA1F8+0xE2,entry->name,lbl_803DA1F8+0x107);break;
-default:fn_80379D08((u8 *)lbl_803DA1F8+0xE2,entry->name,lbl_803DA1F8+0x116);break;
+case 1:fn_80379D08(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.sF6);break;
+case 2:fn_80379D08(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.s107);break;
+default:fn_80379D08(lbl_803DA1F8.sE2,entry->name,lbl_803DA1F8.s116);break;
 }
 return 1;
 }
 
-s32 fn_8037C8E0(s32 arg0, s32 arg1);
+s32 fn_8037C8E0(Obj80439638 *arg0, s32 arg1);
 
-s32 fn_8037C8E0(s32 arg0, s32 arg1) {
-extern const u8 lbl_803DA1F8[];
+s32 fn_8037C8E0(Obj80439638 *arg0, s32 arg1) {
+extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 s32 strlen(s32);
 s32 strcmp(s32,u8 *);
 M2C_UNK fn_80229B9C(s32);
 void fn_8037D0E8(s32,s32);
 u8 buf[17];
-T_fn_8037C8E0_node *node;
-void **link;
-if ((u32)strlen(arg1)>16) { fn_80379EB8((u8 *)lbl_803DA1F8+0x36); return 0; }
+T_fn_8037C248_node *node;
+T_fn_8037C248_node **link;
+if ((u32)strlen(arg1)>16) { fn_80379EB8(lbl_803DA1F8.s36); return 0; }
 fn_8037C4C8(buf,(const char*)arg1);
-link=(void**)((u8*)arg0+0x18);
-while ((node=(T_fn_8037C8E0_node *)(*link))!=0) {
+link=&arg0->f18;
+while ((node=*link)!=0) {
 if(strcmp(node->f0,buf)==0) break;
-link=(void* *)&node->f10;
+link=&node->f10;
 }
 if(node) {
 *link=node->f10;
 switch(node->f4) {
-case 1: fn_80379D08((u8 *)lbl_803DA1F8+0x126,node->f0,lbl_803DA1F8+0xF6); break;
-case 2: fn_80379D08((u8 *)lbl_803DA1F8+0x126,node->f0,lbl_803DA1F8+0x107); break;
-default: fn_80379D08((u8 *)lbl_803DA1F8+0x126,node->f0,lbl_803DA1F8+0x116); break;
+case 1: fn_80379D08(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.sF6); break;
+case 2: fn_80379D08(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.s107); break;
+default: fn_80379D08(lbl_803DA1F8.s126,node->f0,lbl_803DA1F8.s116); break;
 }
 if(node->f8==2) fn_80229B9C(node->f0);
 fn_8037D0E8((s32)node,0);
 return 1;
 }
-fn_80379EB8((u8 *)lbl_803DA1F8+0x13C); return 0;
+fn_80379EB8(lbl_803DA1F8.s13C); return 0;
 }
 
-s32 fn_8037CA3C(void *arg0, s32 arg1) {
-    typedef struct NameNode {
-        s32 key;
-        s32 pad4;
-        s32 value;
-        s32 padC;
-        struct NameNode *next;
-    } NameNode;
-    extern const u8 lbl_803DA1F8[];
+s32 fn_8037CA3C(Obj80439638 *arg0, s32 arg1) {
+    extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
     s32 strlen(s32);
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     s32 strcmp(s32, u8 *);
     u8 buf[0x11];
-    NameNode **link;
-    NameNode *node;
+    T_fn_8037C248_node **link;
+    T_fn_8037C248_node *node;
 
     if ((u32)strlen(arg1) > 0x10) {
-        fn_80379EB8((u8 *)lbl_803DA1F8 + 0x36);
+        fn_80379EB8(lbl_803DA1F8.s36);
         return 0;
     }
     fn_8037C4C8(buf, (const char *)arg1);
-    link = (NameNode **)((u8 *)arg0 + 0x18);
+    link = &arg0->f18;
     while ((node = *link) != NULL) {
-        if (strcmp(node->key, buf) == 0) {
+        if (strcmp(node->f0, buf) == 0) {
             break;
         }
-        link = &node->next;
+        link = &node->f10;
     }
     if (node != NULL) {
-        return node->value;
+        return node->f8;
     }
     return 0;
 }
@@ -593,8 +591,8 @@ s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
 s32 strcmp(s32,u8 *);
 void *fn_8037CF7C(s32,s32);
-M2C_UNK fn_80379EB8(void *,...);
-extern const u8 lbl_803DA1F8[];
+M2C_UNK fn_80379EB8(const void *,...);
+extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8;
 u8 key[17];
 char buf[17];
 u8 ch;
@@ -614,7 +612,7 @@ if(n>16){*(char**)arg1=(char *)NULL;return -1;}
 if(((char*)arg2)[n]==0){
 out=(char *)fn_8037CF7C(strlen((s32)arg2)+strlen((s32)arg3)+3,0);
 *(char**)arg1=out;
-if(!out){fn_80379EB8((u8 *)lbl_803DA1F8+0x151);return -1;}
+if(!out){fn_80379EB8(lbl_803DA1F8.s151);return -1;}
 fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
@@ -624,13 +622,13 @@ arg2=a+1;
 fn_8037C4C8(key,buf);
 node=arg0->f18;
 while(node){if(strcmp(node->f0,key)==0)break;node=node->f10;}
-if(!node){fn_80379EB8((u8 *)lbl_803DA1F8+0x16B);*(char**)arg1=(char *)NULL;return -1;}
+if(!node){fn_80379EB8(lbl_803DA1F8.s16B);*(char**)arg1=(char *)NULL;return -1;}
 if(node->f4==5)size=32;
 else if(node->f8==2){size=strlen(node->fC)+strlen((s32)arg3)+3;}
 else {a=strlen((s32)arg2);b=strlen(node->fC);size=strlen((s32)arg3)+(b+a)+3;}
 out=(char *)fn_8037CF7C(size,0);
 *(char**)arg1=out;
-if(!out){fn_80379EB8((u8 *)lbl_803DA1F8+0x151);return -1;}
+if(!out){fn_80379EB8(lbl_803DA1F8.s151);return -1;}
 dst=out;
 if(node->f8==2){
 strcpy(out,node->f0);
@@ -656,7 +654,24 @@ return node->f4;
 extern const s32 lbl_803DA1E8[4] = {
     1, 2, 6, 0
 };
-extern const u8 lbl_803DA1F8[0x1D8] = "fileserver already exists.\0fileserver does not exist.\0assign letter is too long.\0Illegal letter delimitation.\0illegal device type.\0assign allocation error.\0warning: assign already exists, replacing.\0ROFS assign is failed: %s.\0assigned: %s as %s.\0IZFS_DEVICE_HOST\0IZFS_DEVICE_CD\0IZFS_DEVICE_END\0unassigned: %s as %s.\0assign is not found.\0Filename allocation fail.\0Assign is not found.\0%s:%s\0load rofs directory info failed.\0not rofs letter.\0set rofs directory info failed.";
+extern const struct Pool_lbl_803DA1F8 lbl_803DA1F8 = {
+    "fileserver already exists.",
+    "fileserver does not exist.",
+    "assign letter is too long.",
+    "Illegal letter delimitation.",
+    "illegal device type.",
+    "assign allocation error.",
+    "warning: assign already exists, replacing.",
+    "ROFS assign is failed: %s.",
+    "assigned: %s as %s.",
+    "IZFS_DEVICE_HOST",
+    "IZFS_DEVICE_CD",
+    "IZFS_DEVICE_END",
+    "unassigned: %s as %s.",
+    "assign is not found.",
+    "Filename allocation fail.",
+    "Assign is not found.\0%s:%s\0load rofs directory info failed.\0not rofs letter.\0set rofs directory info failed."
+};
 
 void *lbl_80439638[4] = {
     0, 0, &fn_8037C248, 0

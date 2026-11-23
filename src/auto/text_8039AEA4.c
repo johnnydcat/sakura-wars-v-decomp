@@ -48,7 +48,7 @@ void fn_8039AEA4(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
     u32 base;
     u64 address;
-    s32 displacement;
+    u32 *slot;
     s32 index=0;
     address=(u32)arg0;
     address+=offset;
@@ -60,24 +60,24 @@ void fn_8039AEA4(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
         size--;
         if(type==0x40) {
             index+=value;
-            displacement=index*4;
-            if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
-            if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
+            slot=&words[index];
+            if(swap) { u32 v=*slot; *slot=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
+            if(*slot) *slot+=base;
         } else if(type==0x80) {
             value=(value<<8)|*p++;
             index+=value;
             size--;
-            displacement=index*4;
-            if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
-            if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
+            slot=&words[index];
+            if(swap) { u32 v=*slot; *slot=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
+            if(*slot) *slot+=base;
         } else if(type==0xC0) {
             value=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
             p+=3;
             size-=3;
             index+=value;
-            displacement=index*4;
-            if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
-            if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
+            slot=&words[index];
+            if(swap) { u32 v=*slot; *slot=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
+            if(*slot) *slot+=base;
         }
     }
 }

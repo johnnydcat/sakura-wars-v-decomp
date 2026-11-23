@@ -21,22 +21,12 @@ typedef struct S80273844 { S80273844_MEMBERS } S80273844;
     s32 *f2068;
 typedef struct S80274DF8 { S80274DF8_MEMBERS } S80274DF8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80273898_q T_fn_80273898_q;
 typedef struct T_fn_802739F4_state T_fn_802739F4_state;
 typedef struct T_fn_802739F4_obj T_fn_802739F4_obj;
 typedef struct T_fn_802739F4_obj_f0 T_fn_802739F4_obj_f0;
 typedef struct T_fn_80273EA0_arg2 T_fn_80273EA0_arg2;
 typedef struct T_fn_80274FBC_temp_r8 T_fn_80274FBC_temp_r8;
 typedef struct T_fn_80274968_p T_fn_80274968_p;
-#define T_fn_80273898_q_MEMBERS \
-    u8 p0[0x13C8]; \
-    s32 f13C8; \
-    u8 p13CC[0x4]; \
-    u8 *f13D0; \
-    s32 f13D4; \
-    s32 f13D8; \
-    s32 f13DC;
-struct T_fn_80273898_q { T_fn_80273898_q_MEMBERS };
 #define T_fn_802739F4_state_MEMBERS \
     void *f0; \
     s32 f4; \
@@ -471,16 +461,16 @@ void fn_80273844(S80273844 *arg0, u8 arg1, s64 arg2) {
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_80273898(SFD_OBJ *arg0, u8 *arg1, s32 arg2, s32 *arg3);
 void fn_80273898(SFD_OBJ *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
- s32 n,ok; T_fn_80273898_q *q;
+ s32 n,ok; SFD_STM *q;
  s32 count; 
  *arg3=0; n=arg0->x2C;
  if(arg2>=n+3 && CriZeroBytes73898(arg1,n)) {*arg3=n;return;}
  count=0;
  while(arg2>=4) { if(fn_8026D440(arg1)&0xD0000) {*arg3=count;return;} count++;arg1++;arg2--; }
  if(arg2>0 && arg2<4) {
- q=(T_fn_80273898_q *)((u8*)arg0+arg0->tr[1].bufin*0x74);
- if(q->f13C8==0 && (q->f13D8!=0 || q->f13DC!=0)) ok=0;
- else ok=arg1+arg2==q->f13D0+q->f13D4;
+ q=&arg0->stm[arg0->tr[1].bufin];
+ if(q->u.x.v.r.f10==0 && (q->u.x.v.r.f20!=0 || q->u.x.v.r.f24[0]!=0)) ok=0;
+ else ok=arg1+arg2==(u8 *)(q->u.x.v.r.f18+q->u.x.v.r.f1C);
  if(ok) {count+=arg2;arg2=0;}
  }
  if(arg2>0 && arg2<4 && fn_8027E748((s32)arg0,0x55)) count+=arg2;

@@ -12,7 +12,7 @@ typedef struct GcCiFileInfo { u8 p0[0x34]; s32 f34; u8 p38[0x4]; } GcCiFileInfo;
     u8 p1[0x1]; \
     u8 f2; \
     u8 p3[0x5]; \
-    void *f8; \
+    u8 *f8; \
     s32 fC; \
     s32 f10; \
     s32 f14; \
@@ -39,7 +39,7 @@ struct T_fn_8023F994_arg0 { T_fn_8023F994_arg0_MEMBERS };
 s32 lbl_804552B8[1] = {0};
 s32 lbl_804552BC[1] = {0};          /* error callback */
 s32 lbl_804552C0[1] = {0};          /* its argument */
-u8 lbl_804552C4[0xC] = {0};
+T_lbl_804552C4 lbl_804552C4 = {0};
 Obj80411EE8 lbl_804552D0[40] = {0};       /* 40 slots of 0x64 */
 extern s32 lbl_80456270[];            /* the next file's */
 extern u8 lbl_80456278[];
@@ -89,7 +89,7 @@ u8 *gcCiGetInterface(void) {
     memset(buf, 0, 0x100);
     lbl_804552BC[0] = 0;
     lbl_804552C0[0] = 0;
-    memset(lbl_804552C4, 0, 0xC);
+    memset(&lbl_804552C4, 0, 0xC);
     return ((u8 *)lbl_80411EE8);
 }
 #pragma push
@@ -102,13 +102,13 @@ void gcci_ExecOne(Obj80411EE8 *arg0) {
  if((s32)arg0->f2==2) {
  result=DVDGetCommandBlockStatus(&arg0->f28);
  arg0->fC=result;
- ((T_lbl_804552C4 *)lbl_804552C4)->f0=result;
+ lbl_804552C4.f0=result;
  if(result == -1) goto error; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
  if(result == 0) goto complete;
  if(result == 10) goto partial;
  return;
  {
-error: arg0->f2=3; lbl_804552C4[4]=3; return;
+error: arg0->f2=3; lbl_804552C4.f4=3; return;
  complete:
  size=arg0->f24*arg0->f10;
  DCInvalidateRange(arg0->f8,size);
@@ -119,11 +119,11 @@ error: arg0->f2=3; lbl_804552C4[4]=3; return;
  arg0->f1C=total;
  if(need>limit) {
  excess=need-limit;
- tail=((u8 *)arg0->f8)+size-excess;
+ tail=arg0->f8+size-excess;
  memset(tail,0,excess);
  DCStoreRange(tail,excess);
  }
- arg0->f2=1; lbl_804552C4[4]=1; return;
+ arg0->f2=1; lbl_804552C4.f4=1; return;
  partial:
  received=DVDGetTransferredSize(&arg0->f28);
  DCInvalidateRange(arg0->f8,received);
@@ -134,7 +134,7 @@ error: arg0->f2=3; lbl_804552C4[4]=3; return;
  arg0->f2=0;
  arg0->f1C=completed;
  arg0->f20=bytes;
- lbl_804552C4[4]=0;
+ lbl_804552C4.f4=0;
 
  }
  }
@@ -373,7 +373,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   s32 offset;
   Obj80411EE8 *slot;
   u8 *msg;
-  u8 *sub;
+  T_lbl_804552C4 *sub;
   s32 valid;
   s32 valid2;
   s32 busy;
@@ -439,8 +439,8 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
   if (!arg1)
   {
     arg0->f2 = 1;
-    sub = lbl_804552C4;
-    sub[4] = 1;
+    sub = &lbl_804552C4;
+    sub->f4 = 1;
     return 0;
   }
   arg0->f20 = 0;
@@ -465,8 +465,8 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
     if (block < 0)
     {
       arg0->f2 = 1;
-      sub = lbl_804552C4;
-      sub[4] = 1;
+      sub = &lbl_804552C4;
+      sub->f4 = 1;
       return arg1;
     }
   }
@@ -485,7 +485,7 @@ s32 gcCiReqRd(void *object, s32 arg1, s32 arg2)
     return 0;
   }
   arg0->f2 = 2;
-  lbl_804552C4[4] = 2;
+  lbl_804552C4.f4 = 2;
   return arg0->f24;
 }
 #pragma global_optimizer reset
@@ -514,7 +514,7 @@ cb=(*(void (**)(s32,u8*,void*))lbl_804552BC);
 if(cb) cb(lbl_804552C0[0],msg,0);
 } else if(arg0->f2>1) {
 DVDGetCommandBlockStatus(&arg0->f28); DVDGetDriveStatus();
-sub=(T_lbl_804552C4 *)lbl_804552C4; sub->f8=1;
+sub=&lbl_804552C4; sub->f8=1;
 result=DVDCancel(&arg0->f28);
 sub->f8=0;
 if(result<0) {
@@ -526,7 +526,7 @@ start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
 while(!CriIdle8023F7E4(state=arg0->fC)) {
 result=DVDGetCommandBlockStatus(&arg0->f28);
-arg0->fC=result; ((T_lbl_804552C4 *)lbl_804552C4)->f0=result;
+arg0->fC=result; lbl_804552C4.f0=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 elapsed=now>=start ? now-start : wrap+now;
 if((elapsed << __cntlzw(elapsed ^ 2000)) >> 31) {
@@ -536,7 +536,7 @@ if(cb) cb(lbl_804552C0[0],msg,arg0);
 break;
 }
 }
-arg0->f2=0; ((T_lbl_804552C4 *)lbl_804552C4)->f4=0;
+arg0->f2=0; lbl_804552C4.f4=0;
 DVDGetCommandBlockStatus(&arg0->f28); DVDGetDriveStatus();
 }
 }

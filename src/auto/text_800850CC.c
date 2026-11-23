@@ -59,7 +59,8 @@ typedef struct S800852C8 {
     union { s32 f28; f32 f28_f; };
     u8 p2C[0xC];
     s32 f38;
-    u8 f3C[0x28];
+    Variant f3C;
+    Variant f50;
     union { s32 f64; f32 f64_f; };
     u8 p68[0xC];
     s32 f74;
@@ -372,7 +373,8 @@ typedef struct S80086A50 {
     union { s32 f28; f32 f28_1; };
     u8 p2C[0xC];
     s32 f38;
-    u8 p3C[0x258];
+    Variant f3C[6];
+    u8 pB4[0x1E0];
     struct S80087D74_f294 *f294;
     u8 p298[0x24];
     u16 f2BC;
@@ -492,7 +494,7 @@ extern u8 lbl_8056F310[];
 extern u8 lbl_8056F318[];
 extern u8 lbl_8056F320[];
 
-static inline f32 VariantFloat86A50(T_VariantFloat86A50_p *p) { if(p->f4C==0) return (f32)p->f3C_1; if(p->f4C==1) return p->f3C; return 0.0f; }
+static inline f32 VariantFloat86A50(Variant *p) { if(p->type==0) return (f32)p->value.i; if(p->type==1) return p->value.f; return 0.0f; }
 
 typedef struct {
     u8 unk00[0x14];
@@ -1040,7 +1042,7 @@ s32 i;
         return;
     }
     params.type=lbl_803B85F8[VariantInt((Variant *)&self->f28)];
-for(i=0;i<6;i++) params.values[i]=VariantFloat86A50((T_VariantFloat86A50_p *)((u8*)self+i*20));
+for(i=0;i<6;i++) params.values[i]=VariantFloat86A50(&self->f3C[i]);
 handle=fn_80095D1C(0x105);
     if (self->f294->f650->f1C>0) {
         node=(Obj803E8960 *)((s32)fn_8007F9D4(handle,x.value));
@@ -2949,8 +2951,8 @@ v=fn_8007F764(p,t0,t1,1);
 arg0->f2CC=v;
 node=fn_8007F8AC(p,v);
 u0=VariantInt((Variant*)&arg0->f14);
-u1=VariantInt((Variant*)arg0->f3C);
-u2=VariantInt((Variant*)((u8*)arg0+0x50));
+u1=VariantInt(&arg0->f3C);
+u2=VariantInt(&arg0->f50);
 a=u2;b=u1;c=u0;
 fn_800944BC((s32)node,0x01061002,(f32*)&c,&b,&a);
 fn_80094348((s32)node,0x01061000);
@@ -3085,7 +3087,7 @@ arg0->f2CC=node->fA0;
 if(arg0->f24==0)t0=arg0->f14;else if(arg0->f24==1)t0=(s32)arg0->f14_f;else t0=0;if(arg0->f38==0)t1=arg0->f28;else if(arg0->f38==1)t1=(s32)arg0->f28_f;else t1=0;
 v=fn_8007F764(manager,t0,t1,1);arg0->f2D0=v;
 newNode=fn_8007F8AC(manager,v);
-u0=VariantInt((Variant*)&arg0->f14);u1=VariantInt((Variant*)arg0->f3C);u2=VariantInt((Variant*)((u8*)arg0+80));
+u0=VariantInt((Variant*)&arg0->f14);u1=VariantInt(&arg0->f3C);u2=VariantInt(&arg0->f50);
 a=u2;b=u1;c=u0;fn_800944BC((s32)newNode,0x1061002,(f32*)&c,&b,&a);fn_80094348((s32)newNode,0x1061000);
 if(arg0->f74==0)v=arg0->f64;else if(arg0->f74==1)v=(s32)arg0->f64_f;else v=0;if(v)fn_8007A490(newNode);else fn_8007A4F0(newNode);
 arg0->f2C0++;

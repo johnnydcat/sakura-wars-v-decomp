@@ -33,10 +33,12 @@ typedef struct T_fn_80287CB8_e T_fn_80287CB8_e;
     s32 f10; \
     u8 f14; \
     u8 f15; \
-    u8 f16;
+    u8 f16; \
+    u8 p17[0xD];
 struct T_fn_80287CB8_e { T_fn_80287CB8_e_MEMBERS };
 /* .bss of this file (0x8048A570-0x8048A698), in ROM order */
-s32 lbl_8048A570[0x4A] = {0};
+typedef struct CriTab80287 { s32 used; s32 count; T_fn_80287CB8_e e[8]; } CriTab80287;
+CriTab80287 lbl_8048A570 = {0};
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -65,20 +67,20 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 void fn_80287C70(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-    memset(lbl_8048A570, 0, 0x128);
-    lbl_8048A570[1] = 8;
+    memset(&lbl_8048A570, 0, 0x128);
+    lbl_8048A570.count = 8;
 }
 
 void fn_80287CB4(void) {
 
 }
 
-static inline u8 *fn_80287CB8_FindFree(void) {
+static inline T_fn_80287CB8_e *fn_80287CB8_FindFree(void) {
     s32 i;
-    u8 *e = (u8 *) lbl_8048A570 + 8;
+    T_fn_80287CB8_e *e = lbl_8048A570.e;
 
-    for (i = 0; i < lbl_8048A570[1]; i++, e += 0x24) {
-        if (((T_fn_80287CB8_e *)e)->f0 == 0) {
+    for (i = 0; i < lbl_8048A570.count; i++, e++) {
+        if (e->f0 == 0) {
             return e;
         }
     }
@@ -86,7 +88,7 @@ static inline u8 *fn_80287CB8_FindFree(void) {
 }
 
 u8 *fn_80287CB8(void) {
-    T_fn_80287CB8_e *e= (T_fn_80287CB8_e *)(fn_80287CB8_FindFree());
+    T_fn_80287CB8_e *e= fn_80287CB8_FindFree();
 
     if (e != NULL) {
         e->f8 = 0;
@@ -96,7 +98,7 @@ u8 *fn_80287CB8(void) {
         e->f14 = 0;
         e->f15 = 0x7F;
         e->f16 = 0xFF;
-        lbl_8048A570[0]++;
+        lbl_8048A570.used++;
         e->f0 = 1;
     }
     return ((u8 *)e);
@@ -106,7 +108,7 @@ void fn_80287D44(s32 *arg0) {
 
     if (arg0 != NULL) {
         *arg0 = 0;
-        lbl_8048A570[0] -= 1;
+        lbl_8048A570.used -= 1;
     }
 }
 

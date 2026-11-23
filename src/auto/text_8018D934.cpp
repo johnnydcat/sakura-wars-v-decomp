@@ -354,7 +354,7 @@ void fn_801CBE8C(void *);
 void fn_801A5B18(void *,s32,s32,s32,s32,f32);
 Obj80406808 *p; s32 value; f32 h;
 ((M2C_UNK (*)(void *))fn_801BE204)(arg0);
-arg0->f34=((u8 *)lbl_80405540)+0x38;
+arg0->f34=&lbl_80405540[14];
 arg0->f10=((u8 *)lbl_80405540);
 arg0->f0 = 0x534B5441;
 arg0->f60=0;

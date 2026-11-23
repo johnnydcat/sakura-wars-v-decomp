@@ -309,9 +309,7 @@ typedef struct V_fn_800376C4_src {
     f32 f104;
     f32 f108;
 } V_fn_800376C4_src;
-typedef struct V_fn_800376C4_table_f4_offset {
-    void * f0;
-} V_fn_800376C4_table_f4_offset;
+typedef struct NodeTable800376C4 { u32 count; struct T_fn_800376C4_node **nodes; } NodeTable800376C4;
 void fn_800376C4(Obj803E5BA0 *arg0) {
     extern s32 lbl_8056FDA0;
 
@@ -338,9 +336,9 @@ void fn_800376C4(Obj803E5BA0 *arg0) {
     u32 count;
     s32 a, b;
     u32 flag;
-    s32 offset, out, i;
+    s32 out, i;
     f32 *entry;
-    T_fn_800376C4_table *table;
+    NodeTable800376C4 *table;
     T_fn_800376C4_node *node;
     f32 one;
 
@@ -416,10 +414,9 @@ void fn_800376C4(Obj803E5BA0 *arg0) {
                 }
                 out = arg0->f3C;
                 i = 0;
-                offset = 0;
                 while (i < count) {
                     table = (void *)arg0->f2C->f118;
-                    node = ((V_fn_800376C4_table_f4_offset *)((u8 *) table->f4 + offset))->f0;
+                    node = table->nodes[i];
                     entry = node->f4;
                     fn_8039E28C((void *) out);
                     SetVec4W_80050C8C(&va, SwapF32p_8004747C(entry), SwapF32p_8004747C(entry + 1), SwapF32p_8004747C(entry + 2));
@@ -427,7 +424,6 @@ void fn_800376C4(Obj803E5BA0 *arg0) {
                     RotXYZ_800376C4(out, Angle_800376C4(SwapF32p_8004747C(entry + 3)), Angle_800376C4(SwapF32p_8004747C(entry + 4)), Angle_800376C4(SwapF32p_8004747C(entry + 5)));
                     SetVec4W_80050C8C(&vb, SwapF32p_8004747C(entry + 6), SwapF32p_8004747C(entry + 7), SwapF32p_8004747C(entry + 8));
                     fn_8039E3D0(out, out, &vb);
-                    offset += 4;
                     i += 1;
                     out += 0x30;
                 }
@@ -554,9 +550,6 @@ void fn_800382F8(Obj803E5BA0 *arg0) {
 #pragma global_optimizer reset
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_8003846C(Obj803E5BA0 *arg0, f32 farg0);
-typedef struct V_fn_8003846C_arg0 {
-    volatile u32 f0;
-} V_fn_8003846C_arg0;
 typedef struct V_fn_8003846C_data {
     u8 p0[0x28];
     u32 f28;
@@ -567,6 +560,7 @@ typedef struct V_fn_8003846C_data {
     u32 * f114;
 } V_fn_8003846C_data;
 void fn_8003846C(Obj803E5BA0 *arg0, f32 farg0) {
+    volatile Obj803E5BA0 *va = arg0;
     typedef struct { f32 x, y, z, w; } Vec4;
     M2C_UNK fn_80038728(Obj803E5BA0 *, s32);
     f32 fn_800232F0(void *, s32, s32, f32, f32, f32);
@@ -585,7 +579,7 @@ void fn_8003846C(Obj803E5BA0 *arg0, f32 farg0) {
      && (arg0->f0 & 1)) {
         fn_80038728(arg0, 0);
     }
-    if (!(((V_fn_8003846C_arg0 *)arg0)->f0 & 2)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (!(va->f0 & 2)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         changed = 0;
         start = arg0->f84;
         zero = 0;

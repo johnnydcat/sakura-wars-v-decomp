@@ -88,7 +88,7 @@ void fn_80081504(Obj803E8FD8 *arg0);
 void fn_8008154C(S8008154C *arg0);
 void fn_800818E4(S800818E4 *arg0);
 void *fn_80081378(Obj803E8FD8 *arg0, s32 arg1);
-extern void *lbl_803E8F60[];
+extern struct EvtHandler80081 lbl_803E8F60[];
 extern void *lbl_803E8FD8[];
 extern void fn_800074F8();
 extern void fn_8006B61C();
@@ -112,10 +112,11 @@ extern u8 lbl_8056F1E0[];
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E8F60, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-void *lbl_803E8F60[0x19] = { (void *)0x00000001, (void *)&lbl_8056F1C0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F1C8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01191000, (void *)&lbl_8056F1D0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01191001, (void *)&lbl_8056F1D8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F1E0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+typedef struct EvtHandler80081 { u32 id; void *name; union { PtmfConst c; Pmf pmf; } handler; } EvtHandler80081;
+EvtHandler80081 lbl_803E8F60[5] = { { 0x00000001, &lbl_8056F1C0 }, { 0x00000002, &lbl_8056F1C8 }, { 0x01191000, &lbl_8056F1D0 }, { 0x01191001, &lbl_8056F1D8 }, { 0x00000000, &lbl_8056F1E0 } };
 char lbl_803E8FC4[] = "invalid planeId %d";
 void *lbl_803E8FD8[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80081378, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
-static PtmfConst lbl_803E8F60_ptmfB8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800814D8 };
+static union { PtmfConst c; Pmf pmf; } lbl_803E8F60_ptmfB8 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_800814D8 } };
 static PtmfConst lbl_803E8F60_ptmfC4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80081504 };
 static PtmfConst lbl_803E8F60_ptmfD0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8008154C };
 static PtmfConst lbl_803E8F60_ptmfDC = { 0x00000000, 0xFFFFFFFF, (u32)fn_800818E4 };
@@ -358,11 +359,11 @@ void fn_800818E4(S800818E4 *arg0) {
 void fn_80081BB4(void) {
     extern const Pmf lbl_803C9750;
 
-    *(PtmfConst *)((u8 *)lbl_803E8F60 + 0x8) = lbl_803E8F60_ptmfB8;
-    *(PtmfConst *)((u8 *)lbl_803E8F60 + 0x1C) = lbl_803E8F60_ptmfC4;
-    *(PtmfConst *)((u8 *)lbl_803E8F60 + 0x30) = lbl_803E8F60_ptmfD0;
-    *(PtmfConst *)((u8 *)lbl_803E8F60 + 0x44) = lbl_803E8F60_ptmfDC;
-    *(Pmf *)((u8 *)lbl_803E8F60 + 0x58) = lbl_803C9750;
+    lbl_803E8F60[0].handler.pmf = lbl_803E8F60_ptmfB8.pmf;
+    lbl_803E8F60[1].handler.c = lbl_803E8F60_ptmfC4;
+    lbl_803E8F60[2].handler.c = lbl_803E8F60_ptmfD0;
+    lbl_803E8F60[3].handler.c = lbl_803E8F60_ptmfDC;
+    lbl_803E8F60[4].handler.pmf = lbl_803C9750;
 }
 
 #pragma force_active on

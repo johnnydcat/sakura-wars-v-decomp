@@ -1,5 +1,7 @@
 /* Functions from 0x8013DA50 to 0x8013DED0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406F80.h"
+#include "cls/Obj80406E20.h"
 #include "cls/Obj803EC3F8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EC3F8: what S_SelValue8013AC4C_8013DA50.f21C points to (struct conversion, step 5) */
@@ -53,8 +55,8 @@ s32 fn_800F0554(void);
 s32 fn_8013DB50(Obj8040096C *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_8013DBF4(void);
 void fn_8013DBF8(Obj8040096C *arg0, s32 arg1);
-M2C_UNK fn_8013DD60(void *arg0, s32 arg1);
-M2C_UNK fn_8013DDD8(void *arg0, s32 arg1);
+M2C_UNK fn_8013DD60(Obj80406E20 *arg0, s32 arg1);
+M2C_UNK fn_8013DDD8(Obj80406F80 *arg0, s32 arg1);
 void fn_8013DE48(s32 arg0);
 void fn_8013DE50(s32 arg0, s32 arg1);
 void fn_8013DE58(s32 arg0);
@@ -310,20 +312,20 @@ void *fn_8013DD10(T_fn_8013DD10_arg0 *arg0) {
     
     fn_80192BB8();
     arg0->f10 = lbl_80400918;
-    arg0->f34 = ((u8 *)lbl_80400918) + 0x38;
+    arg0->f34 = &lbl_80400918[14];
     arg0->f48 = arg0->f48 | 8;
     return arg0;
 }
 
-M2C_UNK fn_8013DD60(void *arg0, s32 arg1) {
+M2C_UNK fn_8013DD60(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -333,14 +335,14 @@ M2C_UNK fn_8013DD60(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_8013DDD8(void *arg0, s32 arg1) {
+M2C_UNK fn_8013DDD8(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_8019A2F0(&arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }

@@ -6,6 +6,18 @@
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
+typedef struct {
+    u32 thisDelta;
+    s32 vtblOffset;
+    u32 func;
+} Ptmf801D406C_data;
+struct PmfClass_Ptmf801D406C;
+typedef void (PmfClass_Ptmf801D406C::*Ptmf801D406C)(); /* {0, -1, fn}: a pointer to member function */
+typedef struct Entry801D406C {
+    s32 id;
+    const char *name;
+    Ptmf801D406C fn;
+} Entry801D406C;
 /* structs of this unit (struct conversion, hgen) */
 /* T801D2BC0_tex: object behind fn_801D2BC0:tex, fn_801D2CA8:state, fn_801D3280:a, fn_801D3280:a2 (+10 more) (inferred from its accesses, s51) */
 /* T801D3280_arg1: object behind fn_801D3280:arg1 (inferred from its accesses, s51) */
@@ -143,7 +155,7 @@ void *fn_801D2668(Obj804076F0 *arg0, M2C_UNK arg1) {
     void fn_801D2738(Obj804076F0 *);
     M2C_UNK fn_8009518C(void *, void *);
     extern M2C_UNK lbl_804076F0[];
-    extern M2C_UNK lbl_80407678[];
+    extern Entry801D406C lbl_80407678[];
 
     fn_80093C3C(arg0, arg1, 0x100D);
     arg0->f10 = lbl_804076F0;
@@ -637,6 +649,7 @@ void fn_801D3900(Obj804076F0 *arg0) {
 }
 
 void fn_801D3A10(S801D3A10 *arg0) {
+    volatile S801D3A10 *va = arg0;
     void *fn_80095D1C(s32);
     void fn_8009429C(void *, s32 *);
     void *fn_8000D760(s32);
@@ -687,7 +700,7 @@ void fn_801D3A10(S801D3A10 *arg0) {
     flag = arg0->f40;
     switch (arg0->f58) {
     case 0:
-        if (!(((volatile S801D3A10 *)arg0)->f4 & 0x8000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        if (!(va->f4 & 0x8000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             fn_800179FC(arg0, lbl_803C4F40 + 0x8B);
             spC = -1;
             fn_8009429C(arg0, &spC);
@@ -842,30 +855,18 @@ void fn_801D400C(void) {
 /* C++ source: a const offset table filled at start-up (`const s32 offs[] = { 0, offs[0] + 8, offs[1] + 0x28 }`, so the
    stores go to a const object and are scheduled first) and a {id, name, pointer-to-member} table whose PTMFs were cast
    from a derived class, so mwcc keeps them as .data temporaries copied in by the initialiser. */
-typedef struct {
-    u32 thisDelta;
-    s32 vtblOffset;
-    u32 func;
-} Ptmf801D406C_data;
-struct PmfClass_Ptmf801D406C;
-typedef void (PmfClass_Ptmf801D406C::*Ptmf801D406C)(); /* {0, -1, fn}: a pointer to member function */
-typedef struct Entry801D406C {
-    s32 id;
-    const char *name;
-    Ptmf801D406C fn;
-} Entry801D406C;
 
 extern char lbl_803C4F34[];
 void fn_80093E54(), fn_803ABC64(), fn_803ABC68(), fn_803ABC6C(), fn_803ABC70(), fn_803ABC74(),
     fn_803ABC78(), fn_803ABC7C(), fn_803ABC80(), fn_803ABC88(), fn_800074F8(), fn_8006B61C(), fn_80093DC0();
 
-M2C_UNK lbl_80407678[30] = {
-    1, (M2C_UNK)lbl_80573AA0, 0, 0, 0,
-    2, (M2C_UNK)lbl_80573AA8, 0, 0, 0,
-    0x100D1000, (M2C_UNK)lbl_80573AB0, 0, 0, 0,
-    0x100D1001, (M2C_UNK)lbl_80573AB8, 0, 0, 0,
-    0x100D1002, (M2C_UNK)lbl_803C4F34, 0, 0, 0,
-    0, (M2C_UNK)lbl_80573AC0, 0, 0, 0,
+Entry801D406C lbl_80407678[6] = {
+    { 1, lbl_80573AA0 },
+    { 2, lbl_80573AA8 },
+    { 0x100D1000, lbl_80573AB0 },
+    { 0x100D1001, lbl_80573AB8 },
+    { 0x100D1002, lbl_803C4F34 },
+    { 0, lbl_80573AC0 },
 };
 M2C_UNK lbl_804076F0[19] = {
     0, 0, (M2C_UNK)fn_801D26CC, (M2C_UNK)fn_80093E54, (M2C_UNK)fn_803ABC64, (M2C_UNK)fn_803ABC68,
@@ -881,16 +882,14 @@ static Ptmf801D406C_data lbl_8040776C = { 0, -1, (u32)fn_801D3900 };
 extern const Ptmf801D406C lbl_803C9750; /* __ptmf_null */
 
 void fn_801D406C(void) {
-#define dst ((Entry801D406C *)lbl_80407678)
     ((s32 *)lbl_8044B838)[1] = lbl_8044B838[0] + 8;
     ((s32 *)lbl_8044B838)[2] = lbl_8044B838[1] + 0x28;
-    dst[0].fn = *(Ptmf801D406C *)&lbl_8040773C;
-    dst[1].fn = *(Ptmf801D406C *)&lbl_80407748;
-    dst[2].fn = *(Ptmf801D406C *)&lbl_80407754;
-    dst[3].fn = *(Ptmf801D406C *)&lbl_80407760;
-    dst[4].fn = *(Ptmf801D406C *)&lbl_8040776C;
-    dst[5].fn = lbl_803C9750;
-#undef dst
+    lbl_80407678[0].fn = *(Ptmf801D406C *)&lbl_8040773C;
+    lbl_80407678[1].fn = *(Ptmf801D406C *)&lbl_80407748;
+    lbl_80407678[2].fn = *(Ptmf801D406C *)&lbl_80407754;
+    lbl_80407678[3].fn = *(Ptmf801D406C *)&lbl_80407760;
+    lbl_80407678[4].fn = *(Ptmf801D406C *)&lbl_8040776C;
+    lbl_80407678[5].fn = lbl_803C9750;
 }
 
 #pragma force_active on

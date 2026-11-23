@@ -34,11 +34,13 @@ typedef struct T_fn_8035FE84_temp_r3_2_f8 T_fn_8035FE84_temp_r3_2_f8;
     struct T_fn_8035FE84_temp_r3_2_f8 *f8;
 struct T_fn_8035FE84_temp_r3_2 { T_fn_8035FE84_temp_r3_2_MEMBERS };
 #define T_fn_8035FE84_temp_r3_2_f8_MEMBERS \
-    s32 f0; \
+    struct S8039289C *f0; \
     void *f4;
 struct T_fn_8035FE84_temp_r3_2_f8 { T_fn_8035FE84_temp_r3_2_f8_MEMBERS };
 
-extern u32 lbl_80438A60[26];
+typedef struct Font8035 { u32 id; u16 flags; u16 pad; } Font8035;
+extern Font8035 lbl_80438A60[13];
+typedef struct PerfInfo8035 { u64 f0; u8 p8[0x14]; s32 f1C; } PerfInfo8035;
 
 typedef struct ColorVertex { f32 x, y, z; s32 color; } ColorVertex;
 
@@ -243,14 +245,14 @@ s32 fn_8035FE1C(S8035FE1C *arg0, s32 arg1) {
     return 1;
 }
 
-s32 fn_8035FE84(s32 *arg0, s32 *arg1) {
+s32 fn_8035FE84(s32 *arg0, S8039289C **arg1) {
     M2C_UNK fn_80362AA4(s32, s32, s32);
-    s32 fn_80372F34(s32);
+    S8039289C *fn_80372F34(s32);
     extern s32 lbl_805709A0;
     s32 temp_r31;
-    s32 temp_r3;
+    S8039289C *temp_r3;
     T_fn_8035FE84_temp_r3_2 *temp_r3_2;
-    s32 v;
+    S8039289C *v;
 
     temp_r31 = lbl_805709A0;
     if (temp_r31 == 0) {
@@ -364,7 +366,7 @@ void fn_80360198(Obj80438AC8 *arg0,s32 arg1) {
 f32 fn_80372FEC(void); f32 fn_80372FDC(void); s32 fn_80381544(f32);
 f32 x; f32 y;
 if(arg1<0 || arg1>=12)arg1=0;
-arg0->f1F4=M2C_FIELD(((u8 *)lbl_80438A60)+arg1*8,u16*,4);
+arg0->f1F4=lbl_80438A60[arg1].flags;
 x=fn_80372FEC();y=fn_80372FDC();
 arg0->f20C=fn_80381544(x);
 arg0->f210=fn_80381544(y);
@@ -380,7 +382,7 @@ else if(arg0->f1F4&12)arg0->f218=arg0->f20C/2;
 #pragma global_optimizer reset
 
 f32 fn_80360324(Obj80438AC8 *arg0, s32 arg1) {
-    u64 *fn_80372FA8(void);
+    PerfInfo8035 *fn_80372FA8(void);
     f32 fn_8038155C(f32);
     f32 fn_80381588(u32);
     u64 fn_80382C3C(void);
@@ -391,7 +393,7 @@ f32 fn_80360324(Obj80438AC8 *arg0, s32 arg1) {
     }
     {
         u64 t = fn_80382C3C();
-        u64 rate = *fn_80372FA8();
+        u64 rate = fn_80372FA8()->f0;
 
         return fn_8038155C(fn_80381588((rate * t) / 1000000) / arg0->f22C);
     }
@@ -400,14 +402,14 @@ f32 fn_80360324(Obj80438AC8 *arg0, s32 arg1) {
 #pragma dont_inline on
 
 s32 fn_803603D8(S803603D8 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
- s32 fn_8035FE84(s32 *,s32 *);
- void fn_8039289C(s32,s32,s32);
- void fn_80392908(s32);
- void fn_80393174(s32,s32,s32,s32);
+ s32 fn_8035FE84(s32 *, S8039289C **);
+ void fn_8039289C(S8039289C *,s32,s32);
+ void fn_80392908(S8039289C *);
+ void fn_80393174(S8039289C *,s32,s32,s32);
  
  ColorVertex vertices[4];
  s32 spC;
- s32 sp8;
+ S8039289C *sp8;
  spC=0;sp8=0;
  if(fn_8035FE84(&spC,&sp8)==0) return 0;
  vertices[0].x=farg0;vertices[0].y=farg1;vertices[0].z=0.0f;vertices[0].color=arg1;
@@ -418,19 +420,19 @@ s32 fn_803603D8(S803603D8 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 
  fn_80393174(sp8,(s32)vertices,4,4);
  fn_80392908(sp8);
  arg0->f124=1;
- ((S8039289C *)sp8)->f48=arg0->f120;
+ sp8->f48=arg0->f120;
  return 1;
 }
 
 s32 fn_8036050C(S8036050C *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    s32 fn_8035FE84(s32 *, s32 *);
-    void fn_8039289C(s32, s32, s32);
-    void fn_80393184(s32, s32, s32, s32, s32);
-    void fn_80392908(s32);
+    s32 fn_8035FE84(s32 *, S8039289C **);
+    void fn_8039289C(S8039289C *, s32, s32);
+    void fn_80393184(S8039289C *, s32, s32, s32, s32);
+    void fn_80392908(S8039289C *);
 
     ColorVertex vertices[4];
     s32 spC;
-    s32 sp8;
+    S8039289C *sp8;
     u16 flags;
     f32 scale;
 
@@ -491,7 +493,7 @@ s32 fn_8036050C(S8036050C *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 
     }
     fn_80392908(sp8);
     arg0->f124 = 1;
-    ((S8039289C *)sp8)->f48 = arg0->f120;
+    sp8->f48 = arg0->f120;
     return 1;
 }
 
@@ -499,7 +501,7 @@ M2C_UNK fn_80360774(Obj80438AC8 *arg0);
 M2C_UNK fn_80360774(Obj80438AC8 *arg0) {
     s32 fn_803603D8(S803603D8 *, s32, f32, f32, f32, f32);
     s32 fn_8036050C(S8036050C *, s32, f32, f32, f32, f32);
-    u64 *fn_80372FA8(void);
+    PerfInfo8035 *fn_80372FA8(void);
     f32 fn_80381560(s32);
 
     f32 x, y, h, len, w, h2;
@@ -509,7 +511,7 @@ M2C_UNK fn_80360774(Obj80438AC8 *arg0) {
     if (arg0->f1F8 == 0) {
         return;
     }
-    scale = fn_80381560(M2C_FIELD(fn_80372FA8(), s32 *, 0x1C));
+    scale = fn_80381560(fn_80372FA8()->f1C);
     len = scale / (16666.666f * fn_80381560(arg0->f224));
     x = (f32) arg0->f214;
     y = (f32) arg0->f218;
@@ -595,12 +597,7 @@ void fn_80363674(M2C_UNK arg0, M2C_UNK arg1);
 s32 fn_803639AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 #pragma force_active on
-u32 lbl_80438A60[26] = {
-    0, 0x00050000, 1, 0x00250000, 2, 0x00110000, 3, 0x00090000,
-    4, 0x00690000, 5, 0x00340000, 6, 0x00780000, 7, 0x00460000,
-    8, 0x00260000, 9, 0x00520000, 0x0000000A, 0x004A0000, 0x0000000B, 0x006A0000,
-    0x0000000C, 0x006A0000
-};  /* 0x80438A60 size 0x68 */
+Font8035 lbl_80438A60[13] = { { 0, 0x0005 }, { 1, 0x0025 }, { 2, 0x0011 }, { 3, 0x0009 }, { 4, 0x0069 }, { 5, 0x0034 }, { 6, 0x0078 }, { 7, 0x0046 }, { 8, 0x0026 }, { 9, 0x0052 }, { 10, 0x004A }, { 11, 0x006A }, { 12, 0x006A } };  /* 0x80438A60 size 0x68 */
 void *lbl_80438AC8[6] = {
     0, 0, &fn_8035FFEC, &fn_80363674,
     &fn_803639AC, 0

@@ -1,5 +1,6 @@
 /* Functions from 0x801836EC to 0x8018507C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406F80.h"
 #include "cls/Obj80405078.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803ECB00.h"
@@ -202,7 +203,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32)&arg0->f34, (s32)arg2);
     arg0->f10 = ((u8 *)lbl_80405078);
-    arg0->f34.f0 = ((u8 *)lbl_80405078) + 0x38;
+    arg0->f34.f0 = &lbl_80405078[14];
     arg0->f0 = 0x53564553;
     lbl_8056FF38 = (s32)arg0;
     arg0->f48 = 0;
@@ -971,24 +972,24 @@ q=(u32*)((u8*)p+p[4]);
  for(n=0;n<(s32)p[3];n++,q++) {m=*q;*q=__lwbrx(&m,0);}
 }
 
-M2C_UNK fn_80185004(s32 arg0, s32 arg1) {
+M2C_UNK fn_80185004(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        fn_8019A2F0(&arg0->f34, 0);
+        fn_80017824(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            fn_80017884(arg0);
         }
     }
-    return arg0;
+    return (M2C_UNK)arg0;
 }
 
 void fn_8018506C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80185004(s32, s32);
-    fn_80185004(arg0 - 0x34, arg1);
+    M2C_UNK fn_80185004(Obj80406F80 *, s32);
+    fn_80185004((Obj80406F80 *)(arg0 - 0x34), arg1);
 }
 
 void fn_80185074(s32 arg0, u32 arg1) {

@@ -33,7 +33,7 @@ void fn_8006F0B0(Obj803E7C28 *arg0);
 void fn_8006F580(Obj803E7C28 *arg0);
 void *fn_8006EF80(Obj803E7C28 *arg0, s32 arg1);
 void fn_8006F450(Obj803E7C28 *arg0, void *arg1, s8 *arg2);
-extern void *lbl_803E7AE8[];
+extern struct Data803E7AE8 lbl_803E7AE8;
 extern void *lbl_803E7C28[];
 extern void fn_800074F8();
 extern void fn_80093DC0();
@@ -56,21 +56,35 @@ extern u8 lbl_8056EF28[];
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E7AE8, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-void *lbl_803E7AE8[0x3B] = { (void *)0x00000001, (void *)&lbl_8056EF08, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056EF10, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)&lbl_8056EF18, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01171000, (void *)&lbl_8056EF20, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056EF28, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x4C697073, (void *)0x796E6320, (void *)0x69642725, (void *)0x64272072, (void *)0x65616420, (void *)0x6661696C, (void *)0x00000000, (void *)0x4C697073, (void *)0x796E6320, (void *)0x6368756E, (void *)0x6B206572, (void *)0x726F7220, (void *)0x64617461, (void *)0x00000000, (void *)0x4C697073, (void *)0x796E6320, (void *)0x73697A65, (void *)0x20546F6F, (void *)0x204C6172, (void *)0x67652E20, (void *)0x62756666, (void *)0x65722025, (void *)0x642C206E, (void *)0x65656420, (void *)0x25640000, (void *)0x4D415253, (void *)0x3A4C6970, (void *)0x73796E63, (void *)0x20696427, (void *)0x25642720, (void *)0x72656164, (void *)0x20737563, (void *)0x63656564, (void *)0x00000000 };
+typedef struct EvtHandler8006 { u32 id; void *name; union { PtmfConst c; Pmf pmf; } handler; } EvtHandler8006;
+typedef struct Data803E7AE8 {
+    EvtHandler8006 handlers[5];
+    char s64[0x1C];
+    char s80[0x1C];
+    char s9C[0x2C];
+    char sC8[0x24];
+} Data803E7AE8;
+Data803E7AE8 lbl_803E7AE8 = {
+    { { 1, lbl_8056EF08 }, { 2, lbl_8056EF10 }, { 3, lbl_8056EF18 }, { 0x01171000, lbl_8056EF20 }, { 0, lbl_8056EF28 } },
+    "Lipsync id'%d' read fail",
+    "Lipsync chunk error data",
+    "Lipsync size Too Large. buffer %d, need %d",
+    "MARS:Lipsync id'%d' read succeed",
+};
 char lbl_803E7BD4[] = "binaryId";
 char lbl_803E7BE0[] = "lipsync chunk illigal";
 char lbl_803E7BF8[] = "lipsync id'%d'not found";
 char lbl_803E7C10[] = "lipsync handle illigal";
 void *lbl_803E7C28[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8006EF80, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006F450, (void *)fn_80093DC0 };
-static PtmfConst lbl_803E7AE8_ptmf180 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F010 };
-static PtmfConst lbl_803E7AE8_ptmf18C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F03C };
-static PtmfConst lbl_803E7AE8_ptmf198 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F580 };
-static PtmfConst lbl_803E7AE8_ptmf1A4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F0B0 };
+static union { PtmfConst c; Pmf pmf; } lbl_803E7AE8_ptmf180 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F010 } };
+static union { PtmfConst c; Pmf pmf; } lbl_803E7AE8_ptmf18C = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F03C } };
+static union { PtmfConst c; Pmf pmf; } lbl_803E7AE8_ptmf198 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F580 } };
+static union { PtmfConst c; Pmf pmf; } lbl_803E7AE8_ptmf1A4 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F0B0 } };
 extern s32 lbl_8056EF2C;
 void fn_8037D0E8(void *, s32);
 struct Value6F450 {
- void *str; s32 value, type;
- ~Value6F450() { if (this != NULL) { void *p = str; if (p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
+ S803AF2B4_f8 *str; s32 value, type;
+ ~Value6F450() { if (this != NULL) { S803AF2B4_f8 *p = str; if (p && --p->f8==0) fn_8037D0E8(p,0); } }
 };
 
 void *fn_8006EF18(Obj803E7C28 *arg0, s32 arg1) {
@@ -80,7 +94,7 @@ void *fn_8006EF18(Obj803E7C28 *arg0, s32 arg1) {
     fn_80093C3C(arg0, arg1, 0x117);
     arg0->f10 = ((u8 *)lbl_803E7C28);
     arg0->f0 = 0x50494C4D;
-    fn_8009518C(arg0, ((u8 *)lbl_803E7AE8));
+    fn_8009518C(arg0, lbl_803E7AE8.handlers);
     arg0->f94 = 0;
     arg0->f98 = 0;
     return arg0;
@@ -137,7 +151,7 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  void fn_8037D0E8(void*,s32); void *fn_8037EDD0(void*,void*,u32);
   extern void *lbl_8056FC10;
  s32 sp28,sp24; void *sp20,*sp1C; s32 sp18; u32 sp14,sp10,spC,sp8;
- u8 *base=((u8 *)lbl_803E7AE8); s32 flag1,flag2; Obj803EC2F0 *obj;
+ Data803E7AE8 *base=&lbl_803E7AE8; s32 flag1,flag2; Obj803EC2F0 *obj;
     void *str;
     Obj803EC2F0 *p;
     void *q;
@@ -170,9 +184,9 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  case 1:
  p=arg0->f98;flags=p->f4;
  if(flags&0x80000000)break;
- if(!(flags&0x20000000)||(flags&0x40000000)) {fn_800179FC(arg0,base+0x64,arg0->f38);goto fail;}
+ if(!(flags&0x20000000)||(flags&0x40000000)) {fn_800179FC(arg0,base->s64,arg0->f38);goto fail;}
  hdr=(Obj803EC2F0_f48 *)((p->f48));
- if(!hdr || hdr->f0!=0x474C4950) {fn_800179FC(arg0,base+0x80);goto fail;}
+ if(!hdr || hdr->f0!=0x474C4950) {fn_800179FC(arg0,base->s80);goto fail;}
  q=hdr->f8;
  hdr=(Obj803EC2F0_f48 *)((u8*)hdr+(((u32)q>>24)|(((u32)q>>8)&0xFF00)|(((u32)q<<24)|(((u32)q<<8)&0xFF0000))));
  sp14=hdr->f0;hdr->f0=__lwbrx(&sp14,0);
@@ -186,13 +200,13 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  arg0->f58++;
  case 2:
  p=arg0->f98;size=((u32)p->f4C);
- if(size>fn_8008F504(1)) {fn_800179FC(arg0,base+0x9C,fn_8008F504(1),((u32)arg0->f98->f4C));goto fail;}
+ if(size>fn_8008F504(1)) {fn_800179FC(arg0,base->s9C,fn_8008F504(1),((u32)arg0->f98->f4C));goto fail;}
  copy=arg0->f98;fn_8037EDD0(fn_8008F528(1),((void*)copy->f48),((u32)copy->f4C));
  p=arg0->f98;if(p) { 
  ((Obj80406E20V*)p)->m800074F8();
  arg0->f98=0; }
  arg0->f94=arg0->f38; arg0->f4|=0x8000;
- fn_8001788C(arg0,base+0xC8,arg0->f38);
+ fn_8001788C(arg0,base->sC8,arg0->f38);
  sp18=0;fn_8009429C(arg0,&sp18);
  }
 }
@@ -365,11 +379,11 @@ s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
 void fn_8006F894(void) {
     extern const Pmf lbl_803C9750;
 
-    *(Pmf *)((u8 *)lbl_803E7AE8 + 0x8) = *(Pmf *)&lbl_803E7AE8_ptmf180;
-    *(Pmf *)((u8 *)lbl_803E7AE8 + 0x1C) = *(Pmf *)&lbl_803E7AE8_ptmf18C;
-    *(Pmf *)((u8 *)lbl_803E7AE8 + 0x30) = *(Pmf *)&lbl_803E7AE8_ptmf198;
-    *(Pmf *)((u8 *)lbl_803E7AE8 + 0x44) = *(Pmf *)&lbl_803E7AE8_ptmf1A4;
-    *(Pmf *)((u8 *)lbl_803E7AE8 + 0x58) = lbl_803C9750;
+    lbl_803E7AE8.handlers[0].handler.pmf = lbl_803E7AE8_ptmf180.pmf;
+    lbl_803E7AE8.handlers[1].handler.pmf = lbl_803E7AE8_ptmf18C.pmf;
+    lbl_803E7AE8.handlers[2].handler.pmf = lbl_803E7AE8_ptmf198.pmf;
+    lbl_803E7AE8.handlers[3].handler.pmf = lbl_803E7AE8_ptmf1A4.pmf;
+    lbl_803E7AE8.handlers[4].handler.pmf = lbl_803C9750;
 }
 
 #pragma force_active on

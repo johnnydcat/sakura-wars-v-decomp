@@ -1,6 +1,21 @@
 /* Functions from 0x8037D4C8 to 0x8037E0B4, a part of text_80379718.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
+struct Pool_lbl_803DA3E8 {
+    char s0[23];
+    char s17[25];
+    char s30[25];
+    char s49[29];
+    char s66[24];
+    char s7E[24];
+    char s96[32];
+    char sB6[19];
+    char sC9[26];
+    char sE3[26];
+    char sFD[30];
+    char s11B[31];
+    char pad13A[6];
+};
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8037D63C_block T_fn_8037D63C_block;
@@ -54,7 +69,7 @@ typedef struct T_fn_8037DE9C_arg0 { union { u8 unused; u32 f0; }; u8 p4[0x8]; vo
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-M2C_UNK fn_80379EB8(void *, ...);
+M2C_UNK fn_80379EB8(const void *, ...);
 
 u32 fn_8037EF34(u32);
 
@@ -103,28 +118,28 @@ typedef struct ChainObj {
 
 u8 lbl_80439320[];
 
-M2C_UNK fn_80379D08(void *fmt, ...);
+M2C_UNK fn_80379D08(const void *fmt, ...);
 
-M2C_UNK fn_80379DBC(void *fmt, ...);
+M2C_UNK fn_80379DBC(const void *fmt, ...);
 
 void *fn_8037D4C8(s32 *arg0, s32 arg1) {
-    M2C_UNK fn_80379EB8(void *, ...);
-    extern const u8 lbl_803DA3E8[];
+    M2C_UNK fn_80379EB8(const void *, ...);
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
     if (arg0 == NULL || *arg0 != 0x42485A49) {
-        fn_80379EB8((u8 *)lbl_803DA3E8, arg1);
+        fn_80379EB8(lbl_803DA3E8.s0, arg1);
         return NULL;
     }
     return arg0;
 }
 
 s32 fn_8037D510(void *arg0, s32 arg1, s32 arg2, s32 name) {
-extern const u8 lbl_803DA3E8[];
+extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 HeapHead8037 *heap=arg0; u32 size=arg1, align=arg2, hdr, rem; BlockHead8037 *blk;
-if(!heap){fn_80379EB8((u8 *)lbl_803DA3E8+0x17,name);return 0;}
+if(!heap){fn_80379EB8(lbl_803DA3E8.s17,name);return 0;}
 hdr=0x70; rem=(u32)((u8*)heap+0x70)%align;
 if(rem)hdr=align-rem+0x70;
-if(size<=hdr){fn_80379DBC((u8 *)lbl_803DA3E8+0x30,name);return 0;}
+if(size<=hdr){fn_80379DBC(lbl_803DA3E8.s30,name);return 0;}
 blk=(BlockHead8037*)((u8*)heap+hdr)-1;
 heap->magic=0x42485A49;
 heap->flags=12;
@@ -211,9 +226,9 @@ if(!block){fail:return NULL;}
 }
 
 void fn_8037D88C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80379D08(void *, ...);
-    M2C_UNK fn_80379DBC(void *, ...);
-    extern const u8 lbl_803DA3E8[];
+    M2C_UNK fn_80379D08(const void *, ...);
+    M2C_UNK fn_80379DBC(const void *, ...);
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
     T_fn_8037D88C_node_f18 *heap;
     T_fn_8037D88C_node *block;
     T_fn_8037D88C_node *node;
@@ -222,14 +237,14 @@ void fn_8037D88C(void *arg0, s32 arg1) {
     u8 **link;
 
     if (arg0 == 0) {
-        fn_80379D08((u8 *)lbl_803DA3E8 + 0x49, arg1);
+        fn_80379D08(lbl_803DA3E8.s49, arg1);
         return;
     }
     node = (T_fn_8037D88C_node *)((u8 *)arg0 - 0x30);
     magic = node->f0;
     heap = (T_fn_8037D88C_node_f18 *)(((u8 *)node->f18));
     if (magic != 0x80485A49) {
-        fn_80379DBC((u8 *)lbl_803DA3E8 + 0x66, arg1);
+        fn_80379DBC(lbl_803DA3E8.s66, arg1);
         return;
     }
     if (node->f28 != 0) {
@@ -309,19 +324,19 @@ unlinked:
 }
 
 M2C_UNK fn_8037DAC4(V_fn_8037DAC4_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_80379EB8(void *, ...);
-    M2C_UNK fn_80379D08(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
+    M2C_UNK fn_80379D08(const void *, ...);
     u32 fn_8037EF34(u32);
-    extern const u8 lbl_803DA3E8[];
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
     u32 count;
 
     if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
-        fn_80379EB8((u8 *)lbl_803DA3E8 + 0x7E, arg1);
+        fn_80379EB8(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
     count = arg0[-1].f28;
     if (count >= 0xFFFFFFFF) {
-        fn_80379D08((u8 *)lbl_803DA3E8 + 0x96, arg1);
+        fn_80379D08(lbl_803DA3E8.s96, arg1);
         return 0;
     }
     arg0[-1].f28 = count + 1;
@@ -329,24 +344,24 @@ M2C_UNK fn_8037DAC4(V_fn_8037DAC4_arg0 *arg0, s32 arg1) {
 }
 
 s32 fn_8037DB84(V_fn_8037DB84_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     u32 fn_8037EF34(u32);
-    extern const u8 lbl_803DA3E8[];
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
     if (arg0 == NULL || ((arg0[-1].f0 & 0xFFFFFF) != 0x485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
-        fn_80379EB8((u8 *)lbl_803DA3E8 + 0x7E, arg1);
+        fn_80379EB8(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
     return arg0[-1].f1C;
 }
 
 s32 fn_8037DC10(V_fn_8037DC10_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     u32 fn_8037EF34(u32);
-    extern const u8 lbl_803DA3E8[];
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
     if (arg0 == NULL || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
-        fn_80379EB8((u8 *)lbl_803DA3E8 + 0x7E, arg1);
+        fn_80379EB8(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
     return arg0[-1].f4;
@@ -359,12 +374,12 @@ typedef struct V_fn_8037DC98_arg0 {
     u8 p2C[0x4];
 } V_fn_8037DC98_arg0;
 s32 fn_8037DC98(V_fn_8037DC98_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     u32 fn_8037EF34(u32);
-    extern const u8 lbl_803DA3E8[];
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
     if (arg0 == 0 || (arg0[-1].f0 != 0x80485A49 && arg0[-1].f0 != fn_8037EF34(0x21555345))) {
-        fn_80379EB8((u8 *)lbl_803DA3E8 + 0x7E, arg1);
+        fn_80379EB8(lbl_803DA3E8.s7E, arg1);
         return 0;
     }
     return arg0[-1].f28;
@@ -457,9 +472,9 @@ s32 fn_8037DE54(s32 arg0, s32 arg1) {
 }
 
 s32 fn_8037DE9C(T_fn_8037DE9C_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_80379EB8(void *, ...);
+    M2C_UNK fn_80379EB8(const void *, ...);
     u32 fn_8037EF34(u32);
-    extern const u8 lbl_803DA3E8[];
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
     u32 temp_r31;
     void *temp_r3;
 
@@ -472,7 +487,7 @@ s32 fn_8037DE9C(T_fn_8037DE9C_arg0 *arg0, s32 arg1) {
             goto ok;
         }
     }
-    fn_80379EB8((u8 *)lbl_803DA3E8 + 0x7E, arg1);
+    fn_80379EB8(lbl_803DA3E8.s7E, arg1);
     return 0;
 ok:
     temp_r3 = arg0[-1].fC;
@@ -535,11 +550,11 @@ typedef struct V_fn_8037DFEC_arg0 {
     u8 p2C[0x4];
 } V_fn_8037DFEC_arg0;
 void fn_8037DFEC(V_fn_8037DFEC_arg0 *arg0, s32 arg1) {
-    M2C_UNK fn_80379DBC(void *, ...);
+    M2C_UNK fn_80379DBC(const void *, ...);
     Fn_8037D88C_t fn_8037D88C;
     u32 fn_8037EF34(u32);
     M2C_UNK fn_8000D744(s32);
-    extern const u8 lbl_803DA3E8[];
+    extern const struct Pool_lbl_803DA3E8 lbl_803DA3E8;
 
     if (arg1 == 0) {
         arg1 = 0;
@@ -553,7 +568,7 @@ void fn_8037DFEC(V_fn_8037DFEC_arg0 *arg0, s32 arg1) {
     }
     if (arg0[-1].f0 != fn_8037EF34(0x21555345)) {
 error:
-        fn_80379DBC((u8 *)lbl_803DA3E8 + 0x66, arg1);
+        fn_80379DBC(lbl_803DA3E8.s66, arg1);
         return;
     }
     if (arg0[-1].f28 != 0) {
@@ -570,5 +585,18 @@ M2C_UNK fn_8000D744(s32);
 
 #pragma pop
 
-const u8 lbl_803DA3E8[0x140] = "Illegal heap area @ %x\0Illegal memory area @ %x\0too small heap area @ %x\0INFO: pointer is NULL. @ %x.\0Illegal free call @ %x.\0Illegal heap block @ %x\0INFO: Too many references. @ %x\0Bad heap area @ %x\0Bad heap block count @ %x\0Bad heap block chain @ %x\0Bad heap use block chain @ %x\0Bad heap free block chain @ %x";
+const struct Pool_lbl_803DA3E8 lbl_803DA3E8 = {
+    "Illegal heap area @ %x",
+    "Illegal memory area @ %x",
+    "too small heap area @ %x",
+    "INFO: pointer is NULL. @ %x.",
+    "Illegal free call @ %x.",
+    "Illegal heap block @ %x",
+    "INFO: Too many references. @ %x",
+    "Bad heap area @ %x",
+    "Bad heap block count @ %x",
+    "Bad heap block chain @ %x",
+    "Bad heap use block chain @ %x",
+    "Bad heap free block chain @ %x"
+};
 

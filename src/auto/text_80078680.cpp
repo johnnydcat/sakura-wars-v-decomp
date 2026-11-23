@@ -184,7 +184,7 @@ void fn_80078934(void *arg0) {
 }
 
 /* ---- the file's static initialiser (was auto/text_80078960.c) ---- */
-static PtmfConst lbl_803E8788 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800788C0 };
+static union { PtmfConst c; Pmf pmf; } lbl_803E8788 = { { 0x00000000, 0xFFFFFFFF, (u32)fn_800788C0 } };
 static PtmfConst lbl_803E8794 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800788EC };
 static PtmfConst lbl_803E87A0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80078934 };
 static PtmfConst lbl_803E87AC = { 0x00000000, 0xFFFFFFFF, (u32)fn_80078934 };
@@ -192,12 +192,12 @@ static PtmfConst lbl_803E87B8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80078934 };
 extern const Pmf lbl_803C9750;
 
 void fn_80078960(void) {
-    *(PtmfConst *)((u8 *)lbl_803E86D0 + 0x8) = lbl_803E8788; /* hack: = lbl_803E86D0[0].handler.c; the byte-address form gives the target's register order */
+    lbl_803E86D0[0].handler.pmf = lbl_803E8788.pmf;
     lbl_803E86D0[1].handler.c = lbl_803E8794;
     lbl_803E86D0[2].handler.c = lbl_803E87A0;
     lbl_803E86D0[3].handler.c = lbl_803E87AC;
     lbl_803E86D0[4].handler.c = lbl_803E87B8;
-    *(Pmf *)((u8 *)lbl_803E86D0 + 0x6C) = lbl_803C9750;
+    lbl_803E86D0[5].handler.pmf = lbl_803C9750;
 }
 
 #pragma force_active on

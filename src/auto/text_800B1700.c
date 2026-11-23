@@ -5,8 +5,6 @@
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_800B1B50_0 { u8 p0[0x18]; s64 f18; } Vfn_800B1B50_0;
-typedef struct Vfn_800B19B0_0 { u8 p0[0x194]; s32 f194; u8 p198[0x24]; s32 f1BC; } Vfn_800B19B0_0;
 /* S800B1874: first parameter of fn_800B1874 */
 #define S800B1874_MEMBERS \
     u8 p0[0x34]; \
@@ -26,10 +24,10 @@ typedef struct S800B193C { S800B193C_MEMBERS } S800B193C;
     u8 f40[0x8C]; \
     s32 fCC; \
     u8 fD0[0xC4]; \
-    u8 f194[0x20]; \
+    s32 f194[8]; \
     s32 f1B4; \
     s32 f1B8; \
-    u8 p1BC[0x20]; \
+    s32 f1BC[8]; \
     s32 f1DC; \
     s32 f1E0; \
     s32 f1E4; \
@@ -47,10 +45,10 @@ typedef struct Obj803EC370_f34 Obj803EC370_f34;
     u64 f8; \
     void *f10; \
     s32 f14; \
-    u8 p18[0x4]; \
-    s32 f1C; \
+    union { s64 f18; struct { u8 p18[0x4]; s32 f1C; } f18_w; }; \
     u8 p20[0x4]; \
-    s32 f24;
+    s32 f24; \
+    s32 f28[8];
 struct Obj803EC370_f34 { Obj803EC370_f34_MEMBERS };
 extern const char lbl_803B91E0[];
 extern void *lbl_803EC370[];
@@ -206,12 +204,12 @@ s32 i;
 result=fn_800B3520(arg0,3);
 if(result) {
 for(i=0;i<8;i++) {
-((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f194=0;
-((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f1BC=0;
+arg0->f194[i]=0;
+arg0->f1BC[i]=0;
 }
 for(i=0;i<(arg0->f34)->f14;i++) {
-((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f194=arg3[i];
-((Vfn_800B19B0_0 *)((u8 *)arg0+i*4))->f1BC=arg4[i];
+arg0->f194[i]=arg3[i];
+arg0->f1BC[i]=arg4[i];
 }
 arg0->f1B8=arg1;
 arg0->f1E0=arg2;
@@ -352,7 +350,7 @@ if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 arg0->f3C++;
 case 22:
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDReadAsync(arg0->f40,(s32)lbl_8043BD40,(arg0->f34)->f1C,fn_800B3744,arg0->fD0)))goto close;
+if(fn_800B379C(arg0,NANDReadAsync(arg0->f40,(s32)lbl_8043BD40,(arg0->f34)->f18_w.f1C,fn_800B3744,arg0->fD0)))goto close;
 arg0->f3C++;
 case 23:
 if(lbl_8056FE6C!=1)break;
@@ -365,14 +363,14 @@ arg0->f3C++;
 case 25:
 if(lbl_8056FE6C!=1)break;
 if(fn_800B379C(arg0,lbl_8056FE64))goto error;
-if((s64)lbl_8056FE68==((Vfn_800B1B50_0 *)(arg0->f34))->f18)goto state40;
+if((s64)lbl_8056FE68==(arg0->f34)->f18)goto state40;
 case 30:
 arg0->f3C=30;
 {res3=-128;
 pc[0]=0;pc[1]=0;pc[2]=0;pc[3]=0;pc[4]=0;pc[5]=0;pc[6]=0;pc[7]=0;pc[8]=0;pc[9]=0;pc[10]=0;pc[11]=0;pc[12]=0;pc[13]=0;pc[14]=0;pc[15]=0;
 lbl_8056FE64=res3;
 lbl_8056FE6C=0;
-sprintf((s32)pc,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
+sprintf((s32)pc,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)arg0->f34->f10));
 if(fn_800B379C(arg0,NANDDeleteAsync(pc,fn_800B376C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
@@ -388,7 +386,7 @@ arg0->f3C=40;
 pd[0]=0;pd[1]=0;pd[2]=0;pd[3]=0;pd[4]=0;pd[5]=0;pd[6]=0;pd[7]=0;pd[8]=0;pd[9]=0;pd[10]=0;pd[11]=0;pd[12]=0;pd[13]=0;pd[14]=0;pd[15]=0;
 lbl_8056FE64=res4;
 lbl_8056FE6C=0;
-sprintf((s32)pd,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
+sprintf((s32)pd,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)arg0->f34->f10));
 if(fn_800B379C(arg0,NANDGetStatusAsync(pd,arg0->f1F8,fn_800B370C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
@@ -411,7 +409,7 @@ arg0->f3C=50;
 pe[0]=0;pe[1]=0;pe[2]=0;pe[3]=0;pe[4]=0;pe[5]=0;pe[6]=0;pe[7]=0;pe[8]=0;pe[9]=0;pe[10]=0;pe[11]=0;pe[12]=0;pe[13]=0;pe[14]=0;pe[15]=0;
 lbl_8056FE64=res5;
 lbl_8056FE6C=0;
-sprintf((s32)pe,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)((Obj803EC370_f34 *)arg0->f34)->f10));
+sprintf((s32)pe,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,((s32)arg0->f34->f10));
 if(fn_800B379C(arg0,NANDDeleteAsync(pe,fn_800B376C,arg0->fD0)))goto error;
 arg0->f3C++;
 }
@@ -578,7 +576,7 @@ case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 140: arg0->f3C=140;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
 fn_800B3604((S800B3604 *)lbl_8043BD40,arg0->f34,(void**)(arg0->f194));
-if(fn_800B379C(arg0,NANDWriteAsync(arg0->f40,lbl_8043BD40,(arg0->f34)->f1C,fn_800B371C,arg0->fD0)))goto closeError;
+if(fn_800B379C(arg0,NANDWriteAsync(arg0->f40,lbl_8043BD40,(arg0->f34)->f18_w.f1C,fn_800B371C,arg0->fD0)))goto closeError;
 arg0->f3C++;
 
 case 141: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
@@ -741,7 +739,8 @@ void fn_800B351C(void) {
 
 s32 fn_800B3520(Obj803EC370 *arg0, s32 arg1);
 s32 fn_800B3520(Obj803EC370 *arg0, s32 arg1) {
-    if (((volatile Obj803EC370 *)arg0)->f4 & 0x80000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    volatile Obj803EC370 *va = arg0;
+    if (va->f4 & 0x80000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         return 0;
     }
     if (arg1 == 0) {
@@ -803,7 +802,7 @@ void fn_800B3604(S800B3604 *arg0, Obj803EC370_f34 *arg1, void **arg2) {
     memcpy(arg0->fA0, arg2[8], 0x6000);
     for (i = 0; i < arg1->f14; i++) {
         memcpy(arg0->f60A0[i], arg2[i], 0x1200);
-        arg0->f8 = (arg0->f8 & ~(3 << (i * 2))) | (((s32 *)arg1)[0xA + i] << (i * 2));
+        arg0->f8 = (arg0->f8 & ~(3 << (i * 2))) | (arg1->f28[i] << (i * 2));
     }
     n = arg1->f14;
     if (n < 8) {

@@ -551,13 +551,22 @@ void *lbl_803DECC8[442] = {
     lbl_803DECBC, (void *)0x00A7D8C0, (void *)0xFFFFFFFF, 0,
     0, 0
 };
-u8 lbl_803DF3B0[0x68] =
-    "\\\0"
-    "../../../GOZIRA_ROM\0"
-    "C:/RTMON_GOZIRA\0"
-    "../../../GOZIRA_ROM/DISK1/MODULE/\0"
-    "cdrom0:\\MODULE\\\0"
-    "itinenmotanai";
+struct Pool_lbl_803DF3B0 {
+    char s0[2];
+    char s2[20];
+    char s16[16];
+    char s26[34];
+    char s48[16];
+    char s58[16];
+};
+struct Pool_lbl_803DF3B0 lbl_803DF3B0 = {
+    "\\",
+    "../../../GOZIRA_ROM",
+    "C:/RTMON_GOZIRA",
+    "../../../GOZIRA_ROM/DISK1/MODULE/",
+    "cdrom0:\\MODULE\\",
+    "itinenmotanai\0\0"
+};
 extern u8 lbl_803DF418[0x88];
 extern void *lbl_803DF4A0[9];
 extern void *lbl_803DF4C4[3];
@@ -861,37 +870,37 @@ typedef struct V_fn_8000D61C_fn_800119B4 {
 } V_fn_8000D61C_fn_800119B4;
 char *fn_8000D61C(s32 arg0, s32 arg1) {
     s32 fn_800119AC(void);
-    s32 fn_800119B4(void);
+    V_fn_8000D61C_fn_800119B4 *fn_800119B4(void);
     char *var_r31;
 
     var_r31 = (char *)NULL;
     if (fn_800119AC() > 2) {
-        var_r31 = ((V_fn_8000D61C_fn_800119B4 *)(fn_800119B4()))->f8;
+        var_r31 = fn_800119B4()->f8;
     } else {
         switch ((u32) fn_8000D5C4()) {
         case 2:
-            var_r31 = (char *) lbl_803DF3B0;
+            var_r31 = lbl_803DF3B0.s0;
             break;
         case 1:
-            var_r31 = (char *) lbl_803DF3B0 + 2;
+            var_r31 = lbl_803DF3B0.s2;
             break;
         case 3:
-            var_r31 = (char *) lbl_803DF3B0 + 0x16;
+            var_r31 = lbl_803DF3B0.s16;
             break;
         }
     }
     return var_r31;
 }
 void *fn_8000D6A8(void) {
-    return lbl_803DF3B0 + 0x26;
+    return lbl_803DF3B0.s26;
 }
 
 void *fn_8000D6B8(void) {
-    return lbl_803DF3B0 + 0x48;
+    return lbl_803DF3B0.s48;
 }
 
 void *fn_8000D6C8(void) {
-    return lbl_803DF3B0 + 0x58;
+    return lbl_803DF3B0.s58;
 }
 
 void fn_8000D6D8(void);
@@ -992,7 +1001,7 @@ M2C_UNK fn_8000ED4C(void *arg0, ...);
 
 s32 fn_800119AC(void);
 
-s32 fn_800119B4(void);
+struct V_fn_8000D61C_fn_800119B4 *fn_800119B4(void);
 
 void fn_80011C4C(void);
 

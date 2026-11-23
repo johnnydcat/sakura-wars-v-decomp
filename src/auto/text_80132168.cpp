@@ -1,5 +1,6 @@
 /* Functions from 0x80132168 to 0x80132A84, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cls/S801B3040.h"
@@ -149,9 +150,9 @@ s32 fn_801324CC(Obj803FF400 *arg0);
 s32 fn_801324D4(Obj803FF400 *arg0);
 void fn_8013263C(Obj803FF3A0 *arg0);
 void fn_8013273C(Obj803FF3A0 *arg0);
-M2C_UNK fn_801328A4(void *arg0, s32 arg1);
-M2C_UNK fn_8013291C(void *arg0, s32 arg1);
-M2C_UNK fn_8013298C(void *arg0, s32 arg1);
+M2C_UNK fn_801328A4(Obj80406E20 *arg0, s32 arg1);
+M2C_UNK fn_8013291C(Obj80406F80 *arg0, s32 arg1);
+M2C_UNK fn_8013298C(Obj80406F80 *arg0, s32 arg1);
 void fn_801329FC(s32 arg0);
 void fn_80132A04(s32 arg0);
 void fn_80132A0C(s32 arg0);
@@ -268,7 +269,7 @@ void *fn_80132168(T_fn_80132168_arg0 *arg0) {
 
     fn_801A3E10(arg0);
     arg0->f10 = ((u8 *)lbl_803FF460);
-    arg0->f34 = ((u8 *)lbl_803FF460) + 0x38;
+    arg0->f34 = &lbl_803FF460[14];
     arg0->f4CC = 0;
     return arg0;
 }
@@ -317,7 +318,7 @@ void *fn_801322DC(Obj803FF400 *arg0, void *unused1, s32 unused2, s32 unused3, s3
 
     fn_801963BC(arg0);
     arg0->f10 = ((u8 *)lbl_803FF400);
-    arg0->f34 = ((u8 *)lbl_803FF400) + 0x38;
+    arg0->f34 = &lbl_803FF400[14];
     arg0->f70 = 0;
     arg0->f74 = 0.0f;
     return arg0;
@@ -403,7 +404,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 T_lbl_8056FFBC_fBB4 *obj; Obj80406808 *p; f32 d; f32 base;
 fn_8018C9F0(arg0);
 arg0->f10=((u8 *)lbl_803FF3A0);
-arg0->f34=((u8 *)lbl_803FF3A0)+0x38;
+arg0->f34=&lbl_803FF3A0[14];
 p=arg0->f4C;
 arg0->f48|=8;
 obj=lbl_8056FFBC->fBB4;
@@ -539,15 +540,15 @@ void fn_8013273C(Obj803FF3A0 *arg0) {
     fn_8018D578(arg0);
 }
 
-M2C_UNK fn_801328A4(void *arg0, s32 arg1) {
+M2C_UNK fn_801328A4(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -557,14 +558,14 @@ M2C_UNK fn_801328A4(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_8013291C(void *arg0, s32 arg1) {
+M2C_UNK fn_8013291C(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_8019A2F0(&arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -575,14 +576,14 @@ M2C_UNK fn_8013291C(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_8013298C(void *arg0, s32 arg1) {
+M2C_UNK fn_8013298C(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_8019A2F0(&arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -594,17 +595,17 @@ M2C_UNK fn_8013298C(void *arg0, s32 arg1) {
 }
 
 void fn_801329FC(s32 arg0) {
-    M2C_UNK fn_801328A4(void *arg0, s32 arg1);
+    M2C_UNK fn_801328A4(Obj80406E20 *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))fn_801328A4)(arg0 - 0x34);
 }
 
 void fn_80132A04(s32 arg0) {
-    M2C_UNK fn_8013291C(void *arg0, s32 arg1);
+    M2C_UNK fn_8013291C(Obj80406F80 *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))fn_8013291C)(arg0 - 0x34);
 }
 
 void fn_80132A0C(s32 arg0) {
-    M2C_UNK fn_8013298C(void *arg0, s32 arg1);
+    M2C_UNK fn_8013298C(Obj80406F80 *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))fn_8013298C)(arg0 - 0x34);
 }
 
