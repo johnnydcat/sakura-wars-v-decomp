@@ -10,7 +10,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80120BCC_3 { u8 p0[0xF8]; s32 fF8; s32 fFC; } Vfn_80120BCC_3;
 /* R_fn_801B4334: object returned by SlgUnit_FindFirstAbk (s52) */
 typedef struct R_fn_801B4334 {
     u8 p0[0xA4];
@@ -582,20 +581,19 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
     s32 time;
 
     self = (u8 *)arg0;
-    p = (N_fn_80120950_p *)self;
+    SlgUnitRikarittaStateAtkNormal *st = (SlgUnitRikarittaStateAtkNormal *)self;
     for (i = 0; i < 15; i++) {
-        Obj80406E20V *obj = (Obj80406E20V *)(p->f88);
+        Obj80406E20V *obj = (Obj80406E20V *)(st->f88_a[i]);
         if (obj != NULL && (obj->f4 & 0x08000000)) {
             if (obj != NULL) {
                 obj->m800074F8();
-                p->f88 = 0;
+                st->f88_a[i] = 0;
             }
         }
-        p = (N_fn_80120950_p *)p->f4;
     }
-    time = ((SlgUnitRikarittaStateAtkNormal *)self)->fD8;
+    time = st->fD8;
     if (time >= 0) {
-        ((SlgUnitRikarittaStateAtkNormal *)self)->fD8 = time + 1;
+        st->fD8 = time + 1;
         fade = 0.0f;
         k = 0;
         n = 0;
@@ -607,7 +605,7 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
             case 1:
             case 2:
             case 3:
-                if (((SlgUnitRikarittaStateAtkNormal *)self)->fD8 == ((SlgUnitRikarittaStateAtkNormal *)self)->fC4[k] + 0x1A) {
+                if (st->fD8 == st->fC4[k] + 0x1A) {
                     for (j = 0; j < 3; j++) {
                         p = (N_fn_80120950_p *)(self + (n + j) * 4);
                         if (p->f88 != NULL) {
@@ -618,7 +616,7 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
                 }
                 break;
             case 4:
-                if (((SlgUnitRikarittaStateAtkNormal *)self)->fD8 == ((SlgUnitRikarittaStateAtkNormal *)self)->fC4[k] + 0x20) {
+                if (st->fD8 == st->fC4[k] + 0x20) {
                     for (j = 0; j < 3; j++) {
                         p = (N_fn_80120950_p *)(self + (n + j) * 4);
                         if (p->f88 != NULL) {
@@ -627,10 +625,10 @@ void SlgUnitRikarittaStateAtkNormal_Phase1Pre(void *arg0) {
                         }
                     }
                 }
-                if (((SlgUnitRikarittaStateAtkNormal *)self)->fD8 == ((SlgUnitRikarittaStateAtkNormal *)self)->fC4[k] + 0x3A) {
-                    ActorVt_v44((Obj80406E20V *)(((SlgUnitRikarittaStateAtkNormal *)self)->f4C), 0xF, 0);
+                if (st->fD8 == st->fC4[k] + 0x3A) {
+                    ActorVt_v44((Obj80406E20V *)(st->f4C), 0xF, 0);
                 }
-                if (((SlgUnitRikarittaStateAtkNormal *)self)->fD8 == ((SlgUnitRikarittaStateAtkNormal *)self)->fC4[k] + 0x3C) {
+                if (st->fD8 == st->fC4[k] + 0x3C) {
                     p = (N_fn_80120950_p *)(self + off);
                     if (p->f88 != NULL) {
                         p->f88->f104 = c;
@@ -801,16 +799,14 @@ void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *ar
                         }
                         p = (SlgUnitShot *)SlgUnitShot_ctor(p, (s32) own30, chara, k + 0x4E20, e_, variant);
                     }
-                    slot = (SlgUnitShot **)((u8*)arg0 + k * 4);
-                    slot = (SlgUnitShot **)((u8*)slot + 0x88);
+                    slot = &arg0->f88_a[k];
                     *slot = p;
                 } else {
                     p = (SlgUnitShot *)GnkTask_New(0x124);
                     if (p != NULL) {
                         p = (SlgUnitShot *)SlgUnitShot_ctor(p, OWNI, chara, k + 0x4E20, 0, variant);
                     }
-                    slot = (SlgUnitShot **)((u8*)arg0 + k * 4);
-                    slot = (SlgUnitShot **)((u8*)slot + 0x88);
+                    slot = &arg0->f88_a[k];
                     *slot = p;
                 }
                 SlgUnitShot_SetSteps(*slot, &desc, 1);
@@ -930,16 +926,16 @@ void SlgUnitRikarittaStateAtkNormal_OnMessage(SlgUnitRikarittaStateAtkNormal *ar
                     }
                     p = (SlgUnitShot *)SlgUnitShot_ctor(p, (s32) own, chara, k + 0x4E20, e_, arg0->f60);
                 }
-                slot = (SlgUnitShot **) ((u8 *) arg0 + k * 4);
-                ((T_lbl_8056FF88 *)slot)->f88 = p;
-                SlgUnitShot_SetSteps(((T_lbl_8056FF88 *)slot)->f88, &desc, 1);
-                ((Vfn_80120BCC_3 *)(((T_lbl_8056FF88 *)slot)->f88))->fF8 = 0xC350;
-                p=(SlgUnitShot *)(((T_lbl_8056FF88 *)slot)->f88);
+                slot = &arg0->f88_a[k];
+                *slot = p;
+                SlgUnitShot_SetSteps(*slot, &desc, 1);
+                (*slot)->fF8 = 0xC350;
+                p=*slot;
                 p->f100 = 0xF;
                 p->f108 = 0;
-                ((Vfn_80120BCC_3 *)(((T_lbl_8056FF88 *)slot)->f88))->fFC = GetActorEffectId17888(OWN, 0x43, 9);
+                (*slot)->fFC = GetActorEffectId17888(OWN, 0x43, 9);
                 actorScale=chara->f298;
-                SlgUnitShot_ScatterTarget(((T_lbl_8056FF88 *)slot)->f88,actorScale);
+                SlgUnitShot_ScatterTarget(*slot,actorScale);
             }
         }
         arg0->f88->f104 = n + 9;

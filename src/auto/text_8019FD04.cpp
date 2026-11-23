@@ -428,7 +428,7 @@ M2C_UNK SlgRoot_dtor(s32 arg0, s32 arg1) {
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        SlgMsgNode_dtor((char *) arg0 + 0x34, 0);
+        { SlgRoot *self = (SlgRoot *)arg0; SlgMsgNode_dtor(&self->f34, 0); }
         GnkTask_dtor((void *) arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete((void *) arg0);

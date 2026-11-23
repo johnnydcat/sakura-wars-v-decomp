@@ -254,7 +254,7 @@ void MrsRender_Stop(MrsRender *arg0) {
 }
 void MrsRender_Phase2Pre(MrsRender *arg0) {
     if (arg0->f4 & 0x4000) {
-        ((volatile MrsRender *)arg0)->f4 &= ~0x40; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        { volatile MrsRender *v = arg0; v->f4 &= ~0x40; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     }
     if (arg0->fA8 != 0) {
         arg0->fA8 -= 1;

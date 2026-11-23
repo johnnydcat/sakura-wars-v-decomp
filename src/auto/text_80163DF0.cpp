@@ -223,12 +223,12 @@ void SlgArmsSmallNC_Phase2Pre(ResourceUpdate64154 *arg0) {
  if(!((s32)arg0->keys)) goto error;
  for(i=0,index=0,offset=0;i<arg0->count;index+=2,offset+=4,i++){
  next=index+1;
- M2C_FIELD(arg0->keys,s32*,offset)=GnuChunk_GetChildId(((s32)data),index);
+ *(s32 *)((u8 *)arg0->keys+offset)=GnuChunk_GetChildId(((s32)data),index);
  if(GnuChunk_GetChild(((s32)data),index)){
  created=GnkTask_New(0x5C);
  if(created){second=GnuChunk_GetChild(((s32)data),next);created=GnuSprite_ctor2(created,arg0,GnuChunk_GetChild(((s32)data),index),second);}
- M2C_FIELD(arg0->items,void**,offset)=created;
- if(!M2C_FIELD(arg0->items,void**,offset)) goto error;
+ *(void **)((u8 *)arg0->items+offset)=created;
+ if(!*(void **)((u8 *)arg0->items+offset)) goto error;
  }
  }
  arg0->state++;

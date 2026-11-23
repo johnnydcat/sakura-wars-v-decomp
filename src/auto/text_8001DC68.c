@@ -17,7 +17,10 @@ typedef struct S8001DF18 { S8001DF18_MEMBERS } S8001DF18;
     u8 p4[0x8]; \
     u16 fC; \
     u8 pE[0x6]; \
-    u32 f14;
+    u32 f14; \
+    u8 p18[0x8]; \
+    struct S8001E0A4_sub f20[1]; /* the sub chunk table, f14 entries */
+typedef struct S8001E0A4_sub { struct T_fn_8001E0A4_p *chunk; u32 f4; } S8001E0A4_sub;
 typedef struct S8001E0A4 { S8001E0A4_MEMBERS } S8001E0A4;
 #include "cls/AbkBase.h"
 /* pointee structs (pointer analysis, s58) */
@@ -114,39 +117,49 @@ void fn_8001DE18(AbkScene *arg0, u32 arg1, s8 arg2) {
     }
 }
 
+/* the message pool of AbkSetupABDA (.rodata lbl_803B7808) */
+typedef struct AbkSetupStrings {
+    char chunkNull[0x1F];
+    char wrong[0x1A];
+    char version[0x3C];
+    char kurleenVer[0x25];
+    char abdaVer[0x25];
+    char noPof0[0x1B];
+    u8 pad[6];
+} AbkSetupStrings;
 s32 AbkSetupABDA(S8001DF18 *arg0) {
-void IzWarning(u8 *,...);
+void IzWarning(const char *,...);
 void IzPof0Apply(s32,void *);
-extern u8 lbl_803B7808[];
+extern AbkSetupStrings lbl_803B7808;
 u32 version,report,swapped,chunkOffset,offset;
 u16 flags;
 T_fn_8001DF18_chunk *chunk;
 if(!arg0) {
-IzWarning(lbl_803B7808);
+IzWarning(lbl_803B7808.chunkNull);
 goto fail;
 }
 offset=arg0->f18;
 if(arg0->f0!=0x41424441) {
-IzWarning(lbl_803B7808+0x1F);
+IzWarning(lbl_803B7808.wrong);
 goto fail;
 }
 flags=arg0->fC;
 if(!(ABDA_SWAP16(flags)&0x100)) {
 version=arg0->f10;
 if(ABDA_SWAP32(version)!=0x77820D59) {
-IzWarning(lbl_803B7808+0x39);
-IzWarning(lbl_803B7808+0x75,0x131F0C6,1);
+IzWarning(lbl_803B7808.version);
+IzWarning(lbl_803B7808.kurleenVer,0x131F0C6,1);
 report=arg0->f10;
 swapped=((report<<8)&0xFF0000);
 swapped |= report<<24;
 swapped=(swapped&~0xFF00)|((report>>8)&0xFF00);
 swapped=(swapped&~0xFF)|(report>>24);
-IzWarning(lbl_803B7808+0x9A,swapped/100,swapped%100);
+IzWarning(lbl_803B7808.abdaVer,swapped/100,swapped%100);
 goto fail;
 }
 chunk=(T_fn_8001DF18_chunk *)((u8 *)arg0+ABDA_SWAP32(offset));
 if(chunk->f0!=0x504F4630) {
-IzWarning(lbl_803B7808+0xBF);
+IzWarning(lbl_803B7808.noPof0);
 goto fail;
 }
 chunkOffset=chunk->f8;
@@ -158,10 +171,6 @@ fail:
 return 0;
 }
 
-typedef struct V_fn_8001E0A4_arg0_arg1_8 {
-    u8 p0[0x20];
-    u8 * f20;
-} V_fn_8001E0A4_arg0_arg1_8;
 s32 AbkGetABDASubChunk(S8001E0A4 *arg0, u32 arg1) {
     s32 flags;
     u32 x;
@@ -172,10 +181,7 @@ s32 AbkGetABDASubChunk(S8001E0A4 *arg0, u32 arg1) {
         if (!(!ABDA_SWAP16(flags) & 0x100)) {
             x = arg0->f14;
             if (arg1 < ABDA_SWAP32(x)) {
-                {
-                V_fn_8001E0A4_arg0_arg1_8 *vV_fn_8001E0A4_arg0_arg1_8 = (V_fn_8001E0A4_arg0_arg1_8 *)((u8 *) arg0 + (arg1 * 8));
-                p = (T_fn_8001E0A4_p *)(vV_fn_8001E0A4_arg0_arg1_8->f20);
-                }
+                p = arg0->f20[arg1].chunk;
                 if (p != NULL) {
                     x = p->f8;
                     return (s32) (((u8 *)p) + ABDA_SWAP32(x));
@@ -195,10 +201,11 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-__declspec(section ".rodata") u8 lbl_803B7808[224] = 
-    "[Abk][Err]ABDA chunk is NULL.\n\0"
-    "[Abk][Err]ABDA is wrong.\n\0"
-    "[Abk][Err]ABDA(Acrobata Native Data) Version is incorrect.\n\0"
-    "[Abk][Err] -> Kurleen : Ver%8d R%d.\n\0"
-    "[Abk][Err] -> ABDA    : Ver%8d R%d.\n\0"
-    "[Abk][Err]Not found POF0.\n\0\0\0\0\0\0";
+__declspec(section ".rodata") AbkSetupStrings lbl_803B7808 = {
+    "[Abk][Err]ABDA chunk is NULL.\n",
+    "[Abk][Err]ABDA is wrong.\n",
+    "[Abk][Err]ABDA(Acrobata Native Data) Version is incorrect.\n",
+    "[Abk][Err] -> Kurleen : Ver%8d R%d.\n",
+    "[Abk][Err] -> ABDA    : Ver%8d R%d.\n",
+    "[Abk][Err]Not found POF0.\n",
+};

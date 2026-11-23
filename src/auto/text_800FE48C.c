@@ -1050,12 +1050,12 @@ M2C_UNK SlgUnitGaranLeftArm2Thinker_dtor(s32 arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void *p;
+    SlgUnitGaranLeftArm2Thinker *p;
 
-    p = (void *) arg0;
+    p = (SlgUnitGaranLeftArm2Thinker *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            SlgMsgNode_dtor((char *) p + 0x34, 0);
+            SlgMsgNode_dtor(&p->f34, 0);
             GnkTask_dtor(p, 0);
         }
         if (arg1 > 0) {

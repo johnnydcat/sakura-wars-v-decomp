@@ -4,7 +4,8 @@
 #include "nw4r/snd_PlayerHeap.h"
 
 /* nw4r::ut::LinkList<T, ofs>::GetPointerFromNode: the object a list node is embedded in */
-#define SND_NODE_OFFSET(T, member) ((u32) & (((T *)0)->member))
+#include "local/offsetof.h"
+#define SND_NODE_OFFSET(T, member) offsetof(T, member)
 #define SND_OBJ_FROM_NODE(T, member, node) ((T *)((u8 *)(node) - SND_NODE_OFFSET(T, member)))
 
 u8 lbl_8048C228[0x10] = { 0 };

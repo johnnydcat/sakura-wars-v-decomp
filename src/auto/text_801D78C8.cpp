@@ -52,21 +52,20 @@ typedef struct T_AdvNLips_StateLoad_p {
     s32 fF0;
 typedef struct T801D8234_obj { T801D8234_obj_MEMBERS } T801D8234_obj;
 /* T801D97B0_arg0: object behind fn_801D97B0:arg, fn_801D97B0:arg0 (inferred from its accesses, s51) */
+/* StrIdx801D: a (string, index) entry of the two lists at 0xA0 / 0xBC */
+typedef struct StrIdx801D { struct T_AdvNLips_PadChoiceText_value *str; s32 idx; } StrIdx801D;
 typedef struct T801D97B0_arg0 {
     u8 p0[0x8];
     u8 f8[0x8C];
     struct T801D97B0_arg0_f94 *f94;
     u8 p98[0x20];
     s32 fB8;
-    s32 fBC;
-    s32 fC0;
+    union { struct { s32 fBC; s32 fC0; }; StrIdx801D fBC_a[3]; };
 } T801D97B0_arg0;
 /* S801D797C: first parameter of AdvNLips_TextRefDtor */
 #define S801D797C_MEMBERS \
     struct AdvNLips *f0;
 typedef struct S801D797C { S801D797C_MEMBERS } S801D797C;
-/* StrIdx801D: a (string, index) entry of the two lists at 0xA0 / 0xBC */
-typedef struct StrIdx801D { struct T_AdvNLips_PadChoiceText_value *str; s32 idx; } StrIdx801D;
 /* S801D7D4C: first parameter of AdvNLips_SetCursorPos, fn_801D8234, fn_801D95DC, fn_801D974C */
 typedef struct S801D7D4C {
     u8 p0[0x4];
@@ -529,7 +528,7 @@ void fn_801D8234(T801D97B0_arg0 *arg0) {
         b=0;
         MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset),3,&b);
         obj=(T801D8234_obj *)MrsResSlot_GetParts(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+offset));
-        c=M2C_FIELD((u8 *)lbl_8044B848[arg0->fB8]+offset,s32 *,-12);
+        c=*(s32 *)((u8 *)lbl_8044B848[arg0->fB8]+offset-12);
         obj->fDC=MrsResSlot_Command1(root,0x102,&c);
     }
 }
@@ -1117,7 +1116,7 @@ void fn_801D97B0(T801D97B0_arg0 *arg) {
  id=p->fC0;
  sp10=0; off=id*4;
  MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+off),0x105,&sp10);
- object=((AdvMessage *)((u8*)arg0+id*8))->fBC;
+ object=(s32)arg0->fBC_a[id].str;
  if(object) value=object+12; else value=gIzEmptyString;
  spC=value;
  MrsResSlot_Command1(*(s32 *)((u8 *)&arg0->f94->f38->h[5]+off),0x101,&spC);

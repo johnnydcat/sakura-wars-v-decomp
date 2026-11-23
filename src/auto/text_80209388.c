@@ -2480,7 +2480,10 @@ void AdvScrInst_CameraGetPositionZ(S8020CB90 *arg0) {
     S_ReleaseObject09AF4_80209388 *obj;
     s32 count;
 
-    v.value.f = ((AdvMessage *)MrsGetUnit(0x1009))->f9C;
+    {
+        AdvMessage *msg = (AdvMessage *)MrsGetUnit(0x1009);
+        v.value.f = msg->f9C;
+    }
     v.obj = NULL;
     v.type = 1;
     arg0->f2BC |= 0x80;
@@ -3241,7 +3244,7 @@ void AdvScrInst_FuroSubaruBegin(S80209FC4 *arg0) {
         arg0->f2C0++;
     case 1:
         if (!(p->f4 & 0x80000000)) {
-            ((volatile Obj8040A4D0 *)p)->f4 |= 0x8000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            { volatile Obj8040A4D0 *v = (volatile Obj8040A4D0 *)p; v->f4 |= 0x8000; } /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             v.obj = NULL;
             v.value.i = 0;
             v.type = 0;

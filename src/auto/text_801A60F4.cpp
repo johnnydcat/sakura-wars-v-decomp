@@ -84,10 +84,10 @@ typedef struct T_lbl_8056FFBC {
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
-    void *f20; \
+    struct SlgStageRec *f20; /* the per-stage records */ \
     u8 p24[0x20]; \
     u32 f44; \
-    void *f48; \
+    struct T_fn_801A60F4_entry *f48; /* f44 entries */ \
     u8 p4C[0x76C]; \
     Pair8 f7B8[7][9]; /* per category: a 3x3 table */
 typedef struct Pair8 {
@@ -107,8 +107,11 @@ struct T_lbl_8056FFBC_f68 { T_lbl_8056FFBC_f68_MEMBERS };
 #define T_fn_801A60F4_entry_MEMBERS \
     u8 p0[0x80]; \
     s32 f80; \
-    u32 f84;
+    u32 f84; \
+    u8 p88[0x14];
 struct T_fn_801A60F4_entry { T_fn_801A60F4_entry_MEMBERS };
+/* one 0x17C-byte stage record (gSlgWork->f50->f20[i]) */
+typedef struct SlgStageRec { S8016A040 r; u8 p104[0x17C - sizeof(S8016A040)]; } SlgStageRec;
 #define T_fn_801A60F4_result_MEMBERS \
     u8 p0[0x2C]; \
     u32 f2C;
@@ -244,7 +247,7 @@ BOOL zero;
 count=gSlgWork->f50->f44;
 if(SlgGetBattleIndex(arg0->f34)==0x12){
 for(i=0;i<count;i++){
-entry=(T_fn_801A60F4_entry *)((u8 *)gSlgWork->f50->f48+i*0x9C);
+entry=&gSlgWork->f50->f48[i];
 if(arg0->f454==3 && entry->f80==3 && entry->f84==arg0->f458)return (s32)entry;
 }
 }
@@ -262,7 +265,7 @@ result=(T_fn_801A60F4_result *)HyColl_QuerySegment(world,(u8 *)SlgUnit_GetTeamDa
 if(!result)return 0;
 id=result->f2C;
 for(i=0;i<count;i++){
-entry=(T_fn_801A60F4_entry *)((u8 *)gSlgWork->f50->f48+i*0x9C);
+entry=&gSlgWork->f50->f48[i];
 if(((u32)entry->f80)==arg0->f454 && entry->f84==id)return (s32)entry;
 }
 return 0;
@@ -350,7 +353,7 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
 
     id = self->f84;
     if (gSlgWork->f50 != NULL) {
-        entry = (S8016A040 *)((u8 *) gSlgWork->f50->f20 + id * 0x17C);
+        entry = &gSlgWork->f50->f20[id].r;
     } else {
         entry = 0;
     }

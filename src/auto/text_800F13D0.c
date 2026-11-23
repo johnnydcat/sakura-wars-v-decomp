@@ -3,27 +3,14 @@
 #include "cls/GameGlobals.h"
 #include "cls/GnuMdlInfo.h"
 #include "cls/S801B3040.h"
-/* S_GetParam_800F14E4_800F13D0: first parameter of GetParam_800F14E4 */
-#define S_GetParam_800F14E4_800F13D0_MEMBERS \
-    u8 p0[0x21C]; \
-    GnuMdlInfo *f21C;
-typedef struct S_GetParam_800F14E4_800F13D0 { S_GetParam_800F14E4_800F13D0_MEMBERS } S_GetParam_800F14E4_800F13D0;
 #include "cls/S801A67E0.h"
+#include "cls/SlgFreeCursorUnit.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_fn_800F14E4_owner T_fn_800F14E4_owner;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     void *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_fn_800F14E4_owner_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0xB8]; \
-    u8 f150; \
-    u8 p151[0x31B]; \
-    u8 *f46C;
-struct T_fn_800F14E4_owner { T_fn_800F14E4_owner_MEMBERS };
 extern const f32 lbl_803BC2B8[];
 
 extern void *SlgUnitDoukokuEStateAtkNormal_vtbl[];
@@ -188,7 +175,7 @@ static inline void *GetCamera_800F14E4(void) {
     return NULL;
 }
 
-static inline s32 GetParam_800F14E4(S_GetParam_800F14E4_800F13D0 *owner, s32 key) {
+static inline s32 GetParam_800F14E4(SlgFreeCursorUnit *owner, s32 key) {
     u32 SlgUnit_RemapResId(void *, s32);
     GnuMdlInfo *table;
     GnuMdlInfo_entry *entry;
@@ -207,13 +194,9 @@ static inline s32 GetParam_800F14E4(S_GetParam_800F14E4_800F13D0 *owner, s32 key
     return 0;
 }
 
-typedef struct T_fn_800F14E4_owner_2 {
-    u8 pad0[0x90];
-    s32 f90;
-} T_fn_800F14E4_owner_2;
 void SlgUnitDoukokuEStateAtkNormal_Hit(void *arg0) {
     typedef struct { s32 v[4]; } Vec4;
-    typedef struct { u8 pad[0x4C]; u8 *owner; u8 pad2[0x10]; u32 mode; } Self;
+    typedef struct { u8 pad[0x4C]; SlgFreeCursorUnit *owner; u8 pad2[0x10]; u32 mode; } Self;
     M2C_UNK SlgUnitSys_AddDamage(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK SlgUnitSys_FlushDamage(void *, s32);
@@ -234,7 +217,7 @@ void SlgUnitDoukokuEStateAtkNormal_Hit(void *arg0) {
     Vec4 dir;
     Vec4 tmp;
     f32 mtx[12];
-    T_fn_800F14E4_owner *owner;
+    SlgFreeCursorUnit *owner;
     u8 *matrix;
     u32 value;
     void *obj;
@@ -258,22 +241,22 @@ void SlgUnitDoukokuEStateAtkNormal_Hit(void *arg0) {
         return;
     }
     SlgUnitSys_FlushDamage(obj, 0);
-    owner=(T_fn_800F14E4_owner *)(self->owner);
+    owner=self->owner;
     if ((owner->f94 == 0x68 && self->mode <= 1) || (owner->f94 == 0x70 && self->mode <= 3)) {
         if (self->mode == 0 || self->mode == 2) {
-u8 *src=owner->f46C; if(src) {SlgUnit_UpdateTransform(src);matrix=src+0x150;} else {SlgUnit_UpdateTransform((unsigned char *)owner);matrix=&owner->f150;}
+SlgFreeCursorUnit *src=owner->f46C_p; if(src) {SlgUnit_UpdateTransform(src);matrix=src->f150;} else {SlgUnit_UpdateTransform(owner);matrix=owner->f150;}
             IzMtx_CopyRotY(mtx, matrix, -0x4000);
             IzMtx_Inverse(mtx, mtx);
         } else {
-u8 *src=owner->f46C; if(src) {SlgUnit_UpdateTransform(src);matrix=src+0x150;} else {SlgUnit_UpdateTransform((unsigned char *)owner);matrix=&owner->f150;}
+SlgFreeCursorUnit *src=owner->f46C_p; if(src) {SlgUnit_UpdateTransform(src);matrix=src->f150;} else {SlgUnit_UpdateTransform(owner);matrix=owner->f150;}
             IzMtx_Inverse(mtx, matrix);
         }
         base = lbl_803BC2B8[self->mode];
-        value = GetParam_800F14E4((S_GetParam_800F14E4_800F13D0 *)self->owner, self->mode + 0x1B);
+        value = GetParam_800F14E4(self->owner, self->mode + 0x1B);
         for (i = 0; i < count; list++, i++) {
             actor = *list;
             distance = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
-            IzVec_Sub(&tmp, ((u8 *)actor) + 0xBC, self->owner + 0xBC);
+            IzVec_Sub(&tmp, &actor->fBC, &self->owner->fBC);
             dir = tmp;
             IzMtx_MultVecRot(&dir, mtx, &dir);
             rawi = IzAtan2Idx(*(f32 *) &dir.v[0], *(f32 *) &dir.v[2]);
@@ -307,11 +290,8 @@ u8 *src=owner->f46C; if(src) {SlgUnit_UpdateTransform(src);matrix=src+0x150;} el
                 break;
             }
             angle = base + offset;
-            {
-            T_fn_800F14E4_owner_2 *vT_fn_800F14E4_owner_2 = (T_fn_800F14E4_owner_2 *)self->owner;
-            SlgUnitSys_AddDamage(obj, vT_fn_800F14E4_owner_2->f90, actor->f90, 0, 1,
+            SlgUnitSys_AddDamage(obj, self->owner->f90, actor->f90, 0, 1,
                 angle, distance, lbl_805723E0);
-            }
             eff = SlgUnit_CreateAbkFromDesc(self->owner, value, self->mode + 0x2774, 0);
             if (eff != NULL) {
                 eff->fFC = angle;
@@ -324,8 +304,8 @@ u8 *src=owner->f46C; if(src) {SlgUnit_UpdateTransform(src);matrix=src+0x150;} el
             actor = *list;
             offset = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
             angle = actor->f264;
-            SlgUnitSys_AddDamage(obj, ((T_fn_800F14E4_owner_2 *)self->owner)->f90, actor->f90, 0, 1,
-                height + lbl_805723E4 * (IzVecDistance(self->owner + 0xBC, ((u8 *)actor) + 0xBC) - angle),
+            SlgUnitSys_AddDamage(obj, self->owner->f90, actor->f90, 0, 1,
+                height + lbl_805723E4 * (IzVecDistance(&self->owner->fBC, &actor->fBC) - angle),
                 offset, lbl_805723E0);
         }
     }

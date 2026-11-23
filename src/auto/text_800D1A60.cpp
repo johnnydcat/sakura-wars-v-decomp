@@ -922,51 +922,48 @@ M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
 u32 SysPlayTimeHours(u32);
 u32 SysPlayTimeMinutes(u32);
 u32 offset=arg2*4;
-u32 base=(u32)arg0+arg1*32+0x90;
+s32 *base=arg0->f90_a[arg1];
 u32 number=arg2+arg1*8+1;
 T_fn_800D2ECC_entry *entry;
 u32 col,row;
 u32 rowbase;
 u32 a,b;
 s32 state;
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,100,(s8)(number/10));
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,101,(s8)(number%10));
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,100,(s8)(number/10));
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,101,(s8)(number%10));
 row=arg1*128; col=arg2*16;
 rowbase=(u32)arg0+row;
 entry=(T_fn_800D2ECC_entry *)(rowbase+col);
-state=entry->f150;
+state=arg0->f150[arg1][arg2].f0;
 switch(state) {
 case 0:
-fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,8);
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,102,2);
+fn_8001B7E4(*(s32 *)((u8 *)base+offset),1,102,8);
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,102,2);
 break;
 case 8:
-fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,(s8)(state-1));
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,102,1);
+fn_8001B7E4(*(s32 *)((u8 *)base+offset),1,102,(s8)(state-1));
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,102,1);
 break;
 default:
-fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,(s8)(state-1));
+fn_8001B7E4(*(s32 *)((u8 *)base+offset),1,102,(s8)(state-1));
 }
 if(entry->f150) {
 rowbase=(u32)arg0+row;
 entry=(T_fn_800D2ECC_entry *)(rowbase+col);
 a=SysPlayTimeHours(entry->f154);
 b=SysPlayTimeMinutes(entry->f154);
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,103,(s8)(a/10));
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,104,(s8)(a%10));
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,106,(s8)(b/10));
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,107,(s8)(b%10));
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,103,(s8)(a/10));
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,104,(s8)(a%10));
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,106,(s8)(b/10));
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,107,(s8)(b%10));
 } else {
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,103,10);
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,104,10);
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,106,10);
-fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,107,10);
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,103,10);
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,104,10);
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,106,10);
+fn_8001B8D0(*(s32 *)((u8 *)base+offset),1,107,10);
 }
 }
 
-typedef struct T800D3114_e {
-    s32 f0;
-} T800D3114_e;
 void fn_800D3114(Obj803ED060 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
 u32 SysPlayTimeHours(u32);
@@ -978,17 +975,16 @@ u32 a,b;
 fn_8001B8D0(*base,1,200,(s8)(number/10));
 fn_8001B8D0(*base,1,201,(s8)(number%10));
 row=arg2*128; col=arg3*16;
-rowbase=(u32)arg0+row;
-tab=rowbase+0x150;
-T800D3114_e *vT800D3114_e = (T800D3114_e *)(tab+col);
-if(vT800D3114_e->f0) {
-fn_8001B7E4(*base,1,202,(s8)(vT800D3114_e->f0-1));
-if(vT800D3114_e->f0==8) fn_8001B8D0(*base,1,202,1);
+tab=(u32)arg0->f150+row;
+Obj803ED060_cell *cell = (Obj803ED060_cell *)(tab+col);
+if(cell->f0) {
+fn_8001B7E4(*base,1,202,(s8)(cell->f0-1));
+if(cell->f0==8) fn_8001B8D0(*base,1,202,1);
 else fn_8001B8D0(*base,1,202,0);
 rowbase=(u32)arg0+row;
 ent=(T_fn_800D3114_ent *)(rowbase+col);
 fn_8001B8D0(*base,1,208,(s8)ent->f158);
-fn_8001B7E4(*base,1,209,(s8)(vT800D3114_e->f0-1));
+fn_8001B7E4(*base,1,209,(s8)(cell->f0-1));
 rowbase=(u32)arg0+row;
 ent=(T_fn_800D3114_ent *)(rowbase+col);
 a=SysPlayTimeHours(ent->f154);
@@ -1032,20 +1028,16 @@ void fn_800D3434(Obj803ED060 *arg0) {
 
     f32 matrix[12];
     Vec4B111C pos;
-    u8 *rowptr;
-    T_fn_800D3968_slot *slot;
     u32 row, col;
     f32 zero,dy,dx,x,y;
     (void)0.0f; /* pool order: 0.0f is created before 2.0f and 11.0f */
     dx=2.0f; dy=11.0f; zero=0.0f;
-    rowptr=(u8*)arg0;
-    for(row=0;row<6;row++,rowptr+=32) {
+    for(row=0;row<6;row++) {
         x=0.0f; y=x;
         IzMtx_Identity(matrix);
-        slot=(T_fn_800D3968_slot *)rowptr;
-        for(col=0;col<8;col++,slot = (T_fn_800D3968_slot *)(slot->f4)) {
+        for(col=0;col<8;col++) {
             VMotion *obj=SysDiamantePlayer_NewPlayer(arg0->f64,1);
-            slot->f90=obj;
+            arg0->f90_a[row][col]=(s32)obj;
             IzMtx_Copy((unsigned long)obj->f10, (unsigned long)matrix);
             x-=dx; y-=dy;
             IzMtx_Identity(matrix);
@@ -1053,10 +1045,10 @@ void fn_800D3434(Obj803ED060 *arg0) {
             pos.x=x; pos.y=y; pos.z=zero;
             IzMtx_CopyTranslate(matrix,matrix,&pos);
             if(row==((u32)arg0->f58)) {
-                MotionCall03((VMotion *)(slot->f90),-1,1);
+                MotionCall03((VMotion *)arg0->f90_a[row][col],-1,1);
                 fn_800D2ECC(arg0,row,col);
-                if(col!=((u32)arg0->f54)) fn_800D8C1C(slot->f90,lbl_803B9FB0,1,-1,6);
-            } else MotionCall06((VMotion *)(slot->f90),-1);
+                if(col!=((u32)arg0->f54)) fn_800D8C1C((void *)arg0->f90_a[row][col],lbl_803B9FB0,1,-1,6);
+            } else MotionCall06((VMotion *)arg0->f90_a[row][col],-1);
         }
     }
 }
@@ -1282,24 +1274,19 @@ void fn_800D3F40(Obj803ED060 *arg0) {
     fn_800D3C6C(arg0, 0);
 }
 
-typedef struct T800D3F94_e_2 {
-    u8 p0[0x70];
-    s32 f70;
-} T800D3F94_e_2;
 void fn_800D3F94(Obj803ED060 *arg0) {
 
-s32 off;
 u32 j;
 u32 i;
 D3F94Obj *child;
 fn_8001B480(arg0->f6C,10,1,5);
-i=0;off=0;
+i=0;
 do {
 if(i==((u32)arg0->f54))
-fn_800D8C1C(((T_fn_800D3968_slot *)(off+(u32)arg0+(arg0->f58<<5)))->f90,lbl_803B9FB0,1,-1,5);
+fn_800D8C1C((void *)arg0->f90_a[arg0->f58][i],lbl_803B9FB0,1,-1,5);
 else
-fn_800D8C1C(((T_fn_800D3968_slot *)(off+(u32)arg0+(arg0->f58<<5)))->f90,lbl_803B9FB0,1,-1,11);
-i++;off+=4;
+fn_800D8C1C((void *)arg0->f90_a[arg0->f58][i],lbl_803B9FB0,1,-1,11);
+i++;
 }while(i<8);
 j=0;
 do {

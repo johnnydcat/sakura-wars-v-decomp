@@ -49,7 +49,8 @@ typedef struct T_fn_8007823C_table T_fn_8007823C_table;
 struct T_lbl_8056FE00 { T_lbl_8056FE00_MEMBERS };
 #define T_fn_8007752C_temp_r3_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    char fC[1]; /* the text */
 struct T_fn_8007752C_temp_r3 { T_fn_8007752C_temp_r3_MEMBERS };
 #define T_fn_8007823C_table_MEMBERS \
     u32 f0; \
@@ -88,7 +89,7 @@ M2C_UNK IzFree(void *, s32);
 typedef struct RefCounted80076DB4 { u8 p0[0x8]; s32 f8; } RefCounted80076DB4;
 #define REF_RELEASE(o) do { void *ref_ = (o); if (ref_ != NULL) { RefCounted80076DB4 *vRefCounted80076DB4 = (RefCounted80076DB4 *)ref_; s32 cnt_ = vRefCounted80076DB4->f8 - 1; vRefCounted80076DB4->f8 = cnt_; if (cnt_ == 0) IzFree(ref_, 0); } } while (0)
 #define REF_SET(dst, src) do { void *new_; REF_RELEASE(dst); new_ = (src); RefCounted80076DB4 *vRefCounted80076DB42 = (RefCounted80076DB4 *)new_; if (new_ != NULL) vRefCounted80076DB42->f8++; (dst) = new_; } while (0)
-#define REF_STR(o) ((o) != NULL ? (void *)((u8 *)(o) + 0xC) : gIzEmptyString)
+#define REF_STR(o) ((o) != NULL ? (void *)((T_fn_8007752C_temp_r3 *)(o))->fC : gIzEmptyString)
 extern void *gIzEmptyString;
 
 extern u8 *lbl_8056FE00;
@@ -610,16 +611,16 @@ s32 GnkBufferHeapAlloc(s32,s32); void GnkBufferHeapFree(s32);
 void GnkTagErrorf(s32,void *,...); M2C_UNK IzString_Format(void **,char *,...);
 M2C_UNK IzFree(void *,M2C_UNK);
 extern u8 lbl_8043BBF8[]; extern char lbl_8056F048[6];  extern void *gIzEmptyString;
-void *sp8; T_fn_8007752C_temp_r3 *obj; s32 size; u8 *base=((u8 *)"file read error"); s32 result;
-sp8=NULL;
-IzString_Format(&sp8,lbl_8056F048,lbl_8043BBF8,arg1);
-size=fn_8000EB9C(sp8 ? (u8*)sp8+12 : gIzEmptyString);
-if(size<0) {GnkTagErrorf(arg0,base+0x98); obj=(T_fn_8007752C_temp_r3 *)sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
+T_fn_8007752C_temp_r3 *sp8; T_fn_8007752C_temp_r3 *obj; s32 size; u8 *base=((u8 *)"file read error"); s32 result;
+sp8=0;
+IzString_Format((void **)&sp8,lbl_8056F048,lbl_8043BBF8,arg1);
+size=fn_8000EB9C(sp8 ? (void *)sp8->fC : gIzEmptyString);
+if(size<0) {GnkTagErrorf(arg0,base+0x98); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
 result=GnkBufferHeapAlloc(size,0);
-if(result==0) {GnkTagErrorf(arg0,base+0xAC); obj=(T_fn_8007752C_temp_r3 *)sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
-if(!GnkDebugHstFileLoad(sp8 ? (u8*)sp8+12 : gIzEmptyString,result)) {
-GnkTagErrorf(arg0,base+0xC8); GnkBufferHeapFree(result); obj=(T_fn_8007752C_temp_r3 *)sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
-obj=(T_fn_8007752C_temp_r3 *)sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return result;
+if(result==0) {GnkTagErrorf(arg0,base+0xAC); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
+if(!GnkDebugHstFileLoad(sp8 ? (void *)sp8->fC : gIzEmptyString,result)) {
+GnkTagErrorf(arg0,base+0xC8); GnkBufferHeapFree(result); obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return 0;}
+obj=sp8; if(obj != NULL) { if(--obj->f8==0) IzFree(obj,0); } return result;
 }
 
 s32 MrsGrLoader_IsExist(s32 arg0) {
@@ -629,17 +630,17 @@ s32 MrsGrLoader_IsExist(s32 arg0) {
     M2C_UNK IzString_Format(void **, char *, ...);
     extern char lbl_8056F050[7];
     extern void *gIzEmptyString;
-    void *sp8;
+    T_fn_8007752C_temp_r3 *sp8;
     T_fn_8007752C_temp_r3 *obj;
     s32 count;
 
     if (fn_8000D5CC() != 2) {
         return -1;
     }
-    sp8 = NULL;
-    IzString_Format(&sp8, lbl_8056F050, arg0);
-    if (ROFS_IsExistFile(sp8 != NULL ? (char *) sp8 + 0xC : gIzEmptyString) != 0) {
-        obj = (T_fn_8007752C_temp_r3 *)sp8;
+    sp8 = 0;
+    IzString_Format((void **)&sp8, lbl_8056F050, arg0);
+    if (ROFS_IsExistFile(sp8 != NULL ? (void *)sp8->fC : gIzEmptyString) != 0) {
+        obj = sp8;
         if (obj != NULL) {
             count = obj->f8 - 1;
             obj->f8 = count;
@@ -649,7 +650,7 @@ s32 MrsGrLoader_IsExist(s32 arg0) {
         }
         return 1;
     }
-    obj = (T_fn_8007752C_temp_r3 *)sp8;
+    obj = sp8;
     if (obj != NULL) {
         count = obj->f8 - 1;
         obj->f8 = count;
@@ -665,7 +666,7 @@ s32 MrsGrLoader_MakeBindKey(MrsGrLoader *,u16 *,s32,u32,u32);
 u16 key;
 u16 raw;
 u32 value;
-u8 *entries;
+Row4_u16 *entries;
 s32 high;
 u32 searchKey;
 s32 mid,low;
@@ -680,13 +681,13 @@ T_lbl_8056FE00 *vT_lbl_8056FE002 = (T_lbl_8056FE00 *)lbl_8056FE00;
 table=(T_fn_8007823C_table *)(lbl_8056FE00+Swap32_8007823C(vT_lbl_8056FE002->f8));
 count=table->f0;
 offset=table->f4;
-entries=((u8 *)table)+Swap32_8007823C(offset);
+entries=(Row4_u16 *)(((u8 *)table)+Swap32_8007823C(offset));
 high=Swap32_8007823C(count)-1;
 while(low<=high) {
 mid=(low+high)/2;
-raw=((Row4_u16 *)entries)[mid].a[0];
+raw=entries[mid].a[0];
 value=(raw>>8)|(raw<<8);
-if(searchKey==(u16)value) return entries+mid*8;
+if(searchKey==(u16)value) return (u8 *)entries + mid * 8;
 if((u16)value<searchKey) low=mid+1;
 if((u16)value>=searchKey) high=mid-1;
 }

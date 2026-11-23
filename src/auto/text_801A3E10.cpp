@@ -71,7 +71,8 @@ struct GnuGro3_f58 { GnuGro3_f58_MEMBERS };
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
 #define S801A54EC_f1BC_MEMBERS \
-    u8 p0[0x8]; \
+    s32 f0; \
+    u8 p4[0x4]; \
     u8 f8; \
     u8 p9[0x43]; \
     f32 f4C;
@@ -269,10 +270,6 @@ M2C_UNK GnkDeleteArray(void *);
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct V_fn_801A3E10_arg0_var_r26 {
-    u8 p0[0x1F0];
-    void* f1F0;
-} V_fn_801A3E10_arg0_var_r26;
 void *SlgUnit_ctor(SlgUnit *arg0, s32 arg1, s32 arg2, s32 arg3, Obj80406E20_f240 *arg4) {
     SlgUnit *self = arg0;
 M2C_UNK GnkTask_ctor2(void*,s32);M2C_UNK SlgMsgNode_ctor(s32,s32);void SlgCollisionObj_ctor(void*,s32);
@@ -311,7 +308,6 @@ extern void *SlgUnit_vtbl[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
     s32 var_r0_5;
     s32 var_r0_6;
     s32 var_r0_7;
-    s32 var_r26;
     s32 var_r3_3;
     s32 var_r4;
     s32 var_r4_2;
@@ -517,16 +513,14 @@ mode2:
         arg0->fA4 = (s32) (arg0->fA4 | 0x200000);
 modeDone:
     var_r25 = (u32)(0U);
-    var_r26 = (s32)(0);
 loop_16:
     var_r3 = (void *)(GnkNew(0x40));
     if (var_r3 != 0) {
         var_r3 = (void *)(HyCollider_ctor(var_r3));
     }
-    ((V_fn_801A3E10_arg0_var_r26 *)(((u8*)arg0 + var_r26)))->f1F0 = var_r3;
+    arg0->f1F0[var_r25] = var_r3;
     if (var_r3 != 0) {
         var_r25 += 1;
-        var_r26 += 4;
         if (var_r25 >= 0xAU) {
             var_r3_2 = (void *)(GnkNew(0x150));
             if (var_r3_2 != 0) {
@@ -783,7 +777,9 @@ void fn_801B2E58(void*);
 void SlgUnit_ClearResRemap(void*);
 
 typedef struct T_fn_801A4820_walk { u8 p0[0x4]; u8 f4[0x1EC]; Obj80406E20V *f1F0; } T_fn_801A4820_walk;
+typedef struct SlgUnitResEnt { Obj80406E20V *obj; s32 a; s32 b; } SlgUnitResEnt;
 void SlgUnit_Release(SlgUnit *arg0){
+
     Obj80406E20V *self = (Obj80406E20V *)arg0;
 Obj80406E20V *p; Obj80406E20V *p400,*p464,*p460,*p1ac,*p1a8,*p1f0,*p4bc;Obj803DFE00V *d;DelObj4 *d4;s32 offset;u32 i;T_fn_801A4820_walk *walk;
 p=(Obj80406E20V *)arg0->f468;if(p){p->m800074F8();arg0->f468=0;}
@@ -797,8 +793,8 @@ p460=(Obj80406E20V *)arg0->f460;if(p460){p460->m800074F8();arg0->f460=0;}
 {d=(Obj803DFE00V *)arg0->f21C;if(d){delete d;arg0->f21C=0;}}
 if(arg0->f1AC){
 for(i=0,offset=0;i<((u32)arg0->f1B0);offset+=12,i++){
-p1ac=M2C_FIELD(arg0->f1AC,Obj80406E20V**,offset);
-if(p1ac){p1ac->m803ABC68();M2C_FIELD(arg0->f1AC,s32*,offset)=0;}
+p1ac=((SlgUnitResEnt *)(arg0->f1AC+offset))->obj;
+if(p1ac){p1ac->m803ABC68();((SlgUnitResEnt *)(arg0->f1AC+offset))->obj=0;}
 }
 if(arg0->f1AC){GnkDeleteArray(arg0->f1AC);arg0->f1AC=0;}
 }
@@ -1081,7 +1077,7 @@ typedef struct V_fn_801A54EC_arg0 {
     u8 pB4[0xF4];
     struct HyObject *f1A8;
     u8 p1AC[0x10];
-    struct HyObject *f1BC;
+    struct S801A54EC_f1BC *f1BC;
     u8 p1C0[0x8];
     f32 f1C8;
     u8 p1CC[0x4];
@@ -1097,9 +1093,8 @@ void SlgUnit_Phase1Post(Obj80406E20V *arg0) {
     HyObject *p;
     f32 current;
     if (arg0->m801C03C4()!=0) {
-        p=self->f1BC;
-        if (((S801A54EC_f1BC *)p)->f8==0) ready=0;
-        else ready=p->f0;
+        if (self->f1BC->f8==0) ready=0;
+        else ready=self->f1BC->f0;
         if (ready!=0) {
             bits=self->fB0;
             blocked=0;

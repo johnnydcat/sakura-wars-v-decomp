@@ -5,9 +5,11 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T_T_Obj803E64B8_2C_0: what T_Obj803E64B8_2C.f0 points to (struct conversion, step 5) */
+typedef struct AbkTarget { u32 f0; } AbkTarget;
+typedef struct AbkRec { u32 f0; AbkTarget *f4; } AbkRec;
 #define T_T_Obj803E64B8_2C_0_MEMBERS \
     u32 f0; \
-    u32 f4;
+    AbkRec **f4;
 typedef struct T_T_Obj803E64B8_2C_0 { T_T_Obj803E64B8_2C_0_MEMBERS } T_T_Obj803E64B8_2C_0;
 /* T_Obj803E64B8_2C: what AbkAction702.f2C points to (struct conversion, step 5) */
 #define T_Obj803E64B8_2C_MEMBERS \
@@ -31,14 +33,10 @@ typedef struct AbkAction702 {
 } AbkAction702;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E64B8_f30 Obj803E64B8_f30;
-typedef struct T_fn_8004B8A0_arg0 T_fn_8004B8A0_arg0;
 #define Obj803E64B8_f30_MEMBERS \
     u8 p0[0x1C]; \
     struct Obj803E64B8_f30 *f1C;
 struct Obj803E64B8_f30 { Obj803E64B8_f30_MEMBERS };
-#define T_fn_8004B8A0_arg0_MEMBERS \
-    u32 f0;
-struct T_fn_8004B8A0_arg0 { T_fn_8004B8A0_arg0_MEMBERS };
 extern void *AbkAction702_vtbl[16];
 
 extern s32 gAbkWorkHeap;
@@ -161,7 +159,7 @@ void AbkAction702_CalcUpdate(AbkAction702 *arg0) {
     }
 }
 
-void AbkAction702_CalcHold(T_fn_8004B8A0_arg0 *arg0) {
+void AbkAction702_CalcHold(AbkAction702 *arg0) {
     M2C_UNK fn_80022D84(void *);
 
     if (fn_80022D84(arg0) == 0) {
@@ -178,7 +176,6 @@ void AbkAction702_CalcPost(AbkAction702 *arg0) {
  u32 raw;
  T_Obj803E64B8_2C *data;
  u32 flags;
- u32 off;
  u32 count;
  u32 i;
  u32 val;
@@ -195,15 +192,12 @@ void AbkAction702_CalcPost(AbkAction702 *arg0) {
  vb=*(f32 *)&ub;
  value=fn_80023768(arg0->f34,ABDA_SWAP32(raw),vb,va);
  i = 0;
- off = 0;
  val = arg0->f2C->f0->f0;
  count = ABDA_SWAP32(val);
  while (i < count) {
-  val = ((T_fn_8004B8A0_arg0 *)((u8 *) arg0->f2C->f0->f4 + off))->f0;
-  val = M2C_FIELD((u8 *) ((T_fn_8004B8A0_arg0 *)((u8 *) val + 4))->f0, u32 *, 0);
+  val = arg0->f2C->f0->f4[i]->f4->f0;
   obj = (Obj803E5180V *)arg0->f30;
   obj->m800233D8(ABDA_SWAP32(val), value);
-  off += 4;
   i += 1;
  }
 }

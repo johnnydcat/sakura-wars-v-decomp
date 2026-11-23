@@ -3,6 +3,11 @@
 #include "nw4r/snd_EnvGenerator.h"
 #include "nw4r/snd_DvdSoundArchive.h"
 #include "nw4r/snd_BasicSound.h"
+
+/* nw4r::ut::LinkList<T, ofs>::GetPointerFromNode: the object a list node is embedded in */
+#include "local/offsetof.h"
+#define SND_NODE_OFFSET(T, member) offsetof(T, member)
+#define SND_OBJ_FROM_NODE(T, member, node) ((T *)((u8 *)(node) - SND_NODE_OFFSET(T, member)))
 const volatile f32 VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator = -90.4f; /* nw4r::snd::detail::EnvGenerator::VOLUME_INIT */
 M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(SndLinkList *, SndLinkListNode *); /* C linkage for the C++ code below too */
  /* C linkage: the game calls these symbols by these names */
@@ -541,7 +546,7 @@ s32 AppendSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10Ba
     new_var = arg0;
     for (node = arg0->mSoundList.mNode.mNext; node != &new_var->mSoundList.mNode; node = node->mNext)
     {
-      BasicSound *candidate = (BasicSound *)((u8 *)node - 0x108); /* container of mExtSoundPlayerPlayLink */
+      BasicSound *candidate = SND_OBJ_FROM_NODE(BasicSound, mExtSoundPlayerPlayLink, node);
       sum = candidate->mPriority;
       sum += candidate->mAmbientParam.priority;
       p = (sum > 127) ? (127) : ((sum < 0) ? (0) : (sum));
@@ -597,7 +602,7 @@ s32 detail_CanPlaySound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(ExternalSound
         list = arg0;
         node = arg0->mSoundList.mNode.mNext;
         while (node != &list->mSoundList.mNode) {
-            BasicSound *obj = (BasicSound *)((u8 *)node - 0x108); /* container of mExtSoundPlayerPlayLink */
+            BasicSound *obj = SND_OBJ_FROM_NODE(BasicSound, mExtSoundPlayerPlayLink, node);
             sum = obj->mPriority;
             sum += obj->mAmbientParam.priority;
             priority = sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);

@@ -484,7 +484,8 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
                 ((Obj803DFE00V *)p)->m800074F8();
                 arg0->f50 = 0;
             }
-            if (((Obj80405F50_f48_f64 *)((s32)gSlgWork->f64))->f1C) {
+            if (gSlgWork->f64->f1C) {
+
  arg0->f4C++;
     case 15:
             p = (SlgFile *)GnkTask_New(0x58);
@@ -510,7 +511,7 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
         }
     case 17:
             arg0->f4C = 0x11;
-            Obj80405F50_f48_f64 *vObj80405F50_f48_f64 = (Obj80405F50_f48_f64 *)((s32)gSlgWork->f64);
+            Obj80405F50_f48_f64 *vObj80405F50_f48_f64 = gSlgWork->f64;
             SlgUnitCursor_SetEnable((void *)((s32)arg0->f88->f54), vObj80405F50_f48_f64->f74);
             SlgUnitSys_MappingUnit(arg0->f88);
             arg0->f54 |= 4;
@@ -704,8 +705,8 @@ if(!lbl_8056FF6C){
 s32 idx; T_lbl_8056FF68 *base;
 base=gSlgFlag; idx=base->f8;
 if(!lbl_8056FF6C){
-u32 v; s32 off=(idx+0xB0)*4; v=M2C_FIELD(base,u32*,off);
-if(!lbl_8056FF6C)M2C_FIELD(base,u32*,off)=(v&~15)|(arg3&15);
+u32 v; u32 off=(idx+0xB0)*4; v=base->uw[off/4];
+if(!lbl_8056FF6C)base->uw[off/4]=(v&~15)|(arg3&15);
 }}
 changed=1;
 }

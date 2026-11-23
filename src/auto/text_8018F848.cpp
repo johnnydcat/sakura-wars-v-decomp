@@ -71,11 +71,12 @@ typedef struct T_8018F848_11 T_8018F848_11;
     u8 p60[0x4]; \
     void *f64;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
+typedef struct T_lbl_8056FFBC_f50 { u8 p0[0x1E8]; s32 f1E8; s32 f1EC; u8 p1F0[0x64]; s16 f254; u8 p256[0x73E]; f32 f994; } T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x3C];
     s32 f3C;
     u8 p40[0x10];
-    struct SlgFreeCursorUnit *f50;
+    struct T_lbl_8056FFBC_f50 *f50;
     u8 p54[0x10];
     struct SlgGarden *f64;
     u8 p68[0xB48];
@@ -129,17 +130,17 @@ struct T_Actor_SubResource_entry_f4 { T_Actor_SubResource_entry_f4_MEMBERS };
     s16 f27C;
 struct T_8018F848_11 { T_8018F848_11_MEMBERS };
 
-static inline void AdvanceMotion907C8(void **slot) {
+static inline void AdvanceMotion907C8(T_AdvanceMotion907C8_obj **slot) {
  extern T_lbl_8056FFC8 *gSlgRoot;
  
  s32 HyObject_GetFrameCount(s32);
  M2C_UNK HyObject_SetFrame(s32,f32);
  f32 delta,current,value,step;
  T_AdvanceMotion907C8_obj *obj;
- obj=(T_AdvanceMotion907C8_obj *)*slot; if(obj) {
+ obj=*slot; if(obj) {
  delta=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); current=obj->f4C;
  if(current+delta<((f32(*)(s32))HyObject_GetFrameCount)((s32)obj)-1.0f) {
- step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); value=((T_AdvanceMotion907C8_obj *)*slot)->f4C; value+=step;
+ step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); value=(*slot)->f4C; value+=step;
  } else value=((f32(*)(s32))HyObject_GetFrameCount)((s32)*slot)-1.0f;
  HyObject_SetFrame((s32)*slot,value);
  }
@@ -333,31 +334,27 @@ void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0) {
         arg0->f70 = arg0->f4C->f238_p->f27C;
     }
     if (Actor_IsZero(arg0->f4C)) {
-        p = gSlgWork->f50;
-        if (p == NULL) {
+        if (gSlgWork->f50 == NULL) {
             v = 0;
         } else {
-            v = p->f1E8;
+            v = gSlgWork->f50->f1E8;
         }
         arg0->f4C->fA0 += v;
     } else {
-        p = gSlgWork->f50;
-        if (p == NULL) {
+        if (gSlgWork->f50 == NULL) {
             v = 0;
         } else {
-            v = p->f1EC;
+            v = gSlgWork->f50->f1EC;
         }
         arg0->f4C->fA0 += v;
     }
     p = arg0->f4C;
     fn_801BFED8(p, p->f7E);
-    p = gSlgWork->f50;
-    d = (f32) -p->f254;
+    d = (f32) -gSlgWork->f50->f254;
     arg0->f74->f3DC += d;
     ((void (*)(void *)) SlgUnit_ApplyDamage)(arg0->f74);
     if (arg0->f78 != NULL) {
-        p = gSlgWork->f50;
-        d = (f32) -p->f254;
+        d = (f32) -gSlgWork->f50->f254;
         arg0->f78->f3DC += d;
         ((void (*)(void *)) SlgUnit_ApplyDamage)(arg0->f78);
     }
@@ -455,10 +452,6 @@ arg0->f6C=0;
 
 /* T_fn_8018FF48_group: what group of SlgUnitStateAtkUnion_Slot4C points to */
 typedef struct T_fn_8018FF48_group { u8 p0[0x94]; s32 f94; } T_fn_8018FF48_group;
-typedef struct V_fn_8018FF48_lbl_8056FFBC_f50 {
-    u8 p0[0x994];
-    f32 f994;
-} V_fn_8018FF48_lbl_8056FFBC_f50;
 void SlgUnitStateAtkUnion_Slot4C(SlgUnitStateAtkUnion *arg0) {
 extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF88 *gSlgMain;
@@ -470,7 +463,7 @@ void SlgUnitStateAtkUnion_ReleaseResource(SlgUnitStateAtkUnion *);
 Obj804055F0_f74 *p;
 T_fn_8018FF48_group *group;
 if(gSlgWork->f3C!=-1)
-GnkMsFadeBGM(gSlgWork->f3C,1.0f,((V_fn_8018FF48_lbl_8056FFBC_f50 *)gSlgWork->f50)->f994);
+GnkMsFadeBGM(gSlgWork->f3C,1.0f,gSlgWork->f50->f994);
 SlgMapSys_StartFade(gSlgMain?gSlgMain->f80:0,1.0f,0.0f);
 fn_801C3994(gSlgMain?gSlgMain->f88:0,1.0f,0.0f);
 SlgUnitSys_FlushDamage(gSlgMain?gSlgMain->f88:0,1);
@@ -613,7 +606,7 @@ void SlgUnitStateAtkUnion_Phase4Pre(SlgUnitStateAtkUnion *arg0) {
  } else value=((f32(*)(s32))HyObject_GetFrameCount)((s32)arg0->f7C)-1.0f;
  HyObject_SetFrame((s32)arg0->f7C,value);
  }
- AdvanceMotion907C8(&arg0->f80);
+ AdvanceMotion907C8((T_AdvanceMotion907C8_obj **)&arg0->f80);
  }
  elapsed=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50);
  arg0->f64+=elapsed;
@@ -718,7 +711,7 @@ void fn_80190D20(SlgUnitStateAtkUnion *arg0) {
     arg0->f64 = 0.0f;
     self->m801B2B30();
     if (gSlgWork->f3C != -1) {
-        GnkMsFadeBGM(gSlgWork->f3C, 0.0f, ((V_fn_8018FF48_lbl_8056FFBC_f50 *)gSlgWork->f50)->f994);
+        GnkMsFadeBGM(gSlgWork->f3C, 0.0f, gSlgWork->f50->f994);
     }
     SlgMapSys_StartFade(gSlgMain != NULL ? gSlgMain->f80 : NULL, 0.0f, 0.0f);
     fn_801C3994(gSlgMain != NULL ? gSlgMain->f88 : NULL, 0.0f, 0.0f);

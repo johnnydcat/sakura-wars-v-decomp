@@ -10,7 +10,7 @@
 #include "cpp/GnkTask.hpp"
 #include "cpp/SlgUnit.hpp"
 typedef struct StrPool_803C2878 { char s0[27]; char s1B[20]; char s2F[32]; char s4F[33]; char s70[34]; char s92[43]; char sBD[54]; char sF3[29]; } StrPool_803C2878;
-typedef struct StrPool_803C2668 { char s0[91]; char s5B[66]; char s9D[321]; char s1DE[50]; } StrPool_803C2668;
+typedef struct StrPool_803C2668 { char s0[38]; char s26[53]; char s5B[24]; char s73[42]; char s9D[49]; char sCE[37]; char sF3[14]; char s101[14]; char s10F[15]; char s11E[32]; char s13E[32]; char s15E[32]; char s17E[32]; char s19E[32]; char s1BE[32]; char s1DE[45]; u8 pad[5]; } StrPool_803C2668;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -65,9 +65,12 @@ typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8019E22C_entry T_fn_8019E22C_entry;
 typedef struct T_fn_8019E5EC_p T_fn_8019E5EC_p;
+/* the stage data (gSlgWork->f50): f20 = its per-stage records */
+typedef struct SlgStageRec { s32 f0; u8 p4[0x178]; } SlgStageRec;
+typedef struct SlgStageData { u8 p0[0x20]; SlgStageRec *f20; } SlgStageData;
 typedef struct T_lbl_8056FFBC {
     u8 p0[0x50];
-    struct GnkTask *f50;
+    struct SlgStageData *f50;
     u8 p54[0x10];
     u8 f64[0x4];
     struct Vfn_8019D3C4_q * f68;
@@ -254,6 +257,8 @@ void fn_8019D3C4(S8019D298 *arg0) {
     Vfn_8019D3C4_q *q;
     S800951E0_fBC *obj;
     Vfn_8019D3C4_entry *entry;
+    SlgStageData *stage;
+    SlgStageRec *rec;
     s32 result;
     s32 state;
     s32 code;
@@ -335,15 +340,14 @@ void fn_8019D3C4(S8019D298 *arg0) {
             return;
         }
     }
-    entry = (Vfn_8019D3C4_entry *)(gSlgWork->f50);
-    if (entry != NULL) {
-        entry = (Vfn_8019D3C4_entry *)((u8 *) entry->f20 + gSlgFlag->f8 * 0x17C);
+    stage = gSlgWork->f50;
+    if (stage != NULL) {
+        rec = &stage->f20[gSlgFlag->f8];
     } else {
-        entry = (Vfn_8019D3C4_entry *)NULL;
+        rec = (SlgStageRec *)NULL;
     }
-    if (entry != NULL) {
-        GnkTask *vObj803DFE00 = (GnkTask *)entry;
-        value = vObj803DFE00->f0;
+    if (rec != NULL) {
+        value = rec->f0;
     } else {
         value = 0;
     }
@@ -509,16 +513,16 @@ extern void IzTask_Slot30();
 s32 lbl_80405FA0[4] = {
     0, 0x00002800, 0, 0x00025800
 };  /* 0x80405FA0 size 0x10 */
-u32 SlgMemPatternTable[72] = {
-    0, 0x000A2800, 0, 0x00089800, 0, 0x00064000, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0x00138800,
-    0, 0x0015E000, 0, 0x00000400, 0, 0x00177000, 0, 0x000FA000,
-    0, 0x00070800, 0, 0x00081400, 0, 0x00064000, 0, 0,
-    0, 0x000A8400, 0, 0x00069000, 0, 0x00064000, 0, 0,
-    0, 0x0007D000, 0, 0x00070800, 0, 0x00064000, 0, 0,
-    0, 0x0004B000, 0, 0x00064000, 0, 0x00064000, 0, 0,
-    0, 0x0007D000, 0, 0x00064000, 0, 0x00064000, 0, 0,
-    0, 0x00077400, 0, 0x00070800, 0, 0x00064000, 0, 0
+T_lbl_8056FF94 SlgMemPatternTable[9] = {
+    { 0, 0x000A2800, 0, 0x00089800, 0, 0x00064000, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0, 0x00138800 },
+    { 0, 0x0015E000, 0, 0x00000400, 0, 0x00177000, 0, 0x000FA000 },
+    { 0, 0x00070800, 0, 0x00081400, 0, 0x00064000, 0, 0 },
+    { 0, 0x000A8400, 0, 0x00069000, 0, 0x00064000, 0, 0 },
+    { 0, 0x0007D000, 0, 0x00070800, 0, 0x00064000, 0, 0 },
+    { 0, 0x0004B000, 0, 0x00064000, 0, 0x00064000, 0, 0 },
+    { 0, 0x0007D000, 0, 0x00064000, 0, 0x00064000, 0, 0 },
+    { 0, 0x00077400, 0, 0x00070800, 0, 0x00064000, 0, 0 }
 };  /* 0x80405FB0 size 0x120 */
 struct Totals804060D0 { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0 = {
     0, 0, { 0, 0x00002000, 0x00000800, 0, 0 }, 0
@@ -547,7 +551,7 @@ s32 SlgMem_Init(void) {
     extern u32 lbl_8056FFA4;
     extern u32 lbl_8056FFA8;
     extern u32 lbl_8056FFAC;
-    const char *message;
+    const StrPool_803C2668 *message;
     Variant v;
     S800951E0_fBC *obj;
     u32 t;
@@ -596,8 +600,8 @@ s32 SlgMem_Init(void) {
         entry[0] = used;
         used += (entry[1] + 0x3F) & ~0x3F;
         if (used > lbl_8056FFA4 + lbl_8056FFAC) {
-            message = lbl_803C2668.s0;
-            GnkErrorf((char *)message + 0x26);
+            message = &lbl_803C2668;
+            GnkErrorf((char *)message->s26);
             goto fail;
         }
     }
@@ -605,7 +609,7 @@ s32 SlgMem_Init(void) {
     GnkPrintf(lbl_803C2668.s5B);
     return 1;
 fail:
-    GnkPrintf(message + 0x73);
+    GnkPrintf(message->s73);
     return 0;
 }
 
@@ -647,7 +651,7 @@ s32 SlgMem_Setting(s32 arg0) {
  void *p;
  u32 i;
  if(lbl_8056FF6C==0) gSlgFlag->f4=arg0;
- entry=(T_lbl_8056FF94 *)((u8 *)SlgMemPatternTable+(arg0<<5));
+ entry=&SlgMemPatternTable[arg0];
     entryp = (MemRegion19D *)entry;
  gSlgMemPattern=entry;
  used=lbl_8056FFA8;
@@ -660,17 +664,17 @@ s32 SlgMem_Setting(s32 arg0) {
   if(used>lbl_8056FFA4+lbl_8056FFAC) { GnkErrorf((char *)lbl_803C2668.s9D); goto fail; }
  }
  if(GnkIsDebugMode()!=0) {
-  const char *str=lbl_803C2668.s0;
-  GnkPrintf(str+0xCE);
-  GnkPrintf(str+0xF3,lbl_8056FFAC);
-  GnkPrintf(str+0x101,used-lbl_8056FFA4);
-  GnkPrintf(str+0x10F,lbl_8056FFAC-(used-lbl_8056FFA4));
-  GnkPrintf(str+0x11E,gSlgMemFixArea[0],gSlgMemFixArea[1]);
-  GnkPrintf(str+0x13E,gSlgMemFixArea[2],gSlgMemFixArea[3]);
-  GnkPrintf(str+0x15E,entry->f0,entry->f4);
-  GnkPrintf(str+0x17E,entry->f8,entry->fC);
-  GnkPrintf(str+0x19E,entry->f10,entry->f14);
-  GnkPrintf(str+0x1BE,entry->f18,entry->f1C);
+  const StrPool_803C2668 *str=&lbl_803C2668;
+  GnkPrintf(str->sCE);
+  GnkPrintf(str->sF3,lbl_8056FFAC);
+  GnkPrintf(str->s101,used-lbl_8056FFA4);
+  GnkPrintf(str->s10F,lbl_8056FFAC-(used-lbl_8056FFA4));
+  GnkPrintf(str->s11E,gSlgMemFixArea[0],gSlgMemFixArea[1]);
+  GnkPrintf(str->s13E,gSlgMemFixArea[2],gSlgMemFixArea[3]);
+  GnkPrintf(str->s15E,entry->f0,entry->f4);
+  GnkPrintf(str->s17E,entry->f8,entry->fC);
+  GnkPrintf(str->s19E,entry->f10,entry->f14);
+  GnkPrintf(str->s1BE,entry->f18,entry->f1C);
  }
  if(entry->fC!=0) {
   p=GnkNew(0x24);
@@ -1025,7 +1029,7 @@ void fn_801C1FEC(s32 arg0);
 
 M2C_UNK ScrReadFlag(void *,s32,s32);
 
-extern const StrPool_803C2668 lbl_803C2668 = { "[SLG][Mem] Addr: 0x%08x, Size: 0x%08x\000[Error][SLG][MemSetting] Cannot allocate fix memory!", "[SLG][Mem] Initialized.\000[Error][SLG][Mem] Fail in initialization.", "[Error][SLG][MemSetting] Cannot allocate memory!\000[SLG][Mem] Free area memory pattern.\000Total: 0x%08x\000  Use: 0x%08x\000 Free: 0x%08x\012\000  Adv: addr=0x%08x, size=0x%08x\000  BS1: addr=0x%08x, size=0x%08x\000  Map: addr=0x%08x, size=0x%08x\000  GDR: addr=0x%08x, size=0x%08x\000  NBC: addr=0x%08x, size=0x%08x\000  Evt: addr=0x%08x, size=0x%08x", "[Error][SLG][Mem] MARS memory is not enough.\000\000\000\000\000" };
+extern const StrPool_803C2668 lbl_803C2668 = { "[SLG][Mem] Addr: 0x%08x, Size: 0x%08x", "[Error][SLG][MemSetting] Cannot allocate fix memory!", "[SLG][Mem] Initialized.", "[Error][SLG][Mem] Fail in initialization.", "[Error][SLG][MemSetting] Cannot allocate memory!", "[SLG][Mem] Free area memory pattern.", "Total: 0x%08x", "  Use: 0x%08x", " Free: 0x%08x\n", "  Adv: addr=0x%08x, size=0x%08x", "  BS1: addr=0x%08x, size=0x%08x", "  Map: addr=0x%08x, size=0x%08x", "  GDR: addr=0x%08x, size=0x%08x", "  NBC: addr=0x%08x, size=0x%08x", "  Evt: addr=0x%08x, size=0x%08x", "[Error][SLG][Mem] MARS memory is not enough." };
 extern const StrPool_803C2878 lbl_803C2878 = { "[SLG][MesWin] Initialized.", "[SLG][MesWin] Kill.", "[SLG][MesWin] pGtpaCnk is NULL.", "[SLG][MesWin] Error gtpa id.(%d)", "[SLG][MesWin] End display wait...", "[SLG][MesWin] Set display text.(GtpaId=%d)", "[SLG][MesWin] Start display text.(Type=%d, GtpaId=%d)", "[SLG][MesWin] End display.\000\000" };
 
 s32 *gSlgMemFixArea = 0;

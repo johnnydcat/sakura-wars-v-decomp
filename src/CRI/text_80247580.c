@@ -695,7 +695,7 @@ void AXRNA_SetOutPan(AXRNA *arg0, s32 arg1, s32 arg2) {
     s32 v;
     s32 temp;
     s32 offs;
-    AXRNA *p; /* channel view: p->x[0] is arg0->x[arg1] */
+    AXRNA *p;
 
     if (arg0 != NULL && arg1 < arg0->maxnch) {
         temp = 0xF;
@@ -708,14 +708,12 @@ void AXRNA_SetOutPan(AXRNA *arg0, s32 arg1, s32 arg2) {
         }
         offs = arg1 * 4;
         p = arg0;
-        p = (AXRNA *)((u8 *)p + offs);
-        if (v != p->pan[0]) {
-            p->pan[0] = v;
+        if (v != *(s32 *)((u8 *)p->pan + offs)) {
+            *(s32 *)((u8 *)p->pan + offs) = v;
             GCRNA_LockCs();
             p = arg0;
-        p = (AXRNA *)((u8 *)p + offs);
-            if (p->voice[0] != 0) {
-                MIXSetPan(p->voice[0], lbl_8041240C[v + 15]);
+            if (*(s32 *)((u8 *)p->voice + offs) != 0) {
+                MIXSetPan(*(s32 *)((u8 *)p->voice + offs), lbl_8041240C[v + 15]);
             }
             GCRNA_UnlockCs();
         }

@@ -10,13 +10,13 @@ typedef struct StrPool_803CC7D0 { u8 s0[34]; u8 s22[36]; u8 s46[33]; u8 s67[34];
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8023D288_entry T_fn_8023D288_entry;
 #define T_fn_8023D288_entry_MEMBERS \
-    u8 p0[0xC]; \
+    s8 name[0xC]; \
     s32 fC;
 struct T_fn_8023D288_entry { T_fn_8023D288_entry_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* .bss of this file (0x80454E28-0x804552B8), in ROM order */
 #pragma sdata_threshold 0
-void *lbl_80454E28[1] = {0};
+T_fn_8023D288_entry *lbl_80454E28[1] = {0};
 s32 lbl_80454E2C[1] = {0};
 s32 lbl_80454E30[1] = {0};
 s32 lbl_80454E34[0x53] = {0};
@@ -102,7 +102,7 @@ SJ_Destroy(obj);
 
   ;
 
-static inline void *inline_8023D288(void *table, s8 *name) {
+static inline T_fn_8023D288_entry *inline_8023D288(T_fn_8023D288_entry *table, s8 *name) {
     s32 strncmp(void *, s8 *, s32);
     s32 count;
     s32 i;
@@ -111,8 +111,8 @@ static inline void *inline_8023D288(void *table, s8 *name) {
         return NULL;
     }
     count = lbl_80454E2C[0];
-    for (i = 0; i < count; i++, table = (u8 *)table + 0x10) {
-        if (strncmp(table, name, 0xC) == 0) {
+    for (i = 0; i < count; i++, table++) {
+        if (strncmp(table->name, name, 0xC) == 0) {
             return table;
         }
     }

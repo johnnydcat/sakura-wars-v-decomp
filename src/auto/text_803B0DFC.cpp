@@ -4,6 +4,10 @@
 #include "cls/MlSfdBase.h"
 #include "cls/S8037D48C.h"
 #include "cpp/GnkTask.hpp"
+/* StrPool_803DBEC0: the string pool lbl_803DBEC0 (.rodata 0x803DBEC0) */
+typedef struct StrPool_803DBEC0 { char s0[19]; char s13[26]; char s2D[24]; char s45[24]; char s5D[24]; char s75[4]; char s79[45]; char sA6[31]; char sC5[29]; u8 padE2[6]; } StrPool_803DBEC0;
+/* StrPool_803DBFA8: the string pool lbl_803DBFA8 (.rodata 0x803DBFA8) */
+typedef struct StrPool_803DBFA8 { char s0[34]; char s22[32]; char s42[34]; char s64[39]; char s8B[43]; char sB6[18]; char sC8[10]; char sD2[18]; char sE4[18]; char sF6[18]; char s108[18]; char s11A[18]; char s12C[18]; char s13E[18]; char s150[18]; char s162[18]; char s174[17]; char s185[18]; char s197[18]; char s1A9[17]; char s1BA[10]; char s1C4[14]; char s1D2[12]; char s1DE[17]; char s1EF[14]; char s1FD[19]; char s210[19]; char s223[19]; char s236[19]; u8 pad249[1]; char s24A[23]; char s261[3]; u8 pad264[4]; } StrPool_803DBFA8;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -346,7 +350,7 @@ void *MlSfdSystem_ctor(MlSfdSystem *arg0, s32 arg1, f32 arg2) {
     s32 fn_80253784(void);
     M2C_UNK IzInfo(const char *, ...);
     extern void *MlSfdSystem_vtbl[4];
-    extern const u32 lbl_803DBEC0[58];
+    extern const StrPool_803DBEC0 lbl_803DBEC0;
     struct {
         f32 f;
         s32 a;
@@ -373,12 +377,12 @@ void *MlSfdSystem_ctor(MlSfdSystem *arg0, s32 arg1, f32 arg2) {
     cfg.c = 0;
     mwPlyInitSfdFx(&cfg);
     fn_80253774(1);
-    IzInfo(((const char *)lbl_803DBEC0));
-    IzInfo(((const char *)lbl_803DBEC0) + 0x13, arg2);
-    IzInfo(((const char *)lbl_803DBEC0) + 0x2D, arg1);
-    IzInfo(((const char *)lbl_803DBEC0) + 0x45, 2);
-    IzInfo(((const char *)lbl_803DBEC0) + 0x5D, fn_80253784());
-    IzInfo(((const char *)lbl_803DBEC0) + 0x75);
+    IzInfo(lbl_803DBEC0.s0);
+    IzInfo(lbl_803DBEC0.s13, arg2);
+    IzInfo(lbl_803DBEC0.s2D, arg1);
+    IzInfo(lbl_803DBEC0.s45, 2);
+    IzInfo(lbl_803DBEC0.s5D, fn_80253784());
+    IzInfo(lbl_803DBEC0.s75);
     arg0->f4 |= 0x20000000;
     return arg0;
 }
@@ -386,16 +390,12 @@ void *MlSfdSystem_ctor(MlSfdSystem *arg0, s32 arg1, f32 arg2) {
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 #pragma use_lmw_stmw on
 
-typedef struct T803B10D4_e {
-    u8 p0[0x18];
-    s32 f18;
-} T803B10D4_e;
 ItemList *MlSfdSystem_dtor(MlSfdSystem *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK mwPlyFinishSfdFx();
     M2C_UNK IzWarning(const char *, ...);
     extern void *MlSfdSystem_vtbl[4];
-    extern const u32 lbl_803DBEC0[58];
+    extern const StrPool_803DBEC0 lbl_803DBEC0;
     extern u8 IzBase_vtbl[];
     s32 off;
     u32 i;
@@ -405,9 +405,8 @@ ItemList *MlSfdSystem_dtor(MlSfdSystem *arg0, s32 arg1) {
         i = 0;
         off = 0;
         while (i < ((u32)arg0->f14)) {
-            T803B10D4_e *vT803B10D4_e = (T803B10D4_e *)((char *) arg0 + off);
-            if (vT803B10D4_e->f18 != 0) {
-                IzWarning(((const char *)lbl_803DBEC0) + 0x79);
+            if (*(s32 *)((char *)arg0->f18_1 + off) != 0) {
+                IzWarning(lbl_803DBEC0.s79);
             }
             off += 4;
             i++;
@@ -467,7 +466,7 @@ void MlSfdSystem_ExecObjects(void *arg0) {
 }
 
 s32 MlSfdSystem_RegistObject(MlSfdSystem *arg0, s32 arg1) {
-extern const u32 lbl_803DBEC0[58];
+extern const StrPool_803DBEC0 lbl_803DBEC0;
 u32 flags=arg0->f4;
 MlSfdSystem *p;
 T_fn_803B126C_q *q; u32 count; s32 i; u32 k;
@@ -475,13 +474,13 @@ if(flags&0x40000000) return 0;
 if(!(flags&0x20000000)) return 0;
 if(!arg1) return 0;
 count=((u32)arg0->f14);
-for(k=0,p=arg0;k<count;p = (MlSfdSystem *)&p->f4,k++) if(((u32)p->f18)==(u32)arg1) {IzWarning(((const char *)lbl_803DBEC0)+0xA6); return 1;}
+for(k=0,p=arg0;k<count;p = (MlSfdSystem *)&p->f4,k++) if(((u32)p->f18)==(u32)arg1) {IzWarning(lbl_803DBEC0.sA6); return 1;}
 for(q=(T_fn_803B126C_q *)arg0,i=0;(u32)i<count;q = (T_fn_803B126C_q *)q->f4,i++) if(!q->f18) {
 arg0->f18_1[i]=arg1;
 MlSfdBase_SetId((void*)arg1,arg0->f58);
 arg0->f58++; return 1;
 }
-IzWarning(((const char *)lbl_803DBEC0)+0xC5); return 0;
+IzWarning(lbl_803DBEC0.sC5); return 0;
 }
 
 void MlSfdSystem_UnregistObject(MlSfdSystem *arg0, s32 arg1);
@@ -552,7 +551,7 @@ void *MlSfdWork_ctor(MlSfdWork *arg0, s32 arg1) {
 
 void *MlSfdWork_dtor(MlSfdWork *arg0, s32 arg1) {
     extern void *MlSfdWork_vtbl[18];
-    extern const u32 lbl_803DBFA8[154];
+    extern const StrPool_803DBFA8 lbl_803DBFA8;
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzWarning(const char *, ...);
     M2C_UNK MlSfdWork_UnregistHeaps(MlSfdWork *);
@@ -564,7 +563,7 @@ void *MlSfdWork_dtor(MlSfdWork *arg0, s32 arg1) {
         arg0->f0->f10 = &MlSfdWork_vtbl[6];
         arg0->f0->f160 = (s32)&arg0->f18 - (s32)arg0->f0;
         if (arg0->fC != 0) {
-            IzWarning((const char *) lbl_803DBFA8);
+            IzWarning(lbl_803DBFA8.s0);
         }
         MlSfdWork_UnregistHeaps(arg0);
         MlSfdWork_UnregistMemories(arg0);
@@ -675,14 +674,14 @@ s32 MlSfdWork_UnregistHeaps(MlSfdWork *arg0);
 s32 MlSfdWork_UnregistHeaps(MlSfdWork *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 MlSfdWork_UnregistHeap(MlSfdWork *, void **);
-    extern const u32 lbl_803DBFA8[154];
+    extern const StrPool_803DBFA8 lbl_803DBFA8;
     Obj8043A098_f4 *p;
     Obj8043A098_f4 *next;
 
     p = arg0->f4;
     while (p != NULL) {
         if (MlSfdWork_UnregistHeap(arg0, (void **)p) != 0) {
-            IzWarning((const char *) lbl_803DBFA8 + 0x22);
+            IzWarning(lbl_803DBFA8.s22);
             return 0;
         }
         if (arg0->f4 == p) {
@@ -700,14 +699,14 @@ s32 MlSfdWork_UnregistMemories(MlSfdWork *arg0);
 s32 MlSfdWork_UnregistMemories(MlSfdWork *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 MlSfdWork_UnregistMemory(MlSfdWork *, Obj8043A098_f8 *);
-    extern const u32 lbl_803DBFA8[154];
+    extern const StrPool_803DBFA8 lbl_803DBFA8;
     Obj8043A098_f8 *p;
     Obj8043A098_f8 *next;
 
     p = arg0->f8;
     while (p != NULL) {
         if (MlSfdWork_UnregistMemory(arg0, p) != 0) {
-            IzWarning((const char *) lbl_803DBFA8 + 0x42);
+            IzWarning(lbl_803DBFA8.s42);
             return 0;
         }
         if (arg0->f8 == p) {
@@ -728,7 +727,7 @@ s32 MlSfdWork_Alloc(T_fn_803B18B8_arg0 *arg0,u32 arg1,u32 arg2){
  s32 IzMallocAlign(s32,s32,s32);
  M2C_UNK IzFree(void*,M2C_UNK);
  M2C_UNK IzWarning(const char*,...);
- extern const u32 lbl_803DBFA8[154];
+ extern const StrPool_803DBFA8 lbl_803DBFA8;
  u32 mask; u32 size; u32 alignMask; T_fn_803B18B8_arg0_f4 *pool;
     T_fn_803B18B8_arg0_fC *node;
     T_fn_803B18B8_arg0_fC *prev; u32 used,base,aligned,need,alignment; T_fn_803B18B8_arg0_f8 *cur;
@@ -769,12 +768,12 @@ s32 MlSfdWork_Alloc(T_fn_803B18B8_arg0 *arg0,u32 arg1,u32 arg2){
  return ((s32)node->f4);
  }
  if(node)IzFree(node,0);
- IzWarning((char*)lbl_803DBFA8+0x64,arg1);
+ IzWarning((char*)lbl_803DBFA8.s64,arg1);
  return 0;
 }
 
 void MlSfdWork_Free(T_fn_803B1B38_arg0 *arg0,u32 arg1) {
-extern const u32 lbl_803DBFA8[154];
+extern const StrPool_803DBFA8 lbl_803DBFA8;
 M2C_UNK IzHeap_Free(s32,s32,s32);
 s32 IzHeap_GetSize(void *,M2C_UNK);
 T_fn_803B1B38_arg0_fC *node;
@@ -785,7 +784,7 @@ T_fn_803B1B38_arg0_fC *next;
 T_fn_803B1B38_arg0_fC_f18 *prev;
 node=arg0->fC;
 while(node) { if(node->f4==arg1) break; node=node->f14; }
-if(!node) IzWarning((const char *)lbl_803DBFA8+0x8B,arg1);
+if(!node) IzWarning(lbl_803DBFA8.s8B,arg1);
 switch(node->f0) {
 case 0:
 IzFree(node->fC,0); node->fC=0; break;
@@ -903,37 +902,7 @@ void *MlSfdWork_vtbl[18] = {
     &MlSfdPlayer_AllocThunk, &MlSfdPlayer_FreeThunk
 };  /* 0x8043A098 size 0x48 */
 
-extern const u32 lbl_803DBEC0[58] = {
-    0x0A5B6D6C, 0x7366645D, 0x2D2D2073, 0x79737465, 0x6D2E0009, 0x562D5379, 0x6E632048, 0x7A202020,
-    0x20202020, 0x2E2E2E20, 0x252E3366, 0x0009562D, 0x53796E63, 0x20437963, 0x6C652020, 0x20202E2E,
-    0x2E202564, 0x00097265, 0x6E646572, 0x206C6179, 0x74656E63, 0x79202E2E, 0x2E202564, 0x00097469,
-    0x6D657220, 0x6368616E, 0x6E656C20, 0x20202E2E, 0x2E202564, 0x002D2D0A, 0x005B6D6C, 0x7366645D,
-    0x6572723A, 0x204D6C53, 0x66644261, 0x73652068, 0x6173206E, 0x6F742062, 0x65656E20, 0x64656C65,
-    0x7465642E, 0x0A005B6D, 0x6C736664, 0x5D776172, 0x3A207265, 0x67697374, 0x65726564, 0x20747769,
-    0x63652E0A, 0x005B6D6C, 0x7366645D, 0x6572723A, 0x2063616E, 0x6E6F7420, 0x72656769, 0x7374652E,
-    0x0A000000, 0
-};  /* 0x803DBEC0 size 0xE8 */
-extern const u32 lbl_803DBFA8[154] = {
-    0x5B6D6C73, 0x66645D65, 0x72723A20, 0x65786973, 0x7420616C, 0x6C6F6361, 0x74652077, 0x6F726B2E,
-    0x0A005B6D, 0x6C736664, 0x5D657272, 0x3A20556E, 0x72656769, 0x73744865, 0x61702066, 0x61696C2E,
-    0x0A005B6D, 0x6C736664, 0x5D657272, 0x3A20556E, 0x72656769, 0x73744D65, 0x6D6F7279, 0x20666169,
-    0x6C2E0A00, 0x5B6D6C73, 0x66645D65, 0x72723A20, 0x776F726B, 0x20616C6C, 0x6F632066, 0x61696C2E,
-    0x3C257520, 0x62797465, 0x3E0A005B, 0x6D6C7366, 0x645D7761, 0x723A2072, 0x65717565, 0x73742070,
-    0x74722825, 0x70292069, 0x73206E6F, 0x74206578, 0x6973742E, 0x0A000A5B, 0x6D6C7366, 0x645D2D2D,
-    0x20776F72, 0x6B2E0A00, 0x09686561, 0x705B2564, 0x5D000909, 0x746F7020, 0x20202020, 0x202E2E2E,
-    0x20257000, 0x0909656E, 0x64202020, 0x2020202E, 0x2E2E2025, 0x70000909, 0x73697A65, 0x20202020,
-    0x202E2E2E, 0x20257500, 0x0909616C, 0x69676E20, 0x2020202E, 0x2E2E2025, 0x75000909, 0x6D617820,
-    0x73756D20, 0x202E2E2E, 0x20256400, 0x09096D61, 0x78206F6E, 0x6520202E, 0x2E2E2025, 0x64000909,
-    0x6D696E20, 0x6F6E6520, 0x202E2E2E, 0x20256400, 0x09097573, 0x65207369, 0x7A65202E, 0x2E2E2025,
-    0x64000909, 0x7072696F, 0x72697479, 0x202E2E2E, 0x20256400, 0x09646972, 0x65637420, 0x61646472,
-    0x5B25645D, 0x00090962, 0x75662020, 0x20202020, 0x2E2E2E20, 0x25700009, 0x09627566, 0x73697A65,
-    0x20202E2E, 0x2E202575, 0x00090974, 0x79706520, 0x20202020, 0x202E2E2E, 0x20000977, 0x6F726B5B,
-    0x25645D00, 0x25737379, 0x7374656D, 0x20686561, 0x70002573, 0x75736572, 0x20686561, 0x70002573,
-    0x75736572, 0x20667265, 0x65206172, 0x65610025, 0x73756E6B, 0x6E6F776E, 0x28256429, 0x00090970,
-    0x74722020, 0x20202020, 0x202E2E2E, 0x20257000, 0x09097369, 0x7A652020, 0x20202020, 0x2E2E2E20,
-    0x25750009, 0x09776F72, 0x6B202020, 0x2020202E, 0x2E2E2025, 0x70000909, 0x776F726B, 0x2073697A,
-    0x65202E2E, 0x2E202575, 0x00000975, 0x73652077, 0x6F726B20, 0x746F7461, 0x6C202E2E, 0x2E202575,
-    0x002D2D00, 0
-};  /* 0x803DBFA8 size 0x268 */
+extern const StrPool_803DBEC0 lbl_803DBEC0 = { "\n[mlsfd]-- system.", "\tV-Sync Hz       ... %.3f", "\tV-Sync Cycle    ... %d", "\trender laytency ... %d", "\ttimer channel   ... %d", "--\n", "[mlsfd]err: MlSfdBase has not been deleted.\n", "[mlsfd]war: registered twice.\n", "[mlsfd]err: cannot registe.\n", {0} };  /* 0x803DBEC0 size 0xE8 */
+extern const StrPool_803DBFA8 lbl_803DBFA8 = { "[mlsfd]err: exist allocate work.\n", "[mlsfd]err: UnregistHeap fail.\n", "[mlsfd]err: UnregistMemory fail.\n", "[mlsfd]err: work alloc fail.<%u byte>\n", "[mlsfd]war: request ptr(%p) is not exist.\n", "\n[mlsfd]-- work.\n", "\theap[%d]", "\t\ttop      ... %p", "\t\tend      ... %p", "\t\tsize     ... %u", "\t\talign    ... %u", "\t\tmax sum  ... %d", "\t\tmax one  ... %d", "\t\tmin one  ... %d", "\t\tuse size ... %d", "\t\tpriority ... %d", "\tdirect addr[%d]", "\t\tbuf      ... %p", "\t\tbufsize  ... %u", "\t\ttype      ... ", "\twork[%d]", "%ssystem heap", "%suser heap", "%suser free area", "%sunknown(%d)", "\t\tptr       ... %p", "\t\tsize      ... %u", "\t\twork      ... %p", "\t\twork size ... %u", {0}, "\tuse work total ... %u", "--", {0} };  /* 0x803DBFA8 size 0x268 */
 
 } /* extern "C" */

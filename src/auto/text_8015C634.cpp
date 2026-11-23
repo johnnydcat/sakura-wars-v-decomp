@@ -339,6 +339,8 @@ struct Model : ModelBase {
     virtual s32 slot38(s32, s32, s32);
     virtual void slot39();
     virtual s32 check(s32);
+    u8 p14[0x30];
+    f32 f44[12]; /* the world matrix */
 };
 
 struct Mtx34 {
@@ -584,7 +586,7 @@ void SlgArmsPrimitiveGauge_Coordinate(S8015CF24 *arg0) {
         if (obj != NULL) {
             obj->update();
             IzMtx_FromAffine2(mtx, GnuSpriteParts_GetNode(arg0->model, arg0->unk5C));
-            IzMtx_Concat(&arg0->mtx, (u8 *) obj + 0x44, mtx);
+            IzMtx_Concat(&arg0->mtx, obj->f44, mtx);
             if (0.0f != arg0->rotX) {
                 arg0->mtx.rotX(arg0->rotX);
             }

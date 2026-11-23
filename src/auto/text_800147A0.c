@@ -103,7 +103,7 @@ extern const s32 lbl_803B7130[6];
 
 extern const char lbl_803B7268[];
 
-typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
+typedef struct Unk80015350Entry { s32 unk0, unk4; union { u64 unk8; struct { u32 hi, lo; } unk8w; }; u64 unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
 f32 IzPadClient_GetAxisF(void *);
 
@@ -531,8 +531,8 @@ f32 GnkPadClient_GetButtonAxis(S80015350 *arg0, s32 arg1) {
   if (entry->unk8 != 0xFFFFFFFFULL && (arg0->f48 & entry->unk8)) value = lbl_80570E98[0];
   if (entry->unk0 && entry->unk10 != 0xFFFFFFFFULL && (arg0->f48 & entry->unk10)) value -= lbl_80570E98[0];
  } else {
-  u32 low = ((IzPadClient *)entry)->fC;
- u32 high = ((IzPadClient *)entry)->f8;
+  u32 low = entry->unk8w.lo;
+ u32 high = entry->unk8w.hi;
  if (((low ^ -1) | high) != 0) value = IzPadClient_GetAxisF(arg0);
   if (entry->unk0 && entry->unk10 != 0xFFFFFFFFULL) value -= IzPadClient_GetAxisF(arg0);
  }
