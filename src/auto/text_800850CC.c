@@ -3,16 +3,7 @@
 #include "cls/Obj803EAB08.h"
 #include "cls/Obj8040A4D0.h"
 /* a script value: int / float / object reference (0x14 bytes) */
-typedef struct Variant {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_VariantFloat86A50_p: first parameter of VariantFloat86A50 */
 typedef struct T_VariantFloat86A50_p { u8 p0[0x3C]; union { f32 f3C; s32 f3C_1; }; u8 p40[0xC]; s32 f4C; } T_VariantFloat86A50_p;

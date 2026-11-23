@@ -1,15 +1,6 @@
 /* Functions from 0x80209388 to 0x8021213C, found by decomp-toolkit. */
 #include "common.h"
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 #include "cls/Obj803EAB08.h"
 #include "cls/Obj80407208.h"
 #include "cls/Obj803ED188.h"

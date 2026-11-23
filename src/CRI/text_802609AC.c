@@ -2704,12 +2704,7 @@ typedef struct V_fn_8026B214_arg1 {
     void (*f1C)(void *,s32,void *);
     void (*f20)(void *,s32,void *);
 } V_fn_8026B214_arg1;
-typedef struct V_fn_8026B214_arg0 {
-    u8 p0[0xC60];
-    void (*fC60)(void *,void **);
-} V_fn_8026B214_arg0;
 void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3) {
-    V_fn_8026B214_arg0 *arg0_s = (V_fn_8026B214_arg0 *)arg0;
     BufRange sp8;
     u32 acc,next;
     s32 bits;
@@ -2763,8 +2758,8 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3) {
         acc<<=5;
         bits+=5;
     }
-    fn_80256B00((u8*)arg0+0xC90);
-    fn_80256B00((u8*)arg0+0xCB4);
+    fn_80256B00(arg0->fC90);
+    fn_80256B00(arg0->fCB4);
     fn_80256B18(arg0);
     for(;;) {
         if(!(acc>>31)) {
@@ -2783,7 +2778,7 @@ void fn_8026B214(S80256B18 *arg0, void **arg1, Out8026B0B4 *arg2, s16 arg3) {
     SJ_SplitChunk((BufRange*)(&arg0->fD2C),((u32)p+((bits-mask+7)>>3)-8)-arg0->fD2C,(BufRange*)(&arg0->fD2C),&sp8);
     ((V_fn_8026B214_arg1 *)*arg1)->f20(arg1,0,&arg0->fD2C);
     ((V_fn_8026B214_arg1 *)*arg1)->f1C(arg1,1,&sp8);
-    arg0_s->fC60(arg0,arg1);
+    arg0->fC60(arg0,arg1);
     if(arg0->fCD8>=arg0->fCE4) arg2->unk14=1;
     arg2->unk0=arg0->fBE8-t27;
     arg2->unk4=arg0->fBEC-t26;

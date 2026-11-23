@@ -1,5 +1,6 @@
 /* Functions from 0x800FD364 to 0x800FD7E8, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj803EC3F8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F9A40: vtable lbl_803F9A40 (auto/text_800FD364.c) */
@@ -30,17 +31,8 @@ typedef struct Obj803F9AA0 { Obj803F9AA0_MEMBERS } Obj803F9AA0;
 #include "cls/Obj803DFE00.h"
 #include "cls/S801B3040.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_800FD364_5 T_800FD364_5;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0xBB4]; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_fBB4_MEMBERS \
     u8 p0[0xA4]; \
     s32 fA4; \

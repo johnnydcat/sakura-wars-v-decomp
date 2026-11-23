@@ -162,16 +162,7 @@ static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)l
 
 M2C_UNK fn_8000ECA8(const char *, ...);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 

@@ -1,5 +1,6 @@
 /* Functions from 0x801558B4 to 0x80156ED8, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj804026CC.h"
 #include "cls/Obj803EC450.h"
 #include "cpp/Obj803DF4E0.hpp"
@@ -16,14 +17,9 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Obj80402D58.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_80155A90_context T_fn_80155A90_context;
 typedef struct T_fn_80155A90_context_f3C T_fn_80155A90_context_f3C;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0xBC]; \
     s16 fBC; \

@@ -152,13 +152,13 @@ void fn_801FF444(Obj80409F88 *arg0) {
     M2C_UNK fn_800179FC(void *, char *, ...);
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_800943B0(void *, s32, s32 *);
-    void *fn_800EF5C8(void *, s32);
+    Obj803DFE00 *fn_800EF5C8(void *, s32);
     extern Str803C8FC8 lbl_803C8FC8;
     s32 sp14;
     s32 sp10;
     s32 spC;
     s32 sp8;
-    void *temp;
+    Obj803DFE00 *temp;
 
     switch (arg0->f58) {
     case 0:
@@ -180,7 +180,7 @@ void fn_801FF444(Obj80409F88 *arg0) {
         fn_800943B0(temp, 0x20001000, &spC);
         arg0->f58 = arg0->f58 + 1;
     case 1: {
-        Obj803DFE00 *child = (Obj803DFE00 *)arg0->f94;
+        Obj803DFE00 *child = arg0->f94;
         if (!(child->f4 & 0x80000000)) {
             sp8 = 0;
             fn_8009429C(arg0, &sp8);

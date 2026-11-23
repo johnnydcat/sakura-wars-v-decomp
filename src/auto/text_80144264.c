@@ -330,18 +330,6 @@ typedef struct V_fn_80144624_arg1 {
     s16 fC;
     u8 fE;
 } V_fn_80144624_arg1;
-typedef struct V_fn_80144624_cell_ptr {
-    u8 p0[0x4];
-    u32 f4;
-    f32 f8;
-    u8 pC[0x2];
-    s16 fE;
-} V_fn_80144624_cell_ptr;
-typedef struct V_fn_80144624_field_v {
-    u8 p0[0x48];
-    s32 f48;
-    V_fn_80144624_cell_ptr *f4C;
-} V_fn_80144624_field_v;
 typedef struct V_fn_80144624_arg0_0x180000 {
     u8 p0[0x6A54];
     s32 f6A54;
@@ -362,10 +350,10 @@ s32 fn_801453A0(Obj80401200 *, s16, s16, s8, s32, s16, s32);
 M2C_UNK fn_8037D388(s32, s32, M2C_UNK);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-struct { V_fn_80144624_field_v *v; } field;
+struct { Obj80401200_f34 *v; } field;
 struct { s32 v; } saved;
 struct { void *v; } r3;
-struct { V_fn_80144624_cell_ptr *ptr; } cell;
+struct { Obj80401200_cell *ptr; } cell;
 s32 tflags;
 T_fn_80144624_n2 *ob2;
 void **n1;
@@ -403,7 +391,7 @@ T_fn_80144624_n1 *ob3;
 s16 nd;
 field.v=0;saved.v=0;r3.v=0;
 y=self->fA;
-if(One80144624().v)field.v=(V_fn_80144624_field_v *)arg0->f34; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
+if(One80144624().v)field.v=arg0->f34; /* hack: opaque constant keeps the frontend from folding this; no natural form found */
 x=self->f8;
 depth=self->fC;
 dir=self->fE;

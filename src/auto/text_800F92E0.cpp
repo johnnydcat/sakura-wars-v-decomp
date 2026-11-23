@@ -1,5 +1,6 @@
 /* Functions from 0x800F92E0 to 0x800FAAD8, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "local/offsetof.h"
 #include "cls/Obj80405CD0.h"
 #include "cls/Obj80406E20.h"
@@ -70,9 +71,6 @@ typedef struct T_Obj803F91C4_4C { T_Obj803F91C4_4C_MEMBERS } T_Obj803F91C4_4C;
 typedef struct Obj803F91C4 { Obj803F91C4_MEMBERS } Obj803F91C4;
 #include "cls/Obj804070A8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803F9314_f4C Obj803F9314_f4C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct S801B3040_f46C S801B3040_f46C;
@@ -80,24 +78,6 @@ typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct Obj803F9368 Obj803F9368;
 typedef struct T_fn_800F97D4_eff T_fn_800F97D4_eff;
 typedef struct T_fn_800F9B0C_obj T_fn_800F9B0C_obj;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C; \
-    u8 p40[0x200]; \
-    s32 f240;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0x3C]; \
-    void *f50;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803F9314_f4C_MEMBERS \
-    u8 p0[0x21C]; \
-    struct Obj803EC3F8 *f21C; \
-    u8 p220[0x24C]; \
-    struct S801B3040_f46C *f46C;
-struct Obj803F9314_f4C { Obj803F9314_f4C_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     void *f9C;
@@ -258,16 +238,7 @@ void fn_801BFED8(void *, s16);
 
 u32 fn_801B2D10(void *, s32);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 void *fn_801B3700(void *, s32, s32, s32);
 M2C_UNK fn_801C8D28(void *);
@@ -651,7 +622,7 @@ void *fn_800F9BF8(Obj803F9314 *arg0) {
     }
     result = fn_801B3700(arg0->f4C, var_r4_2, 7, 0);
     if (result != NULL) {
-        fn_801B3040(result, ((Obj803F9314_f4C *)arg0->f4C)->f46C->f90, -1);
+        fn_801B3040(result, arg0->f4C->f46C_p->f90, -1);
     }
     return arg0;
 }

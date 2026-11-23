@@ -1,5 +1,6 @@
 /* Functions from 0x801195C4 to 0x80119E18, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 struct S_fn_80119C30_arg0;
 struct S_fn_80119C30_arg0;
 typedef struct S_fn_80119C30_arg0 {
@@ -32,19 +33,12 @@ typedef struct Obj803FD120 { Obj803FD120_MEMBERS } Obj803FD120;
 typedef struct S8011988C_p { S8011988C_p_MEMBERS } S8011988C_p;
 #include "cls/S801C19C8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FD180_f46C Obj803FD180_f46C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80119944_p T_fn_80119944_p;
 typedef struct T_fn_80119B6C_obj T_fn_80119B6C_obj;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0xB9C]; \
-    u32 fBB0;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define Obj803FD180_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;

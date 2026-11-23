@@ -179,7 +179,7 @@ typedef struct Obj803FB894 { Obj803FB894_MEMBERS } Obj803FB894;
 typedef struct Obj803FBAC4 { Obj803FBAC4_MEMBERS } Obj803FBAC4;
 /* Obj803FBF44: vtable lbl_803FBF44 (auto/text_8010F954.cpp); ctor/dtor fn_801102F8, fn_80110400; alloc size 0x44; base Obj804013B8 */
 #define Obj803FBF44_MEMBERS \
-    /* Obj804013B8 (cls) members, with f38 as this class uses them */ \
+    /* Obj804013B8 (cls) members, with f2C, f38 as this class uses them */ \
     s32 f0; \
     u32 f4; \
     s32 f8; \
@@ -191,7 +191,7 @@ typedef struct Obj803FBAC4 { Obj803FBAC4_MEMBERS } Obj803FBAC4;
     s32 f20; \
     s32 f24; \
     s32 f28; \
-    void *f2C; \
+    union { void *f2C; struct Obj80406808 *f2C_p; /* the owning actor */ }; \
     s32 f30; \
     s32 f34; \
     f32 f38; \
@@ -259,7 +259,7 @@ typedef struct Obj803FC6B4 { Obj803FC6B4_MEMBERS } Obj803FC6B4;
 typedef struct Obj803FEF5C { Obj803FEF5C_MEMBERS } Obj803FEF5C;
 /* Obj803FF234: vtable lbl_803FF234 (auto/text_801308FC.cpp); ctor/dtor fn_80131120, fn_801311E4; alloc size 0x3C; base Obj804013B8 */
 #define Obj803FF234_MEMBERS \
-    Obj804013B8_MEMBERS
+    Obj804013B8_MEMBERS /* f2C_a: the owning actor (an Obj803FF2BC) */
 typedef struct Obj803FF234 { Obj803FF234_MEMBERS } Obj803FF234;
 /* Obj803FFE1C: vtable lbl_803FFE1C (auto/text_80137D1C.cpp); ctor/dtor fn_80137DC4, fn_80137E30; alloc size 0x3C; base Obj804013B8 */
 #define Obj803FFE1C_MEMBERS \

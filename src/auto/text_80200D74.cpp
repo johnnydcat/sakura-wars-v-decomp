@@ -93,7 +93,7 @@ extern const Cmd80200D74 lbl_803C90D8[20] = {
 extern const u16 lbl_803C91C8[20] = { 0x1000, 0x1003, 0x1004, 0x1005, 0x100B, 0x1007, 0x1008, 0x1006, 0x100A, 0x100C, 0x1002, 0x100D, 0x1009, 0x100E, 0x100F, 0x1011, 0x1012, 0x1013, 0x1014, 0x0 };
 extern const u16 lbl_80574830[4] = { 0x1000, 0x1002, 0x0, 0x0 };
 
-typedef struct { union { f32 f; s32 i; } value; void *obj; s32 unk8; s32 unkC; s32 type; } Variant;
+#include "cls/Variant.h"
 
 struct VObj {
     virtual ~VObj();

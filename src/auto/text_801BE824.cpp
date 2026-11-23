@@ -47,7 +47,7 @@ typedef struct S801C0CC0 {
     u8 p1E4[0x38];
     struct T_fn_801C0CC0_table *f21C;
     u8 p220[0x18];
-    struct T_fn_801C0CC0_p *f238;
+    struct S801A67E0_f238 *f238;
     u8 p23C[0x1BC];
     s32 f3F8;
 } S801C0CC0;
@@ -92,7 +92,6 @@ typedef struct UnitData801BE824 {
 typedef struct T_Actor_MotionRes_entry T_Actor_MotionRes_entry;
 typedef struct T_Actor_MotionResSecond_entry T_Actor_MotionResSecond_entry;
 typedef struct T_fn_801BE824_obj T_fn_801BE824_obj;
-typedef struct T_fn_801C0CC0_p T_fn_801C0CC0_p;
 typedef struct T_fn_801BFC14_p T_fn_801BFC14_p;
 typedef struct T_fn_801C01AC_arg0 T_fn_801C01AC_arg0;
 typedef struct T_fn_801C03C4_arg0 T_fn_801C03C4_arg0;
@@ -103,7 +102,6 @@ typedef struct T_fn_801C0CC0_table T_fn_801C0CC0_table;
 typedef struct T_fn_801C0CC0_entry T_fn_801C0CC0_entry;
 typedef struct T_fn_801C1074_arg1 T_fn_801C1074_arg1;
 typedef struct T_fn_801C173C_arg0 T_fn_801C173C_arg0;
-typedef struct T_fn_801C173C_arg0_f238 T_fn_801C173C_arg0_f238;
 typedef struct T_fn_801C1B48_arg0 T_fn_801C1B48_arg0;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
 typedef struct T_801BE824_44 T_801BE824_44;
@@ -210,34 +208,6 @@ struct T_Actor_MotionResSecond_entry { T_Actor_MotionResSecond_entry_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_801BE824_obj { T_fn_801BE824_obj_MEMBERS };
-#define T_fn_801C0CC0_p_MEMBERS \
-    u8 p0[0x40]; \
-    u32 f40; \
-    u8 p44[0x8]; \
-    u32 f4C; \
-    u8 p50[0x20]; \
-    u32 f70[6]; \
-    u8 p88[0x10]; \
-    struct Quat f98[15]; \
-    struct Quat f188[22]; \
-    u8 p2E8[0x8]; \
-    f32 f2F0; \
-    f32 f2F4; \
-    f32 f2F8; \
-    f32 f2FC; \
-    f32 f300; \
-    f32 f304; \
-    f32 f308; \
-    f32 f30C; \
-    f32 f310; \
-    f32 f314; \
-    f32 f318; \
-    f32 f31C; \
-    u8 p320[0x46C]; \
-    f32 f78C; \
-    u8 p790[0x4]; \
-    f32 f794;
-struct T_fn_801C0CC0_p { T_fn_801C0CC0_p_MEMBERS };
 #define T_fn_801BFC14_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -306,13 +276,8 @@ typedef struct T_fn_801C1074_arg1 {
     u8 p70[0x24]; \
     s32 f94; \
     u8 p98[0x1A0]; \
-    struct T_fn_801C173C_arg0_f238 *f238;
+    struct S801A67E0_f238 *f238;
 struct T_fn_801C173C_arg0 { T_fn_801C173C_arg0_MEMBERS };
-#define T_fn_801C173C_arg0_f238_MEMBERS \
-    u8 p0[0x24]; \
-    s32 f24; \
-    s32 f28;
-struct T_fn_801C173C_arg0_f238 { T_fn_801C173C_arg0_f238_MEMBERS };
 #define T_fn_801C1B48_arg0_MEMBERS \
     u8 p0[0x184]; \
     void *f184;
@@ -517,16 +482,7 @@ void *fn_8019F2E8(void *, s32, s32);
 
 s32 fn_801CC084(s32);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 s32 fn_801887C4(void);
 
@@ -840,7 +796,7 @@ void fn_801BF250(Obj803FBC00 *arg0) {
     Obj803FBC00 *p = arg0;
     M2C_UNK fn_801B2D10(void *, s32);
     
-    T_fn_801C0CC0_p *obj;
+    S801A67E0_f238 *obj;
     S8019F284 *e;
     void *res;
     s32 st;
@@ -849,7 +805,7 @@ void fn_801BF250(Obj803FBC00 *arg0) {
     u32 bits;
     Obj80406E20V *self = (Obj80406E20V *)arg0;
 
-    obj = (T_fn_801C0CC0_p *)arg0->f238;
+    obj = arg0->f238_p;
     st = arg0->f3B4;
     bits = obj->f40;
 
@@ -868,8 +824,8 @@ void fn_801BF250(Obj803FBC00 *arg0) {
         arg0->f3AC = obj->f2FC;
         arg0->f398 = (s32)(Actor_MotionRes(arg0,0x29));
         arg0->f39C = (s32)(Actor_MotionRes(arg0,0x28));
-        arg0->f3B0 = ((T_fn_801C0CC0_p *)arg0->f238)->f4C & 0xF;
-        arg0->f8C->f4E8 = ((T_fn_801C0CC0_p *)arg0->f238)->f98;
+        arg0->f3B0 = arg0->f238_p->f4C & 0xF;
+        arg0->f8C->f4E8 = (struct Quat *)arg0->f238_p->f98;
         break;
     case 3:
         if (self->m801A86D4(1,1,0) != 0) {
@@ -889,7 +845,7 @@ void fn_801BF250(Obj803FBC00 *arg0) {
             arg0->f3AC = -1.0f;
             arg0->f398 = (s32)(fn_801C116C(arg0)->f0 != 2 ? Actor_MotionRes(arg0,0x2F) : Actor_MotionResSecond(arg0,0x2F));
             arg0->f39C = (s32)(Actor_MotionRes(arg0,0x2E));
-            arg0->f3B0 = (((T_fn_801C0CC0_p *)arg0->f238)->f4C >> 8) & 0xF;
+            arg0->f3B0 = (arg0->f238_p->f4C >> 8) & 0xF;
             arg0->f8C->f4E8 = 0;
         } else if (arg0->f3B8 == 3) {
             f0 = 1; f1 = 0; f2 = 1; f3 = 1; f4 = 0; bits = 0;
@@ -911,8 +867,8 @@ void fn_801BF250(Obj803FBC00 *arg0) {
             arg0->f3AC = obj->f30C;
             arg0->f398 = (s32)(Actor_MotionRes(arg0,0x2C));
             arg0->f39C = (s32)(Actor_MotionRes(arg0,0x2B));
-            arg0->f3B0 = (((T_fn_801C0CC0_p *)arg0->f238)->f4C >> 4) & 0xF;
-            arg0->f8C->f4E8 = ((T_fn_801C0CC0_p *)arg0->f238)->f188;
+            arg0->f3B0 = (arg0->f238_p->f4C >> 4) & 0xF;
+            arg0->f8C->f4E8 = (struct Quat *)arg0->f238_p->f188;
         }
         break;
     case 2:
@@ -924,7 +880,7 @@ void fn_801BF250(Obj803FBC00 *arg0) {
         arg0->f3AC = obj->f31C;
         arg0->f398 = (s32)(Actor_MotionRes(arg0,0x31));
         arg0->f39C = (s32)(Actor_MotionRes(arg0,0x30));
-        arg0->f3B0 = (((T_fn_801C0CC0_p *)arg0->f238)->f4C >> 0x10) & 0xF;
+        arg0->f3B0 = (arg0->f238_p->f4C >> 0x10) & 0xF;
         arg0->f8C->f4E8 = 0;
         break;
     case 1:
@@ -932,7 +888,7 @@ void fn_801BF250(Obj803FBC00 *arg0) {
         arg0->f3B8 = 5;
         arg0->f398 = 0;
         arg0->f39C = 0;
-        arg0->f3B0 = (((T_fn_801C0CC0_p *)arg0->f238)->f4C >> 0x14) & 0xF;
+        arg0->f3B0 = (arg0->f238_p->f4C >> 0x14) & 0xF;
         arg0->f8C->f4E8 = 0;
         break;
     }
@@ -957,7 +913,7 @@ void fn_801BF250(Obj803FBC00 *arg0) {
     }
     e=arg0->f8C;
     if(e->f4==arg0)
-        ((volatile Obj803FBC00 *)arg0)->f8C->f4E4=((T_fn_801C0CC0_p *)arg0->f238)->f70[arg0->f3B8]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        ((volatile Obj803FBC00 *)arg0)->f8C->f4E4=arg0->f238_p->f70[arg0->f3B8]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 }
 #pragma opt_common_subs reset
 
@@ -968,7 +924,7 @@ typedef struct V_fn_801BFB38_arg0 {
     u8 p7C[0x2];
     s16 f7E;
     u8 p80[0x1B8];
-    T_fn_801C0CC0_p *f238;
+    S801A67E0_f238 *f238;
     u8 p23C[0x190];
     f32 f3CC;
     f32 f3D0;
@@ -1208,10 +1164,10 @@ void fn_801C0258(Obj803FBC00 *arg0) {
 
     switch (arg0->f3B4) {
     case 0:
-        fn_8037EDD0((s32)arg0->f8C->f4EC, (s32)((T_fn_801C0CC0_p *)arg0->f238)->f98, sizeof(arg0->f8C->f4EC));
+        fn_8037EDD0((s32)arg0->f8C->f4EC, (s32)arg0->f238_p->f98, sizeof(arg0->f8C->f4EC));
         break;
     case 3:
-        fn_8037EDD0((s32)arg0->f8C->f4EC, (s32)((T_fn_801C0CC0_p *)arg0->f238)->f188, sizeof(arg0->f8C->f4EC));
+        fn_8037EDD0((s32)arg0->f8C->f4EC, (s32)arg0->f238_p->f188, sizeof(arg0->f8C->f4EC));
         break;
     case 1:
         check = fn_801C113C(arg0) == 0;
@@ -1498,7 +1454,7 @@ s32 fn_801C0B58(S801A67E0 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     s32 index;
 
-    if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
+    if (fn_8019F8C0(&arg0->f34) <= 2) {
         return 0;
     }
     if (isUnset(arg0->f94) == 0) {
@@ -1512,7 +1468,7 @@ s32 fn_801C0BD0(S801A67E0 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     s32 index;
 
-    if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
+    if (fn_8019F8C0(&arg0->f34) <= 2) {
         return 0;
     }
     if (isUnset(arg0->f94) == 0) {
@@ -1527,7 +1483,7 @@ s32 fn_801C0C48(S801A67E0 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     s32 index;
 
-    if (fn_8019F8C0((u8 *) arg0 + 0x34) <= 2) {
+    if (fn_8019F8C0(&arg0->f34) <= 2) {
         return 0;
     }
     if (isUnset(arg0->f94) == 0) {
@@ -1543,7 +1499,7 @@ extern T_lbl_8056FFC8 *lbl_8056FFC8;
 f32 temp_f1, var_f31, temp_f30;
 s32 flags, value;
 u32 index;
-T_fn_801C0CC0_p *p; T_fn_801C0CC0_entry *entry; T_fn_801C0CC0_table *table;
+S801A67E0_f238 *p; T_fn_801C0CC0_entry *entry; T_fn_801C0CC0_table *table;
 if (arg0->f1E0==0) {
  if(arg0->f3F8==3) {
   if(!arg0->f21C) value=0;

@@ -15,17 +15,17 @@
     s32 f4C; \
     u8 p50[0x4]; \
     f32 f54; \
-    void *f58; \
+    union { void *f58; struct Obj80403520 **f58_a; /* three Obj80403520 objects */ }; \
     u8 p5C[0x4]; \
-    struct Obj80403330_f60 *f60; \
+    union { struct Obj80403330_f60 *f60; struct Obj80403420 **f60_a; /* the parts (fn_8014B810), f64 entries */ }; \
     s32 f64; \
-    void *f68; \
+    union { void *f68; struct Obj80402D58 **f68_a; /* the 0x6C-byte fn_8015CBAC objects, f6C entries */ }; \
     s32 f6C; \
-    void *f70; \
+    union { void *f70; void **f70_a; s32 *f70_i; /* the 0x24-byte fn_800B784C objects, f74 entries */ }; \
     s32 f74; \
     u8 p78[0x11C]; \
     void *f194; \
-    s32 f198; \
+    union { s32 f198; struct Obj80403420 *f198_p; /* the character object */ }; \
     s32 f19C; \
     s32 f1A0; \
     u32 f1A4;

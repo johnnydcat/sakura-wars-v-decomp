@@ -1,5 +1,6 @@
 /* Functions from 0x80116D8C to 0x801180C4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj803EC3F8.h"
@@ -35,18 +36,11 @@ typedef struct S_GetActorEffectId17888_80116D8C { S_GetActorEffectId17888_80116D
     struct Obj803FCB90_f4C *f4C;
 typedef struct Obj803FCB90 { Obj803FCB90_MEMBERS } Obj803FCB90;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct Obj803FCB90_f4C Obj803FCB90_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0x3A0]; \
-    u32 f3B4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \

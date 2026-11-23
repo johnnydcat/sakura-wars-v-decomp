@@ -4,6 +4,13 @@
 #include "cls/Obj803EC724.h"
 #include "cls/Obj803EC450.h"
 #include "cls/Obj803EC2F0.h"
+/* Obj803EAB08_Str: a reference-counted string (length at 4, count at 8, the characters from 0xC) */
+typedef struct Obj803EAB08_Str {
+    u8 p0[0x4];
+    s32 f4;
+    s32 f8;
+    char fC[4];
+} Obj803EAB08_Str;
 /* Obj803EAB08: vtable lbl_803EAB08 (auto/text_80092DF0.c); ctor/dtor fn_80093C3C, fn_80093D04; base Obj803DFE00 */
 #define Obj803EAB08_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -28,7 +35,8 @@
     void *f7C; \
     s32 f80; \
     u16 f84; \
-    u8 p86[0xA]; \
+    u8 p86[0x2]; \
+    s32 f88[2]; /* an 8-byte counter pair (fn_803AD26C) */ \
     u8 f90;
 typedef struct Obj803EAB08 { Obj803EAB08_MEMBERS } Obj803EAB08;
 /* Obj803E7690: vtable lbl_803E7690 (auto/text_8006A228.c); ctor/dtor fn_8006B188, fn_8006B250; alloc size 0x98; base Obj803EAB08 */
@@ -55,15 +63,22 @@ typedef struct Obj803E7C28 { Obj803E7C28_MEMBERS } Obj803E7C28;
     s32 fB4; \
     s32 fB8;
 typedef struct Obj803E7E70 { Obj803E7E70_MEMBERS } Obj803E7E70;
+/* Obj803E7F80_f94: a 16-byte message log entry */
+typedef struct Obj803E7F80_f94 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} Obj803E7F80_f94;
 /* Obj803E7F80: vtable lbl_803E7F80 (auto/text_80070DA4.c); ctor/dtor fn_80070DA4, fn_80070DF8; alloc size 0xB0; base Obj803EAB08 */
 #define Obj803E7F80_MEMBERS \
     Obj803EAB08_MEMBERS \
     u8 p91[0x3]; \
-    s32 f94; \
+    union { s32 f94; struct Obj803E7F80_f94 *f94_p; /* the message log ring buffer: f98 entries, fA0 write / f9C read index */ }; \
     s32 f98; \
     s32 f9C; \
     s32 fA0; \
-    union { s32 fA4; void **fA4_1; }; \
+    union { s32 fA4; void **fA4_1; struct Obj803EAB08_Str **fA4_s; /* fA8 strings used, fAC allocated */ }; \
     s32 fA8; \
     s32 fAC;
 typedef struct Obj803E7F80 { Obj803E7F80_MEMBERS } Obj803E7F80;
@@ -71,8 +86,9 @@ typedef struct Obj803E7F80 { Obj803E7F80_MEMBERS } Obj803E7F80;
 #define Obj803E82F8_MEMBERS \
     Obj803EAB08_MEMBERS \
     u8 p91[0x3]; \
-    void *f94; \
-    u8 p98[0x1B4]; \
+    struct Obj803EAB08_Str *f94; \
+    Obj803EC724 f98; \
+    Obj803EC730 f138; \
     s32 f24C; \
     s32 f250; \
     s32 f254; \
@@ -513,7 +529,7 @@ typedef struct Obj80407608 { Obj80407608_MEMBERS } Obj80407608;
     Obj803EAB08_MEMBERS \
     u8 p91[0x3]; \
     s32 f94; \
-    u8 p98[0x20]; \
+    struct Obj803DFE00 *f98[8]; /* child objects */ \
     s32 fB8;
 typedef struct Obj804076F0 { Obj804076F0_MEMBERS } Obj804076F0;
 /* Obj804079A8: vtable lbl_804079A8 (auto/text_801D4150.cpp); ctor/dtor fn_801D4150, fn_801D41F4; alloc size 0x1FC; base Obj803EAB08 */
@@ -534,12 +550,47 @@ typedef struct Obj804076F0 { Obj804076F0_MEMBERS } Obj804076F0;
     s32 f1F4; \
     s32 f1F8;
 typedef struct Obj804079A8 { Obj804079A8_MEMBERS } Obj804079A8;
+/* Obj80407D78_Item: a (string, index) entry of the two lists at 0xA0 / 0xBC (8-byte elements, 3 each) */
+typedef struct Obj80407D78_Item { struct Obj803EAB08_Str *str; s32 idx; } Obj80407D78_Item;
 /* Obj80407D78: vtable lbl_80407D78 (auto/text_801D78C8.cpp); ctor/dtor fn_801D78C8, fn_801D79F4; alloc size 0xF8; base Obj803EAB08 */
 #define Obj80407D78_MEMBERS \
-    Obj803EAB08_MEMBERS \
-    u8 p91[0xF]; \
-    u8 fA0[0x50]; \
-    s32 fF0;
+    /* Obj803EAB08 (cls) members, with f38, f40..f54 as this class uses them */ \
+    Obj803DFE00_MEMBERS \
+    s32 f34; \
+    f32 f38; \
+    s32 f3C; \
+    union { struct { char *f40; s32 f44; char *f48; s32 f4C; char *f50; s32 f54; }; char *f40_s[6]; s32 f40_i[6]; }; /* three (name, flag) pairs */ \
+    s32 f58; \
+    s32 f5C; \
+    struct Obj803EAB08_f60 *f60; \
+    u8 *f64; \
+    void *f68; \
+    void *f6C; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    void *f7C; \
+    s32 f80; \
+    u16 f84; \
+    u8 p86[0x2]; \
+    s32 f88[2]; \
+    u8 f90; \
+    u8 p91[0x3]; \
+    struct Obj803DFE00 *f94; /* child tasks (released with m800074F8) */ \
+    struct Obj803DFE00 *f98; \
+    s32 f9C; /* fA0_a entries */ \
+    union { struct { struct S801D8390_p *fA0; s32 fA4; u8 fA8[0x10]; }; Obj80407D78_Item fA0_a[3]; }; \
+    s32 fB8; /* fBC_a entries */ \
+    union { struct { u8 fBC[0x4]; s32 fC0; void *fC4; s32 fC8; void *fCC; s32 fD0; }; Obj80407D78_Item fBC_a[3]; }; \
+    s32 fD4; /* the current item */ \
+    f32 fD8; \
+    f32 fDC; \
+    f32 fE0; \
+    struct Obj803DFE00 *fE4; \
+    struct Obj803DFE00 *fE8; \
+    struct Obj803DFE00 *fEC; \
+    s32 fF0; /* a sound handle */ \
+    s32 fF4;
 typedef struct Obj80407D78 { Obj80407D78_MEMBERS } Obj80407D78;
 /* Obj80408008: vtable lbl_80408008 (auto/text_801D9CC8.cpp); ctor/dtor fn_801D9CC8, fn_801D9DC4; alloc size 0xD4; base Obj803EAB08 */
 #define Obj80408008_MEMBERS \
@@ -749,7 +800,11 @@ typedef struct Obj8040A478_f98 {
     Obj803EAB08_MEMBERS \
     u8 p91[0x7]; \
     struct Obj8040A478_f98 *f98; \
-    u8 p9C[0x10A0]; \
+    u8 p9C[0x1C0]; \
+    Obj803EC730 f25C; \
+    Obj803EC724 f370[11]; /* __construct_array(fn_800E3FA8, fn_800B9988, 0xA0, 11) */ \
+    Obj803EC724 fA50[11]; \
+    u8 p1130[0xC]; \
     f32 f113C; \
     u8 p1140[0x4]; \
     s32 f1144; \
@@ -786,7 +841,8 @@ typedef struct Obj8040A730_fB0 {
     s32 fBC; \
     u8 pC0[0x4]; \
     f32 fC4; \
-    u8 pC8[0xC]; \
+    u8 pC8[0x4]; \
+    s32 fCC[2]; /* an 8-byte counter (fn_8006F7E4 / fn_8006F794) */ \
     s32 fD4; \
     u8 pD8[0x20]; \
     f32 fF8; \
@@ -851,15 +907,23 @@ typedef struct Obj803E93D8 { Obj803E93D8_MEMBERS } Obj803E93D8;
     f32 fEC;
 typedef struct Obj803E94F0 { Obj803E94F0_MEMBERS } Obj803E94F0;
 /* Obj803F7040: vtable lbl_803F7040 (auto/text_800E22D4.cpp); ctor/dtor fn_800E22D4, fn_800E2374; alloc size 0x120/0x544/0x1000; base Obj803F79D0 */
+typedef struct Obj803F7040_Entry { s32 f0; s32 f4; s32 f8; s32 fC; } Obj803F7040_Entry;
 #define Obj803F7040_MEMBERS \
     Obj803F79D0_MEMBERS \
-    u8 p91[0x483]; \
+    u8 p91[0x3]; \
+    Obj803F7040_Entry f94[72]; \
     s32 f514; \
-    u8 p518[0x20]; \
-    void *f538; \
-    s32 f53C; \
+    s32 f518[8]; \
+    struct Obj803F79D0 *f538; \
+    struct Obj803F79D0 *f53C; \
     s32 f540;
 typedef struct Obj803F7040 { Obj803F7040_MEMBERS } Obj803F7040;
+/* Obj803F7158_fA4: an entry of Obj803F7158.fA4 */
+typedef struct Obj803F7158_fA4 {
+    u8 p0[0x8];
+    s32 f8;
+    s32 fC;
+} Obj803F7158_fA4;
 /* Obj803F7158: vtable lbl_803F7158 (auto/text_800E2E9C.cpp); ctor/dtor fn_800E2E9C, fn_800E2F84; alloc size 0xB8; base Obj803F79D0 */
 #define Obj803F7158_MEMBERS \
     Obj803F79D0_MEMBERS \
@@ -868,12 +932,27 @@ typedef struct Obj803F7040 { Obj803F7040_MEMBERS } Obj803F7040;
     struct Obj803F7158_f98 *f98; \
     s32 f9C; \
     f32 fA0; \
-    s32 *fA4; \
+    union { s32 *fA4; struct Obj803F7158_fA4 *fA4_p; /* 0x10-byte entries */ }; \
     s32 fA8; \
-    void *fAC; \
-    void *fB0; \
-    void *fB4;
+    union { \
+        struct { void *fAC; void *fB0; void *fB4; }; \
+        struct Obj803F79D0 *fAC_a[3]; /* three child menus */ \
+    };
 typedef struct Obj803F7158 { Obj803F7158_MEMBERS } Obj803F7158;
+/* Obj803F72C0_fAC: a 16-byte menu entry (f8 = state) */
+typedef struct Obj803F72C0_fAC {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} Obj803F72C0_fAC;
+/* Obj803F72C0_fBC: a 0x24-byte row of Obj803F72C0.fBC (nine item objects, cleared as three triples) */
+typedef struct Obj803F72C0_fBC {
+    union {
+        struct Obj803DFE00 *f0[9];
+        struct { s32 a; s32 b; s32 c; } e[3];
+    };
+} Obj803F72C0_fBC;
 /* Obj803F72C0: vtable lbl_803F72C0 (auto/text_800E3D24.cpp); ctor/dtor fn_800E3D24, fn_800E3FB4; alloc size 0x224; base Obj803F79D0 */
 #define Obj803F72C0_MEMBERS \
     Obj803F79D0_MEMBERS \
@@ -884,11 +963,11 @@ typedef struct Obj803F7158 { Obj803F7158_MEMBERS } Obj803F7158;
     s32 fA0; \
     f32 fA4; \
     s32 fA8; \
-    void *fAC; \
+    union { void *fAC; struct Obj803F72C0_fAC *fAC_p; /* menu entries, 9 per page: [fA0 + f9C * 9] */ }; \
     s32 fB0; \
-    s32 fB4; \
+    union { s32 fB4; s32 *fB4_p; /* one per page */ }; \
     s32 fB8; \
-    s32 *fBC; \
+    union { s32 *fBC; struct Obj803F72C0_fBC *fBC_p; /* 0x24-byte rows */ }; \
     struct Obj803F72C0_fC0 *fC0; \
     s32 fC4; \
     s32 fC8; \
@@ -932,9 +1011,9 @@ typedef struct Obj803F7440 { Obj803F7440_MEMBERS } Obj803F7440;
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
     s32 f94; \
-    u8 p98[0x280]; \
+    u8 f98[0x280]; /* buffer handed to the Obj803F72C0 ctor fn_800E3D24 */ \
     s32 f318; \
-    void *f31C; \
+    struct Obj803F72C0 *f31C; /* the menu made by fn_800E3D24 */ \
     s32 f320; \
     s32 f324; \
     s32 f328; \
@@ -983,7 +1062,7 @@ typedef struct Obj803F7668 { Obj803F7668_MEMBERS } Obj803F7668;
     s32 f6D0; \
     s32 f6D4; \
     f32 f6D8; \
-    s32 f6DC; \
+    union { s32 f6DC; struct Obj803DFE00 *f6DC_p; /* the task found by fn_80095D1C(0x120); f4 bit 31 = busy */ }; \
     s32 f6E0[6];
 typedef struct Obj803F7948 { Obj803F7948_MEMBERS } Obj803F7948;
 #endif

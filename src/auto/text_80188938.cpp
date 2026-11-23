@@ -56,24 +56,6 @@ extern "C" {
     u8 p0[0x18]; \
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
-/* Obj80406E20_f3D4: object pointed to by Obj80406E20.f3D4 (pointee struct, s52) */
-#define Obj80406E20_f3D4_MEMBERS \
-    u8 p0[0x60]; \
-    s32 f60; \
-    s32 f64; \
-    s32 f68; \
-    u8 p6C[0x4]; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    u8 p7C[0x4]; \
-    s32 f80; \
-    s32 f84; \
-    s32 f88; \
-    s32 f8C; \
-    s32 f90; \
-    s32 f94;
-typedef struct Obj80406E20_f3D4 { Obj80406E20_f3D4_MEMBERS } Obj80406E20_f3D4;
 /* S_Actor_SetPosFrom_80188938: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
 #include "cls/S8019C7D0.h"
 /* pointee structs (pointer analysis, s58) */
@@ -597,7 +579,7 @@ void *q;
 
     arg0->f64 = fn_801C113C(arg0->f4C);
     table = lbl_8056FFBC->f50->f20;
-    arg0->f68 = table[((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f84].f0 != 0;
+    arg0->f68 = table[(arg0->f4C)->f3D4_p->f84].f0 != 0;
     handle = (void *)arg0->f4C->f4BC->f3C;
     p = fn_8000D760(0x7C);
     if (p != 0) {
@@ -633,8 +615,8 @@ void *q;
     }
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x49);
     v = fn_8019F8C0((u8 *)&arg0->f34);
-    r0 = ((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f80;
-    r4v = ((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f84;
+    r0 = (arg0->f4C)->f3D4_p->f80;
+    r4v = (arg0->f4C)->f3D4_p->f84;
     if (v == 4) {
         if (r0 == 3 && r4v == 4) {
             arg0->f70 = 1;
@@ -724,17 +706,17 @@ if(!arg0->f64){arg0->f6C=0x39;kind=0x12;}
 else {arg0->f6C=0x3B;kind=0x14;}
 created=(S_Actor_SetPosFrom_80188938 *)fn_801B3780(arg0->f4C,lbl_8056FFBC->f64->f70,kind,arg0->f6C,1);
 if(created){
-idx=((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f88;
+idx=(arg0->f4C)->f3D4_p->f88;
 if(idx>=0)((TrackObj*)created->f14)->v03(idx,1);
 created->f110 = 0x2328;
 obj=arg0->f4C;fn_801C8D28(obj);
-data=(Obj80406E20_f3D4 *)(arg0->f4C)->f3D4;
+data=(arg0->f4C)->f3D4_p;
 fn_8039EA48((s32)mtx,(s32)obj+0x150,data->f60,data->f64,data->f68);
 fn_8039E270(created->f114,(s32)mtx);
 created->fE8|=2;
 }
 fn_801B1148((s32)arg0->f4C,arg0->f6C,0,arg0->f70);
-v=((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f90;
+v=(arg0->f4C)->f3D4_p->f90;
 if(v>=0)fn_801B4074(arg0->f4C,arg0->f6C,v,1);
 if(!(arg0->f48&0x11))Actor_v44((Obj80406E20V *)arg0->f4C,0x17,1,-1);
 if(!(arg0->f48&0x101))fn_801C19C8(arg0->f4C,0x12);
@@ -790,10 +772,10 @@ S_Actor_SetPosFrom_80188938 *created;
 s32 kind;
 s32 v;
 s32 idx;
-fn_8019C7D0(lbl_8056FF88,((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f84,0);
+fn_8019C7D0(lbl_8056FF88,(arg0->f4C)->f3D4_p->f84,0);
 fn_801A62EC(arg0->f4C,(void *)(arg0->f4C)->f3D4);
 if(arg0->f4C->fAC&0x100) fn_801BE754((s32)arg0->f4C);
-else fn_801C16CC((Obj80406E20V *)arg0->f4C,((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f84);
+else fn_801C16CC((Obj80406E20V *)arg0->f4C,(arg0->f4C)->f3D4_p->f84);
 Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetRotFrom_src *)((arg0->f4C)->f3D4+0x20));
 Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,(T_Actor_SetPosFrom_src *)((arg0->f4C)->f3D4+0x50));
 fn_801CBE8C(arg0->f4C);
@@ -805,18 +787,18 @@ if(arg0->f68==0) { arg0->f74=0x3A; kind=0x13; }
 else { arg0->f74=0x3C; kind=0x15; }
 created=(S_Actor_SetPosFrom_80188938 *)fn_801B3780(arg0->f4C,lbl_8056FFBC->f64->f70,kind,arg0->f74,1);
 if(created) {
-idx=((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f8C;
+idx=(arg0->f4C)->f3D4_p->f8C;
 if(idx>=0) ((Sub14Vt*)&created->f14)->v03(idx,1);
 created->f110 = 0x2328;
 obj=arg0->f4C;
 fn_801C8D28(obj);
-data=(Obj80406E20_f3D4 *)(arg0->f4C)->f3D4;
+data=(arg0->f4C)->f3D4_p;
 fn_8039EA48((s32)mtx,(s32)obj+0x150,data->f70,data->f74,data->f78);
 fn_8039E270((u8*)&created->f114,(s32)mtx);
 created->fE8|=2;
 }
 fn_801B1148((s32)arg0->f4C,arg0->f74,0,arg0->f78);
-v=((Obj80406E20_f3D4 *)(arg0->f4C)->f3D4)->f94;
+v=(arg0->f4C)->f3D4_p->f94;
 if(v>=0) fn_801B4074(arg0->f4C,arg0->f74,v,1);
 if(!(arg0->f48&0x11)) Actor_v44((Obj80406E20V *)arg0->f4C,0x18,1,-1);
 if(!(arg0->f48&0x101)) fn_801C19C8(arg0->f4C,0x13);

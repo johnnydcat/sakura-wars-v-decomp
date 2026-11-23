@@ -19,7 +19,7 @@ typedef struct Obj803EAF14 { Obj803EAF14_MEMBERS } Obj803EAF14;
 /* Obj803EB074: vtable lbl_803EB074 (auto/text_8009802C.cpp); ctor/dtor fn_800985C4, fn_80098654; alloc size 0x3C; base Obj803EAD30 */
 #define Obj803EB074_MEMBERS \
     Obj803EAD30_MEMBERS \
-    void *f38;
+    union { void *f38; struct Obj803DFE00 *f38_p; /* the child task (f4 flags tested) */ };
 typedef struct Obj803EB074 { Obj803EB074_MEMBERS } Obj803EB074;
 /* Obj803EB1E8: vtable lbl_803EB1E8 (auto/text_800988B0.c); ctor/dtor fn_80098C14, fn_80098CFC; alloc size 0x40; base Obj803EAD30 */
 #define Obj803EB1E8_MEMBERS \

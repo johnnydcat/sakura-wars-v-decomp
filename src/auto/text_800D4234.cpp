@@ -122,7 +122,7 @@ void fn_800D6480(s32);
 s32 fn_800D8794(s32, s32);
 s32 fn_8039E1C8(s32);
 
-typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
+#include "cls/Variant.h"
 /* word array: C++ would copy a multi-member struct member by member (different code) */
 extern struct Obj803ED438_Ptmf lbl_803ED158;
 extern u32 lbl_803ED188[14];

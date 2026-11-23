@@ -1,13 +1,9 @@
 /* Functions from 0x801407F4 to 0x80140A2C, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0xBB0]; \
-    u32 fBB0;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 typedef struct ActorState {
     u8 p0[0x4];
     union { u32 flags; volatile u32 f4; };

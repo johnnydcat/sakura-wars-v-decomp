@@ -40,7 +40,7 @@ typedef struct S_Actor_SetPosFrom_801C8D28 {
     s32 fF4;
     s32 fF8;
     u8 pFC[0x13C];
-    struct T_801C8D28_24 *f238;
+    struct S801A67E0_f238 *f238;
     u8 p23C[0x8];
     u8 f244[0x10];
     u8 f254[0x10];
@@ -72,7 +72,6 @@ typedef struct T_fn_801CBC9C_arg1 T_fn_801CBC9C_arg1;
 typedef struct T_fn_801CC50C_a T_fn_801CC50C_a;
 typedef struct T_fn_801CC50C_b T_fn_801CC50C_b;
 typedef struct T_fn_801CB5FC_pointArg T_fn_801CB5FC_pointArg;
-typedef struct T_801C8D28_24 T_801C8D28_24;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -173,10 +172,6 @@ struct T_fn_801CC50C_b { T_fn_801CC50C_b_MEMBERS };
     u8 p14[0x4]; \
     f32 f18;
 struct T_fn_801CB5FC_pointArg { T_fn_801CB5FC_pointArg_MEMBERS };
-#define T_801C8D28_24_MEMBERS \
-    u8 p0[0x790]; \
-    f32 f790;
-struct T_801C8D28_24 { T_801C8D28_24_MEMBERS };
 
 typedef const void *Arg801CD344;
 

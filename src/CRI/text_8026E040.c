@@ -42,8 +42,6 @@ typedef struct T_fn_8026ED68_p T_fn_8026ED68_p;
 typedef struct T_fn_8026F320_p T_fn_8026F320_p;
 typedef struct T_fn_8026F320_p_f4 T_fn_8026F320_p_f4;
 typedef struct T_fn_8026F5F4_entry T_fn_8026F5F4_entry;
-typedef struct T_fn_8026EE44_self_f20AC T_fn_8026EE44_self_f20AC;
-typedef struct T_fn_8026EE44_self_f21BC T_fn_8026EE44_self_f21BC;
 #define Obj803D1C28_f20AC_MEMBERS \
     struct S8022CFE0 *f0; \
     void *f4; \
@@ -130,33 +128,7 @@ struct T_fn_8026F320_p_f4 { T_fn_8026F320_p_f4_MEMBERS };
     s32 f10; \
     s32 f14;
 struct T_fn_8026F5F4_entry { T_fn_8026F5F4_entry_MEMBERS };
-#define T_fn_8026EE44_self_f20AC_MEMBERS \
-    struct S8022CFE0 *f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    u8 p18[0x4]; \
-    s32 f1C; \
-    s32 f20; \
-    u8 p24[0x8]; \
-    s32 f2C;
-struct T_fn_8026EE44_self_f20AC { T_fn_8026EE44_self_f20AC_MEMBERS };
-#define T_fn_8026EE44_self_f21BC_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    void *f8; \
-    void *fC; \
-    void *f10; \
-    void *f14;
-struct T_fn_8026EE44_self_f21BC { T_fn_8026EE44_self_f21BC_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8026EE44_self_2 T_fn_8026EE44_self_2;
-#define T_fn_8026EE44_self_2_MEMBERS \
-    u8 p0[0x21BC]; \
-    u8 *f21BC;
-struct T_fn_8026EE44_self_2 { T_fn_8026EE44_self_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -612,7 +584,7 @@ void fn_8026E6C8(Obj803D1778 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     s32 status, diff, left, limit, avail;
     Obj803D1778_f20AC *self;
 
-    buf = (u8 *)arg0 + 0xD98;
+    buf = arg0->fD98;
     *arg3 = 0;
     base = arg0->f2670;
     ctx = arg0->f20AC;
@@ -854,18 +826,18 @@ s32 fn_8026EE44(void *arg0) {
     void SFSET_SetCond(s32, s32, s32);
     s32 SFLIB_SetErr(M2C_UNK, M2C_UNK);
     s32 fn_8026F228(S8026F228 *, s32 *, s32 *);
-    T_fn_8026EE44_self_f20AC *cfg;
+    Obj803D1778_Adx *cfg;
     S8022CFE0 *obj;
-    u8 *self = arg0;
+    Obj803D1778 *self = arg0;
     s32 ret;
-    T_fn_8026EE44_self_f20AC *t;
-    u8 *ops;
+    Obj803D1778_Adx *t;
+    Obj803D1778_Cb *ops;
 
     if (fn_8027E748((s32)self, 6) == 0) {
         return 0;
     }
-    cfg = (T_fn_8026EE44_self_f20AC *)(self + 0x25C0);
-    ((Obj803D1778 *)self)->f20AC = cfg;
+    cfg = &self->f25C0;
+    self->f20AC = cfg;
     ret = fn_8026F014(self, cfg);
     if (ret != 0) {
         return ret;
@@ -891,18 +863,18 @@ s32 fn_8026EE44(void *arg0) {
     }
     cfg->f4 = ret;
     cfg->f0 = obj;
-    ops = self + 0x261C;
-    ((T_fn_8026EE44_self_2 *)self)->f21BC = ops;
-    ((T_fn_8026EE44_self_f21BC *)ops)->f0 = obj->fC;
-    ((T_fn_8026EE44_self_f21BC *)ops)->f4 = fn_8026E0B8;
-    ((T_fn_8026EE44_self_f21BC *)ops)->f8 = fn_8026E0C4;
-    ((T_fn_8026EE44_self_f21BC *)ops)->fC = fn_8026E0D0;
-    ((T_fn_8026EE44_self_f21BC *)ops)->f10 = fn_8026E0DC;
-    ((T_fn_8026EE44_self_f21BC *)ops)->f14 = fn_8026E0E8;
+    ops = &self->f261C;
+    self->f21BC = ops;
+    ops->f0 = obj->fC;
+    ops->f4 = fn_8026E0B8;
+    ops->f8 = fn_8026E0C4;
+    ops->fC = fn_8026E0D0;
+    ops->f10 = fn_8026E0DC;
+    ops->f14 = fn_8026E0E8;
     ADXT_StartSj(obj, ret);
-    t = ((Obj803D1778 *)self)->f20AC;
+    t = self->f20AC_p;
     ADXT_Pause(((s32)t->f0), t->f2C = 1);
-    fn_80281624(self + 0x1098, 1);
+    fn_80281624(self->f1098, 1);
     fn_8027F814((s32)self, (s32)fn_8026F228, 2);
     SFSET_SetCond((s32)self, 0xF, 2);
     return 0;
@@ -1032,7 +1004,7 @@ s32 fn_8026F410(Obj803D1778 *arg0) {
     s32 temp_r4;
     Obj803D1778_f20AC *temp_r5;
 
-    temp_r31 = (u8 *)arg0 + 0x1098;
+    temp_r31 = arg0->f1098;
     temp_r5 = arg0->f20AC;
     temp_r4 = temp_r5->f0;
     temp_r5->f2C = 0;
@@ -1067,14 +1039,14 @@ s32 fn_8026F49C(Obj803D1778 *arg0,s32 *arg1) {
  s32 h;
  sub->f30=0;
  p=arg0->f20AC;
- q=(u8 *)arg0+0x1098;
+ q=arg0->f1098;
  h=*(s32 *)p;
  if(p->f2C!=1) {
  ADXT_Pause(h,0);
  fn_80281624(q,0);
  } break;
  }
- case 1: ADXT_Pause((s32)handle,1);fn_80281624((u8 *)arg0+0x1098,1);break;
+ case 1: ADXT_Pause((s32)handle,1);fn_80281624(arg0->f1098,1);break;
  case 2: {
  s32 rate, amount,total;
  if((u32)ADXT_GetStat(handle)>1) {
@@ -1084,7 +1056,7 @@ s32 fn_8026F49C(Obj803D1778 *arg0,s32 *arg1) {
  total=amount+sub->f30;
  sub->f30=total-ADXT_DiscardSmpl(handle,total);
  pair[0]=amount;pair[1]=rate;
- fn_80281634((u8 *)arg0+0x1098,pair);
+ fn_80281634(arg0->f1098,pair);
  }break;
  }
  }

@@ -16,11 +16,6 @@ typedef struct S_fn_80197728_8019AFF0 { S_fn_80197728_8019AFF0_MEMBERS } S_fn_80
 typedef struct Obj80405E90 { Obj80405E90_MEMBERS } Obj80405E90;
 #include "cls/S80362C34.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362C34_f180 S80362C34_f180;
-#define S80362C34_f180_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-struct S80362C34_f180 { S80362C34_f180_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 #define T_lbl_805709A0_MEMBERS \
@@ -217,8 +212,7 @@ void fn_8019B310(void) {
             src = vT_lbl_805709A0->f24;
             }
             {
-            S80362C34_f180 *vS80362C34_f180 = (S80362C34_f180 *)lbl_805709A0->f180;
-            obj = vS80362C34_f180->fC;
+            obj = lbl_805709A0->f180_p->fC_i[0];
             }
             if (obj != 0 && src != 0) {
                 fn_803A1240(&a, src + 0xD0, src + 0xC0);

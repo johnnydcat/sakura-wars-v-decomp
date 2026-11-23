@@ -176,16 +176,7 @@ static inline void LoaderStart191A08(Obj80406E20V *p) { p->m801B7410(); }
 
 static inline void *LoaderChild191A08(Obj80406E20V *p) { return p->m800F0554(); }
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 void fn_801BE33C(s32);
 

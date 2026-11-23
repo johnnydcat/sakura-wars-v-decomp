@@ -507,7 +507,7 @@ void *fn_80373D78(Obj80439390 *arg0, void *arg1,T_fn_80373D78_src *arg2) {
     } else {
         self->f64 = NULL;
     }
-    fn_803981D4(&arg0->f68);
+    fn_803981D4(arg0->f68_o);
     fn_80398268(arg0->fC4);
     fn_8037195C(arg0);
     fn_8037404C(arg0);
@@ -524,9 +524,9 @@ void *fn_80373D78(Obj80439390 *arg0, void *arg1,T_fn_80373D78_src *arg2) {
             }
         }
     }
-    fn_8037EDD0(&arg0->f68, arg2->f68, 0x5C);
+    fn_8037EDD0(arg0->f68_o, arg2->f68, 0x5C);
     fn_8037EDD0(arg0->fC4, arg2->fC4, 0x18);
-    if (fn_80398380(&arg0->f68) != 0) {
+    if (fn_80398380(arg0->f68_o) != 0) {
         arg0->f4 |= 0x800;
     }
     if (fn_8039838C(arg0->fC4) != 0) {
@@ -537,7 +537,7 @@ void *fn_80373D78(Obj80439390 *arg0, void *arg1,T_fn_80373D78_src *arg2) {
     } else {
         arg0->f4 &= ~0x2000;
     }
-    ((Obj80439390_f3C *)arg0->f3C)->f38 += 1;
+    arg0->f3C_p->f38 += 1;
     arg0->f4 |= 0x1000;
     return arg0;
 }
@@ -581,7 +581,7 @@ void fn_8037404C(Obj80439390 *arg0) {
     Obj80439390_f3C *temp_r5; Vfn_8037486C_arg0 *obj = (Vfn_8037486C_arg0 *)arg0;
 
     if ((s32)arg0->f4 & 0x80) {
-        temp_r5 = (Obj80439390_f3C *)arg0->f3C;
+        temp_r5 = arg0->f3C_p;
         temp_r4 = (Vfn_8037404C_temp_r4 *)temp_r5->f1C;
         obj->f30 = temp_r4;
         if (temp_r4 == NULL) {
@@ -590,16 +590,16 @@ void fn_8037404C(Obj80439390 *arg0) {
             temp_r4->f34 = arg0;
         }
         arg0->f34 = 0;
-        ((Obj80439390_f3C *)arg0->f3C)->f1C = arg0;
+        arg0->f3C_p->f1C = arg0;
         return;
     }
-    temp_r4_2 = (Vfn_8037404C_temp_r4 *)(((Obj80439390_f3C *)arg0->f3C)->f24);
+    temp_r4_2 = (Vfn_8037404C_temp_r4 *)(arg0->f3C_p->f24);
     obj->f30 = temp_r4_2;
     if (temp_r4_2 != NULL) {
         temp_r4_2->f34 = arg0;
     }
     arg0->f34 = 0;
-    ((Obj80439390_f3C *)arg0->f3C)->f24 = arg0;
+    arg0->f3C_p->f24 = arg0;
 }
 
 s32 fn_803740B8(ChainObj *arg0) {
@@ -660,8 +660,8 @@ s32 fn_80374204(Obj80439390 *arg0,void *arg1,void *arg2) {
  if(arg2 && (arg0->f4&0x4000)) {fn_8036A57C(3,0x1F);return 0;}
  if(((u32)arg0->f40&0xF0000)!=0x10000) fn_803740C0((ChainObj*)arg0);
  sizeA=(arg0->fDC*arg0->fE0)/8;
- sizeB=arg0->fDE*fn_803983B8(&arg0->f68);
- height=fn_803983C0(&arg0->f68);
+ sizeB=arg0->fDE*fn_803983B8(arg0->f68_o);
+ height=fn_803983C0(arg0->f68_o);
  sizeB=(u32)(height*sizeB)>>3;
  data=arg0->f48_buf[(u32)arg0->f44];
  if(((u32)arg0->f40&0xFF000000)==0xF4000000) data=*(u8**)data;
@@ -691,7 +691,7 @@ s32 fn_80374378(Obj80439390 *arg0) {
     }
     obj = (DisplayObj *) arg0;
     temp_r29 = (arg0->fDC * arg0->fE0) / 8;
-    temp_r30 = arg0->fDE * fn_803983B8(&arg0->f68);
+    temp_r30 = arg0->fDE * fn_803983B8(arg0->f68_o);
     lod = fn_803983C0(obj->unk68);
     if (((u32) (lod * temp_r30) >> 3) == 0) {
         goto err;
@@ -795,7 +795,7 @@ arg0->fDC=0;
 arg0->fDE=0;
 arg0->fE0=0;
 arg0->f60=0;
-fn_803981D4(&arg0->f68);fn_80398268(arg0->fC4);
+fn_803981D4(arg0->f68_o);fn_80398268(arg0->fC4);
 fn_8037195C(arg0);fn_8037404C(arg0);
 obj->f24=&arg0->f14;
 magic=arg2->f0;
@@ -825,7 +825,7 @@ id=lbl_80570A20++;
 arg0->f54=(u32)id;arg0->f50=id>>32;
 if(arg3)arg0->f4|=0x2000;
 else arg0->f4&=~0x2000;
-((Obj80439390_f3C *)arg0->f3C)->f38++;
+arg0->f3C_p->f38++;
 arg0->f4|=0x1000;
 return arg0;
 }
@@ -872,14 +872,14 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  arg0->fDE=0;
  arg0->fE0=0;
  arg0->fE4=1;
- fn_803981D4(&arg0->f68);fn_80398268(arg0->fC4);
+ fn_803981D4(arg0->f68_o);fn_80398268(arg0->fC4);
  fn_8037195C(arg0);fn_8037404C(arg0);
  type=(u32)arg4&0xFF000000;
  obj->f24=&arg0->f14;
  count=((arg4&0xF0000)==0x10000)+1;
  if(type==0xF2000000){
  arg5=0;arg6=0;dataSize=0;headerSize=0;
- fn_80398434(&arg0->f68);
+ fn_80398434(arg0->f68_o);
  }else if(type==0xF3000000){
  if(!fn_80373BCC(arg4,&a,&c,&b,&d)){
  fn_80379EB8((u8 *)lbl_803D9DF0.badFormat);arg0->f4|=0x40000000;return arg0;
@@ -887,7 +887,7 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  id=lbl_80570A20++;
  arg0->f54=(s32)id;arg0->f50=(s32)(id>>32);
  arg0->fDC=d;arg0->fDE=c;arg0->fE0=b;
- if(!fn_803985B8(&arg0->f68,a,arg2,arg3,0)){
+ if(!fn_803985B8(arg0->f68_o,a,arg2,arg3,0)){
  fn_80379EB8((u8 *)lbl_803D9DF0.bufferCreate);arg0->f4|=0x40000000;return arg0;
  }
  if(arg0->f74){
@@ -920,11 +920,11 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  id=lbl_80570A20++;
  arg0->f54=(s32)id;arg0->f50=(s32)(id>>32);
  arg0->fDC=d;arg0->fDE=c;arg0->fE0=b;
- if(!fn_803984B8(&arg0->f68,a,arg2,arg3,0,arg5)){
+ if(!fn_803984B8(arg0->f68_o,a,arg2,arg3,0,arg5)){
  fn_80379EB8((u8 *)lbl_803D9DF0.memoryCreate);arg0->f4|=0x40000000;return arg0;
  }
  }
- if(fn_80398380(&arg0->f68))arg0->f4|=0x800;
+ if(fn_80398380(arg0->f68_o))arg0->f4|=0x800;
  if(fn_8039838C(arg0->fC4))arg0->f4|=0x400;
  if(type!=0xF4000000){
  if(headerSize&&arg6)fn_8037EDD0((void *)arg0->f48,(void*)arg6,headerSize);
@@ -932,7 +932,7 @@ void *fn_8037486C(Obj80439390 *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 ar
  }
  arg0->f40=arg4;
  if(arg7)arg0->f4|=0x2000;else arg0->f4&=~0x2000;
- ((Obj80439390_f3C *)arg0->f3C)->f38++;
+ arg0->f3C_p->f38++;
  arg0->f4|=0x1000;
  return arg0;
 }
@@ -961,14 +961,14 @@ void *fn_80374CF4(Obj80439390 *arg0, s32 arg1) {
             child->slot3();
         }
         if ((s32)arg0->f4 & 0x800) {
-            fn_80398398(&arg0->f68);
+            fn_80398398(arg0->f68_o);
         }
         if ((s32)arg0->f4 & 0x400) {
             fn_803983A0(arg0->fC4);
         }
         fn_80373FB8(obj);
         fn_80371920(arg0);
-        ((Obj80439390_f3C *)arg0->f3C)->f38 -= 1;
+        arg0->f3C_p->f38 -= 1;
         if (arg0 != NULL) {
             arg0->f10 = lbl_803DF4E0;
             arg0->f0 = 0x44414544;
@@ -1041,7 +1041,7 @@ s32 fn_80374FE0(Obj80439390 *arg0) {
     s32 fn_803983A8(void *);
     s32 fn_803983B0(void *);
 
-    return fn_803983B0(&arg0->f68) + fn_803983A8(arg0->fC4);
+    return fn_803983B0(arg0->f68_o) + fn_803983A8(arg0->fC4);
 }
 
 /* fn_80375028's argument: the texture object and its load parameter */

@@ -1,5 +1,6 @@
 /* Functions from 0x8011B450 to 0x8011D700, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 struct S_fn_8011D5E8_arg0;
 struct S_fn_8011D578_arg0;
 struct S_fn_8011D508_arg0;
@@ -164,20 +165,12 @@ typedef struct S8011D234_actor { S8011D234_actor_MEMBERS } S8011D234_actor;
 #include "cls/S801B27DC.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FD560_f4C Obj803FD560_f4C;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_8011B450_3 T_8011B450_3;
 #define Obj803FD560_f4C_MEMBERS \
     u8 p0[0x94]; \
     s32 f94;
 struct Obj803FD560_f4C { Obj803FD560_f4C_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0xBB0]; \
-    u32 fBB0; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4; \
-    u8 pBB8[0x188]; \
-    void **fD40;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_fBB4_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \

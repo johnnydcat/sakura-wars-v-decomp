@@ -563,14 +563,14 @@ void fn_800C8680(Obj803ECB10 *arg0) {
  u32 w;
  switch(arg0->f4C) {
  case 0:
-  m=(Obj803DFCB0 *)arg0->f80;
+  m=arg0->f80;
   if(m) {
    if(m) ((VAt10 *)m)->v01(1);
    arg0->f80=0;
   }
   m=(Obj803DFCB0 *)fn_8000D760(0x218);
   if(m) m=(Obj803DFCB0 *)fn_8001480C(m,0);
-  arg0->f80=(Obj803ECB10_f80 *)m;
+  arg0->f80=m;
   m->f30=26.0f;
   m->f34=12.0f;
   arg0->f80->f1B0=fn_800D88EC();

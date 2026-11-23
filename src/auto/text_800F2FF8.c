@@ -212,16 +212,7 @@ s32 fn_80188764(void);
 
 u32 fn_801B2D10(void *, s32);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 #pragma cplusplus on
 #include "cpp/Obj80406E20.hpp"

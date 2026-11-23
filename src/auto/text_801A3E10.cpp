@@ -274,45 +274,10 @@ M2C_UNK fn_8000D82C(void *);
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct V_fn_801A3E10_temp_r4_4 {
-    u8 p0[0x1C];
-    s32 f1C;
-    u8 p20[0xC];
-    s32 f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s16 f50;
-    s16 f52;
-    s16 f54;
-    s16 f56;
-    s16 f58;
-    s16 f5A;
-    s16 f5C;
-    s16 f5E;
-    s16 f60;
-    s16 f62;
-    s16 f64;
-    s16 f66;
-    s16 f68;
-    s16 f6A;
-    s16 f6C;
-    s16 f6E;
-} V_fn_801A3E10_temp_r4_4;
 typedef struct V_fn_801A3E10_arg0_var_r26 {
     u8 p0[0x1F0];
     void* f1F0;
 } V_fn_801A3E10_arg0_var_r26;
-typedef struct V_fn_801A3E10_arg0_f238 {
-    u8 p0[0x784];
-    s32 f784;
-    s32 f788;
-} V_fn_801A3E10_arg0_f238;
 void *fn_801A3E10(Obj80406E20 *arg0, s32 arg1, s32 arg2, s32 arg3, Obj80406E20_f240 *arg4) {
 M2C_UNK fn_800177E8(void*,s32);M2C_UNK fn_8019A248(s32,s32);void fn_80174E00(void*,s32);
 void *fn_8000D760(s32);void *fn_8001787C(s32);
@@ -368,7 +333,7 @@ extern u8 lbl_80406E20[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
     u32 flags;
  void *manager;
     s32 temp_r0;
-    V_fn_801A3E10_temp_r4_4 *temp_r4_4;
+    S801A67E0_f238 *temp_r4_4;
     void **var_r0;
     T_fn_801A3E10_temp_r30 *temp_r30;
     Obj803EC328 *temp_r3_6;
@@ -505,7 +470,7 @@ extern u8 lbl_80406E20[];extern const struct Pool_lbl_803C2E68 lbl_803C2E68;
         var_r0_2 = (s32)(temp_r4_3[temp_r3_2]);
     }
     arg0->f23C = var_r0_2;
-    temp_r4_4 = (V_fn_801A3E10_temp_r4_4 *)(arg0->f238);
+    temp_r4_4 = arg0->f238_p;
     arg0->f94 = temp_r4_4->f1C;
     arg0->f48 = temp_r4_4->f2C;
     arg0->f4C = temp_r4_4->f30;
@@ -699,9 +664,9 @@ block_64:
                     goto block_118;
                 }
 block_77:
-                temp_r3_9 = (Obj80406808 *)(fn_8019F2E8((u8*)&lbl_8056FFBC->f64, ((V_fn_801A3E10_arg0_f238 *)arg0->f238)->f784, 0));
+                temp_r3_9 = (Obj80406808 *)(fn_8019F2E8((u8*)&lbl_8056FFBC->f64, arg0->f238_p->f784, 0));
                 arg0->f46C = temp_r3_9;
-                arg0->f470 = (s32) ((V_fn_801A3E10_arg0_f238 *)arg0->f238)->f788;
+                arg0->f470 = (s32) arg0->f238_p->f788;
                 arg0->f362 = (s16) arg0->f90;
                 if (temp_r3_9 != 0) {
                     temp_r3_9->fA4 = (s32) (temp_r3_9->fA4 | 0x800000);

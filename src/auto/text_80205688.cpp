@@ -709,8 +709,8 @@ mgr=fn_80095D1C(0x105);
 next=arg0->fA0+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 delta=(s32)next-(s32)(arg0)->fA0;
 arg0->fA0=next;
-if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
-value=fn_8006F794((u8*)arg0+0xCC);
+if(delta>0) fn_8006F7E4(arg0->fCC,delta);
+value=fn_8006F794(arg0->fCC);
 if(value==6) value=-1;
 id=arg0->f10C;
 if(id==0) {

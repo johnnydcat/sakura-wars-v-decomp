@@ -333,17 +333,17 @@ void *fn_80202280(Obj8040A478 *arg0, s32 arg1) {
     void *fn_800E3FA8(void *);
     void *fn_800B9988(void *, s32);
     void fn_802023F0(Obj8040A4B8 *);
-    void fn_80202930(u8 *);
+    void fn_80202930(Obj8040A478 *);
     s32 fn_80095D1C(s32);
     M2C_UNK fn_8009518C(void *, void *);
 
     fn_80093C3C(arg0, arg1, 0x1003);
     arg0->f10 = ((M2C_UNK *)lbl_8040A478);
-    fn_800BBE38((u8 *) arg0 + 0x25C);
-    __construct_array((u8 *) arg0 + 0x370, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
-    __construct_array((u8 *) arg0 + 0xA50, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
+    fn_800BBE38(&arg0->f25C);
+    __construct_array(arg0->f370, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
+    __construct_array(arg0->fA50, fn_800E3FA8, fn_800B9988, 0xA0, 0xB);
     fn_802023F0((Obj8040A4B8 *)arg0);
-    fn_80202930((unsigned char *)arg0);
+    fn_80202930(arg0);
     arg0->f1170 = 0;
     arg0->f117C = fn_80095D1C(0x114);
     fn_8009518C(arg0, ((M2C_UNK *)lbl_8040A394));
@@ -361,9 +361,9 @@ void *fn_80202344(Obj8040A478 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)lbl_8040A478);
         fn_8020244C((Obj8040A4C4 *)arg0);
-        __destroy_arr((u8 *) arg0 + 0xA50, fn_800B9988, 0xA0, 0xB);
-        __destroy_arr((u8 *) arg0 + 0x370, fn_800B9988, 0xA0, 0xB);
-        fn_800BBE84((u8 *) arg0 + 0x25C, -1);
+        __destroy_arr(arg0->fA50, fn_800B9988, 0xA0, 0xB);
+        __destroy_arr(arg0->f370, fn_800B9988, 0xA0, 0xB);
+        fn_800BBE84(&arg0->f25C, -1);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -598,14 +598,13 @@ void fn_80202838(Obj8040A4B8 *arg0) {
     fn_800B6BC4(arg0->f25C, fn_80096C94(arg0->f98->f38->f14));
 }
 
-void fn_80202930(u8 *arg0) {
-    typedef struct Item { u8 pad[0xA0]; } Item;
+void fn_80202930(Obj8040A478 *arg0) {
     M2C_UNK fn_800BC1CC(void *, void *);
     s32 i;
 
     for (i = 0; i < 0xB; i++) {
-        fn_800BC1CC(arg0 + 0x25C, (Item *) (arg0 + 0x370) + i);
-        fn_800BC1CC(arg0 + 0x25C, (Item *) (arg0 + 0xA50) + i);
+        fn_800BC1CC(&arg0->f25C, &arg0->f370[i]);
+        fn_800BC1CC(&arg0->f25C, &arg0->fA50[i]);
     }
 }
 

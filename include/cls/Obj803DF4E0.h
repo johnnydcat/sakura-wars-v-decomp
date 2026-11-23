@@ -1,7 +1,14 @@
 #ifndef CLS_OBJ803DF4E0_H
 #define CLS_OBJ803DF4E0_H
 /* Obj803DF4E0: vtable lbl_803DF4E0 (auto/text_8000B5C4.c); ctor/dtor fn_8000D904, fn_8006723C, fn_80092E20, fn_8009695C */
+/* The base itself is small (Obj80439690 allocates 0x34 bytes; Obj803EBFB0 has its own members from 0x20): the members
+ * from 0x20 on are the most common subclass use. A subclass that uses them differently spells its own list after
+ * Obj803DF4E0_HEAD20_MEMBERS (and may reuse Obj803DF4E0_MID20_MEMBERS 0x20-0x30 / Obj803DF4E0_TAIL30_MEMBERS 0x30-0x80). */
 #define Obj803DF4E0_MEMBERS \
+    Obj803DF4E0_HEAD20_MEMBERS \
+    Obj803DF4E0_MID20_MEMBERS \
+    Obj803DF4E0_TAIL30_MEMBERS
+#define Obj803DF4E0_HEAD20_MEMBERS \
     s32 f0; \
     u32 f4; \
     s32 f8; \
@@ -9,11 +16,13 @@
     void *f10; \
     void *f14; \
     void *f18; \
-    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f1C; f32 f1C_f; };
+#define Obj803DF4E0_MID20_MEMBERS \
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    void *f2C; \
+    union { void *f2C; struct Obj80406E20 *f2C_a; /* most subclasses: the owning actor */ };
+#define Obj803DF4E0_TAIL30_MEMBERS \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \

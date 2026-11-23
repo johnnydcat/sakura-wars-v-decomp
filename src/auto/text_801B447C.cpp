@@ -180,7 +180,6 @@ struct T_801B447C_4 { T_801B447C_4_MEMBERS };
 typedef void Ret801C8D28;
 
 /* what S801B447C.f240 points to: a table whose u32 entries start at 0x8 */
-typedef struct S801B447C_f240 { u8 p0[0x8]; u32 f8[1]; } S801B447C_f240;
 typedef struct Obj4C0C { u8 pad[0x14]; s32 hi; s32 lo; } Obj4C0C;
 typedef union Word801CE { s64 v; struct { s32 hi, lo; } i; } Word801CE;
 
@@ -235,7 +234,7 @@ arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 fn_801C8D28(arg0);
 index=fn_801C113C(arg1);
 table=lbl_8056FFBC->f64;
-index=((S801B447C_f240 *)arg0->f240)->f8[index];
+index=arg0->f240->f8[index];
 model=table->f38;
 if(!model||index>=table->f3C)model=0;else model=((void**)model)[index];
 result=fn_80142D94(obj,&proposed,(u8*)model+0x294,(void*)pos,0,arg1->f45C,1.10000002f);

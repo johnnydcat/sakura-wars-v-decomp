@@ -7,7 +7,6 @@
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_800EE678_obj T_fn_800EE678_obj;
-typedef struct T_800EE378_3 T_800EE378_3;
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x44]; \
     f32 f44;
@@ -17,10 +16,6 @@ struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
     s32 f8; \
     char fC[1]; /* the text */
 struct T_fn_800EE678_obj { T_fn_800EE678_obj_MEMBERS };
-#define T_800EE378_3_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_800EE378_3 { T_800EE378_3_MEMBERS };
 
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
@@ -606,7 +601,7 @@ void fn_800EEAD8(Obj803F7948 *arg0) {
         arg0->f58++;
         break;
     case 31:
-        { T_800EE378_3 *t = (T_800EE378_3 *)arg0->f6DC; if (t->f4 & 0x80000000) break; }
+        { Obj803DFE00 *t = arg0->f6DC_p; if (t->f4 & 0x80000000) break; }
         goto case9;
     case 50:
     case50:

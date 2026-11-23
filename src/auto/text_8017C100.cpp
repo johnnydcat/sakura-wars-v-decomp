@@ -1,5 +1,6 @@
 /* Functions from 0x8017C110 to 0x8017EEC0, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj80405078.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -73,29 +74,9 @@ typedef struct Obj80404750_f2B0 { Obj80404750_f2B0_MEMBERS } Obj80404750_f2B0;
     Obj803ECB10 *f2E0;
 typedef struct Obj80404750 { Obj80404750_MEMBERS } Obj80404750;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_8017C100_37 T_8017C100_37;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    u8 p10[0x4]; \
-    s32 f14;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    u8 p8[0x10]; \
-    s32 f18; \
-    u8 p1C[0x20]; \
-    s32 f3C; \
-    u8 p40[0xC]; \
-    s32 f4C;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \

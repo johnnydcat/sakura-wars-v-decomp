@@ -1,16 +1,12 @@
 /* Functions from 0x80153768 to 0x801550FC, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Obj803EC450.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x68]; \
-    void *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #pragma readonly_strings on
 #pragma pool_strings on
 

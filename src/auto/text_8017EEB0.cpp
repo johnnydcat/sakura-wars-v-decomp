@@ -1058,7 +1058,7 @@ sys=lbl_8056FFBC->f50;
 base=sys?(u8 *)sys->f20+id:0;
 if(fn_800A8AD0(actor->f14,box,i,base?(u8*)base+0xD0:0)){
 fn_801C8D28(value);
-if(fn_803767F0((u8*)value+0x244,box)){b.obj=0;b.value.i=1;b.type=0;
+if(fn_803767F0(&value->f244,box)){b.obj=0;b.value.i=1;b.type=0;
 if(b.obj){if(--b.obj->f8==0)fn_8037D0E8(0,0);}
 b.obj=0;
 arg0->f2BC|=0x80;

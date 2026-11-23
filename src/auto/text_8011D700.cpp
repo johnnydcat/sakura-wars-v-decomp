@@ -68,7 +68,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FD780_f4C Obj803FD780_f4C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct Obj803FD7E0_f4C_f238 Obj803FD7E0_f4C_f238;
 typedef struct T_lbl_8056FFBC_fD40 T_lbl_8056FFBC_fD40;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_lbl_8056FFBC_fBB4_f46C T_lbl_8056FFBC_fBB4_f46C;
@@ -90,7 +89,7 @@ typedef struct T_fn_8011F1A8_item_f46C T_fn_8011F1A8_item_f46C;
     u8 p1B8[0xC]; \
     f32 f1C4; \
     u8 p1C8[0x70]; \
-    struct Obj803FD7E0_f4C_f238 *f238;
+    struct S801A67E0_f238 *f238;
 struct Obj803FD7E0_f4C { Obj803FD7E0_f4C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0xBB0]; \
@@ -112,11 +111,6 @@ typedef struct T_lbl_8056FF88 {
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define Obj803FD7E0_f4C_f238_MEMBERS \
-    u8 p0[0x2DC]; \
-    f32 f2DC; \
-    f32 f2E0;
-struct Obj803FD7E0_f4C_f238 { Obj803FD7E0_f4C_f238_MEMBERS };
 typedef struct T_lbl_8056FFBC_fD40 {
     struct T_fn_8011DEB4_other *f0;
 } T_lbl_8056FFBC_fD40;
@@ -475,7 +469,7 @@ void *fn_8011DAAC(T_fn_8011D700_arg0 *arg0) {
 
 void fn_8011DAF0(Obj803FD7E0 *arg0) {
     M2C_UNK fn_8019862C();
-    Obj803FD7E0_f4C_f238 *temp_r3;
+    S801A67E0_f238 *temp_r3;
     Obj803FD7E0_f4C *temp_r4;
 
     fn_8019862C();

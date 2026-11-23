@@ -1760,7 +1760,7 @@ s32 fn_803630F4(S80362C34 *arg0) {
     s32 fn_80362E6C(void *, ItemChunk **, s32);
     void fn_803764B0(void *, const char *, ...);
 
-    if (fn_80362E6C(arg0, (ItemChunk **)((u8 *)arg0 + 0x198), arg0->f180) == 0) {
+    if (fn_80362E6C(arg0, &arg0->f198, arg0->f180) == 0) {
         fn_803764B0(arg0, "light stack over.");
         return 0;
     }
@@ -1774,7 +1774,7 @@ s32 fn_80363164(S80362C34 *arg0) {
     void fn_8037EDD0(s32, s32, s32);
     s32 temp_r3;
 
-    temp_r3 = fn_80362F30(arg0, (ItemChunk **)((u8 *)arg0 + 0x198));
+    temp_r3 = fn_80362F30(arg0, &arg0->f198);
     if (temp_r3 == 0) {
         fn_803764B0(arg0, "light stack under.");
         return 0;

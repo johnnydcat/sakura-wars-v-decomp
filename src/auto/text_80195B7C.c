@@ -13,15 +13,10 @@
 typedef struct S_fn_80197728_80195B7C { S_fn_80197728_80195B7C_MEMBERS } S_fn_80197728_80195B7C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80195C2C_obj T_fn_80195C2C_obj;
-typedef struct T_80195B7C_1 T_80195B7C_1;
 #define T_fn_80195C2C_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_80195C2C_obj { T_fn_80195C2C_obj_MEMBERS };
-#define T_80195B7C_1_MEMBERS \
-    u8 p0[0x794]; \
-    f32 f794;
-struct T_80195B7C_1 { T_80195B7C_1_MEMBERS };
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
@@ -38,16 +33,7 @@ M2C_UNK fn_801BE340();
 
  static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? ((void **)lbl_8056FF88)[offset / 4]:0; } 
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 void fn_801BE33C();
 
@@ -92,7 +78,7 @@ void *fn_80195B7C(Obj80405AB8 *arg0) {
     arg0->f34 = &lbl_80405AB8[14];
     arg0->f0 = 0x59415453;
     fn_801B1148((s32)arg0->f4C, 0, 0, -1);
-    if (1.0f == ((T_80195B7C_1 *)arg0->f4C->f238)->f794) {
+    if (1.0f == arg0->f4C->f238_p->f794) {
         arg0->f4C->f1C8 = fn_8039E128(fn_8036AF70((s32)arg0->f4C->f1A8));
         arg0->f4C->f1D0 = fn_8039E128(fn_8036AF8C((s32)arg0->f4C->f1A8));
     }

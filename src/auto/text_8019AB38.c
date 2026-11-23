@@ -55,16 +55,7 @@ extern S80362BB0 *lbl_805709A0;
 
 M2C_UNK fn_8000ECA8(const char *, ...);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 static void fn_80197728(S_fn_80197728_8019AB38 *arg0) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);

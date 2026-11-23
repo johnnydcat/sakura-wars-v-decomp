@@ -1,5 +1,6 @@
 /* Functions from 0x8012B42C to 0x8012B734, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 typedef struct S_fn_8012B63C_arg0 {
     u8 p0[0x34];
     char f34[0x2AC];
@@ -27,16 +28,6 @@ typedef struct S_SelValue8013AC4C_8012B42C { S_SelValue8013AC4C_8012B42C_MEMBERS
     s32 f4D8;
 typedef struct Obj803FE5E8 { Obj803FE5E8_MEMBERS } Obj803FE5E8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 
 extern void *lbl_803FE5E8[];
 M2C_UNK fn_801C19C8(void *, s32);

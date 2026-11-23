@@ -214,16 +214,7 @@ struct StateHolder {
 
 void *fn_8019F2E8(void *, s32, s32);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
@@ -891,7 +882,7 @@ selected=(T_fn_801B05AC_selected *)fn_8019F2E8((u8*)&lbl_8056FFBC->f64,lbl_8056F
 if((void *)actor==other||(void *)actor==selected){zero=0.0f;actor->f3D8=zero;actor->f3DC=zero;}
 if(!(actor->fAC&4)&&(actor->f3D8<0.0f||(0.0f==actor->f3D8&&actor->f3DC<0.0f))){
 ok=1;if(actor->f6C!=0&&-actor->f3D8>stage->fA8*fn_80381560(actor->f6C))ok=0;
-if(ok)selected=(T_fn_801B05AC_selected *)((u8*)actor->f238+0x58C);else selected=(T_fn_801B05AC_selected *)((u8*)actor->f238+0x594);
+if(ok)selected=(T_fn_801B05AC_selected *)&actor->f238_p->f58C;else selected=(T_fn_801B05AC_selected *)&actor->f238_p->f594;
 fn_801A2CF0(lbl_8056FF88?lbl_8056FF88->fA8:0,selected->f0,0,selected->f4);
 }
 fn_801C0774((Obj80406E20V*)actor);

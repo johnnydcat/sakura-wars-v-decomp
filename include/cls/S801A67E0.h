@@ -1,20 +1,114 @@
 #ifndef CLS_S801A67E0_H
 #define CLS_S801A67E0_H
-/* S801A67E0_f238: object pointed to by S801A67E0.f238 (moved here from text_801AF724.cpp) */
+/* Obj80406E20_f244: the actor's bounding block (0x24 bytes, copied whole) */
+typedef struct Obj80406E20_f244 {
+    f32 f0[4];
+    f32 f10[4];
+    f32 f20; /* radius */
+} Obj80406E20_f244;
+/* S801A67E0_f238_snd: an 8-byte {sound id, volume} row of the parameter block's sound table */
+typedef struct S801A67E0_f238_snd { s32 f0; f32 f4; } S801A67E0_f238_snd;
+/* S801A67E0_f238: the unit's parameter block (Obj80406E20.f238 / Obj80406808.f238 / S801A67E0.f238): the actor
+ * ctor fn_801A3E10 copies f1C..f6E into the actor; the motion tables at 0x98/0x188 are copied into S8019F284.f4EC */
 typedef struct S801A67E0_f238 {
-    u8 p0[0x328];
-    s32 f328;
-    u8 p32C[0x54];
+    u8 p0[0x1C];
+    s32 f1C;
+    u32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    u32 f40;
+    s32 f44;
+    s32 f48;
+    u32 f4C;
+    s16 f50;
+    s16 f52;
+    s16 f54;
+    s16 f56;
+    s16 f58;
+    s16 f5A;
+    s16 f5C;
+    s16 f5E;
+    s16 f60;
+    s16 f62;
+    s16 f64;
+    s16 f66;
+    s16 f68;
+    s16 f6A;
+    s16 f6C;
+    s16 f6E;
+    u32 f70[6]; /* indexed by the actor's f3B8 */
+    u8 p88[0x10];
+    union {
+        struct {
+            s32 f98[15][4]; /* motion table A (struct Quat rows) */
+            s32 f188[22][4]; /* motion table B */
+        };
+        struct { f32 f98_f; f32 f9C; f32 fA0; f32 fA4; }; /* the first row read as a position */
+        struct { u8 p98_s[0x1E0]; s16 f278; s16 f27A; s16 f27C; }; /* sound ids of the other unit kinds */
+        struct { u8 p98_t[0x244]; f32 f2DC; f32 f2E0; };
+    };
+    u8 p2E8[0x8];
+    f32 f2F0;
+    f32 f2F4;
+    f32 f2F8;
+    f32 f2FC;
+    f32 f300;
+    f32 f304;
+    f32 f308;
+    f32 f30C;
+    f32 f310;
+    f32 f314;
+    f32 f318;
+    f32 f31C;
+    u8 p320[0x8];
+    u32 f328;
+    f32 f32C[7];
+    u8 p348[0x38];
     f32 f380;
     f32 f384;
     f32 f388;
-    u8 p38C[0x470];
+    u8 p38C[0x10];
+    s32 f39C;
+    s32 f3A0;
+    f32 f3A4;
+    u8 p3A8[0x144];
+    f32 f4EC;
+    f32 f4F0;
+    f32 f4F4;
+    f32 f4F8;
+    u8 p4FC[0x90];
+    S801A67E0_f238_snd f58C; /* the sounds picked by fn_801B05AC */
+    S801A67E0_f238_snd f594;
+    u8 p59C[0x48];
+    s32 f5E4;
+    f32 f5E8;
+    s32 f5EC;
+    f32 f5F0;
+    u8 p5F4[0x18];
+    S801A67E0_f238_snd f60C[47];
+    s32 f784;
+    s32 f788;
+    f32 f78C;
+    f32 f790;
+    f32 f794;
+    f32 f798;
+    u8 p79C[0x10];
+    u8 f7AC[6][8]; /* six 8-byte counters (fn_800B4718 / fn_800B4758) */
+    u8 p7DC[0x20];
     f32 f7FC;
+    s32 f800;
 } S801A67E0_f238;
 /* S801A67E0: first parameter of GetGaugeLevel, fn_801A67E0, fn_801B3B30, fn_801B417C, fn_801B43D8, fn_801BC3EC ... */
 #define S801A67E0_MEMBERS \
     s32 f0; \
-    u8 p4[0x38]; \
+    u8 p4[0x30]; \
+    void *f34; /* the second base's vptr (Sub34, as Obj80406E20.f34) */ \
+    u8 p38[0x4]; \
     void *f3C; \
     u8 p40[0x8]; \
     s32 f48; \
@@ -106,8 +200,10 @@ typedef struct S801A67E0_f238 {
     struct S801A67E0_f238 *f238; \
     u8 p23C[0x4]; \
     void *f240; \
-    u8 p244[0x20]; \
-    f32 f264; \
+    union { \
+        struct Obj80406E20_f244 f244; /* bounding block, f264 = radius */ \
+        struct { u8 p244[0x20]; f32 f264; }; \
+    }; \
     u8 p268[0x10]; \
     f32 f278; \
     f32 f27C; \

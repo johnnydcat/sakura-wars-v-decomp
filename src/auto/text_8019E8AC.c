@@ -1,5 +1,6 @@
 /* Functions from 0x8019E8AC to 0x8019F928, a part of text_8019E8AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S8019F284.h"
 #include "cls/S8019F2E8.h"
@@ -23,8 +24,6 @@
 typedef struct Obj80406140 { Obj80406140_MEMBERS } Obj80406140;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
@@ -39,18 +38,6 @@ typedef struct T_fn_8019F690_obj T_fn_8019F690_obj;
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50; \
-    u8 p54[0x14]; \
-    struct T_lbl_8056FFBC_f68 *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; \
-    s32 fC; \
-    s32 f10;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -117,16 +104,7 @@ struct Quat {
 
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 s32 fn_801888A0(void);
 

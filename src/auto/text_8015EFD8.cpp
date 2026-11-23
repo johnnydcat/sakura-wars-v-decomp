@@ -46,9 +46,6 @@ typedef struct T_fn_80160744_q T_fn_80160744_q;
 typedef struct T_fn_80161574_arg1 T_fn_80161574_arg1;
 typedef struct Obj80403330_f60 Obj80403330_f60;
 typedef struct T_8015EFD8_15 T_8015EFD8_15;
-typedef struct T_8015EFD8_16 T_8015EFD8_16;
-typedef struct T_8015EFD8_17 T_8015EFD8_17;
-typedef struct T_8015EFD8_18 T_8015EFD8_18;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -147,18 +144,6 @@ struct Obj80403330_f60 { union { struct { Obj80403330_f60_MEMBERS }; struct Obj8
     f32 f1F8; \
     f32 f1FC;
 struct T_8015EFD8_15 { T_8015EFD8_15_MEMBERS };
-#define T_8015EFD8_16_MEMBERS \
-    void *f0; \
-    void *f4; \
-    void *f8;
-struct T_8015EFD8_16 { T_8015EFD8_16_MEMBERS };
-#define T_8015EFD8_17_MEMBERS \
-    s32 f0;
-struct T_8015EFD8_17 { T_8015EFD8_17_MEMBERS };
-typedef struct T_8015EFD8_18 {
-    struct Obj80402D58 *f0;
-    struct Obj80402D58 *f4;
-} T_8015EFD8_18;
 #include "cls/Obj80402D58.h"
 #include "cls/Obj80407188.h"
 typedef struct StrPool_803C0628 { char s0[40]; char s28[37]; char s4D[58]; char s87[43]; char sB2[44]; char sDE[41]; char s107[44]; char s133[37]; } StrPool_803C0628;
@@ -819,14 +804,14 @@ s32 mode,color,index,n,resource,kind=0;
 T_lbl_8056FFBC_f68 *current; Obj80403420 *p; T_fn_80160744_q *q; T80160744_p *chr;
 current=lbl_8056FFBC->f68;
 arg0->f4 &= ~2;
-if(!current || !(p=(Obj80403420 *)((arg0->f198)))) return;
+if(!current || !(p=arg0->f198_p)) return;
 if(current->f3B4==1) { bool valid=fn_801CC084(p->f94)==0; if(!valid) return; }
 mode=arg0->f19C;
 switch(mode) {
 case 0:
 q=(T_fn_80160744_q *)fn_8000FBB0(1);
 vec=*&lbl_8056B6A0;
-p=(Obj80403420 *)((arg0->f198));
+p=arg0->f198_p;
 fn_801C8D28(p);
 resource=q->f28;
 fn_8036EEEC(resource,fn_8035EB38(q->f24), ((T80160744_p *)p)->f29C,&vec);
@@ -859,7 +844,7 @@ case 3:fn_8000ECA8(lbl_803C0628.s107);fn_8014B938(arg0,lbl_80403138);break;
 if(((T80160744_p *)arg0->f198)->fA4 &4) {fn_80165394(arg0->f60->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
 else {p=(arg0->f60->f14);p->fF0&=~0x8000;}
 fn_8016119C(arg0);fn_80161108(arg0);
-n=fn_8019F464(&lbl_8056FFBC->f64,((s32)((Obj80403420 *)arg0->f198)->f90));
+n=fn_8019F464(&lbl_8056FFBC->f64,((s32)arg0->f198_p->f90));
 if(n<0) {
 fn_80165394(arg0->f60->f8, 0x19, 0, -1, 0.0f, 0.0f);
 fn_80165394(arg0->f60->f4, 0x19, 0, -1, 0.0f, 0.0f);
@@ -877,11 +862,11 @@ fn_8014BD4C(arg0);
 s32 resource2;
 Obj80403520 *obj;
 resource2=lbl_8056FFBC->f64->f60;
-index=fn_801612B8(arg0,((Obj80403420 *)arg0->f198)->f94);
-obj=(Obj80403520 *)(((T_8015EFD8_16 *)arg0->f58)->f0);
+index=fn_801612B8(arg0,arg0->f198_p->f94);
+obj=arg0->f58_a[0];
 if(index>=0) {fn_801685E8(obj,resource2,index);obj->fA4&=~1;} else fn_800B9C4C(obj);
-obj=(Obj80403520 *)(((T_8015EFD8_16 *)arg0->f58)->f8);fn_801685E8(obj,resource2,12);obj->fA4&=~1;
-obj=(Obj80403520 *)(((T_8015EFD8_16 *)arg0->f58)->f4);
+obj=arg0->f58_a[2];fn_801685E8(obj,resource2,12);obj->fA4&=~1;
+obj=arg0->f58_a[1];
 if((u32)(arg0->f48-1)<=1) {fn_801685E8(obj,resource2,11);obj->fA4&=~1;}else fn_800B9C4C(obj);
 }
 fn_8014BCB0(arg0);
@@ -892,9 +877,9 @@ index=((UIInitObj*)p)->find(key);
 fn_80164F2C(arg0->f60->f0,arg0->f194,index);
 fn_8014BD84(arg0,2);fn_8014BE10(arg0,1);
 colors=*(const UIInitColors*)lbl_803C0608;
-fn_800B7980(((void *)((T_8015EFD8_17 *)arg0->f70)->f0),colors.v,colors.v+2,colors.v+4,colors.v+6);
-((T_8015EFD8_18 *)arg0->f68)->f0->f1C=((T_8015EFD8_17 *)arg0->f70)->f0;
-((T_8015EFD8_18 *)arg0->f68)->f4->f1C=((T_8015EFD8_17 *)arg0->f70)->f0;
+fn_800B7980(((void *)*arg0->f70_i),colors.v,colors.v+2,colors.v+4,colors.v+6);
+arg0->f68_a[0]->f1C=*arg0->f70_i;
+arg0->f68_a[1]->f1C=*arg0->f70_i;
 chr=(T80160744_p *)arg0->f198;
 n=chr->f6C;
 if(n<=0) ratio=0.0f;
@@ -902,7 +887,7 @@ else { s32 total=chr->f6E;denom=fn_80381560(n);ratio=fn_80381560(total)/denom;
 if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
-fn_8015D1F0(((T_8015EFD8_18 *)arg0->f68)->f0,0xC9,((void *)arg0->f198),ratio);
+fn_8015D1F0(arg0->f68_a[0],0xC9,((void *)arg0->f198),ratio);
 chr=(T80160744_p *)arg0->f198;
 n=chr->f72;
 if(n<=0) ratio=0.0f;
@@ -910,15 +895,15 @@ else { s32 total=chr->f74;denom=fn_80381560(n);ratio=fn_80381560(total)/denom;
 if(ratio>1.0f)ratio=1.0f;
 if(ratio<0.0f)ratio=0.0f;
 }
-fn_8015D498(((T_8015EFD8_18 *)arg0->f68)->f4,0xC9,((void *)arg0->f198),ratio);
+fn_8015D498(arg0->f68_a[1],0xC9,((void *)arg0->f198),ratio);
 tag2=0x534C4853;
 key=__lwbrx(&tag2,0);p=(arg0->f60->f0);
 index=((UIInitObj*)p)->find(key);
-fn_801652EC(arg0->f60->f0,((T_8015EFD8_18 *)arg0->f68)->f0,index);
+fn_801652EC(arg0->f60->f0,arg0->f68_a[0],index);
 tag3=0x534C4855;
 key=__lwbrx(&tag3,0);p=(arg0->f60->f0);
 index=((UIInitObj*)p)->find(key);
-fn_801652EC(arg0->f60->f0,((T_8015EFD8_18 *)arg0->f68)->f4,index);
+fn_801652EC(arg0->f60->f0,arg0->f68_a[1],index);
 if(arg0->f48==2) {
 color=0xFF646464;
 if(lbl_8056FFBC->f2F84!=0)color=-1;

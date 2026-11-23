@@ -129,7 +129,7 @@
     s32 f22C; \
     s32 f230; \
     void *f234; \
-    s32 f238; \
+    union { s32 f238; struct S801A67E0_f238 *f238_p; /* the unit's parameter block (cls/S801A67E0.h) */ }; \
     s32 f23C; \
     struct Obj80406E20_f240 *f240; /* the placement record (cls/Obj80406E20.h) */ \
     f32 f244; \
@@ -168,7 +168,7 @@
     s16 f362; \
     u8 p364[0x4]; \
     f32 f368[3][4]; \
-    s32 f398; \
+    union { s32 f398; struct Obj80406E20_f398 *f398_p; /* resource record (cls/Obj80406E20.h) */ }; \
     s32 f39C; \
     f32 f3A0; \
     f32 f3A4; \
@@ -183,7 +183,7 @@
     f32 f3C8; \
     u8 p3CC[0x4]; \
     f32 f3D0; \
-    s32 f3D4; \
+    union { s32 f3D4; struct Obj80406E20_f3D4 *f3D4_p; /* per-unit data block (cls/Obj80406E20.h) */ }; \
     f32 f3D8; \
     f32 f3DC; \
     s32 f3E0; \
@@ -210,7 +210,7 @@
     s32 f460; \
     s32 f464; \
     s32 f468; \
-    s32 f46C; \
+    union { s32 f46C; struct Obj80406808 *f46C_p; /* the actor this one is attached to */ }; \
     s32 f470; \
     u8 p474[0x30]; \
     s32 f4A4; \

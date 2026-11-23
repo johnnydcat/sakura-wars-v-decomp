@@ -3,23 +3,13 @@
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8007100C_str T_fn_8007100C_str;
 typedef struct T_fn_8007160C_hdr T_fn_8007160C_hdr;
-typedef struct T_80070DA4_2 T_80070DA4_2;
-#define T_fn_8007100C_str_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8007100C_str { T_fn_8007100C_str_MEMBERS };
 #define T_fn_8007160C_hdr_MEMBERS \
     s32 f0; \
     s32 f4; \
     s32 f8; \
     s32 fC;
 struct T_fn_8007160C_hdr { T_fn_8007160C_hdr_MEMBERS };
-#define T_80070DA4_2_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_80070DA4_2 { T_80070DA4_2_MEMBERS };
 extern void fn_800074F8();
 extern void fn_8006B61C();
 extern void fn_80093DC0();
@@ -112,8 +102,8 @@ void fn_80070ED4(Obj803E7F80 *arg0, s32 arg1, u32 arg2) {
 void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
 
-    if (((u8 *)arg0->f94) != NULL) {
-        fn_8037EDD0(((u8 *)arg0->f94) + arg0->fA0 * 0x10, arg1, 0x10);
+    if (arg0->f94_p != NULL) {
+        fn_8037EDD0(&arg0->f94_p[arg0->fA0], arg1, 0x10);
         if (++arg0->fA0 == arg0->f98) {
             arg0->fA0 = 0;
         }
@@ -138,7 +128,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     s32 n;
     void **p;
     void **arr;
-    T_fn_8007100C_str *str;
+    Obj803EAB08_Str *str;
     s32 offset;
     void **dst;
     s32 len;
@@ -185,14 +175,14 @@ void fn_800711B0(s32 *arg0) {
 
 char *fn_800711BC(Obj803E7F80 *arg0, s32 arg1) {
     extern char *lbl_8056FC10;
-    char *entry;
+    Obj803EAB08_Str *entry;
 
     if (arg1 < 0 || arg1 >= arg0->fA8) {
         return 0;
     }
-    entry = ((char **)arg0->fA4)[arg1];
+    entry = arg0->fA4_s[arg1];
     if (entry != NULL) {
-        return entry + 0xC;
+        return entry->fC;
     }
     return lbl_8056FC10;
 }
@@ -280,11 +270,11 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     off += hdr->f4 * 4;
     for (j = 0; j < hdr->f4; j++) {
         ((s32 *)(ent + n))[j] = off;
-        len = arg0->fA4_1[j] != NULL ? ((T_80070DA4_2 *)arg0->fA4_1[j])->f4 : 0;
+        len = arg0->fA4_s[j] != NULL ? arg0->fA4_s[j]->f4 : 0;
         src = ((u8 * *)arg0->fA4_1)[j];
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
-        off += (((u8 **)arg0->fA4_1)[j] != NULL ? ((T_80070DA4_2 *)arg0->fA4_1[j])->f4 : 0) + 1;
+        off += (arg0->fA4_s[j] != NULL ? arg0->fA4_s[j]->f4 : 0) + 1;
     }
     end = (off + 15) & ~15;
     for (i = off; i < end; i++) {

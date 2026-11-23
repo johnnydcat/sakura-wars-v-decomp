@@ -100,16 +100,7 @@ static inline u32 Swap32_8007823C(u32 x) {
 return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
 }
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 void *fn_80076DB4(Obj803E8698 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     M2C_UNK fn_800177E8();

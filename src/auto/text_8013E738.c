@@ -219,8 +219,8 @@ void *fn_8013E738(Obj80400D68 *arg0) {
  arg0->f34 = &lbl_80400D68[14];
  value = fn_800B4758(((s32)arg0->f238) + 0x7AC);
  dbl = value;
- M2C_FIELD(arg0, f32 *, 0x4D0) = (f32)dbl / 180.0f;
- M2C_FIELD(arg0, f32 *, 0x4CC) = value;
+ arg0->f4D0 = (f32)dbl / 180.0f;
+ arg0->f4CC = value;
  return arg0;
 }
 

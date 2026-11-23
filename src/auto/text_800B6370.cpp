@@ -40,17 +40,6 @@ typedef struct Obj803EC470 {
     s32 f884;
 } Obj803EC470;
 /* Obj803EC470: vtable lbl_803EC470 (auto/text_800B6370.c); ctor/dtor fn_800B6370; alloc size 0x888; base Obj803DFE00 */
-/* S800B64AC_p: pointer type inferred from use (tinf): fn_800B64AC:p */
-#define S800B64AC_p_MEMBERS \
-    u8 p0[0x108]; \
-    u32 f108; \
-    S800B64AC_p *f10C;
-typedef struct S800B64AC_p { S800B64AC_p_MEMBERS } S800B64AC_p;
-/* S800B6590_p: pointer type inferred from use (tinf): fn_800B6590:p, fn_800B6590:prev */
-#define S800B6590_p_MEMBERS \
-    u8 p0[0x10C]; \
-    struct S800B6590_p *f10C;
-typedef struct S800B6590_p { S800B6590_p_MEMBERS } S800B6590_p;
 /* S800B6A00_p: pointer type inferred from use (tinf): fn_800B6A00:p */
 #define S800B6A00_p_MEMBERS \
     u8 p0[0xF8]; \
@@ -227,9 +216,9 @@ void fn_800B644C(Obj803EC470 *arg0) {
 
 void *fn_800B64AC(Obj803EC470 *arg0, u32 arg1) {
     s32 fn_800B6618(s32, s32);
-    S800B64AC_p *p;
+    Obj803EC450 *p;
 
-    p = (S800B64AC_p *)arg0->f44[fn_800B6618((s32)arg0, (s32)arg1)];
+    p = arg0->f44[fn_800B6618((s32)arg0, (s32)arg1)];
     while (p != 0) {
         if (arg1 == p->f108) {
             return p;
@@ -251,33 +240,28 @@ s32 fn_800B6514(Obj803EC470 *arg0) {
     return id;
 }
 
-typedef struct V_fn_800B6540_arg1 {
-    u8 p0[0x10C];
-    s32 f10C;
-} V_fn_800B6540_arg1;
 void fn_800B6540(Obj803EC470 *arg0, Obj803EC450 *arg1) {
-    V_fn_800B6540_arg1 *self = (V_fn_800B6540_arg1 *)arg1;
     s32 fn_800B6618(s32, s32);
     Obj803EC450 **slot;
 
     slot = &arg0->f44[fn_800B6618((s32)arg0, arg1->f108)];
-    self->f10C = (s32)*slot;
+    arg1->f10C = *slot;
     *slot = arg1;
 }
 
 void fn_800B6590(Obj803EC470 *arg0, Obj803EC450 *arg1) {
     s32 fn_800B6618(s32, s32);
     Obj803EC450 **slot;
-    S800B6590_p *p;
-    S800B6590_p *prev;
+    Obj803EC450 *p;
+    Obj803EC450 *prev;
 
     slot = &arg0->f44[fn_800B6618((s32)arg0, arg1->f108)];
-    prev = (S800B6590_p *)0;
-    p = (S800B6590_p *)*slot;
+    prev = 0;
+    p = *slot;
     while (p != 0) {
-        if ((void *)p == arg1) {
+        if (p == arg1) {
             if (prev == 0) {
-                *slot = (Obj803EC450 *)p->f10C;
+                *slot = p->f10C;
             } else {
                 prev->f10C = p->f10C;
             }

@@ -1,5 +1,6 @@
 /* Functions from 0x8019A698 to 0x8019AB38, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80405DF0.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj80406E20.hpp"
@@ -14,20 +15,8 @@ extern "C" {
     s32 f60;
 typedef struct S_fn_80197728_8019A698 { S_fn_80197728_8019A698_MEMBERS } S_fn_80197728_8019A698;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_8019A9DC_entry T_fn_8019A9DC_entry;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC; \
-    u8 p10[0x40]; \
-    struct T_lbl_8056FFBC_f50 *f50;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     s32 f0; \
     u8 p4[0xC]; \

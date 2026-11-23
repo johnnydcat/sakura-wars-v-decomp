@@ -352,7 +352,7 @@ M2C_UNK fn_800D7FE8(Obj803ED400 *arg0, s32 arg1) {
     fn_800D7E74((Obj803ED438 *)arg0, arg1);
     arg0->f10 = lbl_803ED400;
     arg0->f0 = 0x424C5353;
-    *(Pmf *)&(M2C_FIELD(arg0, Obj803ED438_Ptmf *, 0x50)) = lbl_803C9750;
+    *(Pmf *)&arg0->f50 = lbl_803C9750;
     arg0->f5C = 0;
     arg0->f60 = 0;
     arg0->f64 = 0;

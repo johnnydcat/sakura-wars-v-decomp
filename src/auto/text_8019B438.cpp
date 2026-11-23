@@ -153,16 +153,7 @@ struct VtStageUnit {
 
 struct VtState0 { virtual void v00(); virtual void v01(s32 arg); virtual void v02(); virtual void v03(); };
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 static inline s32 VariantToInt801A(const Variant *v) {
     if (v->type == 0) return v->value.i;
     if (v->type == 1) return (s32)v->value.f;

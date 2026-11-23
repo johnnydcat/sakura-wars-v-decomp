@@ -28,7 +28,7 @@ extern M2C_UNK lbl_803F7040[];
 
 void fn_8037D0E8(void *, s32);
 
-typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_8037D388(s32, s32, s32);
 
@@ -110,12 +110,12 @@ void *fn_800E2374(Obj803F7040 *arg0, s32 arg1) {
         arg0->f10 = lbl_803F7040;
         if (obj != NULL) {
             obj->m800074F8();
-            arg0->f538 = NULL;
+            arg0->f538 = 0;
         }
         obj = ((Obj803DFE00V *)arg0->f53C);
         if (obj != NULL) {
             obj->m800074F8();
-            arg0->f53C = (s32)NULL;
+            arg0->f53C = 0;
         }
         if (arg0 != NULL) {
             fn_80093D04(arg0, 0);
@@ -198,27 +198,6 @@ value=0; if(first) value=2; return value;
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-typedef struct V_fn_800E26B0_arg0_a4_e {
-    s32 f0;
-} V_fn_800E26B0_arg0_a4_e;
-typedef struct V_fn_800E26B0_arg0_a4 {
-    u8 p0[0x518];
-    V_fn_800E26B0_arg0_a4_e a[1];
-} V_fn_800E26B0_arg0_a4;
-typedef struct V_fn_800E26B0_arg0_a10_e {
-    s32 f0;
-    u8 p4[0xC];
-} V_fn_800E26B0_arg0_a10_e;
-typedef struct V_fn_800E26B0_arg0_a10 {
-    u8 p0[0xA0];
-    V_fn_800E26B0_arg0_a10_e a[1];
-} V_fn_800E26B0_arg0_a10;
-typedef struct V_fn_800E26B0_arg0_arg0_f514_0x10 {
-    u8 p0[0x94];
-    s32 f94;
-    s32 f98;
-    s32 f9C;
-} V_fn_800E26B0_arg0_arg0_f514_0x10;
 void fn_800E26B0(Obj803F7040 *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_80094348(void *, s32);
@@ -311,75 +290,53 @@ void fn_800E26B0(Obj803F7040 *arg0) {
         p = lbl_803BA7D8;
         q = lbl_803BA7D8;
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
-            V_fn_800E26B0_arg0_a4 *vV_fn_800E26B0_arg0_a4 = (V_fn_800E26B0_arg0_a4 *)arg0;
-            if (vV_fn_800E26B0_arg0_a4->a[(itemIndex / 9)].f0 != 0) {
+            if (arg0->f518[(itemIndex / 9)] != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = arg0->f514;
                 entryType = q->type;
                 entryId = q->id;
-                V_fn_800E26B0_arg0_a10 *vV_fn_800E26B0_arg0_a10 = (V_fn_800E26B0_arg0_a10 *)arg0;
-                vV_fn_800E26B0_arg0_a10->a[idx].f0 = entryType;
+                arg0->f94[idx].fC = entryType;
 
                 if (arg0->f4 & 0x8000) {
                     switch (type) {
                     case 1:
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x10 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x10->f9C = 0;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x102 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x102->f94 = entryId;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x103 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x103->f98 = entryId;
+                        arg0->f94[arg0->f514].f8 = 0;
+                        arg0->f94[arg0->f514].f0 = entryId;
+                        arg0->f94[arg0->f514].f4 = entryId;
                         break;
                     case 2:
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x104 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x104->f9C = 2;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x105 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x105->f94 = -1;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x106 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x106->f98 = -1;
+                        arg0->f94[arg0->f514].f8 = 2;
+                        arg0->f94[arg0->f514].f0 = -1;
+                        arg0->f94[arg0->f514].f4 = -1;
                         break;
                     case 0:
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x107 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x107->f9C = 2;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x108 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x108->f94 = -1;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x109 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x109->f98 = -1;
+                        arg0->f94[arg0->f514].f8 = 2;
+                        arg0->f94[arg0->f514].f0 = -1;
+                        arg0->f94[arg0->f514].f4 = -1;
                         break;
                     case 3:
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1010 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1010->f9C = 3;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1011 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1011->f94 = -1;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1012 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10); vV_fn_800E26B0_arg0_arg0_f514_0x1012->f98 = -1;  }
+                        arg0->f94[arg0->f514].f8 = 3;
+                        arg0->f94[arg0->f514].f0 = -1;
+                        arg0->f94[arg0->f514].f4 = -1;  }
                 } else {
                     switch(type) {
                     case 1:
                     case 2:
-                    V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1013 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                    vV_fn_800E26B0_arg0_arg0_f514_0x1013->f9C = 0;
-                    V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1014 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                    vV_fn_800E26B0_arg0_arg0_f514_0x1014->f94 = entryId;
-                    V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1015 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                    vV_fn_800E26B0_arg0_arg0_f514_0x1015->f98 = entryId;
+                    arg0->f94[arg0->f514].f8 = 0;
+                    arg0->f94[arg0->f514].f0 = entryId;
+                    arg0->f94[arg0->f514].f4 = entryId;
 
                         break;
 
                     case 0:
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1016 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1016->f9C = 2;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1017 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1017->f94 = -1;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1018 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1018->f98 = -1;
+                        arg0->f94[arg0->f514].f8 = 2;
+                        arg0->f94[arg0->f514].f0 = -1;
+                        arg0->f94[arg0->f514].f4 = -1;
                         break;
                     case 3:
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1019 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1019->f9C = 3;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1020 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1020->f94 = -1;
-                        V_fn_800E26B0_arg0_arg0_f514_0x10 *vV_fn_800E26B0_arg0_arg0_f514_0x1021 = (V_fn_800E26B0_arg0_arg0_f514_0x10 *)((u8 *)arg0 + arg0->f514 * 0x10);
-                        vV_fn_800E26B0_arg0_arg0_f514_0x1021->f98 = -1;
+                        arg0->f94[arg0->f514].f8 = 3;
+                        arg0->f94[arg0->f514].f0 = -1;
+                        arg0->f94[arg0->f514].f4 = -1;
                         break;
                     }
                 }
@@ -391,19 +348,19 @@ void fn_800E26B0(Obj803F7040 *arg0) {
         obj = fn_8001787C(0x224);
         if (obj != NULL) {
             count = arg0->f514;
-            obj = fn_800E3D24(obj, arg0, lbl_803BA988, (s32)(lbl_803BA988 + 0x14), (u8 *)arg0 + 0x94, count, 0, -1, 0x3B, 0, 0, 0);
+            obj = fn_800E3D24(obj, arg0, lbl_803BA988, (s32)(lbl_803BA988 + 0x14), arg0->f94, count, 0, -1, 0x3B, 0, 0, 0);
         }
-        arg0->f53C = (s32)obj;
+        arg0->f53C = (Obj803F79D0 *)obj;
         obj = fn_8001787C(0xB8);
         if (obj != NULL) {
-            obj = fn_800E2E9C(obj, (s32)arg0, (s32)((u8 *)arg0 + 0x94), arg0->f514);
+            obj = fn_800E2E9C(obj, (s32)arg0, (s32)arg0->f94, arg0->f514);
         }
-        arg0->f538 = obj;
-        fn_80094904(arg0, arg0->f53C, 0x20001000);
+        arg0->f538 = (Obj803F79D0 *)obj;
+        fn_80094904(arg0, (s32)arg0->f53C, 0x20001000);
         arg0->f58 = arg0->f58 + 1;
         return;
     case 1:
-        fn_80094348(arg0->f538, 0x20001000);
+        fn_80094348((void *)arg0->f538, 0x20001000);
         fn_800A6B68(&v1, 1, 0xA);
         if (v1.type == 0) value = v1.value.i;
         else if (v1.type == 1) value = (s32)v1.value.f;
@@ -452,12 +409,11 @@ retry:
     }
     a = mode;
     b = arg0->f540;
-    fn_80094A08(arg0, arg0->f53C, 0x20001001, &b, &a);
+    fn_80094A08(arg0, (s32)arg0->f53C, 0x20001001, &b, &a);
     arg0->f58++;
     break;
 case 11:
-    Obj803F79D0 *vObj803F79D0 = (Obj803F79D0 *)arg0->f53C;
-    arg0->f540 = vObj803F79D0->f80;
+    arg0->f540 = arg0->f53C->f80;
     if (arg0->f540 < 0) goto fail;
     ((void (*)(void *))fn_800E2438)(arg0);
     ((void (*)(void *))fn_800E24CC)(arg0);
@@ -472,8 +428,7 @@ case 20:
     arg0->f58++;
     break;
 case 21:
-    Obj803F79D0 *vObj803F79D02 = (Obj803F79D0 *)arg0->f538;
-    arg0->f540 = vObj803F79D02->f80;
+    arg0->f540 = arg0->f538->f80;
     ((void (*)(void *))fn_800E2438)(arg0);
     fn_800E24CC(arg0);
     arg0->f58++;

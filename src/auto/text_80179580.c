@@ -1,5 +1,6 @@
 /* Functions from 0x80179580 to 0x8017A34C, a part of text_80179570.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/S8019C7D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SetColor3_80179C40_80179580: first parameter of SetColor3_80179C40 */
@@ -61,22 +62,11 @@ typedef struct S80179634 {
     s32 f2D4;
 typedef struct Obj80403F38 { Obj80403F38_MEMBERS } Obj80403F38;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80179580_temp_r3 T_fn_80179580_temp_r3;
 typedef struct T_fn_80179C40_self T_fn_80179C40_self;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x64]; \
-    u8 f64[0x4]; \
-    struct T_lbl_8056FFBC_f68 *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \

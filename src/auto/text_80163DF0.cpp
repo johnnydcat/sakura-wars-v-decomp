@@ -1,5 +1,6 @@
 /* Functions from 0x80163DF0 to 0x801645E4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 typedef struct S_fn_80163FB0_arg0 {
     u8 p0[0x34];
     char f34[0x4];
@@ -26,16 +27,10 @@ extern "C" {
 typedef struct Obj804033D0 { Obj804033D0_MEMBERS } Obj804033D0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80163DF0_f238 S80163DF0_f238;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 #define S80163DF0_f238_MEMBERS \
     u8 p0[0x20]; \
     u32 f20;
 struct S80163DF0_f238 { S80163DF0_f238_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x204]; \
-    s32 f208;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 
 typedef struct ResourceUpdate64154 { u32 unk0, flags; u8 pad8[0x40]; s32 state; void *child; void **items; u32 count; s32 *keys; } ResourceUpdate64154;
 

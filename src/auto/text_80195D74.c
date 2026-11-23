@@ -1,5 +1,6 @@
 /* Functions from 0x80195D74 to 0x801963BC, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 /* S_fn_80197728_80195D74: first parameter of fn_80197728 */
@@ -10,18 +11,8 @@
     s32 f60;
 typedef struct S_fn_80197728_80195D74 { S_fn_80197728_80195D74_MEMBERS } S_fn_80197728_80195D74;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50; \
-    u8 p54[0x20]; \
-    f32 f74; \
-    f32 f78; \
-    f32 f7C; \
-    f32 f80;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x1C4]; \
     f32 f1C4; \

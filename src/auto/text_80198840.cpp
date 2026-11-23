@@ -38,7 +38,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj804063A8_f1A8 Obj804063A8_f1A8;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
-typedef struct T_fn_80198AD4_data T_fn_80198AD4_data;
 typedef struct T_fn_80198AD4_entry T_fn_80198AD4_entry;
 typedef struct T_80198840_9 T_80198840_9;
 #define T_lbl_8056FF88_MEMBERS \
@@ -66,10 +65,6 @@ struct Obj804063A8_f1A8 { Obj804063A8_f1A8_MEMBERS };
     u8 p0[0x70]; \
     s32 f70;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
-#define T_fn_80198AD4_data_MEMBERS \
-    u8 p0[0x798]; \
-    f32 f798;
-struct T_fn_80198AD4_data { T_fn_80198AD4_data_MEMBERS };
 #define T_fn_80198AD4_entry_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \
@@ -228,7 +223,7 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  void fn_80198CA4(S_Actor_SetPosFrom_80198840 *,s32,s32,s32);
  f32 fn_8039E128(s32);
 
- void *value; Obj803EC3F8_entry *entry; Obj803EC3F8 *table; S801B3040 *obj; T_fn_80198AD4_data *data;
+ void *value; Obj803EC3F8_entry *entry; Obj803EC3F8 *table; S801B3040 *obj; S801A67E0_f238 *data;
  Obj80406808 *initial; void *check; Obj80406808 *actor;
  u32 index;
  initial=arg0->f4C;
@@ -236,7 +231,7 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  &&!lbl_8056FFBC->f88&&!lbl_8056FFBC->f48
  &&fn_801B3688(initial,0x2710)) {
  actor=arg0->f4C;
- data=(T_fn_80198AD4_data *)actor->f238;
+ data=actor->f238_p;
  if(((f32 (*)(void *,f32))fn_8039E128)(actor,1.0f)<=data->f798) {
  obj=(S801B3040 *)arg0->f4C;
  if(!obj->f21C) check=0;

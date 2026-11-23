@@ -92,7 +92,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct S801C6278_f4C S801C6278_f4C;
 typedef struct Obj803FEBD8_f5C Obj803FEBD8_f5C;
 typedef struct Obj803FEBD8_f4C Obj803FEBD8_f4C;
-typedef struct S801C6278_f4C_f238 S801C6278_f4C_f238;
 typedef struct S801C6278_f4C_f23C S801C6278_f4C_f23C;
 typedef struct Obj803FEBD8_f5C_f20 Obj803FEBD8_f5C_f20;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
@@ -162,7 +161,7 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     s16 f7C; \
     s16 f7E; \
     u8 p80[0x1B8]; \
-    struct S801C6278_f4C_f238 *f238; \
+    struct S801A67E0_f238 *f238; \
     struct S801C6278_f4C_f23C *f23C; \
     u8 p240[0x214]; \
     s32 f454; \
@@ -185,10 +184,6 @@ struct Obj803FEBD8_f5C { Obj803FEBD8_f5C_MEMBERS };
     u8 p3A8[0x28]; \
     f32 f3D0;
 struct Obj803FEBD8_f4C { Obj803FEBD8_f4C_MEMBERS };
-#define S801C6278_f4C_f238_MEMBERS \
-    u8 p0[0x328]; \
-    u32 f328;
-struct S801C6278_f4C_f238 { S801C6278_f4C_f238_MEMBERS };
 #define S801C6278_f4C_f23C_MEMBERS \
     u8 p0[0x1C]; \
     u8 *f1C; \

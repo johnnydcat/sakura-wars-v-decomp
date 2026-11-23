@@ -4,10 +4,6 @@
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80406E20_f398: object pointed to by Obj80406E20.f398 (pointee struct, s52) */
-#define Obj80406E20_f398_MEMBERS \
-    s32 f0;
-typedef struct Obj80406E20_f398 { Obj80406E20_f398_MEMBERS } Obj80406E20_f398;
 /* Obj803FB3F4: vtable lbl_803FB3F4 (auto/text_80108338.c) */
 #define Obj803FB3F4_MEMBERS \
     u8 p0[0x4]; \

@@ -1,5 +1,6 @@
 /* Functions from 0x800F6F60 to 0x800F7F44, a part of text_800F6F60.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80406E20.h"
@@ -43,17 +44,10 @@ typedef struct Obj803F8CCC {
 #include "cls/Obj804070A8.h"
 #include "cls/S801B27DC.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_800F6FAC_eff T_fn_800F6FAC_eff;
 typedef struct T_800F6F60_17 T_800F6F60_17;
 typedef struct T_800F6F60_17_f46C T_800F6F60_17_f46C;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0xBA0]; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 typedef struct T_lbl_8056FFBC_fBB4 {
     u8 p0[0xBC];
     u8 fBC[0x2C];

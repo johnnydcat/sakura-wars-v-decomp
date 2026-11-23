@@ -12,9 +12,20 @@ typedef struct Obj80406178 { Obj80406178_MEMBERS } Obj80406178;
     struct Obj80405DD8 *fC; \
     struct Obj80405DD8 *f10;
 typedef struct Obj80405DD8 { Obj80405DD8_MEMBERS } Obj80405DD8;
+/* Obj80401200_cell: a 16-byte tile cell of Obj80401200_f34.f4C */
+typedef struct Obj80401200_cell {
+    u8 p0[0x4];
+    u32 f4; /* flags */
+    f32 f8;
+    u8 pC[0x2];
+    s16 fE; /* depth */
+} Obj80401200_cell;
 /* Obj80401200_f34: object pointed to by Obj80401200.f34 (moved here from text_80144264.c) */
 typedef struct Obj80401200_f34 {
-    u8 p0[0x54];
+    u8 p0[0x48];
+    s32 f48; /* tile cell count */
+    struct Obj80401200_cell *f4C; /* f48 cells */
+    u8 p50[0x4];
     f32 f54;
     f32 f58;
     u8 p5C[0x14];
@@ -55,13 +66,13 @@ typedef struct Obj80401200 { Obj80401200_MEMBERS } Obj80401200;
 /* Obj80405118: vtable lbl_80405118 (auto/text_80187714.c); ctor/dtor fn_80187714, fn_80187768; alloc size 0x40; base Obj80405DD8 */
 #define Obj80405118_MEMBERS \
     Obj80405DD8_MEMBERS \
-    u8 p14[0x10]; \
+    u8 f14[0x10]; /* an embedded 0x10-byte object (fn_800A8784 init; fn_800A8804/fn_800A8A70/fn_800A8AD0/fn_800A8954) */ \
     void *f24; \
     u8 p28[0x8]; \
     u32 f30; \
     s32 f34; \
     u8 p38[0x4]; \
-    void *f3C;
+    union { void *f3C; struct Obj804038C0 **f3C_a; /* f30 child objects (fn_80174E00) */ };
 typedef struct Obj80405118 { Obj80405118_MEMBERS } Obj80405118;
 /* Obj80406AA8: vtable lbl_80406AA8 (auto/text_801B2EB4.c); ctor/dtor fn_801B2EB4, fn_801B2FA4; alloc size 0x150; base Obj80405DD8 */
 #define Obj80406AA8_MEMBERS \

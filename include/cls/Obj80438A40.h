@@ -91,6 +91,11 @@ typedef struct Obj80438C20 { Obj80438C20_MEMBERS } Obj80438C20;
     s32 f78; \
     s32 f7C;
 typedef struct Obj80438C40 { Obj80438C40_MEMBERS } Obj80438C40;
+/* Obj80439240_f118: a 0x34-byte matrix slot of Obj80439240.f118 */
+typedef struct Obj80439240_f118 {
+    s32 id;
+    u8 unk4[0x30];
+} Obj80439240_f118;
 /* Obj80439240: vtable lbl_80439240 (auto/text_8036A5C0.c); ctor/dtor fn_8036A790, fn_8036A7EC, fn_8036A87C, fn_8036A918; alloc size 0x150; base Obj80438A40 */
 #define Obj80439240_MEMBERS \
     /* Obj80438A40 (cls) members, with a union as this class uses them */ \
@@ -155,8 +160,8 @@ typedef struct Obj80438C40 { Obj80438C40_MEMBERS } Obj80438C40;
     s32 f108; \
     s32 f10C; \
     s32 f110; \
-    s32 f114; \
-    s32 f118; \
+    union { s32 f114; u16 *f114_p; /* per-slot flag words (bit 2 = locked) */ }; \
+    union { s32 f118; struct Obj80439240_f118 *f118_p; /* 0x34-byte matrix slots (id -1 = free) */ }; \
     u8 p11C[0x68]; \
     s32 f184; \
     u8 p188[0x94]; \

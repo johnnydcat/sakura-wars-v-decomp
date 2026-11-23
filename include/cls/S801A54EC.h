@@ -17,7 +17,7 @@
     u8 pA8[0x4]; \
     u32 fAC; \
     u8 pB0[0x188]; \
-    void *f238; \
+    union { void *f238; struct S801A67E0_f238 *f238_p; /* the unit's parameter block (cls/S801A67E0.h) */ }; \
     u8 p23C[0x19C]; \
     f32 f3D8; \
     f32 f3DC; \

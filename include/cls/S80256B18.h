@@ -15,9 +15,12 @@
     s32 fBEC; \
     u8 pBF0[0x40]; \
     s16 fC30; \
-    u8 pC32[0x5A]; \
+    u8 pC32[0x2E]; \
+    void (*fC60)(void *, void **); \
+    u8 pC64[0x28]; \
     u32 fC8C; \
-    u8 pC90[0x48]; \
+    u8 fC90[0x24]; /* two 0x24-byte sub-objects (fn_80256B00) */ \
+    u8 fCB4[0x24]; \
     s32 fCD8; \
     s32 fCDC; \
     s32 fCE0; \

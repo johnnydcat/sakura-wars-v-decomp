@@ -87,7 +87,7 @@ else str=(void *)fn_803ACD98((s32 *)(&p->f8),(s32)name,len,0);
 p->f8=str;
 } else p->f8=NULL;
 }
-typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
+#include "cls/Variant.h"
 
 static inline s32 String_AppendBuffer(s32 *str, s32 cur, const char *s, s32 len) {
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);

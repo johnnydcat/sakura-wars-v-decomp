@@ -1,19 +1,15 @@
 /* Functions from 0x801746AC to 0x80174E00, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj804037E8.h"
 #include "cls/Obj803EC338.h"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/S8019C7D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_80174CE8_result T_fn_80174CE8_result;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x68]; \
-    struct T_lbl_8056FFBC_f68 *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 
 typedef struct T_lbl_8056FFBC_f68 {
     u8 p0[0xF0];

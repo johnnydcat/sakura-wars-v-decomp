@@ -1,5 +1,6 @@
 /* Functions from 0x800F0BA0 to 0x800F0E94, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F7E18: vtable lbl_803F7E18 (auto/text_800F0BA0.c) */
 #define Obj803F7E18_MEMBERS \
@@ -7,14 +8,9 @@
     struct T_fn_800F0CA8_obj *f4C;
 typedef struct Obj803F7E18 { Obj803F7E18_MEMBERS } Obj803F7E18;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_800F0CA8_obj T_fn_800F0CA8_obj;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0xBB4]; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     struct T_lbl_8056FF88 *f88;

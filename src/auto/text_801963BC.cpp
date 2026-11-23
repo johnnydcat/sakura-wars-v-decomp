@@ -1,5 +1,6 @@
 /* Functions from 0x801963BC to 0x801978CC, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj803FF900.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
@@ -11,11 +12,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* Obj80406E20_f398: object pointed to by Obj80406E20.f398 (pointee struct, s52) */
-#define Obj80406E20_f398_MEMBERS \
-    s32 f0; \
-    u8 p4[0x8]; /* 12-byte resource records (T_fn_80196AF4_entry.f4) */
-typedef struct Obj80406E20_f398 { Obj80406E20_f398_MEMBERS } Obj80406E20_f398;
 /* R_fn_801B4334: object returned by fn_801B4334 (s52) */
 #define R_fn_801B4334_MEMBERS \
     u8 p0[0xA4]; \
@@ -48,14 +44,12 @@ typedef struct S_GetCount977C8_801963BC { S_GetCount977C8_801963BC_MEMBERS } S_G
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
 typedef struct T_fn_801965AC_obj T_fn_801965AC_obj;
 typedef struct Obj803EC3F8 Obj803EC3F8;
 typedef struct T_fn_80196AF4_entry T_fn_80196AF4_entry;
 typedef struct T_fn_801974BC_e T_fn_801974BC_e;
 typedef struct T_fn_8019773C_arg0 T_fn_8019773C_arg0;
-typedef struct T_801963BC_14 T_801963BC_14;
 typedef struct T_801963BC_15 T_801963BC_15;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
@@ -67,13 +61,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x64]; \
     void *f64;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    u8 pC[0x278]; \
-    s32 f284;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_Actor_SubResource_entry_MEMBERS \
     u8 p0[0x4]; \
     struct Obj80406E20_f398 *f4; \
@@ -105,10 +92,6 @@ struct T_fn_801974BC_e { T_fn_801974BC_e_MEMBERS };
     u8 p50[0xC]; \
     f32 f5C;
 struct T_fn_8019773C_arg0 { T_fn_8019773C_arg0_MEMBERS };
-#define T_801963BC_14_MEMBERS \
-    u8 p0[0x278]; \
-    s16 f278;
-struct T_801963BC_14 { T_801963BC_14_MEMBERS };
 #define T_801963BC_15_MEMBERS \
     u8 p0[0xA4]; \
     u32 fA4;
@@ -560,7 +543,7 @@ if(p->f398){
 if(p->f184)fn_8039E2A8((s32)matrix,(s32)arg0->f4C->f368,((void *)p->f184));else fn_8039E270((u32)matrix, (u32)arg0->f4C->f368);
 p=(Obj80439240 *)arg0->f4C;if(p->f3B4==3 && p->f94==5 && Actor_IsZero(p)){
 vec.xi=0;vec.yi=0;vec.zi=0;vec.wi=0;vec.x=1.0f;fn_8039E338(matrix,matrix,&vec);}
-if(!fn_801B8264(candidate,((Obj80406E20_f398 *)arg0->f4C->f398)->f0,matrix))continue;
+if(!fn_801B8264(candidate,arg0->f4C->f398_p->f0,matrix))continue;
 }
 candidate->fA4|=0x01000000;
 if(special<0){test=fn_801CC084(candidate->f94)==3;if(test)special=*count;}
@@ -596,7 +579,7 @@ if(candidate){candidate->fE8|=0x20;fn_8039E270((u32)&candidate->f114, (u32)arg0-
 }
 {Obj80406808 *actor=arg0->f4C;
 if((s32)actor->f3B4==3 && lbl_8056FFC8->f64 && !arg0->f64){
-if(actor->fAC&4)sound=-1;else if(actor->f3B8==3)sound=0x992;else sound=((T_801963BC_14 *)actor->f238)->f278;
+if(actor->fAC&4)sound=-1;else if(actor->f3B8==3)sound=0x992;else sound=actor->f238_p->f278;
 if(sound>=0){fn_8019ECE0(lbl_8056FFC8->f64,sound,0,-1.0f);arg0->f64=1;}}}
 if((void *)arg0->f4C->f39C){
 p=(Obj80439240 *)arg0->f68;if(p){ActorDelete96AF4((Obj803DFE00V *)p);arg0->f68=0;}

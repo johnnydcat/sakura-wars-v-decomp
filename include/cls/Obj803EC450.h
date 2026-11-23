@@ -71,7 +71,7 @@
     s32 f100; \
     s32 f104; \
     s32 f108; \
-    u8 p10C[0x4];
+    struct Obj803EC450 *f10C; /* the hash chain link of Obj803EC470.f44[16] */
 typedef struct Obj803EC450 { Obj803EC450_MEMBERS } Obj803EC450;
 /* Obj803EC1D8_f110: object pointed to by Obj803EC1D8.f110 (moved here from text_800AC25C.c) */
 typedef struct Obj803EC1D8_f110 {

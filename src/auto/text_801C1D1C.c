@@ -477,16 +477,7 @@ extern "C" void *fn_8019F2E8(void *, s32, s32);
 extern "C" s32 fn_801CC084(s32);
 
 #pragma cplusplus reset
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 

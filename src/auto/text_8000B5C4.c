@@ -840,7 +840,7 @@ void fn_8000C0B8(void) {
 s32 fn_8000C10C(void) {
     s32 __ptmf_test(s32);
     extern Obj803DDC78 *lbl_8056FC30;
-    return __ptmf_test((s32)((u8 *)lbl_8056FC30 + 0x50));
+    return __ptmf_test((s32)&lbl_8056FC30->f50);
 }
 
 s32 fn_8000C118(void) {

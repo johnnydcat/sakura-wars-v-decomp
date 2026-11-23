@@ -1,5 +1,6 @@
 /* Functions from 0x801CCFB4 to 0x801CD6E4, a part of text_801C8D28.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 
 typedef void Ret801C8D28;
 
@@ -59,14 +60,8 @@ typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80
     struct T_fn_801CD344_table *f18;
 typedef struct S801CD344 { S801CD344_MEMBERS } S801CD344;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_fn_801CCFB4_p T_fn_801CCFB4_p;
 typedef struct T_fn_801CD344_table T_fn_801CD344_table;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x1FC]; \
-    s32 f200;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_fn_801CCFB4_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \

@@ -79,16 +79,7 @@ typedef struct {
     void *unk2B0;
 } Obj;
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 s32 fn_801F1CEC(void *arg0, s32 arg1);
 

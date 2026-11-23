@@ -8,10 +8,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S8036ABB4: first parameter of fn_8036ABB4, fn_8036AD0C, fn_8036B608, fn_8036B730, fn_8036B830, fn_8036B878 ..., fn_8036B788, fn_8036BA48, fn_8036B7C0, fn_8036BAF8, fn_8036B7F8, fn_8036BBC0 (merged: same object) */
 /* an entry of S8036ABB4.f118: a matrix slot (id -1: free) */
-typedef struct T8036ABB4_ent {
-    s32 id;
-    u8 unk4[0x30];
-} T8036ABB4_ent;
 #define S8036ABB4_MEMBERS \
     u8 p0[0x40]; \
     struct T_fn_8036AFC8_temp_r3 *f40; \
@@ -30,7 +26,7 @@ typedef struct T8036ABB4_ent {
     u8 pF4[0x8]; \
     s32 fFC; \
     u8 p100[0x18]; \
-    T8036ABB4_ent *f118;
+    Obj80439240_f118 *f118;
 typedef struct S8036ABB4 { S8036ABB4_MEMBERS } S8036ABB4;
 /* S8036AC24: first parameter of fn_8036AC24 */
 /* S8036AF2C: first parameter of fn_8036AF2C */
@@ -436,7 +432,7 @@ s32 fn_8036AC24(Obj80439240 *arg0) {
 }
 
 s32 fn_8036AC38(S8036ABB4 *arg0) {
-    typedef T8036ABB4_ent Entry;
+    typedef Obj80439240_f118 Entry;
     void fn_8036ACC8(S8036ABB4 *);
     s32 fn_80372F00();
     void fn_8039E28C(u8 *);
@@ -1239,11 +1235,11 @@ s32 fn_8036BD48(Obj80439240 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if (arg2 != 0) {
-        ((u16 *)arg0->f114)[arg1] |= 4;
+        arg0->f114_p[arg1] |= 4;
     } else {
         arg0->fF4 = 1;
         arg0->fF8 = 1;
-        ((u16 *)arg0->f114)[arg1] &= 0xFFFB;
+        arg0->f114_p[arg1] &= 0xFFFB;
     }
     fn_8036BF48(arg0);
     return 1;
@@ -1253,7 +1249,7 @@ void fn_8036BE20(S8036ABB4 *arg0) {
     M2C_UNK fn_8035F684(void *, s32, void *);
     s32 n;
     s32 i;
-    T8036ABB4_ent *p;
+    Obj80439240_f118 *p;
     S8035F684 *temp;
 
     temp = (void *)arg0->f40;
@@ -1273,7 +1269,7 @@ void fn_8036BEC0(S8036ABB4 *arg0) {
     M2C_UNK fn_8035F6C8(void *, s32);
     s32 n;
     s32 i;
-    T8036ABB4_ent *p;
+    Obj80439240_f118 *p;
     S8035F684 *self = (S8035F684 *)arg0->f40;
 
     n = self->f7C;

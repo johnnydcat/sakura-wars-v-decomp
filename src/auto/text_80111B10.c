@@ -295,7 +295,7 @@ void *fn_80111D88(Obj803FC240 *arg0) {
     arg0->f10 = ((u8 *)lbl_803FC240);
     arg0->f34 = ((u8 *)lbl_803FC240) + 0x38;
     cam = lbl_8056FFBC->fBB4[0];
-    other = (Obj80406808 *)arg0->f4C->f46C;
+    other = arg0->f4C->f46C_p;
     fn_803A1240(&delta, &cam->fBC, &other->fBC);
     copy = delta;
     vec[0] = copy.x;
@@ -358,7 +358,7 @@ void *fn_80111D88(Obj803FC240 *arg0) {
     }
     p = fn_801B3700(arg0->f4C, value, 0x2711, 0);
     owner = arg0->f4C;
-    other = (Obj80406808 *)owner->f46C;
+    other = owner->f46C_p;
     if (other != NULL) {
         fn_801C8D28(other);
         src = other->f150;
@@ -423,7 +423,7 @@ void fn_8011225C(Obj803FC1E0 *arg0) {
  else entry=&table->f1C[index];
  }
  value = entry->f8 == 0 ? 0 : entry->f0;
- fn_8036AEF4(((Obj80406E20 *)arg0->f4C)->f1A8,value->f4);
+ fn_8036AEF4(arg0->f4C_a->f1A8,value->f4);
  fn_801C0370((s32)arg0->f4C);
  arg0->f88++;
  }

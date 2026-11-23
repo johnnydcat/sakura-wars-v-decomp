@@ -1,6 +1,8 @@
 #ifndef CLS_S801B447C_H
 #define CLS_S801B447C_H
 /* S801B447C: first parameter of fn_801B447C, fn_801B46F8, fn_801CB5FC */
+/* S801B447C_f240: a table: an 8-byte header, then the per-index model numbers */
+typedef struct S801B447C_f240 { u8 p0[0x8]; u32 f8[1]; } S801B447C_f240;
 #define S801B447C_MEMBERS \
     u8 p0[0x54]; \
     u32 f54; \
@@ -16,7 +18,7 @@
     f32 fC4; \
     f32 fC8; \
     u8 pCC[0x174]; \
-    void *f240; \
+    struct S801B447C_f240 *f240; \
     u8 p244[0x20]; \
     f32 f264; \
     u8 p268[0x1EC]; \

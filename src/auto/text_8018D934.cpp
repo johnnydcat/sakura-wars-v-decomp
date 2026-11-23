@@ -103,7 +103,6 @@ typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_8018EA3C_entry T_fn_8018EA3C_entry;
 typedef struct T_fn_8018EE94_obj T_fn_8018EE94_obj;
 typedef struct T_fn_8018F1C8_r4 T_fn_8018F1C8_r4;
-typedef struct T_fn_8018F1C8_m T_fn_8018F1C8_m;
 typedef struct T_8018D934_16 T_8018D934_16;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
@@ -182,10 +181,6 @@ typedef struct T_fn_8018EE94_obj {
     u8 p8[0x1]; \
     u8 f9;
 struct T_fn_8018F1C8_r4 { T_fn_8018F1C8_r4_MEMBERS };
-#define T_fn_8018F1C8_m_MEMBERS \
-    u8 p0[0x278]; \
-    s16 f278;
-struct T_fn_8018F1C8_m { T_fn_8018F1C8_m_MEMBERS };
 #define T_8018D934_16_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -391,7 +386,7 @@ fn_801C0774((ActorVt*)arg0->f4C);
 p=arg0->f4C; p->fA4|=0x10;
 p=arg0->f4C;
 if(p->f3B8==3) { arg0->f88=0x992; arg0->f8C=1; }
-else arg0->f88=((T_fn_8018F1C8_m *)p->f238)->f278;
+else arg0->f88=p->f238_p->f278;
 if(arg0->f88<0 || (arg0->f4C->fAC&4)) { arg0->f60=5; arg0->f88=-1; }
 else if(arg0->f8C) arg0->f60=0;
 else arg0->f60=4;

@@ -641,10 +641,6 @@ void fn_801BD9C4(Obj803FB980 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct T_fn_801BD9DC_arg0 {
-    u8 pad0[0x48];
-    s32 f48;
-} T_fn_801BD9DC_arg0;
 s32 fn_801BD9DC(Obj804063A8 *arg0, T_fn_801BD9DC_arg1 *arg1)
 {
   M2C_UNK fn_8037EDD0(s32, s32, s32);
@@ -652,7 +648,7 @@ s32 fn_801BD9DC(Obj804063A8 *arg0, T_fn_801BD9DC_arg1 *arg1)
   T_fn_801BD9DC_p *p;
   s32 size;
   T_fn_801BD9DC_node *node;
-  arg1->f80 = ((T_fn_801BD9DC_arg0 *)arg0)->f48;
+  arg1->f80 = arg0->f48;
   arg1->f84 = arg0->f4C;
   arg1->f88 = arg0->f50;
   arg1->f8C = (s32)arg0->f54;

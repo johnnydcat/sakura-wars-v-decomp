@@ -1,5 +1,6 @@
 /* Functions from 0x8017A34C to 0x8017C110, found by decomp-toolkit. */
 #include "common.h"
+#include "cls/GameGlobals.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Obj80404240_f2B0 Obj80404240_f2B0;
@@ -53,8 +54,6 @@ typedef struct Obj80404240 {
     s32 f2D4;
 } Obj80404240;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -62,14 +61,6 @@ typedef struct Obj80404240_f2B0 Obj80404240_f2B0;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_fn_8017B274_manager T_fn_8017B274_manager;
 typedef struct T_fn_8017B828_param T_fn_8017B828_param;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x2C]; \
-    s32 f2C;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u32 f0; \
     u8 p4[0x40]; \

@@ -1,5 +1,6 @@
 /* Functions from 0x8015C634 to 0x8015D690, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj803DF4E0.h"
 /* Obj80402D58: vtable lbl_80402D58 (auto/text_8015C634.cpp); ctor/dtor fn_8015CBAC, fn_8015CC40; alloc size 0x6C; base Obj803DF4E0 (as in cls/Obj80402D58.h; member types as this unit uses them) */
 typedef struct Obj80402D58 {
@@ -149,7 +150,6 @@ typedef struct T8015D550_d { T8015D550_d_MEMBERS } T8015D550_d;
 typedef struct Obj80402D64 { Obj80402D64_MEMBERS } Obj80402D64;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_8015C634_4 T_8015C634_4;
@@ -159,10 +159,6 @@ typedef struct T_8015C634_4 T_8015C634_4;
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;

@@ -1,5 +1,6 @@
 /* Functions from 0x80194B70 to 0x80194D98, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
@@ -8,15 +9,7 @@
 
 extern "C" {
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x44]; \
-    struct T_lbl_8056FFBC_f50 *f50;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x210]; \
     s32 f210;

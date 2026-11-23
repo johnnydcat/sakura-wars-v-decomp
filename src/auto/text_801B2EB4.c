@@ -1,5 +1,6 @@
 /* Functions from 0x801B2EB4 to 0x801B3688, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S801B3040.h"
 #include "cls/S801B3054.h"
@@ -49,7 +50,6 @@ typedef struct T_fn_801B3080_p {
 typedef void Ret801C8D28;
 
 /* T_lbl_8056FFBC: the game manager at lbl_8056FFBC (only the embedded object at f64 is used here) */
-typedef struct T_lbl_8056FFBC { u8 p0[0x64]; u8 f64[0x4]; } T_lbl_8056FFBC;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 extern void *lbl_8056FF88;

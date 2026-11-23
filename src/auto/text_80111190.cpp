@@ -1,5 +1,6 @@
 /* Functions from 0x801110B4 to 0x80111B10, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
@@ -28,19 +29,12 @@ typedef struct Obj803FC0FC {
 } Obj803FC0FC;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FC0FC_f8C Obj803FC0FC_f8C;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 #define Obj803FC0FC_f8C_MEMBERS \
     u8 p0[0x4]; \
     void *f4;
 struct Obj803FC0FC_f8C { Obj803FC0FC_f8C_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0x50]; \
-    S8019F284 f64;  /* the stage actor manager */
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -221,6 +215,7 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Obj803EC3F8 *table;
     Obj803EC3F8_entry *entry;
     Obj803FC0A8 *r;
+    Obj80406E20 *e;
     Obj80406808 *owner;
     void *pos;
 
@@ -251,8 +246,8 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
                             value = 0;
                         }
                     }
-                    r = (Obj803FC0A8 *)fn_801B3700(arg0, value, 0x186A0, 1);
-                    if ((s32)r != 0) {
+                    e = (Obj80406E20 *)fn_801B3700(arg0, value, 0x186A0, 1);
+                    if ((s32)e != 0) {
                         owner = (Obj80406808 *)arg0->f46C;
                         if ((s32)owner != 0) {
                             fn_801C8D28(owner);
@@ -261,8 +256,8 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
                             fn_801C8D28(arg0);
                             pos = arg0->f150;
                         }
-                        fn_8039E270((u8 *)r + 0x114, pos);
-                        r->fE8 |= 2;
+                        fn_8039E270(e->f114_m, pos);
+                        e->fE8_u |= 2;
                     }
                 }
             } else {
@@ -446,7 +441,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
         obj = (Obj80406E20 *)fn_8019F2E8((s32)&lbl_8056FFBC->f64, 0x1B58, 0);
         if (obj != NULL) {
             eff = (S801CBC9C *)fn_801B4334((s32)obj, 100000);
-            n = fn_800B4718((u8 *)arg0->f4C->f238 + 0x7AC);
+            n = fn_800B4718(arg0->f4C->f238_p->f7AC[0]);
             if (eff != NULL && n > 0) {
                 arg0->f80 = 1;
                 {

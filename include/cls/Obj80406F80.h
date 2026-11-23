@@ -9,7 +9,11 @@
     void *f34; \
     u8 p38[0x10]; \
     u32 f48; \
-    struct Obj80406808 *f4C; \
+    union { \
+        struct Obj80406808 *f4C; /* the owning actor */ \
+        struct Obj80406E20 *f4C_a; /* the same, as the actor base class */ \
+        struct Obj803FA7D8 *f4C_rec; /* Obj803FA778: the record actor */ \
+    }; \
     s32 f50; \
     s32 f54; \
     s32 f58; \
@@ -122,7 +126,9 @@ typedef struct Obj804053F0_f90 { Obj804053F0_f90_MEMBERS } Obj804053F0_f90;
     s32 f3F8; \
     u8 p3FC[0x6C]; \
     s32 f468; \
-    u8 *f46C;
+    u8 *f46C; \
+    u8 p470[0x4]; \
+    f32 f474[4]; /* the actor's V4 at 0x474 (Obj80406E20.f474) */
 typedef struct Obj804053F0 { Obj804053F0_MEMBERS } Obj804053F0;
 /* Obj80405448: vtable lbl_80405448 (auto/text_8018C8FC.c); ctor/dtor fn_8018C8FC; base Obj80406F80 */
 #define Obj80405448_MEMBERS \
@@ -377,7 +383,7 @@ typedef struct Obj803F9DB0 { Obj803F9DB0_MEMBERS } Obj803F9DB0;
 /* Obj803F9E08: vtable lbl_803F9E08 (auto/text_800FE48C.c); ctor/dtor fn_800FEF04; alloc size 0x94; base Obj804054A0 */
 #define Obj803F9E08_MEMBERS \
     Obj804054A0_MEMBERS \
-    void *f88; \
+    struct Obj80406E20 *f88; /* the unit taken from lbl_8056FFBC's unit table */ \
     s32 f8C; \
     f32 f90;
 typedef struct Obj803F9E08 { Obj803F9E08_MEMBERS } Obj803F9E08;
@@ -617,7 +623,7 @@ typedef struct Obj803FDAB0 { Obj803FDAB0_MEMBERS } Obj803FDAB0;
 /* Obj803FDB38: vtable lbl_803FDB38 (auto/text_8011FEEC.cpp); ctor/dtor fn_80121E34; alloc size 0xB0; base Obj80405540 */
 #define Obj803FDB38_MEMBERS \
     Obj80405540_MEMBERS \
-    s32 fA4; \
+    struct Obj80406E20 **fA4; /* lbl_8056FFBC's unit table, fA8 entries */ \
     s32 fA8; \
     s32 fAC;
 typedef struct Obj803FDB38 { Obj803FDB38_MEMBERS } Obj803FDB38;
@@ -629,10 +635,15 @@ typedef struct Obj803FDBC0_f88 {
 /* Obj803FDBC0: vtable lbl_803FDBC0 (auto/text_8011FEEC.cpp); ctor/dtor fn_8012080C; alloc size 0x88/0xDC; base Obj804054A0 */
 #define Obj803FDBC0_MEMBERS \
     Obj804054A0_MEMBERS \
-    struct Obj803FDBC0_f88 *f88; \
-    u8 p8C[0x48]; \
-    s32 fD4; \
-    s32 fD8;
+    union { \
+        struct Obj803FDBC0_f88 *f88; \
+        struct Obj803FD3A0 *f88_a[15]; /* 5 groups of 3 fn_8011A4D4 objects */ \
+    }; \
+    union { \
+        s32 fC4[5]; /* per-group start time */ \
+        struct { u8 pC4[0x10]; s32 fD4; }; \
+    }; \
+    s32 fD8; /* timer */
 typedef struct Obj803FDBC0 { Obj803FDBC0_MEMBERS } Obj803FDBC0;
 /* Obj803FDD68: vtable lbl_803FDD68 (auto/text_801228C0.cpp); ctor/dtor fn_801247D4; alloc size 0xA4; base Obj80405540 */
 #define Obj803FDD68_MEMBERS \

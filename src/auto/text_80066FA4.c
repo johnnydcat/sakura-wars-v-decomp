@@ -61,15 +61,7 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80362C34_f180 S80362C34_f180;
 typedef struct T_fn_80067BC4_p T_fn_80067BC4_p;
-/* the animation-slot table at S80362C34.f180: the current slot's object, then one per slot */
-#define S80362C34_f180_MEMBERS \
-    u8 p0[0x4]; \
-    struct Obj80438C20 *f4; \
-    u8 p8[0x4]; \
-    void *fC[1];
-struct S80362C34_f180 { S80362C34_f180_MEMBERS };
 typedef struct T_fn_80067BC4_p {
     u8 p0[0x4];
     u8 f4[0xF0];
@@ -484,10 +476,10 @@ case 5:fn_800681C0(arg0,(s32)arg1);fn_80068304(arg0,arg1);fn_80068448(arg0,(s32)
 void *fn_80067E34(Obj803E74C0 *arg0, s32 arg1) {
     S80362C34_f180 *slots;
     if (arg1 == -1) {
-        slots = (S80362C34_f180 *)arg0->f140->f180;
+        slots = arg0->f140->f180_p;
         return slots->f4;
     }
-    slots = (S80362C34_f180 *)arg0->f140->f180;
+    slots = arg0->f140->f180_p;
     return slots->fC[arg1];
 }
 

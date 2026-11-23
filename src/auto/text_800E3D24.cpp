@@ -27,9 +27,7 @@ typedef struct T800E4A6C_arg0 { T800E4A6C_arg0_MEMBERS } T800E4A6C_arg0;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj803F72C0_f21C Obj803F72C0_f21C;
 typedef struct T_fn_800E4204_map T_fn_800E4204_map;
-typedef struct T_fn_800E4204_entry T_fn_800E4204_entry;
 typedef struct T_fn_800E4204_atlas T_fn_800E4204_atlas;
-typedef struct T_fn_800E47B8_obj T_fn_800E47B8_obj;
 typedef struct T_fn_800E4A6C_value T_fn_800E4A6C_value;
 #define T_lbl_8043B210_MEMBERS \
     u32 f0; \
@@ -45,20 +43,11 @@ struct Obj803F72C0_f21C { Obj803F72C0_f21C_MEMBERS };
     u8 p0[0x8]; \
     u32 f8;
 struct T_fn_800E4204_map { T_fn_800E4204_map_MEMBERS };
-#define T_fn_800E4204_entry_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8;
-struct T_fn_800E4204_entry { T_fn_800E4204_entry_MEMBERS };
 #define T_fn_800E4204_atlas_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
 struct T_fn_800E4204_atlas { T_fn_800E4204_atlas_MEMBERS };
-#define T_fn_800E47B8_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_800E47B8_obj { T_fn_800E47B8_obj_MEMBERS };
 #define T_fn_800E4A6C_value_MEMBERS \
     u8 p0[0x3C]; \
     u32 f3C; \
@@ -242,9 +231,9 @@ void *fn_800E3D24(Obj803F72C0 *arg0, void *arg1, const char *arg2, s32 arg3, voi
         arg0->fA8 = 1;
         p = (Obj803F72C0_fC0 *)fn_8000D7B8(0x10);
         arg0->fAC = p;
-        ((s32 *)arg0->fAC)[0] = -1;
-        ((s32 *)arg0->fAC)[1] = -1;
-        ((s32 *)arg0->fAC)[2] = 3;
+        arg0->fAC_p->f0 = -1;
+        arg0->fAC_p->f4 = -1;
+        arg0->fAC_p->f8 = 3;
     }
     if (arg11 > 0) {
         size = arg11 * 4;
@@ -433,7 +422,7 @@ void fn_800E4204(Obj803F72C0 *arg0)
   }
   for (col = 0, i = 0, off = 0, row = 0; i < (arg0->fA8); off += 16, i++)
   {
-    T_fn_800E4204_entry *entry = (T_fn_800E4204_entry *)(((u8 *) (arg0->fAC)) + off);
+    Obj803F72C0_fAC *entry = (Obj803F72C0_fAC *)((u8 *)arg0->fAC + off);
     id = -1;
     type = entry->f8;
     switch (type)
@@ -629,7 +618,7 @@ void fn_800E476C(Obj803F72C0 *arg0) {
 
     count = arg0->fC8;
     if (count != 0) {
-        v = *(s32 *) (((u8 *)arg0->fAC) + (arg0->fA0 + arg0->f9C * 9) * 0x10 + 4);
+        v = arg0->fAC_p[arg0->fA0 + arg0->f9C * 9].f4;
         if (v >= 0) {
             fn_800BC65C((s32)&arg0->fCC[0], count, v);
         } else {
@@ -646,9 +635,9 @@ void fn_800E47B8(Obj803F72C0 *arg0) {
     void fn_8037D0E8(void *, s32);
 
     extern void *lbl_8056FC10;
-    T_fn_800E47B8_obj *str;
+    Obj803EAB08_Str *str;
     void *text;
-    T_fn_800E47B8_obj *obj;
+    Obj803EAB08_Str *obj;
     s32 count;
 
     if (arg0->fC8 != 0) {
@@ -681,7 +670,7 @@ void fn_800E486C(Obj803F72C0 *arg0) {
         if (temp_r3 != NULL) {
             temp_r3->v03(0xE, 1);
         }
-        call_8001B480(arg0, 0xE, 0, ((s32 *)arg0->fB4)[arg0->f9C]);
+        call_8001B480(arg0, 0xE, 0, arg0->fB4_p[arg0->f9C]);
     }
 }
 
@@ -700,7 +689,7 @@ void fn_800E4990(Obj803F72C0 *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_800E49F4(Obj803F72C0 *arg0, s32 arg1, s32 arg2) {
     if (arg0->f4 & 0x1000) {
-        return (((T_fn_800E47B8_obj *)(((s32)arg0->fAC) + ((arg2 + (arg1 * 9)) * 0x10)))->f8 - 2) == 0;
+        return (arg0->fAC_p[arg2 + (arg1 * 9)].f8 - 2) == 0;
     }
     return 0;
 }
@@ -716,14 +705,6 @@ void fn_800E4A34(Obj803F72C0 *arg0) {
 }
 
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
-typedef struct V_fn_800E4A6C_arg0__fAC_a10_e {
-    s32 f0;
-    u8 p4[0xC];
-} V_fn_800E4A6C_arg0__fAC_a10_e;
-typedef struct V_fn_800E4A6C_arg0__fAC_a10 {
-    u8 p0[0x8];
-    V_fn_800E4A6C_arg0__fAC_a10_e a[1];
-} V_fn_800E4A6C_arg0__fAC_a10;
 void fn_800E4A6C(Obj803F72C0 *arg0) {
 
 void fn_800E486C(Obj803F72C0 *);void fn_800E476C(Obj803F72C0 *);void fn_800E47B8(Obj803F72C0 *);
@@ -798,41 +779,41 @@ if(fn_80092B34(0x80000000)){fn_8000CD34(8,0,0);goto next;}
 if(fn_80092B34(0x40000000)){fn_8000CD34(8,0,0);goto prev;}
 }
 if(fn_80092B6C(0,0x100010)){
-if(((T_fn_800E47B8_obj *)((u8*)arg0->fAC+(arg0->fA0+arg0->f9C*9)*16))->f8!=0)fn_8000CD34(3,0,0);
+if(arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=0)fn_8000CD34(3,0,0);
 else{fn_8000CD34(1,0,0);goto accept;}
 }
 if(fn_80092B6C(0,0x200020)){fn_8000CD34(2,0,0);goto cancel;}break;
 case 15:prevpage:
 arg0->f58=15;fn_800E4990(arg0,arg0->f9C,arg0->fA0);fn_800E45D0(arg0,arg0->f9C);
 if(--arg0->f9C<0)arg0->f9C=arg0->fB8-1;
-while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && ((T_fn_800E47B8_obj *)((u8*)arg0->fAC+(arg0->fA0+arg0->f9C*9)*16))->f8!=3))--arg0->fA0;
+while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3))--arg0->fA0;
 if(arg0->f98->f120)arg0->f98->f120->v03(12,1);
 if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,12,0,0);
 goto slideprev;
 case 20:nextpage:
 arg0->f58=20;fn_800E4990(arg0,arg0->f9C,arg0->fA0);fn_800E45D0(arg0,arg0->f9C);
 if(++arg0->f9C>=arg0->fB8)arg0->f9C=0;
-while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && ((T_fn_800E47B8_obj *)((u8*)arg0->fAC+(arg0->fA0+arg0->f9C*9)*16))->f8!=3))--arg0->fA0;
+while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3))--arg0->fA0;
 if(arg0->f98->f120)arg0->f98->f120->v03(11,1);
 if(arg0->f98->f120)fn_8001B480((s32)arg0->f98->f120,11,0,0);
 goto slidenext;
 case 25:up:
 arg0->f58=25;old=arg0->fA0;
-do{arg0->fA0-=3;if(arg0->fA0<0)arg0->fA0+=9;}while(!((idx=arg0->fA0+arg0->f9C*9)<arg0->fA8 && ((V_fn_800E4A6C_arg0__fAC_a10 *)arg0->fAC)->a[idx].f0!=3));
+do{arg0->fA0-=3;if(arg0->fA0<0)arg0->fA0+=9;}while(!((idx=arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[idx].f8!=3));
 if(arg0->fA0!=old){fn_800E4990(arg0,arg0->f9C,old);goto move;}
 arg0->f58++;break;
 case 30:down:
 arg0->f58=30;old=arg0->fA0;
-do{arg0->fA0+=3;if(arg0->fA0>=9)arg0->fA0-=9;}while(!((idx=arg0->fA0+arg0->f9C*9)<arg0->fA8 && ((V_fn_800E4A6C_arg0__fAC_a10 *)arg0->fAC)->a[idx].f0!=3));
+do{arg0->fA0+=3;if(arg0->fA0>=9)arg0->fA0-=9;}while(!((idx=arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[idx].f8!=3));
 if(arg0->fA0!=old){fn_800E4990(arg0,arg0->f9C,old);goto move;}
 arg0->f58++;break;
 case 35:next:
 old=arg0->f9C;arg0->f58=35;fn_800E4990(arg0,old,arg0->fA0);
-do{if(++arg0->fA0>=9){arg0->fA0-=9;arg0->f9C++;if(arg0->f9C>=arg0->fB8)arg0->f9C-=arg0->fB8;}}while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && ((T_fn_800E47B8_obj *)((u8*)arg0->fAC+(arg0->fA0+arg0->f9C*9)*16))->f8!=3));
+do{if(++arg0->fA0>=9){arg0->fA0-=9;arg0->f9C++;if(arg0->f9C>=arg0->fB8)arg0->f9C-=arg0->fB8;}}while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3));
 if(old!=arg0->f9C){fn_800E45D0(arg0,old);goto slidenext;}goto move;
 case 40:prev:
 old=arg0->f9C;arg0->f58=40;fn_800E4990(arg0,old,arg0->fA0);
-do{if(--arg0->fA0<0){arg0->fA0+=9;if(--arg0->f9C<0)arg0->f9C+=arg0->fB8;}}while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && ((T_fn_800E47B8_obj *)((u8*)arg0->fAC+(arg0->fA0+arg0->f9C*9)*16))->f8!=3));
+do{if(--arg0->fA0<0){arg0->fA0+=9;if(--arg0->f9C<0)arg0->f9C+=arg0->fB8;}}while(!((arg0->fA0+arg0->f9C*9)<arg0->fA8 && arg0->fAC_p[arg0->fA0+arg0->f9C*9].f8!=3));
 if(old!=arg0->f9C){fn_800E45D0(arg0,old);goto slideprev;}goto move;
 case 45:slidenext:
 arg0->f58=45;arg0->f4&=~0x6000;

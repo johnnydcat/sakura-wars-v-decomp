@@ -1,5 +1,6 @@
 /* Functions from 0x80198E78 to 0x80199648, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cls/S801B3630.h"
@@ -17,21 +18,12 @@ extern "C" {
 typedef struct S8019958C { S8019958C_MEMBERS } S8019958C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_fn_80198E78_released T_fn_80198E78_released;
 typedef struct T_fn_80199420_p T_fn_80199420_p;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     void *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x28]; \
-    s32 f28; \
-    u8 p2C[0x25C]; \
-    s32 f288; \
-    u8 p28C[0xC]; \
-    s32 f298;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_fn_80198E78_released_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -56,7 +48,6 @@ void *fn_8000D760(s32);
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
 /* lbl_8056FFBC: the game manager (no shared class yet); f64 is its actor list (fn_8019F2E8 / fn_8019F364 / fn_8019F284) */
-typedef struct T_lbl_8056FFBC { u8 p0[0x64]; u8 f64[0x4]; } T_lbl_8056FFBC;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
@@ -108,16 +99,7 @@ void *fn_8019F2E8(void *, s32, s32);
 s32 fn_8019F364(void *, s32);
 void fn_801B4214(void *, s32);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 void fn_801BE33C();
 

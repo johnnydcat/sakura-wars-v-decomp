@@ -72,7 +72,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FBBA0_f4C Obj803FBBA0_f4C;
 typedef struct T_lbl_803C4918 T_lbl_803C4918;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct Obj80406808_f238 Obj80406808_f238;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f6C T_lbl_8056FFBC_f6C;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
@@ -148,11 +147,6 @@ struct T_lbl_803C4918 { T_lbl_803C4918_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define Obj80406808_f238_MEMBERS \
-    u8 p0[0x5E4]; \
-    s32 f5E4; \
-    f32 f5E8;
-struct Obj80406808_f238 { Obj80406808_f238_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
     void *f20;
@@ -1613,8 +1607,8 @@ s32 fn_8010E650(Obj803FBAC4 *self, void *arg1, s32 arg2) {
     fn_801B41DC((s32)self->f2C, 0x186A0);
     ((Obj80406E20V *)self->f2C)->m801BE074(0x1A, 1, -1);
     fn_801A2CF0(GetFieldA8(),
-                ((Obj80406808_f238 *)((void *)self->f2C->f238))->f5E4, 0,
-                ((Obj80406808_f238 *)((void *)self->f2C->f238))->f5E8);
+                self->f2C->f238_p->f5E4, 0,
+                self->f2C->f238_p->f5E8);
     if (lbl_8056FF6C == 0) {
         lbl_8056FF68->f244 = 0;
     }
@@ -1641,7 +1635,7 @@ M2C_UNK fn_8010E7F8(Obj803FBAC4 *arg0, s32 arg1) {
         g = lbl_8056FF88;
         if ((g ? ((s32)g->fA8) : 0) != 0) {
             fn_801A2FA0(g ? ((s32)lbl_8056FF88->fA8) : 0,
-                        ((Obj80406808_f238 *)((void *)arg0->f2C->f238))->f5E4);
+                        arg0->f2C->f238_p->f5E4);
         }
         fn_8000ECA8(((u8 *)((u8 *)lbl_803BCBA0)) + 0x60);
         fn_80147574(arg0, 0);

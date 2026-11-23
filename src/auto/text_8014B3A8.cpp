@@ -329,7 +329,7 @@ AttachObj8014 *parent;
 T_fn_8014B938_entry *entry = arg1;
 u32 index;
 while ((index=entry->f0) != 0xffffffff) {
-child=(Obj80403420 *)(((void **)arg0->f60)[index]);
+child=arg0->f60_a[index];
 if(child != NULL) {
 s32 motion=entry->f4;
 if(motion>=0) fn_80165394(child,motion,0.0f,0,-1,0.0f);
@@ -492,13 +492,13 @@ void fn_8014BEA0(Obj80403330 *arg0) {
 
     zero = 0;
     for (i = 0; i < arg0->f64; i++) {
-        obj = ((Obj80403420 **)arg0->f60)[i];
+        obj = arg0->f60_a[i];
         if (obj != NULL) {
             fn_80165224(obj);
-            obj = ((Obj80403420 **)arg0->f60)[i];
+            obj = arg0->f60_a[i];
             obj->f1D4 = (Obj80403420 *)(zero);
             obj->f1D8 = zero;
-            obj = ((Obj80403420 **)arg0->f60)[i];
+            obj = arg0->f60_a[i];
             obj->f1DC = (Obj80403420 *)(zero);
             obj->f1E0 = zero;
         }

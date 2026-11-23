@@ -18,35 +18,29 @@ typedef struct Obj80439390_f3C {
     s32 f8; \
     s32 fC; \
     void *f10; \
-    void *f14; \
-    void *f18; \
-    s32 f1C; \
-    s32 f20; \
+    union { \
+        struct { void *f14; void *f18; s32 f1C; s32 f20; }; \
+        u8 f14_o[0x10]; /* an embedded 0x10-byte object (fn_8039840C) */ \
+    }; \
     s32 f24; \
     s32 f28; \
     void *f2C; \
     s32 f30; \
     s32 f34; \
     s32 f38; \
-    s32 f3C; \
+    union { s32 f3C; struct Obj80439390_f3C *f3C_p; /* the owning texture manager */ }; \
     s32 f40; \
     s32 f44; \
     union { struct { s32 f48; s32 f4C; }; u8 *f48_buf[2]; /* double buffer, f44 = current */ }; \
     s32 f50; \
     s32 f54; \
-    s32 f58; \
-    f32 f5C; \
+    union { struct { s32 f58; s32 f5C; }; s32 f58_a[2]; /* per-buffer header offsets (with f48_buf) */ }; \
     s32 f60; \
     f32 f64; \
-    f32 f68; \
-    s32 f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    u8 p80[0x14]; \
-    void *f94; \
-    u8 p98[0x2C]; \
+    union { \
+        struct { f32 f68; s32 f6C; s32 f70; s32 f74; s32 f78; s32 f7C; u8 p80[0x14]; void *f94; u8 p98[0x2C]; }; \
+        u8 f68_o[0x5C]; /* an embedded 0x5C-byte object (fn_803981D4 init, copied whole) */ \
+    }; \
     u8 fC4[0x18]; /* sub-object (fn_80398268 init, fn_8039838C test); f68.. is another one, 0x5C bytes (fn_803981D4) */ \
     s16 fDC; \
     s16 fDE; \

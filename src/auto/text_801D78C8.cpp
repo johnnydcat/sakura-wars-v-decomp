@@ -230,8 +230,8 @@ void *fn_801D78C8(Obj80407D78 *arg0, M2C_UNK arg1) {
 
     fn_80093C3C(arg0, arg1, 0x1004);
     arg0->f10 = ((M2C_UNK *)lbl_80407D78);
-    __construct_array(arg0->fA0, fn_801D7970, fn_801D797C, 8, 3);
-    __construct_array((u8 *) arg0 + 0xBC, fn_801D7970, fn_801D797C, 8, 3);
+    __construct_array(arg0->fA0_a, fn_801D7970, fn_801D797C, 8, 3);
+    __construct_array(arg0->fBC_a, fn_801D7970, fn_801D797C, 8, 3);
     arg0->fF0 = 0;
     fn_801D7AA0((T801D7ACC_arg0 *)arg0);
     fn_8009518C(arg0, ((M2C_UNK *)lbl_80407C98));
@@ -277,8 +277,8 @@ void *fn_801D79F4(Obj80407D78 *arg0, s32 arg1) {
         if (&arg0->fF0 != NULL) {
             DetachSound__Q34nw4r3snd11SoundHandleFv((u8 *)&arg0->fF0);
         }
-        __destroy_arr((u8 *) arg0 + 0xBC, fn_801D797C, 8, 3);
-        __destroy_arr((u8 *)&arg0->fA0, fn_801D797C, 8, 3);
+        __destroy_arr(arg0->fBC_a, fn_801D797C, 8, 3);
+        __destroy_arr(arg0->fA0_a, fn_801D797C, 8, 3);
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);

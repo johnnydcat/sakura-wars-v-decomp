@@ -1,22 +1,12 @@
 /* Functions from 0x8014EA08 to 0x8014EDB0, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80402E70.h"
 #include "cpp/Sub34.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_releaseRef_ref T_releaseRef_ref;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x294]; \
-    s32 f294; \
-    u8 p298[0x8]; \
-    s32 f2A0;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x68]; \
-    void *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+typedef struct T_fn_8014EB9C_p T_fn_8014EB9C_p;
 #define T_releaseRef_ref_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -26,13 +16,7 @@ extern "C" {
 
 typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
 
-typedef struct Variant {
-    union { f32 f; s32 i; } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_8037D0E8(void *, s32);
 

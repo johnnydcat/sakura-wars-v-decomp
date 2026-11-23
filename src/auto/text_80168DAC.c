@@ -1,5 +1,6 @@
 /* Functions from 0x80168DAC to 0x8016C240, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/S8016A040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T801692F4_obj: object behind fn_801692F4:obj (inferred from its accesses, s51) */
@@ -186,7 +187,6 @@ typedef struct S80169F08 { S80169F08_MEMBERS } S80169F08;
 typedef struct Obj80403580 { Obj80403580_MEMBERS } Obj80403580;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_fn_8016904C_p T_fn_8016904C_p;
 typedef struct T_fn_8016904C_q T_fn_8016904C_q;
 typedef struct T_fn_801692F4_ret T_fn_801692F4_ret;
@@ -202,10 +202,6 @@ typedef struct T_fn_8016A260_temp_r22_2 T_fn_8016A260_temp_r22_2;
     u8 p0[0x28]; \
     s32 f28;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_fn_8016904C_p_MEMBERS \
     u8 p0[0x104]; \
     void *f104;
@@ -464,16 +460,7 @@ M2C_UNK fn_8000ED4C(const char *, ...);
 
 M2C_UNK fn_8000ECA8(const char *, ...);
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);

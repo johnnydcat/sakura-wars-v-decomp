@@ -1,5 +1,6 @@
 /* Functions from 0x800FAF68 to 0x800FBB48, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_ManagerBusyFB44C_800FAF68: first parameter of ManagerBusyFB44C */
@@ -22,9 +23,7 @@ typedef struct S_ManagerBusyFB44C_800FAF68 { S_ManagerBusyFB44C_800FAF68_MEMBERS
     struct Obj803F9588_f4C *f4C;
 typedef struct Obj803F9588 { Obj803F9588_MEMBERS } Obj803F9588;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803F9588_f4C Obj803F9588_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -32,19 +31,10 @@ typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_800FB234_temp_r3 T_fn_800FB234_temp_r3;
 typedef struct T_fn_800FB44C_temp_r3_2 T_fn_800FB44C_temp_r3_2;
 typedef struct T_fn_800FB44C_temp_r3_3 T_fn_800FB44C_temp_r3_3;
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x9C]; \
     s32 f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0xBA0]; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -176,12 +166,6 @@ M2C_UNK fn_801A47CC(s32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
 
 typedef union Vec4IF_800FAF68 { s32 i[4]; f32 f[4]; } Vec4IF_800FAF68;
-typedef struct V_fn_800FAF68_arg0 {
-    u8 p0[0x4D0];
-    f32 f4D0;
-    u8 p4D4[0x8];
-    s32 f4DC;
-} V_fn_800FAF68_arg0;
 void *fn_800FAF68(Obj803F95E8 *arg0) {
     M2C_UNK fn_801A3E10();
     s32 fn_801B2D98(s32, s32, s32);
@@ -209,8 +193,8 @@ void *fn_800FAF68(Obj803F95E8 *arg0) {
     arg0->f10 = ((u8 *)lbl_803F95E8);
     arg0->f34 = &lbl_803F95E8[14];
     arg0->f4CC = -1;
-    ((V_fn_800FAF68_arg0 *)arg0)->f4D0 = x;
-    ((V_fn_800FAF68_arg0 *)arg0)->f4DC = one;
+    arg0->f4D0 = x;
+    arg0->f4DC = one;
     arg0->f4E0 = one;
     arg0->f4E4 = zero;
     arg0->f4E8 = zero;
@@ -433,16 +417,16 @@ reset:
 fn_800FB8F8(arg0);
 goto after;
 animate:
-            if (((s32) ((V_fn_800FAF68_arg0 *)arg0)->f4DC != 0) && ((s32) arg0->f4E0 != 0)) {
+            if (((s32) arg0->f4DC != 0) && ((s32) arg0->f4E0 != 0)) {
                 if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000U) {
                     var_f2 = 0.0f;
                 } else {
                     var_f2 = lbl_8056FFC8->f50;
                 }
-                temp_f1 = ((V_fn_800FAF68_arg0 *)arg0)->f4D0;
+                temp_f1 = arg0->f4D0;
 threshold=300.0f;
 temp_f1 += var_f2;
-((V_fn_800FAF68_arg0 *)arg0)->f4D0 = temp_f1;
+arg0->f4D0 = temp_f1;
                 if ((threshold <= temp_f1) && (temp_f1 < 320.0f)) {
                     temp_f1=arg0->f4D4; threshold=1.20000005f; var_f2=arg0->f4D8;
 temp_f1=temp_f1 - threshold; var_f2=var_f2 + threshold;
@@ -450,17 +434,17 @@ arg0->f4D4=temp_f1;
 arg0->f4D8=var_f2;
                 } else {
                     threshold=320.0f;
-temp_f1_2 = ((V_fn_800FAF68_arg0 *)arg0)->f4D0;
+temp_f1_2 = arg0->f4D0;
                     if ((!(threshold <= temp_f1_2)) || !(temp_f1_2 < 330.0f)) {
                         threshold=330.0f;
-temp_f1_3 = ((V_fn_800FAF68_arg0 *)arg0)->f4D0;
+temp_f1_3 = arg0->f4D0;
                         if ((threshold <= temp_f1_3) && (temp_f1_3 < 350.0f)) {
                             temp_f1=arg0->f4D4; threshold=1.20000005f; var_f2=arg0->f4D8;
 temp_f1=temp_f1 + threshold; var_f2=var_f2 - threshold;
 arg0->f4D4=temp_f1;
 arg0->f4D8=var_f2;
                         } else {
-                            if (350.0f <= ((V_fn_800FAF68_arg0 *)arg0)->f4D0) {
+                            if (350.0f <= arg0->f4D0) {
                                 fn_800FB8F8(arg0);
                             }
                         }
@@ -469,9 +453,9 @@ arg0->f4D8=var_f2;
             }
         }
 after:
-        if ((s32) ((V_fn_800FAF68_arg0 *)arg0)->f4DC != 0) {
+        if ((s32) arg0->f4DC != 0) {
             if (fn_8019F2E8((s32)lbl_8056FFBC + 0x64, 0x3ED, 0) == 0) {
-                ((V_fn_800FAF68_arg0 *)arg0)->f4DC = 0;
+                arg0->f4DC = 0;
                 arg0->f4E8 = 0;
             } else {
                 temp_f1=arg0->f4D4;

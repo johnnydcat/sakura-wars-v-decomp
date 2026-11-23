@@ -34,14 +34,7 @@ s32 fn_8000D760(s32);
 
 s32 fn_80381544(f32);
 
-typedef struct T_lbl_805709A0 {
-    u8 p0[0x24];
-    struct Obj804389C0 *f24;
-    void *f28;
-    u8 p2C[0x154];
-    struct T_fn_800356D4_p *f180;
-} T_lbl_805709A0;
-extern T_lbl_805709A0 *lbl_805709A0;
+extern S80362C34 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -492,7 +485,7 @@ void fn_8035EC28(void *, void *);
 void fn_8035F110(void *, f32);
 void fn_8038C79C(void *, f32, f32, f32);
 M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
-extern T_lbl_805709A0 *lbl_805709A0;
+extern S80362C34 *lbl_805709A0;
 Obj804389C0 *obj;
 u32 raw;
 T_Obj803E5B20_54 *table;
@@ -534,10 +527,6 @@ fn_8035E888((s32)obj,b);
 }
 }
 
-typedef struct T_fn_800356D4_p {
-    u8 pad0[0xC];
-    s32 fC[1];
-} T_fn_800356D4_p;
 
 
 void fn_800356D4(Obj803E5B20 *arg0) {
@@ -548,8 +537,8 @@ void fn_800356D4(Obj803E5B20 *arg0) {
     M2C_UNK fn_80369A9C(s32, s32);
     M2C_UNK fn_80369EA0(s32, s32, s32);
     M2C_UNK fn_8036A1C0(s32, f32);
-    extern T_lbl_805709A0 *lbl_805709A0;
-    T_fn_800356D4_p *p;
+    extern S80362C34 *lbl_805709A0;
+    S80362C34_f180 *p;
     S80362C34 *mgr;
     s32 result;
     s32 idx;
@@ -564,16 +553,16 @@ void fn_800356D4(Obj803E5B20 *arg0) {
         if ((s32) SwapU32_80048E44(arg0->f3C->f14) >= 0) {
             arg0->f58 = SwapU32_80048E44(arg0->f3C->f14);
         } else {
-            p = lbl_805709A0->f180;
+            p = lbl_805709A0->f180_p;
             for (idx = 0; idx < 8; idx++) {
-                if ((p->fC[idx])) {
+                if ((p->fC_i[idx])) {
                     arg0->f58 = idx;
                     break;
                 }
             }
         }
     }
-    result = (lbl_805709A0->f180->fC[arg0->f58]);
+    result = (lbl_805709A0->f180_p->fC_i[arg0->f58]);
     if (result == 0) {
         r3p = arg0->f3C;
         r8p = arg0->f54;
@@ -585,7 +574,7 @@ void fn_800356D4(Obj803E5B20 *arg0) {
             if (result == 0) {
                 return;
             }
-            mgr = (S80362C34 *)lbl_805709A0;
+            mgr = lbl_805709A0;
             idx = arg0->f58;
             fn_80362C34(mgr);
             fn_80369EA0(mgr->f180, idx, result);
@@ -596,7 +585,7 @@ void fn_800356D4(Obj803E5B20 *arg0) {
             if (!allocated) return;
             arg0->f0|=4;
         }
-        mgr=(S80362C34 *)lbl_805709A0;
+        mgr=lbl_805709A0;
         result=(s32)arg0->f6C;
         idx=arg0->f58;
         fn_80362C34(mgr);
@@ -612,7 +601,7 @@ void fn_8003595C(Obj803E5B20 *arg0) {
 void *fn_8001FE80(void *,s32);
 void *fn_8036E988(void *);
 void fn_8036F290(void *,void *,u32);
-extern T_lbl_805709A0 *lbl_805709A0;
+extern S80362C34 *lbl_805709A0;
 void *obj;
 u32 raw;
 T_Obj803E5B20_54 *table;
@@ -650,8 +639,8 @@ fn_8036F290(obj,arg0->f70,ABDA_SWAP32(entry));
 void fn_80035AAC(Obj803E5B20 *arg0) {
     s32 fn_80362C34(void *);
     s32 fn_80369EA0(s32,s32,s32);
-    extern T_lbl_805709A0 *lbl_805709A0;
-    T_lbl_805709A0 *manager;
+    extern S80362C34 *lbl_805709A0;
+    S80362C34 *manager;
     s32 type,index;
     type=arg0->f28->f2C;
     switch (type) {
@@ -666,9 +655,9 @@ case 7:
         index=arg0->f58;
         if(index>=0) {
             manager=lbl_805709A0;
-            if((void *)manager->f180->fC[index]==arg0->f6C) {
+            if(manager->f180_p->fC[index]==arg0->f6C) {
                 fn_80362C34(manager);
-                fn_80369EA0((s32)manager->f180,index,0);
+                fn_80369EA0(manager->f180,index,0);
             }
         }
         if(arg0->f0&4) ((Obj803DFE00V *)arg0->f6C)->m803ABC68();

@@ -1,5 +1,6 @@
 /* Functions from 0x8013843C to 0x801391B0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
@@ -18,7 +19,6 @@ typedef struct Obj803FFF30 { Obj803FFF30_MEMBERS } Obj803FFF30;
 #include "cls/Obj804070A8.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803FFF30_f4C Obj803FFF30_f4C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
@@ -31,15 +31,6 @@ typedef struct T_fn_801388CC_obj T_fn_801388CC_obj;
     u8 p0[0x80]; \
     struct T_lbl_8056FF88_f80 *f80;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FF68_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    u8 pC[0x234]; \
-    s32 f240; \
-    u8 p244[0xC]; \
-    s32 f250;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \

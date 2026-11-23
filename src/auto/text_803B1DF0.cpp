@@ -268,10 +268,10 @@ M2C_UNK fn_803B1ECC(Obj8043A0E0 *arg0) {
     arg0->f2C = (void *)zero;
     arg0->f7C = zero;
     fn_8037EEDC(&arg0->f30, 0, 0x4C);
-    fn_8037EEDC((u8 *) arg0 + 0x80, 0, 0xA8);
+    fn_8037EEDC(arg0->f80, 0, 0xA8);
     arg0->f128 = zero;
     arg0->f12C = zero;
-    fn_8037EEDC((u8 *) arg0 + 0x130, 0, 0x21);
+    fn_8037EEDC(arg0->f130, 0, 0x21);
     arg0->f15C = zero;
     arg0->f154 = fn_803B0E04();
     return (M2C_UNK) arg0;
@@ -429,7 +429,7 @@ if(!VLoad_load((Obj803DFE00V *)arg0)) return 0;
 if(!fn_803B2B8C(arg0)) return 0;
 if(!fn_803B2C7C(arg0)) return 0;
 fn_802536D4(arg0->f7C,lbl_80575C80);
-fn_8037EEDC((u8*)arg0+0x80,0,0xa8);
+fn_8037EEDC(arg0->f80,0,0xa8);
 switch(arg0->f24) {
 case 0:mwPlySetAudioCh(arg0->f7C,arg0->f128);break;
 case 1:fn_802551EC(arg0->f7C,arg0->f128);break;
@@ -437,7 +437,7 @@ case 2:fn_80254798(arg0->f7C,arg0->f128);break;
 }
 mwPlySetVideoCh(arg0->f7C,arg0->f12C);
 if(arg2) arg0->f4|=0x4000;
-if(!((StreamDesc *)arg0->f20)->f20) {
+if(!arg0->f20_p->f20) {
 if(!fn_803B2D4C(arg0)) return 0;
 } else {
 if(!fn_803B2E14(arg0)) return 0;
@@ -510,7 +510,7 @@ s32 state;
 if(arg0->f4&0x40000000)return;
 if(arg0->f2C) {
 fn_803AFD60(arg0->f2C);
-if((arg0->f4&0x80000000) && !(arg0->f4&0x10000000) && (((Obj80439FA0 *)arg0->f2C)->f4&0x08000000)) ((Vfn_803B2ED4_arg0 *)arg0)->f4&=~0x80000000;
+if((arg0->f4&0x80000000) && !(arg0->f4&0x10000000) && (arg0->f2C_p->f4&0x08000000)) ((Vfn_803B2ED4_arg0 *)arg0)->f4&=~0x80000000;
 }
 if(arg0->f7C) {
 state=fn_80253370(arg0->f7C);
@@ -544,13 +544,13 @@ if(flags&0x40000000) return 0;
 if(flags&0x10000000) return 0;
 if(flags&0x80000000) return 0;
 if(arg0->f2C) return 0;
-desc=(StreamDesc *)arg0->f20;
+desc=arg0->f20_p;
 if(!desc) return 0;
 switch(desc->f0) {
 case 0:
 p=(S803B1F90_child *)(fn_8000D760(0x90));
 if(p) {
-desc=(StreamDesc *)arg0->f20;
+desc=arg0->f20_p;
 p=(S803B1F90_child *)(fn_803AF7E0(p,(void *)desc->f4,desc->f8));
 }
 arg0->f2C=p;
@@ -558,7 +558,7 @@ break;
 case 1:
 p=(S803B1F90_child *)(fn_8000D760(0x90));
 if(p) {
-desc=(StreamDesc *)arg0->f20;
+desc=arg0->f20_p;
 p=(S803B1F90_child *)(fn_803AF8BC(p,(s32)desc->f10,desc->f14));
 }
 arg0->f2C=p;
@@ -566,7 +566,7 @@ break;
 case 2:
 p=(S803B1F90_child *)(fn_8000D760(0x90));
 if(p) {
-desc=(StreamDesc *)arg0->f20;
+desc=arg0->f20_p;
 p=(S803B1F90_child *)(fn_803AF980(p,desc->f18,desc->f1C));
 }
 arg0->f2C=p;
@@ -580,7 +580,7 @@ delete (Obj803DFE00V*)p;
 arg0->f2C=NULL;
 return 0;
 }
-p->f38=(u8*)arg0+0x130;
+p->f38=(u8 *)arg0->f130;
 return 1;
 }
 

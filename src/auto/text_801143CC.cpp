@@ -1,5 +1,6 @@
 /* Functions from 0x801143CC to 0x801156CC, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 struct Obj803FC658;
 struct Obj803FC658;
 #include "cls/Obj804013B8.h"
@@ -14,7 +15,6 @@ struct Obj803FC658;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80114FB4_obj { u8 p0[0xE8]; u32 fE8; } Vfn_80114FB4_obj;
 typedef struct Vfn_801147B0_arg0 { u8 p0[0x4D4]; s32 f4D4; } Vfn_801147B0_arg0;
 /* R_fn_800A6B60: object returned by fn_800A6B60 (s52) */
 #define R_fn_800A6B60_MEMBERS \
@@ -35,24 +35,10 @@ typedef struct Obj803FC658 {
 
 } Obj803FC658;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80115128_entry T_fn_80115128_entry;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x244]; \
-    s32 f244; \
-    s32 f248; \
-    s32 f24C; \
-    u8 p250[0x4]; \
-    s32 f254;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -243,6 +229,7 @@ s32 fn_801145F0(Obj803FC734 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Obj803EC3F8 *table;
     Obj803EC3F8_entry *entry;
     Obj803FC6E0 *r;
+    Obj80406E20 *e;
 
     if (arg0->f4 & 0x40000000) {
         return 0;
@@ -282,12 +269,12 @@ s32 fn_801145F0(Obj803FC734 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     value = 0;
                 }
             }
-            r = (Obj803FC6E0 *)fn_801B3700(arg0, value, 0x2B5C, 1);
-            if (r != NULL) {
+            e = (Obj80406E20 *)fn_801B3700(arg0, value, 0x2B5C, 1);
+            if (e != NULL) {
                 fn_8039EBA4(sp8);
                 fn_8039E338(sp8, sp8, &arg0->fBC);
-                fn_8039E270((u8 *) r + 0x114, sp8);
-                r->fE8 |= 2;
+                fn_8039E270(e->f114_m, sp8);
+                e->fE8_u |= 2;
             }
         }
     }
@@ -608,8 +595,8 @@ void *fn_80114FB4(Obj803FC6B4 *arg0, s32 arg1) {
         if (obj != NULL) {
             fn_8039EBA4(mtx);
             fn_8039E338(mtx, mtx, (u8 *)arg0->f2C + 0xBC);
-            fn_8039E270(&obj->f114, mtx);
-            ((Vfn_80114FB4_obj *)obj)->fE8 |= 2;
+            fn_8039E270(obj->f114_m, mtx);
+            obj->fE8_u |= 2;
         }
         temp_r3 = fn_800A6B60();
         temp_r3->f18 &= 0xF10F7FFF;

@@ -329,14 +329,14 @@ void *fn_8018F848(Obj804055F0 *arg0) {
             arg0->f84 = 1;
             arg0->f70 = (fn_8016CD18(lbl_8056FFBC->f64, sel))->f27C;
         } else {
-            arg0->f70 = ((T_8018F848_11 *)p->f238)->f27C;
+            arg0->f70 = p->f238_p->f27C;
         }
     } else {
         p = (Obj80406808 *)fn_8019F2E8(&lbl_8056FFBC->f64, 1, 0);
         arg0->f68 = p;
         arg0->f78 = arg0->f4C;
         arg0->f74 = p;
-        arg0->f70 = ((T_8018F848_11 *)arg0->f4C->f238)->f27C;
+        arg0->f70 = arg0->f4C->f238_p->f27C;
     }
     if (Actor_IsZero(arg0->f4C)) {
         p = lbl_8056FFBC->f50;

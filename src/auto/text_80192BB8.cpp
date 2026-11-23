@@ -11,7 +11,6 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80192DD4_0 { u8 p0[0x48]; s32 f48; } Vfn_80192DD4_0;
-typedef struct Vfn_80192DD4_1 { u8 p0[0x800]; s32 f800; } Vfn_80192DD4_1;
 typedef struct Vfn_80192DD4_2 { u8 p0[0xA8]; void *fA8; } Vfn_80192DD4_2;
 /* Obj80406E20_f1A8: object pointed to by Obj80406E20.f1A8 (pointee struct, s52) */
 #define Obj80406E20_f1A8_MEMBERS \
@@ -523,7 +522,7 @@ case 5: c5:
             }
         }
     }
-    p = (S_UnitHpRatio_80192DD4_80192BB8 *)fn_8019F208(&lbl_8056FFBC->f64, ((Vfn_80192DD4_1 *)arg0->f4C->f238)->f800, 0);
+    p = (S_UnitHpRatio_80192DD4_80192BB8 *)fn_8019F208(&lbl_8056FFBC->f64, arg0->f4C->f238_p->f800, 0);
     a = (N_fn_80192DD4_a *)arg0->f4C->f238;
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
@@ -541,7 +540,7 @@ case 6:
     if ((arg0->f4 & 1) && fn_801B3688(arg0->f4C, 4) == 0) {
         return;
     }
-    p = (S_UnitHpRatio_80192DD4_80192BB8 *)fn_8019F208(&lbl_8056FFBC->f64, ((Vfn_80192DD4_1 *)arg0->f4C->f238)->f800, 0);
+    p = (S_UnitHpRatio_80192DD4_80192BB8 *)fn_8019F208(&lbl_8056FFBC->f64, arg0->f4C->f238_p->f800, 0);
     a = (N_fn_80192DD4_a *)arg0->f4C->f238;
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);

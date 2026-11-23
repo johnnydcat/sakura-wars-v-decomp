@@ -582,7 +582,7 @@ void *fn_80093C3C(Obj803EAB08 *arg0, s32 arg1, s32 arg2) {
     }
     arg0->f7C = 0;
     arg0->f80 = 0;
-    fn_803AD26C((u8 *)arg0 + 0x88);
+    fn_803AD26C(arg0->f88);
     arg0->f0 = 0x544E554D;
     fn_80095324(arg0);
     arg0->f6C = 0;

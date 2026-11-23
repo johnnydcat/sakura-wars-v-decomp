@@ -4,7 +4,8 @@
 #define Obj804063A8_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
-    u8 p8[0x44]; \
+    u8 p8[0x40]; \
+    s32 f48; \
     s32 f4C; \
     s32 f50; \
     u32 f54; \

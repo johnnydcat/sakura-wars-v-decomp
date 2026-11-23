@@ -10,7 +10,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80120BCC_1 { u8 p0[0xC4]; s32 fC4; } Vfn_80120BCC_1;
 typedef struct Vfn_80120BCC_3 { u8 p0[0xF8]; s32 fF8; s32 fFC; } Vfn_80120BCC_3;
 /* R_fn_801B4334: object returned by fn_801B4334 (s52) */
 typedef struct R_fn_801B4334 {
@@ -516,7 +515,7 @@ void *fn_8012080C(Obj803FDBC0 *arg0) {
     fn_8018C9F0(arg0);
     arg0->f10 = ((u8 *)lbl_803FDBC0);
     arg0->f34 = ((u8 *)lbl_803FDBC0) + 0x38;
-    fn_8037EEDC((s32) arg0 + 0x88, 0, 0x3C);
+    fn_8037EEDC((s32)arg0->f88_a, 0, 0x3C);
     arg0->fD8 = -1;
     return arg0;
 }
@@ -594,9 +593,9 @@ void fn_80120950(void *arg0) {
         }
         p = (N_fn_80120950_p *)p->f4;
     }
-    time = ((Obj803FF070 *)self)->fD8;
+    time = ((Obj803FDBC0 *)self)->fD8;
     if (time >= 0) {
-        ((Obj803FF070 *)self)->fD8 = time + 1;
+        ((Obj803FDBC0 *)self)->fD8 = time + 1;
         fade = 0.0f;
         k = 0;
         n = 0;
@@ -608,7 +607,7 @@ void fn_80120950(void *arg0) {
             case 1:
             case 2:
             case 3:
-                if (((Obj803FF070 *)self)->fD8 == ((Vfn_80120BCC_1 *)(self + k * 4))->fC4 + 0x1A) {
+                if (((Obj803FDBC0 *)self)->fD8 == ((Obj803FDBC0 *)self)->fC4[k] + 0x1A) {
                     for (j = 0; j < 3; j++) {
                         p = (N_fn_80120950_p *)(self + (n + j) * 4);
                         if (p->f88 != NULL) {
@@ -619,7 +618,7 @@ void fn_80120950(void *arg0) {
                 }
                 break;
             case 4:
-                if (((Obj803FF070 *)self)->fD8 == ((Vfn_80120BCC_1 *)(self + k * 4))->fC4 + 0x20) {
+                if (((Obj803FDBC0 *)self)->fD8 == ((Obj803FDBC0 *)self)->fC4[k] + 0x20) {
                     for (j = 0; j < 3; j++) {
                         p = (N_fn_80120950_p *)(self + (n + j) * 4);
                         if (p->f88 != NULL) {
@@ -628,10 +627,10 @@ void fn_80120950(void *arg0) {
                         }
                     }
                 }
-                if (((Obj803FF070 *)self)->fD8 == ((Vfn_80120BCC_1 *)(self + k * 4))->fC4 + 0x3A) {
-                    ActorVt_v44((Obj80406E20V *)(((Obj803FF070 *)self)->f4C), 0xF, 0);
+                if (((Obj803FDBC0 *)self)->fD8 == ((Obj803FDBC0 *)self)->fC4[k] + 0x3A) {
+                    ActorVt_v44((Obj80406E20V *)(((Obj803FDBC0 *)self)->f4C), 0xF, 0);
                 }
-                if (((Obj803FF070 *)self)->fD8 == ((Vfn_80120BCC_1 *)(self + k * 4))->fC4 + 0x3C) {
+                if (((Obj803FDBC0 *)self)->fD8 == ((Obj803FDBC0 *)self)->fC4[k] + 0x3C) {
                     p = (N_fn_80120950_p *)(self + off);
                     if (p->f88 != NULL) {
                         p->f88->f104 = c;
@@ -774,7 +773,7 @@ void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
             }
             f = sf;
             desc.scale = sf;
-            ((Vfn_80120BCC_1 *)((u8 *) arg0 + i * 4))->fC4 = fn_80381544(f);
+            arg0->fC4[i] = fn_80381544(f);
             desc.a = 0.0f;
             desc.one = 1;
             desc.b = 35.0f;
@@ -1072,7 +1071,7 @@ void *fn_80121E34(Obj803FDB38 *arg0) {
     arg0->f10 = ((u8 *)lbl_803FDB38);
     arg0->f34 = ((u8 *)lbl_803FDB38) + 0x38;
     arg0->fA8 = ((s32)lbl_8056FFBC->fBB0);
-    arg0->fA4 = (s32)lbl_8056FFBC->fBB4;
+    arg0->fA4 = lbl_8056FFBC->fBB4;
     arg0->fAC = -1;
     return arg0;
 }
@@ -1124,7 +1123,7 @@ void fn_80121F40(Obj803FDB38 *arg0,s32 arg1) {
  }
  if(!manager || !value)return;
  for(i=0,offset=0;i<(u32)arg0->fA8;offset+=4,i++){
- actor=*(Obj80406E20 **)(arg0->fA4 + offset);
+ actor=*(Obj80406E20 **)((u8 *)arg0->fA4 + offset);
  fn_801C8D28(actor);
  height=20.0f+actor->f298;
  effect=(S801B3040 *)fn_801B3700(arg0->f4C,value,0xC35A,0);

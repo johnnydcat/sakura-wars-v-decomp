@@ -1,5 +1,6 @@
 /* Functions from 0x801B3688 to 0x801B447C, a part of text_801B3688.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 
 #include "ActorSpawnVt.h"
 #include "cls/S801A67E0.h"
@@ -26,7 +27,6 @@ typedef struct S801A5624 {
     Obj80406AA8 *f3E0;
 typedef struct S801A57C4 { S801A57C4_MEMBERS } S801A57C4;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC_f54 T_lbl_8056FFBC_f54;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -44,10 +44,6 @@ typedef struct T_fn_801B4214_p T_fn_801B4214_p;
 typedef struct T_fn_801B4334_p T_fn_801B4334_p;
 typedef struct T_fn_801B437C_cur T_fn_801B437C_cur;
 typedef struct T_fn_801B444C_p T_fn_801B444C_p;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x54]; \
-    struct T_lbl_8056FFBC_f54 *f54;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \

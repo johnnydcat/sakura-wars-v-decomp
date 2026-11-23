@@ -127,16 +127,7 @@ struct T_fn_8009C12C_entry { T_fn_8009C12C_entry_MEMBERS };
 
 typedef struct Entry8009BC { s32 key0; s32 key4; S8009B1B0_obj *obj; s32 fC; s32 f10; struct Entry8009BC *next; } Entry8009BC;
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 

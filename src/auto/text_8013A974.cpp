@@ -316,12 +316,6 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013A974 *owner, s32 id, s
     return entry->f4;
 }
 
-typedef struct V_fn_8013AC4C_arg0_f2C {
-    u8 p0[0x90];
-    s32 f90;
-    u8 p94[0x3C0];
-    u32 f454;
-} V_fn_8013AC4C_arg0_f2C;
 typedef struct V_fn_8013AC4C_owner {
     u8 p0[0x21C];
     T_fn_8013AC4C_table *f21C;
@@ -350,14 +344,14 @@ void fn_8013AC4C(Obj80400474 *arg0) {
 
     switch (arg0->f34) {
     case 0:
-        fn_8019C7D0((void *)lbl_8056FF88, ((V_fn_8013AC4C_arg0_f2C *)arg0->f2C)->f454, 0);
+        fn_8019C7D0((void *)lbl_8056FF88, arg0->f2C_a->f454, 0);
         fn_801A5B18(arg0->f2C, 6, 0, 0, 1, 0.0f);
         p = (Obj80406808 *)arg0->f2C;
         fn_801BFED8(p, p->f7E);
         arg0->f34++;
     case 1:
         fn_801C16CC(arg0->f2C, lbl_8056FF68->f244);
-        fn_8019C7D0((void *)lbl_8056FF88, ((V_fn_8013AC4C_arg0_f2C *)arg0->f2C)->f454, 0);
+        fn_8019C7D0((void *)lbl_8056FF88, arg0->f2C_a->f454, 0);
         switch (lbl_8056FF68->f244) {
         case 0:
             src = (void **)100;
@@ -466,7 +460,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
             T_fn_8013AC4C_elem *elem = (T_fn_8013AC4C_elem *)(*list);
             fn_801CE010((void *)(lbl_8056FF18 + off), elem->f150);
             elem->fA4 &= ~0x02000000;
-            fn_801AF724(cam, ((V_fn_8013AC4C_arg0_f2C *)arg0->f2C)->f90, elem->f90, 0, 1, 2.0f, angle, 0.0f);
+            fn_801AF724(cam, arg0->f2C_a->f90, elem->f90, 0, 1, 2.0f, angle, 0.0f);
             done++;
             off += 0x14;
             if (done >= 3) break;

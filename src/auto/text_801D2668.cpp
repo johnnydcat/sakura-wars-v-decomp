@@ -269,6 +269,7 @@ s32 *fn_801D2958(void *arg0, u32 arg1, s32 arg2) {
 }
 
 void fn_801D299C(void *arg0, s32 arg1, s32 arg2) {
+    Obj804076F0 *self = (Obj804076F0 *)arg0;
     s32 *chunk;
     Obj803DFE00V *obj;
 
@@ -276,10 +277,10 @@ void fn_801D299C(void *arg0, s32 arg1, s32 arg2) {
     if (chunk != NULL) {
         *chunk = 0x53454741;
         if (arg1 == 0) {
-            obj = ((Obj803DFE00V **)((u8 *)arg0 + 0x98))[arg2];
+            obj = (Obj803DFE00V *)self->f98[arg2];
             if (obj != NULL) {
                 obj->m803ABC68();
-                ((Obj803DFE00V **)((u8 *)arg0 + 0x98))[arg2] = 0;
+                self->f98[arg2] = 0;
             }
         }
     }

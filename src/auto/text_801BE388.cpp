@@ -1,5 +1,6 @@
 /* Functions from 0x801BE388 to 0x801BE824, a part of text_801BE388.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/GameGlobals.h"
 #include "cls/S801BE6E0.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S801A67E0.h"
@@ -18,27 +19,10 @@ typedef struct S_Body801C4808_801BE388 {
     struct T_801BE388_8 *f48;
 } S_Body801C4808_801BE388;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct S801BE6E0_f3D4 S801BE6E0_f3D4;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_801BE694_arg1 T_fn_801BE694_arg1;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
 typedef struct T_801BE388_8 T_801BE388_8;
-#define T_lbl_8056FF68_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define S801BE6E0_f3D4_MEMBERS \
-    u8 p0[0x84]; \
-    s32 f84;
-struct S801BE6E0_f3D4 { S801BE6E0_f3D4_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50; \
-    u8 p54[0x10]; \
-    S8019F284 f64;  /* the stage actor manager */
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x1D4]; \
     s32 f1D4;
@@ -225,7 +209,7 @@ void fn_801BE6E0(Obj80406E20V *arg0) {
     if (ActorHasFlag100(((VActorHasFlag100_arg0 *)arg0)) == 0) {
         arg0->f48 = 2;
         arg0->fAC |= 0x120;
-        fn_801C16CC(arg0, ((S801BE6E0_f3D4 *)arg0->f3D4)->f84);
+        fn_801C16CC(arg0, arg0->f3D4_p->f84);
         arg0->m801C01AC();
         arg0->f54 &= 0xFFFEFFFF;
     }

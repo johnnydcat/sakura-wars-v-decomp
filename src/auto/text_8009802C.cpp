@@ -44,7 +44,6 @@ typedef struct T_fn_80098114_arg1_f8 T_fn_80098114_arg1_f8;
 typedef struct T_fn_80098230_arg1 T_fn_80098230_arg1;
 typedef struct T_fn_80098334_arg1 T_fn_80098334_arg1;
 typedef struct T_fn_800983D4_arg1 T_fn_800983D4_arg1;
-typedef struct T_8009802C_9 T_8009802C_9;
 #define T_fn_80098114_arg1_MEMBERS \
     u8 p0[0x8]; \
     struct T_fn_80098114_arg1_f8 *f8; \
@@ -70,10 +69,6 @@ struct T_fn_80098334_arg1 { T_fn_80098334_arg1_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_800983D4_arg1 { T_fn_800983D4_arg1_MEMBERS };
-#define T_8009802C_9_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_8009802C_9 { T_8009802C_9_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -353,17 +348,17 @@ s32 fn_800986E4(void *arg0, s32 arg1) {
 }
 
 void fn_80098704(Obj803EB074 *arg0) {
-    if (((T_8009802C_9 *)arg0->f38)->f4 & 0x80000000) {
+    if (arg0->f38_p->f4 & 0x80000000) {
         arg0->f4 = arg0->f4 | 0x80000000;
     } else {
         arg0->f4 = arg0->f4 & 0x7FFFFFFF;
     }
-    if (((T_8009802C_9 *)arg0->f38)->f4 & 0x20000000) {
+    if (arg0->f38_p->f4 & 0x20000000) {
         arg0->f4 = arg0->f4 | 0x20000000;
     } else {
         arg0->f4 = arg0->f4 & 0xDFFFFFFF;
     }
-    if (((T_8009802C_9 *)arg0->f38)->f4 & 0x40000000) {
+    if (arg0->f38_p->f4 & 0x40000000) {
         arg0->f4 = arg0->f4 | 0x40000000;
         return;
     }

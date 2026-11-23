@@ -73,7 +73,7 @@ M2C_UNK fn_8000FC40();
 
 static inline bool TaskIsActive(Obj803F7710 *p) { return !(p->f4&0x40000000); }
 
-typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
+#include "cls/Variant.h"
 
 M2C_UNK fn_8037D388(s32, s32, s32);
 
