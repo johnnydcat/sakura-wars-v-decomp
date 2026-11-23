@@ -1,44 +1,17 @@
 /* Functions from 0x802BEBD0 to 0x802BF754, a part of text_802BE5A0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/S802BF4D0.h"
-/* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_804A6B90 T_lbl_804A6B90;
-typedef struct T_lbl_804A6B78 T_lbl_804A6B78;
-typedef struct T_lbl_804A6BA8 T_lbl_804A6BA8;
 #define T_lbl_804A6B90_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 struct T_lbl_804A6B90 { T_lbl_804A6B90_MEMBERS };
-#define T_lbl_804A6B78_MEMBERS \
-    u16 f0; \
-    u16 f2; \
-    u16 f4; \
-    u16 f6; \
-    u16 f8; \
-    u16 fA; \
-    u16 fC; \
-    u16 fE; \
-    u16 f10; \
-    u16 f12; \
-    u16 f14; \
-    u16 f16;
-struct T_lbl_804A6B78 { T_lbl_804A6B78_MEMBERS };
-#define T_lbl_804A6BA8_MEMBERS \
-    u8 p0[0x30]; \
-    f64 f30; \
-    u8 p38[0x30]; \
-    f64 f68; \
-    u8 p70[0x30]; \
-    f64 fA0; \
-    u8 pA8[0x30]; \
-    f64 fD8;
-struct T_lbl_804A6BA8 { T_lbl_804A6BA8_MEMBERS };
 
 u32 lbl_804A6778[256] = {0};
-u8 lbl_804A6B78[0x18] = {0};
+u16 lbl_804A6B78[4][3] = {0}; /* calibration readings: per load sensor, at 0 / 17 / 34 kg */
 u8 lbl_804A6B90[0x18] = {0};
-u8 lbl_804A6BA8[0xE0] = {0};
+f64 lbl_804A6BA8[4][7] = {0}; /* per sensor: slopes[3], intercepts[3], zero point */
 u8 lbl_804A6C88[0x18] = {0};
 volatile s32 lbl_80570310 = 0;
 s32 lbl_80570314 = 0;
@@ -134,7 +107,7 @@ void getOffset(s32 arg0, s32 arg1) {
   lbl_804A6B90[0]=lbl_8057032C;
   {u32 crc=calc_read_crc();info=lbl_804A6B90;
   if(((T_lbl_804A6B90 *)info)->f4==crc) {
-   v=(u16*)lbl_804A6B78;out=(f64*)lbl_804A6BA8;
+   v=lbl_804A6B78[0];out=lbl_804A6BA8[0];
    for(i=0;i<4;i++,v+=3,out+=7) {
     u16 first=v[0];
     for(j=0;j<3;j++){u32 mode=info[3];if(mode==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
@@ -200,14 +173,14 @@ void get_calibration3(s32 arg0, s32 arg1) {
 void get_calibration2(s32 arg0, s32 arg1) {
     M2C_UNK WPADGetBLCalibration(s32, void *, s32, s32, void (*)(s32, s32));
     M2C_UNK memset(void *, s32, s32);
-    extern u8 lbl_804A6B78[];
+    extern u16 lbl_804A6B78[4][3];
     extern u8 lbl_804A6C88[];
 
     if (arg1 == 0) {
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f4 = (lbl_804A6C88[0] << 8) | lbl_804A6C88[1];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->fA = (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f10 = (lbl_804A6C88[4] << 8) | lbl_804A6C88[5];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f16 = (lbl_804A6C88[6] << 8) | lbl_804A6C88[7];
+        lbl_804A6B78[0][2] = (lbl_804A6C88[0] << 8) | lbl_804A6C88[1];
+        lbl_804A6B78[1][2] = (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
+        lbl_804A6B78[2][2] = (lbl_804A6C88[4] << 8) | lbl_804A6C88[5];
+        lbl_804A6B78[3][2] = (lbl_804A6C88[6] << 8) | lbl_804A6C88[7];
         memset(lbl_804A6C88, 0, 4);
         WPADGetBLCalibration(3, lbl_804A6C88, 0x3C, 4, get_calibration3);
     }
@@ -216,18 +189,18 @@ void get_calibration2(s32 arg0, s32 arg1) {
 void get_calibration1(s32 arg0, s32 arg1) {
     M2C_UNK WPADGetBLCalibration(s32, void *, s32, s32, void (*)(s32, s32));
     M2C_UNK memset(void *, s32, s32);
-    extern u8 lbl_804A6B78[];
+    extern u16 lbl_804A6B78[4][3];
     extern u8 lbl_804A6C88[];
 
     if (arg1 == 0) {
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f0 = (lbl_804A6C88[0] << 8) | lbl_804A6C88[1];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f6 = (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->fC = (lbl_804A6C88[4] << 8) | lbl_804A6C88[5];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f12 = (lbl_804A6C88[6] << 8) | lbl_804A6C88[7];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f2 = (lbl_804A6C88[8] << 8) | lbl_804A6C88[9];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f8 = (lbl_804A6C88[0xA] << 8) | lbl_804A6C88[0xB];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->fE = (lbl_804A6C88[0xC] << 8) | lbl_804A6C88[0xD];
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f14 = (lbl_804A6C88[0xE] << 8) | lbl_804A6C88[0xF];
+        lbl_804A6B78[0][0] = (lbl_804A6C88[0] << 8) | lbl_804A6C88[1];
+        lbl_804A6B78[1][0] = (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
+        lbl_804A6B78[2][0] = (lbl_804A6C88[4] << 8) | lbl_804A6C88[5];
+        lbl_804A6B78[3][0] = (lbl_804A6C88[6] << 8) | lbl_804A6C88[7];
+        lbl_804A6B78[0][1] = (lbl_804A6C88[8] << 8) | lbl_804A6C88[9];
+        lbl_804A6B78[1][1] = (lbl_804A6C88[0xA] << 8) | lbl_804A6C88[0xB];
+        lbl_804A6B78[2][1] = (lbl_804A6C88[0xC] << 8) | lbl_804A6C88[0xD];
+        lbl_804A6B78[3][1] = (lbl_804A6C88[0xE] << 8) | lbl_804A6C88[0xF];
         memset(lbl_804A6C88, 0, 0x10);
         WPADGetBLCalibration(3, lbl_804A6C88, 0x34, 8, get_calibration2);
     }
@@ -237,25 +210,25 @@ void __WBCInit(void) {
     M2C_UNK OSRegisterVersion(s32);
     s32 memset(void *, s32, s32);
     s8 SCGetProductArea();
-    extern u8 lbl_804A6B78[];
-    extern u8 lbl_804A6BA8[];
+    extern u16 lbl_804A6B78[4][3];
+    extern f64 lbl_804A6BA8[4][7];
     extern s32 lbl_80570318;
     extern f64 lbl_80570320;
 
     if (lbl_80570318 == 0) {
         memset(lbl_804A6BA8, 0, 0xE0);
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f0 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f6 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->fC = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f12 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f2 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f8 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->fE = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f14 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f4 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->fA = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f10 = 0;
-        ((T_lbl_804A6B78 *)lbl_804A6B78)->f16 = 0;
+        lbl_804A6B78[0][0] = 0;
+        lbl_804A6B78[1][0] = 0;
+        lbl_804A6B78[2][0] = 0;
+        lbl_804A6B78[3][0] = 0;
+        lbl_804A6B78[0][1] = 0;
+        lbl_804A6B78[1][1] = 0;
+        lbl_804A6B78[2][1] = 0;
+        lbl_804A6B78[3][1] = 0;
+        lbl_804A6B78[0][2] = 0;
+        lbl_804A6B78[1][2] = 0;
+        lbl_804A6B78[2][2] = 0;
+        lbl_804A6B78[3][2] = 0;
         OSRegisterVersion((s32)__WBCVersion);
     }
     lbl_80570318 = 1;
@@ -299,7 +272,7 @@ s32 WBCGetCalibrationStatus(void) {
 
 s32 WBCSetZEROPoint(f64 *arg0, u32 arg1) {
     extern volatile s32 lbl_80570310;
-    extern u8 lbl_804A6BA8[];
+    extern f64 lbl_804A6BA8[4][7];
 
     if (lbl_80570310 == 0) {
         return -2;
@@ -307,22 +280,22 @@ s32 WBCSetZEROPoint(f64 *arg0, u32 arg1) {
     if (arg1 < 4 || arg0 == NULL) {
         return -4;
     }
-    ((T_lbl_804A6BA8 *)lbl_804A6BA8)->f30 = arg0[0];
-    ((T_lbl_804A6BA8 *)lbl_804A6BA8)->f68 = arg0[1];
-    ((T_lbl_804A6BA8 *)lbl_804A6BA8)->fA0 = arg0[2];
-    ((T_lbl_804A6BA8 *)lbl_804A6BA8)->fD8 = arg0[3];
+    lbl_804A6BA8[0][6] = arg0[0];
+    lbl_804A6BA8[1][6] = arg0[1];
+    lbl_804A6BA8[2][6] = arg0[2];
+    lbl_804A6BA8[3][6] = arg0[3];
     return 0;
 }
 
 u32 WBCRead(void *arg0, f64 *arg1, u32 arg2) {
 extern volatile s32 lbl_80570310;
 extern s32 lbl_80570328;
-extern u8 lbl_804A6B78[];
-extern u8 lbl_804A6BA8[];
+extern u16 lbl_804A6B78[4][3];
+extern f64 lbl_804A6BA8[4][7];
 u16 *table; f64 *coef; s32 index; f64 *segment; s32 sum; s32 i; s32 channel; u16 raw; f64 value, scale, offset, adjusted;
 if(!lbl_80570310) return -2;
 if(arg2<4 || !arg0 || !arg1) return -4;
-table=(u16*)lbl_804A6B78; coef=(f64*)lbl_804A6BA8; sum=0;
+table=lbl_804A6B78[0]; coef=lbl_804A6BA8[0]; sum=0;
 for(channel=0;channel<4;channel++) {
 raw=((S802BF4D0 *)arg0)->f2A; index=0;
 for(index=0,i=0;i<2;i++) { if(raw>table[i+1]) index++; }

@@ -1,69 +1,9 @@
 /* Functions from 0x80342930 to 0x80345F00, a part of text_80342930.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "revolution/ax.h"
 #include "revolution/mix.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S80342930: first parameter of __MIXSetPan, MIXInitChannel, MIXReleaseChannel, MIXSetInput, MIXSetPan, MIXSetFader, MIXRmtSetVolumes, MIXRmtSetFader (merged) */
-#define S80342930_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18; \
-    s32 f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s32 f34; \
-    s32 f38; \
-    u16 f3C; \
-    u8 p3E[0x2]; \
-    u16 f40; \
-    u8 p42[0x2]; \
-    u16 f44; \
-    u8 p46[0x2]; \
-    u16 f48; \
-    u8 p4A[0x2]; \
-    u16 f4C; \
-    u8 p4E[0x2]; \
-    u16 f50; \
-    u8 p52[0x2]; \
-    u16 f54; \
-    u8 p56[0x2]; \
-    u16 f58; \
-    u8 p5A[0x2]; \
-    u16 f5C; \
-    u8 p5E[0x2]; \
-    u16 f60; \
-    u8 p62[0x2]; \
-    u16 f64; \
-    u8 p66[0x2]; \
-    u16 f68; \
-    u8 p6A[0x2]; \
-    u16 f6C; \
-    u8 p6E[0x24]; \
-    u16 f92; \
-    u16 f94; \
-    u8 p96[0x6A]; \
-    u16 f100;
-typedef struct S80342930 { S80342930_MEMBERS } S80342930;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80344310_entry_f0 T_fn_80344310_entry_f0;
 typedef struct T_fn_80345A60_temp_r31 T_fn_80345A60_temp_r31;
-#define T_fn_80344310_entry_f0_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 f1C; \
-    u8 p20[0x14]; \
-    u32 f34; \
-    u8 p38[0x5A]; \
-    u16 f92; \
-    u16 f94; \
-    u8 p96[0x6A]; \
-    u16 f100;
-struct T_fn_80344310_entry_f0 { T_fn_80344310_entry_f0_MEMBERS };
 #define T_fn_80345A60_temp_r31_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -92,16 +32,11 @@ struct T_fn_80344310_entry_f0 { T_fn_80344310_entry_f0_MEMBERS };
     u16 f42;
 struct T_fn_80345A60_temp_r31 { T_fn_80345A60_temp_r31_MEMBERS };
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
-
 s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
 
-u8 __s_MIXChannel[0x2A00];
+MIXChannel __s_MIXChannel[96];
 u8 lbl_804EC278[0x1988];
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -131,7 +66,7 @@ Entry44 *lbl_805706A0;
 u32 __MIXSoundMode;
 u32 __MIXMaxVoices;
 s32 __init;
-u8 *__MIXChannel;
+MIXChannel *__MIXChannel;
 
 /* MIX tables (mix.c statics, addressed from one base in the game): dB->volume, pan, DPL2 front/rear */
 static u16 __MIXVolumeTable[968] = {
@@ -236,28 +171,28 @@ static s16 __MIX_DPL2_rear[128] = {
     -15, -15, -14, -14, -14, -14, -13, -13, -13, -13, -13, -12, -12, -12, -12, -11,
 };
 
-void __MIXSetPan(void *channel) {
+void __MIXSetPan(MIXChannel *channel) {
     extern u32 __MIXSoundMode;
     s32 pan, span, ipan, ispan;
 
-    pan = ((S80342930 *)channel)->f18;
-    span = ((S80342930 *)channel)->f1C;
+    pan = channel->pan;
+    span = channel->span;
     ipan = 0x7F - pan;
     ispan = 0x7F - span;
     if (__MIXSoundMode == 3) {
-        ((S80342930 *)channel)->f24 = __MIX_DPL2_front[pan];
-        ((S80342930 *)channel)->f28 = __MIX_DPL2_front[ipan];
-        ((S80342930 *)channel)->f2C = __MIX_DPL2_front[ispan];
-        ((S80342930 *)channel)->f30 = __MIX_DPL2_front[span];
-        ((S80342930 *)channel)->f34 = __MIX_DPL2_rear[ipan];
-        ((S80342930 *)channel)->f38 = __MIX_DPL2_rear[pan];
+        channel->l = __MIX_DPL2_front[pan];
+        channel->r = __MIX_DPL2_front[ipan];
+        channel->f = __MIX_DPL2_front[ispan];
+        channel->b = __MIX_DPL2_front[span];
+        channel->l1 = __MIX_DPL2_rear[ipan];
+        channel->r1 = __MIX_DPL2_rear[pan];
     } else {
-        ((S80342930 *)channel)->f24 = __MIXPanTable[pan];
-        ((S80342930 *)channel)->f28 = __MIXPanTable[ipan];
-        ((S80342930 *)channel)->f2C = __MIXPanTable[ispan];
-        ((S80342930 *)channel)->f30 = __MIXPanTable[span];
-        ((S80342930 *)channel)->f34 = 0;
-        ((S80342930 *)channel)->f38 = 0;
+        channel->l = __MIXPanTable[pan];
+        channel->r = __MIXPanTable[ipan];
+        channel->f = __MIXPanTable[ispan];
+        channel->b = __MIXPanTable[span];
+        channel->l1 = 0;
+        channel->r1 = 0;
     }
 }
 
@@ -278,35 +213,35 @@ void MIXInit(void) {
  void __MIXRmtResetChannel(s32);
  s32 offset;
  u32 i;
- u8 *p;
+ MIXChannel *p;
  if (AXIsInit() && !__init) {
  __MIXMaxVoices = AXGetMaxVoices();
  i = 0; __MIXChannel = __s_MIXChannel;
  offset = 0; lbl_805706A0 = (Entry44*)lbl_804EC278;
  for (; i < __MIXMaxVoices; offset += 0x70, i++) {
- *(s32*)(__MIXChannel + offset) = 0;
- p = __MIXChannel + offset;
- *(s32*)(p+4) = 0x50000000;
-*(s32*)(p+8) = 0;
-*(s32*)(p+12) = -960;
-*(s32*)(p+16) = -960;
-*(s32*)(p+20) = -960;
-*(s32*)(p+32) = 0;
-*(s32*)(p+24) = 64;
-*(s32*)(p+28) = 127;
- *(u16*)(p+108) = 0;
-*(u16*)(p+104) = 0;
-*(u16*)(p+100) = 0;
-*(u16*)(p+96) = 0;
-*(u16*)(p+92) = 0;
-*(u16*)(p+88) = 0;
-*(u16*)(p+84) = 0;
-*(u16*)(p+80) = 0;
-*(u16*)(p+76) = 0;
-*(u16*)(p+72) = 0;
-*(u16*)(p+68) = 0;
-*(u16*)(p+64) = 0;
-*(u16*)(p+60) = 0;
+ __MIXChannel[i].axvpb = NULL;
+ p = &__MIXChannel[i];
+ p->mode = 0x50000000;
+ p->input = 0;
+ p->auxA = -960;
+ p->auxB = -960;
+ p->auxC = -960;
+ p->fader = 0;
+ p->pan = 64;
+ p->span = 127;
+ p->vCS = 0;
+ p->vCR = 0;
+ p->vCL = 0;
+ p->vBS = 0;
+ p->vBR = 0;
+ p->vBL = 0;
+ p->vAS = 0;
+ p->vAR = 0;
+ p->vAL = 0;
+ p->vS = 0;
+ p->vR = 0;
+ p->vL = 0;
+ p->v = 0;
  __MIXSetPan(p); __MIXRmtResetChannel(i);
  }
  __MIXSoundMode=1; __init=1;
@@ -315,7 +250,7 @@ void MIXInit(void) {
 
 #pragma push
 #pragma global_optimizer off
-void MIXInitChannel(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp8) {
+void MIXInitChannel(AXVPB *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp8) {
     void __MIXRmtResetChannel(s32);
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
@@ -385,7 +320,7 @@ void MIXInitChannel(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     s32 temp_r3_9;
     s32 temp_r4;
     s32 attenuation;
-    S80342930 *temp_r30;
+    MIXChannel *temp_r30;
     u16 temp_r0;
     u16 temp_r0_10;
     u16 temp_r0_11;
@@ -464,21 +399,21 @@ void MIXInitChannel(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     s32 var_r29;
     u16 *temp_r3_63;
 
-    u8 *base = __MIXChannel;
-    temp_r4 = arg0->f18 * 0x70;
-    *(void **)(base + temp_r4) = arg0;
-    temp_r30 = (S80342930 *)(base + temp_r4);
-    temp_r30->f4 = (s32) (arg1 & 0xF);
-    temp_r30->f8 = arg2;
-    temp_r30->fC = arg3;
-    temp_r30->f10 = arg4;
-    temp_r30->f14 = arg5;
-    temp_r30->f18 = arg6;
-    temp_r30->f1C = arg7;
-    temp_r30->f20 = arg_sp8;
+    u8 *base = (u8 *)__MIXChannel; /* the channel is addressed as base + index * size, twice */
+    temp_r4 = arg0->index * sizeof(MIXChannel);
+    ((MIXChannel *)(base + temp_r4))->axvpb = arg0;
+    temp_r30 = (MIXChannel *)(base + temp_r4);
+    temp_r30->mode = (s32) (arg1 & 0xF);
+    temp_r30->input = arg2;
+    temp_r30->auxA = arg3;
+    temp_r30->auxB = arg4;
+    temp_r30->auxC = arg5;
+    temp_r30->pan = arg6;
+    temp_r30->span = arg7;
+    temp_r30->fader = arg_sp8;
     __MIXSetPan(temp_r30);
-    if (temp_r30->f4 & 8) {
-        temp_r30->f3C = 0U;
+    if (temp_r30->mode & 8) {
+        temp_r30->v = 0U;
     } else {
         if (arg2 <= -0x388) {
             var_r0 = 0;
@@ -487,7 +422,7 @@ void MIXInitChannel(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         } else {
             var_r0 = *(u16 *)((u8 *)__MIXVolumeTable + ((arg2 + 0x388) * 2));
         }
-        temp_r30->f3C = var_r0;
+        temp_r30->v = var_r0;
     }
     var_r29 = 0;
     if ((u32)(__MIXSoundMode-1) <= 1U) goto stereo;
@@ -496,7 +431,7 @@ void MIXInitChannel(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     goto done;
 mono:
 
-            temp_r3 = temp_r30->f20 + temp_r30->f2C;
+            temp_r3 = temp_r30->fader + temp_r30->f;
             if (temp_r3 <= -0x388) {
                 var_r0_2 = 0;
             } else if (temp_r3 >= 0x3C) {
@@ -504,8 +439,8 @@ mono:
             } else {
                 var_r0_2 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3 + 0x388) * 2));
             }
-            temp_r30->f40 = var_r0_2;
-            temp_r3_2 = temp_r30->f20 + temp_r30->f2C;
+            temp_r30->vL = var_r0_2;
+            temp_r3_2 = temp_r30->fader + temp_r30->f;
             if (temp_r3_2 <= -0x388) {
                 var_r0_3 = 0;
             } else if (temp_r3_2 >= 0x3C) {
@@ -513,8 +448,8 @@ mono:
             } else {
                 var_r0_3 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_2 + 0x388) * 2));
             }
-            temp_r30->f44 = var_r0_3;
-            temp_r3_3 = (temp_r30->f20 + temp_r30->f30) - 0x1E;
+            temp_r30->vR = var_r0_3;
+            temp_r3_3 = (temp_r30->fader + temp_r30->b) - 0x1E;
             if (temp_r3_3 <= -0x388) {
                 var_r0_4 = 0;
             } else if (temp_r3_3 >= 0x3C) {
@@ -522,9 +457,9 @@ mono:
             } else {
                 var_r0_4 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_3 + 0x388) * 2));
             }
-            temp_r30->f48 = var_r0_4;
-            if (temp_r30->f4 & 1) {
-                temp_r3_4 = temp_r30->fC + temp_r30->f2C;
+            temp_r30->vS = var_r0_4;
+            if (temp_r30->mode & 1) {
+                temp_r3_4 = temp_r30->auxA + temp_r30->f;
                 if (temp_r3_4 <= -0x388) {
                     var_r0_5 = 0;
                 } else if (temp_r3_4 >= 0x3C) {
@@ -532,8 +467,8 @@ mono:
                 } else {
                     var_r0_5 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_4 + 0x388) * 2));
                 }
-                temp_r30->f4C = var_r0_5;
-                temp_r3_5 = temp_r30->fC + temp_r30->f2C;
+                temp_r30->vAL = var_r0_5;
+                temp_r3_5 = temp_r30->auxA + temp_r30->f;
                 if (temp_r3_5 <= -0x388) {
                     var_r0_6 = 0;
                 } else if (temp_r3_5 >= 0x3C) {
@@ -541,8 +476,8 @@ mono:
                 } else {
                     var_r0_6 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_5 + 0x388) * 2));
                 }
-                temp_r30->f50 = var_r0_6;
-                temp_r3_6 = (temp_r30->fC + temp_r30->f30) - 0x1E;
+                temp_r30->vAR = var_r0_6;
+                temp_r3_6 = (temp_r30->auxA + temp_r30->b) - 0x1E;
                 if (temp_r3_6 <= -0x388) {
                     var_r0_7 = 0;
                 } else if (temp_r3_6 >= 0x3C) {
@@ -550,10 +485,10 @@ mono:
                 } else {
                     var_r0_7 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_6 + 0x388) * 2));
                 }
-                temp_r30->f54 = var_r0_7;
+                temp_r30->vAS = var_r0_7;
             } else {
-                attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_7 = temp_r30->fC + attenuation;
+                attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_7 = temp_r30->auxA + attenuation;
                 if (temp_r3_7 <= -0x388) {
                     var_r0_8 = 0;
                 } else if (temp_r3_7 >= 0x3C) {
@@ -561,9 +496,9 @@ mono:
                 } else {
                     var_r0_8 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_7 + 0x388) * 2));
                 }
-                temp_r30->f4C = var_r0_8;
-                attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_8 = temp_r30->fC + attenuation;
+                temp_r30->vAL = var_r0_8;
+                attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_8 = temp_r30->auxA + attenuation;
                 if (temp_r3_8 <= -0x388) {
                     var_r0_9 = 0;
                 } else if (temp_r3_8 >= 0x3C) {
@@ -571,8 +506,8 @@ mono:
                 } else {
                     var_r0_9 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_8 + 0x388) * 2));
                 }
-                temp_r30->f50 = var_r0_9;
-                temp_r3_9 = (temp_r30->f20 + temp_r30->fC + temp_r30->f30) - 0x1E;
+                temp_r30->vAR = var_r0_9;
+                temp_r3_9 = (temp_r30->fader + temp_r30->auxA + temp_r30->b) - 0x1E;
                 if (temp_r3_9 <= -0x388) {
                     var_r0_10 = 0;
                 } else if (temp_r3_9 >= 0x3C) {
@@ -580,10 +515,10 @@ mono:
                 } else {
                     var_r0_10 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_9 + 0x388) * 2));
                 }
-                temp_r30->f54 = var_r0_10;
+                temp_r30->vAS = var_r0_10;
             }
-            if (temp_r30->f4 & 2) {
-                temp_r3_10 = temp_r30->f10 + temp_r30->f2C;
+            if (temp_r30->mode & 2) {
+                temp_r3_10 = temp_r30->auxB + temp_r30->f;
                 if (temp_r3_10 <= -0x388) {
                     var_r0_11 = 0;
                 } else if (temp_r3_10 >= 0x3C) {
@@ -591,8 +526,8 @@ mono:
                 } else {
                     var_r0_11 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_10 + 0x388) * 2));
                 }
-                temp_r30->f58 = var_r0_11;
-                temp_r3_11 = temp_r30->f10 + temp_r30->f2C;
+                temp_r30->vBL = var_r0_11;
+                temp_r3_11 = temp_r30->auxB + temp_r30->f;
                 if (temp_r3_11 <= -0x388) {
                     var_r0_12 = 0;
                 } else if (temp_r3_11 >= 0x3C) {
@@ -600,8 +535,8 @@ mono:
                 } else {
                     var_r0_12 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_11 + 0x388) * 2));
                 }
-                temp_r30->f5C = var_r0_12;
-                temp_r3_12 = (temp_r30->f10 + temp_r30->f30) - 0x1E;
+                temp_r30->vBR = var_r0_12;
+                temp_r3_12 = (temp_r30->auxB + temp_r30->b) - 0x1E;
                 if (temp_r3_12 <= -0x388) {
                     var_r0_13 = 0;
                 } else if (temp_r3_12 >= 0x3C) {
@@ -609,10 +544,10 @@ mono:
                 } else {
                     var_r0_13 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_12 + 0x388) * 2));
                 }
-                temp_r30->f60 = var_r0_13;
+                temp_r30->vBS = var_r0_13;
             } else {
-                attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_13 = temp_r30->f10 + attenuation;
+                attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_13 = temp_r30->auxB + attenuation;
                 if (temp_r3_13 <= -0x388) {
                     var_r0_14 = 0;
                 } else if (temp_r3_13 >= 0x3C) {
@@ -620,9 +555,9 @@ mono:
                 } else {
                     var_r0_14 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_13 + 0x388) * 2));
                 }
-                temp_r30->f58 = var_r0_14;
-                attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_14 = temp_r30->f10 + attenuation;
+                temp_r30->vBL = var_r0_14;
+                attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_14 = temp_r30->auxB + attenuation;
                 if (temp_r3_14 <= -0x388) {
                     var_r0_15 = 0;
                 } else if (temp_r3_14 >= 0x3C) {
@@ -630,8 +565,8 @@ mono:
                 } else {
                     var_r0_15 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_14 + 0x388) * 2));
                 }
-                temp_r30->f5C = var_r0_15;
-                temp_r3_15 = (temp_r30->f20 + temp_r30->f10 + temp_r30->f30) - 0x1E;
+                temp_r30->vBR = var_r0_15;
+                temp_r3_15 = (temp_r30->fader + temp_r30->auxB + temp_r30->b) - 0x1E;
                 if (temp_r3_15 <= -0x388) {
                     var_r0_16 = 0;
                 } else if (temp_r3_15 >= 0x3C) {
@@ -639,10 +574,10 @@ mono:
                 } else {
                     var_r0_16 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_15 + 0x388) * 2));
                 }
-                temp_r30->f60 = var_r0_16;
+                temp_r30->vBS = var_r0_16;
             }
-            if (temp_r30->f4 & 4) {
-                temp_r3_16 = temp_r30->f14 + temp_r30->f2C;
+            if (temp_r30->mode & 4) {
+                temp_r3_16 = temp_r30->auxC + temp_r30->f;
                 if (temp_r3_16 <= -0x388) {
                     var_r0_17 = 0;
                 } else if (temp_r3_16 >= 0x3C) {
@@ -650,8 +585,8 @@ mono:
                 } else {
                     var_r0_17 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_16 + 0x388) * 2));
                 }
-                temp_r30->f64 = var_r0_17;
-                temp_r3_17 = temp_r30->f14 + temp_r30->f2C;
+                temp_r30->vCL = var_r0_17;
+                temp_r3_17 = temp_r30->auxC + temp_r30->f;
                 if (temp_r3_17 <= -0x388) {
                     var_r0_18 = 0;
                 } else if (temp_r3_17 >= 0x3C) {
@@ -659,8 +594,8 @@ mono:
                 } else {
                     var_r0_18 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_17 + 0x388) * 2));
                 }
-                temp_r30->f68 = var_r0_18;
-                temp_r3_18 = (temp_r30->f14 + temp_r30->f30) - 0x1E;
+                temp_r30->vCR = var_r0_18;
+                temp_r3_18 = (temp_r30->auxC + temp_r30->b) - 0x1E;
                 if (temp_r3_18 <= -0x388) {
                     var_r0_19 = 0;
                 } else if (temp_r3_18 >= 0x3C) {
@@ -668,10 +603,10 @@ mono:
                 } else {
                     var_r0_19 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_18 + 0x388) * 2));
                 }
-                temp_r30->f6C = var_r0_19;
+                temp_r30->vCS = var_r0_19;
             } else {
-                attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_19 = temp_r30->f14 + attenuation;
+                attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_19 = temp_r30->auxC + attenuation;
                 if (temp_r3_19 <= -0x388) {
                     var_r0_20 = 0;
                 } else if (temp_r3_19 >= 0x3C) {
@@ -679,9 +614,9 @@ mono:
                 } else {
                     var_r0_20 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_19 + 0x388) * 2));
                 }
-                temp_r30->f64 = var_r0_20;
-                attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_20 = temp_r30->f14 + attenuation;
+                temp_r30->vCL = var_r0_20;
+                attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_20 = temp_r30->auxC + attenuation;
                 if (temp_r3_20 <= -0x388) {
                     var_r0_21 = 0;
                 } else if (temp_r3_20 >= 0x3C) {
@@ -689,8 +624,8 @@ mono:
                 } else {
                     var_r0_21 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_20 + 0x388) * 2));
                 }
-                temp_r30->f68 = var_r0_21;
-                temp_r3_21 = (temp_r30->f20 + temp_r30->f14 + temp_r30->f30) - 0x1E;
+                temp_r30->vCR = var_r0_21;
+                temp_r3_21 = (temp_r30->fader + temp_r30->auxC + temp_r30->b) - 0x1E;
                 if (temp_r3_21 <= -0x388) {
                     var_r0_22 = 0;
                 } else if (temp_r3_21 >= 0x3C) {
@@ -698,14 +633,14 @@ mono:
                 } else {
                     var_r0_22 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_21 + 0x388) * 2));
                 }
-                temp_r30->f6C = var_r0_22;
+                temp_r30->vCS = var_r0_22;
             }
 
     goto done;
 stereo:
 
-        attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_42 = temp_r30->f24 + attenuation;
+        attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_42 = temp_r30->l + attenuation;
         if (temp_r3_42 <= -0x388) {
             var_r0_43 = 0;
         } else if (temp_r3_42 >= 0x3C) {
@@ -713,9 +648,9 @@ stereo:
         } else {
             var_r0_43 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_42 + 0x388) * 2));
         }
-        temp_r30->f40 = var_r0_43;
-        attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_43 = temp_r30->f28 + attenuation;
+        temp_r30->vL = var_r0_43;
+        attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_43 = temp_r30->r + attenuation;
         if (temp_r3_43 <= -0x388) {
             var_r0_44 = 0;
         } else if (temp_r3_43 >= 0x3C) {
@@ -723,8 +658,8 @@ stereo:
         } else {
             var_r0_44 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_43 + 0x388) * 2));
         }
-        temp_r30->f44 = var_r0_44;
-        temp_r3_44 = (temp_r30->f20 + temp_r30->f30) - 0x1E;
+        temp_r30->vR = var_r0_44;
+        temp_r3_44 = (temp_r30->fader + temp_r30->b) - 0x1E;
         if (temp_r3_44 <= -0x388) {
             var_r0_45 = 0;
         } else if (temp_r3_44 >= 0x3C) {
@@ -732,10 +667,10 @@ stereo:
         } else {
             var_r0_45 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_44 + 0x388) * 2));
         }
-        temp_r30->f48 = var_r0_45;
-        if (temp_r30->f4 & 1) {
-            attenuation = temp_r30->f2C + temp_r30->fC;
-    temp_r3_45 = temp_r30->f24 + attenuation;
+        temp_r30->vS = var_r0_45;
+        if (temp_r30->mode & 1) {
+            attenuation = temp_r30->f + temp_r30->auxA;
+    temp_r3_45 = temp_r30->l + attenuation;
             if (temp_r3_45 <= -0x388) {
                 var_r0_46 = 0;
             } else if (temp_r3_45 >= 0x3C) {
@@ -743,9 +678,9 @@ stereo:
             } else {
                 var_r0_46 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_45 + 0x388) * 2));
             }
-            temp_r30->f4C = var_r0_46;
-            attenuation = temp_r30->f2C + temp_r30->fC;
-    temp_r3_46 = temp_r30->f28 + attenuation;
+            temp_r30->vAL = var_r0_46;
+            attenuation = temp_r30->f + temp_r30->auxA;
+    temp_r3_46 = temp_r30->r + attenuation;
             if (temp_r3_46 <= -0x388) {
                 var_r0_47 = 0;
             } else if (temp_r3_46 >= 0x3C) {
@@ -753,8 +688,8 @@ stereo:
             } else {
                 var_r0_47 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_46 + 0x388) * 2));
             }
-            temp_r30->f50 = var_r0_47;
-            temp_r3_47 = (temp_r30->fC + temp_r30->f30) - 0x1E;
+            temp_r30->vAR = var_r0_47;
+            temp_r3_47 = (temp_r30->auxA + temp_r30->b) - 0x1E;
             if (temp_r3_47 <= -0x388) {
                 var_r0_48 = 0;
             } else if (temp_r3_47 >= 0x3C) {
@@ -762,9 +697,9 @@ stereo:
             } else {
                 var_r0_48 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_47 + 0x388) * 2));
             }
-            temp_r30->f54 = var_r0_48;
+            temp_r30->vAS = var_r0_48;
         } else {
-            temp_r3_48 = temp_r30->f2C + temp_r30->f24 + (temp_r30->f20 + temp_r30->fC);
+            temp_r3_48 = temp_r30->f + temp_r30->l + (temp_r30->fader + temp_r30->auxA);
             if (temp_r3_48 <= -0x388) {
                 var_r0_49 = 0;
             } else if (temp_r3_48 >= 0x3C) {
@@ -772,8 +707,8 @@ stereo:
             } else {
                 var_r0_49 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_48 + 0x388) * 2));
             }
-            temp_r30->f4C = var_r0_49;
-            temp_r3_49 = temp_r30->f2C + temp_r30->f28 + (temp_r30->f20 + temp_r30->fC);
+            temp_r30->vAL = var_r0_49;
+            temp_r3_49 = temp_r30->f + temp_r30->r + (temp_r30->fader + temp_r30->auxA);
             if (temp_r3_49 <= -0x388) {
                 var_r0_50 = 0;
             } else if (temp_r3_49 >= 0x3C) {
@@ -781,8 +716,8 @@ stereo:
             } else {
                 var_r0_50 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_49 + 0x388) * 2));
             }
-            temp_r30->f50 = var_r0_50;
-            temp_r3_50 = (temp_r30->f20 + temp_r30->fC + temp_r30->f30) - 0x1E;
+            temp_r30->vAR = var_r0_50;
+            temp_r3_50 = (temp_r30->fader + temp_r30->auxA + temp_r30->b) - 0x1E;
             if (temp_r3_50 <= -0x388) {
                 var_r0_51 = 0;
             } else if (temp_r3_50 >= 0x3C) {
@@ -790,11 +725,11 @@ stereo:
             } else {
                 var_r0_51 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_50 + 0x388) * 2));
             }
-            temp_r30->f54 = var_r0_51;
+            temp_r30->vAS = var_r0_51;
         }
-        if (temp_r30->f4 & 2) {
-            attenuation = temp_r30->f2C + temp_r30->f10;
-    temp_r3_51 = temp_r30->f24 + attenuation;
+        if (temp_r30->mode & 2) {
+            attenuation = temp_r30->f + temp_r30->auxB;
+    temp_r3_51 = temp_r30->l + attenuation;
             if (temp_r3_51 <= -0x388) {
                 var_r0_52 = 0;
             } else if (temp_r3_51 >= 0x3C) {
@@ -802,9 +737,9 @@ stereo:
             } else {
                 var_r0_52 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_51 + 0x388) * 2));
             }
-            temp_r30->f58 = var_r0_52;
-            attenuation = temp_r30->f2C + temp_r30->f10;
-    temp_r3_52 = temp_r30->f28 + attenuation;
+            temp_r30->vBL = var_r0_52;
+            attenuation = temp_r30->f + temp_r30->auxB;
+    temp_r3_52 = temp_r30->r + attenuation;
             if (temp_r3_52 <= -0x388) {
                 var_r0_53 = 0;
             } else if (temp_r3_52 >= 0x3C) {
@@ -812,8 +747,8 @@ stereo:
             } else {
                 var_r0_53 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_52 + 0x388) * 2));
             }
-            temp_r30->f5C = var_r0_53;
-            temp_r3_53 = (temp_r30->f10 + temp_r30->f30) - 0x1E;
+            temp_r30->vBR = var_r0_53;
+            temp_r3_53 = (temp_r30->auxB + temp_r30->b) - 0x1E;
             if (temp_r3_53 <= -0x388) {
                 var_r0_54 = 0;
             } else if (temp_r3_53 >= 0x3C) {
@@ -821,9 +756,9 @@ stereo:
             } else {
                 var_r0_54 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_53 + 0x388) * 2));
             }
-            temp_r30->f60 = var_r0_54;
+            temp_r30->vBS = var_r0_54;
         } else {
-            temp_r3_54 = temp_r30->f2C + temp_r30->f24 + (temp_r30->f20 + temp_r30->f10);
+            temp_r3_54 = temp_r30->f + temp_r30->l + (temp_r30->fader + temp_r30->auxB);
             if (temp_r3_54 <= -0x388) {
                 var_r0_55 = 0;
             } else if (temp_r3_54 >= 0x3C) {
@@ -831,8 +766,8 @@ stereo:
             } else {
                 var_r0_55 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_54 + 0x388) * 2));
             }
-            temp_r30->f58 = var_r0_55;
-            temp_r3_55 = temp_r30->f2C + temp_r30->f28 + (temp_r30->f20 + temp_r30->f10);
+            temp_r30->vBL = var_r0_55;
+            temp_r3_55 = temp_r30->f + temp_r30->r + (temp_r30->fader + temp_r30->auxB);
             if (temp_r3_55 <= -0x388) {
                 var_r0_56 = 0;
             } else if (temp_r3_55 >= 0x3C) {
@@ -840,8 +775,8 @@ stereo:
             } else {
                 var_r0_56 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_55 + 0x388) * 2));
             }
-            temp_r30->f5C = var_r0_56;
-            temp_r3_56 = (temp_r30->f20 + temp_r30->f10 + temp_r30->f30) - 0x1E;
+            temp_r30->vBR = var_r0_56;
+            temp_r3_56 = (temp_r30->fader + temp_r30->auxB + temp_r30->b) - 0x1E;
             if (temp_r3_56 <= -0x388) {
                 var_r0_57 = 0;
             } else if (temp_r3_56 >= 0x3C) {
@@ -849,11 +784,11 @@ stereo:
             } else {
                 var_r0_57 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_56 + 0x388) * 2));
             }
-            temp_r30->f60 = var_r0_57;
+            temp_r30->vBS = var_r0_57;
         }
-        if (temp_r30->f4 & 4) {
-            attenuation = temp_r30->f2C + temp_r30->f14;
-    temp_r3_57 = temp_r30->f24 + attenuation;
+        if (temp_r30->mode & 4) {
+            attenuation = temp_r30->f + temp_r30->auxC;
+    temp_r3_57 = temp_r30->l + attenuation;
             if (temp_r3_57 <= -0x388) {
                 var_r0_58 = 0;
             } else if (temp_r3_57 >= 0x3C) {
@@ -861,9 +796,9 @@ stereo:
             } else {
                 var_r0_58 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_57 + 0x388) * 2));
             }
-            temp_r30->f64 = var_r0_58;
-            attenuation = temp_r30->f2C + temp_r30->f14;
-    temp_r3_58 = temp_r30->f28 + attenuation;
+            temp_r30->vCL = var_r0_58;
+            attenuation = temp_r30->f + temp_r30->auxC;
+    temp_r3_58 = temp_r30->r + attenuation;
             if (temp_r3_58 <= -0x388) {
                 var_r0_59 = 0;
             } else if (temp_r3_58 >= 0x3C) {
@@ -871,8 +806,8 @@ stereo:
             } else {
                 var_r0_59 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_58 + 0x388) * 2));
             }
-            temp_r30->f68 = var_r0_59;
-            temp_r3_59 = (temp_r30->f14 + temp_r30->f30) - 0x1E;
+            temp_r30->vCR = var_r0_59;
+            temp_r3_59 = (temp_r30->auxC + temp_r30->b) - 0x1E;
             if (temp_r3_59 <= -0x388) {
                 var_r0_60 = 0;
             } else if (temp_r3_59 >= 0x3C) {
@@ -880,9 +815,9 @@ stereo:
             } else {
                 var_r0_60 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_59 + 0x388) * 2));
             }
-            temp_r30->f6C = var_r0_60;
+            temp_r30->vCS = var_r0_60;
         } else {
-            temp_r3_60 = temp_r30->f2C + temp_r30->f24 + (temp_r30->f20 + temp_r30->f14);
+            temp_r3_60 = temp_r30->f + temp_r30->l + (temp_r30->fader + temp_r30->auxC);
             if (temp_r3_60 <= -0x388) {
                 var_r0_61 = 0;
             } else if (temp_r3_60 >= 0x3C) {
@@ -890,8 +825,8 @@ stereo:
             } else {
                 var_r0_61 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_60 + 0x388) * 2));
             }
-            temp_r30->f64 = var_r0_61;
-            temp_r3_61 = temp_r30->f2C + temp_r30->f28 + (temp_r30->f20 + temp_r30->f14);
+            temp_r30->vCL = var_r0_61;
+            temp_r3_61 = temp_r30->f + temp_r30->r + (temp_r30->fader + temp_r30->auxC);
             if (temp_r3_61 <= -0x388) {
                 var_r0_62 = 0;
             } else if (temp_r3_61 >= 0x3C) {
@@ -899,8 +834,8 @@ stereo:
             } else {
                 var_r0_62 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_61 + 0x388) * 2));
             }
-            temp_r30->f68 = var_r0_62;
-            temp_r3_62 = (temp_r30->f20 + temp_r30->f14 + temp_r30->f30) - 0x1E;
+            temp_r30->vCR = var_r0_62;
+            temp_r3_62 = (temp_r30->fader + temp_r30->auxC + temp_r30->b) - 0x1E;
             if (temp_r3_62 <= -0x388) {
                 var_r0_63 = 0;
             } else if (temp_r3_62 >= 0x3C) {
@@ -908,14 +843,14 @@ stereo:
             } else {
                 var_r0_63 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_62 + 0x388) * 2));
             }
-            temp_r30->f6C = var_r0_63;
+            temp_r30->vCS = var_r0_63;
         }
     
     goto done;
 surround:
 
-            attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_22 = temp_r30->f24 + attenuation;
+            attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_22 = temp_r30->l + attenuation;
             if (temp_r3_22 <= -0x388) {
                 var_r0_23 = 0;
             } else if (temp_r3_22 >= 0x3C) {
@@ -923,9 +858,9 @@ surround:
             } else {
                 var_r0_23 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_22 + 0x388) * 2));
             }
-            temp_r30->f40 = var_r0_23;
-            attenuation = temp_r30->f2C + temp_r30->f20;
-    temp_r3_23 = temp_r30->f28 + attenuation;
+            temp_r30->vL = var_r0_23;
+            attenuation = temp_r30->f + temp_r30->fader;
+    temp_r3_23 = temp_r30->r + attenuation;
             if (temp_r3_23 <= -0x388) {
                 var_r0_24 = 0;
             } else if (temp_r3_23 >= 0x3C) {
@@ -933,9 +868,9 @@ surround:
             } else {
                 var_r0_24 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_23 + 0x388) * 2));
             }
-            temp_r30->f44 = var_r0_24;
-            attenuation = temp_r30->f30 + temp_r30->f20;
-    temp_r3_24 = temp_r30->f34 + attenuation;
+            temp_r30->vR = var_r0_24;
+            attenuation = temp_r30->b + temp_r30->fader;
+    temp_r3_24 = temp_r30->l1 + attenuation;
             if (temp_r3_24 <= -0x388) {
                 var_r0_25 = 0;
             } else if (temp_r3_24 >= 0x3C) {
@@ -943,9 +878,9 @@ surround:
             } else {
                 var_r0_25 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_24 + 0x388) * 2));
             }
-            temp_r30->f48 = var_r0_25;
-            attenuation = temp_r30->f30 + temp_r30->f20;
-    temp_r3_25 = temp_r30->f38 + attenuation;
+            temp_r30->vS = var_r0_25;
+            attenuation = temp_r30->b + temp_r30->fader;
+    temp_r3_25 = temp_r30->r1 + attenuation;
             if (temp_r3_25 <= -0x388) {
                 var_r0_26 = 0;
             } else if (temp_r3_25 >= 0x3C) {
@@ -953,10 +888,10 @@ surround:
             } else {
                 var_r0_26 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_25 + 0x388) * 2));
             }
-            temp_r30->f64 = var_r0_26;
-            if (temp_r30->f4 & 1) {
-                attenuation = temp_r30->f2C + temp_r30->fC;
-    temp_r3_26 = temp_r30->f24 + attenuation;
+            temp_r30->vCL = var_r0_26;
+            if (temp_r30->mode & 1) {
+                attenuation = temp_r30->f + temp_r30->auxA;
+    temp_r3_26 = temp_r30->l + attenuation;
                 if (temp_r3_26 <= -0x388) {
                     var_r0_27 = 0;
                 } else if (temp_r3_26 >= 0x3C) {
@@ -964,9 +899,9 @@ surround:
                 } else {
                     var_r0_27 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_26 + 0x388) * 2));
                 }
-                temp_r30->f4C = var_r0_27;
-                attenuation = temp_r30->f2C + temp_r30->fC;
-    temp_r3_27 = temp_r30->f28 + attenuation;
+                temp_r30->vAL = var_r0_27;
+                attenuation = temp_r30->f + temp_r30->auxA;
+    temp_r3_27 = temp_r30->r + attenuation;
                 if (temp_r3_27 <= -0x388) {
                     var_r0_28 = 0;
                 } else if (temp_r3_27 >= 0x3C) {
@@ -974,9 +909,9 @@ surround:
                 } else {
                     var_r0_28 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_27 + 0x388) * 2));
                 }
-                temp_r30->f50 = var_r0_28;
-                attenuation = temp_r30->f30 + temp_r30->fC;
-    temp_r3_28 = temp_r30->f34 + attenuation;
+                temp_r30->vAR = var_r0_28;
+                attenuation = temp_r30->b + temp_r30->auxA;
+    temp_r3_28 = temp_r30->l1 + attenuation;
                 if (temp_r3_28 <= -0x388) {
                     var_r0_29 = 0;
                 } else if (temp_r3_28 >= 0x3C) {
@@ -984,9 +919,9 @@ surround:
                 } else {
                     var_r0_29 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_28 + 0x388) * 2));
                 }
-                temp_r30->f54 = var_r0_29;
-                attenuation = temp_r30->f30 + temp_r30->fC;
-    temp_r3_29 = temp_r30->f38 + attenuation;
+                temp_r30->vAS = var_r0_29;
+                attenuation = temp_r30->b + temp_r30->auxA;
+    temp_r3_29 = temp_r30->r1 + attenuation;
                 if (temp_r3_29 <= -0x388) {
                     var_r0_30 = 0;
                 } else if (temp_r3_29 >= 0x3C) {
@@ -994,9 +929,9 @@ surround:
                 } else {
                     var_r0_30 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_29 + 0x388) * 2));
                 }
-                temp_r30->f68 = var_r0_30;
+                temp_r30->vCR = var_r0_30;
             } else {
-                temp_r3_30 = temp_r30->f2C + temp_r30->f24 + (temp_r30->f20 + temp_r30->fC);
+                temp_r3_30 = temp_r30->f + temp_r30->l + (temp_r30->fader + temp_r30->auxA);
                 if (temp_r3_30 <= -0x388) {
                     var_r0_31 = 0;
                 } else if (temp_r3_30 >= 0x3C) {
@@ -1004,8 +939,8 @@ surround:
                 } else {
                     var_r0_31 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_30 + 0x388) * 2));
                 }
-                temp_r30->f4C = var_r0_31;
-                temp_r3_31 = temp_r30->f2C + temp_r30->f28 + (temp_r30->f20 + temp_r30->fC);
+                temp_r30->vAL = var_r0_31;
+                temp_r3_31 = temp_r30->f + temp_r30->r + (temp_r30->fader + temp_r30->auxA);
                 if (temp_r3_31 <= -0x388) {
                     var_r0_32 = 0;
                 } else if (temp_r3_31 >= 0x3C) {
@@ -1013,8 +948,8 @@ surround:
                 } else {
                     var_r0_32 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_31 + 0x388) * 2));
                 }
-                temp_r30->f50 = var_r0_32;
-                temp_r3_32 = temp_r30->f30 + temp_r30->f34 + (temp_r30->f20 + temp_r30->fC);
+                temp_r30->vAR = var_r0_32;
+                temp_r3_32 = temp_r30->b + temp_r30->l1 + (temp_r30->fader + temp_r30->auxA);
                 if (temp_r3_32 <= -0x388) {
                     var_r0_33 = 0;
                 } else if (temp_r3_32 >= 0x3C) {
@@ -1022,8 +957,8 @@ surround:
                 } else {
                     var_r0_33 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_32 + 0x388) * 2));
                 }
-                temp_r30->f54 = var_r0_33;
-                temp_r3_33 = temp_r30->f30 + temp_r30->f38 + (temp_r30->f20 + temp_r30->fC);
+                temp_r30->vAS = var_r0_33;
+                temp_r3_33 = temp_r30->b + temp_r30->r1 + (temp_r30->fader + temp_r30->auxA);
                 if (temp_r3_33 <= -0x388) {
                     var_r0_34 = 0;
                 } else if (temp_r3_33 >= 0x3C) {
@@ -1031,11 +966,11 @@ surround:
                 } else {
                     var_r0_34 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_33 + 0x388) * 2));
                 }
-                temp_r30->f68 = var_r0_34;
+                temp_r30->vCR = var_r0_34;
             }
-            if (temp_r30->f4 & 2) {
-                attenuation = temp_r30->f2C + temp_r30->f10;
-    temp_r3_34 = temp_r30->f24 + attenuation;
+            if (temp_r30->mode & 2) {
+                attenuation = temp_r30->f + temp_r30->auxB;
+    temp_r3_34 = temp_r30->l + attenuation;
                 if (temp_r3_34 <= -0x388) {
                     var_r0_35 = 0;
                 } else if (temp_r3_34 >= 0x3C) {
@@ -1043,9 +978,9 @@ surround:
                 } else {
                     var_r0_35 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_34 + 0x388) * 2));
                 }
-                temp_r30->f58 = var_r0_35;
-                attenuation = temp_r30->f2C + temp_r30->f10;
-    temp_r3_35 = temp_r30->f28 + attenuation;
+                temp_r30->vBL = var_r0_35;
+                attenuation = temp_r30->f + temp_r30->auxB;
+    temp_r3_35 = temp_r30->r + attenuation;
                 if (temp_r3_35 <= -0x388) {
                     var_r0_36 = 0;
                 } else if (temp_r3_35 >= 0x3C) {
@@ -1053,9 +988,9 @@ surround:
                 } else {
                     var_r0_36 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_35 + 0x388) * 2));
                 }
-                temp_r30->f5C = var_r0_36;
-                attenuation = temp_r30->f30 + temp_r30->f10;
-    temp_r3_36 = temp_r30->f34 + attenuation;
+                temp_r30->vBR = var_r0_36;
+                attenuation = temp_r30->b + temp_r30->auxB;
+    temp_r3_36 = temp_r30->l1 + attenuation;
                 if (temp_r3_36 <= -0x388) {
                     var_r0_37 = 0;
                 } else if (temp_r3_36 >= 0x3C) {
@@ -1063,9 +998,9 @@ surround:
                 } else {
                     var_r0_37 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_36 + 0x388) * 2));
                 }
-                temp_r30->f60 = var_r0_37;
-                attenuation = temp_r30->f30 + temp_r30->f10;
-    temp_r3_37 = temp_r30->f38 + attenuation;
+                temp_r30->vBS = var_r0_37;
+                attenuation = temp_r30->b + temp_r30->auxB;
+    temp_r3_37 = temp_r30->r1 + attenuation;
                 if (temp_r3_37 <= -0x388) {
                     var_r0_38 = 0;
                 } else if (temp_r3_37 >= 0x3C) {
@@ -1073,9 +1008,9 @@ surround:
                 } else {
                     var_r0_38 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_37 + 0x388) * 2));
                 }
-                temp_r30->f6C = var_r0_38;
+                temp_r30->vCS = var_r0_38;
             } else {
-                temp_r3_38 = temp_r30->f2C + temp_r30->f24 + (temp_r30->f20 + temp_r30->f10);
+                temp_r3_38 = temp_r30->f + temp_r30->l + (temp_r30->fader + temp_r30->auxB);
                 if (temp_r3_38 <= -0x388) {
                     var_r0_39 = 0;
                 } else if (temp_r3_38 >= 0x3C) {
@@ -1083,8 +1018,8 @@ surround:
                 } else {
                     var_r0_39 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_38 + 0x388) * 2));
                 }
-                temp_r30->f58 = var_r0_39;
-                temp_r3_39 = temp_r30->f2C + temp_r30->f28 + (temp_r30->f20 + temp_r30->f10);
+                temp_r30->vBL = var_r0_39;
+                temp_r3_39 = temp_r30->f + temp_r30->r + (temp_r30->fader + temp_r30->auxB);
                 if (temp_r3_39 <= -0x388) {
                     var_r0_40 = 0;
                 } else if (temp_r3_39 >= 0x3C) {
@@ -1092,8 +1027,8 @@ surround:
                 } else {
                     var_r0_40 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_39 + 0x388) * 2));
                 }
-                temp_r30->f5C = var_r0_40;
-                temp_r3_40 = temp_r30->f30 + temp_r30->f34 + (temp_r30->f20 + temp_r30->f10);
+                temp_r30->vBR = var_r0_40;
+                temp_r3_40 = temp_r30->b + temp_r30->l1 + (temp_r30->fader + temp_r30->auxB);
                 if (temp_r3_40 <= -0x388) {
                     var_r0_41 = 0;
                 } else if (temp_r3_40 >= 0x3C) {
@@ -1101,8 +1036,8 @@ surround:
                 } else {
                     var_r0_41 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_40 + 0x388) * 2));
                 }
-                temp_r30->f60 = var_r0_41;
-                temp_r3_41 = temp_r30->f30 + temp_r30->f38 + (temp_r30->f20 + temp_r30->f10);
+                temp_r30->vBS = var_r0_41;
+                temp_r3_41 = temp_r30->b + temp_r30->r1 + (temp_r30->fader + temp_r30->auxB);
                 if (temp_r3_41 <= -0x388) {
                     var_r0_42 = 0;
                 } else if (temp_r3_41 >= 0x3C) {
@@ -1110,137 +1045,137 @@ surround:
                 } else {
                     var_r0_42 = *(u16 *)((u8 *)__MIXVolumeTable + ((temp_r3_41 + 0x388) * 2));
                 }
-                temp_r30->f6C = var_r0_42;
+                temp_r30->vCS = var_r0_42;
             }
             var_r29 |= 0x80000000;
 
 done:
-    __MIXRmtResetChannel(arg0->f18);
+    __MIXRmtResetChannel(arg0->index);
     temp_r31 = OSDisableInterrupts();
-    arg0->f92 = (u16) temp_r30->f3C;
-    temp_r3_63 = (u16 *)((u8 *)arg0 + 0x3C);
-    arg0->f94 = 0;
-    temp_r0 = temp_r30->f40;
+    arg0->pb.ve.currentVolume = (u16) temp_r30->v;
+    temp_r3_63 = (u16 *)&arg0->pb.mix;
+    arg0->pb.ve.currentDelta = 0;
+    temp_r0 = temp_r30->vL;
     *temp_r3_63++ = temp_r0;
     if ((s32) temp_r0 != 0) {
         var_r29 |= 1;
     }
     *temp_r3_63 = 0;
-    temp_r0_2 = temp_r30->f44;
+    temp_r0_2 = temp_r30->vR;
     temp_r3_63[1] = temp_r0_2;
     if ((s32) temp_r0_2 != 0) {
         var_r29 |= 2;
     }
     temp_r3_63[2] = 0;
-    temp_r0_3 = temp_r30->f4C;
+    temp_r0_3 = temp_r30->vAL;
     temp_r3_63[3] = temp_r0_3;
     if ((s32) temp_r0_3 != 0) {
         var_r29 |= 0x10000;
     }
     temp_r3_63[4] = 0;
-    temp_r0_4 = temp_r30->f50;
+    temp_r0_4 = temp_r30->vAR;
     temp_r3_63[5] = temp_r0_4;
     if ((s32) temp_r0_4 != 0) {
         var_r29 |= 0x20000;
     }
     temp_r3_63[6] = 0;
-    temp_r0_5 = temp_r30->f58;
+    temp_r0_5 = temp_r30->vBL;
     temp_r3_63[7] = temp_r0_5;
     if ((s32) temp_r0_5 != 0) {
         var_r29 |= 0x200000;
     }
     temp_r3_63[8] = 0;
-    temp_r0_6 = temp_r30->f5C;
+    temp_r0_6 = temp_r30->vBR;
     temp_r3_63[9] = temp_r0_6;
     if ((s32) temp_r0_6 != 0) {
         var_r29 |= 0x400000;
     }
     temp_r3_63[10] = 0;
-    temp_r0_7 = temp_r30->f64;
+    temp_r0_7 = temp_r30->vCL;
     temp_r3_63[11] = temp_r0_7;
     if ((s32) temp_r0_7 != 0) {
         var_r29 |= 0x04000000;
     }
     temp_r3_63[12] = 0;
-    temp_r0_8 = temp_r30->f68;
+    temp_r0_8 = temp_r30->vCR;
     temp_r3_63[13] = temp_r0_8;
     if ((s32) temp_r0_8 != 0) {
         var_r29 |= 0x08000000;
     }
     temp_r3_63[14] = 0;
-    temp_r0_9 = temp_r30->f48;
+    temp_r0_9 = temp_r30->vS;
     temp_r3_63[15] = temp_r0_9;
     if ((s32) temp_r0_9 != 0) {
         var_r29 |= 8;
     }
     temp_r3_63[16] = 0;
-    temp_r0_10 = temp_r30->f54;
+    temp_r0_10 = temp_r30->vAS;
     temp_r3_63[17] = temp_r0_10;
     if ((s32) temp_r0_10 != 0) {
         var_r29 |= 0x80000;
     }
     temp_r3_63[18] = 0;
-    temp_r0_11 = temp_r30->f60;
+    temp_r0_11 = temp_r30->vBS;
     temp_r3_63[19] = temp_r0_11;
     if ((s32) temp_r0_11 != 0) {
         var_r29 |= 0x01000000;
     }
     temp_r3_63[20] = 0;
-    temp_r0_12 = temp_r30->f6C;
+    temp_r0_12 = temp_r30->vCS;
     temp_r3_63[21] = temp_r0_12;
     if ((s32) temp_r0_12 != 0) {
         var_r29 |= 0x20000000;
     }
     temp_r3_63[22] = 0;
-    arg0->f34 = var_r29;
-    arg0->f1C = (s32) (arg0->f1C | 0x112);
-    memset((u8 *)arg0 + 0x102, 0, 0x20);
-    arg0->f100 = 0;
-    arg0->f1C = (s32) (arg0->f1C | 0x03000000);
+    arg0->pb.mixerCtrl = var_r29;
+    arg0->sync = (s32) (arg0->sync | 0x112);
+    memset(&arg0->pb.rmtMix, 0, sizeof(AXPBRMTMIX));
+    arg0->pb.rmtMixerCtrl = 0;
+    arg0->sync = (s32) (arg0->sync | 0x03000000);
     OSRestoreInterrupts(temp_r31);
 }
 #pragma pop
-void MIXReleaseChannel(S80342930 *arg0) {
-    extern u8 *__MIXChannel;
+void MIXReleaseChannel(AXVPB *arg0) {
+    extern MIXChannel *__MIXChannel;
 
-    *(s32 *) (__MIXChannel + arg0->f18 * 0x70) = 0;
+    __MIXChannel[arg0->index].axvpb = NULL;
 }
 
-void MIXSetInput(S80342930 *arg0, s32 arg1) {
-    extern u8 *__MIXChannel;
+void MIXSetInput(AXVPB *arg0, s32 arg1) {
+    extern MIXChannel *__MIXChannel;
     MIXChannel *p;
 
-    p = (MIXChannel *)(__MIXChannel + arg0->f18 * 0x70);
+    p = &__MIXChannel[arg0->index];
     p->input = arg1;
     p->mode |= 0x10000000;
 }
 
-void MIXSetPan(S80342930 *arg0, s32 arg1) {
+void MIXSetPan(AXVPB *arg0, s32 arg1) {
     void __MIXSetPan();
-    extern u8 *__MIXChannel;
+    extern MIXChannel *__MIXChannel;
     MIXChannel *p;
 
-    p = (MIXChannel *)(__MIXChannel + arg0->f18 * 0x70);
+    p = &__MIXChannel[arg0->index];
     p->pan = arg1 < 0 ? 0 : (arg1 > 0x7F ? 0x7F : arg1);
     __MIXSetPan(p);
     p->mode |= 0x40000000;
 }
 
-void MIXSetFader(S80342930 *arg0, s32 arg1) {
-    extern u8 *__MIXChannel;
+void MIXSetFader(AXVPB *arg0, s32 arg1) {
+    extern MIXChannel *__MIXChannel;
     MIXChannel *p;
 
-    p = (MIXChannel *)(__MIXChannel + arg0->f18 * 0x70);
+    p = &__MIXChannel[arg0->index];
     p->fader = arg1;
     p->mode |= 0x40000000;
 }
 
-void __MIXRmtUpdateSettings(s32 arg0, void *arg1);
+void __MIXRmtUpdateSettings(s32 arg0, AXVPB *arg1);
 void MIXUpdateSettings(void) {
     s32 offset, i;
     s32 mixChanged, volumeChanged;
     MIXChannel *entry;
-    T_fn_80344310_entry_f0 *voice;
+    AXVPB *voice;
     u32 flags;
     u16 *p;
 
@@ -1249,8 +1184,8 @@ void MIXUpdateSettings(void) {
         offset = 0;
         for (; i < __MIXMaxVoices; i++) {
             volumeChanged = 0;
-            entry = (MIXChannel *)(__MIXChannel + offset);
-            voice = (T_fn_80344310_entry_f0 *)(entry->axvpb);
+            entry = &__MIXChannel[i];
+            voice = entry->axvpb;
             mixChanged = 0;
             if (voice) {
                 flags = 0;
@@ -1385,12 +1320,12 @@ void MIXUpdateSettings(void) {
                     entry->mode = (entry->mode & ~0x40000000) | 0x80000000;
                 }
                 if (volumeChanged) {
-                    voice->f92 = entry->v;
-                    voice->f94 = (entry->v1 - entry->v) / 96;
-                    voice->f1C |= 0x100;
+                    voice->pb.ve.currentVolume = entry->v;
+                    voice->pb.ve.currentDelta = (entry->v1 - entry->v) / 96;
+                    voice->sync |= 0x100;
                 }
                 if (mixChanged) {
-                    p = (u16 *)((u8 *)voice + 0x3C);
+                    p = (u16 *)&voice->pb.mix;
                     { u16 value = entry->vL; *p++ = value; if (value) flags |= 0x1; }
                     { u16 delta = (entry->vL1 - entry->vL) / 96; *p++ = delta; if (delta) flags |= 0x4; }
                     { u16 value = entry->vR; *p++ = value; if (value) flags |= 0x2; }
@@ -1415,8 +1350,8 @@ void MIXUpdateSettings(void) {
                     { u16 delta = (entry->vBS1 - entry->vBS) / 96; *p++ = delta; if (delta) flags |= 0x02000000; }
                     { u16 value = entry->vCS; *p++ = value; if (value) flags |= 0x20000000; }
                     { u16 delta = (entry->vCS1 - entry->vCS) / 96; *p++ = delta; if (delta) flags |= 0x40000000; }
-                    voice->f34 = flags;
-                    voice->f1C |= 0x12;
+                    voice->pb.mixerCtrl = flags;
+                    voice->sync |= 0x12;
                 }
                 __MIXRmtUpdateSettings(i, voice);
             }
@@ -1425,8 +1360,8 @@ void MIXUpdateSettings(void) {
     }
 }
 
-void MIXRmtSetVolumes(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    s32 idx = arg0->f18;
+void MIXRmtSetVolumes(AXVPB *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    s32 idx = arg0->index;
     s32 *e = (s32 *) ((u8 *) lbl_805706A0 + idx * 0x44);
     s32 v = e[0] | (arg1 & 0xF);
 
@@ -1442,8 +1377,8 @@ void MIXRmtSetVolumes(S80342930 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     e[0] = v;
 }
 
-void MIXRmtSetFader(S80342930 *arg0, s32 arg1, s32 arg2) {
-    s32 *e = (s32 *) &lbl_805706A0[arg0->f18];
+void MIXRmtSetFader(AXVPB *arg0, s32 arg1, s32 arg2) {
+    s32 *e = (s32 *) &lbl_805706A0[arg0->index];
 
     switch (arg1) {
     case 0:
@@ -1463,7 +1398,7 @@ void MIXRmtSetFader(S80342930 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
-void __MIXRmtUpdateSettings(s32 arg0, void *arg1) {
+void __MIXRmtUpdateSettings(s32 arg0, AXVPB *arg1) {
     s32 temp_r0;
     s32 temp_r3;
     u16 temp_r4;
@@ -1529,7 +1464,7 @@ void __MIXRmtUpdateSettings(s32 arg0, void *arg1) {
             temp_r31->f0 = (s32) ((temp_r31->f0 & 0xBFFFFFFF) | 0x80000000);
         }
         temp_r4 = temp_r31->f24;
-        temp_r3_2 = (u16 *)((u8 *)arg1 + 0x102);
+        temp_r3_2 = (u16 *)&arg1->pb.rmtMix;
         *temp_r3_2++ = temp_r4;
         var_r0 = 0;
         if ((s32) temp_r4 != 0) {
@@ -1610,8 +1545,8 @@ void __MIXRmtUpdateSettings(s32 arg0, void *arg1) {
         if (temp_r4_16 != 0) {
             var_r0 |= 0x8000;
         }
-        ((T_fn_80344310_entry_f0 *)arg1)->f100 = var_r0;
-        ((T_fn_80344310_entry_f0 *)arg1)->f1C = (s32) (((s32)((T_fn_80344310_entry_f0 *)arg1)->f1C) | 0x03000000);
+        arg1->pb.rmtMixerCtrl = var_r0;
+        arg1->sync = (s32) (((s32)arg1->sync) | 0x03000000);
     }
 }
 
@@ -1638,11 +1573,6 @@ void __MIXRmtResetChannel(s32 arg0) {
 }
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 /* SI transfer compilation settings. */
 

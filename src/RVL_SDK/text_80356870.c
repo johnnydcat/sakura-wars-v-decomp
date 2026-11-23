@@ -1,27 +1,10 @@
 /* Functions from 0x80356870 to 0x8035731C, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
+#include "revolution/esp.h"
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct V__OSInitPlayTime___OSExpireAlarm { u8 p0[0x8]; s64 f8; } V__OSInitPlayTime___OSExpireAlarm;
-typedef struct V__OSGetPlayTime_0 { u8 p0[0x98]; u32 f98; u32 f9C; } V__OSGetPlayTime_0;
-typedef struct Vfn_80356890_lbl_805707E8 { u8 p0[0x490]; void (*f490)(void); } Vfn_80356890_lbl_805707E8;
-/* S___OSGetPlayTime: first parameter of __OSGetPlayTime */
-#define S___OSGetPlayTime_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u32 f8;
-typedef struct S___OSGetPlayTime { S___OSGetPlayTime_MEMBERS } S___OSGetPlayTime;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_805707E8 T_lbl_805707E8;
 typedef struct T_fn_80357050_params T_fn_80357050_params;
-#define T_lbl_805707E8_MEMBERS \
-    u8 p0[0x480]; \
-    s32 f480; \
-    s16 *f484; \
-    s32 f488; \
-    s16 f48C; \
-    s16 f48E;
-struct T_lbl_805707E8 { T_lbl_805707E8_MEMBERS };
 #define T_fn_80357050_params_MEMBERS \
     u8 p0[0xA]; \
     u8 fA; \
@@ -31,11 +14,6 @@ struct T_lbl_805707E8 { T_lbl_805707E8_MEMBERS };
     u64 f18;
 struct T_fn_80357050_params { T_fn_80357050_params_MEMBERS };
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
-
 s32 OSDisableInterrupts(void);
 
 M2C_UNK OSRestoreInterrupts(s32 arg0);
@@ -43,7 +21,7 @@ M2C_UNK OSRestoreInterrupts(s32 arg0);
 static inline u64 PlayTimeWithGrace(u64 seconds, u64 grace) { return seconds + grace; }
 static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
     s32 ESP_DiGetTicketView(s32, void *);
-    M2C_UNK __OSGetPlayTime(void *, s32 *, s32 *);
+    M2C_UNK __OSGetPlayTime(ESTicketView *, s32 *, s32 *);
     s32 ret = ESP_DiGetTicketView(0, ticket);
     if (ret != -1017) {
         switch (ret) { case 0: ret = __OSGetPlayTime(ticket, type, remain); break; }
@@ -83,11 +61,6 @@ void OSReport(const char *fmt, ...);
 void OSPanic(const char *file, s32 line, const char *fmt, ...);
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
 
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
-
 void OSReturnToMenu(void);
 
 void __OSReturnToMenuForError(void);
@@ -112,7 +85,20 @@ u8 __OSExpireAlarm[48] __attribute__((aligned(8)));
 s64 __OSExpireTime;
 void (*__OSExpireCallback)(void);
 s32 __OSExpireSetExpiredFlag;
-void *__OSExpireAIFade = NULL;
+typedef void (*AIDCallback)(void);
+
+/* the sound fade-out state __OSPlayTimeRebootThread keeps on its stack (names from SMGCommunity/Petari OSPlayTime.c) */
+typedef struct __OSExpireAIFadeStruct {
+    /* 0x000 */ s16 new_ai_buffer[2][48 * 2 * 3];
+    /* 0x480 */ s32 idx_ai_buffer;
+    /* 0x484 */ s16 *src_buffer;
+    /* 0x488 */ u32 frames;
+    /* 0x48C */ s16 aLeft;
+    /* 0x48E */ s16 aRight;
+    /* 0x490 */ AIDCallback gameAIDCallback;
+} __OSExpireAIFadeStruct; /* size 0x494 */
+
+__OSExpireAIFadeStruct *__OSExpireAIFade = NULL;
 char lbl_80435558[17] = "/shared2/expired";
 
 BOOL OSPlayTimeIsLimited(void) {
@@ -126,37 +112,37 @@ void __OSPlayTimeFadeLastAIDCallback(void) {
  M2C_UNK AIInitDMA(void *,s32);
  void (*callback)(void);
  s16 *source;
- u8 *buffer;
+ s16 *buffer;
  s16 *cursor;
  s32 size,remaining;
  f32 decay;
- callback=((Vfn_80356890_lbl_805707E8 *)__OSExpireAIFade)->f490;
+ callback=__OSExpireAIFade->gameAIDCallback;
  if(callback) callback();
- if(((T_lbl_805707E8 *)__OSExpireAIFade)->f488==0) ((T_lbl_805707E8 *)__OSExpireAIFade)->f484=(s16 *)(AIGetDMAStartAddr()+0x80000000);
- if(((u32)((T_lbl_805707E8 *)__OSExpireAIFade)->f488)==1) {
- DCInvalidateRange(((T_lbl_805707E8 *)__OSExpireAIFade)->f484,4);
- ((T_lbl_805707E8 *)__OSExpireAIFade)->f48C=*((T_lbl_805707E8 *)__OSExpireAIFade)->f484++;
- ((T_lbl_805707E8 *)__OSExpireAIFade)->f48E=*((T_lbl_805707E8 *)__OSExpireAIFade)->f484;
+ if(__OSExpireAIFade->frames==0) __OSExpireAIFade->src_buffer=(s16 *)(AIGetDMAStartAddr()+0x80000000);
+ if(__OSExpireAIFade->frames==1) {
+ DCInvalidateRange(__OSExpireAIFade->src_buffer,4);
+ __OSExpireAIFade->aLeft=*__OSExpireAIFade->src_buffer++;
+ __OSExpireAIFade->aRight=*__OSExpireAIFade->src_buffer;
  }
- if(((u32)((T_lbl_805707E8 *)__OSExpireAIFade)->f488)>=1) {
- buffer=(u8 *)__OSExpireAIFade+((T_lbl_805707E8 *)__OSExpireAIFade)->f480*0x240;
- cursor=(s16 *)buffer;
+ if(__OSExpireAIFade->frames>=1) {
+ buffer=__OSExpireAIFade->new_ai_buffer[__OSExpireAIFade->idx_ai_buffer];
+ cursor=buffer;
  size=AIGetDMALength();
  decay=0.995f;
  remaining=size;
  while(remaining!=0) {
  remaining-=4;
- cursor[0]=((T_lbl_805707E8 *)__OSExpireAIFade)->f48C;
- cursor[1]=((T_lbl_805707E8 *)__OSExpireAIFade)->f48E;
+ cursor[0]=__OSExpireAIFade->aLeft;
+ cursor[1]=__OSExpireAIFade->aRight;
  cursor+=2;
- ((T_lbl_805707E8 *)__OSExpireAIFade)->f48C=(f32)((T_lbl_805707E8 *)__OSExpireAIFade)->f48C*decay;
- ((T_lbl_805707E8 *)__OSExpireAIFade)->f48E=(f32)((T_lbl_805707E8 *)__OSExpireAIFade)->f48E*decay;
+ __OSExpireAIFade->aLeft=(f32)__OSExpireAIFade->aLeft*decay;
+ __OSExpireAIFade->aRight=(f32)__OSExpireAIFade->aRight*decay;
  }
  DCFlushRange(buffer,size); AIInitDMA(buffer,size);
- ((T_lbl_805707E8 *)__OSExpireAIFade)->f480++;
- ((T_lbl_805707E8 *)__OSExpireAIFade)->f480&=1;
+ __OSExpireAIFade->idx_ai_buffer++;
+ __OSExpireAIFade->idx_ai_buffer&=1;
  }
- ((T_lbl_805707E8 *)__OSExpireAIFade)->f488++;
+ __OSExpireAIFade->frames++;
 }
 
 s32 __OSWriteExpiredFlag(void) {
@@ -197,7 +183,7 @@ s32 __OSWriteExpiredFlagIfSet(void) {
 
 s32 __OSPlayTimeRebootThread(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    M2C_UNK AIRegisterDMACallback(s32);
+    AIDCallback AIRegisterDMACallback(AIDCallback callback);
     void VIWaitForRetrace(void);
     s32 __OSSetVIForceDimming(s32, u32, u32);
     void VISetBlack(s32);
@@ -205,14 +191,14 @@ s32 __OSPlayTimeRebootThread(void) {
     void __OSPlayTimeFadeLastAIDCallback(void);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
-       u8 buf[0x494] __attribute__((aligned(32)));
+    __OSExpireAIFadeStruct buf __attribute__((aligned(32)));
     s32 intr;
     u32 i;
     u32 level;
 
-    __OSExpireAIFade = buf;
-    memset(buf, 0, 0x494);
-    *(s32 *)((u8 *)__OSExpireAIFade + 0x490) = AIRegisterDMACallback((s32)__OSPlayTimeFadeLastAIDCallback);
+    __OSExpireAIFade = &buf;
+    memset(&buf, 0, sizeof(__OSExpireAIFadeStruct));
+    __OSExpireAIFade->gameAIDCallback = AIRegisterDMACallback(__OSPlayTimeFadeLastAIDCallback);
     for (i = 0; i < 20; i++) {
         level = i / 5 + 1;
         if (level > 7) {
@@ -251,41 +237,41 @@ if (!OSCreateThread((void *)thread,__OSPlayTimeRebootThread,NULL,(void *)((u32)s
 OSResumeThread((void *)thread);
 }
 
-M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
+M2C_UNK __OSGetPlayTime(ESTicketView *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK memcpy(void*,void*,s32);
-    s32 ESP_GetConsumption(u32,u32,void*,s32*);
+    s32 ESP_GetConsumption(ESTicketId ticketID, ESLpEntry *entries, s32 *count);
     s32 count __attribute__((aligned(32)));
-    u32 usage[8][2] __attribute__((aligned(32)));
-    u8 buffer[216] __attribute__((aligned(32)));
+    ESLpEntry usage[8] __attribute__((aligned(32)));
+    ESTicketView buffer __attribute__((aligned(32)));
     s32 last;
     s32 result, i;
     count=0; last=0;
-    if((u32)arg0 & 31) { memcpy(buffer,arg0,216); arg0=buffer; }
-    result=ESP_GetConsumption(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,0,&count);
+    if((u32)arg0 & 31) { memcpy(&buffer,arg0,sizeof(ESTicketView)); arg0=&buffer; }
+    result=ESP_GetConsumption(arg0->ticketID,0,&count);
     if(result>0) goto checked;
     switch(result) {
     case 0:
-        if(count) { result=ESP_GetConsumption(((S___OSGetPlayTime *)arg0)->f4,((S___OSGetPlayTime *)arg0)->f8,usage,&count); switch(result) {case 0: break;} }
+        if(count) { result=ESP_GetConsumption(arg0->ticketID,usage,&count); switch(result) {case 0: break;} }
         break;
     }
 checked:
     if(result==0) {
         for(i=0;i<8;i++) {
-            u32 type=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f98;
+            u32 type=arg0->limits[i].code;
             if(type==1) {
                 *arg1=1;
-                if(!count) { *arg2=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f9C; return result; }
-                if(usage[i][1]>=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f9C) *arg2=0;
-                else *arg2=((V__OSGetPlayTime_0 *)((u8*)arg0+i*8))->f9C-usage[i][1];
+                if(!count) { *arg2=arg0->limits[i].limit; return result; }
+                if(usage[i].limit>=arg0->limits[i].limit) *arg2=0;
+                else *arg2=arg0->limits[i].limit-usage[i].limit;
                 return result;
             }
             if(type) last=i+1;
         }
         if(last==0) { *arg1=0; *arg2=-1; return result; }
         last--;
-        if(((V__OSGetPlayTime_0 *)((u8*)arg0+last*8))->f98==4) {
-            *arg1=4; *arg2=((V__OSGetPlayTime_0 *)((u8*)arg0+last*8))->f9C;
-            if(count) *arg2-=usage[last][1];
+        if(arg0->limits[last].code==4) {
+            *arg1=4; *arg2=arg0->limits[last].limit;
+            if(count) *arg2-=usage[last].limit;
         } else *arg1=9;
     }
     return result;
@@ -297,7 +283,7 @@ void __OSInitPlayTime(void) {
  s32 ESP_InitLib(void);
  void ESP_CloseLib(void);
  s32 ESP_DiGetTicketView(s32,void *);
- M2C_UNK __OSGetPlayTime(void *,s32 *,s32 *);
+ M2C_UNK __OSGetPlayTime(ESTicketView *,s32 *,s32 *);
  void OSPanic(const char *,s32,const char *,...);
  void OSReport(const char *,...);
  u8 ticket[0xD8] __attribute__((aligned(32)));
@@ -336,7 +322,7 @@ void __OSRelaunchTitle(s32 arg0) {
  s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);
  s32 ESP_DiGetTicketView(s32,void*);BOOL OSPlayTimeIsLimited(void);
  s32 ESP_GetTicketViews(u64,void*,u32*);s32 ESP_LaunchTitle(u64,void*);
- M2C_UNK __OSGetPlayTime(void*,s32*,s32*);
+ M2C_UNK __OSGetPlayTime(ESTicketView*,s32*,s32*);
  u8 flags[32];
  u64 title[4] __attribute__((aligned(32)));
  u32 count=1;

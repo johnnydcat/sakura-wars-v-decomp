@@ -1,101 +1,16 @@
 /* Functions from 0x802A6DE0 to 0x802A7840, a part of text_802A6A80.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S_GetPriority_802A6DE0: first parameter of GetPriority */
-#define S_GetPriority_802A6DE0_MEMBERS \
-    u8 p0[0x50]; \
-    s32 f50; \
-    u8 p54[0x44]; \
-    u8 f98;
-typedef struct S_GetPriority_802A6DE0 { S_GetPriority_802A6DE0_MEMBERS } S_GetPriority_802A6DE0;
-/* S802A7230: first parameter of detail_AppendSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound */
-#define S802A7230_MEMBERS \
-    s32 f0; \
-    u8 p4[0xC]; \
-    s32 f10; \
-    u8 p14[0x10]; \
-    s32 f24;
-typedef struct S802A7230 { S802A7230_MEMBERS } S802A7230;
-/* S802A7530: first parameter of detail_SetPlayableSoundLimit__Q34nw4r3snd11SoundPlayerFi */
-#define S802A7530_MEMBERS \
-    u8 p0[0x28]; \
-    s32 f28;
-typedef struct S802A7530 { S802A7530_MEMBERS } S802A7530;
-/* S802A7540: first parameter of detail_CanPlaySound__Q34nw4r3snd11SoundPlayerFi */
-#define S802A7540_MEMBERS \
-    s32 f0; \
-    u8 p4[0xC]; \
-    u8 *f10; \
-    u8 p14[0x10]; \
-    s32 f24;
-typedef struct S802A7540 { S802A7540_MEMBERS } S802A7540;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8048C238 T_lbl_8048C238;
-typedef struct T_fn_802A6F80_arg0 T_fn_802A6F80_arg0;
-typedef struct T_fn_802A7080_arg0 T_fn_802A7080_arg0;
-typedef struct T_fn_802A7230_obj T_fn_802A7230_obj;
-typedef struct T_fn_802A7540_node T_fn_802A7540_node;
-typedef struct T_fn_802A7620_arg1 T_fn_802A7620_arg1;
-typedef struct T_fn_802A7740_arg1 T_fn_802A7740_arg1;
-typedef struct T_fn_802A7080_arg0_f10 T_fn_802A7080_arg0_f10;
-#define T_lbl_8048C238_MEMBERS \
-    s32 f0; \
-    u8 *f4;
-struct T_lbl_8048C238 { T_lbl_8048C238_MEMBERS };
-#define T_fn_802A6F80_arg0_MEMBERS \
-    u8 unused;
-struct T_fn_802A6F80_arg0 { T_fn_802A6F80_arg0_MEMBERS };
-#define T_fn_802A7080_arg0_MEMBERS \
-    u8 p0[0xC]; \
-    u32 fC; \
-    struct T_fn_802A7080_arg0_f10 *f10;
-struct T_fn_802A7080_arg0 { T_fn_802A7080_arg0_MEMBERS };
-#define T_fn_802A7230_obj_MEMBERS \
-    struct T_fn_802A7230_obj *f0; \
-    u8 p4[0x4C]; \
-    s32 f50; \
-    u8 p54[0x44]; \
-    u8 f98;
-struct T_fn_802A7230_obj { T_fn_802A7230_obj_MEMBERS };
-#define T_fn_802A7540_node_MEMBERS \
-    u8 p0[0x50]; \
-    s32 f50; \
-    u8 p54[0x44]; \
-    u8 f98;
-struct T_fn_802A7540_node { T_fn_802A7540_node_MEMBERS };
-#define T_fn_802A7620_arg1_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_802A7620_arg1 { T_fn_802A7620_arg1_MEMBERS };
-#define T_fn_802A7740_arg1_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_802A7740_arg1 { T_fn_802A7740_arg1_MEMBERS };
-#define T_fn_802A7080_arg0_f10_MEMBERS \
-    u8 unused;
-struct T_fn_802A7080_arg0_f10 { T_fn_802A7080_arg0_f10_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_802A6F80_arg0_2 T_fn_802A6F80_arg0_2;
-typedef struct T_fn_802A7230_obj_2 T_fn_802A7230_obj_2;
-typedef struct T_fn_802A7080_p14 T_fn_802A7080_p14;
-#define T_fn_802A6F80_arg0_2_MEMBERS \
-    u8 unused;
-struct T_fn_802A6F80_arg0_2 { T_fn_802A6F80_arg0_2_MEMBERS };
-#define T_fn_802A7230_obj_2_MEMBERS \
-    u8 unused;
-struct T_fn_802A7230_obj_2 { T_fn_802A7230_obj_2_MEMBERS };
-#define T_fn_802A7080_p14_MEMBERS \
-    u8 unused;
-struct T_fn_802A7080_p14 { T_fn_802A7080_p14_MEMBERS };
+#include "nw4r/snd_BasicSound.h"
+#include "nw4r/snd_PlayerHeap.h"
 
 u8 lbl_8048C228[0x10] = { 0 };
-u8 lbl_8048C238[0x608] = { 0 };
+u8 lbl_8048C238[0x608] = { 0 }; /* SndLinkList[0x80]: detail_SortPriorityList's per-priority lists */
 
 /* .sbss, in definition order */
 s8 lbl_805701A8 = 0; /* detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv's static table initialised flag */
 
-static inline s32 GetPriority(void *obj) {
-    s32 sum = ((S_GetPriority_802A6DE0 *)obj)->f98 + ((S_GetPriority_802A6DE0 *)obj)->f50;
+static inline s32 GetPriority(BasicSound *obj) {
+    s32 sum = obj->mPriority + obj->mAmbientParam.priority;
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
@@ -112,59 +27,53 @@ struct TaskObj {
     virtual void update();
 };
 
-struct TaskQueue {
-    s32 count;
-    u8 pad04[0xC];
-    u8 *list;
-    u8 pad14[0x10];
-    s32 target;
-    s32 limit;
-};
+extern "C" M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(SndLinkList *, SndLinkListIterator *, SndLinkListNode *);
+extern "C" M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(SndLinkList *, SndLinkListNode *);
+extern "C" M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(SndLinkList *, SndLinkListIterator *);
+extern "C" s32 detail_AppendSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(SoundPlayer *, BasicSound *);
 
-extern "C" s32 detail_AppendSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(s32, void *);
-
-extern "C" void AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(void *,s32);
+extern "C" void AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(BasicSound *,SoundPlayer *);
 extern "C" s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 extern "C" M2C_UNK OSLockMutex(s32);
 extern "C" M2C_UNK OSUnlockMutex(s32);
 #pragma cplusplus reset
 
-void *__ct__Q34nw4r3snd11SoundPlayerFv();
+void *__ct__Q34nw4r3snd11SoundPlayerFv(SoundPlayer *arg0);
 
-void *__ct__Q34nw4r3snd11SoundPlayerFv(struct { s32 unk0; void *unk4; void *unk8; s32 unkC; void *unk10; void *unk14; s32 unk18; void *unk1C; void *unk20; s32 unk24; s32 unk28; f32 unk2C; f32 unk30; s32 unk34; f32 unk38; s32 unk3C; f32 unk40; f32 unk44; f32 unk48; f32 unk4C; f32 unk50; f32 unk54; f32 unk58; f32 unk5C; f32 unk60; } *arg0) {
+void *__ct__Q34nw4r3snd11SoundPlayerFv(SoundPlayer *arg0) {
 
-    void *p4;
-    void *p10;
-    void *p1C;
+    SndLinkListNode *p4;
+    SndLinkListNode *p10;
+    SndLinkListNode *p1C;
 
-    p4 = &arg0->unk4;
-    p10 = &arg0->unk10;
-    p1C = &arg0->unk1C;
-    arg0->unk0 = 0;
-    arg0->unk4 = p4;
-    arg0->unk8 = p4;
-    arg0->unkC = 0;
-    arg0->unk10 = p10;
-    arg0->unk14 = p10;
-    arg0->unk18 = 0;
-    arg0->unk1C = p1C;
-    arg0->unk20 = p1C;
-    arg0->unk24 = 1;
-    arg0->unk28 = 0x7FFFFFFF;
-    arg0->unk2C = 1.0f;
-    arg0->unk30 = 0.0f;
-    arg0->unk34 = 1;
-    arg0->unk38 = 1.0f;
-    arg0->unk3C = 0;
-    arg0->unk40 = 0.0f;
-    arg0->unk54 = 0.0f;
-    arg0->unk44 = 1.0f;
-    arg0->unk48 = 1.0f;
-    arg0->unk4C = 1.0f;
-    arg0->unk50 = 1.0f;
-    arg0->unk58 = 0.0f;
-    arg0->unk5C = 0.0f;
-    arg0->unk60 = 0.0f;
+    p4 = &arg0->mSoundList.mNode;
+    p10 = &arg0->mPriorityList.mNode;
+    p1C = &arg0->mHeapList.mNode;
+    arg0->mSoundList.mSize = 0;
+    arg0->mSoundList.mNode.mNext = p4;
+    arg0->mSoundList.mNode.mPrev = p4;
+    arg0->mPriorityList.mSize = 0;
+    arg0->mPriorityList.mNode.mNext = p10;
+    arg0->mPriorityList.mNode.mPrev = p10;
+    arg0->mHeapList.mSize = 0;
+    arg0->mHeapList.mNode.mNext = p1C;
+    arg0->mHeapList.mNode.mPrev = p1C;
+    arg0->mPlayableCount = 1;
+    arg0->mPlayableLimit = 0x7FFFFFFF;
+    arg0->mVolume = 1.0f;
+    arg0->mLpfFreq = 0.0f;
+    arg0->mOutputLineFlag = 1;
+    arg0->mMainOutVolume = 1.0f;
+    arg0->mBiquadType = 0;
+    arg0->mBiquadValue = 0.0f;
+    arg0->mMainSend = 0.0f;
+    arg0->mRemoteOutVolume[0] = 1.0f;
+    arg0->mRemoteOutVolume[1] = 1.0f;
+    arg0->mRemoteOutVolume[2] = 1.0f;
+    arg0->mRemoteOutVolume[3] = 1.0f;
+    arg0->mFxSend[0] = 0.0f;
+    arg0->mFxSend[1] = 0.0f;
+    arg0->mFxSend[2] = 0.0f;
 }
 
 void fn_802A6E70(void *arg0);
@@ -189,91 +98,84 @@ void *fn_802A6E90(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void Update__Q34nw4r3snd11SoundPlayerFv(void *arg0) {
+void Update__Q34nw4r3snd11SoundPlayerFv(SoundPlayer *arg0) {
     M2C_UNK Update__Q44nw4r3snd6detail10BasicSoundFv(void *);
-    M2C_UNK detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(void *);
+    M2C_UNK detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(SoundPlayer *);
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    u8 *next;
-    u8 *cur;
-    u8 *end;
+    SndLinkListNode *next;
+    SndLinkListNode *cur;
+    SndLinkListNode *end;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    end = (u8 *) arg0 + 4;
-    next = *(u8 **) end;
+    end = &arg0->mSoundList.mNode;
+    next = end->mNext;
     while (next != end) {
         cur = next;
-        next = *(u8 **) next;
-        Update__Q44nw4r3snd6detail10BasicSoundFv(cur - 0xF8);
+        next = next->mNext;
+        Update__Q44nw4r3snd6detail10BasicSoundFv((u8 *)cur - 0xF8); /* container of mSoundPlayerPlayLink */
     }
     detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(arg0);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 
-f32 GetRemoteOutVolume__Q34nw4r3snd11SoundPlayerCFi(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x44);
+f32 GetRemoteOutVolume__Q34nw4r3snd11SoundPlayerCFi(const SoundPlayer *arg0, s32 arg1) {
+    return arg0->mRemoteOutVolume[arg1];
 }
 
-void detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(s32 arg0, void *arg1) {
-    typedef struct {
-        char *p;
-    } Iter;
+void detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(SoundPlayer *arg0, BasicSound *arg1) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(s32, s32 *, s32);
-    M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(s32, s32);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    Iter pos;
-    s32 node;
-    Iter it;
+    SndLinkListIterator pos;
+    SndLinkListNode *node;
+    SndLinkListIterator it;
     s32 a;
     s32 b;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    node = (s32) arg1 + 0x100;
-    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(arg0 + 0xC, node);
+    node = &arg1->mSoundPlayerPriorityLink;
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(&arg0->mPriorityList, node);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    for (it = M2C_FIELD(arg0, Iter *, 0x10); it.p != (char *) (arg0 + 0x10); it.p = *(char **) it.p) {
-        a = GetPriority(it.p - 0x100);
+    for (it = *(SndLinkListIterator *)&arg0->mPriorityList.mNode; it.mPointer != &arg0->mPriorityList.mNode; it = *(SndLinkListIterator *)it.mPointer) {
+        a = GetPriority((BasicSound *)((u8 *)it.mPointer - 0x100)); /* container of mSoundPlayerPriorityLink */
         b = GetPriority(arg1);
         if (b < a) {
             break;
         }
     }
     pos = it;
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(arg0 + 0xC, (s32 *) &pos, node);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mPriorityList, &pos, node);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 
-M2C_UNK detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(void *self);
-M2C_UNK detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(void *self) {
+M2C_UNK detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(SoundPlayer *self);
+M2C_UNK detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(SoundPlayer *self) {
     M2C_UNK __construct_array(void *, void *, void *, s32, s32);
     M2C_UNK __register_global_object(void *, void *, void *);
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(s32, s32 *);
-    M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(s32, s32 *, s32);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
     void fn_802A7210(void);
     extern u8 lbl_8048C238[];
     extern u8 lbl_8048C228[];
     extern s8 lbl_805701A8;
-    u8 *arg0 = self;
-    u8 *p14;
-    u8 *p10;
-    u8 *pC;
-    u8 *p8;
-    u8 *tbl;
-    u8 *e;
-    u8 *node;
-    u8 *node2;
+    SoundPlayer *arg0 = self;
+    SndLinkListIterator p14;
+    SndLinkListIterator p10;
+    SndLinkListIterator pC;
+    SndLinkListIterator p8;
+    SndLinkList *tbl;
+    SndLinkList *e;
+    SndLinkListNode *node;
+    SndLinkListNode *node2;
     s32 v;
     s32 i;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (((T_fn_802A7080_arg0 *)arg0)->fC < 2) {
+    if (arg0->mPriorityList.mSize < 2) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return;
     }
@@ -282,24 +184,24 @@ M2C_UNK detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFv(void *self) {
         __register_global_object(0, fn_802A7210, lbl_8048C228);
         lbl_805701A8 = 1;
     }
-    tbl = lbl_8048C238;
-    while (((s32)((T_fn_802A7080_arg0 *)arg0)->fC) != 0) {
-        node = ((u8 *)((T_fn_802A7080_arg0 *)arg0)->f10);
-        p14 = node;
-        Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((s32)(arg0 + 0xC), (s32 *)&p14);
-        v = node[-0x68] + M2C_FIELD(node, s32 *, -0xB0);
+    tbl = (SndLinkList *)lbl_8048C238;
+    while ((s32)arg0->mPriorityList.mSize != 0) {
+        node = arg0->mPriorityList.mNode.mNext;
+        p14.mPointer = node;
+        Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(&arg0->mPriorityList, &p14);
+        v = ((BasicSound *)((u8 *)node - 0x100))->mPriority + ((BasicSound *)((u8 *)node - 0x100))->mAmbientParam.priority;
         v = v > 0x7F ? 0x7F : (v < 0 ? 0 : v);
-        p10 = tbl + v * 0xC + 4;
-        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((s32)(tbl + v * 0xC), (s32 *)&p10, (s32)node);
+        p10.mPointer = &tbl[v].mNode;
+        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&tbl[v], &p10, node);
     }
-    for (i = 0, e = lbl_8048C238; i < 0x80; i++, e += 0xC) {
-        if (((T_lbl_8048C238 *)e)->f0 != 0) {
-            while (((T_lbl_8048C238 *)e)->f0 != 0) {
-                node2 = ((T_lbl_8048C238 *)e)->f4;
-                pC = node2;
-                Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((s32)e, (s32 *)&pC);
-                p8 = arg0 + 0x10;
-                Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((s32)(arg0 + 0xC), (s32 *)&p8, (s32)node2);
+    for (i = 0, e = (SndLinkList *)lbl_8048C238; i < 0x80; i++, e++) {
+        if (e->mSize != 0) {
+            while (e->mSize != 0) {
+                node2 = e->mNode.mNext;
+                pC.mPointer = node2;
+                Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(e, &pC);
+                p8.mPointer = &arg0->mPriorityList.mNode;
+                Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mPriorityList, &p8, node2);
             }
         }
     }
@@ -317,27 +219,25 @@ void fn_802A7210(void) {
 #pragma cplusplus on
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 detail_AppendSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(s32 arg0, void *arg1) {
-M2C_UNK OSLockMutex(s32); M2C_UNK OSUnlockMutex(s32);
-M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(s32,s32*,s32); void AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(void *,s32);
-s32 spC; s32 sp8; s32 priority; u8 *obj;  s32 a,b; s32 sum;
+s32 detail_AppendSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(SoundPlayer *arg0, BasicSound *arg1) {
+SndLinkListIterator spC; SndLinkListIterator sp8; s32 priority; BasicSound *obj; s32 a,b; s32 sum;
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 priority=GetPriority(arg1);
-if(((S802A7230 *)arg0)->f24==0) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
-while(((S802A7230 *)arg0)->f0>=((S802A7230 *)arg0)->f24) {
-obj=(u8*)(((S802A7230 *)arg0)->f10-0x100);
+if(arg0->mPlayableCount==0) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
+while((s32)arg0->mSoundList.mSize>=arg0->mPlayableCount) {
+obj=(BasicSound *)((u8 *)arg0->mPriorityList.mNode.mNext-0x100); /* container of mSoundPlayerPriorityLink */
 if(!obj) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
 if(priority<GetPriority(obj)) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 0;}
 ((TaskObj*)obj)->update();
 }
-spC=arg0+4; Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(arg0,&spC,(s32)arg1+0xF8);
+spC.mPointer=&arg0->mSoundList.mNode; Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mSoundList,&spC,&arg1->mSoundPlayerPlayLink);
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-for(obj=(u8 *)((S802A7230 *)arg0)->f10;obj!=(u8*)arg0+0x10;obj=((u8*)((T_fn_802A7230_obj *)obj)->f0)) {
-sum=M2C_FIELD(obj,u8*,-0x68)+M2C_FIELD(obj,s32*,-0xB0); a=sum>127?127:(sum<0?0:sum);
-sum=((T_fn_802A7230_obj *)arg1)->f98+((T_fn_802A7230_obj *)arg1)->f50; b=sum>127?127:(sum<0?0:sum);
+for(obj=(BasicSound *)arg0->mPriorityList.mNode.mNext;obj!=(BasicSound *)&arg0->mPriorityList.mNode;obj=(BasicSound *)((SndLinkListNode *)obj)->mNext) { /* obj walks the links here */
+sum=((BasicSound *)((u8 *)obj-0x100))->mPriority+((BasicSound *)((u8 *)obj-0x100))->mAmbientParam.priority; a=sum>127?127:(sum<0?0:sum);
+sum=arg1->mPriority+arg1->mAmbientParam.priority; b=sum>127?127:(sum<0?0:sum);
 if(b<a) break;
 }
-sp8=(s32)obj; Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(arg0+0xC,&sp8,(s32)arg1+0x100);
+sp8.mPointer=(SndLinkListNode *)obj; Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mPriorityList,&sp8,&arg1->mSoundPlayerPriorityLink);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(arg1,arg0);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
@@ -346,57 +246,56 @@ return 1;
 #pragma cplusplus reset
 #pragma global_optimizer reset
 
-void detail_RemoveSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(s32 arg0, s32 arg1) {
-    M2C_UNK DetachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(s32, s32);
+void detail_RemoveSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(SoundPlayer *arg0, BasicSound *arg1) {
+    M2C_UNK DetachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(BasicSound *, SoundPlayer *);
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(s32, s32);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(arg0 + 0xC, arg1 + 0x100);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(&arg0->mPriorityList, &arg1->mSoundPlayerPriorityLink);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(arg0, arg1 + 0xF8);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(&arg0->mSoundList, &arg1->mSoundPlayerPlayLink);
     DetachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(arg1, arg0);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 
 #pragma cplusplus on
-extern "C" void SetPlayableSoundCount__Q34nw4r3snd11SoundPlayerFi(TaskQueue *arg0, s32 arg1) {
+extern "C" void SetPlayableSoundCount__Q34nw4r3snd11SoundPlayerFi(SoundPlayer *arg0, s32 arg1) {
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    arg0->target = arg1 > arg0->limit ? arg0->limit : (arg1 < 0 ? 0 : arg1);
-    while (arg0->count > arg0->target) {
-        ((TaskObj *) (arg0->list - 0x100))->update();
+    arg0->mPlayableCount = arg1 > arg0->mPlayableLimit ? arg0->mPlayableLimit : (arg1 < 0 ? 0 : arg1);
+    while ((s32)arg0->mSoundList.mSize > arg0->mPlayableCount) {
+        ((TaskObj *) ((u8 *)arg0->mPriorityList.mNode.mNext - 0x100))->update(); /* the lowest-priority sound */
     }
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 #pragma cplusplus reset
 
-void detail_SetPlayableSoundLimit__Q34nw4r3snd11SoundPlayerFi(S802A7530 *arg0, s32 arg1) {
-    arg0->f28 = arg1;
+void detail_SetPlayableSoundLimit__Q34nw4r3snd11SoundPlayerFi(SoundPlayer *arg0, s32 arg1) {
+    arg0->mPlayableLimit = arg1;
 }
 
-s32 detail_CanPlaySound__Q34nw4r3snd11SoundPlayerFi(S802A7540 *arg0, s32 arg1) {
+s32 detail_CanPlaySound__Q34nw4r3snd11SoundPlayerFi(SoundPlayer *arg0, s32 arg1) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    u8 *node;
+    BasicSound *node;
     s32 val;
     s32 limit;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (arg0->f24 == 0) {
+    if (arg0->mPlayableCount == 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 0;
     }
-    if (arg0->f0 >= arg0->f24) {
-        node = arg0->f10 - 0x100;
+    if ((s32)arg0->mSoundList.mSize >= arg0->mPlayableCount) {
+        node = (BasicSound *)((u8 *)arg0->mPriorityList.mNode.mNext - 0x100); /* container of mSoundPlayerPriorityLink */
         if (node == NULL) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             return 0;
         }
-        val = ((T_fn_802A7540_node *)node)->f98 + ((T_fn_802A7540_node *)node)->f50;
+        val = node->mPriority + node->mAmbientParam.priority;
         limit = val > 0x7F ? 0x7F : (val < 0 ? 0 : val);
         if (arg1 < limit) {
             OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
@@ -407,41 +306,39 @@ s32 detail_CanPlaySound__Q34nw4r3snd11SoundPlayerFi(S802A7540 *arg0, s32 arg1) {
     return 1;
 }
 
-void detail_AppendPlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10PlayerHeap(s32 arg0, T_fn_802A7620_arg1 *arg1) {
+void detail_AppendPlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10PlayerHeap(SoundPlayer *arg0, PlayerHeap *arg1) {
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(s32, s32 *, s32);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    s32 sp8;
+    SndLinkListIterator sp8;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    arg1->f8 = arg0;
-    sp8 = arg0 + 0x1C;
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(arg0 + 0x18, &sp8, (s32) arg1 + 0x18);
+    arg1->mPlayer = arg0;
+    sp8.mPointer = &arg0->mHeapList.mNode;
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mHeapList, &sp8, (SndLinkListNode *)&arg1->mLinkNext);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 
-s32 detail_AllocPlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(s32 arg0, s32 arg1) {
-    M2C_UNK AttachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(s32, s32);
-    M2C_UNK Clear__Q44nw4r3snd6detail10PlayerHeapFv(s32);
-    M2C_UNK AttachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(s32, s32);
+PlayerHeap *detail_AllocPlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(SoundPlayer *arg0, BasicSound *arg1) {
+    M2C_UNK AttachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(BasicSound *, PlayerHeap *);
+    M2C_UNK Clear__Q44nw4r3snd6detail10PlayerHeapFv(PlayerHeap *);
+    M2C_UNK AttachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(PlayerHeap *, BasicSound *);
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(s32, s32 *);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    s32 sp8;
-    s32 temp_r31;
-    s32 temp_r5;
+    SndLinkListIterator sp8;
+    PlayerHeap *temp_r31;
+    SndLinkListNode *temp_r5;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (*(s32 *) (arg0 + 0x18) == 0) {
+    if (arg0->mHeapList.mSize == 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 0;
     }
-    temp_r5 = *(s32 *) (arg0 + 0x1C);
-    sp8 = temp_r5;
-    temp_r31 = temp_r5 - 0x18;
-    Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(arg0 + 0x18, &sp8);
+    temp_r5 = arg0->mHeapList.mNode.mNext;
+    sp8.mPointer = temp_r5;
+    temp_r31 = (PlayerHeap *)((u8 *)temp_r5 - 0x18); /* container of the heap link */
+    Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(&arg0->mHeapList, &sp8);
     AttachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(temp_r31, arg1);
     AttachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(arg1, temp_r31);
     Clear__Q44nw4r3snd6detail10PlayerHeapFv(temp_r31);
@@ -449,26 +346,25 @@ s32 detail_AllocPlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicS
     return temp_r31;
 }
 
-void detail_FreePlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(s32 arg0, T_fn_802A7740_arg1 *arg1) {
-    M2C_UNK DetachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(void *, s32);
-    M2C_UNK DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(s32, void *);
+void detail_FreePlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(SoundPlayer *arg0, BasicSound *arg1) {
+    M2C_UNK DetachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(BasicSound *, PlayerHeap *);
+    M2C_UNK DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(PlayerHeap *, BasicSound *);
     s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-    M2C_UNK Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(s32, s32 *, s32);
     M2C_UNK OSLockMutex(s32);
     M2C_UNK OSUnlockMutex(s32);
-    s32 sp8;
-    s32 temp_r31;
+    SndLinkListIterator sp8;
+    PlayerHeap *temp_r31;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    temp_r31 = arg1->f4;
-    if (temp_r31 == 0) {
+    temp_r31 = arg1->mPlayerHeap;
+    if (temp_r31 == NULL) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return;
     }
     DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(temp_r31, arg1);
     DetachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(arg1, temp_r31);
-    sp8 = arg0 + 0x1C;
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(arg0 + 0x18, &sp8, temp_r31 + 0x18);
+    sp8.mPointer = &arg0->mHeapList.mNode;
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&arg0->mHeapList, &sp8, (SndLinkListNode *)&temp_r31->mLinkNext);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
 

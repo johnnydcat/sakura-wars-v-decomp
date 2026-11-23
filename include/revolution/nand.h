@@ -16,13 +16,24 @@ typedef struct NANDFileInfo {
     u8 mark;
 } NANDFileInfo;
 
+/* a file's owner and permissions (NANDGetStatus) */
+typedef struct NANDStatus {
+    /* 0x0 */ u32 ownerId;
+    /* 0x4 */ u16 groupId;
+    /* 0x6 */ u8 attribute;
+    /* 0x7 */ u8 permission;
+} NANDStatus;
+
+struct NANDCommandBlock;
+typedef void (*NANDCallback)(s32 result, struct NANDCommandBlock *block);
+
 typedef struct NANDCommandBlock {
     void* userData;
-    void* callback;
-    void* fileInfo;
-    void* bytes;
-    void* inodes;
-    void* status;
+    NANDCallback callback;
+    NANDFileInfo* fileInfo;
+    u32* bytes;
+    u32* inodes;
+    NANDStatus* status;
     u32 ownerId;
     u16 groupId;
     u8 nextStage;
@@ -51,5 +62,21 @@ typedef struct NANDCommandBlock {
     const char** dir;
     BOOL simpleFlag;
 } NANDCommandBlock;
+
+#define NAND_BANNER_SIGNATURE 0x5749424E
+#define NAND_BANNER_TEXTURE_SIZE (192 * 64 * 2)
+#define NAND_BANNER_ICON_SIZE (48 * 48 * 2)
+#define NAND_BANNER_COMMENT_SIZE 32
+
+/* the save-data banner (banner.bin) NANDInitBanner fills in; layout as in Petari's revolution/nand.h (CC0) */
+typedef struct NANDBanner {
+    /* 0x0000 */ u32 signature;
+    /* 0x0004 */ u32 flag;
+    /* 0x0008 */ u16 iconSpeed;
+    /* 0x000A */ u8 reserved[22];
+    /* 0x0020 */ u16 comment[2][NAND_BANNER_COMMENT_SIZE];
+    /* 0x0060 */ u8 bannerTexture[NAND_BANNER_TEXTURE_SIZE];
+    /* 0x6060 */ u8 iconTexture[8][NAND_BANNER_ICON_SIZE];
+} NANDBanner; /* size 0xF0A0 */
 
 #endif

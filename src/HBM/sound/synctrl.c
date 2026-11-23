@@ -94,22 +94,22 @@ void __HBMSYNResetAllControllers(HBMSYNSYNTH *synth) {
 #pragma opt_propagation off
 static void __HBMSYNNoteOn__FP11HBMSYNSYNTHUcUcUc(HBMSYNSYNTH *synth, u8 midiChannel, u8 keyNum, u8 keyVel) {
     s32 keyOffset;
-    u8 *row;                               /* &synth->voice[midiChannel][0] */
+    HBMSYNVOICE **row;
     AXVPB *axvpb;
     s32 index;
     HBMSYNVOICE *voice;
     WTREGION *region;
     WTSAMPLE *sample;
-    u8 *q;
+    HBMSYNVOICE **slot;
     s32 found;
     u16 regionIndex;
 
     if (keyVel != 0) {
         keyOffset = keyNum << 2;
-        row = (u8 *)((u32)synth + (midiChannel << 9) + 0x408);
-        if (*(HBMSYNVOICE **)(row + keyOffset) != NULL) {
-            __HBMSYNSetVoiceToRelease(*(HBMSYNVOICE **)(row + keyOffset));
-            *(HBMSYNVOICE **)(row + keyOffset) = NULL;
+        row = synth->voice[midiChannel];
+        if (*(HBMSYNVOICE **)((u8 *)row + keyOffset) != NULL) {
+            __HBMSYNSetVoiceToRelease(*(HBMSYNVOICE **)((u8 *)row + keyOffset));
+            *(HBMSYNVOICE **)((u8 *)row + keyOffset) = NULL;
         }
         axvpb = AXAcquireVoice(0x1F, __HBMSYNClearVoiceReferences, (u32)synth);
         if (axvpb == NULL) return;
@@ -134,7 +134,7 @@ static void __HBMSYNNoteOn__FP11HBMSYNSYNTHUcUcUc(HBMSYNSYNTH *synth, u8 midiCha
                 found = 1;
             }
             if (found != 0) {
-                *(HBMSYNVOICE **)(row + keyOffset) = voice;
+                *(HBMSYNVOICE **)((u8 *)row + keyOffset) = voice;
                 synth->notes++;
                 __HBMSYNSetupPitch(voice);
                 __HBMSYNSetupVolume(voice);
@@ -157,11 +157,10 @@ static void __HBMSYNNoteOn__FP11HBMSYNSYNTHUcUcUc(HBMSYNSYNTH *synth, u8 midiCha
         AXFreeVoice(axvpb);
     } else {
         /* note on with velocity 0: note off */
-        row = (u8 *)synth + (midiChannel << 9);
-        q = row + (keyNum << 2);
-        if (((HBMSYNSYNTH *)q)->voice[0][0] != NULL) {
-            __HBMSYNSetVoiceToRelease(((HBMSYNSYNTH *)q)->voice[0][0]);
-            ((HBMSYNSYNTH *)q)->voice[0][0] = NULL;
+        slot = &synth->voice[midiChannel][keyNum];
+        if (*slot != NULL) {
+            __HBMSYNSetVoiceToRelease(*slot);
+            *slot = NULL;
         }
     }
 }
@@ -173,15 +172,14 @@ static void __HBMSYNMidiIn__FP11HBMSYNSYNTHPUc(HBMSYNSYNTH *synth, u8 *input) {
     s32 midiChannel = input[0] & 15;
     u8 key = input[1];
     u8 value;
-    void *p;
+    HBMSYNVOICE **p;
 
     switch ((u8)command) {
     case 8: /* note off */
-        p = (u8 *)synth + ((u8)midiChannel << 9);
-        p = (u8 *)p + ((u8)key * 4);
-        if (((HBMSYNSYNTH *)p)->voice[0][0]) {
-            __HBMSYNSetVoiceToRelease(((HBMSYNSYNTH *)p)->voice[0][0]);
-            ((HBMSYNSYNTH *)p)->voice[0][0] = NULL;
+        p = &synth->voice[(u8)midiChannel][key];
+        if (*p) {
+            __HBMSYNSetVoiceToRelease(*p);
+            *p = NULL;
         }
         break;
     case 9: /* note on */

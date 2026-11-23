@@ -1,41 +1,12 @@
 /* Functions from 0x80312ED0 to 0x80313764, split off text_80312ED0.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S80313160_gx: pointer type inferred from use (tinf): GXAbortFrame:gx */
-#define S80313160_gx_MEMBERS \
-    u8 p0[0x5FA]; \
-    u8 f5FA; \
-    u8 p5FB[0x1]; \
-    u32 f5FC;
-typedef struct S80313160_gx { S80313160_gx_MEMBERS } S80313160_gx;
-/* S803133F0_gx: pointer type inferred from use (tinf): GXPixModeSync:gx */
-#define S803133F0_gx_MEMBERS \
-    u8 p0[0x2]; \
-    u16 f2; \
-    u8 p4[0x228]; \
-    u32 f22C;
-typedef struct S803133F0_gx { S803133F0_gx_MEMBERS } S803133F0_gx;
-/* S_GXSetMisc_gx: pointer type inferred from use (tinf): GXSetMisc:gx */
-#define S_GXSetMisc_gx_MEMBERS \
-    u16 f0; \
-    u16 f2; \
-    u16 f4; \
-    u8 p6[0x5F6]; \
-    u32 f5FC;
-typedef struct S_GXSetMisc_gx { S_GXSetMisc_gx_MEMBERS } S_GXSetMisc_gx;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80312F50_gx T_fn_80312F50_gx;
-#define T_fn_80312F50_gx_MEMBERS \
-    u8 p0[0x5FC]; \
-    s32 f5FC;
-struct T_fn_80312F50_gx { T_fn_80312F50_gx_MEMBERS };
-typedef void *GXDataPointer;
+#include "revolution/gx.h"
 typedef struct GXFinishQueue { void *head; void *tail; } GXFinishQueue;
 s32 TokenCB;
 s32 DrawDoneCB;
 u8 DrawDone;
 GXFinishQueue FinishQueue;
-extern GXDataPointer const __GXData;
+extern GXData *const __GXData;
 
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 
@@ -56,41 +27,34 @@ u8 __GXIsGPFifoReady(void);
 
 void __GXCleanGPFifo(void);
 
-typedef struct V_GXSetMisc_GXData {
-    u8 p0[0x5F9];
-    u8 f5F9;
-    u8 f5FA;
-} V_GXSetMisc_GXData;
 void GXSetMisc(s32 arg0, u32 arg1) {
-    extern GXDataPointer const __GXData;
-    S_GXSetMisc_gx *gx;
+    GXData *gx;
 
     switch (arg0) {
     case 1:
         gx = __GXData;
-        gx->f4 = arg1;
-        gx->f0 = (u16) arg1 == 0;
-        gx->f2 = 1;
+        gx->vNum = arg1;
+        gx->vNumNot = (u16) arg1 == 0;
+        gx->bpSentNot = 1;
         if ((u16) arg1 != 0) {
-            gx->f5FC |= 8;
+            gx->dirtyState |= 8;
         }
         break;
     case 2:
-        ((V_GXSetMisc_GXData *)__GXData)->f5F9 = arg1 != 0;
+        __GXData->dlSaveContext = arg1 != 0;
         break;
     case 3:
-        ((V_GXSetMisc_GXData *)__GXData)->f5FA = arg1 != 0;
+        __GXData->abtWaitPECopy = arg1 != 0;
         break;
     }
 }
 
 void GXFlush(void) {
-    extern GXDataPointer const __GXData;
     void __GXSetDirtyState(void);
     void PPCSync(void);
-    T_fn_80312F50_gx *gx = __GXData;
+    GXData *gx = __GXData;
 
-    if (gx->f5FC != 0) {
+    if (gx->dirtyState != 0) {
         __GXSetDirtyState();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -112,19 +76,14 @@ void GXResetWriteGatherPipe(void) {
     PPCMtwpar(0x0C008000);
 }
 
-typedef struct V_fn_80312FF0_GXData {
-    u8 p0[0x5FA];
-    u8 f5FA;
-} V_fn_80312FF0_GXData;
 void __GXAbort(void){
-extern GXDataPointer const __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
 u8 __GXIsGPFifoReady(void);
 u32 last,now;
 u32 check;
 s64 start;
-if(((V_fn_80312FF0_GXData *)__GXData)->f5FA && __GXIsGPFifoReady()){
+if(__GXData->abtWaitPECopy && __GXIsGPFifoReady()){
 {
 u32 lo,hi,prev;
 u32 mem;
@@ -157,19 +116,18 @@ while((s64)OSGetTime()-start<=5){}
 }
 
 void GXAbortFrame(void){
-extern GXDataPointer const __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
 u8 __GXIsGPFifoReady(void);
 u32 last,now;
 u32 check;
 s64 start;
-S80313160_gx *gx =__GXData;
+GXData *gx =__GXData;
 void __GXCleanGPFifo(void);
 void __GXInitRevisionBits(void);
 void PPCSync(void);
 void __GXSetDirtyState(void);
-if(gx->f5FA && __GXIsGPFifoReady()){
+if(gx->abtWaitPECopy && __GXIsGPFifoReady()){
 {
 u32 prev,hi,lo;
 u32 mem;
@@ -203,8 +161,8 @@ while((s64)OSGetTime()-start<=5){}
 if(__GXIsGPFifoReady()) {
 __GXCleanGPFifo();
 __GXInitRevisionBits();
-gx->f5FC=0;
-if(gx->f5FC) __GXSetDirtyState();
+gx->dirtyState=0;
+if(gx->dirtyState) __GXSetDirtyState();
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
@@ -217,14 +175,10 @@ PPCSync();
 }
 }
 
-typedef struct V_GXFlushX_GXData {
-    u8 p0[0x5FC];
-    s32 f5FC;
-} V_GXFlushX_GXData;
 static inline void GXFlushX(void) {
     void __GXSetDirtyState(void);
     void PPCSync(void);
-    if (((V_GXFlushX_GXData *)__GXData)->f5FC) {
+    if (__GXData->dirtyState) {
         __GXSetDirtyState();
     }
     *(volatile u32 *)0xCC008000 = 0;
@@ -237,10 +191,6 @@ static inline void GXFlushX(void) {
     *(volatile u32 *)0xCC008000 = 0;
     PPCSync();
 }
-typedef struct V_GXSetDrawDoneX_GXData {
-    u8 p0[0x2];
-    u16 f2;
-} V_GXSetDrawDoneX_GXData;
 static inline void GXSetDrawDoneX(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -253,7 +203,7 @@ static inline void GXSetDrawDoneX(void) {
     GXFlushX();
     DrawDone = 0;
     OSRestoreInterrupts(en);
-    ((V_GXSetDrawDoneX_GXData *)__GXData)->f2 = 0;
+    __GXData->bpSentNot = 0;
 }
 static inline void GXWaitDrawDoneX(void) {
     M2C_UNK OSDisableInterrupts(void);
@@ -273,13 +223,12 @@ void GXDrawDone(void) {
 }
 
 void GXPixModeSync(void) {
-    extern GXDataPointer const __GXData;
-    S803133F0_gx *gx;
+    GXData *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = gx->f22C;
-    gx->f2 = 0;
+    *(volatile u32 *) 0xCC008000 = gx->peCtrl;
+    gx->bpSentNot = 0;
 }
 
 void GXPokeAlphaMode(u32 arg0, u8 arg1) {

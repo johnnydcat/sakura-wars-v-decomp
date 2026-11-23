@@ -3,47 +3,44 @@
 #include "common.h"
 
 
-typedef struct TRKMessageBuffer {
-    /* 0x000 */ s32 isInUse;
-    /* 0x004 */ u8 data[0x888];
-} TRKMessageBuffer;
+#include "MetroTRK/trk.h"
 
-TRKMessageBuffer *TRKGetBuffer(u32 index);
-s32 TRKDispatchMessage(TRKMessageBuffer *buf);
+TRKBuffer *TRKGetBuffer(u32 index);
+s32 TRKDispatchMessage(TRKBuffer *buf);
 s32 TRKTargetSupportRequest(void);
-s32 TRKGetNextEvent(void *arg0);
-void TRKDestructEvent(void *arg0);
+s32 TRKGetNextEvent(TRKEvent *event);
+void TRKDestructEvent(TRKEvent *event);
 void TRKGetInput(void);
 s32 TRKTargetContinue(void);
-s32 TRKTargetInterrupt(s32 *arg0);
+s32 TRKTargetInterrupt(TRKEvent *event);
 s32 TRKTargetStopped(void);
 
 void TRKNubMainLoop(void)
 {
     extern s32 gTRKInputPendingPtr;
-    s32 event[3];
+    TRKEvent event;
     s32 isShutdownRequested = 0;
     s32 isNewInput = 0;
 
     while (isShutdownRequested == 0) {
-        if (TRKGetNextEvent(event) != 0) {
+        if (TRKGetNextEvent(&event) != 0) {
             isNewInput = 0;
-            switch (event[0]) {
+            switch (event.eventType) {
             case 2:
-                TRKDispatchMessage(TRKGetBuffer(event[2]));
+                TRKDispatchMessage(TRKGetBuffer(event.msgBufID));
                 break;
             case 1:
                 isShutdownRequested = 1;
                 break;
             case 3:
             case 4:
-                TRKTargetInterrupt(event);
+                TRKTargetInterrupt(&event);
                 break;
             case 5:
                 TRKTargetSupportRequest();
                 break;
             }
-            TRKDestructEvent(event);
+            TRKDestructEvent(&event);
         } else if (isNewInput == 0 || *(u8 *)gTRKInputPendingPtr != 0) {
             isNewInput = 1;
             TRKGetInput();

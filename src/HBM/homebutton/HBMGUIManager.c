@@ -1,140 +1,8 @@
 /* homebutton::gui (HBMGUIManager.cpp of homebuttonLib), 0x80317E70-0x80319688, with its vtables and RTTI (.data) and
- * PaneManager::suIDCounter (.bss). Still C (a C++ port emits a weak gui::Interface vtable that datareloc flags). */
+ * PaneManager::suIDCounter (.bss). A C file whose functions are C++ (extern "C", under their mangled names) on the
+ * hbmgui class views below; the vtables stay hand-written (a real C++ port emits a weak gui::Interface vtable that
+ * datareloc flags). */
 #include "common.h"
-#include "cls/Obj80422AD8.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S803193D0: first parameter of is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane, IsVisible__Q36nw4hbm3lyt4PaneCFv, GetParent__Q36nw4hbm3lyt4PaneCFv */
-#define S803193D0_MEMBERS \
-    u8 p0[0xC]; \
-    void *fC; \
-    u8 p10[0xBF]; \
-    u8 fCF;
-typedef struct S803193D0 { S803193D0_MEMBERS } S803193D0;
-/* Obj80422A68: vtable __vt__Q310homebutton3gui7Manager (HBMGUIManager); ctor/dtor __dt__Q310homebutton3gui7ManagerFv */
-#define Obj80422A68_MEMBERS \
-    u8 *f0; \
-    void *f4; \
-    u8 p8[0x8]; \
-    u16 f10; \
-    u8 p12[0x2]; \
-    s32 f14;
-typedef struct Obj80422A68 { Obj80422A68_MEMBERS } Obj80422A68;
-/* Obj804229C8: vtable __vt__Q310homebutton3gui11PaneManager (HBMGUIManager); ctor/dtor __dt__Q310homebutton3gui11PaneManagerFv; base Obj80422A68 */
-#define Obj804229C8_MEMBERS \
-    Obj80422A68_MEMBERS \
-    u8 p18[0xC]; \
-    s32 f24;
-typedef struct Obj804229C8 { Obj804229C8_MEMBERS } Obj804229C8;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80318450_p T_fn_80318450_p;
-typedef struct T_fn_80318530_p T_fn_80318530_p;
-typedef struct T_fn_80318600_entry T_fn_80318600_entry;
-typedef struct T_fn_803187C0_arg2 T_fn_803187C0_arg2;
-typedef struct T_fn_80318980_p T_fn_80318980_p;
-typedef struct T_fn_80318B60_arg1 T_fn_80318B60_arg1;
-typedef struct T_fn_80318B90_arg1 T_fn_80318B90_arg1;
-typedef struct T_fn_80318BB0_arg1 T_fn_80318BB0_arg1;
-typedef struct T_fn_80318BB0_node T_fn_80318BB0_node;
-typedef struct T_fn_80318BB0_entry T_fn_80318BB0_entry;
-typedef struct T_fn_80318BB0_arg1_f4 T_fn_80318BB0_arg1_f4;
-typedef struct T_fn_80318E70_arg1 T_fn_80318E70_arg1;
-typedef struct T_fn_80318FB0_e T_fn_80318FB0_e;
-typedef struct T_fn_80319240_model T_fn_80319240_model;
-typedef struct T_fn_80319240_p T_fn_80319240_p;
-typedef struct T_fn_80319240_arg0 T_fn_80319240_arg0;
-typedef struct T_fn_80319660_arg0 T_fn_80319660_arg0;
-#define T_fn_80318450_p_MEMBERS \
-    s32 f0; \
-    void *f4;
-struct T_fn_80318450_p { T_fn_80318450_p_MEMBERS };
-#define T_fn_80318530_p_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_fn_80318530_p { T_fn_80318530_p_MEMBERS };
-#define T_fn_80318600_entry_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80318600_entry { T_fn_80318600_entry_MEMBERS };
-#define T_fn_803187C0_arg2_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8;
-struct T_fn_803187C0_arg2 { T_fn_803187C0_arg2_MEMBERS };
-#define T_fn_80318980_p_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_80318980_p { T_fn_80318980_p_MEMBERS };
-#define T_fn_80318B60_arg1_MEMBERS \
-    u8 p0[0x10]; \
-    u8 *f10;
-struct T_fn_80318B60_arg1 { T_fn_80318B60_arg1_MEMBERS };
-#define T_fn_80318B90_arg1_MEMBERS \
-    u8 p0[0x10]; \
-    u8 *f10;
-struct T_fn_80318B90_arg1 { T_fn_80318B90_arg1_MEMBERS };
-#define T_fn_80318BB0_arg1_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_fn_80318BB0_arg1_f4 *f4;
-struct T_fn_80318BB0_arg1 { T_fn_80318BB0_arg1_MEMBERS };
-#define T_fn_80318BB0_node_MEMBERS \
-    u8 *f0; \
-    u8 p4[0x14]; \
-    u8 f18; \
-    u8 p19[0x3]; \
-    s32 f1C; \
-    s32 f20; \
-    u8 f24; \
-    u8 p25[0x3]; \
-    s32 f28; \
-    s32 f2C;
-struct T_fn_80318BB0_node { T_fn_80318BB0_node_MEMBERS };
-#define T_fn_80318BB0_entry_MEMBERS \
-    void *f0; \
-    struct T_fn_80318BB0_node *f4;
-struct T_fn_80318BB0_entry { T_fn_80318BB0_entry_MEMBERS };
-#define T_fn_80318BB0_arg1_f4_MEMBERS \
-    struct T_fn_80318BB0_arg1_f4 *f0;
-struct T_fn_80318BB0_arg1_f4 { T_fn_80318BB0_arg1_f4_MEMBERS };
-#define T_fn_80318E70_arg1_MEMBERS \
-    u8 p0[0x10]; \
-    u8 *f10;
-struct T_fn_80318E70_arg1 { T_fn_80318E70_arg1_MEMBERS };
-#define T_fn_80318FB0_e_MEMBERS \
-    u32 f0; \
-    s32 f4;
-struct T_fn_80318FB0_e { T_fn_80318FB0_e_MEMBERS };
-#define T_fn_80319240_model_MEMBERS \
-    u8 p0[0x4C]; \
-    f32 f4C; \
-    f32 f50; \
-    u8 p54[0x3C]; \
-    f32 f90; \
-    u8 p94[0xC]; \
-    f32 fA0;
-struct T_fn_80319240_model { T_fn_80319240_model_MEMBERS };
-#define T_fn_80319240_p_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_fn_80319240_p { T_fn_80319240_p_MEMBERS };
-#define T_fn_80319240_arg0_MEMBERS \
-    u8 p0[0x4]; \
-    u8 f4;
-struct T_fn_80319240_arg0 { T_fn_80319240_arg0_MEMBERS };
-#define T_fn_80319660_arg0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_80319660_arg0 { T_fn_80319660_arg0_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80318600_entry_2 T_fn_80318600_entry_2;
-typedef struct T_fn_80318BB0_entry_2 T_fn_80318BB0_entry_2;
-#define T_fn_80318600_entry_2_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80318600_entry_2 { T_fn_80318600_entry_2_MEMBERS };
-#define T_fn_80318BB0_entry_2_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_80318BB0_entry_2 { T_fn_80318BB0_entry_2_MEMBERS };
 
 const union { u32 u[4]; f32 f[4]; } lbl_803D8050 = {{0, 0xFF0000FF, 0x3F000000, 0x3F800000}};
 
@@ -147,99 +15,91 @@ extern u8 typeInfo__Q36nw4hbm3lyt7Picture[];
 extern u8 typeInfo__Q36nw4hbm3lyt6Window[];
 s32 suIDCounter__Q310homebutton3gui11PaneManager;
 #pragma cplusplus on
-
-struct HBMNodeRegistrar { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void AddNode(void*); };
+/* homebutton::gui and the nw4hbm::lyt parts it uses, as the game has them: layouts after doldecomp/ogws
+   include/homebuttonMiniLib/HBMGUIManager.h (CC0); this HBM's Manager has delComponent after addComponent, so its
+   later virtuals sit one slot further on. Declared in namespace hbmgui (only for typing and virtual calls: the
+   functions below define the real homebutton::gui members under their mangled names, with C linkage). */
+namespace hbmgui {
+struct VEC3 { f32 x, y, z; };
+/* nw4hbm::ut::List */
+struct List { void *headObject; void *tailObject; u16 numObjects; u16 offset; };
+/* nw4hbm::ut::LinkListNode / LinkList<T> */
+struct LinkListNode { LinkListNode *mNext; LinkListNode *mPrev; };
+struct LinkList { u32 mSize; LinkListNode mNode; };
+struct RuntimeTypeInfo { const RuntimeTypeInfo *mParentTypeInfo; };
+struct DrawInfo;
+/* nw4hbm::lyt::Pane */
+struct Pane {
+    virtual void v00(); virtual const RuntimeTypeInfo *GetRuntimeTypeInfo() const;
+    /* 0x04 */ LinkListNode mLink;
+    /* 0x0C */ Pane *mpParent;
+    /* 0x10 */ LinkList mChildList;
+    u8 pad1C[0x4C - 0x1C];
+    /* 0x4C */ struct { f32 width, height; } mSize;
+    u8 pad54[0x84 - 0x54];
+    /* 0x84 */ f32 mGlbMtx[3][4];
+    u8 padB4[0xCF - 0xB4];
+    /* 0xCF */ u8 mFlag;
+};
+/* a Pane seen from its mLink (what a PaneList's nodes point at) */
+struct PaneLink { LinkListNode mLink; Pane *mpParent; LinkList mChildList; };
+/* nw4hbm::lyt::Layout */
+struct Layout { void *vtable; u8 pad04[0xC]; /* 0x10 */ Pane *mpRootPane; };
+struct Manager;
+struct EventHandler {
+    virtual void onEvent(u32 uID, u32 uEvent, void *pData);
+    virtual void setManager(Manager *pManager);
+    /* 0x04 */ Manager *mpManager;
+};
+struct Interface {
+    virtual void create(); virtual void init(); virtual void calc(); virtual void draw(f32 (*mtx)[4]); virtual void draw();
+    virtual void destroy(s32 flags); /* the destructor */
+};
+struct Component : Interface {
+    virtual u32 getID(); virtual int isPointed(int n); virtual void setPointed(int n, bool b); virtual void onPoint();
+    virtual void offPoint(); virtual void onDrag(f32, f32); virtual void onMove(f32 x, f32 y); virtual void onTrig(u32 flag, VEC3 *pPos);
+    virtual void setDraggingButton(u32 button); virtual s32 updateKPAD(int, const void *, f32, f32, void *);
+    virtual s32 update(int i, u32 trig, u32 hold, u32 release, void *pData, f32 x, f32 y);
+    virtual s32 isTriggerTarger(); virtual void setTriggerTarget(s32 target); virtual void setManager(Manager *pManager);
+    virtual s32 isVisible(); virtual s32 contain(f32 x, f32 y);
+    /* 0x04 */ bool mabPointed[8];
+    /* 0x0C */ VEC3 mDragStartPos;
+    /* 0x18 */ u8 mbDragging;
+    /* 0x1C */ u32 muDraggingButton;
+    /* 0x20 */ u32 muID;
+    /* 0x24 */ u8 mbTriggerTarger;
+    /* 0x28 */ Manager *mpManager;
+};
+struct PaneComponent : Component {
+    virtual void setPane(Pane *pPane); virtual Pane *getPane();
+    /* 0x2C */ Pane *mpPane;
+};
+/* Manager's mIDToComponent entries and PaneManager's mPaneToComponent entries */
+struct IDToComponent { u32 muID; Component *mpComponent; LinkListNode mLink; };
+struct PaneToComponent { Pane *mpPane; PaneComponent *mpComponent; LinkListNode mLink; };
+struct Manager : Interface {
+    virtual void addComponent(Component *pComponent); virtual void delComponent(Component *pComponent);
+    virtual Component *getComponent(u32 uID); virtual s32 updateKPAD(int, const void *, f32, f32, void *);
+    virtual s32 update(int i, u32 trig, u32 hold, u32 release, void *pData, f32 x, f32 y);
+    virtual void onEvent(u32 uID, u32 uEvent, void *pData); virtual void setAllComponentTriggerTarget(s32 target);
+    virtual void setEventHandler(EventHandler *pEventHandler);
+    /* 0x04 */ EventHandler *mpEventHandler;
+    /* 0x08 */ List mIDToComponent;
+    /* 0x14 */ s32 mpAllocator; /* MEMAllocator * */
+};
+struct PaneManager : Manager {
+    virtual void createLayoutScene(const Layout &rLayout); virtual void addLayoutScene(const Layout &rLayout);
+    virtual void delLayoutScene(const Layout &rLayout); virtual PaneComponent *getPaneComponentByPane(Pane *pPane);
+    virtual const DrawInfo *getDrawInfo(); virtual void setDrawInfo(const DrawInfo *pDrawInfo);
+    virtual void setAllBoundingBoxComponentTriggerTarget(s32 target);
+    virtual void walkInChildren(LinkList &rPaneList); virtual void delInChildren(LinkList &rPaneList);
+    /* 0x18 */ List mPaneToComponent;
+    /* 0x24 */ const DrawInfo *mpDrawInfo;
+};
+} /* namespace hbmgui */
 #pragma cplusplus reset
 
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
-
-#pragma cplusplus on
-
-struct VItem80318 {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual s32 s06(); virtual s32 s07(s32);
-    virtual void s08(s32,s32); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(f32,f32); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(void *);
-    virtual s32 s20(); virtual s32 s21(f32,f32);
-};
-
-struct VSlotsArg {
-    virtual void s00();
-    virtual void s01(void *);
-};
-extern "C" { static inline void CallSlot01Arg(void *p, void *a) { ((VSlotsArg *) p)->s01(a); } }
-struct VSlots {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual s32 s18(); virtual void s19();
-    virtual void s20(void *, s32, s32);
-};
-extern "C" { static inline s32 CallSlot18(void *p) { return ((VSlots *) p)->s18(); } }
-extern "C" { static inline void CallSlot00(void *p) { ((VSlots *) p)->s00(); } }
-
-extern "C" void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, u16);
-struct VGroup {
-    u8 pad0[8];
-    u8 list[8];
-    u16 count;
-};
-struct VLookup {
-    u8 pad0[0x10];
-    u16 count;
-    u8 pad12[6];
-    u8 list[8];
-};
-struct VNode {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(s32); virtual s32 v06(); virtual void v07(void *);
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(s32,s32,s32);
-    virtual void v12(); virtual void v13(s32,void *); virtual void v14(); virtual void v15();
-    virtual s32 v16(s32,s32,s32,s32,s32,f32,f32); virtual s32 v17(); virtual void v18(s32); virtual void v19();
-    virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
-};
-extern "C" {
-static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
-static inline void HBMConstructNode(void *node) {
-((Obj80422920 *)node)->f0=(u8 *)__vt__Q310homebutton3gui9Component;
-((Obj80422920 *)node)->f18=0;
-((Obj80422920 *)node)->f1C=0;
-((Obj80422920 *)node)->f20=suIDCounter__Q310homebutton3gui11PaneManager;
-((Obj80422920 *)node)->f24=0;
-((Obj80422920 *)node)->f28=0;
-((VNode*)node)->v01();
-((Obj80422920 *)node)->f0=(u8 *)__vt__Q310homebutton3gui13PaneComponent;
-((Obj80422920 *)node)->f2C=0;
-}
-static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
-static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
-static inline void HBMRegisterNode(void *owner,void *node) { ((HBMNodeRegistrar*)owner)->AddNode(node); }
-static inline void HBMVisitChildren(void *owner,void *obj) { ((VNode*)owner)->v21((u8*)obj+0x10); }
-static inline void HBMDecrementNodeCount(void) { suIDCounter__Q310homebutton3gui11PaneManager--; }
-}
-
-struct VSourceList { s32 count; u8 *next; u8 *prev; };
-struct VNodeList : VNode {
-    u8 pad4[4];
-    u8 list8[8];
-    u8 pad10[8];
-    u8 list18[8];
-};
-
-struct VTyped {
-    virtual void v00(); virtual void **getTypeInfo(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v20(s32);
-};
-extern "C" { static inline void **HBMGetNodeType(void *obj) { return ((VTyped*)obj)->getTypeInfo(); } }
-extern "C" { static inline int HBMIsDerivedFrom(void **t, void *type) { for(;t;t=(void**)*t){ if(t==(void**)type) return 1; } return 0; } }
-extern "C" { static inline void *HBMDynamicCast(void *obj, void *type) { return HBMIsDerivedFrom(HBMGetNodeType(obj),type)?obj:(void*)0; } }
-
-#pragma cplusplus reset
 
 void GXClearVtxDesc(void);
 
@@ -290,448 +150,421 @@ extern "C" void drawLine___Q210homebutton3guiFfffffUcR8_GXColor(s32 arg0,void *a
  *(volatile u32*)0xCC008000=*(u32*)arg1;
 }
 
-extern "C" s32 update__Q310homebutton3gui9ComponentFiffUlUlUlPv(VItem80318 *arg0, s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,f32 x,f32 y) {
+extern "C" s32 update__Q310homebutton3gui9ComponentFiffUlUlUlPv(hbmgui::Component *self, s32 i,u32 trig,u32 hold,u32 release,void *pData,f32 x,f32 y) {
  s32 result=0;
  s32 id;
- if(arg0->s20()) {
- if(arg0->s21(x,y)) {
- if(arg0->s07(arg1)) {
- arg0->s12(x,y);
- id=arg0->s06();
- ((VNode *)((Obj80422AD8 *)arg0)->f28)->v11(id,3,arg5);
+ if(self->isVisible()) {
+ if(self->contain(x,y)) {
+ if(self->isPointed(i)) {
+ self->onMove(x,y);
+ id=self->getID();
+ self->mpManager->onEvent(id,3,pData);
  } else {
- arg0->s08(arg1,1); arg0->s09();
- id=arg0->s06();
- ((VNode *)((Obj80422AD8 *)arg0)->f28)->v11(id,1,arg5);
+ self->setPointed(i,1); self->onPoint();
+ id=self->getID();
+ self->mpManager->onEvent(id,1,pData);
  }
  result=1;
- } else if(arg0->s07(arg1)) {
- arg0->s08(arg1,0); arg0->s10();
- id=arg0->s06();
- ((VNode *)((Obj80422AD8 *)arg0)->f28)->v11(id,2,arg5);
+ } else if(self->isPointed(i)) {
+ self->setPointed(i,0); self->offPoint();
+ id=self->getID();
+ self->mpManager->onEvent(id,2,pData);
  }
  }
  return result;
 }
-#pragma cplusplus reset
 
-s32 isVisible__Q310homebutton3gui9ComponentFv(void) {
+extern "C" s32 isVisible__Q310homebutton3gui9ComponentFv(void) {
     return 1;
 }
 
-u8 isPointed__Q310homebutton3gui9ComponentFi(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + arg1), u8 *, 4);
+extern "C" u8 isPointed__Q310homebutton3gui9ComponentFi(hbmgui::Component *self, s32 n) {
+    return self->mabPointed[n];
 }
 
-void onMove__Q310homebutton3gui9ComponentFff(void) {
+extern "C" void onMove__Q310homebutton3gui9ComponentFff(void) {
 
 }
 
-void onEvent__Q310homebutton3gui7ManagerFUlUlPv(Obj80422A68 *arg0) {
-    void *child = arg0->f4;
+extern "C" void onEvent__Q310homebutton3gui7ManagerFUlUlPv(hbmgui::Manager *self, u32 uID, u32 uEvent, void *pData) {
+    hbmgui::EventHandler *handler = self->mpEventHandler;
 
-    if (child != NULL) {
-        CallSlot00(child);
+    if (handler != NULL) {
+        handler->onEvent(uID, uEvent, pData);
     }
 }
 
-void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void) {
+extern "C" void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void) {
 
 }
 
-s32 getID__Q310homebutton3gui9ComponentFv(Obj80422AD8 *arg0) {
-    return arg0->f20;
+extern "C" s32 getID__Q310homebutton3gui9ComponentFv(hbmgui::Component *self) {
+    return self->muID;
 }
 
-void setPointed__Q310homebutton3gui9ComponentFib(s32 arg0, s32 arg1, s8 arg2) {
-    M2C_FIELD((arg0 + arg1), s8 *, 4) = arg2;
+extern "C" void setPointed__Q310homebutton3gui9ComponentFib(hbmgui::Component *self, s32 n, bool b) {
+    self->mabPointed[n] = b;
 }
 
-void onPoint__Q310homebutton3gui9ComponentFv(void) {
+extern "C" void onPoint__Q310homebutton3gui9ComponentFv(void) {
 
 }
 
-void offPoint__Q310homebutton3gui9ComponentFv(void) {
+extern "C" void offPoint__Q310homebutton3gui9ComponentFv(void) {
 
 }
 
 #pragma cplusplus on
-extern "C" void *__dt__Q310homebutton3gui7ManagerFv(VGroup *arg0, s32 arg1) {
-    void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
-    void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-    M2C_UNK MEMFreeToAllocator(s32, s32);
-    M2C_UNK fn_8000D810(void *);
+extern "C" {
+void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(hbmgui::List *, void *);
+void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(hbmgui::List *, void *);
+void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(hbmgui::List *, void *);
+void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(hbmgui::List *, u16);
+M2C_UNK MEMFreeToAllocator(s32, s32);
+void *MEMAllocFromAllocator(s32, s32);
+M2C_UNK fn_8000D810(void *);
+void *fn_8000D760(s32);
+}
+extern "C" hbmgui::Manager *__dt__Q310homebutton3gui7ManagerFv(hbmgui::Manager *self, s32 flags) {
     void *p;
 
-    if (arg0 != NULL) {
-        ((Obj80422A68 *)arg0)->f0 = (u8 *)__vt__Q310homebutton3gui7Manager;
-        for (p = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list, NULL); p != NULL; p = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list, NULL)) {
-            List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&arg0->list, p);
-            if (((Obj80422A68 *)arg0)->f14 != 0) {
-                MEMFreeToAllocator(((Obj80422A68 *)arg0)->f14, (s32)p);
+    if (self != NULL) {
+        *(void **)self = __vt__Q310homebutton3gui7Manager;
+        for (p = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent, NULL); p != NULL; p = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent, NULL)) {
+            List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mIDToComponent, p);
+            if (self->mpAllocator != 0) {
+                MEMFreeToAllocator(self->mpAllocator, (s32)p);
             } else {
                 fn_8000D810(p);
             }
         }
-        if (arg1 > 0) {
-            fn_8000D810(arg0);
+        if (flags > 0) {
+            fn_8000D810(self);
         }
     }
-    return arg0;
+    return self;
 }
-extern "C" void init__Q310homebutton3gui7ManagerFv(VGroup *arg0) {
+extern "C" void init__Q310homebutton3gui7ManagerFv(hbmgui::Manager *self) {
     u32 i;
 
-    for (i = 0; i < arg0->count; i++) {
-        M2C_FIELD(List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&arg0->list, i), VNode **, 4)->v01();
+    for (i = 0; i < self->mIDToComponent.numObjects; i++) {
+        ((hbmgui::IDToComponent *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mIDToComponent, i))->mpComponent->init();
     }
 }
-#pragma cplusplus reset
 
-void init__Q310homebutton3gui9ComponentFv(Obj80422AD8 *arg0) {
-    arg0->f18 = 0;
-    arg0->f4 = 0;
-    arg0->f5 = 0;
-    arg0->f6 = 0;
-    arg0->f7 = 0;
-    arg0->f8 = 0;
-    arg0->f9 = 0;
-    arg0->fA = 0;
-    arg0->fB = 0;
+extern "C" void init__Q310homebutton3gui9ComponentFv(hbmgui::Component *self) {
+    self->mbDragging = 0;
+    self->mabPointed[0] = 0;
+    self->mabPointed[1] = 0;
+    self->mabPointed[2] = 0;
+    self->mabPointed[3] = 0;
+    self->mabPointed[4] = 0;
+    self->mabPointed[5] = 0;
+    self->mabPointed[6] = 0;
+    self->mabPointed[7] = 0;
 }
 
-#pragma cplusplus on
-extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(VGroup *arg0, VItem80318 *arg1) {
-    void *MEMAllocFromAllocator(s32, s32);
-    void *fn_8000D760(s32);
-    void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
+extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(hbmgui::Manager *self, hbmgui::Component *pComponent) {
     s32 id;
-    void *p;
+    hbmgui::IDToComponent *p;
 
-    id = arg1->s06();
-    arg1->s19(arg0);
-    if (((Obj80422A68 *)arg0)->f14 != 0) {
-        p = MEMAllocFromAllocator(((Obj80422A68 *)arg0)->f14, 0x10);
+    id = pComponent->getID();
+    pComponent->setManager(self);
+    if (self->mpAllocator != 0) {
+        p = (hbmgui::IDToComponent *)MEMAllocFromAllocator(self->mpAllocator, sizeof(hbmgui::IDToComponent));
         if (p != NULL) {
-            ((T_fn_80318450_p *)p)->f0 = id;
-            ((T_fn_80318450_p *)p)->f4 = arg1;
+            p->muID = id;
+            p->mpComponent = pComponent;
         }
-        List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&arg0->list, p);
+        List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mIDToComponent, p);
     } else {
-        p = fn_8000D760(0x10);
+        p = (hbmgui::IDToComponent *)fn_8000D760(sizeof(hbmgui::IDToComponent));
         if (p != NULL) {
-            ((T_fn_80318450_p *)p)->f0 = id;
-            ((T_fn_80318450_p *)p)->f4 = arg1;
+            p->muID = id;
+            p->mpComponent = pComponent;
         }
-        List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&arg0->list, p);
+        List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mIDToComponent, p);
     }
 }
-#pragma cplusplus reset
 
-void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(Obj80422AD8 *arg0, s32 arg1) {
-    arg0->f28 = arg1;
+extern "C" void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(hbmgui::Component *self, hbmgui::Manager *pManager) {
+    self->mpManager = pManager;
 }
 
-void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(struct VGroup *arg0, u32 arg1) {
-    void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
-    void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-    M2C_UNK MEMFreeToAllocator(s32, s32);
-    M2C_UNK fn_8000D810(void *);
-    T_fn_80318530_p *p;
+extern "C" void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(hbmgui::Manager *self, hbmgui::Component *pComponent) {
+    hbmgui::IDToComponent *p;
 
-    for (p = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list, NULL); p != NULL; p = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list, p)) {
-        if (p->f4 == arg1) {
+    for (p = (hbmgui::IDToComponent *)List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent, NULL); p != NULL; p = (hbmgui::IDToComponent *)List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent, p)) {
+        if (p->mpComponent == pComponent) {
             break;
         }
     }
-    List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&arg0->list, p);
-    if (((Obj80422A68 *)arg0)->f14 != 0) {
-        MEMFreeToAllocator(((Obj80422A68 *)arg0)->f14, (s32) p);
+    List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mIDToComponent, p);
+    if (self->mpAllocator != 0) {
+        MEMFreeToAllocator(self->mpAllocator, (s32) p);
     } else {
         fn_8000D810(p);
     }
 }
 
-s32 getComponent__Q310homebutton3gui7ManagerFUl(void *arg0, u32 arg1) {
-    return M2C_FIELD(List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs((u8 *) arg0 + 8, arg1), s32 *, 4);
+extern "C" hbmgui::Component *getComponent__Q310homebutton3gui7ManagerFUl(hbmgui::Manager *self, u32 uID) {
+    return ((hbmgui::IDToComponent *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mIDToComponent, uID))->mpComponent;
 }
 
-#pragma cplusplus on
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-extern "C" s32 update__Q310homebutton3gui7ManagerFiffUlUlUlPv(VNode *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,f32 farg0,f32 farg1) {
-f32 a[3],b[3];
+extern "C" s32 update__Q310homebutton3gui7ManagerFiffUlUlUlPv(hbmgui::Manager *self,s32 i_,u32 trig,u32 hold,u32 release,void *pData,f32 x,f32 y) {
+hbmgui::VEC3 a,b;
 s32 result=0;
-VNode *selected=0;
+hbmgui::Component *selected=0;
 u32 i=0;
-void *entry;
-for(;i<((Obj80422A68 *)arg0)->f10;i++) {
-entry=List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs((u8*)arg0+8,(u16)i);
-if(M2C_FIELD(entry,VNode**,4)->v16(arg1,arg2,arg3,arg4,arg5,farg0,farg1)) {
-if(M2C_FIELD(entry,VNode**,4)->v17())selected=M2C_FIELD(entry,VNode**,4);
+hbmgui::IDToComponent *entry;
+for(;i<self->mIDToComponent.numObjects;i++) {
+entry=(hbmgui::IDToComponent *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mIDToComponent,(u16)i);
+if(entry->mpComponent->update(i_,trig,hold,release,pData,x,y)) {
+if(entry->mpComponent->isTriggerTarger())selected=entry->mpComponent;
 result=1;
 }
 }
 if(selected) {
-if(arg2) {selected->v13(arg2,a); arg0->v11(selected->v06(),0,arg5);}
-if(arg4) {selected->v13(arg4,b); arg0->v11(selected->v06(),5,arg5);}
+if(trig) {selected->onTrig(trig,&a); self->onEvent(selected->getID(),0,pData);}
+if(release) {selected->onTrig(release,&b); self->onEvent(selected->getID(),5,pData);}
 }
 return result;
 }
-
 #pragma global_optimizer reset
-#pragma cplusplus off
 
-u8 isTriggerTarger__Q310homebutton3gui9ComponentFv(Obj80422AD8 *arg0) {
-    return arg0->f24;
+extern "C" u8 isTriggerTarger__Q310homebutton3gui9ComponentFv(hbmgui::Component *self) {
+    return self->mbTriggerTarger;
 }
 
-void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(Obj80422AD8 *arg0, s32 arg1, T_fn_803187C0_arg2 *arg2) {
-    if (arg1 & arg0->f1C) {
-        arg0->fC = (f32) arg2->f0;
-        arg0->f10 = (f32) arg2->f4;
-        arg0->f14 = (f32) arg2->f8;
-        arg0->f18 = 1;
+extern "C" void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(hbmgui::Component *self, u32 flag, hbmgui::VEC3 *pPos) {
+    if (flag & self->muDraggingButton) {
+        self->mDragStartPos.x = (f32) pPos->x;
+        self->mDragStartPos.y = (f32) pPos->y;
+        self->mDragStartPos.z = (f32) pPos->z;
+        self->mbDragging = 1;
     }
 }
 
-#pragma cplusplus on
-extern "C" void calc__Q310homebutton3gui7ManagerFv(VGroup *arg0) {
+extern "C" void calc__Q310homebutton3gui7ManagerFv(hbmgui::Manager *self) {
     u32 i;
 
-    for (i = 0; i < arg0->count; i++) {
-        M2C_FIELD(List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&arg0->list, i), VNode **, 4)->v02();
+    for (i = 0; i < self->mIDToComponent.numObjects; i++) {
+        ((hbmgui::IDToComponent *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mIDToComponent, i))->mpComponent->calc();
     }
 }
-#pragma cplusplus reset
 
-void calc__Q310homebutton3gui9InterfaceFv(void) {
+extern "C" void calc__Q310homebutton3gui9InterfaceFv(void) {
 
 }
 
-#pragma cplusplus on
-extern "C" void draw__Q310homebutton3gui7ManagerFv(VGroup *arg0) {
+extern "C" void draw__Q310homebutton3gui7ManagerFv(hbmgui::Manager *self) {
     u32 i;
 
-    for (i = 0; i < arg0->count; i++) {
-        M2C_FIELD(List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&arg0->list, i), VNode **, 4)->v04();
+    for (i = 0; i < self->mIDToComponent.numObjects; i++) {
+        ((hbmgui::IDToComponent *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mIDToComponent, i))->mpComponent->draw();
     }
 }
-#pragma cplusplus reset
 
-void draw__Q310homebutton3gui9InterfaceFv(void) {
+extern "C" void draw__Q310homebutton3gui9InterfaceFv(void) {
 
 }
 
-#pragma cplusplus on
-extern "C" void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(VGroup *arg0, s32 arg1) {
+extern "C" void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(hbmgui::Manager *self, s32 target) {
     u32 i;
 
-    for (i = 0; i < arg0->count; i++) {
-        M2C_FIELD(List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&arg0->list, i), VNode **, 4)->v18(arg1);
+    for (i = 0; i < self->mIDToComponent.numObjects; i++) {
+        ((hbmgui::IDToComponent *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mIDToComponent, i))->mpComponent->setTriggerTarget(target);
     }
 }
-#pragma cplusplus reset
 
-void setTriggerTarget__Q310homebutton3gui9ComponentFb(void *arg0, s8 arg1) {
-    ((Obj80422AD8 *)arg0)->f24 = arg1;
+extern "C" void setTriggerTarget__Q310homebutton3gui9ComponentFb(hbmgui::Component *self, s8 target) {
+    self->mbTriggerTarger = target;
 }
 
-#pragma cplusplus on
-extern "C" void *__dt__Q310homebutton3gui11PaneManagerFv(VNodeList *arg0,s32 arg1) {
-void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void*,void*);
-void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void*,void*);
-M2C_UNK MEMFreeToAllocator(s32,s32);
-M2C_UNK fn_8000D810(void*);
-void *p;
-VNode *child;
-if(arg0) {
-((Obj804229C8 *)arg0)->f0=(u8 *)__vt__Q310homebutton3gui11PaneManager;
-for(p=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list18,0);p;p=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list18,0)) {
-List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&arg0->list18,p);
-if(((Obj804229C8 *)arg0)->f14) {
-MEMFreeToAllocator(((Obj804229C8 *)arg0)->f14,((T_fn_80318980_p *)p)->f4);
-MEMFreeToAllocator(((Obj804229C8 *)arg0)->f14,(s32)p);
+extern "C" hbmgui::PaneManager *__dt__Q310homebutton3gui11PaneManagerFv(hbmgui::PaneManager *self,s32 flags) {
+hbmgui::PaneToComponent *p;
+hbmgui::PaneComponent *child;
+if(self) {
+*(void **)self=__vt__Q310homebutton3gui11PaneManager;
+for(p=(hbmgui::PaneToComponent *)List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mPaneToComponent,0);p;p=(hbmgui::PaneToComponent *)List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mPaneToComponent,0)) {
+List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mPaneToComponent,p);
+if(self->mpAllocator) {
+MEMFreeToAllocator(self->mpAllocator,(s32)p->mpComponent);
+MEMFreeToAllocator(self->mpAllocator,(s32)p);
 } else {
-child=((VNode*)((T_fn_80318980_p *)p)->f4);
-if(child) child->v05(1);
+child=p->mpComponent;
+if(child) child->destroy(1);
 fn_8000D810(p);
 }
 }
-if(arg0) {
-((Obj804229C8 *)arg0)->f0=(u8 *)__vt__Q310homebutton3gui7Manager;
-for(p=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list8,0);p;p=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list8,0)) {
-List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&arg0->list8,p);
-if(((Obj804229C8 *)arg0)->f14) MEMFreeToAllocator(((Obj804229C8 *)arg0)->f14,(s32)p);
-else fn_8000D810(p);
+if(self) {
+void *q;
+*(void **)self=__vt__Q310homebutton3gui7Manager;
+for(q=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent,0);q;q=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mIDToComponent,0)) {
+List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mIDToComponent,q);
+if(self->mpAllocator) MEMFreeToAllocator(self->mpAllocator,(s32)q);
+else fn_8000D810(q);
 }
 }
-if(arg1>0) fn_8000D810(arg0);
+if(flags>0) fn_8000D810(self);
 }
-return arg0;
+return self;
 }
-#pragma cplusplus reset
 
-void *__dt__Q310homebutton3gui13PaneComponentFv(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-
-    if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
+extern "C" void *__dt__Q310homebutton3gui13PaneComponentFv(void *self, s32 flags) {
+    if ((self != NULL) && (flags > 0)) {
+        fn_8000D810(self);
     }
-    return arg0;
+    return self;
 }
 
-void *__dt__Q310homebutton3gui9ComponentFv(void *arg0, s32 arg1) {
-    M2C_UNK fn_8000D810(void *);
-
-    if ((arg0 != NULL) && (arg1 > 0)) {
-        fn_8000D810(arg0);
+extern "C" void *__dt__Q310homebutton3gui9ComponentFv(void *self, s32 flags) {
+    if ((self != NULL) && (flags > 0)) {
+        fn_8000D810(self);
     }
-    return arg0;
+    return self;
 }
 
-#pragma cplusplus on
-extern "C" void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void *arg0, const void *arg1) {
+extern "C" void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(hbmgui::PaneManager *self, const hbmgui::Layout *pLayout) {
 
     suIDCounter__Q310homebutton3gui11PaneManager = 0;
-    ((VNode *) arg0)->v21((u8 *) ((T_fn_80318B60_arg1 *)arg1)->f10 + 0x10);
+    self->walkInChildren(pLayout->mpRootPane->mChildList);
 }
 
-extern "C" void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(VNode *arg0, T_fn_80318B90_arg1 *arg1) {
-    arg0->v21(arg1->f10 + 0x10);
+extern "C" void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(hbmgui::PaneManager *self, const hbmgui::Layout *pLayout) {
+    self->walkInChildren(pLayout->mpRootPane->mChildList);
 }
+
+static inline bool HBMIsDerivedFrom(const hbmgui::RuntimeTypeInfo *t, const void *type) { for(;t;t=t->mParentTypeInfo){ if(t==(const hbmgui::RuntimeTypeInfo *)type) return 1; } return 0; }
+static inline hbmgui::Pane *HBMDynamicCast(hbmgui::Pane *obj, const void *type) { return HBMIsDerivedFrom(obj->GetRuntimeTypeInfo(),type)?obj:(hbmgui::Pane *)0; }
 
 #pragma push
-extern "C" void fn_80318BB0(void *arg0,void *arg1){
+/* PaneManager::walkInChildren */
+extern "C" void fn_80318BB0(hbmgui::PaneManager *arg0,hbmgui::LinkList *arg1){
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void *MEMAllocFromAllocator(s32,s32);void *fn_8000D760(s32);void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void*,void*);
 void *tC8;
 void *tD8;
-void *node;
-void *self;
-u8 *link;
-u8 *end;
+hbmgui::PaneComponent *node;
+hbmgui::PaneManager *self;
+hbmgui::LinkListNode *link;
+hbmgui::LinkListNode *end;
 void *t29;
-void *entry;
-void *obj;
-void *p;
+hbmgui::PaneToComponent *entry;
+hbmgui::Pane *obj;
+hbmgui::PaneToComponent *p;
 s32 id;
 s32 zero;
-u8 *tAD8;
-tAD8=(u8 *)__vt__Q310homebutton3gui9Component;
-t29=(void*)__vt__Q310homebutton3gui13PaneComponent;
-tC8=(void*)typeInfo__Q36nw4hbm3lyt7Picture;
-tD8=(void*)typeInfo__Q36nw4hbm3lyt6Window;
-link=((u8*)((T_fn_80318BB0_arg1 *)arg1)->f4);
+void *tAD8;
+tAD8=__vt__Q310homebutton3gui9Component;
+t29=__vt__Q310homebutton3gui13PaneComponent;
+tC8=typeInfo__Q36nw4hbm3lyt7Picture;
+tD8=typeInfo__Q36nw4hbm3lyt6Window;
+link=arg1->mNode.mNext;
 self=arg0;
-end=(u8*)arg1+4;
+end=&arg1->mNode;
 while(link!=end){
 zero=0;
-if(((Obj804229C8 *)self)->f14){
-node=MEMAllocFromAllocator(((Obj804229C8 *)self)->f14,0x30);
-entry=MEMAllocFromAllocator(((Obj804229C8 *)self)->f14,0x10);
-if(node){id=suIDCounter__Q310homebutton3gui11PaneManager;((T_fn_80318BB0_node *)node)->f0=tAD8;
-((T_fn_80318BB0_node *)node)->f18=zero;((T_fn_80318BB0_node *)node)->f1C=zero;((T_fn_80318BB0_node *)node)->f20=id;
-((T_fn_80318BB0_node *)node)->f24=zero;((T_fn_80318BB0_node *)node)->f28=zero;
-HBMInitializeNode(node);
-((T_fn_80318BB0_node *)node)->f0=(u8*)t29;((T_fn_80318BB0_node *)node)->f2C=zero;}
-if(entry){((T_fn_80318BB0_entry *)entry)->f0=link-4;((T_fn_80318BB0_entry_2 *)entry)->f4=node;}
+if(self->mpAllocator){
+node=(hbmgui::PaneComponent *)MEMAllocFromAllocator(self->mpAllocator,sizeof(hbmgui::PaneComponent));
+entry=(hbmgui::PaneToComponent *)MEMAllocFromAllocator(self->mpAllocator,sizeof(hbmgui::PaneToComponent));
+if(node){id=suIDCounter__Q310homebutton3gui11PaneManager;*(void **)node=tAD8;
+node->mbDragging=zero;node->muDraggingButton=zero;node->muID=id;
+node->mbTriggerTarger=zero;node->mpManager=(hbmgui::Manager *)zero;
+node->init();
+*(void **)node=t29;node->mpPane=(hbmgui::Pane *)zero;}
+if(entry){entry->mpPane=(hbmgui::Pane *)((u8 *)link-4);entry->mpComponent=node;}
 }else{
-node=fn_8000D760(0x30);
-if(node){id=suIDCounter__Q310homebutton3gui11PaneManager;((T_fn_80318BB0_node *)node)->f0=tAD8;
-((T_fn_80318BB0_node *)node)->f18=zero;((T_fn_80318BB0_node *)node)->f1C=zero;((T_fn_80318BB0_node *)node)->f20=id;
-((T_fn_80318BB0_node *)node)->f24=zero;((T_fn_80318BB0_node *)node)->f28=zero;
-HBMInitializeNode(node);
-((T_fn_80318BB0_node *)node)->f0=(u8*)t29;((T_fn_80318BB0_node *)node)->f2C=zero;}
-p=fn_8000D760(0x10);
-if(p){((T_fn_80318BB0_entry *)p)->f0=link-4;((T_fn_80318BB0_entry_2 *)p)->f4=node;}
+node=(hbmgui::PaneComponent *)fn_8000D760(sizeof(hbmgui::PaneComponent));
+if(node){id=suIDCounter__Q310homebutton3gui11PaneManager;*(void **)node=tAD8;
+node->mbDragging=zero;node->muDraggingButton=zero;node->muID=id;
+node->mbTriggerTarger=zero;node->mpManager=(hbmgui::Manager *)zero;
+node->init();
+*(void **)node=t29;node->mpPane=(hbmgui::Pane *)zero;}
+p=(hbmgui::PaneToComponent *)fn_8000D760(sizeof(hbmgui::PaneToComponent));
+if(p){p->mpPane=(hbmgui::Pane *)((u8 *)link-4);p->mpComponent=node;}
 entry=p;
 }
-List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv((u8*)self+0x18,entry);
+List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mPaneToComponent,entry);
 suIDCounter__Q310homebutton3gui11PaneManager++;
-obj=(void*)(link-4);
-HBMBindNode(node,obj);
-if(HBMDynamicCast(obj,tC8))HBMEnableNode(node);
-if(HBMDynamicCast(obj,tD8))HBMEnableNode(node);
-HBMRegisterNode(self,node);
-HBMVisitChildren(self,obj);
-link=((u8*)((T_fn_80318BB0_arg1_f4 *)link)->f0);
+obj=(hbmgui::Pane *)((u8 *)link-4);
+node->setPane(obj);
+if(HBMDynamicCast(obj,tC8))node->setTriggerTarget(1);
+if(HBMDynamicCast(obj,tD8))node->setTriggerTarget(1);
+self->addComponent(node);
+self->walkInChildren(obj->mChildList);
+link=link->mNext;
 }
 }
 #pragma pop
 
-#pragma cplusplus reset
-
-void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(Obj80422920 *arg0, s32 arg1) {
-    arg0->f2C = arg1;
+extern "C" void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(hbmgui::PaneComponent *self, hbmgui::Pane *pPane) {
+    self->mpPane = pPane;
 }
 
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void) {
+extern "C" void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void) {
     extern u8 typeInfo__Q36nw4hbm3lyt4Pane[720];
 
     return &typeInfo__Q36nw4hbm3lyt4Pane;
 }
 
-#pragma cplusplus on
-extern "C" void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(VNode *arg0, T_fn_80318E70_arg1 *arg1) {
-    arg0->v22(arg1->f10 + 0x10);
+extern "C" void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(hbmgui::PaneManager *self, const hbmgui::Layout *pLayout) {
+    self->delInChildren(pLayout->mpRootPane->mChildList);
 }
 
-extern "C" void fn_80318E90(VNodeList *arg0, VSourceList *arg1) {
-void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *,void *);
-void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *,void *);
-M2C_UNK MEMFreeToAllocator(s32,s32);
-M2C_UNK fn_8000D810(void *);
-struct It {u8 *p;} it=*(It *)&arg1->next;
-u8 *key;
-void *p;
-while(it.p!=(u8 *)&arg1->next) {
-p=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list18,NULL);
-key=it.p-4;
+/* PaneManager::delInChildren */
+extern "C" void fn_80318E90(hbmgui::PaneManager *self, hbmgui::LinkList *pPaneList) {
+struct It {hbmgui::PaneLink *p;} it=*(It *)&pPaneList->mNode.mNext;
+hbmgui::Pane *key;
+hbmgui::PaneToComponent *p;
+while(it.p!=(hbmgui::PaneLink *)&pPaneList->mNode) {
+p=(hbmgui::PaneToComponent *)List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mPaneToComponent,NULL);
+key=(hbmgui::Pane *)((u8 *)it.p-4);
 while(p!=NULL) {
-if(M2C_FIELD(p,void**,0)==key)break;
-p=List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&arg0->list18,p);
+if(p->mpPane==key)break;
+p=(hbmgui::PaneToComponent *)List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(&self->mPaneToComponent,p);
 }
-arg0->v07(M2C_FIELD(p,void**,4));
-List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&arg0->list18,p);
+self->delComponent(p->mpComponent);
+List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(&self->mPaneToComponent,p);
 suIDCounter__Q310homebutton3gui11PaneManager--;
-if(((Obj804229C8 *)arg0)->f14!=0) {
-MEMFreeToAllocator(((Obj804229C8 *)arg0)->f14,M2C_FIELD(p,s32*,4));
-MEMFreeToAllocator(((Obj804229C8 *)arg0)->f14,(s32)p);
+if(self->mpAllocator!=0) {
+MEMFreeToAllocator(self->mpAllocator,(s32)p->mpComponent);
+MEMFreeToAllocator(self->mpAllocator,(s32)p);
 } else {
-VNode *child=M2C_FIELD(p,VNode**,4);
-if(child)child->v05(1);
+hbmgui::PaneComponent *child=p->mpComponent;
+if(child)child->destroy(1);
 fn_8000D810(p);
 }
-arg0->v22(it.p+12);
-it.p=M2C_FIELD(it.p,u8**,0);
+self->delInChildren(it.p->mChildList);
+it.p=(hbmgui::PaneLink *)it.p->mLink.mNext;
 }
 }
 
-extern "C" s32 getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(VLookup *arg0, u32 arg1) {
+extern "C" hbmgui::PaneComponent *getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(hbmgui::PaneManager *self, hbmgui::Pane *pPane) {
     u32 i;
 
-    for (i = 0; i < arg0->count; i++) {
-        void *e = List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&arg0->list, i);
-        if (((T_fn_80318FB0_e *)e)->f0 == arg1) {
-            return ((T_fn_80318FB0_e *)e)->f4;
+    for (i = 0; i < self->mIDToComponent.numObjects; i++) { /* the SDK counts the other list here */
+        hbmgui::PaneToComponent *e = (hbmgui::PaneToComponent *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mPaneToComponent, i);
+        if (e->mpPane == pPane) {
+            return e->mpComponent;
         }
     }
     return 0;
 }
 
-extern "C" void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(VLookup *arg0, s32 arg1) {
+extern "C" void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(hbmgui::PaneManager *self, s32 target) {
     extern u8 typeInfo__Q36nw4hbm3lyt8Bounding[720];
-    VTyped **e;
-    VTyped *obj;
-    void **ti = (void **) typeInfo__Q36nw4hbm3lyt8Bounding;
+    hbmgui::PaneToComponent *e;
+    hbmgui::Pane *obj;
+    const hbmgui::RuntimeTypeInfo *ti = (const hbmgui::RuntimeTypeInfo *) typeInfo__Q36nw4hbm3lyt8Bounding;
     u32 i;
-    void **t;
+    const hbmgui::RuntimeTypeInfo *t;
     int found;
 
-    for (i = 0; i < arg0->count; i++) {
-        e = (VTyped **) List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&arg0->list, i);
-        obj = e[0];
-        for (t = obj->getTypeInfo(); t != NULL; t = (void **) *t) {
+    for (i = 0; i < self->mIDToComponent.numObjects; i++) { /* the SDK counts the other list here */
+        e = (hbmgui::PaneToComponent *) List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(&self->mPaneToComponent, i);
+        obj = e->mpPane;
+        for (t = obj->GetRuntimeTypeInfo(); t != NULL; t = t->mParentTypeInfo) {
             if (t == ti) {
                 found = 1;
                 goto done;
@@ -739,136 +572,135 @@ extern "C" void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11Pan
         }
         found = 0;
     done:
-        obj = found ? obj : (VTyped *) 0;
+        obj = found ? obj : (hbmgui::Pane *) 0;
         if (obj != 0) {
-            e[1]->v20(arg1);
+            e->mpComponent->setTriggerTarget(target);
         }
     }
 }
 
-extern "C" s32 contain__Q310homebutton3gui13PaneComponentFff(void *arg0,f32 x,f32 y) {
- void PSMTXInverse(void *,void *);
- void PSMTXMultVec(void *,void *,void *);
- void GetPaneRect__Q36nw4hbm3lyt4PaneCFRCQ36nw4hbm3lyt8DrawInfo(void *,void *,s32);
-
+extern "C" {
+void PSMTXInverse(const void *,void *);
+void PSMTXMultVec(void *,void *,void *);
+void GetPaneRect__Q36nw4hbm3lyt4PaneCFRCQ36nw4hbm3lyt8DrawInfo(void *,hbmgui::Pane *,const hbmgui::DrawInfo *);
+}
+extern "C" s32 contain__Q310homebutton3gui13PaneComponentFff(hbmgui::PaneComponent *self,f32 x,f32 y) {
  f32 matrix[12];
  f32 point[3];
  f32 rect[4];
  f32 input[3];
- s32 item;
- void *obj=((void *)((Obj80422920 *)arg0)->f28);
- if(obj==NULL) return 0;
- item=CallSlot18(obj);
- if(item==0) return 0;
- PSMTXInverse((u8*)((void *)((Obj80422920 *)arg0)->f2C)+0x84,matrix);
+ const hbmgui::DrawInfo *drawInfo;
+ hbmgui::PaneManager *manager=(hbmgui::PaneManager *)self->mpManager;
+ if(manager==NULL) return 0;
+ drawInfo=manager->getDrawInfo();
+ if(drawInfo==0) return 0;
+ PSMTXInverse(self->mpPane->mGlbMtx,matrix);
  input[0]=x;input[1]=y;input[2]=lbl_803D8050.f[0];
  PSMTXMultVec(matrix,input,point);
- GetPaneRect__Q36nw4hbm3lyt4PaneCFRCQ36nw4hbm3lyt8DrawInfo(rect,((void *)((Obj80422920 *)arg0)->f2C),item);
+ GetPaneRect__Q36nw4hbm3lyt4PaneCFRCQ36nw4hbm3lyt8DrawInfo(rect,self->mpPane,drawInfo);
  if(rect[0]<=point[0] && point[0]<=rect[2] && rect[3]<=point[1] && point[1]<=rect[1]) return 1;
  return 0;
 }
 
-#pragma cplusplus reset
-
-s32 getDrawInfo__Q310homebutton3gui11PaneManagerFv(Obj804229C8 *arg0) {
-    return arg0->f24;
+extern "C" const hbmgui::DrawInfo *getDrawInfo__Q310homebutton3gui11PaneManagerFv(hbmgui::PaneManager *self) {
+    return self->mpDrawInfo;
 }
 
-void draw__Q310homebutton3gui13PaneComponentFv(T_fn_80319240_arg0 *arg0) {
-void drawLine___Q210homebutton3guiFfffffUcR8_GXColor(s32,void*,f32,f32,f32,f32,f32);
-
+extern "C" void drawLine___Q210homebutton3guiFfffffUcR8_GXColor(s32,void*,f32,f32,f32,f32,f32);
+extern "C" void draw__Q310homebutton3gui13PaneComponentFv(hbmgui::PaneComponent *self) {
 const f32 *p;
-T_fn_80319240_model *model;
+hbmgui::Pane *model;
 f32 cx,cy;
 f32 size[2];
 HBMColor color;
 p=lbl_803D8050.f;
-if(CallSlot18(((void *)((Obj80422920 *)arg0)->f28))==0)return;
-model=((void *)((Obj80422920 *)arg0)->f2C);
-cx=model->f90;
-cy=model->fA0;
-size[0]=model->f4C;
-size[1]=model->f50;
-color.word=((T_fn_80319240_p *)((void*)p))->f4;
-if(arg0->f4){color.c.r=0;color.c.b=255;}
+if(((hbmgui::PaneManager *)self->mpManager)->getDrawInfo()==0)return;
+model=self->mpPane;
+cx=model->mGlbMtx[0][3];
+cy=model->mGlbMtx[1][3];
+size[0]=model->mSize.width;
+size[1]=model->mSize.height;
+color.word=lbl_803D8050.u[1];
+if(self->mabPointed[0]){color.c.r=0;color.c.b=255;}
 {f32 dh,dw;dw=size[0]*p[2];dh=size[1]*p[2];drawLine___Q210homebutton3guiFfffffUcR8_GXColor(8,&color,cx-dw,cy-dh,cx+dw,cy-dh,p[0]);}
 {f32 dh,dw,scale;dw=size[0];scale=p[2];dw*=scale;dh=size[1]*scale;drawLine___Q210homebutton3guiFfffffUcR8_GXColor(8,&color,cx+dw,cy-dh,cx+dw,cy+dh,p[0]);}
 {f32 dh,dw;dw=size[0]*p[2];dh=size[1]*p[2];drawLine___Q210homebutton3guiFfffffUcR8_GXColor(8,&color,cx+dw,cy+dh,cx-dw,cy+dh,p[0]);}
 {f32 dh,dw,scale;dw=size[0];scale=p[2];dw*=scale;dh=size[1]*scale;drawLine___Q210homebutton3guiFfffffUcR8_GXColor(8,&color,cx-dw,cy+dh,cx-dw,cy-dh,p[0]);}
 }
-s32 IsVisible__Q36nw4hbm3lyt4PaneCFv(S803193D0 *arg0);
-s32 GetParent__Q36nw4hbm3lyt4PaneCFv(void *arg0);
+extern "C" s32 IsVisible__Q36nw4hbm3lyt4PaneCFv(hbmgui::Pane *arg0);
+extern "C" hbmgui::Pane *GetParent__Q36nw4hbm3lyt4PaneCFv(hbmgui::Pane *arg0);
 
-s32 is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane(S803193D0 *arg0) {
-    if (!(arg0->fCF & 1)) return 0;
-    if ((arg0 = arg0->fC) == 0) return 1;
-    if (!(arg0->fCF & 1)) return 0;
-    if ((arg0 = arg0->fC) == 0) return 1;
-    if (!(arg0->fCF & 1)) return 0;
-    if ((arg0 = arg0->fC) == 0) return 1;
-    if (!(arg0->fCF & 1)) return 0;
-    if ((arg0 = arg0->fC) == 0) return 1;
+extern "C" s32 is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane(hbmgui::Pane *arg0) {
+    if (!(arg0->mFlag & 1)) return 0;
+    if ((arg0 = arg0->mpParent) == 0) return 1;
+    if (!(arg0->mFlag & 1)) return 0;
+    if ((arg0 = arg0->mpParent) == 0) return 1;
+    if (!(arg0->mFlag & 1)) return 0;
+    if ((arg0 = arg0->mpParent) == 0) return 1;
+    if (!(arg0->mFlag & 1)) return 0;
+    if ((arg0 = arg0->mpParent) == 0) return 1;
     if (!IsVisible__Q36nw4hbm3lyt4PaneCFv(arg0)) {
         return 0;
     }
     if (GetParent__Q36nw4hbm3lyt4PaneCFv(arg0) == 0) {
         return 1;
     }
-    return is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane((void *) GetParent__Q36nw4hbm3lyt4PaneCFv(arg0));
+    return is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane(GetParent__Q36nw4hbm3lyt4PaneCFv(arg0));
 }
 
-s32 IsVisible__Q36nw4hbm3lyt4PaneCFv(S803193D0 *arg0) {
-    return arg0->fCF & 1;
+extern "C" s32 IsVisible__Q36nw4hbm3lyt4PaneCFv(hbmgui::Pane *arg0) {
+    return arg0->mFlag & 1;
 }
 
-s32 GetParent__Q36nw4hbm3lyt4PaneCFv(void *arg0) {
-    return ((s32)((S803193D0 *)arg0)->fC);
+extern "C" hbmgui::Pane *GetParent__Q36nw4hbm3lyt4PaneCFv(hbmgui::Pane *arg0) {
+    return arg0->mpParent;
 }
 
-s32 isVisible__Q310homebutton3gui13PaneComponentFv(void *arg0) { void *p=((void *)((Obj80422920 *)arg0)->f2C); int i; for(i=0;i<5;i++) { if(!IsVisible__Q36nw4hbm3lyt4PaneCFv(p)) return 0; p=(void *)GetParent__Q36nw4hbm3lyt4PaneCFv(p); if(!p) return 1; } return is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane(p); }
+extern "C" s32 isVisible__Q310homebutton3gui13PaneComponentFv(hbmgui::PaneComponent *self) { hbmgui::Pane *p=self->mpPane; int i; for(i=0;i<5;i++) { if(!IsVisible__Q36nw4hbm3lyt4PaneCFv(p)) return 0; p=GetParent__Q36nw4hbm3lyt4PaneCFv(p); if(!p) return 1; } return is_visible__Q210homebutton3guiFPQ36nw4hbm3lyt4Pane(p); }
 
-void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void) {
-
-}
-
-void create__Q310homebutton3gui9InterfaceFv(void) {
+extern "C" void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void) {
 
 }
 
-s32 update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void) {
+extern "C" void create__Q310homebutton3gui9InterfaceFv(void) {
+
+}
+
+extern "C" s32 update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void) {
     return 0;
 }
 
-void setDraggingButton__Q310homebutton3gui9ComponentFUl(Obj80422AD8 *arg0, s32 arg1) {
-    arg0->f1C = arg1;
+extern "C" void setDraggingButton__Q310homebutton3gui9ComponentFUl(hbmgui::Component *self, u32 button) {
+    self->muDraggingButton = button;
 }
 
-void onDrag__Q310homebutton3gui9ComponentFff(void) {
+extern "C" void onDrag__Q310homebutton3gui9ComponentFff(void) {
 
 }
 
-s32 getPane__Q310homebutton3gui13PaneComponentFv(Obj80422920 *arg0) {
-    return arg0->f2C;
+extern "C" hbmgui::Pane *getPane__Q310homebutton3gui13PaneComponentFv(hbmgui::PaneComponent *self) {
+    return self->mpPane;
 }
 
-void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(Obj80422A68 *arg0, void *arg1) {
-    arg0->f4 = arg1;
-    if (arg1 != NULL) {
-        CallSlot01Arg(arg1, arg0);
+extern "C" void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(hbmgui::Manager *self, hbmgui::EventHandler *pEventHandler) {
+    self->mpEventHandler = pEventHandler;
+    if (pEventHandler != NULL) {
+        pEventHandler->setManager(self);
     }
 }
 
-void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(T_fn_80319660_arg0 *arg0, s32 arg1) {
-    arg0->f4 = arg1;
+extern "C" void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(hbmgui::EventHandler *self, hbmgui::Manager *pManager) {
+    self->mpManager = pManager;
 }
 
-s32 update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void) {
+extern "C" s32 update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void) {
     return 0;
 }
 
-void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(Obj804229C8 *arg0, s32 arg1) {
-    arg0->f24 = arg1;
+extern "C" void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(hbmgui::PaneManager *self, const hbmgui::DrawInfo *pDrawInfo) {
+    self->mpDrawInfo = pDrawInfo;
 }
+#pragma cplusplus reset
 
 void *MEMAllocFromAllocator(s32, s32);
 

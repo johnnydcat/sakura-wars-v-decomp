@@ -2,12 +2,9 @@
 /* Functions from 0x80225154 to 0x80225274, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-typedef struct TRKMessageBuffer {
-    /* 0x000 */ s32 isInUse;
-    /* 0x004 */ u8 data[0x888];
-} TRKMessageBuffer;
+#include "MetroTRK/trk.h"
 
-s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
+s32 TRKDispatchMessage(TRKBuffer *msg) {
     s32 TRK_SetBufferPosition(void *, u32);
     s32 TRK_DoConnect();
     s32 TRKDoDisconnect();
@@ -24,7 +21,7 @@ s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
     s32 result = 0x500;
 
     TRK_SetBufferPosition(msg, 0);
-    switch (*((u8 *)msg + 0x10)) {
+    switch (msg->packet.reply.commandID) {
     case 1:
         result = TRK_DoConnect(msg);
         break;

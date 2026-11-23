@@ -1,88 +1,8 @@
 /* homebutton::HomeButton (HBMBase.cpp of the HOME Button Menu library), 0x8031BAB0-0x80324050, with its .rodata,
- * .data and .bss (spHomeButtonObj, sMutex). Still C. */
+ * .data and .bss (spHomeButtonObj, sMutex). A C file whose functions are C++ regions (extern "C", under their mangled
+ * names) on the game's HomeButton layout (hbm21::HomeButton below). */
 #include "common.h"
 #include "cls/Obj80422AD8.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S8031BC70: first parameter of __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo */
-#define S8031BC70_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x8]; \
-    s32 f14; \
-    s32 f18; \
-    s32 f1C; \
-    u8 p20[0x48]; \
-    s32 f68; \
-    s32 f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    u8 p7C[0x12]; \
-    u8 f8E; \
-    u8 f8F; \
-    u8 f90; \
-    u8 p91[0x6]; \
-    u8 f97; \
-    u8 p98[0x20]; \
-    s32 fB8; \
-    u8 pBC[0x17C]; \
-    s32 f238; \
-    u8 p23C[0x14]; \
-    s32 f250; \
-    u8 p254[0x200]; \
-    s32 f454; \
-    s32 f458; \
-    s32 f45C; \
-    u8 f460; \
-    u8 f461; \
-    u8 f462; \
-    u8 f463; \
-    u8 p464[0x1B4]; \
-    s32 f618;
-typedef struct S8031BC70 { S8031BC70_MEMBERS } S8031BC70;
-/* S8031BD80: first parameter of __dt__Q210homebutton10HomeButtonFv */
-#define S8031BD80_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x8]; \
-    s32 f10; \
-    u8 p14[0x80]; \
-    u8 f94; \
-    u8 p95[0x1B]; \
-    void *fB0; \
-    void *fB4; \
-    u8 pB8[0x154]; \
-    s32 f20C; \
-    u8 p210[0x28]; \
-    void *f238; \
-    u8 p23C[0x10]; \
-    void *f24C; \
-    void *f250; \
-    void *f254; \
-    u8 p258[0x64]; \
-    void *f2BC;
-typedef struct S8031BD80 { S8031BD80_MEMBERS } S8031BD80;
-/* pointee structs (pointer analysis, s58) */
-typedef struct S8031BD80_f4 S8031BD80_f4;
-typedef struct T_fn_8031C140_ret T_fn_8031C140_ret;
-typedef struct T_fn_8031C140_ret_f4 T_fn_8031C140_ret_f4;
-#define S8031BD80_f4_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct S8031BD80_f4 { S8031BD80_f4_MEMBERS };
-#define T_fn_8031C140_ret_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_fn_8031C140_ret_f4 *f4; \
-    u8 p8[0x88]; \
-    u8 f90;
-struct T_fn_8031C140_ret { T_fn_8031C140_ret_MEMBERS };
-#define T_fn_8031C140_ret_f4_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0x28]; \
-    s32 f3C;
-struct T_fn_8031C140_ret_f4 { T_fn_8031C140_ret_f4_MEMBERS };
 M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[2] = {0}; /* homebutton::HomeButton::spHomeButtonObj (initialised: mwcc lays out .bss in first-use order, the constructor uses sMutex first; the game has spHomeButtonObj first) */
 u8 sMutex__Q210homebutton10HomeButton[0x18];            /* homebutton::HomeButton::sMutex (OSMutex) */
 /* HBMCommon.cpp */
@@ -95,27 +15,8 @@ extern u8 __vt__Q310homebutton3gui13PaneComponent[];
 #pragma cplusplus on
 #include "cpp/Obj80422AD8.hpp"
 
-struct HBMRelease2 {
-    virtual void s0(s32); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(s32); virtual void s6(); virtual void s7();
-};
-struct HBMBase1F0 { u8 pad[0x1F0]; };
-struct HBMRelease3 : HBMBase1F0 { virtual void s0(s32); virtual void s1(); };
 #pragma cplusplus reset
 
-typedef struct HBMSource8031 {
-    u8 pad0[0x10];
-    s32 unk10;
-    u8 pad14[0x18];
-    s32 unk2C;
-    u8 pad30[0xC];
-    void *unk3C;
-} HBMSource8031;
-typedef struct HBMAlarmStorage {
-    u8 pad[0x468];
-    u8 alarmsA[4][0x30];
-    u8 alarmsB[4][0x30];
-} HBMAlarmStorage;
 
 void WPADSetSimpleSyncCallback(void);
 
@@ -215,131 +116,632 @@ void initgx__10homebuttonFv(void) {
     GXSetTevSwapMode(0, 0, 0);
 }
 
+typedef struct AnmControllerTable { int pane; int anm; } AnmControllerTable;
+extern const AnmControllerTable scAnmTable__10homebutton[12];
+extern const AnmControllerTable scGroupAnmTable__10homebutton[74];
+void initFrame__Q210homebutton15FrameControllerFv(void *);
+/* homebutton::HomeButton as the game has it (a newer HBM than zeldaret/tp's HBMBase.h: one more int at 0x08, the
+   controller tables 0x54 bytes further on), with tp's inline helpers. Used by the functions rewritten from tp's
+   HBMBase.cpp (CC0). */
+void startMotor__Q210homebutton10ControllerFv(void *arg0);
+void stopMotor__Q210homebutton10ControllerFv(void *arg0);
+void PlaySeq__10homebuttonFi(s32);
+extern u8 typeInfo__Q36nw4hbm3lyt7TextBox[];
+#pragma cplusplus on
+namespace hbm21 {
+} /* namespace hbm21 */
+namespace homebutton { using namespace hbm21;
+struct FrameController {
+    virtual ~FrameController();
+    f32 mMaxFrame, mMinFrame, mFrame, mDelta;
+    int mState;
+    int mAnmType;
+    bool mbAlternateBack;
+    void init(int anmType, f32 maxFrame, f32 minFrame, f32 delta);
+    void start() { initFrame__Q210homebutton15FrameControllerFv(this); mState = 1; }
+    void stop() { mState = 0; }
+    bool isPlaying() const { return mState == 1; }
+    void setAnimType(int type) { mAnmType = type; }
+    f32 getMaxFrame() const { return mMaxFrame; }
+    f32 getCurrentFrame() const { return mFrame; }
+};
+} namespace hbm21 { using homebutton::FrameController; }
+namespace hbm21 {
+struct Group;
+struct AnimTransform;
+} /* namespace hbm21 */
+namespace homebutton { using namespace hbm21;
+struct GroupAnmController : FrameController {
+    /* 0x20 */ Group *mpGroup;
+    /* 0x24 */ AnimTransform *mpAnimGroup;
+    GroupAnmController();
+    virtual ~GroupAnmController();
+};
+} namespace hbm21 { using homebutton::GroupAnmController; }
+namespace hbm21 {
+typedef int HBMSoundCallback(int evt, int num);
+struct HBMDataInfo {
+    void *layoutBuf, *spkSeBuf, *msgBuf, *configBuf, *mem;
+    HBMSoundCallback *sound_callback;
+    int backFlag;
+    int region;
+    int cursor;
+    int messageFlag;
+    u32 configBufSize;
+    u32 memSize;
+    f32 frameDelta;
+    struct { f32 x, y; } adjust;
+};
+struct HBController { int chan; f32 spVol; f32 x, y; u32 trig, hold, release; bool rumble; };
+} /* namespace hbm21 */
+namespace homebutton { using namespace hbm21;
+struct RemoteSpkInfo { u8 mInfo[0x1F0]; }; /* the channel state before the vtable pointer */
+struct RemoteSpk : RemoteSpkInfo {
+    RemoteSpk(void *spkSeBuf);
+    virtual ~RemoteSpk();
+};
+} namespace hbm21 { using homebutton::RemoteSpk; }
+namespace hbm21 {
+} /* namespace hbm21 */
+namespace homebutton { using namespace hbm21;
+struct Controller {
+    Controller(int chan, RemoteSpk *pRmtSpk);
+    HBController mHBController;
+    u8 pad20[0x44 - 0x20];
+    bool m44;
+    bool isRumbling() { return mHBController.rumble; }
+    void startMotor() { startMotor__Q210homebutton10ControllerFv(this); }
+    void stopMotor() { stopMotor__Q210homebutton10ControllerFv(this); }
+};
+} namespace hbm21 { using homebutton::Controller; }
+namespace hbm21 {
+struct VEC2 { f32 x, y; VEC2() {} VEC2(f32 fx, f32 fy) { x = fx; y = fy; } };
+struct VEC3 { f32 x, y, z; VEC3() {} VEC3(f32 fx, f32 fy, f32 fz) { x = fx; y = fy; z = fz; } };
+struct Rect {
+    Rect() : left(), top(), right(), bottom() {}
+    Rect(f32 l, f32 t, f32 r, f32 b) : left(l), top(t), right(r), bottom(b) {}
+//    ~Rect() {}
+    f32 left, top, right, bottom;
+};
+struct Vec2C { f32 x, y; };
+struct RuntimeTypeInfo {
+    const RuntimeTypeInfo *mParentTypeInfo;
+    bool IsDerivedFrom(const RuntimeTypeInfo *base) const {
+        for (const RuntimeTypeInfo *it = this; it != 0; it = it->mParentTypeInfo) {
+            if (it == base) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+/* nw4hbm::ut::LinkList (zeldaret/tp, CC0), trimmed */
+struct LinkListNode {
+    LinkListNode *GetNext() const { return mNext; }
+    LinkListNode *mNext, *mPrev;
+};
+struct LinkListImpl {
+    struct Iterator {
+        Iterator() : mPointer(0) {}
+        explicit Iterator(LinkListNode *pNode) : mPointer(pNode) {}
+        Iterator &operator++() {
+            mPointer = mPointer->GetNext();
+            return *this;
+        }
+        LinkListNode *operator->() const { return mPointer; }
+        friend bool operator==(LinkListImpl::Iterator lhs, LinkListImpl::Iterator rhs) { return lhs.mPointer == rhs.mPointer; }
+        LinkListNode *mPointer;
+    };
+    Iterator GetBeginIter() { return Iterator(mNode.GetNext()); }
+    Iterator GetEndIter() { return Iterator(&mNode); }
+    u32 mSize;
+    LinkListNode mNode;
+};
+/* ut::LinkList<T, Ofs> written out per instance (this C file's C++ regions can't instantiate the template) */
+#define HBM21_LINKLIST(Name, T, Ofs)                                                                                  \
+struct Name : LinkListImpl {                                                                                          \
+    struct Iterator {                                                                                                 \
+        Iterator() : mIterator(0) {}                                                                                  \
+        explicit Iterator(LinkListImpl::Iterator it) : mIterator(it) {}                                               \
+        Iterator &operator++() {                                                                                      \
+            ++mIterator;                                                                                              \
+            return *this;                                                                                             \
+        }                                                                                                             \
+        Iterator operator++(int) {                                                                                    \
+            Iterator ret = *this;                                                                                     \
+            ++*this;                                                                                                  \
+            return ret;                                                                                               \
+        }                                                                                                             \
+        T *operator->() const { return GetPointerFromNode(mIterator.operator->()); }                                  \
+        friend bool operator==(Iterator lhs, Iterator rhs) { return lhs.mIterator == rhs.mIterator; }                 \
+        friend bool operator!=(Iterator lhs, Iterator rhs) { return !(lhs == rhs); }                                  \
+        LinkListImpl::Iterator mIterator;                                                                             \
+    };                                                                                                                \
+    Iterator GetBeginIter() { return Iterator(LinkListImpl::GetBeginIter()); }                                        \
+    Iterator GetEndIter() { return Iterator(LinkListImpl::GetEndIter()); }                                            \
+    static T *GetPointerFromNode(LinkListNode *p) { return reinterpret_cast<T *>(reinterpret_cast<char *>(p) - Ofs); } \
+};
+struct Pane;
+struct PaneLink { LinkListNode mLink; Pane *mTarget; };
+HBM21_LINKLIST(PaneLinkList, PaneLink, 0)
+HBM21_LINKLIST(PaneList, Pane, 4)
+struct Group {
+    u8 pad00[0xC];
+    /* 0x0C */ PaneLinkList mPaneLinkList;
+    PaneLinkList &GetPaneList() { return mPaneLinkList; }
+};
+struct GroupContainer;
+extern "C" Group *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(GroupContainer *, const char *);
+struct AnimTransform;
+extern "C" u16 GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(AnimTransform *);
+struct Pane {
+    virtual void v00(); virtual const RuntimeTypeInfo *GetRuntimeTypeInfo() const; virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12();
+    virtual Pane *FindPaneByName(const char *findName, bool bRecursive);
+    virtual void v14(); virtual void BindAnimation(AnimTransform *pAnimTrans, bool bRecursive);
+    /* 0x04 */ LinkListNode mLink;
+    /* 0x0C */ Pane *mpParent;
+    /* 0x10 */ PaneList mChildList;
+    u8 pad1C[0x2C - 0x1C];
+    /* 0x2C */ VEC3 mTranslate;
+    /* 0x38 */ VEC3 mRotate;
+    /* 0x44 */ VEC2 mScale;
+    u8 pad4C[0xB4 - 0x4C];
+    /* 0xB4 */ char mName[17];
+    u8 padC5[0xCF - 0xC5];
+    /* 0xCF */ u8 mFlag;
+    void SetTranslate(const VEC2 &value) { mTranslate = VEC3(value.x, value.y, 0.0f); }
+    void SetRotate(const VEC3 &value) { mRotate = value; }
+    void SetScale(const VEC2 &value) { mScale = value; }
+    const char *GetName() const { return mName; }
+    PaneList &GetChildList() { return mChildList; }
+    void SetVisible(bool visible) {
+        const u8 mask = (u8)(~(1 << 0));
+        mFlag &= mask;
+        mFlag |= (visible ? 1 : 0) << 0;
+    }
+};
+struct TextBox : Pane {
+    virtual void t16(); virtual void t17(); virtual void t18();
+    virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22(); virtual void t23();
+    virtual void t24();
+    virtual u16 SetString(const wchar_t *str, u16 dstIdx = 0);
+    virtual u16 SetString(const wchar_t *str, u16 dstIdx, u16 strLen);
+};
+inline TextBox *DynamicCastTextBox(Pane *pPtr) {
+    const RuntimeTypeInfo *pDerivedTypeInfo = (const RuntimeTypeInfo *)typeInfo__Q36nw4hbm3lyt7TextBox;
+    if (pPtr->GetRuntimeTypeInfo()->IsDerivedFrom(pDerivedTypeInfo)) {
+        return static_cast<TextBox *>(pPtr);
+    }
+    return 0;
+}
+struct ResourceAccessor {
+    virtual ~ResourceAccessor();
+    virtual void *GetResource(u32 resType, const char *name, u32 *pSize);
+};
+} /* namespace hbm21 */
+namespace nw4hbm { namespace lyt { using namespace hbm21;
+struct ArcResourceAccessor : ResourceAccessor {
+    ArcResourceAccessor();
+    ~ArcResourceAccessor();
+};
+}} namespace hbm21 { using nw4hbm::lyt::ArcResourceAccessor; }
+namespace hbm21 {
+struct DrawInfo;
+} /* namespace hbm21 */
+namespace nw4hbm { namespace lyt { using namespace hbm21;
+struct Layout {
+    Layout();
+    virtual ~Layout();
+    virtual bool Build(const void *lytResBuf, ResourceAccessor *pResAcsr);
+    virtual AnimTransform *CreateAnimTransform(const void *anmResBuf, ResourceAccessor *pResAcsr);
+    virtual void BindAnimation(AnimTransform *pAnimTrans);
+    virtual void UnbindAnimation(AnimTransform *pAnimTrans);
+    virtual void UnbindAllAnimation();
+    virtual void SetAnimationEnable(AnimTransform *pAnimTrans, bool bEnable);
+    virtual void CalculateMtx(const DrawInfo &drawInfo);
+    virtual void Draw(const DrawInfo &drawInfo);
+    virtual void Animate(u32 option);
+    u8 pad04[0xC];
+    /* 0x10 */ Pane *mpRootPane;
+    /* 0x14 */ GroupContainer *mpGroupContainer;
+    Pane *GetRootPane() const { return mpRootPane; }
+    GroupContainer *GetGroupContainer() const { return mpGroupContainer; }
+};
+}} namespace hbm21 { using nw4hbm::lyt::Layout; }
+namespace hbm21 {
+struct MTX34 { f32 m[3][4]; };
+struct DrawInfo {
+    void *vt;
+    /* 0x04 */ MTX34 mViewMtx;
+    /* 0x34 */ Rect mViewRect;
+    /* 0x44 */ VEC2 mLocationAdjustScale;
+    /* 0x4C */ f32 mGlobalAlpha;
+    /* 0x50 */ struct {
+        u8 mulViewDraw : 1;
+        u8 influencedAlpha : 1;
+        u8 locationAdjust : 1;
+        u8 invisiblePaneCalculateMtx : 1;
+    } mFlag;
+    void SetViewMtx(const MTX34 &value) { mViewMtx = value; }
+    void SetLocationAdjustScale(const VEC2 &scale) { mLocationAdjustScale = scale; }
+    void SetLocationAdjust(bool bEnable) { mFlag.locationAdjust = bEnable; }
+};
+} namespace homebutton { namespace gui { struct Manager; } } namespace hbm21 { using homebutton::gui::Manager;
+} /* namespace hbm21 */
+namespace homebutton { namespace gui { using namespace hbm21;
+struct EventHandler {
+    virtual void onEvent(u32 uID, u32 uEvent, void *pData);
+    virtual void setManager(Manager *pManager);
+    /* 0x04 */ Manager *mpManager;
+};
+}} namespace hbm21 { using homebutton::gui::EventHandler; }
+namespace hbm21 {
+struct HomeButton;
+} /* namespace hbm21 */
+namespace homebutton { using namespace hbm21;
+struct HomeButtonEventHandler : EventHandler {
+    HomeButtonEventHandler(HomeButton *pHomeButton) : mpHomeButton(pHomeButton) {}
+    virtual void onEvent(u32 uID, u32 uEvent, void *pData);
+    /* 0x08 */ HomeButton *mpHomeButton;
+};
+} namespace hbm21 { using homebutton::HomeButtonEventHandler; }
+namespace hbm21 {
+extern "C" void List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(void *, u16);
+} /* namespace hbm21 */
+namespace homebutton { namespace gui { using namespace hbm21;
+struct PaneComponent {
+    virtual void v00(); virtual void init(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void setTriggerTarget(bool target);
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual Pane *getPane();
+};
+}} namespace hbm21 { using homebutton::gui::PaneComponent; }
+namespace homebutton { namespace gui { using namespace hbm21;
+struct Manager {
+    Manager(EventHandler *pEventHandler, void *pAllocator) : mpEventHandler(pEventHandler), mpAllocator(pAllocator) {
+        if (mpEventHandler) {
+            mpEventHandler->setManager(this);
+        }
+        List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(&mIDToComponent, 8);
+    }
+    virtual void create(); virtual void init(); virtual void calc(); virtual void v03(); virtual void v04();
+    virtual ~Manager(); virtual void v06(); virtual void v07(); virtual PaneComponent *getComponent(u32 uID); virtual void v09();
+    virtual void update(int, u32, u32, u32, void *, f32, f32);
+    /* 0x04 */ EventHandler *mpEventHandler;
+    /* 0x08 */ LinkListImpl mIDToComponent;
+    /* 0x14 */ void *mpAllocator;
+};
+}} namespace hbm21 { using homebutton::gui::Manager; }
+namespace hbm21 {
+} /* namespace hbm21 */
+namespace homebutton { namespace gui { using namespace hbm21;
+struct PaneManager : Manager {
+    PaneManager(EventHandler *pEventHandler, const DrawInfo *pDrawInfo, void *pAllocator)
+        : Manager(pEventHandler, pAllocator), mpDrawInfo(pDrawInfo) {
+        List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(&mPaneToComponent, 8);
+    }
+    virtual void v11(); virtual void setAllComponentTriggerTarget(bool target); virtual void v13();
+    virtual void createLayoutScene(const Layout &rLayout);
+    virtual void v15(); virtual void v16(); virtual PaneComponent *getPaneComponentByPane(Pane *pPane); virtual void v18();
+    virtual void setDrawInfo(const DrawInfo *pDrawInfo);
+    virtual ~PaneManager();
+    /* 0x18 */ LinkListImpl mPaneToComponent;
+    /* 0x24 */ const DrawInfo *mpDrawInfo;
+    u8 pad28[4];
+};
+}} namespace hbm21 { using homebutton::gui::PaneManager; }
+namespace hbm21 {
+struct KPADStatus { u8 pad00[0x34]; Vec2C horizon; u8 pad3c[0x5C - 0x3C]; u8 dev_type; s8 wpad_err; s8 dpd_valid_fg; };
+struct HBMKPadData { KPADStatus *kpad; f32 pos_x, pos_y; u32 use_devtype; };
+struct HBMControllerData { HBMKPadData wiiCon[4]; };
+/* AXFX_REVERBHI (AXFXReverbHi.h); the expanded reverb state before the parameters is not used here */
+struct AXFX_REVERBHI { u8 exp[0x148]; f32 coloration, mix, time, damping, preDelay, crosstalk; };
+struct WPADInfo { BOOL dpd, speaker, attach, lowBat, nearempty; u8 battery, led, protocol, firmware; };
+struct HomeButton {
+    /* 0x000 */ int mSequence;
+    /* 0x004 */ const HBMDataInfo *mpHBInfo;
+    /* 0x008 */ int m008;
+    /* 0x00C */ int mButtonNum;
+    /* 0x010 */ int mAnmNum;
+    /* 0x014 */ int mState;
+    /* 0x018 */ int mSelectAnmNum;
+    /* 0x01C */ int mMsgCount;
+    /* 0x020 */ int mPaneCounter[14];
+    /* 0x058 */ int mPadDrawTime[4];
+    /* 0x068 */ int mForcusSEWaitTime;
+    /* 0x06C */ int mBar0AnmRev;
+    /* 0x070 */ int mBar1AnmRev;
+    /* 0x074 */ int mBar0AnmRevHold;
+    /* 0x078 */ int mBar1AnmRevHold;
+    /* 0x07C */ int mGetPadInfoTime;
+    /* 0x080 */ bool mControllerFlag[4];
+    /* 0x084 */ int mVolumeNum;
+    /* 0x088 */ int m088;
+    /* 0x08C */ bool mVibFlag;
+    /* 0x08D */ bool mControlFlag;
+    /* 0x08E */ bool mLetterFlag;
+    /* 0x08F */ bool mAdjustFlag;
+    /* 0x090 */ bool mReassignedFlag;
+    /* 0x091 */ bool mSimpleSyncFlag;
+    /* 0x092 */ bool mEndSimpleSyncFlag;
+    /* 0x093 */ bool m093;
+    /* 0x094 */ bool mInitFlag;
+    /* 0x095 */ bool mForceSttInitProcFlag;
+    /* 0x096 */ bool mForceSttFadeInProcFlag;
+    /* 0x097 */ bool mEndInitSoundFlag;
+    /* 0x098 */ bool mForceStopSyncFlag;
+    /* 0x099 */ bool mForceEndMsgAnmFlag;
+    /* 0x09A */ bool mStartBlackOutFlag;
+    /* 0x09C */ int mSoundRetryCnt;
+    /* 0x0A0 */ int mDialogFlag[4];
+    /* 0x0B0 */ char *mpLayoutName;
+    /* 0x0B4 */ char *mpAnmName;
+    /* 0x0B8 */ int mSelectBtnNum;
+    /* 0x0BC */ wchar_t *mpText[7][6];
+    /* 0x164 */ u8 pad164[0x1AC - 0x164];
+    /* 0x1AC */ WPADInfo mWpadInfo[4];
+    /* 0x20C */ void *mSimpleSyncCallback;
+    /* 0x210 */ f32 mOnPaneVibFrame[4];
+    /* 0x220 */ f32 mOnPaneVibWaitFrame[4];
+    /* 0x230 */ int mWaitStopMotorCount;
+    /* 0x234 */ int m234;
+    /* 0x238 */ Layout *mpLayout;
+    /* 0x23C */ Layout *mpCursorLayout[4];
+    /* 0x24C */ ArcResourceAccessor *mpResAccessor;
+    /* 0x250 */ PaneManager *mpPaneManager;
+    /* 0x254 */ HomeButtonEventHandler *mpHomeButtonEventHandler;
+    /* 0x258 */ DrawInfo mDrawInfo;
+    /* 0x2AC */ Controller *mpController[4];
+    /* 0x2BC */ RemoteSpk *mpRemoteSpk;
+    /* 0x2C0 */ GroupAnmController *mpAnmController[12];
+    /* 0x2F0 */ GroupAnmController *mpGroupAnmController[74];
+    /* 0x418 */ GroupAnmController *mpPairGroupAnmController[15];
+    /* 0x454 */ struct BlackFader {
+        int frame_, maxFrame_, state_;
+        bool m0C;
+        u8 red_, green_, blue_;
+        void start() { state_ = 1; }
+        int getFrame() const { return frame_; }
+        int getMaxFrame() const { return maxFrame_; }
+        bool isDone() {
+            if (state_ == 1) {
+                if (frame_ == maxFrame_) {
+                    return true;
+                }
+            }
+            if (state_ == 2) {
+                if (frame_ == 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        void calc() {
+            if (state_ == 1) {
+                frame_++;
+            } else if (state_ == 2) {
+                frame_--;
+            }
+            if (frame_ < 0) {
+                frame_ = 0;
+            } else if (frame_ > maxFrame_) {
+                frame_ = maxFrame_;
+            }
+        }
+    } mFader;
+    /* 0x464 */ u8 pad464[4];
+    /* 0x468 */ u8 mAlarm[4][0x30];
+    /* 0x528 */ u8 mSpeakerAlarm[4][0x30];
+    /* 0x5E8 */ u8 mSimpleSyncAlarm[0x30];
+    /* 0x618 */ int m618;
+    /* 0x61C */ int m61C;
+    /* 0x620 */ int m620;
+    /* 0x624 */ u16 mAppVolume[3];
+    /* 0x62C */ s32 mAxFxAlloc;
+    /* 0x630 */ s32 mAxFxFree;
+    /* 0x634 */ AXFX_REVERBHI mAxFxReverb;
+    /* 0x794 */ s32 mAuxCallback;
+    /* 0x798 */ void *mpAuxContext;
+    /* 0x79C */ f32 mFadeOutSeTime;
+
+    bool isActive() const { return mState == 2; }
+    Controller *getController(int chan) { return mpController[chan]; }
+    void play_sound(int id) {
+        int ret = 0;
+        if (mpHBInfo->sound_callback != NULL) {
+            ret = mpHBInfo->sound_callback(5, id);
+        }
+        if (ret == 0) {
+            PlaySeq__10homebuttonFi(id);
+        }
+    }
+    void setForcusSE() {
+        if (mForcusSEWaitTime <= 2) {
+            return;
+        }
+        play_sound(4);
+        mForcusSEWaitTime = 0;
+    }
+    int findAnimator(int pane, int anm) {
+        for (int i = 0; i < mAnmNum; i++) {
+            if (scAnmTable__10homebutton[i].pane == pane &&
+                scAnmTable__10homebutton[i].anm == anm) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    int findGroupAnimator(int pane, int anm) {
+        for (int i = 0; i < 74; i++) {
+            if (scGroupAnmTable__10homebutton[i].pane == pane &&
+                scGroupAnmTable__10homebutton[i].anm == anm) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    bool isUpBarActive() const {
+        bool flag = true;
+        if (!isActive() || mpPairGroupAnmController[12]->isPlaying() || mpPairGroupAnmController[3]->isPlaying()) {
+            flag = false;
+        }
+        return flag;
+    }
+    bool isDownBarActive() {
+        bool flag = true;
+        int anm_no[4];
+        anm_no[0] = findGroupAnimator(4, 2);
+        anm_no[1] = findGroupAnimator(5, 3);
+        anm_no[2] = findGroupAnimator(4, 19);
+        anm_no[3] = findGroupAnimator(5, 20);
+        if (!isActive() || mpGroupAnmController[anm_no[0]]->isPlaying() ||
+            mpGroupAnmController[anm_no[1]]->isPlaying() || mpGroupAnmController[anm_no[2]]->isPlaying() ||
+            mpGroupAnmController[anm_no[3]]->isPlaying()) {
+            flag = false;
+        }
+        return flag;
+    }
+};
+}
+#pragma cplusplus reset
+
 #pragma push
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void *__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(S8031BC70 *arg0, s32 arg1) {
-    void __ct__Q36nw4hbm3lyt8DrawInfoFv(void *);
-    M2C_UNK OSCreateAlarm(void *);
-    void OSInitMutex(void *);
+#pragma cplusplus on
+extern "C" {
+void __ct__Q36nw4hbm3lyt8DrawInfoFv(void *);
+M2C_UNK OSCreateAlarm(void *);
+void OSInitMutex(void *);
+}
+extern "C" hbm21::HomeButton *__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(hbm21::HomeButton *self, const hbm21::HBMDataInfo *pHBInfo) {
     s32 offset;
     s32 i;
-    arg0->f4 = arg1;
-    arg0->f8 = 0;
-    arg0->f238 = 0;
-    arg0->f250 = 0;
-    __ct__Q36nw4hbm3lyt8DrawInfoFv((u8 *)arg0 + 0x258);
-    arg0->f454 = 0;
-    arg0->f458 = 30;
-    arg0->f45C = 0;
-    arg0->f461 = 0;
-    arg0->f462 = 0;
-    arg0->f463 = 0;
-    arg0->f460 = 1;
-    arg0->f618 = 1;
-    arg0->f14 = 2;
-    arg0->fB8 = -1;
-    arg0->f18 = -1;
-    arg0->f1C = 0;
-    arg0->f0 = 0;
-    arg0->f68 = 0;
-    arg0->f8E = 0;
-    arg0->f6C = 0;
-    arg0->f70 = 0;
-    arg0->f74 = 0;
-    arg0->f78 = 0;
-    arg0->f8F = 0;
-    arg0->f90 = 0;
-    arg0->f97 = 0;
+    self->mpHBInfo = pHBInfo;
+    self->m008 = 0;
+    self->mpLayout = 0;
+    self->mpPaneManager = 0;
+    __ct__Q36nw4hbm3lyt8DrawInfoFv(&self->mDrawInfo);
+    self->mFader.frame_ = 0;
+    self->mFader.maxFrame_ = 30;
+    self->mFader.state_ = 0;
+    self->mFader.red_ = 0;
+    self->mFader.green_ = 0;
+    self->mFader.blue_ = 0;
+    self->mFader.m0C = 1;
+    self->m618 = 1;
+    self->mState = 2;
+    self->mSelectBtnNum = -1;
+    self->mSelectAnmNum = -1;
+    self->mMsgCount = 0;
+    self->mSequence = 0;
+    self->mForcusSEWaitTime = 0;
+    self->mLetterFlag = 0;
+    self->mBar0AnmRev = 0;
+    self->mBar1AnmRev = 0;
+    self->mBar0AnmRevHold = 0;
+    self->mBar1AnmRevHold = 0;
+    self->mAdjustFlag = 0;
+    self->mReassignedFlag = 0;
+    self->mEndInitSoundFlag = 0;
     i = 0;
-    offset = 0;
+    offset = 0; /* byte offset into the alarm arrays (strength reduction is off for this function) */
     do {
-        OSCreateAlarm(&((HBMAlarmStorage *)arg0)->alarmsA[0][offset]);
-        OSCreateAlarm(&((HBMAlarmStorage *)arg0)->alarmsB[0][offset]);
+        OSCreateAlarm((u8 *)self->mAlarm + offset);
+        OSCreateAlarm((u8 *)self->mSpeakerAlarm + offset);
         i++;
-        offset += 0x30;
+        offset += sizeof(self->mAlarm[0]);
     } while (i < 4);
-    OSCreateAlarm((u8 *)arg0 + 0x5E8);
+    OSCreateAlarm(self->mSimpleSyncAlarm);
     OSInitMutex(sMutex__Q210homebutton10HomeButton);
-    return arg0;
+    return self;
 }
+#pragma cplusplus reset
 
-M2C_UNK __dt__Q210homebutton10HomeButtonFv(S8031BD80 *arg0, s32 arg1) {
-    M2C_UNK OSCancelAlarm(void *);
-    M2C_UNK __dt__Q36nw4hbm3lyt8DrawInfoFv(void *, s32);
-    M2C_UNK fn_8000D810(void *);
-
-    if (arg0 != NULL) {
 #pragma cplusplus on
-        ((HBMRelease2 *) arg0->f24C)->s0(-1);
-        HBMFreeMem__FPv((s32) arg0->f24C);
-        ((HBMRelease2 *) arg0->f238)->s0(-1);
-        HBMFreeMem__FPv((s32) arg0->f238);
-        if (((S8031BD80_f4 *)arg0->f4)->f20 == 0) {
-            s32 offset, i;
-            for (i = 0, offset = 0; i < 4; i++, offset += 4) {
-                ((HBMRelease2 *) M2C_FIELD((u8 *) arg0 + offset, void **, 0x23C))->s0(-1);
-                HBMFreeMem__FPv((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x23C));
+extern "C" {
+M2C_UNK OSCancelAlarm(void *);
+M2C_UNK __dt__Q36nw4hbm3lyt8DrawInfoFv(void *, s32);
+M2C_UNK fn_8000D810(void *);
+}
+extern "C" hbm21::HomeButton *__dt__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self, s32 flags) {
+    if (self != NULL) {
+        self->mpResAccessor->~ArcResourceAccessor();
+        HBMFreeMem__FPv((s32) self->mpResAccessor);
+        self->mpLayout->~Layout();
+        HBMFreeMem__FPv((s32) self->mpLayout);
+        if (!self->mpHBInfo->cursor) {
+            s32 i;
+            for (i = 0; i < 4; i++) {
+                self->mpCursorLayout[i]->~Layout();
+                HBMFreeMem__FPv((s32) self->mpCursorLayout[i]);
             }
         }
         {
+            /* this loop steps its byte offset before the counter (the target's increment order) */
             s32 i, offset;
-            for (i = 0, offset = 0; i < arg0->f10; offset += 4, i++) {
-                ((HBMRelease2 *) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2C0))->s0(-1);
-                HBMFreeMem__FPv((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2C0));
+            for (i = 0, offset = 0; i < self->mAnmNum; offset += 4, i++) {
+                (*(hbm21::GroupAnmController **)((u8 *)self->mpAnmController + offset))->~GroupAnmController();
+                HBMFreeMem__FPv((s32) *(hbm21::GroupAnmController **)((u8 *)self->mpAnmController + offset));
             }
         }
         {
-            s32 i, offset;
-            for (i = 0, offset = 0; i < 0xF; i++, offset += 4) {
-                ((HBMRelease2 *) M2C_FIELD((u8 *) arg0 + offset, void **, 0x418))->s0(-1);
-                HBMFreeMem__FPv((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x418));
+            s32 i;
+            for (i = 0; i < 0xF; i++) {
+                self->mpPairGroupAnmController[i]->~GroupAnmController();
+                HBMFreeMem__FPv((s32) self->mpPairGroupAnmController[i]);
             }
         }
         {
-            s32 i, offset;
-            for (i = 0, offset = 0; i < 0x4A; i++, offset += 4) {
-                ((HBMRelease2 *) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2F0))->s0(-1);
-                HBMFreeMem__FPv((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2F0));
+            s32 i;
+            for (i = 0; i < 0x4A; i++) {
+                self->mpGroupAnmController[i]->~GroupAnmController();
+                HBMFreeMem__FPv((s32) self->mpGroupAnmController[i]);
             }
         }
-        HBMFreeMem__FPv((s32) arg0->f254);
-        ((HBMRelease2 *) arg0->f250)->s5(-1);
-        HBMFreeMem__FPv((s32) arg0->f250);
+        HBMFreeMem__FPv((s32) self->mpHomeButtonEventHandler);
+        self->mpPaneManager->~PaneManager();
+        HBMFreeMem__FPv((s32) self->mpPaneManager);
         {
-            s32 i, offset;
-            for (i = 0, offset = 0; i < 4; i++, offset += 4) {
-                if (arg0->f94 != 0) {
-                    clearCallback__Q210homebutton10ControllerFv(M2C_FIELD((u8 *) arg0 + offset, void **, 0x2AC));
+            s32 i;
+            for (i = 0; i < 4; i++) {
+                if (self->mInitFlag) {
+                    clearCallback__Q210homebutton10ControllerFv(self->mpController[i]);
                 }
-                __dt__Q210homebutton10ControllerFv(M2C_FIELD((u8 *) arg0 + offset, void **, 0x2AC), -1);
-                HBMFreeMem__FPv((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2AC));
+                __dt__Q210homebutton10ControllerFv(self->mpController[i], -1);
+                HBMFreeMem__FPv((s32) self->mpController[i]);
             }
         }
         {
-            void *p = arg0->f2BC;
-            ((HBMRelease3 *) p)->s0(-1);
-            HBMFreeMem__FPv((s32) arg0->f2BC);
-            arg0->f2BC = NULL;
+            hbm21::RemoteSpk *p = self->mpRemoteSpk;
+            p->~RemoteSpk();
+            HBMFreeMem__FPv((s32) self->mpRemoteSpk);
+            self->mpRemoteSpk = 0;
         }
-        ((void (*)(s32)) WPADSetSimpleSyncCallback)(arg0->f20C);
-        HBMFreeMem__FPv((s32) arg0->fB0);
-        HBMFreeMem__FPv((s32) arg0->fB4);
+        ((void (*)(void *)) WPADSetSimpleSyncCallback)(self->mSimpleSyncCallback);
+        HBMFreeMem__FPv((s32) self->mpLayoutName);
+        HBMFreeMem__FPv((s32) self->mpAnmName);
         {
-            s32 i, offset;
-            for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-                OSCancelAlarm((u8 *) arg0 + 0x468 + offset);
-                OSCancelAlarm((u8 *) arg0 + 0x528 + offset);
+            s32 i;
+            for (i = 0; i < 4; i++) {
+                OSCancelAlarm(&self->mAlarm[i]);
+                OSCancelAlarm(&self->mSpeakerAlarm[i]);
             }
         }
-        OSCancelAlarm((u8 *) arg0 + 0x5E8);
-        __dt__Q36nw4hbm3lyt8DrawInfoFv((u8 *) arg0 + 0x258, -1);
-        if (arg1 > 0) {
-            fn_8000D810(arg0);
+        OSCancelAlarm(self->mSimpleSyncAlarm);
+        __dt__Q36nw4hbm3lyt8DrawInfoFv(&self->mDrawInfo, -1);
+        if (flags > 0) {
+            fn_8000D810(self);
         }
     }
-    return (M2C_UNK) arg0;
+    return self;
 }
+#pragma cplusplus reset
 
 #pragma pop
 
@@ -360,350 +762,34 @@ void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(s32 arg0);
-
-void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(s32 arg0) {
-    void *__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(S8031BC70 *, s32);
-    void *p = HBMAllocMem__FUl(0x7A0);
+#pragma cplusplus on
+extern "C" void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(const hbm21::HBMDataInfo *pHBInfo) {
+    hbm21::HomeButton *p = (hbm21::HomeButton *)HBMAllocMem__FUl(sizeof(hbm21::HomeButton));
 
     if (p != NULL) {
         if (p != NULL) {
-            p = __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(p, arg0);
+            p = __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(p, pHBInfo);
         }
-        *(void **) spHomeButtonObj__Q210homebutton10HomeButton = p;
+        *(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton = p;
     }
 }
 
-M2C_UNK deleteInstance__Q210homebutton10HomeButtonFv(void);
-
-M2C_UNK deleteInstance__Q210homebutton10HomeButtonFv(void) {
-    M2C_UNK __dt__Q210homebutton10HomeButtonFv(S8031BD80 *, s32);
-
-    __dt__Q210homebutton10HomeButtonFv(*(void **) spHomeButtonObj__Q210homebutton10HomeButton, -1);
+extern "C" void deleteInstance__Q210homebutton10HomeButtonFv(void) {
+    __dt__Q210homebutton10HomeButtonFv(*(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton, -1);
     HBMFreeMem__FPv(*(s32 *) spHomeButtonObj__Q210homebutton10HomeButton);
-    *(s32 *) spHomeButtonObj__Q210homebutton10HomeButton = 0;
+    *(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton = 0;
 }
 
-M2C_UNK getInstance__Q210homebutton10HomeButtonFv(void);
-
-M2C_UNK getInstance__Q210homebutton10HomeButtonFv(void) {
-    return (M2C_UNK) *(M2C_UNK **) spHomeButtonObj__Q210homebutton10HomeButton;
+extern "C" hbm21::HomeButton *getInstance__Q210homebutton10HomeButtonFv(void) {
+    return *(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton;
 }
+#pragma cplusplus reset
 
 
 
 
 #pragma pop
 
-/* structs of this unit (struct conversion, hgen) */
-/* S_HBMNotify_8031C150: first parameter of HBMNotify */
-#define S_HBMNotify_8031C150_MEMBERS \
-    u8 p0[0x4]; \
-    struct S803201F0_o *f4;
-typedef struct S_HBMNotify_8031C150 { S_HBMNotify_8031C150_MEMBERS } S_HBMNotify_8031C150;
-/* S_HBMSetVolumeAllPool_8031C150: first parameter of HBMSetVolumeAllPool */
-#define S_HBMSetVolumeAllPool_8031C150_MEMBERS \
-    u8 p0[0x84]; \
-    s32 f84;
-typedef struct S_HBMSetVolumeAllPool_8031C150 { S_HBMSetVolumeAllPool_8031C150_MEMBERS } S_HBMSetVolumeAllPool_8031C150;
-/* S8031C150: first parameter of set_config__Q210homebutton10HomeButtonFv, set_text__Q210homebutton10HomeButtonFv */
-#define S8031C150_MEMBERS \
-    u8 p0[0x4]; \
-    struct S8031C9B0_info *f4; \
-    u8 p8[0x4]; \
-    s32 fC; \
-    s32 f10; \
-    u8 p14[0x9C]; \
-    void *fB0; \
-    void *fB4;
-typedef struct S8031C150 { S8031C150_MEMBERS } S8031C150;
-/* S8031CBB0: first parameter of init__Q210homebutton10HomeButtonFv, init_volume__Q210homebutton10HomeButtonFv, init_sound__Q210homebutton10HomeButtonFv, init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData, updateTrigPane__Q210homebutton10HomeButtonFv, reset_btn__Q210homebutton10HomeButtonFv */
-#define S8031CBB0_MEMBERS \
-    s32 f0; \
-    struct S803201F0_o *f4; \
-    u8 p8[0x4]; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    u8 p18[0x4]; \
-    s32 f1C; \
-    s32 f20; \
-    u8 p24[0x58]; \
-    s32 f7C; \
-    u8 p80[0x4]; \
-    s32 f84; \
-    u8 p88[0x8]; \
-    u8 f90; \
-    u8 p91[0x3]; \
-    u8 f94; \
-    u8 f95; \
-    u8 f96; \
-    u8 f97; \
-    u8 f98; \
-    u8 p99[0x1]; \
-    u8 f9A; \
-    u8 p9B[0x171]; \
-    s32 f20C; \
-    u8 p210[0x28]; \
-    struct S8031CBB0_o *f238; \
-    u8 p23C[0x14]; \
-    struct S8031CBB0_o *f250; \
-    u8 p254[0x38]; \
-    f32 f28C; \
-    f32 f290; \
-    f32 f294; \
-    f32 f298; \
-    u8 p29C[0x10]; \
-    void *f2AC; \
-    u8 p2B0[0xC]; \
-    u8 *f2BC; \
-    u8 p2C0[0x188]; \
-    struct S803201F0_obj *f448; \
-    u8 p44C[0x8]; \
-    s32 f454; \
-    s32 f458; \
-    s32 f45C; \
-    u8 f460; \
-    u8 p461[0x1BB]; \
-    s32 f61C; \
-    s32 f620; \
-    u16 f624; \
-    u16 f626; \
-    u16 f628; \
-    u8 p62A[0x2]; \
-    s32 f62C; \
-    s32 f630; \
-    u8 p634[0x148]; \
-    f32 f77C; \
-    f32 f780; \
-    f32 f784; \
-    f32 f788; \
-    f32 f78C; \
-    f32 f790; \
-    s32 f794; \
-    s32 f798;
-typedef struct S8031CBB0 { S8031CBB0_MEMBERS } S8031CBB0;
-/* S8031F2F0: first parameter of calc_battery__Q210homebutton10HomeButtonFi, update_controller__Q210homebutton10HomeButtonFi */
-#define S8031F2F0_MEMBERS \
-    s32 f0; \
-    struct S803201F0_o *f4; \
-    u8 p8[0xC]; \
-    s32 f14; \
-    s32 f18; \
-    s32 f1C; \
-    u8 p20[0x5C]; \
-    s32 f7C; \
-    u8 p80[0x4]; \
-    s32 f84; \
-    u8 p88[0x7]; \
-    u8 f8F; \
-    u8 p90[0x28]; \
-    s32 fB8; \
-    u8 pBC[0x17C]; \
-    struct S8031CBB0_o *f238; \
-    u8 p23C[0x1E8]; \
-    u8 *f424; \
-    u8 *f428; \
-    u8 p42C[0x18]; \
-    u8 *f444; \
-    u8 *f448; \
-    u8 p44C[0x1D0]; \
-    s32 f61C;
-typedef struct S8031F2F0 { S8031F2F0_MEMBERS } S8031F2F0;
-/* S8031F500: first parameter of draw__Q210homebutton10HomeButtonFv */
-#define S8031F500_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x230]; \
-    void *f238; \
-    u8 p23C[0x218]; \
-    s32 f454; \
-    s32 f458; \
-    u8 p45C[0x4]; \
-    u8 f460; \
-    u8 f461; \
-    u8 f462; \
-    u8 f463;
-typedef struct S8031F500 { S8031F500_MEMBERS } S8031F500;
-/* S80320D60: first parameter of getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane */
-#define S80320D60_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-typedef struct S80320D60 { S80320D60_MEMBERS } S80320D60;
-/* S80323C00: first parameter of getSelectBtnNum__Q210homebutton10HomeButtonFv */
-#define S80323C00_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0xA0]; \
-    s32 fB8;
-typedef struct S80323C00 { S80323C00_MEMBERS } S80323C00;
-/* S80323C20: first parameter of setAdjustFlag__Q210homebutton10HomeButtonFi */
-#define S80323C20_MEMBERS \
-    u8 p0[0x4]; \
-    struct S803201F0_o *f4; \
-    u8 p8[0x87]; \
-    u8 f8F; \
-    u8 p90[0x1A8]; \
-    struct S80323C20_f238 *f238; \
-    struct S80323C20_f23C *f23C; \
-    struct S80323C20_f240 *f240; \
-    struct S80323C20_f244 *f244; \
-    struct S80323C20_f248 *f248;
-typedef struct S80323C20 { S80323C20_MEMBERS } S80323C20;
-/* S80323E10: first parameter of startBlackOut__Q210homebutton10HomeButtonFv */
-#define S80323E10_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0xC]; \
-    s32 f14; \
-    s32 f18; \
-    u8 p1C[0x75]; \
-    u8 f91; \
-    u8 f92; \
-    u8 p93[0x2]; \
-    u8 f95; \
-    u8 f96; \
-    u8 p97[0x1]; \
-    u8 f98; \
-    u8 f99; \
-    u8 f9A; \
-    u8 p9B[0x1D]; \
-    s32 fB8; \
-    u8 pBC[0x150]; \
-    s32 f20C; \
-    u8 p210[0x9C]; \
-    void *f2AC; \
-    u8 p2B0[0x1A8]; \
-    s32 f458; \
-    s32 f45C; \
-    u8 p460[0x33C]; \
-    f32 f79C;
-typedef struct S80323E10 { S80323E10_MEMBERS } S80323E10;
-/* S80324000: first parameter of update_sound__Q210homebutton10HomeButtonFv */
-#define S80324000_MEMBERS \
-    u8 p0[0x2AC]; \
-    s32 f2AC;
-typedef struct S80324000 { S80324000_MEMBERS } S80324000;
-/* Obj80423B88: vtable __vt__Q210homebutton22HomeButtonEventHandler (HBMBase) */
-#define Obj80423B88_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    s32 f8;
-typedef struct Obj80423B88 { Obj80423B88_MEMBERS } Obj80423B88;
-/* S8031C9B0_info: pointer type inferred from use (tinf): set_config__Q210homebutton10HomeButtonFv:info */
-#define S8031C9B0_info_MEMBERS \
-    u8 p0[0x8]; \
-    u16 *f8; \
-    u8 *fC; \
-    u8 p10[0x18]; \
-    s32 f28;
-typedef struct S8031C9B0_info { S8031C9B0_info_MEMBERS } S8031C9B0_info;
-/* S8031CBB0_o: pointer type inferred from use (tinf): init__Q210homebutton10HomeButtonFv:o, updateTrigPane__Q210homebutton10HomeButtonFv:pane */
-#define S8031CBB0_o_MEMBERS \
-    u8 p0[0x10]; \
-    struct S8031CBB0_o *f10; \
-    u8 p14[0xBB]; \
-    u8 fCF;
-typedef struct S8031CBB0_o { S8031CBB0_o_MEMBERS } S8031CBB0_o;
-/* S8031D050_cursor: pointer type inferred from use (tinf): init_volume__Q210homebutton10HomeButtonFv:cursor */
-#define S8031D050_cursor_MEMBERS \
-    u8 p0[0x2AC]; \
-    struct Obj80422920 *f2AC;
-typedef struct S8031D050_cursor { S8031D050_cursor_MEMBERS } S8031D050_cursor;
-/* S8031D050_p: pointer type inferred from use (tinf): init_volume__Q210homebutton10HomeButtonFv:p */
-#define S8031D050_p_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14;
-typedef struct S8031D050_p { S8031D050_p_MEMBERS } S8031D050_p;
-/* S8031D380_p: pointer type inferred from use (tinf): init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData:p */
-#define S8031D380_p_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0xB7]; \
-    u8 fCF;
-typedef struct S8031D380_p { S8031D380_p_MEMBERS } S8031D380_p;
-/* S8031F2F0_p: pointer type inferred from use (tinf): calc_battery__Q210homebutton10HomeButtonFi:p */
-#define S8031F2F0_p_MEMBERS \
-    u8 p0[0xCF]; \
-    u8 fCF;
-typedef struct S8031F2F0_p { S8031F2F0_p_MEMBERS } S8031F2F0_p;
-/* S803201F0_o: first parameter of pointer type inferred from use (tinf): update_controller__Q210homebutton10HomeButtonFi:o, pointer type inferred from use (tinf): setAdjustFlag__Q210homebutton10HomeButtonFi:config */
-#define S803201F0_o_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20; \
-    u8 p24[0x10]; \
-    f32 f34; \
-    f32 f38;
-typedef struct S803201F0_o { S803201F0_o_MEMBERS } S803201F0_o;
-/* S803201F0_obj: pointer type inferred from use (tinf): update_controller__Q210homebutton10HomeButtonFi:obj, reset_btn__Q210homebutton10HomeButtonFv:obj */
-#define S803201F0_obj_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8; \
-    f32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18;
-typedef struct S803201F0_obj { S803201F0_obj_MEMBERS } S803201F0_obj;
-/* S80323C20_f238: pointer type inferred from use (tinf): pointee of S80323C20.f238 */
-#define S80323C20_f238_MEMBERS \
-    u8 p0[0x10]; \
-    struct S80323C20_p *f10;
-typedef struct S80323C20_f238 { S80323C20_f238_MEMBERS } S80323C20_f238;
-/* S80323C20_f23C: pointer type inferred from use (tinf): pointee of S80323C20.f23C */
-#define S80323C20_f23C_MEMBERS \
-    u8 p0[0x10]; \
-    struct S80323C20_p *f10;
-typedef struct S80323C20_f23C { S80323C20_f23C_MEMBERS } S80323C20_f23C;
-/* S80323C20_f240: pointer type inferred from use (tinf): pointee of S80323C20.f240 */
-#define S80323C20_f240_MEMBERS \
-    u8 p0[0x10]; \
-    struct S80323C20_p *f10;
-typedef struct S80323C20_f240 { S80323C20_f240_MEMBERS } S80323C20_f240;
-/* S80323C20_f244: pointer type inferred from use (tinf): pointee of S80323C20.f244 */
-#define S80323C20_f244_MEMBERS \
-    u8 p0[0x10]; \
-    struct S80323C20_p *f10;
-typedef struct S80323C20_f244 { S80323C20_f244_MEMBERS } S80323C20_f244;
-/* S80323C20_f248: pointer type inferred from use (tinf): pointee of S80323C20.f248 */
-#define S80323C20_f248_MEMBERS \
-    u8 p0[0x10]; \
-    struct S80323C20_p *f10;
-typedef struct S80323C20_f248 { S80323C20_f248_MEMBERS } S80323C20_f248;
-/* S80323C20_p: pointer type inferred from use (tinf): setAdjustFlag__Q210homebutton10HomeButtonFi:p */
-#define S80323C20_p_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44; \
-    f32 f48;
-typedef struct S80323C20_p { S80323C20_p_MEMBERS } S80323C20_p;
-/* S_HBMConstructNode: pointer type inferred from use (tinf): HBMConstructNode:node */
-#define S_HBMConstructNode_MEMBERS \
-    u8 *f0; \
-    u8 p4[0x14]; \
-    u8 f18; \
-    u8 p19[0x3]; \
-    s32 f1C; \
-    s32 f20; \
-    u8 f24; \
-    u8 p25[0x3]; \
-    s32 f28; \
-    s32 f2C;
-typedef struct S_HBMConstructNode { S_HBMConstructNode_MEMBERS } S_HBMConstructNode;
-/* pointee structs (pointer analysis, s58) */
-typedef struct S8031F500_f4 S8031F500_f4;
-typedef struct T_fn_8031F500_p T_fn_8031F500_p;
-typedef struct T_fn_80323D50_arg3 T_fn_80323D50_arg3;
-#define S8031F500_f4_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct S8031F500_f4 { S8031F500_f4_MEMBERS };
-#define T_fn_8031F500_p_MEMBERS \
-    u8 p0[0x23C]; \
-    void *f23C;
-struct T_fn_8031F500_p { T_fn_8031F500_p_MEMBERS };
-#define T_fn_80323D50_arg3_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-struct T_fn_80323D50_arg3 { T_fn_80323D50_arg3_MEMBERS };
 /* HBMBase.cpp of the HOME Button Menu library (a newer revision than zeldaret/tp's CC0 HBMBase.cpp). Built with
    -ipa file like tp's HBM files (configure.py): the functions rewritten from tp's source (create, calc, startLeftEvent,
    startPointEvent, update, startTrigEvent, against the game's HomeButton layout in the hbm21 block below) only match
@@ -715,7 +801,6 @@ struct T_fn_80323D50_arg3 { T_fn_80323D50_arg3_MEMBERS };
 /* This file's .rodata from 0x803D80A8, as the game has it (the pane and animation tables), then the functions' literal
    constants, which mwcc adds after them in order of use. */
 const f32 lbl_803D80A8[2] = { 3.57331108e-43f, 0.0f }; /* the game's bytes: 0x000000FF, 0 */
-typedef struct AnmControllerTable { int pane; int anm; } AnmControllerTable;
 const AnmControllerTable scAnmTable__10homebutton[12] = { { 0, 0 }, { 0, 2 }, { 4, 1 }, { 1, 0 }, { 1, 2 }, { 5, 1 }, { 2, 0 }, { 2, 2 }, { 6, 1 }, { 3, 0 }, { 3, 2 }, { 7, 1 } };
 const AnmControllerTable scGroupAnmTable__10homebutton[74] = { { 0, 0 }, { 1, 1 }, { 2, 0 }, { 3, 1 }, { 4, 2 }, { 4, 19 }, { 5, 3 }, { 5, 20 }, { 6, 4 }, { 6, 7 }, { 7, 4 }, { 7, 7 }, { 8, 4 }, { 8, 7 }, { 9, 4 }, { 9, 7 }, { 10, 4 }, { 10, 7 }, { 11, 5 }, { 12, 5 }, { 13, 6 }, { 13, 8 }, { 14, 14 }, { 14, 6 }, { 14, 8 }, { 15, 5 }, { 16, 6 }, { 16, 14 }, { 17, 11 }, { 17, 12 }, { 18, 11 }, { 18, 12 }, { 19, 13 }, { 20, 13 }, { 21, 9 }, { 21, 10 }, { 22, 9 }, { 22, 10 }, { 23, 9 }, { 23, 10 }, { 24, 9 }, { 24, 10 }, { 25, 9 }, { 25, 10 }, { 26, 9 }, { 26, 10 }, { 27, 9 }, { 27, 10 }, { 28, 9 }, { 28, 10 }, { 29, 9 }, { 29, 10 }, { 30, 9 }, { 30, 10 }, { 31, 15 }, { 31, 16 }, { 31, 17 }, { 31, 18 }, { 31, 21 }, { 32, 15 }, { 32, 16 }, { 32, 17 }, { 32, 18 }, { 32, 21 }, { 33, 15 }, { 33, 16 }, { 33, 17 }, { 33, 18 }, { 33, 21 }, { 34, 15 }, { 34, 16 }, { 34, 17 }, { 34, 18 }, { 34, 21 } };
 const s32 lbl_803D8360[9] = { 0x00000E10, 0x00000DF2, 0x00000005, 0x00000064, 0x00000002, 0x40400000, 0x41100000, 0x0000001E, 0x000000B4 };
@@ -889,521 +974,12 @@ static char lbl_80423AB0[8] = "back_00";
 static char lbl_80423AB8[8] = "back_02";
 #pragma force_active reset
 
-void initFrame__Q210homebutton15FrameControllerFv(void *);
-/* homebutton::HomeButton as the game has it (a newer HBM than zeldaret/tp's HBMBase.h: one more int at 0x08, the
-   controller tables 0x54 bytes further on), with tp's inline helpers. Used by the functions rewritten from tp's
-   HBMBase.cpp (CC0). */
-void startMotor__Q210homebutton10ControllerFv(void *arg0);
-void stopMotor__Q210homebutton10ControllerFv(void *arg0);
-void PlaySeq__10homebuttonFi(s32);
-extern u8 typeInfo__Q36nw4hbm3lyt7TextBox[];
-#pragma cplusplus on
-namespace hbm21 {
-} /* namespace hbm21 */
-namespace homebutton { using namespace hbm21;
-struct FrameController {
-    void *vt;
-    f32 mMaxFrame, mMinFrame, mFrame, mDelta;
-    int mState;
-    int mAnmType;
-    bool mbAlternateBack;
-    void init(int anmType, f32 maxFrame, f32 minFrame, f32 delta);
-    void start() { initFrame__Q210homebutton15FrameControllerFv(this); mState = 1; }
-    void stop() { mState = 0; }
-    bool isPlaying() const { return mState == 1; }
-    void setAnimType(int type) { mAnmType = type; }
-    f32 getMaxFrame() const { return mMaxFrame; }
-    f32 getCurrentFrame() const { return mFrame; }
-};
-} namespace hbm21 { using homebutton::FrameController; }
-namespace hbm21 {
-struct Group;
-struct AnimTransform;
-} /* namespace hbm21 */
-namespace homebutton { using namespace hbm21;
-struct GroupAnmController : FrameController {
-    /* 0x20 */ Group *mpGroup;
-    /* 0x24 */ AnimTransform *mpAnimGroup;
-    GroupAnmController();
-};
-} namespace hbm21 { using homebutton::GroupAnmController; }
-namespace hbm21 {
-typedef int HBMSoundCallback(int evt, int num);
-struct HBMDataInfo {
-    void *layoutBuf, *spkSeBuf, *msgBuf, *configBuf, *mem;
-    HBMSoundCallback *sound_callback;
-    int backFlag;
-    int region;
-    int cursor;
-    int m24;
-    u8 pad28[0x30 - 0x28];
-    f32 frameDelta;
-    struct { f32 x, y; } adjust;
-};
-struct HBController { int chan; f32 spVol; f32 x, y; u32 trig, hold, release; bool rumble; };
-} /* namespace hbm21 */
-namespace homebutton { using namespace hbm21;
-struct RemoteSpk {
-    RemoteSpk(void *spkSeBuf);
-};
-} namespace hbm21 { using homebutton::RemoteSpk; }
-namespace hbm21 {
-} /* namespace hbm21 */
-namespace homebutton { using namespace hbm21;
-struct Controller {
-    Controller(int chan, RemoteSpk *pRmtSpk);
-    HBController mHBController;
-    u8 pad20[0x44 - 0x20];
-    bool m44;
-    bool isRumbling() { return mHBController.rumble; }
-    void startMotor() { startMotor__Q210homebutton10ControllerFv(this); }
-    void stopMotor() { stopMotor__Q210homebutton10ControllerFv(this); }
-};
-} namespace hbm21 { using homebutton::Controller; }
-namespace hbm21 {
-struct VEC2 { f32 x, y; VEC2() {} VEC2(f32 fx, f32 fy) { x = fx; y = fy; } };
-struct VEC3 { f32 x, y, z; VEC3() {} VEC3(f32 fx, f32 fy, f32 fz) { x = fx; y = fy; z = fz; } };
-struct Rect {
-    Rect() : left(), top(), right(), bottom() {}
-    Rect(f32 l, f32 t, f32 r, f32 b) : left(l), top(t), right(r), bottom(b) {}
-//    ~Rect() {}
-    f32 left, top, right, bottom;
-};
-struct Vec2C { f32 x, y; };
-struct RuntimeTypeInfo {
-    const RuntimeTypeInfo *mParentTypeInfo;
-    bool IsDerivedFrom(const RuntimeTypeInfo *base) const {
-        for (const RuntimeTypeInfo *it = this; it != 0; it = it->mParentTypeInfo) {
-            if (it == base) {
-                return true;
-            }
-        }
-        return false;
-    }
-};
-/* nw4hbm::ut::LinkList (zeldaret/tp, CC0), trimmed */
-struct LinkListNode {
-    LinkListNode *GetNext() const { return mNext; }
-    LinkListNode *mNext, *mPrev;
-};
-struct LinkListImpl {
-    struct Iterator {
-        Iterator() : mPointer(0) {}
-        explicit Iterator(LinkListNode *pNode) : mPointer(pNode) {}
-        Iterator &operator++() {
-            mPointer = mPointer->GetNext();
-            return *this;
-        }
-        LinkListNode *operator->() const { return mPointer; }
-        friend bool operator==(LinkListImpl::Iterator lhs, LinkListImpl::Iterator rhs) { return lhs.mPointer == rhs.mPointer; }
-        LinkListNode *mPointer;
-    };
-    Iterator GetBeginIter() { return Iterator(mNode.GetNext()); }
-    Iterator GetEndIter() { return Iterator(&mNode); }
-    u32 mSize;
-    LinkListNode mNode;
-};
-/* ut::LinkList<T, Ofs> written out per instance (this C file's C++ regions can't instantiate the template) */
-#define HBM21_LINKLIST(Name, T, Ofs)                                                                                  \
-struct Name : LinkListImpl {                                                                                          \
-    struct Iterator {                                                                                                 \
-        Iterator() : mIterator(0) {}                                                                                  \
-        explicit Iterator(LinkListImpl::Iterator it) : mIterator(it) {}                                               \
-        Iterator &operator++() {                                                                                      \
-            ++mIterator;                                                                                              \
-            return *this;                                                                                             \
-        }                                                                                                             \
-        Iterator operator++(int) {                                                                                    \
-            Iterator ret = *this;                                                                                     \
-            ++*this;                                                                                                  \
-            return ret;                                                                                               \
-        }                                                                                                             \
-        T *operator->() const { return GetPointerFromNode(mIterator.operator->()); }                                  \
-        friend bool operator==(Iterator lhs, Iterator rhs) { return lhs.mIterator == rhs.mIterator; }                 \
-        friend bool operator!=(Iterator lhs, Iterator rhs) { return !(lhs == rhs); }                                  \
-        LinkListImpl::Iterator mIterator;                                                                             \
-    };                                                                                                                \
-    Iterator GetBeginIter() { return Iterator(LinkListImpl::GetBeginIter()); }                                        \
-    Iterator GetEndIter() { return Iterator(LinkListImpl::GetEndIter()); }                                            \
-    static T *GetPointerFromNode(LinkListNode *p) { return reinterpret_cast<T *>(reinterpret_cast<char *>(p) - Ofs); } \
-};
-struct Pane;
-struct PaneLink { LinkListNode mLink; Pane *mTarget; };
-HBM21_LINKLIST(PaneLinkList, PaneLink, 0)
-HBM21_LINKLIST(PaneList, Pane, 4)
-struct Group {
-    u8 pad00[0xC];
-    /* 0x0C */ PaneLinkList mPaneLinkList;
-    PaneLinkList &GetPaneList() { return mPaneLinkList; }
-};
-struct GroupContainer;
-extern "C" Group *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(GroupContainer *, const char *);
-struct AnimTransform;
-extern "C" u16 GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(AnimTransform *);
-struct Pane {
-    virtual void v00(); virtual const RuntimeTypeInfo *GetRuntimeTypeInfo() const; virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12();
-    virtual Pane *FindPaneByName(const char *findName, bool bRecursive);
-    virtual void v14(); virtual void BindAnimation(AnimTransform *pAnimTrans, bool bRecursive);
-    /* 0x04 */ LinkListNode mLink;
-    /* 0x0C */ Pane *mpParent;
-    /* 0x10 */ PaneList mChildList;
-    u8 pad1C[0x2C - 0x1C];
-    /* 0x2C */ VEC3 mTranslate;
-    /* 0x38 */ VEC3 mRotate;
-    /* 0x44 */ VEC2 mScale;
-    u8 pad4C[0xB4 - 0x4C];
-    /* 0xB4 */ char mName[17];
-    u8 padC5[0xCF - 0xC5];
-    /* 0xCF */ u8 mFlag;
-    void SetTranslate(const VEC2 &value) { mTranslate = VEC3(value.x, value.y, 0.0f); }
-    void SetRotate(const VEC3 &value) { mRotate = value; }
-    void SetScale(const VEC2 &value) { mScale = value; }
-    const char *GetName() const { return mName; }
-    PaneList &GetChildList() { return mChildList; }
-    void SetVisible(bool visible) {
-        const u8 mask = (u8)(~(1 << 0));
-        mFlag &= mask;
-        mFlag |= (visible ? 1 : 0) << 0;
-    }
-};
-struct TextBox : Pane {
-    virtual void t16(); virtual void t17(); virtual void t18();
-    virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22(); virtual void t23();
-    virtual void t24();
-    virtual u16 SetString(const wchar_t *str, u16 dstIdx = 0);
-    virtual u16 SetString(const wchar_t *str, u16 dstIdx, u16 strLen);
-};
-inline TextBox *DynamicCastTextBox(Pane *pPtr) {
-    const RuntimeTypeInfo *pDerivedTypeInfo = (const RuntimeTypeInfo *)typeInfo__Q36nw4hbm3lyt7TextBox;
-    if (pPtr->GetRuntimeTypeInfo()->IsDerivedFrom(pDerivedTypeInfo)) {
-        return static_cast<TextBox *>(pPtr);
-    }
-    return 0;
-}
-struct ResourceAccessor {
-    virtual void v00();
-    virtual void *GetResource(u32 resType, const char *name, u32 *pSize);
-};
-} /* namespace hbm21 */
-namespace nw4hbm { namespace lyt { using namespace hbm21;
-struct ArcResourceAccessor : ResourceAccessor {
-    ArcResourceAccessor();
-};
-}} namespace hbm21 { using nw4hbm::lyt::ArcResourceAccessor; }
-namespace hbm21 {
-struct DrawInfo;
-} /* namespace hbm21 */
-namespace nw4hbm { namespace lyt { using namespace hbm21;
-struct Layout {
-    Layout();
-    virtual void v00();
-    virtual bool Build(const void *lytResBuf, ResourceAccessor *pResAcsr);
-    virtual AnimTransform *CreateAnimTransform(const void *anmResBuf, ResourceAccessor *pResAcsr);
-    virtual void BindAnimation(AnimTransform *pAnimTrans);
-    virtual void UnbindAnimation(AnimTransform *pAnimTrans);
-    virtual void UnbindAllAnimation();
-    virtual void SetAnimationEnable(AnimTransform *pAnimTrans, bool bEnable);
-    virtual void CalculateMtx(const DrawInfo &drawInfo);
-    virtual void Draw(const DrawInfo &drawInfo);
-    virtual void Animate(u32 option);
-    u8 pad04[0xC];
-    /* 0x10 */ Pane *mpRootPane;
-    /* 0x14 */ GroupContainer *mpGroupContainer;
-    Pane *GetRootPane() const { return mpRootPane; }
-    GroupContainer *GetGroupContainer() const { return mpGroupContainer; }
-};
-}} namespace hbm21 { using nw4hbm::lyt::Layout; }
-namespace hbm21 {
-struct MTX34 { f32 m[3][4]; };
-struct DrawInfo {
-    void *vt;
-    /* 0x04 */ MTX34 mViewMtx;
-    /* 0x34 */ Rect mViewRect;
-    /* 0x44 */ VEC2 mLocationAdjustScale;
-    /* 0x4C */ f32 mGlobalAlpha;
-    /* 0x50 */ struct {
-        u8 mulViewDraw : 1;
-        u8 influencedAlpha : 1;
-        u8 locationAdjust : 1;
-        u8 invisiblePaneCalculateMtx : 1;
-    } mFlag;
-    void SetViewMtx(const MTX34 &value) { mViewMtx = value; }
-    void SetLocationAdjustScale(const VEC2 &scale) { mLocationAdjustScale = scale; }
-    void SetLocationAdjust(bool bEnable) { mFlag.locationAdjust = bEnable; }
-};
-} namespace homebutton { namespace gui { struct Manager; } } namespace hbm21 { using homebutton::gui::Manager;
-} /* namespace hbm21 */
-namespace homebutton { namespace gui { using namespace hbm21;
-struct EventHandler {
-    virtual void onEvent(u32 uID, u32 uEvent, void *pData);
-    virtual void setManager(Manager *pManager);
-    /* 0x04 */ Manager *mpManager;
-};
-}} namespace hbm21 { using homebutton::gui::EventHandler; }
-namespace hbm21 {
-struct HomeButton;
-} /* namespace hbm21 */
-namespace homebutton { using namespace hbm21;
-struct HomeButtonEventHandler : EventHandler {
-    HomeButtonEventHandler(HomeButton *pHomeButton) : mpHomeButton(pHomeButton) {}
-    virtual void onEvent(u32 uID, u32 uEvent, void *pData);
-    /* 0x08 */ HomeButton *mpHomeButton;
-};
-} namespace hbm21 { using homebutton::HomeButtonEventHandler; }
-namespace hbm21 {
-extern "C" void List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(void *, u16);
-} /* namespace hbm21 */
-namespace homebutton { namespace gui { using namespace hbm21;
-struct Manager {
-    Manager(EventHandler *pEventHandler, void *pAllocator) : mpEventHandler(pEventHandler), mpAllocator(pAllocator) {
-        if (mpEventHandler) {
-            mpEventHandler->setManager(this);
-        }
-        List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(&mIDToComponent, 8);
-    }
-    virtual void create(); virtual void init(); virtual void calc(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void update(int, u32, u32, u32, void *, f32, f32);
-    /* 0x04 */ EventHandler *mpEventHandler;
-    /* 0x08 */ LinkListImpl mIDToComponent;
-    /* 0x14 */ void *mpAllocator;
-};
-}} namespace hbm21 { using homebutton::gui::Manager; }
-namespace hbm21 {
-} /* namespace hbm21 */
-namespace homebutton { namespace gui { using namespace hbm21;
-struct PaneManager : Manager {
-    PaneManager(EventHandler *pEventHandler, const DrawInfo *pDrawInfo, void *pAllocator)
-        : Manager(pEventHandler, pAllocator), mpDrawInfo(pDrawInfo) {
-        List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(&mPaneToComponent, 8);
-    }
-    virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void createLayoutScene(const Layout &rLayout);
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void setDrawInfo(const DrawInfo *pDrawInfo);
-    /* 0x18 */ LinkListImpl mPaneToComponent;
-    /* 0x24 */ const DrawInfo *mpDrawInfo;
-    u8 pad28[4];
-};
-}} namespace hbm21 { using homebutton::gui::PaneManager; }
-namespace hbm21 {
-struct KPADStatus { u8 pad00[0x34]; Vec2C horizon; u8 pad3c[0x5C - 0x3C]; u8 dev_type; s8 wpad_err; s8 dpd_valid_fg; };
-struct HBMKPadData { KPADStatus *kpad; f32 pos_x, pos_y; u32 use_devtype; };
-struct HBMControllerData { HBMKPadData wiiCon[4]; };
-struct HomeButton {
-    /* 0x000 */ int mSequence;
-    /* 0x004 */ const HBMDataInfo *mpHBInfo;
-    /* 0x008 */ int m008;
-    /* 0x00C */ int mButtonNum;
-    /* 0x010 */ int mAnmNum;
-    /* 0x014 */ int mState;
-    /* 0x018 */ int mSelectAnmNum;
-    /* 0x01C */ int mMsgCount;
-    /* 0x020 */ int mPaneCounter[14];
-    /* 0x058 */ int mPadDrawTime[4];
-    /* 0x068 */ int mForcusSEWaitTime;
-    /* 0x06C */ int mBar0AnmRev;
-    /* 0x070 */ int mBar1AnmRev;
-    /* 0x074 */ int mBar0AnmRevHold;
-    /* 0x078 */ int mBar1AnmRevHold;
-    /* 0x07C */ int mGetPadInfoTime;
-    /* 0x080 */ bool mControllerFlag[4];
-    /* 0x084 */ int mVolumeNum;
-    /* 0x088 */ int m088;
-    /* 0x08C */ bool mVibFlag;
-    /* 0x08D */ bool mControlFlag;
-    /* 0x08E */ bool mLetterFlag;
-    /* 0x08F */ bool mAdjustFlag;
-    /* 0x090 */ bool mReassignedFlag;
-    /* 0x091 */ bool mSimpleSyncFlag;
-    /* 0x092 */ bool mEndSimpleSyncFlag;
-    /* 0x093 */ bool m093;
-    /* 0x094 */ bool mInitFlag;
-    /* 0x095 */ bool mForceSttInitProcFlag;
-    /* 0x096 */ bool mForceSttFadeInProcFlag;
-    /* 0x097 */ bool mEndInitSoundFlag;
-    /* 0x098 */ bool mForceStopSyncFlag;
-    /* 0x099 */ bool mForceEndMsgAnmFlag;
-    /* 0x09A */ bool m09A;
-    /* 0x09C */ int mSoundRetryCnt;
-    /* 0x0A0 */ int mDialogFlag[4];
-    /* 0x0B0 */ char *mpLayoutName;
-    /* 0x0B4 */ char *mpAnmName;
-    /* 0x0B8 */ int mSelectBtnNum;
-    /* 0x0BC */ wchar_t *mpText[7][6];
-    /* 0x164 */ u8 pad164[0x1AC - 0x164];
-    /* 0x1AC */ u8 mWpadInfo[4][0x18];
-    /* 0x20C */ void *mSimpleSyncCallback;
-    /* 0x210 */ f32 mOnPaneVibFrame[4];
-    /* 0x220 */ f32 mOnPaneVibWaitFrame[4];
-    /* 0x230 */ int mWaitStopMotorCount;
-    /* 0x234 */ int m234;
-    /* 0x238 */ Layout *mpLayout;
-    /* 0x23C */ Layout *mpCursorLayout[4];
-    /* 0x24C */ ArcResourceAccessor *mpResAccessor;
-    /* 0x250 */ PaneManager *mpPaneManager;
-    /* 0x254 */ HomeButtonEventHandler *mpHomeButtonEventHandler;
-    /* 0x258 */ DrawInfo mDrawInfo;
-    /* 0x2AC */ Controller *mpController[4];
-    /* 0x2BC */ RemoteSpk *mpRemoteSpk;
-    /* 0x2C0 */ GroupAnmController *mpAnmController[12];
-    /* 0x2F0 */ GroupAnmController *mpGroupAnmController[74];
-    /* 0x418 */ GroupAnmController *mpPairGroupAnmController[15];
-    /* 0x454 */ struct BlackFader {
-        int frame_, maxFrame_, state_;
-        bool m0C;
-        u8 pad[3];
-        void start() { state_ = 1; }
-        int getFrame() const { return frame_; }
-        int getMaxFrame() const { return maxFrame_; }
-        bool isDone() {
-            if (state_ == 1) {
-                if (frame_ == maxFrame_) {
-                    return true;
-                }
-            }
-            if (state_ == 2) {
-                if (frame_ == 0) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        void calc() {
-            if (state_ == 1) {
-                frame_++;
-            } else if (state_ == 2) {
-                frame_--;
-            }
-            if (frame_ < 0) {
-                frame_ = 0;
-            } else if (frame_ > maxFrame_) {
-                frame_ = maxFrame_;
-            }
-        }
-    } mFader;
-    /* 0x464 */ u8 pad464[4];
-    /* 0x468 */ u8 mAlarm[4][0x30];
-    /* 0x528 */ u8 mSpeakerAlarm[4][0x30];
-    /* 0x5E8 */ u8 mSimpleSyncAlarm[0x30];
-    /* 0x618 */ int m618;
-    /* 0x61C */ int m61C;
-    /* 0x620 */ int m620;
-    /* 0x624 */ u16 mAppVolume[3];
-    /* 0x62C */ s32 mAxFxAlloc;
-    /* 0x630 */ s32 mAxFxFree;
-    /* 0x634 */ u8 mAxFxReverb[0x160];
-    /* 0x794 */ s32 mAuxCallback;
-    /* 0x798 */ void *mpAuxContext;
-    /* 0x79C */ f32 mFadeOutSeTime;
-
-    bool isActive() const { return mState == 2; }
-    Controller *getController(int chan) { return mpController[chan]; }
-    void play_sound(int id) {
-        int ret = 0;
-        if (mpHBInfo->sound_callback != NULL) {
-            ret = mpHBInfo->sound_callback(5, id);
-        }
-        if (ret == 0) {
-            PlaySeq__10homebuttonFi(id);
-        }
-    }
-    void setForcusSE() {
-        if (mForcusSEWaitTime <= 2) {
-            return;
-        }
-        play_sound(4);
-        mForcusSEWaitTime = 0;
-    }
-    int findAnimator(int pane, int anm) {
-        for (int i = 0; i < mAnmNum; i++) {
-            if (scAnmTable__10homebutton[i].pane == pane &&
-                scAnmTable__10homebutton[i].anm == anm) {
-                return i;
-            }
-        }
-        return -1;
-    }
-    int findGroupAnimator(int pane, int anm) {
-        for (int i = 0; i < 74; i++) {
-            if (scGroupAnmTable__10homebutton[i].pane == pane &&
-                scGroupAnmTable__10homebutton[i].anm == anm) {
-                return i;
-            }
-        }
-        return -1;
-    }
-    bool isUpBarActive() const {
-        bool flag = true;
-        if (!isActive() || mpPairGroupAnmController[12]->isPlaying() || mpPairGroupAnmController[3]->isPlaying()) {
-            flag = false;
-        }
-        return flag;
-    }
-    bool isDownBarActive() {
-        bool flag = true;
-        int anm_no[4];
-        anm_no[0] = findGroupAnimator(4, 2);
-        anm_no[1] = findGroupAnimator(5, 3);
-        anm_no[2] = findGroupAnimator(4, 19);
-        anm_no[3] = findGroupAnimator(5, 20);
-        if (!isActive() || mpGroupAnmController[anm_no[0]]->isPlaying() ||
-            mpGroupAnmController[anm_no[1]]->isPlaying() || mpGroupAnmController[anm_no[2]]->isPlaying() ||
-            mpGroupAnmController[anm_no[3]]->isPlaying()) {
-            flag = false;
-        }
-        return flag;
-    }
-};
-}
-#pragma cplusplus reset
 
 extern u8 __vt__Q310homebutton3gui9Component[];
 extern u8 __vt__Q310homebutton3gui13PaneComponent[];
-#pragma cplusplus on
-struct HBMLayoutD5F0 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void Update(void *); virtual void s8(); virtual void Animate(s32);
-    virtual void s10(); virtual void s11(); virtual void s12();
-    virtual void *FindPane(void *,s32);
-};
-
-struct HBMControl {
-virtual void s0();
-virtual void s1();
-virtual void s2();
-virtual void s3();
-virtual void s4();
-virtual void s5();
-virtual void s6();
-virtual void s7();
-virtual void s8();
-virtual void s9();
-virtual void s10();
-virtual void s11();
-virtual void s12();
-virtual void s13();
-virtual void s14();
-virtual void s15();
-virtual void s16();
-virtual HBMControl *FindControl(void *);
-virtual void SetEnabled(s32);
-};
-#pragma cplusplus reset
 
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
 
-#pragma cplusplus on
-struct HBMDrawable {
-virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-virtual void draw(void *);
-};
-extern "C" { static inline void DrawHBM(void *p,void *ctx) { ((HBMDrawable*)p)->draw(ctx); } }
-#pragma cplusplus reset
 static inline s32 FindHBMEntryCount(const s32 *tbl, s32 count, s32 id, s32 type) {
  s32 k;
  for(k=0;k<count;k++) { if(id==tbl[k*2] && tbl[k*2+1]==type) return k; }
@@ -1412,21 +988,22 @@ static inline s32 FindHBMEntryCount(const s32 *tbl, s32 count, s32 id, s32 type)
 
 void setSpeakerVol__Q210homebutton10ControllerFf(void *, f32);
 void playSound__Q210homebutton10ControllerFi(void *, s32);
-static inline void HBMNotify(void *arg0, s32 id) {
- s32 (*cb)(s32, s32) = M2C_FIELD(((S_HBMNotify_8031C150 *)arg0)->f4,s32(**)(s32,s32),0x14);
+#pragma cplusplus on
+static inline void HBMNotify(hbm21::HomeButton *self, s32 id) {
+ hbm21::HBMSoundCallback *cb = self->mpHBInfo->sound_callback;
  s32 r = 0;
  if (cb) r = cb(5, id);
  if (r == 0) PlaySeq__10homebuttonFi(id);
 }
 
-static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
+static inline void HBMSetVolumeAllPool(hbm21::HomeButton *self, const f32 *pool) {
  s32 i;
- u8 *p = (u8*)arg0;
- for (i = 0; i < 4; i++, p += 4) {
-     ((void (*)(void *, f32))setSpeakerVol__Q210homebutton10ControllerFf)(((S8031CBB0 *)p)->f2AC, (f32)((S_HBMSetVolumeAllPool_8031C150 *)arg0)->f84 / 10.0f);
-  ((void (*)(void *, s32))playSound__Q210homebutton10ControllerFi)(((S8031CBB0 *)p)->f2AC, 1);
+ for (i = 0; i < 4; i++) {
+  setSpeakerVol__Q210homebutton10ControllerFf(self->mpController[i], (f32)self->mVolumeNum / 10.0f);
+  playSound__Q210homebutton10ControllerFi(self->mpController[i], 1);
  }
 }
+#pragma cplusplus reset
 static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
     s32 k;
     for (k = 0; k < 74; k++) {
@@ -1435,7 +1012,6 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
     return -1;
 }
 
-typedef struct HBMFlags { u8 high : 2; u8 enabled : 1; u8 low : 5; } HBMFlags;
 #pragma cplusplus on
 struct HBMScale2 {
     f32 x, y;
@@ -1443,60 +1019,13 @@ struct HBMScale2 {
     HBMScale2(f32 a, f32 b) : x(a), y(b) {}
 };
 
-struct VPointer250 {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09();
-    virtual void SetPointer(s32, s32, s32, s32, void *, f32, f32);
-};
 
-struct VBinder {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12();
-    virtual void *s13(void *, s32); virtual void *s14(void *, s32);
-};
-extern "C" { static inline void *CallBinder13(void *p, void *a, s32 b) { return ((VBinder *) p)->s13(a, b); } }
 
-struct VHBM250 {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09();
-    virtual void s10(s32, s32, s32, s32, s32, f32, f32);
-    virtual void s11(); virtual void s12(s32);
-    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16();
-    virtual void *s17(void *); virtual void s18(s32);
-};
-struct HBMVContainer {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void *s13(void *, s32);
-};
 #pragma cplusplus reset
 
 static u8 DisplayListFifo[0x80];
 static u8 lbl_804E6B28[0x600];
 static u8 lbl_804E7128[0x80];
-#pragma cplusplus on
-
-
-struct VValue {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual s32 getValue();
-};
-
-struct VHolder {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual VValue *getValue();
-};
-#pragma cplusplus reset
 
 void VISetBlack(s32 arg0);
 
@@ -1575,20 +1104,19 @@ void * HBMAllocMem__FUl(s32 arg0);
 
 void HBMFreeMem__FPv(s32 arg0);
 
-typedef void Ret8031CBB0;
 
 void initgx__10homebuttonFv(void);
 
 #pragma push
 #pragma cplusplus on
 extern "C" {
-void set_config__Q210homebutton10HomeButtonFv(void *);
-void set_text__Q210homebutton10HomeButtonFv(void *);
+void set_config__Q210homebutton10HomeButtonFv(hbm21::HomeButton *);
+void set_text__Q210homebutton10HomeButtonFv(hbm21::HomeButton *);
 s32 Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(void *, s32, void *);
 void PSMTXIdentity(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
-s32 strcmp(void *, s32);
+s32 strcmp(const char *, const char *);
 extern void *spAllocator;
 
 }
@@ -1651,7 +1179,7 @@ extern "C" void create__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
 
     hbm21::Pane *pRootPane = self->mpLayout->GetRootPane();
     for (hbm21::PaneList::Iterator it = pRootPane->GetChildList().GetBeginIter(); it != pRootPane->GetChildList().GetEndIter(); it++) {
-        if (strcmp((void *)it->GetName(), (s32)lbl_80423A98) == 0) {
+        if (strcmp(it->GetName(), lbl_80423A98) == 0) {
             it->SetScale(hbm21::VEC2(1.2f, 1.2f));
             break;
         }
@@ -1764,63 +1292,63 @@ extern "C" void create__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
 }
 #pragma pop
 
-void set_config__Q210homebutton10HomeButtonFv(void *arg0) {
- M2C_UNK strncpy(void*,void*,s32);
+#pragma push
+#pragma cplusplus on
+extern "C" M2C_UNK strncpy(void*,void*,s32);
+extern "C" void set_config__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
  s32 len;
  u8 *start;
  u8 *end;
  u8 *scan;
- void *info;
- struct { s32 *p; } dest;
+ const hbm21::HBMDataInfo *info;
  s32 i,count;
  u8 c;
  u8 *p;
  len=0;
- info=((S8031C150 *)arg0)->f4;
- start=((S8031C9B0_info *)info)->fC;
- end=start+((S8031C9B0_info *)info)->f28;
+ info=self->mpHBInfo;
+ start=(u8 *)info->configBuf;
+ end=start+info->configBufSize;
  for(scan=start;(s8)(c=*scan)!=0;scan++) {
  if((s8)c==',')break;
  len++;
  }
- ((S8031C150 *)arg0)->fB0=HBMAllocMem__FUl(len+1);
- strncpy(((S8031C150 *)arg0)->fB0,start,len);
- M2C_FIELD(arg0,u8**,0xB0)[len]=0;
+ self->mpLayoutName=(char *)HBMAllocMem__FUl(len+1);
+ strncpy(self->mpLayoutName,start,len);
+ self->mpLayoutName[len]=0;
  start+=len+1;
  len=0;
  for(scan=start;(s8)(c=*scan)!=0;scan++) {
  if((s8)c==',')break;
  len++;
  }
- ((S8031C150 *)arg0)->fB4=HBMAllocMem__FUl(len+1);
- strncpy(((S8031C150 *)arg0)->fB4,start,len);
- M2C_FIELD(arg0,u8**,0xB4)[len]=0;
+ self->mpAnmName=(char *)HBMAllocMem__FUl(len+1);
+ strncpy(self->mpAnmName,start,len);
+ self->mpAnmName[len]=0;
  start+=len;
- dest.p=(s32*)arg0;
  i=0;count=0;
  while((s8)start[i]!=0 && (p=&start[i])<end) {
  if((s8)*p==',') {
- if((s32)p[1]=='1') dest.p[40]=1;
- else dest.p[40]=0;
- dest.p++;count++;
+ if((s32)p[1]=='1') self->mDialogFlag[count]=1;
+ else self->mDialogFlag[count]=0;
+ count++;
  }
  i++;
  }
- ((S8031C150 *)arg0)->fC=count;
- ((S8031C150 *)arg0)->f10=(count*4)-count;
+ self->mButtonNum=count;
+ self->mAnmNum=(count*4)-count;
 }
 
-void set_text__Q210homebutton10HomeButtonFv(void *arg0) {
+extern "C" void set_text__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
     s32 i = 0;
     s32 col = 0;
     s32 quoted = 0;
-    u16 *str = ((S8031C150 *)arg0)->f4->f8;
+    wchar_t *str = (wchar_t *)self->mpHBInfo->msgBuf;
     s32 row = 0;
 
     for (; str[i] != 0; i++) {
         if (str[i] == 0x22) {
             if (quoted == 0) {
-                M2C_FIELD((u8 *) arg0 + col * 0x18 + row * 4, u16 **, 0xBC) = &str[i + 1];
+                self->mpText[col][row] = &str[i + 1];
                 quoted = 1;
                 col++;
                 if (col == 10) {
@@ -1833,165 +1361,139 @@ void set_text__Q210homebutton10HomeButtonFv(void *arg0) {
         }
     }
 }
+#pragma pop
 
 #pragma push
 
-typedef struct { f32 x, y; } HBMV2_CBB0;
-typedef struct { f32 x, y, z; } HBMV3_CBB0;
 
-Ret8031CBB0 init__Q210homebutton10HomeButtonFv(S8031CBB0 *arg0) {
- s32 AXFXReverbHiShutdown(void*);
- s32 WPADStopSimpleSync(void);
- void AXFXSetHooks(s32,s32);
- void AXRegisterAuxACallback(s32,void*);
- void AXSetAuxAReturnVolume(u16);
- void AXSetAuxBReturnVolume(s32);
- void AXSetAuxCReturnVolume(s32);
- void updateTrigPane__Q210homebutton10HomeButtonFv(void*);
- void GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(void*,void*);
- void setInValidPos__Q210homebutton10ControllerFv(void*);
- void clrKpadButton__Q210homebutton10ControllerFv(void*);
- void disconnect__Q210homebutton10ControllerFv(void*);
- void clrBatteryFlag__Q210homebutton10ControllerFv(s32*);
- void initCallback__Q210homebutton10ControllerFv(void*);
- void initSound__Q210homebutton10ControllerFv(void*);
- void Start__Q210homebutton9RemoteSpkFv(u8*);
- M2C_UNK calc__Q210homebutton10HomeButtonFPC17HBMControllerData(M2C_UNK,s32);
-
- extern M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[];
- HBMV2_CBB0 pos;
- struct { f32 m[4]; } loc;
- S8031CBB0_o *o;
- struct { s32 value; } j;
- s32 i; u8 *owner;
-   u8 flag;
-  f32 f30,f31,q;
-  f32 d;
- if(arg0->f94==0){
-  arg0->f94=1;
-  WPADStopSimpleSync();
-  arg0->f95=0;
-  flag=arg0->f97;
-  arg0->f96=0;
-  arg0->f9A=0;
-  arg0->f98=0;
-  arg0->f20C=0;
-  arg0->f61C=(s32)(3600.0f/M2C_FIELD(M2C_FIELD(*(void**)spHomeButtonObj__Q210homebutton10HomeButton,void**,4),f32*,0x30));
-  arg0->f620=(s32)(3570.0f/M2C_FIELD(M2C_FIELD(*(void**)spHomeButtonObj__Q210homebutton10HomeButton,void**,4),f32*,0x30));
-  if(flag!=0){
-   AXFXReverbHiShutdown((u8*)arg0+0x634);
-   AXRegisterAuxACallback(arg0->f794,(void*)arg0->f798);
-   AXFXSetHooks(arg0->f62C,arg0->f630);
-   AXSetAuxAReturnVolume(arg0->f624);
-   AXSetAuxBReturnVolume(arg0->f626);
-   AXSetAuxCReturnVolume(arg0->f628);
-   arg0->f97=0;
-  }
-  for(i=0;i<14;i++)M2C_FIELD(arg0,s32*,0x20+i*4)=0;
-  arg0->f14=0;
-  o=arg0->f250;
-  arg0->f0=0;
-  arg0->f90=0;
 #pragma cplusplus on
-  ((VHBM250*)o)->s01();
-  o=arg0->f250;
-  ((VHBM250*)o)->s12(0);
-  for(i=0;i<arg0->fC;i++){
-   o=arg0->f238->f10;
-   o=(S8031CBB0_o *)(((HBMVContainer*)o)->s13((void*)scBtnName__Q210homebutton10HomeButton[i],1));
-   o=(S8031CBB0_o *)(((VHBM250*)arg0->f250)->s17(o));
-   ((VHBM250*)o)->s18(1);
+extern "C" void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::HomeButton *, const hbm21::HBMControllerData *);
+extern "C" {
+void AXRegisterAuxACallback(s32, void *);
+void AXSetAuxAReturnVolume(u16);
+void AXSetAuxBReturnVolume(s32);
+void AXSetAuxCReturnVolume(s32);
+void updateTrigPane__Q210homebutton10HomeButtonFv(hbm21::HomeButton *);
+}
+extern "C" const hbm21::Rect GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(const hbm21::Layout *);
+extern "C" void init__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
+ extern M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[];
+ hbm21::VEC2 pos;
+ hbm21::Layout *o;
+ hbm21::Pane *pane;
+ struct { s32 value; } j;
+ s32 i; hbm21::HomeButton *owner;
+ u8 flag;
+ f32 q;
+ if(!self->mInitFlag){
+  self->mInitFlag=1;
+  WPADStopSimpleSync();
+  self->mForceSttInitProcFlag=0;
+  flag=self->mEndInitSoundFlag;
+  self->mForceSttFadeInProcFlag=0;
+  self->mStartBlackOutFlag=0;
+  self->mForceStopSyncFlag=0;
+  self->mSimpleSyncCallback=0;
+  self->m61C=(s32)(3600.0f/(*(hbm21::HomeButton **)spHomeButtonObj__Q210homebutton10HomeButton)->mpHBInfo->frameDelta);
+  self->m620=(s32)(3570.0f/(*(hbm21::HomeButton **)spHomeButtonObj__Q210homebutton10HomeButton)->mpHBInfo->frameDelta);
+  if(flag!=0){
+   AXFXReverbHiShutdown(&self->mAxFxReverb);
+   AXRegisterAuxACallback(self->mAuxCallback,self->mpAuxContext);
+   AXFXSetHooks(self->mAxFxAlloc,self->mAxFxFree);
+   AXSetAuxAReturnVolume(self->mAppVolume[0]);
+   AXSetAuxBReturnVolume(self->mAppVolume[1]);
+   AXSetAuxCReturnVolume(self->mAppVolume[2]);
+   self->mEndInitSoundFlag=0;
   }
-  updateTrigPane__Q210homebutton10HomeButtonFv(arg0);
-  GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(loc.m,arg0->f238);
-  arg0->f28C=loc.m[0];
-  o=arg0->f238;
-  arg0->f290=loc.m[1];
-  arg0->f294=loc.m[2];
-  arg0->f298=loc.m[3];
-  ((HBMLayoutD5F0*)o)->Update((u8*)arg0+0x258);
+  for(i=0;i<14;i++)self->mPaneCounter[i]=0;
+  self->mState=0;
+  self->mSequence=0;
+  self->mReassignedFlag=0;
+  self->mpPaneManager->init();
+  self->mpPaneManager->setAllComponentTriggerTarget(false);
+  for(i=0;i<self->mButtonNum;i++){
+   pane=self->mpLayout->GetRootPane()->FindPaneByName((const char *)scBtnName__Q210homebutton10HomeButton[i],true);
+   self->mpPaneManager->getPaneComponentByPane(pane)->setTriggerTarget(true);
+  }
+  updateTrigPane__Q210homebutton10HomeButtonFv(self);
+  {
+   hbm21::Rect r = GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(self->mpLayout);
+   self->mDrawInfo.mViewRect.left=r.left;
+   o=self->mpLayout;
+   self->mDrawInfo.mViewRect.top=r.top;
+   self->mDrawInfo.mViewRect.right=r.right;
+   self->mDrawInfo.mViewRect.bottom=r.bottom;
+  }
+  o->CalculateMtx(self->mDrawInfo);
   pos.x=-1000.0f;
   pos.y=-1000.0f;
-  owner=(u8*)arg0;
+  owner=self;
   for(i=0;i<4;i++){
-   o=(S8031CBB0_o *)(M2C_FIELD((u8*)arg0+i*4,void**,0x23C));
-   ((HBMLayoutD5F0*)o)->Update(owner+0x258);
-   o=(S8031CBB0_o *)(((HBMVContainer*)M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x23C),void**,0x10))->s13(scCursorPaneName__Q210homebutton10HomeButton,1));
-   {
-    const HBMV2_CBB0 *v = &pos;
-    HBMV3_CBB0 t;
-    t.x = v->x; t.y = v->y; t.z = 0.0f;
-    ((HBMV3_CBB0 *)((u8 *)o + 0x2C))->x = t.x;
-    ((HBMV3_CBB0 *)((u8 *)o + 0x2C))->y = t.y;
-    ((HBMV3_CBB0 *)((u8 *)o + 0x2C))->z = t.z;
-   }
+   self->mpCursorLayout[i]->CalculateMtx(owner->mDrawInfo);
+   self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)scCursorPaneName__Q210homebutton10HomeButton,true)->SetTranslate(pos);
   }
   for(j.value=0;j.value<8;j.value++){
-   ((VHBM250*)arg0->f250)->s10(j.value,0,0,0,0,-10000.0f,-10000.0f);
+   self->mpPaneManager->update(j.value,0,0,0,0,-10000.0f,-10000.0f);
   }
   for(i=0;i<4;i++){
-   M2C_FIELD((u8*)arg0+i*4,s32*,0x58)=0;
-   setInValidPos__Q210homebutton10ControllerFv(M2C_FIELD((u8*)arg0+i*4,void**,0x2AC));
-   clrKpadButton__Q210homebutton10ControllerFv(M2C_FIELD((u8*)arg0+i*4,void**,0x2AC));
-   disconnect__Q210homebutton10ControllerFv(M2C_FIELD((u8*)arg0+i*4,void**,0x2AC));
-   clrBatteryFlag__Q210homebutton10ControllerFv(M2C_FIELD((u8*)arg0+i*4,s32**,0x2AC));
-   initCallback__Q210homebutton10ControllerFv(M2C_FIELD((u8*)arg0+i*4,void**,0x2AC));
-   initSound__Q210homebutton10ControllerFv(M2C_FIELD((u8*)arg0+i*4,void**,0x2AC));
-   M2C_FIELD((u8*)arg0+i*4,f32*,0x210)=0.0f;
-   M2C_FIELD((u8*)arg0+i*4,f32*,0x220)=0.0f;
+   self->mPadDrawTime[i]=0;
+   setInValidPos__Q210homebutton10ControllerFv(self->mpController[i]);
+   clrKpadButton__Q210homebutton10ControllerFv(self->mpController[i]);
+   disconnect__Q210homebutton10ControllerFv(self->mpController[i]);
+   clrBatteryFlag__Q210homebutton10ControllerFv((s32 *)self->mpController[i]);
+   initCallback__Q210homebutton10ControllerFv(self->mpController[i]);
+   initSound__Q210homebutton10ControllerFv(self->mpController[i]);
+   self->mOnPaneVibFrame[i]=0.0f;
+   self->mOnPaneVibWaitFrame[i]=0.0f;
   }
-  o=(S8031CBB0_o *)(((HBMVContainer*)arg0->f238->f10)->s13((void*)lbl_80423860[0],1));
-  o->fCF&=0xFE;
-  o=(S8031CBB0_o *)(((HBMVContainer*)arg0->f238->f10)->s13(lbl_80423AA0,1));
-  o->fCF=(o->fCF&0xFE)|1;
+  self->mpLayout->GetRootPane()->FindPaneByName((const char *)lbl_80423860[0],true)->SetVisible(false);
+  pane=self->mpLayout->GetRootPane()->FindPaneByName(lbl_80423AA0,true);
+  pane->SetVisible(true);
   for(i=2;i<7;i++){
-   o=(S8031CBB0_o *)(((HBMVContainer*)arg0->f238->f10)->s13(((void**)scFuncTouchPaneName__Q210homebutton10HomeButton)[i],1));
-   o->fCF&=0xFE;
+   self->mpLayout->GetRootPane()->FindPaneByName((const char *)scFuncTouchPaneName__Q210homebutton10HomeButton[i],true)->SetVisible(false);
   }
   for(i=0;i<3;i++){
-   o=(S8031CBB0_o *)(((HBMVContainer*)arg0->f238->f10)->s13((void*)scFuncTextPaneName__Q210homebutton10HomeButton[i],1));
-   o->fCF&=0xFE;
+   self->mpLayout->GetRootPane()->FindPaneByName((const char *)scFuncTextPaneName__Q210homebutton10HomeButton[i],true)->SetVisible(false);
   }
-  Start__Q210homebutton9RemoteSpkFv(arg0->f2BC);
-  calc__Q210homebutton10HomeButtonFPC17HBMControllerData((M2C_UNK)arg0,0);
-     q=30.0f/M2C_FIELD(M2C_FIELD(*(void**)spHomeButtonObj__Q210homebutton10HomeButton,void**,4),f32*,0x30);
-   arg0->f454=0;
-   arg0->f45C=0;
-   arg0->f460=1;
-   arg0->f458=(s32)q;
+  Start__Q210homebutton9RemoteSpkFv((u8 *)self->mpRemoteSpk);
+  calc__Q210homebutton10HomeButtonFPC17HBMControllerData(self,0);
+     q=30.0f/(*(hbm21::HomeButton **)spHomeButtonObj__Q210homebutton10HomeButton)->mpHBInfo->frameDelta;
+   self->mFader.frame_=0;
+   self->mFader.state_=0;
+   self->mFader.m0C=1;
+   self->mFader.maxFrame_=(s32)q;
  }
 }
+#pragma cplusplus reset
 #pragma pop
 
 void WPADSetSpeakerVolume(s32, f32);
 
-void init_volume__Q210homebutton10HomeButtonFv(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" void init_volume__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
     const f32 *pool = lbl_803D80A8;
-    void *p;
     s32 j, k, r;
-    u8 *cursor;
     s32 i;
     const s32 *tbl;
     s32 k2, r2;
     const s32 *tbl2;
     f32 t;
-    ((S8031CBB0 *)arg0)->f84 = (s32)(0.899999976f + (t = 0.0787401572f * WPADGetSpeakerVolume()));
+    self->mVolumeNum = (s32)(0.899999976f + (t = 0.0787401572f * WPADGetSpeakerVolume()));
     WPADSetSpeakerVolume(0x7F, t);
-    for (cursor = arg0, i = 0; i < 4; i++, cursor += 4) {
-        setSpeakerVol__Q210homebutton10ControllerFf(((S8031D050_cursor *)cursor)->f2AC, ((S8031CBB0 *)arg0)->f84 / 10.0f);
-        connect__Q210homebutton10ControllerFv(((S8031D050_cursor *)cursor)->f2AC);
+    for (i = 0; i < 4; i++) {
+        setSpeakerVol__Q210homebutton10ControllerFf(self->mpController[i], self->mVolumeNum / 10.0f);
+        connect__Q210homebutton10ControllerFv(self->mpController[i]);
     }
     for (j = 0; j < 10; j++) {
-        if (j < ((S8031CBB0 *)arg0)->f84) {
+        if (j < self->mVolumeNum) {
             tbl = (const s32 *)scGroupAnmTable__10homebutton;
             for (k = 0; k < 74; tbl += 2, k++) {
                 if (j + 0x15 == tbl[0] && tbl[1] == 10) { r = k; goto found1; }
             }
             r = -1;
 found1:
-            p = M2C_FIELD((u8 *)arg0 + r * 4, void **, 0x2F0);
-            initFrame__Q210homebutton15FrameControllerFv(p);
-            ((S8031D050_p *)p)->f14 = 1;
+            self->mpGroupAnmController[r]->start();
         } else {
             tbl2 = (const s32 *)scGroupAnmTable__10homebutton;
             for (k2 = 0; k2 < 74; tbl2 += 2, k2++) {
@@ -1999,86 +1501,86 @@ found1:
             }
             r2 = -1;
 found2:
-            p = M2C_FIELD((u8 *)arg0 + r2 * 4, void **, 0x2F0);
-            initFrame__Q210homebutton15FrameControllerFv(p);
-            ((S8031D050_p *)p)->f14 = 1;
+            self->mpGroupAnmController[r2]->start();
         }
     }
 }
+#pragma pop
 
-void init_sound__Q210homebutton10HomeButtonFv(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" {
 s16 AXGetAuxAReturnVolume(void); s16 AXGetAuxBReturnVolume(void); s16 AXGetAuxCReturnVolume(void);
 void AXGetAuxACallback(void*,void*);
 void AXFXReverbHiInit(s32);
-void AXRegisterAuxACallback(s32,void*);
-void AXSetAuxAReturnVolume(u16); void AXSetAuxBReturnVolume(s32); void AXSetAuxCReturnVolume(s32);
 u8 SCGetSoundMode(void);
+}
+extern "C" void init_sound__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
 const f32 *pool=lbl_803D80A8;
-void (*cb)(s32,s32);
-cb=M2C_FIELD(((S8031CBB0 *)arg0)->f4,void(**)(s32,s32),0x14);
+hbm21::HBMSoundCallback *cb;
+cb=self->mpHBInfo->sound_callback;
 if(cb) cb(0,0);
-((S8031CBB0 *)arg0)->f624=AXGetAuxAReturnVolume();
-((S8031CBB0 *)arg0)->f626=AXGetAuxBReturnVolume();
-((S8031CBB0 *)arg0)->f628=AXGetAuxCReturnVolume();
-AXFXGetHooks((s32*)((u8*)arg0+0x62c),(s32*)((u8*)arg0+0x630));
-AXGetAuxACallback((u8*)arg0+0x794,(u8*)arg0+0x798);
+self->mAppVolume[0]=AXGetAuxAReturnVolume();
+self->mAppVolume[1]=AXGetAuxBReturnVolume();
+self->mAppVolume[2]=AXGetAuxCReturnVolume();
+AXFXGetHooks(&self->mAxFxAlloc,&self->mAxFxFree);
+AXGetAuxACallback(&self->mAuxCallback,&self->mpAuxContext);
 AXFXSetHooks((s32)HBMAllocMem__FUl,(s32)HBMFreeMem__FPv);
-((S8031CBB0 *)arg0)->f78C=0.0f;
-((S8031CBB0 *)arg0)->f784=2.5f;
-((S8031CBB0 *)arg0)->f77C=0.5f;
-((S8031CBB0 *)arg0)->f788=0.0f;
-((S8031CBB0 *)arg0)->f790=0.0f;
-((S8031CBB0 *)arg0)->f780=1.0f;
-AXFXReverbHiInit((s32)arg0+0x634);
-AXRegisterAuxACallback((s32)AXFXReverbHiCallback,(u8*)arg0+0x634);
+self->mAxFxReverb.preDelay=0.0f;
+self->mAxFxReverb.time=2.5f;
+self->mAxFxReverb.coloration=0.5f;
+self->mAxFxReverb.damping=0.0f;
+self->mAxFxReverb.crosstalk=0.0f;
+self->mAxFxReverb.mix=1.0f;
+AXFXReverbHiInit((s32)&self->mAxFxReverb);
+AXRegisterAuxACallback((s32)AXFXReverbHiCallback,&self->mAxFxReverb);
 AXSetAuxAReturnVolume(0x8000);
 AXSetAuxBReturnVolume(0); AXSetAuxCReturnVolume(0);
-cb=M2C_FIELD(((S8031CBB0 *)arg0)->f4,void(**)(s32,s32),0x14);
+cb=self->mpHBInfo->sound_callback;
 if(cb) cb(1,0);
 ((void(*)(u8))SetSoundMode__10homebuttonFUl)(SCGetSoundMode());
-((S8031CBB0 *)arg0)->f97=1;
+self->mEndInitSoundFlag=1;
 }
+#pragma pop
 
-void init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData(u8 *arg0, s32 *arg1) {
-
+#pragma push
+#pragma cplusplus on
+extern "C" void init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::HomeButton *self, const hbm21::HBMControllerData *pController) {
     s32 i, k, j;
-    void **names, **row;
-    S8031D380_p *p;
+    const char **names, **row;
+    hbm21::Pane *p;
 
     for (i = 0; i < 4; i++) {
-        if (arg1[i * 4] != 0) {
-            if (((S8031CBB0 *)arg0)->f4->f20 == 0) {
-                p = CallBinder13(M2C_FIELD(M2C_FIELD(arg0 + i * 4, void **, 0x23C), void **, 0x10), scCursorPaneName__Q210homebutton10HomeButton, 1);
-                p->fCF = (p->fCF & 0xFE) | 1;
+        if (pController->wiiCon[i].kpad) {
+            if (!self->mpHBInfo->cursor) {
+                p = self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)scCursorPaneName__Q210homebutton10HomeButton, true);
+                p->SetVisible(true);
             }
             k = FindHBMEntry((const s32 *)scGroupAnmTable__10homebutton, i + 0x1F, 0x11);
-            p = M2C_FIELD(arg0 + k * 4, void **, 0x2F0);
-            initFrame__Q210homebutton15FrameControllerFv(p);
-            p->f14 = 1;
-            M2C_FIELD(arg0 + i, u8 *, 0x80) = 1;
-            getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(M2C_FIELD(arg0 + i * 4, void **, 0x2AC), (s32) (arg0 + 0x1AC + i * 0x18));
+            self->mpGroupAnmController[k]->start();
+            self->mControllerFlag[i] = true;
+            getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(self->mpController[i], (s32)&self->mWpadInfo[i]);
         } else {
-            if (((S8031CBB0 *)arg0)->f4->f20 == 0) {
-                p = CallBinder13(M2C_FIELD(M2C_FIELD(arg0 + i * 4, void **, 0x23C), void **, 0x10), scCursorPaneName__Q210homebutton10HomeButton, 1);
-                p->fCF = p->fCF & 0xFE;
+            if (!self->mpHBInfo->cursor) {
+                p = self->mpCursorLayout[i]->GetRootPane()->FindPaneByName((const char *)scCursorPaneName__Q210homebutton10HomeButton, true);
+                p->SetVisible(false);
             }
             k = FindHBMEntry((const s32 *)scGroupAnmTable__10homebutton, i + 0x1F, 0x10);
-            p = M2C_FIELD(arg0 + k * 4, void **, 0x2F0);
-            initFrame__Q210homebutton15FrameControllerFv(p);
-            p->f14 = 1;
-            M2C_FIELD(arg0 + i, u8 *, 0x80) = 0;
+            self->mpGroupAnmController[k]->start();
+            self->mControllerFlag[i] = false;
         }
     }
-    names = lbl_80423A50;
+    names = (const char **)lbl_80423A50;
     for (j = 0; j < 4; j++, names += 4) {
         row = names;
         for (k = 0; k < 4; k++, row++) {
-            p = CallBinder13(((S8031CBB0 *)arg0)->f238->f10, *row, 1);
-            p->fCF = p->fCF & 0xFE;
+            p = self->mpLayout->GetRootPane()->FindPaneByName(*row, true);
+            p->SetVisible(false);
         }
     }
-    ((S8031CBB0 *)arg0)->f7C = 0;
+    self->mGetPadInfoTime = 0;
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" {
@@ -2087,8 +1589,8 @@ s32 WPADIsMotorEnabled(void);
 s32 WPADProbe(s32, void *);
 void SimpleSyncCallback__10homebuttonFll(s32, s32);
 void RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext(void *, void *);
-void reset_btn__Q210homebutton10HomeButtonFv(void *);
-void updateTrigPane__Q210homebutton10HomeButtonFv(void *);
+void reset_btn__Q210homebutton10HomeButtonFv(hbm21::HomeButton *);
+void updateTrigPane__Q210homebutton10HomeButtonFv(hbm21::HomeButton *);
 void update__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::HomeButton *, const hbm21::HBMControllerData *);
 void OSSetAlarm(void *, s64, void (*)(void *, void *));
 M2C_UNK OSCancelAlarm(void *);
@@ -2175,7 +1677,7 @@ static inline void stopSound(hbm21::HomeButton *self) {
     StopAllSeq__10homebuttonFv();
 
     if (self->mEndInitSoundFlag) {
-        AXFXReverbHiShutdown(self->mAxFxReverb);
+        AXFXReverbHiShutdown(&self->mAxFxReverb);
         AXRegisterAuxACallback(self->mAuxCallback, self->mpAuxContext);
         AXFXSetHooks(self->mAxFxAlloc, self->mAxFxFree);
         AXSetAuxAReturnVolume(self->mAppVolume[0]);
@@ -2272,7 +1774,7 @@ extern "C" void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::Ho
 
         if (pController) {
             self->mState = 1;
-            init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData((u8 *)self, (s32 *)pController);
+            init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData(self, pController);
         }
 
         break;
@@ -2556,7 +2058,7 @@ extern "C" void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::Ho
         }
 
         self->mFader.start();
-        self->m09A = true;
+        self->mStartBlackOutFlag = true;
         self->mState = 19;
         self->mFadeOutSeTime = self->mFader.getMaxFrame();
 
@@ -2627,7 +2129,7 @@ extern "C" void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::Ho
 
     case 19:
         if (self->mForceSttInitProcFlag) {
-            init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData((u8 *)self, (s32 *)pController);
+            init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData(self, pController);
             self->mForceSttInitProcFlag = false;
         }
 
@@ -2718,64 +2220,59 @@ extern "C" void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::Ho
 
 #pragma pop
 
-void calc_battery__Q210homebutton10HomeButtonFi(void *arg0,s32 arg1) {
-
-struct List {s32 *p;} list;
-
-s32 i;
-void *p;
-list.p=(s32 *)lbl_80423A50+arg1*4;
-
-for(i=0;i<4;i++) {
-if(i<M2C_FIELD((u8 *)arg0+arg1*24,u8 *,0x1C0)) {
+#pragma push
 #pragma cplusplus on
-p=((VBinder *)((S8031F2F0 *)arg0)->f238->f10)->s13((void *)list.p[i],1);
-#pragma cplusplus reset
-((S8031F2F0_p *)p)->fCF=(((S8031F2F0_p *)p)->fCF&0xFE)|1;
-} else {
-#pragma cplusplus on
-p=((VBinder *)((S8031F2F0 *)arg0)->f238->f10)->s13((void *)list.p[i],1);
-#pragma cplusplus reset
-((S8031F2F0_p *)p)->fCF=((S8031F2F0_p *)p)->fCF&0xFE;
+extern "C" void calc_battery__Q210homebutton10HomeButtonFi(hbm21::HomeButton *self, s32 chan) {
+    const char **names = (const char **)lbl_80423A50 + chan * 4;
+    s32 i;
+    hbm21::Pane *p;
+    for (i = 0; i < 4; i++) {
+        if (i < self->mWpadInfo[chan].battery) {
+            p = self->mpLayout->GetRootPane()->FindPaneByName(names[i], true);
+            p->SetVisible(true);
+        } else {
+            p = self->mpLayout->GetRootPane()->FindPaneByName(names[i], true);
+            p->SetVisible(false);
+        }
+    }
+    if (self->mWpadInfo[chan].battery < 2) {
+        self->mpGroupAnmController[self->findGroupAnimator(chan + 31, 21)]->start();
+    } else {
+        self->mpGroupAnmController[self->findGroupAnimator(chan + 31, 17)]->start();
+    }
+    if (self->mGetPadInfoTime < 100) self->mGetPadInfoTime = 0;
+    clrBatteryFlag__Q210homebutton10ControllerFv((s32 *)self->mpController[chan]);
 }
-}
-if(M2C_FIELD((u8 *)arg0+arg1*24,u8 *,0x1C0)<2) {
-{s32 k; const s32 *tbl=(const s32 *)scGroupAnmTable__10homebutton; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==21) { i=k; goto found21; } } i=-1; } found21:
-list=*(struct List *)((u8 *)arg0+i*4+0x2F0); initFrame__Q210homebutton15FrameControllerFv(list.p); M2C_FIELD(list.p,s32 *,0x14)=1;
-} else {
-{s32 k; const s32 *tbl=(const s32 *)scGroupAnmTable__10homebutton; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==17) { i=k; goto found17; } } i=-1; } found17:
-list=*(struct List *)((u8 *)arg0+i*4+0x2F0); initFrame__Q210homebutton15FrameControllerFv(list.p); M2C_FIELD(list.p,s32 *,0x14)=1;
-}
-if(((S8031F2F0 *)arg0)->f7C<100) ((S8031F2F0 *)arg0)->f7C=0;
-clrBatteryFlag__Q210homebutton10ControllerFv(M2C_FIELD((u8 *)arg0+arg1*4,s32 **,0x2AC));
-
-}
+#pragma pop
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-void draw__Q210homebutton10HomeButtonFv(S8031F500 *arg0) {
-void GXBegin(s32,s32,s32);
+#pragma cplusplus on
+extern "C" void GXBegin(s32,s32,s32);
+extern "C" void draw__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
 HBMColor color,black,rgb;
 u8 alpha;
-u8 *p;
+hbm21::HomeButton *p;
 s32 i;
 u32 word;
 initgx__10homebuttonFv();
-DrawHBM(arg0->f238,(u8*)arg0+0x258);
-if(((S8031F500_f4 *)arg0->f4)->f20==0) {
-p=(u8*)arg0+12;
+self->mpLayout->Draw(self->mDrawInfo);
+if(!self->mpHBInfo->cursor) {
+/* the cursor layouts from the last: the walk steps a HomeButton pointer back by one slot of mpCursorLayout
+   (this file is built with global_optimizer off here, and only this addressing reproduces the target's) */
+p=(hbm21::HomeButton *)((hbm21::Layout **)self + 3);
 i=3;
 do {
-DrawHBM(((T_fn_8031F500_p *)p)->f23C,(u8*)arg0+0x258);
---i;p-=4;
+p->mpCursorLayout[0]->Draw(self->mDrawInfo);
+--i;p=(hbm21::HomeButton *)((hbm21::Layout **)p - 1);
 } while(i>=0);
 }
-alpha=(arg0->f454*255)/arg0->f458;
+alpha=(self->mFader.frame_*255)/self->mFader.maxFrame_;
 initgx__10homebuttonFv();
-if(arg0->f460) {
-rgb.c.r=arg0->f461;
-rgb.c.g=arg0->f462;
-rgb.c.b=arg0->f463;
+if(self->mFader.m0C) {
+rgb.c.r=self->mFader.red_;
+rgb.c.g=self->mFader.green_;
+rgb.c.b=self->mFader.blue_;
 rgb.c.a=alpha;
 word=rgb.word;
 } else {
@@ -2795,82 +2292,75 @@ GXBegin(0x80,0,4);
 *(volatile f32*)0xCC008000=1000.0f;
 *(volatile f32*)0xCC008000=-1000.0f;
 }
+#pragma cplusplus reset
 #pragma global_optimizer reset
 
+#pragma push
+#pragma cplusplus on
+extern "C" {
+extern M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[];
+u32 OSGetAlarmUserData(void *);
+s32 WPADIsSpeakerEnabled(s32);
+void stopMotor__Q210homebutton10ControllerFv(void *);
 void SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext(void *alarm, void *context) {
-    extern M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[];
-    s32 OSGetAlarmUserData();
-    void OSSetAlarmUserData(void *, s32);
-    s32 WPADIsSpeakerEnabled(s32);
-    M2C_UNK OSCancelAlarm(void *);
-    void OSSetAlarm(void *, s64, void (*)(void *, void *));
-    u8 *obj;
+    hbm21::HomeButton *pHBObj;
     u32 data;
-    u8 *p;
+    void *p;
     long chan;
     u16 val;
 
-    data = ((u32 (*)(void *)) OSGetAlarmUserData)(alarm);
+    data = OSGetAlarmUserData(alarm);
     chan = data >> 16;
-    obj = *(u8 **) spHomeButtonObj__Q210homebutton10HomeButton;
+    pHBObj = *(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton;
     val = data;
 
-    if (WPADIsSpeakerEnabled(chan) == 0 || isPlayReady__Q210homebutton10ControllerCFv(M2C_FIELD(obj + chan * 4, void **, 0x2AC)) == 0) {
-        p = (u8 *) ((u32) obj + chan * 0x30 + 0x528);
+    if (WPADIsSpeakerEnabled(chan) == 0 || isPlayReady__Q210homebutton10ControllerCFv(pHBObj->mpController[chan]) == 0) {
+        p = &pHBObj->mSpeakerAlarm[chan];
         OSSetAlarmUserData(p, (chan << 16) | (chan + 2));
         OSCancelAlarm(p);
         OSSetAlarm(p, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext);
     } else {
-        playSound__Q210homebutton10ControllerFi(M2C_FIELD(obj + chan * 4, void **, 0x2AC), val);
+        playSound__Q210homebutton10ControllerFi(pHBObj->mpController[chan], val);
     }
 }
 
-void MotorCallback__10homebuttonFP7OSAlarmP9OSContext(void) {
-    M2C_UNK OSGetAlarmUserData(void);
-    void stopMotor__Q210homebutton10ControllerFv(void *);
-
-    stopMotor__Q210homebutton10ControllerFv((void *) OSGetAlarmUserData());
+void MotorCallback__10homebuttonFP7OSAlarmP9OSContext(void *alarm, void *context) {
+    stopMotor__Q210homebutton10ControllerFv((void *) OSGetAlarmUserData(alarm));
 }
 
-void RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext(void *alarm, void *context);
 void RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext(void *alarm, void *context) {
-    extern M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[];
-    s32 OSGetAlarmUserData();
-    M2C_UNK OSCancelAlarm(void *);
-    void OSSetAlarmUserData(void *, s32);
-    void OSSetAlarm(void *, s64, void (*)(void *, void *));
-    u8 *obj = *(u8 **) spHomeButtonObj__Q210homebutton10HomeButton;
-    s32 ctx = ((s32 (*)(void *)) OSGetAlarmUserData)(alarm);
+    hbm21::HomeButton *pHBObj = *(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton;
+    s32 ctx = OSGetAlarmUserData(alarm);
     s32 done = 0;
 
     if (ctx == 0) {
         if (WPADStartFastSimpleSync()) {
-            obj[0x91] = 1;
+            pHBObj->mSimpleSyncFlag = 1;
             done = 1;
         }
     } else if (WPADStopSimpleSync()) {
         done = 1;
     }
     if (!done) {
-        OSCancelAlarm(obj + 0x5E8);
-        OSSetAlarmUserData(obj + 0x5E8, ctx);
-        OSSetAlarm(obj + 0x5E8, (*(u32 *) 0x800000F8 / 4 / 1000) * 100, RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext);
+        OSCancelAlarm(pHBObj->mSimpleSyncAlarm);
+        OSSetAlarmUserData(pHBObj->mSimpleSyncAlarm, ctx);
+        OSSetAlarm(pHBObj->mSimpleSyncAlarm, (*(u32 *) 0x800000F8 / 4 / 1000) * 100, RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext);
     }
 }
 
-void SimpleSyncCallback__10homebuttonFll(s32 arg0, s32 arg1);
-void SimpleSyncCallback__10homebuttonFll(s32 arg0, s32 arg1) {
-    extern M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[];
+void SimpleSyncCallback__10homebuttonFll(s32 result, s32 num) {
     void (*cb)(s32, s32);
 
-    if (arg0 == 1) {
-        M2C_FIELD(*(void **) spHomeButtonObj__Q210homebutton10HomeButton, u8 *, 0x92) = 1;
+    if (result == 1) {
+        (*(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton)->mEndSimpleSyncFlag = 1;
     }
-    cb = M2C_FIELD(*(void **) spHomeButtonObj__Q210homebutton10HomeButton, void (**)(s32, s32), 0x20C);
+    cb = (void (*)(s32, s32))(*(hbm21::HomeButton **) spHomeButtonObj__Q210homebutton10HomeButton)->mSimpleSyncCallback;
     if (cb != NULL) {
-        cb(arg0, arg1);
+        cb(result, num);
     }
 }
+}
+#pragma pop
 
 #pragma push
 #pragma cplusplus on
@@ -2878,9 +2368,8 @@ extern "C" {
 
 f32 Atan2FIdx__Q26nw4hbm4mathFff(f32, f32);
 
-void update_controller__Q210homebutton10HomeButtonFi(void *, s32);
+void update_controller__Q210homebutton10HomeButtonFi(hbm21::HomeButton *, s32);
 }
-extern "C" const hbm21::Rect GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(const hbm21::Layout *);
 static void update_posController(hbm21::HomeButton *self, int id) {
     hbm21::HBController *pCon = ((hbm21::HBController *(*)(hbm21::Controller *))getController__Q210homebutton10ControllerFv)(self->mpController[id]);
     hbm21::Rect layoutRect = GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(self->mpLayout);
@@ -2952,10 +2441,10 @@ extern "C" void update__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::
                 self->getController(i)->startMotor();
                 OSSetAlarmUserData(&self->mAlarm[i], (s32)self->getController(i));
                 OSCancelAlarm(&self->mAlarm[i]);
-                OSSetAlarm(&self->mAlarm[i], (*(u32 *)0x800000F8 / 4 / 1000) * 300, (void (*)(void *, void *))MotorCallback__10homebuttonFP7OSAlarmP9OSContext);
+                OSSetAlarm(&self->mAlarm[i], (*(u32 *)0x800000F8 / 4 / 1000) * 300, MotorCallback__10homebuttonFP7OSAlarmP9OSContext);
                 OSSetAlarmUserData(&self->mSpeakerAlarm[i], (i << 16) | (i + 2));
                 OSCancelAlarm(&self->mSpeakerAlarm[i]);
-                OSSetAlarm(&self->mSpeakerAlarm[i], (*(u32 *)0x800000F8 / 4 / 1000) * 400, (void (*)(void *, void *))SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext);
+                OSSetAlarm(&self->mSpeakerAlarm[i], (*(u32 *)0x800000F8 / 4 / 1000) * 400, SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext);
             }
 
             if (pController->wiiCon[i].kpad->wpad_err == 0 || pController->wiiCon[i].kpad->wpad_err == -7) {
@@ -3024,117 +2513,112 @@ extern "C" void update__Q210homebutton10HomeButtonFPC17HBMControllerData(hbm21::
 #pragma push
 #pragma cplusplus on
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
-extern "C" void update_controller__Q210homebutton10HomeButtonFi(void *arg0, s32 arg1) {
+extern "C" void update_controller__Q210homebutton10HomeButtonFi(hbm21::HomeButton *self, s32 id) {
  const f32 *pool = lbl_803D80A8;
- S803201F0_obj *obj;
- S803201F0_o *o;
+ hbm21::HBController *pCon;
+ hbm21::GroupAnmController *anm;
  s32 k;
  u32 btn;
  f32 x, y;
- if (((S8031F2F0 *)arg0)->f14 == 2) {
-  obj = (S803201F0_obj *)(((u8*(*)(void*))getController__Q210homebutton10ControllerFv)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC)));
-  x = 608.0f * obj->f8 / 2.0f;
-  y = 456.0f * obj->fC / 2.0f;
-  if (((S8031F2F0 *)arg0)->f8F) {
-   o = ((S8031F2F0 *)arg0)->f4;
-   x *= o->f34;
-   y *= o->f38;
+ if (self->mState == 2) {
+  pCon = ((hbm21::HBController *(*)(hbm21::Controller *))getController__Q210homebutton10ControllerFv)(self->mpController[id]);
+  x = 608.0f * pCon->x / 2.0f;
+  y = 456.0f * pCon->y / 2.0f;
+  if (self->mAdjustFlag) {
+   const hbm21::HBMDataInfo *info = self->mpHBInfo;
+   x *= info->adjust.x;
+   y *= info->adjust.y;
   }
-  ((VPointer250*)((S8031CBB0 *)arg0)->f250)->SetPointer(arg1,obj->f10,obj->f14,obj->f18,obj,x,-y);
-  btn = (u32)obj->f10;
-  if ((btn & 0x8000) && ((S8031F2F0 *)arg0)->f14 == 2) {
-   if (((S8031F2F0 *)arg0)->f0 == 1) {
-    ((VPointer250*)((S8031CBB0 *)arg0)->f250)->SetPointer(arg1,0,0,0,0,0.0f,-180.0f);
-    obj = (S803201F0_obj *)(((S8031F2F0 *)arg0)->f428); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
-    ((S8031F2F0 *)arg0)->f18 = 2;
-    obj = (S803201F0_obj *)(M2C_FIELD((u8*)arg0+((S8031F2F0 *)arg0)->f18*4,u8**,0x418)); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
-    obj = (S803201F0_obj *)(((S8031F2F0 *)arg0)->f444); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
-    ((S8031F2F0 *)arg0)->f14 = 10;
-    ((S8031F2F0 *)arg0)->f0 = 0;
-    HBMNotify(arg0, 8);
-   } else if (((S8031F2F0 *)arg0)->f0 == 0) {
-    obj = (S803201F0_obj *)(((S8031F2F0 *)arg0)->f424);
-    if (obj->f14 == 1) obj->f14 = 0;
-    obj = (S803201F0_obj *)(((S8031F2F0 *)arg0)->f448);
-    if (obj->f14 == 1) obj->f14 = 0;
-    ((S8031F2F0 *)arg0)->fB8 = 0;
-    ((S8031F2F0 *)arg0)->f18 = 4;
-    obj = (S803201F0_obj *)(M2C_FIELD((u8*)arg0+((S8031F2F0 *)arg0)->f18*4,u8**,0x418)); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
-    ((S8031F2F0 *)arg0)->f14 = 14;
-    HBMNotify(arg0, 1);
+  self->mpPaneManager->update(id,pCon->trig,pCon->hold,pCon->release,pCon,x,-y);
+  btn = pCon->trig;
+  if ((btn & 0x8000) && self->mState == 2) {
+   if (self->mSequence == 1) {
+    self->mpPaneManager->update(id,0,0,0,0,0.0f,-180.0f);
+    anm = self->mpPairGroupAnmController[4]; anm->start();
+    self->mSelectAnmNum = 2;
+    anm = self->mpPairGroupAnmController[self->mSelectAnmNum]; anm->start();
+    anm = self->mpPairGroupAnmController[11]; anm->start();
+    self->mState = 10;
+    self->mSequence = 0;
+    HBMNotify(self, 8);
+   } else if (self->mSequence == 0) {
+    anm = self->mpPairGroupAnmController[3];
+    if (anm->isPlaying()) anm->stop();
+    anm = self->mpPairGroupAnmController[12];
+    if (anm->isPlaying()) anm->stop();
+    self->mSelectBtnNum = 0;
+    self->mSelectAnmNum = 4;
+    anm = self->mpPairGroupAnmController[self->mSelectAnmNum]; anm->start();
+    self->mState = 14;
+    HBMNotify(self, 1);
    }
-  } else if (((S8031F2F0 *)arg0)->f0 == 1 && ((S8031F2F0 *)arg0)->f14 == 2) {
+  } else if (self->mSequence == 1 && self->mState == 2) {
    if (btn & 0x1000) {
-    if (((S8031F2F0 *)arg0)->f84 > 0) {
-     ((S8031F2F0 *)arg0)->f84--;
-     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, ((S8031F2F0 *)arg0)->f84 + 21, 10);
-     M2C_FIELD(M2C_FIELD((u8*)arg0+k*4,void**,0x2F0),s32*,0x14) = 0;
-     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, ((S8031F2F0 *)arg0)->f84 + 21, 9);
-     obj = (S803201F0_obj *)(M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0)); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
+    if (self->mVolumeNum > 0) {
+     self->mVolumeNum--;
+     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, self->mVolumeNum + 21, 10);
+     self->mpGroupAnmController[k]->stop();
+     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, self->mVolumeNum + 21, 9);
+     anm = self->mpGroupAnmController[k]; anm->start();
      k = FindHBMEntry((const s32 *)scGroupAnmTable__10homebutton, 11, 5);
-     obj = (S803201F0_obj *)(M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0)); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
-     if (((S8031F2F0 *)arg0)->f84 == 0) {
-      HBMNotify(arg0, 12);
-      HBMSetVolumeAllPool(arg0, pool);
+     anm = self->mpGroupAnmController[k]; anm->start();
+     if (self->mVolumeNum == 0) {
+      HBMNotify(self, 12);
+      HBMSetVolumeAllPool(self, pool);
      } else {
-      HBMNotify(arg0, 10);
-      HBMSetVolumeAllPool(arg0, pool);
+      HBMNotify(self, 10);
+      HBMSetVolumeAllPool(self, pool);
      }
     } else {
-     HBMNotify(arg0, 13);
+     HBMNotify(self, 13);
     }
    } else if (btn & 0x10) {
-    if (((S8031F2F0 *)arg0)->f84 < 10) {
-     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, ((S8031F2F0 *)arg0)->f84 + 21, 9);
-     M2C_FIELD(M2C_FIELD((u8*)arg0+k*4,void**,0x2F0),s32*,0x14) = 0;
-     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, ((S8031F2F0 *)arg0)->f84 + 21, 10);
-     obj = (S803201F0_obj *)(M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0)); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
-     ((S8031F2F0 *)arg0)->f84++;
+    if (self->mVolumeNum < 10) {
+     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, self->mVolumeNum + 21, 9);
+     self->mpGroupAnmController[k]->stop();
+     k = FindHBMEntryCount((const s32 *)scGroupAnmTable__10homebutton, 74, self->mVolumeNum + 21, 10);
+     anm = self->mpGroupAnmController[k]; anm->start();
+     self->mVolumeNum++;
      k = FindHBMEntry((const s32 *)scGroupAnmTable__10homebutton, 12, 5);
-     obj = (S803201F0_obj *)(M2C_FIELD((u8*)arg0+k*4,u8**,0x2F0)); initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14 = 1;
-     if (((S8031F2F0 *)arg0)->f84 == 10) {
-      HBMNotify(arg0, 11);
-      HBMSetVolumeAllPool(arg0, pool);
+     anm = self->mpGroupAnmController[k]; anm->start();
+     if (self->mVolumeNum == 10) {
+      HBMNotify(self, 11);
+      HBMSetVolumeAllPool(self, pool);
      } else {
-      HBMNotify(arg0, 9);
-      HBMSetVolumeAllPool(arg0, pool);
+      HBMNotify(self, 9);
+      HBMSetVolumeAllPool(self, pool);
      }
     } else {
-     HBMNotify(arg0, 13);
+     HBMNotify(self, 13);
     }
    }
   }
- } else if (((S8031F2F0 *)arg0)->f0 == 1 && ((volatile S8031F2F0 *)arg0)->f14 == 5 /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
-   && M2C_FIELD(M2C_FIELD((u8*)arg0+((S8031F2F0 *)arg0)->f18*4,void**,0x418),s32*,0x14) != 1
-   && M2C_FIELD(((u8*(*)(void*))getController__Q210homebutton10ControllerFv)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC)),s32*,0x10) != 0) {
-  ((S8031F2F0 *)arg0)->f1C = ((S8031F2F0 *)arg0)->f61C;
+ } else if (self->mSequence == 1 && ((volatile hbm21::HomeButton *)self)->mState == 5 /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+   && self->mpPairGroupAnmController[self->mSelectAnmNum]->mState != 1
+   && ((hbm21::HBController *(*)(hbm21::Controller *))getController__Q210homebutton10ControllerFv)(self->mpController[id])->trig != 0) {
+  self->mMsgCount = self->m61C;
  }
 }
 #pragma pop
 
-void updateTrigPane__Q210homebutton10HomeButtonFv(void *arg0) {
-
+#pragma push
+#pragma cplusplus on
+extern "C" void updateTrigPane__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
 s32 i;
 s32 *p;
-S8031CBB0_o *pane;
-switch(((S8031CBB0 *)arg0)->f0) {
+hbm21::Pane *pane;
+switch(self->mSequence) {
 case 0:
 p=scFuncTouchPaneName__Q210homebutton10HomeButton;
 for(i=0;i<10;i++,p++) {
 if(i<2 || i==9) {
-pane=((S8031CBB0 *)arg0)->f238->f10;
-#pragma cplusplus on
-pane=(S8031CBB0_o *)(((VBinder*)pane)->s13((void*)*p,1));
-((HBMControl *)((S8031CBB0 *)arg0)->f250)->FindControl(pane)->SetEnabled(1);
-#pragma cplusplus reset
-
+pane=self->mpLayout->GetRootPane();
+pane=pane->FindPaneByName((const char *)*p,true);
+self->mpPaneManager->getPaneComponentByPane(pane)->setTriggerTarget(true);
 } else {
-pane=((S8031CBB0 *)arg0)->f238->f10;
-#pragma cplusplus on
-pane=(S8031CBB0_o *)(((VBinder*)pane)->s13((void*)*p,1));
-((HBMControl *)((S8031CBB0 *)arg0)->f250)->FindControl(pane)->SetEnabled(0);
-#pragma cplusplus reset
-
+pane=self->mpLayout->GetRootPane();
+pane=pane->FindPaneByName((const char *)*p,true);
+self->mpPaneManager->getPaneComponentByPane(pane)->setTriggerTarget(false);
 }
 }
 break;
@@ -3142,19 +2626,13 @@ case 1:
 p=scFuncTouchPaneName__Q210homebutton10HomeButton;
 for(i=0;i<10;i++,p++) {
 if((u32)(i-1)<=5 || i==9) {
-pane=((S8031CBB0 *)arg0)->f238->f10;
-#pragma cplusplus on
-pane=(S8031CBB0_o *)(((VBinder*)pane)->s13((void*)*p,1));
-((HBMControl *)((S8031CBB0 *)arg0)->f250)->FindControl(pane)->SetEnabled(1);
-#pragma cplusplus reset
-
+pane=self->mpLayout->GetRootPane();
+pane=pane->FindPaneByName((const char *)*p,true);
+self->mpPaneManager->getPaneComponentByPane(pane)->setTriggerTarget(true);
 } else {
-pane=((S8031CBB0 *)arg0)->f238->f10;
-#pragma cplusplus on
-pane=(S8031CBB0_o *)(((VBinder*)pane)->s13((void*)*p,1));
-((HBMControl *)((S8031CBB0 *)arg0)->f250)->FindControl(pane)->SetEnabled(0);
-#pragma cplusplus reset
-
+pane=self->mpLayout->GetRootPane();
+pane=pane->FindPaneByName((const char *)*p,true);
+self->mpPaneManager->getPaneComponentByPane(pane)->setTriggerTarget(false);
 }
 }
 break;
@@ -3162,32 +2640,27 @@ case 2:
 p=scFuncTouchPaneName__Q210homebutton10HomeButton;
 for(i=0;i<10;i++,p++) {
 if(i<7 || i==9) {
-pane=((S8031CBB0 *)arg0)->f238->f10;
-#pragma cplusplus on
-pane=(S8031CBB0_o *)(((VBinder*)pane)->s13((void*)*p,1));
-((HBMControl *)((S8031CBB0 *)arg0)->f250)->FindControl(pane)->SetEnabled(0);
-#pragma cplusplus reset
-
+pane=self->mpLayout->GetRootPane();
+pane=pane->FindPaneByName((const char *)*p,true);
+self->mpPaneManager->getPaneComponentByPane(pane)->setTriggerTarget(false);
 } else {
-pane=((S8031CBB0 *)arg0)->f238->f10;
-#pragma cplusplus on
-pane=(S8031CBB0_o *)(((VBinder*)pane)->s13((void*)*p,1));
-((HBMControl *)((S8031CBB0 *)arg0)->f250)->FindControl(pane)->SetEnabled(1);
-#pragma cplusplus reset
-
+pane=self->mpLayout->GetRootPane();
+pane=pane->FindPaneByName((const char *)*p,true);
+self->mpPaneManager->getPaneComponentByPane(pane)->setTriggerTarget(true);
 }
 }
 break;
 }
 }
+#pragma pop
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, void *);
+extern "C" s32 getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(hbm21::HomeButton *, const hbm21::Pane *);
 /* HomeButton::startPointEvent (tp HBMBase.cpp; setForcusSE and play_sound inlined) */
-extern "C" void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(hbm21::HomeButton *self, const char *pPane, void *pData) {
+extern "C" void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(hbm21::HomeButton *self, const hbm21::Pane *pPane, void *pData) {
     int anm_no;
-    int btn_no = getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(self, (void *)pPane);
+    int btn_no = getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(self, pPane);
     hbm21::HBController *pCon = static_cast<hbm21::HBController *>(pData);
     bool onFlag = false;
 
@@ -3281,9 +2754,9 @@ extern "C" void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane
 #pragma cplusplus on
 
 /* HomeButton::startLeftEvent (tp HBMBase.cpp) */
-extern "C" void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(hbm21::HomeButton *self, const char *pPane) {
+extern "C" void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(hbm21::HomeButton *self, const hbm21::Pane *pPane) {
     int anm_no;
-    int btn_no = getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(self, (void *)pPane);
+    int btn_no = getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(self, pPane);
 
     if (0 < self->mPaneCounter[btn_no]) {
         if (btn_no == self->mButtonNum + 1 || btn_no == self->mButtonNum + 9) {
@@ -3365,12 +2838,12 @@ extern "C" void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(
 
 /* HomeButton::startTrigEvent (tp HBMBase.cpp, newer: the dialog text length, the control-bar order, frame-rate
    scaled motor wait, the fader flag) */
-extern "C" void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(hbm21::HomeButton *self, const char *pPane) {
+extern "C" void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(hbm21::HomeButton *self, const hbm21::Pane *pPane) {
     extern M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[];
     int anm_no;
     int btn_no;
 
-    btn_no = getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(self, (void *)pPane);
+    btn_no = getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(self, pPane);
 
     if (self->isActive() && btn_no != -1) {
         if (self->mSequence == 0 && btn_no < self->mButtonNum) {
@@ -3386,7 +2859,7 @@ extern "C" void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(
                 hbm21::Pane *p_pane = self->mpLayout->GetRootPane()->FindPaneByName((const char *)scFuncTextPaneName__Q210homebutton10HomeButton[2], true);
                 hbm21::TextBox *p_text = hbm21::DynamicCastTextBox(p_pane);
                 int len;
-                if (self->mpHBInfo->m24 & (btn_no + 1)) {
+                if (self->mpHBInfo->messageFlag & (btn_no + 1)) {
                     for (len = 0;; len++) {
                         if (self->mpText[self->mpHBInfo->region][btn_no + 2][(u16)len] == 0xFF1F || self->mpText[self->mpHBInfo->region][btn_no + 2][(u16)len] == 0x3F) {
                             break;
@@ -3577,61 +3050,58 @@ extern "C" void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(
 
 #pragma opt_lifetimes off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void reset_btn__Q210homebutton10HomeButtonFv(void *arg0) {
- S803201F0_obj *obj;
- u8 *p;
+#pragma cplusplus on
+extern "C" void reset_btn__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
  s32 i,k;
- const s32 *tbl;
- for(i=0,p=(u8*)arg0;i<((S8031CBB0 *)arg0)->fC;p+=4,i++) {
- if(((S8031CBB0 *)p)->f20) {
- k=FindHBMEntryCount((const s32 *)scAnmTable__10homebutton,((S8031CBB0 *)arg0)->f10,i,2);
- obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2C0);
- initFrame__Q210homebutton15FrameControllerFv(obj); obj->f14=1; ((S8031CBB0 *)p)->f20=0;
+ for(i=0;i<self->mButtonNum;i++) {
+ if(self->mPaneCounter[i]) {
+ k=FindHBMEntryCount((const s32 *)scAnmTable__10homebutton,self->mAnmNum,i,2);
+ self->mpAnmController[k]->start(); self->mPaneCounter[i]=0;
  }
  }
- if(M2C_FIELD((u8*)arg0+((S8031CBB0 *)arg0)->fC*4,s32*,0x20)) {
- obj=((S8031CBB0 *)arg0)->f448;initFrame__Q210homebutton15FrameControllerFv(obj);obj->f14=1;
- M2C_FIELD((u8*)arg0+(((S8031CBB0 *)arg0)->fC+1)*4,s32*,0x20)=0;
+ if(self->mPaneCounter[self->mButtonNum]) {
+ self->mpPairGroupAnmController[12]->start();
+ self->mPaneCounter[self->mButtonNum+1]=0;
  }
- if(M2C_FIELD((u8*)arg0+(((S8031CBB0 *)arg0)->fC+1)*4,s32*,0x20)) {
- if(((S8031CBB0 *)arg0)->f0==1) {
- if(((S8031CBB0 *)arg0)->f1C==0) {
+ if(self->mPaneCounter[self->mButtonNum+1]) {
+ if(self->mSequence==1) {
+ if(self->mMsgCount==0) {
  k=FindHBMEntry((const s32 *)scGroupAnmTable__10homebutton,5,20);
- obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);initFrame__Q210homebutton15FrameControllerFv(obj);obj->f14=1;
- M2C_FIELD((u8*)arg0+((S8031CBB0 *)arg0)->fC*4,s32*,0x20)=0;
+ self->mpGroupAnmController[k]->start();
+ self->mPaneCounter[self->mButtonNum]=0;
  }
  } else {
  k=FindHBMEntry((const s32 *)scGroupAnmTable__10homebutton,5,3);
- obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);initFrame__Q210homebutton15FrameControllerFv(obj);obj->f14=1;
- M2C_FIELD((u8*)arg0+((S8031CBB0 *)arg0)->fC*4,s32*,0x20)=0;
+ self->mpGroupAnmController[k]->start();
+ self->mPaneCounter[self->mButtonNum]=0;
  }
  }
-
 }
+#pragma cplusplus reset
 #pragma opt_lifetimes reset
 
-s32 getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *arg0, void *arg1) {
-    s32 strcmp(void *, s32);
-
-    s32 *q;
-    s32 *p;
+#pragma push
+#pragma cplusplus on
+extern "C" s32 getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(hbm21::HomeButton *self, const hbm21::Pane *pPane) {
+    const char **q;
+    const char **p;
     s32 n;
     s32 result;
-    void *key;
+    const char *key;
     s32 j;
     s32 i;
 
-    n = ((S80320D60 *)arg0)->fC;
-    key = (char *) arg1 + 0xB4;
+    n = self->mButtonNum;
+    key = pPane->GetName();
     result = -1;
-    p = scBtnName__Q210homebutton10HomeButton;
+    p = (const char **)scBtnName__Q210homebutton10HomeButton;
     for (i = 0; i < n; p++, i++) {
         if (strcmp(key, *p) == 0) {
             result = i;
             break;
         }
     }
-    q = scFuncTouchPaneName__Q210homebutton10HomeButton;
+    q = (const char **)scFuncTouchPaneName__Q210homebutton10HomeButton;
     for (j = 0; j < 10; j++) {
         if (strcmp(key, *q) == 0) {
             result = j + n;
@@ -3642,121 +3112,119 @@ s32 getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *arg0, void 
     return result;
 }
 
-M2C_UNK getSelectBtnNum__Q210homebutton10HomeButtonFv(S80323C00 *arg0) {
-    if (arg0->f14 != 0x12) {
+extern "C" s32 getSelectBtnNum__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
+    if (self->mState != 0x12) {
         return -1;
     }
-    return arg0->fB8;
+    return self->mSelectBtnNum;
 }
+#pragma pop
 
 #pragma cplusplus on
-extern "C" void setAdjustFlag__Q210homebutton10HomeButtonFi(S80323C20 *arg0, s32 arg1) {
+extern "C" void setAdjustFlag__Q210homebutton10HomeButtonFi(hbm21::HomeButton *self, s32 flag) {
     HBMScale2 scale;
-    u32 bits = -arg1;
-    bits |= arg1;
-    u32 enabled = bits >> 31;
-    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
-    arg0->f8F = enabled;
+    u32 bits = -flag; /* the SDK's bool conversion, spelled out: a plain `bool enabled = flag` allocates registers differently */
+    bits |= flag;
+    bool enabled = (bool)(bits >> 31);
+    self->mDrawInfo.mFlag.locationAdjust = enabled;
+    self->mAdjustFlag = enabled;
     if (enabled) {
-        S803201F0_o *config = arg0->f4;
-        scale = HBMScale2(config->f34, config->f38);
-        void *p = arg0->f238->f10;
-        ((S80323C20_p *)p)->f44 = scale.x;
-        ((S80323C20_p *)p)->f48 = scale.y;
-        if (arg0->f4->f20 == 0) {
-p = arg0->f23C->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
-p = arg0->f240->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
-p = arg0->f244->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
-p = arg0->f248->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
+        const hbm21::HBMDataInfo *config = self->mpHBInfo;
+        scale = HBMScale2(config->adjust.x, config->adjust.y);
+        hbm21::Pane *p = self->mpLayout->GetRootPane();
+        p->mScale.x = scale.x;
+        p->mScale.y = scale.y;
+        if (!self->mpHBInfo->cursor) {
+p = self->mpCursorLayout[0]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
+p = self->mpCursorLayout[1]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
+p = self->mpCursorLayout[2]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
+p = self->mpCursorLayout[3]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
         }
     } else {
         scale = HBMScale2(1.0f, 1.0f);
-        void *p = arg0->f238->f10;
-        ((S80323C20_p *)p)->f44 = scale.x;
-        ((S80323C20_p *)p)->f48 = scale.y;
-        if (arg0->f4->f20 == 0) {
-p = arg0->f23C->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
-p = arg0->f240->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
-p = arg0->f244->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
-p = arg0->f248->f10; ((S80323C20_p *)p)->f44 = scale.x; ((S80323C20_p *)p)->f48 = scale.y;
+        hbm21::Pane *p = self->mpLayout->GetRootPane();
+        p->mScale.x = scale.x;
+        p->mScale.y = scale.y;
+        if (!self->mpHBInfo->cursor) {
+p = self->mpCursorLayout[0]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
+p = self->mpCursorLayout[1]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
+p = self->mpCursorLayout[2]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
+p = self->mpCursorLayout[3]->GetRootPane(); p->mScale.x = scale.x; p->mScale.y = scale.y;
         }
     }
 }
-extern "C" void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(Obj80423B88 *arg0, s32 arg1, u32 arg2, void *arg3) {
-    s32 c;
-    s32 d;
+extern "C" void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(hbm21::HomeButtonEventHandler *self, u32 uID, u32 uEvent, void *pData) {
+    hbm21::Pane *pPane;
+    hbm21::HomeButton *pHomeButton;
 
-    c = ((VHolder *)arg0->f4)->getValue()->getValue();
-    d = arg0->f8;
-    switch (arg2) {
+    pPane = self->mpManager->getComponent(uID)->getPane();
+    pHomeButton = self->mpHomeButton;
+    switch (uEvent) {
     case 1:
-        startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv((hbm21::HomeButton *)d, (const char *)c, (void *)arg3);
+        startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(pHomeButton, pPane, pData);
         break;
     case 2:
-        startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane((hbm21::HomeButton *)d, (const char *)c);
+        startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(pHomeButton, pPane);
         break;
     case 0:
-        if (((T_fn_80323D50_arg3 *)arg3)->f10 & 0x800) {
-            startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane((hbm21::HomeButton *)d, (const char *)c);
+        if (((hbm21::HBController *)pData)->trig & 0x800) {
+            startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(pHomeButton, pPane);
         }
         break;
     }
 }
 
 #pragma opt_common_subs off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
-extern "C" void startBlackOut__Q210homebutton10HomeButtonFv(S80323E10 *arg0) {
-    void *obj;
-    void (*cb)(s32, s32);
+extern "C" void startBlackOut__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
+    const hbm21::HBMDataInfo *info;
+    hbm21::HBMSoundCallback *cb;
     f32 f;
     s32 state;
-    u8 *p;
     s32 i;
 
-    if (arg0->f9A == 0) {
-        arg0->f9A = 1;
-        p = (u8 *) arg0;
+    if (self->mStartBlackOutFlag == 0) {
+        self->mStartBlackOutFlag = 1;
         for (i = 0; i < 4; i++) {
-            stopMotor__Q210homebutton10ControllerFv(((S80323E10 *)p)->f2AC);
-            p += 4;
+            self->mpController[i]->stopMotor();
         }
-        state = arg0->f14;
-        arg0->f95 = 0;
-        arg0->f96 = 0;
-        arg0->f98 = 0;
-        arg0->f99 = 0;
+        state = self->mState;
+        self->mForceSttInitProcFlag = 0;
+        self->mForceSttFadeInProcFlag = 0;
+        self->mForceStopSyncFlag = 0;
+        self->mForceEndMsgAnmFlag = 0;
         switch (state) {
         case 0:
-            arg0->f95 = 1;
+            self->mForceSttInitProcFlag = 1;
         case 1:
-            arg0->f96 = 1;
+            self->mForceSttFadeInProcFlag = 1;
             break;
         case 3:
         case 5:
         case 6:
         case 7:
-            if ((state == 3 && arg0->f18 == 5) || (state == 5 && arg0->f91 == 0)) {
-                OSCancelAlarm((u8 *) arg0 + 0x5E8);
-                ((void (*)(s32)) WPADSetSimpleSyncCallback)(arg0->f20C);
-            } else if (arg0->f92 == 0 && state > 3) {
-                arg0->f98 = 1;
+            if ((state == 3 && self->mSelectAnmNum == 5) || (state == 5 && self->mSimpleSyncFlag == 0)) {
+                OSCancelAlarm(self->mSimpleSyncAlarm);
+                ((void (*)(void *)) WPADSetSimpleSyncCallback)(self->mSimpleSyncCallback);
+            } else if (self->mEndSimpleSyncFlag == 0 && state > 3) {
+                self->mForceStopSyncFlag = 1;
                 if (WPADStopSimpleSync() == 0) {
-                    OSCancelAlarm((u8 *) arg0 + 0x5E8);
-                    OSSetAlarmUserData((u8 *) arg0 + 0x5E8, 1);
-                    OSSetAlarm((u8 *) arg0 + 0x5E8, (*(u32 *) 0x800000F8 / 4 / 1000) * 100, RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext);
+                    OSCancelAlarm(self->mSimpleSyncAlarm);
+                    OSSetAlarmUserData(self->mSimpleSyncAlarm, 1);
+                    OSSetAlarm(self->mSimpleSyncAlarm, (*(u32 *) 0x800000F8 / 4 / 1000) * 100, RetrySimpleSyncCallback__10homebuttonFP7OSAlarmP9OSContext);
                 }
             } else {
-                ((void (*)(s32)) WPADSetSimpleSyncCallback)(arg0->f20C);
+                ((void (*)(void *)) WPADSetSimpleSyncCallback)(self->mSimpleSyncCallback);
             }
-            arg0->f99 = 1;
+            self->mForceEndMsgAnmFlag = 1;
             break;
         }
-        obj = arg0->f4;
-        arg0->f14 = 0x13;
-        arg0->f45C = 1;
-        arg0->fB8 = 2;
-        f = (f32) arg0->f458;
-        arg0->f79C = f;
-        cb = M2C_FIELD(obj, void (**)(s32, s32), 0x14);
+        info = self->mpHBInfo;
+        self->mState = 0x13;
+        self->mFader.state_ = 1;
+        self->mSelectBtnNum = 2;
+        f = (f32) self->mFader.maxFrame_;
+        self->mFadeOutSeTime = f;
+        cb = info->sound_callback;
         if (cb != NULL) {
             cb(3, (s32) f);
         }
@@ -3765,15 +3233,17 @@ extern "C" void startBlackOut__Q210homebutton10HomeButtonFv(S80323E10 *arg0) {
 
 #pragma cplusplus reset
 
-M2C_UNK update_sound__Q210homebutton10HomeButtonFv(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" void update_sound__Q210homebutton10HomeButtonFv(hbm21::HomeButton *self) {
     s32 i;
 
     AxSoundMain__10homebuttonFv();
     for (i = 0; i < 4; i++) {
-        updateSound__Q210homebutton10ControllerFv(((S80324000 *)arg0)->f2AC);
-        arg0 = (char *) arg0 + 4;
+        updateSound__Q210homebutton10ControllerFv((s32)self->mpController[i]);
     }
 }
+#pragma pop
 
 u16 GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(void *arg0);
 

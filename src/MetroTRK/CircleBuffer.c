@@ -1,98 +1,70 @@
 /* MetroTRK gamedev utils/common/CircleBuffer.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x80224B54 to 0x80224D90, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S80224B54: first parameter of CBGetBytesAvailableForRead */
-#define S80224B54_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10;
-typedef struct S80224B54 { S80224B54_MEMBERS } S80224B54;
-/* S80224B5C: first parameter of CircleBufferInitialize */
-#define S80224B5C_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14;
-typedef struct S80224B5C { S80224B5C_MEMBERS } S80224B5C;
-/* S80224C88: first parameter of CircleBufferReadBytes */
-#define S80224C88_MEMBERS \
-    u8 *f0; \
-    u8 p4[0x4]; \
-    u8 *f8; \
-    u32 fC; \
-    u32 f10; \
-    u32 f14;
-typedef struct S80224C88 { S80224C88_MEMBERS } S80224C88;
+#include "MetroTRK/trk.h"
 
+void MWInitializeCriticalSection(u32 *cs);
 
-typedef struct TRKRingBuffer { u8 *read, *write, *base; u32 size, used, free; s32 lock; } TRKRingBuffer;
+void MWEnterCriticalSection(u32 *cs);
 
-void MWInitializeCriticalSection(void *arg0);
+void MWExitCriticalSection(u32 *cs);
 
-void MWEnterCriticalSection(s32 *arg0);
-
-void MWExitCriticalSection(s32 *arg0);
-
-s32 CBGetBytesAvailableForRead(S80224B54 *arg0) {
-    return arg0->f10;
+s32 CBGetBytesAvailableForRead(CircleBuffer *arg0) {
+    return arg0->mBytesToRead;
 }
 
-void CircleBufferInitialize(S80224B5C *arg0, s32 arg1, s32 arg2) {
-    arg0->f8 = arg1;
-    arg0->fC = arg2;
-    arg0->f0 = arg1;
-    arg0->f4 = arg1;
-    arg0->f10 = 0;
-    arg0->f14 = arg2;
-    MWInitializeCriticalSection((u8 *)arg0 + 0x18);
+void CircleBufferInitialize(CircleBuffer *arg0, u8 *arg1, s32 arg2) {
+    arg0->start_ptr = arg1;
+    arg0->size = arg2;
+    arg0->read_ptr = arg1;
+    arg0->write_ptr = arg1;
+    arg0->mBytesToRead = 0;
+    arg0->mBytesToWrite = arg2;
+    MWInitializeCriticalSection(&arg0->mCriticalSection);
 }
 
-s32 CircleBufferWriteBytes(void *arg0, void *arg1, s32 arg2) {
-    TRKRingBuffer *ring = arg0;
-    u32 avail;
+s32 CircleBufferWriteBytes(CircleBuffer *arg0, void *arg1, s32 arg2) {
+        u32 avail;
 
-    if ((u32) arg2 > ring->free) {
+    if ((u32) arg2 > arg0->mBytesToWrite) {
         return -1;
     }
-    MWEnterCriticalSection(&ring->lock);
-    avail = ring->size - (ring->write - ring->base);
+    MWEnterCriticalSection(&arg0->mCriticalSection);
+    avail = arg0->size - (arg0->write_ptr - arg0->start_ptr);
     if (avail >= (u32) arg2) {
-        memcpy(ring->write, arg1, arg2);
-        ring->write += arg2;
+        memcpy(arg0->write_ptr, arg1, arg2);
+        arg0->write_ptr += arg2;
     } else {
-        memcpy(ring->write, arg1, avail);
-        memcpy(ring->base, (u8 *) arg1 + avail, arg2 - avail);
-        ring->write = ring->base + arg2 - avail;
+        memcpy(arg0->write_ptr, arg1, avail);
+        memcpy(arg0->start_ptr, (u8 *) arg1 + avail, arg2 - avail);
+        arg0->write_ptr = arg0->start_ptr + arg2 - avail;
     }
-    if (ring->size == (u32)(ring->write - ring->base)) {
-        ring->write = ring->base;
+    if (arg0->size == (u32)(arg0->write_ptr - arg0->start_ptr)) {
+        arg0->write_ptr = arg0->start_ptr;
     }
-    ring->free -= arg2;
-    ring->used += arg2;
-    MWExitCriticalSection(&ring->lock);
+    arg0->mBytesToWrite -= arg2;
+    arg0->mBytesToRead += arg2;
+    MWExitCriticalSection(&arg0->mCriticalSection);
     return 0;
 }
 
-s32 CircleBufferReadBytes(void *arg0, void *arg1, s32 arg2) {
+s32 CircleBufferReadBytes(CircleBuffer *arg0, void *arg1, s32 arg2) {
 u32 remaining;
-TRKRingBuffer *ring = arg0;
-if (arg2 > ((S80224C88 *)arg0)->f10) return -1;
-MWEnterCriticalSection(&ring->lock);
-remaining=((S80224C88 *)arg0)->fC-(((S80224C88 *)arg0)->f0-((S80224C88 *)arg0)->f8);
+if (arg2 > arg0->mBytesToRead) return -1;
+MWEnterCriticalSection(&arg0->mCriticalSection);
+remaining=arg0->size-(arg0->read_ptr-arg0->start_ptr);
 if(arg2<remaining){
-memcpy(arg1,((S80224C88 *)arg0)->f0,arg2);
-((S80224C88 *)arg0)->f0+=arg2;
+memcpy(arg1,arg0->read_ptr,arg2);
+arg0->read_ptr+=arg2;
 }else{
-memcpy(arg1,((S80224C88 *)arg0)->f0,remaining);
-memcpy((u8*)arg1+remaining,((S80224C88 *)arg0)->f8,arg2-remaining);
-((S80224C88 *)arg0)->f0=((S80224C88 *)arg0)->f8+arg2-remaining;
+memcpy(arg1,arg0->read_ptr,remaining);
+memcpy((u8*)arg1+remaining,arg0->start_ptr,arg2-remaining);
+arg0->read_ptr=arg0->start_ptr+arg2-remaining;
 }
-if(((S80224C88 *)arg0)->fC==(u32)(((S80224C88 *)arg0)->f0-((S80224C88 *)arg0)->f8)) ((S80224C88 *)arg0)->f0=((S80224C88 *)arg0)->f8;
-((S80224C88 *)arg0)->f14+=arg2;
-((S80224C88 *)arg0)->f10-=arg2;
-MWExitCriticalSection(&ring->lock);
+if(arg0->size==(u32)(arg0->read_ptr-arg0->start_ptr)) arg0->read_ptr=arg0->start_ptr;
+arg0->mBytesToWrite+=arg2;
+arg0->mBytesToRead-=arg2;
+MWExitCriticalSection(&arg0->mCriticalSection);
 return 0;
 }
 

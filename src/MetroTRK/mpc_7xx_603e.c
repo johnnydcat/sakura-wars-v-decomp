@@ -1,9 +1,9 @@
 /* MetroTRK Processor/ppc/Generic/mpc_7xx_603e.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x8022646C to 0x80226794, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
+#include "MetroTRK/trk.h"
 
-extern TRKCPUState gTRKCPUState;
+extern ProcessorState_PPC gTRKCPUState;
 
 asm void TRKSaveExtended1Block(void) {
     nofralloc

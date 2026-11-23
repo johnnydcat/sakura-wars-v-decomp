@@ -5,60 +5,20 @@
 #define lbl_805705F8 GXOverflowSuspendInProgress
 #define lbl_805705FC __GXCurrentThread
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
+#include "revolution/gx.h"
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_803121E0_3___cpReg { u8 p0[0x38]; volatile u16 f38; } Vfn_803121E0_3___cpReg;
-typedef struct Vfn_803121E0_2___cpReg { u8 p0[0x34]; volatile u16 f34; u8 p36[0x2]; volatile u16 f38; } Vfn_803121E0_2___cpReg;
-typedef struct Vfn_803121E0_1___cpReg { u8 p0[0x30]; volatile u16 f30; u8 p32[0x2]; volatile u16 f34; u8 p36[0x2]; volatile u16 f38; } Vfn_803121E0_1___cpReg;
-typedef struct Vfn_803121E0___cpReg { u8 p0[0x4]; volatile u16 f4; u8 p6[0x2A]; volatile u16 f30; u8 p32[0x2]; volatile u16 f34; u8 p36[0x2]; volatile u16 f38; } Vfn_803121E0___cpReg;
-typedef struct Vfn_803121E0___piReg { u8 p0[0x14]; volatile u32 f14; } Vfn_803121E0___piReg;
-/* S803120F0: first parameter of GXGetFifoCount */
-#define S803120F0_MEMBERS \
-    u8 p0[0x1C]; \
-    s32 f1C;
-typedef struct S803120F0 { S803120F0_MEMBERS } S803120F0;
-/* S80312100: first parameter of GXGetFifoWrap */
-#define S80312100_MEMBERS \
-    u8 p0[0x20]; \
-    u8 f20;
-typedef struct S80312100 { S80312100_MEMBERS } S80312100;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_804E6A60 T_lbl_804E6A60;
-typedef struct T_lbl_804E6A84 T_lbl_804E6A84;
-typedef struct T_fn_803121E0_gx T_fn_803121E0_gx;
-typedef struct T_fn_803121E0_data T_fn_803121E0_data;
-#define T_lbl_804E6A60_MEMBERS \
-    u8 p0[0x14]; \
-    u32 f14; \
-    u32 f18; \
-    s32 f1C;
-struct T_lbl_804E6A60 { T_lbl_804E6A60_MEMBERS };
-#define T_lbl_804E6A84_MEMBERS \
-    u8 p0[0x14]; \
-    u32 f14; \
-    u32 f18; \
-    s32 f1C;
-struct T_lbl_804E6A84 { T_lbl_804E6A84_MEMBERS };
-#define T_fn_803121E0_gx_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_803121E0_gx { T_fn_803121E0_gx_MEMBERS };
-#define T_fn_803121E0_data_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10;
-struct T_fn_803121E0_data { T_fn_803121E0_data_MEMBERS };
-typedef void *GXDataPointer;
 
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 
-extern u8 GPFifo[];
-extern u8 CPUFifo[];
+extern __GXFifoObj GPFifo;
+extern __GXFifoObj CPUFifo;
 extern u8 GPFifoReady;
 extern u8 CPGPLinked;
 extern s32 __GXCurrentBP;
 
-extern void *__cpReg;
-extern GXDataPointer __GXData;
+extern volatile u16 *__cpReg;
+extern volatile u32 *__piReg;
+extern GXData *__GXData;
 
 void PPCSync(void);
 
@@ -71,28 +31,26 @@ void GXCPInterruptHandler(s32 interrupt, void *context);
 
 s32 __GXSaveFifo(void);
 
-s32 GXGetCPUFifo(void *arg0) {
-    typedef struct Info {
-        u32 words[9];
-    } Info;
+GXBool GXGetCPUFifo(GXFifoObj *arg0) {
     M2C_UNK __GXSaveFifo();
-    extern u8 CPUFifo[];
     extern u8 lbl_805705E8;
 
     if (lbl_805705E8 == 0) {
         return 0;
     }
     __GXSaveFifo();
-    *(Info *) arg0 = *(Info *) CPUFifo;
+    *(__GXFifoObj *)arg0 = CPUFifo;
     return 1;
 }
 
-s32 GXGetFifoCount(S803120F0 *arg0) {
-    return arg0->f1C;
+s32 GXGetFifoCount(GXFifoObj *fifo) {
+    __GXFifoObj *realFifo = (__GXFifoObj *)fifo;
+    return realFifo->count;
 }
 
-u8 GXGetFifoWrap(S80312100 *arg0) {
-    return arg0->f20;
+GXBool GXGetFifoWrap(GXFifoObj *fifo) {
+    __GXFifoObj *realFifo = (__GXFifoObj *)fifo;
+    return realFifo->wrap;
 }
 
 s32 GXSetBreakPtCallback(s32 arg0) {
@@ -117,8 +75,7 @@ void __GXFifoInit(void) {
     void GXCPInterruptHandler();
     extern u32 lbl_805705FC;
     extern u32 lbl_805705F8;
-    extern u8 CPUFifo[];
-    extern u8 GPFifo[];
+    extern __GXFifoObj GPFifo;
     extern u8 lbl_805705E8;
     extern u8 GPFifoReady;
 
@@ -126,8 +83,8 @@ void __GXFifoInit(void) {
     __OSUnmaskInterrupts(0x4000);
     lbl_805705FC = OSGetCurrentThread();
     lbl_805705F8 = 0;
-    memset(CPUFifo, 0, 0x24);
-    memset(GPFifo, 0, 0x24);
+    memset(&CPUFifo, 0, sizeof(__GXFifoObj));
+    memset(&GPFifo, 0, sizeof(__GXFifoObj));
     lbl_805705E8 = 0;
     GPFifoReady = 0;
 }
@@ -135,47 +92,45 @@ void __GXFifoInit(void) {
 void __GXCleanGPFifo(void) {
  M2C_UNK OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(M2C_UNK);
- extern GXDataPointer __GXData;
- extern Vfn_803121E0___piReg *__piReg;
  s32 enabled;
- void *gx;
- T_fn_803121E0_data *data;
+ GXData *gx;
+ GXData *data;
  u32 pi = 0;
  if (GPFifoReady) {
  enabled=OSDisableInterrupts();
  gx=__GXData;
- ((T_fn_803121E0_gx *)gx)->f8&=~1;
- ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
- ((T_fn_803121E0_gx *)gx)->f8&=~12;
- ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
- ((T_lbl_804E6A60 *)GPFifo)->f14=((T_lbl_804E6A60 *)GPFifo)->f18;
- ((T_lbl_804E6A60 *)GPFifo)->f1C=0;
- ((Vfn_803121E0_1___cpReg *)__cpReg)->f30=0;
- ((Vfn_803121E0_2___cpReg *)__cpReg)->f34=((T_lbl_804E6A60 *)GPFifo)->f18;
- ((Vfn_803121E0_3___cpReg *)__cpReg)->f38=((T_lbl_804E6A60 *)GPFifo)->f14;
- ((volatile u16 *)__cpReg)[0x19]=((T_lbl_804E6A60 *)GPFifo)->f1C>>16;
- ((volatile u16 *)__cpReg)[0x1B]=(((T_lbl_804E6A60 *)GPFifo)->f18>>16)&0x3FFF;
- ((volatile u16 *)__cpReg)[0x1D]=(((T_lbl_804E6A60 *)GPFifo)->f14>>16)&0x3FFF;
+ gx->cpEnable&=~1;
+ __cpReg[1]=gx->cpEnable;
+ gx->cpEnable&=~12;
+ __cpReg[1]=gx->cpEnable;
+ GPFifo.rdPtr=GPFifo.wrPtr;
+ GPFifo.count=0;
+ __cpReg[24]=0;
+ __cpReg[26]=(u32)GPFifo.wrPtr;
+ __cpReg[28]=(u32)GPFifo.rdPtr;
+ __cpReg[25]=GPFifo.count>>16;
+ __cpReg[27]=((u32)GPFifo.wrPtr>>16)&0x3FFF;
+ __cpReg[29]=((u32)GPFifo.rdPtr>>16)&0x3FFF;
  PPCSync();
  if(CPGPLinked) {
- ((T_lbl_804E6A84 *)CPUFifo)->f14=((T_lbl_804E6A60 *)GPFifo)->f14;
- ((T_lbl_804E6A84 *)CPUFifo)->f18=((T_lbl_804E6A60 *)GPFifo)->f18;
- ((T_lbl_804E6A84 *)CPUFifo)->f1C=((T_lbl_804E6A60 *)GPFifo)->f1C;
- pi=__rlwimi(pi,((T_lbl_804E6A60 *)GPFifo)->f18,0,3,26);
- __piReg->f14=pi;
- ((T_fn_803121E0_gx *)gx)->f8=(((T_fn_803121E0_gx *)gx)->f8|4)&~8;
- ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
- ((T_fn_803121E0_gx *)gx)->f8|=16;
- ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
+ CPUFifo.rdPtr=GPFifo.rdPtr;
+ CPUFifo.wrPtr=GPFifo.wrPtr;
+ CPUFifo.count=GPFifo.count;
+ pi=__rlwimi(pi,(u32)CPUFifo.wrPtr,0,3,26);
+ __piReg[5]=pi;
+ gx->cpEnable=(gx->cpEnable|4)&~8;
+ __cpReg[1]=gx->cpEnable;
+ gx->cpEnable|=16;
+ __cpReg[1]=gx->cpEnable;
  }
- data=(T_fn_803121E0_data *)(__GXData);
- ((T_fn_803121E0_gx *)gx)->f8=__rlwinm(((T_fn_803121E0_gx *)gx)->f8&~2,0,27,25);
- ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
+ data=__GXData;
+ gx->cpEnable=__rlwinm(gx->cpEnable&~2,0,27,25);
+ __cpReg[1]=gx->cpEnable;
  __GXCurrentBP=0;
- data->f10|=3;
- ((Vfn_803121E0___cpReg *)__cpReg)->f4=data->f10;
- ((T_fn_803121E0_gx *)gx)->f8|=1;
- ((volatile u16 *)__cpReg)[1]=((T_fn_803121E0_gx *)gx)->f8;
+ data->cpClr|=3;
+ __cpReg[2]=data->cpClr;
+ gx->cpEnable|=1;
+ __cpReg[1]=gx->cpEnable;
  OSRestoreInterrupts(enabled);
  }
 }

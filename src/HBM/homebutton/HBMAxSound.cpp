@@ -90,7 +90,8 @@ namespace {
 /* a free player for sound id; when all are busy, the oldest one playing is stopped and taken */
 SoundPlayer *GetFreePlayer(int id) {
     s32 count, type;
-    u8 *base, *scan;
+    u8 *base;
+    SoundPlayer *scan;
     s32 i;
     SoundPlayer *player;
     PlayerList *list;
@@ -106,9 +107,9 @@ SoundPlayer *GetFreePlayer(int id) {
         base = (u8 *)sWork;
     }
     player = NULL;
-    scan = base;
-    for (i = 0; i < count; scan += sizeof(SoundPlayer), i++) {
-        if (((SoundPlayer *)scan)->inUse == 0) {
+    scan = (SoundPlayer *)base;
+    for (i = 0; i < count; scan++, i++) {
+        if (scan->inUse == 0) {
             player = (SoundPlayer *)(base + i * sizeof(SoundPlayer));
             player->inUse = 1;
             break;
@@ -424,8 +425,9 @@ void SetVolumeAllSeq(f32 gain) {
         {
             s32 i;
             for (i = 0, offset = 0; i < 4; i++, offset += sizeof(SoundPlayer)) {
-                if (((SoundPlayer *)((u8 *)sWork + offset))->inUse) {
-                    HBMSEQSetVolume(&((SoundPlayer *)((u8 *)sWork + offset))->seq, dB);
+                SoundPlayer *player = (SoundPlayer *)((u8 *)sWork + offset);
+                if (player->inUse) {
+                    HBMSEQSetVolume(&player->seq, dB);
                 }
             }
         }

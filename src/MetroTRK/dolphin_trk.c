@@ -1,17 +1,7 @@
 /* MetroTRK Os/dolphin/dolphin_trk.c (file boundaries from the Skyward Sword decomp's TRK_MINNOW_DOLPHIN splits) */
 /* Functions from 0x80225274 to 0x80225598, a part of text_80224880.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_TRKInitializeTarget_state T_TRKInitializeTarget_state;
-#define T_TRKInitializeTarget_state_MEMBERS \
-    u8 p0[0x8C]; \
-    s32 f8C; \
-    u8 p90[0x8]; \
-    s32 f98;
-struct T_TRKInitializeTarget_state { T_TRKInitializeTarget_state_MEMBERS };
-typedef struct TRKCPUState { u8 pad0[0x238]; u32 DBAT3U; u8 pad1[1072 - 0x23C]; } TRKCPUState;
-
+#include "MetroTRK/trk.h"
 
 M2C_UNK TRK_flush_cache(void *, M2C_UNK);
 
@@ -22,7 +12,7 @@ M2C_UNK TRK_memcpy(void *dest, const void *source, M2C_UNK n);
 s32 InitMetroTRKCommTable(s32);
 void TRKSaveExtended1Block(void);
 extern u8 _db_stack_addr[];
-extern TRKCPUState gTRKCPUState;
+extern ProcessorState_PPC gTRKCPUState;
 asm void InitMetroTRK(s32 arg0, s32 arg1, s32 channel) {
     nofralloc
     subi r1, r1, 0x4
@@ -114,11 +104,11 @@ void EnableMetroTRKInterrupts(void) {
 }
 
 u8 *TRKTargetTranslate(u8 *arg0) {
-    extern TRKCPUState gTRKCPUState;
+    extern ProcessorState_PPC gTRKCPUState;
     extern s32 lbl_805700A8;
 
     if (arg0 >= (u8 *) lbl_805700A8) {
-        if (arg0 < (u8 *) lbl_805700A8 + 0x4000 && (gTRKCPUState.DBAT3U & 3)) {
+        if (arg0 < (u8 *) lbl_805700A8 + 0x4000 && (gTRKCPUState.Extended1.DBAT3U & 3)) {
             return arg0;
         }
     }
@@ -142,9 +132,8 @@ static inline void TRKCopyVector(u32 offset) {
 
 u32 lbl_8040C168[15] = { 0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xC00, 0xD00, 0xF00, 0x1300, 0x1400, 0x1700 };
 
-
 void __TRK_copy_vectors(void) {
-    extern TRKCPUState gTRKCPUState;
+    extern ProcessorState_PPC gTRKCPUState;
     extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
     u32 r3 = lbl_805700A8;
@@ -152,7 +141,7 @@ void __TRK_copy_vectors(void) {
     int i;
     u32 r29;
 
-    if (r3 <= 0x44 && r3 + 0x4000 > 0x44 && (gTRKCPUState.DBAT3U & 3)) {
+    if (r3 <= 0x44 && r3 + 0x4000 > 0x44 && (gTRKCPUState.Extended1.DBAT3U & 3)) {
         r3 = 0x44;
     } else {
         r3 = 0x80000044;
@@ -170,11 +159,10 @@ void __TRK_copy_vectors(void) {
 
 s32 TRKInitializeTarget(void) {
     s32 __TRK_get_MSR();
-    extern u8 gTRKState[164];
+    extern TRKState gTRKState;
     extern s32 lbl_805700A8;
-    u8 *state = gTRKState;
-    ((T_TRKInitializeTarget_state *)state)->f98 = 1;
-    ((T_TRKInitializeTarget_state *)state)->f8C = __TRK_get_MSR();
+    gTRKState.isStopped = TRUE;
+    gTRKState.msr = __TRK_get_MSR();
     lbl_805700A8 = 0xE0000000;
     return 0;
 }
@@ -188,6 +176,6 @@ void EnableEXI2Interrupts(void);
 
 s32 __TRK_get_MSR(void);
 
-extern u8 gTRKState[164];
+extern TRKState gTRKState;
 
 s32 lbl_805700A8 = 0;

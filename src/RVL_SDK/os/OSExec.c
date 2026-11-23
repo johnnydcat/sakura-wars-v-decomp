@@ -2,21 +2,14 @@
 /* data the game's other units name by address */
 #define lbl_80570718 __OSNextPartitionType
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_BootOffsetDED0_buffer T_BootOffsetDED0_buffer;
-typedef struct T_fn_8034DED0_header T_fn_8034DED0_header;
 typedef struct T_fn_8034DED0_lowmem T_fn_8034DED0_lowmem;
 typedef struct T_fn_8034D510_base T_fn_8034D510_base;
 #define T_BootOffsetDED0_buffer_MEMBERS \
     u8 p0[0x38]; \
     s32 f38;
 struct T_BootOffsetDED0_buffer { T_BootOffsetDED0_buffer_MEMBERS };
-#define T_fn_8034DED0_header_MEMBERS \
-    u8 p0[0x14]; \
-    u32 f14; \
-    u32 f18;
-struct T_fn_8034DED0_header { T_fn_8034DED0_header_MEMBERS };
 #define T_fn_8034DED0_lowmem_MEMBERS \
     s32 f0; \
     u8 p4[0x317C]; \
@@ -53,11 +46,6 @@ lbl_8057071C=(*(s32*)0x800030F4+size)>>2;
 } else lbl_8057071C=0x910;
 return lbl_8057071C;
 }
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 extern s32 __OSInReboot;
 
@@ -349,10 +337,15 @@ end:
 }
 #pragma global_optimizer reset
 
-typedef struct T8034DED0_header {
-    u8 p0[0x10];
-    void (*f10)(void*,void*,void*);
-} T8034DED0_header;
+/* the apploader image header at the start of the apploader (SMGCommunity/Petari OSExec.c's ImgHeader; here the
+   entry word is called as the apploader's entry function) */
+typedef struct ImgHeader {
+    /* 0x00 */ char date[16];
+    /* 0x10 */ void (*entry)(void *init, void *main, void *finish);
+    /* 0x14 */ u32 size;
+    /* 0x18 */ u32 rebootSize;
+    /* 0x1C */ u32 reserved2;
+} ImgHeader;
 void __OSBootDolSimple(s32 entry,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 argc,s32 *argv){
 s32 OSDisableInterrupts(void);s32 OSEnableInterrupts(void);M2C_UNK __OSMaskInterrupts(s32);M2C_UNK __OSUnmaskInterrupts(s32);void OSReport(const char*,...);void ICInvalidateRange(void*,u32);void __OSRestoreCodeExecOnMEM1(u32);void DVDSetAutoInvalidation(s32);void DVDResume(void);void __DVDPrepareResetAsync(void(*)(void));
 void DVDReadAbsAsyncPrio(void*,void*,u32,s32,s32,s32);s32 DVDGetCommandBlockStatus(void*);void __OSReturnToMenuForError(void);
@@ -366,7 +359,7 @@ u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
 void (*finish)(void);s32 (*mainfn)(void**,u32*,u32*);void (*init)(void*);
-T8034DED0_header *header; s32 *params,*copy; u8 *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
+ImgHeader *header; s32 *params,*copy; u8 *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
 OSDisableInterrupts();
 if(__OSInReboot)lbl_80570718=*(s32*)0x80003194;
 __OSRestoreCodeExecOnMEM1(0xBA2CF);
@@ -385,16 +378,16 @@ header=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(32,32);
 offset=BootOffsetDED0(b120);
 DVDReadAbsAsyncPrio(b150,header,32,offset,0,0);while(DVDGetCommandBlockStatus(b150)!=0){if(DVDGetCommandBlockStatus(b150)>2||DVDGetCommandBlockStatus(b150)<0)__OSReturnToMenuForError();}
 offset=BootOffsetDED0(b180);
-DVDReadAbsAsyncPrio(b1b0,(void*)0x81200000,(((T_fn_8034DED0_header *)header)->f14+31)&~31,offset+8,0,0);while(DVDGetCommandBlockStatus(b1b0)!=0){if(DVDGetCommandBlockStatus(b1b0)>2||DVDGetCommandBlockStatus(b1b0)<0)__OSReturnToMenuForError();}
-ICInvalidateRange((void*)0x81200000,(((T_fn_8034DED0_header *)header)->f14+31)&~31);
+DVDReadAbsAsyncPrio(b1b0,(void*)0x81200000,(header->size+31)&~31,offset+8,0,0);while(DVDGetCommandBlockStatus(b1b0)!=0){if(DVDGetCommandBlockStatus(b1b0)>2||DVDGetCommandBlockStatus(b1b0)<0)__OSReturnToMenuForError();}
+ICInvalidateRange((void*)0x81200000,(header->size+31)&~31);
 if(strncmp((char*)header,"2004/02/01",10)>0)newFormat=1;else newFormat=0;
 if(newFormat){
 if((u32)entry==0xFFFFFFFF){
 offset=BootOffsetDED0(bf0);
-entry=((((T_fn_8034DED0_header *)header)->f14+32)>>2)+offset;
+entry=((header->size+32)>>2)+offset;
 }
 params[2]=entry;
-header->f10(&init,&mainfn,&finish);
+header->entry(&init,&mainfn,&finish);
 copy=SaveExecParamsDED0(params);
 init((void*)OSReport);((void(*)(void*))OSSetArenaLo)(copy);
 while(mainfn(&dest,&size,&fileOffset)){
@@ -407,8 +400,8 @@ copy=SaveExecParamsDED0(params);
 }else{
 *(s32*)0x812FDFF0=arg2;*(s32*)0x812FDFEC=arg3;*(u8*)0x800030E2=1;
 offset=BootOffsetDED0(b90);
-loadOffset=((((T_fn_8034DED0_header *)header)->f14+32)>>2)+offset;loadSize=(((T_fn_8034DED0_header *)header)->f18+31)&~31;DVDReadAbsAsyncPrio(b60,(void*)0x81330000,loadSize,loadOffset,0,0);while(DVDGetCommandBlockStatus(b60)!=0){if(DVDGetCommandBlockStatus(b60)>2||DVDGetCommandBlockStatus(b60)<0)__OSReturnToMenuForError();}
-ICInvalidateRange((void*)0x81330000,(((T_fn_8034DED0_header *)header)->f18+31)&~31);
+loadOffset=((header->size+32)>>2)+offset;loadSize=(header->rebootSize+31)&~31;DVDReadAbsAsyncPrio(b60,(void*)0x81330000,loadSize,loadOffset,0,0);while(DVDGetCommandBlockStatus(b60)!=0){if(DVDGetCommandBlockStatus(b60)>2||DVDGetCommandBlockStatus(b60)<0)__OSReturnToMenuForError();}
+ICInvalidateRange((void*)0x81330000,(header->rebootSize+31)&~31);
 OSDisableInterrupts();((s32(*)(void))ICFlashInvalidate)();((void(*)(u32))Run)(0x81330000);
 }
 }
@@ -430,11 +423,6 @@ void __OSBootDol(s32 arg0,s32 arg1,s32 *arg2) {
  for(i=1;i<count+1;i++) args[i]=arg2[i-1];
  __OSBootDolSimple(-1,arg1,a,b,0,count+1,args);
 }
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 s32 OSEnableInterrupts(void);
 

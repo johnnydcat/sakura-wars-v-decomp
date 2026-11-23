@@ -157,11 +157,13 @@ static void __HBMSEQInitTracks__FP15_HBMSEQSEQUENCEPUci(HBMSEQSEQUENCE *sequence
     s32 length;
     u32 type;
     s32 i = tracks;
+    const HBMSEQChunk *chunk;
 
     while (i != 0) {
     next_chunk:
-        type = ((HBMSEQChunk *)p)->type;
-        length = ((HBMSEQChunk *)p)->length;
+        chunk = (const HBMSEQChunk *)p;
+        type = chunk->type;
+        length = chunk->length;
         p += 8;
         if (type == 'MTrk') {
             track->sequence = sequence;

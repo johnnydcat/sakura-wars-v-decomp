@@ -1,63 +1,8 @@
 /* Functions from 0x80346B60 to 0x80347BD4, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80346CB0_arg4 T_fn_80346CB0_arg4;
-typedef struct T_fn_80347020_arg2 T_fn_80347020_arg2;
-typedef struct T_fn_80347230_arg4 T_fn_80347230_arg4;
-typedef struct T_fn_803473A0_arg4 T_fn_803473A0_arg4;
-typedef struct T_fn_80347700_arg3 T_fn_80347700_arg3;
-typedef struct T_fn_803479D0_arg1 T_fn_803479D0_arg1;
-typedef struct T_fn_80347AC0_arg3 T_fn_80347AC0_arg3;
-typedef struct T_fn_80347B50_arg3 T_fn_80347B50_arg3;
-#define T_fn_80346CB0_arg4_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_80346CB0_arg4 { T_fn_80346CB0_arg4_MEMBERS };
-#define T_fn_80347020_arg2_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_80347020_arg2 { T_fn_80347020_arg2_MEMBERS };
-#define T_fn_80347230_arg4_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_80347230_arg4 { T_fn_80347230_arg4_MEMBERS };
-#define T_fn_803473A0_arg4_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_803473A0_arg4 { T_fn_803473A0_arg4_MEMBERS };
-#define T_fn_80347700_arg3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_80347700_arg3 { T_fn_80347700_arg3_MEMBERS };
-#define T_fn_803479D0_arg1_MEMBERS \
-    u8 p0[0x14]; \
-    u8 *f14; \
-    u8 p18[0x8]; \
-    s32 f20; \
-    u32 f24; \
-    u32 f28; \
-    u32 f2C;
-struct T_fn_803479D0_arg1 { T_fn_803479D0_arg1_MEMBERS };
-#define T_fn_80347AC0_arg3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0xC]; \
-    void *f14;
-struct T_fn_80347AC0_arg3 { T_fn_80347AC0_arg3_MEMBERS };
-#define T_fn_80347B50_arg3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0xC]; \
-    void *f14;
-struct T_fn_80347B50_arg3 { T_fn_80347B50_arg3_MEMBERS };
+#include "revolution/nand.h"
 
 extern M2C_UNK Control_804EF140[100];
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
@@ -125,7 +70,7 @@ s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 NANDCreateAsync(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346CB0_arg4 *arg4) {
+s32 NANDCreateAsync(void *arg0, s32 arg1, s32 arg2, NANDCallback arg3, NANDCommandBlock *arg4) {
 s32 nandConvertErrorCode();
 s32 nandIsInitialized(void);
 s32 nandIsPrivatePath(const char*);
@@ -134,7 +79,7 @@ void nandSplitPerm(s32,s32*,s32*,s32*);
 s32 ISFS_CreateFileAsync(const char*,s32,s32,s32,s32,void*,void*);
 M2C_UNK nandCallback();
 if(!nandIsInitialized()) return -0x80;
-arg4->f4=arg3;
+arg4->callback = arg3;
 {
 char path[64]="";
 s32 other,group,owner,rc;
@@ -150,11 +95,7 @@ return nandConvertErrorCode(rc);
 }
 }
 
-typedef struct T_fn_80346DD0_arg4 {
-    u8 pad0[0x4];
-    s32 f4;
-} T_fn_80346DD0_arg4;
-__declspec(noinline) s32 NANDPrivateCreateAsync(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80346DD0_arg4 *arg4) {
+__declspec(noinline) s32 NANDPrivateCreateAsync(void *arg0, s32 arg1, s32 arg2, NANDCallback arg3, NANDCommandBlock *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
@@ -165,7 +106,7 @@ __declspec(noinline) s32 NANDPrivateCreateAsync(void *arg0, s32 arg1, s32 arg2, 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg4->f4 = arg3;
+    arg4->callback = arg3;
     {
         char path[64] = "";
         s32 other;
@@ -228,7 +169,7 @@ s32 NANDPrivateDelete(void *arg0) {
     }
 }
 
-s32 NANDDeleteAsync(const char *arg0, s32 arg1, T_fn_80347020_arg2 *arg2) {
+s32 NANDDeleteAsync(const char *arg0, NANDCallback arg1, NANDCommandBlock *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     s32 nandIsPrivatePath(const char *);
@@ -239,7 +180,7 @@ s32 NANDDeleteAsync(const char *arg0, s32 arg1, T_fn_80347020_arg2 *arg2) {
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg2->f4 = arg1;
+    arg2->callback = arg1;
     {
         char path[64] = "";
         s32 ret;
@@ -254,11 +195,7 @@ s32 NANDDeleteAsync(const char *arg0, s32 arg1, T_fn_80347020_arg2 *arg2) {
     }
 }
 
-typedef struct T_fn_80347100_arg2 {
-    u8 pad0[0x4];
-    s32 f4;
-} T_fn_80347100_arg2;
-__declspec(noinline) s32 NANDPrivateDeleteAsync(const char *arg0, s32 arg1, T_fn_80347100_arg2 *arg2) {
+__declspec(noinline) s32 NANDPrivateDeleteAsync(const char *arg0, NANDCallback arg1, NANDCommandBlock *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
@@ -268,7 +205,7 @@ __declspec(noinline) s32 NANDPrivateDeleteAsync(const char *arg0, s32 arg1, T_fn
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg2->f4 = arg1;
+    arg2->callback = arg1;
     {
         char path[64] = "";
 
@@ -289,7 +226,7 @@ s32 NANDRead(s32 *arg0, s32 arg1, s32 arg2) {
     return -0x80;
 }
 
-s32 NANDReadAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347230_arg4 *arg4) {
+s32 NANDReadAsync(s32 *arg0, s32 arg1, s32 arg2, NANDCallback arg3, NANDCommandBlock *arg4) {
     M2C_UNK ISFS_ReadAsync(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
@@ -298,7 +235,7 @@ s32 NANDReadAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347230_arg4 *a
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg4->f4 = arg3;
+    arg4->callback = arg3;
     ISFS_ReadAsync(*arg0, arg1, arg2, (void *) nandCallback, arg4);
     return nandConvertErrorCode();
 }
@@ -314,11 +251,7 @@ s32 NANDWrite(s32 *arg0, s32 arg1, s32 arg2) {
     return -0x80;
 }
 
-typedef struct T_fn_80347320_arg4 {
-    u8 pad0[0x4];
-    s32 f4;
-} T_fn_80347320_arg4;
-__declspec(noinline) s32 NANDWriteAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80347320_arg4 *arg4) {
+__declspec(noinline) s32 NANDWriteAsync(s32 *arg0, s32 arg1, s32 arg2, NANDCallback arg3, NANDCommandBlock *arg4) {
     M2C_UNK ISFS_WriteAsync(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
@@ -327,12 +260,12 @@ __declspec(noinline) s32 NANDWriteAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3,
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg4->f4 = arg3;
+    arg4->callback = arg3;
     ISFS_WriteAsync(*arg0, arg1, arg2, (void *) nandCallback, arg4);
     return nandConvertErrorCode();
 }
 
-s32 NANDSeekAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_803473A0_arg4 *arg4) {
+s32 NANDSeekAsync(s32 *arg0, s32 arg1, s32 arg2, NANDCallback arg3, NANDCommandBlock *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 ISFS_SeekAsync(s32, s32, s32, void *, void *);
@@ -343,7 +276,7 @@ s32 NANDSeekAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_803473A0_arg4 *a
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg4->f4 = arg3;
+    arg4->callback = arg3;
     var_r5 = -1;
     temp = *arg0;
     switch (arg2) {
@@ -360,11 +293,7 @@ s32 NANDSeekAsync(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_803473A0_arg4 *a
     return nandConvertErrorCode(ISFS_SeekAsync(temp, arg1, var_r5, (void *) nandCallback, arg4));
 }
 
-typedef struct T_fn_80347450_arg4 {
-    u8 pad0[0x4];
-    void * f4;
-} T_fn_80347450_arg4;
-__declspec(noinline) s32 NANDPrivateCreateDirAsync(void *arg0, s32 arg1, s32 arg2, void *arg3, T_fn_80347450_arg4 *arg4) {
+__declspec(noinline) s32 NANDPrivateCreateDirAsync(void *arg0, s32 arg1, s32 arg2, void *arg3, NANDCommandBlock *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
@@ -375,7 +304,7 @@ __declspec(noinline) s32 NANDPrivateCreateDirAsync(void *arg0, s32 arg1, s32 arg
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg4->f4 = arg3;
+    arg4->callback = arg3;
     {
         char path[64] = "";
         s32 rc;
@@ -430,13 +359,13 @@ s32 nandMove(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     return ISFS_Rename(path, path2);
 }
 
-s32 NANDMoveAsync(s32 arg0, s32 arg1, s32 arg2, T_fn_80347700_arg3 *arg3) {
+s32 NANDMoveAsync(s32 arg0, s32 arg1, NANDCallback arg2, NANDCommandBlock *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg3->f4 = arg2;
+    arg3->callback = arg2;
     return nandConvertErrorCode(nandMove((void *) arg0, (void *) arg1, arg3, 1, 0));
 }
 
@@ -489,12 +418,12 @@ void nandSplitPerm(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     }
 }
 
-s32 nandGetStatus(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 nandGetStatus(const char *arg0, NANDStatus *arg1, NANDCommandBlock *arg2, s32 arg3, s32 arg4) {
     void nandGenerateAbsPath(char *, const char *);
     s32 nandIsUnderPrivatePath(const char *);
-    s32 ISFS_GetAttrAsync(const char *, void *, void *, void *, void *, void *, void *, void *, void *);
-    s32 ISFS_GetAttr(const char *, void *, void *, u32 *, u32 *, u32 *, u32 *);
-    void nandGetStatusCallback(s32, void *);
+    s32 ISFS_GetAttrAsync(const char *, u32 *, u16 *, u32 *, u32 *, u32 *, u32 *, void (*)(s32, NANDCommandBlock *), void *);
+    s32 ISFS_GetAttr(const char *, u32 *, u16 *, u32 *, u32 *, u32 *, u32 *);
+    void nandGetStatusCallback(s32, NANDCommandBlock *);
     char path[64] = "";
 
     nandGenerateAbsPath(path, arg0);
@@ -502,41 +431,37 @@ s32 nandGetStatus(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         return -0x66;
     }
     if (arg3 != 0) {
-        return ISFS_GetAttrAsync(path, arg1, (u8 *) arg1 + 4, (u8 *) arg2 + 0x20, (u8 *) arg2 + 0x24, (u8 *) arg2 + 0x28, (u8 *) arg2 + 0x2C, (void *) nandGetStatusCallback, (void *) arg2);
+        return ISFS_GetAttrAsync(path, &arg1->ownerId, &arg1->groupId, &arg2->attr, &arg2->ownerAcc, &arg2->groupAcc, &arg2->othersAcc, nandGetStatusCallback, arg2);
     } else {
         u32 a = 0, b = 0, c = 0, d = 0;
         s32 ret;
 
-        ret = ISFS_GetAttr(path, arg1, (u8 *) arg1 + 4, &a, &b, &c, &d);
+        ret = ISFS_GetAttr(path, &arg1->ownerId, &arg1->groupId, &a, &b, &c, &d);
         if (ret == 0) {
-            nandComposePerm((u8 *) arg1 + 7, b, c, d);
-            ((u8 *) arg1)[6] = a;
+            nandComposePerm(&arg1->permission, b, c, d);
+            arg1->attribute = a;
         }
         return ret;
     }
 }
 
-typedef struct T_fn_803479D0_arg1_2 {
-    u8 pad0[0x4];
-    void (*f4)(s32, void *);
-} T_fn_803479D0_arg1_2;
-void nandGetStatusCallback(s32 arg0, void *arg1) {
+void nandGetStatusCallback(s32 arg0, NANDCommandBlock *arg1) {
     s32 nandConvertErrorCode();
     void nandComposePerm(u8 *, u32, u32, u32);
-    u8 *temp_r3;
+    NANDStatus *temp_r3;
 
     if (arg0 == 0) {
-        temp_r3 = ((T_fn_803479D0_arg1 *)arg1)->f14;
-        temp_r3[6] = ((T_fn_803479D0_arg1 *)arg1)->f20;
-        nandComposePerm(temp_r3 + 7, ((T_fn_803479D0_arg1 *)arg1)->f24, ((T_fn_803479D0_arg1 *)arg1)->f28, ((T_fn_803479D0_arg1 *)arg1)->f2C);
+        temp_r3 = arg1->status;
+        temp_r3->attribute = arg1->attr;
+        nandComposePerm(&temp_r3->permission, arg1->ownerAcc, arg1->groupAcc, arg1->othersAcc);
     }
-    ((T_fn_803479D0_arg1_2 *)arg1)->f4(nandConvertErrorCode(arg0), arg1);
+    arg1->callback(nandConvertErrorCode(arg0), arg1);
 }
 
-s32 NANDPrivateGetStatus(void *arg0, void *arg1) {
+s32 NANDPrivateGetStatus(const char *arg0, NANDStatus *arg1) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 nandGetStatus(void *, void *, s32, s32, s32);
+    s32 nandGetStatus(const char *, NANDStatus *, NANDCommandBlock *, s32, s32);
 
     if (nandIsInitialized() != 0) {
         return nandConvertErrorCode(nandGetStatus(arg0, arg1, 0, 0, 1));
@@ -544,30 +469,30 @@ s32 NANDPrivateGetStatus(void *arg0, void *arg1) {
     return -0x80;
 }
 
-s32 NANDGetStatusAsync(void *arg0, void *arg1, s32 arg2, T_fn_80347AC0_arg3 *arg3) {
+s32 NANDGetStatusAsync(const char *arg0, NANDStatus *arg1, NANDCallback arg2, NANDCommandBlock *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 nandGetStatus(void *, void *, s32, s32, s32);
+    s32 nandGetStatus(const char *, NANDStatus *, NANDCommandBlock *, s32, s32);
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg3->f4 = arg2;
-    arg3->f14 = arg1;
-    return nandConvertErrorCode(nandGetStatus(arg0, arg1, (s32) arg3, 1, 0));
+    arg3->callback = arg2;
+    arg3->status = arg1;
+    return nandConvertErrorCode(nandGetStatus(arg0, arg1, arg3, 1, 0));
 }
 
-s32 NANDPrivateGetStatusAsync(void *arg0, void *arg1, s32 arg2, T_fn_80347B50_arg3 *arg3) {
+s32 NANDPrivateGetStatusAsync(const char *arg0, NANDStatus *arg1, NANDCallback arg2, NANDCommandBlock *arg3) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
-    s32 nandGetStatus(void *, void *, s32, s32, s32);
+    s32 nandGetStatus(const char *, NANDStatus *, NANDCommandBlock *, s32, s32);
 
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg3->f4 = arg2;
-    arg3->f14 = arg1;
-    return nandConvertErrorCode(nandGetStatus(arg0, arg1, (s32) arg3, 1, 1));
+    arg3->callback = arg2;
+    arg3->status = arg1;
+    return nandConvertErrorCode(nandGetStatus(arg0, arg1, arg3, 1, 1));
 }
 
 void nandGetRelativeName(char *dst, const char *path);
@@ -585,11 +510,6 @@ void nandGenerateAbsPath(char *absPath, const char *path);
 M2C_UNK nandCallback(s32 arg0, void *arg1);
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
 

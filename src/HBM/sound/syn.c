@@ -84,7 +84,6 @@ typedef struct HBMSYNWaveTableHeader {
 void HBMSYNInitSynth(HBMSYNSYNTH *synth, void *wavetable, u32 aramBase, u32 zeroBase) {
     HBMSYNWaveTableHeader *wt = wavetable;
     u32 address = aramBase + 0x80000000;
-    u8 *p, *q;
     u32 i, j;
     s32 level;
 
@@ -102,10 +101,9 @@ void HBMSYNInitSynth(HBMSYNSYNTH *synth, void *wavetable, u32 aramBase, u32 zero
     synth->inputPosition = synth->input[0];
     synth->inputCounter = 0;
     synth->notes = 0;
-    /* synth->voice[i][j] = NULL, walking the rows and columns with byte pointers */
-    for (i = 0, p = (u8 *)synth; i < 16; i++, p += sizeof(synth->voice[0]))
-        for (j = 0, q = p; j < 128; j++, q += sizeof(synth->voice[0][0]))
-            ((HBMSYNSYNTH *)q)->voice[0][0] = NULL;
+    for (i = 0; i < 16; i++)
+        for (j = 0; j < 128; j++)
+            synth->voice[i][j] = NULL;
     level = OSDisableInterrupts();
     if (__HBMSYNSynthList) synth->next = __HBMSYNSynthList;
     else synth->next = NULL;

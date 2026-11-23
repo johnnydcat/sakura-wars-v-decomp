@@ -1,55 +1,19 @@
 /* Functions from 0x80309440 to 0x80309E58, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-/* structs of this unit (struct conversion, hgen) */
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_804E60C0 T_lbl_804E60C0;
-typedef struct T_fn_803094D0_buf T_fn_803094D0_buf;
-typedef struct T_fn_803095D0_buf T_fn_803095D0_buf;
-typedef struct T_fn_803097F0_b0 T_fn_803097F0_b0;
-typedef struct T_fn_803098E0_err T_fn_803098E0_err;
-typedef struct T_fn_80309980_buf T_fn_80309980_buf;
-typedef struct T_fn_80309A80_buf T_fn_80309A80_buf;
-#define T_lbl_804E60C0_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct T_lbl_804E60C0 { T_lbl_804E60C0_MEMBERS };
-#define T_fn_803094D0_buf_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct T_fn_803094D0_buf { T_fn_803094D0_buf_MEMBERS };
-#define T_fn_803095D0_buf_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct T_fn_803095D0_buf { T_fn_803095D0_buf_MEMBERS };
-#define T_fn_803097F0_b0_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct T_fn_803097F0_b0 { T_fn_803097F0_b0_MEMBERS };
-#define T_fn_803098E0_err_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18;
-struct T_fn_803098E0_err { T_fn_803098E0_err_MEMBERS };
-#define T_fn_80309980_buf_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct T_fn_80309980_buf { T_fn_80309980_buf_MEMBERS };
-#define T_fn_80309A80_buf_MEMBERS \
-    u8 p0[0x18]; \
-    u32 f18;
-struct T_fn_80309A80_buf { T_fn_80309A80_buf_MEMBERS };
+#include "revolution/dvd.h"
 
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 
 u64 OSGetTime(void);
 
-extern u8 __ErrorInfo[];
+extern DVDErrorInfo __ErrorInfo;
 
 volatile s32 __EXITimeBase[0x1000] : 0x80000000;
 
 u8 NandInfo[0x8C];
 u8 NandCb[0xD4];
-static u8 lbl_804E60C0[0x80];
-u8 __ErrorInfo[0x80];
+static DVDErrorInfo lbl_804E60C0;
+DVDErrorInfo __ErrorInfo;
 
 u8 lbl_80420740[] = "/shared2/test2/dvderror.dat";
 u8 lbl_8042075C[] = "/shared2/test2";
@@ -89,16 +53,16 @@ void cbForNandSeek(u32 arg0) {
     extern s32 NextOffset;
     void (*cb)(s32, s32);
     u32 count;
-    T_fn_803094D0_buf *buf;
+    DVDErrorInfo *buf;
 
     count = NextOffset + 1;
     if (arg0 == count * 0x80) {
         if (NextOffset == 0) {
-            buf = (T_fn_803094D0_buf *)(__ErrorInfo);
-            buf->f18 = count % 7;
+            buf = &__ErrorInfo;
+            buf->nextOffset = count % 7;
         }
-        DCFlushRange(__ErrorInfo, 0x80);
-        if (NANDWriteAsync(NandInfo, __ErrorInfo, 0x80, cbForNandWrite, NandCb) != 0) {
+        DCFlushRange(&__ErrorInfo, sizeof(DVDErrorInfo));
+        if (NANDWriteAsync(NandInfo, &__ErrorInfo, sizeof(DVDErrorInfo), cbForNandWrite, NandCb) != 0) {
             if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
                 cb = Callback[0];
                 if (cb != NULL) {
@@ -122,7 +86,7 @@ void cbForNandWrite0(u32 arg0) {
     extern void (*Callback[2])(s32, s32);
     extern s32 NextOffset;
     void (*cb)(s32, s32);
-    T_fn_803095D0_buf *buf;
+    DVDErrorInfo *buf;
     u32 count;
 
     if (arg0 == 0x80) {
@@ -130,11 +94,11 @@ void cbForNandWrite0(u32 arg0) {
             count = NextOffset + 1;
             if ((u32) -1 == count * 0x80) {
                 if (NextOffset == 0) {
-                    buf = (T_fn_803095D0_buf *)(__ErrorInfo);
-                    buf->f18 = count % 7;
+                    buf = &__ErrorInfo;
+                    buf->nextOffset = count % 7;
                 }
-                DCFlushRange(__ErrorInfo, 0x80);
-                if (NANDWriteAsync(NandInfo, __ErrorInfo, 0x80, cbForNandWrite, NandCb) != 0) {
+                DCFlushRange(&__ErrorInfo, sizeof(DVDErrorInfo));
+                if (NANDWriteAsync(NandInfo, &__ErrorInfo, sizeof(DVDErrorInfo), cbForNandWrite, NandCb) != 0) {
                     if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
                         cb = Callback[0];
                         if (cb != NULL) {
@@ -161,11 +125,11 @@ void cbForNandSeek2(u32 arg0) {
     void cbForNandWrite0();
     extern void (*Callback[2])(s32, s32);
     void (*cb)(s32, s32);
-    T_lbl_804E60C0 *buf;
+    DVDErrorInfo *buf;
 
     if (arg0 == 0x80) {
-        buf = (T_lbl_804E60C0 *)(lbl_804E60C0);
-        buf->f18 = (buf->f18 + 1) % 7;
+        buf = &lbl_804E60C0;
+        buf->nextOffset = (buf->nextOffset + 1) % 7;
         if (NANDWriteAsync(NandInfo, buf, 0x80, cbForNandWrite0, NandCb) != 0) {
             cb = Callback[0];
             if (cb != NULL) {
@@ -187,12 +151,12 @@ void cbForNandRead(u32 arg0) {
     extern void (*Callback[2])(s32, s32);
     extern s32 NextOffset;
     void (*cb)(s32, s32);
-    T_fn_803097F0_b0 *b0;
-    T_lbl_804E60C0 *b1;
+    DVDErrorInfo *b0;
+    DVDErrorInfo *b1;
 
     if (arg0 == 0x80) {
-        b1 = (T_lbl_804E60C0 *)(lbl_804E60C0);
-        NextOffset = b1->f18;
+        b1 = &lbl_804E60C0;
+        NextOffset = b1->nextOffset;
         if (NANDSeekAsync(NandInfo, 0x80, 0, cbForNandSeek2, NandCb) != 0) {
             cb = Callback[0];
             if (cb != NULL) {
@@ -200,8 +164,8 @@ void cbForNandRead(u32 arg0) {
             }
         }
     } else {
-        b0 = (T_fn_803097F0_b0 *)(__ErrorInfo);
-        b0->f18 = 1;
+        b0 = &__ErrorInfo;
+        b0->nextOffset = 1;
         if (NANDWriteAsync(NandInfo, b0, 0x80, cbForNandWrite, NandCb) != 0) {
             if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
                 cb = Callback[0];
@@ -219,13 +183,13 @@ void cbForNandSeek0(s32 arg0) {
     extern void (*Callback[2])(s32, s32);
     extern s32 NextOffset;
     void (*cb)(s32, s32);
-    T_fn_803098E0_err *err;
+    DVDErrorInfo *err;
 
     if (arg0 == 0) {
         NextOffset = 0;
-        err = (T_fn_803098E0_err *)(__ErrorInfo);
-        err->f18 = 1;
-        if (NANDWriteAsync(NandInfo, lbl_804E60C0, 0x80, cbForNandWrite0, NandCb) != 0) {
+        err = &__ErrorInfo;
+        err->nextOffset = 1;
+        if (NANDWriteAsync(NandInfo, &lbl_804E60C0, 0x80, cbForNandWrite0, NandCb) != 0) {
             cb = Callback[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -246,12 +210,12 @@ void cbForNandSeek1(u32 arg0) {
     s32 NANDCloseAsync(void *, void *, void *);
     extern void (*Callback[2])(s32, s32);
     void (*cb)(s32, s32);
-    T_fn_80309980_buf *buf;
+    DVDErrorInfo *buf;
 
     if (arg0 == 0x80) {
-        if (NANDReadAsync(NandInfo, lbl_804E60C0, 0x80, cbForNandRead, NandCb) != 0) {
-            buf = (T_fn_80309980_buf *)(__ErrorInfo);
-            buf->f18 = 1;
+        if (NANDReadAsync(NandInfo, &lbl_804E60C0, 0x80, cbForNandRead, NandCb) != 0) {
+            buf = &__ErrorInfo;
+            buf->nextOffset = 1;
             if (NANDWriteAsync(NandInfo, buf, 0x80, cbForNandWrite, NandCb) != 0) {
                 if (NANDCloseAsync(NandInfo, cbForNandClose, NandCb) != 0) {
                     cb = Callback[0];
@@ -278,7 +242,7 @@ void cbForNandOpen(s32 arg0) {
     extern s32 ExistFlag;
     extern s32 NextOffset;
     void (*cb)(s32, s32);
-    T_fn_80309A80_buf *buf;
+    DVDErrorInfo *buf;
 
     if (arg0 == 0) {
         if (ExistFlag != 0) {
@@ -292,9 +256,9 @@ void cbForNandOpen(s32 arg0) {
             }
         } else {
             NextOffset = 0;
-            buf = (T_fn_80309A80_buf *)(__ErrorInfo);
-            buf->f18 = 1;
-            if (NANDWriteAsync(NandInfo, lbl_804E60C0, 0x80, cbForNandWrite0, NandCb) != 0) {
+            buf = &__ErrorInfo;
+            buf->nextOffset = 1;
+            if (NANDWriteAsync(NandInfo, &lbl_804E60C0, 0x80, cbForNandWrite0, NandCb) != 0) {
                 cb = Callback[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -365,24 +329,19 @@ void cbForNandCreateDir(s32 arg0) {
     }
 }
 
-typedef struct T80309CE0___ErrorInfo {
-    u8 p0[0x14];
-    s32 f14;
-} T80309CE0___ErrorInfo;
 void cbForPrepareControlRegister(u32 arg0) {
     M2C_UNK *DVDLowGetControlRegister(void);
     s32 NANDPrivateCreateDirAsync(void *, s32, s32, void *, void *);
     void cbForNandCreateDir(s32);
-    extern u8 __ErrorInfo[];
     extern u8 lbl_8042075C[];
     extern u8 NandCb[];
     extern void (*Callback[2])(s32, s32);
     void (*cb)(s32, s32);
 
     if (arg0 == 1) {
-        ((T80309CE0___ErrorInfo *)__ErrorInfo)->f14 = (s32) DVDLowGetControlRegister();
+        __ErrorInfo.controlRegister = (s32) DVDLowGetControlRegister();
     } else {
-        ((T80309CE0___ErrorInfo *)__ErrorInfo)->f14 = -1;
+        __ErrorInfo.controlRegister = -1;
     }
     if (NANDPrivateCreateDirAsync(lbl_8042075C, 0x3F, 0, cbForNandCreateDir, NandCb) != 0) {
         cb = Callback[0];
@@ -392,22 +351,17 @@ void cbForPrepareControlRegister(u32 arg0) {
     }
 }
 
-typedef struct T80309D70___ErrorInfo {
-    u8 p0[0x10];
-    s32 f10;
-} T80309D70___ErrorInfo;
 void cbForPrepareStatusRegister(u32 arg0) {
     M2C_UNK *DVDLowGetStatusRegister(void);
     s32 DVDLowPrepareControlRegister(void *);
     void cbForPrepareControlRegister(u32);
-    extern u8 __ErrorInfo[];
     extern void (*Callback[2])(s32, s32);
     void (*cb)(s32, s32);
 
     if (arg0 == 1) {
-        ((T80309D70___ErrorInfo *)__ErrorInfo)->f10 = (s32) DVDLowGetStatusRegister();
+        __ErrorInfo.status = (s32) DVDLowGetStatusRegister();
     } else {
-        ((T80309D70___ErrorInfo *)__ErrorInfo)->f10 = -1;
+        __ErrorInfo.status = -1;
     }
     if (DVDLowPrepareControlRegister(cbForPrepareControlRegister) == 0) {
         cb = Callback[0];
@@ -417,21 +371,15 @@ void cbForPrepareStatusRegister(u32 arg0) {
     }
 }
 
-typedef struct T80309DF0___ErrorInfo {
-    u8 p0[0x8];
-    s32 f8;
-    u32 fC;
-} T80309DF0___ErrorInfo;
 void __DVDStoreErrorCode(s32 arg0, void (*arg1)(s32, s32)) {
     u64 OSGetTime();
     u64 __div2i(u64, u64);
     M2C_UNK DVDLowPrepareStatusRegister(void *);
     void cbForPrepareStatusRegister(u32);
-    extern u8 __ErrorInfo[];
     extern void (*Callback[2])(s32, s32);
 
-    ((T80309DF0___ErrorInfo *)__ErrorInfo)->f8 = arg0;
-    ((T80309DF0___ErrorInfo *)__ErrorInfo)->fC = __div2i(OSGetTime(), *(u32 *) 0x800000F8 >> 2);
+    __ErrorInfo.error = arg0;
+    __ErrorInfo.dateTime = __div2i(OSGetTime(), *(u32 *) 0x800000F8 >> 2);
     Callback[0] = arg1;
     DVDLowPrepareStatusRegister(cbForPrepareStatusRegister);
 }

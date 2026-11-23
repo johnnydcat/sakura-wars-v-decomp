@@ -2,66 +2,6 @@
    files; the declarations are that file's. */
 #include "common.h"
 #include "revolution/nand.h"
-#include "cls/S800B3604.h"
-/* structs of this unit (struct conversion, hgen) */
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80348A40_arg2 T_fn_80348A40_arg2;
-typedef struct T_fn_80348D70_arg1 T_fn_80348D70_arg1;
-typedef struct T_fn_80348EE0_arg4 T_fn_80348EE0_arg4;
-typedef struct T_fn_80348F90_arg1 T_fn_80348F90_arg1;
-#define T_fn_80348A40_arg2_MEMBERS \
-    u8 p0[0x88]; \
-    s8 *f88;
-struct T_fn_80348A40_arg2 { T_fn_80348A40_arg2_MEMBERS };
-#define T_fn_80348D70_arg1_MEMBERS \
-    u8 p0[0x88]; \
-    s8 *f88;
-struct T_fn_80348D70_arg1 { T_fn_80348D70_arg1_MEMBERS };
-#define T_fn_80348EE0_arg4_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x74]; \
-    s32 f7C; \
-    u8 p80[0x10]; \
-    s32 f90; \
-    s32 f94; \
-    s32 f98; \
-    u8 p9C[0x8]; \
-    s32 fA4; \
-    s32 fA8; \
-    s32 fAC; \
-    s32 fB0; \
-    void *fB4;
-struct T_fn_80348EE0_arg4 { T_fn_80348EE0_arg4_MEMBERS };
-#define T_fn_80348F90_arg1_MEMBERS \
-    u8 p0[0xC]; \
-    u32 *fC; \
-    u32 *f10; \
-    u8 p14[0x68]; \
-    s32 f7C; \
-    u8 p80[0x10]; \
-    u32 f90; \
-    u32 f94; \
-    u32 *f98; \
-    u32 f9C; \
-    u32 fA0; \
-    u32 fA4; \
-    u32 fA8; \
-    u32 fAC; \
-    u32 fB0; \
-    u32 *fB4;
-struct T_fn_80348F90_arg1 { T_fn_80348F90_arg1_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80348F90_arg1_2 T_fn_80348F90_arg1_2;
-#define T_fn_80348F90_arg1_2_MEMBERS \
-    u8 p0[0xB4]; \
-    u32 fB4;
-struct T_fn_80348F90_arg1_2 { T_fn_80348F90_arg1_2_MEMBERS };
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 static inline s32 nandIsPrivateError(s32 error) {
     return error < -23 && error > -100;
@@ -331,17 +271,13 @@ if(!ready) return -128;
 strcpy(arg0,(char*)s_homeDir_804EDC00);
 return 0;
 }
-typedef struct V_fn_80348A00_arg1 {
-    u8 p0[0x4];
-    void (*f4)(s32, void *);
-} V_fn_80348A00_arg1;
-M2C_UNK nandCallback(s32 arg0, V_fn_80348A00_arg1 *arg1) {
+M2C_UNK nandCallback(s32 arg0, NANDCommandBlock *arg1) {
     s32 nandConvertErrorCode();
 
-    arg1->f4(nandConvertErrorCode(arg0), arg1);
+    arg1->callback(nandConvertErrorCode(arg0), arg1);
 }
 
-s32 nandGetType(const char *arg0,s8 *arg1,T_fn_80348A40_arg2 *arg2,s32 arg3,s32 arg4) {
+s32 nandGetType(const char *arg0,u8 *arg1,NANDCommandBlock *arg2,s32 arg3,s32 arg4) {
 u32 strlen(const char*);
 s32 ISFS_ReadDir(const char*,s32,u32*);
 s32 ISFS_ReadDirAsync(const char*,s32,void*,void (*)(s32,void*),void*);
@@ -353,19 +289,19 @@ u32 count;
 struct { s32 w[16]; } path;
 if(strlen(arg0)==0) return -101;
 if(arg3) {
-if(strlen(arg0)==0) { strcpy(((char*)arg2+0x34),""); }
+if(strlen(arg0)==0) { strcpy(arg2->absPath,""); }
 else {
 if(*arg0=='/') relative=0; else relative=1;
-if(relative!=0) nandConvertPath(((char*)arg2+0x34),s_currentDir_80427780,arg0);
+if(relative!=0) nandConvertPath(arg2->absPath,s_currentDir_80427780,arg0);
 else {
-strcpy(((char*)arg2+0x34),arg0);
-len=strlen(((char*)arg2+0x34));
-if(len!=0 && (((char*)arg2+0x34))[len-1]=='/' && len-1!=0) (((char*)arg2+0x34))[len-1]=0;
+strcpy(arg2->absPath,arg0);
+len=strlen(arg2->absPath);
+if(len!=0 && (arg2->absPath)[len-1]=='/' && len-1!=0) (arg2->absPath)[len-1]=0;
 }
 }
-if(!arg4 && nandIsUnderPrivatePath((char*)arg2+0x34)) return -102;
-arg2->f88=arg1;
-return ISFS_ReadDirAsync((char*)arg2+0x34,0,(u8*)arg2+0x30,nandGetTypeCallback,arg2);
+if(!arg4 && nandIsUnderPrivatePath(arg2->absPath)) return -102;
+arg2->type=arg1;
+return ISFS_ReadDirAsync(arg2->absPath,0,&arg2->num,nandGetTypeCallback,arg2);
 } else {
 path.w[0]=0;path.w[1]=0;path.w[2]=0;path.w[3]=0;path.w[4]=0;path.w[5]=0;path.w[6]=0;path.w[7]=0;
 path.w[8]=0;path.w[9]=0;path.w[10]=0;path.w[11]=0;path.w[12]=0;path.w[13]=0;path.w[14]=0;path.w[15]=0;
@@ -398,21 +334,18 @@ __declspec(noinline) s32 NANDPrivateGetTypeAsync(s32 arg0, s32 arg1, s32 arg2, N
     return nandConvertErrorCode(nandGetType(arg0, arg1, block, 1, 1));
 }
 
-typedef struct V_fn_80348D70_arg1 {
-    u8 p0[0x4];
-    void (*f4)(s32, void *);
-} V_fn_80348D70_arg1;
-void nandGetTypeCallback(s32 arg0, void *arg1) {
+void nandGetTypeCallback(s32 arg0, void *ctxt) {
     s32 nandConvertErrorCode();
+    NANDCommandBlock *arg1 = (NANDCommandBlock *)ctxt;
 
     if (arg0 == 0 || arg0 == -0x66) {
         arg0 = 0;
-        *((T_fn_80348D70_arg1 *)arg1)->f88 = 2;
+        *arg1->type = 2;
     } else if (arg0 == -0x65) {
         arg0 = 0;
-        *((T_fn_80348D70_arg1 *)arg1)->f88 = 1;
+        *arg1->type = 1;
     }
-    ((V_fn_80348D70_arg1 *)arg1)->f4(nandConvertErrorCode(arg0), arg1);
+    arg1->callback(nandConvertErrorCode(arg0), arg1);
 }
 
 void *nandGetHomeDir(void) {
@@ -422,23 +355,23 @@ void *nandGetHomeDir(void) {
 
 /* L"" and L" " */
 
-void NANDInitBanner(S800B3604 *arg0, s32 arg1, char *arg2, char *arg3) {
+void NANDInitBanner(NANDBanner *arg0, s32 arg1, char *arg2, char *arg3) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 wcscmp(const char *, const char *);
     M2C_UNK wcsncpy(void *, const char *, s32);
 
-    memset(arg0, 0, 0xF0A0);
-    arg0->f4 = arg1;
-    arg0->f0 = 0x5749424E;
+    memset(arg0, 0, sizeof(NANDBanner));
+    arg0->flag = arg1;
+    arg0->signature = NAND_BANNER_SIGNATURE;
     if (wcscmp(arg2, (const char *) L"") == 0) {
-        wcsncpy((u8 *)arg0 + 0x20, (const char *) L" ", 0x20);
+        wcsncpy(arg0->comment[0], (const char *) L" ", 0x20);
     } else {
-        wcsncpy((u8 *)arg0 + 0x20, arg2, 0x20);
+        wcsncpy(arg0->comment[0], arg2, 0x20);
     }
     if (wcscmp(arg3, (const char *) L"") == 0) {
-        wcsncpy((u8 *)arg0 + 0x60, (const char *) L" ", 0x20);
+        wcsncpy(arg0->comment[1], (const char *) L" ", 0x20);
     } else {
-        wcsncpy((u8 *)arg0 + 0x60, arg3, 0x20);
+        wcsncpy(arg0->comment[1], arg3, 0x20);
     }
 }
 
@@ -451,7 +384,7 @@ char lbl_8042791C[] = "nandUserAreaCallback";
 char lbl_80427934[] = "Illegal status is detected at %s()";
 
 #pragma dont_inline on
-s32 NANDCheckAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80348EE0_arg4 *arg4) {
+s32 NANDCheckAsync(s32 arg0, s32 arg1, u32 *arg2, NANDCallback arg3, NANDCommandBlock *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 ISFS_GetUsageAsync(void *, void *, void *, void *, void *);
@@ -460,60 +393,56 @@ s32 NANDCheckAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_80348EE0_arg4 *a
     if (nandIsInitialized() == 0) {
         return -0x80;
     }
-    arg4->f4 = arg3;
-    arg4->f90 = arg0;
-    arg4->f94 = arg1;
-    arg4->f98 = arg2;
-    arg4->fA4 = 0;
-    arg4->fA8 = 0;
-    arg4->fAC = 0;
-    arg4->fB0 = 0;
-    arg4->fB4 = USER_DIR_LIST;
-    arg4->f7C = 0x14;
-    return nandConvertErrorCode(ISFS_GetUsageAsync(nandGetHomeDir(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) nandUserAreaCallback, arg4));
+    arg4->callback = arg3;
+    arg4->reqBlocks = arg0;
+    arg4->reqInodes = arg1;
+    arg4->answer = arg2;
+    arg4->userBlocks = 0;
+    arg4->userInodes = 0;
+    arg4->workBlocks = 0;
+    arg4->workInodes = 0;
+    arg4->dir = USER_DIR_LIST;
+    arg4->state = 0x14;
+    return nandConvertErrorCode(ISFS_GetUsageAsync(nandGetHomeDir(), &arg4->homeBlocks, &arg4->homeInodes, (void *) nandUserAreaCallback, arg4));
 }
 
-typedef struct V_fn_80348F90_arg1 {
-    u8 p0[0x4];
-    void (*f4)(s32, void *);
-} V_fn_80348F90_arg1;
 void nandUserAreaCallback(s32 arg0, void *arg) {
 s32 ISFS_GetUsageAsync(void *,void *,void *,void *,void *);
 void OSReport(const char *, ...);
-u8 *arg1=(u8 *)arg;
-u32 path;
+NANDCommandBlock *arg1=(NANDCommandBlock *)arg;
+const char *path;
 if(arg0==0 || arg0==-106) {
-path=*((T_fn_80348F90_arg1 *)arg1)->fB4;
-if(arg0==0) { ((T_fn_80348F90_arg1 *)arg1)->fA4+=((T_fn_80348F90_arg1 *)arg1)->fAC; ((T_fn_80348F90_arg1 *)arg1)->fA8+=((T_fn_80348F90_arg1 *)arg1)->fB0; }
+path=*arg1->dir;
+if(arg0==0) { arg1->userBlocks+=arg1->workBlocks; arg1->userInodes+=arg1->workInodes; }
 if(path) {
-((T_fn_80348F90_arg1_2 *)arg1)->fB4 += 4;
-arg0=ISFS_GetUsageAsync((void*)path,arg1+0xAC,(u8*)arg+0xB0,(void*)nandUserAreaCallback,arg1);
-if(arg0) ((V_fn_80348F90_arg1 *)arg1)->f4(nandConvertErrorCode(arg0),arg1);
-} else if(((T_fn_80348F90_arg1 *)arg1)->f7C==20) {
+arg1->dir++;
+arg0=ISFS_GetUsageAsync((void*)path,&arg1->workBlocks,&((NANDCommandBlock *)arg)->workInodes,(void*)nandUserAreaCallback,arg1);
+if(arg0) arg1->callback(nandConvertErrorCode(arg0),arg1);
+} else if(arg1->state==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
-a=((T_fn_80348F90_arg1 *)arg1)->f90;
-f=((T_fn_80348F90_arg1 *)arg1)->fA8;
-e=((T_fn_80348F90_arg1 *)arg1)->fA4;
-d=((T_fn_80348F90_arg1 *)arg1)->fA0;
-b=((T_fn_80348F90_arg1 *)arg1)->f94;
-c=((T_fn_80348F90_arg1 *)arg1)->f9C;
+a=arg1->reqBlocks;
+f=arg1->userInodes;
+e=arg1->userBlocks;
+d=arg1->homeInodes;
+b=arg1->reqInodes;
+c=arg1->homeBlocks;
 if(c+a>0x400) bits|=1;
 if(d+b>33) bits|=2;
 if(e+a>0x4400) bits|=4;
 if(f+b>4000) bits|=8;
-*((T_fn_80348F90_arg1 *)arg1)->f98=bits;
-((V_fn_80348F90_arg1 *)arg1)->f4(nandConvertErrorCode(0),arg1);
-} else if(((T_fn_80348F90_arg1 *)arg1)->f7C==21) {
-u32 a=((T_fn_80348F90_arg1 *)arg1)->fA4,b=((T_fn_80348F90_arg1 *)arg1)->fA8,c=((T_fn_80348F90_arg1 *)arg1)->f9C,d=((T_fn_80348F90_arg1 *)arg1)->fA0;
+*arg1->answer=bits;
+arg1->callback(nandConvertErrorCode(0),arg1);
+} else if(arg1->state==21) {
+u32 a=arg1->userBlocks,b=arg1->userInodes,c=arg1->homeBlocks,d=arg1->homeInodes;
 u32 e=a>0x4400?0:0x4400-a, f=b>4000?0:4000-b;
 u32 g=c>0x400?0:0x400-c, h=d>33?0:33-d;
 if(e<g) g=e;
-*((T_fn_80348F90_arg1 *)arg1)->fC=g;
+*arg1->bytes=g;
 if(f<h) h=f;
-*((T_fn_80348F90_arg1 *)arg1)->f10=h;
-((V_fn_80348F90_arg1 *)arg1)->f4(nandConvertErrorCode(0),arg1);
-} else { OSReport(lbl_80427934,lbl_8042791C); ((V_fn_80348F90_arg1 *)arg1)->f4(nandConvertErrorCode(-117),arg1); }
-} else ((V_fn_80348F90_arg1 *)arg1)->f4(nandConvertErrorCode(arg0),arg1);
+*arg1->inodes=h;
+arg1->callback(nandConvertErrorCode(0),arg1);
+} else { OSReport(lbl_80427934,lbl_8042791C); arg1->callback(nandConvertErrorCode(-117),arg1); }
+} else arg1->callback(nandConvertErrorCode(arg0),arg1);
 }
 
 s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...);
@@ -521,11 +450,6 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...);
-
-#ifndef GXCOLOR_DEFINED
-#define GXCOLOR_DEFINED
-typedef struct GXColor { u8 r, g, b, a; } GXColor;
-#endif
 
 void OSRegisterShutdownFunction(void *arg0);
 
