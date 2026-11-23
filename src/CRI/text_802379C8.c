@@ -4,10 +4,12 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802379C8: first parameter of criProcess8026E334 */
 /* S80237F68_p: first parameter of pointer type inferred from use (tinf): ADXERR_Init:p, pointer type inferred from use (tinf): ADXERR_Finish:p, pointer type inferred from use (tinf): ADXERR_CallErrFunc1:base, pointer type inferred from use (tinf): ADXERR_CallErrFunc2:base */
-#define S80237F68_p_MEMBERS \
-    s32 f0; \
-    s32 f4;
-typedef struct S80237F68_p { S80237F68_p_MEMBERS } S80237F68_p;
+/* ADX error handler work: the registered callback, its object and the message buffer */
+typedef struct S80237F68_p {
+    /* 0x000 */ void (*f0)(s32, u8 *);
+    /* 0x004 */ s32 f4;
+    /* 0x008 */ u8 msg[0x100];
+} S80237F68_p;
 /* S_criProcess8026E334_vt: pointer type inferred from use (tinf): criProcess8026E334:vt, criProcess8026E334:vt2, criUpdate8026E334:vt */
 /* .bss of this file (0x80454AC8-0x80454BF0), in ROM order */
 s32 lbl_80454AC8[0x42] = {0};
@@ -40,7 +42,7 @@ void ADXERR_Init(void) {
     S80237F68_p *p;
 
     p = (S80237F68_p *)lbl_80454AC8;
-    memset((u8 *) p + 8, 0, 0x100);
+    memset(p->msg, 0, 0x100);
     p->f0 = 0;
     p->f4 = 0;
 }
@@ -50,50 +52,44 @@ void ADXERR_Finish(void) {
     S80237F68_p *p;
 
     p = (S80237F68_p *)lbl_80454AC8;
-    memset((u8 *) p + 8, 0, 0x100);
+    memset(p->msg, 0, 0x100);
     p->f0 = 0;
     p->f4 = 0;
 }
 
-typedef struct T80237FF8_base {
-    void (*f0)(s32, u8 *);
-} T80237FF8_base;
 M2C_UNK ADXERR_CallErrFunc1(s32 arg0) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     void SVM_CallErr(const u8 *, ...);
     extern u8 lbl_803CC628[];
-    u8 *base = (u8 *) lbl_80454AC8;
+    S80237F68_p *base = (S80237F68_p *)lbl_80454AC8;
 
     if (arg0 == 0) {
         SVM_CallErr(lbl_803CC628);
     } else {
-        fn_80249920((s32) (base + 8), 0x100, arg0, 0xFF);
-        if (((S80237F68_p *)base)->f0 != 0) {
-            ((T80237FF8_base *)base)->f0(((S80237F68_p *)base)->f4, base + 8);
+        fn_80249920((s32) base->msg, 0x100, arg0, 0xFF);
+        if (base->f0 != 0) {
+            base->f0(base->f4, base->msg);
         }
-        SVM_CallErr(base + 8);
+        SVM_CallErr(base->msg);
     }
 }
 
-typedef struct T8023807C_base {
-    void (*f0)(s32, u8 *);
-} T8023807C_base;
 M2C_UNK ADXERR_CallErrFunc2(s32 arg0, s32 arg1) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     void fn_80249934(s32, M2C_UNK, s32, s32);
     void SVM_CallErr(const u8 *, ...);
     extern u8 lbl_803CC628[];
-    u8 *base = (u8 *) lbl_80454AC8;
+    S80237F68_p *base = (S80237F68_p *)lbl_80454AC8;
 
     if (arg0 == 0 || arg1 == 0) {
         SVM_CallErr(lbl_803CC628);
     } else {
-        fn_80249920((s32) (base + 8), 0x100, arg0, 0xFF);
-        fn_80249934((s32) (base + 8), 0x100, arg1, 0xFF);
-        if (((S80237F68_p *)base)->f0 != 0) {
-            ((T8023807C_base *)base)->f0(((S80237F68_p *)base)->f4, base + 8);
+        fn_80249920((s32) base->msg, 0x100, arg0, 0xFF);
+        fn_80249934((s32) base->msg, 0x100, arg1, 0xFF);
+        if (base->f0 != 0) {
+            base->f0(base->f4, base->msg);
         }
-        SVM_CallErr(base + 8);
+        SVM_CallErr(base->msg);
     }
 }
 

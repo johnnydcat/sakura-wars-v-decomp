@@ -1702,19 +1702,19 @@ fn_8000FC40();
 }
 }
 
-s32 fn_80150E50(Obj80402300 *arg0) {
+s32 fn_80150E50(volatile Obj80402300 *arg0) {
     s32 fn_8014B7F0(void *);
 
     if (arg0->f4 & 0x40000000) {
-        return (s32) arg0;
+        return (s32) ((Obj80402300 *)arg0);
     }
     if (arg0->f4C == 3) {
-        return (s32) arg0;
+        return (s32) ((Obj80402300 *)arg0);
     }
-    if (((volatile Obj80402300 *)arg0)->f4C == 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-        return (s32) arg0;
+    if (arg0->f4C == 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        return (s32) ((Obj80402300 *)arg0);
     }
-    return fn_8014B7F0(arg0);
+    return fn_8014B7F0(((Obj80402300 *)arg0));
 }
 
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */

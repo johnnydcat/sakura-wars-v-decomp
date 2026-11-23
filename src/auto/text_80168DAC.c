@@ -94,7 +94,7 @@ typedef struct T8016A260_arg0 {
     f32 f7AC;
     f32 f7B0;
     f32 f7B4;
-    u8 f7B8[0x1B0];
+    u8 f7B8[6][0x48]; /* six tables of nine 8-byte entries */
     f32 f968;
     f32 f96C;
     f32 f970;
@@ -110,7 +110,8 @@ typedef struct T8016A260_arg0 {
     s32 f998;
     s32 f99C;
     s32 f9A0;
-    u8 f9A4[0x1D8];
+    u8 f9A4[7][0x10];
+    u8 fA14[0x168];
     s32 fB7C;
     s32 fB80;
     f32 fB84;
@@ -267,7 +268,8 @@ typedef struct RecordTables {
     u8 p40[0x8]; \
     f32 f48; \
     f32 f4C; \
-    u8 p50[0x20]; \
+    u8 p50[0x4]; \
+    u8 f54[0x1C]; \
     f32 f70; \
     u8 p74[0x4]; \
     u8 f78[0x120]; \
@@ -422,6 +424,8 @@ typedef struct T_fn_8016A260_var_r24_u8_3 T_fn_8016A260_var_r24_u8_3;
     u8 p4[0x18]; \
     u16 f1C;
 struct T_fn_8016A260_var_r24_u8_3 { T_fn_8016A260_var_r24_u8_3_MEMBERS };
+/* the loader walks several record arrays with one cursor */
+typedef union U8016A260 { struct T_fn_8016A260_var_r24_u8 r; struct T_fn_8016A260_var_r24_u8_2 r2; struct T_fn_8016A260_var_r24_u8_3 r3; } U8016A260;
 
 extern const char lbl_803C0CA8[];
 extern s32 lbl_8056FF6C;
@@ -1091,13 +1095,13 @@ M2C_UNK fn_8039E338(void *, void *, void *);
 u32 var_r28_u32;
 T_fn_8016A260_temp_r27 *temp_r27; T801692F4_obj *released;
 s32 off1;
-T_fn_8016A260_var_r24_u8 *var_r24_u8;
+U8016A260 *var_r24_u8;
 void *arg2;
 u32 firstCountN;
-T_fn_8016A260_var_r24_u8_2 *elem1;
+U8016A260 *elem1;
 s32 var_r29_s32;
 s32 var_r28_s32;
-T_fn_8016A260_var_r24_u8 *var_r23_u8;
+U8016A260 *var_r23_u8;
 s32 var_r24_s32;
 s32 var_r27_s32;
 s32 var_r23_s32;
@@ -1315,55 +1319,55 @@ off1 = 0;
 arg0->f14 = temp_ret_6.i.hi;
 arg0->f18 = temp_ret_6.i.lo;
 while (firstCountN < (u32) arg0->f218) {
-elem1 = (T_fn_8016A260_var_r24_u8_2 *)(arg0->f214 + off1);
+elem1 = (U8016A260 *)(arg0->f214 + off1);
 temp_ret_7.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
 arg0->f14 = temp_ret_7.i.hi;
 arg0->f18 = temp_ret_7.i.lo;
-((T_fn_8016A260_var_r24_u8 *)elem1)->f0 = fn_801CD9C0(arg0);
-((T_fn_8016A260_var_r24_u8 *)elem1)->f4 = fn_801CD99C(arg0);
-elem1->f8 = fn_801CD99C(arg0);
-fn_801CDA38(arg0, &elem1->fC);
-elem1->f1C = fn_801CD9C0(arg0);
-elem1->f20 = fn_80381544(temp_f29 * fn_801CD9C0(arg0));
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)elem1;
+elem1->r.f0 = fn_801CD9C0(arg0);
+elem1->r.f4 = fn_801CD99C(arg0);
+elem1->r2.f8 = fn_801CD99C(arg0);
+fn_801CDA38(arg0, &elem1->r2.fC);
+elem1->r2.f1C = fn_801CD9C0(arg0);
+elem1->r2.f20 = fn_80381544(temp_f29 * fn_801CD9C0(arg0));
+var_r24_u8 = (U8016A260 *)elem1;
 var_r29_s32 = 0;
 do {
 fn_801CDA38(arg0, &stack330[0]);
 var_r29_s32 += 1;
-var_r24_u8->f24 = stack330[1];
-var_r24_u8->f30 = stack330[2];
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f4);
+var_r24_u8->r.f24 = stack330[1];
+var_r24_u8->r.f30 = stack330[2];
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f4);
 } while (var_r29_s32 < 3);
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)elem1;
+var_r24_u8 = (U8016A260 *)elem1;
 var_r29_s32 = 0;
 do {
 fn_801CDA38(arg0, &stack320[0]);
 var_r29_s32 += 1;
-var_r24_u8->f3C = stack320[1];
-var_r24_u8->f48 = stack320[2];
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f4);
+var_r24_u8->r.f3C = stack320[1];
+var_r24_u8->r.f48 = stack320[2];
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f4);
 } while (var_r29_s32 < 3);
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)((u8 *)elem1 + 0x54);
+var_r24_u8 = (U8016A260 *)elem1->r.f54;
 var_r28_s32 = 0;
 do {
 temp_ret_8.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
 arg0->f14 = temp_ret_8.i.hi;
 arg0->f18 = temp_ret_8.i.lo;
-var_r24_u8->f0 = fn_801CD9C0(arg0);
-((T_fn_8016A260_var_r24_u8_2 *)var_r24_u8)->f4 = fn_801CD9C0(arg0);
-temp_f1 = var_r24_u8->f8 = fn_801CD9C0(arg0);
-var_r24_u8->f14 = fn_80381544(temp_f29 * (f32) temp_f1);
-temp_f1_2 = var_r24_u8->fC = fn_801CD9C0(arg0);
-var_r24_u8->f18 = fn_80381544(temp_f29 * (f32) temp_f1_2);
-temp_f1_3 = var_r24_u8->f10 = fn_801CD9C0(arg0);
-var_r24_u8->f1C = fn_80381544(temp_f29 * (f32) temp_f1_3);
-var_r24_u8->f20 = fn_801CD9C0(arg0);
-var_r24_u8->f24 = fn_801CD9C0(arg0);
-var_r24_u8->f28 = fn_801CD9C0(arg0);
+var_r24_u8->r.f0 = fn_801CD9C0(arg0);
+var_r24_u8->r2.f4 = fn_801CD9C0(arg0);
+temp_f1 = var_r24_u8->r.f8 = fn_801CD9C0(arg0);
+var_r24_u8->r.f14 = fn_80381544(temp_f29 * (f32) temp_f1);
+temp_f1_2 = var_r24_u8->r.fC = fn_801CD9C0(arg0);
+var_r24_u8->r.f18 = fn_80381544(temp_f29 * (f32) temp_f1_2);
+temp_f1_3 = var_r24_u8->r.f10 = fn_801CD9C0(arg0);
+var_r24_u8->r.f1C = fn_80381544(temp_f29 * (f32) temp_f1_3);
+var_r24_u8->r.f20 = fn_801CD9C0(arg0);
+var_r24_u8->r.f24 = fn_801CD9C0(arg0);
+var_r24_u8->r.f28 = fn_801CD9C0(arg0);
 var_r28_s32 += 1;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(var_r24_u8->f2C);
+var_r24_u8 = (U8016A260 *)(var_r24_u8->r.f2C);
 } while (var_r28_s32 < 3);
 off1 += 0xE4;
 firstCountN += 1;
@@ -1387,36 +1391,36 @@ arg0->f1D8 = fn_801CD99C(arg0);
 arg0->f1DC = fn_801CD99C(arg0);
 temp_ret_11.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0;
 arg0->f14 = temp_ret_11.i.hi;
 arg0->f18 = temp_ret_11.i.lo;
 do {
-var_r23_u8->f1E0 = fn_801CD99C(arg0);
+var_r23_u8->r.f1E0 = fn_801CD99C(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f4);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f4);
 } while (var_r24_s32 < 0xD);
 temp_ret_12.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0;
 arg0->f14 = temp_ret_12.i.hi;
 arg0->f18 = temp_ret_12.i.lo;
 do {
-var_r23_u8->f4C = fn_801CD9C0(arg0);
+var_r23_u8->r.f4C = fn_801CD9C0(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f4);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f4);
 } while (var_r24_s32 < 5);
 arg0->f60 = fn_801CD9C0(arg0);
 arg0->f64 = fn_801CD9C0(arg0);
 arg0->f68 = fn_801CD9C0(arg0);
 arg0->f6C = fn_801CD9C0(arg0);
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0;
 do {
-var_r23_u8->f70 = fn_801CD9C0(arg0);
+var_r23_u8->r.f70 = fn_801CD9C0(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f4);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f4);
 } while (var_r24_s32 < 3);
 arg0->f7C = fn_801CD9C0(arg0);
 arg0->f80 = fn_801CD9C0(arg0);
@@ -1444,7 +1448,7 @@ arg0->fB4 = fn_801CD9C0(arg0);
 arg0->fB8 = fn_801CD9C0(arg0);
 temp_ret_15.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0->f220;
+var_r23_u8 = (U8016A260 *)arg0->f220;
 var_r24_s32 = 0;
 arg0->f14 = temp_ret_15.i.hi;
 arg0->f18 = temp_ret_15.i.lo;
@@ -1453,13 +1457,13 @@ temp_ret_16.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
 arg0->f14 = temp_ret_16.i.hi;
 arg0->f18 = temp_ret_16.i.lo;
-((T_fn_8016A260_var_r24_u8_3 *)var_r23_u8)->f0 = fn_801CD99C(arg0);
-((T_fn_8016A260_var_r24_u8_3 *)var_r23_u8)->f2 = fn_801CD99C(arg0);
-var_r23_u8->f4 = fn_801CD99C(arg0);
-((T_fn_8016A260_var_r24_u8_2 *)var_r23_u8)->f8 = fn_801CD99C(arg0);
-((T_fn_8016A260_var_r24_u8_2 *)var_r23_u8)->fC = fn_801CD99C(arg0);
+var_r23_u8->r3.f0 = fn_801CD99C(arg0);
+var_r23_u8->r3.f2 = fn_801CD99C(arg0);
+var_r23_u8->r.f4 = fn_801CD99C(arg0);
+var_r23_u8->r2.f8 = fn_801CD99C(arg0);
+var_r23_u8->r2.fC = fn_801CD99C(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f10);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f10);
 } while (var_r24_s32 < 3);
 temp_ret_17.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
@@ -1474,47 +1478,47 @@ arg0->f18 = temp_ret_18.i.lo;
 arg0->f14 = temp_ret_18.i.hi;
 temp_ret_19.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_19.i.hi;
 arg0->f18 = temp_ret_19.i.lo;
 do {
-var_r23_u8->f258 = fn_801CDC78(arg0);
+var_r23_u8->r.f258 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f10);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f10);
 } while ((u32)var_r24_s32 < 0x16U);
 temp_ret_20.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_20.i.hi;
 arg0->f18 = temp_ret_20.i.lo;
 do {
-var_r23_u8->f25C = fn_801CDC78(arg0);
+var_r23_u8->r.f25C = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f10);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f10);
 } while ((u32)var_r24_s32 < 0x16U);
 temp_ret_21.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_21.i.hi;
 arg0->f18 = temp_ret_21.i.lo;
 do {
-var_r23_u8->f264 = fn_801CDC78(arg0);
+var_r23_u8->r.f264 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f10);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f10);
 } while ((u32)var_r24_s32 < 0x16U);
 temp_ret_22.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_22.i.hi;
 arg0->f18 = temp_ret_22.i.lo;
 do {
-var_r23_u8->f260 = fn_801CDC78(arg0);
+var_r23_u8->r.f260 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f10);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f10);
 } while ((u32)var_r24_s32 < 0x16U);
 temp_ret_23.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
@@ -1522,69 +1526,69 @@ arg0->f18 = temp_ret_23.i.lo;
 arg0->f14 = temp_ret_23.i.hi;
 temp_ret_24.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_24.i.hi;
 arg0->f18 = temp_ret_24.i.lo;
 do {
-var_r23_u8->f3C0 = fn_801CDC78(arg0);
+var_r23_u8->r.f3C0 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f14);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f14);
 } while ((u32)var_r24_s32 < 0x17U);
 temp_ret_25.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_25.i.hi;
 arg0->f18 = temp_ret_25.i.lo;
 do {
-var_r23_u8->f3B8 = fn_801CDC78(arg0);
+var_r23_u8->r.f3B8 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f14);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f14);
 } while ((u32)var_r24_s32 < 0x17U);
 temp_ret_26.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_26.i.hi;
 arg0->f18 = temp_ret_26.i.lo;
 do {
-var_r23_u8->f3BC = fn_801CDC78(arg0);
+var_r23_u8->r.f3BC = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f14);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f14);
 } while ((u32)var_r24_s32 < 0x17U);
 temp_ret_27.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_27.i.hi;
 arg0->f18 = temp_ret_27.i.lo;
 do {
-var_r23_u8->f3C4 = fn_801CDC78(arg0);
+var_r23_u8->r.f3C4 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f14);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f14);
 } while ((u32)var_r24_s32 < 0x17U);
 temp_ret_28.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_28.i.hi;
 arg0->f18 = temp_ret_28.i.lo;
 do {
-var_r23_u8->f3C8 = fn_801CDC78(arg0);
+var_r23_u8->r.f3C8 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f14);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f14);
 } while ((u32)var_r24_s32 < 0x17U);
 temp_ret_29.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0;
 arg0->f14 = temp_ret_29.i.hi;
 arg0->f18 = temp_ret_29.i.lo;
 do {
-var_r23_u8->f584 = fn_801CDC78(arg0);
+var_r23_u8->r.f584 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f4);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f4);
 } while (var_r24_s32 < 8);
 temp_ret_30.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
@@ -1600,135 +1604,135 @@ arg0->f18 = temp_ret_31.i.lo;
 arg0->f14 = temp_ret_31.i.hi;
 temp_ret_32.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_32.i.hi;
 arg0->f18 = temp_ret_32.i.lo;
 do {
-var_r23_u8->f5A4 = fn_801CDC78(arg0);
+var_r23_u8->r.f5A4 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_33.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_33.i.hi;
 arg0->f18 = temp_ret_33.i.lo;
 do {
-var_r23_u8->f5A8 = fn_801CDC78(arg0);
+var_r23_u8->r.f5A8 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_34.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_34.i.hi;
 arg0->f18 = temp_ret_34.i.lo;
 do {
-var_r23_u8->f5B8 = fn_801CDC78(arg0);
+var_r23_u8->r.f5B8 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_35.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_35.i.hi;
 arg0->f18 = temp_ret_35.i.lo;
 do {
-var_r23_u8->f5D0 = fn_801CDC78(arg0);
+var_r23_u8->r.f5D0 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_36.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_36.i.hi;
 arg0->f18 = temp_ret_36.i.lo;
 do {
-var_r23_u8->f5AC = fn_801CDC78(arg0);
+var_r23_u8->r.f5AC = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_37.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_37.i.hi;
 arg0->f18 = temp_ret_37.i.lo;
 do {
-var_r23_u8->f5B0 = fn_801CDC78(arg0);
+var_r23_u8->r.f5B0 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_38.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_38.i.hi;
 arg0->f18 = temp_ret_38.i.lo;
 do {
-var_r23_u8->f5B4 = fn_801CDC78(arg0);
+var_r23_u8->r.f5B4 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_39.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_39.i.hi;
 arg0->f18 = temp_ret_39.i.lo;
 do {
-var_r23_u8->f5BC = fn_801CDC78(arg0);
+var_r23_u8->r.f5BC = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_40.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_40.i.hi;
 arg0->f18 = temp_ret_40.i.lo;
 do {
-var_r23_u8->f5C0 = fn_801CDC78(arg0);
+var_r23_u8->r.f5C0 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_41.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_41.i.hi;
 arg0->f18 = temp_ret_41.i.lo;
 do {
-var_r23_u8->f5C4 = fn_801CDC78(arg0);
+var_r23_u8->r.f5C4 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_42.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_42.i.hi;
 arg0->f18 = temp_ret_42.i.lo;
 do {
-var_r23_u8->f5C8 = fn_801CDC78(arg0);
+var_r23_u8->r.f5C8 = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_43.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0U;
 arg0->f14 = temp_ret_43.i.hi;
 arg0->f18 = temp_ret_43.i.lo;
 do {
-var_r23_u8->f5CC = fn_801CDC78(arg0);
+var_r23_u8->r.f5CC = fn_801CDC78(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f30);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f30);
 } while ((u32)var_r24_s32 < 0xAU);
 temp_ret_44.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
@@ -1738,25 +1742,25 @@ arg0->fBC = fn_801CD99C(arg0);
 arg0->fBE = fn_801CD99C(arg0);
 arg0->fC0 = fn_801CD9C0(arg0);
 arg0->fC4 = fn_801CD9C0(arg0);
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0->fC8;
+var_r23_u8 = (U8016A260 *)arg0->fC8;
 var_r24_s32 = 0;
 do {
 temp_ret_45.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
 arg0->f14 = temp_ret_45.i.hi;
 arg0->f18 = temp_ret_45.i.lo;
-((T_fn_8016A260_var_r24_u8_2 *)var_r23_u8)->f0 = fn_801CD99C(arg0);
-var_r23_u8->f4 = fn_801CD99C(arg0);
-var_r23_u8->f8 = fn_801CD9C0(arg0);
-var_r23_u8->fC = fn_801CD9C0(arg0);
-var_r23_u8->f10 = fn_801CD9C0(arg0);
-((T_fn_8016A260_var_r24_u8_2 *)var_r23_u8)->f14 = fn_801CD9C0(arg0);
-((T_fn_8016A260_var_r24_u8_2 *)var_r23_u8)->f18 = fn_801CD99C(arg0);
-((T_fn_8016A260_var_r24_u8_2 *)var_r23_u8)->f1A = fn_801CD99C(arg0);
-((T_fn_8016A260_var_r24_u8_3 *)var_r23_u8)->f1C = fn_801CD99C(arg0);
-var_r23_u8->f20 = fn_801CD9C0(arg0);
+var_r23_u8->r2.f0 = fn_801CD99C(arg0);
+var_r23_u8->r.f4 = fn_801CD99C(arg0);
+var_r23_u8->r.f8 = fn_801CD9C0(arg0);
+var_r23_u8->r.fC = fn_801CD9C0(arg0);
+var_r23_u8->r.f10 = fn_801CD9C0(arg0);
+var_r23_u8->r2.f14 = fn_801CD9C0(arg0);
+var_r23_u8->r2.f18 = fn_801CD99C(arg0);
+var_r23_u8->r2.f1A = fn_801CD99C(arg0);
+var_r23_u8->r3.f1C = fn_801CD99C(arg0);
+var_r23_u8->r.f20 = fn_801CD9C0(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f24);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f24);
 } while (var_r24_s32 < 5);
 temp_ret_46.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
@@ -1775,86 +1779,86 @@ arg0->f18 = temp_ret_47.i.lo;
 arg0->f14 = temp_ret_47.i.hi;
 temp_ret_48.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)arg0->f7B8;
+var_r24_u8 = (U8016A260 *)arg0->f7B8;
 var_r27_s32 = 0;
 arg0->f14 = temp_ret_48.i.hi;
 arg0->f18 = temp_ret_48.i.lo;
 do {
-var_r24_u8->f0 = fn_801CDCD0(arg0);
+var_r24_u8->r.f0 = fn_801CDCD0(arg0);
 var_r27_s32 += 1;
-var_r24_u8->f4 = 2;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f8);
+var_r24_u8->r.f4 = 2;
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f8);
 } while (var_r27_s32 < 9);
 temp_ret_49.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)((u8 *)arg0 + 0x800);
+var_r24_u8 = (U8016A260 *)arg0->f7B8[1];
 var_r27_s32 = 0;
 arg0->f14 = temp_ret_49.i.hi;
 arg0->f18 = temp_ret_49.i.lo;
 do {
-var_r24_u8->f0 = fn_801CDCD0(arg0);
+var_r24_u8->r.f0 = fn_801CDCD0(arg0);
 var_r27_s32 += 1;
-var_r24_u8->f4 = 2;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f8);
+var_r24_u8->r.f4 = 2;
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f8);
 } while (var_r27_s32 < 9);
 temp_ret_50.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)((u8 *)arg0 + 0x848);
+var_r24_u8 = (U8016A260 *)arg0->f7B8[2];
 var_r27_s32 = 0;
 arg0->f14 = temp_ret_50.i.hi;
 arg0->f18 = temp_ret_50.i.lo;
 do {
-((T_fn_8016A260_var_r24_u8_2 *)var_r24_u8)->f0 = fn_801CDC78(arg0);
+var_r24_u8->r2.f0 = fn_801CDC78(arg0);
 var_r27_s32 += 1;
-var_r24_u8->f4 = 1;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f8);
+var_r24_u8->r.f4 = 1;
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f8);
 } while (var_r27_s32 < 9);
 temp_ret_51.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)((u8 *)arg0 + 0x890);
+var_r24_u8 = (U8016A260 *)arg0->f7B8[3];
 var_r27_s32 = 0;
 arg0->f14 = temp_ret_51.i.hi;
 arg0->f18 = temp_ret_51.i.lo;
 do {
-((T_fn_8016A260_var_r24_u8_2 *)var_r24_u8)->f0 = fn_801CDC78(arg0);
+var_r24_u8->r2.f0 = fn_801CDC78(arg0);
 var_r27_s32 += 1;
-var_r24_u8->f4 = 1;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f8);
+var_r24_u8->r.f4 = 1;
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f8);
 } while (var_r27_s32 < 9);
 temp_ret_52.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)((u8 *)arg0 + 0x8D8);
+var_r24_u8 = (U8016A260 *)arg0->f7B8[4];
 var_r27_s32 = 0;
 arg0->f14 = temp_ret_52.i.hi;
 arg0->f18 = temp_ret_52.i.lo;
 do {
-var_r24_u8->f0 = fn_801CDCD0(arg0);
+var_r24_u8->r.f0 = fn_801CDCD0(arg0);
 var_r27_s32 += 1;
-var_r24_u8->f4 = 2;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f8);
+var_r24_u8->r.f4 = 2;
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f8);
 } while (var_r27_s32 < 9);
 temp_ret_53.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)((u8 *)arg0 + 0x920);
+var_r24_u8 = (U8016A260 *)arg0->f7B8[5];
 var_r27_s32 = 0;
 arg0->f14 = temp_ret_53.i.hi;
 arg0->f18 = temp_ret_53.i.lo;
 do {
-var_r24_u8->f0 = fn_801CDCD0(arg0);
+var_r24_u8->r.f0 = fn_801CDCD0(arg0);
 var_r27_s32 += 1;
-var_r24_u8->f4 = 2;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f8);
+var_r24_u8->r.f4 = 2;
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f8);
 } while (var_r27_s32 < 9);
 temp_ret_54.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0;
+var_r23_u8 = (U8016A260 *)arg0;
 var_r24_s32 = 0;
 arg0->f14 = temp_ret_54.i.hi;
 arg0->f18 = temp_ret_54.i.lo;
 do {
-var_r23_u8->f198 = fn_801CD99C(arg0);
+var_r23_u8->r.f198 = fn_801CD99C(arg0);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f4);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f4);
 } while (var_r24_s32 < 5);
 arg0->f1AC = fn_801CD99C(arg0);
 arg0->f1B0 = fn_801CD99C(arg0);
@@ -1961,18 +1965,18 @@ arg0->f99C = fn_801CD99C(arg0);
 arg0->f9A0 = fn_801CD99C(arg0);
 temp_ret_61.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)arg0->f9A4;
+var_r23_u8 = (U8016A260 *)arg0->f9A4;
 var_r24_s32 = 0;
 arg0->f14 = temp_ret_61.i.hi;
 arg0->f18 = temp_ret_61.i.lo;
 do {
 fn_801CD9E8(arg0, var_r23_u8);
 var_r24_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r23_u8->f10);
+var_r23_u8 = (U8016A260 *)(&var_r23_u8->r.f10);
 } while (var_r24_s32 < 7);
 temp_ret_62.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)((u8 *)arg0 + 0xA14);
+var_r23_u8 = (U8016A260 *)arg0->fA14;
 var_r27_s32 = 0;
 arg0->f14 = temp_ret_62.i.hi;
 arg0->f18 = temp_ret_62.i.lo;
@@ -1982,12 +1986,12 @@ var_r28_s32 = 0;
 loop_112:
 fn_801CDBF4(arg0, var_r24_u8);
 var_r28_s32 += 1;
-var_r24_u8 = (T_fn_8016A260_var_r24_u8 *)(&var_r24_u8->f14);
+var_r24_u8 = (U8016A260 *)(&var_r24_u8->r.f14);
 if (var_r28_s32 < 6) {
 goto loop_112;
 }
 var_r27_s32 += 1;
-var_r23_u8 = (T_fn_8016A260_var_r24_u8 *)(var_r23_u8->f78);
+var_r23_u8 = (U8016A260 *)(var_r23_u8->r.f78);
 } while (var_r27_s32 < 3);
 temp_ret_63.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
 

@@ -410,7 +410,7 @@ void fn_8009A498(Obj803EB2A8 *arg0, u32 arg1) {
     extern const u8 lbl_803B8A28[];
     Entry *prev = NULL;
     Entry *p = arg0->f34;
-    void *obj;
+    T_StrRef_release_obj *obj;
     s32 count;
 
     while (p != NULL) {
@@ -422,10 +422,10 @@ void fn_8009A498(Obj803EB2A8 *arg0, u32 arg1) {
             }
             if (p != NULL) {
                 if (&p->obj != NULL) {
-                    obj = p->obj;
+                    obj = (T_StrRef_release_obj *)p->obj;
                     if (obj != NULL) {
-                        count = ((T_StrRef_release_obj *)obj)->f8 - 1;
-                        ((T_StrRef_release_obj *)obj)->f8 = count;
+                        count = obj->f8 - 1;
+                        obj->f8 = count;
                         if (count == 0) {
                             fn_8037D0E8(obj, 0);
                         }

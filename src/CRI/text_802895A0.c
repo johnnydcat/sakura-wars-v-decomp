@@ -21,7 +21,7 @@
     u8 f23; \
     s32 f24; \
     s32 f28; \
-    u8 p2C[0x40]; \
+    u8 f2C[0x40]; \
     u8 f6C; \
     u8 f6D; \
     u8 f6E; \
@@ -62,7 +62,6 @@ typedef struct S802896A0 { S802896A0_MEMBERS } S802896A0;
 typedef struct S80289A10 { S80289A10_MEMBERS } S80289A10;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_802896F8_dst T_fn_802896F8_dst;
-typedef struct T_fn_80289A10_arg1 T_fn_80289A10_arg1;
 typedef struct T_fn_802897BC_arg0 T_fn_802897BC_arg0;
 typedef struct T_fn_802897BC_arg1 T_fn_802897BC_arg1;
 #define T_fn_802896F8_dst_MEMBERS \
@@ -81,8 +80,7 @@ typedef struct T_fn_802897BC_arg1 T_fn_802897BC_arg1;
     u8 f13; \
     s32 f14; \
     s32 f18; \
-    u8 p1C[0x3F]; \
-    u8 f5B; \
+    u8 f1C[0x40]; \
     u8 f5C; \
     u8 f5D; \
     u8 f5E; \
@@ -95,29 +93,13 @@ typedef struct T_fn_802897BC_arg1 T_fn_802897BC_arg1;
     s32 f6C; \
     s32 f70;
 struct T_fn_802896F8_dst { T_fn_802896F8_dst_MEMBERS };
-#define T_fn_80289A10_arg1_MEMBERS \
-    u8 p0[0x10]; \
-    u8 f10; \
-    u8 f11; \
-    u8 f12; \
-    u8 f13; \
-    s32 f14; \
-    s32 f18; \
-    u8 p1C[0x40]; \
-    u8 f5C; \
-    u8 f5D; \
-    u8 f5E; \
-    u8 f5F; \
-    u8 f60; \
-    u8 f61; \
-    u8 p62[0x2]; \
-    s32 f64; \
-    s32 f68; \
-    s32 f6C;
-struct T_fn_80289A10_arg1 { T_fn_80289A10_arg1_MEMBERS };
 #define T_fn_802897BC_arg0_MEMBERS \
-    u8 p0[0x10]; \
-    u32 f10;
+    s32 f0; /* 'CIMF' */ \
+    u8 p4[0xC]; \
+    u32 f10; \
+    u8 p14[0x8]; \
+    s32 f1C; \
+    s32 f20;
 struct T_fn_802897BC_arg0 { T_fn_802897BC_arg0_MEMBERS };
 #define T_fn_802897BC_arg1_MEMBERS \
     s32 f0; \
@@ -130,8 +112,9 @@ struct T_fn_802897BC_arg0 { T_fn_802897BC_arg0_MEMBERS };
     s32 fC; \
     s32 f10; \
     s32 f14; \
-    u8 p18[0x8]; \
-    s32 f20;
+    u8 f18[0x8]; \
+    s32 f20; \
+    u8 f24[0x8];
 struct T_fn_802897BC_arg1 { T_fn_802897BC_arg1_MEMBERS };
 
 M2C_UNK memcpy();
@@ -183,8 +166,8 @@ s32 fn_802895A0(S802895A0 *arg0, T_fn_802896F8_dst *arg1) {
     arg1->f13 = arg0->f23;
     arg1->f14 = arg0->f24;
     arg1->f18 = arg0->f28;
-    memcpy((u8 *) arg1 + 0x1C, (u8 *) arg0 + 0x2C, 0x40);
-    arg1->f5B = 0;
+    memcpy(arg1->f1C, arg0->f2C, 0x40);
+    arg1->f1C[0x3F] = 0;
     arg1->f5C = arg0->f6C;
     arg1->f5D = arg0->f6D;
     arg1->f5E = arg0->f6E;
@@ -242,13 +225,13 @@ return -2;
 
 s32 fn_802897BC(s32 *arg0, void *arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 fn_80289B5C(s32 *, T_fn_802897BC_arg1 *);
+    s32 fn_80289B5C(T_fn_802897BC_arg0 *, T_fn_802897BC_arg1 *);
     s32 temp;
 
     memset(arg1, 0, 0x2C);
     temp = *arg0;
     if (temp == 0x43494D46) {
-        return fn_80289B5C(arg0, arg1);
+        return fn_80289B5C((T_fn_802897BC_arg0 *)arg0, arg1);
     }
     if (temp == 0x5A4F4E45) {
         return fn_802896A0((S802896A0 *)(arg0), arg1);
@@ -276,7 +259,7 @@ s32 fn_80289840(s32 op,s32 type,void *arg2,void *arg3) {
  return 0;
 }
 
-s32 fn_80289A10(S80289A10 *arg0, T_fn_80289A10_arg1 *arg1) {
+s32 fn_80289A10(S80289A10 *arg0, T_fn_802896F8_dst *arg1) {
 void *sp8 = (u8 *)arg0->f4 + 8;
 fn_80289840(0,0,&sp8,arg1);
 arg1->f10 = 0;
@@ -285,7 +268,7 @@ arg1->f12 = 0;
 arg1->f13 = 0;
 arg1->f14 = 1;
 arg1->f18 = 0x524F4653;
-fn_80249918((u8 *)arg1+0x1C,64,lbl_803D27E8);
+fn_80249918(arg1->f1C,64,lbl_803D27E8);
 arg1->f5C=arg0->f25;
 arg1->f5D=arg0->f26;
 arg1->f5E=arg0->f27;
@@ -320,21 +303,21 @@ s32 fn_80289B00(void *arg0, T_fn_802896F8_dst *arg1) {
     return 0;
 }
 
-s32 fn_80289B5C(s32 *arg0, T_fn_802897BC_arg1 *arg1);
+s32 fn_80289B5C(T_fn_802897BC_arg0 *arg0, T_fn_802897BC_arg1 *arg1);
 
-s32 fn_80289B5C(s32 *arg0, T_fn_802897BC_arg1 *arg1) {
+s32 fn_80289B5C(T_fn_802897BC_arg0 *arg0, T_fn_802897BC_arg1 *arg1) {
  u32 mode; s32 c,d,a,b,result; u8 type;
  arg1->f0=3; arg1->f4=0;
- mode=((T_fn_802897BC_arg0 *)arg0)->f10;
+ mode=arg0->f10;
  switch(mode) { case 1:type=0;result=0;break; case 2:type=1;result=-3;break; case 4:type=2;result=-3;break; default:return -4; }
  arg1->f5=type;
  arg1->f6=4; arg1->f7=0xF8; arg1->f8=1;
  arg1->fC=0x930; arg1->f10=0x992;
- a=((S802896A0 *)arg0)->f1C+0x10; b=a%2048; a=a/2048;
- arg1->f14=a; mode=0; fn_80289840(0,0,&mode,(u8*)arg1+0x18);
+ a=arg0->f1C+0x10; b=a%2048; a=a/2048;
+ arg1->f14=a; mode=0; fn_80289840(0,0,&mode,arg1->f18);
  lbl_805700FC=a; lbl_805700F8=b;
- c=((S802896A0 *)arg0)->f20+0x56230; d=c%2048; c=c/2048;
- arg1->f20=c; mode=0; fn_80289840(0,0,&mode,(u8*)arg1+0x24);
+ c=arg0->f20+0x56230; d=c%2048; c=c/2048;
+ arg1->f20=c; mode=0; fn_80289840(0,0,&mode,arg1->f24);
  lbl_805700F4=c; lbl_805700F0=d; return result;
 }
 

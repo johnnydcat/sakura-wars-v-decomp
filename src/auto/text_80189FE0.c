@@ -923,7 +923,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
     case 12:
     L_case12: {
         Obj80406808 *mgr; void *actor;
-        u8 *cursor;
+        Obj804053F0 *cursor;
         s32 i, i2;
         Obj80406E20 *actor2;
         s32 index;
@@ -973,8 +973,8 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
             fn_8039E28C((s32)matBase);
             fn_8039E544((s32)matBase,(u8*)actor+0xBC);
             fn_8039EA48((s32)matBase,(s32)matBase,angles.a,angles.b,angles.c);
-            for(cursor=((void *)arg0),i=0;i<3;i++,cursor+=4) {
-                actor=((Obj804053F0 *)cursor)->f88;
+            for(cursor=(Obj804053F0 *)(((void *)arg0)),i=0;i<3;i++,((u8 *)cursor)+=4) {
+                actor=cursor->f88;
                 if(actor) fn_8039E270((u8*)actor+0x150,(s32)matBase);
             }
         }

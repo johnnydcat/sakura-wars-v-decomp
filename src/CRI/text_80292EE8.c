@@ -126,7 +126,7 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
   void OSCancelAlarm(void *);
   void OSSetAlarm(void *, u64, void (*)(void));
   void fn_80293250(void);
-  extern void *lbl_8057013C;
+  extern S80293048 *lbl_8057013C;
   extern u32 lbl_80570138;
   extern u8 lbl_80570140;
   extern u8 lbl_8056F5B0;
@@ -136,7 +136,7 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
   va_list ap;
   u16 n;
   void *p;
-  void *buffer;
+  S80293048 *buffer;
   u32 delay;
   void *alarm;
   s32 d;
@@ -148,13 +148,13 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
     fn_80292FE0((s32) (*new_var), (s32) lbl_804157B8, arg0, arg1);
     fn_80292FE0((s32) lbl_8057013C, (s32) lbl_8056F5B4);
     buffer = lbl_8057013C;
-    n = ((S80293048 *)buffer)->f20;
+    n = buffer->f20;
     d = fn_80293048(buffer) - n;
     if (d < 0)
     {
       d = 0;
     }
-    ((S80293048 *)buffer)->f18 = d;
+    buffer->f18 = d;
     if (lbl_8056F5B0)
     {
       delay = lbl_80570138;
@@ -167,7 +167,7 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
         }
         alarm = lbl_8048BA60;
         OSCancelAlarm(alarm);
-        ((S80293048 *)lbl_8057013C)->f22 = 1;
+        lbl_8057013C->f22 = 1;
         if (delay)
         {
           OSSetAlarm(alarm, (u64) delay, fn_80293250);
@@ -186,9 +186,9 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
 void fn_80293250(void);
 
 void fn_80293250(void) {
-    extern void *lbl_8057013C;
+    extern S80293048 *lbl_8057013C;
     if ((void *) lbl_8057013C != NULL) {
-        ((S80293048 *)lbl_8057013C)->f22 = 0;
+        lbl_8057013C->f22 = 0;
     }
 }
 
@@ -198,5 +198,5 @@ u8 lbl_8056F5B0 = 1;
 char lbl_8056F5B4[2] = "\n";
 
 u32 lbl_80570138 = 0;
-void *lbl_8057013C = 0;
+S80293048 *lbl_8057013C = 0;
 u8 lbl_80570140 = 0;

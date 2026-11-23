@@ -131,7 +131,8 @@ typedef struct T_fn_803745D0_p T_fn_803745D0_p;
     s32 f44; \
     u8 p48[0x1C]; \
     s32 f64; \
-    u8 f68[0x74]; \
+    u8 f68[0x5C]; \
+    u8 fC4[0x18]; \
     s16 fDC; \
     s16 fDE; \
     s16 fE0;
@@ -532,7 +533,7 @@ void *fn_80373D78(Obj80439390 *arg0, void *arg1,T_fn_80373D78_src *arg2) {
         }
     }
     fn_8037EDD0(&arg0->f68, arg2->f68, 0x5C);
-    fn_8037EDD0((u8 *)arg0 + 0xC4, (u8 *)arg2 + 0xC4, 0x18);
+    fn_8037EDD0((u8 *)arg0 + 0xC4, arg2->fC4, 0x18);
     if (fn_80398380(&arg0->f68) != 0) {
         arg0->f4 |= 0x800;
     }

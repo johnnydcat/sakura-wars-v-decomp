@@ -42,9 +42,11 @@ typedef struct S8001039C { S8001039C_MEMBERS } S8001039C;
     s32 f10;
 typedef struct S80010404 { S80010404_MEMBERS } S80010404;
 /* S80010468: first parameter of fn_80010468 */
+/* one 0x18-byte entry of the task table */
+typedef struct S80010468_entry { u8 p0[0x10]; s32 f10; s32 f14; } S80010468_entry;
 #define S80010468_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    S80010468_entry *f8;
 typedef struct S80010468 { S80010468_MEMBERS } S80010468;
 /* S80010500: first parameter of fn_80010500 */
 #define S80010500_MEMBERS \
@@ -129,7 +131,7 @@ s32 fn_8000FAB4(void) {
     s32 fn_80017BB0(void);
     void fn_8000FB58(void);
     void fn_8000FD0C(void);
-    s32 fn_80010104(Obj803DFC40 *, void *, s32);
+    s32 fn_80010104(Obj803DFC40 *, s32 *, s32);
     extern s32 lbl_8056FC88;
     S8000FAB4_temp_r31 *temp_r31;
     s32 var_r30;
@@ -149,7 +151,7 @@ s32 fn_8000FAB4(void) {
     }
     obj = fn_8000D760(0x1C);
     if (obj != 0) {
-        obj = fn_80010104((Obj803DFC40 *)obj, temp_r31->f1C, var_r30);
+        obj = fn_80010104((Obj803DFC40 *)obj,(s32 *)(temp_r31->f1C), var_r30);
     }
     lbl_8056FC88 = obj;
     if (obj != 0) {
@@ -421,7 +423,7 @@ if(q) {q->v03(); arg0->fC=0;}
 }
 }
 
-s32 fn_80010104(Obj803DFC40 *arg0, void *input, s32 arg2) {
+s32 fn_80010104(Obj803DFC40 *arg0, s32 *input, s32 arg2) {
  s32 fn_80010E2C(s32,s32);
  s32 fn_8000FD50(Obj803DFC40 *arg0, s32 arg1, s32 arg2, s32 arg3);
  void fn_8001026C(Obj803DFC40 *);
@@ -437,8 +439,8 @@ s32 fn_80010104(Obj803DFC40 *arg0, void *input, s32 arg2) {
  arg0->f18=0;
  if(!(arg0->f8=(VTask *)fn_80010E2C(arg2*24,0))) goto fail;
  if(!(arg0->fC_1=fn_80010E2C(256,0))) goto fail;
- for(i=0,off=0;i<(u32)arg2;input=(u8*)input+12,off+=24,i++) {
- if(!fn_8000FD50((Obj803DFC40 *)(((s32)arg0->f8)+off), ((s32*)input)[0], ((s32*)input)[1], ((s32*)input)[2])) goto fail;
+ for(i=0,off=0;i<(u32)arg2;input=(s32 *)((u8*)input+12),off+=24,i++) {
+ if(!fn_8000FD50((Obj803DFC40 *)(((s32)arg0->f8)+off), input[0], input[1], input[2])) goto fail;
  }
  arg0->f0=(DelObj10 *)1;
  fn_8000ECA8(lbl_803B3E68);
@@ -550,11 +552,11 @@ typedef struct V_fn_80010468_arg0_f8_arg1_0x18 {
     s32 f10;
 } V_fn_80010468_arg0_f8_arg1_0x18;
 void fn_80010468(S80010468 *arg0, s32 arg1, s32 arg2) {
-    ((V_fn_80010468_arg0_f8_arg1_0x18 *)((arg0->f8 + (arg1 * 0x18))))->f10 = arg2;
+    arg0->f8[arg1].f10 = arg2;
 }
 
 s32 fn_8001047C(S80010468 *arg0, s32 arg1) {
-    return ((V_fn_80010468_arg0_f8_arg1_0x18 *)((arg0->f8 + (arg1 * 0x18))))->f10;
+    return arg0->f8[arg1].f10;
 }
 
 typedef struct V_fn_80010490_arg0_f8_arg1_0x18 {
@@ -562,11 +564,11 @@ typedef struct V_fn_80010490_arg0_f8_arg1_0x18 {
     s32 f14;
 } V_fn_80010490_arg0_f8_arg1_0x18;
 void fn_80010490(S80010468 *arg0, s32 arg1, s32 arg2) {
-    ((V_fn_80010490_arg0_f8_arg1_0x18 *)((arg0->f8 + (arg1 * 0x18))))->f14 = arg2;
+    arg0->f8[arg1].f14 = arg2;
 }
 
 s32 fn_800104A4(S80010468 *arg0, s32 arg1) {
-    return ((V_fn_80010490_arg0_f8_arg1_0x18 *)((arg0->f8 + (arg1 * 0x18))))->f14;
+    return arg0->f8[arg1].f14;
 }
 
 void fn_800104B8(Obj803DFC40 *arg0) {

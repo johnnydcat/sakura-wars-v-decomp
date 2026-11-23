@@ -59,7 +59,7 @@ s32 MWSFD_Malloc(MWPLY_OBJ *arg0, s32 arg1) {
         MWSFSVM_Error((s32) "E2053001 MWSFD_Malloc: cnt over.");
         return 0;
     }
-    ((s32 *) ((u8 *) arg0 + 0x558))[arg0->cwk_cnt] = result;
+    arg0->cwk_tbl[arg0->cwk_cnt] = (void *)result;
     arg0->cwk_cnt += 1;
     return result;
 }

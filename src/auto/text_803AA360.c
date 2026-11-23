@@ -2119,7 +2119,7 @@ s32 fn_803ACF1C(void *arg0, S803AD05C *arg1, void *arg2, s32 arg3) {
 #pragma cplusplus on
 struct VReader {
     virtual s32 read(u8 *data);
-    void *unk4;
+    struct V_fn_803AD110_reader_unk4 *unk4;
     s32 unk8;
 };
 #pragma cplusplus reset
@@ -2240,7 +2240,7 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
             return 0;
         }
     }
-    node = ((V_fn_803AD110_reader_unk4 *)reader->unk4)->f0;
+    node = reader->unk4->f0;
     if (node != NULL) {
         data = (u8 *) node + 0xC;
     } else {

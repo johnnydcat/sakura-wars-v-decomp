@@ -73,7 +73,7 @@ typedef struct V_fn_801539C8_arg0 {
     u32 f1A0;
     V_fn_80153768_arg0_a4_e a[1];
     u8 p1A8[0x18C];
-    union { void **f334; void *f334_1; };
+    union { s32 *f334; void *f334_1; };
     u32 f338;
     f32 f33C;
     s32 f340;
@@ -741,7 +741,7 @@ void fn_80154FC4(V_fn_801539C8_arg0 *arg0) {
         for (i = 0; i < arg0->f1A0; i++) {
             if (((Obj803DFE00V * *)arg0->f334)[i] != NULL) {
                 delete ((Obj803DFE00V * *)arg0->f334)[i];
-                ((s32 *)arg0->f334)[i] = zero;
+                arg0->f334[i] = zero;
             }
         }
     }

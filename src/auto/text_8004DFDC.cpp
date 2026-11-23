@@ -50,7 +50,7 @@ struct Obj803E66B8_f2C_f0 { Obj803E66B8_f2C_f0_MEMBERS };
 struct T_fn_8004E178_q { T_fn_8004E178_q_MEMBERS };
 #define T_fn_8004E178_q_f0_MEMBERS \
     u32 f0; \
-    struct T_8004DFDC_11 **f4;
+    void **f4;
 struct T_fn_8004E178_q_f0 { T_fn_8004E178_q_f0_MEMBERS };
 #define T_fn_8004E178_obj_MEMBERS \
     u8 p0[0x10]; \
@@ -232,7 +232,7 @@ void fn_8004E178(Obj803E66B8 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = ((T_8004DFDC_11 *)((void **) p->f4)[i])->f4;
+        obj = ((T_8004DFDC_11 *)p->f4[i])->f4;
         u0 = obj->f20;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
         v0 = obj->f10;

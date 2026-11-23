@@ -1222,7 +1222,7 @@ void fn_8010DC68(void) {
 
 void fn_8010DD08(Obj803FBB1C *arg0) {
     void fn_8018DF0C(void);
-    void fn_8010DFFC(Obj803FBB1C *);
+    void fn_8010DFFC(volatile Obj803FBB1C *);
     s32 fn_801CC724(s32);
     void fn_80186400(s32, f32, f32);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -1342,7 +1342,7 @@ void fn_8010DEF8(Obj803FBB1C *arg0) {
     arg0->fAC = lbl_805727A4;
 }
 
-void fn_8010DFFC(Obj803FBB1C *arg0) {
+void fn_8010DFFC(volatile Obj803FBB1C *arg0) {
     M2C_UNK fn_801C8D28(void *);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern const f32 lbl_80572780;
@@ -1359,7 +1359,7 @@ void fn_8010DFFC(Obj803FBB1C *arg0) {
 
     if (!(arg0->f4 & 1)) {
         q = arg0->f4C;
-        ((volatile Obj803FBB1C *)arg0)->f4 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        arg0->f4 |= 1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         q->fB0 |= 4;
         q = arg0->f4C;
         q->fB0 |= 0x80000000;

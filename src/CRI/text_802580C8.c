@@ -6,18 +6,15 @@
 #include "cls/Obj803D1470.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80259860_0 { u8 p0[0x18]; void (*f18)(s32, s32, s32, s32 *); u8 p1C[0x4]; void (*f20)(s32, s32, s32 *); } Vfn_80259860_0;
-typedef struct Vfn_8025975C_0 { u8 p0[0x18]; void (*f18)(void **,s32,s32,s32*); u8 p1C[0x4]; void (*f20)(void **,s32,s32*); } Vfn_8025975C_0;
-typedef struct Vfn_80259608_0 { u8 p0[0x18]; void *f18; void *f1C; void *f20; } Vfn_80259608_0;
-typedef struct Vfn_80259358_0 { u8 p0[0x18]; void *f18; u8 p1C[0x4]; void *f20; } Vfn_80259358_0;
-typedef struct Vfn_80258D30_0 { u8 p0[0x18]; void (*f18)(void *, s32, s32, void *); void (*f1C)(void *, s32, void *); void (*f20)(void *, s32, void *); } Vfn_80258D30_0;
-typedef struct Vfn_80258B68_0 { u8 p0[0x18]; void (*f18)(void*,s32,s32,void*); void (*f1C)(void*,s32,void*); void (*f20)(void*,s32,void*); } Vfn_80258B68_0;
-typedef struct Vfn_80258594_arg0 { u8 p0[0x9AC]; s32 *f9AC; } Vfn_80258594_arg0;
-typedef struct Vfn_8025821C_0 { u8 p0[0x18]; void (*f18)(void **,s32,s32,void *); void (*f1C)(void **,s32,void *); } Vfn_8025821C_0;
 /* S_criProcess8026E334_802580C8: first parameter of criProcess8026E334 */
 /* S802581F8: first parameter of fn_802581F8, fn_80258594, fn_80258B68, fn_80259508 (merged: same object) */
+/* a joint the analyzer copies chunks of one kind to, with a callback */
+typedef struct SfhSjEnt { SJ sj; void (*cb)(void *, s32); void *arg; } SfhSjEnt;
 #define S802581F8_MEMBERS \
-    u8 p0[0x9AC]; \
+    u8 p0[0x300]; \
+    u8 f300[0x40]; \
+    u8 f340[0x40]; \
+    u8 p380[0x62C]; \
     s8 *f9AC; \
     u8 p9B0[0x1AC]; \
     u32 fB5C; \
@@ -55,12 +52,12 @@ typedef struct Vfn_8025821C_0 { u8 p0[0x18]; void (*f18)(void **,s32,s32,void *)
     s32 fD04; \
     s32 fD08; \
     u8 pD0C[0x20]; \
-    u32 fD2C; \
-    u8 pD30[0x8]; \
+    SJCK fD2C; \
+    u8 pD34[0x4]; \
     s32 fD38; \
     u8 pD3C[0x1C]; \
     s32 fD58; \
-    u8 pD5C[0x30]; \
+    SfhSjEnt fD5C[4]; \
     s32 fD8C; \
     s32 fD90; \
     s32 fD94; \
@@ -74,35 +71,17 @@ typedef struct S802581F8 { S802581F8_MEMBERS } S802581F8;
     s32 fCFC;
 typedef struct S802584D4 { S802584D4_MEMBERS } S802584D4;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_802581CC_p T_fn_802581CC_p;
-typedef struct T_fn_802584D4_arg1 T_fn_802584D4_arg1;
-typedef struct T_fn_80259358_self T_fn_80259358_self;
-#define T_fn_802581CC_p_MEMBERS \
-    u8 p0[0xD5C]; \
-    s32 fD5C; \
-    s32 fD60; \
-    s32 fD64;
-struct T_fn_802581CC_p { T_fn_802581CC_p_MEMBERS };
-#define T_fn_802584D4_arg1_MEMBERS \
-    s32 f0; \
-    s32 f4;
-struct T_fn_802584D4_arg1 { T_fn_802584D4_arg1_MEMBERS };
-#define T_fn_80259358_self_MEMBERS \
-    u8 p0[0xD58]; \
-    s32 fD58; \
-    u8 pD5C[0x30]; \
-    s32 fD8C; \
-    s32 fD90; \
-    s32 fD94;
-struct T_fn_80259358_self { T_fn_80259358_self_MEMBERS };
+
+/* decoder function tables: [row: 0 = not 3, 1 = 3][mode] */
+typedef struct { void (*fn[2][5])(void *); } Unk802580C8Entry;
 
 #pragma push
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-u8 table802580C8B[0x50];
-u8 table802580C8C[0x28];
-u8 table802580C8D[0x28];
-u8 table802580C8E[0x28];
+Unk802580C8Entry lbl_80471E28[1];
+Unk802580C8Entry table802580C8B[2];
+Unk802580C8Entry table802580C8C[1];
+Unk802580C8Entry table802580C8D[1];
+Unk802580C8Entry table802580C8E[1];
 
 #pragma pop
 
@@ -110,23 +89,13 @@ M2C_UNK memcpy();
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
 
-typedef struct {
-    s32 start;
-    s32 size;
-} BufRange;
-
-typedef struct {
-    u8 pad[0xD2C];
-    BufRange range;
-} CriBufferOwner;
 
 s32 strncmp(void *str1, s8 *str2, s32 n);
 
 s32 SJMEM_Create(s32 arg0, s32 arg1);
 
-void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
+void SJ_SplitChunk(SJCK *src, s32 max, SJCK *out, SJCK *rest);
 
 #pragma use_lmw_stmw on
 
@@ -149,36 +118,35 @@ void fn_802580C8(void) {
     extern void fn_8025E3FC();
     extern void fn_8025ED50();
     extern void fn_8025F704();
-    extern u8 lbl_80471E28[];
 
-    memset(&((Unk802580C8Entry*)lbl_80471E28)[0], 0, 0x28);
-    memset(((Unk802580C8Entry*)table802580C8B), 0, 0x50);
-    memset(((Unk802580C8Entry*)table802580C8C), 0, 0x28);
-    memset(((Unk802580C8Entry*)table802580C8D), 0, 0x28);
-    memset(((Unk802580C8Entry*)table802580C8E), 0, 0x28);
+    memset(lbl_80471E28, 0, 0x28);
+    memset(table802580C8B, 0, 0x50);
+    memset(table802580C8C, 0, 0x28);
+    memset(table802580C8D, 0, 0x28);
+    memset(table802580C8E, 0, 0x28);
 
-    ((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
-    ((Unk802580C8Entry*)lbl_80471E28)[0].unk8 = fn_8025ED50;
-    ((Unk802580C8Entry*)lbl_80471E28)[0].unkC = fn_8025F704;
-    ((Unk802580C8Entry*)table802580C8B)[0].unk4 = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8B)[0].unk8 = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8B)[0].unkC = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8B)[0].unk10 = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8B)[1].unk4 = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8B)[1].unk8 = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8B)[1].unkC = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8B)[1].unk10 = fn_8025DFF0;
-    ((Unk802580C8Entry*)table802580C8C)->unk8 = fn_8025E1F4;
-    ((Unk802580C8Entry*)table802580C8C)->unkC = fn_8025E1F4;
-    ((Unk802580C8Entry*)table802580C8D)->unkC = fn_8025E2F8;
-    ((Unk802580C8Entry*)table802580C8E)->unkC = fn_8025E3FC;
+    lbl_80471E28[0].fn[0][1] = fn_8025ED50;
+    lbl_80471E28[0].fn[0][2] = fn_8025ED50;
+    lbl_80471E28[0].fn[0][3] = fn_8025F704;
+    table802580C8B[0].fn[0][1] = fn_8025DFF0;
+    table802580C8B[0].fn[0][2] = fn_8025DFF0;
+    table802580C8B[0].fn[0][3] = fn_8025DFF0;
+    table802580C8B[0].fn[0][4] = fn_8025DFF0;
+    table802580C8B[1].fn[0][1] = fn_8025DFF0;
+    table802580C8B[1].fn[0][2] = fn_8025DFF0;
+    table802580C8B[1].fn[0][3] = fn_8025DFF0;
+    table802580C8B[1].fn[0][4] = fn_8025DFF0;
+    table802580C8C[0].fn[0][2] = fn_8025E1F4;
+    table802580C8C[0].fn[0][3] = fn_8025E1F4;
+    table802580C8D[0].fn[0][3] = fn_8025E2F8;
+    table802580C8E[0].fn[0][3] = fn_8025E3FC;
 }
 
-void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *p = (u8 *)arg0 + (arg1 * 0xC);
-    ((T_fn_802581CC_p *)p)->fD5C = arg2;
-    ((T_fn_802581CC_p *)p)->fD60 = arg3;
-    ((T_fn_802581CC_p *)p)->fD64 = arg4;
+void fn_802581CC(S802581F8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    SfhSjEnt *p = &arg0->fD5C[arg1];
+    p->sj = (SJ)arg2;
+    p->cb = (void (*)(void *, s32))arg3;
+    p->arg = (void *)arg4;
 }
 
 void fn_802581E4(S802581E4 *arg0, s32 arg1, s32 arg2) {
@@ -197,40 +165,40 @@ void fn_802581F8(S802581F8 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 s32 fn_8025821C(s32 arg0p,void *arg1p) {
-void *arg0=(void*)arg0p;
+S802581F8 *arg0 = (S802581F8 *)((void*)arg0p);
 s32 fn_8025A390();
-s32 fn_802584D4(S802584D4 *,void *);
+s32 fn_802584D4(S802584D4 *,SJCK *);
 s32 fn_80260998();
-s32 fn_8025975C(S80256B18 *,s32,void **);
-s32 fn_80258594(S802581F8 *,void **);
-s32 fn_80258B68(S802581F8 *,void **);
-s32 fn_80258D30(Obj803D1470 *,void **);
-s32 fn_80259190(CriBufferOwner *,void **);
-s32 fn_80259260(CriBufferOwner *,void **);
-BufRange range,copy;
+s32 fn_8025975C(S80256B18 *,s32,SJ);
+s32 fn_80258594(S802581F8 *,SJ);
+s32 fn_80258B68(S802581F8 *,SJ);
+s32 fn_80258D30(Obj803D1470 *,SJ);
+s32 fn_80259190(S802581F8 *,SJ);
+s32 fn_80259260(S802581F8 *,SJ);
+SJCK range,copy;
 s32 ret,last,kind;
-void **arg1=(void**)arg1p;
-if(fn_8025A390(arg0)) return fn_80257BE8(NULL,0xFF03020C);
-((S802581F8 *)arg0)->fD94=0;
-((Vfn_8025821C_0 *)(*arg1))->f18(arg1,1,0x7FFFFFFF,&range);
-((Vfn_8025821C_0 *)(*arg1))->f1C(arg1,1,&range);
+SJ arg1=(SJ)arg1p;
+if(fn_8025A390(((void *)arg0))) return fn_80257BE8(NULL,0xFF03020C);
+arg0->fD94=0;
+SJ_GetChunk(arg1,1,0x7FFFFFFF,&range);
+SJ_UngetChunk(arg1,1,&range);
 copy=range;
-if(fn_802584D4(arg0,&copy)==2) return fn_80260998(arg0,arg1);
+if(fn_802584D4(((void *)arg0),&copy)==2) return fn_80260998(((void *)arg0),arg1);
 last=0;
 for(;;) {
-ret=fn_8025975C(arg0,-1,arg1);
-if(ret) return fn_80257BE8(arg0,ret);
-((Vfn_8025821C_0 *)(*arg1))->f18(arg1,1,0x7FFFFFFF,&range);
-((Vfn_8025821C_0 *)(*arg1))->f1C(arg1,1,&range);
-if(range.size<4) kind=0; else kind=fn_802573D0((u8*)range.start);
+ret=fn_8025975C(((void *)arg0),-1,arg1);
+if(ret) return fn_80257BE8(((void *)arg0),ret);
+SJ_GetChunk(arg1,1,0x7FFFFFFF,&range);
+SJ_UngetChunk(arg1,1,&range);
+if(range.len<4) kind=0; else kind=fn_802573D0(range.data);
 if(!kind || (kind&3)) break;
 if(kind&0x80) { ret=-2; break; }
 switch(kind) {
-case 0x40: last=0x40; fn_80258594(arg0,arg1); break;
-case 8: last=8; fn_80258B68(arg0,arg1); break;
-case 4: last=4; fn_80258D30(arg0,arg1); break;
-case 0x10: ((s32(*)(void*,void**,s32))fn_80259190)(arg0,arg1,last); break;
-case 0x20: ((s32(*)(void*,void**,s32))fn_80259260)(arg0,arg1,last); break;
+case 0x40: last=0x40; fn_80258594(((void *)arg0),arg1); break;
+case 8: last=8; fn_80258B68(((void *)arg0),arg1); break;
+case 4: last=4; fn_80258D30(((void *)arg0),arg1); break;
+case 0x10: ((s32(*)(void*,SJ,s32))fn_80259190)(((void *)arg0),arg1,last); break;
+case 0x20: ((s32(*)(void*,SJ,s32))fn_80259260)(((void *)arg0),arg1,last); break;
 }
 }
 return ret;
@@ -251,9 +219,9 @@ s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2) {
     return ret;
 }
 
-s32 fn_802584D4(S802584D4 *arg0, void *arg1);
+s32 fn_802584D4(S802584D4 *arg0, SJCK *arg1);
 
-s32 fn_802584D4(S802584D4 *arg0, void *arg1) {
+s32 fn_802584D4(S802584D4 *arg0, SJCK *arg1) {
     s32 fn_802573D0();
     s32 fn_80257470(s32, s32, M2C_UNK);
     s32 temp_r0;
@@ -265,12 +233,12 @@ s32 fn_802584D4(S802584D4 *arg0, void *arg1) {
     if (temp_r0 != 0) {
         return temp_r0;
     }
-    temp_r3 = fn_80257470(((T_fn_802584D4_arg1 *)arg1)->f0, ((T_fn_802584D4_arg1 *)arg1)->f4, 0x40);
+    temp_r3 = fn_80257470((s32)arg1->data, arg1->len, 0x40);
     if (temp_r3 == 0) {
         return arg0->fCFC;
     }
     temp_r3_2 = temp_r3 + 4;
-    if (fn_80257470(temp_r3_2, ((T_fn_802584D4_arg1 *)arg1)->f4 - (temp_r3_2 - ((T_fn_802584D4_arg1 *)arg1)->f0), -1) == 0) {
+    if (fn_80257470(temp_r3_2, arg1->len - (temp_r3_2 - (s32)arg1->data), -1) == 0) {
         return arg0->fCFC;
     }
     temp_r3_3 = fn_802573D0();
@@ -283,15 +251,15 @@ s32 fn_802584D4(S802584D4 *arg0, void *arg1) {
 }
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 fn_80258594(S802581F8 *arg0, void **arg1);
+s32 fn_80258594(S802581F8 *arg0, SJ arg1);
 
-s32 fn_80258594(S802581F8 *arg0, void **arg1) {
-    void SJ_SplitChunk(BufRange *, s32, BufRange *, BufRange *);
+s32 fn_80258594(S802581F8 *arg0, SJ arg1) {
+    void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
     void fn_802864A0(s32 *, s32 *, u32);
     void fn_80286564(void *, s32, u32);
     extern s32 *lbl_80471DE8[];
     extern s32 *lbl_80471DF4[];
-    BufRange sp8;
+    SJCK sp8;
     u32 next;
     s32 bits;
     u32 acc;
@@ -305,13 +273,13 @@ s32 fn_80258594(S802581F8 *arg0, void **arg1) {
     arg0->fD58 = 1;
     arg0->fD00 = 0;
     arg0->fD38 = 0;
-    ((Vfn_80258594_arg0 *)arg0)->f9AC = lbl_80471DE8[2];
+    arg0->f9AC = (s8 *)lbl_80471DE8[2];
     arg0->fB90++;
     arg0->fD9C = 0;
     arg0->fDA0 = 0;
     arg0->fBC4 = 0;
-    ((Vfn_80258D30_0 *)(*arg1))->f18(arg1, 1, 0x7FFFFFFF, (u8 *) arg0 + 0xD2C);
-    addr = arg0->fD2C;
+    SJ_GetChunk(arg1, 1, 0x7FFFFFFF, &arg0->fD2C);
+    addr = (u32)arg0->fD2C.data;
     aligned = (u32 *) (addr & ~3);
     first = aligned[1];
     bits = (addr - (u32) aligned) * 8;
@@ -461,10 +429,10 @@ s32 fn_80258594(S802581F8 *arg0, void **arg1) {
                 acc = acc << 8;
                 bits += 8;
             }
-            *((u8 *) arg0 + arg0->f9AC[i] + 0x300) = b;
+            arg0->f300[arg0->f9AC[i]] = b;
         }
     } else {
-        fn_802864A0((s32 *) ((u8 *) arg0 + 0x300), lbl_80471DF4[2], 0x10);
+        fn_802864A0((s32 *) arg0->f300, lbl_80471DF4[2], 0x10);
     }
     v = acc >> 0x1F;
     if (bits == 0x1F) {
@@ -493,10 +461,10 @@ s32 fn_80258594(S802581F8 *arg0, void **arg1) {
                 acc = acc << 8;
                 bits += 8;
             }
-            *((u8 *) arg0 + arg0->f9AC[i] + 0x340) = b;
+            arg0->f340[arg0->f9AC[i]] = b;
         }
     } else {
-        fn_80286564((u8 *) arg0 + 0x340, 0x10101010, 0x10);
+        fn_80286564(arg0->f340, 0x10101010, 0x10);
     }
     arg0->fB64 = (((s32)arg0->fB5C) + 0xF) >> 4;
     arg0->fB68 = (((s32)arg0->fB60) + 0xF) >> 4;
@@ -505,22 +473,22 @@ s32 fn_80258594(S802581F8 *arg0, void **arg1) {
     arg0->fBA8 = ((s32)arg0->fC4C);
     arg0->fBB5 = ((s32)arg0->fC44);
     arg0->fBB6 = ((s32)arg0->fC50);
-    SJ_SplitChunk((BufRange *) ((u8 *) arg0 + 0xD2C), (u32) p + ((bits + 7) >> 3) - 8 - arg0->fD2C, (BufRange *) ((u8 *) arg0 + 0xD2C), &sp8);
-    ((Vfn_80258D30_0 *)(*arg1))->f20(arg1, 0, (u8 *) arg0 + 0xD2C);
-    ((Vfn_80258D30_0 *)(*arg1))->f1C(arg1, 1, &sp8);
+    SJ_SplitChunk(&arg0->fD2C, (u32) p + ((bits + 7) >> 3) - 8 - (u32)arg0->fD2C.data, &arg0->fD2C, &sp8);
+    SJ_PutChunk(arg1, 0, &arg0->fD2C);
+    SJ_UngetChunk(arg1, 1, &sp8);
     return 0;
 }
 
-s32 fn_80258B68(S802581F8 *arg0, void **arg1);
+s32 fn_80258B68(S802581F8 *arg0, SJ arg1);
 
-s32 fn_80258B68(S802581F8 *arg0, void **arg1) {
+s32 fn_80258B68(S802581F8 *arg0, SJ arg1) {
  
- BufRange out; u32 next; s32 bits; u32 word; u32 *p; u32 value; u32 *aligned; u32 first; u32 addr;
+ SJCK out; u32 next; s32 bits; u32 word; u32 *p; u32 value; u32 *aligned; u32 first; u32 addr;
  arg0->fD58=2;
  arg0->fB8C++;
  arg0->fD9C=0; arg0->fDA0=0; arg0->fBC4=0;
- ((Vfn_80258B68_0 *)(*arg1))->f18(arg1,1,0x7FFFFFFF,(u8*)arg0+0xD2C);
- addr=arg0->fD2C; aligned=(u32*)(addr&~3);
+ SJ_GetChunk(arg1, 1,0x7FFFFFFF,&arg0->fD2C);
+ addr=(u32)arg0->fD2C.data; aligned=(u32*)(addr&~3);
  first=aligned[1]; bits=(addr-(u32)aligned)*8;
  if(bits!=0) first<<=bits;
  next=aligned[2]; p=aligned+3;
@@ -539,19 +507,19 @@ s32 fn_80258B68(S802581F8 *arg0, void **arg1) {
  if(bits==31) {word=next;bits=0;p++;} else {word<<=1;bits++;}
  arg0->fC58=word>>31;
  if(bits==31) {bits=0;p++;} else bits++;
- SJ_SplitChunk((BufRange*)((u8*)arg0+0xD2C),((u32)p+((bits+7)>>3)-8)-arg0->fD2C,(BufRange*)((u8*)arg0+0xD2C),&out);
- ((Vfn_80258B68_0 *)(*arg1))->f20(arg1,0,(u8*)arg0+0xD2C);
- ((Vfn_80258B68_0 *)(*arg1))->f1C(arg1,1,&out);
+ SJ_SplitChunk(&arg0->fD2C,((u32)p+((bits+7)>>3)-8)-(u32)arg0->fD2C.data,&arg0->fD2C,&out);
+ SJ_PutChunk(arg1, 0,&arg0->fD2C);
+ SJ_UngetChunk(arg1, 1,&out);
  return 0;
 }
 
-s32 fn_80258D30(Obj803D1470 *arg0, void **arg1);
+s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1);
 
-s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
+s32 fn_80258D30(Obj803D1470 *arg0, SJ arg1)
 {
-  void SJ_SplitChunk(BufRange *, s32, BufRange *, BufRange *);
+  void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
   extern const u32 lbl_803D1470[6];
-  BufRange sp8;
+  SJCK sp8;
   u32 next;
   s32 bits;
   u32 acc;
@@ -572,7 +540,7 @@ s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
   s32 col;
   u32 bBase;
   arg0->fD58 = 3;
-  (((Vfn_80258D30_0 *)((*arg1)))->f18)(arg1, 1, 0x7FFFFFFF, ((u8 *) arg0) + 0xD2C);
+  SJ_GetChunk(arg1, 1, 0x7FFFFFFF, (SJCK *)&arg0->fD2C);
   addr = arg0->fD2C;
   aligned = (u32 *) (addr & (~3));
   first = aligned[1];
@@ -756,12 +724,12 @@ s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
   rowOff = sel * 0x14;
   tableIndex = idx + rowOff;
   bBase = (u32) table802580C8B;
-  arg0->fC64 = *((void (**)(void *))(lbl_80471E28 + tableIndex));
+  arg0->fC64 = *((void (**)(void *))((u8 *)lbl_80471E28 + tableIndex));
   arg0->fC70 = *((void (**)(void *)) ((rowOff + (col * 0x28)) + (idx + bBase)));
-  arg0->fC78 = *((void (**)(void *)) (table802580C8D + tableIndex));
-  cValue = *((void (**)(void *)) (table802580C8C + tableIndex));
+  arg0->fC78 = *((void (**)(void *)) ((u8 *)table802580C8D + tableIndex));
+  cValue = *((void (**)(void *)) ((u8 *)table802580C8C + tableIndex));
   arg0->fC7C = cValue;
-  arg0->fC80 = *((void (**)(void *)) (table802580C8E + tableIndex));
+  arg0->fC80 = *((void (**)(void *)) ((u8 *)table802580C8E + tableIndex));
   arg0->fC74 = cValue;
   for (;;)
   {
@@ -792,66 +760,60 @@ s32 fn_80258D30(Obj803D1470 *arg0, void **arg1)
     }
   }
 
-  SJ_SplitChunk((BufRange *) (((u8 *) arg0) + 0xD2C), ((((u32) p) + ((bits + 7) >> 3)) - 8) - (arg0->fD2C), (BufRange *) (((u8 *) arg0) + 0xD2C), &sp8);
-  (((Vfn_80258D30_0 *)((*arg1)))->f20)(arg1, 0, ((u8 *) arg0) + 0xD2C);
-  (((Vfn_80258D30_0 *)((*arg1)))->f1C)(arg1, 1, &sp8);
+  SJ_SplitChunk((SJCK *)&arg0->fD2C, ((((u32) p) + ((bits + 7) >> 3)) - 8) - (arg0->fD2C), (SJCK *)&arg0->fD2C, &sp8);
+  SJ_PutChunk(arg1, 0, (SJCK *)&arg0->fD2C);
+  SJ_UngetChunk(arg1, 1, &sp8);
   return 0;
 }
 
 #pragma global_optimizer reset
-s32 fn_80259190(CriBufferOwner *arg0, void **arg1);
+s32 fn_80259190(S802581F8 *arg0, SJ arg1);
 
-s32 fn_80259190(CriBufferOwner *arg0, void **arg1) {
-s32 fn_80259608(s32);
-BufRange rest;
+s32 fn_80259190(S802581F8 *arg0, SJ arg1) {
+s32 fn_80259608(SJ);
+SJCK rest;
 s32 ptr, aligned;
-((void (*)(void *,s32,s32,void *))((Vfn_80259608_0 *)(*arg1))->f18)(arg1,1,0x7FFFFFFF,&arg0->range);
-ptr=arg0->range.start;
+SJ_GetChunk(arg1,1,0x7FFFFFFF,&arg0->fD2C);
+ptr=(s32)arg0->fD2C.data;
 aligned=ptr&~3;
-SJ_SplitChunk((BufRange *)(&arg0->range),aligned+(((ptr-aligned)*8+7)>>3)+4-ptr,(BufRange *)(&arg0->range),&rest);
-((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f20)(arg1,0,&arg0->range);
-((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f1C)(arg1,1,&rest);
-fn_80259608((s32)arg1);
+SJ_SplitChunk(&arg0->fD2C,aligned+(((ptr-aligned)*8+7)>>3)+4-ptr,&arg0->fD2C,&rest);
+SJ_PutChunk(arg1,0,&arg0->fD2C);
+SJ_UngetChunk(arg1,1,&rest);
+fn_80259608(arg1);
 return 0;
 }
 
-s32 fn_80259260(CriBufferOwner *arg0, void **arg1);
+s32 fn_80259260(S802581F8 *arg0, SJ arg1);
 
-s32 fn_80259260(CriBufferOwner *arg0, void **arg1) {
-s32 fn_80259608(s32);
+s32 fn_80259260(S802581F8 *arg0, SJ arg1) {
+s32 fn_80259608(SJ);
 s32 fn_80259358();
-BufRange rest;
+SJCK rest;
 s32 ptr, aligned, result;
-((void (*)(void *,s32,s32,void *))((Vfn_80259608_0 *)(*arg1))->f18)(arg1,1,0x7FFFFFFF,&arg0->range);
-ptr=arg0->range.start;
+SJ_GetChunk(arg1,1,0x7FFFFFFF,&arg0->fD2C);
+ptr=(s32)arg0->fD2C.data;
 aligned=ptr&~3;
-result=fn_80259358(arg0,ptr,arg0->range.size);
-SJ_SplitChunk(&arg0->range,aligned+(((ptr-aligned)*8+7)>>3)+4-arg0->range.start,&arg0->range,&rest);
-((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f20)(arg1,0,&arg0->range);
-((void (*)(void *,s32,void *))((Vfn_80259608_0 *)(*arg1))->f1C)(arg1,1,&rest);
-fn_80259608((s32)arg1);
+result=fn_80259358(arg0,ptr,arg0->fD2C.len);
+SJ_SplitChunk(&arg0->fD2C,aligned+(((ptr-aligned)*8+7)>>3)+4-(s32)arg0->fD2C.data,&arg0->fD2C,&rest);
+SJ_PutChunk(arg1,0,&arg0->fD2C);
+SJ_UngetChunk(arg1,1,&rest);
+fn_80259608(arg1);
 return result;
 }
 
-s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
+s32 fn_80259358(S802581F8 *arg0, s32 arg1, s32 arg2);
 
-s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2)
+s32 fn_80259358(S802581F8 *arg0, s32 arg1, s32 arg2)
 {
   s32 fn_802573D0(u8 *);
-  s32 fn_80259508(void *, u8 *, s32);
+  s32 fn_80259508(S802581F8 *, u8 *, s32);
   M2C_UNK memcpy();
-  struct Ent
-  {
-    void *obj;
-    void (*cb)(void *, s32);
-    void *arg;
-  };
-  BufRange sp10;
-  BufRange sp8;
-  void *obj;
+  SJCK sp10;
+  SJCK sp8;
+  SJ obj;
   s32 i;
   u8 *buf;
-  u8 *self;
+  S802581F8 *self;
   struct 
   {
     s32 value;
@@ -865,13 +827,13 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2)
     s32 value;
   } found;
   s32 size;
-  self = (u8 *) arg0;
+  self = arg0;
   buf = (u8 *) arg1;
   ret.value = 0;
   found.value = 0;
   ret.value = found.value;
   i = 4;
-  n.value = ((T_fn_80259358_self *)self)->fD58;
+  n.value = self->fD58;
   while (i < (arg2 - 3))
   {
     if (fn_802573D0(buf + i) != 0)
@@ -889,32 +851,32 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2)
   {
     found.value = fn_80259508(self, buf, i);
   }
-  obj = ((struct Ent *) (self + 0xD5C))[n.value].obj;
+  obj = self->fD5C[n.value].sj;
   if (obj != NULL)
   {
-    ((void (*)(void *, s32, s32, BufRange *)) (((Vfn_80259358_0 *)((*((void **) obj))))->f18))(obj, 0, i, &sp10);
-    memcpy(sp10.start, buf, sp10.size);
-    ((void (*)(void *, s32, BufRange *)) (((Vfn_80259358_0 *)((*((void **) obj))))->f20))(obj, 1, &sp10);
-    if (sp10.size < i)
+    SJ_GetChunk(obj, 0, i, &sp10);
+    memcpy(sp10.data, buf, sp10.len);
+    SJ_PutChunk(obj, 1, &sp10);
+    if (sp10.len < i)
     {
-      ((void (*)(void *, s32, s32, BufRange *)) (((Vfn_80259358_0 *)((*((void **) obj))))->f18))(obj, 0, i - sp10.size, &sp8);
-      memcpy(sp8.start, buf + sp10.size, sp8.size);
-      ((void (*)(void *, s32, BufRange *)) (((Vfn_80259358_0 *)((*((void **) obj))))->f20))(obj, 1, &sp8);
+      SJ_GetChunk(obj, 0, i - sp10.len, &sp8);
+      memcpy(sp8.data, buf + sp10.len, sp8.len);
+      SJ_PutChunk(obj, 1, &sp8);
     }
-    if (((struct Ent *) (self + 0xD5C))[n.value].cb != NULL)
+    if (self->fD5C[n.value].cb != NULL)
     {
-      ((struct Ent *) (self + 0xD5C))[n.value].cb(((struct Ent *) (self + 0xD5C))[n.value].arg, n.value);
+      self->fD5C[n.value].cb(self->fD5C[n.value].arg, n.value);
     }
   }
-  if ((n.value == 3) && ((((T_fn_80259358_self *)self)->fD8C) != 0))
+  if ((n.value == 3) && ((self->fD8C) != 0))
   {
-    size = ((T_fn_80259358_self *)self)->fD90;
+    size = self->fD90;
     if (i < size)
     {
       size = i;
     }
-    ((T_fn_80259358_self *)self)->fD94 = size;
-    memcpy(((T_fn_80259358_self *)self)->fD8C, buf, size);
+    self->fD94 = size;
+    memcpy(self->fD8C, buf, size);
   }
   if (found.value != 0)
   {
@@ -923,9 +885,9 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2)
   return ret.value;
 }
 
-s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2);
+s32 fn_80259508(S802581F8 *arg0, u8 *arg1, s32 arg2);
 
-s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
+s32 fn_80259508(S802581F8 *arg0, u8 *arg1, s32 arg2) {
  s32 strncmp(void *, s8 *, s32);
  s32 atoi(u8 *);
  extern s8 lbl_803D1488[16];
@@ -936,54 +898,54 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  for (i = 0; i < arg2 - 4; i++) {
   p = &i[arg1 + 4];
   if (strncmp(p, lbl_803D1488, 7) == 0) {
-   if (atoi(p + 0x10) == 0) ((S802581F8 *)arg0)->fD38 = 0;
-   else ((S802581F8 *)arg0)->fD38 = 3;
+   if (atoi(p + 0x10) == 0) arg0->fD38 = 0;
+   else arg0->fD38 = 3;
   }
   if (strncmp(p, lbl_803D1488 + 8, 7) == 0) {
-   ((S802581F8 *)arg0)->fD00 = atoi(p + 0x10);
-   ((S802581F8 *)arg0)->fD04 = atoi(p + 0x18);
-   ((S802581F8 *)arg0)->fD08 = atoi(p + 0x20);
+   arg0->fD00 = atoi(p + 0x10);
+   arg0->fD04 = atoi(p + 0x18);
+   arg0->fD08 = atoi(p + 0x20);
   }
   if (fn_802573D0(p) != 0) break;
  }
- if (((S802581F8 *)arg0)->fD00 == 8) ret = -1;
- if (((S802581F8 *)arg0)->fD00 == 9) ret = -1;
+ if (arg0->fD00 == 8) ret = -1;
+ if (arg0->fD00 == 9) ret = -1;
  return ret;
 }
 
-s32 fn_80259608(s32 arg0);
+s32 fn_80259608(SJ arg0);
 
-s32 fn_80259608(s32 arg0) {
-BufRange range,rest;
+s32 fn_80259608(SJ arg0) {
+SJCK range,rest;
 s32 found,result;
 for(;;) {
-((void (*)(s32,s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f18)(arg0,1,0x7FFFFFFF,&range);
-if(range.size<4) {
-((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f1C)(arg0,1,&range);
+SJ_GetChunk(arg0,1,0x7FFFFFFF,&range);
+if(range.len<4) {
+SJ_UngetChunk(arg0,1,&range);
 result=0;
 break;
 }
-found=fn_80257470(range.start,range.size,-1);
+found=fn_80257470((s32)range.data,range.len,-1);
 if(!found) {
-SJ_SplitChunk(&range,range.size-3,&range,&rest);
-((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f20)(arg0,0,&range);
-((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f1C)(arg0,1,&rest);
+SJ_SplitChunk(&range,range.len-3,&range,&rest);
+SJ_PutChunk(arg0,0,&range);
+SJ_UngetChunk(arg0,1,&rest);
 continue;
 }
 result=fn_802573D0((u8 *)found);
-SJ_SplitChunk(&range,found-range.start,&range,&rest);
-((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f20)(arg0,0,&range);
-((void (*)(s32,s32,void *))((Vfn_80259608_0 *)(*(void **)arg0))->f1C)(arg0,1,&rest);
+SJ_SplitChunk(&range,found-(s32)range.data,&range,&rest);
+SJ_PutChunk(arg0,0,&range);
+SJ_UngetChunk(arg0,1,&rest);
 break;
 }
 return result;
 }
 
-s32 fn_8025975C(S80256B18 *arg0, s32 arg1, void **arg2);
+s32 fn_8025975C(S80256B18 *arg0, s32 arg1, SJ arg2);
 
-s32 fn_8025975C(S80256B18 *arg0, s32 arg1, void **arg2) {
-s32 fn_80259608(s32);
-s32 pair[2];
+s32 fn_8025975C(S80256B18 *arg0, s32 arg1, SJ arg2) {
+s32 fn_80259608(SJ);
+SJCK pair;
 s32 status;
 s32 result;
 s32 active=arg0->fB14;
@@ -997,22 +959,22 @@ arg0->fBEC++;
 result=-3;
 if(!active) result=-2;
 do {
-status=fn_80259608((s32)arg2);
+status=fn_80259608(arg2);
 if(!status) break;
 if(status&arg1) {result=0;break;}
-((Vfn_8025975C_0 *)(*arg2))->f18(arg2,1,4,pair);
-((Vfn_8025975C_0 *)(*arg2))->f20(arg2,0,pair);
-} while(pair[1]==4);
+SJ_GetChunk(arg2,1,4,&pair);
+SJ_PutChunk(arg2,0,&pair);
+} while(pair.len==4);
 return result;
 }
 
-s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2) {
-    s32 sp8[4];
+s32 fn_80259860(SJ arg0, s32 arg1, s32 arg2) {
+    SJCK sp8[2];
     s32 flag = (u32)__cntlzw(arg1) >> 5;
 
-    ((Vfn_80259860_0 *)(*(void **) arg0))->f18(arg0, arg1, arg2, sp8);
-    ((Vfn_80259860_0 *)(*(void **) arg0))->f20(arg0, flag, sp8);
-    return sp8[1];
+    SJ_GetChunk(arg0, arg1, arg2, sp8);
+    SJ_PutChunk(arg0, flag, sp8);
+    return sp8[0].len;
 }
 
 void fn_802864A0(s32*,s32*,u32);

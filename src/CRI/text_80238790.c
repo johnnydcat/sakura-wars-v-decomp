@@ -5,33 +5,12 @@
 /* T_S_criProcess8026E334_80238790_20AC: what S_criProcess8026E334_80238790.f20AC points to (struct conversion, step 5) */
 /* S_criProcess8026E334_80238790: first parameter of criProcess8026E334 */
 /* S80239304: first parameter of fn_80239304 */
-#define S80239304_MEMBERS \
-    u8 p0[0x180]; \
-    f32 f180; \
-    u8 p184[0x7C]; \
-    f32 f200; \
-    u8 p204[0x17C]; \
-    f32 f380; \
-    u8 p384[0x7C]; \
-    f32 f400; \
-    u8 p404[0x17C]; \
-    f32 f580; \
-    u8 p584[0x7C]; \
-    f32 f600; \
-    u8 p604[0x17C]; \
-    f32 f780; \
-    u8 p784[0x7C]; \
-    f32 f800; \
-    u8 p804[0x17C]; \
-    f32 f980; \
-    u8 p984[0x7C]; \
-    f32 fA00;
-typedef struct S80239304 { S80239304_MEMBERS } S80239304;
 /* S8023A148: first parameter of fn_8023A148 */
 #define S8023A148_MEMBERS \
-    u8 p0[0xC]; \
+    s32 w[3]; /* w[1 + channel]: write position in buf[channel] */ \
     s32 fC; \
-    s32 f10;
+    s32 f10; \
+    u8 buf[2][0x1000];
 typedef struct S8023A148 { S8023A148_MEMBERS } S8023A148;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8023A148_slot T_fn_8023A148_slot;
@@ -360,16 +339,16 @@ void fn_80239304(f32 *arg0, f32 *arg1, s16 *arg2) {
     do {
         sum = c[0];
         sum += arg1[0] * arg0[0];
-        sum += arg1[1] * ((S80239304 *)arg0)->f180;
-        sum += arg1[2] * ((S80239304 *)arg0)->f200;
-        sum += arg1[3] * ((S80239304 *)arg0)->f380;
-        sum += arg1[4] * ((S80239304 *)arg0)->f400;
-        sum += arg1[5] * ((S80239304 *)arg0)->f580;
-        sum += arg1[6] * ((S80239304 *)arg0)->f600;
-        sum += arg1[7] * ((S80239304 *)arg0)->f780;
-        sum += arg1[8] * ((S80239304 *)arg0)->f800;
-        sum += arg1[9] * ((S80239304 *)arg0)->f980;
-        sum += arg1[10] * ((S80239304 *)arg0)->fA00;
+        sum += arg1[1] * arg0[0x60];
+        sum += arg1[2] * arg0[0x80];
+        sum += arg1[3] * arg0[0xE0];
+        sum += arg1[4] * arg0[0x100];
+        sum += arg1[5] * arg0[0x160];
+        sum += arg1[6] * arg0[0x180];
+        sum += arg1[7] * arg0[0x1E0];
+        sum += arg1[8] * arg0[0x200];
+        sum += arg1[9] * arg0[0x260];
+        sum += arg1[10] * arg0[0x280];
         sum += arg1[11] * arg0[-0x120];
         sum += arg1[12] * arg0[-0x100];
         sum += arg1[13] * arg0[-0xA0];
@@ -720,21 +699,21 @@ void fn_80239FFC(f32 *arg0, f32 *arg1, s16 *arg2) {
 
 extern void (*lbl_8040E498[])(void *,s32,u8 *);
 
-M2C_UNK fn_8023A148(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
-void *slot;
+M2C_UNK fn_8023A148(S8023A148 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
+s32 *slot;
 char *base;
 s32 n, input;
 void *dest;
-slot=(char *)arg0+arg2*4;
-n=((T_fn_8023A148_slot *)slot)->f4-64;
-base=(char *)(arg0+(arg2<<12)+20);
-((T_fn_8023A148_slot *)slot)->f4=n&1023;
-input=((S8023A148 *)arg0)->fC;
+slot=&arg0->w[arg2];
+n=slot[1]-64;
+base=(char *)arg0->buf[arg2];
+slot[1]=n&1023;
+input=arg0->fC;
 dest=base+((n*4)&4092);
 if((arg1&31)||(input&31)) {for(;;) {}}
 fn_80238790((f32 *)arg1,(f32 *)input,dest);
-n=((T_fn_8023A148_slot *)slot)->f4;
-lbl_8040E498[n>>6](base+n*4,((S8023A148 *)arg0)->f10,arg3);
+n=slot[1];
+lbl_8040E498[n>>6](base+n*4,arg0->f10,arg3);
 }
 
 /* .rodata of this file (0x803CC6D8-0x803CC6F0), in ROM order; after the code so that the functions see only their extern declarations */

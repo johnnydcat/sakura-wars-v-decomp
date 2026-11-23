@@ -4,7 +4,7 @@
 /* Obj803E6378_f2C_f0: object pointed to by Obj803E6378_f2C.f0 (pointee struct, s52) */
 #define Obj803E6378_f2C_f0_MEMBERS \
     u32 f0; \
-    void *f4;
+    void **f4;
 typedef struct Obj803E6378_f2C_f0 { Obj803E6378_f2C_f0_MEMBERS } Obj803E6378_f2C_f0;
 /* Obj803E6378_f2C: object pointed to by Obj803E6378.f2C (pointee struct, s52) */
 #define Obj803E6378_f2C_MEMBERS \
@@ -216,7 +216,7 @@ void fn_80049A04(Obj803E6378 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = ((T_8004989C_3 *)((void **) p->f4)[i])->f4;
+        obj = ((T_8004989C_3 *)p->f4[i])->f4;
         u0 = obj->f30;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) {
             ok = 0;
@@ -324,7 +324,7 @@ case 1:other=arg0->f24;obj=arg0->f28;base=obj->f56;result=fn_8038155C(obj,other,
 }
 table=arg0->f2C->f0;
 {f32 w,z,y,x;x=arg0->f50;y=arg0->f54;z=arg0->f58;w=arg0->f5C;arg0->f40=x;arg0->f44=y;arg0->f48=z;arg0->f4C=w;}
-arg0->f64=((f32*)((T_8004989C_3 *)((void **)table->f4)[(s32)arg0->f60])->f4);
+arg0->f64=((f32*)((T_8004989C_3 *)table->f4[(s32)arg0->f60])->f4);
 if(arg1) {f32 duration=fn_8004A0F8(arg0,off,SwapF32p_8004747C(arg0->f64+7),SwapF32p_8004747C(arg0->f64+8));arg0->f68=duration;arg0->f6C=arg0->f68;}
 if(SwapU32_80048E44(arg0->f2C->fC)) {
 t=fn_8004A0F8(arg0,off+1,SwapF32p_8004747C(arg0->f64),SwapF32p_8004747C(arg0->f64+1));

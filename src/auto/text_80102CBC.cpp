@@ -114,7 +114,8 @@ typedef struct T_fn_80103810_arg1 {
     u8 p0[0x90];
     s32 f90;
     u8 p94[0x28];
-    u8 fBC[0x1A8];
+    u8 fBC[0x188];
+    u8 f244[0x20];
     f32 f264;
 } T_fn_80103810_arg1;
 #define T_fn_80103810_sp8_MEMBERS \
@@ -645,16 +646,16 @@ s32 fn_80103784(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019F2E8(void *, s32, s32);
     void fn_80103ABC(s32 arg0, Actor80103ABC *arg1);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
-    s32 *var_r31;
+    T_fn_80102D5C_p *var_r31;
     s32 i;
 
     fn_8037EDD0(arg0 + 0x4CC, arg1, 0x20);
-    var_r31 = (s32 *) (arg0 + 4);
+    var_r31 = (T_fn_80102D5C_p *)((s32 *) (arg0 + 4));
     for (i = 1; i < 8; i++) {
-        if (((T_fn_80102D5C_p *)var_r31)->f4CC >= 0) {
+        if (var_r31->f4CC >= 0) {
             fn_80103ABC(arg0, (Actor80103ABC *)(fn_8019F2E8((void *)((s32)lbl_8056FFBC + 0x64), i, 0)));
         }
-        var_r31++;
+        ((s32 *)var_r31)++;
     }
     return 0x20;
 }
@@ -715,7 +716,7 @@ s32 fn_80103810(s32 self,T_fn_80103810_arg1 *arg1, s32 arg2) {
     }
     fn_80175364(sp1C, 6);
     fn_801C8D28((void *)arg1);
-    fn_8037EDD0((void *)(&tmp), (void *)((s32)((u8 *) arg1 + 0x244)), 0x24);
+    fn_8037EDD0((void *)(&tmp), (void *)((s32)(arg1->f244)), 0x24);
     fn_803A11D0((f32 *) &tmp, (f32 *) &tmp, arg2);
     fn_803A11D0((f32 *) &(&tmp)->f10, (f32 *) &(&tmp)->f10, arg2);
     info.f00 = tmp.f00;

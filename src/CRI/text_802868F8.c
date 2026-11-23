@@ -63,11 +63,11 @@ typedef struct T_fn_802868F8_arg0 {
     s32 f4;
 } T_fn_802868F8_arg0;
 s32 fn_802868F8(arg0, arg1)
-s32 arg0;
+T_fn_802868F8_arg0 *arg0;
 s32 arg1;
 {
-    ((T_fn_802868F8_arg0 *)arg0)->f4 = arg1;
-    return arg0;
+    arg0->f4 = arg1;
+    return (s32)arg0;
 }
 
 void fn_80286900(S80286900 *arg0, s32 arg1, s32 arg2);
@@ -81,7 +81,7 @@ void fn_8028690C(S8028690C *arg0, s32 arg1) {
     arg0->f10 = arg1;
 }
 
-void fn_80286914(S80286914 *arg0, s32 arg1, s32 arg2) {
+void fn_80286914(volatile S80286914 *arg0, s32 arg1, s32 arg2) {
     s32 SJ_SearchTag(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
@@ -99,7 +99,7 @@ void fn_80286914(S80286914 *arg0, s32 arg1, s32 arg2) {
     } else {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
-    ((volatile S80286914 *)arg0)->f14 = 1; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+    arg0->f14 = 1; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 }
 
 void fn_802869A4(S802869A4 *arg0, s32 *arg1, s32 *arg2) {

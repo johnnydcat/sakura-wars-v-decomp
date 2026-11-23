@@ -336,7 +336,7 @@ void fn_803A0088(void) {
 }
 #pragma global_optimizer reset
 
-void fn_803A0234(const s32 *arg0, s32 arg1, s32 arg2) {
+void fn_803A0234(const s32 *arg0, u8 *arg1, s32 arg2) {
     struct Q16 { s32 v[4]; };
     struct Sizes { s32 ptr[3]; s32 size[3]; };
     void *fn_8039C840(void);
@@ -363,9 +363,9 @@ void fn_803A0234(const s32 *arg0, s32 arg1, s32 arg2) {
     s32 *g;
 
     rmode = fn_8039C840();
-    lbl_8056EAF0.f14 = arg1;
+    lbl_8056EAF0.f14 = ((s32)arg1);
     addr = lbl_8056EAF0.fC;
-    addr = (s32)&((u8 *)arg1)[addr];
+    addr = (s32)&arg1[addr];
     size = ((rmode->f4 + 15) & 0xFFF0) * rmode->f8 * sizeof(u16);
     lbl_8056EAF0.f0 = addr;
     lbl_8056EAF0.f18 = arg2;

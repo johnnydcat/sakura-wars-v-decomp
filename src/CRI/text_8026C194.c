@@ -4,23 +4,8 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8026C194: first parameter of criProcess8026E334 */
 /* S8026C19C: first parameter of fn_8026C19C */
-#define S8026C19C_MEMBERS \
-    u8 p0[0xE4]; \
-    s32 fE4; \
-    s32 fE8;
-typedef struct S8026C19C { S8026C19C_MEMBERS } S8026C19C;
 /* S8026C1F0: first parameter of fn_8026C1F0 */
-#define S8026C1F0_MEMBERS \
-    u8 p0[0xEC]; \
-    s32 fEC; \
-    s32 fF0;
-typedef struct S8026C1F0 { S8026C1F0_MEMBERS } S8026C1F0;
 /* S8026C244: first parameter of fn_8026C244 */
-#define S8026C244_MEMBERS \
-    u8 p0[0xF4]; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S8026C244 { S8026C244_MEMBERS } S8026C244;
 /* S8026C31C: first parameter of fn_8026C31C, fn_8026C428, fn_8026C508, fn_8026C77C, fn_8026CC70 */
 #define S8026C31C_MEMBERS \
     u8 p0[0x10]; \
@@ -29,30 +14,24 @@ typedef struct S8026C244 { S8026C244_MEMBERS } S8026C244;
     u64 f18; \
     s32 f20; \
     u32 f24; \
-    u32 f28; \
-    u32 f2C; \
-    u32 f30; \
-    u32 f34; \
-    u32 f38; \
-    u32 f3C; \
-    u32 f40; \
-    u32 f44; \
-    u8 p48[0x60]; \
+    union { struct { u32 f28, f2C, f30, f34, f38, f3C, f40, f44; }; Info8026C31C f28_info; }; \
+    Info8026C31C f48[3]; \
     u64 fA8; \
     u64 fB0; \
     s32 fB8; \
-    u8 pBC[0x2C]; \
+    u8 pBC[0x18]; \
+    void (*fD4)(struct S8026C31C *, s32, s32, s32 *, s32 *); \
+    u8 pD8[0xC]; \
+    void (*fE4)(s32, struct CriHeaderC77C *); \
     s32 fE8; \
-    u8 pEC[0xC]; \
+    s32 fEC; \
+    s32 fF0; \
+    void (*fF4)(s32, u8, u64); \
     s32 fF8;
+struct CriHeaderC77C;
+typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
 typedef struct S8026C31C { S8026C31C_MEMBERS } S8026C31C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8026C77C_sp8 T_fn_8026C77C_sp8;
-#define T_fn_8026C77C_sp8_MEMBERS \
-    u32 f0; \
-    u8 p4[0x8]; \
-    s32 fC;
-struct T_fn_8026C77C_sp8 { T_fn_8026C77C_sp8_MEMBERS };
 
 typedef struct CriHeaderC77C { u32 value; u8 bytes[8]; s32 count; struct { u8 id,flag; u16 size; } entries[50]; } CriHeaderC77C;
 
@@ -114,7 +93,7 @@ void fn_8026C198(void) {
 
 }
 
-void fn_8026C19C(S8026C19C *arg0, s32 arg1, s32 arg2) {
+void fn_8026C19C(S8026C31C *arg0, void (*arg1)(s32, struct CriHeaderC77C *), s32 arg2) {
     s32 fn_8026DDDC();
     if (fn_8026DDDC() == 0) {
         arg0->fE4 = arg1;
@@ -122,7 +101,7 @@ void fn_8026C19C(S8026C19C *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8026C1F0(S8026C1F0 *arg0, s32 arg1, s32 arg2) {
+void fn_8026C1F0(S8026C31C *arg0, s32 arg1, s32 arg2) {
     s32 fn_8026DDDC();
 
     if (fn_8026DDDC() == 0) {
@@ -131,7 +110,7 @@ void fn_8026C1F0(S8026C1F0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_8026C244(S8026C244 *arg0, s32 arg1, s32 arg2) {
+void fn_8026C244(S8026C31C *arg0, void (*arg1)(s32, u8, u64), s32 arg2) {
     s32 fn_8026DDDC();
 
     if (fn_8026DDDC() == 0) {
@@ -140,11 +119,7 @@ void fn_8026C244(S8026C244 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-typedef struct V_fn_8026C298_arg0 {
-    u8 p0[0xD4];
-    void (*fD4)(void *, s32, s32, s32 *, s32 *);
-} V_fn_8026C298_arg0;
-void fn_8026C298(V_fn_8026C298_arg0 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
+void fn_8026C298(S8026C31C *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     s32 fn_8026DCA4(void *, s32);
     s32 fn_8026DDDC();
 
@@ -157,7 +132,6 @@ void fn_8026C298(V_fn_8026C298_arg0 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *a
     arg0->fD4(arg0, arg1, arg2, arg3, arg4);
 }
 
-typedef struct Info8026C31C { u32 words[8]; } Info8026C31C;
 s32 fn_8026C428(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
 
 s32 fn_8026C31C(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
@@ -176,18 +150,11 @@ s32 fn_8026C31C(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
             index=2;
             if (arg0->f34) index=1;
         }
-        ((Info8026C31C *)((u8 *)arg0+0x48))[index]=*(Info8026C31C *)((u8 *)arg0+0x28);
+        arg0->f48[index]=arg0->f28_info;
     }
     return 0;
 }
 
-typedef struct V_fn_8026C428_arg0 {
-    u8 p0[0xA8];
-    s32 fA8;
-    s32 fAC;
-    u8 pB0[0x44];
-    void (*fF4)(s32, u8, s32, s32);
-} V_fn_8026C428_arg0;
 s32 fn_8026C428(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     void fn_8026C508(S8026C31C *, u8 *, s32 *);
     void fn_8026C77C(S8026C31C *, u8 *, s32 *);
@@ -195,7 +162,7 @@ s32 fn_8026C428(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     s32 fn_8026D440(u8 *);
     s32 result;
     s32 value;
-    void (*cb)(s32, u8, s32, s32);
+    void (*cb)(s32, u8, u64);
 
     result = 0;
     *arg3 = 0;
@@ -212,10 +179,9 @@ s32 fn_8026C428(S8026C31C *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
         break;
     case 0x40000:
         fn_8026CC70(arg0, arg1, arg3, arg0->f10);
-        cb = ((V_fn_8026C428_arg0 *)arg0)->fF4;
+        cb = arg0->fF4;
         if (cb != NULL) {
-            cb(arg0->fF8, (u8) arg0->fB8,
-               ((V_fn_8026C428_arg0 *)arg0)->fA8, ((V_fn_8026C428_arg0 *)arg0)->fAC);
+            cb(arg0->fF8, (u8) arg0->fB8, arg0->fA8);
         }
         break;
     }
@@ -253,10 +219,6 @@ arg0->f18=((u64)high<<30)|((u64)middle<<15)|low;
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 void fn_8026C77C(S8026C31C *arg0, u8 *arg1, s32 *arg2);
 
-typedef struct V_fn_8026C77C_arg0 {
-    u8 p0[0xE4];
-    void (*fE4)(s32,CriHeaderC77C *);
-} V_fn_8026C77C_arg0;
 typedef struct V_fn_8026C77C_sp8_sp8__fC_4 {
     u8 p0[0x10];
     u8 f10;
@@ -265,12 +227,12 @@ typedef struct V_fn_8026C77C_sp8_sp8__fC_4 {
 } V_fn_8026C77C_sp8_sp8__fC_4;
 void fn_8026C77C(S8026C31C *arg0, u8 *arg1, s32 *arg2) {
     s32 fn_8026D440(u8 *);
-    u8 sp8[0xD8];
+    CriHeaderC77C sp8[1];
     s32 bits;
     u32 word;
     void (*temp_r12)(s32, CriHeaderC77C *);
     s32 temp_r0;
-    u8 *temp_r8;
+    u32 *temp_r8;
     u32 temp_r5;
     u32 var_r10;
     u32 bitFlag;
@@ -281,11 +243,11 @@ void fn_8026C77C(S8026C31C *arg0, u8 *arg1, s32 *arg2) {
     void *temp_r28;
 
     temp_r0 = (s32)(arg1 + 4);
-    temp_r8 = (u8 *)(temp_r0 & 0xFFFFFFFC);
-    bits = (temp_r0 - (s32)temp_r8) * 8;
-    var_r7 = ((u32 *)temp_r8)[1];
-    var_r8 = (u32 *)(temp_r8 + 8);
-    word = ((u32 *)temp_r8)[0] << bits;
+    temp_r8 = (u32 *)((u8 *)(temp_r0 & 0xFFFFFFFC));
+    bits = (temp_r0 - (s32)((u8 *)temp_r8)) * 8;
+    var_r7 = temp_r8[1];
+    var_r8 = (u32 *)(((u8 *)temp_r8) + 8);
+    word = temp_r8[0] << bits;
     if (bits >= 0x10) {
         bits = bits - 0x10;
         if (bits != 0) {
@@ -443,7 +405,7 @@ void fn_8026C77C(S8026C31C *arg0, u8 *arg1, s32 *arg2) {
         word = word << 8;
         bits = bits + 8;
     }
-    ((T_fn_8026C77C_sp8 *)sp8)->fC = 0;
+    sp8->count = 0;
 loop_52:
     if ((word >> 0x1FU) != 0) {
         if (bits >= 0x18) {
@@ -501,10 +463,10 @@ loop_52:
             word = word << 0xD;
             bits = bits + 0xD;
         }
-        ((V_fn_8026C77C_sp8_sp8__fC_4 *)(sp8+((T_fn_8026C77C_sp8 *)sp8)->fC*4))->f10 = (s8) var_r10;
-        ((V_fn_8026C77C_sp8_sp8__fC_4 *)(sp8+((T_fn_8026C77C_sp8 *)sp8)->fC*4))->f11 = (s8) bitFlag;
-        ((V_fn_8026C77C_sp8_sp8__fC_4 *)(sp8+((T_fn_8026C77C_sp8 *)sp8)->fC*4))->f12 = (s16) var_r12;
-        ((T_fn_8026C77C_sp8 *)sp8)->fC += 1;
+        ((V_fn_8026C77C_sp8_sp8__fC_4 *)((u8 *)sp8+sp8->count*4))->f10 = (s8) var_r10;
+        ((V_fn_8026C77C_sp8_sp8__fC_4 *)((u8 *)sp8+sp8->count*4))->f11 = (s8) bitFlag;
+        ((V_fn_8026C77C_sp8_sp8__fC_4 *)((u8 *)sp8+sp8->count*4))->f12 = (s16) var_r12;
+        sp8->count += 1;
         goto loop_52;
     }
     temp_r28 = (u8 *)var_r8 + ((s32) (bits + 7) >> 3) - 8;
@@ -512,19 +474,19 @@ loop_52:
     if ((fn_8026D440(temp_r28) == 0) && ((u32)fn_8026D440((u8 *)temp_r28 + 1) == 0x40000U)) {
         *arg2 += 1;
     }
-    temp_r12 = ((V_fn_8026C77C_arg0 *)arg0)->fE4;
+    temp_r12 = arg0->fE4;
     if (temp_r12) {
-        ((T_fn_8026C77C_sp8 *)sp8)->f0 = arg0->f2C;
-        sp8[4] = (s8) arg0->f30;
-        sp8[5] = (s8) arg0->f38;
-        sp8[6] = (s8) arg0->f3C;
-        sp8[7] = (s8) arg0->f40;
-        sp8[8] = (s8) arg0->f44;
+        sp8->value = arg0->f2C;
+        sp8->bytes[0] = (s8) arg0->f30;
+        sp8->bytes[1] = (s8) arg0->f38;
+        sp8->bytes[2] = (s8) arg0->f3C;
+        sp8->bytes[3] = (s8) arg0->f40;
+        sp8->bytes[4] = (s8) arg0->f44;
         temp_r5 = arg0->f34;
-        sp8[9] = (s8) temp_r5;
-        sp8[10] = (var_r31 >> 7U) & 1;
-        sp8[11] = var_r31 & 0x7F;
-        temp_r12(arg0->fE8, (CriHeaderC77C *)sp8);
+        sp8->bytes[5] = (s8) temp_r5;
+        sp8->bytes[6] = (var_r31 >> 7U) & 1;
+        sp8->bytes[7] = var_r31 & 0x7F;
+        temp_r12(arg0->fE8, sp8);
     }
 }
 

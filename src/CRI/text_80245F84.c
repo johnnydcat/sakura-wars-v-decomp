@@ -47,34 +47,34 @@ SJ_Destroy(obj);
 
 M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 
-s32 ADX_DecodeInfoSpsd(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8, void *aC, void *a10) {
+s32 ADX_DecodeInfoSpsd(S80245F84 *arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, void *a6, void *a7, void *a8, void *aC, void *a10) {
  s8 *arg3=a3, *arg4=a4;
  s8 *arg5=a5,*arg6=a6;
  s32 *arg7=a7,*arg_sp8=a8,*arg_spC=aC;
  s16 *arg_sp10=a10;
  u8 type;
- *arg2=((S80245F84 *)arg0)->f7*16;
- *arg6=(((S80245F84 *)arg0)->f9&3)+1;
- *arg7=((S80245F84 *)arg0)->f2A;
- type=((S80245F84 *)arg0)->f8;
+ *arg2=arg0->f7*16;
+ *arg6=(arg0->f9&3)+1;
+ *arg7=arg0->f2A;
+ type=arg0->f8;
  if((u32)(type-2)>1) {
  switch(type) {
  case 0:
  *arg4=16; *arg5=(s8)*arg6*2; *arg_spC=1;
- *arg_sp8=((S80245F84 *)arg0)->fC/2;
+ *arg_sp8=arg0->fC/2;
  *arg_sp10=0; break;
  case 1:
  *arg4=8; *arg5=*arg6; *arg_spC=1;
- *arg_sp8=((S80245F84 *)arg0)->fC;
+ *arg_sp8=arg0->fC;
  *arg_sp10=1; break;
  }
  } else {
  *arg4=4; *arg5=*arg6; *arg_spC=2;
- *arg_sp8=((S80245F84 *)arg0)->fC*2;
+ *arg_sp8=arg0->fC*2;
  *arg_sp10=2;
  }
  *arg5=2; *arg_spC=1;
- *arg_sp8=((S80245F84 *)arg0)->fC/2;
+ *arg_sp8=arg0->fC/2;
  *arg4=16; *arg3=-1;
  return 0;
 }
@@ -82,7 +82,7 @@ s32 ADX_DecodeInfoSpsd(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *
 s32 ADXB_DecodeHeaderSpsd(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
 arg0->unk2=1;
-if(ADX_DecodeInfoSpsd(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C)<0) return 0;
+if(ADX_DecodeInfoSpsd((S80245F84 *)arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C)<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;

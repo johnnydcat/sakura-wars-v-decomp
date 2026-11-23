@@ -1,10 +1,10 @@
 /* Functions from 0x802519D4 to 0x80252228, a part of text_8024BC74.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cri/sfd.h"
 #include "cri/sj.h"
 #include "cri/mwsfd.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_802519EC_0 { u8 p0[0x24]; void (*f24)(void *,void *); } Vfn_802519EC_0;
 /* S_criProcess8026E334_802519D4: first parameter of criProcess8026E334 */
 /* MWSFD_INIT_PRM: first parameter of mwPlyInitSfdFx */
 /* S80251C54: first parameter of fn_80251C54 */
@@ -16,15 +16,8 @@ typedef struct Vfn_802519EC_0 { u8 p0[0x24]; void (*f24)(void *,void *); } Vfn_8
 typedef struct S80251C54 { S80251C54_MEMBERS } S80251C54;
 /* MWSFD_LIBWORK: pointer type inferred from use (tinf): fn_80251C54:p */
 /* S80251D28_obj: pointer type inferred from use (tinf): mwPlyFinishSfdFx:obj */
-#define S80251D28_obj_MEMBERS \
-    struct S80251D28_obj_f0 *f0;
-typedef struct S80251D28_obj { S80251D28_obj_MEMBERS } S80251D28_obj;
 /* S_criProcess8026E334_vt: pointer type inferred from use (tinf): criProcess8026E334:vt, criProcess8026E334:vt2, criUpdate8026E334:vt */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S80251D28_obj_f0 S80251D28_obj_f0;
-#define S80251D28_obj_f0_MEMBERS \
-    u8 unused;
-struct S80251D28_obj_f0 { S80251D28_obj_f0_MEMBERS };
 /* .bss of this file (0x8046E730-0x80471D88), the ROM's objects in its order */
 s32 lbl_8046E730 = 0;            /* +0x0000: init count */
 s32 lbl_8046E734 = 0;            /* +0x0004 */
@@ -176,16 +169,16 @@ void mwPlyInitSfdFx(MWSFD_INIT_PRM *arg0) {
 extern u8 lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-void fn_80251C54(void *);
+void fn_80251C54(S80251C54 *);
 s32 mwPlySfdInit(s32);
 void MWSFD_SetCond(void *,M2C_UNK,s32);
 s32 MWSFSVR_VsyncThrdProc(void);s32 MWSFSVR_MainThrdProc(s32);s32 MWSFSVR_IdleThrdProc(s32);
 s32 config[8];
-void *obj;
+SFD_TRACER *obj;
 s32 *cfg;
 if(!arg0) {MWSFSVM_Error((s32)lbl_803CFFB0);return;}
 obj=lbl_8046E738[0];
-if(obj) ((Vfn_802519EC_0 *)(*(void **)obj))->f24(obj,lbl_804124B8+4);
+if(obj) obj->vtbl->Trace(obj,lbl_804124B8+4);
 memset(config,0,32);
 *(f32 *)config=*(f32 *)arg0;
 config[1]=1;config[2]=1;
@@ -201,7 +194,7 @@ config[2]-=2;if(config[2]<0) config[2]=0;
 if(lbl_8046E730==0) {
 ADXT_Init();SJRBF_Init();SJMEM_Init();SJUNI_Init();
 if(MWSTM_InitStatic()!=0) {lbl_8046E740.errcode=-101;MWSFSVM_Error((s32)(lbl_803CFFB0+0x27));}
-fn_80251C54(cfg);
+fn_80251C54((S80251C54 *)cfg);
 lbl_80471D8C=0;
 if(mwPlySfdInit((s32)(1000.0f * *(f32 *)config + 0.5f))!=0) MWSFSVM_Error((s32)(lbl_803CFFB0+0x4C));
 lbl_8046E734=1;
@@ -214,12 +207,12 @@ MWSFSVM_EntryIdleFunc((s32)MWSFSVR_IdleThrdProc,0,(s32)(lbl_803CFFB0+0x93));
 }
 lbl_8046E730++;
 obj=lbl_8046E738[0];
-if(obj) ((Vfn_802519EC_0 *)(*(void **)obj))->f24(obj,lbl_804124B8+0x6C);
+if(obj) obj->vtbl->Trace(obj,lbl_804124B8+0x6C);
 }
  
- void fn_80251C54(void *arg0);
+ void fn_80251C54(S80251C54 *arg0);
 
-void fn_80251C54(void *arg0) {
+void fn_80251C54(S80251C54 *arg0) {
 
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
@@ -228,10 +221,10 @@ void fn_80251C54(void *arg0) {
     fn_8025446C(0);
     p->vsync_flg = 0;
     if (arg0 != NULL) {
-        p->vfreq = ((S80251C54 *)arg0)->f0;
-        p->x08 = ((S80251C54 *)arg0)->f4;
-        p->nfrm_pool = ((S80251C54 *)arg0)->f8;
-        p->main_decode = ((S80251C54 *)arg0)->fC;
+        p->vfreq = arg0->f0;
+        p->x08 = arg0->f4;
+        p->nfrm_pool = arg0->f8;
+        p->main_decode = arg0->fC;
     } else {
         p->vfreq = 59.94f;
         p->x08 = 1;
@@ -255,16 +248,15 @@ void mwPlyFinishSfdFx(void) {
     void mwsfd_SetSleepBdr(void *, s32);
     s32 fn_80272AA0(void);
     typedef void (*Fn)(void *, void *);
-    typedef struct { u8 p0[0x24]; Fn f24; } FnVtbl;
 
     extern u8 lbl_8041258C[];
     MWPLY_OBJ *entry;
     s32 i, count;
-    S80251D28_obj *obj;
+    SFD_TRACER *obj;
     MWSFD_LIBWORK *p;
     obj = lbl_8046E738[0];
     if (obj != NULL) {
-        ((FnVtbl *)obj->f0)->f24(obj, lbl_8041258C + 4);
+        obj->vtbl->Trace(obj, lbl_8041258C + 4);
     }
     p = &lbl_8046E740;
     if (--lbl_8046E730 == 0) {
@@ -300,7 +292,7 @@ void mwPlyFinishSfdFx(void) {
     }
     obj = lbl_8046E738[0];
     if (obj != NULL) {
-        ((FnVtbl *)obj->f0)->f24(obj, lbl_8041258C + 0x6C);
+        obj->vtbl->Trace(obj, lbl_8041258C + 0x6C);
     }
 }
 

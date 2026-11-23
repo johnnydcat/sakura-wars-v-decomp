@@ -39,7 +39,8 @@ extern "C" {
     f32 f74; \
     f32 f78; \
     s32 f7C; \
-    u8 f80[0x2EE0]; \
+    u8 f80[0x2C0]; \
+    u8 f340[0x2C20]; \
     s32 f2F60; \
     s32 f2F64; \
     s32 f2F68; \
@@ -719,7 +720,7 @@ void fn_80018B60(S80017D64 *arg0) {
     u8 *p3;
 
     p0 = (u8 *) arg0;
-    pA = (u8 *) arg0 + 0x340;
+    pA = arg0->f340;
     p1 = (u8 *) arg0;
     pB = (u8 *) arg0;
     p2 = (u8 *)&arg0->f80;

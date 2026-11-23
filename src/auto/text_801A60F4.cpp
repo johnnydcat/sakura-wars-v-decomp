@@ -349,7 +349,7 @@ s32 fn_801A62EC(S801A62EC *arg0, void *__restrict arg1) {
     T_lbl_8056FFBC_f64 *mgr;
     void *list;
     u32 idx;
-    void *tbl;
+    void **tbl;
     f32 y, z, w;
     s32 flag;
     u32 d, c, b, a;
@@ -376,13 +376,13 @@ s32 fn_801A62EC(S801A62EC *arg0, void *__restrict arg1) {
     pos[2] = z;
     pos[3] = 1.0f;
     mgr = lbl_8056FFBC->f64;
-    tbl = mgr->f38;
+    tbl = (void **)mgr->f38;
     flag = entry->f0;
     idx = arg0->f240->f8[(flag != 0)];
     if (tbl == NULL || idx >= mgr->f3C) {
         model = NULL;
     } else {
-        model = ((void **) tbl)[idx];
+        model = tbl[idx];
     }
     if (fn_80142D94(obj, pos, (u8 *) model + 0x294, pos, 0,
                     fn_801CC868(flag != 0, arg0->f94),
@@ -462,7 +462,7 @@ if(!lbl_8056FFD8) { lbl_8056FFE0[0]=0;lbl_8056FFE0[1]=1;lbl_8056FFD8=1; }
 return (s32)lbl_8056FFE0;
 }
 
-s32 fn_801A672C(S801A672C *arg0) {
+s32 fn_801A672C(volatile S801A672C *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
     void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -472,10 +472,10 @@ s32 fn_801A672C(S801A672C *arg0) {
     s32 temp_r31;
     Obj80407188 *var_r3;
     if (arg0->fB4 & 8) return 1;
-    arg0->fB4 = ((volatile S801A672C *)arg0)->fB4 | 8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    arg0->fB4 = arg0->fB4 | 8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r31 = fn_801CD344((Arg801CD344)arg0->f21C, 8);
     var_r3 = (Obj80407188 *)(fn_8001787C(0x58));
-    if (var_r3 != NULL) var_r3 = (Obj80407188 *)(fn_801CC8E8(var_r3, arg0, lbl_803C2EF8 + 0x27, temp_r31));
+    if (var_r3 != NULL) var_r3 = (Obj80407188 *)(fn_801CC8E8(var_r3, ((S801A672C *)arg0), lbl_803C2EF8 + 0x27, temp_r31));
     arg0->f4BC = var_r3;
     if (var_r3 == NULL) return 0;
     fn_801CCE20(arg0->f4BC, fn_800116AC(), 0);
