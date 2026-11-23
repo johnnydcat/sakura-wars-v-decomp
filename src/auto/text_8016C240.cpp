@@ -23,7 +23,7 @@ extern "C" {
     s32 f58; \
     s32 f5C; \
     u8 p60[0x18]; \
-    struct DelObj10 * f78;
+    union { struct DelObj10 * f78; struct GnuGro3 *f78_g; /* the arms resource set (GnuGro3_Setup) */ };
 typedef struct S8016CFC0 { S8016CFC0_MEMBERS } S8016CFC0;
 #include "cls/AbkBase.h"
 #include "cls/GnuGro3.h"
@@ -1527,10 +1527,6 @@ s32 SlgGarden_solveArmsR(SlgGarden *arg0, Obj803EC830 *arg1) {
     return 0;
 }
 
-typedef struct T8016F07C_e {
-    u8 p0[0x68];
-    u32 f68;
-} T8016F07C_e;
 s32 SlgGarden_solveArmsN(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     extern const struct Pool_lbl_803C0D70 SlgGardenStrings;
     u32 raw;
@@ -1538,8 +1534,8 @@ s32 SlgGarden_solveArmsN(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     if (arg1->f0 == 0x41524D53 && arg0->f78 != 0) {
         raw = arg1->f8;
         if (GnuGro3_Setup(arg0->f78, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
-            if (((T8016F07C_e *)arg0->f78)->f68 != 0xB) {
-                GnkErrorf(SlgGardenStrings.s3C9, ((T8016F07C_e *)arg0->f78)->f68, 0xB);
+            if ((u32)arg0->f78_g->f68 != 0xB) {
+                GnkErrorf(SlgGardenStrings.s3C9, arg0->f78_g->f68, 0xB);
             } else {
                 return 1;
             }

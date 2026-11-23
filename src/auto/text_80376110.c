@@ -122,7 +122,7 @@ void *IzAfsPartition_ctor(IzAfsPartition *arg0, s32 arg1, s32 arg2, T_fn_8037611
             arg0->f4|=0x40000000;
             return arg0;
         }
-        if (IzFileServer_ResolvePath(context,(s32)arg0+0x20,arg1,arg2)==-1) {
+        if (IzFileServer_ResolvePath(context,(s32)&arg0->f20,arg1,arg2)==-1) {
             arg0->f4|=0x40000000;
             return arg0;
         }

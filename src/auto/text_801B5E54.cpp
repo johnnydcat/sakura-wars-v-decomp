@@ -6,6 +6,7 @@
 #include "cls/SlgUnit.h"
 #include "cls/S801B69D8.h"
 #include "cls/GnkTask.h"
+#include "cls/SlgWorkRef.h"
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
@@ -104,7 +105,9 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
 #define Obj80406B44_f48_MEMBERS \
-    u8 p0[0x6C]; \
+    u8 p0[0x34]; \
+    struct SlgMsgNode f34; /* the message node base */ \
+    u8 p48[0x24]; \
     s16 f6C; \
     s16 f6E; \
     u8 p70[0x2]; \
@@ -309,7 +312,7 @@ s32 src=(s32)arg1;
 s32 p,q;
 GnkTask_ctor2(arg0,(s32)arg1);
 src=(s32)arg1;
-if(arg1) src=(s32)arg1+0x34;
+if(arg1) src=(s32)&arg1->f34;
 SlgMsgNode_ctor((s32)&arg0->f34,src);
 arg0->f10=SlgUnitStatusGauge_vtbl;
 arg0->f34=&SlgUnitStatusGauge_vtbl[14];

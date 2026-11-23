@@ -1,5 +1,6 @@
 /* Functions from 0x800F2FF8 to 0x800F5190, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 /* SpiralEntry800F2FF8: a row of SlgUnitEntSpiralTable {field object id, AbkPlayer action, gSlgFlag->f248 bit} */
 typedef struct SpiralEntry800F2FF8 { s32 f0; s32 f4; u32 f8; } SpiralEntry800F2FF8;
@@ -111,7 +112,7 @@ s32 SlgUnitEnt_ScriptCommand(void *arg0, u32 arg1);
 void SlgUnitEntStateBeginTurn_Exit(SlgUnitEntStateBeginTurn *arg0);
 void SlgUnitEntStateBeginTurn_Kill(SlgUnitEntStateBeginTurn *arg0);
 void SlgUnitEntStateBeginTurn_Phase1Pre(SlgUnitEntStateBeginTurn *arg0);
-s32 SlgUnitEntThinker_IsThinkEnabled(s32 arg0, s32 arg1);
+s32 SlgUnitEntThinker_IsThinkEnabled(SlgThinkCtrl *arg0, s32 arg1);
 s32 SlgThinkCtrl_CreateThink(void);
 void SlgUnitEntStateStay_Phase1Pre(SlgUnitEntStateStay *arg0);
 M2C_UNK SlgUnitEnt_dtor(SlgUnit *arg0, s32 arg1);
@@ -529,7 +530,7 @@ extern "C" void SlgUnitEnt_PutSpiral(SlgUnitEnt *arg0, s32 arg1) {
     u32 i;
     s32 flag;
 
-    if (SlgGetBattleIndex((s32) arg0 + 0x34) == 0xD) {
+    if (SlgGetBattleIndex((s32)&arg0->f34) == 0xD) {
         if (((void *)arg0->f4CC) != NULL) {
             DelObj *child = (DelObj *)arg0->f4CC;
             delete child;
@@ -602,7 +603,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 const SpiralEntry800F2FF8 *entry;
 s32 obj;
 void *selection;
-if (SlgGetBattleIndex((s32)arg0 + 0x34) == 13 && arg1 < 6) {
+if (SlgGetBattleIndex((s32)&arg0->f34) == 13 && arg1 < 6) {
 entry = &SlgUnitEntSpiralTable[arg1];
 if (arg2 == 0) {
 T_lbl_8056FF68 *save = gSlgFlag;
@@ -661,7 +662,7 @@ void SlgUnitEnt_ResetBodyEffect(SlgUnitEnt *arg0) {
     GnuMdlInfo_entry *var_r3;
     S801B3040 *p;
 
-    if (SlgGetBattleIndex((s32) arg0 + 0x34) == 0xD) {
+    if (SlgGetBattleIndex((s32)&arg0->f34) == 0xD) {
         SlgUnit_DeleteAbk((s32) arg0, 0x2AF8);
         if (arg0->f21C == NULL) {
             var_r4 = 0;
@@ -706,7 +707,7 @@ void SlgUnitEnt_SetupSpirals(SlgUnitEnt *arg0) {
     S801752C8 *obj;
     u32 i;
 
-    if (SlgGetBattleIndex((s32) arg0 + 0x34) != 0xD) {
+    if (SlgGetBattleIndex((s32)&arg0->f34) != 0xD) {
         obj = (S801752C8 *)(SlgCollision_GetFieldObject(gSlgWork->f60, arg0->f454, 0));
         if (obj != 0) {
             i = 0;
@@ -1041,13 +1042,13 @@ void SlgUnitEntStateBeginTurn_Phase1Pre(SlgUnitEntStateBeginTurn *arg0) {
  arg0->f68+=var_f1;
 }
 
-s32 SlgUnitEntThinker_IsThinkEnabled(s32 arg0, s32 arg1) {
+s32 SlgUnitEntThinker_IsThinkEnabled(SlgThinkCtrl *arg0, s32 arg1) {
     s32 SlgGetBattleIndex(s32);
     s32 SlgThinkCtrl_IsThinkEnabled();
     extern T_lbl_8056FF68 *gSlgFlag;
 
     if (arg1 == 1) {
-        if (SlgGetBattleIndex(arg0 + 0x34) != 0xD) {
+        if (SlgGetBattleIndex((s32)&arg0->f34_node) != 0xD) {
             return 0;
         }
         return gSlgFlag->f248 != 0x3F;
@@ -1140,26 +1141,26 @@ void *SlgUnitEntThinker_dtor(SlgUnit *arg0, s32 arg1) {
 
 void SlgUnitEnt_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitEnt_dtor();
-    SlgUnitEnt_dtor(arg0 - 0x34);
+    SlgUnitEnt_dtor(arg0 - offsetof(SlgUnitEnt, f34));
 }
 
 void SlgUnitEnt_OnMessageThunk(s32 arg0, s32 arg1) {
-    SlgUnitEnt_OnMessage((void *) (arg0 - 0x34), arg1);
+    SlgUnitEnt_OnMessage((void *) (arg0 - offsetof(SlgUnitEnt, f34)), arg1);
 }
 
 void SlgUnitEntStateStay_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitEntStateStay_dtor();
-    SlgUnitEntStateStay_dtor(arg0 - 0x34);
+    SlgUnitEntStateStay_dtor(arg0 - offsetof(SlgUnitStateBase, f34));
 }
 
 void SlgUnitEntStateBeginTurn_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntStateBeginTurn_dtor(SlgUnit *, s32);
-    SlgUnitEntStateBeginTurn_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitEntStateBeginTurn_dtor((void *)(arg0 - offsetof(SlgUnitEntStateBeginTurn, f34)), arg1);
 }
 
 void SlgUnitEntThinker_dtorThunk(s32 arg0, s32 arg1) {
     void *SlgUnitEntThinker_dtor(SlgUnit *, s32);
-    SlgUnitEntThinker_dtor((void *) (arg0 - 0x34), arg1);
+    SlgUnitEntThinker_dtor((void *) (arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitEntAx_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

@@ -1,5 +1,6 @@
 /* Functions from 0x8018F848 to 0x801913E0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 typedef struct S_fn_8019136C_arg0 {
     u8 p0[0x34];
@@ -609,10 +610,6 @@ void SlgUnitStateAtkUnion_Phase4Pre(SlgUnitStateAtkUnion *arg0) {
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-typedef struct V_fn_801909B8_p {
-    u8 p0[0x8];
-    u8 f8;
-} V_fn_801909B8_p;
 void SlgUnitStateAtkUnion_Slot54(SlgUnitStateAtkUnion *arg0) {
     void *SlgUnitSys_AddDamage(s32,s32,s32,s32,s32,f32,f32,f32);
     f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
@@ -642,12 +639,12 @@ void SlgUnitStateAtkUnion_Slot54(SlgUnitStateAtkUnion *arg0) {
             for (i = 0; i < count; list++, i++) {
                 actor = (S801A67E0 *)(*list);
                 if (arg0->f78) {
-                    p = ((Obj804055F0_f74 *)arg0->f78)->f1BC;
-                    if (((V_fn_801909B8_p *)p)->f8 == 0) p = 0;
+                    p = (S801B3040 *)arg0->f78->f1BC;
+                    if (((GnuMdlInfo_entry *)p)->f8 == 0) p = 0;
                     else p = (S801B3040 *)p->f0;
                 } else {
-                    p = ((Obj804055F0_f74 *)arg0->f74)->f1BC;
-                    if (((V_fn_801909B8_p *)p)->f8 == 0) p = 0;
+                    p = (S801B3040 *)arg0->f74->f1BC;
+                    if (((GnuMdlInfo_entry *)p)->f8 == 0) p = 0;
                     else p = (S801B3040 *)p->f0;
                 }
                 if (p) scale = IzUtoF(p->f1C >> 16);
@@ -986,7 +983,7 @@ void *SlgUnitStateAtkUnion_dtor(S_fn_8019136C_arg0 *arg0, s32 arg1) {
 
 void SlgUnitStateAtkUnion_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgUnitStateAtkUnion_dtor(void *, s32);
-    SlgUnitStateAtkUnion_dtor((char *) arg0 - 0x34, arg1);
+    SlgUnitStateAtkUnion_dtor((char *) arg0 - offsetof(SlgUnitStateAtkUnion, f34), arg1);
 }
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);

@@ -1,5 +1,6 @@
 /* Functions from 0x80104418 to 0x801045C4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnit.h"
 #include "cpp/SlgUnit.hpp"
 
@@ -91,7 +92,7 @@ void *SlgUnitIwaC_ctor(T_fn_80104418_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
     SlgUnit_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitIwaC_vtbl);
-    arg0->f34 = ((u8 *)SlgUnitIwaC_vtbl) + 0x38;
+    arg0->f34 = &SlgUnitIwaC_vtbl[14];
     return arg0;
 }
 
@@ -133,7 +134,7 @@ s32 SlgUnitIwaC_dtor(SlgUnit *arg0, s32 arg1) {
 
 void SlgUnitIwaC_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitIwaC_dtor(SlgUnit *, s32);
-    SlgUnitIwaC_dtor((SlgUnit *)((char *)arg0 - 0x34), arg1);
+    SlgUnitIwaC_dtor((SlgUnit *)((char *)arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitIwaCan_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

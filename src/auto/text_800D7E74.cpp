@@ -116,19 +116,22 @@ typedef struct Obj803ED5A4 { Obj803ED5A4_MEMBERS } Obj803ED5A4;
     struct Obj803DFE00V * f5C;
 typedef struct SysGameInfo { Obj803ED5C0_MEMBERS } SysGameInfo;
 /* pointee structs (pointer analysis, s58) */
-typedef struct SysSEView SysSEView;
 typedef struct T_lbl_8056FEC0 T_lbl_8056FEC0;
 typedef struct SysPlayTimeView SysPlayTimeView;
 typedef struct T_lbl_8056FED0 T_lbl_8056FED0;
 typedef struct T_fn_800A3FE8_release_ptr T_fn_800A3FE8_release_ptr;
 typedef struct T_SysSaveLoadBase_StartCmd_arg1 T_SysSaveLoadBase_StartCmd_arg1;
-#define T_lbl_8056FEB8_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct SysSEView { T_lbl_8056FEB8_MEMBERS };
 #define T_lbl_8056FEC0_MEMBERS \
     u8 p0[0x3C]; \
-    s32 f3C;
+    union { s32 f3C; struct SysSuspendBuf *f3C_p; /* the suspend buffer */ };
+/* SysSuspendBuf: the suspend buffer: a header, then the ADV work (0x106E0 bytes) or the SLG work (0xE360 bytes) */
+struct SysSuspendBuf {
+    u8 p0[0x10];
+    union {
+        u8 adv[0x106E0];
+        struct { u8 p10[0x2380]; u8 slg[0xE360]; };
+    };
+};
 struct T_lbl_8056FEC0 { T_lbl_8056FEC0_MEMBERS };
 #define T_lbl_8056FEC8_MEMBERS \
     u8 p0[0x34]; \
@@ -365,7 +368,7 @@ M2C_UNK SysSaveLoadBase_ctor(SysSaveLoadBase *arg0, s32 arg1) {
 
 void SysSaveLoadBase_StartCmd(Obj803ED490 *arg0, T_SysSaveLoadBase_StartCmd_arg1 *arg1, s32 arg2) {
 s32 __ptmf_test(s32);
-if (__ptmf_test((s32)arg0+0x50)==0) {
+if (__ptmf_test((s32)&arg0->f50)==0) {
 s32 first=arg1->f0;
 s32 second=arg1->f4;
 arg0->f54=second;
@@ -382,7 +385,7 @@ M2C_UNK SysSaveLoadBase_EndCmd(Obj803ED49C *arg0, s32 arg1) {
     s32 __ptmf_test(s32);
     const s32 *src;
 
-    if (__ptmf_test((s32) arg0 + 0x50) != 0) {
+    if (__ptmf_test((s32)&arg0->f50) != 0) {
         s32 first, second;
         src = (const s32 *)&lbl_803C9750;
         first = src[0];
@@ -650,10 +653,10 @@ s32 SysMenuItem_GetChildIndex(SysMenuItem *arg0, s32 arg1) {
 }
 
 void *SysMenuItem_AddChild(SysMenuItem *arg0, SysMenuItem *arg1) {
-    SysMenuItem *self = arg0;
+    const SysMenuItem *self = arg0;
     SysMenuItem *SysMenuItem_GetChild(SysMenuItem *, s32);
 
-    if (((volatile SysMenuItem *)arg0)->f34 <= 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (self->f34 <= 0) { /* read through the const alias: a separate value from arg0->f34, reloaded below as in the target */
         arg0->f30 = arg1;
     } else {
         SysMenuItem_GetChild(arg0, arg0->f34 - 1)->f3C = arg1;
@@ -749,7 +752,7 @@ void SysSE_Create(s32 arg0) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void *GnkTask_New(s32);
 
-    extern SysSEView *gSysSE;
+    extern SysSE *gSysSE;
     SysSE *temp_r3;
 
     temp_r3 = (SysSE *)GnkTask_New(0x40);
@@ -759,26 +762,26 @@ void SysSE_Create(s32 arg0) {
         temp_r3->f3C.sound = 0;
         temp_r3->f34 = 0;
         temp_r3->f38 = 0;
-        gSysSE = (SysSEView *)temp_r3;
+        gSysSE = temp_r3;
         temp_r3->f4 |= 0x80000000;
     }
 }
 
 s32 SysSE_IsLoading(void) {
-    extern SysSEView *gSysSE;
+    extern SysSE *gSysSE;
 
     return gSysSE->f4 & 0x80000000;
 }
 
 void SysSE_Play(u32 arg0, s32 arg1, s32 arg2) {
-    extern SysSEView *gSysSE;
+    extern SysSE *gSysSE;
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK GnkMsStartSound(s32, u32, s32);
-    SysSEView *obj = gSysSE;
+    SysSE *obj = gSysSE;
 
     if (arg0 >= 40001) {
         if (obj->f4 & 0x20000000) {
-            GnkMsStartSound(((s32)obj) + 0x3C, arg0 - 40000, arg2);
+            GnkMsStartSound((s32)&obj->f3C, arg0 - 40000, arg2);
         }
     } else {
         SysRequestAdvSE(arg0, 0, 0);
@@ -786,7 +789,7 @@ void SysSE_Play(u32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 SysSE_Get(void) {
-    extern SysSEView *gSysSE;
+    extern SysSE *gSysSE;
     return (s32)gSysSE;
 }
 
@@ -880,7 +883,7 @@ void *fn_800D8CA8(Obj803ED380 *arg0, s32 arg1) {
 }
 
 void SysSE_Phase2Pre(SysSE *arg0) {
-    SysSE *self = arg0;
+    volatile SysSE *self = arg0;
 
     Obj803DFE00V *p;
     s32 state;
@@ -900,9 +903,9 @@ void SysSE_Phase2Pre(SysSE *arg0) {
         if (!(p->f4 & 0x80000000)) {
             if (p != 0) {
                 p->m800074F8();
-                *(Obj803DFE00V * *)(&arg0->f38) = (Obj803DFE00V *) 0;
+                arg0->f38 = 0;
             }
-            flags = (((volatile SysSE *)arg0)->f4 & 0x7FFFFFFF) | 0x20000000;
+            flags = (self->f4 & 0x7FFFFFFF) | 0x20000000;
             state = arg0->f34;
             arg0->f4 = flags;
             arg0->f34 = state + 1;
@@ -913,7 +916,7 @@ void SysSE_Phase2Pre(SysSE *arg0) {
 
 void *SysSE_dtor(SysSE *arg0, s32 arg1) {
 
-    extern SysSEView *gSysSE;
+    extern SysSE *gSysSE;
     Obj803DFE00V *child;
     s32 temp;
 
@@ -1099,7 +1102,7 @@ temp_r3_4->m800074F8();
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x1F5:                                     /* switch 1 */
-        if (__ptmf_test((s32)arg0 + 0x50) == 0) {
+        if (__ptmf_test((s32)&arg0->f50) == 0) {
             if ((s32) arg0->f64 == 0) {
                 arg0->f4 = (s32) (arg0->f4 | 0x08000000);
             }
@@ -1277,7 +1280,7 @@ s32 SysSuspendWork_GetAdvWork(void) {
     if (SysIsSlgSequence() != 0) {
         return 0;
     }
-    return gSysSuspendWork->f3C + 0x10;
+    return (s32)gSysSuspendWork->f3C_p->adv;
 }
 
 s32 SysSuspendWork_GetAdvWorkSize(void) {
@@ -1285,7 +1288,7 @@ s32 SysSuspendWork_GetAdvWorkSize(void) {
     s32 temp_r3;
 
     temp_r3 = SysIsSlgSequence();
-    return temp_r3 != 0 ? 0 : 0x106E0;
+    return temp_r3 != 0 ? 0 : sizeof(((struct SysSuspendBuf *)0)->adv);
 }
 
 s32 SysSuspendWork_GetSlgWork() {
@@ -1295,7 +1298,7 @@ s32 SysSuspendWork_GetSlgWork() {
     if (SysIsAdvSequence() != 0) {
         return 0;
     }
-    return gSysSuspendWork->f3C + 0x2390;
+    return (s32)gSysSuspendWork->f3C_p->slg;
 }
 
 s32 SysSuspendWork_GetSlgWorkSize(void) {
@@ -1303,7 +1306,7 @@ s32 SysSuspendWork_GetSlgWorkSize(void) {
     s32 temp_r3;
 
     temp_r3 = SysIsAdvSequence();
-    return temp_r3 != 0 ? 0 : 0xE360;
+    return temp_r3 != 0 ? 0 : sizeof(((struct SysSuspendBuf *)0)->slg);
 }
 
 s32 fn_800D980C() {
@@ -1313,7 +1316,7 @@ s32 fn_800D980C() {
     if (SysIsAdvSequence() != 0) {
         return 0;
     }
-    return gSysSuspendWork->f3C + 0x10;
+    return (s32)gSysSuspendWork->f3C_p->adv;
 }
 
 u32 fn_800D9848(void) {
@@ -1805,7 +1808,7 @@ extern const Str803BA568 lbl_803BA568 = {
 /* .sdata2 80572090-80572098 */
 extern const f32 lbl_80572090 = 0.0f;
 
-SysSEView *gSysSE = 0;
+SysSE *gSysSE = 0;
 /* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */
 T_lbl_8056FEC0 *gSysSuspendWork __attribute__((aligned(8))) = 0;
 /* 8-aligned: another original file's .sbss/.bss starts here (this unit holds several files) */

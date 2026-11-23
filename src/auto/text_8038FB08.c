@@ -71,11 +71,12 @@ typedef struct T_fn_803907B8_node {
     s32 f50;
 } T_fn_803907B8_node;
 #define T_fn_803907B8_src_MEMBERS \
-    u8 p0[0x10]; \
-    f32 f10; \
+    f32 f0[4]; /* translation */ \
+    f32 f10; /* rotation (quaternion) */ \
     f32 f14; \
     f32 f18; \
-    f32 f1C;
+    f32 f1C; \
+    f32 f20[4]; /* scale */
 struct T_fn_803907B8_src { T_fn_803907B8_src_MEMBERS };
 #define T_fn_803908F0_arg1_MEMBERS \
     struct T_fn_803908F0_arg1_f0 *f0;
@@ -465,9 +466,9 @@ while(node) {
 index=node->f0;
 mask=flags[index];
 dst=(s32)arg0+index*0x30;
-src=(T_fn_803907B8_src *)((s32)arg2+index*0x30);
+src=&((T_fn_803907B8_src *)arg2)[index];
 IzMtx_Copy(dst,arg4);
-if(mask&0x8000) IzMtx_Translate(dst,(s32)src);
+if(mask&0x8000) IzMtx_Translate(dst,(s32)src->f0);
 if(mask&0x4000) {
 f32 w,z,y,x;
 x=src->f10;
@@ -482,7 +483,7 @@ IzQuat_Normalize(q,q);
 IzQuat_ToMtx(m,q);
 IzMtx_Concat(dst,dst,(s32)m);
 }
-if(mask&0x2000) IzMtx_Scale(dst,(s32)src+0x20);
+if(mask&0x2000) IzMtx_Scale(dst,(s32)src->f20);
 if((node->f4&0xC0000)&&gIzNodeCallback) ((void (*)(s32,s32,s32))gIzNodeCallback)(index,dst,node->f50);
 if(node->fC) IzPose_UpdateChildren(arg0,node->fC,arg2,flags,(u8*)dst);
 node=node->f10;

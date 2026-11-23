@@ -3,6 +3,7 @@
 #include "cls/ScrCoreInst.h"
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Variant.h"
+#include "cls/ScrFlag.h"
 /* S8009E97C: first parameter of ScrCoreCmd_WriteFlagS, ScrCoreCmd_WriteFlagG, ScrCoreCmd_WriteFlagW, ScrCoreCmd_WriteFlagT, ScrCoreCmd_WriteFlagR, ScrCoreCmd_WriteFlagM, ScrCoreCmd_WriteFlagMd */
 typedef struct S8009E97C {
     u8 p0[0x14];
@@ -140,7 +141,7 @@ return 0.0f;
 static inline const char *VariantFormatString(Variant *v) {
 extern u8 lbl_8056ED60[8];
 if(v->type!=2)return (const char *)lbl_8056ED60;
-if(v->obj)return (const char *)v->obj+12;
+if(v->obj)return v->obj_r->fC;
 return (const char *)gIzEmptyString;
 }
 static inline s32 VariantInt(Variant *v) {
@@ -150,9 +151,9 @@ return 0;
 }
 extern u8 lbl_8056ED60[8];
 
-static inline s32 ScriptEntryName(void *entry) {
+static inline s32 ScriptEntryName(VariantObj *entry) {
     if (entry != NULL) {
-        return (s32) entry + 0xC;
+        return (s32) entry->fC;
     }
     return gIzEmptyString;
 }
@@ -1885,14 +1886,14 @@ void *ScrHandle_CreateChild(s32,s32);
 M2C_UNK ScrHandle_WriteFlag();
 Variant v,v2;
 s32 name;
-void *str;
+VariantObj *str;
 Variant *entry;
 T_fn_800A1868_p *p;
 s32 i;
 S8009D888_obj *obj;
 s32 count;
 if(arg0->f24!=2) name=(s32)lbl_8056ED60;
-else { str=arg0->f18; if(str!=NULL)name=(s32)str+12;else name=gIzEmptyString; }
+else { str=arg0->f14_v.obj_r; if(str!=NULL)name=(s32)str->fC;else name=gIzEmptyString; }
 p=ScrHandle_CreateChild((s32)arg0->f294,name);
 if(p==NULL){
 v.obj=NULL;v.value.i=-1;v.type=0;
@@ -1919,7 +1920,7 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
     s32 ScrProcess_GetCurrentHandle(void *);
     M2C_UNK ScrHandle_WriteFlag(s32, s32, s32, void *);
     s32 name;
-    void *str;
+    VariantObj *str;
     S800A19D4_q *q;
     ScrCoreInst_f294 *p;
     s32 b;
@@ -1936,9 +1937,9 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
     if (arg0->f24 != 2) {
         name = (s32) lbl_8056ED60;
     } else {
-        str = arg0->f18;
+        str = arg0->f14_v.obj_r;
         if ((s32) str != 0) {
-            name = (s32) str + 0xC;
+            name = (s32) str->fC;
         } else {
             name = gIzEmptyString;
         }
@@ -2249,13 +2250,13 @@ void ScrCoreCmd_0080(ScrCoreInst *arg0) {
 }
 
 void ScrCoreCmd_InitMetrics(ScrCoreInst *arg0) {
-    s32 ScrFlag_Get();
+    ScrFlag *ScrFlag_Get(void);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
     S8009D888_obj *obj;
     s32 count;
 
-    ScrBitArray_Clear((s32 *) (ScrFlag_Get() + 0x4C));
+    ScrBitArray_Clear(&ScrFlag_Get()->f4C);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -2274,13 +2275,13 @@ void ScrCoreCmd_InitMetrics(ScrCoreInst *arg0) {
 }
 
 void ScrCoreCmd_InitMetricsOne(ScrCoreInst *arg0) {
-    s32 ScrFlag_Get();
+    ScrFlag *ScrFlag_Get(void);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     Variant v;
     S8009D888_obj *obj;
     s32 count;
     s32 value;
-    s32 param;
+    ScrFlag *param;
 
     param = ScrFlag_Get();
     if (arg0->f24 == 0) {
@@ -2290,7 +2291,7 @@ void ScrCoreCmd_InitMetricsOne(ScrCoreInst *arg0) {
     } else {
         value = 0;
     }
-    ScrBitArray_Set((u8 **) (param + 0x4C), value, 0);
+    ScrBitArray_Set((u8 **)&param->f4C, value, 0);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;

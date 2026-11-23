@@ -12,7 +12,6 @@ typedef struct StrPool_803D2B50 { u8 s0[5]; u8 s5[21]; u8 s1A[11]; u8 s25[13]; u
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8048AA10 T_lbl_8048AA10;
 typedef struct S8028AAD4_f1C S8028AAD4_f1C;
-typedef struct T_fn_8028C220_arg1 T_fn_8028C220_arg1;
 typedef struct T_fn_8028EA4C_arg1 T_fn_8028EA4C_arg1;
 typedef struct T_fn_802900BC_arg1 T_fn_802900BC_arg1;
 typedef struct T_fn_802903D4_arg2 T_fn_802903D4_arg2;
@@ -25,12 +24,6 @@ struct T_lbl_8048AA10 { T_lbl_8048AA10_MEMBERS };
     u8 p0[0x14]; \
     s16 f14;
 struct S8028AAD4_f1C { S8028AAD4_f1C_MEMBERS };
-#define T_fn_8028C220_arg1_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14; \
-    u8 p18[0x50]; \
-    s32 f68;
-struct T_fn_8028C220_arg1 { T_fn_8028C220_arg1_MEMBERS };
 #define T_fn_8028EA4C_arg1_MEMBERS \
     void *f0; \
     s32 f4;
@@ -40,7 +33,7 @@ struct T_fn_8028EA4C_arg1 { T_fn_8028EA4C_arg1_MEMBERS };
     s32 f4;
 struct T_fn_802900BC_arg1 { T_fn_802900BC_arg1_MEMBERS };
 #define T_fn_802903D4_arg2_MEMBERS \
-    s32 f0; \
+    struct RFMAI_VOL *f0; \
     s32 f4;
 struct T_fn_802903D4_arg2 { T_fn_802903D4_arg2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
@@ -235,9 +228,9 @@ if(fn_8028BF1C((s32)name,0)) return NULL;
 p.c=base;
 for(index=0;index<count;p.vol++,index++) if(!p.vol->name[0]) break;
 if(index>=count) return NULL;
-count=index*0x34;
+count=index*sizeof(RFMAI_VOL);
 entry=(RFMAI_VOL *)(base+count);
-memset(entry,0,0x34);
+memset(entry,0,sizeof(RFMAI_VOL));
 fn_80249920((s32)entry->name,9,(s32)name,8);
 entry->x00=value;
 entry->x20=0;
@@ -246,10 +239,10 @@ memset(entry->x24,0,8);
 s32 n=lbl_80570108->nvol;
 s32 c=lbl_80570108->nfile;
 if(index<0 || index>n) work=NULL;
-else {s32 stride=c*0x30+0x18; u8 *start=((u8*)lbl_80570108->vol)+n*0x34; work=start+index*stride;}
+else {s32 stride=c*0x30+0x18; u8 *start=(u8*)&lbl_80570108->vol[n]; work=start+index*stride;}
 }
 if(!work) {
-if(entry) memset(entry,0,0x34);
+if(entry) memset(entry,0,sizeof(RFMAI_VOL));
 if(entry==lbl_80570108->defvol) lbl_80570108->defvol=NULL;
 return NULL;
 }
@@ -258,7 +251,7 @@ handle=fn_8028AD60(work,channels);
 name->dir=handle;
 }
 if(!handle) {
-if(entry) memset(entry,0,0x34);
+if(entry) memset(entry,0,sizeof(RFMAI_VOL));
 if(entry==lbl_80570108->defvol) lbl_80570108->defvol=NULL;
 return NULL;
 }
@@ -269,12 +262,38 @@ return entry;
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 
+/* T8028C220_a: the volume header block (0x770 bytes; fn_802896F8 parses it, fn_8028C310 sets up an empty one) */
 typedef struct T8028C220_a {
-    u8 p0[0x70];
-    s32 f70[1];
+    u32 f0[2];      /* 64-bit size (fn_8028FEF0) */
+    u8 f8[0x8];
+    u8 p10[0x4];
+    s32 f14;
+    u8 p18[0x48];
+    u8 f60;
+    u8 f61;
+    u8 p62[0x2];
+    s32 f64;
+    s32 f68;        /* index into f70 */
+    s32 f6C;
+    s32 f70[0x1C0];
 } T8028C220_a;
+/* T8028C310_b: the device header (0x2C bytes; fn_8028C310 sets up an empty one) */
+typedef struct T8028C310_b {
+    s32 f0;
+    u8 f4;
+    u8 f5;
+    u8 f6;
+    u8 f7;
+    u8 f8;
+    u8 p9[0x3];
+    s32 fC;
+    s32 f10;
+    u8 p14[0xC];
+    s32 f20;
+    u32 f24[2];     /* 64-bit value (fn_8028FEF0) */
+} T8028C310_b;
 s32 fn_8028C220(RFMAI_VOL *arg0, T8028C220_a *arg1, void *arg2, s32 *arg3) {
-    T_fn_8028C220_arg1 *self = (T_fn_8028C220_arg1 *)arg1;
+    T8028C220_a *self = arg1;
 s32 RFMAI_ReadWG(RFMAI_VOL *, s32, s32, s32 *);
 M2C_UNK fn_80292A0C(s32 *, s32, void *);
 extern RFMAI_WORK *lbl_80570108;
@@ -296,28 +315,28 @@ return result;
 
 s32 fn_8028FEF0(s32, s32, s32 *, void *);
 
-s32 fn_8028C310(void *arg0, void *arg1) {
+s32 fn_8028C310(T8028C220_a *arg0, T8028C310_b *arg1) {
  s32 range[2];
- u8 *b = arg1;
- u8 *a = arg0;
+ T8028C310_b *b = arg1;
+ T8028C220_a *a = arg0;
  range[1] = -1;
  range[0] = 0x7FFFFFFF;
  if (!a || !b) return -100;
- memset(a, 0, 0x770);
- memset(b, 0, 0x2C);
+ memset(a, 0, sizeof(*a));
+ memset(b, 0, sizeof(*b));
  fn_8028FEF0(0,1,range,a);
- *(s32 *)(a+0x14)=1;
- a[0x60]=1; a[0x61]=0;
- *(s32 *)(a+0x64)=1;
- *(s32 *)(a+0x68)=0;
- *(s32 *)(a+0x6C)=0;
- *(s32 *)(a+0x70)=0;
- *(s32 *)b=2;
- b[4]=0; b[5]=0; b[6]=4; b[7]=16; b[8]=0;
- *(s32 *)(b+0xC)=0x800;
- *(s32 *)(b+0x10)=0x800;
- *(s32 *)(b+0x20)=0;
- fn_8028FEF0(0,1,range,b+0x24);
+ a->f14=1;
+ a->f60=1; a->f61=0;
+ a->f64=1;
+ a->f68=0;
+ a->f6C=0;
+ a->f70[0]=0;
+ b->f0=2;
+ b->f4=0; b->f5=0; b->f6=4; b->f7=16; b->f8=0;
+ b->fC=0x800;
+ b->f10=0x800;
+ b->f20=0;
+ fn_8028FEF0(0,1,range,b->f24);
  return 0;
 }
 
@@ -387,7 +406,7 @@ lbl_80570108->pfsif=table;
 lbl_80570108->x3C=saved;
 lbl_80570108->errfunc=0;lbl_80570108->errobj=0;
 fn_80290664(0,0,0);fn_80290664(0,1,0);fn_80290664(0,2,1);
-lbl_80570108->rdbuf=((u32)lbl_80570108+0x8b)&~63;
+lbl_80570108->rdbuf=((u32)lbl_80570108->rdwork+63)&~63;
 p=lbl_80570108->hntbl;
 for(i=0;i<lbl_80570108->nhn;i++,p++){
 p->used=0;p->work=lbl_80570108;
@@ -482,10 +501,9 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2);
    parsed volume descriptor (fn_802907E8 at 0x30) and the volume header block (fn_8028C220 / fn_8028C310 at 0x830) */
 typedef struct MountWork8028CABC {
     s32 f0; /* 1: no directory to read */
-    union { u8 f4[0x2C]; struct { u8 p4[0x20]; s32 f24; /* the descriptor's offset */ }; };
+    T8028C310_b f4; /* f4.f20: the descriptor's offset */
     union { u8 f30[0x800]; struct { u8 p30[0x88]; s32 fB8; u8 pBC[0x8]; s32 fC4; u8 pC8[0x4]; u8 fCC[0x10]; /* the root directory record */ }; };
-    union { T8028C220_a f830; struct { u8 p830[0x8]; u8 f838[0x8]; u8 p840[0x5C]; s32 f89C; }; };
-    u8 p8A4[0x6FC];
+    T8028C220_a f830;
 } MountWork8028CABC;
 s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     extern s32 lbl_8057010C;
@@ -535,7 +553,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     }
     req = ((void *(*)(void *, s32, s32, s64, void *)) fn_8028AD0C)(lbl_80570108->hn, 0, 0, 0, 0);
     if (req == NULL) {
-        if (obj != NULL) memset(obj, 0, 0x34);
+        if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
         if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         {
             const u8 *a = lbl_803D2B50.s56;
@@ -550,7 +568,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         return -0xCE;
     }
     if (fn_8028ADD4(req, (u32) arg1) == 1) {
-        if (obj != NULL) memset(obj, 0, 0x34);
+        if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
         if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         {
             const u8 *a = lbl_803D2B50.s3F;
@@ -566,7 +584,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     }
     dev = RFPFS_PfsLock();
     if (dev != 0) {
-        if (obj != NULL) memset(obj, 0, 0x34);
+        if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
         if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         {
             const u8 *a = lbl_803D2B50.s64;
@@ -588,13 +606,13 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         flag = lbl_80570108->pfsif->Seek(arg1, 0, 2) == 0x7FFFFFFF;
     }
     if (flag == 1) {
-        res = (u8 *) fn_8028C310(&sp8.f830, sp8.f4);
+        res = (u8 *) fn_8028C310(&sp8.f830, &sp8.f4);
     } else {
-        res = (u8 *) fn_8028C220(obj, &sp8.f830, sp8.f4, arg2);
+        res = (u8 *) fn_8028C220(obj, &sp8.f830, &sp8.f4, arg2);
     }
     if (res != 0) {
         if (obj != NULL) {
-            if (obj != NULL) memset(obj, 0, 0x34);
+            if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
             if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         }
         if (req != NULL) fn_8028AE84(req);
@@ -613,9 +631,9 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         }
         return (s32) res;
     }
-    obj->x04 = sp8.f89C;
-    memcpy(obj->x2C, sp8.f838, 8);
-    n = CriReadOffsetCABC(obj->x04, sp8.f24);
+    obj->x04 = sp8.f830.f6C;
+    memcpy(obj->x2C, sp8.f830.f8, 8);
+    n = CriReadOffsetCABC(obj->x04, sp8.f4.f20);
     node = (RFMAI_VOL *)((u8 *) lbl_80570108->rdbuf);
     tmp = RFMAI_ReadWG(obj, n, 1, (s32 *) node);
     if (tmp != 1) {
@@ -626,7 +644,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     }
     if (res == NULL) {
         if (obj != NULL) {
-            if (obj != NULL) memset(obj, 0, 0x34);
+            if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
             if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         }
         if (req != NULL) fn_8028AE84(req);
@@ -656,7 +674,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
 checked_magic:;
     }
     if (flag != 1) {
-        if (obj != NULL) memset(obj, 0, 0x34);
+        if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
         if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         {
             const u8 *a = lbl_803D2B50.s91;
@@ -690,7 +708,7 @@ checked_magic:;
         flag = -0x69;
     }
     if (flag == -0x6D) {
-        if (obj != NULL) memset(obj, 0, 0x34);
+        if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
         if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         {
             const u8 *a = lbl_803D2B50.s9C;
@@ -707,7 +725,7 @@ checked_magic:;
         return flag;
     }
     if (flag != 0) {
-        if (obj != NULL) memset(obj, 0, 0x34);
+        if (obj != NULL) memset(obj, 0, sizeof(RFMAI_VOL));
         if (obj == lbl_80570108->defvol) lbl_80570108->defvol = NULL;
         {
             const u8 *a = lbl_803D2B50.s9C;
@@ -826,7 +844,7 @@ u8 *fn_8028D954(void) {
     return (u8 *)p->name;
 }
 
-void *fn_8028D974(void *arg0,s32 arg1){
+void *fn_8028D974(void *arg0,RFMAI_DIR *arg1){
 s32 strcmp(const s8*,s32);
 RFMAI_VOL *fn_8028BF1C(s32,s32);
 extern s32 lbl_8057010C;
@@ -835,7 +853,7 @@ extern RFMAI_WORK *lbl_80570108;
 u8 sp18[32],sp8[16];
 RFHN_OBJ *p; RFMAI_VOL *entry;
 s32 n,count;
-u32 *record;
+RFMAI_DIRENT *record;
 s64 offset;
 u64 high;
 if(!fn_8028BC74(sp8,sp18,9,32,arg0)){{
@@ -857,8 +875,8 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-105,a,b,1284);
 ((void(*)(s32,void*,s32))((void*)lbl_80570108->errfunc))(lbl_80570108->errobj,lbl_8048A910,-105);
 }lbl_8057010C=-105;
 }}return 0;}
-if(!arg1)arg1=((s32)entry->dir);
-else if(strcmp((const s8*)lbl_803D2B50.sE4,arg1+12)&&strcmp((const s8*)entry->name,arg1+12)){
+if(!arg1)arg1=entry->dir;
+else if(strcmp((const s8*)lbl_803D2B50.sE4,(s32)arg1->name)&&strcmp((const s8*)entry->name,(s32)arg1->name)){
 {
 const u8 *a=lbl_803D2B50.sED,*b=lbl_803D2B50.s1A;
 if(!lbl_80570108)lbl_8057010C=-203;
@@ -868,7 +886,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-108,a,b,1299);
 ((void(*)(s32,void*,s32))((void*)lbl_80570108->errfunc))(lbl_80570108->errobj,lbl_8048A910,-108);
 }lbl_8057010C=-108;
 }}return 0;}
-n=fn_8028A7C8((s32)sp18,arg1,entry);
+n=fn_8028A7C8((s32)sp18,(s32)arg1,entry);
 if(!n){{
 const u8 *a=lbl_803D2B50.sF5,*b=lbl_803D2B50.s1A;
 if(!lbl_80570108)lbl_8057010C=-203;
@@ -882,13 +900,13 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-107,a,b,1309);
 p=lbl_80570108->usrhn;
 for(count=lbl_80570108->nhn-1;count>0;count--,p++){
 if(!p->used){
-record=(u32*)(arg1+24);
-record+=(n-1)*12;
-offset=record[0];
-high=record[1];
+record=arg1->ent;
+record+=n-1;
+offset=record->x00;
+high=record->x04;
 high<<=32;
 offset=high+offset;
-((void *(*)(void*,s32,s32,u32,u64,void*))fn_8028AC9C)(p,n,record[2],record[1],offset,entry);
+((void *(*)(void*,s32,s32,u32,u64,void*))fn_8028AC9C)(p,n,record->x08,record->x04,offset,entry);
 if(!p){
 const u8 *a=lbl_803D2B50.s117,*b=lbl_803D2B50.s1A;
 if(!lbl_80570108)lbl_8057010C=-203;
@@ -1112,13 +1130,13 @@ s32 fn_8028E4E0(s32 arg0) {
 #pragma pop
 
 s32 fn_8028E5E0(s32 arg0, s32 arg1) {
-    s32 fn_8028E734(s32, s32, u32 **);
+    s32 fn_8028E734(s32, RFMAI_DIR *, u32 **);
     u32 *p;
     s32 ret;
     s64 val;
 
     p = NULL;
-    ret = fn_8028E734(arg0, arg1, &p);
+    ret = fn_8028E734(arg0, (RFMAI_DIR *)arg1, &p);
     if (ret != 0) {
         val = ret;
     } else {
@@ -1140,13 +1158,13 @@ s32 fn_8028E5E0(s32 arg0, s32 arg1) {
 }
 
 s64 fn_8028E6AC(s32 arg0, s32 arg1) {
-    s32 fn_8028E734(s32, s32, u32 **);
+    s32 fn_8028E734(s32, RFMAI_DIR *, u32 **);
     u32 *p;
     s32 ret;
     s64 val;
 
     p = NULL;
-    ret = fn_8028E734(arg0, arg1, &p);
+    ret = fn_8028E734(arg0, (RFMAI_DIR *)arg1, &p);
     if (ret != 0) {
         return ret;
     }
@@ -1159,9 +1177,9 @@ s64 fn_8028E6AC(s32 arg0, s32 arg1) {
     return val;
 }
 
-s32 fn_8028E734(s32 arg0,s32 arg1,u32 **arg2);
+s32 fn_8028E734(s32 arg0,RFMAI_DIR *arg1,u32 **arg2);
 
-s32 fn_8028E734(s32 arg0,s32 arg1,u32 **arg2){
+s32 fn_8028E734(s32 arg0,RFMAI_DIR *arg1,u32 **arg2){
 s32 strcmp(const s8*,s32);
 RFMAI_VOL *fn_8028BF1C(s32,s32);
 extern s32 lbl_8057010C;
@@ -1190,8 +1208,8 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-105,a,b,0x6AC);
 }
 lbl_8057010C=-105;return -105;
 }
-if(!arg1) arg1=((s32)p->dir);
-else if(strcmp((const s8*)(lbl_803D2B50.sE4),arg1+12)&&strcmp((const s8*)p->name,arg1+12)) {
+if(!arg1) arg1=p->dir;
+else if(strcmp((const s8*)(lbl_803D2B50.sE4),(s32)arg1->name)&&strcmp((const s8*)p->name,(s32)arg1->name)) {
 const u8 *a=lbl_803D2B50.s15D, *b=lbl_803D2B50.s1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
 if(lbl_80570108->errfunc){
@@ -1200,7 +1218,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-108,a,b,0x6B8);
 }
 lbl_8057010C=-108;return -108;
 }
-n=fn_8028A7C8((s32)sp18,arg1,p);
+n=fn_8028A7C8((s32)sp18,(s32)arg1,p);
 if(!n){
 const u8 *a=lbl_803D2B50.sF5,*b=lbl_803D2B50.s1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
@@ -1211,7 +1229,7 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-107,a,b,0x6C3);
 }
 lbl_8057010C=-107;return -107;
 }
-entries=(u32 *)(arg1+24);
+entries=(u32 *)arg1->ent;
 *arg2=entries;
 *arg2+=(n-1)*12;return 0;
 }
@@ -1665,9 +1683,9 @@ void fn_80290094(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     *arg2 = arg0;
 }
 
-void fn_802900A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_802900A0(RFMAI_VOL *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80292B24(s32, s32, M2C_UNK, s32, s32, M2C_UNK);
-    fn_80292B24(arg1, arg2 << 0xB, 0x800, arg3, arg0 + 0x24, 8);
+    fn_80292B24(arg1, arg2 << 0xB, 0x800, arg3, (s32)arg0->x24, 8);
 }
 
 typedef struct T_fn_802900BC_arg1_2_8028BC74 {
@@ -1738,7 +1756,7 @@ M2C_UNK fn_80292B24(s32,s32,M2C_UNK,s32,s32,M2C_UNK);
 extern s32 lbl_8057010C;
 extern StrPool_803D2B50 lbl_803D2B50;
 extern RFMAI_WORK *lbl_80570108;
-s32 p;
+RFMAI_VOL *p;
 if(!arg0) {
 const u8 *a=lbl_803D2B50.s22F;
 const u8 *b=lbl_803D2B50.s1A;
@@ -1779,7 +1797,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-100,a,b,0x9EB);
 }
 lbl_8057010C=-100;return -100;
 }
-fn_80292B24(arg0,arg1<<11,0x800,arg2->f4,p+0x24,8);
+fn_80292B24(arg0,arg1<<11,0x800,arg2->f4,(s32)p->x24,8);
 arg2->f4+=arg1;
 return 0;
 }

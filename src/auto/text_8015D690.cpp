@@ -1,5 +1,6 @@
 /* Functions from 0x8015D690 to 0x8015EFE8, a part of text_80157C6C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgArmsProtectsHelpMeBase.h"
 #include "cls/SlgArmsPrimitiveGauge.h"
@@ -827,7 +828,7 @@ void *SlgArmsProtects_ctor(SlgArmsProtects *arg0) {
 
     SlgArmsProtectsHelpMeBase_ctor((SlgArmsProtectsHelpMeBase *)arg0);
     arg0->f10 = ((s32 *)SlgArmsProtects_vtbl);
-    arg0->f34 = ((s32 *)SlgArmsProtects_vtbl) + 0xE;
+    arg0->f34 = (s32 *)&SlgArmsProtects_vtbl[14];
     arg0->f0 = 0x52504153;
     arg0->f1D4 = 0;
     arg0->f194 = 2;
@@ -1072,11 +1073,11 @@ const_cast<Table8015 *>(SlgArmsProtectsHelpMeBaseLayout)[2].d=__lwbrx(&sp8,0);
 }
 /* ---- moved from auto/text_8015EFD8.c (functions 0x8015EFD8-0x8015EFE8: same original file) ---- */
 void SlgArmsProtectsHelpMeBase_dtor_thunk(s32 arg0) {
-    ((M2C_UNK (*)(s32))SlgArmsProtectsHelpMeBase_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgArmsProtectsHelpMeBase_dtor)(arg0 - offsetof(SlgArmsProtectsHelpMeBase, f34));
 }
 
 void SlgArmsProtects_dtor_thunk(s32 arg0) {
-    ((M2C_UNK (*)(s32))SlgArmsProtects_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgArmsProtects_dtor)(arg0 - offsetof(SlgArmsProtects, f34));
 }
 /* ---- end of moved functions (pragma state balanced) ---- */
 

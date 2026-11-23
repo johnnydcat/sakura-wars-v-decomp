@@ -1,6 +1,7 @@
 /* Functions from 0x80276504 to 0x8027B0F4, a part of text_80276504.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sfd.h"
+#include "local/offsetof.h"
 #include "cri/mwsfd.h"
 #include "cls/S8027AF68.h"
 typedef struct StrPool_803D1CC8 { char s0[17]; char s11[6]; char s17[8]; char s1F[7]; char s26[10]; } StrPool_803D1CC8;
@@ -107,6 +108,11 @@ typedef struct T_fn_80279F54_arg3 T_fn_80279F54_arg3;
 typedef struct T_fn_8027A8AC_spC T_fn_8027A8AC_spC;
 typedef struct T_fn_80277C5C_dim T_fn_80277C5C_dim;
 typedef struct T_fn_8027939C_slot T_fn_8027939C_slot;
+typedef struct T_fn_80276C7C_arg1_2 T_fn_80276C7C_arg1_2;
+#define T_fn_80276C7C_arg1_2_MEMBERS \
+    u8 p0[0x10]; \
+    s64 f10;
+struct T_fn_80276C7C_arg1_2 { T_fn_80276C7C_arg1_2_MEMBERS };
 #define Obj803D1C28_f2068_MEMBERS \
     struct S802581E4 *f0; \
     s32 f4; \
@@ -121,7 +127,8 @@ typedef struct T_fn_8027939C_slot T_fn_8027939C_slot;
     s32 f94; \
     s32 f98; \
     s32 f9C; \
-    u8 pA0[0x20]; \
+    T_fn_80276C7C_arg1_2 fA0; /* time state (fn_80276C7C) */ \
+    u8 pB8[0x8]; \
     s32 fC0; \
     s32 fC4; \
     u8 fC8[0x20]; \
@@ -171,11 +178,10 @@ struct Obj803D1C28_f2068_fF0 { Obj803D1C28_f2068_fF0_MEMBERS };
 struct Obj803D1C28_f2068_fF0_f60 { Obj803D1C28_f2068_fF0_f60_MEMBERS };
 #define Obj803D1C28_f2068_fE8_MEMBERS \
     u8 p0[0x18]; \
-    s32 f18; \
-    u8 f1C[0x1E]; \
-    s16 f3A; \
-    s32 f3C; \
-    s32 f40; \
+    union { \
+        struct { s32 f18; u8 f1C[0x1E]; s16 f3A; s32 f3C; s32 f40; }; \
+        SFD_TREC rec18; /* the time record copied to SFD_OBJ.trec[1] */ \
+    }; \
     s32 f44; \
     s32 f48; \
     s32 f4C; \
@@ -203,7 +209,9 @@ struct Obj803D1C28_f2068_fE8 { Obj803D1C28_f2068_fE8_MEMBERS };
     u8 p34[0x20]; \
     s8 f54; \
     u8 p55[0x2]; \
-    s8 f57;
+    s8 f57; \
+    u8 p58[0x10]; \
+    s32 f68;
 struct T_fn_80276504_packet { T_fn_80276504_packet_MEMBERS };
 #define T_fn_80276C7C_arg3_MEMBERS \
     s64 f0; \
@@ -467,23 +475,18 @@ struct T_fn_80277C5C_dim { T_fn_80277C5C_dim_MEMBERS };
 struct T_fn_8027939C_slot { T_fn_8027939C_slot_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80276C7C_arg3_2 T_fn_80276C7C_arg3_2;
-typedef struct T_fn_80276C7C_arg1_2 T_fn_80276C7C_arg1_2;
 #define T_fn_80276C7C_arg3_2_MEMBERS \
     u32 f0; \
     u32 f4;
 struct T_fn_80276C7C_arg3_2 { T_fn_80276C7C_arg3_2_MEMBERS };
-#define T_fn_80276C7C_arg1_2_MEMBERS \
-    u8 p0[0x10]; \
-    s64 f10;
-struct T_fn_80276C7C_arg1_2 { T_fn_80276C7C_arg1_2_MEMBERS };
 /* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
    field mode, then the functions' literal constants. */
 
 extern const s32 lbl_803D1EE0[10];
 
 static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
+static s32 s_saved28[2];
+static s32 s_saved30[16];
 static s32 s_saved70[1];
 static s32 s_saved74;
 static s32 s_saved78;
@@ -689,7 +692,7 @@ s32 cbarg;
 CriTimeRecord76504 *rec;
 s32 feature;
 void *decoder;
-void *other;
+Obj803D1C28_f2068 *other;
 CriTimeRecord76504 *base;
 T_fn_80276504_packet *packet;
 Obj803D1C28_f2068_fE8 *display;
@@ -700,7 +703,7 @@ s32 mode;
 s32 delta;
 s64 time;
 mask=flags;
-state=(Obj803D1C28_f2068 *)(((u8 *)self->tr[2].hn));decoder=state->f0;packet=(T_fn_80276504_packet *)state->f14;
+state=self->tr[2].hn;decoder=state->f0;packet=(T_fn_80276504_packet *)state->f14;
 rec=(CriTimeRecord76504*)&self->timefn[4];
 self->x3908=0;
 fn_802581E4(decoder,self->x3904,self->x3900);
@@ -746,7 +749,7 @@ if(found){
 fn_8027DB18(self,channel,found,&queue);
 codec=lbl_803D1EE0[packet->f10];
 if(self->x88&&self->xE4.f10!=-1)codec=self->xE4.f10;
-time=fn_80276C7C((S80276C7C *)self->timefn,(T_fn_80276C7C_arg1_2 *)((u8*)other+0xa0),(T_fn_80276504_packet *)(packet),(T_fn_80276C7C_arg3_2 *)&queue,changed,&outTime,codec);
+time=fn_80276C7C((S80276C7C *)self->timefn,&other->fA0,(T_fn_80276504_packet *)(packet),(T_fn_80276C7C_arg3_2 *)&queue,changed,&outTime,codec);
 }
 state->f100_time=outTime;
 if(!(mask&state->f8))return 0;
@@ -789,7 +792,7 @@ if(last->v[9]<=latest->v[9]){
 }
 result=fn_802779F8((SFD_OBJ *)(self),decoder,(T_fn_80276504_packet *)(packet),(BufRange *)input);
 logger=lbl_8047726C[0];if(logger){
-lbl_804152AC.in.arg[0].val = &packet->f18;lbl_804152AC.in.arg[1].val = &packet->f30;lbl_804152AC.in.arg[2].val = (u8 *)packet+0x68;lbl_804152AC.in.arg[3].val = &self->trec[3].time;
+lbl_804152AC.in.arg[0].val = &packet->f18;lbl_804152AC.in.arg[1].val = &packet->f30;lbl_804152AC.in.arg[2].val = &packet->f68;lbl_804152AC.in.arg[3].val = &self->trec[3].time;
 logger->vtbl->Trace(logger,&lbl_804152AC.in);
 }
 return result;
@@ -855,7 +858,6 @@ void fn_80276F54();
 #define RI ((RingEnt *)((u8 *)ring + o4))
 void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj = (SFD_OBJ *)arg0;
     typedef struct { s16 a; s16 b; } RingEnt;
-    typedef struct { s32 w[11]; } Blk44;
     void fn_8027F824(s32 *, s32 *, s32 *);
     s32 end;
     s32 start;
@@ -889,7 +891,7 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
         }
         ring[0].b = -1;
     } else if ((u32)(arg1->f18 - 1) <= 1) {
-        p = (Obj803D1C28_f2068_fE8 *)((u8 *)mgr->fEC);
+        p = mgr->fEC;
         if (p != NULL) {
             end = arg1->f14;
             start = p->f7C;
@@ -927,20 +929,20 @@ void fn_80276F54(u8 *arg0, T_fn_80276504_packet *arg1, s32 arg2) { SFD_OBJ *obj 
     RingEnt *vRingEnt2 = (RingEnt *)((s32)ring + o4);
     obj->tm.x1E = vRingEnt2->b;
     if (arg1->f18 == 3 && e->a != 0) {
-        p = (Obj803D1C28_f2068_fE8 *)((u8 *)mgr->fEC);
+        p = mgr->fEC;
         if (p != NULL) {
             { RingEnt *q = &ring[p->f7C % 64]; q = (RingEnt *)(u32)q; v = e->a + vRingEnt2->b; q->b = v; }
             mgr->fEC->f3A = v;
-            p = (Obj803D1C28_f2068_fE8 *)((u8 *)mgr->fEC);
+            p = mgr->fEC;
             fn_8027F824((s32 *)(p->f1C), &sp8, &spC);
             t = sp8 - obj->trec[0].time;
             p->f3C = t;
             p->f40 = spC;
             p->f18 = 1;
             if (obj->trec[1].time <= t) {
-                *(Blk44 *)(arg0 + 0xE00) = *(Blk44 *)(&p->f18);
+                obj->trec[1] = p->rec18;
             }
-            p = (Obj803D1C28_f2068_fE8 *)((u8 *)mgr->fEC);
+            p = mgr->fEC;
             p->f48 = p->f40;
             t = obj->xEFC + (p->f3C - obj->xED4);
             p->f44 = t;
@@ -994,12 +996,15 @@ void fn_802775AC(SFD_OBJ *arg0, T_fn_80276504_packet *arg1, s64 time, s32 flag) 
 }
 
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,T_fn_802776D0_out *out);
+/* this file's .rodata from lbl_803D1C28: the driver table, then the frame-rate table lbl_803D1C64 (frames per second by
+   stream kind, then the drop-frame timecode divisors for 29.97 and 59.94 fps) */
+typedef struct CriRodata76504 { const void *drivers[15]; s32 fps[9]; s32 drop30[8]; s32 drop60[8]; } CriRodata76504;
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,T_fn_802776D0_out *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern const void *const lbl_803D1C28[];
-const s32 *tabBase=(const s32*)(lbl_803D1C28);
-const s32 *fpsTab=tabBase+0xf;
+const CriRodata76504 *tabBase=(const CriRodata76504 *)lbl_803D1C28;
+const s32 *fpsTab=tabBase->fps;
 s32 rate=lbl_803D1EE0[index];
 s32 fps;
 
@@ -1022,8 +1027,8 @@ if(drop) {
 if(rate==29970) goto rate30;
 if(rate==59940) goto rate60;
 goto normal;
-rate30: table=tabBase+0x18; goto convert;
-rate60: table=tabBase+0x20;
+rate30: table=tabBase->drop30; goto convert;
+rate60: table=tabBase->drop60;
 convert:
 hours=frames/table[0];
 remain=frames%table[0];
@@ -1188,7 +1193,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
     s32 bufs[16];
     s32 nbuf;
     u8 p4[8];
-    u8 ctx[1];
+    SFD_FRMSLOT frm[16];
   } Dec;
   s32 SFLIB_SetErr(s32, s32);
   void fn_80279650(SFD_FRMSLOT *, s32 *, s32);
@@ -1216,10 +1221,10 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   s32 used;
   s32 m;
   void *out;
-  u8 *ctx;
+  SFD_FRMSLOT *ctx;
   Dec *self;
   self = arg0;
-  ctx = ((u8 *) arg0) + 0x27f8;
+  ctx = self->frm;
   rawW = dim[0];
   rawH = dim[1];
   oldW = ((self->w + 15) / 16) * 16;
@@ -1275,8 +1280,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     m = (n < 14) ? n : 14;
     self->nbuf = m + 2;
-    fn_80279650((SFD_FRMSLOT *)ctx, self->cur, 2);
-    fn_80279650((SFD_FRMSLOT *)(ctx + 0x220), self->bufs, m);
+    fn_80279650(ctx, self->cur, 2);
+    fn_80279650(&ctx[2], self->bufs, m);
   }
   else
   {
@@ -1286,7 +1291,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3)
       m = n;
     }
     self->nbuf = m;
-    fn_80279650((SFD_FRMSLOT *)ctx, self->bufs, m);
+    fn_80279650(ctx, self->bufs, m);
   }
   return 0;
 }
@@ -2217,13 +2222,13 @@ void fn_80279BE8(SavedHead *arg0, s32 *arg1, s32 *arg2) {
     *(SavedHead *) s_savedInfo = *arg0;
     s_savedInfo[4] = 0;
     s_savedInfo[8] = 0;
-    ((s32 *) s_saved28)[0] = (arg1[0] + 0x1F) & ~0x1F;
-    ((s32 *) s_saved28)[1] = (arg1[1] + 0x1F) & ~0x1F;
+    s_saved28[0] = (arg1[0] + 0x1F) & ~0x1F;
+    s_saved28[1] = (arg1[1] + 0x1F) & ~0x1F;
     for (i = 0; i < 16; i++) {
-        if (i < ((s32 *)arg0)[7]) {
-            ((s32 *) s_saved30)[i] = (arg2[i] + 0x1F) & ~0x1F;
+        if (i < arg0->words[7]) {
+            s_saved30[i] = (arg2[i] + 0x1F) & ~0x1F;
         } else {
-            ((s32 *) s_saved30)[i] = 0;
+            s_saved30[i] = 0;
         }
     }
 }
@@ -2237,14 +2242,14 @@ s32 fn_80279D34(void) {
         return -1;
     }
     if (s_savedInfo[4] == 0 || s_savedInfo[8] == 0) {
-        p = (s32 *) s_saved28;
+        p = (s32 *) s_saved28; /* the (no-op) cast keeps the target's address-then-load order */
         if (p[0] == 0) {
             return -1;
         }
         if (p[1] == 0) {
             return -1;
         }
-        p = (s32 *) s_saved30;
+        p = s_saved30;
         for (i = 0; i < count; i++) {
             if (p[i] == 0) {
                 return -1;
@@ -2431,7 +2436,7 @@ s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  if(frame==0) { status=SFLIB_SetErr((s32)arg0,0xFF000F1F);goto checked; }
  slot=(s32*)CriFindFrameSlot(arg0,frame);
  } else {
- slot=(s32*)((u8 *)frame-8);
+ slot=&((SFD_X1758 *)((u8 *)frame - offsetof(SFD_X1758, buf)))->f0; /* the buffer record holding this user buffer */
  if(*slot!=1) {status=SFLIB_SetErr((s32)arg0,0xFF000F0E);goto checked;}
  frame=(SFD_FRMSLOT *)(CriFindFrameForBuffer(arg0,frame));
  if(arg0->x27F4!=frame) {status=SFLIB_SetErr((s32)arg0,0xFF000F0F);goto checked;}

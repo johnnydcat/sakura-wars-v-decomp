@@ -38,7 +38,7 @@ typedef struct S800850CC {
     s32 f9C;
     u8 pA0[0x1F4];
     struct S80087D74_f294 *f294;
-    u8 p298[0x24];
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
 } S800850CC;
 /* S800852C8: first parameter of MrsScrCmd_PlaneLoad, MrsScrCmd_LoadLipsync, MrsScrCmd_Bgm */
@@ -64,7 +64,7 @@ typedef struct S800852C8 {
     s32 f9C;
     u8 pA0[0x1F4];
     struct S8008578C_f294 *f294;
-    u8 p298[0x24];
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
@@ -75,7 +75,10 @@ typedef struct S800852C8 {
 /* S800856A4: first parameter of MrsScrCmd_PlaneCue; merged: S80088704, S80088CD0, S8008A074, S8008A1B0, S8008A230 */
 typedef struct S800856A4 {
     u8 p0[0x14];
-    Variant f14[34];
+    union {
+        Variant f14[34];
+        struct { u8 p14[0x288]; Variant f29C; /* the command's result */ };
+    };
     u16 f2BC;
 } S800856A4;
 /* S8008578C: first parameter of MrsScrCmd_AlphaFade */
@@ -95,7 +98,7 @@ typedef struct S800856A4 {
     s32 f4C; \
     u8 p50[0x244]; \
     struct S8008578C_f294 *f294; \
-    u8 p298[0x24]; \
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC]; \
     u16 f2BC; \
     u8 p2BE[0x2]; \
     s32 f2C0;
@@ -130,7 +133,7 @@ typedef struct S80088A6C {
     s32 f9C;
     u8 pA0[0x1F4];
     struct S80087D74_f294 *f294;
-    u8 p298[0x24];
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
 } S80088A6C;
 /* S800850CC: first parameter of MrsScrCmd_SetPlaneColor */
@@ -141,7 +144,7 @@ typedef struct S80086E2C {
     s32 f10;
     Variant f14[32];
     struct S80087D74_f294 *f294;
-    u8 p298[0x24];
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
 } S80086E2C;
 /* S80086E2C: first parameter of MrsScrCmd_SetPlaneSmall */
@@ -165,7 +168,10 @@ typedef struct S800871F8 {
     union { s32 f78; f32 f78_f; };
     u8 p7C[0xC];
     s32 f88;
-    u8 f8C[0x230];
+    union {
+        u8 f8C[0x230];
+        struct { u8 p8C[0x210]; Variant f29C; /* the command's result */ };
+    };
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
@@ -187,7 +193,7 @@ typedef struct S80087D74 {
     s32 f74;
     u8 p78[0x21C];
     struct S80087D74_f294 *f294;
-    u8 p298[0x24];
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
@@ -196,7 +202,10 @@ typedef struct S80087D74 {
 /* S800882E8: first parameter of MrsScrCmd_EffectPrepare, MrsScrCmd_Capture, MrsScrCmd_BgmPlay */
 typedef struct S800882E8 {
     u8 p0[0x14];
-    Variant f14[34];
+    union {
+        Variant f14[34];
+        struct { u8 p14[0x288]; Variant f29C; /* the command's result */ };
+    };
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
@@ -223,7 +232,7 @@ typedef struct S800891A8 {
     s32 f74;
     u8 p78[0x21C];
     struct S8008578C_f294 *f294;
-    u8 p298[0x24];
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
@@ -367,7 +376,7 @@ typedef struct S80086A50 {
     Variant f3C[6];
     u8 pB4[0x1E0];
     struct S80087D74_f294 *f294;
-    u8 p298[0x24];
+    s32 f298; Variant f29C; /* the command's result */ u8 p2B0[0xC];
     u16 f2BC;
 } S80086A50;
 /* S80086E2C_node: pointer type inferred from use (tinf): MrsScrCmd_SetPlanePriority:node */
@@ -517,7 +526,7 @@ void MrsScrCmd_PlaneCreate(S800850CC *arg0) {
     if(!p) {
         empty.obj=NULL; empty.value.i=0; empty.type=0;
         arg0->f2BC|=0x80;
-        ScrValue_Assign((s32)arg0+0x29C,&empty);
+        ScrValue_Assign((s32)&arg0->f29C,&empty);
         if(&empty.obj!=NULL) { obj=empty.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
     } else {
         if(arg0->f24==0) a=arg0->f14;
@@ -541,7 +550,7 @@ else d=0;
         }
         value.obj=NULL; value.value.i=result; value.type=0;
         arg0->f2BC|=0x80;
-        ScrValue_Assign((s32)arg0+0x29C,&value);
+        ScrValue_Assign((s32)&arg0->f29C,&value);
         if(&value.obj!=NULL) { obj=value.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
     }
 }
@@ -577,7 +586,7 @@ void MrsScrCmd_PlaneLoad(S800852C8 *arg0) {
             v.value.i = 1;
             v.type = 0;
             arg0->f2BC |= 0x80;
-            ScrValue_Assign((s32) arg0 + 0x29C, &v);
+            ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
                 obj = v.obj;
                 if (obj != NULL) {
@@ -597,7 +606,7 @@ void MrsScrCmd_PlaneSearch(S800850CC *arg0) {
 s32 MrsGetUnit(s32);void *MrsScene_GetFirstPlane(s32,s32);void *MrsScene_GetNextPlane(s32,void*,s32);M2C_UNK ScrValue_Assign(s32,Variant*);M2C_UNK IzFree(void*,M2C_UNK);
 Variant empty,value,none;s32 a,b,c,d,e,count;S8008BBE0_node *entry; S800852C8_obj *obj;s32 p;
 p=MrsGetUnit(0x105);
-if(!p){empty.obj=0;empty.value.i=0;empty.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&empty);if(&empty.obj!=NULL){obj=empty.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}return;}
+if(!p){empty.obj=0;empty.value.i=0;empty.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&empty);if(&empty.obj!=NULL){obj=empty.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}return;}
 entry=MrsScene_GetFirstPlane(p,-1);
 while(entry){
 if(arg0->f24==0)a=arg0->f14;else if(arg0->f24==1)a=(s32)arg0->f14_f;else a=0;
@@ -613,12 +622,12 @@ if(arg0->f60==0)e=arg0->f50;else if(arg0->f60==1)e=(s32)arg0->f50_f;else e=0;
 if(e || (entry->f4&0x10))goto next;
 }
 found:
-value.value.i=entry->fA0;value.obj=0;value.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&value);if(&value.obj!=NULL){obj=value.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+value.value.i=entry->fA0;value.obj=0;value.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&value);if(&value.obj!=NULL){obj=value.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 return;
 }}}
 next:entry=MrsScene_GetNextPlane(p,entry,-1);
 }
-none.obj=0;none.value.i=0;none.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&none);if(&none.obj!=NULL){obj=none.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
+none.obj=0;none.value.i=0;none.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&none);if(&none.obj!=NULL){obj=none.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
 void MrsScrCmd_PlaneCue(S800856A4 *arg0) {
@@ -636,7 +645,7 @@ void MrsScrCmd_PlaneCue(S800856A4 *arg0) {
         v.value.i = 0;
         v.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32) arg0 + 0x29C, &v);
+        ScrValue_Assign((s32)&arg0->f29C, &v);
         if (&v.obj != NULL) {
             obj = v.obj;
             if (obj != NULL) {
@@ -652,7 +661,7 @@ void MrsScrCmd_PlaneCue(S800856A4 *arg0) {
         v2.obj = NULL;
         v2.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32) arg0 + 0x29C, &v2);
+        ScrValue_Assign((s32)&arg0->f29C, &v2);
         if (&v2.obj != NULL) {
             obj = v2.obj;
             if (obj != NULL) {
@@ -738,7 +747,7 @@ void MrsScrCmd_AlphaFade(S8008578C *arg0) {
             v.value.i = 1;
             v.type = 0;
             arg0->f2BC |= 0x80;
-            ScrValue_Assign((s32)arg0 + 0x29C, &v);
+            ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
                 obj = v.obj;
                 if (obj != NULL) {
@@ -790,7 +799,7 @@ void MrsScrCmd_SetPlanePosition(S800850CC *arg0) {
  }
  v.obj=0; v.value.i=1; v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
@@ -830,7 +839,7 @@ void MrsScrCmd_SetPlaneCenter(S800850CC *arg0) {
  }
  v.obj=0; v.value.i=1; v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 void MrsScrCmd_SetPlaneScale(S800850CC *arg0) {
@@ -869,7 +878,7 @@ void MrsScrCmd_SetPlaneScale(S800850CC *arg0) {
  }
  v.obj=0; v.value.i=1; v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
@@ -904,7 +913,7 @@ void MrsScrCmd_SetPlaneRotation(S80088A6C *arg0) {
  }
  v.obj=0; v.value.i=1; v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 
@@ -938,7 +947,7 @@ child[0x1d+index.value]=color;
 }else{child[0x1d]=color;child[0x1e]=color;child[0x1f]=color;child[0x20]=color;}
 node=MrsScene_GetNextPlane(manager,node,id.value);}
 v.obj=NULL;v.value.i=1;v.type=0;
-arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29c,&v);
+arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }
 typedef struct T_fn_800867BC_arg0_r5 {
@@ -973,7 +982,7 @@ void MrsScrCmd_SetPlaneBlend(void *arg0) {
         GnkErrorf(((u8 *)"Blend Mode %d Invalid"), VariantInt((Variant *)(&q->f28)));
         v.obj=NULL; v.value.i=0; v.type=0;
         self->f2BC|=0x80;
-        ScrValue_Assign((s32)arg0+0x29C,&v);
+        ScrValue_Assign((s32)&self->f29C,&v);
         if (&v.obj != NULL) { obj=v.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
         return;
     }
@@ -996,7 +1005,7 @@ void MrsScrCmd_SetPlaneBlend(void *arg0) {
     }
     v2.obj=NULL; v2.value.i=1; v2.type=0;
     self->f2BC|=0x80;
-    ScrValue_Assign((s32)arg0+0x29C,&v2);
+    ScrValue_Assign((s32)&self->f29C,&v2);
     if (&v2.obj != NULL) { obj=v2.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 
@@ -1028,7 +1037,7 @@ s32 i;
         GnkErrorf(((u8 *)"Blend Mode %d Invalid"), VariantInt((Variant *)&self->f28));
         v.obj=NULL; v.value.i=0; v.type=0;
         self->f2BC|=0x80;
-        ScrValue_Assign((s32)self+0x29C,&v);
+        ScrValue_Assign((s32)&self->f29C,&v);
         if (&v.obj != NULL) { obj=v.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
         return;
     }
@@ -1052,7 +1061,7 @@ else MrsPlane_SetPalette((void*)node,&params);
     }
     v2.obj=NULL; v2.value.i=1; v2.type=0;
     self->f2BC|=0x80;
-    ScrValue_Assign((s32)self+0x29C,&v2);
+    ScrValue_Assign((s32)&self->f29C,&v2);
     if (&v2.obj != NULL) { obj=v2.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 }
 
@@ -1081,7 +1090,7 @@ void MrsScrCmd_SetPlanePriority(S80086E2C *arg0) {
         v.value.i = 0;
         v.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32) arg0 + 0x29C, &v);
+        ScrValue_Assign((s32)&arg0->f29C, &v);
         if (&v.obj != NULL) {
             obj = v.obj;
             if (obj != NULL) {
@@ -1112,7 +1121,7 @@ void MrsScrCmd_SetPlanePriority(S80086E2C *arg0) {
     v2.value.i = 1;
     v2.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v2);
+    ScrValue_Assign((s32)&arg0->f29C, &v2);
     if (&v2.obj != NULL) {
         obj = v2.obj;
         if (obj != NULL) {
@@ -1159,7 +1168,7 @@ void MrsScrCmd_SetPlaneSmall(S80086E2C *arg0) {
     v.value.i = 1;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32)arg0+0x29C,&v);
+    ScrValue_Assign((s32)&arg0->f29C,&v);
     if (&v.obj != NULL) {
         obj=v.obj;
         if(obj) {
@@ -1192,7 +1201,7 @@ void MrsScrCmd_GetPlaneParam(S800871F8 *arg0) {
         GnkErrorf(((u8 *)"Error type"));
         none.obj = NULL; none.value.i = 0; none.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &none);
+        ScrValue_Assign((s32)&arg0->f29C, &none);
         if (&none.obj != NULL) { obj = none.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         return;
     }
@@ -1201,146 +1210,146 @@ void MrsScrCmd_GetPlaneParam(S800871F8 *arg0) {
     case 0:
         v0.value.f = data->f9C; v0.obj = NULL; v0.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v0);
+        ScrValue_Assign((s32)&arg0->f29C, &v0);
         if (&v0.obj != NULL) { obj = v0.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 1:
         v1.value.f = data->fA0; v1.obj = NULL; v1.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v1);
+        ScrValue_Assign((s32)&arg0->f29C, &v1);
         if (&v1.obj != NULL) { obj = v1.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 2:
         v2.value.i = data->fD4; v2.obj = NULL; v2.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v2);
+        ScrValue_Assign((s32)&arg0->f29C, &v2);
         if (&v2.obj != NULL) { obj = v2.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 3:
         v3.value.f = data->fBC; v3.obj = NULL; v3.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v3);
+        ScrValue_Assign((s32)&arg0->f29C, &v3);
         if (&v3.obj != NULL) { obj = v3.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 4:
         v4.value.f = data->fC0; v4.obj = NULL; v4.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v4);
+        ScrValue_Assign((s32)&arg0->f29C, &v4);
         if (&v4.obj != NULL) { obj = v4.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 5:
         v5.value.f = data->fAC; v5.obj = NULL; v5.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v5);
+        ScrValue_Assign((s32)&arg0->f29C, &v5);
         if (&v5.obj != NULL) { obj = v5.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 6:
         v6.value.f = data->fB0; v6.obj = NULL; v6.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v6);
+        ScrValue_Assign((s32)&arg0->f29C, &v6);
         if (&v6.obj != NULL) { obj = v6.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 7:
         v7.value.f = data->f74 >> 24; v7.obj = NULL; v7.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v7);
+        ScrValue_Assign((s32)&arg0->f29C, &v7);
         if (&v7.obj != NULL) { obj = v7.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 8:
         v8.value.f = data->f74 & 0xFF; v8.obj = NULL; v8.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v8);
+        ScrValue_Assign((s32)&arg0->f29C, &v8);
         if (&v8.obj != NULL) { obj = v8.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 9:
         v9.value.f = (data->f74 >> 8) & 0xFF; v9.obj = NULL; v9.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v9);
+        ScrValue_Assign((s32)&arg0->f29C, &v9);
         if (&v9.obj != NULL) { obj = v9.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 10:
         v10.value.f = (data->f74 >> 16) & 0xFF; v10.obj = NULL; v10.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v10);
+        ScrValue_Assign((s32)&arg0->f29C, &v10);
         if (&v10.obj != NULL) { obj = v10.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 11:
         v11.value.f = data->f78 >> 24; v11.obj = NULL; v11.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v11);
+        ScrValue_Assign((s32)&arg0->f29C, &v11);
         if (&v11.obj != NULL) { obj = v11.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 12:
         v12.value.f = data->f78 & 0xFF; v12.obj = NULL; v12.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v12);
+        ScrValue_Assign((s32)&arg0->f29C, &v12);
         if (&v12.obj != NULL) { obj = v12.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 13:
         v13.value.f = (data->f78 >> 8) & 0xFF; v13.obj = NULL; v13.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v13);
+        ScrValue_Assign((s32)&arg0->f29C, &v13);
         if (&v13.obj != NULL) { obj = v13.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 14:
         v14.value.f = (data->f78 >> 16) & 0xFF; v14.obj = NULL; v14.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v14);
+        ScrValue_Assign((s32)&arg0->f29C, &v14);
         if (&v14.obj != NULL) { obj = v14.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 15:
         v15.value.f = data->f7C >> 24; v15.obj = NULL; v15.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v15);
+        ScrValue_Assign((s32)&arg0->f29C, &v15);
         if (&v15.obj != NULL) { obj = v15.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 16:
         v16.value.f = data->f7C & 0xFF; v16.obj = NULL; v16.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v16);
+        ScrValue_Assign((s32)&arg0->f29C, &v16);
         if (&v16.obj != NULL) { obj = v16.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 17:
         v17.value.f = (data->f7C >> 8) & 0xFF; v17.obj = NULL; v17.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v17);
+        ScrValue_Assign((s32)&arg0->f29C, &v17);
         if (&v17.obj != NULL) { obj = v17.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 18:
         v18.value.f = (data->f7C >> 16) & 0xFF; v18.obj = NULL; v18.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v18);
+        ScrValue_Assign((s32)&arg0->f29C, &v18);
         if (&v18.obj != NULL) { obj = v18.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 19:
         v19.value.f = data->f80 >> 24; v19.obj = NULL; v19.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v19);
+        ScrValue_Assign((s32)&arg0->f29C, &v19);
         if (&v19.obj != NULL) { obj = v19.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 20:
         v20.value.f = data->f80 & 0xFF; v20.obj = NULL; v20.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v20);
+        ScrValue_Assign((s32)&arg0->f29C, &v20);
         if (&v20.obj != NULL) { obj = v20.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 21:
         v21.value.f = (data->f80 >> 8) & 0xFF; v21.obj = NULL; v21.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v21);
+        ScrValue_Assign((s32)&arg0->f29C, &v21);
         if (&v21.obj != NULL) { obj = v21.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     case 22:
         v22.value.f = (data->f80 >> 16) & 0xFF; v22.obj = NULL; v22.type = 1;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &v22);
+        ScrValue_Assign((s32)&arg0->f29C, &v22);
         if (&v22.obj != NULL) { obj = v22.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     default:
         GnkErrorf(((u8 *)"Error type"));
         bad.obj = NULL; bad.value.i = 0; bad.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32)arg0 + 0x29C, &bad);
+        ScrValue_Assign((s32)&arg0->f29C, &bad);
         if (&bad.obj != NULL) { obj = bad.obj; if (obj != NULL) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) IzFree(obj, 0); } }
         break;
     }
@@ -1384,7 +1393,7 @@ if(arg0->f294->f650->f1C<=0){
 a=VariantInt(arg0->f14);b=VariantInt((Variant*)&arg0->f64);c=VariantInt(&arg0->f14[1]);d=VariantInt(&arg0->f14[2]);e=VariantInt((Variant*)&arg0->f50);
 first.value.i=MrsEffMgr_CreateEffect((s32)p,a,b,c,d,e);first.obj=0;first.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&first);
+ScrValue_Assign((s32)&arg0->f29C,&first);
 if((s32)&first.obj != 0){obj=first.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}
 }
 return;
@@ -1397,7 +1406,7 @@ if(!(p->f4&0x80000000) && arg0->f294->f650->f1C<=0){
 a=VariantInt(arg0->f14);b=VariantInt((Variant*)&arg0->f64);c=VariantInt(&arg0->f14[1]);d=VariantInt(&arg0->f14[2]);e=VariantInt((Variant*)&arg0->f50);
 second.value.i=MrsEffMgr_CreateEffect((s32)p,a,b,c,d,e);second.obj=0;second.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&second);
+ScrValue_Assign((s32)&arg0->f29C,&second);
 if((s32)&second.obj != 0){obj=second.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}
 a=VariantInt(arg0->f14);
 MrsEffMgr_ReleaseRes((s32)p,a);
@@ -1430,7 +1439,7 @@ void MrsScrCmd_EffectErase(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -1460,7 +1469,7 @@ void MrsScrCmd_EffectPrepare(S800882E8 *arg0) {
  if(!(param->f4&0x80000000)) {
  v.obj=NULL; v.value.i=0; v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=NULL) {obj=v.obj; if(obj!=NULL) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); }}
  }
  break;
@@ -1491,7 +1500,7 @@ void MrsScrCmd_EffectRelease(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -1529,7 +1538,7 @@ else d=0;
 MrsEffMgr_EffectMomListId(p,a,b,c,d);
 v.obj=NULL;v.value.i=0;v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL){
 obj=v.obj;
 if(obj!=NULL){
@@ -1575,7 +1584,7 @@ void MrsScrCmd_EffectStartBranch(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -1608,7 +1617,7 @@ node=MrsScene_GetNextPlane(handle,node,VariantInt(arg0->f14));
 }
 v.obj=NULL;v.value.i=0;v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count) IzFree(obj,0);}}
 }
 #pragma opt_strength_reduction reset
@@ -1651,7 +1660,7 @@ void MrsScrCmd_PackEffectErase(S80088A6C *arg0) {
  }
  v.obj=NULL;v.value.i=0;v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=NULL) {
   obj=v.obj;
   if(obj!=NULL) {
@@ -1704,7 +1713,7 @@ v3=arg0->f74;
  }
  v.obj=NULL;v.value.i=0;v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 
@@ -1741,7 +1750,7 @@ void MrsScrCmd_PackEffectStartBranch(S800856A4 *arg0) {
  }
  v.obj=NULL;v.value.i=0;v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=NULL) {
   obj=v.obj;
   if(obj!=NULL) {
@@ -1801,7 +1810,7 @@ case 1:
 if(!(p->f4&0x80000000)) {
 v.obj=NULL;v.value.i=1;v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {
 obj=v.obj;
 if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}
@@ -1826,7 +1835,7 @@ e=te;d=td;c=tc;b=tb;a=ta;
 MrsUnit_PostCommand5((s32)p,0x01051001,(f32*)&a,&b,&c,&d,&e);arg0->f2C0++;break;
 case 1:
 if(!(p->f4&0x80000000)){
-v.obj=0;v.value.i=1;v.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&v);
+v.obj=0;v.value.i=1;v.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }break;
 }
@@ -1866,7 +1875,7 @@ void MrsScrCmd_Capture(S800882E8 *arg0) {
         v.value.i = 1;
         v.type = 0;
         arg0->f2BC |= 0x80;
-        ScrValue_Assign((s32) arg0 + 0x29C, &v);
+        ScrValue_Assign((s32)&arg0->f29C, &v);
         if (&v.obj != NULL) {
             obj = v.obj;
             if (obj != NULL) {
@@ -1922,7 +1931,7 @@ void MrsScrCmd_Wipe(S800891A8 *arg0) {
                 v.value.i = 1;
                 v.type = 0;
                 arg0->f2BC |= 0x80;
-                ScrValue_Assign((s32) arg0 + 0x29C, &v);
+                ScrValue_Assign((s32)&arg0->f29C, &v);
                 if (&v.obj != NULL) {
                     obj = (S800852C8_obj *)(v.obj);
                     if (obj != NULL) {
@@ -1969,7 +1978,7 @@ default:
 GnkErrorf(((u8 *)"script:Invalid Key Type"));
 a.obj=NULL; a.value.i=0; a.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&a);
+ScrValue_Assign((s32)&arg0->f29C,&a);
 if(&a.obj!=NULL) {
 obj=a.obj;
 if(obj!=NULL) {
@@ -1983,7 +1992,7 @@ return;
 b.obj=NULL; b.value.i=result!=0; b.type=0;
 v=(Variant*)&b.value;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,v);
+ScrValue_Assign((s32)&arg0->f29C,v);
 if(&v->obj!=NULL) {
 obj=v->obj;
 if(obj!=NULL) {
@@ -2026,7 +2035,7 @@ void MrsScrCmd_LoadLipsync(S800852C8 *arg0) {
             v.value.i = 0;
             v.type = 0;
             arg0->f2BC |= 0x80;
-            ScrValue_Assign((s32) arg0 + 0x29C, &v);
+            ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
                 obj = v.obj;
                 if (obj != NULL) {
@@ -2080,7 +2089,7 @@ void MrsScrCmd_Wait(S800852C8 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2125,7 +2134,7 @@ void MrsScrCmd_Bgm(S800852C8 *arg0) {
             v.value.i = 0;
             v.type = 0;
             arg0->f2BC |= 0x80;
-            ScrValue_Assign((s32) arg0 + 0x29C, &v);
+            ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
                 obj = v.obj;
                 if (obj != NULL) {
@@ -2178,7 +2187,7 @@ void MrsScrCmd_BgmOff(S8008578C *arg0) {
             v.value.i = 0;
             v.type = 0;
             arg0->f2BC |= 0x80;
-            ScrValue_Assign((s32) arg0 + 0x29C, &v);
+            ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
                 obj = v.obj;
                 if (obj != NULL) {
@@ -2220,7 +2229,7 @@ void MrsScrCmd_BgmLoad(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2255,7 +2264,7 @@ void MrsScrCmd_BgmPlay(S800882E8 *arg0) {
             v.value.i = 0;
             v.type = 0;
             arg0->f2BC |= 0x80;
-            ScrValue_Assign((s32) arg0 + 0x29C, &v);
+            ScrValue_Assign((s32)&arg0->f29C, &v);
             if (&v.obj != NULL) {
                 obj = v.obj;
                 if (obj != NULL) {
@@ -2319,7 +2328,7 @@ void MrsScrCmd_BgmVolume(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2346,7 +2355,7 @@ void MrsScrCmd_BgmGet(S800856A4 *arg0) {
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2380,7 +2389,7 @@ void MrsScrCmd_Vibrate(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2406,7 +2415,7 @@ void MrsScrCmd_VibrateOff(S800856A4 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2432,7 +2441,7 @@ void MrsScrCmd_ActionInit(S800856A4 *arg0) {
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2479,7 +2488,7 @@ next:
  }
  v.obj=NULL;v.value.i=0;v.type=0;
  arg0->f2BC|=0x80;
- ScrValue_Assign((s32)arg0+0x29C,&v);
+ ScrValue_Assign((s32)&arg0->f29C,&v);
  if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 
@@ -2506,7 +2515,7 @@ if(p==0) {
 GnkErrorf(((u8 *)"action:not found"));
 a.obj=0;a.value.i=0;a.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29c,&a);
+ScrValue_Assign((s32)&arg0->f29C,&a);
 if(&a.obj!=NULL) {obj=a.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 } else {
 if(arg0->f38==0) x=arg0->f28;
@@ -2526,7 +2535,7 @@ else x=0;
 GnuKeyFrame_Init(q,x,8,f);
 b.obj=0;b.value.i=n;b.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29c,&b);
+ScrValue_Assign((s32)&arg0->f29C,&b);
 if(&b.obj!=NULL) {obj=b.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 }
@@ -2552,7 +2561,7 @@ p=MrsPlnAction_GetAction(p,n);
 if(!p) {GnkErrorf(((u8 *)"action:not found"));
 a.obj=NULL; a.value.i=0; a.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&a);
+ScrValue_Assign((s32)&arg0->f29C,&a);
 if(&a.obj!=NULL) { obj=a.obj; if(obj && --obj->f8==0) IzFree(obj,0); }
 return;}
 if(arg0->f38==0) n=arg0->f28;
@@ -2562,7 +2571,7 @@ p=GnuPartsAction_FindAction(p,n);
 if(!p) {GnkErrorf(((u8 *)"action:key not found"));
 b.obj=NULL; b.value.i=0; b.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&b);
+ScrValue_Assign((s32)&arg0->f29C,&b);
 if(&b.obj!=NULL) { obj=b.obj; if(obj && --obj->f8==0) IzFree(obj,0); }
 return;}
 if(arg0->f4C==0) f1=(f32)arg0->f3C;
@@ -2583,7 +2592,7 @@ else f5=0.0f;
 GnuKeyFrame_AddKey(p,f1,f2,f3,f4,f5);
 c.obj=NULL; c.value.i=0; c.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&c);
+ScrValue_Assign((s32)&arg0->f29C,&c);
 if(&c.obj!=NULL) { obj=c.obj; if(obj && --obj->f8==0) IzFree(obj,0); }
 }
 
@@ -2608,7 +2617,7 @@ if(p==0) {
 GnkErrorf(((u8 *)"action:not found"));
 a.obj=NULL; a.value.i=0; a.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&a);
+ScrValue_Assign((s32)&arg0->f29C,&a);
 if(&a.obj!=NULL) {
 obj=a.obj;
 if(obj!=NULL) {
@@ -2627,7 +2636,7 @@ else y=0;
 GnuPartsAction_Start(p,y,0.0f,f,1.0f);
 b.obj=NULL; b.value.i=0; b.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&b);
+ScrValue_Assign((s32)&arg0->f29C,&b);
 if(&b.obj!=NULL) {
 obj=b.obj;
 if(obj!=NULL) {
@@ -2665,7 +2674,7 @@ void MrsScrCmd_ActionWait(S800852C8 *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2701,7 +2710,7 @@ if(arg0->f24==0) value=arg0->f14;
         v.value.i=0;
         v.type=0;
         arg0->f2BC|=0x80;
-        ScrValue_Assign((s32)arg0+0x29C,&v);
+        ScrValue_Assign((s32)&arg0->f29C,&v);
         if(&v.obj!=NULL) {
             obj=v.obj;
             if(obj!=NULL){
@@ -2720,7 +2729,7 @@ if(arg0->f24==0) value=arg0->f14;
         v2.value.i=0;
         v2.type=0;
         arg0->f2BC|=0x80;
-        ScrValue_Assign((s32)arg0+0x29C,&v2);
+        ScrValue_Assign((s32)&arg0->f29C,&v2);
         if(&v2.obj!=NULL) {
             obj=v2.obj;
             if(obj!=NULL){
@@ -2766,7 +2775,7 @@ void MrsScrCmd_Blur(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32)arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2800,7 +2809,7 @@ void MrsScrCmd_Mosaic(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32)arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2845,7 +2854,7 @@ void MrsScrCmd_Smooth(S80088A6C *arg0) {
     v.value.i = 0;
     v.type = 0;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32)arg0 + 0x29C, &v);
+    ScrValue_Assign((s32)&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -2893,7 +2902,7 @@ if(wait) goto advance;
 }
 v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) { obj=v.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } }
 break;
 advance:
@@ -2902,7 +2911,7 @@ break;
 case 1:
 if(MrsShake_IsActive(h,arg0->f2CC)==0) { v2.obj=NULL; v2.value.i=0; v2.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v2);
+ScrValue_Assign((s32)&arg0->f29C,&v2);
 if(&v2.obj!=NULL) { obj=v2.obj; if(obj) { count=obj->f8-1; obj->f8=count; if(count==0) IzFree(obj,0); } } }
 break;
 }
@@ -2956,7 +2965,7 @@ if(!node){
 GnkErrorf("SlideNcShow::Fail Create Plane");
 error.obj=NULL;error.value.i=0;error.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&error);
+ScrValue_Assign((s32)&arg0->f29C,&error);
 if(&error.obj!=NULL){obj=error.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 }else if(node->f4&0x8000){
 entry=node->fC0;
@@ -2997,7 +3006,7 @@ id=arg0->f2CC;
 MrsUnit_PostCommand8(action,0x01191000,&id,&zero,&px,&py,&pz,&tx,&ty,&tz);
 result.value.i=arg0->f2CC;result.obj=NULL;result.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&result);
+ScrValue_Assign((s32)&arg0->f29C,&result);
 if(&result.obj!=NULL){obj=result.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 }
 break;
@@ -3025,7 +3034,7 @@ if(!node) {
 if(arg0->f24==0)v=arg0->f14;else if(arg0->f24==1)v=(s32)arg0->f14_f;else v=0;
 GnkErrorf("Plane not found : ncId=%d",v);
 error.obj=NULL;error.value.i=-1;error.type=0;
-arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29c,&error);
+arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error);
 if(&error.obj!=NULL) {obj=error.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 } else {
 a=node->fB8;b=node->fC0;
@@ -3045,7 +3054,7 @@ pz=b->fBC;py=b->fA0;px=a->f9C;
 zero=0;id=node->fA0;
 MrsUnit_PostCommand8(action,0x1191000,&id,&zero,&px,&py,&pz,&tx,&ty,&tz);
 result.value.i=node->fA0;result.obj=NULL;result.type=0;
-arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29c,&result);
+arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&result);
 if(&result.obj!=NULL) {obj=result.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 }
 }
@@ -3073,7 +3082,7 @@ if(arg0->f24==0)v=arg0->f14;else if(arg0->f24==1)v=(s32)arg0->f14_f;else v=0;
 if(node->f94==v&&node->f9C==1&&!(node->f4&0x40))break;
 node=MrsScene_GetNextPlane(manager,node,-1);
 }
-if(!node){if(arg0->f24==0)v=arg0->f14;else if(arg0->f24==1)v=(s32)arg0->f14_f;else v=0;GnkErrorf(strings+0x104,v);error.obj=NULL;error.value.i=-1;error.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&error);if(&error.obj!=NULL){obj=error.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
+if(!node){if(arg0->f24==0)v=arg0->f14;else if(arg0->f24==1)v=(s32)arg0->f14_f;else v=0;GnkErrorf(strings+0x104,v);error.obj=NULL;error.value.i=-1;error.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error);if(&error.obj!=NULL){obj=error.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
 arg0->f2CC=node->fA0;
 if(arg0->f24==0)t0=arg0->f14;else if(arg0->f24==1)t0=(s32)arg0->f14_f;else t0=0;if(arg0->f38==0)t1=arg0->f28;else if(arg0->f38==1)t1=(s32)arg0->f28_f;else t1=0;
 v=MrsScene_CreatePlane(manager,t0,t1,1);arg0->f2D0=v;
@@ -3084,10 +3093,10 @@ if(arg0->f74==0)v=arg0->f64;else if(arg0->f74==1)v=(s32)arg0->f64_f;else v=0;if(
 arg0->f2C0++;
 case 1:
 created=MrsScene_FindPlane(manager,arg0->f2D0);
-if(!created){GnkErrorf(strings+0x120);error2.obj=NULL;error2.value.i=0;error2.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&error2);if(&error2.obj!=NULL){obj=error2.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
+if(!created){GnkErrorf(strings+0x120);error2.obj=NULL;error2.value.i=0;error2.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error2);if(&error2.obj!=NULL){obj=error2.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
 if(!(created->f4&0x8000))break;
 original=MrsScene_FindPlane(manager,arg0->f2CC);
-if(!original){GnkErrorf(strings+0x144);error3.obj=NULL;error3.value.i=0;error3.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&error3);if(&error3.obj!=NULL){obj=error3.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
+if(!original){GnkErrorf(strings+0x144);error3.obj=NULL;error3.value.i=0;error3.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&error3);if(&error3.obj!=NULL){obj=error3.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}break;}
 sign=0;base=original->fB8;from=original->fC0;to=created->fC0;
 v=VariantInt((Variant *)&arg0->f78);if(v<0){
 sign=1;v=VariantInt((Variant *)&arg0->f78);arg0->f78=-v;arg0->f88=0;
@@ -3105,7 +3114,7 @@ tz2=to->fBC;ty2=to->fA0;tx2=speed;
 pz2=from->fBC;py2=from->fA0;px2=base->f9C;
 one=1;id2=created->fA0;
 MrsUnit_PostCommand8(action,0x1191000,&id2,&one,&px2,&py2,&pz2,&tx2,&ty2,&tz2);
-result.obj=NULL;result.value.i=0;result.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)arg0+0x29C,&result);if(&result.obj!=NULL){obj=result.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
+result.obj=NULL;result.value.i=0;result.type=0;arg0->f2BC|=0x80;ScrValue_Assign((s32)&arg0->f29C,&result);if(&result.obj!=NULL){obj=result.obj;if(obj){count=obj->f8-1;obj->f8=count;if(!count)IzFree(obj,0);}}
 break;
 }
 }
@@ -3154,7 +3163,7 @@ if(count==0) IzFree(obj,0);
 }
 v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&v);
+ScrValue_Assign((s32)&arg0->f29C,&v);
 if(&v.obj!=NULL) {
 obj=v.obj;
 if(obj!=NULL) {

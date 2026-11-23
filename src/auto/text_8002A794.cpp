@@ -1,6 +1,7 @@
 /* Functions from 0x8002A794 to 0x8002A9F8, a part of text_800299FC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cpp/AbkAction.hpp"
+#include "cls/S80362BB0.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -10,11 +11,13 @@ extern "C" {
     void *f4; \
     u8 p8[0xC]; \
     s32 f14; \
-    u8 p18[0x18]; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C;
+    u8 p18[0x10]; \
+    f32 *f28; /* colour (4 floats) */ \
+    u8 p2C[0x4]; \
+    union { \
+        struct { f32 f30; f32 f34; f32 f38; f32 f3C; }; \
+        f32 f30_a[4]; /* the parameters (AddParam) */ \
+    };
 typedef struct AbkAction400 { Obj803E54E0_MEMBERS } AbkAction400;
 extern void *AbkAction400_vtbl[16];
 
@@ -22,7 +25,7 @@ M2C_UNK HyEnv_CommitAttr(void*);
 
 u8 __cvt_fp2unsigned(f32);
 
-extern s32 gHyCurrentEnv;
+extern void *gHyCurrentEnv;
 
 extern s32 gAbkWorkHeap;
 
@@ -91,38 +94,34 @@ s32 AbkAction400_GetType(void) {
     return 0x190;
 }
 
-void AbkAction400_DrawUpdate(u8 *arg0) {
-    extern s32 gHyCurrentEnv;
+void AbkAction400_DrawUpdate(AbkAction400 *arg0) {
+    extern void *gHyCurrentEnv;
     
     u8 __cvt_fp2unsigned(f32);
     M2C_UNK HyEnv_CommitAttr(void *);
-    u8 *p;
+    S80362BB0_f120 *p;
     f32 e, d, b, a;
     f32 *c;
-    u8 *r;
-    r = (u8 *)gHyCurrentEnv;
-    c = *(f32 **)(arg0 + 0x28);
+    S80362BB0 *r;
+    r = (S80362BB0 *)gHyCurrentEnv; /* void * global: a typed S80362BB0 * global swaps r28/r29 */
+    c = arg0->f28;
     HyEnv_CommitAttr(r);
-    *(u32 *)(*(u8 **)(r + 0x120) + 0x34) = __cvt_fp2unsigned(255.0f * c[0]) | (__cvt_fp2unsigned(255.0f * c[1]) << 8) | ((__cvt_fp2unsigned(255.0f * c[3]) << 24) | (__cvt_fp2unsigned(255.0f * c[2]) << 16));
-    a = *(f32 *)(arg0 + 0x3C);
-    b = *(f32 *)(arg0 + 0x38);
-    d = *(f32 *)(arg0 + 0x34);
-    e = *(f32 *)(arg0 + 0x30);
+    r->f120->f34 = __cvt_fp2unsigned(255.0f * c[0]) | (__cvt_fp2unsigned(255.0f * c[1]) << 8) | ((__cvt_fp2unsigned(255.0f * c[3]) << 24) | (__cvt_fp2unsigned(255.0f * c[2]) << 16));
+    a = arg0->f3C;
+    b = arg0->f38;
+    d = arg0->f34;
+    e = arg0->f30;
     HyEnv_CommitAttr(r);
-    p = *(u8 **)(r + 0x120);
-    *(f32 *)(p + 0x28) = e;
-    *(f32 *)(p + 0x24) = d;
-    *(f32 *)(p + 0x2C) = b;
-    *(f32 *)(p + 0x30) = a;
+    p = r->f120;
+    p->f28 = e;
+    p->f24 = d;
+    p->f2C = b;
+    p->f30 = a;
 }
 
-typedef struct T8002A9C0_a {
-    u8 p0[0x30];
-    f32 f30[1];
-} T8002A9C0_a;
-void AbkAction400_AddParam(T8002A9C0_a *arg0, u32 arg1, f32 farg0) {
+void AbkAction400_AddParam(AbkAction400 *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 4U) {
-        arg0->f30[arg1] += farg0;
+        arg0->f30_a[arg1] += farg0;
     }
 }
 

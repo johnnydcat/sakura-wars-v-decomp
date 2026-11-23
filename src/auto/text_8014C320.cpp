@@ -1369,7 +1369,7 @@ void SlgArmsCommandMenu_RestoreScrFlags(SlgArmsCommandMenu *arg0) {
 
 void SlgArmsCommandMenu_dtor_thunk(s32 arg0) {
     M2C_UNK SlgArmsCommandMenu_dtor(s32);
-    SlgArmsCommandMenu_dtor(arg0 - 0x34);
+    SlgArmsCommandMenu_dtor(arg0 - offsetof(SlgArmsCommandMenu, f34));
 }
 
 void SlgArmsCommandMenu_Procedure_thunk(s32 arg0, s32 arg1) {

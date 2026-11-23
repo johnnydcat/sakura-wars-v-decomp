@@ -1,5 +1,6 @@
 /* Functions from 0x80132A84 to 0x80133BF4, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/SlgUnit.h"
 #include "cls/S8019C7D0.h"
@@ -8,12 +9,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80133174_out {
-    u8 p0[0x4];
-    u8 f4[0x4D4];
-    void *f4D8;
-} Vfn_80133174_out;
 /* SlgUnitChar10019StateAtkNormal: vtable SlgUnitChar10019StateAtkNormal_vtbl (auto/text_80132A84.c) */
 #include "cls/GnkTask.h"
 #include "cls/SlgWorkRef.h"
@@ -211,6 +206,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
 SlgUnitChar10019 *arg0 =self;
 s32 count;
 void **list;
+union { void **p; SlgUnitChar10019 *w; } slot; /* arg0 shifted by i slots: w->f4D8[0] is arg0->f4D8[i] */
 s32 i;
 void *effect; GnuMdlInfo_entry *entry; GnuMdlInfo *data; SlgUnit *obj;
 s32 resource;
@@ -271,13 +267,13 @@ if(effect){
 SlgUnitAbk_AttachToUnit(effect,arg0->f90,-1);
 fn_801B4074((s32)arg0,20001,50,1);
 SlgSeStop(81);SlgSeStop(82);SlgSePlay(78,0,1,-1,0.0f);
-for(i=0,list=(void **)arg0,count=2;i<4;i++,list++){
-if(list[0x4D8/4]){
-((SlgUnit *)list[0x4D8/4])->f54&=~0x2000;
-((SlgUnit *)list[0x4D8/4])->f54&=~0x10000;
-((Obj80406E20V*)list[0x4D8/4])->m801C01AC();
-((SlgUnit *)list[0x4D8/4])->fB0|=4;
-((SlgUnit *)list[0x4D8/4])->f48=count;
+for(i=0,slot.p=(void **)arg0,count=2;i<4;i++,slot.p++){
+if(slot.w->f4D8[0]){
+slot.w->f4D8[0]->f54&=~0x2000;
+slot.w->f4D8[0]->f54&=~0x10000;
+((Obj80406E20V*)slot.w->f4D8[0])->m801C01AC();
+slot.w->f4D8[0]->fB0|=4;
+slot.w->f4D8[0]->f48=count;
 }}
 }
 SlgCameraSysSetTargetUnit(arg0->f4D4->f90);SlgCameraSysSetMode(2);
@@ -321,8 +317,8 @@ arg0->f4CC=11;
 }
 
 void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1);
-s32 SlgUnitChar10019_SuspendChar(s32 arg0, s32 arg1);
-s32 SlgUnitChar10019_ResumeChar(s32 arg0, s32 arg1);
+s32 SlgUnitChar10019_SuspendChar(SlgUnitChar10019 *arg0, s32 arg1);
+s32 SlgUnitChar10019_ResumeChar(SlgUnitChar10019 *arg0, s32 arg1);
 void SlgUnitChar10019StateAtkNormal_Phase2Pre(SlgUnitChar10019StateAtkNormal *arg0);
 M2C_UNK SlgUnitChar10019_dtor(SlgUnit *arg0, s32 arg1);
 M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1);
@@ -400,7 +396,7 @@ void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1) {
     M2C_UNK fn_801C6614(void *);
     M2C_UNK SlgSeStop(s32);
     extern const char SlgUnitChar10019_strings[];
-    Vfn_80133174_out *out;
+    SlgUnitChar10019 *out; /* arg0 shifted by one slot per unit found: out->f4D8[0] is arg0->f4D8[k] */
     SlgUnit *item;
     SlgUnit *temp;
     T_lbl_8056FFBC_f68 *mg8;
@@ -408,7 +404,7 @@ void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1) {
     void **activeList;
     s32 activeCount;
     void **list;
-    S8019F2E8 *base;
+    S8019F284 *base;
     u32 flags;
     s32 count;
     s32 i;
@@ -430,14 +426,14 @@ void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1) {
         } else {
             GnkPrintf((void *) SlgUnitChar10019_strings);
         }
-        out = (Vfn_80133174_out *)arg0;
+        out = arg0;
         count = gSlgWork->f3B4;
         list = (void **) (gSlgWork->f228);
         for (i = 0; i < count; i++) {
             item = (SlgUnit *)list[i];
             if (item->f94 == 0x4E4C && item->f454 == ((u32)arg0->f454)) {
-                out->f4D8 = item;
-                out = (Vfn_80133174_out *)(out->f4);
+                out->f4D8[0] = item;
+                out = (SlgUnitChar10019 *)((SlgUnit **)out + 1);
             }
         }
         fn_80133688(arg0);
@@ -471,7 +467,7 @@ void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1) {
         }
         return;
     case 0x2C:
-        base = (S8019F2E8 *)(gSlgWork->f64);
+        base = &gSlgWork->f64_s;
         if (base->f4 == arg0) {
             temp = (SlgUnit *)SlgUnits_FindByCharId(base, arg0->f4D0, 0);
             arg0->f4D4 = temp;
@@ -496,9 +492,9 @@ void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1) {
         break;
     case 0xF:
         n = 0;
-        base = (S8019F2E8 *)(gSlgWork->f64);
+        base = &gSlgWork->f64_s;
         mgr = (T_lbl_8056FFBC_f68 *)base->f4;
-        activeList = (void **) (((u8 *)base) + 0x1C4);
+        activeList = base->f1C4;
         activeCount = base->f350;
         arg0->f4D4 = (SlgUnit *)SlgUnits_FindByCharId(base, arg0->f4D0, 0);
         if (mgr == NULL) {
@@ -537,16 +533,16 @@ void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1) {
     }
 }
 
-s32 SlgUnitChar10019_SuspendChar(s32 arg0, s32 arg1) {
+s32 SlgUnitChar10019_SuspendChar(SlgUnitChar10019 *arg0, s32 arg1) {
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
-    IzMemCopy(arg1, arg0 + 0x4CC, 4);
+    IzMemCopy(arg1, (s32)&arg0->f4CC, sizeof(arg0->f4CC));
     return 4;
 }
 
-s32 SlgUnitChar10019_ResumeChar(s32 arg0, s32 arg1) {
+s32 SlgUnitChar10019_ResumeChar(SlgUnitChar10019 *arg0, s32 arg1) {
     M2C_UNK IzMemCopy(s32, s32, s32);
 
-    IzMemCopy(arg0 + 0x4CC, arg1, 4);
+    IzMemCopy((s32)&arg0->f4CC, arg1, sizeof(arg0->f4CC));
     return 4;
 }
 
@@ -729,17 +725,17 @@ M2C_UNK SlgUnitChar10019Thinker_dtor(s32 arg0, s32 arg1) {
 
 void SlgUnitChar10019_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar10019_dtor(SlgUnit *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitChar10019_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitChar10019_dtor)(arg0 - offsetof(SlgUnitChar10019, f34));
 }
 
 void SlgUnitChar10019_OnMessageThunk(s32 arg0) {
     void SlgUnitChar10019_OnMessage(SlgUnitChar10019 *arg0, s32 arg1);
-    ((void (*)(s32))SlgUnitChar10019_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitChar10019_OnMessage)(arg0 - offsetof(SlgUnitChar10019, f34));
 }
 
 void SlgUnitChar10019StateAtkNormal_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar10019StateAtkNormal_dtor(SlgUnitChar10019StateAtkNormal *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitChar10019StateAtkNormal_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitChar10019StateAtkNormal_dtor)(arg0 - offsetof(SlgUnitChar10019StateAtkNormal, f34));
 }
 
 void SlgUnitChar10019Thinker_dtorThunk(s32 arg0, s32 arg1) {

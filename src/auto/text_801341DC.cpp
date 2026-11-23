@@ -1,5 +1,6 @@
 /* Functions from 0x801341DC to 0x801353AC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/GameGlobals.h"
@@ -323,14 +324,14 @@ void *SlgUnitChar10015_ctor(T_fn_801343E4_arg0 *arg0) {
     M2C_UNK SlgUnit_ctor(void *);
     M2C_UNK fn_801C1B48(void *, u8 *);
     
-    u8 *vt;
+    void **vt;
 
     SlgUnit_ctor(arg0);
-    vt = ((u8 *)SlgUnitChar10015_vtbl);
+    vt = SlgUnitChar10015_vtbl;
     arg0->f10 = vt;
-    arg0->f34 = vt + 0x38;
+    arg0->f34 = &vt[14];
     arg0->f4CC = 0;
-    fn_801C1B48(arg0, vt + 0x38);
+    fn_801C1B48(arg0, (u8 *)&vt[14]);
     return arg0;
 }
 
@@ -713,14 +714,14 @@ void *SlgUnitChar10015StateEndTurn_ctor(SlgUnitChar10015StateEndTurn *arg0, void
     s32 IzFtoI(f32);
     f32 IzItoF(s32);
     f32 IzFAbs(f32);
-    u8 *vt;
+    void **vt;
     SlgUnit *actor;
     s32 n;
 
     SlgUnitStateEndTurn_ctor(arg0);
-    vt = ((u8 *)SlgUnitChar10015StateEndTurn_vtbl);
-    arg0->f10 = vt;
-    arg0->f34.f0 = vt + 0x38;
+    vt = SlgUnitChar10015StateEndTurn_vtbl;
+    arg0->f10 = (u8 *)vt;
+    arg0->f34.f0 = &vt[14];
     arg0->f68 = 0;
     actor = arg0->f4C;
     arg0->f6C = -actor->f4CC;
@@ -864,27 +865,27 @@ M2C_UNK SlgUnitChar10015StateEndTurn_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 
 void SlgUnitChar10015_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitChar10015_dtor(void *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitChar10015_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitChar10015_dtor)(arg0 - offsetof(SlgUnit, f34));
 }
 
 void SlgUnitChar10015StateLockon_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10015StateLockon_dtor(void *, s32);
-    SlgUnitChar10015StateLockon_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitChar10015StateLockon_dtor((void *)(arg0 - offsetof(SlgUnitChar10015StateLockon, f34)), arg1);
 }
 
 void SlgUnitChar10015StateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10015StateAtkNormal_dtor(void *, s32);
-    SlgUnitChar10015StateAtkNormal_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitChar10015StateAtkNormal_dtor((void *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitChar10015StateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitChar10015StateAtkNormal_OnMessage(T_fn_80134BDC_arg0 *, s32);
-    SlgUnitChar10015StateAtkNormal_OnMessage((T_fn_80134BDC_arg0 *)(arg0 - 0x34), arg1);
+    SlgUnitChar10015StateAtkNormal_OnMessage((T_fn_80134BDC_arg0 *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitChar10015StateEndTurn_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitChar10015StateEndTurn_dtor(void *, s32);
-    SlgUnitChar10015StateEndTurn_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitChar10015StateEndTurn_dtor((void *)(arg0 - offsetof(SlgUnitChar10015StateEndTurn, f34)), arg1);
 }
 
 void SlgUnitGene_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

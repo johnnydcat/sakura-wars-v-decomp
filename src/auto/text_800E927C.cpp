@@ -159,7 +159,7 @@ arg0->f50=0;
 arg0->f54=1;
 arg0->f64=0;
 arg0->f68=-1;
-IzMemSet((s32)arg0+0x58,0,12);
+IzMemSet((s32)arg0->f58,0,sizeof(arg0->f58));
 arg0->f3C=0;
 p=arg0->f4C;
 arg0->f40=0;
@@ -223,6 +223,7 @@ T_LdPotInput_Phase2Pre_v *v;
 u64 bits;
 u32 horizontal,vertical;
 DelObj4 *owned;
+const LdPotInput *self=arg0;
 if(!TaskIsActive(arg0)) return;
 switch(((u32)arg0->f34)) {
 case 1:
@@ -305,7 +306,7 @@ arg0->f50=15;
 case 9:
 if(arg0->f50>0) {arg0->f50--;break;}
 owned=((DelObj4*)arg0->f48);
-arg0->f4=((volatile LdPotInput *)arg0)->f4|0x08000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+arg0->f4=self->f4|0x08000000; /* read through the const alias: the target reloads f4 here */
 if(owned) {delete owned;arg0->f48=0;}
 arg0->f34=0;break;
 }

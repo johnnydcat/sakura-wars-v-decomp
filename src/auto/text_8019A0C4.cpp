@@ -1,5 +1,6 @@
 /* Functions from 0x8019A0C4 to 0x8019A698, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnit.h"
 #include "cls/SlgWorkRef.h"
 #include "cls/SlgEnvCtrl.h"
@@ -140,7 +141,7 @@ void SlgUnitStateYell_Phase3Pre(void *arg0) {
 
 void SlgUnitStateYell_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateYell_dtor(s32);
-    SlgUnitStateYell_dtor(arg0 - 0x34);
+    SlgUnitStateYell_dtor(arg0 - offsetof(SlgUnitStateYell, f34));
 }
 
 extern void SlgMsgNode_OnMessage();

@@ -25,13 +25,6 @@ typedef struct S8027E758 { S8027E758_MEMBERS } S8027E758;
     s32 f10;
 typedef struct S8027E8C8 { S8027E8C8_MEMBERS } S8027E8C8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8027E224_temp_r3 T_fn_8027E224_temp_r3;
-#define T_fn_8027E224_temp_r3_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20; \
-    u8 p24[0x13E4]; \
-    s32 f1408;
-struct T_fn_8027E224_temp_r3 { T_fn_8027E224_temp_r3_MEMBERS };
 
 s32 SFLIB_SetErr();
 
@@ -227,7 +220,7 @@ void fn_8027E224(SFD_OBJ *arg0) {
     s32 fn_80270BDC(s32);
     void fn_8027E31C(S8026E948 *);
     s32 cl;
-    S8026E948 *self;
+    SFD_OBJ *self;
     SFD_HDRREC *temp_r30;
     s32 *temp_r29;
     s32 temp_r3;
@@ -236,7 +229,7 @@ void fn_8027E224(SFD_OBJ *arg0) {
     s32 var_r6;
     s32 temp_r0;
 
-    self = (S8026E948 *)(arg0);
+    self = arg0;
     temp_r29 = &arg0->x2674;
     temp_r30 = arg0->x2670;
     temp_r3 = fn_80270BDC((s32) arg0);
@@ -249,14 +242,14 @@ void fn_8027E224(SFD_OBJ *arg0) {
                 var_r6 = temp_r30->fDD4;
             }
             if (var_r6 >= 0) {
-                temp_r3 = self->f1FEC;
-                temp_r4 = (s32) self + 0x1FD8;
-                temp_r3 = temp_r3 * 0x74;
+                temp_r3 = self->tr[0].bufout;
+                temp_r4 = (s32) self->tr;
+                temp_r3 = temp_r3 * sizeof(SFD_STM);
                 temp_r3 = (s32) self + temp_r3;
-                temp_r3 = ((T_fn_8027E224_temp_r3 *)temp_r3)->f1408;
-                temp_r3 = temp_r3 * 0x44;
+                temp_r3 = ((SFD_OBJ *)temp_r3)->stm[0].u.x.f50; /* the global_optimizer-off target multiplies in place */
+                temp_r3 = temp_r3 * sizeof(SFD_TR);
                 temp_r3 = temp_r4 + temp_r3;
-                temp_r3 = ((T_fn_8027E224_temp_r3 *)temp_r3)->f20;
+                temp_r3 = ((SFD_TR *)temp_r3)->x20;
                 cl = temp_r3 >= 0 ? temp_r3 : -1;
                 if (-1 != cl) {
                     temp_r30->fDAC = var_r6 + cl;
@@ -265,15 +258,15 @@ void fn_8027E224(SFD_OBJ *arg0) {
             }
         }
         if (temp_r30->fDB0 <= 0) {
-            temp_r0 = self->fE50;
+            temp_r0 = self->trec[2].time;
             if (temp_r0 > 0) {
                 temp_r30->fDB0 = temp_r0;
                 var_r5 = 1;
-                temp_r30->fDB4 = self->fE54;
+                temp_r30->fDB4 = self->trec[2].rate;
             }
         }
         if (var_r5 != 0) {
-            fn_8027E31C(self);
+            fn_8027E31C((S8026E948 *)self);
         }
     }
 }

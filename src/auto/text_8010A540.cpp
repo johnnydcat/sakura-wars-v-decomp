@@ -1,5 +1,6 @@
 /* Functions from 0x8010A540 to 0x8010B43C, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/S801B3040.h"
@@ -515,22 +516,22 @@ M2C_UNK SlgUnitTn1TeStateAtkNormal_dtor(SlgUnitTn1TeStateAtkNormal *arg0, s32 ar
 
 void SlgUnitTn1Te_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitTn1Te_dtor(SlgUnit *, s32);
-    SlgUnitTn1Te_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgUnitTn1Te_dtor((SlgUnit *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitTn1Te_BroadcastMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitTn1Te_BroadcastMessage(SlgUnitTn1TeStateAtkNormal *, s32);
-    SlgUnitTn1Te_BroadcastMessage((SlgUnitTn1TeStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitTn1Te_BroadcastMessage((SlgUnitTn1TeStateAtkNormal *)(arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitTn1TeStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitTn1TeStateAtkNormal_dtor(SlgUnitTn1TeStateAtkNormal *, s32);
-    SlgUnitTn1TeStateAtkNormal_dtor((SlgUnitTn1TeStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitTn1TeStateAtkNormal_dtor((SlgUnitTn1TeStateAtkNormal *)(arg0 - offsetof(SlgUnitTn1TeStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitTn1TeStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitTn1TeStateAtkNormal_OnMessage(SlgUnitTn1TeStateAtkNormal *, s32);
-    SlgUnitTn1TeStateAtkNormal_OnMessage((SlgUnitTn1TeStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitTn1TeStateAtkNormal_OnMessage((SlgUnitTn1TeStateAtkNormal *)(arg0 - offsetof(SlgUnitTn1TeStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitYubirobo_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

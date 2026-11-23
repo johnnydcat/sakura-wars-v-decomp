@@ -1,5 +1,6 @@
 /* Functions from 0x80146298 to 0x801474CC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/GnuMdlInfo.h"
 #include "cls/SlgThinkBase.h"
@@ -16,7 +17,6 @@ typedef struct Vfn_80146798_p4 {
     u8 fBC[0x344];
     struct Obj804053F0_f400 *f400;
 } Vfn_80146798_p4;
-typedef struct Vfn_80146798_p6 { u8 p0[0x7C]; volatile s16 f7C; } Vfn_80146798_p6;
 typedef struct Vfn_80146524_arg0 { u8 p0[0x38]; f32 f38; f32 f3C; f32 f40; f32 f44; } Vfn_80146524_arg0;
 /* S_SelValue8013AC4C_80146298: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80146298_MEMBERS \
@@ -327,7 +327,7 @@ M2C_UNK fn_801CAD48(void*,void*,s32,s32,s32);
 f32 IzVecDistance(void*,void*);
 
 extern T_lbl_8056FFBC *gSlgWork;
-T_lbl_8056FFBC *baseFirst; T_fn_80146798_entryFirst *entryFirst; T_lbl_8056FFBC *base; T_fn_80146798_entryFirst *entry; SlgUnit *p1; SlgUnit *p2; SlgUnitDoukokuI *p3; Vfn_80146798_p4 *p4; SlgUnit *p5; SlgUnit *p6;u32 countFirst,keyFirst,count,key;
+T_lbl_8056FFBC *baseFirst; T_fn_80146798_entryFirst *entryFirst; T_lbl_8056FFBC *base; T_fn_80146798_entryFirst *entry; SlgUnit *p1; SlgUnit *p2; SlgUnitDoukokuI *p3; Vfn_80146798_p4 *p4; SlgUnit *p5; SlgUnit *p6;const SlgUnit *c6;u32 countFirst,keyFirst,count,key;
 void **walkFirst,**listFirst,**walk,**list;
 u32 iFirst,i,n;
 s32 state,kind,action;
@@ -376,7 +376,8 @@ case 3:
 action:
 arg0->f34=3;
 p6=arg0->f2C_a;
-if(((Vfn_80146798_p6 *)p6)->f7C<=0){arg0->f34=7;return;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+c6=p6;
+if(c6->f7C<=0){arg0->f34=7;return;} /* read through the const alias: a separate value from p6->f7C below */
 unit=p6->f7E;hp=p6->f7C;
 rem=(s16)(hp%unit);part=rem?rem:unit;rounded=(s16)((s16)(hp+(unit-part))/unit);
 n=((u32)arg0->f38);
@@ -741,42 +742,42 @@ extern T_lbl_8056FF68 *gSlgFlag;
 
 void SlgThinkBeginTurn_dtor_thunk(s32 arg0) {
     M2C_UNK SlgThinkBeginTurn_dtor(SlgThinkBeginTurn *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgThinkBeginTurn_dtor)(arg0 - 0x14);
+    ((M2C_UNK (*)(s32))SlgThinkBeginTurn_dtor)(arg0 - offsetof(SlgThinkBeginTurn, f14));
 }
 
 void SlgThinkMove_dtor_thunk(s32 arg0) {
     M2C_UNK SlgThinkMove_dtor(SlgThinkMove *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgThinkMove_dtor)(arg0 - 0x14);
+    ((M2C_UNK (*)(s32))SlgThinkMove_dtor)(arg0 - offsetof(SlgThinkMove, f14));
 }
 
 void SlgThinkAttackNormal_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgThinkAttackNormal_dtor(SlgThinkAttackNormal *, s32);
-    SlgThinkAttackNormal_dtor((SlgThinkAttackNormal *)(arg0 - 0x14), arg1);
+    SlgThinkAttackNormal_dtor((SlgThinkAttackNormal *)(arg0 - offsetof(SlgThinkAttackNormal, f14)), arg1);
 }
 
 void SlgThinkGuard_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgThinkGuard_dtor(SlgThinkGuard *, s32);
-    SlgThinkGuard_dtor((SlgThinkGuard *)(arg0 - 0x14), arg1);
+    SlgThinkGuard_dtor((SlgThinkGuard *)(arg0 - offsetof(SlgThinkGuard, f14)), arg1);
 }
 
 void SlgThinkYell_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgThinkYell_dtor(SlgThinkYell *, s32);
-    SlgThinkYell_dtor((SlgThinkYell *)(arg0 - 0x14), arg1);
+    SlgThinkYell_dtor((SlgThinkYell *)(arg0 - offsetof(SlgThinkYell, f14)), arg1);
 }
 
 void SlgThinkEndTurn_dtor_thunk(s32 arg0) {
     void *SlgThinkEndTurn_dtor(SlgThinkEndTurn *arg0, s32 arg1);
-    ((void * (*)(s32))SlgThinkEndTurn_dtor)(arg0 - 0x14);
+    ((void * (*)(s32))SlgThinkEndTurn_dtor)(arg0 - offsetof(SlgThinkEndTurn, f14));
 }
 
 void SlgThinkGenerateUnit_dtor_thunk(s32 arg0) {
     void *SlgThinkGenerateUnit_dtor(SlgThinkGenerateUnit *arg0, s32 arg1);
-    ((void * (*)(s32))SlgThinkGenerateUnit_dtor)(arg0 - 0x14);
+    ((void * (*)(s32))SlgThinkGenerateUnit_dtor)(arg0 - offsetof(SlgThinkGenerateUnit, f14));
 }
 
 void SlgThinkCannonForceAttack_dtor_thunk(s32 arg0, s32 arg1) {
     void *SlgThinkCannonForceAttack_dtor(SlgThinkCannonForceAttack *, s32);
-    SlgThinkCannonForceAttack_dtor((SlgThinkCannonForceAttack *)(arg0 - 0x14), arg1);
+    SlgThinkCannonForceAttack_dtor((SlgThinkCannonForceAttack *)(arg0 - offsetof(SlgThinkCannonForceAttack, f14)), arg1);
 }
 
 /* data (moved from auto_data/rodata_803BF608.c) */

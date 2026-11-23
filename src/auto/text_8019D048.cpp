@@ -1,5 +1,6 @@
 /* Functions from 0x8019D048 to 0x8019E8AC, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnit.h"
 #include "cls/GnkTask.h"
@@ -154,7 +155,6 @@ void IzMemSet(void *, s32, s32);
 
 S800951E0 *MrsGetUnit(s32);
 
-static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
 M2C_UNK GnkPrintf(const char *, ...);
 
@@ -759,7 +759,7 @@ void *SlgMesWin_ctor(SlgMesWin *arg0, s32 arg1, s32 arg2) {
     void *p;
 
     GnkTask_ctor2(arg0, arg1);
-    SlgMsgNode_ctor((s32) arg0 + 0x34, arg2);
+    SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = SlgMesWin_vtbl;
     arg0->f34 = &SlgMesWin_vtbl[14];
     arg0->f0 = 0x4E574D53;
@@ -977,7 +977,7 @@ void SlgMesWin_StartDisplayText(SlgMesWin *arg0, s32 arg1) {
     s32 fn_8019E7C8(SlgMesWin *arg0, s32 arg1);
     extern const StrPool_803C2878 lbl_803C2878;
 
-    IzMemCopy((s32) arg0 + 0x60, arg1, 0x18);
+    IzMemCopy((s32)&arg0->f60, arg1, 0x18);
     if (fn_8019E7C8(arg0, arg0->f70) == 0) {
         arg0->f4 |= 2;
     }
@@ -1022,7 +1022,7 @@ void SlgMesWin_EndDisplay(SlgMesWin *arg0) {
 
 void SlgMesWin_dtor_thunk(s32 arg0, s32 arg1) {
     SlgUnit *SlgMesWin_dtor(SlgUnit *, s32);
-    SlgMesWin_dtor((SlgUnit *)(arg0 - 0x34), arg1);
+    SlgMesWin_dtor((SlgUnit *)(arg0 - offsetof(SlgMesWin, f34)), arg1);
 }
 
 void fn_801C1FEC(s32 arg0);

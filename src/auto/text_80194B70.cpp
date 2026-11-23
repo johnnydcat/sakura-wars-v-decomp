@@ -1,5 +1,6 @@
 /* Functions from 0x80194B70 to 0x80194D98, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/GnkTask.h"
 #include "cls/SlgUnitStateBase.h"
@@ -158,7 +159,7 @@ void SlgUnitStateGenerate_Phase3Pre(void *arg0) {
 
 void SlgUnitStateGenerate_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateGenerate_dtor(s32);
-    SlgUnitStateGenerate_dtor(arg0 - 0x34);
+    SlgUnitStateGenerate_dtor(arg0 - offsetof(SlgUnitStateGenerate, f34));
 }
 
 static void fn_80197728(SlgUnitStateGenerate *arg0) {

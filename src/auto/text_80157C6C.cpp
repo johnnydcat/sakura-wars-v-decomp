@@ -8,6 +8,11 @@
 #include "cls/GameGlobals.h"
 
 extern "C" {
+/* SlgArmsMainGaugeStrings2: this file's second string pool */
+typedef struct StrPool_SlgArmsMainGauge2 {
+    /* 0x00 */ char s0[0x1F]; /* "[SLG][SlgArmsMainGauge] Close." */
+    /* 0x1F */ char s1F[0x39]; /* "[SLG][SlgArmsMainGauge] nTargetGaugeNum error.(%d)" */
+} StrPool_SlgArmsMainGauge2;
 /* structs of this unit (struct conversion, hgen) */
 /* T80159660_node: object behind fn_80159660:node (inferred from its accesses, s51) */
 #define T80159660_node_MEMBERS \
@@ -677,7 +682,7 @@ void SlgArmsMainGauge_Close(SlgArmsMainGauge *arg0){
     SlgArmsMainGauge *q = arg0;
     SlgArmsMainGauge *p = arg0;
     SlgArmsMainGauge *self = arg0;
-extern const char SlgArmsMainGaugeStrings2[];
+extern const StrPool_SlgArmsMainGauge2 SlgArmsMainGaugeStrings2;
 Motion8015 motion;T8015B1E0_obj *obj;SlgArmsSprite *spr; S80158268_data *data;f32 inv,x;s16 rem,pad,count,step;s32 start;
 if(arg0->f4&8)return;
 varg0->f4|=8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -715,7 +720,7 @@ if((SlgUnits_FindById(&gSlgWork->f64_s,arg0->f198)->f54&0x100000) &&
 obj=(T8015B1E0_obj *)arg0->f224;
 arg0->f4|=0x200;
 obj->f4|=4;
-GnkPrintf(SlgArmsMainGaugeStrings2);
+GnkPrintf(SlgArmsMainGaugeStrings2.s0);
 }
 
 void fn_80158664(SlgArmsMainGauge *arg0) {
@@ -1133,7 +1138,7 @@ void SlgArmsMainGauge_SetTargetGauge(SlgArmsMainGauge *arg0, s32 arg1, f32 farg0
     M2C_UNK GnkErrorf(const char *,...);
     extern struct Entry804027B8 lbl_804027B8[];
     
-    extern const char SlgArmsMainGaugeStrings2[];
+    extern const StrPool_SlgArmsMainGauge2 SlgArmsMainGaugeStrings2;
     struct Entry804027B8 *e;
     FlagSlot *slot;
     S801A67E0 *data;
@@ -1157,7 +1162,7 @@ void SlgArmsMainGauge_SetTargetGauge(SlgArmsMainGauge *arg0, s32 arg1, f32 farg0
     v = slot->f14;
     if (0 > v || 0xA < v) {
         s32 clamped;
-        GnkErrorf((SlgArmsMainGaugeStrings2) + 0x1F, v);
+        GnkErrorf(SlgArmsMainGaugeStrings2.s1F, v);
         clamped = slot->f14;
         if (clamped > 0xA) clamped = 0xA;
         if (clamped < 0) clamped = 0;
@@ -1844,6 +1849,6 @@ void fn_8015D550(void *arg0, s32 arg1);
 s32 SlgArmsPrimitiveGauge_IsAlly(void *arg0, void *arg1);
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const char SlgArmsMainGaugeStrings2[88] = "[SLG][SlgArmsMainGauge] Close.\000[SLG][SlgArmsMainGauge] nTargetGaugeNum error.(%d)";
+extern const StrPool_SlgArmsMainGauge2 SlgArmsMainGaugeStrings2 = { "[SLG][SlgArmsMainGauge] Close.", "[SLG][SlgArmsMainGauge] nTargetGaugeNum error.(%d)" };
 
 } /* extern "C" */

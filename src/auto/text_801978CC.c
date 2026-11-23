@@ -1,5 +1,6 @@
 /* Functions from 0x801978CC to 0x80198840, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GnkTask.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/SlgUnit.h"
@@ -569,7 +570,7 @@ void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
 
 void SlgUnitStateMove_dtor_thunk(s32 arg0) {
     M2C_UNK SlgUnitStateMove_dtor(s32);
-    SlgUnitStateMove_dtor(arg0 - 0x34);
+    SlgUnitStateMove_dtor(arg0 - offsetof(SlgUnitStateMove, f34));
 }
 
 const char lbl_803C2BB0[];
