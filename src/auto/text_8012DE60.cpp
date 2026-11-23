@@ -616,15 +616,15 @@ i++; p29++;
 }
 }
 
-s32 SlgUnitMeteorite_SuspendChar(s32 arg0, s32 arg1) {
+s32 SlgUnitMeteorite_SuspendChar(SlgUnitMeteorite *arg0, s32 arg1) {
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
-    IzMemCopy(arg1, arg0 + 0x4CC, 0x60);
+    IzMemCopy(arg1, (s32)arg0->f4CC, 0x60);
     return 0x60;
 }
 
 s32 SlgUnitMeteorite_ResumeChar(SlgUnitMeteorite *arg0, s32 arg1) {
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
-    IzMemCopy((s32)arg0 + 0x4CC, arg1, 0x60);
+    IzMemCopy((s32)arg0->f4CC, arg1, 0x60);
     arg0->f548 = 1;
     return 0x60;
 }

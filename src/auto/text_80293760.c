@@ -1,5 +1,6 @@
 /* Functions from 0x80293760 to 0x80294920, a part of text_802932CC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "nw4r/snd_AxManager.h"
 /* ---- data moved from dtk auto units (datagen.py) ---- */
 /* ===== .bss : 0x8048BAA0-0x8048BEB0 (auto/text_80293760.c) ===== */
@@ -25,6 +26,10 @@ struct ListObj802945 {
     virtual void release();
     virtual void v14();
     virtual void v18();
+};
+/* an effect in AxManager.mFxList: linked through the node after its vtable pointer */
+struct FxBase80293760 : ListObj802945 {
+    SndLinkListNode mFxLink;
 };
 inline void ListObj802945_release(void *obj) {
     ((ListObj802945 *) obj)->release();
@@ -64,8 +69,8 @@ struct AxNode80293760 : AxNonCopyable80293760 {
 struct AxListImpl80293760 : AxNonCopyable80293760 {
     u32 size;
     AxNode80293760 node;
-    /* LinkListImpl::Initialize_(); &node written as this + 4 (the game stores through 0xC(this), not through &node) */
-    AxListImpl80293760() { size = 0; node.next = (AxNode80293760 *)((u8 *)this + 4); node.prev = (AxNode80293760 *)((u8 *)this + 4); }
+    /* LinkListImpl::Initialize_(); &node written as this + offsetof(node) (the game stores through 0xC(this), not through &node) */
+    AxListImpl80293760() { size = 0; node.next = (AxNode80293760 *)((u8 *)this + offsetof(AxListImpl80293760, node)); node.prev = (AxNode80293760 *)((u8 *)this + offsetof(AxListImpl80293760, node)); }
 };
 struct AxList80293760 : AxListImpl80293760 {
     AxList80293760() {}
@@ -304,7 +309,7 @@ UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(GetInstance__Q44nw4r3sn
 list=arg0->mFxList;
 for(i=0;i<3;i++,list++){
 node=list->mNode.mNext; end=&list->mNode;
-while(node!=end){ ListObj802945_mode((char *)node-4); node=node->mNext; }
+while(node!=end){ ListObj802945_mode((char *)node-offsetof(struct FxBase80293760, mFxLink)); node=node->mNext; }
 }
 if(arg1==2) arg0->mEffectProcessTick[2]=0;
 OSRestoreInterrupts(irq);
@@ -390,7 +395,7 @@ void ShutdownEffect__Q44nw4r3snd6detail9AxManagerFQ34nw4r3snd6AuxBus(AxManager *
     }
     end = &list->mNode;
     for (node = list->mNode.mNext; node != end; node = node->mNext) {
-        ListObj802945_release((u8 *) node - 4);
+        ListObj802945_release((u8 *) node - offsetof(struct FxBase80293760, mFxLink));
     }
     Clear__Q44nw4r2ut6detail12LinkListImplFv(list);
     switch (arg1) {

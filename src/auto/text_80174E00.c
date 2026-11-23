@@ -7,6 +7,7 @@
 #include "cls/Obj803E70C4.h"
 #include "cls/GnuCodData.h"
 #include "cls/S8019F284.h"
+#include "cls/HyBase.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S801750D8: first parameter of SlgCollisionObj_AddToCell, SlgCollisionObj_RemoveFromCell (merged: same object) */
 #define S801750D8_MEMBERS \
@@ -127,7 +128,7 @@ struct T_fn_801751E8_e { T_fn_801751E8_e_MEMBERS };
     void *f104; \
     u32 f108;
 struct T_fn_80175520_res { T_fn_80175520_res_MEMBERS };
-typedef struct T_fn_80175520_entry { s32 f0; u32 f4; } T_fn_80175520_entry;
+typedef struct T_fn_80175520_entry { union { s32 f0; struct T_fn_80175520_obj2 **items; }; u32 f4; } T_fn_80175520_entry;
 typedef struct T_fn_80175520_obj2 {
     union { void *p0; s32 f0; };
     u8 f4[0x30];
@@ -148,7 +149,7 @@ typedef struct T_fn_80175520_obj2 {
     s32 fC;
 struct T_fn_80175520_data { T_fn_80175520_data_MEMBERS };
 #define T_fn_80175520_entry2_MEMBERS \
-    void *f0; \
+    union { void *f0; struct T_fn_80175520_obj2 **items; }; \
     u32 f4;
 struct T_fn_80175520_entry2 { T_fn_80175520_entry2_MEMBERS };
 #define T_fn_80175520_arg1_MEMBERS \
@@ -383,15 +384,15 @@ void fn_801752C8(S801752C8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK SlgGrid_SetAreaEnable(void *, void *, s32, s32);
     M2C_UNK IzModel_SetNodeFlags(s32, s32, s32);
     M2C_UNK IzModel_ClearNodeFlags(s32, s32, s32);
-    s32 temp_r3;
+    HyObject *temp_r3;
 
     if (arg0->f40 == 2) {
-        temp_r3 = arg0->f30;
+        temp_r3 = (HyObject *)arg0->f30;
         if (temp_r3 != 0) {
             if (arg2 != 0) {
-                IzModel_SetNodeFlags(temp_r3 + 0x40, arg1, 4);
+                IzModel_SetNodeFlags((s32)&temp_r3->f40, arg1, 4);
             } else {
-                IzModel_ClearNodeFlags(temp_r3 + 0x40, arg1, 4);
+                IzModel_ClearNodeFlags((s32)&temp_r3->f40, arg1, 4);
             }
         }
         if (arg0->f70 != NULL) {
@@ -485,6 +486,10 @@ void SlgCollision_Kill(SlgCollision *arg0) {
 }
 
 /* the item allocated with GnkNew(0x9C); its sub-object at +4 is built by SlgCollisionObj_ctor */
+/* the model's entry table / item tables are walked by byte offsets: the entry / item slot at a byte offset */
+typedef union Ptr80174E00 { u8 *b; s8 *s; T_fn_80175520_entry *e; T_fn_80175520_obj2 **pp; } Ptr80174E00;
+static inline T_fn_80175520_entry *EntryAt80174E00(u8 *tbl, s32 off) { Ptr80174E00 u; u.b = tbl; u.s += off; return u.e; }
+static inline T_fn_80175520_obj2 **ItemAt80174E00(T_fn_80175520_obj2 **items, s32 off) { Ptr80174E00 u; u.pp = items; u.s += off; return u.pp; }
 s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  s32 GnkNewArray(s32);
  M2C_UNK IzMemSet(s32,s32,s32);
@@ -528,7 +533,7 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  entry=(T_fn_80175520_entry *)(tbl+slot);
  n=res->f108;
  entry->f4=n;
- M2C_FIELD(tbl,void**,slot)=NULL;
+ EntryAt80174E00(tbl,slot)->items=NULL;
  if(n) {
  alloc=GnkNewArray(n*4);
  entry->f0=alloc;
@@ -537,8 +542,8 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  for(j=0,itemoff=0,dataoff=0;j<entry->f4;itemoff+=4,dataoff+=16,j++) {
  obj=GnkNew(0x9C);
  if(obj) SlgCollisionObj_ctor((SlgCollisionObj *)obj->f4,1);
- M2C_FIELD(entry->f0,void**,itemoff)=obj;
- obj2=M2C_FIELD(entry->f0,void**,itemoff);
+ *ItemAt80174E00(entry->items,itemoff)=obj;
+ obj2=*ItemAt80174E00(entry->items,itemoff);
  data=(T_fn_80175520_data *)((u8*)res->f104+dataoff);
  obj2->p0=NULL;
  obj2->f8C=data->f0;
@@ -552,7 +557,7 @@ s32 SlgCollision_LoadModel(S80175A60 *arg0, T_fn_80175520_arg1 *arg1) {
  for(i2=0,off2=0,slot2=0;i2<count;off2+=0x17C,slot2+=8,i2++) {
  entry2=(T_fn_80175520_entry2 *)(arg0->f114+slot2);
  for(j2=0,itemoff2=0;j2<entry2->f4;itemoff2+=4,j2++) {
- obj2=M2C_FIELD(entry2->f0,void**,itemoff2);
+ obj2=*ItemAt80174E00(entry2->items,itemoff2);
  data=arg1->f18;
  size=((u32)obj2->f8C);
  if(!data || (u32)size>=arg1->f14) value=0;

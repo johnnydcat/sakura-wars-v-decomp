@@ -474,7 +474,7 @@ void fn_8024C39C(MWPLY_OBJ *arg0, S8024BC74_obj *arg1, MWS_FRM *arg2) {
     u32 list;
     u32 temp_r28;
 
-    list = (u32) arg0 + 0x4A4;
+    list = (u32)&arg0->x4A4;
     temp_r4 = (s32 *)arg1->f38;
     temp_r28 = ((u32)arg0->x4BC);
     var_r31 = temp_r4[0];

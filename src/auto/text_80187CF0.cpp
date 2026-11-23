@@ -1,5 +1,6 @@
 /* Functions from 0x80187CF0 to 0x80188938, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/GnkTask.h"
@@ -168,7 +169,7 @@ void *GnkPadClient_ctor2(void *,s32,s32,s32,f32);
 M2C_UNK GnkErrorf(char *,...);
 GnkPadClient *p;
 GnkTask_ctor2(arg0,(s32)arg1);
-SlgMsgNode_ctor((s32)arg0+0x34,(s32)arg2);
+SlgMsgNode_ctor((s32)&arg0->f34,(s32)arg2);
 arg0->f10=((u8 *)SlgPadSys_vtbl);
 arg0->f34=&SlgPadSys_vtbl[14];
 arg0->f0=0x44415053;
@@ -634,11 +635,11 @@ M2C_UNK SlgPadSys_dtor(SlgUnitStateBase *arg0, s32 arg1) {
 
 void SlgPadSys_dtor_thunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgPadSys_dtor(SlgUnitStateBase *, s32);
-    SlgPadSys_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgPadSys_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgPadSys_Procedure_thunk(s32 arg0, u32 arg1) {
-    SlgPadSys_Procedure((SlgPadSys *)(arg0 - 0x34), arg1);
+    SlgPadSys_Procedure((SlgPadSys *)(arg0 - offsetof(SlgPadSys, f34)), arg1);
 }
 
 M2C_UNK IzMtx_CopyRotY(s32, s32, s32);

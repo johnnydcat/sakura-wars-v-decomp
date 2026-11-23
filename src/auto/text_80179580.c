@@ -50,14 +50,16 @@ typedef struct S80179634 {
     union { s32 f28; f32 f28_1; };
     u8 p2C[0xC];
     s32 f38;
-    u8 p3C[0x280];
+    u8 p3C[0x260];
+    Variant f29C;
+    u8 p2B0[0xC];
     u16 f2BC;
 } S80179634;
 /* SlgEventScrInstCam: vtable SlgEventScrInstCam_vtbl (auto/text_80179580.c) */
 #define Obj80403F38_MEMBERS \
     u8 p0[0x14]; \
     u8 f14[0x288]; \
-    u8 f29C[0x14]; \
+    Variant f29C; \
     struct T_lbl_8056FFBC_f68 *f2B0; \
     u8 p2B4[0xC]; \
     u8 f2C0[0x14]; \
@@ -136,16 +138,6 @@ static PtmfConst lbl_80403E70_ptmf138 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventS
 static PtmfConst lbl_80403E70_ptmf144 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstCam_slgCamSetMoveTime };
 static PtmfConst lbl_80403E70_ptmf150 = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstCam_slgCamSetMoveType };
 static PtmfConst lbl_80403E70_ptmf15C = { 0x00000000, 0xFFFFFFFF, (u32)SlgEventScrInstCam_slgCamMove };
-typedef struct {
-    u8 pad[4];
-    void *field;
-} Inner_80178FB4;
-typedef struct {
-    u8 pad0[0x29C];
-    Inner_80178FB4 inner;
-    u8 pad1[0xC];
-    void *field2B0;
-} Obj_80178FB4;
 
 
 typedef struct {
@@ -153,8 +145,8 @@ typedef struct {
     s32 argc;
     Variant args[8];
     u8 pad1[0x29C - 0xB4];
-    Inner_80178FB4 inner;
-    u8 pad2[0x2BC - 0x2A4];
+    Variant inner;
+    u8 pad2[0x2BC - 0x2B0];
     u16 flags2BC;
     u8 pad3[0x2D4 - 0x2BE];
     u32 flags;
@@ -257,7 +249,7 @@ void *SlgEventScrInstCamSet_Create(s32 arg0) {
 }
 
 void SlgEventScrInstCam_slgCamSetFollowUnit(S80179634 *arg0) {
-M2C_UNK ScrValue_Assign(s32,Variant*); M2C_UNK IzFree(void*,M2C_UNK);
+M2C_UNK ScrValue_Assign(Variant *, Variant *); M2C_UNK IzFree(void*,M2C_UNK);
 M2C_UNK SlgCameraSysSetMode(s32); M2C_UNK SlgCameraSysSetTargetUnit(s32); void *SlgUnits_FindEntryById(void*,s32); M2C_UNK SlgMain_ChangeField(void*,u32,s32);
 extern S8019C7D0 *gSlgMain;
 extern T_lbl_8056FFBC *gSlgWork;
@@ -266,7 +258,7 @@ Variant b;Variant a;T_lbl_8056FFBC_f68 *obj; s32 count,value;u32 param=gSlgMain?
 if(!param) {b.obj=NULL; b.value.i=0; b.type=0;
 if(b.obj!=NULL) {if(--b.obj_r->f8==0) IzFree(0,0);}
 b.obj=NULL; arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&b);
+ScrValue_Assign(&arg0->f29C,&b);
 if(&b.obj!=NULL) {obj=b.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}} else {
 if(arg0->f24==0) value=arg0->f14;
 else if(arg0->f24==1) value=(s32)arg0->f14_1;
@@ -277,13 +269,13 @@ if(obj && obj->f454!=gSlgFlag->f8) SlgMain_ChangeField(gSlgMain,obj->f454,0);
 a.obj=NULL; a.value.i=1; a.type=0;
 if(a.obj!=NULL) {if(--a.obj_r->f8==0) IzFree(0,0);}
 a.obj=NULL; arg0->f2BC|=0x80;
-ScrValue_Assign((s32)arg0+0x29C,&a);
+ScrValue_Assign(&arg0->f29C,&a);
 if(&a.obj!=NULL) {obj=a.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0) IzFree(obj,0);}}
 }
 }
 
 void SlgEventScrInstCam_slgCamSetUnitPosGround(S80179634 *arg0) {
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK fn_8016F948(u32, s32, f32);
     s32 IzFtoI(f32);
@@ -321,7 +313,7 @@ void SlgEventScrInstCam_slgCamSetUnitPosGround(S80179634 *arg0) {
     }
     v.obj = NULL;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -335,7 +327,7 @@ void SlgEventScrInstCam_slgCamSetUnitPosGround(S80179634 *arg0) {
 }
 
 void SlgEventScrInstCam_slgCamSetType(S80179634 *arg0) {
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK SlgCameraSysSetMode(s32);
     Variant v;
@@ -361,7 +353,7 @@ void SlgEventScrInstCam_slgCamSetType(S80179634 *arg0) {
     }
     v.obj = NULL;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -375,7 +367,7 @@ void SlgEventScrInstCam_slgCamSetType(S80179634 *arg0) {
 }
 
 void SlgEventScrInstCam_slgCamSetMoveTime(S80179634 *arg0) {
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK SlgCameraSys_SetMoveFrames(u32, s32);
     extern S8019C7D0 *gSlgMain;
@@ -403,7 +395,7 @@ void SlgEventScrInstCam_slgCamSetMoveTime(S80179634 *arg0) {
     }
     v.obj = NULL;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -417,7 +409,7 @@ void SlgEventScrInstCam_slgCamSetMoveTime(S80179634 *arg0) {
 }
 
 void SlgEventScrInstCam_slgCamSetMoveType(S80179634 *arg0) {
-    M2C_UNK ScrValue_Assign(s32, Variant *);
+    M2C_UNK ScrValue_Assign(Variant *, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK fn_8016F920(u32, s32);
     extern S8019C7D0 *gSlgMain;
@@ -445,7 +437,7 @@ void SlgEventScrInstCam_slgCamSetMoveType(S80179634 *arg0) {
     }
     v.obj = NULL;
     arg0->f2BC |= 0x80;
-    ScrValue_Assign((s32) arg0 + 0x29C, &v);
+    ScrValue_Assign(&arg0->f29C, &v);
     if (&v.obj != NULL) {
         obj = v.obj;
         if (obj != NULL) {
@@ -459,7 +451,7 @@ void SlgEventScrInstCam_slgCamSetMoveType(S80179634 *arg0) {
 }
 
 void SlgEventScrInstCam_slgCamMove(void *arg0){
- M2C_UNK ScrValue_Assign(s32,Variant*);
+ M2C_UNK ScrValue_Assign(Variant *, Variant *);
  M2C_UNK IzFree(void*,M2C_UNK);
  M2C_UNK SlgCameraSysSetMode(s32);
  M2C_UNK SlgCameraSys_SetMoveFrames(u32,s32);
@@ -511,7 +503,7 @@ extern T_lbl_8056FFC8 *gSlgRoot;
  }
  v.obj=NULL;
  self->flags2BC|=0x80;
- ScrValue_Assign((s32)&self->inner,&v);
+ ScrValue_Assign(&self->inner,&v);
  if(&v.obj!=NULL){
   obj=v.obj;
   if(obj!=NULL){
@@ -523,7 +515,6 @@ extern T_lbl_8056FFC8 *gSlgRoot;
 }
 
 void *SlgEventScrInstCam_dtor(SlgEventScrInstCam *arg0, s32 arg1) {
-    Obj_80178FB4 *self = (Obj_80178FB4 *)arg0;
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     M2C_UNK GnkDelete(void *);
@@ -531,12 +522,12 @@ void *SlgEventScrInstCam_dtor(SlgEventScrInstCam *arg0, s32 arg1) {
     M2C_UNK Variant_dtor();
     T_lbl_8056FFBC_f68 *obj;
     s32 count;
-    Inner_80178FB4 *temp;
+    Variant *temp;
 
     if (arg0 != NULL) {
         SlgMsgNode_dtor(arg0->f2C0, 0);
         if (arg0 != NULL) {
-            if (&self->field2B0 != NULL) {
+            if (&arg0->f2B0 != NULL) {
                 obj = arg0->f2B0;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
@@ -546,9 +537,9 @@ void *SlgEventScrInstCam_dtor(SlgEventScrInstCam *arg0, s32 arg1) {
                     }
                 }
             }
-            temp = (Inner_80178FB4 *) (arg0->f29C);
-            if ((temp != NULL) && (&temp->field)) {
-                obj = temp->field;
+            temp = &arg0->f29C;
+            if ((temp != NULL) && (&temp->obj)) {
+                obj = temp->obj;
                 if (obj != NULL) {
                     count = obj->f8 - 1;
                     obj->f8 = count;

@@ -4,6 +4,8 @@
 
 #define TRUNC(n, a) (((u32)(n)) & ~((a) - 1))
 #define ROUND(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
+/* the cell header in front of each block, rounded up to the 32-byte alignment (SDK: OSRoundUp32B(sizeof(Cell))) */
+#define HEADERSIZE ROUND(sizeof(Cell), 32)
 
 volatile int __OSCurrHeap = -1;
 typedef struct Cell Cell;
@@ -139,14 +141,14 @@ void* OSAllocFromHeap(int heap, u32 size) {
     }
 
     desc->allocated = DLAddFront(desc->allocated, cell);
-    return (void*)((char*)cell + 0x20);
+    return (void*)((char*)cell + HEADERSIZE);
 }
 
 void OSFreeToHeap(int heap, void* ptr) {
     HeapDesc* desc;
     Cell* cell;
 
-    cell = (Cell*)((char*)ptr - 0x20);
+    cell = (Cell*)((char*)ptr - HEADERSIZE);
     desc = &HeapArray[heap];
     desc->allocated = DLExtract(desc->allocated, cell);
     desc->free = DLInsert(desc->free, cell);

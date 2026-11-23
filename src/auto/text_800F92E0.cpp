@@ -755,10 +755,6 @@ else delta=gSlgRoot->f50;
 arg0->f74+=delta;
 }
 
-typedef struct T_fn_800FA0FC_f4C {
-    u8 pad0[0x46C];
-    struct S801B3040_f46C *f46C;
-} T_fn_800FA0FC_f4C;
 void *SlgUnitEntSteamStateYell_ctor(SlgUnitEntSteamStateYell *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
     M2C_UNK SlgUnitStateYell_ctor(void *);
     s32 fn_800F95D4(void);
@@ -839,7 +835,7 @@ void *SlgUnitEntSteamStateYell_ctor(SlgUnitEntSteamStateYell *arg0, void *unused
         }
     }
     obj = (S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, value, 0xC352, 0);
-    SlgUnitAbk_AttachToUnit(obj, ((T_fn_800FA0FC_f4C *)arg0->f4C)->f46C->f90, -1);
+    SlgUnitAbk_AttachToUnit(obj, arg0->f4C->f46C_p->f90, -1);
     arg0->f48 |= 2;
     return arg0;
 }

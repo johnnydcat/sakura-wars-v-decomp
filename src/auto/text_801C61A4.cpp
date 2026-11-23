@@ -212,7 +212,9 @@ struct StageRow801C61A4 { /* a 0x17C-byte row of the stage table gSlgWork->f50->
     f32 fE0;
 struct T_lbl_8056FFBC_f50_f140 { T_lbl_8056FFBC_f50_f140_MEMBERS };
 #define T_fn_801C61A4_arg1_MEMBERS \
-    u8 p0[0x23C]; \
+    u8 p0[0x34]; \
+    void *f34; /* the SlgMsgNode base (its vtable) */ \
+    u8 p38[0x204]; \
     s32 f23C;
 struct T_fn_801C61A4_arg1 { T_fn_801C61A4_arg1_MEMBERS };
 #define T_fn_801C6308_world_MEMBERS \
@@ -305,7 +307,7 @@ struct T_fn_801C6F0C_found_f0 { T_fn_801C6F0C_found_f0_MEMBERS };
 
 typedef void Ret801C8D28;
 
-static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
+static inline u32 CellFlags801C8958(const T_fn_801C8958_cell *p) { return p->f4; }
 
 #include "ActorSpawnVt.h"
 typedef struct Str803C48B8 { char s0[0x37]; char s37[0x29]; } Str803C48B8; /* lbl_803C48B8: string pool, one object */
@@ -475,7 +477,7 @@ void *SlgThinkCtrl_ctor(SlgThinkCtrl *arg0,T_fn_801C61A4_arg1 *arg1) {
     GnkTask_ctor2(arg0, (s32)arg1);
     base = (s32)arg1;
     if (arg1 != 0) {
-        base = (s32)arg1 + 0x34;
+        base = (s32)&arg1->f34;
     }
     SlgMsgNode_ctor((s32)&arg0->f34_node, base);
     arg0->f10 = SlgThinkCtrl_vtbl;

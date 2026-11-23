@@ -78,7 +78,8 @@ typedef struct T8037E640_a_elem {
     f32 f44;
     f32 f48;
     f32 f4C;
-    u8 p50[0x8];
+    f32 f50;
+    f32 f54;
 } T8037E640_a_elem;
 
 typedef void *Arg8037E640;
@@ -543,20 +544,12 @@ void IzKeyCurve_Eval(void *arg0, f32 *arg1, f32 t) {
     IzKeyCurve_EvalAt(arg0, arg1, arg1 + 1, arg1 + 2,t);
 }
 
-typedef struct T8037EB04_e_2 {
-    u8 p0[0x18];
-    f32 f18;
-    f32 f1C;
-    f32 f20;
-    u8 p24[0x4];
-    f32 f28;
-    f32 f2C;
-    f32 f30;
-    u8 p34[0x1C];
-    f32 f50;
-    f32 f54;
-    f32 f58;
-} T8037EB04_e_2;
+#pragma push
+#pragma dont_inline off
+/* the curve's keys are walked by byte offsets (i*0x58): the key / the float at a byte offset from a key pointer */
+typedef union KeyPtr8037E0B4 { u8 *b; T8037E640_a_elem *e; f32 *f; } KeyPtr8037E0B4;
+static inline T8037E640_a_elem *KeyAt8037E0B4(u8 *base, s32 off) { KeyPtr8037E0B4 u; u.b = base + off; return u.e; }
+static inline f32 *F32At8037E0B4(f32 *p, s32 off) { KeyPtr8037E0B4 u; u.f = p; u.b += off; return u.f; }
 void IzKeyCurve_EvalAt(IzKeyCurve *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  f64 atan2(f32,f32);
  f32 h[4],t2,t3,threeT2,startTime,endTime;
@@ -582,25 +575,26 @@ void IzKeyCurve_EvalAt(IzKeyCurve *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  *arg2=arg0->f14[arg0->f1C].fC;
  *arg3=arg0->f14[arg0->f1C].f10;return;
  }}
- for(i=0,offset=0;i<arg0->f1C&&((T8037EB04_e_2 *)(base+offset))->f58<t;offset+=0x58,i++) {}
+ for(i=0,offset=0;i<arg0->f1C&&KeyAt8037E0B4(base,offset)[1].f0<t;offset+=0x58,i++) {}
 
  off.v=i*0x58; next.v=(i+1)*0x58;
- startTime=M2C_FIELD(base,f32*,off.v);
- endTime=M2C_FIELD(base,f32*,next.v);
+ startTime=((T8037E640_a_elem *)((s8 *)base+off.v))->f0;
+ endTime=((T8037E640_a_elem *)((s8 *)base+next.v))->f0;
  numerator.v=t-startTime; denominator=endTime-startTime;
- t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))IzKeyCurve_EaseTime)(arg0,base+next.v,base+off.v,numerator.v/denominator,((T8037EB04_e_2 *)(base+off.v))->f54,((T8037EB04_e_2 *)(base+next.v))->f50,endTime);
+ t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))IzKeyCurve_EaseTime)(arg0,base+next.v,base+off.v,numerator.v/denominator,KeyAt8037E0B4(base,off.v)->f54,KeyAt8037E0B4(base,next.v)->f50,endTime);
  t2=t*t;t3=t2*t;threeT2=3.0f*t2;
  h[0]=1.0f+(2.0f*t3-threeT2);
  h[1]=(-2.0f)*t3+threeT2;
  h[2]=t+(t3-2.0f*t2);
  h[3]=t3-t2;
-base=((u8*)arg0->f14);pos=(f32*)(base+8);
- *arg1=h[0]*M2C_FIELD(pos,f32*,(off.v))+h[1]*M2C_FIELD(pos,f32*,(next.v))+h[2]*((T8037EB04_e_2 *)(base+(off.v)))->f28+h[3]*((T8037EB04_e_2 *)(base+(next.v)))->f18;
-base=((u8*)arg0->f14);pos=(f32*)(base+12);
- *arg2=h[0]*M2C_FIELD(pos,f32*,(off.v))+h[1]*M2C_FIELD(pos,f32*,(next.v))+h[2]*((T8037EB04_e_2 *)(base+(off.v)))->f2C+h[3]*((T8037EB04_e_2 *)(base+(next.v)))->f1C;
-base=((u8*)arg0->f14);pos=(f32*)(base+16);
- *arg3=h[0]*M2C_FIELD(pos,f32*,(off.v))+h[1]*M2C_FIELD(pos,f32*,(next.v))+h[2]*((T8037EB04_e_2 *)(base+(off.v)))->f30+h[3]*((T8037EB04_e_2 *)(base+(next.v)))->f20;
+base=((u8*)arg0->f14);pos=&KeyAt8037E0B4(base,0)->f8;
+ *arg1=h[0]* *F32At8037E0B4(pos,off.v)+h[1]* *F32At8037E0B4(pos,next.v)+h[2]*KeyAt8037E0B4(base,off.v)->f28+h[3]*KeyAt8037E0B4(base,next.v)->f18;
+base=((u8*)arg0->f14);pos=&KeyAt8037E0B4(base,0)->fC;
+ *arg2=h[0]* *F32At8037E0B4(pos,off.v)+h[1]* *F32At8037E0B4(pos,next.v)+h[2]*KeyAt8037E0B4(base,off.v)->f2C+h[3]*KeyAt8037E0B4(base,next.v)->f1C;
+base=((u8*)arg0->f14);pos=&KeyAt8037E0B4(base,0)->f10;
+ *arg3=h[0]* *F32At8037E0B4(pos,off.v)+h[1]* *F32At8037E0B4(pos,next.v)+h[2]*KeyAt8037E0B4(base,off.v)->f30+h[3]*KeyAt8037E0B4(base,next.v)->f20;
 }
+#pragma pop
 
 void IzKeyCurve_SetKey(S8037ED84 *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
     f32 zero = 0.0f;

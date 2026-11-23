@@ -1,5 +1,6 @@
 /* Functions from 0x8013B974 to 0x8013CCF0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/IzBase.h"
 /* SlgThinkTrain1: vtable SlgThinkTrain1_vtbl (auto/text_8013B974.cpp); ctor/dtor SlgThinkTrain1_ctor, SlgThinkTrain1_dtor; alloc size 0x40; base SlgThinkBase (as in cls/SlgThinkBase.h; member types as this unit uses them) */
@@ -1000,7 +1001,7 @@ void SlgUnitTrain1_dtorThunk(s32 arg0) {
 
 void SlgUnitTrain1_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitTrain1_OnMessage(SlgUnitTrain1 *, s32);
-    SlgUnitTrain1_OnMessage((SlgUnitTrain1 *)(arg0 - 0x34), arg1);
+    SlgUnitTrain1_OnMessage((SlgUnitTrain1 *)(arg0 - offsetof(SlgUnitTrain1, f34)), arg1);
 }
 
 void SlgThinkTrain1_dtorThunk(s32 arg0) {

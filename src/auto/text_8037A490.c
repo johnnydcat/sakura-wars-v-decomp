@@ -33,10 +33,13 @@ typedef struct T_fn_8037B180_obj T_fn_8037B180_obj;
     u8 p0[0x1C]; \
     struct Obj804395E4_f34 *f1C;
 struct Obj804395E4_f34 { Obj804395E4_f34_MEMBERS };
+typedef struct StreamCmdHead {
+    s32 words[3];
+} StreamCmdHead;
 typedef struct T_fn_8037A844_top {
     u8 p0[0x60];
     s32 f60;
-    u8 f64[0xC];
+    StreamCmdHead f64; /* the saved command head */
     s32 f70;
     s32 f74;
     s32 f78;
@@ -86,9 +89,6 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-typedef struct StreamCmdHead {
-    s32 words[3];
-} StreamCmdHead;
 
 typedef struct StreamCmd {
     StreamCmdHead head;
@@ -340,7 +340,7 @@ if(arg0->f5C>0) {
 --arg0->f5C;
 top=(T_fn_8037A844_top *)((u8*)arg0+arg0->f5C*0x24);
 arg0->f38=top->f60;
-((StreamCmd *)arg0->f3C)->head=((StreamCmd *)top->f64)->head;
+((StreamCmd *)arg0->f3C)->head=top->f64;
 arg0->f48=top->f70;
 arg0->f4C=top->f74;
 arg0->f50=top->f78;

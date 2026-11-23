@@ -293,8 +293,11 @@ static inline u8 *GetMapCell80144624(SlgGridDistCalc *map, s16 x, s16 y) {
    - `x = 0; if (One80144624().v) x = call;` keeps vb / field.v a variable node (two reaching definitions): the
      frontend cannot fold the one-word-struct guard, the backend removes it. */
 struct W80144624 { s32 v; }; static inline W80144624 One80144624() { W80144624 w; w.v = 1; return w; }
+/* V_fn_80144624_arg1: an examine work node (0x10 bytes, IzHeap_Alloc'ed by SlgGridDistCalc_AllocExamineWork, queued on
+   SlgGridDistCalc.f186A58/f186A5C or f186A60/f186A64) */
 typedef struct V_fn_80144624_arg1 {
-    u8 p0[0x8];
+    struct V_fn_80144624_arg1 *f0; /* next in the queue */
+    s32 f4; /* the cell it came from */
     s16 f8;
     s16 fA;
     s16 fC;
@@ -569,32 +572,32 @@ s32 SlgGridDistCalc_AllocExamineWork(SlgGridDistCalc *arg0, s16 arg1, s16 arg2, 
     void *IzHeap_Alloc(s32 a, s32 b, s32 c);
     M2C_UNK GnkErrorf(char *a, ...);
     extern const Str803BF800 SlgGridDistCalcStrings;
-    u8 *node;
+    V_fn_80144624_arg1 *node;
 
-    node = (u8 *)IzHeap_Alloc(((s32)arg0->f186A54), 0x10, 0);
+    node = (V_fn_80144624_arg1 *)IzHeap_Alloc(((s32)arg0->f186A54), 0x10, 0);
     if (node == NULL) {
         GnkErrorf((char *)SlgGridDistCalcStrings.s38);
         return 0;
     }
-    *(void **)(node + 0) = NULL;
-    *(s16 *)(node + 8) = arg1;
-    *(s16 *)(node + 0xA) = arg2;
-    *(s32 *)(node + 4) = arg4;
-    *(s8 *)(node + 0xE) = arg3;
-    *(s16 *)(node + 0xC) = arg5;
+    node->f0 = NULL;
+    node->f8 = arg1;
+    node->fA = arg2;
+    node->f4 = arg4;
+    node->fE = arg3;
+    node->fC = arg5;
     if (arg6 != 0) {
         if (arg0->f186A5C != NULL) {
-            *(u8 **)arg0->f186A5C = node;
+            ((V_fn_80144624_arg1 *)arg0->f186A5C)->f0 = node;
         }
-        arg0->f186A5C = node;
+        arg0->f186A5C = (u8 *)node;
         if ((arg0->f186A58) == NULL) {
             arg0->f186A58 = (void *)node;
         }
     } else {
         if (arg0->f186A64 != NULL) {
-            *(u8 **)arg0->f186A64 = node;
+            ((V_fn_80144624_arg1 *)arg0->f186A64)->f0 = node;
         }
-        arg0->f186A64 = node;
+        arg0->f186A64 = (u8 *)node;
         if ((arg0->f186A60) == NULL) {
             arg0->f186A60 = (void *)node;
         }

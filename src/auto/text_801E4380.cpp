@@ -39,21 +39,6 @@ typedef struct T_AmvConductor_SaveHsl_node { T_AmvConductor_SaveHsl_node_MEMBERS
     u8 p0[0x18]; \
     u32 f18;
 typedef struct T_AmvConductor_SuspendTasks_p { T_AmvConductor_SuspendTasks_p_MEMBERS } T_AmvConductor_SuspendTasks_p;
-/* S801E4890_rec: pointer type inferred from use (tinf): AmvConductor_Phase2Pre:rec */
-#define S801E4890_rec_MEMBERS \
-    u8 p0[0x4]; \
-    u8 f4[0x20]; \
-    u8 f24[0x7C]; \
-    void *fA0; \
-    u8 pA4[0x3E8]; \
-    s32 f48C;
-typedef struct S801E4890_rec { S801E4890_rec_MEMBERS } S801E4890_rec;
-/* S801E4890_slot: pointer type inferred from use (tinf): AmvConductor_Phase2Pre:slot */
-#define S801E4890_slot_MEMBERS \
-    u8 p0[0x4]; \
-    u8 f4[0x9C]; \
-    void *fA0;
-typedef struct S801E4890_slot { S801E4890_slot_MEMBERS } S801E4890_slot;
 /* S801E99AC_pos: pointer type inferred from use (tinf): AmvConductor_SetupLight:pos */
 #define S801E99AC_pos_MEMBERS \
     s32 f0; \
@@ -209,7 +194,6 @@ typedef struct Obj80408900_801E4380 {
 typedef struct Obj80408900_fB0 Obj80408900_fB0;
 typedef struct T_AmvConductor_dtor_sub T_AmvConductor_dtor_sub;
 typedef struct T_AmvConductor_UpdateEvent_manager T_AmvConductor_UpdateEvent_manager;
-typedef struct T_AmvConductor_ClearPuppetInfo_slot T_AmvConductor_ClearPuppetInfo_slot;
 typedef struct T_801E4380_18 T_801E4380_18;
 #define Obj80408900_fB0_MEMBERS \
     u8 p0[0x4]; \
@@ -224,14 +208,6 @@ typedef struct T_AmvConductor_dtor_sub {
     u8 p0[0x4]; \
     u32 f4;
 struct T_AmvConductor_UpdateEvent_manager { T_AmvConductor_UpdateEvent_manager_MEMBERS };
-#define T_AmvConductor_ClearPuppetInfo_slot_MEMBERS \
-    u8 p0[0x48C]; \
-    s32 f48C; \
-    s32 f490; \
-    s32 f494; \
-    s32 f498; \
-    s32 f49C;
-struct T_AmvConductor_ClearPuppetInfo_slot { T_AmvConductor_ClearPuppetInfo_slot_MEMBERS };
 #define T_801E4380_18_MEMBERS \
     u8 p0[0x3C]; \
     f32 f3C;
@@ -549,13 +525,15 @@ void AmvConductor_ReleaseAll(Obj80408900_801E4380 *);
    block-local (declared in case order, so they are numbered below the function-level slot/rec/i/p), case 1 reads
    through `obj`, case 3 keeps the EEC38 result in `p` and case 29 its flag in `p` with the object in `obj`
    (clone webs of p colour before those of obj). */
+/* the conductor viewed at a byte cursor stepped through it (cursor + k*4: fA0[k] at fA0[0]; cursor + k*0x24: f48C[k] at f48C[0]) */
+static inline Obj80408900_801E4380 *ConductorAt801E4380(u8 *p) { union { u8 *b; Obj80408900_801E4380 *o; } u; u.b = p; return u.o; }
 void AmvConductor_Phase2Pre(Obj80408900_801E4380 *arg0) {
 
     AmvCTron *ctx;
     LdBromideViewer *p;
     Obj803ED5F8 *obj;
     u8 *slot;
-    S801E4890_rec *rec;
+    u8 *rec;
     s32 n;
     s32 i;
 
@@ -619,18 +597,18 @@ case 4:
  if(!AmvFile_IsIniLoaded(arg0->fB4)) break;
  GnkTagPrintf(arg0,"[AMV] Init File Read.");
  if(!AmvConductor_CreateTags(arg0)) break;
- for(slot=(u8*)arg0,rec=(S801E4890_rec *)arg0,i=0;i<3;i++,slot+=4,rec = (S801E4890_rec *)(rec->f24)) if(!((S801E4890_slot *)slot)->fA0&&rec->f48C!=-1) AmvFile_LoadPuppet(arg0->fB4,rec->f48C,i);
+ for(slot=(u8*)arg0,rec=(u8 *)arg0,i=0;i<3;i++,slot+=4,rec+=0x24) if(!ConductorAt801E4380(slot)->fA0[0]&&ConductorAt801E4380(rec)->f48C[0].f0!=-1) AmvFile_LoadPuppet(arg0->fB4,ConductorAt801E4380(rec)->f48C[0].f0,i);
  arg0->f500=5;
 case 5:
  if(!AmvFile_IsPuppetLoaded(arg0->fB4)) break;
  AmvConductor_CreatePuppets(arg0); arg0->f500=6;
 case 6: { u8 *slot; s32 i;
- for(slot=(u8*)arg0,i=0;i<3;i++,slot+=4) if(((S801E4890_slot *)slot)->fA0&&!AmvPuppet_TestFlag(((S801E4890_slot *)slot)->fA0,0)) return;
+ for(slot=(u8*)arg0,i=0;i<3;i++,slot+=4) if(ConductorAt801E4380(slot)->fA0[0]&&!AmvPuppet_TestFlag(ConductorAt801E4380(slot)->fA0[0],0)) return;
  AmvFile_ReleasePuppets(arg0->fB4); AmvConductor_ChangeArea(arg0,arg0->f468,1); GnkTagPrintf(arg0,"[AMV] Default Puppet Ready."); break;
 }
 case 7: { s32 i;
  AmvConductor_ResetPlaceFlags(arg0); fn_801EC6F0(arg0);
- for(slot=(u8*)arg0,rec=(S801E4890_rec *)arg0,i=0;i<3;i++,slot+=4,rec = (S801E4890_rec *)(rec->f24)) if(((S801E4890_slot *)slot)->fA0&&rec->f48C==-1) {S801E4890_slot *vS801E4890_slot = (S801E4890_slot *)slot; p=(LdBromideViewer *)(vS801E4890_slot->fA0);if(p) {((VChild*)p)->destroy();S801E4890_slot *vS801E4890_slot2 = (S801E4890_slot *)slot; vS801E4890_slot2->fA0=0;}}
+ for(slot=(u8*)arg0,rec=(u8 *)arg0,i=0;i<3;i++,slot+=4,rec+=0x24) if(ConductorAt801E4380(slot)->fA0[0]&&ConductorAt801E4380(rec)->f48C[0].f0==-1) {p=(LdBromideViewer *)(ConductorAt801E4380(slot)->fA0[0]);if(p) {((VChild*)p)->destroy();ConductorAt801E4380(slot)->fA0[0]=0;}}
  if(AmvConductor_TestFlag(arg0,4)) {if(AmvConductor_TestFlag(arg0,17)) AmvConductor_SetFlag(arg0,17,0);break;}
  AmvConductor_SetFlag(arg0,0,0);
  if(AmvConductor_TestFlag(arg0,13)) {((void(*)(void*,s32))AmvFile_LoadMap)(arg0->fB4,arg0->f468);}
@@ -651,7 +629,7 @@ case 9: { s32 n;
  if(arg0->f9C) {if(!AmvMap_TestFlag(arg0->f9C,0)) break;if(AmvConductor_TestFlag(arg0,21)) break;fn_801ECFD0(arg0);}
  else if(!AmvMap_TestFlag(arg0->f98,0)) break;
  if(AmvConductor_CreateGlareWork(arg0)==1U) GnkTagPrintf(arg0,"[AMV] Create Glare Work.");else GnkTagErrorf(arg0,"[AMV] Create Glare Work Failed.");
- for(slot=(u8*)arg0,rec=(S801E4890_rec *)arg0,n=0;n<3;n++,slot+=4,rec = (S801E4890_rec *)(rec->f24)) if(!((S801E4890_slot *)slot)->fA0&&rec->f48C!=-1) AmvFile_LoadPuppet(arg0->fB4,rec->f48C,n);
+ for(slot=(u8*)arg0,rec=(u8 *)arg0,n=0;n<3;n++,slot+=4,rec+=0x24) if(!ConductorAt801E4380(slot)->fA0[0]&&ConductorAt801E4380(rec)->f48C[0].f0!=-1) AmvFile_LoadPuppet(arg0->fB4,ConductorAt801E4380(rec)->f48C[0].f0,n);
  if(!arg0->f94) {if(AmvConductor_TestFlag(arg0,17)) fn_801E7A54(arg0);else AmvConductor_StartWipe(arg0);}
  arg0->f500=11;break; }
 case 10:
@@ -679,7 +657,7 @@ case 11:
  }
  AmvConductor_CreatePuppets(arg0);arg0->f500=12;break;
 case 12: { s32 n;
- for(slot=(u8*)arg0,n=0;n<3;n++,slot+=4) if(((S801E4890_slot *)slot)->fA0&&!AmvPuppet_TestFlag(((S801E4890_slot *)slot)->fA0,0)) return;
+ for(slot=(u8*)arg0,n=0;n<3;n++,slot+=4) if(ConductorAt801E4380(slot)->fA0[0]&&!AmvPuppet_TestFlag(ConductorAt801E4380(slot)->fA0[0],0)) return;
  AmvFile_ReleasePuppets(arg0->fB4);arg0->f500=13;break; }
 case 13:
  fn_801EB3C4(arg0);
@@ -690,7 +668,7 @@ case 13:
  AmvConductor_SetFlag(arg0,17,0);AmvConductor_SetFlag(arg0,18,0);AmvConductor_SetFlag(arg0,13,0);AmvConductor_SetFlag(arg0,0,1);
  GnkTagPrintf(arg0,"[AMV] AMConductor Ready.");break;
 case 14: { s32 i; 
- for(rec=(S801E4890_rec *)arg0,i=0;i<3;i++,rec = (S801E4890_rec *)(rec->f4)) if(rec->fA0&&AmvPuppet_GetMotion(rec->fA0)==4) break;
+ for(rec=(u8 *)arg0,i=0;i<3;i++,rec+=4) if(ConductorAt801E4380(rec)->fA0[0]&&AmvPuppet_GetMotion(ConductorAt801E4380(rec)->fA0[0])==4) break;
  if(arg0->f468==6&&!AmvWorld_IsAnimEnd(arg0->f94)) break;
  if(i<3) break;
  AmvConductor_UpdateLeave(arg0);break;
@@ -2050,17 +2028,14 @@ void AmvConductor_SetPlaceFlag(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_801E80CC(S801E4890_slot *arg0) {
+void fn_801E80CC(Obj80408900_801E4380 *arg0) {
     M2C_UNK AmvPuppet_SetFlag(void *, s32, s32);
-    S801E4890_slot *p;
     s32 i;
 
-    p = arg0;
     for (i = 0; i < 3; i++) {
-        if (p->fA0 != NULL) {
-            AmvPuppet_SetFlag(p->fA0, 1, 1);
+        if (arg0->fA0[i] != NULL) {
+            AmvPuppet_SetFlag(arg0->fA0[i], 1, 1);
         }
-        p = (S801E4890_slot *)(p->f4);
     }
 }
 
@@ -3164,7 +3139,7 @@ s32 AmvPuppet_TestFlag(void*,s32);M2C_UNK AmvPuppet_SetMode(s32,s32,s32,s32);
 s32 AmvPuppet_GetMode(s32);M2C_UNK AmvPuppet_SetPos(s32,void*);
 void AmvPuppet_SetAngle(s32,s32);void fn_801F5408(s32,s32);void fn_801F54A4(s32,void*,s32);
 s32 fn_801F7A94(s32);
-u8 sp8[12];Obj80408900_801E4380 *p,*q;u8 *r;s32 i,n,id;
+u8 sp8[12];s32 i,n,id;
 AmvCamera_SetType(arg0->fAC,arg0->f468);
 if(AmvConductor_TestFlag(arg0,17)){
 AmvCTron_SetMode(AmvConductor_GetCTron(arg0),arg0->f470);
@@ -3208,19 +3183,19 @@ AmvPuppet_SetPlace(p->fA0[0],(void *)q->f48C[0].f8);
 AmvPuppet_SetAngle((s32)p->fA0[0],AmvGetPlaceAngle(id));
 }}break;}
 }
-for(i=0,p=arg0,q=arg0,r=(u8*)&arg0->f48C[0].f14;i<3;i++,p=(Obj80408900_801E4380 *)&p->f4,q=(Obj80408900_801E4380 *)&q->f24,r+=sizeof(Rec801E4380)){
-if((s32)p->fA0[0]){
-if(AmvPuppet_GetMode((s32)p->fA0[0])==2)fn_801F5408((s32)p->fA0[0],1);
-else if(AmvPuppet_GetMode((s32)p->fA0[0])==6){
-id=AmvGetPlaceIndex(q->f48C[0].f8);
-AmvPuppet_SetPos((s32)p->fA0[0],AmvGetPlacePos(id,1));
-AmvPuppet_SetAngle((s32)p->fA0[0],AmvGetPlaceEventPuppetAngle(id));
+for(i=0;i<3;i++){
+if((s32)arg0->fA0[i]){
+if(AmvPuppet_GetMode((s32)arg0->fA0[i])==2)fn_801F5408((s32)arg0->fA0[i],1);
+else if(AmvPuppet_GetMode((s32)arg0->fA0[i])==6){
+id=AmvGetPlaceIndex(arg0->f48C[i].f8);
+AmvPuppet_SetPos((s32)arg0->fA0[i],AmvGetPlacePos(id,1));
+AmvPuppet_SetAngle((s32)arg0->fA0[i],AmvGetPlaceEventPuppetAngle(id));
 }
 if(AmvConductor_TestFlag(arg0,17)){
-AmvPuppet_SetPos((s32)p->fA0[0],r);
-if(AmvPuppet_TestFlag(p->fA0[0],7)){
+AmvPuppet_SetPos((s32)arg0->fA0[i],&arg0->f48C[i].f14);
+if(AmvPuppet_TestFlag(arg0->fA0[i],7)){
 AmvCamera_CalcTypePos(arg0->fAC,(s32)sp8,arg0->f468);
-fn_801F54A4((s32)p->fA0[0],sp8,0);
+fn_801F54A4((s32)arg0->fA0[i],sp8,0);
 }}}}
 }
 
@@ -3289,7 +3264,7 @@ arg0->f528=-1;
 AmvMap_ClearTags(arg0->f98);
 }
 AmvConductor_SetFlag(arg0,15,0);
-{q=arg0;for(i=0;i<3;i++,q=(Obj80408900_801E4380 *)&q->f4) if(q->fA0[0]) fn_801F53F8(q->fA0[0],0);}
+{for(i=0;i<3;i++) if(arg0->fA0[i]) fn_801F53F8(arg0->fA0[i],0);}
 switch(arg0->f480) {
 case 4: {
 rec.p=arg0;child.p=arg0;
@@ -3361,9 +3336,8 @@ void AmvConductor_ReleaseMap(Obj80408900_801E4380 *arg0) {
 
 void AmvConductor_ReleaseAll(Obj80408900_801E4380 *arg0) {
 s32 j;
-Obj80408900_801E4380 *iter; /* steps one puppet slot (4 bytes) */
 s32 i;
-Obj80408900_801E4380 *base=arg0; /* steps one message entry (0x10 bytes) in the second loop */
+Obj80408900_801E4380 *base=arg0;
 VChild *p;
 Obj803DFE00V *owned;
 p=base->fE4; if(p) {p->v3(); base->fE4=0;}
@@ -3372,15 +3346,14 @@ p=((VChild *)base->f98); if(p) {p->destroy(); base->f98=0;}
 p=((VChild *)base->f94); if(p) {p->destroy(); base->f94=0;}
 p=base->fB0; if(p) {p->destroy(); base->fB0=(s32)NULL;}
 AmvConductor_InitFlags(base);
-iter=base;
-for(i=0;i<3;i++,iter=(Obj80408900_801E4380 *)&iter->f4) {
-p=(VChild *)iter->fA0[0]; if(p) {p->destroy(); iter->fA0[0]=0;}
+for(i=0;i<3;i++) {
+p=(VChild *)base->fA0[i]; if(p) {p->destroy(); base->fA0[i]=0;}
 }
 AmvConductor_ClearPuppetInfo(base,-1);
-for(j=0;j<0x36;j++,base=(Obj80408900_801E4380 *)&base->f10) {
-owned=((Obj803DFE00V *)base->fFC[0].f0);
-if(owned) {delete owned; base->fFC[0].f0=0;}
-if(base->fFC[0].f4) {GnkMainHeapFree(base->fFC[0].f4,0); base->fFC[0].f4=NULL;}
+for(j=0;j<0x36;j++) {
+owned=((Obj803DFE00V *)base->fFC[j].f0);
+if(owned) {delete owned; base->fFC[j].f0=0;}
+if(base->fFC[j].f4) {GnkMainHeapFree(base->fFC[j].f4,0); base->fFC[j].f4=NULL;}
 }
 }
 
@@ -3659,7 +3632,6 @@ void fn_801EC6F0(Obj80408900_801E4380 *arg0) {
 
 M2C_UNK AmvConductor_ClearPuppetInfo(Obj80408900_801E4380 *arg0, s32 arg1) {
     s32 i;
-    T_AmvConductor_ClearPuppetInfo_slot *slot;
     Rec801E4380 *rec;
 
     if (arg1 < 0) {
@@ -3673,13 +3645,13 @@ M2C_UNK AmvConductor_ClearPuppetInfo(Obj80408900_801E4380 *arg0, s32 arg1) {
         }
         return (M2C_UNK) arg0;
     }
-    slot = (T_AmvConductor_ClearPuppetInfo_slot *)((u8 *) arg0 + arg1 * 0x24);
-    slot->f48C = -1;
-    slot->f490 = 0;
-    slot->f494 = 0;
-    slot->f498 = 0;
-    slot->f49C = 0;
-    return (M2C_UNK) slot;
+    rec = &arg0->f48C[arg1];
+    rec->f0 = -1;
+    rec->f4 = 0;
+    rec->f8 = 0;
+    rec->fC = 0;
+    rec->f10 = 0;
+    return (M2C_UNK) ConductorAt801E4380((u8 *) arg0 + arg1 * 0x24);
 }
 f32 fn_801EC7DC(Obj80408900_801E4380 *arg0);
 
@@ -3926,15 +3898,12 @@ void AmvConductor_ResetPlaceFlags(Obj80408900_801E4380 *arg0) {
 
 void fn_801ECFD0(Obj80408900_801E4380 *arg0) {
     M2C_UNK GnuTextBuf_DisableGlyphs(s32);
-    Obj80408900_801E4380 *p;
     s32 i;
 
-    p = arg0;
     for (i = 0; i < 0x36; i++) {
-        if (p->fFC[0].f0 != 0) {
-            GnuTextBuf_DisableGlyphs((s32)(p->fFC[0].f0));
+        if (arg0->fFC[i].f0 != 0) {
+            GnuTextBuf_DisableGlyphs((s32)(arg0->fFC[i].f0));
         }
-        p = (Obj80408900_801E4380 *)(&p->f10);
     }
 }
 

@@ -9,13 +9,16 @@
 /* S8036ABB4: first parameter of HyObject_HasPose, HyObject_HasNodeOverrides, HyObject_BuildDrawItem, HyObject_Draw, HyObject_DrawEx, HyObject_DrawEx2 ..., HyObject_DrawFx, HyObject_AddFxModelEntry, HyObject_DrawFxDir, HyObject_AddFxModelEntryDir, HyObject_DrawVolumeModel, HyObject_AddVolumeModelEntry (merged: same object) */
 /* an entry of S8036ABB4.f118: a matrix slot (id -1: free) */
 #define S8036ABB4_MEMBERS \
-    u8 p0[0x40]; \
+    u8 p0[0x3C]; \
+    s32 f3C; /* 0x3C: a 0x40-byte run copied to the draw item (f3C..f78) */ \
     struct T_fn_8036AFC8_temp_r3 *f40; \
     u8 p44[0x8]; \
     f32 f4C; \
     u8 p50[0x10]; \
     s32 f60; \
-    u8 p64[0x5C]; \
+    u8 p64[0x18]; \
+    s32 f7C; /* 0x7C: a second 0x40-byte run (f7C..fB8) */ \
+    u8 p80[0x40]; \
     void *fC0; \
     void *fC4; \
     s32 fC8; \
@@ -96,14 +99,15 @@ struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
     s32 *f44;
 struct T_fn_8036AFA8_arg2 { T_fn_8036AFA8_arg2_MEMBERS };
 #define T_fn_8036AFC8_temp_r3_MEMBERS \
-    u8 p0[0x7C]; \
+    u8 p0[0x40]; \
+    u8 f40[0x3C]; /* the attach source of a parent draw item's model */ \
     s32 f7C; \
     u8 p80[0x10]; \
     s32 f90;
 struct T_fn_8036AFC8_temp_r3 { T_fn_8036AFC8_temp_r3_MEMBERS };
 typedef struct T_fn_8036B3F4_p4 {
     u8 p0[0x4];
-    u8 *f4;
+    struct T_fn_8036AFC8_temp_r3 *f4; /* the model (copied from the object's f40) */
     u8 p8[0x38];
     u8 f40[0x40];
     void *f80;
@@ -833,7 +837,7 @@ s32 HyObject_BuildDrawList(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_8036B3
  s32 HyObject_UpdatePose();
  s32 HyFrameAlloc(s32);
  M2C_UNK IzMemCopy(void*,void*,s32);
- M2C_UNK IzStdMemcpy(void*,s32,s32);
+ M2C_UNK IzStdMemcpy(void*,void*,s32);
  void IzPose_SetAttachSource(void*,s32);
  extern const s32 lbl_803D9CF0[];
  extern s32 gHyCurrentEnv;
@@ -851,7 +855,7 @@ s32 HyObject_BuildDrawList(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_8036B3
  while(p0) {
  if(HyObject_HasPose(p0)||HyObject_HasNodeOverrides(p0)||((s32)p0->fC0)) {
  if(p4) {
- IzPose_SetAttachSource(p4->f4+0x40,p4->f94);
+ IzPose_SetAttachSource(p4->f4->f40,p4->f94);
  HyObject_UpdatePose(p0);IzPose_SetAttachSource(0,0);
  } else HyObject_UpdatePose(p0);
  }
@@ -861,14 +865,14 @@ s32 HyObject_BuildDrawList(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_8036B3
  ctx->f184=one;
  HyLightSet_AssignHwLights(ctx->f180);
  arg4->f8C=((s32)ctx->f180);
- IzStdMemcpy((void*)arg4,(s32)p0+0x3C,0x40);
+ IzStdMemcpy((void*)arg4,&p0->f3C,0x40);
  arg4->f94=p0->fF0;
  arg4->f98=p1;arg4->f9C=p2;arg4->fA0=p3;
  mode=p0->fC8;if(!mode)mode=ctx->f6C;
  arg4->f90=table[mode];
  if(arg4->f90) {
- if(!p0->fC8)IzStdMemcpy(arg4->f40,(s32)((void *)ctx)+0x2C,0x40);
- else IzStdMemcpy((u8*)&arg4->f40,(s32)p0+0x7C,0x40);
+ if(!p0->fC8)IzStdMemcpy(arg4->f40,ctx->f2C,0x40);
+ else IzStdMemcpy((u8*)&arg4->f40,&p0->f7C,0x40);
  }
  if(p0->fCC) {
  size=p0->fD0;buf=(u8*)HyFrameAlloc(size);if(!buf)return 0;
@@ -876,7 +880,7 @@ s32 HyObject_BuildDrawList(void *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_8036B3
  arg4->fA4=buf;arg4->fA8=size;
  } else { arg4->fA4=(void*)zero;arg4->fA8=zero; }
  p0->fFC=zero;arg4->f84=(u8 *)p4;arg4->f80=(void*)zero;
- *p5=(s32)arg4;p5=(s32*)((s32)arg4+0x80);
+ *p5=(s32)arg4;p5=(s32*)&arg4->f80;
  if(p0->fC0) {
  p5=(s32*)HyObject_BuildDrawList(p0->fC0,p1,p2,p3,arg4,p5);if(!p5)return 0;
  }
@@ -890,7 +894,7 @@ void *HyObject_BuildDrawItem(S8036ABB4 *arg0, T_fn_8036B998_obj *arg1, s32 arg2,
  s32 HyObject_UpdatePose();
  s32 HyFrameAlloc(s32);
  M2C_UNK IzMemCopy(void *,void *,s32);
- M2C_UNK IzStdMemcpy(void *, s32, s32);
+ M2C_UNK IzStdMemcpy(void *, void *, s32);
  extern s32 gHyCurrentEnv;
  T_lbl_805709A0 *ctx =(T_lbl_805709A0 *)gHyCurrentEnv;
  T_fn_8036B3F4_p4 *out;
@@ -905,7 +909,7 @@ void *HyObject_BuildDrawItem(S8036ABB4 *arg0, T_fn_8036B998_obj *arg1, s32 arg2,
  ctx->f184=1;
  HyLightSet_AssignHwLights(ctx->f180);
  out->f8C=((s32)ctx->f180);
- IzStdMemcpy(out,(s32)arg0+0x3C,0x40);
+ IzStdMemcpy(out,&arg0->f3C,0x40);
  out->f94=arg0->fF0;
  out->f98=arg2;
  out->f9C=arg3;

@@ -2,6 +2,8 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
+/* Vec4_8005A1D0: a 4-float vector (AbkAction1.f40: the position loaded by AbkAction1_CalcEnter) */
+typedef struct Vec4_8005A1D0 { f32 x; f32 y; f32 z; f32 w; } Vec4_8005A1D0;
 typedef struct AbkAction1 {
     union { u32 f0; f32 f0_1; };
     union { f32 f4; void *f4_1; };
@@ -15,13 +17,15 @@ typedef struct AbkAction1 {
     f32 f34;
     f32 f38;
     f32 f3C;
-    u8 f40[0x10];
+    Vec4_8005A1D0 f40;
 } AbkAction1;
 /* S_LoadVec3_8005A324_8005A1D0: first parameter of LoadVec3_8005A324 */
 #define S_LoadVec3_8005A324_8005A1D0_MEMBERS \
     s32 f0; \
     u8 p4[0x28]; \
-    f32 *f2C;
+    f32 *f2C; \
+    u8 p30[0x10]; \
+    Vec4_8005A1D0 f40;
 typedef struct S_LoadVec3_8005A324_8005A1D0 { S_LoadVec3_8005A324_8005A1D0_MEMBERS } S_LoadVec3_8005A324_8005A1D0;
 /* T_Obj803E6C78_2C: what AbkAction1.f2C points to (struct conversion, step 5) */
 #define T_Obj803E6C78_2C_MEMBERS \
@@ -41,11 +45,11 @@ extern s32 gAbkWorkHeap;
 typedef void *Ret80022978;
 Ret80022978 AbkAction_ctor();
 
-static inline void SetVec4_80031B38(AbkAction1 *p, f32 x, f32 y, f32 z, f32 w) {
-    p->f0_1 = x;
-    p->f4 = y;
-    p->f8 = z;
-    p->fC = w;
+static inline void SetVec4_80031B38(Vec4_8005A1D0 *p, f32 x, f32 y, f32 z, f32 w) {
+    p->x = x;
+    p->y = y;
+    p->z = z;
+    p->w = w;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -61,7 +65,7 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 }
 
 static inline void LoadVec3_8005A324(S_LoadVec3_8005A324_8005A1D0 *self, f32 *p) {
-    SetVec4_80031B38((AbkAction1 *)((char *) self + 0x40), SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
+    SetVec4_80031B38(&self->f40, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
     self->f0 |= 0x10000000;
 }
 
@@ -181,7 +185,7 @@ void AbkAction1_CalcUpdate(AbkAction1 *arg0) {
 
     obj = arg0->f2C;
     raw = obj->fC;
-    IzVec_Scale(&sp8, (char *)arg0->f40, AbkAction_GetTime(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
+    IzVec_Scale(&sp8, &arg0->f40, AbkAction_GetTime(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)));
     sp18 = sp8;
     arg0->f30 = sp18.x;
     arg0->f34 = sp18.y;

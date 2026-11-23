@@ -33,7 +33,7 @@ typedef struct S801C19C8_f1A8 S801C19C8_f1A8;
     s32 f48;
 struct S801C19C8_f1A8 { S801C19C8_f1A8_MEMBERS };
 
-static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
+static inline u32 CellFlags801C8958(const S_Actor_MarkStarted_801913E0 *p) { return p->f4; }
 
 M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 

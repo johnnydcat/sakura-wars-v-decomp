@@ -1,5 +1,6 @@
 /* Functions from 0x800F7F44 to 0x800F92E0, a part of text_800F6F60.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnitStateBase.h"
 #include "cls/S801B27DC.h"
@@ -9,6 +10,7 @@
 /* SlgFreeCursorUnit: local copy of cls/SlgFreeCursorUnit.h (this unit declares more of its fields) */
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/S801CBC9C.h"
+#include "cls/HyBase.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -579,7 +581,7 @@ M2C_UNK SlgUnitEntHead_UpdateSpiralNodes(SlgUnitEntHead *arg0) {
  void IzModel_SetNodeFlags(s32,s32,s32);
  void IzModel_ClearNodeFlags(s32,s32,s32);
  extern T_lbl_8056FF68 *gSlgFlag;
- s32 end; s32 start; void *obj; s32 i; s32 *p; s32 mode; u32 index; GnuMdlInfo *table; T_fn_800F87CC_entry *entry;
+ s32 end; s32 start; HyObject *obj; s32 i; s32 *p; s32 mode; u32 index; GnuMdlInfo *table; T_fn_800F87CC_entry *entry;
  start=-1;
  mode=gSlgFlag->f240;
  if(mode!=0) {start=1;if(mode-0x48<=2) start=5;}
@@ -592,11 +594,11 @@ M2C_UNK SlgUnitEntHead_UpdateSpiralNodes(SlgUnitEntHead *arg0) {
  if(entry) {if(entry->f8==0) p=(s32 *)NULL;else p=entry->f0;}
  else p=(s32 *)NULL;
  }
- obj=(void *)*p;
+ obj=(HyObject *)*p;
  end=start+2;
  for(i=0;i<8;i++) {
- if(start>=0 && start<=i && i<=end) IzModel_SetNodeFlags((s32)obj+0x40,i,4);
- else IzModel_ClearNodeFlags((s32)obj+0x40,i,4);
+ if(start>=0 && start<=i && i<=end) IzModel_SetNodeFlags((s32)&obj->f40,i,4);
+ else IzModel_ClearNodeFlags((s32)&obj->f40,i,4);
  }
 }
 #pragma global_optimizer reset
@@ -948,42 +950,42 @@ s32 SlgUnitEntHeadStateDestroy_dtor(SlgUnitEntHeadStateDestroy *arg0, s32 arg1) 
 
 void SlgUnitEntHead_dtorThunk(s32 arg0, s32 arg1) {
     s32 SlgUnitEntHead_dtor(SlgUnit *, s32);
-    SlgUnitEntHead_dtor((SlgUnit *)((char *) arg0 - 0x34), arg1);
+    SlgUnitEntHead_dtor((SlgUnit *)((char *)arg0 - offsetof(SlgUnit, f34)), arg1);
 }
 
 void SlgUnitEntHead_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitEntHead_OnMessage(SlgUnitEntHead *, s32);
-    SlgUnitEntHead_OnMessage((SlgUnitEntHead *)((char *) arg0 - 0x34), arg1);
+    SlgUnitEntHead_OnMessage((SlgUnitEntHead *)((char *)arg0 - offsetof(SlgUnitEntHead, f34)), arg1);
 }
 
 void SlgUnitEntHead_BroadcastMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitEntHead_BroadcastMessage(SlgUnitEntHead *, s32);
-    SlgUnitEntHead_BroadcastMessage((SlgUnitEntHead *)(arg0 - 0x34), arg1);
+    SlgUnitEntHead_BroadcastMessage((SlgUnitEntHead *)(arg0 - offsetof(SlgUnitEntHead, f34)), arg1);
 }
 
 void SlgUnitEntHeadStateStay_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntHeadStateStay_dtor(SlgUnitStateBase *arg0, s32 arg1);
-    SlgUnitEntHeadStateStay_dtor((SlgUnitStateBase *)(arg0 - 0x34), arg1);
+    SlgUnitEntHeadStateStay_dtor((SlgUnitStateBase *)(arg0 - offsetof(SlgUnitStateBase, f34)), arg1);
 }
 
 void SlgUnitEntHeadStateLockon_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntHeadStateLockon_dtor(SlgUnitEntHeadStateLockon *, s32);
-    SlgUnitEntHeadStateLockon_dtor((SlgUnitEntHeadStateLockon *)(arg0 - 0x34), arg1);
+    SlgUnitEntHeadStateLockon_dtor((SlgUnitEntHeadStateLockon *)(arg0 - offsetof(SlgUnitEntHeadStateLockon, f34)), arg1);
 }
 
 void SlgUnitEntHeadStateAtkNormal_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntHeadStateAtkNormal_dtor(SlgUnitEntHeadStateAtkNormal *, s32);
-    SlgUnitEntHeadStateAtkNormal_dtor((SlgUnitEntHeadStateAtkNormal *)(arg0 - 0x34), arg1);
+    SlgUnitEntHeadStateAtkNormal_dtor((SlgUnitEntHeadStateAtkNormal *)(arg0 - offsetof(SlgUnitEntHeadStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitEntHeadStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitEntHeadStateAtkNormal_OnMessage(SlgUnitEntHeadStateAtkNormal *, s32);
-    SlgUnitEntHeadStateAtkNormal_OnMessage((SlgUnitEntHeadStateAtkNormal *)((char *) arg0 - 0x34), arg1);
+    SlgUnitEntHeadStateAtkNormal_OnMessage((SlgUnitEntHeadStateAtkNormal *)((char *)arg0 - offsetof(SlgUnitEntHeadStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitEntHeadStateDestroy_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitEntHeadStateDestroy_dtor(SlgUnitEntHeadStateDestroy *, s32);
-    SlgUnitEntHeadStateDestroy_dtor((SlgUnitEntHeadStateDestroy *)((char *)arg0 - 0x34), arg1);
+    SlgUnitEntHeadStateDestroy_dtor((SlgUnitEntHeadStateDestroy *)((char *)arg0 - offsetof(SlgUnitEntHeadStateDestroy, f34)), arg1);
 }
 
 void SlgUnitEntSteam_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

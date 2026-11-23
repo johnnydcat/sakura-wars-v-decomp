@@ -1,5 +1,6 @@
 /* Functions from 0x8010106C to 0x80101978, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameGlobals.h"
 #include "cls/GnuMdlInfo.h"
 #include "cls/SlgThinkBase.h"
@@ -467,7 +468,7 @@ void *SlgUnitGaranRevolveThinker_dtor(SlgUnitGaranRevolveThinker *arg0, s32 arg1
 }
 
 void SlgUnitGaranRevolve_dtorThunk(s32 arg0, s32 arg1) {
-    SlgUnitGaranRevolve_dtor((SlgUnitGaranRevolve *)(arg0 - 0x34), arg1);
+    SlgUnitGaranRevolve_dtor((SlgUnitGaranRevolve *)(arg0 - offsetof(SlgUnitGaranRevolve, f34)), arg1);
 }
 
 void SlgThinkGaranRevolveCustom1_dtorThunk(s32 arg0) {
@@ -476,7 +477,7 @@ void SlgThinkGaranRevolveCustom1_dtorThunk(s32 arg0) {
 }
 
 void SlgUnitGaranRevolveThinker_dtorThunk(s32 arg0, s32 arg1) {
-    SlgUnitGaranRevolveThinker_dtor((SlgUnitGaranRevolveThinker *)((char *) arg0 - 0x34), arg1);
+    SlgUnitGaranRevolveThinker_dtor((SlgUnitGaranRevolveThinker *)((char *)arg0 - offsetof(SlgUnitGaranRevolveThinker, f34)), arg1);
 }
 
 void SlgUnitGaran1004_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

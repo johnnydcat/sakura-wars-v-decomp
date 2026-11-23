@@ -227,7 +227,7 @@ void *SlgGrid_ctor(SlgGrid *arg0, s32 arg1, s32 arg2) {
     extern void *SlgGrid_vtbl[];
 
     GnkTask_ctor2(arg0);
-    SlgMsgNode_ctor((s32) arg0 + 0x34, arg2);
+    SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = ((u8 *)SlgGrid_vtbl);
     arg0->f34 = &SlgGrid_vtbl[14];
     arg0->f0 = 0x44524753;
@@ -590,7 +590,7 @@ s32 SlgGrid_FindFreePos(SlgGrid *arg0, Vec4 *arg1, T_fn_80142D94_arg2 *arg2, s32
     if (!(x & 1)) x++;
     if (!(y & 1)) y++;
 
-    IzVec_Add((f32 *)&v58, (f32 *)arg2, (s32)arg2 + 0x10);
+    IzVec_Add((f32 *)&v58, (f32 *)arg2, (s32)arg2->f10);
     *(Vec4Words *)&vA8 = *(Vec4Words *)&v58;
     IzVec_Scale(&v48, &vA8, 0.5f);
     *(Vec4Words *)&vB8 = *(Vec4Words *)&v48;
