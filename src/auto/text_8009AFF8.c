@@ -115,8 +115,10 @@ typedef struct S_PushString8009B1B0_p { S_PushString8009B1B0_p_MEMBERS } S_PushS
 typedef struct S8009BDB0_node_f8 S8009BDB0_node_f8;
 typedef struct T_fn_8009C12C_entry T_fn_8009C12C_entry;
 #define S8009BDB0_node_f8_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
+    s32 f0; \
+    s32 f4; \
+    u8 p8[0x4]; \
+    char fC[1];
 struct S8009BDB0_node_f8 { S8009BDB0_node_f8_MEMBERS };
 #define T_fn_8009C12C_entry_MEMBERS \
     s32 f0; \
@@ -529,6 +531,7 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
     s32 fn_800A9A44(void *, s32);
     s32 fn_800A9BEC(void *, s32, void *, u32);
     M2C_UNK fn_8037EDD0(s32, void *, u32);
+    S8009BE50_end *rec;
     extern char lbl_803B8A98[];
     extern s32 lbl_8056FC10;
     S8009BE50_p3 *base = arg3;
@@ -571,19 +574,20 @@ s32 fn_8009BE50(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4
         node = node->f14;
     }
     q = end + hdr->fC * 0x10;
+    rec = (S8009BE50_end *)end;
     node = arg0->fC;
     for (k = 0; k < hdr->fC; k++) {
-        ((S8009BE50_end *)end)->f0 = q - ((u8 *)hdr);
-        ((S8009BE50_end *)end)->f4 = node->f0;
-        ((S8009BE50_end *)end)->f6 = node->f4;
-        ((S8009BE50_end *)end)->f8 = node->fC;
-        ((S8009BE50_end *)end)->fC = node->f10;
+        rec->f0 = q - ((u8 *)hdr);
+        rec->f4 = node->f0;
+        rec->f6 = node->f4;
+        rec->f8 = node->fC;
+        rec->fC = node->f10;
         str = node->f8;
         len = (str != NULL ? str->f4 : 0) + 1;
-        fn_8037EDD0((s32)q, str != NULL ? (void *)((u8 *)str + 0xC) : lbl_8056FC10, len);
+        fn_8037EDD0((s32)q, str != NULL ? (void *)str->fC : lbl_8056FC10, len);
         node = node->f14;
         q += len;
-        end += 0x10;
+        rec++;
     }
     size = q - ((u8 *)hdr);
     aligned = (size + 0xF) & ~0xF;
@@ -640,7 +644,7 @@ s32 fn_8009C378(void *arg0, u32 *arg1) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     s32 fn_800A9E84(void *, void *);
     u32 v;
-    u8 *p;
+    T_fn_8009C12C_entry *p;
     s32 i;
     S8009BDB0_node_f8 *hdr;
 
@@ -650,13 +654,13 @@ s32 fn_8009C378(void *arg0, u32 *arg1) {
     }
     v = arg1[2];
     hdr = (S8009BDB0_node_f8 *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
-    p = ((u8 *)hdr) + *(s32 *)hdr;
+    p = (T_fn_8009C12C_entry *)(((u8 *)hdr) + hdr->f0);
     for (i = 0; i < hdr->f4; i++) {
-        if (fn_800A9E84(arg0, ((u8 *)hdr) + *(s32 *)p) == 0) {
+        if (fn_800A9E84(arg0, ((u8 *)hdr) + p->f0) == 0) {
             fn_8000ED4C(lbl_803B8A98 + 0x21);
             return 0;
         }
-        p += 0x10;
+        p++;
     }
     return 1;
 }

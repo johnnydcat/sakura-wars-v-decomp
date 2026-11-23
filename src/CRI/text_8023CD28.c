@@ -1,36 +1,20 @@
 /* Functions from 0x8023CD28 to 0x8023D288, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cri/sj.h"
+#include "local/text_8023A20C.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8023CD28: first parameter of criProcess8026E334 */
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8023CD28_arg1 T_fn_8023CD28_arg1;
-typedef struct T_fn_8023CD28_entry T_fn_8023CD28_entry;
-#define T_fn_8023CD28_arg1_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x8]; \
-    s32 f10; \
-    s32 f14;
-struct T_fn_8023CD28_arg1 { T_fn_8023CD28_arg1_MEMBERS };
-#define T_fn_8023CD28_entry_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x4]; \
-    f32 f10; \
-    f32 f14;
-struct T_fn_8023CD28_entry { T_fn_8023CD28_entry_MEMBERS };
 /* .rodata of this file (0x803CC7B8-0x803CC7C0), in ROM order */
 __declspec(section ".rodata") const f32 lbl_803CC7B8 = 0.0f;
 
 #define CriConvSample3CD28(u, value) ((f32)(s32)(value))
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
-void *obj;
+SJ obj;
 if(type==5) {
 obj=*slot;
 if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+obj->vtbl->Destroy(obj);
 *slot=0;
 }
 }
@@ -49,7 +33,7 @@ s32 fn_8023B534(void *arg0, s32 count);
 
 extern const u8 lbl_803CC7C8[];
 
-void fn_8023CD28(s32 arg0,T_fn_8023CD28_arg1 *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
+void fn_8023CD28(s32 arg0,S8023C6DC_p1 *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
 extern s32 lbl_80411EC0[];
 s32 sb,ch,k;
 s32 (*alloc)[32]=arg2;
@@ -58,23 +42,23 @@ f32 (*out)[3][32]=(void*)arg5;
 f32 *factors=(f32*)arg6;
 s32 n;
 s32 stereo,bound,sblimit;
-u8 (*table)[16][24];
+AHX_QENT (*table)[16];
 s32 value;
 stereo=arg1->f4;
 sblimit=arg1->f10;
 bound=arg1->f14;
-table=M2C_FIELD(arg1,u8(**)[16][24],24);
+table=arg1->f18;
 for(sb=0;sb<sblimit;sb++){
 for(ch=0;ch<(sb<bound?stereo:1);ch++){
 s32 index=alloc[ch][sb];
 if(index){
-u8 *entry=table[sb][index];
+AHX_QENT *entry=&table[sb][index];
 f32 factor=factors[scale[ch][arg4][sb]];
 f32 mult,bias;
-bias=((T_fn_8023CD28_entry *)entry)->f14*factor;
-mult=((T_fn_8023CD28_entry *)entry)->f10*factor;
-if(((T_fn_8023CD28_entry *)entry)->f8==3){
-s32 bits=((T_fn_8023CD28_entry *)entry)->f4;
+bias=entry->d*factor;
+mult=entry->c*factor;
+if(entry->group==3){
+s32 bits=entry->bits;
 if(bits<=8){
 s32 mask;
 value=fn_8023B534((void*)arg0,bits*3);
@@ -93,7 +77,7 @@ value=fn_8023B534((void*)arg0,bits);
 out[ch][2][sb]=CriConvSample3CD28(&ub,value)*mult+bias;
 }
 }else{
-n=((T_fn_8023CD28_entry *)entry)->f0;value=fn_8023B534((void*)arg0,((T_fn_8023CD28_entry *)entry)->f4);
+n=entry->nlev;value=fn_8023B534((void*)arg0,entry->bits);
 if(n==3){
 out[ch][0][sb]=CriConvSample3CD28(&ua,value%3)*mult+bias;out[ch][1][sb]=CriConvSample3CD28(&ub,(value/3)%3)*mult+bias;out[ch][2][sb]=CriConvSample3CD28(&ua,((value/3)/3)%3)*mult+bias;
 }else if(n==5){

@@ -6,16 +6,10 @@
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_803B2ED4_0 { u8 p0[0x3C]; s32 f3C; } Vfn_803B2ED4_0;
 typedef struct Vfn_803B2ED4_arg0 { u8 p0[0x4]; volatile u32 f4; } Vfn_803B2ED4_arg0;
-typedef struct Vfn_803B2E14_var_r31 { u8 p0[0x20]; S8024BC74 *f20; } Vfn_803B2E14_var_r31;
-typedef struct Vfn_803B2E14_temp_r5 { u8 p0[0x14]; s32 f14; } Vfn_803B2E14_temp_r5;
-typedef struct Vfn_803B2D4C_p { u8 p0[0x14]; s32 f14; u8 p18[0x4]; s32 f1C; } Vfn_803B2D4C_p;
-typedef struct Vfn_803B27F4_desc { u8 p0[0x14]; s32 f14; u8 p18[0x4]; u32 f1C; } Vfn_803B27F4_desc;
 typedef struct Vfn_803B2280_0 { u8 p0[0x4]; s32 f4; } Vfn_803B2280_0;
-typedef struct Vfn_803B1F90_arg0 { u8 p0[0x2C]; s32 f2C; } Vfn_803B1F90_arg0;
 /* S803B20BC: first parameter of fn_803B20BC */
 #define S803B20BC_MEMBERS \
     u8 p0[0x4]; \
@@ -63,14 +57,11 @@ typedef struct S803B1F90_child { S803B1F90_child_MEMBERS } S803B1F90_child;
     s32 fC;
 typedef struct S803B296C_temp_r3 { S803B296C_temp_r3_MEMBERS } S803B296C_temp_r3;
 #include "cls/Obj80439FA0.h"
-/* pointee structs (pointer analysis, s58) */
 typedef struct Obj8043A0E0_f20 Obj8043A0E0_f20;
 typedef struct S8024BC74_f10 S8024BC74_f10;
 typedef struct S803B302C_f2C S803B302C_f2C;
 typedef struct T_fn_803B232C_arg1 T_fn_803B232C_arg1;
 typedef struct T_fn_803B296C_arg1 T_fn_803B296C_arg1;
-typedef struct T_fn_803B2B24_arg0 T_fn_803B2B24_arg0;
-typedef struct T_803B1DF0_6 T_803B1DF0_6;
 #define Obj8043A0E0_f20_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \
@@ -110,15 +101,19 @@ struct T_fn_803B232C_arg1 { T_fn_803B232C_arg1_MEMBERS };
     volatile s32 f20; \
     volatile s32 f24;
 struct T_fn_803B296C_arg1 { T_fn_803B296C_arg1_MEMBERS };
-#define T_fn_803B2B24_arg0_MEMBERS \
-    u8 p0[0x28]; \
-    void *f28;
-struct T_fn_803B2B24_arg0 { T_fn_803B2B24_arg0_MEMBERS };
-#define T_803B1DF0_6_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct T_803B1DF0_6 { T_803B1DF0_6_MEMBERS };
 
+/* playback source descriptor (Obj8043A0E0.f20; chained through f20) */
+typedef struct StreamDesc {
+    /* 0x00 */ s32 f0;               /* 0: file name, 1: AFS, 2: memory */
+    /* 0x04 */ s32 f4;
+    /* 0x08 */ s32 f8;
+    /* 0x0C */ s32 fC;
+    /* 0x10 */ struct S8024BC74_f10 *f10;
+    /* 0x14 */ s32 f14;
+    /* 0x18 */ s32 f18;
+    /* 0x1C */ u32 f1C;
+    /* 0x20 */ struct StreamDesc *f20;
+} StreamDesc;
 typedef struct StreamEntry {
     s32 kind;
     char *name;
@@ -270,7 +265,7 @@ M2C_UNK fn_803B1ECC(Obj8043A0E0 *arg0) {
     arg0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
     arg0->f24 = zero;
     arg0->f28 = zero;
-    ((Vfn_803B1F90_arg0 *)arg0)->f2C = zero;
+    arg0->f2C = (void *)zero;
     arg0->f7C = zero;
     fn_8037EEDC(&arg0->f30, 0, 0x4C);
     fn_8037EEDC((u8 *) arg0 + 0x80, 0, 0xA8);
@@ -424,9 +419,9 @@ fn_803B2CF8(arg0);
 fn_803B2C28((s32)arg0);
 VLoad_reset((Obj803DFE00V *)arg0);
 fn_803B2B24((s32)arg0);
-((FlagObj*)arg0)->unk4_2=0;
-((FlagObj*)arg0)->unk4_4=0;
-((FlagObj*)arg0)->unk4_17=0;
+arg0->f4&=~0x20000000;
+arg0->f4&=~0x08000000;
+arg0->f4&=~0x00004000;
 if(!fn_803B296C(arg0, (T_fn_803B296C_arg1 *)&arg0->f30, arg1)) return 0;
 arg0->f24=arg1->f14;
 if(!fn_803B2A54(arg0)) return 0;
@@ -442,7 +437,7 @@ case 2:fn_80254798(arg0->f7C,arg0->f128);break;
 }
 mwPlySetVideoCh(arg0->f7C,arg0->f12C);
 if(arg2) arg0->f4|=0x4000;
-if(!((T_803B1DF0_6 *)arg0->f20)->f20) {
+if(!((StreamDesc *)arg0->f20)->f20) {
 if(!fn_803B2D4C(arg0)) return 0;
 } else {
 if(!fn_803B2E14(arg0)) return 0;
@@ -544,18 +539,18 @@ void fn_803B27B8(Obj8043A0E0 *arg0) {
 s32 fn_803B27F4(Obj8043A0E0 *arg0) {
 u32 flags=arg0->f4;
 S803B1F90_child *p;
-S8024BC74 *desc;
+StreamDesc *desc;
 if(flags&0x40000000) return 0;
 if(flags&0x10000000) return 0;
 if(flags&0x80000000) return 0;
 if(arg0->f2C) return 0;
-desc=(S8024BC74 *)arg0->f20;
+desc=(StreamDesc *)arg0->f20;
 if(!desc) return 0;
 switch(desc->f0) {
 case 0:
 p=(S803B1F90_child *)(fn_8000D760(0x90));
 if(p) {
-desc=(S8024BC74 *)arg0->f20;
+desc=(StreamDesc *)arg0->f20;
 p=(S803B1F90_child *)(fn_803AF7E0(p,(void *)desc->f4,desc->f8));
 }
 arg0->f2C=p;
@@ -563,16 +558,16 @@ break;
 case 1:
 p=(S803B1F90_child *)(fn_8000D760(0x90));
 if(p) {
-desc=(S8024BC74 *)arg0->f20;
-p=(S803B1F90_child *)(fn_803AF8BC(p,desc->f10,((Vfn_803B27F4_desc *)desc)->f14));
+desc=(StreamDesc *)arg0->f20;
+p=(S803B1F90_child *)(fn_803AF8BC(p,(s32)desc->f10,desc->f14));
 }
 arg0->f2C=p;
 break;
 case 2:
 p=(S803B1F90_child *)(fn_8000D760(0x90));
 if(p) {
-desc=(S8024BC74 *)arg0->f20;
-p=(S803B1F90_child *)(fn_803AF980(p,desc->f18,((Vfn_803B27F4_desc *)desc)->f1C));
+desc=(StreamDesc *)arg0->f20;
+p=(S803B1F90_child *)(fn_803AF980(p,desc->f18,desc->f1C));
 }
 arg0->f2C=p;
 break;
@@ -642,7 +637,7 @@ s32 fn_803B2A54(VStream *arg0) {
     s32 heap;
     s32 ptr;
 
-    size = mwPlyCalcWorkCprmSfd((char *) arg0 + 0x30);
+    size = mwPlyCalcWorkCprmSfd(&obj->f30);
     if (arg0->slot24((void *) size) == 0) {
         obj->f4C = size;
         ptr = arg0->slot28((void *) size, 0x40);
@@ -672,7 +667,7 @@ void fn_803B2B24(VChild *arg0) {
     }
     if ((void *)obj->f28 != NULL) {
         fn_8037D0E8((void *)obj->f28, 0);
-        ((T_fn_803B2B24_arg0 *)arg0)->f28 = NULL;
+        obj->f28 = 0;
     }
 }
 
@@ -735,9 +730,9 @@ s32 fn_803B2D4C(Obj8043A0E0 *arg0) {
     M2C_UNK mwPlyStartFname(s32, s32);
     M2C_UNK fn_80252708(s32, s32, s32);
     M2C_UNK mwPlyStartAfs(s32, s32, s32);
-    S8024BC74 *p;
+    StreamDesc *p;
 
-    p = (S8024BC74 *)arg0->f20;
+    p = (StreamDesc *)arg0->f20;
     switch (p->f0) {
     case 0:
         if (!((s32)arg0->f4 & 0x4000)) {
@@ -748,13 +743,13 @@ s32 fn_803B2D4C(Obj8043A0E0 *arg0) {
         break;
     case 1:
         if (!((s32)arg0->f4 & 0x4000)) {
-            mwPlyStartAfs(arg0->f7C, ((S8024BC74_f10 *)p->f10)->f28, ((Vfn_803B2D4C_p *)p)->f14);
+            mwPlyStartAfs(arg0->f7C, p->f10->f28, p->f14);
         } else {
-            fn_8024DB5C(arg0->f7C, ((S8024BC74_f10 *)p->f10)->f28, ((Vfn_803B2D4C_p *)p)->f14);
+            fn_8024DB5C(arg0->f7C, p->f10->f28, p->f14);
         }
         break;
     case 2:
-        fn_80252708(arg0->f7C, p->f18, ((Vfn_803B2D4C_p *)p)->f1C);
+        fn_80252708(arg0->f7C, p->f18, p->f1C);
         break;
     default:
         return 0;
@@ -770,17 +765,17 @@ s32 fn_803B2E14(Obj8043A0E0 *arg0) {
     M2C_UNK mwPlySetLpFlg(s32, M2C_UNK);
     M2C_UNK mwPlyReleaseSeamless(s32);
     M2C_UNK mwPlyEntryAfs(s32, s32, s32);
-    S8024BC74 *temp_r5;
-    S8024BC74 *i;
+    StreamDesc *temp_r5;
+    StreamDesc *i;
 
-    for (i = (S8024BC74 *)arg0->f20; i != NULL; i = ((Vfn_803B2E14_var_r31 *)i)->f20) {
+    for (i = (StreamDesc *)arg0->f20; i != NULL; i = i->f20) {
         switch (i->f0) {
         case 0:
             mwPlyEntryFname(arg0->f7C, i->fC);
             break;
         case 1:
-            temp_r5 = (S8024BC74 *)arg0->f20;
-            mwPlyEntryAfs(arg0->f7C, ((S8024BC74_f10 *)temp_r5->f10)->f28, ((Vfn_803B2E14_temp_r5 *)temp_r5)->f14);
+            temp_r5 = (StreamDesc *)arg0->f20;
+            mwPlyEntryAfs(arg0->f7C, temp_r5->f10->f28, temp_r5->f14);
             break;
         }
     }

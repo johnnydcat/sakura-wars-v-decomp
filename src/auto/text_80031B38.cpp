@@ -5,7 +5,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80031E68_0 { u8 p0[0x30]; f32 f30; } Vfn_80031E68_0;
 /* Obj803E58E0: vtable lbl_803E58E0 (auto/text_80031B38.c); ctor/dtor fn_80031B38; alloc size 0x4C */
 #define Obj803E58E0_MEMBERS \
     union { u32 f0; f32 f0_f; }; \
@@ -17,9 +16,7 @@ typedef struct Vfn_80031E68_0 { u8 p0[0x30]; f32 f30; } Vfn_80031E68_0;
     u8 p24[0x4]; \
     struct Obj803E58E0_f28 *f28; \
     struct Obj803E58E0_f2C *f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
+    union { struct { f32 f30; f32 f34; f32 f38; }; f32 f30_v[3]; }; \
     u8 f3C[0x10];
 typedef struct Obj803E58E0 { Obj803E58E0_MEMBERS } Obj803E58E0;
 /* pointee structs (pointer analysis, s58) */
@@ -216,9 +213,9 @@ void fn_80031CF8(Obj803E58E0 *arg0) {
   fn_803A1010((long)(obj->f7C), (long)(arg0->f3C));
 }
 
-void fn_80031E68(void *arg0, u32 arg1, f32 farg0) {
+void fn_80031E68(Obj803E58E0 *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 3U) {
-        ((Vfn_80031E68_0 *)((s8 *) arg0 + arg1 * 4))->f30 += farg0;
+        arg0->f30_v[arg1] += farg0;
     }
 }
 

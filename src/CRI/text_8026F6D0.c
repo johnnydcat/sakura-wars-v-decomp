@@ -38,9 +38,11 @@ typedef struct T_fn_8026F750_f21BC {
 void fn_8026F750(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
     s32 fn_8027E748(s32, s32);
     void (*func)(s32, s32, s32);
+    T_fn_8026F750_f21BC *hn;
 
     if (fn_8027E748(((s32)arg0), 6) != 0) {
-        func = ((T_fn_8026F750_f21BC *)arg0->tr[7].hn)->f14;
+        hn = arg0->tr[7].hn;
+        func = hn->f14;
         if (func != NULL) {
             func(((s32)arg0), arg1, arg2);
         }

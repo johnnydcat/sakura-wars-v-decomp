@@ -445,7 +445,7 @@ extern void *lbl_8043B948[4];
 extern const char lbl_803B7400[];
 extern s32 lbl_8056EC74;
 extern const f32 lbl_80570EA8;
-s32 fn_80017BB0(void);
+Vfn_80016904_0 *fn_80017BB0(void);
 M2C_UNK fn_80360E3C();
 M2C_UNK fn_80360E18(s32);
 M2C_UNK fn_80360EA0();
@@ -492,7 +492,7 @@ fn_80360EA0();
 s32 fn_80016904(Obj803DFD90 *arg0) {
     extern s32 lbl_8056EC68;
     extern s32 lbl_8056EC70;
-    s32 fn_80017BB0(void);
+    Vfn_80016904_0 *fn_80017BB0(void);
     s32 *p;
 
     if (arg0->f34 != 0 && arg0->f38 == 0) {
@@ -500,7 +500,7 @@ s32 fn_80016904(Obj803DFD90 *arg0) {
             arg0->f50 = 2;
             arg0->f54 = 1;
         } else {
-            p = ((Vfn_80016904_0 *)(fn_80017BB0()))->f8;
+            p = fn_80017BB0()->f8;
             arg0->f3C = (s32)p;
             lbl_8056EC70 = arg0->f44 = lbl_8056EC68;
             while (*p != -1) {

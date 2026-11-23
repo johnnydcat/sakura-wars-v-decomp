@@ -29,7 +29,13 @@ struct T80081E5C_p_f8 { T80081E5C_p_f8_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803E9048[];
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    void *unk8;
+} S3;
+typedef struct { s32 id; void *name; S3 fn; } Ent_800822A4;
+extern Ent_800822A4 lbl_803E9048[];
 extern void *lbl_803E9070[];
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
@@ -94,11 +100,13 @@ void fn_80081D10(Obj803E9070 *arg0, f32 farg0, f32 farg1) {
 }
 
 typedef struct T80081D4C_e {
-    u8 p0[0x44];
+    M2C_UNK f0;
+    u8 p4[0x40];
     f32 f44;
+    u8 p48[0x18];
 } T80081D4C_e;
 void fn_80081D4C(Obj803E9070 *arg0) {
-    extern M2C_UNK lbl_8043B210[24];
+    extern T80081D4C_e lbl_8043B210;
     f32 temp_f2;
     f32 temp_f1;
     f32 max;
@@ -108,7 +116,7 @@ void fn_80081D4C(Obj803E9070 *arg0) {
     f32 ratio;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) lbl_8043B210[0] * ((T80081D4C_e *)(&lbl_8043B210))->f44;
+        temp_f2 = (f32) (u32) lbl_8043B210.f0 * lbl_8043B210.f44;
         temp_f1 = arg0->fA4 + temp_f2;
         arg0->fA4 = temp_f1;
         if (temp_f1 > arg0->fA0) {
@@ -130,7 +138,7 @@ void fn_80081D4C(Obj803E9070 *arg0) {
 
 void fn_80081DEC(Obj803E9070 *arg0) {
     void fn_8000FB90();
-    void *fn_80095D1C(M2C_UNK);
+    Obj803E8E68 *fn_80095D1C(M2C_UNK);
     void fn_803629D4();
     extern s32 lbl_805709A0;
 
@@ -141,7 +149,7 @@ void fn_80081DEC(Obj803E9070 *arg0) {
     if (arg0->f94 <= 0.0f) {
         return;
     }
-    fn_8000FB90(((Obj803E8E68 *)fn_80095D1C(0x105))->f3D0);
+    fn_8000FB90(fn_80095D1C(0x105)->f3D0);
     temp_f1 = arg0->f94;
     sp10.x = temp_f1;
     sp8.x = sp10.x;
@@ -228,24 +236,13 @@ zero=0;
 }
 
 /* ---- auto/text_800822A4.c (merged: same original file) ---- */
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    void *unk8;
-} S3;
 extern S3 lbl_803E90B0;
 
-typedef struct T800822A4_lbl_803E9048 {
-    u8 p0[0x8];
-    S3 f8;
-    u8 p14[0x8];
-    S3 f1C;
-} T800822A4_lbl_803E9048;
 void fn_800822A4(void) {
     extern S3 lbl_803C9750;
 
-    ((T800822A4_lbl_803E9048 *)lbl_803E9048)->f8 = lbl_803E90B0;
-    ((T800822A4_lbl_803E9048 *)lbl_803E9048)->f1C = lbl_803C9750;
+    lbl_803E9048[0].fn = lbl_803E90B0;
+    lbl_803E9048[1].fn = lbl_803C9750;
 }
 
 #pragma force_active on
@@ -265,10 +262,9 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern u8 lbl_8056F1E8[];
 extern u8 lbl_8056F1F0[];
-void *lbl_803E9048[10] = {
-    (void *)3, &lbl_8056F1E8, 0, 0,
-    0, 0, &lbl_8056F1F0, 0,
-    0, 0
+Ent_800822A4 lbl_803E9048[2] = {
+    { 3, &lbl_8056F1E8, { 0, 0, 0 } },
+    { 0, &lbl_8056F1F0, { 0, 0, 0 } }
 };
 void *lbl_803E9070[16] = {
     0, 0, &fn_80081CB8, &fn_80093E54,

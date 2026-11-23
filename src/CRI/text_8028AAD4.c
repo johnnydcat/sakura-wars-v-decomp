@@ -16,7 +16,7 @@ typedef struct S80289258 { S80289258_MEMBERS } S80289258;
 #define S8028ABDC_MEMBERS \
     u32 f0; \
     s32 f4; \
-    void *f8; \
+    struct RFMAI_WORK *f8; \
     s32 fC; \
     s32 f10; \
     s32 f14; \
@@ -38,48 +38,12 @@ typedef struct S8028ABDC { S8028ABDC_MEMBERS } S8028ABDC;
     s32 f4; \
     s32 f8;
 typedef struct S8028AD60 { S8028AD60_MEMBERS } S8028AD60;
-/* S8028ADD4: first parameter of fn_8028ADD4 */
-#define S8028ADD4_MEMBERS \
-    u8 p0[0x8]; \
-    u8 *f8; \
-    u8 pC[0x10]; \
-    u32 *f1C;
-typedef struct S8028ADD4 { S8028ADD4_MEMBERS } S8028ADD4;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S8028AAD4_f8 S8028AAD4_f8;
-typedef struct S8028ADD4_f8 S8028ADD4_f8;
-typedef struct S8028B3C0_f8 S8028B3C0_f8;
-typedef struct S8028ABDC_f8 S8028ABDC_f8;
-typedef struct T_fn_8028ADD4_entry T_fn_8028ADD4_entry;
 typedef struct T_fn_8028B088_arg0 T_fn_8028B088_arg0;
-typedef struct T_fn_8028B088_entry T_fn_8028B088_entry;
 typedef struct T_fn_8028B088_arg0_f1C T_fn_8028B088_arg0_f1C;
-typedef struct T_fn_8028B088_arg0_f8 T_fn_8028B088_arg0_f8;
-#define S8028AAD4_f8_MEMBERS \
-    u8 p0[0x38]; \
-    void *f38;
-struct S8028AAD4_f8 { S8028AAD4_f8_MEMBERS };
-#define S8028ADD4_f8_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct S8028ADD4_f8 { S8028ADD4_f8_MEMBERS };
-#define S8028B3C0_f8_MEMBERS \
-    u8 p0[0x38]; \
-    void *f38;
-struct S8028B3C0_f8 { S8028B3C0_f8_MEMBERS };
-#define S8028ABDC_f8_MEMBERS \
-    u8 p0[0x38]; \
-    void *f38;
-struct S8028ABDC_f8 { S8028ABDC_f8_MEMBERS };
-#define T_fn_8028ADD4_entry_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 *f1C; \
-    u8 p20[0x16]; \
-    s16 f36;
-struct T_fn_8028ADD4_entry { T_fn_8028ADD4_entry_MEMBERS };
 #define T_fn_8028B088_arg0_MEMBERS \
     u8 p0[0x8]; \
-    struct T_fn_8028B088_arg0_f8 *f8; \
+    struct RFMAI_WORK *f8; \
     u8 pC[0x4]; \
     s32 f10; \
     s32 f14; \
@@ -94,24 +58,12 @@ struct T_fn_8028ADD4_entry { T_fn_8028ADD4_entry_MEMBERS };
     s16 f36; \
     s16 f38;
 struct T_fn_8028B088_arg0 { T_fn_8028B088_arg0_MEMBERS };
-#define T_fn_8028B088_entry_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 *f1C; \
-    u8 p20[0x16]; \
-    s16 f36;
-struct T_fn_8028B088_entry { T_fn_8028B088_entry_MEMBERS };
 #define T_fn_8028B088_arg0_f1C_MEMBERS \
     s32 f0; \
     s32 f4; \
     u8 p8[0xC]; \
     s16 f14;
 struct T_fn_8028B088_arg0_f1C { T_fn_8028B088_arg0_f1C_MEMBERS };
-#define T_fn_8028B088_arg0_f8_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x30]; \
-    void *f38;
-struct T_fn_8028B088_arg0_f8 { T_fn_8028B088_arg0_f8_MEMBERS };
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -146,8 +98,8 @@ s32 fn_8028AAD4(RFHN_OBJ *arg0) {
 
     fn_8028E498();
     do {
-        void *obj = ((S8028AAD4_f8 *)arg0->work)->f38;
-        (*(void (**)(void *))((u8 *)obj + 0x18))(obj);
+        RFPFS_IF *obj = arg0->work->pfsif;
+        ((void (*)(RFPFS_IF *))obj->ExecServer)(obj);
         fn_8028B868();
         fn_80291BC4();
         if (arg0 == NULL) {
@@ -247,10 +199,10 @@ void *fn_8028AD60(S8028AD60 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_8028ADD4(S8028ADD4 *arg0, u32 arg1) {
-    u32 *p;
-    S8028ADD4_f8 *owner;
-    u8 *entry;
+s32 fn_8028ADD4(RFHN_OBJ *arg0, u32 arg1) {
+    RFMAI_VOL *p;
+    RFMAI_WORK *owner;
+    RFHN_OBJ *entry;
     s32 count;
     s32 i;
 
@@ -258,22 +210,22 @@ s32 fn_8028ADD4(S8028ADD4 *arg0, u32 arg1) {
         return 0;
     }
     if (arg1 == 0) {
-        arg1 = *arg0->f1C;
+        arg1 = arg0->vol->x00;
     }
-    owner = (S8028ADD4_f8 *)(arg0->f8);
-    count = owner->f4;
-    entry = ((u8 *)owner) + 0x108C;
+    owner = arg0->work;
+    count = owner->nhn;
+    entry = (RFHN_OBJ *)((u8 *)owner + 0x108C);
     for (i = 0; i < count; i++) {
-        if (((T_fn_8028ADD4_entry *)entry)->f36 == 1) {
-            p = ((T_fn_8028ADD4_entry *)entry)->f1C;
+        if (entry->stat == 1) {
+            p = entry->vol;
             if (p == NULL) {
                 continue;
             }
-            if (*p == arg1) {
+            if (p->x00 == arg1) {
                 return 1;
             }
         }
-        entry += 0x3C;
+        entry++;
     }
     return 0;
 }
@@ -337,10 +289,6 @@ s32 ROFS_Tell(S80289258 *arg0) {
     return arg0->f14;
 }
 
-typedef struct T_fn_8028B088_f38 {
-    u8 pad0[0x30];
-    s32 (*f30)(s32, s32, s32, s32, s32);
-} T_fn_8028B088_f38;
 s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
@@ -362,27 +310,27 @@ s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2) {
         busy = 0;
     } else {
         u32 key;
-        T_fn_8028B088_arg0_f8 *owner;
-        u8 *entry;
-        u32 *p;
+        RFMAI_WORK *owner;
+        RFHN_OBJ *entry;
+        RFMAI_VOL *p;
         s32 count;
         s32 i;
         key = *((u32 *)arg0->f1C);
-        owner = (T_fn_8028B088_arg0_f8 *)(((u8 *)arg0->f8));
-        count = owner->f4;
-        entry = ((u8 *)owner) + 0x108C;
+        owner = arg0->f8;
+        count = owner->nhn;
+        entry = (RFHN_OBJ *)((u8 *)owner + 0x108C);
         for (i = 0; i < count; i++) {
-            if (((T_fn_8028B088_entry *)entry)->f36 == 1) {
-                p = ((T_fn_8028B088_entry *)entry)->f1C;
+            if (entry->stat == 1) {
+                p = entry->vol;
                 if (p == NULL) {
                     continue;
                 }
-                if (*p == key) {
+                if (p->x00 == key) {
                     busy = 1;
                     goto done;
                 }
             }
-            entry += 0x3C;
+            entry++;
         }
         busy = 0;
     }
@@ -410,7 +358,7 @@ done:
         arg0->f38 = 1;
         return 0;
     }
-    ret = ((T_fn_8028B088_f38 *)arg0->f8->f38)->f30(
+    ret = ((s32 (*)(s32, s32, s32, s32, s32))arg0->f8->pfsif->x30)(
         f->f4, f->f0, cur, arg1, arg2);
     if (ret < 0) {
         return -0xC8;
@@ -464,17 +412,13 @@ s32 ROFS_GetNumTr(S8028ABDC *arg0) {
 
 M2C_UNK RFHN_StopTrG(RFHN_OBJ *arg0);
 
-typedef struct T_fn_8028B3C0_table {
-    u8 pad0[0x14];
-    void (*f14)(s32,void *,s32 *);
-} T_fn_8028B3C0_table;
 M2C_UNK RFHN_StopTrG(RFHN_OBJ *arg0) {
 void fn_8028FD70(void *);
 void fn_8028FD84(void *);
 s32 fn_8028FD98(const char *,s32,const char *,s32,s32);
 extern const char lbl_803D28B0[];
 s32 *data;
-T_fn_8028B3C0_table *table;
+RFPFS_IF *table;
 if(arg0==0) { fn_8028FD98(lbl_803D28B0,0x228,lbl_803D28B0+0x82,0,-101); return; }
 if(arg0->used==0) { fn_8028FD98(lbl_803D28B0,0x22C,lbl_803D28B0+0x82,0,-101); return; }
 if(arg0->vol==0) { fn_8028FD98(lbl_803D28B0,0x230,lbl_803D28B0+0x82,0,-101); return; }
@@ -482,20 +426,16 @@ if(arg0->x38!=2) { arg0->x38=0; return; }
 if(arg0->stat!=1) { arg0->stat=2; return; }
 fn_8028FD70(arg0);
 data=(s32 *)arg0->vol;
-table=((S8028B3C0_f8 *)arg0->work)->f38;
-table->f14(*data,table,data);
+table=arg0->work->pfsif;
+((void (*)(s32, RFPFS_IF *, s32 *))table->StopTr)(*data,table,data);
 arg0->stat=2;
 fn_8028FD84(arg0);
 }
 
-typedef struct T_fn_8028B4C8_temp {
-    u8 pad0[0x3C];
-    s32 (*f3C)(s32, void *);
-} T_fn_8028B4C8_temp;
 s32 RFHN_IsAvailableRetryG(S8028ABDC *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
-    T_fn_8028B4C8_temp *temp;
+    RFPFS_IF *temp;
 
     if (arg0 == NULL) {
         fn_8028FD98(lbl_803D28B0, 0x24D, lbl_803D28B0 + 0x8F, 0, -0x65);
@@ -505,8 +445,8 @@ s32 RFHN_IsAvailableRetryG(S8028ABDC *arg0) {
         fn_8028FD98(lbl_803D28B0, 0x252, lbl_803D28B0 + 0x8F, 0, -0x65);
         return 0;
     }
-    temp = ((S8028ABDC_f8 *)arg0->f8)->f38;
-    return temp->f3C(*arg0->f1C, temp);
+    temp = arg0->f8->pfsif;
+    return ((s32 (*)(s32, RFPFS_IF *))temp->x3C)(*arg0->f1C, temp);
 }
 
 void fn_8028B868(void);

@@ -3,8 +3,8 @@
 #include "cls/Obj803E50C8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_800560E0_1_0 { u8 p0[0x4]; void*f4; } Vfn_800560E0_1_0;
-typedef struct Vfn_800560E0_0 { u8 p0[0x4]; void**f4; } Vfn_800560E0_0;
+typedef struct Obj803E6A78_f2C_key { u8 p0[0x4]; struct Obj803E6A78_f30 *f4; } Obj803E6A78_f2C_key;
+typedef struct Obj803E6A78_f2C_f0 { u32 f0; Obj803E6A78_f2C_key **f4; } Obj803E6A78_f2C_f0;
 /* Obj803E6A78: vtable lbl_803E6A78 (auto/text_80055D68.c); ctor/dtor fn_80055D68; alloc size 0x50 */
 #define Obj803E6A78_MEMBERS \
     u32 f0; \
@@ -29,7 +29,7 @@ typedef struct T_fn_80055F40_obj T_fn_80055F40_obj;
 typedef struct T_fn_80055F40_obj_f30 T_fn_80055F40_obj_f30;
 typedef struct T_fn_800560E0_result2 T_fn_800560E0_result2;
 #define Obj803E6A78_f2C_MEMBERS \
-    u8 p0[0x4]; \
+    struct Obj803E6A78_f2C_f0 *f0; \
     u32 f4; \
     u32 f8;
 struct Obj803E6A78_f2C { Obj803E6A78_f2C_MEMBERS };
@@ -184,7 +184,7 @@ void fn_80055F40(void *arg0, f32 dt) {
  start=((Obj803E6A78 *)arg0)->f34; changed=0;
  while(((Obj803E6A78 *)arg0)->f3C>=((Obj803E6A78 *)arg0)->f38) {
  data=((Obj803E6A78 *)arg0)->f2C;
- if(((Obj803E6A78 *)arg0)->f34==SwapU32_80048E44(**(u32**)data)-1) {
+ if(((Obj803E6A78 *)arg0)->f34==SwapU32_80048E44(data->f0->f0)-1) {
  if(!SwapU32_80048E44(data->f4)) {((Obj803E6A78 *)arg0)->f0|=0x08000000;return;}
  ((Obj803E6A78 *)arg0)->f34=0;
  } else ((Obj803E6A78 *)arg0)->f34++;
@@ -223,7 +223,7 @@ Obj803E6A78_f30 *p;
 T_fn_80055F40_obj *parent;
 T_fn_80055F40_obj_f30 *table;
 T_fn_800560E0_result2 *result;Obj803E6A78_f30 *data;
-p=((Vfn_800560E0_1_0 *)(((Vfn_800560E0_0 *)(*((void**)arg0->f2C)))->f4[((s32)arg0->f34)]))->f4;
+p=arg0->f2C->f0->f4[(s32)arg0->f34]->f4;
 arg0->f30=p;
 raw=p->f0;bits=__lwbrx(&raw,0);
 parent=arg0->f28;

@@ -1,60 +1,9 @@
 /* Functions from 0x80238448 to 0x80238790, a part of text_802379C8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cri/sj.h"
+#include "cri/adx.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_80238448: first parameter of criProcess8026E334 */
-/* S802385D8: first parameter of fn_802385D8 */
-#define S802385D8_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-typedef struct S802385D8 { S802385D8_MEMBERS } S802385D8;
-/* S80238668: first parameter of fn_80238668 */
-#define S80238668_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x80]; \
-    s32 f88; \
-    u8 p8C[0x4]; \
-    s32 f90; \
-    s32 f94; \
-    u8 p98[0x14]; \
-    s32 fAC; \
-    u8 pB0[0x8]; \
-    void *fB8; \
-    u8 pBC[0x4]; \
-    s32 fC0;
-typedef struct S80238668 { S80238668_MEMBERS } S80238668;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80238474_ctx T_fn_80238474_ctx;
-typedef struct T_fn_80238474_ctx_f4 T_fn_80238474_ctx_f4;
-typedef struct T_fn_80238474_temp_r30 T_fn_80238474_temp_r30;
-typedef struct T_fn_802385D8_obj T_fn_802385D8_obj;
-typedef struct T_80238448_6 T_80238448_6;
-#define T_fn_80238474_ctx_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_fn_80238474_ctx_f4 *f4; \
-    u8 p8[0x8]; \
-    s32 f10;
-struct T_fn_80238474_ctx { T_fn_80238474_ctx_MEMBERS };
-#define T_fn_80238474_ctx_f4_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x50]; \
-    s32 f58; \
-    s32 f5C;
-struct T_fn_80238474_ctx_f4 { T_fn_80238474_ctx_f4_MEMBERS };
-#define T_fn_80238474_temp_r30_MEMBERS \
-    u8 p0[0xB8]; \
-    s32 fB8;
-struct T_fn_80238474_temp_r30 { T_fn_80238474_temp_r30_MEMBERS };
-#define T_fn_802385D8_obj_MEMBERS \
-    u8 p0[0xB8]; \
-    void *fB8;
-struct T_fn_802385D8_obj { T_fn_802385D8_obj_MEMBERS };
-#define T_80238448_6_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_fn_802385D8_obj *f4;
-struct T_80238448_6 { T_80238448_6_MEMBERS };
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -99,10 +48,10 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8023A62C(s32, s32, s32, s32, s32);
     void fn_80248F80(void);
     void fn_80248F84(void);
-    void fn_802385D8(S802385D8 *);
+    void fn_802385D8(ADXT_OBJ *);
     void fn_80238660(void);
     void fn_80238664(void);
-    void fn_80238668(S80238668 *);
+    void fn_80238668(ADXB_OBJ *);
     void fn_8023A8B8(void *, s32);
     void fn_8023ACC8(s32 *);
     void fn_8023ACBC(void *, s32, s32);
@@ -114,9 +63,9 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
     extern void (*lbl_80453A90[])(s32, s32);
     extern void (*lbl_80453AA4[])(s32 *);
     void (*cb)(void *);
-    T_fn_80238474_ctx *ctx;
-    T_fn_80238474_ctx_f4 *temp_r29;
-    s32 temp_r30;
+    ADXT_OBJ *ctx;
+    ADXSJD_OBJ *temp_r29;
+    ADXB_OBJ *temp_r30;
     s32 result;
 
     ctx = (void *) arg0;
@@ -134,28 +83,28 @@ s32 fn_80238474(s32 arg0, s32 arg1, s32 arg2) {
         cb(ctx);
     }
     fn_8023A540();
-    temp_r29 = ctx->f4;
-    temp_r30 = temp_r29->f4;
-    result = fn_8023A62C(ctx->f10, 1, arg0 + 0x18, arg1, arg2);
+    temp_r29 = ctx->sjd;
+    temp_r30 = temp_r29->adxb;
+    result = fn_8023A62C((s32)ctx->sjf, 1, arg0 + 0x18, arg1, arg2);
     if (result == 0) {
         ADXERR_CallErrFunc1((s32) (lbl_803CC630 + 0x51));
         return;
     }
     fn_80248F80();
-    ((T_fn_80238474_temp_r30 *)temp_r30)->fB8 = result;
+    temp_r30->nsmpl = result;
     lbl_80453668[0] = (void (*)(void *)) fn_802385D8;
     lbl_80453A9C[0] = (void (*)(s32)) fn_80238668;
     lbl_80453A98[0] = (void (*)(s32)) fn_80238664;
     lbl_80453A94[0] = (void (*)(s32, s32)) fn_80238660;
     lbl_80453A90[0] = (void (*)(s32, s32)) fn_8023A8B8;
     lbl_80453AA4[0] = (void (*)(s32 *)) fn_8023ACC8;
-    fn_8023ACBC((void *) result, temp_r29->f58, temp_r29->f5C);
+    fn_8023ACBC((void *) result, (s32)temp_r29->outfn, temp_r29->outobj);
     fn_80248F84();
 }
 
-void fn_802385D8(S802385D8 *arg0);
+void fn_802385D8(ADXT_OBJ *arg0);
 
-void fn_802385D8(S802385D8 *arg0) {
+void fn_802385D8(ADXT_OBJ *arg0) {
     M2C_UNK ADXT_Stop();
     M2C_UNK ADXERR_CallErrFunc1(s32);
     void fn_80248F80(void);
@@ -164,7 +113,7 @@ void fn_802385D8(S802385D8 *arg0) {
     void fn_8023A838(void *);
     void fn_8023A944(void *);
     extern const u8 lbl_803CC630[];
-    T_fn_802385D8_obj *obj;
+    ADXB_OBJ *obj;
     void *sub;
 
     if (arg0 == NULL) {
@@ -172,13 +121,13 @@ void fn_802385D8(S802385D8 *arg0) {
         return;
     }
     ADXT_Stop(arg0);
-    obj = ((T_80238448_6 *)arg0->f4)->f4;
-    sub = obj->fB8;
+    obj = arg0->sjd->adxb;
+    sub = (void *)obj->nsmpl;
     if (sub != NULL) {
         fn_80248F80();
         fn_8023A944(sub);
         fn_8023A838(sub);
-        obj->fB8 = NULL;
+        obj->nsmpl = 0;
         fn_80248F84();
         fn_8023A5EC();
     }
@@ -198,9 +147,9 @@ void fn_80238664(void) {
     fn_8023ACD8();
 }
 
-void fn_80238668(S80238668 *arg0);
+void fn_80238668(ADXB_OBJ *arg0);
 
-void fn_80238668(S80238668 *arg0) {
+void fn_80238668(ADXB_OBJ *arg0) {
     s32 fn_8023A8AC(void *);
     void fn_8023A8C0(void *);
     void fn_8023A944(void *);
@@ -214,29 +163,29 @@ void fn_80238668(S80238668 *arg0) {
     void *p;
     s32 old, delta, value;
     fn_80248F80();
-    p=arg0->fB8;
+    p=(void *)arg0->nsmpl;
     if(fn_8023A8AC(p)==0) {
-        arg0->f90=0;
-        arg0->f88=0;
+        arg0->dec_nsmpl=0;
+        arg0->x88=0;
         fn_8023A944(p);
     }
-    if(arg0->f4==1) {
-        if(arg0->fAC==0) fn_8023ACE4(p,0);
+    if(arg0->stat==1) {
+        if(arg0->xAC==0) fn_8023ACE4(p,0);
         else fn_8023ACE4(p,1);
-        arg0->f88=0;
+        arg0->x88=0;
         fn_8023A8C0(p);
-        arg0->f4=2;
-    } else if(arg0->f4==2) {
-        for(i=0;i<arg0->fC0;i++) fn_8023AC24(p);
+        arg0->stat=2;
+    } else if(arg0->stat==2) {
+        for(i=0;i<arg0->xC0;i++) fn_8023AC24(p);
         value=fn_8023ACAC(p);
-        old=arg0->f88;
+        old=arg0->x88;
         delta=value-old;
-        arg0->f90=delta;
-        arg0->f88+=arg0->f90;
-        arg0->f94=fn_8023ACA4(p);
+        arg0->dec_nsmpl=delta;
+        arg0->x88+=arg0->dec_nsmpl;
+        arg0->dec_nbyte=fn_8023ACA4(p);
         if(fn_8023A8AC(p)==3) {
             fn_8023A944(p);
-            arg0->f4=0;
+            arg0->stat=0;
         }
     }
     fn_80248F84();

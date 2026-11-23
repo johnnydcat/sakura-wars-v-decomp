@@ -24,17 +24,10 @@ typedef struct Obj80408AB8 {
     s32 f34;
     Obj803DFE00V *f38;
     Obj803DFE00V *f3C;
-    union { s32 f40; void *f40_1[1]; };
-    s32 f44;
-    s32 f48;
+    union { struct { s32 f40; s32 f44; s32 f48; }; void *f40_1[3]; Obj803DFE00V *f40_v[3]; s32 f40_i[3]; };
 } Obj80408AB8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_801F05E8_slot T_fn_801F05E8_slot;
 typedef struct T_fn_801F06B8_temp_r3 T_fn_801F06B8_temp_r3;
-#define T_fn_801F05E8_slot_MEMBERS \
-    u8 p0[0x40]; \
-    s32 f40;
-struct T_fn_801F05E8_slot { T_fn_801F05E8_slot_MEMBERS };
 #define T_fn_801F06B8_temp_r3_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -99,10 +92,6 @@ void *fn_801F0194(Obj80408AB8 *arg0, s32 arg1) {
 }
 
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-typedef struct T801F0210_e {
-    u8 p0[0x40];
-    Obj803DFE00V *f40;
-} T801F0210_e;
 void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
     Obj803DFE00V *obj;
     s32 offset;
@@ -120,10 +109,10 @@ void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
             arg0->f3C = 0;
         }
         for (i = 0, offset = 0; i < 3; i++, offset += 4) {
-            obj = ((T801F0210_e *)((u8 *)arg0 + offset))->f40;
+            obj = ((Obj80408AB8 *)((u8 *)arg0 + offset))->f40_v[0];
             if (obj != NULL) {
                 obj->m800074F8();
-                ((T801F0210_e *)((u8 *)arg0 + offset))->f40 = 0;
+                ((Obj80408AB8 *)((u8 *)arg0 + offset))->f40_v[0] = 0;
             }
         }
         fn_80017824(arg0, 0);
@@ -214,21 +203,21 @@ case 2:{
  else fn_800179FC(arg0,lbl_803C6EC8+0x6F,arg1,kind);
 }
 
-void fn_801F05E8(void *arg0, s32 arg1, s32 arg2) {
+void fn_801F05E8(Obj80408AB8 *arg0, s32 arg1, s32 arg2) {
     s32 fn_8001787C(s32);
     s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
     extern u8 lbl_803C6EC8[];
     
-    T_fn_801F05E8_slot *slot;
+    s32 *slot;
     s32 var_r3;
 
-    slot = (T_fn_801F05E8_slot *)((u8 *) arg0 + arg2 * 4);
-    if (slot->f40 == 0) {
+    slot = &arg0->f40_i[arg2];
+    if (*slot == 0) {
         var_r3 = fn_8001787C(0x168);
         if (var_r3 != 0) {
             var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8, (s32)lbl_80408A90[arg1], 0, 0, 0);
         }
-        slot->f40 = var_r3;
+        *slot = var_r3;
     }
 }
 

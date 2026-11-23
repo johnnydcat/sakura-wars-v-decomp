@@ -36,7 +36,7 @@ typedef struct T_8004DA24_4 T_8004DA24_4;
 struct Obj803E6678_f2C { Obj803E6678_f2C_MEMBERS };
 #define Obj803E6678_f2C_f0_MEMBERS \
     u32 f0; \
-    u32 f4;
+    struct V_fn_8004DD0C_val **f4;
 struct Obj803E6678_f2C_f0 { Obj803E6678_f2C_f0_MEMBERS };
 #define T_fn_8004DE4C_obj_MEMBERS \
     u8 p0[0x56]; \
@@ -231,15 +231,13 @@ void fn_8004DD0C(Obj803E6678 *arg0) {
  vb=*(f32 *)&ub;
  value=fn_80023768(arg0->f34,((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),vb,va);
  i = 0;
- off = 0;
  val = (V_fn_8004DD0C_val *)((arg0->f2C->f0)->f0);
  count = (((u32)val << 24) & 0xFF000000) | (((u32)val << 8) & 0xFF0000) | (((u32)val >> 8) & 0xFF00) | (((u32)val >> 24) & 0xFF);
  while (i < count) {
-  val = (((V_fn_8004DD0C_val__f4 *)((u8 *) ((Obj803E6678_f2C_f0 *)((u32 *)((Obj803E6678_f2C *)arg0->f2C)->f0))->f4 + off))->f0);
+  val = arg0->f2C->f0->f4[i];
   val = val->f4->f0;
   obj = (Obj803E5180V *)arg0->f30;
   obj->m800233D8((((u32)val << 24) & 0xFF000000) | (((u32)val << 8) & 0xFF0000) | (((u32)val >> 8) & 0xFF00) | (((u32)val >> 24) & 0xFF), value);
-  off += 4;
   i += 1;
  }
 }

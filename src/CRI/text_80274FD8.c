@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cri/sj.h"
 #include "cri/sfd.h"
+#include "cri/mwsfd.h"
 /* structs of this unit (struct conversion, hgen) */
 /* SFD_OBJ: first parameter of CriCheckPending755C0 */
 /* SFD_OBJ: first parameter of CriIsPlayEnd */
@@ -223,7 +224,7 @@ s32 fn_80275098(SFD_OBJ *arg0) {
     s32 fn_8027A650(void *);
     void SFSET_SetCond(s32, s32, s32);
     extern SFD_TRACER *lbl_8047726C[];
-    extern u8 lbl_80414F5C[];
+    extern MWSFD_TRREC lbl_80414F5C;
     s32 a, more, b, c;
     s32 hi, lo, info;
     s32 result;
@@ -237,8 +238,8 @@ s32 fn_80275098(SFD_OBJ *arg0) {
 
     obj = lbl_8047726C[0];
     if (obj) {
-        ((T_lbl_80414F5C *)lbl_80414F5C)->fC = arg0;
-        obj->vtbl->Trace(obj, lbl_80414F5C + 4);
+        lbl_80414F5C.in.arg[0].val = arg0;
+        obj->vtbl->Trace(obj, &lbl_80414F5C.in);
     }
     if (fn_8027E748((s32)arg0, 5) == 0) {
         result = 0;
@@ -272,7 +273,7 @@ s32 fn_80275098(SFD_OBJ *arg0) {
         } while (more != 0);
         fn_8027089C(arg0, arg0->tr[2].bufin, &info);
         fn_80270A2C((void *)info, &lo, &hi);
-        arg0->plyinf.v_flow = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9B0), M2C_FIELD(arg0, u32 *, 0x9B4), lo);
+        arg0->plyinf.v_flow = fn_80270B2C(arg0->plyinf.v_flow, lo);
         next = arg0->tr[2].bufout;
         cur = arg0->tr[2].bufin;
         if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
@@ -305,10 +306,10 @@ s32 fn_80275098(SFD_OBJ *arg0) {
     }
     obj = lbl_8047726C[0];
     if (obj) {
-        ((T_lbl_80414F5C *)lbl_80414F5C)->f74 = (u8 *)arg0 + 0x9B0;
-        ((T_lbl_80414F5C *)lbl_80414F5C)->f80 = (u8 *)arg0 + 0x9B8;
-        ((T_lbl_80414F5C *)lbl_80414F5C)->f8C = (u8 *)arg0 + 0x9C0;
-        obj->vtbl->Trace(obj, lbl_80414F5C + 0x6C);
+        lbl_80414F5C.out.arg[0].val = &arg0->plyinf.v_flow;
+        lbl_80414F5C.out.arg[1].val = &arg0->plyinf.v_byte;
+        lbl_80414F5C.out.arg[2].val = &arg0->plyinf.v_skip;
+        obj->vtbl->Trace(obj, &lbl_80414F5C.out);
     }
     return result;
 }
@@ -537,12 +538,12 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   void fn_8027A600(void *);
   void fn_8027A614(void *);
   extern SFD_TRACER *lbl_8047726C[];
-  extern u8 lbl_804153F0[];
+  extern MWSFD_TRREC lbl_804153F0;
   s32 info1[7];
   s32 info2[7];
   s32 pos[2];
-  s32 chunk1[2];
-  s32 chunk2[2];
+  SJCK chunk1;
+  SJCK chunk2;
   s32 stream;
   s32 status;
   CriInfo44 *sub;
@@ -553,7 +554,9 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   s32 check;
   s32 channel;
   T_fn_80276340_obj *state;
+  SJ sj;
   T_fn_80276340_obj *obj;
+  SFD_TRACER *tr;
   *arg4 = 0;
   arg0->plyinf.x28 = 0;
   state = arg0->tr[2].hn;
@@ -587,7 +590,7 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   }
   if ((arg2 == 0x80) && fn_80270BDC((s32) arg0))
   {
-    state = (void *) stream;
+    sj = (SJ) stream;
     if (fn_80276340(arg0) == (-1))
     {
       check = -1;
@@ -596,18 +599,18 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
     {
       while (1)
       {
-        ((void (*)(void *, s32, s32, s32 *)) (*((void ***) state))[6])(state, 1, 4, chunk1);
-        if ((chunk1[1] != 4) || (fn_802573D0((u8 *) chunk1[0]) != 0x80))
+        sj->vtbl->GetChunk(sj, 1, 4, &chunk1);
+        if ((chunk1.len != 4) || (fn_802573D0(chunk1.data) != 0x80))
         {
           break;
         }
-        ((void (*)(void *, s32, s32 *)) (*((void ***) state))[8])(state, 0, chunk1);
+        sj->vtbl->PutChunk(sj, 0, &chunk1);
         fn_802708D4(arg0, arg0->tr[2].bufin, 4);
         arg0->plyinf.v_byte += 4;
         arg0->x50 = 1;
       }
 
-      ((void (*)(void *, s32, s32 *)) (*((void ***) state))[7])(state, 1, chunk1);
+      sj->vtbl->UngetChunk(sj, 1, &chunk1);
       check = 0;
     }
     if (check == 0)
@@ -618,21 +621,21 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   }
   if ((arg2 == 0x80) && fn_80270C64((s32) arg0))
   {
-    state = (void *) stream;
+    sj = (SJ) stream;
     while (1)
     {
-      ((void (*)(void *, s32, s32, s32 *)) (*((void ***) state))[6])(state, 1, 4, chunk2);
-      if ((chunk2[1] != 4) || (fn_802573D0((u8 *) chunk2[0]) != 0x80))
+      sj->vtbl->GetChunk(sj, 1, 4, &chunk2);
+      if ((chunk2.len != 4) || (fn_802573D0(chunk2.data) != 0x80))
       {
         break;
       }
-      ((void (*)(void *, s32, s32 *)) (*((void ***) state))[8])(state, 0, chunk2);
+      sj->vtbl->PutChunk(sj, 0, &chunk2);
       fn_802708D4(arg0, arg0->tr[2].bufin, 4);
       arg0->plyinf.v_byte += 4;
       arg0->x50 = 1;
     }
 
-    ((void (*)(void *, s32, s32 *)) (*((void ***) state))[7])(state, 1, chunk2);
+    sj->vtbl->UngetChunk(sj, 1, &chunk2);
     *arg4 = 1;
     goto done;
   }
@@ -676,14 +679,14 @@ s32 fn_80275DD0(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   if ((!arg3) && (arg1 <= 4))
   {
     arg0->plyinf.x28 = 1;
-    obj = (T_fn_80276340_obj *)lbl_8047726C[0];
-    if (obj)
+    tr = lbl_8047726C[0];
+    if (tr)
     {
       if (arg0)
       {
       }
-      ((T_lbl_804153F0 *)lbl_804153F0)->fC = arg0;
-      ((SFD_TRACER *)obj)->vtbl->Trace(obj, lbl_804153F0 + 4);
+      lbl_804153F0.in.arg[0].val = arg0;
+      tr->vtbl->Trace(tr, &lbl_804153F0.in);
     }
     goto done;
   }
@@ -762,13 +765,13 @@ void fn_8027F824(s32 *,s32 *,s32 *);
 s32 fn_802865DC(s32,s32,s32);
 void fn_8027ECB0(void *,s32);
 extern SFD_TRACER *lbl_8047726C[];
-extern u8 lbl_804154C8[];
+extern MWSFD_TRREC lbl_804154C8;
 extern const u8 lbl_803D1778[];
 s32 tmp[8]; s32 count; s32 n,t; s32 rate,amount; s32 hi;
-SFD_TRACER *obj; void *state; s32 *base,*sub; s32 delta; u8 *log;
+SFD_TRACER *obj; T_fn_80276340_obj *state; s32 *base,*sub; s32 delta; MWSFD_TRREC *log;
 state=arg0->tr[2].hn;
 if(fn_8027E748((s32)arg0,6)==0) {
-sub=(s32*)((u8*)arg0+0xE00); base=(s32*)((u8*)arg0+0xDD4);
+sub=(s32*)((u8*)arg0+0xE00); base=&arg0->xDD4;
 if(*sub==0) delta=0;
 else {
 fn_802778A8(sub+1,tmp);tmp[6]=0;fn_8027F824(tmp,&t,&n);
@@ -789,21 +792,21 @@ if(delta<0)return -1;
 }
 if(delta>0) {
 fn_80270CBC((s32)arg0,delta);
-((T_fn_80276340_obj *)state)->f10++;
+state->f10++;
 obj=lbl_8047726C[0];
 if(obj) {
-log=lbl_804154C8;
-((T_lbl_804154C8 *)log)->fC=arg0;
-((T_lbl_804154C8 *)log)->f18=(u8*)state+0x10;
-((T_lbl_804154C8 *)log)->f24=&count;
-((T_lbl_804154C8 *)log)->f30=(u8*)arg0+0xEFC;
-((T_lbl_804154C8 *)log)->f3C=(u8*)arg0+0xEF8;
-obj->vtbl->Trace(obj,log+4);
+log=&lbl_804154C8;
+log->in.arg[0].val=arg0;
+log->in.arg[1].val=&state->f10;
+log->in.arg[2].val=&count;
+log->in.arg[3].val=&arg0->xEFC;
+log->in.arg[4].val=(u8*)arg0+0xEF8;
+obj->vtbl->Trace(obj,&log->in);
 }
 }
-fn_8027ECB0((u8*)arg0+0xDD4,0x7FFFFFFF);
+fn_8027ECB0(&arg0->xDD4,0x7FFFFFFF);
 fn_8027ECB0((u8*)arg0+0xE00,-1);
-((T_fn_80276340_obj *)state)->f8=0xC0;return 0;
+state->f8=0xC0;return 0;
 }
 s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status);
 

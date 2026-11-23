@@ -49,22 +49,32 @@ void fn_8028909C(void) {
     }
 }
 
-s32 fn_802890B8(void *arg0, s32 arg1) {
+/* SUD header text (0x23 bytes: "<SUDPS_>", "<%06X>", version, flag letters ...) */
+typedef struct SUD_HDR {
+    /* 0x00 */ char tag[8];
+    /* 0x08 */ char id[8];
+    /* 0x10 */ char ver[2];
+    /* 0x12 */ char x12;           /* 'D' */
+    /* 0x13 */ char x13;           /* 'C' */
+    /* 0x14 */ char rest[0xF];
+} SUD_HDR;
+
+s32 fn_802890B8(SUD_HDR *arg0, s32 arg1) {
     s32 strncmp(void *, s8 *, s32);
     extern s8 lbl_803D2764[];
     if (arg0 == NULL || arg1 < 0) {
         return 0;
     }
-    return strncmp((u8 *)arg0 + 0x12, lbl_803D2764 + 0x15, 1) == 0;
+    return strncmp(&arg0->x12, lbl_803D2764 + 0x15, 1) == 0;
 }
 
-s32 fn_8028910C(void *arg0, s32 arg1) {
+s32 fn_8028910C(SUD_HDR *arg0, s32 arg1) {
     s32 strncmp(void *, s8 *, s32);
     extern s8 lbl_803D2764[];
     if (arg0 == NULL || arg1 < 0) {
         return 0;
     }
-    return strncmp((u8 *)arg0 + 0x13, lbl_803D2764 + 0x17, 1) == 0;
+    return strncmp(&arg0->x13, lbl_803D2764 + 0x17, 1) == 0;
 }
 
 void fn_80289160(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {

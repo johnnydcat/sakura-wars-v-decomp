@@ -125,9 +125,6 @@ M2C_UNK fn_8000D810(void *);
 
 void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 
-#define U(p,o) M2C_FIELD(p,u32*,o)
-
-#undef U
 
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);

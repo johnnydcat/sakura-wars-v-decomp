@@ -37,7 +37,7 @@ typedef struct T_80097850_7 T_80097850_7;
     u8 p118[0x4]; \
     u16 f11C; \
     u8 p11E[0x2]; \
-    void *f120;
+    struct QueryObj *f120;
 struct S80097AA4_f1C { S80097AA4_f1C_MEMBERS };
 #define T_fn_8009794C_arg1_MEMBERS \
     u8 p0[0x8]; \
@@ -68,7 +68,9 @@ struct T_fn_80097AC8_arg1 { T_fn_80097AC8_arg1_MEMBERS };
 struct T_80097850_7 { T_80097850_7_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern const u32 lbl_803EAE60[];
+typedef struct { u32 a, b, c; } Ptmf_80097F10;
+typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
+extern const Ent_80097F10 lbl_803EAE60[];
 extern u32 lbl_803EAF14[];
 extern u32 lbl_803EAF50[];
 
@@ -254,10 +256,6 @@ arg0->f28=arg1->f8;
 return 1;
 }
 
-typedef struct V_fn_80097CA4_arg0_f1C {
-    u8 p0[0x120];
-    QueryObj* f120;
-} V_fn_80097CA4_arg0_f1C;
 s32 fn_80097CA4(S80097AA4 *arg0, T_fn_80097A10_arg1 *arg1) {
     s32 v;
     QueryObj *obj;
@@ -265,11 +263,11 @@ s32 fn_80097CA4(S80097AA4 *arg0, T_fn_80097A10_arg1 *arg1) {
     v = -1;
     if (arg1->f4 >= 2) v = arg1->fC;
     if (arg1->f8 != 0) {
-        obj = ((V_fn_80097CA4_arg0_f1C *)arg0->f1C)->f120;
+        obj = arg0->f1C->f120;
         if (obj != NULL) return obj->slot2(v);
         return 0;
     }
-    obj = ((V_fn_80097CA4_arg0_f1C *)arg0->f1C)->f120;
+    obj = arg0->f1C->f120;
     if (obj != NULL) return obj->slot1(v);
     return 0;
 }
@@ -374,8 +372,6 @@ extern const u8 lbl_80571AD4[6] = {
 };
 /* ---- text_80097F10.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
-typedef struct { u32 a, b, c; } Ptmf_80097F10;
-typedef struct { u32 id; u32 name; Ptmf_80097F10 fn; } Ent_80097F10;
 
 extern char lbl_803B8878[];
 extern char lbl_803B8884[];
@@ -394,7 +390,17 @@ extern void fn_800074F8();
 
 // The file's .data as the game has it. The original is a C++ table {id, name, pointer-to-member} filled at
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
-__declspec(section ".data") const u32 lbl_803EAE60[0x2D] = { 0x1, (u32)&lbl_80571AB0, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80571AB8, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_80571ABC, 0x0, 0x0, 0x0, 0x100, (u32)&lbl_80571AC4, 0x0, 0x0, 0x0, 0x104, (u32)&lbl_803B8878, 0x0, 0x0, 0x0, 0x105, (u32)&lbl_803B8884, 0x0, 0x0, 0x0, 0x106, (u32)&lbl_80571ACC, 0x0, 0x0, 0x0, 0x107, (u32)&lbl_80571AD4, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+__declspec(section ".data") const Ent_80097F10 lbl_803EAE60[9] = {
+    { 0x1, (u32)&lbl_80571AB0, { 0x0, 0x0, 0x0 } },
+    { 0x2, (u32)&lbl_80571AB8, { 0x0, 0x0, 0x0 } },
+    { 0x3, (u32)&lbl_80571ABC, { 0x0, 0x0, 0x0 } },
+    { 0x100, (u32)&lbl_80571AC4, { 0x0, 0x0, 0x0 } },
+    { 0x104, (u32)&lbl_803B8878, { 0x0, 0x0, 0x0 } },
+    { 0x105, (u32)&lbl_803B8884, { 0x0, 0x0, 0x0 } },
+    { 0x106, (u32)&lbl_80571ACC, { 0x0, 0x0, 0x0 } },
+    { 0x107, (u32)&lbl_80571AD4, { 0x0, 0x0, 0x0 } },
+    { 0x0, 0x0, { 0x0, 0x0, 0x0 } }
+};
 __declspec(section ".data") u32 lbl_803EAF14[0xF] = { 0x0, 0x0, (u32)fn_80097DE0, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80097E80, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80097E70 };
 __declspec(section ".data") u32 lbl_803EAF50[0x4] = { 0x0, 0x0, (u32)fn_800978B4, (u32)fn_80097F08 };
 static Ptmf_80097F10 lbl_803EAF60 = { 0x0, 0xFFFFFFFF, (u32)fn_8009794C };
@@ -409,15 +415,15 @@ static Ptmf_80097F10 lbl_803EAFB4 = { 0x0, 0xFFFFFFFF, (u32)fn_80097D38 };
 extern const Pmf lbl_803C9750;
 
 void fn_80097F10(void) {
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[0].fn = *(Pmf *)&lbl_803EAF60;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[1].fn = *(Pmf *)&lbl_803EAF6C;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[2].fn = *(Pmf *)&lbl_803EAF78;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[3].fn = *(Pmf *)&lbl_803EAF84;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[4].fn = *(Pmf *)&lbl_803EAF90;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[5].fn = *(Pmf *)&lbl_803EAF9C;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[6].fn = *(Pmf *)&lbl_803EAFA8;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[7].fn = *(Pmf *)&lbl_803EAFB4;
-    *(Pmf *)&((Ent_80097F10 *)lbl_803EAE60)[8].fn = lbl_803C9750;
+    *(Pmf *)&lbl_803EAE60[0].fn = *(Pmf *)&lbl_803EAF60;
+    *(Pmf *)&lbl_803EAE60[1].fn = *(Pmf *)&lbl_803EAF6C;
+    *(Pmf *)&lbl_803EAE60[2].fn = *(Pmf *)&lbl_803EAF78;
+    *(Pmf *)&lbl_803EAE60[3].fn = *(Pmf *)&lbl_803EAF84;
+    *(Pmf *)&lbl_803EAE60[4].fn = *(Pmf *)&lbl_803EAF90;
+    *(Pmf *)&lbl_803EAE60[5].fn = *(Pmf *)&lbl_803EAF9C;
+    *(Pmf *)&lbl_803EAE60[6].fn = *(Pmf *)&lbl_803EAFA8;
+    *(Pmf *)&lbl_803EAE60[7].fn = *(Pmf *)&lbl_803EAFB4;
+    *(Pmf *)&lbl_803EAE60[8].fn = lbl_803C9750;
 }
 
 #pragma force_active on

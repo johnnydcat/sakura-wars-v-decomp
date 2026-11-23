@@ -60,9 +60,6 @@ typedef struct Obj80439658 {
     s32 f7C;
 } Obj80439658;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8037E640_arg1 T_fn_8037E640_arg1;
-typedef struct T_fn_8037E91C_arg2 T_fn_8037E91C_arg2;
-typedef struct T_fn_8037E968_arg2 T_fn_8037E968_arg2;
 typedef struct T8037E640_a_elem {
     f32 f0;
     u8 p4[0x4];
@@ -83,31 +80,6 @@ typedef struct T8037E640_a_elem {
     f32 f4C;
     u8 p50[0x8];
 } T8037E640_a_elem;
-#define T_fn_8037E640_arg1_MEMBERS \
-    f32 f0; \
-    u8 p4[0x4]; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10;
-struct T_fn_8037E640_arg1 { T_fn_8037E640_arg1_MEMBERS };
-#define T_fn_8037E91C_arg2_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10;
-struct T_fn_8037E91C_arg2 { T_fn_8037E91C_arg2_MEMBERS };
-#define T_fn_8037E968_arg2_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    u8 p14[0x4]; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    u8 p24[0x20]; \
-    f32 f44;
-struct T_fn_8037E968_arg2 { T_fn_8037E968_arg2_MEMBERS };
 
 typedef void *Arg8037E640;
 
@@ -386,7 +358,7 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
     return 1.0f - rem * (rem * (scale / arg2));
 }
 
-void fn_8037E640(Obj80439658 *arg0, T_fn_8037E640_arg1 *arg1, T8037E640_a_elem *arg2, T_fn_8037E640_arg1 *arg3) {
+void fn_8037E640(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2, T8037E640_a_elem *arg3) {
     f32 cp;
     f32 dIn;
     f32 pr;
@@ -507,7 +479,7 @@ void fn_8037E858(Obj80439658 *arg0, void *arg1, void *arg2, void *arg3) {
     o[8] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-void fn_8037E91C(Obj80439658 *arg0, T8037E640_a_elem *arg1, T_fn_8037E91C_arg2 *arg2) {
+void fn_8037E91C(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
     f32 scale, dx, dy, dz;
 
     dx = arg2->f8 - arg1->f8;
@@ -519,7 +491,7 @@ void fn_8037E91C(Obj80439658 *arg0, T8037E640_a_elem *arg1, T_fn_8037E91C_arg2 *
     arg1->f30 = dz * scale;
 }
 
-void fn_8037E968(Obj80439658 *arg0, T8037E640_a_elem *arg1, T_fn_8037E968_arg2 *arg2) {
+void fn_8037E968(Obj80439658 *arg0, T8037E640_a_elem *arg1, T8037E640_a_elem *arg2) {
     f32 scale, dx, dy, dz;
 
     dx = arg2->f8 - arg1->f8;
@@ -534,41 +506,41 @@ void fn_8037E968(Obj80439658 *arg0, T8037E640_a_elem *arg1, T_fn_8037E968_arg2 *
 #pragma opt_strength_reduction off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 void fn_8037E9B4(Obj80439658 *arg0);
 void fn_8037E9B4(Obj80439658 *arg0) {
-void fn_8037E640(Obj80439658 *,T_fn_8037E640_arg1 *,T8037E640_a_elem *,T_fn_8037E640_arg1 *);
+void fn_8037E640(Obj80439658 *,T8037E640_a_elem *,T8037E640_a_elem *,T8037E640_a_elem *);
 void fn_8037E794(Obj80439658 *,T8037E640_a_elem *,void *,void *);
 void fn_8037E858(Obj80439658 *,void *,void *,void *);
-void fn_8037E91C(Obj80439658 *,T8037E640_a_elem *,T_fn_8037E91C_arg2 *);
-void fn_8037E968(Obj80439658 *,T8037E640_a_elem *,T_fn_8037E968_arg2 *);
+void fn_8037E91C(Obj80439658 *,T8037E640_a_elem *,T8037E640_a_elem *);
+void fn_8037E968(Obj80439658 *,T8037E640_a_elem *,T8037E640_a_elem *);
 s32 offset, i, n;
 T8037E640_a_elem *p;
 if(((s32)arg0->f18)>2) {
 for(i=1,offset=0x58;i<arg0->f1C;offset+=0x58,i++) {
 p=arg0->f14;
-fn_8037E640(arg0,(T_fn_8037E640_arg1 *)((u8 *)p+(i-1)*0x58),(T8037E640_a_elem *)((u8 *)p+offset),(T_fn_8037E640_arg1 *)((u8 *)p+(i+1)*0x58));
+fn_8037E640(arg0,&p[i-1],(T8037E640_a_elem *)((u8 *)p+offset),&p[i+1]);
 }
 if(arg0->f20) {
 n=arg0->f1C; p=arg0->f14;
-fn_8037E640(arg0,(T_fn_8037E640_arg1 *)((u8 *)p+(n-1)*0x58),p,(T_fn_8037E640_arg1 *)((u8 *)p+0x58));
+fn_8037E640(arg0,&p[n-1],p,&p[1]);
 n=arg0->f1C; p=arg0->f14;
-fn_8037E640(arg0,(T_fn_8037E640_arg1 *)((u8 *)p+(n-1)*0x58),(T8037E640_a_elem *)((u8 *)p+n*0x58),(T_fn_8037E640_arg1 *)((u8 *)p+0x58));
+fn_8037E640(arg0,&p[n-1],&p[n],&p[1]);
 } else {
 p=arg0->f14;
-fn_8037E794(arg0,p,(u8 *)p+0x58,(u8 *)p+0xB0);
+fn_8037E794(arg0,p,&p[1],&p[2]);
 { s32 last=arg0->f1C;
-u8 *points=((u8*)arg0->f14);
-fn_8037E858(arg0,points+(last-2)*0x58,points+(last-1)*0x58,points+last*0x58); }
+T8037E640_a_elem *points=arg0->f14;
+fn_8037E858(arg0,&points[last-2],&points[last-1],&points[last]); }
 }
 } else {
 p=arg0->f14;
-fn_8037E91C(arg0,p,(T_fn_8037E91C_arg2 *)((u8 *)p+0x58));
+fn_8037E91C(arg0,p,&p[1]);
 p=arg0->f14;
-fn_8037E968(arg0,p,(T_fn_8037E968_arg2 *)((u8 *)p+0x58));
+fn_8037E968(arg0,p,&p[1]);
 }
 }
 void fn_8037EB04(Obj80439658 *,f32 *,f32 *,f32 *,f32);
 
-void fn_8037EAF8(void *arg0, void *arg1, f32 t) {
-    fn_8037EB04(arg0, (f32*)arg1, (f32 *)((u8 *)arg1 + 4), (f32 *)((u8 *)arg1 + 8),t);
+void fn_8037EAF8(void *arg0, f32 *arg1, f32 t) {
+    fn_8037EB04(arg0, arg1, arg1 + 1, arg1 + 2,t);
 }
 
 typedef struct T8037EB04_e_2 {

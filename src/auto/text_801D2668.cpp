@@ -55,7 +55,7 @@ typedef struct S801D3A10 {
     s32 f58;
     u8 p5C[0x38];
     struct Obj80438A40 *f94;
-    u8 p98[0x20];
+    Obj803DFE00V *f98[8];
     Obj803DFE00V *fB8;
 } S801D3A10;
 #include "cls/Obj80438A40.h"
@@ -72,7 +72,8 @@ typedef struct T_fn_801D3A10_rect T_fn_801D3A10_rect;
 struct T_fn_801D3478_arg1 { T_fn_801D3478_arg1_MEMBERS };
 #define T_fn_801D3478_table_MEMBERS \
     u32 f0; \
-    s32 f4;
+    s32 f4; \
+    u8 f8[1];
 struct T_fn_801D3478_table { T_fn_801D3478_table_MEMBERS };
 #define T_fn_801D3A10_rect_MEMBERS \
     f32 f0; \
@@ -303,12 +304,12 @@ void fn_801D2AD8(S801D2AD8 *arg0, s32 arg1, f32 farg0) {
                     farg0);
     }
 }
-void fn_801D2BC0(void *arg0, const f32 *arg1, u32 arg2) {
+void fn_801D2BC0(S801D3A10 *arg0, const f32 *arg1, u32 arg2) {
 void fn_80362428(Vert *, s32, s32);
 void fn_803629A8(s32,s32,s32);
 extern s32 lbl_805709A0;
 Vert v[4]; s32 tex;
-if(arg2<=7) tex=M2C_FIELD((u8*)arg0+arg2*4,s32*,0x98); else tex=0;
+if(arg2<=7) tex=(s32)arg0->f98[arg2]; else tex=0;
 if(tex) {
 f32 u,t,z,x0,y0,y1,x1;
 fn_803629A8(lbl_805709A0,tex,0);
@@ -439,7 +440,7 @@ s32 fn_801D3280(void *arg0, T801D3280_arg1 *arg1, s32 arg2, s32 arg3) {
     s32 n, j;
     Obj80439F90 *p;
     s32 count;
-    Obj80438A40 *table;
+    T_fn_801D3478_table *table;
     Obj80439F90 *entry;
     u32 offset, a, b, total;
     u32 a2, b2, offset2;
@@ -457,7 +458,7 @@ s32 fn_801D3280(void *arg0, T801D3280_arg1 *arg1, s32 arg2, s32 arg3) {
     arg1->f8=0x10000000;
     arg1->fE=0;
     arg1->fC=0;
-    table=(Obj80438A40 *)((u8 *)arg1+BSWAP32(arg1->f8));
+    table=(T_fn_801D3478_table *)((u8 *)arg1+BSWAP32(arg1->f8));
     arg3=(count+0x17)&~0xF;
     memset(table,0,arg3);
     table->f0=arg3;
@@ -467,7 +468,7 @@ s32 fn_801D3280(void *arg0, T801D3280_arg1 *arg1, s32 arg2, s32 arg3) {
     for(j=0;j<n;j++) {
         entry=(Obj80439F90 *)fn_801D2958(arg0,arg2,j);
         if(entry) {
-            (((u8 *)table)+arg3)[8]=j;
+            table->f8[arg3]=j;
             b=entry->f8;
             a=entry->f4;
             fn_8037EDD0((s32 *)p,(s32 *)entry,BSWAP32(a)+BSWAP32(b));
@@ -501,10 +502,10 @@ s32 fn_801D3478(void *arg0, T_fn_801D3478_arg1 *arg1, s32 arg2) {
  p=(Obj80439F90 *)((u8 *)table+table->f0);
  i=0;
  while(i<table->f4) {
- entry=(u8 *)table+i;
- fn_801D2874(arg0,arg2,entry[8],(s32 *)p);
+ entry=&table->f8[i];
+ fn_801D2874(arg0,arg2,*entry,(s32 *)p);
  if(arg2==0) {
- id=entry[8]; fn_800943B0(arg0,0x100D1001,&id);
+ id=*entry; fn_800943B0(arg0,0x100D1001,&id);
  }
  i++;
  a=p->f4;
@@ -803,17 +804,16 @@ void fn_801D3A10(S801D3A10 *arg0) {
             r = (Obj803DFE00V *)fn_803709B8(r, arg0->f94->f20, 0);
         }
         sp10 = r;
-        obj = (Obj80439F90 *)((u8 *)arg0 + idx * 4);
-        if (obj->f98 != NULL) {
-            ((Obj803DFE00V *)obj->f98)->m803ABC68();
-            obj->f98 = NULL;
+        if (arg0->f98[idx] != NULL) {
+            arg0->f98[idx]->m803ABC68();
+            arg0->f98[idx] = 0;
         }
         r = (Obj803DFE00V *)fn_8000D760(0x48);
         if (r != NULL) {
             r = (Obj803DFE00V *)fn_8037139C(r, &(void *)sp10, 1);
         }
-        obj->f98 = r;
-        while (!fn_803718D8(obj->f98)) {
+        arg0->f98[idx] = r;
+        while (!fn_803718D8(arg0->f98[idx])) {
             OSSleepTicks((s64)(*(u32 *)0x800000F8 / 4 / 125000) * 5 / 8);
         }
         sp10->m803ABC68();

@@ -108,7 +108,7 @@ u8 *TRKTargetTranslate(u8 *arg0) {
     extern s32 lbl_805700A8;
 
     if (arg0 >= (u8 *) lbl_805700A8) {
-        if (arg0 < (u8 *) lbl_805700A8 + 0x4000 && (gTRKCPUState.Extended1.DBAT3U & 3)) {
+        if (arg0 < (u8 *) (lbl_805700A8 + 0x4000) && (gTRKCPUState.Extended1.DBAT3U & 3)) {
             return arg0;
         }
     }

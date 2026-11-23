@@ -60,6 +60,15 @@ typedef struct Node800BC238 {
     u8 p0[0x110]; \
     Node800BC238 *f110;
 typedef struct S800BC238 { S800BC238_MEMBERS } S800BC238;
+/* T_fn_800B95F0_entry: one of the 125 0x2C-byte glyph-style cache entries of Obj803EC750 (0x1C-byte key, hash, use count, list links) */
+#define T_fn_800B95F0_entry_MEMBERS \
+    u8 f0[0x1C]; \
+    u16 f1C; \
+    u16 f1E; \
+    s32 f20; \
+    struct T_fn_800B95F0_entry *f24; \
+    struct T_fn_800B95F0_entry *f28;
+struct T_fn_800B95F0_entry { T_fn_800B95F0_entry_MEMBERS };
 /* Obj803EC750: vtable lbl_803EC750 (auto/text_800B8F94.c); ctor/dtor fn_800B8F94, fn_800B93D0; alloc size 0x1614; base Obj803DFE00 */
 typedef struct Obj803EC750 {
     s32 f0;
@@ -74,14 +83,14 @@ typedef struct Obj803EC750 {
     void *f24;
     s32 f28;
     u8 p2C[0x8];
-    u8 f34[0x157C];
+    struct T_fn_800B95F0_entry f34[125];
     u8 f15B0[0x4A];
     u16 f15FA;
     u32 f15FC;
     u32 f1600;
     void *f1604;
     struct T_fn_800B95F0_entry *f1608;
-    void *f160C;
+    struct T_fn_800B95F0_entry *f160C;
     S800BB284 *f1610;
 } Obj803EC750;
 /* Obj80438AF8: vtable lbl_80438AF8 (Izumi/text_80363E1C.c); ctor/dtor fn_80363FCC, fn_80364164; alloc size 0xE60; base Obj803DF4E0 */
@@ -162,14 +171,6 @@ struct S800BC1CC_f110 { S800BC1CC_f110_MEMBERS };
     u8 p0[0x8]; \
     u32 f8;
 struct T_fn_800B8F94_base { T_fn_800B8F94_base_MEMBERS };
-#define T_fn_800B95F0_entry_MEMBERS \
-    u8 p0[0x1C]; \
-    u16 f1C; \
-    u16 f1E; \
-    s32 f20; \
-    struct T_fn_800B95F0_entry *f24; \
-    void *f28;
-struct T_fn_800B95F0_entry { T_fn_800B95F0_entry_MEMBERS };
 #define T_fn_800B9988_arg0_MEMBERS \
     u8 p0[0x68]; \
     struct S800BC238 *f68;
@@ -251,10 +252,6 @@ struct T_fn_800BA140_arg2 { T_fn_800BA140_arg2_MEMBERS };
     u32 f18;
 struct T_fn_800BB44C_glyph { T_fn_800BB44C_glyph_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800BB8A8_row_2 T_fn_800BB8A8_row_2;
-#define T_fn_800BB8A8_row_2_MEMBERS \
-    s32 f0;
-struct T_fn_800BB8A8_row_2 { T_fn_800BB8A8_row_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -264,8 +261,7 @@ extern const char lbl_803B9640[];
 
 void fn_8037D0E8();
 
-typedef struct FontNodeB8F94 { u8 pad[0x1E]; s16 unk1E; s32 unk20; struct FontNodeB8F94 *next,*prev; } FontNodeB8F94;
-typedef struct FontOwnerB8F94 { u8 pad[0x34]; FontNodeB8F94 nodes[126]; } FontOwnerB8F94;
+
 
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 
@@ -365,7 +361,6 @@ Obj803EC730 *d; u8 *e; T_fn_800B8F94_base *base;
 void *font;
 u32 offset, size;
 int i;
-FontOwnerB8F94 *owner=(FontOwnerB8F94 *)arg0;
 fn_800177E8(arg0,arg1);
 arg0->f10=lbl_803EC750;
 if(!lbl_8056FE78)lbl_8056FE78=(s32)arg0;
@@ -388,19 +383,19 @@ if(magic.v!=fn_8037EF34(0x48465052))e=0;
 font=fn_80363E1C(a,b,c,d,e);
 if(!font){fn_800179FC((s32)arg0,(void*)(lbl_803B9640+0x17));goto error;}
 fn_8036491C(fn_80363EEC(font),7);
-owner->nodes[0].prev=0;
-owner->nodes[0].next=&owner->nodes[1];
-owner->nodes[0].unk20=0;
-owner->nodes[0].unk1E=0;
+arg0->f34[0].f28=0;
+arg0->f34[0].f24=&arg0->f34[1];
+arg0->f34[0].f20=0;
+arg0->f34[0].f1E=0;
 arg0->f1604=arg0->f15B0;
 arg0->f1600=0;
 arg0->f15FC=0;
 arg0->f15FA=0;
 for(i=1;i<125;i++) {
-owner->nodes[i].prev=&owner->nodes[i-1];
-owner->nodes[i].next=&owner->nodes[i+1];
-owner->nodes[i].unk20=0;
-owner->nodes[i].unk1E=0;
+arg0->f34[i].f28=&arg0->f34[i-1];
+arg0->f34[i].f24=&arg0->f34[i+1];
+arg0->f34[i].f20=0;
+arg0->f34[i].f1E=0;
 }
 arg0->f160C=arg0->f34;
 arg0->f1608=0;
@@ -543,37 +538,26 @@ return (s8)((u32)((u8*)entry-((u8*)&arg0->f34))/44);
 }
 
 void fn_800B972C(Obj803EC750 *arg0, s8 arg1) {
-    typedef struct Node {
-        u8 pad[0x1E];
-        s16 unk1E;
-        s32 unk20;
-        struct Node *next;
-        struct Node *prev;
-    } Node;
-    typedef struct Owner {
-        u8 pad[0x34];
-        Node nodes[1];
-    } Owner;
-    Node *node = &((Owner *) arg0)->nodes[arg1];
-    Node *head;
+    T_fn_800B95F0_entry *node = &arg0->f34[arg1];
+    T_fn_800B95F0_entry *head;
 
-    if (--node->unk20 <= 0) {
-        if (node->prev != NULL) {
-            node->prev->next = node->next;
+    if (--node->f20 <= 0) {
+        if (node->f28 != NULL) {
+            node->f28->f24 = node->f24;
         } else {
-            arg0->f1608 = (void *)node->next;
+            arg0->f1608 = node->f24;
         }
-        if (node->next != NULL) {
-            node->next->prev = node->prev;
+        if (node->f24 != NULL) {
+            node->f24->f28 = node->f28;
         }
-        node->prev = NULL;
-        node->next = ((Node*)arg0->f160C);
-        head = ((Node*)arg0->f160C);
+        node->f28 = NULL;
+        node->f24 = arg0->f160C;
+        head = arg0->f160C;
         if (head != NULL) {
-            head->prev = node;
+            head->f28 = node;
         }
-        arg0->f160C = (void *)node;
-        node->unk1E = 0;
+        arg0->f160C = node;
+        node->f1E = 0;
     }
 }
 
@@ -728,15 +712,11 @@ void fn_800B9AD4(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
     j = 0;
     while (k < arg0->f20) {
         src = ((s32)arg0->f14);
-        ((T_fn_800BB8A8_row_2 *)((u8 *) arg0->f18 + j))->f0 =
-            src + k * (arg0->f1C + 1) * 2;
-        fn_800BB828(arg0, (void *) ((u8 *) arg0->f18 + j), src);
+        arg0->f18[k].f0 = (u8 *)(src + k * (arg0->f1C + 1) * 2);
+        fn_800BB828(arg0, (T_fn_800BB828_arg1 *)&arg0->f18[k], src);
+        arg0->f18[k].f0[arg0->f1C * 2] = 0x0A;
+        ((s8 *)arg0->f18[k].f0)[arg0->f1C * 2 + 1] = -1;
         k++;
-        ent = *(s32 *) ((u8 *) arg0->f18 + j);
-        *((u8 *) ent + arg0->f1C * 2) = 0x0A;
-        ent = *(s32 *) ((u8 *) arg0->f18 + j);
-        *((s8 *) ent + arg0->f1C * 2 + 1) = -1;
-        j += 0x18;
     }
     arg0->f6C = 0;
     arg0->f70 = 0;
@@ -826,7 +806,7 @@ Obj803EC724_line *p =&arg0->f18[i];
 sum+=p->f8+p->f4;
 }
 if(arg0->f88>0) return sum+arg0->f18[arg0->f84].f8;
-if(i>0) return sum-((Obj803EC724_line *)((u8 *)arg0->f18+(i-1)*0x18))->f4;
+if(i>0) return sum-arg0->f18[(u32)(i-1)].f4;
 return sum;
 }
 
@@ -929,7 +909,7 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     fade = arg0->f94;
     count = 0;
     for (lineIndex = 0; lineIndex < arg0->f20; lineIndex++) {
-        entry = (T_fn_800BA140_entry *)((u8 *) arg0->f18 + lineIndex * 0x18);
+        entry = (T_fn_800BA140_entry *)&arg0->f18[lineIndex];
         if (arg0->f4 & 0x8000) {
             lineHeight = arg0->f30;
         } else {
@@ -1233,7 +1213,8 @@ u8 *fn_800BAA9C(Obj803EC724 *arg0, u8 *arg1) {
     if(lbl_8056FE78) ((Obj803EC750 *)lbl_8056FE78)->f4|=0x8000;
     p=arg1;
 loop:
-    line=(T_fn_800BB828_arg1 *)((u8*)arg0->f18+arg0->f84*0x18);
+    line=(T_fn_800BB828_arg1 *)&arg0->f18[arg0->f84];
+
     cur=(u8*)line->f0+arg0->f88*2;
     fn_800BB80C(arg0,line);
     if(arg0->f88>=arg0->f1C) {

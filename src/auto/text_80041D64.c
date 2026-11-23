@@ -5,20 +5,18 @@
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80041ED8_3_0 { u8 p0[0x4]; void*f4; } Vfn_80041ED8_3_0;
-typedef struct Vfn_80041ED8_2_0 { u8 p0[0xC]; void*fC; } Vfn_80041ED8_2_0;
-typedef struct Vfn_80041ED8_1_0 { u8 p0[0x4]; union { void*f4; void**f4_1; }; } Vfn_80041ED8_1_0;
-typedef struct Vfn_80041ED8_0 { u32 f0; u8 p4[0x8]; void*fC; } Vfn_80041ED8_0;
-typedef struct Vfn_80041ED8_2 { u8 p0[0x10]; s32 f10; } Vfn_80041ED8_2;
-typedef struct Vfn_80041ED8_4 { u8 p0[0x10]; s32 f10; s32 f14; } Vfn_80041ED8_4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_Obj803E5D78_2C_fC T_Obj803E5D78_2C_fC;
 typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 #define T_Obj803E5D78_2C_fC_MEMBERS \
-    u32 f0;
+    u32 f0; \
+    Vfn_80041ED8_3_0 **f4;
 struct T_Obj803E5D78_2C_fC { T_Obj803E5D78_2C_fC_MEMBERS };
 #define T_SetVec4_80031B38_p_MEMBERS \
     f32 f0; \
-    f32 f4;
+    f32 f4; \
+    f32 f8; \
+    f32 fC;
 struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 extern u32 lbl_803E5D58[4];
 extern u32 lbl_803E5D68[4];
@@ -45,11 +43,11 @@ M2C_UNK fn_8037D388(s32, s32, s32);
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(T_SetVec4_80031B38_p *p, f32 x, f32 y, f32 z, f32 w) { Obj803E5D78 *pT = (Obj803E5D78 *)p;
+static inline void SetVec4_80031B38(T_SetVec4_80031B38_p *p, f32 x, f32 y, f32 z, f32 w) {
     p->f0 = x;
     p->f4 = y;
-    pT->f8 = z;
-    pT->fC = w;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32_80048E44(u32 x) {
@@ -162,7 +160,7 @@ void fn_8004277C(Obj803E5D78 *,void*,void*);
 void fn_800429C0(Obj803E5D78 *,void*,f32*,s32);
 
 extern u8 lbl_8043BA58[]; typedef struct { f32 pos[4]; s32 time; s32 mode; } PathPt_80041ED8;
-f32 delta[4],axis[4];s32 off3;u8 *hdr3;u8 *pts3;int i3;s32 se,sf,sb;struct{s32 v;}sw;
+f32 delta[4],axis[4];s32 off3;T_Obj803E5D78_28 *hdr3;PathPt_80041ED8 *pts3;int i3;s32 se,sf,sb;struct{s32 v;}sw;
 
 u32 ix; f32 ax; u32 iy; f32 ay; u32 iz; f32 az;
 u32 jx; f32 bx; u32 jy; f32 by; u32 jz; f32 bz;
@@ -176,7 +174,7 @@ s32 sum;
 u32 closed;
 s32 offset;
 void *node; T_Obj803E5D78_2C *initial; T_Obj803E5D78_28 *header;
-struct {void *value;} data;
+struct {T_Obj803E5D78_2C *value;} data;
 u8 *points;
 f32 z,y,x;
 int i;
@@ -192,13 +190,13 @@ self->f78 = (u8 *)(fn_8037D2CC(lbl_8056FDA0,self->f70*24,0));
 if((void*)self->f78) {
 for(i=0;i<(s32)(cnt=self->f70);i++) {
 data.value=self->f2C;
-if(SwapU32_80048E44(((Vfn_80041ED8_0 *)(data.value))->f0) && i==(s32)cnt-1) {
-node=((Vfn_80041ED8_3_0 *)(((Vfn_80041ED8_2_0 *)(((Vfn_80041ED8_1_0 *)(((Vfn_80041ED8_0 *)(data.value))->fC))->f4))->fC))->f4;
+if(SwapU32_80048E44(data.value->f0) && i==(s32)cnt-1) {
+node=((T_Obj803E5D78_2C_fC *)data.value->fC)->f4[3]->f4;
 self->f74=node;
 az=((f32*)node)[2];siz=__lwbrx(&az,0);iz=siz;z=*(f32*)&iz;ay=((f32*)node)[1];siy=__lwbrx(&ay,0);iy=siy;y=*(f32*)&iy;ax=((f32*)node)[0];ix=__lwbrx(&ax,0);x=*(f32*)&ix;
 SetVec4_80031B38((T_SetVec4_80031B38_p *)(&((PathPt_80041ED8 *)self->f78)[i]),x,y,z,1.0f);
 } else {
-node=((Vfn_80041ED8_3_0 *)(((Vfn_80041ED8_1_0 *)(((Vfn_80041ED8_0 *)(data.value))->fC))->f4_1[i]))->f4;
+node=((T_Obj803E5D78_2C_fC *)data.value->fC)->f4[i]->f4;
 self->f74=node;
 bz=((f32*)node)[2];sjz=__lwbrx(&bz,0);jz=sjz;z=*(f32*)&jz;by=((f32*)node)[1];sjy=__lwbrx(&by,0);jy=sjy;y=*(f32*)&jy;bx=((f32*)node)[0];jx=__lwbrx(&bx,0);x=*(f32*)&jx;
 SetVec4_80031B38((T_SetVec4_80031B38_p *)(&((PathPt_80041ED8 *)self->f78)[i]),x,y,z,1.0f);
@@ -232,17 +230,17 @@ if(sf){for(;si<se;si+=8){sum+=((PathPt_80041ED8*)self->f78)[si].time;sum+=((Path
 }
 for(;si<(cnt=self->f70)-1;si++)sum+=((PathPt_80041ED8*)self->f78)[si].time;
 }
-elapsed=0;hdr3=(u8*)self->f28;hdr3=(u8*)(u32)hdr3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+elapsed=0;hdr3=self->f28;hdr3=(T_Obj803E5D78_28*)(u32)hdr3; /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
 for(i3=0,off3=0;i3<(s32)cnt-1;off3+=24,i3++){
-pts3=self->f78;
-elapsed+=((Vfn_80041ED8_2 *)(pts3+off3))->f10;
-if(((T_Obj803E5D78_28 *)hdr3)->f56<elapsed){
-segment=i3;elapsed-=((Vfn_80041ED8_2 *)(pts3+i3*24))->f10;break;}
+pts3=(PathPt_80041ED8*)self->f78;
+elapsed+=pts3[i3].time;
+if(hdr3->f56<elapsed){
+segment=i3;elapsed-=pts3[i3].time;break;}
 }
 offset=segment*24;
 points=self->f78;
 fn_803A1240(delta,points+(segment+1)*24,points+offset);
-length=fn_803A1194(delta);distance=length*(f32)(self->f28->f56-elapsed)/(f32)((Vfn_80041ED8_4 *)(self->f78+offset))->f10;
+length=fn_803A1194(delta);distance=length*(f32)(self->f28->f56-elapsed)/(f32)((PathPt_80041ED8 *)(self->f78+offset))->time;
 }
 offset=segment*24;
 points=self->f78;
@@ -267,7 +265,7 @@ fn_803A12B0(&self->f50,&self->f50,10.0f);
 fn_80378670(&self->f60,lbl_8043BA58,&self->f50,delta);
 fn_803A1100((s32)&self->f60,(s32)&self->f60);
 fn_803A12B0(&self->f60,&self->f60,10.0f);
-total=((Vfn_80041ED8_4 *)(self->f78+offset))->f14;
+total=((PathPt_80041ED8 *)(self->f78+offset))->mode;
 if(total==1)goto rotateEnd;if(total==2)goto rotatePlus;if(total==3)goto rotateMinus; /* goto ladder: a switch compiles to a different compare sequence */
 self->f48=0;self->f44=0;self->f40=0;return;
 rotatePlus:fn_800429C0(self,delta,(f32*)(&self->f60),0x4000);goto rotateEnd;

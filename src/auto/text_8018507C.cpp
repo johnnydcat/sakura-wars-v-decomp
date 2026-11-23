@@ -40,7 +40,8 @@ typedef struct T_fn_801875BC_entry T_fn_801875BC_entry;
     f32 f40; \
     s32 f44; \
     u8 p48[0x8]; \
-    struct S80362BB0_f120 *f50;
+    struct S80362BB0_f120 *f50; \
+    struct Obj804050C8_f48 f54;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0; \
@@ -208,7 +209,8 @@ void *fn_8018507C(Obj804050C8 *arg0, s32 arg1, s32 arg2) {
     arg0->f10 = ((u8 *)lbl_804050C8);
     arg0->f34.f0 = &lbl_804050C8[0xE];
     arg0->f0 = 0x53504D53;
-    arg0->f48 = (Obj804050C8_f48 *)((u8 *) lbl_8056FFBC + 0x54);
+    arg0->f48 = &lbl_8056FFBC->f54;
+
     arg0->f4C = 0;
     arg0->f78 = lbl_805732F8;
     arg0->f7C = lbl_805732F8;

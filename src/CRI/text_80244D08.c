@@ -123,8 +123,8 @@ HookCallback lbl_80461220 = {0};          /* +0x3E8 */
 HookCallback lbl_80461228 = {0};          /* +0x3F0 */
 s32 lbl_80461230[2] = {0};                /* +0x3F8 */
 s32 lbl_80461238[2] = {0};                /* +0x400: used by CRI/text_80232500.c */
-static inline void HookReportInvoke(void *report, void *message) {
-    ((void (*)(s32, void *))((S_HookReportInvoke_80244D08 *)report)->f0)(((S_HookReportInvoke_80244D08 *)report)->f4, message);
+static inline void HookReportInvoke(ReportHookBte *report, void *message) {
+    report->fn(report->arg, message);
 }
 
 static inline void HookReportSlot(HookState *state, const u8 *message) {    void fn_80249920(s32, M2C_UNK, s32, s32);
@@ -354,8 +354,8 @@ lbl_80460E3C++;
 }
 unlock=lbl_80460E50.fn;
 offset=arg0*8;
-entry=(HookCallback*)lbl_804611A0;
-M2C_FIELD(entry,void (**)(s32),offset)=arg1;
+entry=lbl_804611A0;
+*(void (**)(s32))((u8*)entry+offset)=arg1;
 entry=(HookCallback*)((u8*)entry+offset);
 entry->arg=arg2;
 if(unlock) {

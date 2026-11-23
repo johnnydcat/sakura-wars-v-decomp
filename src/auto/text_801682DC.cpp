@@ -30,7 +30,9 @@ struct T_lbl_8056FF90 { T_lbl_8056FF90_MEMBERS };
     void *f98;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
-    s32 f0;
+    s32 f0; \
+    u8 p4[0x4C]; \
+    s32 f50[1];
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 
 extern S80362BB0 *lbl_805709A0;
@@ -56,6 +58,8 @@ struct VModel : DelBase10 {
     virtual void slot0(); virtual void slot1(); virtual void slot2();
     virtual s32 slot3(s32);
     virtual void slot4();
+    u8 p14[0x30];
+    u8 f44[0x30];
 };
 
 extern T_lbl_8056FF88 *lbl_8056FF88;
@@ -132,7 +136,7 @@ void fn_801683D0(Obj80403520 *arg0) {
         model = ((VModel*)arg0->fBC);
         if (model != NULL) {
             model->slot4();
-            mtx = (u8 *) model + 0x44;
+            mtx = model->f44;
             if (((u32)arg0->fA4) & 0x10) {
                 bone = ((VModel*)arg0->fBC)->slot3(arg0->fC8);
             } else {
@@ -260,9 +264,9 @@ void *fn_80168818(Obj80403530 *arg0, s32 arg1, s32 arg2) {
     fn_800177E8(arg0);
     fn_8019A248((s32) arg0 + 0x34, arg2);
     arg0->f10 = lbl_80403530;
-    arg0->f34 = ((u8 *)lbl_80403530) + 0x38;
+    arg0->f34 = &lbl_80403530[14];
     arg0->f0 = 0x20315342;
-    p = (s32 *) ((u8 *) ((void *)lbl_8056FFBC) + 0x50);
+    p = lbl_8056FFBC->f50;
     arg0->f48 = (void * *)p;
     arg0->f4C = 0;
     *p = 0;
@@ -274,10 +278,6 @@ void fn_80168898(Obj80403530 *arg0) {
     arg0->f18 = (u32)(s32) (((s32)arg0->f18) | 0x80000000);
 }
 
-typedef struct T801688D0_e {
-    u8 p0[0x8];
-    s32 f8;
-} T801688D0_e;
 s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     void *fn_8000D760(s32);
     void *fn_80168DAC(void *);
@@ -306,7 +306,7 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     void *p;
     s32 list;
     u32 sizeB;
-    struct {void *p;} manager, storage;
+    struct {T_lbl_8056FF88 *p;} manager; struct {T_lbl_8056FF90 *p;} storage;
 
     bufA = NULL;
     bufB = NULL;
@@ -355,8 +355,8 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     fn_8037EDD0(lbl_8056FF90->f8, (s32)arg1, size);
     manager.p = lbl_8056FF88;
     storage.p = lbl_8056FF90;
-    list = ((T801688D0_e *)storage.p)->f8;
-    fn_80184E94(manager.p ? ((T_lbl_8056FF88 *)manager.p)->f98 : NULL, fn_800BE474(list, 1));
+    list = storage.p->f8;
+    fn_80184E94(manager.p ? manager.p->f98 : NULL, fn_800BE474(list, 1));
     fn_80184E94(lbl_8056FF88 ? lbl_8056FF88->f98 : NULL, fn_800BE474(list, 2));
     fn_80184E94(lbl_8056FF88 ? lbl_8056FF88->f98 : NULL, fn_800BE474(list, 3));
     p = fn_8000D760(0x7C);
@@ -366,7 +366,7 @@ s32 fn_801688D0(Obj80403530 *arg0, u32 *arg1) {
     arg1 = (u32 *)fn_800BE474((s32)arg1, 6);
     if (!fn_800AF6DC(arg0->f4C, (void *)fn_800BE474(list, 0), (s32)arg1)) goto fail;
     if (fn_800BE474(list, 1) && (lbl_8056FF88 ? lbl_8056FF88->f98 : NULL)) {
-        fn_8018401C(lbl_8056FF88 ? ((T_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f98 : NULL, fn_800BE474(list, 1));
+        fn_8018401C(lbl_8056FF88 ? (*(T_lbl_8056FF88 * const *)&lbl_8056FF88)->f98 : NULL, fn_800BE474(list, 1));
     } else {
         fn_8019DFC4(0);
         lbl_8056FFBC->f0 = 1;
@@ -408,13 +408,13 @@ void fn_80168D2C(void) {
     fn_800BE474(lbl_8056FF90->f8, 3);
 }
 
-void *fn_80168D3C(void *arg0, s32 arg1) {
+void *fn_80168D3C(Obj80403530 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_8019A2F0(&arg0->f34, 0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -424,8 +424,8 @@ void *fn_80168D3C(void *arg0, s32 arg1) {
 }
 
 void fn_80168DA4(s32 arg0, s32 arg1) {
-    void *fn_80168D3C(void *, s32);
-    fn_80168D3C((void *) (arg0 - 0x34), arg1);
+    void *fn_80168D3C(Obj80403530 *, s32);
+    fn_80168D3C((Obj80403530 *)(arg0 - 0x34), arg1);
 }
 
 void *fn_80168DAC(void *);

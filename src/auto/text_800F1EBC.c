@@ -1,5 +1,6 @@
 /* Functions from 0x800F1EBC to 0x800F2020, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F83B0: vtable lbl_803F83B0 (auto/text_800F1EBC.c) */
 #define Obj803F83B0_MEMBERS \
@@ -20,7 +21,7 @@ s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 s32 fn_800F055C(void);
 s32 fn_800F1F00(Obj803F83B0 *arg0, Obj803F83B0 *arg1);
-M2C_UNK fn_800F1F30(void *arg0, s32 arg1);
+M2C_UNK fn_800F1F30(Obj80406E20 *arg0, s32 arg1);
 void fn_800F1FA8(s32 arg0);
 M2C_UNK fn_801A47CC(s32);
 M2C_UNK fn_801B7410(void *);
@@ -78,7 +79,7 @@ void *fn_800F1EBC(T_fn_800F1EBC_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
     arg0->f10 = ((u8 *)lbl_803F83B0);
-    arg0->f34 = ((u8 *)lbl_803F83B0) + 0x38;
+    arg0->f34 = &lbl_803F83B0[14];
     return arg0;
 }
 
@@ -95,15 +96,15 @@ s32 fn_800F1F00(Obj803F83B0 *arg0, Obj803F83B0 *arg1) {
     return fn_801A7E28((s32)arg0, (s32)arg1);
 }
 
-M2C_UNK fn_800F1F30(void *arg0, s32 arg1) {
+M2C_UNK fn_800F1F30(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {

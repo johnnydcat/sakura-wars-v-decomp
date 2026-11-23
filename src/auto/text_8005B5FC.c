@@ -8,12 +8,12 @@
     u8 p8[0xC]; \
     u32 f14; \
     u8 p18[0x14]; \
-    f32 *f2C;
+    struct Obj803E6D38_f2C *f2C;
 typedef struct Obj803E6D38 { Obj803E6D38_MEMBERS } Obj803E6D38;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E6D38_f2C Obj803E6D38_f2C;
 #define Obj803E6D38_f2C_MEMBERS \
-    u8 p0[0xC]; \
+    f32 f0[3]; \
     u32 fC; \
     u32 f10;
 struct Obj803E6D38_f2C { Obj803E6D38_f2C_MEMBERS };
@@ -93,7 +93,7 @@ void *fn_8005B5FC(Obj803E6D38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E6D38;
-    raw = ((Obj803E6D38_f2C *)arg0->f2C)->fC;
+    raw = arg0->f2C->fC;
     type = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (type == 5 || type == 6) {
         arg0->f0 |= 1;
@@ -149,8 +149,8 @@ void fn_8005B788(Obj803E6D38 *arg0, void *arg1, f32 scale) {
     if (!(arg0->f0 & 0x10000000) || (arg0->f0 & 1)) return;
     {
         
-        ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&arg0->f2C[0]), SwapF32p_8004747C(&arg0->f2C[1]), SwapF32p_8004747C(&arg0->f2C[2]));
-        fn_80022F6C(arg0, arg1, ABDA_SWAP32(((Obj803E6D38_f2C *)arg0->f2C)->fC), vec, 0);
+        ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&arg0->f2C->f0[0]), SwapF32p_8004747C(&arg0->f2C->f0[1]), SwapF32p_8004747C(&arg0->f2C->f0[2]));
+        fn_80022F6C(arg0, arg1, ABDA_SWAP32(arg0->f2C->fC), vec, 0);
     }
 }
 
@@ -160,9 +160,9 @@ void fn_8005B84C(Obj803E6D38 *arg0, void *arg1, f32 scale) {
     u32 raw1;
     u32 raw2;
     if (arg0->f0 & 0x10000000) {
-        ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&arg0->f2C[0]), SwapF32p_8004747C(&arg0->f2C[1]), SwapF32p_8004747C(&arg0->f2C[2]));
-        raw2 = ((Obj803E6D38_f2C *)arg0->f2C)->f10;
-        raw1 = ((Obj803E6D38_f2C *)arg0->f2C)->fC;
+        ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&arg0->f2C->f0[0]), SwapF32p_8004747C(&arg0->f2C->f0[1]), SwapF32p_8004747C(&arg0->f2C->f0[2]));
+        raw2 = arg0->f2C->f10;
+        raw1 = arg0->f2C->fC;
         fn_800230DC(arg0, arg1, ABDA_SWAP32(raw1), vec, ABDA_SWAP32(raw2));
     }
 }

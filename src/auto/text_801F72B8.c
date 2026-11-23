@@ -614,10 +614,6 @@ void fn_801F7FE8(Obj80409738 *arg0){
 }
 #pragma global_optimizer reset
 
-typedef struct V_fn_801F8238_arg0 {
-    u8 p0[0x14];
-    f32 f14;
-} V_fn_801F8238_arg0;
 void fn_801F8238(S801F7ACC *arg0) {
 s32 fn_80095D1C(s32);
 s32 fn_801E9438(s32,s32);
@@ -643,7 +639,7 @@ if(&v.obj!=NULL) { obj=v.obj; if(obj) {count=obj->f8-1; obj->f8=count; if(count=
 break;
 }
 if(arg0->f24==0) value=arg0->f14;
-else if(arg0->f24==1) value=(s32)((V_fn_801F8238_arg0 *)arg0)->f14;
+else if(arg0->f24==1) value=(s32)arg0->f14_f;
 else value=0;
 fn_801E5770(manager,arg0->f294->f14,value);
 fn_801E9400(manager,4,1);
@@ -841,7 +837,7 @@ void fn_801F8924(S801F7ACC *arg0) {
     if (arg0->f24 == 0) {
         value = arg0->f14;
     } else if (arg0->f24 == 1) {
-        value = (s32) ((V_fn_801F8238_arg0 *)arg0)->f14;
+        value = (s32) arg0->f14_f;
     } else {
         value = 0;
     }
@@ -904,7 +900,7 @@ void fn_801F8A74(S801F7ACC *arg0) {
     if (arg0->f24 == 0) {
         value = arg0->f14;
     } else if (arg0->f24 == 1) {
-        value = (s32) ((V_fn_801F8238_arg0 *)arg0)->f14;
+        value = (s32) arg0->f14_f;
     } else {
         value = 0;
     }
@@ -1279,7 +1275,7 @@ void fn_801F932C(S801F7ACC *arg0) {
     if (arg0->f24 == 0) {
         value = arg0->f14;
     } else if (arg0->f24 == 1) {
-        value = (s32) ((V_fn_801F8238_arg0 *)arg0)->f14;
+        value = (s32) arg0->f14_f;
     } else {
         value = 0;
     }

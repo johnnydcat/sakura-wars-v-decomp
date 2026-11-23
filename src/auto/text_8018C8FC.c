@@ -31,7 +31,7 @@ void *fn_8018C8FC(Obj80405448 *arg0) {
 
     fn_801BE204(arg0);
     arg0->f10 = ((u8 *)lbl_80405448);
-    arg0->f34 = ((u8 *)lbl_80405448) + 0x38;
+    arg0->f34 = &lbl_80405448[14];
     arg0->f0 = 0x434B5441;
     fn_801B1148((s32)arg0->f4C, 0x24, 0, -1);
     return arg0;
@@ -52,12 +52,12 @@ M2C_UNK fn_8018C97C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void *p;
+    Obj80405448 *p;
 
-    p = (void *) arg0;
+    p = (Obj80405448 *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            fn_8019A2F0((char *) p + 0x34, 0);
+            fn_8019A2F0(&p->f34, 0);
             fn_80017824(p, 0);
         }
         if (arg1 > 0) {

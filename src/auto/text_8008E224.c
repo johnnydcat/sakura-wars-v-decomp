@@ -7,13 +7,14 @@
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T8008E31C_str { T8008E31C_str_MEMBERS } T8008E31C_str;
+typedef struct Pair { s32 hi,lo; } Pair;
 /* S8008E634: first parameter of fn_8008E634, fn_8008E838, fn_8008EC04 */
 #define S8008E634_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x2C]; \
     s32 f34; \
-    f32 f38; \
+    union { f32 f38; struct Pair *f38_p; }; \
     f32 f3C; \
     u8 p40[0x18]; \
     s32 f58; \
@@ -30,7 +31,9 @@ typedef struct T_lbl_8043B210 T_lbl_8043B210;
     u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-extern const u32 lbl_803EA4A0[];
+typedef struct { u32 a, b, c; } Ptmf_8008ED1C;
+typedef struct { u32 id; u32 name; Ptmf_8008ED1C fn; } Ent_8008ED1C;
+extern const Ent_8008ED1C lbl_803EA4A0[];
 extern u32 lbl_803EA52C[];
 extern u32 lbl_803EA538[];
 extern u32 lbl_803EA548[];
@@ -351,7 +354,6 @@ void fn_8008EB50(Obj803EA568 *arg0) {
 }
 
 void fn_8008EC04(S8008E634 *arg0) {
-typedef struct Pair { s32 hi,lo; } Pair;
 typedef union Word { u64 v; s32 i[2]; f32 f[2]; } Word;
 u64 fn_803ADAB8(Pair *,s32);
 void fn_80094E5C(void *,s32,s32 *);
@@ -367,7 +369,7 @@ f32 value;
 Pair *p;
 switch(arg0->f58) {
 case 0:
-p=M2C_FIELD(arg0,Pair **,0x38); src.hi=p->hi; src.lo=p->lo;
+p=arg0->f38_p; src.hi=p->hi; src.lo=p->lo;
 a.v=fn_803ADAB8(&src,lbl_8056F394); id=a.i[1];
 b.v=fn_803ADAB8(&src,lbl_8056F3A0); value=b.f[1];
 c.v=fn_803ADAB8(&src,lbl_8056F3AC);
@@ -381,8 +383,6 @@ case 1: zero=0; fn_8009429C(arg0,&zero); break;
 
 /* ---- text_8008ED1C.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */
 
-typedef struct { u32 a, b, c; } Ptmf_8008ED1C;
-typedef struct { u32 id; u32 name; Ptmf_8008ED1C fn; } Ent_8008ED1C;
 
 extern char lbl_8056F368[];
 extern char lbl_8056F370[];
@@ -408,7 +408,15 @@ extern void fn_80093DC0();
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") u32 lbl_803EA488[0x3] = { 0x42474D56, 0x6F6C756D, 0x65000000 };
 __declspec(section ".data") u32 lbl_803EA494[0x3] = { 0x42474D4C, 0x6F616450, 0x6C617900 };
-__declspec(section ".data") const u32 lbl_803EA4A0[0x23] = { 0x3, (u32)&lbl_8056F368, 0x0, 0x0, 0x0, 0x1201000, (u32)&lbl_8056F370, 0x0, 0x0, 0x0, 0x1201001, (u32)&lbl_8056F378, 0x0, 0x0, 0x0, 0x1201002, (u32)&lbl_803EA488, 0x0, 0x0, 0x0, 0x1201003, (u32)&lbl_8056F380, 0x0, 0x0, 0x0, 0x1201004, (u32)&lbl_803EA494, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F388, 0x0, 0x0, 0x0 };
+__declspec(section ".data") const Ent_8008ED1C lbl_803EA4A0[7] = {
+    { 0x3, (u32)&lbl_8056F368, { 0x0, 0x0, 0x0 } },
+    { 0x1201000, (u32)&lbl_8056F370, { 0x0, 0x0, 0x0 } },
+    { 0x1201001, (u32)&lbl_8056F378, { 0x0, 0x0, 0x0 } },
+    { 0x1201002, (u32)&lbl_803EA488, { 0x0, 0x0, 0x0 } },
+    { 0x1201003, (u32)&lbl_8056F380, { 0x0, 0x0, 0x0 } },
+    { 0x1201004, (u32)&lbl_803EA494, { 0x0, 0x0, 0x0 } },
+    { 0x0, (u32)&lbl_8056F388, { 0x0, 0x0, 0x0 } }
+};
 __declspec(section ".data") u32 lbl_803EA52C[0x3] = { 0x42474D20, 0x4572726F, 0x72000000 };
 __declspec(section ".data") u32 lbl_803EA538[0x4] = { 0x506C6179, 0x2042474D, 0x20457272, 0x6F720000 };
 __declspec(section ".data") u32 lbl_803EA548[0x4] = { 0x4C6F6164, 0x2042474D, 0x20457272, 0x6F720000 };
@@ -424,13 +432,13 @@ static Ptmf_8008ED1C lbl_803EA5E4 = { 0x0, 0xFFFFFFFF, (u32)fn_8008EB50 };
 extern const Ptmf_8008ED1C lbl_803C9750;
 
 void fn_8008ED1C(void) {
-    ((Ent_8008ED1C *)lbl_803EA4A0)[0].fn = lbl_803EA5A8;
-    ((Ent_8008ED1C *)lbl_803EA4A0)[1].fn = lbl_803EA5B4;
-    ((Ent_8008ED1C *)lbl_803EA4A0)[2].fn = lbl_803EA5C0;
-    ((Ent_8008ED1C *)lbl_803EA4A0)[3].fn = lbl_803EA5CC;
-    ((Ent_8008ED1C *)lbl_803EA4A0)[4].fn = lbl_803EA5D8;
-    ((Ent_8008ED1C *)lbl_803EA4A0)[5].fn = lbl_803EA5E4;
-    ((Ent_8008ED1C *)lbl_803EA4A0)[6].fn = lbl_803C9750;
+    *(Ptmf_8008ED1C *)&lbl_803EA4A0[0].fn = lbl_803EA5A8;
+    *(Ptmf_8008ED1C *)&lbl_803EA4A0[1].fn = lbl_803EA5B4;
+    *(Ptmf_8008ED1C *)&lbl_803EA4A0[2].fn = lbl_803EA5C0;
+    *(Ptmf_8008ED1C *)&lbl_803EA4A0[3].fn = lbl_803EA5CC;
+    *(Ptmf_8008ED1C *)&lbl_803EA4A0[4].fn = lbl_803EA5D8;
+    *(Ptmf_8008ED1C *)&lbl_803EA4A0[5].fn = lbl_803EA5E4;
+    *(Ptmf_8008ED1C *)&lbl_803EA4A0[6].fn = lbl_803C9750;
 }
 
 #pragma force_active on
