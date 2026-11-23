@@ -45,8 +45,6 @@ typedef struct Obj803FACE4_f2C Obj803FACE4_f2C;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_GetActorAnimationA9B8_entry T_GetActorAnimationA9B8_entry;
-typedef struct T_GetActorEffectId17888_entry T_GetActorEffectId17888_entry;
 typedef struct T_fn_801056B0_obj T_fn_801056B0_obj;
 typedef struct T_GetActorAnimationA9B8_ret T_GetActorAnimationA9B8_ret;
 #define Obj803FAD10_f8C_MEMBERS \
@@ -90,17 +88,6 @@ struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_GetActorAnimationA9B8_entry_MEMBERS \
-    void *f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_GetActorAnimationA9B8_entry { T_GetActorAnimationA9B8_entry_MEMBERS };
-#define T_GetActorEffectId17888_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_GetActorEffectId17888_entry { T_GetActorEffectId17888_entry_MEMBERS };
 #define T_fn_801056B0_obj_MEMBERS \
     u8 p0[0xA4]; \
     u32 fA4; \
@@ -311,12 +298,12 @@ M2C_UNK fn_8018DBE0(void *);
 static inline void *GetActorAnimationA9B8(S_GetActorAnimationA9B8_80104E44 *owner,s32 id,s32 variant) {
 u32 index;
 Obj803EC3F8 *data;
-T_GetActorAnimationA9B8_entry *entry;
+Obj803EC3F8_entry *entry;
 if(!owner->f21C) return 0;
 index=fn_801B2D10(owner,id);
 data=owner->f21C;
 if(index>=data->f18->f8) entry=0;
-else entry=(T_GetActorAnimationA9B8_entry *)(data->f1C+index*12);
+else entry=&data->f1C[index];
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
 return (u8*)entry->f0+(u8)variant*40;
@@ -327,12 +314,12 @@ return 0;
 static inline s32 GetActorEffectId17888(S_GetActorAnimationA9B8_80104E44 *owner, s32 id, u32 n) {
     u32 index;
     Obj803EC3F8 *data;
-    T_GetActorEffectId17888_entry *entry;
+    Obj803EC3F8_entry *entry;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     data = owner->f21C;
     if (index >= data->f18->f8) entry = 0;
-    else entry = (T_GetActorEffectId17888_entry *)(data->f1C + index * 12);
+    else entry = &data->f1C[index];
     if (entry) {
         if (entry->f9 <= n) return 0;
         return entry->f4 + n * 12;
@@ -409,7 +396,7 @@ s32 fn_80104FE8(Obj803FAD10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4;
     u32 temp_r3;
     Obj803EC3F8 *temp_r5;
-    T_GetActorEffectId17888_entry *var_r3_2;
+    Obj803EC3F8_entry *var_r3_2;
     void *result;
 
     if (arg0->f4 & 0x40000000) return 0;
@@ -437,7 +424,7 @@ s32 fn_80104FE8(Obj803FAD10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (temp_r3 >= temp_r5->f18->f8) {
                     var_r3_2 = NULL;
                 } else {
-                    var_r3_2 = (T_GetActorEffectId17888_entry *)((char *) temp_r5->f1C + temp_r3 * 0xC);
+                    var_r3_2 = (&temp_r5->f1C[temp_r3]);
                 }
                 if (var_r3_2 != NULL) {
                     if (var_r3_2->f9 == 0) {

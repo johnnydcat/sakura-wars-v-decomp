@@ -31,7 +31,6 @@ typedef struct Obj803FF628_f4D4 Obj803FF628_f4D4;
 typedef struct Obj803FF628_f238 Obj803FF628_f238;
 typedef struct S8019F2E8_f4 S8019F2E8_f4;
 typedef struct Obj803FF628_f4D8 Obj803FF628_f4D8;
-typedef struct T_fn_80132C2C_entry T_fn_80132C2C_entry;
 typedef struct T_fn_8013397C_p T_fn_8013397C_p;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x8]; \
@@ -92,12 +91,6 @@ struct S8019F2E8_f4 { S8019F2E8_f4_MEMBERS };
     u8 pA8[0x3AC]; \
     u32 f454;
 struct Obj803FF628_f4D8 { Obj803FF628_f4D8_MEMBERS };
-#define T_fn_80132C2C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_80132C2C_entry { T_fn_80132C2C_entry_MEMBERS };
 #define T_fn_8013397C_p_MEMBERS \
     u8 p0[0x4CC]; \
     s32 f4CC;
@@ -276,7 +269,7 @@ Obj803FF628 *arg0 =self;
 s32 count;
 void **list;
 s32 i;
-void *effect; T_fn_80132C2C_entry *entry; Obj803EC3F8 *data; Obj803FF628_f4D4 *obj;
+void *effect; Obj803EC3F8_entry *entry; Obj803EC3F8 *data; Obj803FF628_f4D4 *obj;
 s32 resource;
 u32 index,mask;
 struct { s32 value; } bit;
@@ -326,7 +319,7 @@ if(!arg0->f21C)resource=0;
 else{
 index=fn_801B2D10(arg0,0x43);data=(arg0->f21C);
 if(index>=data->f18->f8)entry=0;
-else entry=(T_fn_80132C2C_entry *)(data->f1C+index*12);
+else entry=&data->f1C[index];
 if(entry){if(entry->f9<=1)resource=0;else resource=entry->f4+12;}
 else resource=0;
 }
@@ -367,7 +360,7 @@ if(!arg0->f21C)resource=0;
 else{
 index=fn_801B2D10(arg0,0x43);data=(arg0->f21C);
 if(index>=data->f18->f8)entry=0;
-else entry=(T_fn_80132C2C_entry *)(data->f1C+index*12);
+else entry=&data->f1C[index];
 if(entry){if(entry->f9<=1)resource=0;else resource=entry->f4+12;}
 else resource=0;
 }
@@ -626,7 +619,7 @@ void fn_80133688(Obj803FF628 *arg0) {
     M2C_UNK fn_801B4100(s32, s32, s32);
     
     Obj803EC3F8 *temp_r5;
-    T_fn_80132C2C_entry *var_r3;
+    Obj803EC3F8_entry *var_r3;
     void *p;
     u32 temp_r3;
     s32 var_r4;
@@ -638,9 +631,9 @@ void fn_80133688(Obj803FF628 *arg0) {
             temp_r3 = fn_801B2D10(arg0, 0x43);
             temp_r5 = arg0->f21C;
             if (temp_r3 >= temp_r5->f18->f8) {
-                var_r3 = (T_fn_80132C2C_entry *)NULL;
+                var_r3 = (Obj803EC3F8_entry *)NULL;
             } else {
-                var_r3 = (T_fn_80132C2C_entry *)(temp_r5->f1C + temp_r3 * 0xC);
+                var_r3 = &temp_r5->f1C[temp_r3];
             }
             if (var_r3 != NULL) {
                 if (var_r3->f9 == 0) {

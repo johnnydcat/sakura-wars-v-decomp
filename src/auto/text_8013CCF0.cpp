@@ -18,7 +18,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 typedef struct T_fn_8013CE0C_other T_fn_8013CE0C_other;
 typedef struct T_fn_8013D074_temp_r5_2 T_fn_8013D074_temp_r5_2;
 typedef struct T_fn_8013D074_temp_r5_2_f18 T_fn_8013D074_temp_r5_2_f18;
@@ -54,12 +53,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x48]; \
     s32 f48;
 struct T_lbl_8056FF88_f9C { T_lbl_8056FF88_f9C_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 #define T_fn_8013CE0C_other_MEMBERS \
     u8 p0[0x60]; \
     u32 f60; \
@@ -229,15 +222,15 @@ f32 fn_8039DFA8(s32);
 #pragma push
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013CCF0 *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
-    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
+    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
@@ -373,7 +366,7 @@ s32 sum;
     T_lbl_8056FF88_f9C *temp_r3;
     T_lbl_8056FF88_f9C *temp_r3_3;
     T_fn_8013D074_temp_r5_2 *temp_r5_2;
-    T_SelValue8013AC4C_entry *var_r3;
+    Obj803EC3F8_entry *var_r3;
     Obj80406E20V *obj = (Obj80406E20V *)arg0;
 
     fn_803ABC68(arg0);
@@ -426,7 +419,7 @@ if(!(arg0->f4D4<(-2.0f))) return;
                 if (temp_r3_2 >= (u32) temp_r5_2->f18->f8) {
                     var_r3 = 0;
                 } else {
-                    var_r3 = (T_SelValue8013AC4C_entry *)(temp_r5_2->f1C + (temp_r3_2 * 0xC));
+                    var_r3 = (Obj803EC3F8_entry *)((u8 *)temp_r5_2->f1C + temp_r3_2 * 12);
                 }
                 if (var_r3 != 0) {
                     if ((s32) var_r3->f9 == 0) {

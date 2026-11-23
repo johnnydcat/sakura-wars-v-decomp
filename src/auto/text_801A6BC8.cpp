@@ -161,7 +161,8 @@ struct TrackObj {
     f32 f10[3][4];
 };
 
-/* Obj80406490 as this unit uses it (include/cls/Obj80406490.h has the slot arrays as padding): three tracks
+/* Obj80406490 as this unit uses it, with the track/model pointers typed as this unit's C++ views (the shared header
+ * include/cls/Obj80406490.h types them as the C class structs f5C[3]/f68[3]/f74[3][12]): three tracks
  * (objects of vtable lbl_803E50A0), their models and matrices */
 typedef struct Obj80406490_801A6BC8 {
     Obj803DFE00_MEMBERS

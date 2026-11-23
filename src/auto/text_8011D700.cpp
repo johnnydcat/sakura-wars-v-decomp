@@ -84,7 +84,6 @@ typedef struct T_fn_8011EFA0_obj T_fn_8011EFA0_obj;
 typedef struct T_fn_8011EFA0_obj_f46C T_fn_8011EFA0_obj_f46C;
 typedef struct T_fn_8011F1A8_item T_fn_8011F1A8_item;
 typedef struct T_fn_8011F1A8_item_f46C T_fn_8011F1A8_item_f46C;
-typedef struct T_fn_8011F1A8_entry T_fn_8011F1A8_entry;
 #define Obj803FD7E0_f4C_MEMBERS \
     u8 p0[0x1B4]; \
     s32 f1B4; \
@@ -186,12 +185,6 @@ struct T_fn_8011F1A8_item { T_fn_8011F1A8_item_MEMBERS };
     u8 p0[0xB0]; \
     u32 fB0;
 struct T_fn_8011F1A8_item_f46C { T_fn_8011F1A8_item_f46C_MEMBERS };
-#define T_fn_8011F1A8_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8011F1A8_entry { T_fn_8011F1A8_entry_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* Obj803FD888: vtable lbl_803FD888 (auto/text_8011D700.c) */
@@ -585,7 +578,7 @@ static inline void *GetAnim_8011DEB4(S_GetAnim_8011DEB4_8011D700 *owner,s32 id,s
     index=fn_801B2D10(owner,id);
     data=owner->f21C;
     if(index>=data->f18->f8) entry=0;
-    else entry=(T_GetAnim_8011DEB4_entry *)(data->f1C+index*12);
+    else entry=(T_GetAnim_8011DEB4_entry *)&data->f1C[index];
     if(entry) {
         if((u8)variant>=entry->f8) return 0;
         return entry->f0+(u8)variant*40;
@@ -600,7 +593,7 @@ static inline s32 GetRes_8011DEB4(S_GetAnim_8011DEB4_8011D700 *owner,s32 id,u32 
     index=fn_801B2D10(owner,id);
     data=owner->f21C;
     if(index>=data->f18->f8) entry=0;
-    else entry=(T_GetRes_8011DEB4_entry *)(data->f1C+index*12);
+    else entry=(T_GetRes_8011DEB4_entry *)&data->f1C[index];
     if(entry) {
         if(entry->f9<=k) return 0;
         return (s32)(entry->f4+k*12);
@@ -715,7 +708,7 @@ u32 index_=fn_801B2D10(own1e,68);
 Obj803EC3F8 *data_ = (Obj803EC3F8 *)own1e->f21C;
 T_GetRes_8011DEB4_entry *entry_;
 if(index_>=data_->f18->f8) entry_=0;
-else entry_=(T_GetRes_8011DEB4_entry *)(data_->f1C+index_*12);
+else entry_=(T_GetRes_8011DEB4_entry *)&data_->f1C[index_];
 if(entry_) {
 if(entry_->f9<=0) resource=0;
 else resource=(s32)(entry_->f4+0*12);
@@ -768,7 +761,7 @@ u32 index_=fn_801B2D10(owner2,68);
 Obj803EC3F8 *data_ = owner2->f21C;
 T_GetRes_8011DEB4_entry *entry_;
 if(index_>=data_->f18->f8) entry_=0;
-else entry_=(T_GetRes_8011DEB4_entry *)(data_->f1C+index_*12);
+else entry_=(T_GetRes_8011DEB4_entry *)&data_->f1C[index_];
 if(entry_) {
 if(entry_->f9<=0) resource=0;
 else resource=(s32)(entry_->f4+0*12);
@@ -1022,7 +1015,7 @@ fn_801AF724((void*)obj,arg0->f4C->f90,actor->f90,1,1,base+scale*(fn_80377728((vo
 void fn_8011F1A8(Obj803FD698 *arg0) {
  M2C_UNK fn_801B3688(s32,s32);
  M2C_UNK fn_801B3040(void*,s32,s32);
- Obj80406808 *obj; Obj803EC3F8 *table; T_fn_8011F1A8_entry *entry; void *result;
+ Obj80406808 *obj; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; void *result;
  void **items;
  T_fn_8011F1A8_item_f46C *child; T_fn_8011F1A8_item *item;
  T_fn_8011F1A8_item_f46C *child2; T_fn_8011F1A8_item *item2;
@@ -1049,7 +1042,7 @@ void fn_8011F1A8(Obj803FD698 *arg0) {
  index=fn_801B2D10(obj,0x21);
  table=obj->f21C;
  if(index>=table->f18->f8) entry=0;
- else entry=(T_fn_8011F1A8_entry *)(table->f1C+index*12);
+ else entry=&table->f1C[index];
  if(entry) {
  if(entry->f9<=1) value=0;
  else value=entry->f4+12;
@@ -1062,7 +1055,7 @@ void fn_8011F1A8(Obj803FD698 *arg0) {
  index=fn_801B2D10(obj,0x21);
  table=obj->f21C;
  if(index>=table->f18->f8) entry=0;
- else entry=(T_fn_8011F1A8_entry *)(table->f1C+index*12);
+ else entry=&table->f1C[index];
  if(entry) {
  if(entry->f9<=1) value=0;
  else value=entry->f4+12;

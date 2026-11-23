@@ -22,7 +22,7 @@ struct Obj803E71D0_f38;
     s32 fDC; \
     struct Obj803E71D0 *fE0; \
     struct Obj803E71D0 *fE4; \
-    void *fE8; \
+    struct Obj803E71D0 *fE8;   /* previous sibling */ \
     struct Obj803E71D0 *fEC; \
     s32 fF0; \
     union { s32 fF4; u8 fF4_b; }; \
@@ -146,7 +146,7 @@ typedef struct Obj803E7410 { Obj803E7410_MEMBERS } Obj803E7410;
     s32 fDC; \
     struct Obj803E71D0 *fE0; \
     struct Obj803E71D0 *fE4; \
-    void *fE8; \
+    struct Obj803E71D0 *fE8;   /* previous sibling */ \
     struct Obj803E71D0 *fEC; \
     s32 fF0; \
     f32 fF4; \

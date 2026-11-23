@@ -32,7 +32,6 @@ typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803FBF70_f4C_f238 Obj803FBF70_f4C_f238;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_8010F954_entry T_fn_8010F954_entry;
 typedef struct T_fn_8010F954_obj T_fn_8010F954_obj;
 typedef struct T_fn_8010FAB0_p T_fn_8010FAB0_p;
 typedef struct T_fn_801101E0_obj T_fn_801101E0_obj;
@@ -78,12 +77,6 @@ struct Obj803FBF70_f4C_f238 { Obj803FBF70_f4C_f238_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_8010F954_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8010F954_entry { T_fn_8010F954_entry_MEMBERS };
 #define T_fn_8010F954_obj_MEMBERS \
     u8 p0[0xE8]; \
     u32 fE8; \
@@ -262,7 +255,7 @@ void *fn_8010F954(Obj803FBFC4 *arg0) {
     Obj803EC3F8 *table;
     u32 index;
     s32 value;
-    T_fn_8010F954_entry *entry;
+    Obj803EC3F8_entry *entry;
     T_fn_8010F954_obj *obj;
     Obj80406808 *owner;
     void *pos;
@@ -274,7 +267,7 @@ void *fn_8010F954(Obj803FBFC4 *arg0) {
     index=fn_801B2D10(arg0,0x43);
     table=arg0->f21C;
     if(index>=table->f18->f8) entry=0;
-    else entry=(T_fn_8010F954_entry *)(table->f1C+index*12);
+    else entry=&table->f1C[index];
     if(entry) {
     if(entry->f9==0) value=0;
     else value=entry->f4;
@@ -446,7 +439,7 @@ void fn_8010FE50(Obj803FBF70 *arg0) {
     s32 value;
     s32 index;
     s32 flag;
-    T_fn_8010F954_entry *entry;
+    Obj803EC3F8_entry *entry;
     Obj803EC3F8 *table;
     Obj803FBF70_f4C *obj;
     void *res;
@@ -487,7 +480,7 @@ void fn_8010FE50(Obj803FBF70 *arg0) {
                     if ((u32) index >= table->f18->f8) {
                         entry = 0;
                     } else {
-                        entry = (T_fn_8010F954_entry *)(table->f1C + index * 0xC);
+                        entry = &table->f1C[index];
                     }
                     if (entry != NULL) {
                         if (entry->f9 == 0) {
@@ -686,9 +679,9 @@ static inline void *LookupEntry_8011052C(S_GetParam_8011052C_8010F954 *obj, s32 
     return (u8 *) table->f1C + index * 12;
 }
 static inline s32 GetParam_8011052C(S_GetParam_8011052C_8010F954 *obj, s32 id) {
-    T_fn_8010F954_entry *entry;
+    Obj803EC3F8_entry *entry;
     if (obj->f21C == NULL) return 0;
-    entry = (T_fn_8010F954_entry *)LookupEntry_8011052C(obj, id);
+    entry = (Obj803EC3F8_entry *)LookupEntry_8011052C(obj, id);
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;

@@ -27,7 +27,6 @@ typedef struct Obj803F9588_f4C Obj803F9588_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_800FB234_temp_r3 T_fn_800FB234_temp_r3;
-typedef struct T_fn_800FB288_entry T_fn_800FB288_entry;
 typedef struct T_fn_800FB44C_temp_r3_2 T_fn_800FB44C_temp_r3_2;
 typedef struct T_fn_800FB44C_temp_r3_3 T_fn_800FB44C_temp_r3_3;
 #define T_lbl_8056FF68_MEMBERS \
@@ -73,12 +72,6 @@ struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
     u8 p0[0x48]; \
     s32 f48;
 struct T_fn_800FB234_temp_r3 { T_fn_800FB234_temp_r3_MEMBERS };
-#define T_fn_800FB288_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_800FB288_entry { T_fn_800FB288_entry_MEMBERS };
 #define T_fn_800FB44C_temp_r3_2_MEMBERS \
     u8 p0[0x94]; \
     s32 f94;
@@ -302,7 +295,7 @@ s32 fn_800FB288(Obj803F95E8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 value;
     u32 index;
     Obj803EC3F8 *table;
-    T_fn_800FB288_entry *entry;
+    Obj803EC3F8_entry *entry;
     void *r;
 
     if (arg0->f4 & 0x40000000) {
@@ -331,7 +324,7 @@ s32 fn_800FB288(Obj803F95E8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (index >= table->f18->f8) {
                     entry = NULL;
                 } else {
-                    entry = (T_fn_800FB288_entry *)(table->f1C + index * 12);
+                    entry = &table->f1C[index];
                 }
                 if (entry != NULL) {
                     if (entry->f9 == 0) {
@@ -395,7 +388,7 @@ T_fn_800FB44C_temp_r3_2 *temp_r3_2;
     T_fn_800FB44C_temp_r3_3 *temp_r3_3;
     T_fn_800FB44C_temp_r3_3 *temp_r3_4;
     Obj803EC3F8 *temp_r5;
-    T_fn_800FB288_entry *var_r3;
+    Obj803EC3F8_entry *var_r3;
 
     fn_803ABC68(arg0);
     if (!(((s32)arg0->f4) & 0x40000000)) {
@@ -410,7 +403,7 @@ T_fn_800FB44C_temp_r3_2 *temp_r3_2;
                         if (temp_r3 >= (u32) ((s32)temp_r5->f18->f8)) {
                             var_r3 = NULL;
                         } else {
-                            var_r3 = (T_fn_800FB288_entry *)(temp_r5->f1C + (temp_r3 * 0xC));
+                            var_r3 = (&temp_r5->f1C[temp_r3]);
                         }
                         if (var_r3 != NULL) {
                             if ((s32) var_r3->f9 == 0) {

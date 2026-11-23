@@ -49,7 +49,6 @@ typedef struct Obj803FB5E0_f46C Obj803FB5E0_f46C;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_80108950_entry T_fn_80108950_entry;
 typedef struct T_fn_80108E04_data T_fn_80108E04_data;
 typedef struct T_fn_80108E04_data_f18 T_fn_80108E04_data_f18;
 typedef struct T_fn_80108E04_entry T_fn_80108E04_entry;
@@ -92,12 +91,6 @@ typedef struct T_lbl_8056FF88 {
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_80108950_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_80108950_entry { T_fn_80108950_entry_MEMBERS };
 #define T_fn_80108E04_data_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_80108E04_data_f18 *f18; \
@@ -271,7 +264,7 @@ s32 fn_80108950(Obj803FB5E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4;
     u32 idx;
     Obj803EC3F8 *tbl;
-    T_fn_80108950_entry *entry;
+    Obj803EC3F8_entry *entry;
     Obj803FB58C *r;
 
     if (arg0->f4 & 0x40000000) {
@@ -298,9 +291,9 @@ s32 fn_80108950(Obj803FB5E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 idx = fn_801B2D10(arg0, 0x43);
                 tbl = arg0->f21C;
                 if (idx >= tbl->f18->f8) {
-                    entry = (T_fn_80108950_entry *)NULL;
+                    entry = (Obj803EC3F8_entry *)NULL;
                 } else {
-                    entry = (T_fn_80108950_entry *)(tbl->f1C + idx * 0xC);
+                    entry = &tbl->f1C[idx];
                 }
                 if (entry != NULL) {
                     if (entry->f9 == 0) {

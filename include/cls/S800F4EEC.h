@@ -4,7 +4,9 @@
 #define S800F4EEC_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
-    u8 p98[0x184]; \
+    u8 p98[0xB8]; \
+    u8 f150[0x30];   /* the actor's world matrix */ \
+    u8 p180[0x9C]; \
     void *f21C; \
     u8 p220[0x18]; \
     u8 *f238; \

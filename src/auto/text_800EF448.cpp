@@ -67,7 +67,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
-typedef struct T_fn_800EF8B8_var_r3_2 T_fn_800EF8B8_var_r3_2;
 typedef struct T_fn_800EFDBC_temp_r27_2 T_fn_800EFDBC_temp_r27_2;
 typedef struct T_fn_800F0188_temp_r3 T_fn_800F0188_temp_r3;
 typedef struct T_fn_800F0230_arg0 T_fn_800F0230_arg0;
@@ -111,12 +110,6 @@ struct T_lbl_8056FF88_f9C { T_lbl_8056FF88_f9C_MEMBERS };
     u8 p0[0x20]; \
     void *f20;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
-#define T_fn_800EF8B8_var_r3_2_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_800EF8B8_var_r3_2 { T_fn_800EF8B8_var_r3_2_MEMBERS };
 typedef struct T_fn_800EFDBC_temp_r27_2 {
     u8 p0[0x14];
     u8 f14[0x1C];
@@ -493,7 +486,7 @@ s32 projection;
     Obj80406808 *temp_r3_5;
     Obj80406808 *temp_r3_6;
     Obj803EC3F8 *temp_r5;
-    T_fn_800EF8B8_var_r3_2 *var_r3_2; Obj80406E20V *obj = (Obj80406E20V *)arg0;
+    Obj803EC3F8_entry *var_r3_2; Obj80406E20V *obj = (Obj80406E20V *)arg0;
 
     fn_803ABC68(arg0);
     if (!(arg0->f4 & 0x40000000) && ((s32) arg0->f4CC != 4)) {
@@ -526,7 +519,7 @@ s32 projection;
                         if (temp_r3_2 >= (u32) temp_r5->f18->f8) {
                             var_r3_2 = 0;
                         } else {
-                            var_r3_2 = (T_fn_800EF8B8_var_r3_2 *)(temp_r5->f1C + (temp_r3_2 * 0xC));
+                            var_r3_2 = (&temp_r5->f1C[temp_r3_2]);
                         }
                         if (var_r3_2 != NULL) {
                             if ((s32) var_r3_2->f9 == 0) {

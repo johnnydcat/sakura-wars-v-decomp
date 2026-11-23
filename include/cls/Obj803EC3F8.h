@@ -8,6 +8,15 @@ typedef struct Obj803EC3F8_f18 {
     u32 f8;
     u8 fC;
 } Obj803EC3F8_f18;
+/* Obj803EC3F8_entry: one 12-byte entry of the table Obj803EC3F8::f1C (f8 = count of the 40-byte items at f0,
+   f9 > 1 when f4 holds a value) */
+typedef struct Obj803EC3F8_entry {
+    void *f0;
+    s32 f4;
+    u8 f8;
+    u8 f9;
+    u8 pA[0x2];
+} Obj803EC3F8_entry;
 /* Obj803EC3F8: vtable lbl_803EC3F8 (auto/text_800B3FA8.c); ctor/dtor fn_800B3FA8, fn_800B3FE8; alloc size 0x28; base Obj803DF4E0
    (the base members are spelled out: f18/f1C typed as this class uses them) */
 #define Obj803EC3F8_MEMBERS \
@@ -18,9 +27,9 @@ typedef struct Obj803EC3F8_f18 {
     void *f10; \
     void *f14; \
     struct Obj803EC3F8_f18 *f18; \
-    u8 *f1C; \
-    s32 f20; \
-    s32 f24; \
+    struct Obj803EC3F8_entry *f1C; \
+    s32 *f20;    /* f18->fC values */ \
+    void **f24;  /* f18->fC objects */ \
     s32 f28; \
     void *f2C; \
     s32 f30; \

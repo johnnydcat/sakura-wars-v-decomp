@@ -94,9 +94,7 @@ typedef struct Obj803F9084 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_fn_800F81BC_entry T_fn_800F81BC_entry;
 typedef struct T_fn_800F81BC_item T_fn_800F81BC_item;
-typedef struct T_fn_800F83C4_ent T_fn_800F83C4_ent;
 typedef struct T_fn_800F87CC_entry T_fn_800F87CC_entry;
 typedef struct T_fn_800F8CE0_e7 T_fn_800F8CE0_e7;
 typedef struct T_800F7F44_10 T_800F7F44_10;
@@ -111,22 +109,10 @@ typedef struct T_lbl_8056FFBC {
     u32 fBB0;
     struct Obj80406808 *fBB4;
 } T_lbl_8056FFBC;
-#define T_fn_800F81BC_entry_MEMBERS \
-    void *f0; \
-    s32 f4; \
-    u8 f8; \
-    u8 f9;
-struct T_fn_800F81BC_entry { T_fn_800F81BC_entry_MEMBERS };
 #define T_fn_800F81BC_item_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 struct T_fn_800F81BC_item { T_fn_800F81BC_item_MEMBERS };
-#define T_fn_800F83C4_ent_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_800F83C4_ent { T_fn_800F83C4_ent_MEMBERS };
 #define T_fn_800F87CC_entry_MEMBERS \
     s32 *f0; \
     u8 p4[0x4]; \
@@ -333,7 +319,7 @@ u32 fn_801B2D10(void *,s32);
 void *fn_801B3700(void *,s32,s32,s32);
 M2C_UNK fn_801B3040(void *,s32,s32);
 M2C_UNK fn_801B27DC(void *,s32);
-S801B27DC *owner; Obj803EC3F8 *table; T_fn_800F81BC_entry *entry; T_fn_800F81BC_item *item; void *p;
+S801B27DC *owner; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; T_fn_800F81BC_item *item; void *p;
 u32 index;
 s32 value;
 if(arg0->f21C==0) item=0;
@@ -341,7 +327,7 @@ else {
 index=fn_801B2D10(arg0,0x44);
 table=arg0->f21C;
 if(index>=(table->f18)->f8) entry=0;
-else entry=(T_fn_800F81BC_entry *)(table->f1C+index*12);
+else entry=&table->f1C[index];
 if(entry) {
 if((u8)arg1>=entry->f8) item=0;
 else item=(T_fn_800F81BC_item *)((u8*)entry->f0+((u8)arg1)*40);
@@ -355,7 +341,7 @@ else {
 index=fn_801B2D10(arg0,0x44);
 table=arg0->f21C;
 if(index>=(table->f18)->f8) entry=0;
-else entry=(T_fn_800F81BC_entry *)(table->f1C+index*12);
+else entry=&table->f1C[index];
 if(entry) {
 if((u8)arg1>=entry->f9) value=0;
 else value=entry->f4+((u8)arg1)*12;
@@ -457,7 +443,7 @@ void *fn_800F83C4(Obj803F9084 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     T800F8EF0_temp_r30 *p;
     Obj803EC3F8 *tbl;
-    T_fn_800F83C4_ent *ent;
+    Obj803EC3F8_entry *ent;
     u32 idx;
     s32 val;
 
@@ -474,9 +460,9 @@ void *fn_800F83C4(Obj803F9084 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     idx = fn_801B2D10(arg0, 0x43);
                     tbl = arg0->f21C;
                     if (idx >= tbl->f18->f8) {
-                        ent = (T_fn_800F83C4_ent *)NULL;
+                        ent = (Obj803EC3F8_entry *)NULL;
                     } else {
-                        ent = (T_fn_800F83C4_ent *)(tbl->f1C + idx * 0xC);
+                        ent = &tbl->f1C[idx];
                     }
                     if (ent != NULL) {
                         if (ent->f9 == 0) {
@@ -618,7 +604,7 @@ M2C_UNK fn_800F87CC(Obj803F9084 *arg0) {
  index=fn_801B2D10(arg0,0x29);
  table=arg0->f21C;
  if(index>=table->f18->f8) entry=0;
- else entry=(T_fn_800F87CC_entry *)(table->f1C+index*12);
+ else entry=(T_fn_800F87CC_entry *)&table->f1C[index];
  if(entry) {if(entry->f8==0) p=(s32 *)NULL;else p=entry->f0;}
  else p=(s32 *)NULL;
  }
@@ -651,7 +637,7 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
     u8 mtx[0x30];
     Obj803EC3F8 *table;
     u32 index;
-    T_fn_800F83C4_ent *entry;
+    Obj803EC3F8_entry *entry;
     Obj80406808 *obj;
     void *cam;
     void *owner;
@@ -679,7 +665,7 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
             if (index >= table->f18->f8) {
                 entry = 0;
             } else {
-                entry = (T_fn_800F83C4_ent *)(table->f1C + index * 12);
+                entry = &table->f1C[index];
             }
             if (entry != NULL) {
                 if (entry->f9 == 0) {
@@ -723,7 +709,7 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, Obj803F9084 *arg1, s32 arg2, s32 arg3, s32 
             if (index >= table->f18->f8) {
                 entry = 0;
             } else {
-                entry = (T_fn_800F83C4_ent *)(table->f1C + index * 12);
+                entry = &table->f1C[index];
             }
             if (entry != NULL) {
                 if (entry->f9 == 0) {
@@ -864,13 +850,13 @@ void fn_800F8EF0(Obj803F8F18 *arg0) {
  M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
  extern M2C_UNK fn_80193834();
 
- Obj803EC3F8 *temp_r5; T_fn_800F83C4_ent *var_r4; s32 var_r4_2; T800F8EF0_temp_r30 *temp_r30; s32 flags;
+ Obj803EC3F8 *temp_r5; Obj803EC3F8_entry *var_r4; s32 var_r4_2; T800F8EF0_temp_r30 *temp_r30; s32 flags;
  fn_80192DD4(arg0);
  flags=arg0->f4;
  if(!(flags&0x40000000) && arg0->f74==0 && (flags&1)) {
  temp_r5=arg0->f4C->f21C;
  if(temp_r5->f18->f8<=4U) var_r4=0;
- else var_r4=(T_fn_800F83C4_ent *)(temp_r5->f1C+0x30);
+ else var_r4=&temp_r5->f1C[4];
  if(var_r4) {
  if(var_r4->f9==0) var_r4_2=0;
  else var_r4_2=var_r4->f4;

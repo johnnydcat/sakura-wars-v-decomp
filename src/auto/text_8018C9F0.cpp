@@ -524,7 +524,7 @@ else {
 index=fn_801B2D10(owner,index);
 table=owner->f21C;
 if(index>=table->f18->f8) p=(T_fn_8018D578_p *)0;
-else p=(T_fn_8018D578_p *)(table->f1C+index*12);
+else p=(T_fn_8018D578_p *)&table->f1C[index];
 if(p) { if(!p->f9) resource=0; else resource=p->f4; } else resource=0;
 }
 ((void(*)(void*,s32))fn_801AF97C)((void*)manager,0);

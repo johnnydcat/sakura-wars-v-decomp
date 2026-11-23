@@ -19,12 +19,10 @@ typedef struct Obj803FA2B8_f8C Obj803FA2B8_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FA2B8_f46C Obj803FA2B8_f46C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct T_fn_80101124_var_r3 T_fn_80101124_var_r3;
 typedef struct T_fn_801012B8_p T_fn_801012B8_p;
 typedef struct T_fn_8010131C_temp_r3 T_fn_8010131C_temp_r3;
 typedef struct T_fn_80101478_table T_fn_80101478_table;
 typedef struct T_fn_80101478_table_f18 T_fn_80101478_table_f18;
-typedef struct T_fn_80101478_entry T_fn_80101478_entry;
 typedef struct T_fn_80101478_item T_fn_80101478_item;
 typedef struct T_fn_80101478_obj T_fn_80101478_obj;
 typedef struct T_fn_80101478_last T_fn_80101478_last;
@@ -44,12 +42,6 @@ struct Obj803FA2B8_f46C { Obj803FA2B8_f46C_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define T_fn_80101124_var_r3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_80101124_var_r3 { T_fn_80101124_var_r3_MEMBERS };
 #define T_fn_801012B8_p_MEMBERS \
     u8 p0[0x1A8]; \
     s32 f1A8;
@@ -67,11 +59,6 @@ struct T_fn_80101478_table { T_fn_80101478_table_MEMBERS };
     u8 p0[0x8]; \
     u32 f8;
 struct T_fn_80101478_table_f18 { T_fn_80101478_table_f18_MEMBERS };
-#define T_fn_80101478_entry_MEMBERS \
-    void *f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_fn_80101478_entry { T_fn_80101478_entry_MEMBERS };
 #define T_fn_80101478_item_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -238,7 +225,7 @@ s32 fn_80101124(Obj803FA2B8 *arg0, s32 arg1) {
     u32 n;
     Obj803EC3F8 *temp_r5;
     s32 var_r4;
-    T_fn_80101124_var_r3 *var_r3;
+    Obj803EC3F8_entry *var_r3;
     void *p;
 
     if (arg0->f4 & 0x40000000) {
@@ -268,7 +255,7 @@ s32 fn_80101124(Obj803FA2B8 *arg0, s32 arg1) {
                 if (n >= temp_r5->f18->f8) {
                     var_r3 = 0;
                 } else {
-                    var_r3 = (T_fn_80101124_var_r3 *)(temp_r5->f1C + n * 0xC);
+                    var_r3 = &temp_r5->f1C[n];
                 }
                 if (var_r3 != NULL) {
                     if (var_r3->f9 == 0) {
@@ -374,7 +361,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  M2C_UNK fn_8019F2E8(s32, s32, s32);
  
  s32 n,pressed,h,value;
- S801B27DC *owner; T_fn_80101478_table *table; T_fn_80101478_entry *entry; T_fn_80101478_item *item; T_fn_80101478_obj *obj; void *mat; T_fn_80101478_last *last;
+ S801B27DC *owner; T_fn_80101478_table *table; Obj803EC3F8_entry *entry; T_fn_80101478_item *item; T_fn_80101478_obj *obj; void *mat; T_fn_80101478_last *last;
  u32 index;
  switch(arg0->f34) {
  case 0:
@@ -383,7 +370,7 @@ void fn_80101478(Obj803FA28C *arg0) {
  else {
  index=fn_801B2D10(owner,0x44);table=(T_fn_80101478_table *)owner->f21C;
  if(index>=table->f18->f8)entry=0;
- else entry=(T_fn_80101478_entry *)((u8*)table->f1C+index*12);
+ else entry=(Obj803EC3F8_entry *)((u8*)table->f1C+index*12);
  if(entry) {
  if((u8)n>=entry->f8)item=0;
  else item=(T_fn_80101478_item *)((u8*)entry->f0+(u8)n*0x28);

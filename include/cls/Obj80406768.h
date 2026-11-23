@@ -1,17 +1,20 @@
 #ifndef CLS_OBJ80406768_H
 #define CLS_OBJ80406768_H
 #include "cls/Obj803DFE00.h"
-/* Obj80406768_fBC: what Obj80406768::fBC points to */
+#include "cls/Obj80406178.h"
+/* Obj80406768_fBC: what Obj80406768::fBC points to (a 0x20-byte entry of the table lbl_803C3208); the arrays
+   are indexed by the scene's mode word (fn_801AC52C) */
 typedef struct Obj80406768_fBC {
-    u8 p0[0x18];
-    f32 f18;
+    s32 f0;
+    s32 f4[2];
+    s32 fC[2];
+    f32 f14[2];
     u32 f1C;
 } Obj80406768_fBC;
 /* Obj80406768: vtable lbl_80406768 (auto/text_801AB1EC.cpp); ctor/dtor fn_801AB1EC; base Obj803DFE00 */
 #define Obj80406768_MEMBERS \
     Obj803DFE00_MEMBERS \
-    void *f34; \
-    u8 p38[0x10]; \
+    struct Obj80405DD8 f34; \
     s32 f48; \
     f32 f4C; \
     f32 f50; \
@@ -29,11 +32,7 @@ typedef struct Obj80406768_fBC {
     f32 f80; \
     f32 f84; \
     f32 f88; \
-    u8 p8C[0x18]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
+    f32 f8C[3][4];   /* matrix */ \
     struct Obj80406768_fBC *fBC; \
     s32 fC0; \
     s32 fC4; \

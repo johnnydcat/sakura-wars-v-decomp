@@ -232,7 +232,7 @@ static inline void *Actor_SubResource(S_Actor_SubResource_8018D934 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = (T_Actor_SubResource_entry *)NULL;
-        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
+        else entry = (T_Actor_SubResource_entry *)&table->f1C[index];
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;
@@ -749,7 +749,7 @@ actor=(S8018DC50_p *)arg0->f4C;
 if(!actor->f21C)resource=0;
 else{index=fn_801B2D10(actor,0x22);table=actor->f21C;
 if(index>=table->f18->f8)p=(S801B3040 *)0;
-else p=(S801B3040 *)(table->f1C+index*12);
+else p=(S801B3040 *)&table->f1C[index];
 if(p){if(((V_fn_8018E66C_p *)p)->f9==0)resource=0;else resource=((void*)p->f4);}else resource=0;}
 for(i=0;i<count;list++,i++){
 actor=(S8018DC50_p *)(*list);p=(S801B3040 *)((Obj80406E20 *)arg0->f4C)->f1BC;
@@ -1132,7 +1132,7 @@ void fn_8018F1C8(Obj80405540 *arg0) {
             } else {
                 r5 = fn_801B2D10(r3, 0x21);
                 if ((u32)r5 >= r3->f21C->f18->f8) r4 = 0;
-                else r4 = (T_fn_8018F1C8_r4 *)(s32)(r3->f21C->f1C + r5 * 0xC);
+                else r4 = (T_fn_8018F1C8_r4 *)(s32)&r3->f21C->f1C[r5];
                 if (r4 != 0) {
                     if (r4->f9 <= 1) r4 = 0;
                     else r4 = (T_fn_8018F1C8_r4 *)(r4->f4 + 0xC);
@@ -1148,7 +1148,7 @@ void fn_8018F1C8(Obj80405540 *arg0) {
             } else {
                 r5 = fn_801B2D10(r3, 0x21);
                 if ((u32)r5 >= r3->f21C->f18->f8) r4 = 0;
-                else r4 = (T_fn_8018F1C8_r4 *)(s32)(r3->f21C->f1C + r5 * 0xC);
+                else r4 = (T_fn_8018F1C8_r4 *)(s32)&r3->f21C->f1C[r5];
                 if (r4 != 0) {
                     if (r4->f9 <= 2) r4 = 0;
                     else r4 = (T_fn_8018F1C8_r4 *)(r4->f4 + 0x18);
@@ -1161,7 +1161,7 @@ void fn_8018F1C8(Obj80405540 *arg0) {
             } else {
                 r5 = fn_801B2D10(r3, 0x21);
                 if ((u32)r5 >= r3->f21C->f18->f8) r4 = 0;
-                else r4 = (T_fn_8018F1C8_r4 *)(s32)(r3->f21C->f1C + r5 * 0xC);
+                else r4 = (T_fn_8018F1C8_r4 *)(s32)&r3->f21C->f1C[r5];
                 if (r4 != 0) {
                     if (r4->f9 <= 3) r4 = 0;
                     else r4 = (T_fn_8018F1C8_r4 *)(r4->f4 + 0x24);

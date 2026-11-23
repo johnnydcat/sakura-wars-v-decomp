@@ -300,7 +300,18 @@ typedef struct V_fn_801A3E10_arg4_fn_801C113C_arg0_4 {
     s32 f8;
 } V_fn_801A3E10_arg4_fn_801C113C_arg0_4;
 typedef struct V_fn_801A3E10_temp_r4_4 {
-    u8 p0[0x50];
+    u8 p0[0x1C];
+    s32 f1C;
+    u8 p20[0xC];
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    s32 f4C;
     s16 f50;
     s16 f52;
     s16 f54;
@@ -520,16 +531,16 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];
     }
     arg0->f23C = var_r0_2;
     temp_r4_4 = (V_fn_801A3E10_temp_r4_4 *)(arg0->f238);
-    arg0->f94 = (s32) ((Obj803EC3F8 *)temp_r4_4)->f1C;
-    arg0->f48 = (s32) ((s32)((Obj803EC3F8 *)temp_r4_4)->f2C);
-    arg0->f4C = ((Obj803EC3F8 *)temp_r4_4)->f30;
-    arg0->f50 = ((Obj803EC3F8 *)temp_r4_4)->f34;
-    arg0->f54 = ((Obj803EC3F8 *)temp_r4_4)->f38;
-    arg0->f58 = ((Obj803EC3F8 *)temp_r4_4)->f3C;
-    arg0->f5C = ((Obj803EC3F8 *)temp_r4_4)->f40;
-    arg0->f60 = ((Obj803EC3F8 *)temp_r4_4)->f44;
-    arg0->f64 = ((Obj803EC3F8 *)temp_r4_4)->f48;
-    arg0->f68 = ((Obj803EC3F8 *)temp_r4_4)->f4C;
+    arg0->f94 = temp_r4_4->f1C;
+    arg0->f48 = temp_r4_4->f2C;
+    arg0->f4C = temp_r4_4->f30;
+    arg0->f50 = temp_r4_4->f34;
+    arg0->f54 = temp_r4_4->f38;
+    arg0->f58 = temp_r4_4->f3C;
+    arg0->f5C = temp_r4_4->f40;
+    arg0->f60 = temp_r4_4->f44;
+    arg0->f64 = temp_r4_4->f48;
+    arg0->f68 = temp_r4_4->f4C;
     arg0->f6C = (s16) temp_r4_4->f50;
     arg0->f6E = (s16) temp_r4_4->f52;
     arg0->f70 = (s16) temp_r4_4->f54;
@@ -758,7 +769,7 @@ block_77:
                     if (temp_r3_12 >= (u32) temp_r5_4->f18->f8) {
                         var_r3_8 = (T_fn_801A3E10_var_r3_8 *)(0);
                     } else {
-                        var_r3_8 = (T_fn_801A3E10_var_r3_8 *)((temp_r5_4->f1C + (temp_r3_12 * 0xC)));
+                        var_r3_8 = (T_fn_801A3E10_var_r3_8 *)((&temp_r5_4->f1C[temp_r3_12]));
                     }
                     if (var_r3_8 != 0) {
                         if ((s32) var_r3_8->f9 == 0) {
@@ -779,7 +790,7 @@ block_77:
                         if (temp_r3_13 >= (u32) temp_r5_5->f18->f8) {
                             var_r3_9 = (T_fn_801A3E10_var_r3_8 *)(0);
                         } else {
-                            var_r3_9 = (T_fn_801A3E10_var_r3_8 *)((temp_r5_5->f1C + (temp_r3_13 * 0xC)));
+                            var_r3_9 = (T_fn_801A3E10_var_r3_8 *)((&temp_r5_5->f1C[temp_r3_13]));
                         }
                         if (var_r3_9 != 0) {
                             if ((s32) var_r3_9->f9 == 0) {

@@ -52,7 +52,6 @@ typedef struct Obj803FB838_f4C Obj803FB838_f4C;
 typedef struct Obj80406808_f46C Obj80406808_f46C;
 typedef struct T_lbl_8056FFBC_f6C T_lbl_8056FFBC_f6C;
 typedef struct T_fn_8010BA78_obj T_fn_8010BA78_obj;
-typedef struct T_fn_8010BBF4_q T_fn_8010BBF4_q;
 typedef struct T_fn_8010BFFC_temp_r31 T_fn_8010BFFC_temp_r31;
 #define Obj803FB980_f46C_MEMBERS \
     u8 p0[0x90]; \
@@ -128,12 +127,6 @@ struct T_lbl_8056FFBC_f6C { T_lbl_8056FFBC_f6C_MEMBERS };
     u8 p98[0x14]; \
     u32 fAC;
 struct T_fn_8010BA78_obj { T_fn_8010BA78_obj_MEMBERS };
-#define T_fn_8010BBF4_q_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8010BBF4_q { T_fn_8010BBF4_q_MEMBERS };
 #define T_fn_8010BFFC_temp_r31_MEMBERS \
     u8 p0[0xE8]; \
     s32 fE8;
@@ -612,7 +605,7 @@ void fn_8010BBF4(Obj803FB920 *arg0,s32 arg1) {
  M2C_UNK fn_8039E270(void*,void*);
   Obj803FB920 *node;
  Obj803EC3F8 *p;
- T_fn_8010BBF4_q *q;
+ Obj803EC3F8_entry *q;
  u32 index;
  s32 id;
  if((u32)(arg1-0x2C)<=2) {
@@ -623,7 +616,7 @@ void fn_8010BBF4(Obj803FB920 *arg0,s32 arg1) {
  index=fn_801B2D10(node,0x43);
  p=node->f21C;
  if(index>=p->f18->f8) q=0;
- else q=(T_fn_8010BBF4_q *)(p->f1C+index*12);
+ else q=&p->f1C[index];
  if(q) {if(q->f9==0) id=0; else id=q->f4;}else id=0;
  }
  node=(Obj803FB920 *)fn_801B3700(arg0->f4C,id,100000,1);

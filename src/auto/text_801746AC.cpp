@@ -115,7 +115,7 @@ void fn_801746AC(Obj804037E8 *arg0) {
         fn_801C8D28(g);
         m = g->f150;
     }
-    fn_8039E5C8((u8 *)arg0 + 0xE0, m, base + 0x10);
+    fn_8039E5C8(&arg0->fE0, m, base + 0x10);
     p = arg0->f50;
     arg0->fC8 = fn_80377728(p->fE8 ? (u8 *)&p->f100 : (u8 *)&p->f50,
                                                p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
@@ -136,8 +136,8 @@ void fn_801746AC(Obj804037E8 *arg0) {
         m = (u8 *)&g->f150;
     }
     fn_8039E750(&qb, m, &qb);
-    fn_80371F58((u8 *)arg0 + 0x98, &qa);
-    fn_80371F58((u8 *)arg0 + 0xA8, &qb);
+    fn_80371F58(&arg0->f98, &qa);
+    fn_80371F58(&arg0->fA8, &qb);
     b = fn_801C113C(lbl_8056FFBC->f68) == 0;
     if (b) {
         s32 r;

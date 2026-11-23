@@ -7,17 +7,10 @@
 extern "C" {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F94A4_f46C Obj803F94A4_f46C;
-typedef struct T_fn_800FAAD8_var_r3 T_fn_800FAAD8_var_r3;
 #define Obj803F94A4_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
 struct Obj803F94A4_f46C { Obj803F94A4_f46C_MEMBERS };
-#define T_fn_800FAAD8_var_r3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_800FAAD8_var_r3 { T_fn_800FAAD8_var_r3_MEMBERS };
 
 extern void *lbl_803F9450[];
 extern void *lbl_803F94A4[];
@@ -130,7 +123,7 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
     Obj803EC3F8 *temp_r5;
     u32 temp_r3;
     s32 var_r4;
-    T_fn_800FAAD8_var_r3 *var_r3;
+    Obj803EC3F8_entry *var_r3;
     void *p;
     M2C_UNK fn_801B3040(void *,s32,s32);
 
@@ -146,7 +139,7 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = 0;
         } else {
-            var_r3 = (T_fn_800FAAD8_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
+            var_r3 = &temp_r5->f1C[temp_r3];
         }
         if (var_r3 != NULL) {
             if (var_r3->f9 == 0) {

@@ -48,17 +48,10 @@ typedef struct Obj804013E8 {
 /* Obj804013E8: vtable lbl_804013E8 (auto/text_801475F8.c); ctor/dtor fn_801475F8, fn_801476A0; alloc size 0x30; base Obj803DF4E0 */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804013E8_f28 Obj804013E8_f28;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 #define Obj804013E8_f28_MEMBERS \
     u8 p0[0x468]; \
     s32 f468;
 struct Obj804013E8_f28 { Obj804013E8_f28_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 
 extern void *lbl_804013E8[];
 M2C_UNK fn_801C19C8(void *, s32);
@@ -80,15 +73,15 @@ u32 fn_801B2D10(void *, s32);
 M2C_UNK fn_8000D810(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801475F8 *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
-    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
+    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

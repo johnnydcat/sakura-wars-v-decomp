@@ -42,7 +42,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_801145F0_entry T_fn_801145F0_entry;
 typedef struct T_fn_80115128_entry T_fn_80115128_entry;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x244]; \
@@ -70,12 +69,6 @@ struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_801145F0_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_801145F0_entry { T_fn_801145F0_entry_MEMBERS };
 #define T_fn_80115128_entry_MEMBERS \
     struct T_fn_80115128_entry *f0; \
     s32 f4; \
@@ -250,7 +243,7 @@ s32 fn_801145F0(Obj803FC734 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 value;
     u32 index;
     Obj803EC3F8 *table;
-    T_fn_801145F0_entry *entry;
+    Obj803EC3F8_entry *entry;
     Obj803FC6E0 *r;
 
     if (arg0->f4 & 0x40000000) {
@@ -279,7 +272,7 @@ s32 fn_801145F0(Obj803FC734 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (index >= table->f18->f8) {
                     entry = 0;
                 } else {
-                    entry = (T_fn_801145F0_entry *)(table->f1C + index * 12);
+                    entry = &table->f1C[index];
                 }
                 if (entry != NULL) {
                     if (entry->f9 == 0) {
@@ -584,7 +577,7 @@ void *fn_80114FB4(Obj803FC6B4 *arg0, s32 arg1) {
     Obj803EC3F8 *table;
     u32 index;
     s32 value;
-    T_fn_801145F0_entry *entry;
+    Obj803EC3F8_entry *entry;
     Obj80406E20 *obj;
     R_fn_800A6B60 *temp_r3;
 
@@ -601,7 +594,7 @@ void *fn_80114FB4(Obj803FC6B4 *arg0, s32 arg1) {
             if (index >= table->f18->f8) {
                 entry = 0;
             } else {
-                entry = (T_fn_801145F0_entry *)(table->f1C + index * 12);
+                entry = &table->f1C[index];
             }
             if (entry != NULL) {
                 if (entry->f9 == 0) {
@@ -660,7 +653,7 @@ void fn_80115128(Obj803FC6B4 *arg0) {
    index=fn_801B2D10(obj1,0x44);
    table=(obj1->f21C);
    if(index>=(table->f18)->f8) entry=0;
-   else entry=(T_fn_80115128_entry *)(table->f1C+index*12);
+   else entry=(T_fn_80115128_entry *)&table->f1C[index];
    if(entry!=0) {
     if(entry->f8==0) entry=0;
     else entry=entry->f0;
@@ -673,7 +666,7 @@ void fn_80115128(Obj803FC6B4 *arg0) {
    index=fn_801B2D10(obj2,0x43);
    table=(obj2->f21C);
    if(index>=(table->f18)->f8) p=0;
-   else p=(T_fn_80115128_entry *)(table->f1C+index*12);
+   else p=(T_fn_80115128_entry *)&table->f1C[index];
    if(p!=0) {
     if(p->f9<=1) namePtr=0;
     else namePtr=(u8*)p->f4+0xC;

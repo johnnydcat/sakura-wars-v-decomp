@@ -178,18 +178,6 @@ struct T_fn_800B9988_arg0 { T_fn_800B9988_arg0_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_fn_800B9988_ptr { T_fn_800B9988_ptr_MEMBERS };
-/* a text line (arg0->f18 of the text objects: an array of f20 lines) */
-typedef struct TextLine800B8F94 {
-    u8 p0[0x4];
-    f32 f4;
-    f32 f8;
-    s16 fC;
-    s16 fE;
-    s16 f10;
-    s16 f12;
-    s16 f14;
-    u8 p16[0x2];
-} TextLine800B8F94;
 #define T_fn_800BA140_entry_MEMBERS \
     void *f0; \
     f32 f4; \
@@ -735,7 +723,7 @@ void fn_800B9AD4(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
     arg0->f1C = arg1;
     arg0->f20 = arg2;
     arg0->f14 = (void *)fn_8000D7B8((arg1 + 1) * arg2 * 2);
-    arg0->f18 = (void *)fn_8000D7B8(arg0->f20 * 0x18);
+    arg0->f18 = (Obj803EC724_line *)fn_8000D7B8(arg0->f20 * 0x18);
     k = 0;
     j = 0;
     while (k < arg0->f20) {
@@ -763,10 +751,10 @@ void fn_800B9C4C(Obj803EC724 *arg0) {
     temp_r4 = ((s32*)arg0->f18);
     if (temp_r4 != NULL) {
         fn_800BB714(arg0, (u8 *) *temp_r4, 0, 0, 0);
-        ((TextLine800B8F94 *)arg0->f18)->fE = 0;
-        ((TextLine800B8F94 *)arg0->f18)->f10 = 0;
-        ((TextLine800B8F94 *)arg0->f18)->f12 = 0;
-        ((TextLine800B8F94 *)arg0->f18)->f14 = 0;
+        arg0->f18->fE = 0;
+        arg0->f18->f10 = 0;
+        arg0->f18->f12 = 0;
+        arg0->f18->f14 = 0;
         arg0->f84 = 0;
         arg0->f88 = 0;
         arg0->f70 = 0;
@@ -774,9 +762,6 @@ void fn_800B9C4C(Obj803EC724 *arg0) {
     }
 }
 
-typedef struct T800B9CC8_e {
-    u8 *f0;
-} T800B9CC8_e;
 void fn_800B9CC8(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     extern s32 lbl_8056FE78;
     UnkBB714 buf;
@@ -811,7 +796,7 @@ void fn_800B9CC8(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     xEnd = x + var_r6;
     yEnd = y + var_r7;
     for (; y < yEnd; rowOff += 0x18, y++) {
-        rowPtr = ((T800B9CC8_e *)(((u8*)arg0->f18) + rowOff))->f0;
+        rowPtr = ((Obj803EC724_line *)((u8 *)arg0->f18 + rowOff))->f0;
         for (col = x; col < xEnd; col++) {
             cell = &rowPtr[col * 2];
             type = CharType_BB44C(cell[0]);
@@ -837,11 +822,11 @@ f32 fn_800B9EA0(Obj803EC724 *arg0) {
 s32 i;
 f32 sum=0.0f;
 for(i=0;i<arg0->f84;i++) {
-TextLine800B8F94 *p =&((TextLine800B8F94 *)arg0->f18)[i];
+Obj803EC724_line *p =&arg0->f18[i];
 sum+=p->f8+p->f4;
 }
-if(arg0->f88>0) return sum+((TextLine800B8F94 *)arg0->f18)[arg0->f84].f8;
-if(i>0) return sum-((TextLine800B8F94 *)((u8 *)arg0->f18+(i-1)*0x18))->f4;
+if(arg0->f88>0) return sum+arg0->f18[arg0->f84].f8;
+if(i>0) return sum-((Obj803EC724_line *)((u8 *)arg0->f18+(i-1)*0x18))->f4;
 return sum;
 }
 
@@ -1603,19 +1588,19 @@ void fn_800BB8A8(S800BB284 *self) {
 void fn_800BBAA4(Obj803EC724 *arg0, f32 farg0);
 void fn_800BBAA4(Obj803EC724 *arg0, f32 farg0) {
     arg0->f4C = farg0;
-    ((TextLine800B8F94 *)arg0->f18)[arg0->f84].f4 = farg0;
+    arg0->f18[arg0->f84].f4 = farg0;
 }
 
 void fn_800BBAC0(Obj803EC724 *arg0, s32 arg1);
 void fn_800BBAC0(Obj803EC724 *arg0, s32 arg1) {
     arg0->f4A = arg1;
-    ((TextLine800B8F94 *)arg0->f18)[arg0->f84].fC = arg1;
+    arg0->f18[arg0->f84].fC = arg1;
 }
 
 void fn_800BBADC(Obj803EC724 *arg0, f32 farg0);
 void fn_800BBADC(Obj803EC724 *arg0, f32 farg0) {
     arg0->f50 = farg0;
-    ((TextLine800B8F94 *)arg0->f18)[arg0->f84].f8 = farg0;
+    arg0->f18[arg0->f84].f8 = farg0;
 }
 
 f32 fn_800BBAF8(Obj803EC724 *arg0,u8 **arg1) {

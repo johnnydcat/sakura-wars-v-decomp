@@ -531,14 +531,14 @@ void *fn_801A6888(Obj80406490 *arg0, s32 arg1, s32 arg2) {
     void fn_8037EEDC(void *, s32, s32);
 
     fn_800177E8(arg0, arg1);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32) &arg0->f34, arg2);
     arg0->f10 = lbl_80406490;
-    arg0->f34 = lbl_80406490 + 14;
+    arg0->f34.f0 = lbl_80406490 + 14;
     arg0->f48 = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
-    fn_8037EEDC(&arg0->f5C, 0, 0xC);
-    fn_8037EEDC((u8 *) arg0 + 0x68, 0, 0xC);
+    fn_8037EEDC(arg0->f5C, 0, 0xC);
+    fn_8037EEDC(arg0->f68, 0, 0xC);
     return arg0;
 }
 

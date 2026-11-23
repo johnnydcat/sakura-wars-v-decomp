@@ -222,9 +222,9 @@ void *fn_8016F164(Obj804037E8 *arg0, s32 arg1, s32 arg2) {
     Obj803EC338 *mem;
 
     fn_800177E8(arg0);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32) &arg0->f34, arg2);
     arg0->f10 = lbl_804037E8;
-    arg0->f34 = lbl_804037E8 + 0x38;
+    arg0->f34.f0 = lbl_804037E8 + 0x38;
     arg0->f0 = 0x534D4353;
     lbl_8056FF30 = arg0;
     temp = lbl_8056FFBC->f30BC;

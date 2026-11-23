@@ -29,7 +29,6 @@ typedef struct Obj803F9AA0 { Obj803F9AA0_MEMBERS } Obj803F9AA0;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
-typedef struct T_fn_800FD468_ent T_fn_800FD468_ent;
 typedef struct T_800FD364_5 T_800FD364_5;
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0;
@@ -51,10 +50,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 pCC[0x20]; \
     s32 fEC;
 struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
-#define T_fn_800FD468_ent_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_800FD468_ent { T_fn_800FD468_ent_MEMBERS };
 #define T_800FD364_5_MEMBERS \
     u8 p0[0x46C]; \
     s32 f46C;
@@ -212,7 +207,7 @@ s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Obj803EC3F8 *tbl;
     u32 idx;
     s32 val;
-    T_fn_800FD468_ent *ent;
+    Obj803EC3F8_entry *ent;
 
     if (arg0->f4 & 0x40000000) {
         return 0;
@@ -227,7 +222,7 @@ s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             if (idx >= tbl->f18->f8) {
                 ent = NULL;
             } else {
-                ent = (T_fn_800FD468_ent *)(tbl->f1C + idx * 12);
+                ent = &tbl->f1C[idx];
             }
             if (ent != NULL) {
                 if (((u8 *)ent)[9] == 0) {

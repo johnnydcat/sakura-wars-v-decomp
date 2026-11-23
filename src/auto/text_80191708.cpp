@@ -27,7 +27,6 @@ typedef struct S_StageHasPending193BB0_80191708 { S_StageHasPending193BB0_801917
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
-typedef struct T_Actor_MotionRes_entry T_Actor_MotionRes_entry;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
 typedef struct T_fn_80191708_var_r3 T_fn_80191708_var_r3;
 typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
@@ -44,11 +43,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     void *f10; \
     u32 f14;
 struct T_lbl_8056FF94 { T_lbl_8056FF94_MEMBERS };
-#define T_Actor_MotionRes_entry_MEMBERS \
-    void *f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_Actor_MotionRes_entry { T_Actor_MotionRes_entry_MEMBERS };
 #define T_Actor_SubResource_entry_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \
@@ -117,7 +111,7 @@ s32 fn_801B2D10(void *, s32);
 
 static inline void *Actor_MotionRes(S_Actor_MotionRes_80191708 *p, s32 id) {
     Obj803EC3F8 *table;
-    T_Actor_MotionRes_entry *entry;
+    Obj803EC3F8_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
@@ -125,7 +119,7 @@ static inline void *Actor_MotionRes(S_Actor_MotionRes_80191708 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
-        else entry = (T_Actor_MotionRes_entry *)(table->f1C + index * 12);
+        else entry = &table->f1C[index];
         if (entry) {
             if (entry->f8 == 0) result = NULL;
             else result = entry->f0;
@@ -144,7 +138,7 @@ static inline void *Actor_SubResource(S_Actor_MotionRes_80191708 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
-        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
+        else entry = (T_Actor_SubResource_entry *)&table->f1C[index];
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;
@@ -231,7 +225,7 @@ void *fn_80191708(Obj804056D0 *arg0) {
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = (T_fn_80191708_var_r3 *)NULL;
         } else {
-            var_r3 = (T_fn_80191708_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
+            var_r3 = (T_fn_80191708_var_r3 *)&temp_r5->f1C[temp_r3];
         }
         if (var_r3 != NULL) {
             if (var_r3->f8 == 0) {

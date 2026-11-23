@@ -24,7 +24,6 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803F9B88_f4C Obj803F9B88_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_ActorSubResFDC48_entry T_ActorSubResFDC48_entry;
 typedef struct T_fn_800FDA78_actor T_fn_800FDA78_actor;
 typedef struct T_fn_800FDC48_actor T_fn_800FDC48_actor;
 #define Obj803F9C40_f8C_MEMBERS \
@@ -59,12 +58,6 @@ struct Obj803F9B88_f4C { Obj803F9B88_f4C_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_ActorSubResFDC48_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_ActorSubResFDC48_entry { T_ActorSubResFDC48_entry_MEMBERS };
 #define T_fn_800FDA78_actor_MEMBERS \
     u8 p0[0xA4]; \
     s32 fA4; \
@@ -203,13 +196,13 @@ M2C_UNK fn_801B3A84(s32, s32);
 static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_800FD7E8 *owner, s32 id) {
     u32 fn_801B2D10(void *, s32);
     Obj803EC3F8 *table;
-    T_ActorSubResFDC48_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (T_ActorSubResFDC48_entry *)NULL;
-    else entry = (T_ActorSubResFDC48_entry *)(table->f1C + index * 12);
+    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    else entry = &table->f1C[index];
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;
@@ -251,7 +244,7 @@ s32 fn_800FD840(Obj803F9C40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4;
     u32 temp_r3;
     Obj803EC3F8 *temp_r5;
-    T_ActorSubResFDC48_entry *var_r3_2;
+    Obj803EC3F8_entry *var_r3_2;
     void *result;
 
     if (arg0->f4 & 0x40000000) {
@@ -279,9 +272,9 @@ s32 fn_800FD840(Obj803F9C40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 temp_r3 = fn_801B2D10(arg0, 0x43);
                 temp_r5 = arg0->f21C;
                 if (temp_r3 >= temp_r5->f18->f8) {
-                    var_r3_2 = (T_ActorSubResFDC48_entry *)NULL;
+                    var_r3_2 = (Obj803EC3F8_entry *)NULL;
                 } else {
-                    var_r3_2 = (T_ActorSubResFDC48_entry *)((char *) temp_r5->f1C + temp_r3 * 0xC);
+                    var_r3_2 = (&temp_r5->f1C[temp_r3]);
                 }
                 if (var_r3_2 != NULL) {
                     if (var_r3_2->f9 == 0) {

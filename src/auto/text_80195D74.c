@@ -54,7 +54,7 @@ static inline void *Actor_SubResource(Obj80406808 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = (T_Actor_SubResource_entry *)NULL;
-        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
+        else entry = (T_Actor_SubResource_entry *)&table->f1C[index];
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;

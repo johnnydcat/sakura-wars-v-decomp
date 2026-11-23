@@ -66,17 +66,10 @@ typedef struct S80145F0C { S80145F0C_MEMBERS } S80145F0C;
     Obj803DF4E0_MEMBERS
 typedef struct Obj80401228 { Obj80401228_MEMBERS } Obj80401228;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 typedef struct T_fn_80145DE0_arg0 T_fn_80145DE0_arg0;
 typedef struct T_fn_80145DE0_arg0_f1C T_fn_80145DE0_arg0_f1C;
 typedef struct T_fn_80145E14_temp_r6 T_fn_80145E14_temp_r6;
 typedef struct T_fn_80145E5C_b T_fn_80145E5C_b;
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 #define T_fn_80145DE0_arg0_f1C_MEMBERS \
     u8 p0[0x2]; \
     s16 f2;
@@ -111,7 +104,7 @@ s32 fn_8000D760(s32);
 M2C_UNK fn_8000D810(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
@@ -119,7 +112,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_SelValue8013AC4C_entry *)table->f1C + index * 12;
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

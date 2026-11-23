@@ -15,7 +15,6 @@ typedef struct Obj80406F80_f4C_f1A8 Obj80406F80_f4C_f1A8;
 typedef struct T_fn_800F206C_var_r3_2 T_fn_800F206C_var_r3_2;
 typedef struct T_fn_800F2194_arg0 T_fn_800F2194_arg0;
 typedef struct T_fn_800F2330_obj T_fn_800F2330_obj;
-typedef struct T_fn_800F2414_entry T_fn_800F2414_entry;
 typedef struct T_fn_800F2598_arg0 T_fn_800F2598_arg0;
 typedef struct T_fn_800F2930_arg0 T_fn_800F2930_arg0;
 #define T_lbl_8056FFBC_MEMBERS \
@@ -68,12 +67,6 @@ typedef struct T_fn_800F283C_arg1 {
     u8 p0[0x54]; \
     s32 f54;
 struct T_fn_800F2330_obj { T_fn_800F2330_obj_MEMBERS };
-#define T_fn_800F2414_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_800F2414_entry { T_fn_800F2414_entry_MEMBERS };
 #define T_fn_800F2598_arg0_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C;
@@ -360,7 +353,7 @@ void *fn_800F2414(Obj803F8540 *arg0,T_fn_800F2194_arg0 *arg1, s32 unused2, s32 u
     Obj803EC3F8 *table;
     u32 index;
     s32 value;
-    T_fn_800F2414_entry *entry;
+    Obj803EC3F8_entry *entry;
     S801B3040 *obj;
     fn_801978CC(arg0,arg1);
     arg0->f10=((u8 *)lbl_803F8540);
@@ -372,7 +365,7 @@ void *fn_800F2414(Obj803F8540 *arg0,T_fn_800F2194_arg0 *arg1, s32 unused2, s32 u
     index=fn_801B2D10(owner,0x49);
     table=owner->f21C;
     if(index>=table->f18->f8) entry=0;
-    else entry=(T_fn_800F2414_entry *)(table->f1C+index*12);
+    else entry=&table->f1C[index];
     if(entry) {
     if(entry->f9==0) value=0;
     else value=entry->f4;

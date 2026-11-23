@@ -23,8 +23,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
-typedef struct T_fn_8013E914_ent T_fn_8013E914_ent;
 typedef struct T_fn_8013F3E0_work T_fn_8013F3E0_work;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x3C]; \
@@ -57,16 +55,6 @@ typedef struct T_lbl_8056FFBC_f60 {
     u8 f48[0xAC];
     u32 fF4;
 } T_lbl_8056FFBC_f60;
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
-#define T_fn_8013E914_ent_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_8013E914_ent { T_fn_8013E914_ent_MEMBERS };
 #define T_fn_8013F3E0_work_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
@@ -202,7 +190,7 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801B7410(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E738 *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
@@ -210,7 +198,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E738 *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
@@ -324,7 +312,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
     Vec4f_ED64 v8;
     Obj80406808 *obj;
     Obj803EC3F8 *tbl;
-    T_fn_8013E914_ent *ent;
+    Obj803EC3F8_entry *ent;
     u32 idx;
     s32 val;
     void *e1;
@@ -351,7 +339,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             if (idx >= tbl->f18->f8) {
                 ent = 0;
             } else {
-                ent = (T_fn_8013E914_ent *)(tbl->f1C + idx * 12);
+                ent = &tbl->f1C[idx];
             }
             if (ent != 0) {
                 if (((u8 *)ent)[9] == 0) {
@@ -373,7 +361,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             if (idx >= tbl->f18->f8) {
                 ent = 0;
             } else {
-                ent = (T_fn_8013E914_ent *)(tbl->f1C + idx * 12);
+                ent = &tbl->f1C[idx];
             }
             if (ent != 0) {
                 if (((u8 *)ent)[9] == 0) {
@@ -395,7 +383,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             if (idx >= tbl->f18->f8) {
                 ent = 0;
             } else {
-                ent = (T_fn_8013E914_ent *)(tbl->f1C + idx * 12);
+                ent = &tbl->f1C[idx];
             }
             if (ent != 0) {
                 if (((u8 *)ent)[9] <= 1) {

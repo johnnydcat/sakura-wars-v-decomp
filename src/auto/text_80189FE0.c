@@ -263,7 +263,7 @@ static inline void *Actor_SubResource(Obj80406808 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
-        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
+        else entry = (T_Actor_SubResource_entry *)&table->f1C[index];
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;
@@ -281,7 +281,7 @@ static inline void *Actor_PartRes(Obj80406808 *p, s32 id, u8 idx) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
-        else entry = (T_Actor_PartRes_entry *)(table->f1C + index * 12);
+        else entry = (T_Actor_PartRes_entry *)&table->f1C[index];
         if (entry) {
             if (idx >= entry->f9) result = NULL;
             else result = entry->f4 + idx * 12;
@@ -996,7 +996,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
                             slot = fn_801B2D10(actor2, 0x25);
                             table = actor2->f21C;
                             if (slot >= table->f18->f8) entry = NULL;
-                            else entry = (T_fn_8018A8E0_entry *)(table->f1C + slot * 12);
+                            else entry = (T_fn_8018A8E0_entry *)&table->f1C[slot];
                             if (entry) {
                                 if ((u8)index >= entry->f8) resource = NULL;
                                 else resource = (T_fn_8018A8E0_resource *)(entry->f0 + (u8)index * 0x28);

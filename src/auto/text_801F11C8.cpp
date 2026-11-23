@@ -1,7 +1,6 @@
 /* Functions from 0x801F11C8 to 0x801F3EF4, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-#include "cls/S801E40BC.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -86,6 +85,21 @@ typedef struct Obj804096C8 {
     u8 p40[0xC]; \
     s32 f4C;
 typedef struct S801F151C_q { S801F151C_q_MEMBERS } S801F151C_q;
+/* S801F151C_slot: fn_801F151C walks Obj804096C8 with this view (word slots at 0x3C/0x4C/0x5C, 16-byte records at 0x74) */
+typedef struct S801F151C_slot {
+    void *f0;
+    void *f4;
+    u8 p8[0x34];
+    s32 f3C;
+    u8 p40[0xC];
+    u32 f4C;
+    u8 p50[0xC];
+    s32 f5C;
+    u8 p60[0x14];
+    s32 f74;
+    u8 p78[0x4];
+    s32 f7C;
+} S801F151C_slot;
 /* S801F3848: pointer type inferred from use (tinf): fn_801F3848:arg0, fn_801F3848:var_r24 */
 typedef struct S801F3848 {
     u8 p0[0x6C];
@@ -420,7 +434,7 @@ void fn_801F151C(Obj804096C8 *arg0) {
     void fn_801F3280(u32, s32);
     extern char lbl_803C7628[];
     extern void *lbl_8043B948[4];
-    S801E40BC *cursor;
+    S801F151C_slot *cursor;
     s32 data;
     s32 i0;
     s32 r0;
@@ -472,13 +486,13 @@ void fn_801F151C(Obj804096C8 *arg0) {
                     ((S801F151C_q *)q)->f3C = r;
                 }
             }
-            cursor = (S801E40BC *)fn_8000D760(8);
+            cursor = (S801F151C_slot *)fn_8000D760(8);
             if (cursor != 0) {
-                cursor = (S801E40BC *)fn_801E40BC(cursor, fn_800BE474(data, 0));
+                cursor = (S801F151C_slot *)fn_801E40BC(cursor, fn_800BE474(data, 0));
             }
             arg0->f6C = (s32)cursor;
             if (cursor == 0) goto error; /* goto ladder: a switch compiles to a different compare sequence */
-            for (cursor = (S801E40BC *)arg0, k = 0; k < arg0->f1B8; cursor = (S801E40BC *)&cursor->f4, k++) {
+            for (cursor = (S801F151C_slot *)arg0, k = 0; k < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, k++) {
                 if (cursor->f3C == 0) goto error;
                 fn_8001FB40(cursor->f3C, fn_800BE474(data, k + 1), 0);
             }
@@ -490,7 +504,7 @@ void fn_801F151C(Obj804096C8 *arg0) {
             arg0->f1CC = 1;
             return;
         }
-        for (cursor = (S801E40BC *)arg0, readyIndex = 0; readyIndex < arg0->f1B8; cursor = (S801E40BC *)&cursor->f4, readyIndex++) {
+        for (cursor = (S801F151C_slot *)arg0, readyIndex = 0; readyIndex < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, readyIndex++) {
             if (fn_80020690(cursor->f3C, fn_800BE474(data, readyIndex + 1), 1) == 0) return;
         }
         arg0->f1CC = 0;
@@ -505,7 +519,7 @@ void fn_801F151C(Obj804096C8 *arg0) {
             if (*(u32 *)((S801F151C_q *)q)->f3C & 0x80000000) return;
         }
         if (fn_801E4294(arg0->f6C) == 0) return;
-        for (cursor = (S801E40BC *)arg0, ib = 0; ib < arg0->f1B8; cursor = (S801E40BC *)&cursor->f4, ib++) {
+        for (cursor = (S801F151C_slot *)arg0, ib = 0; ib < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, ib++) {
             if (fn_8001AC78(cursor->f5C, cursor->f3C, 0, 0, 0, 0) == 0) {
                 fn_800179FC(arg0, lbl_803C7628 + 0x37);
                 arg0->f1C0 = -1;
@@ -539,11 +553,11 @@ void fn_801F151C(Obj804096C8 *arg0) {
         } else {
             fn_8000FB90(1);
         }
-        for (cursor = (S801E40BC *)arg0, k = 0; k < arg0->f1B8; cursor = (S801E40BC *)&cursor->f4, k++) {
+        for (cursor = (S801F151C_slot *)arg0, k = 0; k < arg0->f1B8; cursor = (S801F151C_slot *)&cursor->f4, k++) {
             fn_8001A7F8(cursor->f5C, 1.0f);
         }
         fn_801F37E4(arg0);
-        cursor = (S801E40BC *)lbl_8043B948[0];
+        cursor = (S801F151C_slot *)lbl_8043B948[0];
         fn_80095D1C(0x1003);
         if (fn_801E9438(((s32)arg0->f34), 3) || fn_801E79CC(((s32)arg0->f34)) ||
             fn_801E79A8(((s32)arg0->f34)) || fn_801E79E0(((s32)arg0->f34))) {
@@ -560,7 +574,7 @@ void fn_801F151C(Obj804096C8 *arg0) {
                 }
             }
         }
-        cursor = (S801E40BC *)arg0;
+        cursor = (S801F151C_slot *)arg0;
         finalIndex = 0;
         do {
             r = *fn_801E6934(((s32)arg0->f34), cursor->f74);
@@ -572,7 +586,7 @@ void fn_801F151C(Obj804096C8 *arg0) {
                 }
             }
             finalIndex++;
-            cursor = (S801E40BC *)((u8 *)cursor + 16);
+            cursor = (S801F151C_slot *)((u8 *)cursor + 16);
         } while (finalIndex < 19);
         return;
     }

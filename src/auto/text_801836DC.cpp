@@ -235,9 +235,9 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
     s32 parent;
 
     fn_800177E8(arg0, arg1);
-    fn_8019A248((s32)arg0 + 0x34, (s32)arg2);
+    fn_8019A248((s32)&arg0->f34, (s32)arg2);
     arg0->f10 = ((u8 *)lbl_80405078);
-    arg0->f34 = ((u8 *)lbl_80405078) + 0x38;
+    arg0->f34.f0 = ((u8 *)lbl_80405078) + 0x38;
     arg0->f0 = 0x53564553;
     lbl_8056FF38 = (s32)arg0;
     arg0->f48 = 0;
@@ -271,7 +271,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
 
     p = (T_fn_801836EC_p *)fn_8000D760(0x18);
     if (p) {
-        parent = (s32)arg0; if (arg0) parent = (s32)arg0 + 0x34;
+        parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         fn_8019A248((s32)p + 4, parent);
         p->f0 = lbl_80404780;
@@ -281,7 +281,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
 
     p = (T_fn_801836EC_p *)fn_8000D760(0x18);
     if (p) {
-        parent = (s32)arg0; if (arg0) parent = (s32)arg0 + 0x34;
+        parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         fn_8019A248((s32)p + 4, parent);
         p->f0 = lbl_80404D58;
@@ -291,7 +291,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
 
     p = (T_fn_801836EC_p *)fn_8000D760(0x18);
     if (p) {
-        parent = (s32)arg0; if (arg0) parent = (s32)arg0 + 0x34;
+        parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         fn_8019A248((s32)p + 4, parent);
         p->f0 = lbl_80403CB8;
@@ -301,7 +301,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
 
     p = (T_fn_801836EC_p *)fn_8000D760(0x18);
     if (p) {
-        parent = (s32)arg0; if (arg0) parent = (s32)arg0 + 0x34;
+        parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         fn_8019A248((s32)p + 4, parent);
         p->f0 = lbl_80404270;
@@ -311,7 +311,7 @@ void *fn_801836EC(Obj80405078 *arg0, s32 arg1, void *arg2) {
 
     p = (T_fn_801836EC_p *)fn_8000D760(0x18);
     if (p) {
-        parent = (s32)arg0; if (arg0) parent = (s32)arg0 + 0x34;
+        parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         fn_8019A248((s32)p + 4, parent);
         p->f0 = lbl_80403F68;

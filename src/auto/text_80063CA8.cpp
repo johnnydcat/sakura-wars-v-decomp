@@ -116,7 +116,7 @@ void *fn_80063CA8(Obj803E71D0 *arg0, Obj803E71D0 *arg1, s32 arg2, s32 arg3, char
     strncpy(arg0->f7C, arg4, 0x3F);
     arg0->fE0 = arg1;
     arg0->fE4 = 0;
-    arg0->fE8 = NULL;
+    arg0->fE8 = 0;
     arg0->fEC = 0;
     arg0->f38 = 0;
     arg0->fBC = 0;
@@ -290,7 +290,7 @@ void fn_800641FC(Obj803E71D0 *arg0) {
         if (p != NULL) {
             p->f38->f4 = p;
         } else {
-            p = (Obj803E71D0 *)arg0->fE8;
+            p = arg0->fE8;
             if (p != NULL) {
                 p->f38->f4 = p;
             } else {
@@ -307,7 +307,7 @@ void fn_800641FC(Obj803E71D0 *arg0) {
         if (p->fE4 == arg0) {
             p->fE4 = arg0->fEC;
         } else {
-            p = (Obj803E71D0 *)arg0->fE8;
+            p = arg0->fE8;
             if (p != NULL) {
                 p->fEC = arg0->fEC;
             }

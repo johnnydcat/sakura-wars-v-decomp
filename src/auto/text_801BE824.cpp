@@ -1643,7 +1643,7 @@ else {
 index=fn_801B2D10(arg0,0x2A);
 table=(Obj803EC3F8 *)arg0->f21C;
 if(index>=table->f18->f8) entry=0;
-else entry=(T_fn_801C0EEC_entry *)(table->f1C+index*12);
+else entry=(T_fn_801C0EEC_entry *)&table->f1C[index];
 if(entry) {
 if(!entry->f8) item=0;
 else item=entry->f0;
@@ -1662,7 +1662,7 @@ else {
 index=fn_801B2D10(arg0,0x2D);
 table=(Obj803EC3F8 *)arg0->f21C;
 if(index>=table->f18->f8) entry=0;
-else entry=(T_fn_801C0EEC_entry *)(table->f1C+index*12);
+else entry=(T_fn_801C0EEC_entry *)&table->f1C[index];
 if(entry) {
 if(choice>=entry->f8) item=0;
 else item=(s32*)((u8*)entry->f0+choice*40);

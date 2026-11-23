@@ -102,7 +102,7 @@ M2C_UNK fn_8001FB40(s32, s32, s32);
 
 void *fn_8000D760(s32);
 
-static inline void *ResChunk85888(Obj804050C8 *res, u32 index) {
+static inline void *ResChunk85888(Obj803EC328 *res, u32 index) {
     if (((void **)res->f5C) == NULL || ((u32)res->f54) <= index) return NULL;
     return ((void **)res->f5C)[index];
 }
@@ -204,9 +204,9 @@ void *fn_8018507C(Obj804050C8 *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FF7C;
 
     fn_800177E8(arg0, arg1);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32) &arg0->f34, arg2);
     arg0->f10 = ((u8 *)lbl_804050C8);
-    arg0->f34 = &lbl_804050C8[0xE];
+    arg0->f34.f0 = &lbl_804050C8[0xE];
     arg0->f0 = 0x53504D53;
     arg0->f48 = (Obj804050C8_f48 *)((u8 *) lbl_8056FFBC + 0x54);
     arg0->f4C = 0;
@@ -472,10 +472,6 @@ void fn_801855E0(Obj804050C8 *arg0) {
 #pragma push
 #pragma opt_loop_invariants off
 
-typedef struct V_fn_80185888_arg0 {
-    u8 p0[0x48];
-    void** f48;
-} V_fn_80185888_arg0;
 typedef struct V_fn_80185888_arg0_fD4_k {
     u8 p0[0x90];
     s32 f90;
@@ -502,7 +498,7 @@ s32 fn_80185888(Obj804050C8 *arg0, s32 arg1) {
     void fn_8037EEDC(void *, s32, s32);
     M2C_UNK fn_8039E28C(s32);
     extern const char lbl_803C20B8[];
-    Obj804050C8 *res;
+    Obj803EC328 *res;
     Obj803EC830 *c2;
     Obj804050C8 *c;
     Obj803EC830 *p;
@@ -527,8 +523,8 @@ s32 fn_80185888(Obj804050C8 *arg0, s32 arg1) {
     if (p != NULL) {
         p = (Obj803EC830 *)(fn_800AF588(p, (void *)arg1, 0));
     }
-    *((V_fn_80185888_arg0 *)arg0)->f48 = p;
-    res = (Obj804050C8 *)*((void**)arg0->f48);
+    arg0->f48->f0 = (Obj803EC328 *)p;
+    res = arg0->f48->f0;
     if (res == NULL) {
         goto fail;
     }
@@ -712,7 +708,7 @@ s32 fn_80185F50(Obj804050C8 *arg0) {
 
     temp_r5 = arg0->f60;
     if (temp_r5 != 0) {
-        temp_r3 = (T_fn_80185F50_temp_r3 *)(*((void**)arg0->f48));
+        temp_r3 = (T_fn_80185F50_temp_r3 *)arg0->f48->f0;
         temp_r4 = temp_r3->f5C;
         if ((temp_r4 == NULL) || ((u32) temp_r3->f54 <= 1U)) {
             var_r4 = 0;
@@ -739,7 +735,7 @@ s32 fn_80185FC4(Obj804050C8 *arg0, s32 arg1) {
     s32 var_r4;
     Obj803EC328 *temp_r31;
 
-    temp_r31 = (Obj803EC328 *)(*((void**)arg0->f48));
+    temp_r31 = arg0->f48->f0;
     if (temp_r31 != NULL && arg0->f60 != 0) {
         fn_800AF6DC(temp_r31, arg1, 0);
         temp_r3 = ((s32 *)temp_r31->f70);

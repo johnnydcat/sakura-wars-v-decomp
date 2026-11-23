@@ -1,6 +1,18 @@
 #ifndef CLS_OBJ803EC724_H
 #define CLS_OBJ803EC724_H
 #include "cls/Obj803DF4E0.h"
+/* Obj803EC724_line: a text line (Obj803EC724.f18 is an array of f20 of them) */
+typedef struct Obj803EC724_line {
+    u8 *f0;     /* the line's cells in f14 (2 bytes per cell) */
+    f32 f4;
+    f32 f8;
+    s16 fC;
+    s16 fE;
+    s16 f10;
+    s16 f12;
+    s16 f14;
+    u8 p16[0x2];
+} Obj803EC724_line;
 /* Obj803EC724: vtable lbl_803EC724 (auto/text_800B8F94.c); ctor/dtor fn_800B9868, fn_800B9988; alloc size 0xA0/0xD0/0x390; base Obj803DF4E0
    (the base members are spelled out, typed as this class uses them; f64 links the instances) */
 #define Obj803EC724_MEMBERS \
@@ -10,7 +22,7 @@
     s32 fC; \
     void *f10; \
     void *f14; \
-    void *f18; \
+    struct Obj803EC724_line *f18; \
     s32 f1C; \
     s32 f20; \
     f32 f24; \

@@ -19,7 +19,6 @@ typedef struct Obj803F96D0 { Obj803F96D0_MEMBERS } Obj803F96D0;
 typedef struct Obj803F96D0_f8C Obj803F96D0_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803F96D0_f46C Obj803F96D0_f46C;
-typedef struct T_fn_800FBB94_entry T_fn_800FBB94_entry;
 #define Obj803F96D0_f8C_MEMBERS \
     u8 p0[0x4]; \
     void *f4;
@@ -32,12 +31,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p0[0x90]; \
     s32 f90;
 struct Obj803F96D0_f46C { Obj803F96D0_f46C_MEMBERS };
-#define T_fn_800FBB94_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_800FBB94_entry { T_fn_800FBB94_entry_MEMBERS };
 
 extern void *lbl_803F96D0[];
 
@@ -123,7 +116,7 @@ M2C_UNK fn_801B3A84(s32, s32);
 
     s32 old, value;
     u32 index;
-    T_fn_800FBB94_entry *entry; void *p; Obj803EC3F8 *table;
+    Obj803EC3F8_entry *entry; void *p; Obj803EC3F8 *table;
     if (arg0->f4&0x40000000) return 0;
     old=arg0->f4CC;
     if (arg0->f8C->f4==arg0 && lbl_8056FFBC->f10!=2) {
@@ -138,7 +131,7 @@ M2C_UNK fn_801B3A84(s32, s32);
                 index=fn_801B2D10(arg0,0x43);
                 table=arg0->f21C;
                 if(index>=table->f18->f8) entry=0;
-                else entry=(T_fn_800FBB94_entry *)(table->f1C+index*12);
+                else entry=&table->f1C[index];
                 if(entry) {
                     if(entry->f9==0) value=0;
                     else value=entry->f4;

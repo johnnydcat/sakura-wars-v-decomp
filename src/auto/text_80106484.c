@@ -33,7 +33,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_801064E4_var_r3_2 T_fn_801064E4_var_r3_2;
 #define Obj803FAF10_f8C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -78,12 +77,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_801064E4_var_r3_2_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_801064E4_var_r3_2 { T_fn_801064E4_var_r3_2_MEMBERS };
 extern const f32 lbl_80572670;
 extern const f32 lbl_80572674;
 extern const f32 lbl_80572678;
@@ -273,7 +266,7 @@ s32 fn_801064E4(Obj803FAF10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4;
     u32 temp_r3;
     Obj803EC3F8 *temp_r5;
-    T_fn_801064E4_var_r3_2 *var_r3_2;
+    Obj803EC3F8_entry *var_r3_2;
     void *result;
 
     if (arg0->f4 & 0x40000000) {
@@ -303,7 +296,7 @@ s32 fn_801064E4(Obj803FAF10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (temp_r3 >= temp_r5->f18->f8) {
                     var_r3_2 = NULL;
                 } else {
-                    var_r3_2 = (T_fn_801064E4_var_r3_2 *)((char *) temp_r5->f1C + temp_r3 * 0xC);
+                    var_r3_2 = (&temp_r5->f1C[temp_r3]);
                 }
                 if (var_r3_2 != NULL) {
                     if (var_r3_2->f9 == 0) {

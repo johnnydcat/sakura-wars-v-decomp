@@ -32,7 +32,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj80406808_f1A8 Obj80406808_f1A8;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_fn_80111234_entry T_fn_80111234_entry;
 #define Obj803FC0FC_f8C_MEMBERS \
     u8 p0[0x4]; \
     void *f4;
@@ -55,12 +54,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_fn_80111234_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_80111234_entry { T_fn_80111234_entry_MEMBERS };
 extern const f32 lbl_805727D0;
 extern const f32 lbl_805727D4;
 extern const f32 lbl_805727D8;
@@ -229,7 +222,7 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 value;
     u32 index;
     Obj803EC3F8 *table;
-    T_fn_80111234_entry *entry;
+    Obj803EC3F8_entry *entry;
     Obj803FC0A8 *r;
     void *owner;
     void *pos;
@@ -247,9 +240,9 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         index = fn_801B2D10(arg0, 0x43);
                         table = arg0->f21C;
                         if (index >= table->f18->f8) {
-                            entry = (T_fn_80111234_entry *)NULL;
+                            entry = (Obj803EC3F8_entry *)NULL;
                         } else {
-                            entry = (T_fn_80111234_entry *)(table->f1C + index * 12);
+                            entry = &table->f1C[index];
                         }
                         if ((s32)entry != 0) {
                             if (entry->f9 == 0) {
@@ -382,7 +375,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
     Obj80406808 *owner;
     Obj80406E20 *obj;
     Obj803EC3F8 *table;
-    T_fn_80111234_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     s32 value;
     S801CBC9C *eff;
@@ -410,7 +403,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
                 if (index >= table->f18->f8) {
                     entry = 0;
                 } else {
-                    entry = (T_fn_80111234_entry *)(table->f1C + index * 12);
+                    entry = &table->f1C[index];
                 }
                 if (entry) {
                     if (entry->f9 <= 1) {

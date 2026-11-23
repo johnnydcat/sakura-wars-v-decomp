@@ -505,7 +505,7 @@ void fn_80198684(S80198684 *arg0, S801B3040 *arg1, void *arg2, s32 arg3) {
         if (index >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (T_fn_80198684_entry *)(table->f1C + index * 0xC);
+            entry = (T_fn_80198684_entry *)&table->f1C[index];
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {

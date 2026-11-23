@@ -30,7 +30,6 @@ typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC_f6C T_lbl_8056FFBC_f6C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 typedef struct T_fn_8013F7CC_cur T_fn_8013F7CC_cur;
 typedef struct T_fn_8013F7CC_p T_fn_8013F7CC_p;
 typedef struct T_fn_8013FE0C_obj T_fn_8013FE0C_obj;
@@ -71,12 +70,6 @@ struct T_lbl_8056FFBC_f6C { T_lbl_8056FFBC_f6C_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 #define T_fn_8013F7CC_cur_MEMBERS \
     u8 p0[0x80]; \
     u32 f80; \
@@ -283,7 +276,7 @@ M2C_UNK fn_80186504(void *, s32);
 
  
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013FA10 *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
@@ -291,7 +284,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013FA10 *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
-    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
@@ -407,7 +400,7 @@ void *fn_8013FA10(Obj80400ED8 *arg0) {
 M2C_UNK fn_801A3E10(void *a);
 M2C_UNK fn_801B3040(void *,s32,s32);
 
-Obj803EC3F8 *table; T_SelValue8013AC4C_entry *entry; S801B3040 *p;
+Obj803EC3F8 *table; Obj803EC3F8_entry *entry; S801B3040 *p;
 u32 index;
 s32 value;
 fn_801A3E10(arg0);
@@ -418,7 +411,7 @@ else {
 index=fn_801B2D10(arg0,0x43);
 table=arg0->f21C;
 if(index>=table->f18->f8) entry=0;
-else entry=(T_SelValue8013AC4C_entry *)(table->f1C+index*12);
+else entry=&table->f1C[index];
 if(entry) {
 if(!entry->f9) value=0;
 else value=entry->f4;
@@ -432,7 +425,7 @@ else {
 index=fn_801B2D10(arg0,0x43);
 table=arg0->f21C;
 if(index>=table->f18->f8) entry=0;
-else entry=(T_SelValue8013AC4C_entry *)(table->f1C+index*12);
+else entry=&table->f1C[index];
 if(entry) {
 if(entry->f9<=1U) value=0;
 else value=entry->f4+12;
@@ -446,7 +439,7 @@ else {
 index=fn_801B2D10(arg0,0x44);
 table=arg0->f21C;
 if(index>=table->f18->f8) entry=0;
-else entry=(T_SelValue8013AC4C_entry *)(table->f1C+index*12);
+else entry=&table->f1C[index];
 if(entry) {
 if(!entry->f9) value=0;
 else value=entry->f4;
@@ -489,7 +482,7 @@ void fn_8013FC7C(Obj80400ED8 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
 
     Obj803EC3F8 *table;
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     S801B3040 *p;
     u32 index;
     s32 value;
@@ -516,7 +509,7 @@ void fn_8013FC7C(Obj80400ED8 *arg0, s32 arg1) {
             if (index >= table->f18->f8) {
                 entry = 0;
             } else {
-                entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 0xC);
+                entry = &table->f1C[index];
             }
             if (entry != NULL) {
                 if (entry->f9 == 0) {
@@ -685,7 +678,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
     Obj803EC3F8 *table;
     u32 index;
     s32 value;
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     Obj80406808 *obj;
     void *actor;
     s32 val;
@@ -706,7 +699,7 @@ void *fn_8014026C(Obj80400EAC *arg0, s32 arg1, s32 arg2) {
         if (index >= table->f18->f8) {
             entry = 0;
         } else {
-            entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
+            entry = &table->f1C[index];
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {

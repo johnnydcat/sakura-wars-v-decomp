@@ -162,7 +162,7 @@ static inline void *Actor_SubResource(Obj80406808 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
-        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
+        else entry = (T_Actor_SubResource_entry *)&table->f1C[index];
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;
@@ -605,8 +605,8 @@ case 2:
 if(*fn_801C116C(p)==0)candidate=(S801CBC9C *)fn_801B3780(arg0->f4C,lbl_8056FFBC->f64->f70,0x16,0x2A94,0);
 else if(*fn_801C116C(arg0->f4C)==1)candidate=(S801CBC9C *)fn_801B3780(arg0->f4C,lbl_8056FFBC->f64->f70,0x1D,0x2A94,0);
 else candidate=(S801CBC9C *)fn_801B3780(arg0->f4C,lbl_8056FFBC->f64->f70,0x1E,0x2A94,0);break;
-case 3:if(!p->f21C)resource=0;else{index=fn_801B2D10(p,0x2B);table=(Obj803EC3F8 *)(p->f21C);if(index>=table->f18->f8)entry=0;else entry=(T_fn_80196AF4_entry *)(table->f1C+index*12);if(entry){if(1U>=entry->f9)resource=0;else resource=(Obj80406E20_f398 *)((u8*)entry->f4+(1U)*12);}else resource=0;}if(resource && resource->f0 && Actor_IsOne(arg0->f4C))candidate=(S801CBC9C *)fn_801B3700(arg0->f4C,resource,0x2A94,0);break;
-case 4:choice=0;if(p->f94==1 && fn_801699B4(lbl_8056FFBC->f50)>=2)choice=1;p=(Obj80439240 *)arg0->f4C;if(!p->f21C)resource=0;else{index=fn_801B2D10(p,0x30);table=(Obj803EC3F8 *)(p->f21C);if(index>=table->f18->f8)entry=0;else entry=(T_fn_80196AF4_entry *)(table->f1C+index*12);if(entry){if(choice>=entry->f9)resource=0;else resource=(Obj80406E20_f398 *)((u8*)entry->f4+(choice)*12);}else resource=0;}if(resource && resource->f0)candidate=(S801CBC9C *)fn_801B3700(arg0->f4C,resource,0x2A94,0);break;
+case 3:if(!p->f21C)resource=0;else{index=fn_801B2D10(p,0x2B);table=(Obj803EC3F8 *)(p->f21C);if(index>=table->f18->f8)entry=0;else entry=(T_fn_80196AF4_entry *)&table->f1C[index];if(entry){if(1U>=entry->f9)resource=0;else resource=(Obj80406E20_f398 *)((u8*)entry->f4+(1U)*12);}else resource=0;}if(resource && resource->f0 && Actor_IsOne(arg0->f4C))candidate=(S801CBC9C *)fn_801B3700(arg0->f4C,resource,0x2A94,0);break;
+case 4:choice=0;if(p->f94==1 && fn_801699B4(lbl_8056FFBC->f50)>=2)choice=1;p=(Obj80439240 *)arg0->f4C;if(!p->f21C)resource=0;else{index=fn_801B2D10(p,0x30);table=(Obj803EC3F8 *)(p->f21C);if(index>=table->f18->f8)entry=0;else entry=(T_fn_80196AF4_entry *)&table->f1C[index];if(entry){if(choice>=entry->f9)resource=0;else resource=(Obj80406E20_f398 *)((u8*)entry->f4+(choice)*12);}else resource=0;}if(resource && resource->f0)candidate=(S801CBC9C *)fn_801B3700(arg0->f4C,resource,0x2A94,0);break;
 }
 if(candidate){candidate->fE8|=0x20;fn_8039E270((u32)&candidate->f114, (u32)((u8*)arg0->f4C+0x368));candidate->fE8|=0xA;}
 }

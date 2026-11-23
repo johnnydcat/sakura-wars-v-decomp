@@ -355,7 +355,7 @@ void *fn_801AE04C(Obj80406A30 *arg0) {
 
     fn_801AB1EC(arg0);
     arg0->f10 = lbl_80406A30;
-    arg0->f34 = lbl_80406A30 + 14;
+    arg0->f34.f0 = lbl_80406A30 + 14;
     arg0->fE8 = 0.0f;
     if (fn_801AE55C(arg0) != 0) {
         fn_801AE640(arg0);
@@ -619,13 +619,13 @@ void fn_801AE6F4(Obj80406A30 *arg0) {
     fn_801AB8CC(arg0, var_r4, var_r30, 1);
 }
 
-/* T_fn_801AE7A8_arg0: what arg0 of fn_801AE7A8 points to */
+/* T_fn_801AE7A8_arg0: what arg0 of fn_801AED48 points to */
 typedef struct T_fn_801AE7A8_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_801AE7A8_arg0;
-void *fn_801AE7A8(T_fn_801AE7A8_arg0 *arg0) {
+void *fn_801AE7A8(Obj804069E0 *arg0) {
     M2C_UNK fn_801AB1EC();
     fn_801AB1EC();
     arg0->f10 = lbl_804069E0;
-    arg0->f34 = lbl_804069E0 + 14;
+    arg0->f34.f0 = lbl_804069E0 + 14;
     return arg0;
 }
 
@@ -644,7 +644,7 @@ void *fn_801AE838(Obj80406990 *arg0, T_lbl_8056FF68 *arg1) {
 
     fn_801AB1EC(arg0);
     arg0->f10 = lbl_80406990;
-    arg0->f34 = lbl_80406990 + 14;
+    arg0->f34.f0 = lbl_80406990 + 14;
     if (arg0->f48 == 3) {
         fn_801AF384(arg1->f8, 0);
         fn_801AEB78(arg0);
@@ -827,7 +827,7 @@ void *fn_801AEE0C(Obj804068F0 *arg0, T_lbl_8056FF68 *arg1) {
 
     fn_801AB1EC(arg0);
     arg0->f10 = lbl_804068F0;
-    arg0->f34 = lbl_804068F0 + 14;
+    arg0->f34.f0 = lbl_804068F0 + 14;
     fn_801AF384(arg1->f8, 0);
     return arg0;
 }
@@ -875,7 +875,7 @@ y1+=high;
 arg0->f64=z1;arg0->f60=y1;arg0->f5C=x1;arg0->f68=1.0f;
 }else{
 fn_801AC3BC(arg0,(struct V4*)&arg0->f5C,(void*)fn_8019F284((u8*)&lbl_8056FFBC->f64,arg0->fD8));
-scale=arg0->fBC->f18;
+scale=arg0->fBC->f14[1];
 arg0->f7C=scale;arg0->f80=scale;arg0->f84=scale;arg0->f88=1.0f;
 fn_801AB8CC(arg0,1,2,1);
 }

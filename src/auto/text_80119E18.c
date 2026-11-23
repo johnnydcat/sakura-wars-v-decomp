@@ -483,7 +483,7 @@ M2C_UNK fn_8019F2E8();M2C_UNK fn_801B27DC(void*,s32);M2C_UNK fn_801B28A4(s32);M2
                     if (temp_r3_2 >= (u32) temp_r5->f18->f8) {
                         var_r3_2 = NULL;
                     } else {
-                        var_r3_2 = (T_fn_80119FC8_var_r3_2 *)(temp_r5->f1C + (temp_r3_2 * 0xC));
+                        var_r3_2 = (T_fn_80119FC8_var_r3_2 *)(&temp_r5->f1C[temp_r3_2]);
                     }
                     if (var_r3_2 != NULL) {
                         if ((s32) var_r3_2->f8 == 0) {
@@ -511,7 +511,7 @@ M2C_UNK fn_8019F2E8();M2C_UNK fn_801B27DC(void*,s32);M2C_UNK fn_801B28A4(s32);M2
                     if (temp_r3_3 >= (u32) temp_r5_2->f18->f8) {
                         var_r3_4 = NULL;
                     } else {
-                        var_r3_4 = (T_fn_80119FC8_var_r3_2 *)(temp_r5_2->f1C + (temp_r3_3 * 0xC));
+                        var_r3_4 = (T_fn_80119FC8_var_r3_2 *)(&temp_r5_2->f1C[temp_r3_3]);
                     }
                     if (var_r3_4 != NULL) {
                         if ((s32) var_r3_4->f8 == 0) {
@@ -546,7 +546,7 @@ M2C_UNK fn_8019F2E8();M2C_UNK fn_801B27DC(void*,s32);M2C_UNK fn_801B28A4(s32);M2
                     if (temp_r3_4 >= (u32) temp_r5_3->f18->f8) {
                         var_r3_6 = NULL;
                     } else {
-                        var_r3_6 = (T_fn_80119FC8_var_r3_2 *)(temp_r5_3->f1C + (temp_r3_4 * 0xC));
+                        var_r3_6 = (T_fn_80119FC8_var_r3_2 *)(&temp_r5_3->f1C[temp_r3_4]);
                     }
                     if (var_r3_6 != NULL) {
                         if ((s32) var_r3_6->f8 == 0) {
@@ -574,7 +574,7 @@ M2C_UNK fn_8019F2E8();M2C_UNK fn_801B27DC(void*,s32);M2C_UNK fn_801B28A4(s32);M2
                     if (temp_r3_5 >= (u32) temp_r5_4->f18->f8) {
                         var_r3_8 = NULL;
                     } else {
-                        var_r3_8 = (T_fn_80119FC8_var_r3_2 *)(temp_r5_4->f1C + (temp_r3_5 * 0xC));
+                        var_r3_8 = (T_fn_80119FC8_var_r3_2 *)(&temp_r5_4->f1C[temp_r3_5]);
                     }
                     if (var_r3_8 != NULL) {
                         if ((s32) var_r3_8->f8 == 0) {

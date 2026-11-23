@@ -32,17 +32,10 @@ typedef struct Obj803FEC88 { Obj803FEC88_MEMBERS } Obj803FEC88;
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_fn_8012DA98_var_r3 T_fn_8012DA98_var_r3;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     s32 f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_fn_8012DA98_var_r3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8012DA98_var_r3 { T_fn_8012DA98_var_r3_MEMBERS };
 
 extern void *lbl_803FEBD8[];
 extern void *lbl_803FEC34[];
@@ -278,7 +271,7 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
     extern void fn_8012DBA8();
     extern const f32 lbl_80572BC0;
     Obj803EC3F8 *temp_r5;
-    T_fn_8012DA98_var_r3 *var_r3;
+    Obj803EC3F8_entry *var_r3;
     s32 var_r4;
     Obj803FEC88_f4C *temp_r31;
     Obj803FEC88_f4C *temp_r31_2;
@@ -295,7 +288,7 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
             if (temp_r3 >= temp_r5->f18->f8) {
                 var_r3 = NULL;
             } else {
-                var_r3 = (T_fn_8012DA98_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
+                var_r3 = &temp_r5->f1C[temp_r3];
             }
             if (var_r3 != NULL) {
                 if (var_r3->f9 == 0) {
@@ -448,7 +441,7 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_8012DE60(void *arg0);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012D81C *owner, s32 id, s32 variant) {
-    T_fn_8012DA98_var_r3 *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
@@ -456,7 +449,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012D81C *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_fn_8012DA98_var_r3 *)table->f1C + index * 12;
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

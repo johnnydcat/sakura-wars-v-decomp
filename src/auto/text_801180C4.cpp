@@ -23,13 +23,7 @@ extern "C" {
     u8 f114[0x30]; \
     s32 f144;
 typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
-/* R_LookupEntry_80118D18: object returned by LookupEntry_80118D18 (s52) */
-#define R_LookupEntry_80118D18_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-typedef struct R_LookupEntry_80118D18 { R_LookupEntry_80118D18_MEMBERS } R_LookupEntry_80118D18;
+/* Obj803EC3F8_entry: object returned by LookupEntry_80118D18 (s52) */
 /* Obj803FCE9C_f4C_f46C: object pointed to by Obj803FCE9C_f4C.f46C (pointee struct, s52) */
 #define Obj803FCE9C_f4C_f46C_MEMBERS \
     u8 p0[0x1A8]; \
@@ -361,7 +355,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
     s32 var_r4;
     u32 temp_r3;
     Obj803EC3F8 *temp_r5;
-    R_LookupEntry_80118D18 *var_r3_2;
+    Obj803EC3F8_entry *var_r3_2;
     void *result;
 
     if (arg0->f4 & 0x40000000) {
@@ -389,9 +383,9 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
                 temp_r3 = fn_801B2D10(arg0, 0x43);
                 temp_r5 = (Obj803EC3F8 *)arg0->f21C;
                 if (temp_r3 >= temp_r5->f18->f8) {
-                    var_r3_2 = (R_LookupEntry_80118D18 *)NULL;
+                    var_r3_2 = (Obj803EC3F8_entry *)NULL;
                 } else {
-                    var_r3_2 = (R_LookupEntry_80118D18 *)((char *) temp_r5->f1C + temp_r3 * 0xC);
+                    var_r3_2 = (&temp_r5->f1C[temp_r3]);
                 }
                 if (var_r3_2 != NULL) {
                     if (var_r3_2->f9 == 0) {
@@ -714,12 +708,12 @@ inline void *LookupEntry_80118D18(S_GetParamStr_80118D18_801180C4 *obj, s32 id) 
     index = fn_801B2D10(obj, id);
     table = obj->f21C;
     if (index >= table->f18->f8) return NULL;
-    return table->f1C + index * 12;
+    return &table->f1C[index];
 }
 inline s32 GetParamStr_80118D18(S_GetParamStr_80118D18_801180C4 *obj, s32 id) {
-    R_LookupEntry_80118D18 *entry;
+    Obj803EC3F8_entry *entry;
     if (obj->f21C == NULL) return 0;
-    entry = (R_LookupEntry_80118D18 *)LookupEntry_80118D18(obj, id);
+    entry = (Obj803EC3F8_entry *)LookupEntry_80118D18(obj, id);
     if (entry) {
         if (entry->f9 <= 1) return 0;
         return entry->f4 + 12;
@@ -727,9 +721,9 @@ inline s32 GetParamStr_80118D18(S_GetParamStr_80118D18_801180C4 *obj, s32 id) {
     return 0;
 }
 inline s32 GetParam_80118D18(S_GetParamStr_80118D18_801180C4 *obj, s32 id) {
-    R_LookupEntry_80118D18 *entry;
+    Obj803EC3F8_entry *entry;
     if (obj->f21C == NULL) return 0;
-    entry = (R_LookupEntry_80118D18 *)LookupEntry_80118D18(obj, id);
+    entry = (Obj803EC3F8_entry *)LookupEntry_80118D18(obj, id);
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;

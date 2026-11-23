@@ -1,6 +1,7 @@
 #ifndef CLS_OBJ80405078_H
 #define CLS_OBJ80405078_H
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj80406178.h"
 /* Obj80405078: vtable lbl_80405078 (auto/text_801836DC.cpp); ctor/dtor fn_801836EC; alloc size 0xA4; base Obj803DFE00 
    (the base members are spelled out, typed as this class uses them) */
 #define Obj80405078_MEMBERS \
@@ -16,8 +17,7 @@
     void *f24; \
     s32 f28; \
     u8 p2C[0x8]; \
-    void *f34; \
-    u8 p38[0x10]; \
+    struct Obj80405DD8 f34; \
     s32 f48; \
     union { struct Obj80406E20V *f4C; struct Obj80407188 *loader; }; \
     s32 f50; \

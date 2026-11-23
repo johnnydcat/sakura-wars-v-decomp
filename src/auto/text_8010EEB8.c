@@ -61,8 +61,6 @@ typedef struct Obj803FBE00 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FBE00_f8C Obj803FBE00_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_fn_8010EF38_ent T_fn_8010EF38_ent;
-typedef struct T_fn_8010F5C4_entry T_fn_8010F5C4_entry;
 typedef struct T_fn_8010F5C4_var T_fn_8010F5C4_var;
 #define Obj803FBE00_f8C_MEMBERS \
     u8 p0[0x4]; \
@@ -74,17 +72,6 @@ struct Obj803FBE00_f8C { Obj803FBE00_f8C_MEMBERS };
     u8 p14[0xBA0]; \
     struct T_lbl_8056FFBC_fBB4 *fBB4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_fn_8010EF38_ent_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8010EF38_ent { T_fn_8010EF38_ent_MEMBERS };
-#define T_fn_8010F5C4_entry_MEMBERS \
-    void *f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-struct T_fn_8010F5C4_entry { T_fn_8010F5C4_entry_MEMBERS };
 #define T_fn_8010F5C4_var_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -308,7 +295,7 @@ s32 fn_8010EF38(Obj803FBE00 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *p;
     T_lbl_8056FFBC_fBB4 *eff;
     Obj803EC3F8 *tbl;
-    T_fn_8010EF38_ent *ent;
+    Obj803EC3F8_entry *ent;
     u8 *pos;
     u32 idx;
     s32 val;
@@ -326,9 +313,9 @@ s32 fn_8010EF38(Obj803FBE00 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     idx = fn_801B2D10(arg0, 0x44);
                     tbl = arg0->f21C;
                     if (idx >= tbl->f18->f8) {
-                        ent = (T_fn_8010EF38_ent *)NULL;
+                        ent = (Obj803EC3F8_entry *)NULL;
                     } else {
-                        ent = (T_fn_8010EF38_ent *)(tbl->f1C + idx * 0xC);
+                        ent = &tbl->f1C[idx];
                     }
                     if (ent != NULL) {
                         if (ent->f9 == 0) {
@@ -400,7 +387,7 @@ void *fn_8010F15C(Obj803FBDA0 *arg0) {
     Obj80406808 *owner;
     T_lbl_8056FFBC_fBB4 *cam;
     Obj803EC3F8 *table;
-    T_fn_8010EF38_ent *entry;
+    Obj803EC3F8_entry *entry;
     void *other;
     void *src;
     u32 index;
@@ -434,7 +421,7 @@ void *fn_8010F15C(Obj803FBDA0 *arg0) {
         if (index >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (T_fn_8010EF38_ent *)(table->f1C + index * 12);
+            entry = &table->f1C[index];
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {
@@ -458,7 +445,7 @@ void *fn_8010F15C(Obj803FBDA0 *arg0) {
         if (index >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (T_fn_8010EF38_ent *)(table->f1C + index * 12);
+            entry = &table->f1C[index];
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {
@@ -555,7 +542,7 @@ void fn_8010F5C4(Obj803FBD40 *arg0, s32 arg1) {
     Obj803FBD40_f4C *owner;
     void *obj;
     s32 idx;
-    T_fn_8010F5C4_entry *entry;
+    Obj803EC3F8_entry *entry;
     T_fn_8010F5C4_var *var;
 
     idx = arg1 - 0x2C;
@@ -575,7 +562,7 @@ void fn_8010F5C4(Obj803FBD40 *arg0, s32 arg1) {
         if (n >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (T_fn_8010F5C4_entry *)(table->f1C + n * 0xC);
+            entry = &table->f1C[n];
         }
     }
     if ((u8) idx >= entry->f8) {

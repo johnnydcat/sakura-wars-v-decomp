@@ -15,7 +15,6 @@ typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88_f80 T_lbl_8056FF88_f80;
-typedef struct T_fn_8012C060_var_r3 T_fn_8012C060_var_r3;
 typedef struct T_fn_8012C060_p T_fn_8012C060_p;
 typedef struct T_fn_8012C16C_flagsBase T_fn_8012C16C_flagsBase;
 #define T_lbl_805709A0_MEMBERS \
@@ -35,12 +34,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p0[0x4C]; \
     s32 f4C;
 struct T_lbl_8056FF88_f80 { T_lbl_8056FF88_f80_MEMBERS };
-#define T_fn_8012C060_var_r3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8012C060_var_r3 { T_fn_8012C060_var_r3_MEMBERS };
 #define T_fn_8012C060_p_MEMBERS \
     u8 p0[0x110]; \
     u32 f110;
@@ -110,7 +103,7 @@ void *fn_8012C060(Obj803FE8A0 *arg0) {
     Obj803EC3F8 *temp_r5;
     u32 temp_r3;
     s32 var_r4;
-    T_fn_8012C060_var_r3 *var_r3;
+    Obj803EC3F8_entry *var_r3;
     T_fn_8012C060_p *p;
 
     fn_801A3E10(arg0);
@@ -124,7 +117,7 @@ void *fn_8012C060(Obj803FE8A0 *arg0) {
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = 0;
         } else {
-            var_r3 = (T_fn_8012C060_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
+            var_r3 = &temp_r5->f1C[temp_r3];
         }
         if (var_r3 != NULL) {
             if (var_r3->f9 == 0) {
@@ -296,7 +289,7 @@ void * fn_8012C514(void *arg0);
 M2C_UNK fn_801B7410(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012C060 *owner, s32 id, s32 variant) {
-    T_fn_8012C060_var_r3 *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
@@ -304,7 +297,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012C060 *owner, s32 id, s
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
-    else entry = (T_fn_8012C060_var_r3 *)(table->f1C + index * 12);
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

@@ -11,7 +11,6 @@ typedef struct S_GetParam_800F14E4_800F13D0 { S_GetParam_800F14E4_800F13D0_MEMBE
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_GetParam_800F14E4_entry T_GetParam_800F14E4_entry;
 typedef struct T_fn_800F14E4_owner T_fn_800F14E4_owner;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
@@ -21,12 +20,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0xBB0]; \
     u32 fBB0;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_GetParam_800F14E4_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_GetParam_800F14E4_entry { T_GetParam_800F14E4_entry_MEMBERS };
 #define T_fn_800F14E4_owner_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -182,7 +175,7 @@ static inline void *GetCamera_800F14E4(void) {
 static inline s32 GetParam_800F14E4(S_GetParam_800F14E4_800F13D0 *owner, s32 key) {
     u32 fn_801B2D10(void *, s32);
     Obj803EC3F8 *table;
-    T_GetParam_800F14E4_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     if (owner->f21C == NULL) {
         return 0;
@@ -190,7 +183,7 @@ static inline s32 GetParam_800F14E4(S_GetParam_800F14E4_800F13D0 *owner, s32 key
     index = fn_801B2D10(owner, key);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_GetParam_800F14E4_entry *)(table->f1C + index * 12);
+    else entry = &table->f1C[index];
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;

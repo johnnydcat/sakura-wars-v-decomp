@@ -1,6 +1,7 @@
 #ifndef CLS_OBJ804037E8_H
 #define CLS_OBJ804037E8_H
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj80406178.h"
 /* Obj804037E8_f54: an entry of the table Obj804037E8::f54 points to */
 typedef struct Obj804037E8_f54 {
     u8 p0[0x4];
@@ -14,8 +15,7 @@ typedef struct Obj804037E8_v4 {
 /* Obj804037E8: vtable lbl_804037E8 (auto/text_801746AC.cpp); ctor/dtor fn_8016F164; alloc size 0x134; base Obj803DFE00 */
 #define Obj804037E8_MEMBERS \
     Obj803DFE00_MEMBERS \
-    void *f34; \
-    u8 p38[0x10]; \
+    struct Obj80405DD8 f34; \
     void *f48; \
     s32 f4C; \
     struct Obj803EC338 *f50; \
@@ -33,20 +33,28 @@ typedef struct Obj804037E8_v4 {
     f32 f8C; \
     f32 f90; \
     f32 f94; \
-    u8 p98[0x4]; \
+    s32 f98; \
     s32 f9C; \
-    u8 pA0[0xC]; \
+    s32 fA0; \
+    s32 fA4; \
+    s32 fA8; \
     s32 fAC; \
-    u8 pB0[0xC]; \
+    s32 fB0; \
+    s32 fB4; \
+    s32 fB8; \
     s32 fBC; \
-    u8 pC0[0x8]; \
+    s32 fC0; \
+    s32 fC4; \
     f32 fC8; \
     f32 fCC; \
     f32 fD0; \
     f32 fD4; \
     f32 fD8; \
     f32 fDC; \
-    u8 pE0[0x10]; \
+    f32 fE0; \
+    f32 fE4; \
+    f32 fE8; \
+    f32 fEC; \
     s32 fF0; \
     s32 fF4; \
     f32 fF8; \

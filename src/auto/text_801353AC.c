@@ -72,7 +72,6 @@ typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
-typedef struct T_fn_801359E4_entry T_fn_801359E4_entry;
 typedef struct T_fn_801361F0_state T_fn_801361F0_state;
 typedef struct T_fn_80136CB0_other T_fn_80136CB0_other;
 typedef struct T_fn_80137004_tmp T_fn_80137004_tmp;
@@ -110,12 +109,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p0[0x20]; \
     void *f20;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
-#define T_fn_801359E4_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_801359E4_entry { T_fn_801359E4_entry_MEMBERS };
 typedef struct T_fn_80136CB0_other {
     u8 p0[0x244];
     u8 f244[0x210];
@@ -600,7 +593,7 @@ M2C_UNK fn_8016FB80(s32);M2C_UNK fn_8016F954(s32);M2C_UNK fn_801BFC14(s32);
 M2C_UNK fn_8019C7D0(void*,u32,s32);
 extern T_lbl_8056FF68 *lbl_8056FF68;extern S8019C7D0 *lbl_8056FF88;
 
-Obj80406E20 *target; Obj80406808 *actor; T_fn_801359E4_entry *entry; Obj803EC3F8 *table; S801CBC9C *effect; Obj80406808 *parent; void *position;u32 n;s32 data,pressed;f32 delta;
+Obj80406E20 *target; Obj80406808 *actor; Obj803EC3F8_entry *entry; Obj803EC3F8 *table; S801CBC9C *effect; Obj80406808 *parent; void *position;u32 n;s32 data,pressed;f32 delta;
 fn_80194C3C(arg0);
 if(arg0->f4&0x40000000)return;
 target=(void*)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f6C);
@@ -617,7 +610,7 @@ if(actor->f21C==0)data=0;
 else{
 n=fn_801B2D10(actor,0x42);table=actor->f21C;
 if(n>=table->f18->f8)entry=0;
-else entry=(T_fn_801359E4_entry *)(table->f1C+n*12);
+else entry=&table->f1C[n];
 if(entry){if(entry->f9<=1)data=0;else data=entry->f4+12;}else data=0;
 }
 effect=fn_801B3700(target,data,0x2C24,0);
@@ -687,7 +680,7 @@ void fn_80135E60(Obj803FFAA4 *arg0) {
  M2C_UNK fn_8019C7D0(void*,u32,s32); s32 fn_8019F284(s32,s32); u32 fn_801B2D10(void*,s32);
  extern T_lbl_8056FF68 *lbl_8056FF68; extern S8019C7D0 *lbl_8056FF88;
     
- Obj80406E20 *target; Obj803FFAA4_f4C *owner; Obj803EC3F8 *table; T_fn_801359E4_entry *entry; S801CBC9C *effect;
+ Obj80406E20 *target; Obj803FFAA4_f4C *owner; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; S801CBC9C *effect;
  u32 index;
  s32 value,pressed;
  f32 step;
@@ -708,7 +701,7 @@ void fn_80135E60(Obj803FFAA4 *arg0) {
  else {
  index=fn_801B2D10(owner,0x43);table=owner->f21C;
  if(index>=table->f18->f8)entry=0;
- else entry=(T_fn_801359E4_entry *)(table->f1C+index*12);
+ else entry=&table->f1C[index];
  if(entry) {
  if(!entry->f9)value=0;else value=entry->f4;
  }else value=0;
@@ -1135,7 +1128,7 @@ void fn_801373CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_8013743C(void *arg0);
 
 static inline s32 SelValue8013AC4C(Obj803FFAA4_f4C *owner, s32 id, s32 variant) {
-    T_fn_801359E4_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
     Obj803EC3F8 *table;
 
@@ -1143,7 +1136,7 @@ static inline s32 SelValue8013AC4C(Obj803FFAA4_f4C *owner, s32 id, s32 variant) 
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_fn_801359E4_entry *)(table->f1C + index * 12);
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

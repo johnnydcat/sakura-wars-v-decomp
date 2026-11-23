@@ -293,7 +293,7 @@ static inline s32 UnitSlotValue_80192DD4(Obj80406E20 *unit) {
     }
     i = fn_801B2D10(unit, 4);
     tbl = unit->f21C;
-    ent = (T_UnitSlotValue_80192DD4_ent *)(i >= tbl->f18->f8 ? 0 : tbl->f1C + i * 0xC);
+    ent = (T_UnitSlotValue_80192DD4_ent *)(i >= tbl->f18->f8 ? 0 : &tbl->f1C[i]);
     if (ent != 0) {
         return ent->f9 == 0 ? 0 : ent->f4;
     }
@@ -642,7 +642,7 @@ case -1:
  if(!obj->f21C) value=0;
  else { index=fn_801B2D10(obj,5); table=obj->f21C;
  if(index>=table->f18->f8) entry=0;
- else entry=(T_fn_80193834_entry *)(table->f1C+index*12);
+ else entry=(T_fn_80193834_entry *)&table->f1C[index];
  if(entry) { if(entry->f8==0) value=0; else value=entry->f0; } else value=0;
  }
  if(value) {
