@@ -155,7 +155,7 @@ M2C_UNK fn_801BE2D0(Obj80406F80 *arg0) {
 
     temp = (s32)lbl_80406F08[arg0->f50];
     if (temp != 0) {
-        fn_8000ECA8(lbl_803C45E8 + 0x25, ((Obj80406808 *)arg0->f4C)->f90, temp);
+        fn_8000ECA8(lbl_803C45E8 + 0x25, arg0->f4C->f90, temp);
     }
     arg0->f18 |= 0x80000000;
 }

@@ -314,8 +314,8 @@ typedef struct S800A1430_obj { S800A1430_obj_MEMBERS } S800A1430_obj;
     u8 p0[0x8]; \
     s32 f8;
 typedef struct S800A1550_obj { S800A1550_obj_MEMBERS } S800A1550_obj;
-/* S800A1670_ctx: pointer type inferred from use (tinf): fn_800A1670:ctx, fn_800A19D4:p */
-#define S800A1670_ctx_MEMBERS \
+/* Obj803EBBD0_f294: pointer type inferred from use (tinf): fn_800A1670:ctx, fn_800A19D4:p */
+#define Obj803EBBD0_f294_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
     u8 p18[0x50C]; \
@@ -326,7 +326,7 @@ typedef struct S800A1550_obj { S800A1550_obj_MEMBERS } S800A1550_obj;
     struct S800A19D4_q *f650; \
     u8 p654[0xC]; \
     s32 f660;
-typedef struct S800A1670_ctx { S800A1670_ctx_MEMBERS } S800A1670_ctx;
+typedef struct Obj803EBBD0_f294 { Obj803EBBD0_f294_MEMBERS } Obj803EBBD0_f294;
 /* S800A1670_obj: pointer type inferred from use (tinf): fn_800A1670:obj */
 #define S800A1670_obj_MEMBERS \
     u8 p0[0x8]; \
@@ -599,7 +599,7 @@ eq=strcmp(obj?(s32)((void *)obj)+0xc:lbl_8056FC10,str)==0;
 if(!eq) {
 if(arg0->f2BC&0x4000) {
 padA[511]=0;textA[511]=0;
-snprintf(textA,511,lbl_803B8BCC+1,((S800A1670_ctx *)arg0->f294)->f650->f34);
+snprintf(textA,511,lbl_803B8BCC+1,arg0->f294->f650->f34);
 memset(padA,0x23,0x80);
 if(arg1<0x80){padA[arg1]=0;strcat(textA,padA);}else strcat(textA,lbl_803B8BCC+5);
 v=Variant_GetInt((Variant*)((u8*)arg0+0x28));
@@ -608,7 +608,7 @@ strcat(textA,padA);fn_800A40B4(fn_800A6B60(),textA);return;
 }
 if(arg0->f2BC&0x2000) {
 padB[511]=0;textB[511]=0;
-snprintf(textB,511,lbl_803B8BCC+1,((S800A1670_ctx *)arg0->f294)->f650->f34);
+snprintf(textB,511,lbl_803B8BCC+1,arg0->f294->f650->f34);
 memset(padB,0x23,0x80);
 if(arg1<0x80){padB[arg1]=0;strcat(textB,padB);}else strcat(textB,lbl_803B8BCC+5);
 strcat(textB,lbl_803B8BCC+0xe);
@@ -782,7 +782,7 @@ void fn_8009DF84(Obj803EBBD0 *arg0) {
     s32 b;
 
     b = fn_80098F58((u8 *) arg0->f294 + 0x628);
-    a = ((S800A1670_ctx *)arg0->f294)->f14;
+    a = arg0->f294->f14;
     v.obj = NULL;
     fn_8009AEFC(&v, a, b);
     arg0->f2BC |= 0x80;
@@ -878,7 +878,7 @@ void fn_8009E1A4(Obj803EBBD0 *arg0) {
     s32 a;
     s32 b;
 
-    a = ((S800A1670_ctx *)arg0->f294)->f14;
+    a = arg0->f294->f14;
     b = arg0->f298;
     v.obj = NULL;
     fn_8009AEFC(&v, a, b);
@@ -2173,7 +2173,7 @@ void fn_800A1348(Obj803EBBD0 *arg0) {
     if (result < 0) {
         fn_80379EB8(lbl_803B8BCC + 0x14);
     } else {
-        ((S800A1670_ctx *)arg0->f294)->f628 = result;
+        arg0->f294->f628 = result;
     }
     v.obj = NULL;
     v.value.i = 0;
@@ -2295,7 +2295,7 @@ void fn_800A1670(Obj803EBBD0 *arg0) {
     s32 value;
     s32 result;
     s32 *hist;
-    S800A1670_ctx *ctx;
+    Obj803EBBD0_f294 *ctx;
 
     if (arg0->f24 == 0) {
         value = arg0->f14;
@@ -2313,7 +2313,7 @@ void fn_800A1670(Obj803EBBD0 *arg0) {
             fn_8000ED4C(lbl_803EBF7C);
             hist[0] = 0;
         }
-        ((S800A1670_ctx *)arg0->f294)->f628 = result;
+        arg0->f294->f628 = result;
     }
     v.obj = NULL;
     v.value.i = 0;
@@ -2352,7 +2352,7 @@ void fn_800A1798(Obj803EBBD0 *arg0) {
     } else {
         *stack = *stack - 1;
     }
-    ((S800A1670_ctx *)arg0->f294)->f628 = stack[*stack + 1];
+    arg0->f294->f628 = stack[*stack + 1];
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -2411,7 +2411,7 @@ void fn_800A19D4(Obj803EBBD0 *arg0) {
     s32 name;
     void *str;
     S800A19D4_q *q;
-    S800A1670_ctx *p;
+    Obj803EBBD0_f294 *p;
     s32 b;
     s32 a;
     S800A19D4_obj *obj;
@@ -2597,7 +2597,7 @@ void fn_800A1E98(Obj803EBBD0 *arg0) {
     s32 count;
     s32 value;
 
-    value = (((S800A1670_ctx *)arg0->f294)->f650->f4 >> 13) & 1;
+    value = (arg0->f294->f650->f4 >> 13) & 1;
     v.obj = NULL;
     v.value.i = value;
     v.type = 0;
@@ -2702,7 +2702,7 @@ void fn_800A20B8(Obj803EBBD0 *arg0) {
     s32 count;
     S800A19D4_q *owner;
 
-    owner = ((S800A1670_ctx *)arg0->f294)->f650;
+    owner = arg0->f294->f650;
     if (owner != NULL) {
         owner->f38 += 1;
     }
@@ -2730,7 +2730,7 @@ void fn_800A2144(Obj803EBBD0 *arg0) {
     s32 count;
     S800A19D4_q *owner;
 
-    owner = ((S800A1670_ctx *)arg0->f294)->f650;
+    owner = arg0->f294->f650;
     if (owner != NULL) {
         owner->f38 -= 1;
         if (owner->f38 < 0) {
@@ -2824,7 +2824,7 @@ void fn_800A2324(Obj803EBBD0 *arg0) {
     S800A2324_obj *obj;
     s32 count;
 
-    v.value.i = ((S800A1670_ctx *)arg0->f294)->f660;
+    v.value.i = arg0->f294->f660;
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;

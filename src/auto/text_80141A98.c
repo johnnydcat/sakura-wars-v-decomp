@@ -1,11 +1,12 @@
 /* Functions from 0x80141A98 to 0x80141EB0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj804071F8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_80141A98: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80141A98_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_SelValue8013AC4C_80141A98_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_80141A98 { S_SelValue8013AC4C_80141A98_MEMBERS } S_SelValue8013AC4C_80141A98;
 /* S80141B3C: first parameter of fn_80141BE0 */
 #define S80141B3C_MEMBERS \
@@ -31,19 +32,8 @@ typedef struct S_SelValue8013AC4C_80141A98 { S_SelValue8013AC4C_80141A98_MEMBERS
     u16 f64;
 typedef struct S80141B3C { S80141B3C_MEMBERS } S80141B3C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S_SelValue8013AC4C_80141A98_f21C S_SelValue8013AC4C_80141A98_f21C;
-typedef struct S_SelValue8013AC4C_80141A98_f21C_f18 S_SelValue8013AC4C_80141A98_f21C_f18;
 typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 typedef struct T_fn_80141BE0_arg2 T_fn_80141BE0_arg2;
-#define S_SelValue8013AC4C_80141A98_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_SelValue8013AC4C_80141A98_f21C_f18 *f18; \
-    void *f1C;
-struct S_SelValue8013AC4C_80141A98_f21C { S_SelValue8013AC4C_80141A98_f21C_MEMBERS };
-#define S_SelValue8013AC4C_80141A98_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_80141A98_f21C_f18 { S_SelValue8013AC4C_80141A98_f21C_f18_MEMBERS };
 #define T_SelValue8013AC4C_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -84,13 +74,13 @@ M2C_UNK fn_8000D810(void *);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80141A98 *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_SelValue8013AC4C_80141A98_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

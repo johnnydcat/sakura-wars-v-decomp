@@ -7,7 +7,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
-typedef struct Obj803EAA08_f94 Obj803EAA08_f94;
 typedef struct T_fn_80092CA4_p T_fn_80092CA4_p;
 typedef struct T_fn_80092CDC_p T_fn_80092CDC_p;
 #define T_lbl_8043B210_MEMBERS \
@@ -153,7 +152,7 @@ void *fn_80092720(Obj803EAA08 *arg0, s32 arg1) {
         p = ((Obj803DFE00V *)arg0->f94);
         if (p != NULL) {
             delete p;
-            arg0->f94 = NULL;
+            arg0->f94 = 0;
         }
         p = ((Obj803DFE00V *)arg0->fB0);
         if (p != NULL) {
@@ -264,7 +263,7 @@ s32 fn_80092B34(u64 arg0) {
     extern void *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
-        return (((Obj803EAA08_f94 *)((Obj803EAA08 *)lbl_8056FE18)->f94)->f48 & arg0) != 0;
+        return (((Obj803EAA08 *)lbl_8056FE18)->f94->f48 & arg0) != 0;
     }
     return 0;
 }
@@ -273,7 +272,7 @@ s32 fn_80092B6C(u64 arg0) {
     extern void *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
-        return (((Obj803EAA08_f94 *)((Obj803EAA08 *)lbl_8056FE18)->f94)->f50 & arg0) != 0;
+        return (((Obj803EAA08 *)lbl_8056FE18)->f94->f50 & arg0) != 0;
     }
     return 0;
 }
@@ -282,7 +281,7 @@ s32 fn_80092BA4(u64 arg0) {
     extern void *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
-        return (((Obj803EAA08_f94 *)((Obj803EAA08 *)lbl_8056FE18)->f94)->f50 & arg0) != 0;
+        return (((Obj803EAA08 *)lbl_8056FE18)->f94->f50 & arg0) != 0;
     }
     return 0;
 }
@@ -291,7 +290,7 @@ s32 fn_80092BDC(u64 arg0) {
     extern void *lbl_8056FE18;
 
     if (lbl_8056FE18 != NULL) {
-        return (((Obj803EAA08_f94 *)((Obj803EAA08 *)lbl_8056FE18)->f94)->f60 & arg0) != 0;
+        return (((Obj803EAA08 *)lbl_8056FE18)->f94->f60 & arg0) != 0;
     }
     return 0;
 }

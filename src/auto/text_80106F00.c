@@ -4,13 +4,6 @@
 #include "cls/Obj80406808.h"
 #include "cls/S801B3040.h"
 #include "cls/Obj80406E20.h"
-/* structs of this unit (struct conversion, hgen) */
-/* Obj803FB110_f21C: object pointed to by Obj803FB110.f21C (pointee struct, s52) */
-#define Obj803FB110_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FB110_f21C_f18 *f18; \
-    void *f1C;
-typedef struct Obj803FB110_f21C { Obj803FB110_f21C_MEMBERS } Obj803FB110_f21C;
 /* Obj803FB050: vtable lbl_803FB050 (auto/text_80106F00.c) */
 #define Obj803FB050_MEMBERS \
     u8 p0[0x4C]; \
@@ -32,7 +25,7 @@ typedef struct Obj803FB0B0 { Obj803FB0B0_MEMBERS } Obj803FB0B0;
     u8 p8[0x84]; \
     struct Obj803FB110_f8C *f8C; \
     u8 p90[0x18C]; \
-    Obj803FB110_f21C *f21C; \
+    Obj803EC3F8 *f21C; \
     u8 p220[0x24C]; \
     struct Obj803FB110_f46C *f46C; \
     u8 p470[0x5C]; \
@@ -41,7 +34,6 @@ typedef struct Obj803FB110 { Obj803FB110_MEMBERS } Obj803FB110;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FB110_f8C Obj803FB110_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FB110_f21C_f18 Obj803FB110_f21C_f18;
 typedef struct Obj803FB110_f46C Obj803FB110_f46C;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
@@ -56,10 +48,6 @@ struct Obj803FB110_f8C { Obj803FB110_f8C_MEMBERS };
     u8 p14[0xBA0]; \
     struct Obj80406E20 *fBB4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FB110_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FB110_f21C_f18 { Obj803FB110_f21C_f18_MEMBERS };
 #define Obj803FB110_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -256,7 +244,7 @@ s32 fn_80106F4C(Obj803FB110 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r3;
     s32 var_r4;
     u32 temp_r3;
-    Obj803FB110_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     T_fn_80106F4C_var_r3_2 *var_r3_2;
     void *result;
 
@@ -513,7 +501,7 @@ void fn_801075F8(Obj803FAFF8 *arg0) {
     }
     arg0->f74 += var_f1;
     if (arg0->f78 == 0 && arg0->f74 > lbl_805726B4) {
-        fn_801B2D98(((Obj80406808 *)arg0->f4C)->f46C, 1, 1);
+        fn_801B2D98(arg0->f4C->f46C, 1, 1);
         arg0->f78 = 1;
     }
 }

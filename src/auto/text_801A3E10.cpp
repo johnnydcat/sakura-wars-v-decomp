@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
+#include "cls/Obj80406808.h"
 
 extern "C" {
 
@@ -24,7 +25,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj80406E20_f3F0 Obj80406E20_f3F0;
 typedef struct Obj803EC328_f58 Obj803EC328_f58;
 typedef struct Obj80406E20_f3F4 Obj80406E20_f3F4;
-typedef struct Obj80406E20_f46C Obj80406E20_f46C;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct S801A54EC_f1BC S801A54EC_f1BC;
@@ -73,12 +73,6 @@ struct Obj803EC328_f58 { Obj803EC328_f58_MEMBERS };
     u8 p0[0x20]; \
     void *f20;
 struct Obj80406E20_f3F4 { Obj80406E20_f3F4_MEMBERS };
-#define Obj80406E20_f46C_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90; \
-    u8 p94[0x10]; \
-    s32 fA4;
-struct Obj80406E20_f46C { Obj80406E20_f46C_MEMBERS };
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \
@@ -400,7 +394,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];
     Obj803EC328_f58 *temp_r4_9;
     Obj803EC328 *temp_r3_8;
     Obj803EC328_f58 *temp_r4_11;
-    Obj80406E20_f46C *temp_r3_9;
+    Obj80406808 *temp_r3_9;
     Obj803EC328 *temp_r4_10;
     Obj803EC328_f58 *temp_r5_2;
     Obj803EC328 *temp_r4_12;
@@ -613,7 +607,7 @@ block_27:
                     if (var_r3_4 != 0) {
                         var_r3_4 = (void *)(fn_800B3FA8(var_r3_4));
                     }
-                    arg0->f21C = var_r3_4;
+                    arg0->f21C = (Obj803EC3F8 *)var_r3_4;
                     if (var_r3_4 != 0) {
                         temp_r5 = (s32)(temp_r30->f30);
                         temp_r4_5 = (s32)(((s32*)arg4->f4));
@@ -722,13 +716,13 @@ block_64:
                     goto block_118;
                 }
 block_77:
-                temp_r3_9 = (Obj80406E20_f46C *)((void *)(fn_8019F2E8((u8*)lbl_8056FFBC + 0x64, M2C_FIELD(arg0->f238,s32*,0x784), 0)));
+                temp_r3_9 = (Obj80406808 *)((void *)(fn_8019F2E8((u8*)lbl_8056FFBC + 0x64, M2C_FIELD(arg0->f238,s32*,0x784), 0)));
                 arg0->f46C = temp_r3_9;
                 arg0->f470 = (s32) M2C_FIELD(arg0->f238,s32*,0x788);
                 arg0->f362 = (s16) arg0->f90;
                 if (temp_r3_9 != 0) {
                     temp_r3_9->fA4 = (s32) (temp_r3_9->fA4 | 0x800000);
-                    temp_r3_10 = (s32)(((Obj80406E20_f46C *)arg0->f46C)->f90);
+                    temp_r3_10 = (s32)(arg0->f46C->f90);
                     arg0->f360 = (s16) temp_r3_10;
                     if ((s16) arg0->f362 < 0) {
                         arg0->f362 = (s16) temp_r3_10;
@@ -1401,11 +1395,11 @@ s32 fn_801A5D48(Obj80406E20 *arg0, Obj803EC830 *arg1, s32 arg2, s32 arg3, s32 ar
             if (o != NULL) {
                 o->Destroy(1);
             }
-            arg0->f21C = NULL;
+            arg0->f21C = 0;
         }
         p = fn_8000D760(0x28);
         if (p != NULL) p = fn_800B3FA8(p);
-        arg0->f21C = p;
+        arg0->f21C = (Obj803EC3F8 *)p;
         if (p == NULL) return 0;
         tbl = lbl_8056FFBC->f64;
         arr = tbl->f30;

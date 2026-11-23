@@ -15,7 +15,7 @@ typedef struct Vfn_800DBBF0_1_arg0 { u8 p0[0x68]; Obj803DFE00V *f68; } Vfn_800DB
 /* S800DC998: first parameter of fn_800DC998 */
 #define S800DC998_MEMBERS \
     u8 p0[0x80]; \
-    struct S800DC998_f80 * f80;
+    struct Obj803ED728_f80 * f80;
 typedef struct S800DC998 { S800DC998_MEMBERS } S800DC998;
 /* Obj803ED764: vtable lbl_803ED764 (auto/text_800DB724.c) */
 #define Obj803ED764_MEMBERS \
@@ -43,7 +43,7 @@ typedef struct Obj803ED770 { Obj803ED770_MEMBERS } Obj803ED770;
 #include "cls/Obj803E50C8.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803ED770_f70 Obj803ED770_f70;
-typedef struct S800DC998_f80 S800DC998_f80;
+typedef struct Obj803ED728_f80 Obj803ED728_f80;
 typedef struct S800DC998_f54 S800DC998_f54;
 typedef struct S800DC998_f70 S800DC998_f70;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
@@ -51,13 +51,13 @@ typedef struct T_lbl_8043B210 T_lbl_8043B210;
     u8 p0[0x50]; \
     u64 f50;
 struct Obj803ED770_f70 { Obj803ED770_f70_MEMBERS };
-#define S800DC998_f80_MEMBERS \
+#define Obj803ED728_f80_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x34]; \
     u32 f3C; \
     s32 f40;
-struct S800DC998_f80 { S800DC998_f80_MEMBERS };
+struct Obj803ED728_f80 { Obj803ED728_f80_MEMBERS };
 #define S800DC998_f54_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -240,7 +240,7 @@ M2C_UNK fn_800DB784(Obj803ED728 *arg0, s32 arg1) {
  if(p) { delete (Obj803DFE00V *)p; arg0->f80=0; }
  p=(Obj803DFCB0 *)fn_8001787C(0x54);
  if(p) p=(Obj803DFCB0 *)fn_800E15CC(p,(s32)arg0,3);
- arg0->f80=p;
+ arg0->f80=(Obj803ED728_f80 *)p;
  lbl_8044AE00[1]=(s32)p;
  arg0->f40=1;
  ((Vfn_800DB784_arg0 *)arg0)->f34 = *(Triple *)lbl_803ED728;
@@ -709,15 +709,15 @@ break;
 }
 
 void fn_800DC788(Obj803ED728 *arg0) {
- S800DC998_f80 *state; S800DC998_f54 *child; u32 mode;
+ Obj803ED728_f80 *state; S800DC998_f54 *child; u32 mode;
  switch(arg0->f50) {
  case 0:
  if(!arg0->f84) return;
- state=(S800DC998_f80 *)arg0->f80;
+ state=arg0->f80;
  state->f4|=0x10000000;
  arg0->f50++;
  case 1:
- state=(S800DC998_f80 *)arg0->f80;
+ state=arg0->f80;
  mode=state->f3C;
  if(mode==1 && state->f40==0) {
  child=(S800DC998_f54 *)arg0->f54; if(child) child->f18|=0x0EF08000;
@@ -727,7 +727,7 @@ void fn_800DC788(Obj803ED728 *arg0) {
  child=(S800DC998_f54 *)arg0->f64; if(child) child->f18|=0x0EF08000;
  child=(S800DC998_f54 *)arg0->f68; if(child) child->f18|=0x0EF08000;
  ((S800DC998_f70 *)arg0->f70)->f40=0;
- ((S800DC998_f80 *)arg0->f80)->f40=1;
+ arg0->f80->f40=1;
  } else if(mode==0 && ((u32)state->f40)==1) {
  child=(S800DC998_f54 *)arg0->f54; if(child) child->f18&=~0x0EF08000;
  child=(S800DC998_f54 *)arg0->f58; if(child) child->f18&=~0x0EF08000;
@@ -736,7 +736,7 @@ void fn_800DC788(Obj803ED728 *arg0) {
  child=(S800DC998_f54 *)arg0->f64; if(child) child->f18&=~0x0EF08000;
  child=(S800DC998_f54 *)arg0->f68; if(child) child->f18&=~0x0EF08000;
  ((S800DC998_f70 *)arg0->f70)->f40=1;
- ((S800DC998_f80 *)arg0->f80)->f40=0;
+ arg0->f80->f40=0;
  }
  }
 }

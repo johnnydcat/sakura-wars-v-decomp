@@ -1,5 +1,6 @@
 /* Functions from 0x80145C34 to 0x80146298, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DF4E0.h"
 /* Obj803ECAB0: local copy of cls/Obj803ECAB0.h (this unit declares more of its fields) */
 /* Obj803ECAB0: vtable lbl_803ECAB0 (auto/text_800C3114.cpp); ctor/dtor fn_800C3480; base Obj803DF4E0 */
@@ -53,12 +54,6 @@ typedef struct R_GetMapCell80145F0C { R_GetMapCell80145F0C_MEMBERS } R_GetMapCel
     u8 pC[0x8]; \
     void *f14;
 typedef struct Obj803DF4E0_f18 { Obj803DF4E0_f18_MEMBERS } Obj803DF4E0_f18;
-/* S_SelValue8013AC4C_80145C34_f21C: object pointed to by S_SelValue8013AC4C_80145C34.f21C (pointee struct, s52) */
-#define S_SelValue8013AC4C_80145C34_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_SelValue8013AC4C_80145C34_f21C_f18 *f18; \
-    void *f1C;
-typedef struct S_SelValue8013AC4C_80145C34_f21C { S_SelValue8013AC4C_80145C34_f21C_MEMBERS } S_SelValue8013AC4C_80145C34_f21C;
 /* S_GetMapCell80145F0C_80145C34: first parameter of GetMapCell80145F0C */
 #define S_GetMapCell80145F0C_80145C34_MEMBERS \
     u8 p0[0x48]; \
@@ -68,7 +63,7 @@ typedef struct S_GetMapCell80145F0C_80145C34 { S_GetMapCell80145F0C_80145C34_MEM
 /* S_SelValue8013AC4C_80145C34: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80145C34_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_SelValue8013AC4C_80145C34_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_80145C34 { S_SelValue8013AC4C_80145C34_MEMBERS } S_SelValue8013AC4C_80145C34;
 /* S80145E14: first parameter of fn_80145E14 */
 #define S80145E14_MEMBERS \
@@ -85,16 +80,11 @@ typedef struct S80145F0C { S80145F0C_MEMBERS } S80145F0C;
     Obj803DF4E0_MEMBERS
 typedef struct Obj80401228 { Obj80401228_MEMBERS } Obj80401228;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S_SelValue8013AC4C_80145C34_f21C_f18 S_SelValue8013AC4C_80145C34_f21C_f18;
 typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 typedef struct T_fn_80145DE0_arg0 T_fn_80145DE0_arg0;
 typedef struct T_fn_80145DE0_arg0_f1C T_fn_80145DE0_arg0_f1C;
 typedef struct T_fn_80145E14_temp_r6 T_fn_80145E14_temp_r6;
 typedef struct T_fn_80145E5C_b T_fn_80145E5C_b;
-#define S_SelValue8013AC4C_80145C34_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_80145C34_f21C_f18 { S_SelValue8013AC4C_80145C34_f21C_f18_MEMBERS };
 #define T_SelValue8013AC4C_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -137,7 +127,7 @@ M2C_UNK fn_8000D810(void *);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80145C34 *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_SelValue8013AC4C_80145C34_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);

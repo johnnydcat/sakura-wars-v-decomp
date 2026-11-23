@@ -1,41 +1,7 @@
 /* Functions from 0x800C3114 to 0x800C7EB0, a part of text_800C1374.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj803ECA80: vtable lbl_803ECA80 (auto/text_800C1374.cpp); ctor/dtor fn_800C3064, fn_800C3094; base Obj803DF4E0 (as in cls/Obj803ECA80.h; member types as this unit uses them) */
-typedef struct Obj803ECA80 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    struct Obj803ECA74 *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803ECA80;
+#include "cls/Obj803ECA80.h"
 /* Obj803ECAB0: vtable lbl_803ECAB0 (auto/text_800C3114.cpp); ctor/dtor fn_800C3480; base Obj803DF4E0 (as in cls/Obj803ECAB0.h; member types as this unit uses them) */
 typedef struct Obj803ECAB0 {
     s32 f0;

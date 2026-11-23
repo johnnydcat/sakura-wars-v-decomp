@@ -8,7 +8,7 @@
 /* S_GetActorAnimationA9B8_80104E44: first parameter of GetActorAnimationA9B8, GetActorEffectId17888 (merged) */
 #define S_GetActorAnimationA9B8_80104E44_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_GetActorAnimationA9B8_80104E44_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_GetActorAnimationA9B8_80104E44 { S_GetActorAnimationA9B8_80104E44_MEMBERS } S_GetActorAnimationA9B8_80104E44;
 /* S_SelectionIsInactive_80104E44: first parameter of SelectionIsInactive */
 #define S_SelectionIsInactive_80104E44_MEMBERS \
@@ -37,18 +37,13 @@ typedef struct Obj803FAC00 { Obj803FAC00_MEMBERS } Obj803FAC00;
     s32 f294;
 typedef struct Obj803FAC88 { Obj803FAC88_MEMBERS } Obj803FAC88;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S_GetActorAnimationA9B8_80104E44_f21C S_GetActorAnimationA9B8_80104E44_f21C;
 typedef struct Obj803FAD10_f8C Obj803FAD10_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FAD10_f21C Obj803FAD10_f21C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct Obj803FABA8_f4C Obj803FABA8_f4C;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803FACE4_f2C Obj803FACE4_f2C;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct S_GetActorAnimationA9B8_80104E44_f21C_f18 S_GetActorAnimationA9B8_80104E44_f21C_f18;
-typedef struct Obj803FAD10_f21C_f18 Obj803FAD10_f21C_f18;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_GetActorAnimationA9B8_entry T_GetActorAnimationA9B8_entry;
 typedef struct T_GetActorEffectId17888_entry T_GetActorEffectId17888_entry;
@@ -57,11 +52,6 @@ typedef struct T_fn_801056B0_obj T_fn_801056B0_obj;
 typedef struct T_fn_80105974_p T_fn_80105974_p;
 typedef struct T_fn_80105A74_temp_r3 T_fn_80105A74_temp_r3;
 typedef struct T_GetActorAnimationA9B8_ret T_GetActorAnimationA9B8_ret;
-#define S_GetActorAnimationA9B8_80104E44_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_GetActorAnimationA9B8_80104E44_f21C_f18 *f18; \
-    void *f1C;
-struct S_GetActorAnimationA9B8_80104E44_f21C { S_GetActorAnimationA9B8_80104E44_f21C_MEMBERS };
 #define Obj803FAD10_f8C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -74,19 +64,10 @@ struct Obj803FAD10_f8C { Obj803FAD10_f8C_MEMBERS };
     u8 p6C[0xB44]; \
     s32 fBB0;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FAD10_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FAD10_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FAD10_f21C { Obj803FAD10_f21C_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     s32 f80;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define Obj803FABA8_f4C_MEMBERS \
-    u8 p0[0xB0]; \
-    u32 fB0;
-struct Obj803FABA8_f4C { Obj803FABA8_f4C_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -107,14 +88,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define S_GetActorAnimationA9B8_80104E44_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_GetActorAnimationA9B8_80104E44_f21C_f18 { S_GetActorAnimationA9B8_80104E44_f21C_f18_MEMBERS };
-#define Obj803FAD10_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FAD10_f21C_f18 { Obj803FAD10_f21C_f18_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -353,13 +326,13 @@ M2C_UNK fn_8018DBE0(void *);
 
 static inline void *GetActorAnimationA9B8(S_GetActorAnimationA9B8_80104E44 *owner,s32 id,s32 variant) {
 u32 index;
-S_GetActorAnimationA9B8_80104E44_f21C *data;
+Obj803EC3F8 *data;
 T_GetActorAnimationA9B8_entry *entry;
 if(!owner->f21C) return 0;
 index=fn_801B2D10(owner,id);
 data=owner->f21C;
 if(index>=data->f18->f8) entry=0;
-else entry=(T_GetActorAnimationA9B8_entry *)((u8*)data->f1C+index*12);
+else entry=(T_GetActorAnimationA9B8_entry *)(data->f1C+index*12);
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
 return (u8*)entry->f0+(u8)variant*40;
@@ -369,13 +342,13 @@ return 0;
 
 static inline s32 GetActorEffectId17888(S_GetActorAnimationA9B8_80104E44 *owner, s32 id, u32 n) {
     u32 index;
-    S_GetActorAnimationA9B8_80104E44_f21C *data;
+    Obj803EC3F8 *data;
     T_GetActorEffectId17888_entry *entry;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     data = owner->f21C;
     if (index >= data->f18->f8) entry = 0;
-    else entry = (T_GetActorEffectId17888_entry *)((u8 *)data->f1C + index * 12);
+    else entry = (T_GetActorEffectId17888_entry *)(data->f1C + index * 12);
     if (entry) {
         if (entry->f9 <= n) return 0;
         return entry->f4 + n * 12;
@@ -451,7 +424,7 @@ s32 fn_80104FE8(Obj803FAD10 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r3;
     s32 var_r4;
     u32 temp_r3;
-    Obj803FAD10_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     T_fn_80104FE8_var_r3_2 *var_r3_2;
     void *result;
 
@@ -715,7 +688,7 @@ s32 fn_8019F2E8();
 M2C_UNK fn_801B4074(s32,s32,s32,s32);
 extern s32 lbl_8056FFBC;
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
-Obj803FABA8_f4C *p; s32 result; f32 dt;
+Obj80406808 *p; s32 result; f32 dt;
 fn_803ABC68();
 p=arg0->f4C;
 p->fB0|=0x8000000;

@@ -493,7 +493,7 @@ void fn_800F5AF4(Obj803F8AD8 *arg0) {
     T800F5AF4_temp_r3 *temp_r3;
     Obj80406808 *temp_r4;
 
-    temp_r4 = (Obj80406808 *)arg0->f4C;
+    temp_r4 = arg0->f4C;
     temp_r3 = (T800F5AF4_temp_r3 *)temp_r4->f184;
     if (temp_r3 != NULL) {
         fn_8039E270(temp_r3, &temp_r4->f4CC);
@@ -522,7 +522,7 @@ if(!(arg0->f4&0x40000000) && !arg0->f70 && fn_801B4334((s32)arg0->f4C,16) && !((
 fn_8039E28C(matrix);
 fn_8039E9C0(matrix,matrix,fn_800F4E98(arg0->f4C));
 fn_801B3A84((s32)arg0->f4C,16);
-obj=(Obj80406808 *)arg0->f4C;
+obj=arg0->f4C;
 if(!obj->f21C) value=0;
 else {
 index=fn_801B2D10(obj,40);
@@ -549,7 +549,7 @@ void *fn_800F5CA0(Obj803F8A78 *arg0, void *owner, s32 type, s32 arg2, s32 arg3) 
     arg0->f10 = lbl_803F8A78;
     arg0->f34 = (u8 *)lbl_803F8A78 + 0x38;
     arg0->f88 = 0;
-    fn_801B3A84(((Obj80406808 *)arg0->f4C)->f46C, 0x4E20);
+    fn_801B3A84(arg0->f4C->f46C, 0x4E20);
     return arg0;
 }
 
@@ -616,8 +616,8 @@ void fn_800F5E58(Obj803F8A78 *arg0) {
 
     fn_8018CD3C(arg0);
     fn_800F47DC();
-    if (((Obj80406808 *)arg0->f4C)->f46C != 0) {
-        fn_801B28A4(((Obj80406808 *)arg0->f4C)->f46C);
+    if (arg0->f4C->f46C != 0) {
+        fn_801B28A4(arg0->f4C->f46C);
     }
 }
 
@@ -682,8 +682,8 @@ void fn_800F5FB4(Obj803F8A20 *arg0) {
 
     fn_80192DD4(arg0);
     if (arg0->f74 == 0 && ((s32)arg0->f4 & 1)) {
-        fn_801B3A84(((Obj80406808 *)arg0->f4C)->f46C, 0x4E20);
-        temp_r5 = ((Obj80406808 *)arg0->f4C)->f21C;
+        fn_801B3A84(arg0->f4C->f46C, 0x4E20);
+        temp_r5 = arg0->f4C->f21C;
         if (temp_r5->f18->f8 <= 4U) {
             var_r4 = (T_fn_800F5FB4_var_r4 *)NULL;
         } else {
@@ -699,7 +699,7 @@ void fn_800F5FB4(Obj803F8A20 *arg0) {
             var_r4_2 = 0;
         }
         temp_r30 = (S801B3630 *)fn_801B3700(arg0->f4C, var_r4_2, 4, 1);
-        fn_801B3040(temp_r30, ((Obj80406E20 *)((Obj80406808 *)arg0->f4C)->f46C)->f90, -1);
+        fn_801B3040(temp_r30, ((Obj80406E20 *)arg0->f4C->f46C)->f90, -1);
         fn_801B3630(temp_r30, &fn_80193834);
         temp_r30->fE8 |= 1;
         fn_801A1818(0x20, 0, 1, -1, lbl_80572420);

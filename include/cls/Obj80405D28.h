@@ -8,7 +8,9 @@
     u8 p14[0x20]; \
     void *f34; \
     u8 p38[0x10]; \
-    u32 f48; \
-    s32 f4C;
+    union { u32 f48; s32 f48_1; }; \
+    s32 f4C; \
+    u8 p50[0x24]; \
+    s32 f74;
 typedef struct Obj80405D28 { Obj80405D28_MEMBERS } Obj80405D28;
 #endif

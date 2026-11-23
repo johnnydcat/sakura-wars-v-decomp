@@ -153,7 +153,7 @@ void fn_80194F2C(Obj80405A08 *arg0) {
     if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)((s32)arg0->f4C), (long)0x14) != 0) {
         temp = fn_801C113C((void *)((s32)arg0->f4C)) == 1;
         if (temp == 0) {
-            temp_r4 = (Obj80406808 *)arg0->f4C;
+            temp_r4 = arg0->f4C;
             if (((T_80194D98_2 *)temp_r4->f1A8)->f48 == 0) {
                 var_r0 = 1;
             } else {

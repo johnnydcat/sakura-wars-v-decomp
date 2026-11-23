@@ -1,13 +1,14 @@
 #ifndef CLS_OBJ80406F80_H
 #define CLS_OBJ80406F80_H
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj80406E20.h"
 /* Obj80406F80: vtable lbl_80406F80 (auto/text_801BE204.c); ctor/dtor fn_801BE204; base Obj803DFE00 */
 #define Obj80406F80_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u8 p38[0x10]; \
     u32 f48; \
-    void *f4C; \
+    struct Obj80406808 *f4C; \
     s32 f50; \
     s32 f54; \
     s32 f58; \
@@ -20,7 +21,27 @@ typedef struct Obj80406F80 { Obj80406F80_MEMBERS } Obj80406F80;
 typedef struct Obj803F84EC { Obj803F84EC_MEMBERS } Obj803F84EC;
 /* Obj80405360: vtable lbl_80405360 (auto/text_80188938.cpp); ctor/dtor fn_80188938; base Obj80406F80 */
 #define Obj80405360_MEMBERS \
-    Obj80406F80_MEMBERS \
+    /* Obj80406F80 (cls) members, with f4C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    void *fC; \
+    void *f10; \
+    s32 f14; \
+    u32 f18; \
+    s32 f1C; \
+    f32 f20; \
+    void *f24; \
+    s32 f28; \
+    u8 p2C[0x8]; \
+    void *f34; \
+    u8 p38[0x10]; \
+    u32 f48; \
+    struct Obj80406E20 *f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    f32 f5C; \
     s32 f60; \
     s32 f64; \
     s32 f68; \
@@ -226,7 +247,27 @@ typedef struct Obj80405B10 { Obj80405B10_MEMBERS } Obj80405B10;
 typedef struct Obj80405B68 { Obj80405B68_MEMBERS } Obj80405B68;
 /* Obj80405BC8: vtable lbl_80405BC8 (auto/text_801978CC.c); ctor/dtor fn_801978CC; base Obj80406F80 */
 #define Obj80405BC8_MEMBERS \
-    Obj80406F80_MEMBERS \
+    /* Obj80406F80 (cls) members, with f4C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    void *fC; \
+    void *f10; \
+    s32 f14; \
+    u32 f18; \
+    s32 f1C; \
+    f32 f20; \
+    void *f24; \
+    s32 f28; \
+    u8 p2C[0x8]; \
+    void *f34; \
+    u8 p38[0x10]; \
+    u32 f48; \
+    struct Obj80406E20 *f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    f32 f5C; \
     s32 f60;
 typedef struct Obj80405BC8 { Obj80405BC8_MEMBERS } Obj80405BC8;
 /* Obj80405C20: vtable lbl_80405C20 (auto/text_80198840.cpp); ctor/dtor fn_80198840; base Obj80406F80 */
@@ -238,7 +279,7 @@ typedef struct Obj80405C20 { Obj80405C20_MEMBERS } Obj80405C20;
     Obj80406F80_MEMBERS \
     s32 f60; \
     s32 f64; \
-    void *f68;
+    struct Obj80406808 *f68;
 typedef struct Obj80405C78 { Obj80405C78_MEMBERS } Obj80405C78;
 /* Obj80405D80: vtable lbl_80405D80 (auto/text_80199F04.cpp); ctor/dtor fn_80199F04; base Obj80406F80 */
 #define Obj80405D80_MEMBERS \
@@ -534,7 +575,37 @@ typedef struct Obj803FD0C8 { Obj803FD0C8_MEMBERS } Obj803FD0C8;
 typedef struct Obj803FD268 { Obj803FD268_MEMBERS } Obj803FD268;
 /* Obj803FD720: vtable lbl_803FD720 (auto/text_8011D700.cpp); ctor/dtor fn_8011DCFC; alloc size 0x64/0x88/0x9C; base Obj804054A0 */
 #define Obj803FD720_MEMBERS \
-    Obj804054A0_MEMBERS
+    /* Obj804054A0 (cls) members, with f4C as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    void *fC; \
+    void *f10; \
+    s32 f14; \
+    u32 f18; \
+    s32 f1C; \
+    f32 f20; \
+    void *f24; \
+    s32 f28; \
+    u8 p2C[0x8]; \
+    void *f34; \
+    u8 p38[0x10]; \
+    u32 f48; \
+    struct Obj803FD3A0 *f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    struct Obj804054A0_f6C *f6C; \
+    u32 f70; \
+    s32 f74; \
+    s32 f78; \
+    s32 f7C; \
+    s32 *f80; \
+    s32 f84;
 typedef struct Obj803FD720 { Obj803FD720_MEMBERS } Obj803FD720;
 /* Obj803FDAB0: vtable lbl_803FDAB0 (auto/text_8011FEEC.cpp); ctor/dtor fn_8012233C; alloc size 0xA8; base Obj80405540 */
 #define Obj803FDAB0_MEMBERS \
@@ -591,7 +662,7 @@ typedef struct Obj803FE160 { Obj803FE160_MEMBERS } Obj803FE160;
 #define Obj803FE440_MEMBERS \
     Obj804054A0_MEMBERS \
     u8 p88[0x10]; \
-    s32 f98; \
+    struct Obj803FD3A0 *f98; \
     s32 f9C;
 typedef struct Obj803FE440 { Obj803FE440_MEMBERS } Obj803FE440;
 /* Obj803FE9E4: vtable lbl_803FE9E4 (auto/text_8012C514.cpp); ctor/dtor fn_8012CF70; alloc size 0x60/0x7C/0xBC; base Obj804054A0 */

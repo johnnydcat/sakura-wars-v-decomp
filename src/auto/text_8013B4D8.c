@@ -2,37 +2,18 @@
 #include "common.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
+#include "cls/Obj80406808.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct S_SelValue8013AC4C_8013B4D8_f21C S_SelValue8013AC4C_8013B4D8_f21C;
-typedef struct Obj80400588_f4C Obj80400588_f4C;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S_SelValue8013AC4C_8013B4D8_f21C_f18 S_SelValue8013AC4C_8013B4D8_f21C_f18;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
-#define S_SelValue8013AC4C_8013B4D8_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_SelValue8013AC4C_8013B4D8_f21C_f18 *f18; \
-    void *f1C;
-struct S_SelValue8013AC4C_8013B4D8_f21C { S_SelValue8013AC4C_8013B4D8_f21C_MEMBERS };
-#define Obj80400588_f4C_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0x14]; \
-    s32 fAC; \
-    u8 pB0[0xF4]; \
-    f32 f1A4;
-struct Obj80400588_f4C { Obj80400588_f4C_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S_SelValue8013AC4C_8013B4D8_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_8013B4D8_f21C_f18 { S_SelValue8013AC4C_8013B4D8_f21C_f18_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -143,13 +124,13 @@ f32 fn_800B4758(s32);
 static inline s32 SelValue8013AC4C(Obj804005DC *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_SelValue8013AC4C_8013B4D8_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;
@@ -236,7 +217,7 @@ void *fn_8013B6CC(Obj80400588 *arg0) {
     M2C_UNK fn_80192BB8(void *);
     
     extern const f32 lbl_80572DA0;
-    Obj80400588_f4C *temp_r4;
+    Obj80406808 *temp_r4;
 
     fn_80192BB8(arg0);
     arg0->f10 = ((u8 *)lbl_80400588);
@@ -265,7 +246,7 @@ void fn_8013B754(Obj80400588 *arg0) {
 
     switch (arg0->f74) {
     case 0:
-        ((Obj80400588_f4C *)arg0->f4C)->f1A4 = arg0->f78 * lbl_80572DAC + lbl_80572DA8;
+        arg0->f4C->f1A4 = arg0->f78 * lbl_80572DAC + lbl_80572DA8;
         p = lbl_8056FFC8;
         if ((p->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
             dt = lbl_80572DA0;

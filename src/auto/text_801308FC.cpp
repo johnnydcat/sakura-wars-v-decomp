@@ -16,7 +16,7 @@ typedef struct Vfn_80131120_0 { u8 p0[0x94]; s32 f94; } Vfn_80131120_0;
 /* S_SelValue8013AC4C_801308FC: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801308FC_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_SelValue8013AC4C_801308FC_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_801308FC { S_SelValue8013AC4C_801308FC_MEMBERS } S_SelValue8013AC4C_801308FC;
 /* Obj803FF1D8: vtable lbl_803FF1D8 (auto/text_801308FC.c) */
 #define Obj803FF1D8_MEMBERS \
@@ -54,9 +54,7 @@ typedef struct Obj803FF2BC_f1A8 Obj803FF2BC_f1A8;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S_SelValue8013AC4C_801308FC_f21C S_SelValue8013AC4C_801308FC_f21C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct S_SelValue8013AC4C_801308FC_f21C_f18 S_SelValue8013AC4C_801308FC_f21C_f18;
 typedef struct T_fn_80130D54_arg1 T_fn_80130D54_arg1;
 typedef struct T_fn_80130DD8_g T_fn_80130DD8_g;
 typedef struct T_fn_80130DD8_obj T_fn_80130DD8_obj;
@@ -90,19 +88,10 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S_SelValue8013AC4C_801308FC_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_SelValue8013AC4C_801308FC_f21C_f18 *f18; \
-    void *f1C;
-struct S_SelValue8013AC4C_801308FC_f21C { S_SelValue8013AC4C_801308FC_f21C_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define S_SelValue8013AC4C_801308FC_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_801308FC_f21C_f18 { S_SelValue8013AC4C_801308FC_f21C_f18_MEMBERS };
 #define T_fn_80130D54_arg1_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -592,7 +581,7 @@ s32 fn_80131008(Obj803FF2BC *arg0) {
     extern const f32 lbl_80572C38;
     f32 mat[12];
     UnkVec4_1045 vec;
-    S_SelValue8013AC4C_801308FC_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     u32 temp_r3;
     s32 var_r4;
     void *var_r3;
@@ -601,11 +590,11 @@ s32 fn_80131008(Obj803FF2BC *arg0) {
         var_r4 = 0;
     } else {
         temp_r3 = fn_801B2D10(arg0, 0x43);
-        temp_r5 = (S_SelValue8013AC4C_801308FC_f21C *)arg0->f21C;
+        temp_r5 = arg0->f21C;
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (u8 *) temp_r5->f1C + temp_r3 * 0xC;
+            var_r3 = temp_r5->f1C + temp_r3 * 0xC;
         }
         if (var_r3 != NULL) {
             if (((T_fn_80131008_var_r3 *)var_r3)->f9 == 0) var_r4 = 0;
@@ -1029,8 +1018,8 @@ obj=arg0->f4C;
  if(((Obj803FF2BC *)obj)->f21C==NULL)value=0;
  else{
  index=fn_801B2D10(obj,0x44);table=((Obj803FF2BC *)obj)->f21C;
- if(index>=((S_SelValue8013AC4C_801308FC_f21C *)table)->f18->f8)entry=NULL;
- else entry=(u8*)((S_SelValue8013AC4C_801308FC_f21C *)table)->f1C+index*12;
+ if(index>=((Obj803EC3F8 *)table)->f18->f8)entry=NULL;
+ else entry=((Obj803EC3F8 *)table)->f1C+index*12;
  if(entry!=NULL){if(((T_fn_80131008_var_r3 *)entry)->f9==0)value=0;else value=((T_fn_80131008_var_r3 *)entry)->f4;}
  else value=0;
  }
@@ -1039,8 +1028,8 @@ obj=arg0->f4C;
  if(((Obj803FF2BC *)obj)->f21C==NULL)value=0;
  else{
  index=fn_801B2D10(obj,0x44);table=((Obj803FF2BC *)obj)->f21C;
- if(index>=((S_SelValue8013AC4C_801308FC_f21C *)table)->f18->f8)entry=NULL;
- else entry=(u8*)((S_SelValue8013AC4C_801308FC_f21C *)table)->f1C+index*12;
+ if(index>=((Obj803EC3F8 *)table)->f18->f8)entry=NULL;
+ else entry=((Obj803EC3F8 *)table)->f1C+index*12;
  if(entry!=NULL){if(((T_fn_80131008_var_r3 *)entry)->f9<=1)value=0;else value=((T_fn_80131008_var_r3 *)entry)->f4+12;}
  else value=0;
  }
@@ -1192,7 +1181,7 @@ void * fn_80132168(void *arg0);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801308FC *owner, s32 id, s32 variant) {
     T_fn_80131008_var_r3 *entry;
     u32 index;
-    S_SelValue8013AC4C_801308FC_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);

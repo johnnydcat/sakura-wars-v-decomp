@@ -17,14 +17,12 @@ typedef struct Obj803FFF30 { Obj803FFF30_MEMBERS } Obj803FFF30;
 #include "cls/Obj80406808.h"
 #include "cls/Obj804070A8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj8040000C_f21C Obj8040000C_f21C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FFFB8_f4C Obj803FFFB8_f4C;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803FFF30_f4C Obj803FFF30_f4C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct Obj8040000C_f21C_f18 Obj8040000C_f21C_f18;
 typedef struct T_lbl_8056FF88_f80 T_lbl_8056FF88_f80;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8013843C_var_r3 T_fn_8013843C_var_r3;
@@ -32,11 +30,6 @@ typedef struct T_fn_8013843C_obj T_fn_8013843C_obj;
 typedef struct T_fn_80138540_p T_fn_80138540_p;
 typedef struct T_fn_801386A0_arg0 T_fn_801386A0_arg0;
 typedef struct T_fn_801388CC_obj T_fn_801388CC_obj;
-#define Obj8040000C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj8040000C_f21C_f18 *f18; \
-    void *f1C;
-struct Obj8040000C_f21C { Obj8040000C_f21C_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     struct T_lbl_8056FF88_f80 *f80;
@@ -68,10 +61,6 @@ struct Obj803FFF30_f4C { Obj803FFF30_f4C_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define Obj8040000C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj8040000C_f21C_f18 { Obj8040000C_f21C_f18_MEMBERS };
 #define T_lbl_8056FF88_f80_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C;
@@ -283,7 +272,7 @@ void *fn_8013843C(Obj8040000C *arg0) {
     M2C_UNK fn_801A3E10();
     u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
-    Obj8040000C_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     u32 temp_r3;
     s32 var_r4;
     void *var_r3;
@@ -300,7 +289,7 @@ void *fn_8013843C(Obj8040000C *arg0) {
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (u8 *) temp_r5->f1C + temp_r3 * 0xC;
+            var_r3 = temp_r5->f1C + temp_r3 * 0xC;
         }
         if (var_r3 != NULL) {
             if (((T_fn_8013843C_var_r3 *)var_r3)->f9 == 0) {
@@ -794,7 +783,7 @@ void * fn_8013953C(void *arg0);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013843C *owner, s32 id, s32 variant) {
     T_fn_8013843C_var_r3 *entry;
     u32 index;
-    Obj8040000C_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);

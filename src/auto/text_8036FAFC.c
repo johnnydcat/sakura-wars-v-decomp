@@ -139,42 +139,7 @@ void fn_8036FAFC(void *arg0, void *arg1) {
     }
 }
 
-/* Obj80439300Ex: Obj80439300 as this unit uses it (the header struct plus the members this unit accesses) */
-#define Obj80439300Ex_MEMBERS \
-    s32 f0; \
-    u32 f4; \
-    s32 f8; \
-    s32 fC; \
-    void *f10; \
-    void *f14; \
-    void *f18; \
-    s32 f1C; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    void *f2C; \
-    s32 f30; \
-    s32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    s32 f54; \
-    s32 f58; \
-    f32 f5C; \
-    s32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C;
-typedef struct Obj80439300Ex { Obj80439300Ex_MEMBERS } Obj80439300Ex;
-void *fn_8036FBC0(Obj80439300Ex *arg0) {
+void *fn_8036FBC0(Obj80439300 *arg0) {
     void fn_8036FAFC(void *, void *);
     M2C_UNK fn_8035F2E4();
     extern void * lbl_80439300[];
@@ -185,7 +150,7 @@ void *fn_8036FBC0(Obj80439300Ex *arg0) {
     return arg0;
 }
 
-void *fn_8036FC04(Obj80439300Ex *arg0, s32 arg1, s32 arg2) {
+void *fn_8036FC04(Obj80439300 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8035F2E4(void *, s32);
     void fn_8036FAFC(void *, void *);
     extern void * lbl_80439300[];
@@ -199,7 +164,7 @@ void *fn_8036FC04(Obj80439300Ex *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_8036FC64(Obj80439300Ex *arg0, s32 arg1) {
+void *fn_8036FC64(Obj80439300 *arg0, s32 arg1) {
     void fn_8037D0E8(s32, s32);
     M2C_UNK fn_80397F90(void *);
     M2C_UNK fn_8035F3D4(void *, s32);
@@ -342,7 +307,7 @@ void fn_8036FED0(s32 arg0) {
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8036FED8(Obj80439300Ex *arg0,s32 arg1){
+s32 fn_8036FED8(Obj80439300 *arg0,s32 arg1){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
 void fn_80392908(s32);

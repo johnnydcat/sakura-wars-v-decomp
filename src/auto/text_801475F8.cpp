@@ -5,17 +5,10 @@
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
-/* S_SelValue8013AC4C_801475F8_f21C: object pointed to by S_SelValue8013AC4C_801475F8.f21C (pointee struct, s52) */
-#define S_SelValue8013AC4C_801475F8_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    void *f18; \
-    void *f1C;
-typedef struct S_SelValue8013AC4C_801475F8_f21C { S_SelValue8013AC4C_801475F8_f21C_MEMBERS } S_SelValue8013AC4C_801475F8_f21C;
 /* S_SelValue8013AC4C_801475F8: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801475F8_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_SelValue8013AC4C_801475F8_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_801475F8 { S_SelValue8013AC4C_801475F8_MEMBERS } S_SelValue8013AC4C_801475F8;
 /* S80147848: first parameter of fn_80147848 */
 #define S80147848_MEMBERS \
@@ -27,14 +20,9 @@ typedef struct S80147848 { S80147848_MEMBERS } S80147848;
     Obj803DF4E0_MEMBERS
 typedef struct Obj804013E8 { Obj804013E8_MEMBERS } Obj804013E8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S_SelValue8013AC4C_801475F8_f21C_f18 S_SelValue8013AC4C_801475F8_f21C_f18;
 typedef struct Obj804013E8_f28 Obj804013E8_f28;
 typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 typedef struct T_fn_80147880_node T_fn_80147880_node;
-#define S_SelValue8013AC4C_801475F8_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_801475F8_f21C_f18 { S_SelValue8013AC4C_801475F8_f21C_f18_MEMBERS };
 #define Obj804013E8_f28_MEMBERS \
     u8 p0[0x468]; \
     s32 f468;
@@ -72,13 +60,13 @@ M2C_UNK fn_8000D810(void *);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801475F8 *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_SelValue8013AC4C_801475F8_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((S_SelValue8013AC4C_801475F8_f21C_f18 *)table->f18)->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
+    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

@@ -114,7 +114,7 @@ void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_801C0774((Obj80406E20V *) arg0->f4C);
     fn_801B6AC4((void *)((Obj80406E20 *)arg0->f4C)->f464);
     fn_801B1148((s32)arg0->f4C, 0x15, 0, -1);
-    p = (Obj80406E20 *)((Obj80406808 *)arg0->f4C);
+    p = (Obj80406E20 *)arg0->f4C;
     p->fA4 |= 2;
     fn_801C02F0(arg0->f4C, 5);
     p = (Obj80406E20 *)(Obj80406808 *)(lbl_8056FFBC->f50);
@@ -123,12 +123,12 @@ void *fn_80199F04(Obj80405D80 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     } else {
         value = p->f1FC;
     }
-    p = (Obj80406E20 *)((Obj80406808 *)arg0->f4C);
+    p = (Obj80406E20 *)arg0->f4C;
     p->fA0 += value;
     index = fn_801C0B18(arg0->f4C);
     fn_801BFED8(arg0->f4C,
                 ((V_fn_80199F04_lbl_8056FFBC__f50_index_16 *)(lbl_8056FFBC->f50 + index * 16))->f220);
-    p = (Obj80406E20 *)((Obj80406808 *)arg0->f4C);
+    p = (Obj80406E20 *)arg0->f4C;
     p->fA4 |= 2;
     if (!(arg0->f48 & 0x11)) {
         if (lbl_8056FF88 != NULL) {

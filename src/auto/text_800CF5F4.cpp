@@ -1,34 +1,7 @@
 /* Functions from 0x800CF5F4 to 0x800D1A60, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803ED028: vtable lbl_803ED028 (auto/text_800CF5F4.cpp); ctor/dtor fn_800CF5F4, fn_800CF70C; alloc size 0x74/0x7C; base Obj803ED438 (as in cls/Obj803ED438.h; member types as this unit uses them) */
-typedef struct Obj803ED028 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x14];
-    s32 f40;
-    f32 f44;
-    s32 f48;
-    s32 f4C;
-    struct S800D861C *f50;
-    s32 f54;
-    struct Obj803DFCB0 *f58;
-    s32 f5C;
-    struct Obj803DFE00V *f60;
-    s32 f64;
-    struct VEntry *f68;
-    s32 f6C;
-    s32 f70;
-} Obj803ED028;
+#include "cls/Obj803ED438.h"
 #include "cls/Obj803ED3F0.h"
 #include "cls/Obj80439668.h"
 /* S800D85C8: first parameter of fn_800D85C8 (as in cls/S800D85C8.h; member types as this unit uses them) */
@@ -244,7 +217,7 @@ void *fn_800CF70C(Obj803ED028 *arg0, s32 arg1) {
  if(p) { delete p; arg0->f50=0; }
  arg0->f70=fn_8001BA34();
  fn_8001BA3C(arg0->f5C);
- q=arg0->f60;
+ q=(Obj803DFE00V *)arg0->f60;
  if(q) { q->m800074F8(); arg0->f60 = 0; }
  fn_8001BA3C(arg0->f70);
  arg0->f70=0;
@@ -259,12 +232,12 @@ void *p;
 switch(arg0->f4C) {
 case 0:
 if(arg0->f60) {
-arg0->f60->m800074F8();
+((Obj803DFE00V *)arg0->f60)->m800074F8();
 arg0->f60 = (s32)NULL;
 }
 p=fn_8001787C(0x80);
 if(p) p=fn_8000A7C0(p,arg0,arg0->f5C,lbl_803B9F90,lbl_803B9F90+0xE,3);
-arg0->f60 = (Obj803DFE00V *)p;
+arg0->f60 = (s32)p;
 fn_8000B440(p,0x7D0);
 arg0->f4C++;
 break;

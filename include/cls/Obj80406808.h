@@ -1,5 +1,6 @@
 #ifndef CLS_OBJ80406808_H
 #define CLS_OBJ80406808_H
+#include "cls/Obj803EC3F8.h"
 /* Obj80406808: vtable lbl_80406808 (auto/text_801AC8C0.cpp) */
 #define Obj80406808_MEMBERS \
     u8 p0[0x10]; \
@@ -45,7 +46,7 @@
     f32 fDC; \
     f32 fE0; \
     f32 fE4; \
-    f32 fE8; \
+    union { f32 fE8; u32 fE8_1; }; \
     s32 fEC; \
     s32 fF0; \
     s32 fF4; \
@@ -66,11 +67,20 @@
     f32 f130; \
     f32 f134; \
     f32 f138; \
-    u8 p13C[0x48]; \
+    u8 p13C[0x14]; \
+    u8 f150[0x34]; \
     struct Obj80405D28 *f184; \
-    u8 p188[0x20]; \
+    u8 p188[0x1C]; \
+    f32 f1A4; \
     void *f1A8; \
-    u8 p1AC[0x38]; \
+    u8 p1AC[0x1C]; \
+    f32 f1C8; \
+    u8 p1CC[0x4]; \
+    f32 f1D0; \
+    u8 p1D4[0x4]; \
+    f32 f1D8; \
+    u8 p1DC[0x4]; \
+    s32 f1E0; \
     s32 f1E4; \
     s32 f1E8; \
     s32 f1EC; \
@@ -96,7 +106,15 @@
     f32 f26C; \
     f32 f270; \
     f32 f274; \
-    u8 p278[0x24]; \
+    f32 f278; \
+    f32 f27C; \
+    f32 f280; \
+    f32 f284; \
+    f32 f288; \
+    f32 f28C; \
+    f32 f290; \
+    u8 p294[0x4]; \
+    f32 f298; \
     f32 f29C; \
     f32 f2A0; \
     f32 f2A4; \
@@ -115,7 +133,9 @@
     f32 f3C8; \
     u8 p3CC[0x4]; \
     f32 f3D0; \
-    u8 p3D4[0x24]; \
+    u8 p3D4[0x8]; \
+    f32 f3DC; \
+    u8 p3E0[0x18]; \
     s32 f3F8; \
     u8 p3FC[0x38]; \
     f32 f434; \
@@ -136,11 +156,11 @@
     u8 p4BC[0xC]; \
     s32 f4C8; \
     s32 f4CC; \
-    f32 f4D0; \
+    union { f32 f4D0; s32 f4D0_1; }; \
     void *f4D4; \
     s32 f4D8; \
-    s32 f4DC; \
-    s32 f4E0; \
+    union { s32 f4DC; f32 f4DC_1; }; \
+    union { s32 f4E0; f32 f4E0_1; }; \
     f32 f4E4; \
     f32 f4E8; \
     s32 f4EC;

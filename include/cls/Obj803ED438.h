@@ -10,6 +10,11 @@
     s32 f48; \
     s32 f4C;
 typedef struct Obj803ED438 { Obj803ED438_MEMBERS } Obj803ED438;
+/* Obj803ECB10_f80: object pointed to by Obj803ECB10.f80 (moved here from text_800C7EB0.cpp) */
+typedef struct Obj803ECB10_f80 {
+    u8 p0[0x1B0];
+    void *f1B0;
+} Obj803ECB10_f80;
 /* Obj803ECB10: vtable lbl_803ECB10 (auto/text_800C7EB0.cpp); ctor/dtor fn_800C83A8; alloc size 0xC8; base Obj803ED438 */
 #define Obj803ECB10_MEMBERS \
     Obj803ED438_MEMBERS \
@@ -25,7 +30,7 @@ typedef struct Obj803ED438 { Obj803ED438_MEMBERS } Obj803ED438;
     u8 *f74; \
     u32 f78; \
     s32 f7C; \
-    void *f80; \
+    struct Obj803ECB10_f80 *f80; \
     s32 f84; \
     void *f88; \
     s32 f8C; \
@@ -51,9 +56,9 @@ typedef struct Obj803ECB10 { Obj803ECB10_MEMBERS } Obj803ECB10;
     Obj803ED438_MEMBERS \
     s32 f50; \
     s32 f54; \
-    void *f58; \
+    struct Obj803ECF08_f58 *f58; \
     s32 f5C; \
-    void *f60; \
+    struct Obj803ECF08_f78 *f60; \
     s32 f64; \
     s32 f68; \
     s32 f6C; \
@@ -65,20 +70,20 @@ typedef struct Obj803ECB10 { Obj803ECB10_MEMBERS } Obj803ECB10;
     void *f84; \
     void *f88; \
     s32 f8C; \
-    void *f90; \
+    struct Obj803ECF08_f90 *f90; \
     u8 p94[0x4]; \
     s32 f98;
 typedef struct Obj803ECF08 { Obj803ECF08_MEMBERS } Obj803ECF08;
 /* Obj803ED028: vtable lbl_803ED028 (auto/text_800CF5F4.cpp); ctor/dtor fn_800CF5F4, fn_800CF70C; alloc size 0x74/0x7C; base Obj803ED438 */
 #define Obj803ED028_MEMBERS \
     Obj803ED438_MEMBERS \
-    void *f50; \
+    struct S800D861C *f50; \
     s32 f54; \
-    void *f58; \
+    struct Obj803DFCB0 *f58; \
     s32 f5C; \
     s32 f60; \
     s32 f64; \
-    s32 f68; \
+    struct VEntry *f68; \
     s32 f6C; \
     s32 f70;
 typedef struct Obj803ED028 { Obj803ED028_MEMBERS } Obj803ED028;
@@ -156,7 +161,7 @@ typedef struct Obj803ED028 { Obj803ED028_MEMBERS } Obj803ED028;
     s32 f45C; \
     s32 f460; \
     s32 f464; \
-    void *f468;
+    struct Obj803ECB10 *f468;
 typedef struct Obj803ED060 { Obj803ED060_MEMBERS } Obj803ED060;
 /* Obj803ED400: vtable lbl_803ED400 (auto/text_800D7E74.cpp); ctor/dtor fn_800D7FE8; base Obj803ED438 */
 #define Obj803ED400_MEMBERS \
@@ -206,7 +211,7 @@ typedef struct Obj803ED5F8 { Obj803ED5F8_MEMBERS } Obj803ED5F8;
     void *f74; \
     void *f78; \
     s32 f7C; \
-    void *f80; \
+    struct Obj803ED728_f80 *f80; \
     s32 f84; \
     f32 f88; \
     s32 f8C; \

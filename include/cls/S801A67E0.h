@@ -1,5 +1,16 @@
 #ifndef CLS_S801A67E0_H
 #define CLS_S801A67E0_H
+/* S801A67E0_f238: object pointed to by S801A67E0.f238 (moved here from text_801AF724.cpp) */
+typedef struct S801A67E0_f238 {
+    u8 p0[0x328];
+    s32 f328;
+    u8 p32C[0x54];
+    f32 f380;
+    f32 f384;
+    f32 f388;
+    u8 p38C[0x470];
+    f32 f7FC;
+} S801A67E0_f238;
 /* S801A67E0: first parameter of GetGaugeLevel, fn_801A67E0, fn_801B3B30, fn_801B417C, fn_801B43D8, fn_801BC3EC ... */
 #define S801A67E0_MEMBERS \
     s32 f0; \
@@ -77,7 +88,7 @@
     f32 f144; \
     f32 f148; \
     s32 f14C; \
-    u8 p150[0x58]; \
+    u8 f150[0x58]; \
     void *f1A8; \
     u8 p1AC[0x1C]; \
     f32 f1C8; \
@@ -92,7 +103,7 @@
     u8 p22C[0x4]; \
     void *f230; \
     void *f234; \
-    void *f238; \
+    struct S801A67E0_f238 *f238; \
     u8 p23C[0x4]; \
     void *f240; \
     u8 p244[0x20]; \
@@ -124,7 +135,8 @@
     void *f3E0; \
     u8 p3E4[0x14]; \
     s32 f3F8; \
-    u8 p3FC[0x58]; \
+    u8 p3FC[0x38]; \
+    u8 f434[0x20]; \
     s32 f454; \
     u8 p458[0x4]; \
     s32 f45C; \
@@ -135,7 +147,7 @@
     u8 p470[0x34]; \
     s32 f4A4; \
     u32 f4A8; \
-    u8 p4AC[0x10]; \
+    u8 f4AC[0x10]; \
     void *f4BC;
 typedef struct S801A67E0 { S801A67E0_MEMBERS } S801A67E0;
 #endif

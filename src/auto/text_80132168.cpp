@@ -354,12 +354,12 @@ void fn_80132330(Obj803FF400 *arg0) {
 
     fn_8019667C(arg0);
     if (arg0->f70 == 0) {
-        actor = (Obj80406808 *)arg0->f4C;
+        actor = arg0->f4C;
         target_ptr = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->fD40;
         base = actor->f4CC + actor->fF0;
         target = (T_fn_80132330_target *)(*target_ptr);
         fn_801C8D28(target);
-        actor2 = (Obj80406808 *)arg0->f4C;
+        actor2 = arg0->f4C;
         fn_801C8D28(actor2);
         angle = fn_8039E0C4(target->f29C - actor2->f29C,
                             target->f2A4 - actor2->f2A4);
@@ -414,7 +414,7 @@ T_lbl_8056FFBC_fBB4 *obj; Obj80406808 *p; f32 d; f32 base;
 fn_8018C9F0(arg0);
 arg0->f10=((u8 *)lbl_803FF3A0);
 arg0->f34=((u8 *)lbl_803FF3A0)+0x38;
-p=(Obj80406808 *)arg0->f4C;
+p=arg0->f4C;
 arg0->f48|=8;
 obj=lbl_8056FFBC->fBB4;
 arg0->f8C=p->fBC;
@@ -425,12 +425,12 @@ if(p->f94==0x2711) arg0->f90+=150.0f;
 else if(p->f94==0x271C) arg0->f90+=250.0f;
 fn_801C8D28(obj);
 arg0->f9C=obj->f4AC;
-p=(Obj80406808 *)arg0->f4C;
+p=arg0->f4C;
 arg0->fA0=obj->f4B0;
 arg0->fA4=obj->f4B4;
 arg0->fA8=obj->f4B8;
 d=fn_8039DF9C(obj->fBC-p->fBC,obj->fC4-p->fC4);
-p=(Obj80406808 *)arg0->f4C;
+p=arg0->f4C;
 base=p->f264;
 arg0->f88=4.0f*(d/(p->f3A4-base))+1.0f;
 return arg0;
@@ -502,7 +502,7 @@ void fn_8013273C(Obj803FF3A0 *arg0) {
     u8 *entry;
     f32 argf;
 
-    temp_r30 = (Obj80406808 *)arg0->f4C;
+    temp_r30 = arg0->f4C;
     offset = arg0->f60 + 0x1B;
     if (temp_r30->f21C == NULL) {
         var_r29 = 0;
@@ -539,7 +539,7 @@ void fn_8013273C(Obj803FF3A0 *arg0) {
             var_r27++;
         }
         offset = arg0->f60;
-        entry = (u8 *) (void *)((Obj80406808 *)arg0->f4C)->f238 + (offset + 0xF) * 0xC;
+        entry = (u8 *) (void *)arg0->f4C->f238 + (offset + 0xF) * 0xC;
         if (((T_fn_8013273C_entry *)entry)->f3B0 >= 0) {
             ctx = (T_fn_8013273C_ctx *)((T_fn_8013273C_ctx *)lbl_8056FF88 != NULL ? ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f9C : NULL);
             argf = arg0->f88;

@@ -5,120 +5,13 @@
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803EC0D0.h"
 #include "cls/Obj803EC0E0.h"
-/* Obj803EC1C8: vtable lbl_803EC1C8 (auto/text_800AA45C.c); ctor/dtor fn_800AB698; alloc size 0x2038; base Obj803DF4D0 (as in cls/Obj803DF4D0.h; member types as this unit uses them) */
-typedef struct Obj803EC1C8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    union { s32 f20; u8 *f20_1; };
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    u8 p80[0x1FB4];
-    u8 f2034;
-    u8 f2035;
-} Obj803EC1C8;
+#include "cls/Obj803DF4D0.h"
+#include "cls/Obj803EC450.h"
 #include "cls/Obj803EC724.h"
 #include "cls/Obj803EC830.h"
 #include "cls/Obj804026CC.h"
 #include "cls/S8036AFC8.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj803EC450: vtable lbl_803EC450 (auto/text_800B6370.c); ctor/dtor fn_800B694C, fn_800B6A00; alloc size 0x110/0x114; base Obj803DF4E0 (as in cls/Obj803EC450.h; member types as this unit uses them) */
-typedef struct Obj803EC450 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    union { s32 f34; f32 f34_1; };
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    s32 f80;
-    u32 f84;
-    u32 f88;
-    u32 f8C;
-    u32 f90;
-    s32 f94;
-    s32 f98;
-    f32 f9C;
-    f32 fA0;
-    f32 fA4;
-    f32 fA8;
-    f32 fAC;
-    f32 fB0;
-    f32 fB4;
-    f32 fB8;
-    f32 fBC;
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    s32 fCC;
-    s32 fD0;
-    s32 fD4;
-    s32 fD8;
-    s32 fDC;
-    s32 fE0;
-    s32 fE4;
-    s32 fE8;
-    s32 fEC;
-    u32 fF0;
-    s32 fF4;
-    s32 fF8;
-    void *fFC;
-    s32 f100;
-    s32 f104;
-    s32 f108;
-    u8 p10C[0x4];
-} Obj803EC450;
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {

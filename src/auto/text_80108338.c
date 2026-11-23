@@ -176,13 +176,13 @@ void fn_80108470(Obj803FB3A0 *arg0) {
         var_f1 = lbl_8056FFC8->f50;
     }
     arg0->f74 = arg0->f74 + var_f1;
-    t = (void *)((Obj80406808 *)arg0->f4C)->f46C;
+    t = (void *)arg0->f4C->f46C;
     obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D4, 0);
     if (t == NULL || obj == NULL) {
         return;
     }
     if (arg0->f78 == 0 && arg0->f74 > lbl_805726CC) {
-        switch (((Obj80406808 *)arg0->f4C)->f94) {
+        switch (arg0->f4C->f94) {
         case 0x7D5:
             fn_801B2D98((s32)t, 0x6B, 1);
             fn_801B2D98((s32)t, 0x6C, 1);
@@ -213,7 +213,7 @@ void fn_80108470(Obj803FB3A0 *arg0) {
         if (p != NULL) {
             q = (void *)p->f0;
             if (q != NULL) {
-                switch (((Obj80406808 *)arg0->f4C)->f94) {
+                switch (arg0->f4C->f94) {
                 case 0x7D5:
                     fn_8038DAB0((s32)q + 0x40, 0, 4);
                     break;

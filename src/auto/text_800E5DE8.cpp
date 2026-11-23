@@ -1,56 +1,7 @@
 /* Functions from 0x800E5DE8 to 0x800E6A88, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803F7440: vtable lbl_803F7440 (auto/text_800E5DE8.cpp); ctor/dtor fn_800E5DE8, fn_800E5EB8; alloc size 0xC0; base Obj803F79D0 (as in cls/Obj803EAB08.h; member types as this unit uses them) */
-typedef struct Obj803F7440 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    u32 f48;
-    u32 f4C;
-    u32 f50;
-    u32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 *f60;
-    u8 *f64;
-    void *f68;
-    void *f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    void *f7C;
-    s32 f80;
-    u16 f84;
-    u8 p86[0xA];
-    u8 f90;
-    u8 p91[0x3];
-    void *f94;
-    struct T800E63AC_e *f98;
-    s32 f9C;
-    s32 fA0;
-    struct T800E60F8_a_elem *fA4;
-    s32 fA8;
-    s32 fAC;
-    f32 fB0;
-    s32 fB4;
-    s32 fB8;
-    struct Obj803DFE00V *fBC;
-} Obj803F7440;
+#include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -201,7 +152,7 @@ void *fn_800E5DE8(Obj803F7440 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         size = arg3 * 0x10;
         arg0->fA8 = arg3;
         p = (T800E5DE8_p *)fn_8000D7B8(size);
-        arg0->fA4 = (T800E60F8_a_elem *)p;
+        arg0->fA4 = (Obj803F7440_fA4 *)p;
         fn_8037EDD0((s32)p, arg2, size);
     }
     arg0->f9C = arg4;
@@ -222,7 +173,7 @@ arg0->f10=((u8 *)lbl_803F7440);
 if(p) {delete p; arg0->f98=0;}
 q=((Obj803DFE00V *)arg0->f94);
 if(q) {q->m800074F8(); arg0->f94=0;}
-q=arg0->fBC;
+q=(Obj803DFE00V *)arg0->fBC;
 if(q) {q->m800074F8(); arg0->fBC=0;}
 if(arg0->fA4) {fn_8000D82C((s32)arg0->fA4); arg0->fA4=0;}
 if(arg0) fn_80093D04(arg0,0);
@@ -282,12 +233,12 @@ s32 fn_800E60F8(Obj803F7440 *arg0) {
     return count;
 }
 
-typedef struct T800E60F8_a_elem {
+typedef struct Obj803F7440_fA4 {
     s32 f0;
     u8 p4[0x4];
     s32 f8;
     u8 pC[0x4];
-} T800E60F8_a_elem;
+} Obj803F7440_fA4;
 void fn_800E6138(Obj803F7440 *arg0) {
 s32 fn_8007F764(s32,s32,s32,s32);
 void *fn_8007F8AC(s32,s32);
@@ -360,14 +311,14 @@ break;
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-typedef struct T800E63AC_e {
+typedef struct Obj803F7440_f98 {
     u8 p0[0xE8];
     s32 fE8;
     u8 pEC[0x4];
     u32 fF0;
     u8 pF4[0x2C];
     VMotion* f120;
-} T800E63AC_e;
+} Obj803F7440_f98;
 typedef struct T800E63AC_e_2 {
     u8 p0[0x120];
     void* f120;
@@ -387,7 +338,7 @@ switch(arg0->f58){
 case 0:
 arg0->fAC=arg0->f38;
 arg0->fB4=255;
-p=(T800E63AC_position *)fn_800AEC00(arg0->f94,0,0);arg0->f98=(T800E63AC_e *)p;
+p=(T800E63AC_position *)fn_800AEC00(arg0->f94,0,0);arg0->f98=(Obj803F7440_f98 *)p;
 p->fE4=3;
 arg0->f98->fE8=16;
 arg0->f98->fF0|=0x2000;
@@ -449,7 +400,7 @@ p=(T800E63AC_position *)fn_8001787C(0x8C);if(p)p=(T800E63AC_position *)fn_800CC8
 arg0->fBC=(Obj803DFE00V *)p;arg0->f58++;break;
 case 31:
 if(((Obj803DFE00 *)arg0->fBC)->f4&0x80000000)break;
-if(arg0->fBC){arg0->fBC->m800074F8();arg0->fBC=0;}
+if(arg0->fBC){((Obj803DFE00V *)arg0->fBC)->m800074F8();arg0->fBC=0;}
 arg0->f4|=0x8000;goto state10;
 case 50:state50:arg0->f58=50;fn_800C1188((void*)fn_800C136C(),1);
 if(arg0->f98){delete ((Obj803DFE00V *)arg0->f98);arg0->f98=0;}

@@ -62,12 +62,10 @@ typedef struct T_lbl_8044AF00 T_lbl_8044AF00;
 typedef struct Obj803EC3F8_f20 Obj803EC3F8_f20;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S801C0EEC_f21C S801C0EEC_f21C;
 typedef struct S801C1BB8_f468 S801C1BB8_f468;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct S801C0EEC_f21C_f18 S801C0EEC_f21C_f18;
 typedef struct S801C1BB8_f468_f50 S801C1BB8_f468_f50;
 typedef struct S801C1BB8_f468_f50_f2C S801C1BB8_f468_f50_f2C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
@@ -138,11 +136,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S801C0EEC_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S801C0EEC_f21C_f18 *f18; \
-    void *f1C;
-struct S801C0EEC_f21C { S801C0EEC_f21C_MEMBERS };
 #define S801C1BB8_f468_MEMBERS \
     u8 p0[0x50]; \
     struct S801C1BB8_f468_f50 *f50;
@@ -170,10 +163,6 @@ struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define S801C0EEC_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S801C0EEC_f21C_f18 { S801C0EEC_f21C_f18_MEMBERS };
 #define S801C1BB8_f468_f50_MEMBERS \
     u8 p0[0x2C]; \
     struct S801C1BB8_f468_f50_f2C *f2C;
@@ -1654,7 +1643,7 @@ s32 fn_801C0EEC(S801C0EEC *arg0, s32 arg1) {
 s32 fn_801699B4(s32);
 s32 fn_801B2D10(void *,s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
-T_fn_801C0EEC_entry *entry; S801C0EEC_f21C *table;
+T_fn_801C0EEC_entry *entry; Obj803EC3F8 *table;
 s32 *item;
 u32 index, choice;
 s32 mode;
@@ -1665,9 +1654,9 @@ case 0:
 if(!arg0->f21C) item=0;
 else {
 index=fn_801B2D10(arg0,0x2A);
-table=(S801C0EEC_f21C *)arg0->f21C;
+table=(Obj803EC3F8 *)arg0->f21C;
 if(index>=table->f18->f8) entry=0;
-else entry=(T_fn_801C0EEC_entry *)((u8*)table->f1C+index*12);
+else entry=(T_fn_801C0EEC_entry *)(table->f1C+index*12);
 if(entry) {
 if(!entry->f8) item=0;
 else item=entry->f0;
@@ -1684,9 +1673,9 @@ else if(mode==2) choice=2;
 if(!arg0->f21C) item=0;
 else {
 index=fn_801B2D10(arg0,0x2D);
-table=(S801C0EEC_f21C *)arg0->f21C;
+table=(Obj803EC3F8 *)arg0->f21C;
 if(index>=table->f18->f8) entry=0;
-else entry=(T_fn_801C0EEC_entry *)((u8*)table->f1C+index*12);
+else entry=(T_fn_801C0EEC_entry *)(table->f1C+index*12);
 if(entry) {
 if(choice>=entry->f8) item=0;
 else item=(s32*)((u8*)entry->f0+choice*40);

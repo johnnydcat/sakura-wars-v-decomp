@@ -1,36 +1,6 @@
 /* Functions from 0x801B447C to 0x801B5E54, a part of text_801B3688.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* S801B447C: first parameter of fn_801B447C, fn_801B46F8, fn_801CB5FC (as in cls/S801B447C.h; member types as this unit uses them) */
-typedef struct S801B447C {
-    u8 p0[0x54];
-    u32 f54;
-    u8 p58[0x38];
-    s32 f90;
-    u8 p94[0x10];
-    u32 fA4;
-    u8 pA8[0x8];
-    u32 fB0;
-    u8 pB4[0x8];
-    f32 fBC;
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    u8 pCC[0x174];
-    void *f240;
-    u8 p244[0x20];
-    f32 f264;
-    u8 p268[0x1EC];
-    u32 f454;
-    u8 p458[0x1C];
-    f32 f474;
-    f32 f478;
-    f32 f47C;
-    f32 f480;
-    u32 f484;
-    u32 f488;
-    u32 f48C;
-    u32 f490;
-} S801B447C;
+#include "cls/S801B447C.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
 

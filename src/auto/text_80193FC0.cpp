@@ -19,16 +19,10 @@ extern "C" {
     u8 p0[0x18]; \
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
-/* S_Actor_SubResource_80193FC0_f21C: object pointed to by S_Actor_SubResource_80193FC0.f21C (pointee struct, s52) */
-#define S_Actor_SubResource_80193FC0_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    void *f18; \
-    void *f1C;
-typedef struct S_Actor_SubResource_80193FC0_f21C { S_Actor_SubResource_80193FC0_f21C_MEMBERS } S_Actor_SubResource_80193FC0_f21C;
 /* S_Actor_SubResource_80193FC0: first parameter of Actor_SubResource */
 #define S_Actor_SubResource_80193FC0_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_Actor_SubResource_80193FC0_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_Actor_SubResource_80193FC0 { S_Actor_SubResource_80193FC0_MEMBERS } S_Actor_SubResource_80193FC0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -137,7 +131,7 @@ static inline void Actor_RoundHealth(Obj80406808 *p) {
  fn_801BFED8(p,(s16)(p->f7E*rem));
 }
 static inline void *Actor_SubResource(S_Actor_SubResource_80193FC0 *p, s32 id) {
-    S_Actor_SubResource_80193FC0_f21C *table;
+    Obj803EC3F8 *table;
     T_Actor_SubResource_entry *entry;
     void *result;
     u32 index;
@@ -146,7 +140,7 @@ static inline void *Actor_SubResource(S_Actor_SubResource_80193FC0 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= ((T_80193FC0_7 *)table->f18)->f8) entry = (T_Actor_SubResource_entry *)NULL;
-        else entry = (T_Actor_SubResource_entry *)((u8 *)table->f1C + index * 12);
+        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;
@@ -242,7 +236,7 @@ void *fn_80193FC0(Obj80405958 *arg0) {
     arg0->f68 = f;
     obj = lbl_8056FFBC->f50;
     val = obj == NULL ? 0 : obj->f204;
-    ((Obj80406808 *)arg0->f4C)->fA0 += val;
+    arg0->f4C->fA0 += val;
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x52);
     return arg0;
 }
@@ -276,8 +270,8 @@ OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);
 Actor_fn_801B3A84(arg0->f4C,0x2A30);
 Actor_fn_801B3A84(arg0->f4C,0x33);
 Actor_fn_801B3A84(arg0->f4C,0x32);
-fn_800B4568(((Obj80406808 *)arg0->f4C)->f21C,4);
-fn_800B469C(((Obj80406808 *)arg0->f4C)->f21C,4);
+fn_800B4568(arg0->f4C->f21C,4);
+fn_800B469C(arg0->f4C->f21C,4);
 p=(Obj80407188 *)((Obj80406E20 *)arg0->f4C)->f228;
 if(p) {
 delete (Obj803DFE00V*)p;
@@ -349,7 +343,7 @@ p=(S801B3068 *)fn_801B3780(arg0->f4C,lbl_8056FFBC->f64->f70,16,0x2A30,0);if(p)p-
 fn_801A0C20(((V_fn_801943A4_lbl_8056FF88_lbl_8056FF88__f9C_NULL *)(lbl_8056FF88?lbl_8056FF88->f9C:NULL))->f48,0x22,0,1,-1,0.0f);
 camera=lbl_8056FFBC->f50;fn_8019CE94(lbl_8056FF88,camera->f1B8,camera->f1BC);arg0->f60++;
 stage1:
-textId=fn_801CD344((Arg801CD344)(s32)((Obj80406808 *)arg0->f4C)->f21C,4);
+textId=fn_801CD344((Arg801CD344)(s32)arg0->f4C->f21C,4);
 if(!textId || !*(s8*)textId)goto loaded;
 loaderObj=fn_8001787C(0x58);if(loaderObj)loaderObj=fn_801CC8E8(loaderObj,arg0,lbl_803C24B0,textId);
 arg0->f64=(Obj80407188 *)loaderObj;if(!loaderObj)goto end;
@@ -365,19 +359,19 @@ created=fn_8000D760(0x7C);if(created){part=fn_800BE474(handle,2);created=fn_800A
 created=(void*)fn_8001BB14(0x3C);if(created)created=fn_8001E1F0(created,fn_800BE474(handle,1));
 ((Obj80406E20 *)arg0->f4C)->f234 = (s32)created;
 fn_8001FB40(((Obj80406E20 *)arg0->f4C)->f234,(s32)fn_800BE474(handle,3),0);
-fn_800B43DC(((Obj80406808 *)arg0->f4C)->f21C,4,(void *)((Obj80406E20 *)arg0->f4C)->f228);
-fn_800B4614(((Obj80406808 *)arg0->f4C)->f21C,4,(void *)((Obj80406E20 *)arg0->f4C)->f234);arg0->f60++;
+fn_800B43DC(arg0->f4C->f21C,4,(void *)((Obj80406E20 *)arg0->f4C)->f228);
+fn_800B4614(arg0->f4C->f21C,4,(void *)((Obj80406E20 *)arg0->f4C)->f234);arg0->f60++;
 stage3:
 arg0->f60=3;handle=(void *)arg0->f64->f3C;
 if(!fn_800B065C(((Obj80406E20 *)arg0->f4C)->f228))goto end;
 if(!fn_80020690(((Obj80406E20 *)arg0->f4C)->f234,(s32)fn_800BE474(handle,3),0))goto end;
 loaded:
 arg0->f60=3;
-if(((Obj80406808 *)arg0->f4C)->f54&4)fn_801CBC9C(arg0->f4C,(u8*)lbl_8056FFBC->f68+0xBC);
+if(arg0->f4C->f54&4)fn_801CBC9C(arg0->f4C,(u8*)lbl_8056FFBC->f68+0xBC);
 resource=Actor_SubResource((S_Actor_SubResource_80193FC0 *)arg0->f4C, 0x32);
 p=(S801B3068 *)fn_801B3700(arg0->f4C,resource,0x32,0);if(p)p->f10C = 2;
 fn_801A0C20(((V_fn_801943A4_lbl_8056FF88_lbl_8056FF88__f9C_NULL *)(lbl_8056FF88?lbl_8056FF88->f9C:NULL))->f48,0x23,1,1,-1,0.0f);
-p=(S801B3068 *)((Obj80406808 *)arg0->f4C)->f238;
+p=(S801B3068 *)arg0->f4C->f238;
 fn_801A2CF0(lbl_8056FF88?lbl_8056FF88->fA8:NULL,p->f584,0,p->f588);arg0->f60++;
 stage4:
 if(!fn_801B3688(arg0->f4C,0x32))goto end;arg0->f60++;

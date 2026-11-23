@@ -21,7 +21,7 @@ typedef struct Obj803EAE18 { Obj803EAE18_MEMBERS } Obj803EAE18;
 /* Obj803EAF50: vtable lbl_803EAF50 (auto/text_80097850.cpp); ctor/dtor fn_80097850, fn_800978B4; alloc size 0x2C; base Obj803EAD80 */
 #define Obj803EAF50_MEMBERS \
     Obj803EAD80_MEMBERS \
-    void *f1C; \
+    struct Obj803EC290 *f1C; \
     s32 f20; \
     s32 f24; \
     s32 f28;

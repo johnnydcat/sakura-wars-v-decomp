@@ -9,7 +9,7 @@
     u8 p1C[0x8]; \
     s32 f24; \
     u8 p28[0x26C]; \
-    void *f294; \
+    struct Obj803EBBD0_f294 *f294; \
     s32 f298; \
     u8 p29C[0x14]; \
     void *f2B0; \

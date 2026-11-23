@@ -8,7 +8,7 @@ extern "C" {
 /* S_SelValue8013AC4C_80137D1C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80137D1C_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_SelValue8013AC4C_80137D1C_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_80137D1C { S_SelValue8013AC4C_80137D1C_MEMBERS } S_SelValue8013AC4C_80137D1C;
 /* Obj80406808: first parameter of SelectionIsInactive */
 /* Obj803FFDC0: vtable lbl_803FFDC0 (auto/text_80137D1C.c) */
@@ -23,10 +23,8 @@ typedef struct Obj803FFDC0 { Obj803FFDC0_MEMBERS } Obj803FFDC0;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S_SelValue8013AC4C_80137D1C_f21C S_SelValue8013AC4C_80137D1C_f21C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct S_SelValue8013AC4C_80137D1C_f21C_f18 S_SelValue8013AC4C_80137D1C_f21C_f18;
 typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
@@ -42,11 +40,6 @@ struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S_SelValue8013AC4C_80137D1C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_SelValue8013AC4C_80137D1C_f21C_f18 *f18; \
-    void *f1C;
-struct S_SelValue8013AC4C_80137D1C_f21C { S_SelValue8013AC4C_80137D1C_f21C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -57,10 +50,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define S_SelValue8013AC4C_80137D1C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_80137D1C_f21C_f18 { S_SelValue8013AC4C_80137D1C_f21C_f18_MEMBERS };
 #define T_SelValue8013AC4C_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -447,13 +436,13 @@ void * fn_8013843C(void *arg0);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80137D1C *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_SelValue8013AC4C_80137D1C_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

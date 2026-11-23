@@ -20,21 +20,14 @@ typedef struct Vfn_80133DC0_temp { u8 p0[0x3B8]; s32 f3B8; } Vfn_80133DC0_temp;
     u8 pEC[0x58]; \
     s32 f144;
 typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
-/* S_SelValue8013AC4C_80133BF4_f21C: object pointed to by S_SelValue8013AC4C_80133BF4.f21C (pointee struct, s52) */
-#define S_SelValue8013AC4C_80133BF4_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_SelValue8013AC4C_80133BF4_f21C_f18 * f18; \
-    void *f1C;
-typedef struct S_SelValue8013AC4C_80133BF4_f21C { S_SelValue8013AC4C_80133BF4_f21C_MEMBERS } S_SelValue8013AC4C_80133BF4_f21C;
 /* S_SelValue8013AC4C_80133BF4: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80133BF4_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_SelValue8013AC4C_80133BF4_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_80133BF4 { S_SelValue8013AC4C_80133BF4_MEMBERS } S_SelValue8013AC4C_80133BF4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct S_SelValue8013AC4C_80133BF4_f21C_f18 S_SelValue8013AC4C_80133BF4_f21C_f18;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_80133BF4_var_r3 T_fn_80133BF4_var_r3;
 typedef struct T_fn_80133DC0_entry T_fn_80133DC0_entry;
@@ -49,10 +42,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define S_SelValue8013AC4C_80133BF4_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_80133BF4_f21C_f18 { S_SelValue8013AC4C_80133BF4_f21C_f18_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -262,7 +251,7 @@ void fn_80133DC0(Obj803FF764 *arg0,s32 arg1) {
  if(!(arg0->fAC&1)) {
  switch(arg1) {
  case 12:
- temp=((T_lbl_8056FFBC *)((void *)lbl_8056FFBC))->f68;
+ temp=(Obj803EC3F8 *)((T_lbl_8056FFBC *)((void *)lbl_8056FFBC))->f68;
  if(temp && ((Vfn_80133DC0_temp *)temp)->f3B8==3) fn_801B3A84((s32)arg0,0x186A0);
  break;
  case 13:
@@ -299,7 +288,7 @@ void *fn_80133EE4(Obj803FF710 *arg0) {
     arg0->f34 = p + 0x38;
     arg0->f74 = lbl_80572CB0;
     arg0->f48 |= 8;
-    if ((s32)((Obj80406808 *)arg0->f4C)->fAC & 0x40) {
+    if ((s32)arg0->f4C->fAC & 0x40) {
         arg0->f48 |= 0x10;
     } else {
         fn_801A1818(0x1F, 0, 1, -1, lbl_80572CB0);
@@ -403,13 +392,13 @@ void * fn_801343E4(void *arg0);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80133BF4 *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_SelValue8013AC4C_80133BF4_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

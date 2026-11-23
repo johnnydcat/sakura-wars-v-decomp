@@ -360,7 +360,7 @@ void *fn_8018F848(Obj804055F0 *arg0) {
     arg0->f84 = 0;
     p = (Obj80406808 *)fn_800A6B60();
     p->f18 |= 0x0EF08000;
-    if (((Obj80406808 *)arg0->f4C)->f94 == 1) {
+    if (arg0->f4C->f94 == 1) {
         sel = lbl_8056FF68->f30;
         p = (Obj80406808 *)fn_8019F2E8(&lbl_8056FFBC->f64, sel, 0);
         arg0->f68 = p;
@@ -377,7 +377,7 @@ void *fn_8018F848(Obj804055F0 *arg0) {
         arg0->f68 = p;
         arg0->f78 = arg0->f4C;
         arg0->f74 = p;
-        arg0->f70 = ((T_8018F848_11 *)(void *)((Obj80406808 *)arg0->f4C)->f238)->f27C;
+        arg0->f70 = ((T_8018F848_11 *)(void *)arg0->f4C->f238)->f27C;
     }
     if (Actor_IsZero(arg0->f4C)) {
         p = (Obj80406808 *)lbl_8056FFBC->f50;
@@ -386,7 +386,7 @@ void *fn_8018F848(Obj804055F0 *arg0) {
         } else {
             v = p->f1E8;
         }
-        ((Obj80406808 *)arg0->f4C)->fA0 += v;
+        arg0->f4C->fA0 += v;
     } else {
         p = (Obj80406808 *)lbl_8056FFBC->f50;
         if (p == NULL) {
@@ -394,9 +394,9 @@ void *fn_8018F848(Obj804055F0 *arg0) {
         } else {
             v = p->f1EC;
         }
-        ((Obj80406808 *)arg0->f4C)->fA0 += v;
+        arg0->f4C->fA0 += v;
     }
-    p = (Obj80406808 *)arg0->f4C;
+    p = arg0->f4C;
     fn_801BFED8(p, p->f7E);
     p = (Obj80406808 *)lbl_8056FFBC->f50;
     d = (f32) -p->f254;
@@ -408,9 +408,9 @@ void *fn_8018F848(Obj804055F0 *arg0) {
         ((Obj804055F0_f74 *)arg0->f78)->f3DC += d;
         ((void (*)(void *)) fn_801C0774)(arg0->f78);
     }
-    p = (Obj80406808 *)arg0->f4C;
+    p = arg0->f4C;
     p->fA4 |= 0x10;
-    v = ((Obj80406808 *)arg0->f4C)->f3B8;
+    v = arg0->f4C->f3B8;
     if (lbl_8056FF6C == 0) {
         lbl_8056FF68->f3C = v;
     }
@@ -702,7 +702,7 @@ void fn_801909B8(Obj804055F0 *arg0) {
                 if (p) scale = fn_80381588(p->f1C >> 16);
                 else scale = 5.0f;
                 amount = fn_801AFD10((s32)manager, arg0->f4C, actor, 2, 0, 1);
-                fn_801AF724((s32)manager, ((Obj80406808 *)arg0->f4C)->f90,
+                fn_801AF724((s32)manager, arg0->f4C->f90,
                             actor->f90, 1, 1, scale, amount, 0.0f);
                 if (!(arg0->f48 & 9) && resource) {
                     p = (S801B3040 *)fn_801B3700(arg0->f4C, resource, 0x26, 0);
@@ -925,7 +925,7 @@ void fn_80190DF4(Obj804055F0 *arg0)
     M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
   }
   p = (Obj803F8594 *)arg0->f74;
-  if ((arg0->f4C) != p)
+  if ((arg0->f4C) != (Obj80406808 *)p)
   {
     fn_801A5B18(p, 0x1D, 0, 0, 1, 0.0f);
   }

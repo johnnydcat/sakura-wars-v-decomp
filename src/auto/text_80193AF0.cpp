@@ -177,14 +177,14 @@ void fn_80193BA8(T_fn_80193BA8_arg0 *arg0) {
     fn_801C19FC(arg0->f4C);
 }
 
-typedef struct T80193BB0_e {
+typedef struct Obj804058A8_f4C {
     u8 p0[0x94];
     s32 f94;
     u8 p98[0x14];
     u32 fAC;
     u8 pB0[0x34C];
     s32 f3FC;
-} T80193BB0_e;
+} Obj804058A8_f4C;
 typedef struct T80193BB0_p {
     u8 p0[0xB0];
     u32 fB0;
@@ -216,7 +216,7 @@ void fn_80193BB0(Obj804058A8 *arg0) {
     }
     switch (arg0->f60) {
     case 0:
-        if (((T80193BB0_e *)arg0->f4C)->fAC & 9) {
+        if (arg0->f4C->fAC & 9) {
             arg0->f60 = 3;
             break;
         }
@@ -224,8 +224,8 @@ void fn_80193BB0(Obj804058A8 *arg0) {
         /* fallthrough */
     case 1:
         fn_801B1148(((s32)arg0->f4C), 8, 0, -1);
-        if (((T80193BB0_e *)arg0->f4C)->f3FC != 0x18
-            && ((T80193BB0_e *)arg0->f4C)->f3FC != 4) {
+        if (arg0->f4C->f3FC != 0x18
+            && arg0->f4C->f3FC != 4) {
             fn_801C02F0(arg0->f4C, 5);
         }
         if ((arg0->f48 & 0x11) == 0) {
@@ -273,8 +273,8 @@ void fn_80193BB0(Obj804058A8 *arg0) {
         /* fallthrough */
     case 3:
         fn_801BE980(arg0->f4C);
-        if (((T80193BB0_e *)arg0->f4C)->f94 != 0xBBC
-            && ((T80193BB0_e *)arg0->f4C)->f94 != 0x2718) {
+        if (arg0->f4C->f94 != 0xBBC
+            && arg0->f4C->f94 != 0x2718) {
             arg0->f60 = arg0->f60 + 1;
             break;
         }

@@ -1,47 +1,7 @@
 /* Functions from 0x801D78C8 to 0x801D9CC8, a part of text_801D6E34.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj80407D78: vtable lbl_80407D78 (auto/text_801D78C8.cpp); ctor/dtor fn_801D78C8, fn_801D79F4; alloc size 0xF8; base Obj803EAB08 (as in cls/Obj803EAB08.h; member types as this unit uses them) */
-typedef struct Obj80407D78 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    u32 f48;
-    u32 f4C;
-    u32 f50;
-    u32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 *f60;
-    u8 *f64;
-    void *f68;
-    void *f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    void *f7C;
-    s32 f80;
-    u16 f84;
-    u8 p86[0xA];
-    u8 f90;
-    u8 p91[0xF];
-    u8 fA0[0x50];
-    s32 fF0;
-} Obj80407D78;
+#include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {

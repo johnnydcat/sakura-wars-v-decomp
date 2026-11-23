@@ -102,7 +102,7 @@ void *fn_8006EF80(Obj803E7C28 *arg0, s32 arg1) {
         arg0->f10 = ((u8 *)lbl_803E7C28);
         if (child != NULL) {
             child->m800074F8();
-            arg0->f98 = NULL;
+            arg0->f98 = 0;
         }
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
@@ -127,7 +127,7 @@ void fn_8006F03C(Obj803E7C28 *arg0) {
     obj = ((Obj80406E20V *)arg0->f98);
     if (obj != NULL) {
         obj->m800074F8();
-        arg0->f98 = NULL;
+        arg0->f98 = 0;
     }
     arg0->f94 = 0;
     arg0->f4 &= ~0x8000;
@@ -151,13 +151,13 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  switch(arg0->f58) {
  case -1:
  fail:
- p=(Obj803EC2F0 *)arg0->f98; arg0->f58=-1;
+ p=arg0->f98; arg0->f58=-1;
  if(p) { 
  ((Obj80406E20V*)p)->m800074F8();
  arg0->f98=0; }
  sp28=-1;fn_8009429C(arg0,&sp28);break;
  case 0:
- p=(Obj803EC2F0 *)arg0->f98;if(p) { 
+ p=arg0->f98;if(p) { 
  ((Obj80406E20V*)p)->m800074F8();
  arg0->f98=0; }
  if((arg0->f4&0x8000) && arg0->f94==arg0->f38) {sp24=0;fn_8009429C(arg0,&sp24);break;}
@@ -168,12 +168,12 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  fn_8008F074(&sp1C,7);flag2=1;
  obj=fn_800AEEC0(obj,arg0,sp1C?(u8*)sp1C+12:lbl_8056FC10,str,0,0,0);
  }
- arg0->f98=obj;
+ arg0->f98=(Obj803EC2F0 *)obj;
  if(flag2) {p=(Obj803EC2F0 *)sp1C;if(p && --p->f8==0)fn_8037D0E8(p,0);}
  if(flag1) {p=(Obj803EC2F0 *)sp20;if(p && --p->f8==0)fn_8037D0E8(p,0);}
  arg0->f58++;
  case 1:
- p=(Obj803EC2F0 *)arg0->f98;flags=p->f4;
+ p=arg0->f98;flags=p->f4;
  if(flags&0x80000000)break;
  if(!(flags&0x20000000)||(flags&0x40000000)) {fn_800179FC(arg0,base+0x64,arg0->f38);goto fail;}
  hdr=(Obj803EC2F0_f48 *)(((void*)p->f48));
@@ -190,10 +190,10 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  }
  arg0->f58++;
  case 2:
- p=(Obj803EC2F0 *)arg0->f98;size=((u32)p->f4C);
- if(size>fn_8008F504(1)) {fn_800179FC(arg0,base+0x9C,fn_8008F504(1),((u32)((Obj803EC2F0 *)arg0->f98)->f4C));goto fail;}
- copy=(Obj803EC2F0 *)arg0->f98;fn_8037EDD0(fn_8008F528(1),((void*)copy->f48),((u32)copy->f4C));
- p=(Obj803EC2F0 *)arg0->f98;if(p) { 
+ p=arg0->f98;size=((u32)p->f4C);
+ if(size>fn_8008F504(1)) {fn_800179FC(arg0,base+0x9C,fn_8008F504(1),((u32)arg0->f98->f4C));goto fail;}
+ copy=arg0->f98;fn_8037EDD0(fn_8008F528(1),((void*)copy->f48),((u32)copy->f4C));
+ p=arg0->f98;if(p) { 
  ((Obj80406E20V*)p)->m800074F8();
  arg0->f98=0; }
  arg0->f94=arg0->f38; arg0->f4|=0x8000;

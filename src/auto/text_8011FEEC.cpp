@@ -28,28 +28,17 @@ typedef struct Vfn_80120BCC_3 { u8 p0[0xF8]; s32 fF8; s32 fFC; } Vfn_80120BCC_3;
     u8 pEC[0x58]; \
     s32 f144;
 typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
-/* Obj803FDC20_f4C_f21C_f18: object pointed to by Obj803FDC20_f4C_f21C.f18 (pointee struct, s52) */
-#define Obj803FDC20_f4C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-typedef struct Obj803FDC20_f4C_f21C_f18 { Obj803FDC20_f4C_f21C_f18_MEMBERS } Obj803FDC20_f4C_f21C_f18;
-/* Obj803FDC20_f4C_f21C: object pointed to by Obj803FDC20_f4C.f21C (pointee struct, s52); merged with 4 other structs of this unit with a compatible layout (s52) */
-#define Obj803FDC20_f4C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FDC20_f4C_f21C_f18 *f18; \
-    void *f1C;
-typedef struct Obj803FDC20_f4C_f21C { Obj803FDC20_f4C_f21C_MEMBERS } Obj803FDC20_f4C_f21C;
 /* Obj803FDC20_f4C: object pointed to by Obj803FDC20.f4C (pointee struct, s52) */
 #define Obj803FDC20_f4C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
     u8 p94[0x188]; \
-    struct Obj803FDC20_f4C_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct Obj803FDC20_f4C { Obj803FDC20_f4C_MEMBERS } Obj803FDC20_f4C;
 /* S_ActorSubResFDC48_8011FEEC: first parameter of ActorSubResFDC48; merged with 3 other structs of this unit with a compatible layout (s52) */
 #define S_ActorSubResFDC48_8011FEEC_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803FDC20_f4C_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_ActorSubResFDC48_8011FEEC { S_ActorSubResFDC48_8011FEEC_MEMBERS } S_ActorSubResFDC48_8011FEEC;
 /* Obj803FDC20: vtable lbl_803FDC20 (auto/text_8011FEEC.c) */
 #define Obj803FDC20_MEMBERS \
@@ -70,13 +59,9 @@ typedef struct T_ActorSubResFDC48_entry T_ActorSubResFDC48_entry;
 typedef struct T_fn_801200A4_actor T_fn_801200A4_actor;
 typedef struct T_fn_80120BCC_owner T_fn_80120BCC_owner;
 typedef struct T_fn_80120BCC_own30 T_fn_80120BCC_own30;
-typedef struct T_fn_80120BCC_own30_f21C T_fn_80120BCC_own30_f21C;
-typedef struct T_fn_80120BCC_own30_f21C_f18 T_fn_80120BCC_own30_f21C_f18;
 typedef struct T_fn_80120BCC_entry T_fn_80120BCC_entry;
 typedef struct T_fn_80120BCC_chara T_fn_80120BCC_chara;
 typedef struct T_fn_80120BCC_ownF T_fn_80120BCC_ownF;
-typedef struct T_fn_80120BCC_ownF_f21C T_fn_80120BCC_ownF_f21C;
-typedef struct T_fn_80120BCC_ownF_f21C_f18 T_fn_80120BCC_ownF_f21C_f18;
 typedef struct T_fn_80120BCC_entryF T_fn_80120BCC_entryF;
 typedef struct T_fn_80120BCC_own T_fn_80120BCC_own;
 typedef struct T_fn_80120BCC_slot T_fn_80120BCC_slot;
@@ -158,17 +143,8 @@ struct T_fn_801200A4_actor { T_fn_801200A4_actor_MEMBERS };
 struct T_fn_80120BCC_owner { T_fn_80120BCC_owner_MEMBERS };
 #define T_fn_80120BCC_own30_MEMBERS \
     u8 p0[0x21C]; \
-    struct T_fn_80120BCC_own30_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 struct T_fn_80120BCC_own30 { T_fn_80120BCC_own30_MEMBERS };
-#define T_fn_80120BCC_own30_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_80120BCC_own30_f21C_f18 *f18; \
-    void *f1C;
-struct T_fn_80120BCC_own30_f21C { T_fn_80120BCC_own30_f21C_MEMBERS };
-#define T_fn_80120BCC_own30_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_80120BCC_own30_f21C_f18 { T_fn_80120BCC_own30_f21C_f18_MEMBERS };
 #define T_fn_80120BCC_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -181,17 +157,8 @@ struct T_fn_80120BCC_entry { T_fn_80120BCC_entry_MEMBERS };
 struct T_fn_80120BCC_chara { T_fn_80120BCC_chara_MEMBERS };
 #define T_fn_80120BCC_ownF_MEMBERS \
     u8 p0[0x21C]; \
-    struct T_fn_80120BCC_ownF_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 struct T_fn_80120BCC_ownF { T_fn_80120BCC_ownF_MEMBERS };
-#define T_fn_80120BCC_ownF_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_80120BCC_ownF_f21C_f18 *f18; \
-    void *f1C;
-struct T_fn_80120BCC_ownF_f21C { T_fn_80120BCC_ownF_f21C_MEMBERS };
-#define T_fn_80120BCC_ownF_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_80120BCC_ownF_f21C_f18 { T_fn_80120BCC_ownF_f21C_f18_MEMBERS };
 #define T_fn_80120BCC_entryF_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -200,7 +167,7 @@ struct T_fn_80120BCC_ownF_f21C_f18 { T_fn_80120BCC_ownF_f21C_f18_MEMBERS };
 struct T_fn_80120BCC_entryF { T_fn_80120BCC_entryF_MEMBERS };
 #define T_fn_80120BCC_own_MEMBERS \
     u8 p0[0x21C]; \
-    struct T_fn_80120BCC_own30_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 struct T_fn_80120BCC_own { T_fn_80120BCC_own_MEMBERS };
 #define T_fn_80120BCC_slot_MEMBERS \
     u8 p0[0x88]; \
@@ -309,17 +276,17 @@ M2C_UNK fn_801C19FC(s32);
 static inline void *GetActorResourceA9B8(S_ActorSubResFDC48_8011FEEC *owner,s32 id) {
 if(!owner->f21C) return 0;
 u32 index=fn_801B2D10(owner,id);
-Obj803FDC20_f4C_f21C *data=owner->f21C;
+Obj803EC3F8 *data=owner->f21C;
 if(index>=data->f18->f8) return 0;
-return (u8*)data->f1C+index*12;
+return data->f1C+index*12;
 }
 static inline void *GetActorAnimationA9B8(S_ActorSubResFDC48_8011FEEC *owner,s32 id,s32 variant) {
 if(!owner->f21C) return 0;
 u32 index=fn_801B2D10(owner,id);
-Obj803FDC20_f4C_f21C *data=owner->f21C;
+Obj803EC3F8 *data=owner->f21C;
 T_GetActorAnimationA9B8_entry *entry;
 if(index>=data->f18->f8) entry=(T_GetActorAnimationA9B8_entry *)0;
-else entry=(T_GetActorAnimationA9B8_entry *)((u8*)data->f1C+index*12);
+else entry=(T_GetActorAnimationA9B8_entry *)(data->f1C+index*12);
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
 return (u8*)entry->f0+(u8)variant*40;
@@ -329,13 +296,13 @@ return 0;
 
 static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8011FEEC *owner, s32 id, u32 n) {
     u32 index;
-    Obj803FDC20_f4C_f21C *data;
+    Obj803EC3F8 *data;
     T_GetActorEffectId17888_entry *entry;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     data = owner->f21C;
     if (index >= data->f18->f8) entry = (T_GetActorEffectId17888_entry *)0;
-    else entry = (T_GetActorEffectId17888_entry *)((u8 *)data->f1C + index * 12);
+    else entry = (T_GetActorEffectId17888_entry *)(data->f1C + index * 12);
     if (entry) {
         if (entry->f9 <= n) return 0;
         return entry->f4 + n * 12;
@@ -345,14 +312,14 @@ static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8011FEEC *owner, s32 
 
 static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_8011FEEC *owner, s32 id) {
     u32 fn_801B2D10(void *, s32);
-    Obj803FDC20_f4C_f21C *table;
+    Obj803EC3F8 *table;
     T_ActorSubResFDC48_entry *entry;
     u32 index;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = (T_ActorSubResFDC48_entry *)NULL;
-    else entry = (T_ActorSubResFDC48_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_ActorSubResFDC48_entry *)(table->f1C + index * 12);
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;
@@ -503,7 +470,7 @@ void fn_801200A4(Obj803FDC20 *arg0, s32 arg1) {
     s32 target;
     T_lbl_8056FFBC_fBB4 *obj;
     T_fn_801200A4_actor *actor;
-    Obj803FDC20_f4C_f21C *entry;
+    Obj803EC3F8 *entry;
     u32 idx;
     s32 key;
     f32 *p;
@@ -536,7 +503,7 @@ void fn_801200A4(Obj803FDC20 *arg0, s32 arg1) {
         if (idx >= entry->f18->f8) {
             actor = (T_fn_801200A4_actor *)NULL;
         } else {
-            actor = (T_fn_801200A4_actor *)((u8 *) entry->f1C + idx * 0xC);
+            actor = (T_fn_801200A4_actor *)(entry->f1C + idx * 0xC);
         }
         if (actor != NULL) {
             if (actor->f9 == 0) {
@@ -924,7 +891,7 @@ void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
         fn_801B4074(OWNI, 0x272E, 0x1AE, 1);
         break;
     case 0x30: {
-        u32 pick; s32 base, variant; T_fn_80120BCC_own30 *own30; T_fn_80120BCC_chara *chara; s32 k, i, j; u32 indexF; T_fn_80120BCC_ownF_f21C *dataF; T_fn_80120BCC_entryF *entryF; s32 eF; void *charaB; T_fn_80120BCC_ownF *ownF; s32 jB, kB;
+        u32 pick; s32 base, variant; T_fn_80120BCC_own30 *own30; T_fn_80120BCC_chara *chara; s32 k, i, j; u32 indexF; Obj803EC3F8 *dataF; T_fn_80120BCC_entryF *entryF; s32 eF; void *charaB; T_fn_80120BCC_ownF *ownF; s32 jB, kB;
         arg0->fD8 = 0;
         fn_801B3A84(OWNI, 0x2724);
         fn_801B3A84(OWNI, 0x272E);
@@ -981,10 +948,10 @@ void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
                         if (!own30->f21C) e_ = 0;
                         else {
                             u32 index = fn_801B2D10(own30, 0x43);
-                            T_fn_80120BCC_own30_f21C *data = own30->f21C;
+                            Obj803EC3F8 *data = own30->f21C;
                             T_fn_80120BCC_entry *entry;
                             if (index >= data->f18->f8) entry = 0;
-                            else entry = (T_fn_80120BCC_entry *)((u8 *) data->f1C + index * 12);
+                            else entry = (T_fn_80120BCC_entry *)(data->f1C + index * 12);
                             if (entry) {
                                 if (entry->f9 <= 8) e_ = 0;
                                 else e_ = entry->f4 + 8 * 12;
@@ -1036,7 +1003,7 @@ void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
                         indexF = fn_801B2D10(ownF, 0x43);
                         dataF = ownF->f21C;
                         if (indexF >= dataF->f18->f8) entryF = (T_fn_80120BCC_entryF *)0;
-                        else entryF = (T_fn_80120BCC_entryF *)((u8 *) dataF->f1C + indexF * 12);
+                        else entryF = (T_fn_80120BCC_entryF *)(dataF->f1C + indexF * 12);
                         if (entryF) {
                             if (entryF->f9 <= 8) eF = 0;
                             else eF = entryF->f4 + 8 * 12;
@@ -1110,10 +1077,10 @@ void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
                     if (!own->f21C) e_ = 0;
                     else {
                         u32 index = fn_801B2D10(own, resId);
-                        T_fn_80120BCC_own30_f21C *data = own->f21C;
+                        Obj803EC3F8 *data = own->f21C;
                         T_fn_80120BCC_entry *entry;
                         if (index >= data->f18->f8) entry = 0;
-                        else entry = (T_fn_80120BCC_entry *)((u8 *) data->f1C + index * 12);
+                        else entry = (T_fn_80120BCC_entry *)(data->f1C + index * 12);
                         if (entry) {
                             if (entry->f9 <= 7) e_ = 0;
                             else e_ = entry->f4 + 7 * 12;
@@ -1304,7 +1271,7 @@ void fn_80121F40(Obj803FDB38 *arg0,s32 arg1) {
  f32 height,scale;
  if(arg1!=0x35)return;
  if(lbl_8056FF88)manager=lbl_8056FF88->f88;else manager=0;
- owner=(Obj80406808 *)arg0->f4C;
+ owner=arg0->f4C;
  if(!owner->f21C)value=0;
  else {
  index=fn_801B2D10(owner,0x43);table=owner->f21C;
@@ -1320,7 +1287,7 @@ void fn_80121F40(Obj803FDB38 *arg0,s32 arg1) {
  effect=(S801B3040 *)fn_801B3700(arg0->f4C,value,0xC35A,0);
  scale=2.0f*fn_80381560(i)+110.0f;
  effect->fFC = scale;
- fn_801AF724(manager,((Obj80406808 *)arg0->f4C)->f90,actor->f90,0,1,5.0f+scale,0.0f,0.0f);
+ fn_801AF724(manager,arg0->f4C->f90,actor->f90,0,1,5.0f+scale,0.0f,0.0f);
  type=actor->f94;
  switch(type){case 0xBB9:
  fn_801B3040(effect,actor->f90,-1);
@@ -1465,7 +1432,7 @@ void fn_8012248C(Obj803FDAB0 *arg0) {
  x=1.0f;
  while(x<=10.0f) {
  b=obj->f90;
- a=((Obj80406808 *)arg0->f4C)->f90;
+ a=arg0->f4C->f90;
  fn_801AF724(owner,a,b,0,1,5.0f*x+120.0f+fn_8039E128(3.0f),0.0f,0.0f);
  x+=1.0f;
  }

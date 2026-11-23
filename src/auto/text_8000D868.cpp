@@ -4,118 +4,8 @@
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
-/* Obj803DF4A0: vtable lbl_803DF4A0 (auto/text_8000B5C4.c) (as in cls/Obj803DF4A0.h; member types as this unit uses them) */
-typedef struct Obj803DF4A0 {
-    u8 p0[0x54];
-    s32 f54;
-    u8 p58[0x5C];
-    struct Obj *fB4;
-} Obj803DF4A0;
-/* Obj803DF4D0: vtable lbl_803DF4D0 (auto/text_8000B5C4.c); ctor/dtor fn_8000D868, fn_8000D95C; base Obj803DF4E0 (as in cls/Obj803DF4D0.h; member types as this unit uses them) */
-typedef struct Obj803DF4D0 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    struct Obj803DF4C4_f18 *f18;
-    union { s32 f1C; s16 f1C_1; };
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803DF4D0;
-/* Obj803DFAF0: vtable lbl_803DFAF0 (auto/text_8000B5C4.c); ctor/dtor fn_8000E82C; alloc size 0x30; base Obj803DF4D0 (as in cls/Obj803DF4D0.h; member types as this unit uses them) */
-typedef struct Obj803DFAF0 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    union { void *f2C; s8 f2C_1; u8 f2C_2; };
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803DFAF0;
-/* Obj803DFB00: vtable lbl_803DFB00 (auto/text_8000B5C4.c); ctor/dtor fn_8000E708; alloc size 0x30; base Obj803DF4D0 (as in cls/Obj803DF4D0.h; member types as this unit uses them) */
-typedef struct Obj803DFB00 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    union { void *f2C; s8 f2C_1; u8 f2C_2; };
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803DFB00;
+#include "cls/Obj803DF4A0.h"
+#include "cls/Obj803DF4D0.h"
 #include "cls/Obj803ED438.h"
 #include "cls/Obj80439724.h"
 
@@ -1151,7 +1041,7 @@ void fn_8000DFC0(Obj803DF4A0 *arg0) {
     Obj *temp_r3;
 
     for (;;) {
-        temp_r3 = arg0->fB4;
+        temp_r3 = (Obj *)arg0->fB4;
         if (temp_r3 != NULL) {
             temp_r3->v01();
             ((Obj803DF4A0_fB4 *)arg0->fB4)->f4 |= 0x08000000;

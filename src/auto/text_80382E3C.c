@@ -2,20 +2,7 @@
 #include "common.h"
 #include "cls/Obj80439B58.h"
 /* Obj80439B38: local copy of cls/Obj80439B38.h (this unit declares more of its fields) */
-/* Obj80439B38: vtable lbl_80439B38 (auto/text_80382E3C.c) */
-#define Obj80439B38_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
-    u8 p28[0x4]; \
-    f32 f2C;
-typedef struct Obj80439B38 { Obj80439B38_MEMBERS } Obj80439B38;
+#include "cls/Obj80439B38.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S803838E4: first parameter of fn_803838E4 */
 #define S803838E4_MEMBERS \

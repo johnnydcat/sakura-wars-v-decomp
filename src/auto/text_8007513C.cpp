@@ -15,7 +15,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 fC; \
     void *f10;
 typedef struct S80076298 { S80076298_MEMBERS } S80076298;
-/* TPushIntArg75_str: object behind PushIntArg75:str, PushStringArg75:str, fn_80075208:p, fn_80075374:p (+14 more) (inferred from its accesses, s51) */
+/* Obj803E84A0_f98: object behind PushIntArg75:str, PushStringArg75:str, fn_80075208:p, fn_80075374:p (+14 more) (inferred from its accesses, s51) */
 /* Obj803EC450Ex: Obj803EC450 as this unit uses it (the header struct plus the members this unit accesses) */
 #define Obj803EC450Ex_MEMBERS \
     s32 f0; \
@@ -90,18 +90,18 @@ typedef struct S80076298 { S80076298_MEMBERS } S80076298;
     u8 p11E[0x6]; \
     s32 f124;
 typedef struct Obj803EC450Ex { Obj803EC450Ex_MEMBERS } Obj803EC450Ex;
-#define TPushIntArg75_str_MEMBERS \
+#define Obj803E84A0_f98_MEMBERS \
     struct Obj803EC450Ex *f0; \
     struct T_fn_800762B4_child *f4; \
     s32 f8; \
-    TPushIntArg75_str *fC; \
-    TPushIntArg75_str *f10;
-typedef struct TPushIntArg75_str { TPushIntArg75_str_MEMBERS } TPushIntArg75_str;
+    Obj803E84A0_f98 *fC; \
+    Obj803E84A0_f98 *f10;
+typedef struct Obj803E84A0_f98 { Obj803E84A0_f98_MEMBERS } Obj803E84A0_f98;
 /* TPushStringArg75_q: object behind PushIntArg75:q, PushStringArg75:q (inferred from its accesses, s51) */
 #define TPushStringArg75_q_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
-    TPushIntArg75_str *f8; \
+    Obj803E84A0_f98 *f8; \
     s32 fC; \
     s32 f10;
 typedef struct TPushStringArg75_q { TPushStringArg75_q_MEMBERS } TPushStringArg75_q;
@@ -109,7 +109,7 @@ typedef struct TPushStringArg75_q { TPushStringArg75_q_MEMBERS } TPushStringArg7
 #define S800762B4_MEMBERS \
     u8 p0[0x4]; \
     Obj803DFE00V *f4; \
-    TPushIntArg75_str *f8; \
+    Obj803E84A0_f98 *f8; \
     s32 fC; \
     S800762B4 *f10;
 typedef struct S800762B4 { S800762B4_MEMBERS } S800762B4;
@@ -157,25 +157,25 @@ extern void *lbl_803E84A0[0x10];
 
 static inline void PushIntArg75(void *list,s32 value) {
 TPushStringArg75_q *q=(TPushStringArg75_q *)fn_803AF448(list);
-TPushIntArg75_str *str;
+Obj803E84A0_f98 *str;
 q->f4=0;q->f10=0;q->fC=value;
 str=q->f8;
 if(str && --str->f8==0)fn_8037D0E8(str,0);
-q->f8=(TPushIntArg75_str *)NULL;
+q->f8=(Obj803E84A0_f98 *)NULL;
 }
 static inline void *PushStringArg75(void *list,s8 *name) {
 TPushStringArg75_q *q = (TPushStringArg75_q *)fn_803AF448(list);
-TPushIntArg75_str *str;
+Obj803E84A0_f98 *str;
 s32 len;
 q->f4=1;q->f10=2;
 str=q->f8;
 if(str && --str->f8==0)fn_8037D0E8(str,0);
 if(name && *name){
 len=strlen((s32)name);
-if(!name || len<=0)str=(TPushIntArg75_str *)NULL;
-else str=(TPushIntArg75_str *)fn_803ACD98((s32*)(((u8 *)q)+8),(s32)name,len,0);
+if(!name || len<=0)str=(Obj803E84A0_f98 *)NULL;
+else str=(Obj803E84A0_f98 *)fn_803ACD98((s32*)(((u8 *)q)+8),(s32)name,len,0);
 q->f8=str;
-}else q->f8=(TPushIntArg75_str *)NULL;
+}else q->f8=(Obj803E84A0_f98 *)NULL;
 return q;
 }
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord75;
@@ -227,15 +227,15 @@ void *fn_8007519C(Obj803E84A0 *arg0, s32 arg1) {
 }
 
 void fn_80075208(Obj803E84A0 *arg0, s32 arg1) {
-    TPushIntArg75_str *p;
+    Obj803E84A0_f98 *p;
 
-    p = (TPushIntArg75_str *)arg0->f98;
+    p = arg0->f98;
     while (p != NULL) {
         if (((s32)p->f0) == arg1) {
-            p->fC = (TPushIntArg75_str *)((void *)(((s32)p->fC) - 1));
+            p->fC = (Obj803E84A0_f98 *)((void *)(((s32)p->fC) - 1));
             return;
         }
-        p = (TPushIntArg75_str *)p->f10;
+        p = (Obj803E84A0_f98 *)p->f10;
     }
 }
 
@@ -346,8 +346,8 @@ void fn_800754E8(Obj803E84A0 *arg0) {
     M2C_UNK fn_800762B4(S800762B4 *, s32);
     S800762B4 *e;
     S800762B4 *prev;
-    TPushIntArg75_str *prevItem;
-    TPushIntArg75_str *item;
+    Obj803E84A0_f98 *prevItem;
+    Obj803E84A0_f98 *item;
     void *next;
     void *next2;
 
@@ -355,26 +355,26 @@ void fn_800754E8(Obj803E84A0 *arg0) {
     e = (S800762B4 *)arg0->f98;
     while (e != NULL) {
         item = e->f8;
-        prevItem = (TPushIntArg75_str *)NULL;
+        prevItem = (Obj803E84A0_f98 *)NULL;
         while (item != NULL) {
             if (!(item->f0->f11C & 0x8000)) {
                 next = item->fC;
                 if (prevItem == NULL) {
-                    e->f8 = (TPushIntArg75_str *)next;
+                    e->f8 = (Obj803E84A0_f98 *)next;
                 } else {
-                    prevItem->fC = (TPushIntArg75_str *)next;
+                    prevItem->fC = (Obj803E84A0_f98 *)next;
                 }
                 fn_80076368(item, 1);
-                item = (TPushIntArg75_str *)next;
+                item = (Obj803E84A0_f98 *)next;
             } else {
                 prevItem = item;
-                item = (TPushIntArg75_str *)item->fC;
+                item = (Obj803E84A0_f98 *)item->fC;
             }
         }
         if (e->fC == 0 && e->f8 == NULL) {
             next2 = e->f10;
             if (prev == NULL) {
-                arg0->f98 = next2;
+                arg0->f98 = (Obj803E84A0_f98 *)next2;
             } else {
                 prev->f10 = (S800762B4 *)next2;
             }
@@ -411,20 +411,20 @@ void fn_80075644(Obj803E84A0 *arg0,void *arg1,u8 *arg2){
  void fn_80090B48(void*,void*);
  s8 *grpName,*itmName;
  u8 *root;
- TPushIntArg75_str *g;
+ Obj803E84A0_f98 *g;
  u8 *grp;
- TPushIntArg75_str *it;
+ Obj803E84A0_f98 *it;
  u8 *itm;
  root=(u8 *)PushStringArg75(arg1,(s8*)arg2);
  PushIntArg75(root,arg0->f9C);
- g=(TPushIntArg75_str *)arg0->f98;
+ g=arg0->f98;
  if(g){
   grpName=(s8*)lbl_803E8478;
   while(g){
    grp=(u8 *)PushStringArg75(root,grpName);
    PushIntArg75(grp,((s32)g->f0));
    PushIntArg75(grp,((s32)g->fC));
-   it=(TPushIntArg75_str *)((void *)g->f8);
+   it=(Obj803E84A0_f98 *)((void *)g->f8);
    if(it){
     itmName=(s8*)lbl_8056F028;
     while(it){
@@ -436,10 +436,10 @@ void fn_80075644(Obj803E84A0 *arg0,void *arg1,u8 *arg2){
      PushIntArg75(itm,it->f0->f11C&0x4000);
      PushIntArg75(itm,it->f0->f11C&0x2000);
      fn_80090B48(itm,it->f0);
-     it=(TPushIntArg75_str *)it->fC;
+     it=(Obj803E84A0_f98 *)it->fC;
     }
    }
-   g=(TPushIntArg75_str *)g->f10;
+   g=(Obj803E84A0_f98 *)g->f10;
   }
  }
 }
@@ -454,7 +454,7 @@ ScriptWord75 src,x,y,z,w,extra;
 ScriptWord75 t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,copy,t23,t24,t25,t26;
 s32 a,b,zero;
 s32 group,flag1,flag2;
-TPushIntArg75_str *node; ScriptWord75 *p;
+Obj803E84A0_f98 *node; ScriptWord75 *p;
 p=((ScriptWord75 *)arg0->f38); src.i.hi=p->i.hi;src.i.lo=p->i.lo;
 fn_803AD26C(&x);
 switch(arg0->f58) {
@@ -488,7 +488,7 @@ t18.v=fn_803AD7F8(&w);w=t18;
 t19.v=fn_803AD394(&w);flag1=t19.i.lo;
 t20.v=fn_803AD7F8(&w);w=t20;
 t21.v=fn_803AD394(&w);flag2=t21.i.lo;
-node=(TPushIntArg75_str *)fn_80075F80(arg0,fn_8007523C(arg0,group,t15.i.lo,t13.i.lo,5,8));
+node=(Obj803E84A0_f98 *)fn_80075F80(arg0,fn_8007523C(arg0,group,t15.i.lo,t13.i.lo,5,8));
 node->f4=(T_fn_800762B4_child *)t11.i.lo;
 if(t17.i.lo) M2C_FIELD(*(void **)node,u16 *,0x11C)|=0x8000;
 else M2C_FIELD(*(void **)node,u16 *,0x11C)&=0x7FFF;
@@ -509,9 +509,9 @@ zero=0;fn_8009429C(arg0,&zero);break;
 }
 
 void *fn_80075F44(Obj803E84A0 *arg0, s32 arg1) {
-    TPushIntArg75_str *p;
+    Obj803E84A0_f98 *p;
 
-    p = (TPushIntArg75_str *)arg0->f98;
+    p = arg0->f98;
     while (p != NULL) {
         if (((s32)p->f0) == arg1) {
             if (p->f4->f4 & 0x80000000) {
@@ -519,25 +519,25 @@ void *fn_80075F44(Obj803E84A0 *arg0, s32 arg1) {
             }
             return p;
         }
-        p = (TPushIntArg75_str *)p->f10;
+        p = (Obj803E84A0_f98 *)p->f10;
     }
     return p;
 }
 
 void *fn_80075F80(Obj803E84A0 *arg0, u32 arg1) {
-    TPushIntArg75_str *outer;
-    TPushIntArg75_str *inner;
+    Obj803E84A0_f98 *outer;
+    Obj803E84A0_f98 *inner;
 
-    outer = (TPushIntArg75_str *)arg0->f98;
+    outer = arg0->f98;
     while (outer != NULL) {
-        inner = (TPushIntArg75_str *)((void *)outer->f8);
+        inner = (Obj803E84A0_f98 *)((void *)outer->f8);
         while (inner != NULL) {
             if (((u32)inner->f4) == arg1) {
                 return inner;
             }
-            inner = (TPushIntArg75_str *)inner->fC;
+            inner = (Obj803E84A0_f98 *)inner->fC;
         }
-        outer = (TPushIntArg75_str *)outer->f10;
+        outer = (Obj803E84A0_f98 *)outer->f10;
     }
     return NULL;
 }
@@ -623,7 +623,7 @@ p=(S80076298 *)arg0->f94;
 if(p) {fn_800762B4((S800762B4 *)p, 1);arg0->f94=0;return;}
 } else {
 p->f10=arg0->f98;
-arg0->f98=arg0->f94;
+arg0->f98=(Obj803E84A0_f98 *)arg0->f94;
 arg0->f94=0;
 sp8=1;fn_8009429C(arg0,&sp8);
 }
@@ -642,7 +642,7 @@ void *fn_80076298(S80076298 *arg0) {
 
 M2C_UNK fn_800762B4(S800762B4 *arg0, s32 arg1) {
     Obj803DFE00V *child;
-    TPushIntArg75_str *p;
+    Obj803E84A0_f98 *p;
     void *next;
 
     if (arg0 != NULL) {
@@ -655,7 +655,7 @@ M2C_UNK fn_800762B4(S800762B4 *arg0, s32 arg1) {
         while (p != NULL) {
             next = p->fC;
             fn_80076368(p, 1);
-            p = (TPushIntArg75_str *)next;
+            p = (Obj803E84A0_f98 *)next;
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);

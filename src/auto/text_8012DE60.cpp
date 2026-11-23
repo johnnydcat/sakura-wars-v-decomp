@@ -1,5 +1,6 @@
 /* Functions from 0x8012DE60 to 0x801300FC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj803E70C4.h"
 #include "cls/S801B27DC.h"
@@ -55,7 +56,7 @@ typedef struct Obj803FEF00 { Obj803FEF00_MEMBERS } Obj803FEF00;
     u8 p58[0x54]; \
     u32 fAC; \
     u8 pB0[0x16C]; \
-    struct Obj803FEF88_f21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x2C0]; \
     s32 f4E0; \
     s32 f4E4; \
@@ -86,12 +87,8 @@ typedef struct S8012ED10_v0 { S8012ED10_v0_MEMBERS } S8012ED10_v0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FEF88_f21C Obj803FEF88_f21C;
 typedef struct Obj803FEF88_f538 Obj803FEF88_f538;
 typedef struct Obj803FEF88_f52C Obj803FEF88_f52C;
-typedef struct S_ActorSubResFDC48_8012DE60_f21C S_ActorSubResFDC48_8012DE60_f21C;
-typedef struct Obj803FEF88_f21C_f18 Obj803FEF88_f21C_f18;
-typedef struct S_ActorSubResFDC48_8012DE60_f21C_f18 S_ActorSubResFDC48_8012DE60_f21C_f18;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
 typedef struct T_GetActorEffectId17888_entry T_GetActorEffectId17888_entry;
 typedef struct T_ActorSubResFDC48_table T_ActorSubResFDC48_table;
@@ -135,11 +132,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p6C[0x348]; \
     s32 f3B4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FEF88_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FEF88_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FEF88_f21C { Obj803FEF88_f21C_MEMBERS };
 #define Obj803FEF88_f538_MEMBERS \
     u8 p0[0xE8]; \
     u32 fE8;
@@ -148,19 +140,6 @@ struct Obj803FEF88_f538 { Obj803FEF88_f538_MEMBERS };
     u8 p0[0x88]; \
     f32 f88;
 struct Obj803FEF88_f52C { Obj803FEF88_f52C_MEMBERS };
-#define S_ActorSubResFDC48_8012DE60_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_ActorSubResFDC48_8012DE60_f21C_f18 *f18; \
-    void *f1C;
-struct S_ActorSubResFDC48_8012DE60_f21C { S_ActorSubResFDC48_8012DE60_f21C_MEMBERS };
-#define Obj803FEF88_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FEF88_f21C_f18 { Obj803FEF88_f21C_f18_MEMBERS };
-#define S_ActorSubResFDC48_8012DE60_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_ActorSubResFDC48_8012DE60_f21C_f18 { S_ActorSubResFDC48_8012DE60_f21C_f18_MEMBERS };
 #define T_lbl_8056FFBC_f60_MEMBERS \
     u8 p0[0xF4]; \
     u32 fF4;
@@ -655,7 +634,7 @@ S80362BB0 *ctx;
 f32 time;
 Obj803FEF88_f538 *effect;
 T_fn_8012E1E0_entry *entry;
-Obj803FEF88_f21C *table;
+Obj803EC3F8 *table;
 u32 index;
 fn_801A5778(arg0);
 if(!arg0->f550 || lbl_8056FFBC->f5C<lbl_80572BD8 || fn_801BC04C(arg0)<lbl_80572BD8) return;
@@ -687,7 +666,7 @@ if(!arg0->f21C) value=0;
 else {
 index=fn_801B2D10(arg0,0x44); table=arg0->f21C;
 if(index>=table->f18->f8) entry=(T_fn_8012E1E0_entry *)0;
-else entry=(T_fn_8012E1E0_entry *)((u8*)table->f1C+index*12);
+else entry=(T_fn_8012E1E0_entry *)(table->f1C+index*12);
 if(entry) { if(!entry->f9) value=0; else value=entry->f4; }
 else value=0;
 }
@@ -1640,13 +1619,13 @@ extern M2C_UNK fn_801B7410(void *);
 static inline s32 SelValue8013AC4C(S_ActorSubResFDC48_8012DE60 *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_ActorSubResFDC48_8012DE60_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
-    table = (S_ActorSubResFDC48_8012DE60_f21C *)owner->f21C;
+    table = (Obj803EC3F8 *)owner->f21C;
     if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

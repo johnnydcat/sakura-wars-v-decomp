@@ -3,7 +3,39 @@
 #include "cls/Obj803DF4E0.h"
 /* Obj803EC450: vtable lbl_803EC450 (auto/text_800B6370.cpp); ctor/dtor fn_800B694C, fn_800B6A00; alloc size 0x110/0x114; base Obj803DF4E0 */
 #define Obj803EC450_MEMBERS \
-    Obj803DF4E0_MEMBERS \
+    /* Obj803DF4E0 (cls) members, with a union as this class uses them */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24; \
+    s32 f28; \
+    void *f2C; \
+    s32 f30; \
+    union { s32 f34; f32 f34_1; }; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78; \
+    s32 f7C; \
     s32 f80; \
     u32 f84; \
     u32 f88; \
@@ -41,10 +73,21 @@
     s32 f108; \
     u8 p10C[0x4];
 typedef struct Obj803EC450 { Obj803EC450_MEMBERS } Obj803EC450;
+/* Obj803EC1D8_f110: object pointed to by Obj803EC1D8.f110 (moved here from text_800AC25C.c) */
+typedef struct Obj803EC1D8_f110 {
+    u8 p0[0x4];
+    u32 f4;
+    u8 p8[0x30];
+    void *f38;
+    u8 p3C[0x4];
+    struct Obj803EC1F8 *f40;
+    f32 f44;
+    f32 f48;
+} Obj803EC1D8_f110;
 /* Obj803EC1D8: vtable lbl_803EC1D8 (auto/text_800AC25C.c); ctor/dtor fn_800AC524, fn_800AC5A0; alloc size 0x128; base Obj803EC450 */
 #define Obj803EC1D8_MEMBERS \
     Obj803EC450_MEMBERS \
-    void *f110; \
+    struct Obj803EC1D8_f110 *f110; \
     void *f114; \
     s32 f118; \
     s32 f11C; \
@@ -66,7 +109,7 @@ typedef struct Obj803EC290 { Obj803EC290_MEMBERS } Obj803EC290;
 /* Obj803EC4D8: vtable lbl_803EC4D8 (auto/text_800B8218.cpp); ctor/dtor fn_800B8988, fn_800B8A14; alloc size 0x134; base Obj803EC450 */
 #define Obj803EC4D8_MEMBERS \
     Obj803EC450_MEMBERS \
-    void *f110; \
+    struct Obj803EC4F8 *f110; \
     s32 f114; \
     f32 f118; \
     f32 f11C; \

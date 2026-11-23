@@ -1,5 +1,6 @@
 /* Functions from 0x801341DC to 0x801353AC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj803FF848.h"
 #include "cls/Obj803FF900.h"
 #include "cls/Obj804058A8.h"
@@ -19,7 +20,7 @@ typedef struct T80134CB0_actor { T80134CB0_actor_MEMBERS } T80134CB0_actor;
 /* S_SelValue8013AC4C_801341DC: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_801341DC_MEMBERS \
     u8 p0[0x21C]; \
-    struct S_SelValue8013AC4C_801341DC_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_801341DC { S_SelValue8013AC4C_801341DC_MEMBERS } S_SelValue8013AC4C_801341DC;
 /* S801341DC: first parameter of fn_801341DC */
 #define S801341DC_MEMBERS \
@@ -44,7 +45,7 @@ typedef struct Obj803FF8A0 { Obj803FF8A0_MEMBERS } Obj803FF8A0;
 /* Obj803FF960: vtable lbl_803FF960 (auto/text_801341DC.c) */
 #define Obj803FF960_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803FF960_f21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x7C]; \
     f32 f29C; \
     u8 p2A0[0x4]; \
@@ -55,17 +56,12 @@ typedef struct Obj803FF960 { Obj803FF960_MEMBERS } Obj803FF960;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FF960_f21C Obj803FF960_f21C;
 typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct Obj803FF8A0_f4C Obj803FF8A0_f4C;
-typedef struct S_SelValue8013AC4C_801341DC_f21C S_SelValue8013AC4C_801341DC_f21C;
 typedef struct Obj803FF900_f4C Obj803FF900_f4C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct Obj803FF960_f21C_f18 Obj803FF960_f21C_f18;
 typedef struct Obj803FF8A0_f4C_f21C Obj803FF8A0_f4C_f21C;
-typedef struct Obj803FF8A0_f4C_f21C_f18 Obj803FF8A0_f4C_f21C_f18;
-typedef struct S_SelValue8013AC4C_801341DC_f21C_f18 S_SelValue8013AC4C_801341DC_f21C_f18;
 typedef struct T_fn_801345D8_entry T_fn_801345D8_entry;
 typedef struct T_fn_801345D8_effect T_fn_801345D8_effect;
 typedef struct T_fn_80134858_obj T_fn_80134858_obj;
@@ -87,11 +83,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 pBB4[0x18C]; \
     void **fD40;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FF960_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FF960_f21C_f18 *f18; \
-    u8 *f1C;
-struct Obj803FF960_f21C { Obj803FF960_f21C_MEMBERS };
 #define S80362BB0_f120_MEMBERS \
     u8 p0[0x42]; \
     u16 f42;
@@ -114,11 +105,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p220[0x18]; \
     void *f238;
 struct Obj803FF8A0_f4C { Obj803FF8A0_f4C_MEMBERS };
-#define S_SelValue8013AC4C_801341DC_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_SelValue8013AC4C_801341DC_f21C_f18 *f18; \
-    void *f1C;
-struct S_SelValue8013AC4C_801341DC_f21C { S_SelValue8013AC4C_801341DC_f21C_MEMBERS };
 #define Obj803FF900_f4C_MEMBERS \
     u8 p0[0x1A8]; \
     s32 f1A8; \
@@ -129,27 +115,15 @@ struct Obj803FF900_f4C { Obj803FF900_f4C_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define Obj803FF960_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FF960_f21C_f18 { Obj803FF960_f21C_f18_MEMBERS };
 #define Obj803FF8A0_f4C_f21C_MEMBERS \
     u8 p0[0x18]; \
-    struct Obj803FF8A0_f4C_f21C_f18 *f18; \
+    struct Obj803EC3F8_f18 *f18; \
     void *f1C; \
     u8 p20[0x390]; \
     s32 f3B0; \
     u8 p3B4[0x4]; \
     s32 f3B8;
 struct Obj803FF8A0_f4C_f21C { Obj803FF8A0_f4C_f21C_MEMBERS };
-#define Obj803FF8A0_f4C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FF8A0_f4C_f21C_f18 { Obj803FF8A0_f4C_f21C_f18_MEMBERS };
-#define S_SelValue8013AC4C_801341DC_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_SelValue8013AC4C_801341DC_f21C_f18 { S_SelValue8013AC4C_801341DC_f21C_f18_MEMBERS };
 #define T_fn_801345D8_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -488,7 +462,7 @@ M2C_UNK fn_8039E270(void *,void *);
 extern const f32 lbl_80572CCC;
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 void **p;
-Obj803FF960 *owner; Obj803FF960_f21C *table; T_fn_801345D8_entry *entry; UnkSelectionOwner *effect; void *other;
+Obj803FF960 *owner; Obj803EC3F8 *table; T_fn_801345D8_entry *entry; UnkSelectionOwner *effect; void *other;
 s32 direction,threshold,id;
 u32 index;
 fn_801963BC();
@@ -990,13 +964,13 @@ void * fn_801353AC(void *arg0);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801341DC *owner, s32 id, s32 variant) {
     T_SelValue8013AC4C_entry *entry;
     u32 index;
-    S_SelValue8013AC4C_801341DC_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = 0;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_SelValue8013AC4C_entry *)(table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

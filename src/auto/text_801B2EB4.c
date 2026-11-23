@@ -5,38 +5,7 @@
 #include "cls/S801B3054.h"
 #include "cls/S801B3068.h"
 #include "cls/S801B3630.h"
-/* Obj80406AA8: vtable lbl_80406AA8 (auto/text_801B2EB4.c); ctor/dtor fn_801B2EB4, fn_801B2FA4; alloc size 0x150; base Obj80405DD8 (as in cls/Obj80406178.h; member types as this unit uses them) */
-typedef struct Obj80406AA8 {
-    void *f0;
-    void *f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    u32 f14;
-    void *f18;
-    u8 p1C[0x8];
-    u8 f24[0x80];
-    u32 fA4;
-    u8 pA8[0x8];
-    u32 fB0;
-    u8 pB4[0x30];
-    s32 fE4;
-    u32 fE8;
-    s32 fEC;
-    s32 fF0;
-    void *fF4;
-    f32 fF8;
-    f32 fFC;
-    f32 f100;
-    s32 f104;
-    s32 f108;
-    u32 f10C;
-    u32 f110;
-    u8 f114[0x30];
-    s32 f144;
-    u32 f148;
-    s32 f14C;
-} Obj80406AA8;
+#include "cls/Obj80406178.h"
 #include "cls/Obj804063A8.h"
 /* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
 typedef struct S80362BB0 {

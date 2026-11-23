@@ -4,7 +4,7 @@
 #define Obj804058A8_MEMBERS \
     u8 p0[0x48]; \
     u32 f48; \
-    void *f4C; \
+    struct Obj804058A8_f4C *f4C; \
     u8 p50[0x10]; \
     s32 f60; \
     f32 f64;

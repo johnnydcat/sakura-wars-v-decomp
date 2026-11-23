@@ -5,29 +5,18 @@
 #include "cls/Obj804070A8.h"
 #include "cls/S801B3630.h"
 #include "cls/Obj80406E20.h"
-/* structs of this unit (struct conversion, hgen) */
-/* Obj803FEC88_f4C_f21C_f18: object pointed to by Obj803FEC88_f4C_f21C.f18 (pointee struct, s52) */
-#define Obj803FEC88_f4C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-typedef struct Obj803FEC88_f4C_f21C_f18 { Obj803FEC88_f4C_f21C_f18_MEMBERS } Obj803FEC88_f4C_f21C_f18;
-/* Obj803FEC88_f4C_f21C: object pointed to by Obj803FEC88_f4C.f21C (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
-#define Obj803FEC88_f4C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FEC88_f4C_f21C_f18 *f18; \
-    void *f1C;
-typedef struct Obj803FEC88_f4C_f21C { Obj803FEC88_f4C_f21C_MEMBERS } Obj803FEC88_f4C_f21C;
+#include "cls/Obj80406808.h"
 /* Obj803FEC88_f4C: object pointed to by Obj803FEC88.f4C (pointee struct, s52) */
 #define Obj803FEC88_f4C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
     u8 p94[0x188]; \
-    Obj803FEC88_f4C_f21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct Obj803FEC88_f4C { Obj803FEC88_f4C_MEMBERS } Obj803FEC88_f4C;
 /* S_SelValue8013AC4C_8012D81C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8012D81C_MEMBERS \
     u8 p0[0x21C]; \
-    Obj803FEC88_f4C_f21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_8012D81C { S_SelValue8013AC4C_8012D81C_MEMBERS } S_SelValue8013AC4C_8012D81C;
 /* S8012DBA8: first parameter of fn_8012DBA8 */
 #define S8012DBA8_MEMBERS \
@@ -202,7 +191,7 @@ void *fn_8012D860(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80192BB8();
     
     Obj80405854 *obj;
-    Obj80406E20 *mgr;
+    Obj80406808 *mgr;
 
     switch (arg1) {
     case 14:
@@ -285,7 +274,7 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     extern void fn_8012DBA8();
     extern const f32 lbl_80572BC0;
-    Obj803FEC88_f4C_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     void *var_r3;
     s32 var_r4;
     Obj803FEC88_f4C *temp_r31;
@@ -303,7 +292,7 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
             if (temp_r3 >= temp_r5->f18->f8) {
                 var_r3 = NULL;
             } else {
-                var_r3 = (u8 *) temp_r5->f1C + temp_r3 * 0xC;
+                var_r3 = temp_r5->f1C + temp_r3 * 0xC;
             }
             if (var_r3 != NULL) {
                 if (((T_fn_8012DA98_var_r3 *)var_r3)->f9 == 0) {
@@ -458,7 +447,7 @@ void * fn_8012DE60(void *arg0);
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012D81C *owner, s32 id, s32 variant) {
     T_fn_8012DA98_var_r3 *entry;
     u32 index;
-    Obj803FEC88_f4C_f21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);

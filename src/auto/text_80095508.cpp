@@ -14,13 +14,13 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     void *f8; \
     void *fC;
 typedef struct T800956C0_node { T800956C0_node_MEMBERS } T800956C0_node;
-/* T8009598C_node: object behind fn_8009560C:node, fn_800956C0:next, fn_800956C0:p, fn_800957B4:next (+4 more) (inferred from its accesses, s51) */
-typedef struct T8009598C_node {
+/* Obj803EAC18_f94: object behind fn_8009560C:node, fn_800956C0:next, fn_800956C0:p, fn_800957B4:next (+4 more) (inferred from its accesses, s51) */
+typedef struct Obj803EAC18_f94 {
     u8 *f0;
     s32 f4;
     u8 *f8;
-    T8009598C_node *fC;
-} T8009598C_node;
+    Obj803EAC18_f94 *fC;
+} Obj803EAC18_f94;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8009598C_str T_fn_8009598C_str;
 typedef struct T_fn_80095C58_obj T_fn_80095C58_obj;
@@ -106,11 +106,11 @@ M2C_UNK fn_8000D810(void *);
 void fn_8009560C(Obj803EAC18 *arg0) {
     s32 ofs4;
     s32 ofs;
-    T8009598C_node *node;
+    Obj803EAC18_f94 *node;
     s32 i;
     Obj803EAB08V *obj;
 
-    node = (T8009598C_node *)arg0->f94;
+    node = arg0->f94;
     fn_8000ECA8((char *)lbl_803EAB98);
     while (node != NULL) {
         for (i = 0, ofs4 = 0, ofs = 0; i < node->f4; ofs4 += 4, ofs += 0xC, i++) {
@@ -126,8 +126,8 @@ void fn_8009560C(Obj803EAC18 *arg0) {
 s32 fn_800956C0(Obj803EAC18 *arg0, void *arg1, s32 arg2) {
     T800956C0_node *node;
     s32 i;
-    T8009598C_node *p;
-    T8009598C_node *next;
+    Obj803EAC18_f94 *p;
+    Obj803EAC18_f94 *next;
 
     if (arg1 == NULL || arg2 < 0) {
         fn_8000ED4C((char *)lbl_803EABAC);
@@ -142,14 +142,14 @@ s32 fn_800956C0(Obj803EAC18 *arg0, void *arg1, s32 arg2) {
         ((s32 *)node->f8)[i] = M2C_FIELD(arg1, s32 (**)(void *), 4)(arg0);
         arg1 = (u8 *)arg1 + 0xC;
     }
-    p = (T8009598C_node *)arg0->f94;
+    p = arg0->f94;
     if (p == NULL) {
-        arg0->f94 = node;
+        arg0->f94 = (Obj803EAC18_f94 *)node;
     } else {
         while ((next = p->fC) != NULL) {
             p = next;
         }
-        p->fC = (T8009598C_node *)node;
+        p->fC = (Obj803EAC18_f94 *)node;
     }
     arg0->f98 = arg0->f98 + arg2;
     return 1;
@@ -157,12 +157,12 @@ s32 fn_800956C0(Obj803EAC18 *arg0, void *arg1, s32 arg2) {
 
 M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
     s32 ofs;
-    T8009598C_node *node;
-    T8009598C_node *next;
+    Obj803EAC18_f94 *node;
+    Obj803EAC18_f94 *next;
     s32 i;
     Obj803EAB08V *obj;
 
-    node = (T8009598C_node *)arg0->f94;
+    node = arg0->f94;
     while (node != NULL) {
         next = node->fC;
         for (i = 0, ofs = 0; i < node->f4; ofs += 4, i++) {
@@ -173,7 +173,7 @@ M2C_UNK fn_800957B4(Obj803EAC18 *arg0) {
         fn_8000D810(node);
         node = next;
     }
-    arg0->f94 = NULL;
+    arg0->f94 = 0;
     arg0->f98 = 0;
 }
 
@@ -210,14 +210,14 @@ s32 fn_800958D0(Obj803EAC18 *arg0, s32 arg1) {
 
     s32 ofs;
     s32 count;
-    T8009598C_node *node;
+    Obj803EAC18_f94 *node;
     s32 i;
 
     if (arg1 == 0) {
         fn_8000ED4C((char *)lbl_803EABF8);
         return 0;
     }
-    for (node = (T8009598C_node *)arg0->f94; node != NULL; node = node->fC) {
+    for (node = arg0->f94; node != NULL; node = node->fC) {
         count = node->f4;
         for (i = 0, ofs = 0; i < count; ofs += 0xC, i++) {
             if (strcmp(M2C_FIELD(node->f0 + ofs, s32 *, 0x8), arg1) == 0) {
@@ -237,7 +237,7 @@ void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
  s32 ofs;
  s32 ofs4;
  Event9598C *data;
- T8009598C_node *node;
+ Obj803EAC18_f94 *node;
  s32 i;
  T_fn_8009598C_str *str;
  void *res;
@@ -254,7 +254,7 @@ void fn_8009598C(Obj803EAC18 *arg0, s32 arg1, s8 *arg2) {
  else res=fn_803ACD98(&data->str,arg2,len,0);
  data->str=res;
  } else data->str=NULL;
- node=(T8009598C_node *)arg0->f94;
+ node=arg0->f94;
  while(node != NULL) {
  for(i=0,ofs=0,ofs4=0;i<node->f4;ofs+=12,ofs4+=4,i++) {
  obj=*(Obj803EAB08V **)(node->f8+ofs4);

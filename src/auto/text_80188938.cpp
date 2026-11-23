@@ -1,39 +1,6 @@
 /* Functions from 0x80188938 to 0x80189FE0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* Obj80405360: vtable lbl_80405360 (auto/text_80188938.cpp); ctor/dtor fn_80188938; base Obj80406F80 (as in cls/Obj80406F80.h; member types as this unit uses them) */
-typedef struct Obj80405360 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    u32 f48;
-    struct Obj80406E20 *f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    s32 f64;
-    s32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    s32 f80;
-    s32 f84;
-    s32 f88;
-} Obj80405360;
+#include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80407188.h"

@@ -11,22 +11,10 @@
 #include "cls/Obj803EC830.h"
 
 extern "C" {
-/* structs of this unit (struct conversion, hgen) */
-/* S_Actor_MotionRes_80191708_f21C_f18: object pointed to by S_Actor_MotionRes_80191708_f21C.f18 (pointee struct, s52) */
-#define S_Actor_MotionRes_80191708_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-typedef struct S_Actor_MotionRes_80191708_f21C_f18 { S_Actor_MotionRes_80191708_f21C_f18_MEMBERS } S_Actor_MotionRes_80191708_f21C_f18;
-/* S_Actor_MotionRes_80191708_f21C: object pointed to by S_Actor_MotionRes_80191708.f21C (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_MotionRes_80191708_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_Actor_MotionRes_80191708_f21C_f18 *f18; \
-    u8 *f1C;
-typedef struct S_Actor_MotionRes_80191708_f21C { S_Actor_MotionRes_80191708_f21C_MEMBERS } S_Actor_MotionRes_80191708_f21C;
 /* S_Actor_MotionRes_80191708: first parameter of Actor_MotionRes; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S_Actor_MotionRes_80191708_MEMBERS \
     u8 p0[0x21C]; \
-    S_Actor_MotionRes_80191708_f21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_Actor_MotionRes_80191708 { S_Actor_MotionRes_80191708_MEMBERS } S_Actor_MotionRes_80191708;
 /* S_StageHasPending193BB0_80191708: first parameter of StageHasPending193BB0 */
 #define S_StageHasPending193BB0_80191708_MEMBERS \
@@ -131,7 +119,7 @@ static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(void *); return fn_801
 s32 fn_801B2D10(void *, s32);
 
 static inline void *Actor_MotionRes(S_Actor_MotionRes_80191708 *p, s32 id) {
-    S_Actor_MotionRes_80191708_f21C *table;
+    Obj803EC3F8 *table;
     T_Actor_MotionRes_entry *entry;
     void *result;
     u32 index;
@@ -150,7 +138,7 @@ static inline void *Actor_MotionRes(S_Actor_MotionRes_80191708 *p, s32 id) {
 }
 
 static inline void *Actor_SubResource(S_Actor_MotionRes_80191708 *p, s32 id) {
-    S_Actor_MotionRes_80191708_f21C *table;
+    Obj803EC3F8 *table;
     T_Actor_SubResource_entry *entry;
     void *result;
     u32 index;
@@ -159,7 +147,7 @@ static inline void *Actor_SubResource(S_Actor_MotionRes_80191708 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
-        else entry = (T_Actor_SubResource_entry *)((u8 *)table->f1C + index * 12);
+        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;
@@ -234,10 +222,10 @@ void *fn_80191708(Obj804056D0 *arg0) {
     arg0->f64 = 0;
     arg0->f6C = 0;
     memset((u8 *) arg0 + 0x70, 0, 0x100);
-    if (fn_801CD344((Arg801CD344)(s32)((Obj80406808 *)arg0->f4C)->f21C, 2) == 0) {
+    if (fn_801CD344((Arg801CD344)(s32)arg0->f4C->f21C, 2) == 0) {
         arg0->f60 = 0xB;
     }
-    temp_r30 = (Obj80406808 *)arg0->f4C;
+    temp_r30 = arg0->f4C;
     if (temp_r30->f21C == NULL) {
         var_r0 = 0;
     } else {
@@ -383,11 +371,11 @@ p=(S801B3040 *)fn_8000D760(0x7C);if(p)p=(S801B3040 *)fn_800AF588(p,buf0,fn_800BE
 p=(S801B3040 *)fn_8001BB14(0x3C);if(p)p=(S801B3040 *)fn_8001E1F0(p,buf1);
 ((Obj80406E20 *)arg0->f4C)->f230 = (s32)p;
 fn_8001FB40(((Obj80406E20 *)arg0->f4C)->f230,(s32)fn_800BE474(arg0->f68,3),0);
-fn_800B43DC(((Obj80406808 *)arg0->f4C)->f21C,2,(void *)((Obj80406E20 *)arg0->f4C)->f224);
-fn_800B4614(((Obj80406808 *)arg0->f4C)->f21C,2,(void *)((Obj80406E20 *)arg0->f4C)->f230);
+fn_800B43DC(arg0->f4C->f21C,2,(void *)((Obj80406E20 *)arg0->f4C)->f224);
+fn_800B4614(arg0->f4C->f21C,2,(void *)((Obj80406E20 *)arg0->f4C)->f230);
 arg0->f60++;
 case 5:
-if(!(((Obj80406808 *)arg0->f4C)->fAC&0x20) && fn_800BE474(arg0->f68,4)) {
+if(!(arg0->f4C->fAC&0x20) && fn_800BE474(arg0->f68,4)) {
 p=(S801B3040 *)arg0->f4C;end=((T_fn_80191A08_p *)p)->f460;
 if(end && (p->f54&1)) {
 if(!fn_801BA7E0(end,fn_800BE474(arg0->f68,4)))return;
@@ -419,7 +407,7 @@ arg0->f60++;
 case 8:
 arg0->f4=(arg0->f4&0x7FFFFFFF)|0x08000000;
 p=(S801B3040 *)arg0->f4C;LoaderNotify191A08((Obj80406E20V *)p,0x3E);
-if(((Obj80406808 *)arg0->f4C)->fAC&0x20){arg0->f60=11;return;}
+if(arg0->f4C->fAC&0x20){arg0->f60=11;return;}
 arg0->f60++;return;
 case 9:
 if(StageHasPending193BB0(lbl_8056FFBC)){fn_801C0CC0(arg0->f4C);return;}
@@ -445,7 +433,7 @@ fn_800A6B68(&b,1,5);if(b.type==0)value=b.value.i;else if(b.type==1)value=(s32)b.
 if(value)LoaderSetState191A08((StateHolder *)arg0,0x1A);
 if(Actor_IsOne(arg0->f4C)) {
 q=Actor_SubResource((S_Actor_MotionRes_80191708 *)arg0->f4C, 0x37);
-if(q) {p=(S801B3040 *)fn_801B3700(arg0->f4C,q,0x29CC,0);if(p)fn_801B3040(p,((Obj80406808 *)arg0->f4C)->f90,-1);}
+if(q) {p=(S801B3040 *)fn_801B3700(arg0->f4C,q,0x29CC,0);if(p)fn_801B3040(p,arg0->f4C->f90,-1);}
 }
 if(fn_801C128C(arg0->f4C)){
 p=(S801B3040 *)((void *)((Obj80406E20 *)arg0->f4C)->f468);

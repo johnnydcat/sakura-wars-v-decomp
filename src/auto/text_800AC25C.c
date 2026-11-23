@@ -2,84 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj803EC1D8: vtable lbl_803EC1D8 (auto/text_800AC25C.c); ctor/dtor fn_800AC524, fn_800AC5A0; alloc size 0x128; base Obj803EC450 (as in cls/Obj803EC450.h; member types as this unit uses them) */
-typedef struct Obj803EC1D8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    s32 f80;
-    u32 f84;
-    u32 f88;
-    u32 f8C;
-    u32 f90;
-    s32 f94;
-    s32 f98;
-    f32 f9C;
-    f32 fA0;
-    f32 fA4;
-    f32 fA8;
-    f32 fAC;
-    f32 fB0;
-    f32 fB4;
-    f32 fB8;
-    f32 fBC;
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    s32 fCC;
-    s32 fD0;
-    s32 fD4;
-    s32 fD8;
-    s32 fDC;
-    s32 fE0;
-    s32 fE4;
-    s32 fE8;
-    s32 fEC;
-    u32 fF0;
-    s32 fF4;
-    s32 fF8;
-    void *fFC;
-    s32 f100;
-    s32 f104;
-    s32 f108;
-    u8 p10C[0x4];
-    struct Obj803EC1D8_f110 *f110;
-    void *f114;
-    s32 f118;
-    s32 f11C;
-    u8 f120;
-    u8 p121[0x3];
-    s32 f124;
-} Obj803EC1D8;
+#include "cls/Obj803EC450.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EC1F8: vtable lbl_803EC1F8 (auto/text_800AC25C.c); ctor/dtor fn_800AC25C, fn_800AC2D8; alloc size 0x50; base Obj803DFE00 */
 typedef struct Obj803EC1F8 {
@@ -199,20 +122,9 @@ typedef struct S800AD88C_p4 { S800AD88C_p4_MEMBERS } S800AD88C_p4;
     s32 f5C;
 typedef struct S_SetColors_800AC6A4_p1 { S_SetColors_800AC6A4_p1_MEMBERS } S_SetColors_800AC6A4_p1;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803EC1D8_f110 Obj803EC1D8_f110;
 typedef struct Obj803EC1F8_f38 Obj803EC1F8_f38;
 typedef struct T_fn_800AC6A4_e T_fn_800AC6A4_e;
 typedef struct T_fn_800AD508_record T_fn_800AD508_record;
-#define Obj803EC1D8_f110_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x30]; \
-    void *f38; \
-    u8 p3C[0x4]; \
-    struct Obj803EC1F8 *f40; \
-    f32 f44; \
-    f32 f48;
-struct Obj803EC1D8_f110 { Obj803EC1D8_f110_MEMBERS };
 #define Obj803EC1F8_f38_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \

@@ -2,18 +2,6 @@
 #include "common.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SubResource_80195D74_f21C: object pointed to by S_Actor_SubResource_80195D74.f21C (pointee struct, s52) */
-#define S_Actor_SubResource_80195D74_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    void *f18; \
-    void *f1C;
-typedef struct S_Actor_SubResource_80195D74_f21C { S_Actor_SubResource_80195D74_f21C_MEMBERS } S_Actor_SubResource_80195D74_f21C;
-/* S_Actor_SubResource_80195D74: first parameter of Actor_SubResource */
-#define S_Actor_SubResource_80195D74_MEMBERS \
-    u8 p0[0x21C]; \
-    S_Actor_SubResource_80195D74_f21C *f21C;
-typedef struct S_Actor_SubResource_80195D74 { S_Actor_SubResource_80195D74_MEMBERS } S_Actor_SubResource_80195D74;
 /* S_fn_80197728_80195D74: first parameter of fn_80197728 */
 #define S_fn_80197728_80195D74_MEMBERS \
     u8 p0[0x4C]; \
@@ -22,15 +10,9 @@ typedef struct S_Actor_SubResource_80195D74 { S_Actor_SubResource_80195D74_MEMBE
     s32 f60;
 typedef struct S_fn_80197728_80195D74 { S_fn_80197728_80195D74_MEMBERS } S_fn_80197728_80195D74;
 /* pointee structs (pointer analysis, s58) */
-typedef struct S_Actor_SubResource_80195D74_f21C_f18 S_Actor_SubResource_80195D74_f21C_f18;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
-typedef struct T_fn_80196304_arg0_f4C T_fn_80196304_arg0_f4C;
-#define S_Actor_SubResource_80195D74_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_Actor_SubResource_80195D74_f21C_f18 { S_Actor_SubResource_80195D74_f21C_f18_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x50]; \
     struct T_lbl_8056FFBC_f50 *f50; \
@@ -51,17 +33,6 @@ struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
     u8 p8[0x1]; \
     u8 f9;
 struct T_Actor_SubResource_entry { T_Actor_SubResource_entry_MEMBERS };
-#define T_fn_80196304_arg0_f4C_MEMBERS \
-    u8 p0[0xA4]; \
-    s32 fA4; \
-    u8 pA8[0x8]; \
-    s32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-struct T_fn_80196304_arg0_f4C { T_fn_80196304_arg0_f4C_MEMBERS };
 
 void fn_801B3040(void *, s32, s32);
 
@@ -73,8 +44,8 @@ extern void *lbl_8056FF88;
 
 s32 fn_801B2D10(void *, s32);
 
-static inline void *Actor_SubResource(S_Actor_SubResource_80195D74 *p, s32 id) {
-    S_Actor_SubResource_80195D74_f21C *table;
+static inline void *Actor_SubResource(Obj80406808 *p, s32 id) {
+    Obj803EC3F8 *table;
     T_Actor_SubResource_entry *entry;
     void *result;
     u32 index;
@@ -82,8 +53,8 @@ static inline void *Actor_SubResource(S_Actor_SubResource_80195D74 *p, s32 id) {
     else {
         index = fn_801B2D10(p, id);
         table = p->f21C;
-        if (index >= ((S_Actor_SubResource_80195D74_f21C_f18 *)table->f18)->f8) entry = (T_Actor_SubResource_entry *)NULL;
-        else entry = (T_Actor_SubResource_entry *)((u8 *)table->f1C + index * 12);
+        if (index >= table->f18->f8) entry = (T_Actor_SubResource_entry *)NULL;
+        else entry = (T_Actor_SubResource_entry *)(table->f1C + index * 12);
         if (entry) {
             if (entry->f9 == 0) result = NULL;
             else result = entry->f4;
@@ -214,10 +185,10 @@ if(resource)effect=fn_801B3700(arg0->f4C,resource,12,0);
 resource=Actor_SubResource(arg0->f4C,15);
 if(resource)effect=fn_801B3700(arg0->f4C,resource,12,0);
 }
-if(effect)fn_801B3040(effect,((Obj80406808 *)arg0->f4C)->f90,-1);
+if(effect)fn_801B3040(effect,arg0->f4C->f90,-1);
 if(!(arg0->f48&0x11)){
-if(delta.y>=lbl_80573470)Actor_v44(arg0->f4C,4,1,-1);
-else Actor_v44(arg0->f4C,5,1,-1);
+if(delta.y>=lbl_80573470)Actor_v44((void *)arg0->f4C,4,1,-1);
+else Actor_v44((void *)arg0->f4C,5,1,-1);
 }
 return arg0;
 }
@@ -259,7 +230,7 @@ void fn_80196304(Obj80405B10 *arg0) {
     M2C_UNK fn_803ABC68();
     M2C_UNK fn_8037EAF8(void *, f32 *, f32);
     f32 sp8[4];
-    T_fn_80196304_arg0_f4C *dst;
+    Obj80406808 *dst;
 
     fn_803ABC68();
     if (!(arg0->f48 & 3)) {

@@ -1,8 +1,10 @@
 #ifndef CLS_OBJ80406E20_H
 #define CLS_OBJ80406E20_H
 #include "cls/Obj803DFE00.h"
+#include "cls/Obj803EC3F8.h"
 /* Obj80406E20: vtable lbl_80406E20 (auto/text_801BD224.cpp); ctor/dtor fn_801A3E10; base Obj803DFE00 */
-#define Obj80406E20_MEMBERS \
+/* Obj80406E20_HEAD_MEMBERS: the members of the actor base, 0x0-0x4CC */
+#define Obj80406E20_HEAD_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     s32 f38; \
@@ -79,7 +81,7 @@
     f32 f138; \
     u8 p13C[0x10]; \
     s32 f14C; \
-    u8 p150[0x30]; \
+    u8 f150[0x30]; \
     s32 f180; \
     struct Obj80405D28 *f184; \
     f32 f188; \
@@ -112,7 +114,7 @@
     s32 f1FC; \
     u8 p200[0x18]; \
     s32 f218; \
-    void *f21C; \
+    struct Obj803EC3F8 *f21C; \
     void *f220; \
     s32 f224; \
     s32 f228; \
@@ -137,7 +139,11 @@
     f32 f290; \
     u8 p294[0x4]; \
     f32 f298; \
-    u8 p29C[0xB4]; \
+    f32 f29C; \
+    f32 f2A0; \
+    f32 f2A4; \
+    f32 f2A8; \
+    u8 p2AC[0xA4]; \
     s32 f350; \
     u8 p354[0x4]; \
     s32 f358; \
@@ -187,16 +193,22 @@
     s32 f460; \
     s32 f464; \
     s32 f468; \
-    void *f46C; \
+    struct Obj80406808 *f46C; \
     s32 f470; \
     u8 p474[0x30]; \
     s32 f4A4; \
     s32 f4A8; \
-    u8 p4AC[0x10]; \
+    f32 f4AC; \
+    f32 f4B0; \
+    f32 f4B4; \
+    f32 f4B8; \
     void *f4BC; \
     s32 f4C0; \
     s32 f4C4; \
-    s32 f4C8; \
+    s32 f4C8;
+/* Obj80406E20_TAIL_MEMBERS: the members from 0x4CC on (subclass data: most actors allocate 0x4CC-0x5A8 bytes),
+ * typed as most subclasses use them; a subclass that uses them differently has its own list after the HEAD */
+#define Obj80406E20_TAIL_MEMBERS \
     s32 f4CC; \
     s32 f4D0; \
     f32 f4D4; \
@@ -219,10 +231,36 @@
     u8 p594[0x29C8]; \
     s32 f2F5C; \
     s32 f2F60;
+#define Obj80406E20_MEMBERS \
+    Obj80406E20_HEAD_MEMBERS \
+    Obj80406E20_TAIL_MEMBERS
 typedef struct Obj80406E20 { Obj80406E20_MEMBERS } Obj80406E20;
 /* Obj803F86CC: vtable lbl_803F86CC (auto/text_800F2BCC.cpp); ctor/dtor fn_800F2BCC; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803F86CC_MEMBERS \
-    Obj80406E20_MEMBERS
+    Obj80406E20_HEAD_MEMBERS \
+    /* Obj80406E20_TAIL_MEMBERS (cls), with f4D0 as this class uses them */ \
+    s32 f4CC; \
+    f32 f4D0; \
+    f32 f4D4; \
+    f32 f4D8; \
+    f32 f4DC; \
+    s32 f4E0; \
+    s32 f4E4; \
+    s32 f4E8; \
+    s32 f4EC; \
+    s32 f4F0; \
+    s32 f4F4; \
+    s32 f4F8; \
+    s32 f4FC; \
+    s32 f500; \
+    s32 f504; \
+    s32 f508; \
+    u8 p50C[0x80]; \
+    s32 f58C; \
+    s32 f590; \
+    u8 p594[0x29C8]; \
+    s32 f2F5C; \
+    s32 f2F60;
 typedef struct Obj803F86CC { Obj803F86CC_MEMBERS } Obj803F86CC;
 /* Obj803F88B4: vtable lbl_803F88B4 (auto/text_800F2FF8.c); ctor/dtor fn_800F2FF8; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803F88B4_MEMBERS \
@@ -258,7 +296,30 @@ typedef struct Obj803F9958 { Obj803F9958_MEMBERS } Obj803F9958;
 typedef struct Obj803F9C40 { Obj803F9C40_MEMBERS } Obj803F9C40;
 /* Obj803F9E68: vtable lbl_803F9E68 (auto/text_800FE48C.c); ctor/dtor fn_800FE48C; alloc size 0x4EC; base Obj80406E20 */
 #define Obj803F9E68_MEMBERS \
-    Obj80406E20_MEMBERS
+    Obj80406E20_HEAD_MEMBERS \
+    /* Obj80406E20_TAIL_MEMBERS (cls), with f4D4, f4D8, f4E0, f4E4 as this class uses them */ \
+    s32 f4CC; \
+    s32 f4D0; \
+    s32 f4D4; \
+    s32 f4D8; \
+    f32 f4DC; \
+    f32 f4E0; \
+    f32 f4E4; \
+    s32 f4E8; \
+    s32 f4EC; \
+    s32 f4F0; \
+    s32 f4F4; \
+    s32 f4F8; \
+    s32 f4FC; \
+    s32 f500; \
+    s32 f504; \
+    s32 f508; \
+    u8 p50C[0x80]; \
+    s32 f58C; \
+    s32 f590; \
+    u8 p594[0x29C8]; \
+    s32 f2F5C; \
+    s32 f2F60;
 typedef struct Obj803F9E68 { Obj803F9E68_MEMBERS } Obj803F9E68;
 /* Obj803FA008: vtable lbl_803FA008 (auto/text_800FFD04.c); ctor/dtor fn_800FFD04; alloc size 0x4D4; base Obj80406E20 */
 #define Obj803FA008_MEMBERS \
@@ -286,7 +347,30 @@ typedef struct Obj803FAF10 { Obj803FAF10_MEMBERS } Obj803FAF10;
 typedef struct Obj803FB980 { Obj803FB980_MEMBERS } Obj803FB980;
 /* Obj803FBC00: vtable lbl_803FBC00 (auto/text_8010C708.cpp); ctor/dtor fn_8010C9A0; alloc size 0x4DC; base Obj80406E20 */
 #define Obj803FBC00_MEMBERS \
-    Obj80406E20_MEMBERS
+    Obj80406E20_HEAD_MEMBERS \
+    /* Obj80406E20_TAIL_MEMBERS (cls), with f4D0, f4D4, f4D8 as this class uses them */ \
+    s32 f4CC; \
+    f32 f4D0; \
+    s32 f4D4; \
+    s32 f4D8; \
+    f32 f4DC; \
+    s32 f4E0; \
+    s32 f4E4; \
+    s32 f4E8; \
+    s32 f4EC; \
+    s32 f4F0; \
+    s32 f4F4; \
+    s32 f4F8; \
+    s32 f4FC; \
+    s32 f500; \
+    s32 f504; \
+    s32 f508; \
+    u8 p50C[0x80]; \
+    s32 f58C; \
+    s32 f590; \
+    u8 p594[0x29C8]; \
+    s32 f2F5C; \
+    s32 f2F60;
 typedef struct Obj803FBC00 { Obj803FBC00_MEMBERS } Obj803FBC00;
 /* Obj803FBFC4: vtable lbl_803FBFC4 (auto/text_8010F954.cpp); ctor/dtor fn_8010F954; alloc size 0x4CC; base Obj80406E20 */
 #define Obj803FBFC4_MEMBERS \
@@ -302,7 +386,30 @@ typedef struct Obj803FC734 { Obj803FC734_MEMBERS } Obj803FC734;
 typedef struct Obj803FCA68 { Obj803FCA68_MEMBERS } Obj803FCA68;
 /* Obj803FCC94: vtable lbl_803FCC94 (auto/text_80116D8C.cpp); ctor/dtor fn_80116D8C; alloc size 0x4E4; base Obj80406E20 */
 #define Obj803FCC94_MEMBERS \
-    Obj80406E20_MEMBERS
+    Obj80406E20_HEAD_MEMBERS \
+    /* Obj80406E20_TAIL_MEMBERS (cls), with f4E0 as this class uses them */ \
+    s32 f4CC; \
+    s32 f4D0; \
+    f32 f4D4; \
+    f32 f4D8; \
+    f32 f4DC; \
+    f32 f4E0; \
+    s32 f4E4; \
+    s32 f4E8; \
+    s32 f4EC; \
+    s32 f4F0; \
+    s32 f4F4; \
+    s32 f4F8; \
+    s32 f4FC; \
+    s32 f500; \
+    s32 f504; \
+    s32 f508; \
+    u8 p50C[0x80]; \
+    s32 f58C; \
+    s32 f590; \
+    u8 p594[0x29C8]; \
+    s32 f2F5C; \
+    s32 f2F60;
 typedef struct Obj803FCC94 { Obj803FCC94_MEMBERS } Obj803FCC94;
 /* Obj803FCFE0: vtable lbl_803FCFE0 (auto/text_801180C4.cpp); ctor/dtor fn_801180C4; alloc size 0x4D8; base Obj80406E20 */
 #define Obj803FCFE0_MEMBERS \
@@ -314,7 +421,30 @@ typedef struct Obj803FCFE0 { Obj803FCFE0_MEMBERS } Obj803FCFE0;
 typedef struct Obj803FD180 { Obj803FD180_MEMBERS } Obj803FD180;
 /* Obj803FD9C8: vtable lbl_803FD9C8 (auto/text_8011F83C.cpp); ctor/dtor fn_8011F83C; alloc size 0x4DC; base Obj80406E20 */
 #define Obj803FD9C8_MEMBERS \
-    Obj80406E20_MEMBERS
+    Obj80406E20_HEAD_MEMBERS \
+    /* Obj80406E20_TAIL_MEMBERS (cls), with f4D4, f4D8 as this class uses them */ \
+    s32 f4CC; \
+    s32 f4D0; \
+    s32 f4D4; \
+    s32 f4D8; \
+    f32 f4DC; \
+    s32 f4E0; \
+    s32 f4E4; \
+    s32 f4E8; \
+    s32 f4EC; \
+    s32 f4F0; \
+    s32 f4F4; \
+    s32 f4F8; \
+    s32 f4FC; \
+    s32 f500; \
+    s32 f504; \
+    s32 f508; \
+    u8 p50C[0x80]; \
+    s32 f58C; \
+    s32 f590; \
+    u8 p594[0x29C8]; \
+    s32 f2F5C; \
+    s32 f2F60;
 typedef struct Obj803FD9C8 { Obj803FD9C8_MEMBERS } Obj803FD9C8;
 /* Obj803FE6D0: vtable lbl_803FE6D0 (auto/text_8012B734.c); ctor/dtor fn_8012B734; alloc size 0x4D0; base Obj80406E20 */
 #define Obj803FE6D0_MEMBERS \

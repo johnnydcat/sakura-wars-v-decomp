@@ -22,12 +22,10 @@ typedef struct S8011988C_p { S8011988C_p_MEMBERS } S8011988C_p;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FD180_f8C Obj803FD180_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FD180_f21C Obj803FD180_f21C;
 typedef struct Obj803FD180_f46C Obj803FD180_f46C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803FD0C8_f4C Obj803FD0C8_f4C;
-typedef struct Obj803FD180_f21C_f18 Obj803FD180_f21C_f18;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8011961C_var_r3_2 T_fn_8011961C_var_r3_2;
 typedef struct T_fn_80119944_p T_fn_80119944_p;
@@ -42,11 +40,6 @@ struct Obj803FD180_f8C { Obj803FD180_f8C_MEMBERS };
     u8 p14[0xB9C]; \
     u32 fBB0;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FD180_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FD180_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FD180_f21C { Obj803FD180_f21C_MEMBERS };
 #define Obj803FD180_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -65,10 +58,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x46C]; \
     s32 f46C;
 struct Obj803FD0C8_f4C { Obj803FD0C8_f4C_MEMBERS };
-#define Obj803FD180_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FD180_f21C_f18 { Obj803FD180_f21C_f18_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -247,7 +236,7 @@ s32 fn_8011961C(Obj803FD180 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r3;
     s32 var_r4;
     u32 temp_r3;
-    Obj803FD180_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     T_fn_8011961C_var_r3_2 *var_r3_2;
     void *result;
 

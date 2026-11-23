@@ -1,53 +1,7 @@
 /* Functions from 0x8008D290 to 0x8008E224, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803EA408: vtable lbl_803EA408 (auto/text_8008D290.c); ctor/dtor fn_8008D290, fn_8008D334; alloc size 0xB4; base Obj803EAB08 (as in cls/Obj803EAB08.h; member types as this unit uses them) */
-typedef struct Obj803EA408 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    u32 f48;
-    u32 f4C;
-    u32 f50;
-    u32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 *f60;
-    u8 *f64;
-    void *f68;
-    void *f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    void *f7C;
-    s32 f80;
-    u16 f84;
-    u8 p86[0xA];
-    u8 f90;
-    u8 p91[0x3];
-    union { void *f94; s32 f94_1; };
-    s32 f98;
-    struct Obj803EC0E0 *f9C;
-    void *fA0;
-    s32 fA4;
-    s32 fA8;
-    struct Obj80406E20V *fAC;
-    struct T_fn_8008D334_temp_r3 *fB0;
-} Obj803EA408;
+#include "cls/Obj803EAB08.h"
 #include "cls/S800A3B68.h"
 #include "cpp/Obj80406E20.hpp"
 
@@ -58,16 +12,16 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 /* Obj803EA408: first parameter of fn_8008D7D4 */
 #include "cls/Obj803EC0E0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8008D334_temp_r3 T_fn_8008D334_temp_r3;
+typedef struct Obj803EA408_fB0 Obj803EA408_fB0;
 typedef struct T_fn_8008D4A8_arg1 T_fn_8008D4A8_arg1;
 typedef struct T_fn_8008D58C_str T_fn_8008D58C_str;
 typedef struct T_fn_8008D8F0_t T_fn_8008D8F0_t;
 typedef struct T_fn_8008D8F0_hdr T_fn_8008D8F0_hdr;
 typedef struct T_fn_8008DF74_obj2 T_fn_8008DF74_obj2;
-#define T_fn_8008D334_temp_r3_MEMBERS \
+#define Obj803EA408_fB0_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_fn_8008D334_temp_r3 { T_fn_8008D334_temp_r3_MEMBERS };
+struct Obj803EA408_fB0 { Obj803EA408_fB0_MEMBERS };
 #define T_fn_8008D4A8_arg1_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -146,7 +100,7 @@ void *fn_8008D334(Obj803EA408 *arg0, s32 arg1) {
     void fn_80017884(void *);
     
     s32 temp_r0;
-    T_fn_8008D334_temp_r3 *temp_r3;
+    Obj803EA408_fB0 *temp_r3;
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)lbl_803EA408);
@@ -184,7 +138,7 @@ void fn_8008D3E8(Obj803EA408 *arg0) {
         child->m800074F8();
         arg0->f9C = 0;
     }
-    child = arg0->fAC;
+    child = (Obj80406E20V *)arg0->fAC;
     if (child != NULL) {
         child->m800074F8();
         arg0->fAC = 0;
@@ -414,7 +368,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         arg0->f58++;
     case 1: {
         s8 *name;
-        T_fn_8008D334_temp_r3 *str;
+        Obj803EA408_fB0 *str;
         ((M2C_UNK (*)(void *))fn_803AD26C)(&s78);
         ((M2C_UNK (*)(void *))fn_803AD26C)(&s70);
         fn_803AD27C(&s78, arg0->fA0);
@@ -438,7 +392,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         str = arg0->fB0;
         if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
         if (name && *name) {
-            arg0->fB0 = (T_fn_8008D334_temp_r3 *)StrCreate((void *)((u32)arg0 + 0xB0), name, strlen(name));
+            arg0->fB0 = (Obj803EA408_fB0 *)StrCreate((void *)((u32)arg0 + 0xB0), name, strlen(name));
         } else arg0->fB0 = 0;
         arg0->f58++;
     }
@@ -526,7 +480,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
             child->m800074F8();
             arg0->f9C = 0;
         }
-        child = arg0->fAC;
+        child = (Obj80406E20V *)arg0->fAC;
         if (child) {
             child->m800074F8();
             arg0->fAC = 0;

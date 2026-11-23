@@ -1,22 +1,15 @@
 /* Functions from 0x800F13D0 to 0x800F1AC0, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/S801B3040.h"
-/* structs of this unit (struct conversion, hgen) */
-/* S_GetParam_800F14E4_800F13D0_f21C: object pointed to by S_GetParam_800F14E4_800F13D0.f21C (pointee struct, s52) */
-#define S_GetParam_800F14E4_800F13D0_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_GetParam_800F14E4_800F13D0_f21C_f18 *f18; \
-    void *f1C;
-typedef struct S_GetParam_800F14E4_800F13D0_f21C { S_GetParam_800F14E4_800F13D0_f21C_MEMBERS } S_GetParam_800F14E4_800F13D0_f21C;
 /* S_GetParam_800F14E4_800F13D0: first parameter of GetParam_800F14E4 */
 #define S_GetParam_800F14E4_800F13D0_MEMBERS \
     u8 p0[0x21C]; \
-    S_GetParam_800F14E4_800F13D0_f21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_GetParam_800F14E4_800F13D0 { S_GetParam_800F14E4_800F13D0_MEMBERS } S_GetParam_800F14E4_800F13D0;
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct S_GetParam_800F14E4_800F13D0_f21C_f18 S_GetParam_800F14E4_800F13D0_f21C_f18;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_GetParam_800F14E4_entry T_GetParam_800F14E4_entry;
 typedef struct T_fn_800F14E4_owner T_fn_800F14E4_owner;
@@ -24,10 +17,6 @@ typedef struct T_fn_800F14E4_owner T_fn_800F14E4_owner;
     u8 p0[0x88]; \
     void *f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define S_GetParam_800F14E4_800F13D0_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct S_GetParam_800F14E4_800F13D0_f21C_f18 { S_GetParam_800F14E4_800F13D0_f21C_f18_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0xBB0]; \
     u32 fBB0;
@@ -190,7 +179,7 @@ static inline void *GetCamera_800F14E4(void) {
 
 static inline s32 GetParam_800F14E4(S_GetParam_800F14E4_800F13D0 *owner, s32 key) {
     u32 fn_801B2D10(void *, s32);
-    S_GetParam_800F14E4_800F13D0_f21C *table;
+    Obj803EC3F8 *table;
     T_GetParam_800F14E4_entry *entry;
     u32 index;
     if (owner->f21C == NULL) {
@@ -199,7 +188,7 @@ static inline s32 GetParam_800F14E4(S_GetParam_800F14E4_800F13D0 *owner, s32 key
     index = fn_801B2D10(owner, key);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_GetParam_800F14E4_entry *)((u8 *) table->f1C + index * 12);
+    else entry = (T_GetParam_800F14E4_entry *)(table->f1C + index * 12);
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;

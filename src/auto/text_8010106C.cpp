@@ -17,10 +17,8 @@ typedef struct Obj803FA230 { Obj803FA230_MEMBERS } Obj803FA230;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FA2B8_f8C Obj803FA2B8_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FA2B8_f21C Obj803FA2B8_f21C;
 typedef struct Obj803FA2B8_f46C Obj803FA2B8_f46C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct Obj803FA2B8_f21C_f18 Obj803FA2B8_f21C_f18;
 typedef struct T_fn_80101124_var_r3 T_fn_80101124_var_r3;
 typedef struct T_fn_801012B8_p T_fn_801012B8_p;
 typedef struct T_fn_8010131C_temp_r3 T_fn_8010131C_temp_r3;
@@ -39,11 +37,6 @@ struct Obj803FA2B8_f8C { Obj803FA2B8_f8C_MEMBERS };
     u8 p0[0x10]; \
     s32 f10;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FA2B8_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FA2B8_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FA2B8_f21C { Obj803FA2B8_f21C_MEMBERS };
 #define Obj803FA2B8_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -52,10 +45,6 @@ struct Obj803FA2B8_f46C { Obj803FA2B8_f46C_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define Obj803FA2B8_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FA2B8_f21C_f18 { Obj803FA2B8_f21C_f18_MEMBERS };
 #define T_fn_80101124_var_r3_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -252,7 +241,7 @@ s32 fn_80101124(Obj803FA2B8 *arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     s32 old;
     u32 n;
-    Obj803FA2B8_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     s32 var_r4;
     T_fn_80101124_var_r3 *var_r3;
     void *p;
@@ -280,11 +269,11 @@ s32 fn_80101124(Obj803FA2B8 *arg0, s32 arg1) {
                 var_r4 = 0;
             } else {
                 n = fn_801B2D10(arg0, 0x43);
-                temp_r5 = (Obj803FA2B8_f21C *)arg0->f21C;
+                temp_r5 = arg0->f21C;
                 if (n >= temp_r5->f18->f8) {
                     var_r3 = 0;
                 } else {
-                    var_r3 = (T_fn_80101124_var_r3 *)((u8 *) temp_r5->f1C + n * 0xC);
+                    var_r3 = (T_fn_80101124_var_r3 *)(temp_r5->f1C + n * 0xC);
                 }
                 if (var_r3 != NULL) {
                     if (var_r3->f9 == 0) {

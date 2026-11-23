@@ -127,7 +127,7 @@ void *fn_800978B4(Obj803EAF50 *arg0, s32 arg1) {
         arg0->f10 = lbl_803EAF50;
         if (child != NULL) {
             delete child;
-            arg0->f1C = NULL;
+            arg0->f1C = 0;
         }
         fn_8009695C(arg0, 0);
         if (arg1 > 0) {
@@ -150,7 +150,7 @@ s32 fn_8009794C(Obj803EAF50 *arg0, T_fn_8009794C_arg1 *arg1) {
     child = (Obj *)arg0->f1C;
     if (child != NULL) {
         delete child;
-        arg0->f1C = NULL;
+        arg0->f1C = 0;
     }
     res = arg1->f8->f38;
     arg0->f20 = res;
@@ -184,7 +184,7 @@ s32 fn_80097A10(Obj803EAF50 *arg0, const T_fn_80097A10_arg1 *arg1) {
     if (temp_r5 != 0) {
         fn_800AE038(temp_r5, temp_r0);
     } else {
-        arg0->f1C = (void *)(fn_800AEC00(arg0->f20, temp_r0, 0));
+        arg0->f1C = (Obj803EC290 *)(fn_800AEC00(arg0->f20, temp_r0, 0));
     }
     if ((s32) arg1->f4 >= 2) {
         sp8 = arg1->fC;
@@ -208,42 +208,42 @@ s32 fn_80097AC8(Obj803EAF50 *arg0, T_fn_80097AC8_arg1 *arg1) {
 M2C_UNK fn_800AE038(s32,s32);
 M2C_UNK fn_800AE0E4(void *);
 extern u8 lbl_803B8890[];
-Obj803EC290 *obj=(Obj803EC290 *)arg0->f1C;
+Obj803EC290 *obj=arg0->f1C;
 s32 mode;
 if(!obj) return 0;
 mode=arg1->f8;
 switch(mode) {
 case 0:
 fn_800AE038((s32)obj,arg0->f24);
-obj=(Obj803EC290 *)arg0->f1C;
+obj=arg0->f1C;
 obj->f11C |=0x8000;
-((Obj803EC290 *)arg0->f1C)->fF0 |=0x8000;
-((Obj803EC290 *)arg0->f1C)->f11C &=0xBFFF;
+arg0->f1C->fF0 |=0x8000;
+arg0->f1C->f11C &=0xBFFF;
 break;
 case 1:
 fn_800AE038((s32)obj,arg0->f24);
-obj=(Obj803EC290 *)arg0->f1C;
+obj=arg0->f1C;
 obj->f11C |=0x8000;
-((Obj803EC290 *)arg0->f1C)->fF0 |=0x8000;
-((Obj803EC290 *)arg0->f1C)->f11C |=0x4000;
+arg0->f1C->fF0 |=0x8000;
+arg0->f1C->f11C |=0x4000;
 break;
 case 5:
 obj->f11C |=0x8000;
-((Obj803EC290 *)arg0->f1C)->fF0 |=0x8000;
-((Obj803EC290 *)arg0->f1C)->f11C &=0xBFFF;
+arg0->f1C->fF0 |=0x8000;
+arg0->f1C->f11C &=0xBFFF;
 break;
 case 6:
 obj->f11C |=0x8000;
-((Obj803EC290 *)arg0->f1C)->fF0 |=0x8000;
-((Obj803EC290 *)arg0->f1C)->f11C |=0x4000;
+arg0->f1C->fF0 |=0x8000;
+arg0->f1C->f11C |=0x4000;
 break;
 case 2:
 obj->f11C &=0x7FFF;
-((Obj803EC290 *)arg0->f1C)->fF0 |=0x8000;
+arg0->f1C->fF0 |=0x8000;
 break;
 case 3:
 obj->f11C &=0x7FFF;
-((Obj803EC290 *)arg0->f1C)->fF0 &=~0x8000;
+arg0->f1C->fF0 &=~0x8000;
 break;
 case 4:
 fn_800AE0E4(obj);

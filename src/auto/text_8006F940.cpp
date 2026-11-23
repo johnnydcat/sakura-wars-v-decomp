@@ -337,10 +337,10 @@ void fn_8006FBD4(Obj803E7E70 *arg0, void *arg1, s8 *arg2) {
         else str = (TPushIntArg6FBD4_str *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
         ((T8006FBD4_p *)p)->f8 = str;
     } else ((T8006FBD4_p *)p)->f8 = 0;
-    PushIntArg6FBD4(p, ((Obj803E7E70_fB0 *)arg0->fB0)->f8);
-    PushIntArg6FBD4(p, ((Obj803E7E70_fB0 *)arg0->fB0)->fA);
-    PushIntArg6FBD4(p, ((Obj803E7E70_fB0 *)arg0->fB0)->fC);
-    PushIntArg6FBD4(p, ((Obj803E7E70_fB0 *)arg0->fB0)->fE);
+    PushIntArg6FBD4(p, arg0->fB0->f8);
+    PushIntArg6FBD4(p, arg0->fB0->fA);
+    PushIntArg6FBD4(p, arg0->fB0->fC);
+    PushIntArg6FBD4(p, arg0->fB0->fE);
 }
 
 void fn_8006FDD8(s32 *arg0, void *arg1, u16 arg2, u16 arg3, u16 arg4) {
@@ -613,7 +613,7 @@ void fn_800703E4(Obj803E7E70 *arg0) {
         fn_8009429C(arg0, &spC);
         return;
     }
-    arg0->fB0 = (u8 *)entry;
+    arg0->fB0 = (Obj803E7E70_fB0 *)(u8 *)entry;
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }

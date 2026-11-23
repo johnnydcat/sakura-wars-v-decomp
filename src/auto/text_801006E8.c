@@ -30,7 +30,7 @@ typedef struct Obj803FA0F0 { Obj803FA0F0_MEMBERS } Obj803FA0F0;
     u8 p90[0x14]; \
     u32 fA4; \
     u8 pA8[0x174]; \
-    struct Obj803FA14C_f21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x24C]; \
     struct Obj803FA14C_f46C *f46C; \
     u8 p470[0x5C]; \
@@ -39,12 +39,8 @@ typedef struct Obj803FA14C { Obj803FA14C_MEMBERS } Obj803FA14C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FA14C_f8C Obj803FA14C_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803FA14C_f21C Obj803FA14C_f21C;
 typedef struct Obj803FA14C_f46C Obj803FA14C_f46C;
 typedef struct Obj803FA0F0_f4C Obj803FA0F0_f4C;
-typedef struct Obj803FA14C_f21C_f18 Obj803FA14C_f21C_f18;
-typedef struct Obj803FA0F0_f4C_f21C Obj803FA0F0_f4C_f21C;
-typedef struct Obj803FA0F0_f4C_f21C_f18 Obj803FA0F0_f4C_f21C_f18;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
 typedef struct T_fn_80100734_entry T_fn_80100734_entry;
 typedef struct T_fn_80100944_var_r3 T_fn_80100944_var_r3;
@@ -65,34 +61,16 @@ struct Obj803FA14C_f8C { Obj803FA14C_f8C_MEMBERS };
     u8 p64[0x4]; \
     void *f68;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803FA14C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FA14C_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FA14C_f21C { Obj803FA14C_f21C_MEMBERS };
 #define Obj803FA14C_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
 struct Obj803FA14C_f46C { Obj803FA14C_f46C_MEMBERS };
 #define Obj803FA0F0_f4C_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803FA0F0_f4C_f21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x18]; \
     s32 f238;
 struct Obj803FA0F0_f4C { Obj803FA0F0_f4C_MEMBERS };
-#define Obj803FA14C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FA14C_f21C_f18 { Obj803FA14C_f21C_f18_MEMBERS };
-#define Obj803FA0F0_f4C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FA0F0_f4C_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FA0F0_f4C_f21C { Obj803FA0F0_f4C_f21C_MEMBERS };
-#define Obj803FA0F0_f4C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FA0F0_f4C_f21C_f18 { Obj803FA0F0_f4C_f21C_f18_MEMBERS };
 #define T_lbl_8056FFBC_f60_MEMBERS \
     u8 p0[0xF4]; \
     u32 fF4;
@@ -282,7 +260,7 @@ s32 fn_80100734(Obj803FA14C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80100944(Obj803FA0F0 *, void *, s32, s32, s32);
     s32 old, value;
     u32 index;
-    void *p; T_fn_80100734_entry *entry; Obj803FA14C_f21C *table;
+    void *p; T_fn_80100734_entry *entry; Obj803EC3F8 *table;
 
     if (arg0->f4 & 0x40000000) {
         return 0;
@@ -311,7 +289,7 @@ s32 fn_80100734(Obj803FA14C *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 if (index >= table->f18->f8) {
                     entry = NULL;
                 } else {
-                    entry = (T_fn_80100734_entry *)((u8 *) table->f1C + index * 12);
+                    entry = (T_fn_80100734_entry *)(table->f1C + index * 12);
                 }
                 if (entry != NULL) {
                     if (entry->f9 == 0) {
@@ -363,7 +341,7 @@ M2C_UNK fn_80100944(Obj803FA0F0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 var_r30;
     s32 var_r29;
     u32 temp_r3;
-    Obj803FA0F0_f4C_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     T_fn_80100944_var_r3 *var_r3;
     T_fn_80100944_temp_r3_2 *temp_r3_2;
     f32 *p;
@@ -385,7 +363,7 @@ M2C_UNK fn_80100944(Obj803FA0F0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (T_fn_80100944_var_r3 *)((u8 *) temp_r5->f1C + temp_r3 * 0xC);
+            var_r3 = (T_fn_80100944_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
         }
         if (var_r3 != NULL) {
             if (var_r3->f9 == 0) {

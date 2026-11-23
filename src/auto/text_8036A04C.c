@@ -2,41 +2,7 @@
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/S8036A1C8.h"
-/* Obj80438C40: vtable lbl_80438C40 (auto/text_8036A04C.c); ctor/dtor fn_8036A04C, fn_8036A0EC; alloc size 0x48; base Obj80438A40 (as in cls/Obj80438A40.h; member types as this unit uses them) */
-typedef struct Obj80438C40 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    f32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj80438C40;
+#include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8036A1C0: first parameter of fn_8036A1C0 */
 #define S8036A1C0_MEMBERS \

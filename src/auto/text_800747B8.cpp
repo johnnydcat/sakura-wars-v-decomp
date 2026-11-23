@@ -1,53 +1,7 @@
 /* Functions from 0x800747B8 to 0x8007513C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803E83A8: vtable lbl_803E83A8 (auto/text_800747B8.c); ctor/dtor fn_800747B8, fn_80074848; alloc size 0xB4; base Obj803EAB08 (as in cls/Obj803EAB08.h; member types as this unit uses them) */
-typedef struct Obj803E83A8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    struct Pair74F18 *f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    u32 f48;
-    u32 f4C;
-    u32 f50;
-    u32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 *f60;
-    u8 *f64;
-    void *f68;
-    void *f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    void *f7C;
-    s32 f80;
-    u16 f84;
-    u8 p86[0xA];
-    u8 f90;
-    u8 p91[0x3];
-    struct Obj803DFE00V *f94;
-    s32 f98;
-    s32 f9C;
-    f32 fA0;
-    f32 fA4;
-    f32 fA8;
-    f32 fAC;
-    f32 fB0;
-} Obj803E83A8;
+#include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -118,7 +72,7 @@ static inline void PushFloatArg80074BE0(T80074BE0_p *list, f32 v) {
 }
 
 typedef union Value74F18 { u64 v; struct { s32 hi, lo; } i; } Value74F18;
-typedef struct Pair74F18 { s32 hi, lo; } Pair74F18;
+typedef struct Obj803E83A8_f38 { s32 hi, lo; } Obj803E83A8_f38;
 u64 fn_803AD5E0(void *, s32);
 u64 fn_803AD394(void *);
 u64 fn_803AD7F8(void *);
@@ -150,7 +104,7 @@ void *fn_80074848(Obj803E83A8 *arg0, s32 arg1) {
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        child = arg0->f94;
+        child = (Obj803DFE00V *)arg0->f94;
         arg0->f10 = lbl_803E83A8;
         if (child != NULL) {
             child->m803ABC68();
@@ -249,7 +203,7 @@ void fn_80074A1C(Obj803E83A8 *arg0) {
     void *p;
     Obj803DFE00V *child;
     if (arg0->fA0 <= 0.0f) {
-        child = arg0->f94;
+        child = (Obj803DFE00V *)arg0->f94;
         if (child != NULL) {
             child->m803ABC68();
             arg0->f94 = 0;
@@ -330,7 +284,7 @@ void fn_80074BE0(Obj803E83A8 *arg0, void *arg1, s8 *arg2) {
     PushFloatArg80074BE0(p, arg0->fB0);
 }
 void fn_80074F18(Obj803E83A8 *arg0) {
- Pair74F18 src;
+ Obj803E83A8_f38 src;
  Value74F18 x;
 Value74F18 t0;
 Value74F18 t1;
@@ -349,7 +303,7 @@ Value74F18 t13;
 Value74F18 t14;
 Value74F18 t15;
 s32 zero;
-Pair74F18 *p=arg0->f38;
+Obj803E83A8_f38 *p=arg0->f38;
 src.hi=p->hi; src.lo=p->lo;
 t0.v=fn_803AD5E0(&src,0); x=t0;
 arg0->f4&=0xFFFF0000;

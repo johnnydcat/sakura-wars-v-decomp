@@ -1,5 +1,6 @@
 /* Functions from 0x800FBB48 to 0x800FBDE4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F96D0: vtable lbl_803F96D0 (auto/text_800FBB48.c) */
 #define Obj803F96D0_MEMBERS \
@@ -8,7 +9,7 @@
     u8 p8[0x84]; \
     struct Obj803F96D0_f8C *f8C; \
     u8 p90[0x18C]; \
-    struct Obj803F96D0_f21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x24C]; \
     struct Obj803F96D0_f46C *f46C; \
     u8 p470[0x5C]; \
@@ -17,9 +18,7 @@ typedef struct Obj803F96D0 { Obj803F96D0_MEMBERS } Obj803F96D0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F96D0_f8C Obj803F96D0_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803F96D0_f21C Obj803F96D0_f21C;
 typedef struct Obj803F96D0_f46C Obj803F96D0_f46C;
-typedef struct Obj803F96D0_f21C_f18 Obj803F96D0_f21C_f18;
 typedef struct T_fn_800FBB94_entry T_fn_800FBB94_entry;
 #define Obj803F96D0_f8C_MEMBERS \
     u8 p0[0x4]; \
@@ -29,19 +28,10 @@ struct Obj803F96D0_f8C { Obj803F96D0_f8C_MEMBERS };
     u8 p0[0x10]; \
     s32 f10;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803F96D0_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803F96D0_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803F96D0_f21C { Obj803F96D0_f21C_MEMBERS };
 #define Obj803F96D0_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
 struct Obj803F96D0_f46C { Obj803F96D0_f46C_MEMBERS };
-#define Obj803F96D0_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803F96D0_f21C_f18 { Obj803F96D0_f21C_f18_MEMBERS };
 #define T_fn_800FBB94_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -131,7 +121,7 @@ M2C_UNK fn_801B3A84(s32, s32);
 
     s32 old, value;
     u32 index;
-    T_fn_800FBB94_entry *entry; void *p; Obj803F96D0_f21C *table;
+    T_fn_800FBB94_entry *entry; void *p; Obj803EC3F8 *table;
     if (arg0->f4&0x40000000) return 0;
     old=arg0->f4CC;
     if (arg0->f8C->f4==arg0 && lbl_8056FFBC->f10!=2) {
@@ -146,7 +136,7 @@ M2C_UNK fn_801B3A84(s32, s32);
                 index=fn_801B2D10(arg0,0x43);
                 table=arg0->f21C;
                 if(index>=table->f18->f8) entry=0;
-                else entry=(T_fn_800FBB94_entry *)((u8*)table->f1C+index*12);
+                else entry=(T_fn_800FBB94_entry *)(table->f1C+index*12);
                 if(entry) {
                     if(entry->f9==0) value=0;
                     else value=entry->f4;

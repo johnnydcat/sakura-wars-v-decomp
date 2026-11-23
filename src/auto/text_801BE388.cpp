@@ -5,6 +5,7 @@
 #include "cls/S801A67E0.h"
 #include "cpp/Sub34.hpp"
 #include "cpp/Obj80406E20.hpp"
+#include "cls/Obj80406808.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -23,7 +24,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_801BE694_arg1 T_fn_801BE694_arg1;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
-typedef struct T_fn_801BE51C_obj T_fn_801BE51C_obj;
 typedef struct T_801BE388_8 T_801BE388_8;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x10]; \
@@ -55,12 +55,6 @@ struct T_fn_801BE694_arg1 { T_fn_801BE694_arg1_MEMBERS };
     u8 p0[0x98]; \
     s32 f98;
 struct T_Body801C4808_b { T_Body801C4808_b_MEMBERS };
-#define T_fn_801BE51C_obj_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0x14]; \
-    s32 fAC;
-struct T_fn_801BE51C_obj { T_fn_801BE51C_obj_MEMBERS };
 #define T_801BE388_8_MEMBERS \
     u8 p0[0x354]; \
     s32 f354; \
@@ -132,9 +126,9 @@ void fn_801BE388(Obj803FB980 *arg0, s32 arg1) {
     extern T_lbl_8056FF68 *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     s32 index;
-    T_fn_801BE51C_obj *temp_r5;
+    Obj80406808 *temp_r5;
 
-    temp_r5 = (T_fn_801BE51C_obj *)arg0->f46C;
+    temp_r5 = arg0->f46C;
     if (temp_r5 == NULL || !(arg0->fAC & 2) || !(temp_r5->fAC & 4)) {
         return;
     }
@@ -162,7 +156,7 @@ void fn_801BE388(Obj803FB980 *arg0, s32 arg1) {
     }
 }
 
-void fn_801BE438(Obj803FB980 *arg0, T_fn_801BE51C_obj *arg1) {
+void fn_801BE438(Obj803FB980 *arg0, Obj80406808 *arg1) {
     if (!(arg0->fAC & 2) && (arg1 != NULL)) {
         arg0->f46C = arg1;
         arg0->f470 = 0;
@@ -212,7 +206,7 @@ void fn_801BE51C(Obj803FB980 *arg0) {
     arg0->fC8 = v.w;
     arg0->fA4 |= 0x02000000;
     arg0->fB0 |= 0x40;
-    arg0->f46C = NULL;
+    arg0->f46C = 0;
     arg0->f470 = -1;
     arg0->fAC &= ~2;
     arg0->f54 |= 0x10000;

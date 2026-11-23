@@ -1,95 +1,10 @@
 /* Functions from 0x8010F954 to 0x801110B4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj803FBF44: vtable lbl_803FBF44 (auto/text_8010F954.cpp); ctor/dtor fn_801102F8, fn_80110400; alloc size 0x44; base Obj804013B8 (as in cls/Obj804013B8.h; member types as this unit uses them) */
-typedef struct Obj803FBF44 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    f32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803FBF44;
+#include "cls/Obj804013B8.h"
+#include "cls/Obj80406F80.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj803DFE00.h"
-/* Obj804059B0: vtable lbl_804059B0 (auto/text_80194B70.cpp); ctor/dtor fn_80194B70; base Obj80406F80 (as in cls/Obj80406F80.h; member types as this unit uses them) */
-typedef struct Obj804059B0 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    u32 f48;
-    void *f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-} Obj804059B0;
-/* Obj803FBF70: vtable lbl_803FBF70 (auto/text_8010F954.cpp); ctor/dtor fn_8010FC64; alloc size 0x74; base Obj804059B0 (as in cls/Obj80406F80.h; member types as this unit uses them) */
-typedef struct Obj803FBF70 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    u32 f48;
-    struct Obj803FBF70_f4C *f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    s32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-} Obj803FBF70;
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
@@ -110,15 +25,11 @@ typedef struct Obj803FBEE8 {
 #include "cls/Obj80406808.h"
 #include "cls/Obj804070A8.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803FBFC4_f21C Obj803FBFC4_f21C;
 typedef struct Obj80406808_f80 Obj80406808_f80;
 typedef struct Obj803FBF70_f4C Obj803FBF70_f4C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct Obj803FBFC4_f21C_f18 Obj803FBFC4_f21C_f18;
 typedef struct Obj803FBF70_f4C_f238 Obj803FBF70_f4C_f238;
-typedef struct Obj803FBF70_f4C_f21C Obj803FBF70_f4C_f21C;
-typedef struct Obj803FBF70_f4C_f21C_f18 Obj803FBF70_f4C_f21C_f18;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8010F954_entry T_fn_8010F954_entry;
 typedef struct T_fn_8010F954_obj T_fn_8010F954_obj;
@@ -134,11 +45,6 @@ typedef struct T_fn_8011052C_o T_fn_8011052C_o;
 typedef struct T_fn_8011052C_e3 T_fn_8011052C_e3;
 typedef struct T_fn_8011052C_e2 T_fn_8011052C_e2;
 typedef struct T_fn_8011052C_sub T_fn_8011052C_sub;
-#define Obj803FBFC4_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FBFC4_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FBFC4_f21C { Obj803FBFC4_f21C_MEMBERS };
 #define Obj80406808_f80_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C;
@@ -150,7 +56,7 @@ typedef struct Obj803FBF70_f4C {
     u32 fE8;
     u8 pEC[0x28];
     u8 f114[0x108];
-    struct Obj803FBF70_f4C_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
     u8 p220[0x18];
     struct Obj803FBF70_f4C_f238 *f238;
     u8 p23C[0x230];
@@ -166,24 +72,11 @@ struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define Obj803FBFC4_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FBFC4_f21C_f18 { Obj803FBFC4_f21C_f18_MEMBERS };
 #define Obj803FBF70_f4C_f238_MEMBERS \
     u8 p0[0x5E4]; \
     s32 f5E4; \
     f32 f5E8;
 struct Obj803FBF70_f4C_f238 { Obj803FBF70_f4C_f238_MEMBERS };
-#define Obj803FBF70_f4C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FBF70_f4C_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803FBF70_f4C_f21C { Obj803FBF70_f4C_f21C_MEMBERS };
-#define Obj803FBF70_f4C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FBF70_f4C_f21C_f18 { Obj803FBF70_f4C_f21C_f18_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -385,7 +278,7 @@ void *fn_8010F954(Obj803FBFC4 *arg0) {
     M2C_UNK fn_801C8D28(void*);
     M2C_UNK fn_8039E270(void*,void*);
     extern void *lbl_803FBFC4[];
-    Obj803FBFC4_f21C *table;
+    Obj803EC3F8 *table;
     u32 index;
     s32 value;
     T_fn_8010F954_entry *entry;
@@ -398,9 +291,9 @@ void *fn_8010F954(Obj803FBFC4 *arg0) {
     if(arg0->f21C==NULL) value=0;
     else {
     index=fn_801B2D10(arg0,0x43);
-    table=(Obj803FBFC4_f21C *)arg0->f21C;
+    table=arg0->f21C;
     if(index>=table->f18->f8) entry=0;
-    else entry=(T_fn_8010F954_entry *)((u8*)table->f1C+index*12);
+    else entry=(T_fn_8010F954_entry *)(table->f1C+index*12);
     if(entry) {
     if(entry->f9==0) value=0;
     else value=entry->f4;
@@ -505,8 +398,8 @@ void *fn_8010FC64(Obj803FBF70 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->f6C = 0;
     ((Obj80406E20V *)arg0->f4C)->m801BE074(0x19, 1, -1);
     fn_801A2CF0(GetFieldA8(),
-                arg0->f4C->f238->f5E4, 0,
-                arg0->f4C->f238->f5E8);
+                ((Obj803FBF70_f4C_f238 *)arg0->f4C->f238)->f5E4, 0,
+                ((Obj803FBF70_f4C_f238 *)arg0->f4C->f238)->f5E8);
     return arg0;
 }
 
@@ -535,7 +428,7 @@ void fn_8010FD84(Obj803FBF70 *arg0) {
     mgr = lbl_8056FF88;
     if ((mgr ? mgr->fA8 : 0) != 0) {
         fn_801A2FA0(mgr ? lbl_8056FF88->fA8 : 0,
-                    arg0->f4C->f238->f5E4);
+                    ((Obj803FBF70_f4C_f238 *)arg0->f4C->f238)->f5E4);
     }
     fn_80194C38((s32) arg0);
 }
@@ -573,7 +466,7 @@ void fn_8010FE50(Obj803FBF70 *arg0) {
     s32 index;
     s32 flag;
     T_fn_8010FE50_entry *entry;
-    Obj803FBF70_f4C_f21C *table;
+    Obj803EC3F8 *table;
     Obj803FBF70_f4C *obj;
     void *res;
 
@@ -604,7 +497,7 @@ void fn_8010FE50(Obj803FBF70 *arg0) {
                 arg0->f68 = lbl_805727B8;
                 arg0->f64++;
             } else {
-                obj = arg0->f4C;
+                obj = (Obj803FBF70_f4C *)arg0->f4C;
                 if (obj->f21C == NULL) {
                     value = 0;
                 } else {
@@ -613,7 +506,7 @@ void fn_8010FE50(Obj803FBF70 *arg0) {
                     if ((u32) index >= table->f18->f8) {
                         entry = 0;
                     } else {
-                        entry = (T_fn_8010FE50_entry *)((u8 *) table->f1C + index * 0xC);
+                        entry = (T_fn_8010FE50_entry *)(table->f1C + index * 0xC);
                     }
                     if (entry != NULL) {
                         if (entry->f9 == 0) {

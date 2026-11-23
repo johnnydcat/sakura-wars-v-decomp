@@ -1,12 +1,7 @@
 /* Functions from 0x800FD364 to 0x800FD7E8, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 /* structs of this unit (struct conversion, hgen) */
-/* Obj803F9AA0_f21C: object pointed to by Obj803F9AA0.f21C (pointee struct, s52) */
-typedef struct Obj803F9AA0_f21C {
-    u8 p0[0x18];
-    struct Obj803F9AA0_f21C_f18 *f18;
-    u8 *f1C;
-} Obj803F9AA0_f21C;
 /* Obj803F9A40: vtable lbl_803F9A40 (auto/text_800FD364.c) */
 typedef struct Obj803F9A40 {
     u8 p0[0x4C];
@@ -21,31 +16,16 @@ typedef struct Obj803F9A40 {
     u8 p14[0x20]; \
     u8 *f34; \
     u8 p38[0x1E4]; \
-    Obj803F9AA0_f21C *f21C; \
+    Obj803EC3F8 *f21C; \
     u8 p220[0x24C]; \
     struct S801B3040 *f46C; \
     u8 p470[0x5C]; \
     s32 f4CC;
 typedef struct Obj803F9AA0 { Obj803F9AA0_MEMBERS } Obj803F9AA0;
-/* Obj803DFE00: vtable lbl_803DFE00 (auto/text_80017464.c); ctor/dtor fn_800177AC, fn_800177E8; alloc size 0x34/0x38/0x40 (as in cls/Obj803DFE00.h; member types as this unit uses them) */
-typedef struct Obj803DFE00 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-} Obj803DFE00;
+#include "cls/Obj803DFE00.h"
 #include "cls/S801B3040.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct Obj803F9AA0_f21C_f18 Obj803F9AA0_f21C_f18;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_800FD468_ent T_fn_800FD468_ent;
@@ -53,10 +33,6 @@ typedef struct T_800FD364_5 T_800FD364_5;
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define Obj803F9AA0_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803F9AA0_f21C_f18 { Obj803F9AA0_f21C_f18_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0xBB4]; \
     struct T_lbl_8056FFBC_fBB4 *fBB4;
@@ -232,7 +208,7 @@ s32 fn_800FD468(Obj803F9AA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801B3A84(s32, s32);
     extern T_lbl_8056FF68 *lbl_8056FF68;
     S801B3040 *p;
-    Obj803F9AA0_f21C *tbl;
+    Obj803EC3F8 *tbl;
     u32 idx;
     s32 val;
     T_fn_800FD468_ent *ent;

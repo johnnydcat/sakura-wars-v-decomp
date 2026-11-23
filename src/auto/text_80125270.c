@@ -96,16 +96,10 @@ typedef struct TGetActorEffectId17888_owner { TGetActorEffectId17888_owner_MEMBE
     f32 f114[12]; \
     s32 f144;
 typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
-/* Obj80406E20_f21C: object pointed to by Obj80406E20.f21C (pointee struct, s52); merged with 3 other structs of this unit with a compatible layout (s52) */
-#define Obj80406E20_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj80406E20_f21C_f18 *f18; \
-    void *f1C;
-typedef struct Obj80406E20_f21C { Obj80406E20_f21C_MEMBERS } Obj80406E20_f21C;
 /* S_ActorSubResFDC48_80125270: first parameter of ActorSubResFDC48; merged with 2 other structs of this unit with a compatible layout (s52) */
 #define S_ActorSubResFDC48_80125270_MEMBERS \
     u8 p0[0x21C]; \
-    Obj80406E20_f21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_ActorSubResFDC48_80125270 { S_ActorSubResFDC48_80125270_MEMBERS } S_ActorSubResFDC48_80125270;
 /* S_MakeLast6108_80125270: first parameter of MakeLast6108 */
 #define S_MakeLast6108_80125270_MEMBERS \
@@ -163,12 +157,10 @@ typedef struct Obj803FE220 { Obj803FE220_MEMBERS } Obj803FE220;
     s32 f70;
 typedef struct Obj803FE278 { Obj803FE278_MEMBERS } Obj803FE278;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80406E20_f21C_f18 Obj80406E20_f21C_f18;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_lbl_8056FFBC_fBB4_f46C T_lbl_8056FFBC_fBB4_f46C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
 typedef struct T_GetActorAnimationA9B8_entry T_GetActorAnimationA9B8_entry;
@@ -178,10 +170,6 @@ typedef struct T_fn_80125000_obj T_fn_80125000_obj;
 typedef struct T_fn_801253E4_work T_fn_801253E4_work;
 typedef struct T_fn_80125AD8_entry T_fn_80125AD8_entry;
 typedef struct T_fn_80126108_obj T_fn_80126108_obj;
-#define Obj80406E20_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj80406E20_f21C_f18 { Obj80406E20_f21C_f18_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x60]; \
     struct T_lbl_8056FFBC_f60 *f60; \
@@ -210,13 +198,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FFBC_fBB4_f46C_MEMBERS \
-    u8 p0[0x278]; \
-    f32 f278; \
-    f32 f27C; \
-    f32 f280; \
-    f32 f284;
-struct T_lbl_8056FFBC_fBB4_f46C { T_lbl_8056FFBC_fBB4_f46C_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -367,10 +348,10 @@ extern "C" M2C_UNK fn_801B41DC(s32, s32);
 static inline void *GetActorAnimationA9B8(S_ActorSubResFDC48_80125270 *owner,s32 id,s32 variant) {
 if(!owner->f21C) return 0;
 u32 index=fn_801B2D10(owner,id);
-Obj80406E20_f21C *data=owner->f21C;
+Obj803EC3F8 *data=owner->f21C;
 void *entry;
 if(index>=data->f18->f8) entry=0;
-else entry=(u8*)data->f1C+index*12;
+else entry=data->f1C+index*12;
 if(entry) {
 if((u8)variant>=((T_GetActorAnimationA9B8_entry *)entry)->f8) return 0;
 return (u8*)((T_GetActorAnimationA9B8_entry *)entry)->f0+(u8)variant*40;
@@ -381,13 +362,13 @@ return 0;
 
 static inline s32 GetActorEffectId17888(void *owner, s32 id, u32 n) {
     u32 index;
-    Obj80406E20_f21C *data;
+    Obj803EC3F8 *data;
     void *entry;
     if (!((S_ActorSubResFDC48_80125270 *)owner)->f21C) return 0;
     index = fn_801B2D10(owner, id);
     data = ((S_ActorSubResFDC48_80125270 *)owner)->f21C;
     if (index >= data->f18->f8) entry = 0;
-    else entry = (u8 *)data->f1C + index * 12;
+    else entry = data->f1C + index * 12;
     if (entry) {
         if (((T_GetActorEffectId17888_entry *)entry)->f9 <= n) return 0;
         return ((T_GetActorEffectId17888_entry *)entry)->f4 + n * 12;
@@ -397,14 +378,14 @@ static inline s32 GetActorEffectId17888(void *owner, s32 id, u32 n) {
 
 static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_80125270 *owner, s32 id) {
     u32 fn_801B2D10(void *, s32);
-    Obj80406E20_f21C *table;
+    Obj803EC3F8 *table;
     void *entry;
     u32 index;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (u8 *)table->f1C + index * 12;
+    else entry = table->f1C + index * 12;
     if (entry) {
         if (((T_ActorSubResFDC48_entry *)entry)->f9 == 0) return 0;
         return ((T_ActorSubResFDC48_entry *)entry)->f4;
@@ -881,7 +862,7 @@ void fn_80125AD8(Obj803FE1C0 *arg0,s32 arg1) {
 
  void *manager; u32 value; u32 count; Obj80406E20 **table; u32 i;
  S801B444C *owner; Obj80406E20 *initialOwner; S801B3040 *effect;
- Obj80406E20_f21C *table2; void *entry; u32 type,index,kind; s32 key;
+ Obj803EC3F8 *table2; void *entry; u32 type,index,kind; s32 key;
  f32 height,d;
  if(arg1<0x2c || 0x30<arg1)return;
  count=lbl_8056FFBC->fBB0;
@@ -894,7 +875,7 @@ void fn_80125AD8(Obj803FE1C0 *arg0,s32 arg1) {
  else {
  index=fn_801B2D10(initialOwner,key);table2=initialOwner->f21C;
  if(index>=table2->f18->f8)entry=0;
- else entry=(u8*)table2->f1C+index*12;
+ else entry=table2->f1C+index*12;
  if(entry){if(((T_fn_80125AD8_entry *)entry)->f9==0)value=0;else value=((T_fn_80125AD8_entry *)entry)->f4;}else value=0;
  }
  fn_801AF97C(manager,0);
@@ -1229,7 +1210,7 @@ void fn_80127D18(M2C_UNK arg0, Vec4 *arg1) {
     Vec4 t;
     Vec4 o;
     Obj80406E20 *temp_r31;
-    T_lbl_8056FFBC_fBB4_f46C *temp_r30;
+    Obj80406808 *temp_r30;
 
     temp_r31 = lbl_8056FFBC->fBB4[0];
     temp_r30 = temp_r31->f46C;

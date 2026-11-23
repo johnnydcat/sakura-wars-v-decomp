@@ -3,34 +3,7 @@
 #include "cls/Obj80409F88.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803F7AB8: vtable lbl_803F7AB8 (auto/text_800EF448.cpp); ctor/dtor fn_800EFFD0; alloc size 0x74; base Obj80405854 (as in cls/Obj80406F80.h; member types as this unit uses them) */
-typedef struct Obj803F7AB8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    u32 f48;
-    struct Obj803F7AB8_f4C *f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    s32 f64;
-    void *f68;
-    void *f6C;
-    f32 f70;
-} Obj803F7AB8;
+#include "cls/Obj80406F80.h"
 #include "cls/Obj804070A8.h"
 #include "cls/Obj804013B8.h"
 #include "cpp/Obj80406E20.hpp"
@@ -101,7 +74,7 @@ typedef struct Obj803F7B0C {
     u8 p1B4[0x14];
     f32 f1C8;
     u8 p1CC[0x50];
-    struct Obj803F7B0C_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
     u8 p220[0x24];
     u8 f244[0x20];
     f32 f264;
@@ -115,11 +88,8 @@ typedef struct Obj803F7B0C {
 #include "cls/Obj80406808.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803F7B0C_f21C Obj803F7B0C_f21C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct Obj803F7AB8_f4C Obj803F7AB8_f4C;
-typedef struct Obj803F7B0C_f21C_f18 Obj803F7B0C_f21C_f18;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_800EF8B8_var_r3_2 T_fn_800EF8B8_var_r3_2;
@@ -142,11 +112,6 @@ typedef struct T_lbl_8056FFBC {
     u8 f228[0x18C];
     s32 f3B4;
 } T_lbl_8056FFBC;
-#define Obj803F7B0C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803F7B0C_f21C_f18 *f18; \
-    u8 *f1C;
-struct Obj803F7B0C_f21C { Obj803F7B0C_f21C_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     s32 f80; \
@@ -163,14 +128,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p40[0x200]; \
     s32 f240;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define Obj803F7AB8_f4C_MEMBERS \
-    u8 p0[0xAC]; \
-    s32 fAC;
-struct Obj803F7AB8_f4C { Obj803F7AB8_f4C_MEMBERS };
-#define Obj803F7B0C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803F7B0C_f21C_f18 { Obj803F7B0C_f21C_f18_MEMBERS };
 #define T_lbl_8056FF88_f9C_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -562,7 +519,7 @@ s32 projection;
     T800EF8B8_temp_r3_6 *temp_r3_4;
     T800EF8B8_temp_r3_6 *temp_r3_5;
     T800EF8B8_temp_r3_6 *temp_r3_6;
-    Obj803F7B0C_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     T_fn_800EF8B8_var_r3_2 *var_r3_2;
 
     fn_803ABC68(arg0);

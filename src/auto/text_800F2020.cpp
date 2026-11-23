@@ -11,8 +11,6 @@ extern "C" {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj80406F80_f4C Obj80406F80_f4C;
-typedef struct Obj80406F80_f4C_f21C Obj80406F80_f4C_f21C;
-typedef struct Obj80406F80_f4C_f21C_f18 Obj80406F80_f4C_f21C_f18;
 typedef struct Obj80406F80_f4C_f1A8 Obj80406F80_f4C_f1A8;
 typedef struct T_fn_800F206C_var_r3_2 T_fn_800F206C_var_r3_2;
 typedef struct T_fn_800F2194_arg0 T_fn_800F2194_arg0;
@@ -37,17 +35,8 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 pB4[0xF4]; \
     struct Obj80406F80_f4C_f1A8 *f1A8; \
     u8 p1AC[0x70]; \
-    struct Obj80406F80_f4C_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 struct Obj80406F80_f4C { Obj80406F80_f4C_MEMBERS };
-#define Obj80406F80_f4C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj80406F80_f4C_f21C_f18 *f18; \
-    void *f1C;
-struct Obj80406F80_f4C_f21C { Obj80406F80_f4C_f21C_MEMBERS };
-#define Obj80406F80_f4C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj80406F80_f4C_f21C_f18 { Obj80406F80_f4C_f21C_f18_MEMBERS };
 #define Obj80406F80_f4C_f1A8_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -397,7 +386,7 @@ void *fn_800F2414(Obj803F8540 *arg0,T_fn_800F2414_arg1 *arg1, s32 unused2, s32 u
     void fn_80198684(void);
     
     Obj80406F80_f4C *owner;
-    Obj80406F80_f4C_f21C *table;
+    Obj803EC3F8 *table;
     u32 index;
     s32 value;
     T_fn_800F2414_entry *entry;
@@ -412,7 +401,7 @@ void *fn_800F2414(Obj803F8540 *arg0,T_fn_800F2414_arg1 *arg1, s32 unused2, s32 u
     index=fn_801B2D10(owner,0x49);
     table=owner->f21C;
     if(index>=table->f18->f8) entry=0;
-    else entry=(T_fn_800F2414_entry *)((u8*)table->f1C+index*12);
+    else entry=(T_fn_800F2414_entry *)(table->f1C+index*12);
     if(entry) {
     if(entry->f9==0) value=0;
     else value=entry->f4;

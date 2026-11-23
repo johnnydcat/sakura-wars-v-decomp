@@ -7,7 +7,7 @@
 /* S_ActorSubResFDC48_800FD7E8: first parameter of ActorSubResFDC48 */
 #define S_ActorSubResFDC48_800FD7E8_MEMBERS \
     u8 p0[0x21C]; \
-    struct Obj803F9BE0_f4C_f21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_ActorSubResFDC48_800FD7E8 { S_ActorSubResFDC48_800FD7E8_MEMBERS } S_ActorSubResFDC48_800FD7E8;
 /* Obj803F9BE0: vtable lbl_803F9BE0 (auto/text_800FD7E8.c) */
 #define Obj803F9BE0_MEMBERS \
@@ -19,15 +19,11 @@ typedef struct Obj803F9BE0 { Obj803F9BE0_MEMBERS } Obj803F9BE0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F9C40_f8C Obj803F9C40_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803F9C40_f21C Obj803F9C40_f21C;
 typedef struct Obj803F9C40_f46C Obj803F9C40_f46C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct Obj803F9B88_f4C Obj803F9B88_f4C;
 typedef struct Obj803F9BE0_f4C Obj803F9BE0_f4C;
-typedef struct Obj803F9BE0_f4C_f21C Obj803F9BE0_f4C_f21C;
-typedef struct Obj803F9BE0_f4C_f21C_f18 Obj803F9BE0_f4C_f21C_f18;
-typedef struct Obj803F9C40_f21C_f18 Obj803F9C40_f21C_f18;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_ActorSubResFDC48_entry T_ActorSubResFDC48_entry;
 typedef struct T_fn_800FD840_var_r3_2 T_fn_800FD840_var_r3_2;
@@ -43,11 +39,6 @@ struct Obj803F9C40_f8C { Obj803F9C40_f8C_MEMBERS };
     u8 p14[0xB9C]; \
     u32 fBB0;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803F9C40_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803F9C40_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803F9C40_f21C { Obj803F9C40_f21C_MEMBERS };
 #define Obj803F9C40_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -70,19 +61,6 @@ struct Obj803F9B88_f4C { Obj803F9B88_f4C_MEMBERS };
     u8 p0[0x46C]; \
     s32 f46C;
 struct Obj803F9BE0_f4C { Obj803F9BE0_f4C_MEMBERS };
-#define Obj803F9BE0_f4C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803F9BE0_f4C_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803F9BE0_f4C_f21C { Obj803F9BE0_f4C_f21C_MEMBERS };
-#define Obj803F9BE0_f4C_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803F9BE0_f4C_f21C_f18 { Obj803F9BE0_f4C_f21C_f18_MEMBERS };
-#define Obj803F9C40_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803F9C40_f21C_f18 { Obj803F9C40_f21C_f18_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -236,14 +214,14 @@ M2C_UNK fn_801B3A84(s32, s32);
 
 static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_800FD7E8 *owner, s32 id) {
     u32 fn_801B2D10(void *, s32);
-    Obj803F9BE0_f4C_f21C *table;
+    Obj803EC3F8 *table;
     T_ActorSubResFDC48_entry *entry;
     u32 index;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = (T_ActorSubResFDC48_entry *)NULL;
-    else entry = (T_ActorSubResFDC48_entry *)((u8 *)table->f1C + index * 12);
+    else entry = (T_ActorSubResFDC48_entry *)(table->f1C + index * 12);
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;
@@ -284,7 +262,7 @@ s32 fn_800FD840(Obj803F9C40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r3;
     s32 var_r4;
     u32 temp_r3;
-    Obj803F9C40_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     T_fn_800FD840_var_r3_2 *var_r3_2;
     void *result;
 

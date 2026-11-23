@@ -1,46 +1,7 @@
 /* Functions from 0x801D9CC8 to 0x801DB44C, found by decomp-toolkit. */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj80408008: vtable lbl_80408008 (auto/text_801D9CC8.c); ctor/dtor fn_801D9CC8, fn_801D9DC4; alloc size 0xD4; base Obj803EAB08 (as in cls/Obj803EAB08.h; member types as this unit uses them) */
-typedef struct Obj80408008 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    u32 f48;
-    u32 f4C;
-    u32 f50;
-    u32 f54;
-    s32 f58;
-    s32 f5C;
-    u8 *f60;
-    u8 *f64;
-    void *f68;
-    void *f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    void *f7C;
-    s32 f80;
-    u16 f84;
-    u8 p86[0xA];
-    u8 f90;
-    u8 p91[0xF];
-    u8 fA0[0x34];
-} Obj80408008;
+#include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {

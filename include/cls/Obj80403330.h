@@ -17,7 +17,7 @@
     f32 f54; \
     void *f58; \
     u8 p5C[0x4]; \
-    void *f60; \
+    struct Obj80403330_f60 *f60; \
     s32 f64; \
     void *f68; \
     s32 f6C; \

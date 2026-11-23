@@ -125,52 +125,6 @@ void fn_80070F78(Obj803E7F80 *arg0, void *arg1) {
     }
 }
 
-/* Obj803E7F80Ex: Obj803E7F80 as this unit uses it (the header struct plus the members this unit accesses) */
-#define Obj803E7F80Ex_MEMBERS \
-    s32 f0; \
-    u32 f4; \
-    s32 f8; \
-    void *fC; \
-    void *f10; \
-    s32 f14; \
-    u32 f18; \
-    s32 f1C; \
-    f32 f20; \
-    void *f24; \
-    s32 f28; \
-    u8 p2C[0x8]; \
-    s32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    u32 f48; \
-    u32 f4C; \
-    u32 f50; \
-    u32 f54; \
-    s32 f58; \
-    s32 f5C; \
-    u8 *f60; \
-    u8 *f64; \
-    void *f68; \
-    void *f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    void *f7C; \
-    s32 f80; \
-    u16 f84; \
-    u8 p86[0xA]; \
-    u8 f90; \
-    u8 p91[0x3]; \
-    s32 f94; \
-    s32 f98; \
-    s32 f9C; \
-    s32 fA0; \
-    void **fA4; \
-    s32 fA8; \
-    s32 fAC;
-typedef struct Obj803E7F80Ex { Obj803E7F80Ex_MEMBERS } Obj803E7F80Ex;
 s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
     s32 fn_8000D7B8(s32);
     void **__construct_new_array(s32, void *, void *, s32, s32);
@@ -210,7 +164,7 @@ s32 fn_8007100C(Obj803E7F80 *arg0, void *arg1) {
         arg0->fA4 = (s32)arr;
         arg0->fAC += 10;
     }
-    p = &((Obj803E7F80Ex *)arg0)->fA4[arg0->fA8];
+    p = &((Obj803E7F80 *)arg0)->fA4_1[arg0->fA8];
     str = *p;
     if (str != NULL && --str->f8 == 0) fn_8037D0E8(str, 0);
     if (arg1 != NULL && *(s8 *)arg1 != 0) {
@@ -291,7 +245,7 @@ void fn_800712C0(Obj803E7F80 *arg0) {
     arg0->fA8 = 0;
 }
 
-s32 fn_80071328(Obj803E7F80Ex *arg0, u32 *arg1) {
+s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     s32 i;
@@ -326,11 +280,11 @@ s32 fn_80071328(Obj803E7F80Ex *arg0, u32 *arg1) {
     off += hdr[1] * 4;
     for (j = 0; j < hdr[1]; j++) {
         ((s32 *)(ent + n))[j] = off;
-        len = arg0->fA4[j] != NULL ? ((T_80070DA4_2 *)arg0->fA4[j])->f4 : 0;
-        src = ((u8 * *)arg0->fA4)[j];
+        len = arg0->fA4_1[j] != NULL ? ((T_80070DA4_2 *)arg0->fA4_1[j])->f4 : 0;
+        src = ((u8 * *)arg0->fA4_1)[j];
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
-        off += (((u8 **)arg0->fA4)[j] != NULL ? ((T_80070DA4_2 *)((u8 **)arg0->fA4)[j])->f4 : 0) + 1;
+        off += (((u8 **)arg0->fA4_1)[j] != NULL ? ((T_80070DA4_2 *)((u8 **)arg0->fA4_1)[j])->f4 : 0) + 1;
     }
     end = (off + 15) & ~15;
     for (i = off; i < end; i++) {

@@ -6,23 +6,12 @@
 
 extern "C" {
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803F94A4_f21C Obj803F94A4_f21C;
 typedef struct Obj803F94A4_f46C Obj803F94A4_f46C;
-typedef struct Obj803F94A4_f21C_f18 Obj803F94A4_f21C_f18;
 typedef struct T_fn_800FAAD8_var_r3 T_fn_800FAAD8_var_r3;
-#define Obj803F94A4_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803F94A4_f21C_f18 *f18; \
-    void *f1C;
-struct Obj803F94A4_f21C { Obj803F94A4_f21C_MEMBERS };
 #define Obj803F94A4_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
 struct Obj803F94A4_f46C { Obj803F94A4_f46C_MEMBERS };
-#define Obj803F94A4_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803F94A4_f21C_f18 { Obj803F94A4_f21C_f18_MEMBERS };
 #define T_fn_800FAAD8_var_r3_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -138,7 +127,7 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
-    Obj803F94A4_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     u32 temp_r3;
     s32 var_r4;
     void *var_r3;
@@ -153,11 +142,11 @@ void *fn_800FAAD8(Obj803F94A4 *arg0) {
         var_r4 = 0;
     } else {
         temp_r3 = fn_801B2D10(arg0, 0x43);
-        temp_r5 = (Obj803F94A4_f21C *)arg0->f21C;
+        temp_r5 = arg0->f21C;
         if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (u8 *) temp_r5->f1C + temp_r3 * 0xC;
+            var_r3 = temp_r5->f1C + temp_r3 * 0xC;
         }
         if (var_r3 != NULL) {
             if (((T_fn_800FAAD8_var_r3 *)var_r3)->f9 == 0) {

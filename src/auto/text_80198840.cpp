@@ -214,7 +214,7 @@ void fn_801989B0(Obj80405C20 *arg0) {
     if (!(arg0->f4&0x40000000) && !(arg0->f48&3)) {
         state=*fn_801C116C(arg0->f4C);
         if (state>=1 && state<=2) {
-            obj=(Obj80406808 *)arg0->f4C;
+            obj=arg0->f4C;
             x=obj->fEC;
             if (x!=0 || obj->fF4!=0) {
                 sign=x>>31;
@@ -224,7 +224,7 @@ void fn_801989B0(Obj80405C20 *arg0) {
                 sign=x>>31;
                 if (((sign ^ x) - sign)<0) obj->fF4 = 0;
                 else obj->fF4 = x/2;
-                flags=(Obj80406808 *)arg0->f4C;
+                flags=arg0->f4C;
                 flags->fA4|=0x02000000;
                 flags->fB0|=0x40;
             }
@@ -247,11 +247,11 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  void *value; T_fn_80198AD4_entry *entry; T_fn_80198AD4_table *table; S801B3040 *obj; T_fn_80198AD4_data *data;
  Obj80406808 *initial; void *check; Obj80406808 *actor;
  u32 index;
- initial=(Obj80406808 *)arg0->f4C;
+ initial=arg0->f4C;
  if(1.0f==((T_80198840_9 *)initial->f8C)->fC
  &&!lbl_8056FFBC->f88&&!lbl_8056FFBC->f48
  &&fn_801B3688(initial,0x2710)) {
- actor=(Obj80406808 *)arg0->f4C;
+ actor=arg0->f4C;
  data=(T_fn_80198AD4_data *)((void *)actor->f238);
  if(((f32 (*)(void *,f32))fn_8039E128)(actor,1.0f)<=data->f798) {
  obj=(S801B3040 *)arg0->f4C;
@@ -278,7 +278,7 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  }
  obj=(S801B3040 *)(fn_801B3700(arg0->f4C,value,0x37,0));
  if(obj) {
- fn_801B3040(obj,((Obj80406808 *)arg0->f4C)->f90,-1);
+ fn_801B3040(obj,arg0->f4C->f90,-1);
  fn_801B3630(obj,(s32)fn_80198CA4);
  }
  }

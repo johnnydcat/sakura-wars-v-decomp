@@ -2,13 +2,6 @@
 #include "common.h"
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
-/* structs of this unit (struct conversion, hgen) */
-/* Obj803FB2B8_f21C: object pointed to by Obj803FB2B8.f21C (pointee struct, s52) */
-#define Obj803FB2B8_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803FB2B8_f21C_f18 *f18; \
-    void *f1C;
-typedef struct Obj803FB2B8_f21C { Obj803FB2B8_f21C_MEMBERS } Obj803FB2B8_f21C;
 /* Obj803FB1F8: vtable lbl_803FB1F8 (auto/text_801078EC.c) */
 #define Obj803FB1F8_MEMBERS \
     u8 p0[0x4C]; \
@@ -23,7 +16,7 @@ typedef struct Obj803FB1F8 { Obj803FB1F8_MEMBERS } Obj803FB1F8;
     u8 p90[0x1C]; \
     u32 fAC; \
     u8 pB0[0x16C]; \
-    struct Obj803FB2B8_f21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x178]; \
     s32 *f398; \
     u8 p39C[0xD0]; \
@@ -33,7 +26,6 @@ typedef struct Obj803FB1F8 { Obj803FB1F8_MEMBERS } Obj803FB1F8;
 typedef struct Obj803FB2B8 { Obj803FB2B8_MEMBERS } Obj803FB2B8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FB2B8_f8C Obj803FB2B8_f8C;
-typedef struct Obj803FB2B8_f21C_f18 Obj803FB2B8_f21C_f18;
 typedef struct Obj803FB2B8_f46C Obj803FB2B8_f46C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
@@ -43,10 +35,6 @@ typedef struct T_fn_80107F04_actor T_fn_80107F04_actor;
     u8 p0[0x4]; \
     u32 f4;
 struct Obj803FB2B8_f8C { Obj803FB2B8_f8C_MEMBERS };
-#define Obj803FB2B8_f21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803FB2B8_f21C_f18 { Obj803FB2B8_f21C_f18_MEMBERS };
 #define Obj803FB2B8_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -224,7 +212,7 @@ s32 fn_80107938(Obj803FB2B8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r3;
     s32 var_r4;
     u32 temp_r3;
-    Obj803FB2B8_f21C *temp_r5;
+    Obj803EC3F8 *temp_r5;
     T_fn_80107938_var_r3_2 *var_r3_2;
     void *result;
 
