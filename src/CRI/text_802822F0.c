@@ -22,7 +22,8 @@ typedef struct S802822F0 { S802822F0_MEMBERS } S802822F0;
 typedef struct T_lbl_80415384 T_lbl_80415384;
 typedef struct T_fn_80282778_ret T_fn_80282778_ret;
 #define T_lbl_80415384_MEMBERS \
-    u8 p0[0xC]; \
+    void *f0; \
+    u8 f4[0x8];  /* trace event record handed to the tracer (f4..) */ \
     struct SFD_OBJ *fC; \
     u8 p10[0x8]; \
     const char *f18;
@@ -67,32 +68,32 @@ void fn_802822F0(S802822F0 *arg0) {
     arg0->f14 = 0;
 }
 
-typedef struct T_fn_80282314_deref_p {
-    u8 pad0[0x24];
-    void (*f24)(void *,u8 *);
-} T_fn_80282314_deref_p;
+typedef struct Str803D21A8 {
+    /* 0x000 */ char s0[0xD]; /* "before seeki" */
+    /* 0x00D */ char sD[0x13]; /* "after seeki" */
+} Str803D21A8;
 s32 fn_80282314(SFD_OBJ *arg0, s32 *arg1) {
- extern const char lbl_803D21A8[];
- extern u8 lbl_80415384[];
+ extern const Str803D21A8 lbl_803D21A8;
+ extern T_lbl_80415384 lbl_80415384;
  extern SFD_TRACER *lbl_8047726C[];
- void *p;
+ SFD_TRACER *p;
  *arg1=arg0->x2680;
  if(arg0->x2680==0) return 0;
  if(((u32)arg0->plyinf.nskippic)<arg0->x2698) {
  p=lbl_8047726C[0];
  if(p) {
- ((T_lbl_80415384 *)lbl_80415384)->fC=arg0;
- ((T_lbl_80415384 *)lbl_80415384)->f18=lbl_803D21A8;
- ((T_fn_80282314_deref_p *)(*(void **)p))->f24(p,lbl_80415384+4);
+ lbl_80415384.fC=arg0;
+ lbl_80415384.f18=lbl_803D21A8.s0;
+ p->vtbl->Trace(p,lbl_80415384.f4);
  }
  return 1;
  }
  if(((u32)arg0->plyinf.ndecpic)>=arg0->x2688) {
  p=lbl_8047726C[0];
  if(p) {
- ((T_lbl_80415384 *)lbl_80415384)->fC=arg0;
- ((T_lbl_80415384 *)lbl_80415384)->f18=lbl_803D21A8+13;
- ((T_fn_80282314_deref_p *)(*(void **)p))->f24(p,lbl_80415384+4);
+ lbl_80415384.fC=arg0;
+ lbl_80415384.f18=lbl_803D21A8.sD;
+ p->vtbl->Trace(p,lbl_80415384.f4);
  }
  return 1;
  }
@@ -878,5 +879,8 @@ s32 fn_80286368(void *arg0, s32 arg1, s32 *arg2);
 s32 fn_802863EC(void *arg0, s32 arg1, s32 *arg2);
 
 /* .rodata of this file (0x803D21A8-0x803D21C8), in ROM order; after the code so that the functions see only their extern declarations */
-const char lbl_803D21A8[0x20] = "before seeki\0after seeki\0\0\0\0\0\0\0";
+const Str803D21A8 lbl_803D21A8 = {
+    "before seeki",
+    "after seeki",
+};
 

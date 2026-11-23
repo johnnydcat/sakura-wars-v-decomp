@@ -368,11 +368,11 @@ s32 fn_8027E3D0(S8027E3D0 *arg0) {
 s32 SFD_SetCond(SFD_OBJ *arg0,s32 arg1,s32 arg2) {
  extern SFLIB_WORK lbl_80477270;
  s32 fn_80280CF4(s32,s32);
- void *obj; s32 i; s32 *p; s32 offset; s32 ok;
+ SFD_OBJ *obj; s32 i; s32 *p; s32 offset; s32 ok;
  if(!arg0) {
  offset=arg1*4; i=0; p=(s32*)(lbl_80477270.hn);
- do { obj=(void*)*p;
- if(SFLIB_CheckHn(obj)==0) { if(arg1==6 && arg2==1 && fn_80280CF4((s32)obj,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)obj,2)==0) ok=0; else ok=1; if(ok) M2C_FIELD(obj,s32*,offset+0xA1C)=arg2; }
+ do { obj=(SFD_OBJ *)*p;
+ if(SFLIB_CheckHn(obj)==0) { if(arg1==6 && arg2==1 && fn_80280CF4((s32)obj,3)==0) ok=0; else if(arg1==5 && arg2==1 && fn_80280CF4((s32)obj,2)==0) ok=0; else ok=1; if(ok) obj->cond[offset >> 2]=arg2; }
  i++; p++;
  } while(i<8);
  *(s32 *)((u8 *)lbl_80477270.cond + offset)=arg2;

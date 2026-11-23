@@ -625,6 +625,7 @@ void fn_800356D4(Obj803E5B20 *arg0) {
 void fn_8003595C(Obj803E5B20 *arg0);
 
 void fn_8003595C(Obj803E5B20 *arg0) {
+    Obj803E5B20_f70 *vObj803E5B20_f70;
 void *fn_8001FE80(void *,s32);
 void *fn_8036E988(void *);
 void fn_8036F290(void *,void *,u32);
@@ -636,7 +637,8 @@ u32 id;
 u32 entry;
 u32 index;
 void *allocated;
-((Obj803E5B20_f70 *)arg0->f70)->f44=arg0->f40;
+vObj803E5B20_f70 = (Obj803E5B20_f70 *)arg0->f70;
+vObj803E5B20_f70->f44=arg0->f40;
 obj=lbl_805709A0->f28;
 if(!obj) {
 table=arg0->f54;

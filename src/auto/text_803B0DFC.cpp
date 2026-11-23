@@ -423,6 +423,7 @@ ItemList *fn_803B10D4(Obj8043A088 *arg0, s32 arg1) {
 #pragma opt_strength_reduction reset
 
 void fn_803B1190(void *arg0) {
+    T_fn_803B1190_p *vfn_803B1190_p;
     struct List {
         u8 pad[0x4];
         u32 flags;
@@ -452,7 +453,8 @@ void fn_803B1190(void *arg0) {
                     if (!(((T_fn_803B1190_p *)p)->f4 & 0x40000000)) {
                         p->stop();
                     } else {
-                        ((T_fn_803B1190_p *)p)->f1C = one;
+                        vfn_803B1190_p = (T_fn_803B1190_p *)p;
+                        vfn_803B1190_p->f1C = one;
                     }
                 }
             }

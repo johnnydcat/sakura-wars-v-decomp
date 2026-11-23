@@ -54,7 +54,9 @@ s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_8007F3BC.c) ---- */
-extern const u32 lbl_803E8CC0[0x14];
+typedef struct { u32 a, b, c; } Ptmf_8007F3BC;
+typedef struct { u32 id; u32 name; Ptmf_8007F3BC fn; } Ent_8007F3BC;
+extern const Ent_8007F3BC lbl_803E8CC0[4];
 extern u32 lbl_803E8D10[0x10];
 
 static inline void PushIntArg8007EF44(T8007EF44_p *list, s32 v) {
@@ -417,8 +419,6 @@ void fn_8007F23C(Obj803E8D10 *arg0) {
 }
 
 /* ---- the file's data and static initialiser (merged from auto/text_8007F3BC.c) ---- */
-typedef struct { u32 a, b, c; } Ptmf_8007F3BC;
-typedef struct { u32 id; u32 name; Ptmf_8007F3BC fn; } Ent_8007F3BC;
 extern char lbl_8056F140[];
 extern char lbl_8056F148[];
 extern char lbl_8056F150[];
@@ -433,17 +433,17 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern void fn_800074F8();
 extern void fn_80093DC0();
-__declspec(section ".data") const u32 lbl_803E8CC0[0x14] = { 0x1, (u32)&lbl_8056F140, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056F148, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_8056F150, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056F158, 0x0, 0x0, 0x0 };
+__declspec(section ".data") const Ent_8007F3BC lbl_803E8CC0[4] = { { 0x1, (u32)&lbl_8056F140, { 0x0, 0x0, 0x0 } }, { 0x2, (u32)&lbl_8056F148, { 0x0, 0x0, 0x0 } }, { 0x3, (u32)&lbl_8056F150, { 0x0, 0x0, 0x0 } }, { 0x0, (u32)&lbl_8056F158, { 0x0, 0x0, 0x0 } } };
 u32 lbl_803E8D10[0x10] = { 0x0, 0x0, (u32)fn_8007E8BC, (u32)fn_80093E54, (u32)fn_803ABC64, (u32)fn_8007EC78, (u32)fn_803ABC6C, (u32)fn_8007ECA8, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_8007EF44, (u32)fn_80093DC0 };
 static Ptmf_8007F3BC lbl_803E8D50 = { 0x0, 0xFFFFFFFF, (u32)fn_8007F1E4 };
 static Ptmf_8007F3BC lbl_803E8D5C = { 0x0, 0xFFFFFFFF, (u32)fn_8007F210 };
 static Ptmf_8007F3BC lbl_803E8D68 = { 0x0, 0xFFFFFFFF, (u32)fn_8007F23C };
 extern const Pmf lbl_803C9750;
 void fn_8007F3BC(void) {
-    *(Pmf *)&((Ent_8007F3BC *)lbl_803E8CC0)[0].fn = *(Pmf *)&lbl_803E8D50;
-    *(Pmf *)&((Ent_8007F3BC *)lbl_803E8CC0)[1].fn = *(Pmf *)&lbl_803E8D5C;
-    *(Pmf *)&((Ent_8007F3BC *)lbl_803E8CC0)[2].fn = *(Pmf *)&lbl_803E8D68;
-    *(Pmf *)&((Ent_8007F3BC *)lbl_803E8CC0)[3].fn = lbl_803C9750;
+    *(Pmf *)&lbl_803E8CC0[0].fn = *(Pmf *)&lbl_803E8D50;
+    *(Pmf *)&lbl_803E8CC0[1].fn = *(Pmf *)&lbl_803E8D5C;
+    *(Pmf *)&lbl_803E8CC0[2].fn = *(Pmf *)&lbl_803E8D68;
+    *(Pmf *)&lbl_803E8CC0[3].fn = lbl_803C9750;
 }
 
 #pragma force_active on

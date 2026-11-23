@@ -22,8 +22,8 @@ s32 fn_800F0554(void);
 void fn_800FABB8(s32 arg0);
 void * fn_800FABF4(Obj803F94A4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_800FAC98(Obj803F94A4 *arg0, s32 arg1);
-s32 fn_800FADF8(void *arg0, s32 arg1);
-M2C_UNK fn_800FAE70(void *arg0, s32 arg1);
+s32 fn_800FADF8(Obj803F94A4 *arg0, s32 arg1);
+M2C_UNK fn_800FAE70(Obj80405854 *arg0, s32 arg1);
 void fn_800FAEE0(s32 arg0, s32 arg1);
 void fn_800FAEE8(s32 arg0);
 void fn_800FAEF0(s32 arg0);
@@ -220,15 +220,15 @@ void fn_800FAC98(Obj803F94A4 *arg0, s32 arg1) {
 }
 #pragma global_optimizer reset
 
-s32 fn_800FADF8(void *arg0, s32 arg1) {
+s32 fn_800FADF8(Obj803F94A4 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -238,14 +238,14 @@ s32 fn_800FADF8(void *arg0, s32 arg1) {
     return (s32)arg0;
 }
 
-M2C_UNK fn_800FAE70(void *arg0, s32 arg1) {
+M2C_UNK fn_800FAE70(Obj80405854 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_8019A2F0(&arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -257,8 +257,7 @@ M2C_UNK fn_800FAE70(void *arg0, s32 arg1) {
 }
 
 void fn_800FAEE0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_800FADF8(void *, s32);
-    fn_800FADF8((void *)(arg0 - 0x34), arg1);
+    fn_800FADF8((Obj803F94A4 *)(arg0 - 0x34), arg1);
 }
 
 void fn_800FAEE8(s32 arg0) {
@@ -267,7 +266,6 @@ void fn_800FAEE8(s32 arg0) {
 }
 
 void fn_800FAEF0(s32 arg0) {
-    M2C_UNK fn_800FAE70(void *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))fn_800FAE70)(arg0 - 0x34);
 }
 

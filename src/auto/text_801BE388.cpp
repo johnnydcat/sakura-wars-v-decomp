@@ -35,7 +35,9 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 struct S801BE6E0_f3D4 { S801BE6E0_f3D4_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50;
+    struct T_lbl_8056FFBC_f50 *f50; \
+    u8 p54[0x10]; \
+    S8019F284 f64;  /* the stage actor manager */
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x1D4]; \
@@ -298,7 +300,7 @@ static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     walk = base;
     i = 0;
     for (; i < count; walk++, i++) {
-        obj = (S801A67E0 *)fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *walk);
+        obj = (S801A67E0 *)fn_8019F284(&lbl_8056FFBC->f64, *walk);
         offset = obj->f8A + fn_80169618(((s32)lbl_8056FFBC->f50), obj->f94);
         height = obj->f84;
         total = fn_801C0C48(obj) + (height + offset);
@@ -315,7 +317,7 @@ static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     t = min - 1;
     x = t & ~(t >> 31);
     for (j = 0; j < count; j++) {
-        obj = (S801A67E0 *)fn_8019F284((u8 *) lbl_8056FFBC + 0x64, *base);
+        obj = (S801A67E0 *)fn_8019F284(&lbl_8056FFBC->f64, *base);
         obj->f98 -= x;
         base++;
     }
@@ -325,28 +327,28 @@ static inline void Body801C4808(S_Body801C4808_801BE388 *arg0) {
     st = fn_8019F8C0((u8 *)&arg0->f34);
     if (st == 13) {
         if (arg0->f48->f4E0 != 0) {
-            a = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 0x1388, 0);
-            b = (T_Body801C4808_b *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 1, 0);
+            a = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64, 0x1388, 0);
+            b = (T_Body801C4808_b *)fn_8019F2E8(&lbl_8056FFBC->f64, 1, 0);
         }
     } else if (st == 3) {
-        a = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 0x7530, 0);
-        b = (T_Body801C4808_b *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 1, 0);
+        a = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64, 0x7530, 0);
+        b = (T_Body801C4808_b *)fn_8019F2E8(&lbl_8056FFBC->f64, 1, 0);
     } else if (st == 16) {
-        a = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 0x4E39, 0);
-        b = (T_Body801C4808_b *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 1, 0);
+        a = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64, 0x4E39, 0);
+        b = (T_Body801C4808_b *)fn_8019F2E8(&lbl_8056FFBC->f64, 1, 0);
     } else if (st == 21) {
         if (arg0->f48->f4E0 != 0) {
-            a = (Obj80406E20 *)fn_8019F284((u8 *) lbl_8056FFBC + 0x64, arg0->f48->f354);
+            a = (Obj80406E20 *)fn_8019F284(&lbl_8056FFBC->f64, arg0->f48->f354);
         }
     } else if (st == 22) {
-        a = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 0xC351, 0);
+        a = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64, 0xC351, 0);
     } else if (st == 23) {
-        a = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 1, 0);
+        a = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64, 1, 0);
     } else if (st == 25) {
-        a = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 0x2729, 0);
-        b = (T_Body801C4808_b *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 1, 0);
+        a = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64, 0x2729, 0);
+        b = (T_Body801C4808_b *)fn_8019F2E8(&lbl_8056FFBC->f64, 1, 0);
     } else {
-        a = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 1, 0);
+        a = (Obj80406E20 *)fn_8019F2E8(&lbl_8056FFBC->f64, 1, 0);
     }
     if (a) a->f98 = 0;
     if (b) b->f98 = 0;

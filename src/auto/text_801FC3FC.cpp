@@ -314,12 +314,22 @@ typedef struct V_fn_801FC54C_arg0_f54 {
     f32 f124;
     u16 f128;
 } V_fn_801FC54C_arg0_f54;
+typedef struct Str803C8D50 {
+    /* 0x000 */ char s0[0x8]; /* "def+ADV" */
+    /* 0x008 */ char s8[0xE]; /* "ADV_CLICK.BFX" */
+    /* 0x016 */ char s16[0x17]; /* "Click Shape %d invalid" */
+    /* 0x02D */ char s2D[0x1A]; /* "Click CellId %d not Found" */
+    /* 0x047 */ char s47[0xF]; /* "Collision Full" */
+    /* 0x056 */ char s56[0x17]; /* "Collision %d not Found" */
+    /* 0x06D */ char s6D[0x5]; /* "Info" */
+    /* 0x072 */ char s72[0x16]; /* "FAIL INIT CURSOR" */
+} Str803C8D50;
 void fn_801FC54C(Obj80409DF0 *arg0) {
 void *fn_8001787C(s32);void *fn_8000D760(s32);
 void *fn_800B8218(void*,void*,const void*,const void*,s32);
 void *fn_800B8988(void*,void*);
 M2C_UNK fn_800B8A9C(void*,s32);M2C_UNK fn_800B8B6C(void*,f32);
-extern const char lbl_803C8D50[];
+extern const Str803C8D50 lbl_803C8D50;
 
 Obj803EC4D8 *p;
 s32 flags;
@@ -332,7 +342,7 @@ arg0->f18|=0x0ef08000;
 return;
 case 0:
 p=(Obj803EC4D8 *)fn_8001787C(0x5c);
-if(p)p=(Obj803EC4D8 *)fn_800B8218(p,arg0,lbl_803C8D50,lbl_803C8D50+8,1);
+if(p)p=(Obj803EC4D8 *)fn_800B8218(p,arg0,lbl_803C8D50.s0,lbl_803C8D50.s8,1);
 arg0->f50=(V_fn_801FC54C_arg0_f50 *)p;
 arg0->f4C++;
 case 1:
@@ -402,10 +412,10 @@ arg0->f4=(arg0->f4&~0x40)|0x80;
 s32 fn_801FC84C(Obj80409DF0 *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void fn_800179FC(void *, const char *, ...);
     extern const s32 lbl_803C8D28[];
-    extern const char lbl_803C8D50[];
+    extern const Str803C8D50 lbl_803C8D50;
 
     if (arg1 < 0 || (u32)arg1 >= 10) {
-        fn_800179FC(arg0, lbl_803C8D50 + 0x16, arg1);
+        fn_800179FC(arg0, lbl_803C8D50.s16, arg1);
         arg1 = 0;
     }
     return lbl_803C8D28[arg1];
@@ -577,7 +587,7 @@ typedef union { u64 v; Pair801FDDD4 i; } Value801FDDD4;
 
 void fn_801FCCDC(Table801FCCDC *arg0, s32 arg1, s16 arg2) {
     void fn_800179FC(void *, const char *, ...);
-    extern const char lbl_803C8D50[];
+    extern const Str803C8D50 lbl_803C8D50;
     s32 i;
 
     for (i = 0; i < arg0->count; i++) {
@@ -587,7 +597,7 @@ void fn_801FCCDC(Table801FCCDC *arg0, s32 arg1, s16 arg2) {
         }
     }
     if (arg0->count >= 0x40) {
-        fn_800179FC(arg0, lbl_803C8D50 + 0x47);
+        fn_800179FC(arg0, lbl_803C8D50.s47);
         return;
     }
     arg0->entries[arg0->count].id = arg1;
@@ -621,7 +631,7 @@ typedef struct V_fn_801FCE08_arg0_i_8 {
 } V_fn_801FCE08_arg0_i_8;
 void fn_801FCE08(Obj80409E40 *arg0, s32 arg1, s32 arg2) {
     void fn_800179FC(void *, const char *, ...);
-    extern const char lbl_803C8D50[];
+    extern const Str803C8D50 lbl_803C8D50;
     s32 i;
 
     for (i = 0; i < arg0->fE8; i++) {
@@ -630,12 +640,12 @@ void fn_801FCE08(Obj80409E40 *arg0, s32 arg1, s32 arg2) {
             return;
         }
     }
-    fn_800179FC(arg0, lbl_803C8D50 + 0x56, arg1, lbl_803C8D50);
+    fn_800179FC(arg0, lbl_803C8D50.s56, arg1, lbl_803C8D50.s0);
 }
 
 s32 fn_801FCE64(Obj80409E40 *arg0, s32 arg1) {
     void fn_800179FC(void *, const char *, ...);
-    extern const char lbl_803C8D50[];
+    extern const Str803C8D50 lbl_803C8D50;
     s32 i;
 
     for (i = 0; i < arg0->fE8; i++) {
@@ -643,7 +653,7 @@ s32 fn_801FCE64(Obj80409E40 *arg0, s32 arg1) {
             return ((V_fn_801FCE08_arg0_i_8 *)((u8 *) arg0 + i * 8))->fF0;
         }
     }
-    fn_800179FC(arg0, lbl_803C8D50 + 0x56, arg1, lbl_803C8D50);
+    fn_800179FC(arg0, lbl_803C8D50.s56, arg1, lbl_803C8D50.s0);
     return 0;
 }
 
@@ -946,7 +956,7 @@ typedef struct T_fn_801FD6E0_ptr {
     s32 fF0;
 } T_fn_801FD6E0_ptr;
 void fn_801FD6E0(Obj80409DB0 *arg0, void *arg1, s8 *arg2) {
-    extern const char lbl_803C8D50[];
+    extern const Str803C8D50 lbl_803C8D50;
     const s8 *name;
     T_fn_801FD6E0_ptr *ptr;
     u8 *root;
@@ -968,7 +978,7 @@ void fn_801FD6E0(Obj80409DB0 *arg0, void *arg1, s8 *arg2) {
     PushIntArg801FD(root, arg0->f4 & 0xFF00);
     i = 0;
     if (arg0->fE8 > 0) {
-        name = (const s8 *)(lbl_803C8D50 + 0x6D);
+        name = (const s8 *)(lbl_803C8D50.s6D);
         for (ptr = (T_fn_801FD6E0_ptr *)((u8 *)arg0); i < arg0->fE8; ptr = (T_fn_801FD6E0_ptr *)(ptr->f8), i++) {
             entry = (u8 *)PushStringArg801FD(root, name);
             PushIntArg801FD(entry, ptr->fEC);
@@ -984,7 +994,7 @@ void fn_801FDCA0(Obj80409E28 *arg0) {
     void fn_800179FC(void *, const char *, ...);
     s32 fn_80095D1C(s32);
     void *fn_80082EB8(void *, void *, s32);
-    extern const char lbl_803C8D50[];
+    extern const Str803C8D50 lbl_803C8D50;
     s32 spC;
     s32 sp8;
     Obj80409DF0 *p;
@@ -1008,7 +1018,7 @@ void fn_801FDCA0(Obj80409E28 *arg0) {
         flags = arg0->f94->f4;
         if (!(flags & 0x80000000)) {
             if (flags & 0x40000000) {
-                fn_800179FC(arg0, lbl_803C8D50 + 0x72);
+                fn_800179FC(arg0, lbl_803C8D50.s72);
                 spC = -1;
                 fn_8009429C(arg0, &spC);
             }
@@ -1039,7 +1049,7 @@ void fn_801FDDD4(Obj80409E40 *arg0) {
     u64 fn_803AD888(Pair801FDDD4 *, const char *);
     s32 fn_803AD36C(Pair801FDDD4 *);
     void fn_8009429C(void *, s32 *);
-    extern const char lbl_803C8D50[];
+    extern const Str803C8D50 lbl_803C8D50;
     Pair801FDDD4 src;
     Pair801FDDD4 x;
     Pair801FDDD4 y;
@@ -1114,8 +1124,8 @@ void fn_801FDDD4(Obj80409E40 *arg0) {
     t21.v = fn_803AD394(&x);
     arg0->f4 |= (u16)t21.i.lo;
     arg0->fE8 = 0;
-    for (t22.v = fn_803AD6E0(&src, lbl_803C8D50 + 0x6D, 0), x = t22.i; fn_803AD36C(&x) != 0xC0;
-         t29.v = fn_803AD888(&x, lbl_803C8D50 + 0x6D), x = t29.i) {
+    for (t22.v = fn_803AD6E0(&src, lbl_803C8D50.s6D, 0), x = t22.i; fn_803AD36C(&x) != 0xC0;
+         t29.v = fn_803AD888(&x, lbl_803C8D50.s6D), x = t29.i) {
         t23.v = fn_803AD5E0(&x, 0); y = t23.i;
         t24.v = fn_803AD394(&y);
         ((T_fn_801FD6E0_ptr *)((u8 *)arg0 + arg0->fE8 * 8))->fEC = t24.i.lo;
@@ -1307,14 +1317,15 @@ __declspec(section ".ctors") static void (*const lbl_803B3174)(void) = (void (*)
 #pragma force_active reset
 
 extern const s32 lbl_803C8D28[10] = { 0, 0, 1, 2, 3, 4, 5, 8, 7, 6 };
-extern const char lbl_803C8D50[136] = 
-    "def+ADV\0"
-    "ADV_CLICK.BFX\0"
-    "Click Shape %d invalid\0"
-    "Click CellId %d not Found\0"
-    "Collision Full\0"
-    "Collision %d not Found\0"
-    "Info\0"
-    "FAIL INIT CURSOR\0\0\0\0\0";
+extern const Str803C8D50 lbl_803C8D50 = {
+    "def+ADV",
+    "ADV_CLICK.BFX",
+    "Click Shape %d invalid",
+    "Click CellId %d not Found",
+    "Collision Full",
+    "Collision %d not Found",
+    "Info",
+    "FAIL INIT CURSOR",
+};
 
 } /* extern "C" */

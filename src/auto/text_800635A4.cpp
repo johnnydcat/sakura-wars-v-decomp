@@ -157,6 +157,7 @@ typedef struct T_fn_80063770_arg0 {
     volatile u32 f38;
 } T_fn_80063770_arg0;
 void fn_80063770(Obj803E70F0 *arg0) {
+    T_fn_80063770_arg0 *vfn_80063770_arg0;
     Obj803E71D0 *temp_r31;
     Obj803E71D0_f38 *temp_r3;
     Obj803E71D0V *temp_r3_2;
@@ -185,7 +186,8 @@ void fn_80063770(Obj803E70F0 *arg0) {
     temp_r4 = arg0->f38;
     temp_r3_2 = (Obj803E71D0V *)(temp_r4->f4);
     if (temp_r3_2 != NULL) {
-        temp_r5 = (Obj803E71D0_f38 *)((T_fn_80063770_arg0 *)arg0)->f38; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        vfn_80063770_arg0 = (T_fn_80063770_arg0 *)arg0;
+        temp_r5 = (Obj803E71D0_f38 *)vfn_80063770_arg0->f38; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         if (temp_r5->f38 == 0
             && temp_r4->f48 != 0
             && ((s32)temp_r5->f28) != 0
@@ -249,7 +251,9 @@ typedef struct T_fn_80063A78_f38 {
     Obj803E71D0V * f8;
 } T_fn_80063A78_f38;
 void fn_80063A78(Obj803E71D0V *arg0) {
-    ((T_fn_80063A78_f38 *)((Obj803E71D0 *)arg0)->f38)->f8 = arg0;
+    Obj803E71D0 *vObj803E71D0;
+    vObj803E71D0 = (Obj803E71D0 *)arg0;
+    ((T_fn_80063A78_f38 *)vObj803E71D0->f38)->f8 = arg0;
     arg0->m80063A90();
 }
 

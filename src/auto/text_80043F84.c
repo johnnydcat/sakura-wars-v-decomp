@@ -160,13 +160,15 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
 void fn_800233D8(void);
 
 void *fn_80043F84(Obj803E5F38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    Obj803E5F78 *vObj803E5F78;
     void *fn_80022978();
     void fn_80044504(Obj803E5F38 *);
 
     u32 raw;
 
     fn_80022978(arg0);
-    ((Obj803E5F78 *)arg0)->f4 = lbl_803E5F38;
+    vObj803E5F78 = (Obj803E5F78 *)arg0;
+    vObj803E5F78->f4 = lbl_803E5F38;
     raw = **arg0->f2C;
     if (((raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
         arg0->f0 |= 0x40000000;
@@ -246,6 +248,7 @@ typedef struct V_fn_80044218_arg0_key {
     u32 f1C;
 } V_fn_80044218_arg0_key;
 void fn_80044218(Unk80044218 *arg0, f32 farg0) {
+    Obj803E5F38 *vObj803E5F38;
 void fn_80044504(Obj803E5F38 *);
 s32 fn_80381544(f32);
 M2C_UNK fn_803A1308(void *,void *,void *);
@@ -271,7 +274,8 @@ if((__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))==0) {
 { xv=arg0->end[0];yv=arg0->end[1];zv=arg0->end[2];wv=arg0->end[3]; arg0->current[0]=xv;arg0->current[1]=yv;arg0->current[2]=zv;arg0->current[3]=wv; } goto integrate;
 }
 arg0->elapsed-=arg0->duration;
-n=**((Obj803E5F38 *)arg0)->f2C;
+vObj803E5F38 = (Obj803E5F38 *)arg0;
+n=**vObj803E5F38->f2C;
 if(arg0->index==(__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))-1) arg0->index=0;
 else arg0->index++;
 if(start==arg0->index) { arg0->flags|=0x40000000; return; }
@@ -320,6 +324,7 @@ void fn_800444D0(Obj803E5F38 *arg0, s32 arg1) {
 
 void fn_80044504(Obj803E5F38 *arg0);
 void fn_80044504(Obj803E5F38 *arg0) {
+    T_80043F84_7 *v80043F84_7;
 
     T_fn_80044504_data *data;
     T_fn_80044504_header *header;
@@ -332,7 +337,8 @@ void fn_80044504(Obj803E5F38 *arg0) {
     arg0->f58 = arg0->f68;
     arg0->f5C = arg0->f6C;
     arr = header->f4;
-    arg0->f74 = ((T_80043F84_7 *)arr[arg0->f70])->f4;
+    v80043F84_7 = (T_80043F84_7 *)arr[arg0->f70];
+    arg0->f74 = v80043F84_7->f4;
     arg0->f78 = SwapF32p_8004747C(&arg0->f74->f10);
     SetVec4_80031B38((Obj803E5F38 *)(&arg0->f60),
                      SwapF32p_8004747C(&arg0->f74->f0),

@@ -1061,9 +1061,9 @@ arg0->f50+=arg1;
 }
 fn_80165394(arg0->f60[idx*2],10,0.0f,0,-1,0.0f);
 fn_80165394(arg0->f60[arg0->f50*2+1],5,0.0f,0,-1,0.0f);
-offset=old*8; pair=old*2; obj=(Obj803EC4D8 *)((*(Obj80403420 **)((u8 *)arg0->f60 + offset)));fn_800B8A9C(obj,0);
+offset=old*8; pair=old*2; obj=(Obj803EC4D8 *)((arg0->f60[offset >> 2]));fn_800B8A9C(obj,0);
 fn_80165600((*(Obj80403420 **)((u8 *)arg0->f60 + offset)),0,obj->f124);
-offset=(pair+1)*4; obj=(Obj803EC4D8 *)((*(Obj80403420 **)((u8 *)arg0->f60 + offset)));fn_800B8A9C(obj,3);
+offset=(pair+1)*4; obj=(Obj803EC4D8 *)((arg0->f60[offset >> 2]));fn_800B8A9C(obj,3);
 fn_80165600((*(Obj80403420 **)((u8 *)arg0->f60 + offset)),3,obj->f124);
 fn_801A1818(5,0,1,-1,0.0f);return arg0->f50;
 }
@@ -1080,7 +1080,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 struct {s32 a;f32 b,c,d,e,f;} params;
 s32 state=arg0->f50;
 S801A67E0 *scene;
-s32 count,offset;
+s32 count;
 Obj80401CA0 *p;
 s32 i;
 f32 one,zero,duration;
@@ -1108,21 +1108,21 @@ case 3:case 4:case 6:case 7:
 count=fn_8014E7C0(arg0);
 duration=1.0f;zero=0.0f;one=5.0f;
 p=arg0;
-for(i=0,offset=0;i<count;offset+=4,i++){
+for(i=0;i<count;i++){
 s32 selected=arg0->f50;
 s32 pair=selected*2;
 if(i==pair || i==pair+1){
 f32 end,v,start;
 v=duration/fn_80381560(selected+2);
 end=arg0->f1B4[0];
-start=(*(Obj80403420 **)((u8 *)arg0->f60 + offset))->fA0;
+start=(arg0->f60[i])->fA0;
 params.e=start;
 params.b=zero;params.a=1;params.f=end;params.c=v;params.d=one;
-fn_8037EDD0(&(*(Obj80403420 **)((u8 *)arg0->f60 + offset))->f184,&params,24);
+fn_8037EDD0(&(arg0->f60[i])->f184,&params,24);
 }else if(i%2==0){
-fn_80165394((*(Obj80403420 **)((u8 *)arg0->f60 + offset)),2,0.0f,1,-1,0.0f);
+fn_80165394((arg0->f60[i]),2,0.0f,1,-1,0.0f);
 }else{
-Obj80403420 *obj =(*(Obj80403420 **)((u8 *)arg0->f60 + offset));
+Obj80403420 *obj =(arg0->f60[i]);
 s32 motion=6;
 if(p->f194[0]==2)motion=7;
 fn_80165394(obj,motion,0.0f,1,-1,0.0f);
@@ -1146,7 +1146,7 @@ void fn_8014E30C(Obj80401CA0 *arg0) {
 
  struct { s32 a; f32 b,c,d,e,f; } params;
  s32 state = arg0->f50;
- s32 count, offset;
+ s32 count;
  Obj80401CA0 *p;
  s32 i;
  f32 zero, duration;
@@ -1163,23 +1163,23 @@ void fn_8014E30C(Obj80401CA0 *arg0) {
  duration = 1.0f;
  zero = 0.0f;
  p = arg0;
- for (i = 0, offset = 0; i < count; offset += 4, i++) {
+ for (i = 0; i < count; i++) {
   if (i == arg0->f50*2 || i == arg0->f50*2 + 1) {
    f32 end, v, start;
    v = duration / fn_80381560(arg0->f50 + 2);
    end = arg0->f1B4[arg0->f50];
-   start = (*(Obj80403420 **)((u8 *)arg0->f60 + offset))->fA0;
+   start = (arg0->f60[i])->fA0;
    params.e = start;
    params.b = zero;
    params.a = 1;
    params.f = end;
    params.c = v;
    params.d = zero;
-   fn_8037EDD0(&(*(Obj80403420 **)((u8 *)arg0->f60 + offset))->f184, &params, 24);
+   fn_8037EDD0(&(arg0->f60[i])->f184, &params, 24);
   } else if (i % 2 == 0) {
-   fn_801654C8((*(Obj80403420 **)((u8 *)arg0->f60 + offset)), 0, 0, 5.0f, 0.0f, 0.0f);
+   fn_801654C8((arg0->f60[i]), 0, 0, 5.0f, 0.0f, 0.0f);
   } else {
-   Obj80403420 *obj = (*(Obj80403420 **)((u8 *)arg0->f60 + offset));
+   Obj80403420 *obj = (arg0->f60[i]);
    s32 motion = 3;
    if (p->f194[0] == 2) motion = 4;
    fn_801654C8(obj, motion, 0, 5.0f, 0.0f, 0.0f);

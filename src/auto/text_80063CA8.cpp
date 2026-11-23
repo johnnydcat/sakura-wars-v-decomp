@@ -281,8 +281,8 @@ void *fn_8006418C(Obj803E71D0 *arg0, s32 arg1) {
 
 
 void fn_800641FC(Obj803E71D0 *arg0) {
-    Obj803E71D0V *child;
-    Obj803E71D0V *next;
+    Obj803E71D0 *child;
+    Obj803E71D0 *next;
     Obj803E71D0 *p;
 
     if (arg0->f38->f4 == arg0) {
@@ -298,9 +298,9 @@ void fn_800641FC(Obj803E71D0 *arg0) {
             }
         }
     }
-    for (child = ((Obj803E71D0V*)arg0->fE4); child != NULL; child = next) {
-        next = ((Obj803E71D0V*)((Obj803E71D0 *)child)->fEC);
-        child->m800074F8();
+    for (child = arg0->fE4; child != NULL; child = next) {
+        next = child->fEC;
+        ((Obj803E71D0V *)child)->m800074F8();
     }
     if (arg0->f34 != 0) {
         p = arg0->fE0;

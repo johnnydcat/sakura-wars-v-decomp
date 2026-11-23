@@ -526,6 +526,7 @@ void fn_80196A94(ActorVt *arg0) { Obj803EC3F8 *obj = (Obj803EC3F8 *)arg0;
 }
 
 void fn_80196AF4(Obj80405B68 *arg0,s32 arg1) {
+    Obj80406E20 *vObj80406E20;
 void fn_801977C8(void);
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
 Ret801C8D28 fn_801C8D28(void*); void fn_801CBC9C(void*,const void*);
@@ -617,7 +618,7 @@ if(sound>=0){fn_8019ECE0(lbl_8056FFC8->f64,sound,0,-1.0f);arg0->f64=1;}}
 if((void *)((Obj80406E20 *)arg0->f4C)->f39C){
 p=(Obj80439240 *)arg0->f68;if(p){ActorDelete96AF4((Obj803DFE00V *)p);arg0->f68=0;}
 p=(Obj80439240 *)fn_8000D760(0x150);if(p)p=(Obj80439240 *)fn_8036A790(p);arg0->f68=p;
-if(p){resource=(Obj80406E20_f398 *)((Obj80406E20 *)arg0->f4C)->f39C;if(resource)fn_8036AE90(p,resource->f0);}
+if(p){vObj80406E20 = (Obj80406E20 *)arg0->f4C; resource=(Obj80406E20_f398 *)vObj80406E20->f39C;if(resource)fn_8036AE90(p,resource->f0);}
 }
 }
 
@@ -745,6 +746,7 @@ static inline u32 GetCount977C8(S_GetCount977C8_801963BC *mgr) {
     return mgr->f3B4;
 }
 void fn_801977C8(void) {
+    T_801963BC_15 *v801963BC_15;
     extern S_GetCount977C8_801963BC *lbl_8056FFBC;
     u32 n;
     void **list;
@@ -753,7 +755,8 @@ void fn_801977C8(void) {
     list = (void **) (lbl_8056FFBC->f228);
     n = GetCount977C8(lbl_8056FFBC);
     for (i = 0; i < n; i++) {
-        ((T_801963BC_15 *)list[i])->fA4 &= ~0x01000000;
+        v801963BC_15 = (T_801963BC_15 *)list[i];
+        v801963BC_15->fA4 &= ~0x01000000;
     }
 }
 

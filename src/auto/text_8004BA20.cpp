@@ -138,11 +138,13 @@ s32 fn_8004BB68(void) {
 }
 
 void fn_8004BB70(Obj803E64F8 *arg0) {
+    Obj803E64F8_f30 *vObj803E64F8_f30;
     s32 fn_80022E70(void *);
 
     arg0->f30 = (S80022E70 *)arg0->f1C;
     while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
-        arg0->f30 = (S80022E70 *)((Obj803E64F8_f30 *)arg0->f30)->f1C;
+        vObj803E64F8_f30 = (Obj803E64F8_f30 *)arg0->f30;
+        arg0->f30 = (S80022E70 *)vObj803E64F8_f30->f1C;
     }
     if (arg0->f30 != NULL) {
         arg0->f0 = (s32) (arg0->f0 | 0x10000000);

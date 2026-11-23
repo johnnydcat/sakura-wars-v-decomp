@@ -118,7 +118,12 @@ extern const f32 lbl_80573310;
 extern const f32 lbl_80573314;
 extern const f32 lbl_80573318;
 extern Obj80405310 *lbl_8056FF40;
-extern const char lbl_803C21B0[];
+typedef struct Str803C21B0 {
+    /* 0x000 */ char s0[0x1B]; /* "[SLG][PadSys] Initialized." */
+    /* 0x01B */ char s1B[0x2D]; /* "[Error][SLG][PadSys] Fail in initialization." */
+    /* 0x048 */ char s48[0x18]; /* "[SLG][PadSys] Release." */
+} Str803C21B0;
+extern const Str803C21B0 lbl_803C21B0;
 s32 fn_801C128C(void *);
 
 s32 fn_80188764(void);
@@ -177,6 +182,7 @@ typedef struct T_fn_80187CF0_p {
     u64 f148;
 } T_fn_80187CF0_p;
 void *fn_80187CF0(Obj80405310 *arg0,void *arg1,void *arg2) {
+    T_fn_80187CF0_p *vfn_80187CF0_p;
 M2C_UNK fn_800177E8(void *,s32);
 M2C_UNK fn_8019A248(s32,s32);
 void *fn_8000D760(s32);
@@ -210,54 +216,66 @@ p->f98=0;
 p->f9A=0;
 p->f9C=0;
 p->f9E=64;
-((T_fn_80187CF0_p *)p)->fA0=(u64)8<<32;
-((T_fn_80187CF0_p *)p)->fA8=(u64)4<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->fA0=(u64)8<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->fA8=(u64)4<<32;
 p=arg0->f4C;
 p->f70=0;
 p->f72=0;
 p->f74=0;
 p->f76=64;
-((T_fn_80187CF0_p *)p)->f78=(u64)1<<32;
-((T_fn_80187CF0_p *)p)->f80=(u64)2<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->f78=(u64)1<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->f80=(u64)2<<32;
 p=arg0->f4C;
 p->fE8=0;
 p->fEA=0;
 p->fEC=0;
 p->fEE=64;
-((T_fn_80187CF0_p *)p)->fF0=(u64)8<<32;
-((T_fn_80187CF0_p *)p)->fF8=(u64)4<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->fF0=(u64)8<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->fF8=(u64)4<<32;
 p=arg0->f4C;
 p->fC0=0;
 p->fC2=0;
 p->fC4=0;
 p->fC6=64;
-((T_fn_80187CF0_p *)p)->fC8=(u64)1<<32;
-((T_fn_80187CF0_p *)p)->fD0=(u64)2<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->fC8=(u64)1<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->fD0=(u64)2<<32;
 p=arg0->f4C;
 p->f138=0;
 p->f13A=0;
 p->f13C=0;
 p->f13E=64;
-((T_fn_80187CF0_p *)p)->f140=(u64)128<<32;
-((T_fn_80187CF0_p *)p)->f148=(u64)64<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->f140=(u64)128<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->f148=(u64)64<<32;
 p=arg0->f4C;
 p->f110=0;
 p->f112=0;
 p->f114=0;
 p->f116=64;
-((T_fn_80187CF0_p *)p)->f118=(u64)16<<32;
-((T_fn_80187CF0_p *)p)->f120=(u64)32<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->f118=(u64)16<<32;
+vfn_80187CF0_p = (T_fn_80187CF0_p *)p;
+vfn_80187CF0_p->f120=(u64)32<<32;
 arg0->f4C->f2C=lbl_80573318;
-fn_8000ECA8(lbl_803C21B0);
+fn_8000ECA8(lbl_803C21B0.s0);
 return arg0;
 }
-fn_8000ED4C((char*)lbl_803C21B0+0x1B);
+fn_8000ED4C((char *)lbl_803C21B0.s1B);
 return arg0;
 }
 
 void fn_80187F24(Obj80405310 *arg0) {
     extern Obj80405310 *lbl_8056FF40;
-    extern const char lbl_803C21B0[];
+    extern const Str803C21B0 lbl_803C21B0;
     Obj803DFE00V *owned;
 
     owned = ((Obj803DFE00V *)arg0->f4C);
@@ -267,7 +285,7 @@ void fn_80187F24(Obj80405310 *arg0) {
     }
     arg0->f48 = 0;
     lbl_8056FF40 = 0;
-    fn_8000ECA8(lbl_803C21B0 + 0x48);
+    fn_8000ECA8(lbl_803C21B0.s48);
     arg0->f18 |= 0x80000000;
 }
 
@@ -707,6 +725,10 @@ extern const f32 lbl_80573318 = 2.0f;
 extern const f32 lbl_8057331C = 10430.378f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const char lbl_803C21B0[96] = "[SLG][PadSys] Initialized.\000[Error][SLG][PadSys] Fail in initialization.\000[SLG][PadSys] Release.";
+extern const Str803C21B0 lbl_803C21B0 = {
+    "[SLG][PadSys] Initialized.",
+    "[Error][SLG][PadSys] Fail in initialization.",
+    "[SLG][PadSys] Release.",
+};
 
 } /* extern "C" */

@@ -1,5 +1,6 @@
 /* Functions from 0x800F1AC0 to 0x800F1BF4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 
 extern void *lbl_803F81E0[];
 
@@ -78,10 +79,12 @@ s32 fn_800F1B04(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
+    Obj80406E20 *self = (Obj80406E20 *)arg0;
+
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *) arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_80174E6C(&self->f2E0, -1);
+            fn_8019A2F0(&self->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {

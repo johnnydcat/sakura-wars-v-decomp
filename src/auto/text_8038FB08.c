@@ -52,7 +52,8 @@ struct T_fn_80390154_b { T_fn_80390154_b_MEMBERS };
     s32 fC;
 struct T_fn_80390640_hdr { T_fn_80390640_hdr_MEMBERS };
 #define T_fn_80390640_arg2_MEMBERS \
-    u8 p0[0x8]; \
+    u8 p0[0x4]; \
+    s32 f4; \
     u16 *const f8;
 struct T_fn_80390640_arg2 { T_fn_80390640_arg2_MEMBERS };
 #define T_fn_803906C0_arg2_MEMBERS \
@@ -91,13 +92,14 @@ struct T_fn_8038FB08_arg1_f30 { T_fn_8038FB08_arg1_f30_MEMBERS };
 #define T_fn_8038FB08_arg1_f34_MEMBERS \
     u32 f0; \
     u8 p4[0x8]; \
-    u8 *fC; \
+    struct T_8038FB08_22 *fC; \
     s32 *f10;
 struct T_fn_8038FB08_arg1_f34 { T_fn_8038FB08_arg1_f34_MEMBERS };
 #define T_8038FB08_22_MEMBERS \
     u8 p0[0x4]; \
     s32 *f4; \
-    f32 *f8;
+    f32 *f8; \
+    u8 pC[0x4];
 struct T_8038FB08_22 { T_8038FB08_22_MEMBERS };
 
 typedef u16 *E594Arg;
@@ -205,33 +207,33 @@ extern const f32 lbl_80575968;
 extern const f32 lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
 u32 flags=arg2->f0;
-f32 weights[2]={1.0f,0.0f}; u8 *curves[2]; s32 missing[2]; s32 indices[2];
-u32 j; f32 *weight; s32 n; s32 *times; u8 *data; f32 *values; u32 i; s32 slot; s32 *write; u32 mask; T_fn_8038FD28_nodes *nodes; s32 frame; s32 index; f32 span,t;
+f32 weights[2]={1.0f,0.0f}; T_8038FB08_22 *curves[2]; s32 missing[2]; s32 indices[2];
+u32 j; f32 *weight; s32 n; s32 *times; T_8038FB08_22 *data; f32 *values; u32 i; s32 slot; s32 *write; u32 mask; s32 **nodes; s32 frame; s32 index; f32 span,t;
 
 if((flags>>8)&3)return 0;
 data=arg2->fC;
 frame=fn_8039AE3C(farg0);index=fn_8039006C(arg2->f10,frame);
-curves[0]=data+index*16;curves[1]=curves[0]+16;
+curves[0]=&data[index];curves[1]=curves[0]+1;
 weight=weights;
 for(i=0;i<2;i++){
-times=((T_8038FB08_22 *)curves[i])->f4;
-values=((T_8038FB08_22 *)curves[i])->f8;
+times=curves[i]->f4;
+values=curves[i]->f8;
 n=fn_8039006C(times,frame);
 span=fn_8039AE58(times[n+1]-times[n]);
 t=(farg0-fn_8039AE58(times[n]))/span;
 weight[i]=t*(values[n+1]-values[n])+values[n];
 }
-nodes=(T_fn_8038FD28_nodes *)arg1->f8;
-missing[0]=index==0?1:(nodes->f0[(u32)(index-1)])==0;
-missing[1]=((s32 **)nodes)[index]==0;
+nodes=arg1->f8;
+missing[0]=index==0?1:(nodes[(u32)(index-1)])==0;
+missing[1]=nodes[index]==0;
 indices[0]=missing[0]?-1:index-1;
 indices[1]=missing[1]?-1:index;
 mask=0;
-for(i=0;i<2;i++){if(!missing[i])mask|=(*((s32 **)nodes)[indices[i]]>>8)&255;}
+for(i=0;i<2;i++){if(!missing[i])mask|=(*nodes[indices[i]]>>8)&255;}
 if(!fn_8038F4D8(arg0))return 0;
 slot=1;write=arg3;
 for(i=0;i<2;i++){
-if(!missing[i]){arg3[i]=(s32)((s32 **)nodes)[indices[i]];fn_8038F9FC((void*)arg0,slot,(s32)&write[i]);slot++;}
+if(!missing[i]){arg3[i]=(s32)nodes[indices[i]];fn_8038F9FC((void*)arg0,slot,(s32)&write[i]);slot++;}
 }
 fn_8038F950((void*)arg0,lbl_80575968);
 for(j=0;j!=6;j++){
@@ -263,18 +265,18 @@ typedef struct T_fn_80390094_deref_arg0 {
     u8 pad0[0x4];
     s16 f4;
 } T_fn_80390094_deref_arg0;
-s32 fn_80390094(void **arg0) {
-    s32 count = ((T_fn_80390094_deref_arg0 *)(*arg0))->f4;
+s32 fn_80390094(T_fn_80390094_deref_arg0 **arg0) {
+    s32 count = (*arg0)->f4;
 
     return ((count * 2 + 0xF) & ~0xF) + (count * 0x30 + 0x1C);
 }
 
-void fn_803900B8(S8036F7C8 *arg0, void **arg1) {
+void fn_803900B8(S8036F7C8 *arg0, T_fn_80390094_deref_arg0 **arg1) {
     s16 temp_r0;
     s32 temp_r5;
 
     temp_r5 = ((s32) arg0 + 0x1B) & 0xFFFFFFF0;
-    temp_r0 = ((T_fn_80390094_deref_arg0 *)(*arg1))->f4;
+    temp_r0 = (*arg1)->f4;
     arg0->f0 = (s32) temp_r0;
     arg0->f4 = temp_r5;
     arg0->f8 = temp_r5 + temp_r0 * 0x30;
@@ -353,12 +355,12 @@ s32 fn_803903D4(S8036F7C8 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-void fn_8039040C(S8036F7C8 *arg0, void **arg1) {
+void fn_8039040C(S8036F7C8 *arg0, T_fn_80390094_deref_arg0 **arg1) {
     s16 temp_r0;
     s32 temp_r5;
 
     temp_r5 = ((s32) arg0 + 0x1B) & 0xFFFFFFF0;
-    temp_r0 = ((T_fn_80390094_deref_arg0 *)(*arg1))->f4;
+    temp_r0 = (*arg1)->f4;
     arg0->f0 = (s32) temp_r0;
     arg0->f4 = temp_r5;
     arg0->f8 = temp_r5 + temp_r0 * 0x30;
@@ -413,7 +415,7 @@ s32 fn_80390640(S8036F7C8 *arg0, void *const *arg1,const T_fn_80390640_arg2 *arg
     hdr = *arg1;
     count = hdr->f4;
     fn_8038E668((u16 *)arg0->f8, arg2->f8, count);
-    fn_8038E8B8(arg0->f4, M2C_FIELD(arg2, s32 *const, 4), hdr->fC, arg0->f8, count, ((s32 *)lbl_803DB7A0));
+    fn_8038E8B8(arg0->f4, arg2->f4, hdr->fC, arg0->f8, count, ((s32 *)lbl_803DB7A0));
     return 1;
 }
 

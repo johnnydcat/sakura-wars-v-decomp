@@ -29,7 +29,8 @@ typedef struct S801D73A4 { S801D73A4_MEMBERS } S801D73A4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 #define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
+    u32 f0; \
+    u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 
@@ -107,36 +108,37 @@ void fn_801D6F6C(void *arg0, s32 arg1, s32 arg2) {
     Obj803EC4D8 *p;
     f32 x;
     f32 y;
+    Obj80407A10 *self = (Obj80407A10 *)arg0;
 
     fn_801D6F08((Obj80407A10 *)arg0);
     fn_801D6EE4((Obj80407A10 *)arg0);
-    ((Obj80407A10 *)arg0)->f34 = arg1;
+    self->f34 = arg1;
     p = (Obj803EC4D8 *)fn_8000D760(0x134);
     if (p != NULL) {
-        p = (Obj803EC4D8 *)fn_800B8988(p, ((Obj80407A10 *)arg0)->f34);
+        p = (Obj803EC4D8 *)fn_800B8988(p, self->f34);
     }
-    ((Obj80407A10 *)arg0)->f38 = p;
-    ((Obj80407A10 *)arg0)->f40 = arg2;
-    ((Obj80407A10 *)arg0)->f3C = (Obj803EC4D8 *)(fn_802061C0(arg2));
-    ((Obj80407A10 *)arg0)->f38->fE8 = 0x60;
-    ((Obj80407A10 *)arg0)->f38->fF0 |= 0x1000;
-    ((Obj80407A10 *)arg0)->f38->fE4 = 3;
-    ((Obj80407A10 *)arg0)->f38->fF0 |= 0x2000;
+    self->f38 = p;
+    self->f40 = arg2;
+    self->f3C = (Obj803EC4D8 *)(fn_802061C0(arg2));
+    self->f38->fE8 = 0x60;
+    self->f38->fF0 |= 0x1000;
+    self->f38->fE4 = 3;
+    self->f38->fF0 |= 0x2000;
     x = lbl_80573BA8.x;
-    p = ((Obj80407A10 *)arg0)->f38;
+    p = self->f38;
     p->fAC = x;
     p->fF0 |= 0x80000000;
     y = lbl_80573BA8.y;
-    p = ((Obj80407A10 *)arg0)->f38;
+    p = self->f38;
     p->fB0 = y;
     p->fF0 |= 0x80000000;
-    ((Obj80407A10 *)arg0)->f4 |= 0x8000;
+    self->f4 |= 0x8000;
 }
 
 void fn_801D7060(Obj80407A10 *arg0) {
     s32 fn_80095D1C(s32); void fn_800943B0(s32,s32,void*);
     void fn_800B8A9C(void*,s32); f32 fn_8039DFF4(s32); s32 fn_803A0C8C(s32,u32,f32);
-    extern u32 lbl_8043B210[];
+    extern T_lbl_8043B210 lbl_8043B210;
     extern s32 lbl_8056F558;
     
     s32 handle;
@@ -162,7 +164,7 @@ void fn_801D7060(Obj80407A10 *arg0) {
     Obj803EC4D8 *var_r29;
 
     if (arg0->f4 & 0x4000) {
-        temp_f1 = arg0->f44 + ((f32) lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
+        temp_f1 = arg0->f44 + ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);
         arg0->f44 = temp_f1;
         
         if (temp_f1 >= 40.0f) {

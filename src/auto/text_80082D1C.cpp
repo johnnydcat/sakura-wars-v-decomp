@@ -23,13 +23,14 @@ typedef struct T80083914_arg2 { T80083914_arg2_MEMBERS } T80083914_arg2;
     Obj803DFE00_MEMBERS \
     struct Obj803E92C0_f34 *f34; \
     struct Obj80438A40 *f38; \
-    struct Obj *f3C; \
+    union { struct Obj *f3C; struct Obj80438A40 *f3C_t; }; /* the palette texture (fn_80370B34) */ \
     f32 f40; \
     f32 f44; \
     f32 f48; \
     f32 f4C; \
     f32 f50; \
-    s32 f54;
+    s32 f54; \
+    u32 f58[2]; /* palette entries in use (64 bits) */
 typedef struct Obj803E92C0 { Obj803E92C0_MEMBERS } Obj803E92C0;
 #include "cls/Obj80438A40.h"
 /* pointee structs (pointer analysis, s58) */
@@ -104,8 +105,8 @@ void fn_8001169C(void *);
 void fn_800B3E2C(void *,s32);
 u32 __cvt_fp2unsigned(f32);
 s32 fn_80083740(Obj803E92C0 *,s32,s32);
-void fn_80083878(s32);
-void fn_80083888(s32,s32);
+void fn_80083878(Obj803E92C0 *);
+void fn_80083888(Obj803E92C0 *,s32);
 void fn_80083388(Obj803E92C0 *,s32);
 void *fn_80370B34(void *,u32,u32,s32,void *,s32,s32);
 void *fn_8036C860(void *,s32,s32,void *);
@@ -255,12 +256,12 @@ heightDone:
  pixels=(u8*)fn_8001167C(width*height,0);
  palette=(u32*)fn_8001167C(0x400,0);
  if(pixels && palette) {
- fn_80083878((s32)arg0);
+ fn_80083878(arg0);
  for(y=0,rowOffset=0;(f32)y<arg0->f4C-arg0->f44;rowOffset+=width,y++) {
  dst=pixels+rowOffset;
  for(x=0;(f32)x<arg0->f48-arg0->f40;dst++,x++) {
  color=fn_80083740(arg0,x+(s32)arg0->f40,y+(s32)arg0->f44);
- *dst=color;fn_80083888((s32)arg0,color);
+ *dst=color;fn_80083888(arg0,color);
  }
  }
  for(i=0;i<256;i++)palette[i]=0;
@@ -302,7 +303,7 @@ void fn_80083388(Obj803E92C0 *arg0, s32 arg1) {
  index=(i&0xE7)|((i&16)>>1)|((i&8)<<1);
  if(i==arg1) data[index]=0x80FFFFFF; else data[index]=0xFFFFFF;
  }
- fn_8036CDEC(((void*)((Obj80438A40 *)arg0->f3C)->f3C),data);
+ fn_8036CDEC(((void*)arg0->f3C_t->f3C),data);
  fn_8001169C(data);
  }
  arg0->f54=arg1;
@@ -404,24 +405,24 @@ items[count]=0;
 return fn_80083A9C(arg1,arg2,items);
 }
 
-void fn_80083878(s32 arg0) {
+void fn_80083878(Obj803E92C0 *arg0) {
     M2C_UNK fn_8037EEDC(s32, M2C_UNK, M2C_UNK);
-    fn_8037EEDC(arg0 + 0x58, 0, 8);
+    fn_8037EEDC((s32)arg0->f58, 0, 8);
 }
 
 typedef struct V_fn_80083888_arg0_arg1_32_4 {
     u8 p0[0x58];
     s32 f58;
 } V_fn_80083888_arg0_arg1_32_4;
-void fn_80083888(s32 arg0, s32 arg1) {
+void fn_80083888(Obj803E92C0 *arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
-        ((V_fn_80083888_arg0_arg1_32_4 *)(arg0 + (arg1 / 32) * 4))->f58 |= 1 << (arg1 % 32);
+        arg0->f58[arg1 / 32] |= 1 << (arg1 % 32);
     }
 }
 
-s32 fn_800838CC(s32 arg0, s32 arg1) {
+s32 fn_800838CC(Obj803E92C0 *arg0, s32 arg1) {
     if (arg1 <= 0x3FU) {
-        return (1 << (arg1 % 32)) & ((V_fn_80083888_arg0_arg1_32_4 *)(arg0 + (arg1 / 32) * 4))->f58;
+        return (1 << (arg1 % 32)) & arg0->f58[arg1 / 32];
     }
     return 0;
 }

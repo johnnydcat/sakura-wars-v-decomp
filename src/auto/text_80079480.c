@@ -45,10 +45,14 @@ typedef struct S80079C30 { S80079C30_MEMBERS } S80079C30;
 /* S8007A4F0: first parameter of fn_8007A4F0 */
 #define S8007A4F0_MEMBERS \
     u8 p0[0x4]; \
-    s32 f4;
+    s32 f4; \
+    u8 p8[0x94]; \
+    u8 f9C[1]; /* blend source data */
 typedef struct S8007A4F0 { S8007A4F0_MEMBERS } S8007A4F0;
 /* Obj803E8960Ex: first parameter of fn_8007ACC4, fn_8007B408, fn_8007B450, fn_8007B498 */
 /* S8007AE78: first parameter of fn_8007AE78 */
+/* Req8007AE78: one queued request of fn_8007AE78 (0x14 bytes) */
+typedef struct Req8007AE78 { s32 f0; s32 f4; s32 f8; s32 fC; f32 f10; } Req8007AE78;
 #define S8007AE78_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -59,7 +63,8 @@ typedef struct S8007A4F0 { S8007A4F0_MEMBERS } S8007A4F0;
     s32 f40; \
     s32 f44; \
     f32 f48; \
-    u8 p4C[0x1C0]; \
+    u8 p4C[0x80]; \
+    Req8007AE78 fCC[16]; /* queued requests, f20C used */ \
     s32 f20C;
 typedef struct S8007AE78 { S8007AE78_MEMBERS } S8007AE78;
 /* Obj803E8940: vtable lbl_803E8940 (auto/text_80079480.c) */
@@ -138,7 +143,6 @@ extern char lbl_803E891C[12];
 extern char lbl_8056F0E0[8];
 
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_8007BD18.c) ---- */
-extern const u32 lbl_803E8840[0x37];
 extern char lbl_803E8928[];
 extern u32 lbl_803E8940[0x8];
 extern u32 lbl_803E8960[0x10];
@@ -173,8 +177,22 @@ typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord79;
 
 #pragma cplusplus on
 #include "cpp/Obj803DFE00.hpp"
+/* Node8007: an object of the Obj803E8960Ex.fC4 list (next link at 0xB0, fA8 its model) */
+struct Node8007 : Obj803DFE00V {
+    u8 p34[0x74];
+    s32 fA8;
+    u8 pAC[0x4];
+    struct Node8007 *fB0;
+};
 #pragma cplusplus reset
 
+/* T_fn_8007BB54_arg1: an object put on the Obj803E8960Ex.fC4 list (C view of Node8007) */
+typedef struct T_fn_8007BB54_arg1 {
+    u8 p0[0xA8];
+    s32 fA8;
+    u8 pAC[0x4];
+    void *fB0;
+} T_fn_8007BB54_arg1;
 /* Obj803E8960Ex: Obj803E8960 as this unit uses it (the header struct plus the members this unit accesses) */
 typedef struct Obj803E8960Ex {
     s32 f0;
@@ -256,14 +274,14 @@ static inline void SetScale8007(Obj803E8960Ex *arg0, f32 xy, f32 z) {
 void fn_80079B64(Obj803E8960Ex *);
 
 static inline void *GetBlendSource8007(Obj803E8960Ex *arg0) {
-    void *temp;
+    S8007A4F0 *temp;
 
     if (arg0->fB4 != NULL) {
         return arg0->fB4;
     }
     temp = arg0->f214;
     if (temp != NULL && ((u32)arg0->f9C) == 1) {
-        return (u8 *)temp + 0x9C;
+        return temp->f9C;
     }
     return NULL;
 }
@@ -367,6 +385,9 @@ void *fn_80079480(Obj803E8960Ex *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
     u8 p10C[0x4]; \
     void *f110;
 typedef struct Obj803EC450Ex { Obj803EC450Ex_MEMBERS } Obj803EC450Ex;
+typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+typedef struct Cmd80079480 { u32 id; u8 *name; PtmfConst pmf; } Cmd80079480;
+extern const Cmd80079480 lbl_803E8840[11];
 void fn_80079524(Obj803E8960Ex *arg0) {
 s32 fn_8000D760(M2C_UNK);
 void fn_80079C14(Obj803E8960Ex *,s32);
@@ -461,20 +482,17 @@ void *fn_80079800(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *fn_80095D1C(s32);
 extern "C" void fn_8007E6CC(void *, s32);
-typedef struct V_fn_80079858_node {
-    u8 p0[0xB0];
-    Obj803DFE00V* fB0;
-} V_fn_80079858_node;
 extern "C" void fn_80079858(Obj803E8960Ex *arg0) {
  Obj803DFE00V *node;
- Obj803DFE00V *next;
+ Node8007 *item;
+ Node8007 *next;
  void *obj;
  node=((Obj803DFE00V *)arg0->f218);
  if(node != NULL) {node->m803ABC68(); arg0->f218=0;}
  if(arg0->f220!=NULL) {delete ((Obj803DFE00V *)arg0->f220); arg0->f220=NULL;}
  if(arg0->f224!=NULL) {delete ((Obj803DFE00V *)arg0->f224); arg0->f224=NULL;}
- node=((Obj803DFE00V *)arg0->fC4);
- while(node!=NULL) {next=((V_fn_80079858_node *)node)->fB0; if(node!=NULL) node->m800074F8(); node=next;}
+ item=(Node8007 *)arg0->fC4;
+ while(item!=NULL) {next=item->fB0; if(item!=NULL) item->m800074F8(); item=next;}
  arg0->fC4=NULL;
  if(arg0->fC8!=0) {
  obj=fn_80095D1C(0x10A);
@@ -959,14 +977,6 @@ void fn_8007ACC4(Obj803E8960Ex *arg0) {
     }
 }
 
-typedef struct V_fn_8007AE78_arg0_arg0_f20C_20 {
-    u8 p0[0xCC];
-    s32 fCC;
-    s32 fD0;
-    s32 fD4;
-    s32 fD8;
-    f32 fDC;
-} V_fn_8007AE78_arg0_arg0_f20C_20;
 void fn_8007AE78(S8007AE78 *arg0) {
  void fn_8009429C(void *,s32 *);
  void fn_800179FC(void *,const char *,...);
@@ -980,14 +990,14 @@ void fn_8007AE78(S8007AE78 *arg0) {
  fn_800179FC(arg0,lbl_803E8928);
  spC=-1; fn_8009429C(arg0,&spC); return;
  }
- ((V_fn_8007AE78_arg0_arg0_f20C_20 *)((u8*)arg0+arg0->f20C*20))->fCC=arg0->f38;
- ((V_fn_8007AE78_arg0_arg0_f20C_20 *)((u8*)arg0+arg0->f20C*20))->fD0=arg0->f3C;
+ arg0->fCC[arg0->f20C].f0=arg0->f38;
+ arg0->fCC[arg0->f20C].f4=arg0->f3C;
  value=arg0->f34>=3?arg0->f40:0;
- ((V_fn_8007AE78_arg0_arg0_f20C_20 *)((u8*)arg0+arg0->f20C*20))->fD4=value;
+ arg0->fCC[arg0->f20C].f8=value;
  value=arg0->f34>=4?arg0->f44:0;
- ((V_fn_8007AE78_arg0_arg0_f20C_20 *)((u8*)arg0+arg0->f20C*20))->fD8=value;
+ arg0->fCC[arg0->f20C].fC=value;
  f=arg0->f34>=5?arg0->f48:0.0f;
- ((V_fn_8007AE78_arg0_arg0_f20C_20 *)((u8*)arg0+arg0->f20C*20))->fDC=f;
+ arg0->fCC[arg0->f20C].f10=f;
  sp8=++arg0->f20C;
  fn_8009429C(arg0,&sp8);
 }
@@ -1382,30 +1392,25 @@ void fn_8007BAD0(Obj803E8960Ex *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-typedef struct T_fn_8007BB54_arg1 {
-    u8 p0[0xA8];
-    s32 fA8;
-    u8 pAC[0x4];
-    void *fB0;
-} T_fn_8007BB54_arg1;
 void fn_8007BB54(Obj803E8960Ex *arg0, void *arg1) {
+    T_fn_8007BB54_arg1 *node = arg1;
     M2C_UNK fn_800B6BC4();
-    ((T_fn_8007BB54_arg1 *)arg1)->fB0 = arg0->fC4;
-    arg0->fC4 = arg1;
-    fn_800B6BC4(((T_fn_8007BB54_arg1 *)arg1)->fA8, arg0->fC0, arg0);
+    node->fB0 = arg0->fC4;
+    arg0->fC4 = node;
+    fn_800B6BC4(node->fA8, arg0->fC0, arg0);
 }
 
 #pragma cplusplus on
 extern "C" void fn_8007BB70(T_fn_8007BB70_arg0 *arg0, Obj803DFE00V *arg1) {
- Obj803DFE00V *cur = ((Obj803DFE00V *)arg0->fC4);
- Obj803DFE00V *prev = 0;
+ Node8007 *cur = (Node8007 *)arg0->fC4;
+ Node8007 *prev = 0;
  while (cur != 0) {
  if (cur == arg1) {
- if (prev == 0) arg0->fC4 = ((T_fn_8007BB70_arg0_fC4 *)cur)->fB0;
- else M2C_FIELD(prev, Obj803DFE00V **, 0xB0) = ((Obj803DFE00V *)((T_fn_8007BB70_arg0_fC4 *)cur)->fB0);
+ if (prev == 0) arg0->fC4 = (T_fn_8007BB70_arg0_fC4 *)cur->fB0;
+ else prev->fB0 = cur->fB0;
  cur->m800074F8(); return;
  }
- prev = cur; cur = ((Obj803DFE00V *)((T_fn_8007BB70_arg0_fC4 *)cur)->fB0);
+ prev = cur; cur = cur->fB0;
  }
 }
 extern "C" void fn_8036E2B0(void);
@@ -1468,8 +1473,21 @@ extern u8 lbl_8056F0C8[];
 extern u8 lbl_8056F0CC[];
 extern u8 lbl_8056F0D4[];
 extern u8 lbl_8056F0DC[];
-typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
-__declspec(section ".data") extern const u32 lbl_803E8840[0x37] = { 0x00000001, (u32)&lbl_8056F098, 0x00000000, 0x00000000, 0x00000000, 0x00000002, (u32)&lbl_8056F0A0, 0x00000000, 0x00000000, 0x00000000, 0x00000003, (u32)&lbl_8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061000, (u32)&lbl_8056F0A8, 0x00000000, 0x00000000, 0x00000000, 0x01061001, (u32)&lbl_8056F0B0, 0x00000000, 0x00000000, 0x00000000, 0x01061002, (u32)&lbl_8056F0B8, 0x00000000, 0x00000000, 0x00000000, 0x01061003, (u32)&lbl_8056F0C0, 0x00000000, 0x00000000, 0x00000000, 0x01061004, (u32)&lbl_8056F0C8, 0x00000000, 0x00000000, 0x00000000, 0x01061005, (u32)&lbl_8056F0CC, 0x00000000, 0x00000000, 0x00000000, 0x01061006, (u32)&lbl_8056F0D4, 0x00000000, 0x00000000, 0x00000000, 0x00000000, (u32)&lbl_8056F0DC, 0x00000000, 0x00000000, 0x00000000 };
+/* lbl_803E8840: command table {id, name, member function} passed to fn_8009518C; the PTMFs are filled by the
+   static initialiser fn_8007BD18 (const: the game writes the PTMFs through a cast) */
+__declspec(section ".data") extern const Cmd80079480 lbl_803E8840[11] = {
+    { 0x00000001, lbl_8056F098, { 0, 0, 0 } },
+    { 0x00000002, lbl_8056F0A0, { 0, 0, 0 } },
+    { 0x00000003, lbl_8056F0A8, { 0, 0, 0 } },
+    { 0x01061000, lbl_8056F0A8, { 0, 0, 0 } },
+    { 0x01061001, lbl_8056F0B0, { 0, 0, 0 } },
+    { 0x01061002, lbl_8056F0B8, { 0, 0, 0 } },
+    { 0x01061003, lbl_8056F0C0, { 0, 0, 0 } },
+    { 0x01061004, lbl_8056F0C8, { 0, 0, 0 } },
+    { 0x01061005, lbl_8056F0CC, { 0, 0, 0 } },
+    { 0x01061006, lbl_8056F0D4, { 0, 0, 0 } },
+    { 0x00000000, lbl_8056F0DC, { 0, 0, 0 } }
+};
 char lbl_803E891C[12] = "EffLayer";
 char lbl_803E8928[] = "Face Request Full...";
 u32 lbl_803E8940[0x8] = { 0x00000000, 0x00000000, (u32)fn_80079800, (u32)fn_8007BBC8, (u32)fn_800B74E0, (u32)fn_800B7520, (u32)fn_800B7230, 0x00000000 };
@@ -1487,17 +1505,17 @@ static PtmfConst lbl_803E8840_ptmf1CC = { 0x00000000, 0xFFFFFFFF, (u32)fn_8007B4
 
 void fn_8007BD18(void) {
     extern const PtmfConst lbl_803C9750;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x8) = lbl_803E8840_ptmf160;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x1C) = lbl_803E8840_ptmf16C;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x30) = lbl_803E8840_ptmf178;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x44) = lbl_803E8840_ptmf184;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x58) = lbl_803E8840_ptmf190;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x6C) = lbl_803E8840_ptmf19C;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x80) = lbl_803E8840_ptmf1A8;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x94) = lbl_803E8840_ptmf1B4;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xA8) = lbl_803E8840_ptmf1C0;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xBC) = lbl_803E8840_ptmf1CC;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = lbl_803C9750;
+    *(PtmfConst *)&lbl_803E8840[0].pmf = lbl_803E8840_ptmf160;
+    *(PtmfConst *)&lbl_803E8840[1].pmf = lbl_803E8840_ptmf16C;
+    *(PtmfConst *)&lbl_803E8840[2].pmf = lbl_803E8840_ptmf178;
+    *(PtmfConst *)&lbl_803E8840[3].pmf = lbl_803E8840_ptmf184;
+    *(PtmfConst *)&lbl_803E8840[4].pmf = lbl_803E8840_ptmf190;
+    *(PtmfConst *)&lbl_803E8840[5].pmf = lbl_803E8840_ptmf19C;
+    *(PtmfConst *)&lbl_803E8840[6].pmf = lbl_803E8840_ptmf1A8;
+    *(PtmfConst *)&lbl_803E8840[7].pmf = lbl_803E8840_ptmf1B4;
+    *(PtmfConst *)&lbl_803E8840[8].pmf = lbl_803E8840_ptmf1C0;
+    *(PtmfConst *)&lbl_803E8840[9].pmf = lbl_803E8840_ptmf1CC;
+    *(PtmfConst *)&lbl_803E8840[10].pmf = lbl_803C9750;
 }
 
 #pragma force_active on

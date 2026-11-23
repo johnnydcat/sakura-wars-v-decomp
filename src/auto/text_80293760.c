@@ -122,12 +122,11 @@ AxManager80293760::AxManager80293760()
 
 #pragma cplusplus off
 
-void fn_80293970(void *arg0) {
-    s32 *p = (s32 *) arg0;
-
-    p[0] = 0;
-    p[1] = (s32) ((char *) arg0 + 4);
-    p[2] = (s32) ((char *) arg0 + 4);
+void fn_80293970(SndLinkList *arg0) {
+    SndLinkListNode *n = &arg0->mNode;
+    arg0->mSize = 0;
+    arg0->mNode.mNext = n;
+    arg0->mNode.mPrev = n;
 }
 
 void *fn_80293990(void *arg0, s32 arg1) {
@@ -359,13 +358,13 @@ p=&arg0->mAuxFadeVolume[arg1];
 if(p->mCounter < p->mFrame) {
 s32 max=p->mFrame; s32 cur=p->mCounter;
 if(cur>=max) v=p->mTarget; else v=p->mOrigin+(f32)cur*(p->mTarget-p->mOrigin)/(f32)max;
-p=(SndMoveValueF32 *)((u8 *)arg0+arg1*16+0x54); /* &mAuxFadeVolume[arg1], re-derived as the target does */
+p=(SndMoveValueF32 *)((u8 *)arg0->mAuxFadeVolume+arg1*16); /* &mAuxFadeVolume[arg1], re-derived as the target does (a byte offset, not an index) */
 p->mOrigin=v; p->mTarget=0.0f; p->mFrame=0; p->mCounter=0;
 }
 } else {
 p=&arg0->mAuxFadeVolume[arg1];
 if(p->mCounter>=p->mFrame) v=p->mTarget; else v=p->mOrigin+(f32)p->mCounter*(p->mTarget-p->mOrigin)/(f32)p->mFrame;
-p=(SndMoveValueF32 *)((u8 *)arg0+arg1*16+0x54); /* &mAuxFadeVolume[arg1], re-derived as the target does */
+p=(SndMoveValueF32 *)((u8 *)arg0->mAuxFadeVolume+arg1*16); /* &mAuxFadeVolume[arg1], re-derived as the target does (a byte offset, not an index) */
 p->mOrigin=v; p->mTarget=0.0f; p->mFrame=(arg2+2)/3; p->mCounter=0;
 }
 }

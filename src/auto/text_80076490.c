@@ -33,7 +33,6 @@ struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803E8510[];
 extern void *lbl_803E8538[];
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
@@ -299,12 +298,14 @@ typedef struct {
 } S3;
 extern S3 lbl_803E8578;
 
-typedef struct V_fn_80076D70_lbl_803E8510 { u8 p0[0x8]; S3 f8; u8 p14[0x8]; S3 f1C; } V_fn_80076D70_lbl_803E8510;
+/* lbl_803E8510: two {name, S3} records after a count */
+typedef struct T803E8510 { s32 f0; void *f4; S3 f8; s32 f14; void *f18; S3 f1C; } T803E8510;
+extern T803E8510 lbl_803E8510;
 void fn_80076D70(void) {
     extern S3 lbl_803C9750;
 
-    ((V_fn_80076D70_lbl_803E8510 *)lbl_803E8510)->f8 = lbl_803E8578;
-    ((V_fn_80076D70_lbl_803E8510 *)lbl_803E8510)->f1C = lbl_803C9750;
+    lbl_803E8510.f8 = lbl_803E8578;
+    lbl_803E8510.f1C = lbl_803C9750;
 }
 
 #pragma force_active on
@@ -324,10 +325,9 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern u8 lbl_8056F038[];
 extern u8 lbl_8056F040[];
-void *lbl_803E8510[10] = {
-    (void *)3, &lbl_8056F038, 0, 0,
-    0, 0, &lbl_8056F040, 0,
-    0, 0
+T803E8510 lbl_803E8510 = {
+    3, &lbl_8056F038, { 0, 0, 0 },
+    0, &lbl_8056F040, { 0, 0, 0 }
 };
 void *lbl_803E8538[16] = {
     0, 0, &fn_80076504, &fn_80093E54,

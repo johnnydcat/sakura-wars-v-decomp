@@ -556,6 +556,7 @@ M2C_UNK fn_8037EDD0(void *,void *,s32);
 extern void * lbl_80439290[];
 s32 size,format;
 T_fn_8036CB48_arg0 *p;
+T_fn_8036CB48_arg1 *list;
 arg0->f4=0;arg0->f8=0;arg0->fC=0;
 arg0->f10=lbl_80439290;
 arg0->f0=0x554C5048;
@@ -565,7 +566,8 @@ p=arg1->f18;
 arg0->f18=p;
 if(p) p->f14=arg0;
 arg0->f14=0;
-((T_fn_8036CB48_arg1 *)arg0->f1C)->f18=arg0;
+list=(T_fn_8036CB48_arg1 *)arg0->f1C;
+list->f18=arg0;
 arg0->f24=0;arg0->f28=0;arg0->f2C = (void *)0;arg0->f30=0;arg0->f38=0;
 fn_80398268((u8*)arg0+0x3C);
 if(arg3!=16 && arg3!=256){fn_8036A57C(3,0x3C);arg0->f4|=0x40000000;return arg0;}

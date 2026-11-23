@@ -486,10 +486,15 @@ s32 fn_8010B8E8(s32 arg0, s32 arg1) {
     return fn_801A7E28(arg0, arg1);
 }
 
+typedef struct Str803BCA90 {
+    /* 0x000 */ char s0[0x32]; /* "[SLG][Unit] Yubirobo SuspendChar() Error. Unit:%d */
+    /* 0x032 */ char s32[0x36]; /* "[SLG][Unit] Yubirobo ResumeChar() Unit Error. Uni */
+    /* 0x068 */ char s68[0x30]; /* "[SLG][Unit] Yubirobo ResumeChar() Flag Error." */
+} Str803BCA90;
 s32 fn_8010B93C(Obj803FB980 *arg0, s32 *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_801BE694(void *, void *);
-    extern const char lbl_803BCA90[];
+    extern const Str803BCA90 lbl_803BCA90;
     Obj803FB980_f46C *temp_r31;
 
     *arg1 = -1;
@@ -498,7 +503,7 @@ s32 fn_8010B93C(Obj803FB980 *arg0, s32 *arg1) {
         if (fn_801BE694(arg0, temp_r31) != 0) {
             *arg1 = temp_r31->f90;
         } else {
-            fn_8000ED4C((char *) lbl_803BCA90, *arg1);
+            fn_8000ED4C((char *) lbl_803BCA90.s0, *arg1);
         }
     }
     return 4;
@@ -508,7 +513,7 @@ s32 fn_8010B9B8(Obj803FB980 *arg0, s32 *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8019F284(s32, s32);
     M2C_UNK fn_801BE438(s32, s32);
-    extern const char lbl_803BCA90[];
+    extern const Str803BCA90 lbl_803BCA90;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     s32 temp_r3;
 
@@ -518,10 +523,10 @@ s32 fn_8010B9B8(Obj803FB980 *arg0, s32 *arg1) {
             arg0->fAC &= ~2;
             fn_801BE438((s32) arg0, temp_r3);
         } else {
-            fn_8000ED4C((char *) (lbl_803BCA90 + 0x32), *arg1);
+            fn_8000ED4C((char *) lbl_803BCA90.s32, *arg1);
         }
     } else if (arg0->fAC & 2) {
-        fn_8000ED4C((char *) (lbl_803BCA90 + 0x68));
+        fn_8000ED4C((char *) lbl_803BCA90.s68);
     }
     return 4;
 }
@@ -1023,6 +1028,10 @@ extern const f32 lbl_80572774 = 108.0f;  /* 0x80572774 */
 extern const f32 lbl_80572778 = 150.0f;
 
 /* data (moved from auto_data/rodata_803BC810.c) */
-extern const char lbl_803BCA90[152] = "[SLG][Unit] Yubirobo SuspendChar() Error. Unit:%d\000[SLG][Unit] Yubirobo ResumeChar() Unit Error. Unit:%d\000[SLG][Unit] Yubirobo ResumeChar() Flag Error.";
+extern const Str803BCA90 lbl_803BCA90 = {
+    "[SLG][Unit] Yubirobo SuspendChar() Error. Unit:%d",
+    "[SLG][Unit] Yubirobo ResumeChar() Unit Error. Unit:%d",
+    "[SLG][Unit] Yubirobo ResumeChar() Flag Error.",
+};
 
 } /* extern "C" */

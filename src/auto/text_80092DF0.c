@@ -654,6 +654,7 @@ typedef struct V_fn_80093E54_arg0_f64 {
     u32 f4;
 } V_fn_80093E54_arg0_f64;
 void fn_80093E54(void *self) {
+    T80095428_prev *vT80095428_prev; V_fn_80093E54_arg0_f64 *vV_fn_80093E54_arg0_f64;
 s32 fn_80094D18(Obj8040A078 *);
 void *fn_800952A0(s32);
 u32 *fn_800952F8(Obj8040A078 *,u32*,u32);
@@ -755,7 +756,8 @@ if(flags&0x40){
 flags&=0xbf;
 arg0->f90=flags;
 if(!(flags&0x80)){
-((V_fn_80093E54_arg0_f64 *)arg0->f64)->f4=arg0->f34;
+vV_fn_80093E54_arg0_f64 = (V_fn_80093E54_arg0_f64 *)arg0->f64;
+vV_fn_80093E54_arg0_f64->f4=arg0->f34;
 node=(Obj803EAB08_f60 *)arg0->f64;
 stateFlags=arg0->f38;
 node->f8=stateFlags;
@@ -792,8 +794,10 @@ node=(Obj803EAB08_f60 *)arg0->f64;
 type=node->f0;
 arg0->f90&=0x7f;
 node->f40|=0x20;
-((T80095428_prev *)arg0->f64)->f40&=0xef;
-((T80095428_prev *)arg0->f64)->f2C=arg0->f80;
+vT80095428_prev = (T80095428_prev *)arg0->f64;
+vT80095428_prev->f40&=0xef;
+vT80095428_prev = (T80095428_prev *)arg0->f64;
+vT80095428_prev->f2C=arg0->f80;
 fn_80095484(((u8 *)arg0),arg0->f64);
 node=(Obj803EAB08_f60 *)arg0->f64;
 if(node->f34==0 && !(node->f40&0x80) && !(node->f40&0x10))fn_80093BC4(node,1);
@@ -1407,7 +1411,7 @@ void fn_80095324(Obj803EAB08 *arg0) {
     arg0->f60 = 0;
     arg0->f64 = 0;
     arg0->f68 = 0;
-    M2C_FIELD(arg0, Pair80095324 *, 0x70) = lbl_803C9750.p;
+    *(Pair80095324 *)&arg0->f70 = lbl_803C9750.p;
     arg0->f78 = lbl_803C9750.z;
     arg0->f90 = 0;
     arg0->f80 = 0;
@@ -1486,7 +1490,7 @@ typedef struct { s32 x, y, z; } Triple800954E0;
 extern void *lbl_803EAA70[];
 
 void fn_800954E0(void) {
- M2C_FIELD(lbl_803EAA70, Triple800954E0 *, 0x44) = *(const Triple800954E0 *)&lbl_803C9750;
+ *(Triple800954E0 *)&lbl_803EAA70[17] = *(const Triple800954E0 *)&lbl_803C9750;
 }
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30F0)(void) = fn_800954E0;

@@ -137,13 +137,21 @@ u8 lbl_80439320[];
 void *fn_8037CF7C(s32,s32);
 M2C_UNK fn_8037D2CC(s32,s32,s32);
 
+/* the message strings of this file (lbl_803DA160, .rodata) */
+typedef struct StreamMsgs8037A490 {
+    char noServer[0x1C];   /* "File server does not exist." */
+    char allocFail[0xC];   /* "alloc fail." */
+    char badSeek[0x10];    /* "bad seek point." */
+    char tooLarge[0x35];   /* "read request size is too large. limited to file-end." */
+    char bufAlloc[0x1B];   /* "File buffer alloc fail." */
+} StreamMsgs8037A490;
 typedef struct V_fn_8037A490_arg0 {
     u8 p0[0x14];
     u16 f14;
     u16 f16;
 } V_fn_8037A490_arg0;
 void *fn_8037A490(Obj804395E4 *arg0, s32 arg1, s32 arg2) {
-extern void * lbl_804395E4[]; extern const u8 lbl_803DA160[];
+extern void * lbl_804395E4[]; extern const StreamMsgs8037A490 lbl_803DA160;
 s32 fn_8037BF84(void);
 s32 fn_8037CBC0();
 void fn_8037C460(void*,void*);
@@ -167,7 +175,7 @@ arg0->f34=0;
 arg0->f24=0;
 ctx=fn_8037BF84();
 if(ctx==0) {
-fn_80379EB8((u8 *)lbl_803DA160);
+fn_80379EB8((u8 *)lbl_803DA160.noServer);
 arg0->f4|=0x40000000;
 return arg0;
 }
@@ -232,14 +240,15 @@ s32 fn_8037A67C(void *arg0, Cmd12 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     } Node;
     M2C_UNK fn_80379EB8(void *, ...);
     void *fn_8037CF7C(s32, s32);
-    extern const u8 lbl_803DA160[];
+    extern const StreamMsgs8037A490 lbl_803DA160;
+    Obj804395E4 *self = arg0;
     Node **link;
 
-    for (link = (Node **) ((u8 *) arg0 + 0x34); *link != NULL; link = &(*link)->next) {
+    for (link = (Node **)&self->f34; *link != NULL; link = &(*link)->next) {
     }
     *link = fn_8037CF7C(0x20, 0);
     if (*link == NULL) {
-        fn_80379EB8((u8 *)lbl_803DA160 + 0x1C);
+        fn_80379EB8((u8 *)lbl_803DA160.allocFail);
         return 0;
     }
     (*link)->next = NULL;
@@ -422,7 +431,7 @@ one:
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 s32 fn_8037ABB4(S8037AE48 *arg0)
 {
-  extern const u8 lbl_803DA160[];
+  extern const StreamMsgs8037A490 lbl_803DA160;
   Cmd12 cmd1;
   Cmd12 cmd2;
   Cmd12 cmd3;
@@ -483,14 +492,14 @@ s32 fn_8037ABB4(S8037AE48 *arg0)
   pos = ((u32)arg0->f50);
   if (!(pos < size))
   {
-    fn_80379EB8((u8 *)lbl_803DA160 + 0x28);
+    fn_80379EB8((u8 *)lbl_803DA160.badSeek);
     return fn_8037AA3C(arg0, 13);
   }
   if ((arg0->f54) != 0)
   {
     if ((pos + (((u32)arg0->f54))) > size)
     {
-      fn_80379EB8((u8 *)lbl_803DA160 + 0x38);
+      fn_80379EB8((u8 *)lbl_803DA160.tooLarge);
       arg0->f54 = (arg0->f28) - (((u32)arg0->f50));
     }
   }
@@ -516,7 +525,7 @@ s32 fn_8037ABB4(S8037AE48 *arg0)
   return 0;
 }
 s32 fn_8037AE48(S8037AE48 *arg0) {
-extern const u8 lbl_803DA160[];
+extern const StreamMsgs8037A490 lbl_803DA160;
 M2C_UNK fn_80379EB8(void *,...);
 void *fn_8037CF7C(s32,s32);
 s32 fn_8037D2CC(s32,s32,s32);
@@ -544,10 +553,10 @@ two:
 size=((u32)arg0->f28);
 arg0->f38=2;
 pos=((u32)arg0->f50);
-if(!(pos<size)){fn_80379EB8((u8 *)lbl_803DA160+0x28);return fn_8037AA3C(arg0,13);}
+if(!(pos<size)){fn_80379EB8((u8 *)lbl_803DA160.badSeek);return fn_8037AA3C(arg0,13);}
 if(arg0->f54!=0){
 if(pos+((u32)arg0->f54)>size){
-fn_80379EB8((u8 *)lbl_803DA160+0x38);
+fn_80379EB8((u8 *)lbl_803DA160.tooLarge);
 arg0->f54=((u32)arg0->f28)-((u32)arg0->f50);
 }
 }else arg0->f54=size-pos;
@@ -556,7 +565,7 @@ three:
 if(arg0->f24){fn_8037D0E8(arg0->f24,0);arg0->f24=0;}
 if(!arg0->f48) arg0->f24= (s32)(fn_8037CF7C(arg0->f28,0));
 else arg0->f24=fn_8037D2CC(arg0->f48,arg0->f28,0);
-if(!arg0->f24){fn_80379EB8((u8 *)lbl_803DA160+0x6D);return fn_8037AA3C(arg0,4);}
+if(!arg0->f24){fn_80379EB8((u8 *)lbl_803DA160.bufAlloc);return fn_8037AA3C(arg0,4);}
 arg0->f38++;
 four:
 arg0->f38++;
@@ -573,7 +582,7 @@ if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd4),arg0->f48,arg0->f24,arg0->f50,arg0
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
 s32 fn_8037B180(S8037AE48 *arg0) {
- extern const u8 lbl_803DA160[];
+ extern const StreamMsgs8037A490 lbl_803DA160;
  M2C_UNK fn_80379EB8(void *, ...);
  void *fn_8037CF7C(s32,s32);
  Cmd12 cmd1,cmd2,cmd3,cmd4;
@@ -606,7 +615,7 @@ two:
  if(obj) {fn_8037D0E8((s32)obj,0); arg0->f24= 0;}
  obj=fn_8037CF7C(arg0->f54+0x44,0);
  arg0->f24= (s32)(obj);
- if(!obj) {fn_80379EB8((u8 *)lbl_803DA160+0x6D); return fn_8037AA3C(arg0,4);}
+ if(!obj) {fn_80379EB8((u8 *)lbl_803DA160.bufAlloc); return fn_8037AA3C(arg0,4);}
  obj->f0=arg0->f28;
  obj->f8=arg0->f54;
  obj->fC=arg0->f48;
@@ -683,7 +692,7 @@ one:
 }
 
 s32 fn_8037B64C(S8037AE48 *arg0){
-extern const u8 lbl_803DA160[];
+extern const StreamMsgs8037A490 lbl_803DA160;
 Cmd12 cmd1,cmd2,cmd3,cmd4;
 switch(arg0->f38){case 0:goto state0;case 1:goto state1;case 2:goto state2;case 3:goto state3;case 4:return 1;default:return fn_8037AA3C(arg0,1);}
 state0:if(arg0->f16==0){
@@ -696,9 +705,9 @@ arg0->f38=2;
 cmd2=lbl_8043950C;
 if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;}
 state2:arg0->f38=2;
-if(((u32)arg0->f50)>=arg0->f28){fn_80379EB8((u8 *)lbl_803DA160+0x28);return fn_8037AA3C(arg0,13);}
+if(((u32)arg0->f50)>=arg0->f28){fn_80379EB8((u8 *)lbl_803DA160.badSeek);return fn_8037AA3C(arg0,13);}
 if(((u32)arg0->f54)){
-if(((u32)arg0->f50)+((u32)arg0->f54)>arg0->f28){fn_80379EB8((u8 *)lbl_803DA160+0x38);arg0->f54=arg0->f28-((u32)arg0->f50);}
+if(((u32)arg0->f50)+((u32)arg0->f54)>arg0->f28){fn_80379EB8((u8 *)lbl_803DA160.tooLarge);arg0->f54=arg0->f28-((u32)arg0->f50);}
 }else arg0->f54=arg0->f28-((u32)arg0->f50);
 arg0->f38++;
 cmd3=lbl_80439518;
@@ -709,7 +718,7 @@ if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd4),arg0->f48,arg0->f4C,arg0->f50,arg0-
 }
 
 s32 fn_8037B8E0(S8037AE48 *arg0) {
- extern const u8 lbl_803DA160[];
+ extern const StreamMsgs8037A490 lbl_803DA160;
  M2C_UNK fn_80379EB8(void *,...);
  void *fn_8037CF7C(s32,s32);
  s32 fn_8037D2CC(s32,s32,s32);
@@ -746,12 +755,12 @@ two:
  arg0->f38=2;
  pos=((u32)arg0->f50);
  if(!(pos<size)) {
- fn_80379EB8((u8 *)lbl_803DA160+0x28);
+ fn_80379EB8((u8 *)lbl_803DA160.badSeek);
  return fn_8037AA3C(arg0,13);
  }
  if(((u32)arg0->f54)!=0) {
  if(pos+((u32)arg0->f54)>size) {
- fn_80379EB8((u8 *)lbl_803DA160+0x38);
+ fn_80379EB8((u8 *)lbl_803DA160.tooLarge);
  arg0->f54=((u32)arg0->f28)-((u32)arg0->f50);
  }
  }else arg0->f54=size-pos;
@@ -764,7 +773,7 @@ three:
  if(!arg0->f48) arg0->f24= (s32)((void *)fn_8037CF7C(arg0->f28,0));
  else arg0->f24= (s32)((void *)fn_8037D2CC(arg0->f48,arg0->f28,0));
  if(!arg0->f24) {
- fn_80379EB8((u8 *)lbl_803DA160+0x6D);
+ fn_80379EB8((u8 *)lbl_803DA160.bufAlloc);
  return fn_8037AA3C(arg0,4);
  }
  arg0->f38++;
@@ -898,7 +907,10 @@ s32 fn_8037CBC0(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 
 #pragma pop
 
-const u8 lbl_803DA160[0x88] = "File server does not exist.\0alloc fail.\0bad seek point.\0read request size is too large. limited to file-end.\0File buffer alloc fail.";
+const StreamMsgs8037A490 lbl_803DA160 = {
+    "File server does not exist.", "alloc fail.", "bad seek point.",
+    "read request size is too large. limited to file-end.", "File buffer alloc fail."
+};
 
 Cmd12 lbl_80439560 = { 0, 0x30, 0x10 };
 Cmd12 lbl_8043956C = { 0, 0x3C, 0x10 };

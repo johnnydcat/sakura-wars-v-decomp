@@ -377,6 +377,7 @@ typedef struct T_fn_80032AB8_x14 {
 } T_fn_80032AB8_x14;
 
 void fn_80032AB8(Obj803E59A0 *arg0) {
+    T_Obj803E59A0_30_fC *vObj803E59A0_30_fC; Obj803E59A0_f28 *vObj803E59A0_f28;
  s32 fn_8037D2CC(s32,s32,s32);
  extern s32 lbl_8056FDA0;
  struct Ent14 { u32 id; f32 a, b; s32 n; u8 *list; };
@@ -386,7 +387,8 @@ void fn_80032AB8(Obj803E59A0 *arg0) {
  u32 raw;
  s32 i, j;
  arg0->f44 = -1;
- arg0->f3C = ((Obj803E59A0_f28 *)arg0->f28)->f30;
+ vObj803E59A0_f28 = (Obj803E59A0_f28 *)arg0->f28;
+ arg0->f3C = vObj803E59A0_f28->f30;
  raw = arg0->f2C->f0->f0;
  arg0->f40 = ABDA_SWAP32(raw);
  arg0->f48 = (u8 *)(fn_8037D2CC(lbl_8056FDA0,(u32)arg0->f40*0x14,0));
@@ -406,7 +408,8 @@ void fn_80032AB8(Obj803E59A0 *arg0) {
   e->fC = ABDA_SWAP32(raw);
   ((T_fn_80032AB8_x14 *)(arg0->f48+i*0x14))->f10 = fn_8037D2CC(lbl_8056FDA0,((T_fn_80032AB8_x14 *)(arg0->f48+i*0x14))->fC*8,0);
   for (j = 0; j < ((struct Ent14 *)arg0->f48)[i].n; j++) {
-   sub = ((T_Obj803E59A0_30_fC *)arg0->f30->fC)->f4[j]->f4;
+   vObj803E59A0_30_fC = (T_Obj803E59A0_30_fC *)arg0->f30->fC;
+   sub = vObj803E59A0_30_fC->f4[j]->f4;
    arg0->f34 = sub;
    raw = sub->f0;
    ((Obj803E59A0_f34 *)(((struct Ent14 *)arg0->f48)[i].list+j*8))->f0 = ABDA_SWAP32(raw);

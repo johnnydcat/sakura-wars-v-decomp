@@ -92,7 +92,7 @@ void *fn_8001787C(s32);
 
 s32 fn_80188764(void);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
+
 
 struct StateObj {
     virtual void v00();
@@ -127,7 +127,7 @@ s32 fn_8019CEF0(void *arg0, s32 *arg1);
 extern const char lbl_803C2BB0[];
 
 extern void fn_800F0240();
-void *fn_801A1A9C(void *arg0, s32 arg1);
+void *fn_801A1A9C(Obj804062B0 *arg0, s32 arg1);
 void fn_801A1B04(Obj804062B0 *arg0);
 void fn_801A1B70(Obj804062B0 *arg0);
 void fn_801A21C0(s32 arg0, s32 arg1);
@@ -147,31 +147,37 @@ void *lbl_804062B0[20] = {
     &fn_801A21C0, &fn_8019A3D0, &fn_800F0240, 0
 };  /* 0x804062B0 size 0x50 */
 
+typedef struct Str803C2CC0 {
+    /* 0x000 */ char s0[0x1E]; /* "[SLG][StartMenu] Initialized." */
+    /* 0x01E */ char s1E[0x17]; /* "[SLG][StartMenu] Kill." */
+    /* 0x035 */ char s35[0x3C]; /* "[Error][SLG][Save] Failed write. size: 0x%08X lim */
+    /* 0x071 */ char s71[0x37]; /* "[SLG][Save] Success write. size: 0x%08X limit: 0x */
+} Str803C2CC0;
 void *fn_801A1A18(Obj804062B0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000ECA8(const char *, ...);
     
-    extern const char lbl_803C2CC0[];
+    extern const Str803C2CC0 lbl_803C2CC0;
 
     fn_800177E8(arg0, arg1);
-    fn_8019A248((s32) arg0 + 0x34, arg2);
+    fn_8019A248((s32) &arg0->f34, arg2);
     arg0->f10 = lbl_804062B0;
     arg0->f34 = lbl_804062B0 + 14;
     arg0->f0 = 0x454D5353;
     arg0->f48 = 0;
     arg0->f4C = 0;
-    fn_8000ECA8(lbl_803C2CC0);
+    fn_8000ECA8(lbl_803C2CC0.s0);
     return arg0;
 }
 
-void *fn_801A1A9C(void *arg0, s32 arg1) {
+void *fn_801A1A9C(Obj804062B0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_8019A2F0(&arg0->f34, 0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -181,10 +187,10 @@ void *fn_801A1A9C(void *arg0, s32 arg1) {
 }
 
 void fn_801A1B04(Obj804062B0 *arg0) {
-    extern const char lbl_803C2CC0[];
+    extern const Str803C2CC0 lbl_803C2CC0;
     Obj80406E20V *owned;
 
-    fn_8000ECA8(lbl_803C2CC0 + 0x1E, lbl_803C2CC0);
+    fn_8000ECA8(lbl_803C2CC0.s1E, lbl_803C2CC0.s0);
     owned = arg0->f4C;
     if (owned != NULL) {
         owned->m800074F8();
@@ -200,7 +206,7 @@ s32 fn_800D9798(void); s32 fn_800D97D4(void);
 s32 fn_800116AC(void);
 void *fn_800DA24C(void *,void *,s32,s32,s32);
 M2C_UNK fn_8000ED4C(char *,...);
-extern const char lbl_803C2CC0[];
+extern const Str803C2CC0 lbl_803C2CC0;
 extern T_lbl_8056FF40 *lbl_8056FF40;
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
@@ -215,8 +221,8 @@ if(!active) break;
 p=lbl_8056FFC8->f5C;
 if(p) {
 size=fn_8019CEF0(p,(s32*)(fn_800D9798()+0x980))+0x980;
-if(size>(u32)fn_800D97D4()) { fn_8000ED4C((char*)lbl_803C2CC0+0x35,size,fn_800D97D4()); return; }
-fn_8000ECA8(lbl_803C2CC0+0x71,size,fn_800D97D4());
+if(size>(u32)fn_800D97D4()) { fn_8000ED4C((char *)lbl_803C2CC0.s35,size,fn_800D97D4()); return; }
+fn_8000ECA8(lbl_803C2CC0.s71,size,fn_800D97D4());
 }
 p=lbl_8056FFBC->f68;
 if(p->f3F8!=6) fn_801A5B18(p,6,0,0,1,0.0f);
@@ -327,6 +333,7 @@ void fn_801A1F48(void) {
     void *fn_800A6B60(void);
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     S801A1DEC_p *p;
+    T801A1F48_e *e;
 
     p = (S801A1DEC_p *)(lbl_8056FFC8->f5C);
     if (p != NULL) {
@@ -336,13 +343,15 @@ void fn_801A1F48(void) {
     if (p != NULL) {
         p->f18 |= 0x0EF08000;
     }
-    ((T801A1F48_e *)fn_800A6B60())->f18 |= 0x0EF08000;
+    e = (T801A1F48_e *)fn_800A6B60();
+    e->f18 |= 0x0EF08000;
 }
 
 void fn_801A1FB8(void) {
     void *fn_800A6B60(void);
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     S801A1DEC_p *p;
+    T801A1F48_e *e;
 
     p = (S801A1DEC_p *)(lbl_8056FFC8->f5C);
     if (p != NULL) {
@@ -352,7 +361,8 @@ void fn_801A1FB8(void) {
     if (p != NULL) {
         p->f18 &= 0xF10F7FFF;
     }
-    ((T801A1F48_e *)fn_800A6B60())->f18 &= 0xF10F7FFF;
+    e = (T801A1F48_e *)fn_800A6B60();
+    e->f18 &= 0xF10F7FFF;
 }
 
 s32 fn_801A2034(void) {
@@ -404,18 +414,18 @@ return b->f48!=0;
 }
 
 void fn_801A21C0(s32 arg0, s32 arg1) {
-    void *fn_801A1A9C(void *, s32);
-    fn_801A1A9C((void *) (arg0 - 0x34), arg1);
+    fn_801A1A9C((Obj804062B0 *) (arg0 - 0x34), arg1);
 }
 
 M2C_UNK fn_8000ED4C(char *, ...);
 
 void fn_801B3A84(void *arg0, s32 arg1);
 
-extern const char lbl_803C2CC0[168] = 
-    "[SLG][StartMenu] Initialized.\0"
-    "[SLG][StartMenu] Kill.\0"
-    "[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X\0"
-    "[SLG][Save] Success write. size: 0x%08X limit: 0x%08X\0";
+extern const Str803C2CC0 lbl_803C2CC0 = {
+    "[SLG][StartMenu] Initialized.",
+    "[SLG][StartMenu] Kill.",
+    "[Error][SLG][Save] Failed write. size: 0x%08X limit: 0x%08X",
+    "[SLG][Save] Success write. size: 0x%08X limit: 0x%08X",
+};
 
 } /* extern "C" */

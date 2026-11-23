@@ -42,14 +42,12 @@ typedef struct V_fn_80382880_arg0 {
     u32 f4; \
     u8 p8[0x8]; \
     void *f10; \
-    u8 p14[0x44]; \
+    u8 p14[0x8]; \
+    u8 f1C[0x3C];  /* sub-object (fn_80381E04) */ \
     s32 f58; \
     s32 f5C; \
-    u8 p60[0x4]; \
-    u32 f64; \
-    u8 p68[0x1C]; \
-    s32 f84; \
-    s32 f88;
+    union { u8 f60[0x2C]; struct { u8 p60[0x4]; u32 f64; u8 p68[0x1C]; s32 f84; s32 f88; }; }; /* sub-object (fn_8037D1B4) */ \
+    u8 f8C[0x3C];  /* sub-object (fn_80381E04) */
 typedef struct S8038297C_mgr { S8038297C_mgr_MEMBERS } S8038297C_mgr;
 /* S80382E20_temp_r4: pointer type inferred from use (tinf): fn_80382E20:temp_r4 */
 #define S80382E20_temp_r4_MEMBERS \
@@ -468,6 +466,7 @@ return arg0;
 #pragma pop
 
 void fn_80382370(Obj8043978C *arg0) {
+    Obj80439760 *vObj80439760;
     arg0->f58 = 0;
     arg0->f5C = 0;
     arg0->f54 = 0;
@@ -475,7 +474,8 @@ void fn_80382370(Obj8043978C *arg0) {
     arg0->f64 = 0;
     arg0->f68 = 0;
     arg0->fB0 = 0;
-    ((Obj80439760 *)arg0)->fAC = 0;
+    vObj80439760 = (Obj80439760 *)arg0;
+    vObj80439760->fAC = 0;
     arg0->fA8 = 0;
 }
 
@@ -739,23 +739,25 @@ extern void * lbl_80439778[];
 extern s32 lbl_80570AAC;
 s32 fn_8038297C(const PadCopyPair *arg0) {
     Obj803DF4E0V *mgr;
+    S8038297C_mgr *m;
 
     if (lbl_80570AAC == 0) {
         mgr = (Obj803DF4E0V *)fn_8000D760(0xC8);
         if (mgr != NULL) {
+            m = (S8038297C_mgr *)mgr;
             fn_80381C84((Obj80439760 *)mgr, 2);
-            ((S8038297C_mgr *)mgr)->f10 = lbl_80439724;
-            fn_80381E04((Obj80439760 *)((u8 *)mgr + 0x1C));
-            ((S8038297C_mgr *)mgr)->f10 = lbl_80439778;
-            fn_8037D1B4((u8 *)mgr + 0x60, arg0->x, arg0->y, 0x10);
-            ((S8038297C_mgr *)mgr)->f88 = arg0->x;
-            fn_80381E04((Obj80439760 *)((u8 *)mgr + 0x8C));
-            if ((((S8038297C_mgr *)mgr)->f64 & 0x40000000) || (((S8038297C_mgr *)mgr)->f88 == 0)) {
+            m->f10 = lbl_80439724;
+            fn_80381E04((Obj80439760 *)m->f1C);
+            m->f10 = lbl_80439778;
+            fn_8037D1B4(m->f60, arg0->x, arg0->y, 0x10);
+            m->f88 = arg0->x;
+            fn_80381E04((Obj80439760 *)m->f8C);
+            if ((m->f64 & 0x40000000) || (m->f88 == 0)) {
                 mgr->f4 |= 0x40000000;
             } else {
-                ((S8038297C_mgr *)mgr)->f5C = 0x10;
-                ((S8038297C_mgr *)mgr)->f58 = 0;
-                ((S8038297C_mgr *)mgr)->f84 = 0;
+                m->f5C = 0x10;
+                m->f58 = 0;
+                m->f84 = 0;
             }
         }
         lbl_80570AAC = (s32)mgr;

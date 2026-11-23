@@ -130,12 +130,6 @@ s32 fn_80050620(void) {
     return 0x25B;
 }
 
-typedef struct T80050628_a {
-    void *f0[1];
-} T80050628_a;
-typedef struct T80050628_a_2 {
-    s32 f0[1];
-} T80050628_a_2;
 void fn_80050628(Obj803E6878 *arg0) {
     f32 fn_8036AF70(void *);
     
@@ -143,6 +137,8 @@ void fn_80050628(Obj803E6878 *arg0) {
     Obj803E6878_f24_f40 *track;
     T_T_Obj803E6878_2C_0 *table;
     T_fn_80050628_node *node;
+    T_fn_80050628_node **nodes;
+    s32 *done;
     f32 *entry;
     f32 t;
     f32 base;
@@ -160,7 +156,8 @@ void fn_80050628(Obj803E6878 *arg0) {
         if (arg0->f38 < arg0->f3C) {
             for (i = 0; i < arg0->f30; i++) {
                 table = arg0->f2C->f0;
-                node = ((T80050628_a *)table->f4)->f0[i];
+                nodes = (T_fn_80050628_node **)table->f4;
+                node = nodes[i];
                 entry = node->f4;
                 if (SwapF32p_8004747C(entry) < 0.0f) {
                     t = base + SwapF32p_8004747C(entry);
@@ -170,18 +167,21 @@ void fn_80050628(Obj803E6878 *arg0) {
                 } else {
                     t = SwapF32p_8004747C(entry);
                 }
-                if (!((T80050628_a_2 *)arg0->f40)->f0[i]) {
+                done = (s32 *)arg0->f40;
+                if (!done[i]) {
                     cb = (void (*)(s32, s32, s32, f32)) arg0->f20->f74;
                     if (cb) {
                         cb(3, (s32) SwapF32p_8004747C(entry + 1), (s32) SwapF32p_8004747C(entry + 2), t);
                     }
                 }
-                ((T80050628_a_2 *)arg0->f40)->f0[i] = 0;
+                done = (s32 *)arg0->f40;
+                done[i] = 0;
             }
         }
         for (j = 0; j < arg0->f30; j++) {
             table = arg0->f2C->f0;
-            node = ((T80050628_a *)table->f4)->f0[j];
+            nodes = (T_fn_80050628_node **)table->f4;
+            node = nodes[j];
             entry = node->f4;
             if (SwapF32p_8004747C(entry) < 0.0f) {
                 t = base + SwapF32p_8004747C(entry);
@@ -191,13 +191,15 @@ void fn_80050628(Obj803E6878 *arg0) {
             } else {
                 t = SwapF32p_8004747C(entry);
             }
-            if (!((T80050628_a_2 *)arg0->f40)->f0[j]
+            done = (s32 *)arg0->f40;
+            if (!done[j]
                 && arg0->f38 >= t) {
                 cb = (void (*)(s32, s32, s32, f32)) arg0->f20->f74;
                 if (cb) {
                     cb(3, (s32) SwapF32p_8004747C(entry + 1), (s32) SwapF32p_8004747C(entry + 2), t);
                 }
-                ((T80050628_a_2 *)arg0->f40)->f0[j] = 1;
+                done = (s32 *)arg0->f40;
+                done[j] = 1;
             }
         }
         arg0->f3C = arg0->f38;
