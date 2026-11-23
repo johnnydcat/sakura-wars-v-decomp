@@ -1,5 +1,9 @@
 /* Functions from 0x8018F848 to 0x801913E0, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct S_fn_8019136C_arg0 {
+    u8 p0[0x34];
+    char f34[0x4];
+} S_fn_8019136C_arg0;
 #include "cls/Obj80406F80.h"
 #include "cls/Obj80406808.h"
 #include "cls/Obj80407188.h"
@@ -722,13 +726,14 @@ void fn_80190C30(Obj804055F0 *arg0, s32 arg1) {
 void fn_8019ECE0(void *, s32, s32, f32);
 void fn_80011F34(s32, f32, f32);
 void fn_80190D20(Obj804055F0 *arg0) {
+    Obj80406E20V *self = (Obj80406E20V *)arg0;
 
     extern T_lbl_8056FF88 *lbl_8056FF88;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
     arg0->f64 = 0.0f;
-    ((Obj80406E20V *) arg0)->m801B2B30();
+    self->m801B2B30();
     if (lbl_8056FFBC->f3C != -1) {
         fn_80011F34(lbl_8056FFBC->f3C, 0.0f, ((V_fn_8018FF48_lbl_8056FFBC_f50 *)lbl_8056FFBC->f50)->f994);
     }
@@ -993,14 +998,14 @@ void fn_801912AC(Obj804055F0 *arg0) {
     fn_801BFC14((s32)arg0->f4C);
 }
 
-void *fn_8019136C(void *arg0, s32 arg1) {
+void *fn_8019136C(S_fn_8019136C_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_8019A2F0(arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {

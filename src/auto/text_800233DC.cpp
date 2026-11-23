@@ -1,5 +1,9 @@
 /* Functions from 0x800233DC to 0x80023EB4, a part of text_8001E134.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct S_fn_800239E8_arg0 {
+    u8 p0[0x8];
+    u8 f8[0x4];
+} S_fn_800239E8_arg0;
 #include "cls/Obj803E50C8.h"
 
 extern "C" {
@@ -282,6 +286,7 @@ void *fn_800238DC(Obj803E51C0 *arg0) {
 }
 
 void *fn_8002393C(u8 *arg0, s32 arg1) {
+    Obj803E51C0 *self = (Obj803E51C0 *)arg0;
     M2C_UNK fn_8037D388(s32, s32, s32);
     void *fn_8001BAD4(void *, s32);
     void fn_8001BB1C(void *);
@@ -295,7 +300,7 @@ void *fn_8002393C(u8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         i = 0;
-        ((Obj803E51C0 *)arg0)->f4 = lbl_803E51C0;
+        self->f4 = lbl_803E51C0;
         off = 0;
         zero = 0;
         do {
@@ -317,10 +322,10 @@ void *fn_8002393C(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800239E8(void *arg0, u32 arg1) {
+s32 fn_800239E8(S_fn_800239E8_arg0 *arg0, u32 arg1) {
     T_fn_800239E8_p *p;
 
-    p = (T_fn_800239E8_p *)((void **) ((u8 *) arg0 + 8))[arg1 % 5];
+    p = (T_fn_800239E8_p *)((void **) (arg0->f8))[arg1 % 5];
     while (p != NULL) {
         if (p->f4 == arg1) {
             return p->f0;

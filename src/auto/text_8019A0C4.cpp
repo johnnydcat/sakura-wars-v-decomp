@@ -271,6 +271,7 @@ typedef struct V_fn_8019A444_arg0 {
     f32 f60;
 } V_fn_8019A444_arg0;
 void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
+    V_fn_8019A444_arg0 *self = (V_fn_8019A444_arg0 *)arg0;
  M2C_UNK fn_800177E8(void *, s32);
  M2C_UNK fn_8019A248(s32,V_fn_8019A248_arg1 *);
 
@@ -298,7 +299,7 @@ void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  arg0->f64=0;
  arg0->f48=1;
  arg0->f68=0.2f;
- ((V_fn_8019A444_arg0 *)arg0)->f60=0.5f;
+ self->f60=0.5f;
  arg0->f54=0.0f;
  arg0->f58=0.0f;
  arg0->f5C=0.0f;

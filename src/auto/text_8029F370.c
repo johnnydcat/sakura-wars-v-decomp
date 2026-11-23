@@ -176,6 +176,7 @@ M2C_UNK __ct__Q44nw4r3snd6detail9SeqPlayerFv(SeqPlayer *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma scheduling 604
 extern "C" M2C_UNK __dt__Q44nw4r3snd6detail9SeqPlayerFv(s32 arg0,s32 arg1) {
+    SeqPlayer *self = (SeqPlayer *)arg0;
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 M2C_UNK OSLockMutex(s32);
 M2C_UNK OSUnlockMutex(s32);
@@ -186,20 +187,20 @@ M2C_UNK fn_8000D810(void*);
 extern void *lbl_80415C70[];
 s32 i; void *part; void *part2; s32 offset; void *p; 
 if(arg0) {
-((SeqPlayer *)arg0)->base.vtable=((u8 *)lbl_80415C70);
-((SeqPlayer *)arg0)->mDisposeCallback.vtable=((u8 *)lbl_80415C70)+0x24;
-((SeqPlayer *)arg0)->mPlayerCallback.vtable=((u8 *)lbl_80415C70)+0x38;
+self->base.vtable=((u8 *)lbl_80415C70);
+self->mDisposeCallback.vtable=((u8 *)lbl_80415C70)+0x24;
+self->mPlayerCallback.vtable=((u8 *)lbl_80415C70)+0x38;
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-if(((SeqPlayer *)arg0)->mStartedFlag) {
-part=(void*)arg0; if(arg0) part=&((SeqPlayer *)arg0)->mPlayerCallback;
+if(self->mStartedFlag) {
+part=(void*)arg0; if(arg0) part=&self->mPlayerCallback;
 UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(),part);
-((SeqPlayer *)arg0)->mStartedFlag=0;
+self->mStartedFlag=0;
 }
-if(((SeqPlayer *)arg0)->mActiveFlag) {
-part2=(void*)arg0; if(arg0) part2=&((SeqPlayer *)arg0)->mDisposeCallback;
+if(self->mActiveFlag) {
+part2=(void*)arg0; if(arg0) part2=&self->mDisposeCallback;
 ((void (*)(void*,void*))UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback)(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(),part2);
-((SeqPlayer *)arg0)->mActiveFlag=0;
+self->mActiveFlag=0;
 }
 i=0; offset=0;
 do {
@@ -208,7 +209,7 @@ if(i>15) p=NULL; else p=((SeqPlayer *)(arg0+offset))->mTracks[0];
 if(!p) OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 else {
 Close__Q44nw4r3snd6detail8SeqTrackFv(p);
-((SeqPlayer *)arg0)->mSeqTrackAllocator->FreeTrack(((SeqPlayer *)(arg0+offset))->mTracks[0]);
+self->mSeqTrackAllocator->FreeTrack(((SeqPlayer *)(arg0+offset))->mTracks[0]);
 ((SeqPlayer *)(arg0+offset))->mTracks[0]=0;
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
@@ -262,7 +263,7 @@ extern "C" s32 Setup__Q44nw4r3snd6detail9SeqPlayerFPQ44nw4r3snd6detail17SeqTrack
     M2C_UNK SetPlayerTrackNo__Q44nw4r3snd6detail8SeqTrackFi(void *, s32);
 
     s32 i;
-    void *part;
+    SeqPlayer *part;
     void *p;
     SeqPlayer *walk;
     s32 count, irq;
@@ -273,14 +274,14 @@ extern "C" s32 Setup__Q44nw4r3snd6detail9SeqPlayerFPQ44nw4r3snd6detail17SeqTrack
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (arg0->mStartedFlag != 0) {
-        part = arg0;
-        if (arg0) part = &arg0->mPlayerCallback;
+        part = (SeqPlayer *)arg0;
+        if (arg0) part = (SeqPlayer *)(&arg0->mPlayerCallback);
         UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), part);
         arg0->mStartedFlag = 0;
     }
     if (arg0->mActiveFlag != 0) {
-        part = arg0;
-        if (arg0) part = &arg0->mDisposeCallback;
+        part = (SeqPlayer *)arg0;
+        if (arg0) part = (SeqPlayer *)(&arg0->mDisposeCallback);
         ((void (*)(void *, void *)) UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback)(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), part);
         arg0->mActiveFlag = 0;
     }
@@ -315,7 +316,7 @@ extern "C" s32 Setup__Q44nw4r3snd6detail9SeqPlayerFPQ44nw4r3snd6detail17SeqTrack
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 1;
     }
-    part = arg0; /* walks the track slots like walk above (one variable for both uses, as in the target) */
+    part = (SeqPlayer *)arg0; /* walks the track slots like walk above (one variable for both uses, as in the target) */
     count = 0;
     while (arg2 != 0) {
         if (arg2 & 1) {
@@ -324,18 +325,18 @@ extern "C" s32 Setup__Q44nw4r3snd6detail9SeqPlayerFPQ44nw4r3snd6detail17SeqTrack
             if (count > 15) {
                 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             } else {
-                ((SeqPlayer *)part)->mTracks[0] = channel;
+                part->mTracks[0] = channel;
                 SetPlayerTrackNo__Q44nw4r3snd6detail8SeqTrackFi(channel, count);
                 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
             }
         }
         arg2 = (u32) arg2 >> 1;
-        part = (SeqTrack **)part + 1;
+        part = (SeqPlayer *)((SeqTrack **)part + 1);
         count++;
     }
     OSRestoreInterrupts(irq);
-    part = arg0;
-    if (arg0) part = &arg0->mDisposeCallback;
+    part = (SeqPlayer *)arg0;
+    if (arg0) part = (SeqPlayer *)(&arg0->mDisposeCallback);
     ((void (*)(void *, void *)) RegisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback)(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), part);
     arg0->mSeqTrackAllocator = arg1;
     arg0->mActiveFlag = 1;
@@ -488,6 +489,7 @@ void CallSeqUserprocCallback__Q44nw4r3snd6detail9SeqPlayerFUsPQ44nw4r3snd6detail
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 extern "C" void InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32 arg0, u32 arg1, u32 arg2) {
+    SeqPlayer *self = (SeqPlayer *)arg0;
  s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 
  M2C_UNK UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(s32,void *);
@@ -500,31 +502,31 @@ extern "C" void InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32 arg0, u3
  SeqPlayer *walk;
  s32 offset;
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
- if(((SeqPlayer *)arg0)->mActiveFlag) {
+ if(self->mActiveFlag) {
  for(offset=0;offset<64;offset+=4) {
  s32 address=arg0+offset;
  SeqTrack *entry=((SeqPlayer *)address)->mTracks[0];
  if(entry && arg1<=(u32)entry->mParserTrackParam.baseAddr && (u32)entry->mParserTrackParam.baseAddr<=arg2) {
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
- if(((SeqPlayer *)arg0)->mStartedFlag!=0) {
- part=(void*)arg0; if(arg0) part=&((SeqPlayer *)arg0)->mPlayerCallback;
+ if(self->mStartedFlag!=0) {
+ part=(void*)arg0; if(arg0) part=&self->mPlayerCallback;
  UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(),part);
- ((SeqPlayer *)arg0)->mStartedFlag=0;
+ self->mStartedFlag=0;
  }
- if(((SeqPlayer *)arg0)->mActiveFlag!=0) {
- part2=(void*)arg0; if(arg0) part2=&((SeqPlayer *)arg0)->mDisposeCallback;
+ if(self->mActiveFlag!=0) {
+ part2=(void*)arg0; if(arg0) part2=&self->mDisposeCallback;
  ((void (*)(void *,void *))UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback)(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(),part2);
- ((SeqPlayer *)arg0)->mActiveFlag=0;
+ self->mActiveFlag=0;
  }
- walk=(SeqPlayer *)arg0; i=0;
+ walk=self; i=0;
  do {
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  if(i>15) p=NULL; else p=walk->mTracks[0];
  if(!p) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);}
  else {
  Close__Q44nw4r3snd6detail8SeqTrackFv(p);
- ((SeqPlayer *)arg0)->mSeqTrackAllocator->FreeTrack(walk->mTracks[0]);
+ self->mSeqTrackAllocator->FreeTrack(walk->mTracks[0]);
  walk->mTracks[0]=0;
  OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  }

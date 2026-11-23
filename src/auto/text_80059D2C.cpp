@@ -48,10 +48,11 @@ void fn_800233A8(void *arg0, f32 farg0);
 
 
 M2C_UNK fn_80059D2C(Obj803E6BF8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    Obj803E5180V *self = (Obj803E5180V *)arg0;
 
     fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E6BF8;
-    ((Obj803E5180V *) arg0)->m80021C54();
+    self->m80021C54();
     return (M2C_UNK) arg0;
 }
 

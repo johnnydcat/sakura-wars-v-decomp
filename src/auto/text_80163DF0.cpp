@@ -1,5 +1,9 @@
 /* Functions from 0x80163DF0 to 0x801645E4, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct S_fn_80163FB0_arg0 {
+    u8 p0[0x34];
+    char f34[0x4];
+} S_fn_80163FB0_arg0;
 #include "cls/S80163DF0.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803EC450.h"
@@ -53,6 +57,7 @@ s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1);
 void fn_80164EF0(void *arg0);
 
 void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
+    S80163DF0_f238 *arg0_f238p = (S80163DF0_f238 *)arg0->f238;
     s32 fn_800B8B4C(void *);
     void *fn_801645E4(void *, s32, s32);
     s32 fn_801C173C(void *);
@@ -64,7 +69,7 @@ void *fn_80163DF0(S80163DF0 *arg0, s32 arg1) {
     s32 idx;
     Obj80403420 *obj;
     s32 res;
-    u32 key = ((S80163DF0_f238 *)arg0->f238)->f20;
+    u32 key = arg0_f238p->f20;
 
     if (lbl_8056FF28 != 0) {
         res = fn_801644F4((Obj804033D0 *)lbl_8056FF28, key);
@@ -114,13 +119,13 @@ void *fn_80163F20(Obj804033D0 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *fn_80163FB0(void *arg0, s32 arg1) {
+void *fn_80163FB0(S_fn_80163FB0_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_8019A2F0(arg0->f34, 0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -280,6 +285,7 @@ typedef struct Obj804033D0_80163DF0 {
     u32 *f58;
 } Obj804033D0_80163DF0;
 s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1) {
+    Obj804033D0_80163DF0 *self = (Obj804033D0_80163DF0 *)arg0;
     s32 *values;
     s32 empty;
     s32 found;
@@ -296,7 +302,7 @@ s32 fn_801644F4(Obj804033D0 *arg0, u32 arg1) {
     empty = -1;
     found = -1;
     for (i = 0; i < arg0->f54; i++) {
-        key = ((Obj804033D0_80163DF0 *)arg0)->f58[i];
+        key = self->f58[i];
         if (key == 0) {
             empty = i;
         } else if (arg1 == key) {

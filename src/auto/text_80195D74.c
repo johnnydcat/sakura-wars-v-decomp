@@ -201,6 +201,7 @@ void fn_8019623C(void) {
 }
 
 void fn_80196240(Obj80405B10 *arg0) {
+    T_lbl_8056FFBC *srcp;
     M2C_UNK fn_801B43D8(void *, s32);
     extern void *lbl_8056FFBC;
     Obj80406808 *dst;
@@ -208,11 +209,12 @@ void fn_80196240(Obj80405B10 *arg0) {
 
     fn_801B43D8(arg0->f4C, 0xD2);
     src = lbl_8056FFBC;
+    srcp = (T_lbl_8056FFBC *)src;
     dst = arg0->f4C;
-    dst->fBC = ((T_lbl_8056FFBC *)src)->f74;
-    dst->fC0 = ((T_lbl_8056FFBC *)src)->f78;
-    dst->fC4 = ((T_lbl_8056FFBC *)src)->f7C;
-    dst->fC8 = ((T_lbl_8056FFBC *)src)->f80;
+    dst->fBC = srcp->f74;
+    dst->fC0 = srcp->f78;
+    dst->fC4 = srcp->f7C;
+    dst->fC8 = srcp->f80;
     dst->fA4 |= 0x02000000;
     dst->fB0 |= 0x40;
 }

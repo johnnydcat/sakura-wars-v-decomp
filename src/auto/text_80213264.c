@@ -21,7 +21,8 @@ typedef struct S802132BC { S802132BC_MEMBERS } S802132BC;
     u32 f4; \
     u32 f8; \
     u16 fC; \
-    u16 fE;
+    u16 fE; \
+    u8 f10[0x4];
 typedef struct S80213CA4 { S80213CA4_MEMBERS } S80213CA4;
 /* Obj8040B4BC: vtable lbl_8040B4BC (auto/text_80213264.c) */
 #define Obj8040B4BC_MEMBERS \
@@ -365,7 +366,7 @@ s32 fn_801D3280(s32,void*,s32,s32);
 M2C_UNK fn_8000ED4C(char*,...);
 extern char lbl_803C96B0[];
 s32 total=0;
-T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)((u8*)arg0+0x10);
+T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)(arg0->f10);
 s32 result;
 s32 manager;
 arg0->f0=0x41535647;
@@ -429,7 +430,7 @@ s32 fn_801D3280(s32,void*,s32,s32);
 M2C_UNK fn_8000ED4C(char*,...);
 extern char lbl_803C96B0[];
 s32 total=0;
-T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)((u8*)arg0+0x10);
+T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)(arg0->f10);
 s32 result;
 s32 manager;
 arg0->f0=0x41535653;

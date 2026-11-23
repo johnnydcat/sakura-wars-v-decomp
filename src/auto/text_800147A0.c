@@ -286,6 +286,7 @@ arg0->f120=32;
 }
 
 ListNode214 *fn_80014AC0(ListNode214 *arg0, s32 arg1) {
+    Obj803DFCB0 *self = (Obj803DFCB0 *)arg0;
     M2C_UNK fn_8000D810(void *);
     void fn_80014B64();
     M2C_UNK fn_8037F1A8(void *, s32);
@@ -296,7 +297,7 @@ ListNode214 *fn_80014AC0(ListNode214 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         temp_r5 = arg0->prev;
-        ((Obj803DFCB0 *)arg0)->f10 = (void *)lbl_803DFCB0;
+        self->f10 = (void *)lbl_803DFCB0;
         if (temp_r5 == NULL) {
             lbl_8056FD08 = arg0->next;
         } else {

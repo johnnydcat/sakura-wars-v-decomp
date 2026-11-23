@@ -319,11 +319,10 @@ p=arg0->stm;if(p){arg0->stm=0;ADXSTM_EntryEosFunc(p,0,0);ADXSTM_Destroy(p);}
 p=arg0->lsc;if(p){arg0->lsc=0;LSC_Destroy(p);}
 ADXCRS_Lock();
 obj=arg0->sjf;if(obj){arg0->sjf=0;SJ_Destroy(obj);}
-p=arg0; /* sjo[i]/sjx[i]/sjy[i] read through the handle shifted by i words */
-for(i=0;i<arg0->maxnch;p=(u8 *)p+4,i++) {
-obj=((ADXT_OBJ *)p)->sjo[0];if(obj){((ADXT_OBJ *)p)->sjo[0]=0;SJ_Destroy(obj);}
-obj=((ADXT_OBJ *)p)->sjx[0];if(obj){((ADXT_OBJ *)p)->sjx[0]=0;SJ_Destroy(obj);}
-obj=((ADXT_OBJ *)p)->sjy[0];if(obj){((ADXT_OBJ *)p)->sjy[0]=0;SJ_Destroy(obj);}
+for(i=0;i<arg0->maxnch;i++) {
+obj=arg0->sjo[i];if(obj){arg0->sjo[i]=0;SJ_Destroy(obj);}
+obj=arg0->sjx[i];if(obj){arg0->sjx[i]=0;SJ_Destroy(obj);}
+obj=arg0->sjy[i];if(obj){arg0->sjy[i]=0;SJ_Destroy(obj);}
 }
 p=arg0->amp;if(p){arg0->amp=0;fn_802337EC(p);}
 memset(arg0,0,0xC4);arg0->used=0;ADXCRS_Unlock();
@@ -364,7 +363,7 @@ void adxt_start_sj(ADXT_OBJ *arg0, SJ arg1) {
     for (; i < arg0->maxnch; i++) {
         obj = p->sjo[0];
         SJ_Reset(obj);
-        p = (ADXT_OBJ *)((u8 *)p + 4);
+        p = (ADXT_OBJ *)((u8 *)&p->sjd);
     }
     ADXSJD_SetInSj(arg0->sjd, arg1);
     arg0->sji = arg1;
@@ -744,7 +743,11 @@ void adxt_SetOutPan(ADXT_OBJ *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 ADXT_GetOutPan(void *arg0, s32 arg1) {
+typedef struct S_ADXT_GetOutPan_arg0 {
+    u8 p0[0x42];
+    s16 f42;
+} S_ADXT_GetOutPan_arg0;
+s32 ADXT_GetOutPan(S_ADXT_GetOutPan_arg0 *arg0, s32 arg1) {
     void ADXCRS_Enter(void);
     void ADXCRS_Leave(void);
     M2C_UNK ADXERR_CallErrFunc1(s32);
@@ -756,7 +759,7 @@ s32 ADXT_GetOutPan(void *arg0, s32 arg1) {
         ADXERR_CallErrFunc1((s32) (lbl_803CB488 + 0x2CA));
         var_r31 = 0;
     } else {
-        var_r31 = ((s16 *) ((u8 *) arg0 + 0x42))[arg1];
+        var_r31 = (&arg0->f42)[arg1];
     }
     ADXCRS_Leave();
     return var_r31;
@@ -854,7 +857,11 @@ s32 adxt_GetNumSctIbuf(ADXT_OBJ *arg0) {
     return 0;
 }
 
-s32 adxt_GetNumSmplObuf(void *arg0, s32 arg1) {
+typedef struct S_adxt_GetNumSmplObuf_arg0 {
+    u8 p0[0x18];
+    u8 f18[0x4];
+} S_adxt_GetNumSmplObuf_arg0;
+s32 adxt_GetNumSmplObuf(S_adxt_GetNumSmplObuf_arg0 *arg0, s32 arg1) {
     M2C_UNK ADXERR_CallErrFunc1(s32);
     extern const u8 lbl_803CB488[];
     struct SJ_OBJ *obj;
@@ -863,7 +870,7 @@ s32 adxt_GetNumSmplObuf(void *arg0, s32 arg1) {
         ADXERR_CallErrFunc1((s32) (lbl_803CB488 + 0x11C));
         return -1;
     }
-    obj = ((void **) ((u8 *) arg0 + 0x18))[arg1];
+    obj = ((void **) (arg0->f18))[arg1];
     if (obj != NULL) {
         return SJ_GetNumData(obj, 1) / 2;
     }
@@ -1219,6 +1226,7 @@ s32 ADXT_InsertSilence(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 adxt_InsertSilence(s32 arg0, s32 arg1, s32 arg2);
 s32 adxt_InsertSilence(s32 arg0, s32 arg1, s32 arg2) {
+    ADXT_OBJ *self = (ADXT_OBJ *)arg0;
     void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
     s32 block;
     struct SJ_OBJ *obj;
@@ -1227,7 +1235,7 @@ s32 adxt_InsertSilence(s32 arg0, s32 arg1, s32 arg2) {
     s32 first;
     SJCK range, rest;
 
-    obj = ((ADXT_OBJ *)arg0)->sji;
+    obj = self->sji;
     if (obj == NULL) {
         return 0;
     }

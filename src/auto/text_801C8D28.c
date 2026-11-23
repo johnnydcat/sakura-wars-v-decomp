@@ -103,6 +103,8 @@ typedef struct T_lbl_8056FFBC_f60 {
     u8 p0[0x48];
     u8 f48[0xAC];
     u32 fF4;
+    u8 pF8[0xC]; u8 f104[0x4];
+
 } T_lbl_8056FFBC_f60;
 #define T_fn_801C8D28_mgr_MEMBERS \
     u8 p0[0x4]; \
@@ -121,9 +123,9 @@ struct T_fn_801C8D28_c { T_fn_801C8D28_c_MEMBERS };
 typedef struct T_fn_801C8F18_part {
     u8 p0[0x10];
     f32 f10;
-    u8 f14[0x20];
+    u8 f14[0x10]; u8 f24[0x10];
     f32 f34;
-    u8 f38[0x20];
+    u8 f38[0x10]; u8 f48[0x10];
     f32 f58;
 } T_fn_801C8F18_part;
 typedef struct T_fn_801C92AC_hit {
@@ -422,13 +424,13 @@ else fn_8039E270(mat,(s32)parent->f150);
 }
 part=(T_fn_801C8F18_part *)((u8*)arg0->f238+0x280);
 fn_8039E5C8(arg0->f244,mat,part->f14);
-fn_8039E5C8(arg0->f254,mat,(u8*)part+0x24);
+fn_8039E5C8(arg0->f254,mat,part->f24);
 b=V4_Add((struct V4*)(arg0->f244),(struct V4*)(arg0->f254));
 a=V4_Scale(&b,lbl_805738B8);
 { f32 w=a.w,z=a.z,y=a.y,x=a.x; arg0->f268=x;arg0->f26C=y;arg0->f270=z;arg0->f274=w; }
 arg0->f264=part->f34*arg0->f124;
 fn_8039E5C8(arg0->f278,mat,part->f38);
-fn_8039E5C8(arg0->f288,mat,(u8*)part+0x48);
+fn_8039E5C8(arg0->f288,mat,part->f48);
 arg0->f298=part->f58*arg0->f124;
 d=V4_Add((struct V4*)(arg0->f278),(struct V4*)(arg0->f288));
 c=V4_Scale(&d,lbl_805738B8);
@@ -523,7 +525,7 @@ added=V4_Add((struct V4*)&actor->fCC,&scaled);V4_CopyFloats(&dest,&added);dest.y
 if(*fn_801C116C(actor)==0){lift=actor->f264;dest.y+=lift;}
 fn_80061DD8((u8*)actor+0x2E0,&dest);fn_80060A94((u8*)actor+0x32C,&dest);
 fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
-world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);
+world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit=fn_80060E00(world->f48,sub,(u8*)actor+0x2E0,flags,-1);
 if(hit){
 correction=V4_Scale((struct V4*)hit->f60,hit->f70);
@@ -560,7 +562,7 @@ extern f32 lbl_805738D0;
 extern f32 lbl_805738D4;
 extern const struct Quat lbl_803C4928;
 Obj804038C0 query, ray, capsule;CapsuleCA56C shape;f32 pos[5];u32 flags[5];RayCA56C first,second;
-struct V4 delta;struct Quat dir,a,b;
+struct V4 delta,dir;struct Quat a,b;
 struct V4 neg,sum,diff,added;struct V4 *dest;
 T_lbl_8056FFBC_f60 *world; T_lbl_8056FFBC_f60 *sub; struct V4 *hit2; T_fn_801CB5FC_pointArg *hit;s32 id,ang,raw;BOOL mode;f32 scale,lift,dx,dz;u32 test;
 lbl_8056FFBC->f60->fF4&=~8;
@@ -573,28 +575,28 @@ pos[0]=pointArg->x;pos[1]=pointArg->y;pos[2]=pointArg->z;pos[3]=pointArg->w;
 query.f40=0;fn_8006063C(query.p4C,&query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(actor->f54&2))flags[0]|=0x80;
-world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);
+world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit=fn_80060E00((u8*)&world->f48,sub,&query,flags,1);
 if(!hit){fn_80174E6C(&query,-1);return 0;}
 delta=V4_Sub(hit,&actor->fBC);
 dz=hit->f18;dx=hit->f10;
-((struct V4*)&dir)->x=dx;((struct V4*)&dir)->y=lbl_805738BC;((struct V4*)&dir)->z=dz;((struct V4*)&dir)->w=lbl_805738C0;
-fn_803A1100(&dir,&dir);
+dir.x=dx;dir.y=lbl_805738BC;dir.z=dz;dir.w=lbl_805738C0;
+fn_803A1100((struct Quat *)&dir,(struct Quat *)&dir);
 fn_803A1100(&a,(struct Quat*)&delta);
-if(fn_803A10FC((f32*)&a,&dir)<lbl_805738BC){neg=V4_NegateXYZ((struct V4*)&dir);V4_CopyFloats((struct V4*)&dir,&neg);}
+if(fn_803A10FC((f32*)&a,(struct Quat *)&dir)<lbl_805738BC){neg=V4_NegateXYZ(&dir);V4_CopyFloats(&dir,&neg);}
 fn_803A1100(&b,(struct Quat*)dirArg);
-raw=(s32)(lbl_805738C4*(f32)acos(fn_803A10FC((f32*)&b,&dir)));
+raw=(s32)(lbl_805738C4*(f32)acos(fn_803A10FC((f32*)&b,(struct Quat *)&dir)));
 ang=(WrapAngleSplit(raw)>=0)?WrapAngleSplit(raw):-WrapAngleSplit(raw);
 if(ang>lbl_8056FFBC->f50->f1CC){fn_80174E6C(&query,-1);return 0;}
 scale=actor->f264;
-((struct V4*)&dir)->x*=scale;((struct V4*)&dir)->y*=scale;((struct V4*)&dir)->z*=scale;
-delta.x+=((struct V4*)&dir)->x;delta.y+=((struct V4*)&dir)->y;delta.z+=((struct V4*)&dir)->z;
+dir.x*=scale;dir.y*=scale;dir.z*=scale;
+delta.x+=dir.x;delta.y+=dir.y;delta.z+=dir.z;
 fn_80174E00(&ray,0);
 id=actor->f90;ray.f80=id;id=(s16)id;if(ray.f82<0)ray.f82=id;
 first.start.x=pointArg->x;first.start.z=pointArg->z;first.start.w=pointArg->w;first.start.y=pointArg->y+lbl_805738C0;
 first.delta.x=delta.x;first.delta.y=delta.y;first.delta.z=delta.z;first.delta.w=delta.w;
 *(RayCA56C *)&ray=first;ray.f40=4;fn_8006063C(ray.p4C,&ray);
-world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);
+world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit2=fn_80060E00((u8*)&world->f48,sub,&ray,flags,1);
 test=hit2 ? 1U : 0U;
 sum=V4_Add(pointArg,&delta);
@@ -603,7 +605,7 @@ second.start.y+=test?lbl_805738C0:lbl_805738C8;
 second.delta.x=lbl_805738BC;second.delta.y=test?lbl_805738CC:lbl_805738D0;second.delta.z=lbl_805738BC;second.delta.w=lbl_805738C0;
 *(RayCA56C *)&ray=second;ray.f40=4;fn_8006063C(ray.p4C,&ray);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
-world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);
+world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit2=fn_80060E00((u8*)&world->f48,sub,&ray,flags,1);
 if(!hit2){fn_80174E6C(&ray,-1);fn_80174E6C(&query,-1);return 0;}
 dest=(struct V4*)&lbl_8056FFBC->f74;dest->x=hit2->x;dest->y=hit2->y;dest->z=hit2->z;dest->w=hit2->w;
@@ -612,8 +614,8 @@ if(fn_801BEDF0(actor,&lbl_8056FFBC->f74)>=actor->f7A){
 mode=fn_801CC084(actor->f94)==8;
 if(!mode){fn_80174E6C(&ray,-1);fn_80174E6C(&query,-1);return 0;}
 }
-fn_803A1100(&dir,(struct Quat*)((u8*)hit2+16));
-lbl_8056FFBC->f78+=lbl_805738D4+actor->f264/fn_803A10FC((f32*)&dir,(void*)&lbl_803C4928);
+fn_803A1100((struct Quat *)&dir,(struct Quat*)((u8*)hit2+16));
+lbl_8056FFBC->f78+=lbl_805738D4+actor->f264/fn_803A10FC((f32*)(struct Quat *)&dir,(void*)&lbl_803C4928);
 fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
 fn_80174E00(&capsule,0);
 id=actor->f90;capsule.f80=id;id=(s16)id;if(capsule.f82<0)capsule.f82=id;
@@ -625,8 +627,8 @@ V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);fn_801C8D28(actor);
 shape.radius=actor->f264;*(RayCA56C *)&capsule=shape.ray;capsule.f20=shape.radius;
 capsule.f40=1;fn_8006063C(capsule.p4C,&capsule);
 mode=fn_801CC084(actor->f94)==8;
-if(mode){world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,1);}
-else{world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,-1);}
+if(mode){world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,1);}
+else{world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,-1);}
 if(hit){fn_80174E6C(&capsule,-1);fn_80174E6C(&ray,-1);fn_80174E6C(&query,-1);return 0;}
 lift=actor->f264;lbl_8056FFBC->f78-=lift;
 if(fn_801CA40C(actor,&lbl_8056FFBC->f74)){fn_80174E6C(&capsule,-1);fn_80174E6C(&ray,-1);fn_80174E6C(&query,-1);return 0;}
@@ -723,14 +725,14 @@ V4_CopyFloats((struct V4*)&first.start,&sum);first.start.y+=lbl_805738E0;
 first.delta.x=lbl_805738BC;first.delta.y=lbl_805738E4;first.delta.z=lbl_805738BC;first.delta.w=lbl_805738C0;
 *(RayCA56C *)&query=first;query.f40=4;fn_8006063C(query.p4C,&query);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
-sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);
+sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit=fn_80060E00((u8*)&world->f48,sub,&query,flags,1);
 if(!hit){fn_80174E6C(&query,-1);return 0;}
 px=point->x;baseY=point->y;height=actor->f264;py=baseY+height;pz=point->z;pw=point->w;
 vx=((struct V4*)&dir)->x;vy=((struct V4*)&dir)->y;vz=((struct V4*)&dir)->z;vw=((struct V4*)&dir)->w;
 second.start.x=px;second.start.z=pz;second.start.w=pw;second.start.y=py;second.delta.x=vx;second.delta.y=vy;second.delta.z=vz;second.delta.w=vw;
 *(RayCA56C *)&query=second;query.f40=4;fn_8006063C(query.p4C,&query);
-fn_80175364(flags,2);sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);
+fn_80175364(flags,2);sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 if(fn_80060E00((u8*)&world->f48,sub,&query,flags,1)){fn_80174E6C(&query,-1);return 0;}
 dest=(struct V4*)&lbl_8056FFBC->f74;dest->x=hit->x;dest->y=hit->y;dest->z=hit->z;dest->w=hit->w;
 if(!(actor->f58&8)&&lbl_8056FFBC->f78-actor->fC0>actor->f238->f790){fn_80174E6C(&query,-1);return 0;}
@@ -750,7 +752,7 @@ V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);fn_801C8D28(actor);
 shape.radius=actor->f264;*(RayCA56C *)&capsule=shape.ray;capsule.f20=shape.radius;
 capsule.f40=1;fn_8006063C(capsule.p4C,&capsule);
 fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
-sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)((u8*)world+0x104);
+sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 if(fn_80060E00((u8*)&world->f48,sub,&capsule,flags,-1)){fn_80174E6C(&capsule,-1);fn_80174E6C(&query,-1);return 0;}
 height=actor->f264;lbl_8056FFBC->f78-=height;
 if(fn_801CA40C(actor,&lbl_8056FFBC->f74)){fn_80174E6C(&capsule,-1);fn_80174E6C(&query,-1);return 0;}

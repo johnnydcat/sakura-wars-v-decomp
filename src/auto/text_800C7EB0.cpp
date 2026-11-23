@@ -929,6 +929,7 @@ void fn_800C95B0(Obj803ECB3C *arg0) {
 }
 
 void fn_800C9640(Obj803ECB3C *arg0) {
+    VSlot10Arg *oldp;
 void *fn_8000D760(s32);
 void *fn_800D8200(void *, s32);
 void *fn_800D8670(void *, void *);
@@ -946,8 +947,9 @@ Obj803ECB3C *slot;
 s32 *idp;
 s32 sel, count, i, n;
 old=arg0->f68;
+    oldp = (VSlot10Arg *)old;
 if(old) {
-if(old) ((VSlot10Arg *)old)->v00(1); /* the deleting destructor, called directly with its flag */
+if(old) oldp->v00(1); /* the deleting destructor, called directly with its flag */
 arg0->f68=0;
 }
 arg0->f6C=-1;

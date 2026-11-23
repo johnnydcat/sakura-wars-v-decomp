@@ -2,6 +2,10 @@
  * .data and .bss (spHomeButtonObj, sMutex). A C file whose functions are C++ regions (extern "C", under their mangled
  * names) on the game's HomeButton layout (hbm21::HomeButton below). */
 #include "common.h"
+typedef struct S___dt__Q36nw4hbm3lyt19ArcResourceAccessorFv_arg0 {
+    u8 p0[0x24];
+    char f24[0x4];
+} S___dt__Q36nw4hbm3lyt19ArcResourceAccessorFv_arg0;
 #include "cls/Obj80422AD8.h"
 M2C_UNK spHomeButtonObj__Q210homebutton10HomeButton[2] = {0}; /* homebutton::HomeButton::spHomeButtonObj (initialised: mwcc lays out .bss in first-use order, the constructor uses sMutex first; the game has spHomeButtonObj first) */
 u8 sMutex__Q210homebutton10HomeButton[0x18];            /* homebutton::HomeButton::sMutex (OSMutex) */
@@ -745,14 +749,14 @@ extern "C" hbm21::HomeButton *__dt__Q210homebutton10HomeButtonFv(hbm21::HomeButt
 
 #pragma pop
 
-void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(void *arg0, s32 arg1) {
+void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(S___dt__Q36nw4hbm3lyt19ArcResourceAccessorFv_arg0 *arg0, s32 arg1) {
     M2C_UNK __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, s32);
     M2C_UNK __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
-        if ((char *) arg0 + 0x24 != NULL) {
-            __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *) arg0 + 0x24, 0);
+        if (arg0->f24 != NULL) {
+            __dt__Q46nw4hbm2ut6detail12LinkListImplFv(arg0->f24, 0);
         }
         __dt__Q36nw4hbm3lyt16ResourceAccessorFv(arg0, 0);
         if (arg1 > 0) {

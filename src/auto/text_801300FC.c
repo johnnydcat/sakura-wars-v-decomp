@@ -1,5 +1,11 @@
 /* Functions from 0x801300FC to 0x801308FC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct S_fn_8013078C_arg0;
+typedef struct S_fn_8013078C_arg0 {
+    u8 p0[0x34];
+    char f34[0x2AC];
+    char f2E0[0x4];
+} S_fn_8013078C_arg0;
 #include "cls/Obj803FF070.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
@@ -120,8 +126,8 @@ void fn_801301E0(Obj803FF0D0 *arg0);
 void fn_80130404(Obj803FF070 *arg0, s32 arg1);
 void fn_80130524(Obj803FF070 *arg0);
 void fn_80130624(Obj803FF070 *arg0);
-M2C_UNK fn_8013078C(void *arg0, s32 arg1);
-M2C_UNK fn_80130804(void *arg0, s32 arg1);
+M2C_UNK fn_8013078C(struct S_fn_8013078C_arg0 *arg0, s32 arg1);
+M2C_UNK fn_80130804(struct S_fn_8013078C_arg0 *arg0, s32 arg1);
 void fn_80130874(s32 arg0);
 void fn_8013087C(s32 arg0, s32 arg1);
 void fn_80130884(s32 arg0, s32 arg1);
@@ -462,15 +468,15 @@ void fn_80130624(Obj803FF070 *arg0) {
     fn_8018D578(arg0);
 }
 
-M2C_UNK fn_8013078C(void *arg0, s32 arg1) {
+M2C_UNK fn_8013078C(S_fn_8013078C_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(arg0->f2E0, -1);
+            fn_8019A2F0(arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -480,14 +486,14 @@ M2C_UNK fn_8013078C(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80130804(void *arg0, s32 arg1) {
+M2C_UNK fn_80130804(S_fn_8013078C_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_8019A2F0(arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -504,7 +510,7 @@ void fn_80130874(s32 arg0) {
 }
 
 void fn_8013087C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80130804(void *, s32);
+    M2C_UNK fn_80130804(struct S_fn_8013078C_arg0 *, s32);
     fn_80130804((void *)(arg0 - 0x34), arg1);
 }
 

@@ -270,6 +270,7 @@ return s.result;
 #pragma push
 #pragma cplusplus on
 extern "C" s32 fn_803838E4(S803838E4 *arg0, const s32 *arg1) {
+    HitTest *self = (HitTest *)arg0;
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
 u32 count;
@@ -281,7 +282,7 @@ count=arg1[4];
 lbl_80570AC0=0;
 i=0;
 for(;i<count;tri+=12,i++) {
-if(((HitTest*)arg0)->test(tri)) {
+if(self->test(tri)) {
 f32 v11;
 f32 v10;
 f32 v9;
@@ -356,7 +357,7 @@ static inline s32 *fn_80383AF0_next(s32 *entry) {
     return (next != 0) ? entry + next * 4 : 0;
 }
 
-s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
+s32 fn_80383AF0(S80383AD8 *arg0, void *arg1, s32 *arg2) {
 
     extern void * lbl_80439B48[];
     extern T_lbl_8056B740 lbl_8056B740;
@@ -382,7 +383,7 @@ s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
     s.obj = arg1;
     s.b = &lbl_8056B740;
     s.result = 0;
-    entry = (s32 *)((u8 *)arg0 + 0x20);
+    entry = &arg0->f20;
     do {
         if (entry[4] != 0 && ((entry[1] & arg2[0]) ^ arg2[1]) == 0 && ((entry[3] & arg2[2]) ^ arg2[3]) == 0) {
             if (fn_803838E4((S803838E4 *)&s, entry) != 0) {

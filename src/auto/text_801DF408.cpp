@@ -63,6 +63,8 @@ typedef struct Obj804087B0 {
     struct Obj804087B0_fA0 *fA0;
     union { Obj803DFE00V *fA4; void *fA4_1; };
     s32 fA8;
+    u8 fAC[0x4];
+
 } Obj804087B0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804087B0_fA0 Obj804087B0_fA0;
@@ -253,7 +255,7 @@ void fn_801DF508(Obj804087B0 *arg0) {
         arg0->fA4_1 = NULL;
     }
     fn_801DF810((s32)arg0);
-    fn_800121FC((u8 *)arg0 + 0xAC);
+    fn_800121FC(arg0->fAC);
 }
 
 s32 fn_801DF5B0(S801DF5B0 *arg0) {
@@ -444,7 +446,7 @@ if(arg0->f98>0.0f) break;
 p=(Obj804087B0_f94 *)arg0->f94; p->f4|=0xC000;
 p->f3C=0.0f; p->f44=0.0f; p->f40=0;
 { s32 t5_0; s32 t5_1; f32 t5_2; f32 t5_3; t5_3=40.0f; t5_2=0.0f; t5_1=1; t5_0=2; fn_80096EF0(arg0->fA0->f38->f8,2,&t5_0,&t5_1,&t5_2,&t5_3); }
-fn_8000CD34(20004,(u8*)arg0+0xAC,0); arg0->f58++;
+fn_8000CD34(20004,arg0->fAC,0); arg0->f58++;
 case 2:
 if(arg0->f4&0x8000) goto stop;
 if(arg0->f4&0x4000) goto finish;

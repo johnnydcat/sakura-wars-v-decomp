@@ -281,12 +281,13 @@ typedef struct V_fn_80155788_arg0_f48 {
     s32 f45C;
 } V_fn_80155788_arg0_f48;
 void fn_80155788(Obj804023C0 *arg0) {
+    V_fn_80155788_arg0_f48 *arg0_f48p = (V_fn_80155788_arg0_f48 *)arg0->f48;
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     
     f32 v;
     f32 var_f3;
 
-    if (((V_fn_80155788_arg0_f48 *)arg0->f48)->f45C == 2) {
+    if (arg0_f48p->f45C == 2) {
         var_f3 = ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000)
                      ? 0.0f : lbl_8056FFC8->f50;
         v = 0.00459f * var_f3 + arg0->f50;

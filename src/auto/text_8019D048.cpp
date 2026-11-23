@@ -636,6 +636,7 @@ typedef struct MemRegion19D {
 } MemRegion19D;
 
 s32 fn_8019DBA8(s32 arg0) {
+    MemRegion19D *entryp;
  M2C_UNK fn_8000ECA8(const char*,...);
  M2C_UNK fn_8000ED4C(char*,...);
  s32 fn_8000F1B8();
@@ -659,10 +660,11 @@ s32 fn_8019DBA8(s32 arg0) {
  u32 i;
  if(lbl_8056FF6C==0) lbl_8056FF68->f4=arg0;
  entry=(T_lbl_8056FF94 *)((u8 *)lbl_80405FB0+(arg0<<5));
+    entryp = (MemRegion19D *)entry;
  lbl_8056FF94=entry;
  used=lbl_8056FFA8;
  for(i=0;i<4;i++){
-  MemRegion19D *r=&((MemRegion19D*)entry)[i];
+  MemRegion19D *r=&entryp[i];
   u32 addr=0;
   if(r->size!=0) addr=used;
   r->addr=addr;

@@ -69,7 +69,8 @@ typedef struct S80060D60_var_r31 { S80060D60_var_r31_MEMBERS } S80060D60_var_r31
 /* S_SavedNode80060E50_node: pointer type inferred from use (tinf): SavedNode80060E50:node, fn_80060E50:node */
 #define S_SavedNode80060E50_node_MEMBERS \
     u8 p0[0x48]; \
-    struct S_SavedNode80060E50_node *f48;
+    struct S_SavedNode80060E50_node *f48; \
+    u8 f4C[0x4];
 typedef struct S_SavedNode80060E50_node { S_SavedNode80060E50_node_MEMBERS } S_SavedNode80060E50_node;
 #include "cls/S80060C20.h"
 /* pointee structs (pointer analysis, s58) */
@@ -92,7 +93,8 @@ typedef struct T_fn_800606C4_arg1 {
 struct T_fn_800607BC_arg1 { T_fn_800607BC_arg1_MEMBERS };
 #define T_SavedNode80060E50_group_MEMBERS \
     u8 p0[0x48]; \
-    void *f48;
+    void *f48; \
+    u8 p4C[0x24]; u8 f70[0x4];
 struct T_SavedNode80060E50_group { T_SavedNode80060E50_group_MEMBERS };
 extern void *lbl_803E70D0[4];
 
@@ -183,7 +185,13 @@ void fn_800607BC(S80060674 *arg0,T_fn_800607BC_arg1 *arg1) {
     }
 }
 
-void fn_8006085C(S8006085C *arg0, void *arg1) {
+typedef struct S_fn_8006085C_arg1 {
+    u8 p0[0x10];
+    Vec4_80048EF0 f10;
+    Vec4_80048EF0 f20;
+    Vec4_80048EF0 f30;
+} S_fn_8006085C_arg1;
+void fn_8006085C(S8006085C *arg0, S_fn_8006085C_arg1 *arg1) {
     M2C_UNK fn_803A11D0(void *, void *, void *);
     f32 fn_803A1194(void *);
     void fn_803A12B0(void *, void *, f32);
@@ -192,9 +200,9 @@ void fn_8006085C(S8006085C *arg0, void *arg1) {
     f32 r;
     f32 xmin, ymin, zmin, zmax, ymax, xmax;
 
-    fn_803A11D0(&sp38, (char *) arg1 + 0x10, (char *) arg1 + 0x20);
+    fn_803A11D0(&sp38, &arg1->f10, &arg1->f20);
     sp48 = sp38;
-    fn_803A11D0(&sp28, &sp48, (char *) arg1 + 0x30);
+    fn_803A11D0(&sp28, &sp48, &arg1->f30);
     sp58 = sp28;
     fn_803A12B0(&sp18, &sp58, 0.5f);
     sp78 = sp18;
@@ -401,9 +409,9 @@ void *fn_80060E50(Obj803E70D0 *arg0) {
  if(sel<0||i==(u32)sel) {
  group=(T_SavedNode80060E50_group *)(*(void**)((u8*)self->f8->f4+offset));
  node=(S_SavedNode80060E50_node *)(SavedNode80060E50(self, group, i));
- for(;node!=(void*)((u8*)group+0x70);node=node->f48) {
+ for(;node!=(void*)(group->f70);node=node->f48) {
  if(node!=self->f4&&TestCollision80060E50((CollisionNode80060E50 *)(self->f4),node,self->fC)&&
- ((self->fAC&2)||fn_80060A8C((u8*)self->f4+0x4C,(u8*)node+0x4C))) {
+ ((self->fAC&2)||fn_80060A8C((u8*)self->f4+0x4C,node->f4C))) {
  if(!(self->fAC&1)) {
  if(!fn_80061D94(self->f4,node,self->fC,(s32)result)) continue;
  result->f84=1;

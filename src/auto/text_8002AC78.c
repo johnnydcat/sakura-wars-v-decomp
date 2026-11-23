@@ -117,6 +117,7 @@ extern s32 lbl_805709A0;
 
 s32 a,b,c,ctx;
 s32 sp8[8];
+    T_fn_8002AD80_sp8 *sp8p = (T_fn_8002AD80_sp8 *)sp8;
 Obj803E5560_f2C *p;
 u32 raw;
 if (!(arg0->f0&0x40000000)) {
@@ -125,12 +126,12 @@ if(a==0 || b==0) return;
 p=arg0->f2C; ctx=lbl_805709A0;
 raw=p->f0;
 sp8[0]=ABDA_SWAP32(raw);
-((T_fn_8002AD80_sp8 *)sp8)->f4=ReadSwapF32((f32*)p+1);
-((T_fn_8002AD80_sp8 *)sp8)->f8=ReadSwapF32((f32*)p+2);
-((T_fn_8002AD80_sp8 *)sp8)->fC=ReadSwapF32((f32*)p+3);
-((T_fn_8002AD80_sp8 *)sp8)->f10=ReadSwapF32((f32*)p+4);
+sp8p->f4=ReadSwapF32((f32*)p+1);
+sp8p->f8=ReadSwapF32((f32*)p+2);
+sp8p->fC=ReadSwapF32((f32*)p+3);
+sp8p->f10=ReadSwapF32((f32*)p+4);
 if(ABDA_SWAP32(p->f14) != 0 && !(arg0->f0&1)) sp8[5]=1; else sp8[5]=0;
-fn_803629D0(ctx,a,b,0.0f==((T_fn_8002AD80_sp8 *)sp8)->f10?0:c,sp8);
+fn_803629D0(ctx,a,b,0.0f==sp8p->f10?0:c,sp8);
 arg0->f0|=1;
 }
 }

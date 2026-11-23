@@ -5,6 +5,18 @@
 /* T_S_criProcess8026E334_8026D804_20AC: what S_criProcess8026E334_8026D804.f20AC points to (struct conversion, step 5) */
 /* S_criProcess8026E334_8026D804: first parameter of criProcess8026E334 */
 
+/* the decoder handle's information blocks, copied out by the getters below */
+typedef struct MpvInfo4 { u32 words[4]; } MpvInfo4;
+typedef struct MpvInfo8 { u32 words[8]; } MpvInfo8;
+typedef struct MpvInfo10 { u32 words[10]; } MpvInfo10;
+typedef struct MpvHandle {
+    u8 p0[0x18];
+    MpvInfo4 f18;
+    MpvInfo8 f28;
+    MpvInfo8 f48[3];
+    MpvInfo10 fA8;
+} MpvHandle;
+
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
 if(type==5) {
@@ -35,59 +47,47 @@ void fn_8026D808(void) {
 
 }
 
-s32 fn_8026D80C(void *arg0, void *arg1) {
-    typedef struct Info {
-        u32 words[4];
-    } Info;
+s32 fn_8026D80C(MpvHandle *arg0, MpvInfo4 *arg1) {
     s32 fn_8026DDDC(void *);
     s32 fn_8026DCA4(void *, s32);
 
     if (fn_8026DDDC(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020201);
     }
-    *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0x18);
+    *arg1 = arg0->f18;
     return 0;
 }
 
-s32 fn_8026D884(void *arg0, void *arg1, s32 arg2) {
-    typedef struct Info {
-        u32 words[8];
-    } Info;
+s32 fn_8026D884(MpvHandle *arg0, MpvInfo8 *arg1, s32 arg2) {
     s32 fn_8026DDDC(void *);
     s32 fn_8026DCA4(void *, s32);
 
     if (fn_8026DDDC(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020202);
     }
-    *(Info *) arg1 = ((Info *) ((u8 *) arg0 + 0x48))[arg2];
+    *arg1 = arg0->f48[arg2];
     return 0;
 }
 
-s32 fn_8026D930(void *arg0, void *arg1) {
-    typedef struct Info {
-        u32 words[8];
-    } Info;
+s32 fn_8026D930(MpvHandle *arg0, MpvInfo8 *arg1) {
     s32 fn_8026DDDC(void *);
     s32 fn_8026DCA4(void *, s32);
 
     if (fn_8026DDDC(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020202);
     }
-    *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0x28);
+    *arg1 = arg0->f28;
     return 0;
 }
 
-s32 fn_8026D9C8(void *arg0, void *arg1) {
-    typedef struct Info {
-        u32 words[10];
-    } Info;
+s32 fn_8026D9C8(MpvHandle *arg0, MpvInfo10 *arg1) {
     s32 fn_8026DDDC(void *);
     s32 fn_8026DCA4(void *, s32);
 
     if (fn_8026DDDC(arg0) != 0) {
         return fn_8026DCA4(NULL, 0xFF020203);
     }
-    *(Info *) arg1 = *(Info *) ((u8 *) arg0 + 0xA8);
+    *arg1 = arg0->fA8;
     return 0;
 }
 

@@ -75,7 +75,7 @@ struct VSlot10Arg {
     virtual void v00(s32);
 };
 
-void *fn_800D85C8(void *, s32);
+Vfn_800D1594_0 *fn_800D85C8(void *, s32);
 void *fn_800D861C(void *, s32);
 
 extern T_lbl_8043B210 lbl_8043B210;
@@ -314,7 +314,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
     void fn_800D1594(Obj803ED028 *);
     void fn_800D1818(Obj803ED028 *, s32);
     s32 fn_800D8434(void *, s32);
-    void *fn_800D85C8(void *, s32);
+    Vfn_800D1594_0 *fn_800D85C8(void *, s32);
     void *fn_800D861C(void *, s32);
     extern s32 lbl_8056FEA8;
 
@@ -373,7 +373,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
             if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) {
                 v = -1;
             } else {
-                v = ((Vfn_800D1594_0 *)(fn_800D85C8(node, node->f1C)))->f14;
+                v = ((fn_800D85C8(node, node->f1C)))->f14;
             }
             arg0->f54 = v;
             fn_800D8434(arg0->f50, dir);
@@ -439,7 +439,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
                 if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) {
                     id = -1;
                 } else {
-                    id = ((Vfn_800D1594_0 *)(fn_800D85C8(node, node->f1C)))->f14;
+                    id = ((fn_800D85C8(node, node->f1C)))->f14;
                 }
                 switch (id) {
                 case 1:
@@ -458,7 +458,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
                     if (__rlwnm(1, __cntlzw(((u32)e->f34)), 31, 31)) {
                         v = -1;
                     } else {
-                        v = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+                        v = ((fn_800D85C8(e, e->f1C)))->f14;
                     }
                     node->f18 = v - 1 == 0;
                     fn_800D125C((S800D125C *)arg0, 1);
@@ -473,7 +473,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
                     if (__rlwnm(1, __cntlzw(((u32)e->f34)), 31, 31)) {
                         v = -1;
                     } else {
-                        v = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+                        v = ((fn_800D85C8(e, e->f1C)))->f14;
                     }
                     if (v == 0) {
                         fn_800D1818(arg0, (long)0x1AF4B);
@@ -491,7 +491,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
                     if (__rlwnm(1, __cntlzw(((u32)e->f34)), 31, 31)) {
                         v = -1;
                     } else {
-                        v = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+                        v = ((fn_800D85C8(e, e->f1C)))->f14;
                     }
                     if (v == 0) {
                         fn_800BDB64(6);
@@ -508,7 +508,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
                     if (__rlwnm(1, __cntlzw(((u32)e->f34)), 31, 31)) {
                         v = -1;
                     } else {
-                        v = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+                        v = ((fn_800D85C8(e, e->f1C)))->f14;
                     }
                     fn_800D1818(arg0, fn_80009B38(v));
                     arg0->f44 = 15.0f;
@@ -523,7 +523,7 @@ void fn_800CFB4C(Obj803ED028 *arg0) {
             if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) {
                 id = -1;
             } else {
-                id = ((Vfn_800D1594_0 *)(fn_800D85C8(node, node->f1C)))->f14;
+                id = ((fn_800D85C8(node, node->f1C)))->f14;
             }
             switch (id) {
             case 7:
@@ -692,7 +692,7 @@ void fn_800D0A24(Obj803ED028 *arg0, s32 arg1) {
 
     node = (S800D85C8 *)arg0->f50;
     if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) value = -1;
-    else value = ((Vfn_800D1594_0 *)(fn_800D85C8(node, node->f1C)))->f14;
+    else value = ((fn_800D85C8(node, node->f1C)))->f14;
     switch (arg1) {
     case 0:
         arg0->f68->v03(6, 1);
@@ -703,7 +703,7 @@ void fn_800D0A24(Obj803ED028 *arg0, s32 arg1) {
     case 1:
         node = (S800D85C8 *)arg0->f50;
         if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) id = -1;
-        else id = ((Vfn_800D1594_0 *)(fn_800D85C8(node, node->f1C)))->f14;
+        else id = ((fn_800D85C8(node, node->f1C)))->f14;
         switch (id) {
         default:
             switch (arg0->f54) {
@@ -741,7 +741,7 @@ void fn_800D0A24(Obj803ED028 *arg0, s32 arg1) {
     case 4:
         node = (S800D85C8 *)arg0->f50;
         if (__rlwnm(1, __cntlzw(node->f34), 31, 31)) id = -1;
-        else id = ((Vfn_800D1594_0 *)(fn_800D85C8(node, node->f1C)))->f14;
+        else id = ((fn_800D85C8(node, node->f1C)))->f14;
         if ((u32) (id - 7) > 1) {
             fn_8001B480((s32)arg0->f68, 7, 1, 0xF);
         }
@@ -756,7 +756,7 @@ VEntry *obj;
 s32 value;
 s32 index;
 if (__rlwnm(1, __cntlzw(node->f34),31,31)) value=-1;
-else value=((Vfn_800D1594_0 *)(fn_800D85C8(node,node->f1C)))->f14;
+else value=((fn_800D85C8(node,node->f1C)))->f14;
 switch(arg1) {
 case 0:
 obj=(VEntry *)((arg0->f68));
@@ -867,7 +867,7 @@ void fn_800D0DDC(Obj803ED028 *arg0, s32 arg1, s32 arg2) {
             if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) {
                 kind = -1;
             } else {
-                kind = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+                kind = ((fn_800D85C8(e, e->f1C)))->f14;
             }
             switch (kind) {
             case 1: value += 1; break;
@@ -935,7 +935,7 @@ while(node) {
 if(arg1==1) {
 list=arg0->f50;
 if(__rlwnm(one, __cntlzw(list->f34), 31, 31)) id=-1;
-else id=((Vfn_800D1594_0 *)(fn_800D85C8(list,list->f1C)))->f14;
+else id=((fn_800D85C8(list,list->f1C)))->f14;
 if(node->f14==id) fn_800D0DDC(obj,node->f14,1);
 else fn_800D0DDC(obj,node->f14,2);
 } else fn_800D0DDC(obj,node->f14,arg1);
@@ -972,7 +972,7 @@ list=arg0->f50;
 if(list->f34<=0) p=0;
 else p=(S800D85C8 *)fn_800D861C(list,1);
 if (__rlwnm(1, __cntlzw(p->f34), 31, 31)) id=-1;
-else id=((Vfn_800D1594_0 *)(fn_800D85C8(p,p->f1C)))->f14;
+else id=((fn_800D85C8(p,p->f1C)))->f14;
 e->f18= (void *)((id==1));
 list=arg0->f50;
 if(list->f34<=0) e=0;
@@ -1009,43 +1009,43 @@ void fn_800D1594(Obj803ED028 *arg0) {
     if (list->f34 <= 0) e = 0;
     else e = (S800D85C8 *)fn_800D861C(list, 0);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
-    else id = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+    else id = ((fn_800D85C8(e, e->f1C)))->f14;
     fn_80009360(id);
     list = arg0->f50;
     if (list->f34 <= 0) e = 0;
     else e = (S800D85C8 *)fn_800D861C(list, 1);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
-    else id = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+    else id = ((fn_800D85C8(e, e->f1C)))->f14;
     fn_80009480(id);
     list = arg0->f50;
     if (list->f34 <= 0) e = 0;
     else e = (S800D85C8 *)fn_800D861C(list, 2);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
-    else id = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+    else id = ((fn_800D85C8(e, e->f1C)))->f14;
     fn_80009598(id);
     list = arg0->f50;
     if (list->f34 <= 0) e = 0;
     else e = (S800D85C8 *)fn_800D861C(list, 3);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
-    else id = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+    else id = ((fn_800D85C8(e, e->f1C)))->f14;
     fn_800096B8(id);
     list = arg0->f50;
     if (list->f34 <= 0) e = 0;
     else e = (S800D85C8 *)fn_800D861C(list, 4);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
-    else id = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+    else id = ((fn_800D85C8(e, e->f1C)))->f14;
     fn_800097E0(id);
     list = arg0->f50;
     if (list->f34 <= 0) e = 0;
     else e = (S800D85C8 *)fn_800D861C(list, 5);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
-    else id = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+    else id = ((fn_800D85C8(e, e->f1C)))->f14;
     fn_800098F4(id);
     list = arg0->f50;
     if (list->f34 <= 0) e = 0;
     else e = (S800D85C8 *)fn_800D861C(list, 6);
     if (__rlwnm(1, __cntlzw(e->f34), 31, 31)) id = -1;
-    else id = ((Vfn_800D1594_0 *)(fn_800D85C8(e, e->f1C)))->f14;
+    else id = ((fn_800D85C8(e, e->f1C)))->f14;
     fn_80009A1C(id);
 }
 

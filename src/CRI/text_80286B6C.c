@@ -158,15 +158,18 @@ void fn_80286FD4(S80286FD4 *arg0, s32 arg1) {
 }
 
 void fn_80286FDC(S80286FDC *arg0, s32 arg1) {
-    ((S80286FDC_f30 *)arg0->f30)->f18 = arg1;
+    S80286FDC_f30 *arg0_f30p = (S80286FDC_f30 *)arg0->f30;
+    arg0_f30p->f18 = arg1;
 }
 
 void fn_80286FE8(S80286FDC *arg0, s32 arg1) {
-    ((S80286FDC_f30 *)arg0->f30)->f20 = arg1;
+    S80286FDC_f30 *arg0_f30p = (S80286FDC_f30 *)arg0->f30;
+    arg0_f30p->f20 = arg1;
 }
 
 void fn_80286FF4(S80286FDC *arg0, s32 arg1) {
-    ((S80286FDC_f30 *)arg0->f30)->f1C = arg1;
+    S80286FDC_f30 *arg0_f30p = (S80286FDC_f30 *)arg0->f30;
+    arg0_f30p->f1C = arg1;
 }
 
 void fn_80287000(S80287000 *arg0, s32 arg1) {
@@ -317,6 +320,7 @@ void fn_80287620(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, s32 *arg3, u32 ar
 void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, s32 *arg3, s32 arg4);
 
 void fn_802876B4(s32 arg0, T_fn_80287620_arg1 *arg1, s32 arg2, s32 *arg3, s32 arg4) {
+    S80287620 *self = (S80287620 *)arg0;
 s32 fn_80287C20(s32,s32,s32);
 extern u8 lbl_803D2230[];
 s32 offset=arg4*16;
@@ -324,16 +328,16 @@ s32 value;
 s32 mode;
 *(s32 *)((u8 *)arg3 + 4 + offset)=arg2;
 *(s32 *)((u8 *)arg3 + 8 + offset)=arg1->f44;
-switch(((S80287620 *)arg0)->f4) {
+switch(self->f4) {
 case 0x11: case 0x31: case 0x41: case 0x51: case 0x61: case 0x71: case 0xf1: case 0x111: case 0x1001: mode=0; break;
 case 0x21: case 0x101: mode=1; break;
 default: fn_80287C20(0,0,(s32)lbl_803D2230); mode=0; break;
 }
 if(mode==1) *(s32 *)((u8 *)arg3 + 12 + offset)=arg1->f48/2;
 else *(s32 *)((u8 *)arg3 + 12 + offset)=arg1->f48;
-value=((S80287620 *)arg0)->f8;
+value=self->f8;
 if(!value) { value=arg1->f44; fn_80287C20(arg0,(s32)arg1,(s32)(lbl_803D2230+0x1f2)); }
-else if(((S80287620 *)arg0)->f10==0) { s32 divisor=((S80287620 *)arg0)->f74; if(divisor) value/=divisor; }
+else if(self->f10==0) { s32 divisor=self->f74; if(divisor) value/=divisor; }
 *(s32 *)((u8 *)arg3 + 16 + offset)=value;
 }
 

@@ -10,7 +10,7 @@
     s32 fC; \
     s32 f10; \
     s32 f14; \
-    u8 p18[0xF0]; \
+    u8 f18[0xF0]; \
     s64 f108; \
     s64 f110; \
     s64 f118; \
@@ -114,7 +114,7 @@ arg0->f4=0;
 arg0->f8=0;
 arg0->fC=1;
 arg0->f10=10;
-memset((u8*)arg0+0x18,0,0xF0);
+memset(arg0->f18,0,0xF0);
 arg0->f14=0;
 arg0->f108=0;
 arg0->f110=1;
@@ -167,7 +167,8 @@ typedef struct T_fn_80281584_arg0_802813A4 {
     U64Pair f138;
 } T_fn_80281584_arg0_802813A4;
 void fn_80281584(T_fn_80281584_arg0 *arg0, U64Pair *arg1) {
-    ((T_fn_80281584_arg0_802813A4 *)arg0)->f138 = *arg1;
+    T_fn_80281584_arg0_802813A4 *self = (T_fn_80281584_arg0_802813A4 *)arg0;
+    self->f138 = *arg1;
 }
 
 typedef struct T_fn_802815A8_arg0_802813A4 {
@@ -175,7 +176,8 @@ typedef struct T_fn_802815A8_arg0_802813A4 {
     U64Pair f148;
 } T_fn_802815A8_arg0_802813A4;
 void fn_802815A8(T_fn_802815A8_arg0 *arg0, U64Pair *arg1) {
-    ((T_fn_802815A8_arg0_802813A4 *)arg0)->f148 = *arg1;
+    T_fn_802815A8_arg0_802813A4 *self = (T_fn_802815A8_arg0_802813A4 *)arg0;
+    self->f148 = *arg1;
 }
 
 typedef struct T_fn_802815CC_arg0_802813A4 {
@@ -183,7 +185,8 @@ typedef struct T_fn_802815CC_arg0_802813A4 {
     U64Pair f158;
 } T_fn_802815CC_arg0_802813A4;
 void fn_802815CC(T_fn_802815CC_arg0 *arg0, U64Pair *arg1) {
-    ((T_fn_802815CC_arg0_802813A4 *)arg0)->f158 = *arg1;
+    T_fn_802815CC_arg0_802813A4 *self = (T_fn_802815CC_arg0_802813A4 *)arg0;
+    self->f158 = *arg1;
 }
 
 typedef struct T_fn_802815F0_arg0_802813A4 {
@@ -191,7 +194,8 @@ typedef struct T_fn_802815F0_arg0_802813A4 {
     U64Pair f168;
 } T_fn_802815F0_arg0_802813A4;
 void fn_802815F0(T_fn_802815F0_arg0 *arg0, U64Pair *arg1) {
-    ((T_fn_802815F0_arg0_802813A4 *)arg0)->f168 = *arg1;
+    T_fn_802815F0_arg0_802813A4 *self = (T_fn_802815F0_arg0_802813A4 *)arg0;
+    self->f168 = *arg1;
 }
 
 void fn_80281614(S80281614 *arg0, s32 arg1) {

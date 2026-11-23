@@ -25,7 +25,8 @@ typedef struct S800B193C { S800B193C_MEMBERS } S800B193C;
     s32 f3C; \
     u8 f40[0x8C]; \
     s32 fCC; \
-    u8 fD0[0xE4]; \
+    u8 fD0[0xC4]; \
+    u8 f194[0x20]; \
     s32 f1B4; \
     s32 f1B8; \
     u8 p1BC[0x20]; \
@@ -576,7 +577,7 @@ arg0->f3C++;
 case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 case 140: arg0->f3C=140;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-fn_800B3604((S800B3604 *)lbl_8043BD40,arg0->f34,(void**)((u8*)arg0+0x194));
+fn_800B3604((S800B3604 *)lbl_8043BD40,arg0->f34,(void**)(arg0->f194));
 if(fn_800B379C(arg0,NANDWriteAsync(arg0->f40,lbl_8043BD40,(arg0->f34)->f1C,fn_800B371C,arg0->fD0)))goto closeError;
 arg0->f3C++;
 

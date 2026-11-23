@@ -49,7 +49,8 @@ struct T_lbl_8056FFBC_f54 { T_lbl_8056FFBC_f54_MEMBERS };
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 #define T_fn_8011AA04_node_MEMBERS \
     u8 p0[0xE8]; \
-    u32 fE8;
+    u32 fE8; \
+    u8 pEC[0x28]; u8 f114[0x4];
 struct T_fn_8011AA04_node { T_fn_8011AA04_node_MEMBERS };
 extern const f32 lbl_805728D0;
 extern const f32 lbl_805728D4;
@@ -109,7 +110,8 @@ s32 fn_801B4334(s32, s32);
 void *fn_8001787C(s32);
 
 static inline void ActorVt_ApplyEffect(Obj803FD3A0 *effect) {
-    ((Obj80406E20V *)effect->f48)->m801BE074(effect->f100, effect->f108, -1);
+    Obj80406E20V *effect_f48p = (Obj80406E20V *)effect->f48;
+    effect_f48p->m801BE074(effect->f100, effect->f108, -1);
 }
 
 M2C_UNK fn_8000D810(void *);
@@ -356,7 +358,7 @@ void fn_8011AA04(Obj803FD3A0 *arg0) {
  if(lbl_805728D4!=dt && !(arg0->f50&1)) {
  fn_8011B0BC(arg0);
  if(node) {
- fn_8039E270((u8*)node+0x114,arg0->f54);
+ fn_8039E270(node->f114,arg0->f54);
  node->fE8|=2;
  }
  obj=arg0->f4C;
@@ -516,7 +518,7 @@ fn_8039EA48(matrix,matrix,angles[0],angles[1],angles[2]);
 if(arg0->f48->f94==5) fn_801B3A84((s32)arg0->f48,arg0->fF0);
 p=(T_fn_8011AA04_node *)fn_801B3700(arg0->f48,arg0->fF4,arg0->fF8,0);
 if(p) {
-fn_8039E270((u8*)p+0x114,matrix);
+fn_8039E270(p->f114,matrix);
 p->fE8|=2;
 }
 if(arg0->fFC) fn_801B3700(arg0->f48,arg0->fFC,arg0->fF8,0);

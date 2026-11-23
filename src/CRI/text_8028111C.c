@@ -51,6 +51,7 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 
 u64 fn_8028111C(SFD_OBJ *arg0) {
+    Vfn_8028111C_arg0 *self = (Vfn_8028111C_arg0 *)arg0;
     s32 fn_802868B4(void);
     u64 fn_802868E4(void);
     u64 fn_80286870(void);
@@ -64,7 +65,7 @@ u64 fn_8028111C(SFD_OBJ *arg0) {
         return fn_80286870();
     }
     if (arg0 != NULL && arg0->x54 != 0) {
-        cb = ((Vfn_8028111C_arg0 *)arg0)->f107C;
+        cb = self->f107C;
         if (cb != NULL) {
             cb(arg0->x1090, &spC, &sp8);
             lbl_8048A000 = (u64)sp8;
@@ -76,6 +77,7 @@ u64 fn_8028111C(SFD_OBJ *arg0) {
 }
 
 u64 fn_802811F4(SFD_OBJ *arg0) {
+    Vfn_802811F4_arg0 *self = (Vfn_802811F4_arg0 *)arg0;
 s32 fn_802868B4(void);
 u64 fn_802868E4(void);
 u64 fn_80286870(void);
@@ -87,7 +89,7 @@ if(lbl_8048A000==0) {
 if(fn_802868B4()==0) {
 lbl_8048A000=fn_802868E4();
 fn_80286870();
-} else if(arg0!=NULL && arg0->x54!=0 && (cb=((Vfn_802811F4_arg0 *)arg0)->f107C)!=NULL) {
+} else if(arg0!=NULL && arg0->x54!=0 && (cb=self->f107C)!=NULL) {
 cb(arg0->x1090,&spC,&sp8);
 lbl_8048A000=(u64)sp8;
 } else {

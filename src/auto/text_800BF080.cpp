@@ -221,13 +221,14 @@ s32 fn_800BF478(S800BF478 *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_800BF484(S800BF484 *arg0) {
+    VTask *self = (VTask *)arg0;
     if (arg0->f64 != 0) {
         fn_800179FC((s32) arg0, (char *)lbl_803B9758);
         return 0;
     }
     arg0->f64 = 1;
     arg0->f38 = 0;
-    ((VTask *) arg0)->v12();
+    self->v12();
     return 1;
 }
 

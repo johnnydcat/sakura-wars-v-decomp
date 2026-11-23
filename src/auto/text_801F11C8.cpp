@@ -89,7 +89,7 @@ typedef struct S801F151C_q { S801F151C_q_MEMBERS } S801F151C_q;
 typedef struct S801F151C_slot {
     void *f0;
     void *f4;
-    u8 p8[0x34];
+    u8 p8[0x8]; u8 f10[0x2C];
     s32 f3C;
     u8 p40[0xC];
     u32 f4C;
@@ -586,7 +586,7 @@ void fn_801F151C(Obj804096C8 *arg0) {
                 }
             }
             finalIndex++;
-            cursor = (S801F151C_slot *)((u8 *)cursor + 16);
+            cursor = (S801F151C_slot *)(cursor->f10);
         } while (finalIndex < 19);
         return;
     }

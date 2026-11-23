@@ -222,6 +222,7 @@ void KPADSetPosParam(s32 arg0, f32 farg0, f32 farg1) {
 #pragma push
 #pragma global_optimizer off
 void reset_kpad(KPADInsideStatus *arg0) {
+    S8033D690 *self = (S8033D690 *)arg0;
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
     u32 g1,g0,g2;
@@ -254,23 +255,23 @@ void reset_kpad(KPADInsideStatus *arg0) {
     arg0->status.dpd_valid_fg=clear;
     arg0->dpd_valid2_ct=clear;
     g0=*(u32 *)&Vec2_0; g1=lbl_8057066C;
-    ((S8033D690 *)arg0)->f2C=g1;
+    self->f2C=g1;
     arg0->acc_horizon.x=one;
     arg0->acc_horizon.y=zero;
-    ((S8033D690 *)arg0)->f28=g0;
-    ((S8033D690 *)arg0)->f20=g0;
-    ((S8033D690 *)arg0)->f24=g1;
+    self->f28=g0;
+    self->f20=g0;
+    self->f24=g1;
     arg0->status.speed=zero;
     arg0->obj_horizon.x=one;
     arg0->status.horizon.x=one;
     arg0->obj_horizon.y=zero;
     arg0->status.horizon.y=zero;
     g2=*(u32 *)&Vec2_0; g1=lbl_8057066C;
-    ((S8033D690 *)arg0)->f40=g1;
+    self->f40=g1;
     arg0->status.acc.z=zero;
     arg0->status.acc.x=zero;
     arg0->status.acc.y=minus;
-    ((S8033D690 *)arg0)->f3C=g2;
+    self->f3C=g2;
     arg0->status.hori_speed=zero;
     arg0->status.acc_vertical.x=one;
     arg0->status.acc_vertical.y=zero;

@@ -1,5 +1,9 @@
 /* Functions from 0x800988B0 to 0x80098F00, found by decomp-toolkit. */
 #include "common.h"
+typedef struct S_fn_80098B7C_arg0 {
+    u8 p0[0x130];
+    u8 f130[0x4];
+} S_fn_80098B7C_arg0;
 #include "cls/Obj803EAD80.h"
 #include "cls/Obj803EAD30.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -68,13 +72,14 @@ typedef struct {
 typedef const Msg800988B0 *MsgArg988BE0;
 
 Obj800988B0 *fn_800988B0(Obj800988B0 *arg0) {
+    Obj803EB228 *self = (Obj803EB228 *)arg0;
     M2C_UNK fn_80096928(void *);
     M2C_UNK fn_800BBE38(s32);
     M2C_UNK fn_800B9868(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_800BC1CC(s32, s32);
 
     fn_80096928(arg0);
-    ((Obj803EB228 *)arg0)->f10 = lbl_803EB228;
+    self->f10 = lbl_803EB228;
     fn_800BBE38((s32) arg0->sub1C);
     fn_800B9868((s32) arg0->sub, 1, 1);
     arg0->unk18 = (u8 *)lbl_803EB120;
@@ -176,9 +181,10 @@ s32 fn_80098AE0(S80098AE0 *arg0) {
 }
 
 s32 fn_80098AF4(S80098AF4 *arg0, const Msg800988B0 *arg1) {
+    Obj800988B0 *self = (Obj800988B0 *)arg0;
     M2C_UNK fn_800BB240(void *, s32);
 
-    fn_800BB240(((Obj800988B0 *)arg0)->sub, arg1->unk8);
+    fn_800BB240(self->sub, arg1->unk8);
     arg0->f1C4 = 0.0f;
     arg0->f134 = arg0->f134 | 0x1000;
     return 0;
@@ -195,11 +201,11 @@ s32 fn_80098B54(s32 arg0) {
     return 1;
 }
 
-s32 fn_80098B7C(void *arg0, const T_fn_80098B7C_arg1 *arg1) {
+s32 fn_80098B7C(S_fn_80098B7C_arg0 *arg0, const T_fn_80098B7C_arg1 *arg1) {
 M2C_UNK fn_800BB284(void *,s32,f32,f32);
 f32 x=(f32)arg1->f8;
 f32 y=(f32)arg1->fC;
-fn_800BB284((u8*)arg0+0x130,1,x,y);
+fn_800BB284(arg0->f130,1,x,y);
 return 1;
 }
 

@@ -1,5 +1,15 @@
 /* Functions from 0x80209388 to 0x8021213C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct {
+    union {
+        f32 f;
+        s32 i;
+    } value;
+    void *obj;
+    s32 unk8;
+    s32 unkC;
+    s32 type;
+} Variant;
 #include "cls/Obj803EAB08.h"
 #include "cls/Obj80407208.h"
 #include "cls/Obj803ED188.h"
@@ -10,7 +20,8 @@
 /* S_ReleaseObject09AF4_80209388: first parameter of ReleaseObject09AF4 */
 #define S_ReleaseObject09AF4_80209388_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    u8 fC[0x4];
 typedef struct S_ReleaseObject09AF4_80209388 { S_ReleaseObject09AF4_80209388_MEMBERS } S_ReleaseObject09AF4_80209388;
 /* S_VariantStr80209388_80209388: first parameter of VariantStr80209388 */
 typedef struct S_VariantStr80209388_80209388 {
@@ -61,7 +72,7 @@ typedef struct S80209AF4 { S80209AF4_MEMBERS } S80209AF4;
 /* S80209FC4: first parameter of fn_80209FC4, fn_8020D324, fn_8020D4E8, fn_8020DCB4, fn_8020ED2C, fn_8020F560, fn_80210344, fn_80210418, fn_802104E4, fn_802111F0 */
 typedef struct S80209FC4 {
     u8 p0[0x14];
-    u8 f14[0x2A8];
+    Variant f14; u8 f28[0x294];
     u16 f2BC;
     u8 p2BE[0x2];
     s32 f2C0;
@@ -131,7 +142,7 @@ typedef struct S8020AC54 {
     union { s32 f28; f32 f28_1; };
     u8 p2C[0xC];
     s32 f38;
-    u8 f3C[0x258];
+    Variant f3C; Variant f50; Variant f64; u8 f78[0x21C];
     struct S8020BDC8_f294 *f294;
     u8 p298[0x24];
     u16 f2BC;
@@ -163,7 +174,7 @@ typedef struct S8020B080 {
     union { s32 f78; f32 f78_1; };
     u8 p7C[0xC];
     s32 f88;
-    u8 f8C[0x208];
+    Variant f8C; Variant fA0; Variant fB4; u8 fC8[0x1CC];
     struct S8020BDC8_f294 *f294;
     u8 p298[0x24];
     u16 f2BC;
@@ -202,7 +213,7 @@ typedef struct S8020C704 {
 typedef struct S8020C8CC {
     u8 p0[0x10];
     s32 f10;
-    u8 f14[0x50];
+    Variant f14; Variant f28; Variant f3C; Variant f50;
     s32 f64;
     struct S_ReleaseObject09AF4_80209388 *f68;
     u8 p6C[0x8];
@@ -227,8 +238,8 @@ typedef struct S8020CB90 { S8020CB90_MEMBERS } S8020CB90;
 typedef struct S8020D5B0 {
     u8 p0[0x10];
     s32 f10;
-    u8 f14[0x14];
-    u8 f28[0x14];
+    Variant f14;
+    Variant f28;
     union { s32 f3C; f32 f3C_1; };
     u8 p40[0xC];
     s32 f4C;
@@ -253,7 +264,7 @@ typedef struct S8020D5B0 {
 typedef struct S8020E2E4 {
     u8 p0[0x10];
     s32 f10;
-    u8 f14[0x14];
+    Variant f14;
     union { f32 f28; s32 f28_1; };
     struct S_ReleaseObject09AF4_80209388 *f2C;
     u8 p30[0x8];
@@ -280,7 +291,7 @@ typedef struct S8020E2E4 {
 typedef struct S8020F200 {
     u8 p0[0x10];
     s32 f10;
-    u8 f14[0x28];
+    Variant f14; Variant f28;
     s32 f3C;
     struct S_ReleaseObject09AF4_80209388 *f40;
     u8 p44[0x8];
@@ -293,7 +304,7 @@ typedef struct S8020F200 {
 /* S8020F3CC: first parameter of fn_8020F3CC */
 typedef struct S8020F3CC {
     u8 p0[0x14];
-    u8 f14[0x2A8];
+    Variant f14; Variant f28; Variant f3C; u8 f50[0x26C];
     u16 f2BC;
 } S8020F3CC;
 /* S_VariantStr80209388_80209388: first parameter of fn_8020F998 */
@@ -301,7 +312,7 @@ typedef struct S8020F3CC {
 typedef struct S8020FCAC {
     u8 p0[0x10];
     s32 f10;
-    u8 f14[0x280];
+    Variant f14; Variant f28; Variant f3C; Variant f50; Variant f64; Variant f78; Variant f8C; u8 fA0[0x1F4];
     struct S8020BDC8_f294 *f294;
     u8 p298[0x24];
     u16 f2BC;
@@ -316,7 +327,7 @@ typedef struct S8020FCAC {
 typedef struct S802112E8 {
     u8 p0[0x10];
     s32 f10;
-    u8 f14[0x2A8];
+    Variant f14; u8 f28[0x294];
     u16 f2BC;
 } S802112E8;
 /* Obj8040AF4C: vtable lbl_8040AF4C (auto/text_80209388.c); ctor/dtor fn_80211738 */
@@ -454,16 +465,6 @@ typedef struct CmdEntry8040A800 {
 extern CmdEntry8040A800 lbl_8040A800[66];
 extern void *lbl_8040AF4C[0x7];
 
-typedef struct {
-    union {
-        f32 f;
-        s32 i;
-    } value;
-    void *obj;
-    s32 unk8;
-    s32 unkC;
-    s32 type;
-} Variant;
 static inline s32 VariantInt(const Variant *v) {
  if(v->type==0) return v->value.i;
  if(v->type==1) return (s32)v->value.f;
@@ -1177,10 +1178,10 @@ void fn_8020AC54(S8020AC54 *arg0) {
         if (arg0->f38 == 0) ta = (f32)arg0->f28;
         else if (arg0->f38 == 1) ta = arg0->f28_1;
         else ta = 0.0f;
-        tb = VariantInt((Variant *)arg0->f3C);
-        tc = VariantInt((Variant *)((u8 *)arg0 + 0x50));
-        td = VariantInt((Variant *)((u8 *)arg0 + 0x64));
-        te = VariantInt((Variant *)((u8 *)arg0 + 0x78));
+        tb = VariantInt(&arg0->f3C);
+        tc = VariantInt(&arg0->f50);
+        td = VariantInt(&arg0->f64);
+        te = VariantInt((Variant *)(arg0->f78));
         id = te;
         ic = td;
         ib = tc;
@@ -1312,10 +1313,10 @@ fn_801D4B58((s32)p, arg0->f294, str, str2, str3, str4, str5);
         if (arg0->f88 == 0) ta = (f32)arg0->f78;
         else if (arg0->f88 == 1) ta = arg0->f78_1;
         else ta = 0.0f;
-        tb = VariantInt((Variant *)arg0->f8C);
-        tc = VariantInt((Variant *)((u8 *)arg0 + 0xA0));
-        td = VariantInt((Variant *)((u8 *)arg0 + 0xB4));
-        te = VariantInt((Variant *)((u8 *)arg0 + 0xC8));
+        tb = VariantInt(&arg0->f8C);
+        tc = VariantInt(&arg0->fA0);
+        td = VariantInt(&arg0->fB4);
+        te = VariantInt((Variant *)(arg0->fC8));
         id = te;
         ic = td;
         ib = tc;
@@ -1525,7 +1526,7 @@ ok=0;if(q->f4&0x40){if(q->f94*q->f98>=1.0f)ok=1;}if(ok==0)break;
 arg0->f2C0++;
 case 5:
 if(arg0->f24!=2)sa=lbl_8056ED60;else {sa=arg0->f18;if(sa)sa=(u8*)sa+12;else sa=lbl_8056FC10;}
-if(arg0->f38!=2)sb=lbl_8056ED60;else {tb=arg0->f2C;if(tb)sb=(u8*)tb+12;else sb=lbl_8056FC10;}
+if(arg0->f38!=2)sb=lbl_8056ED60;else {tb=arg0->f2C;if(tb)sb=tb->fC;else sb=lbl_8056FC10;}
 ty0=arg0->f4C;if(ty0==0)cnt=arg0->f3C;else if(ty0==1)cnt=(s32)arg0->f3C_1;else cnt=0;
 ty1=arg0->f60;if(ty1==0) v1=(f32)arg0->f50;else if(ty1==1)v1=arg0->f50_1;else v1=0.0f;
 ty2=arg0->f74;if(ty2==0) v2=(f32)arg0->f64;else if(ty2==1)v2=arg0->f64_1;else v2=0.0f;
@@ -1726,10 +1727,10 @@ arg0->f88=0;
 if(obj) { count=obj->f8-1; obj->f8=count; if(count==0)fn_8037D0E8(obj,0); }
 arg0->f7C=NULL;
 }
-ta=VariantInt((Variant*)arg0->f14);
-tb=VariantInt((Variant*)((u8*)arg0+40));
-tc=VariantInt((Variant*)((u8*)arg0+60));
-td=VariantInt((Variant*)((u8*)arg0+80));
+ta=VariantInt(&arg0->f14);
+tb=VariantInt(&arg0->f28);
+tc=VariantInt(&arg0->f3C);
+td=VariantInt(&arg0->f50);
 te=VariantInt((Variant*)&arg0->f64);
 tf=VariantInt((Variant*)&arg0->f78);
 f=tf;e=te;d=td;c=tc;b=tb;a=ta;
@@ -2105,13 +2106,13 @@ r=(S8020D5B0_p *)fn_80095D1C(0x1009);q=(S8020D5B0_p *)fn_80095D1C(0x11A);p=(S802
 mode=arg0->f2C0;
 if(mode==0)goto stage0;if(mode==1)goto stage1;if(mode==2)goto stage2;if(mode==3)goto stage3;if(mode==4)goto stage4;if(mode==5)goto stage5;goto end; /* goto ladder: a switch compiles to a different compare sequence */
 stage0:
-if(arg0->f10<2)VariantClear09AF4((Variant*)arg0->f28);
-a=VariantInt((Variant*)arg0->f14);fn_800943B0((s32)r,0x10091004,&a);
+if(arg0->f10<2)VariantClear09AF4(&arg0->f28);
+a=VariantInt(&arg0->f14);fn_800943B0((s32)r,0x10091004,&a);
 c=12;b=1;fn_8009442C((s32)q,0x11A1000,&b,&c);
 d=-1;fn_800943B0((s32)p,0x1051004,&d);arg0->f2C0++;
 stage1:
 if(r->f4&0x80000000)goto end;if(q->f4&0x80000000)goto end;if(p->f4&0x80000000)goto end;
-if(VariantInt((Variant*)&arg0->f28))(r)->f4|=0x800;else r->f4&=~0x800;
+if(VariantInt(&arg0->f28))(r)->f4|=0x800;else r->f4&=~0x800;
 if(arg0->f294->f650->f1C>0)goto end;
 t=fn_800A6B68(2,1);
 if(t.type==0)tmp=(f32)t.value.i;else if(t.type==1)tmp=t.value.f;else tmp=0.0f;
@@ -2317,7 +2318,7 @@ void fn_8020E2E4(S8020E2E4 *arg0) {
             obj = str;
             if (obj) { count = obj->f8 - 1; obj->f8 = count; if (count == 0) fn_8037D0E8(obj, 0); }
         }
-        arg.value = VariantInt((Variant *)arg0->f14);
+        arg.value = VariantInt(&arg0->f14);
         if (arg0->f38 == 0) fb = arg0->f28_1;
         else if (arg0->f38 == 1) fb = arg0->f28;
         else fb = 0.0f;
@@ -2618,14 +2619,14 @@ void fn_8020ED2C(S80209FC4 *arg0) {
  arg0->f2C0++;
  case 1:
  if(q->f4&0x80000000) break;
- av=VariantInt((Variant *)arg0->f14);
- bv=VariantInt((Variant *)((u8 *)arg0+0x28));
+ av=VariantInt(&arg0->f14);
+ bv=VariantInt((Variant *)(arg0->f28));
  b=bv;a=av;
  fn_8009442C((s32)p,0x100E1000,&a,&b);
  arg0->f2C0++;
  case 2:
  if(p->f4&0x80000000) break;
- if(VariantInt((Variant *)((u8 *)arg0+0x28))==0) fn_80094348((s32)p,2);
+ if(VariantInt((Variant *)(arg0->f28))==0) fn_80094348((s32)p,2);
  v.obj=NULL;v.value.i=0;v.type=0;
  arg0->f2BC|=0x80;
  fn_8009AE54((s32)arg0+0x29C,&v);
@@ -2751,9 +2752,9 @@ void fn_8020F200(S8020F200 *arg0) {
             }
             arg0->f40 = NULL;
         }
-        ta = VariantInt((Variant *) arg0->f14);
+        ta = VariantInt(&arg0->f14);
         tb = VariantInt((Variant *) &arg0->f3C);
-        tc = VariantInt((Variant *) ((u8 *) arg0 + 0x28));
+        tc = VariantInt(&arg0->f28);
         c = tc;
         b = tb;
         a = ta;
@@ -2790,10 +2791,10 @@ s32 a[4];
 S_ReleaseObject09AF4_80209388 *obj;
 s32 count;
 s32 p=fn_80095D1C(0x100D);
-a[0]=VariantInt((Variant*)arg0->f14);
-a[1]=VariantInt((Variant*)((u8*)arg0+40));
-a[2]=VariantInt((Variant*)((u8*)arg0+60));
-a[3]=VariantInt((Variant*)((u8*)arg0+80));
+a[0]=VariantInt(&arg0->f14);
+a[1]=VariantInt(&arg0->f28);
+a[2]=VariantInt(&arg0->f3C);
+a[3]=VariantInt((Variant*)(arg0->f50));
 fn_801D31A4(p,a,4,1);
 fn_801D30B4(p,0,-1);
 v.obj=NULL; v.value.i=0; v.type=0;
@@ -2818,11 +2819,11 @@ switch(arg0->f2C0) {
 case 0:fn_80094348((s32)p,1);arg0->f2C0++;
 case 1:
 if(!(p->f4&0x80000000)) {
-switch(VariantInt((Variant*)&arg0->f14)) {
-case 0:if(VariantInt((Variant*)((u8*)arg0+0x28))==0)(p)->f4|=128;else p->f4&=~128;break;
-case 1:if(VariantInt((Variant*)((u8*)arg0+0x28))==0)(p)->f4|=64;else p->f4&=~64;break;
-case 2:if(VariantInt((Variant*)((u8*)arg0+0x28))==0)(p)->f4|=32;else p->f4&=~32;break;
-case 3:if(VariantInt((Variant*)((u8*)arg0+0x28))==0)(p)->f4|=16;else p->f4&=~16;break;
+switch(VariantInt(&arg0->f14)) {
+case 0:if(VariantInt((Variant*)(arg0->f28))==0)(p)->f4|=128;else p->f4&=~128;break;
+case 1:if(VariantInt((Variant*)(arg0->f28))==0)(p)->f4|=64;else p->f4&=~64;break;
+case 2:if(VariantInt((Variant*)(arg0->f28))==0)(p)->f4|=32;else p->f4&=~32;break;
+case 3:if(VariantInt((Variant*)(arg0->f28))==0)(p)->f4|=16;else p->f4&=~16;break;
 }
 v.obj=0;v.value.i=0;v.type=0;
 arg0->f2BC|=0x80;
@@ -3120,11 +3121,11 @@ void fn_8020FCAC(S8020FCAC *arg0) {
         if (M2C_FIELD(fn_80095D1C(0x120), u32 *, 4) & 0x80000000) break;
     set:
         arg0->f2C0 = 1;
-        ta = VariantInt((Variant *)arg0->f14);
-        tb = VariantInt((Variant *)((u8 *)arg0 + 0x64));
-        tc = VariantInt((Variant *)((u8 *)arg0 + 0x78));
-        td = VariantInt((Variant *)((u8 *)arg0 + 0x8C));
-        te = VariantInt((Variant *)((u8 *)arg0 + 0xA0));
+        ta = VariantInt(&arg0->f14);
+        tb = VariantInt(&arg0->f64);
+        tc = VariantInt(&arg0->f78);
+        td = VariantInt(&arg0->f8C);
+        te = VariantInt((Variant *)(arg0->fA0));
         ie = te;
         id = td;
         ic = tc;
@@ -3156,7 +3157,7 @@ void fn_8020FCAC(S8020FCAC *arg0) {
         if (p->f4 & 0x80000000) break;
         if (q->f4 & 0x80000000) break;
         rel = 0;
-        if (VariantInt((Variant *)((u8 *)arg0 + 0x3C))) {
+        if (VariantInt(&arg0->f3C)) {
             u = fn_800A6B68(2, 0x1D);
             rel = 1;
             if (u.type == 0) fa = (f32)u.value.i;
@@ -3174,7 +3175,7 @@ void fn_8020FCAC(S8020FCAC *arg0) {
             }
         }
         rel = 0;
-        if (VariantInt((Variant *)((u8 *)arg0 + 0x50))) {
+        if (VariantInt(&arg0->f50)) {
             w = fn_800A6B68(2, 0x1E);
             rel = 1;
             if (w.type == 0) fb = (f32)w.value.i;
@@ -3201,7 +3202,7 @@ void fn_8020FCAC(S8020FCAC *arg0) {
         fn_80202258();
         arg0->f2C0 += 1;
     case 5:
-        if (!(VariantInt((Variant *)((u8 *)arg0 + 0x28)) && fn_80092B6C(0, 0x41000))) {
+        if (!(VariantInt(&arg0->f28) && fn_80092B6C(0, 0x41000))) {
             if (!(p->f4 & 0x400)) break;
         }
     case 10:
@@ -3601,11 +3602,11 @@ void fn_802112E8(S802112E8 *arg0) {
  Variant v; s32 one; s32 a; s32 b; s32 x; s32 y; s32 p; S_ReleaseObject09AF4_80209388 *obj; s32 count;
  p=fn_80095D1C(0x1010);
  if(arg0->f10==1) {
- x=VariantInt((Variant*)arg0->f14);
+ x=VariantInt(&arg0->f14);
  one=x; fn_800943B0(p,0x10101000,&one);
  } else {
- x=VariantInt((Variant*)&arg0->f14);
- y=VariantInt((Variant*)((u8*)arg0+40));
+ x=VariantInt(&arg0->f14);
+ y=VariantInt((Variant*)(arg0->f28));
 
  b=y; a=x; fn_8009442C(p,0x10101000,&a,&b);
  }
@@ -3705,9 +3706,11 @@ extern "C" M2C_UNK fn_800735AC[];
 extern "C" M2C_UNK fn_80007508[];
 extern "C" M2C_UNK lbl_803EB318[7];
 extern "C" void *fn_8021163C(void) {
+    VInit *temp_r3p;
     S8021163C_temp_r3 *temp_r3;
 
     temp_r3 = (S8021163C_temp_r3 *)(fn_8000D760(0x2E0));
+    temp_r3p = (VInit *)temp_r3;
     if (temp_r3 != NULL) {
         temp_r3->f0 = lbl_803EB318;
         __construct_array((char *)temp_r3->f14, fn_800735AC, fn_80007508, 0x14, 0x20);
@@ -3716,7 +3719,7 @@ extern "C" void *fn_8021163C(void) {
         temp_r3->f2AC = 0;
         temp_r3->f2B0 = 0;
         temp_r3->f0 = lbl_8040AF4C;
-        ((VInit *) temp_r3)->init();
+        temp_r3p->init();
     }
     return temp_r3;
 }
@@ -3741,15 +3744,17 @@ extern "C" void fn_802116E8(Obj8040AF4C *arg0) {
 extern "C" void fn_8000D810(void *);
 extern "C" M2C_UNK __destroy_arr(void *, void *, s32, s32);
 extern "C" void *fn_80211738(Obj8040AF4C *arg0, s32 arg1) {
+    Obj_80178FB4 *arg0p = (Obj_80178FB4 *)arg0;
+    VInit *self = (VInit *)arg0;
     S_ReleaseObject09AF4_80209388 *obj;
     s32 count;
     Inner_80178FB4 *temp;
 
     if (arg0 != NULL) {
         arg0->f0 = lbl_8040AF4C;
-        ((VInit *) arg0)->uninit();
+        self->uninit();
         if (arg0 != NULL) {
-            if (&((Obj_80178FB4 *) arg0)->field2B0 != NULL) {
+            if (&arg0p->field2B0 != NULL) {
                 obj = arg0->f2B0;
                 if (obj != NULL) {
                     count = obj->f8 - 1;

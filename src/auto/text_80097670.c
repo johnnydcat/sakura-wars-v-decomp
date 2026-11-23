@@ -1,5 +1,9 @@
 /* Functions from 0x80097670 to 0x80097850, a part of text_80096048.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct S_fn_8009773C_arg0 {
+    u8 p0[0x1C];
+    char f1C[0x4];
+} S_fn_8009773C_arg0;
 #include "cls/Obj803EAD80.h"
 #include "cls/Obj803EC450.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -71,14 +75,14 @@ void *fn_800976E4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_8009773C(void *arg0, s32 arg1) {
+void *fn_8009773C(S_fn_8009773C_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     void *fn_8009695C(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
-        if ((char *) arg0 + 0x1C != NULL) {
-            fn_800B6A00((char *) arg0 + 0x1C, 0);
+        if (arg0->f1C != NULL) {
+            fn_800B6A00(arg0->f1C, 0);
         }
         fn_8009695C(arg0, 0);
         if (arg1 > 0) {

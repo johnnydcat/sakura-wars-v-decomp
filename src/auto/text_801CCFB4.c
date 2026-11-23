@@ -413,6 +413,7 @@ char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_801CD344(Arg801CD344 arg0, s32 arg1);
 #pragma cplusplus reset
 s32 fn_801CD344(Arg801CD344 arg0, s32 arg1) {
+    S801CD344 *self = (S801CD344 *)arg0;
     void strncpy(s32,s32,s32);
     M2C_UNK snprintf(char*,s32,const char*,...);
     extern char lbl_8044B638[256];
@@ -421,12 +422,12 @@ s32 fn_801CD344(Arg801CD344 arg0, s32 arg1) {
     s32 name;
     T_fn_801CD344_table *table;
     char *p;
-    table=((S801CD344 *)arg0)->f18;
+    table=self->f18;
     if (table==0 || (u8)arg1>=table->fC) name=0;
     else name=table->f0[(u8)arg1];
     strncpy((s32)lbl_8044B738,name,0xFF);
     if ((s8)lbl_8044B738[0]==0) {
-        table=((S801CD344 *)arg0)->f18;
+        table=self->f18;
         if (table==0 || (u8)arg1>=table->fC) name=0;
         else name=table->f4[(u8)arg1];
         strncpy((s32)lbl_8044B738,name,0xFF);

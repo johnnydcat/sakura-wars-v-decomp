@@ -327,6 +327,7 @@ s32 fn_800C0DF0(Obj803EC9A8 *arg0, f32 *p, f32 *d, f32 *out) {
     extern const f32 lbl_80571F4C;
 
     typedef struct { f32 x, y; } Pt;
+    Pt *outp = (Pt *)out;
     Pt tmp;
     u32 n = 0;
     f32 xmin = arg0->f3C - 20.0f;
@@ -373,7 +374,7 @@ s32 fn_800C0DF0(Obj803EC9A8 *arg0, f32 *p, f32 *d, f32 *out) {
         return 0;
     }
     if (out[2] < out[0] || (out[0] == out[2] && out[3] < out[1])) {
-        tmp = ((Pt *)out)[0];
+        tmp = outp[0];
         out[0] = out[2];
         out[1] = out[3];
         out[2] = tmp.x;

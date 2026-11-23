@@ -156,8 +156,9 @@ M2C_UNK fn_80022A28(Obj803E5180 *arg0, s32 arg1) {
 }
 
 void fn_80022A98(S80022A98 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Obj803E5180V *self = (Obj803E5180V *)arg0;
     if (arg0->fC->f8 == arg1) {
-        ((Obj803E5180V *) arg0)->m80022AC4(arg2, (void *)arg3);
+        self->m80022AC4(arg2, (void *)arg3);
     }
 }
 
@@ -282,7 +283,9 @@ void fn_80022E1C(Obj803E5460 *arg0) {
 }
 
 s32 fn_80022E30(Obj803E52A0 *arg0) {
-    if (((s32) ((Obj803E52A0_f20 *)arg0->f20)->f98 != 0) && (*((Vfn_80022E30_arg0 *)arg0)->fC & 8)) {
+    Vfn_80022E30_arg0 *self = (Vfn_80022E30_arg0 *)arg0;
+    Obj803E52A0_f20 *arg0_f20p = (Obj803E52A0_f20 *)arg0->f20;
+    if (((s32) arg0_f20p->f98 != 0) && (*self->fC & 8)) {
         return 1;
     }
     return 0;

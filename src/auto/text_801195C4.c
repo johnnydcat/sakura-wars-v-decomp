@@ -1,12 +1,24 @@
 /* Functions from 0x801195C4 to 0x80119E18, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct S_fn_80119C30_arg0;
+struct S_fn_80119C30_arg0;
+typedef struct S_fn_80119C30_arg0 {
+    u8 p0[0x34];
+    char f34[0x2AC];
+    char f2E0[0x4];
+} S_fn_80119C30_arg0;
+struct Obj803FD120;
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
 #include "cls/S801AF724.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803FD120: vtable lbl_803FD120 (auto/text_801195C4.c) */
 #define Obj803FD120_MEMBERS \
-    u8 p0[0x4C]; \
+    u8 p0[0x10]; \
+    void * f10; \
+    u8 p14[0x20]; \
+    void * f34; \
+    u8 p38[0x14]; \
     struct S8011988C_p *f4C; \
     u8 p50[0x38]; \
     s32 f88;
@@ -91,9 +103,9 @@ void fn_80119850(Obj803FD120 *arg0);
 void fn_8011988C(Obj803FD120 *arg0);
 void fn_80119944(Obj803FD120 *arg0, s32 arg1);
 void fn_80119B6C(Obj803FD0C8 *arg0);
-M2C_UNK fn_80119C30(void *arg0, s32 arg1);
-M2C_UNK fn_80119CA8(void *arg0, s32 arg1);
-M2C_UNK fn_80119D18(void *arg0, s32 arg1);
+M2C_UNK fn_80119C30(struct S_fn_80119C30_arg0 *arg0, s32 arg1);
+M2C_UNK fn_80119CA8(struct S_fn_80119C30_arg0 *arg0, s32 arg1);
+M2C_UNK fn_80119D18(struct S_fn_80119C30_arg0 *arg0, s32 arg1);
 void fn_80119D88(s32 arg0, s32 arg1);
 void fn_80119D90(s32 arg0, s32 arg1);
 void fn_80119D98(s32 arg0);
@@ -286,14 +298,14 @@ s32 fn_8011961C(Obj803FD180 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void * fn_80119804(void *arg0);
-void *fn_80119804(void *arg0) {
+void * fn_80119804(struct Obj803FD120 *arg0);
+void *fn_80119804(Obj803FD120 *arg0) {
     M2C_UNK fn_8018C9F0();
 
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = lbl_803FD120;
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FD120) + 0x38;
-    *(s32 *)((char *)arg0 + 0x88) = -1;
+    arg0->f10 = lbl_803FD120;
+    arg0->f34 = ((u8 *)lbl_803FD120) + 0x38;
+    arg0->f88 = -1;
     return arg0;
 }
 
@@ -448,15 +460,15 @@ void fn_80119B6C(Obj803FD0C8 *arg0) {
     }
 }
 
-M2C_UNK fn_80119C30(void *arg0, s32 arg1) {
+M2C_UNK fn_80119C30(S_fn_80119C30_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(arg0->f2E0, -1);
+            fn_8019A2F0(arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -466,14 +478,14 @@ M2C_UNK fn_80119C30(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80119CA8(void *arg0, s32 arg1) {
+M2C_UNK fn_80119CA8(S_fn_80119C30_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_8019A2F0(arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -484,14 +496,14 @@ M2C_UNK fn_80119CA8(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80119D18(void *arg0, s32 arg1) {
+M2C_UNK fn_80119D18(S_fn_80119C30_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *)arg0 + 0x34, 0);
+                fn_8019A2F0(arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -503,12 +515,12 @@ M2C_UNK fn_80119D18(void *arg0, s32 arg1) {
 }
 
 void fn_80119D88(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80119C30(void *, s32);
+    M2C_UNK fn_80119C30(struct S_fn_80119C30_arg0 *, s32);
     fn_80119C30((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_80119D90(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80119CA8(void *, s32);
+    M2C_UNK fn_80119CA8(struct S_fn_80119C30_arg0 *, s32);
     fn_80119CA8((void *)(arg0 - 0x34), arg1);
 }
 
@@ -518,7 +530,7 @@ void fn_80119D98(s32 arg0) {
 }
 
 void fn_80119DA0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80119D18(void *, s32);
+    M2C_UNK fn_80119D18(struct S_fn_80119C30_arg0 *, s32);
     fn_80119D18((void *)(arg0 - 0x34), arg1);
 }
 
