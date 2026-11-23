@@ -5,7 +5,7 @@
 #define S80391A00_MEMBERS \
     u8 *f0; \
     s32 f4; \
-    void *f8; \
+    struct T_fn_80391A9C_out *f8; \
     s32 fC; \
     u8 p10[0x4]; \
     f32 f14; \
@@ -129,7 +129,8 @@ typedef struct T_fn_80391A9C_out T_fn_80391A9C_out;
 #define T_lbl_803DB498_MEMBERS \
     f32 f0; \
     f32 f4; \
-    f32 f8;
+    f32 f8; \
+    f32 fC;
 struct T_lbl_803DB498 { T_lbl_803DB498_MEMBERS };
 #define T_fn_803914D0_particle_MEMBERS \
     u8 p0[0x40]; \
@@ -248,7 +249,7 @@ static const u32 sUvRectCount914D0[6] = { 1, 16, 32, 8, 8, 8 };
 static const UvRect914D0 * const sUvRectTable914D0[6] = { lbl_803DAFC8, sUvRects1_914D0, sUvRects2_914D0, sUvRects3_914D0, sUvRects4_914D0, sUvRects5_914D0 };
 static const f32 sWhite914D0[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 /* .rodata 0x803DB498-0x803DB500: the rest of this file's constants */
-const s32 lbl_803DB498[4] = { 0, 0, 0, 0 };
+const T_lbl_803DB498 lbl_803DB498 = { 0.0f, 0.0f, 0.0f, 0.0f }; /* the zero offset */
 const f32 lbl_803DB4A8[12] = { 1.0f, 1.0f, 0.5f, 0.16666667f, 0.041666668f, 0.008333334f, 0.0013888889f, 0.0001984127f, 2.4801588e-05f, 2.7557319e-06f, 2.755732e-07f, 0.0f };
 typedef struct { f32 x, y, z, w; } Vec4_803922EC;
 const Vec4_803922EC lbl_803DB4D8 = { 0.0f, 1.0f, 0.0f, 0.0f };
@@ -387,6 +388,7 @@ typedef struct O914D0 {
     f32 f108;
     f32 f10C;
     s32 i110;
+    struct T_fn_803914D0_particle f114[1]; /* i04 particles of 0x60 bytes follow the header */
 } O914D0;
 
 void fn_803914D0(O914D0 *o, const P914D0 *p, s32 arg2) {
@@ -400,7 +402,7 @@ void fn_803914D0(O914D0 *o, const P914D0 *p, s32 arg2) {
     f32 inv;
     if (o == NULL || p == NULL) return;
     ang = p->f58;
-    o->start = (u8 *)o + 0x114;
+    o->start = (u8 *)o->f114;
     o->end = o->start + p->i00 * 0x60;
     o->i0C = 0;
     o->i04 = p->i00;
@@ -493,15 +495,15 @@ void fn_803914D0(O914D0 *o, const P914D0 *p, s32 arg2) {
 }
 
 void fn_80391A00(void *arg0, s32 arg1, f32 farg0) {
-    M2C_UNK fn_80391A10(S80391A00 *, s32 *, s32, f32);
-    fn_80391A10(arg0, (s32 *)lbl_803DB498, arg1, farg0);
+    M2C_UNK fn_80391A10(S80391A00 *, const T_lbl_803DB498 *, s32, f32);
+    fn_80391A10(arg0, &lbl_803DB498, arg1, farg0);
 }
 
-typedef const s32 *Arg2_80391A9C;
+typedef const T_lbl_803DB498 *Arg2_80391A9C;
 
-M2C_UNK fn_80391A10(S80391A00 *arg0, s32 *arg1, s32 arg2, f32 farg0);
+M2C_UNK fn_80391A10(S80391A00 *arg0, const T_lbl_803DB498 *arg1, s32 arg2, f32 farg0);
 
-M2C_UNK fn_80391A10(S80391A00 *arg0, s32 *arg1, s32 arg2, f32 farg0) {
+M2C_UNK fn_80391A10(S80391A00 *arg0, const T_lbl_803DB498 *arg1, s32 arg2, f32 farg0) {
     void fn_80391A9C(S80391A9C *, S80391A00 *, Arg2_80391A9C, s32, f32);
     u8 *var_r31;
     s32 var_r30;
@@ -546,15 +548,15 @@ limit=arg1->f14;
 if(limit>0.0f && t>=limit && (f32)cycle*arg0->f50>=limit) return;
 t=atan2(t,arg0->f50);
 if(t<0.0f) t+=arg0->f50;
-out=(T_fn_80391A9C_out *)((u8*)arg1->f8+arg1->fC*0x30);
+out=&arg1->f8[arg1->fC];
 flags=arg0->f40;
 if((flags&0x7FFFFFFF)!=cycle || !(flags&0x80000000)) {
 fn_803922EC(arg0,arg1,cycle,arg3);
 arg0->f40=cycle|0x80000000;
 } else {
-x=arg0->f0+((T_lbl_803DB498 *)arg2)->f0;
-y=arg0->f4+((T_lbl_803DB498 *)arg2)->f4;
-z=arg0->f8+((T_lbl_803DB498 *)arg2)->f8;
+x=arg0->f0+arg2->f0;
+y=arg0->f4+arg2->f4;
+z=arg0->f8+arg2->f8;
 arg0->f0=x;arg0->f4=y;arg0->f8=z;
 }
 fn_80391CBC((f32*)out,&out->f4,&out->f8,arg0,arg1,t);
@@ -782,9 +784,9 @@ void fn_803922EC(S80391A9C *arg0,S80391A00 *cfg,u32 index,s32 matrix) {
  f32 *out=((void *)arg0);
  switch(cfg->f24) {
  case 0:
- value=((S80391A9C *)out)->f44*fn_8039DFF4(angle);
+ value=arg0->f44*fn_8039DFF4(angle);
  out[1]=0.0f;out[0]=value;
- out[2]=((S80391A9C *)out)->f44*fn_8039DFA8(angle);
+ out[2]=arg0->f44*fn_8039DFA8(angle);
  break;
  case 1:
  out[0]=fn_8039E128(cfg->f2C)-0.5f*cfg->f2C;

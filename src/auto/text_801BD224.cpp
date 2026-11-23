@@ -141,7 +141,7 @@ typedef struct T_lbl_8056FFBC {
     u8 p0[0x88]; \
     s32 f88; \
     u8 p8C[0x10]; \
-    s32 f9C;
+    union { s32 f9C; struct T_fn_801BE074_b *f9C_p; };
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFBC_f64_MEMBERS \
     u8 p0[0x70]; \
@@ -394,10 +394,6 @@ void fn_801BC388(void *arg0, s32 arg1);
 
 void fn_801BD21C(s32 arg0);
 
-typedef struct T_fn_801BD224_arg0 {
-    u8 pad0[0xB4];
-    volatile u32 fB4;
-} T_fn_801BD224_arg0;
 s32 fn_801BD224(Obj80406E20 *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
@@ -411,7 +407,7 @@ s32 fn_801BD224(Obj80406E20 *arg0) {
     if ((u32)arg0->fB4 & 0x10) {
         return 1;
     }
-    arg0->fB4 = ((T_fn_801BD224_arg0 *)arg0)->fB4 | 0x10; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    arg0->fB4 = ((volatile Obj80406E20 *)arg0)->fB4 | 0x10; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     temp_r31 = fn_801CD344((Arg801CD344)(s32)arg0->f21C, 4);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) {
@@ -614,18 +610,10 @@ void fn_801BD8C8(S801BD8C8 *arg0) {
     }
 }
 
-/* T_fn_801BD908_arg0: what arg0 of fn_801BD908 points to */
-typedef struct T_fn_801BD908_arg0 { u8 p0[0x4]; } T_fn_801BD908_arg0;
-void fn_801BD908(T_fn_801BD908_arg0 *arg0, s32 arg1) {
-    struct Owner {
-        u8 pad0[0x4EC];
-        struct V4 arr[15];
-        u8 pad1[0xB4C - 0x5DC];
-        s32 n;
-    };
+void fn_801BD908(Obj80406E20 *arg0, s32 arg1) {
     struct V4 fn_803A11D0(const struct V4 *, s32);
     extern const struct V4 lbl_803C3628[][15];
-    struct Owner *owner;
+    S8019F284 *owner;
     struct V4 *ent;
     struct V4 t;
     struct V4Words { u32 w[sizeof(struct V4) / 4]; }; /* struct V4 as words: C++ would copy it member by member */
@@ -633,9 +621,9 @@ void fn_801BD908(T_fn_801BD908_arg0 *arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 15; i++) {
-        owner = M2C_FIELD(arg0, struct Owner **, 0x8C);
-        ent = &owner->arr[i];
-        ret = ((struct V4Words (*)(const struct V4 *, s32))fn_803A11D0)(&lbl_803C3628[owner->n - 1][i], arg1);
+        owner = arg0->f8C;
+        ent = (struct V4 *)owner->f4EC[i];
+        ret = ((struct V4Words (*)(const struct V4 *, s32))fn_803A11D0)(&lbl_803C3628[owner->fB4C - 1][i], arg1);
         *(struct V4Words *)&t = ret;
         ent->x = t.x;
         ent->y = t.y;
@@ -648,7 +636,7 @@ void fn_801BD9C4(Obj803FB980 *arg0) {
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     extern const u8 lbl_803C4438[240];
 
-    fn_8037EDD0((s32)arg0->f8C + 0x4EC, (s32) lbl_803C4438, 0xF0);
+    fn_8037EDD0((s32)arg0->f8C->f4EC, (s32) lbl_803C4438, 0xF0);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -876,10 +864,6 @@ return (size+15)&~15;
 
 #pragma global_optimizer reset
 
-typedef struct T_fn_801BE074_deref_lbl_8056FF88 {
-    u8 pad0[0x9C];
-    void* f9C;
-} T_fn_801BE074_deref_lbl_8056FF88;
 s32 fn_801BE074(Obj803FE2D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_801A0C20(s32,s32,s32,s32,s32,f32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
@@ -894,15 +878,11 @@ if(id<0) return -1;
 mgr=lbl_8056FF88;
 if(mgr) a=((void*)mgr->f9C); else a=0;
 if(!a) return -1;
-if(mgr) b=(T_fn_801BE074_b *)(((T_fn_801BE074_deref_lbl_8056FF88 *)(*(void * volatile *)&lbl_8056FF88))->f9C); else b=0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+if(mgr) b=(*(T_lbl_8056FF88 * volatile *)&lbl_8056FF88)->f9C_p; else b=0; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 return ((s32 (*)(f32,s32,s32,s32,s32,s32))fn_801A0C20)(temp_r8->f4,b->f4C,id,temp_r8->f8,arg2,arg3);
 }
 
 
-typedef struct T_fn_801BE0F0_deref_lbl_8056FF88 {
-    u8 pad0[0x9C];
-    s32 f9C;
-} T_fn_801BE0F0_deref_lbl_8056FF88;
 void fn_801BE0F0(Obj803FE2D0 *arg0, s32 arg1) {
  void fn_801A0DC8(s32, s32);
  extern T_lbl_8056FF88 *lbl_8056FF88;
@@ -914,7 +894,7 @@ void fn_801BE0F0(Obj803FE2D0 *arg0, s32 arg1) {
  base = lbl_8056FF88;
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
- if (base != NULL) second = (T_fn_801BE074_b *)(((T_fn_801BE0F0_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
+ if (base != NULL) second = (*(T_lbl_8056FF88 * const *)&lbl_8056FF88)->f9C_p; else second = 0;
  fn_801A0DC8(second->f4C, value);
  }
 }
@@ -932,7 +912,7 @@ void fn_801BE14C(Obj803FE2D0 *arg0, s32 arg1, f32 farg0) {
  base = lbl_8056FF88;
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
- if (base != NULL) second = (T_fn_801BE074_b *)(((T_fn_801BE0F0_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
+ if (base != NULL) second = (*(T_lbl_8056FF88 * const *)&lbl_8056FF88)->f9C_p; else second = 0;
  fn_801A0F9C(second->f4C, value, farg0);
  }
 }
@@ -950,7 +930,7 @@ void fn_801BE1A8(Obj803FE2D0 *arg0, s32 arg1, f32 farg0, f32 farg1) {
  base = lbl_8056FF88;
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
- if (base != NULL) second = (T_fn_801BE074_b *)(((T_fn_801BE0F0_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
+ if (base != NULL) second = (*(T_lbl_8056FF88 * const *)&lbl_8056FF88)->f9C_p; else second = 0;
  fn_801A1038(second->f4C, value, farg0, farg1);
  }
 }

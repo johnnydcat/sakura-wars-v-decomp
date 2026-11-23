@@ -22,7 +22,9 @@ typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x50]; \
-    struct T_lbl_8056FFBC_f50 *f50;
+    struct T_lbl_8056FFBC_f50 *f50; \
+    u8 p54[0x10]; \
+    void *f64; /* the stage actor manager (fn_8019F208's first argument is &f64) */
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
@@ -160,11 +162,11 @@ void fn_80192608(Obj80405728 *arg0) {
  s32 fn_8019F208(void *,s32,s32);
  extern T_lbl_8056FF68 *lbl_8056FF68;
 
- void *items[5];
+ Obj80406E20 *items[5];
  s32 selected;
  u32 count;
  const s32 *row,*value;
- void **item;
+ Obj80406E20 **item;
  u32 needed,i,j,hits,k;
  s32 lookup;
  struct { s32 n; } actor;
@@ -173,16 +175,16 @@ void fn_80192608(Obj80405728 *arg0) {
  selected=-1;
  if(fn_8019F8C0(&arg0->f34)==14) {
  count=0;
- p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,2,0);
- if(p && !(p->fAC&0x1000)) items[count++]=p;
-p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,3,0);
- if(p && !(p->fAC&0x1000)) items[count++]=p;
-p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,4,0);
- if(p && !(p->fAC&0x1000)) items[count++]=p;
-p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,5,0);
- if(p && !(p->fAC&0x1000)) items[count++]=p;
-p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,6,0);
- if(p && !(p->fAC&0x1000)) items[count++]=p;
+ p=(R_fn_8019F208 *)fn_8019F208(&lbl_8056FFBC->f64,2,0);
+ if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+p=(R_fn_8019F208 *)fn_8019F208(&lbl_8056FFBC->f64,3,0);
+ if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+p=(R_fn_8019F208 *)fn_8019F208(&lbl_8056FFBC->f64,4,0);
+ if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+p=(R_fn_8019F208 *)fn_8019F208(&lbl_8056FFBC->f64,5,0);
+ if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
+p=(R_fn_8019F208 *)fn_8019F208(&lbl_8056FFBC->f64,6,0);
+ if(p && !(p->fAC&0x1000)) items[count++]=(Obj80406E20 *)p;
  for(i=0,row=&lbl_803C22B0[0][0];i<16;i++,row+=7) {
  needed=row[5];
  if(count==needed) {
@@ -191,7 +193,7 @@ p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,6,0);
  struct Key { s32 n; } key;
  key=*(const struct Key *)value;
  item=items;
- for(k=0;k<count;k++,item++) {actor.n=((Obj80406E20 *)(*item))->f94; if(key.n==actor.n) hits++;}
+ for(k=0;k<count;k++,item++) {actor.n=(*item)->f94; if(key.n==actor.n) hits++;}
  }
  if(hits==needed) {selected=row[6];break;}
  }
@@ -216,14 +218,14 @@ p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,6,0);
  }
 }
 
-void *fn_801928A8(void *arg0, s32 arg1) {
+void *fn_801928A8(Obj80405728 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -234,8 +236,8 @@ void *fn_801928A8(void *arg0, s32 arg1) {
 }
 
 void fn_80192914(s32 arg0, s32 arg1) {
-    void *fn_801928A8(void *, s32);
-    fn_801928A8((char *) arg0 - 0x34, arg1);
+    void *fn_801928A8(Obj80405728 *, s32);
+    fn_801928A8((Obj80405728 *)((char *) arg0 - 0x34), arg1);
 }
 
 static void fn_80197728(Obj80405728 *arg0) {

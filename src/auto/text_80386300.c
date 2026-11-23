@@ -23,7 +23,9 @@ struct T_lbl_8056D580 { T_lbl_8056D580_MEMBERS };
     u16 f10; \
     u8 p12[0x6]; \
     u8 f18; \
-    u8 f19;
+    u8 f19; \
+    u8 f1A[12][2]; /* sample pattern */ \
+    u8 f32[7]; /* vertical filter */
 struct T_fn_80386300_p { T_fn_80386300_p_MEMBERS };
 
 /* This file's .bss from 0x80510450. The game is C++, where mwcc lays .bss out in declaration order (in C it
@@ -117,7 +119,7 @@ GXSetScissor(0,__cvt_fp2unsigned(lbl_80570AC8),__cvt_fp2unsigned(fn_8039C84C()),
 GXSetDispCopySrc(0,(u16)x,p->f4,(u16)y);
 GXSetDispCopyDst(p->f4,p->f8);
 GXSetDispCopyYScale((f32)p->f8/y);
-GXSetCopyFilter(p->f19,(u8*)p+0x1A,1,(u8*)p+0x32);
+GXSetCopyFilter(p->f19,p->f1A,1,p->f32);
 if(p->f19)GXSetPixelFmt(2,0);else GXSetPixelFmt(1,0);
 if(p->f8<p->f10)GXSetFieldMode(p->f18,1);else GXSetFieldMode(p->f18,0);
 GXSetBlendMode(1,4,5,0);GXSetZMode(1,3,1);GXSetColorUpdate(1);

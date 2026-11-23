@@ -109,10 +109,10 @@ void *fn_801F0210(Obj80408AB8 *arg0, s32 arg1) {
             arg0->f3C = 0;
         }
         for (i = 0, offset = 0; i < 3; i++, offset += 4) {
-            obj = ((Obj80408AB8 *)((u8 *)arg0 + offset))->f40_v[0];
+            obj = *(Obj803DFE00V **)((u8 *)arg0->f40_v + offset);
             if (obj != NULL) {
                 obj->m800074F8();
-                ((Obj80408AB8 *)((u8 *)arg0 + offset))->f40_v[0] = 0;
+                *(Obj803DFE00V **)((u8 *)arg0->f40_v + offset) = 0;
             }
         }
         fn_80017824(arg0, 0);
@@ -143,15 +143,11 @@ s32 fn_801F0328(S801F0328 *arg0) {
 }
 
 s32 fn_801F0350(void *arg0) {
-    typedef struct {
-        u8 pad[0x40];
-        void *child[3];
-    } Obj;
-    Obj *self = (Obj *)arg0;
+    Obj80408AB8 *self = (Obj80408AB8 *)arg0;
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if ((self->child[i] != NULL) && (((T_fn_801F06B8_temp_r3 *)self->child[i])->f4 & 0x80000000)) {
+        if ((self->f40_v[i] != NULL) && (self->f40_v[i]->f4 & 0x80000000)) {
             return 0;
         }
     }

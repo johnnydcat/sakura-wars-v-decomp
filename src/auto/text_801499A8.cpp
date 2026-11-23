@@ -133,7 +133,7 @@ void fn_8014AEB8(Obj80401BA0 *,s32);
 s32 fn_8014B0F8(Obj80401BA0 *,u32);
 M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 void fn_80165224(void*);
-u32 fn_801CC49C(void**,s32*);
+u32 fn_801CC49C(Obj80406E20 **,s32*);
 void fn_80164F2C(void*,void*,s32);
 void fn_801685E8(void*,void*,s32);
 void fn_80165234(void*,void*);
@@ -554,7 +554,7 @@ s32 fn_8014AAD4(Obj80401BA0 *,s32,s32);
 s32 fn_8014AF38(Obj80401BA0 *,s32);
 s32 fn_8019F8C0(void*);
 void fn_801A1818(s32,s32,s32,s32,f32);
-void *fn_801A60F4(void*);
+struct Tgroup_find_w_id *fn_801A60F4(void*);
 extern T_lbl_8056FF68 *lbl_8056FF68;
 typedef struct V_fn_8014A4C4_new_var_0 {
     u8 p0[0x4C];
@@ -615,10 +615,10 @@ void fn_8014A4C4(Obj80401BA0 *arg0)
       else
         if (((Obj80406E20V *)(arg0->f194))->m801A8DE0(1))
       {
-        new_var[0] = fn_801A60F4(arg0->f194);
+        Tgroup_find_w_id *grp = fn_801A60F4(arg0->f194);
         arg0->f4 |= 2;
-        ret = fn_8014AAD4(arg0, 0, ((Tgroup_find_w_id *)new_var[0])->f84);
-        id = ret | fn_8014AAD4(arg0, 1, ((s32)((Tgroup_find_w_id *)new_var[0])->f80));
+        ret = fn_8014AAD4(arg0, 0, grp->f84);
+        id = ret | fn_8014AAD4(arg0, 1, ((s32)grp->f80));
         removed = fn_8014AF38(arg0, 2);
       }
       else
@@ -686,16 +686,12 @@ void fn_8014A8C8(Obj80401BA0 *arg0) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-typedef struct V_fn_8014AAD4_p {
-    u8 p0[0x94];
-    s32 f94;
-} V_fn_8014AAD4_p;
 s32 fn_8014AAD4(Obj80401BA0 *self,s32 which,s32 actor) {
  
- void *items[8];
+ Obj80406E20 *items[8];
  s32 params[8];
  u32 first,count,n;
- void **p;
+ Obj80406E20 **p;
  s32 offset;
  Group80401940 *entry;
  u32 i;
@@ -742,7 +738,7 @@ reset:
  base=entry->base;p=items;offset=(count-1)<<24;slot=entry->slot*4;
  for(i=0;i<count;i++) {
  obj=(Obj80403420 *)(arg0->f60[first+i]);
- fn_80165394(obj,((V_fn_8014AAD4_p *)*p)->f94+11,0,-1,0.0f,0.0f);
+ fn_80165394(obj,(*p)->f94+11,0,-1,0.0f,0.0f);
  cur=((Actor801499A8*)arg0->f60[slot >> 2])->v3(base-offset);
  fn_80164F2C(arg0->f60[slot >> 2],obj,cur);
  offset-=0x1000000;p++;

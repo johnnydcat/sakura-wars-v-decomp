@@ -7,11 +7,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S803AFE7C: first parameter of fn_803AFE7C */
-#define S803AFE7C_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-typedef struct S803AFE7C { S803AFE7C_MEMBERS } S803AFE7C;
 /* pointee structs (pointer analysis, s58) */
 
 M2C_UNK fn_80379EB8(const char *, ...);
@@ -240,9 +235,9 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
     }
 }
 
-void *fn_803AFE7C(S803AFE7C *arg0) {
+void *fn_803AFE7C(Obj80439FA0 *arg0) {
     if (arg0->f4 & 0x08000000) {
-        return (char *) arg0 + 0x40;
+        return &arg0->f40;
     }
     return NULL;
 }

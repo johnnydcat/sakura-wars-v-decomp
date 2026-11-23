@@ -25,8 +25,10 @@ struct Obj803E69B8_f24 { Obj803E69B8_f24_MEMBERS };
     u8 p0[0x10]; \
     struct Obj803E69B8_f8_f10 *f10;
 struct Obj803E69B8_f8 { Obj803E69B8_f8_MEMBERS };
+/* Obj803E69B8_f30_tex: the texture record an Obj803E69B8_f30_f44 entry points to (texture object at 0x68) */
+typedef struct Obj803E69B8_f30_tex { u8 p0[0x68]; u32 f68[8]; } Obj803E69B8_f30_tex;
 #define Obj803E69B8_f30_f44_MEMBERS \
-    s32 f0;
+    struct Obj803E69B8_f30_tex *f0;
 struct Obj803E69B8_f30_f44 { Obj803E69B8_f30_f44_MEMBERS };
 #define Obj803E69B8_f8_f10_MEMBERS \
     u8 p0[0x18]; \
@@ -353,14 +355,14 @@ void fn_800544A8(Obj803E69B8 *arg0, s32 arg1) {
                         if (arg0->f28->f58 & 8) {
                             temp_r3_5 = (void *)arg0->f30;
                             if (temp_r3_5->f3C > 0) {
-                                temp_r0 = fn_803983B8((u8 *)temp_r3_5->f44->f0 + 0x68);
+                                temp_r0 = fn_803983B8(temp_r3_5->f44->f0->f68);
                             } else {
                                 temp_r0 = 0;
                             }
                             f27 = fn_80381588((u32)temp_r0);
                             temp_r3_6 = (void *)arg0->f30;
                             if (temp_r3_6->f3C > 0) {
-                                temp_r0 = fn_803983C0((u8 *)temp_r3_6->f44->f0 + 0x68);
+                                temp_r0 = fn_803983C0(temp_r3_6->f44->f0->f68);
                             } else {
                                 temp_r0 = 0;
                             }

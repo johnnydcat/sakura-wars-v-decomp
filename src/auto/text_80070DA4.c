@@ -258,27 +258,27 @@ s32 fn_80071328(Obj803E7F80 *arg0, u32 *arg1) {
     {
     s32 j;
     s32 off;
-    s32 *hdr;
+    T_fn_8007160C_hdr *hdr;
 
     arg1[0] = 0x4D4C4F47;
     arg1[2] = 0x10000000;
     ((u16 *)arg1)[7] = 0;
     ((u16 *)arg1)[6] = 0;
     v = arg1[2];
-    hdr = (s32 *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
-    hdr[0] = fn_800711FC(arg0);
-    ent = (u8 *)hdr + 0x10;
+    hdr = (T_fn_8007160C_hdr *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
+    hdr->f0 = fn_800711FC(arg0);
+    ent = (u8 *)(hdr + 1);
     off = 0x10;
-    hdr[1] = arg0->fA8;
-    hdr[2] = off;
-    for (i = 0; i < hdr[0]; i++) {
+    hdr->f4 = arg0->fA8;
+    hdr->f8 = off;
+    for (i = 0; i < hdr->f0; i++) {
         fn_8037EDD0(ent + i * 0x10, fn_80071224(arg0, i), 0x10);
     }
-    n = hdr[0] * 0x10;
+    n = hdr->f0 * 0x10;
     off += n;
-    hdr[3] = off;
-    off += hdr[1] * 4;
-    for (j = 0; j < hdr[1]; j++) {
+    hdr->fC = off;
+    off += hdr->f4 * 4;
+    for (j = 0; j < hdr->f4; j++) {
         ((s32 *)(ent + n))[j] = off;
         len = arg0->fA4_1[j] != NULL ? ((T_80070DA4_2 *)arg0->fA4_1[j])->f4 : 0;
         src = ((u8 * *)arg0->fA4_1)[j];

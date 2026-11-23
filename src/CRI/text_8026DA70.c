@@ -6,9 +6,10 @@
 /* S_criProcess8026E334_8026DA70: first parameter of criProcess8026E334 */
 /* S_inline_8026DDDC_8026DA70: first parameter of inline_8026DDDC; merged: S8026D80C */
 #define S_inline_8026DDDC_8026DA70_MEMBERS \
-    s32 f0; \
+    s32 f0; /* 1 = free */ \
     void *f4; \
-    s32 f8;
+    s32 f8; \
+    u8 pC[0x124];
 typedef struct S_inline_8026DDDC_8026DA70 { S_inline_8026DDDC_8026DA70_MEMBERS } S_inline_8026DDDC_8026DA70;
 /* S8026DD2C: first parameter of fn_8026DD2C */
 /* S8026DE60: first parameter of fn_8026DE60, fn_8026DCA4 */
@@ -80,11 +81,13 @@ typedef struct S_inline_8026DDDC_8026DA70 { S_inline_8026DDDC_8026DA70_MEMBERS }
 typedef struct S8026DE60 { S8026DE60_MEMBERS } S8026DE60;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8026DFA8_base T_fn_8026DFA8_base;
+/* T_fn_8026DFA8_base: the work area at lbl_80476174[0]: error callback, its argument, last error, slot count, slots */
 #define T_fn_8026DFA8_base_MEMBERS \
-    void (*f0)(s32,s32); \
+    union { void (*f0)(s32,s32); void (*f0_1)(s32); }; \
     s32 f4; \
     s32 f8; \
-    s32 fC;
+    s32 fC; \
+    struct S_inline_8026DDDC_8026DA70 f10[1];
 struct T_fn_8026DFA8_base { T_fn_8026DFA8_base_MEMBERS };
 
 void fn_8026C194(void);
@@ -129,17 +132,17 @@ static inline s32 inline_8026DDDC(S_inline_8026DDDC_8026DA70 *arg0) {
 }
 
 static inline void *inline_8026DE10(void) {
-    extern void *lbl_80476174[];
+    extern T_fn_8026DFA8_base *lbl_80476174[];
     T_fn_8026DFA8_base *base = lbl_80476174[0];
     s32 count = base->fC;
-    s32 *entry = (s32 *) ((u8 *)base + 0x10);
+    S_inline_8026DDDC_8026DA70 *entry = base->f10;
     s32 i;
 
     for (i = 0; i < count; i++) {
-        if (*entry == 1) {
+        if (entry->f0 == 1) {
             return entry;
         }
-        entry = (s32 *) ((u8 *) entry + 0x130);
+        entry++;
     }
     return NULL;
 }
@@ -161,16 +164,13 @@ static inline CriResult8026DA70 CriInitSlotsRes8026DA70(void *entries, s32 count
  r.v = 0;
  return r;
 }
-typedef struct T_fn_8026DA70_deref_lbl_80476174 {
-    u8 pad0[0xC];
-    s32 fC;
-} T_fn_8026DA70_deref_lbl_80476174;
 s32 fn_8026DA70(s32 arg0, void *arg1) {
     extern void *lbl_80476170[];
-    extern void *lbl_80476174[];
+    extern T_fn_8026DFA8_base *lbl_80476174[];
     extern const u8 lbl_803D1720[];
     void fn_80286564(void *, s32, u32);
-    s32 *p;
+    T_fn_8026DFA8_base *w;
+    S_inline_8026DDDC_8026DA70 *p;
     s32 sp8;
     s32 i;
 
@@ -183,12 +183,12 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     }
     lbl_80476174[0] = arg1;
     fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
-    p = (s32 *) lbl_80476174[0];
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    ((T_fn_8026DA70_deref_lbl_80476174 *)(*(void **) &lbl_80476174[0]))->fC = arg0;
-    p = (s32 *) ((u8 *) (*(void **) &lbl_80476174[0]) + 0x10);
+    w = lbl_80476174[0];
+    w->f0 = 0;
+    w->f4 = 0;
+    w->f8 = 0;
+    (*(T_fn_8026DFA8_base * const *)&lbl_80476174[0])->fC = arg0; /* hack: a const-qualified read of the pointer is a separate value for mwcc's CSE, so it is reloaded after the stores as in the target */
+    p = (*(T_fn_8026DFA8_base * const *)&lbl_80476174[0])->f10;
     {
         CriResult8026DA70 r = CriInitSlotsRes8026DA70(p, arg0);
         if (r.v) return 1;
@@ -197,42 +197,39 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
 }
 
 void fn_8026DBE0(void) {
- extern void *lbl_80476174[];
- s32 *p;
+ extern T_fn_8026DFA8_base *lbl_80476174[];
+ S_inline_8026DDDC_8026DA70 *p;
  s32 i;
  s32 n;
  T_fn_8026DFA8_base *base;
  s32 err;
  void (*cb)(s32,s32);
- n=((T_fn_8026DFA8_base *)lbl_80476174[0])->fC;
- p=(s32 *)((u8 *)lbl_80476174[0]+0x10);
- for(i=0;i<n;p=(s32 *)((u8 *)p+0x130),i++) {
- if(*p==1) continue;
- if(inline_8026DDDC((S_inline_8026DDDC_8026DA70 *)p)!=0) {
+ n=lbl_80476174[0]->fC;
+ p=lbl_80476174[0]->f10;
+ for(i=0;i<n;p++,i++) {
+ if(p->f0==1) continue;
+ if(inline_8026DDDC(p)!=0) {
  err=0xFF020103;
  base=lbl_80476174[0];
  base->f8=err;
  cb=base->f0;
  if(cb!=NULL) cb(base->f4,err);
- } else { *p=1; }
+ } else { p->f0=1; }
  }
  fn_8026C198();
  fn_8026D808();
 }
 
-typedef struct T_fn_8026DCA4_lbl_80476174 {
-    void (*f0)(s32);
-} T_fn_8026DCA4_lbl_80476174;
 s32 fn_8026DCA4(S8026DE60 *arg0, s32 arg1) {
-    extern void *lbl_80476174[];
+    extern T_fn_8026DFA8_base *lbl_80476174[];
     void (*temp_r12)(s32);
 
     if (arg0 == NULL) {
-        ((T_fn_8026DFA8_base *)lbl_80476174[0])->f8 = arg1;
+        lbl_80476174[0]->f8 = arg1;
         if (arg1 != 0) {
-            temp_r12 = ((T_fn_8026DCA4_lbl_80476174 *)lbl_80476174[0])->f0;
+            temp_r12 = lbl_80476174[0]->f0_1;
             if (temp_r12 != NULL) {
-                temp_r12(((T_fn_8026DFA8_base *)lbl_80476174[0])->f4);
+                temp_r12(lbl_80476174[0]->f4);
             }
         }
     } else {
@@ -249,11 +246,11 @@ s32 fn_8026DCA4(S8026DE60 *arg0, s32 arg1) {
 
 
 s32 fn_8026DD2C(S_inline_8026DDDC_8026DA70 *arg0, void (*arg1)(s32), s32 arg2) {
-    extern void *lbl_80476174[];
+    extern T_fn_8026DFA8_base *lbl_80476174[];
 
     if (arg0 == NULL) {
-        ((T_fn_8026DCA4_lbl_80476174 *)lbl_80476174[0])->f0 = arg1;
-        ((T_fn_8026DFA8_base *)lbl_80476174[0])->f4 = arg2;
+        lbl_80476174[0]->f0_1 = arg1;
+        lbl_80476174[0]->f4 = arg2;
     } else {
         if (inline_8026DDDC(arg0) != 0) {
             T_fn_8026DFA8_base *base = lbl_80476174[0];
@@ -366,7 +363,7 @@ return (s32)arg0;
 }
 
 s32 fn_8026DFA8(s32 *arg0) {
-extern void *lbl_80476174[];
+extern T_fn_8026DFA8_base *lbl_80476174[];
 if (inline_8026DDDC((S_inline_8026DDDC_8026DA70 *)arg0) != 0) {
 T_fn_8026DFA8_base *base=lbl_80476174[0];
 void (*callback)(s32,s32);
@@ -385,5 +382,5 @@ s32 fn_8026C31C(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4);
 const u8 lbl_803D1720[0x58] = "\nCRI MPS/WII Ver.2.067 Build:Oct 28 2009 11:37:53\n\0Append: MW4302 WII30Jul2008Patch04\n\0";
 
 __declspec(section ".data") void *lbl_80476170[1] = {0};
-__declspec(section ".data") void *lbl_80476174[1] = {0};
+__declspec(section ".data") T_fn_8026DFA8_base *lbl_80476174[1] = {0};
 __declspec(section ".data") void *lbl_80476178[2] = {0};

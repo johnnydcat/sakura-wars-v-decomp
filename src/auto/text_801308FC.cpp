@@ -153,19 +153,26 @@ struct T_fn_80130DD8_obj { T_fn_80130DD8_obj_MEMBERS };
 struct T_fn_80130DD8_g_f50 { T_fn_80130DD8_g_f50_MEMBERS };
 #define T_fn_80131008_p_MEMBERS \
     u8 p0[0xE8]; \
-    u32 fE8;
+    u32 fE8; \
+    u8 pEC[0x28]; \
+    f32 f114[3][4]; /* model matrix */
 struct T_fn_80131008_p { T_fn_80131008_p_MEMBERS };
 #define T_fn_80131888_arg0_MEMBERS \
     u8 p0[0x38]; \
     f32 f38;
 struct T_fn_80131888_arg0 { T_fn_80131888_arg0_MEMBERS };
-#define T_fn_801318CC_query_MEMBERS \
-    u8 p0[0x40]; \
-    s32 f40; \
-    u8 p44[0x3C]; \
-    s16 f80; \
+/* T_fn_801318CC_query: the 0x90-byte ray query (fn_80174E00 / fn_80175AB8): start, end, mode, a work area at 0x4C, ids */
+struct T_fn_801318CC_query {
+    struct { f32 v[4]; } f0; /* start */
+    struct { f32 v[4]; } f10; /* end */
+    u8 p20[0x20];
+    s32 f40;
+    u8 p44[0x8];
+    u8 f4C[0x34];
+    s16 f80;
     s16 f82;
-struct T_fn_801318CC_query { T_fn_801318CC_query_MEMBERS };
+    u8 p84[0xC];
+};
 #define T_fn_801318CC_hit_MEMBERS \
     u8 p0[0x4]; \
     f32 f4;
@@ -178,7 +185,9 @@ struct T_fn_80131B58_p { T_fn_80131B58_p_MEMBERS };
     u8 p0[0xB0]; \
     u32 fB0; \
     u8 pB4[0x34]; \
-    u32 fE8;
+    u32 fE8; \
+    u8 pEC[0x28]; \
+    f32 f114[3][4]; /* model matrix */
 struct T_fn_80131BC8_result { T_fn_80131BC8_result_MEMBERS };
 typedef struct T_fn_801318CC_base {
     u8 p0[0x48];
@@ -611,7 +620,7 @@ s32 fn_80131008(Obj803FF2BC *arg0) {
     vec.y = lbl_80572C38;
     fn_8039E28C(mat);
     fn_8039E544(mat, &vec);
-    fn_8039E270((u8 *)p + 0x114, mat);
+    fn_8039E270(p->f114, mat);
     p->fE8 |= 2;
     return 1;
 }
@@ -949,7 +958,7 @@ M2C_UNK fn_80174E6C(void *,s32);
 M2C_UNK fn_8006063C(void *,void *);
 void *fn_80175AB8(void *,s32,void *,void *,void *,s32);
 
-u8 query[0x90];
+T_fn_801318CC_query query;
 s32 list[6];
 Vec4f_ED64 end,start,b,a,c,t1,t2,t3;
 N_fn_801318CC_actor *actor =(N_fn_801318CC_actor *)arg0->f2C;
@@ -967,22 +976,22 @@ lbl_8056FFBC->f60->fF4&=~8;
 end.v[0]=c.v[0];end.v[1]=c.v[1];end.v[2]=c.v[2];end.v[3]=c.v[3];
 lbl_8056FFBC->f60->fF4&=~16;
 fn_80175364(list,1);
-fn_80174E00(query,0);
+fn_80174E00(&query,0);
 id=((Vfn_801318CC_1 *)(arg0->f2C))->f90;
-((T_fn_801318CC_query *)query)->f80=id;
+query.f80=id;
 value=(s16)id;
-if(((T_fn_801318CC_query *)query)->f82<0) ((T_fn_801318CC_query *)query)->f82=value;
-*(Vec4f_ED64*)query=start;
-*(Vec4f_ED64*)(query+16)=end;
-((T_fn_801318CC_query *)query)->f40=4;
-fn_8006063C(query+0x4C,query);
+if(query.f82<0) query.f82=value;
+*(Vec4f_ED64*)&query.f0=start;
+*(Vec4f_ED64*)&query.f10=end;
+query.f40=4;
+fn_8006063C(query.f4C,&query);
 world=lbl_8056FFBC->f60;
 group=((Vfn_801318CC_1 *)(arg0->f2C))->f454;
 base=world; if(world) base=world->f48;
-hit=(T_fn_801318CC_hit *)fn_80175AB8(world,group,query,base,list,1);
-if(!hit) {fn_80174E6C(query,-1);return 0;}
+hit=(T_fn_801318CC_hit *)fn_80175AB8(world,group,&query,base,list,1);
+if(!hit) {fn_80174E6C(&query,-1);return 0;}
 actor->f4D4=hit->f4;
-fn_80174E6C(query,-1);return 1;
+fn_80174E6C(&query,-1);return 1;
 }
 
 /* T_fn_80131B0C_arg0: what arg0 of fn_80131B0C points to */
@@ -1065,7 +1074,7 @@ obj=arg0->f4C;
  result=(T_fn_80131BC8_result *)fn_801B3700(arg0->f4C,value,22,0);
 if(result){
  fn_8039E28C(matrix);fn_8039E544(matrix,&saved->f4D0);
- fn_8039E270((u8*)result+0x114,matrix);result->fE8|=2;
+ fn_8039E270(result->f114,matrix);result->fE8|=2;
  }
  ((Obj80406E20V *)arg0->f4C)->m801BE074(26,1,-1);
  arg0->f88++;

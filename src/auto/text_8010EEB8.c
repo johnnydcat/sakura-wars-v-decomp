@@ -26,7 +26,8 @@ typedef struct T_lbl_8056FFBC_fBB4 {
     u8 pEC[0x4];
     s32 fF0;
     u8 pF4[0x20];
-    u8 f114[0x348];
+    u8 f114[0x3C];
+    u8 f150[0x30C]; /* model matrix (fn_801C8D28) */
     s32 f45C;
 } T_lbl_8056FFBC_fBB4;
 /* Obj803FBD40_f4C: object pointed to by Obj803FBD40.f4C (pointee struct, s52) */
@@ -438,7 +439,7 @@ void *fn_8010F15C(Obj803FBDA0 *arg0) {
     angles[0] = 0;
     angles[2] = 0;
     fn_801C8D28(cam);
-    fn_8039E270(matrix, (u8 *) cam + 0x150);
+    fn_8039E270(matrix, cam->f150);
     fn_8039E29C(matrix);
     fn_8039EA48(matrix, matrix, angles[0], angles[1], angles[2]);
     fn_801B3A84((s32)arg0->f4C, 0x2A94);

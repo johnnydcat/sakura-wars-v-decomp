@@ -4,6 +4,7 @@
 #include "cls/Obj803EC338.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S8019C7D0.h"
+#include "cls/Obj80401408.h"
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
@@ -30,8 +31,7 @@ typedef struct Obj80406E20_f1A8 { Obj80406E20_f1A8_MEMBERS } Obj80406E20_f1A8;
     s32 f60; \
     f32 f64; \
     Obj80406808 *f68; \
-    s32 f6C; \
-    s32 f70; \
+    struct Obj80401408 *f6C[2]; /* the two cursor objects */ \
     void *f74;
 typedef struct Obj80405A60 { Obj80405A60_MEMBERS } Obj80405A60;
 /* pointee structs (pointer analysis, s58) */
@@ -127,7 +127,7 @@ void fn_80195100(Obj80405A60 *arg0);
 void fn_8019519C(Obj80405A60 *arg0);
 void fn_801951B4(Obj80405A60 *arg0);
 void fn_801958C4(Obj80405A60 *arg0);
-M2C_UNK fn_80195B08(void *arg0, s32 arg1);
+M2C_UNK fn_80195B08(Obj80405A60 *arg0, s32 arg1);
 void fn_80195B74(s32 arg0);
 void fn_8019A3D0(void *arg0, s32 arg1);
 extern void fn_803ABC64();
@@ -155,8 +155,8 @@ void *fn_80195064(Obj80405A60 *arg0, s32 arg1, s32 arg2, Obj80406808 *arg3) {
     arg0->f60 = 0;
     arg0->f64 = 0.0f;
     arg0->f68 = arg3;
-    arg0->f6C = 0;
-    arg0->f70 = 0;
+    arg0->f6C[0] = 0;
+    arg0->f6C[1] = 0;
     arg0->f74 = 0;
     if (arg3->f454 != (u32)arg0->f4C->f454) {
         arg0->f4 |= 2;
@@ -165,24 +165,16 @@ void *fn_80195064(Obj80405A60 *arg0, s32 arg1, s32 arg2, Obj80406808 *arg3) {
 }
 
 M2C_UNK fn_8000D810(void *);
-typedef struct T_fn_80195100_p {
-    u8 p0[0x4];
-    u8 f4[0x68];
-    union { Obj80406E20V *f6C; s32 f6C_s32; };
-} T_fn_80195100_p;
 void fn_80195100(Obj80405A60 *arg0) {
     s32 zero;
-    T_fn_80195100_p *p;
     u32 i;
 
     zero = 0;
-    p = (T_fn_80195100_p *)((u8 *) arg0);
     for (i = 0; i < 2; i++) {
-        if (p->f6C != NULL) {
-            p->f6C->m800074F8();
-            p->f6C_s32 = zero;
+        if (arg0->f6C[i] != NULL) {
+            ((Obj80406E20V *)arg0->f6C[i])->m800074F8();
+            arg0->f6C[i] = (Obj80401408 *)zero;
         }
-        p = (T_fn_80195100_p *)((u8 *)p->f4);
     }
     if (arg0->f74 != NULL) {
         fn_8000D810(arg0->f74);
@@ -366,14 +358,8 @@ void fn_801958C4(Obj80405A60 *arg0) {
     }
 }
 
-typedef struct T_fn_80195970_deref_slot {
-    u8 pad0[0x18];
-    u32 f18;
-    u8 pad1C[0x18];
-    void* f34;
-} T_fn_80195970_deref_slot;
 void fn_80195970(Obj80405A60 *arg0, u32 arg1) {
- void **slot;
+ Obj80401408 **slot;
  Obj803EC338 *manager;
  s32 kind;
  void *obj;
@@ -384,23 +370,23 @@ void fn_80195970(Obj80405A60 *arg0, u32 arg1) {
  default: return;
  }
  manager=(Obj803EC338 *)fn_80166244(5);
- slot=(void**)(&arg0->f6C)+arg1;
+ slot=&arg0->f6C[arg1];
  if(*slot) { ((Obj80406E20V*)*slot)->m800074F8(); *slot=0; }
  obj=fn_8001787C(0x4C);
  if(obj) obj=fn_8014796C(obj,arg0);
- *slot=obj;
+ *slot=(Obj80401408 *)obj;
  if(!(s32 *)manager->f4C_s||!manager->f50_s) value=0;
  else value=*(s32 *)manager->f4C_s;
  fn_80147AE4(*slot,value,kind,0);
- ((T_fn_80195970_deref_slot *)(*slot))->f18&=0xF10F7FFF;
+ (*slot)->f18&=0xF10F7FFF;
  switch(arg1) {
  case 0:
  obj=arg0->f68; fn_801C8D28(obj);
- fn_8039E270((u8*)((T_fn_80195970_deref_slot *)(*slot))->f34+0x10,(s32)((u8*)obj+0x150)); break;
+ fn_8039E270((u8*)(*slot)->f34+0x10,(s32)((u8*)obj+0x150)); break;
  case 1:
  obj=arg0->f4C; fn_801C8D28(obj);
- fn_8039E270((u8*)((T_fn_80195970_deref_slot *)(*slot))->f34+0x10,(s32)((u8*)obj+0x150));
- fn_8001AEA4(((T_fn_80195970_deref_slot *)(*slot))->f34,arg0->f4C->f1A8); break;
+ fn_8039E270((u8*)(*slot)->f34+0x10,(s32)((u8*)obj+0x150));
+ fn_8001AEA4((void *)(*slot)->f34,arg0->f4C->f1A8); break;
  }
 }
 
@@ -409,13 +395,13 @@ void fn_80195B00(Obj80405A60 *arg0) {
     fn_801BE754((s32)arg0->f68);
 }
 
-M2C_UNK fn_80195B08(void *arg0, s32 arg1) {
+M2C_UNK fn_80195B08(Obj80405A60 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -426,7 +412,7 @@ M2C_UNK fn_80195B08(void *arg0, s32 arg1) {
 }
 
 void fn_80195B74(s32 arg0) {
-    M2C_UNK fn_80195B08(void *arg0, s32 arg1);
+    M2C_UNK fn_80195B08(Obj80405A60 *arg0, s32 arg1);
     ((M2C_UNK (*)(s32))fn_80195B08)(arg0 - 0x34);
 }
 

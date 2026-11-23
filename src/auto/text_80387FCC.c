@@ -7,26 +7,20 @@
     f32 f4; \
     f32 f8; \
     u32 fC; \
-    u8 p10[0x10]; \
+    f32 f10; \
+    f32 f14; \
+    f32 f18; \
+    u8 p1C[0x4]; \
     f32 f20; \
     f32 f24; \
     f32 f28; \
     f32 f2C; \
-    u8 p30[0x20]; \
+    f32 f30[4]; \
+    f32 f40[4]; \
     void *f50;
 typedef struct S80387FCC { S80387FCC_MEMBERS } S80387FCC;
-/* S80388134: first parameter of fn_80388134 */
-#define S80388134_MEMBERS \
-    u8 p0[0x10]; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18;
-typedef struct S80388134 { S80388134_MEMBERS } S80388134;
-/* S803881A8: first parameter of fn_803881A8 */
-#define S803881A8_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-typedef struct S803881A8 { S803881A8_MEMBERS } S803881A8;
+typedef S80387FCC S80388134; /* the same object */
+typedef S80387FCC S803881A8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80388134_arg1 T_fn_80388134_arg1;
 #define T_fn_80388134_arg1_MEMBERS \
@@ -81,14 +75,14 @@ void fn_803880F0(void) {
 
 }
 
-void fn_803880F4(void *arg0, s32 arg1) {
+void fn_803880F4(S80387FCC *arg0, s32 arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC((s8 *) arg0 + 0x30, arg1, 0x10);
+    fn_8039EBFC(arg0->f30, arg1, 0x10);
 }
 
-void fn_80388100(void *arg0, void *arg1) {
+void fn_80388100(S80387FCC *arg0, void *arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC((u8 *)arg0 + 0x40, arg1, 0x10);
+    fn_8039EBFC(arg0->f40, arg1, 0x10);
 }
 
 void fn_8038810C(f32 *arg0, f32 *arg1) {
@@ -157,14 +151,14 @@ void fn_803881A8(S803881A8 *arg0, s32 arg1) {
     arg0->fC &= 0xFFFFFF00;
 }
 
-void fn_80388214(s32 arg0, void *arg1) {
+void fn_80388214(s32 arg0, S80387FCC *arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC(arg0, (s8 *) arg1 + 0x30, 0x10);
+    fn_8039EBFC(arg0, arg1->f30, 0x10);
 }
 
-void fn_80388220(void *arg0, void *arg1) {
+void fn_80388220(void *arg0, S80387FCC *arg1) {
     void fn_8039EBFC();
-    fn_8039EBFC(arg0, (s8 *) arg1 + 0x40, 0x10);
+    fn_8039EBFC(arg0, arg1->f40, 0x10);
 }
 
 void fn_8038822C(f32 *arg0, f32 *arg1) {

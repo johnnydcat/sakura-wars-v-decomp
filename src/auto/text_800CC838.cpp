@@ -23,8 +23,10 @@ typedef struct S800CCE88_state { S800CCE88_state_MEMBERS } S800CCE88_state;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_800CC838_1 T_800CC838_1;
 #define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
+    u32 f0; /* frame step count */ \
+    u8 p4[0x40]; \
+    f32 f44; /* seconds per frame */ \
+    u8 p48[0x18];
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_800CC838_1_MEMBERS \
     u8 p0[0x50]; \
@@ -62,7 +64,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
 }
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 M2C_UNK fn_8039E28C();
 
@@ -214,7 +216,7 @@ typedef struct V_fn_800CCB2C_arg0_f7C {
     void * f48;
 } V_fn_800CCB2C_arg0_f7C;
 void fn_800CCB2C(Obj803ECDB8 *arg0) {
-extern void *lbl_8043B948[4];
+extern T_800CC838_1 *lbl_8043B948[4];
 Obj803DFE00V *p; u32 flags; f32 dt;
 void *fn_8001787C(s32); void *fn_8000D760(s32);
 void *fn_80370FFC(void*,s32,s32);
@@ -260,7 +262,7 @@ arg0->f88=30.0f;
 arg0->f84=0;
 arg0->f34=11;
 case 11:
-dt=(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44;
+dt=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 if(arg0->f88>0.0f) {
 arg0->f88-=dt;
 arg0->f84=(s32)(255.899994f*(1.0f-arg0->f88/30.0f)); break;
@@ -268,7 +270,7 @@ arg0->f84=(s32)(255.899994f*(1.0f-arg0->f88/30.0f)); break;
 arg0->f84=255;
 case 20:
 arg0->f34=20;
-if(!(((T_800CC838_1 *)lbl_8043B948[0])->f50&0x200020)) break;
+if(!(lbl_8043B948[0]->f50&0x200020)) break;
 case 30:
 arg0->f34=30;
 if((u32)(arg0->f38-4)<=2 || arg0->f38==13) fn_8000CD34(2,0,0);
@@ -276,7 +278,7 @@ arg0->f88=30.0f;
 arg0->f84=255;
 arg0->f34++;
 case 31:
-dt=(f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44;
+dt=(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 if(arg0->f88>0.0f) {
 arg0->f88-=dt;
 arg0->f84=(s32)(255.899994f*(arg0->f88/30.0f)); break;

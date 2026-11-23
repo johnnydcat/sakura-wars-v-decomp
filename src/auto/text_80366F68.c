@@ -48,7 +48,7 @@ struct T_fn_80368424_info { T_fn_80368424_info_MEMBERS };
     s32 f90; \
     s32 f94;
 struct T_fn_80368624_info { T_fn_80368624_info_MEMBERS };
-typedef struct T_fn_80369160_state { u8 p0[0x4C]; s8 f4C; u8 f4D; } T_fn_80369160_state;
+typedef struct T_fn_80369160_state { u8 p0[0x4C]; s8 f4C; union { u8 f4D; struct { u8 upper:5; u8 mode:3; } f4D_b; }; } T_fn_80369160_state;
 #define T_fn_8036888C_info_MEMBERS \
     u8 p0[0xC]; \
     u32 fC; \
@@ -59,7 +59,6 @@ struct T_fn_8036888C_info { T_fn_8036888C_info_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 typedef struct TexturedQuadVertex { f32 x,y,z,u,v; u32 color; } TexturedQuadVertex;
-typedef struct QuadRenderFlags { u8 pad[0x4D]; u8 upper:5; u8 mode:3; } QuadRenderFlags;
 M2C_UNK fn_8039F0F0(void *, ...);
 
 #pragma cplusplus on
@@ -912,7 +911,7 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036
  fn_80362BB0(arg0);
  state=arg0->f120;
  state->f4D&=0xF8;
- ((QuadRenderFlags*)state)->mode=flags;
+ state->f4D_b.mode=flags;
  fn_803629C0(arg0,arg5->f24);
  fn_80362428(v,4,arg0->f21C);
  fn_80362BB0(arg0);
@@ -920,7 +919,7 @@ void fn_80369160(Obj80438C08 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,T_fn_8036
  fn_80362BB0(arg0);
  state=arg0->f120;
  state->f4D&=0xF8;
- ((QuadRenderFlags*)state)->mode=savedFlags;
+ state->f4D_b.mode=savedFlags;
 }
 
 s32 fn_80369468(Obj80438C08 *arg0) {
@@ -946,7 +945,7 @@ s32 fn_80369468(Obj80438C08 *arg0) {
     s32 top;
 
     if (((u32)arg0->f4) & 0x40000000) return 0;
-    if (M2C_FIELD(arg0->f1F4, u32 *, 0x4C) & 0x440) {
+    if (arg0->f1F4->f48_w[1] & 0x440) {
         arg0->f1F8 = arg0->f1F8 == 0;
     }
     if (arg0->f1F8 != 0) {
@@ -1024,7 +1023,7 @@ void *fn_803696A4(Obj80438C20 *arg0) {
     arg0->f1C = 0;
     /* hack: the volatile read makes the target reload the flags word after the 0x1C store (`|=` reuses the
        earlier load, 4 bytes shorter) */
-    arg0->f4 = (s32) (M2C_FIELD(arg0, volatile s32 *, 4) | 0x20000000);
+    arg0->f4 = (s32) (((volatile Obj80438C20 *)arg0)->f4 | 0x20000000);
     return arg0;
 }
 

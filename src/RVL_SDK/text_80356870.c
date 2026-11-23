@@ -24,6 +24,8 @@ typedef struct T_fn_80357050_params T_fn_80357050_params;
     u8 p10[0x8]; \
     u64 f18;
 struct T_fn_80357050_params { T_fn_80357050_params_MEMBERS };
+/* T_fn_80357050_buf: the 0x2000-byte launch work buffer; the NAND boot parameters sit at +0xFE0 */
+typedef struct T_fn_80357050_buf { u8 p0[0xFE0]; T_fn_80357050_params fFE0; u8 pFE0[0x2000 - 0xFE0 - sizeof(T_fn_80357050_params)]; } T_fn_80357050_buf;
 
 s32 OSDisableInterrupts(void);
 
@@ -338,7 +340,7 @@ void __OSRelaunchTitle(s32 arg0) {
  u64 title[4] __attribute__((aligned(32)));
  u32 count=1;
  s32 expired,remain,ret;
- void *ticket,*views,*buffer;
+ void *ticket,*views; T_fn_80357050_buf *buffer;
  T_fn_80357050_params *params;
  OSSetArenaLo(0x81280000);OSSetArenaHi(0x812F0000);
  if(ESP_InitLib()!=0)__OSReturnToMenuForError();
@@ -359,7 +361,7 @@ void __OSRelaunchTitle(s32 arg0) {
  __OSGetPlayTime(ticket,&expired,&remain);
  if(remain==0){__OSWriteExpiredFlag();__OSReturnToMenuForError();}
  }
- buffer=OSAllocFromMEM1ArenaLo(0x2000,64);params=(T_fn_80357050_params *)((u8*)buffer+0xFE0);
+ buffer=OSAllocFromMEM1ArenaLo(0x2000,64);params=&buffer->fFE0;
  memset(buffer,0,0x2000);
  params->f18=title[0];
  params->fA=OSGetAppType();

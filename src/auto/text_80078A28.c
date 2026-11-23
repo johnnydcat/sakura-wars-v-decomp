@@ -9,7 +9,6 @@
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern void *lbl_803E87C8[];
 extern void *lbl_803E87F0[];
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
@@ -133,20 +132,23 @@ arg0->fAC=0.0f;
 arg0->f4|=0x8000;
 }
 
+/* T80078C94_e: lbl_8043B210 (frame counter at 0, frame time at 0x44) */
 typedef struct T80078C94_e {
-    u8 p0[0x44];
+    u32 f0;
+    u8 p4[0x40];
     f32 f44;
+    u8 p48[0x18];
 } T80078C94_e;
 void fn_80078C94(Obj803E87F0 *arg0) {
     void fn_80078B00(Obj803E87F0 *, f32);
-    extern M2C_UNK lbl_8043B210[24];
+    extern T80078C94_e lbl_8043B210;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f3;
 
     if (arg0->f4 & 0x8000) {
-        temp_f2 = (f32) (u32) lbl_8043B210[0] * ((T80078C94_e *)(&lbl_8043B210))->f44;
+        temp_f2 = (f32) lbl_8043B210.f0 * lbl_8043B210.f44;
         arg0->fAC = arg0->fAC + temp_f2;
         if (arg0->fAC > arg0->fA8) {
             arg0->fAC = arg0->fA8;
@@ -319,17 +321,21 @@ typedef struct {
 } S3;
 extern S3 lbl_803E8830;
 
+/* T8007943C_lbl_803E87C8: lbl_803E87C8, a record with two pointer-to-member slots filled by fn_8007943C */
 typedef struct T8007943C_lbl_803E87C8 {
-    u8 p0[0x8];
+    s32 f0;
+    void *f4;
     S3 f8;
-    u8 p14[0x8];
+    void *f14;
+    void *f18;
     S3 f1C;
 } T8007943C_lbl_803E87C8;
+extern T8007943C_lbl_803E87C8 lbl_803E87C8;
 void fn_8007943C(void) {
     extern S3 lbl_803C9750;
 
-    ((T8007943C_lbl_803E87C8 *)lbl_803E87C8)->f8 = lbl_803E8830;
-    ((T8007943C_lbl_803E87C8 *)lbl_803E87C8)->f1C = lbl_803C9750;
+    lbl_803E87C8.f8 = lbl_803E8830;
+    lbl_803E87C8.f1C = lbl_803C9750;
 }
 
 #pragma force_active on
@@ -349,10 +355,9 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 extern u8 lbl_8056F088[];
 extern u8 lbl_8056F090[];
-void *lbl_803E87C8[10] = {
-    (void *)3, &lbl_8056F088, 0, 0,
-    0, 0, &lbl_8056F090, 0,
-    0, 0
+T8007943C_lbl_803E87C8 lbl_803E87C8 = {
+    3, &lbl_8056F088, { 0, 0, 0 },
+    0, &lbl_8056F090, { 0, 0, 0 }
 };
 void *lbl_803E87F0[16] = {
     0, 0, &fn_80078A90, &fn_80093E54,

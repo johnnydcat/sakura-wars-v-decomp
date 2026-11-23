@@ -31,7 +31,6 @@ typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_800FE830_obj T_fn_800FE830_obj;
 typedef struct T_fn_800FE830_obj_f0 T_fn_800FE830_obj_f0;
 typedef struct T_fn_800FEA48_p T_fn_800FEA48_p;
@@ -42,7 +41,7 @@ typedef struct T_fn_800FEBF4_list T_fn_800FEBF4_list;
     u8 pC[0x4]; \
     s32 f10; \
     u8 p14[0xBA0]; \
-    struct T_lbl_8056FFBC_fBB4 *fBB4;
+    struct Obj80406E20 *fBB4; /* the stage actor manager's first unit (S8019F284.fB50[0] at +0x64) */
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
@@ -57,27 +56,15 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     s32 f2A0;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
-    u8 p0[0x88]; \
+    u8 p0[0x80]; \
+    s32 f80; \
+    u8 p84[0x4]; \
     s32 f88;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_lbl_8056FFBC_fBB4_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0xC]; \
-    s32 fA4; \
-    u8 pA8[0x4]; \
-    u32 fAC; \
-    s32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
 #define T_fn_800FE830_obj_MEMBERS \
     struct T_fn_800FE830_obj_f0 *f0; \
     s32 f4; \
@@ -343,7 +330,7 @@ void fn_800FE830(Obj803F9E68 *arg0) {
         
     M2C_UNK fn_803ABC68(void *);
     s32 fn_800FED50(Obj803F9E68 *);
-    void fn_800FED64(void *, s32);
+    void fn_800FED64(Obj803F9E68 *, s32);
     u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
     M2C_UNK fn_801B27DC(void *, s32);
@@ -406,7 +393,7 @@ void fn_800FEA48(Obj803F9E68 *arg0, s32 arg1) {
 M2C_UNK fn_801BC2B8();
 void fn_800FEBF4(Obj803F9E68 *);
 s32 fn_800FED50(Obj803F9E68 *);
-void fn_800FED64(void *, s32);
+void fn_800FED64(Obj803F9E68 *, s32);
 M2C_UNK fn_801C319C(s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;extern T_lbl_8056FF88 *lbl_8056FF88;
 extern T_lbl_8056FF68 *lbl_8056FF68;
@@ -518,9 +505,8 @@ s32 fn_800FED50(Obj803F9E68 *arg0) {
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_800FED64(void *arg0, s32 arg1);
-void fn_800FED64(void *arg0, s32 arg1) {
-    struct Tail64 { u8 pad0[0x4CC]; s32 a; u8 pad1[8]; s32 b; f32 c; };
+void fn_800FED64(Obj803F9E68 *arg0, s32 arg1);
+void fn_800FED64(Obj803F9E68 *arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
     extern T_lbl_8056FF68 *lbl_8056FF68;
@@ -535,7 +521,7 @@ void fn_800FED64(void *arg0, s32 arg1) {
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_801CAC58(void *);
     M2C_UNK fn_801CBE8C(s32);
-    s32 obj;
+    Obj80406E20 *obj;
     Vec4i_ED64 a;
     Vec4i_ED64 b;
     Vec4f_ED64 out;
@@ -544,42 +530,42 @@ void fn_800FED64(void *arg0, s32 arg1) {
     u32 temp_a4;
     f32 resetValue;
 
-    obj = fn_800FED50(arg0);
+    obj = (Obj80406E20 *)fn_800FED50(arg0);
     if (obj != 0) {
         fn_801B28A4();
         fn_801A5B18((void *)obj, 2, 0, 0, 1, 0.0f);
-        *(u32 *)(obj + 0xB0) &= ~8;
+        obj->fB0 &= ~8;
         if (arg1 != 0) {
             a = lbl_803BC860;
             b = lbl_803BC870;
             if (lbl_8056FF88) {
-                p = (void *)*(s32 *)(((s32)lbl_8056FF88) + 0x80);
+                p = (void *)lbl_8056FF88->f80;
             } else {
                 p = NULL;
             }
             ((s32 (*)(s32, void *, void *, void *, s32, s32, f32))fn_80142D94)(
-                fn_801866F0(p, *(s32 *)((u8 *)arg0 + 0x454)),
-                &out, *(u8 **)(obj + 0x238) + 0x294, &a, 0, 2, 1.10000002f);
-            ((f32 *)(obj + 0xBC))[0] = out.v[0];
-            ((f32 *)(obj + 0xBC))[1] = out.v[1];
-            ((f32 *)(obj + 0xBC))[2] = out.v[2];
-            ((f32 *)(obj + 0xBC))[3] = out.v[3];
-            temp = *(u32 *)(obj + 0xA4);
+                fn_801866F0(p, arg0->f454),
+                &out, (u8 *)obj->f238 + 0x294, &a, 0, 2, 1.10000002f);
+            obj->fBC = out.v[0];
+            obj->fC0 = out.v[1];
+            obj->fC4 = out.v[2];
+            obj->fC8 = out.v[3];
+            temp = obj->fA4;
             temp_a4 = temp | 0x02000000;
-            temp = *(u32 *)(obj + 0xB0);
+            temp = obj->fB0;
             temp |= 0x40;
-            *(Vec4i_ED64 *)(obj + 0xEC) = b;
-            *(u32 *)(obj + 0xA4) = temp_a4;
-            *(u32 *)(obj + 0xB0) = temp;
+            *(Vec4i_ED64 *)&obj->fEC = b;
+            obj->fA4 = temp_a4;
+            obj->fB0 = temp;
             fn_801C8D28((void *)obj);
-            fn_801CBE8C(obj);
+            fn_801CBE8C((s32)obj);
             fn_801CAC58((void *)obj);
         }
     }
     resetValue = 0.0f;
-    ((struct Tail64 *)arg0)->a = 0;
-    ((struct Tail64 *)arg0)->b = 0;
-    ((struct Tail64 *)arg0)->c = resetValue;
+    arg0->f4CC = 0;
+    arg0->f4D8 = 0;
+    arg0->f4DC = resetValue;
     if (lbl_8056FF6C == 0) {
         lbl_8056FF68->f240 = 0;
     }
@@ -607,14 +593,14 @@ M2C_UNK fn_801C319C(s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;extern s32 lbl_8056FF6C;extern T_lbl_8056FF88 *lbl_8056FF88;
 extern T_lbl_8056FF68 *lbl_8056FF68;
 
-T_lbl_8056FFBC_fBB4 *p; s32 id; s32 obj;
+Obj80406E20 *p; s32 id; s32 obj;
 fn_8018CC3C(arg0);
 p=lbl_8056FFBC->fBB4;
 arg0->f88=p;
 arg0->f4C->f4CC=p->f94;
 p=arg0->f88;
 p->fAC|=8;
-id=((T_lbl_8056FFBC_fBB4 *)arg0->f88)->f94;
+id=((Obj80406E20 *)arg0->f88)->f94;
 if (!lbl_8056FF6C) lbl_8056FF68->f240=id;
 p=arg0->f88;
 p->fBC=525.0f;
@@ -664,7 +650,7 @@ void fn_800FF144(Obj803F9E08 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
 
     f32 q[4];
-    T_lbl_8056FFBC_fBB4 *p;
+    Obj80406E20 *p;
 
     if (arg1 == 0x2C) {
         q[0] = 864.0f;
@@ -700,11 +686,11 @@ void *fn_800FF1FC(Obj803F9DB0 *arg0) {
 
 void fn_800FF260(Obj803F9DB0 *arg0) {
     M2C_UNK fn_80192CA0(void *);
-    void fn_800FED64(void *, s32);
+    void fn_800FED64(Obj803F9E68 *, s32);
     
     fn_80192CA0(arg0);
     if (arg0->f78 != 0) {
-        fn_800FED64(arg0->f4C, 1);
+        fn_800FED64((Obj803F9E68 *)arg0->f4C, 1);
     }
 }
 

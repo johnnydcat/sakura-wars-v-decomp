@@ -1,5 +1,7 @@
 /* Functions from 0x803926FC to 0x8039593C, a part of text_803866D0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+/* Vtx80395254: a 24-byte vertex {position, texture coordinate, RGBA colour} drawn by fn_80395254 */
+struct Vtx80395254 { f32 x, y, z, u, v; u32 color; };
 #include "cls/S8039289C.h"
 #include "cls/S8039290C.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -344,7 +346,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
     void fn_80394E74(T_fn_803942C4_arg1_2 *);
     void fn_80395004(s32 *);
     void fn_80395104(s32, f32 *, u32);
-    void fn_80395254(S8039290C *, void *, s32);
+    void fn_80395254(S8039290C *, struct Vtx80395254 *, s32);
     void fn_8039544C(S8039290C *, f32 *, u32);
     void fn_80395500(S8039290C *, f32 *, u32);
     void fn_80395690(S8039290C *, f32 *, f32 *);
@@ -417,7 +419,7 @@ void fn_8039290C(S8039290C *arg0, void *arg1) {
                     fn_80394E74((T_fn_803942C4_arg1_2 *)last);
                 }
                 if (primary != 0) {
-                    fn_80395254(arg0, node->fC, node->f8);
+                    fn_80395254(arg0, (struct Vtx80395254 *)node->fC, node->f8);
                 } else {
                     fn_80395104((s32) arg0, (f32 *) node->fC, node->f8);
                 }
@@ -1162,18 +1164,18 @@ void fn_803940E4(void) {
     extern const s32 lbl_80570B7C;
     extern s32 lbl_80570B80;
     s32 temp_r30;
-    u8 *base;
+    T_lbl_8056DE54 *base;
 
     if (lbl_80570B7C != 0) {
-        base = ((u8 *)&lbl_8056DE54);
-        temp_r30 = fn_80393BFC(0, ((T_lbl_8056DE54 *)base)->f94);
+        base = &lbl_8056DE54;
+        temp_r30 = fn_80393BFC(0, base->f94);
         GXSetTevOrder(temp_r30, 0xFF, 0xFF, 0xFF);
         GXSetTevSwapMode(temp_r30, 0, 0);
         GXSetTevColorIn(temp_r30, 0xF, 0, 0, 0xF);
         GXSetTevAlphaIn(temp_r30, 7, 6, 0, 7);
         GXSetTevColorOp(temp_r30, 0, 0, lbl_80570B80, 1, 0);
         GXSetTevAlphaOp(temp_r30, 0, 0, 0, 1, 0);
-        ((T_lbl_8056DE54 *)base)->f94 += 1;
+        base->f94 += 1;
     }
 }
 
@@ -1215,7 +1217,7 @@ void fn_80395004(s32 *arg0);
 
 void fn_80395104(s32 arg0, f32 *arg1, u32 arg2);
 
-void fn_80395254(S8039290C *arg0, void *vertices, s32 arg2);
+void fn_80395254(S8039290C *arg0, struct Vtx80395254 *vertices, s32 arg2);
 
 void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2);
 
@@ -1667,7 +1669,7 @@ void fn_80395104(s32 arg0, f32 *arg1, u32 arg2) {
     }
 }
 
-void fn_80395254(S8039290C *arg0, void *vertices, s32 arg2) {
+void fn_80395254(S8039290C *arg0, struct Vtx80395254 *vertices, s32 arg2) {
 u32 i,alpha,color;
 
 f32 x,y,z,u,t;
@@ -1675,13 +1677,13 @@ GXClearVtxDesc();
 GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxAttrFmt(0,11,1,5,0);GXSetVtxAttrFmt(0,13,1,4,0);
 GXSetVtxDesc(9,1);GXSetVtxDesc(11,1);GXSetVtxDesc(13,1);
 if(arg0->f8==5)GXBegin(0xB0,0,(u16)arg2);else GXBegin(0x98,0,(u16)arg2);
-for(i=0;i<(u32)arg2;i++,vertices=(u8*)vertices+24){
-alpha=((u32*)vertices)[5]>>24;
-z=((f32*)vertices)[2];y=((f32*)vertices)[1];x=((f32*)vertices)[0];
+for(i=0;i<(u32)arg2;i++,vertices++){
+alpha=vertices->color>>24;
+z=vertices->z;y=vertices->y;x=vertices->x;
 *(volatile f32*)0xCC008000=x;*(volatile f32*)0xCC008000=y;*(volatile f32*)0xCC008000=z;
-color=((u32*)vertices)[5];
+color=vertices->color;
 *(volatile u8*)0xCC008000=color;*(volatile u8*)0xCC008000=color>>8;*(volatile u8*)0xCC008000=color>>16;*(volatile u8*)0xCC008000=alpha;
-t=((f32*)vertices)[4];u=((f32*)vertices)[3];*(volatile f32*)0xCC008000=u;*(volatile f32*)0xCC008000=t;
+t=vertices->v;u=vertices->u;*(volatile f32*)0xCC008000=u;*(volatile f32*)0xCC008000=t;
 }}
 
 void fn_8039544C(S8039290C *arg0, f32 *arg1, u32 arg2) {
@@ -1729,7 +1731,7 @@ void fn_8039E414();
 void fn_8039E290(void *);
 void fn_8039EA04(s32,s32,s32);
 void fn_8039E6D0(f32 (*)[4],s32,f32 (*)[4],s32);
-void fn_80395254(S8039290C *,void *,s32);
+void fn_80395254(S8039290C *,struct Vtx80395254 *,s32);
 f32 v[4][6];
 f32 p[4][4];
 f32 m[12], n[12];
@@ -1755,7 +1757,7 @@ v[0][3]=u; v[0][4]=t;
 b=arg1[8]; v[1][4]=b; v[1][3]=u;
 u=arg1[7]; v[2][3]=u; v[2][4]=t;
 v[3][3]=u; v[3][4]=b;
-fn_80395254(arg0,v,4);
+fn_80395254(arg0,(struct Vtx80395254 *)v,4);
 }
 
 s32 fn_80395830(S80395830 *arg0, void *arg1) {

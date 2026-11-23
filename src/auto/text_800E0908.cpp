@@ -28,7 +28,9 @@ typedef struct R_fn_802B8B90_f0 { R_fn_802B8B90_f0_MEMBERS } R_fn_802B8B90_f0;
     struct R_fn_802B8B90_f0 *f0; \
     struct R_fn_802B8B90_f0 *f4;
 typedef struct R_fn_802B8B90 { R_fn_802B8B90_MEMBERS } R_fn_802B8B90;
-extern const u8 lbl_803BA6D8[];
+/* Str803BA6D8: this unit's string pool (resource name, strap prefixes, per-language texture files) */
+typedef struct Str803BA6D8 { char f0[0xD]; char fD[0x8]; char f15[0x8]; char f1D[9][0x8]; u8 p65[0x3]; } Str803BA6D8;
+extern const Str803BA6D8 lbl_803BA6D8;
 
 extern u8 lbl_803B9758[];
 
@@ -156,7 +158,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     case 0:
         fn_800E1464(buf, 0);
         p = (Obj80439418 *)fn_8000D760(0x10);
-        if (p != 0) p = (Obj80439418 *)fn_8037A0D0(p, (const char *)lbl_803BA6D8, (s32)buf, 0);
+        if (p != 0) p = (Obj80439418 *)fn_8037A0D0(p, lbl_803BA6D8.f0, (s32)buf, 0);
         arg0->f4C = p;
         if (fn_8037A394(p) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         fn_8037A3D8(arg0->f4C);
@@ -195,7 +197,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     case 5:
         fn_800E1464(buf2, 1);
         p = (Obj80439418 *)fn_8000D760(0x10);
-        if (p != 0) p = (Obj80439418 *)fn_8037A0D0(p, (const char *)lbl_803BA6D8, (s32)buf2, 0);
+        if (p != 0) p = (Obj80439418 *)fn_8037A0D0(p, lbl_803BA6D8.f0, (s32)buf2, 0);
         arg0->f4C = p;
         if (fn_8037A394(p) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         fn_8037A3D8(arg0->f4C);
@@ -393,19 +395,19 @@ void fn_800E1464(s32 arg0,s32 arg1) {
 M2C_UNK strcpy(s32,s32);
 M2C_UNK strcat(s32,void *);
 u8 SCGetLanguage(void);
-if(arg1==0) strcpy(arg0,(s32)(lbl_803BA6D8+0xD));
-else strcpy(arg0,(s32)(lbl_803BA6D8+0x15));
+if(arg1==0) strcpy(arg0,(s32)lbl_803BA6D8.fD);
+else strcpy(arg0,(s32)lbl_803BA6D8.f15);
 switch(SCGetLanguage()) {
-case 0: strcat(arg0,(char *)lbl_803BA6D8+29); break;
-case 1: strcat(arg0,(char *)lbl_803BA6D8+37); break;
-case 2: strcat(arg0,(char *)lbl_803BA6D8+45); break;
-case 3: strcat(arg0,(char *)lbl_803BA6D8+53); break;
-case 4: strcat(arg0,(char *)lbl_803BA6D8+61); break;
-case 5: strcat(arg0,(char *)lbl_803BA6D8+69); break;
-case 6: strcat(arg0,(char *)lbl_803BA6D8+77); break;
-case 7: strcat(arg0,(char *)lbl_803BA6D8+85); break;
-case 9: strcat(arg0,(char *)lbl_803BA6D8+93); break;
-default: strcat(arg0,(char *)lbl_803BA6D8+0x1D); break;
+case 0: strcat(arg0,(char *)lbl_803BA6D8.f1D[0]); break;
+case 1: strcat(arg0,(char *)lbl_803BA6D8.f1D[1]); break;
+case 2: strcat(arg0,(char *)lbl_803BA6D8.f1D[2]); break;
+case 3: strcat(arg0,(char *)lbl_803BA6D8.f1D[3]); break;
+case 4: strcat(arg0,(char *)lbl_803BA6D8.f1D[4]); break;
+case 5: strcat(arg0,(char *)lbl_803BA6D8.f1D[5]); break;
+case 6: strcat(arg0,(char *)lbl_803BA6D8.f1D[6]); break;
+case 7: strcat(arg0,(char *)lbl_803BA6D8.f1D[7]); break;
+case 9: strcat(arg0,(char *)lbl_803BA6D8.f1D[8]); break;
+default: strcat(arg0,(char *)lbl_803BA6D8.f1D[0]); break;
 }
 }
 
@@ -421,14 +423,9 @@ extern void fn_803ABC88();
 void *lbl_803EDC10[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800E09F0, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800E0A94, (void *)fn_803ABC6C, (void *)fn_800E1084, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8 };
 
 /* .rodata 803BA6D8-803BA740 */
-extern const u8 lbl_803BA6D8[104] = {
-    0x64, 0x65, 0x66, 0x2B, 0x49, 0x46, 0x2F, 0x54, 0x49, 0x54, 0x4C, 0x45, 0, 0x73, 0x74, 0x72,
-    0x61, 0x70, 0x41, 0x5F, 0, 0x73, 0x74, 0x72, 0x61, 0x70, 0x42, 0x5F, 0, 0x4A, 0x50, 0x4E,
-    0x2E, 0x74, 0x70, 0x6C, 0, 0x45, 0x4E, 0x47, 0x2E, 0x74, 0x70, 0x6C, 0, 0x47, 0x45, 0x52,
-    0x2E, 0x74, 0x70, 0x6C, 0, 0x46, 0x52, 0x41, 0x2E, 0x74, 0x70, 0x6C, 0, 0x53, 0x50, 0x41,
-    0x2E, 0x74, 0x70, 0x6C, 0, 0x49, 0x54, 0x41, 0x2E, 0x74, 0x70, 0x6C, 0, 0x4E, 0x45, 0x44,
-    0x2E, 0x74, 0x70, 0x6C, 0, 0x43, 0x48, 0x4E, 0x2E, 0x74, 0x70, 0x6C, 0, 0x4B, 0x4F, 0x52,
-    0x2E, 0x74, 0x70, 0x6C, 0, 0, 0, 0
+extern const Str803BA6D8 lbl_803BA6D8 = {
+    "def+IF/TITLE", "strapA_", "strapB_",
+    { "JPN.tpl", "ENG.tpl", "GER.tpl", "FRA.tpl", "SPA.tpl", "ITA.tpl", "NED.tpl", "CHN.tpl", "KOR.tpl" }
 };
 
 } /* extern "C" */

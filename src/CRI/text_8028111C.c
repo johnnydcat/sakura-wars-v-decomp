@@ -17,11 +17,6 @@
 typedef struct S802812E0 { S802812E0_MEMBERS } S802812E0;
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80477270_2 T_lbl_80477270_2;
-#define T_lbl_80477270_2_MEMBERS \
-    u8 p0[0x19C]; \
-    volatile s32 f19C;
-struct T_lbl_80477270_2 { T_lbl_80477270_2_MEMBERS };
 /* .bss of this file (0x8048A000-0x8048A008), in ROM order */
 
 u64 lbl_8048A000 = 0;
@@ -90,7 +85,7 @@ cb(arg0->x1090,&spC,&sp8);
 lbl_8048A000=(u64)sp8;
 } else {
 lbl_8048A000=(u64)lbl_80477270.tim.x0C;
-((T_lbl_80477270_2 *)&lbl_80477270)->f19C; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
+*(volatile s32 *)&lbl_80477270.tim.vcnt; /* volatile kept: a plain access changes the object (load/store order or reload); no natural form found */
 }
 }
 return lbl_8048A000;
