@@ -667,10 +667,6 @@ typedef struct T_fn_8011BAE4_directionA {
     f32 f8;
 } T_fn_8011BAE4_directionA;
 
-typedef struct T_fn_8011BAE4_effect {
-    u8 pad0[0xA4];
-    u32 fA4;
-} T_fn_8011BAE4_effect;
 
 
 void fn_8011BAE4(Obj803FD500 *self, s32 event) {
@@ -735,7 +731,7 @@ effect=(Obj803FD3A0 *)fn_801B3700(self->f4C,resource,0xc35a,0);
 if(effect)fn_801B3040(effect,self->f4C->f90,-1);
 fn_8011CFD4((s32)self,&directionA);
 self->f4C->fF0=fn_8039E0C4(((T_fn_8011BAE4_directionA *)(&directionA))->f0,((T_fn_8011BAE4_directionA *)(&directionA))->f8);
-effect=(Obj803FD3A0 *)self->f4C;((T_fn_8011BAE4_effect *)effect)->fA4|=0x2000000;effect->fB0|=0x40;
+effect=(Obj803FD3A0 *)self->f4C;effect->fA4_1|=0x2000000;effect->fB0|=0x40;
 fn_8039E1C8(5);
 a=lbl_805728E8;slot=(Obj803FD500 *)((u8*)self);n=lbl_8056FFBC->fBB0;actors=(void**)((s32)lbl_8056FFBC + 0xbb4);
 d=lbl_80572910;c=lbl_80572908;i=0;e=lbl_8057290C;f=lbl_80572904;b=lbl_805728F8;h=lbl_805728FC;g=lbl_80572900;
@@ -779,7 +775,7 @@ fn_801B4074((s32)self->f4C,0x16,0x1b8,1);fn_801B417C((s32)self->f4C,0x29cc);retu
 case49:
 fn_801B3A84((s32)self->f4C,0x2710);fn_801B3A84((s32)self->f4C,0x271a);fn_801B3A84((s32)self->f4C,0x2724);fn_801B3A84((s32)self->f4C,0x272e);fn_801B3A84((s32)self->f4C,0xc35a);
 fn_8011CFD4((s32)self,&directionB);self->f4C->fF0=fn_8039E0C4(-((T_fn_8011BAE4_directionA *)(&directionB))->f0,-((T_fn_8011BAE4_directionA *)(&directionB))->f8);
-effect2=(Obj803FD3A0 *)self->f4C;((T_fn_8011BAE4_effect *)effect2)->fA4|=0x2000000;effect2->fB0|=0x40;
+effect2=(Obj803FD3A0 *)self->f4C;effect2->fA4_1|=0x2000000;effect2->fB0|=0x40;
 total=self->f60+1;fn_8039E1C8(total);
 a2=lbl_80572924;slot2=(Obj803FD500 *)((u8*)self);n2=lbl_8056FFBC->fBB0;actors2=(void**)((s32)lbl_8056FFBC + 0xbb4);
 b2=lbl_80572934;i2=0;c2=lbl_80572930;d2=lbl_8057292C;e2=lbl_80572928;f2=lbl_805728FC;

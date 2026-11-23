@@ -499,11 +499,6 @@ s32 fn_803767F0(void *,void *);
 
 extern void *lbl_804070A8[24];
 
-/* unit-local structs (m2 fork A) */
-#define N_fn_801C61A4_arg0_MEMBERS \
-    u8 p0[0x34]; \
-    void *f34;
-typedef struct N_fn_801C61A4_arg0 { N_fn_801C61A4_arg0_MEMBERS } N_fn_801C61A4_arg0;
 void *fn_801C61A4(Obj804070A8 *arg0,T_fn_801C61A4_arg1 *arg1) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_8019A248(s32, s32);
@@ -521,7 +516,7 @@ void *fn_801C61A4(Obj804070A8 *arg0,T_fn_801C61A4_arg1 *arg1) {
     }
     fn_8019A248((s32) arg0 + 0x34, base);
     arg0->f10 = lbl_804070A8;
-    ((N_fn_801C61A4_arg0 *)arg0)->f34 = lbl_804070A8 + 14;
+    arg0->f34 = lbl_804070A8 + 14;
     arg0->f4C = (s32)arg1;
     arg0->f48 = 0;
     arg0->f50 = 0;
@@ -529,7 +524,7 @@ void *fn_801C61A4(Obj804070A8 *arg0,T_fn_801C61A4_arg1 *arg1) {
     arg0->f54 = 0;
     arg0->f58 = 0;
     arg0->f5C = arg1->f23C;
-    fn_8037EEDC((u8 *) arg0 + 0x284, 0, 0x10);
+    fn_8037EEDC(arg0->f284, 0, 0x10);
     obj = fn_8000D760(0x30);
     if (obj != NULL) {
         obj = fn_801475F8(obj, (s32)arg1);

@@ -113,12 +113,6 @@ void fn_801914B8(Obj803F880C *arg0) {
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x40);
 }
 
-typedef struct S801C19C8_801913E0 {
-    u8 p0[0x94];
-    s32 f94;
-    u8 p98[0x110];
-    S801C19C8_f1A8 *f1A8;
-} S801C19C8_801913E0;
 typedef struct T80191518_e {
     u8 p0[0x460];
     void* f460;
@@ -128,7 +122,7 @@ void fn_80191518(S_Actor_MarkStarted_801913E0 *arg0) {
  s32 fn_801CC084(s32);
 
  s32 special;
- S801C19C8_801913E0 *actor;
+ S801C19C8 *actor;
  s32 done;
  S801C19C8 *p;
  Obj80405648 *child;
@@ -147,14 +141,14 @@ void fn_80191518(S_Actor_MarkStarted_801913E0 *arg0) {
  }
  if (!(arg0->f48&0x41)) {
  done=0;
- actor=(S801C19C8_801913E0 *)arg0->f4C;
+ actor=(S801C19C8 *)arg0->f4C;
  special=0;
  if(fn_801CC084(actor->f94)==1 || fn_801CC084(actor->f94)==2) special=1;
  if(special) done=1;
  else if(fn_80188810()) done=1;
  else {
  p=(struct S801C19C8 *)arg0->f4C;
- if(((S801C19C8_801913E0 *)p)->f1A8->f48==0) flags=1;
+ if(p->f1A8->f48==0) flags=1;
  else flags=p->fB0&0x80000000;
  if(flags && fn_801B3688(p,7)) {
  child=(Obj80405648 *)(arg0->f4C->f460);

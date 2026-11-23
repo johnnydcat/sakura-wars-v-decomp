@@ -387,7 +387,7 @@ arg0->f4C=2;
 }else arg0->f4C=1;
 mgr=lbl_8056FF88;
 a=mgr?lbl_8056FF88->f98:0;
-b=mgr?M2C_FIELD(lbl_8056FF88,void**,0x7c):0;
+b=mgr?lbl_8056FF88->f7C:0;
 fn_80184268(a,fn_80168D1C(b),0);
 }return;
 case 2:
@@ -610,7 +610,7 @@ void fn_801625E8(Obj80403380 *arg0) {
     arg0->f1C0 = lbl_80573134;
     arg0->f1BC = lbl_80573128 + lbl_80573134;
     fn_801480E8(arg0->f1FC, lbl_80573134);
-    obj = (T_fn_801625E8_obj *)(lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : 0);
+    obj = (T_fn_801625E8_obj *)(lbl_8056FF88 != 0 ? lbl_8056FF88->f9C : 0);
     fn_801A0C20(obj->f48, 3, 0, 1, -1, lbl_80573120);
 }
 
@@ -875,7 +875,7 @@ void *cam;
 u32 count;
 S801C8D28 *actor;
 s32 model;
-u8 *mp;
+f32 (*mp)[4];
 s32 idx;
 BOOL ok;
 QuatA040 *a;
@@ -986,7 +986,7 @@ normal_transform:
             fn_8039E338(mtx118, mtx118, &v18);
         } else {
             fn_801C8D28(actor);
-            fn_8039E338(mtx118, mtx118, (u8 *)actor + 0x4AC);
+            fn_8039E338(mtx118, mtx118, actor->f4AC);
         }
     }
     fn_8039E270(&((QuatA040 *)b)[1], (s32)mtx118);

@@ -322,10 +322,6 @@ s32 fn_801C1198(void *arg0);
 #pragma push
 #pragma opt_common_subs off
 
-typedef struct V_fn_801C8D28_S801C8D28_arg0_f46C {
-    u8 p0[0x3EC];
-    void* f3EC;
-} V_fn_801C8D28_S801C8D28_arg0_f46C;
 Ret801C8D28 fn_801C8D28(void *arg0) {
     void *fn_800AA4B4(void *, s32, s32);
     M2C_UNK fn_800AA6C8(void *, void *);
@@ -379,8 +375,8 @@ Ret801C8D28 fn_801C8D28(void *arg0) {
                 fn_8039E97C((s32)(obj->f150), (s32)(obj->f150), obj->fEC);
                 fn_8039EA04(obj->f150, obj->f150, obj->fF4);
             }
-            fn_8039E3D0((s32)(obj->f150), (s32)(obj->f150), (u8 *)arg0 + 0x11C);
-        } else if ((h = ((V_fn_801C8D28_S801C8D28_arg0_f46C *)(obj->f46C))->f3EC) != NULL) {
+            fn_8039E3D0((s32)(obj->f150), (s32)(obj->f150), obj->f11C);
+        } else if ((h = obj->f46C->f3EC) != NULL) {
             mat = fn_800AA4B4(h, obj->f470, 0);
             if (mat != NULL) {
                 fn_8039E270(obj->f150, (s32)mat);
@@ -430,32 +426,32 @@ if(arg0->f184)fn_8039E2A8((s32)mat,(s32)parent->f150,arg0->f184);
 else fn_8039E270(mat,(s32)parent->f150);
 }
 part=(T_fn_801C8F18_part *)((u8*)arg0->f238+0x280);
-fn_8039E5C8((u8*)arg0+0x244,mat,part->f14);
-fn_8039E5C8((u8*)arg0+0x254,mat,(u8*)part+0x24);
-b=V4_Add((struct V4*)((u8*)arg0+0x244),(struct V4*)((u8*)arg0+0x254));
+fn_8039E5C8(arg0->f244,mat,part->f14);
+fn_8039E5C8(arg0->f254,mat,(u8*)part+0x24);
+b=V4_Add((struct V4*)(arg0->f244),(struct V4*)(arg0->f254));
 a=V4_Scale(&b,lbl_805738B8);
 { f32 w=a.w,z=a.z,y=a.y,x=a.x; arg0->f268=x;arg0->f26C=y;arg0->f270=z;arg0->f274=w; }
 arg0->f264=part->f34*arg0->f124;
-fn_8039E5C8((u8*)arg0+0x278,mat,part->f38);
-fn_8039E5C8((u8*)arg0+0x288,mat,(u8*)part+0x48);
+fn_8039E5C8(arg0->f278,mat,part->f38);
+fn_8039E5C8(arg0->f288,mat,(u8*)part+0x48);
 arg0->f298=part->f58*arg0->f124;
-d=V4_Add((struct V4*)((u8*)arg0+0x278),(struct V4*)((u8*)arg0+0x288));
+d=V4_Add((struct V4*)(arg0->f278),(struct V4*)(arg0->f288));
 c=V4_Scale(&d,lbl_805738B8);
 { f32 w=c.w,z=c.z,y=c.y,x=c.x; arg0->f29C=x;arg0->f2A0=y;arg0->f2A4=z;arg0->f2A8=w; }
-V4_CopyFloats((struct V4*)((u8*)arg0+0x2AC),(struct V4*)((u8*)arg0+0x278));
-e=V4_Sub((T_fn_801CB5FC_pointArg *)((u8*)arg0+0x288),(u8*)arg0+0x278);
+V4_CopyFloats((struct V4*)(arg0->f2AC),(struct V4*)(arg0->f278));
+e=V4_Sub((T_fn_801CB5FC_pointArg *)(arg0->f288),arg0->f278);
 { f32 w=e.w,z=e.z,y=e.y,x=e.x; arg0->f2BC=x;arg0->f2C0=y;arg0->f2C4=z;arg0->f2C8=w; }
-fn_8039E5C8((u8*)arg0+0x2CC,mat,part);
+fn_8039E5C8(arg0->f2CC,mat,part);
 arg0->f2DC=part->f10*arg0->f124;
-*(struct V4*)((u8*)arg0+0x2E0)=*(struct V4*)((u8*)arg0+0x244);
-*(struct V4*)((u8*)arg0+0x2F0)=*(struct V4*)((u8*)arg0+0x254);
+*(struct V4*)(arg0->f2E0)=*(struct V4*)(arg0->f244);
+*(struct V4*)(arg0->f2F0)=*(struct V4*)(arg0->f254);
 arg0->f300=arg0->f264;
 arg0->f320=1;
-fn_8006063C((u8*)arg0+0x32C,(u8*)arg0+0x2E0);
+fn_8006063C(arg0->f32C,arg0->f2E0);
 #pragma cplusplus on
 if(active)((ActorVt*)arg0)->v48();
 #pragma cplusplus reset
-fn_8039E5C8((u8*)arg0+0x4AC,mat,(u8*)arg0->f238+0x79C);
+fn_8039E5C8(arg0->f4AC,mat,(u8*)arg0->f238+0x79C);
 }
 }
 
@@ -1022,10 +1018,6 @@ fn_801CDF8C(matrix,(s32)&axis,(s32)&cross,(s32)&dir,pointArg);
 #pragma opt_common_subs off
 
 void fn_801CBC9C(S801CBC9C *arg0,const T_fn_801CBC9C_arg1 *arg1) {
-    typedef struct {
-        u8 pad[0x434];
-        f32 pos[4];
-    } Obj;
     extern f32 lbl_805738BC;
     extern f32 lbl_805738C0;
     extern f32 lbl_805738C4;
@@ -1048,11 +1040,11 @@ void fn_801CBC9C(S801CBC9C *arg0,const T_fn_801CBC9C_arg1 *arg1) {
     dir[3] = lbl_805738C0;
     isOne = fn_801C113C() == 1;
     if (isOne && arg0->f45C == 2) {
-        if ((s32) (lbl_805738C4 * (f32) acos(fn_803A10FC(dir, ((Obj *) arg0)->pos))) < 0x12) {
+        if ((s32) (lbl_805738C4 * (f32) acos(fn_803A10FC(dir, arg0->f434))) < 0x12) {
             return;
         }
-        fn_803A1018(tmp, dir, ((Obj *) arg0)->pos);
-        fn_803A1018(dir, ((Obj *) arg0)->pos, tmp);
+        fn_803A1018(tmp, dir, arg0->f434);
+        fn_803A1018(dir, arg0->f434, tmp);
     }
     fn_800B3EF0(out, dir[0], dir[1], dir[2]);
     arg0->fF0 = out[1];

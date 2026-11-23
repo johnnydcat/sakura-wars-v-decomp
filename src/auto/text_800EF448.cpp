@@ -404,7 +404,7 @@ void *fn_800EF734(s32 arg0) {
     return temp_r3;
 }
 
-void *fn_800EF798(Obj80406F80 *arg0, s32 arg1) {
+void *fn_800EF798(Obj804070A8 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);

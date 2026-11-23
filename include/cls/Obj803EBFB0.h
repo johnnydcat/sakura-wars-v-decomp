@@ -11,10 +11,11 @@ struct Obj803EBFB0_f640 { Obj803EBFB0_f640_MEMBERS };
     Obj803DF4E0_MEMBERS \
     u8 p80[0x4A4]; \
     s32 f524; \
-    s32 f528; \
-    u8 p52C[0xFC]; \
+    union { s32 f528; u32 f528_a[64]; }; /* 64 ids, f524 = their count */ \
     u32 f628; \
-    u8 p62C[0x10]; \
+    u8 p62C[0x4]; \
+    u8 f630[0x8]; /* embedded objects (fn_80098FC8, fn_80099060) */ \
+    u8 f638[0x4]; \
     s32 f63C; \
     struct Obj803EBFB0_f640 *f640; \
     u8 p644[0x8]; \

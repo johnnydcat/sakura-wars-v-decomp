@@ -22,42 +22,51 @@
     s32 fEC; \
     s32 fF0; \
     s32 fF4; \
-    u8 pF8[0x2C]; \
+    u8 pF8[0x24]; \
+    f32 f11C[2]; /* with f124: a vector (fn_801C8D28) */ \
     f32 f124; \
     u8 p128[0x28]; \
-    u8 f150[0x34]; \
+    f32 f150[3][4]; /* matrix */ \
+    u8 p180[0x4]; \
     void *f184; \
     u8 p188[0xB0]; \
     void *f238; \
-    u8 p23C[0x28]; \
+    u8 p23C[0x8]; \
+    f32 f244[4]; \
+    f32 f254[4]; \
     f32 f264; \
     f32 f268; \
     f32 f26C; \
     f32 f270; \
     f32 f274; \
-    u8 p278[0x20]; \
+    f32 f278[4]; \
+    f32 f288[4]; \
     f32 f298; \
     f32 f29C; \
     f32 f2A0; \
     f32 f2A4; \
     f32 f2A8; \
-    u8 p2AC[0x10]; \
+    f32 f2AC[4]; \
     f32 f2BC; \
     f32 f2C0; \
     f32 f2C4; \
     f32 f2C8; \
-    u8 p2CC[0x10]; \
+    f32 f2CC[4]; \
     f32 f2DC; \
-    u8 p2E0[0x20]; \
+    f32 f2E0[4]; \
+    f32 f2F0[4]; \
     f32 f300; \
     u8 p304[0x1C]; \
     s32 f320; \
-    u8 p324[0xC8]; \
+    u8 p324[0x8]; \
+    u8 f32C[0xC0]; /* embedded object (fn_8006063C) */ \
     void *f3EC; \
     u8 p3F0[0x64]; \
     u32 f454; \
     u8 p458[0x14]; \
-    void *f46C; \
-    s32 f470;
+    struct S801C8D28 *f46C; /* the parent */ \
+    s32 f470; \
+    u8 p474[0x38]; \
+    f32 f4AC[4];
 typedef struct S801C8D28 { S801C8D28_MEMBERS } S801C8D28;
 #endif

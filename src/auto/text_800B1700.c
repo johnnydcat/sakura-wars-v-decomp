@@ -799,9 +799,9 @@ void fn_800B3604(S800B3604 *arg0, Obj803EC370_f34 *arg1, void **arg2) {
     s32 n;
 
     NANDInitBanner(arg0, arg1->f24, lbl_803EC3A8, lbl_803EC3A8 + 0x18);
-    memcpy((u8 *)arg0 + 0xA0, arg2[8], 0x6000);
+    memcpy(arg0->fA0, arg2[8], 0x6000);
     for (i = 0; i < arg1->f14; i++) {
-        memcpy((u8 *)arg0 + 0x60A0 + i * 0x1200, arg2[i], 0x1200);
+        memcpy(arg0->f60A0[i], arg2[i], 0x1200);
         arg0->f8 = (arg0->f8 & ~(3 << (i * 2))) | (((s32 *)arg1)[0xA + i] << (i * 2));
     }
     n = arg1->f14;

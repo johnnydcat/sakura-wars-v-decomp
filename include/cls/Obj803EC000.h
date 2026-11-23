@@ -21,7 +21,7 @@ struct Obj803EC000_f38 { Obj803EC000_f38_MEMBERS };
     struct Obj803EC000_f38 *f38; \
     s32 f3C; \
     s32 f40; \
-    u8 p44[0x8]; \
+    u8 f44[0x8]; /* embedded object (fn_800991B0) */ \
     s32 f4C; \
     u32 f50; \
     u32 f54; \

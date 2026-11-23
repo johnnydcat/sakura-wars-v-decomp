@@ -335,7 +335,7 @@ Variant v;
 T_fn_801BC3EC_obj *obj;
 s32 result;
 s32 count;
-if(((S8019F284 *)lbl_8056FFBC)->f68==arg0) {
+if(((S8019F284 *)&lbl_8056FFBC->f64)->f4==arg0) {
 fn_800A6B68(&v,1,5);
 if(v.type==0) result=v.value.i;
 else if(v.type==1) result=(s32)v.value.f;

@@ -276,7 +276,7 @@ s32 fn_8037A75C(S8037A748 *arg0) {
         return 0;
     }
     arg0->f34 = p->next;
-    dst = (Cmd *)((u8 *)arg0 + 0x3C);
+    dst = (Cmd *)arg0->f3C;
     dst->head = p->head;
     dst->unkC = p->unkC;
     dst->unk10 = p->unk10;
@@ -331,7 +331,7 @@ if(arg0->f5C>0) {
 --arg0->f5C;
 top=(T_fn_8037A844_top *)((u8*)arg0+arg0->f5C*0x24);
 arg0->f38=top->f60;
-((StreamCmd *)((u8*)arg0+0x3C))->head=((StreamCmd *)top->f64)->head;
+((StreamCmd *)arg0->f3C)->head=((StreamCmd *)top->f64)->head;
 arg0->f48=top->f70;
 arg0->f4C=top->f74;
 arg0->f50=top->f78;

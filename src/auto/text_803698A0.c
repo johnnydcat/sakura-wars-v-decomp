@@ -141,7 +141,7 @@ s32 fn_80369A9C(S80369938 *arg0, S8036A1C8 *arg1) {
     result = 0;
     if ((arg0->f4 & 0x20000000) && (arg1->f4 & 0x20000000)) {
         fn_8036A1C8(arg1);
-        fn_80388418((u8 *) arg0 + 0x3C, (u8 *) arg1 + 0x3C);
+        fn_80388418((u8 *) arg0 + 0x3C, arg1->f3C);
         result = 1;
     }
     return result;

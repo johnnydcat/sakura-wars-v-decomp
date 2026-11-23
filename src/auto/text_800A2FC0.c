@@ -476,7 +476,7 @@ void *fn_800A2FC0(Obj803EC000 *arg0, s32 arg1) {
     arg0->f3C = 0;
     arg0->f38 = 0;
     arg0->f40 = 0;
-    fn_800991B0((u8 *)arg0 + 0x44);
+    fn_800991B0(arg0->f44);
     fn_80099D68(&arg0->f4C);
     fn_800A9750(&arg0->f34);
     fn_8009BBE4(&arg0->f34);
@@ -1395,7 +1395,7 @@ arg0->f8=0;arg0->fC=0;
 arg0->f10=lbl_803EBFB0;
 __construct_array(&arg0->f24,fn_800735AC,fn_80007508,20,64);
 arg0->f20=0;arg0->f524=0;
-fn_80098F00(&arg0->f628);fn_80098FC8((u8*)arg0+0x630);fn_80099060((u8*)arg0+0x638);
+fn_80098F00(&arg0->f628);fn_80098FC8(arg0->f630);fn_80099060(arg0->f638);
 arg0->f640=0;
 arg0->f650= (Obj803EBFBC *)(arg3);arg0->f14= (void *)(arg1);
 arg0->f654=0;arg0->f1C=0;arg0->f20=0;
@@ -1463,14 +1463,14 @@ arg0->f4=0; arg0->f0=0x45534142;
 arg0->f8=0;arg0->fC=0;arg0->f10=lbl_803EBFB0;
 __construct_array(&arg0->f24,fn_800735AC,fn_80007508,20,64);
 arg0->f20=0;arg0->f524=0;
-fn_80098F00(&arg0->f628);fn_80098FC8((u8*)arg0+0x630);fn_80099060((u8*)arg0+0x638);
+fn_80098F00(&arg0->f628);fn_80098FC8(arg0->f630);fn_80099060(arg0->f638);
 arg0->f640=0;arg0->f63C=0;arg0->f64C=0;arg0->f650=arg2;
 t88.value=fn_803ADAB8(arg1,lbl_803B8C60+0x11e);arg0->f14= (void *)(t88.words[1]);
 t80.value=fn_803ADAB8(arg1,lbl_803B8C60+0x127);arg0->f18= (void *)(t80.words[1]);
 t78.value=fn_803ADAB8(arg1,lbl_803B8C60+0x130);arg0->f660=t78.words[1];
-fn_8009906C((u8*)arg0+0x638,((s32)arg0->f14));
+fn_8009906C(arg0->f638,((s32)arg0->f14));
 fn_80098F10(&arg0->f628,arg0,((s32)arg0->f18));
-fn_80098FDC((u8*)arg0+0x630,arg0,((s32)arg0->f18));
+fn_80098FDC(arg0->f630,arg0,((s32)arg0->f18));
 t70.value=fn_803ADAB8(arg1,lbl_803B8C60+0x137);arg0->f628=t70.words[1];
 arg0->f654=0;arg0->f1C=0;arg0->f6A4=0;
 t68.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60+0x13e),0);value.words[0]=t68.words[0];value.words[1]=t68.words[1];
@@ -1491,7 +1491,7 @@ t38.value=fn_803AD6E0(arg1,(s32)(lbl_803B8C60+0x14e),0);list2.words[0]=t38.words
 if(fn_803AD36C(&list2)!=0xc0){
 t30.value=fn_803AD5E0(&list2,0);it2.words[0]=t30.words[0];it2.words[1]=t30.words[1];
 while(fn_803AD36C(&it2)!=0xc0){
-t28.value=fn_803AD394(&it2);index=arg0->f524;nextIndex=index+1;M2C_FIELD((u8*)arg0+index*4,u32*,0x528)=t28.words[1];arg0->f524=nextIndex;
+t28.value=fn_803AD394(&it2);index=arg0->f524;nextIndex=index+1;arg0->f528_a[index]=t28.words[1];arg0->f524=nextIndex;
 if(nextIndex>=64){fn_8000ED4C(lbl_803EBF7C);arg0->f524=0;}
 t20.value=fn_803AD7F8(&it2);it2.words[0]=t20.words[0];it2.words[1]=t20.words[1];
 }}

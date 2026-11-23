@@ -204,8 +204,8 @@ void fn_801CE254(Obj80407208 *arg0) {
     S801CE254_next *next;
     Obj80406E20V *child;
 
-    p = (S801CE254_next *)arg0->f34;
-    arg0->f34 = NULL;
+    p = arg0->f34;
+    arg0->f34 = 0;
     while (p != NULL) {
         next = p->f158;
         fn_8000D810(p);
@@ -256,11 +256,11 @@ obj->f158_1=arg0->f34; arg0->f34=obj;
 }
 node=(Obj80406E20 *)fn_8007FA0C(mgr,node,-1);
 }
-current=(S801CE254_next *)arg0->f34;prev=0;
+current=arg0->f34;prev=0;
 while(current){
 if(!fn_8007F8AC(mgr,current->f0)){
 if(prev){prev->f158=current->f158;fn_8000D810(current);current=prev->f158;}
-else{arg0->f34=current->f158;fn_8000D810(current);current=(S801CE254_next *)arg0->f34;}
+else{arg0->f34=current->f158;fn_8000D810(current);current=arg0->f34;}
 }else{prev=current;current=current->f158;}
 }
 }
@@ -268,7 +268,7 @@ else{arg0->f34=current->f158;fn_8000D810(current);current=(S801CE254_next *)arg0
 void *fn_801CE4B4(Obj80407208 *arg0, u32 arg1) {
     S801CE254_next *p;
 
-    p = (S801CE254_next *)arg0->f34;
+    p = arg0->f34;
     while (p != NULL) {
         if ((u32)p->f0 == arg1) {
             return p;
@@ -286,7 +286,7 @@ void *fn_801CE4DC(Obj80407208 *arg0, s32 arg1) {
     Obj80406E20 *temp_r3;
 
     id = fn_80095D1C(0x105);
-    p = (S801CE254_next *)arg0->f34;
+    p = arg0->f34;
     while (p != NULL) {
         temp_r3 = (Obj80406E20 *)fn_8007F8AC(id, p->f0);
         if (temp_r3 != NULL && arg1 == temp_r3->f94) {
@@ -529,7 +529,7 @@ f32 x0,y0,y1,x1;
 if(arg0->f4&0x8000) {
 fn_800AED0C(state,3,0xFFFA,1,1);
 alpha=(s32)(192.0f*fn_8039DF18((30.0f-arg0->f50)/30.0f))<<24;
-node=(S801CE254_next *)arg0->f34;
+node=arg0->f34;
 z=0.0f;
 while(node) {
 item=node; bounds=&node->f14; colors=lbl_803C4D00; i=0;
@@ -592,7 +592,7 @@ s32 i;
 T_fn_801CF128_selected *selected;
 f32 area;
 fn_801CE2F8(arg0);
-found=(S801CE254_next *)arg0->f34;
+found=arg0->f34;
 while(found){
 if((u32)found->f0==arg1)break;
 found=found->f158;
@@ -601,7 +601,7 @@ if(!found)return 0.0f;
 selected=(T_fn_801CF128_selected *)((u8*)found+arg2*0x14);
 if(!selected->f24)return 0.0f;
 fn_801CEF94(arg0,rect,&selected->f14,found->f0);
-node=(S801CE254_next *)arg0->f34;
+node=arg0->f34;
 out=others[0];
 count=0;
 while(node){

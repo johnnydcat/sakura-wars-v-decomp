@@ -253,7 +253,7 @@ Obj80407188 *p; void *handle;
 if(arg0->f60==3) {
 p=arg0->f64;
 if(p) {
-handle=(void *)p->f3C;
+handle=p->f3C_p;
 if(arg0->f4C->f228)
 while(!fn_800B065C(((Obj80406E20 *)arg0->f4C)->f228))
 OSSleepTicks(((s64)5*((*(u32*)0x800000F8/4)/125000))/8);

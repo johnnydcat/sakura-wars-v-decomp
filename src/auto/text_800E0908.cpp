@@ -164,7 +164,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     case 1:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        h = (Obj80439418 *)(p->f0);
+        h = p->f0_1;
         w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
         arg0->f50 = fn_8037A468(p);
@@ -178,7 +178,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     case 3:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        p = (Obj80439418 *)p->f0;
+        p = p->f0_1;
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
@@ -203,7 +203,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     case 6:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        h = (Obj80439418 *)(p->f0);
+        h = p->f0_1;
         w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
         arg0->f50 = fn_8037A468(p);
@@ -217,7 +217,7 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     case 8:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         p = arg0->f4C;
-        p = (Obj80439418 *)p->f0;
+        p = p->f0_1;
         w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange((void *)arg0->f54, (u32)arg0->f50);

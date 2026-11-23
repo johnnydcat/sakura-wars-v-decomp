@@ -2,42 +2,7 @@
 #include "common.h"
 #include "cls/Obj80405078.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj803ECB00: vtable lbl_803ECB00 (auto/text_800C3114.cpp); ctor/dtor fn_800C51D0, fn_800C52C8; alloc size 0x84; base Obj803DF4E0 (as in cls/Obj803ECB00.h; member types as this unit uses them) */
-typedef struct Obj803ECB00 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    s32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-    s32 f80;
-} Obj803ECB00;
+#include "cls/Obj803ECB00.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80407188.h"
 #include "cls/S800A4098.h"

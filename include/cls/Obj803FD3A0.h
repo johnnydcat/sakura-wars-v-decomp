@@ -12,10 +12,14 @@ typedef struct Obj803FD3A0_f48 Obj803FD3A0_f48;
 struct Obj803FD3A0_f48 { Obj803FD3A0_f48_MEMBERS };
 typedef struct Obj803FD3A0_f10C Obj803FD3A0_f10C;
 #define Obj803FD3A0_f10C_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    f32 f8;
-struct Obj803FD3A0_f10C { Obj803FD3A0_f10C_MEMBERS };
+    union { s32 f0; struct S8011A8CC_obj *f0_p; }; \
+    union { s32 f4; void *f4_p; }; \
+    f32 f8; \
+    f32 fC; \
+    s32 f10; \
+    f32 f14; \
+    s32 f18;
+struct Obj803FD3A0_f10C { Obj803FD3A0_f10C_MEMBERS }; /* 0x1C-byte record of the f10C array (f120 points at one) */
 typedef struct Obj803FD3A0_f21C Obj803FD3A0_f21C;
 #define Obj803FD3A0_f21C_MEMBERS \
     u8 p0[0x18]; \
@@ -30,7 +34,7 @@ struct Obj803FD3A0_f21C { Obj803FD3A0_f21C_MEMBERS };
     struct Obj803FD3A0_f48 *f48; \
     struct Obj803F8594 *f4C; \
     u32 f50; \
-    u8 p54[0x30]; \
+    f32 f54[3][4]; /* matrix */ \
     s32 f84; \
     f32 f88; \
     f32 f8C; \
@@ -56,12 +60,12 @@ struct Obj803FD3A0_f21C { Obj803FD3A0_f21C_MEMBERS };
     f32 fDC; \
     f32 fE0; \
     f32 fE4; \
-    f32 fE8; \
+    union { f32 fE8; s32 fE8_1; }; \
     union { f32 fEC; s32 fEC_1; }; \
     s32 fF0; \
     s32 fF4; \
     s32 fF8; \
-    s32 fFC; \
+    union { s32 fFC; f32 fFC_f; }; \
     s32 f100; \
     s32 f104; \
     s32 f108; \

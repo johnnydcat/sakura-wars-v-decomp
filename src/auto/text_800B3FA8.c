@@ -268,13 +268,13 @@ void fn_800B43DC(Obj803EC3F8 *arg0, u8 arg1, Obj803EC338 *arg2) {
                 e->f4 = v;
             }
             if (arg1 == e->f22 && (idx = e->f26) >= 0) {
-                tbl = ((s32 *)arg2->f38);
-                if (tbl == NULL || (u32)idx >= ((u32)arg2->f34)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)arg2->f38_s);
+                if (tbl == NULL || (u32)idx >= ((u32)arg2->f34_s)) v = 0; else v = tbl[idx];
                 e->f8 = v;
             }
             if (arg1 == e->f23 && (idx = e->f27) >= 0) {
-                tbl = ((s32 *)arg2->f48);
-                if (tbl == NULL || (u32)idx >= ((u32)arg2->f44)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)arg2->f48_s);
+                if (tbl == NULL || (u32)idx >= ((u32)arg2->f44_s)) v = 0; else v = tbl[idx];
                 e->fC = v;
             }
         }

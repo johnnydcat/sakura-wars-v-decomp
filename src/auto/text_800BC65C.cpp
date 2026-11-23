@@ -4,41 +4,7 @@
 #include "cls/Obj803B34A0.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj803EC830: vtable lbl_803EC830 (auto/text_800BC65C.cpp); ctor/dtor fn_800BDDF8, fn_800BDEA8; alloc size 0x58; base Obj803DF4E0 (as in cls/Obj803EC830.h; member types as this unit uses them) */
-typedef struct Obj803EC830 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    struct Obj803EC830_f14 *f14;
-    void *f18;
-    s32 f1C;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    f32 f2C;
-    f32 f30;
-    f32 f34;
-    f32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    f32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803EC830;
+#include "cls/Obj803EC830.h"
 #include "cls/Obj803EC0E0.h"
 #include "cpp/Obj803DF4E0.hpp"
 #include "cpp/Obj803DFE00.hpp"

@@ -10,9 +10,7 @@
 typedef struct Vfn_8019F588_1_0 { u8 p0[0x98]; s32 f98; } Vfn_8019F588_1_0;
 typedef struct Vfn_8019F648_0 { u8 p0[0xB50]; void *fB50; } Vfn_8019F648_0;
 typedef struct Vfn_8019F588_0 { u8 p0[0x1C4]; s32 f1C4; } Vfn_8019F588_0;
-typedef struct Vfn_8019F4F0_0 { u8 p0[0x354]; s32 f354; } Vfn_8019F4F0_0;
 typedef struct Vfn_8019F364_0 { u8 p0[0x1C4]; void *f1C4; } Vfn_8019F364_0;
-typedef struct Vfn_8019F284_0 { u8 p0[0x1C4]; union { void *f1C4; s32 f1C4_1; }; } Vfn_8019F284_0;
 typedef struct Vfn_8019F208_0 { u8 p0[0x34]; union { void *f34; s32 f34_1; }; } Vfn_8019F208_0;
 /* S8019F1A4: first parameter of fn_8019F1A4; merged: S8019F208 */
 #define S8019F1A4_MEMBERS \
@@ -584,13 +582,13 @@ s32 fn_8019F284(S8019F284 *arg0, s32 arg1) {
     T_fn_8019F1A4_elem *elem;
     u32 i;
 
-    if ((char *) arg0 + 0x1C4 == NULL) {
+    if (arg0->f1C4 == NULL) {
         return 0;
     }
     for (i = 0; i < arg0->f350; i++) {
-        elem = ((Vfn_8019F284_0 *)((char *) arg0 + i * 4))->f1C4;
+        elem = arg0->f1C4[i];
         if (elem != NULL && (u32) arg1 == elem->f90) {
-            return ((Vfn_8019F284_0 *)((char *) arg0 + i * 4))->f1C4_1;
+            return (s32)arg0->f1C4[i];
         }
     }
     return 0;
@@ -640,7 +638,7 @@ s32 fn_8019F3BC(S8019F284 *arg0, s32 arg1) {
     T_fn_8019F3BC_elem *elem;
 
     for (i = 0; i < arg0->f4E0; i++) {
-        elem = (T_fn_8019F3BC_elem *)fn_8019F284(arg0, ((Vfn_8019F4F0_0 *)((char *) arg0 + i * 4))->f354);
+        elem = (T_fn_8019F3BC_elem *)fn_8019F284(arg0, arg0->f354[i]);
         if (elem != 0 && (elem->f54 & 0x80000) && !(elem->fAC & 0x800)) {
             if (arg1 != 0) {
                 arg1--;
@@ -679,7 +677,7 @@ s32 fn_8019F4F0(S8019F284 *arg0) {
 
     count = 0;
     for (i = 0; i < arg0->f4E0; i++) {
-        elem = (T_fn_8019F3BC_elem *)fn_8019F284(arg0, ((Vfn_8019F4F0_0 *)((char *) arg0 + i * 4))->f354);
+        elem = (T_fn_8019F3BC_elem *)fn_8019F284(arg0, arg0->f354[i]);
         if (elem != 0 && (elem->f54 & 0x80000) && !(elem->fAC & 0x800)) {
             count++;
         }

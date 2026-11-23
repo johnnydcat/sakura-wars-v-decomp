@@ -50,7 +50,8 @@ struct S8019C7D0_f90 { S8019C7D0_f90_MEMBERS };
 #define S8019C7D0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
-    u8 p8[0x78]; \
+    u8 p8[0x74]; \
+    void *f7C; \
     void *f80; \
     s32 f84; \
     struct S8019C7D0_f88 *f88; \
@@ -58,7 +59,8 @@ struct S8019C7D0_f90 { S8019C7D0_f90_MEMBERS };
     struct S8019C7D0_f90 *f90; \
     u8 p94[0x4]; \
     void *f98; \
-    u8 p9C[0xC]; \
+    void *f9C; \
+    u8 pA0[0x8]; \
     void *fA8;
 typedef struct S8019C7D0 { S8019C7D0_MEMBERS } S8019C7D0;
 #endif

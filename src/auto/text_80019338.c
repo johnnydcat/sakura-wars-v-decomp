@@ -2,15 +2,6 @@
 #include "common.h"
 #include "cls/S80019320.h"
 /* structs of this unit (struct conversion, hgen) */
-/* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_800194F4_lbl_8056FD70 {
-    u8 p0[0x2F60];
-    s32 f2F60;
-    u8 p2F64[0x4];
-    s32 f2F68;
-    u8 p2F6C[0x20];
-    s32 f2F8C;
-} Vfn_800194F4_lbl_8056FD70;
 
 s32 fn_8000D760(s32);
 
@@ -49,7 +40,7 @@ s32 fn_8001936C(void) {
 s32 fn_800193A4(void) {
     extern S80019320 *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
-        return ((Vfn_800194F4_lbl_8056FD70 *)lbl_8056FD70)->f2F68;
+        return lbl_8056FD70->f2F68;
     }
     return 0;
 }
@@ -58,7 +49,7 @@ s32 fn_800193C0(void) {
     extern S80019320 *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
         s32 result = 0;
-        if (lbl_8056FD70->f2F64 != 0 && ((Vfn_800194F4_lbl_8056FD70 *)lbl_8056FD70)->f2F8C == 0) {
+        if (lbl_8056FD70->f2F64 != 0 && lbl_8056FD70->f2F8C == 0) {
             result = 1;
         }
         return result;
@@ -107,7 +98,7 @@ s32 fn_800194AC(void) {
 s32 fn_800194D0(void) {
     extern S80019320 *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
-        ((Vfn_800194F4_lbl_8056FD70 *)lbl_8056FD70)->f2F8C = 1;
+        lbl_8056FD70->f2F8C = 1;
         return 1;
     }
     return 0;
@@ -116,7 +107,7 @@ s32 fn_800194D0(void) {
 s32 fn_800194F4(void) {
     extern S80019320 *lbl_8056FD70;
     if (lbl_8056FD70 != NULL) {
-        ((Vfn_800194F4_lbl_8056FD70 *)lbl_8056FD70)->f2F8C = 0;
+        lbl_8056FD70->f2F8C = 0;
         return 1;
     }
     return 0;
@@ -137,7 +128,7 @@ s32 fn_8001952C(void) {
 
     result = -1;
     if (lbl_8056FD70 != NULL) {
-        result = ((Vfn_800194F4_lbl_8056FD70 *)lbl_8056FD70)->f2F60;
+        result = lbl_8056FD70->f2F60;
     }
     return result;
 }

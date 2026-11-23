@@ -20,8 +20,8 @@
     s32 f3C; \
     s32 f40; \
     s32 f44; \
-    u64 f48; \
-    u64 f50; \
+    union { u64 f48; u32 f48_w[2]; }; /* button masks; units test the low words (0x4C, 0x54) */ \
+    union { u64 f50; u32 f50_w[2]; }; \
     u64 f58; \
     u64 f60; \
     u64 f68; \

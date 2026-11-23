@@ -558,7 +558,7 @@ lbl_8056FFBC->fD40 = arg1;
 if(!target)return;
 p=(Obj80439240 *)arg0->f4C;
 if(*target!=p && (((u32)p->f54)&4) && (Actor_IsZero(p)||arg0->f4C->f45C!=2)){
-candidate=(S801CBC9C *)(*target);fn_801C8D28(candidate);fn_801CBC9C(arg0->f4C,(u8*)candidate+0x29C);}
+candidate=(S801CBC9C *)(*target);fn_801C8D28(candidate);fn_801CBC9C(arg0->f4C,candidate->f29C);}
 ActorBegin96AF4((VtStageUnit *)arg0->f4C);fn_801B8538(arg0->f4C);
 p=(Obj80439240 *)(*target);special=-1;p->fA4|=0x01000000;
 *list=*target;(*count)++;

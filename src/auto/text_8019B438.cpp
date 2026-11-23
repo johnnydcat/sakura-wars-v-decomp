@@ -407,7 +407,7 @@ void fn_8019B858(Obj80405F50 *arg0) {
     case 4:
             p = arg0->f50;
             if (p && (p->f4 & 0x80000000)) break;
-            fn_801688D0(arg0->f7C, ((void *)p->f3C));
+            fn_801688D0(arg0->f7C, p->f3C_p);
             if (!fn_800B065C(arg0->f7C->f4C)) break;
             p = arg0->f50;
             if (p) {

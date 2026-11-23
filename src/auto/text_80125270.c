@@ -1022,7 +1022,7 @@ extern "C" void fn_80126108(BattleCursor8012 *arg0, s32 arg1) {
         fn_8039E2A8(mtxA, (u8 *) o + 0x150, m);
         if (p != NULL) {
             fn_8039E270(&p->f114, mtxA);
-            ((S801B3040 *)p)->fE8 |= 2;
+            p->fE8_1 |= 2;
         }
         p = (Obj803FD3A0 *)fn_801B3700(OWN, GetActorEffectId17888((S_ActorSubResFDC48_80125270 *)OWN, 0x47, 1), 50020, 0);
         if (p != NULL) {
@@ -1061,7 +1061,7 @@ extern "C" void fn_80126108(BattleCursor8012 *arg0, s32 arg1) {
         fn_8039E2A8(mtxB, (u8 *) o + 0x150, m);
         if (p != NULL) {
             fn_8039E270(&p->f114, mtxB);
-            ((S801B3040 *)p)->fE8 |= 2;
+            p->fE8_1 |= 2;
         }
         p = (Obj803FD3A0 *)fn_801B3700(OWN, GetActorEffectId17888((S_ActorSubResFDC48_80125270 *)OWN, 0x47, 1), 50020, 0);
         if (p != NULL) {
@@ -1076,7 +1076,7 @@ extern "C" void fn_80126108(BattleCursor8012 *arg0, s32 arg1) {
         p=(Obj803FD3A0 *)fn_801B3700(OWN,GetActorEffectId17888((S_ActorSubResFDC48_80125270 *)OWN,resId.v,4),0x2738,0);
         if(p)fn_801B3040(p,OWN->f90,-1);
         p=(Obj803FD3A0 *)fn_801B3700(OWN,ActorSubResFDC48((struct S_ActorSubResFDC48_80125270 *)OWN,0x47),50010,0);
-        if(p){fn_801B3040(p,OWN->f90,-1);((S801B3040 *)p)->fFC=20.0f;}
+        if(p){fn_801B3040(p,OWN->f90,-1);p->fFC_f=20.0f;}
         p=(Obj803FD3A0 *)fn_801B3700(OWN,GetActorEffectId17888((S_ActorSubResFDC48_80125270 *)OWN,0x47,1),50020,0);
         if(p)fn_801B3040(p,OWN->f90,1);
         if(alt){fn_80127D18((s32)arg0,&dir);OWN->fF0=fn_8039E0C4(dir.x,dir.z);}

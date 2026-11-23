@@ -1,6 +1,7 @@
 /* Functions from 0x801C5960 to 0x801C61A4, a part of text_801C1D1C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj80406FD8.h"
+#include "cls/S8019F284.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
 
@@ -17,7 +18,6 @@ typedef struct Obj80406E20_f240 Obj80406E20_f240;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct Obj80406E20 Obj80406E20;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
-typedef struct T_801C5960_13 T_801C5960_13;
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0[1]; \
     u8 p4[0xC]; \
@@ -66,12 +66,6 @@ typedef struct T_lbl_8056FFBC_f50 {
     u8 p0[0x98]; \
     s32 f98;
 struct T_Body801C4808_b { T_Body801C4808_b_MEMBERS };
-#define T_801C5960_13_MEMBERS \
-    u8 p0[0x354]; \
-    s32 f354; \
-    u8 p358[0x188]; \
-    s32 f4E0;
-struct T_801C5960_13 { T_801C5960_13_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 typedef const void *Arg801A64EC;
@@ -193,7 +187,7 @@ static inline void Body801C4808(Obj80406FD8 *arg0) {
     s32 t;
     s32 cur;
     s32 st;
-    T_lbl_8056FFBC_f50 *cfg; T_801C5960_13 *f48p = (T_801C5960_13 *)arg0->f48;
+    T_lbl_8056FFBC_f50 *cfg; S8019F284 *f48p = arg0->f48;
 
     for (k = 1; k < 8; k++) {
         ResetSlot_801C4808(k * 16 + 2);
@@ -201,9 +195,9 @@ static inline void Body801C4808(Obj80406FD8 *arg0) {
     }
     ResetSlot_801C4808(4);
     fn_801C319C(arg0);
-    base = (s32 *) ((u8 *) arg0->f48 + 0x354);
+    base = arg0->f48->f354;
     min = lbl_8056FFBC->f50->f1D4;
-    count = ((u32)((T_801C5960_13 *)arg0->f48)->f4E0);
+    count = arg0->f48->f4E0;
     walk = base;
     i = 0;
     for (; i < count; walk++, i++) {
@@ -245,7 +239,7 @@ static inline void Body801C4808(Obj80406FD8 *arg0) {
         b = (T_Body801C4808_b *)fn_8019F2E8((u8 *)&lbl_8056FFBC->f64, 1, 0);
     } else if (st == 21) {
         if (f48p->f4E0 != 0) {
-            a = (Obj80406E20 *)fn_8019F284((u8 *)&lbl_8056FFBC->f64, f48p->f354);
+            a = (Obj80406E20 *)fn_8019F284((u8 *)&lbl_8056FFBC->f64, f48p->f354[0]);
         }
     } else if (st == 22) {
         a = (Obj80406E20 *)fn_8019F2E8((u8 *)&lbl_8056FFBC->f64, 0xC351, 0);
@@ -303,20 +297,20 @@ data.id=self->fA0;
 data.pos.x=old->fBC;data.pos.y=old->fC0;data.pos.z=old->fC4;data.pos.w=old->fC8;
 data.rot[0]=((u32)old->fEC);data.rot[1]=((u32)old->fF0);data.rot[2]=((u32)old->fF4);data.rot[3]=((u32)old->fF8);
 data.scale.x=1.0f;data.scale.y=1.0f;data.scale.z=1.0f;data.scale.w=1.0f;data.flag=0;
-p=(Obj80406FD8_f60 *)(((void**)self->f48)[self->f9C+13]);
+p=(Obj80406FD8_f60 *)(self->f48->f34[self->f9C]);
 ((Obj80406E20V*)p)->m801C01AC();
-p=(Obj80406FD8_f60 *)(((void**)self->f48)[self->f9C+13]);
+p=(Obj80406FD8_f60 *)(self->f48->f34[self->f9C]);
 p->f54&=~0x10000;
 p=(Obj80406FD8_f60 *)(self->f48);
 if(p->f4==((void**)p)[self->f9C+13])p->f4=0;
-p=(Obj80406FD8_f60 *)(((void**)self->f48)[self->f9C+13]);
+p=(Obj80406FD8_f60 *)(self->f48->f34[self->f9C]);
 if(p){
 ((Obj803DFE00V*)p)->m800074F8();
-((void**)self->f48)[self->f9C+13]=0;
+self->f48->f34[self->f9C]=0;
 }
 base=self;if(self)base=&self->f34;
-((void**)self->f48)[self->f9C+13]=fn_80140C68(self->f78,base,self->f9C,table,&data,enabled);
-actor=(Obj803FB980 *)(((void**)self->f48)[self->f9C+13]);
+self->f48->f34[self->f9C]=fn_80140C68(self->f78,base,self->f9C,table,&data,enabled);
+actor=(Obj803FB980 *)(self->f48->f34[self->f9C]);
 if(!actor)return 0;
 list[index]=actor;
 fn_800A6B68(&v,1,5);
@@ -470,7 +464,7 @@ void fn_801C6014(Obj80406FD8 *arg0);
 void fn_801C6014(Obj80406FD8 *arg0) {
     arg0->f68 = 0;
     arg0->f70 = 0;
-    ((Obj80406FD8_f60 *)arg0->f48)->f8 = 0;
+    arg0->f48->f8 = 0;
 }
 
 void fn_801C602C(Obj80406FD8 *arg0);

@@ -297,7 +297,7 @@ void fn_801B9ECC(Obj80406BD0 *arg0) {
  if(!(q->f4&0x80000000)) {
  p=arg0->f48;
  if(p->f228!=0 || p->f234!=0) {
- handle=((void *)q->f3C);
+ handle=q->f3C_p;
  while(!fn_80020690((s32)arg0->f48->f234,(s32)fn_800BE474(handle,3),0))
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);
  while(!fn_800B065C((s32)arg0->f48->f228))
@@ -358,11 +358,11 @@ void fn_801BA068(Obj80406BD0 *arg0) {
         p = arg0->f54;
         if (p->f4 & 0x80000000) break;
         if ((s32)arg0->f48->f228 != 0 || (s32)arg0->f48->f234 != 0) {
-            if (!fn_80020690((s32)arg0->f48->f234, (s32)fn_800BE474(((void *)p->f3C), 3), 0)) break;
+            if (!fn_80020690((s32)arg0->f48->f234, (s32)fn_800BE474(p->f3C_p, 3), 0)) break;
             if (!fn_800B065C((s32)arg0->f48->f228)) break;
             goto child_block;
         } else {
-            fn_801BA7E0(arg0, ((void *)p->f3C));
+            fn_801BA7E0(arg0, p->f3C_p);
             break;
         }
     child_block:

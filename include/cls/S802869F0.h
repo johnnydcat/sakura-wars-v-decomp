@@ -17,7 +17,8 @@
     s32 f50; \
     u8 p54[0x10]; \
     s32 f64; \
-    u8 p68[0x8]; \
+    void (*f68)(void *, void *, void *); \
+    void (*f6C)(void *, void *, void *); \
     void (*f70)(s32); \
     s32 f74;
 typedef struct S802869F0 { S802869F0_MEMBERS } S802869F0;

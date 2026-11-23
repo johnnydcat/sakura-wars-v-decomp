@@ -4,7 +4,7 @@
 /* Obj80407208: vtable lbl_80407208 (auto/text_801CE104.cpp); ctor/dtor fn_801CE104, fn_801CE1C4; alloc size 0x60; base Obj803DFE00 */
 #define Obj80407208_MEMBERS \
     Obj803DFE00_MEMBERS \
-    void *f34; \
+    struct S801CE254_next *f34; /* list of 0x15C-byte nodes (auto/text_801CE104.cpp) */ \
     s32 f38; \
     f32 f3C; \
     f32 f40; \

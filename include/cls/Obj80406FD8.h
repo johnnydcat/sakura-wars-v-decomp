@@ -32,7 +32,7 @@ struct Obj80406FD8_f60 { Obj80406FD8_f60_MEMBERS };
     u8 p38[0x8]; \
     f32 f40; \
     f32 f44; \
-    union { void *f48; struct Obj80406E20 *f48_actor; }; \
+    union { struct S8019F284 *f48; struct Obj80406E20 *f48_actor; void *f48_v; }; \
     s32 f4C; \
     void *f50; \
     struct Obj80406FD8_f78 *f54; \

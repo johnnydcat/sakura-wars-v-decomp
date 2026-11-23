@@ -5,42 +5,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80017C60: first parameter of fn_80017C60 */
-#define S80017C60_MEMBERS \
-    u8 p0[0x2F60]; \
-    s32 f2F60; \
-    s32 f2F64; \
-    s32 f2F68; \
-    s32 f2F6C; \
-    s32 f2F70; \
-    s32 f2F74; \
-    s32 f2F78; \
-    f32 f2F7C; \
-    u8 f2F80; \
-    u8 p2F81[0x3]; \
-    s32 f2F84; \
-    s32 f2F88; \
-    s32 f2F8C; \
-    s32 f2F90; \
-    s32 f2F94; \
-    s32 f2F98; \
-    s32 f2F9C; \
-    s32 f2FA0; \
-    s32 f2FA4; \
-    u8 p2FA8[0x4]; \
-    s32 f2FAC; \
-    u8 p2FB0[0x4]; \
-    f32 f2FB4; \
-    f32 f2FB8; \
-    f32 f2FBC; \
-    f32 f2FC0; \
-    s16 f2FC4; \
-    s16 f2FC6; \
-    s16 f2FC8; \
-    u8 p2FCA[0x2]; \
-    s32 f2FCC; \
-    s32 f2FD0;
-typedef struct S80017C60 { S80017C60_MEMBERS } S80017C60;
 /* S80017D64: first parameter of fn_80017D64, fn_80017DB8, fn_800180E4, fn_800182E4, fn_8001895C, fn_800189D0 ... */
 #define S80017D64_MEMBERS \
     s32 f0; \
@@ -216,7 +180,7 @@ void fn_80017C44(void) {
     lbl_8056FD6C += 1;
 }
 
-void *fn_80017C60(S80017C60 *arg0) {
+void *fn_80017C60(S80019320 *arg0) {
  void OSPanic(void*,s32,void*,...);
  u32 VIGetTvFormat(void);
  extern u8 lbl_803B7618[];

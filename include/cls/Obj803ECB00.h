@@ -1,9 +1,41 @@
 #ifndef CLS_OBJ803ECB00_H
 #define CLS_OBJ803ECB00_H
 #include "cls/Obj803DF4E0.h"
-/* Obj803ECB00: vtable lbl_803ECB00 (auto/text_800C3114.cpp); ctor/dtor fn_800C51D0, fn_800C52C8; alloc size 0x84; base Obj803DF4E0 */
+/* Obj803ECB00: vtable lbl_803ECB00 (auto/text_800C3114.cpp); ctor/dtor fn_800C51D0, fn_800C52C8; alloc size 0x84; base Obj803DF4E0.
+ * Own member list (the Obj803DF4E0 members typed as this class uses them). */
 #define Obj803ECB00_MEMBERS \
-    Obj803DF4E0_MEMBERS \
+    s32 f0; \
+    union { u32 f4; const u32 f4_1; volatile u32 f4_2; }; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    union { struct Vfn_800C685C_root *f14; s32 f14_1; }; \
+    void *f18; \
+    s32 f1C; \
+    s32 f20; \
+    s32 f24; \
+    s32 f28; \
+    void *f2C; \
+    s32 f30; \
+    s32 f34; \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    s32 f48; \
+    s32 f4C; \
+    s32 f50; \
+    s32 f54; \
+    s32 f58; \
+    f32 f5C; \
+    f32 f60; \
+    union { u32 f64; s32 f64_1; }; \
+    f32 f68; \
+    struct S800C52C8_next *f6C; \
+    union { struct S800C58A4_p *f70; struct S800C58A4_p *f70_1; }; \
+    union { s32 f74; void *f74_1; void **f74_2; }; \
+    s32 f78; \
+    union { struct Vfn_800C4224_1 *f7C; void *f7C_1; }; \
     s32 f80;
 typedef struct Obj803ECB00 { Obj803ECB00_MEMBERS } Obj803ECB00;
 #endif

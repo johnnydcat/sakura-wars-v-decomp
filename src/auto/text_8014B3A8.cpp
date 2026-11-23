@@ -314,8 +314,8 @@ s32 fn_8014B810(Obj80401BF0 *arg0, s32 arg1, Obj803EC338 *arg2, s32 arg3) {
     for (i = 0, off = 0; i < arg0->f64; off += 4, i++) {
         obj = fn_8000D760(0x200);
         if (obj != 0) {
-            base = arg2->f3C;
-            if (base == 0 || (u32) arg3 >= (u32)arg2->f40) {
+            base = arg2->f3C_s;
+            if (base == 0 || (u32) arg3 >= (u32)arg2->f40_s) {
                 value = 0;
             } else {
                 value = ((T8014B810_e *)(index + base))->f0;

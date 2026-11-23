@@ -371,8 +371,8 @@ void fn_8015DA0C(Obj80402E70 *arg0) {
  if(!fn_801661D0(arg0->f194)) break;
  data=(Obj803EC338 *)fn_80166244(arg0->f194);
  fn_8014B810(arg0,3*arg0->f1C4+7,data,0);
- list=(s32 *)data->f54;
- if(!list || !data->f58) id=0;else id=*list;
+ list=(s32 *)data->f54_s;
+ if(!list || !data->f58_s) id=0;else id=*list;
  obj=fn_8000D760(8);
  if(obj) obj=fn_800B071C(obj,id);
  arg0->f1D0=obj;

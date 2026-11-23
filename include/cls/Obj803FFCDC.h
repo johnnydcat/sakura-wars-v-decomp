@@ -10,7 +10,8 @@
     u32 fAC; \
     u8 pB0[0x4]; \
     u32 fB4; \
-    u8 pB8[0x298]; \
+    u8 pB8[0x228]; \
+    u8 f2E0[0x70]; /* embedded object (fn_80175CA0, fn_801751E8) */ \
     void *f350; \
     u8 p354[0x100]; \
     s32 f454;

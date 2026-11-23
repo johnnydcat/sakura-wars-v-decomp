@@ -11,7 +11,7 @@
     u8 p1C[0x18]; \
     s32 f34; \
     s32 f38; \
-    u8 p3C[0xC]; \
+    s32 f3C[3]; /* the current 0xC-byte command head (StreamCmdHead) */ \
     s32 f48; \
     s32 f4C; \
     s32 f50; \

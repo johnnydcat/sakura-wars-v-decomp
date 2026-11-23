@@ -361,7 +361,7 @@ s32 fn_8035EC28(Obj804389C0 *arg0, S8035F118 *arg1) {
         arg0->fF4 = 1;
         fn_8035EE54(arg0);
         fn_8035F118(arg1);
-        fn_803A1744(sp38, (u8 *) arg1 + 0x3C);
+        fn_803A1744(sp38, arg1->f3C);
         fn_803A1458(sp8, sp38);
         fn_803A1454(sp38);
         p = (u8 *) arg0 + 0x90;

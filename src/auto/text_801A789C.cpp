@@ -721,7 +721,7 @@ if((s16)((s16)(arg0->f7A+(step-adjust))/step)<=0) return 0;
 stats=world->f50;
 if(arg0->f74<((T_lbl_8056FFBC_f50 *)stats)->fBC) return 0;
 if(arg1) {
-other=(S8019F284_f2F58 *)group->f2F58;
+other=group->f2F58_1;
 if(!other) return 0;
 count=arg0->f7C;
 rem=count%step;
@@ -729,7 +729,7 @@ adjust=rem?(s32)rem:(s32)step;
 if((s16)((s16)(count+(step-adjust))/step)<other->f1A) return 0;
 if(((Vfn_801A8368_0 *)(fn_8019F630(group,0)))->f74<((T_lbl_8056FFBC_f50 *)stats)->fBC) return 0;
 } else {
-ids=(s32*)((u8*)group+0x2EF0);
+ids=(s32*)group->f2EF0;
 found=0;
 for(i=0;i<n;ids++,i++) {
 obj=(T_fn_801A8368_obj *)fn_8019F284(&lbl_8056FFBC->f64,*ids);

@@ -417,7 +417,7 @@ static inline s32 GetGaugeLevel(S801A67E0 *data, s32 kind) {
 }
 
 static inline void SetGaugeScale(Obj80402B20 *self, s32 index, f32 scale) {
-((S80158774_lastObj *)((void **)self->f60_p)[index])->f150=scale;
+((S80158774_lastObj *)self->f60[index])->f150=scale;
 }
 
 static inline s16 GaugeMax(S80158268_data *data) {
@@ -814,7 +814,7 @@ S80158774_lastObj *obj; S80158268_data *data; S80158774_lastObj *lastObj;
 u32 flags;
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
 f32 pos;
-obj=(S80158774_lastObj *)((void **)arg0->f60_p)[e->index];
+obj=(S80158774_lastObj *)arg0->f60[e->index];
 obj->fF0&=~0x8000;
 SetGaugeScale(arg0, e->index, (-1.0f));
 SetGaugeScale(arg0, e->f8, (-1.0f));
@@ -839,7 +839,7 @@ else if((arg1==1 && (((T80158774_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->
 (arg1==0 && (((T80158774_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->fA4&2))) e->enabled=2;
 else e->enabled=1;
 pos=45.0f*fn_80381560(level-1)+130.0f;
-lastObj=(S80158774_lastObj *)((void **)arg0->f60_p)[e->index];
+lastObj=(S80158774_lastObj *)arg0->f60[e->index];
 lastObj->f9C=pos;
 flags=lastObj->fF0;
 lastObj->fA0=408.0f;
@@ -877,8 +877,8 @@ void fn_80158A6C(Obj80402B20 *arg0, s32 arg1) {
     } else level = 0;
     if (level < 1 || level > 10) return;
     t = fn_80381560(level) - 1.0f;
-    fn_801654C8(((void **)arg0->f60_p)[e->index], 3, 0, t, 0.0f, 0.0f);
-    obj = (S80158A6C_obj *)((void **)arg0->f60_p)[e->index];
+    fn_801654C8(arg0->f60[e->index], 3, 0, t, 0.0f, 0.0f);
+    obj = (S80158A6C_obj *)arg0->f60[e->index];
     obj->fA0 = 408.0f;
     obj->fF0 |= 0x80000000;
     if (arg1 == 1) fn_8015927C(arg0, t);
@@ -905,13 +905,13 @@ s32 level;
 S80158268_data *data;
 s16 total,n,d,r;
 s32 adjust;
-((T80158BFC_e *)((void **)arg0->f60_p)[e->index])->f150=scale;
-((T80158BFC_e *)((void **)arg0->f60_p)[e->f8])->f150=scale;
-((T80158BFC_e *)((void **)arg0->f60_p)[e->f14])->f150=scale;
+((T80158BFC_e *)arg0->f60[e->index])->f150=scale;
+((T80158BFC_e *)arg0->f60[e->f8])->f150=scale;
+((T80158BFC_e *)arg0->f60[e->f14])->f150=scale;
 if(!e->enabled || !(obj->fF0&0x8000)) {
-((T80158BFC_e *)((void **)arg0->f60_p)[e->index])->fF0&=~0x8000;
-((T80158BFC_e *)((void **)arg0->f60_p)[e->f8])->fF0&=~0x8000;
-((T80158BFC_e *)((void **)arg0->f60_p)[e->f14])->fF0&=~0x8000;
+((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;
+((T80158BFC_e *)arg0->f60[e->f8])->fF0&=~0x8000;
+((T80158BFC_e *)arg0->f60[e->f14])->fF0&=~0x8000;
 return;
 }
 data=(S80158268_data *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198);
@@ -926,10 +926,6 @@ total=(s16)(n+(d-adjust))/d;
 fn_801654C8(obj,5,0,fn_80381560(total-level),0.0f,0.0f);
 }
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-typedef struct Obj80402B20_80157C6C {
-    u8 p0[0x198];
-    volatile u32 f198;
-} Obj80402B20_80157C6C;
 void fn_80158DF8(Obj80402B20 *arg0,s32 arg1,s32 arg2) {
 extern struct Entry804027B8 lbl_804027B8[];
 
@@ -938,20 +934,20 @@ M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 void fn_80159420(Obj80402B20 *,s32,s32,f32);
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
 S80158268_data *data; Obj803EC4D8 *obj; S80158774_lastObj *positionObj; s16 rem,count,step,level; s32 adjust; f32 pos,frame,zero; u32 flags;
-if(arg2<1 || arg2>10) {((T80158BFC_e *)((void **)arg0->f60_p)[e->index])->fF0&=~0x8000;return;}
+if(arg2<1 || arg2>10) {((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;return;}
 data=(S80158268_data *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198);
 step=data->f7E;count=data->f78;rem=count%step;adjust=rem?(s32)rem:(s32)step;
-if(arg2>(s16)((s16)(count+(step-adjust))/step)) {((T80158BFC_e *)((void **)arg0->f60_p)[e->index])->fF0&=~0x8000;return;}
-if((arg1==0 && !(((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f60&0x10)) || (arg1==1 && !(((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f60&0x20))) {((T80158BFC_e *)((void **)arg0->f60_p)[e->index])->fF0&=~0x8000;return;}
+if(arg2>(s16)((s16)(count+(step-adjust))/step)) {((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;return;}
+if((arg1==0 && !(((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f60&0x10)) || (arg1==1 && !(((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f60&0x20))) {((T80158BFC_e *)arg0->f60[e->index])->fF0&=~0x8000;return;}
 pos=45.0f*fn_80381560(arg2-1)+130.0f;
-positionObj=(S80158774_lastObj *)((void **)arg0->f60_p)[e->index];
+positionObj=(S80158774_lastObj *)arg0->f60[e->index];
 positionObj->f9C=pos;flags=positionObj->fF0;positionObj->fA0=408.0f;positionObj->fF0=flags|0x80000000;
-obj=(Obj803EC4D8 *)((void **)arg0->f60_p)[e->index];fn_800B8A9C(obj,3);
+obj=(Obj803EC4D8 *)arg0->f60[e->index];fn_800B8A9C(obj,3);
 frame=obj->f124;zero=0.0f;
-fn_80165394(((void **)arg0->f60_p)[e->index],3,0,-1,frame,zero);
-if((u32)arg0->f19C!=((Obj80402B20_80157C6C *)arg0)->f198) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-if(arg1==0) {level=((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f72;if(((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f74>=level) {fn_80165394(((void **)arg0->f60_p)[e->f8],e->f10,0,-1,0.0f,0.0f);fn_80165394(((void **)arg0->f60_p)[e->f14],e->f20,0,-1,0.0f,0.0f);return;}}
-fn_80165394(((void **)arg0->f60_p)[e->f8],e->fC,0,-1,0.0f,0.0f);fn_80165394(((void **)arg0->f60_p)[e->f14],e->f18,0,-1,0.0f,0.0f);return;
+fn_80165394(arg0->f60[e->index],3,0,-1,frame,zero);
+if((u32)arg0->f19C!=arg0->f198_u) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+if(arg1==0) {level=((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f72;if(((T80158268_e *)fn_8019F284(((s32)lbl_8056FFBC)+0x64,arg0->f198))->f74>=level) {fn_80165394(arg0->f60[e->f8],e->f10,0,-1,0.0f,0.0f);fn_80165394(arg0->f60[e->f14],e->f20,0,-1,0.0f,0.0f);return;}}
+fn_80165394(arg0->f60[e->f8],e->fC,0,-1,0.0f,0.0f);fn_80165394(arg0->f60[e->f14],e->f18,0,-1,0.0f,0.0f);return;
 }
 fn_80159420(arg0,arg1,e->enabled,0.0f);
 }
@@ -1016,8 +1012,8 @@ void fn_80159420(Obj80402B20 *arg0, s32 arg1, s32 arg2, f32 farg0) {
     struct Entry804027B8 *e;
 
     e = &lbl_804027B8[arg1];
-    obj1 = (Obj80403420 *)((void **)arg0->f60_p)[e->f8];
-    obj2 = (Obj80403420 *)((void **)arg0->f60_p)[e->f14];
+    obj1 = (Obj80403420 *)arg0->f60[e->f8];
+    obj2 = (Obj80403420 *)arg0->f60[e->f14];
     if (e->enabled == 0) {
         return;
     }
@@ -1178,8 +1174,8 @@ void fn_80159660(Obj80402B20 *arg0, s32 arg1) {
  node->f34=0.0f;
  node->f28=rate;
  node->f2C=26.0f; }
- fn_80165394(((void **)arg0->f60_p)[1],0,1,-1,0.0f,0.0f);
- node=(T80159660_node *)((void **)arg0->f60_p)[1];
+ fn_80165394(arg0->f60[1],0,1,-1,0.0f,0.0f);
+ node=(T80159660_node *)arg0->f60[1];
  node->fBC=count;
  node->fF0|=0x80000000;
  first=-1;second=-1;
@@ -1452,7 +1448,7 @@ void fn_8015A74C(Obj80402B20 *arg0) {
     Obj80403420 *model;
     s32 id;
     if (fn_8015B594(arg0) == 1) {
-        model = (Obj80403420 *)((void **)arg0->f60_p)[(u32)(arg0->f220 + 13)];
+        model = (Obj80403420 *)arg0->f60[(u32)(arg0->f220 + 13)];
         id = model->f114;
         if (id == 0x27 || id == 0x2A || id == 0x2D || id == 0x30 || id == 0x46) {
             if (((T80157FBC_e *)fn_8019F284(((s32)lbl_8056FFBC) + 0x64, arg0->f198))->f3B8 == 2) {
@@ -1700,7 +1696,7 @@ void fn_8015AF6C(Obj80402B20 *arg0) {
 
     for (i = 0; i < arg0->f64; i++) {
         offset = 200.0f + arg0->f1A0[i];
-        item = (S8015AF6C_item *)((void **)arg0->f60_p)[i];
+        item = (S8015AF6C_item *)arg0->f60[i];
         item->fA0 = offset;
         item->fF0 |= 0x80000000;
     }
@@ -1728,7 +1724,7 @@ M2C_UNK fn_8015AFBC(Obj80402B20 *arg0, s32 arg1) {
     c = 0.25f;
     for (i = 0; i < arg0->f64; i++) {
         v = a + arg0->f1A0[i];
-        obj = (T8015AFBC_obj *)((void **)arg0->f60_p)[i];
+        obj = (T8015AFBC_obj *)arg0->f60[i];
         w = obj->fA0;
         ((S8015AFBC_buf *)buf)->f10 = w;
         ((S8015AFBC_buf *)buf)->f4 = b;
@@ -1759,7 +1755,7 @@ M2C_UNK fn_8015B0A8(Obj80402B20 *arg0) {
     b = 0.25f;
     for (i = 0; i < arg0->f64; i++) {
         v = ((f32 *) arg0)[i + 0x68];
-        obj = (T8015AFBC_obj *)((void **)arg0->f60_p)[i];
+        obj = (T8015AFBC_obj *)arg0->f60[i];
         w = obj->fA0;
         ((S8015AFBC_buf *)buf)->f10 = w;
         ((S8015AFBC_buf *)buf)->f4 = a;

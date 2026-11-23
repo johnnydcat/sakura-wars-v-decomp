@@ -219,7 +219,7 @@ if(fn_802869F0(arg0)==1) {
 arg2->f4+=arg2->f10*(arg2->fC-1);
 arg2->f10=-arg2->f10;
 }
-callback=*(void (**)(void *,void *,void *))((u8*)arg0+0x68);
+callback=arg0->f68;
 if(callback) callback(info,arg2,params);
 }
 
@@ -294,7 +294,7 @@ void sfxcnv_ExecCopyAlphaByCbFunc(S802869F0 *arg0, s32 *arg1, s32 *arg2) {
  } else fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0x1B0));
  }
  params[0]=fn_80287C54()==1 ? arg0->f38:0;
- callback=*(void (**)(void *,void *,void *))((u8*)arg0+0x6C);
+ callback=arg0->f6C;
  if(callback) callback(info,output,params);
 }
 

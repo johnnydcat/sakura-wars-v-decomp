@@ -13,7 +13,7 @@
     u8 p68[0x4]; \
     s32 f6C; \
     struct Obj803ECB10 *f70; \
-    void *f74; \
+    union { struct Obj803ED400 *f74; void *f74_v; }; /* the current child task */ \
     s32 f78;
 typedef struct Obj803ED188 { Obj803ED188_MEMBERS } Obj803ED188;
 #endif

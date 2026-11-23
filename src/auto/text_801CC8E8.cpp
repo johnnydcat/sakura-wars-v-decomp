@@ -335,8 +335,8 @@ void fn_801CC9F0(Obj80407188 *arg0) {
         delete owned;
         arg0->f38 = NULL;
     }
-    if (arg0->f50 == 0 && ((void *)arg0->f3C) != NULL) {
-        fn_8000D810(((void *)arg0->f3C));
+    if (arg0->f50 == 0 && arg0->f3C_p != NULL) {
+        fn_8000D810(arg0->f3C_p);
         arg0->f3C = 0;
     }
     if (arg0 == lbl_8057001C) {
@@ -366,8 +366,8 @@ s32 fn_801CCA8C(Obj80407188 *arg0) {
             delete owned;
             arg0->f38 = NULL;
         }
-        if (arg0->f50 == 0 && ((void *)arg0->f3C) != NULL) {
-            fn_8037D0E8(((void *)arg0->f3C), 0);
+        if (arg0->f50 == 0 && arg0->f3C_p != NULL) {
+            fn_8037D0E8(arg0->f3C_p, 0);
         }
         arg0->f3C = 0;
         if (arg0 == lbl_8057001C) {

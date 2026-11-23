@@ -21,7 +21,12 @@
     s32 fF4; \
     s32 fF8; \
     u8 pFC[0x18]; \
-    u8 f114[0x348]; \
+    f32 f114[3][4]; /* matrix */ \
+    u8 p144[0x158]; \
+    f32 f29C[4]; \
+    u8 p2AC[0x188]; \
+    f32 f434[4]; /* position */ \
+    u8 p444[0x18]; \
     s32 f45C;
 typedef struct S801CBC9C { S801CBC9C_MEMBERS } S801CBC9C;
 #endif

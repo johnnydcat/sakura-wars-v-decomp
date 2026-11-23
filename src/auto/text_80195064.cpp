@@ -389,8 +389,8 @@ void fn_80195970(Obj80405A60 *arg0, u32 arg1) {
  obj=fn_8001787C(0x4C);
  if(obj) obj=fn_8014796C(obj,arg0);
  *slot=obj;
- if(!(s32 *)manager->f4C||!manager->f50) value=0;
- else value=*(s32 *)manager->f4C;
+ if(!(s32 *)manager->f4C_s||!manager->f50_s) value=0;
+ else value=*(s32 *)manager->f4C_s;
  fn_80147AE4(*slot,value,kind,0);
  ((T_fn_80195970_deref_slot *)(*slot))->f18&=0xF10F7FFF;
  switch(arg1) {

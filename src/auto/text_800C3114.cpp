@@ -2,101 +2,9 @@
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803ECA80.h"
-/* Obj803ECAB0: vtable lbl_803ECAB0 (auto/text_800C3114.cpp); ctor/dtor fn_800C3480; base Obj803DF4E0 (as in cls/Obj803ECAB0.h; member types as this unit uses them) */
-typedef struct Obj803ECAB0 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    union { struct T_800C3114_36 *f14; s32 f14_1; };
-    union { struct Obj80439418 *f18; s32 f18_1; struct DelObjC *f18_2; void **f18_3; };
-    s32 f1C;
-    union { s32 f20; void *f20_1; };
-    union { s32 f24; Obj803ECAB0 *f24_1; };
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    union { struct Obj803DFE00V *f50; void *f50_1; };
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    union { void *f78; void *f78_1; };
-    s32 f7C;
-    u8 f80;
-    u8 p81[0x1F];
-    u8 fA0;
-    u8 pA1[0x1F];
-    union { struct Obj80439418 *fC0; s32 fC0_1; };
-    union { struct S800C35D4_owner *fC4; s32 fC4_1; struct S800C35D4_owner *fC4_2; };
-    union { s32 fC8; struct S800C3220 *fC8_1; };
-    s32 fCC;
-    s32 fD0;
-    union { s32 fD4; u32 fD4_1; };
-} Obj803ECAB0;
-/* Obj803ECB00: vtable lbl_803ECB00 (auto/text_800C3114.cpp); ctor/dtor fn_800C51D0, fn_800C52C8; alloc size 0x84; base Obj803DF4E0 (as in cls/Obj803ECB00.h; member types as this unit uses them) */
-typedef struct Obj803ECB00 {
-    s32 f0;
-    union { u32 f4; const u32 f4_1; volatile u32 f4_2; };
-    s32 f8;
-    s32 fC;
-    void *f10;
-    union { struct Vfn_800C685C_root *f14; s32 f14_1; };
-    void *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    f32 f60;
-    union { u32 f64; s32 f64_1; };
-    f32 f68;
-    struct S800C52C8_next *f6C;
-    union { struct S800C58A4_p *f70; struct S800C58A4_p *f70_1; };
-    union { s32 f74; void *f74_1; void **f74_2; };
-    s32 f78;
-    union { struct Vfn_800C4224_1 *f7C; void *f7C_1; };
-    s32 f80;
-} Obj803ECB00;
-/* Obj80439418: vtable lbl_80439418 (auto/text_8037A0D0.cpp); ctor/dtor fn_8037A0D0, fn_8037A2E0; alloc size 0x10 (as in cls/Obj80439418.h; member types as this unit uses them) */
-typedef struct Obj80439418 {
-    Obj80439418 *f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    u8 p10[0x4];
-    struct S800C35D4_owner *f14;
-    s32 f18;
-    s32 f1C;
-    s32 f20;
-    u8 p24[0x4];
-    Obj80439418 *f28;
-} Obj80439418;
+#include "cls/Obj803ECAB0.h"
+#include "cls/Obj803ECB00.h"
+#include "cls/Obj80439418.h"
 #include "cpp/Obj803DF4E0.hpp"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -150,7 +58,6 @@ typedef struct S_ScnIndexValueC59B0_800C3114 { u8 p0[0x14]; struct S_ScnElem1C_8
 typedef struct Vfn_800C53A8_0 { u8 *f0; } Vfn_800C53A8_0;
 typedef struct Vfn_800C53A8_1 { u8 p0[0x18]; u32 f18; } Vfn_800C53A8_1;
 typedef struct S800C507C { u8 p0[0x20]; u32 f20; union { struct S800C507C_p **f24; u32 f24_1; }; } S800C507C;
-typedef struct Vfn_800C4AEC_arg0 { u8 p0[0x10]; u32 f10; u8 p14[0x4]; u32 f18; union { void *f1C; void * volatile f1C_1; }; } Vfn_800C4AEC_arg0;
 typedef struct Vfn_800C4224_0 { u8 p0[0x28]; void *f28; } Vfn_800C4224_0;
 typedef struct Vfn_800C4224_1 { u8 p0[0x24]; void *f24; } Vfn_800C4224_1;
 typedef struct T_fn_800C4034_p {
@@ -995,13 +902,13 @@ M2C_UNK fn_800C3548(Obj803ECAB0 *arg0) {
     Obj803DFE00V *next;
 
     end = (Obj803DFE00V *) &arg0->f54;
-    node = arg0->f50;
+    node = (Obj803DFE00V *)arg0->f50;
     while (node != end) {
         next = ((Vfn_800C3548_node *)node)->f28;
         delete node;
         node = next;
     }
-    arg0->f50 = end;
+    arg0->f50 = (T_fn_800C4034_p *)end;
     arg0->f78 = (u8 *)&arg0->f28;
     fn_800C4360(arg0, 1);
 }
@@ -1045,7 +952,7 @@ case 2:
 if(fn_8037A394(arg0->f18)){
 fn_80379EB8(lbl_803B9898+0x55,&arg0->f80);arg0->f14_1=1;return;
 }
-file=arg0->f18;p=file->f0;
+file=arg0->f18;p=file->f0_1;
 if(p)busy=p->f4&0x80000000;else busy=0;
 if(busy)return;
 arg0->fD0=fn_8037A468(file);
@@ -1062,7 +969,7 @@ case 5:
 if(fn_8037A394(arg0->f18)){
 fn_80379EB8(lbl_803B9898+0xAC,&arg0->f80);arg0->f14_1=4;return;
 }
-p=arg0->f18->f0;
+p=arg0->f18->f0_1;
 if(p)busy=p->f4&0x80000000;else busy=0;
 if(busy)return;
 sel=arg0->fC0;
@@ -1088,7 +995,7 @@ if(!(arg0->f4&0x08000000))fn_800C4360(arg0,1);else fn_800C4360(arg0,0);
 arg0->f4&=~0x08000000;
 break;
 case 7:
-p=arg0->f18->f0;
+p=arg0->f18->f0_1;
 if(p)busy=p->f4&0x80000000;else busy=0;
 if(busy)return;
 fn_800C4360(arg0,1);
@@ -1513,34 +1420,34 @@ s32 fn_800C4D7C(S800C4D7C *);
 s32 fn_800C4E24(Obj803ECAB0 *);
 s32 fn_800C4AEC(Obj803ECAB0 *arg0) {
     u32 i;
-    if ((arg0->f14 = (T_800C3114_36 *)SwapWordAD508((u32)arg0->f14), ((Vfn_800C4AEC_arg0 *)arg0)->f10 = SwapWordAD508((u32)arg0->f10), arg0->f20 = SwapWordAD508((u32)arg0->f20), arg0->f14 != NULL)) {
+    if ((arg0->f14 = (T_800C3114_36 *)SwapWordAD508((u32)arg0->f14), arg0->f10_u = SwapWordAD508((u32)arg0->f10), arg0->f20 = SwapWordAD508((u32)arg0->f20), arg0->f14 != NULL)) {
         arg0->f14 = (T_800C3114_36 *)((u8 *) arg0->f14 + (s32) arg0);
         for (i = 0; i < (u32)arg0->f10; i++) {
-            ((u32 *)(arg0->f14))[i] = SwapWordAD508(((u32 *)(arg0->f14))[i]);
-            ((u32 *)(arg0->f14))[i] = ((u32 *)(arg0->f14))[i] + (u32) arg0;
-            ((ScnRelRec *)((u32 *)(arg0->f14))[i])->f34 = SwapWordAD508(((ScnRelRec *)((u32 *)(arg0->f14))[i])->f34);
-            ((ScnRelRec *)((u32 *)(arg0->f14))[i])->f3C = SwapWordAD508(((ScnRelRec *)((u32 *)(arg0->f14))[i])->f3C);
-            ((ScnRelRec *)((u32 *)(arg0->f14))[i])->f30 = SwapWordAD508(((ScnRelRec *)((u32 *)(arg0->f14))[i])->f30);
-            ((ScnRelRec *)((u32 *)(arg0->f14))[i])->f38 = SwapWordAD508(((ScnRelRec *)((u32 *)(arg0->f14))[i])->f38);
-            ((ScnRelRec *)((u32 *)(arg0->f14))[i])->f40 = SwapWordAD508(((ScnRelRec *)((u32 *)(arg0->f14))[i])->f40);
-            if (fn_800C4D7C((S800C4D7C *) ((u32 *)(arg0->f14))[i]) == 0) {
+            arg0->f14_w[i] = SwapWordAD508(arg0->f14_w[i]);
+            arg0->f14_w[i] = arg0->f14_w[i] + (u32) arg0;
+            ((ScnRelRec *)arg0->f14_w[i])->f34 = SwapWordAD508(((ScnRelRec *)arg0->f14_w[i])->f34);
+            ((ScnRelRec *)arg0->f14_w[i])->f3C = SwapWordAD508(((ScnRelRec *)arg0->f14_w[i])->f3C);
+            ((ScnRelRec *)arg0->f14_w[i])->f30 = SwapWordAD508(((ScnRelRec *)arg0->f14_w[i])->f30);
+            ((ScnRelRec *)arg0->f14_w[i])->f38 = SwapWordAD508(((ScnRelRec *)arg0->f14_w[i])->f38);
+            ((ScnRelRec *)arg0->f14_w[i])->f40 = SwapWordAD508(((ScnRelRec *)arg0->f14_w[i])->f40);
+            if (fn_800C4D7C((S800C4D7C *) arg0->f14_w[i]) == 0) {
                 return 0;
             }
         }
     }
-    if (((Vfn_800C4AEC_arg0 *)arg0)->f1C_1 != NULL) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-        ((Vfn_800C4AEC_arg0 *)arg0)->f1C = (void *) SwapWordAD508((u32)arg0->f1C);
-        ((Vfn_800C4AEC_arg0 *)arg0)->f18 = SwapWordAD508((u32)arg0->f18);
-        ((Vfn_800C4AEC_arg0 *)arg0)->f1C = (u8 *) arg0->f1C + (s32) arg0;
+    if (arg0->f1C_v != NULL) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        arg0->f1C_p = (void *) SwapWordAD508((u32)arg0->f1C);
+        arg0->f18_u = SwapWordAD508((u32)arg0->f18);
+        arg0->f1C_p = (u8 *) arg0->f1C + (s32) arg0;
         for (i = 0; i < (u32)arg0->f18; i++) {
-            ((u32 *)arg0->f1C)[i] = SwapWordAD508(((u32 *)arg0->f1C)[i]);
-            ((u32 *)arg0->f1C)[i] = ((u32 *)arg0->f1C)[i] + (u32) arg0;
-            ((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f18 = SwapWordAD508(((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f18);
-            ((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f20 = SwapWordAD508(((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f20);
-            ((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f10 = SwapWordAD508(((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f10);
-            ((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f1C = SwapWordAD508(((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f1C);
-            ((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f14 = SwapWordAD508(((ScnRelRec *)((u32 *)((void *)arg0->f1C))[i])->f14);
-            if (fn_800C4E24((Obj803ECAB0 *) ((u32 *)((void *)arg0->f1C))[i]) == 0) {
+            arg0->f1C_w[i] = SwapWordAD508(arg0->f1C_w[i]);
+            arg0->f1C_w[i] = arg0->f1C_w[i] + (u32) arg0;
+            ((ScnRelRec *)arg0->f1C_w[i])->f18 = SwapWordAD508(((ScnRelRec *)arg0->f1C_w[i])->f18);
+            ((ScnRelRec *)arg0->f1C_w[i])->f20 = SwapWordAD508(((ScnRelRec *)arg0->f1C_w[i])->f20);
+            ((ScnRelRec *)arg0->f1C_w[i])->f10 = SwapWordAD508(((ScnRelRec *)arg0->f1C_w[i])->f10);
+            ((ScnRelRec *)arg0->f1C_w[i])->f1C = SwapWordAD508(((ScnRelRec *)arg0->f1C_w[i])->f1C);
+            ((ScnRelRec *)arg0->f1C_w[i])->f14 = SwapWordAD508(((ScnRelRec *)arg0->f1C_w[i])->f14);
+            if (fn_800C4E24((Obj803ECAB0 *) arg0->f1C_w[i]) == 0) {
                 return 0;
             }
         }

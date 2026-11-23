@@ -3,7 +3,39 @@
 #include "cls/Obj803DF4E0.h"
 /* Obj803EC338: vtable lbl_803EC338 (auto/text_800B065C.cpp); ctor/dtor fn_800B0CB4, fn_800B0E2C; alloc size 0x148; base Obj803DF4E0 */
 #define Obj803EC338_MEMBERS \
-    Obj803DF4E0_MEMBERS \
+    /* the Obj803DF4E0 members, with 0x1C..0x7C as the floats this class keeps there (0x34..0x58 are read as words by units that pass other resources as this type) */ \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    f32 f1C; \
+    f32 f20; \
+    s32 f24; \
+    s32 f28; \
+    void *f2C; \
+    f32 f30; \
+    union { f32 f34; s32 f34_s; }; \
+    union { f32 f38; s32 f38_s; }; \
+    union { f32 f3C; s32 f3C_s; }; \
+    union { f32 f40; s32 f40_s; }; \
+    union { f32 f44; s32 f44_s; }; \
+    union { f32 f48; s32 f48_s; }; \
+    union { f32 f4C; s32 f4C_s; }; \
+    union { f32 f50; s32 f50_s; }; \
+    union { f32 f54; s32 f54_s; }; \
+    union { f32 f58; s32 f58_s; }; \
+    f32 f5C; \
+    s32 f60; \
+    f32 f64; \
+    f32 f68; \
+    s32 f6C; \
+    f32 f70; \
+    f32 f74; \
+    f32 f78; \
+    f32 f7C; \
     f32 f80; \
     f32 f84; \
     f32 f88; \

@@ -1022,7 +1022,7 @@ void fn_8018A8E0(Obj804053F0 *arg0) {
                 {f32 h=fn_8018C6A8(arg0);
                 offset1.i[0]=0;offset1.i[1]=0;offset1.i[2]=0;offset1.i[3]=0;offset1.f[1]=h;}
                 fn_8039E338(matEffect,transform,offset1.f);
-                fn_8039E270((u8*)effect+0x114,(s32)matEffect);
+                fn_8039E270(effect->f114,(s32)matEffect);
                 effect->fE8|=2;
             }
             if(!(arg0->f48&0x11)) {
@@ -1343,7 +1343,7 @@ void fn_8018C740(Obj804053F0 *arg0, s32 arg1) {
  if(p) {
  q=arg0->f64;
  if(!(q->f4&0x80000000)) {
- handle=(void *)q->f3C;
+ handle=q->f3C_p;
  if(p->f228)
  while(!fn_800B065C(p->f228))
  OSSleepTicks(((s64)5*((*(u32 *)0x800000F8/4)/125000))/8);

@@ -787,10 +787,6 @@ typedef struct T_fn_801232D4_effect48 {
     s32 f108;
 } T_fn_801232D4_effect48;
 
-typedef struct T_fn_801232D4_effect49 {
-    u8 pad0[0xE8];
-    u32 fE8;
-} T_fn_801232D4_effect49;
 typedef struct T_fn_801232D4_f88 {
     u8 pad0[0x50];
     u32 f50;
@@ -952,7 +948,7 @@ owner49c->fA4|=0x2000000;owner49c->fB0|=0x40;
 owner49d=self->f4C;owner49d->fEC=0;owner49d->fF0=0;owner49d->fF4=0;
 owner49d->fA4|=0x2000000;owner49d->fB0|=0x40;
 fn_8039EBA4(matrix);fn_8039E338(matrix,matrix,&position);
-effect49->f144 = 0;fn_8039E270(&effect49->f114,matrix);((T_fn_801232D4_effect49 *)effect49)->fE8|=2;
+effect49->f144 = 0;fn_8039E270(&effect49->f114,matrix);effect49->fE8_1|=2;
 }
 fn_801B417C(((s32)self->f4C),0x29cc);
 }

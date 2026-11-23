@@ -373,7 +373,7 @@ void fn_8015F3C8(Obj80402ED0 *arg0) {
         case 0:
             p=(Obj80407188 *)arg0->f38;
             if(p->f4&0x80000000) break;
-            if(!fn_8015F510(arg0,((void *)p->f3C))) {
+            if(!fn_8015F510(arg0,p->f3C_p)) {
                 arg0->f4|=0x40000000;
                 return;
             }
