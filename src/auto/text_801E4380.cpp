@@ -1385,8 +1385,8 @@ void *AmvControl_GetMap(Obj80408900_801E4380 *arg0, s32 arg1) {
     return NULL;
 }
 
-s32 fn_801E6A6C(s32 arg0) {
-    return arg0 + 0x45C;
+s32 fn_801E6A6C(Obj80408900_801E4380 *arg0) {
+    return (s32)&arg0->f45C;
 }
 
 s32 AmvControl_SetStartArea(Obj80408900_801E4380 *arg0) {
@@ -2595,7 +2595,7 @@ void fn_801E96B8(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2) {
     extern void *gIzEmptyString;
     s32 subtype;
     s32 i;
-    s32 v;
+    Str801E4380 *v;
 
     subtype = AmvControl_GetAreaID(arg0);
     if (arg1 == 0x25D || (arg2 == 1 && subtype == 5)) {
@@ -2614,8 +2614,8 @@ void fn_801E96B8(Obj80408900_801E4380 *arg0, s32 arg1, s32 arg2) {
             }
         }
         if (AmvControl_TestFlag(arg0, 7) != 0) {
-            v = ((s32)arg0->f4FC);
-            AmvControl_SetModuleName(arg0, v != 0 ? (void *) (v + 0xC) : gIzEmptyString);
+            v = arg0->f4FC;
+            AmvControl_SetModuleName(arg0, v != 0 ? (void *) v->fC : gIzEmptyString);
         } else {
             arg0->f500 = 0xE;
         }
@@ -3208,7 +3208,7 @@ AmvPuppet_SetPlace(p->fA0[0],(void *)q->f48C[0].f8);
 AmvPuppet_SetAngle((s32)p->fA0[0],AmvGetPlaceHostAngle(id));
 }}break;}
 }
-for(i=0,p=arg0,q=arg0,r=(u8*)arg0+0x4A0;i<3;i++,p=(Obj80408900_801E4380 *)&p->f4,q=(Obj80408900_801E4380 *)&q->f24,r+=36){
+for(i=0,p=arg0,q=arg0,r=(u8*)&arg0->f48C[0].f14;i<3;i++,p=(Obj80408900_801E4380 *)&p->f4,q=(Obj80408900_801E4380 *)&q->f24,r+=sizeof(Rec801E4380)){
 if((s32)p->fA0[0]){
 if(AmvPuppet_GetMode((s32)p->fA0[0])==2)fn_801F5408((s32)p->fA0[0],1);
 else if(AmvPuppet_GetMode((s32)p->fA0[0])==6){

@@ -322,9 +322,9 @@ void AbkAction11_CalcPost(AbkAction11 *arg0, s32 arg1) {
     }
     raw = arg0->f68->f30;
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
-        IzMtx_CopyTranslate(arg1, arg1, (s32) arg0 + 0x30);
+        IzMtx_CopyTranslate(arg1, arg1, (s32) &arg0->f30);
     } else {
-        IzMtx_SetTrans(arg1, (s32) arg0 + 0x30);
+        IzMtx_SetTrans(arg1, (s32) &arg0->f30);
     }
 }
 

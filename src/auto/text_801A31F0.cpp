@@ -1,5 +1,6 @@
 /* Functions from 0x801A31F0 to 0x801A3E10, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cpp/SlgUnit.hpp"
 
 extern "C" {
@@ -566,22 +567,21 @@ s32 SlgMassUnit_SaveState(SlgMassUnit *arg0, u8 *arg1) {
 s32 SlgMassUnit_LoadState(SlgMassUnit *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 temp_r3;
-    s32 var_r30;
     u8 *var_r29;
     u32 i;
-    u8 *temp_r27;
+    S801A33A8 *temp_r27;
     u8 temp_r3_2;
 
     temp_r3 = SlgUnit_LoadState();
     var_r29 = (u8 *) arg1 + temp_r3;
-    for (i = 0, var_r30 = 0; i < arg0->f4D0; var_r30 += 4, i++, var_r29++) {
-        temp_r27 = *(u8 **) ((u8 *)arg0->f4CC + var_r30);
-        *temp_r27 = *var_r29;
-        temp_r3_2 = *temp_r27;
+    for (i = 0; i < arg0->f4D0; i++, var_r29++) {
+        temp_r27 = (S801A33A8 *)arg0->f4CC[i];
+        temp_r27->f0 = *var_r29;
+        temp_r3_2 = temp_r27->f0;
         if ((temp_r3_2 & 2) || (temp_r3_2 & 1)) {
-            SlgMassUnitMember_DeleteModel((S801A33A8 *)temp_r27);
+            SlgMassUnitMember_DeleteModel(temp_r27);
             if (arg0->fB4 & 1) {
-                SlgCollision_RemoveObject(gSlgWork->f60, temp_r27 + 0x5C, 0);
+                SlgCollision_RemoveObject(gSlgWork->f60, temp_r27->f5C, 0);
             }
         }
     }
@@ -615,7 +615,7 @@ s32 SlgMassUnit_dtor(T_fn_801A3D90_arg0 *arg0, s32 arg1) {
 
 void SlgMassUnit_dtor_thunk(s32 arg0, s32 arg1) {
     s32 SlgMassUnit_dtor(T_fn_801A3D90_arg0 *, s32);
-    SlgMassUnit_dtor((T_fn_801A3D90_arg0 *)((char *) arg0 - 0x34), arg1);
+    SlgMassUnit_dtor((T_fn_801A3D90_arg0 *)(arg0 - offsetof(T_fn_801A3D90_arg0, f34)), arg1);
 }
 
 void SlgUnit_Phase1Pre(void);

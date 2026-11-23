@@ -10,7 +10,6 @@ typedef struct Obj803E73C8_f38_f28 Obj803E73C8_f38_f28;
 typedef struct T_fn_8006560C_node T_fn_8006560C_node;
 typedef struct T_fn_8006560C_value T_fn_8006560C_value;
 typedef struct T_fn_8006583C_node T_fn_8006583C_node;
-typedef struct T_fn_800658B8_node T_fn_800658B8_node;
 #define Obj803E71D0_f38_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
@@ -42,9 +41,6 @@ struct T_fn_8006560C_value { T_fn_8006560C_value_MEMBERS };
 #pragma pack(push, 4)
 struct T_fn_8006583C_node { T_fn_8006583C_node_MEMBERS };
 #pragma pack(pop)
-#define T_fn_800658B8_node_MEMBERS \
-    struct T_fn_800658B8_node *f0;
-struct T_fn_800658B8_node { T_fn_800658B8_node_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
@@ -488,13 +484,13 @@ s64 GnkDebugMenuSelect_GetValue(GnkDebugMenuSelect *arg0) {
 
 s32 GnkDebugMenuSelect_FindValue(const GnkDebugMenuSelect *arg0, s32 arg1) {
     s32 GnuValue_NotEquals(void *, s32);
-    T_fn_800658B8_node *node;
+    T_fn_8006583C_node *node;
     s32 i;
     s32 ret;
 
-    node = (T_fn_800658B8_node *)(arg0)->fF0;
+    node = (T_fn_8006583C_node *)(arg0)->fF0;
     i = 0;
-    while (node != 0 && GnuValue_NotEquals((u8 *) node + 0x44, arg1) != 0) {
+    while (node != 0 && GnuValue_NotEquals(&node->f44, arg1) != 0) {
         node = node->f0;
         i++;
     }

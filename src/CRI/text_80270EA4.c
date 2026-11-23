@@ -643,7 +643,7 @@ void fn_802720B4(SFD_OBJ *arg0) {
     }
     if (state) {
         *&arg0->hdr = *state;
-        temp_r3 = fn_80282778((s32) arg0 + 0x11C, arg0->x118, buffer);
+        temp_r3 = fn_80282778((s32) arg0->pad11C, arg0->x118, buffer);
         if (temp_r3 == 0) {
             SFLIB_SetErr(0, 0xFF000232);
         } else {

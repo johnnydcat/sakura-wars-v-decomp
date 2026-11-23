@@ -56,7 +56,8 @@ typedef struct T_8015EFD8_15 T_8015EFD8_15;
     struct T_lbl_8056FFBC_f68 *f68; \
     u8 p6C[0xB44]; \
     s32 fBB0; \
-    u8 pBB4[0x23D0]; \
+    void *fBB4[99]; /* the actors (f64_s.fB50), fBB0 of them */ \
+    u8 pD40[0x2244]; \
     s32 f2F84;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 typedef struct T_lbl_8056FF88 {
@@ -506,7 +507,7 @@ void *SlgArmsSimpleWindow_ctor(SlgArmsSimpleWindow *arg0) {
 
     SlgArmsBase_ctor(arg0);
     arg0->f10 = ((u8 *)SlgArmsSimpleWindow_vtbl);
-    arg0->f34 = ((u8 *)SlgArmsSimpleWindow_vtbl) + 0x38;
+    arg0->f34 = &SlgArmsSimpleWindow_vtbl[14];
     arg0->f0 = 0x57534153;
     arg0->f4C = 5;
     arg0->f48 = 0;
@@ -826,7 +827,7 @@ default:SlgArmsBase_Error(arg0,SlgArmsSimpleWindowStrings.s4D,mode);break;
 }
 SlgArmsSprite_SetAction(arg0->f60->f0, kind, 0, -1, 0.0f, 0.0f);
 SlgArmsBase_SetupSprLayout(arg0,SlgArmsSimpleWindowLayout);
-SlgArmsSimpleWindow_SetTargets(arg0,(s32)gSlgWork+0xBB4,gSlgWork->fBB0);
+SlgArmsSimpleWindow_SetTargets(arg0,(s32)gSlgWork->fBB4,gSlgWork->fBB0);
 n=SlgArmsSimpleWindow_GetOpenType(arg0,gSlgWork->f68);
 arg0->f48=n;
 switch(n) {

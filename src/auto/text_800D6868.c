@@ -112,7 +112,8 @@ typedef struct T_SysMemcardCheck_StateStart_arg0 {
     f32 f44;
     u8 p48[0x4];
     s32 f4C;
-    u8 p50[0x10];
+    Obj803ED438_Ptmf f50; /* the sub-state handler */
+    u8 p5C[0x4];
     s32 f60;
     u8 p64[0xC];
     struct Obj803ECB10 *f70;
@@ -193,7 +194,7 @@ extern const f32 lbl_8057208C;
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x12D:
-        if (__ptmf_test((s32)arg0 + 0x50) == 0) {
+        if (__ptmf_test((s32)&arg0->f50) == 0) {
             temp_r0 = arg0->f60;
             switch (temp_r0) {
             case 9:
@@ -211,7 +212,7 @@ extern const f32 lbl_8057208C;
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x191:
-        if (__ptmf_test((s32)arg0 + 0x50) == 0) {
+        if (__ptmf_test((s32)&arg0->f50) == 0) {
             temp_r0_2 = arg0->f60;
             switch (temp_r0_2) {
             case 11:
@@ -255,7 +256,7 @@ extern const f32 lbl_8057208C;
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x195:
-        if (__ptmf_test((s32)arg0 + 0x50) == 0) {
+        if (__ptmf_test((s32)&arg0->f50) == 0) {
             temp_r0_3 = arg0->f60;
             switch (temp_r0_3) {
             case 7:
@@ -302,7 +303,7 @@ extern const f32 lbl_8057208C;
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x3E9:
-        if (__ptmf_test((s32)arg0 + 0x50) == 0) {
+        if (__ptmf_test((s32)&arg0->f50) == 0) {
             temp_r0_4 = arg0->f60;
             switch (temp_r0_4) {
             case 7:
@@ -335,7 +336,7 @@ extern const f32 lbl_8057208C;
         arg0->f4C = (s32) (arg0->f4C + 1);
         return;
     case 0x515:
-        if (__ptmf_test((s32)arg0 + 0x50) == 0) {
+        if (__ptmf_test((s32)&arg0->f50) == 0) {
             temp_r0_5 = arg0->f60;
             switch (temp_r0_5) {
             case 14:

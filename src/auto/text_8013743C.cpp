@@ -171,7 +171,7 @@ M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 M2C_UNK SlgUnit_ResumeAbk(s32, s32);
 M2C_UNK SlgUnit_PauseAbk(s32, s32);
 
-extern M2C_UNK gSlgMain;
+extern T_lbl_8056FF88 *gSlgMain;
 
 M2C_UNK SlgUnit_ctor(void *a);
 
@@ -262,7 +262,6 @@ M2C_UNK SlgUnitChar10007_OnMessage(s32 arg0, s32 arg1) {
 
 M2C_UNK fn_80137688(s32 arg0_) {
     typedef struct { s32 w[4]; } W4;
-    typedef struct { u8 p0[0xBC]; W4 fBC; } W4View;
     M2C_UNK SlgUnits_FindByCharId(void *, s32, s32);
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -315,7 +314,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
     arg0->fB0 = b0;
     SlgUnit_SaveTurnStartPos(arg0);
     SlgUnit_UpdateTransform(arg0);
-    pos = ((W4View *)arg0)->fBC;
+    pos = *(W4 *)&arg0->fBC; /* the position, copied as words */
     fn_801CAD48((void *)arg0, (void *)(&pos), (long)&arg0->f444, (long)&arg0->f434, (long)arg0->f404);
     SlgUnit_UpdateTransform(arg0);
     IzMtx_GetTrans(vec, arg0->f150);
@@ -375,13 +374,13 @@ M2C_UNK fn_80137688(s32 arg0_) {
 s32 fn_80137934(s32 arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FFBC *gSlgWork;
-    extern M2C_UNK gSlgMain;
+    extern T_lbl_8056FF88 *gSlgMain;
     s32 temp_r0;
     s32 temp_r3;
     T_lbl_8056FF88_f80 *var_r3;
 
-    if ((void *) gSlgMain != NULL) {
-        var_r3 = ((T_lbl_8056FF88 *)((void *) gSlgMain))->f80;
+    if (gSlgMain != NULL) {
+        var_r3 = gSlgMain->f80;
     } else {
         var_r3 = (T_lbl_8056FF88_f80 *)NULL;
     }

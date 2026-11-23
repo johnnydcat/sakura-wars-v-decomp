@@ -497,9 +497,9 @@ arg0->f44=0;}
 }
 #pragma pop
 
-void GnuEffectFile_Phase3Pre(s32 arg0) {
+void GnuEffectFile_Phase3Pre(GnuEffectFile *arg0) {
     M2C_UNK GnuParts_DrawRoot(s32);
-    GnuParts_DrawRoot(arg0 + 0x54);
+    GnuParts_DrawRoot((s32)arg0->f54);
 }
 
 void *GnuEffectParts_Create(GnuEffectFile *arg0, s32 arg1, s32 arg2) {

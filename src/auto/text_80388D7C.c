@@ -877,8 +877,8 @@ extern T_lbl_8056E558 lbl_8056E558;
         }
     }
     var_r21 = 0U;
-    var_r24 = (T_lbl_8056D8B8 *)(((u8 *)&lbl_8056D8B8));
-    var_r23 = (T_lbl_8056D8B8 *)(((u8 *)&lbl_8056D8B8));
+    var_r24 = &lbl_8056D8B8;
+    var_r23 = &lbl_8056D8B8;
     while (var_r21 < arg1) {
         temp_r22 = arg2->fC;
         temp_r0_2 = temp_r22->f78;
@@ -913,7 +913,7 @@ texDone:
     if (arg3 != 0) {
         var_r21_2 = (u16) arg3->f4;
         if (var_r21_2 != 0) {
-            var_r25 = (T_lbl_8056D8B8 *)(((u8 *)&lbl_8056D8B8));
+            var_r25 = &lbl_8056D8B8;
             var_r22 = 0U;
             do {
                 if (var_r21_2 & 0xF) {
@@ -934,7 +934,7 @@ texDone:
             } while (var_r21_2 != 0);
         }
         var_r5 = 0U;
-        var_r4 = (T_lbl_8056D8B8 *)(((u8 *)&lbl_8056D8B8));
+        var_r4 = &lbl_8056D8B8;
         while (var_r5 < (u32) lbl_8056D8B8.f0) {
             temp_r0_3 = arg3->f10;
             if (temp_r0_3 != 0) {

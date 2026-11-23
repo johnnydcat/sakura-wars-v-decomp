@@ -108,7 +108,7 @@ typedef struct T_fn_8001CB5C_arg1 {
     struct T_fn_8001CB5C_arg1 *f9C;
     u8 pA0[0x4];
     struct T_fn_8001CB5C_arg1 *fA4;
-    void *fA8;
+    struct T_fn_8001CB5C_arg1 *fA8; /* the object whose matrix the child follows */
 } T_fn_8001CB5C_arg1;
 typedef struct T_fn_8001CE78_cur {
     u32 f0;
@@ -152,7 +152,8 @@ struct T_fn_8001CE78_indexed_f94 { T_fn_8001CE78_indexed_f94_MEMBERS };
     u8 fA;
 struct T_fn_8001D034_entry { T_fn_8001D034_entry_MEMBERS };
 #define T_fn_8001D424_node_MEMBERS \
-    u8 p0[0x38]; \
+    u8 p0[0x8]; \
+    f32 f8[3][4]; /* the object's matrix */ \
     f32 f38; \
     f32 f3C; \
     f32 f40; \
@@ -723,7 +724,7 @@ void fn_8001CB5C(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) 
  M2C_UNK IzMtx_Copy(u32, u32);
  M2C_UNK IzMtx_Concat(s32, s32, s32);
  s32 AbkSprite_GetNodeMatrix(void *,s32,s32);
- void *matrix, *other; T_lbl_8056FDAC *data; T_fn_8001CB5C_arg1 *child;
+ void *matrix; T_fn_8001CB5C_arg1 *other; T_lbl_8056FDAC *data; T_fn_8001CB5C_arg1 *child;
  s32 type;
 
  while(arg1) {
@@ -754,7 +755,7 @@ void fn_8001CB5C(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) 
  } else {
 
  if((data->f0&0x200) && (other=child->fA8)!=0)
- fn_8001CB5C(arg0,child,(u8 *)other+8,arg3+1);
+ fn_8001CB5C(arg0,child,other->f8,arg3+1);
  else fn_8001CB5C(arg0,child,(u8 *)&arg1->f8,arg3+1);
  }
  } else fn_8001CB5C(arg0,child,arg2,arg3+1);
@@ -1109,7 +1110,7 @@ void AbkScene_Draw(AbkScene *arg0)
         x = node->f7C;
         lbl_803E50D8[3].u = x;
         lbl_803E50D8[3].v = y;
-        HyPrim_AddTexVertsMtx(lbl_803E50D8, 4, 4, ((u8 *) node) + 8);
+        HyPrim_AddTexVertsMtx(lbl_803E50D8, 4, 4, node->f8);
       }
 
       HyPrim_End();

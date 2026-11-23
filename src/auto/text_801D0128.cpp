@@ -615,14 +615,14 @@ void AdvCamera_ResolveCollisions(PosVelObj *self) {
     }
 }
 
-f32 AdvCamera_GetPosition(void *arg0)
+f32 AdvCamera_GetPosition(AdvCamera *arg0)
 {
   
   f32 new_var;
   f32 temp_f3;
-  new_var = *((f32 *) (((char *) arg0) + 0x9C));
-  temp_f3 = *((f32 *) (((char *) arg0) + 0xDC));
-  return 100.0f * ((new_var - temp_f3) / ((*((f32 *) (((char *) arg0) + 0xE0))) - temp_f3));
+  new_var = arg0->f9C;
+  temp_f3 = arg0->fDC;
+  return 100.0f * ((new_var - temp_f3) / (arg0->fE0 - temp_f3));
   if (arg0)
   {
   }

@@ -197,10 +197,10 @@ void *IzHeapArea_Alloc(s32 arg0,s32 size,s32 tag){
 if(!block){fail:return NULL;}
  next=(V_fn_8037D63C_next *)(((u8*)block->fC));if(next)next->f8=((u8*)block->f8);
  *link=((V_fn_8037D63C_link *)*link)->fC;
- alloc=((u8 *)block)+(((u32)block->f1C)-size)+0x30;
+ alloc=((u8 *)block)+(((u32)block->f1C)-size)+sizeof(BlockHead8037);
  rem=(u32)alloc%((u32)heap->f10);if(rem)alloc-=rem;
- alloc-=0x30;
- if(((u8 *)block)+0x60>=alloc){
+ alloc-=sizeof(BlockHead8037);
+ if(((u8 *)block)+2 * sizeof(BlockHead8037)>=alloc){
  block->f4=tag;block->f0|=0x80000000;alloc=((u8 *)block);
  block->f20=heap->f30++;
  block->f28=0;block->f2C=0;
@@ -213,10 +213,10 @@ if(!block){fail:return NULL;}
  vT_fn_8037D63C_block->f4=tag;vT_fn_8037D63C_block->f0=0x80485A49;vT_fn_8037D63C_block->f18_1=(u8 *)heap;
  vT_fn_8037D63C_block->f20=heap->f30++;
  vT_fn_8037D63C_block->f28=0;vT_fn_8037D63C_block->f2C=0;
- vT_fn_8037D63C_block->f1C_1=(u32)(((u8 *)block)+((u32)block->f1C)+0x30)-(u32)(alloc+0x30);
+ vT_fn_8037D63C_block->f1C_1=(u32)(((u8 *)block)+((u32)block->f1C)+sizeof(BlockHead8037))-(u32)(alloc+sizeof(BlockHead8037));
  next=(V_fn_8037D63C_next *)(((u8*)block->f14));vT_fn_8037D63C_block->f14_1=((u8 *)next);if(next)next->f10=alloc;
  vT_fn_8037D63C_block->f10_1=((u8 *)block);block->f14_1=alloc;
- block->f1C_1=alloc-(((u8 *)block)+0x30);
+ block->f1C_1=alloc-(((u8 *)block)+sizeof(BlockHead8037));
  next=(V_fn_8037D63C_next *)(((u8*)heap->f1C));vT_fn_8037D63C_block->fC_1=((u8 *)next);if(next)next->f8=alloc;
  heap_s->f1C=alloc;vT_fn_8037D63C_block->f8=NULL;
  }
@@ -225,7 +225,7 @@ if(!block){fail:return NULL;}
  block->fC_1=((u8 *)freeNext);if(freeNext)(freeNext)->f8_1=((u8 *)block);*freeLink=((u8 *)block);
  heap_s->f20++;heap_s->f24++;
  }
- return alloc+0x30;
+ return alloc+sizeof(BlockHead8037);
 }
 
 void IzHeapArea_Free(void *arg0, s32 arg1) {
@@ -243,7 +243,7 @@ void IzHeapArea_Free(void *arg0, s32 arg1) {
         IzInfo(lbl_803DA3E8.s49, arg1);
         return;
     }
-    node = (T_fn_8037D88C_node *)((u8 *)arg0 - 0x30);
+    node = (T_fn_8037D88C_node *)((u8 *)arg0 - sizeof(BlockHead8037));
     magic = node->f0;
     heap = (T_fn_8037D88C_node_f18 *)(((u8 *)node->f18));
     if (magic != 0x80485A49) {
@@ -282,7 +282,7 @@ unlinked:
         if (block != NULL) {
             block->f10 = node;
         }
-        node->f1C = (u32)(((u8 *)next) + next->f1C + 0x30) - (u32)(((u8 *)node) + 0x30);
+        node->f1C = (u32)(((u8 *)next) + next->f1C + sizeof(BlockHead8037)) - (u32)(((u8 *)node) + sizeof(BlockHead8037));
         next->f0 = 0;
         heap->f28--;
         heap->f20--;
@@ -304,7 +304,7 @@ unlinked:
         if (block != NULL) {
             block->f10 = next;
         }
-        next->f1C = (u32)(((u8 *)node) + node->f1C + 0x30) - (u32)(((u8 *)next) + 0x30);
+        next->f1C = (u32)(((u8 *)node) + node->f1C + sizeof(BlockHead8037)) - (u32)(((u8 *)next) + sizeof(BlockHead8037));
         node->f0 = 0;
         node = next;
         heap->f28--;
@@ -469,7 +469,7 @@ s32 IzHeapArea_GetFirstBlock(s32 arg0, s32 arg1) {
     }
     node = node->f1C;
     if (node != NULL) {
-        return (s32)node + 0x30;
+        return (s32)node + sizeof(BlockHead8037);
     }
     return 0;
 }
@@ -495,7 +495,7 @@ s32 IzHeapBlock_GetNext(T_fn_8037DE9C_arg0 *arg0, s32 arg1) {
 ok:
     temp_r3 = arg0[-1].fC;
     if (temp_r3 != NULL) {
-        return (s32)temp_r3 + 0x30;
+        return (s32)temp_r3 + sizeof(BlockHead8037);
     }
     return 0;
 }
@@ -520,12 +520,12 @@ void *IzSysAlloc(s32 arg0, s32 arg1, s32 arg2) {
     u32 var_r30;
     u32 temp_r0;
 
-    temp_r3 = GnkMalloc(arg0 + arg1 + 0x30);
+    temp_r3 = GnkMalloc(arg0 + arg1 + sizeof(BlockHead8037));
     if (temp_r3 == 0) {
         return NULL;
     }
     var_r30 = temp_r3 + arg1;
-    var_r30 += 0x30;
+    var_r30 += sizeof(BlockHead8037);
     temp_r0 = var_r30 % (u32)arg1;
     if (temp_r0 != 0) {
         var_r30 -= temp_r0;

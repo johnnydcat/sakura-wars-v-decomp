@@ -41,12 +41,17 @@ typedef struct S800DF8D8 { S800DF8D8_MEMBERS } S800DF8D8;
     s32 f60; \
     s32 f64; \
     s32 f68; \
-    s32 f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    s32 f80; \
+    union { \
+        S800DF8D8 f6C_o; /* built by fn_800DF938, destroyed by fn_800DF958 */ \
+        struct { \
+            s32 f6C; \
+            s32 f70; \
+            s32 f74; \
+            s32 f78; \
+            s32 f7C; \
+            s32 f80; \
+        }; \
+    }; \
     S800DF8D8 f84[5]; \
     s32 fFC;
 typedef struct SysTrustChart { Obj803EDB70_MEMBERS } SysTrustChart;
@@ -63,7 +68,8 @@ struct T_SysTrustChart_ctor_e { T_SysTrustChart_ctor_e_MEMBERS };
     u32 f4;
 struct T_800DF8CC_2 { T_800DF8CC_2_MEMBERS };
 extern const s32 lbl_803BA698[];
-extern const u8 lbl_803BA6AC[];
+typedef struct StrPool_803BA6AC { char s0[0xE]; char sE[0xF]; char s1D[0xF]; } StrPool_803BA6AC;
+extern const StrPool_803BA6AC lbl_803BA6AC;
 
 extern u8 lbl_803B9758[];
 
@@ -231,8 +237,8 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
 
     GnkTask_ctor2(arg0, (s32)arg1);
     self->f10 = SysTrustChart_vtbl;
-    fn_800DF938((S800DF8D8 *)(obj + 0x6C), (void *)(SysTrustChart_vtbl));
-    __construct_array(obj + 0x84, fn_800DF8D8, fn_800DF8F8, 0x18, 5);
+    fn_800DF938(&self->f6C_o, (void *)(SysTrustChart_vtbl));
+    __construct_array(self->f84, fn_800DF8D8, fn_800DF8F8, sizeof(S800DF8D8), 5);
     self->f4 = 0;
     self->f34 = 0;
     self->f38 = 0;
@@ -306,8 +312,8 @@ if(((void *)arg0->f48)) {
 GnkBufferHeapFree(((void *)arg0->f48));
 arg0->f48=0;
 }
-__destroy_arr(arg0->f84,fn_800DF8F8,0x18,5);
-fn_800DF958(&arg0->f6C,-1);
+__destroy_arr(arg0->f84,fn_800DF8F8,sizeof(S800DF8D8),5);
+fn_800DF958(&arg0->f6C_o,-1);
 GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
 }
@@ -407,7 +413,7 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
     switch (((u32)arg0->f34)) {
     case 0:
         p = (IzFile *)GnkTask_New(0x80);
-        if (p) p = (IzFile *)SysDiamantePlayer_ctor(p, arg0, arg0->f4C, (const char *)lbl_803BA6AC, (const char *)lbl_803BA6AC + 0xE, 2);
+        if (p) p = (IzFile *)SysDiamantePlayer_ctor(p, arg0, arg0->f4C, lbl_803BA6AC.s0, lbl_803BA6AC.sE, 2);
         arg0->f54 = (s32)(p);
         arg0->f34 = 1;
     case 1:
@@ -416,7 +422,7 @@ void SysTrustChart_Phase2Pre(SysTrustChart *arg0) {
         arg0->f58 = p->f64;
         if (((DelObjC *)arg0->f40)) { delete ((DelObjC *)arg0->f40); arg0->f40 = 0; }
         p = (IzFile *)GnkNew(0x10);
-        if (p) p = (IzFile *)IzFile_ctor(p, (const char *)lbl_803BA6AC, (s32)(lbl_803BA6AC + 0x1D), 0);
+        if (p) p = (IzFile *)IzFile_ctor(p, lbl_803BA6AC.s0, (s32)lbl_803BA6AC.s1D, 0);
         arg0->f40 = p;
         if (IzFile_IsError(p) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0xB; break; }
         IzFile_Open(arg0->f40);
@@ -607,10 +613,6 @@ void SysTrustChart_Phase3Pre(void) {
 extern const s32 lbl_803BA698[5] = {
     2, 3, 4, 5, 6
 };
-extern const u8 lbl_803BA6AC[44] = {
-    0x64, 0x65, 0x66, 0x2B, 0x49, 0x46, 0x2F, 0x45, 0x43, 0x41, 0x54, 0x43, 0x48, 0, 0x74, 0x72,
-    0x75, 0x73, 0x74, 0x63, 0x68, 0x61, 0x72, 0x74, 0x2E, 0x64, 0x69, 0x61, 0, 0x74, 0x63, 0x76,
-    0x72, 0x2E, 0x62, 0x69, 0x6E, 0, 0, 0, 0, 0, 0, 0
-};
+extern const StrPool_803BA6AC lbl_803BA6AC = { "def+IF/ECATCH", "trustchart.dia", "tcvr.bin" };
 
 } /* extern "C" */

@@ -24,6 +24,15 @@ typedef struct T_fn_80241484_arg0 T_fn_80241484_arg0;
     u8 p0[0x1]; \
     s8 f1;
 struct T_fn_80241484_arg0 { T_fn_80241484_arg0_MEMBERS };
+/* MfCiWork: the work area lbl_8045AB98 (0x9F8 bytes, its words split over the .bss symbols lbl_8045AB98 /
+   lbl_8045AB9C): the error callback, its argument, the error message buffer and the 40 memory-file handles */
+typedef struct MfCiWork {
+    void (*cb)(s32, u8 *, s32);
+    s32 cbarg;
+    u8 msg[0x12C];
+    u8 p134[0x4];
+    Obj80411F50 slots[40];
+} MfCiWork;
 /* .bss of this file (0x8045AB98-0x8045B590), in ROM order */
 s32 lbl_8045AB98[1] = {0};
 s32 lbl_8045AB9C[0x27D] = {0};
@@ -136,14 +145,14 @@ s32 mfCiGetFileSize(u8 *arg0) {
     void (*cb)(s32, u8 *, s32);
     s32 result;
     u8 *p;
-    s32 *base;
+    MfCiWork *base;
 
-    base = lbl_8045AB98;
+    base = (MfCiWork *)lbl_8045AB98;
     if (strlen((s8 *) arg0) >= 0x12) {
-        fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4.s0, arg0, 0x12);
-        cb = (void (*)(s32, u8 *, s32)) base[0];
+        fn_80249940((s32) base->msg, 0x12C, (s32) lbl_803CD9D4.s0, arg0, 0x12);
+        cb = base->cb;
         if (cb != NULL) {
-            cb(base[1], (u8 *) (base + 2), 0);
+            cb(base->cbarg, base->msg, 0);
         }
     }
     p = arg0;
@@ -169,40 +178,40 @@ u8 *end;
 Obj80411F50 *slot,*slots;
 s32 i;
 Obj80411F50 *p;
-s32 *base;
+MfCiWork *base;
 s32 block,parsed;
 void (*cb)(s32,u8 *,s32);
 u8 *msg;
-base=lbl_8045AB98;
+base=(MfCiWork *)lbl_8045AB98;
 if(!arg0) {
-cb=(void(*)(s32,u8 *,s32))base[0];
+cb=base->cb;
 msg=lbl_803CD9D4.s3E;
-if(cb) cb(base[1],msg,0);
+if(cb) cb(base->cbarg,msg,0);
 return 0;
 }
 if(arg2) {
-cb=(void(*)(s32,u8 *,s32))base[0];
+cb=base->cb;
 msg=lbl_803CD9D4.s61;
-if(cb) cb(base[1],msg,0);
+if(cb) cb(base->cbarg,msg,0);
 return 0;
 }
 slot=0;
-p=(Obj80411F50 *)((u8*)base+0x138);
+p=base->slots;
 for(i=0;i<40;p++,i++) {
-if((s8)p->f0==0) {i*=0x38; slots=(Obj80411F50 *)((u8*)base+0x138); slot=(Obj80411F50 *)((u8 *)slots+i); break;}
+if((s8)p->f0==0) {i*=sizeof(Obj80411F50); slots=base->slots; slot=(Obj80411F50 *)((u8 *)slots+i); break;}
 }
 if(!slot) {
-cb=(void(*)(s32,u8 *,s32))base[0];
+cb=base->cb;
 msg=lbl_803CD9D4.s84;
-if(cb) cb(base[1],msg,0);
+if(cb) cb(base->cbarg,msg,0);
 return 0;
 }
 fn_80249918(slot->f1C,0x12,arg0);
 slot->f4=0x800;
 if(strlen((s8*)slot->f1C)>=0x12) {
-fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4.s0,slot->f1C,0x12);
-cb=(void(*)(s32,u8 *,s32))base[0];
-if(cb) cb(base[1],(u8*)base+8,0);
+fn_80249940((s32)base->msg,0x12C,(s32)lbl_803CD9D4.s0,slot->f1C,0x12);
+cb=base->cb;
+if(cb) cb(base->cbarg,base->msg,0);
 }
 end=slot->f1C;
 fn_80240C2C(end,&end,16);
@@ -226,13 +235,11 @@ void mfCiClose(Obj80411F50 *arg0) {
     M2C_UNK fn_80244D70();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void (*cb)(s32, u8 *, s32);
-    u8 *base;
     u8 *msg;
 
     if (arg0 != NULL) {
         if (arg0 == NULL) {
-            base = lbl_803CD9D4.s0;
-            msg = base + 0xB4;
+            msg = lbl_803CD9D4.sB4;
             cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
             if (cb != NULL) {
                 cb(lbl_8045AB9C[0], msg, 0);
@@ -253,10 +260,10 @@ s32 mfCiSeek(Obj80411F50 *arg0, s32 arg1, s32 arg2) {
 extern Str803CD9D4 lbl_803CD9D4;
 M2C_UNK fn_80244D08(); M2C_UNK fn_80244D70();
 void (*cb)(s32,u8 *,s32);
-u8 *base; u8 *msg;
+u8 *msg;
 s32 limit; s32 value;
 if(arg0 == NULL) {
-base=lbl_803CD9D4.s0; msg=base+0xCC;
+msg = lbl_803CD9D4.sCC;
 cb=(void (*)(s32,u8 *,s32))lbl_8045AB98[0];
 if(cb != NULL) cb(lbl_8045AB9C[0],msg,0);
 return 0;
@@ -276,12 +283,10 @@ return arg0->f10;
 s32 mfCiTell(Obj80411F50 *arg0) {
     extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
-    u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4.s0;
-        msg = base + 0xE5;
+        msg = lbl_803CD9D4.sE5;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
             cb(lbl_8045AB9C[0], msg, 0);
@@ -301,7 +306,7 @@ void fn_80249940(s32,s32,s32,...);
 M2C_UNK memcpy(); M2C_UNK memset();
 s32 size;
 u8 *end;
-s32 *base=lbl_8045AB98;
+MfCiWork *base=(MfCiWork *)lbl_8045AB98;
 void (*cb)(s32,u8*,void*);
 u8 *msg;
 s32 count,block,bytes,offset,addr,n,remain;
@@ -309,16 +314,16 @@ s32 transferred,position,completed;
 CriMemoryFile41178 *arg0=a0;
 s32 arg2=a2;
 if(!arg0) {
-cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4.sFE;
-if(cb) cb(base[1],msg,0);return 0;
+cb=(void(*)(s32,u8*,void*))base->cb;msg=lbl_803CD9D4.sFE;
+if(cb) cb(base->cbarg,msg,0);return 0;
 }
 if(arg1<0) {
-cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4.s117;
-if(cb) cb(base[1],msg,arg0);return 0;
+cb=(void(*)(s32,u8*,void*))base->cb;msg=lbl_803CD9D4.s117;
+if(cb) cb(base->cbarg,msg,arg0);return 0;
 }
 if(!arg2) {
-cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4.s136;
-if(cb) cb(base[1],msg,arg0);return 0;
+cb=(void(*)(s32,u8*,void*))base->cb;msg=lbl_803CD9D4.s136;
+if(cb) cb(base->cbarg,msg,arg0);return 0;
 }
 if(!arg1) {arg0->state=1;return 0;}
 if((s32)arg0->state==2) return 0;
@@ -335,9 +340,9 @@ arg0->offset=offset;
 arg0->bytes=bytes;
 arg0->state=2;
 if(strlen((s8*)arg0->name)>=0x12) {
-fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4.s0,arg0->name,0x12);
-cb=(void(*)(s32,u8*,void*))base[0];
-if(cb) cb(base[1],(u8*)base+8,0);
+fn_80249940((s32)base->msg,0x12C,(s32)lbl_803CD9D4.s0,arg0->name,0x12);
+cb=(void(*)(s32,u8*,void*))base->cb;
+if(cb) cb(base->cbarg,base->msg,0);
 }
 end=arg0->name;
 addr=fn_80240C2C(end,&end,16);
@@ -366,12 +371,10 @@ void mfCiStopTr(Obj80411F50 *arg0) {
     M2C_UNK fn_80244D08();
     M2C_UNK fn_80244D70();
     void (*cb)(s32, u8 *, s32);
-    u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4.s0;
-        msg = base + 0xB4;
+        msg = lbl_803CD9D4.sB4;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
             cb(lbl_8045AB9C[0], msg, 0);
@@ -386,12 +389,10 @@ void mfCiStopTr(Obj80411F50 *arg0) {
 s32 mfCiGetStat(T_fn_80241484_arg0 *arg0) {
     extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
-    u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4.s0;
-        msg = base + 0xB4;
+        msg = lbl_803CD9D4.sB4;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
             cb(lbl_8045AB9C[0], msg, 0);
@@ -404,12 +405,10 @@ s32 mfCiGetStat(T_fn_80241484_arg0 *arg0) {
 s32 mfCiGetSctLen(Obj80411F50 *arg0) {
     extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
-    u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4.s0;
-        msg = base + 0x158;
+        msg = lbl_803CD9D4.s158;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
             cb(lbl_8045AB9C[0], msg, 0);
@@ -422,15 +421,13 @@ s32 mfCiGetSctLen(Obj80411F50 *arg0) {
 void mfCiSetSctLen(Obj80411F50 *arg0, s32 arg1) {
     extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
-    u8 *base;
     u8 *msg;
     s32 old;
     s32 count;
     s32 size;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4.s0;
-        msg = base + 0x170;
+        msg = lbl_803CD9D4.s170;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
             cb(lbl_8045AB9C[0], msg, 0);
@@ -451,12 +448,10 @@ void mfCiSetSctLen(Obj80411F50 *arg0, s32 arg1) {
 s32 mfCiGetNumTr(Obj80411F50 *arg0) {
     extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
-    u8 *base;
     u8 *msg;
 
     if (arg0 == NULL) {
-        base = lbl_803CD9D4.s0;
-        msg = base + 0xB4;
+        msg = lbl_803CD9D4.sB4;
         cb = (void (*)(s32, u8 *, s32)) lbl_8045AB98[0];
         if (cb != NULL) {
             cb(lbl_8045AB9C[0], msg, 0);
@@ -466,22 +461,22 @@ s32 mfCiGetNumTr(Obj80411F50 *arg0) {
     return arg0->f14;
 }
 
-static inline s32 CriGetRuntimeValue_802415C0(s32 *base, Obj80411F50 *arg0) {
+static inline s32 CriGetRuntimeValue_802415C0(MfCiWork *base, Obj80411F50 *arg0) {
     extern Str803CD9D4 lbl_803CD9D4;
     void (*cb)(s32, u8 *, s32);
     u8 *msg;
 
     if (arg0 == NULL) {
         msg = lbl_803CD9D4.sB4;
-        cb = (void (*)(s32, u8 *, s32)) base[0];
+        cb = base->cb;
         if (cb != NULL) {
-            cb(base[1], msg, 0);
+            cb(base->cbarg, msg, 0);
         }
         return 0;
     }
     return arg0->f14;
 }
-static inline s32 CriParseHex_80240CB8(s32 *base, u8 *arg0) {
+static inline s32 CriParseHex_80240CB8(MfCiWork *base, u8 *arg0) {
     extern Str803CD9D4 lbl_803CD9D4;
     u32 strlen(s8 *);
     void fn_80249940(s32, s32, s32, ...);
@@ -490,10 +485,10 @@ static inline s32 CriParseHex_80240CB8(s32 *base, u8 *arg0) {
     u8 *p;
 
     if (strlen((s8 *) arg0) >= 0x12) {
-        fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4.s0, arg0, 0x12);
-        cb = (void (*)(s32, u8 *, s32)) base[0];
+        fn_80249940((s32) base->msg, 0x12C, (s32) lbl_803CD9D4.s0, arg0, 0x12);
+        cb = base->cb;
         if (cb != NULL) {
-            cb(base[1], (u8 *) (base + 2), 0);
+            cb(base->cbarg, base->msg, 0);
         }
     }
     p = arg0;
@@ -508,7 +503,7 @@ static inline s32 CriParseHex_80240CB8(s32 *base, u8 *arg0) {
 }
 
 s32 mfCiOptFn(Obj80411F50 *arg0, s32 arg1) {
-    s32 *base = lbl_8045AB98;
+    MfCiWork *base = (MfCiWork *)lbl_8045AB98;
     if (arg0 == NULL) {
         return 0;
     }

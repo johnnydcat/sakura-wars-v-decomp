@@ -1,5 +1,6 @@
 /* Functions from 0x80102CBC to 0x80104418, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "local/offsetof.h"
 #include "cls/GameState.h"
 #include "cls/SlgUnit.h"
 #include "cls/SlgUnitStateBase.h"
@@ -1049,27 +1050,27 @@ M2C_UNK SlgUnitIwaBStateAtkSpecial_dtor(void *arg0, s32 arg1) {
 
 void SlgUnitIwaB_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitIwaB_dtor(void *, s32);
-    SlgUnitIwaB_dtor((char *)arg0 - 0x34, arg1);
+    SlgUnitIwaB_dtor((char *)(arg0 - offsetof(SlgUnitIwaB, f34)), arg1);
 }
 
 void SlgUnitIwaB_OnMessageThunk(s32 arg0) {
     void SlgUnitIwaB_OnMessage(SlgUnitIwaB *arg0, s32 arg1);
-    ((void (*)(s32))SlgUnitIwaB_OnMessage)(arg0 - 0x34);
+    ((void (*)(s32))SlgUnitIwaB_OnMessage)(arg0 - offsetof(SlgUnitIwaB, f34));
 }
 
 void SlgUnitIwaBStateAtkNormal_dtorThunk(s32 arg0) {
     M2C_UNK SlgUnitIwaBStateAtkNormal_dtor(void *arg0, s32 arg1);
-    ((M2C_UNK (*)(s32))SlgUnitIwaBStateAtkNormal_dtor)(arg0 - 0x34);
+    ((M2C_UNK (*)(s32))SlgUnitIwaBStateAtkNormal_dtor)(arg0 - offsetof(SlgUnitIwaBStateAtkNormal, f34));
 }
 
 void SlgUnitIwaBStateAtkNormal_OnMessageThunk(s32 arg0, s32 arg1) {
     void SlgUnitIwaBStateAtkNormal_OnMessage(void *, s32);
-    SlgUnitIwaBStateAtkNormal_OnMessage((char *) arg0 - 0x34, arg1);
+    SlgUnitIwaBStateAtkNormal_OnMessage((char *)(arg0 - offsetof(SlgUnitIwaBStateAtkNormal, f34)), arg1);
 }
 
 void SlgUnitIwaBStateAtkSpecial_dtorThunk(s32 arg0, s32 arg1) {
     M2C_UNK SlgUnitIwaBStateAtkSpecial_dtor(void *, s32);
-    SlgUnitIwaBStateAtkSpecial_dtor((void *)(arg0 - 0x34), arg1);
+    SlgUnitIwaBStateAtkSpecial_dtor((void *)(arg0 - offsetof(SlgUnitIwaBStateAtkSpecial, f34)), arg1);
 }
 
 void SlgUnitIwaC_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

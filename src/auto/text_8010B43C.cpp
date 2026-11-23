@@ -15,6 +15,8 @@ typedef struct SlgUnitYubiroboThinker {
     u8 p0[0x34];
     u8 f34[0x18];
     struct Obj803FB838_f4C *f4C;
+    u8 p50[0x10];
+    s32 f60[16]; /* per think kind: disabled (SlgThinkCtrl_IsThinkEnabled) */
 } SlgUnitYubiroboThinker;
 /* SlgUnitYubiroboStateAtkNormal: vtable SlgUnitYubiroboStateAtkNormal_vtbl (auto/text_8010B43C.c) */
 typedef struct SlgUnitYubiroboStateAtkNormal {
@@ -52,7 +54,6 @@ typedef struct Obj803FB838_f4C Obj803FB838_f4C;
 typedef struct Obj80406808_f46C Obj80406808_f46C;
 typedef struct T_lbl_8056FFBC_f6C T_lbl_8056FFBC_f6C;
 typedef struct T_fn_8010BA78_obj T_fn_8010BA78_obj;
-typedef struct T_fn_8010BFFC_temp_r31 T_fn_8010BFFC_temp_r31;
 #define Obj803FB980_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
@@ -123,10 +124,6 @@ struct T_lbl_8056FFBC_f6C { T_lbl_8056FFBC_f6C_MEMBERS };
     u8 p98[0x14]; \
     u32 fAC;
 struct T_fn_8010BA78_obj { T_fn_8010BA78_obj_MEMBERS };
-#define T_fn_8010BFFC_temp_r31_MEMBERS \
-    u8 p0[0xE8]; \
-    s32 fE8;
-struct T_fn_8010BFFC_temp_r31 { T_fn_8010BFFC_temp_r31_MEMBERS };
 extern const f32 lbl_80572758;
 extern const f32 lbl_8057275C;
 extern const f32 lbl_80572760;
@@ -612,6 +609,7 @@ void SlgUnitYubiroboStateAtkNormal2_OnMessage(SlgUnitYubiroboStateAtkNormal2 *ar
  GnuMdlInfo_entry *q;
  u32 index;
  s32 id;
+ SlgUnit *unit;
  if((u32)(arg1-0x2C)<=2) {
  SlgUnit_DeleteAbk((s32)arg0->f4C,100000);
  node=arg0->f4C;
@@ -626,9 +624,9 @@ void SlgUnitYubiroboStateAtkNormal2_OnMessage(SlgUnitYubiroboStateAtkNormal2 *ar
  node=(SlgUnitYubiroboStateAtkNormal2 *)SlgUnit_CreateAbkFromDesc(arg0->f4C,id,100000,1);
  if(node) {
  fn_801B4074((s32)arg0->f4C,node->fEC,arg0->f60*10+300,1);
- arg0=arg0->f4C;
- SlgUnit_UpdateTransform(arg0);
- IzMtx_Copy(node->f114,(u8*)arg0+0x150);
+ unit=(SlgUnit *)arg0->f4C;
+ SlgUnit_UpdateTransform(unit);
+ IzMtx_Copy(node->f114,unit->f150);
  node->fE8|=2;
  }
  }
@@ -737,20 +735,20 @@ void SlgUnitYubiroboStateAtkNormal_Phase1Pre(SlgUnitYubiroboStateAtkNormal *arg0
 M2C_UNK SlgUnit_DeleteAllAbk(s32);
 
 void SlgUnitYubiroboStateAtkNormal_OnMessage(SlgUnitYubiroboStateAtkNormal *arg0, s32 arg1) {
-    T_fn_8010BFFC_temp_r31 *temp_r31;
-    void *temp_r30;
+    SlgUnit *temp_r31;
+    SlgUnit *temp_r30;
 
     if (arg1 == 0x2C) {
         arg0->f4C->m801BE074(0x19, 1, -1);
         arg0->f68 = lbl_80572778;
         SlgUnit_DeleteAllAbk((s32)arg0->f4C);
         SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x44, 1, -1);
-        temp_r31 = (T_fn_8010BFFC_temp_r31 *)SlgUnit_FindFirstAbk((s32)arg0->f4C, 0x44);
+        temp_r31 = (SlgUnit *)SlgUnit_FindFirstAbk((s32)arg0->f4C, 0x44);
         if (temp_r31 != NULL) {
-            temp_r30 = (void *)arg0->f4C;
+            temp_r30 = (SlgUnit *)arg0->f4C;
             Actor_CallC8D28(temp_r30);
-            IzMtx_Copy((u8 *) temp_r31 + 0x114, (u8 *) temp_r30 + 0x150);
-            temp_r31->fE8 |= 2;
+            IzMtx_Copy(temp_r31->f114_m, temp_r30->f150);
+            temp_r31->fE8_u |= 2;
         }
     }
 }
@@ -772,15 +770,11 @@ M2C_UNK fn_8010C0B4(SlgUnitYubiroboStateAtkNormal *arg0) {
     }
 }
 
-typedef struct V_fn_8010C13C_arg0_arg1_2 {
-    u8 p0[0x60];
-    s32 f60;
-} V_fn_8010C13C_arg0_arg1_2;
 s32 SlgUnitYubiroboThinker_IsThinkEnabled(SlgUnitYubiroboThinker *arg0, s32 arg1) {
 s32 SlgThinkCtrl_IsThinkEnabled(void *, s32);
 switch(arg1) {
 case 3: if(arg0->f4C->fAC&2) return 0; break;
-case 10: return !(arg0->f4C->fAC&2) ? 0 : ((V_fn_8010C13C_arg0_arg1_2 *)((u8 *)arg0+(arg1<<2)))->f60<=0;
+case 10: return !(arg0->f4C->fAC&2) ? 0 : arg0->f60[arg1]<=0;
 }
 return SlgThinkCtrl_IsThinkEnabled(arg0,arg1);
 }

@@ -149,9 +149,11 @@ typedef struct T_lbl_8056FFBC {
     u8 f228[0x18C];
     u32 f3B4;
 } T_lbl_8056FFBC;
+/* Model801B447C: an entry of the stage's model table (T_lbl_8056FFBC_f64.f38): f294 the grid footprint SlgGrid_FindFreePos takes */
+typedef struct Model801B447C { u8 p0[0x294]; u8 f294[0x10]; } Model801B447C;
 #define T_lbl_8056FFBC_f64_MEMBERS \
     u8 p0[0x38]; \
-    void *f38; \
+    struct Model801B447C **f38; \
     u32 f3C;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
 #define T_fn_801B4C0C_p_MEMBERS \
@@ -217,7 +219,7 @@ f32 IzFRand(f32);
 s32 fn_801B447C(S801B447C *arg0,T801B447C_arg1 *arg1,Vec4Copy *out,const Vec4Copy *pos){
 s32 fn_801C113C(void*);s32 fn_801CB5FC(void*,s32,void*,s32,s32,s32);f32 IzVecDistance(void*,void*);
 extern S8019C7D0 *gSlgMain;
-Vec4Copy proposed,saved;f32 w,z,y,x,radius1,radius0;u32 d,c,b,a;void *obj; void *mgr; T_lbl_8056FFBC_f64 *table; void *model; T801B447C_other *other;void **list;u32 index,i;s32 result;
+Vec4Copy proposed,saved;f32 w,z,y,x,radius1,radius0;u32 d,c,b,a;void *obj; void *mgr; T_lbl_8056FFBC_f64 *table; Model801B447C **models; Model801B447C *model; T801B447C_other *other;void **list;u32 index,i;s32 result;
 a=pos->xi;b=pos->yi;c=pos->zi;d=pos->wi;
 proposed.xi=a;proposed.yi=b;proposed.zi=c;proposed.wi=d;
 if(!fn_801CB5FC(arg0,arg1->f454,&proposed,0,0,0))return 0;
@@ -232,9 +234,9 @@ SlgUnit_UpdateTransform(arg0);
 index=fn_801C113C(arg1);
 table=gSlgWork->f64;
 index=arg0->f240->f8[index];
-model=table->f38;
-if(!model||index>=table->f3C)model=0;else model=((void**)model)[index];
-result=SlgGrid_FindFreePos(obj,&proposed,(u8*)model+0x294,(void*)pos,0,arg1->f45C,1.10000002f);
+models=table->f38;
+if(!models||index>=table->f3C)model=0;else model=models[index];
+result=SlgGrid_FindFreePos(obj,&proposed,model->f294,(void*)pos,0,arg1->f45C,1.10000002f);
 x=saved.x;y=saved.y;z=saved.z;w=saved.w;
 arg0->fBC=x;arg0->fC0=y;arg0->fC4=z;arg0->fC8=w;
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;

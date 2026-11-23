@@ -54,7 +54,7 @@ void SlgUnit_BroadcastMessageThunk(s32 arg0);
 s32 SlgUnit_ResumeChar(void);
 s32 SlgUnit_CreateThinker(void);
 void SlgUnitChar10010_Kill(s32 arg0);
-void SlgUnitChar10010_Phase2Pre(void *arg0);
+void SlgUnitChar10010_Phase2Pre(SlgUnit *arg0);
 void * SlgUnitChar10010_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void SlgUnitChar10010_OnMessage(SlgUnitChar10010 *arg0,s32 arg1);
 void SlgUnitChar10010StateDestroy_Phase1Pre(SlgUnitChar10010StateDestroy *arg0);
@@ -187,13 +187,13 @@ void SlgUnitChar10010_Kill(s32 arg0) {
     SlgUnit_Kill(arg0);
 }
 
-void SlgUnitChar10010_Phase2Pre(void *arg0) {
+void SlgUnitChar10010_Phase2Pre(SlgUnit *arg0) {
     M2C_UNK SlgUnit_UpdateTransform(void *);
     M2C_UNK SlgUnit_SetAbkMatrix(void *, s32, void *);
     M2C_UNK IzTask_Phase2Pre(void *);
 
     SlgUnit_UpdateTransform(arg0);
-    SlgUnit_SetAbkMatrix(arg0, 0x186A0, (char *)arg0 + 0x150);
+    SlgUnit_SetAbkMatrix(arg0, 0x186A0, arg0->f150);
     IzTask_Phase2Pre(arg0);
 }
 

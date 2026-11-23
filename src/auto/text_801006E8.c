@@ -7,6 +7,7 @@ typedef struct S_fn_80100EFC_arg0 {
     char f2E0[0x4];
 } S_fn_80100EFC_arg0;
 #include "cls/SlgFreeCursorUnit.h"
+#include "cls/S801A67E0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* SlgUnitGaran1005StateAtkNormal: vtable SlgUnitGaran1005StateAtkNormal_vtbl (auto/text_801006E8.c); ctor/dtor SlgUnitGaran1005StateAtkNormal_ctor; alloc size 0x104 */
 #define Obj803FA0F0_MEMBERS \
@@ -73,12 +74,14 @@ struct Obj803FA14C_f46C { Obj803FA14C_f46C_MEMBERS };
     u8 p0[0x21C]; \
     struct GnuMdlInfo *f21C; \
     u8 p220[0x18]; \
-    s32 f238;
+    struct S801A67E0_f238 *f238;
 struct Obj803FA0F0_f4C { Obj803FA0F0_f4C_MEMBERS };
 typedef struct T_lbl_8056FFBC_f60 {
     u8 p0[0x48];
     u8 f48[0xAC];
     u32 fF4;
+    u8 pF8[0xC];
+    u8 f104[0xC]; /* the transform CollQuery_Begin takes */
 } T_lbl_8056FFBC_f60;
 #define T_fn_80100944_vec_MEMBERS \
     s32 f0; \
@@ -116,9 +119,11 @@ struct T_fn_80100C9C_obj { T_fn_80100C9C_obj_MEMBERS };
 #define T_fn_80100D98_work_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
-    u8 p20[0x3C]; \
+    u8 p20[0x8]; \
+    u8 f28[0x34]; /* the bounds (CollCalcBounds) */ \
     s16 f5C; \
-    s16 f5E;
+    s16 f5E; \
+    u8 p60[0x4];
 struct T_fn_80100D98_work { T_fn_80100D98_work_MEMBERS };
 
 extern void *SlgUnitGaran1005StateAtkNormal_vtbl[];
@@ -372,7 +377,7 @@ M2C_UNK SlgUnitGaran1005StateAtkNormal_ctor(SlgUnitGaran1005StateAtkNormal *arg0
         }
     }
     SlgUnit_CreateAbkFromDesc(arg0->f4C, var_r4, -1, 0);
-    arg0->fF8 = GnuValue_GetFloat(arg0->f4C->f238 + 0x7AC);
+    arg0->fF8 = GnuValue_GetFloat((s32)arg0->f4C->f238->f7AC[0]);
     temp_f2 = arg0->fF8;
     arg0->fFC = temp_f2 / lbl_80572568;
     arg0->f100 = 0;
@@ -511,10 +516,9 @@ s32 SlgUnitGaran1005_CheckMapHit(void *arg0, SlgFreeCursorUnit *arg1) {
     s32 sp8[5];
     Blob24 info;
     Blob24 tmp;
-    s32 work[25];
+    T_fn_80100D98_work work;
     T_lbl_8056FFBC_f60 *obj;
     void *var;
-    T_fn_80100D98_work *workT = (T_fn_80100D98_work *)work;
 
     if (arg1 == NULL) {
         return 0;
@@ -537,14 +541,14 @@ s32 SlgUnitGaran1005_CheckMapHit(void *arg0, SlgFreeCursorUnit *arg1) {
     info.f18 = tmp.f18;
     info.f1C = tmp.f1C;
     info.f20 = tmp.f20;
-    workT->f1C = 1;
-    CollCalcBounds((u8 *) work + 0x28, &info);
-    { s32 limit = workT->f5E; s32 value = arg1->f90; workT->f5C = value; value = (s16)value; if (limit < 0) workT->f5E = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+    work.f1C = 1;
+    CollCalcBounds(work.f28, &info);
+    { s32 limit = work.f5E; s32 value = arg1->f90; work.f5C = value; value = (s16)value; if (limit < 0) work.f5E = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     gSlgWork->f60->fF4 &= 0xFFFFFFEF;
     obj = gSlgWork->f60;
     var = obj;
     if (obj != NULL) {
-        var = (0x104) + ((u8 *) obj);
+        var = obj->f104;
     }
     if (CollQuery_Begin(obj->f48, var, &info, sp8, 0) != 0) {
         SlgCollisionObj_ctor2(&info, -1);

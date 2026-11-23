@@ -203,14 +203,14 @@ void HyModel_Slot10(void) {
 
 }
 
-s32 HyModel_EnableNodeCallback(S8035F684 *arg0) {
+s32 HyModel_EnableNodeCallback(S8035F6C8 *arg0) {
     M2C_UNK IzModel_EnableNodeCallback(s32);
 
     if ((s32) arg0->f38 != 1) {
         HyError(3, 0x3F);
         return 0;
     }
-    return IzModel_EnableNodeCallback((s32) arg0 + 0x40);
+    return IzModel_EnableNodeCallback((s32) &arg0->f40);
 }
 
 s32 HyModel_DisableNodeCallback(S8035F6C8 *arg0) {
@@ -220,7 +220,7 @@ s32 HyModel_DisableNodeCallback(S8035F6C8 *arg0) {
         HyError(3, 0x3F);
         return 0;
     }
-    return IzModel_DisableNodeCallback((s32) arg0 + 0x40);
+    return IzModel_DisableNodeCallback((s32) &arg0->f40);
 }
 
 f32 fn_8035F70C(S8035F6C8 *arg0) {
@@ -340,7 +340,8 @@ f32 HyMotion_GetFrameCount(HyMotion *arg0) {
 
     temp_f1 = 0.0f;
     if (arg0->f44 != 0) {
-        temp_f1 = ((Obj80438A00_f3C *)(arg0->f3C))->f8;
+        Obj80438A00_f3C *res = (Obj80438A00_f3C *)arg0->f3C;
+        temp_f1 = res->f8;
     }
     return temp_f1;
 }
@@ -349,7 +350,7 @@ typedef struct V_fn_8035FA90_self_unk3C {
     u8 p0[0x10];
     u16 * f10;
 } V_fn_8035FA90_self_unk3C;
-s32 HyMotion_CalcNode(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 HyMotion_CalcNode(void *arg0, s32 arg1, S8035F6C8 *arg2, s32 arg3) {
     typedef struct {
         u8 pad0[0x3C];
         V_fn_8035FA90_self_unk3C *unk3C;
@@ -364,7 +365,7 @@ s32 HyMotion_CalcNode(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     ret = 0;
     if (self->unk44 != 0) {
-        if (IzMotion_EvalNode(sp8, arg2 + 0x40, &(void *)self->unk3C) != 0) {
+        if (IzMotion_EvalNode(sp8, (s32)&arg2->f40, &(void *)self->unk3C) != 0) {
             IzPose_CalcNodeMatrix(arg1, sp8, self->unk3C->f10[arg3]);
             ret = 1;
         } else {

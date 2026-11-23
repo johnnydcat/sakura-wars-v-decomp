@@ -794,8 +794,8 @@ s32 SlgArmsAreaCorDiagram_IsLink(const SlgArmsAreaCorDiagram *arg0, s32 arg1, s3
     s32 a;
     s32 offset = arg1 * 8;
     const Entry *e = &SlgArmsAreaCorDiagramLayouts[arg0->f198];
-    a = *(s32 *)((u8 *)e + offset + 0x28);
-    if ((arg2 == a && arg3 == *(s32 *)((u8 *)e + offset + 0x2C)) || (arg2 == *(s32 *)((u8 *)e + offset + 0x2C) && arg3 == a)) {
+    a = ((const Pair *)((u8 *)e->pairs + offset))->a;
+    if ((arg2 == a && arg3 == ((const Pair *)((u8 *)e->pairs + offset))->b) || (arg2 == ((const Pair *)((u8 *)e->pairs + offset))->b && arg3 == a)) {
         if (arg0->f19C == 0x12) {
             if (SlgUnits_FindById(&gSlgWork->f64, arg0->f194)->fC0 >= 0.0f) {
                 if (arg1 == 0) return 0;

@@ -134,7 +134,8 @@ struct DivCgData_f38 { DivCgData_f38_MEMBERS };
     f32 f10; \
     f32 f14; \
     f32 f18; \
-    f32 f1C;
+    f32 f1C; \
+    struct StripVtx f20[1]; /* f4 vertices */
 struct T_fn_800AD508_record { T_fn_800AD508_record_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800AD508_record_2 T_fn_800AD508_record_2;
@@ -269,6 +270,8 @@ return arg0;
 void DivCgData_Setup(DivCgData *, S800AD508_arg1 *);
 void *HyTexture_ctor(void *, s32, s32);
 void *GnkNew(s32);
+/* DivCgFile_800AC25C: the head of a loaded DivCg file (f8: byte-swapped offset of its strip data) */
+typedef struct DivCgFile_800AC25C { u8 p0[0x8]; u32 f8; } DivCgFile_800AC25C;
 #pragma cplusplus on
 extern "C" void DivCgData_Phase2Pre(DivCgData *arg0) {
     void* obj;
@@ -282,7 +285,7 @@ extern "C" void DivCgData_Phase2Pre(DivCgData *arg0) {
         break;
     case 0:
         p = *(u8**)(&arg0->f34);
-        v = *(u32*)(p + 8);
+        { DivCgFile_800AC25C *file = (DivCgFile_800AC25C *)p; v = file->f8; }
         DivCgData_Setup(arg0, (S800AD508_arg1 *)(p + ((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24))));
         (arg0->f4C)++;
     case 1:
@@ -860,10 +863,13 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
       k = __lwbrx(&f3, 0);
       vT_fn_800AD508_record_2->f1C = k;
       }
-      px = (u32 *) (record + 0x20);
-      py = (u32 *) (record + 0x24);
-      pz = (u32 *) (record + 0x28);
-      pw = (u32 *) (record + 0x2C);
+      {
+      T_fn_800AD508_record *verts = (T_fn_800AD508_record *)record;
+      px = (u32 *) &verts->f20[0].x;
+      py = (u32 *) &verts->f20[0].y;
+      pz = (u32 *) &verts->f20[0].u;
+      pw = (u32 *) &verts->f20[0].v;
+      }
       {
       T_fn_800AD508_record *vT_fn_800AD508_record11 = (T_fn_800AD508_record *)record;
       for (k = 0, v = (StripVtx *) record; k < (((s32)vT_fn_800AD508_record11->f4)); px += 4, v++, py += 4, pz += 4, pw += 4, k++)
@@ -879,8 +885,11 @@ void DivCgData_Setup(DivCgData *arg0,S800AD508_arg1 *data)
       }
       }
 
-      record = record + (((((s32)((T_fn_800AD508_record *)record)->f4)) - 1) * 16);
-      record += 0x30;
+      {
+      T_fn_800AD508_record *done = (T_fn_800AD508_record *)record;
+      record = record + (((((s32)done->f4)) - 1) * sizeof(StripVtx));
+      }
+      record += sizeof(T_fn_800AD508_record);
     }
 
   }

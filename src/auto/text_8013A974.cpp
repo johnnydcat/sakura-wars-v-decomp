@@ -1,6 +1,8 @@
 /* Functions from 0x8013A974 to 0x8013B4D8, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameState.h"
+#include "cls/GameGlobals.h"
+#include "cls/S801A67E0.h"
 #include "local/offsetof.h"
 #include "cls/SlgThinkBase.h"
 #include "cls/SlgFreeCursorUnit.h"
@@ -21,19 +23,10 @@ typedef struct SlgUnitThundercloudThinker {
 } SlgUnitThundercloudThinker;
 #include "cls/SlgThinkCtrl.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_e T_lbl_8056FFBC_e;
 typedef struct T_fn_8013AC4C_table T_fn_8013AC4C_table;
 typedef struct T_fn_8013AC4C_table_f18 T_fn_8013AC4C_table_f18;
 typedef struct T_fn_8013AC4C_elem T_fn_8013AC4C_elem;
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x10]; \
-    s32 f10; \
-    u8 p14[0x214]; \
-    void * f228; \
-    u8 p22C[0x188]; \
-    u32 f3B4;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FFBC_e_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -316,7 +309,7 @@ typedef struct V_fn_8013AC4C_owner {
     u8 p0[0x21C];
     T_fn_8013AC4C_table *f21C;
     u8 p220[0x18];
-    s32 f238;
+    struct S801A67E0_f238 *f238;
     u8 p23C[0x218];
     u32 f454;
 } V_fn_8013AC4C_owner;
@@ -428,7 +421,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
             i = 0;
             base2 = gSlgWork;
             n = base2->f3B4;
-            src = &base2->f228;
+            src = base2->f64_s.f1C4;
             for (; i < n; src++, i++) {
                 o = (T_lbl_8056FFBC_e *)(*src);
                 o->fA4 &= ~0x01000000;
@@ -448,7 +441,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
         if (cam == NULL) break;
         owner = (V_fn_8013AC4C_owner *)arg0->f2C;
         lbl_8056FF18 = (s32)lbl_803BF548;
-        angle = GnuValue_GetFloat(owner->f238 + 0x7AC);
+        angle = GnuValue_GetFloat((s32)owner->f238->f7AC[0]);
         done = 0;
         j = 0;
         off = 0;

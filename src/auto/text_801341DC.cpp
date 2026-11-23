@@ -64,9 +64,12 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 pC0[0x4]; \
     f32 fC4; \
     u8 pC8[0x154]; \
-    struct Obj803FF8A0_f4C_f21C *f21C; \
+    struct GnuMdlInfo *f21C; \
     u8 p220[0x18]; \
-    void *f238;
+    struct SlgUnitParam_134CB0 *f238;
+/* SlgUnitParam_134CB0: the unit's parameter block (f238): 12-byte sound records from 0x3B0 */
+typedef struct SlgUnitSound_134CB0 { s32 f0; u8 p4[0x4]; s32 f8; } SlgUnitSound_134CB0;
+typedef struct SlgUnitParam_134CB0 { u8 p0[0x3B0]; SlgUnitSound_134CB0 f3B0[1]; } SlgUnitParam_134CB0;
 struct Obj803FF8A0_f4C { Obj803FF8A0_f4C_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
@@ -627,8 +630,8 @@ void SlgUnitChar10015StateAtkNormal_Hit(SlgUnitChar10015StateAtkNormal *arg0)
   u32 i;
   u32 index;
   T80134CB0_actor *actor;
-  Obj803FF8A0_f4C_f21C *table;
-  s8 *new_var;
+  SlgUnitSound_134CB0 *snd;
+  GnuMdlInfo *table;
   GnuMdlInfo_entry *entry;
   T_fn_80134CB0_obj *obj;
   T_fn_80134CB0_ctx *ctx;
@@ -636,7 +639,7 @@ void SlgUnitChar10015StateAtkNormal_Hit(SlgUnitChar10015StateAtkNormal *arg0)
   f32 scale;
   f32 distance;
   count = gSlgWork->fBB0;
-  list = (void **) (((u8 *) gSlgWork) + 0xBB4);
+  list = gSlgWork->f64_s.fB50;
   if (gSlgMain)
   {
     owner = gSlgMain->f88;
@@ -664,7 +667,7 @@ void SlgUnitChar10015StateAtkNormal_Hit(SlgUnitChar10015StateAtkNormal *arg0)
       }
       else
       {
-        entry = (GnuMdlInfo_entry *)(((u8 *) (table->f1C)) + (index * 12));
+        entry = &table->f1C[index];
       }
       if (entry)
       {
@@ -689,7 +692,7 @@ void SlgUnitChar10015StateAtkNormal_Hit(SlgUnitChar10015StateAtkNormal *arg0)
       actor = (T80134CB0_actor *)(*list);
       src = arg0->f4C;
       angle = IzVec2_Length((src->fBC) - (actor->fBC), (src->fC4) - (actor->fC4));
-      distance = fn_801AFD10(owner, *((void **) (new_var = ((s8 *) arg0) + 0x4C)), actor, 0, arg0->f60, 1);
+      distance = fn_801AFD10(owner, arg0->f4C, actor, 0, arg0->f60, 1);
       heading = 0.01f * angle;
       SlgUnitSys_AddDamage(owner, (arg0->f4C)->f90, actor->f90, 0, 1, heading, distance, lbl_80572CCC);
       obj = (T_fn_80134CB0_obj *)SlgUnit_CreateAbkAttached(arg0->f4C, handle, (arg0->f60) + 0x2774, actor);
@@ -698,11 +701,11 @@ void SlgUnitChar10015StateAtkNormal_Hit(SlgUnitChar10015StateAtkNormal *arg0)
         obj->fFC = heading;
       }
       offset = (arg0->f60) + 15;
-      table = (Obj803FF8A0_f4C_f21C *)(((u8 *) ((arg0->f4C)->f238)) + (offset * 12));
-      if ((table->f3B0) >= 0)
+      snd = &arg0->f4C->f238->f3B0[offset];
+      if ((snd->f0) >= 0)
       {
         ctx = (T_fn_80134CB0_ctx *)((gSlgMain) ? (gSlgMain->f9C) : (0));
-        SlgSound_Play(ctx->f4C, table->f3B0, table->f3B8, 0, -1, heading);
+        SlgSound_Play(ctx->f4C, snd->f0, snd->f8, 0, -1, heading);
       }
     }
 

@@ -595,7 +595,7 @@ void *SlgThinkUkikumoCustom1_dtor(SlgThinkUkikumoCustom1 *arg0, s32 arg1) {
         obj = (SlgUnit *)SlgUnit_CreateAbkFromDesc(arg0->f2C, value, 0x2B5C, 1);
         if (obj != NULL) {
             IzMtx_SetIdentity(mtx);
-            IzMtx_CopyTranslate(mtx, mtx, (u8 *)arg0->f2C + 0xBC);
+            { SlgUnit *owner = (SlgUnit *)arg0->f2C; IzMtx_CopyTranslate(mtx, mtx, &owner->fBC); }
             IzMtx_Copy(obj->f114_m, mtx);
             obj->fE8_u |= 2;
         }
@@ -624,9 +624,10 @@ void SlgThinkUkikumoCustom1_Execute(SlgThinkUkikumoCustom1 *arg0) {
  extern T_lbl_8056FF40 *gSlgPadSys;
  extern T_lbl_8056FF68 *gSlgFlag;
  extern s32 lbl_8056FF6C;
- GnuMdlInfo *table; T_fn_80115128_entry *entry; T_fn_80115128_entry *p; SlgFreeCursorUnit *obj1; SlgUnit *obj2;
+ GnuMdlInfo *table; T_fn_80115128_entry *entry; GnuMdlInfo_entry *p; SlgFreeCursorUnit *obj1; SlgUnit *obj2;
  u32 index;
  s32 name;
+ void *abk;
  void *namePtr;
  u32 ok;
  s32 count;
@@ -652,19 +653,19 @@ void SlgThinkUkikumoCustom1_Execute(SlgThinkUkikumoCustom1 *arg0) {
    index=SlgUnit_RemapResId(obj2,0x43);
    table=(obj2->f21C);
    if(index>=(table->f18)->f8) p=0;
-   else p=(T_fn_80115128_entry *)&table->f1C[index];
+   else p=&table->f1C[index];
    if(p!=0) {
     if(p->f9<=1) namePtr=0;
-    else namePtr=(u8*)p->f4+0xC;
+    else namePtr=&p->f4_p[1];
    } else namePtr=0;
   }
-  p=(T_fn_80115128_entry *)SlgUnit_CreateAbkFromDesc(arg0->f2C,(s32)namePtr,0x4E20,1);
+  abk=SlgUnit_CreateAbkFromDesc(arg0->f2C,(s32)namePtr,0x4E20,1);
   if(name==0) return;
-  if(p==0) return;
+  if(abk==0) return;
   SlgUnit_SetMotion(arg0->f2C,name);
   SlgUnit_DeleteAbk((s32)arg0->f2C,0x2B5C);
   SlgUnit *vObj80406E20 = (SlgUnit *)arg0->f2C;
-  SlgUnitAbk_AttachToUnit(p,vObj80406E20->f90,-1);
+  SlgUnitAbk_AttachToUnit(abk,vObj80406E20->f90,-1);
   arg0->f38=0;
   obj1=(SlgFreeCursorUnit *)arg0->f2C;
   fn_801BFED8(obj1,obj1->f7E);

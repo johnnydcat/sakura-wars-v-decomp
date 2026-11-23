@@ -28,8 +28,8 @@ typedef struct S80016094 { S80016094_MEMBERS } S80016094;
     void *f3C; \
     struct Entry80015574 *f40; \
     s32 f44; \
-    s32 f48; \
-    s32 f4C; \
+    void **f48; /* the f44 tasks created from the table */ \
+    u32 *f4C; /* their ids */ \
     u32 f50; \
     u32 f54; \
     s32 f58; \
@@ -250,13 +250,13 @@ void *IzTask_Find(void *, u32, void *);
  GnkPrintf(lbl_803B7268.s0,arg0->f40[index].name);
  else GnkPrintf(lbl_803B7268.s15);
  if(arg0->f40[index].create) {
- ((void **)arg0->f48)[index]=arg0->f40[index].create(arg0->f3C);
- T_80015480_0 *vT_80015480_0 = (T_80015480_0 *)((void **)arg0->f48)[index];
- ((u32 *)arg0->f4C)[index]=vT_80015480_0->f14;
+ arg0->f48[index]=arg0->f40[index].create(arg0->f3C);
+ T_80015480_0 *vT_80015480_0 = (T_80015480_0 *)arg0->f48[index];
+ arg0->f4C[index]=vT_80015480_0->f14;
  } else { GnkPrintf(lbl_803B7268.s2F); arg0->f50=3; break; }
  arg0->f50=2;
  case 2:
- T_80015480_0 *vT_80015480_02 = (T_80015480_0 *)((void **)arg0->f48)[index]; if(vT_80015480_02->f4&0x20000000) {
+ T_80015480_0 *vT_80015480_02 = (T_80015480_0 *)arg0->f48[index]; if(vT_80015480_02->f4&0x20000000) {
  GnkPrintf(lbl_803B7268.s4F); arg0->f50=3;
  } break;
  case 3:
@@ -269,18 +269,18 @@ void *IzTask_Find(void *, u32, void *);
  arg0->f64=((u32)arg0->f44)-1;
  arg0->f50=6;
  case 6:
- ((VTask**)arg0->f48)[arg0->f64]->v11();
+ ((VTask *)arg0->f48[arg0->f64])->v11();
  if(arg0->f40[arg0->f64].name)
  GnkPrintf(lbl_803B7268.s0,arg0->f40[arg0->f64].name);
  else GnkPrintf(lbl_803B7268.s15);
  arg0->f50=7;
  case 7:
- if(IzTask_Find(arg0->f3C,((u32 *)arg0->f4C)[arg0->f64],arg0->f3C)) break;
+ if(IzTask_Find(arg0->f3C,arg0->f4C[arg0->f64],arg0->f3C)) break;
  GnkPrintf(lbl_803B7268.s6A);
  if(--arg0->f64>=0) {arg0->f50=6; break;}
- if(arg0->f48) GnkMainHeapFree(arg0->f48,0);
+ if(arg0->f48) GnkMainHeapFree((s32)arg0->f48,0);
  arg0->f48=0;
- if(arg0->f4C) GnkMainHeapFree(arg0->f4C,0);
+ if(arg0->f4C) GnkMainHeapFree((s32)arg0->f4C,0);
  arg0->f4C=0;
  arg0->f50=8;
  case 8:
@@ -298,10 +298,10 @@ arg2+=2;
 arg0->f44++;
 }
 if(arg0->f44) {
-arg0->f48=GnkMainHeapAlloc(arg0->f44*4,0);
-memset(((void *)arg0->f48),0,arg0->f44*4);
-arg0->f4C=GnkMainHeapAlloc(arg0->f44*4,0);
-memset(((void *)arg0->f4C),0,arg0->f44*4);
+arg0->f48=(void **)GnkMainHeapAlloc(arg0->f44*4,0);
+memset(arg0->f48,0,arg0->f44*4);
+arg0->f4C=(u32 *)GnkMainHeapAlloc(arg0->f44*4,0);
+memset(arg0->f4C,0,arg0->f44*4);
 } else {
 arg0->f48=0;
 arg0->f4C=0;

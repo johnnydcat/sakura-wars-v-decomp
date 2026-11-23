@@ -26,7 +26,7 @@
 typedef struct AbkAction203 { Obj803E5820_MEMBERS } AbkAction203;
 /* S80030B84_obj: pointer type inferred from use (tinf): AbkAction203_CalcPost:obj, AbkAction203_RandRange:obj */
 #define S80030B84_obj_MEMBERS \
-    u8 p0[0x50]; \
+    f32 f0[0x14]; /* the key ranges, byte-swapped f32 pairs (min, max) */ \
     u32 f50; \
     u32 f54; \
     u32 f58; \
@@ -34,7 +34,8 @@ typedef struct AbkAction203 { Obj803E5820_MEMBERS } AbkAction203;
 typedef struct S80030B84_obj { S80030B84_obj_MEMBERS } S80030B84_obj;
 /* S80030C40_obj: pointer type inferred from use (tinf): AbkAction203_LoadKey:obj */
 #define S80030C40_obj_MEMBERS \
-    u8 p0[0x56]; \
+    u8 p0[0x10]; \
+    u8 f10[0x46]; /* passed to fn_80022E7C when the record's f58 is set */ \
     u16 f56; \
     u16 f58;
 typedef struct S80030C40_obj { S80030C40_obj_MEMBERS } S80030C40_obj;
@@ -194,7 +195,7 @@ void AbkAction203_CalcPost(AbkAction203 *arg0) {
             arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f5C;
-            fn_80022E7C(arg0, (s32)arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), &arg0->f30, 0);
+            fn_80022E7C(arg0, (s32)arg0->f28->f10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), &arg0->f30, 0);
         }
     }
 }
@@ -226,26 +227,26 @@ off=result+base;
 break;
 }
 arg0->f40=360.0f/AbkAction203_RandRange(arg0,off,
-SwapF32p_8004747C((f32*)arg0->f2C+0),
-SwapF32p_8004747C((f32*)arg0->f2C+1));
+SwapF32p_8004747C(&arg0->f2C->f0[0]),
+SwapF32p_8004747C(&arg0->f2C->f0[1]));
 SetTrackVec4_800582EC((&arg0->f44),
-AbkAction203_RandRange(arg0,off+1,SwapF32p_8004747C((f32*)arg0->f2C+4),SwapF32p_8004747C((f32*)arg0->f2C+5)),
-AbkAction203_RandRange(arg0,off+2,SwapF32p_8004747C((f32*)arg0->f2C+8),SwapF32p_8004747C((f32*)arg0->f2C+9)),
-AbkAction203_RandRange(arg0,off+3,SwapF32p_8004747C((f32*)arg0->f2C+0xC),SwapF32p_8004747C((f32*)arg0->f2C+0xD)),
-AbkAction203_RandRange(arg0,off+4,SwapF32p_8004747C((f32*)arg0->f2C+0x10),SwapF32p_8004747C((f32*)arg0->f2C+0x11)));
+AbkAction203_RandRange(arg0,off+1,SwapF32p_8004747C(&arg0->f2C->f0[4]),SwapF32p_8004747C(&arg0->f2C->f0[5])),
+AbkAction203_RandRange(arg0,off+2,SwapF32p_8004747C(&arg0->f2C->f0[8]),SwapF32p_8004747C(&arg0->f2C->f0[9])),
+AbkAction203_RandRange(arg0,off+3,SwapF32p_8004747C(&arg0->f2C->f0[0xC]),SwapF32p_8004747C(&arg0->f2C->f0[0xD])),
+AbkAction203_RandRange(arg0,off+4,SwapF32p_8004747C(&arg0->f2C->f0[0x10]),SwapF32p_8004747C(&arg0->f2C->f0[0x11])));
 SetTrackVec4_800582EC(v,
-AbkAction203_RandRange(arg0,off+5,SwapF32p_8004747C((f32*)arg0->f2C+2),SwapF32p_8004747C((f32*)arg0->f2C+3)),
-AbkAction203_RandRange(arg0,off+6,SwapF32p_8004747C((f32*)arg0->f2C+6),SwapF32p_8004747C((f32*)arg0->f2C+7)),
-AbkAction203_RandRange(arg0,off+7,SwapF32p_8004747C((f32*)arg0->f2C+0xA),SwapF32p_8004747C((f32*)arg0->f2C+0xB)),
-AbkAction203_RandRange(arg0,off+8,SwapF32p_8004747C((f32*)arg0->f2C+0xE),SwapF32p_8004747C((f32*)arg0->f2C+0xF)));
+AbkAction203_RandRange(arg0,off+5,SwapF32p_8004747C(&arg0->f2C->f0[2]),SwapF32p_8004747C(&arg0->f2C->f0[3])),
+AbkAction203_RandRange(arg0,off+6,SwapF32p_8004747C(&arg0->f2C->f0[6]),SwapF32p_8004747C(&arg0->f2C->f0[7])),
+AbkAction203_RandRange(arg0,off+7,SwapF32p_8004747C(&arg0->f2C->f0[0xA]),SwapF32p_8004747C(&arg0->f2C->f0[0xB])),
+AbkAction203_RandRange(arg0,off+8,SwapF32p_8004747C(&arg0->f2C->f0[0xE]),SwapF32p_8004747C(&arg0->f2C->f0[0xF])));
 SetTrackVec4_800582EC((&arg0->f54),
 0.5f*(v[0]-arg0->f44),
 0.5f*(v[1]-arg0->f48),
 0.5f*(v[2]-arg0->f4C),
 0.5f*(v[3]-arg0->f50));
 arg0->f64=AbkAction203_RandRange(arg0,off+9,
-SwapF32p_8004747C((f32*)arg0->f2C+0x12),
-SwapF32p_8004747C((f32*)arg0->f2C+0x13));
+SwapF32p_8004747C(&arg0->f2C->f0[0x12]),
+SwapF32p_8004747C(&arg0->f2C->f0[0x13]));
 }
 
 f32 AbkAction203_RandRange(AbkAction203 *arg0, s32 arg1, f32 farg0, f32 farg1);

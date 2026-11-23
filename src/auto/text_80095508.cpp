@@ -7,13 +7,6 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T800956C0_node: object behind MrsUnitManager_CreateUnits:node (inferred from its accesses, s51) */
-#define T800956C0_node_MEMBERS \
-    void *f0; \
-    s32 f4; \
-    void *f8; \
-    void *fC;
-typedef struct T800956C0_node { T800956C0_node_MEMBERS } T800956C0_node;
 /* MrsUnitManager_f94: object behind MrsUnitManager_PrintStatus:node, MrsUnitManager_CreateUnits:next, MrsUnitManager_CreateUnits:p, MrsUnitManager_DestroyUnits:next (+4 more) (inferred from its accesses, s51) */
 typedef struct Entry95508 { /* a 12-byte registration record */
     u16 id;
@@ -133,7 +126,7 @@ void MrsUnitManager_PrintStatus(MrsUnitManager *arg0) {
 }
 
 s32 MrsUnitManager_CreateUnits(MrsUnitManager *arg0, Entry95508 *arg1, s32 arg2) {
-    T800956C0_node *node;
+    MrsUnitManager_f94 *node;
     s32 i;
     MrsUnitManager_f94 *p;
     MrsUnitManager_f94 *next;
@@ -142,23 +135,23 @@ s32 MrsUnitManager_CreateUnits(MrsUnitManager *arg0, Entry95508 *arg1, s32 arg2)
         GnkErrorf((char *)lbl_803EABAC);
         return 0;
     }
-    node = (T800956C0_node *)GnkNew(0x10);
+    node = (MrsUnitManager_f94 *)GnkNew(0x10);
     node->f0 = arg1;
     node->f4 = arg2;
-    node->f8 = GnkNewArray(arg2 * 4);
-    node->fC = NULL;
+    node->f8_s = (s32 *)GnkNewArray(arg2 * 4);
+    node->fC = 0;
     for (i = 0; i < arg2; i++) {
-        ((s32 *)node->f8)[i] = arg1->f4(arg0);
+        node->f8_s[i] = arg1->f4(arg0);
         arg1++;
     }
     p = arg0->f94;
     if (p == NULL) {
-        arg0->f94 = (MrsUnitManager_f94 *)node;
+        arg0->f94 = node;
     } else {
         while ((next = p->fC) != NULL) {
             p = next;
         }
-        p->fC = (MrsUnitManager_f94 *)node;
+        p->fC = node;
     }
     arg0->f98 = arg0->f98 + arg2;
     return 1;

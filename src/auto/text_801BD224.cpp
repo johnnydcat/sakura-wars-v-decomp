@@ -217,7 +217,8 @@ struct T_fn_801BD6F0_p { T_fn_801BD6F0_p_MEMBERS };
     s32 fFC; \
     s32 f100; \
     s32 f104; \
-    s32 f108;
+    s32 f108; \
+    u8 f10C[0x30]; /* the optional block copied from f184 (then the variable records) */
 struct T_fn_801BD9DC_arg1 { T_fn_801BD9DC_arg1_MEMBERS };
 #define T_fn_801BD9DC_node_MEMBERS \
     struct T_fn_801BD9DC_node *f0; \
@@ -712,7 +713,7 @@ s32 SlgUnit_SaveState(SlgMassUnit *arg0, T_fn_801BD9DC_arg1 *arg1)
   size = 0x10C;
   if (arg0->f184)
   {
-    IzMemCopy((s32) (((u8 *) arg1) + 0x10C), (s32) (new_var->f184), 0x30);
+    IzMemCopy((s32) arg1->f10C, (s32) (new_var->f184), 0x30);
     size = 0x13C;
   }
   arg1->fEC = 0;
@@ -825,7 +826,7 @@ arg0->f4A4=arg1->f104;
 arg0->f4A8=arg1->f108;
 size=0x10c;
 if(obj->f184){
-IzMemCopy(((s32)obj->f184),(s32)arg1+0x10c,0x30);size=0x13c;
+IzMemCopy(((s32)obj->f184),(s32)arg1->f10C,0x30);size=0x13c;
 }
 SlgUnit_ClearResRemap(arg0);
 p=(T_fn_801BD9DC_p *)((u8*)arg1+size);

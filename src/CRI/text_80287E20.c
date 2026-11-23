@@ -21,7 +21,8 @@ typedef struct StrPool_803D253C { u8 s0[6]; u8 s6[8]; u8 sE[7]; u8 s15[8]; u8 s1
     s32 f30; \
     u8 p34[0x8]; \
     f32 f3C; \
-    f32 f40;
+    f32 f40; \
+    void (*f44)(u8 *, u8 *, f32, f32); /* the output callback (fn_80288B94) */
 typedef struct S80287F10 { S80287F10_MEMBERS } S80287F10;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_803D2500 T_lbl_803D2500;
@@ -242,17 +243,23 @@ void fn_80288144(void *arg0, s32 lo, s32 hi, u8 *work) {
 
 extern const f32 lbl_803D2504[];
 
+/* CriLutWork_80288474: the work buffer fn_80288474 builds its 256-entry table in */
+typedef struct CriLut_80288474 { s32 tbl[0x100]; u8 idx[0x100]; } CriLut_80288474;
+typedef struct CriLutWork_80288474 { s32 out[0x100]; CriLut_80288474 lut; } CriLutWork_80288474;
 void fn_80288474(void *arg0, s32 arg1, s32 arg2, u8 *buf) {
-    s32 *out = (s32 *)buf;
+    CriLutWork_80288474 *w = (CriLutWork_80288474 *)buf;
+    s32 *out = w->out;
     u8 *idx;
+    CriLut_80288474 *lut;
     s32 *tbl;
     s32 i;
     u32 step;
     u32 lo = arg1;
     u32 hi = arg2;
 
-    tbl = out + 0x100;
-    idx = (u8 *)(tbl + 0x100);
+    lut = &w->lut;
+    tbl = lut->tbl;
+    idx = lut->idx;
     for (i = 0; i < 16; i++) {
         idx[i] = 0;
     }
@@ -295,12 +302,9 @@ void fn_80288474(void *arg0, s32 arg1, s32 arg2, u8 *buf) {
 }
 
 typedef void (*Fn)(u8 *, u8 *, f32, f32);
-typedef struct S80287F10_80287E20 {
-    u8 p0[0x44];
-    Fn f44;
-} S80287F10_80287E20;
-void fn_80288B94(S80287F10 *arg0, s32 arg1, u8 *arg2) {
-    S80287F10_80287E20 *arg0_s = (S80287F10_80287E20 *)arg0;
+/* CriLutBuf_80288B94: fn_80288B94's buffer: the 0x400-byte output, then the work buffer the table is built in */
+typedef struct CriLutBuf_80288B94 { u8 out[0x400]; u8 work[1]; } CriLutBuf_80288B94;
+void fn_80288B94(S80287F10 *arg0, s32 arg1, CriLutBuf_80288B94 *arg2) {
     void fn_80287FF4();
     void fn_80288474(void *, s32, s32, u8 *);
     void fn_80288144(void *, s32, s32, u8 *);
@@ -316,22 +320,22 @@ void fn_80288B94(S80287F10 *arg0, s32 arg1, u8 *arg2) {
     fn_80287FF4(arg0, arg1, &sa, &sb);
     b = sb;
     a = sa;
-    work = arg2 + 0x400;
-    memset(arg2, 0, 0x400);
+    work = arg2->work;
+    memset(arg2->out, 0, sizeof(arg2->out));
     if (fn_80287C54() == 1) {
         fn_80288474(arg0, a, b, work);
     } else {
         fn_80288144(arg0, a, b, work);
     }
-    cb = arg0_s->f44;
+    cb = arg0->f44;
     if (cb == NULL) {
         if (arg0->f4 == 0x10) {
-            fn_80288C80(arg0, work, arg2);
+            fn_80288C80(arg0, work, arg2->out);
         } else {
-            fn_80288E60(arg0, (T_fn_80288E60_src *)work, (T_fn_80288E60_dst *)arg2);
+            fn_80288E60(arg0, (T_fn_80288E60_src *)work, (T_fn_80288E60_dst *)arg2->out);
         }
     } else {
-        cb(work, arg2, arg0->f3C, arg0->f40);
+        cb(work, arg2->out, arg0->f3C, arg0->f40);
     }
 }
 
