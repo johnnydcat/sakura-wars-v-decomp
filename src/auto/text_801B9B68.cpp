@@ -202,8 +202,11 @@ void fn_801B9DB8(void *arg0, T_fn_801B9B68_p *arg1) {
         if (p->f3F8 != ((T_fn_801B9B68_p *)arg1)->f8) {
             fn_801A5B68(p, arg1->f8, arg1->fC, arg1->f10);
         } else {
-            ((Obj80406E20_f400 *)p->f400)->f54 = arg1->fC;
-            ((Obj80406E20_f400 *)p->f400)->f58 = arg1->f10;
+            Obj80406E20_f400 *sub;
+            sub = (Obj80406E20_f400 *)p->f400;
+            sub->f54 = arg1->fC;
+            sub = (Obj80406E20_f400 *)p->f400;
+            sub->f58 = arg1->f10;
         }
     }
 }

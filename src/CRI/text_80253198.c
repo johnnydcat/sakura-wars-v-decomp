@@ -187,7 +187,7 @@ s32 fn_80253370(S80253370 *arg0) {
     return var_r3;
 }
 
-s32 mwPlyGetStat(S802533D8 *arg0);
+s32 mwPlyGetStat(MWPLY_OBJ *arg0);
 
 void poolfill_80253198_3(void) {
     MWSFSVM_Error((s32)"E2080802 mwPlyGetNumVideoCh: handle is invalid.");
@@ -195,7 +195,7 @@ void poolfill_80253198_3(void) {
     MWSFSVM_Error((s32)"E5090601 mwPlyGetLimitTime: handle is invalid.");
 }
 
-s32 mwPlyGetStat(S802533D8 *arg0) {
+s32 mwPlyGetStat(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFLIB_SetErrCode(s32);
     s32 fn_802537B4(void *);
@@ -204,19 +204,19 @@ s32 mwPlyGetStat(S802533D8 *arg0) {
     s32 temp;
     s32 mode;
 
-    if ((arg0 == NULL ? 0 : arg0->f0) != 1) {
+    if ((arg0 == NULL ? 0 : arg0->used) != 1) {
         MWSFLIB_SetErrCode(-0xC);
         MWSFSVM_Error((s32) ("W200401 mwPlyGetStat: handle is invalid"));
         return 0;
     }
-    temp = fn_8027E3D0(arg0->f58);
+    temp = fn_8027E3D0((void *)arg0->sfd);
     if (temp < 0) {
         return 4;
     }
     if (fn_802537B4(arg0) != 0) {
         return 4;
     }
-    mode = arg0->f4;
+    mode = arg0->stat;
     if (mode == 2) {
         if (temp == 4 || temp == 6) {
             return 2;

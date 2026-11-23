@@ -45,8 +45,10 @@ typedef struct T8007CA54_temp_r31 {
     s32 fC;
     s32 f10;
     u8 p14[0x4];
-    s32 f18;
-    u8 p1C[0x9C];
+    s32 f18; /* entries used, < 8 */
+    s32 f1C[8];
+    s32 f3C[8];
+    u8 p5C[0x5C];
     s32 fB8;
     s32 fBC;
 } T8007CA54_temp_r31;
@@ -60,7 +62,9 @@ typedef struct TPushStringArg7C374_q {
 } TPushStringArg7C374_q;
 /* Obj803E8AE0: vtable lbl_803E8AE0 (auto/text_8007BEA0.c) */
 typedef struct Obj803E8AE0 {
-    u8 p0[0x94];
+    u8 p0[0x38];
+    union ScriptWord7C *f38; /* the script word this object was created from */
+    u8 p3C[0x58];
     union { T8007C7D8_node *f94; s32 f94_1; };
     s32 f98;
 } Obj803E8AE0;
@@ -154,7 +158,7 @@ q->f8=str;
 return q;
 }
 
-typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
+typedef union ScriptWord7C { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
 extern u8 lbl_8056F114[4];extern u8 lbl_8056F10C[6];
 
 void *fn_8007BEA0(Obj803E8AA0 *arg0, s32 arg1) {
@@ -276,8 +280,8 @@ s32 fn_8007C0D0(Obj803E8AEC *arg0, u32 arg1, s32 arg2, s32 arg3) {
         fn_8000ED4C(str + 0x68);
         return 0;
     }
-    M2C_FIELD((s32 *)p + p->f18, s32 *, 0x1C) = arg3;
-    M2C_FIELD((s32 *)p + p->f18, s32 *, 0x3C) = arg2;
+    p->f1C[p->f18] = arg3;
+    p->f3C[p->f18] = arg2;
     index = p->f18;
     p->f18 = index + 1;
     fn_800B5000(p->f8, value, index);
@@ -431,7 +435,7 @@ void fn_8007C7D8(Obj803E8AE0 *arg0) {
  ScriptWord7C t0,t1,t2,t3,t4,t5,t6,t7,copy,t8,t9,t10,t11,t12,t13,t14;
  s32 zero; T8007C7D8_node *node; void *child; ScriptWord7C *p;
  fn_8007BF78((Obj803E8AEC *)arg0);fn_8007BF64(arg0);
- p=M2C_FIELD(arg0,ScriptWord7C **,0x38);src.i.hi=p->i.hi;src.i.lo=p->i.lo;
+ p=arg0->f38;src.i.hi=p->i.hi;src.i.lo=p->i.lo;
  t0.v=fn_803AD5E0(&src,0);x=t0;
  t1.v=fn_803AD394(&x);arg0->f98=t1.i.lo;
  t2.v=fn_803AD6E0(&src,((u8 *)lbl_803E8A94),0);x=t2;

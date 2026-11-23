@@ -36,6 +36,14 @@ struct VMotion {
     virtual void v06(s32 arg1);
 };
 
+/* a data chunk: tag, byte-swapped size and payload offset, then (list chunks) the payload words */
+typedef struct Chunk800AF588 {
+    u32 id;
+    s32 size;
+    s32 offset;
+    s32 count;
+    s32 data[1];
+} Chunk800AF588;
 typedef struct Triple {
     s32 unk0;
     s32 unk4;
@@ -308,7 +316,7 @@ r=((v>>8)&0xff00)|(r&0xffff00ff);
 return (v>>24)|(r&0xffffff00);
 }
 
-s32 fn_800AFD60(Obj803EC328 *arg0,s32 *arg1) {
+s32 fn_800AFD60(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -321,17 +329,17 @@ s32 *cur;
 s32 i;
 u32 size;
 Obj80438A20 *p;
-s32 count=fn_800BE65C(arg1);
+s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f14 = (void *)count;
 if(!count) return 1;
 if(!(arg0->f18 = (void *)fn_8000D7B8(count*4))) goto fail;
 if(!(arg0->f1C=fn_8000D7B8(((s32)arg0->f14)*4))) goto fail;
 if(!(arg0->f20=fn_8000D7B8(((s32)arg0->f14)*4))) goto fail;
-table=(u8 *)arg1+0x10;
+table=(u8 *)arg1->data;
 fn_8037EDD0(arg0->f1C,(s32)table,((s32)arg0->f14)*4);
 fn_8037EDD0(arg0->f20,(s32)table+((s32)arg0->f14)*4,((s32)arg0->f14)*4);
-size=SwapSize800AF588(arg1[1]);
-cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1[2]));
+size=SwapSize800AF588(arg1->size);
+cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1->offset));
 end=(s32 *)(size+(u32)cur);
 i=0;
 while(cur && cur<end) {
@@ -351,7 +359,7 @@ fail:
 return 0;
 }
 
-s32 fn_800AFEDC(Obj803EC328 *arg0,s32 *arg1) {
+s32 fn_800AFEDC(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -364,17 +372,17 @@ s32 *cur;
 s32 i;
 u32 size;
 Obj80438A00 *p;
-s32 count=fn_800BE65C(arg1);
+s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f24=count;
 if(!count) return 1;
 if(!(arg0->f28=fn_8000D7B8(count*4))) goto fail;
 if(!(arg0->f2C = (void *)fn_8000D7B8(arg0->f24*4))) goto fail;
 if(!(arg0->f30=fn_8000D7B8(arg0->f24*4))) goto fail;
-table=(u8 *)arg1+0x10;
+table=(u8 *)arg1->data;
 fn_8037EDD0(((s32)arg0->f2C),(s32)table,arg0->f24*4);
 fn_8037EDD0(arg0->f30,(s32)table+arg0->f24*4,arg0->f24*4);
-size=SwapSize800AF588(arg1[1]);
-cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1[2]));
+size=SwapSize800AF588(arg1->size);
+cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1->offset));
 end=(s32 *)(size+(u32)cur);
 i=0;
 while(cur && cur<end) {
@@ -394,7 +402,7 @@ fail:
 return 0;
 }
 
-s32 fn_800B0058(Obj803EC328 *arg0,s32 *arg1) {
+s32 fn_800B0058(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -407,17 +415,17 @@ s32 *cur;
 s32 i;
 u32 size;
 Obj804392E0 *p;
-s32 count=fn_800BE65C(arg1);
+s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f34=count;
 if(!count) return 1;
 if(!(arg0->f38=fn_8000D7B8(count*4))) goto fail;
 if(!(arg0->f3C=fn_8000D7B8(arg0->f34*4))) goto fail;
 if(!(arg0->f40=fn_8000D7B8(arg0->f34*4))) goto fail;
-table=(u8 *)arg1+0x10;
+table=(u8 *)arg1->data;
 fn_8037EDD0(arg0->f3C,(s32)table,arg0->f34*4);
 fn_8037EDD0(arg0->f40,(s32)table+arg0->f34*4,arg0->f34*4);
-size=SwapSize800AF588(arg1[1]);
-cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1[2]));
+size=SwapSize800AF588(arg1->size);
+cur=(s32 *)((u8 *)arg1+SwapOfs800AF588(arg1->offset));
 end=(s32 *)(size+(u32)cur);
 i=0;
 while(cur && cur<end) {
@@ -437,7 +445,7 @@ fail:
 return 0;
 }
 
-s32 fn_800B01D4(Obj803EC328 *arg0,s32 *arg1) {
+s32 fn_800B01D4(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -451,20 +459,20 @@ s32 i;
 u32 size;
 Obj80439350 *p;
 u32 offset;
-s32 count=fn_800BE65C(arg1);
+s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f44=count;
 if(!count) return 1;
 if(!(arg0->f48=fn_8000D7B8(count*4))) goto fail;
 if(!(arg0->f4C=fn_8000D7B8(arg0->f44*4))) goto fail;
 if(!(arg0->f50=fn_8000D7B8(arg0->f44*4))) goto fail;
-table=(u8 *)arg1+0x10;
+table=(u8 *)arg1->data;
 fn_8037EDD0(arg0->f4C,(s32)table,arg0->f44*4);
 fn_8037EDD0(arg0->f50,(s32)table+arg0->f44*4,arg0->f44*4);
-size=SwapSize800AF588(arg1[1]);
-offset=((u32)arg1[2])<<24;
-offset=((((u32)arg1[2])<<8)&0xff0000)|(offset&0xff00ffff);
-offset=((((u32)arg1[2])>>8)&0xff00)|(offset&0xffff00ff);
-offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
+size=SwapSize800AF588(arg1->size);
+offset=((u32)arg1->offset)<<24;
+offset=((((u32)arg1->offset)<<8)&0xff0000)|(offset&0xff00ffff);
+offset=((((u32)arg1->offset)>>8)&0xff00)|(offset&0xffff00ff);
+offset=(((u32)arg1->offset)>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 end=(s32 *)(size+(u32)cur);
 i=0;
@@ -487,7 +495,7 @@ return 0;
 
 #pragma opt_lifetimes off /* hack: needed for the target's code (pmin-verified); no natural form found */
 /* unit-local structs (m2 fork A) */
-s32 fn_800B035C(Obj803EC328 *arg0,s32 *arg1) {
+s32 fn_800B035C(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
@@ -497,7 +505,7 @@ u8 *table;
 u32 end;
 u32 a,b,offset,size;
 s32 *p;
-s32 count=fn_800BE65C(arg1);
+s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f54=count;
 if(!count) return 1;
 arg0->f5C=fn_8000D7B8(count*4);
@@ -508,10 +516,10 @@ arg0->f60=fn_8000D7B8(arg0->f54*4);
 if(!arg0->f60) goto fail;
 arg0->f64=fn_8000D7B8(arg0->f54*4);
 if(!arg0->f64) goto fail;
-table=(u8 *)arg1+0x10;
+table=(u8 *)arg1->data;
 fn_8037EDD0(arg0->f60,(s32)table,arg0->f54*4);
 fn_8037EDD0(arg0->f64,(s32)table+arg0->f54*4,arg0->f54*4);
-a=arg1[1];b=arg1[2];
+a=arg1->size;b=arg1->offset;
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
@@ -535,7 +543,7 @@ fail: return 0;
 }
 
 /* unit-local structs (m2 fork A) */
-s32 fn_800B04DC(Obj803EC328 *arg0,s32 *arg1) {
+s32 fn_800B04DC(Obj803EC328 *arg0,Chunk800AF588 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
@@ -545,7 +553,7 @@ u8 *table;
 u32 end;
 u32 a,b,offset,size;
 s32 *p;
-s32 count=fn_800BE65C(arg1);
+s32 count=fn_800BE65C((s32 *)arg1);
 arg0->f68=count;
 if(!count) return 1;
 arg0->f70=fn_8000D7B8(count*4);
@@ -556,10 +564,10 @@ arg0->f74=fn_8000D7B8(arg0->f68*4);
 if(!arg0->f74) goto fail;
 arg0->f78=fn_8000D7B8(arg0->f68*4);
 if(!arg0->f78) goto fail;
-table=(u8 *)arg1+0x10;
+table=(u8 *)arg1->data;
 fn_8037EDD0(arg0->f74,(s32)table,arg0->f68*4);
 fn_8037EDD0(arg0->f78,(s32)table+arg0->f68*4,arg0->f68*4);
-a=arg1[1];b=arg1[2];
+a=arg1->size;b=arg1->offset;
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);

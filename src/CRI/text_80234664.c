@@ -378,8 +378,8 @@ s16 *ADXB_GetPcmBuf(ADXB_OBJ *arg0) {
     return arg0->x3c;
 }
 
-M2C_UNK ADXB_GetFormat(s32 arg0) {
-    return ((ADXB_OBJ *)((void *)arg0))->x98;
+M2C_UNK ADXB_GetFormat(ADXB_OBJ *arg0) {
+    return arg0->x98;
 }
 
 s32 ADXB_GetSfreq(ADXB_OBJ *arg0) {
@@ -436,8 +436,8 @@ s32 ADXB_GetTotalNumSmpl(ADXB_OBJ *arg0) {
     return arg0->total_nsmpl;
 }
 
-M2C_UNK ADXB_GetNumLoop(s32 arg0) {
-    return ((ADXB_OBJ *)((void *)arg0))->x24;
+M2C_UNK ADXB_GetNumLoop(ADXB_OBJ *arg0) {
+    return arg0->x24;
 }
 
 s32 ADXB_GetLpStartPos(ADXB_OBJ *arg0) {
@@ -455,8 +455,8 @@ s32 ADXB_GetLpEndPos(ADXB_OBJ *arg0) {
     return arg0->x30;
 }
 
-M2C_UNK ADXB_GetLpEndOfst(s32 arg0) {
-    return ((ADXB_OBJ *)((void *)arg0))->x34;
+M2C_UNK ADXB_GetLpEndOfst(ADXB_OBJ *arg0) {
+    return arg0->x34;
 }
 
 s32 ADXB_GetAinfLen(ADXB_OBJ *arg0) {
@@ -471,9 +471,9 @@ s16 ADXB_GetDefPan(ADXB_OBJ *arg0, s32 arg1) {
     return arg0->def_pan[arg1];
 }
 
-M2C_UNK ADXB_TakeSnapshot(s32 arg0) {
-    ADXPD_GetDly(((ADXB_OBJ *)arg0)->pd, (u8 *) arg0 + 0xB0, (u8 *) arg0 + 0xB4);
-    ADXPD_GetExtPrm(((ADXB_OBJ *)arg0)->pd, (s16 *) ((u8 *) arg0 + 0xA6), (s16 *) ((u8 *) arg0 + 0xA8), (s16 *) ((u8 *) arg0 + 0xAA));
+M2C_UNK ADXB_TakeSnapshot(ADXB_OBJ *arg0) {
+    ADXPD_GetDly(arg0->pd, &arg0->xB0, &arg0->ahx);
+    ADXPD_GetExtPrm(arg0->pd, &arg0->extprm[0], &arg0->extprm[1], &arg0->extprm[2]);
 }
 
 void ADXB_RestoreSnapshot(ADXB_OBJ *arg0) {
@@ -552,20 +552,20 @@ s32 ADXB_GetStat(ADXB_OBJ *arg0) {
     return arg0->stat;
 }
 
-void ADXB_EntryData(void *arg0, s32 arg1, s32 arg2) {
-    if ((s16) (*(s16 *)((char *)(arg0) + 0x98)) == 0) {
-        (*(s32 *)((char *)(arg0) + 0x48)) = arg1;
-        (*(s32 *)((char *)(arg0) + 0x4C)) = (s32) (arg2 / (s8) (*(u8 *)((char *)(arg0) + 0xF)));
-        (*(s32 *)((char *)(arg0) + 0x74)) = 0;
+void ADXB_EntryData(ADXB_OBJ *arg0, u8 *arg1, s32 arg2) {
+    if (arg0->x98 == 0) {
+        arg0->inbuf = arg1;
+        arg0->inbuf_nsmpl = arg2 / (s8)arg0->x0f;
+        arg0->x74 = 0;
     } else {
-        (*(s32 *)((char *)((int)arg0) + 0x4C)) = (s32) (arg2 / (s32) (((s8) (*(u8 *)((char *)(arg0) + 0xD)) / 8) * (s8) (*(u8 *)((char *)(arg0) + 0xE))));
-        (*(s32 *)((char *)(arg0) + 0x48)) = arg1;
-        (*(s32 *)((char *)(arg0) + 0x74)) = 0;
+        arg0->inbuf_nsmpl = arg2 / ((arg0->bps / 8) * arg0->nch);
+        arg0->inbuf = arg1;
+        arg0->x74 = 0;
     }
-    (*(s32 *)((char *)(arg0) + 0x90)) = 0;
-    (*(s32 *)((char *)(arg0) + 0x94)) = 0;
-    (*(s32 *)((char *)(arg0) + 0xF4)) = 0;
-    (*(s32 *)((char *)(arg0) + 0xF0)) = 0;
+    arg0->dec_nsmpl = 0;
+    arg0->dec_nbyte = 0;
+    arg0->xF4 = 0;
+    arg0->cb_nbyte = 0;
 }
 
 void ADXB_Start(ADXB_OBJ *arg0) {

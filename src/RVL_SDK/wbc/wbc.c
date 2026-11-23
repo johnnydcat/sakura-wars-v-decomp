@@ -4,13 +4,14 @@
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_804A6B90 T_lbl_804A6B90;
 #define T_lbl_804A6B90_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
+    u8 f0[0x4]; /* [2] reference temperature, [3] calibration table select */ \
+    u32 f4; /* crc of the calibration readings */ \
+    u8 p8[0x10];
 struct T_lbl_804A6B90 { T_lbl_804A6B90_MEMBERS };
 
 u32 lbl_804A6778[256] = {0};
 u16 lbl_804A6B78[4][3] = {0}; /* calibration readings: per load sensor, at 0 / 17 / 34 kg */
-u8 lbl_804A6B90[0x18] = {0};
+T_lbl_804A6B90 lbl_804A6B90 = {0};
 f64 lbl_804A6BA8[4][7] = {0}; /* per sensor: slopes[3], intercepts[3], zero point */
 u8 lbl_804A6C88[0x18] = {0};
 volatile s32 lbl_80570310 = 0;
@@ -56,17 +57,17 @@ s32 calc_read_crc(void) {
     u32 entry;
     u16 x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x0;
     x0=((u16 *)lbl_804A6B78)[0];
-    x1=((u16 *)lbl_804A6B78)[3];
-    x2=((u16 *)lbl_804A6B78)[6];
-    x3=((u16 *)lbl_804A6B78)[9];
-    x4=((u16 *)lbl_804A6B78)[1];
-    x5=((u16 *)lbl_804A6B78)[4];
-    x6=((u16 *)lbl_804A6B78)[7];
-    x7=((u16 *)lbl_804A6B78)[10];
-    x8=((u16 *)lbl_804A6B78)[2];
-    x9=((u16 *)lbl_804A6B78)[5];
-    x10=((u16 *)lbl_804A6B78)[8];
-    x11=((u16 *)lbl_804A6B78)[11];
+    x1=lbl_804A6B78[1][0];
+    x2=lbl_804A6B78[2][0];
+    x3=lbl_804A6B78[3][0];
+    x4=lbl_804A6B78[0][1];
+    x5=lbl_804A6B78[1][1];
+    x6=lbl_804A6B78[2][1];
+    x7=lbl_804A6B78[3][1];
+    x8=lbl_804A6B78[0][2];
+    x9=lbl_804A6B78[1][2];
+    x10=lbl_804A6B78[2][2];
+    x11=lbl_804A6B78[3][2];
     buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
     buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
     buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
@@ -79,10 +80,10 @@ s32 calc_read_crc(void) {
     buf[18] = (x9 >> 8) & 0xFF; buf[19] = x9 & 0xFF;
     buf[20] = (x10 >> 8) & 0xFF; buf[21] = x10 & 0xFF;
     buf[22] = (x11 >> 8) & 0xFF; buf[23] = x11 & 0xFF;
-    buf[24] = ((volatile u8 *)lbl_804A6B90)[0];
-    buf[25] = ((volatile u8 *)lbl_804A6B90)[1];
-    buf[26] = ((volatile u8 *)lbl_804A6B90)[2];
-    buf[27] = lbl_804A6B90[3];
+    buf[24] = ((volatile u8 *)lbl_804A6B90.f0)[0];
+    buf[25] = ((volatile u8 *)lbl_804A6B90.f0)[1];
+    buf[26] = ((volatile u8 *)lbl_804A6B90.f0)[2];
+    buf[27] = lbl_804A6B90.f0[3];
     n=28;
     if (lbl_80570314 == 0) {
         make_crc_table();
@@ -100,17 +101,17 @@ s32 calc_read_crc(void) {
 void getOffset(s32 arg0, s32 arg1) {
  extern u8 lbl_8057032C;extern volatile s32 lbl_80570310;
  u16 table0[3]={0,12500,25000},table1[3]={0,17000,34000},x[3],y[3];
- volatile u8 *info;u16 *v;f64 *out;
+ volatile T_lbl_804A6B90 *info;u16 *v;f64 *out;
  u16 *px,*py;f64 *m,*b;
  s32 i,j;
  if(arg1==0) {
-  lbl_804A6B90[0]=lbl_8057032C;
-  {u32 crc=calc_read_crc();info=lbl_804A6B90;
-  if(((T_lbl_804A6B90 *)info)->f4==crc) {
+  lbl_804A6B90.f0[0]=lbl_8057032C;
+  {u32 crc=calc_read_crc();info=&lbl_804A6B90;
+  if(info->f4==crc) {
    v=lbl_804A6B78[0];out=lbl_804A6BA8[0];
    for(i=0;i<4;i++,v+=3,out+=7) {
     u16 first=v[0];
-    for(j=0;j<3;j++){u32 mode=info[3];if(mode==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+    for(j=0;j<3;j++){u32 mode=info->f0[3];if(mode==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
     px=x;py=y;m=out;b=out+3;
     for(j=0;j<2;j++,px++,py++,m++,b++) {
      f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -132,12 +133,12 @@ void getOffset(s32 arg0, s32 arg1) {
 void getBattThrsh(s32 arg0, s32 arg1) {
     M2C_UNK WPADGetBLReg(s32, void *, s32, void (*)(s32, s32));
     void getOffset(s32, s32);
-    extern u8 lbl_804A6B90[];
+    extern T_lbl_804A6B90 lbl_804A6B90;
     extern u8 lbl_8057032C;
     extern u8 lbl_8057032D;
 
     if (arg1 == 0) {
-        lbl_804A6B90[1] = lbl_8057032D;
+        lbl_804A6B90.f0[1] = lbl_8057032D;
         lbl_8057032C = 0;
         WPADGetBLReg(3, &lbl_8057032C, 0x20, getOffset);
     }
@@ -145,13 +146,13 @@ void getBattThrsh(s32 arg0, s32 arg1) {
 
 void get_calibration5(s32 arg0, s32 arg1) {
     M2C_UNK WPADGetBLReg(s32, void *, s32, void (*)(s32, s32));
-    extern u8 lbl_804A6B90[];
+    extern T_lbl_804A6B90 lbl_804A6B90;
     extern u8 lbl_804A6C88[];
     extern u8 lbl_8057032D;
 
     if (arg1 == 0) {
-        lbl_804A6B90[2] = lbl_804A6C88[0];
-        lbl_804A6B90[3] = lbl_804A6C88[1];
+        lbl_804A6B90.f0[2] = lbl_804A6C88[0];
+        lbl_804A6B90.f0[3] = lbl_804A6C88[1];
         lbl_8057032D = 0;
         WPADGetBLReg(3, &lbl_8057032D, 0x21, getBattThrsh);
     }
@@ -160,11 +161,11 @@ void get_calibration5(s32 arg0, s32 arg1) {
 void get_calibration3(s32 arg0, s32 arg1) {
     M2C_UNK WPADGetBLCalibration(s32, void *, s32, s32, void (*)(s32, s32));
     M2C_UNK memset(void *, s32, s32);
-    extern u8 lbl_804A6B90[];
+    extern T_lbl_804A6B90 lbl_804A6B90;
     extern u8 lbl_804A6C88[];
 
     if (arg1 == 0) {
-        ((T_lbl_804A6B90 *)lbl_804A6B90)->f4 = (lbl_804A6C88[0] << 24) | (lbl_804A6C88[1] << 16) | (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
+        lbl_804A6B90.f4 = (lbl_804A6C88[0] << 24) | (lbl_804A6C88[1] << 16) | (lbl_804A6C88[2] << 8) | lbl_804A6C88[3];
         memset(lbl_804A6C88, 0, 0x10);
         WPADGetBLCalibration(3, lbl_804A6C88, 0x60, 0x10, get_calibration5);
     }
@@ -329,7 +330,7 @@ s32 WBCGetBatteryLevel(u8 arg0) {
 
 static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     extern volatile s32 lbl_80570310;
-    extern u8 lbl_804A6B90[];
+    extern T_lbl_804A6B90 lbl_804A6B90;
     s8 c;
     f64 scale;
 
@@ -344,7 +345,7 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     if (c == 0x7F || c == -0x80) {
         return -3;
     }
-    *value = x * (1.0 - 0.007f * ((f64)(c - (s8)lbl_804A6B90[2]) / 10.0));
+    *value = x * (1.0 - 0.007f * ((f64)(c - (s8)lbl_804A6B90.f0[2]) / 10.0));
     return 0;
 }
 

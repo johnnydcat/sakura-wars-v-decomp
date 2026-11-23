@@ -68,7 +68,7 @@
 typedef struct S_criProcess8026E334_80280634 { S_criProcess8026E334_80280634_MEMBERS } S_criProcess8026E334_80280634;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803D1C28_f20AC Obj803D1C28_f20AC;
-typedef struct T_fn_80280BE8_var_r29 T_fn_80280BE8_var_r29;
+
 typedef struct T_fn_802807A4_src T_fn_802807A4_src;
 #define Obj803D1C28_f20AC_MEMBERS \
     void *f0; \
@@ -76,10 +76,7 @@ typedef struct T_fn_802807A4_src T_fn_802807A4_src;
     u8 p8[0x3C]; \
     s32 f44;
 struct Obj803D1C28_f20AC { Obj803D1C28_f20AC_MEMBERS };
-#define T_fn_80280BE8_var_r29_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC;
-struct T_fn_80280BE8_var_r29 { T_fn_80280BE8_var_r29_MEMBERS };
+
 #define T_fn_802807A4_src_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -93,7 +90,8 @@ struct T_fn_802807A4_src { T_fn_802807A4_src_MEMBERS };
 
 s32 SFLIB_SetErr();
 
-typedef struct CriCallbacks60 { s32 (**entries[15])(s32,s32,s32,s32); } CriCallbacks60;
+/* the 15 transfer driver interfaces of the library work (SFLIB_WORK.x1B4..) */
+typedef struct CriCallbacks60 { SFD_TR_IF *entries[15]; } CriCallbacks60;
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -121,22 +119,22 @@ void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2);
 
 s32 fn_80280634(CriCallbacks60 *arg0, CriCallbacks60 *arg1) {
 s32 result=0;
-s32 (***p)(s32,s32,s32,s32)=(void *)arg1;
+SFD_TR_IF **p=arg1->entries;
 s32 i=0;
 *arg0=*arg1;
 for(;i<15;i++,p++) {
 if(*p==0) break;
-result=(**p)(0,0,0,0);
+result=(*p)->functions[0](0,0,0,0);
 if(result!=0) break;
 }
 return result;
 }
 
-s32 fn_8028072C(void **arg0) {
+s32 fn_8028072C(SFD_TR_IF **arg0) {
     s32 var_r3;
     s32 var_r31;
-    void *temp_r4;
-    void **var_r30;
+    SFD_TR_IF *temp_r4;
+    SFD_TR_IF **var_r30;
 
     var_r31 = 0;
     var_r30 = arg0;
@@ -144,7 +142,7 @@ s32 fn_8028072C(void **arg0) {
 loop_1:
     temp_r4 = *var_r30;
     if (temp_r4 != NULL) {
-        var_r3 = (*(s32 (**)(s32, s32, s32, s32))((char *)(temp_r4) + 4))(0, 0, 0, 0);
+        var_r3 = temp_r4->functions[1](0, 0, 0, 0);
         if (var_r3 == 0) {
             var_r30 += 1;
             ++var_r31;
@@ -254,20 +252,20 @@ else {arg0->f15D8=7;arg0->f21C4=4;}
 if(arg1->f20) {arg0->f2038=7;arg0->f1730=1;arg0->f1734=8;arg0->f2208=7;}
 }
 
-s32 fn_80280BE8(s32 arg0, s32 arg1) {
-    s32 temp;
+s32 fn_80280BE8(SFD_OBJ *arg0, s32 arg1) {
+    SFD_TR_IF *trif;
     s32 var_r30;
-    T_fn_80280BE8_var_r29 *var_r29;
+    SFD_TR *var_r29;
     s32 var_r3;
 
     var_r30 = 0;
-    var_r29 = (void *)(arg0 + 0x1FD8);
+    var_r29 = arg0->tr;
     var_r3 = 0;
 loop_1:
-    temp = var_r29->fC;
-    if (temp == 0 || (var_r3 = ((s32 (**)(s32, s32, s32, s32))temp)[arg1](arg0, 0, 0, 0)) == 0) {
+    trif = var_r29->trif;
+    if (trif == 0 || (var_r3 = trif->functions[arg1](arg0, 0, 0, 0)) == 0) {
         var_r30 += 1;
-        var_r29 = (T_fn_80280BE8_var_r29 *)((u8 *)var_r29 + 0x44);
+        var_r29++;
         if (var_r30 < 9) {
             goto loop_1;
         }
@@ -275,53 +273,34 @@ loop_1:
     return var_r3;
 }
 
-typedef struct T80280C78_a_elem {
-    u8 p0[0x4];
-    u8 *f4;
-    u8 p8[0x34];
-    s32 f3C;
-    s32 f40;
-} T80280C78_a_elem;
-typedef struct T80280C78_a {
-    u8 p0[0x1F9C];
-    T80280C78_a_elem f1F9C[1];
-    T80280C78_a_elem f1FE0[1];
-} T80280C78_a;
-s32 fn_80280C78(T80280C78_a *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
-    u8 *table = arg0->f1FE0[arg1].f4;
+
+s32 fn_80280C78(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
+    SFD_TR_IF *table = arg0->tr[arg1].trif;
 
     if (table == NULL) {
         return 0;
     }
-    return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
+    return table->functions[arg2](arg0, arg3, arg4, 0);
 }
 
-void fn_80280CB4(T80280C78_a *arg0, s32 arg1, s32 arg2) {
-    arg0->f1F9C[arg1].f3C = arg2;
+void fn_80280CB4(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+    arg0->tr[arg1].prepflg = arg2;
 }
 
-s32 fn_80280CC4(T80280C78_a *arg0, s32 arg1) {
-    return arg0->f1F9C[arg1].f3C;
+s32 fn_80280CC4(SFD_OBJ *arg0, s32 arg1) {
+    return arg0->tr[arg1].prepflg;
 }
 
-void fn_80280CD4(T80280C78_a *arg0, s32 arg1, s32 arg2) {
-    arg0->f1F9C[arg1].f40 = arg2;
+void fn_80280CD4(SFD_OBJ *arg0, s32 arg1, s32 arg2) {
+    arg0->tr[arg1].termflg = arg2;
 }
 
-s32 fn_80280CE4(T80280C78_a *arg0, s32 arg1) {
-    return arg0->f1F9C[arg1].f40;
+s32 fn_80280CE4(SFD_OBJ *arg0, s32 arg1) {
+    return arg0->tr[arg1].termflg;
 }
 
-typedef struct T80280C78_a_elem_2 {
-    u8 p0[0x4];
-    s32 f4;
-    u8 p8[0x3C];
-} T80280C78_a_elem_2;
-typedef struct T80280C78_a_2 {
-    u8 p0[0x1FE0];
-    T80280C78_a_elem_2 f1FE0[1];
-} T80280C78_a_2;
-s32 fn_80280CF4(T80280C78_a_2 *arg0, s32 arg1) {
-    return arg0->f1FE0[arg1].f4 != 0;
+
+s32 fn_80280CF4(SFD_OBJ *arg0, s32 arg1) {
+    return arg0->tr[arg1].trif != 0;
 }
 

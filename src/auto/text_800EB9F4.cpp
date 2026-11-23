@@ -39,7 +39,7 @@ typedef struct S800EB9F4_p2 { S800EB9F4_p2_MEMBERS } S800EB9F4_p2;
     u32 f4;
 typedef struct S800EBC44_q { S800EBC44_q_MEMBERS } S800EBC44_q;
 /* T_fn_800EC114_sp8: pointer type inferred from use (tinf): fn_800EC114:sp8 */
-typedef struct T_fn_800EC114_sp8 { u8 p0[0x8]; union { f32 f8; s32 f8_1; }; } T_fn_800EC114_sp8;
+typedef struct T_fn_800EC114_sp8 { s32 f0; s32 f4; union { f32 f8; s32 f8_1; }; s32 fC; } T_fn_800EC114_sp8;
 /* S800EC114_temp_r31: pointer type inferred from use (tinf): fn_800EC114:temp_r31 */
 #define S800EC114_temp_r31_MEMBERS \
     u8 p0[0x120]; \
@@ -207,10 +207,11 @@ p=(T800EBC44_p *)arg0->f40;
 q=(Obj803DFCB0 *)(((void *)p->f44));
 if(!q || !p->f48) v=0; else v=*(s32*)q;
 fn_8001AC78((void *)arg0->f44,v,0,0,0,0);
-((VSwitch *)arg0->f44)->v04(2);
-((VSwitch *)arg0->f44)->v04(10);
-((VSwitch *)arg0->f44)->v04(12);
-((VSwitch *)arg0->f44)->v04(13);
+{ VSwitch *sw;
+sw=(VSwitch *)arg0->f44; sw->v04(2);
+sw=(VSwitch *)arg0->f44; sw->v04(10);
+sw=(VSwitch *)arg0->f44; sw->v04(12);
+sw=(VSwitch *)arg0->f44; sw->v04(13); }
 arg0->f34=2;
 arg0->f4C=25;
 case 2:
@@ -300,7 +301,7 @@ void fn_800EC114(Obj803F7780 *arg0) {
     M2C_UNK fn_80362968(void *);
     M2C_UNK fn_8039E28C();
     M2C_UNK fn_8039E338(void *, void *, void *);
-    s32 sp8[4];
+    T_fn_800EC114_sp8 sp8;
     void *m;
     S800EC114_temp_r31 *temp_r31;
     struct {u64 value;} saved;
@@ -321,12 +322,12 @@ void fn_800EC114(Obj803F7780 *arg0) {
         fn_80362980(lbl_805709A0);
         fn_8039E28C();
         m = (void *) fn_80362980(lbl_805709A0);
-        ((T_fn_800EC114_sp8 *)sp8)->f8_1 = 0;
-        sp8[0] = 0;
-        sp8[1] = 0;
-        sp8[3] = 0;
-        ((T_fn_800EC114_sp8 *)sp8)->f8 = 2.0f;
-        fn_8039E338(m, m, sp8);
+        sp8.f8_1 = 0;
+        sp8.f0 = 0;
+        sp8.f4 = 0;
+        sp8.fC = 0;
+        sp8.f8 = 2.0f;
+        fn_8039E338(m, m, &sp8);
         fn_80362968(lbl_805709A0);
         temp_r29 = (S80362BB0 *)lbl_805709A0;
         ((M2C_UNK (*)(void *))fn_80362BB0)(temp_r29);

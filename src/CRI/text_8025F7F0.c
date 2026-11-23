@@ -2,7 +2,6 @@
 #include "common.h"
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_criProcess8026E334_8025F7F0: first parameter of criProcess8026E334 */
 /* S8025F81C: first parameter of fn_8025F81C; merged: S80260324 */
 #define S8025F81C_MEMBERS \
     u8 p0[0x18]; \
@@ -20,22 +19,18 @@ typedef struct S8025F81C { S8025F81C_MEMBERS } S8025F81C;
     u8 *f24; \
     u8 *f28;
 typedef struct S8025FE6C { S8025FE6C_MEMBERS } S8025FE6C;
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
-typedef struct S8025F81C_f24_2 S8025F81C_f24_2;
-#define S8025F81C_f24_2_MEMBERS \
-    u64 f0; \
-    u64 f8; \
-    u8 f10;
-struct S8025F81C_f24_2 { S8025F81C_f24_2_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
-/* pointee structs (pointer analysis, s58) */
+
+/* one row of a 16-pel block read from a picture plane (rows are `stride` bytes apart, any alignment) */
+typedef union PelRow8025F7F0 {
+    u8 b[20];
+    u16 h[10];
+    u32 w[5];
+    u64 d[2];
+} PelRow8025F7F0;
+
+/* the row whose first word holds the pel at p: p - skew is word aligned */
+static inline PelRow8025F7F0 *PelRowAt8025F7F0(u8 *p, s32 skew) { return (PelRow8025F7F0 *)(p - skew); }
+static inline PelRow8025F7F0 *PelRowOf8025F7F0(u8 *p) { return (PelRow8025F7F0 *)p; }
 
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
@@ -62,31 +57,6 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
     arg0[16] = d;
 }
 
-#pragma pack(push, 1)
-typedef struct T_fn_8025F81C_p {
-    u8 pad0[0x1];
-    u32 f1;
-    u32 f5;
-    u32 f9;
-    u32 fD;
-} T_fn_8025F81C_p;
-#pragma pack(pop)
-#pragma pack(push, 2)
-typedef struct T_fn_8025F81C_p_2 {
-    u8 pad0[0x2];
-    u32 f2;
-    u32 f6;
-    u32 fA;
-} T_fn_8025F81C_p_2;
-#pragma pack(pop)
-#pragma pack(push, 1)
-typedef struct T_fn_8025F81C_p_3 {
-    u8 pad0[0x3];
-    u32 f3;
-    u32 f7;
-    u32 fB;
-} T_fn_8025F81C_p_3;
-#pragma pack(pop)
 void fn_8025F81C(S8025F81C *arg0) {
     u8 *a;
 
@@ -97,37 +67,38 @@ void fn_8025F81C(S8025F81C *arg0) {
         u64 *dst = ((u64 *)arg0->f18);
         s32 stride = arg0->f20 & ~7;
         u8 *p;
+        PelRow8025F7F0 *row;
         u64 x0, x1, y0, y1;
-        x0 = ((S8025F81C_f24_2 *)a)->f0; x1 = ((S8025F81C_f24_2 *)a)->f8; p = a + stride;
-        y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        row = (PelRow8025F7F0 *)a; x0 = row->d[0]; x1 = row->d[1]; p = a + stride;
+        row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[0] = x0; dst[8] = x1;
-        p += stride; x0 = ((S8025F81C_f24_2 *)p)->f0; x1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; x0 = row->d[0]; x1 = row->d[1];
         dst[1] = y0; dst[9] = y1;
-        p += stride; y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[2] = x0; dst[10] = x1;
-        p += stride; x0 = ((S8025F81C_f24_2 *)p)->f0; x1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; x0 = row->d[0]; x1 = row->d[1];
         dst[3] = y0; dst[11] = y1;
-        p += stride; y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[4] = x0; dst[12] = x1;
-        p += stride; x0 = ((S8025F81C_f24_2 *)p)->f0; x1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; x0 = row->d[0]; x1 = row->d[1];
         dst[5] = y0; dst[13] = y1;
-        p += stride; y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[6] = x0; dst[14] = x1;
-        p += stride; x0 = ((S8025F81C_f24_2 *)p)->f0; x1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; x0 = row->d[0]; x1 = row->d[1];
         dst[7] = y0; dst[15] = y1;
-        p += stride; y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[16] = x0; dst[24] = x1;
-        p += stride; x0 = ((S8025F81C_f24_2 *)p)->f0; x1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; x0 = row->d[0]; x1 = row->d[1];
         dst[17] = y0; dst[25] = y1;
-        p += stride; y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[18] = x0; dst[26] = x1;
-        p += stride; x0 = ((S8025F81C_f24_2 *)p)->f0; x1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; x0 = row->d[0]; x1 = row->d[1];
         dst[19] = y0; dst[27] = y1;
-        p += stride; y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[20] = x0; dst[28] = x1;
-        p += stride; x0 = ((S8025F81C_f24_2 *)p)->f0; x1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; x0 = row->d[0]; x1 = row->d[1];
         dst[21] = y0; dst[29] = y1;
-        p += stride; y0 = ((S8025F81C_f24_2 *)p)->f0; y1 = ((S8025F81C_f24_2 *)p)->f8;
+        p += stride; row = (PelRow8025F7F0 *)p; y0 = row->d[0]; y1 = row->d[1];
         dst[22] = x0; dst[30] = x1;
         dst[23] = y0; dst[31] = y1;
         return;
@@ -135,39 +106,40 @@ void fn_8025F81C(S8025F81C *arg0) {
     case 4: {
         u32 *dst = arg0->f18;
         s32 stride = arg0->f20 & ~3;
-        u8 *p;
+        union { u8 *b; PelRow8025F7F0 *row; } p;
+        PelRow8025F7F0 *first = (PelRow8025F7F0 *)a;
         u32 w0, w1, w2, w3;
-        w0 = ((u32 *)a)[0]; w1 = ((u32 *)a)[1]; w2 = ((u32 *)a)[2]; w3 = ((u32 *)a)[3]; p = a + stride;
+        w0 = first->w[0]; w1 = first->w[1]; w2 = first->w[2]; w3 = first->w[3]; p.b = a + stride;
         dst[0] = w0; dst[1] = w1; dst[16] = w2; dst[17] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[2] = w0; dst[3] = w1; dst[18] = w2; dst[19] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[4] = w0; dst[5] = w1; dst[20] = w2; dst[21] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[6] = w0; dst[7] = w1; dst[22] = w2; dst[23] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[8] = w0; dst[9] = w1; dst[24] = w2; dst[25] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[10] = w0; dst[11] = w1; dst[26] = w2; dst[27] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[12] = w0; dst[13] = w1; dst[28] = w2; dst[29] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[14] = w0; dst[15] = w1; dst[30] = w2; dst[31] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[32] = w0; dst[33] = w1; dst[48] = w2; dst[49] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[34] = w0; dst[35] = w1; dst[50] = w2; dst[51] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[36] = w0; dst[37] = w1; dst[52] = w2; dst[53] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[38] = w0; dst[39] = w1; dst[54] = w2; dst[55] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[40] = w0; dst[41] = w1; dst[56] = w2; dst[57] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[42] = w0; dst[43] = w1; dst[58] = w2; dst[59] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3]; p += stride;
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3]; p.b += stride;
         dst[44] = w0; dst[45] = w1; dst[60] = w2; dst[61] = w3;
-        w0 = ((u32 *)p)[0]; w1 = ((u32 *)p)[1]; w2 = ((u32 *)p)[2]; w3 = ((u32 *)p)[3];
+        w0 = p.row->w[0]; w1 = p.row->w[1]; w2 = p.row->w[2]; w3 = p.row->w[3];
         dst[46] = w0; dst[47] = w1; dst[62] = w2; dst[63] = w3;
         return;
     }
@@ -178,15 +150,16 @@ void fn_8025F81C(S8025F81C *arg0) {
         u32 *dst;
         u32 a0,a1,a2,a3;
         u8 *p = a;
+        PelRow8025F7F0 *row;
         dst = arg0->f18;
         stride = arg0->f20;
         for (i = 0; i < 16; i++) {
-            a0 = ((u16 *)p)[0]; a1 = ((T_fn_8025F81C_p_2 *)p)->f2;
-            a2 = ((T_fn_8025F81C_p_2 *)p)->f6; a3 = ((T_fn_8025F81C_p_2 *)p)->fA;
+            row = (PelRow8025F7F0 *)(p - 2); a0 = row->h[1]; a1 = row->w[1];
+            a2 = row->w[2]; a3 = row->w[3];
             a0 = (a0 << 16) | (a1 >> 16);
             a1 = (a1 << 16) | (a2 >> 16);
             a2 = (a2 << 16) | (a3 >> 16);
-            a3 = (a3 << 16) | ((u16 *)p)[7];
+            a3 = (a3 << 16) | row->h[8];
             p += stride & ~1;
             dst[0] = a0;
             dst[1] = a1;
@@ -204,16 +177,17 @@ void fn_8025F81C(S8025F81C *arg0) {
         u32 *dst;
         u32 a0,a1,a2,a3;
         u8 *p = a;
+        PelRow8025F7F0 *row;
         dst = arg0->f18;
         stride = arg0->f20;
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
-            a0 = M2C_FIELD(p, u32 *, -1); a1 = ((T_fn_8025F81C_p_3 *)p)->f3;
-            a2 = ((T_fn_8025F81C_p_3 *)p)->f7; a3 = ((T_fn_8025F81C_p_3 *)p)->fB;
+            row = (PelRow8025F7F0 *)(p - 1); a0 = row->w[0]; a1 = row->w[1];
+            a2 = row->w[2]; a3 = row->w[3];
             a0 = (a0 << 8) | (a1 >> 24);
             a1 = (a1 << 8) | (a2 >> 24);
             a2 = (a2 << 8) | (a3 >> 24);
-            a3 = (a3 << 8) | ((u8 *)p)[15];
+            a3 = (a3 << 8) | row->b[16];
             p += stride;
             dst[0] = a0;
             dst[1] = a1;
@@ -235,9 +209,9 @@ void fn_8025F81C(S8025F81C *arg0) {
         stride = arg0->f20;
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
-            a0 = M2C_FIELD(p, u32 *, -3);
-            a1 = ((T_fn_8025F81C_p *)p)->f1; a2 = ((T_fn_8025F81C_p *)p)->f5;
-            a3 = ((T_fn_8025F81C_p *)p)->f9; a4 = ((T_fn_8025F81C_p *)p)->fD;
+            a0 = PelRowAt8025F7F0(p, 3)->w[0];
+            a1 = PelRowAt8025F7F0(p, 3)->w[1]; a2 = PelRowAt8025F7F0(p, 3)->w[2];
+            a3 = PelRowAt8025F7F0(p, 3)->w[3]; a4 = PelRowAt8025F7F0(p, 3)->w[4];
             p += stride;
             dst[0] = (a0 << 24) | (a1 >> 8);
             dst[1] = (a1 << 24) | (a2 >> 8);
@@ -261,43 +235,43 @@ __dcbt(b,0);
 switch((u32)a&3) {
 case 0: { for(i=0;i<16;i++) {
 __dcbt(b,stride);
-a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+a0=PelRowOf8025F7F0(a)->w[0]; b0=PelRowOf8025F7F0(b)->w[0]; a1=PelRowOf8025F7F0(a)->w[1]; b1=PelRowOf8025F7F0(b)->w[1];
+a2=PelRowOf8025F7F0(a)->w[2]; b2=PelRowOf8025F7F0(b)->w[2]; a3=PelRowOf8025F7F0(a)->w[3]; b3=PelRowOf8025F7F0(b)->w[3];
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
 case 1: { a-=1; b-=1; for(i=0;i<16;i++) {
 __dcbt(b,stride);
-a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+a0=PelRowOf8025F7F0(a)->w[0]; b0=PelRowOf8025F7F0(b)->w[0]; a1=PelRowOf8025F7F0(a)->w[1]; b1=PelRowOf8025F7F0(b)->w[1];
+a2=PelRowOf8025F7F0(a)->w[2]; b2=PelRowOf8025F7F0(b)->w[2]; a3=PelRowOf8025F7F0(a)->w[3]; b3=PelRowOf8025F7F0(b)->w[3];
 
 a0=(a0<<8)|(a1>>24); b0=(b0<<8)|(b1>>24);
 a1=(a1<<8)|(a2>>24); b1=(b1<<8)|(b2>>24);
 a2=(a2<<8)|(a3>>24); b2=(b2<<8)|(b3>>24);
-x3=(a3<<8)|*(u8*)(a+16); y3=(b3<<8)|*(u8*)(b+16);
+x3=(a3<<8)|PelRowOf8025F7F0(a)->b[16]; y3=(b3<<8)|PelRowOf8025F7F0(b)->b[16];
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(x3,y3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
 case 2: { a-=2; b-=2; for(i=0;i<16;i++) {
 __dcbt(b,stride);
-a0=*(u16*)(a+2); b0=*(u16*)(b+2); a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+a0=PelRowOf8025F7F0(a)->h[1]; b0=PelRowOf8025F7F0(b)->h[1]; a1=PelRowOf8025F7F0(a)->w[1]; b1=PelRowOf8025F7F0(b)->w[1];
+a2=PelRowOf8025F7F0(a)->w[2]; b2=PelRowOf8025F7F0(b)->w[2]; a3=PelRowOf8025F7F0(a)->w[3]; b3=PelRowOf8025F7F0(b)->w[3];
 
 a0=(a0<<16)|(a1>>16); b0=(b0<<16)|(b1>>16);
 a1=(a1<<16)|(a2>>16); b1=(b1<<16)|(b2>>16);
 a2=(a2<<16)|(a3>>16); b2=(b2<<16)|(b3>>16);
-x3=(a3<<16)|*(u16*)(a+16); y3=(b3<<16)|*(u16*)(b+16);
+x3=(a3<<16)|PelRowOf8025F7F0(a)->h[8]; y3=(b3<<16)|PelRowOf8025F7F0(b)->h[8];
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(x3,y3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
 case 3: { a-=3; b-=3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
-a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
-a4=*(u32*)(a+16); a4=(u32)(u32)a4; b4=*(u32*)(b+16); b4=(u32)(u32)b4; /* x=(u32)(u32)x: a second definition (extra web) the colouring needs; a plain load differs, no natural form found */
+a0=PelRowOf8025F7F0(a)->w[0]; b0=PelRowOf8025F7F0(b)->w[0]; a1=PelRowOf8025F7F0(a)->w[1]; b1=PelRowOf8025F7F0(b)->w[1];
+a2=PelRowOf8025F7F0(a)->w[2]; b2=PelRowOf8025F7F0(b)->w[2]; a3=PelRowOf8025F7F0(a)->w[3]; b3=PelRowOf8025F7F0(b)->w[3];
+a4=PelRowOf8025F7F0(a)->w[4]; a4=(u32)(u32)a4; b4=PelRowOf8025F7F0(b)->w[4]; b4=(u32)(u32)b4; /* x=(u32)(u32)x: a second definition (extra web) the colouring needs; a plain load differs, no natural form found */
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
 a1=(a1<<24)|(a2>>8); b1=(b1<<24)|(b2>>8);
 a2=(a2<<24)|(a3>>8); b2=(b2<<24)|(b3>>8);
@@ -350,6 +324,7 @@ u32 a2;
 u32 b0;
 u32 v01;
 u8 *p;
+PelRow8025F7F0 *row;
 u32 w13;
 u32 d3;
 s32 stride;
@@ -368,7 +343,8 @@ u32 a3;
 case 0:
 for(i0=0;i0<16;i0++){
 __dcbt(p,stride);
-a0=((u32 *)p)[0];b0=((u32 *)p)[1];c0=((u32 *)p)[2];d0=((u32 *)p)[3];f0=((S8025F81C_f24_2 *)p)->f10;
+row=(PelRow8025F7F0 *)p;
+a0=row->w[0];b0=row->w[1];c0=row->w[2];d0=row->w[3];f0=row->b[16];
 v03=(d0<<8)|f0;
 v00=(a0<<8)|(b0>>24);
 v01=(b0<<8)|(c0>>24);
@@ -384,7 +360,8 @@ case 1:
 p-=1;
 for(i1=0;i1<16;i1++){
 __dcbt(p,stride);
-a1=((u32 *)p)[0];b1=((u32 *)p)[1];c1=((u32 *)p)[2];d1=((u32 *)p)[3];f1=((u32 *)p)[4];
+row=(PelRow8025F7F0 *)p;
+a1=row->w[0];b1=row->w[1];c1=row->w[2];d1=row->w[3];f1=row->w[4];
 v10=(a1<<8)|(b1>>24);
 w10=(a1<<16)|(b1>>16);
 v11=(b1<<8)|(c1>>24);
@@ -404,7 +381,8 @@ case 2:
 p-=2;
 for(i2=0;i2<16;i2++){
 __dcbt(p,stride);
-a2=((u32 *)p)[0];b2=((u32 *)p)[1];c2=((u32 *)p)[2];d2=((u32 *)p)[3];f2=((u32 *)p)[4];
+row=(PelRow8025F7F0 *)p;
+a2=row->w[0];b2=row->w[1];c2=row->w[2];d2=row->w[3];f2=row->w[4];
 v20=(a2<<16)|(b2>>16);
 w20=(a2<<24)|(b2>>8);
 v21=(b2<<16)|(c2>>16);
@@ -424,7 +402,8 @@ case 3:
 p-=3;
 for(i3=0;i3<16;i3++){
 __dcbt(p,stride);
-a3=((u32 *)p)[0];b3=((u32 *)p)[1];c3=((u32 *)p)[2];d3=((u32 *)p)[3];f3=((u32 *)p)[4];
+row=(PelRow8025F7F0 *)p;
+a3=row->w[0];b3=row->w[1];c3=row->w[2];d3=row->w[3];f3=row->w[4];
 w30=(a3<<24)|(b3>>8);
 w31=(b3<<24)|(c3>>8);
 w32=(c3<<24)|(d3>>8);

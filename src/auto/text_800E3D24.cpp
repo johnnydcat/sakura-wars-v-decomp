@@ -331,10 +331,10 @@ void fn_800E4040(Obj803F72C0 *arg0) {
     if (arg0->fBC) {
         for (i = 0; i < arg0->fB8; i++) {
             for (j = 0; j < 9; j++) {
-                p = M2C_FIELD(arg0, Obj803DFE00V *(**)[9], 0xBC)[i][j];
+                p = ((Obj803DFE00V *(*)[9])arg0->fBC)[i][j];
                 if (p) {
                     p->m803ABC68();
-                    M2C_FIELD(arg0, Obj803DFE00V *(**)[9], 0xBC)[i][j] = 0;
+                    ((Obj803DFE00V *(*)[9])arg0->fBC)[i][j] = 0;
                 }
             }
         }

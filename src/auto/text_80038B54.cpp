@@ -9,9 +9,15 @@ typedef struct T_fn_80038DA4_e T_fn_80038DA4_e;
 typedef struct T_fn_8003C680_arg1 T_fn_8003C680_arg1;
 typedef struct T_80038B54_4 T_80038B54_4;
 typedef struct T_80038B54_5 T_80038B54_5;
+/* the current camera (lbl_805709A0->f24): eye and target positions */
+typedef struct T_lbl_805709A0_f24 {
+    u8 p0[0xC0];
+    f32 fC0[4]; /* eye */
+    f32 fD0[4]; /* target */
+} T_lbl_805709A0_f24;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x24]; \
-    void *f24;
+    T_lbl_805709A0_f24 *f24;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 #define T_fn_80038DA4_e_MEMBERS \
     u8 p0[0x4]; \
@@ -498,7 +504,7 @@ s32 fn_80381544(f32);
 extern T_lbl_805709A0 *lbl_805709A0;
 f32 mat[12],vec[4];
 u32 raw;
-T_lbl_805709A0 *world; T_Obj803E5BE0_2C *data; void *p;
+T_lbl_805709A0 *world; T_Obj803E5BE0_2C *data; T_lbl_805709A0_f24 *p;
 s32 i;
 f32 time,limit,initial;
 if(arg0->f0&0x40000000) return;
@@ -533,7 +539,7 @@ fn_8035EAF4(world->f24, (long)mat);
 raw=arg0->f2C->f88;
 if((s32)ABDA_SWAP32(raw)>=2) {
 p=lbl_805709A0->f24;
-fn_803A1240(vec,(u8*)p+0xD0,(u8*)p+0xC0);
+fn_803A1240(vec,p->fD0,p->fC0);
 arg0->f70=lbl_805711C0[0];
 arg0->f74=lbl_805711C8[0];
 arg0->f78=lbl_805711C0[0];
@@ -613,7 +619,7 @@ s32 fn_800398CC(Obj803E5BE0 *arg0, Obj803E5BE0_fD0 *arg1, s32 arg2) {
     f32 position[4], offset[4], direction[4], rotation[4], forward[4], side[4], origin[4];
     f32 x,y,z,radius,width,height,sine,cosine;
     f32 hw, hh;
-    void *camera; T_Obj803E5BE0_2C *cfg;
+    T_lbl_805709A0_f24 *camera; T_Obj803E5BE0_2C *cfg;
     u32 *data; T_fn_800398CC_arg1 *obj1 = (T_fn_800398CC_arg1 *)arg1;
     if (!arg1) return 0;
     if ((s32)ABDA_SWAP32(arg0->f2C->f0)==2) {
@@ -626,13 +632,13 @@ s32 fn_800398CC(Obj803E5BE0 *arg0, Obj803E5BE0_fD0 *arg1, s32 arg2) {
     cfg=arg0->f2C;
     if ((s32)ABDA_SWAP32(cfg->f30) != 0) {
         camera=lbl_805709A0->f24;
-        fn_803A1240(forward,(u8 *)camera+0xD0,(u8 *)camera+0xC0);
+        fn_803A1240(forward,camera->fD0,camera->fC0);
         fn_803A1100((s32)forward,(s32)forward);
         ((M2C_UNK (*)(void *, void *, void *))fn_803A1018)(side,forward,lbl_803B7B48);
         fn_803A1100((s32)side,(s32)side);
         fn_803A12B0(side,side,SwapF32Pair_8005F35C(&arg0->f2C->f24));
         fn_803A12B0(forward,forward,-SwapF32Pair_8005F35C(&arg0->f2C->f2C));
-        ((M2C_UNK (*)(void *, void *, s32))fn_8039EBFC)(position,(u8 *)camera+0xC0,16);
+        ((M2C_UNK (*)(void *, void *, s32))fn_8039EBFC)(position,camera->fC0,16);
         position[0] = position[0] + side[0];
         position[1] = position[1] + side[1];
         position[2] = position[2] + side[2];
@@ -1230,8 +1236,8 @@ v[1][0]=arg1->f8*scale[0]; v[1][1]=y1; v[1][2]=lbl_805711C0[0]; v[1][3]=lbl_8057
 v[2][0]=arg1->f10*scale[0]; v[2][1]=y2; v[2][2]=lbl_805711C0[0]; v[2][3]=lbl_805711C8[0];
 v[3][0]=arg1->f18*scale[0]; v[3][1]=y3; v[3][2]=lbl_805711C0[0]; v[3][3]=lbl_805711C8[0];
  } else if((s32)ABDA_SWAP32(mode)==1) {
- void *cam=lbl_805709A0->f24;
- fn_803A1240(look,(u8*)cam+0xD0,(u8*)cam+0xC0);
+ T_lbl_805709A0_f24 *cam=lbl_805709A0->f24;
+ fn_803A1240(look,cam->fD0,cam->fC0);
  fn_803A1018(side,look,lbl_803B7B68);
  fn_803A1100((s32)side,(s32)side);
  fn_803A12B0(side,side,arg1->f0);

@@ -119,7 +119,7 @@ if(p) p=(Obj803DFE00V *)(fn_800EC924(p,(s32)arg0,(s32)lbl_803BB9D8,(s32)(lbl_803
 arg0->f94=p;
 arg0->f58++;
 case 1:
-flags=((Obj803F7780 *)arg0->f94)->f4;
+{Obj803F7780 *child=(Obj803F7780 *)arg0->f94;flags=child->f4;}
 if(flags&0x40000000) goto cancel;
 if(flags&0x20000000) { sp8=0;fn_8009429C(arg0,&sp8); }
 break;
@@ -155,7 +155,7 @@ case 2:
 if(!fn_800C11D4((void *)fn_800C136C())) arg0->f58++;
 return;
 case 3:
-if(((Obj803F7780 *)arg0->f98)->f4&0x08000000) arg0->f58++;
+{Obj803F7780 *child=(Obj803F7780 *)arg0->f98;if(child->f4&0x08000000) arg0->f58++;}
 return;
 case 4:
 fn_800C1188((void *)fn_800C136C(),1);

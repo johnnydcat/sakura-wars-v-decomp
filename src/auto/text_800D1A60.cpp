@@ -31,7 +31,8 @@ typedef struct T_fn_800D3968_slot T_fn_800D3968_slot;
     s32 f64;
 struct Obj803ED060_f64 { Obj803ED060_f64_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
+    s32 f0; \
+    u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800D2064_base_MEMBERS \
@@ -82,11 +83,15 @@ M2C_UNK fn_8000FC40();
 
 M2C_UNK fn_8039E270(u32, u32);
 
-typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
+/* a VEC3 + w, cleared as words before the floats are set */
+typedef union Vec4B111C {
+    struct { f32 x, y, z, w; };
+    u32 bits[4];
+} Vec4B111C;
 
 M2C_UNK fn_8037D388(s32, s32, s32);
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 void *fn_8001787C(s32);
 
@@ -103,6 +108,8 @@ struct VMotion {
     virtual void v04();
     virtual void v05();
     virtual void v06(s32 arg1);
+    u8 p8[0x8];
+    f32 f10[3][4]; /* model matrix */
 };
 VMotion *fn_8000B3AC(s32,s32);
 static inline void MotionCall03(VMotion *p, s32 a, s32 b) { p->v03(a,b); } 
@@ -300,7 +307,7 @@ if(p) p=(Obj803DFCB0 *)(fn_8001480C(p,0));
 arg0->f50=p;
 p->f30=12.0f;
 p->f34=6.0f;
-((Obj803DFCB0 *)arg0->f50)->f1B0=fn_800D88EC();
+{ void *timer = fn_800D88EC(); Obj803DFCB0 *snd = (Obj803DFCB0 *)arg0->f50; snd->f1B0 = timer; }
 p=(Obj803DFCB0 *)arg0->f64;
 if(p) { ((Obj803DFE00V*)p)->m800074F8(); arg0->f64 = 0; }
 p=(Obj803DFCB0 *)(fn_8001787C(0x80));
@@ -1034,12 +1041,7 @@ void fn_800D33B8(Obj803ED060 *arg0) {
     ((VMotion*)arg0->f6C)->v06(0xE);
 }
 
-typedef struct T800D3434_e {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    u32 fC;
-} T800D3434_e;
+
 void fn_800D3434(Obj803ED060 *arg0) {
     struct VMotion *fn_8000B3AC(s32,s32);
     M2C_UNK fn_8039E28C(void *);
@@ -1061,12 +1063,12 @@ void fn_800D3434(Obj803ED060 *arg0) {
         fn_8039E28C(matrix);
         slot=(T_fn_800D3968_slot *)rowptr;
         for(col=0;col<8;col++,slot = (T_fn_800D3968_slot *)(slot->f4)) {
-            void *obj=fn_8000B3AC(arg0->f64,1);
+            VMotion *obj=fn_8000B3AC(arg0->f64,1);
             slot->f90=obj;
-            fn_8039E270((unsigned long)((u8*)obj+16), (unsigned long)matrix);
+            fn_8039E270((unsigned long)obj->f10, (unsigned long)matrix);
             x-=dx; y-=dy;
             fn_8039E28C(matrix);
-            ((T800D3434_e *)(&pos))->f0=0; ((T800D3434_e *)(&pos))->f4=0; ((T800D3434_e *)(&pos))->f8=0; ((T800D3434_e *)(&pos))->fC=0;
+            pos.bits[0]=0; pos.bits[1]=0; pos.bits[2]=0; pos.bits[3]=0;
             pos.x=x; pos.y=y; pos.z=zero;
             fn_8039E338(matrix,matrix,&pos);
             if(row==((u32)arg0->f58)) {
@@ -1096,10 +1098,10 @@ void fn_800D35D8(Obj803ED060 *arg0) {
         x-=2.0f;
         y-=11.0f;
         ((M2C_UNK (*)(void*))fn_8039E28C)(matrix);
-        ((u32*)&position)[0]=0;
-        ((u32*)&position)[1]=0;
-        ((u32*)&position)[2]=0;
-        ((u32*)&position)[3]=0;
+        position.bits[0]=0;
+        position.bits[1]=0;
+        position.bits[2]=0;
+        position.bits[3]=0;
         position.x=x; position.y=y; position.z=0.0f;
         fn_8039E338(matrix,matrix,&position);
     }
@@ -1352,15 +1354,15 @@ void fn_800D4194(Obj800D1D80 *arg0, void *arg1) {
     void fn_800D1D80(Obj800D1D80 *, f32);
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
-    extern M2C_UNK lbl_8043B210[24];
+    extern T_lbl_8043B210 lbl_8043B210;
     f32 value;
     u32 count;
-    count = lbl_8043B210[0];
-    value = (f32)count * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
+    count = lbl_8043B210.f0;
+    value = (f32)count * lbl_8043B210.f44;
     fn_800D7EF0(arg0, arg1, value);
     fn_800D7F0C(arg0);
-    count = lbl_8043B210[0];
-    value = (f32)count * ((T_lbl_8043B210 *)lbl_8043B210)->f44;
+    count = lbl_8043B210.f0;
+    value = (f32)count * lbl_8043B210.f44;
     fn_800D1D80(arg0, value);
 }
 

@@ -55,7 +55,9 @@ void fn_801B3630(void *, s32);
 void *fn_8000D760(s32);
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
-extern void *lbl_8056FFBC;
+/* lbl_8056FFBC: the game manager (no shared class yet); f64 is its actor list (fn_8019F2E8 / fn_8019F364 / fn_8019F284) */
+typedef struct T_lbl_8056FFBC { u8 p0[0x64]; u8 f64[0x4]; } T_lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
 extern T_lbl_8056FF68 *lbl_8056FF68;
@@ -167,7 +169,7 @@ s32 value,key; T_fn_80198E78_released *released; Obj80406808 *actor; u32 id; Obj
 arg0->f10=lbl_80405C78;arg0->f34=&lbl_80405C78[14];
 arg0->f0 = 0x434B5441;arg0->f68 = 0;
 value=lbl_8056FF68->f288;
-arg0->f68=(Obj80406808 *)fn_8019F2E8((u8*)lbl_8056FFBC+0x64,value,0);
+arg0->f68=(Obj80406808 *)fn_8019F2E8(lbl_8056FFBC->f64,value,0);
 key=value*16+7;
 fn_800A6B68(&a,1,key);
 if(a.type==0)value=a.value.i;else if(a.type==1)value=(s32)a.value.f;else value=0;
@@ -181,14 +183,14 @@ if(!lbl_8056FF6C)lbl_8056FF68->f298++;
 resource=(void *)((Obj80407188 *)((Obj80406E20 *)arg0->f4C)->f4BC)->f3C;
 p=(void*)fn_8000D760(0x7C);
 if(p){part=fn_800BE474(resource,2);p=fn_800AF588(p,fn_800BE474(resource,0),part);}
-((Obj80406E20 *)arg0->f4C)->f228 = (s32)p;
+arg0->f4C->f228 = p;
 q=(void*)fn_8001BB14(0x3C);
 if(q)q=fn_8001E1F0(q,fn_800BE474(resource,1));
-((Obj80406E20 *)arg0->f4C)->f234 = (s32)q;
+arg0->f4C->f234 = q;
 part=fn_800BE474(resource,3);
-fn_8001FB40(((Obj80406E20 *)arg0->f4C)->f234,(s32)part,0);
-while(!fn_800B065C(((Obj80406E20 *)arg0->f4C)->f228))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
-while(!fn_80020690(((Obj80406E20 *)arg0->f4C)->f234,(s32)fn_800BE474(resource,3),1))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
+fn_8001FB40((s32)arg0->f4C->f234,(s32)part,0);
+while(!fn_800B065C((s32)arg0->f4C->f228))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
+while(!fn_80020690((s32)arg0->f4C->f234,(s32)fn_800BE474(resource,3),1))OSSleepTicks((u32)(*(u32*)0x800000F8/4)/1000000);
 obj=arg0->f4C;fn_800B43DC(obj->f21C,4,obj->f228);
 obj=arg0->f4C;fn_800B4614(obj->f21C,4,obj->f234);
 actor=arg0->f4C;
@@ -223,7 +225,7 @@ void fn_801991B0(Obj80405C78 *arg0) {
 }
 
 void fn_8019927C(Obj80405C78 *arg0) {
-    extern void *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     Obj80406808 *actor;
     u32 count;
     u32 i;
@@ -236,9 +238,9 @@ void fn_8019927C(Obj80405C78 *arg0) {
     fn_801B4214(arg0->f4C, 0x283C);
     arg0->f68->fB0 &= ~2;
     arg0->f4C->fB0 &= ~2;
-    count = fn_8019F364((u8 *) lbl_8056FFBC + 0x64, 0x1770);
+    count = fn_8019F364(lbl_8056FFBC->f64, 0x1770);
     for (i = 0; i < count; i++) {
-        obj = (Obj80406E20 *)fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, 0x1770, i);
+        obj = (Obj80406E20 *)fn_8019F2E8(lbl_8056FFBC->f64, 0x1770, i);
         if (obj != NULL && (obj->fAC & 2)) {
             obj->fB0 &= ~2;
         }
@@ -273,7 +275,7 @@ void fn_80199368(Obj80405C78 *arg0) {
 }
 
 void fn_80199420(Obj80405C78 *arg0,s32 arg1) {
- extern void *lbl_8056FFBC;
+ extern T_lbl_8056FFBC *lbl_8056FFBC;
  extern T_lbl_8056FF88 *lbl_8056FF88;
  
  void fn_8019958C(S8019958C *);
@@ -285,9 +287,9 @@ void fn_80199420(Obj80405C78 *arg0,s32 arg1) {
  if(arg1==0x2C || arg1==0x35) {
  arg0->f68->fB0|=2;
  arg0->f4C->fB0&=~1;
- count=fn_8019F364((u8 *)lbl_8056FFBC+0x64,0x1770);
+ count=fn_8019F364(lbl_8056FFBC->f64,0x1770);
  for(i=0;i<count;i++){
- obj=(S801B3630 *)fn_8019F2E8((u8 *)lbl_8056FFBC+0x64,0x1770,i);
+ obj=(S801B3630 *)fn_8019F2E8(lbl_8056FFBC->f64,0x1770,i);
  if(obj && (obj->fAC&2)) obj->fB0|=2;
  }
  if(Actor_IsZero(arg0->f68)) arg0->f64=0x34;
@@ -302,10 +304,10 @@ void fn_80199420(Obj80405C78 *arg0,s32 arg1) {
 
 void fn_8019958C(S8019958C *arg0) {
     s32 fn_8019F284(void *, s32);
-    extern void *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     Obj80406E20 *temp_r3;
 
-    temp_r3 = (Obj80406E20 *)fn_8019F284((u8 *) lbl_8056FFBC + 0x64, arg0->fF0);
+    temp_r3 = (Obj80406E20 *)fn_8019F284(lbl_8056FFBC->f64, arg0->fF0);
     if (temp_r3 != 0) {
         temp_r3->fB0 &= ~2;
     }
@@ -315,12 +317,12 @@ M2C_UNK fn_801995CC(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void *p;
+    Obj80405C78 *p;
 
-    p = (void *) arg0;
+    p = (Obj80405C78 *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            fn_8019A2F0((char *) p + 0x34, 0);
+            fn_8019A2F0(&p->f34, 0);
             fn_80017824(p, 0);
         }
         if (arg1 > 0) {

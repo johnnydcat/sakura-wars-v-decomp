@@ -196,7 +196,8 @@ void fn_80048578(Obj803E6278 *arg0) {
     raw = p->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     for (i = 0; i < count; i++) {
-        obj = ((T80048578_e *)p->f4[i])->f4;
+        T80048578_e *key = (T80048578_e *)p->f4[i];
+        obj = key->f4;
         u0 = obj->f1C;
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) {
             ok = 0;
@@ -295,7 +296,7 @@ s32 fn_80048934(Obj803E6278 *arg0) {
 
     T_Obj803E6278_2C *data;
     T_T_Obj803E6278_2C_0 *header;
-    void **arr;
+    T_80048414_2 **arr;
 
     data = arg0->f2C;
     header = data->f0;
@@ -303,8 +304,8 @@ s32 fn_80048934(Obj803E6278 *arg0) {
     arg0->f44 = arg0->f54;
     arg0->f48 = arg0->f58;
     arg0->f4C = arg0->f5C;
-    arr = header->f4;
-    arg0->f64 = ((T_80048414_2 *)arr[(s32)arg0->f60])->f4;
+    arr = (T_80048414_2 **)header->f4;
+    arg0->f64 = arr[(s32)arg0->f60]->f4;
     arg0->f68 = SwapF32p_8004747C(&arg0->f64->f10);
     SetVec4_80031B38((Obj803E6278 *)&arg0->f50,
                      SwapF32p_8004747C(&arg0->f64->f0),

@@ -37,7 +37,7 @@ struct Obj803E6EF8_f2C { Obj803E6EF8_f2C_MEMBERS };
 struct T_fn_8005E3B4_data { T_fn_8005E3B4_data_MEMBERS };
 #define T_fn_8005E5E8_table_MEMBERS \
     u32 f0; \
-    void *f4;
+    struct T_fn_8005E5E8_node **f4;
 struct T_fn_8005E5E8_table { T_fn_8005E5E8_table_MEMBERS };
 #define T_fn_8005E5E8_node_MEMBERS \
     u8 p0[0x4]; \
@@ -203,7 +203,7 @@ time=0.0f;
 out=buffer;
 for(i=0,offset=0;i<count;offset+=4,out+=0x58,i++) {
 T_fn_8005E5E8_table *table=arg0->f2C->f0;
-T_fn_8005E5E8_node *node=((Vfn_8005E8CC_0 *)((u8*)table->f4+offset))->f0;
+T_fn_8005E5E8_node *node=*(T_fn_8005E5E8_node **)((u8*)table->f4+offset);
 entry=node->f4;
 time+=SwapF32p_8004747C(entry);
 fn_8037ED84(out,time,SwapF32p_8004747C(entry+1),SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6),SwapF32p_8004747C(entry+7),SwapF32p_8004747C(entry+8));
@@ -275,7 +275,7 @@ void fn_8005E8CC(Obj803E6EF8 *arg0, void *arg1) {
     if (fn_80022E30(arg0) != 0) {
         sum = 0.0f;
         for (i = 0, ofs = 0; p = (arg0->f2C)->f0, i < ABDA_SWAP32(p->f0); ofs += 4, i++) {
-            v0 = *((Vfn_8005E8CC_1_0 *)(((Vfn_8005E8CC_0 *)((u8 *) p->f4 + ofs))->f0))->f4;
+            v0 = *(*(T_fn_8005E5E8_node **)((u8 *) p->f4 + ofs))->f4;
             u0 = __lwbrx(&v0, 0);
             sum += *(f32 *) &u0;
         }

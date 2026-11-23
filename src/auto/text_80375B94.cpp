@@ -27,12 +27,7 @@ typedef struct S80375FD8 { S80375FD8_MEMBERS } S80375FD8;
     Obj803DF4E0_MEMBERS
 typedef struct Obj804393E8 { Obj804393E8_MEMBERS } Obj804393E8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80510650 T_lbl_80510650;
-#define T_lbl_80510650_MEMBERS \
-    u8 p0[0xC]; \
-    s32 fC; \
-    s32 f10;
-struct T_lbl_80510650 { T_lbl_80510650_MEMBERS };
+
 
 M2C_UNK fn_80379EB8(void *, ...);
 
@@ -42,10 +37,17 @@ typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flag
    uses the order the code first names each object). */
 u8 lbl_80510450[0x100];
 u8 lbl_80510550[0x100];
-u8 lbl_80510650[32];
+Init75B94 lbl_80510650; /* the parameters fn_80375B94 was initialised with */
 #pragma force_active reset
-#define init75B94 (*(Init75B94 *)lbl_80510650)
-extern const char lbl_803D9ED8[];
+#define init75B94 lbl_80510650
+/* this file's messages (.rodata 0x803D9ED8) */
+typedef struct AdxMsgs_80375B94 {
+    char already[0x1A];
+    char noRofsWork[0x25];
+    char hex[0xA];
+    char error[0xF];
+} AdxMsgs_80375B94;
+extern const AdxMsgs_80375B94 lbl_803D9ED8;
 extern s32 lbl_80570A58;
 extern s32 lbl_80570A5C;
 extern s32 lbl_80570A64;
@@ -92,7 +94,7 @@ char *a=0,*b=0;
 Obj804393E8 *obj;
 s32 n,m,k;
 if(!arg0) return 0;
-if(lbl_80570A58) {fn_80379EB8((char *)lbl_803D9ED8); return 1;}
+if(lbl_80570A58) {fn_80379EB8((char *)lbl_803D9ED8.already); return 1;}
 fn_8037EEDC(&init75B94,0,0x20); fn_8037EEDC(lbl_80510450,0,0x100); fn_8037EEDC(lbl_80510550,0,0x100);
 lbl_80570A64=0; lbl_80570A68=0;
 obj=(Obj804393E8 *)fn_8000D760(0x1C); if(obj) obj=(Obj804393E8 *)fn_80375F08(obj); lbl_80570A60=obj;
@@ -111,11 +113,11 @@ if(arg0->enabled) {
 n=arg0->n; cfg.n=n; m=arg0->m; cfg.m=m; k=arg0->k; cfg.k=k;
 if(arg0->memory) {cfg.memory=arg0->memory; lbl_80570A5C=1;}
 else {lbl_80570A5C=0; cfg.memory=fn_8037CF7C(0x10D0+(n+1)*60+m*(k*48+76),0);
-if(!cfg.memory) {fn_80379EB8((char *)lbl_803D9ED8+0x1A); return 0;}
-((Init75B94 *)(&init75B94))->memory=cfg.memory;
+if(!cfg.memory) {fn_80379EB8((char *)lbl_803D9ED8.noRofsWork); return 0;}
+init75B94.memory=cfg.memory;
 }
 fn_8028C410(&cfg); fn_80229AA0(0);
-} else ((Init75B94 *)(&init75B94))->memory=0;
+} else init75B94.memory=0;
 if(arg1) fn_803760F8();
 lbl_80570A58=1; lbl_8056FAC0=arg1; return 1;
 }
@@ -132,11 +134,11 @@ void fn_80375DD0(void) {
         if (lbl_8056FAC0 != 0) {
             fn_80249608();
         }
-        if (((T_lbl_80510650 *)lbl_80510650)->fC != 0) {
+        if (lbl_80510650.memory != 0) {
             fn_80229AB8();
             fn_8028B574();
             if (lbl_80570A5C == 0) {
-                fn_8037D0E8(((T_lbl_80510650 *)lbl_80510650)->fC, 0);
+                fn_8037D0E8((s32)lbl_80510650.memory, 0);
             }
         }
         lbl_80570A58 = 0;
@@ -154,7 +156,7 @@ void fn_80375E78(void) {
 }
 
 s32 fn_80375EA0(void) {
-    return ((T_lbl_80510650 *)lbl_80510650)->f10;
+    return lbl_80510650.n;
 }
 
 void fn_80375EB0(void) {
@@ -184,10 +186,9 @@ s32 fn_80375EE0(void) {
 
 void fn_80375EE8(void *arg0, s32 arg1) {
     M2C_UNK fn_80379EB8(void *, ...);
-    extern const char lbl_803D9ED8[];
 
     if (arg1 != 0) {
-        fn_80379EB8((char *)lbl_803D9ED8 + 0x49);
+        fn_80379EB8((char *)lbl_803D9ED8.error);
     }
 }
 
@@ -312,7 +313,9 @@ void *lbl_804393E8[4] = {
     0, 0, &fn_80375F40, 0
 };
 
-extern const char lbl_803D9ED8[0x58] = "[ADX] Already initialize.\0[ADX] Cannot allocate for ROFS work.\0%08x.%08x\0[ADX] %s";
+extern const AdxMsgs_80375B94 lbl_803D9ED8 = {
+    "[ADX] Already initialize.", "[ADX] Cannot allocate for ROFS work.", "%08x.%08x", "[ADX] %s"
+};
 
 #pragma force_active on
 s32 lbl_80570A58 = 0;  /* 0x80570A58 */

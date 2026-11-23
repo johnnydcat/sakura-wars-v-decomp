@@ -49,7 +49,7 @@ struct T_lbl_8056FFBC_e { T_lbl_8056FFBC_e_MEMBERS };
 #define T_fn_8013AC4C_table_MEMBERS \
     u8 p0[0x18]; \
     struct T_fn_8013AC4C_table_f18 *f18; \
-    void *f1C;
+    struct Obj803EC3F8_entry *f1C; /* 12-byte entries */
 struct T_fn_8013AC4C_table { T_fn_8013AC4C_table_MEMBERS };
 #define T_fn_8013AC4C_table_f18_MEMBERS \
     u8 p0[0x8]; \
@@ -59,7 +59,9 @@ struct T_fn_8013AC4C_table_f18 { T_fn_8013AC4C_table_f18_MEMBERS };
     u8 p0[0x90]; \
     s32 f90; \
     u8 p94[0x10]; \
-    u32 fA4;
+    u32 fA4; \
+    u8 pA8[0xA8]; \
+    f32 f150[4]; /* position */
 struct T_fn_8013AC4C_elem { T_fn_8013AC4C_elem_MEMBERS };
 #include "cls/S8019C7D0.h"
 
@@ -371,7 +373,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
             index = fn_801B2D10(owner, 0x44);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
-            else entry = (Obj803EC3F8_entry *)((u8 *)table->f1C + index * 12);
+            else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 == 0) value = 0;
                 else value = entry->f4;
@@ -387,7 +389,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
             index = fn_801B2D10(owner, 0x44);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
-            else entry = (Obj803EC3F8_entry *)((u8 *)table->f1C + index * 12);
+            else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 <= 1) value = 0;
                 else value = entry->f4 + 12;
@@ -460,7 +462,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
         off = 0;
         for (; j < *count; list++, j++) {
             T_fn_8013AC4C_elem *elem = (T_fn_8013AC4C_elem *)(*list);
-            fn_801CE010((void *)(lbl_8056FF18 + off), (u8 *)elem + 0x150);
+            fn_801CE010((void *)(lbl_8056FF18 + off), elem->f150);
             elem->fA4 &= ~0x02000000;
             fn_801AF724(cam, ((V_fn_8013AC4C_arg0_f2C *)arg0->f2C)->f90, elem->f90, 0, 1, 2.0f, angle, 0.0f);
             done++;
@@ -474,7 +476,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
             index = fn_801B2D10(owner, 0x43);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
-            else entry = (Obj803EC3F8_entry *)((u8 *)table->f1C + index * 12);
+            else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 == 0) value = 0;
                 else value = entry->f4;
@@ -487,7 +489,7 @@ void fn_8013AC4C(Obj80400474 *arg0) {
             index = fn_801B2D10(owner, 0x43);
             table = owner->f21C;
             if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
-            else entry = (Obj803EC3F8_entry *)((u8 *)table->f1C + index * 12);
+            else entry = &table->f1C[index];
             if (entry) {
                 if (entry->f9 <= 1) value = 0;
                 else value = entry->f4 + 12;

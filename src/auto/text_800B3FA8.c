@@ -139,6 +139,7 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, T_fn_800B4068_arg1 *arg1) {
     u8 *t1;
     u8 *t2;
     u8 *e;
+    T_fn_800B4068_e *rec;
 
     if (arg1 == 0) {
         return 0;
@@ -186,18 +187,18 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, T_fn_800B4068_arg1 *arg1) {
 
             base->f0 = end;
             for (k = 0, off = 0; k < base->f8; off += 0x28, k++) {
-                e = (u8 *) base->f0 + off;
-                sp18 = ((T_fn_800B4068_e *)e)->f10;
-                ((T_fn_800B4068_e *)e)->f10 = __lwbrx(&sp18, 0);
-                e = (u8 *) base->f0 + off;
-                sp14 = ((T_fn_800B4068_e *)e)->f14;
-                ((T_fn_800B4068_e *)e)->f14 = __lwbrx(&sp14, 0);
-                e = (u8 *) base->f0 + off;
-                sp10 = ((T_fn_800B4068_e *)e)->f18;
-                ((T_fn_800B4068_e *)e)->f18 = __lwbrx(&sp10, 0);
-                e = (u8 *) base->f0 + off;
-                spC = ((T_fn_800B4068_e *)e)->f1C;
-                ((T_fn_800B4068_e *)e)->f1C = __lwbrx(&spC, 0);
+                rec = (T_fn_800B4068_e *)((u8 *) base->f0 + off);
+                sp18 = rec->f10;
+                rec->f10 = __lwbrx(&sp18, 0);
+                rec = (T_fn_800B4068_e *)((u8 *) base->f0 + off);
+                sp14 = rec->f14;
+                rec->f14 = __lwbrx(&sp14, 0);
+                rec = (T_fn_800B4068_e *)((u8 *) base->f0 + off);
+                sp10 = rec->f18;
+                rec->f18 = __lwbrx(&sp10, 0);
+                rec = (T_fn_800B4068_e *)((u8 *) base->f0 + off);
+                spC = rec->f1C;
+                rec->f1C = __lwbrx(&spC, 0);
             }
             end += base->f8 * 0x28;
         }

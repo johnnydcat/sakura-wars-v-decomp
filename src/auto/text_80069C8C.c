@@ -182,22 +182,22 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, T_fn_80069D28_arg1 *arg1,S80362BB0 *arg2)
 }
 #pragma global_optimizer reset
 
-void fn_8006A028(Obj803E7560 *arg0, s32 arg1) {
+/* the controller object fn_8037F970 / fn_8037F7C4 query */
+typedef struct T_fn_8006A040_arg1 {
+    u8 pad0[0x54];
+    u32 f54;
+} T_fn_8006A040_arg1;
+void fn_8006A028(Obj803E7560 *arg0, T_fn_8006A040_arg1 *arg1) {
     extern S80362BB0 *lbl_805709A0;
-    M2C_UNK fn_8006A040(Obj803E7560 *, s32, T_fn_80069D28_arg1 *);
+    M2C_UNK fn_8006A040(Obj803E7560 *, T_fn_8006A040_arg1 *, T_fn_80069D28_arg1 *);
     T_fn_80069D28_arg1 *temp = (T_fn_80069D28_arg1 *)arg0->f40;
 
     temp = temp != 0 ? temp : *(s32 *)&lbl_805709A0;
     fn_8006A040(arg0, arg1, temp);
 }
 
-M2C_UNK fn_8006A040(Obj803E7560 *arg0, s32 arg1, T_fn_80069D28_arg1 *arg2);
-
-typedef struct T_fn_8006A040_arg1 {
-    u8 pad0[0x54];
-    u32 f54;
-} T_fn_8006A040_arg1;
-M2C_UNK fn_8006A040(Obj803E7560 *arg0, s32 arg1, T_fn_80069D28_arg1 *arg2) {
+M2C_UNK fn_8006A040(Obj803E7560 *arg0, T_fn_8006A040_arg1 *arg1, T_fn_80069D28_arg1 *arg2);
+M2C_UNK fn_8006A040(Obj803E7560 *arg0, T_fn_8006A040_arg1 *arg1, T_fn_80069D28_arg1 *arg2) {
     s32 fn_8035EB38(s32);
     u8 fn_8037F970(void *);
     s32 fn_80381544(f32);
@@ -215,11 +215,11 @@ M2C_UNK fn_8006A040(Obj803E7560 *arg0, s32 arg1, T_fn_80069D28_arg1 *arg2) {
     obj = arg2->f24;
     if (obj != 0) {
     fn_8039E750(v18, fn_8035EB38(obj), (u8 *)&arg0->f14);
-    switch (fn_8037F970((void *)arg1)) {
+    switch (fn_8037F970(arg1)) {
     case 1:
-        if (((T_fn_8006A040_arg1 *)arg1)->f54 & 0x20) {
-            t = ((f32 (*)(s32, s32))fn_8037F7C4)(arg1, 0);
-            v[0] = ((f32 (*)(s32, s32))fn_8037F7C4)(arg1, 1);
+        if (arg1->f54 & 0x20) {
+            t = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 0);
+            v[0] = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 1);
             v[1] = t;
             v[2] = 0.0f;
             v[3] = 1.0f;
@@ -231,8 +231,8 @@ M2C_UNK fn_8006A040(Obj803E7560 *arg0, s32 arg1, T_fn_80069D28_arg1 *arg2) {
         }
         break;
     case 2:
-        t = ((f32 (*)(s32, s32))fn_8037F7C4)(arg1, 4);
-        v[0] = ((f32 (*)(s32, s32))fn_8037F7C4)(arg1, 5);
+        t = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 4);
+        v[0] = ((f32 (*)(T_fn_8006A040_arg1 *, s32))fn_8037F7C4)(arg1, 5);
         v[1] = t;
         v[2] = 0.0f;
         v[3] = 1.0f;

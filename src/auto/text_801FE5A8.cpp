@@ -6,7 +6,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
-typedef struct T_lbl_8043B948 T_lbl_8043B948;
 typedef struct T_lbl_8043B948_f4 T_lbl_8043B948_f4;
 #define Obj803E71D0_f38_MEMBERS \
     u8 p0[0x28]; \
@@ -18,10 +17,6 @@ typedef struct T_lbl_8043B948_f4 T_lbl_8043B948_f4;
     s32 f48; \
     s32 f4C;
 struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
-#define T_lbl_8043B948_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_lbl_8043B948_f4 *f4;
-struct T_lbl_8043B948 { T_lbl_8043B948_MEMBERS };
 #define T_lbl_8043B948_f4_MEMBERS \
     u8 p0[0x4C]; \
     u32 f4C; \
@@ -54,7 +49,7 @@ extern void fn_803ABC80();
 extern void fn_803ABC88();
 typedef struct CriSub801FED8C { u8 pad10[0x10]; s32 unk10; s32 unk14; u8 pad18[0x10]; s32 unk28; u8 pad2C[8]; s32 unk34; s32 unk38; u8 pad3C[0xC]; s32 unk48; s32 unk4C; } CriSub801FED8C;
 typedef struct CriWork801FED8C { u8 pad18[0x18]; u32 unk18; u8 pad1C[0x1C]; struct V_fn_801FED8C_w_unk38 * unk38; } CriWork801FED8C;
-extern u8 lbl_8043B948[16];
+extern T_lbl_8043B948_f4 *lbl_8043B948[4]; /* the controllers (text_80016F70.c) */
 extern char lbl_803C8DD8[];
 struct VChild { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get(); };
 
@@ -247,23 +242,23 @@ void fn_801FED8C(Obj80409E90 *arg0) {
         return;
     }
     (self->f88)->f18 &= 0xF10F7FFF;
-    if ((((T_lbl_8043B948 *)lbl_8043B948)->f4->f4C & 0x200)
-        && (((T_lbl_8043B948 *)lbl_8043B948)->f4->f54 & 0x400)) {
+    if ((lbl_8043B948[1]->f4C & 0x200)
+        && (lbl_8043B948[1]->f54 & 0x400)) {
         (self->f88)->f38->f48 =
-            (s32) ((u32) __cntlzw(((Obj803E71D0_f38 *)M2C_FIELD(self->f88, CriSub801FED8C* volatile *, 0x38))->f48) >> 5); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            (s32) ((u32) __cntlzw((*(Obj803E71D0_f38 * volatile *)&self->f88->f38) /* hack: volatile load keeps the target's load/store order */->f48) >> 5);
         (self->f88)->f38->f4C =
-            ((Obj803E71D0_f38 *)M2C_FIELD(self->f88, CriSub801FED8C* volatile *, 0x38))->f48;
+            (*(Obj803E71D0_f38 * volatile *)&self->f88->f38)->f48;
     }
     if (((self->f88)->f18 & 0xEF08000) == 0xEF08000) {
         return;
     }
-    if (((u32)((Obj803E71D0_f38 *)M2C_FIELD(self->f88, CriSub801FED8C* volatile *, 0x38))->f48) == 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (((u32)(*(Obj803E71D0_f38 * volatile *)&self->f88->f38)->f48) == 0) {
         return;
     }
-    (self->f88)->f38->f28 = (s32) ((T_lbl_8043B948 *)lbl_8043B948)->f4;
-    if (((T_lbl_8043B948 *)lbl_8043B948)->f4->f4C & 0x200) {
-        a = (s32) (-20.0f * fn_8037F78C(((T_lbl_8043B948 *)lbl_8043B948)->f4, 0));
-        b = (s32) (20.0f * fn_8037F78C(((T_lbl_8043B948 *)lbl_8043B948)->f4, 1));
+    (self->f88)->f38->f28 = (s32) lbl_8043B948[1];
+    if (lbl_8043B948[1]->f4C & 0x200) {
+        a = (s32) (-20.0f * fn_8037F78C(lbl_8043B948[1], 0));
+        b = (s32) (20.0f * fn_8037F78C(lbl_8043B948[1], 1));
         w = ((CriWork801FED8C *)self->f88);
         w->unk38->f10 += b;
         w->unk38->f14 += a;

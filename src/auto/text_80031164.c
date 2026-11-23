@@ -4,7 +4,7 @@
 /* Obj803E5860_f2C_f8: object pointed to by Obj803E5860_f2C.f8 (pointee struct, s52) */
 #define Obj803E5860_f2C_f8_MEMBERS \
     u32 f0; \
-    void **f4;
+    struct T_80031164_2 **f4;
 typedef struct Obj803E5860_f2C_f8 { Obj803E5860_f2C_f8_MEMBERS } Obj803E5860_f2C_f8;
 /* Obj803E5860_f2C: object pointed to by Obj803E5860.f2C (pointee struct, s52) */
 #define Obj803E5860_f2C_MEMBERS \
@@ -12,14 +12,7 @@ typedef struct Obj803E5860_f2C_f8 { Obj803E5860_f2C_f8_MEMBERS } Obj803E5860_f2C
     u32 f4; \
     Obj803E5860_f2C_f8 *f8;
 typedef struct Obj803E5860_f2C { Obj803E5860_f2C_MEMBERS } Obj803E5860_f2C;
-/* S_SetColorRaw_800312B0_80031164: first parameter of SetColorRaw_800312B0 */
-#define S_SetColorRaw_800312B0_80031164_MEMBERS \
-    u8 p0[0x30]; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C;
-typedef struct S_SetColorRaw_800312B0_80031164 { S_SetColorRaw_800312B0_80031164_MEMBERS } S_SetColorRaw_800312B0_80031164;
+
 /* Obj803E5860: vtable lbl_803E5860 (auto/text_80031164.c); ctor/dtor fn_80031164; alloc size 0x40 */
 typedef struct Obj803E5860 {
     u32 f0;
@@ -27,18 +20,24 @@ typedef struct Obj803E5860 {
     u8 p8[0x20];
     struct Obj803E5860_f28 *f28;
     Obj803E5860_f2C *f2C;
-    u8 f30[0x10];
+    f32 f30[4]; /* colour r, g, b, a */
 } Obj803E5860;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct Obj803E5860_f28 Obj803E5860_f28;
 typedef struct T_80031164_2 T_80031164_2;
+/* the player character: its position vector at 0xC0 */
+typedef struct T_lbl_805709A0_f24 {
+    u8 p0[0xC0];
+    f32 fC0[3];
+} T_lbl_805709A0_f24;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x24]; \
-    void *f24;
+    T_lbl_805709A0_f24 *f24;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 #define Obj803E5860_f28_MEMBERS \
-    u8 p0[0x58]; \
+    u8 p0[0x10]; \
+    u8 f10[0x48]; \
     u16 f58;
 struct Obj803E5860_f28 { Obj803E5860_f28_MEMBERS };
 #define T_80031164_2_MEMBERS \
@@ -56,11 +55,11 @@ extern s32 lbl_8056FDA0;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetColorRaw_800312B0(S_SetColorRaw_800312B0_80031164 *p, f32 x, f32 y, f32 z, f32 w) {
-p->f3C=w;
-p->f30=x;
-p->f34=y;
-p->f38=z;
+static inline void SetColorRaw_800312B0(Obj803E5860 *p, f32 x, f32 y, f32 z, f32 w) {
+p->f30[3]=w;
+p->f30[0]=x;
+p->f30[1]=y;
+p->f30[2]=z;
 }
 
 static inline u32 SwapU32_80048E44(u32 x) {
@@ -154,26 +153,26 @@ void fn_80031270(Obj803E5860 *arg0) {
     }
 }
 
-void fn_800312B0(void *arg0, void *arg1) {
+void fn_800312B0(Obj803E5860 *arg0, void *arg1) {
 extern T_lbl_805709A0 *lbl_805709A0;
 
 f32 fn_80377728(void*,void*);
 M2C_UNK fn_8039E528(f32*,void*);
 f32 pos[4];
-void *owner=lbl_805709A0->f24;
+T_lbl_805709A0_f24 *owner=lbl_805709A0->f24;
 if(owner) {
 Obj803E5860_f2C_f8 *track; f32 t,previous; s32 found; s32 i;
 fn_8039E528(pos,arg1);
-t=fn_80377728(pos,(u8*)owner+0xC0);
-track=(((Obj803E5860 *)arg0)->f2C)->f8;
+t=fn_80377728(pos,owner->fC0);
+track=arg0->f2C->f8;
 previous=0.0f; found=0;
 for(i=0;i<SwapU32_80048E44(track->f0);i++) {
-f32 *p=((T_80031164_2 *)track->f4[i])->f4;
+f32 *p=track->f4[i]->f4;
 if(t<=SwapF32Pair_8005F35C(p)) {
 if(i==0) {
 SetColorRaw_800312B0(arg0,SwapF32Pair_8005F35C(p+1),SwapF32Pair_8005F35C(p+2),SwapF32Pair_8005F35C(p+3),SwapF32Pair_8005F35C(p+4));
 } else {
-f32 *q=((T_80031164_2 *)track->f4[(u32)(i-1)])->f4;
+f32 *q=track->f4[(u32)(i-1)]->f4;
 f32 ratio=(t-previous)/(SwapF32Pair_8005F35C(p)-previous);
 SetColorRaw_800312B0(arg0,
 ratio*(SwapF32Pair_8005F35C(p+1)-SwapF32Pair_8005F35C(q+1))+SwapF32Pair_8005F35C(q+1),
@@ -186,7 +185,7 @@ found=1; break;
 previous=SwapF32Pair_8005F35C(p);
 }
 if(!found) {
-f32 *p=((T_80031164_2 *)track->f4[(u32)(SwapU32_80048E44(track->f0)-1)])->f4;
+f32 *p=track->f4[(u32)(SwapU32_80048E44(track->f0)-1)]->f4;
 SetColorRaw_800312B0(arg0,SwapF32Pair_8005F35C(p+1),SwapF32Pair_8005F35C(p+2),SwapF32Pair_8005F35C(p+3),SwapF32Pair_8005F35C(p+4));
 }
 }
@@ -207,7 +206,7 @@ void fn_80031624(Obj803E5860 *arg0) {
             arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f4;
-            fn_80022E7C(arg0, ((s32)arg0->f28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
+            fn_80022E7C(arg0, arg0->f28->f10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), arg0->f30, 0);
         }
     }
 }

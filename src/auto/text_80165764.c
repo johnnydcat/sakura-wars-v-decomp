@@ -55,10 +55,8 @@ typedef struct Obj80403440 {
     u8 p2C[0x8];
     void *f34;
     u8 p38[0x10];
-    void *f48;
-    u8 p4C[0x10];
-    void *f5C;
-    u8 p60[0x14];
+    void *f48[5];
+    void *f5C[6];
     s32 f74;
     s32 f78;
     f32 f7C;
@@ -84,7 +82,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FF88_f90 T_lbl_8056FF88_f90;
 typedef struct T_fn_80165DB8_p T_fn_80165DB8_p;
-typedef struct T_fn_80165F88_base T_fn_80165F88_base;
 typedef struct T_fn_80166294_entry T_fn_80166294_entry;
 typedef struct T_fn_801666F4_sub T_fn_801666F4_sub;
 typedef struct T_GetArg80165A94_args T_GetArg80165A94_args;
@@ -104,7 +101,7 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
 #define T_lbl_8056FFBC_f50_MEMBERS \
     u8 p0[0x20]; \
-    void *f20; \
+    struct T_fn_80166294_entry *f20; /* 0x17C-byte rows */ \
     u8 p24[0x944]; \
     f32 f968; \
     f32 f96C; \
@@ -133,16 +130,13 @@ typedef struct T_lbl_8056FF88_f90 {
     u8 p0[0x4]; \
     u32 f4;
 struct T_fn_80165DB8_p { T_fn_80165DB8_p_MEMBERS };
-#define T_fn_80165F88_base_MEMBERS \
-    u8 p0[0x5C]; \
-    void *f5C;
-struct T_fn_80165F88_base { T_fn_80165F88_base_MEMBERS };
 #define T_fn_80166294_entry_MEMBERS \
-    s32 f0;
+    s32 f0; \
+    u8 p4[0x178];
 struct T_fn_80166294_entry { T_fn_80166294_entry_MEMBERS };
 typedef struct T_fn_801666F4_sub {
     u8 p0[0x78];
-    u8 f78[0x30];
+    S_Ramp_set_80165764 f78[2]; /* two ramps */
     f32 fA8;
     f32 fAC;
     f32 fB0;
@@ -400,7 +394,7 @@ M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {
     if (obj != NULL) {
         obj = fn_8015EFE8(obj, arg0, name, id);
     }
-    ((T_fn_80165F88_base *)(arg0 + arg1 * 4))->f5C = obj;
+    ((Obj80403440 *)arg0)->f5C[arg1] = obj;
     fn_8000ECA8(lbl_803C0978 + 0xB4, id);
 }
 
@@ -408,45 +402,34 @@ M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {
 extern "C" void fn_80165F88(s32 arg0, s32 arg1) {
     extern const char lbl_803C0978[];
     VChild *child;
-    T_fn_80165F88_base *base;
+    Obj80403440 *base;
 
-    base = (T_fn_80165F88_base *)(arg0 + arg1 * 4);
-    child = ((VChild *)base->f5C);
+    base = (Obj80403440 *)arg0;
+    child = ((VChild *)base->f5C[arg1]);
     if (child) {
         fn_8000ECA8(lbl_803C0978 + 0xEE);
     }
-    child = ((VChild *)base->f5C);
+    child = ((VChild *)base->f5C[arg1]);
     if (child) {
         child->destroy();
-        base->f5C = 0;
+        base->f5C[arg1] = 0;
     }
 }
 
-typedef struct V_fn_80165FF8_slots {
-    u8 p0[0x48];
-    VChild* f48;
-    u8 p4C[0x10];
-    VChild* f5C;
-} V_fn_80165FF8_slots;
 extern "C" void fn_80165FF8(Obj80403440 *arg0) {
     s32 i;
-    VChild **slots;
 
-    slots = (VChild **)arg0;
     for (i = 0; i < 5; i++) {
-        if (((Obj80403440 *)slots)->f48 != NULL) {
-            ((V_fn_80165FF8_slots *)slots)->f48->destroy();
-            ((Obj80403440 *)slots)->f48 = NULL;
+        if (arg0->f48[i] != NULL) {
+            ((VChild *)arg0->f48[i])->destroy();
+            arg0->f48[i] = NULL;
         }
-        slots++;
     }
-    slots = (VChild **)arg0;
     for (i = 0; i < 6; i++) {
-        if (((Obj80403440 *)slots)->f5C != NULL) {
-            ((V_fn_80165FF8_slots *)slots)->f5C->destroy();
-            ((Obj80403440 *)slots)->f5C = NULL;
+        if (arg0->f5C[i] != NULL) {
+            ((VChild *)arg0->f5C[i])->destroy();
+            arg0->f5C[i] = NULL;
         }
-        slots++;
     }
     if (((VChild*)arg0->f74) != NULL) {
         ((VChild*)arg0->f74)->slot3();
@@ -559,7 +542,7 @@ s32 flag;
 f32 x,y,z;
 if((mgr?mgr->f90:NULL)!=NULL) {
 data=lbl_8056FFBC->f50;
-entry=data ? (u8*)data->f20+lbl_8056FF68->f8*0x17C : NULL;
+entry=data ? &data->f20[lbl_8056FF68->f8] : NULL;
 flag=entry ? entry->f0 : 0;
 if(flag==0) { sub=mgr?lbl_8056FF88->f90:NULL;
 y=data->f96C; x=data->f968;
@@ -640,10 +623,10 @@ void fn_801666F4(void) {
     sub = mgr ? lbl_8056FF88->f90 : NULL;
     a = sub->fA8;
     b = sub->fB0;
-    Ramp_set((S_Ramp_set_80165764 *)sub->f78, a, b, 0.0f, 0.25f);
+    Ramp_set(&sub->f78[0], a, b, 0.0f, 0.25f);
     a = sub->fAC;
     b = sub->fB4;
-    Ramp_set((S_Ramp_set_80165764 *)((u8 *) sub + 0x90), a, b, 0.0f, 0.25f);
+    Ramp_set(&sub->f78[1], a, b, 0.0f, 0.25f);
 }
 
 void fn_80166784(s32 arg0, s32 arg1) {

@@ -6,24 +6,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_SetBar801B618C_801B5E54: first parameter of SetBar801B618C */
-#define S_SetBar801B618C_801B5E54_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    u8 pC[0x4]; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    u8 p1C[0x4]; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28; \
-    u8 p2C[0x4]; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38;
-typedef struct S_SetBar801B618C_801B5E54 { S_SetBar801B618C_801B5E54_MEMBERS } S_SetBar801B618C_801B5E54;
 /* S_fn_80197728_801B5E54: first parameter of fn_80197728 */
 #define S_fn_80197728_801B5E54_MEMBERS \
     u8 p0[0x4C]; \
@@ -294,7 +276,8 @@ static inline void Vec4Copy_SetPoint(Vec4Copy *v, f32 x, f32 y, f32 z) {
 v->x=x; v->y=y; v->z=z; v->w=lbl_805736D4[0];
 }
 
-typedef struct DrawQuad { u32 words[16]; } DrawQuad;
+typedef struct DrawVertex { f32 x, y, z; u32 color; } DrawVertex;
+typedef struct DrawQuad { DrawVertex vtx[4]; } DrawQuad;
 
 M2C_UNK fn_803ABC60();
 
@@ -434,10 +417,10 @@ s32 fn_801B6EE0(Obj80406B44 *);
 void fn_801B7178(Obj80406B44 *);
 void fn_801B6D88(Obj80406B44 *,u32,s32,s32);
 static inline void SetBar801B618C(DrawQuad *v, f32 x0, f32 y0, f32 x1, f32 y1, f32 z, u32 c0, u32 c1) {
-((S_SetBar801B618C_801B5E54 *)v)->f0=x0;((S_SetBar801B618C_801B5E54 *)v)->f4=y0;((S_SetBar801B618C_801B5E54 *)v)->f8=z;v->words[3]=c0;
-((S_SetBar801B618C_801B5E54 *)v)->f10=x0;((S_SetBar801B618C_801B5E54 *)v)->f14=y1;((S_SetBar801B618C_801B5E54 *)v)->f18=z;v->words[7]=c0;
-((S_SetBar801B618C_801B5E54 *)v)->f20=x1;((S_SetBar801B618C_801B5E54 *)v)->f24=y0;((S_SetBar801B618C_801B5E54 *)v)->f28=z;v->words[11]=c1;
-((S_SetBar801B618C_801B5E54 *)v)->f30=x1;((S_SetBar801B618C_801B5E54 *)v)->f34=y1;((S_SetBar801B618C_801B5E54 *)v)->f38=z;v->words[15]=c1;
+v->vtx[0].x=x0;v->vtx[0].y=y0;v->vtx[0].z=z;v->vtx[0].color=c0;
+v->vtx[1].x=x0;v->vtx[1].y=y1;v->vtx[1].z=z;v->vtx[1].color=c0;
+v->vtx[2].x=x1;v->vtx[2].y=y0;v->vtx[2].z=z;v->vtx[2].color=c1;
+v->vtx[3].x=x1;v->vtx[3].y=y1;v->vtx[3].z=z;v->vtx[3].color=c1;
 }
 u32 lbl_80406AF0[6] = { 0xFF4F7D23, 0xFFFAFFA1, 0xFF2481D5, 0xFF94FDFE, 0xFF4D438D, 0xFF9985FE };
 u32 lbl_80406B08[6] = { 0xFFA54C5E, 0xFFFF98BC, 0xFF9A4177, 0xFFFF82EE, 0xFF752B7C, 0xFFD06BDA };
@@ -474,10 +457,10 @@ colors[0]=lbl_805736D8[0];colors[1]=lbl_805736DC[0];
 color=colors;i=0;
 do {
 z=arg0->fA0;y0=lbl_805736E8[0]*(f32)i+top;y1=lbl_805736E8[0]*(f32)i+(lbl_805736E0[0]+top);
-((S_SetBar801B618C_801B5E54 *)&v)->f0=left;((S_SetBar801B618C_801B5E54 *)&v)->f4=y0;((S_SetBar801B618C_801B5E54 *)&v)->f8=z;v.words[3]=*color;
-((S_SetBar801B618C_801B5E54 *)&v)->f10=left;((S_SetBar801B618C_801B5E54 *)&v)->f14=y1;((S_SetBar801B618C_801B5E54 *)&v)->f18=z;v.words[7]=*color;
-((S_SetBar801B618C_801B5E54 *)&v)->f20=right[0];((S_SetBar801B618C_801B5E54 *)&v)->f24=y0;((S_SetBar801B618C_801B5E54 *)&v)->f28=z;v.words[11]=*color;
-((S_SetBar801B618C_801B5E54 *)&v)->f30=right[0];((S_SetBar801B618C_801B5E54 *)&v)->f34=y1;((S_SetBar801B618C_801B5E54 *)&v)->f38=z;v.words[15]=*color;
+v.vtx[0].x=left;v.vtx[0].y=y0;v.vtx[0].z=z;v.vtx[0].color=*color;
+v.vtx[1].x=left;v.vtx[1].y=y1;v.vtx[1].z=z;v.vtx[1].color=*color;
+v.vtx[2].x=right[0];v.vtx[2].y=y0;v.vtx[2].z=z;v.vtx[2].color=*color;
+v.vtx[3].x=right[0];v.vtx[3].y=y1;v.vtx[3].z=z;v.vtx[3].color=*color;
 fn_80362410(&v,4,0);i++;color++;
 }while(i<2);
 other=(T_lbl_8056FFBC_f68 *)arg0->f48;

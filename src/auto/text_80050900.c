@@ -134,8 +134,9 @@ M2C_UNK fn_80050900(Obj803E68B8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     if (arg0->f30 != 0) {
         arg0->f3C = fn_8037D2CC(lbl_8056FDA0, arg0->f30 * 4, 0);
         if (arg0->f3C != 0) {
-            for (i = 0, off = 0; i < arg0->f30; i++, off += 4) {
-                *(s32 *)((u8 *)arg0->f3C + off) = 0;
+            for (i = 0; i < arg0->f30; i++) {
+                s32 *fired = (s32 *)arg0->f3C;
+                fired[i] = 0;
             }
             return (M2C_UNK)arg0;
         }
@@ -192,25 +193,30 @@ s32 j;
 s32 i;
 f32 *entry;
 if(!(arg0->f0&0x40000000)) {
-motion=((T_80050900_2 *)arg0->f24)->f40;
+{ T_80050900_2 *owner=(T_80050900_2 *)arg0->f24; motion=owner->f40; }
 if(motion){
 arg0->f34=motion->f4C;
 if(arg0->f34<arg0->f38){
 for(i=0;i<arg0->f30;i++){
 T_T_Obj803E68B8_2C_0 *table = arg0->f2C->f0;
-T_fn_80050AC0_node *node =(((T_fn_80050AC0_f4 *)table->f4)->f0[i]);
+T_fn_80050AC0_node **nodes = (T_fn_80050AC0_node **)table->f4;
+T_fn_80050AC0_node *node = nodes[i];
+s32 *fired;
 entry=node->f4;
-if(!((T_fn_80050AC0_i *)((u8*)arg0->f3C+i*4))->f0 && ReadSwapF32(entry)>=0.0f && arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
-((T_fn_80050AC0_i *)((u8*)arg0->f3C+i*4))->f0=0;
+fired=(s32 *)arg0->f3C;
+if(!fired[i] && ReadSwapF32(entry)>=0.0f && arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
+fired=(s32 *)arg0->f3C;
+fired[i]=0;
 }
 }
 for(j=0;j<arg0->f30;j++){
 T_T_Obj803E68B8_2C_0 *table = arg0->f2C->f0;
-T_fn_80050AC0_node *node =(((T_fn_80050AC0_f4 *)table->f4)->f0[j]);
+T_fn_80050AC0_node **nodes = (T_fn_80050AC0_node **)table->f4;
+T_fn_80050AC0_node *node = nodes[j];
 entry=node->f4;
-if(ReadSwapF32(entry)<0.0f || (!((T_fn_80050AC0_i *)((u8*)arg0->f3C+j*4))->f0 && arg0->f34>=ReadSwapF32(entry))){
+if(ReadSwapF32(entry)<0.0f || (!((s32 *)arg0->f3C)[j] && arg0->f34>=ReadSwapF32(entry))){
 if(arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
-((T_fn_80050AC0_i *)((u8*)arg0->f3C+j*4))->f0=1;
+((s32 *)arg0->f3C)[j]=1;
 }
 }
 ((M2C_UNK (*)(void*,f32))fn_8036AF3C)(motion,arg0->f34);

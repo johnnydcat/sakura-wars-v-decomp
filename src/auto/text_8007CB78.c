@@ -15,11 +15,20 @@
     u32 f20; \
     u32 f24;
 typedef struct TChunkSize_p_ { TChunkSize_p__MEMBERS } TChunkSize_p_;
+/* T_fn_8007DF10_q: one 16-byte animation item */
+#define T_fn_8007DF10_q_MEMBERS \
+    s16 f0; \
+    s16 f2; \
+    s16 f4; \
+    s16 f6; \
+    u8 p8[0x8];
+struct T_fn_8007DF10_q { T_fn_8007DF10_q_MEMBERS };
 /* T8007D0B8_entry: object behind fn_8007D0B8:entry (inferred from its accesses, s51) */
 #define T8007D0B8_entry_MEMBERS \
     u32 f0; \
     u32 f4; \
-    s32 f8;
+    s32 f8; \
+    struct T_fn_8007DF10_q fC[1];
 typedef struct T8007D0B8_entry { T8007D0B8_entry_MEMBERS } T8007D0B8_entry;
 /* T8007DF10_arg0: object behind fn_8007DF10:arg0, fn_8007DF10:arg0_ (inferred from its accesses, s51) */
 #define T8007DF10_arg0_MEMBERS \
@@ -38,7 +47,8 @@ typedef struct T8007D0B8_entry { T8007D0B8_entry_MEMBERS } T8007D0B8_entry;
     struct T8007DF10_node * fD4; \
     u8 pD8[0xC]; \
     s32 fE4; \
-    u8 pE8[0x450]; \
+    struct T8007D0B8_entry *fE8[16]; \
+    u8 p128[0x410]; \
     struct T8007DF10_node * f538;
 typedef struct T8007DF10_arg0 { T8007DF10_arg0_MEMBERS } T8007DF10_arg0;
 /* T8007DF10_node: object behind fn_8007DF10:node (inferred from its accesses, s51) */
@@ -59,6 +69,10 @@ typedef struct T8007DF10_node { T8007DF10_node_MEMBERS } T8007DF10_node;
     u8 p14[0x538]; \
     void *f54C;
 typedef struct T8007E744_p { T8007E744_p_MEMBERS } T8007E744_p;
+/* a float word byte-swapped in place as an integer */
+typedef union F32Bits8007 { f32 f; u32 u; } F32Bits8007;
+/* sync chunk payload: two floats stored byte-swapped */
+typedef struct SyncChunk8007 { F32Bits8007 f0; F32Bits8007 f4; } SyncChunk8007;
 /* TChunkSize_p: object behind ChunkSize:p, fn_8007D0B8:effectHeader, fn_8007D0B8:header, fn_8007D0B8:new_var (inferred from its accesses, s51) */
 #define TChunkSize_p_MEMBERS \
     u32 f0; \
@@ -67,12 +81,12 @@ typedef struct T8007E744_p { T8007E744_p_MEMBERS } T8007E744_p;
     s16 fA; \
     s16 fC; \
     s16 fE; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
+    F32Bits8007 f10; \
+    F32Bits8007 f14; \
+    F32Bits8007 f18; \
+    F32Bits8007 f1C; \
+    F32Bits8007 f20; \
+    F32Bits8007 f24; \
     u32 f28; \
     u32 f2C;
 typedef struct TChunkSize_p { TChunkSize_p_MEMBERS } TChunkSize_p;
@@ -87,8 +101,6 @@ typedef struct S_ChunkNext_8007CB78 { S_ChunkNext_8007CB78_MEMBERS } S_ChunkNext
     u8 p0[0x8]; \
     u32 f8;
 typedef struct S_ChunkPayload_8007CB78 { S_ChunkPayload_8007CB78_MEMBERS } S_ChunkPayload_8007CB78;
-/* S8007E6CC: first parameter of fn_8007E6CC */
-#define S8007E6CC_MEMBERS
 /* S8007E744: first parameter of fn_8007E744 */
 #define S8007E744_MEMBERS \
     u8 p0[0x94]; \
@@ -96,29 +108,9 @@ typedef struct S_ChunkPayload_8007CB78 { S_ChunkPayload_8007CB78_MEMBERS } S_Chu
 typedef struct S8007E744 { S8007E744_MEMBERS } S8007E744;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8007DF10_q T_fn_8007DF10_q;
-typedef struct T_fn_8007E6CC_arg0 T_fn_8007E6CC_arg0;
-#define T_fn_8007DF10_q_MEMBERS \
-    s16 f0; \
-    s16 f2; \
-    u8 p4[0xC];
-struct T_fn_8007DF10_q { T_fn_8007DF10_q_MEMBERS };
-#define T_fn_8007E6CC_arg0_MEMBERS \
-    u8 p0[0x94]; \
-    void *f94;
-struct T_fn_8007E6CC_arg0 { T_fn_8007E6CC_arg0_MEMBERS };
+
+
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8007DF10_pay_2 T_fn_8007DF10_pay_2;
-#define T_fn_8007DF10_pay_2_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8; \
-    u8 pC[0x4]; \
-    u32 f10; \
-    u32 f14; \
-    u32 f18; \
-    u32 f1C; \
-    u32 f20; \
-    u32 f24;
-struct T_fn_8007DF10_pay_2 { T_fn_8007DF10_pay_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 extern char lbl_8056F118[];
 extern char lbl_8056F120[];
@@ -164,6 +156,11 @@ extern "C" void fn_8007CEE4(Obj803E8C50 *, T8007E744_p *);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" M2C_UNK fn_80010E90(void *, s32);
 extern "C" void *fn_8007E540(Obj803E8C10 *arg0, s32 arg1);
+/* the list owner of fn_8007E6CC: Node8007E list head at 0x94 */
+typedef struct T_fn_8007E6CC_arg0 {
+    u8 p0[0x94];
+    Node8007E *f94;
+} T_fn_8007E6CC_arg0;
 extern "C" void fn_8007E6CC(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
@@ -222,7 +219,7 @@ void fn_8007CBF8(Obj803E8C50 *arg0) {
     arg0->f538 = 0;
     arg0->f540 = 0;
     arg0->f53C = 0;
-    fn_8037EEDC((u8 *) arg0 + 0xA0, 0, 0x30);
+    fn_8037EEDC(arg0->pA0, 0, 0x30);
     arg0->fAC = 0x280;
     arg0->fAE = 0x1E0;
     arg0->fB0 = 1.0f;
@@ -382,13 +379,15 @@ s32 resultError,resultEarly,resultDone;
 u32 v0,v1;f32 f0,f1,f2,f3,f4,f5;u32 v2,v3,a,b,c,d;f32 f6,f7;
 s16 h0,h1,h2,h3,j0,j1,j2,j3;u16 h4,h5;
 TChunkSize_p *header;
+SyncChunk8007 *sync;
 T8007D0B8_entry *entry;
-V_fn_8007D0B8_p *items;
+T_fn_8007DF10_q *items;
 u8 *found;
 T8007E744_p *node;
 V_fn_8007D0B8_p *p;
+T_fn_8007DF10_q *it;
 T8007E744_p *prev;
-s16 *shorts;
+T_fn_8007DF10_q *it2;
 s32 size,id1,id2,i,j,index,count;
 u32 flags;
 Obj803E8C50 *obj=arg0;
@@ -401,14 +400,14 @@ case 0:
 if(obj->f4&0x8000){resultEarly=0;fn_8009429C(obj,&resultEarly);break;}
 fn_8007CD44(obj);p=(V_fn_8007D0B8_p *)((u8*)fn_8001787C(0x58));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_8007747C(p,obj,obj->f94,obj->f98,obj->f9C,1));obj->f538=p;obj->f58++;
 case 1:
-flags=((u32)((T8007E744_p *)obj->f538)->f4);if(flags&0x80000000)break;
+{Obj803EAB08 *plane=obj->f538;flags=((u32)plane->f4);}if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)){fn_800179FC(obj,"Fail Create Plane");goto error;}
 if(flags&0x80)obj->f4|=0x4000;
 obj->f540=fn_80077FA8(obj->f538);obj->f58++;
 case 10:
 dispatch:
 obj->f58=10;
-flags=((u32)((T8007E744_p *)obj->f540)->f0);
+{T8007E744_p *cur=(T8007E744_p *)obj->f540;flags=((u32)cur->f0);}
 if(flags==0x4d504c4e)goto plane; /* goto ladder: a switch compiles to a different compare sequence */
 if(flags==0x4d454646)goto effect;
 if(flags==0x4d434349)goto camera;
@@ -427,17 +426,17 @@ h0=header->f8;header->f8=__lhbrx(&h0,0);
 h1=header->fA;header->fA=__lhbrx(&h1,0);
 h2=header->fC;header->fC=__lhbrx(&h2,0);
 h3=header->fE;header->fE=__lhbrx(&h3,0);
-f0=header->f10;((TChunkSize_p_ *)header)->f10=__lwbrx(&f0,0);
-f1=header->f14;((TChunkSize_p_ *)header)->f14=__lwbrx(&f1,0);
-f2=header->f18;((TChunkSize_p_ *)header)->f18=__lwbrx(&f2,0);
-f3=header->f1C;((TChunkSize_p_ *)header)->f1C=__lwbrx(&f3,0);
-f4=header->f20;((TChunkSize_p_ *)header)->f20=__lwbrx(&f4,0);
-f5=header->f24;((TChunkSize_p_ *)header)->f24=__lwbrx(&f5,0);
+f0=header->f10.f;header->f10.u=__lwbrx(&f0,0);
+f1=header->f14.f;header->f14.u=__lwbrx(&f1,0);
+f2=header->f18.f;header->f18.u=__lwbrx(&f2,0);
+f3=header->f1C.f;header->f1C.u=__lwbrx(&f3,0);
+f4=header->f20.f;header->f20.u=__lwbrx(&f4,0);
+f5=header->f24.f;header->f24.u=__lwbrx(&f5,0);
 v2=header->f28;header->f28=__lwbrx(&v2,0);
 v3=header->f2C;header->f2C=__lwbrx(&v3,0);
-fn_8037EDD0((u8*)obj+0xa0,header,0x30);
+fn_8037EDD0(obj->pA0,header,0x30);
 if(header->f2C){
-fn_8037EDD0((u8*)obj+0x128,(u8 *)header+header->f0,header->f2C);
+fn_8037EDD0(obj->p128,(u8 *)header+header->f0,header->f2C);
 obj->f528=0;
 flags=header->f28&0xf00;
 if(flags==0x100||flags==0x800)goto pal16; /* goto ladder: a switch compiles to a different compare sequence */
@@ -462,12 +461,12 @@ entry=(T8007D0B8_entry *)(ChunkPayload((S_ChunkPayload_8007CB78 *)chunk));
 a=entry->f0;entry->f0=__lwbrx(&a,0);
 b=entry->f4;entry->f4=__lwbrx(&b,0);
 c=entry->f8;entry->f8=__lwbrx(&c,0);
-items=(V_fn_8007D0B8_p *)((V_fn_8007D0B8_p *)((u8 *)entry+12));p=items;shorts=(s16*)items;
-for(i=0;i<entry->f8;shorts+=8,p = (V_fn_8007D0B8_p *)((u8 *)p + 16),i++){
-j0=p->f0;p->f0=__lhbrx(&j0,0);
-j1=p->f2;p->f2=__lhbrx(&j1,0);
-j2=shorts[2];shorts[2]=__lhbrx(&j2,0);
-j3=shorts[3];shorts[3]=__lhbrx(&j3,0);
+items=entry->fC;it=items;it2=items;
+for(i=0;i<entry->f8;it2++,it++,i++){
+j0=it->f0;it->f0=__lhbrx(&j0,0);
+j1=it->f2;it->f2=__lhbrx(&j1,0);
+j2=it2->f4;it2->f4=__lhbrx(&j2,0);
+j3=it2->f6;it2->f6=__lhbrx(&j3,0);
 }
 size=(u8 *)items+entry->f8*16-(u8 *)entry;
 M2C_FIELD((u8*)obj+obj->fE4*4,void**,0xe8)=fn_80010E2C(size,0);
@@ -482,10 +481,10 @@ node->fC=1;node->f10=obj->fD4;obj->fD4=node;
 count=obj->f38;p=(V_fn_8007D0B8_p *)((obj->f3C));
 for(i=0;i<count;p = (V_fn_8007D0B8_p *)((u8 *)p + 20),i++){id1=((T8007E744_p *)p)->f0;id2=((T8007E744_p *)p)->f4;if(((s32)(entry)->f4)==id1)break;}
 if(i<count){
-count=entry->f8;p=items;for(j=0;j<count;p = (V_fn_8007D0B8_p *)((u8 *)p + 16),j++)if(id2==p->f2)break;
+count=entry->f8;it=items;for(j=0;j<count;it++,j++)if(id2==it->f2)break;
 if(j==count){j=0;id2=items->f2;}
-for(p=obj->fD4;p;p=(V_fn_8007D0B8_p *)(((T8007E744_p *)p)->f10)){if(((T8007E744_p *)p)->f0==id1&&((T8007E744_p *)p)->f4==id2)break;}
-if(!p){
+for(node=obj->fD4;node;node=node->f10){if(node->f0==id1&&node->f4==id2)break;}
+if(!node){
 found=(u8*)fn_800A8D38((u8 *)entry+entry->f0,0x4d444347,j,0);
 node=(T8007E744_p *)((u8*)fn_8000D760(20));node->f0=id1;node->f4=id2;
 p=(V_fn_8007D0B8_p *)((u8*)fn_8001787C(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)fn_800AC25C(p,obj,found));node->f8=(T8007E744_p *)p;
@@ -499,7 +498,7 @@ unknown:fn_800179FC(obj,"Illegal Chunk");break;
 }
 obj->f58++;break;
 case 21:
-flags=((u32)((T8007E744_p *)obj->fD0)->f4);if(flags&0x80000000)break;
+{Obj803EAB08 *graphic=obj->fD0;flags=((u32)graphic->f4);}if(flags&0x80000000)break;
 if(flags&0x40000000){
 fn_800179FC(obj,"Fail Read Body(%d,%d)",obj->f94,obj->f98);
 p=obj->fD0;if(p){
@@ -523,7 +522,7 @@ effectObject=(u8*)fn_8001787C(0x164);if(effectObject){effectObject=(u8*)fn_800AE
 obj->fD8=effectObject;obj->f58++;break;
 }
 case 31:
-flags=((u32)((T8007E744_p *)obj->fD8)->f4);if(flags&0x80000000)break;
+flags=((u32)((Obj803EAB08 *)obj->fD8)->f4);if(flags&0x80000000)break;
 if((flags&0x40000000)||!(flags&0x20000000)){fn_800179FC(obj,"Fail Create Effect");obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;}
 obj->f58++;break;
 case 32:
@@ -548,9 +547,9 @@ p=(V_fn_8007D0B8_p *)((u8*)fn_80010E2C(size,0));obj->fE0=p;if(p)fn_8037EDD0(p,ob
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 60:
 sync:
-obj->f58=60;header=(TChunkSize_p *)(ChunkPayload((S_ChunkPayload_8007CB78 *)obj->f540));
-f6=M2C_FIELD(header,f32*,0);header->f0=__lwbrx(&f6,0);f7=((TChunkSize_p_ *)header)->f4;header->f4=__lwbrx(&f7,0);
-obj->f52C=M2C_FIELD(header,f32*,0);obj->f530=((TChunkSize_p_ *)header)->f4;
+obj->f58=60;sync=(SyncChunk8007 *)(ChunkPayload((S_ChunkPayload_8007CB78 *)obj->f540));
+f6=sync->f0.f;sync->f0.u=__lwbrx(&f6,0);f7=sync->f4.f;sync->f4.u=__lwbrx(&f7,0);
+obj->f52C=sync->f0.f;obj->f530=sync->f4.f;
 obj->f540=ChunkNext((S_ChunkNext_8007CB78 *)obj->f540);goto dispatch;
 case 100:
 done:
@@ -583,11 +582,14 @@ void fn_8007DF10(void *arg0_) {
     void *found;
     T8007DF10_arg0 *arg0 = arg0_;
     T8007DF10_node *p;
-    T8007E744_p *entry;
+    T8007D0B8_entry *anim;
+    T8007D0B8_entry *entry;
     T8007DF10_node *node;
-    struct {void *value;} chunk;
+    struct {S_ChunkPayload_8007CB78 *value;} chunk;
     T_fn_8007DF10_q *q;
+    T_fn_8007DF10_q *items;
     TChunkSize_p *pay;
+    S_ChunkPayload_8007CB78 *plchunk;
     s32 count, i, j, n;
     u32 raw;
     u32 busy;
@@ -618,10 +620,10 @@ void fn_8007DF10(void *arg0_) {
     case 1:
         count = arg0->fE4;
         for (i = 0; i < count; i++) {
-            if (M2C_FIELD(M2C_FIELD((u8 *) arg0 + i * 4, void **, 0xE8), s32 *, 4) == id1) {
-                entry = M2C_FIELD((u8 *) arg0 + i * 4, void **, 0xE8);
-                n = ((s32)entry->f8);
-                q = (T_fn_8007DF10_q *)((u8 *)&entry->fC);
+            if ((s32)arg0->fE8[i]->f4 == id1) {
+                entry = arg0->fE8[i];
+                n = entry->f8;
+                q = entry->fC;
                 for (j = 0; j < n; q++, j++) {
                     if (id2 == q->f2) break;
                 }
@@ -665,21 +667,21 @@ void fn_8007DF10(void *arg0_) {
     case 10:
         arg0->f58 = 0xA;
         if (arg0->f538 != NULL) {
-            pay = fn_80077FA8(arg0->f538);
-            raw = ((T_fn_8007DF10_pay_2 *)pay)->f8;
-            pay = (TChunkSize_p *)(((u8 *)pay) + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+            plchunk = fn_80077FA8(arg0->f538);
+            raw = plchunk->f8;
+            pay = (TChunkSize_p *)(((u8 *)plchunk) + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
             v0 = pay->f0; pay->f0 = __lwbrx(&v0, 0);
             v1 = pay->f4; pay->f4 = __lwbrx(&v1, 0);
             h0 = pay->f8; pay->f8 = __lhbrx(&h0, 0);
             h1 = pay->fA; pay->fA = __lhbrx(&h1, 0);
             h2 = pay->fC; pay->fC = __lhbrx(&h2, 0);
             h3 = pay->fE; pay->fE = __lhbrx(&h3, 0);
-            f0 = pay->f10; ((T_fn_8007DF10_pay_2 *)pay)->f10 = __lwbrx(&f0, 0);
-            f1 = pay->f14; ((T_fn_8007DF10_pay_2 *)pay)->f14 = __lwbrx(&f1, 0);
-            f2 = pay->f18; ((T_fn_8007DF10_pay_2 *)pay)->f18 = __lwbrx(&f2, 0);
-            f3 = pay->f1C; ((T_fn_8007DF10_pay_2 *)pay)->f1C = __lwbrx(&f3, 0);
-            f4 = pay->f20; ((T_fn_8007DF10_pay_2 *)pay)->f20 = __lwbrx(&f4, 0);
-            f5 = pay->f24; ((T_fn_8007DF10_pay_2 *)pay)->f24 = __lwbrx(&f5, 0);
+            f0 = pay->f10.f; pay->f10.u = __lwbrx(&f0, 0);
+            f1 = pay->f14.f; pay->f14.u = __lwbrx(&f1, 0);
+            f2 = pay->f18.f; pay->f18.u = __lwbrx(&f2, 0);
+            f3 = pay->f1C.f; pay->f1C.u = __lwbrx(&f3, 0);
+            f4 = pay->f20.f; pay->f20.u = __lwbrx(&f4, 0);
+            f5 = pay->f24.f; pay->f24.u = __lwbrx(&f5, 0);
             v2 = pay->f28; pay->f28 = __lwbrx(&v2, 0);
             v3 = pay->f2C; pay->f2C = __lwbrx(&v3, 0);
             tag = 0x4D4E0000;
@@ -687,22 +689,22 @@ void fn_8007DF10(void *arg0_) {
             pa = &a; pb = &b; pc = &c;
             found = NULL;
             while (chunk.value != NULL) {
-                raw = M2C_FIELD(chunk.value, u32 *, 8);
-                p = (T8007DF10_node *)((u8 *) chunk.value + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
-                a = p->f0; p->f0 = __lwbrx(pa, 0);
-                b = p->f4; p->f4 = __lwbrx(pb, 0);
-                c = ((u32)(p)->f8); M2C_FIELD(p, u32 *, 8) = __lwbrx(pc, 0);
-                if (((s32)(p)->f4) == id1) {
-                    q = (T_fn_8007DF10_q *)((u8 *) p + 0xC);
-                    for (j = 0; j < ((s32)(p)->f8); q++, j++) {
+                raw = chunk.value->f8;
+                anim = (T8007D0B8_entry *)((u8 *) chunk.value + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+                a = anim->f0; anim->f0 = __lwbrx(pa, 0);
+                b = anim->f4; anim->f4 = __lwbrx(pb, 0);
+                c = anim->f8; anim->f8 = __lwbrx(pc, 0);
+                if (((s32)anim->f4) == id1) {
+                    q = items = anim->fC;
+                    for (j = 0; j < anim->f8; q++, j++) {
                         j0 = q->f0; q->f0 = __lhbrx(&j0, 0);
                         j1 = q->f2; q->f2 = __lhbrx(&j1, 0);
-                        j2 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4) = __lhbrx(&j2, 0);
-                        j3 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6) = __lhbrx(&j3, 0);
+                        j2 = items[j].f4; items[j].f4 = __lhbrx(&j2, 0);
+                        j3 = items[j].f6; items[j].f6 = __lhbrx(&j3, 0);
                         if (id2 == q->f2) break;
                     }
-                    if (j == ((s32)(p)->f8)) break;
-                    chunk.value = fn_800A8D38((u8 *) p + p->f0, 0x4D444347, j, 0);
+                    if (j == anim->f8) break;
+                    chunk.value = fn_800A8D38((u8 *) anim + anim->f0, 0x4D444347, j, 0);
                     p = (T8007DF10_node *)fn_8001787C(0x50);
                     if (p != NULL) {
                         p = (T8007DF10_node *)fn_800AC25C(p, arg0, chunk.value);
@@ -819,7 +821,7 @@ void fn_8007E6CC(T_fn_8007E6CC_arg0 *arg0, Node8007E *arg1) {
     if (--arg1->refcount > 0) {
         return;
     }
-    cur = M2C_FIELD(arg0, Node8007E **, 0x94);
+    cur = arg0->f94;
     prev = 0;
     goto check;
 loop:
