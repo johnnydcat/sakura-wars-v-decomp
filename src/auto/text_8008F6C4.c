@@ -122,36 +122,36 @@ M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
 static inline void PushIntArg80078F1C(void *list, s32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    T_PushIntArg80078F1C_q *q = (T_PushIntArg80078F1C_q *)fn_803AF448(list);
     T_PushIntArg80078F1C_q_f8 *str;
-    ((T_PushIntArg80078F1C_q *)q)->f4 = 0; ((T_PushIntArg80078F1C_q *)q)->f10 = 0; ((T_PushIntArg80078F1C_q *)q)->fC = v;
-    str = ((T_PushIntArg80078F1C_q *)q)->f8;
+    q->f4 = 0; q->f10 = 0; q->fC = v;
+    str = q->f8;
     if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
-    ((T_PushIntArg80078F1C_q *)q)->f8 = NULL;
+    q->f8 = NULL;
 }
 static inline void PushFloatArg80078F1C(void *list, f32 v) {
-    u8 *q = (u8 *)fn_803AF448(list);
+    T_PushFloatArg80078F1C_q *q = (T_PushFloatArg80078F1C_q *)fn_803AF448(list);
     T_PushFloatArg80078F1C_q_f8 *str;
-    ((T_PushFloatArg80078F1C_q *)q)->f4 = 0; ((T_PushFloatArg80078F1C_q *)q)->f10 = 1; ((T_PushFloatArg80078F1C_q *)q)->fC = v;
-    str = ((T_PushFloatArg80078F1C_q *)q)->f8;
+    q->f4 = 0; q->f10 = 1; q->fC = v;
+    str = q->f8;
     if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
-    ((T_PushFloatArg80078F1C_q *)q)->f8 = NULL;
+    q->f8 = NULL;
 }
 extern s8 lbl_8056F40C[6];
-static inline void SetString90B48(u8 *p, s8 *text) {
+static inline void SetString90B48(S_SetString90B48_8008F6C4 *p, s8 *text) {
 s8 *name = text;
 Obj80439F90_f8 *str;
 s32 len;
-((S_SetString90B48_8008F6C4 *)p)->f4=1;
-((S_SetString90B48_8008F6C4 *)p)->f10=2;
-str=((S_SetString90B48_8008F6C4 *)p)->f8;
+p->f4=1;
+p->f10=2;
+str=p->f8;
 if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(void *)fn_803ACD98((s32 *)(p+8),(s32)name,len,0);
-((S_SetString90B48_8008F6C4 *)p)->f8=str;
-} else ((S_SetString90B48_8008F6C4 *)p)->f8=NULL;
+else str=(void *)fn_803ACD98((s32 *)((u8 *)p+8),(s32)name,len,0);
+p->f8=str;
+} else p->f8=NULL;
 }
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
@@ -168,13 +168,13 @@ typedef struct Entry {
         s32 value;
     } Entry;
 
-s32 fn_8008F6C4(const void *arg0) {
+s32 fn_8008F6C4(T_fn_8008F6C4_arg0 *arg0) {
     M2C_UNK fn_803AD110(void *, s32);
     extern const Entry lbl_803B8640[7];
     s32 i;
     u8 c;
 
-    c = ((T_fn_8008F6C4_arg0 *)arg0)->fC;
+    c = arg0->fC;
     for (i = 0; i < 7; i++) {
         if (c == lbl_803B8640[i].c) {
             fn_803AD110((void *) arg0, 1);
@@ -267,7 +267,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     s32 fn_803ACF1C(s32 *, s32, const char *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     s32 fn_80090750(void *, s32);
-    s32 fn_8009094C(void *);
+    s32 fn_8009094C(S8009094C *);
     M2C_UNK fn_8009AE54(Variant *, Variant *);
     M2C_UNK fn_800A5464(Variant *, s32, s32, s32);
     void fn_800A6B68(void *, s32, s32);
@@ -361,7 +361,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                     APPEND(close)
                     fn_803AD110(&it, 1);
                 } else {
-                    tag = fn_8008F6C4(&it);
+                    tag = fn_8008F6C4((T_fn_8008F6C4_arg0 *)(&it));
                     if (tag == -1) {
                         APPEND(unknown)
                         while (it.state != 2 && (num=it.ch) != 0x3E) {
@@ -371,7 +371,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                         APPEND(endtag)
                         fn_803AD110(&it, 1);
                     } else {
-                        num = fn_8009094C(&it);
+                        num = fn_8009094C((S8009094C *)(&it));
                         var.obj = (void *)zero;
                         var.value.i = zero;
                         var.type = zero;
@@ -455,7 +455,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     s32 fn_803ACF1C(s32 *, s32, const char *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     s32 fn_80090750(void *, s32);
-    s32 fn_8009094C(void *);
+    s32 fn_8009094C(S8009094C *);
     M2C_UNK fn_8009AE54(Variant *, Variant *);
     M2C_UNK fn_800A5464(Variant *, s32, s32, s32);
     void fn_800A6B68(void *, s32, s32);
@@ -519,14 +519,14 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                 }
             } else if ((s8) it.ch == 0x3C) {
                 fn_803AD110(&it, 1);
-                tag = fn_8008F6C4(&it);
+                tag = fn_8008F6C4((T_fn_8008F6C4_arg0 *)(&it));
                 if (tag == -1) {
                     while (it.state != 2 && (s32) it.ch != 0x3E) {
                         fn_803AD110(&it, 1);
                     }
                     fn_803AD110(&it, 1);
                 } else {
-                    num = fn_8009094C(&it);
+                    num = fn_8009094C((S8009094C *)(&it));
                     var.obj = (void *)zero;
                     var.value.i = zero;
                     var.type = zero;
@@ -648,7 +648,7 @@ s32 fn_80090578(s32 arg0) {
     while (it.state != 2) {
         if ((s32) it.ch == 0x3C) {
             fn_803AD110(&it, 1);
-            if (fn_8008F6C4(&it) != -1) {
+            if (fn_8008F6C4((T_fn_8008F6C4_arg0 *)(&it)) != -1) {
                 fn_803AD01C(&it, 0);
                 return 1;
             }
@@ -736,15 +736,15 @@ fn_803AD110(a,1); fn_803AD110(b,1);
 fn_803AD064(arg0,a); { void *obj=sp8; if (obj) { s32 count = ((T_fn_80090750_obj *)obj)->f8-1; ((T_fn_80090750_obj *)obj)->f8=count; if (!count) fn_8037D0E8(obj,0); }} fn_803AD01C(b,0); fn_803AD01C(a,0); return 1;
 }
 
-s32 fn_8009094C(void *arg0) {
+s32 fn_8009094C(S8009094C *arg0) {
     M2C_UNK fn_803AD110(void *, s32);
     s32 n;
     s32 t;
     u8 c;
 
     n = 0;
-    while (((S8009094C *)arg0)->f10 == 0) {
-        c = ((S8009094C *)arg0)->fC;
+    while (arg0->f10 == 0) {
+        c = arg0->fC;
         if ((u8) (c + 0xD0) <= 9) {
             n *= 10;
             t = n + c;
@@ -789,7 +789,7 @@ f32 fn_800909CC(S8009094C *arg0) {
 void fn_80090B48(void *arg0, Obj803EC450 *arg1) {
 u16 flags;
 u8 *p = (u8 *)fn_803AF448(arg0);
-SetString90B48(p,lbl_8056F40C);
+SetString90B48((S_SetString90B48_8008F6C4 *)p,lbl_8056F40C);
 PushFloatArg80078F1C(p,arg1->f9C);
 PushFloatArg80078F1C(p,arg1->fA0);
 PushFloatArg80078F1C(p,arg1->fA4);

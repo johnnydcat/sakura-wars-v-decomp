@@ -1,6 +1,14 @@
 /* Functions from 0x800299FC to 0x8002A794, a part of text_800299FC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5460.h"
+/* Obj803E5460: vtable lbl_803E5460 (auto/text_800299FC.c); ctor/dtor fn_8002A31C; alloc size 0x34 (as in cls/Obj803E5460.h; member types as this unit uses them) */
+typedef struct Obj803E5460 {
+    s32 f0;
+    void *f4;
+    u8 p8[0x20];
+    struct T_Obj803E5460_28 *f28;
+    struct T_SwapF32p_8004747C_p *f2C;
+    s32 f30;
+} Obj803E5460;
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_Obj803E54A0_2C: what Obj803E54A0.f2C points to (struct conversion, step 5) */
@@ -103,7 +111,7 @@ f32 fn_803A10FC(void*,void*);
 
 void fn_803A12B0(void*,void*,f32);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -187,7 +195,7 @@ s32 i;
 u32 raw;
 s32 mem;
 T_Obj803E5420_2C *p;
-void *q;
+T_fn_800299FC_q *q;
 fn_80022978(arg0,arg1,arg2,arg3);
 arg0->f4=lbl_803E5420;
 arg0->f40=0;
@@ -201,10 +209,10 @@ if(mem) {
 arg0->f30=mem;
 i=0; offset=0;
 do {
-q=(char *)arg0+offset;
-((T_fn_800299FC_q *)q)->f60=0;
-((T_fn_800299FC_q *)q)->f70=0;
-((T_fn_800299FC_q *)q)->f6C=0.0f;
+q=(T_fn_800299FC_q *)((char *)arg0+offset);
+q->f60=0;
+q->f70=0;
+q->f6C=0.0f;
 fn_8002A190(arg0,i);
 i++; offset+=0x24;
 } while(i<3);
@@ -268,16 +276,16 @@ typedef struct V_fn_80029C64_p {
     u8 p0[0x6C];
     f32 f6C;
 } V_fn_80029C64_p;
-void fn_80029C64(void *arg0) {
+void fn_80029C64(Obj803E5420 *arg0) {
     f32 fn_80022DB8(void *, u32);
     u8 *p;
     s32 i;
     u32 raw;
 
     i = 0;
-    p = arg0;
+    p = (u8 *)arg0;
     do {
-        raw = ((Obj803E5420 *)arg0)->f2C->f1C;
+        raw = arg0->f2C->f1C;
         ((V_fn_80029C64_p *)p)->f6C = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         i++;
         p += 0x24;
@@ -319,7 +327,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
     void fn_803629CC(void *, void *);
     void fn_8002A190(Obj803E5420 *, s32);
     f32 fn_80377728(void *, void *);
-    extern s32 lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     
     f32 m78[4];
     f32 m68[4];
@@ -339,7 +347,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
     if ((*(const u32 *)arg0) & 0x40000000) {
         return;
     }
-    cam = ((T_lbl_805709A0 *)lbl_805709A0)->f24;
+    cam = lbl_805709A0->f24;
     if (cam != 0) {
         fn_8035E844(cam, m78);
         fn_8035E898(cam, m68);
@@ -409,12 +417,12 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
                 } else if (b > 1.0f) {
                     b = 1.0f;
                 }
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->f0 = a;
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->f4 = b;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->f0 = a;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->f4 = b;
                 c = arg0->f48 * ReadSwapF32((f32 *) src + 2);
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->f8 = c;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->f8 = c;
                 d = arg0->f48 * ReadSwapF32((f32 *) src + 3);
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->fC = d;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->fC = d;
             }
         } else {
             f32 a;
@@ -434,12 +442,12 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
                 } else if (b > 1.0f) {
                     b = 1.0f;
                 }
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->f0 = a;
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->f4 = b;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->f0 = a;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->f4 = b;
                 c = arg0->f48 * ReadSwapF32((f32 *) src + 2);
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->f8 = c;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->f8 = c;
                 d = arg0->f48 * ReadSwapF32((f32 *) src + 3);
-                ((V_fn_80029CDC_arg0_f40_i_16 *)((u8 *) (arg0->f40 + i * 16)))->fC = d;
+                ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->fC = d;
             }
         }
         fn_803629CC((void *) lbl_805709A0, (u8 *) arg0 + 0x30);
@@ -453,28 +461,28 @@ void fn_8002A190(Obj803E5420 *arg0, s32 arg1);
 void fn_8002A190(Obj803E5420 *arg0, s32 arg1) {
 
 u32 index;
-void *track=((void **)arg0->f2C)[arg1+3];
-void *state=(u8 *)arg0+arg1*0x24;
-f32 *data=((T_fn_8002A190_track *)track)->f4[((T_fn_8002A190_state *)state)->f60]->f4;
+T_fn_8002A190_track *track =((void **)arg0->f2C)[arg1+3];
+T_fn_8002A190_state *state =(T_fn_8002A190_state *)((u8 *)arg0+arg1*0x24);
+f32 *data=track->f4[state->f60]->f4;
 f32 d;
 f32 t;
-((T_fn_8002A190_state *)state)->f64=data;
-((T_fn_8002A190_state *)state)->f68=ReadSwapF32(data);
-((T_fn_8002A190_state *)state)->f54=ReadSwapF32(((T_fn_8002A190_state *)state)->f64+1);
-index=((T_fn_8002A190_state *)state)->f60;
-if(index==SwapU32_80048E44(((T_fn_8002A190_track *)track)->f0)-1) {
+state->f64=data;
+state->f68=ReadSwapF32(data);
+state->f54=ReadSwapF32(state->f64+1);
+index=state->f60;
+if(index==SwapU32_80048E44(track->f0)-1) {
 if(SwapU32_80048E44(arg0->f2C->f18))
-((T_fn_8002A190_state *)state)->f58=ReadSwapF32(((T_fn_8002A190_track *)track)->f4[0]->f4+1);
-else ((T_fn_8002A190_state *)state)->f58=((T_fn_8002A190_state *)state)->f54;
-} else ((T_fn_8002A190_state *)state)->f58=ReadSwapF32(((T_fn_8002A190_track *)track)->f4[index+1]->f4+1);
-t=ReadSwapF32(((T_fn_8002A190_state *)state)->f64);
+(state)->f58=ReadSwapF32(track->f4[0]->f4+1);
+else state->f58=state->f54;
+} else state->f58=ReadSwapF32(track->f4[index+1]->f4+1);
+t=ReadSwapF32(state->f64);
 if(t<9.99999975e-05f)
-((T_fn_8002A190_state *)state)->f5C=0.0f;
+(state)->f5C=0.0f;
 else {
-d=ReadSwapF32(((T_fn_8002A190_state *)state)->f64);
-((T_fn_8002A190_state *)state)->f5C=(((T_fn_8002A190_state *)state)->f58-((T_fn_8002A190_state *)state)->f54)/d;
+d=ReadSwapF32(state->f64);
+state->f5C=(state->f58-state->f54)/d;
 }
-((T_fn_8002A190_state *)state)->f50=((T_fn_8002A190_state *)state)->f54;
+state->f50=state->f54;
 }
 #pragma global_optimizer on /* hack: the target is optimizer-off code here; no natural form found */
 
@@ -519,7 +527,7 @@ void fn_8002A420(Obj803E5460 *arg0) {
     u32 raw;
     f32 t;
 
-    raw = ((T_SwapF32p_8004747C_p *)arg0->f2C)->f4;
+    raw = arg0->f2C->f4;
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     if (t >= SwapF32p_8004747C((f32 *)arg0->f2C) && arg0->f30 == 0) {
         fn_80022E1C(arg0);
@@ -591,7 +599,7 @@ u32 raw2;
 if ((arg0->f0&0x40000000) || arg0->f28->f20==0) return;
 {
 arg0->f28->f24=2;
-raw=*((T_Obj803E54A0_28_f30 *)arg0->f28->f30)->f1C[ABDA_SWAP32(arg0->f2C->f4)];
+raw=*(arg0->f28->f30)->f1C[ABDA_SWAP32(arg0->f2C->f4)];
 result=fn_8001FE80(arg0->f8,ABDA_SWAP32(raw));
 raw2=arg0->f2C->f8;
 raw=arg0->f2C->f0;

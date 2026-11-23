@@ -3,7 +3,12 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803EC888.h"
-#include "cls/S800BF544.h"
+/* S800BF544: first parameter of fn_800BF544 (as in cls/S800BF544.h; member types as this unit uses them) */
+typedef struct S800BF544 {
+    u8 p0[0x60];
+    f32 f60;
+    s32 f64;
+} S800BF544;
 /* structs of this unit (struct conversion, hgen) */
 /* S800C11A4: first parameter of fn_800C11A4, fn_800C11BC (merged) */
 #define S800C11A4_MEMBERS \
@@ -256,8 +261,8 @@ void fn_800C0A58(Obj803EC9A8 *arg0) {
         if (1.0f < f24) {
             f24 = 1.0f;
         }
-        M2C_FIELD((u8 *) arg0->f80 + off, s32 *, 0x60) = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f2) * (f2 * f2)));
-        M2C_FIELD((u8 *) arg0->f80 + off, s32 *, 0x64) = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f24) * (f24 * f24)));
+        M2C_FIELD(arg0->f80 + off, s32 *, 0x60) = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f2) * (f2 * f2)));
+        M2C_FIELD(arg0->f80 + off, s32 *, 0x64) = __cvt_fp2unsigned(255.0f * ((3.0f - 2.0f * f24) * (f24 * f24)));
         i++;
         off += 0x70;
     }
@@ -276,27 +281,27 @@ s32 offset;
 s32 i;
 s32 value0,value1;
 u32 a,b;
-void *p;
+T_fn_800C0C98_p *p;
 fn_8036E2B0();
 fn_8036E4CC(3,1);
 fn_8036E564(arg0->f34);
 for(i=0,offset=0;i<arg0->f7C;offset+=0x70,i++){
-p=(u8*)arg0->f80+offset;
-value0=((T_fn_800C0C98_p *)p)->f60;
-value1=((s32)((T_fn_800C0C98_p *)p)->f64);
+p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+value0=p->f60;
+value1=((s32)p->f64);
 if(value0!=0 || value1!=0){
-a=fn_800BF5A0(arg0,((T_fn_800C0C98_p *)p)->f68,value0,255);
-p=(u8*)arg0->f80+offset;
-b=fn_800BF5A0(arg0,((T_fn_800C0C98_p *)p)->f6C,((T_fn_800C0C98_p *)p)->f64,255);
-p=(u8*)arg0->f80+offset;
-((T_fn_800C0C98_p *)p)->f68=((u32)((T_fn_800C0C98_p *)p)->f60);
-p=(u8*)arg0->f80+offset;
-((T_fn_800C0C98_p *)p)->f6C=((T_fn_800C0C98_p *)p)->f64;
-p=(u8*)arg0->f80+offset;
-((T_fn_800C0C98_p *)p)->f14=(((T_fn_800C0C98_p *)p)->f14&0xFFFFFF)|(a<<24);
-((T_fn_800C0C98_p *)p)->f2C=(((T_fn_800C0C98_p *)p)->f2C&0xFFFFFF)|(b<<24);
-((T_fn_800C0C98_p *)p)->f44=(a<<24)|(((T_fn_800C0C98_p *)p)->f44&0xFFFFFF);
-((T_fn_800C0C98_p *)p)->f5C=(b<<24)|(((T_fn_800C0C98_p *)p)->f5C&0xFFFFFF);
+a=fn_800BF5A0(arg0,p->f68,value0,255);
+p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+b=fn_800BF5A0(arg0,p->f6C,p->f64,255);
+p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+p->f68=((u32)p->f60);
+p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+p->f6C=p->f64;
+p=(T_fn_800C0C98_p *)(arg0->f80+offset);
+p->f14=(p->f14&0xFFFFFF)|(a<<24);
+p->f2C=(p->f2C&0xFFFFFF)|(b<<24);
+p->f44=(a<<24)|(p->f44&0xFFFFFF);
+p->f5C=(b<<24)|(p->f5C&0xFFFFFF);
 if(a || b)fn_8036E6F8((s32)arg0->f80+offset,4,4);
 }
 }
@@ -493,7 +498,7 @@ void fn_800C1318(S800C11D4 *arg0, f32 farg0) {
 
     temp_r3 = arg0->f34;
     if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, f32 *, 0x60) = farg0;
+        temp_r3->f60 = farg0;
     }
 }
 

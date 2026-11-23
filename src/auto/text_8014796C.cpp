@@ -1,17 +1,51 @@
 /* Functions from 0x8014796C to 0x80147DFC, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj80401408.h"
-#include "cls/S80362BB0.h"
+#include "cls/Obj803DFE00.h"
+/* Obj80401408: vtable lbl_80401408 (auto/text_8014796C.cpp); ctor/dtor fn_8014796C; alloc size 0x4C; base Obj803DFE00 (as in cls/Obj80401408.h; member types as this unit uses them) */
+typedef struct Obj80401408 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    void *fC;
+    void *f10;
+    s32 f14;
+    u32 f18;
+    s32 f1C;
+    f32 f20;
+    void *f24;
+    s32 f28;
+    u8 p2C[0x8];
+    s32 f34;
+    f32 f38;
+    s32 f3C;
+    f32 f40;
+    s32 f44;
+    u32 f48;
+} Obj80401408;
+/* S80362BB0: first parameter of fn_80362BB0 (as in cls/S80362BB0.h; member types as this unit uses them) */
+typedef struct S80362BB0 {
+    u8 p0[0x14];
+    f32 f14;
+    u8 p18[0x8];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    u8 p2C[0xF4];
+    struct S80362BB0_f120 *f120;
+    s32 f124;
+    u8 p128[0x58];
+    void *f180;
+} S80362BB0;
 #include "cls/Obj803E50C8.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S_SelValue8013AC4C_8014796C_f21C: object pointed to by S_SelValue8013AC4C_8014796C.f21C (pointee struct, s52) */
-#define S_SelValue8013AC4C_8014796C_f21C_MEMBERS \
-    u8 p0[0x18]; \
-    void *f18; \
+typedef struct S_SelValue8013AC4C_8014796C_f21C {
+    u8 p0[0x18];
+    struct S_SelValue8013AC4C_8014796C_f21C_f18 *f18;
     void *f1C;
-typedef struct S_SelValue8013AC4C_8014796C_f21C { S_SelValue8013AC4C_8014796C_f21C_MEMBERS } S_SelValue8013AC4C_8014796C_f21C;
+} S_SelValue8013AC4C_8014796C_f21C;
 /* S80362BB0_f120: object pointed to by S80362BB0.f120 (pointee struct, s52) */
 #define S80362BB0_f120_MEMBERS \
     u8 p0[0x3C]; \
@@ -77,7 +111,7 @@ extern s32 lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
-extern void *lbl_8056FFC8;
+extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
 void fn_801BFED8(void *, s16);
 
@@ -89,22 +123,22 @@ struct DelObj {
 };
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8014796C *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
     S_SelValue8013AC4C_8014796C_f21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((S_SelValue8013AC4C_8014796C_f21C_f18 *)table->f18)->f8) entry = NULL;
-    else entry = (u8 *)table->f1C + index * 12;
+    if (index >= table->f18->f8) entry = 0;
+    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
 void *fn_8014796C(Obj80401408 *arg0) {
@@ -161,7 +195,7 @@ void fn_80147A80(Obj80401408 *arg0) {
 
 s32 fn_80147AE4(S80147AE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8001AC78(void *, s32, s32, s32, s32, s32);
-    void *p = arg0->f34;
+    Obj803E50A0 *p = arg0->f34;
 
     if (p != NULL) {
         return fn_8001AC78(p, arg1, arg2, arg3, 0, 0);
@@ -196,7 +230,7 @@ M2C_UNK fn_8000FB90(s32);
 s32 fn_8000FCE0(void);
 M2C_UNK fn_8001A7F8(s32,f32);
 M2C_UNK fn_80362BB0(void *);
-extern void *lbl_8056FFC8;
+extern T_lbl_8056FFC8 *lbl_8056FFC8;
 extern s32 lbl_805709A0;
 
 f32 dt;
@@ -207,19 +241,19 @@ S80362BB0 *mgr;
 if (!(arg0->f4&0x40000000) && !(arg0->f38>0.0f)) {
 saved=fn_8000FCE0();
 fn_8000FB90(arg0->f44);
-mgr=(S80362BB0 *)(void *)lbl_805709A0;
+mgr=(S80362BB0 *)lbl_805709A0;
 current=arg0->f48;
-old=((S80362BB0_f120 *)mgr->f120)->f42;
+old=mgr->f120->f42;
 if (current!=old) {
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f42 = (u64)current&0xFFFFULL;
+mgr->f120->f42 = (u64)current&0xFFFFULL;
 }
-if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18&0xED00000)==0xED00000) dt=0.0f;
-else dt=((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+if ((lbl_8056FFC8->f5C->f18&0xED00000)==0xED00000) dt=0.0f;
+else dt=lbl_8056FFC8->f50;
 fn_8001A7F8(arg0->f34,arg0->f40*dt);
 if (arg0->f48!=old) {
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f42 = (u64)old&0xFFFFULL;
+mgr->f120->f42 = (u64)old&0xFFFFULL;
 }
 fn_8000FB90(saved);
 }
@@ -240,26 +274,26 @@ f32 rot;
 if (!(arg0->f4&0x40000000) && !(arg0->f38>0.0f)) {
 saved=fn_8000FCE0();
 fn_8000FB90(arg0->f44);
-mgr=(S80362BB0 *)(void *)lbl_805709A0;
+mgr=(S80362BB0 *)lbl_805709A0;
 current=arg0->f48;
-old=((S80362BB0_f120 *)mgr->f120)->f42;
+old=mgr->f120->f42;
 if (current!=old) {
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f42 = (u64)current&0xFFFFULL;
+mgr->f120->f42 = (u64)current&0xFFFFULL;
 }
-rot=((S80362BB0_f120 *)mgr->f120)->f3C;
+rot=mgr->f120->f3C;
 if (1.0f!=rot) {
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f3C = 1.0f;
+mgr->f120->f3C = 1.0f;
 }
 fn_8001A974(arg0->f34);
 if (1.0f!=rot) {
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f3C = rot;
+mgr->f120->f3C = rot;
 }
 if (arg0->f48!=old) {
 fn_80362BB0(mgr);
-((S80362BB0_f120 *)mgr->f120)->f42 = (u64)old&0xFFFFULL;
+mgr->f120->f42 = (u64)old&0xFFFFULL;
 }
 fn_8000FB90(saved);
 }
@@ -267,16 +301,16 @@ fn_8000FB90(saved);
 
 void fn_80147DA0(Obj80401408 *arg0) {
     M2C_UNK fn_8001AAF0(s32);
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     
     f32 step;
 
     if (!((s32)arg0->f4 & 0x40000000)) {
         if (arg0->f38 > 0.0f) {
-            if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
+            if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                 step = 0.0f;
             } else {
-                step = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+                step = lbl_8056FFC8->f50;
             }
             arg0->f38 -= step;
         } else {

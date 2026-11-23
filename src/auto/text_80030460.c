@@ -188,11 +188,11 @@ void fn_80030644(Obj803E57E0 *arg0) {
         raw = obj->f24;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f28;
-            fn_80022E7C(arg0, (s32)arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, (s32)arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
             arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f28;
-            fn_80022E7C(arg0, (s32)arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, (s32)arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
         }
     }
 }

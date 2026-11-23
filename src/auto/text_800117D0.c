@@ -364,7 +364,7 @@ M2C_UNK fn_80011B58() {
     void PrepareReset__Q44nw4r3snd6detail9AxManagerFv(void);
     void WaitForResetReady__Q34nw4r3snd11SoundSystemFv(void);
     void AXQuit(void);
-    s32 var_r31;
+    s32 i;
 
     GXDrawDone();
     VISetBlack(1);
@@ -373,8 +373,8 @@ M2C_UNK fn_80011B58() {
     GetInstance__Q44nw4r3snd6detail9AxManagerFv();
     PrepareReset__Q44nw4r3snd6detail9AxManagerFv();
     WaitForResetReady__Q34nw4r3snd11SoundSystemFv();
-    for (var_r31 = 0; var_r31 < 4; var_r31++) {
-        WPADControlMotor(var_r31, 0);
+    for (i = 0; i < 4; i++) {
+        WPADControlMotor(i, 0);
     }
     AIRegisterDMACallback(0);
     AXQuit();

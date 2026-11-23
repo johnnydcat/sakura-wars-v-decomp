@@ -44,25 +44,16 @@ struct T_fn_80395988_arg2 { T_fn_80395988_arg2_MEMBERS };
     f32 f14; \
     f32 f18;
 struct T_fn_803959B8_arg2 { T_fn_803959B8_arg2_MEMBERS };
-#define T_fn_803959E0_data_MEMBERS \
-    u32 f0; \
-    f32 f4; \
-    u64 *f8;
-struct T_fn_803959E0_data { T_fn_803959E0_data_MEMBERS };
+typedef struct T_fn_803959E0_data { u32 f0; union { f32 f4; u32 f4_1; }; u64 *f8; } T_fn_803959E0_data;
 #define T_fn_80395B10_temp_r5_MEMBERS \
     u8 p0[0x4]; \
     f32 f4; \
     s32 f8;
 struct T_fn_80395B10_temp_r5 { T_fn_80395B10_temp_r5_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_803959E0_data_2 T_fn_803959E0_data_2;
-#define T_fn_803959E0_data_2_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct T_fn_803959E0_data_2 { T_fn_803959E0_data_2_MEMBERS };
 #include "cls/S8038F81C.h"
 
-extern s32 lbl_8056E020[];
+extern T_lbl_8056E020 lbl_8056E020;
 
 /* .rodata 0x803DB500-0x803DB588 of fn_803942C4's file */
 
@@ -79,10 +70,10 @@ static inline u64 SwapU64LocalA(u64 v) {
 }
 
 void fn_8039593C(S8039593C *arg0, f32 farg0, f32 farg1) {
-    extern s32 lbl_8056E020[];
+    extern T_lbl_8056E020 lbl_8056E020;
 
-    arg0->fC = farg0 - 0.5f * ((T_lbl_8056E020 *)lbl_8056E020)->f78;
-    arg0->f10 = farg1 - 0.5f * ((T_lbl_8056E020 *)lbl_8056E020)->f7C;
+    arg0->fC = farg0 - 0.5f * lbl_8056E020.f78;
+    arg0->f10 = farg1 - 0.5f * lbl_8056E020.f7C;
 }
 
 void fn_80395964(S80395964 *arg0, f32 farg0, f32 farg1) {
@@ -103,10 +94,10 @@ f32 fn_80395980(S80395980 *arg0) {
 }
 
 void fn_80395988(f32 *arg0, f32 *arg1, const void *arg2) {
-    extern s32 lbl_8056E020[];
+    extern T_lbl_8056E020 lbl_8056E020;
 
-    *arg0 = 0.5f * ((T_lbl_8056E020 *)lbl_8056E020)->f78 + ((T_fn_80395988_arg2 *)arg2)->fC;
-    *arg1 = 0.5f * ((T_lbl_8056E020 *)lbl_8056E020)->f7C + ((T_fn_80395988_arg2 *)arg2)->f10;
+    *arg0 = 0.5f * lbl_8056E020.f78 + ((T_fn_80395988_arg2 *)arg2)->fC;
+    *arg1 = 0.5f * lbl_8056E020.f7C + ((T_fn_80395988_arg2 *)arg2)->f10;
 }
 
 void fn_803959B8(f32 *arg0, f32 *arg1, T_fn_803959B8_arg2 *arg2) {
@@ -131,21 +122,21 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     u8 *fn_8039B1D8(u8 *);
     void fn_8039AFEC(u8 *, s32);
     void fn_80382D68(s32, s32);
-    u8 *header;
-    u8 *data;
+    T803959E0_header *header;
+    T_fn_803959E0_data *data;
     u32 x;
     f32 y;
     u64 *p;
     if (fn_8039B1D0((s32 *)arg1) == 0x4853434D) {
-        header = fn_8039B1D8(arg1);
+        header = (T803959E0_header *)fn_8039B1D8(arg1);
         if (fn_8039B1D0((s32 *)header) == 0x4B46534D) {
-            data = fn_8039B1D8(header);
-            if (!(((T803959E0_header *)header)->fC & 0x100)) fn_8039AFEC(header,1);
-            x = ((T_fn_803959E0_data *)data)->f0;
-            ((T_fn_803959E0_data *)data)->f0 = __lwbrx(&x,0);
-            y = ((T_fn_803959E0_data *)data)->f4;
-            ((T_fn_803959E0_data_2 *)data)->f4 = __lwbrx(&y,0);
-            p = ((T_fn_803959E0_data *)data)->f8;
+            data = (T_fn_803959E0_data *)fn_8039B1D8((u8 *)header);
+            if (!(header->fC & 0x100)) fn_8039AFEC((u8 *)header,1);
+            x = data->f0;
+            data->f0 = __lwbrx(&x,0);
+            y = data->f4;
+            data->f4_1 = __lwbrx(&y,0);
+            p = data->f8;
             if (p) {
                 union { u64 q; u32 w[2]; } value;
                 value.q = *p;

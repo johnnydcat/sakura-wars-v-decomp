@@ -4,11 +4,11 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_SelValue8013AC4C_8013DED0_21C: what S_SelValue8013AC4C_8013DED0.f21C points to (struct conversion, step 5) */
-#define T_S_SelValue8013AC4C_8013DED0_21C_MEMBERS \
-    u8 p0[0x18]; \
-    void *f18; \
+typedef struct T_S_SelValue8013AC4C_8013DED0_21C {
+    u8 p0[0x18];
+    struct T_S_SelValue8013AC4C_8013DED0_21C_f18 *f18;
     void *f1C;
-typedef struct T_S_SelValue8013AC4C_8013DED0_21C { T_S_SelValue8013AC4C_8013DED0_21C_MEMBERS } T_S_SelValue8013AC4C_8013DED0_21C;
+} T_S_SelValue8013AC4C_8013DED0_21C;
 /* S_SelValue8013AC4C_8013DED0: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013DED0_MEMBERS \
     u8 p0[0x21C]; \
@@ -126,37 +126,39 @@ M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 f32 fn_800B4758(s32);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013DED0 *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
     T_S_SelValue8013AC4C_8013DED0_21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((T_S_SelValue8013AC4C_8013DED0_21C_f18 *)table->f18)->f8) entry = NULL;
-    else entry = (u8 *)table->f1C + index * 12;
+    if (index >= table->f18->f8) entry = 0;
+    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
-void *fn_8013DED0(void *arg0) {
+/* T_fn_8013DED0_arg0: what arg0 of fn_8013DED0 points to */
+typedef struct T_fn_8013DED0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x78]; s32 fB0; } T_fn_8013DED0_arg0;
+void *fn_8013DED0(T_fn_8013DED0_arg0 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     
     fn_801A3E10(arg0);
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_80400AA4);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_80400AA4) + 0x38;
-    *(s32 *)((char *)arg0 + 0xB0) = *(s32 *)((char *)arg0 + 0xB0) | 0x2000;
+    arg0->f10 = ((u8 *)lbl_80400AA4);
+    arg0->f34 = ((u8 *)lbl_80400AA4) + 0x38;
+    arg0->fB0 = arg0->fB0 | 0x2000;
     return arg0;
 }
 
 s32 fn_8013DF20(Obj80400AA4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
-    void *fn_8013DFB4(void *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
+    void *fn_8013DFB4(struct T_fn_8013DFB4_arg0 *arg0, Obj80400AA4 *unused1, s32 unused2, s32 unused3, s32 unused4);
     void *temp_r3;
 
     if (arg0->f4 & 0x40000000) {
@@ -165,21 +167,23 @@ s32 fn_8013DF20(Obj80400AA4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 0x15) {
         temp_r3 = fn_8001787C(0x74);
         if (temp_r3 != NULL) {
-            temp_r3 = fn_8013DFB4(temp_r3, arg0, arg1, arg2, arg3);
+            temp_r3 = fn_8013DFB4((T_fn_8013DFB4_arg0 *)temp_r3, arg0, arg1, arg2, arg3);
         }
         return (s32) temp_r3;
     }
     return 0;
 }
 
-void *fn_8013DFB4(void *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4) {
+/* T_fn_8013DFB4_arg0: what arg0 of fn_8013DFB4 points to */
+typedef struct T_fn_8013DFB4_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x10]; s32 f48; } T_fn_8013DFB4_arg0;
+void *fn_8013DFB4(T_fn_8013DFB4_arg0 *arg0, Obj80400AA4 *unused1, s32 unused2, s32 unused3, s32 unused4) {
     M2C_UNK fn_80192BB8();
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
 
     fn_80192BB8();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_80400A50);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_80400A50) + 0x38;
-    *(s32 *)((char *)arg0 + 0x48) |= 0x10;
+    arg0->f10 = ((u8 *)lbl_80400A50);
+    arg0->f34 = ((u8 *)lbl_80400A50) + 0x38;
+    arg0->f48 |= 0x10;
     fn_801A1818(0x4D, 0, 1, -1, 5.0f);
     return arg0;
 }

@@ -62,11 +62,13 @@ extern s32 lbl_8056FFBC;
 
 void *fn_8001787C(s32);
 
-void *fn_800F0508(void *arg0) {
+/* T_fn_800F0508_arg0: what arg0 of fn_800F0508 points to */
+typedef struct T_fn_800F0508_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_800F0508_arg0;
+void *fn_800F0508(T_fn_800F0508_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F7BF0);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F7BF0) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803F7BF0);
+    arg0->f34 = ((u8 *)lbl_803F7BF0) + 0x38;
     return arg0;
 }
 

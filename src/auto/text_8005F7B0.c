@@ -2,14 +2,14 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E6FB8: vtable lbl_803E6FB8 (auto/text_8005F7B0.c); ctor/dtor fn_8005F7B0; alloc size 0x38 */
-#define Obj803E6FB8_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x24]; \
-    void *f2C; \
-    f32 f30; \
+typedef struct Obj803E6FB8 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x24];
+    struct T_8005F7B0_0 *f2C;
+    f32 f30;
     f32 f34;
-typedef struct Obj803E6FB8 { Obj803E6FB8_MEMBERS } Obj803E6FB8;
+} Obj803E6FB8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_8005F7B0_0 T_8005F7B0_0;
 #define T_8005F7B0_0_MEMBERS \
@@ -114,19 +114,19 @@ void fn_8005F8BC(Obj803E6FB8 *arg0, f32 farg0) {
     f32 t, x, y;
     u32 raw;
     if (!(arg0->f0&0x10000000)) {
-        raw=((T_8005F7B0_0 *)arg0->f2C)->fC;
+        raw=arg0->f2C->fC;
         t=fn_80022DB8(arg0,__rlwimi((raw>>8)&0xFF00,raw,8,24,31) | __rlwimi((raw<<8)&0xFF0000,raw,24,0,7));
-        v0=((T_8005F7B0_0 *)arg0->f2C)->f0; u0=__lwbrx(&v0,0);
+        v0=arg0->f2C->f0; u0=__lwbrx(&v0,0);
         x=((f64 (*)(f64,f64))atan2)(t * *(f32*)&u0,1.0);
-        v1=((T_8005F7B0_0 *)arg0->f2C)->f4; u1=__lwbrx(&v1,0);
+        v1=arg0->f2C->f4; u1=__lwbrx(&v1,0);
         y=((f64 (*)(f64,f64))atan2)(t * *(f32*)&u1,1.0);
         arg0->f0|=0x10000000;
     } else {
-        v2=((T_8005F7B0_0 *)arg0->f2C)->f0; u2=__lwbrx(&v2,0);
+        v2=arg0->f2C->f0; u2=__lwbrx(&v2,0);
         x=farg0 * *(f32*)&u2 + arg0->f30;
         if (x<0.0f) x+=1.0f;
         else if (x>1.0f) x-=1.0f;
-        v3=((T_8005F7B0_0 *)arg0->f2C)->f4; u3=__lwbrx(&v3,0);
+        v3=arg0->f2C->f4; u3=__lwbrx(&v3,0);
         y=farg0 * *(f32*)&u3 + arg0->f34;
         if (y<0.0f) y+=1.0f;
         else if (y>1.0f) y-=1.0f;

@@ -69,7 +69,7 @@ static inline void OSInitFastCast(void) {
 
 s32 fn_8038144C(void) {
     OSInitFastCast();
-    fn_803A0434(lbl_8055B6A0, *(u32 *)((u8 *)lbl_8056FAC8));
+    fn_803A0434(lbl_8055B6A0, *lbl_8056FAC8);
     return 1;
 }
 

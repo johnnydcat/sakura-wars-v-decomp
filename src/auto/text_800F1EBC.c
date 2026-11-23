@@ -24,7 +24,7 @@ void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 s32 fn_800F055C(void);
-s32 fn_800F1F00(s32 arg0, s32 arg1);
+s32 fn_800F1F00(Obj803F83B0 *arg0, T_fn_800F1F00_arg1 *arg1);
 M2C_UNK fn_800F1F30(void *arg0, s32 arg1);
 void fn_800F1FA8(s32 arg0);
 M2C_UNK fn_801A47CC(s32);
@@ -77,25 +77,27 @@ void *fn_8001787C(s32);
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
-void *fn_800F1EBC(void *arg0) {
+/* T_fn_800F1EBC_arg0: what arg0 of fn_800F1EBC points to */
+typedef struct T_fn_800F1EBC_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_800F1EBC_arg0;
+void *fn_800F1EBC(T_fn_800F1EBC_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F83B0);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F83B0) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803F83B0);
+    arg0->f34 = ((u8 *)lbl_803F83B0) + 0x38;
     return arg0;
 }
 
-s32 fn_800F1F00(s32 arg0, s32 arg1) {
+s32 fn_800F1F00(Obj803F83B0 *arg0, T_fn_800F1F00_arg1 *arg1) {
     s32 fn_801A7E28(s32, s32);
     s32 temp_r0;
 
-    if (((Obj803F83B0 *)arg0)->f94 == 0x73) {
-        temp_r0 = ((T_fn_800F1F00_arg1 *)arg1)->f94;
+    if (arg0->f94 == 0x73) {
+        temp_r0 = arg1->f94;
         if (0x4E3B <= temp_r0 && 0x4E3E >= temp_r0) {
             return 0;
         }
     }
-    return fn_801A7E28(arg0, arg1);
+    return fn_801A7E28((s32)arg0, (s32)arg1);
 }
 
 M2C_UNK fn_800F1F30(void *arg0, s32 arg1) {

@@ -168,7 +168,7 @@ s32 fn_803817B4(Obj804396D0 *arg0) {
         }
         stage = arg0->f38;
         arg0->f38 = stage + 1;
-        fn_80379D08((u8 *)lbl_803DA8A8 + 0x42, arg0->f20, size, (u8 *)lbl_803DA8A8, stage);
+        fn_80379D08((u8 *)lbl_803DA8A8 + 0x42, arg0->f20, size, lbl_803DA8A8, stage);
         return 1;
     }
 }

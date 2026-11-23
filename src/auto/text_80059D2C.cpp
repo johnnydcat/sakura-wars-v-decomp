@@ -96,13 +96,13 @@ void fn_80059E50(Obj803E6BF8 *arg0) {
 }
 
 void fn_80059E68(s32 arg0, u32 arg1, f32 farg0) {
-    s32 p;
+    T_fn_80059E68_p *p;
     f32 f;
 
     if (arg1 < 1U) {
-        p = arg0 + (arg1 * 4);
-        f = (f32) ((T_fn_80059E68_p *)p)->f30;
-        ((T_fn_80059E68_p *)p)->f30 = (f32) (f + farg0);
+        p = (T_fn_80059E68_p *)(arg0 + (arg1 * 4));
+        f = (f32) p->f30;
+        p->f30 = (f32) (f + farg0);
     }
 }
 

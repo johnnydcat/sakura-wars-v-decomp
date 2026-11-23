@@ -37,14 +37,14 @@ struct T_lbl_8056E558 { T_lbl_8056E558_MEMBERS };
 struct T_lbl_8056E4A0 { T_lbl_8056E4A0_MEMBERS };
 
 extern s32 lbl_8056E020[];
-extern u8 lbl_8056E4A0[];
+extern T_lbl_8056E4A0 lbl_8056E4A0;
 extern u8 lbl_8056E558[];
 
 
 
 void fn_8039AE10(f32 *arg0, const u32 *arg1);
 
-void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
+void fn_8039AEA4(S8039AFEC *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
     u32 base;
     u64 address;
@@ -82,9 +82,9 @@ void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     }
 }
 
-void fn_8039AFEC(u8 *arg0, s32 arg1) {
+void fn_8039AFEC(S8039AFEC *arg0, s32 arg1) {
     void fn_80382D68(s32, s32);
-    void fn_8039AEA4(void *, u8 *, s32, s64, s32);
+    void fn_8039AEA4(S8039AFEC *, u8 *, s32, s64, s32);
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
     u32 a;
@@ -93,16 +93,16 @@ void fn_8039AFEC(u8 *arg0, s32 arg1) {
     u32 *q;
     u32 c;
 
-    if (!(((S8039AFEC *)arg0)->fC & 0x100)) {
-        a = ((S8039AFEC *)arg0)->f4;
-        b = ((S8039AFEC *)arg0)->f8;
+    if (!(arg0->fC & 0x100)) {
+        a = arg0->f4;
+        b = arg0->f8;
         p = (u8 *) (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
                     + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
         if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {
             q = (u32 *) fn_8039B1D8(p);
             c = *q;
             fn_8039AEA4(arg0, (u8 *) (q + 1), ((c >> 24) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000))) - 4, 0, arg1);
-            ((S8039AFEC *)arg0)->fC |= 0x100;
+            arg0->fC |= 0x100;
         } else {
             fn_80382D68(2, 0x1D);
         }
@@ -114,7 +114,7 @@ void fn_8039AFEC(u8 *arg0, s32 arg1) {
 
 void fn_8039B0F0(S8039AFEC *arg0, s64 arg1, s32 arg2) {
     void fn_80382D68(s32, s32);
-    void fn_8039AEA4(void *, u8 *, s32, s64, s32);
+    void fn_8039AEA4(S8039AFEC *, u8 *, s32, s64, s32);
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
     u32 a;
@@ -393,51 +393,51 @@ void fn_8039B5FC(void) {
 
 void fn_8039B610(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    extern u8 lbl_8056E4A0[720];
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern u8 lbl_8056E558[96];
-    u8 *q = lbl_8056E4A0;
-    u8 *r = lbl_8056E558;
+    T_lbl_8056E4A0 *q = &lbl_8056E4A0;
+    T_lbl_8056E558 *r = (T_lbl_8056E558 *)lbl_8056E558;
 
     if (arg0 != 0) {
-        ((T_lbl_8056E558 *)r)->f38 = arg1;
-        ((T_lbl_8056E4A0 *)q)->fC |= 1;
+        r->f38 = arg1;
+        q->fC |= 1;
         fn_8039B2D0(4);
     } else {
-        ((T_lbl_8056E4A0 *)q)->fC &= ~1;
+        q->fC &= ~1;
     }
     fn_8039B2D0(1);
 }
 
 void fn_8039B674(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    extern u8 lbl_8056E4A0[720];
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern u8 lbl_8056E558[96];
-    u8 *q = lbl_8056E4A0;
-    u8 *r = lbl_8056E558;
+    T_lbl_8056E4A0 *q = &lbl_8056E4A0;
+    T_lbl_8056E558 *r = (T_lbl_8056E558 *)lbl_8056E558;
 
     if (arg0 != 0) {
-        ((T_lbl_8056E4A0 *)q)->fC |= 2;
-        ((T_lbl_8056E558 *)r)->f28 = arg1;
+        q->fC |= 2;
+        r->f28 = arg1;
         fn_8039B2D0(4);
     } else {
-        ((T_lbl_8056E4A0 *)q)->fC &= ~2;
+        q->fC &= ~2;
     }
     fn_8039B2D0(1);
 }
 
 void fn_8039B6E0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    extern u8 lbl_8056E4A0[720];
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern u8 lbl_8056E558[96];
-    u8 *q = lbl_8056E4A0;
-    u8 *r = lbl_8056E558;
+    T_lbl_8056E4A0 *q = &lbl_8056E4A0;
+    T_lbl_8056E558 *r = (T_lbl_8056E558 *)lbl_8056E558;
 
     if (arg0 != 0) {
-        ((T_lbl_8056E558 *)r)->f3C = arg1;
-        ((T_lbl_8056E4A0 *)q)->fC |= 4;
+        r->f3C = arg1;
+        q->fC |= 4;
         fn_8039B2D0(4);
     } else {
-        ((T_lbl_8056E4A0 *)q)->fC &= ~4;
+        q->fC &= ~4;
     }
     fn_8039B2D0(1);
 }
@@ -445,22 +445,22 @@ void fn_8039B6E0(s32 arg0, s32 arg1) {
 void fn_8039B744(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     extern s32 lbl_8056E020[];
-    extern u8 lbl_8056E4A0[720];
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern u8 lbl_8056E558[96];
     s32 *p = lbl_8056E020;
-    u8 *q = lbl_8056E4A0;
-    u8 *r = lbl_8056E558;
+    T_lbl_8056E4A0 *q = &lbl_8056E4A0;
+    T_lbl_8056E558 *r = (T_lbl_8056E558 *)lbl_8056E558;
 
     p[0x2C / 4] = 0;
     if (arg0 != 0) {
-        ((T_lbl_8056E558 *)r)->f10 = arg1;
-        ((T_lbl_8056E4A0 *)q)->fC |= 0x10;
+        r->f10 = arg1;
+        q->fC |= 0x10;
         if (arg1 == 0) {
             p[0x2C / 4] = 1;
         }
         fn_8039B2D0(4);
     } else {
-        ((T_lbl_8056E4A0 *)q)->fC &= ~0x10;
+        q->fC &= ~0x10;
     }
     fn_8039B2D0(1);
 }
@@ -468,12 +468,12 @@ void fn_8039B744(s32 arg0, s32 arg1) {
 void fn_8039B7C8(s32 arg0, u32 arg1) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     f64 pow(f64, f64);
-    extern u8 lbl_8056E4A0[720];
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
     extern u8 lbl_8056E558[96];
     extern const f32 lbl_80575A58;
     extern const f64 lbl_80575A60;
-    u8 *q = lbl_8056E4A0;
-    u8 *r = lbl_8056E558;
+    T_lbl_8056E4A0 *q = &lbl_8056E4A0;
+    T_lbl_8056E558 *r = (T_lbl_8056E558 *)lbl_8056E558;
 
     if (arg0 != 0) {
         f32 f;
@@ -486,21 +486,21 @@ void fn_8039B7C8(s32 arg0, u32 arg1) {
         v = ((v << 8) & 0xFF00) | ((v >> 8) & 0xFF);
         fn_8039AE10(&f, &arg1);
         res = pow(lbl_80575A60, lbl_80575A58 / f);
-        ((T_lbl_8056E558 *)r)->f18 = v;
-        ((T_lbl_8056E4A0 *)q)->fC |= 0x40;
-        ((T_lbl_8056E558 *)r)->f1C = res;
+        r->f18 = v;
+        q->fC |= 0x40;
+        r->f1C = res;
         fn_8039B2D0(4);
     } else {
-        ((T_lbl_8056E4A0 *)q)->fC &= ~0x40;
+        q->fC &= ~0x40;
     }
     fn_8039B2D0(1);
 }
 
 void fn_8039B8B4(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
-    extern u8 lbl_8056E4A0[720];
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
 
-    ((T_lbl_8056E4A0 *)lbl_8056E4A0)->f3C = arg1 | (((T_lbl_8056E4A0 *)lbl_8056E4A0)->f3C & arg0);
+    lbl_8056E4A0.f3C = arg1 | (lbl_8056E4A0.f3C & arg0);
     fn_8039B2D0(1);
 }
 

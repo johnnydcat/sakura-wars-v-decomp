@@ -1,6 +1,37 @@
 /* Functions from 0x80062138 to 0x80062F30, a part of text_80061188.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S80060C20.h"
+/* S80060C20: first parameter of fn_800617C8, fn_80061830 (as in cls/S80060C20.h; member types as this unit uses them) */
+typedef struct S80060C20 {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+    f32 f24;
+    u8 p28[0x8];
+    s32 f30;
+    u8 p34[0x2C];
+    f32 f60;
+    f32 f64;
+    f32 f68;
+    f32 f6C;
+    f32 f70;
+    f32 f74;
+    struct S80060C20 *f78;
+    struct S80060C20_f7C *f7C;
+    struct S80060C20 *f80;
+    s32 f84;
+    void *f88;
+} S80060C20;
+/* S80060C20_f7C: object pointed to by S80060C20.f7C (pointee struct, s52) (as in cls/S80060C20.h; member types as this unit uses them) */
+typedef struct S80060C20_f7C {
+    u8 p0[0x80];
+    void *f80;
+} S80060C20_f7C;
 /* structs of this unit (struct conversion, hgen) */
 /* S80062B5C: first parameter of fn_80062B5C */
 #define S80062B5C_MEMBERS \
@@ -8,97 +39,32 @@
     s32 f30;
 typedef struct S80062B5C { S80062B5C_MEMBERS } S80062B5C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80062384_arg3 T_fn_80062384_arg3;
 typedef struct T_fn_80062494_arg3 T_fn_80062494_arg3;
-typedef struct T_fn_800629C8_arg3 T_fn_800629C8_arg3;
-typedef struct T_fn_80062B5C_p T_fn_80062B5C_p;
-typedef struct T_fn_80062D24_arg3 T_fn_80062D24_arg3;
-typedef struct T_fn_80062E30_dst T_fn_80062E30_dst;
-#define T_fn_80062384_arg3_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x50]; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    u8 p74[0x4]; \
+typedef struct T_fn_800629C8_arg3 {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    u8 p10[0x50];
+    f32 f60;
+    f32 f64;
+    f32 f68;
+    f32 f6C;
+    f32 f70;
+    u8 p74[0x4];
     s32 f78;
-struct T_fn_80062384_arg3 { T_fn_80062384_arg3_MEMBERS };
-#define T_fn_80062494_arg3_MEMBERS \
-    volatile f32 f0; \
-    volatile f32 f4; \
-    f32 f8; \
-    volatile f32 fC; \
-    u8 p10[0x60]; \
-    f32 f70; \
-    u8 p74[0x4]; \
+} T_fn_800629C8_arg3;
+typedef struct T_fn_80062494_arg3 {
+    volatile f32 f0;
+    volatile f32 f4;
+    f32 f8;
+    volatile f32 fC;
+    u8 p10[0x50];
+    u8 f60[0x10];
+    f32 f70;
+    u8 p74[0x4];
     struct S80060C20 *f78;
-struct T_fn_80062494_arg3 { T_fn_80062494_arg3_MEMBERS };
-#define T_fn_800629C8_arg3_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x50]; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    u8 p74[0x4]; \
-    s32 f78;
-struct T_fn_800629C8_arg3 { T_fn_800629C8_arg3_MEMBERS };
-#define T_fn_80062B5C_p_MEMBERS \
-    u8 p0[0x10]; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    u8 p20[0x4]; \
-    f32 f24; \
-    u8 p28[0x38]; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    u8 p74[0x4]; \
-    struct S80060C20 *f78; \
-    u8 p7C[0x4]; \
-    struct T_fn_80062B5C_p *f80;
-struct T_fn_80062B5C_p { T_fn_80062B5C_p_MEMBERS };
-#define T_fn_80062D24_arg3_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x50]; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    u8 p74[0x4]; \
-    struct S80060C20 *f78;
-struct T_fn_80062D24_arg3 { T_fn_80062D24_arg3_MEMBERS };
-#define T_fn_80062E30_dst_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x50]; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    u8 p74[0x4]; \
-    s32 f78;
-struct T_fn_80062E30_dst { T_fn_80062E30_dst_MEMBERS };
+} T_fn_80062494_arg3;
 
 void fn_803A1100(s32,s32);
 static inline void Vec4Normalize_inl(void *v) { fn_803A1100((s32)v, (s32)v); }
@@ -236,7 +202,7 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
     return fn_80376CE4(arg1, arg0) != 0;
 }
 
-s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, T_fn_80062384_arg3 *arg3) {
+s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, T_fn_800629C8_arg3 *arg3) {
 void fn_803A1100(s32,s32);
 Vec4_80048EF0 sp28, sp18, sp8;
 f32 *self=(f32*)arg0;
@@ -249,7 +215,7 @@ arg3->f60=sp18.x;
 arg3->f64=sp18.y;
 arg3->f68=sp18.z;
 arg3->f6C=sp18.w;
-fn_803A1100((s32)((u8*)arg3+0x60),(s32)((u8*)arg3+0x60));
+fn_803A1100((s32)((u8*)&arg3->f60),(s32)((u8*)&arg3->f60));
 arg3->f0=sp28.x;
 arg3->f4=sp28.y;
 arg3->f8=sp28.z;
@@ -276,7 +242,7 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg
     sp[14].y = self->f4;
     sp[14].z = self->f8;
     sp[14].w = self->fC;
-    fn_803A1240(&sp[4], (u8 *) self + 0x10, self);
+    fn_803A1240(&sp[4], (u8 *)&self->f10, self);
     sp[8] = sp[4];
     sp[15].x = sp[8].x;
     sp[15].y = sp[8].y;
@@ -287,7 +253,7 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg
     sp[12].y = arg1->f4;
     sp[12].z = arg1->f8;
     sp[12].w = arg1->fC;
-    fn_803A1240(&sp[3], (u8 *) arg1 + 0x10, arg1);
+    fn_803A1240(&sp[3], (u8 *)&arg1->f10, arg1);
     sp[7] = sp[3];
     sp[13].x = sp[7].x;
     sp[13].y = sp[7].y;
@@ -301,8 +267,8 @@ s32 fn_80062494(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_arg3 *arg
     fn_803A1240(&sp[2], &sp[11], &sp[10]);
     sp[9] = sp[2];
     if (arg3) {
-        fn_803A1100((s32) ((u8 *) arg3 + 0x60), (s32) &sp[9]);
-        fn_803A12B0(&sp[1], (u8 *) arg3 + 0x60, arg1->f20);
+        fn_803A1100((s32) (arg3->f60), (s32) &sp[9]);
+        fn_803A12B0(&sp[1], (u8 *)&arg3->f60, arg1->f20);
         sp[5] = sp[1];
         fn_803A11D0(&sp[0], &sp[10], &sp[5]);
         sp[6] = sp[0];
@@ -331,7 +297,7 @@ Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 S80060C20 *self=arg0;
 s32 handle;
-void *next;
+S80060C20 *next;
 S80060C20 *p;
 handle=arg1->f30;
 if(!handle) return 0;
@@ -422,7 +388,7 @@ arg3->f60=sp28.x;
 arg3->f64=sp28.y;
 arg3->f68=sp28.z;
 arg3->f6C=sp28.w;
-fn_803A1100((s32)((u8 *)arg3+0x60),(s32)((u8 *)arg3+0x60));
+fn_803A1100((s32)((u8 *)&arg3->f60),(s32)((u8 *)&arg3->f60));
 arg3->f0=sp48.x;
 arg3->f4=sp48.y;
 arg3->f8=sp48.z;
@@ -452,13 +418,13 @@ s32 fn_80062B5C(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  f32 fn_80377728(void *,void *);
  Vec4_80048EF0 segment[2], copy1,copy2,tmp1,tmp2;
  s32 handle=arg0->f30;
- T_fn_80062B5C_p *p;
+ S80060C20 *p;
  if(!handle) return 0;
  segment[0].x=arg1->f0;
  segment[0].y=arg1->f4;
  segment[0].z=arg1->f8;
  segment[0].w=arg1->fC;
- fn_803A11D0(&tmp1,arg1,(u8 *)arg1+16);
+ fn_803A11D0(&tmp1,arg1,(u8 *)&arg1->f10);
  copy1=tmp1;
  segment[1].x=copy1.x; segment[1].y=copy1.y; segment[1].z=copy1.z; segment[1].w=copy1.w;
  if(arg3) fn_8006188C(arg3);
@@ -506,7 +472,7 @@ s32 fn_80062D1C(void) {
     return 0;
 }
 
-s32 fn_80062D24(void *arg0,S80060C20 *arg1,void *arg2,T_fn_80062D24_arg3 *arg3) {
+s32 fn_80062D24(void *arg0,S80060C20 *arg1,void *arg2,S80060C20 *arg3) {
  s32 fn_80062F30(void *,void *,void *,void *);
  f32 fn_803A1194(void *);
  void fn_803A1100(s32,s32);
@@ -526,7 +492,7 @@ s32 fn_80062D24(void *arg0,S80060C20 *arg1,void *arg2,T_fn_80062D24_arg3 *arg3) 
  arg3->f64=copy.y;
  arg3->f68=copy.z;
  arg3->f6C=copy.w;
- arg3->f70=arg1->f10-fn_803A1194((u8 *)arg3+0x60);
+ arg3->f70=arg1->f10-fn_803A1194((u8 *)&arg3->f60);
  fn_803A1100((s32)arg3+0x60,(s32)arg3+0x60);
  arg3->f78=arg1;
  }
@@ -538,7 +504,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_803A1194(void *);
     
     void *self = arg0;
-    T_fn_80062E30_dst *dst = arg3;
+    T_fn_800629C8_arg3 *dst = arg3;
     Vec4_80048EF0 sp38;
     Vec4_80048EF0 sp28;
     Vec4_80048EF0 sp18;
@@ -558,7 +524,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         dst->f4 = sp38.y;
         dst->f8 = sp38.z;
         dst->fC = sp38.w;
-        dst->f70 = fn_803A1194((u8 *) dst + 0x60);
+        dst->f70 = fn_803A1194((u8 *)&dst->f60);
         Vec4Normalize_inl((void *)((s32) dst + 0x60));
         dst->f78 = arg1;
     }

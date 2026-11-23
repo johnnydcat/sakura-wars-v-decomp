@@ -1,6 +1,53 @@
 /* Functions from 0x800747B8 to 0x8007513C, found by decomp-toolkit. */
 #include "common.h"
-#include "cls/Obj803EAB08.h"
+#include "cls/Obj803DFE00.h"
+/* Obj803E83A8: vtable lbl_803E83A8 (auto/text_800747B8.c); ctor/dtor fn_800747B8, fn_80074848; alloc size 0xB4; base Obj803EAB08 (as in cls/Obj803EAB08.h; member types as this unit uses them) */
+typedef struct Obj803E83A8 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    void *fC;
+    void *f10;
+    s32 f14;
+    u32 f18;
+    s32 f1C;
+    f32 f20;
+    void *f24;
+    s32 f28;
+    u8 p2C[0x8];
+    s32 f34;
+    struct Pair74F18 *f38;
+    s32 f3C;
+    s32 f40;
+    s32 f44;
+    u32 f48;
+    u32 f4C;
+    u32 f50;
+    u32 f54;
+    s32 f58;
+    s32 f5C;
+    u8 *f60;
+    u8 *f64;
+    void *f68;
+    void *f6C;
+    s32 f70;
+    s32 f74;
+    s32 f78;
+    void *f7C;
+    s32 f80;
+    u16 f84;
+    u8 p86[0xA];
+    u8 f90;
+    u8 p91[0x3];
+    struct Obj803DFE00V *f94;
+    s32 f98;
+    s32 f9C;
+    f32 fA0;
+    f32 fA4;
+    f32 fA8;
+    f32 fAC;
+    f32 fB0;
+} Obj803E83A8;
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -16,20 +63,19 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 f10;
 typedef struct T80074BE0_p { T80074BE0_p_MEMBERS } T80074BE0_p;
 /* TPushFloatArg80074BE0_q: object behind PushFloatArg80074BE0:q (inferred from its accesses, s51) */
-#define TPushFloatArg80074BE0_q_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    void *f8; \
-    f32 fC; \
+typedef struct TPushFloatArg80074BE0_q {
+    u8 p0[0x4];
+    s32 f4;
+    struct TPushFloatArg80074BE0_q_f8 *f8;
+    f32 fC;
     s32 f10;
-typedef struct TPushFloatArg80074BE0_q { TPushFloatArg80074BE0_q_MEMBERS } TPushFloatArg80074BE0_q;
+} TPushFloatArg80074BE0_q;
 #include "cls/Obj80438A40.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T80074BE0_p_f8 T80074BE0_p_f8;
 typedef struct TPushFloatArg80074BE0_q_f8 TPushFloatArg80074BE0_q_f8;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct Obj80439F90_f8 Obj80439F90_f8;
-typedef struct T_lbl_803E8380 T_lbl_803E8380;
 #define T80074BE0_p_f8_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -46,40 +92,29 @@ struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct Obj80439F90_f8 { Obj80439F90_f8_MEMBERS };
-#define T_lbl_803E8380_MEMBERS \
-    u8 unused;
-struct T_lbl_803E8380 { T_lbl_803E8380_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E8380_2 T_lbl_803E8380_2;
-#define T_lbl_803E8380_2_MEMBERS \
-    u8 unused;
-struct T_lbl_803E8380_2 { T_lbl_803E8380_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E8380_3 T_lbl_803E8380_3;
-#define T_lbl_803E8380_3_MEMBERS \
-    u8 unused;
-struct T_lbl_803E8380_3 { T_lbl_803E8380_3_MEMBERS };
 extern void *lbl_803E8380[];
 extern void *lbl_803E83A8[];
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
 s32 strlen(s32);
-static inline void PushIntArg80074BE0(void *list, s32 v) {
+static inline void PushIntArg80074BE0(T80074BE0_p *list, s32 v) {
     T80074BE0_p *q = (T80074BE0_p *)fn_803AF448(list);
-    void *str;
+    T80074BE0_p_f8 *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
-    str = q->f8;
-    if (str && --((T80074BE0_p_f8 *)str)->f8 == 0) fn_8037D0E8(str, 0);
+    str = (T80074BE0_p_f8 *)q->f8;
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
     q->f8 = NULL;
 }
-static inline void PushFloatArg80074BE0(void *list, f32 v) {
+static inline void PushFloatArg80074BE0(T80074BE0_p *list, f32 v) {
     TPushFloatArg80074BE0_q *q = (TPushFloatArg80074BE0_q *)fn_803AF448(list);
-    void *str;
+    TPushFloatArg80074BE0_q_f8 *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
     str = q->f8;
-    if (str && --((TPushFloatArg80074BE0_q_f8 *)str)->f8 == 0) fn_8037D0E8(str, 0);
-    q->f8 = NULL;
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
+    q->f8 = 0;
 }
 
 typedef union Value74F18 { u64 v; struct { s32 hi, lo; } i; } Value74F18;
@@ -115,11 +150,11 @@ void *fn_80074848(Obj803E83A8 *arg0, s32 arg1) {
     Obj803DFE00V *child;
 
     if (arg0 != NULL) {
-        child = ((Obj803DFE00V *)arg0->f94);
+        child = arg0->f94;
         arg0->f10 = lbl_803E83A8;
         if (child != NULL) {
             child->m803ABC68();
-            arg0->f94 = NULL;
+            arg0->f94 = 0;
         }
         fn_80093D04(arg0, 0);
         if (arg1 > 0) {
@@ -205,29 +240,29 @@ void fn_8036ED10(void *, f32 *, f32 *);
 void fn_8036ECD0(void *, f32 *, f32 *);
 void fn_80362428(void *, s32, s32);
 void fn_80074A1C(Obj803E83A8 *arg0) {
-    extern void *lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     
     struct Vtx { f32 x, y, z, u, v; u32 color; };
     u8 state[0x18];
     f32 w, h, sw, sh, x, y;
-    void *screen;
+    Obj804392A0 *screen;
     void *p;
     Obj803DFE00V *child;
     if (arg0->fA0 <= 0.0f) {
-        child = ((Obj803DFE00V *)arg0->f94);
+        child = arg0->f94;
         if (child != NULL) {
             child->m803ABC68();
-            arg0->f94 = NULL;
+            arg0->f94 = 0;
         }
         return;
     }
     if (arg0->f94 == NULL) {
         p = fn_8000D760(0x40);
         if (p != NULL) p = fn_80370B34(p, 0, 0, 0xF2000000, 0, 0, 0);
-        arg0->f94 = p;
+        arg0->f94 = (Obj803DFE00V *)p;
     }
     fn_800AED0C(state, arg0->f98, arg0->f9C, 1, 1);
-    screen = ((T_lbl_805709A0 *)lbl_805709A0)->f28;
+    screen = lbl_805709A0->f28;
     fn_8036EB8C(screen, &w, &h);
     fn_8036ED10(screen, &sw, &sh);
     fn_8036ECD0(screen, &x, &y);
@@ -272,19 +307,19 @@ void fn_80074A1C(Obj803E83A8 *arg0) {
 }
 
 void fn_80074BE0(Obj803E83A8 *arg0, void *arg1, s8 *arg2) {
-    u8 *p;
-    void *str;
+    T80074BE0_p *p;
+    Obj80439F90_f8 *str;
     s32 len;
-    p = (u8 *)fn_803AF448(arg1);
-    ((T80074BE0_p *)p)->f4 = 1; ((T80074BE0_p *)p)->f10 = 2;
-    str = ((T80074BE0_p *)p)->f8;
-    if (str && --((Obj80439F90_f8 *)str)->f8 == 0) fn_8037D0E8(str, 0);
+    p = (T80074BE0_p *)fn_803AF448(arg1);
+    p->f4 = 1; p->f10 = 2;
+    str = (Obj80439F90_f8 *)p->f8;
+    if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
     if (arg2 && *arg2) {
         len = strlen((s32)arg2);
-        if (!arg2 || len <= 0) str = NULL;
-        else str = (void *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
-        ((T80074BE0_p *)p)->f8 = str;
-    } else ((T80074BE0_p *)p)->f8 = NULL;
+        if (!arg2 || len <= 0) str = 0;
+        else str = (Obj80439F90_f8 *)fn_803ACD98((s32 *)&p->f8, (s32)arg2, len, 0);
+        p->f8 = str;
+    } else p->f8 = NULL;
     PushIntArg80074BE0(p, (u16)arg0->f4);
     PushIntArg80074BE0(p, arg0->f98);
     PushIntArg80074BE0(p, arg0->f9C);
@@ -314,7 +349,7 @@ Value74F18 t13;
 Value74F18 t14;
 Value74F18 t15;
 s32 zero;
-Pair74F18 *p=((Pair74F18 *)arg0->f38);
+Pair74F18 *p=arg0->f38;
 src.hi=p->hi; src.lo=p->lo;
 t0.v=fn_803AD5E0(&src,0); x=t0;
 arg0->f4&=0xFFFF0000;

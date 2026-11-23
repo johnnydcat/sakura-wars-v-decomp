@@ -3,18 +3,27 @@
 #include "cls/Obj803DFE00.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj80406188: vtable lbl_80406188 (auto/text_8019F928.c); ctor/dtor fn_8019F928; alloc size 0x84; base Obj803DFE00 */
-#define Obj80406188_MEMBERS \
-    Obj803DFE00_MEMBERS \
-    u8 p34[0x10]; \
+typedef struct Obj80406188 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    void *fC;
+    void *f10;
+    s32 f14;
+    u32 f18;
+    s32 f1C;
+    f32 f20;
+    void *f24;
+    s32 f28;
+    u8 p2C[0x8];
+    u8 f34[0x10];
     u32 f44;
-typedef struct Obj80406188 { Obj80406188_MEMBERS } Obj80406188;
+} Obj80406188;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_805709A0_f120 T_lbl_805709A0_f120;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
-typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
 typedef struct T_fn_8019F978_arg0 T_fn_8019F978_arg0;
 typedef struct T_fn_8019F990_p T_fn_8019F990_p;
 typedef struct T_fn_8019FB7C_e T_fn_8019FB7C_e;
@@ -41,18 +50,6 @@ struct T_lbl_805709A0_f120 { T_lbl_805709A0_f120_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_Actor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_Actor_SetRotFrom_src { T_Actor_SetRotFrom_src_MEMBERS };
-#define T_Actor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_Actor_SetPosFrom_src { T_Actor_SetPosFrom_src_MEMBERS };
 #define T_fn_8019F978_arg0_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
@@ -134,7 +131,7 @@ void *fn_8019F928(Obj80406188 *arg0, s32 arg1) {
     fn_800177E8(arg0, arg1);
     arg0->f10 = lbl_80406188;
     lbl_8056FFC0 = (s32) arg0;
-    fn_8037EEDC((u8 *) arg0 + 0x34, 0, 0x50);
+    fn_8037EEDC(arg0->f34, 0, 0x50);
     return arg0;
 }
 
@@ -292,22 +289,22 @@ void fn_8019FB7C(void *arg0) {
 void fn_8019FC44(s32 arg0, s32 arg1, f32 farg0) {
     extern s32 lbl_8056FFC0;
 
-    u8 *p;
+    T_fn_8019FC44_p *p;
 
     if (lbl_8056FFC0 != 0) {
-        p = (u8 *) lbl_8056FFC0 + arg1 * 0x14;
+        p = (T_fn_8019FC44_p *)((u8 *) lbl_8056FFC0 + arg1 * 0x14);
         if (farg0 <= 0.00100000005f) {
-            ((T_fn_8019FC44_p *)p)->f34 = 1.0f;
-            ((T_fn_8019FC44_p *)p)->f38 = 0.0f;
-            ((T_fn_8019FC44_p *)p)->f3C = arg0;
-            ((T_fn_8019FC44_p *)p)->f40 = arg0;
-            ((T_fn_8019FC44_p *)p)->f44 = arg0;
+            p->f34 = 1.0f;
+            p->f38 = 0.0f;
+            p->f3C = arg0;
+            p->f40 = arg0;
+            p->f44 = arg0;
             return;
         }
-        ((T_fn_8019FC44_p *)p)->f34 = 0.0f;
-        ((T_fn_8019FC44_p *)p)->f38 = 1.0f / farg0;
-        ((T_fn_8019FC44_p *)p)->f3C = ((T_fn_8019FC44_p *)p)->f44;
-        ((T_fn_8019FC44_p *)p)->f40 = arg0;
+        p->f34 = 0.0f;
+        p->f38 = 1.0f / farg0;
+        p->f3C = p->f44;
+        p->f40 = arg0;
     }
 }
 

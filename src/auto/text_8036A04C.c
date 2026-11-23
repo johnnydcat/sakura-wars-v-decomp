@@ -2,7 +2,41 @@
 #include "common.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/S8036A1C8.h"
-#include "cls/Obj80438A40.h"
+/* Obj80438C40: vtable lbl_80438C40 (auto/text_8036A04C.c); ctor/dtor fn_8036A04C, fn_8036A0EC; alloc size 0x48; base Obj80438A40 (as in cls/Obj80438A40.h; member types as this unit uses them) */
+typedef struct Obj80438C40 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    s32 fC;
+    void *f10;
+    void *f14;
+    void *f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    void *f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+    f32 f44;
+    s32 f48;
+    s32 f4C;
+    s32 f50;
+    s32 f54;
+    s32 f58;
+    f32 f5C;
+    s32 f60;
+    f32 f64;
+    f32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    s32 f78;
+    s32 f7C;
+} Obj80438C40;
 /* structs of this unit (struct conversion, hgen) */
 /* S8036A1C0: first parameter of fn_8036A1C0 */
 #define S8036A1C0_MEMBERS \
@@ -351,7 +385,7 @@ void *fn_8036A04C(Obj80438C40 *arg0, s32 arg1) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_803882DC((u8 *) arg0 + 0x3C, arg0->f20) == 0) {
+    if (fn_803882DC((u8 *)&arg0->f3C, arg0->f20) == 0) {
         arg0->f4 |= 0x40000000;
         fn_8036A57C(3, 0x4E);
         return arg0;
@@ -370,7 +404,7 @@ void *fn_8036A0EC(Obj80438C40 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = lbl_80438C40;
         if (((s32)arg0->f4) & 0x20000000) {
-            fn_80388408((s8 *) arg0 + 0x3C);
+            fn_80388408((s8 *)&arg0->f3C);
         }
         fn_8035F3D4(arg0, 0);
         if (arg1 > 0) {
@@ -390,18 +424,14 @@ void fn_8036A16C(void) {
 
 void fn_8036A170(Obj80438C40 *arg0);
 
-typedef struct V_fn_8036A170_arg0 {
-    u8 p0[0x44];
-    f32 f44;
-} V_fn_8036A170_arg0;
 void fn_8036A170(Obj80438C40 *arg0) {
     M2C_UNK fn_803882CC(void *);
     extern const f32 lbl_805756E8;
 
     arg0->f0 = 0x544D4C48;
-    fn_803882CC((u8 *) arg0 + 0x3C);
+    fn_803882CC((u8 *)&arg0->f3C);
     arg0->f4 &= ~0x20000000;
-    ((V_fn_8036A170_arg0 *)arg0)->f44 = lbl_805756E8;
+    arg0->f44 = lbl_805756E8;
 }
 
 void fn_8036A1C0(S8036A1C0 *arg0, f32 farg0) {

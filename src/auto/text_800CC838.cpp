@@ -1,6 +1,54 @@
 /* Functions from 0x800CC838 to 0x800CD074, a part of text_800CA060.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803ECDB8.h"
+#include "cls/Obj803DFE00.h"
+/* Obj803ECDB8: vtable lbl_803ECDB8 (auto/text_800CC838.cpp); ctor/dtor fn_800CC838, fn_800CC898; alloc size 0x8C; base Obj803DFE00 (as in cls/Obj803ECDB8.h; member types as this unit uses them) */
+typedef struct Obj803ECDB8 {
+    s32 f0;
+    u32 f4;
+    s32 f8;
+    void *fC;
+    void *f10;
+    s32 f14;
+    u32 f18;
+    s32 f1C;
+    f32 f20;
+    void *f24;
+    s32 f28;
+    u8 p2C[0x8];
+    s32 f34;
+    s32 f38;
+    struct Obj803DFE00V *f3C;
+    struct Obj803DFE00V *f40;
+    s32 f44;
+    struct Obj803DFE00V *f48;
+    struct Obj803DFE00V *f4C;
+    s32 f50;
+    s32 f54;
+    s32 f58;
+    s32 f5C;
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    struct Obj803DFE00V *f78;
+    struct Obj803DFE00V *f7C;
+    struct Obj80439350 *f80;
+    u8 f84;
+    u8 p85[0x3];
+    f32 f88;
+    u8 p8C[0x14];
+    f32 fA0;
+    u8 pA4[0x14];
+    void *fB8;
+    u8 pBC[0xC];
+    void *fC8;
+    u8 pCC[0x18];
+    s32 fE4;
+    u8 pE8[0x8];
+    u32 fF0;
+} Obj803ECDB8;
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/Obj80438A40.h"
 
@@ -173,14 +221,6 @@ void fn_800CC904(Obj803ECDB8 *arg0) {
     arg0->f44 = 0;
 }
 
-typedef struct V_fn_800CC95C_p {
-    u8 p0[0x4C];
-    void * f4C;
-} V_fn_800CC95C_p;
-typedef struct V_fn_800CC95C_q {
-    u8 p0[0x40];
-    void * f40;
-} V_fn_800CC95C_q;
 void fn_800CC95C(Obj803ECDB8 *arg0, void *unused) {
 u8 *p;
 s32 i;
@@ -188,16 +228,16 @@ u8 *q;
 s32 j;
 Obj803DFE00V *obj;
 for(i=0,p=(u8*)arg0;i<11;i++,p+=4) {
-obj=((Obj803DFE00V*)((Obj803ECDB8 *)p)->f4C);
-if(obj) { delete obj; ((V_fn_800CC95C_p *)p)->f4C=0; }
+obj=((Obj803ECDB8 *)p)->f4C;
+if(obj) { delete obj; ((Obj803ECDB8 *)p)->f4C=0; }
 }
 for(j=0,q=(u8*)arg0;j<2;j++,q+=4) {
-obj=((Obj803DFE00V*)((Obj803ECDB8 *)q)->f40);
-if(obj) { delete obj; ((V_fn_800CC95C_q *)q)->f40=0; }
+obj=((Obj803ECDB8 *)q)->f40;
+if(obj) { delete obj; ((Obj803ECDB8 *)q)->f40=0; }
 }
-obj=(Obj803DFE00V *)arg0->f48;
+obj=arg0->f48;
 if(obj) { delete obj; arg0->f48=0; }
-obj=(Obj803DFE00V *)arg0->f78;
+obj=arg0->f78;
 if(obj) { delete obj; arg0->f78=0; }
 if(arg0->f80) {
 while(!fn_803718D8(arg0->f80))
@@ -205,11 +245,11 @@ OSSleepTicks((s64)5*((*(u32*)0x800000F8/4)/1000));
 ((Obj803DFE00V *)arg0->f80)->m803ABC68();
 arg0->f80=0;
 }
-if((Obj803DFE00V *)arg0->f3C) {
-((Obj803DFE00V *)arg0->f3C)->m800074F8(); arg0->f3C=0;
+if(arg0->f3C) {
+arg0->f3C->m800074F8(); arg0->f3C=0;
 }
 if(arg0->f7C) {
-((Obj803DFE00V *)arg0->f7C)->m800074F8(); arg0->f7C=0;
+arg0->f7C->m800074F8(); arg0->f7C=0;
 }
 arg0->f4&=0xFFFF0000;
 }
@@ -237,12 +277,12 @@ break;
 case 0:
 if((u32)(arg0->f38-4)<=2 || arg0->f38==13) fn_8000CD34(1,0,0);
 if(arg0->f7C) {
-((Obj803DFE00V *)arg0->f7C)->m800074F8();
+arg0->f7C->m800074F8();
 arg0->f7C=0;
 }
 p=fn_8001787C(0x168);
 if(p) p=fn_800AEEC0(p,(s32)arg0,(s32)lbl_803B9E10,lbl_803ECCD8[arg0->f38],1,0,0);
-arg0->f7C=p;
+arg0->f7C=(Obj803DFE00V *)p;
 arg0->f34++;
 case 1:
 flags=((V_fn_800CCB2C_arg0_f7C *)arg0->f7C)->f4;
@@ -310,21 +350,21 @@ M2C_UNK fn_80362428(void *,s32,s32);
 M2C_UNK fn_80363074(void *); M2C_UNK fn_80362968(void *);
 extern void *lbl_805709A0;
 QuadVertex v[4];
-void *mgr,*state;
+S800CCE88_mgr *mgr; void *state;
 u64 saved;
 if(arg0->f4&0x8000) {
 fn_8000FC28(); fn_8000FCF8();
-mgr=lbl_805709A0;
+mgr=(S800CCE88_mgr *)lbl_805709A0;
 fn_80362950(mgr); fn_80363004(mgr);
-saved=((S800CCE88_mgr *)mgr)->f120->f42;
+saved=mgr->f120->f42;
 fn_80362BB0(mgr);
-((S800CCE88_mgr *)mgr)->f120->f42=0xFFFF;
+mgr->f120->f42=0xFFFF;
 fn_80362BB0(mgr);
-fn_8035E06C(((S800CCE88_mgr *)mgr)->f120,-1,0x800);
+fn_8035E06C(mgr->f120,-1,0x800);
 fn_80362980(lbl_805709A0); fn_8039E28C();
 fn_803629A8(mgr,(s32)arg0->f80,0);
 fn_80362BB0(mgr);
-state=((S800CCE88_mgr *)mgr)->f120;
+state=mgr->f120;
 ((S800CCE88_state *)state)->f4D=(((S800CCE88_state *)state)->f4D&0xF8)|1;
 QuadVertex_Set(&v[0],0.0f,0.0f,0.0f,0.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[1],0.0f,480.0f,0.0f,0.0f,1.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
@@ -332,7 +372,7 @@ QuadVertex_Set(&v[2],640.0f,0.0f,0.0f,1.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0x
 QuadVertex_Set(&v[3],640.0f,480.0f,0.0f,1.0f,1.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 fn_80362428(v,4,1);
 fn_80362BB0(mgr);
-((S800CCE88_mgr *)mgr)->f120->f42=saved & 0xFFFFULL;
+mgr->f120->f42=saved & 0xFFFFULL;
 fn_80363074(mgr); fn_80362968(mgr); fn_8000FC40();
 }
 }

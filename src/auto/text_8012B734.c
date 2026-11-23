@@ -148,7 +148,7 @@ M2C_UNK fn_803ABC68(void *);
 M2C_UNK fn_801B4214(s32, s32);
 M2C_UNK fn_801B41DC(s32, s32);
 
-extern M2C_UNK lbl_8056FF88;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
 M2C_UNK fn_801A3E10(void *a);
 
@@ -158,47 +158,47 @@ M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
 
 f32 fn_800B4758(s32);
 
-void *fn_8012B734(void *arg0) {
+void *fn_8012B734(Obj803FE6D0 *arg0) {
 M2C_UNK fn_801A3E10();
 void fn_8012B93C(u8 *);
 u32 fn_801B2D10(void *,s32);
 void *fn_801B3700(void *,s32,s32,s32);
 
-void *table,*entry,*p;
+T_fn_8012B734_table *table; T_fn_8012B734_entry *entry; T_fn_8012B734_p *p;
 u32 index;
 s32 value;
 fn_801A3E10(arg0);
-((Obj803FE6D0 *)arg0)->f10=((u8 *)lbl_803FE6D0);
-((Obj803FE6D0 *)arg0)->f34=((u8 *)lbl_803FE6D0)+0x38;
-((Obj803FE6D0 *)arg0)->f4CC=0;
-if(!((Obj803FE6D0 *)arg0)->f21C) value=0;
+arg0->f10=((u8 *)lbl_803FE6D0);
+arg0->f34=((u8 *)lbl_803FE6D0)+0x38;
+arg0->f4CC=0;
+if(!arg0->f21C) value=0;
 else {
 index=fn_801B2D10(arg0,0x43);
-table=((Obj803FE6D0 *)arg0)->f21C;
-if(index>=((T_fn_8012B734_table *)table)->f18->f8) entry=NULL;
-else entry=(u8*)((T_fn_8012B734_table *)table)->f1C+index*12;
+table=arg0->f21C;
+if(index>=table->f18->f8) entry=NULL;
+else entry=(T_fn_8012B734_entry *)((u8*)table->f1C+index*12);
 if(entry) {
-if(!((T_fn_8012B734_entry *)entry)->f9) value=0;
-else value=((T_fn_8012B734_entry *)entry)->f4;
+if(!entry->f9) value=0;
+else value=entry->f4;
 } else value=0;
 }
 p=fn_801B3700(arg0,value,0x186A0,0);
-((T_fn_8012B734_p *)p)->f110=0xBB8;
-if(!((Obj803FE6D0 *)arg0)->f21C) value=0;
+p->f110=0xBB8;
+if(!arg0->f21C) value=0;
 else {
 index=fn_801B2D10(arg0,0x43);
-table=((Obj803FE6D0 *)arg0)->f21C;
-if(index>=((T_fn_8012B734_table *)table)->f18->f8) entry=NULL;
-else entry=(u8*)((T_fn_8012B734_table *)table)->f1C+index*12;
+table=arg0->f21C;
+if(index>=table->f18->f8) entry=NULL;
+else entry=(T_fn_8012B734_entry *)((u8*)table->f1C+index*12);
 if(entry) {
-if(!((T_fn_8012B734_entry *)entry)->f9) value=0;
-else value=((T_fn_8012B734_entry *)entry)->f4;
+if(!entry->f9) value=0;
+else value=entry->f4;
 } else value=0;
 }
 p=fn_801B3700(arg0,value,0x186A0,0);
-((T_fn_8012B734_p *)p)->f110=0xBB8;
+p->f110=0xBB8;
 
-fn_8012B93C(arg0);
+fn_8012B93C((u8 *)arg0);
 return arg0;
 }
 
@@ -289,7 +289,7 @@ void fn_8012BA7C(Obj803FE6D0 *arg0, s32 arg1) {
 s32 fn_8012BADC(Obj803FE6D0 *arg0);
 s32 fn_8012BADC(Obj803FE6D0 *arg0) {
     s32 fn_801C1BB8();
-    extern M2C_UNK lbl_8056FF88;
+    extern T_lbl_8056FF88 *lbl_8056FF88;
     extern s32 lbl_8056FFBC;
     S801C1BB8 *p;
     T_lbl_8056FF88_f80 *q;
@@ -299,17 +299,17 @@ s32 fn_8012BADC(Obj803FE6D0 *arg0) {
         return 0;
     }
     if ((void *) lbl_8056FF88 != NULL) {
-        q = ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f80;
+        q = lbl_8056FF88->f80;
     } else {
         q = NULL;
     }
     if (q->f4C & 2) {
         return 0;
     }
-    if (((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f44 != 0) {
+    if (((T_lbl_8056FFBC *)lbl_8056FFBC)->f44 != 0) {
         return 0;
     }
-    p = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f68;
+    p = ((T_lbl_8056FFBC *)lbl_8056FFBC)->f68;
     if (p != NULL) {
         kind = p->f94;
         if (kind == 0x1B58) {
@@ -372,21 +372,21 @@ void * fn_8012BCAC(void *arg0);
 void *fn_801B437C(s32 a);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012B734 *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
-    void *table;
+    S_SelValue8013AC4C_8012B734_f21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((S_SelValue8013AC4C_8012B734_f21C *)table)->f18->f8) entry = NULL;
-    else entry = (u8 *)((S_SelValue8013AC4C_8012B734_f21C *)table)->f1C + index * 12;
+    if (index >= table->f18->f8) entry = NULL;
+    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 

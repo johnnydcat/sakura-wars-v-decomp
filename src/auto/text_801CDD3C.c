@@ -2,32 +2,17 @@
 #include "common.h"
 
 #include "ActorSpawnVt.h"
-#include "cls/S801CE068.h"
+/* S801CE068: first parameter of fn_801CE068 (as in cls/S801CE068.h; member types as this unit uses them) */
+typedef struct S801CE068 {
+    u8 p0[0x10];
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    u8 p1C[0x4];
+    u8 f20[0x8];
+    f32 f28;
+} S801CE068;
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801CDD3C: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_801CDD3C_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801CDD3C { S_Actor_SetPosFrom_801CDD3C_MEMBERS } S_Actor_SetPosFrom_801CDD3C;
-/* S_Actor_SetRotFrom_801CDD3C: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801CDD3C_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801CDD3C { S_Actor_SetRotFrom_801CDD3C_MEMBERS } S_Actor_SetRotFrom_801CDD3C;
 /* S_fn_80197728_801CDD3C: first parameter of fn_80197728 */
 #define S_fn_80197728_801CDD3C_MEMBERS \
     u8 p0[0x4C]; \
@@ -59,13 +44,6 @@ typedef struct S801CDD3C_p10 { S801CDD3C_p10_MEMBERS } S801CDD3C_p10;
     u8 p38[0x4]; \
     f32 f3C;
 typedef struct S801CDF04_f120 { S801CDF04_f120_MEMBERS } S801CDF04_f120;
-/* S_Actor_SetPosFrom_p1: pointer type inferred from use (tinf): Actor_SetPosFrom:src */
-#define S_Actor_SetPosFrom_p1_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-typedef struct S_Actor_SetPosFrom_p1 { S_Actor_SetPosFrom_p1_MEMBERS } S_Actor_SetPosFrom_p1;
 
 extern void *lbl_8056FF88;
 
@@ -147,17 +125,17 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     fn_8039EA04(arg0, arg0, arg3);
 }
 
-void fn_801CDF04(s32 arg0, f32 arg1) {
+void fn_801CDF04(S801CDF04 *arg0, f32 arg1) {
     M2C_UNK fn_80362BB0();
     u32 fn_803A0C8C(f32, s32, u32);
     u32 temp;
 
-    if (arg1 != ((S801CDF04 *)arg0)->f120->f3C) {
+    if (arg1 != arg0->f120->f3C) {
         fn_80362BB0(arg0);
-        ((S801CDF04 *)arg0)->f120->f3C = arg1;
-        temp = fn_803A0C8C(arg1, 0, ((S801CDF04 *)arg0)->f120->f34);
+        arg0->f120->f3C = arg1;
+        temp = fn_803A0C8C(arg1, 0, arg0->f120->f34);
         fn_80362BB0(arg0);
-        ((S801CDF04 *)arg0)->f120->f34 = temp;
+        arg0->f120->f34 = temp;
     }
 }
 
@@ -188,7 +166,7 @@ void fn_801CE068(S801CE068 *arg0, s32 arg1) {
     fn_8039E28C(arg1);
     fn_8039E544(arg1, arg0);
     fn_8039EA48(arg1, arg1, arg0->f10, arg0->f14, arg0->f18);
-    fn_8039E3D0(arg1, arg1, (u8 *)arg0 + 0x20);
+    fn_8039E3D0(arg1, arg1, arg0->f20);
 }
 
 void *fn_801CE0D8(void) {

@@ -36,16 +36,34 @@ typedef struct S8000F540 { S8000F540_MEMBERS } S8000F540;
     u32 f38;
 typedef struct S8000F540_p1 { S8000F540_p1_MEMBERS } S8000F540_p1;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_fn_8000F2F4_base T_fn_8000F2F4_base;
-#define T_lbl_8043B210_MEMBERS \
-    u32 f0; \
-    u8 p4[0x4C]; \
-    s32 f50; \
-    s32 f54; \
-    s32 f58; \
-    s32 f5C;
-struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
+typedef struct Unk8000F39C {
+    u32 unk0;
+    u16 unk4;
+    u16 unk6;
+    f32 unk8;
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    u32 unk18;
+    u32 unk1C;
+    u32 unk20;
+    u32 unk24;
+    u32 unk28;
+    u32 unk2C;
+    u32 unk30;
+    u32 unk34;
+    u32 unk38;
+    u32 unk3C;
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    f32 unk4C;
+    union { u32 unk50; s32 f50; };
+    union { u32 unk54; s32 f54; };
+    union { u32 unk58; s32 f58; };
+    union { u32 unk5C; s32 f5C; };
+} Unk8000F39C;
 #define T_fn_8000F2F4_base_MEMBERS \
     u8 p0[0x8]; \
     void *f8;
@@ -53,14 +71,6 @@ struct T_fn_8000F2F4_base { T_fn_8000F2F4_base_MEMBERS };
 
 extern s32 lbl_8056FDA0;
 
-typedef struct Unk8000F39C {
-    u32 unk0;
-    u16 unk4, unk6;
-    f32 unk8, unkC, unk10, unk14;
-    u32 unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
-    f32 unk40, unk44, unk48, unk4C;
-    u32 unk50, unk54, unk58, unk5C;
-} Unk8000F39C;
 
 M2C_UNK fn_8000ED4C(void *arg0, ...);
 
@@ -79,13 +89,13 @@ s32 fn_8000F2F4(s32 arg0) {
     s32 fn_800160B0(void);
     s32 fn_80017BB0(void);
     extern u8 lbl_803B3AE8[];
-    s32 base;
+    T_fn_8000F2F4_base *base;
     s32 id;
     Entry *entry;
 
-    base = fn_80017BB0();
+    base = (T_fn_8000F2F4_base *)fn_80017BB0();
     id = fn_800160B0();
-    entry = ((T_fn_8000F2F4_base *)base)->f8;
+    entry = base->f8;
     if (id == -1) {
         id = arg0;
     }
@@ -104,54 +114,54 @@ s32 fn_8000F2F4(s32 arg0) {
 }
 
 void fn_8000F39C(const void *arg0) {
-extern s32 lbl_8043B210[24];
+extern Unk8000F39C lbl_8043B210;
 const Unk8000F39C *src = (const Unk8000F39C *)arg0;
-((T_lbl_8043B210 *)lbl_8043B210)->f0 = src->unk0;
-((Unk8000F39C *)lbl_8043B210)->unk4 = src->unk4;
-((Unk8000F39C *)lbl_8043B210)->unk6 = src->unk6;
-((Unk8000F39C *)lbl_8043B210)->unk8 = src->unk8;
-((Unk8000F39C *)lbl_8043B210)->unkC = src->unkC;
-((Unk8000F39C *)lbl_8043B210)->unk10 = src->unk10;
-((Unk8000F39C *)lbl_8043B210)->unk14 = src->unk14;
-((Unk8000F39C *)lbl_8043B210)->unk18 = src->unk18;
-((Unk8000F39C *)lbl_8043B210)->unk1C = src->unk1C;
-((Unk8000F39C *)lbl_8043B210)->unk20 = src->unk20;
-((Unk8000F39C *)lbl_8043B210)->unk24 = src->unk24;
-((Unk8000F39C *)lbl_8043B210)->unk28 = src->unk28;
-((Unk8000F39C *)lbl_8043B210)->unk2C = src->unk2C;
-((Unk8000F39C *)lbl_8043B210)->unk30 = src->unk30;
-((Unk8000F39C *)lbl_8043B210)->unk34 = src->unk34;
-((Unk8000F39C *)lbl_8043B210)->unk38 = src->unk38;
-((Unk8000F39C *)lbl_8043B210)->unk3C = src->unk3C;
-((Unk8000F39C *)lbl_8043B210)->unk50 = src->unk50;
-((Unk8000F39C *)lbl_8043B210)->unk54 = src->unk54;
-((Unk8000F39C *)lbl_8043B210)->unk58 = src->unk58;
-((Unk8000F39C *)lbl_8043B210)->unk5C = src->unk5C;
-((Unk8000F39C *)lbl_8043B210)->unk40 = 60.0f/(f32)src->unk0;
-((Unk8000F39C *)lbl_8043B210)->unk44 = 1.0f;
-((Unk8000F39C *)lbl_8043B210)->unk48 = 0.0f;
-((Unk8000F39C *)lbl_8043B210)->unk4C = 0.0f;
+lbl_8043B210.unk0 = src->unk0;
+lbl_8043B210.unk4 = src->unk4;
+lbl_8043B210.unk6 = src->unk6;
+lbl_8043B210.unk8 = src->unk8;
+lbl_8043B210.unkC = src->unkC;
+lbl_8043B210.unk10 = src->unk10;
+lbl_8043B210.unk14 = src->unk14;
+lbl_8043B210.unk18 = src->unk18;
+lbl_8043B210.unk1C = src->unk1C;
+lbl_8043B210.unk20 = src->unk20;
+lbl_8043B210.unk24 = src->unk24;
+lbl_8043B210.unk28 = src->unk28;
+lbl_8043B210.unk2C = src->unk2C;
+lbl_8043B210.unk30 = src->unk30;
+lbl_8043B210.unk34 = src->unk34;
+lbl_8043B210.unk38 = src->unk38;
+lbl_8043B210.unk3C = src->unk3C;
+lbl_8043B210.unk50 = src->unk50;
+lbl_8043B210.unk54 = src->unk54;
+lbl_8043B210.unk58 = src->unk58;
+lbl_8043B210.unk5C = src->unk5C;
+lbl_8043B210.unk40 = 60.0f/(f32)src->unk0;
+lbl_8043B210.unk44 = 1.0f;
+lbl_8043B210.unk48 = 0.0f;
+lbl_8043B210.unk4C = 0.0f;
 }
 
 void fn_8000F4B0(s32 arg0) {
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
-    extern s32 lbl_8043B210[24];
+    extern Unk8000F39C lbl_8043B210;
     s32 temp;
     s32 size;
 
     temp = fn_8000F60C(1);
     size = fn_8000F660(1);
     temp = (size + temp) - arg0;
-    ((T_lbl_8043B210 *)lbl_8043B210)->f58 = temp;
-    ((T_lbl_8043B210 *)lbl_8043B210)->f5C = arg0;
-    ((T_lbl_8043B210 *)lbl_8043B210)->f50 = fn_8000F660(1);
-    ((T_lbl_8043B210 *)lbl_8043B210)->f54 = temp - fn_8000F660(1);
+    lbl_8043B210.f58 = temp;
+    lbl_8043B210.f5C = arg0;
+    lbl_8043B210.f50 = fn_8000F660(1);
+    lbl_8043B210.f54 = temp - fn_8000F660(1);
 }
 
 s32 fn_8000F530(void) {
-    extern s32 lbl_8043B210[24];
-    return ((T_lbl_8043B210 *)lbl_8043B210)->f54;
+    extern Unk8000F39C lbl_8043B210;
+    return lbl_8043B210.f54;
 }
 
 s32 fn_8000F540(S8000F540 *arg0, S8000F540_p1 *arg1) {

@@ -2,25 +2,25 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E63B8: vtable lbl_803E63B8 (auto/text_8004A2A4.c); ctor/dtor fn_8004A2A4; alloc size 0x50 */
-#define Obj803E63B8_MEMBERS \
-    u32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x14]; \
-    struct Obj803E63B8_f24 *f24; \
-    struct Obj803E63B8_f28 *f28; \
-    f32 *f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
+typedef struct Obj803E63B8 {
+    union { u32 f0; f32 f0_1; };
+    union { f32 f4; void *f4_1; };
+    f32 f8;
+    f32 fC;
+    u8 p10[0x14];
+    struct Obj803E63B8_f24 *f24;
+    struct Obj803E63B8_f28 *f28;
+    f32 *f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
     f32 f3C;
-typedef struct Obj803E63B8 { Obj803E63B8_MEMBERS } Obj803E63B8;
+    u8 f40[0x10];
+} Obj803E63B8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E63B8_f28 Obj803E63B8_f28;
 typedef struct Obj803E63B8_f24 Obj803E63B8_f24;
 typedef struct Obj803E63B8_f2C Obj803E63B8_f2C;
-typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
 #define Obj803E63B8_f28_MEMBERS \
     u8 p0[0x56]; \
     u16 f56;
@@ -34,9 +34,6 @@ struct Obj803E63B8_f24 { Obj803E63B8_f24_MEMBERS };
     u32 f18; \
     u32 f1C;
 struct Obj803E63B8_f2C { Obj803E63B8_f2C_MEMBERS };
-#define T_SetVec4_80031B38_p_MEMBERS \
-    f32 f0;
-struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 extern void *lbl_803E63B8[16];
 
 s32 fn_8038155C();
@@ -50,11 +47,11 @@ extern s32 lbl_8056FDA0;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E63B8 *)p)->f4 = y;
-    ((Obj803E63B8 *)p)->f8 = z;
-    ((Obj803E63B8 *)p)->fC = w;
+static inline void SetVec4_80031B38(Obj803E63B8 *p, f32 x, f32 y, f32 z, f32 w) {
+    p->f0_1 = x;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32_80048E44(u32 x) {
@@ -105,15 +102,11 @@ void fn_800233D8(void);
 
 f32 fn_800233F0(s32 arg0);
 
-typedef struct T_fn_8004A2A4_arg0 {
-    u8 pad0[0x4];
-    void * f4;
-} T_fn_8004A2A4_arg0;
 M2C_UNK fn_8004A2A4(Obj803E63B8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    ((T_fn_8004A2A4_arg0 *)arg0)->f4 = lbl_803E63B8;
+    arg0->f4_1 = lbl_803E63B8;
     arg0->f30 = 1.0f;
     arg0->f34 = 1.0f;
     arg0->f38 = 1.0f;
@@ -155,7 +148,7 @@ void fn_8004A3B4(s32 *arg0) {
 }
 
 void fn_8004A3EC(Obj803E63B8 *arg0, f32 farg0) {
-    void fn_8004A524(void *);
+    void fn_8004A524(Obj803E63B8 *);
     void fn_803A12B0(void *, void *, f32);
     
     typedef struct {
@@ -168,11 +161,11 @@ void fn_8004A3EC(Obj803E63B8 *arg0, f32 farg0) {
     Vec4 sp8;
     u32 raw;
 
-    raw = ((Obj803E63B8_f2C *)((void*)arg0->f2C))->f18;
+    raw = ((Obj803E63B8_f2C *)arg0->f2C)->f18;
     if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (0.0f != farg0) && ((arg0->f0 & 1) != 0)) {
         fn_8004A524(arg0);
     }
-    fn_803A12B0(&sp8, (char *) arg0 + 0x40, farg0);
+    fn_803A12B0(&sp8, (char *)arg0->f40, farg0);
     sp18 = sp8;
     arg0->f30 = sp18.x;
     arg0->f34 = sp18.y;
@@ -193,28 +186,28 @@ void fn_8004A504(Obj803E63B8 *arg0, s32 arg1) {
     M2C_UNK fn_8039E3D0(s32, s32, void *);
 
     if (arg0->f0 & 0x10000000) {
-        fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
+        fn_8039E3D0(arg1, arg1, (char *)&arg0->f30);
     }
 }
 
-void fn_8004A524(void *arg0);
-void fn_8004A524(void *arg0) {
-f32 fn_8004A720(void *,s32,f32,f32);
+void fn_8004A524(Obj803E63B8 *arg0);
+void fn_8004A524(Obj803E63B8 *arg0) {
+f32 fn_8004A720(Obj803E63B8 *,s32,f32,f32);
 s32 fn_8038155C();
 
-s32 off=0,result; u16 base; void *obj,*other; f32 t;
-switch((s32)SwapU32_80048E44(((Obj803E63B8_f2C *)((void*)((Obj803E63B8 *)arg0)->f2C))->f18)) {
-case 0: base=((Obj803E63B8_f28 *)((Obj803E63B8 *)arg0)->f28)->f56; fn_80022D94(arg0); result=fn_8038155C(); off=result+base; break;
-case 1: other=((Obj803E63B8 *)arg0)->f24; obj=((Obj803E63B8 *)arg0)->f28; base=((Obj803E63B8_f28 *)obj)->f56; result=fn_8038155C(obj,other,((Obj803E63B8_f24 *)other)->f30); off=result+base; break;
+s32 off=0,result; u16 base; Obj803E63B8_f28 *obj; Obj803E63B8_f24 *other; f32 t;
+switch((s32)SwapU32_80048E44(((Obj803E63B8_f2C *)arg0->f2C)->f18)) {
+case 0: base=(arg0->f28)->f56; fn_80022D94(arg0); result=fn_8038155C(); off=result+base; break;
+case 1: other=arg0->f24; obj=arg0->f28; base=obj->f56; result=fn_8038155C(obj,other,other->f30); off=result+base; break;
 }
-if(SwapU32_80048E44(((Obj803E63B8_f2C *)((void*)((Obj803E63B8 *)arg0)->f2C))->f1C)) {
-t=fn_8004A720(arg0,off,SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+0),SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+3));
-SetVec4_80031B38((u8*)arg0+0x40,t,t,t,1.0f);
-} else SetVec4_80031B38((u8*)arg0+0x40,fn_8004A720(arg0,off,SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+0),SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+3)),fn_8004A720(arg0,off+1,SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+1),SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+4)),fn_8004A720(arg0,off+2,SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+2),SwapF32p_8004747C(((Obj803E63B8 *)arg0)->f2C+5)),1.0f);
+if(SwapU32_80048E44(((Obj803E63B8_f2C *)arg0->f2C)->f1C)) {
+t=fn_8004A720(arg0,off,SwapF32p_8004747C(arg0->f2C+0),SwapF32p_8004747C(arg0->f2C+3));
+SetVec4_80031B38((Obj803E63B8 *)&arg0->f40,t,t,t,1.0f);
+} else SetVec4_80031B38((Obj803E63B8 *)&arg0->f40,fn_8004A720(arg0,off,SwapF32p_8004747C(arg0->f2C+0),SwapF32p_8004747C(arg0->f2C+3)),fn_8004A720(arg0,off+1,SwapF32p_8004747C(arg0->f2C+1),SwapF32p_8004747C(arg0->f2C+4)),fn_8004A720(arg0,off+2,SwapF32p_8004747C(arg0->f2C+2),SwapF32p_8004747C(arg0->f2C+5)),1.0f);
 }
 
-f32 fn_8004A720(void *arg0, s32 arg1, f32 farg0, f32 farg1);
-f32 fn_8004A720(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
+f32 fn_8004A720(Obj803E63B8 *arg0, s32 arg1, f32 farg0, f32 farg1);
+f32 fn_8004A720(Obj803E63B8 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
     f32 fn_8039E128(f32);
     Obj803E63B8_f2C *obj;
@@ -222,7 +215,7 @@ f32 fn_8004A720(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     s32 type;
     f32 diff;
 
-    obj = ((void*)((Obj803E63B8 *)arg0)->f2C);
+    obj = ((void*)arg0->f2C);
     raw = obj->f18;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     diff = farg1 - farg0;

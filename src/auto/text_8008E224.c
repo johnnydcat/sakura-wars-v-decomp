@@ -201,7 +201,7 @@ void fn_8009429C(void *,s32 *);
 void fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
 
-extern u8 lbl_8043B210[];
+extern T_lbl_8043B210 lbl_8043B210;
 s32 value[5];
 s32 sp10,spC,sp8;
 s32 state,flags;
@@ -228,7 +228,7 @@ if(obj && --obj->f8==0) fn_8037D0E8(obj,0);
 }
 }
 if(duration<1.0f) duration=1.0f;
-elapsed=arg0->f94+(f32)((T_lbl_8043B210 *)lbl_8043B210)->f0*((T_lbl_8043B210 *)lbl_8043B210)->f44;
+elapsed=arg0->f94+(f32)lbl_8043B210.f0*lbl_8043B210.f44;
 arg0->f94=elapsed;
 duration=arg0->f9C-elapsed/duration;
 if(duration<0.0f) duration=0.0f;
@@ -249,7 +249,7 @@ void fn_8009429C(void *,s32 *);
 void fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
 
-extern u8 lbl_8043B210[];
+extern T_lbl_8043B210 lbl_8043B210;
 s32 temp[5],zero0,zero2;
 f32 duration,target,delta,rate,current,elapsed,ticks;
 s32 state,done;
@@ -278,8 +278,8 @@ if(duration<1.0f) duration=1.0f;
 done=0;
 target=arg0->f38;
 current=arg0->f9C;
-ticks=((T_lbl_8043B210 *)lbl_8043B210)->f0;
-rate=((T_lbl_8043B210 *)lbl_8043B210)->f44;
+ticks=lbl_8043B210.f0;
+rate=lbl_8043B210.f44;
 delta=ticks*rate;
 elapsed=arg0->f94+delta;
 arg0->f94=elapsed;

@@ -1,6 +1,16 @@
 /* Functions from 0x80047A64 to 0x80047CB0, a part of text_8000B5C4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/Obj803E5180.h"
+/* Obj803E61F8: vtable lbl_803E61F8 (auto/text_80047A64.c); ctor/dtor fn_80047A64, fn_80047AB4; alloc size 0x40; base Obj803E5180 (as in cls/Obj803E5180.h; member types as this unit uses them) */
+typedef struct Obj803E61F8 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x24];
+    void *f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+} Obj803E61F8;
 /* structs of this unit (struct conversion, hgen) */
 /* S_SetScaledVec80047B9C_80047A64: first parameter of SetScaledVec80047B9C */
 #define S_SetScaledVec80047B9C_80047A64_MEMBERS \
@@ -117,13 +127,13 @@ void fn_80047B8C(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
-void fn_80047B9C(void *arg0) {
+void fn_80047B9C(Obj803E61F8 *arg0) {
 f32 fn_80022DB8(void *,u32);
 u32 raw;
 f32 t;
-raw=((T_SetScaledVec80047B9C_src *)((Obj803E61F8 *)arg0)->f2C)->fC;
+raw=((T_SetScaledVec80047B9C_src *)arg0->f2C)->fC;
 t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
-SetScaledVec80047B9C(arg0,((Obj803E61F8 *)arg0)->f2C,t);
+SetScaledVec80047B9C((S_SetScaledVec80047B9C_80047A64 *)arg0,arg0->f2C,t);
 }
 
 void fn_80047C50(Obj803E61F8 *arg0) {
@@ -138,7 +148,7 @@ void fn_80047C90(Obj803E61F8 *arg0, s32 arg1) {
     M2C_UNK fn_8039E3D0(s32, s32, void *);
 
     if (arg0->f0 & 0x10000000) {
-        fn_8039E3D0(arg1, arg1, (char *) arg0 + 0x30);
+        fn_8039E3D0(arg1, arg1, (char *)&arg0->f30);
     }
 }
 
