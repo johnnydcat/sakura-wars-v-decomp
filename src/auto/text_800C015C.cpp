@@ -34,7 +34,8 @@ typedef struct Obj803EC960 { Obj803EC960_MEMBERS } Obj803EC960;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 #define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
+    u32 f0; \
+    u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 extern void *lbl_803EC960[];
@@ -49,7 +50,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 static inline void ColorVertex_Set(ColorVertex *p,f32 x,f32 y,f32 z,u32 color) { p->x=x; p->y=y; p->z=z; p->color=color; }
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 M2C_UNK fn_80017884(void *);
 
@@ -111,7 +112,7 @@ void fn_800C0204(void) {
 
 void fn_800C0208(Obj803EC960 *arg0) {
 u32 __cvt_fp2unsigned(f32);
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 s32 state;
 u32 value,delta;
@@ -127,7 +128,7 @@ arg0->f7C=0;
 arg0->f8C=0.0f;
 arg0->f38=state+1;
 case 1:
-time=arg0->f8C+arg0->f60*((f32)(u32)lbl_8043B210[0]*((T_lbl_8043B210 *)lbl_8043B210)->f44);
+time=arg0->f8C+arg0->f60*((f32)lbl_8043B210.f0*lbl_8043B210.f44);
 arg0->f8C=time;
 if(time<arg0->f80) {
 value=__cvt_fp2unsigned(255.0f*(time/arg0->f80));

@@ -62,7 +62,7 @@ struct Obj803FA14C_f8C { Obj803FA14C_f8C_MEMBERS };
     s32 f10; \
     u8 p14[0x4C]; \
     struct T_lbl_8056FFBC_f60 *f60; \
-    u8 p64[0x4]; \
+    u8 f64[0x4]; /* an embedded object (its first word) */ \
     void *f68;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define Obj803FA14C_f46C_MEMBERS \
@@ -386,7 +386,7 @@ M2C_UNK fn_80100944(Obj803FA0F0 *arg0, Obj803FA14C *arg1, s32 arg2, s32 arg3, s3
     i = 0;
     var_r30 = 0;
     while (i < 7) {
-        temp_r3_2 = (void *) fn_8019F2E8((s32)lbl_8056FFBC + 0x64, i + 1, 0);
+        temp_r3_2 = (void *) fn_8019F2E8((s32)lbl_8056FFBC->f64, i + 1, 0);
         if (temp_r3_2 == NULL || !(temp_r3_2->fA4 & 0x01000000) || (temp_r3_2->fAC & 8)) {
             *(f32 *) ((u8 *) arg0 + var_r30 + 0x8C) = minusone;
         } else {
@@ -430,7 +430,7 @@ void fn_80100B30(void *arg0) {
     i = 0;
     do {
         if (!(p->f8C < x)) {
-            obj = (void *) fn_8019F2E8((s32)lbl_8056FFBC + 0x64, i + 1, 0);
+            obj = (void *) fn_8019F2E8((s32)lbl_8056FFBC->f64, i + 1, 0);
             if (obj != NULL) {
                 obj->fBC = p->f88;
                 obj->fC0 = p->f8C;
@@ -480,7 +480,7 @@ p=(T_fn_80100C9C_p *)arg0;
 one=lbl_8057257C;
 for(i=0;i<7;i++,p = (T_fn_80100C9C_p *)(p->f10)){
 if(!(p->f8C<zero)){
-obj=(void *)fn_8019F2E8((s32)lbl_8056FFBC+0x64,i+1,0);
+obj=(void *)fn_8019F2E8((s32)lbl_8056FFBC->f64,i+1,0);
 if(obj){
 f32 dy=arg0->fFC;
 f32 x=obj->fBC+zero;

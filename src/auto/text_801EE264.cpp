@@ -33,6 +33,7 @@ typedef struct Obj80408A00 {
     s32 f64;
 } Obj80408A00;
 #include "cls/Obj803EC2F0.h"
+typedef struct StrPool_803C6B18 { u8 s0[2]; u8 s2[19]; u8 s15[38]; u8 s3B[28]; u8 s57[33]; u8 s78[6]; u8 s7E[7]; u8 s85[7]; u8 s8C[5]; u8 s91[5]; u8 s96[5]; u8 s9B[5]; u8 sA0[5]; u8 sA5[9]; u8 sAE[7]; u8 sB5[8]; u8 sBD[14]; u8 sCB[12]; u8 sD7[9]; u8 sE0[6]; u8 sE6[11]; u8 sF1[10]; u8 sFB[7]; u8 s102[7]; u8 s109[10]; u8 s113[11]; u8 s11E[13]; u8 s12B[14]; u8 s139[5]; u8 s13E[10]; } StrPool_803C6B18;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj80408A00_f38 Obj80408A00_f38;
 typedef struct Obj80408A00_f3C Obj80408A00_f3C;
@@ -49,7 +50,7 @@ struct Obj80408A00_f3C { Obj80408A00_f3C_MEMBERS };
     s32 f8;
 struct T_fn_801EE7A8_p { T_fn_801EE7A8_p_MEMBERS };
 
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 
@@ -204,7 +205,7 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  strncpy(path,fn_800119B4()->fC,256);
  end=strlen((char*)fn_800119B4()->fC);
  buf=path;
- if((s32)M2C_FIELD(end+(s32)buf,u8*,-1)!='\\') strcat(buf,lbl_803C6B18);
+ if((s32)M2C_FIELD(end+(s32)buf,u8*,-1)!='\\') strcat(buf,lbl_803C6B18.s0);
  strcat(path,(void*)lbl_80408988[arg0->f44]);
  handle=fn_8000D848(path,2); size=fn_8000D860(handle);
  p=(Obj803EC2F0 *)fn_8001167C(size,0); arg0->f64=(s32)p;
@@ -212,9 +213,9 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  fn_8000D858(handle,(s32)p,size); fn_8000D850(handle);
  }else{
  p=(Obj803EC2F0 *)fn_8001787C(0x168);
- if((s32)p) p=(Obj803EC2F0 *)fn_800AEEC0((s32)p,arg0,lbl_803C6B18+2,(s32)lbl_80408988[arg0->f44],1,0,0);
+ if((s32)p) p=(Obj803EC2F0 *)fn_800AEEC0((s32)p,arg0,lbl_803C6B18.s2,(s32)lbl_80408988[arg0->f44],1,0,0);
  arg0->f38=(Obj80408A00_f38 *)p;
- if(!p){fn_800179FC(arg0,lbl_803C6B18+0x15);arg0->f50=-1;break;}
+ if(!p){fn_800179FC(arg0,lbl_803C6B18.s15);arg0->f50=-1;break;}
  }
  arg0->f50=1;break;
  case 1:
@@ -241,7 +242,7 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  }
  if(arg0->f3C->f0==0x4748534C){
  fn_803AD27C((void *)&arg0->f48,((s32)arg0->f3C));fn_803AD31C((void *)&arg0->f48,((s32)arg0->f3C));
- }else{arg0->f50=-1;fn_800179FC(arg0,lbl_803C6B18+0x3B);}
+ }else{arg0->f50=-1;fn_800179FC(arg0,lbl_803C6B18.s3B);}
  p=(Obj803EC2F0 *)fn_80010E2C(fn_801EEF38((s32)arg0),0);arg0->f40=(s32)p;
  if(!p) goto error;
  for(i=0;i<(s32)fn_801EEF38((s32)arg0);i++) (arg0)->f40_1[i]=0;
@@ -249,7 +250,7 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  case 2: if(fn_801E6190(arg0->f34)) arg0->f50=3;break;
  }
  return;
- error:arg0->f50=-1;fn_800179FC(arg0,lbl_803C6B18+0x57);
+ error:arg0->f50=-1;fn_800179FC(arg0,lbl_803C6B18.s57);
 }
 #pragma pop
 
@@ -263,7 +264,7 @@ u32 fn_801EFBF8(S801EE7A8 *, Word *);
 M2C_UNK fn_8037D0E8(void *,s32);
 void *fn_803ACD98(void **, char *, s32, s32);
 s32 strlen(const char *);
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 Word root, year, month, item;
 Word t1,t2,t3,t4,t5,t6,t7,t8,copy,t9,t10,t11,t12,t13,t14;
 s32 count;
@@ -282,13 +283,13 @@ if(arg2>=90)arg2=90;
 t1.v=fn_803AD5E0((s32)arg0+0x48,0); root=t1;
 t2.v=fn_803AD5E0((s32)&root,0); year=t2;
 n=0;
-while(t4.v=fn_803ADAB8(&year.v,lbl_803C6B18+0x78), y!=t4.i.lo){
+while(t4.v=fn_803ADAB8(&year.v,lbl_803C6B18.s78), y!=t4.i.lo){
 t3.v=fn_803AD7F8(&year.v); n++; year=t3;
 if(n==fn_803AD4A0(&root.v)) return -1;
 }
 t5.v=fn_803AD5E0((s32)&year,0); month=t5;
 n=0;
-while(t7.v=fn_803ADAB8(&month.v,lbl_803C6B18+0x7E), arg2!=t7.i.lo){
+while(t7.v=fn_803ADAB8(&month.v,lbl_803C6B18.s7E), arg2!=t7.i.lo){
 t6.v=fn_803AD7F8(&month.v); n++; month=t6;
 if(n==fn_803AD4A0(&year.v)) return -1;
 }
@@ -299,13 +300,13 @@ for(i=0;i<count;i++){
 t8.v=fn_803AD5E0((s32)&month,i); item=t8; copy=t8;
 if(fn_801EFBF8(arg0,&copy)){
 y=0; n=0;
-t9.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x85);
-if(t9.i.lo<=arg3){t10.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x8C);if(t10.i.lo>=arg3)n=1;}
-if(n){t11.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);if(t11.i.lo>prio)y=1;}
+t9.v=fn_803ADAB8(&item.v,lbl_803C6B18.s85);
+if(t9.i.lo<=arg3){t10.v=fn_803ADAB8(&item.v,lbl_803C6B18.s8C);if(t10.i.lo>=arg3)n=1;}
+if(n){t11.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);if(t11.i.lo>prio)y=1;}
 if(y){
-t12.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x96); result=t12.i.lo;
-t13.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91); prio=t13.i.lo;
-t14.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x9B); y=t14.i.lo;
+t12.v=fn_803ADAB8(&item.v,lbl_803C6B18.s96); result=t12.i.lo;
+t13.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91); prio=t13.i.lo;
+t14.v=fn_803ADAB8(&item.v,lbl_803C6B18.s9B); y=t14.i.lo;
 p=(T_fn_801EE7A8_p *)(*arg1);
 if(p && (p->f8-=1)==0) fn_8037D0E8(p,0);
 if(y && *(char *)y){
@@ -327,7 +328,7 @@ u32 fn_801EEAF0(void *arg0, void **arg1) {
     u64 fn_801EFA84(void *, void **);
     M2C_UNK fn_8037D0E8(void *, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
@@ -347,7 +348,7 @@ u32 fn_801EEAF0(void *arg0, void **arg1) {
             fn_8037D0E8(p, 0);
         }
     }
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xA0);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sA0);
     return t2.i.lo;
 }
 
@@ -358,14 +359,14 @@ u32 fn_801EEB88(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xA5);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sA5);
     return t2.i.lo;
 }
 
@@ -376,14 +377,14 @@ u32 fn_801EEBE0(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xAE);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sAE);
     return t2.i.lo;
 }
 
@@ -394,14 +395,14 @@ u32 fn_801EEC38(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xB5);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sB5);
     return t2.i.lo;
 }
 
@@ -412,14 +413,14 @@ u32 fn_801EEC90(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xBD);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sBD);
     return t2.i.lo;
 }
 
@@ -430,14 +431,14 @@ u32 fn_801EECE8(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xCB);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sCB);
     return t2.i.lo;
 }
 
@@ -449,7 +450,7 @@ u32 fn_801EED40(s32 arg0) {
     u64 fn_803AD5E0(s32, s32);
     s32 fn_803ADA40(u64 *);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
@@ -459,7 +460,7 @@ u32 fn_801EED40(s32 arg0) {
     if (fn_803ADA40(&x.v) != 0xB) {
         return -1;
     }
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xD7);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sD7);
     return t2.i.lo;
 }
 
@@ -471,7 +472,7 @@ s32 fn_801EEDB0(s32 arg0, s32 arg1) {
     u64 fn_803AD5E0(s32, s32);
     s32 fn_803ADB7C(u64 *, void *);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
@@ -483,16 +484,16 @@ s32 fn_801EEDB0(s32 arg0, s32 arg1) {
     result = t1.i.lo;
     switch (arg1) {
     case 0:
-        if (fn_803ADB7C(&x.v, lbl_803C6B18 + 0xE0) != 0) {
-            t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xE0);
+        if (fn_803ADB7C(&x.v, lbl_803C6B18.sE0) != 0) {
+            t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sE0);
             result = t2.i.lo;
         } else {
             result = 0;
         }
         break;
     case 1:
-        if (fn_803ADB7C(&x.v, lbl_803C6B18 + 0xE6) != 0) {
-            t3.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xE6);
+        if (fn_803ADB7C(&x.v, lbl_803C6B18.sE6) != 0) {
+            t3.v = fn_803ADAB8(&x.v, lbl_803C6B18.sE6);
             result = t3.i.lo;
         } else {
             result = -1;
@@ -509,14 +510,14 @@ u32 fn_801EEE80(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xF1);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sF1);
     return t2.i.lo;
 }
 
@@ -527,14 +528,14 @@ s32 fn_801EEED8(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0xFB);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.sFB);
     return t2.i.lo != 0;
 }
 
@@ -545,14 +546,14 @@ u32 fn_801EEF38(s32 arg0) {
     } Word;
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word x;
     Word t1;
     Word t2;
 
     t1.v = fn_803AD5E0(arg0 + 0x48, 0);
     x = t1;
-    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18 + 0x102);
+    t2.v = fn_803ADAB8(&x.v, lbl_803C6B18.s102);
     return t2.i.lo;
 }
 
@@ -561,19 +562,19 @@ typedef union { u64 v; struct { s32 hi; u32 lo; } i; } Word;
 u64 fn_801EFA84(void *, void **);
 M2C_UNK fn_8037D0E8(void *, s32);
 u64 fn_803ADAB8(u64 *, void *);
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 extern void *lbl_8056FC10;
 Word x, t1, t2;
 void *ref;
 T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
 s32 key;
-key=(s32)(lbl_803C6B18+265);
+key=(s32)(lbl_803C6B18.s109);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f54;
-key=(s32)(lbl_803C6B18+275);
+key=(s32)(lbl_803C6B18.s113);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f58;
-key=(s32)(lbl_803C6B18+286);
+key=(s32)(lbl_803C6B18.s11E);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f5C;
-key=(s32)(lbl_803C6B18+299);
+key=(s32)(lbl_803C6B18.s12B);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f60;
 if (!(void*)arg0->f40) return 0;
 if(p) p->f8 += 1;
@@ -582,7 +583,7 @@ t1.v=fn_801EFA84(arg0,&ref);
 x=t1;
 p=(T_fn_801EE7A8_p *)ref;
 if(p && (p->f8-=1)==0) fn_8037D0E8(p,0);
-t2.v=fn_803ADAB8(&x.v,lbl_803C6B18+0x96);
+t2.v=fn_803ADAB8(&x.v,lbl_803C6B18.s96);
 return arg0->f40_1[t2.i.lo];
 }
 
@@ -601,19 +602,19 @@ typedef union { u64 v; struct { s32 hi; u32 lo; } i; } Word;
 u64 fn_801EFA84(void *, void **);
 M2C_UNK fn_8037D0E8(void *, s32);
 u64 fn_803ADAB8(u64 *, void *);
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 extern void *lbl_8056FC10;
 Word x, t1, t2;
 void *ref;
 T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
 s32 key;
-key=(s32)(lbl_803C6B18+265);
+key=(s32)(lbl_803C6B18.s109);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f54>100) arg0->f54=100; return; }
-key=(s32)(lbl_803C6B18+275);
+key=(s32)(lbl_803C6B18.s113);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f58>100) arg0->f58=100; return; }
-key=(s32)(lbl_803C6B18+286);
+key=(s32)(lbl_803C6B18.s11E);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f5C>100) arg0->f5C=100; return; }
-key=(s32)(lbl_803C6B18+299);
+key=(s32)(lbl_803C6B18.s12B);
 if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f60>100) arg0->f60=100; return; }
 if(p) p->f8 += 1;
 ref=p;
@@ -621,7 +622,7 @@ t1.v=fn_801EFA84(arg0,&ref);
 x=t1;
 p=(T_fn_801EE7A8_p *)ref;
 if(p && (p->f8-=1)==0) fn_8037D0E8(p,0);
-t2.v=fn_803ADAB8(&x.v,lbl_803C6B18+0x96);
+t2.v=fn_803ADAB8(&x.v,lbl_803C6B18.s96);
 arg0->f40_1[t2.i.lo]++;
 }
 
@@ -634,7 +635,7 @@ u64 fn_801EF9A0(s32, s32);
 u32 fn_801EFBF8(S801EE7A8 *, Word *);
 s32 fn_801F0184(s32, s32, s32);
 M2C_UNK fn_801E7B1C(s32, s32, s32);
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 Word list, group, item, best;
 Word t1,t2,t3,t4,t5,t6,copy,t7,t8,t9,t10;
 s32 ok, better, inRange;
@@ -653,13 +654,13 @@ found=0;
 for(j=0;j<fn_803AD4A0(&group.v);j++){
 t3.v=fn_803AD5E0((s32)&group,j); item=t3;
 ok=0; better=0; inRange=0;
-t4.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x85);
+t4.v=fn_803ADAB8(&item.v,lbl_803C6B18.s85);
 if(t4.i.lo<=arg2){
-t5.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x8C);
+t5.v=fn_803ADAB8(&item.v,lbl_803C6B18.s8C);
 if(t5.i.lo>=arg2) inRange=1;
 }
 if(inRange){
-t6.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);
+t6.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);
 if(t6.i.lo>bestPrio) better=1;
 }
 if(better){
@@ -667,7 +668,7 @@ copy=item;
 if(fn_801EFBF8(arg0,&copy)==1) ok=1;
 }
 if(ok){
-t7.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);
+t7.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);
 bestPrio=t7.i.lo;
 found=1;
 best=item;
@@ -675,13 +676,13 @@ best=item;
 }
 go=0;
 if(found){
-t8.v=fn_803ADAB8(&best.v,lbl_803C6B18+0xA0);
+t8.v=fn_803ADAB8(&best.v,lbl_803C6B18.sA0);
 if(t8.i.lo==2) go=1;
 }
 if(go){
-t9.v=fn_803ADAB8(&group.v,lbl_803C6B18+0x7E);
+t9.v=fn_803ADAB8(&group.v,lbl_803C6B18.s7E);
 id=fn_801F0184((s32)arg0,arg1,t9.i.lo);
-t10.v=fn_803ADAB8(&best.v,lbl_803C6B18+0x139);
+t10.v=fn_803ADAB8(&best.v,lbl_803C6B18.s139);
 fn_801E7B1C(arg0->f34,t10.i.lo,id);
 }
 }
@@ -697,7 +698,7 @@ u64 fn_801EF9A0(s32,s32);
 s32 fn_801F0184(s32,s32,s32);
 M2C_UNK fn_800A6B68(Variant *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 Variant v;
 Word list,group,item,best;
 Word t1,t2,t3,t4,t5,t6,t7,copy,t8,t9;
@@ -717,20 +718,20 @@ t1.v=fn_801EF9A0((s32)arg0,4);list=t1;
 for(i=0;i<fn_803AD4A0(&list.v);i++){
 t2.v=fn_803AD5E0((s32)&list,i);group=t2;
 bestPrio=-1;found=0;
-t3.v=fn_803ADAB8(&group.v,lbl_803C6B18+0x7E);
+t3.v=fn_803ADAB8(&group.v,lbl_803C6B18.s7E);
 id=fn_801F0184((s32)arg0,4,t3.i.lo);
 if(id!=0x1F6 && id!=0x1F7)continue;
 {
 for(j=0;j<fn_803AD4A0(&group.v);j++){
 t4.v=fn_803AD5E0((s32)&group,j);item=t4;
 ok=0;better=0;inRange=0;
-t5.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x85);
-if(t5.i.lo<=arg1){t6.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x8C);if(t6.i.lo>=arg1)inRange=1;}
-if(inRange){t7.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);if(t7.i.lo>bestPrio)better=1;}
+t5.v=fn_803ADAB8(&item.v,lbl_803C6B18.s85);
+if(t5.i.lo<=arg1){t6.v=fn_803ADAB8(&item.v,lbl_803C6B18.s8C);if(t6.i.lo>=arg1)inRange=1;}
+if(inRange){t7.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);if(t7.i.lo>bestPrio)better=1;}
 if(better){copy=item;if(fn_801EFBF8(arg0, &copy)==1)ok=1;}
-if(ok){t8.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);bestPrio=t8.i.lo;found=1;best=item;}
+if(ok){t8.v=fn_803ADAB8(&item.v,lbl_803C6B18.s91);bestPrio=t8.i.lo;found=1;best=item;}
 }
-if(found){t9.v=fn_803ADAB8(&best.v,lbl_803C6B18+0x139);
+if(found){t9.v=fn_803ADAB8(&best.v,lbl_803C6B18.s139);
 kind=t9.i.lo;
 if(id==0x1F6 && kind==10)flags|=1;
 if(id==0x1F7 && kind==11)flags|=2;
@@ -761,7 +762,7 @@ u64 fn_801EF9A0(s32 arg0, s32 arg1) {
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803ADAB8(u64 *, void *);
     s32 fn_803AD4A0(u64 *);
-    extern u8 lbl_803C6B18[];
+    extern StrPool_803C6B18 lbl_803C6B18;
     Word list;
     Word item;
     Word result;
@@ -778,7 +779,7 @@ u64 fn_801EF9A0(s32 arg0, s32 arg1) {
     for (i = 0; i < fn_803AD4A0(&list.v); i++) {
         t2.v = fn_803AD5E0((s32) &list, i);
         item = t2;
-        t3.v = fn_803ADAB8(&item.v, lbl_803C6B18 + 0x78);
+        t3.v = fn_803ADAB8(&item.v, lbl_803C6B18.s78);
         if (arg1 + 1 == t3.i.lo) {
             return item.v;
         }
@@ -793,7 +794,7 @@ u64 fn_803AD5E0(s32,s32);
 u64 fn_803ADAB8(u64 *,void *);
 s32 fn_803AD4A0(u64 *);
 s32 strcmp(s32,s32);
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 extern void *lbl_8056FC10;
 Word list, group, entries, item, result;
 Word t1,t2,t3,t4,t5;
@@ -807,7 +808,7 @@ for(j=0;j<fn_803AD4A0(&group.v);j++){
 t3.v=fn_803AD5E0((s32)&group,j);entries=t3;
 for(k=0;k<fn_803AD4A0(&entries.v);k++){
 t4.v=fn_803AD5E0((s32)&entries,k);item=t4;
-t5.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x9B);
+t5.v=fn_803ADAB8(&item.v,lbl_803C6B18.s9B);
 str=*arg1 ? (s32)*arg1+0xC : (s32)lbl_8056FC10;
 if(StringEquals(t5.i.lo,str)) return item.v;
 }}}
@@ -821,7 +822,7 @@ u64 fn_803ADAB8(u64 *,void *);
 M2C_UNK fn_800A6B68(Variant *,s32,s32);
 M2C_UNK fn_8009AE54(s32,Variant *);
 M2C_UNK fn_8037D0E8(void *,s32);
-extern u8 lbl_803C6B18[];
+extern StrPool_803C6B18 lbl_803C6B18;
 Variant v,v0,v1,v2;
 Word w1,t1,w2,t2,w3,t3,w4,t4,entry;
 s32 major,i,val,cond,operand,mode;
@@ -832,7 +833,7 @@ v.value.i=0;
 v.type=0;
 result=1;
 i=0;
-while(entry.v=fn_803ADAB8((u64 *)arg1,lbl_803C6B18+0x13E),i<entry.i.lo){
+while(entry.v=fn_803ADAB8((u64 *)arg1,lbl_803C6B18.s13E),i<entry.i.lo){
 t1.v=fn_803AD5E0((s32)arg1,i*4);
 w1.v=fn_803AD394(&t1);
 val=w1.i.lo;
@@ -938,36 +939,6 @@ __declspec(section ".rodata") unsigned char lbl_803C6AD8[16] = "AM_EVENT_18.BIN"
 __declspec(section ".rodata") unsigned char lbl_803C6AE8[16] = "AM_EVENT_19.BIN";
 __declspec(section ".rodata") unsigned char lbl_803C6AF8[16] = "AM_EVENT_20.BIN";
 __declspec(section ".rodata") unsigned char lbl_803C6B08[16] = "AM_EVENT_99.BIN";
-__declspec(section ".rodata") u8 lbl_803C6B18[328] = 
-    "\\\0"
-    "def+ADV/MOVE/EVENT\0"
-    "[AMV] AMEvent Error (_PHASE_LOAD_TAG)\0"
-    "[AMV] EVENT  ...CHUNK ERROR\0"
-    "[AMV] EVENT  GnkHeapAlloc Failed\0"
-    "nArea\0"
-    "nPlace\0"
-    "nStart\0"
-    "nEnd\0"
-    "nPri\0"
-    "nEve\0"
-    "sMod\0"
-    "nTag\0"
-    "nMapType\0"
-    "nBegin\0"
-    "nFinish\0"
-    "sTimeUpModule\0"
-    "nStartPlace\0"
-    "nVersion\0"
-    "nHost\0"
-    "nCompanion\0"
-    "nAreaFlag\0"
-    "bWatch\0"
-    "nEvent\0"
-    "RadioShow\0"
-    "CameraTron\0"
-    "CameraFinish\0"
-    "CameraTheater\0"
-    "nPup\0"
-    "nCon\0\0\0\0\0";
+__declspec(section ".rodata") StrPool_803C6B18 lbl_803C6B18 = { "\134", "def+ADV/MOVE/EVENT", "[AMV] AMEvent Error (_PHASE_LOAD_TAG)", "[AMV] EVENT  ...CHUNK ERROR", "[AMV] EVENT  GnkHeapAlloc Failed", "nArea", "nPlace", "nStart", "nEnd", "nPri", "nEve", "sMod", "nTag", "nMapType", "nBegin", "nFinish", "sTimeUpModule", "nStartPlace", "nVersion", "nHost", "nCompanion", "nAreaFlag", "bWatch", "nEvent", "RadioShow", "CameraTron", "CameraFinish", "CameraTheater", "nPup", "nCon\000\000\000\000\000" };
 
 } /* extern "C" */

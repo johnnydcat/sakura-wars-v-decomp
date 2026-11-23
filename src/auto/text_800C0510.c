@@ -59,7 +59,8 @@ extern const f32 lbl_80571F4C;
 
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 
-extern M2C_UNK lbl_8043B210[24];
+typedef struct T_lbl_8043B210 { u32 f0; u8 p4[0x40]; f32 f44; } T_lbl_8043B210;
+extern T_lbl_8043B210 lbl_8043B210;
 
 #pragma cplusplus on
 #include "cpp/Obj803DFE00.hpp"
@@ -228,10 +229,6 @@ offset+=0x70;j++;q.x+=step.x;q.y+=step.y;
 arg0->f84=0.0f;fn_800BF56C(arg0);
 }
 
-typedef struct V_fn_800C0A58_lbl_8043B210 {
-    u8 p0[0x44];
-    f32 f44;
-} V_fn_800C0A58_lbl_8043B210;
 typedef struct V_fn_800C0A58_arg0_f80_off {
     u8 p0[0x60];
     s32 f60;
@@ -253,7 +250,7 @@ void fn_800C0A58(Obj803EC9A8 *arg0) {
     off = 0;
     count = 0;
     i = 0;
-    arg0->f84 = arg0->f60 * ((f32) (u32) lbl_8043B210[0] * ((V_fn_800C0A58_lbl_8043B210 *)(&lbl_8043B210))->f44) + arg0->f84;
+    arg0->f84 = arg0->f60 * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44) + arg0->f84;
     while (i < arg0->f7C) {
         f2 = 1.0f - ((arg0->f84 - (f32) i / arg0->f88) / (f32) arg0->f8C);
         f24 = 1.0f - ((arg0->f84 - (f32) (i + 1) / arg0->f88) / (f32) arg0->f8C);

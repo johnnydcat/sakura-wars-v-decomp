@@ -36,7 +36,8 @@ typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct Obj803F76B0_f38 Obj803F76B0_f38;
 typedef struct Obj803F76B0_f50 Obj803F76B0_f50;
 #define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
+    u32 f0; \
+    u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define Obj803F76B0_f38_MEMBERS \
@@ -49,7 +50,8 @@ struct Obj803F76B0_f38 { Obj803F76B0_f38_MEMBERS };
     s32 f48;
 struct Obj803F76B0_f50 { Obj803F76B0_f50_MEMBERS };
 #include "cls/Obj80439668.h"
-extern const char lbl_803BB9F8[];
+typedef struct Str803BB9F8 { char fmt[11]; char name[18]; char def[16]; char nomem[50]; char readerr[41]; } Str803BB9F8;
+extern const Str803BB9F8 lbl_803BB9F8;
 
 extern u8 lbl_803B9758[];
 
@@ -341,15 +343,15 @@ void fn_800E8B40(PotPage *arg0)
         arg0->prev = 0;
       }
       arg0->prev = arg0->cur;
-      snprintf(buf, 0x3F, (char *)lbl_803BB9F8, lbl_803BB9F8 + 0xB, arg0->page);
+      snprintf(buf, 0x3F, (char *)lbl_803BB9F8.fmt, lbl_803BB9F8.name, arg0->page);
     load:
       p = (Obj803DFE00V *)(fn_8001787C(0x168));
       if (p)
-        p = (Obj803DFE00V *)(fn_800AEEC0(p, (s32) arg0, (s32) (lbl_803BB9F8 + 0x1D), (s32) buf, 0, 0, 0));
+        p = (Obj803DFE00V *)(fn_800AEEC0(p, (s32) arg0, (s32) lbl_803BB9F8.def, (s32) buf, 0, 0, 0));
       arg0->cur = p;
       if (p == 0)
       {
-        fn_8000ED4C((char *)lbl_803BB9F8 + 0x2D);
+        fn_8000ED4C((char *)lbl_803BB9F8.nomem);
         break;
       }
       arg0->sub++;
@@ -358,7 +360,7 @@ void fn_800E8B40(PotPage *arg0)
       bits = arg0->cur->f4;
       if (bits & 0x40000000)
       {
-        fn_8000ED4C((char *)lbl_803BB9F8 + 0x5F);
+        fn_8000ED4C((char *)lbl_803BB9F8.readerr);
         arg0->sub = 1;
         if (arg0->cur != 0)
         {
@@ -391,9 +393,9 @@ void fn_800E8B40(PotPage *arg0)
   fn_8000FC28();
   fn_8000FCF8();
   if (arg0->unk3C != 0)
-    fn_8001A7F8((s32) arg0->unk3C, ((f32) ((u32) ((M2C_UNK *)&lbl_8043B210)[0])) * lbl_8043B210.f44);
+    fn_8001A7F8((s32) arg0->unk3C, (f32) lbl_8043B210.f0 * lbl_8043B210.f44);
   if (arg0->unk40 != 0)
-    fn_8001A7F8((s32) arg0->unk40, ((f32) ((u32) ((M2C_UNK *)&lbl_8043B210)[0])) * lbl_8043B210.f44);
+    fn_8001A7F8((s32) arg0->unk40, (f32) lbl_8043B210.f0 * lbl_8043B210.f44);
   fn_8000FC40();
 }
 
@@ -427,6 +429,8 @@ M2C_UNK fn_8001FEC0(s32,s32,s32,s32);
 s32 value;
 Obj803F76B0_f38 *q =(Obj803F76B0_f38 *)(((void *)arg0->f38));
 Obj803E50A0 *p =q->f44;
+    Obj803F76B0_f50 *self;
+    Obj803F76B0_f50 *obj;
 if(!p || q->f48<=4) value=0;
 else value=p->f10;
 DelObj4 *owned=arg0->f40;
@@ -436,12 +440,14 @@ if(p) p=(Obj803E50A0 *)fn_8001A024(1.0f);
 arg0->f40=(DelObj4 *)p;
 fn_8001AC78(p,value,0,0,0,0);
 if(arg0->f4&1) fn_8001B480(arg0->f40,0,1,2);
-fn_8001FEC0(value,((Obj803F76B0_f50 *)arg0->f54)->f48,100,0);
+    self = (Obj803F76B0_f50 *)arg0->f54;
+fn_8001FEC0(value,self->f48,100,0);
 if(arg0->f50) {
 p=(Obj803E50A0 *)(arg0->f40);
 ((VMotion *)p)->v03(1,1);
 fn_8001B480(arg0->f40,1,1,2);
-fn_8001FEC0(value,((Obj803F76B0_f50 *)arg0->f50)->f48,101,0);
+    obj = (Obj803F76B0_f50 *)arg0->f50;
+fn_8001FEC0(value,obj->f48,101,0);
 }
 arg0->f4|=1;
 }
@@ -455,6 +461,7 @@ void fn_800E9134(Obj803F76B0 *arg0, s32 arg1) {
 }
 
 void fn_800E918C(Obj803F76B0 *arg0) {
+    VObj4 *self;
     fn_8001B480((s32)arg0->f3C, 1, 1, 1);
     fn_8001B480((s32)arg0->f3C, 2, 1, 1);
     fn_8001B480((s32)arg0->f3C, 2, 2, 1);
@@ -463,7 +470,8 @@ void fn_800E918C(Obj803F76B0 *arg0) {
     fn_8001B480((s32)arg0->f3C, 4, 1, 1);
     fn_8001B480((s32)arg0->f3C, 4, 2, 1);
     fn_8001B480(((s32)arg0->f40), 0, 1, 1);
-    ((VObj4 *)arg0->f40)->v06(1);
+    self = (VObj4 *)arg0->f40;
+    self->v06(1);
     arg0->f34 = 4;
     arg0->f48 = 0x1C;
 }
@@ -471,7 +479,7 @@ void fn_800E918C(Obj803F76B0 *arg0) {
 void *lbl_803F76B0[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800E89E4, (void *)fn_803ABC60, (void *)fn_803ABC64, (void *)fn_800E8B40, (void *)fn_803ABC6C, (void *)fn_800E8F80, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800E8A3C };
 
 /* .rodata 803BB9F8-803BBA80 */
-extern const char lbl_803BB9F8[136] = "%s%02d.htx\0gzr_int_pass_page\0" "def+LONGDAY/POT\0[Ld][Pot][Help] Retry!! A memory is insufficient.\0[Ld][Pot][Help] Retry!! Read error.";
+extern const Str803BB9F8 lbl_803BB9F8 = { "%s%02d.htx", "gzr_int_pass_page", "def+LONGDAY/POT", "[Ld][Pot][Help] Retry!! A memory is insufficient.", "[Ld][Pot][Help] Retry!! Read error." };
 
 s32 lbl_8056FEF8 = 0;
 

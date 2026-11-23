@@ -3,8 +3,6 @@
 #include "cls/Obj803E50C8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80057884_1_0 { u8 p0[0x4]; void*f4; } Vfn_80057884_1_0;
-typedef struct Vfn_80057884_0 { u8 p0[0x4]; void**f4; } Vfn_80057884_0;
 /* R_fn_8001FE80: object returned by fn_8001FE80 (s52) */
 #define R_fn_8001FE80_MEMBERS \
     u8 p0[0x3C]; \
@@ -30,8 +28,11 @@ typedef struct Obj803E6AF8_f28_f30 { Obj803E6AF8_f28_f30_MEMBERS } Obj803E6AF8_f
     s32 f3C;
 typedef struct Obj803E6AF8_f28 { Obj803E6AF8_f28_MEMBERS } Obj803E6AF8_f28;
 /* Obj803E6B38_f2C: object pointed to by Obj803E6B38.f2C (pointee struct, s52) */
+/* KeyTab57: the key table f2C->f0 points to (count, then the key records) */
+typedef struct KeyRec57 { u32 f0; struct Obj803E6B38_f30 *f4; } KeyRec57;
+typedef struct KeyTab57 { u32 count; KeyRec57 **f4; } KeyTab57;
 #define Obj803E6B38_f2C_MEMBERS \
-    u32 *f0; \
+    KeyTab57 *f0; \
     u32 f4; \
     u32 f8;
 typedef struct Obj803E6B38_f2C { Obj803E6B38_f2C_MEMBERS } Obj803E6B38_f2C;
@@ -74,7 +75,7 @@ typedef struct Obj803E6AF8 { Obj803E6AF8_MEMBERS } Obj803E6AF8;
     struct Obj803E6B38_f28 *f28; \
     struct Obj803E6B38_f2C *f2C; \
     struct Obj803E6B38_f30 *f30; \
-    u32 f34; \
+    union { u32 f34; s32 f34_s; }; /* f34_s: the same counter read as signed (kept apart by CSE) */ \
     f32 f38; \
     f32 f3C;
 typedef struct Obj803E6B38 { Obj803E6B38_MEMBERS } Obj803E6B38;
@@ -303,7 +304,7 @@ M2C_UNK fn_80057598(Obj803E6B38 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     fn_80022978(arg0);
     p = arg0->f2C;
     arg0->f4 = lbl_803E6B38;
-    raw = *p->f0;
+    raw = p->f0->count;
     count = (raw << 8) & 0xFF0000;
     count = (count & ~0xFF000000) | (raw << 24);
     count = (count & ~0xFF00) | ((raw >> 8) & 0xFF00);
@@ -357,27 +358,27 @@ void fn_80057704(Obj803E6B38 *arg0) {
     arg0->f3C = fn_80022D94(arg0);
 }
 
-void fn_8005773C(void *arg0, f32 dt) {
+void fn_8005773C(Obj803E6B38 *arg0, f32 dt) {
  M2C_UNK fn_80057884();
  Obj803E6B38_f2C *data;
- if ((((Obj803E6B38 *)arg0)->f0&0x40000000) || (((Obj803E6B38 *)arg0)->f0&0x08000000)) return;
+ if ((arg0->f0&0x40000000) || (arg0->f0&0x08000000)) return;
  {
  u32 start;
  s32 changed;
- start=((Obj803E6B38 *)arg0)->f34; changed=0;
- while(((Obj803E6B38 *)arg0)->f3C>=((Obj803E6B38 *)arg0)->f38) {
- data=((Obj803E6B38 *)arg0)->f2C;
- if(((Obj803E6B38 *)arg0)->f34==SwapU32_80048E44(**(u32**)data)-1) {
- if(!SwapU32_80048E44(data->f4)) {((Obj803E6B38 *)arg0)->f0|=0x08000000;return;}
- ((Obj803E6B38 *)arg0)->f34=0;
- } else ((Obj803E6B38 *)arg0)->f34++;
- ((Obj803E6B38 *)arg0)->f3C-=((Obj803E6B38 *)arg0)->f38;
+ start=arg0->f34_s; changed=0;
+ while(arg0->f3C>=arg0->f38) {
+ data=arg0->f2C;
+ if(arg0->f34==SwapU32_80048E44(data->f0->count)-1) {
+ if(!SwapU32_80048E44(data->f4)) {arg0->f0|=0x08000000;return;}
+ arg0->f34=0;
+ } else arg0->f34++;
+ arg0->f3C-=arg0->f38;
  changed|=fn_80057884(arg0);
- if(start==((Obj803E6B38 *)arg0)->f34&&!changed) {((Obj803E6B38 *)arg0)->f0|=0x40000000;return;}
+ if(start==arg0->f34&&!changed) {arg0->f0|=0x40000000;return;}
  }
- {f32 remaining=((Obj803E6B38 *)arg0)->f38-((Obj803E6B38 *)arg0)->f3C;
- ((Obj803E6B38 *)arg0)->f3C=dt;
- ((Obj803E6B38 *)arg0)->f38=remaining;}
+ {f32 remaining=arg0->f38-arg0->f3C;
+ arg0->f3C=dt;
+ arg0->f38=remaining;}
  }
 }
 
@@ -393,7 +394,7 @@ u32 count2,idx2,id2,frame2;
 Obj803E6AF8_f28_f30 *table2; R_fn_8001FE80 *result2;
 u32 count,idx,id,frame;
 Obj803E6B38_f30 *p; Obj803E6B38_f28 *parent; Obj803E6AF8_f28_f30 *table; R_fn_8001FE80 *result;
-p=((Vfn_80057884_1_0 *)(((Vfn_80057884_0 *)(*(void **)arg0->f2C))->f4[(s32)arg0->f34]))->f4;
+p=arg0->f2C->f0->f4[(s32)arg0->f34]->f4;
 arg0->f30=p;
 raw=p->f0;bits=__lwbrx(&raw,0);
 parent=arg0->f28;

@@ -1,5 +1,6 @@
 /* Functions from 0x8019D048 to 0x8019E8AC, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/S8019E6A8.h"
 #include "cls/Obj80405F50.h"
@@ -7,6 +8,8 @@
 #include "cls/S800951E0.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cpp/Obj80406E20.hpp"
+typedef struct StrPool_803C2878 { char s0[27]; char s1B[20]; char s2F[32]; char s4F[33]; char s70[34]; char s92[43]; char sBD[54]; char sF3[29]; } StrPool_803C2878;
+typedef struct StrPool_803C2668 { char s0[91]; char s5B[66]; char s9D[321]; char s1DE[50]; } StrPool_803C2668;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -506,7 +509,7 @@ void fn_8019D88C(Obj80405F50 *arg0) {
 }
 
 extern void fn_800F0240();
-M2C_UNK fn_8019E148(s32 arg0, s32 arg1);
+Obj80406E20 *fn_8019E148(Obj80406E20 *arg0, s32 arg1);
 void fn_8019E1B0(Obj804060F0 *arg0);
 void fn_8019E22C(Obj804060F0 *arg0);
 void fn_8019E5EC(Obj804060F0 *arg0);
@@ -551,7 +554,7 @@ s32 fn_8019D96C(void) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, s32);
     s32 fn_8039E1C8(s32);
-    extern const char lbl_803C2668[];
+    extern const StrPool_803C2668 lbl_803C2668;
     
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FF68 *lbl_8056FF68;
@@ -572,7 +575,7 @@ s32 fn_8019D96C(void) {
     s32 i;
 
     initial = fn_8000F530();
-    fn_8000ECA8(lbl_803C2668, fn_8000F660(1), initial);
+    fn_8000ECA8(lbl_803C2668.s0, fn_8000F660(1), initial);
     fn_800A6B68(&v, 1, 5);
     if (v.type == 0) {
         value = v.value.i;
@@ -608,13 +611,13 @@ s32 fn_8019D96C(void) {
         entry[0] = used;
         used += (entry[1] + 0x3F) & ~0x3F;
         if (used > lbl_8056FFA4 + lbl_8056FFAC) {
-            message = lbl_803C2668;
+            message = lbl_803C2668.s0;
             fn_8000ED4C((char *)message + 0x26);
             goto fail;
         }
     }
     lbl_8056FFA8 = used;
-    fn_8000ECA8(lbl_803C2668 + 0x5B);
+    fn_8000ECA8(lbl_803C2668.s5B);
     return 1;
 fail:
     fn_8000ECA8(message + 0x73);
@@ -642,7 +645,7 @@ s32 fn_8019DBA8(s32 arg0) {
  s32 fn_8000F1B8();
  void *fn_8000D760(s32);
  s32 fn_8037D1B4(void*,s32,s32,s32);
- extern const char lbl_803C2668[];
+ extern const StrPool_803C2668 lbl_803C2668;
  
  extern T_lbl_8056FF68 *lbl_8056FF68;
  extern s32 lbl_8056FF6C;
@@ -669,10 +672,10 @@ s32 fn_8019DBA8(s32 arg0) {
   if(r->size!=0) addr=used;
   r->addr=addr;
   used+=(r->size+0x3F)&~0x3F;
-  if(used>lbl_8056FFA4+lbl_8056FFAC) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
+  if(used>lbl_8056FFA4+lbl_8056FFAC) { fn_8000ED4C((char *)lbl_803C2668.s9D); goto fail; }
  }
  if(fn_8000F1B8()!=0) {
-  const char *str=lbl_803C2668;
+  const char *str=lbl_803C2668.s0;
   fn_8000ECA8(str+0xCE);
   fn_8000ECA8(str+0xF3,lbl_8056FFAC);
   fn_8000ECA8(str+0x101,used-lbl_8056FFA4);
@@ -736,7 +739,7 @@ void fn_8019DFC4(s32 arg0) {
 s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C(void *);
-    extern const char lbl_803C2668[];
+    extern const StrPool_803C2668 lbl_803C2668;
     extern s32 *lbl_8056FF90;
     u32 sum;
     s32 i;
@@ -748,7 +751,7 @@ s32 fn_8019DFF8(void) {
         sum += lbl_804060D0.c[i];
     }
     if (sum > lbl_804060D0.b) {
-        fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
+        fn_8000ED4C((char *)lbl_803C2668.s1DE);
         return 0;
     }
     fn_8008F54C(&lbl_804060D0);
@@ -762,7 +765,7 @@ void *fn_8019E080(Obj804060F0 *arg0, s32 arg1, s32 arg2) {
     void *fn_800B9868(void *, s32, s32);
     M2C_UNK fn_8000ECA8(const char *, ...);
     
-    extern const char lbl_803C2878[];
+    extern const StrPool_803C2878 lbl_803C2878;
     extern s32 lbl_8056FFB0;
     void *p;
 
@@ -783,31 +786,31 @@ void *fn_8019E080(Obj804060F0 *arg0, s32 arg1, s32 arg2) {
     arg0->f54 = -1;
     arg0->f5C = 0;
     fn_8037EEDC(&arg0->f60, 0, 0x18);
-    fn_8000ECA8(lbl_803C2878);
+    fn_8000ECA8(lbl_803C2878.s0);
     return arg0;
 }
 
-M2C_UNK fn_8019E148(s32 arg0, s32 arg1) {
+Obj80406E20 *fn_8019E148(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        fn_8019A2F0(&arg0->f34, 0);
+        fn_80017824(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            fn_80017884(arg0);
         }
     }
     return arg0;
 }
 
 void fn_8019E1B0(Obj804060F0 *arg0) {
-    extern const char lbl_803C2878[];
+    extern const StrPool_803C2878 lbl_803C2878;
     extern s32 lbl_8056FFB0;
     Obj803DFE00V *owned;
 
-    fn_8000ECA8(lbl_803C2878 + 0x1B);
+    fn_8000ECA8(lbl_803C2878.s1B);
     owned = ((Obj803DFE00V *)arg0->f48);
     if (owned != NULL) {
         delete owned;
@@ -820,7 +823,7 @@ void fn_8019E1B0(Obj804060F0 *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_8019E22C(Obj804060F0 *arg0) {
 
-extern const char lbl_803C2878[];
+extern const StrPool_803C2878 lbl_803C2878;
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 void *fn_80094540(void*,u32,s32*,s32*,s32*,s32*);
 M2C_UNK fn_8009442C(void*,u32,s32*,f32*);
@@ -876,7 +879,7 @@ if(mode==1)goto show;
 goto finish;
 play: {
 resource=fn_8020923C();
-if(!resource){fn_8000ED4C((char*)lbl_803C2878+0x2F);goto finish;}
+if(!resource){fn_8000ED4C((char *)lbl_803C2878.s2F);goto finish;}
 fn_800BC29C(((s32)arg0->f48),resource,0);
 list=arg0->f64;
 fn_800B9C4C(((s32)arg0->f48));
@@ -889,7 +892,7 @@ rate=(lbl_8056FFC8->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : lbl_8056FFC8->f50;
 fn_800BB284(((s32)arg0->f48),1,arg0->f6C,rate);
 }
 goto playing;
-}else {fn_8000ED4C((char*)lbl_803C2878+0x4F,index);goto finish;}
+}else {fn_8000ED4C((char *)lbl_803C2878.s4F,index);goto finish;}
 playing:
 arg0->f4|=1;
 goto finish;
@@ -912,7 +915,7 @@ entry=(T_fn_8019E22C_entry *)(fn_80094540(task,0x10001000,&sp14,&sp10,&spC,&sp8)
 arg0->f5C=entry;
 fn_800951E0(task,entry);
 arg0->f4|=4;
-}else fn_8000ED4C((char*)lbl_803C2878+0x4F,index2);
+}else fn_8000ED4C((char *)lbl_803C2878.s4F,index2);
 goto finish;
 }
 }else if((((s32)arg0->f4)&4) && (arg0->f5C->f40&0x20)){
@@ -957,40 +960,40 @@ void fn_8019E6A8(Obj804060F0 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void *fn_80095D1C(M2C_UNK);
     void fn_8019E820(Obj804060F0 *);
-    extern const char lbl_803C2878[];
+    extern const StrPool_803C2878 lbl_803C2878;
 
     if (((Vfn_8019E6A8_0 *)(fn_80095D1C(0x1000)))->f4 & 0x40) {
         fn_8019E820(arg0);
     } else {
         arg0->f4 |= 8;
-        fn_8000ECA8(lbl_803C2878 + 0x70);
+        fn_8000ECA8(lbl_803C2878.s70);
     }
 }
 
 void fn_8019E710(Obj804060F0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    extern const char lbl_803C2878[];
+    extern const StrPool_803C2878 lbl_803C2878;
 
     arg0->f64 = arg1;
     arg0->f68 = arg2;
     arg0->f60 = 0;
     arg0->f6C = 0.0f;
     arg0->f4 |= 2;
-    fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
+    fn_8000ECA8(lbl_803C2878.s92, arg2);
 }
 
 void fn_8019E74C(Obj804060F0 *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_8037EDD0(s32, s32, M2C_UNK);
     s32 fn_8019E7C8(Obj804060F0 *arg0, s32 arg1);
-    extern const char lbl_803C2878[];
+    extern const StrPool_803C2878 lbl_803C2878;
 
     fn_8037EDD0((s32) arg0 + 0x60, arg1, 0x18);
     if (fn_8019E7C8(arg0, arg0->f70) == 0) {
         arg0->f4 |= 2;
     }
     arg0->f4 &= ~0x08000000;
-    fn_8000ECA8(lbl_803C2878 + 0xBD, arg0->f60, arg0->f68);
+    fn_8000ECA8(lbl_803C2878.sBD, arg0->f60, arg0->f68);
 }
 
 s32 fn_8019E7C8(Obj804060F0 *arg0, s32 arg1);
@@ -1013,7 +1016,7 @@ void fn_8019E820(Obj804060F0 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_800943B0(void *, s32, s32 *);
     void *fn_80095D1C(M2C_UNK);
-    extern const char lbl_803C2878[];
+    extern const StrPool_803C2878 lbl_803C2878;
     s32 sp8;
     void *p;
 
@@ -1025,49 +1028,20 @@ void fn_8019E820(Obj804060F0 *arg0) {
     arg0->f50 = -1;
     arg0->f54 = -1;
     arg0->f58 = 0;
-    fn_8000ECA8(lbl_803C2878 + 0xF3);
+    fn_8000ECA8(lbl_803C2878.sF3);
 }
 
 void fn_8019E8A4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8019E148(s32, s32);
-    fn_8019E148(arg0 - 0x34, arg1);
+    Obj80406E20 *fn_8019E148(Obj80406E20 *, s32);
+    fn_8019E148((Obj80406E20 *)(arg0 - 0x34), arg1);
 }
 
 void fn_801C1FEC(s32 arg0);
 
 M2C_UNK fn_800A6B68(void *,s32,s32);
 
-extern const char lbl_803C2668[528] = 
-    "[SLG][Mem] Addr: 0x%08x, Size: 0x%08x\0"
-    "[Error][SLG][MemSetting] Cannot allocate fix memory!\0"
-    "[SLG][Mem] Initialized.\0"
-    "[Error][SLG][Mem] Fail in initialization.\0"
-    "[Error][SLG][MemSetting] Cannot allocate memory!\0"
-    "[SLG][Mem] Free area memory pattern.\0"
-    "Total: 0x%08x\0"
-    "  Use: 0x%08x\0"
-    " Free: 0x%08x\n\0"
-    "  Adv: addr=0x%08x, size=0x%08x\0"
-    "  BS1: addr=0x%08x, size=0x%08x\0"
-    "  Map: addr=0x%08x, size=0x%08x\0"
-    "  GDR: addr=0x%08x, size=0x%08x\0"
-    "  NBC: addr=0x%08x, size=0x%08x\0"
-    "  Evt: addr=0x%08x, size=0x%08x\0"
-    "[Error][SLG][Mem] MARS memory is not enough.\0"
-    "\0"
-    "\0"
-    "\0"
-    "\0";
-extern const char lbl_803C2878[272] = 
-    "[SLG][MesWin] Initialized.\0"
-    "[SLG][MesWin] Kill.\0"
-    "[SLG][MesWin] pGtpaCnk is NULL.\0"
-    "[SLG][MesWin] Error gtpa id.(%d)\0"
-    "[SLG][MesWin] End display wait...\0"
-    "[SLG][MesWin] Set display text.(GtpaId=%d)\0"
-    "[SLG][MesWin] Start display text.(Type=%d, GtpaId=%d)\0"
-    "[SLG][MesWin] End display.\0"
-    "\0";
+extern const StrPool_803C2668 lbl_803C2668 = { "[SLG][Mem] Addr: 0x%08x, Size: 0x%08x\000[Error][SLG][MemSetting] Cannot allocate fix memory!", "[SLG][Mem] Initialized.\000[Error][SLG][Mem] Fail in initialization.", "[Error][SLG][MemSetting] Cannot allocate memory!\000[SLG][Mem] Free area memory pattern.\000Total: 0x%08x\000  Use: 0x%08x\000 Free: 0x%08x\012\000  Adv: addr=0x%08x, size=0x%08x\000  BS1: addr=0x%08x, size=0x%08x\000  Map: addr=0x%08x, size=0x%08x\000  GDR: addr=0x%08x, size=0x%08x\000  NBC: addr=0x%08x, size=0x%08x\000  Evt: addr=0x%08x, size=0x%08x", "[Error][SLG][Mem] MARS memory is not enough.\000\000\000\000\000" };
+extern const StrPool_803C2878 lbl_803C2878 = { "[SLG][MesWin] Initialized.", "[SLG][MesWin] Kill.", "[SLG][MesWin] pGtpaCnk is NULL.", "[SLG][MesWin] Error gtpa id.(%d)", "[SLG][MesWin] End display wait...", "[SLG][MesWin] Set display text.(GtpaId=%d)", "[SLG][MesWin] Start display text.(Type=%d, GtpaId=%d)", "[SLG][MesWin] End display.\000\000" };
 
 s32 *lbl_8056FF90 = 0;
 void *lbl_8056FF94 = 0;

@@ -287,7 +287,7 @@ void *fn_8035F900(void *arg0, s32 arg1) {
     if (((s32)(self)->f4) & 0x40000000) {
         return arg0;
     }
-    if (fn_8038DC78((u8 *) arg0 + 0x3C, obj->f20) != 0) {
+    if (fn_8038DC78(&obj->f3C, obj->f20) != 0) {
         obj->f44 = 1;
     } else {
         fn_8036A57C(3, 0x40);
@@ -315,7 +315,7 @@ void *fn_8035F9E8(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         obj->f10 = ((u8 *)lbl_80438A00);
         if (obj->f44 != 0) {
-            fn_8038DE78((u8 *)arg0 + 0x3C);
+            fn_8038DE78(&obj->f3C);
             obj->f44 = 0;
         }
         fn_8035F3D4(arg0, 0);

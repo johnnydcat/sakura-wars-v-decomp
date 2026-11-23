@@ -24,8 +24,6 @@ typedef struct Vfn_80027A10_0 {
     f32 f74;
     f32 f78;
 } Vfn_80027A10_0;
-typedef struct Vfn_80027A10_2 { u8 p0[0x3C]; f32 f3C; u8 p40[0x4]; f32 f44; f32 f48; } Vfn_80027A10_2;
-typedef struct Vfn_80027540_1 { s32 f0; s32 f4; } Vfn_80027540_1;
 /* T_S_SetSlot_800373F4_80026AFC_120: what S_SetSlot_800373F4_80026AFC.f120 points to (struct conversion, step 5) */
 #define T_S_SetSlot_800373F4_80026AFC_120_MEMBERS \
     u8 p0[0x4C]; \
@@ -40,7 +38,6 @@ typedef struct S_SetSlot_800373F4_80026AFC { S_SetSlot_800373F4_80026AFC_MEMBERS
 typedef struct T_Obj803E52A0_24_f40 T_Obj803E52A0_24_f40;
 typedef struct Obj803E52A0_f8 Obj803E52A0_f8;
 typedef struct Obj803E52A0_f8_f10 Obj803E52A0_f8_f10;
-typedef struct T_fn_800282CC_entry T_fn_800282CC_entry;
 typedef struct T_fn_80028380_v T_fn_80028380_v;
 #define T_Obj803E52A0_24_f40_MEMBERS \
     u8 p0[0x4C]; \
@@ -54,10 +51,6 @@ struct Obj803E52A0_f8 { Obj803E52A0_f8_MEMBERS };
     u8 p0[0x18]; \
     s32 f18;
 struct Obj803E52A0_f8_f10 { Obj803E52A0_f8_f10_MEMBERS };
-#define T_fn_800282CC_entry_MEMBERS \
-    u8 p0[0x14]; \
-    u32 f14;
-struct T_fn_800282CC_entry { T_fn_800282CC_entry_MEMBERS };
 #define T_fn_80028380_v_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -108,6 +101,7 @@ extern N_fn_80026DE4_lbl_805709A0 *lbl_805709A0;
 extern s32 lbl_8056FDA0;
 
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
+typedef struct ColorVertexPair { ColorVertex v[2]; } ColorVertexPair;
 
 static inline void SetSlot_800373F4(S_SetSlot_800373F4_80026AFC *ctx, s32 slot) {
  M2C_UNK fn_80362BB0(void *);
@@ -157,11 +151,6 @@ static inline void Vec3Set_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *s) {
     d->z = z;
 }
 
-typedef struct Unk800282CCEntry {
-    u8 pad0[0x14];
-    s32 unk14_0 : 8;
-    u32 unk14_8 : 24;
-} Unk800282CCEntry;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -455,7 +444,7 @@ void fn_80027540(Obj803E52A0 *arg0, f32 arg1) {
     ColF_8003E18C color;
     u32 green, rg;
     T_Obj803E52A0_2C *node;
-    s32 off1, off2, i, k, n, j;
+    s32 i, k, n, j;
     f32 f7, f27, f26;
     f32 v18, v40;
 
@@ -466,48 +455,46 @@ void fn_80027540(Obj803E52A0 *arg0, f32 arg1) {
     node = arg0->f2C;
     arg0->f78 = ReadSwapF32(&arg0->f2C->f4);
 
-    i=0; k=0; off1=0; off2=0;
+    i=0; k=0;
     for (; i < arg0->f5C; i += 2, k++) {
         node = arg0->f2C;
         v18 = ReadSwapF32(&arg0->f2C->f18);
         f27 = (f32)k * v18;
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f0 = 0.0f;
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f4 = 0.0f;
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f8 = 0.0f;
+        arg0->f30_v[i].f0 = 0.0f;
+        arg0->f30_v[i].f4 = 0.0f;
+        arg0->f30_v[i].f8 = 0.0f;
         v40 = SwapF32v_800376C4(arg0->f2C->f40);
-        ((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f0 = fn_80381544(255.0f * (v40 - f27));
-        if (((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f0 < 0) ((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f0 = 0;
-        f7 = fn_80381560(((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f0) / 255.0f;
+        arg0->f38[i] = fn_80381544(255.0f * (v40 - f27));
+        if (arg0->f38[i] < 0) arg0->f38[i] = 0;
+        f7 = fn_80381560(arg0->f38[i]) / 255.0f;
         SetColF_8003E18C(&color,f7,ReadSwapF32(&arg0->f2C->f34),ReadSwapF32(&arg0->f2C->f38),ReadSwapF32(&arg0->f2C->f3C));
         rg=(u8)(s32)(255.0f*color.r);
         green=(s32)(255.0f*color.g);
         rg=(rg&~0xFF00)|((green<<8)&0xFF00);
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f14 = rg | (((s32)(255.0f*color.a)<<24) | (((s32)(255.0f*color.b)<<16)&0xFF0000));
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f18 = 0.0f;
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f1C = 0.0f;
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f20 = 0.0f;
+        arg0->f30_v[i].f14 = rg | (((s32)(255.0f*color.a)<<24) | (((s32)(255.0f*color.b)<<16)&0xFF0000));
+        arg0->f30_v[i + 1].f0 = 0.0f;
+        arg0->f30_v[i + 1].f4 = 0.0f;
+        arg0->f30_v[i + 1].f8 = 0.0f;
         v40 = ReadSwapF32(&arg0->f2C->f6C);
-        ((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f4 = fn_80381544(255.0f * (v40 - f27));
-        if (((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f4 < 0) ((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f4 = 0;
-        f7 = fn_80381560(((Vfn_80027540_1 *)((u8*)arg0->f38+off2))->f4) / 255.0f;
+        arg0->f38[i + 1] = fn_80381544(255.0f * (v40 - f27));
+        if (arg0->f38[i + 1] < 0) arg0->f38[i + 1] = 0;
+        f7 = fn_80381560(arg0->f38[i + 1]) / 255.0f;
         SetColF_8003E18C(&color,f7,ReadSwapF32(&arg0->f2C->f60),ReadSwapF32(&arg0->f2C->f64),ReadSwapF32(&arg0->f2C->f68));
         rg=(u8)(s32)(255.0f*color.r);
         green=(s32)(255.0f*color.g);
         rg=(rg&~0xFF00)|((green<<8)&0xFF00);
-        ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f2C = rg | (((s32)(255.0f*color.a)<<24) | (((s32)(255.0f*color.b)<<16)&0xFF0000));
+        arg0->f30_v[i + 1].f14 = rg | (((s32)(255.0f*color.a)<<24) | (((s32)(255.0f*color.b)<<16)&0xFF0000));
         if (abda_swap32s(arg0->f2C->f1C) == 0) {
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->fC = f26 * (f32) k;
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f10 = 0.0f;
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f24 = ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->fC;
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f28 = 1.0f;
+            arg0->f30_v[i].fC = f26 * (f32) k;
+            arg0->f30_v[i].f10 = 0.0f;
+            arg0->f30_v[i + 1].fC = arg0->f30_v[i].fC;
+            arg0->f30_v[i + 1].f10 = 1.0f;
         } else {
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->fC = 0.0f;
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f10 = 0.0f;
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f24 = 0.0f;
-            ((Obj803E52A0_pair *)((u8*)arg0->f30+off1))->f28 = 1.0f;
+            arg0->f30_v[i].fC = 0.0f;
+            arg0->f30_v[i].f10 = 0.0f;
+            arg0->f30_v[i + 1].fC = 0.0f;
+            arg0->f30_v[i + 1].f10 = 1.0f;
         }
-        off1 += 0x30;
-        off2 += 8;
     }
     for (j = 0; j < arg0->f68; j++) {
         arg0->f58[j] = 0;
@@ -515,8 +502,8 @@ void fn_80027540(Obj803E52A0 *arg0, f32 arg1) {
     node = arg0->f2C;
     if (abda_swap32s(arg0->f2C->f1C) == 0) {
         n = arg0->f5C;
-        ((Obj803E52A0_vtx *)((u8 *)arg0->f30 + (n - 2) * 0x18))->fC = 1.0f;
-        ((Obj803E52A0_vtx *)((u8 *)arg0->f30 + (arg0->f5C - 1) * 0x18))->fC = 1.0f;
+        arg0->f30_v[(u32)(n - 2)].fC = 1.0f;
+        arg0->f30_v[(u32)(arg0->f5C - 1)].fC = 1.0f;
     }
 }
 
@@ -595,13 +582,13 @@ fn_80028794(arg0, (s32)&a, (s32)&b, (s32)&camera);
 next=k+1;out=self->vertices;
 Vec3Set_80025B28((Vec3_80025B28*)((u8*)out+vertexOffset),(Vec3_80025B28*)&a);next=k+1;out=self->vertices;Vec3Set_80025B28(&out[next].pos,(Vec3_80025B28*)&b);break;
 case 1:
-u0=width*(f32)i+((Vfn_80027A10_2 *)(self->uv))->f3C;
-if(u0>((Vfn_80027A10_2 *)(self->uv))->f44)u0=((Vfn_80027A10_2 *)(self->uv))->f44;
+u0=width*(f32)i+self->uv[15];
+if(u0>self->uv[17])u0=self->uv[17];
 fn_80028794(arg0, (s32)&a, (s32)&b, (s32)&camera);
 next=k+1;out=self->vertices;
 SplineVertex27A10((Vtx_80025B28*)((u8*)self->vertices+vertexOffset),a.x,a.y,a.z,u0,self->uv[16]);
 next=k+1;out=self->vertices;
-SplineVertex27A10(&out[next],b.x,b.y,b.z,u0,((Vfn_80027A10_2 *)(self->uv))->f48);break;
+SplineVertex27A10(&out[next],b.x,b.y,b.z,u0,self->uv[18]);break;
 case 2:
 fn_800286B0(arg0, (s32)&a, (s32)&u0, (s32)&v0);
 fn_800286B0(arg0, (s32)&b, (s32)&u1, (s32)&v1);
@@ -626,7 +613,7 @@ void fn_800282CC(Obj803E52A0 *arg0) {
     f32 f;
     u32 u;
     f32 v;
-    Unk800282CCEntry *entry;
+    Obj803E52A0_vtx *entry;
 
     for (i = 0; i < arg0->f5C; i++) {
         v = arg0->f2C->f8;
@@ -636,8 +623,7 @@ void fn_800282CC(Obj803E52A0 *arg0) {
         if (val < 0) {
             val = 0;
         }
-        entry = (Unk800282CCEntry *)&arg0->f30_v[i];
-        ((T_fn_800282CC_entry *)entry)->f14 = (val << 24) | (((T_fn_800282CC_entry *)entry)->f14 & 0xFFFFFF);
+        arg0->f30_v[i].f14 = (val << 24) | (arg0->f30_v[i].f14 & 0xFFFFFF);
     }
 }
 
@@ -759,7 +745,7 @@ extern N_fn_80026DE4_lbl_805709A0 *lbl_805709A0;
 S80362BB0 *ctx =(S80362BB0 *)lbl_805709A0;
 ColorVertex *a=(ColorVertex*)fn_8037D2CC(lbl_8056FDA0,arg0->f60*16,0);
 ColorVertex *b=(ColorVertex*)fn_8037D2CC(lbl_8056FDA0,arg0->f60*16,0);
-ColorVertex *c=(ColorVertex*)fn_8037D2CC(lbl_8056FDA0,arg0->f5C*16,0);
+ColorVertexPair *c=(ColorVertexPair*)fn_8037D2CC(lbl_8056FDA0,arg0->f5C*16,0);
 ColorVertex *p;
 ColorVertex *q;
 ColorVertex *r;
@@ -775,8 +761,8 @@ q->x=arg0->f30[i].f18;
 q->y=arg0->f30[i].f1C;
 q->z=arg0->f30[i].f20;
 q->color=0xFFFF0000; q++;
-r=(ColorVertex*)((u8*)c+i*0x20);
-c[i*2].x=arg0->f30[i].f0;
+r=c[i].v;
+r->x=arg0->f30[i].f0;
 r->y=arg0->f30[i].f4;
 r->z=arg0->f30[i].f8;
 r->color=0xFF0000FF;
@@ -803,11 +789,12 @@ typedef struct N_fn_80028ACC_arg0 {
     Obj803E52A0_f8 *f8;
 } N_fn_80028ACC_arg0;
 void fn_80028ACC(Obj803E52A0 *arg0, s32 arg1, s32 arg2) {
+    N_fn_80028ACC_arg0 *self = (N_fn_80028ACC_arg0 *)arg0;
     M2C_UNK fn_8039E270(u32, u32);
     M2C_UNK fn_8039E28C(void*);
     s32 temp_r0;
 
-    temp_r0 = ((N_fn_80028ACC_arg0 *)arg0)->f8->f10->f18;
+    temp_r0 = self->f8->f10->f18;
     if (temp_r0 == 1) {
         fn_8039E270(arg1, arg0->f20);
         return;

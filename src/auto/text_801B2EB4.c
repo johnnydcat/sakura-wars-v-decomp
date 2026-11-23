@@ -48,7 +48,9 @@ typedef struct T_fn_801B3080_p {
 
 typedef void Ret801C8D28;
 
-extern void *lbl_8056FFBC;
+/* T_lbl_8056FFBC: the game manager at lbl_8056FFBC (only the embedded object at f64 is used here) */
+typedef struct T_lbl_8056FFBC { u8 p0[0x64]; u8 f64[0x4]; } T_lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 extern void *lbl_8056FF88;
 
@@ -230,7 +232,7 @@ mode0:
 if(arg0->fE8&2)fn_8039E270(arg0->f24,(s32)arg0+0x114);
 goto update;
 mode1:
-p=(void*)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,arg0->f148);
+p=(void*)fn_8019F1A4(lbl_8056FFBC->f64,arg0->f148);
 if(!p)goto failed;
 if(arg0->f14C<0 || !p->f1A8){
 fn_801C8D28(p);dest=(u8*)&arg0->f24;fn_8039E270(dest,(s32)p+0x150);
@@ -239,7 +241,7 @@ if(arg0->fE8&2)fn_8039E2A8((s32)dest,(s32)dest,arg0->f114);
 ((M2C_UNK(*)(void*,void*))fn_8001AEA4)((u8*)&arg0->f14,p->f1A8);
 goto update;
 mode2:
-p=(void*)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,arg0->f148);
+p=(void*)fn_8019F1A4(lbl_8056FFBC->f64,arg0->f148);
 if(!p)goto failed;
 source=p->f3EC;if(!source)goto failed;
 source=fn_800AA4B4(source,arg0->f14C,0);if(!source)goto failed;
@@ -254,7 +256,7 @@ else fn_8036B194(source,(u8*)&arg0->f24,(u8*)&arg0->f114,arg0->f14C);
 ((M2C_UNK(*)(void*,void*))fn_8001AEA4)((u8*)&arg0->f14,((void *)arg0->f148));
 goto update;
 mode4:
-p=(void*)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,arg0->f148);if(!p)goto failed;
+p=(void*)fn_8019F1A4(lbl_8056FFBC->f64,arg0->f148);if(!p)goto failed;
 fn_8039E28C((s32)mat);fn_801C8D28(p);fn_8039E338(mat,mat,p->f29C);
 dest=(u8*)&arg0->f24;fn_8039E270(dest,(s32)mat);
 if(arg0->fE8&2)fn_8039E2A8((s32)dest,(s32)dest,(u8*)&arg0->f114);

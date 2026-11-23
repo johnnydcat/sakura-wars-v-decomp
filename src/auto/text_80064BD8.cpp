@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj803E71D0.h"
 #include "cpp/Obj803E71D0.hpp"
+typedef struct StrPool_803B7D78 { char s0[1]; char s1[3]; char s4[4]; char s8[4]; char sC[3]; char sF[9]; } StrPool_803B7D78;
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
@@ -48,7 +49,7 @@ struct T_fn_800658B8_node { T_fn_800658B8_node_MEMBERS };
 extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
-extern char lbl_803B7D78[];
+extern StrPool_803B7D78 lbl_803B7D78;
 
 extern void fn_803ABC60();
 extern void fn_803ABC64();
@@ -135,7 +136,7 @@ void fn_80064A44(void *arg0, void *arg1);
 
 void *fn_80064BD8(Obj803E73C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
-    fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D78);
+    fn_80063CA8(arg0, arg1, arg2, arg3, lbl_803B7D78.s0);
     arg0->f10 = lbl_803E73C8;
     arg0->f0 = 0x53494447;
     return arg0;
@@ -311,7 +312,7 @@ void fn_800650C0(Obj803E72F0 *arg0) {
 void *fn_80065304(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8006540C(Obj803E72A8 *);
 
-    fn_80064450(arg0, arg1, arg2, arg3, lbl_803B7D78 + 1, arg4);
+    fn_80064450(arg0, arg1, arg2, arg3, lbl_803B7D78.s1, arg4);
     arg0->f10 = lbl_803E72A8;
     arg0->f134 = 0;
     arg0->f138 = 0;
@@ -325,7 +326,7 @@ void *fn_80065364(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, const Unk8006
 
     u32 i;
 
-    fn_80064450(arg0, arg1, arg2, arg3, lbl_803B7D78 + 1, arg6);
+    fn_80064450(arg0, arg1, arg2, arg3, lbl_803B7D78.s1, arg6);
     arg0->f10 = lbl_803E72A8;
     arg0->f134 = 0;
     arg0->f138 = 0;
@@ -394,7 +395,7 @@ void fn_8006556C(Obj803E72A8 *arg0) {
         if (temp_r31 != 0) {
             fn_80063F18(arg0, arg0->f7C, (u8 *) temp_r31 + 4);
         } else {
-            fn_80063F18(arg0, arg0->f7C, (u8 *) lbl_803B7D78 + 4);
+            fn_80063F18(arg0, arg0->f7C, (u8 *)lbl_803B7D78.s4);
         }
         temp_r4 = arg0->f38;
         temp_r4->f1C = (s32) (temp_r4->f1C + temp_r4->fC);
@@ -533,9 +534,9 @@ void *fn_800659C0(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     arg0->f10=lbl_803E7260;
     arg0->f0=0x57534447;
     a.value=0; a.type=1; *(Unk80064A44ValueWords *)&ta = *(Unk80064A44ValueWords *)&a;
-    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78+8,(T_fn_8006560C_value *)(&ta));
+    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78.s8,(T_fn_8006560C_value *)(&ta));
     b.value=1; b.type=1; *(Unk80064A44ValueWords *)&tb = *(Unk80064A44ValueWords *)&b;
-    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78+12,(T_fn_8006560C_value *)(&tb));
+    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78.sC,(T_fn_8006560C_value *)(&tb));
     c.value=arg4!=0; c.type=1;
     arg0_v->m80063C2C(&c);
     return arg0;
@@ -550,13 +551,13 @@ void *fn_80065AAC(Obj803E72A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     arg0->f0=0x53334447;
     a.value=-1; a.type=1;
     *(Unk80064A44ValueWords *)&ta = *(Unk80064A44ValueWords *)&a;
-    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78+15,(T_fn_8006560C_value *)(&ta));
+    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78.sF,(T_fn_8006560C_value *)(&ta));
     b.value=0; b.type=1;
     *(Unk80064A44ValueWords *)&tb = *(Unk80064A44ValueWords *)&b;
-    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78+8,(T_fn_8006560C_value *)(&tb));
+    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78.s8,(T_fn_8006560C_value *)(&tb));
     c.value=1; c.type=1;
     *(Unk80064A44ValueWords *)&tc = *(Unk80064A44ValueWords *)&c;
-    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78+12,(T_fn_8006560C_value *)(&tc));
+    fn_8006560C(arg0,arg0->f13C,lbl_803B7D78.sC,(T_fn_8006560C_value *)(&tc));
     d.value=arg4; d.type=1;
     *(Unk80064A44ValueWords *)&td = *(Unk80064A44ValueWords *)&d;
     e.value=obj->m80063C24(&td);
@@ -701,7 +702,6 @@ void *lbl_803E73C8[18] = {
 };
 
 /* .rodata 0x803B7D78-0x803B7F48 */
-__declspec(section ".rodata") char lbl_803B7D78[0x18] =
-    "\0%s\0???\0OFF\0ON\0DEFAULT";
+__declspec(section ".rodata") StrPool_803B7D78 lbl_803B7D78 = { "", "%s", "???", "OFF", "ON", "DEFAULT\000" };
 
 } /* extern "C" */

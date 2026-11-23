@@ -518,6 +518,7 @@ static inline const char *VariantStr80209388(S_VariantStr80209388_80209388 *self
 
 #pragma cplusplus on
 #include "cpp/Obj803DFE00.hpp"
+typedef struct StrPool_803C962C { char s0[23]; char s17[10]; char s21[1]; char s22[26]; } StrPool_803C962C;
 struct VInit {
     virtual void v0();
     virtual void init();
@@ -1613,7 +1614,7 @@ break;
 }
 }
 
-extern char lbl_803C962C[];
+extern StrPool_803C962C lbl_803C962C;
 void fn_8020C704(S8020C704 *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_801DF5B0(void);
@@ -1638,7 +1639,7 @@ void fn_8020C704(S8020C704 *arg0) {
         }
         result = fn_80098FE8((s32)arg0->f294 + 0x630, value);
         if (result < 0) {
-            fn_80379EB8(lbl_803C962C);
+            fn_80379EB8(lbl_803C962C.s0);
         } else {
             arg0->f294->f628 = result;
         }
@@ -1848,14 +1849,14 @@ void fn_8020CD88(S8020B724 *arg0) {
 void fn_8020CE9C(S8020B724 *arg0) {
 s32 fn_80095D1C(s32);
 M2C_UNK fn_8000ED4C(const char *, ...);
-extern char lbl_803C962C[];
+extern StrPool_803C962C lbl_803C962C;
 Variant a; Variant b; f32 values[2]; S_ReleaseObject09AF4_80209388 *obj; s32 count; Obj80409DB0 *p; u32 index; f32 value;
 p=(Obj80409DB0 *)(fn_80095D1C(0x100A));
 if(arg0->f24==0) index=arg0->f14;
 else if(arg0->f24==1) index=(s32)arg0->f14_1;
 else index=0;
 if(index>1) {
-fn_8000ED4C(lbl_803C962C+0x17);
+fn_8000ED4C(lbl_803C962C.s17);
 a.obj=NULL; a.value.i=-1; a.type=0;
 arg0->f2BC|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&a);
@@ -2249,7 +2250,7 @@ void fn_8020E2E4(S8020E2E4 *arg0) {
     M2C_UNK fn_8009466C(s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *);
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     s32 strlen(const char *);
-    extern char lbl_803C962C[];
+    extern StrPool_803C962C lbl_803C962C;
     extern u32 lbl_8056ED60[2];
     extern void *lbl_8056FC10;
 
@@ -2298,7 +2299,7 @@ void fn_8020E2E4(S8020E2E4 *arg0) {
             arg0->f40 = NULL;
         }
         if (arg0->f10 < 4) {
-            arg.name = lbl_803C962C + 0x21;
+            arg.name = lbl_803C962C.s21;
             flag = arg.name != 0;
             if (flag) flag = *(s8 *)arg.name != 0;
             if (flag) {
@@ -3350,7 +3351,7 @@ void fn_802104E4(S80209FC4 *arg0) {
 
 void fn_802105AC(VarObj802105AC *arg0) {
     M2C_UNK fn_8000ED4C(const char *, ...);
-    extern char lbl_803C962C[];
+    extern StrPool_803C962C lbl_803C962C;
     Variant fn_800A6B68(s32, s32);
     void fn_800A6BDC(s32, s32, Variant *);
     s32 fn_80095D1C(s32);
@@ -3366,7 +3367,7 @@ void fn_802105AC(VarObj802105AC *arg0) {
     if (VariantInt(&arg0->a) >= 2) {
         if (VariantInt(&arg0->a) <= 9) goto ok;
     }
-    fn_8000ED4C(lbl_803C962C + 0x22);
+    fn_8000ED4C(lbl_803C962C.s22);
     err.obj = 0; err.value.i = -1; err.type = 0;
     arg0->f2BC |= 0x80;
     fn_8009AE54((s32)arg0 + 0x29C, &err);
@@ -4140,7 +4141,4 @@ __declspec(section ".rodata") u8 lbl_803C95DC[25] = "CameraTutorialDisablePad";
 __declspec(section ".rodata") u8 lbl_803C95F8[19] = "CameraGetPositionX";
 __declspec(section ".rodata") u8 lbl_803C960C[19] = "CameraGetPositionY";
 __declspec(section ".rodata") u8 lbl_803C9620[11] = "SetupExtra";
-__declspec(section ".rodata") char lbl_803C962C[60] = 
-    "script:label not found\0"
-    "TypeError\0\0"
-    "charaId Out of Range\0\0\0\0\0";
+__declspec(section ".rodata") StrPool_803C962C lbl_803C962C = { "script:label not found", "TypeError", "", "charaId Out of Range\000\000\000\000\000" };

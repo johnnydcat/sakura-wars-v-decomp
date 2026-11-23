@@ -161,6 +161,8 @@ typedef struct T_8015EFD8_18 {
 } T_8015EFD8_18;
 #include "cls/Obj80402D58.h"
 #include "cls/Obj80407188.h"
+typedef struct StrPool_803C0628 { char s0[40]; char s28[37]; char s4D[58]; char s87[43]; char sB2[44]; char sDE[41]; char s107[44]; char s133[37]; } StrPool_803C0628;
+typedef struct StrPool_803C05A0 { char s0[51]; char s33[53]; } StrPool_803C05A0;
 
 typedef struct { u32 v[4]; } UIInitVec;
 typedef struct { u32 v[8]; } UIInitColors;
@@ -202,7 +204,7 @@ struct TaskObj : ObjBase {
 };
 s32 fn_8015F510(Obj80402ED0 *, void *);
 void fn_8000ED4C(const char *, ...);
-extern const char lbl_803C05A0[];
+extern const StrPool_803C05A0 lbl_803C05A0;
 struct UIInitObj : ObjBase {
  virtual void v0(); virtual void v1(); virtual void v2(); virtual s32 find(u32);
 };
@@ -244,7 +246,7 @@ void fn_80160744(Obj80403330 *);
 struct SmallDelObj { u8 pad[4]; virtual ~SmallDelObj(); };
 void fn_8000D82C(void *);
 void fn_8000ECA8(const char *, ...);
-extern const char lbl_803C0628[];
+extern const StrPool_803C0628 lbl_803C0628;
 
 extern void *lbl_80403330[];
 
@@ -375,7 +377,7 @@ void fn_8015F3C8(Obj80402ED0 *arg0) {
                 child=(T_fn_8015F3C8_child *)entries[i];
                 if(child && !(child->f4&0x20000000)) {
                     if((child=(T_fn_8015F3C8_child *)entries[i])->f4&0x40000000) {
-                        fn_8000ED4C(lbl_803C05A0);
+                        fn_8000ED4C(lbl_803C05A0.s0);
                         owned=arg0->f38;
                         arg0->f4|=0x40000000;
                         if(owned) {
@@ -468,7 +470,7 @@ default:((void**)arg0->f54)[d]=p;d++;break;
 p=fn_800BE5A4(p);
 }
 return 1;
-fail:fn_8000ED4C(lbl_803C05A0+0x33);return 0;
+fail:fn_8000ED4C(lbl_803C05A0.s33);return 0;
 }
 #pragma opt_propagation reset
 
@@ -511,7 +513,7 @@ if(!arg0->f54[0])goto fail;
 if(arg2){arg0->f54[1]=arg2;if(!arg0->f54[1])goto fail;}
 }
 return 1;
-fail:fn_8000ED4C(lbl_803C05A0+0x33);return 0;
+fail:fn_8000ED4C(lbl_803C05A0.s33);return 0;
 }
 
 void *fn_8015FB5C(Obj80403330 *arg0) {
@@ -528,7 +530,7 @@ void *fn_8015FB5C(Obj80403330 *arg0) {
     arg0->f1A0 = 0;
     arg0->f1A4 = 0;
     arg0->f19C = 0;
-    fn_8000ECA8(lbl_803C0628);
+    fn_8000ECA8(lbl_803C0628.s0);
     return arg0;
 }
 
@@ -548,7 +550,7 @@ void *fn_8015FBE0(void *arg0, s32 arg1) {
 void fn_8015FC38(Obj80403330 *arg0) {
     Obj803DF4E0V *owned;
 
-    fn_8000ECA8(lbl_803C0628 + 0x28);
+    fn_8000ECA8(lbl_803C0628.s28);
     owned = ((Obj803DF4E0V *)arg0->f194);
     if (owned != NULL) {
         delete owned;
@@ -832,7 +834,7 @@ if(*(f32*)&vec > 0.5f*fn_80372FDC()) kind=0; else kind=2;
 break;
 case 1:kind=2;break;
 case 2:kind=0;break;
-default:fn_8014BF38(arg0,lbl_803C0628+0x4D,mode);break;
+default:fn_8014BF38(arg0,lbl_803C0628.s4D,mode);break;
 }
 fn_80165394(arg0->f60->f0, kind, 0, -1, 0.0f, 0.0f);
 fn_8014B938(arg0,lbl_80402F08);
@@ -841,7 +843,7 @@ n=fn_80161720(arg0,lbl_8056FFBC->f68);
 arg0->f48=n;
 switch(n) {
 case 0:
-fn_8000ECA8(lbl_803C0628+0x87);
+fn_8000ECA8(lbl_803C0628.s87);
 fn_8014B938(arg0,lbl_80403020);
 bool valid=fn_801CC084(current->f94)==0;
 if(valid) {
@@ -850,9 +852,9 @@ if(n<0) {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(*(Obj80403420 **)
 else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60->f28 + off), (i <= n ? 0x1D : 0x1E), 0, -1, 0.0f, 0.0f);}}
 } else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(*(Obj80403420 **)((u8 *)arg0->f60->f28 + off), 0x1C, 0, -1, 0.0f, 0.0f);}}
 break;
-case 1:fn_8000ECA8(lbl_803C0628+0xB2);fn_8014B938(arg0,lbl_804030C8);break;
-case 2:fn_8000ECA8(lbl_803C0628+0xDE);fn_8014B938(arg0,lbl_804030C8);break;
-case 3:fn_8000ECA8(lbl_803C0628+0x107);fn_8014B938(arg0,lbl_80403138);break;
+case 1:fn_8000ECA8(lbl_803C0628.sB2);fn_8014B938(arg0,lbl_804030C8);break;
+case 2:fn_8000ECA8(lbl_803C0628.sDE);fn_8014B938(arg0,lbl_804030C8);break;
+case 3:fn_8000ECA8(lbl_803C0628.s107);fn_8014B938(arg0,lbl_80403138);break;
 }
 if(((T80160744_p *)arg0->f198)->fA4 &4) {fn_80165394(arg0->f60->f14, 0x1F, 0, -1, 0.0f, 0.0f);}
 else {p=(arg0->f60->f14);p->fF0&=~0x8000;}
@@ -942,7 +944,7 @@ void fn_80161028(Obj80403330 *arg0) {
     } else if (v == 2) {
         fn_80165394(p, 3, 1, -1, 0.0f, 0.0f);
     }
-    fn_8000ECA8(lbl_803C0628 + 0x133);
+    fn_8000ECA8(lbl_803C0628.s133);
 }
 
 void fn_801610A8(Obj80403330 *arg0) {
@@ -1186,8 +1188,8 @@ void *lbl_80403330[20] = {
 };
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const char lbl_803C05A0[104] = "[Error][SLG][ArmsRes] Failed sprite resource load.\000[Error][SLG][ArmsRes] Resource create failed.";
+extern const StrPool_803C05A0 lbl_803C05A0 = { "[Error][SLG][ArmsRes] Failed sprite resource load.", "[Error][SLG][ArmsRes] Resource create failed.\000\000\000\000\000\000\000" };
 extern const u32 lbl_803C0608[8] = { 0, 0, 0, 0x41300000, 0x42B00000, 0, 0x42B00000, 0x41300000 };
-extern const char lbl_803C0628[344] = "[SLG][SlgArmsSimpleWindow] Initialized.\000[SLG][SlgArmsSimpleWindow] Released.\000[SLG][SlgArmsSimpleWindow] _open() error(m_eOpenType=%d).\000[SLG][SlgArmsSimpleWindow] _open() Normal.\000[SLG][SlgArmsSimpleWindow] _open() Special.\000[SLG][SlgArmsSimpleWindow] _open() Coop.\000[SLG][SlgArmsSimpleWindow] _open() Recover.\000[SLG][SlgArmsSimpleWindow] _close().";
+extern const StrPool_803C0628 lbl_803C0628 = { "[SLG][SlgArmsSimpleWindow] Initialized.", "[SLG][SlgArmsSimpleWindow] Released.", "[SLG][SlgArmsSimpleWindow] _open() error(m_eOpenType=%d).", "[SLG][SlgArmsSimpleWindow] _open() Normal.", "[SLG][SlgArmsSimpleWindow] _open() Special.", "[SLG][SlgArmsSimpleWindow] _open() Coop.", "[SLG][SlgArmsSimpleWindow] _open() Recover.", "[SLG][SlgArmsSimpleWindow] _close()." };
 
 } /* extern "C" */

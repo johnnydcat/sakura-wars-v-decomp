@@ -5,7 +5,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_8002AC40_0 { u8 p0[0x30]; f32 f30; } Vfn_8002AC40_0;
 /* Obj803E5520: vtable lbl_803E5520 (auto/text_8002A9F8.c); ctor/dtor fn_8002A9F8; alloc size 0x40 */
 typedef struct Obj803E5520 {
     u32 f0;
@@ -14,10 +13,7 @@ typedef struct Obj803E5520 {
     s32 f14;
     u8 p18[0x14];
     struct Obj803E5520_f2C *f2C;
-    f32 f30;
-    f32 f34;
-    f32 f38;
-    f32 f3C;
+    union { struct { f32 f30; f32 f34; f32 f38; f32 f3C; }; f32 f30_a[4]; };
 } Obj803E5520;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5520_f2C Obj803E5520_f2C;
@@ -27,11 +23,13 @@ typedef struct T_fn_8002AB14_sp8 T_fn_8002AB14_sp8;
     u32 f4;
 struct Obj803E5520_f2C { Obj803E5520_f2C_MEMBERS };
 #define T_fn_8002AB14_sp8_MEMBERS \
-    u8 p0[0x4]; \
+    s32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC; \
-    f32 f10;
+    f32 f10; \
+    s32 f14; \
+    u8 p18[0x8];
 struct T_fn_8002AB14_sp8 { T_fn_8002AB14_sp8_MEMBERS };
 extern void *lbl_803E5520[16];
 
@@ -116,31 +114,31 @@ s32 fn_8001BAA0(s32);
 void fn_803629D0(s32,s32,s32,s32,void *);
 
 s32 a,b,c,ctx;
-s32 sp8[8];
+T_fn_8002AB14_sp8 sp8;
 if (!(arg0->f0&0x40000000)) {
 a=fn_8001BAA0(0);
 b=fn_8001BAA0(1);
 c=fn_8001BAA0(2);
 if (a==0 || b==0) return;
 ctx=lbl_805709A0;
-sp8[0]=(s32)ABDA_SWAP32(arg0->f2C->f0);
-((T_fn_8002AB14_sp8 *)sp8)->f4=arg0->f30;
-((T_fn_8002AB14_sp8 *)sp8)->f8=arg0->f34;
-((T_fn_8002AB14_sp8 *)sp8)->fC=arg0->f38;
-((T_fn_8002AB14_sp8 *)sp8)->f10=arg0->f3C;
+sp8.f0=(s32)ABDA_SWAP32(arg0->f2C->f0);
+sp8.f4=arg0->f30;
+sp8.f8=arg0->f34;
+sp8.fC=arg0->f38;
+sp8.f10=arg0->f3C;
 if (ABDA_SWAP32(arg0->f2C->f4)!=0 && !(arg0->f0&1)) {
-sp8[5]=1;
+sp8.f14=1;
 } else {
-sp8[5]=0;
+sp8.f14=0;
 }
-fn_803629D0(ctx,a,b,0.0f==((T_fn_8002AB14_sp8 *)sp8)->f10?0:c,sp8);
+fn_803629D0(ctx,a,b,0.0f==sp8.f10?0:c,&sp8);
 arg0->f0|=1;
 }
 }
 
-void fn_8002AC40(void *arg0, u32 arg1, f32 farg0) {
+void fn_8002AC40(Obj803E5520 *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 4U) {
-        ((Vfn_8002AC40_0 *)((s8 *) arg0 + arg1 * 4))->f30 += farg0;
+        arg0->f30_a[arg1] += farg0;
     }
 }
 

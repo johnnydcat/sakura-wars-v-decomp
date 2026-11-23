@@ -1,10 +1,12 @@
 /* Functions from 0x801B9E38 to 0x801BAF78, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 #include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80407188.h"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/Obj803EC830.h"
+typedef struct StrPool_803C3550 { char s0[13]; char sD[30]; char s2B[65]; char s6C[36]; } StrPool_803C3550;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -301,7 +303,7 @@ typedef struct T801BA068_p {
 } T801BA068_p;
 void fn_801BA068(Obj80406BD0 *arg0) {
 
-    extern const char lbl_803C3550[];
+    extern const StrPool_803C3550 lbl_803C3550;
     extern T_lbl_8056FF88 *lbl_8056FF88;
     struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
     void *actor;
@@ -332,7 +334,7 @@ void fn_801BA068(Obj80406BD0 *arg0) {
             break;
         }
         p = (Obj80407188 *)fn_8001787C(0x58);
-        if (p) p = (Obj80407188 *)fn_801CC8E8(p, arg0, lbl_803C3550, (s32)cfg);
+        if (p) p = (Obj80407188 *)fn_801CC8E8(p, arg0, lbl_803C3550.s0, (s32)cfg);
         arg0->f54 = p;
         if (p == NULL) goto failed;
         fn_801CCE20(arg0->f54, fn_800116AC(), 0);
@@ -490,7 +492,7 @@ s32 fn_801BA7E0(Obj80406BD0 *arg0, void *arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_8000ED4C(char *, ...);
     void fn_801BAAD8(Obj80406BD0 *);
-    extern const char lbl_803C3550[];
+    extern const StrPool_803C3550 lbl_803C3550;
     S_Actor_SetPosFrom_801B9E38 *p;
     s32 size;
     arg0->f4 &= ~0x40000000;
@@ -514,12 +516,12 @@ s32 fn_801BA7E0(Obj80406BD0 *arg0, void *arg1) {
                 fn_8001FB40((s32)arg0->f48->f234, (s32)fn_800BE474(arg1, 3), 0);
                 fn_800B43DC((void *)arg0->f48->f21C, 7, arg0->f48->f228);
                 fn_800B4614((void *)arg0->f48->f21C, 7, arg0->f48->f234);
-                fn_8000ECA8(lbl_803C3550 + 0xD);
+                fn_8000ECA8(lbl_803C3550.sD);
                 return 1;
             }
         }
     }
-    fn_8000ED4C((char *)lbl_803C3550 + 0x2B);
+    fn_8000ED4C((char *)lbl_803C3550.s2B);
     fn_801BAAD8(arg0);
     arg0->f4 |= 0x40000000;
     return 0;
@@ -550,7 +552,7 @@ s32 fn_801BA994(S801BA994 *arg0, s32 arg1) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 M2C_UNK fn_801BAA1C(Obj80406BD0 *arg0) {
     void fn_801BAAD8(Obj80406BD0 *);
-    extern const char lbl_803C3550[];
+    extern const StrPool_803C3550 lbl_803C3550;
 
     if (!(arg0->f4 & 0x08000000)) {
         if (fn_801B4334(arg0->f48, 0x2904)) {
@@ -563,7 +565,7 @@ M2C_UNK fn_801BAA1C(Obj80406BD0 *arg0) {
         fn_801BAAD8(arg0);
         arg0->f50 = 0;
         arg0->f58 = 960.0f;
-        fn_8000ECA8(lbl_803C3550 + 0x6C);
+        fn_8000ECA8(lbl_803C3550.s6C);
     }
 }
 #pragma global_optimizer reset
@@ -663,24 +665,24 @@ case 0x5F: lbl_8056FFBC->f84=0; break;
 }
 }
 
-M2C_UNK fn_801BAF00(s32 arg0, s32 arg1) {
+Obj80406E20 *fn_801BAF00(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        fn_8019A2F0(&arg0->f34, 0);
+        fn_80017824(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            fn_80017884(arg0);
         }
     }
     return arg0;
 }
 
 void fn_801BAF68(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801BAF00(s32, s32);
-    fn_801BAF00(arg0 - 0x34, arg1);
+    Obj80406E20 *fn_801BAF00(Obj80406E20 *, s32);
+    fn_801BAF00((Obj80406E20 *)(arg0 - 0x34), arg1);
 }
 
 void fn_801BAF70(s32 arg0, s32 arg1) {
@@ -702,11 +704,7 @@ void *lbl_80406BD0[20] = {
     &fn_801BAF68, &fn_8019A3D0, &fn_801BAF70, &fn_801BADA4
 };  /* 0x80406BD0 size 0x50 */
 
-extern const char lbl_803C3550[144] = 
-    "def+SLG/UNIT\0"
-    "[SLG][MyTurnNc] Set resource.\0"
-    "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.\0"
-    "[SLG][MyTurnNc] Release resource.\0\0";
+extern const StrPool_803C3550 lbl_803C3550 = { "def+SLG/UNIT", "[SLG][MyTurnNc] Set resource.", "[Error][SLG][MyTurnNc] Cannot allocate resident resource memory.", "[SLG][MyTurnNc] Release resource.\000\000" };
 
 T_lbl_80570010 *lbl_80570010 = 0;
 

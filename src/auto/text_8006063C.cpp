@@ -225,7 +225,7 @@ void fn_8006085C(S8006085C *arg0, S_fn_8006085C_arg1 *arg1) {
     arg0->f1C = 1.0f;
 }
 
-void fn_800609A0(void *arg0, void *arg1) {
+void fn_800609A0(f32 *arg0, void *arg1) {
 
 f32 *p=(f32*)arg1;
 f32 d,w,z,y,x;
@@ -234,17 +234,17 @@ if (p[5]>0.0f) y=p[1]; else y=p[1]+p[5];
 if (p[4]>0.0f) x=p[0]; else x=p[0]+p[4];
 d=p[6];
 w=1.0f;
-((f32*)arg0)[0]=x;
-((f32*)arg0)[1]=y;
-((f32*)arg0)[2]=z;
-((f32*)arg0)[3]=w;
+arg0[0]=x;
+arg0[1]=y;
+arg0[2]=z;
+arg0[3]=w;
 if (d>0.0f) z=p[2]+d; else z=p[2];
 if (p[5]>0.0f) y=p[1]+p[5]; else y=p[1];
 if (p[4]>0.0f) x=p[0]+p[4]; else x=p[0];
-((f32*)arg0)[4]=x;
-((f32*)arg0)[5]=y;
-((f32*)arg0)[6]=z;
-((f32*)arg0)[7]=1.0f;
+arg0[4]=x;
+arg0[5]=y;
+arg0[6]=z;
+arg0[7]=1.0f;
 }
 
 struct CollisionNode80060E50 { u8 pad[0x6C]; virtual s32 test(void *,s32)=0; };

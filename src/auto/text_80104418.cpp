@@ -1,5 +1,6 @@
 /* Functions from 0x80104418 to 0x801045C4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
@@ -29,7 +30,7 @@ void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1);
-s32 fn_801044D4(void *arg0, s32 arg1);
+s32 fn_801044D4(Obj80406E20 *arg0, s32 arg1);
 void fn_8010454C(s32 arg0, s32 arg1);
 M2C_UNK fn_801A47CC(s32);
 M2C_UNK fn_801B7410(void *);
@@ -112,15 +113,15 @@ s32 fn_8010445C(Obj803FA8C0 *arg0, s32 arg1) {
     return 0;
 }
 
-s32 fn_801044D4(void *arg0, s32 arg1) {
+s32 fn_801044D4(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *)arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -131,8 +132,8 @@ s32 fn_801044D4(void *arg0, s32 arg1) {
 }
 
 void fn_8010454C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801044D4(void *, s32);
-    fn_801044D4((char *)arg0 - 0x34, arg1);
+    M2C_UNK fn_801044D4(Obj80406E20 *, s32);
+    fn_801044D4((Obj80406E20 *)((char *)arg0 - 0x34), arg1);
 }
 
 void fn_80104554(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

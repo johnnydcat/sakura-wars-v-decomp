@@ -1178,7 +1178,7 @@ void fn_8012ED10(Obj803FEF5C *arg0) {
                     fn_8036BD48(obj1, arg0->f50, 1);
                     fn_8036BD48(obj2, arg0->f50, 1);
                 }
-                cam = (T_fn_8012ED10_cam *)(lbl_8056FF88 ? ((void *)((T_lbl_8056FF88 *)((void *)lbl_8056FF88))->f80) : 0);
+                cam = (T_fn_8012ED10_cam *)(lbl_8056FF88 ? ((void *)lbl_8056FF88->f80) : 0);
                 ctx = (T_fn_8012E650_obj *)fn_8018667C((s32)cam, 0);
                 sel = fn_800A8BDC(ctx->f14, arg0->f50, 0);
             again:

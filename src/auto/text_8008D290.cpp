@@ -16,9 +16,11 @@ typedef struct Obj803EA408_fB0 Obj803EA408_fB0;
 typedef struct T_fn_8008D4A8_arg1 T_fn_8008D4A8_arg1;
 typedef struct T_fn_8008D8F0_hdr T_fn_8008D8F0_hdr;
 typedef struct T_fn_8008DF74_obj2 T_fn_8008DF74_obj2;
+/* a reference-counted string: f8 the count, fC the text */
 #define Obj803EA408_fB0_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    char fC[1];
 struct Obj803EA408_fB0 { Obj803EA408_fB0_MEMBERS };
 #define T_fn_8008D4A8_arg1_MEMBERS \
     u8 p0[0x4]; \
@@ -301,7 +303,7 @@ static inline void *StrCreate(void *owner, s8 *s, s32 len) {
 
 extern void *lbl_8056FC10;
 static inline void *StrCStr(Obj803EA408_fB0 *s) {
-    return s ? (u8 *)s + 0xC : lbl_8056FC10;
+    return s ? (void *)s->fC : lbl_8056FC10;
 }
 
 /* strings of functions the linker dead-stripped; kept so the file's .data is as in the ROM */
@@ -407,7 +409,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         void *n2;
         p = fn_8001787C(0x168);
         if (p) {
-            if (arg0->fB0) n2 = (u8 *)arg0->fB0 + 0xC;
+            if (arg0->fB0) n2 = arg0->fB0->fC;
             else n2 = lbl_8056FC10;
             fn_8008F074((void **)(&tmp), 5);
             made = 1;
@@ -517,7 +519,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         }
         e = (u32 *)((u8 *)h + h[2]);
         for (i = 0; i < (s32)h[3]; i++, e++) { q0 = *e; *e = __lwbrx(&q0, 0); }
-        if (arg0->fB0) name = (u8 *)arg0->fB0 + 0xC;
+        if (arg0->fB0) name = arg0->fB0->fC;
         else name = lbl_8056FC10;
         w5.v = fn_803ADAB8((Pair *)&arg0->fA4, lbl_8056F350);
         res = fn_800A3B20(v, fn_8008F528(0), w5.p.b, name);

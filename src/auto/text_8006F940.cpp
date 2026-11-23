@@ -183,10 +183,14 @@ M2C_UNK fn_800179FC(void *, char *, ...);
 /* ---- types and data of the file's static initialiser (defined at the end; merged from auto/text_80070C78.c) ---- */
 typedef struct { u32 a, b, c; } Ptmf_80070C78;
 typedef struct { u32 id; u32 name; Ptmf_80070C78 fn; } Ent_80070C78;
-extern const u32 lbl_803E7C98[0x36];
+/* lbl_803E7C98: the script command table (id, name, handler set up by the static initialiser), then the
+ * file's error messages */
+typedef struct { Ent_80070C78 ent[7]; char msg0[24]; char msg1[16]; char msg2[16]; char msg3[20]; } Tbl_803E7C98;
+typedef struct { Ent_80070C78 ent[3]; } Tbl_803E7D98;
+extern const Tbl_803E7C98 lbl_803E7C98;
 extern u32 lbl_803E7D70[0x6];
 extern u32 lbl_803E7D88[0x4];
-extern const u32 lbl_803E7D98[0xF];
+extern const Tbl_803E7D98 lbl_803E7D98;
 extern u32 lbl_803E7DD4[0x5];
 extern u32 lbl_803E7DE8[0x6];
 extern u32 lbl_803E7E00[0x10];
@@ -223,7 +227,7 @@ void *fn_8006F940(Obj803E7E70 *arg0, void *arg1, s32 arg2) {
     fn_80093C3C(arg0, arg1, 0x109);
     arg0->f10 = lbl_803E7E70;
     arg0->f0 = 0x5243464D;
-    fn_8009518C(arg0, (void *)lbl_803E7C98);
+    fn_8009518C(arg0, (void *)&lbl_803E7C98);
     fn_8006FA7C(arg0);
     arg0->f98 = arg2;
     arg0->f94 = (s32)fn_8000D7B8(arg2 * 0x14);
@@ -418,7 +422,7 @@ void fn_8006FF74(Obj803E7E70 *arg0) {
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_common_subs off
 void fn_8006FFBC(S8006FFBC *arg0) {
-    char *base = (char *)lbl_803E7C98;
+    const Tbl_803E7C98 *base = &lbl_803E7C98;
     s32 sp18;
     s16 tb;
     s32 sp14;
@@ -457,7 +461,7 @@ void fn_8006FFBC(S8006FFBC *arg0) {
             arg0->f48 = 0;
         }
         if (arg0->f48 < 0 || arg0->f48 >= arg0->f98) {
-            fn_800179FC(arg0, base + 0x8C);
+            fn_800179FC(arg0, (char *)base->msg0);
             goto fail;
         }
         arg0->fB4 = (T_fn_8006FFBC_e *)(arg0->f94 + arg0->f48 * 0x14);
@@ -485,7 +489,7 @@ void fn_8006FFBC(S8006FFBC *arg0) {
             break;
         }
         if ((flags & 0x40000000) || !(flags & 0x20000000)) {
-            fn_800179FC(arg0, base + 0xA4);
+            fn_800179FC(arg0, (char *)base->msg1);
             goto fail;
         }
         if (flags & 0x80) {
@@ -497,7 +501,7 @@ void fn_8006FFBC(S8006FFBC *arg0) {
     case 3:
         hdr = fn_80077FA8(arg0->fB4->f4);
         if (hdr[0] != 0x41464345) {
-            fn_800179FC(arg0, base + 0xB4);
+            fn_800179FC(arg0, (char *)base->msg2);
             goto fail;
         }
         off = hdr[2];
@@ -512,7 +516,7 @@ void fn_8006FFBC(S8006FFBC *arg0) {
         chunk = (T_fn_8006FFBC_chunk *)(((u8 *)sec) + hsize);
         for (i = 0; i < count; i++) {
             if (chunk->f0 != 0x48544558) {
-                fn_800179FC(arg0, base + 0xB4);
+                fn_800179FC(arg0, (char *)base->msg2);
                 goto fail;
             }
             t16a = cur->f10;
@@ -546,7 +550,7 @@ void fn_8006FFBC(S8006FFBC *arg0) {
             break;
         }
         if ((flags & 0x40000000) || !(flags & 0x20000000)) {
-            fn_800179FC(arg0, base + 0xC4);
+            fn_800179FC(arg0, (char *)base->msg3);
             goto fail;
         }
         arg0->f58++;
@@ -762,7 +766,7 @@ void *fn_800708C8(Obj803E7E40 *arg0) {
     M2C_FIELD(p, s32 *, 0x110) = 0;
     p->f0 = 0x4543464D;
     arg0->f0 = 0x5449464D;
-    arg0->f18 = (void *)lbl_803E7D98;
+    arg0->f18 = (void *)&lbl_803E7D98;
     return arg0;
 }
 
@@ -923,10 +927,10 @@ extern void fn_800B7230();
 extern void fn_80093E54();
 extern void fn_803ABC68();
 extern void fn_80093DC0();
-extern __declspec(section ".data") const u32 lbl_803E7C98[0x36] = { 0x1, (u32)&lbl_8056EF30, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_8056EF38, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_8056EF40, 0x0, 0x0, 0x0, 0x1131000, (u32)&lbl_8056EF48, 0x0, 0x0, 0x0, 0x1131001, (u32)&lbl_8056EF50, 0x0, 0x0, 0x0, 0x1131002, (u32)&lbl_8056EF58, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_8056EF60, 0x0, 0x0, 0x0, 0x66616365, 0x206C6F61, 0x64206F75, 0x74206F66, 0x2072616E, 0x67650000, 0x4661696C, 0x20526561, 0x64204661, 0x63650000, 0x4E6F7420, 0x46616365, 0x2046696C, 0x65000000, 0x4661696C, 0x20526561, 0x64204661, 0x63652054, 0x65780000 };
+extern __declspec(section ".data") const Tbl_803E7C98 lbl_803E7C98 = { { { 0x1, (u32)&lbl_8056EF30 }, { 0x2, (u32)&lbl_8056EF38 }, { 0x3, (u32)&lbl_8056EF40 }, { 0x1131000, (u32)&lbl_8056EF48 }, { 0x1131001, (u32)&lbl_8056EF50 }, { 0x1131002, (u32)&lbl_8056EF58 }, { 0x0, (u32)&lbl_8056EF60 } }, "face load out of range", "Fail Read Face", "Not Face File", "Fail Read Face Tex" };
 __declspec(section ".data") u32 lbl_803E7D70[0x6] = { 0x66616365, 0x20696420, 0x6F757420, 0x6F662072, 0x616E6765, 0x0 };
 __declspec(section ".data") u32 lbl_803E7D88[0x4] = { 0x66616365, 0x206E6F74, 0x206C6F61, 0x64656400 };
-extern __declspec(section ".data") const u32 lbl_803E7D98[0xF] = { 0x1, (u32)&lbl_8056EF68, 0x0, 0x0, 0x0, 0x3, (u32)&lbl_8056EF70, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
+extern __declspec(section ".data") const Tbl_803E7D98 lbl_803E7D98 = { { { 0x1, (u32)&lbl_8056EF68 }, { 0x3, (u32)&lbl_8056EF70 }, { 0x0, 0x0 } } };
 __declspec(section ".data") u32 lbl_803E7DD4[0x5] = { 0x5B537072, 0x6974655D, 0x4E6F2052, 0x65736F75, 0x72636500 };
 __declspec(section ".data") u32 lbl_803E7DE8[0x6] = { 0x5B537072, 0x6974655D, 0x556E6B6E, 0x6F776E20, 0x53746174, 0x75730000 };
 __declspec(section ".data") u32 lbl_803E7E00[0x10] = { 0x0, 0x0, (u32)fn_80070B48, (u32)fn_803ABC60, (u32)fn_803ABC64, (u32)fn_80070BE8, (u32)fn_803ABC6C, (u32)fn_803ABC70, (u32)fn_803ABC74, (u32)fn_803ABC78, (u32)fn_803ABC7C, (u32)fn_803ABC80, (u32)fn_803ABC88, (u32)fn_800074F8, (u32)fn_80070BD8, 0x0 };
@@ -943,16 +947,16 @@ static Ptmf_80070C78 lbl_803E7EF8 = { 0x0, 0xFFFFFFFF, (u32)fn_80070A14 };
 static Ptmf_80070C78 lbl_803E7F04 = { 0x0, 0xFFFFFFFF, (u32)fn_80070A60 };
 extern Pmf lbl_803C9750;
 void fn_80070C78(void) {
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7C98)[0].fn = *(Pmf *)&lbl_803E7EB0;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7C98)[1].fn = *(Pmf *)&lbl_803E7EBC;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7C98)[2].fn = *(Pmf *)&lbl_803E7EC8;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7C98)[3].fn = *(Pmf *)&lbl_803E7ED4;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7C98)[4].fn = *(Pmf *)&lbl_803E7EE0;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7C98)[5].fn = *(Pmf *)&lbl_803E7EEC;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7C98)[6].fn = lbl_803C9750;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7D98)[0].fn = *(Pmf *)&lbl_803E7EF8;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7D98)[1].fn = *(Pmf *)&lbl_803E7F04;
-    *(Pmf *)&((Ent_80070C78 *)lbl_803E7D98)[2].fn = lbl_803C9750;
+    *(Pmf *)&lbl_803E7C98.ent[0].fn = *(Pmf *)&lbl_803E7EB0;
+    *(Pmf *)&lbl_803E7C98.ent[1].fn = *(Pmf *)&lbl_803E7EBC;
+    *(Pmf *)&lbl_803E7C98.ent[2].fn = *(Pmf *)&lbl_803E7EC8;
+    *(Pmf *)&lbl_803E7C98.ent[3].fn = *(Pmf *)&lbl_803E7ED4;
+    *(Pmf *)&lbl_803E7C98.ent[4].fn = *(Pmf *)&lbl_803E7EE0;
+    *(Pmf *)&lbl_803E7C98.ent[5].fn = *(Pmf *)&lbl_803E7EEC;
+    *(Pmf *)&lbl_803E7C98.ent[6].fn = lbl_803C9750;
+    *(Pmf *)&lbl_803E7D98.ent[0].fn = *(Pmf *)&lbl_803E7EF8;
+    *(Pmf *)&lbl_803E7D98.ent[1].fn = *(Pmf *)&lbl_803E7F04;
+    *(Pmf *)&lbl_803E7D98.ent[2].fn = lbl_803C9750;
 }
 
 #pragma force_active on

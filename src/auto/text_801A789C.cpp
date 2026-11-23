@@ -954,7 +954,7 @@ s32 fn_801A8DE0(T_fn_801A8DE0_arg0 *arg0, s32 arg1) {
     if (!temp) {
         return 0;
     }
-    if (fn_8019F8C0(arg0->f34) == 4 && ((T_lbl_8056FF68 *)((void *) lbl_8056FF68))->f248 == 0) {
+    if (fn_8019F8C0(arg0->f34) == 4 && lbl_8056FF68->f248 == 0) {
         return 0;
     }
     if (fn_801A60F4(arg0) == 0) {
@@ -993,7 +993,7 @@ void *fn_801A8EBC(T_fn_801A8EBC_self *selfArg) {
     s32 result;
 
     type = self->f94;
-    enabled.value = ((T_lbl_8056FF68 *)((void *)lbl_8056FF68))->f0;
+    enabled.value = lbl_8056FF68->f0;
     group = self->f454;
     player = lbl_8056FFBC->f68;
     if (((void *)player) == self) return NULL;
@@ -1078,7 +1078,7 @@ void *fn_801A8EBC(T_fn_801A8EBC_self *selfArg) {
     }
     if (type == 0x69) {
         rate = tbl->f1C;
-    } else if (type == ((T_lbl_8056FF68 *)((void *)lbl_8056FF68))->f30) {
+    } else if (type == lbl_8056FF68->f30) {
         rate = tbl->f14;
     } else {
         rate = ((u32 *)tbl)[fn_80169A2C(((s32)lbl_8056FFBC->f50), type, found->f94)];

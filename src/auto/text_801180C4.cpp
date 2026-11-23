@@ -94,7 +94,8 @@ typedef struct T_fn_8011864C_a T_fn_8011864C_a;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
-    u8 p14[0x54]; \
+    u8 p14[0x50]; \
+    u8 f64[0x4]; /* an embedded object (its first word) */ \
     struct T_lbl_8056FFBC_f68 *f68; \
     u8 p6C[0xB44]; \
     s32 fBB0; \
@@ -192,7 +193,7 @@ M2C_UNK fn_801C19FC(s32);
 static inline void *FindObject(s32 id) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     M2C_UNK fn_8019F2E8(s32, s32, s32);
-    return (void *) fn_8019F2E8((s32)lbl_8056FFBC + 0x64, id, 0);
+    return (void *) fn_8019F2E8((s32)lbl_8056FFBC->f64, id, 0);
 }
 
 static inline void Actor_Call19C8(void *arg0, s32 arg1) {
@@ -273,6 +274,7 @@ typedef struct Obj803FCFE0_801180C4 {
     s32 f4D4;
 } Obj803FCFE0_801180C4;
 void *fn_801180C4(Obj803FCFE0 *arg0) {
+    Obj803FCFE0_801180C4 *self = (Obj803FCFE0_801180C4 *)arg0;
     
     M2C_UNK fn_801A3E10(void *a);
     s32 fn_8000D760(s32);
@@ -288,7 +290,7 @@ void *fn_801180C4(Obj803FCFE0 *arg0) {
     arg0->f34 = ((u8 *)lbl_803FCFE0) + 0x38;
     arg0->f4D0 = 0;
     arg0->f4CC = -1;
-    ((Obj803FCFE0_801180C4 *)arg0)->f4D4 = 0;
+    self->f4D4 = 0;
     if (temp_r5->f18 == NULL || temp_r5->f14 == 0) {
         var_r31 = 0;
     } else {
@@ -360,7 +362,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
     }
     temp_r6 = arg0->f4CC;
     if ((u32) arg0->f8C->f4 == (u32) arg0 &&
-        ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f10 != 2) {
+        lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;
         } else {
@@ -411,6 +413,7 @@ default:return 0;
 }
 
 void fn_801184DC(Obj803FCFE0 *arg0) {
+    Obj803FCFE0_801180C4 *self = (Obj803FCFE0_801180C4 *)arg0;
     M2C_UNK fn_801A5778(void*);
     M2C_UNK fn_801C8D28(void*);
     M2C_UNK fn_80362950(s32);
@@ -432,13 +435,13 @@ void fn_801184DC(Obj803FCFE0 *arg0) {
     s32 i;
     BOOL flag;
     fn_801A5778(arg0);
-    if (!(arg0->f4&0x40000000) && (((u32)arg0->fAC&1) || ((Obj803FCFE0_801180C4 *)arg0)->f4D4!=0)) {
+    if (!(arg0->f4&0x40000000) && (((u32)arg0->fAC&1) || self->f4D4!=0)) {
         if (lbl_8056FFBC->f10==1) {
             flag=fn_801CC084(lbl_8056FFBC->f68->f94)==3;
             if (!flag) {
                 i=0;
                 count=lbl_8056FFBC->fBB0;
-                p=(void**)((s32)lbl_8056FFBC + 0xBB4);
+                p=(void**)&lbl_8056FFBC->fBB4;
                 last=count-1;
                 for (;i<count;++p,++i) {
                     flag=fn_801CC084(((T_lbl_8056FFBC_f68 *)(*p))->f94)==3;
@@ -665,7 +668,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
     count = 0;
     i = 0;
     while (i < 8) {
-        if (fn_8019F2E8((s32)lbl_8056FFBC + 0x64, i + 0xFA6, 0) == 0) {
+        if (fn_8019F2E8((s32)lbl_8056FFBC->f64, i + 0xFA6, 0) == 0) {
             *p = i;
             p++;
             count++;
@@ -748,6 +751,7 @@ void fn_80118D18(Obj803FCDF4 *arg0) {
     void *obj;
     s32 i;
     s32 enabled; T80118D18_a *self = (T80118D18_a *)arg0;
+    Obj80406E20 *p;
 
     switch (arg0->f64) {
     case 0:
@@ -756,7 +760,8 @@ void fn_80118D18(Obj803FCDF4 *arg0) {
         obj = fn_801B3700(arg0->f4C, i, 0x4E20, 1);
         if (obj == NULL) return;
         fn_801B3A84((s32) arg0->f4C, 0x2B5C);
-        fn_801B3040(obj, ((Obj80406E20 *)arg0->f4C->f46C)->f90, -1);
+    p = (Obj80406E20 *)arg0->f4C->f46C;
+        fn_801B3040(obj, p->f90, -1);
         arg0->f68 = 0;
         arg0->f64 = 1;
         ActorVt_v44_19((Obj80406E20V *)arg0->f4C);

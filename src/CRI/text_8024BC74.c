@@ -3,6 +3,15 @@
 #include "cri/sj.h"
 #include "cri/mwsfd.h"
 #include "cri/sfd.h"
+/* MWSFD_TRIF / MWSFD_TROBJ: the API trace object attached at lbl_8046E738 (first word: its function table; f24
+ * receives a trace record's in/out block) */
+typedef struct MWSFD_TRIF {
+    u8 pad0[0x14];
+    void (*f14)(void *);
+    u8 pad18[0xC];
+    union { void (*f24)(void *, void *); s32 (*f24_fn)(void *, void *); };
+} MWSFD_TRIF;
+typedef struct MWSFD_TROBJ { MWSFD_TRIF *vt; } MWSFD_TROBJ;
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8024BC74: first parameter of criProcess8026E334 */
 /* MWPLY_OBJ: first parameter of fn_8024CAB8 */
@@ -110,6 +119,8 @@ SJ_Destroy(obj);
 }
 
 #include "stdarg.h"
+typedef struct StrPool_803CED70 { char s0[45]; char s2D[40]; char s55[47]; char s84[48]; char sB4[42]; char sDE[43]; char s109[47]; char s138[42]; char s162[44]; char s18E[50]; char s1C0[43]; char s1EB[49]; char s21C[45]; char s249[49]; char s27A[145]; char s30B[45]; } StrPool_803CED70;
+typedef struct StrPool_803CEA50 { char s0[130]; char s82[60]; char sBE[44]; char sEA[49]; char s11B[47]; char s14A[30]; char s168[135]; char s1EF[140]; char s27B[33]; char s29C[82]; char s2EE[50]; } StrPool_803CEA50;
 
 typedef struct HookCallback {
     /* 0x00 */ void (*fn)(s32);
@@ -189,7 +200,7 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
     s32 fn_8027D5B0(void *, s32 *);
     s32 SFD_RelFrm(s32, s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern const char lbl_803CEA50[];
+    extern const StrPool_803CEA50 lbl_803CEA50;
     s32 sp10;
     s32 spC;
     s32 sp8;
@@ -201,7 +212,7 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
     S8024BC74_obj *obj;
 
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32)(lbl_803CEA50 + 0xBE));
+        MWSFSVM_Error((s32)(lbl_803CEA50.sBE));
         memset(arg1, 0, 0xA8);
         arg1->bufadr = 0;
         return;
@@ -210,7 +221,7 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
     if (state == 0) {
         arg0->x638 = 1;
     } else if (state != 1) {
-        MWSFSVM_Error((s32)(lbl_803CEA50 + 0x82));
+        MWSFSVM_Error((s32)(lbl_803CEA50.s82));
     }
     temp_r3 = mwPlyGetSfdHn(arg0);
     if (temp_r3 == 0) {
@@ -223,7 +234,7 @@ void mwPlyGetCurFrm(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
         temp_r26 = arg0->prm.nfrm_pool_wk;
         for (var_r27 = 0; var_r27 < temp_r26; var_r27++) {
             if (MWSFD_IsEnableHndl(arg0) != 1) {
-                MWSFSVM_Error((s32)(lbl_803CEA50 + 0xEA));
+                MWSFSVM_Error((s32)(lbl_803CEA50.sEA));
                 var_r3 = 0;
             } else {
                 var_r3 = mwPlyGetSfdHn(arg0);
@@ -285,7 +296,7 @@ void fn_8024BF14(MWPLY_OBJ *arg0, S8024BC74_obj *arg1, MWS_FRM *arg2, void *unus
  s32 fn_8024EA08(MWPLY_OBJ *,s32);
  s32 mwPlyFxGetCompoMode(s32);
  s32 MWSFD_GetUsePicUsr(void);
- extern const char lbl_803CEA50[];
+ extern const StrPool_803CEA50 lbl_803CEA50;
     s32 sp14;
     s32 sp10;
     s32 spC;
@@ -347,7 +358,7 @@ var_r29_1: var_r29 = 1; goto var_r29_done;
 var_r29_2: var_r29 = 2; goto var_r29_done;
 var_r29_3: var_r29 = 3; goto var_r29_done;
 var_r29_4: var_r29 = 4; goto var_r29_done;
-var_r29_default: MWSFSVM_Error((s32)lbl_803CEA50 + 0x11B); var_r29 = 1;
+var_r29_default: MWSFSVM_Error((s32)lbl_803CEA50.s11B); var_r29 = 1;
 var_r29_done:
     temp_r26 = arg1->f34;
     temp_r25 = arg1->f18;
@@ -356,7 +367,7 @@ var_r29_done:
     temp_r23 = arg1->f24;
     temp_r22 = arg1->f28;
     if (fn_8027FE28((void *)var_r18, &sp8) != 0) {
-        MWSFSVM_Error((s32)lbl_803CEA50 + 0x14A);
+        MWSFSVM_Error((s32)lbl_803CEA50.s14A);
     }
     var_r4 = sp8;
     if (((sp8 % 999) == 0) && ((temp_r25 % 999) != 0)) {
@@ -452,7 +463,7 @@ var_r29_done:
     if (arg1->f6C != 0) goto output_done;
     var_r18_2 = 2; goto output_done;
 output_two: var_r18_2 = 2; goto output_done;
-output_error: MWSFSVM_Error((s32)lbl_803CEA50 + 0x168);
+output_error: MWSFSVM_Error((s32)lbl_803CEA50.s168);
 output_done:
     if ((MWSFD_GetUsePicUsr() == 1) && (fn_802890B8((void *)temp_r14_2, temp_r15) == 1)) {
         var_r18_2 = 2;
@@ -543,7 +554,7 @@ void mwPlyRelCurFrm(MWPLY_OBJ *arg0) {
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
     s32 mwPlyGetSfdHn(void *);
     s32 SFD_RelFrm(s32, s32);
-    extern const char lbl_803CEA50[];
+    extern const StrPool_803CEA50 lbl_803CEA50;
     s32 data;
     s32 a;
     s32 b;
@@ -551,7 +562,7 @@ void mwPlyRelCurFrm(MWPLY_OBJ *arg0) {
     s32 h;
 
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32) (lbl_803CEA50 + 0x1EF));
+        MWSFSVM_Error((s32) (lbl_803CEA50.s1EF));
         return;
     }
     state = arg0->x638;
@@ -561,7 +572,7 @@ void mwPlyRelCurFrm(MWPLY_OBJ *arg0) {
     if (state == 0) {
         arg0->x638 = 1;
     } else if (state != 1) {
-        MWSFSVM_Error((s32) (lbl_803CEA50 + 0x82));
+        MWSFSVM_Error((s32) (lbl_803CEA50.s82));
     }
     h = mwPlyGetSfdHn(arg0);
     if (a > b) {
@@ -594,7 +605,7 @@ void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
     s32 fn_80282C1C();
     void fn_8028280C(void *);
     M2C_UNK MWSFSVM_Error(s32, ...);
-    extern const char lbl_803CEA50[];
+    extern const StrPool_803CEA50 lbl_803CEA50;
     u32 var_r28;
     s32 var_r29;
     s32 var_r27;
@@ -619,7 +630,7 @@ void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
     for (var_r27 = 2; var_r27 <= 3; var_r27++) {
         void *temp_r3 = fn_80282778(arg0 + ((var_r27 - 1) << 11), arg1 - ((var_r27 - 1) << 11), sp40);
         if (temp_r3 == 0) {
-            MWSFSVM_Error((s32) (lbl_803CEA50 + 0x27b));
+            MWSFSVM_Error((s32) (lbl_803CEA50.s27B));
             continue;
         }
         if (fn_80282818(temp_r3, &sp30) != 1 || sp30 != 1) {
@@ -817,7 +828,7 @@ s32 fn_80282C1C(void *, s32, s32 *);
 void fn_8024D19C(void *, s32 *, s32 *, s32 *, s32 *);
 void fn_8024CDC4(MWPLY_OBJ *, void *);
 M2C_UNK MWSFSVM_Error(s32, ...);
-extern const char lbl_803CEA50[];
+extern const StrPool_803CEA50 lbl_803CEA50;
 u8 sp48[32];
 s64 ts;
 s32 sp38;
@@ -831,7 +842,7 @@ arg0->sfh_cnt++;
 if (arg2 < 0x800 || arg1 == 0) return;
 h = fn_80282778(arg1, arg2, sp48);
 if (h == 0) {
-MWSFSVM_Error((s32)(lbl_803CEA50 + 0x29C));
+MWSFSVM_Error((s32)(lbl_803CEA50.s29C));
 return;
 }
 if (fn_80282818(h, &sp38) != 1 || sp38 != 1) {
@@ -1004,15 +1015,15 @@ s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
 s32 fn_8027FE28(void *,s32 *);
 s32 fn_8027E764(void *,void *);
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-extern const char lbl_803CEA50[];
+extern const StrPool_803CEA50 lbl_803CEA50;
 CriInfo64 info;
 s32 value;
 s32 ring;
-void *handle; MWPLY_OBJ *p; MWPLY_OBJ *entry; MWPLY_OBJ *scan;
+void *handle; MWPLY_OBJ *p; MWSFD_SFHREC *entry; MWPLY_OBJ *scan;
 s32 type,i;
 u32 high,low;
 s32 found;
-if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CEA50+0x2EE));return;}
+if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CEA50.s2EE));return;}
 memset(arg1,0,4);
 type=arg0->prm.mode;
 if(type==1 || type==3 || type==7 || type==9) {
@@ -1028,17 +1039,17 @@ if(scan->ach[0].valid==1) {found=i;break;}
 arg1->bufadr=1;
 arg1->fmt=arg0->prm.mode;
 ring*=0x38;
-entry=(MWPLY_OBJ *)((u8*)arg0+ring); /* sfh[sfh_cur % 8] through a shifted handle */
-arg1->width=entry->sfh[0].width;
-arg1->height=entry->sfh[0].height;
-arg1->x10=entry->sfh[0].x10;
-arg1->x14=entry->sfh[0].x14;
+entry=(MWSFD_SFHREC *)((u8*)arg0->sfh+ring);
+arg1->width=entry->width;
+arg1->height=entry->height;
+arg1->x10=entry->x10;
+arg1->x14=entry->x14;
 arg1->pstruct=value;
-arg1->fps=entry->sfh[0].fps;
-arg1->time=entry->sfh[0].compo;
-arg1->x24=entry->sfh[0].x28;
-arg1->x3C=entry->sfh[0].x2C;
-high=entry->sfh[0].ts_hi; low=entry->sfh[0].ts_lo;
+arg1->fps=entry->fps;
+arg1->time=entry->compo;
+arg1->x24=entry->x28;
+arg1->x3C=entry->x2C;
+high=entry->ts_hi; low=entry->ts_lo;
 arg1->usrlen=low; arg1->usrdat=high;
 arg1->frmno=info.words[10];
 arg1->tblsrc=info.words[9];
@@ -1069,46 +1080,36 @@ void fn_8024D4CC(void) {
 
 }
 
-typedef struct T_fn_8024D4D0_deref_p {
-    u8 pad0[0x24];
-    void (*f24)(void *, void *);
-} T_fn_8024D4D0_deref_p;
 void mwPlyEntryFname(MWPLY_OBJ *arg0, s32 arg1) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
     s32 fn_80240460(s32,s32);
-    extern const char lbl_803CED70[];
+    extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412B58;
-    extern void *lbl_8046E738[];
-    void *p;
+    extern MWSFD_TROBJ *lbl_8046E738[];
+    MWSFD_TROBJ *p;
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32)lbl_803CED70); return;
+        MWSFSVM_Error((s32)lbl_803CED70.s0); return;
     }
     if (arg1==0) {
-        MWSFSVM_Error((s32)(lbl_803CED70+0x2D)); return;
+        MWSFSVM_Error((s32)(lbl_803CED70.s2D)); return;
     }
     p=lbl_8046E738[0];
     if(p!=NULL) {
         lbl_80412B58.in.arg[0].val=arg0;
         lbl_80412B58.in.arg[1].val=(void *)arg1;
-        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p,&lbl_80412B58.in);
+        p->vt->f24(p,&lbl_80412B58.in);
     }
     if(arg0->prm.mode!=0xA) {
         if(fn_80240460(arg0->lsc,arg1)<0) {
             arg0->stat=4;
-            MWSFSVM_Error((s32)(lbl_803CED70+0x55),arg1);
+            MWSFSVM_Error((s32)(lbl_803CED70.s55),arg1);
         } else arg0->x94++;
     }
     p=lbl_8046E738[0];
-    if(p!=NULL) ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p,&lbl_80412B58.out);
+    if(p!=NULL) p->vt->f24(p,&lbl_80412B58.out);
 }
 
-typedef struct T_fn_8024D5F4_deref_p {
-    u8 pad0[0x14];
-    void (*f14)(void *);
-    u8 pad18[0xC];
-    void (*f24)(void *, void *);
-} T_fn_8024D5F4_deref_p;
 void mwPlyStartSeamless(MWPLY_OBJ *arg0) {
  s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
  M2C_UNK MWSFSVM_Error(s32,...);
@@ -1116,51 +1117,52 @@ void mwPlyStartSeamless(MWPLY_OBJ *arg0) {
  void MWSFCRE_SetSupplySj(void *);
  void mwply_StartSj(void *,s32);
  void fn_80252F08(void *);
- extern const char lbl_803CED70[];
+ extern const StrPool_803CED70 lbl_803CED70;
  extern MWSFD_TRREC lbl_80412C2C;
- extern void *lbl_8046E738[];
- struct SJ_OBJ *p;
- if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CED70+0x84));return;}
+ extern MWSFD_TROBJ *lbl_8046E738[];
+ MWSFD_TROBJ *p;
+ struct SJ_OBJ *sj;
+ if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CED70.s84));return;}
  p=lbl_8046E738[0];
  if(p) {
  lbl_80412C2C.in.arg[0].val=arg0;
- ((T_fn_8024D5F4_deref_p *)(*(void **)p))->f24(p,&lbl_80412C2C.in);
+ p->vt->f24(p,&lbl_80412C2C.in);
  }
- if(MWSFD_IsEnableHndl(arg0)!=1) MWSFSVM_Error((s32)(lbl_803CED70+0xB4));
+ if(MWSFD_IsEnableHndl(arg0)!=1) MWSFSVM_Error((s32)(lbl_803CED70.sB4));
  else arg0->linkstm=1;
  mwply_StartSj(arg0,arg0->sji);
  fn_80252F08(arg0);
  LSC_Start(arg0->lsc);
- p=(void *)arg0->file_sj;
- if(p) SJ_Reset(p);
+ sj=(struct SJ_OBJ *)arg0->file_sj;
+ if(sj) SJ_Reset(sj);
  MWSFCRE_SetSupplySj(arg0);
  arg0->x638=0;
  p=lbl_8046E738[0];
- if(p) ((T_fn_8024D5F4_deref_p *)(*(void **)p))->f24(p,&lbl_80412C2C.out);
+ if(p) p->vt->f24(p,&lbl_80412C2C.out);
 }
 
 void mwPlySetLpFlg(MWPLY_OBJ *arg0, s32 arg1) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
-    extern const char lbl_803CED70[];
+    extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412DD4;
-    extern void *lbl_8046E738[];
-    void *p;
+    extern MWSFD_TROBJ *lbl_8046E738[];
+    MWSFD_TROBJ *p;
 
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32) (lbl_803CED70 + 0xDE));
+        MWSFSVM_Error((s32) (lbl_803CED70.sDE));
         return;
     }
     p = lbl_8046E738[0];
     if (p != NULL) {
         lbl_80412DD4.in.arg[0].val = arg0;
         lbl_80412DD4.in.arg[1].val = &arg1;
-        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412DD4.in);
+        p->vt->f24(p, &lbl_80412DD4.in);
     }
     LSC_SetLpFlg(((u8 *)arg0->lsc), arg1);
     p = lbl_8046E738[0];
     if (p != NULL) {
-        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412DD4.out);
+        p->vt->f24(p, &lbl_80412DD4.out);
     }
 }
 
@@ -1172,26 +1174,26 @@ void mwPlyStartFnameLp(MWPLY_OBJ *arg0, s32 arg1) {
     void mwPlyEntryFname(MWPLY_OBJ *, s32);
     void LSC_SetLpFlg(u8 *, s32);
     void mwPlyStartSeamless(MWPLY_OBJ *);
-    extern const char lbl_803CED70[];
+    extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_804129B0;
     extern MWSFD_TRREC lbl_80412DD4;
-    extern void *lbl_8046E738[];
+    extern MWSFD_TROBJ *lbl_8046E738[];
     s32 sp8;
-    void *p;
+    MWSFD_TROBJ *p;
 
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32) (lbl_803CED70 + 0x109));
+        MWSFSVM_Error((s32) (lbl_803CED70.s109));
         return;
     }
     if (arg1 == 0) {
-        MWSFSVM_Error((s32) (lbl_803CED70 + 0x138));
+        MWSFSVM_Error((s32) (lbl_803CED70.s138));
         return;
     }
     p = lbl_8046E738[0];
     if (p != NULL) {
         lbl_804129B0.in.arg[0].val = arg0;
         lbl_804129B0.in.arg[1].val = (void *)arg1;
-        ((T_fn_8024D4D0_deref_p *)(*(void **) p))->f24(p, &lbl_804129B0.in);
+        p->vt->f24(p, &lbl_804129B0.in);
     }
     fn_80252FCC(arg0, (s8 *) arg1);
     if (arg0->prm.mode != 0xA) {
@@ -1199,18 +1201,18 @@ void mwPlyStartFnameLp(MWPLY_OBJ *arg0, s32 arg1) {
         mwPlyEntryFname(arg0, arg0->x4E8);
         sp8 = 1;
         if (MWSFD_IsEnableHndl(arg0) != 1) {
-            MWSFSVM_Error((s32) (lbl_803CED70 + 0xDE));
+            MWSFSVM_Error((s32) (lbl_803CED70.sDE));
         } else {
             p = lbl_8046E738[0];
             if (p != NULL) {
                 lbl_80412DD4.in.arg[0].val = arg0;
                 lbl_80412DD4.in.arg[1].val = &sp8;
-                ((T_fn_8024D4D0_deref_p *)(*(void **) p))->f24(p, &lbl_80412DD4.in);
+                p->vt->f24(p, &lbl_80412DD4.in);
             }
             LSC_SetLpFlg((u8 *)arg0->lsc, sp8);
             p = lbl_8046E738[0];
             if (p != NULL) {
-                ((T_fn_8024D4D0_deref_p *)(*(void **) p))->f24(p, &lbl_80412DD4.out);
+                p->vt->f24(p, &lbl_80412DD4.out);
             }
         }
         mwPlyStartSeamless(arg0);
@@ -1222,90 +1224,86 @@ void mwPlyStartFnameLp(MWPLY_OBJ *arg0, s32 arg1) {
     }
     p = lbl_8046E738[0];
     if (p != NULL) {
-        ((T_fn_8024D4D0_deref_p *)(*(void **) p))->f24(p, &lbl_804129B0.out);
+        p->vt->f24(p, &lbl_804129B0.out);
     }
 }
 
 void mwPlyReleaseSeamless(MWPLY_OBJ *arg0) {
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
     M2C_UNK MWSFSVM_Error(s32, ...);
-    extern const char lbl_803CED70[];
+    extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412D00;
-    extern void *lbl_8046E738[];
-    void *p;
-    if (MWSFD_IsEnableHndl(arg0) != 1) { MWSFSVM_Error((s32)(lbl_803CED70 + 0x18E)); return; }
+    extern MWSFD_TROBJ *lbl_8046E738[];
+    MWSFD_TROBJ *p;
+    if (MWSFD_IsEnableHndl(arg0) != 1) { MWSFSVM_Error((s32)(lbl_803CED70.s18E)); return; }
     p = lbl_8046E738[0];
     if (p != NULL) {
         lbl_80412D00.in.arg[0].val = arg0;
-        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412D00.in);
+        p->vt->f24(p, &lbl_80412D00.in);
     }
-    if (MWSFD_IsEnableHndl(arg0) != 1) { MWSFSVM_Error((s32)(lbl_803CED70 + 0xB4)); }
+    if (MWSFD_IsEnableHndl(arg0) != 1) { MWSFSVM_Error((s32)(lbl_803CED70.sB4)); }
     else {
         if ((s32) arg0->linkstm == 1) arg0->linkstm_req = 1;
         arg0->linkstm = 0;
     }
     p = lbl_8046E738[0];
-    if (p != NULL) ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412D00.out);
+    if (p != NULL) p->vt->f24(p, &lbl_80412D00.out);
 }
 
 void mwPlyEntryAfs(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
  M2C_UNK MWSFSVM_Error(s32, ...);
  s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
- extern const char lbl_803CED70[];
+ extern const StrPool_803CED70 lbl_803CED70;
  s32 a,b,c;
  s32 p;
  if(MWSFD_IsEnableHndl(arg0)!=1) {
- MWSFSVM_Error((s32)(lbl_803CED70+0x1C0)); return;
+ MWSFSVM_Error((s32)(lbl_803CED70.s1C0)); return;
  }
  p=arg0->lsc;
  if(ADXF_GetFnameRangeEx(arg1,arg2,arg0->x4E8,(s32)&a,(s32)&b,(s32)&c)==0) {
  fn_802404C0(p,(s32)fn_8022CBF0(arg1),a,b,c); return;
  }
- MWSFSVM_Error((s32)(lbl_803CED70+0x1EB),arg1,arg2);
+ MWSFSVM_Error((s32)(lbl_803CED70.s1EB),arg1,arg2);
 }
 
-typedef struct T_fn_8024DB5C_deref_q {
-    u8 pad0[0x24];
-    void (*f24)(void *, void *);
-} T_fn_8024DB5C_deref_q;
 void fn_8024DB5C(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
-    extern const char lbl_803CED70[];
+    extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412DD4;
-    extern void *lbl_8046E738[];
+    extern MWSFD_TROBJ *lbl_8046E738[];
     s32 c, b, a;
     s32 p;
     s32 sp8;
-    void *q;
+    MWSFD_TROBJ *q;
 
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32) (lbl_803CED70 + 0x21C));
+        MWSFSVM_Error((s32) (lbl_803CED70.s21C));
         return;
     }
     LSC_Stop(arg0->lsc);
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32) (lbl_803CED70 + 0x1C0));
+        MWSFSVM_Error((s32) (lbl_803CED70.s1C0));
     } else {
         p = arg0->lsc;
         if (ADXF_GetFnameRangeEx(arg1, arg2, arg0->x4E8, (s32) &a, (s32) &b, (s32) &c) == 0) {
             fn_802404C0(p, (s32) fn_8022CBF0(arg1), a, b, c);
         } else {
-            MWSFSVM_Error((s32) (lbl_803CED70 + 0x1EB), arg1, arg2);
+            MWSFSVM_Error((s32) (lbl_803CED70.s1EB), arg1, arg2);
         }
     }
     sp8 = 1;
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32) (lbl_803CED70 + 0xDE));
+        MWSFSVM_Error((s32) (lbl_803CED70.sDE));
     } else {
         q = lbl_8046E738[0];
         if (q != NULL) {
             lbl_80412DD4.in.arg[0].val = arg0;
             lbl_80412DD4.in.arg[1].val = &sp8;
-            ((T_fn_8024DB5C_deref_q *)(*(void **) q))->f24(q, &lbl_80412DD4.in);
+            q->vt->f24(q, &lbl_80412DD4.in);
         }
         LSC_SetLpFlg((u8 *)arg0->lsc, sp8);
         q = lbl_8046E738[0];
-        if (q != NULL) ((T_fn_8024DB5C_deref_q *)(*(void **) q))->f24(q, &lbl_80412DD4.out);
+        if (q != NULL) q->vt->f24(q, &lbl_80412DD4.out);
     }
     mwPlyStartSeamless(arg0);
     arg0->x648 = 2;
@@ -1318,30 +1316,30 @@ void fn_8024DB5C(MWPLY_OBJ *arg0, s32 arg1, s32 arg2) {
 void mwPlyStartFnameRangeLp(MWPLY_OBJ *arg0, s8 *arg1, s32 arg2, s32 arg3) {
 void fn_80252FCC(void *,s8 *);
 s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
-extern const char lbl_803CED70[];
+extern const StrPool_803CED70 lbl_803CED70;
 extern MWSFD_TRREC lbl_80412DD4;
-extern void *lbl_8046E738[];
+extern MWSFD_TROBJ *lbl_8046E738[];
 s32 sp8;
 s32 temp;
-void *p;
-if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CED70+0x27A));return;}
+MWSFD_TROBJ *p;
+if(MWSFD_IsEnableHndl(arg0)!=1) {MWSFSVM_Error((s32)(lbl_803CED70.s27A));return;}
 fn_80252FCC(arg0,arg1);
 LSC_Stop(arg0->lsc);
 temp=arg0->x4E8;
-if(MWSFD_IsEnableHndl(arg0)!=1) MWSFSVM_Error((s32)(lbl_803CED70+0x249));
+if(MWSFD_IsEnableHndl(arg0)!=1) MWSFSVM_Error((s32)(lbl_803CED70.s249));
 else fn_802404C0(arg0->lsc,temp,0,arg2,arg3);
 sp8=1;
-if(MWSFD_IsEnableHndl(arg0)!=1) MWSFSVM_Error((s32)(lbl_803CED70+0xDE));
+if(MWSFD_IsEnableHndl(arg0)!=1) MWSFSVM_Error((s32)(lbl_803CED70.sDE));
 else {
 p=lbl_8046E738[0];
 if(p) {
 lbl_80412DD4.in.arg[0].val=arg0;
 lbl_80412DD4.in.arg[1].val=&sp8;
-((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p,&lbl_80412DD4.in);
+p->vt->f24(p,&lbl_80412DD4.in);
 }
 LSC_SetLpFlg((u8 *)arg0->lsc,sp8);
 p=lbl_8046E738[0];
-if(p) ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p,&lbl_80412DD4.out);
+if(p) p->vt->f24(p,&lbl_80412DD4.out);
 }
 mwPlyStartSeamless(arg0);
 arg0->x648=3;
@@ -1381,10 +1379,10 @@ M2C_UNK fn_8024DF08(T_fn_8024DEF4_arg0 *arg0, s32 arg1) {
 void mwPlyLinkStm(MWPLY_OBJ *arg0, s32 arg1) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
-    extern const char lbl_803CED70[];
+    extern const StrPool_803CED70 lbl_803CED70;
 
     if (MWSFD_IsEnableHndl(arg0) != 1) {
-        MWSFSVM_Error((s32) (lbl_803CED70 + 0xB4));
+        MWSFSVM_Error((s32) (lbl_803CED70.sB4));
         return;
     }
     if ((s32) arg0->linkstm == 1 && arg1 == 0) {
@@ -1410,14 +1408,14 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
     void LSC_SetLpFlg(u8 *, s32);
     void mwPlyStartSeamless(MWPLY_OBJ *);
     void mwPlyStartFnameRangeLp(MWPLY_OBJ *, s8 *, s32, s32);
-    extern const char lbl_803CED70[];
+    extern const StrPool_803CED70 lbl_803CED70;
     extern MWSFD_TRREC lbl_80412DD4;
     extern MWSFD_TRREC lbl_80412A84;
     extern MWSFD_TRREC lbl_80412D00;
-    extern void *lbl_8046E738[];
+    extern MWSFD_TROBJ *lbl_8046E738[];
     s32 sp30, sp2C, sp28, sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
     s32 result;
-    void *p;
+    MWSFD_TROBJ *p;
     s32 temp28;
     MWPLY_OBJ *self = arg0;
     s32 temp31, temp30;
@@ -1432,7 +1430,7 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
         fn_802532F0(self, 0x36, &sp2C);
         fn_8027FE28((void *)self->sfd, &sp30);
         if (sp30 <= 0) {
-            MWSFSVM_Error((s32)(lbl_803CED70 + 0x30B));
+            MWSFSVM_Error((s32)(lbl_803CED70.s30B));
             result = -1;
             self->x660 = sp2C;
         } else {
@@ -1460,33 +1458,33 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
             temp31 = self->x654;
             temp30 = self->x650;
             if (MWSFD_IsEnableHndl(self) != 1) {
-                MWSFSVM_Error((s32)(lbl_803CED70 + 0x21C));
+                MWSFSVM_Error((s32)(lbl_803CED70.s21C));
             } else {
                 LSC_Stop(self->lsc);
                 if (MWSFD_IsEnableHndl(self) != 1) {
-                    MWSFSVM_Error((s32)(lbl_803CED70 + 0x1C0));
+                    MWSFSVM_Error((s32)(lbl_803CED70.s1C0));
                 } else {
                     temp28 = self->lsc;
                     if (ADXF_GetFnameRangeEx(temp30, temp31, self->x4E8, (s32)&sp20, (s32)&sp24, (s32)&sp28) == 0) {
                         fn_802404C0(temp28, (s32)fn_8022CBF0(temp30), sp20, sp24, sp28);
                     } else {
-                        MWSFSVM_Error((s32)(lbl_803CED70 + 0x1EB), temp30, temp31);
+                        MWSFSVM_Error((s32)(lbl_803CED70.s1EB), temp30, temp31);
                     }
                 }
                 sp1C = 1;
                 if (MWSFD_IsEnableHndl(self) != 1) {
-                    MWSFSVM_Error((s32)(lbl_803CED70 + 0xDE));
+                    MWSFSVM_Error((s32)(lbl_803CED70.sDE));
                 } else {
                     p = lbl_8046E738[0];
                     if (p != NULL) {
                         lbl_80412DD4.in.arg[0].val = self;
                         lbl_80412DD4.in.arg[1].val = &sp1C;
-                        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412DD4.in);
+                        p->vt->f24(p, &lbl_80412DD4.in);
                     }
                     LSC_SetLpFlg((u8 *)self->lsc, sp1C);
                     p = lbl_8046E738[0];
                     if (p != NULL) {
-                        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412DD4.out);
+                        p->vt->f24(p, &lbl_80412DD4.out);
                     }
                 }
                 mwPlyStartSeamless(self);
@@ -1512,39 +1510,39 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
             return;
         }
         if (MWSFD_IsEnableHndl(self) != 1) {
-            MWSFSVM_Error((s32)(lbl_803CED70 + 0x162));
+            MWSFSVM_Error((s32)(lbl_803CED70.s162));
         } else {
             p = lbl_8046E738[0];
             if (p != NULL) {
                 lbl_80412A84.in.arg[0].val = self;
-                ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412A84.in);
+                p->vt->f24(p, &lbl_80412A84.in);
             }
             sp10 = 0;
             if (MWSFD_IsEnableHndl(self) != 1) {
-                MWSFSVM_Error((s32)(lbl_803CED70 + 0xDE));
+                MWSFSVM_Error((s32)(lbl_803CED70.sDE));
             } else {
                 p = lbl_8046E738[0];
                 if (p != NULL) {
                     lbl_80412DD4.in.arg[0].val = self;
                     lbl_80412DD4.in.arg[1].val = &sp10;
-                    ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412DD4.in);
+                    p->vt->f24(p, &lbl_80412DD4.in);
                 }
                 LSC_SetLpFlg((u8 *)self->lsc, sp10);
                 p = lbl_8046E738[0];
                 if (p != NULL) {
-                    ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412DD4.out);
+                    p->vt->f24(p, &lbl_80412DD4.out);
                 }
             }
             if (MWSFD_IsEnableHndl(self) != 1) {
-                MWSFSVM_Error((s32)(lbl_803CED70 + 0x18E));
+                MWSFSVM_Error((s32)(lbl_803CED70.s18E));
             } else {
                 p = lbl_8046E738[0];
                 if (p != NULL) {
                     lbl_80412D00.in.arg[0].val = self;
-                    ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412D00.in);
+                    p->vt->f24(p, &lbl_80412D00.in);
                 }
                 if (MWSFD_IsEnableHndl(self) != 1) {
-                    MWSFSVM_Error((s32)(lbl_803CED70 + 0xB4));
+                    MWSFSVM_Error((s32)(lbl_803CED70.sB4));
                 } else {
                     if ((s32)self->linkstm == 1) {
                         self->linkstm_req = 1;
@@ -1553,13 +1551,13 @@ void fn_8024DF94(MWPLY_OBJ *arg0) {
                 }
                 p = lbl_8046E738[0];
                 if (p != NULL) {
-                    ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412D00.out);
+                    p->vt->f24(p, &lbl_80412D00.out);
                 }
             }
             self->x64C = 4;
             p = lbl_8046E738[0];
             if (p != NULL) {
-                ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80412A84.out);
+                p->vt->f24(p, &lbl_80412A84.out);
             }
         }
         self->x64C = 3;
@@ -1636,37 +1634,37 @@ s32 MWSFSVM_Error(s32 fmt, ...) {
  s32 vsprintf(char *,const char *,va_list);
  void SVM_CallErr1(s32);
  extern MWSFD_TRREC lbl_80413050;
- extern void *lbl_8046E738[];
+ extern MWSFD_TROBJ *lbl_8046E738[];
  va_list ap;
- void *obj;
+ MWSFD_TROBJ *obj;
  memset(lbl_8046E578,0,0x100);
  __builtin_va_info(&ap);
  vsprintf((char *)lbl_8046E578,(const char *)fmt,ap);
  obj=lbl_8046E738[0];
  if(obj) {
   lbl_80413050.in.arg[0].val=lbl_8046E578;
-  ((T_fn_8024E658_deref_obj *)(*(void **)obj))->f24(obj,&lbl_80413050.in);
+  obj->vt->f24(obj,&lbl_80413050.in);
  }
  SVM_CallErr1((s32)lbl_8046E578);
  obj=lbl_8046E738[0];
- if(obj) return ((T_fn_8024E658_deref_obj *)(*(void **)obj))->f24_fn(obj,&lbl_80413050.out);
+ if(obj) return obj->vt->f24_fn(obj,&lbl_80413050.out);
  return (s32)obj;
 }
 
 void MWSFSVM_GotoIdleBorder(void) {
     M2C_UNK SVM_GotoSvrBorder(M2C_UNK);
     extern MWSFD_TRREC lbl_80413124;
-    extern void *lbl_8046E738[];
-    void *p;
+    extern MWSFD_TROBJ *lbl_8046E738[];
+    MWSFD_TROBJ *p;
 
     p = lbl_8046E738[0];
     if (p != NULL) {
-        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80413124.in);
+        p->vt->f24(p, &lbl_80413124.in);
     }
     SVM_GotoSvrBorder(6);
     p = lbl_8046E738[0];
     if (p != NULL) {
-        ((T_fn_8024D4D0_deref_p *)(*(void **)p))->f24(p, &lbl_80413124.out);
+        p->vt->f24(p, &lbl_80413124.out);
     }
 }
 
@@ -1956,8 +1954,8 @@ s32 fn_8028910C(void *arg0, s32 arg1);
 void fn_80289160(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3);
 
 /* .rodata of this file (0x803CEA50-0x803CF0A8), in ROM order; after the code so that the functions see only their extern declarations */
-const char lbl_803CEA50[0x320] = "E1122629 mwPlySetFrmSync: handle is invalid.\0E2010801 mwPlyGetFrmSync: handle is invalid.\0E410131 mwPlyGetFrm: handle is invalid.\0E4110902 Don't use another type get/rel frame API together.\0E1122614 mwPlyGetCurFrm: handle is invalid.\0E1122618 mwPlyIsNextFrmReady: handle is invalid.\0E05111910 mwl_convPtypeFromSFD : Invalid Ptype\0E201301 MWSFD: GetFps failed.\0E301271 mwsffrm_DecideFrmType() : Invalid Pstruct\0E05111911 mwl_convPtypeToSFD : Invalid Ptype\0E410132 mwPlyRelFrm: handle is invalid.\0E1122615 mwPlyRelCurFrm: handle is invalid.\0E3122201 mwPlyGetNextPicUsr: handle is invalid.\0E202231 mwPlyGetNumSkipDisp: handle is invalid.\0E7060504 SFH_Create return NULL.\0E7060505 SFH_Create return NULL.\0E409171 mwPlyGetNumRemainFrm: handle is invalid.\0E602201 mwPlyGetPlayingHdrInf: handle is invalid.";
-const char lbl_803CED70[0x338] = "E1122633 mwPlyEntryFname: handle is invalid.\0E10915B mwPlyEntryFname: fname is NULL.\0E204021: mwPlyEntryFname: Can't entry file'%s'\0E1122634 mwPlyStartSeamless: handle is invalid.\0E1122642 mwPlyLinkStm: handle is invalid.\0E1122641 mwPlySetLpFlg: handle is invalid.\0E1122630 mwPlyStartFnameLp: handle is invalid.\0E10915A mwPlyStartFnameLp: fname is NULL.\0E1122631 mwPlyReleaseLp: handle is invalid.\0E1122635 mwPlyReleaseSeamless: handle is invalid.\0E1122636 mwPlyEntryAfs: handle is invalid.\0E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d\0E1122632 mwPlyStartAfsLp: handle is invalid.\0E407023 mwPlyEntryFnameRange: handle is invalid.\0E407024 mwPlyStartFnameRangeLp: handle is invalid.\0E1122637 mwPlyGetSlFname: handle is invalid.\0E10821B : Invalid value of stm_no : %d\0%08x.%08x\0E05080801 framerate of movie is invalid.\0\0\0\0";
+const StrPool_803CEA50 lbl_803CEA50 = { "E1122629 mwPlySetFrmSync: handle is invalid.\000E2010801 mwPlyGetFrmSync: handle is invalid.\000E410131 mwPlyGetFrm: handle is invalid.", "E4110902 Don't use another type get/rel frame API together.", "E1122614 mwPlyGetCurFrm: handle is invalid.", "E1122618 mwPlyIsNextFrmReady: handle is invalid.", "E05111910 mwl_convPtypeFromSFD : Invalid Ptype", "E201301 MWSFD: GetFps failed.", "E301271 mwsffrm_DecideFrmType() : Invalid Pstruct\000E05111911 mwl_convPtypeToSFD : Invalid Ptype\000E410132 mwPlyRelFrm: handle is invalid.", "E1122615 mwPlyRelCurFrm: handle is invalid.\000E3122201 mwPlyGetNextPicUsr: handle is invalid.\000E202231 mwPlyGetNumSkipDisp: handle is invalid.", "E7060504 SFH_Create return NULL.", "E7060505 SFH_Create return NULL.\000E409171 mwPlyGetNumRemainFrm: handle is invalid.", "E602201 mwPlyGetPlayingHdrInf: handle is invalid." };
+const StrPool_803CED70 lbl_803CED70 = { "E1122633 mwPlyEntryFname: handle is invalid.", "E10915B mwPlyEntryFname: fname is NULL.", "E204021: mwPlyEntryFname: Can't entry file'%s'", "E1122634 mwPlyStartSeamless: handle is invalid.", "E1122642 mwPlyLinkStm: handle is invalid.", "E1122641 mwPlySetLpFlg: handle is invalid.", "E1122630 mwPlyStartFnameLp: handle is invalid.", "E10915A mwPlyStartFnameLp: fname is NULL.", "E1122631 mwPlyReleaseLp: handle is invalid.", "E1122635 mwPlyReleaseSeamless: handle is invalid.", "E1122636 mwPlyEntryAfs: handle is invalid.", "E008311 mwPlyEntryAfs: can't entry pid=%d fid=%d", "E1122632 mwPlyStartAfsLp: handle is invalid.", "E407023 mwPlyEntryFnameRange: handle is invalid.", "E407024 mwPlyStartFnameRangeLp: handle is invalid.\000E1122637 mwPlyGetSlFname: handle is invalid.\000E10821B : Invalid value of stm_no : %d\000%08x.%08x", "E05080801 framerate of movie is invalid.\000\000\000\000" };
 
 extern u8 lbl_803CFD24[];
 extern u8 lbl_803CFD34[];

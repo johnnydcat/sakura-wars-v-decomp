@@ -352,6 +352,7 @@ IOSError __LongBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFun
     IOSIoVector* vector = IOSAlloc(0x60);
     u8* sep = IOSAlloc(0x20);
     u32* sbuflen = IOSAlloc(0x20);
+    IntBlkCtrlReq *self;
 
     if (NULL == vector || NULL == sep || NULL == sbuflen) {
         USB_ERR("__LongBlkMsgInt: Not enough memory\n");
@@ -392,8 +393,9 @@ IOSError __LongBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFun
         req->clean[0] = sep;
         req->clean[1] = sbuflen;
         req->clean[2] = vector;
-        ((IntBlkCtrlReq*)req->u.reqBuf)->data = buf;
-        ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = (u16)buflen;
+    self = (IntBlkCtrlReq *)req->u.reqBuf;
+        self->data = buf;
+        self->wLength = (u16)buflen;
 
         rv = IOS_IoctlvAsync(fd, 10, 2, 1, vector, _intrBlkCtrlIsoCb, req);
         if (rv < 0) {
@@ -426,6 +428,7 @@ IOSError __IntrBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, u8 typ, USBCal
     IOSIoVector* vector = IOSAlloc(0x60);
     u8* sep = IOSAlloc(0x20);
     u16* sbuflen = IOSAlloc(0x20);
+    IntBlkCtrlReq *self;
 
     if (NULL == vector || NULL == sep || NULL == sbuflen) {
         USB_ERR("__IntrBlkMsgInt: Not enough memory\n");
@@ -466,8 +469,9 @@ IOSError __IntrBlkMsgInt(IOSFd fd, u32 ep, u32 buflen, char* buf, u8 typ, USBCal
         req->clean[0] = sep;
         req->clean[1] = sbuflen;
         req->clean[2] = vector;
-        ((IntBlkCtrlReq*)req->u.reqBuf)->data = buf;
-        ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = (u16)buflen;
+    self = (IntBlkCtrlReq *)req->u.reqBuf;
+        self->data = buf;
+        self->wLength = (u16)buflen;
 
         rv = IOS_IoctlvAsync(fd, typ, 2, 1, vector, _intrBlkCtrlIsoCb, req);
         if (rv < 0) {
@@ -557,6 +561,7 @@ IOSError __CtrlMsgInt(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u1
     IOSIoVector* vector;
     u8 *sreqType, *srequest, *sep;
     u16 *svalue, *sindex, *slength;
+    IntBlkCtrlReq *self;
 
     if ((data == 0 && length != 0) || ((u32)data & (u32)(32 - 1))) {
         rv = IOS_ERROR_INVALID;
@@ -632,8 +637,9 @@ IOSError __CtrlMsgInt(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u1
         req->clean[4] = slength;
         req->clean[5] = sep;
         req->clean[6] = vector;
-        ((IntBlkCtrlReq*)req->u.reqBuf)->data = data;
-        ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = length;
+    self = (IntBlkCtrlReq *)req->u.reqBuf;
+        self->data = data;
+        self->wLength = length;
 
         rv = IOS_IoctlvAsync(fd, 0, 6, 1, vector, _intrBlkCtrlIsoCb, req);
 
@@ -711,13 +717,14 @@ static void _GetStrCb(IOSError ret, void* ctxt) {
     char* buf;
     u16 buflen;
     s8 len;
+    IntBlkCtrlReq *self = (IntBlkCtrlReq *)req->u.reqBuf;
 
     USB_LOG("GetStrCb returned: %d\n", rv);
     if (rv <= 0)
         goto out;
 
-    buf = (char*)((IntBlkCtrlReq*)req->u.reqBuf)->data;
-    buflen = ((IntBlkCtrlReq*)req->u.reqBuf)->wLength;
+    buf = (char*)self->data;
+    buflen = self->wLength;
     USB_LOG("GetStrCb: buf = 0x%x buflen = %u\n", buf, buflen);
     if ((len = unicode2ascii(buf, buflen)) < 0)
         USB_ERR("Failed to convert buffer from unicode 2 ascii\n");
@@ -755,6 +762,7 @@ out:
 IOSError IUSB_GetAsciiStrAsync(IOSFd fd, u8 ep, u16 index, u16 langId, char* buf, u16 buflen, USBCallbackFunc cb, void* cbArg) {
     IOSError rv = IOS_ERROR_OK;
     iusb_ctxt* req;
+    IntBlkCtrlReq *self;
 
     USB_LOG("GetStr - _GetStrCb\n");
     req = IOSAlloc(ROUNDUP(sizeof(*req)));
@@ -769,8 +777,9 @@ IOSError IUSB_GetAsciiStrAsync(IOSFd fd, u8 ep, u16 index, u16 langId, char* buf
     req->cb = cb;
     req->cbArg = cbArg;
     req->nclean = 0;
-    ((IntBlkCtrlReq*)req->u.reqBuf)->data = buf;
-    ((IntBlkCtrlReq*)req->u.reqBuf)->wLength = buflen;
+    self = (IntBlkCtrlReq *)req->u.reqBuf;
+    self->data = buf;
+    self->wLength = buflen;
     DCInvalidateRange(buf, buflen);
     rv = __CtrlMsgInt(fd, 0x80, 0x06, (u16)((0x03 << 8) + index), langId, buflen, buf, _GetStrCb, req, 1);
     if (rv < 0) {

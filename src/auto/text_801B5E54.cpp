@@ -1,5 +1,6 @@
 /* Functions from 0x801B5E54 to 0x801B7410, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj80406E20.h"
 #include "cls/S801B69D8.h"
 #include "cls/Obj803DFE00.h"
 #include "cpp/Obj80406E20.hpp"
@@ -802,24 +803,24 @@ if(arg0->f88>lbl_80573724[0]) arg0->f88=lbl_80573724[0];
 } else if(arg0->f88>lbl_80573728[0]) arg0->f88=lbl_80573728[0];
 }
 
-M2C_UNK fn_801B73A0(s32 arg0, s32 arg1) {
+Obj80406E20 *fn_801B73A0(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != 0) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
-        fn_80017824((void *) arg0, 0);
+        fn_8019A2F0(&arg0->f34, 0);
+        fn_80017824(arg0, 0);
         if (arg1 > 0) {
-            fn_80017884((void *) arg0);
+            fn_80017884(arg0);
         }
     }
     return arg0;
 }
 
 void fn_801B7408(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801B73A0(s32, s32);
-    fn_801B73A0(arg0 - 0x34, arg1);
+    Obj80406E20 *fn_801B73A0(Obj80406E20 *, s32);
+    fn_801B73A0((Obj80406E20 *)(arg0 - 0x34), arg1);
 }
 
 extern void fn_803ABC64();

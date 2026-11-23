@@ -2,6 +2,7 @@
 #include "common.h"
 #include "cls/Obj80439418.h"
 #include "cpp/Obj803DFE00.hpp"
+typedef struct StrPool_803DA0D8 { u8 s0[28]; u8 s1C[27]; u8 s37[25]; u8 s50[56]; } StrPool_803DA0D8;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -68,17 +69,17 @@ void *fn_8037A0D0(Obj80439418 *arg0,char *arg1,s32 arg2,s32 arg3){
  void fn_8037C520(void*,u8*,char*);s32 fn_8037CA3C(void*,s32);
  void *fn_8000D760(s32);void *fn_803815B8(void*);
  extern void *lbl_80439418[4];
- extern const u8 lbl_803DA0D8[];
+ extern const StrPool_803DA0D8 lbl_803DA0D8;
  u8 key[17];char name[17];
  s32 ctx,type; char *src,*dst;char ch;s32 n;Obj80439418_f0 *obj;
  arg0->fC=((u8 *)lbl_80439418);
  arg0->f0=0;arg0->f4=0;arg0->f8=0;
  ctx=fn_8037BF84();
- if(!ctx){fn_80379EB8((u8  *)lbl_803DA0D8);arg0->f8=1;return arg0;}
+ if(!ctx){fn_80379EB8((u8  *)lbl_803DA0D8.s0);arg0->f8=1;return arg0;}
  src=arg1;dst=name;n=0;
  while(n<=16 && (ch=*src)!=0 && ch!='+'){*dst=ch;dst++;n++;src++;}
- if(n>16){fn_80379EB8((u8  *)lbl_803DA0D8+0x1C);arg0->f8=1;return arg0;}
- if(arg1[n]==0){fn_80379EB8((u8  *)lbl_803DA0D8+0x37);type=0;}
+ if(n>16){fn_80379EB8((u8  *)lbl_803DA0D8.s1C);arg0->f8=1;return arg0;}
+ if(arg1[n]==0){fn_80379EB8((u8  *)lbl_803DA0D8.s37);type=0;}
  else{name[n]=0;fn_8037C520((void*)ctx,key,name);type=fn_8037CA3C((void*)ctx,(s32)key);}
  arg0->f4=type;
  switch(type){
@@ -87,8 +88,8 @@ void *fn_8037A0D0(Obj80439418 *arg0,char *arg1,s32 arg2,s32 arg3){
  case 2:obj=(Obj80439418_f0 *)fn_8000D760(0x9C);if(obj)obj=(Obj80439418_f0 *)fn_803750B8(obj,(s32)arg1,arg2,arg3);arg0->f0=obj;break;
  }
  obj=arg0->f0;
- if(!obj){fn_80379EB8((u8  *)lbl_803DA0D8+0x50);arg0->f8=1;}
- else if(obj->f4&0x40000000){fn_80379EB8((u8  *)lbl_803DA0D8+0x50);arg0->f8=1;}
+ if(!obj){fn_80379EB8((u8  *)lbl_803DA0D8.s50);arg0->f8=1;}
+ else if(obj->f4&0x40000000){fn_80379EB8((u8  *)lbl_803DA0D8.s50);arg0->f8=1;}
  return arg0;
 }
 
@@ -209,7 +210,7 @@ void * fn_803815B8(void *arg0);
 
 #pragma pop
 
-extern const u8 lbl_803DA0D8[0x88] = "File server does not exist.\0Device letter is too long.\0caution: no device name.\0Creating IzFile was failed.\0device is not ADX letter.";
+extern const StrPool_803DA0D8 lbl_803DA0D8 = { "File server does not exist.", "Device letter is too long.", "caution: no device name.", "Creating IzFile was failed.\000device is not ADX letter.\000\000" };
 
 #pragma force_active on
 void *lbl_80439418[4] = {

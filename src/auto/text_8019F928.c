@@ -87,7 +87,8 @@ extern void *lbl_8056FF88;
 
 M2C_UNK fn_80362BB0();
 
-typedef struct DrawQuad { u32 words[16]; } DrawQuad;
+typedef struct DrawVtx { f32 x, y, z; u32 color; } DrawVtx;
+typedef struct DrawQuad { DrawVtx vtx[4]; } DrawQuad;
 
 M2C_UNK fn_803ABC60();
 
@@ -155,23 +156,6 @@ void fn_8019F990(void *arg0) {
     }
 }
 
-typedef struct T_DrawFade8019F9F4_v {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-    u8 padC[0x4];
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    u8 pad1C[0x4];
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    u8 pad2C[0x4];
-    f32 f30;
-    f32 f34;
-    f32 f38;
-} T_DrawFade8019F9F4_v;
 static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
 {
   M2C_UNK fn_8000FB90(s32);
@@ -196,22 +180,22 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   left = rect[0];
   bottom = rect[3];
   right = rect[2];
-  ((T_DrawFade8019F9F4_v *)(&v))->f0 = left;
-  ((T_DrawFade8019F9F4_v *)(&v))->f4 = top;
-  ((T_DrawFade8019F9F4_v *)(&v))->f8 = z;
-  v.words[3] = color;
-  ((T_DrawFade8019F9F4_v *)(&v))->f10 = left;
-  ((T_DrawFade8019F9F4_v *)(&v))->f14 = bottom;
-  ((T_DrawFade8019F9F4_v *)(&v))->f18 = z;
-  v.words[7] = color;
-  ((T_DrawFade8019F9F4_v *)(&v))->f20 = right;
-  ((T_DrawFade8019F9F4_v *)(&v))->f24 = top;
-  ((T_DrawFade8019F9F4_v *)(&v))->f28 = z;
-  v.words[11] = color;
-  ((T_DrawFade8019F9F4_v *)(&v))->f30 = right;
-  ((T_DrawFade8019F9F4_v *)(&v))->f34 = bottom;
-  ((T_DrawFade8019F9F4_v *)(&v))->f38 = z;
-  v.words[15] = color;
+  v.vtx[0].x = left;
+  v.vtx[0].y = top;
+  v.vtx[0].z = z;
+  v.vtx[0].color = color;
+  v.vtx[1].x = left;
+  v.vtx[1].y = bottom;
+  v.vtx[1].z = z;
+  v.vtx[1].color = color;
+  v.vtx[2].x = right;
+  v.vtx[2].y = top;
+  v.vtx[2].z = z;
+  v.vtx[2].color = color;
+  v.vtx[3].x = right;
+  v.vtx[3].y = bottom;
+  v.vtx[3].z = z;
+  v.vtx[3].color = color;
   old = (ctx->f120)->f42;
   if (old != 65535)
   {

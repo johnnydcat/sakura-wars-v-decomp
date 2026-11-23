@@ -434,12 +434,14 @@ s32 fn_8037D2CC(s32,s32,s32);
 u32 i;
 Obj803E50A0_fC *p;
 u32 flags=arg0->f0;
+    Obj803E50A0_fC *self;
 if (!(flags&0x10000000) && !(flags&0x80000000) && !(flags&0x08000000) && arg1) {
 ((volatile Obj803E50A0 *)arg0)->f0|=0x10000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 fn_8001EA6C((void*)arg1,arg2);
 arg0->f70=arg1;
 arg0->f8=arg2;
-arg0->fB0=((Obj803E50A0_fC *)arg1->fC)->f24;
+    self = (Obj803E50A0_fC *)arg1->fC;
+arg0->fB0=self->f24;
 p=(Obj803E50A0_fC *)arg1->fC;
 arg0->fC=p;
 arg0->f7C=arg3;
@@ -473,7 +475,7 @@ s32 fn_8001AE30(Obj803E50A0 *arg0) {
     if ((flags & 0x10000000) || (flags & 0x80000000)) {
         fn_8001A298(arg0);
         arg0->f0 = 0;
-        fn_8001AC78(arg0, (Obj803E5148 *)(((s32)arg0->f70)), ((s32)arg0->f8), arg0->f7C, arg0->f78, arg0->f74);
+        fn_8001AC78((Obj803E50A0 *)(arg0), (Obj803E5148 *)(((s32)arg0->f70)), ((s32)arg0->f8), arg0->f7C, arg0->f78, arg0->f74);
         return 1;
     }
     return 0;
