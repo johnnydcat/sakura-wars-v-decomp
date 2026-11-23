@@ -273,9 +273,9 @@ typedef struct T8028C220_a {
     u8 p0[0x70];
     s32 f70[1];
 } T8028C220_a;
-s32 fn_8028C220(S80289F34 *arg0, T8028C220_a *arg1, void *arg2, s32 *arg3) {
+s32 fn_8028C220(RFMAI_VOL *arg0, T8028C220_a *arg1, void *arg2, s32 *arg3) {
     T_fn_8028C220_arg1 *self = (T_fn_8028C220_arg1 *)arg1;
-s32 RFMAI_ReadWG(S80289F34 *, s32, s32, s32 *);
+s32 RFMAI_ReadWG(RFMAI_VOL *, s32, s32, s32 *);
 M2C_UNK fn_80292A0C(s32 *, s32, void *);
 extern RFMAI_WORK *lbl_80570108;
 s32 handle; s32 status; s32 result; s32 *ctx;
@@ -284,8 +284,8 @@ result=RFMAI_ReadWG(arg0,0,1,ctx);
 if(result!=1) { if(result==0) result=-0xCF; return result; }
 if(fn_802896F8(ctx,arg1)!=0) return -0x69;
 handle=arg1->f70[self->f68];
-arg0->f20=self->f14;
-fn_80292A0C(ctx,*arg3,(u8 *)arg0+0x24);
+arg0->x20=self->f14;
+fn_80292A0C(ctx,*arg3,arg0->x24);
 result=RFMAI_ReadWG(arg0,handle,1,ctx);
 if(result!=1) { if(result==0) result=-0xCF; return result; }
 status=fn_802897BC(ctx,arg2);
@@ -494,7 +494,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     u8 *fn_80290C60(u8 *);
     s32 RFPFS_PfsLock(void);
     void fn_80291C14(void);
-    s32 RFMAI_ReadWG(S80289F34 *, s32, s32, s32 *);
+    s32 RFMAI_ReadWG(RFMAI_VOL *, s32, s32, s32 *);
     s32 fn_80290738(s32, s32, s32 *);
     void fn_802907E8(u8 *, u8 *);
     M2C_UNK fn_80292B24(s32, s32, M2C_UNK, s32, s32, M2C_UNK);
@@ -590,7 +590,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     if (flag == 1) {
         res = (u8 *) fn_8028C310(&sp8.f830, sp8.f4);
     } else {
-        res = (u8 *) fn_8028C220((S80289F34 *)(obj), &sp8.f830, sp8.f4, arg2);
+        res = (u8 *) fn_8028C220(obj, &sp8.f830, sp8.f4, arg2);
     }
     if (res != 0) {
         if (obj != NULL) {
@@ -617,7 +617,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     memcpy(obj->x2C, sp8.f838, 8);
     n = CriReadOffsetCABC(obj->x04, sp8.f24);
     node = (RFMAI_VOL *)((u8 *) lbl_80570108->rdbuf);
-    tmp = RFMAI_ReadWG((S80289F34 *)(obj), n, 1, (s32 *) node);
+    tmp = RFMAI_ReadWG(obj, n, 1, (s32 *) node);
     if (tmp != 1) {
         res = NULL;
     } else {
@@ -1522,9 +1522,9 @@ void fn_8028F994(s32 arg0, s32 arg1) {
     }
 }
 
-s32 RFMAI_ReadWG(S80289F34 *arg0,s32 arg1,s32 arg2,s32 *arg3);
+s32 RFMAI_ReadWG(RFMAI_VOL *arg0,s32 arg1,s32 arg2,s32 *arg3);
 
-s32 RFMAI_ReadWG(S80289F34 *arg0,s32 arg1,s32 arg2,s32 *arg3){
+s32 RFMAI_ReadWG(RFMAI_VOL *arg0,s32 arg1,s32 arg2,s32 *arg3){
 extern s32 lbl_8057010C; extern StrPool_803D2B50 lbl_803D2B50; extern RFMAI_WORK *lbl_80570108;
 s32 fn_80290738(s32,s32,s32*);
 S8028AAD4_f1C *ref; S8028AAD4 *request; s32 mode,result,error;
@@ -1536,7 +1536,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-100,a,b,0x80F);
 }
 lbl_8057010C=-100;return -100;
 }
-if(!arg0->f0){const u8 *a=lbl_803D2B50.s1DA,*b=lbl_803D2B50.s1A;
+if(!arg0->x00){const u8 *a=lbl_803D2B50.s1DA,*b=lbl_803D2B50.s1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
 if(lbl_80570108->errfunc){
 fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50.s25),-100,a,b,0x812);

@@ -211,7 +211,7 @@ s32 CollCapsuleCapsule(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_ar
     sp[14].y = self->f4;
     sp[14].z = self->f8;
     sp[14].w = self->fC;
-    IzVec_Sub(&sp[4], (u8 *)&self->f10, self);
+    IzVec_Sub(&sp[4], &self->f0_v[1], &self->f0_v[0]);
     sp[8] = sp[4];
     sp[15].x = sp[8].x;
     sp[15].y = sp[8].y;
@@ -222,7 +222,7 @@ s32 CollCapsuleCapsule(void *arg0, S80060C20 *arg1, void *arg2, T_fn_80062494_ar
     sp[12].y = arg1->f4;
     sp[12].z = arg1->f8;
     sp[12].w = arg1->fC;
-    IzVec_Sub(&sp[3], (u8 *)&arg1->f10, arg1);
+    IzVec_Sub(&sp[3], &arg1->f0_v[1], &arg1->f0_v[0]);
     sp[7] = sp[3];
     sp[13].x = sp[7].x;
     sp[13].y = sp[7].y;
@@ -288,7 +288,7 @@ if(arg3) {
 p=arg3;
 handle=HyColl_GetBackfaceCull();
 segment[0].x=self->f0;segment[0].y=self->f4;segment[0].z=self->f8;segment[0].w=self->fC;
-IzVec_Sub(&dirTmp,&self->f10,self);
+IzVec_Sub(&dirTmp,&self->f0_v[1],&self->f0_v[0]);
 dir=dirTmp;
 segment[1].x=dir.x;segment[1].y=dir.y;segment[1].z=dir.z;segment[1].w=dir.w;
 while(p) {
@@ -345,7 +345,7 @@ segment[0].x=self->f0;
 segment[0].y=self->f4;
 segment[0].z=self->f8;
 segment[0].w=self->fC;
-IzVec_Sub(&sp18,&self->f10,self);
+IzVec_Sub(&sp18,&self->f0_v[1],&self->f0_v[0]);
 sp38=sp18;
 segment[1].x=sp38.x; segment[1].y=sp38.y; segment[1].z=sp38.z; segment[1].w=sp38.w;
 distance=IzSegmentDistance(&sp58,&sp48,segment,(s32)arg1);

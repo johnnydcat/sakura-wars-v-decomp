@@ -6,7 +6,6 @@
 #include "cls/SysAfterEnding.h"
 #include "cls/Obj8040A4D0.h"
 #include "cls/S802063A0.h"
-#include "cls/S80212B20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_ReleaseObject09AF4_80209388: first parameter of ReleaseObject09AF4 */
 #define S_ReleaseObject09AF4_80209388_MEMBERS \
@@ -2829,13 +2828,13 @@ void AdvScrInst_Se(S8020B724 *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S80212B20 *p;
+    AdvSound *p;
     S_ReleaseObject09AF4_80209388 *obj;
     s32 count;
     s32 value;
 
     if (SysSoundIsReady() != 0) {
-        p = (S80212B20 *)MrsGetUnit(0x100F);
+        p = (AdvSound *)MrsGetUnit(0x100F);
         if (!(p->f4 & 0x80000000)) {
             if (arg0->f24 == 0) {
                 value = arg0->f14;

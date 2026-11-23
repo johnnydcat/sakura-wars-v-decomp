@@ -100,8 +100,8 @@ typedef struct S803A31D4_rec {
 } S803A31D4_rec;
 /* S803A7A7C_ext: S803A31D4 from f2C: the S803A7A7C and the two records after it (IzVu_ResetPrimState initialises them) */
 typedef struct S803A7A7C_ext {
-    S803A7A7C h;
-    S803A31D4_rec rec[2];
+    S803A7A7C f0;
+    S803A31D4_rec f38[2];
 } S803A7A7C_ext;
 /* S803A31D4: first parameter of IzVu_IsValid, IzVu_CommitBatch, IzVu_FlushBatch, IzVu_SplitBatch, IzVu_AddVertex, IzVu_EndStrip ... */
 #define S803A31D4_MEMBERS \

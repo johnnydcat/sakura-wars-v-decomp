@@ -1,6 +1,5 @@
 /* Functions from 0x802127A8 to 0x80213264, a part of text_8021213C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S80212B20.h"
 #include "cls/MrsUnit.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -275,7 +274,7 @@ typedef struct V_AdvSound_PlaySe_arg0_arg0_fD4_8 {
     s32 f94;
     s32 * f98;
 } V_AdvSound_PlaySe_arg0_arg0_fD4_8;
-s32 AdvSound_PlaySe(S80212B20 *arg0, s32 arg1) {
+s32 AdvSound_PlaySe(AdvSound *arg0, s32 arg1) {
     M2C_UNK SysRequestAdvSE(s32, s32 *, s32);
     M2C_UNK GnkTagErrorf(void *, const char *, ...);
     s32 fn_80212E2C();

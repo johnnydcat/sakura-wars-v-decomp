@@ -402,7 +402,7 @@ offset=i*0x14;
 j=0;
 while(entry=(Obj803E59A0_ent *)(offset+(s32)arg0->f48),j<entry->fC) {
 item=&entry->f10[j];
-IzModelLod_SetDistance((char *)arg0->f38->f40+0x40,item->f0,-item->f4);
+IzModelLod_SetDistance(arg0->f38->f40->f40,item->f0,-item->f4);
 j++;
 }
 return;

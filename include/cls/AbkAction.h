@@ -527,10 +527,16 @@ typedef struct Obj803E59A0_ent {
     s32 fC;  /* item count */
     struct Obj803E59A0_f34 *f10; /* items */
 } Obj803E59A0_ent;
-/* Obj803E59A0_f38: the motion object at AbkAction614.f38 (f40 + 0x40 is passed to IzModelLod_SetDistance) */
+/* Obj803E59A0_f38_f40: the model a HyObject holds at f40 (HyObject_SetModel); its IzModelLod sub-object (0x2C bytes)
+   is at +0x40 */
+typedef struct Obj803E59A0_f38_f40 {
+    u8 p0[0x40];
+    u8 f40[0x2C];
+} Obj803E59A0_f38_f40;
+/* Obj803E59A0_f38: the HyObject at AbkAction614.f38 (HyObject_SetModel target) */
 typedef struct Obj803E59A0_f38 {
     u8 p0[0x40];
-    void *f40;
+    struct Obj803E59A0_f38_f40 *f40;
 } Obj803E59A0_f38;
 /* Obj803E59A0_f3C: the id table at AbkAction614.f3C (f4[i] points to id i, big-endian) */
 typedef struct Obj803E59A0_f3C {
@@ -1884,8 +1890,9 @@ typedef struct T_Obj803E6BB8_2C { T_Obj803E6BB8_2C_MEMBERS } T_Obj803E6BB8_2C;
     u8 p48[0x10]; \
     u16 f58;
 typedef struct T_Obj803E6BB8_28 { T_Obj803E6BB8_28_MEMBERS } T_Obj803E6BB8_28;
-/* Obj803E6BB8_vtx: one 0x18-byte vertex of the strip at AbkAction600.f6C (position, texture coordinate s at 0x10) */
-typedef struct Obj803E6BB8_vtx { f32 x, y, z, w; f32 s; f32 t; } Obj803E6BB8_vtx;
+/* Obj803E6BB8_vtx: one 0x18-byte HyPrim_AddTexVerts vertex of the strip at AbkAction600.f6C (position, uv, packed
+   colour: the HyPrimList_AddTexVerts vertex layout) */
+typedef struct Obj803E6BB8_vtx { f32 x, y, z; f32 u, v; u32 color; } Obj803E6BB8_vtx;
 /* Obj803E6BB8_f6C: the two vertices of one strip segment (AbkAction600.f6C seen in pairs) */
 typedef struct Obj803E6BB8_f6C {
     f32 f0;

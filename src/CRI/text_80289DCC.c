@@ -87,8 +87,8 @@ s32 fn_80289DCC(u8 *arg0, void *arg1) {
         return -1;
     }
     memset(e, 0, 0x30);
-    e->unk8 = rec->extent;
-    e->unk0 = rec->size;
+    e->extent = rec->extent;
+    e->size = rec->size;
     e->unk4 = 0;
     e->flags = rec->flags;
     len = rec->namelen;
@@ -183,7 +183,7 @@ s32 fn_80289F34(S80289F34 *arg0, u8 *arg1, s32 arg2, IsoDirList *arg3, s32 arg4)
  if(avail<=0) break;
  }
  } else {
- if(count==0 && (u32)entry->unk0!=remaining) remaining=entry->unk0;
+ if(count==0 && (u32)entry->size!=remaining) remaining=entry->size;
  cur+=len;entry++;count++;
  if(cur>=end) break;
  }
@@ -244,7 +244,7 @@ cur=arg0+offset;
 if(cur>=arg0+size) break;
 if(size-offset==0) break;
 } else {
-if(count==0 && entry->unk0!=size) size=entry->unk0;
+if(count==0 && entry->size!=size) size=entry->size;
 cur+=result;
 entry++;
 count++;

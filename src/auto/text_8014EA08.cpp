@@ -67,7 +67,7 @@ void *SlgArmsHelpMe_ctor(SlgArmsHelpMe *arg0) {
     buf[6] = -1;
     buf[7] = 4;
     fn_801CC03C(buf, 0);
-    arg0->itemCount = fn_801CC49C(arg0->items, buf);
+    arg0->f1C4 = fn_801CC49C(arg0->f1A8, buf);
     temp_r0 = gSlgFlag->f294;
     arg0->f1A0 = temp_r0;
     if (temp_r0 == 0) {
@@ -97,7 +97,7 @@ void SlgArmsHelpMe_Phase2Pre(SlgArmsHelpMe *arg0) {
     SlgArmsProtectsHelpMeBase_Phase2Pre();
     if (arg0->f4C == 9 && SlgArmsBase_CountDown(arg0) != 0) {
         SlgUnit_RequestState(gSlgWork->f68, 0x19,
-                    (s32)arg0->items[arg0->itemIndex], 0, 1, 0.0f);
+                    (s32)arg0->f1A8[arg0->f1C8], 0, 1, 0.0f);
         arg0->f4C = 1;
     }
 }
@@ -138,7 +138,7 @@ void SlgArmsHelpMe_Decide(SlgArmsHelpMe *arg0) {
         gSlgFlag->f294--;
     }
     {
-        Obj80402E70_part *item = arg0->items[arg0->itemIndex];
+        Obj80402E70_part *item = arg0->f1A8[arg0->f1C8];
         id = item->f94 * 16 + 8;
     }
     ScrReadFlag(&r, 1, id);
@@ -152,7 +152,7 @@ void SlgArmsHelpMe_Decide(SlgArmsHelpMe *arg0) {
     ScrWriteFlag(1, id, &w);
     releaseRef(&w.obj);
     {
-        Obj80402E70_part *item = arg0->items[arg0->itemIndex];
+        Obj80402E70_part *item = arg0->f1A8[arg0->f1C8];
         cur = item->f94;
     }
     if (lbl_8056FF6C == 0) {

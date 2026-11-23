@@ -2,14 +2,10 @@
 #define CLS_S80060C20_H
 /* S80060C20: first parameter of fn_800617C8, fn_80061830 */
 #define S80060C20_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
+    union { \
+        struct { f32 f0; f32 f4; f32 f8; f32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; }; \
+        f32 f0_v[2][4]; /* capsule: its two points (IzVec_Sub(dir, &f0_v[1], &f0_v[0])) */ \
+    }; \
     f32 f20; \
     f32 f24; \
     u8 p28[0x8]; \

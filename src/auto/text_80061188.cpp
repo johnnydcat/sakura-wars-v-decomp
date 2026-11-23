@@ -611,7 +611,7 @@ Vec4_8003EB0C spA8,sp98,sp88,sp78,sp68,sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance,radii;
 S80060C20 *self=arg0;
 sp98.x=arg1->f0;sp98.y=arg1->f4;sp98.z=arg1->f8;sp98.w=arg1->fC;
-IzVec_Sub(&sp38,&arg1->f10,arg1);
+IzVec_Sub(&sp38,&arg1->f0_v[1],&arg1->f0_v[0]);
 *(Vec4_8003EB0CWords *)&sp68 = *(Vec4_8003EB0CWords *)&sp38;
 spA8.x=sp68.x;spA8.y=sp68.y;spA8.z=sp68.z;spA8.w=sp68.w;
 distance=IzPointSegmentDistance(&sp88,self,&sp98);

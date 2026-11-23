@@ -250,7 +250,7 @@ extern void *lbl_8040A4C4[];
 extern void *lbl_8040A4D0[];
 extern void *lbl_8040A4DC[];
 
-typedef struct { s32 hi; s32 lo; } Pair;
+typedef struct Obj8040A4D0_f38 Pair;
 typedef union { u64 v; Pair i; } Word;
 
 extern void IzTask_Kill();
@@ -1170,27 +1170,19 @@ void AdvLogWin_State1(Obj8040A4C4 *arg0) {
     ((M2C_UNK (*)(void *, void *, s32))MrsUnit_SetResult)(arg0, &sp8, temp_r5);
 }
 
-typedef struct V_AdvLogWin_State2_arg0 {
-    u8 p0[0x38];
-    Pair * f38;
-    u8 p3C[0x111C];
-    struct { s16 f0; s16 f2; } f1158[6]; /* (lo, hi) pairs read from the HSL list, f1170 of them */
-    s32 f1170;
-} V_AdvLogWin_State2_arg0;
 void AdvLogWin_State2(Obj8040A4D0 *arg0) {
-    V_AdvLogWin_State2_arg0 *self = (V_AdvLogWin_State2_arg0 *)arg0;
 u64 IzHslNode_GetChild(Pair *,s32); u64 IzHslNode_GetValue(Word *); u64 IzHslNode_GetNext(Word *); s32 IzHslNode_GetKind(Word *);
 M2C_UNK MrsUnit_SetResult(void *, s32 *);
 Pair src; Word x; Word t1; Word t2; Word t3; Word t4; Word t5; s32 zero; Pair *p;
-p=self->f38;src.hi=p->hi;src.lo=p->lo;
+p=arg0->f38;src.hi=p->hi;src.lo=p->lo;
 t1.v=IzHslNode_GetChild(&src,0);x=t1;
 arg0->f1170=0;
 while(IzHslNode_GetKind(&x)!=0xC0){
 t2.v=IzHslNode_GetValue(&x);
-self->f1158[arg0->f1170].f0=t2.i.lo;
+arg0->f1158[arg0->f1170].f0=t2.i.lo;
 t3.v=IzHslNode_GetNext(&x);x=t3;
 t4.v=IzHslNode_GetValue(&x);
-self->f1158[arg0->f1170].f2=t4.i.lo;
+arg0->f1158[arg0->f1170].f2=t4.i.lo;
 t5.v=IzHslNode_GetNext(&x);x=t5;
 arg0->f1170++;
 }
