@@ -31,14 +31,6 @@ typedef struct Obj80406E20_f21C_f18 { Obj80406E20_f21C_f18_MEMBERS } Obj80406E20
     struct Obj80406E20_f21C_f18 *f18; \
     void *f1C;
 typedef struct Obj80406E20_f21C { Obj80406E20_f21C_MEMBERS } Obj80406E20_f21C;
-/* Obj803DF4E0_f18: object pointed to by Obj803DF4E0.f18 (pointee struct, s52) */
-#define Obj803DF4E0_f18_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u32 f8; \
-    u8 pC[0x8]; \
-    void *f14;
-typedef struct Obj803DF4E0_f18 { Obj803DF4E0_f18_MEMBERS } Obj803DF4E0_f18;
 /* Obj80406E20_f8C: object pointed to by Obj80406E20.f8C (pointee struct, s52) */
 #define Obj80406E20_f8C_MEMBERS \
     u8 p0[0x4]; \
@@ -293,10 +285,10 @@ s32 fn_801145F0(Obj803FC734 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             } else {
                 index = fn_801B2D10(arg0, 0x43);
                 table = (Obj803EC3F8 *)arg0->f21C;
-                if (index >= ((Obj803DF4E0_f18 *)table->f18)->f8) {
+                if (index >= table->f18->f8) {
                     entry = NULL;
                 } else {
-                    entry = (u8 *) (void *)table->f1C + index * 12;
+                    entry = table->f1C + index * 12;
                 }
                 if (entry != NULL) {
                     if (((T_fn_801145F0_entry *)entry)->f9 == 0) {

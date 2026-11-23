@@ -393,7 +393,7 @@ if(&v.ptr!=NULL) {obj=(Obj80405078_f58 *)v.ptr;if(obj) {count=obj->f8-1;obj->f8=
 else arg0->f2D4|=1;
 } else {
 param=lbl_8056FF88?lbl_8056FF88->f98:NULL;
-obj=param->f58;
+obj=(Obj80405078_f58 *)param->f58;
 flag=obj?obj->f4&0x20000000:0;
 if(flag) {w.ptr=NULL;w.f0=1;w.f10=NULL;
 if(w.ptr!=NULL) {if(--w.ptr->count==0)fn_8037D0E8(0,0);}

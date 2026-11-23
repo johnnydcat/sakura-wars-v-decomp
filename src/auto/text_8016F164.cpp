@@ -1,73 +1,6 @@
 /* Functions from 0x8016F164 to 0x8016FDC8, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-/* Obj804037E8: vtable lbl_804037E8 (auto/text_801746AC.cpp); ctor/dtor fn_8016F164; alloc size 0x134; base Obj803DFE00 (as in cls/Obj804037E8.h; member types as this unit uses them) */
-typedef struct Obj804037E8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    void *f48;
-    s32 f4C;
-    struct Obj803EC338 *f50;
-    struct T_8016F164_11 *f54;
-    void *f58;
-    f32 f5C;
-    s32 f60;
-    s32 f64;
-    s32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    f32 f7C;
-    s32 f80;
-    s32 f84;
-    f32 f88;
-    f32 f8C;
-    f32 f90;
-    f32 f94;
-    u8 p98[0x4];
-    s32 f9C;
-    u8 pA0[0xC];
-    s32 fAC;
-    u8 pB0[0xC];
-    s32 fBC;
-    u8 pC0[0x8];
-    f32 fC8;
-    f32 fCC;
-    f32 fD0;
-    f32 fD4;
-    f32 fD8;
-    f32 fDC;
-    u8 pE0[0x10];
-    s32 fF0;
-    s32 fF4;
-    f32 fF8;
-    f32 fFC;
-    f32 f100;
-    f32 f104;
-    f32 f108;
-    f32 f10C;
-    f32 f110;
-    f32 f114;
-    s32 f118;
-    s32 f11C;
-    s32 f120;
-    s32 f124;
-    s32 f128;
-    s32 f12C;
-    f32 f130;
-} Obj804037E8;
+#include "cls/Obj804037E8.h"
 #include "cls/Obj803E70C4.h"
 #include "cls/Obj803DF4E0.h"
 /* Obj803EC338: vtable lbl_803EC338 (auto/text_800B065C.c); ctor/dtor fn_800B0CB4, fn_800B0E2C; alloc size 0x148; base Obj803DF4E0 (as in cls/Obj803EC338.h; member types as this unit uses them) */
@@ -404,7 +337,6 @@ typedef struct T_fn_8016F50C_cfg T_fn_8016F50C_cfg;
 typedef struct T_fn_8016F50C_pos T_fn_8016F50C_pos;
 typedef struct T_fn_8016F50C_entry T_fn_8016F50C_entry;
 typedef struct T_fn_8016F954_actor T_fn_8016F954_actor;
-typedef struct T_8016F164_11 T_8016F164_11;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x24]; \
     s32 f24; \
@@ -460,11 +392,6 @@ struct T_fn_8016F50C_entry { T_fn_8016F50C_entry_MEMBERS };
     u8 p0[0x454]; \
     u32 f454;
 struct T_fn_8016F954_actor { T_fn_8016F954_actor_MEMBERS };
-#define T_8016F164_11_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8;
-struct T_8016F164_11 { T_8016F164_11_MEMBERS };
 
 extern "C" {
 

@@ -203,41 +203,7 @@ typedef struct Obj80406808 {
     s32 f4EC;
 } Obj80406808;
 #include "cls/Obj803DF4E0.h"
-/* Obj803EC3F8: vtable lbl_803EC3F8 (auto/text_800B3FA8.c); ctor/dtor fn_800B3FA8, fn_800B3FE8; alloc size 0x28; base Obj803DF4E0 (as in cls/Obj803EC3F8.h; member types as this unit uses them) */
-typedef struct Obj803EC3F8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    struct Obj803EC3F8_f18 *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803EC3F8;
+#include "cls/Obj803EC3F8.h"
 /* T_lbl_8056FFBC_fBB4: first parameter of fn_801CBC9C (as in cls/T_lbl_8056FFBC_fBB4.h; member types as this unit uses them) */
 typedef struct T_lbl_8056FFBC_fBB4 {
     u8 p0[0x54];
@@ -305,7 +271,6 @@ typedef struct Obj803FBE00 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FBE00_f8C Obj803FBE00_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_fn_8010EF38_ent T_fn_8010EF38_ent;
 typedef struct T_fn_8010F15C_entry T_fn_8010F15C_entry;
 typedef struct T_fn_8010F5C4_entry T_fn_8010F5C4_entry;
@@ -320,10 +285,6 @@ struct Obj803FBE00_f8C { Obj803FBE00_f8C_MEMBERS };
     u8 p14[0xBA0]; \
     struct T_lbl_8056FFBC_fBB4 *fBB4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define T_fn_8010EF38_ent_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -688,7 +649,7 @@ void *fn_8010F15C(Obj803FBDA0 *arg0) {
         if (index >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (T_fn_8010F15C_entry *)((u8 *) table->f1C + index * 12);
+            entry = (T_fn_8010F15C_entry *)(table->f1C + index * 12);
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {
@@ -712,7 +673,7 @@ void *fn_8010F15C(Obj803FBDA0 *arg0) {
         if (index >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (T_fn_8010F15C_entry *)((u8 *) table->f1C + index * 12);
+            entry = (T_fn_8010F15C_entry *)(table->f1C + index * 12);
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {

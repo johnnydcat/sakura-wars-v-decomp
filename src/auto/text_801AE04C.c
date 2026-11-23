@@ -2,157 +2,7 @@
 #include "common.h"
 #include "cls/Obj804069E0.h"
 #include "cls/Obj803DFE00.h"
-/* Obj804068F0: vtable lbl_804068F0 (auto/text_801AE04C.c); ctor/dtor fn_801AEE0C; base Obj80406768 (as in cls/Obj80406768.h; member types as this unit uses them) */
-typedef struct Obj804068F0 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    s32 f48;
-    f32 f4C;
-    f32 f50;
-    f32 f54;
-    f32 f58;
-    f32 f5C;
-    f32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    u8 p78[0x4];
-    f32 f7C;
-    f32 f80;
-    f32 f84;
-    f32 f88;
-    u8 p8C[0x18];
-    u32 fA4;
-    u8 pA8[0x8];
-    u32 fB0;
-    u8 pB4[0x8];
-    struct Obj804068F0_fBC *fBC;
-    s32 fC0;
-    s32 fC4;
-    s32 fC8;
-    s32 fCC;
-    void *fD0;
-    u32 fD4;
-    s32 fD8;
-    f32 fDC;
-    f32 fE0;
-    f32 fE4;
-} Obj804068F0;
-/* Obj80406990: vtable lbl_80406990 (auto/text_801AE04C.c); ctor/dtor fn_801AE838; base Obj80406768 (as in cls/Obj80406768.h; member types as this unit uses them) */
-typedef struct Obj80406990 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    s32 f48;
-    f32 f4C;
-    f32 f50;
-    f32 f54;
-    f32 f58;
-    f32 f5C;
-    f32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    u8 p78[0x4];
-    f32 f7C;
-    f32 f80;
-    f32 f84;
-    f32 f88;
-    u8 p8C[0x18];
-    u32 fA4;
-    u8 pA8[0x8];
-    u32 fB0;
-    u8 pB4[0x8];
-    void *fBC;
-    s32 fC0;
-    s32 fC4;
-    s32 fC8;
-    s32 fCC;
-    void *fD0;
-    u32 fD4;
-    s32 fD8;
-    f32 fDC;
-    f32 fE0;
-    f32 fE4;
-} Obj80406990;
-/* Obj80406A30: vtable lbl_80406A30 (auto/text_801AE04C.c); ctor/dtor fn_801AE04C; base Obj80406768 (as in cls/Obj80406768.h; member types as this unit uses them) */
-typedef struct Obj80406A30 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    void *f34;
-    u8 p38[0x10];
-    s32 f48;
-    f32 f4C;
-    f32 f50;
-    f32 f54;
-    f32 f58;
-    f32 f5C;
-    f32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    u8 p78[0x4];
-    f32 f7C;
-    f32 f80;
-    f32 f84;
-    f32 f88;
-    u8 p8C[0x18];
-    u32 fA4;
-    u8 pA8[0x8];
-    u32 fB0;
-    u8 pB4[0x8];
-    void *fBC;
-    s32 fC0;
-    s32 fC4;
-    s32 fC8;
-    s32 fCC;
-    void *fD0;
-    u32 fD4;
-    s32 fD8;
-    f32 fDC;
-    f32 fE0;
-    f32 fE4;
-    f32 fE8;
-} Obj80406A30;
+#include "cls/Obj80406768.h"
 /* S801A67E0: first parameter of GetGaugeLevel, fn_801A67E0, fn_801B3B30, fn_801B417C, fn_801B43D8, fn_801BC3EC ... (as in cls/S801A67E0.h; member types as this unit uses them) */
 typedef struct S801A67E0 {
     s32 f0;
@@ -548,7 +398,6 @@ typedef struct Obj803FBC00 {
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct S801A67E0_f468 S801A67E0_f468;
-typedef struct Obj804068F0_fBC Obj804068F0_fBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_80197728_arg0 T_fn_80197728_arg0;
@@ -583,10 +432,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p0[0x48]; \
     s32 f48;
 struct S801A67E0_f468 { S801A67E0_f468_MEMBERS };
-#define Obj804068F0_fBC_MEMBERS \
-    u8 p0[0x18]; \
-    f32 f18;
-struct Obj804068F0_fBC { Obj804068F0_fBC_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     void *f88;

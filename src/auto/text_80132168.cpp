@@ -31,7 +31,6 @@ typedef struct Obj803FF460 { Obj803FF460_MEMBERS } Obj803FF460;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_lbl_8056FF88_f8C T_lbl_8056FF88_f8C;
@@ -59,10 +58,6 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p90[0xC]; \
     void *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -514,10 +509,10 @@ void fn_8013273C(Obj803FF3A0 *arg0) {
     } else {
         temp_r3 = fn_801B2D10(temp_r30, offset);
         temp_r5 = temp_r30->f21C;
-        if (temp_r3 >= ((Obj803EC3F8_f18 *)temp_r5->f18)->f8) {
+        if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (u8 *) (void *)temp_r5->f1C + temp_r3 * 0xC;
+            var_r3 = temp_r5->f1C + temp_r3 * 0xC;
         }
         if (var_r3 != NULL) {
             if (((T_fn_8013273C_var_r3 *)var_r3)->f9 == 0) {

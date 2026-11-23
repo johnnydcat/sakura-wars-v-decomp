@@ -107,7 +107,6 @@ typedef struct Obj80400248 { Obj80400248_MEMBERS } Obj80400248;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801391B0_obj T_fn_801391B0_obj;
@@ -135,10 +134,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -693,8 +688,8 @@ actor=arg0->f4C;
 if(actor->f21C==0)data=0;
 else{
 n=fn_801B2D10(actor,0x46);table=actor->f21C;
-if(n>=((Obj803EC3F8_f18 *)table->f18)->f8)entry=0;
-else entry=(T_fn_80139A8C_entry *)((u8*)(void *)table->f1C+n*12);
+if(n>=table->f18->f8)entry=0;
+else entry=(T_fn_80139A8C_entry *)(table->f1C+n*12);
 if(entry){if(entry->f9==0)data=0;else data=entry->f4;}else data=0;
 }
 effect=fn_801B3700(target,data,0x2C24,1);
@@ -705,8 +700,8 @@ actor=arg0->f4C;
 if(actor->f21C==0)data=0;
 else{
 n=fn_801B2D10(actor,0x46);table=actor->f21C;
-if(n>=((Obj803EC3F8_f18 *)table->f18)->f8)entry=0;
-else entry=(T_fn_80139A8C_entry *)((u8*)(void *)table->f1C+n*12);
+if(n>=table->f18->f8)entry=0;
+else entry=(T_fn_80139A8C_entry *)(table->f1C+n*12);
 if(entry){if(entry->f9<=1)data=0;else data=entry->f4+12;}else data=0;
 }
 effect=fn_801B3700(target,data,0x2C24,1);

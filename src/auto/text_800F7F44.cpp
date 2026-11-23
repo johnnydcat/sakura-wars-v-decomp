@@ -270,7 +270,6 @@ typedef struct Obj803F9084 { Obj803F9084_MEMBERS } Obj803F9084;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_fn_800F81BC_entry T_fn_800F81BC_entry;
 typedef struct T_fn_800F81BC_item T_fn_800F81BC_item;
 typedef struct T_fn_800F83C4_ent T_fn_800F83C4_ent;
@@ -290,10 +289,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u32 fBB0; \
     void *fBB4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define T_fn_800F81BC_entry_MEMBERS \
     void *f0; \
     s32 f4; \
@@ -868,10 +863,10 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, v
         } else {
             index = fn_801B2D10(obj, 0x28);
             table = obj->f21C;
-            if (index >= ((Obj803EC3F8_f18 *)table->f18)->f8) {
+            if (index >= table->f18->f8) {
                 entry = 0;
             } else {
-                entry = (T_fn_800F88F8_entry *)((u8 *) (void *)table->f1C + index * 12);
+                entry = (T_fn_800F88F8_entry *)(table->f1C + index * 12);
             }
             if (entry != NULL) {
                 if (entry->f9 == 0) {
@@ -912,10 +907,10 @@ void *fn_800F88F8(Obj803F8FD0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, v
         } else {
             index = fn_801B2D10(obj, 0x2B);
             table = obj->f21C;
-            if (index >= ((Obj803EC3F8_f18 *)table->f18)->f8) {
+            if (index >= table->f18->f8) {
                 entry = 0;
             } else {
-                entry = (T_fn_800F88F8_entry *)((u8 *) (void *)table->f1C + index * 12);
+                entry = (T_fn_800F88F8_entry *)(table->f1C + index * 12);
             }
             if (entry != NULL) {
                 if (entry->f9 == 0) {

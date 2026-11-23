@@ -4,10 +4,10 @@
 #include "cpp/Obj803E71D0.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E7510_f38 Obj803E7510_f38;
+typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-#define Obj803E7510_f38_MEMBERS \
+#define Obj803E71D0_f38_MEMBERS \
     u8 p0[0x8]; \
     void *f8; \
     u8 pC[0x24]; \
@@ -16,7 +16,7 @@ typedef struct T_lbl_805709A0 T_lbl_805709A0;
     s32 f38; \
     u8 p3C[0x10]; \
     s32 f4C;
-struct Obj803E7510_f38 { Obj803E7510_f38_MEMBERS };
+struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
     u8 p0[0x4]; \
     u16 f4; \
@@ -119,10 +119,6 @@ void * fn_80064E18(void *arg0, s32 a, s32 b, s32 c, char *d, s32 e, f32 x, f32 y
 
 void * fn_800659C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
-typedef struct Obj803E7510_80068988 {
-    u8 p0[0x130];
-    void* f130;
-} Obj803E7510_80068988;
 void *fn_80068988(Obj803E7510 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 f32 fn_80372FDC(void);f32 fn_80372FEC(void);void fn_80069318(void*);
 
@@ -217,7 +213,7 @@ arg0->f12C=obj13;
 void *obj14;
 obj14=fn_8001787C(0xf0);
 if(obj14)obj14=fn_80064E18(obj14,(s32)arg0,-10485,(s32)(lbl_803B8218+176),lbl_803B8218+162,0,0.0f,100.0f,0.0f,0.009999999776482582f);
-((Obj803E7510_80068988 *)arg0)->f130=obj14;
+arg0->f130_p=obj14;
 }
 {
 void *obj15;
@@ -262,13 +258,13 @@ void *fn_80068F00(void *arg0, s32 arg1) {
 }
 
 void fn_80068F5C(Obj803E7510 *arg0) {
-    Obj803E7510_f38 *p;
+    Obj803E71D0_f38 *p;
     Obj803E71D0V *obj;
     u64 val;
     s32 flag;
 
     fn_80063770(arg0);
-    p = (Obj803E7510_f38 *)arg0->f38;
+    p = arg0->f38;
     if (p->f8 != arg0) {
         obj = ((Obj803E71D0V*)arg0->fF4);
         val = obj->m80063C40();
@@ -288,10 +284,10 @@ void fn_80068F5C(Obj803E7510 *arg0) {
 }
 
 void fn_80069018(Obj803E7510 *arg0) {
-    Obj803E7510_f38 *p;
+    Obj803E71D0_f38 *p;
 
     fn_80063884(arg0);
-    p = (Obj803E7510_f38 *)arg0->f38;
+    p = arg0->f38;
     if (p->f8 == arg0) {
         if (p->f4C != 0) {
             return;

@@ -59,7 +59,6 @@ typedef struct S801C1A50 { S801C1A50_MEMBERS } S801C1A50;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8044AF00 T_lbl_8044AF00;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct Obj803EC3F8_f20 Obj803EC3F8_f20;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -113,10 +112,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x630]; \
     s32 f630;
 struct T_lbl_8044AF00 { T_lbl_8044AF00_MEMBERS };
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0xC]; \
-    u8 fC;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define Obj803EC3F8_f20_MEMBERS \
     u8 p0[0x8]; \
     void *f8;

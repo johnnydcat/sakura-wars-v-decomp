@@ -2,7 +2,8 @@
 #define CLS_S801B3630_H
 /* S801B3630: first parameter of fn_801B3630 */
 #define S801B3630_MEMBERS \
-    u8 p0[0xAC]; \
+    u8 p0[0x14]; \
+    u8 f14[0x98]; \
     u32 fAC; \
     u32 fB0; \
     u8 pB4[0x34]; \

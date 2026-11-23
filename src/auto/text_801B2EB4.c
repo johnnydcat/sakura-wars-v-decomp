@@ -4,17 +4,7 @@
 #include "cls/S801B3040.h"
 #include "cls/S801B3054.h"
 #include "cls/S801B3068.h"
-/* S801B3630: first parameter of fn_801B3630 (as in cls/S801B3630.h; member types as this unit uses them) */
-typedef struct S801B3630 {
-    u8 p0[0x14];
-    u8 f14[0x98];
-    u32 fAC;
-    u32 fB0;
-    u8 pB4[0x34];
-    s32 fE8;
-    u8 pEC[0x1C];
-    s32 f108;
-} S801B3630;
+#include "cls/S801B3630.h"
 /* Obj80406AA8: vtable lbl_80406AA8 (auto/text_801B2EB4.c); ctor/dtor fn_801B2EB4, fn_801B2FA4; alloc size 0x150; base Obj80405DD8 (as in cls/Obj80406178.h; member types as this unit uses them) */
 typedef struct Obj80406AA8 {
     void *f0;

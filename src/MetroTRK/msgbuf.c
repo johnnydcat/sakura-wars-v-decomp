@@ -119,7 +119,7 @@ s32 TRK_SetBufferPosition(S80226008 *arg0, u32 arg1) {
         var_r5 = 0x301;
     } else {
         arg0->f8 = (s32)arg1;
-        if (arg1 > (u32) arg0->f4) {
+        if (arg1 > arg0->f4) {
             arg0->f4 = arg1;
         }
     }

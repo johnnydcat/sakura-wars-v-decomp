@@ -1,6 +1,12 @@
 #ifndef CLS_OBJ80406768_H
 #define CLS_OBJ80406768_H
 #include "cls/Obj803DFE00.h"
+/* Obj80406768_fBC: what Obj80406768::fBC points to */
+typedef struct Obj80406768_fBC {
+    u8 p0[0x18];
+    f32 f18;
+    u32 f1C;
+} Obj80406768_fBC;
 /* Obj80406768: vtable lbl_80406768 (auto/text_801AB1EC.cpp); ctor/dtor fn_801AB1EC; base Obj803DFE00 */
 #define Obj80406768_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -28,7 +34,7 @@
     u8 pA8[0x8]; \
     u32 fB0; \
     u8 pB4[0x8]; \
-    void *fBC; \
+    struct Obj80406768_fBC *fBC; \
     s32 fC0; \
     s32 fC4; \
     s32 fC8; \

@@ -4,7 +4,7 @@
 #define S8022CFE0_MEMBERS \
     u8 p0[0x1]; \
     u8 f1; \
-    u8 f2; \
+    union { u8 f2; s8 f2_s; }; \
     s8 f3; \
     void *f4; \
     void *f8; \

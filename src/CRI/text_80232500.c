@@ -582,10 +582,6 @@ M2C_UNK ADXT_ExecHndl(s32 arg0) {
 }
 
 void adxt_ExecHndl(S8022CFE0 *arg0);
-typedef struct S8022CFE0_80232500 {
-    u8 p0[0x2];
-    s8 f2;
-} S8022CFE0_80232500;
 void adxt_ExecHndl(S8022CFE0 *arg0) {
  M2C_UNK ADXERR_CallErrFunc1(s32);
  void adxt_stat_decinfo(void *);
@@ -605,7 +601,7 @@ void adxt_ExecHndl(S8022CFE0 *arg0) {
  }
  }
  if(arg0->f8!=0 && ADXT_GetStat(arg0)!=0) {
- switch(((S8022CFE0_80232500 *)arg0)->f2) {
+ switch(arg0->f2_s) {
  case 0:case 1:
  if(ADXSTM_GetStat(arg0->f8)==3) ADXSJD_TermSupply(arg0->f4);
  break;

@@ -204,41 +204,7 @@ typedef struct Obj80406808 {
 } Obj80406808;
 #include "cls/Obj804070A8.h"
 #include "cls/Obj803DF4E0.h"
-/* Obj803EC3F8: vtable lbl_803EC3F8 (auto/text_800B3FA8.c); ctor/dtor fn_800B3FA8, fn_800B3FE8; alloc size 0x28; base Obj803DF4E0 (as in cls/Obj803EC3F8.h; member types as this unit uses them) */
-typedef struct Obj803EC3F8 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    s32 fC;
-    void *f10;
-    void *f14;
-    struct Obj803EC3F8_f18 *f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    void *f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    f32 f5C;
-    s32 f60;
-    f32 f64;
-    f32 f68;
-    s32 f6C;
-    s32 f70;
-    s32 f74;
-    s32 f78;
-    s32 f7C;
-} Obj803EC3F8;
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406E20.h"
 /* S801CBC9C: first parameter of fn_801CBC9C (as in cls/S801CBC9C.h; member types as this unit uses them) */
 typedef struct S801CBC9C {
@@ -334,7 +300,6 @@ typedef struct Obj803FFBA0 { Obj803FFBA0_MEMBERS } Obj803FFBA0;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
@@ -363,10 +328,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -900,7 +861,7 @@ if(actor->f21C==0)data=0;
 else{
 n=fn_801B2D10(actor,0x42);table=actor->f21C;
 if(n>=table->f18->f8)entry=0;
-else entry=(T_fn_801359E4_entry *)((u8*)table->f1C+n*12);
+else entry=(T_fn_801359E4_entry *)(table->f1C+n*12);
 if(entry){if(entry->f9<=1)data=0;else data=entry->f4+12;}else data=0;
 }
 effect=fn_801B3700(target,data,0x2C24,0);

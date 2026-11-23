@@ -1,17 +1,7 @@
 /* Functions from 0x80165764 to 0x8016678C, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* S801663DC: first parameter of fn_801663DC (as in cls/S801663DC.h; member types as this unit uses them) */
-typedef struct S801663DC {
-    u8 p0[0x90];
-    s32 f90;
-    s32 f94;
-    u8 p98[0x58];
-    s32 fF0;
-    u8 pF4[0x340];
-    u8 f434[0x20];
-    s32 f454;
-} S801663DC;
+#include "cls/S801663DC.h"
 #include "cls/S8014B3B8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_GetArg80165A94_80165764: first parameter of GetArg80165A94 */

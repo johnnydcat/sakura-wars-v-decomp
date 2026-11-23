@@ -24,13 +24,15 @@ typedef struct Obj803EC888 { Obj803EC888_MEMBERS } Obj803EC888;
 /* Obj803EC840: vtable lbl_803EC840 (auto/text_800BE6E0.cpp); ctor/dtor fn_800BE6E0, fn_800BE734; alloc size 0x694; base Obj803EC888 */
 #define Obj803EC840_MEMBERS \
     Obj803EC888_MEMBERS \
-    u8 p74[0x600]; \
+    u8 p74[0x200]; \
+    s32 f274[1]; \
+    u8 p278[0x3FC]; \
     f32 f674; \
     f32 f678; \
     f32 f67C; \
     s32 f680; \
     s32 f684; \
-    s32 f688; \
+    struct Obj80439350 *f688; \
     s32 f68C; \
     s32 f690;
 typedef struct Obj803EC840 { Obj803EC840_MEMBERS } Obj803EC840;
@@ -43,7 +45,7 @@ typedef struct Obj803EC840 { Obj803EC840_MEMBERS } Obj803EC840;
     s32 f80; \
     s32 f84; \
     s32 f88; \
-    void *f8C; \
+    u8 *f8C; \
     f32 f90;
 typedef struct Obj803EC8D0 { Obj803EC8D0_MEMBERS } Obj803EC8D0;
 /* Obj803EC918: vtable lbl_803EC918 (auto/text_800BFEDC.c); ctor/dtor fn_800BFEDC; alloc size 0x84/0x1000; base Obj803EC888 */

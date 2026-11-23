@@ -185,7 +185,6 @@ typedef struct T_fn_80113910_p T_fn_80113910_p;
 typedef struct T_fn_80113910_entry T_fn_80113910_entry;
 typedef struct T_fn_80113F1C_actor T_fn_80113F1C_actor;
 typedef struct T_fn_80112F6C_q T_fn_80112F6C_q;
-typedef struct T_801125B8_20 T_801125B8_20;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x3B4]; \
     s32 f3B4; \
@@ -291,10 +290,6 @@ struct T_fn_80113F1C_actor { T_fn_80113F1C_actor_MEMBERS };
     u8 p0[0xC0]; \
     s32 fC0;
 struct T_fn_80112F6C_q { T_fn_80112F6C_q_MEMBERS };
-#define T_801125B8_20_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_801125B8_20 { T_801125B8_20_MEMBERS };
 extern const f32 lbl_805727E8;
 extern const f32 lbl_805727EC;
 extern const f32 lbl_805727F0;
@@ -683,8 +678,8 @@ void fn_80112BD0(Obj803FC468 *arg0) {
  if(obj->f21C==NULL) value=0;
  else {
  index=fn_801B2D10(obj,0x4A); table=obj->f21C;
- if(index>=((T_801125B8_20 *)table->f18)->f8) entry=0;
- else entry=(T_fn_80112BD0_entry *)((u8 *)(void *)table->f1C+index*12);
+ if(index>=table->f18->f8) entry=0;
+ else entry=(T_fn_80112BD0_entry *)(table->f1C+index*12);
  if(entry!=NULL) { if(entry->f9==0) value=0; else value=entry->f4; }
  else value=0;
  }
@@ -694,8 +689,8 @@ void fn_80112BD0(Obj803FC468 *arg0) {
  if(obj->f21C==NULL) value=0;
  else {
  index=fn_801B2D10(obj,0x4A); table=obj->f21C;
- if(index>=((T_801125B8_20 *)table->f18)->f8) entry=0;
- else entry=(T_fn_80112BD0_entry *)((u8 *)(void *)table->f1C+index*12);
+ if(index>=table->f18->f8) entry=0;
+ else entry=(T_fn_80112BD0_entry *)(table->f1C+index*12);
  if(entry!=NULL) { if(entry->f9<=1) value=0; else value=entry->f4+12; }
  else value=0;
  }

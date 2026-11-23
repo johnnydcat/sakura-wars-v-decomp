@@ -1,9 +1,43 @@
 #ifndef CLS_OBJ803EC724_H
 #define CLS_OBJ803EC724_H
 #include "cls/Obj803DF4E0.h"
-/* Obj803EC724: vtable lbl_803EC724 (auto/text_800B8F94.c); ctor/dtor fn_800B9868, fn_800B9988; alloc size 0xA0/0xD0/0x390; base Obj803DF4E0 */
+/* Obj803EC724: vtable lbl_803EC724 (auto/text_800B8F94.c); ctor/dtor fn_800B9868, fn_800B9988; alloc size 0xA0/0xD0/0x390; base Obj803DF4E0
+   (the base members are spelled out, typed as this class uses them; f64 links the instances) */
 #define Obj803EC724_MEMBERS \
-    Obj803DF4E0_MEMBERS \
+    s32 f0; \
+    u32 f4; \
+    s32 f8; \
+    s32 fC; \
+    void *f10; \
+    void *f14; \
+    void *f18; \
+    s32 f1C; \
+    s32 f20; \
+    f32 f24; \
+    f32 f28; \
+    f32 f2C; \
+    f32 f30; \
+    f32 f34; \
+    f32 f38; \
+    f32 f3C; \
+    s32 f40; \
+    s32 f44; \
+    u8 f48; \
+    u8 f49; \
+    s16 f4A; \
+    f32 f4C; \
+    f32 f50; \
+    f32 f54; \
+    s32 f58; \
+    s32 f5C; \
+    s32 f60; \
+    struct Obj803EC724 *f64; \
+    s32 f68; \
+    s32 f6C; \
+    s32 f70; \
+    f32 f74; \
+    f32 f78; \
+    f32 f7C; \
     f32 f80; \
     s32 f84; \
     s32 f88; \

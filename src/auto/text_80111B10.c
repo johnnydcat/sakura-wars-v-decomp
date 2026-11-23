@@ -365,10 +365,10 @@ void *fn_80111D88(Obj803FC240 *arg0) {
     } else {
         index = fn_801B2D10(obj, 0x28);
         table = obj->f21C;
-        if (index >= ((Obj803FC2A0_f21C_f18 *)table->f18)->f8) {
+        if (index >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (u8 *) (void *)table->f1C + index * 12;
+            entry = table->f1C + index * 12;
         }
         if (entry != NULL) {
             if (((T_fn_80111D88_entry *)entry)->f9 == 0) {
@@ -389,10 +389,10 @@ void *fn_80111D88(Obj803FC240 *arg0) {
     } else {
         index = fn_801B2D10(obj, 0x2A);
         table = obj->f21C;
-        if (index >= ((Obj803FC2A0_f21C_f18 *)table->f18)->f8) {
+        if (index >= table->f18->f8) {
             entry = NULL;
         } else {
-            entry = (u8 *) (void *)table->f1C + index * 12;
+            entry = table->f1C + index * 12;
         }
         if (entry != NULL) {
             if (((T_fn_80111D88_entry *)entry)->f9 == 0) {
@@ -467,8 +467,8 @@ void fn_8011225C(Obj803FC1E0 *arg0) {
  else {
  index=fn_801B2D10(obj,0x43);
  table=obj->f21C;
- if (index>=((Obj803FC2A0_f21C_f18 *)table->f18)->f8) entry=0;
- else entry=(u8*)(void *)table->f1C+index*12;
+ if (index>=table->f18->f8) entry=0;
+ else entry=table->f1C+index*12;
  }
  value = ((T_fn_8011225C_entry *)entry)->f8 == 0 ? 0 : ((T_fn_8011225C_entry *)entry)->f0;
  fn_8036AEF4(((Obj80406E20 *)arg0->f4C)->f1A8,value->f4);

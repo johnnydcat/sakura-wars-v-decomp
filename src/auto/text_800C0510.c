@@ -3,12 +3,7 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj803EC888.h"
-/* S800BF544: first parameter of fn_800BF544 (as in cls/S800BF544.h; member types as this unit uses them) */
-typedef struct S800BF544 {
-    u8 p0[0x60];
-    f32 f60;
-    s32 f64;
-} S800BF544;
+#include "cls/S800BF544.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800C11A4: first parameter of fn_800C11A4, fn_800C11BC (merged) */
 #define S800C11A4_MEMBERS \

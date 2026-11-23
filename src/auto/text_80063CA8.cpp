@@ -105,13 +105,13 @@ void *fn_80063CA8(Obj803E71D0 *arg0, T_fn_80063CA8_arg1 *arg1, s32 arg2, s32 arg
     arg0->fD8 = 0;
     arg0->f0 = 0x424D4447;
     arg0->f34 = arg2;
-    strncpy((u8 *)arg0 + 0x3C, (void *)arg3, 0x3F);
-    strncpy((u8 *)arg0 + 0x7C, arg4, 0x3F);
+    strncpy(arg0->f3C, (void *)arg3, 0x3F);
+    strncpy(arg0->f7C, arg4, 0x3F);
     arg0->fE0 = (Obj803E71D0 *)(void *)arg1;
     arg0->fE4 = (Obj803E71D0 *)NULL;
     arg0->fE8 = NULL;
     arg0->fEC = (Obj803E71D0 *)NULL;
-    arg0->f38 = NULL;
+    arg0->f38 = (Obj803E71D0_f38 *)NULL;
     arg0->fBC = 0;
     arg0->fC0 = 1;
     arg0->fC4 = 0;
@@ -122,7 +122,7 @@ void *fn_80063CA8(Obj803E71D0 *arg0, T_fn_80063CA8_arg1 *arg1, s32 arg2, s32 arg
     arg0->fD8 = 1;
     arg0->fDC = 1;
     if (arg0->f34 == 0) {
-        arg0->f38 = (void *)fn_8000D760(0x58);
+        arg0->f38 = (Obj803E71D0_f38 *)fn_8000D760(0x58);
         ((T_fn_80063CA8_f38 *)arg0->f38)->f0 = arg0;
         ((T_fn_80063CA8_f38 *)arg0->f38)->fC = 0xC;
         ((T_fn_80063CA8_f38 *)arg0->f38)->f4 = NULL;
@@ -152,7 +152,7 @@ void *fn_80063CA8(Obj803E71D0 *arg0, T_fn_80063CA8_arg1 *arg1, s32 arg2, s32 arg
             arg0->fE8 = p;
         }
         p = (Obj803E71D0 *)arg0->fE0->f38;
-        arg0->f38 = p;
+        arg0->f38 = (Obj803E71D0_f38 *)p;
         if (((void *)p->f4) == NULL) {
             p->f4 = (u32)(arg0);
         }
@@ -172,7 +172,7 @@ M2C_UNK fn_80063E80(Obj803E71D0 *arg0, s32 arg1) {
         arg0->f10 = lbl_803E71D0;
         if (temp == 0) {
             fn_8000D810(arg0->f38);
-            arg0->f38 = NULL;
+            arg0->f38 = (Obj803E71D0_f38 *)NULL;
         }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
@@ -185,7 +185,7 @@ M2C_UNK fn_80063E80(Obj803E71D0 *arg0, s32 arg1) {
 M2C_UNK fn_80063F04(Obj803E71D0 *arg0) {
     void fn_800640C4(Obj803E71D0 *, s32, s32, void *);
 
-    fn_800640C4(arg0, ((s32)((Obj803E71D0 *)arg0->f38)->f18), ((Obj803E71D0 *)arg0->f38)->f1C, (u8 *) arg0 + 0x3C);
+    fn_800640C4(arg0, ((s32)((Obj803E71D0 *)arg0->f38)->f18), ((Obj803E71D0 *)arg0->f38)->f1C, arg0->f3C);
 }
 
 typedef struct T_fn_80063F18_obj {
@@ -394,10 +394,10 @@ void fn_800643FC(Obj803E71D0 *arg0, s32 arg1) {
 
     temp_r5 = (T_fn_800643CC_temp_r4 *)arg0->f38;
     if ((s32) temp_r5->f3C == 0) {
-        ((Obj803E71D0 *)temp_r5)->f34 = (s32) arg0->f34;
+        ((Obj803E71D0 *)temp_r5)->f34 = arg0->f34;
         ((T_fn_800643FC_f38 *)arg0->f38)->f38 = arg1;
         ((T_fn_800643FC_f38 *)arg0->f38)->f2C = arg0;
-        if ((s32) arg0->f34 == 0) {
+        if (arg0->f34 == 0) {
             ((T_fn_800643FC_f38 *)arg0->f38)->f30 = 0;
             return;
         }
@@ -470,7 +470,7 @@ arg0->fC0 = 1;
 return;
 }
 arg0->fBC = arg1->f0;
-arg0->fC0 = ((s32)arg1->f4);
+arg0->fC0 = arg1->f4;
 }
 
 void *fn_800647E0(Obj803E7140 *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5) {

@@ -66,7 +66,6 @@ typedef struct Obj803FBB1C { Obj803FBB1C_MEMBERS } Obj803FBB1C;
 #include "cls/Obj804070A8.h"
 #include "cls/S8019C7D0.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FBC00_f8C Obj803FBC00_f8C;
@@ -101,10 +100,6 @@ typedef struct T_fn_8010DEF8_temp_r3 T_fn_8010DEF8_temp_r3;
 typedef struct T_fn_8010DFFC_actor T_fn_8010DFFC_actor;
 typedef struct T_fn_8010E650_entry T_fn_8010E650_entry;
 typedef struct T_fn_8010E650_entry_f0 T_fn_8010E650_entry_f0;
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -442,8 +437,8 @@ static inline void *GetActorResourceA9B8(S_GetActorResourceA9B8_8010C708 *owner,
 if(!owner->f21C) return 0;
 u32 index=fn_801B2D10(owner,id);
 Obj803EC3F8 *data = (Obj803EC3F8 *)(owner->f21C);
-if(index>=((Obj803EC3F8_f18 *)data->f18)->f8) return 0;
-return (u8*)((void*)data->f1C)+index*12;
+if(index>=data->f18->f8) return 0;
+return (data->f1C)+index*12;
 }
 
 static inline void *FindObject(s32 id) {

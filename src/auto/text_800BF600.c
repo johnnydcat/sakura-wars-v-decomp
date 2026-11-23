@@ -185,7 +185,7 @@ s32 next;
  pair=&trig[0][0];
  for(j=0,next=1;j<60;j+=2,next+=2,pair+=2){
  c=pair[0];s=pair[1];
- vertex=(QuadVertex*)((((u8 *)self->f8C)+offset)+j*24);
+ vertex=(QuadVertex*)((self->f8C+offset)+j*24);
  x=inner*c+(self->f3C+self->f74);
  vertex->x=x;
  y=inner*s+(self->f40+self->f78);
@@ -195,7 +195,7 @@ s32 next;
  top=self->f40;vmax=self->f5C;v=self->f54;
  vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
- vertex=(QuadVertex*)((((u8 *)self->f8C)+offset)+next*24);
+ vertex=(QuadVertex*)((self->f8C+offset)+next*24);
  x=outer*c+(self->f3C+self->f74);
  vertex->x=x;
  y=outer*s+(self->f40+self->f78);
@@ -206,10 +206,10 @@ s32 next;
  vertex->v=(vmax-v)*((y-top)/(self->f48-top))+v;
  vertex->color=0xffffffff;
  }
- ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5A0=255;
- ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5A4=255;
- ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5A8=255;
- ((T800BF750_e *)(((u8 *)self->f8C)+offset))->f5AC=255;
+ ((T800BF750_e *)(self->f8C+offset))->f5A0=255;
+ ((T800BF750_e *)(self->f8C+offset))->f5A4=255;
+ ((T800BF750_e *)(self->f8C+offset))->f5A8=255;
+ ((T800BF750_e *)(self->f8C+offset))->f5AC=255;
  }
  fn_800BF56C(self);
 }
@@ -246,8 +246,8 @@ if(1.0f<y) y=1.0f;
 a=__cvt_fp2unsigned(255.0f*((3.0f-2.0f*x)*(x*x)));
 b=__cvt_fp2unsigned(255.0f*((3.0f-2.0f*y)*(y*y)));
 if(arg0->f84==0) {
-((T800BFA74_e *)(((u8 *)arg0->f8C)+offset))->f5A0=a;
-((T800BFA74_e *)(((u8 *)arg0->f8C)+offset))->f5A4=b;
+((T800BFA74_e *)(arg0->f8C+offset))->f5A0=a;
+((T800BFA74_e *)(arg0->f8C+offset))->f5A4=b;
 } else {
 ((T800BFA74_a_elem *)arg0->f8C)[(arg0->f88-1-i)].f5A0=b;
 ((T800BFA74_a_elem *)arg0->f8C)[(arg0->f88-1-i)].f5A4=a;
@@ -273,16 +273,16 @@ fn_8036E2B0();
 fn_8036E4CC(3,1);
 fn_8036E564(arg0->f34);
 for(i=0,offset=0;i<arg0->f88;offset+=0x5B0,i++){
-p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
 a=fn_800BF5A0(arg0,p->f5A8,p->f5A0,255);
-p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
 b=fn_800BF5A0(arg0,p->f5AC,p->f5A4,255);
-p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
 p->f5A8=p->f5A0;
-p=(T_fn_800BFCB8_p *)((u8*)arg0->f8C+offset);
+p=(T_fn_800BFCB8_p *)(arg0->f8C+offset);
 p->f5AC=p->f5A4;
 if(a || b){
-base=(VoiceEntry18*)((u8*)arg0->f8C+offset);
+base=(VoiceEntry18*)(arg0->f8C+offset);
 for(n=0;n<30;n++){
 base[n<<1].field14=(a<<24)|(base[n<<1].field14&0xFFFFFF);
 base[(n<<1)+1].field14=(b<<24)|(base[(n<<1)+1].field14&0xFFFFFF);

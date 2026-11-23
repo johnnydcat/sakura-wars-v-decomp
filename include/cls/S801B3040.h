@@ -24,17 +24,19 @@
     u8 pCC[0x1C]; \
     u32 fE8; \
     s32 fEC; \
-    u8 pF0[0xC]; \
+    s32 fF0; \
+    s32 fF4; \
+    s32 fF8; \
     f32 fFC; \
     u8 p100[0x4]; \
     s32 f104; \
     u8 p108[0x8]; \
     s32 f110; \
-    u8 p114[0x30]; \
+    u8 f114[0x30]; \
     s32 f144; \
     s32 f148; \
     s32 f14C; \
     u8 p150[0xCC]; \
-    void *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S801B3040 { S801B3040_MEMBERS } S801B3040;
 #endif

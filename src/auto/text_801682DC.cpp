@@ -87,66 +87,7 @@ typedef struct T801685E8_arg0 {
     s32 fD8;
     s32 fDC;
 } T801685E8_arg0;
-/* Obj80403520Ex: Obj80403520 as this unit uses it (the header struct plus the members this unit accesses) */
-#define Obj80403520Ex_MEMBERS \
-    s32 f0; \
-    u32 f4; \
-    s32 f8; \
-    s32 fC; \
-    void *f10; \
-    void *f14; \
-    void *f18; \
-    s32 f1C; \
-    s32 f20; \
-    f32 f24; \
-    f32 f28; \
-    void *f2C; \
-    s32 f30; \
-    s32 f34; \
-    s32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    s32 f54; \
-    s32 f58; \
-    f32 f5C; \
-    s32 f60; \
-    f32 f64; \
-    f32 f68; \
-    s32 f6C; \
-    s32 f70; \
-    s32 f74; \
-    s32 f78; \
-    s32 f7C; \
-    f32 f80; \
-    s32 f84; \
-    s32 f88; \
-    u32 f8C; \
-    s32 f90; \
-    f32 f94; \
-    f32 f98; \
-    f32 f9C; \
-    void *fA0; \
-    s32 fA4; \
-    f32 fA8; \
-    f32 fAC; \
-    s32 fB0; \
-    u32 fB4; \
-    u32 fB8; \
-    struct Obj803EC4D8 *fBC; \
-    s32 fC0; \
-    s32 fC4; \
-    s32 fC8; \
-    s32 fCC; \
-    u32 fD0; \
-    u32 fD4; \
-    s32 fD8; \
-    s32 fDC;
-typedef struct Obj80403520Ex { Obj80403520Ex_MEMBERS } Obj80403520Ex;
-void *fn_801682DC(Obj80403520Ex *arg0) {
+void *fn_801682DC(Obj80403520 *arg0) {
     M2C_UNK fn_800B9868(void *, s32, s32);
     extern void *lbl_80403520[];
 
@@ -184,7 +125,7 @@ void *fn_80168378(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801683D0(Obj80403520Ex *arg0) {
+void fn_801683D0(Obj80403520 *arg0) {
     u8 sp48[0x30];
     u8 sp18[0x30];
     f32 sp8[4];
@@ -217,7 +158,7 @@ M2C_UNK fn_800BA014(void *);
 
 #pragma push
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_801684B0(Obj80403520Ex *arg0) {
+void fn_801684B0(Obj80403520 *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
     M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
@@ -225,7 +166,7 @@ void fn_801684B0(Obj80403520Ex *arg0) {
     S80362BB0 *mgr;
     u64 val;
     u64 prev;
-    Obj80403520Ex *self;
+    Obj80403520 *self;
     S80362BB0 *mgr2;
     s32 flags;
 
@@ -241,11 +182,11 @@ void fn_801684B0(Obj80403520Ex *arg0) {
         ((S80362BB0_f120 *)mgr->f120)->f42 = val & (u64)0xFFFF;
     }
     if (self->fA4 & 4) {
-        ((volatile Obj80403520Ex *)self)->fA4 &= ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        ((volatile Obj80403520 *)self)->fA4 &= ~4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         fn_800B9CC8(self, 0, 0, self->f1C, self->f20, ((s32)self->fB4), 0);
     }
     if (self->fA4 & 8) {
-        ((volatile Obj80403520Ex *)self)->fA4 &= ~8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        ((volatile Obj80403520 *)self)->fA4 &= ~8; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         fn_800B9CC8(self, 0, 0, self->f1C, self->f20, ((s32)self->fB8), 1);
     }
     fn_800BA014(self);
@@ -289,17 +230,17 @@ return 1;
 }
 #pragma pop
 
-void fn_80168720(Obj80403520Ex *arg0, u32 arg1) {
-    if ((u32) arg0->fB4 != arg1) {
+void fn_80168720(Obj80403520 *arg0, u32 arg1) {
+    if (arg0->fB4 != arg1) {
         arg0->fB4 = arg1;
-        arg0->fA4 = (s32) (arg0->fA4 | 4);
+        arg0->fA4 = (arg0->fA4 | 4);
     }
 }
 
-void fn_80168740(Obj80403520Ex *arg0, u32 arg1) {
-    if ((u32) arg0->fB8 != arg1) {
+void fn_80168740(Obj80403520 *arg0, u32 arg1) {
+    if (arg0->fB8 != arg1) {
         arg0->fB8 = arg1;
-        arg0->fA4 = (s32) (arg0->fA4 | 8);
+        arg0->fA4 = (arg0->fA4 | 8);
     }
 }
 

@@ -27,7 +27,6 @@ typedef struct S801A5624 { S801A5624_MEMBERS } S801A5624;
 typedef struct S801A57C4 { S801A57C4_MEMBERS } S801A57C4;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct S801B444C_f46C S801B444C_f46C;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_lbl_8056FFBC_f54 T_lbl_8056FFBC_f54;
@@ -53,10 +52,6 @@ typedef struct T_801B3688_23 T_801B3688_23;
     u8 p0[0x54]; \
     struct T_lbl_8056FFBC_f54 *f54;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define S801B444C_f46C_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-struct S801B444C_f46C { S801B444C_f46C_MEMBERS };
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -393,7 +388,7 @@ return 0;
 void *fn_801B38B0(void *arg0, T_fn_801B3700_arg1 *arg1, s32 arg2, S801B444C *arg3) {
 void *fn_801B3780(Obj804063A8 *,s32,s32,s32,s32);
 f32 fn_80381588(u32);
-s32 id; u32 flags; S801B3040 *obj; S801B444C_f46C *parent;
+s32 id; u32 flags; S801B3040 *obj; S801B444C *parent;
 id=arg1->f0; flags=arg1->f4;
 if(!id) return NULL;
 obj=(S801B3040 *)fn_801B3780((Obj804063A8 *)arg0, id, (long)((s8)arg1->f9), arg2, (long)0);
@@ -401,7 +396,7 @@ if(!obj) return NULL;
 obj->fFC=fn_80381588(flags>>16);
 obj->f104=(u8)(flags>>8);
 if(arg3 && !(flags&4)) {
-parent=(S801B444C_f46C *)arg3->f46C;
+parent=arg3->f46C;
 if(parent) fn_801B3040(obj,parent->f90,-1);
 else fn_801B3040(obj,arg3->f90,-1);
 }

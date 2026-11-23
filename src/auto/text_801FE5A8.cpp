@@ -2,76 +2,7 @@
 #include "common.h"
 #include "cls/Obj80409E90.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803E71D0: vtable lbl_803E71D0 (auto/text_80063CA8.cpp); ctor/dtor fn_80063CA8, fn_80063E80; base Obj803DFE00 (as in cls/Obj803E71D0.h; member types as this unit uses them) */
-typedef struct Obj803E71D0 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    struct Obj803E71D0_f38 *f38;
-    u8 p3C[0x80];
-    s32 fBC;
-    s32 fC0;
-    s32 fC4;
-    s32 fC8;
-    s32 fCC;
-    s32 fD0;
-    s32 fD4;
-    s32 fD8;
-    s32 fDC;
-    struct Obj803E71D0 *fE0;
-    struct Obj803E71D0 *fE4;
-    void *fE8;
-    struct Obj803E71D0 *fEC;
-    s32 fF0;
-    s32 fF4;
-    s32 fF8;
-    void *fFC;
-    s32 f100;
-    void *f104;
-    void *f108;
-    void *f10C;
-    void *f110;
-    void *f114;
-    void *f118;
-    void *f11C;
-    void *f120;
-    s32 f124;
-    s32 f128;
-    void *f12C;
-    f32 f130;
-    void *f134;
-    void *f138;
-    s32 f13C;
-    void *f140;
-    void *f144;
-    u32 f148;
-    u32 f14C;
-    u32 f150;
-    u32 f154;
-    void *f158;
-    f32 f15C;
-    void *f160;
-    f32 f164;
-    f32 f168;
-    f32 f16C;
-    f32 f170;
-    f32 f174;
-    f32 f178;
-    u8 p17C[0x4];
-    f32 f180;
-    s32 f184;
-    s32 f188;
-} Obj803E71D0;
+#include "cls/Obj803E71D0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;

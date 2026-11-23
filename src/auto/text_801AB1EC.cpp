@@ -9,7 +9,6 @@ extern "C" {
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct Obj80406768_fBC Obj80406768_fBC;
 typedef struct T_lbl_8056FFE8 T_lbl_8056FFE8;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
@@ -55,10 +54,6 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define Obj80406768_fBC_MEMBERS \
-    u8 p0[0x1C]; \
-    u32 f1C;
-struct Obj80406768_fBC { Obj80406768_fBC_MEMBERS };
 #define T_lbl_8056FFE8_MEMBERS \
     u8 p0[0x140]; \
     s32 f140;
@@ -490,7 +485,7 @@ arg0->f4C=x;arg0->f50=y;arg0->f54=z;
  table=lbl_8056FFBC->f50;
  if(table)row=(T_fn_801AB478_row *)((u8*)((void*)table->f20)+lbl_8056FF68->f8*0x17C);else row=0;
  if(row)mode=row->f0;else mode=0;
- if(mode && (((Obj80406768_fBC *)arg0->fBC)->f1C&2)){
+ if(mode && (arg0->fBC->f1C&2)){
  cam=((V_fn_801AB478_fn_8000FBB0_1 *)(fn_8000FBB0(1)))->f24;
  actor=lbl_8056FFBC->f68;
  if(lbl_8056FFBC->f90){
@@ -883,7 +878,7 @@ s32 fn_801AC0AC(Obj80406768 *arg0,T_fn_801AC0AC_arg1 *arg1) {
          (q != 0 ? ((T_fn_801AC0AC_q *)q)->f0 : 0) == 0)) {
         return 0;
     }
-    if (!(((Obj80406768_fBC *)arg0->fBC)->f1C & 1)) {
+    if (!(arg0->fBC->f1C & 1)) {
         return 0;
     }
     base = (T_fn_801AC0AC_base *)(p != 0 ? ((T_fn_801AC0AC_p *)p)->f20 + lbl_8056FF68->f8 * 0x17C : 0);
@@ -1109,7 +1104,7 @@ if(!fn_8019F284((u8*)lbl_8056FFBC+0x64,arg0->fD8)) return;
 actor=lbl_8056FFBC->f68;
 list=(u8*)lbl_8056FFBC+0x64;
 if(!actor) return;
-flags=((Obj80406768_fBC *)arg0->fBC)->f1C&4;
+flags=arg0->fBC->f1C&4;
 if(!flags && !(actor->fA8&1)) return;
 state=actor->f3F8;
 if((u32)(state-6)>3) return;
@@ -1140,7 +1135,7 @@ if(!(((V_fn_801AC5E4_fn_8019F284_list_arg0_fD *)(fn_8019F284(list,arg0->fD8)))->
 break;
 }
 arg0->fD4|=3;
-if((((Obj80406768_fBC *)arg0->fBC)->f1C&8) &&
+if((arg0->fBC->f1C&8) &&
 (actor->f94==6 || actor->f94==0xC356)) {
 if(actor->fAC&0x400) arg0->fD4&=~2;
 if(state==7) arg0->fD4&=~2;

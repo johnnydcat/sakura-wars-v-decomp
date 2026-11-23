@@ -49,45 +49,7 @@ typedef struct Obj80405BC8 {
     s32 f60;
 } Obj80405BC8;
 #include "cls/Obj80406E20.h"
-/* S801B3040: first parameter of fn_801B3040 (as in cls/S801B3040.h; member types as this unit uses them) */
-typedef struct S801B3040 {
-    void *f0;
-    s32 f4;
-    s32 f8;
-    u8 pC[0x10];
-    u32 f1C;
-    u8 p20[0x28];
-    struct S801A0C20 *f48;
-    u8 p4C[0x8];
-    u32 f54;
-    u8 p58[0x4C];
-    u32 fA4;
-    u8 pA8[0x4];
-    u32 fAC;
-    u32 fB0;
-    u8 pB4[0x8];
-    f32 fBC;
-    f32 fC0;
-    f32 fC4;
-    f32 fC8;
-    u8 pCC[0x1C];
-    u32 fE8;
-    s32 fEC;
-    s32 fF0;
-    s32 fF4;
-    s32 fF8;
-    f32 fFC;
-    u8 p100[0x4];
-    s32 f104;
-    u8 p108[0x8];
-    s32 f110;
-    u8 f114[0x30];
-    s32 f144;
-    s32 f148;
-    s32 f14C;
-    u8 p150[0xCC];
-    void *f21C;
-} S801B3040;
+#include "cls/S801B3040.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_Actor_ResetMove_801978CC_f4C: object pointed to by T_fn_80197A58_arg0.f4C (pointee struct, s52) */
 typedef struct S_Actor_ResetMove_801978CC_f4C {

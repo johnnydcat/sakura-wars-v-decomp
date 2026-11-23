@@ -32,7 +32,6 @@ typedef struct T_fn_80174094_entry T_fn_80174094_entry;
 typedef struct T_fn_80174094_obj T_fn_80174094_obj;
 typedef struct T_801732D0_14 T_801732D0_14;
 typedef struct T_801732D0_15 T_801732D0_15;
-typedef struct T_801732D0_16 T_801732D0_16;
 #define T_lbl_8056FF30_MEMBERS \
     u8 p0[0x4C]; \
     u32 f4C;
@@ -152,10 +151,6 @@ struct T_801732D0_14 { T_801732D0_14_MEMBERS };
     f32 fC; \
     f32 f10;
 struct T_801732D0_15 { T_801732D0_15_MEMBERS };
-#define T_801732D0_16_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_801732D0_16 { T_801732D0_16_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -584,7 +579,7 @@ void fn_80174190(Obj804037E8 *arg0) {
     void fn_8016FB80(M2C_UNK);
 
     fn_8016F920(arg0, 2);
-    fn_8016F840(arg0, ((T_801732D0_16 *)arg0->f54)->f4);
+    fn_8016F840(arg0, arg0->f54->f4);
     fn_8016FB80(1);
 }
 
@@ -675,7 +670,7 @@ void fn_8017433C(Obj804037E8 *arg0) {
     arg0->f4 |= 2;
     arg0->f70 = lbl_8056FFBC->f68->f3D4->f98;
     fn_80171598(arg0, lbl_8056FFBC->f68, a, b);
-    t = arg0->f50;
+    t = (T_lbl_8056FFBC_f50 *)arg0->f50;
     t->f30 = a[0];
     t->f34 = a[1];
     t->f38 = a[2];
@@ -689,7 +684,7 @@ void fn_8017433C(Obj804037E8 *arg0) {
     t->f48 = a[2];
     t->f4C = a[3];
     t->f6C = 1;
-    t = arg0->f50;
+    t = (T_lbl_8056FFBC_f50 *)arg0->f50;
     t->f70 = b[0];
     t->f74 = b[1];
     t->f78 = b[2];
@@ -736,7 +731,7 @@ void fn_801744FC(Obj804037E8 *arg0) {
         arg0->f6C = 0;
     }
     fn_8016FDC8(arg0);
-    t = arg0->f50;
+    t = (T_lbl_8056FFBC_f50 *)arg0->f50;
     a = t->fE8 ? (f32 *)((u8 *)t + 0x110) : (f32 *)(&t->f90);
     t->f70 = a[0];
     t->f74 = a[1];
@@ -751,7 +746,7 @@ void fn_801744FC(Obj804037E8 *arg0) {
     t->f88 = a[2];
     t->f8C = a[3];
     t->fAC = 1;
-    t = arg0->f50;
+    t = (T_lbl_8056FFBC_f50 *)arg0->f50;
     a = t->fE8 ? (f32 *)((u8 *)t + 0x100) : (f32 *)(&t->f50);
     t->f30 = a[0];
     t->f34 = a[1];

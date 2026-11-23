@@ -15,6 +15,6 @@
     u8 p2AC[0x134]; \
     void *f3E0; \
     u8 p3E4[0x88]; \
-    void *f46C;
+    struct S801B444C *f46C;
 typedef struct S801B444C { S801B444C_MEMBERS } S801B444C;
 #endif

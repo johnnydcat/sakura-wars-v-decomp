@@ -1,48 +1,7 @@
 /* Functions from 0x800BE6E0 to 0x800BF080, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803DFE00.h"
-/* Obj803EC840: vtable lbl_803EC840 (auto/text_800BE6E0.cpp); ctor/dtor fn_800BE6E0, fn_800BE734; alloc size 0x694; base Obj803EC888 (as in cls/Obj803EC888.h; member types as this unit uses them) */
-typedef struct Obj803EC840 {
-    s32 f0;
-    u32 f4;
-    s32 f8;
-    void *fC;
-    void *f10;
-    s32 f14;
-    u32 f18;
-    s32 f1C;
-    f32 f20;
-    void *f24;
-    s32 f28;
-    u8 p2C[0x8];
-    s32 f34;
-    s32 f38;
-    f32 f3C;
-    f32 f40;
-    f32 f44;
-    f32 f48;
-    f32 f4C;
-    f32 f50;
-    f32 f54;
-    f32 f58;
-    f32 f5C;
-    f32 f60;
-    s32 f64;
-    s32 f68;
-    s32 f6C;
-    s32 f70;
-    u8 p74[0x200];
-    s32 f274[1];
-    u8 p278[0x3FC];
-    f32 f674;
-    f32 f678;
-    f32 f67C;
-    s32 f680;
-    s32 f684;
-    struct Obj80439350 *f688;
-    s32 f68C;
-    s32 f690;
-} Obj803EC840;
+#include "cls/Obj803EC888.h"
 #include "cpp/Obj803DFE00.hpp"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */

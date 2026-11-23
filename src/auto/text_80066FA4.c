@@ -42,13 +42,26 @@ typedef struct Unk80065930 {
     Unk80065930Pair unk4;
 } Unk80065930;
 
+typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
+#define Obj803E71D0_f38_MEMBERS \
+    u8 p0[0x8]; \
+    void *f8; \
+    u8 pC[0x1C]; \
+    void *f28; \
+    u8 p2C[0x4]; \
+    void *f30; \
+    s32 f34; \
+    s32 f38; \
+    u8 p3C[0x10]; \
+    s32 f4C;
+struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
+
 #pragma cplusplus on
 #include "cpp/Obj803E71D0.hpp"
 #include "cls/Obj80438A40.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043BA68 T_lbl_8043BA68;
-typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 typedef struct S80362C34_f180 S80362C34_f180;
 typedef struct S80362BB0_f120 S80362BB0_f120;
 typedef struct T_fn_80067A98_ret T_fn_80067A98_ret;
@@ -82,18 +95,6 @@ typedef struct T_fn_80067BC4_p T_fn_80067BC4_p;
     s32 f64; \
     s32 f68;
 struct T_lbl_8043BA68 { T_lbl_8043BA68_MEMBERS };
-#define Obj803E71D0_f38_MEMBERS \
-    u8 p0[0x8]; \
-    void *f8; \
-    u8 pC[0x1C]; \
-    void *f28; \
-    u8 p2C[0x4]; \
-    void *f30; \
-    s32 f34; \
-    s32 f38; \
-    u8 p3C[0x10]; \
-    s32 f4C;
-struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
 #define S80362C34_f180_MEMBERS \
     u8 p0[0x4]; \
     struct Obj80438C20 *f4;
@@ -327,11 +328,11 @@ extern "C" void fn_80067390(Obj803E74C0 *arg0) {
  f32 color[4], position[4], rotation[4];
  s32 id, value; void *obj; Obj803E71D0_f38 *parent; s32 active;
  fn_80063770(arg0);
- if(((Obj803E71D0_f38 *)arg0->f38)->f8==arg0) {
+ if(arg0->f38->f8==arg0) {
  u64 a=((Obj803E71D0V*)arg0->fF4)->m80063C40(); id=fn_800B4718(&a);
  u64 b=((Obj803E71D0V*)arg0->fF8)->m80063C40(); value=fn_800B4718(&b);
  obj=fn_80067E34(arg0,id);
- parent=(Obj803E71D0_f38 *)arg0->f38; active=0;
+ parent=arg0->f38; active=0;
  if(parent->f38&&parent->f30==arg0) active=1;
  if(active) { switch((u32)parent->f34+0x283C) {
  case 0: fn_80067EE0(arg0,id); fn_80067C34((Obj803E74C0 *)arg0,obj); break;
@@ -362,16 +363,16 @@ extern "C" void fn_80067390(Obj803E74C0 *arg0) {
  if(arg0->f12C) {
  u64 e,f,g;
  g=((Obj803E71D0V*)arg0->f134)->m80063C40(); f32 z=fn_800B4758(&g);
- f=M2C_FIELD(arg0,Obj803E71D0V **,0x130)->m80063C40(); f32 y=fn_800B4758(&f);
+ f=((Obj803E71D0V*)arg0->f130_p)->m80063C40(); f32 y=fn_800B4758(&f);
  e=((Obj803E71D0V*)arg0->f12C)->m80063C40(); f32 x=fn_800B4758(&e);
  rotation[0]=x; rotation[1]=y; rotation[2]=z; rotation[3]=1.0f;
- arg0->f15C=(f32)(f64)x; M2C_FIELD(arg0,f32 *,0x160)=rotation[1]; arg0->f164=rotation[2]; arg0->f168=rotation[3];
- ((VTransform67390 *)(&arg0->f148))->v01(((Obj803E71D0_f38 *)arg0->f38)->f28);
- rotation[0]=arg0->f15C; rotation[1]=M2C_FIELD(arg0,f32 *,0x160); rotation[2]=arg0->f164; rotation[3]=arg0->f168;
+ arg0->f15C=(f32)(f64)x; arg0->f160_f=rotation[1]; arg0->f164=rotation[2]; arg0->f168=rotation[3];
+ ((VTransform67390 *)(&arg0->f148))->v01(arg0->f38->f28);
+ rotation[0]=arg0->f15C; rotation[1]=arg0->f160_f; rotation[2]=arg0->f164; rotation[3]=arg0->f168;
  FloatValue8006C694 a,b,c;
  Obj803E71D0V *control;
  control=((Obj803E71D0V*)arg0->f12C); a.value=rotation[0]; a.type=2; control->m80063C2C(&a);
- control=M2C_FIELD(arg0,Obj803E71D0V **,0x130); b.value=rotation[1]; b.type=2; control->m80063C2C(&b);
+ control=((Obj803E71D0V*)arg0->f130_p); b.value=rotation[1]; b.type=2; control->m80063C2C(&b);
  control=((Obj803E71D0V*)arg0->f134); c.value=rotation[2]; c.type=2; control->m80063C2C(&c);
  fn_800688EC(arg0,id,(s32)rotation);
  }
@@ -399,7 +400,7 @@ f32 outer,inner;
 s32 id,mode;
 void *obj; Obj803E71D0_f38 *parent;
 fn_80063884(arg0);
-parent=(Obj803E71D0_f38 *)arg0->f38;
+parent=arg0->f38;
 if(parent->f8==arg0 && parent->f4C) {
 a=((Obj803E71D0V*)arg0->fF4)->m80063C40();id=fn_800B4718(&a);
 b=((Obj803E71D0V*)arg0->fF8)->m80063C40();mode=fn_800B4718(&b);
@@ -705,7 +706,7 @@ if(p!=NULL) p=fn_80064FA0(p,arg0,-0x282E,lbl_803B8170+0x89,lbl_803B8170+0x54,0,-
 arg0->f12C=p;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-0x282D,lbl_803B8170+0x8E,lbl_803B8170+0x54,0,-1000.0f,1000.0f,v[1],0.01f);
-M2C_FIELD(arg0,void **,0x130)=p;
+arg0->f130_p=p;
 p=fn_8001787C(0xF0);
 if(p!=NULL) p=fn_80064FA0(p,arg0,-0x282C,lbl_803B8170+0x93,lbl_803B8170+0x54,0,-1000.0f,1000.0f,v[2],0.01f);
 arg0->f134=p;

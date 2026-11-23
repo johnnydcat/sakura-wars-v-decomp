@@ -634,32 +634,6 @@ u16 fn_800B97C4(Obj803EC750 *arg0, u16 *arg1) {
     return hash;
 }
 
-typedef struct Obj803EC724_800B8F94 {
-    u8 p0[0x24];
-    f32 f24;
-    f32 f28;
-    f32 f2C;
-    f32 f30;
-    f32 f34;
-    f32 f38;
-    f32 f3C;
-    u8 p40[0x8];
-    u8 f48;
-    u8 f49;
-    u16 f4A;
-    f32 f4C;
-    f32 f50;
-    f32 f54;
-    u8 p58[0x4];
-    s32 f5C;
-    u8 p60[0x4];
-    s32 f64;
-    s32 f68;
-    u8 p6C[0x8];
-    f32 f74;
-    f32 f78;
-    f32 f7C;
-} Obj803EC724_800B8F94;
 M2C_UNK fn_800B9868(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
     void fn_800B9AD4(Obj803EC724 *, s32, s32);
     void fn_800B9470(S800B9470 *, Obj803EC724 *);
@@ -675,31 +649,31 @@ M2C_UNK fn_800B9868(Obj803EC724 *arg0, s32 arg1, s32 arg2) {
     arg0->f1C = arg1;
     arg0->f20 = arg2;
     arg0->f90 = 0;
-    ((Obj803EC724_800B8F94 *)arg0)->f24 = 0.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f28 = 0.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f2C = 640.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f30 = 480.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f74 = 0.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f78 = 0.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f7C = 640.0f;
+    arg0->f24 = 0.0f;
+    arg0->f28 = 0.0f;
+    arg0->f2C = 640.0f;
+    arg0->f30 = 480.0f;
+    arg0->f74 = 0.0f;
+    arg0->f78 = 0.0f;
+    arg0->f7C = 640.0f;
     arg0->f80 = 480.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f34 = 24.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f54 = 24.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f38 = 0.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f3C = 2.0f;
+    arg0->f34 = 24.0f;
+    arg0->f54 = 24.0f;
+    arg0->f38 = 0.0f;
+    arg0->f3C = 2.0f;
     arg0->f40 = -1;
     arg0->f44 = 0xFF808080;
-    ((Obj803EC724_800B8F94 *)arg0)->f48 = 0;
-    ((Obj803EC724_800B8F94 *)arg0)->f49 = 0;
-    ((Obj803EC724_800B8F94 *)arg0)->f4A = 0;
-    ((Obj803EC724_800B8F94 *)arg0)->f4C = 0.0f;
-    ((Obj803EC724_800B8F94 *)arg0)->f50 = 24.0f;
+    arg0->f48 = 0;
+    arg0->f49 = 0;
+    arg0->f4A = 0;
+    arg0->f4C = 0.0f;
+    arg0->f50 = 24.0f;
     arg0->f8C = -1;
     arg0->f58 = 0;
-    ((Obj803EC724_800B8F94 *)arg0)->f5C = 0;
+    arg0->f5C = 0;
     arg0->f60 = 0;
-    ((Obj803EC724_800B8F94 *)arg0)->f64 = 0;
-    ((Obj803EC724_800B8F94 *)arg0)->f68 = 0;
+    arg0->f64 = 0;
+    arg0->f68 = 0;
     arg0->f6C = 0;
     arg0->f70 = 0;
     arg0->f84 = 0;
@@ -1007,9 +981,9 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     for (lineIndex = 0; lineIndex < arg0->f20; lineIndex++) {
         entry = (u8 *) arg0->f18 + lineIndex * 0x18;
         if (arg0->f4 & 0x8000) {
-            lineHeight = ((Obj803EC724_800B8F94 *)arg0)->f30;
+            lineHeight = arg0->f30;
         } else {
-            lineHeight = ((Obj803EC724_800B8F94 *)arg0)->f2C;
+            lineHeight = arg0->f2C;
         }
         h = 0.0f;
         if (((T_fn_800BA140_entry *)entry)->fC != 0) {
@@ -1098,15 +1072,15 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                                     }
                                     if (arg0->f4 & 0x8000) {
                                         x = (f32) (col - 1) * glyph->f14
-                                          + ((((Obj803EC724_800B8F94 *)arg0)->f24 + ((Obj803EC724_800B8F94 *)arg0)->f2C) - lineAdvance)
+                                          + ((arg0->f24 + arg0->f2C) - lineAdvance)
                                           - offsetY - glyph->f4;
                                         y = (f32) (row - 1) * glyph->f14
-                                          + (((Obj803EC724_800B8F94 *)arg0)->f28 + advance);
+                                          + (arg0->f28 + advance);
                                     } else {
                                         x = (f32) (col - 1) * glyph->f14
-                                          + (((Obj803EC724_800B8F94 *)arg0)->f24 + advance);
+                                          + (arg0->f24 + advance);
                                         y = offsetY + ((f32) (row - 1) * glyph->f14
-                                          + (((Obj803EC724_800B8F94 *)arg0)->f28 + lineAdvance));
+                                          + (arg0->f28 + lineAdvance));
                                     }
                                     if (fn_800BA7E8(arg0, (void *) arg2, color, x, y,
                                             glyph->f4, glyph->f0,
@@ -1123,12 +1097,12 @@ s32 fn_800BA140(Obj803EC724 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                         return count;
                     }
                     if (arg0->f4 & 0x8000) {
-                        x = ((((Obj803EC724_800B8F94 *)arg0)->f24 + ((Obj803EC724_800B8F94 *)arg0)->f2C) - lineAdvance)
+                        x = ((arg0->f24 + arg0->f2C) - lineAdvance)
                           - offsetY - glyph->f4;
-                        y = ((Obj803EC724_800B8F94 *)arg0)->f28 + advance;
+                        y = arg0->f28 + advance;
                     } else {
-                        x = ((Obj803EC724_800B8F94 *)arg0)->f24 + advance;
-                        y = offsetY + (((Obj803EC724_800B8F94 *)arg0)->f28 + lineAdvance);
+                        x = arg0->f24 + advance;
+                        y = offsetY + (arg0->f28 + lineAdvance);
                     }
                     color = glyph->fC;
                     color = (color & 0xFFFFFF) | ((((color >> 24) * alpha + 0xFF) << 16) & 0xFF000000);
@@ -1218,12 +1192,12 @@ s32 fn_800BA7E8(Obj803EC724 *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f
         arg1->f5C = color;
         return 1;
     }
-    dx = x - ((Obj803EC724_800B8F94 *)arg0)->f74;
-    dy = y - ((Obj803EC724_800B8F94 *)arg0)->f78;
-    if ((dx >= (((Obj803EC724_800B8F94 *)arg0)->f24 + ((Obj803EC724_800B8F94 *)arg0)->f7C))
-     || (dy >= (((Obj803EC724_800B8F94 *)arg0)->f28 + arg0->f80))
-     || ((dx + w) <= ((Obj803EC724_800B8F94 *)arg0)->f24)
-     || ((dy + h) <= ((Obj803EC724_800B8F94 *)arg0)->f28)) {
+    dx = x - arg0->f74;
+    dy = y - arg0->f78;
+    if ((dx >= (arg0->f24 + arg0->f7C))
+     || (dy >= (arg0->f28 + arg0->f80))
+     || ((dx + w) <= arg0->f24)
+     || ((dy + h) <= arg0->f28)) {
         return 0;
     }
     uu0 = u0;
@@ -1232,23 +1206,23 @@ s32 fn_800BA7E8(Obj803EC724 *arg0, T_fn_800BA140_arg2 *arg1, u32 color, f32 x, f
     y0 = dy;
     w0 = w;
     h0 = h;
-    if (dx < ((Obj803EC724_800B8F94 *)arg0)->f24) {
-        x0 = ((Obj803EC724_800B8F94 *)arg0)->f24;
-        uu0 = u0 + (((u1 - u0) * (((Obj803EC724_800B8F94 *)arg0)->f24 - dx)) / w);
-        w0 = w - (((Obj803EC724_800B8F94 *)arg0)->f24 - dx);
+    if (dx < arg0->f24) {
+        x0 = arg0->f24;
+        uu0 = u0 + (((u1 - u0) * (arg0->f24 - dx)) / w);
+        w0 = w - (arg0->f24 - dx);
     }
-    if (dy < ((Obj803EC724_800B8F94 *)arg0)->f28) {
-        y0 = ((Obj803EC724_800B8F94 *)arg0)->f28;
-        vv0 = v0 + (((v1 - v0) * (((Obj803EC724_800B8F94 *)arg0)->f28 - dy)) / h);
-        h0 = h - (((Obj803EC724_800B8F94 *)arg0)->f28 - dy);
+    if (dy < arg0->f28) {
+        y0 = arg0->f28;
+        vv0 = v0 + (((v1 - v0) * (arg0->f28 - dy)) / h);
+        h0 = h - (arg0->f28 - dy);
     }
-    if ((dx + w) > (((Obj803EC724_800B8F94 *)arg0)->f24 + ((Obj803EC724_800B8F94 *)arg0)->f7C)) {
-        u1 -= (((u1 - u0) * ((dx + w) - (((Obj803EC724_800B8F94 *)arg0)->f24 + ((Obj803EC724_800B8F94 *)arg0)->f7C))) / w);
-        w0 -= (dx + w) - (((Obj803EC724_800B8F94 *)arg0)->f24 + ((Obj803EC724_800B8F94 *)arg0)->f7C);
+    if ((dx + w) > (arg0->f24 + arg0->f7C)) {
+        u1 -= (((u1 - u0) * ((dx + w) - (arg0->f24 + arg0->f7C))) / w);
+        w0 -= (dx + w) - (arg0->f24 + arg0->f7C);
     }
-    if ((dy + h) > (((Obj803EC724_800B8F94 *)arg0)->f28 + arg0->f80)) {
-        v1 -= (((v1 - v0) * ((dy + h) - (((Obj803EC724_800B8F94 *)arg0)->f28 + arg0->f80))) / h);
-        h0 -= (dy + h) - (((Obj803EC724_800B8F94 *)arg0)->f28 + arg0->f80);
+    if ((dy + h) > (arg0->f28 + arg0->f80)) {
+        v1 -= (((v1 - v0) * ((dy + h) - (arg0->f28 + arg0->f80))) / h);
+        h0 -= (dy + h) - (arg0->f28 + arg0->f80);
     }
     arg1->f0 = x0;
     arg1->f4 = y0;
@@ -1340,10 +1314,10 @@ loop:
         case 'F':case 'f':
             p++;switch((s32)*p){
             case 'C':case 'c':p++;if(fn_800BBC7C(arg0,&p,(s32*)&fontColor))arg0->f40 = (s32)((((fontColor>>16)&0xFF)|(fontColor&0xFF00)) | ((fontColor&0xFF000000)|((fontColor&0xFF)<<16)));goto loop;
-            case 'S':case 's':p++;if(fn_800BBC18(arg0,&p,&fontSize))((Obj803EC724_800B8F94 *)arg0)->f34=fontSize;goto loop;
-            case 'K':case 'k':p++;if(fn_800BBC18(arg0,&p,&fontKern)){((Obj803EC724_800B8F94 *)arg0)->f54=fontKern;arg0->f4|=0x4000;}goto loop;
-            case 'M':case 'm':p++;if(fn_800BBC18(arg0,&p,&fontMargin))((Obj803EC724_800B8F94 *)arg0)->f38=fontMargin;goto loop;
-            case 'A':case 'a':p++;if(fn_800BBC18(arg0,&p,&fontAlpha))((Obj803EC724_800B8F94 *)arg0)->f49=(s32)fontAlpha;goto loop;
+            case 'S':case 's':p++;if(fn_800BBC18(arg0,&p,&fontSize))arg0->f34=fontSize;goto loop;
+            case 'K':case 'k':p++;if(fn_800BBC18(arg0,&p,&fontKern)){arg0->f54=fontKern;arg0->f4|=0x4000;}goto loop;
+            case 'M':case 'm':p++;if(fn_800BBC18(arg0,&p,&fontMargin))arg0->f38=fontMargin;goto loop;
+            case 'A':case 'a':p++;if(fn_800BBC18(arg0,&p,&fontAlpha))arg0->f49=(s32)fontAlpha;goto loop;
             default:goto loop;
             }
         case 'D':case 'd':
@@ -1356,8 +1330,8 @@ loop:
             goto loop;
 
             cmdDc: {p++;if(fn_800BBC7C(arg0,&p,(s32*)&drawColor))arg0->f44 = (s32)((((drawColor>>16)&0xFF)|(drawColor&0xFF00)) | ((drawColor&0xFF000000)|((drawColor&0xFF)<<16)));goto loop;}
-            cmdDb: {p++;if(fn_800BBC18(arg0,&p,&drawBorder))((Obj803EC724_800B8F94 *)arg0)->f3C=drawBorder;goto loop;}
-            cmdDt: {p++;if(fn_800BBC18(arg0,&p,&drawType))((Obj803EC724_800B8F94 *)arg0)->f48=(s32)drawType;goto loop;}
+            cmdDb: {p++;if(fn_800BBC18(arg0,&p,&drawBorder))arg0->f3C=drawBorder;goto loop;}
+            cmdDt: {p++;if(fn_800BBC18(arg0,&p,&drawType))arg0->f48=(s32)drawType;goto loop;}
             goto loop;
         case 'L':case 'l':p++;
             switch((s32)*p){
@@ -1379,8 +1353,8 @@ charpath:
     if(half) {
         fn_800BB714(arg0,cur,c,1,0);
         ((T_fn_800BB828_arg1_2 *)line)->f10++;
-        ((T_fn_800BB828_arg1_2 *)line)->f14+=(u8)lbl_803B9588[(u8)((Obj803EC724_800B8F94 *)arg0)->f48*10];
-        arg0->f6C+=(u8)lbl_803B9588[(u8)((Obj803EC724_800B8F94 *)arg0)->f48*10];
+        ((T_fn_800BB828_arg1_2 *)line)->f14+=(u8)lbl_803B9588[arg0->f48*10];
+        arg0->f6C+=(u8)lbl_803B9588[arg0->f48*10];
         p++;
         goto end;
     }
@@ -1398,8 +1372,8 @@ charpath:
     half=0;if((u16)((((c<<8)&0xFF00)|(u8)v)+0x7D61)<=0xF7)half=1;
     fn_800BB714(arg0,cur,(u8)c,1,half);
     ((T_fn_800BB828_arg1_2 *)line)->fE++;
-    ((T_fn_800BB828_arg1_2 *)line)->f12+=(u8)lbl_803B9588[(u8)((Obj803EC724_800B8F94 *)arg0)->f48*10];
-    arg0->f70+=(u8)lbl_803B9588[(u8)((Obj803EC724_800B8F94 *)arg0)->f48*10];
+    ((T_fn_800BB828_arg1_2 *)line)->f12+=(u8)lbl_803B9588[arg0->f48*10];
+    arg0->f70+=(u8)lbl_803B9588[arg0->f48*10];
     arg0->f88++;
     fn_800BB714(arg0,cur+2,(u8)(v&0xFF),0,0);
     goto end;
@@ -1580,19 +1554,19 @@ if(arg3==0){
 return 0.0f;
 }
 if((arg0->f4&0x4000)&&arg4!=0){
-sp.unk0=((Obj803EC724_800B8F94 *)arg0)->f54;
+sp.unk0=arg0->f54;
 }else{
-sp.unk0=((Obj803EC724_800B8F94 *)arg0)->f34;
+sp.unk0=arg0->f34;
 }
 sp.unk4=fn_800BB2F8(arg0,arg2,sp.unk0);
-sp.unk8=((Obj803EC724_800B8F94 *)arg0)->f38;
+sp.unk8=arg0->f38;
 sp.unkC=arg0->f40;
-sp.unk10=((Obj803EC724_800B8F94 *)arg0)->f49;
-sp.unk11=((Obj803EC724_800B8F94 *)arg0)->f48;
+sp.unk10=arg0->f49;
+sp.unk11=arg0->f48;
 sp.unk12=0;
-sp.unk14=((Obj803EC724_800B8F94 *)arg0)->f3C;
+sp.unk14=arg0->f3C;
 sp.unk18=arg0->f44;
-arg1[1]=fn_800B95F0((void *)lbl_8056FE78,&sp,((Obj803EC724_800B8F94 *)arg0)->f48);
+arg1[1]=fn_800B95F0((void *)lbl_8056FE78,&sp,arg0->f48);
 return sp.unk4;
 }
 
@@ -1669,25 +1643,19 @@ void fn_800BB8A8(S800BB284 *self) {
 }
 void fn_800BBAA4(Obj803EC724 *arg0, f32 farg0);
 void fn_800BBAA4(Obj803EC724 *arg0, f32 farg0) {
-    ((Obj803EC724_800B8F94 *)arg0)->f4C = farg0;
+    arg0->f4C = farg0;
     ((TextLine800B8F94 *)arg0->f18)[arg0->f84].f4 = farg0;
 }
 
 void fn_800BBAC0(Obj803EC724 *arg0, s32 arg1);
-typedef struct Obj803EC724_800B8F94_2 {
-    u8 p0[0x4A];
-    s16 f4A;
-    u8 p4C[0x18];
-    void *f64;
-} Obj803EC724_800B8F94_2;
 void fn_800BBAC0(Obj803EC724 *arg0, s32 arg1) {
-    ((Obj803EC724_800B8F94_2 *)arg0)->f4A = arg1;
+    arg0->f4A = arg1;
     ((TextLine800B8F94 *)arg0->f18)[arg0->f84].fC = arg1;
 }
 
 void fn_800BBADC(Obj803EC724 *arg0, f32 farg0);
 void fn_800BBADC(Obj803EC724 *arg0, f32 farg0) {
-    ((Obj803EC724_800B8F94 *)arg0)->f50 = farg0;
+    arg0->f50 = farg0;
     ((TextLine800B8F94 *)arg0->f18)[arg0->f84].f8 = farg0;
 }
 
@@ -1935,7 +1903,7 @@ void fn_800BBF10(void *arg0) {
             size = n * 4;
         }
         count += size;
-        cur = ((Obj803EC724_800B8F94_2 *)cur)->f64;
+        cur = cur->f64;
     }
     if (count != 0) {
         buf = (void *) fn_8000D7B8(count * 0x18);
@@ -1959,7 +1927,7 @@ void fn_800BBF10(void *arg0) {
         node = ((void*)self->f110);
         while ((s32) node != 0) {
             n = fn_800BA140(node, (u16) i, (s32) p, left, &sp8);
-            node = ((Obj803EC724_800B8F94_2 *)node)->f64;
+            node = node->f64;
             left -= n;
             used += n;
             p = (u8 *) p + n * 0x18;

@@ -62,7 +62,6 @@ typedef struct Obj803FDC20 { Obj803FDC20_MEMBERS } Obj803FDC20;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803FDBC0_f88 Obj803FDBC0_f88;
-typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_lbl_8056FFBC_fBB4_f46C T_lbl_8056FFBC_fBB4_f46C;
 typedef struct T_GetActorAnimationA9B8_entry T_GetActorAnimationA9B8_entry;
@@ -101,10 +100,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p0[0x104]; \
     s32 f104;
 struct Obj803FDBC0_f88 { Obj803FDBC0_f88_MEMBERS };
-#define Obj803EC3F8_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct Obj803EC3F8_f18 { Obj803EC3F8_f18_MEMBERS };
 #define T_lbl_8056FFBC_fBB4_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
@@ -1313,8 +1308,8 @@ void fn_80121F40(Obj803FDB38 *arg0,s32 arg1) {
  if(!owner->f21C)value=0;
  else {
  index=fn_801B2D10(owner,0x43);table=owner->f21C;
- if(index>=((Obj803EC3F8_f18 *)table->f18)->f8)entry=(T_fn_80120BCC_entry *)0;
- else entry=(T_fn_80120BCC_entry *)((u8*)table->f1C+index*12);
+ if(index>=table->f18->f8)entry=(T_fn_80120BCC_entry *)0;
+ else entry=(T_fn_80120BCC_entry *)(table->f1C+index*12);
  if(entry){if(entry->f9==0)value=0;else value=entry->f4;}else value=0;
  }
  if(!manager || !value)return;

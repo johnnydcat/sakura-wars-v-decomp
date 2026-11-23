@@ -1068,8 +1068,8 @@ void fn_80171598(Obj804037E8 *arg0,S801C8D28 *arg1,S8039E528 *arg2,S8039E528 *ar
  s32 angle;
  f32 value,limit;
  if(arg0->f4&0x400) {
- data=arg0->f54;first=data->f3C;second=(u8*)data+0x48;
- } else {data=arg0->f54;first=&data->f24;second=&data->f30;}
+ data=(T_fn_801723EC_q *)arg0->f54;first=data->f3C;second=(u8*)data+0x48;
+ } else {data=(T_fn_801723EC_q *)arg0->f54;first=&data->f24;second=&data->f30;}
  vec[0]=0.0f;
  vec[1]=fn_8037E0B4(first,arg0->f7C);
  vec[2]=fn_8037E0B4(second,arg0->f7C);
@@ -1454,7 +1454,7 @@ void fn_801720E0(Obj804037E8 *arg0, S801C8D28 *arg1, S8039E528 *arg2, S8039E528 
  if(0.0f==a[0] && 0.0f==a[1] && 0.0f==a[2] && 0.0f==b[0] && 0.0f==b[1] && 0.0f==b[2]){
  fn_80171598(arg0,arg1,arg2,arg3);return;
  }
- cfg=arg0->f54;
+ cfg=(T_fn_801723EC_q *)arg0->f54;
  y[0]=b[1]+cfg->f24-cfg->f28; y[1]=b[1];y[2]=b[1]+cfg->f2C-cfg->f28;
  b[2]=fn_8039DF9C(b[0],b[2]);
  z[0]=b[2]+cfg->f30-cfg->f34;z[1]=b[2];z[2]=b[2]+cfg->f38-cfg->f34;
@@ -1769,7 +1769,7 @@ case 1: fn_8016F920(arg0,2); break;
 case 2: fn_8016F920(arg0,0); break;
 }
 } else arg0->f58=(char*)arg0->f54+0x54;
-fn_8016F840(arg0,((T_fn_80173150_index_f140 *)arg0->f54)->f4);
+fn_8016F840(arg0,arg0->f54->f4);
 }
 }
 

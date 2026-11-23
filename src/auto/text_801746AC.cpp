@@ -7,7 +7,6 @@
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct Obj804037E8_f54 Obj804037E8_f54;
 typedef struct S8019C7D0_f90 S8019C7D0_f90;
 typedef struct S8019C7D0_f88 S8019C7D0_f88;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
@@ -18,10 +17,6 @@ typedef struct T_fn_80174CE8_result T_fn_80174CE8_result;
     u8 p0[0x68]; \
     struct T_lbl_8056FFBC_f68 *f68;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define Obj804037E8_f54_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct Obj804037E8_f54 { Obj804037E8_f54_MEMBERS };
 #define S8019C7D0_f90_MEMBERS \
     u8 p0[0x78]; \
     s32 f78; \
@@ -262,7 +257,7 @@ void fn_80174990(Obj804037E8 *arg0) {
 void fn_80174A5C(Obj804037E8 *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
 
-    fn_8016F840(arg0, ((Obj804037E8_f54 *)arg0->f54)->f4);
+    fn_8016F840(arg0, arg0->f54->f4);
     fn_8016F920(arg0, 2);
 }
 
@@ -307,17 +302,10 @@ void fn_80174A9C(Obj804037E8 *arg0) {
 void fn_80174B6C(Obj804037E8 *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
 
-    fn_8016F840(arg0, ((Obj804037E8_f54 *)arg0->f54)->f4);
+    fn_8016F840(arg0, arg0->f54->f4);
     fn_8016F920(arg0, 2);
 }
 
-typedef struct { s32 v[4]; } Rect;
-typedef struct Obj804037E8_801746AC {
-    u8 p0[0x6C];
-    Rect f6C;
-    u8 p7C[0x9C];
-    Rect f118;
-} Obj804037E8_801746AC;
 void fn_80174BAC(Obj804037E8 *arg0) {
     M2C_UNK fn_8016F840(void *, s32);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -325,17 +313,17 @@ void fn_80174BAC(Obj804037E8 *arg0) {
     arg0->f60 = 4;
     arg0->f4 |= 0x40;
     fn_8016F840(arg0, 5);
-    ((Obj804037E8_801746AC *)arg0)->f118 = ((Obj804037E8_801746AC *)arg0)->f6C;
+    arg0->f118_v = arg0->f6C_v;
     arg0->f70 = lbl_8056FFBC->f68->fF0;
 }
 
 void fn_80174C20(Obj804037E8 *arg0) {
     arg0->f60 = 1;
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0xFFFFFFBF);
-    arg0->f6C = (s32) arg0->f118;
-    arg0->f70 = (s32) arg0->f11C;
-    arg0->f74 = (s32) arg0->f120;
-    arg0->f78 = (s32) arg0->f124;
+    arg0->f6C = arg0->f118;
+    arg0->f70 = arg0->f11C;
+    arg0->f74 = arg0->f120;
+    arg0->f78 = arg0->f124;
 }
 
 void fn_80174C58(Obj804037E8 *arg0) {

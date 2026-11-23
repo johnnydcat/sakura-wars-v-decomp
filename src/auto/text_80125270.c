@@ -102,11 +102,6 @@ typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
     struct Obj80406E20_f21C_f18 *f18; \
     void *f1C;
 typedef struct Obj80406E20_f21C { Obj80406E20_f21C_MEMBERS } Obj80406E20_f21C;
-/* S801B444C_f46C: object pointed to by S801B444C.f46C (pointee struct, s52) */
-#define S801B444C_f46C_MEMBERS \
-    u8 p0[0x90]; \
-    s32 f90;
-typedef struct S801B444C_f46C { S801B444C_f46C_MEMBERS } S801B444C_f46C;
 /* S_ActorSubResFDC48_80125270: first parameter of ActorSubResFDC48; merged with 2 other structs of this unit with a compatible layout (s52) */
 #define S_ActorSubResFDC48_80125270_MEMBERS \
     u8 p0[0x21C]; \
@@ -931,11 +926,11 @@ void fn_80125AD8(Obj803FE1C0 *arg0,s32 arg1) {
  v.x=0.0f;v.y+=125.0f;v.z=5.0f;
  break;
  case 0xBBB:
- fn_801B3040(effect,((S801B444C_f46C *)owner->f46C)->f90,0x42);
+ fn_801B3040(effect,owner->f46C->f90,0x42);
  v.x=-10.0f;v.y=0.0f;v.z=0.0f;v.w=1.0f;
  break;
  case 0xBBA:
- fn_801B3040(effect,((S801B444C_f46C *)owner->f46C)->f90,0x43);
+ fn_801B3040(effect,owner->f46C->f90,0x43);
  v.x=10.0f;v.y=0.0f;v.z=0.0f;v.w=1.0f;
  break;
  default:

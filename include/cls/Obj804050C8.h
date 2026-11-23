@@ -1,12 +1,18 @@
 #ifndef CLS_OBJ804050C8_H
 #define CLS_OBJ804050C8_H
 #include "cls/Obj803DFE00.h"
+/* Obj804050C8_f48: what Obj804050C8::f48 points to */
+typedef struct Obj804050C8_f48 {
+    s32 f0;
+    u8 p4[0x4];
+    f32 f8;
+} Obj804050C8_f48;
 /* Obj804050C8: vtable lbl_804050C8 (auto/text_8018507C.cpp); ctor/dtor fn_8018507C; alloc size 0xF4; base Obj803DFE00 */
 #define Obj804050C8_MEMBERS \
     Obj803DFE00_MEMBERS \
     void *f34; \
     u8 p38[0x10]; \
-    void *f48; \
+    struct Obj804050C8_f48 *f48; \
     s32 f4C; \
     u32 f50; \
     s32 *f54; \

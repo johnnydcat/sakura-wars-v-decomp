@@ -44,7 +44,6 @@ typedef struct T_fn_80191708_var_r3 T_fn_80191708_var_r3;
 typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_80191A08_obj T_fn_80191A08_obj;
 typedef struct T_fn_80191A08_end T_fn_80191A08_end;
-typedef struct T_80191708_9 T_80191708_9;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -88,10 +87,6 @@ struct T_fn_80191A08_obj { T_fn_80191A08_obj_MEMBERS };
     u8 p0[0x4]; \
     u32 f4;
 struct T_fn_80191A08_end { T_fn_80191A08_end_MEMBERS };
-#define T_80191708_9_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_80191708_9 { T_80191708_9_MEMBERS };
 
 typedef const void *Arg801CD344;
 s32 fn_801CD344(Arg801CD344, s32);
@@ -248,10 +243,10 @@ void *fn_80191708(Obj804056D0 *arg0) {
     } else {
         temp_r3 = fn_801B2D10(temp_r30, 6);
         temp_r5 = temp_r30->f21C;
-        if (temp_r3 >= ((T_80191708_9 *)temp_r5->f18)->f8) {
+        if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = (T_fn_80191708_var_r3 *)NULL;
         } else {
-            var_r3 = (T_fn_80191708_var_r3 *)((u8 *) (void *)temp_r5->f1C + temp_r3 * 0xC);
+            var_r3 = (T_fn_80191708_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
         }
         if (var_r3 != NULL) {
             if (var_r3->f8 == 0) {

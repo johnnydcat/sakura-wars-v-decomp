@@ -34,14 +34,6 @@ typedef struct R_LookupEntry_80118D18 { R_LookupEntry_80118D18_MEMBERS } R_Looku
     u8 p0[0x1A8]; \
     struct Obj803FC734 *f1A8;
 typedef struct Obj803FCE9C_f4C_f46C { Obj803FCE9C_f4C_f46C_MEMBERS } Obj803FCE9C_f4C_f46C;
-/* Obj803DF4E0_f18: object pointed to by Obj803DF4E0.f18 (pointee struct, s52) */
-#define Obj803DF4E0_f18_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u32 f8; \
-    u8 pC[0x8]; \
-    void *f14;
-typedef struct Obj803DF4E0_f18 { Obj803DF4E0_f18_MEMBERS } Obj803DF4E0_f18;
 /* Obj80406E20_f8C: object pointed to by Obj80406E20.f8C (pointee struct, s52) */
 #define Obj80406E20_f8C_MEMBERS \
     u8 p0[0x4]; \
@@ -413,7 +405,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
             } else {
                 temp_r3 = fn_801B2D10(arg0, 0x43);
                 temp_r5 = (Obj803EC3F8 *)arg0->f21C;
-                if (temp_r3 >= ((Obj803DF4E0_f18 *)temp_r5->f18)->f8) {
+                if (temp_r3 >= temp_r5->f18->f8) {
                     var_r3_2 = (T_fn_80118264_var_r3_2 *)NULL;
                 } else {
                     var_r3_2 = (T_fn_80118264_var_r3_2 *)((char *) temp_r5->f1C + temp_r3 * 0xC);

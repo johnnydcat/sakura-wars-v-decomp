@@ -20,14 +20,6 @@ typedef struct Vfn_80133DC0_temp { u8 p0[0x3B8]; s32 f3B8; } Vfn_80133DC0_temp;
     u8 pEC[0x58]; \
     s32 f144;
 typedef struct R_fn_801B4334 { R_fn_801B4334_MEMBERS } R_fn_801B4334;
-/* Obj803DF4E0_f18: object pointed to by Obj803DF4E0.f18 (pointee struct, s52) */
-#define Obj803DF4E0_f18_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u32 f8; \
-    u8 pC[0x8]; \
-    void *f14;
-typedef struct Obj803DF4E0_f18 { Obj803DF4E0_f18_MEMBERS } Obj803DF4E0_f18;
 /* S_SelValue8013AC4C_80133BF4_f21C: object pointed to by S_SelValue8013AC4C_80133BF4.f21C (pointee struct, s52) */
 #define S_SelValue8013AC4C_80133BF4_f21C_MEMBERS \
     u8 p0[0x18]; \
@@ -204,10 +196,10 @@ void *fn_80133BF4(Obj803FF764 *arg0) {
     } else {
         temp_r3 = fn_801B2D10(arg0, 0x43);
         temp_r5 = arg0->f21C;
-        if (temp_r3 >= ((Obj803DF4E0_f18 *)temp_r5->f18)->f8) {
+        if (temp_r3 >= temp_r5->f18->f8) {
             var_r3 = NULL;
         } else {
-            var_r3 = (T_fn_80133BF4_var_r3 *)((u8 *) (void *)temp_r5->f1C + temp_r3 * 0xC);
+            var_r3 = (T_fn_80133BF4_var_r3 *)(temp_r5->f1C + temp_r3 * 0xC);
         }
         if (var_r3 != NULL) {
             if (var_r3->f9 == 0) {
@@ -279,8 +271,8 @@ void fn_80133DC0(Obj803FF764 *arg0,s32 arg1) {
  else {
  index=fn_801B2D10(arg0,0x43);
  temp=arg0->f21C;
- if(index>=((Obj803DF4E0_f18 *)temp->f18)->f8) entry=NULL;
- else entry=(T_fn_80133DC0_entry *)((u8 *)(void *)temp->f1C+index*12);
+ if(index>=temp->f18->f8) entry=NULL;
+ else entry=(T_fn_80133DC0_entry *)(temp->f1C+index*12);
  if(entry) {
  if(!entry->f9) value=0;
  else value=entry->f4;
