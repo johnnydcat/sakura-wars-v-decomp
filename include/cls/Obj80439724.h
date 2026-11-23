@@ -10,14 +10,15 @@ typedef struct Obj80439724 { u8 unused; } Obj80439724;
     u32 f4; \
     u8 p8[0x8]; \
     void *f10; \
-    u8 p14[0x40]; \
+    u8 p14[0x8]; \
+    u8 f1C[0x38]; /* stream sub-object (fn_80381E04 / fn_80381E54; C++ view: Stream) */ \
     s32 f54; \
     s32 f58; \
     s32 f5C; \
     s32 f60; \
     s32 f64; \
     s32 f68; \
-    u8 p6C[0x3C]; \
+    u8 f6C[0x3C]; /* stream sub-object (fn_80381E04 / fn_80381E54; C++ view: Stream) */ \
     u64 fA8; \
     s32 fB0; \
     s32 fB4;

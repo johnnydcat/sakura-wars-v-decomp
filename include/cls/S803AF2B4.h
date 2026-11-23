@@ -4,7 +4,8 @@
 #define S803AF2B4_f8_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
-    s32 f8;
+    s32 f8; \
+    char fC[4]; /* the characters (f4 of them, then a NUL; the record is allocated to fit) */
 typedef struct S803AF2B4_f8 { S803AF2B4_f8_MEMBERS } S803AF2B4_f8;
 /* S803AF2B4: first parameter of fn_803AF2B4 */
 #define S803AF2B4_MEMBERS \

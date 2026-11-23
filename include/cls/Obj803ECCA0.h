@@ -13,9 +13,8 @@ typedef struct Obj803ECCA0_flags {
     u32 b30 : 1;
     u32 b31 : 1;
 } Obj803ECCA0_flags;
-/* Obj803ECCA0: vtable lbl_803ECCA0 (auto/text_800CA060.cpp); ctor/dtor fn_800CAB6C, fn_800CAF2C; alloc size 0xC4/0x100; base Obj803DFE00 */
-#define Obj803ECCA0_MEMBERS \
-    /* Obj803DFE00 members, with f4 also as bits */ \
+/* Obj803ECCA0_BASE_MEMBERS: the Obj803DFE00 members, with f4 also as bits (shared by Obj803ECC30 and Obj803ECCA0) */
+#define Obj803ECCA0_BASE_MEMBERS \
     s32 f0; \
     union { u32 f4; Obj803ECCA0_flags f4_b; }; \
     s32 f8; \
@@ -27,14 +26,46 @@ typedef struct Obj803ECCA0_flags {
     f32 f20; \
     void *f24; \
     s32 f28; \
-    u8 p2C[0x8]; \
+    u8 p2C[0x8];
+/* Obj803ECC30_f60: the object fn_8000A7C0 makes for Obj803ECC30.f60 (f4 flags, f64 result) */
+typedef struct Obj803ECC30_f60 {
+    u8 p0[0x4];
+    u32 f4;
+    u8 p8[0x5C];
+    s32 f64;
+} Obj803ECC30_f60;
+/* Obj803ECC30: vtable lbl_803ECC30 (auto/text_800CA060.cpp); ctor/dtor fn_800CA060, fn_800CA170; alloc size 0x7C; base Obj803DFE00 */
+#define Obj803ECC30_MEMBERS \
+    Obj803ECCA0_BASE_MEMBERS \
+    s32 f34; /* f34..f3C: the state (a pointer to member function) */ \
+    s32 f38; \
+    s32 f3C; \
+    s32 f40; \
+    f32 f44; /* timer */ \
+    s32 f48; \
+    s32 f4C; /* sub-state */ \
+    s32 f50; \
+    struct Obj803DFCB0 *f54; \
+    s32 f58; \
+    struct Obj803ECB10 *f5C; \
+    struct Obj803ECC30_f60 *f60; \
+    s32 f64; \
+    s32 f68; \
+    s32 f6C; \
+    s32 f70; \
+    s32 f74; \
+    s32 f78;
+typedef struct Obj803ECC30 { Obj803ECC30_MEMBERS } Obj803ECC30;
+/* Obj803ECCA0: vtable lbl_803ECCA0 (auto/text_800CA060.cpp); ctor/dtor fn_800CAB6C, fn_800CAF2C; alloc size 0xC4; base Obj803DFE00 */
+#define Obj803ECCA0_MEMBERS \
+    Obj803ECCA0_BASE_MEMBERS \
     s32 f34; \
     s32 f38; \
     s32 f3C; \
     struct Obj803DFCB0 *f40; \
-    f32 f44; \
+    s32 f44; /* id */ \
     s32 f48; \
-    s32 f4C; \
+    struct Obj80439418 *f4C; /* made by fn_8000A7C0 */ \
     s32 f50; \
     s32 f54; \
     s32 f58; \

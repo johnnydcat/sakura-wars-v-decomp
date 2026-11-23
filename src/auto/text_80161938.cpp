@@ -578,7 +578,7 @@ void fn_801625E8(Obj80403380 *arg0) {
     T_fn_801625E8_obj *obj;
     s32 i;
 
-    fn_8001B480(((void *)arg0->f198->f34), 0, 0, 1);
+    fn_8001B480(arg0->f198->f34, 0, 0, 1);
     handle = arg0->f19C->f34;
     fn_8001B480(handle, 0, 0, 1);
     fn_8001B480(handle, 1, 0, 1);
@@ -1129,10 +1129,10 @@ void fn_801635C0(Obj80403380 *self, s32 arg1, s32 arg2) {
         u = (u32)arg2 >= base->f1C0 ? 0 : (S801C0370 *)base->f34[arg2];
         if (u == 0) continue;
         if (self->f1B0[arg2] == 0) continue;
-        m1s.p = (void *)self->f1B0[arg2]->f34;
+        m1s.p = self->f1B0[arg2]->f34;
         id = u->f94;
         if (m1s.p == 0) continue;
-        if (self->f1B4[arg2] != 0) m2 = (void *)self->f1B4[arg2]->f34; else m2 = 0;
+        if (self->f1B4[arg2] != 0) m2 = self->f1B4[arg2]->f34; else m2 = 0;
         if ((!(u->fAC & 1) || (u->f54 & 0x800)) &&
             (self->f1C8 == u->f454 || (k = fn_801CC724(id)) == 1 || k == 6)) {
             self->f1B0[arg2]->f18 &= 0xF10F7FFF;

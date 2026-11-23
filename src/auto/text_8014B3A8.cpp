@@ -63,8 +63,6 @@ typedef struct Obj804026CC_f1DC Obj804026CC_f1DC;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8014B938_entry T_fn_8014B938_entry;
 typedef struct T_fn_8014BA5C_entry T_fn_8014BA5C_entry;
-typedef struct T_fn_8014BCB0_obj T_fn_8014BCB0_obj;
-typedef struct T_fn_8014BD4C_p T_fn_8014BD4C_p;
 typedef struct T_fn_8014BFF0_arg0 T_fn_8014BFF0_arg0;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
@@ -95,15 +93,6 @@ struct T_fn_8014B938_entry { T_fn_8014B938_entry_MEMBERS };
     u8 pA8[0x8]; \
     s32 fB0;
 struct T_fn_8014BA5C_entry { T_fn_8014BA5C_entry_MEMBERS };
-#define T_fn_8014BCB0_obj_MEMBERS \
-    u8 p0[0xBC]; \
-    s32 fBC; \
-    s32 fC0;
-struct T_fn_8014BCB0_obj { T_fn_8014BCB0_obj_MEMBERS };
-#define T_fn_8014BD4C_p_MEMBERS \
-    u8 p0[0xA4]; \
-    s32 fA4;
-struct T_fn_8014BD4C_p { T_fn_8014BD4C_p_MEMBERS };
 #define T_fn_8014BFF0_arg0_MEMBERS \
     u8 p0[0x54]; \
     f32 f54;
@@ -429,32 +418,28 @@ s32 fn_8014BBEC(Obj80401BF0 *arg0, s32 arg1, s32 arg2) {
 
 void fn_8014BCB0(Obj80402E70 *arg0) {
     M2C_UNK fn_80165234(s32, s32);
-    s32 off;
     s32 i;
     s32 idx;
-    T_fn_8014BCB0_obj *obj;
+    Obj80402E70_part *obj;
     s32 scaled;
 
-    for (off = 0, i = 0; i < arg0->f5C; off += 4, i++) {
-        obj = (T_fn_8014BCB0_obj *)(*(u8 **) (arg0->f58 + off));
+    for (i = 0; i < arg0->f5C; i++) {
+        obj = arg0->f58[i];
         idx = obj->fC0;
         if (idx >= 0 && arg0->f64 > idx) {
             scaled = idx * 4;
             obj->fBC = *(s32 *) ((u8 *)arg0->f60 + scaled);
-            fn_80165234(*(s32 *) ((u8 *)arg0->f60 + scaled), *(s32 *) (arg0->f58 + off));
+            fn_80165234(*(s32 *) ((u8 *)arg0->f60 + scaled), (s32)arg0->f58[i]);
         }
     }
 }
 
-typedef struct T8014BD4C_e {
-    void *f0;
-} T8014BD4C_e;
 void fn_8014BD4C(Obj80402E70 *arg0) {
     s32 i;
-    T_fn_8014BD4C_p *p;
+    Obj80402E70_part *p;
 
     for (i = 0; i < arg0->f5C; i++) {
-        p = ((T_fn_8014BD4C_p **)arg0->f58)[i];
+        p = arg0->f58[i];
         p->fA4 = p->fA4 | 1;
     }
 }

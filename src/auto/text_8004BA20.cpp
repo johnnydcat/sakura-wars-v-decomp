@@ -9,21 +9,16 @@ extern "C" {
     s32 f0; \
     void *f4; \
     u8 p8[0x14]; \
-    void *f1C; \
+    struct S80022E70 *f1C; /* first of the chain */ \
     u8 p20[0xC]; \
     struct Obj803E64F8_f2C *f2C; \
     struct S80022E70 *f30; \
     f32 f34;
 typedef struct Obj803E64F8 { Obj803E64F8_MEMBERS } Obj803E64F8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E64F8_f30 Obj803E64F8_f30;
 typedef struct Obj803E64F8_f2C Obj803E64F8_f2C;
 typedef struct Obj803E64F8_f2C_f0 Obj803E64F8_f2C_f0;
 typedef struct T_fn_8004BC68_arg0 T_fn_8004BC68_arg0;
-#define Obj803E64F8_f30_MEMBERS \
-    u8 p0[0x1C]; \
-    struct Obj803E64F8_f30 *f1C;
-struct Obj803E64F8_f30 { Obj803E64F8_f30_MEMBERS };
 #define Obj803E64F8_f2C_MEMBERS \
     struct Obj803E64F8_f2C_f0 *f0; \
     f32 f4; \
@@ -138,13 +133,13 @@ s32 fn_8004BB68(void) {
 }
 
 void fn_8004BB70(Obj803E64F8 *arg0) {
-    Obj803E64F8_f30 *vObj803E64F8_f30;
+    S80022E70 *vObj803E64F8_f30;
     s32 fn_80022E70(void *);
 
-    arg0->f30 = (S80022E70 *)arg0->f1C;
+    arg0->f30 = arg0->f1C;
     while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
-        vObj803E64F8_f30 = (Obj803E64F8_f30 *)arg0->f30;
-        arg0->f30 = (S80022E70 *)vObj803E64F8_f30->f1C;
+        vObj803E64F8_f30 = arg0->f30;
+        arg0->f30 = vObj803E64F8_f30->f1C;
     }
     if (arg0->f30 != NULL) {
         arg0->f0 = (s32) (arg0->f0 | 0x10000000);

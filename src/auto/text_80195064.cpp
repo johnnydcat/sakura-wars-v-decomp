@@ -378,7 +378,7 @@ void fn_80195970(Obj80405A60 *arg0, u32 arg1) {
  case 1:
  obj=arg0->f4C; fn_801C8D28(obj);
  fn_8039E270((u8*)(*slot)->f34+0x10,(s32)((u8*)obj+0x150));
- fn_8001AEA4((void *)(*slot)->f34,arg0->f4C->f1A8); break;
+ fn_8001AEA4((*slot)->f34,arg0->f4C->f1A8); break;
  }
 }
 

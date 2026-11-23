@@ -44,7 +44,9 @@ typedef struct S801B0EA0_f1F0 {
     f32 fC8; \
     u8 pCC[0x28]; \
     u32 fF4; \
-    u8 pF8[0x90]; \
+    u8 pF8[0x58]; \
+    f32 f150[3][4]; /* matrix (passed to fn_800A8AD0) */ \
+    u8 p180[0x8]; \
     f32 f188; \
     f32 f18C; \
     f32 f190; \

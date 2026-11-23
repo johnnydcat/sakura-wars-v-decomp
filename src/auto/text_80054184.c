@@ -5,18 +5,9 @@
 #include "cls/S8036B8D8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E69B8_f30 Obj803E69B8_f30;
 typedef struct Obj803E69B8_f24 Obj803E69B8_f24;
 typedef struct Obj803E69B8_f8 Obj803E69B8_f8;
-typedef struct Obj803E69B8_f30_f44 Obj803E69B8_f30_f44;
 typedef struct Obj803E69B8_f8_f10 Obj803E69B8_f8_f10;
-typedef struct T_fn_800544A8_temp_r17 T_fn_800544A8_temp_r17;
-#define Obj803E69B8_f30_MEMBERS \
-    u8 p0[0x3C]; \
-    s32 f3C; \
-    u8 p40[0x4]; \
-    struct Obj803E69B8_f30_f44 *f44;
-struct Obj803E69B8_f30 { Obj803E69B8_f30_MEMBERS };
 #define Obj803E69B8_f24_MEMBERS \
     u8 p0[0x40]; \
     void *f40;
@@ -25,35 +16,12 @@ struct Obj803E69B8_f24 { Obj803E69B8_f24_MEMBERS };
     u8 p0[0x10]; \
     struct Obj803E69B8_f8_f10 *f10;
 struct Obj803E69B8_f8 { Obj803E69B8_f8_MEMBERS };
-/* Obj803E69B8_f30_tex: the texture record an Obj803E69B8_f30_f44 entry points to (texture object at 0x68) */
-typedef struct Obj803E69B8_f30_tex { u8 p0[0x68]; u32 f68[8]; } Obj803E69B8_f30_tex;
-#define Obj803E69B8_f30_f44_MEMBERS \
-    struct Obj803E69B8_f30_tex *f0;
-struct Obj803E69B8_f30_f44 { Obj803E69B8_f30_f44_MEMBERS };
 #define Obj803E69B8_f8_f10_MEMBERS \
     u8 p0[0x18]; \
     u32 f18; \
     u8 p1C[0x4]; \
     s32 f20;
 struct Obj803E69B8_f8_f10 { Obj803E69B8_f8_f10_MEMBERS };
-#define T_fn_800544A8_temp_r17_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u32 f10; \
-    u32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C; \
-    f32 f30; \
-    f32 f34; \
-    u32 f38; \
-    u32 f3C;
-struct T_fn_800544A8_temp_r17 { T_fn_800544A8_temp_r17_MEMBERS };
 extern void *lbl_803E69B8[16];
 extern const f32 lbl_80571548[1];
 extern const f32 lbl_80571558[1];
@@ -246,17 +214,6 @@ s32 fn_800544A0(void) {
     return 0x263;
 }
 
-typedef struct V_fn_800544A8_arg0_f2C_src_off {
-    u8 p0[0x38];
-    struct V_fn_800544A8_arg0_f2C_src_off__f38 *f38;
-} V_fn_800544A8_arg0_f2C_src_off;
-typedef struct V_fn_800544A8_arg0_f2C_src_off__f38 {
-    u8 p0[0x4];
-    void * f4;
-} V_fn_800544A8_arg0_f2C_src_off__f38;
-typedef struct V_fn_800544A8_arg0_f2C_src_off__f38__f4 {
-    V_fn_800544A8_arg0_f2C_src_off__f38 *f0;
-} V_fn_800544A8_arg0_f2C_src_off__f38__f4;
 void fn_800544A8(Obj803E69B8 *arg0, s32 arg1) {
     s32 fn_8037D2CC(s32, s32, s32);
     u32 fn_803983B8(void *);
@@ -284,7 +241,7 @@ void fn_800544A8(Obj803E69B8 *arg0, s32 arg1) {
     T_Obj803E69B8_2C *temp_r4;
     T_Obj803E69B8_2C *temp_r5_5;
     s32 src_off, off;
-    T_fn_800544A8_temp_r17 *temp_r17;
+    Obj803E69B8_key *temp_r17;
     s32 i;
     u32 temp_r4_2, temp_r5, temp_r5_2, temp_r5_3, temp_r5_4, temp_r5_8;
     u32 temp_r6, temp_r6_2, temp_r6_3, temp_r6_4, temp_r6_5, temp_r6_6;
@@ -293,7 +250,7 @@ void fn_800544A8(Obj803E69B8 *arg0, s32 arg1) {
     sp8 = arg1;
     if (!(arg0->f0 & 0x40000000)) {
         temp_r3 = fn_800241D8(arg0->f28);
-        arg0->f30 = temp_r3;
+        arg0->f30 = (Obj803E69B8_f30 *)temp_r3;
         if (temp_r3 != 0) {
             temp_r3_2 = (T_Obj803E69B8_34 *)fn_8037D2CC(lbl_8056FDA0, 0x60, 0);
             arg0->f34 = temp_r3_2;
@@ -353,14 +310,14 @@ void fn_800544A8(Obj803E69B8 *arg0, s32 arg1) {
                         *(u32 *)&sp70 = __lwbrx(&sp6C, 0);
                         f28 = sp70;
                         if (arg0->f28->f58 & 8) {
-                            temp_r3_5 = (void *)arg0->f30;
+                            temp_r3_5 = arg0->f30;
                             if (temp_r3_5->f3C > 0) {
                                 temp_r0 = fn_803983B8(temp_r3_5->f44->f0->f68);
                             } else {
                                 temp_r0 = 0;
                             }
                             f27 = fn_80381588((u32)temp_r0);
-                            temp_r3_6 = (void *)arg0->f30;
+                            temp_r3_6 = arg0->f30;
                             if (temp_r3_6->f3C > 0) {
                                 temp_r0 = fn_803983C0(temp_r3_6->f44->f0->f68);
                             } else {
@@ -393,58 +350,58 @@ void fn_800544A8(Obj803E69B8 *arg0, s32 arg1) {
                         pC = &spC;
                         zero = off = src_off = i = 0;
                         do {
-                            temp_r17 = ((V_fn_800544A8_arg0_f2C_src_off__f38__f4 *)(((V_fn_800544A8_arg0_f2C_src_off *)((u8 *)arg0->f2C + src_off))->f38)->f4)->f0->f4;
+                            temp_r17 = ((T_Obj803E69B8_2C *)((u8 *)arg0->f2C + src_off))->f38[0]->f4->f0->f4;
                             sp64 = temp_r17->f0;
                             *(u32 *)&sp68 = __lwbrx(p64, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f4 = sp68;
+                            arg0->f38[i].f4 = sp68;
                             sp5C = temp_r17->f4;
                             *(u32 *)&sp60 = __lwbrx(p5C, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f8 = sp60;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->fC = f27b;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f10 = f27b;
+                            arg0->f38[i].f8 = sp60;
+                            arg0->f38[i].fC = f27b;
+                            arg0->f38[i].f10 = f27b;
                             sp54 = temp_r17->f8;
                             *(u32 *)&sp58 = __lwbrx(p54, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f14 = sp58;
+                            arg0->f38[i].f14 = sp58;
                             sp4C = temp_r17->fC;
                             *(u32 *)&sp50 = __lwbrx(p4C, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f18 = sp50;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f1C = f27b;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f20 = f27b;
+                            arg0->f38[i].f18 = sp50;
+                            arg0->f38[i].f1C = f27b;
+                            arg0->f38[i].f20 = f27b;
                             temp_r6_3 = temp_r17->f10;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f44 = ABDA_SWAP32(temp_r6_3);
+                            arg0->f38[i].f44 = ABDA_SWAP32(temp_r6_3);
                             temp_r6_4 = temp_r17->f14;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f48 = ABDA_SWAP32(temp_r6_4);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f38 + off))->f4C = zero;
-                            fn_80054184((Obj803E69B8_track *)((u8 *)arg0->f38 + off));
+                            arg0->f38[i].f48 = ABDA_SWAP32(temp_r6_4);
+                            arg0->f38[i].f4C = zero;
+                            fn_80054184(&arg0->f38[i]);
                             sp44 = temp_r17->f18;
                             *(u32 *)&sp48 = __lwbrx(p44, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f4 = sp48;
+                            arg0->f3C[i].f4 = sp48;
                             sp3C = temp_r17->f1C;
                             *(u32 *)&sp40 = __lwbrx(p3C, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f8 = sp40;
+                            arg0->f3C[i].f8 = sp40;
                             sp34 = temp_r17->f20;
                             *(u32 *)&sp38 = __lwbrx(p34, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->fC = sp38;
+                            arg0->f3C[i].fC = sp38;
                             sp2C = temp_r17->f24;
                             *(u32 *)&sp30 = __lwbrx(p2C, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f10 = sp30;
+                            arg0->f3C[i].f10 = sp30;
                             sp24 = temp_r17->f28;
                             *(u32 *)&sp28 = __lwbrx(p24, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f14 = sp28;
+                            arg0->f3C[i].f14 = sp28;
                             sp1C = temp_r17->f2C;
                             *(u32 *)&sp20 = __lwbrx(p1C, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f18 = sp20;
+                            arg0->f3C[i].f18 = sp20;
                             sp14 = temp_r17->f30;
                             *(u32 *)&sp18 = __lwbrx(p14, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f1C = sp18;
+                            arg0->f3C[i].f1C = sp18;
                             spC = temp_r17->f34;
                             *(u32 *)&sp10 = __lwbrx(pC, 0);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f20 = sp10;
+                            arg0->f3C[i].f20 = sp10;
                             temp_r6_5 = temp_r17->f38;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f44 = ABDA_SWAP32(temp_r6_5);
+                            arg0->f3C[i].f44 = ABDA_SWAP32(temp_r6_5);
                             temp_r6_6 = temp_r17->f3C;
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f48 = ABDA_SWAP32(temp_r6_6);
-                            ((Obj803E69B8_track *)((u8 *)arg0->f3C + off))->f4C = zero;
+                            arg0->f3C[i].f48 = ABDA_SWAP32(temp_r6_6);
+                            arg0->f3C[i].f4C = zero;
                             fn_80054184((Obj803E69B8_track *)((u8 *)arg0->f3C + off));
                             i++;
                             src_off += 4;
@@ -656,8 +613,8 @@ void fn_8005514C(Obj803E69B8 *arg0) {
  } else { fn_80362BB0(ctx); p=ctx->f120; p->f4D&=0xC7; }
  index=0; p=arg0->f28->f20;
  if(p) {index=fn_8036B8D8(p);
-    obj = (Obj803E69B8_f30 *)arg0->f30; if(index>=obj->f3C) index=0; if(index<0) index=0;}
- fn_803629A8(ctx,arg0->f30,index);
+    obj = arg0->f30; if(index>=obj->f3C) index=0; if(index<0) index=0;}
+ fn_803629A8(ctx,(s32)arg0->f30,index);
  if(arg0->f40>=1) {fn_80362950(ctx);fn_8036298C(ctx,matrix);}
  z=arg0->f48; pos[0]=lbl_80571548[0];pos[1]=lbl_80571548[0];pos[2]=z;pos[3]=lbl_8057155C[0];
  m=fn_80362980((void*)lbl_805709A0);fn_8039E338(m,m,(s32)pos);

@@ -7,7 +7,6 @@
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_releaseRef_ref T_releaseRef_ref;
-typedef struct T_fn_8014EB9C_p T_fn_8014EB9C_p;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x294]; \
     s32 f294; \
@@ -22,10 +21,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
     u8 p0[0x8]; \
     s32 f8;
 struct T_releaseRef_ref { T_releaseRef_ref_MEMBERS };
-#define T_fn_8014EB9C_p_MEMBERS \
-    u8 p0[0xA4]; \
-    s32 fA4;
-struct T_fn_8014EB9C_p { T_fn_8014EB9C_p_MEMBERS };
 
 extern "C" {
 
@@ -127,15 +122,15 @@ void fn_8014EB20(Obj80401D18 *arg0) {
 void fn_8014EB9C(Obj80401D18 *arg0) {
     extern u8 lbl_80401CF0[];
     s32 idx;
-    T_fn_8014EB9C_p *p;
+    Obj80402E70_part *p;
 
     fn_8014BCB0(arg0);
     idx = -1 - arg0->f190;
     if (idx >= arg0->f5C) {
         fn_8000ED4C(lbl_80401CF0);
-        p = (T_fn_8014EB9C_p *)NULL;
+        p = 0;
     } else {
-        p = (T_fn_8014EB9C_p *)(((void **)arg0->f58)[idx]);
+        p = arg0->f58[idx];
     }
     p->fA4 &= ~1;
     ((Sub34V *)&arg0->f34)->m8019A3D0(0x75);

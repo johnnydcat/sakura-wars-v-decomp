@@ -824,7 +824,7 @@ void fn_801C220C(T_fn_801C220C_arg0 *arg0) {
 
 void fn_801C2254(Obj80406FD8 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
-    S801B0EA0 *obj;
+    S8019F284 *obj; /* the stage actor manager */
     u32 n;
     void **base;
     s32 i;
@@ -832,8 +832,8 @@ void fn_801C2254(Obj80406FD8 *arg0) {
     T_fn_801C355C_p_f46C *self;
 
     if (arg0->f4 & 0x20000000) {
-        obj = arg0->f48_v;
-        base = (void **) ((u8 *) obj + 0x34);
+        obj = arg0->f48;
+        base = obj->f34;
         n = obj->f1C0;
         for (i = 0; i < n; i++) {
             fn_801B3C70(base[i], 1);

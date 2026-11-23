@@ -820,7 +820,7 @@ if((((volatile S801B0EA0 *)arg0)->fB0&0x40)&&!lbl_8056FFBC->f44){ /* hack: volat
  if(!(s32)arg0->f218){fn_80174E6C(&query,-1);return;}
 }
 scale=arg0->f1A4*(arg0->f238->f398*arg0->f194);
-i=0;if(count){matrix=(u8*)arg0+0x150;for(;i<count;i++){
+i=0;if(count){matrix=arg0->f150;for(;i<count;i++){
  fn_801C8D28(arg0);
  if(!fn_800A8AD0(resource,&shape,i,matrix))continue;
  *(V4Words *)&t1C0 = V4_Add(&shape.a,&shape.e);

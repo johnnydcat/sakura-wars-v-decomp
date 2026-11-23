@@ -11,11 +11,6 @@ extern "C" {
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_80022E30_arg0 { u8 p0[0xC]; s32 *fC; } Vfn_80022E30_arg0;
 typedef struct Vfn_80022978_arg0 { u32 f0; void *f4; struct Obj803E50C8_f8 * f8; void *fC; void *f10; s32 f14; f32 f18; s32 f1C; void *f20; s32 f24; s32 f28; u8 *f2C; } Vfn_80022978_arg0;
-/* S80022E70: first parameter of fn_80022E70 */
-#define S80022E70_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14;
-typedef struct S80022E70 { S80022E70_MEMBERS } S80022E70;
 #include "cls/Obj803E50C8.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E50C8_f8 Obj803E50C8_f8;

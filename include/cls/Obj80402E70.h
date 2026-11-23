@@ -1,5 +1,15 @@
 #ifndef CLS_OBJ80402E70_H
 #define CLS_OBJ80402E70_H
+/* Obj80402E70_part: what the Obj80402E70.f58 pointers point to (f5C of them) */
+typedef struct Obj80402E70_part {
+    u8 p0[0x94];
+    s32 f94; /* id */
+    u8 p98[0xC];
+    u32 fA4; /* flags (b0: hidden) */
+    u8 pA8[0x14];
+    s32 fBC;
+    s32 fC0; /* index into f60 */
+} Obj80402E70_part;
 /* Obj80402E70: vtable lbl_80402E70 (auto/text_8015D690.cpp); ctor/dtor fn_8015D690 */
 #define Obj80402E70_MEMBERS \
     s32 f0; \
@@ -14,7 +24,7 @@
     s32 f4C; \
     s32 f50; \
     f32 f54; \
-    u8 *f58; \
+    struct Obj80402E70_part **f58; /* f5C parts */ \
     s32 f5C; \
     struct Obj80403420 **f60; /* model parts (fn_8015DD94 uses [0], [3], [5]) */ \
     s32 f64; \

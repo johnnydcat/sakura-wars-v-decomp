@@ -26,11 +26,6 @@ f32 fn_80022D94(void *);
     f32 f50; \
     f32 f54;
 typedef struct Obj803E66B8 { Obj803E66B8_MEMBERS } Obj803E66B8;
-/* S80022E70: the animation channels Obj803E66B8.f1C chains (fn_80022E70 tests one); f1C links the next */
-struct S80022E70 {
-    u8 p0[0x1C];
-    struct S80022E70 *f1C;
-};
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E66B8_f2C_f0 Obj803E66B8_f2C_f0;
 typedef struct T_fn_8004E178_q T_fn_8004E178_q;

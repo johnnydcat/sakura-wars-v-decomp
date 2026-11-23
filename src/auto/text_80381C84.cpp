@@ -400,9 +400,9 @@ void *fn_8038215C(Obj8043978C *arg0, void *arg1, s32 arg2, s32 arg3) {
 
     fn_80381C84(((Obj80439760 *)arg0), 2);
     arg0->f10 = lbl_80439724;
-    fn_80381E04((Obj80439760 *)((u8 *) arg0 + 0x1C));
+    fn_80381E04((Obj80439760 *)arg0->f1C);
     arg0->f10 = lbl_8043978C;
-    fn_80381E04((Obj80439760 *)((u8 *) arg0 + 0x6C));
+    fn_80381E04((Obj80439760 *)arg0->f6C);
     fn_80382370(arg0);
     arg0->f58 = (s32)arg1;
     arg0->f5C = 0;
@@ -455,9 +455,9 @@ arg0->f54=0;
 }
 fn_803828B0(arg0);
 }
-fn_80381E54((Obj803DF4E0 *)((u8*)arg0+0x6C),-1);
+fn_80381E54((Obj803DF4E0 *)arg0->f6C,-1);
 if(arg0){
-fn_80381E54((Obj803DF4E0 *)((u8*)arg0+0x1C),-1);
+fn_80381E54((Obj803DF4E0 *)arg0->f1C,-1);
 fn_80381CB4(((Obj803DF4E0 *)arg0),0);
 }
 if(arg1>0)fn_8000D810(arg0);
@@ -520,7 +520,7 @@ fn_80382048(&guard,-1);
 arg0->fA8=id;
 }
 arg0->f68|=8;
-((Stream*)((u8*)arg0+0x6C))->open(-1);
+((Stream*)arg0->f6C)->open(-1);
 ((StreamJob*)arg0)->start(arg0);
 }
 
@@ -663,11 +663,11 @@ void fn_803827C4(Obj8043978C *arg0) {
     }
 }
 
-void fn_80382800(s32 arg0, s32 arg1) {
+void fn_80382800(Obj8043978C *arg0, s32 arg1) {
     M2C_UNK fn_80382048(struct StreamRef *, s32);
     struct StreamRef sp8;
 
-    fn_80381F10(&sp8, (struct Stream *)(arg0 + 0x6C), arg1);
+    fn_80381F10(&sp8, (struct Stream *)arg0->f6C, arg1);
     fn_80382048(&sp8, -1);
 }
 
@@ -812,7 +812,7 @@ s32 fn_80382B34(void) {
         }
         m = lbl_80570AAC;
         for (n = (V_fn_80382880_arg0 *)(m->f84); n != NULL; n = (V_fn_80382880_arg0 *)(m->f84)) {
-            fn_80382800((s32)n, -1);
+            fn_80382800((Obj8043978C *)n, -1);
             m = lbl_80570AAC;
         }
         ((StreamOwner *)m)->close();

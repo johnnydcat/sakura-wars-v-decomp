@@ -34,8 +34,6 @@ typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801996B4_arg0 T_fn_801996B4_arg0;
-typedef struct T_fn_80199718_tbl T_fn_80199718_tbl;
-typedef struct T_fn_80199718_e T_fn_80199718_e;
 typedef struct T_fn_80199718_current T_fn_80199718_current;
 typedef struct T_fn_80199718_other T_fn_80199718_other;
 typedef struct T_fn_80199718_obj T_fn_80199718_obj;
@@ -70,15 +68,6 @@ typedef struct T_fn_801996B4_arg0 {
     u8 p50[0x14];
     s32 f64;
 } T_fn_801996B4_arg0;
-#define T_fn_80199718_tbl_MEMBERS \
-    u8 p0[0x18]; \
-    struct Obj803EC3F8_f18 *f18; \
-    u8 *f1C;
-struct T_fn_80199718_tbl { T_fn_80199718_tbl_MEMBERS };
-#define T_fn_80199718_e_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_80199718_e { T_fn_80199718_e_MEMBERS };
 #define T_fn_80199718_current_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
@@ -304,15 +293,15 @@ void fn_80199718(Obj80405CD0 *arg0) {
                     animId = 0;
                 } else {
                     u32 idx = fn_801B2D10(who, 0x13);
-                    T_fn_80199718_tbl *tbl = (T_fn_80199718_tbl *)who->f21C;
-                    T_fn_80199718_e *e;
+                    Obj803EC3F8 *tbl = who->f21C;
+                    Obj803EC3F8_entry *e;
                     if (idx >= tbl->f18->f8) {
                         e = 0;
                     } else {
-                        e = (T_fn_80199718_e *)(tbl->f1C + idx * 0xC);
+                        e = &tbl->f1C[idx];
                     }
                     if (e != 0) {
-                        if (((u8 *)e)[9] == 0) {
+                        if (e->f9 == 0) {
                             animId = 0;
                         } else {
                             animId = e->f4;

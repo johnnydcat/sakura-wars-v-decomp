@@ -28,7 +28,6 @@ typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_8015E5FC_leaf T_fn_8015E5FC_leaf;
 typedef struct T_fn_8015E938_buf T_fn_8015E938_buf;
 typedef struct T_fn_8015EA38_temp T_fn_8015EA38_temp;
-typedef struct T_fn_8015EC8C_obj T_fn_8015EC8C_obj;
 typedef struct T_fn_8015EE6C_temp_r6 T_fn_8015EE6C_temp_r6;
 typedef struct T_fn_8015EE6C_buf T_fn_8015EE6C_buf;
 typedef struct T_8015D690_11 T_8015D690_11;
@@ -73,12 +72,6 @@ struct T_fn_8015E938_buf { T_fn_8015E938_buf_MEMBERS };
     u8 p0[0x454]; \
     const u32 f454;
 struct T_fn_8015EA38_temp { T_fn_8015EA38_temp_MEMBERS };
-#define T_fn_8015EC8C_obj_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0xC]; \
-    u32 fA4;
-struct T_fn_8015EC8C_obj { T_fn_8015EC8C_obj_MEMBERS };
 #define T_fn_8015EE6C_temp_r6_MEMBERS \
     u8 p0[0x94]; \
     s32 f94;
@@ -1003,14 +996,14 @@ void fn_8015EC8C(Obj80402E10 *arg0) {
  extern char lbl_80401CF0[];
  s32 selected,index;
  u32 i,count;
- T_fn_8015EC8C_obj *obj;
+ Obj80402E70_part *obj;
  
  if(arg0->f19C==0) {
  selected=lbl_8056FF68->f34;
  if(fn_801CC084(selected)==0) {
  count=(u32)arg0->f1C4;
  for(i=0;i<count;i++) {
- obj=(T_fn_8015EC8C_obj *)(arg0->f1A8[i]);
+ obj=(Obj80402E70_part *)(arg0->f1A8[i]);
  if(selected==obj->f94) {
  arg0->f1C8=i; arg0->f1D4=i; break;
  }
@@ -1020,8 +1013,8 @@ void fn_8015EC8C(Obj80402E10 *arg0) {
  }
  fn_8014BCB0(arg0);
  index=-1-arg0->f190;
- if(index>=arg0->f5C) { fn_8000ED4C(lbl_80401CF0); obj=(T_fn_8015EC8C_obj *)0;}
- else obj=(T_fn_8015EC8C_obj *)(((void **)arg0->f58)[index]);
+ if(index>=arg0->f5C) { fn_8000ED4C(lbl_80401CF0); obj=0;}
+ else obj=arg0->f58[index];
  obj->fA4&=~1;
  EventSink8015 *vEventSink8015 = (EventSink8015 *)&arg0->f34;
  vEventSink8015->send(0x73);

@@ -197,7 +197,7 @@ s32 fn_801CD584(s32);
 void fn_801A2E48(void *, s32, s32, f32);
 void fn_801A302C(void *, s32);
 void fn_801A5B18(void *, s32, s32, s32, s32, f32);
-s32 fn_8001B544(s32);
+s32 fn_8001B544(Obj803E50A0 *);
 void fn_80186400(void *, f32, f32);
 void fn_801C3994(void *, f32, f32);
 void fn_80167294(Obj804034D0 *);
@@ -755,7 +755,7 @@ void fn_80167B3C(Obj804034D0 *arg0) {
  cam = lbl_8056FFBC->f68;
  fn_801C8D28(cam);
  fn_8036B194(cam->f1A8, sp8, cam->f150, 0);
- fn_8039E270((u8 *)((void *)arg0->f198->f34) + 0x10, (s32)sp8);
+ fn_8039E270((u8 *)arg0->f198->f34 + 0x10, (s32)sp8);
  if (fn_801C113C(cam) == 0) {
   if (arg0->f19C) {
    ((Obj803DFE00V *)arg0->f19C)->m800074F8();
@@ -768,8 +768,8 @@ void fn_80167B3C(Obj804034D0 *arg0) {
   arg0->f19C->f48 = 0x1B57;
   arg0->f19C->f44 = 1;
   fn_80147AE4(arg0->f19C, res, 6, 0);
-  fn_8039E270((u8 *)((void *)arg0->f19C->f34) + 0x10, (s32)sp8);
-  fn_8001AEA4(((void *)arg0->f19C->f34), cam->f1A8);
+  fn_8039E270((u8 *)arg0->f19C->f34 + 0x10, (s32)sp8);
+  fn_8001AEA4(arg0->f19C->f34, cam->f1A8);
   arg0->f19C->f38 = 12.0f;
  }
 }

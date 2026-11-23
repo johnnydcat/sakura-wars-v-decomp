@@ -9,7 +9,7 @@ extern "C" {
     u32 f0; \
     void *f4; \
     u8 p8[0x14]; \
-    void *f1C; \
+    struct S80022E70 *f1C; /* first of the chain */ \
     u8 p20[0x8]; \
     struct Obj803E6578_f28 *f28; \
     struct Obj803E6578_f2C *f2C; \
@@ -17,14 +17,9 @@ extern "C" {
     f32 f34;
 typedef struct Obj803E6578 { Obj803E6578_MEMBERS } Obj803E6578;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E6578_f30 Obj803E6578_f30;
 typedef struct Obj803E6578_f28 Obj803E6578_f28;
 typedef struct Obj803E6578_f2C Obj803E6578_f2C;
 typedef struct Obj803E6578_f2C_f0 Obj803E6578_f2C_f0;
-#define Obj803E6578_f30_MEMBERS \
-    u8 p0[0x1C]; \
-    struct Obj803E6578_f30 *f1C;
-struct Obj803E6578_f30 { Obj803E6578_f30_MEMBERS };
 #define Obj803E6578_f28_MEMBERS \
     u8 p0[0x54]; \
     u16 f54; \
@@ -145,9 +140,9 @@ void fn_8004C6AC(Obj803E6578 *arg0) {
  
  f32 diff, d, v;
  Obj803E6578_f28 *o; u16 m;
- arg0->f30=(S80022E70 *)arg0->f1C;
+ arg0->f30=arg0->f1C;
  while(arg0->f30 && fn_80022E70(arg0->f30))
-  arg0->f30=(S80022E70 *)((Obj803E6578_f30 *)arg0->f30)->f1C;
+  arg0->f30=arg0->f30->f1C;
  if(arg0->f30) {
   diff=SwapF32p_8004747C(&arg0->f2C->f8)-SwapF32p_8004747C(&arg0->f2C->f4);
   v=SwapF32p_8004747C(&arg0->f2C->f4);

@@ -6,12 +6,7 @@
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5BA0_f24 Obj803E5BA0_f24;
 typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
-typedef struct T_fn_800374D8_data T_fn_800374D8_data;
-typedef struct T_fn_800374D8_data_f114 T_fn_800374D8_data_f114;
-typedef struct T_fn_800376C4_table T_fn_800376C4_table;
-typedef struct T_fn_800376C4_node T_fn_800376C4_node;
 typedef struct T_fn_800382F8_resource T_fn_800382F8_resource;
-typedef struct T_800374D8_9 T_800374D8_9;
 #define Obj803E5BA0_f24_MEMBERS \
     u8 p0[0x30]; \
     f32 f30;
@@ -20,31 +15,10 @@ struct Obj803E5BA0_f24 { Obj803E5BA0_f24_MEMBERS };
     f32 f0; \
     f32 f4;
 struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
-#define T_fn_800374D8_data_MEMBERS \
-    u8 p0[0x10C]; \
-    u32 f10C; \
-    u8 p110[0x4]; \
-    struct T_fn_800374D8_data_f114 *f114;
-struct T_fn_800374D8_data { T_fn_800374D8_data_MEMBERS };
-#define T_fn_800374D8_data_f114_MEMBERS \
-    u32 f0;
-struct T_fn_800374D8_data_f114 { T_fn_800374D8_data_f114_MEMBERS };
-#define T_fn_800376C4_table_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4;
-struct T_fn_800376C4_table { T_fn_800376C4_table_MEMBERS };
-#define T_fn_800376C4_node_MEMBERS \
-    u8 p0[0x4]; \
-    f32 *f4;
-struct T_fn_800376C4_node { T_fn_800376C4_node_MEMBERS };
 #define T_fn_800382F8_resource_MEMBERS \
     u8 p0[0x3C]; \
     u32 f3C;
 struct T_fn_800382F8_resource { T_fn_800382F8_resource_MEMBERS };
-#define T_800374D8_9_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_fn_800376C4_table **f4;
-struct T_800374D8_9 { T_800374D8_9_MEMBERS };
 extern void *lbl_803E5BA0[16];
 
 s32 fn_8038155C();
@@ -156,11 +130,11 @@ void *fn_800374D8(Obj803E5BA0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK fn_80038728(Obj803E5BA0 *, s32);
 
     u32 raw;
-    T_fn_800374D8_data *data;
+    T_Obj803E5BA0_2C *data;
 
     fn_80022978(arg0);
     arg0->f4 = lbl_803E5BA0;
-    data = (T_fn_800374D8_data *)arg0->f2C;
+    data = arg0->f2C;
     arg0->f14 |= 0x40;
     arg0->f30 = 0;
     arg0->f34 = 0;
@@ -309,7 +283,6 @@ typedef struct V_fn_800376C4_src {
     f32 f104;
     f32 f108;
 } V_fn_800376C4_src;
-typedef struct NodeTable800376C4 { u32 count; struct T_fn_800376C4_node **nodes; } NodeTable800376C4;
 void fn_800376C4(Obj803E5BA0 *arg0) {
     extern s32 lbl_8056FDA0;
 
@@ -338,13 +311,13 @@ void fn_800376C4(Obj803E5BA0 *arg0) {
     u32 flag;
     s32 out, i;
     f32 *entry;
-    NodeTable800376C4 *table;
-    T_fn_800376C4_node *node;
+    Obj803E5BA0_nodetbl *table;
+    Obj803E5BA0_node *node;
     f32 one;
 
     if ((s32)arg0->f0 & 0x40000000) return;
 
-    count = SwapU32_80048E44(*arg0->f2C->f118);
+    count = SwapU32_80048E44(arg0->f2C->f118->f0);
     if (count >= 1) {
         a = fn_8037D2CC(lbl_8056FDA0, count * 0x30, 0);
         arg0->f3C = a;
@@ -415,8 +388,8 @@ void fn_800376C4(Obj803E5BA0 *arg0) {
                 out = arg0->f3C;
                 i = 0;
                 while (i < count) {
-                    table = (void *)arg0->f2C->f118;
-                    node = table->nodes[i];
+                    table = arg0->f2C->f118;
+                    node = table->f4[i];
                     entry = node->f4;
                     fn_8039E28C((void *) out);
                     SetVec4W_80050C8C(&va, SwapF32p_8004747C(entry), SwapF32p_8004747C(entry + 1), SwapF32p_8004747C(entry + 2));
@@ -526,7 +499,7 @@ void fn_800382F8(Obj803E5BA0 *arg0) {
     saved=manager2->f120->f4C_s;
     fn_80362BB0(manager2);
     manager2->f120->f4C_s=slot;
-    raw=*arg0->f2C->f118;
+    raw=arg0->f2C->f118->f0;
     count=ABDA_SWAP32(raw);
     fn_80362950((void *)lbl_805709A0);
     if(arg0->f20->f94) {
@@ -642,10 +615,6 @@ void fn_8003846C(Obj803E5BA0 *arg0, f32 farg0) {
 #pragma opt_common_subs reset
 
 s32 fn_80038728(Obj803E5BA0 *arg0, s32 arg1);
-typedef struct V_fn_80038728_rec {
-    u32 f0;
-    u32 f4;
-} V_fn_80038728_rec;
 s32 fn_80038728(Obj803E5BA0 *arg0, s32 arg1) {
     f32 fn_80038AB8(Obj803E5BA0 *, s32, f32, f32);
     f32 fn_80022D94(void *);
@@ -653,14 +622,14 @@ s32 fn_80038728(Obj803E5BA0 *arg0, s32 arg1) {
     s32 off,result;
     s32 type;
     u16 base;
-    V_fn_80038728_rec *rec;
+    T_Obj803E5BA0_40 *rec;
 T_Obj803E5BA0_40 *previous;
     T_Obj803E5BA0_28 *obj;
     Obj803E5BA0_f24 *other;
     f32 v;
     f32 a, b, c, d;
 
-    rec = ((T_800374D8_9 *)arg0->f2C->f114)->f4[(s32)arg0->f84]->f4;
+    rec = arg0->f2C->f114->f4[(s32)arg0->f84]->f4;
     previous=arg0->f40;
     if (previous) {
         if (ABDA_SWAP32(previous->f4) == 0) {
@@ -693,7 +662,7 @@ T_Obj803E5BA0_40 *previous;
             }
         }
     }
-    arg0->f40 = (void *)rec;
+    arg0->f40 = rec;
     off = 0;
     type = ABDA_SWAP32(rec->f0);
     switch (type) {
