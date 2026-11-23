@@ -8,13 +8,13 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 
 /* structs of this unit (struct conversion, hgen) */
 /* T8007EF44_p: object behind PushFloatArg8007EF44:list, PushIntArg8007EF44:list, PushIntArg8007EF44:q, fn_8007EF44:p (inferred from its accesses, s51) */
-#define T8007EF44_p_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    void *f8; \
-    s32 fC; \
+typedef struct T8007EF44_p {
+    u8 p0[0x4];
+    s32 f4;
+    struct T8007EF44_str *f8;
+    s32 fC;
     s32 f10;
-typedef struct T8007EF44_p { T8007EF44_p_MEMBERS } T8007EF44_p;
+} T8007EF44_p;
 /* T8007EF44_str: object behind PushFloatArg8007EF44:str, PushIntArg8007EF44:str, fn_8007ECAC:node, fn_8007EF44:str (inferred from its accesses, s51) */
 #define T8007EF44_str_MEMBERS \
     u8 p0[0x8]; \
@@ -47,7 +47,7 @@ typedef struct T_8007E81C_0 T_8007E81C_0;
 struct T_8007E81C_0 { T_8007E81C_0_MEMBERS };
 typedef struct RenderQuad7ECAC { f32 v[4][4]; } RenderQuad7ECAC;
 extern const RenderQuad7ECAC lbl_803B85B8;
-extern void *lbl_805709A0;
+extern T8007EF44_str *lbl_805709A0;
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
@@ -57,15 +57,15 @@ s32 strlen(s32);
 extern const u32 lbl_803E8CC0[0x14];
 extern u32 lbl_803E8D10[0x10];
 
-static inline void PushIntArg8007EF44(void *list, s32 v) {
+static inline void PushIntArg8007EF44(T8007EF44_p *list, s32 v) {
     T8007EF44_p *q = (T8007EF44_p *)fn_803AF448(list);
     T8007EF44_str *str;
     q->f4 = 0; q->f10 = 0; q->fC = v;
-    str = (T8007EF44_str *)q->f8;
+    str = q->f8;
     if (str && --str->f8 == 0) fn_8037D0E8(str, 0);
-    q->f8 = NULL;
+    q->f8 = 0;
 }
-static inline void PushFloatArg8007EF44(void *list, f32 v) {
+static inline void PushFloatArg8007EF44(T8007EF44_p *list, f32 v) {
     TPushFloatArg8007EF44_q *q = (TPushFloatArg8007EF44_q *)fn_803AF448(list);
     T8007EF44_str *str;
     q->f4 = 0; q->f10 = 1; q->fC = v;
@@ -235,7 +235,7 @@ void fn_8007EBE0(Obj803E8D10 *arg0) {
     Obj803DFE00V *obj;
 
     if (arg0->f4 & 0x80) {
-        fn_8001003C((u8 *)arg0 + 0xAC);
+        fn_8001003C(&arg0->fAC);
         obj = ((Obj803DFE00V *)arg0->fC4);
         if (obj != NULL) {
             obj->m803ABC68();
@@ -279,19 +279,19 @@ s32 fn_8007ECAC(Obj803E8D10 *arg0) {
  if(!(arg0->f4&0x80) && !fn_8007EA30(arg0)){fn_8007EBE0(arg0);return 0;}
  if(!(arg0->f4&0x40)){
  fn_8000FC28();
- lbl_805709A0=arg0->fAC;fn_80362980(lbl_805709A0);
+ lbl_805709A0=(T8007EF44_str *)arg0->fAC;fn_80362980(lbl_805709A0);
  fn_8039E28C();fn_800B3E2C(rect,0);
  quad=lbl_803B85B8;
  quad.v[0][0]=rect[0];quad.v[0][1]=rect[1];
  quad.v[1][0]=rect[0];quad.v[1][1]=rect[3];
  quad.v[2][0]=rect[2];quad.v[2][1]=rect[1];
  quad.v[3][0]=rect[2];quad.v[3][1]=rect[3];
- context=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(context);
+ context=lbl_805709A0;fn_80362BB0(context);
  context->f120->f42=0;
  fn_80362408(&quad,4,4,1);
  if(!(arg0->f4&0x2000)){
  node=(T8007EF44_str *)fn_80095D1C(0x105);fn_8007F658(node);
- node=(T8007EF44_str *)node->f3D4;
+ node=node->f3D4;
  oldX=node->fBC;oldY=node->fC0;
  node->fBC=arg0->fA4;
  flags=node->fF0|0x80000000;
@@ -304,12 +304,12 @@ s32 fn_8007ECAC(Obj803E8D10 *arg0) {
  node->fC0=oldY;
  node->fF0|=0x80000000;
  }
- drawContext=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(drawContext);
+ drawContext=lbl_805709A0;fn_80362BB0(drawContext);
  drawContext->f120->f4C=4;
- drawContext=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(drawContext);
+ drawContext=lbl_805709A0;fn_80362BB0(drawContext);
  drawContext->f120->f42=0xFFFF;
  fn_80362408(&quad,4,4,1);
- drawContext=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(drawContext);
+ drawContext=lbl_805709A0;fn_80362BB0(drawContext);
  drawContext->f120->f4C=3;
  ((RenderObj7ECAC *)arg0->fAC)->render(arg0->fC4,arg0->fC8,1,0,1);
  fn_8000FC40();arg0->f4|=0x40;
@@ -322,16 +322,16 @@ void fn_8007EF44(Obj803E8D10 *arg0, void *arg1, s8 *arg2) {
 T8007EF44_p *p;
 T8007EF44_str *str;
 s32 len;
-p=(T8007EF44_p *)(u8 *)fn_803AF448(arg1);
+p=(T8007EF44_p *)fn_803AF448(arg1);
 p->f4=1; p->f10=2;
-str=(T8007EF44_str *)p->f8;
+str=p->f8;
 if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(arg2 && *arg2) {
 len=strlen((s32)arg2);
 if(!arg2 || len<=0) str=(T8007EF44_str *)NULL;
-else str=(T8007EF44_str *)fn_803ACD98((s32*)(((u8 *)p)+8),(s32)arg2,len,0);
+else str=(T8007EF44_str *)fn_803ACD98((s32 *)&p->f8,(s32)arg2,len,0);
 p->f8=str;
-} else p->f8=NULL;
+} else p->f8=0;
 PushFloatArg8007EF44(p,arg0->f94);
 PushFloatArg8007EF44(p,arg0->f98);
 PushIntArg8007EF44(p,arg0->f9C);

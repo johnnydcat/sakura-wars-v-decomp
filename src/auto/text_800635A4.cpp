@@ -5,19 +5,13 @@
 #include "cpp/Obj803E71D0.hpp"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 typedef struct Obj803E70F0_f38_f0 Obj803E70F0_f38_f0;
 typedef struct Obj803E70F0_f38_f28 Obj803E70F0_f38_f28;
 typedef struct T_fn_80063C2C_arg1 T_fn_80063C2C_arg1;
-typedef struct T_fn_80063C40_arg0 T_fn_80063C40_arg0;
-#define T_lbl_805709A0_MEMBERS \
-    u8 p0[0x28]; \
-    s32 f28;
-struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
 #define Obj803E71D0_f38_MEMBERS \
     struct Obj803E70F0_f38_f0 *f0; \
-    struct Obj803E71D0 *f4; \
+    void *f4; \
     struct Obj803E71D0 *f8; \
     s32 fC; \
     s32 f10; \
@@ -46,58 +40,10 @@ struct Obj803E70F0_f38_f28 { Obj803E70F0_f38_f28_MEMBERS };
     s32 f0; \
     s32 f4;
 struct T_fn_80063C2C_arg1 { T_fn_80063C2C_arg1_MEMBERS };
-#define T_fn_80063C40_arg0_MEMBERS \
-    u8 p0[0xBC]; \
-    u64 fBC;
-struct T_fn_80063C40_arg0 { T_fn_80063C40_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E70F0_f38_2 Obj803E70F0_f38_2;
-typedef struct T_fn_80063C40_arg0_2 T_fn_80063C40_arg0_2;
-#define Obj803E70F0_f38_2_MEMBERS \
-    u8 p0[0x4]; \
-    struct Obj803E71D0 *f4; \
-    struct Obj803E71D0 *f8;
-struct Obj803E70F0_f38_2 { Obj803E70F0_f38_2_MEMBERS };
-#define T_fn_80063C40_arg0_2_MEMBERS \
-    u8 p0[0xBC]; \
-    u64 fBC;
-struct T_fn_80063C40_arg0_2 { T_fn_80063C40_arg0_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E70F0_f38_3 Obj803E70F0_f38_3;
-typedef struct T_fn_80063C40_arg0_3 T_fn_80063C40_arg0_3;
-#define Obj803E70F0_f38_3_MEMBERS \
-    u8 p0[0x4]; \
-    struct Obj803E71D0 *f4; \
-    struct Obj803E71D0 *f8;
-struct Obj803E70F0_f38_3 { Obj803E70F0_f38_3_MEMBERS };
-#define T_fn_80063C40_arg0_3_MEMBERS \
-    u8 p0[0xBC]; \
-    u64 fBC;
-struct T_fn_80063C40_arg0_3 { T_fn_80063C40_arg0_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E70F0_f38_4 Obj803E70F0_f38_4;
-typedef struct T_fn_80063C40_arg0_4 T_fn_80063C40_arg0_4;
-#define Obj803E70F0_f38_4_MEMBERS \
-    u8 p0[0x4]; \
-    struct Obj803E71D0 *f4; \
-    struct Obj803E71D0 *f8;
-struct Obj803E70F0_f38_4 { Obj803E70F0_f38_4_MEMBERS };
-#define T_fn_80063C40_arg0_4_MEMBERS \
-    u8 p0[0xBC]; \
-    u64 fBC;
-struct T_fn_80063C40_arg0_4 { T_fn_80063C40_arg0_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E70F0_f38_5 Obj803E70F0_f38_5;
-typedef struct T_fn_80063C40_arg0_5 T_fn_80063C40_arg0_5;
-#define Obj803E70F0_f38_5_MEMBERS \
-    u8 p0[0x4]; \
-    struct Obj803E71D0 *f4; \
-    struct Obj803E71D0 *f8;
-struct Obj803E70F0_f38_5 { Obj803E70F0_f38_5_MEMBERS };
-#define T_fn_80063C40_arg0_5_MEMBERS \
-    u8 p0[0xBC]; \
-    u64 fBC;
-struct T_fn_80063C40_arg0_5 { T_fn_80063C40_arg0_5_MEMBERS };
 
 extern "C" {
 extern char lbl_803B7D60[];
@@ -121,7 +67,7 @@ M2C_UNK fn_8036ED10(s32,f32*,f32*);
 M2C_UNK fn_80362BB0(void*);
 M2C_UNK fn_8039E28C(void*);
 
-extern T_lbl_805709A0 *lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 
@@ -165,7 +111,7 @@ M2C_UNK fn_8035E06C(s32,s32,s32);
 s32 fn_80362980(void *);
 M2C_UNK fn_8039E28C(void*);
 M2C_UNK fn_80362410(void *,s32,s32);
-extern T_lbl_805709A0 *lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 ColorVertex v[4];
 f32 w,h,sw,sh;
@@ -183,7 +129,7 @@ v[3].x=farg2*sx; v[3].y=farg3*sy;
 fn_8000FC28();
 fn_8000FCF8();
 fn_80363004((void *)lbl_805709A0);
-ctx=(S80362BB0 *)(void *)lbl_805709A0;
+ctx=lbl_805709A0;
 fn_80362BB0(ctx);
 fn_8035E06C(((s32)ctx->f120),-1,0x800);
 fn_8039E28C((void *)fn_80362980((void *)lbl_805709A0));
@@ -228,7 +174,7 @@ void fn_80063770(Obj803E70F0 *arg0) {
     temp_r31 = arg0->f38->f8;
     if (temp_r31 != NULL) {
         fn_80063A94(temp_r31, temp_r31->fF0);
-        if (((Obj803E71D0_f38 *)((volatile Obj803E70F0 *)arg0)->f38)->f48 != 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        if ((((volatile Obj803E70F0 *)arg0)->f38)->f48 != 0) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
             temp_r3 = arg0->f38;
             if (((s32)temp_r3->f28) != 0
                 && !(temp_r3->f0->f18 & 0x8000)) {
@@ -239,7 +185,7 @@ void fn_80063770(Obj803E70F0 *arg0) {
     temp_r4 = arg0->f38;
     temp_r3_2 = (Obj803E71D0V *)(temp_r4->f4);
     if (temp_r3_2 != NULL) {
-        temp_r5 = (Obj803E71D0_f38 *)((void *) ((T_fn_80063770_arg0 *)arg0)->f38); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        temp_r5 = (Obj803E71D0_f38 *)((T_fn_80063770_arg0 *)arg0)->f38; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         if (temp_r5->f38 == 0
             && temp_r4->f48 != 0
             && ((s32)temp_r5->f28) != 0
@@ -311,10 +257,6 @@ void fn_80063A90(void) {
 
 }
 
-typedef struct T_fn_80063A94_f38 {
-    u8 pad0[0x4];
-    void * f4;
-} T_fn_80063A94_f38;
 void fn_80063A94(Obj803E71D0 *arg0, s32 arg1) {
     Obj803E71D0 *var_r5;
     s32 var_r6;
@@ -323,7 +265,7 @@ void fn_80063A94(Obj803E71D0 *arg0, s32 arg1) {
     var_r5 = arg0->fE4;
     if (var_r5 == NULL) {
         arg0->fF0 = 0;
-        ((T_fn_80063A94_f38 *)arg0->f38)->f4 = NULL;
+        arg0->f38->f4 = NULL;
         return;
     }
     if (arg1 < 0) {
@@ -366,7 +308,7 @@ void fn_80063B44(Obj803E71D0 *arg0) {
  fn_80063A94(parent,parent->fF0);
  fn_80063A78((struct Obj803E71D0V *)parent);
  }
- } else if(((u64)(p)->f28->f54&0x100010) && arg0->f34) {
+ } else if(((u64)p->f28->f54&0x100010) && arg0->f34) {
  fn_80063A94(arg0,0);
  fn_80063A78((struct Obj803E71D0V *)arg0);
  }

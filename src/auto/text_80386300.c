@@ -11,7 +11,8 @@ typedef struct T_fn_80386300_p T_fn_80386300_p;
     u8 p8[0xC]; \
     s32 f14; \
     u8 p18[0x14]; \
-    s32 f2C;
+    s32 f2C; \
+    u8 p30[0x30];
 struct T_lbl_8056D580 { T_lbl_8056D580_MEMBERS };
 #define T_fn_80386300_p_MEMBERS \
     u8 p0[0x4]; \
@@ -153,7 +154,7 @@ void fn_80386590(Color4f *arg0) {
 
 void fn_803865B8(void) {
     extern s32 lbl_8056EAF0[];
-    extern u8 lbl_8056D580[];
+    extern T_lbl_8056D580 lbl_8056D580;
     extern void *lbl_8056D570[];
     extern f32 lbl_80570AC8;
     f32 fn_8039C84C(void);
@@ -176,13 +177,13 @@ void fn_803865B8(void) {
     GXSetTexCopyDst(width, height, a, 0);
     GXCopyTex(b, 1);
     GXPixModeSync();
-    fn_8039EBF0(lbl_8056D580, 0x5C);
+    fn_8039EBF0(((u8 *)&lbl_8056D580), 0x5C);
     fn_8039EBF0(lbl_8056D570, 0x10);
-    ((T_lbl_8056D580 *)lbl_8056D580)->f4 = width;
-    ((T_lbl_8056D580 *)lbl_8056D580)->f6 = height;
-    ((T_lbl_8056D580 *)lbl_8056D580)->f14 = lbl_8056EAF0[2];
-    ((T_lbl_8056D580 *)lbl_8056D580)->f2C = lbl_8056EAF0[5];
-    lbl_8056D570[0] = lbl_8056D580;
+    lbl_8056D580.f4 = width;
+    lbl_8056D580.f6 = height;
+    lbl_8056D580.f14 = lbl_8056EAF0[2];
+    lbl_8056D580.f2C = lbl_8056EAF0[5];
+    lbl_8056D570[0] = ((u8 *)&lbl_8056D580);
 }
 
 /* ---- was auto/text_8038669C.c ---- */
@@ -206,5 +207,5 @@ f32 lbl_80570AC8 = 0;  /* 0x80570AC8 */
 f32 lbl_8056FAD0 = 480.0f;  /* 0x8056FAD0 size 0x8 */
 
 void *lbl_8056D570[4] = {0};  /* 0x8056D570 */
-u8 lbl_8056D580[96] = {0};  /* 0x8056D580 */
+T_lbl_8056D580 lbl_8056D580 = {0};  /* 0x8056D580 */
 Color4f lbl_8056D5E0 = {0};  /* 0x8056D5E0 */

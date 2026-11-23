@@ -5,44 +5,23 @@
 #include "cls/Obj80439B38.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S803838E4: first parameter of fn_803838E4 */
-#define S803838E4_MEMBERS \
-    u8 p0[0x28]; \
-    u32 f28; \
-    f32 f2C; \
-    u32 f30; \
-    u32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    f32 f60; \
-    f32 f64; \
-    void *f68; \
-    u32 f6C; \
-    u32 f70;
-typedef struct S803838E4 { S803838E4_MEMBERS } S803838E4;
+typedef struct S803838E4 S803838E4;
 /* S80383AD8: first parameter of fn_80383AD8, fn_80383D20, fn_80383FCC (merged) */
-#define S80383AD8_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    f32 fC; \
-    u8 p10[0x10]; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s32 f34; \
-    s32 f38; \
+typedef struct S80383AD8 {
+    s32 f0;
+    u8 p4[0x4];
+    s32 f8;
+    f32 fC;
+    u8 f10[0x10];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
     s32 f3C;
-typedef struct S80383AD8 { S80383AD8_MEMBERS } S80383AD8;
+} S80383AD8;
 /* S80383F1C: first parameter of fn_80383F1C */
 #define S80383F1C_MEMBERS \
     s32 f0; \
@@ -73,7 +52,7 @@ extern s32 lbl_80570A68;
 extern s32 lbl_8056FAC0;
 extern void *lbl_80570A60;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
-typedef struct { u32 words[9]; f32 distance; u32 id, tag; u32 triangle[12]; } HitRecord60;
+typedef struct HitRecord60 HitRecord60;
 #pragma cplusplus on
 class HitTest { public: virtual s32 test(void *); };
 #pragma cplusplus reset
@@ -102,6 +81,21 @@ typedef struct CollVec4 {
     f32 z;
     f32 w;
 } CollVec4;
+/* one hit of fn_803838E4 (0x60 bytes): the probe position and normal, the hit triangle */
+typedef struct HitRecord60 { CollVec4 pos; CollVec4 normal; u32 f20; f32 distance; u32 id; u32 tag; CollVec4 tri[3]; } HitRecord60;
+typedef struct S803838E4 {
+    u8 p0[0x8];
+    CollVec4 f8;
+    CollVec4 f18;
+    u32 f28;
+    f32 f2C;
+    u32 f30;
+    u32 f34;
+    CollVec4 tri[3];
+    void *f68;
+    u32 f6C;
+    u32 f70;
+} S803838E4;
 
 f32 fn_8039DF20(f32 farg0);
 
@@ -109,13 +103,16 @@ typedef struct {
     s32 w[12];
 } CollShape80382E3C;
 
-typedef struct {
+/* Param80382E3C_result: what Param80382E3C.result points to */
+typedef struct Param80382E3C_result { u8 p0[0x24]; f32 f24; } Param80382E3C_result;
+typedef struct Param80382E3C {
     CollShape80382E3C shape;
     void *a;
     void *b;
-    u8 pad[0x60];
-    void *result;
-    s32 zero1, zero2;
+    u8 p38[0x60];
+    Param80382E3C_result *result;
+    s32 zero1;
+    s32 zero2;
     void *param;
     s32 count;
 } Param80382E3C;
@@ -143,7 +140,7 @@ s.a=lbl_80439B38;
 s.b=&lbl_8056B740;
 s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.shape.w,&s.a) && s.result)
- M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
+ s.result->f24=fn_8039DF20(s.result->f24);
 return s.result;
 }
 
@@ -267,7 +264,7 @@ s.a=lbl_80439B48;
 s.b=&lbl_8056B740;
 s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.shape.w,&s.a) && s.result)
- M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
+ s.result->f24=fn_8039DF20(s.result->f24);
 return s.result;
 }
 
@@ -310,31 +307,31 @@ v8=tri[8];
 v9=tri[9];
 v10=tri[10];
 v11=tri[11];
-arg0->f38=v0;
-arg0->f3C=v1;
-arg0->f40=v2;
-arg0->f44=v3;
-arg0->f48=v4;
-arg0->f4C=v5;
-arg0->f50=v6;
-arg0->f54=v7;
-arg0->f58=v8;
-arg0->f5C=v9;
-arg0->f60=v10;
-arg0->f64=v11;
+arg0->tri[0].x=v0;
+arg0->tri[0].y=v1;
+arg0->tri[0].z=v2;
+arg0->tri[0].w=v3;
+arg0->tri[1].x=v4;
+arg0->tri[1].y=v5;
+arg0->tri[1].z=v6;
+arg0->tri[1].w=v7;
+arg0->tri[2].x=v8;
+arg0->tri[2].y=v9;
+arg0->tri[2].z=v10;
+arg0->tri[2].w=v11;
 arg0->f34=arg0->f6C;
 arg0->f30=arg0->f70;
 arg0->f2C=fn_8039DF20(arg0->f2C);
 dst=(HitRecord60*)&lbl_8056B770[lbl_80570AC0];
-*(CollVec4*)((u8*)dst)=M2C_FIELD(arg0,CollVec4*,8);
-*(CollVec4*)((u8*)dst+16)=M2C_FIELD(arg0,CollVec4*,24);
-dst->words[8]=arg0->f28;
+dst->pos=arg0->f8;
+dst->normal=arg0->f18;
+dst->f20=arg0->f28;
 dst->distance=arg0->f2C;
 dst->id=arg0->f30;
 dst->tag=arg0->f34;
-*(CollVec4*)((u8*)dst+48)=M2C_FIELD(arg0,CollVec4*,56);
-*(CollVec4*)((u8*)dst+64)=M2C_FIELD(arg0,CollVec4*,72);
-*(CollVec4*)((u8*)dst+80)=M2C_FIELD(arg0,CollVec4*,88);
+dst->tri[0]=arg0->tri[0];
+dst->tri[1]=arg0->tri[1];
+dst->tri[2]=arg0->tri[2];
 arg0->f68=dst;
 lbl_80570AC0++;
 break;
@@ -423,7 +420,7 @@ s.a=lbl_80439B58;
 s.b=&lbl_8056B740;
 s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.shape.w,&s.a) && s.result)
- M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
+ s.result->f24=fn_8039DF20(s.result->f24);
 return (s32)s.result;
 }
 
@@ -442,7 +439,7 @@ void fn_80383D20(S80383AD8 *arg0, s32 arg1) {
     arg0->f0 = 3;
     arg0->fC = lbl_80575868[0];
     arg0->f8 = 0;
-    fn_8039EBFC((u8 *) arg0 + 0x10, arg1, 0x10);
+    fn_8039EBFC(arg0->f10, arg1, 0x10);
     arg0->f24 = 0;
     arg0->f20 = 0;
     arg0->f2C = 0;
@@ -536,7 +533,7 @@ void fn_80383F74(s32 arg0) {
 M2C_UNK *fn_80383F80(void) {
     extern T_lbl_8056B740 lbl_8056B740;
 
-    return *(M2C_UNK **) ((M2C_UNK *)((s32 *)&lbl_8056B740));
+    return *(M2C_UNK **) &lbl_8056B740;
 }
 
 void fn_80383F8C(s32 arg0) {
@@ -547,7 +544,7 @@ void fn_80383F8C(s32 arg0) {
 
 s32 fn_80383F9C(void) {
     extern T_lbl_8056B740 lbl_8056B740;
-    return ((T_lbl_8056B740 *)((M2C_UNK *)((s32 *)&lbl_8056B740)))->f4;
+    return lbl_8056B740.f4;
 }
 
 void fn_80383FAC(f32 farg0) {

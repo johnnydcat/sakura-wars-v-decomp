@@ -108,26 +108,21 @@ typedef struct S801BD8C8 { S801BD8C8_MEMBERS } S801BD8C8;
 /* S801BE14C: first parameter of fn_801BE14C; merged with 1 other struct of this unit with a compatible layout (s52) */
 #define S801BE14C_MEMBERS \
     u8 p0[0x238]; \
-    struct T_fn_801BE14C_f238 *f238;
+    struct T_fn_801BE0F0_f238 *f238;
 typedef struct S801BE14C { S801BE14C_MEMBERS } S801BE14C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
-typedef struct T_fn_801BD2D4_mode T_fn_801BD2D4_mode;
+typedef struct Obj803EC3F8_f18 Obj803EC3F8_f18;
 typedef struct T_fn_801BD2D4_owner T_fn_801BD2D4_owner;
 typedef struct T_fn_801BD6F0_p T_fn_801BD6F0_p;
 typedef struct T_fn_801BD9DC_arg1 T_fn_801BD9DC_arg1;
 typedef struct T_fn_801BD9DC_node T_fn_801BD9DC_node;
 typedef struct T_fn_801BD9DC_p T_fn_801BD9DC_p;
-typedef struct T_fn_801BDD0C_arg1 T_fn_801BDD0C_arg1;
-typedef struct T_fn_801BDD0C_p T_fn_801BDD0C_p;
 typedef struct T_fn_801BE074_temp_r8 T_fn_801BE074_temp_r8;
 typedef struct T_fn_801BE074_b T_fn_801BE074_b;
-typedef struct T_fn_801BE0F0_second T_fn_801BE0F0_second;
-typedef struct T_fn_801BE14C_second T_fn_801BE14C_second;
-typedef struct T_fn_801BE1A8_second T_fn_801BE1A8_second;
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0; \
     u8 p4[0x24]; \
@@ -141,13 +136,13 @@ typedef struct T_fn_801BE1A8_second T_fn_801BE1A8_second;
     u8 p28C[0xC]; \
     s32 f298;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x50]; \
-    void *f50; \
-    u8 p54[0x10]; \
-    struct T_lbl_8056FFBC_f64 *f64; \
+typedef struct T_lbl_8056FFBC {
+    u8 p0[0x50];
+    struct Obj80406E20 *f50;
+    u8 p54[0x10];
+    struct T_lbl_8056FFBC_f64 *f64;
     void *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+} T_lbl_8056FFBC;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x88]; \
     s32 f88; \
@@ -158,10 +153,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x70]; \
     s32 f70;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
-#define T_fn_801BD2D4_mode_MEMBERS \
-    u8 p0[0xC]; \
-    u8 fC;
-struct T_fn_801BD2D4_mode { T_fn_801BD2D4_mode_MEMBERS };
 #define T_fn_801BD2D4_owner_MEMBERS \
     u8 p0[0x10]; \
     struct T_fn_801BD2D4_owner *f10;
@@ -256,87 +247,6 @@ struct T_fn_801BD9DC_node { T_fn_801BD9DC_node_MEMBERS };
     s32 f0; \
     s32 f4;
 struct T_fn_801BD9DC_p { T_fn_801BD9DC_p_MEMBERS };
-#define T_fn_801BDD0C_arg1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    f32 f14; \
-    f32 f18; \
-    f32 f1C; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    s32 f40; \
-    s32 f44; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    s32 f54; \
-    s32 f58; \
-    s32 f5C; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    f32 f74; \
-    f32 f78; \
-    f32 f7C; \
-    s32 f80; \
-    s32 f84; \
-    s32 f88; \
-    s32 f8C; \
-    s32 f90; \
-    s32 f94; \
-    s32 f98; \
-    s32 f9C; \
-    s32 fA0; \
-    s16 fA4; \
-    s16 fA6; \
-    s16 fA8; \
-    s16 fAA; \
-    s16 fAC; \
-    s16 fAE; \
-    s16 fB0; \
-    s16 fB2; \
-    s16 fB4; \
-    s16 fB6; \
-    s16 fB8; \
-    s16 fBA; \
-    s16 fBC; \
-    s16 fBE; \
-    s16 fC0; \
-    s16 fC2; \
-    s32 fC4; \
-    s32 fC8; \
-    s32 fCC; \
-    s32 fD0; \
-    s32 fD4; \
-    s32 fD8; \
-    s32 fDC; \
-    s32 fE0; \
-    s32 fE4; \
-    s32 fE8; \
-    u32 fEC; \
-    u32 fF0; \
-    s32 fF4; \
-    s32 fF8; \
-    s32 fFC; \
-    s32 f100; \
-    s32 f104; \
-    s32 f108;
-struct T_fn_801BDD0C_arg1 { T_fn_801BDD0C_arg1_MEMBERS };
-#define T_fn_801BDD0C_p_MEMBERS \
-    s32 f0; \
-    s32 f4;
-struct T_fn_801BDD0C_p { T_fn_801BDD0C_p_MEMBERS };
 #define T_fn_801BE074_temp_r8_MEMBERS \
     u8 p0[0x3B0]; \
     s32 f3B0; \
@@ -347,18 +257,6 @@ struct T_fn_801BE074_temp_r8 { T_fn_801BE074_temp_r8_MEMBERS };
     u8 p0[0x4C]; \
     s32 f4C;
 struct T_fn_801BE074_b { T_fn_801BE074_b_MEMBERS };
-#define T_fn_801BE0F0_second_MEMBERS \
-    u8 p0[0x4C]; \
-    s32 f4C;
-struct T_fn_801BE0F0_second { T_fn_801BE0F0_second_MEMBERS };
-#define T_fn_801BE14C_second_MEMBERS \
-    u8 p0[0x4C]; \
-    s32 f4C;
-struct T_fn_801BE14C_second { T_fn_801BE14C_second_MEMBERS };
-#define T_fn_801BE1A8_second_MEMBERS \
-    u8 p0[0x4C]; \
-    s32 f4C;
-struct T_fn_801BE1A8_second { T_fn_801BE1A8_second_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -542,13 +440,13 @@ s32 fn_801BD224(Obj80406E20 *arg0) {
 void fn_801BD2D4(Obj80406E20 *arg0) {
     Obj803EC3F8 *info;
     T_fn_801BD2D4_owner *owner;
-    void *mode;
+    Obj803EC3F8_f18 *mode;
     Obj80406E20V *child;
 
     if (arg0->fB4 & 0x10) {
-        info = (Obj803EC3F8 *)arg0->f21C;
-        owner = (T_fn_801BD2D4_owner *)((void *)info->f20);
-        if (owner == NULL || (mode = info->f18) == NULL || ((T_fn_801BD2D4_mode *)mode)->fC <= 4) {
+        info = arg0->f21C;
+        owner = (T_fn_801BD2D4_owner *)info->f20;
+        if (owner == NULL || (mode = (Obj803EC3F8_f18 *)info->f18) == NULL || mode->fC <= 4) {
             owner = (T_fn_801BD2D4_owner *)NULL;
         } else {
             owner = owner->f10;
@@ -601,7 +499,7 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  otherValid=0;firstValid=0;
  if(other && fn_8019F648(&lbl_8056FFBC->f64,(u32)other->f90)>=0) otherValid=1;
  if(first && fn_8019F648(&lbl_8056FFBC->f64,(u32)first->f90)>=0) firstValid=1;
- state=(T_lbl_8056FF68 *)((void*)lbl_8056FF68);
+ state=lbl_8056FF68;
  if(state->f28>0 && first && !(first->fAC&0x190D) && other){
  id=other->f94;
  range=0;if(id>=2){if(id<8)range=1;}
@@ -625,10 +523,10 @@ void fn_801BD3B4(Obj80406E20 *arg0, s32 arg1) {
  mode1:
  total+=fn_801AFD10(lbl_8056FF88?lbl_8056FF88->f88:0,arg0,first,1,0,0);
  modeDone:
- if(total+(f32)(first)->f6E<=0.0f){
+ if(total+(f32)first->f6E<=0.0f){
  selected=(Obj80406E20 *)(fn_8019F2E8(&lbl_8056FFBC->f64,lbl_8056FF68->f30,0));
- if(selected && !((u32)(selected)->fAC&0x190D)){
- arg0=(Obj80406E20 *)lbl_8056FFBC->f50;
+ if(selected && !((u32)selected->fAC&0x190D)){
+ arg0=lbl_8056FFBC->f50;
  if(((s32(*)(s32))fn_801A21C8)(selected->f94)>=arg0->f38 ||
  (selected->f94==7 && lbl_8056FF68->f0==10)){
  value=selected->f94;
@@ -664,7 +562,7 @@ void fn_801BD6F0(Obj80406E20 *arg0) {
     T_fn_801BD6F0_p *p;
     void *obj;
 
-    temp = ((T_lbl_8056FF68 *)((void *) lbl_8056FF68))->f284;
+    temp = lbl_8056FF68->f284;
     if (temp == arg0->f94) {
         if (fn_8019F2E8(&lbl_8056FFBC->f64, temp, 0) == arg0) {
             if (fn_801BD37C(arg0) != 0) {
@@ -698,7 +596,7 @@ s32 fn_801BD820(Obj80406E20 *arg0) {
     s32 fn_801BD37C(Obj80406E20 *);
     s32 temp;
 
-    temp = ((T_lbl_8056FF68 *)((void *) lbl_8056FF68))->f284;
+    temp = lbl_8056FF68->f284;
     if (temp != arg0->f94) {
         return 1;
     }
@@ -728,7 +626,9 @@ void fn_801BD8C8(S801BD8C8 *arg0) {
     }
 }
 
-void fn_801BD908(void *arg0, s32 arg1) {
+/* T_fn_801BD908_arg0: what arg0 of fn_801BD908 points to */
+typedef struct T_fn_801BD908_arg0 { u8 p0[0x4]; } T_fn_801BD908_arg0;
+void fn_801BD908(T_fn_801BD908_arg0 *arg0, s32 arg1) {
     struct Owner {
         u8 pad0[0x4EC];
         struct V4 arr[15];
@@ -882,9 +782,9 @@ s32 fn_801BD9DC(Obj804063A8 *arg0, T_fn_801BD9DC_arg1 *arg1)
   return (size + 0xF) & (~0xF);
 }
 
-s32 fn_801BDD0C(T801BDD0C_arg0 *arg0, T_fn_801BDD0C_arg1 *arg1){
+s32 fn_801BDD0C(T801BDD0C_arg0 *arg0, T_fn_801BD9DC_arg1 *arg1){
 M2C_UNK fn_8037EDD0(s32,s32,s32);
-u8 *p;
+T_fn_801BD9DC_p *p;
 s32 size,a,b;
 u32 i; S800F4BA8 *obj = (S800F4BA8 *)arg0;
     Obj80406E20V *self = (Obj80406E20V *)arg0;
@@ -966,18 +866,18 @@ arg0->f4A4=arg1->f104;
 arg0->f4A8=arg1->f108;
 size=0x10c;
 if(obj->f184){
-fn_8037EDD0(((s32)(obj)->f184),(s32)arg1+0x10c,0x30);size=0x13c;
+fn_8037EDD0(((s32)obj->f184),(s32)arg1+0x10c,0x30);size=0x13c;
 }
 fn_801B2D40(arg0);
-p=(u8*)arg1+size;
+p=(T_fn_801BD9DC_p *)((u8*)arg1+size);
 for(i=0;i<arg1->fEC;i++){
-a=((T_fn_801BDD0C_p *)p)->f0;b=((T_fn_801BDD0C_p *)p)->f4;p+=8;size+=8;
+a=p->f0;b=p->f4;p++;size+=8;
 fn_801B2C3C(arg0,a,b);
 }
 fn_801B2E58(arg0);
-p=(u8*)arg1+size;
+p=(T_fn_801BD9DC_p *)((u8*)arg1+size);
 for(i=0;i<arg1->fF0;i++){
-a=((T_fn_801BDD0C_p *)p)->f0;b=((T_fn_801BDD0C_p *)p)->f4;p+=8;size+=8;
+a=p->f0;b=p->f4;p++;size+=8;
 fn_801B2D98(arg0,a,b);
 }
 self->m801BFFF8();
@@ -1029,65 +929,49 @@ void fn_801BE0F0(Obj803FE2D0 *arg0, s32 arg1) {
  extern T_lbl_8056FF88 *lbl_8056FF88;
  T_lbl_8056FF88 *base;
  s32 first;
- T_fn_801BE0F0_second *second;
+ T_fn_801BE074_b *second;
  s32 value = (((T_fn_801BE0F0_f238 *)arg0->f238)->f3B0[arg1].f0);
  if (value < 0) return;
  base = lbl_8056FF88;
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
- if (base != NULL) second = (T_fn_801BE0F0_second *)(((T_fn_801BE0F0_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
+ if (base != NULL) second = (T_fn_801BE074_b *)(((T_fn_801BE0F0_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
  fn_801A0DC8(second->f4C, value);
  }
 }
 
-typedef struct T_fn_801BE14C_f238_e3B0 {
-    s32 f0;
-    u8 pad4[0x8];
-} T_fn_801BE14C_f238_e3B0;
 
-typedef struct T_fn_801BE14C_f238 {
-    u8 pad0[0x3B0];
-    T_fn_801BE14C_f238_e3B0 f3B0[1];
-} T_fn_801BE14C_f238;
 
-typedef struct T_fn_801BE14C_deref_lbl_8056FF88 {
-    u8 pad0[0x9C];
-    s32 f9C;
-} T_fn_801BE14C_deref_lbl_8056FF88;
 void fn_801BE14C(S801BE14C *arg0, s32 arg1, f32 farg0) {
  void fn_801A0F9C(s32, s32, f32);
  extern T_lbl_8056FF88 *lbl_8056FF88;
  T_lbl_8056FF88 *base;
  s32 first;
- T_fn_801BE14C_second *second;
+ T_fn_801BE074_b *second;
  s32 value = (arg0->f238->f3B0[arg1].f0);
  if (value < 0) return;
  base = lbl_8056FF88;
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
- if (base != NULL) second = (T_fn_801BE14C_second *)(((T_fn_801BE14C_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
+ if (base != NULL) second = (T_fn_801BE074_b *)(((T_fn_801BE0F0_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
  fn_801A0F9C(second->f4C, value, farg0);
  }
 }
 
 
 
-typedef struct T_fn_801BE1A8_deref_lbl_8056FF88 {
-    u8 pad0[0x9C];
-    s32 f9C;
-} T_fn_801BE1A8_deref_lbl_8056FF88;
 void fn_801BE1A8(S801BE14C *arg0, s32 arg1, f32 farg0, f32 farg1) {
  void fn_801A1038(s32, s32, f32, f32);
  extern T_lbl_8056FF88 *lbl_8056FF88;
  T_lbl_8056FF88 *base;
  s32 first;
- T_fn_801BE1A8_second *second;
+ T_fn_801BE074_b *second;
  s32 value = (arg0->f238->f3B0[arg1].f0);
  if (value < 0) return;
  base = lbl_8056FF88;
  if (base != NULL) first = base->f9C; else first = 0;
  if (first != 0) {
- if (base != NULL) second = (T_fn_801BE1A8_second *)(((T_fn_801BE1A8_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
+ if (base != NULL) second = (T_fn_801BE074_b *)(((T_fn_801BE0F0_deref_lbl_8056FF88 *)(*(void * const *)&lbl_8056FF88))->f9C); else second = 0;
  fn_801A1038(second->f4C, value, farg0, farg1);
  }
 }

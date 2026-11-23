@@ -7,35 +7,16 @@
     u32 fAC; \
     u32 fB0;
 typedef struct T8039BBA8_base020 { T8039BBA8_base020_MEMBERS } T8039BBA8_base020;
-/* T8039C5B4_state: object behind fn_8039C23C:state, fn_8039C3F8:state, fn_8039C5B4:state (inferred from its accesses, s51) */
-#define T8039C5B4_state_MEMBERS \
-    u8 p0[0x50]; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    f32 f60; \
-    f32 f64; \
-    f32 f68; \
-    f32 f6C; \
-    f32 f70; \
-    f32 f74; \
-    f32 f78; \
-    f32 f7C; \
-    u8 p80[0x10]; \
-    f32 f90; \
-    f32 f94; \
-    f32 f98; \
-    f32 f9C; \
-    f32 fA0; \
-    f32 fA4; \
-    f32 fA8; \
-    f32 fAC; \
-    f32 fB0; \
-    f32 fB4; \
-    f32 fB8; \
-    f32 fBC;
-typedef struct T8039C5B4_state { T8039C5B4_state_MEMBERS } T8039C5B4_state;
+typedef struct Color4f {
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 a;
+} Color4f;
+/* T_lbl_8056E5B8 (lbl_8056E5B8, returned by fn_8039C074): twelve RGBA colour registers */
+struct T_lbl_8056E5B8 {
+    Color4f reg[12];
+};
 /* S8039BFA8: first parameter of fn_8039BFA8, fn_8039BFD8, fn_8039C008, fn_8039C038 */
 #define S8039BFA8_MEMBERS \
     f32 f0; \
@@ -49,57 +30,41 @@ typedef struct T_lbl_8056E678 T_lbl_8056E678;
 typedef struct T_lbl_8056E5B8 T_lbl_8056E5B8;
 typedef struct T_lbl_8056E020 T_lbl_8056E020;
 typedef struct T_fn_8039BBA8_p31 T_fn_8039BBA8_p31;
-typedef struct T_fn_8039C068_ret T_fn_8039C068_ret;
-#define T_lbl_8056E4A0_MEMBERS \
-    u8 p0[0x28]; \
+typedef struct T_lbl_8056E4A0 {
+    u8 p0[0x20];
+    u8 f20[0x8];
     s32 f28;
-struct T_lbl_8056E4A0 { T_lbl_8056E4A0_MEMBERS };
-#define T_lbl_8056E678_MEMBERS \
-    u8 p0[0x104]; \
-    s32 f104;
-struct T_lbl_8056E678 { T_lbl_8056E678_MEMBERS };
-#define T_lbl_8056E5B8_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x10]; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C; \
-    u8 p30[0x50]; \
-    f32 f80; \
-    f32 f84; \
-    f32 f88; \
-    f32 f8C; \
-    u8 p90[0x10]; \
-    f32 fA0; \
-    f32 fA4; \
-    f32 fA8; \
-    f32 fAC;
-struct T_lbl_8056E5B8 { T_lbl_8056E5B8_MEMBERS };
-#define T_lbl_8056E020_MEMBERS \
-    u8 p0[0xAC]; \
-    s32 fAC; \
-    s32 fB0; \
-    u8 pB4[0xC0]; \
-    s32 f174;
-struct T_lbl_8056E020 { T_lbl_8056E020_MEMBERS };
-#define T_fn_8039BBA8_p31_MEMBERS \
-    u8 p0[0xC]; \
-    u32 fC; \
-    u8 p10[0x18]; \
-    f32 f28; \
-    f32 f2C;
-struct T_fn_8039BBA8_p31 { T_fn_8039BBA8_p31_MEMBERS };
-#define T_fn_8039C068_ret_MEMBERS \
-    u8 p0[0x3C]; \
+    u8 p2C[0x10];
     u32 f3C;
-struct T_fn_8039C068_ret { T_fn_8039C068_ret_MEMBERS };
+} T_lbl_8056E4A0;
+typedef struct T_lbl_8056E678 {
+    u8 p0[0x50];
+    u8 f50[0xB4];
+    s32 f104;
+} T_lbl_8056E678;
+typedef struct T_lbl_8056E020 {
+    u8 p0[0x50];
+    u8 f50[0x5C];
+    s32 fAC;
+    s32 fB0;
+    u8 pB4[0x34];
+    f32 fE8;
+    u8 pEC[0x1C];
+    u8 f108[0x6C];
+    s32 f174;
+} T_lbl_8056E020;
+typedef struct T_fn_8039BBA8_p31 {
+    u8 p0[0xC];
+    u32 fC;
+    f32 f10;
+    u8 p14[0x14];
+    f32 f28;
+    f32 f2C;
+    u8 f30[0x20];
+} T_fn_8039BBA8_p31;
 
 extern s32 lbl_8056E020[];
-extern u8 lbl_8056E4A0[];
+extern T_lbl_8056E4A0 lbl_8056E4A0;
 
 f32 fn_8039DF20(f32);
 
@@ -108,12 +73,6 @@ void fn_803A12B0(f32 *, const f32 *, f32);
 
 extern u8 lbl_8056E678[];
 
-typedef struct Color4f {
-    f32 r;
-    f32 g;
-    f32 b;
-    f32 a;
-} Color4f;
 /* .rodata 0x803DB588-0x80htDefault tables of fn_8039... follow) */
 
 M2C_UNK fn_8039B2D0(M2C_UNK arg0);
@@ -130,13 +89,13 @@ void fn_8039B950(void) {
     void fn_8039EBFC();
     u8 *d;
     s32 j;
-    u8 *p = (u8 *) lbl_8056E020;
+    T_lbl_8056E020 *p = (T_lbl_8056E020 *)lbl_8056E020;
     s32 i;
     f32 *q;
 
-    ((T_lbl_8056E020 *)p)->fAC = 0;
-    ((T_lbl_8056E020 *)p)->fB0 = 0;
-    q = (f32 *) (p + 0xE8);
+    p->fAC = 0;
+    p->fB0 = 0;
+    q = &p->fE8;
     q[0] = lightDefaultA8039[0];
     q[1] = lightDefaultA8039[1];
     q[2] = lightDefaultA8039[2];
@@ -145,12 +104,12 @@ void fn_8039B950(void) {
     q[5] = lightDefaultB8039[1];
     q[6] = lightDefaultB8039[2];
     q[7] = lightDefaultB8039[3];
-    d = p + 0x108;
+    d = p->f108;
     for (i = 0; i < 3; i++) {
         fn_8039EBFC(d, lightDefaultC8039, 0x20);
         d += 0x20;
     }
-    d = p + 0x168;
+    d = (u8 *)p + 0x168;
     for (j = 0; j < 8; j++) {
         fn_8039EBFC(d, lightDefaultD8039, 0x50);
         d += 0x50;
@@ -240,15 +199,23 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     extern u8 lbl_8056EA90[];
     extern const u8 lbl_803DB7D0[];
     extern const f32 lbl_80575A68;
-    u8 *p31, *p30, *p29, *p28, *p27, *p26, *p25, *p24;
-    u8 *p23b, *p22b;
+    T_fn_8039BBA8_p31 *p31;
+    u8 *p30;
+    u8 *p29;
+    u8 *p28;
+    u8 *p27;
+    u8 *p26;
+    u8 *p25;
+    u8 *p24;
+    T_lbl_8056E020 *p23b;
+    T_lbl_8056E678 *p22b;
     u32 count, mask;
     u8 *p20, *p21, *p22, *p23;
     u32 bits, mask1;
     s32 k;
     u8 *base020, *base678;
     s32 n, i;
-    u8 *p15;
+    T_lbl_8056E4A0 *p15;
     u8 *baseB7D0;
     f32 sp38[4];
     f32 sp28[4];
@@ -301,10 +268,10 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         p22 += 0x20;
     }
     if (((T8039BBA8_base020 *)base020)->fB0 & 0x7F80) {
-        p23b = base020;
-        p22b = base678;
+        p23b = (T_lbl_8056E020 *)base020;
+        p22b = (T_lbl_8056E678 *)base678;
         count = (((T8039BBA8_base020 *)base020)->fB0 & 0x7F80) >> 7;
-        p31 = base020 + 0x168;
+        p31 = (T_fn_8039BBA8_p31 *)(base020 + 0x168);
         p30 = base678 + (n << 5) + 0x98;
         p29 = base678 + (n << 5) + 0xA8;
         p28 = base020 + 0x188;
@@ -312,22 +279,22 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         p26 = base678 + 0xF8;
         p25 = base020 + 0x178;
         p24 = base678 + 0x108;
-        p15 = lbl_8056E4A0;
+        p15 = &lbl_8056E4A0;
         mask = 0x80;
         while (count != 0) {
             if (count & 1) {
-                u32 type = (u8) ((T_fn_8039BBA8_p31 *)p31)->fC;
+                u32 type = (u8) p31->fC;
                 if (type == 0x12) {
                     if (n < 3 && (((T8039BBA8_base020 *)base020)->fAC & mask)) {
                         fn_8039E528(sp38, base020 + 0xB4);
-                        fn_8039E5C8(sp28, (s32) lbl_8056EA90, (f32 *) (p31 + 0x10));
+                        fn_8039E5C8(sp28, (s32) lbl_8056EA90, &p31->f10);
                         fn_803A1240(sp18, sp28, sp38);
                         f30 = fn_803A10FC(sp18, sp18);
-                        if (f30 < ((T_fn_8039BBA8_p31 *)p31)->f2C) {
+                        if (f30 < p31->f2C) {
                             f29 = lbl_80575A68 / fn_8039DF20(f30);
                             fn_803A12B0(sp18, sp18, f29);
-                            fn_803A0C68(sp8, p31 + 0x30);
-                            f4 = ((T_fn_8039BBA8_p31 *)p31)->f28;
+                            fn_803A0C68(sp8, p31->f30);
+                            f4 = p31->f28;
                             if (f30 > f4) {
                                 f3 = f4 * (f29 * f29);
                                 sp8[0] *= f3;
@@ -344,34 +311,34 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
                 } else if (type != 0) {
                     s32 bit = 1 << (0xF - i);
                     if (((T8039BBA8_base020 *)base020)->fAC & mask) {
-                        ((T_lbl_8056E4A0 *)p15)->f28 |= bit;
+                        p15->f28 |= bit;
                         fn_8039EBFC(p27, p28, 0x30);
                         fn_8039E750(p26, lbl_8056EA90, p31);
                         fn_8039E5C8((f32 *) p24, (s32) lbl_8056EA90, (f32 *) p25);
-                        ((T_lbl_8056E678 *)p22b)->f104 = ((T_lbl_8056E020 *)p23b)->f174;
+                        p22b->f104 = p23b->f174;
                     } else {
-                        ((T_lbl_8056E4A0 *)p15)->f28 &= ~bit;
+                        p15->f28 &= ~bit;
                     }
                     p27 += 0x50;
                     p26 += 0x50;
                     p24 += 0x50;
-                    p22b += 0x50;
+                    p22b = (T_lbl_8056E678 *)p22b->f50;
                     i += 1;
                     ((T8039BBA8_base020 *)base020)->fB0 &= ~mask;
                 }
             }
             count >>= 1;
             mask <<= 1;
-            p31 += 0x50;
+            p31++;
             p28 += 0x50;
             p25 += 0x50;
-            p23b += 0x50;
+            p23b = (T_lbl_8056E020 *)p23b->f50;
         }
         fn_8039B2D0(1);
     }
-    for (p15 = LightSlot8039BBA8(base678, n); n < 3; n++) {
+    for (p15 = (T_lbl_8056E4A0 *)LightSlot8039BBA8(base678, n); n < 3; n++) {
         fn_8039EBFC(p15, lightDefaultC8039, 0x20);
-        p15 += 0x20;
+        p15 = (T_lbl_8056E4A0 *)p15->f20;
     }
     fn_8039B2D0(0x10);
 }
@@ -395,63 +362,63 @@ void fn_8039BFA0(void) {
     fn_8039B2D0(8);
 }
 
-void fn_8039BFA8(const void *arg0) {
+void fn_8039BFA8(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
-    lbl_8056E5B8.f0 = ((S8039BFA8 *)arg0)->f0;
-    lbl_8056E5B8.f4 = ((S8039BFA8 *)arg0)->f4;
-    lbl_8056E5B8.f8 = ((S8039BFA8 *)arg0)->f8;
-    lbl_8056E5B8.fC = ((S8039BFA8 *)arg0)->fC;
+    lbl_8056E5B8.reg[0].r = arg0->f0;
+    lbl_8056E5B8.reg[0].g = arg0->f4;
+    lbl_8056E5B8.reg[0].b = arg0->f8;
+    lbl_8056E5B8.reg[0].a = arg0->fC;
     fn_8039B2D0(8);
 }
 
-void fn_8039BFD8(const void *arg0) {
+void fn_8039BFD8(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
-    lbl_8056E5B8.f20 = ((S8039BFA8 *)arg0)->f0;
-    lbl_8056E5B8.f24 = ((S8039BFA8 *)arg0)->f4;
-    lbl_8056E5B8.f28 = ((S8039BFA8 *)arg0)->f8;
-    lbl_8056E5B8.f2C = ((S8039BFA8 *)arg0)->fC;
+    lbl_8056E5B8.reg[2].r = arg0->f0;
+    lbl_8056E5B8.reg[2].g = arg0->f4;
+    lbl_8056E5B8.reg[2].b = arg0->f8;
+    lbl_8056E5B8.reg[2].a = arg0->fC;
     fn_8039B2D0(8);
 }
 
-void fn_8039C008(const void *arg0) {
+void fn_8039C008(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
-    lbl_8056E5B8.f80 = ((S8039BFA8 *)arg0)->f0;
-    lbl_8056E5B8.f84 = ((S8039BFA8 *)arg0)->f4;
-    lbl_8056E5B8.f88 = ((S8039BFA8 *)arg0)->f8;
-    lbl_8056E5B8.f8C = ((S8039BFA8 *)arg0)->fC;
+    lbl_8056E5B8.reg[8].r = arg0->f0;
+    lbl_8056E5B8.reg[8].g = arg0->f4;
+    lbl_8056E5B8.reg[8].b = arg0->f8;
+    lbl_8056E5B8.reg[8].a = arg0->fC;
     fn_8039B2D0(8);
 }
 
-void fn_8039C038(const void *arg0) {
+void fn_8039C038(const S8039BFA8 *arg0) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
-    lbl_8056E5B8.fA0 = ((S8039BFA8 *)arg0)->f0;
-    lbl_8056E5B8.fA4 = ((S8039BFA8 *)arg0)->f4;
-    lbl_8056E5B8.fA8 = ((S8039BFA8 *)arg0)->f8;
-    lbl_8056E5B8.fAC = ((S8039BFA8 *)arg0)->fC;
+    lbl_8056E5B8.reg[10].r = arg0->f0;
+    lbl_8056E5B8.reg[10].g = arg0->f4;
+    lbl_8056E5B8.reg[10].b = arg0->f8;
+    lbl_8056E5B8.reg[10].a = arg0->fC;
     fn_8039B2D0(8);
 }
 
-void *fn_8039C068(void) {
-    extern u8 lbl_8056E4A0[720];
+T_lbl_8056E4A0 *fn_8039C068(void) {
+    extern T_lbl_8056E4A0 lbl_8056E4A0;
 
     return &lbl_8056E4A0;
 }
 
-void *fn_8039C074(void) {
+T_lbl_8056E5B8 *fn_8039C074(void) {
     extern T_lbl_8056E5B8 lbl_8056E5B8;
 
     return &lbl_8056E5B8;
 }
 
 void fn_8039C080(Color4f *out, Color4f *input) {
- void *fn_8039C068(void); void *fn_8039C074(void);
+ T_lbl_8056E4A0 *fn_8039C068(void); T_lbl_8056E5B8 *fn_8039C074(void);
  Color4f u, v, t, w;
- s32 flags=((s32)((T_fn_8039C068_ret *)fn_8039C068())->f3C);
- Color4f *p=(Color4f*)fn_8039C074();
+ s32 flags=((s32)fn_8039C068()->f3C);
+ Color4f *p=fn_8039C074()->reg;
  out->r=(flags&1?p:input)->r;
  out->g=(flags&1?p:input)->g;
  out->b=(flags&1?p:input)->b;
@@ -468,27 +435,27 @@ void fn_8039C080(Color4f *out, Color4f *input) {
 }
 
 void fn_8039C23C(Color4f *out, Color4f *in) {
- u32 flags=((T_fn_8039C068_ret *)fn_8039C068())->f3C;
- u8 *state=fn_8039C074();
+ u32 flags=fn_8039C068()->f3C;
+ T_lbl_8056E5B8 *state =fn_8039C074();
  Color4f mul, add, tempMul, tempAdd;
- out->r=(flags&0x10 ? (Color4f *)(state+0x10):in)->r;
- out->g=(flags&0x10 ? (Color4f *)(state+0x10):in)->g;
- out->b=(flags&0x10 ? (Color4f *)(state+0x10):in)->b;
- out->a=(flags&0x10 ? (Color4f *)(state+0x10):in)->a;
+ out->r=(flags&0x10 ? &state->reg[1]:in)->r;
+ out->g=(flags&0x10 ? &state->reg[1]:in)->g;
+ out->b=(flags&0x10 ? &state->reg[1]:in)->b;
+ out->a=(flags&0x10 ? &state->reg[1]:in)->a;
  if(flags&0x20) {
- tempMul.r=out->r*((T8039C5B4_state *)state)->f50;
- tempMul.g=out->g*((T8039C5B4_state *)state)->f54;
- tempMul.b=out->b*((T8039C5B4_state *)state)->f58;
-tempMul.a=out->a*((T8039C5B4_state *)state)->f5C;
+ tempMul.r=out->r*state->reg[5].r;
+ tempMul.g=out->g*state->reg[5].g;
+ tempMul.b=out->b*state->reg[5].b;
+tempMul.a=out->a*state->reg[5].a;
  mul=tempMul;
  { f32 a,b,g,r; r=mul.r; g=mul.g; b=mul.b; a=mul.a;
  out->r=r; out->g=g; out->b=b; out->a=a; }
  }
  if(flags&0x40) {
- tempAdd.r=out->r+((T8039C5B4_state *)state)->f90;
- tempAdd.g=out->g+((T8039C5B4_state *)state)->f94;
- tempAdd.b=out->b+((T8039C5B4_state *)state)->f98;
- tempAdd.a=out->a+((T8039C5B4_state *)state)->f9C;
+ tempAdd.r=out->r+state->reg[9].r;
+ tempAdd.g=out->g+state->reg[9].g;
+ tempAdd.b=out->b+state->reg[9].b;
+ tempAdd.a=out->a+state->reg[9].a;
  add=tempAdd;
  { f32 a,b,g,r; r=add.r; g=add.g; b=add.b; a=add.a;
  out->r=r; out->g=g; out->b=b; out->a=a; }
@@ -496,30 +463,30 @@ tempMul.a=out->a*((T8039C5B4_state *)state)->f5C;
 }
 
 void fn_8039C3F8(f32 *out, f32 *input) {
-void *fn_8039C068(void);
-void *fn_8039C074(void);
+T_lbl_8056E4A0 *fn_8039C068(void);
+T_lbl_8056E5B8 *fn_8039C074(void);
 Color4f mul, add;
-u32 flags = ((T_fn_8039C068_ret *)fn_8039C068())->f3C;
-u8 *state = fn_8039C074();
-out[0] = (flags & 0x100 ? (f32*)(state+0x20):input)[0];
-out[1] = (flags & 0x100 ? (f32*)(state+0x20):input)[1];
-out[2] = (flags & 0x100 ? (f32*)(state+0x20):input)[2];
-out[3] = (flags & 0x100 ? (f32*)(state+0x20):input)[3];
+u32 flags = fn_8039C068()->f3C;
+T_lbl_8056E5B8 *state = fn_8039C074();
+out[0] = (flags & 0x100 ? &state->reg[2].r:input)[0];
+out[1] = (flags & 0x100 ? &state->reg[2].r:input)[1];
+out[2] = (flags & 0x100 ? &state->reg[2].r:input)[2];
+out[3] = (flags & 0x100 ? &state->reg[2].r:input)[3];
 if(flags & 0x200) {
 Color4f temp;
-temp.r=out[0]*((T8039C5B4_state *)state)->f60;
-temp.g=out[1]*((T8039C5B4_state *)state)->f64;
-temp.b=out[2]*((T8039C5B4_state *)state)->f68;
-temp.a=out[3]*((T8039C5B4_state *)state)->f6C;
+temp.r=out[0]*state->reg[6].r;
+temp.g=out[1]*state->reg[6].g;
+temp.b=out[2]*state->reg[6].b;
+temp.a=out[3]*state->reg[6].a;
 mul=temp;
 { f32 a=mul.a,b=mul.b,g=mul.g,r=mul.r; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
 }
 if(flags & 0x400) {
 Color4f temp;
-temp.r=out[0]+((T8039C5B4_state *)state)->fA0;
-temp.g=out[1]+((T8039C5B4_state *)state)->fA4;
-temp.b=out[2]+((T8039C5B4_state *)state)->fA8;
-temp.a=out[3]+((T8039C5B4_state *)state)->fAC;
+temp.r=out[0]+state->reg[10].r;
+temp.g=out[1]+state->reg[10].g;
+temp.b=out[2]+state->reg[10].b;
+temp.a=out[3]+state->reg[10].a;
 add=temp;
 { f32 a=add.a,b=add.b,g=add.g,r=add.r; out[0]=r;out[1]=g;out[2]=b;out[3]=a; }
 }
@@ -528,25 +495,25 @@ add=temp;
 void fn_8039C5B4(Color4f *out, Color4f *in) {
     Color4f mul, add;
     Color4f tmpMul, tmpAdd;
-    u32 flags = ((T_fn_8039C068_ret *)fn_8039C068())->f3C;
-    u8 *state = fn_8039C074();
-    out->r = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->r;
-    out->g = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->g;
-    out->b = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->b;
-    out->a = (flags & 0x1000 ? (Color4f*)(state+0x30) : in)->a;
+    u32 flags = fn_8039C068()->f3C;
+    T_lbl_8056E5B8 *state = fn_8039C074();
+    out->r = (flags & 0x1000 ? &state->reg[3] : in)->r;
+    out->g = (flags & 0x1000 ? &state->reg[3] : in)->g;
+    out->b = (flags & 0x1000 ? &state->reg[3] : in)->b;
+    out->a = (flags & 0x1000 ? &state->reg[3] : in)->a;
     if(flags & 0x2000) {
-        tmpMul.r = out->r * ((T8039C5B4_state *)state)->f70;
-        tmpMul.g = out->g * ((T8039C5B4_state *)state)->f74;
-        tmpMul.b = out->b * ((T8039C5B4_state *)state)->f78;
-        tmpMul.a = out->a * ((T8039C5B4_state *)state)->f7C;
+        tmpMul.r = out->r * state->reg[7].r;
+        tmpMul.g = out->g * state->reg[7].g;
+        tmpMul.b = out->b * state->reg[7].b;
+        tmpMul.a = out->a * state->reg[7].a;
         mul = tmpMul;
         out->r=mul.r; out->g=mul.g; out->b=mul.b; out->a=mul.a;
     }
     if(flags & 0x4000) {
-        tmpAdd.r = out->r + ((T8039C5B4_state *)state)->fB0;
-        tmpAdd.g = out->g + ((T8039C5B4_state *)state)->fB4;
-        tmpAdd.b = out->b + ((T8039C5B4_state *)state)->fB8;
-        tmpAdd.a = out->a + ((T8039C5B4_state *)state)->fBC;
+        tmpAdd.r = out->r + state->reg[11].r;
+        tmpAdd.g = out->g + state->reg[11].g;
+        tmpAdd.b = out->b + state->reg[11].b;
+        tmpAdd.a = out->a + state->reg[11].a;
         add = tmpAdd;
         out->r=add.r; out->g=add.g; out->b=add.b; out->a=add.a;
     }

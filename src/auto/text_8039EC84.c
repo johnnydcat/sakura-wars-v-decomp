@@ -1,14 +1,8 @@
 /* Functions from 0x8039EC84 to 0x8039F0B8, a part of text_8039B950.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8039ECE0: first parameter of fn_8039ECE0 */
-#define S8039ECE0_MEMBERS \
-    u8 p0[0x1]; \
-    u8 f1; \
-    s8 f2; \
-    u8 p3[0x9]; \
-    u16 *fC;
-typedef struct S8039ECE0 { S8039ECE0_MEMBERS } S8039ECE0;
+/* const_void_8039EC84: first parameter of fn_8039ECE0 */
+typedef struct const_void_8039EC84 { u8 p0[0x1]; u8 f1; s8 f2; u8 p3[0x9]; union { u8 *fC; u16 *fC_1; }; } const_void_8039EC84;
 
 typedef struct AnimTrack8039EF84 { u64 bits; s32 *curves; f32 *values; } AnimTrack8039EF84;
 
@@ -34,11 +28,7 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-typedef struct const_void_8039EC84 {
-    u8 p0[0xC];
-    u8 *fC;
-} const_void_8039EC84;
-f32 fn_8039ECE0(const S8039ECE0 *arg0, s32 arg1) {
+f32 fn_8039ECE0(const const_void_8039EC84 *arg0, s32 arg1) {
     u16 raw;
     f32 fv;
     union {
@@ -51,18 +41,18 @@ f32 fn_8039ECE0(const S8039ECE0 *arg0, s32 arg1) {
     type = arg0->f1;
     switch (type) {
     case 2:
-        raw = arg0->fC[arg1];
+        raw = arg0->fC_1[arg1];
         v = (u16) __lhbrx(&raw, 0);
         if (v & 0x8000) {
             v |= 0xFFFF8000;
         }
         break;
     case 1:
-        fv = ((f32 *)(arg0)->fC)[arg1];
+        fv = ((f32 *)arg0->fC)[arg1];
         out.i = __lwbrx(&fv, 0);
         return out.f;
     case 3:
-        v = ((const_void_8039EC84 *)arg0)->fC[arg1];
+        v = arg0->fC[arg1];
         if (v & 0x80) {
             v |= 0xFFFFFF80;
         }
@@ -88,7 +78,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  u32 count,table;
  u32 rawTable=arg0->f8;
  s32 index;
- S8039ECE0 *obj = (S8039ECE0 *)arg0;
+ const_void_8039EC84 *obj = (const_void_8039EC84 *)arg0;
  raw0=rawTable;
  arg1=input;
  if(__lwbrx(&raw0,0)==0) {

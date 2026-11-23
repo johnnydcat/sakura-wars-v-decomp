@@ -2,17 +2,11 @@
 #include "common.h"
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S_SetScaledVec80047B9C_80047A64: first parameter of SetScaledVec80047B9C */
-#define S_SetScaledVec80047B9C_80047A64_MEMBERS \
-    u8 p0[0x30]; \
-    f32 f30;
-typedef struct S_SetScaledVec80047B9C_80047A64 { S_SetScaledVec80047B9C_80047A64_MEMBERS } S_SetScaledVec80047B9C_80047A64;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_SetScaledVec80047B9C_src T_SetScaledVec80047B9C_src;
-#define T_SetScaledVec80047B9C_src_MEMBERS \
-    u8 p0[0xC]; \
+/* ScaleData8004: what Obj803E61F8.f2C points to (big-endian file data) */
+typedef struct ScaleData8004 {
+    f32 scale[3];
     u32 fC;
-struct T_SetScaledVec80047B9C_src { T_SetScaledVec80047B9C_src_MEMBERS };
+} ScaleData8004;
 extern void *lbl_803E61F8[16];
 
 extern s32 lbl_8056FDA0;
@@ -39,7 +33,7 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w;
 }
 
-static inline void SetScaledVec80047B9C(S_SetScaledVec80047B9C_80047A64 *self, f32 *src, f32 t) {
+static inline void SetScaledVec80047B9C(Obj803E61F8 *self, f32 *src, f32 t) {
 
 SetVec4_80046DF0(&self->f30,t*SwapF32Pair_8005F35C(src)+1.0f,t*SwapF32Pair_8005F35C(src+1)+1.0f,t*SwapF32Pair_8005F35C(src+2)+1.0f,1.0f);
 }
@@ -121,9 +115,11 @@ void fn_80047B9C(Obj803E61F8 *arg0) {
 f32 fn_80022DB8(void *,u32);
 u32 raw;
 f32 t;
-raw=((T_SetScaledVec80047B9C_src *)arg0->f2C)->fC;
+ScaleData8004 *data;
+data=arg0->f2C;
+raw=data->fC;
 t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
-SetScaledVec80047B9C((S_SetScaledVec80047B9C_80047A64 *)arg0,arg0->f2C,t);
+SetScaledVec80047B9C(arg0,arg0->f2C,t);
 }
 
 void fn_80047C50(Obj803E61F8 *arg0) {

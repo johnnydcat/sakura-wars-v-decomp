@@ -5,15 +5,16 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80023DD8_0 { u8 p0[0x20]; s32 f20; } Vfn_80023DD8_0;
 typedef struct Vfn_80023D54_0 { u8 p0[0x1C]; s32 f1C; } Vfn_80023D54_0;
 typedef struct Vfn_800238DC_arg0 { u8 p0[0x8]; s32 f8; s32 fC; } Vfn_800238DC_arg0;
 typedef struct Vfn_8002359C_arg0 { f32 f0; f32 f4; } Vfn_8002359C_arg0;
 /* S80023640: first parameter of fn_80023640 */
-#define S80023640_MEMBERS \
-    u8 p0[0x3C]; \
+typedef struct S80023640 {
+    u8 p0[0x3C];
     s32 f3C;
-typedef struct S80023640 { S80023640_MEMBERS } S80023640;
+    u8 p40[0x4];
+    void **f44;
+} S80023640;
 /* S80023BB0: first parameter of fn_80023BB0 */
 #define S80023BB0_MEMBERS \
     u32 f0; \
@@ -158,14 +159,14 @@ step=farg0/((f32 (*)(s32))fn_80381588)(arg2-1);
 t=0.0f;
 p=(unsigned char *)buf;
 for(i=0;i<arg2;p+=16,i++) { fn_8037EAF8(arg0,p,t); t+=step; }
-ctx=(S80362BB0 *)(void*)lbl_805709A0;
+ctx=lbl_805709A0;
 old=ctx->f120->f20;
 fn_80362BB0(ctx);
 ctx->f120->f20=arg3;
-if(arg1) { fn_80362950((void*)lbl_805709A0); fn_8036298C((void*)lbl_805709A0,(void*)arg1); }
+if(arg1) { fn_80362950((void*)lbl_805709A0); fn_8036298C((void*)lbl_805709A0,arg1); }
 fn_80362440(buf,arg2,0);
 if(arg1) fn_80362968((void*)lbl_805709A0);
-restore=(S80362BB0 *)(void*)lbl_805709A0;
+restore=lbl_805709A0;
 fn_80362BB0(restore);
 restore->f120->f20=old;
 fn_8000D82C((s32)buf);
@@ -219,9 +220,9 @@ extern S80362BB0 *lbl_805709A0;
 
 f32 spC; f32 sp8; f32 temp_f31; f32 var_f30;
 u32 var_r3; u32 var_r3_2;
-if (arg0->f3C>0) var_r3=fn_803983B8((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3=0;
+if (arg0->f3C>0) var_r3=fn_803983B8((u8*)*arg0->f44+0x68); else var_r3=0;
 temp_f31=fn_80381588(var_r3);
-if (arg0->f3C>0) var_r3_2=fn_803983C0((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3_2=0;
+if (arg0->f3C>0) var_r3_2=fn_803983C0((u8*)*arg0->f44+0x68); else var_r3_2=0;
 var_f30=fn_80381588(var_r3_2);
 if(fn_80372FFC()==0) var_f30*=2.0f;
 fn_8036ED10(lbl_805709A0->f28,&spC,&sp8);
@@ -339,7 +340,7 @@ if(arg1) {
 slot=(T_fn_80023A38_slot *)((u8*)arg0+(arg2()%5)*4);
 p=slot->f8;
 if(!p) {
-node=(T_fn_80023A38_slot_f8 *)(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
+node=(T_fn_80023A38_slot_f8 *)fn_8037D2CC(lbl_8056FDA0,12,0);
 slot->f8=node;
 if(node) {
 node->f0=arg1;
@@ -351,7 +352,7 @@ while(p->f8) {
 if(p->f4==arg2()) goto failure;
 p=p->f8;
 }
-node=(T_fn_80023A38_slot_f8 *)(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
+node=(T_fn_80023A38_slot_f8 *)fn_8037D2CC(lbl_8056FDA0,12,0);
 p->f8=node;
 if(node) {
 node->f0=arg1;
@@ -391,7 +392,7 @@ void *fn_80023BB0(S80023BB0 *arg0) {
     
     u32 version, report, swapped, chunkOffset, offset;
     u16 flags;
-    void *chunk;
+    T_fn_80023BB0_chunk *chunk;
 
     if (!arg0) {
         fn_80379EB8(lbl_803B7A18);
@@ -416,12 +417,12 @@ void *fn_80023BB0(S80023BB0 *arg0) {
             goto fail;
         }
         offset = arg0->f18;
-        chunk = (u8 *) arg0 + ABDA_SWAP32(offset);
-        if (((T_fn_80023BB0_chunk *)chunk)->f0 != 0x504F4630) {
+        chunk = (T_fn_80023BB0_chunk *)((u8 *) arg0 + ABDA_SWAP32(offset));
+        if (chunk->f0 != 0x504F4630) {
             fn_80379EB8(lbl_803B7A18 + 0xC1);
             goto fail;
         }
-        chunkOffset = ((T_fn_80023BB0_chunk *)chunk)->f8;
+        chunkOffset = chunk->f8;
         fn_803767E8((s32) arg0, (u8 *) chunk + ABDA_SWAP32(chunkOffset));
         arg0->fC = ABDA_SWAP16(ABDA_SWAP16(arg0->fC) | 0x100);
     }
@@ -466,7 +467,7 @@ s32 fn_80023DD8(S80023D54 *arg0, u32 arg1) {
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return 0;
     }
-    val = ((Vfn_80023DD8_0 *)((u8 *) arg0 + arg1 * 8))->f20;
+    val = ((S80362BB0 *)((u8 *) arg0 + arg1 * 8))->f20;
     return __lwbrx(&val, 0);
 }
 

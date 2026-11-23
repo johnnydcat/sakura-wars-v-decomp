@@ -7,31 +7,6 @@
     u8 p0[0x8]; \
     s32 f8;
 typedef struct T801F99C4_obj { T801F99C4_obj_MEMBERS } T801F99C4_obj;
-/* T801F9B74_obj: object behind fn_801F9B74:obj (inferred from its accesses, s51) */
-#define T801F9B74_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801F9B74_obj { T801F9B74_obj_MEMBERS } T801F9B74_obj;
-/* T801F9F5C_obj: object behind fn_801F9F5C:obj (inferred from its accesses, s51) */
-#define T801F9F5C_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801F9F5C_obj { T801F9F5C_obj_MEMBERS } T801F9F5C_obj;
-/* T801FA0A0_obj: object behind fn_801FA0A0:obj (inferred from its accesses, s51) */
-#define T801FA0A0_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801FA0A0_obj { T801FA0A0_obj_MEMBERS } T801FA0A0_obj;
-/* T801FA234_obj: object behind fn_801FA234:obj (inferred from its accesses, s51) */
-#define T801FA234_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801FA234_obj { T801FA234_obj_MEMBERS } T801FA234_obj;
-/* T801FA65C_obj: object behind fn_801FA65C:obj (inferred from its accesses, s51) */
-#define T801FA65C_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801FA65C_obj { T801FA65C_obj_MEMBERS } T801FA65C_obj;
 /* T801FAA30_temp_r3: object behind fn_801FAA30:temp_r3 (inferred from its accesses, s51) */
 typedef struct T801FAA30_temp_r3 {
     void *f0;
@@ -45,21 +20,16 @@ typedef struct T801FAA30_temp_r3 {
     u8 p2B4[0xC];
     s32 f2C0;
 } T801FAA30_temp_r3;
-/* T801FAACC_obj: object behind fn_801FAACC:obj (inferred from its accesses, s51) */
-#define T801FAACC_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-typedef struct T801FAACC_obj { T801FAACC_obj_MEMBERS } T801FAACC_obj;
 /* S801F99C4: first parameter of fn_801F99C4, fn_801F9B74, fn_801F9CEC, fn_801F9DA8, fn_801F9E18, fn_801F9ED4, fn_801F9F5C, fn_801FA0A0, fn_801FA234, fn_801FA3A0, fn_801FA428, fn_801FA4B0, fn_801FA65C, fn_801FA88C, fn_801FA914 */
 typedef struct S801F99C4 {
     u8 p0[0x10];
     s32 f10;
     union { s32 f14; f32 f14_1; };
-    T801FA65C_obj *f18;
+    T801F99C4_obj *f18;
     u8 p1C[0x8];
     s32 f24;
     union { s32 f28; f32 f28_1; };
-    T801FA65C_obj *f2C;
+    T801F99C4_obj *f2C;
     u8 p30[0x8];
     s32 f38;
     union { s32 f3C; f32 f3C_1; };
@@ -77,58 +47,27 @@ typedef struct S801F99C4 {
     s32 f2C0;
 typedef struct Obj80409B3C { Obj80409B3C_MEMBERS } Obj80409B3C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_801F9CEC_obj T_fn_801F9CEC_obj;
-typedef struct T_fn_801F9DA8_obj T_fn_801F9DA8_obj;
-typedef struct T_fn_801F9E18_obj T_fn_801F9E18_obj;
-typedef struct T_fn_801F9ED4_obj T_fn_801F9ED4_obj;
-typedef struct T_fn_801F9F5C_p T_fn_801F9F5C_p;
-typedef struct T_fn_801FA3A0_obj T_fn_801FA3A0_obj;
-typedef struct T_fn_801FA428_obj T_fn_801FA428_obj;
-typedef struct T_fn_801FA4B0_obj T_fn_801FA4B0_obj;
-typedef struct T_fn_801FA88C_obj T_fn_801FA88C_obj;
-typedef struct T_fn_801FA914_obj T_fn_801FA914_obj;
-#define T_fn_801F9CEC_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801F9CEC_obj { T_fn_801F9CEC_obj_MEMBERS };
-#define T_fn_801F9DA8_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801F9DA8_obj { T_fn_801F9DA8_obj_MEMBERS };
-#define T_fn_801F9E18_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801F9E18_obj { T_fn_801F9E18_obj_MEMBERS };
-#define T_fn_801F9ED4_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801F9ED4_obj { T_fn_801F9ED4_obj_MEMBERS };
-typedef struct T_fn_801F9F5C_p {
+/* the 0x24-byte records returned by fn_801E6A6C (record k's id at +0xC); MoveTable801E = record 0 + the next ones */
+typedef struct MoveRec801E {
+    u8 p0[0xC];
+    s32 id;
+    u8 p10[0x14];
+} MoveRec801E;
+typedef struct MoveTable801E {
     u8 p0[0x24];
-    u8 f24[0xC];
-    s32 f30;
-} T_fn_801F9F5C_p;
-#define T_fn_801FA3A0_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801FA3A0_obj { T_fn_801FA3A0_obj_MEMBERS };
-#define T_fn_801FA428_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801FA428_obj { T_fn_801FA428_obj_MEMBERS };
-#define T_fn_801FA4B0_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801FA4B0_obj { T_fn_801FA4B0_obj_MEMBERS };
-#define T_fn_801FA88C_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801FA88C_obj { T_fn_801FA88C_obj_MEMBERS };
-#define T_fn_801FA914_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_801FA914_obj { T_fn_801FA914_obj_MEMBERS };
-extern void *lbl_80409770[0xEE];  /* defined below with the file's .data */
+    MoveRec801E next[3];
+} MoveTable801E;
+typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+/* one script command of the table: id, argument count, handler (pointer to member function, filled by
+   fn_801FABD8), name */
+typedef struct ScriptCmd801F {
+    u32 id;
+    u32 argc;
+    PtmfConst handler;
+    const char *name;
+    u32 f18;
+} ScriptCmd801F;
+extern ScriptCmd801F lbl_80409770[34];  /* defined below with the file's .data */
 extern void *lbl_80409B3C[0x7];
 
 typedef struct {
@@ -236,7 +175,7 @@ M2C_UNK fn_8009AE54(s32,Variant*);
 M2C_UNK fn_8037D0E8(void*,M2C_UNK);
 Variant v,v2;
 s32 p,a,b,type,count;
-void *target; T801F9B74_obj *obj;
+void *target; T801F99C4_obj *obj;
 p=fn_80095D1C(0x1014);
 type=arg0->f24;
 if(type==0) a=arg0->f14;
@@ -271,7 +210,7 @@ void fn_801F9CEC(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801F9CEC_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
     s32 value;
     s32 param;
@@ -306,7 +245,7 @@ void fn_801F9DA8(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801F9DA8_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
 
     v.obj = NULL;
@@ -332,7 +271,7 @@ void fn_801F9E18(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801F9E18_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
     s32 value;
     s32 param;
@@ -369,7 +308,7 @@ void fn_801F9ED4(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801F9ED4_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
 
     fn_80095D1C(0x1014);
@@ -399,16 +338,16 @@ void fn_801F9F5C(S801F99C4 *arg0) {
     M2C_UNK fn_8037D0E8(void *,M2C_UNK);
     Variant found;
     Variant v;
-    T_fn_801F9F5C_p *p;
+    MoveTable801E *p;
     s32 i;
     s32 a, count;
-    T801F9F5C_obj *obj;
-    p=(T_fn_801F9F5C_p *)fn_801E6A6C(fn_80095D1C(0x1014));
-    for(i=0;i<3;i++,p=(T_fn_801F9F5C_p *)p->f24) {
+    T801F99C4_obj *obj;
+    p=(MoveTable801E *)fn_801E6A6C(fn_80095D1C(0x1014));
+    for(i=0;i<3;i++,p=(MoveTable801E *)p->next) {
         if(arg0->f24==0) a=arg0->f14;
         else if(arg0->f24==1) a=(s32)arg0->f14_1;
         else a=0;
-        if(p->f30==a) {
+        if(p->next[0].id==a) {
             found.obj=NULL; found.value.i=i; found.type=0;
             arg0->f2BC|=0x80;
             fn_8009AE54((s32)(arg0->f29C),&found);
@@ -436,15 +375,11 @@ void fn_801F9F5C(S801F99C4 *arg0) {
 }
 #pragma global_optimizer reset
 
-typedef struct V_fn_801FA0A0_p_value_0x24 {
-    u8 p0[0x30];
-    s32 f30;
-} V_fn_801FA0A0_p_value_0x24;
 void fn_801FA0A0(S801F99C4 *arg0) {
 s32 fn_80095D1C(s32); u8 *fn_801E6A6C(s32);
 M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
-Variant v,v2; T801FA0A0_obj *obj; u8 *p; s32 type; s32 value,count;
-p=fn_801E6A6C(fn_80095D1C(0x1014));
+Variant v,v2; T801F99C4_obj *obj; MoveTable801E *p; s32 type; s32 value,count;
+p=(MoveTable801E *)fn_801E6A6C(fn_80095D1C(0x1014));
 type=arg0->f24;
 if(type==0)value=arg0->f14;
 else if(type==1)value=(s32)arg0->f14_1;
@@ -457,7 +392,7 @@ if(value>=3)goto invalid;
 if(type==0)value=arg0->f14;
 else if(type==1)value=(s32)arg0->f14_1;
 else value=0;
-v.value.i=((V_fn_801FA0A0_p_value_0x24 *)(p+value*0x24))->f30;v.obj=NULL;v.type=0;
+v.value.i=p->next[value].id;v.obj=NULL;v.type=0;
 arg0->f2BC|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&v);
 if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)fn_8037D0E8(obj,0);}}
@@ -476,7 +411,7 @@ void fn_801FA234(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v, v2;
-    T801FA234_obj *obj;
+    T801F99C4_obj *obj;
     Obj80408900 *p;
     void *q;
     s32 value;
@@ -541,7 +476,7 @@ void fn_801FA3A0(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801FA3A0_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
 
     fn_80095D1C(0x1013);
@@ -569,7 +504,7 @@ void fn_801FA428(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801FA428_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
 
     fn_80095D1C(0x1013);
@@ -602,7 +537,7 @@ void fn_801E0EC4(s32,s32);
 M2C_UNK fn_8009AE54(s32, Variant *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 Variant v;
-T_fn_801FA4B0_obj *obj;
+T801F99C4_obj *obj;
 s32 count, value, type;
 s32 p = fn_80095D1C(0x1013);
 switch (arg0->f2C0) {
@@ -648,7 +583,7 @@ s32 fn_801E9BBC(s32);
 M2C_UNK fn_8009AE54(s32,Variant *);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 Variant a,b;
-T801FA65C_obj *obj;
+T801F99C4_obj *obj;
 s32 count,value,type;
 s32 p=fn_80095D1C(0x1014);
 if(arg0->f10<1) {
@@ -700,7 +635,7 @@ void fn_801FA88C(S801F99C4 *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
-    T_fn_801FA88C_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
 
     fn_80095D1C(0x1014);
@@ -728,7 +663,7 @@ void fn_801FA914(S801F99C4 *arg0) {
     M2C_UNK fn_8037D0E8(void *,M2C_UNK);
     Variant v;
     s32 handle, a, type, count;
-    T_fn_801FA914_obj *obj;
+    T801F99C4_obj *obj;
     handle=fn_80095D1C(0x1014);
     type=arg0->f24;
     if(type==0) a=arg0->f14;
@@ -793,7 +728,7 @@ void *fn_801FAACC(Obj *arg0, s32 arg1) {
     void fn_8000D810();
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK fn_80007508();
-    T801FAACC_obj *obj;
+    T801F99C4_obj *obj;
     s32 count;
     void **temp;
 
@@ -845,46 +780,80 @@ void *fn_801FAB98(void *arg0, s32 arg1) {
 extern void fn_8009C750();
 extern void fn_8009CB30();
 
-extern u8 lbl_803C8AF8[];
-extern u8 lbl_803C8B04[];
-extern u8 lbl_803C8B10[];
-extern u8 lbl_803C8B20[];
-extern u8 lbl_803C8B2C[];
-extern u8 lbl_803C8B38[];
-extern u8 lbl_803C8B44[];
-extern u8 lbl_803C8B50[];
-extern u8 lbl_803C8B60[];
-extern u8 lbl_803C8B74[];
-extern u8 lbl_803C8B80[];
-extern u8 lbl_803C8B90[];
-extern u8 lbl_803C8B9C[];
-extern u8 lbl_803C8BA8[];
-extern u8 lbl_803C8BB8[];
-extern u8 lbl_803C8BC4[];
-extern u8 lbl_803C8BD0[];
-extern u8 lbl_803C8BDC[];
-extern u8 lbl_803C8BEC[];
-extern u8 lbl_803C8C00[];
-extern u8 lbl_803C8C10[];
-extern u8 lbl_803C8C20[];
-extern u8 lbl_803C8C30[];
-extern u8 lbl_803C8C3C[];
-extern u8 lbl_803C8C4C[];
-extern u8 lbl_803C8C58[];
-extern u8 lbl_803C8C68[];
-extern u8 lbl_803C8C74[];
-extern u8 lbl_803C8C88[];
-extern u8 lbl_803C8C98[];
-extern u8 lbl_803C8CA4[];
+extern char lbl_803C8AF8[];
+extern char lbl_803C8B04[];
+extern char lbl_803C8B10[];
+extern char lbl_803C8B20[];
+extern char lbl_803C8B2C[];
+extern char lbl_803C8B38[];
+extern char lbl_803C8B44[];
+extern char lbl_803C8B50[];
+extern char lbl_803C8B60[];
+extern char lbl_803C8B74[];
+extern char lbl_803C8B80[];
+extern char lbl_803C8B90[];
+extern char lbl_803C8B9C[];
+extern char lbl_803C8BA8[];
+extern char lbl_803C8BB8[];
+extern char lbl_803C8BC4[];
+extern char lbl_803C8BD0[];
+extern char lbl_803C8BDC[];
+extern char lbl_803C8BEC[];
+extern char lbl_803C8C00[];
+extern char lbl_803C8C10[];
+extern char lbl_803C8C20[];
+extern char lbl_803C8C30[];
+extern char lbl_803C8C3C[];
+extern char lbl_803C8C4C[];
+extern char lbl_803C8C58[];
+extern char lbl_803C8C68[];
+extern char lbl_803C8C74[];
+extern char lbl_803C8C88[];
+extern char lbl_803C8C98[];
+extern char lbl_803C8CA4[];
 
 /* fn_801FABD8 is the static initialiser (.ctors) of its file: it fills the pointer-to-member fields of the table ((u8 *)lbl_80409770)
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x80409770, as the game has it; mwcc reaches it all from one base, so it is defined here. */
-typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 const char lbl_805745B8[8] = "MvReady";  /* 0x805745B8 */
 const char lbl_805745C0[8] = "MvStart";  /* 0x805745C0 */
 
-void *lbl_80409770[0xEE] = { (void *)0x30010000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_805745B8, (void *)0x00000000, (void *)0x30020800, (void *)0x00000007, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8AF8, (void *)0x00000000, (void *)0x30030000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_805745C0, (void *)0x00000000, (void *)0x30040000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B04, (void *)0x00000000, (void *)0x30050000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B10, (void *)0x00000000, (void *)0x30060000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B20, (void *)0x00000000, (void *)0x30070000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B2C, (void *)0x00000000, (void *)0x30080000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B38, (void *)0x00000000, (void *)0x30090000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B44, (void *)0x00000000, (void *)0x300A0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B50, (void *)0x00000000, (void *)0x300B0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B60, (void *)0x00000000, (void *)0x300C0800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B74, (void *)0x00000000, (void *)0x300D0000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B80, (void *)0x00000000, (void *)0x300E0800, (void *)0x00000007, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B90, (void *)0x00000000, (void *)0x300F0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8B9C, (void *)0x00000000, (void *)0x30100800, (void *)0x00000004, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8BA8, (void *)0x00000000, (void *)0x30110000, (void *)0x00000003, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8BB8, (void *)0x00000000, (void *)0x30120000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8BC4, (void *)0x00000000, (void *)0x30130000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8BD0, (void *)0x00000000, (void *)0x30140000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8BDC, (void *)0x00000000, (void *)0x30150000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8BEC, (void *)0x00000000, (void *)0x30160000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C00, (void *)0x00000000, (void *)0x30170000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C10, (void *)0x00000000, (void *)0x30180000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C20, (void *)0x00000000, (void *)0x30190000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C30, (void *)0x00000000, (void *)0x301A0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C3C, (void *)0x00000000, (void *)0x301B0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C4C, (void *)0x00000000, (void *)0x301C0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C58, (void *)0x00000000, (void *)0x301D0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C68, (void *)0x00000000, (void *)0x301E0000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C74, (void *)0x00000000, (void *)0x301F0800, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C88, (void *)0x00000000, (void *)0x30200000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8C98, (void *)0x00000000, (void *)0x30210000, (void *)0x00000002, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803C8CA4, (void *)0x00000000, (void *)0x7FFF0000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+ScriptCmd801F lbl_80409770[34] = {
+    { 0x30010000, 1, { 0, 0, 0 }, lbl_805745B8, 0 },
+    { 0x30020800, 7, { 0, 0, 0 }, lbl_803C8AF8, 0 },
+    { 0x30030000, 0, { 0, 0, 0 }, lbl_805745C0, 0 },
+    { 0x30040000, 0, { 0, 0, 0 }, lbl_803C8B04, 0 },
+    { 0x30050000, 0, { 0, 0, 0 }, lbl_803C8B10, 0 },
+    { 0x30060000, 0, { 0, 0, 0 }, lbl_803C8B20, 0 },
+    { 0x30070000, 1, { 0, 0, 0 }, lbl_803C8B2C, 0 },
+    { 0x30080000, 0, { 0, 0, 0 }, lbl_803C8B38, 0 },
+    { 0x30090000, 1, { 0, 0, 0 }, lbl_803C8B44, 0 },
+    { 0x300A0000, 1, { 0, 0, 0 }, lbl_803C8B50, 0 },
+    { 0x300B0000, 1, { 0, 0, 0 }, lbl_803C8B60, 0 },
+    { 0x300C0800, 2, { 0, 0, 0 }, lbl_803C8B74, 0 },
+    { 0x300D0000, 2, { 0, 0, 0 }, lbl_803C8B80, 0 },
+    { 0x300E0800, 7, { 0, 0, 0 }, lbl_803C8B90, 0 },
+    { 0x300F0000, 1, { 0, 0, 0 }, lbl_803C8B9C, 0 },
+    { 0x30100800, 4, { 0, 0, 0 }, lbl_803C8BA8, 0 },
+    { 0x30110000, 3, { 0, 0, 0 }, lbl_803C8BB8, 0 },
+    { 0x30120000, 2, { 0, 0, 0 }, lbl_803C8BC4, 0 },
+    { 0x30130000, 1, { 0, 0, 0 }, lbl_803C8BD0, 0 },
+    { 0x30140000, 1, { 0, 0, 0 }, lbl_803C8BDC, 0 },
+    { 0x30150000, 0, { 0, 0, 0 }, lbl_803C8BEC, 0 },
+    { 0x30160000, 1, { 0, 0, 0 }, lbl_803C8C00, 0 },
+    { 0x30170000, 0, { 0, 0, 0 }, lbl_803C8C10, 0 },
+    { 0x30180000, 1, { 0, 0, 0 }, lbl_803C8C20, 0 },
+    { 0x30190000, 1, { 0, 0, 0 }, lbl_803C8C30, 0 },
+    { 0x301A0000, 1, { 0, 0, 0 }, lbl_803C8C3C, 0 },
+    { 0x301B0000, 0, { 0, 0, 0 }, lbl_803C8C4C, 0 },
+    { 0x301C0000, 0, { 0, 0, 0 }, lbl_803C8C58, 0 },
+    { 0x301D0000, 1, { 0, 0, 0 }, lbl_803C8C68, 0 },
+    { 0x301E0000, 1, { 0, 0, 0 }, lbl_803C8C74, 0 },
+    { 0x301F0800, 2, { 0, 0, 0 }, lbl_803C8C88, 0 },
+    { 0x30200000, 0, { 0, 0, 0 }, lbl_803C8C98, 0 },
+    { 0x30210000, 2, { 0, 0, 0 }, lbl_803C8CA4, 0 },
+    { 0x7FFF0000, 0, { 0, 0, 0 }, 0, 0 },
+};
 void *lbl_80409B28[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801FAB98), (void *)((void (*)())fn_801FAA24), (void *)((void (*)())fn_801FAA30) };
 void *lbl_80409B3C[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)((void (*)())fn_801FAACC), (void *)fn_801FAAC0, (void *)fn_801FAABC, (void *)fn_8009C750, (void *)fn_8009CB30 };
 static PtmfConst lbl_80409770_ptmf3E8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801F8238 };
@@ -926,75 +895,75 @@ static PtmfConst lbl_80409770_ptmf568 = { 0x00000000, 0xFFFFFFFF, (u32)fn_801FA9
 #pragma pop
 
 void fn_801FABD8(void) {
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x8) = lbl_80409770_ptmf3E8;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x24) = lbl_80409770_ptmf3F4;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x40) = lbl_80409770_ptmf400;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x5C) = lbl_80409770_ptmf40C;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x78) = lbl_80409770_ptmf418;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x94) = lbl_80409770_ptmf424;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0xB0) = lbl_80409770_ptmf430;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0xCC) = lbl_80409770_ptmf43C;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0xE8) = lbl_80409770_ptmf448;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x104) = lbl_80409770_ptmf454;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x120) = lbl_80409770_ptmf460;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x13C) = lbl_80409770_ptmf46C;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x158) = lbl_80409770_ptmf478;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x174) = lbl_80409770_ptmf484;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x190) = lbl_80409770_ptmf490;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x1AC) = lbl_80409770_ptmf49C;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x1C8) = lbl_80409770_ptmf4A8;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x1E4) = lbl_80409770_ptmf4B4;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x200) = lbl_80409770_ptmf4C0;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x21C) = lbl_80409770_ptmf4CC;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x238) = lbl_80409770_ptmf4D8;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x254) = lbl_80409770_ptmf4E4;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x270) = lbl_80409770_ptmf4F0;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x28C) = lbl_80409770_ptmf4FC;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x2A8) = lbl_80409770_ptmf508;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x2C4) = lbl_80409770_ptmf514;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x2E0) = lbl_80409770_ptmf520;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x2FC) = lbl_80409770_ptmf52C;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x318) = lbl_80409770_ptmf538;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x334) = lbl_80409770_ptmf544;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x350) = lbl_80409770_ptmf550;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x36C) = lbl_80409770_ptmf55C;
-    *(PtmfConst *)(((u8 *)lbl_80409770) + 0x388) = lbl_80409770_ptmf568;
+    lbl_80409770[0].handler = lbl_80409770_ptmf3E8;
+    lbl_80409770[1].handler = lbl_80409770_ptmf3F4;
+    lbl_80409770[2].handler = lbl_80409770_ptmf400;
+    lbl_80409770[3].handler = lbl_80409770_ptmf40C;
+    lbl_80409770[4].handler = lbl_80409770_ptmf418;
+    lbl_80409770[5].handler = lbl_80409770_ptmf424;
+    lbl_80409770[6].handler = lbl_80409770_ptmf430;
+    lbl_80409770[7].handler = lbl_80409770_ptmf43C;
+    lbl_80409770[8].handler = lbl_80409770_ptmf448;
+    lbl_80409770[9].handler = lbl_80409770_ptmf454;
+    lbl_80409770[10].handler = lbl_80409770_ptmf460;
+    lbl_80409770[11].handler = lbl_80409770_ptmf46C;
+    lbl_80409770[12].handler = lbl_80409770_ptmf478;
+    lbl_80409770[13].handler = lbl_80409770_ptmf484;
+    lbl_80409770[14].handler = lbl_80409770_ptmf490;
+    lbl_80409770[15].handler = lbl_80409770_ptmf49C;
+    lbl_80409770[16].handler = lbl_80409770_ptmf4A8;
+    lbl_80409770[17].handler = lbl_80409770_ptmf4B4;
+    lbl_80409770[18].handler = lbl_80409770_ptmf4C0;
+    lbl_80409770[19].handler = lbl_80409770_ptmf4CC;
+    lbl_80409770[20].handler = lbl_80409770_ptmf4D8;
+    lbl_80409770[21].handler = lbl_80409770_ptmf4E4;
+    lbl_80409770[22].handler = lbl_80409770_ptmf4F0;
+    lbl_80409770[23].handler = lbl_80409770_ptmf4FC;
+    lbl_80409770[24].handler = lbl_80409770_ptmf508;
+    lbl_80409770[25].handler = lbl_80409770_ptmf514;
+    lbl_80409770[26].handler = lbl_80409770_ptmf520;
+    lbl_80409770[27].handler = lbl_80409770_ptmf52C;
+    lbl_80409770[28].handler = lbl_80409770_ptmf538;
+    lbl_80409770[29].handler = lbl_80409770_ptmf544;
+    lbl_80409770[30].handler = lbl_80409770_ptmf550;
+    lbl_80409770[31].handler = lbl_80409770_ptmf55C;
+    lbl_80409770[32].handler = lbl_80409770_ptmf568;
 }
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3170)(void) = (void (*)(void))fn_801FABD8;
 #pragma force_active reset
 
-__declspec(section ".rodata") u8 lbl_803C8AF8[12] = "MvReadyMove";
-__declspec(section ".rodata") u8 lbl_803C8B04[12] = "MvCheckExit";
-__declspec(section ".rodata") u8 lbl_803C8B10[15] = "MvCheckArrival";
-__declspec(section ".rodata") u8 lbl_803C8B20[10] = "MvSetExit";
-__declspec(section ".rodata") u8 lbl_803C8B2C[10] = "MvSetTime";
-__declspec(section ".rodata") u8 lbl_803C8B38[10] = "MvGetTime";
-__declspec(section ".rodata") u8 lbl_803C8B44[10] = "MvAddTime";
-__declspec(section ".rodata") u8 lbl_803C8B50[16] = "MvSetNextModule";
-__declspec(section ".rodata") u8 lbl_803C8B60[17] = "MvGetModuleCount";
-__declspec(section ".rodata") u8 lbl_803C8B74[10] = "MvSetArea";
-__declspec(section ".rodata") u8 lbl_803C8B80[15] = "MvSetPlaceFlag";
-__declspec(section ".rodata") u8 lbl_803C8B90[12] = "MvSetPuppet";
-__declspec(section ".rodata") u8 lbl_803C8B9C[12] = "MvDelPuppet";
-__declspec(section ".rodata") u8 lbl_803C8BA8[13] = "MvSetPupMode";
-__declspec(section ".rodata") u8 lbl_803C8BB8[12] = "MvSetPupPos";
-__declspec(section ".rodata") u8 lbl_803C8BC4[12] = "MvSetPupAng";
-__declspec(section ".rodata") u8 lbl_803C8BD0[10] = "MvLoadMap";
-__declspec(section ".rodata") u8 lbl_803C8BDC[14] = "MvSetTGSTimer";
-__declspec(section ".rodata") u8 lbl_803C8BEC[17] = "MvGetModulePlace";
-__declspec(section ".rodata") u8 lbl_803C8C00[13] = "MvSetNextBGM";
-__declspec(section ".rodata") u8 lbl_803C8C10[13] = "MvGetMapType";
-__declspec(section ".rodata") u8 lbl_803C8C20[14] = "MvGetPuppetID";
-__declspec(section ".rodata") u8 lbl_803C8C30[12] = "MvGetCharID";
-__declspec(section ".rodata") u8 lbl_803C8C3C[13] = "MvSetTagText";
-__declspec(section ".rodata") u8 lbl_803C8C4C[10] = "InitCTron";
-__declspec(section ".rodata") u8 lbl_803C8C58[13] = "ReleaseCTron";
-__declspec(section ".rodata") u8 lbl_803C8C68[9] = "SetCTron";
-__declspec(section ".rodata") u8 lbl_803C8C74[19] = "MvSetInstantModule";
-__declspec(section ".rodata") u8 lbl_803C8C88[15] = "PlayCTronCatch";
-__declspec(section ".rodata") u8 lbl_803C8C98[12] = "MvGetAreaID";
-__declspec(section ".rodata") u8 lbl_803C8CA4[17] = "MvSetLobbyPuppet";
+__declspec(section ".rodata") char lbl_803C8AF8[12] = "MvReadyMove";
+__declspec(section ".rodata") char lbl_803C8B04[12] = "MvCheckExit";
+__declspec(section ".rodata") char lbl_803C8B10[15] = "MvCheckArrival";
+__declspec(section ".rodata") char lbl_803C8B20[10] = "MvSetExit";
+__declspec(section ".rodata") char lbl_803C8B2C[10] = "MvSetTime";
+__declspec(section ".rodata") char lbl_803C8B38[10] = "MvGetTime";
+__declspec(section ".rodata") char lbl_803C8B44[10] = "MvAddTime";
+__declspec(section ".rodata") char lbl_803C8B50[16] = "MvSetNextModule";
+__declspec(section ".rodata") char lbl_803C8B60[17] = "MvGetModuleCount";
+__declspec(section ".rodata") char lbl_803C8B74[10] = "MvSetArea";
+__declspec(section ".rodata") char lbl_803C8B80[15] = "MvSetPlaceFlag";
+__declspec(section ".rodata") char lbl_803C8B90[12] = "MvSetPuppet";
+__declspec(section ".rodata") char lbl_803C8B9C[12] = "MvDelPuppet";
+__declspec(section ".rodata") char lbl_803C8BA8[13] = "MvSetPupMode";
+__declspec(section ".rodata") char lbl_803C8BB8[12] = "MvSetPupPos";
+__declspec(section ".rodata") char lbl_803C8BC4[12] = "MvSetPupAng";
+__declspec(section ".rodata") char lbl_803C8BD0[10] = "MvLoadMap";
+__declspec(section ".rodata") char lbl_803C8BDC[14] = "MvSetTGSTimer";
+__declspec(section ".rodata") char lbl_803C8BEC[17] = "MvGetModulePlace";
+__declspec(section ".rodata") char lbl_803C8C00[13] = "MvSetNextBGM";
+__declspec(section ".rodata") char lbl_803C8C10[13] = "MvGetMapType";
+__declspec(section ".rodata") char lbl_803C8C20[14] = "MvGetPuppetID";
+__declspec(section ".rodata") char lbl_803C8C30[12] = "MvGetCharID";
+__declspec(section ".rodata") char lbl_803C8C3C[13] = "MvSetTagText";
+__declspec(section ".rodata") char lbl_803C8C4C[10] = "InitCTron";
+__declspec(section ".rodata") char lbl_803C8C58[13] = "ReleaseCTron";
+__declspec(section ".rodata") char lbl_803C8C68[9] = "SetCTron";
+__declspec(section ".rodata") char lbl_803C8C74[19] = "MvSetInstantModule";
+__declspec(section ".rodata") char lbl_803C8C88[15] = "PlayCTronCatch";
+__declspec(section ".rodata") char lbl_803C8C98[12] = "MvGetAreaID";
+__declspec(section ".rodata") char lbl_803C8CA4[17] = "MvSetLobbyPuppet";
 
 const char lbl_803C8CB8[31] = "[AMV] Bad Call Move Part Ready";  /* 0x803C8CB8 */  /* no declaration in owner */

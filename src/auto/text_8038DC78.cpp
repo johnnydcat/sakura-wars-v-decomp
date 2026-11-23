@@ -20,18 +20,17 @@ typedef struct T_fn_8038DC78_data T_fn_8038DC78_data;
 typedef struct T_fn_8038DC78_p T_fn_8038DC78_p;
 typedef struct T_fn_8038DE88_data T_fn_8038DE88_data;
 typedef struct T_fn_8038DE88_base T_fn_8038DE88_base;
-typedef struct T_fn_8038DFD4_data T_fn_8038DFD4_data;
-#define T_fn_8038DC78_data_MEMBERS \
-    u32 f0; \
-    s16 f4; \
-    s16 f6; \
-    f32 f8; \
-    u8 *fC; \
-    u8 *f10; \
-    u8 p14[0x4]; \
-    u8 *f18; \
+typedef struct T_fn_8038DC78_data {
+    u32 f0;
+    s16 f4;
+    s16 f6;
+    union { f32 f8; u32 f8_1; };
+    u8 *fC;
+    u8 *f10;
+    u8 p14[0x4];
+    u8 *f18;
     u32 f1C;
-struct T_fn_8038DC78_data { T_fn_8038DC78_data_MEMBERS };
+} T_fn_8038DC78_data;
 #define T_fn_8038DC78_p_MEMBERS \
     u64 f0;
 struct T_fn_8038DC78_p { T_fn_8038DC78_p_MEMBERS };
@@ -47,18 +46,7 @@ struct T_fn_8038DE88_data { T_fn_8038DE88_data_MEMBERS };
     u8 p6[0xA]; \
     u8 *f10;
 struct T_fn_8038DE88_base { T_fn_8038DE88_base_MEMBERS };
-#define T_fn_8038DFD4_data_MEMBERS \
-    u8 p0[0x8]; \
-    f32 f8; \
-    u8 *fC; \
-    u16 *f10;
-struct T_fn_8038DFD4_data { T_fn_8038DFD4_data_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8038DC78_data_2 T_fn_8038DC78_data_2;
-#define T_fn_8038DC78_data_2_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_8038DC78_data_2 { T_fn_8038DC78_data_2_MEMBERS };
 
 static inline void ReverseElementDC78(void *value, u32 size) {
     u8 *p = (u8 *)value;
@@ -80,9 +68,6 @@ typedef struct T_fn_8038DC78_chunk {
     u16 fC;
 } T_fn_8038DC78_chunk;
 
-typedef struct T_fn_8038DC78_half {
-    u16 f0;
-} T_fn_8038DC78_half;
 s32 fn_8038DC78(S8038DC78 *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
@@ -106,7 +91,7 @@ w0=data->f0; data->f0=__lwbrx(&w0,0);
 if(!(chunk->fC&0x100)) fn_8039AFEC((u8 *)chunk,1);
 h0=data->f4; data->f4=__lhbrx(&h0,0);
 h1=data->f6; data->f6=__lhbrx(&h1,0);
-f=data->f8; ((T_fn_8038DC78_data_2 *)data)->f8=__lwbrx(&f,0);
+f=data->f8; data->f8_1=__lwbrx(&f,0);
 w1=data->f1C; data->f1C=__lwbrx(&w1,0);
 T_fn_8038DC78_p *p;
 union { u64 q; u32 w[2]; } value, r;
@@ -123,7 +108,7 @@ b=value.w[1];
 hi=__lwbrx(&b,0);
 r.w[0]=hi;
 p->f0=r.q;
-h2=((T_fn_8038DC78_half *)(data->f10+half))->f0; ((T_fn_8038DC78_half *)(data->f10+half))->f0=__lhbrx(&h2,0);
+{ u16 *hw=(u16 *)(data->f10+half); h2=*hw; *hw=__lhbrx(&h2,0); }
 }
 }
 s32 offset;
@@ -176,7 +161,7 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
  arg0[7]=one; arg0[8]=one; arg0[9]=one; arg0[10]=one;
  if(*flag & 2) fn_8039EBFC(arg0,src,0x30);
  else {
- fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, data->f8);
+ fn_8039EF84((void *)arg0, (void *)mat, arg4, data->f8);
  if(!(*flag & 0x1000)) fn_8039FBA4(arg0+4,arg0+4);
  }
  arg0+=12; mat+=16; flag++; src+=48; count--;
@@ -193,7 +178,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 
     f32 one;
     f32 zero;
-    T_fn_8038DFD4_data *data = (T_fn_8038DFD4_data *)(*arg2);
+    T_fn_8038DE88_data *data = (T_fn_8038DE88_data *)(*arg2);
     u8 *mat = data->fC + arg3 * 0x10;
     u16 *flag = data->f10 + arg3;
 
@@ -209,7 +194,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     arg0[8] = one;
     arg0[9] = one;
     arg0[10] = one;
-    fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, data->f8);
+    fn_8039EF84((void *)arg0, (void *)mat, arg4, data->f8);
     if (!(*flag & 0x1000)) {
         fn_8039FBA4(arg0 + 4, arg0 + 4);
     }

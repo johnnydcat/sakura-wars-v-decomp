@@ -33,7 +33,6 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
 
-extern void *lbl_8056FF88;
 
 s32 fn_801B3688(const void *, s32);
 
@@ -57,7 +56,6 @@ M2C_UNK fn_801BE340();
 
 void fn_801CBE8C(void *);
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 static inline void Actor_v18(Obj80406E20V *p, s32 arg) { p->m8019A3D0(arg); } 
 

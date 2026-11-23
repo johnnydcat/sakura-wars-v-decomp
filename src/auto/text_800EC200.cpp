@@ -398,7 +398,7 @@ s32 *chunk;
 if(arg0->f4&0x40000000) return;
 switch(arg0->f34) {
 case 0:
-p=(Obj803DFE00V *)arg0->f38;
+p=arg0->f38;
 if(p) {
 p->m800074F8();
 arg0->f38=0;
@@ -409,12 +409,12 @@ arg0->f38=p;
 if(!p) { fn_8000ED4C((char*)lbl_803BBC90); arg0->f34=0; return; }
 arg0->f34++;
 case 1:
-flags=((Obj803EC2F0 *)arg0->f38)->f4;
+flags=arg0->f38->f4;
 if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90+0x31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
 arg0->f34++;
 case 2:
-p=(Obj803DFE00V *)arg0->f54;
+p=arg0->f54;
 if(p) {
 p->m800074F8();
 arg0->f54=0;
@@ -425,8 +425,8 @@ arg0->f54=p;
 if(!p) { fn_8000ED4C((char*)lbl_803BBC90); arg0->f34=0; return; }
 arg0->f34++;
 case 3:
-p=(Obj803DFE00V *)arg0->f54;
-flags=((Obj803EC2F0 *)p)->f4;
+p=arg0->f54;
+flags=p->f4;
 if(flags&0x40000000) { fn_8000ED4C((char*)lbl_803BBC90+0x31); arg0->f34=0; return; }
 if(flags&0x80000000) return;
 arg0->f58=((s32 *)((Obj803EC2F0 *)p)->f48);

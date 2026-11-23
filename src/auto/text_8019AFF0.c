@@ -160,17 +160,17 @@ void fn_8019B254(void) {
     M2C_UNK fn_80362C34(s32);
     M2C_UNK fn_80369E98(s32, s32);
     M2C_UNK fn_80369EA0(s32, s32, s32);
-    extern s32 lbl_805709A0;
+    extern S80362C34 *lbl_805709A0;
     s32 i;
-    s32 p;
+    S80362C34 *p;
 
     p = lbl_805709A0;
-    fn_80362C34(p);
-    fn_80369E98(((S80362C34 *)p)->f180, 0);
+    fn_80362C34((s32)p);
+    fn_80369E98(p->f180, 0);
     for (i = 0; i < 8; i++) {
         p = lbl_805709A0;
-        fn_80362C34(p);
-        fn_80369EA0(((S80362C34 *)p)->f180, i, 0);
+        fn_80362C34((s32)p);
+        fn_80369EA0(p->f180, i, 0);
     }
 }
 
@@ -202,7 +202,7 @@ void fn_8019B310(void) {
     extern void *lbl_8056FF7C;
     extern s32 lbl_8056F518;
     extern s32 lbl_8056FF80;
-    extern s32 lbl_805709A0;
+    extern S80362C34 *lbl_805709A0;
     struct Quat b;
     struct Quat a;
     s32 obj;
@@ -213,7 +213,7 @@ void fn_8019B310(void) {
         fn_8001A974((s32) lbl_8056FF7C);
         if (lbl_8056FF80 == 2) {
             src = ((T_lbl_805709A0 *)lbl_805709A0)->f24;
-            obj = ((S80362C34_f180 *)((void *)((S80362C34 *)lbl_805709A0)->f180))->fC;
+            obj = ((S80362C34_f180 *)lbl_805709A0->f180)->fC;
             if (obj != 0 && src != 0) {
                 fn_803A1240(&a, src + 0xD0, src + 0xC0);
                 b = a;

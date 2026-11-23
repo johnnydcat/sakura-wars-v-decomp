@@ -29,10 +29,10 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
 struct T_80194D98_2 { T_80194D98_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC_2 T_lbl_8056FFBC_2;
-#define T_lbl_8056FFBC_2_MEMBERS \
-    u8 p0[0x50]; \
-    u8 *f50;
-struct T_lbl_8056FFBC_2 { T_lbl_8056FFBC_2_MEMBERS };
+typedef struct T_lbl_8056FFBC_2 {
+    u8 p0[0x50];
+    struct T80194D98_a *f50;
+} T_lbl_8056FFBC_2;
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
@@ -118,7 +118,7 @@ fn_801C02F0(arg0->f4C,5);
 p=(Obj80406E20 *)arg0->f4C;
 p->fA4|=4;
 index=fn_801C0B18(arg0->f4C);
-fn_801BFED8(arg0->f4C,((T80194D98_a *)lbl_8056FFBC->f50)->f220[index].f2);
+fn_801BFED8(arg0->f4C,lbl_8056FFBC->f50->f220[index].f2);
 if(!(arg0->f48&0x11)) {
 if(lbl_8056FF88) p=(Obj80406E20 *)(lbl_8056FF88->f9C); else p=(Obj80406E20 *)NULL;
 fn_801A0C20(p->f48,23,0,1,-1,0.0f);
@@ -150,8 +150,8 @@ void fn_80194F2C(Obj80405A08 *arg0) {
     s32 temp;
 
     fn_803ABC60();
-    if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)((s32)arg0->f4C), (long)0x14) != 0) {
-        temp = fn_801C113C((void *)((s32)arg0->f4C)) == 1;
+    if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)arg0->f4C, (long)0x14) != 0) {
+        temp = fn_801C113C((void *)arg0->f4C) == 1;
         if (temp == 0) {
             temp_r4 = arg0->f4C;
             if (((T_80194D98_2 *)temp_r4->f1A8)->f48 == 0) {

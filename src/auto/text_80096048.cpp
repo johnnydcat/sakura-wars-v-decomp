@@ -6,12 +6,11 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80096458_0 { u8 p0[0x4]; u32 f4; } Vfn_80096458_0;
 /* S80096314: first parameter of fn_80096314 */
-#define S80096314_MEMBERS \
-    u8 p0[0x34]; \
-    void *f34;
-typedef struct S80096314 { S80096314_MEMBERS } S80096314;
+typedef struct S80096314 {
+    u8 p0[0x34];
+    struct T_fn_80096314_p *f34;
+} S80096314;
 /* Obj803EACF8: vtable lbl_803EACF8 (auto/text_80096048.c); ctor/dtor fn_80096184, fn_800961F0; alloc size 0x3C; base Obj803DFE00 */
 #define Obj803EACF8_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -58,8 +57,8 @@ struct Obj : ObjBase {
 };
 
 typedef struct RefHolder {
-    u8 pad[0x34];
-    void *ref;
+    u8 p0[0x34];
+    T_fn_800960FC_obj *ref;
 } RefHolder;
 
 M2C_UNK fn_800179FC(void *, const char *, ...);
@@ -115,7 +114,7 @@ void *fn_800960FC(RefHolder *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (&arg0->ref != NULL) {
-            obj = (T_fn_800960FC_obj *)arg0->ref;
+            obj = arg0->ref;
             if (obj != NULL) {
                 if (--obj->f8 == 0) {
                     fn_8037D0E8(obj, 0);
@@ -184,7 +183,7 @@ void fn_8009625C(Obj803EACF8 *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3
 s32 fn_80096314(S80096314 *arg0, s32 arg1) {
     T_fn_80096314_p *p;
 
-    p = (T_fn_80096314_p *)arg0->f34;
+    p = arg0->f34;
     while (p != NULL) {
         if (p->f8 == arg1) {
             return p->f0;
@@ -201,7 +200,7 @@ void fn_80096344(Obj803EACF8 *arg0, s32 arg1) {
     while (e != 0) {
         if (e->id == arg1) {
             if (prev == 0) {
-                arg0->f34 = (AttachEntry *)e->next;
+                arg0->f34 = e->next;
             } else {
                 prev->next = e->next;
             }
@@ -239,7 +238,7 @@ void fn_80096458(Obj803EACF8 *arg0) {
         e = arg0->f34;
         while (e != 0) {
             next = e->next;
-            flags = ((Vfn_80096458_0 *)(e->obj))->f4;
+            flags = ((Obj803EAD30 *)(e->obj))->f4;
             if (flags & 0x80000000) {
                 return;
             }

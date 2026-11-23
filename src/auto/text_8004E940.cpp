@@ -32,10 +32,10 @@ typedef struct Obj803E66F8 {
 typedef struct Obj803E66F8_f2C_f0 Obj803E66F8_f2C_f0;
 typedef struct T_8004E940_1 T_8004E940_1;
 typedef struct T_8004E940_2 T_8004E940_2;
-#define Obj803E66F8_f2C_f0_MEMBERS \
-    u32 f0; \
-    u32 f4;
-struct Obj803E66F8_f2C_f0 { Obj803E66F8_f2C_f0_MEMBERS };
+struct Obj803E66F8_f2C_f0 {
+    u32 f0;                             /* entry count (big-endian) */
+    struct V_fn_8004EBD4_val__f4 *f4;   /* entries */
+};
 #define T_8004E940_1_MEMBERS \
     u8 p0[0x1C]; \
     struct T_8004E940_1 *f1C;
@@ -148,11 +148,11 @@ void *fn_8004E9D0(void *arg0, s32 arg1) {
 
 void fn_8004EA28(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8004E940(Obj803E66F8 *arg0, void *unused1, s32 unused2, s32 unused3);
-    void *ptr;
+    Obj803E66F8 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x38);
+    ptr = (Obj803E66F8 *)fn_8001BB14(0x38);
     if (ptr != NULL) {
-        fn_8004E940((Obj803E66F8 *)ptr, arg0, arg1, arg2);
+        fn_8004E940(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -205,20 +205,15 @@ typedef struct V_fn_8004EBD4_val {
     struct V_fn_8004EBD4_val__f4 *f4;
 } V_fn_8004EBD4_val;
 typedef struct V_fn_8004EBD4_val__f4 {
-    u32 f0;
+    V_fn_8004EBD4_val *f0;
 } V_fn_8004EBD4_val__f4;
-typedef struct V_fn_8004EBD4_arg0_f2C_f0__f4_off {
-    u32 f0;
-} V_fn_8004EBD4_arg0_f2C_f0__f4_off;
 void fn_8004EBD4(Obj803E66F8 *arg0, f32 farg0) {
     u32 raw;
     u32 flags;
-    u32 off;
     u32 count;
     u32 i;
-    u32 val;
+    V_fn_8004EBD4_val *val;
     VBase4Update *obj;
-    void (*fn)(void *, u32, f32);
     f32 scaled;
 
     flags = (u32)arg0->f0;
@@ -226,16 +221,14 @@ void fn_8004EBD4(Obj803E66F8 *arg0, f32 farg0) {
         return;
     }
     i = 0;
-    off = 0;
     scaled = arg0->f34 * farg0;
     raw = arg0->f2C->f0->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        val = ((V_fn_8004EBD4_arg0_f2C_f0__f4_off *)((u8 *) (arg0->f2C->f0)->f4 + off))->f0;
-        val = ((V_fn_8004EBD4_val *)val)->f4->f0;
+        val = arg0->f2C->f0->f4[i].f0;
+        val = val->f4->f0;
         obj = (VBase4Update *)arg0->f30;
-        obj->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
-        off += 4;
+        obj->v12( (((u32)val << 24) & 0xFF000000) | (((u32)val << 8) & 0xFF0000) | (((u32)val >> 8) & 0xFF00) | (((u32)val >> 24) & 0xFF), scaled);
         i += 1;
     }
 }

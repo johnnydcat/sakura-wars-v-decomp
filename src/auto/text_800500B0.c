@@ -1,8 +1,6 @@
 /* Functions from 0x800500B0 to 0x80050468, a part of text_8004F900.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_8005021C_0 { u8 p0[0x4]; void *f4; } Vfn_8005021C_0;
 /* Obj803E6838: vtable lbl_803E6838 (auto/text_800500B0.c); ctor/dtor fn_800500B0; alloc size 0x48 */
 #define Obj803E6838_MEMBERS \
     u32 f0; \
@@ -28,12 +26,6 @@ typedef struct Obj803E6838_f2C { Obj803E6838_f2C_MEMBERS } Obj803E6838_f2C;
     u8 p0[0x4]; \
     struct T_800500B0_1 **f4;
 typedef struct Obj803E6838_f2C_f4 { Obj803E6838_f2C_f4_MEMBERS } Obj803E6838_f2C_f4;
-/* S8005021C_key: pointer type inferred from use (tinf): fn_8005021C:key */
-#define S8005021C_key_MEMBERS \
-    f32 f0; \
-    u8 p4[0x8]; \
-    u32 fC;
-typedef struct S8005021C_key { S8005021C_key_MEMBERS } S8005021C_key;
 /* S800502AC_obj: pointer type inferred from use (tinf): fn_800502AC:obj */
 #define S800502AC_obj_MEMBERS \
     f32 f0; \
@@ -158,13 +150,13 @@ void fn_8005021C(Obj803E6838 *arg0) {
     f32 fn_80022DB8(void *, u32);
     u32 flags;
     u32 raw;
-    S8005021C_key *key;
+    S800502AC_obj *key;
 
     flags = arg0->f0;
     if ((flags & 0x40000000) || (flags & 0x08000000)) {
         return;
     }
-    key = ((Vfn_8005021C_0 *)(*arg0->f2C->f4->f4))->f4;
+    key = arg0->f2C->f4->f4[0]->f4;
     arg0->f3C = ReadSwapF32(&key->f0);
     raw = key->fC;
     arg0->f44 = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
@@ -184,7 +176,7 @@ void fn_800502AC(Obj803E6838 *arg0) {
     if (arg0->f30 < -1) {
         return;
     }
-    obj = ((Obj803E6838_f2C_f4 *)((void * *)arg0->f2C->f4))->f4[arg0->f34]->f4;
+    obj = arg0->f2C->f4->f4[arg0->f34]->f4;
     val = fn_80022DB8(arg0, ABDA_SWAP32(obj->fC));
     arg0->f40 = val;
     if (arg0->f44 <= arg0->f3C
@@ -203,7 +195,7 @@ void fn_800502AC(Obj803E6838 *arg0) {
             }
             arg0->f34 = 0;
         }
-        obj = ((Obj803E6838_f2C_f4 *)((void * *)arg0->f2C->f4))->f4[arg0->f34]->f4;
+        obj = arg0->f2C->f4->f4[arg0->f34]->f4;
         arg0->f3C += ReadSwapF32(&obj->f0);
     }
     arg0->f44 = arg0->f40;

@@ -58,7 +58,7 @@ s32 fn_8039099C(S8036FA80 *arg0, void *const *arg1, S8036FA80 *arg2, f32 t) {
     buf = (f32 *)fn_80382DEC(0x10);
     data = *arg1;
     mask = 0;
-    sw = (T_fn_8039099C_data_f14 *)data->f14;
+    sw = data->f14;
     word = 0;
     scale = data->f8;
     a = sw->f4;

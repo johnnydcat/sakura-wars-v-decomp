@@ -95,13 +95,15 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 void *fn_8001787C(s32);
 
-void *fn_800F1BF4(void *arg0) {
+/* T_fn_800F1BF4_arg0: what arg0 of fn_800F1BF4 points to */
+typedef struct T_fn_800F1BF4_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_800F1BF4_arg0;
+void *fn_800F1BF4(T_fn_800F1BF4_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
 
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F82C8);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F82C8) + 0x38;
-    *(s32 *)((char *)arg0 + 0x4CC) = 0;
+    arg0->f10 = ((u8 *)lbl_803F82C8);
+    arg0->f34 = &lbl_803F82C8[0xE];
+    arg0->f4CC = 0;
     return arg0;
 }
 

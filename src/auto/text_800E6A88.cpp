@@ -184,7 +184,8 @@ f32 fn_800E6D20(Obj803F7508 *arg0, s32 arg1) {
 }
 
 typedef struct T_fn_800E6D3C_p {
-    u8 pad0[0x98];
+    u8 p0[0x10];
+    u8 f10[0x88];
     s32 f98;
     s32 f9C;
     s32 fA0;
@@ -196,7 +197,7 @@ M2C_UNK fn_80094904(void *,s32,s32);
 void *fn_800E3D24(void *,void *,const char *,s32,void *,s32,s32,s32,s32,s32,s32,s32);
 s32 a,b;
 s32 offset;
-u8 *p;
+T_fn_800E6D3C_p *p;
 s32 i;
 void *obj;
 const s32 *t;
@@ -208,16 +209,16 @@ case 0:
 if(arg0->f34<1) arg0->f38=0;
 arg0->f318=arg0->f38;
 arg0->f94=0;
-p=(u8*)arg0; i=0; offset=0;
+p=(T_fn_800E6D3C_p *)arg0; i=0; offset=0;
 while((t=lbl_803BB958[arg0->f318]),i<t[1]) {
 entry=(const s8*)t[0]+offset;
-if(*(const s16*)entry<0) {((T_fn_800E6D3C_p *)p)->fA0=3;((T_fn_800E6D3C_p *)p)->f98=-1;((T_fn_800E6D3C_p *)p)->f9C=-1;}
+if(*(const s16*)entry<0) {p->fA0=3;p->f98=-1;p->f9C=-1;}
 else {
-if(fn_800E6C50(arg0,entry)) {((T_fn_800E6D3C_p *)p)->fA0=0;((T_fn_800E6D3C_p *)p)->f98=arg0->f94;((T_fn_800E6D3C_p *)p)->f9C=arg0->f94;}
-else {((T_fn_800E6D3C_p *)p)->fA0=2;((T_fn_800E6D3C_p *)p)->f98=-1;((T_fn_800E6D3C_p *)p)->f9C=-1;}
+if(fn_800E6C50(arg0,entry)) {p->fA0=0;p->f98=arg0->f94;p->f9C=arg0->f94;}
+else {p->fA0=2;p->f98=-1;p->f9C=-1;}
 arg0->f94++;
 }
-offset+=8;p+=16;i++;
+offset+=8;p = (T_fn_800E6D3C_p *)p->f10;i++;
 }
 obj=fn_8001787C(0x224);
 if(obj) {
@@ -258,7 +259,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
     void fn_8009429C(void *, s32 *);
     
     typedef struct { s16 a; s16 b; s16 c; s8 snd; s8 d; } Ent;
-    s32 obj121;
+    T800E6F10_obj121 *obj121;
     s32 obj120;
     s32 off;
     const u8 *rows;
@@ -269,7 +270,7 @@ void fn_800E6F10(Obj803F7508 *arg0) {
     s32 w;
     s32 snd;
 
-    obj121 = fn_80095D1C(0x121);
+    obj121 = (T800E6F10_obj121 *)(fn_80095D1C(0x121));
     obj120 = fn_80095D1C(0x120);
     switch (arg0->f58) {
     case 0:
@@ -301,47 +302,47 @@ void fn_800E6F10(Obj803F7508 *arg0) {
         arg0->f328 = v;
         if (w < 0) {
             sp20 = v;
-            fn_800943B0(obj121, 0x1211001, &sp20);
+            fn_800943B0((s32)obj121, 0x1211001, &sp20);
         } else {
             sp18 = w;
             sp1C = v;
-            fn_8009442C(obj121, 0x1211001, &sp1C, &sp18);
+            fn_8009442C((s32)obj121, 0x1211001, &sp1C, &sp18);
         }
         fn_800E6B74(arg0);
         fn_800E6C08(arg0);
         arg0->f58++;
         break;
     case 13:
-        if (((T800E6F10_obj121 *)obj121)->f4 & 0x80000000) break;
+        if (obj121->f4 & 0x80000000) break;
         if (((s32 (*)(void *))fn_800E6C2C)(arg0) != 0) break;
     case 20:
         arg0->f58 = 20;
         arg0->f4 &= ~0x8000;
         sp10 = fn_800E6D20(arg0, arg0->f328);
         sp14 = 0.0f;
-        fn_8009442C(obj121, 0x1211000, &sp14, &sp10);
+        fn_8009442C((s32)obj121, 0x1211000, &sp14, &sp10);
         arg0->f58++;
         break;
     case 21:
-        if (!(((T800E6F10_obj121 *)obj121)->f4 & 0x2000)) break;
+        if (!(obj121->f4 & 0x2000)) break;
         ((Obj803F72C0 *)arg0->f31C)->f18 |= 0x0EF08000;
         fn_80202258();
         arg0->f58++;
     case 22:
         if (fn_80092B6C(0, 0x41000) != 0) {
-            ((T800E6F10_obj121 *)obj121)->f4 |= 0x1000;
+            obj121->f4 |= 0x1000;
             arg0->f4 |= 0x8000;
             goto close;
         }
-        if (*(volatile u32 *)((u8 *)obj121 + 4) & 0x400) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-            ((T800E6F10_obj121 *)obj121)->f4 |= 0x1000;
+        if (*(volatile u32 *)&obj121->f4 & 0x400) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+            obj121->f4 |= 0x1000;
             goto close;
         }
         return;
     case 25:
     close:
         arg0->f58 = 25;
-        if (((T800E6F10_obj121 *)obj121)->f4 & 0x80000000) break;
+        if (obj121->f4 & 0x80000000) break;
         ((Obj803F72C0 *)arg0->f31C)->f18 &= 0xF10F7FFF;
         fn_8020226C();
         if (arg0->f324 >= 0) {

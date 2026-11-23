@@ -11,13 +11,14 @@
     f32 f3C;
 typedef struct S_SetColor_8002F978_8002F87C { S_SetColor_8002F978_8002F87C_MEMBERS } S_SetColor_8002F978_8002F87C;
 /* Obj803E5760: vtable lbl_803E5760 (auto/text_8002F87C.c); ctor/dtor fn_8002F87C; alloc size 0x40 */
-#define Obj803E5760_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x20]; \
-    s32 f28; \
+typedef struct Obj803E5760 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x20];
+    struct T_8002F87C_1 *f28;
     f32 *f2C;
-typedef struct Obj803E5760 { Obj803E5760_MEMBERS } Obj803E5760;
+    u8 f30[0x10];
+} Obj803E5760;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8002FA44_obj T_fn_8002FA44_obj;
 typedef struct T_8002F87C_1 T_8002F87C_1;
@@ -57,8 +58,8 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-static inline void LoadColor_8002F978(Obj803E5760 *self, f32 *p) {
-    SetColor_8002F978((S_SetColor_8002F978_8002F87C *)self, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]));
+static inline void LoadColor_8002F978(S_SetColor_8002F978_8002F87C *self, f32 *p) {
+    SetColor_8002F978(self, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]));
 }
 
 M2C_UNK fn_8001BB14(s32 arg0);
@@ -127,7 +128,7 @@ s32 fn_8002F970(void) {
 }
 
 void fn_8002F978(Obj803E5760 *arg0) {
-    LoadColor_8002F978(arg0, arg0->f2C);
+    LoadColor_8002F978((S_SetColor_8002F978_8002F87C *)arg0, arg0->f2C);
 }
 
 void fn_8002FA04(Obj803E5760 *arg0) {
@@ -149,11 +150,11 @@ void fn_8002FA44(Obj803E5760 *arg0) {
         raw = obj->f10;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f14;
-            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
-            ((T_8002F87C_1 *)((void*)arg0->f28))->f58 |= 2;
+            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), arg0->f30, 0);
+            arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f14;
-            fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, ((s32)arg0->f28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *)&arg0->f30, 0);
         }
     }
 }

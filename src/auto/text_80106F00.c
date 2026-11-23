@@ -220,13 +220,15 @@ typedef struct {
 
 M2C_UNK fn_801A3E10(void *a);
 
-void *fn_80106F00(void *arg0) {
+/* T_fn_80106F00_arg0: what arg0 of fn_80106F00 points to */
+typedef struct T_fn_80106F00_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_80106F00_arg0;
+void *fn_80106F00(T_fn_80106F00_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FB110);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FB110) + 0x38;
-    *(s32 *)((char *)arg0 + 0x4CC) = -1;
+    arg0->f10 = ((u8 *)lbl_803FB110);
+    arg0->f34 = &lbl_803FB110[0xE];
+    arg0->f4CC = -1;
     return arg0;
 }
 
@@ -253,7 +255,7 @@ s32 fn_80106F4C(Obj803FB110 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     temp_r6 = arg0->f4CC;
     if ((u32) arg0->f8C->f4 == (u32) arg0 &&
-        ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->f10 != 2) {
+        lbl_8056FFBC->f10 != 2) {
         if ((u32) (arg1 - 3) <= 3U || arg1 == 9) {
             arg0->f4CC = 0x182B8;
         } else {
@@ -322,7 +324,7 @@ void *fn_80107164(void *arg0) {
     M2C_UNK fn_801963BC();
     fn_801963BC();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FB0B0);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FB0B0) + 0x38;
+    *(void **)((char *)arg0 + 0x34) = &lbl_803FB0B0[0xE];
     return arg0;
 }
 
@@ -341,9 +343,9 @@ void fn_801071A8(Obj803FB0B0 *arg0) {
         temp_r3 = (void *) fn_801B4334(arg0->f4C, 0x2A94);
         if (temp_r3 != NULL) {
             fn_8039EBA4(sp8);
-            fn_8039E270((char *) temp_r3 + 0x114, sp8);
+            fn_8039E270(&temp_r3->f114, sp8);
             temp_r3->fE8 = (s32)temp_r3->fE8 | 2;
-            fn_801B3040(temp_r3, ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->fBB4->f90, -1);
+            fn_801B3040(temp_r3, lbl_8056FFBC->fBB4->f90, -1);
         }
     }
 }
@@ -354,7 +356,7 @@ void *fn_80107230(void *arg0) {
 
     fn_8018C9F0();
     *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803FB050);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803FB050) + 0x38;
+    *(void **)((char *)arg0 + 0x34) = &lbl_803FB050[0xE];
     *(s32 *)((char *)arg0 + 0x88) = -1;
     return arg0;
 }

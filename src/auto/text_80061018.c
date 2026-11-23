@@ -14,26 +14,10 @@
     s32 fB0; \
     s32 fB4;
 typedef struct S_SavedNode8006103C_80061018 { S_SavedNode8006103C_80061018_MEMBERS } S_SavedNode8006103C_80061018;
-/* S80061018: first parameter of fn_80061018 */
-#define S80061018_MEMBERS \
-    s32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    u8 p18[0x98]; \
-    s32 fB0; \
-    s32 fB4;
-typedef struct S80061018 { S80061018_MEMBERS } S80061018;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_SavedNode8006103C_group T_SavedNode8006103C_group;
 typedef struct T_SavedNode8006103C_group_f48 T_SavedNode8006103C_group_f48;
 typedef struct T_80061018_2 T_80061018_2;
-#define T_SavedNode8006103C_group_MEMBERS \
-    u8 p0[0x48]; \
-    struct T_SavedNode8006103C_group_f48 *f48;
-struct T_SavedNode8006103C_group { T_SavedNode8006103C_group_MEMBERS };
 #define T_SavedNode8006103C_group_f48_MEMBERS \
     u8 p0[0x30]; \
     s32 f30; \
@@ -42,9 +26,16 @@ struct T_SavedNode8006103C_group { T_SavedNode8006103C_group_MEMBERS };
     u8 p44[0x4]; \
     struct T_SavedNode8006103C_group_f48 *f48;
 struct T_SavedNode8006103C_group_f48 { T_SavedNode8006103C_group_f48_MEMBERS };
+/* a group: list head f48, sentinel node f70 ends the list */
+#define T_SavedNode8006103C_group_MEMBERS \
+    u8 p0[0x48]; \
+    struct T_SavedNode8006103C_group_f48 *f48; \
+    u8 p4C[0x24]; \
+    struct T_SavedNode8006103C_group_f48 f70;
+struct T_SavedNode8006103C_group { T_SavedNode8006103C_group_MEMBERS };
 #define T_80061018_2_MEMBERS \
     u32 f0; \
-    void *f4;
+    struct T_SavedNode8006103C_group **f4;
 struct T_80061018_2 { T_80061018_2_MEMBERS };
 
 extern s32 lbl_8056FDA0;
@@ -58,8 +49,8 @@ static f32 fn_80059F90(f32 arg0) {
     return *(f32 *) &u;
 }
 
-void fn_80061018(S80061018 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    s32 fn_8006103C(void *, s32);
+void fn_80061018(S_SavedNode8006103C_80061018 *arg0, s32 arg1, s32 arg2, T_80061018_2 *arg3, s32 arg4, s32 arg5, s32 arg6) {
+    s32 fn_8006103C(S_SavedNode8006103C_80061018 *, s32);
 
     arg0->f0 = arg6;
     arg0->f8 = arg3;
@@ -72,21 +63,21 @@ void fn_80061018(S80061018 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
 }
 
 static inline void *SavedNode8006103C(S_SavedNode8006103C_80061018 *self, T_SavedNode8006103C_group *group, u32 i) {
-    void *node;
+    T_SavedNode8006103C_group_f48 *node;
     if (i == self->f10) {
         node = self->f14;
         if (node) return node;
     }
     return group->f48;
 }
-s32 fn_8006103C(void *arg0,s32 arg1);
-s32 fn_8006103C(void *arg0,s32 arg1) {
+s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1);
+s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1) {
     s32 fn_8035F198(void);
     s32 fn_8035F190(void);
     void fn_8035F194(s32);
     void fn_8035F18C(s32);
     s32 fn_8035DE9C(s32,s32,void *,s32,s32,s32);
-    void *end;
+    T_SavedNode8006103C_group_f48 *end;
     u32 count,offset;
     T_SavedNode8006103C_group_f48 *node;
     S_SavedNode8006103C_80061018 *self;
@@ -94,7 +85,7 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     s32 old2;
     u32 i;
     s32 context;
-    void *group;
+    T_SavedNode8006103C_group *group;
     self=arg0; context=arg1;
     old1=fn_8035F198();
     fn_8035F194(self->fAC&8);
@@ -105,9 +96,9 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     offset=i*4;
     for(;i<count;offset+=4,i++) {
         if(self->f0<0 || i==((u32)self->f0)) {
-            group=*(void **)((u8 *)self->f8->f4+offset);
+            group=*(T_SavedNode8006103C_group **)((u8 *)self->f8->f4+offset);
             node=SavedNode8006103C(self,group,i);
-            end=(u8 *)group+0x70;
+            end=&group->f70;
             for(;node!=end;node=node->f48) {
                 if(node!=self->f4 && node->f40==2 &&
                   ((self->fAC&1) || fn_8035DE9C(context,node->f30,node,self->fB0,self->fC,self->fB4))) {

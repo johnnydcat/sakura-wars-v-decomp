@@ -17,22 +17,17 @@ typedef struct T_fn_80142058_q T_fn_80142058_q;
     u8 p8[0x1]; \
     u8 f9;
 struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
-#define T_fn_80142058_q_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    f32 f10; \
-    s32 f14; \
-    s32 f18; \
+typedef struct T_fn_80142058_q {
+    union { f32 f0; s32 f0_1; };
+    union { f32 f4; s32 f4_1; };
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    s32 f14;
+    s32 f18;
     s32 f1C;
-struct T_fn_80142058_q { T_fn_80142058_q_MEMBERS };
+} T_fn_80142058_q;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80142058_q_2 T_fn_80142058_q_2;
-#define T_fn_80142058_q_2_MEMBERS \
-    s32 f0; \
-    s32 f4;
-struct T_fn_80142058_q_2 { T_fn_80142058_q_2_MEMBERS };
 u64 fn_803AD5E0(void *, s32);
 
 extern void *lbl_804011A0[];
@@ -227,8 +222,8 @@ s32 fn_80142058(Obj804011A0 *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
         w8.v = fn_803AD5E0(&arg0->f14, 0);
         arg0->f14 = w8.w[0];
         arg0->f18 = w8.w[1];
-        ((T_fn_80142058_q_2 *)q)->f0 = ((ReadInt)fn_801CD99C)((void *) arg0);
-        ((T_fn_80142058_q_2 *)q)->f4 = ((ReadInt)fn_801CD99C)((void *) arg0);
+        q->f0_1 = ((ReadInt)fn_801CD99C)((void *) arg0);
+        q->f4_1 = ((ReadInt)fn_801CD99C)((void *) arg0);
     }
     fn_8000ECA8("[SLG][ACIF] Load AI common information completed.");
     return 1;

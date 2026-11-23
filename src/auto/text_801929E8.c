@@ -42,7 +42,7 @@ void *fn_801929E8(Obj804057D8 *arg0) {
     extern void *lbl_804057D8[];
     fn_801BE204();
     arg0->f10 = ((u8 *)lbl_804057D8);
-    arg0->f34 = ((u8 *)lbl_804057D8) + 0x38;
+    arg0->f34 = &lbl_804057D8[0xE];
     arg0->f0 = 0x474D4144;
     return arg0;
 }

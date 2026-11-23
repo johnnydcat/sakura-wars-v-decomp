@@ -38,7 +38,7 @@ struct {s32 value;} totallen; struct {s32 value;} id; s32 shift2;
 S803AF2B4_f8 *p;
 struct {s32 value;} attrsize;
 p=arg2->f8;
-if((p?p->f4:0)==0) fn_803AEDE8(((u8 *)arg2)+8);
+if((p?p->f4:0)==0) fn_803AEDE8(&arg2->f8);
 p=arg2->f8;
 id.value=fn_803AE4B4((void*)arg0,p?((u8 *)p)+12:lbl_8056FC10);
 len=fn_803AEB8C((void*)arg0,id.value);
@@ -67,7 +67,7 @@ endpos-=shift;attrs-=shift;out-=shift;attrsize.value-=shift;
 node=fn_803AF2B4(arg2,0);
 while(node) {
 out+=fn_803AE2F0(arg0,(s32)out,(u8 *)node);
-node=(S803AF3A8 *)(u8*)fn_803AF3A8(node);
+node=(S803AF3A8 *)fn_803AF3A8(node);
 }
 childsize=out-(u8*)arg1;
 childlen=fn_803AEB8C((void*)arg0,childsize);

@@ -17,19 +17,19 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     T8008154C_node *f14;
 typedef struct T8008154C_node { T8008154C_node_MEMBERS } T8008154C_node;
 /* T800818E4_node: object behind fn_800813F0:next, fn_800813F0:p, fn_80081468:arg1, fn_8008154C:x (+3 more) (inferred from its accesses, s51) */
-#define T800818E4_node_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    struct T800818E4_node_f8 *f8; \
-    struct T800818E4_node_f8 *fC; \
-    struct T800818E4_node_f8 *f10; \
-    void *f14; \
-    u8 p18[0x5C]; \
-    u32 f74; \
-    u32 f78; \
-    u32 f7C; \
+typedef struct T800818E4_node {
+    s32 f0;
+    s32 f4;
+    struct T800818E4_node_f8 *f8;
+    struct T800818E4_node_f8 *fC;
+    struct T800818E4_node_f8 *f10;
+    T800818E4_node *f14;
+    u8 p18[0x5C];
+    u32 f74;
+    u32 f78;
+    u32 f7C;
     u32 f80;
-typedef struct T800818E4_node { T800818E4_node_MEMBERS } T800818E4_node;
+} T800818E4_node;
 /* T800818E4_obj: object behind fn_8008154C:obj, fn_800818E4:obj (inferred from its accesses, s51) */
 #define T800818E4_obj_MEMBERS \
     u8 p0[0x4]; \
@@ -84,7 +84,7 @@ struct T800818E4_obj_fBC { T800818E4_obj_fBC_MEMBERS };
     f32 f48;
 struct T800818E4_node_f8 { T800818E4_node_f8_MEMBERS };
 void fn_800814D8(void *arg0);
-void fn_80081504(void *arg0);
+void fn_80081504(Obj803E8FD8 *arg0);
 void fn_8008154C(S8008154C *arg0);
 void fn_800818E4(S800818E4 *arg0);
 void *fn_80081378(Obj803E8FD8 *arg0, s32 arg1);
@@ -157,7 +157,7 @@ void fn_800813E4(Obj803E8FD8 *arg0) {
 void fn_800813F0(Obj803E8FD8 *arg0) {
     M2C_UNK fn_8000D810(s32);
     T800818E4_node *p;
-    void *next;
+    T800818E4_node *next;
 
     p = (T800818E4_node *)arg0->f94;
     arg0->f94 = NULL;
@@ -165,7 +165,7 @@ void fn_800813F0(Obj803E8FD8 *arg0) {
         next = p->f14;
         fn_80081468(arg0, p);
         fn_8000D810((s32) p);
-        p = (T800818E4_node *)next;
+        p = next;
     }
     arg0->f4 &= 0xFFFF0000;
 }
@@ -193,14 +193,14 @@ void fn_800814D8(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_80081504(void *arg0) {
+void fn_80081504(Obj803E8FD8 *arg0) {
     void fn_800813F0(Obj803E8FD8 *arg0);
     void fn_800813E4(Obj803E8FD8 *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_800813F0((Obj803E8FD8 *)arg0);
-    fn_800813E4((Obj803E8FD8 *)arg0);
+    fn_800813F0(arg0);
+    fn_800813E4(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
@@ -219,7 +219,7 @@ void *fn_800B5224(void*,s32);
 void fn_800B4A54(void*,s32,s32,f32);
 void fn_800B4AC8(void*,f32,f32,f32,f32,f32);
 s32 zero1,zero2;
-T800818E4_obj *obj; T8008154C_node *node; void *x, *y, *z, *p, *track, *track2, *track3, *track4;
+T800818E4_obj *obj; T8008154C_node *node; void *x; T800818E4_node *y; void *z; void *p; void *track; void *track2; void *track3; void *track4;
 f32 scale;
 obj=(T800818E4_obj *)fn_8007F8AC(fn_80095D1C(0x105),arg0->f38);
 if(!obj){
@@ -227,7 +227,7 @@ fn_800179FC(arg0,lbl_803E8FC4,arg0->f38);
 zero1=0;fn_8009429C(arg0,&zero1);return;
 }
 x=obj->fB8;
-y=obj->fBC;
+y=(T800818E4_node *)obj->fBC;
 z=obj->fC0;
 node=(T8008154C_node *)fn_8000D760(0x18);
 node->f0=arg0->f38;
@@ -260,18 +260,18 @@ switch(node->f4){
 case 0:
 fn_800B4AC8(track4,0.0f,33.3333321f,255.0f,0.0f,0.0f);
 fn_800B4AC8(track4,66.6666641f,100.0f,0.0f,0.0f,1.0f);
-((T800818E4_node *)y)->f74=(((T800818E4_node *)y)->f74&0xffffff)|0xff000000;
-((T800818E4_node *)y)->f78=(((T800818E4_node *)y)->f78&0xffffff)|0xff000000;
-((T800818E4_node *)y)->f7C=(((T800818E4_node *)y)->f7C&0xffffff)|0xff000000;
-((T800818E4_node *)y)->f80=(((T800818E4_node *)y)->f80&0xffffff)|0xff000000;
+y->f74=(y->f74&0xffffff)|0xff000000;
+y->f78=(y->f78&0xffffff)|0xff000000;
+y->f7C=(y->f7C&0xffffff)|0xff000000;
+y->f80=(y->f80&0xffffff)|0xff000000;
 break;
 case 1:
 fn_800B4AC8(track4,0.0f,33.3333321f,0.0f,0.0f,0.0f);
 fn_800B4AC8(track4,66.6666641f,100.0f,0.0f,255.0f,1.0f);
-((T800818E4_node *)y)->f74&=0xffffff;
-((T800818E4_node *)y)->f78&=0xffffff;
-((T800818E4_node *)y)->f7C&=0xffffff;
-((T800818E4_node *)y)->f80&=0xffffff;
+y->f74&=0xffffff;
+y->f78&=0xffffff;
+y->f7C&=0xffffff;
+y->f80&=0xffffff;
 break;
 }
 zero2=0;fn_8009429C(arg0,&zero2);
@@ -297,7 +297,7 @@ void fn_800818E4(S800818E4 *arg0) {
     mgr = fn_80095D1C(0x105);
     switch (arg0->f58) {
     case 0:
-        for (node = arg0->f94; node != NULL; node = (T800818E4_node *)node->f14) {
+        for (node = arg0->f94; node != NULL; node = node->f14) {
             obj = (T800818E4_obj *)fn_8007F8AC(mgr, node->f0);
             if (obj != NULL) {
                 obj->f4 &= ~0x40;
@@ -313,7 +313,7 @@ void fn_800818E4(S800818E4 *arg0) {
         else b = 33.3333321f;
         node = arg0->f94;
         scale = 100.0f;
-        for (; node != NULL; node = (T800818E4_node *)node->f14) {
+        for (; node != NULL; node = node->f14) {
             fn_800B5054(node->f8, 0, a, b, scale * fn_80091DE0() / arg0->f38);
             fn_800B5054(node->fC, 0, a, b, scale * fn_80091DE0() / arg0->f38);
             fn_800B5054(node->f10, 0, a, b, scale * fn_80091DE0() / arg0->f38);
@@ -324,7 +324,7 @@ void fn_800818E4(S800818E4 *arg0) {
         node = arg0->f94;
         done = 1;
         scale = 100.0f;
-        for (; node != NULL; node = (T800818E4_node *)node->f14) {
+        for (; node != NULL; node = node->f14) {
             if ((node->f8->f4 & 0x8000) ||
                 (node->fC->f4 & 0x8000) ||
                 (node->f10->f4 & 0x8000)) {
@@ -337,7 +337,7 @@ void fn_800818E4(S800818E4 *arg0) {
         if (done) arg0->f58++;
         break;
     case 2:
-        for (node = arg0->f94; node != NULL; node = (T800818E4_node *)node->f14) {
+        for (node = arg0->f94; node != NULL; node = node->f14) {
             if (node->f4 == 0) {
                 fn_8007F7F8(mgr, node->f0);
             }

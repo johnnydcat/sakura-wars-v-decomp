@@ -9,7 +9,11 @@ extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803F7CD8: vtable lbl_803F7CD8 (auto/text_800F0654.c) */
 #define Obj803F7CD8_MEMBERS \
-    u8 p0[0x48]; \
+    u8 p0[0x10]; \
+    void *f10; \
+    u8 p14[0x20]; \
+    void *f34; \
+    u8 p38[0x10]; \
     s32 f48; \
     struct Obj80406E20 *f4C; \
     u8 p50[0x10]; \
@@ -48,8 +52,8 @@ void * fn_800F0698(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_800F0718(void *arg0);
 void fn_800F07E4(Obj803F7CD8 *arg0);
 void fn_800F09BC(Obj803F7CD8 *arg0);
-s32 fn_800F0A38(void *arg0, s32 arg1);
-s32 fn_800F0AB0(void *arg0, s32 arg1);
+s32 fn_800F0A38(Obj80406E20 *arg0, s32 arg1);
+s32 fn_800F0AB0(Obj803F7CD8 *arg0, s32 arg1);
 void fn_800F0B20(s32 arg0, s32 arg1);
 void fn_800F0B28(s32 arg0, s32 arg1);
 M2C_UNK fn_8018CC3C();
@@ -106,7 +110,7 @@ extern void fn_803ABC88();
 void *lbl_803F7CD8[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0AB0, (void *)fn_8018CEA4, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018D4E0, (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_8018CC3C, (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0B28, (void *)fn_8019A3D0, (void *)fn_800F0240, (void *)fn_8018CD3C, (void *)fn_800F02DC, (void *)fn_800F09BC, (void *)fn_800F07E4 };
 void *lbl_803F7D34[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0A38, (void *)fn_801A54E8, (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_801A5778, (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801A47CC, (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0B20, (void *)fn_800F0478, (void *)fn_800F0470, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_800F0698, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)fn_800F0554, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_800F0718, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4, (void *)fn_800F054C };
 
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
@@ -117,23 +121,23 @@ void *fn_8001787C(s32);
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
-extern M2C_UNK lbl_8056FF88;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
-void *fn_800F0654(void *arg0) {
+void *fn_800F0654(Obj80406E20 *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     fn_801A3E10(arg0);
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F7D34);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F7D34) + 0x38;
+    arg0->f10 = ((u8 *)lbl_803F7D34);
+    arg0->f34 = &lbl_803F7D34[14];
     return arg0;
 }
 
 void *fn_800F0698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
-    void *fn_800F0728(void *, s32, s32, s32, s32);
-    void *obj;
+    void *fn_800F0728(Obj803F7CD8 *, s32, s32, s32, s32);
+    Obj803F7CD8 *obj;
 
     if (arg1 == 0xE) {
-        obj = fn_8001787C(0x88);
+        obj = (Obj803F7CD8 *)(fn_8001787C(0x88));
         if (obj != NULL) {
             return fn_800F0728(obj, arg0, arg1, arg2, arg3);
         }
@@ -149,23 +153,23 @@ void fn_800F0718(void *arg0) {
     fn_801BD908(arg0, lbl_803BC268, lbl_805723A8);
 }
 
-void *fn_800F0728(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *fn_800F0728(Obj803F7CD8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
 
     fn_8018C9F0();
-    *(void **)((char *)arg0 + 0x10) = ((u8 *)lbl_803F7CD8);
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F7CD8) + 0x38;
-    *(s32 *)((char *)arg0 + 0x48) = *(s32 *)((char *)arg0 + 0x48) | 0x20;
+    arg0->f10 = ((u8 *)lbl_803F7CD8);
+    arg0->f34 = &lbl_803F7CD8[14];
+    arg0->f48 = arg0->f48 | 0x20;
     return arg0;
 }
 
-void *fn_800F0778(void *arg0, s32 arg1) {
+void *fn_800F0778(Obj80406F80 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_8019A2F0((char *)arg0 + 0x34, 0);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -180,8 +184,8 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK fn_801AF97C(void *, s32);
     f32 fn_80377728(void *, void *);
-    extern M2C_UNK lbl_8056FF88;
-    extern s32 lbl_8056FFBC;
+    extern T_lbl_8056FF88 *lbl_8056FF88;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
 
     extern const f32 lbl_805723AC;    extern const f32 lbl_805723B0;
     void *obj;
@@ -195,10 +199,10 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
     f32 distance;
     f32 y;
 
-    count = ((T_lbl_8056FFBC *)lbl_8056FFBC)->fBB0;
-    list = (void **) (lbl_8056FFBC + 0xBB4);
+    count = lbl_8056FFBC->fBB0;
+    list = (void **) ((s32)lbl_8056FFBC + 0xBB4);
     if ((void *) lbl_8056FF88 != NULL) {
-        obj = ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f88;
+        obj = lbl_8056FF88->f88;
     } else {
         obj = NULL;
     }
@@ -207,7 +211,7 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
         for (i = 0; i < count; i++) {
             actor = (S801A67E0 *)list[i];
             height = actor->f264;
-            height = fn_80377728((void *) (lbl_8056FFBC + 0x550), &actor->fBC) - height;
+            height = fn_80377728((void *) ((s32)lbl_8056FFBC + 0x550), &actor->fBC) - height;
             distance = fn_801AFD10(obj, arg0->f4C, actor, 0, arg0->f60, 1);
             if ((arg0->f4C->f94 == 0x65 &&
                  (u32) arg0->f60 <= 1) ||
@@ -244,7 +248,7 @@ void fn_800F09BC(Obj803F7CD8 *arg0) {
     ((Obj80406E20V *)arg0->f4C)->m801BE074((u32)arg0->f60 + 0xA, 1, -1);
 }
 
-s32 fn_800F0A38(void *arg0, s32 arg1) {
+s32 fn_800F0A38(Obj80406E20 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
@@ -253,7 +257,7 @@ s32 fn_800F0A38(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             fn_80174E6C((char *) arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -263,7 +267,7 @@ s32 fn_800F0A38(void *arg0, s32 arg1) {
     return (s32) arg0;
 }
 
-s32 fn_800F0AB0(void *arg0, s32 arg1) {
+s32 fn_800F0AB0(Obj803F7CD8 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -271,7 +275,7 @@ s32 fn_800F0AB0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             if (arg0 != NULL) {
-                fn_8019A2F0((char *) arg0 + 0x34, 0);
+                fn_8019A2F0(&arg0->f34, 0);
                 fn_80017824(arg0, 0);
             }
         }
@@ -283,13 +287,13 @@ s32 fn_800F0AB0(void *arg0, s32 arg1) {
 }
 
 void fn_800F0B20(s32 arg0, s32 arg1) {
-    s32 fn_800F0A38(void *, s32);
-    fn_800F0A38((char *) arg0 - 0x34, arg1);
+    s32 fn_800F0A38(Obj80406E20 *, s32);
+    fn_800F0A38((Obj80406E20 *)((char *) arg0 - 0x34), arg1);
 }
 
 void fn_800F0B28(s32 arg0, s32 arg1) {
-    s32 fn_800F0AB0(void *, s32);
-    fn_800F0AB0((char *) arg0 - 0x34, arg1);
+    s32 fn_800F0AB0(Obj803F7CD8 *, s32);
+    fn_800F0AB0((Obj803F7CD8 *)((char *) arg0 - 0x34), arg1);
 }
 
 void fn_800F0B30(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

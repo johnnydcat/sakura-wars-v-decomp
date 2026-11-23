@@ -228,7 +228,7 @@ break;
 arg0->f40=360.0f/fn_8003101C(arg0,off,
 SwapF32p_8004747C((f32*)arg0->f2C+0),
 SwapF32p_8004747C((f32*)arg0->f2C+1));
-SetTrackVec4_800582EC((f32*)(&arg0->f44),
+SetTrackVec4_800582EC((&arg0->f44),
 fn_8003101C(arg0,off+1,SwapF32p_8004747C((f32*)arg0->f2C+4),SwapF32p_8004747C((f32*)arg0->f2C+5)),
 fn_8003101C(arg0,off+2,SwapF32p_8004747C((f32*)arg0->f2C+8),SwapF32p_8004747C((f32*)arg0->f2C+9)),
 fn_8003101C(arg0,off+3,SwapF32p_8004747C((f32*)arg0->f2C+0xC),SwapF32p_8004747C((f32*)arg0->f2C+0xD)),
@@ -238,7 +238,7 @@ fn_8003101C(arg0,off+5,SwapF32p_8004747C((f32*)arg0->f2C+2),SwapF32p_8004747C((f
 fn_8003101C(arg0,off+6,SwapF32p_8004747C((f32*)arg0->f2C+6),SwapF32p_8004747C((f32*)arg0->f2C+7)),
 fn_8003101C(arg0,off+7,SwapF32p_8004747C((f32*)arg0->f2C+0xA),SwapF32p_8004747C((f32*)arg0->f2C+0xB)),
 fn_8003101C(arg0,off+8,SwapF32p_8004747C((f32*)arg0->f2C+0xE),SwapF32p_8004747C((f32*)arg0->f2C+0xF)));
-SetTrackVec4_800582EC((f32*)(&arg0->f54),
+SetTrackVec4_800582EC((&arg0->f54),
 0.5f*(v[0]-arg0->f44),
 0.5f*(v[1]-arg0->f48),
 0.5f*(v[2]-arg0->f4C),

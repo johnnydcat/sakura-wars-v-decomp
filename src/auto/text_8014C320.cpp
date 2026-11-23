@@ -16,41 +16,40 @@ struct MenuWindow8014 : Obj803DFE00V {
     u32 f198;
 };
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_8014C4BC_arg0 { u8 p0[0x4C]; volatile u32 f4C; } Vfn_8014C4BC_arg0;
-/* Obj80401CA0: vtable lbl_80401CA0 (auto/text_8014C320.c); ctor/dtor fn_8014C320; alloc size 0x1FC */
-#define Obj80401CA0_MEMBERS \
-    s32 f0; \
-    u32 f4; \
-    u8 p8[0x8]; \
-    void *f10; \
-    u8 p14[0x4]; \
-    s32 f18; \
-    u8 p1C[0x18]; \
-    void *f34; \
-    u8 p38[0x10]; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    f32 f54; \
-    struct Obj80403520 **f58; \
-    s32 f5C; \
-    struct Obj80403420 **f60; \
-    s32 f64; \
-    u8 p68[0x128]; \
-    s32 f190; \
-    s32 f194[8]; \
-    f32 f1B4[8]; \
-    struct MenuWindow8014 *f1D4; \
-    struct MenuWindow8014 *f1D8; \
-    struct MenuWindow8014 *f1DC; \
-    struct MenuWindow8014 *f1E0; \
-    struct MenuWindow8014 *f1E4; \
-    s32 f1E8; \
-    s32 f1EC; \
-    s32 f1F0; \
-    s32 f1F4; \
+typedef struct Obj80401CA0 {
+    s32 f0;
+    u32 f4;
+    u8 p8[0x8];
+    void *f10;
+    u8 p14[0x4];
+    s32 f18;
+    u8 p1C[0x18];
+    void *f34;
+    u8 p38[0x10];
+    s32 f48;
+    union { s32 f4C; volatile u32 f4C_1; };
+    s32 f50;
+    f32 f54;
+    struct Obj80403520 **f58;
+    s32 f5C;
+    struct Obj80403420 **f60;
+    s32 f64;
+    u8 p68[0x128];
+    s32 f190;
+    s32 f194[8];
+    f32 f1B4[8];
+    struct MenuWindow8014 *f1D4;
+    struct MenuWindow8014 *f1D8;
+    struct MenuWindow8014 *f1DC;
+    struct MenuWindow8014 *f1E0;
+    struct MenuWindow8014 *f1E4;
+    s32 f1E8;
+    s32 f1EC;
+    s32 f1F0;
+    s32 f1F4;
     f32 f1F8;
-typedef struct Obj80401CA0 { Obj80401CA0_MEMBERS } Obj80401CA0;
+} Obj80401CA0;
+/* Obj80401CA0: vtable lbl_80401CA0 (auto/text_8014C320.c); ctor/dtor fn_8014C320; alloc size 0x1FC */
 #include "cls/Obj80403330.h"
 #include "cls/S801A67E0.h"
 /* pointee structs (pointer analysis, s58) */
@@ -295,7 +294,7 @@ switch (arg1) {
 case 0x16:
 if (arg0->f4C != 1) {
 flag = 0;
-temp = ((Vfn_8014C4BC_arg0 *)arg0)->f4C; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+temp = arg0->f4C_1; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 if (temp >= 1 && temp <= 15) flag = 1;
 if (flag) {
 arg0->f4 |= 8;
@@ -353,7 +352,7 @@ break;
 
 void fn_8014C6B0(Obj80401CA0 *arg0) {
     s32 fn_80188764(void);
-    s32 fn_8014E710(void *);
+    s32 fn_8014E710(Obj80401CA0 *);
     s32 fn_8014DF38(Obj80401CA0 *);
     void fn_8014E7F0(Obj80401CA0 *);
     void fn_8014E918(Obj80401CA0 *);
@@ -459,7 +458,7 @@ void fn_8014CDCC(Obj80401CA0 *arg0) {
     void fn_8014D63C(Obj80401CA0 *, s32);
     void fn_8014E30C(Obj80401CA0 *);
     void fn_8014E4EC(Obj80401CA0 *, s32);
-    void fn_8014E6B8(void *);
+    void fn_8014E6B8(Obj80401CA0 *);
     s32 fn_8014E750(Obj80401CA0 *);
     void fn_8014E918(Obj80401CA0 *);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
@@ -475,7 +474,7 @@ void fn_8014CDCC(Obj80401CA0 *arg0) {
 
     MenuWindow8014 *p;
     T_fn_8014CDCC_q *q;
-    void *r;
+    Obj80403330 *r;
     void *base;
     s32 valid;
     f32 step;
@@ -974,7 +973,7 @@ void fn_8014DAE0(Obj80401CA0 *arg0){
  S801A67E0 *scene=lbl_8056FFBC->f68;
  s32 count=fn_8014E7C0(arg0);
  s32 offset;
- u8 *p=(u8*)arg0;
+ Obj80401CA0 *p =arg0;
  s32 j=0;
  s32 i=0;
  offset=0;
@@ -989,7 +988,7 @@ void fn_8014DAE0(Obj80401CA0 *arg0){
  obj->fF0|=0x80000000;
  }else{
  s32 motion;
- if(((Obj80401CA0 *)p)->f194[0]==2){
+ if(p->f194[0]==2){
  Obj80403420 **objs=(Obj80403420 **)((u8 *)arg0->f60+offset);
  Obj80403420 *prev =objs[-1];
  Obj80403420 *cur =objs[0];
@@ -998,7 +997,7 @@ void fn_8014DAE0(Obj80401CA0 *arg0){
  cur->fF0|=0x80000000;
  }else motion=6;
  fn_80165394((*(Obj80403420 **)((u8 *)arg0->f60 + offset)),motion,0.0f,1,-1,0.0f);
- p+=4;j++;
+ p = (Obj80401CA0 *)&p->f4;j++;
  }}
  fn_8014E918(arg0);
  if(scene && (scene->fAC&0x400))scene->fB0&=~0x04000000;
@@ -1013,13 +1012,13 @@ s32 fn_8014E7C0(Obj80401CA0 *);
 void fn_80168720(void *,u32);
 void fn_80168740(void *,u32);
 extern u8 lbl_80401CF0[];
-u8 *cursor;
+Obj80401CA0 *cursor;
 s32 half;
 s32 i;
 Obj80403520 *p;
 u32 color;
 half=fn_8014E7C0(arg0)/2;
-cursor=(unsigned char *)arg0;
+cursor=arg0;
 i=0;
 do {
 s32 index=i+1;
@@ -1030,7 +1029,7 @@ p=(Obj80403520 *)NULL;
 } else p=arg0->f58[offset];
 if(half>i) {
 p->fA4&=~1;
-if(((Obj80401CA0 *)cursor)->f194[0]==1){
+if(cursor->f194[0]==1){
 color=(p->fD0&0xffffff)|0x3d000000;
 fn_80168740(p,(p->fD4&0xffffff)|0x3d000000);
 fn_80168720(p,color);
@@ -1040,7 +1039,7 @@ fn_80168740(p,p->fD4);
 }
 }else p->fA4|=1;
 i++;
-cursor+=4;
+cursor = (Obj80401CA0 *)&cursor->f4;
 }while(i<8);
 }
 
@@ -1080,9 +1079,9 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 struct {s32 a;f32 b,c,d,e,f;} params;
 s32 state=arg0->f50;
-void *scene;
+S801A67E0 *scene;
 s32 count,offset;
-u8 *p;
+Obj80401CA0 *p;
 s32 i;
 f32 one,zero,duration;
 if(arg0->f194[state]!=0){fn_801A1818(4,0,1,-1,0.0f);return 0;}
@@ -1108,7 +1107,7 @@ case 3:case 4:case 6:case 7:
 }
 count=fn_8014E7C0(arg0);
 duration=1.0f;zero=0.0f;one=5.0f;
-p=(unsigned char *)arg0;
+p=arg0;
 for(i=0,offset=0;i<count;offset+=4,i++){
 s32 selected=arg0->f50;
 s32 pair=selected*2;
@@ -1123,12 +1122,12 @@ fn_8037EDD0(&(*(Obj80403420 **)((u8 *)arg0->f60 + offset))->f184,&params,24);
 }else if(i%2==0){
 fn_80165394((*(Obj80403420 **)((u8 *)arg0->f60 + offset)),2,0.0f,1,-1,0.0f);
 }else{
-void *obj=(*(Obj80403420 **)((u8 *)arg0->f60 + offset));
+Obj80403420 *obj =(*(Obj80403420 **)((u8 *)arg0->f60 + offset));
 s32 motion=6;
-if(((Obj80401CA0 *)p)->f194[0]==2)motion=7;
+if(p->f194[0]==2)motion=7;
 fn_80165394(obj,motion,0.0f,1,-1,0.0f);
 }
-if(i%2!=0)p+=4;
+if(i%2!=0)p = (Obj80401CA0 *)&p->f4;
 }
 fn_801A1818(2,0,1,-1,0.0f);
 ((Sub34V *)&arg0->f34)->m8019A3D0(0x62);
@@ -1148,7 +1147,7 @@ void fn_8014E30C(Obj80401CA0 *arg0) {
  struct { s32 a; f32 b,c,d,e,f; } params;
  s32 state = arg0->f50;
  s32 count, offset;
- u8 *p;
+ Obj80401CA0 *p;
  s32 i;
  f32 zero, duration;
 
@@ -1163,7 +1162,7 @@ void fn_8014E30C(Obj80401CA0 *arg0) {
  count = fn_8014E7C0(arg0);
  duration = 1.0f;
  zero = 0.0f;
- p = (unsigned char *)arg0;
+ p = arg0;
  for (i = 0, offset = 0; i < count; offset += 4, i++) {
   if (i == arg0->f50*2 || i == arg0->f50*2 + 1) {
    f32 end, v, start;
@@ -1180,12 +1179,12 @@ void fn_8014E30C(Obj80401CA0 *arg0) {
   } else if (i % 2 == 0) {
    fn_801654C8((*(Obj80403420 **)((u8 *)arg0->f60 + offset)), 0, 0, 5.0f, 0.0f, 0.0f);
   } else {
-   void *obj = (*(Obj80403420 **)((u8 *)arg0->f60 + offset));
+   Obj80403420 *obj = (*(Obj80403420 **)((u8 *)arg0->f60 + offset));
    s32 motion = 3;
-   if (((Obj80401CA0 *)p)->f194[0] == 2) motion = 4;
+   if (p->f194[0] == 2) motion = 4;
    fn_801654C8(obj, motion, 0, 5.0f, 0.0f, 0.0f);
   }
-  if (i % 2 != 0) p += 4;
+  if (i % 2 != 0) p = (Obj80401CA0 *)&p->f4;
  }
  {
   f32 v;
@@ -1217,7 +1216,7 @@ void fn_8014E4EC(Obj80401CA0 *arg0, s32 arg1) {
     }
 }
 
-void fn_8014E6B8(void *);
+void fn_8014E6B8(Obj80401CA0 *);
 void fn_8014E5D0(Obj80401CA0 *arg0) {
     Obj803DFE00V *a;
     Obj803DFE00V *b;
@@ -1253,11 +1252,11 @@ void fn_8014E5D0(Obj80401CA0 *arg0) {
     fn_8014E6B8(arg0);
 }
 
-void fn_8014E6B8(void *arg0) {
+void fn_8014E6B8(Obj80401CA0 *arg0) {
     M2C_UNK fn_80166118(M2C_UNK);
     M2C_UNK fn_801A67E0(void *);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
-    void *temp_r3;
+    S801A67E0 *temp_r3;
 
     temp_r3 = lbl_8056FFBC->f68;
     if (temp_r3 != NULL) {
@@ -1270,10 +1269,10 @@ void fn_8014E6B8(void *arg0) {
     fn_80166118(5);
 }
 
-s32 fn_8014E710(void *arg0) {
+s32 fn_8014E710(Obj80401CA0 *arg0) {
     s32 fn_801C128C(void *);
     extern T_lbl_8056FFBC *lbl_8056FFBC;
-    void *temp_r3;
+    S801A67E0 *temp_r3;
 
     temp_r3 = lbl_8056FFBC->f68;
     if (temp_r3 == NULL) {

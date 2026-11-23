@@ -10,18 +10,14 @@ extern "C" {
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
-    void *f3C; \
+    struct T800DF6A4_e * f3C; \
     s32 f40; \
     s32 f44; \
     s32 f48; \
-    struct Obj803EDB08_f4C *f4C;
+    struct Obj803DFCB0 *f4C;
 typedef struct Obj803EDB08 { Obj803EDB08_MEMBERS } Obj803EDB08;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803EDB08_f4C Obj803EDB08_f4C;
-#define Obj803EDB08_f4C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj803EDB08_f4C { Obj803EDB08_f4C_MEMBERS };
+typedef struct Obj803DFCB0 Obj803DFCB0;
 #include "cls/Obj80439668.h"
 extern const char lbl_803BA678[];
 
@@ -74,7 +70,7 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     Obj803DFCB0 *temp_r3;
     Obj803DFCB0 *var_r6;
-    Obj803EDB08_f4C *zero;
+    Obj803DFCB0 *zero;
     struct { u32 hi : 1; u32 rest : 31; } flags;
 
     fn_800177E8(arg0, arg1);
@@ -87,7 +83,7 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_r6 = (Obj803DFCB0 *)(fn_8001480C(temp_r3, 0));
     }
     zero = 0;
-    arg0->f3C = var_r6;
+    arg0->f3C = (T800DF6A4_e *)var_r6;
     arg0->f40 = 1;
     arg0->f44 = arg2;
     arg0->f48 = arg3;
@@ -145,7 +141,7 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  fn_8001941C(1);
  if(!((void *)arg0->f4C)) {
  p=fn_8001787C(0x80); if(p) p=fn_8000A7C0(p,arg0,0,lbl_803BA678,lbl_803BA678+13,3);
- arg0->f4C= (Obj803EDB08_f4C *)(s32)(p);
+ arg0->f4C= (Obj803DFCB0 *)(s32)(p);
  }
  arg0->f34=2; arg0->f38=0;
  case 2:
@@ -160,7 +156,7 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  if(arg0->f40) arg0->f40=0; else arg0->f40=1;
  arg0->f34=4;
  case 4:
- inputFlags=((T800DF6A4_e *)arg0->f3C)->f54;
+ inputFlags=arg0->f3C->f54;
  if(inputFlags&0x1000000) goto cancel;
  inputMask=0x41000;
  if(!(inputFlags&inputMask)) goto normal;

@@ -14,8 +14,6 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803EA408_fB0 Obj803EA408_fB0;
 typedef struct T_fn_8008D4A8_arg1 T_fn_8008D4A8_arg1;
-typedef struct T_fn_8008D58C_str T_fn_8008D58C_str;
-typedef struct T_fn_8008D8F0_t T_fn_8008D8F0_t;
 typedef struct T_fn_8008D8F0_hdr T_fn_8008D8F0_hdr;
 typedef struct T_fn_8008DF74_obj2 T_fn_8008DF74_obj2;
 #define Obj803EA408_fB0_MEMBERS \
@@ -27,14 +25,6 @@ struct Obj803EA408_fB0 { Obj803EA408_fB0_MEMBERS };
     u32 f4; \
     u32 f8;
 struct T_fn_8008D4A8_arg1 { T_fn_8008D4A8_arg1_MEMBERS };
-#define T_fn_8008D58C_str_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8008D58C_str { T_fn_8008D58C_str_MEMBERS };
-#define T_fn_8008D8F0_t_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8008D8F0_t { T_fn_8008D8F0_t_MEMBERS };
 #define T_fn_8008D8F0_hdr_MEMBERS \
     u8 p0[0x8]; \
     u32 f8;
@@ -44,7 +34,14 @@ struct T_fn_8008D8F0_hdr { T_fn_8008D8F0_hdr_MEMBERS };
     u32 f4;
 struct T_fn_8008DF74_obj2 { T_fn_8008DF74_obj2_MEMBERS };
 
-extern void *lbl_803EA230[];
+typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+/* lbl_803EA230: the script command table of this class (id, name, handler set up by the static initializer) */
+typedef struct CmdEntry803EA230 {
+    u32 id;
+    const void *name;
+    PtmfConst handler;
+} CmdEntry803EA230;
+extern CmdEntry803EA230 lbl_803EA230[];
 extern void *lbl_803EA408[];
 extern void fn_800074F8();
 extern void fn_80093DC0();
@@ -64,8 +61,15 @@ extern u8 lbl_8056F338[];
 extern u8 lbl_8056F340[];
 extern u8 lbl_8056F348[];
 extern u8 lbl_8056F34C[];
-void *lbl_803EA230[0x1E] = { (void *)0x00000001, (void *)&lbl_8056F328, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F330, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)&lbl_8056F338, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01151000, (void *)&lbl_8056F340, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x01151001, (void *)&lbl_8056F348, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F34C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-typedef struct Event8D58C { s32 unk0; s32 unk4; T_fn_8008D58C_str *str; s32 unkC; s32 unk10; } Event8D58C;
+CmdEntry803EA230 lbl_803EA230[6] = {
+    { 1, &lbl_8056F328, { 0, 0, 0 } },
+    { 2, &lbl_8056F330, { 0, 0, 0 } },
+    { 3, &lbl_8056F338, { 0, 0, 0 } },
+    { 0x1151000, &lbl_8056F340, { 0, 0, 0 } },
+    { 0x1151001, &lbl_8056F348, { 0, 0, 0 } },
+    { 0, &lbl_8056F34C, { 0, 0, 0 } },
+};
+typedef struct Event8D58C { s32 unk0; s32 unk4; Obj803EA408_fB0 *str; s32 unkC; s32 unk10; } Event8D58C;
 
 void *fn_8008D290(Obj803EA408 *arg0, void *arg1) {
     M2C_UNK fn_80093C3C(void *, void *, M2C_UNK);
@@ -109,7 +113,7 @@ void *fn_8008D334(Obj803EA408 *arg0, s32 arg1) {
             fn_80010E90(arg0->fA0, 0);
             arg0->fA0 = 0;
         }
-        if (((u8 *)arg0 + 0xB0 != NULL) && (arg0->fB0 != NULL)) {
+        if ((&arg0->fB0 != NULL) && (arg0->fB0 != NULL)) {
             temp_r3 = arg0->fB0;
             temp_r0 = temp_r3->f8 - 1;
             temp_r3->f8 = temp_r0;
@@ -198,7 +202,7 @@ s32 strlen(s8 *);
 void fn_8008D58C(Obj803EA408 *arg0, void *arg1, s8 *arg2) {
  Event8D58C *q;
  Event8D58C *p;
- T_fn_8008D58C_str *str;
+ Obj803EA408_fB0 *str;
  s32 len, v;
  p=fn_803AF448(arg1);
  p->unk4=1; p->unk10=2;
@@ -207,7 +211,7 @@ void fn_8008D58C(Obj803EA408 *arg0, void *arg1, s8 *arg2) {
  if(arg2 && *arg2) {
  len=strlen(arg2);
  if(!arg2 || len<=0) str=0;
- else str=(T_fn_8008D58C_str *)fn_803ACD98(&p->str,arg2,len,0);
+ else str=(Obj803EA408_fB0 *)fn_803ACD98(&p->str,arg2,len,0);
  p->str=str;
  } else p->str=0;
  v=((s32)arg0->f94);
@@ -296,7 +300,7 @@ static inline void *StrCreate(void *owner, s8 *s, s32 len) {
 }
 
 extern void *lbl_8056FC10;
-static inline void *StrCStr(T_fn_8008D8F0_t *s) {
+static inline void *StrCStr(Obj803EA408_fB0 *s) {
     return s ? (u8 *)s + 0xC : lbl_8056FC10;
 }
 
@@ -345,7 +349,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
     Pair s78, s70;
     Wide w1, w2, w3, w4, w5;
     s32 zero;
-    T_fn_8008D8F0_t *tmp;
+    Obj803EA408_fB0 *tmp;
     s32 handle;
     u32 h0, h1, h2, h3, h4, h5, h6, h7, e1, e2, e3, e0, q0;
     const char *msg = (const char *)lbl_803EA230;
@@ -410,7 +414,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         }
         arg0->f9C = (Obj803EC0E0 *)p;
         if (made) {
-            T_fn_8008D8F0_t *t = tmp;
+            Obj803EA408_fB0 *t = tmp;
             if (t && --t->f8 == 0) fn_8037D0E8(t, 0);
         }
         arg0->f58++;
@@ -468,7 +472,7 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         void *name;
         struct Obj80406E20V *child;
         s32 v;
-        u8 *hdr;
+        T_fn_8008D8F0_hdr *hdr;
         u32 *h;
         u32 *e;
         u32 off;
@@ -490,10 +494,10 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
             fn_800179FC(arg0, msg + 0x130);
             goto fail;
         }
-        hdr = fn_8008F528(0);
-        off = ((T_fn_8008D8F0_hdr *)hdr)->f8;
+        hdr = (T_fn_8008D8F0_hdr *)(fn_8008F528(0));
+        off = hdr->f8;
         off = ((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000));
-        h = (u32 *)(hdr + off);
+        h = (u32 *)((u8 *)hdr + off);
         h0 = h[0]; h[0] = __lwbrx(&h0, 0);
         h1 = h[1]; h[1] = __lwbrx(&h1, 0);
         h2 = h[2]; h[2] = __lwbrx(&h2, 0);
@@ -528,7 +532,6 @@ char lbl_803EA3CC[] = "Script Not Exist";
 char lbl_803EA3E0[] = "Script Not Loaded";
 char lbl_803EA3F4[] = "Process not Found";
 #pragma force_active reset
-typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 void *lbl_803EA408[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_8008D334, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8008D58C, (void *)fn_80093DC0 };
 
 void fn_8008DF74(Obj803EA408 *arg0) {
@@ -617,7 +620,7 @@ void fn_8008E15C(void) {
     *(PtmfConst *)((u8 *)lbl_803EA230 + 0x30) = lbl_803EA230_ptmf230;
     *(PtmfConst *)((u8 *)lbl_803EA230 + 0x44) = lbl_803EA230_ptmf23C;
     *(PtmfConst *)((u8 *)lbl_803EA230 + 0x58) = lbl_803EA230_ptmf248;
-    *(Pmf *)((u8 *)lbl_803EA230 + 0x6C) = lbl_803C9750;
+    *(Pmf *)&lbl_803EA230[5].handler = lbl_803C9750;
 }
 
 #pragma force_active on

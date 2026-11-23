@@ -17,7 +17,14 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 void *fn_80078824(Obj803E8748 *arg0, s32 arg1);
-extern void *lbl_803E86D0[];
+typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+/* one event handler of the table: event id, name, handler (pointer to member function, filled by fn_80078960) */
+typedef struct EvtHandler80078 {
+    u32 id;
+    u8 *name;
+    union { PtmfConst c; Pmf pmf; } handler;
+} EvtHandler80078;
+extern EvtHandler80078 lbl_803E86D0[];
 extern void *lbl_803E8748[];
 extern void fn_800074F8();
 extern void fn_8006B61C();
@@ -38,7 +45,14 @@ extern u8 lbl_8056F068[];
 extern u8 lbl_8056F070[];
 extern u8 lbl_8056F078[];
 extern u8 lbl_8056F080[];
-void *lbl_803E86D0[0x1E] = { (void *)0x00000001, (void *)&lbl_8056F058, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_8056F060, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1000, (void *)&lbl_8056F068, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1001, (void *)&lbl_8056F070, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x010B1002, (void *)&lbl_8056F078, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_8056F080, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+EvtHandler80078 lbl_803E86D0[6] = {
+    { 0x00000001, lbl_8056F058, { { 0, 0, 0 } } },
+    { 0x00000002, lbl_8056F060, { { 0, 0, 0 } } },
+    { 0x010B1000, lbl_8056F068, { { 0, 0, 0 } } },
+    { 0x010B1001, lbl_8056F070, { { 0, 0, 0 } } },
+    { 0x010B1002, lbl_8056F078, { { 0, 0, 0 } } },
+    { 0x00000000, lbl_8056F080, { { 0, 0, 0 } } },
+};
 void *lbl_803E8748[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_80078824, (void *)fn_80093E54, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_803ABC70, (void *)fn_803ABC74, (void *)fn_803ABC78, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_800074F8, (void *)fn_8006B61C, (void *)fn_80093DC0 };
 
 void *fn_80078680(Obj803E8748 *arg0, s32 arg1, s32 arg2) {
@@ -53,7 +67,7 @@ void *fn_80078680(Obj803E8748 *arg0, s32 arg1, s32 arg2) {
     fn_80093C3C(arg0, arg1, arg2);
     arg0->f10 = ((u8 *)lbl_803E8748);
     arg0->f0 = 0x52594C4D;
-    fn_8009518C(arg0, ((u8 *)lbl_803E86D0));
+    fn_8009518C(arg0, lbl_803E86D0);
     fn_80078818(arg0);
     arg0->f94 = 0;
     arg0->f9C = 0xFF;
@@ -160,7 +174,6 @@ void fn_80078934(void *arg0) {
 }
 
 /* ---- the file's static initialiser (was auto/text_80078960.c) ---- */
-typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
 static PtmfConst lbl_803E8788 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800788C0 };
 static PtmfConst lbl_803E8794 = { 0x00000000, 0xFFFFFFFF, (u32)fn_800788EC };
 static PtmfConst lbl_803E87A0 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80078934 };
@@ -169,11 +182,11 @@ static PtmfConst lbl_803E87B8 = { 0x00000000, 0xFFFFFFFF, (u32)fn_80078934 };
 extern const Pmf lbl_803C9750;
 
 void fn_80078960(void) {
-    *(PtmfConst *)((u8 *)lbl_803E86D0 + 0x8) = lbl_803E8788;
-    *(PtmfConst *)((u8 *)lbl_803E86D0 + 0x1C) = lbl_803E8794;
-    *(PtmfConst *)((u8 *)lbl_803E86D0 + 0x30) = lbl_803E87A0;
-    *(PtmfConst *)((u8 *)lbl_803E86D0 + 0x44) = lbl_803E87AC;
-    *(PtmfConst *)((u8 *)lbl_803E86D0 + 0x58) = lbl_803E87B8;
+    *(PtmfConst *)((u8 *)lbl_803E86D0 + 0x8) = lbl_803E8788; /* hack: = lbl_803E86D0[0].handler.c; the byte-address form gives the target's register order */
+    lbl_803E86D0[1].handler.c = lbl_803E8794;
+    lbl_803E86D0[2].handler.c = lbl_803E87A0;
+    lbl_803E86D0[3].handler.c = lbl_803E87AC;
+    lbl_803E86D0[4].handler.c = lbl_803E87B8;
     *(Pmf *)((u8 *)lbl_803E86D0 + 0x6C) = lbl_803C9750;
 }
 
