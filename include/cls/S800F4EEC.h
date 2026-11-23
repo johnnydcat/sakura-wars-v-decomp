@@ -11,6 +11,6 @@
     u8 p220[0x18]; \
     u8 *f238; \
     u8 p23C[0x230]; \
-    void *f46C;
+    struct SlgUnit *f46C; /* the actor this one is attached to (SlgUnitEntAx_StartArmMotion: its matrix f150, SlgUnit_SetMotion) */
 typedef struct S800F4EEC { S800F4EEC_MEMBERS } S800F4EEC;
 #endif

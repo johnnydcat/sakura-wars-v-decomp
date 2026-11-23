@@ -469,10 +469,6 @@ void SlgMapSys_Phase4Pre(SlgMapSys *arg0) {
 #pragma push
 #pragma opt_loop_invariants off
 
-typedef struct V_fn_80185888_arg0_fD4_k {
-    u8 p0[0x90];
-    s32 f90;
-} V_fn_80185888_arg0_fD4_k;
 s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
     void *GnkNew(s32);
     void *GnkNewArray(s32);
@@ -568,7 +564,7 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
         c2 = (Obj803EC830 *)((void**)res->f5C)[2];
     }
     if (c2 != NULL && (arg0->fD0 = Swap32_85888(((u32)c2->f10))) != 0) {
-        arg0->fD4 = (void **)p = (void **)GnkNewArray(arg0->fD0 * 4);
+        arg0->fD4 = (HyModel **)p = (HyModel **)GnkNewArray(arg0->fD0 * 4);
         if (p == NULL) {
             goto fail;
         }
@@ -579,11 +575,11 @@ s32 SlgMapSys_LoadResident(SlgMapSys *arg0, s32 arg1) {
                 if (p != NULL) {
                     p = (Obj803EC830 *)(HyModel_ctor(p, GnuChunk_GetChild(c2, k)));
                 }
-                arg0->fD4[k] = p;
+                arg0->fD4[k] = (HyModel *)p;
                 if (arg0->fD4[k] == NULL) {
                     goto fail;
                 }
-                while (((V_fn_80185888_arg0_fD4_k *)arg0->fD4[k])->f90 != 0) {
+                while (arg0->fD4[k]->f90 != 0) {
                     OSSleepTicks((u32)(*(u32 *)0x800000F8 / 4) / 1000000);
                 }
             }
@@ -783,7 +779,7 @@ void SlgMapSys_Release(s32 arg0) {
   }
   if((a0->f84)) {GnkDeleteArray((a0->f84));a0->f84 = 0;}
  }
- arr=a0->fD4;
+ arr=(void **)a0->fD4;
  a0->f80=0;
  if(arr) {
   for(i=0;i<a0->fD0;i++) {

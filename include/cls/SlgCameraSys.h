@@ -4,17 +4,17 @@
 #include "cls/SlgWorkRef.h"
 /* Obj804037E8_cam: one 0x2C-byte per-actor-kind limit record of an Obj804037E8_f54 (SlgCameraSys::f58 points to one) */
 typedef struct Obj804037E8_cam {
-    f32 yawRate; /* yaw rate */
-    f32 zoomRate; /* zoom rate */
-    f32 yawLimit; /* yaw limit (degrees) */
-    f32 pitchLimitUp; /* pitch limit, up */
-    f32 pitchLimitDown; /* pitch limit, down */
-    s32 hOffsetOn; /* horizontal offset enabled */
-    s32 vOffsetOnNeg; /* vertical offset enabled (negative angle) */
-    s32 vOffsetOnPos; /* vertical offset enabled (positive angle) */
-    f32 hOffset; /* horizontal offset */
-    f32 vOffsetPos; /* vertical offset (positive angle) */
-    f32 vOffsetNeg; /* vertical offset (negative angle) */
+    f32 yawRate;      /* degrees per unit of frame time: SlgCameraSys.f70 (the yaw, which otherwise follows the target's facing) += yawRate * dt * stick */
+    f32 f4;           /* scales the stick axis added to SlgCameraSys.f7C (clamped 0..1, the parameter of the eye-offset curves f54->f24/f30) */
+    f32 yawLimit;     /* degrees: SlgCameraSys.f70 = yawLimit * stick, clamped to +-yawLimit */
+    f32 fC;           /* degrees: SlgCameraSys.f6C = fC * stick for stick >= 0; f6C is clamped to >= -fC */
+    f32 f10;          /* degrees: SlgCameraSys.f6C = f10 * stick for stick < 0; f6C is clamped to <= f10 */
+    s32 hOffsetOn;    /* enables hOffset */
+    s32 vOffsetOnNeg; /* enables vOffsetNeg */
+    s32 vOffsetOnPos; /* enables vOffsetPos */
+    f32 hOffset;      /* moved along the target position's x in proportion to f70 / yawLimit */
+    f32 vOffsetPos;   /* moved along the target position's y in proportion to f6C / f10 (f6C >= 0) */
+    f32 vOffsetNeg;   /* moved along the target position's y in proportion to -f6C / fC (f6C < 0) */
 } Obj804037E8_cam;
 /* Obj804037E8_f54: an entry of the table SlgCameraSys::f54 points to (a scene camera setting) */
 typedef struct Obj804037E8_f54 {

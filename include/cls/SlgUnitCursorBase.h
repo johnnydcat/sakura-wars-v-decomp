@@ -32,13 +32,13 @@ typedef struct Obj80406768_fBC {
     f32 f80; \
     f32 f84; \
     f32 f88; \
-    f32 mtx[3][4];   /* world matrix, rebuilt each frame and copied to the model (+0x10) */ \
+    f32 mtx[3][4];   /* 3x4 matrix (IzMtx_*): identity, translate f4C, rotate ZYX f6C/f70/f74, scale f7C; copied to fD0 + 0x10 */ \
     struct Obj80406768_fBC *fBC; \
     s32 fC0; \
     s32 fC4; \
     s32 fC8; \
     s32 fCC; \
-    struct AbkPlayer *model; /* the model (new 0xD0 + AbkPlayer_ctor; cls/AbkBase.h) */ \
+    struct AbkPlayer *fD0; /* new 0xD0 + AbkPlayer_ctor (cls/AbkBase.h); drawn with mtx */ \
     u32 fD4; \
     s32 fD8; \
     f32 fDC; \

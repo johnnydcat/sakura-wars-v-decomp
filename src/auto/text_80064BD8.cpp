@@ -7,9 +7,7 @@ typedef struct StrPool_803B7D78 { char s0[1]; char s1[3]; char s4[4]; char s8[4]
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E71D0_f38 Obj803E71D0_f38;
 typedef struct Obj803E73C8_f38_f28 Obj803E73C8_f38_f28;
-typedef struct T_fn_8006560C_node T_fn_8006560C_node;
 typedef struct T_fn_8006560C_value T_fn_8006560C_value;
-typedef struct T_fn_8006583C_node T_fn_8006583C_node;
 #define Obj803E71D0_f38_MEMBERS \
     u8 p0[0xC]; \
     s32 fC; \
@@ -24,23 +22,10 @@ struct Obj803E71D0_f38 { Obj803E71D0_f38_MEMBERS };
     u8 p0[0x50]; \
     u64 f50;
 struct Obj803E73C8_f38_f28 { Obj803E73C8_f38_f28_MEMBERS };
-#define T_fn_8006560C_node_MEMBERS \
-    void *f0; \
-    u8 f4[0x40]; \
-    s32 f44; \
-    s32 f48;
-struct T_fn_8006560C_node { T_fn_8006560C_node_MEMBERS };
 #define T_fn_8006560C_value_MEMBERS \
     s32 f0; \
     s32 f4;
 struct T_fn_8006560C_value { T_fn_8006560C_value_MEMBERS };
-#define T_fn_8006583C_node_MEMBERS \
-    struct T_fn_8006583C_node *f0; \
-    char f4[0x40]; /* the name */ \
-    s64 f44; /* 4-aligned: the node is 0x4C bytes */
-#pragma pack(push, 4)
-struct T_fn_8006583C_node { T_fn_8006583C_node_MEMBERS };
-#pragma pack(pop)
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
@@ -339,7 +324,7 @@ void *GnkDebugMenuSelect_ctor2(GnkDebugMenuSelect *arg0, s32 arg1, s32 arg2, s32
 M2C_UNK GnkDebugMenuSelect_Init(GnkDebugMenuSelect *arg0) {
  Unk80064A44Value sp20,sp18,sp10,sp8; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
  arg0->f0 = 0x53534447;
- arg0->fF0=0;
+ arg0->fF0_p=0;
  arg0->fF4_b=0;
  arg0->f13C=0;
  arg0->fC4=-1;
@@ -381,10 +366,10 @@ M2C_UNK GnkDebugMenuSelect_dtor(GnkDebugMenuSelect *arg0, s32 arg1) {
 void GnkDebugMenuSelect_Phase3Pre(GnkDebugMenuSelect *arg0) {
     M2C_UNK GnkDebugMenuBase_DrawName(void *);
     s32 fn_80064378(void *arg0);
-    T_fn_8006583C_node *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *);
+    Obj803E72A8_fF0 *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *);
     void GnkDebugMenuBase_Printf(void *, void *, ...);
     
-    T_fn_8006583C_node *temp_r31;
+    Obj803E72A8_fF0 *temp_r31;
     Obj803E71D0_f38 *temp_r4;
 
     if (fn_80064378(arg0) != 0) {
@@ -404,24 +389,24 @@ void GnkDebugMenuSelect_Phase3Pre(GnkDebugMenuSelect *arg0) {
 void *strncpy(void *,const void *,u32);
 s32 GnkDebugMenuSelect_InsertEntry(GnkDebugMenuSelect *arg0, s32 index, char *name, T_fn_8006560C_value *value) {
 Unk80064A44Value sp10,sp8;
-void **link;
-T_fn_8006560C_node *node;
-void *old; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
-link=(void **)(&arg0->fF0);
+Obj803E72A8_fF0 **link;
+Obj803E72A8_fF0 *node;
+Obj803E72A8_fF0 *old; Obj803E71D0V *obj = (Obj803E71D0V *)arg0;
+link=&arg0->fF0_p;
 while(link && index>=0) {
 if(index==0) {
 old=*link;
-node=(T_fn_8006560C_node *)GnkNew(0x4C);
+node=(Obj803E72A8_fF0 *)GnkNew(0x4C);
 if(node) {
-node->f44=0;
-node->f48=0;
+node->f44_w[0]=0;
+node->f44_w[1]=0;
 }
 *link=node;
 if(!node) return 0;
 node->f0=old;
 strncpy(node->f4,name,0x3F);
-node->f44=value->f0;
-node->f48=value->f4;
+node->f44_w[0]=value->f0;
+node->f44_w[1]=value->f4;
 arg0->fC4=0;
 arg0->fC8=1;
 sp10.value=GnuValue_GetInt(&arg0->fBC);sp10.type=1;
@@ -433,7 +418,7 @@ obj->m80063C2C(&sp8);
 arg0->f13C++;
 return 1;
 }
-link=(void **)*link;
+link=&(*link)->f0;
 index--;
 }
 return 0;
@@ -443,10 +428,10 @@ return 0;
 M2C_UNK GnkDebugMenuSelect_ClearEntries(GnkDebugMenuSelect *arg0) {
     Unk80064A44 *arg0_s = (Unk80064A44 *)arg0;
 Unk80064A44Value sp18,sp10,sp8;
-void *next;
-void *node=((void*)arg0->fF0);
-while(node) { next=*(void **)node;GnkDelete(node);node=next; }
-arg0->fF0=0;
+Obj803E72A8_fF0 *next;
+Obj803E72A8_fF0 *node=arg0->fF0_p;
+while(node) { next=node->f0;GnkDelete(node);node=next; }
+arg0->fF0_p=0;
 arg0->fF4_b=0;
 arg0->f13C=0;
 arg0->fC4=-1;
@@ -462,14 +447,14 @@ sp8.value=-1;sp8.type=1;
 }
 #pragma global_optimizer reset
 
-T_fn_8006583C_node *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *arg0);
+Obj803E72A8_fF0 *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *arg0);
 
-T_fn_8006583C_node *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *arg0) {
+Obj803E72A8_fF0 *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *arg0) {
     s32 GnuValue_GetInt(void *);
-    T_fn_8006583C_node *node;
+    Obj803E72A8_fF0 *node;
     s32 n;
 
-    node = (T_fn_8006583C_node *)arg0->fF0;
+    node = arg0->fF0_p;
     n = GnuValue_GetInt(&arg0->fBC);
     while (node != 0 && n-- > 0) {
         node = node->f0;
@@ -478,17 +463,17 @@ T_fn_8006583C_node *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *arg0)
 }
 
 s64 GnkDebugMenuSelect_GetValue(GnkDebugMenuSelect *arg0) {
-    T_fn_8006583C_node *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *);
+    Obj803E72A8_fF0 *GnkDebugMenuSelect_GetCurrentEntry(GnkDebugMenuSelect *);
     return GnkDebugMenuSelect_GetCurrentEntry(arg0)->f44;
 }
 
 s32 GnkDebugMenuSelect_FindValue(const GnkDebugMenuSelect *arg0, s32 arg1) {
     s32 GnuValue_NotEquals(void *, s32);
-    T_fn_8006583C_node *node;
+    Obj803E72A8_fF0 *node;
     s32 i;
     s32 ret;
 
-    node = (T_fn_8006583C_node *)(arg0)->fF0;
+    node = (arg0)->fF0_p;
     i = 0;
     while (node != 0 && GnuValue_NotEquals(&node->f44, arg1) != 0) {
         node = node->f0;

@@ -246,7 +246,7 @@ arg0->f70+=IzFtoI(182.04445f*value);changed=1;
 zero=0.0f; axis=gSlgWork->f3098;
 if(zero!=axis){
 prm=arg0->f58;
-value=prm->zoomRate*axis+arg0->f7C;
+value=prm->f4*axis+arg0->f7C;
 arg0->f7C=value;
 if(value<zero)arg0->f7C=zero;
 else if(value>1.0f)arg0->f7C=1.0f;
@@ -298,13 +298,13 @@ axis=gSlgWork->f3094;
 prm=arg0->f58;
 arg0->f70=IzFtoI(182.04445f*(prm->yawLimit*axis));
 axis=gSlgWork->f3098;
-if(axis>=0.0f){prm=arg0->f58;arg0->f6C=IzFtoI(182.04445f*(prm->pitchLimitUp*axis));}
-else{prm=arg0->f58;arg0->f6C=IzFtoI(182.04445f*(prm->pitchLimitDown*axis));}
+if(axis>=0.0f){prm=arg0->f58;arg0->f6C=IzFtoI(182.04445f*(prm->fC*axis));}
+else{prm=arg0->f58;arg0->f6C=IzFtoI(182.04445f*(prm->f10*axis));}
 }}
 angle=arg0->f6C;wrapped=(angle&65535)|0xffff0000;if(angle>=0)wrapped=angle&65535;if(wrapped>=32768)wrapped=wrapped-65536+1;else if(wrapped< -32768)wrapped=wrapped+65536-1;arg0->f6C=wrapped;
 angle=arg0->f70;wrapped=(angle&65535)|0xffff0000;if(angle>=0)wrapped=angle&65535;if(wrapped>=32768)wrapped=wrapped-65536+1;else if(wrapped< -32768)wrapped=wrapped+65536-1;arg0->f70=wrapped;
-lower=IzFtoI(182.04445f*(value=(prm=arg0->f58)->pitchLimitDown));
-upper=IzFtoI(182.04445f*(value=(prm=arg0->f58)->pitchLimitUp));
+lower=IzFtoI(182.04445f*(value=(prm=arg0->f58)->f10));
+upper=IzFtoI(182.04445f*(value=(prm=arg0->f58)->fC));
 if(arg0->f6C>lower)arg0->f6C=lower;
 else if(arg0->f6C<-upper)arg0->f6C=-upper;
 limit=IzFtoI(182.04445f*(value=(prm=arg0->f58)->yawLimit));

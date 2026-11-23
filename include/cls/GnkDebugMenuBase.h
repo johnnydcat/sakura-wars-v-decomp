@@ -5,6 +5,15 @@
 /* Obj803E71D0_f38: the shared block f38 points to (0x58 bytes, allocated by the first node of a chain); each unit
    completes it with the members it uses */
 struct Obj803E71D0_f38;
+/* Obj803E72A8_fF0: an entry of GnkDebugMenuSelect's entry list (GnkDebugMenuSelect.fF0_p; GnkNew(0x4C) each,
+   GnkDebugMenuSelect_InsertEntry / _GetCurrentEntry / _FindValue / _ClearEntries) */
+#pragma pack(push, 4)
+typedef struct Obj803E72A8_fF0 {
+    struct Obj803E72A8_fF0 *f0; /* the next entry */
+    char f4[0x40];              /* the entry's text (strncpy 0x3F; printed by GnkDebugMenuSelect_Phase3Pre) */
+    union { s64 f44; s32 f44_w[2]; }; /* the value (4-aligned: the entry is 0x4C bytes) */
+} Obj803E72A8_fF0;
+#pragma pack(pop)
 /* GnkDebugMenuBase: vtable GnkDebugMenuBase_vtbl (auto/text_80063CA8.cpp); ctor/dtor GnkDebugMenuBase_ctor, GnkDebugMenuBase_dtor; base GnkTask */
 #define Obj803E71D0_MEMBERS \
     Obj803E71D0_MEMBERS_TO_F13C \
@@ -30,7 +39,7 @@ struct Obj803E71D0_f38;
     struct GnkDebugMenuBase *fE4; \
     struct GnkDebugMenuBase *fE8;   /* previous sibling */ \
     struct GnkDebugMenuBase *fEC; \
-    s32 fF0; \
+    union { s32 fF0; struct Obj803E72A8_fF0 *fF0_p; /* GnkDebugMenuSelect: the entry list */ }; \
     union { s32 fF4; u8 fF4_b; }; \
     s32 fF8; \
     void *fFC; \

@@ -1417,7 +1417,7 @@ void SlgUnitEntAx_StartArmMotion(S800F4EEC *arg0) {
  s32 SlgUnitEntAx_GetSpiralIndex(SlgUnitEntAx *); M2C_UNK SlgUnit_SetMotion(void *,s32);
  u32 SlgUnit_RemapResId(void *,s32); void *SlgUnit_CreateAbkFromDesc(void *,s32,s32,s32); M2C_UNK SlgUnitAbk_AttachToUnit(void *,s32,s32);
  M2C_UNK SlgUnit_UpdateTransform(void *); M2C_UNK IzMtx_Copy(void *,void *);
- GnuMdlInfo *table; GnuMdlInfo_entry *entry; u32 index; s32 value; GnuMdlInfo_item *item; s32 type; S801B3040 *effect; SlgUnit *parent; void *pos; S801B27DC *owner;
+ GnuMdlInfo *table; GnuMdlInfo_entry *entry; u32 index; s32 value; GnuMdlInfo_item *item; s32 type; S801B3040 *effect; SlgUnit *parent; void *pos; SlgUnit *owner;
  type=SlgUnitEntAx_GetSpiralIndex((SlgUnitEntAx *)arg0); if(type>2) type=2; if(type<0) type=0;
  if(!arg0->f21C) entry=NULL; else {index=SlgUnit_RemapResId(arg0,0x45); table=arg0->f21C;
  if(index>=table->f18->f8) entry=NULL;

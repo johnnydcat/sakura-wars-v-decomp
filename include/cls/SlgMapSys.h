@@ -52,7 +52,7 @@ typedef struct Obj804050C8_f48 {
         }; \
     }; \
     u32 fD0; \
-    void * *fD4; \
+    struct HyModel **fD4;   /* the stage models (HyModel_ctor results, fD0 of them) */ \
     struct SlgMapCollision *fD8; \
     u32 fDC; \
     void * *fE0; \

@@ -117,7 +117,7 @@ struct T_fn_801AB1EC_arg1_f8 { T_fn_801AB1EC_arg1_f8_MEMBERS };
     u8 p8[0x10]; \
     u32 f18; \
     u8 p1C[0xB4]; \
-    struct DelObj4 *model;
+    struct DelObj4 *fD0;
 struct T_fn_801AB3E8_arg0 { T_fn_801AB3E8_arg0_MEMBERS };
 typedef struct ReqB {
     s32 a, b, c, d, e, f, g, h;
@@ -317,7 +317,7 @@ arg0->f80=0.0f;
 arg0->f7C=0.0f;
 arg0->f88=1.0f;
 IzMtx_Identity((s32)arg0->mtx);
-arg0->model=0;
+arg0->fD0=0;
 arg0->fBC=0;
 arg0->fC0=0;
 arg0->fC4=-1;
@@ -370,10 +370,10 @@ void SlgUnitCursorBase_Kill(T_fn_801AB3E8_arg0 *arg0) {
     u32 a, b;
 
     GnkPrintf(lbl_803C3328.s26);
-    owned = arg0->model;
+    owned = arg0->fD0;
     if (owned != NULL) {
         delete owned;
-        arg0->model = (DelObj4 *)NULL;
+        arg0->fD0 = (DelObj4 *)NULL;
     }
     a = arg0->f4 | 0x08000000; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     b = arg0->f18 | 0x80000000;
@@ -409,7 +409,7 @@ void SlgUnitCursorBase_Phase2Pre(SlgUnitCursorBase *arg0){
  arg0->fD4&=~1;
  fn_801AC5E4(arg0);
  flags=arg0->fD4;
- if((flags&1)&&arg0->model){
+ if((flags&1)&&arg0->fD0){
  if(flags&4)rate=1.0f;
  else {
  table=gSlgWork->f50;
@@ -455,9 +455,9 @@ arg0->f4C=x;arg0->f50=y;arg0->f54=z;
  IzMtx_CopyRotZYX((s32)arg0->mtx,(s32)arg0->mtx,arg0->f6C,arg0->f70,arg0->f74);
  fn_801AC0AC(arg0,(T_fn_801AC0AC_arg1 *)(&arg0->f7C));
  IzMtx_CopyScale((s32)arg0->mtx,(s32)arg0->mtx,&arg0->f7C);
- IzMtx_Copy((u8*)arg0->model+0x10,(s32)arg0->mtx);
+ IzMtx_Copy((u8*)arg0->fD0+0x10,(s32)arg0->mtx);
  if((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000)finalSpeed=0.0f;else finalSpeed=gSlgRoot->f50;
- AbkPlayer_Calc(arg0->model,finalSpeed);
+ AbkPlayer_Calc(arg0->fD0,finalSpeed);
  GnuEnvChange_dtor(state,-1);
  }
 }
@@ -473,10 +473,10 @@ M2C_UNK SlgUnitCursorBase_Phase3Pre(SlgUnitCursorBase *arg0) {
 
     arg0->fD4 &= ~2;
     fn_801AC5E4(arg0);
-    if ((arg0->fD4 & 2) && arg0->model != 0) {
+    if ((arg0->fD4 & 2) && arg0->fD0 != 0) {
         GnuEnvChange_ctor(sp8, 1, 0x1B59, 0, 0);
-        AbkPlayer_Draw(arg0->model);
-        AbkPlayer_Update(arg0->model);
+        AbkPlayer_Draw(arg0->fD0);
+        AbkPlayer_Update(arg0->fD0);
         GnuEnvChange_dtor(sp8, -1);
     }
 }
@@ -520,16 +520,16 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
     if (arg3 != 0 && arg1 == arg0->fC4 && arg2 == arg0->fC8) {
         return;
     }
-    obj = arg0->model;
+    obj = arg0->fD0;
     if (obj) {
         delete (DelObj4 *)obj;
-        arg0->model = 0;
+        arg0->fD0 = 0;
     }
     obj = (AbkPlayer *)AbkNew(0xD0);
     if (obj) {
         obj = (AbkPlayer *)AbkPlayer_ctor(obj, 1.0f);
     }
-    arg0->model = obj;
+    arg0->fD0 = obj;
     if (!obj) {
         GnkErrorf((char *)lbl_803C3328.s49);
         arg0->f4 |= 0x40000000;
@@ -539,18 +539,18 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
     entry = table ? &table->f20[gSlgFlag->f8].f0 : 0;
     valid = entry ? *entry : 0;
     arg0->fC0 = valid != 0;
-    AbkPlayer_Start(arg0->model, arg0->fCC, arg0->fC0, 0, 0, 0);
+    AbkPlayer_Start(arg0->fD0, arg0->fCC, arg0->fC0, 0, 0, 0);
     arg0->fC4 = arg1;
-    ((TrackObj *) arg0->model)->v03(arg1, 1);
+    ((TrackObj *) arg0->fD0)->v03(arg1, 1);
     if (arg0->fC4 == 2) {
         S8019F284 *mgr = &gSlgWork->f64_s;
         owner = (T_fn_801AB8CC_owner *)mgr->f4;
         data = (T_fn_801AB8CC_data *)SlgUnits_FindById(mgr, arg0->fD8);
         if (!data) {
-            obj = arg0->model;
+            obj = arg0->fD0;
             if (obj) {
                 delete (DelObj4 *)obj;
-                arg0->model = 0;
+                arg0->fD0 = 0;
             }
             return;
         }
@@ -587,10 +587,10 @@ void SlgUnitCursorBase_StartTrunk(SlgUnitCursorBase *arg0, s32 arg1, s32 arg2, s
             }
         }
         arg0->fC8 = mode;
-        fn_8001B480(arg0->model, arg0->fC4, 1, mode);
+        fn_8001B480(arg0->fD0, arg0->fC4, 1, mode);
     } else if (arg2 >= 0) {
         arg0->fC8 = arg2;
-        fn_8001B480(arg0->model, arg0->fC4, 1, arg2);
+        fn_8001B480(arg0->fD0, arg0->fC4, 1, arg2);
     }
 }
 

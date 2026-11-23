@@ -958,10 +958,10 @@ obj3->fC=arg1->f4B8;}
  angle=arg0->f6C;
  if(angle>=0 && arg0->f58->vOffsetOnPos) {
  value=IzItoF(angle);lim=arg0->f58;
- arg3->f4+=lim->vOffsetPos*((0.00549316406f*value)/lim->pitchLimitDown);
+ arg3->f4+=lim->vOffsetPos*((0.00549316406f*value)/lim->f10);
  } else if(arg0->f58->vOffsetOnNeg) {
  value=IzItoF(-angle);lim=arg0->f58;
- value=arg3->f4-lim->vOffsetNeg*((0.00549316406f*value)/lim->pitchLimitUp);
+ value=arg3->f4-lim->vOffsetNeg*((0.00549316406f*value)/lim->fC);
  arg3->f4=value;
  limit=arg0->f54->f0+arg1->fC0;
  if(value<limit) arg3->f4=limit;
@@ -1100,11 +1100,11 @@ void fn_801718B8(SlgCameraSys *arg0, SlgFreeCursorUnit *arg1,S8039E528 *arg2,S80
     if (angle >= 0 && (arg0->f58)->vOffsetOnPos) {
         k = IzItoF(angle);
         data = arg0->f58;
-        arg3->f4 -= data->vOffsetPos * ((0.00549316406f * k) / data->pitchLimitDown);
+        arg3->f4 -= data->vOffsetPos * ((0.00549316406f * k) / data->f10);
     } else if ((arg0->f58)->vOffsetOnNeg) {
         k = IzItoF(-angle);
         data = arg0->f58;
-        arg3->f4 += data->vOffsetNeg * ((0.00549316406f * k) / data->pitchLimitUp);
+        arg3->f4 += data->vOffsetNeg * ((0.00549316406f * k) / data->fC);
     }
     angle = arg0->f70;
     if (angle >= 0 && (arg0->f58)->hOffsetOn) {
@@ -1349,10 +1349,10 @@ void fn_801720E0(SlgCameraSys *arg0, SlgUnitTn2 *arg1, S8039E528 *arg2, S8039E52
  step=arg0->f6C;
  if(step>=0 && arg0->f58->vOffsetOnPos){
  val=IzItoF(step);lim=arg0->f58;
- arg3->f4=lim->vOffsetPos*((0.00549316406f*val)/lim->pitchLimitDown)+arg3->f4;
+ arg3->f4=lim->vOffsetPos*((0.00549316406f*val)/lim->f10)+arg3->f4;
  }else if(arg0->f58->vOffsetOnNeg){
  val=IzItoF(-step);lim=arg0->f58;
- arg3->f4=arg3->f4-lim->vOffsetNeg*((0.00549316406f*val)/lim->pitchLimitUp);
+ arg3->f4=arg3->f4-lim->vOffsetNeg*((0.00549316406f*val)/lim->fC);
  limit=arg0->f54->f0+arg1->fC0;
  if(arg3->f4<limit)arg3->f4=limit;
  }
@@ -1396,10 +1396,10 @@ sum=tmp;assignA040(((void *)arg3),&sum);
 angle=arg0->f6C;
 if(angle>=0&&(arg0->f58)->vOffsetOnPos){
 value=IzItoF(angle);verticalData=arg0->f58;
-arg3->f4-=verticalData->vOffsetPos*(0.00549316406f*value/verticalData->pitchLimitDown);
+arg3->f4-=verticalData->vOffsetPos*(0.00549316406f*value/verticalData->f10);
 }else if((arg0->f58)->vOffsetOnNeg){
 value=IzItoF(-angle);verticalData2=arg0->f58;
-arg3->f4+=verticalData2->vOffsetNeg*(0.00549316406f*value/verticalData2->pitchLimitUp);
+arg3->f4+=verticalData2->vOffsetNeg*(0.00549316406f*value/verticalData2->fC);
 }
 angle=arg0->f70;
 if(angle>=0&&(arg0->f58)->hOffsetOn){
