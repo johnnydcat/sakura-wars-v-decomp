@@ -7,6 +7,9 @@ typedef struct Obj804037E8_f54 {
     u8 p0[0x4];
     s32 f4;
     s32 f8;
+    u8 pC[0x10];
+    f32 f1C;
+    s32 f20;
 } Obj804037E8_f54;
 /* Obj804037E8_v4: four words copied as one block (f6C..f78 -> f118..f124) */
 typedef struct Obj804037E8_v4 {

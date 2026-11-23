@@ -629,7 +629,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80132168 *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {

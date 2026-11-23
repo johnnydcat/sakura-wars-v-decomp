@@ -82,8 +82,6 @@ typedef struct T_fn_8010C708_obj2 T_fn_8010C708_obj2;
 typedef struct T_fn_8010C9A0_entry T_fn_8010C9A0_entry;
 typedef struct T_fn_8010C9A0_value T_fn_8010C9A0_value;
 typedef struct T_fn_8010CC1C_eff T_fn_8010CC1C_eff;
-typedef struct T_fn_8010D838_table T_fn_8010D838_table;
-typedef struct T_fn_8010D838_table_f18 T_fn_8010D838_table_f18;
 typedef struct T_fn_8010D838_actor T_fn_8010D838_actor;
 typedef struct T_fn_8010DC68_temp_r28 T_fn_8010DC68_temp_r28;
 typedef struct T_fn_8010DD08_obj T_fn_8010DD08_obj;
@@ -206,15 +204,6 @@ struct T_fn_8010C9A0_value { T_fn_8010C9A0_value_MEMBERS };
     u8 p0[0xE8]; \
     u32 fE8;
 struct T_fn_8010CC1C_eff { T_fn_8010CC1C_eff_MEMBERS };
-#define T_fn_8010D838_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_8010D838_table_f18 *f18; \
-    void *f1C;
-struct T_fn_8010D838_table { T_fn_8010D838_table_MEMBERS };
-#define T_fn_8010D838_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_8010D838_table_f18 { T_fn_8010D838_table_f18_MEMBERS };
 #define T_fn_8010D838_actor_MEMBERS \
     u8 p0[0x238]; \
     void *f238;
@@ -1045,7 +1034,7 @@ void *fn_801B3700(void *,s32,s32,s32);
 M2C_UNK fn_801B3040(void *,s32,s32);
 u32 fn_800B4718(void *);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
-UnkSelectionOwner *p; Obj803EC3F8_entry *entry; T_fn_8010D838_actor *actor; T_fn_8010D838_table *table;
+UnkSelectionOwner *p; Obj803EC3F8_entry *entry; T_fn_8010D838_actor *actor; Obj803EC3F8 *table;
 u32 index;
 s32 value;
 if((u32)fn_8010D9A0((s32)arg0,arg1)>5) return 0;
@@ -1056,7 +1045,7 @@ if(!p) {
 if(!arg0->f21C) value=0;
 else {
 index=fn_801B2D10(arg0,0x44);
-table=(T_fn_8010D838_table *)(arg0->f21C);
+table=(Obj803EC3F8 *)(arg0->f21C);
 if(index>=table->f18->f8) entry=0;
 else entry=(Obj803EC3F8_entry *)((u8*)table->f1C+index*12);
 if(entry) {
@@ -1462,18 +1451,7 @@ typedef struct T_Task8010E278__Task8010E278_obj {
     void * f21C;
 } T_Task8010E278__Task8010E278_obj;
 
-typedef struct T_Task8010E278__Task8010E278_table {
-    u8 pad0[0x18];
-    struct T_Task8010E278__Task8010E278_f18 *f18;
-    void * f1C;
-} T_Task8010E278__Task8010E278_table;
 
-typedef struct T_Task8010E278__Task8010E278_entry {
-    u8 pad0[0x4];
-    s32 f4;
-    u8 pad8[0x1];
-    u8 f9;
-} T_Task8010E278__Task8010E278_entry;
 
 typedef struct T_Task8010E278__Task8010E278_p {
     u8 p0[0x14];
@@ -1481,15 +1459,11 @@ typedef struct T_Task8010E278__Task8010E278_p {
     u32 fE8;
 } T_Task8010E278__Task8010E278_p;
 
-typedef struct T_Task8010E278__Task8010E278_f18 {
-    u8 pad0[0x8];
-    u32 f8;
-} T_Task8010E278__Task8010E278_f18;
 Task8010E278::Task8010E278(void *arg1, s32 arg2) : Task801474CC(arg1, 0xA, arg2) {
-    T_Task8010E278__Task8010E278_table *table;
+    Obj803EC3F8 *table;
     u32 index;
     s32 value;
-    T_Task8010E278__Task8010E278_entry *entry;
+    Obj803EC3F8_entry *entry;
     T_Task8010E278__Task8010E278_obj *obj;
     T_Task8010E278__Task8010E278_p *p;
     void *actor;
@@ -1502,11 +1476,11 @@ Task8010E278::Task8010E278(void *arg1, s32 arg2) : Task801474CC(arg1, 0xA, arg2)
         value = 0;
     } else {
         index = fn_801B2D10(obj, 0x47);
-        table = (T_Task8010E278__Task8010E278_table *)obj->f21C;
+        table = (Obj803EC3F8 *)obj->f21C;
         if (index >= table->f18->f8) {
             entry = 0;
         } else {
-            entry = (T_Task8010E278__Task8010E278_entry *)((u8 *) table->f1C + index * 12);
+            entry = (Obj803EC3F8_entry *)((u8 *) table->f1C + index * 12);
         }
         if (entry != NULL) {
             if (entry->f9 == 0) {

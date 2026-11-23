@@ -210,7 +210,7 @@ static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_800FD7E8 *owner, s32 id) {
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
     if (entry) {
         if (entry->f9 == 0) return 0;
@@ -289,7 +289,7 @@ s32 fn_800FD840(Obj803F9C40 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 temp_r3 = fn_801B2D10(arg0, 0x43);
                 temp_r5 = arg0->f21C;
                 if (temp_r3 >= temp_r5->f18->f8) {
-                    var_r3_2 = (Obj803EC3F8_entry *)NULL;
+                    var_r3_2 = 0;
                 } else {
                     var_r3_2 = (&temp_r5->f1C[temp_r3]);
                 }

@@ -1,5 +1,6 @@
 /* Functions from 0x801B9E38 to 0x801BAF78, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj80407188.h"
 #include "cpp/Obj80406E20.hpp"
@@ -32,7 +33,7 @@ extern "C" {
     s32 fF4; \
     s32 fF8; \
     u8 pFC[0x120]; \
-    struct T_S_Actor_SubResource_801B9E38_21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x8]; \
     S_Actor_SetPosFrom_801B9E38 *f228; \
     u8 p22C[0x8]; \
@@ -41,12 +42,7 @@ extern "C" {
     u8 p23C[0x1BC]; \
     s32 f3F8;
 typedef struct S_Actor_SetPosFrom_801B9E38 { S_Actor_SetPosFrom_801B9E38_MEMBERS } S_Actor_SetPosFrom_801B9E38;
-/* T_S_Actor_SubResource_801B9E38_21C: what S_Actor_SetPosFrom_801B9E38.f21C points to (struct conversion, step 5) */
-#define T_S_Actor_SubResource_801B9E38_21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_801B9E38_9 * f18; \
-    void *f1C;
-typedef struct T_S_Actor_SubResource_801B9E38_21C { T_S_Actor_SubResource_801B9E38_21C_MEMBERS } T_S_Actor_SubResource_801B9E38_21C;
+/* Obj803EC3F8: what S_Actor_SetPosFrom_801B9E38.f21C points to (struct conversion, step 5) */
 /* S_fn_80197728_801B9E38: first parameter of fn_80197728 */
 #define S_fn_80197728_801B9E38_MEMBERS \
     u8 p0[0x4C]; \
@@ -87,8 +83,6 @@ typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
 typedef struct T_fn_801BA068_obj T_fn_801BA068_obj;
-typedef struct T_fn_801BADA4_record T_fn_801BADA4_record;
-typedef struct T_801B9E38_9 T_801B9E38_9;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0xA8]; \
     void *fA8;
@@ -134,16 +128,6 @@ struct T_Actor_SubResource_entry { T_Actor_SubResource_entry_MEMBERS };
     u8 f14[0xF8]; \
     s32 f10C;
 struct T_fn_801BA068_obj { T_fn_801BA068_obj_MEMBERS };
-#define T_fn_801BADA4_record_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_801BADA4_record { T_fn_801BADA4_record_MEMBERS };
-#define T_801B9E38_9_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_801B9E38_9 { T_801B9E38_9_MEMBERS };
 
 /* first declared in a C region of the file this was cut from: keeps C linkage */
 
@@ -184,7 +168,7 @@ f32 fn_80381560(s32);
 s32 fn_801B2D10(void *, s32);
 
 static inline void *Actor_SubResource(S_Actor_SetPosFrom_801B9E38 *p, s32 id) {
-    T_S_Actor_SubResource_801B9E38_21C *table;
+    Obj803EC3F8 *table;
     T_Actor_SubResource_entry *entry;
     void *result;
     u32 index;
@@ -645,7 +629,7 @@ s32 fn_801B2D10(void*,s32);
 void fn_801BACF8(Obj80406BD0 *);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
-S_Actor_SetPosFrom_801B9E38 *actor; T_S_Actor_SubResource_801B9E38_21C *data; T_fn_801BADA4_record *record;
+S_Actor_SetPosFrom_801B9E38 *actor; Obj803EC3F8 *data; Obj803EC3F8_entry *record;
 u32 index;
 s32 value;
 u32 flags;
@@ -658,7 +642,7 @@ else {
 index=fn_801B2D10(actor,0x36);
 data=actor->f21C;
 if(index>=data->f18->f8) record=0;
-else record=(T_fn_801BADA4_record *)((u8*)data->f1C+index*12);
+else record=&data->f1C[index];
 if(record) {
 if(record->f9==0) value=0;
 else value=record->f4;

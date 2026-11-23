@@ -285,7 +285,7 @@ s32 fn_80108950(Obj803FB5E0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 idx = fn_801B2D10(arg0, 0x43);
                 tbl = arg0->f21C;
                 if (idx >= tbl->f18->f8) {
-                    entry = (Obj803EC3F8_entry *)NULL;
+                    entry = 0;
                 } else {
                     entry = &tbl->f1C[idx];
                 }

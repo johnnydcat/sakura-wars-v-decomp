@@ -1,5 +1,6 @@
 /* Functions from 0x8010F954 to 0x801110B4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406F80.h"
@@ -13,7 +14,7 @@ extern "C" {
 typedef struct S_GetParam_8011052C_8010F954 {
     u8 p0[0x150];
     u8 f150[0xCC];
-    struct T_LookupEntry_8011052C_table *f21C;
+    struct Obj803EC3F8 *f21C;
     u8 p220[0x24C];
     void *f46C;
 } S_GetParam_8011052C_8010F954;
@@ -36,8 +37,6 @@ typedef struct T_fn_8010F954_obj T_fn_8010F954_obj;
 typedef struct T_fn_8010FAB0_p T_fn_8010FAB0_p;
 typedef struct T_fn_801101E0_obj T_fn_801101E0_obj;
 typedef struct T_fn_801102F8_p T_fn_801102F8_p;
-typedef struct T_LookupEntry_8011052C_table T_LookupEntry_8011052C_table;
-typedef struct T_LookupEntry_8011052C_table_f18 T_LookupEntry_8011052C_table_f18;
 typedef struct T_fn_8011052C_o T_fn_8011052C_o;
 typedef struct T_fn_8011052C_e2 T_fn_8011052C_e2;
 typedef struct T_fn_8011052C_sub T_fn_8011052C_sub;
@@ -97,15 +96,6 @@ struct T_fn_801101E0_obj { T_fn_801101E0_obj_MEMBERS };
     u8 p0[0xB0]; \
     s32 fB0;
 struct T_fn_801102F8_p { T_fn_801102F8_p_MEMBERS };
-#define T_LookupEntry_8011052C_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_LookupEntry_8011052C_table_f18 *f18; \
-    void *f1C;
-struct T_LookupEntry_8011052C_table { T_LookupEntry_8011052C_table_MEMBERS };
-#define T_LookupEntry_8011052C_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_LookupEntry_8011052C_table_f18 { T_LookupEntry_8011052C_table_f18_MEMBERS };
 #define T_fn_8011052C_o_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -680,7 +670,7 @@ M2C_UNK fn_801C19C8(void *, s32);
 static inline void *LookupEntry_8011052C(S_GetParam_8011052C_8010F954 *obj, s32 id) {
     u32 fn_801B2D10(void *, s32);
     u32 index;
-    T_LookupEntry_8011052C_table *table;
+    Obj803EC3F8 *table;
     index = fn_801B2D10(obj, id);
     table = obj->f21C;
     if (index >= table->f18->f8) return NULL;

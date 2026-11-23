@@ -1,5 +1,6 @@
 /* Functions from 0x8013CCF0 to 0x8013DA50, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406808.h"
 #include "cls/S80362BB0.h"
@@ -19,8 +20,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_fn_8013CE0C_other T_fn_8013CE0C_other;
-typedef struct T_fn_8013D074_temp_r5_2 T_fn_8013D074_temp_r5_2;
-typedef struct T_fn_8013D074_temp_r5_2_f18 T_fn_8013D074_temp_r5_2_f18;
 typedef struct T_fn_8013D62C_entry T_fn_8013D62C_entry;
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x3C]; \
@@ -70,15 +69,6 @@ struct T_lbl_8056FF88_f9C { T_lbl_8056FF88_f9C_MEMBERS };
     u8 p274[0x1E0]; \
     s32 f454;
 struct T_fn_8013CE0C_other { T_fn_8013CE0C_other_MEMBERS };
-#define T_fn_8013D074_temp_r5_2_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_8013D074_temp_r5_2_f18 *f18; \
-    u8 *f1C;
-struct T_fn_8013D074_temp_r5_2 { T_fn_8013D074_temp_r5_2_MEMBERS };
-#define T_fn_8013D074_temp_r5_2_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_8013D074_temp_r5_2_f18 { T_fn_8013D074_temp_r5_2_f18_MEMBERS };
 #define T_fn_8013D62C_entry_MEMBERS \
     u8 p0[0x94]; \
     s32 f94; \
@@ -229,7 +219,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013CCF0 *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {

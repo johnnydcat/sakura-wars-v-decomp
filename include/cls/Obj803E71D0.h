@@ -6,6 +6,11 @@
 struct Obj803E71D0_f38;
 /* Obj803E71D0: vtable lbl_803E71D0 (auto/text_80063CA8.cpp); ctor/dtor fn_80063CA8, fn_80063E80; base Obj803DFE00 */
 #define Obj803E71D0_MEMBERS \
+    Obj803E71D0_MEMBERS_TO_F13C \
+    void *f140; \
+    Obj803E71D0_MEMBERS_FROM_F144
+/* the base members around f140, which the subclasses type differently (Obj803E74C0: an S80362C34) */
+#define Obj803E71D0_MEMBERS_TO_F13C \
     Obj803DFE00_MEMBERS \
     s32 f34; \
     struct Obj803E71D0_f38 *f38; \
@@ -43,8 +48,8 @@ struct Obj803E71D0_f38;
     union { f32 f130; void *f130_p; }; \
     void *f134; \
     void *f138; \
-    s32 f13C; \
-    void *f140; \
+    s32 f13C;
+#define Obj803E71D0_MEMBERS_FROM_F144 \
     void *f144; \
     u32 f148; \
     u32 f14C; \
@@ -82,7 +87,9 @@ typedef struct Obj803E7188 { Obj803E7188_MEMBERS } Obj803E7188;
 typedef struct Obj803E73C8 { Obj803E73C8_MEMBERS } Obj803E73C8;
 /* Obj803E74C0: vtable lbl_803E74C0 (auto/text_80066FA4.c); ctor/dtor fn_8006729C; base Obj803E71D0 */
 #define Obj803E74C0_MEMBERS \
-    Obj803E71D0_MEMBERS
+    Obj803E71D0_MEMBERS_TO_F13C \
+    struct S80362C34 *f140;   /* the model whose f180 holds the animation slots */ \
+    Obj803E71D0_MEMBERS_FROM_F144
 typedef struct Obj803E74C0 { Obj803E74C0_MEMBERS } Obj803E74C0;
 /* Obj803E7960: vtable lbl_803E7960 (auto/text_8006B620.cpp); ctor/dtor fn_8006BDC4; base Obj803E71D0 */
 #define Obj803E7960_MEMBERS \

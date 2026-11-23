@@ -91,8 +91,6 @@ typedef struct T_fn_8017F518_item T_fn_8017F518_item;
 typedef struct T_fn_80181390_item T_fn_80181390_item;
 typedef struct T_fn_80181534_actor T_fn_80181534_actor;
 typedef struct T_fn_8018191C_actor T_fn_8018191C_actor;
-typedef struct T_fn_80182490_table T_fn_80182490_table;
-typedef struct T_fn_80182490_table_f18 T_fn_80182490_table_f18;
 typedef struct T_fn_80182490_entry T_fn_80182490_entry;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x4]; \
@@ -157,15 +155,6 @@ struct T_fn_80181534_actor { T_fn_80181534_actor_MEMBERS };
     u8 f244[0x210]; \
     s32 f454;
 struct T_fn_8018191C_actor { T_fn_8018191C_actor_MEMBERS };
-#define T_fn_80182490_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_80182490_table_f18 *f18; \
-    void *f1C;
-struct T_fn_80182490_table { T_fn_80182490_table_MEMBERS };
-#define T_fn_80182490_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_80182490_table_f18 { T_fn_80182490_table_f18_MEMBERS };
 #define T_fn_80182490_entry_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

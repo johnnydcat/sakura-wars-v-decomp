@@ -864,7 +864,7 @@ void fn_8012D3B4(Obj803FE9E4 *arg0) {
         temp_r3 = fn_801B2D10(temp_r30, offset);
         temp_r5 = temp_r30->f21C;
         if (temp_r3 >= temp_r5->f18->f8) {
-            var_r3 = (Obj803EC3F8_entry *)NULL;
+            var_r3 = 0;
         } else {
             var_r3 = &temp_r5->f1C[temp_r3];
         }
@@ -1050,7 +1050,7 @@ static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8012C514 *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {

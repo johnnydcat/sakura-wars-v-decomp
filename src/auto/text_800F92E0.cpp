@@ -26,7 +26,7 @@ typedef struct T800F97D4_p {
 /* T800F9DE0_table: object behind fn_800F9DE0:table (inferred from its accesses, s51) */
 #define T800F9DE0_table_MEMBERS \
     u8 p0[0x18]; \
-    struct T_T_Obj803F91C4_4C_21C_f18 *f18; \
+    struct Obj803EC3F8_f18 *f18; \
     void *f1C; \
     u8 p20[0x230]; \
     s16 f250;
@@ -44,18 +44,13 @@ typedef struct S800F96A4 { S800F96A4_MEMBERS } S800F96A4;
     s32 f78; \
     s32 f7C;
 typedef struct Obj803F9168 { Obj803F9168_MEMBERS } Obj803F9168;
-/* T_T_Obj803F91C4_4C_21C: what T_Obj803F91C4_4C.f21C points to (struct conversion, step 5) */
-#define T_T_Obj803F91C4_4C_21C_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_T_Obj803F91C4_4C_21C_f18 *f18; \
-    void *f1C;
-typedef struct T_T_Obj803F91C4_4C_21C { T_T_Obj803F91C4_4C_21C_MEMBERS } T_T_Obj803F91C4_4C_21C;
+/* Obj803EC3F8: what T_Obj803F91C4_4C.f21C points to (struct conversion, step 5) */
 /* T_Obj803F91C4_4C: what Obj803F91C4.f4C points to (struct conversion, step 5) */
 #define T_Obj803F91C4_4C_MEMBERS \
     u8 p0[0x1B4]; \
     s32 f1B4; \
     u8 p1B8[0x64]; \
-    struct T_T_Obj803F91C4_4C_21C *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x24C]; \
     struct S801B3040_f46C *f46C;
 typedef struct T_Obj803F91C4_4C { T_Obj803F91C4_4C_MEMBERS } T_Obj803F91C4_4C;
@@ -77,7 +72,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct Obj803F9314_f4C Obj803F9314_f4C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_T_Obj803F91C4_4C_21C_f18 T_T_Obj803F91C4_4C_21C_f18;
 typedef struct S801B3040_f46C S801B3040_f46C;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct Obj803F9368 Obj803F9368;
@@ -111,10 +105,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p54[0x8]; \
     struct T_lbl_8056FFC8_f5C *f5C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_T_Obj803F91C4_4C_21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_T_Obj803F91C4_4C_21C_f18 { T_T_Obj803F91C4_4C_21C_f18_MEMBERS };
 #define S801B3040_f46C_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -962,7 +952,7 @@ void fn_800FA4C0(Obj803F91C4 *arg0) {
  M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
  extern M2C_UNK fn_80193834();
  
- T_T_Obj803F91C4_4C_21C *temp_r5; Obj803EC3F8_entry *var_r4; s32 var_r4_2; S801B3040 *temp_r30;
+ Obj803EC3F8 *temp_r5; Obj803EC3F8_entry *var_r4; s32 var_r4_2; S801B3040 *temp_r30;
  fn_80192DD4(arg0);
  if(arg0->f4C->f1B4==5)
  fn_801B1148((s32)arg0->f4C,9,0,-1);

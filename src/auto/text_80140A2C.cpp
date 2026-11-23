@@ -1,19 +1,15 @@
 /* Functions from 0x80140A2C to 0x80140C68, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cpp/Obj80406E20.hpp"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T_S_SelValue8013AC4C_80140A2C_21C: what S_SelValue8013AC4C_80140A2C.f21C points to (struct conversion, step 5) */
-typedef struct T_S_SelValue8013AC4C_80140A2C_21C {
-    u8 p0[0x18];
-    struct T_S_SelValue8013AC4C_80140A2C_21C_f18 *f18;
-    struct T_SelValue8013AC4C_entry *f1C;
-} T_S_SelValue8013AC4C_80140A2C_21C;
+/* Obj803EC3F8: what S_SelValue8013AC4C_80140A2C.f21C points to (struct conversion, step 5) */
 /* S_SelValue8013AC4C_80140A2C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_80140A2C_MEMBERS \
     u8 p0[0x21C]; \
-    T_S_SelValue8013AC4C_80140A2C_21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_80140A2C { S_SelValue8013AC4C_80140A2C_MEMBERS } S_SelValue8013AC4C_80140A2C;
 /* Obj804010A8: vtable lbl_804010A8 (auto/text_80140A2C.c) */
 typedef struct Obj804010A8 {
@@ -26,23 +22,11 @@ typedef struct Obj804010A8 {
     s32 f454;
 } Obj804010A8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_S_SelValue8013AC4C_80140A2C_21C_f18 T_S_SelValue8013AC4C_80140A2C_21C_f18;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
-#define T_S_SelValue8013AC4C_80140A2C_21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_S_SelValue8013AC4C_80140A2C_21C_f18 { T_S_SelValue8013AC4C_80140A2C_21C_f18_MEMBERS };
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     s32 f80;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 M2C_UNK fn_801C19C8(void *, s32);
 
 extern s32 lbl_8056FFBC;
@@ -88,14 +72,14 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801B7410(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80140A2C *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
-    T_S_SelValue8013AC4C_80140A2C_21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (T_SelValue8013AC4C_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = table->f1C + index * 12;
     if (entry == NULL) return 0;
     if (variant != 0) {

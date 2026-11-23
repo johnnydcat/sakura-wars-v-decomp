@@ -24,12 +24,7 @@ extern "C" {
     u8 p110[0x98]; \
     struct T_GetUnk9C_ret * f1A8;
 typedef struct T801900D4_p { T801900D4_p_MEMBERS } T801900D4_p;
-/* T80190DF4_table: object behind fn_80190DF4:table (inferred from its accesses, s51) */
-#define T80190DF4_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_8018F848_13 * f18; \
-    void *f1C;
-typedef struct T80190DF4_table { T80190DF4_table_MEMBERS } T80190DF4_table;
+/* Obj803EC3F8: object behind fn_80190DF4:table (inferred from its accesses, s51) */
 /* Obj804055F0_f74: object pointed to by Obj804055F0.f74 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
 typedef struct Obj804055F0_f74 {
     u8 p0[0xB0];
@@ -51,7 +46,7 @@ typedef struct Obj804055F0_f74 {
 /* S_Actor_SubResource_8018F848: first parameter of Actor_SubResource */
 #define S_Actor_SubResource_8018F848_MEMBERS \
     u8 p0[0x21C]; \
-    T80190DF4_table *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_Actor_SubResource_8018F848 { S_Actor_SubResource_8018F848_MEMBERS } S_Actor_SubResource_8018F848;
 #include "cls/Obj804071F8.h"
 #include "cls/S801A67E0.h"
@@ -68,7 +63,6 @@ typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_80190DF4_entry T_fn_80190DF4_entry;
 typedef struct T_Actor_SubResource_entry_f4 T_Actor_SubResource_entry_f4;
 typedef struct T_8018F848_11 T_8018F848_11;
-typedef struct T_8018F848_13 T_8018F848_13;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -140,10 +134,6 @@ struct T_Actor_SubResource_entry_f4 { T_Actor_SubResource_entry_f4_MEMBERS };
     u8 p0[0x27C]; \
     s16 f27C;
 struct T_8018F848_11 { T_8018F848_11_MEMBERS };
-#define T_8018F848_13_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_8018F848_13 { T_8018F848_13_MEMBERS };
 
 static inline void AdvanceMotion907C8(Obj804055F0 *arg0, s32 offset) {
  extern T_lbl_8056FFC8 *lbl_8056FFC8;
@@ -212,7 +202,7 @@ static inline BOOL Actor_IsZero(Obj80406808 *p) { s32 fn_801C113C(void *); retur
 s32 fn_801B2D10(void *, s32);
 
 static inline void *Actor_SubResource(S_Actor_SubResource_8018F848 *p, s32 id) {
-    T80190DF4_table *table;
+    Obj803EC3F8 *table;
     T_Actor_SubResource_entry *entry;
     void *result;
     u32 index;
@@ -766,7 +756,7 @@ void fn_80190DF4(Obj804055F0 *arg0)
   Obj80406808 *p;
   T_Actor_SubResource_entry_f4 *res;
   void **new_var2;
-  T80190DF4_table *table;
+  Obj803EC3F8 *table;
   T_fn_80190DF4_entry *entry;
   u32 index;
   T_lbl_8056FF88 *mgr;
@@ -790,7 +780,7 @@ void fn_80190DF4(Obj804055F0 *arg0)
       else
       {
         index = fn_801B2D10(p, 0x27);
-        table = (T80190DF4_table *)p->f21C;
+        table = (Obj803EC3F8 *)p->f21C;
         if (index >= (((table->f18))->f8))
         {
           entry = 0;
@@ -837,7 +827,7 @@ void fn_80190DF4(Obj804055F0 *arg0)
         else
         {
           index = fn_801B2D10(p, 0x27);
-          table = (T80190DF4_table *)p->f21C;
+          table = (Obj803EC3F8 *)p->f21C;
           if (index >= (((table->f18))->f8))
           {
             entry = 0;
@@ -931,7 +921,7 @@ void fn_80190DF4(Obj804055F0 *arg0)
     else
     {
       index = fn_801B2D10(p, 0x48);
-      table = (T80190DF4_table *)p->f21C;
+      table = (Obj803EC3F8 *)p->f21C;
       if (index >= (((table->f18))->f8))
       {
         entry = 0;

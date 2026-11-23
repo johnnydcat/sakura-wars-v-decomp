@@ -278,7 +278,7 @@ static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8012DE60 *owner, s32 
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     data = owner->f21C;
-    if (index >= data->f18->f8) entry = (Obj803EC3F8_entry *)0;
+    if (index >= data->f18->f8) entry = 0;
     else entry = &data->f1C[index];
     if (entry) {
         if (entry->f9 <= n) return 0;
@@ -295,7 +295,7 @@ static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_8012DE60 *owner, s32 id) {
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
 
     if (entry) {
@@ -591,7 +591,7 @@ if(!arg0->f538[i]) {
 if(!arg0->f21C) value=0;
 else {
 index=fn_801B2D10(arg0,0x44); table=arg0->f21C;
-if(index>=table->f18->f8) entry=(Obj803EC3F8_entry *)0;
+if(index>=table->f18->f8) entry=0;
 else entry=&table->f1C[index];
 if(entry) { if(!entry->f9) value=0; else value=entry->f4; }
 else value=0;
@@ -997,7 +997,7 @@ void fn_8012ED10(Obj803FEF5C *arg0) {
         } else {
             idx = fn_801B2D10(o7b, 0x46);
             table = (Obj803EC3F8 *)(o7b->f21C);
-            if (idx >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+            if (idx >= table->f18->f8) entry = 0;
             else entry = &table->f1C[idx];
             if (entry != NULL) {
                 if (entry->f8 == 0) value = 0;
@@ -1530,7 +1530,7 @@ static inline s32 SelValue8013AC4C(S_ActorSubResFDC48_8012DE60 *owner, s32 id, s
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = (Obj803EC3F8 *)owner->f21C;
-    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {

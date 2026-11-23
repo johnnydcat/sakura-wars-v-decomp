@@ -85,7 +85,6 @@ typedef struct T_fn_801C04AC_p T_fn_801C04AC_p;
 typedef struct T_fn_801C0774_arg0 T_fn_801C0774_arg0;
 typedef struct T_fn_801C0774_p T_fn_801C0774_p;
 typedef struct T_fn_801C0CC0_table T_fn_801C0CC0_table;
-typedef struct T_fn_801C0CC0_table_f18 T_fn_801C0CC0_table_f18;
 typedef struct T_fn_801C0CC0_entry T_fn_801C0CC0_entry;
 typedef struct T_fn_801C0EEC_entry T_fn_801C0EEC_entry;
 typedef struct T_fn_801C1074_arg1 T_fn_801C1074_arg1;
@@ -293,13 +292,9 @@ struct T_fn_801C0774_arg0 { T_fn_801C0774_arg0_MEMBERS };
 struct T_fn_801C0774_p { T_fn_801C0774_p_MEMBERS };
 #define T_fn_801C0CC0_table_MEMBERS \
     u8 p0[0x18]; \
-    struct T_fn_801C0CC0_table_f18 *f18; \
+    struct Obj803EC3F8_f18 *f18; \
     u8 *f1C;
 struct T_fn_801C0CC0_table { T_fn_801C0CC0_table_MEMBERS };
-#define T_fn_801C0CC0_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_801C0CC0_table_f18 { T_fn_801C0CC0_table_f18_MEMBERS };
 #define T_fn_801C0CC0_entry_MEMBERS \
     s32 f0; \
     u8 p4[0x4]; \

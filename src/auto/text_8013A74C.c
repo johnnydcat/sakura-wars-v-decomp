@@ -1,16 +1,12 @@
 /* Functions from 0x8013A74C to 0x8013A974, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T_S_SelValue8013AC4C_8013A74C_21C: what S_SelValue8013AC4C_8013A74C.f21C points to (struct conversion, step 5) */
-typedef struct T_S_SelValue8013AC4C_8013A74C_21C {
-    u8 p0[0x18];
-    struct T_S_SelValue8013AC4C_8013A74C_21C_f18 *f18;
-    void *f1C;
-} T_S_SelValue8013AC4C_8013A74C_21C;
+/* Obj803EC3F8: what S_SelValue8013AC4C_8013A74C.f21C points to (struct conversion, step 5) */
 /* S_SelValue8013AC4C_8013A74C: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013A74C_MEMBERS \
     u8 p0[0x21C]; \
-    T_S_SelValue8013AC4C_8013A74C_21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_8013A74C { S_SelValue8013AC4C_8013A74C_MEMBERS } S_SelValue8013AC4C_8013A74C;
 /* Obj80400330: vtable lbl_80400330 (auto/text_8013A74C.c) */
 #define Obj80400330_MEMBERS \
@@ -21,27 +17,15 @@ typedef struct S_SelValue8013AC4C_8013A74C { S_SelValue8013AC4C_8013A74C_MEMBERS
 typedef struct Obj80400330 { Obj80400330_MEMBERS } Obj80400330;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_S_SelValue8013AC4C_8013A74C_21C_f18 T_S_SelValue8013AC4C_8013A74C_21C_f18;
 typedef struct T_fn_8013A810_p T_fn_8013A810_p;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0x80]; \
     s32 f80;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_S_SelValue8013AC4C_8013A74C_21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_S_SelValue8013AC4C_8013A74C_21C_f18 { T_S_SelValue8013AC4C_8013A74C_21C_f18_MEMBERS };
 #define T_fn_8013A810_p_MEMBERS \
     u8 p0[0x3C]; \
     s32 *f3C;
 struct T_fn_8013A810_p { T_fn_8013A810_p_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 
 extern void *lbl_80400330[];
 M2C_UNK fn_801C19C8(void *, s32);
@@ -208,15 +192,15 @@ void fn_8013A904(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_8013A974(void *arg0);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013A74C *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
-    T_S_SelValue8013AC4C_8013A74C_21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
     if (index >= table->f18->f8) entry = NULL;
-    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
+    else entry = &table->f1C[index];
     if (entry == NULL) return 0;
     if (variant != 0) {
         if (entry->f9 <= 1) return 0;

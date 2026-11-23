@@ -28,14 +28,11 @@ typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct Obj803F8860_f4C Obj803F8860_f4C;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct T_lbl_803BC2D0 T_lbl_803BC2D0;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_fn_800F35AC_var_r3 T_fn_800F35AC_var_r3;
 typedef struct T_fn_800F3858_temp_r31 T_fn_800F3858_temp_r31;
 typedef struct T_fn_800F47DC_obj T_fn_800F47DC_obj;
-typedef struct T_fn_800F4EEC_table T_fn_800F4EEC_table;
-typedef struct T_fn_800F4EEC_item T_fn_800F4EEC_item;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x50]; \
     f32 f50; \
@@ -72,10 +69,6 @@ struct Obj803F8860_f4C { Obj803F8860_f4C_MEMBERS };
     u8 p24C[0x3C]; \
     s32 f288;
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define T_lbl_803BC2D0_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_lbl_803BC2D0 { T_lbl_803BC2D0_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -105,15 +98,6 @@ struct T_fn_800F3858_temp_r31 { T_fn_800F3858_temp_r31_MEMBERS };
     u8 p94[0x188]; \
     struct Obj803EC3F8 *f21C;
 struct T_fn_800F47DC_obj { T_fn_800F47DC_obj_MEMBERS };
-#define T_fn_800F4EEC_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_lbl_803BC2D0 *f18; \
-    void *f1C;
-struct T_fn_800F4EEC_table { T_fn_800F4EEC_table_MEMBERS };
-#define T_fn_800F4EEC_item_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_800F4EEC_item { T_fn_800F4EEC_item_MEMBERS };
 extern const u8 lbl_803BC2D0[];
 extern const u8 lbl_803BC318[];
 extern const u32 lbl_803BC340[];
@@ -601,7 +585,7 @@ extern "C" void fn_800F35AC(Obj803F88B4 *arg0, s32 arg1) {
                 flag = 1;
                 break;
             case 1:
-                if (lbl_8056FF68->f248 & ((T_lbl_803BC2D0 *)entry)->f8) {
+                if (lbl_8056FF68->f248 & ((Obj803EC3F8_f18 *)entry)->f8) {
                     flag = 1;
                 }
                 break;
@@ -1437,18 +1421,18 @@ void fn_800F4EEC(S800F4EEC *arg0) {
  s32 fn_800F4C0C(Obj803F8B8C *); M2C_UNK fn_801B27DC(void *,s32);
  u32 fn_801B2D10(void *,s32); void *fn_801B3700(void *,s32,s32,s32); M2C_UNK fn_801B3040(void *,s32,s32);
  M2C_UNK fn_801C8D28(void *); M2C_UNK fn_8039E270(void *,void *);
- T_fn_800F4EEC_table *table; Obj803EC3F8_entry *entry; u32 index; s32 value; T_fn_800F4EEC_item *item; s32 type; S801B3040 *effect; void *parent; void *pos; S801B27DC *owner;
+ Obj803EC3F8 *table; Obj803EC3F8_entry *entry; u32 index; s32 value; Obj803EC3F8_item *item; s32 type; S801B3040 *effect; void *parent; void *pos; S801B27DC *owner;
  type=fn_800F4C0C((Obj803F8B8C *)arg0); if(type>2) type=2; if(type<0) type=0;
  if(!arg0->f21C) entry=NULL; else {index=fn_801B2D10(arg0,0x45); table=arg0->f21C;
  if(index>=table->f18->f8) entry=NULL;
- else entry=(Obj803EC3F8_entry *)((u8 *)table->f1C+index*12);}
+ else entry=&table->f1C[index];}
  if((u8)type>=entry->f8) item=NULL;
- else item=(T_fn_800F4EEC_item *)((u8 *)entry->f0+(u8)type*40);
+ else item=&entry->f0[(u8)type];
  owner=arg0->f46C; fn_801B27DC(owner,item->f4);
  if(!arg0->f21C) value=0;
  else { index=fn_801B2D10(arg0,0x43); table=arg0->f21C;
  if(index>=table->f18->f8) entry=NULL;
- else entry=(Obj803EC3F8_entry *)((u8 *)table->f1C+index*12);
+ else entry=&table->f1C[index];
  if(entry) { if(entry->f9<=1) value=0; else value=entry->f4+12; } else value=0;
  }
  effect=fn_801B3700(arg0,value,0x55F2,1);
@@ -1462,7 +1446,7 @@ void fn_800F4EEC(S800F4EEC *arg0) {
  if(!arg0->f21C) value=0;
  else { index=fn_801B2D10(arg0,0x45); table=arg0->f21C;
  if(index>=table->f18->f8) entry=NULL;
- else entry=(Obj803EC3F8_entry *)((u8 *)table->f1C+index*12);
+ else entry=&table->f1C[index];
  if(entry) { if((u8)type>=entry->f9) value=0; else value=entry->f4+(u8)type*12; } else value=0;
  }
  effect=fn_801B3700(arg0,value,0x55F1,0);

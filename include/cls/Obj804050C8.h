@@ -32,19 +32,25 @@ typedef struct Obj804050C8_f48 {
     s32 f8C; \
     s32 f90; \
     s32 f94; \
-    u8 p98[0x8]; \
-    s32 fA0; \
-    u32 fA4; \
-    void *fA8; \
-    u8 pAC[0x4]; \
-    u32 fB0; \
-    void *fB4; \
-    s32 fB8; \
-    f32 fBC; \
-    f32 fC0; \
-    s32 fC4; \
-    s32 fC8; \
-    s32 fCC; \
+    u8 p98[0x4]; \
+    union { \
+        s32 f9C[13];   /* slots indexed by the tag of the item stored there (fn_80185F64) */ \
+        struct { \
+            u8 p9C[0x4]; \
+            s32 fA0; \
+            u32 fA4; \
+            void *fA8; \
+            u8 pAC[0x4]; \
+            u32 fB0; \
+            void *fB4; \
+            s32 fB8; \
+            f32 fBC; \
+            f32 fC0; \
+            s32 fC4; \
+            s32 fC8; \
+            s32 fCC; \
+        }; \
+    }; \
     u32 fD0; \
     void * *fD4; \
     struct Obj80405118 *fD8; \

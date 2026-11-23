@@ -6,11 +6,11 @@ typedef struct Obj803EC724_line {
     u8 *f0;     /* the line's cells in f14 (2 bytes per cell) */
     f32 f4;
     f32 f8;
-    s16 fC;
-    s16 fE;
-    s16 f10;
-    s16 f12;
-    s16 f14;
+    u16 fC;     /* vertical alignment: 0 top, 1 centre, 2 bottom */
+    u16 fE;
+    u16 f10;
+    u16 f12;
+    u16 f14;
     u8 p16[0x2];
 } Obj803EC724_line;
 /* Obj803EC724: vtable lbl_803EC724 (auto/text_800B8F94.c); ctor/dtor fn_800B9868, fn_800B9988; alloc size 0xA0/0xD0/0x390; base Obj803DF4E0

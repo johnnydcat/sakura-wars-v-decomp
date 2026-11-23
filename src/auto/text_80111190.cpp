@@ -237,7 +237,7 @@ s32 fn_80111234(Obj803FC0FC *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         index = fn_801B2D10(arg0, 0x43);
                         table = arg0->f21C;
                         if (index >= table->f18->f8) {
-                            entry = (Obj803EC3F8_entry *)NULL;
+                            entry = 0;
                         } else {
                             entry = &table->f1C[index];
                         }

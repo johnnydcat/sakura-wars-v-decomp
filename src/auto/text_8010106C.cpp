@@ -1,5 +1,6 @@
 /* Functions from 0x8010106C to 0x80101978, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/S801B27DC.h"
@@ -21,8 +22,6 @@ typedef struct Obj803FA2B8_f46C Obj803FA2B8_f46C;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_fn_801012B8_p T_fn_801012B8_p;
 typedef struct T_fn_8010131C_temp_r3 T_fn_8010131C_temp_r3;
-typedef struct T_fn_80101478_table T_fn_80101478_table;
-typedef struct T_fn_80101478_table_f18 T_fn_80101478_table_f18;
 typedef struct T_fn_80101478_item T_fn_80101478_item;
 typedef struct T_fn_80101478_obj T_fn_80101478_obj;
 typedef struct T_fn_80101478_last T_fn_80101478_last;
@@ -46,15 +45,6 @@ struct T_fn_801012B8_p { T_fn_801012B8_p_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_fn_8010131C_temp_r3 { T_fn_8010131C_temp_r3_MEMBERS };
-#define T_fn_80101478_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_80101478_table_f18 *f18; \
-    void *f1C;
-struct T_fn_80101478_table { T_fn_80101478_table_MEMBERS };
-#define T_fn_80101478_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_80101478_table_f18 { T_fn_80101478_table_f18_MEMBERS };
 #define T_fn_80101478_item_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \

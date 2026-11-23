@@ -173,7 +173,7 @@ self->f10=lbl_803E74C0;
 fn_80069C8C(&self->f148);
 self->f0 = 0x474C4447;
 arg2=DefaultContext_80066FA4(arg2);
-self->f140 = (void *)arg2;
+self->f140 = (S80362C34 *)arg2;
 fn_8037EEDC(&self->fF4,0,0x4C);
 zero.value=0;
 self->f144 = (void *)zero.value;
@@ -479,9 +479,9 @@ case 5:fn_800681C0(arg0,(s32)arg1);fn_80068304(arg0,arg1);fn_80068448(arg0,(s32)
 
 void *fn_80067E34(Obj803E74C0 *arg0, s32 arg1) {
     if (arg1 == -1) {
-        return ((S80362C34_f180 *)((void*)((S80362C34 *)(arg0)->f140)->f180))->f4;
+        return ((S80362C34_f180 *)((void*)arg0->f140->f180))->f4;
     }
-    return M2C_FIELD((u8 *) ((void*)((S80362C34 *)(arg0)->f140)->f180) + (arg1 * 4), void **, 0xC);
+    return M2C_FIELD((u8 *) ((void*)arg0->f140->f180) + (arg1 * 4), void **, 0xC);
 }
 
 void fn_80067E64(Obj803E74C0 *arg0, s32 arg1, s32 arg2) {

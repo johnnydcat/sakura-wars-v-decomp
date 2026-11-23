@@ -61,7 +61,6 @@ typedef struct Obj803FBE00 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FBE00_f8C Obj803FBE00_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_fn_8010F5C4_var T_fn_8010F5C4_var;
 #define Obj803FBE00_f8C_MEMBERS \
     u8 p0[0x4]; \
     void *f4;
@@ -72,10 +71,6 @@ struct Obj803FBE00_f8C { Obj803FBE00_f8C_MEMBERS };
     u8 p14[0xBA0]; \
     struct T_lbl_8056FFBC_fBB4 *fBB4;
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
-#define T_fn_8010F5C4_var_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_8010F5C4_var { T_fn_8010F5C4_var_MEMBERS };
 
 extern void *lbl_803FBCE8[];
 extern void *lbl_803FBD40[];
@@ -349,7 +344,7 @@ s32 fn_8010EF38(Obj803FBE00 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     idx = fn_801B2D10(arg0, 0x44);
                     tbl = arg0->f21C;
                     if (idx >= tbl->f18->f8) {
-                        ent = (Obj803EC3F8_entry *)NULL;
+                        ent = 0;
                     } else {
                         ent = &tbl->f1C[idx];
                     }
@@ -580,7 +575,7 @@ void fn_8010F5C4(Obj803FBD40 *arg0, s32 arg1) {
     void *obj;
     s32 idx;
     Obj803EC3F8_entry *entry;
-    T_fn_8010F5C4_var *var;
+    Obj803EC3F8_item *var;
 
     idx = arg1 - 0x2C;
     if ((u32) idx > 2) {
@@ -605,7 +600,7 @@ void fn_8010F5C4(Obj803FBD40 *arg0, s32 arg1) {
     if ((u8) idx >= entry->f8) {
         var = NULL;
     } else {
-        var = (T_fn_8010F5C4_var *)((u8 *) entry->f0 + (u8) idx * 0x28);
+        var = &entry->f0[(u8) idx];
     }
     fn_801B27DC(obj, var->f4);
 }

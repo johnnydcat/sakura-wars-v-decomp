@@ -311,7 +311,7 @@ if(index>=data->f18->f8) entry=0;
 else entry=&data->f1C[index];
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
-return (u8*)entry->f0+(u8)variant*40;
+return &entry->f0[(u8)variant];
 }
 return 0;
 }

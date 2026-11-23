@@ -1,5 +1,6 @@
 /* Functions from 0x80101978 to 0x80102848, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406808.h"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/S801B69D8.h"
@@ -56,8 +57,6 @@ typedef struct Obj803FA4C0_f46C Obj803FA4C0_f46C;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FF88_f9C T_lbl_8056FF88_f9C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
-typedef struct T_fn_80102074_temp_r5_2 T_fn_80102074_temp_r5_2;
-typedef struct T_fn_80102074_temp_r5_2_f18 T_fn_80102074_temp_r5_2_f18;
 #define T_lbl_8056FF68_MEMBERS \
     s32 f0; \
     u8 p4[0x38]; \
@@ -91,15 +90,6 @@ struct T_lbl_8056FF88_f9C { T_lbl_8056FF88_f9C_MEMBERS };
     u8 p204[0x4C]; \
     s16 f250;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
-#define T_fn_80102074_temp_r5_2_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_80102074_temp_r5_2_f18 *f18; \
-    void *f1C;
-struct T_fn_80102074_temp_r5_2 { T_fn_80102074_temp_r5_2_MEMBERS };
-#define T_fn_80102074_temp_r5_2_f18_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_80102074_temp_r5_2_f18 { T_fn_80102074_temp_r5_2_f18_MEMBERS };
 
 extern void *lbl_803FA410[];
 extern void *lbl_803FA46C[];
@@ -338,7 +328,7 @@ s32 fn_80101E0C(Obj803FA4C0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 idx = fn_801B2D10(arg0, 0x43);
                 tbl = arg0->f21C;
                 if (idx >= tbl->f18->f8) {
-                    entry = (Obj803EC3F8_entry *)NULL;
+                    entry = 0;
                 } else {
                     entry = &tbl->f1C[idx];
                 }
@@ -428,8 +418,8 @@ extern T_lbl_8056FF68 *lbl_8056FF68;
     Obj80406808 *temp_r3_8;
     Obj80406808 *temp_r3_9;
     T_lbl_8056FFBC_f50 *temp_r4;
-    T_fn_80102074_temp_r5_2 *temp_r5;
-    T_fn_80102074_temp_r5_2 *temp_r5_2;
+    Obj803EC3F8 *temp_r5;
+    Obj803EC3F8 *temp_r5_2;
     Obj803EC3F8_entry *var_r3;
     Obj803EC3F8_entry *var_r3_2;
     T_lbl_8056FF88_f9C *var_r3_3;
@@ -450,7 +440,7 @@ extern T_lbl_8056FF68 *lbl_8056FF68;
                 var_r4 = 0;
             } else {
                 temp_r3_2 = fn_801B2D10(temp_r29, 0x13);
-                temp_r5 = (T_fn_80102074_temp_r5_2 *)temp_r29->f21C;
+                temp_r5 = (Obj803EC3F8 *)temp_r29->f21C;
                 if (temp_r3_2 >= (u32) temp_r5->f18->f8) {
                     var_r3 = 0;
                 } else {
@@ -475,7 +465,7 @@ extern T_lbl_8056FF68 *lbl_8056FF68;
                         var_r4_2 = 0;
                     } else {
                         temp_r3_3 = fn_801B2D10(temp_r29_2, 0x44);
-                        temp_r5_2 = (T_fn_80102074_temp_r5_2 *)temp_r29_2->f21C;
+                        temp_r5_2 = (Obj803EC3F8 *)temp_r29_2->f21C;
                         if (temp_r3_3 >= (u32) temp_r5_2->f18->f8) {
                             var_r3_2 = 0;
                         } else {

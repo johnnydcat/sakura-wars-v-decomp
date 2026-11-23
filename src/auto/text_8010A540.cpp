@@ -136,7 +136,7 @@ if(index>=data->f18->f8) entry=0;
 else entry=&data->f1C[index];
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
-return (u8*)entry->f0+(u8)variant*40;
+return &entry->f0[(u8)variant];
 }
 return 0;
 }
@@ -205,7 +205,7 @@ s32 fn_8010A5C0(Obj803FB750 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     idx = fn_801B2D10(arg0, 0x43);
                     tbl = arg0->f21C;
                     if (idx >= tbl->f18->f8) {
-                        entry = (Obj803EC3F8_entry *)NULL;
+                        entry = 0;
                     } else {
                         entry = &tbl->f1C[idx];
                     }

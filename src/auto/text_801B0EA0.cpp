@@ -1,5 +1,6 @@
 /* Functions from 0x801B0EA0 to 0x801B2EB4, a part of text_8019A698.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/S800F4BA8.h"
 #include "cls/S801B0EA0.h"
 #include "cls/S801B27DC.h"
@@ -27,7 +28,7 @@ typedef struct S_Actor_ListAt_801B0EA0 { S_Actor_ListAt_801B0EA0_MEMBERS } S_Act
 /* T_S_Actor_MotionRes_801B0EA0_21C: what S_Actor_MotionRes_801B0EA0.f21C points to (struct conversion, step 5) */
 #define T_S_Actor_MotionRes_801B0EA0_21C_MEMBERS \
     u8 p0[0x18]; \
-    struct T_S_Actor_MotionRes_801B0EA0_21C_f18 *f18; \
+    struct Obj803EC3F8_f18 *f18; \
     u8 *f1C;
 typedef struct T_S_Actor_MotionRes_801B0EA0_21C { T_S_Actor_MotionRes_801B0EA0_21C_MEMBERS } T_S_Actor_MotionRes_801B0EA0_21C;
 /* S_Actor_MotionRes_801B0EA0: first parameter of Actor_MotionRes */
@@ -108,7 +109,6 @@ typedef struct S801B28A4 { S801B28A4_MEMBERS } S801B28A4;
 typedef struct S801B1B48_collision { S801B1B48_collision_MEMBERS } S801B1B48_collision;
 #include "cls/S80061720.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_S_Actor_MotionRes_801B0EA0_21C_f18 T_S_Actor_MotionRes_801B0EA0_21C_f18;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj803FBC00_f8C Obj803FBC00_f8C;
@@ -128,10 +128,6 @@ typedef struct T_fn_801B2C3C_prev T_fn_801B2C3C_prev;
 typedef struct T_fn_801B2D10_p T_fn_801B2D10_p;
 typedef struct T_fn_801B2D98_p T_fn_801B2D98_p;
 typedef struct T_fn_801B2E58_p T_fn_801B2E58_p;
-#define T_S_Actor_MotionRes_801B0EA0_21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_S_Actor_MotionRes_801B0EA0_21C_f18 { T_S_Actor_MotionRes_801B0EA0_21C_f18_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x44]; \
     s32 f44; \

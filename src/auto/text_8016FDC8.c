@@ -1,6 +1,5 @@
 /* Functions from 0x8016FDC8 to 0x801732D0, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S80170570.h"
 #include "cls/Obj804037E8.h"
 #include "cls/Obj803E70C4.h"
 #include "cls/Obj803EC338.h"
@@ -15,7 +14,7 @@
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x48]; \
-    s32 f50; \
+    struct Obj803EC338 *f50; \
     struct T_fn_801723EC_q *f54; \
     struct T_fn_801723EC_q *f58; \
     u8 p5C[0x8]; \
@@ -51,12 +50,6 @@ typedef struct S80170BC4 { S80170BC4_MEMBERS } S80170BC4;
     f32 fE8; \
     f32 fEC;
 typedef struct S801712F8 { S801712F8_MEMBERS } S801712F8;
-/* S801727E0: first parameter of fn_801727E0 */
-#define S801727E0_MEMBERS \
-    u8 p0[0x50]; \
-    struct T_fn_80170570_f50 * f50; \
-    struct T_fn_801723EC_q_2 * f54;
-typedef struct S801727E0 { S801727E0_MEMBERS } S801727E0;
 #include "cls/Obj804050C8.h"
 #include "cls/Obj80406E20.h"
 /* pointee structs (pointer analysis, s58) */
@@ -67,7 +60,6 @@ typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
 typedef struct T_lbl_8056FF30 T_lbl_8056FF30;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct Obj804037E8_f50 Obj804037E8_f50;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFBC_f60 T_lbl_8056FFBC_f60;
@@ -122,10 +114,6 @@ struct T_lbl_8056FF30 { T_lbl_8056FF30_MEMBERS };
     u8 p0[0x80]; \
     void *f80;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define Obj804037E8_f50_MEMBERS \
-    u8 p0[0x20]; \
-    f32 f20;
-struct Obj804037E8_f50 { Obj804037E8_f50_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -237,13 +225,6 @@ struct T_fn_80173150_index { T_fn_80173150_index_MEMBERS };
     u8 p0[0x4]; \
     s32 f4;
 struct T_fn_80173150_index_f140 { T_fn_80173150_index_f140_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_801723EC_q_2 T_fn_801723EC_q_2;
-#define T_fn_801723EC_q_2_MEMBERS \
-    u8 p0[0x1C]; \
-    f32 f1C; \
-    s32 f20;
-struct T_fn_801723EC_q_2 { T_fn_801723EC_q_2_MEMBERS };
 
 extern T_lbl_805709A0 *lbl_805709A0;
 
@@ -269,7 +250,7 @@ static inline QuatA040 conjugateA040(const QuatA040 *q) {
 }
 
 static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=r->y; q->z=r->z; q->w=r->w; }
-void fn_80171F90(S80170570 *, Obj803FBC00 *, QuatA040 *, QuatA040 *);
+void fn_80171F90(Obj804037E8 *, Obj803FBC00 *, QuatA040 *, QuatA040 *);
 void fn_801720E0(Obj804037E8 *, Obj803FBC00 *, S8039E528 *, S8039E528 *);
 void fn_80171598(Obj804037E8 *, Obj803FBC00 *, S8039E528 *, S8039E528 *);
 extern T_lbl_8056FFE8 *lbl_8056FFE8;
@@ -332,24 +313,20 @@ void fn_8016F920(void *arg0, s32 arg1);
 
 void fn_8016F954(s32 arg0);
 
-typedef struct T_fn_8016FDC8_f50 {
-    u8 pad0[0x1C];
-    f32 f1C;
-} T_fn_8016FDC8_f50;
 void fn_8016FDC8(Obj804037E8 *arg0) {
 typedef struct { f32 x, y, z, w; } V4;
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
-M2C_UNK fn_800B15F8(s32,void *);
-M2C_UNK fn_800B167C(s32,void *);
-M2C_UNK fn_800B0EC8(s32);
-void fn_80170570(S80170570 *, Obj803FBC00 *);
+M2C_UNK fn_800B15F8(Obj803EC338 *, void *);
+M2C_UNK fn_800B167C(Obj803EC338 *, void *);
+M2C_UNK fn_800B0EC8(Obj803EC338 *);
+void fn_80170570(Obj804037E8 *, Obj803FBC00 *);
 void fn_80170BC4(S80170BC4 *, void *);
 void fn_80170C50(S80170BC4 *);
 void fn_801711A0(S80170BC4 *);
 void fn_801712F8(S801712F8 *);
 void fn_80170358(Obj804037E8 *);
-M2C_UNK fn_801727E0(S801727E0 *, T_fn_801727E0_arg1 *, T_fn_801727E0_arg1 *, s32, s32, s32, s32, s32);
+M2C_UNK fn_801727E0(Obj804037E8 *, T_fn_801727E0_arg1 *, T_fn_801727E0_arg1 *, s32, s32, s32, s32, s32);
 s32 *fn_801C116C(void *);
 M2C_UNK fn_8035E844(void *, void *);
 void fn_8035E898(void *, void *);
@@ -432,7 +409,7 @@ case 5:
 fn_801712F8((void *)self);
 break;
 }
-((T_fn_8016FDC8_f50 *)(self)->f50)->f1C =
+self->f50->f1C =
 ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000)
 ? 0.0f : lbl_8056FFC8->f50;
 cam = ((void*)(self)->f80);
@@ -446,11 +423,11 @@ p = self->f50;
 src = (V4 *)(p->fE8 ? (u8 *)&p->f110 : (u8 *)&p->f90);
 rot.x = src->x; rot.y = src->y; rot.z = src->z; rot.w = src->w;
 fn_801727E0((void *)self, (T_fn_801727E0_arg1 *)&pos, (T_fn_801727E0_arg1 *)&rot, 1, 1, 1, 1, 1);
-fn_800B15F8(((s32)(self)->f50), &pos);
-fn_800B167C(((s32)(self)->f50), &rot);
+fn_800B15F8(self->f50, &pos);
+fn_800B167C(self->f50, &rot);
 }
 }
-fn_800B0EC8(((s32)(self)->f50));
+fn_800B0EC8(self->f50);
 if (self->f4 & 0x800) {
 fn_8016F920(self, (s32)cam);
 self->f4 &= ~0x800;
@@ -519,8 +496,8 @@ void fn_80170358(Obj804037E8 *arg0) {
 void fn_80170408(void *self) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
-M2C_UNK fn_800B15F8(s32,void *);
-M2C_UNK fn_800B167C(s32,void *);
+M2C_UNK fn_800B15F8(Obj803EC338 *, void *);
+M2C_UNK fn_800B167C(Obj803EC338 *, void *);
 void fn_80171598(Obj804037E8 *,Obj803FBC00 *,S8039E528 *,S8039E528 *);
 void fn_801718B8(S80170BC4 *,Obj80406808 *,S8039E528 *,S8037686C *);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -553,22 +530,18 @@ if(entry!=NULL) type=*entry; else type=0;
 if(type<1 || 2<type) {
 if(type==0) fn_80171598(arg0,actor,(S8039E528 *)pos,(S8039E528 *)rot);
 } else fn_801718B8(((void *)arg0),(Obj80406808 *)actor,(S8039E528 *)pos,(S8037686C *)rot);
-fn_800B167C(((s32)arg0->f50),rot);
-fn_800B15F8(((s32)arg0->f50),pos);
+fn_800B167C(arg0->f50,rot);
+fn_800B15F8(arg0->f50,pos);
 }}
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1);
-typedef struct T_fn_80170570_f50 {
-    u8 pad0[0x20];
-    f32 f20;
-} T_fn_80170570_f50;
-void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj804037E8 *)arg0;
+void fn_80170570(Obj804037E8 *arg0, Obj803FBC00 *arg1);
+void fn_80170570(Obj804037E8 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = arg0;
     typedef struct { QuatA040 p, n; } Hit8;
     typedef struct { QuatA040 origin, dir; } Ray8;
 
-    void fn_80171F90(S80170570 *, Obj803FBC00 *, QuatA040 *, QuatA040 *);
+    void fn_80171F90(Obj804037E8 *, Obj803FBC00 *, QuatA040 *, QuatA040 *);
     void fn_801720E0(Obj804037E8 *, Obj803FBC00 *, S8039E528 *, S8039E528 *);
     void fn_80171598(Obj804037E8 *, Obj803FBC00 *, S8039E528 *, S8039E528 *);
     M2C_UNK fn_803A1240();
@@ -582,8 +555,8 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
     s32 fn_80175DA4(s32, s32);
     void fn_80175364(s32 *, u32);
     s32 fn_80381544(f32);
-    M2C_UNK fn_800B167C(s32, void *);
-    M2C_UNK fn_800B15F8(s32, void *);
+    M2C_UNK fn_800B167C(Obj803EC338 *, void *);
+    M2C_UNK fn_800B15F8(Obj803EC338 *, void *);
     f64 asin(f32, f32);
     u32 flags;
     QuatA040 *res;
@@ -604,7 +577,7 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
     } else {
         fn_80171598(obj, arg1, (S8039E528 *)&pos, (S8039E528 *)&rot);
     }
-    radius = ((T_fn_80170570_f50 *)arg0->f50)->f20;
+    radius = arg0->f50->f20;
     if (0.0f == lbl_8056FFBC->f3094) {
         if (lbl_8056FFBC->f30A4 > 0.0f && (((u32)(arg1)->fA8) & 1)) {
             arg0->f4 &= ~2;
@@ -653,8 +626,8 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
             fn_803A1100(&v68, &v68);
             fn_803A1018(&t58, &res[1], &v68);
             saved = arg0->f70;
-            arg0->f70 += (t58.y >= 0.0f) ? -((T_fn_801723EC_q_2 *)arg0->f54)->f20
-                                                                    : ((T_fn_801723EC_q_2 *)arg0->f54)->f20;
+            arg0->f70 += (t58.y >= 0.0f) ? -arg0->f54->f20
+                                                                    : arg0->f54->f20;
             flags = arg0->f4;
             if (flags & 0x80) {
                 fn_80171F90(arg0, arg1, &pos, &rot);
@@ -708,8 +681,8 @@ void fn_80170570(S80170570 *arg0, Obj803FBC00 *arg1) { Obj804037E8 *obj = (Obj80
 void fn_80170BC4(S80170BC4 *arg0, void *arg1);
 struct T_fn_80172034_arg1;
 void fn_80170BC4(S80170BC4 *arg0, void *arg1) {
-    M2C_UNK fn_800B15F8(s32, void *);
-    M2C_UNK fn_800B167C(s32, void *);
+    M2C_UNK fn_800B15F8(Obj803EC338 *, void *);
+    M2C_UNK fn_800B167C(Obj803EC338 *, void *);
     void fn_801718B8(S80170BC4 *, Obj80406808 *, S8039E528 *, S8037686C *);
     void fn_80172034(S80170BC4 *, struct T_fn_80172034_arg1 *, void *, T_fn_801727E0_arg1 *);
     void fn_801723EC(S80170BC4 *, Obj803FBC00 *, void *, S8039E528 *);
@@ -739,8 +712,8 @@ void fn_80170C50(S80170BC4 *arg0) {
     M2C_UNK fn_8039E544(void *, void *);
     M2C_UNK fn_8039E5C8(void *, void *, void *);
     M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
-    M2C_UNK fn_800B15F8(s32, void *);
-    M2C_UNK fn_800B167C(s32, void *);
+    M2C_UNK fn_800B15F8(Obj803EC338 *, void *);
+    M2C_UNK fn_800B167C(Obj803EC338 *, void *);
     f32 sp28[12];
     f32 sp18[4];
     f32 sp8[4];
@@ -772,8 +745,8 @@ M2C_UNK fn_8039E338(void*,void*,void*);
 M2C_UNK fn_8039E528(void*,void*);
 M2C_UNK fn_8039EA48(void*,void*,s32,s32,s32);
 M2C_UNK fn_8039E5C8(void*,void*,void*);
-M2C_UNK fn_800B167C(s32,void*);
-M2C_UNK fn_800B15F8(s32,void*);
+M2C_UNK fn_800B167C(Obj803EC338 *, void *);
+M2C_UNK fn_800B15F8(Obj803EC338 *, void *);
 void fn_80170FD4(Obj804037E8 *,s32);
 void fn_803A11D0(void*,void*,void*);
 void fn_803A12B0(void*,void*,f32);
@@ -830,8 +803,8 @@ fn_8039E338(matrix,matrix,&arg0->f88);
 fn_8039E528(&out1,matrix);
 fn_8039EA48(matrix,matrix,arg0->f6C,arg0->f70,arg0->f74);
 fn_8039E5C8(&out2,matrix,entry+0x10C);
-fn_800B167C(((s32)arg0->f50),&out1);
-fn_800B15F8(((s32)arg0->f50),&out2);
+fn_800B167C(arg0->f50,&out1);
+fn_800B15F8(arg0->f50,&out2);
 }
 
 void fn_80170FD4(Obj804037E8 *self,s32 reset);
@@ -873,8 +846,8 @@ if(arg1) {arg0->f6C=zero.v;arg0->f70=offset;arg0->f74=0;arg0->f78 = (s32)limits.
 }
 void fn_801711A0(S80170BC4 *arg0);
 void fn_801711A0(S80170BC4 *arg0) {
-    M2C_UNK fn_800B15F8(s32, void *);
-    M2C_UNK fn_800B167C(s32, void *);
+    M2C_UNK fn_800B15F8(Obj803EC338 *, void *);
+    M2C_UNK fn_800B167C(Obj803EC338 *, void *);
     void fn_80171E40(S80170BC4 *, Obj803FBC00 *, void *, void *);
     void fn_80171EE4(S80170BC4 *, Obj803FBC00 *, void *, S8039E528 *);
     M2C_UNK fn_801C8D28(void *);
@@ -1326,7 +1299,7 @@ void fn_80171EE4(S80170BC4 *arg0,Obj803FBC00 *arg1, void *arg2, S8039E528 *arg3)
     fn_8039E5C8(arg2, sp8, lbl_804035C0);
 }
 
-void fn_80171F90(S80170570 *arg0, Obj803FBC00 *arg1, QuatA040 *arg2, QuatA040 *arg3) {
+void fn_80171F90(Obj804037E8 *arg0, Obj803FBC00 *arg1, QuatA040 *arg2, QuatA040 *arg3) {
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_8039E28C(void *);
     M2C_UNK fn_8039E544(void *, void *);
@@ -1506,13 +1479,13 @@ fn_8039E5C8(arg2,matrix,&b);
 }
 
 #pragma global_optimizer reset
-M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg1 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+M2C_UNK fn_801727E0(Obj804037E8 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg1 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
 typedef struct T_fn_801727E0_item {
     u8 pad0[0x78];
     s32 f78;
 } T_fn_801727E0_item;
-M2C_UNK fn_801727E0(S801727E0 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg1 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) { QuatA040 *obj2 = (QuatA040 *)arg2; QuatA040 *obj1 = (QuatA040 *)arg1;
+M2C_UNK fn_801727E0(Obj804037E8 *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_arg1 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) { QuatA040 *obj2 = (QuatA040 *)arg2; QuatA040 *obj1 = (QuatA040 *)arg1;
     typedef struct { QuatA040 c; f32 r; } CollSphere;
     typedef struct { QuatA040 a, b; f32 r; } CollCapsule;
     typedef struct { QuatA040 origin, dir; } Ray8;
@@ -1703,7 +1676,7 @@ index=(T_fn_80173150_index *)((s32)index+slot*4);
 data=((f32*)(index)->f140);
 arg0->f54 = (void *)data;
 if(data) {
-((Obj804037E8_f50 *)arg0->f50)->f20=*data;
+arg0->f50->f20=*data;
 if(arg0->f7C<0.0f) arg0->f7C=lbl_8056FFBC->f50->f21C;
 actor=NULL;
 switch(arg0->f60) {

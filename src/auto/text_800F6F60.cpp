@@ -46,9 +46,6 @@ typedef struct Obj803F8CCC {
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
 typedef struct T_fn_800F6FAC_eff T_fn_800F6FAC_eff;
-typedef struct T_fn_800F780C_table T_fn_800F780C_table;
-typedef struct T_fn_800F780C_table_f18 T_fn_800F780C_table_f18;
-typedef struct T_fn_800F780C_item T_fn_800F780C_item;
 typedef struct T_800F6F60_17 T_800F6F60_17;
 typedef struct T_800F6F60_17_f46C T_800F6F60_17_f46C;
 #define T_lbl_8056FFBC_MEMBERS \
@@ -66,22 +63,9 @@ typedef struct T_lbl_8056FFBC_fBB4 {
     u8 p0[0xE8]; \
     u32 fE8;
 struct T_fn_800F6FAC_eff { T_fn_800F6FAC_eff_MEMBERS };
-#define T_fn_800F780C_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_800F780C_table_f18 *f18; \
-    struct Obj803EC3F8_entry *f1C;
-struct T_fn_800F780C_table { T_fn_800F780C_table_MEMBERS };
-#define T_fn_800F780C_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_800F780C_table_f18 { T_fn_800F780C_table_f18_MEMBERS };
-#define T_fn_800F780C_item_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_800F780C_item { T_fn_800F780C_item_MEMBERS };
 #define T_800F6F60_17_MEMBERS \
     u8 p0[0x21C]; \
-    struct T_fn_800F780C_table *f21C; \
+    struct Obj803EC3F8 *f21C; \
     u8 p220[0x24C]; \
     struct T_800F6F60_17_f46C *f46C;
 struct T_800F6F60_17 { T_800F6F60_17_MEMBERS };
@@ -569,23 +553,23 @@ typedef struct N_fn_800F780C_effect {
 void fn_800F780C(Obj803F8C70 *arg0,s32 arg1) {
 s32 fn_800F6F0C(void *); M2C_UNK fn_801B27DC(void*,s32);
 M2C_UNK fn_801B3040(void*,s32,s32);M2C_UNK fn_801C8D28(void*);
-T_fn_800F780C_table *table; Obj803EC3F8_entry *entry; u32 index; s32 value; T_fn_800F780C_item *item; s32 type; N_fn_800F780C_effect *effect;  void *pos; S801B27DC *owner;
+Obj803EC3F8 *table; Obj803EC3F8_entry *entry; u32 index; s32 value; Obj803EC3F8_item *item; s32 type; N_fn_800F780C_effect *effect;  void *pos; S801B27DC *owner;
 Obj803F8E34 *actor0; Obj803F8E34 *actor2; Obj803F8E34 *actor3; Obj80405D28 *parent; 
 if(arg1==0x2c) {
 type=fn_800F6F0C(arg0->f4C)+1;if(type>3)type=3;if(type<0)type=0;
 actor0=arg0->f4C;
 if(!actor0->f21C)entry=0;
-else {index=fn_801B2D10(actor0,0x44);table=(T_fn_800F780C_table *)actor0->f21C;
+else {index=fn_801B2D10(actor0,0x44);table=(Obj803EC3F8 *)actor0->f21C;
 if(index>=table->f18->f8)entry=0;
 else entry=&table->f1C[index];}
 if((u8)type>=entry->f8)item=0;
-else item=(T_fn_800F780C_item *)((u8*)entry->f0+(u8)type*40);
+else item=&entry->f0[(u8)type];
 owner=(S801B27DC *)arg0->f4C->f46C;
 fn_801B27DC(owner,item->f4);
 actor0=(Obj803F8E34 *)1;if(type>0)actor0=(Obj803F8E34 *)(type-1);
 effect=(N_fn_800F780C_effect *)arg0->f4C;
 if(!effect->f21C)value=0;
-else {index=fn_801B2D10(effect,0x43);table=(T_fn_800F780C_table *)(effect->f21C);
+else {index=fn_801B2D10(effect,0x43);table=(Obj803EC3F8 *)(effect->f21C);
 if(index>=table->f18->f8)entry=0;
 else entry=&table->f1C[index];
 if(entry){if(entry->f9<=2)value=0;else value=entry->f4+24;}else value=0;}
@@ -597,7 +581,7 @@ if(arg0->f4C->f94==0x138a)((V4*)effect->f14)->v03((s32)actor0+500,1);
 else ((V4*)&effect->f14)->v03((s32)actor0+503,1);
 actor3=arg0->f4C;
 if(!actor3->f21C)value=0;
-else {index=fn_801B2D10(actor3,0x44);table=(T_fn_800F780C_table *)(actor3->f21C);
+else {index=fn_801B2D10(actor3,0x44);table=(Obj803EC3F8 *)(actor3->f21C);
 if(index>=table->f18->f8)entry=0;
 else entry=&table->f1C[index];
 if(entry){if((u8)type>=entry->f9)value=0;else value=entry->f4+(u8)type*12;}else value=0;}
@@ -626,7 +610,7 @@ void fn_800F7B00(Obj803F8CCC *arg0) {
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     extern M2C_UNK fn_80193834();
     extern const f32 lbl_80572430;
-    T_fn_800F780C_table *temp_r5;
+    Obj803EC3F8 *temp_r5;
     Obj803EC3F8_entry *var_r4;
     s32 var_r4_2;
     S801B3630 *temp_r31;

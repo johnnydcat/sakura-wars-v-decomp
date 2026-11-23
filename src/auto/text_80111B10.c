@@ -432,7 +432,7 @@ void fn_8011225C(Obj803FC1E0 *arg0) {
  M2C_UNK fn_8036AEF4(s32, s32);
  f32 dt;
  u32 index;
- Obj80406808 *obj; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; Obj803EC3F8_entry *value;
+ Obj80406808 *obj; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; Obj803EC3F8_item *value;
  fn_8018CEA4();
  if (!(arg0->f4&0x40000000)) {
  if (arg0->f88==1 && !(arg0->f8C<lbl_805727E4)) {

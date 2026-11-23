@@ -97,7 +97,6 @@ typedef struct Obj803F9084 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
-typedef struct T_fn_800F81BC_item T_fn_800F81BC_item;
 typedef struct T_fn_800F87CC_entry T_fn_800F87CC_entry;
 typedef struct T_800F7F44_10 T_800F7F44_10;
 #define T_lbl_8056FF68_MEMBERS \
@@ -111,10 +110,6 @@ typedef struct T_lbl_8056FFBC {
     u32 fBB0;
     struct Obj80406808 *fBB4;
 } T_lbl_8056FFBC;
-#define T_fn_800F81BC_item_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_800F81BC_item { T_fn_800F81BC_item_MEMBERS };
 #define T_fn_800F87CC_entry_MEMBERS \
     s32 *f0; \
     u8 p4[0x4]; \
@@ -317,7 +312,7 @@ u32 fn_801B2D10(void *,s32);
 void *fn_801B3700(void *,s32,s32,s32);
 M2C_UNK fn_801B3040(void *,s32,s32);
 M2C_UNK fn_801B27DC(void *,s32);
-S801B27DC *owner; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; T_fn_800F81BC_item *item; void *p;
+S801B27DC *owner; Obj803EC3F8 *table; Obj803EC3F8_entry *entry; Obj803EC3F8_item *item; void *p;
 u32 index;
 s32 value;
 if(arg0->f21C==0) item=0;
@@ -328,7 +323,7 @@ if(index>=(table->f18)->f8) entry=0;
 else entry=&table->f1C[index];
 if(entry) {
 if((u8)arg1>=entry->f8) item=0;
-else item=(T_fn_800F81BC_item *)((u8*)entry->f0+((u8)arg1)*40);
+else item=&entry->f0[(u8)arg1];
 } else item=0;
 }
 if(item) {
@@ -458,7 +453,7 @@ void *fn_800F83C4(Obj803F9084 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     idx = fn_801B2D10(arg0, 0x43);
                     tbl = arg0->f21C;
                     if (idx >= tbl->f18->f8) {
-                        ent = (Obj803EC3F8_entry *)NULL;
+                        ent = 0;
                     } else {
                         ent = &tbl->f1C[idx];
                     }

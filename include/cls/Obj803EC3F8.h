@@ -8,10 +8,16 @@ typedef struct Obj803EC3F8_f18 {
     u32 f8;
     u8 fC;
 } Obj803EC3F8_f18;
+/* Obj803EC3F8_item: one 40-byte item (an animation / resource variant) of an entry's f0 array */
+typedef struct Obj803EC3F8_item {
+    s32 f0;
+    s32 f4;
+    u8 p8[0x20];
+} Obj803EC3F8_item;
 /* Obj803EC3F8_entry: one 12-byte entry of the table Obj803EC3F8::f1C (f8 = count of the 40-byte items at f0,
    f9 > 1 when f4 holds a value) */
 typedef struct Obj803EC3F8_entry {
-    void *f0;
+    struct Obj803EC3F8_item *f0;
     s32 f4;
     u8 f8;
     u8 f9;

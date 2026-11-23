@@ -1,5 +1,6 @@
 /* Functions from 0x80199648 to 0x80199E2C, a part of text_801836DC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj80405CD0.h"
 #include "cpp/Obj80406E20.hpp"
 #include "cls/S801B69D8.h"
@@ -41,7 +42,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_801996B4_arg0 T_fn_801996B4_arg0;
 typedef struct T_fn_80199718_tbl T_fn_80199718_tbl;
-typedef struct T_fn_80199718_tbl_f18 T_fn_80199718_tbl_f18;
 typedef struct T_fn_80199718_e T_fn_80199718_e;
 typedef struct T_fn_80199718_current T_fn_80199718_current;
 typedef struct T_fn_80199718_other T_fn_80199718_other;
@@ -77,13 +77,9 @@ typedef struct T_fn_801996B4_arg0 {
 } T_fn_801996B4_arg0;
 #define T_fn_80199718_tbl_MEMBERS \
     u8 p0[0x18]; \
-    struct T_fn_80199718_tbl_f18 *f18; \
+    struct Obj803EC3F8_f18 *f18; \
     u8 *f1C;
 struct T_fn_80199718_tbl { T_fn_80199718_tbl_MEMBERS };
-#define T_fn_80199718_tbl_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_80199718_tbl_f18 { T_fn_80199718_tbl_f18_MEMBERS };
 #define T_fn_80199718_e_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;

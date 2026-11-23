@@ -1,6 +1,5 @@
 /* Functions from 0x801732D0 to 0x801746AC, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S80170570.h"
 #include "cls/Obj804037E8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80174094_801732D0: first parameter of fn_80174094 */
@@ -205,11 +204,11 @@ void fn_80170FD4(void *self,s32 reset);
 M2C_UNK fn_80173150(void *arg0);
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void fn_801732D0(S80170570 *arg0) {
+void fn_801732D0(Obj804037E8 *arg0) {
 
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 extern T_lbl_8056FF30 *lbl_8056FF30;
-s32 fn_80381544(f32); M2C_UNK fn_800B167C(s32,void*); M2C_UNK fn_800B15F8(s32,void*); void fn_80171F90(void*,void*,void*,void*);
+s32 fn_80381544(f32); M2C_UNK fn_800B167C(struct Obj803EC338 *, void *); M2C_UNK fn_800B15F8(struct Obj803EC338 *, void *); void fn_80171F90(void*,void*,void*,void*);
 s32 fn_8037F970(s32); s32 fn_801887C4(void);
 f32 pos[4],rot[4];
 T_lbl_8056FFBC_f68 *target; T_lbl_8056FFC8 *clock; T_801732D0_14 *prm; u32 flags; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;

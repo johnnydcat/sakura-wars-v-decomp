@@ -380,7 +380,7 @@ void *fn_80118B5C(Obj803FCDF4 *arg0, void *unused1, s32 unused2, s32 unused3, s3
                 temp_r3 = fn_801B2D10(arg0, 0x43);
                 temp_r5 = arg0->f21C;
                 if (temp_r3 >= temp_r5->f18->f8) {
-                    var_r3_2 = (Obj803EC3F8_entry *)NULL;
+                    var_r3_2 = 0;
                 } else {
                     var_r3_2 = (&temp_r5->f1C[temp_r3]);
                 }

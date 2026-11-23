@@ -51,10 +51,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_fn_800F5CFC_e7 T_fn_800F5CFC_e7;
-typedef struct T_fn_800F6230_table T_fn_800F6230_table;
-typedef struct T_fn_800F6230_table_f18 T_fn_800F6230_table_f18;
-typedef struct T_fn_800F6230_entry T_fn_800F6230_entry;
-typedef struct T_fn_800F6230_sub T_fn_800F6230_sub;
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
@@ -75,25 +71,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0xB0]; \
     u32 fB0;
 struct T_fn_800F5CFC_e7 { T_fn_800F5CFC_e7_MEMBERS };
-#define T_fn_800F6230_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_800F6230_table_f18 *f18; \
-    void *f1C;
-struct T_fn_800F6230_table { T_fn_800F6230_table_MEMBERS };
-#define T_fn_800F6230_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_800F6230_table_f18 { T_fn_800F6230_table_f18_MEMBERS };
-#define T_fn_800F6230_entry_MEMBERS \
-    void *f0; \
-    void *f4; \
-    u8 f8; \
-    u8 f9;
-struct T_fn_800F6230_entry { T_fn_800F6230_entry_MEMBERS };
-#define T_fn_800F6230_sub_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_800F6230_sub { T_fn_800F6230_sub_MEMBERS };
 extern const u8 lbl_803BC430[];
 extern void *lbl_803F8998[];
 extern void *lbl_803F89F4[];
@@ -240,7 +217,7 @@ if(fn_801B4334((s32)arg0,0x5208)==0){
 fn_801B3A84((s32)arg0,0x5209);
 if(arg0->f21C==0) val=0; else {
 idx=fn_801B2D10(arg0,0x43);tbl=(Obj803F8B8C_f21C *)(void *)arg0->f21C;
-if(idx>=tbl->f18->f8)ent=(Obj803EC3F8_entry *)NULL;
+if(idx>=tbl->f18->f8)ent=0;
 else ent=(Obj803EC3F8_entry *)(tbl->f1C+idx*12);
 if(ent){if(ent->f9<=2)val=0;else val=ent->f4+0x18;}else val=0;
 }
@@ -255,7 +232,7 @@ parent=(void *)arg0->f46C;if(parent){fn_801C8D28(parent);pos=(u8*)parent+0x150;}
 fn_8039E9C0(matrix,pos,(angle<<16)/360);
 if(arg0->f21C==0) val=0; else {
 idx=fn_801B2D10(arg0,0x43);tbl=(Obj803F8B8C_f21C *)(void *)arg0->f21C;
-if(idx>=tbl->f18->f8)ent=(Obj803EC3F8_entry *)NULL;
+if(idx>=tbl->f18->f8)ent=0;
 else ent=(Obj803EC3F8_entry *)(tbl->f1C+idx*12);
 if(ent){if(ent->f9==0)val=0;else val=ent->f4;}else val=0;
 }
@@ -508,7 +485,7 @@ if(!obj->f21C) value=0;
 else {
 index=fn_801B2D10(obj,40);
 table=obj->f21C;
-if(index>=table->f18->f8) entry=(Obj803EC3F8_entry *)NULL;
+if(index>=table->f18->f8) entry=0;
 else entry=&table->f1C[index];
 if(entry) {
 if(!entry->f9) value=0;
@@ -662,7 +639,7 @@ void fn_800F5FB4(Obj803F8A20 *arg0) {
         fn_801B3A84(arg0->f4C->f46C, 0x4E20);
         temp_r5 = arg0->f4C->f21C;
         if (temp_r5->f18->f8 <= 4U) {
-            var_r4 = (Obj803EC3F8_entry *)NULL;
+            var_r4 = 0;
         } else {
             var_r4 = &temp_r5->f1C[4];
         }
@@ -741,9 +718,9 @@ s32 fn_800F6230(Obj803F89F4 *arg0, void *arg1, s32 arg2, s32 arg3) {
     extern T_lbl_8056FF68 *lbl_8056FF68;
     S801B27DC *actor;
     S800F4EEC *owner;
-    T_fn_800F6230_table *table;
-    T_fn_800F6230_entry *entry;
-    T_fn_800F6230_sub *sub;
+    Obj803EC3F8 *table;
+    Obj803EC3F8_entry *entry;
+    Obj803EC3F8_item *sub;
     Obj80406E20_f238 *p;
     void *o;
     s32 idx;
@@ -776,15 +753,15 @@ s32 fn_800F6230(Obj803F89F4 *arg0, void *arg1, s32 arg2, s32 arg3) {
         }
         owner = (S800F4EEC *)arg0->f2C;
         if (owner->f21C == NULL) {
-            entry = (T_fn_800F6230_entry *)NULL;
+            entry = 0;
         } else {
             index = fn_801B2D10(owner, 0x44);
-            table = (T_fn_800F6230_table *)owner->f21C;
-            if (index >= table->f18->f8) entry = (T_fn_800F6230_entry *)NULL;
-            else entry = (T_fn_800F6230_entry *)((u8 *) table->f1C + index * 12);
+            table = (Obj803EC3F8 *)owner->f21C;
+            if (index >= table->f18->f8) entry = 0;
+            else entry = &table->f1C[index];
         }
-        if ((u8) idx >= entry->f8) sub = (T_fn_800F6230_sub *)NULL;
-        else sub = (T_fn_800F6230_sub *)((u8 *) entry->f0 + (u8) idx * 0x28);
+        if ((u8) idx >= entry->f8) sub = 0;
+        else sub = &entry->f0[(u8) idx];
         fn_801B27DC(actor, sub->f4);
         actor->fB0 &= ~0x08000000;
         owner = (S800F4EEC *)arg0->f2C;
@@ -792,9 +769,9 @@ s32 fn_800F6230(Obj803F89F4 *arg0, void *arg1, s32 arg2, s32 arg3) {
             value = 0;
         } else {
             index = fn_801B2D10(owner, 0x44);
-            table = (T_fn_800F6230_table *)owner->f21C;
-            if (index >= table->f18->f8) entry = (T_fn_800F6230_entry *)NULL;
-            else entry = (T_fn_800F6230_entry *)((u8 *) table->f1C + index * 12);
+            table = (Obj803EC3F8 *)owner->f21C;
+            if (index >= table->f18->f8) entry = 0;
+            else entry = &table->f1C[index];
             if (entry) {
                 if ((u8) idx >= entry->f9) value = 0;
                 else value = (s32) ((u8 *) entry->f4 + (u8) idx * 12);

@@ -1,5 +1,6 @@
 /* Functions from 0x8014EDB0 to 0x80153768, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj803EC450.h"
 #include "cls/Obj804023C0.h"
 #include "cls/Obj804026CC.h"
@@ -107,8 +108,6 @@ typedef struct T_fn_80151CFC_currentObj T_fn_80151CFC_currentObj;
 typedef struct T_fn_80151E18_p T_fn_80151E18_p;
 typedef struct T_fn_801525B4_obj T_fn_801525B4_obj;
 typedef struct T_fn_801525B4_p T_fn_801525B4_p;
-typedef struct T_fn_801526FC_table T_fn_801526FC_table;
-typedef struct T_fn_801526FC_table_f18 T_fn_801526FC_table_f18;
 typedef struct T_fn_801526FC_entry T_fn_801526FC_entry;
 typedef struct T_fn_801526FC_scene T_fn_801526FC_scene;
 typedef struct T_fn_80152990_mgr T_fn_80152990_mgr;
@@ -307,15 +306,6 @@ struct T_fn_801525B4_obj { T_fn_801525B4_obj_MEMBERS };
     u8 p0[0x48]; \
     u32 f48;
 struct T_fn_801525B4_p { T_fn_801525B4_p_MEMBERS };
-#define T_fn_801526FC_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct T_fn_801526FC_table_f18 *f18; \
-    void *f1C;
-struct T_fn_801526FC_table { T_fn_801526FC_table_MEMBERS };
-#define T_fn_801526FC_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_fn_801526FC_table_f18 { T_fn_801526FC_table_f18_MEMBERS };
 #define T_fn_801526FC_entry_MEMBERS \
     s32 *f0; \
     u8 p4[0x4]; \
@@ -2467,7 +2457,7 @@ s32 fn_801526FC(Obj80402300 *arg0);
 s32 fn_801526FC(Obj80402300 *arg0) {
 M2C_UNK fn_801528EC(s32);s32 fn_801535BC(Obj80402300 *,S801C0EEC *);s32 fn_80153604(s32,S801C0EEC *);u32 fn_801B2D10(void*,s32);s32 fn_801C0EEC(void*,s32);s32 fn_8000D760(s32);s32 fn_8036A790(s32);M2C_UNK fn_8036AE90(s32,s32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
-S801C0EEC *obj; s32 mode=0; T_fn_801526FC_entry *entry; s32 *data; u32 index; T_fn_801526FC_table *table; T_fn_801526FC_scene *scene; s32 result; s32 value=0;
+S801C0EEC *obj; s32 mode=0; T_fn_801526FC_entry *entry; s32 *data; u32 index; Obj803EC3F8 *table; T_fn_801526FC_scene *scene; s32 result; s32 value=0;
 obj=arg0->f1B8[arg0->f344];
 fn_801528EC(((s32)arg0));
 if(obj->fAC&0x190B)return 0;

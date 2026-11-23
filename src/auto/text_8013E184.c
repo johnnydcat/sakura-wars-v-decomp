@@ -1,17 +1,13 @@
 /* Functions from 0x8013E184 to 0x8013E738, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cls/Obj803EC3F8.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T_S_SelValue8013AC4C_8013E184_21C: first parameter of what S_SelValue8013AC4C_8013E184.f21C points to (struct conversion, step 5), what T_Obj80400BA8_4C.f21C points to (struct conversion, step 5) */
-typedef struct T_S_SelValue8013AC4C_8013E184_21C {
-    u8 p0[0x18];
-    struct T_S_SelValue8013AC4C_8013E184_21C_f18 *f18;
-    struct T_SelValue8013AC4C_entry *f1C;
-} T_S_SelValue8013AC4C_8013E184_21C;
+/* Obj803EC3F8: first parameter of what S_SelValue8013AC4C_8013E184.f21C points to (struct conversion, step 5), what T_Obj80400BA8_4C.f21C points to (struct conversion, step 5) */
 /* S_SelValue8013AC4C_8013E184: first parameter of SelValue8013AC4C */
 #define S_SelValue8013AC4C_8013E184_MEMBERS \
     u8 p0[0x21C]; \
-    T_S_SelValue8013AC4C_8013E184_21C *f21C;
+    Obj803EC3F8 *f21C;
 typedef struct S_SelValue8013AC4C_8013E184 { S_SelValue8013AC4C_8013E184_MEMBERS } S_SelValue8013AC4C_8013E184;
 /* T_Obj80400BA8_4C: what Obj80400BA8.f4C points to (struct conversion, step 5) */
 #define T_Obj80400BA8_4C_MEMBERS \
@@ -25,7 +21,7 @@ typedef struct S_SelValue8013AC4C_8013E184 { S_SelValue8013AC4C_8013E184_MEMBERS
     u8 f114[0x30]; \
     s32 f144; \
     u8 p148[0xD4]; \
-    struct T_S_SelValue8013AC4C_8013E184_21C *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct T_Obj80400BA8_4C { T_Obj80400BA8_4C_MEMBERS } T_Obj80400BA8_4C;
 /* Obj80400BA8: vtable lbl_80400BA8 (auto/text_8013E184.c) */
 #define Obj80400BA8_MEMBERS \
@@ -278,19 +274,7 @@ typedef struct Obj80400BFC {
     s32 f2F60;
 } Obj80400BFC;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_S_SelValue8013AC4C_8013E184_21C_f18 T_S_SelValue8013AC4C_8013E184_21C_f18;
-typedef struct T_SelValue8013AC4C_entry T_SelValue8013AC4C_entry;
 typedef struct T_fn_8013E3CC_entry T_fn_8013E3CC_entry;
-#define T_S_SelValue8013AC4C_8013E184_21C_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-struct T_S_SelValue8013AC4C_8013E184_21C_f18 { T_S_SelValue8013AC4C_8013E184_21C_f18_MEMBERS };
-#define T_SelValue8013AC4C_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_SelValue8013AC4C_entry { T_SelValue8013AC4C_entry_MEMBERS };
 #define T_fn_8013E3CC_entry_MEMBERS \
     u8 p0[0x4]; \
     void *f4; \
@@ -353,9 +337,9 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801B7410(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_8013E184 *owner, s32 id, s32 variant) {
-    T_SelValue8013AC4C_entry *entry;
+    Obj803EC3F8_entry *entry;
     u32 index;
-    T_S_SelValue8013AC4C_8013E184_21C *table;
+    Obj803EC3F8 *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
@@ -458,7 +442,7 @@ void fn_8013E3C8(void) {
 void fn_8013E3CC(Obj80400BA8 *arg0) {
 M2C_UNK fn_8039EBA4(void *); M2C_UNK fn_8039E270(void *,void *); M2C_UNK fn_801B2D98(s32,s32,s32);
 M2C_UNK fn_8019F2E8();
-T_fn_8013E3CC_entry *entry; T_S_SelValue8013AC4C_8013E184_21C *obj; T_Obj80400BA8_4C *owner; u32 index; s32 part; u8 matrix[0x30];
+T_fn_8013E3CC_entry *entry; Obj803EC3F8 *obj; T_Obj80400BA8_4C *owner; u32 index; s32 part; u8 matrix[0x30];
 fn_803ABC68(arg0);
 if(arg0->f78==0){
 owner=arg0->f4C; part=arg0->f74%4;

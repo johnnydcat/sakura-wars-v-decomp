@@ -235,7 +235,7 @@ void *fn_8018507C(Obj804050C8 *arg0, s32 arg1, s32 arg2) {
     arg0->fF0 = 0;
     arg0->f68 = 0;
     arg0->f6C = 0;
-    fn_8037EEDC((u8 *) arg0 + 0x9C, 0, 0x34);
+    fn_8037EEDC(arg0->f9C, 0, 0x34);
     arg0->f48->f8 = lbl_805732F8;
     arg0->f48->f0 = 0;
     lbl_8056FF70 = 0;
@@ -1050,7 +1050,7 @@ void fn_801867F0(Obj804050C8 *arg0) {
             }
         }
     }
-    fn_8037EEDC((u8 *) arg0 + 0x9C, 0, 0x34);
+    fn_8037EEDC(arg0->f9C, 0, 0x34);
     lbl_8056FF70 = 0;
     lbl_8056FF78 = 0;
     lbl_8056FF7C = NULL;
@@ -1088,7 +1088,7 @@ void fn_801868B0(Obj804050C8 *arg0) {
                         fn_8001AC78((void *) arg0->f54[i], arg0->f60, (s32) i, 0, 0, 0);
                         tag = arg0->f58[i] >> 24;
                         if (tag != 0 && tag != 4 && tag != 9) {
-                            *(s32 *) ((u8 *) arg0 + tag * 4 + 0x9C) = arg0->f54[i];
+                            arg0->f9C[tag] = arg0->f54[i];
                         }
                     }
                 }

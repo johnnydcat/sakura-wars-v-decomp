@@ -310,7 +310,7 @@ void fn_8012DA98(Obj803FEC88 *arg0, s32 arg1) {
         temp_r30 = fn_801B3700(arg0->f4C, var_r4, 0x186A0, 0);
         temp_r31_2 = arg0->f4C;
         fn_801C8D28(temp_r31_2);
-        fn_8039E270((u8 *) temp_r30 + 0x114, temp_r31_2->f150);
+        fn_8039E270(temp_r30->f114, temp_r31_2->f150);
         temp_r30->fE8 |= 2;
         fn_801B3630(temp_r30, &fn_8012DBA8);
         fn_801A1818(0x35, 0, 1, -1, lbl_80572BC0);

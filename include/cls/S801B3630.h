@@ -9,6 +9,8 @@
     u8 pB4[0x34]; \
     s32 fE8; \
     u8 pEC[0x1C]; \
-    s32 f108;
+    s32 f108; \
+    u8 p10C[0x8]; \
+    u8 f114[0x30];   /* a 3x4 matrix (fn_8039E270 copies one into it) */
 typedef struct S801B3630 { S801B3630_MEMBERS } S801B3630;
 #endif

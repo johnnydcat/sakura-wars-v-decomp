@@ -40,7 +40,7 @@ typedef struct T_fn_8011D3D0_arg0 {
     s32 fF0; \
     s32 fF4; \
     u8 pF8[0x124]; \
-    struct S_ActorSubResFDC48_table *f21C;
+    struct Obj803EC3F8 *f21C;
 typedef struct S_ActorSubResFDC48_8011B450 { S_ActorSubResFDC48_8011B450_MEMBERS } S_ActorSubResFDC48_8011B450;
 /* S8011B6F0: first parameter of fn_8011B6F0 */
 #define S8011B6F0_MEMBERS \
@@ -157,30 +157,10 @@ typedef struct S8011D138_temp_r3_3 { S8011D138_temp_r3_3_MEMBERS } S8011D138_tem
     s32 fF0; \
     s32 fF4;
 typedef struct S8011D234_actor { S8011D234_actor_MEMBERS } S8011D234_actor;
-/* S_ActorSubResFDC48_entry: first parameter of pointer type inferred from use (tinf): ActorSubResFDC48:entry, pointer type inferred from use (tinf): GetActorEffectId17888:entry */
-#define S_ActorSubResFDC48_entry_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-typedef struct S_ActorSubResFDC48_entry { S_ActorSubResFDC48_entry_MEMBERS } S_ActorSubResFDC48_entry;
-/* S_ActorSubResFDC48_table: pointer type inferred from use (tinf): ActorSubResFDC48:table, GetActorAnimationA9B8:data, GetActorEffectId17888:data, fn_8011B878:table */
-#define S_ActorSubResFDC48_table_MEMBERS \
-    u8 p0[0x18]; \
-    struct S_ActorSubResFDC48_table_f18 *f18; \
-    void *f1C;
-typedef struct S_ActorSubResFDC48_table { S_ActorSubResFDC48_table_MEMBERS } S_ActorSubResFDC48_table;
-/* S_ActorSubResFDC48_table_f18: pointer type inferred from use (tinf): pointee of S_ActorSubResFDC48_table.f18 */
-#define S_ActorSubResFDC48_table_f18_MEMBERS \
-    u8 p0[0x8]; \
-    u32 f8;
-typedef struct S_ActorSubResFDC48_table_f18 { S_ActorSubResFDC48_table_f18_MEMBERS } S_ActorSubResFDC48_table_f18;
-/* S_GetActorAnimationA9B8_entry: pointer type inferred from use (tinf): GetActorAnimationA9B8:entry */
-#define S_GetActorAnimationA9B8_entry_MEMBERS \
-    void *f0; \
-    u8 p4[0x4]; \
-    u8 f8;
-typedef struct S_GetActorAnimationA9B8_entry { S_GetActorAnimationA9B8_entry_MEMBERS } S_GetActorAnimationA9B8_entry;
+/* Obj803EC3F8_entry: first parameter of pointer type inferred from use (tinf): ActorSubResFDC48:entry, pointer type inferred from use (tinf): GetActorEffectId17888:entry */
+/* Obj803EC3F8: pointer type inferred from use (tinf): ActorSubResFDC48:table, GetActorAnimationA9B8:data, GetActorEffectId17888:data, fn_8011B878:table */
+/* Obj803EC3F8_f18: pointer type inferred from use (tinf): pointee of Obj803EC3F8.f18 */
+/* Obj803EC3F8_entry: pointer type inferred from use (tinf): GetActorAnimationA9B8:entry */
 #include "cls/S801B27DC.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803FD560_f4C Obj803FD560_f4C;
@@ -383,26 +363,26 @@ M2C_UNK fn_801B3A84(s32, s32);
 static inline void *GetActorAnimationA9B8(S_ActorSubResFDC48_8011B450 *owner,s32 id,s32 variant) {
 if(!owner->f21C) return 0;
 u32 index=fn_801B2D10(owner,id);
-S_ActorSubResFDC48_table *data =owner->f21C;
-S_GetActorAnimationA9B8_entry *entry;
+Obj803EC3F8 *data =owner->f21C;
+Obj803EC3F8_entry *entry;
 if(index>=data->f18->f8) entry=0;
-else entry=(S_GetActorAnimationA9B8_entry *)((u8*)data->f1C+index*12);
+else entry=&data->f1C[index];
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
-return (u8*)entry->f0+(u8)variant*40;
+return &entry->f0[(u8)variant];
 }
 return 0;
 }
 
 static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8011B450 *owner, s32 id, u32 n) {
     u32 index;
-    S_ActorSubResFDC48_table *data;
-    S_ActorSubResFDC48_entry *entry;
+    Obj803EC3F8 *data;
+    Obj803EC3F8_entry *entry;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     data = owner->f21C;
     if (index >= data->f18->f8) entry = 0;
-    else entry = (S_ActorSubResFDC48_entry *)((u8 *)data->f1C + index * 12);
+    else entry = &data->f1C[index];
     if (entry) {
         if (entry->f9 <= n) return 0;
         return entry->f4 + n * 12;
@@ -412,14 +392,14 @@ static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8011B450 *owner, s32 
 
 static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_8011B450 *owner, s32 id) {
     u32 fn_801B2D10(void *, s32);
-    S_ActorSubResFDC48_table *table;
-    S_ActorSubResFDC48_entry *entry;
+    Obj803EC3F8 *table;
+    Obj803EC3F8_entry *entry;
     u32 index;
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (S_ActorSubResFDC48_entry *)NULL;
-    else entry = (S_ActorSubResFDC48_entry *)((u8 *)table->f1C + index * 12);
+    if (index >= table->f18->f8) entry = 0;
+    else entry = &table->f1C[index];
     if (entry) {
         if (entry->f9 == 0) return 0;
         return entry->f4;
@@ -608,7 +588,7 @@ M2C_UNK fn_8039E338(void*,void*,void*);
 M2C_UNK fn_8039E5C8(void*,void*,void*);
 M2C_UNK fn_801B27DC(void*,s32);
 u8 matrix[0x30]; f32 vec[4];
-void *bone; S_ActorSubResFDC48_8011B450 *owner; T_fn_8011B878_obj *obj; S_ActorSubResFDC48_table *table; S8011B878_entry *entry; S8011B878_item *item;
+void *bone; S_ActorSubResFDC48_8011B450 *owner; T_fn_8011B878_obj *obj; Obj803EC3F8 *table; S8011B878_entry *entry; S8011B878_item *item;
 s32 id;
 T_fn_8011B878_values *values;
 u8 *mat;

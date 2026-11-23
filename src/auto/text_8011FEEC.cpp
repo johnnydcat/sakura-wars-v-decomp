@@ -217,11 +217,11 @@ if(!owner->f21C) return 0;
 u32 index=fn_801B2D10(owner,id);
 Obj803EC3F8 *data=owner->f21C;
 Obj803EC3F8_entry *entry;
-if(index>=data->f18->f8) entry=(Obj803EC3F8_entry *)0;
+if(index>=data->f18->f8) entry=0;
 else entry=&data->f1C[index];
 if(entry) {
 if((u8)variant>=entry->f8) return 0;
-return (u8*)entry->f0+(u8)variant*40;
+return &entry->f0[(u8)variant];
 }
 return 0;
 }
@@ -233,7 +233,7 @@ static inline s32 GetActorEffectId17888(S_ActorSubResFDC48_8011FEEC *owner, s32 
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     data = owner->f21C;
-    if (index >= data->f18->f8) entry = (Obj803EC3F8_entry *)0;
+    if (index >= data->f18->f8) entry = 0;
     else entry = &data->f1C[index];
     if (entry) {
         if (entry->f9 <= n) return 0;
@@ -250,7 +250,7 @@ static inline s32 ActorSubResFDC48(S_ActorSubResFDC48_8011FEEC *owner, s32 id) {
     if (!owner->f21C) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = (Obj803EC3F8_entry *)NULL;
+    if (index >= table->f18->f8) entry = 0;
     else entry = &table->f1C[index];
     if (entry) {
         if (entry->f9 == 0) return 0;
@@ -436,7 +436,7 @@ void fn_801200A4(Obj803FDC20 *arg0, s32 arg1) {
         idx = fn_801B2D10(owner, key);
         entry = owner->f21C;
         if (idx >= entry->f18->f8) {
-            actor = (Obj803EC3F8_entry *)NULL;
+            actor = 0;
         } else {
             actor = &entry->f1C[idx];
         }
@@ -940,7 +940,7 @@ void fn_80120BCC(Obj803FDBC0 *arg0, s32 arg1) {
                     else {
                         indexF = fn_801B2D10(ownF, 0x43);
                         dataF = ownF->f21C;
-                        if (indexF >= dataF->f18->f8) entryF = (Obj803EC3F8_entry *)0;
+                        if (indexF >= dataF->f18->f8) entryF = 0;
                         else entryF = &dataF->f1C[indexF];
                         if (entryF) {
                             if (entryF->f9 <= 8) eF = 0;
@@ -1213,7 +1213,7 @@ void fn_80121F40(Obj803FDB38 *arg0,s32 arg1) {
  if(!owner->f21C)value=0;
  else {
  index=fn_801B2D10(owner,0x43);table=owner->f21C;
- if(index>=table->f18->f8)entry=(Obj803EC3F8_entry *)0;
+ if(index>=table->f18->f8)entry=0;
  else entry=&table->f1C[index];
  if(entry){if(entry->f9==0)value=0;else value=entry->f4;}else value=0;
  }
