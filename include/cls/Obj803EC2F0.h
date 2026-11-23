@@ -16,6 +16,7 @@
     void *f58; \
     struct Obj80439418 *f5C; \
     s32 f60; \
-    s32 f64;
+    s32 f64; \
+    char f68[0x100];
 typedef struct Obj803EC2F0 { Obj803EC2F0_MEMBERS } Obj803EC2F0;
 #endif

@@ -262,10 +262,10 @@ axis5:SetVec4_80031B38((T_SetVec4_80031B38_p *)axis,0.0f,0.0f,-10000.0f,1.0f);go
 }axisEnd:
 fn_803A11D0(axis,axis,&self->f30);
 fn_803A1018(&self->f50,delta,axis);
-fn_803A1100((s32)self+0x50,(s32)self+0x50);
+fn_803A1100((s32)&self->f50,(s32)&self->f50);
 fn_803A12B0(&self->f50,&self->f50,10.0f);
 fn_80378670(&self->f60,lbl_8043BA58,&self->f50,delta);
-fn_803A1100((s32)self+0x60,(s32)self+0x60);
+fn_803A1100((s32)&self->f60,(s32)&self->f60);
 fn_803A12B0(&self->f60,&self->f60,10.0f);
 total=((Vfn_80041ED8_4 *)(self->f78+offset))->f14;
 if(total==1)goto rotateEnd;if(total==2)goto rotatePlus;if(total==3)goto rotateMinus; /* goto ladder: a switch compiles to a different compare sequence */
@@ -281,7 +281,7 @@ void fn_80042718(Obj803E5D78 *arg0, s32 arg1) {
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
 
     if (!((s32)arg0->f0 & 0x40000000)) {
-        fn_8039E338(arg1, arg1, (s32) arg0 + 0x30);
+        fn_8039E338(arg1, arg1, (s32) &arg0->f30);
         fn_8039EA48(arg1, arg1, arg0->f40, arg0->f44, arg0->f48);
     }
 }

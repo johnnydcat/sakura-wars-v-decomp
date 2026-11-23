@@ -28,7 +28,9 @@ typedef struct T_S801B27DC_1A8 { T_S801B27DC_1A8_MEMBERS } T_S801B27DC_1A8;
     s32 fEC; \
     s32 fF0; \
     s32 fF4; \
-    u8 pF8[0xB0]; \
+    u8 pF8[0x58]; \
+    f32 f150[3][4]; /* matrix */ \
+    u8 p180[0x28]; \
     struct T_S801B27DC_1A8 *f1A8; \
     u8 p1AC[0x1C]; \
     f32 f1C8; \

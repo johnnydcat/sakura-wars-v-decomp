@@ -89,7 +89,7 @@ void *fn_8014EA08(Obj80401D18 *arg0) {
     buf[6] = -1;
     buf[7] = 4;
     fn_801CC03C(buf, 0);
-    arg0->f1C4 = fn_801CC49C((u8 *) arg0 + 0x1A8, buf);
+    arg0->f1C4 = fn_801CC49C(arg0->f1A8, buf);
     temp_r0 = lbl_8056FF68->f294;
     arg0->f1A0 = temp_r0;
     if (temp_r0 == 0) {
@@ -111,10 +111,6 @@ M2C_UNK fn_8014EAC8(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-typedef struct V_fn_8014EB20_arg0_arg0_f1C8_4 {
-    u8 p0[0x1A8];
-    s32 f1A8;
-} V_fn_8014EB20_arg0_arg0_f1C8_4;
 void fn_8014EB20(Obj80401D18 *arg0) {
     M2C_UNK fn_8015DA0C(void);
     M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
@@ -123,7 +119,7 @@ void fn_8014EB20(Obj80401D18 *arg0) {
     fn_8015DA0C();
     if (arg0->f4C == 9 && fn_8014BFF0(arg0) != 0) {
         fn_801A5B18(lbl_8056FFBC->f68, 0x19,
-                    ((V_fn_8014EB20_arg0_arg0_f1C8_4 *)((u8 *) arg0 + arg0->f1C8 * 4))->f1A8, 0, 1, 0.0f);
+                    (s32)arg0->f1A8[arg0->f1C8], 0, 1, 0.0f);
         arg0->f4C = 1;
     }
 }
@@ -148,10 +144,6 @@ void fn_8014EC24(Obj80401D18 *arg0) {
     ((Sub34V *)&arg0->f34)->m8019A3D0(0x76);
 }
 
-typedef struct V_fn_8014EC38_arg0_arg0_f1C8_4 {
-    u8 p0[0x1A8];
-    struct V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *f1A8;
-} V_fn_8014EC38_arg0_arg0_f1C8_4;
 typedef struct V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 {
     u8 p0[0x94];
     s32 f94;
@@ -171,7 +163,7 @@ void fn_8014EC38(Obj80401D18 *arg0) {
     if (lbl_8056FF6C == 0) {
         lbl_8056FF68->f294--;
     }
-    id = ((V_fn_8014EC38_arg0_arg0_f1C8_4 *)((char *)arg0 + arg0->f1C8 * 4))->f1A8->f94 * 16 + 8;
+    id = ((V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8])->f94 * 16 + 8;
     fn_800A6B68(&r, 1, id);
     if (r.type == 0) value = r.value.i;
     else if (r.type == 1) value = (s32)r.value.f;
@@ -182,7 +174,7 @@ void fn_8014EC38(Obj80401D18 *arg0) {
     w.type = 0;
     fn_800A6BDC(1, id, &w);
     releaseRef(&w.obj);
-    cur = ((V_fn_8014EC38_arg0_arg0_f1C8_4 *)((char *)arg0 + arg0->f1C8 * 4))->f1A8->f94;
+    cur = ((V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8])->f94;
     if (lbl_8056FF6C == 0) {
         lbl_8056FF68->f2A0 = cur;
     }

@@ -28,7 +28,7 @@
     s32 f19C; \
     s32 f1A0; \
     s32 *f1A4; \
-    u8 p1A8[0x1C]; \
+    void *f1A8[7]; /* item objects (fn_801CC49C fills them, f1C4 = count, f1C8 = current) */ \
     s32 f1C4; \
     s32 f1C8; \
     f32 f1CC; \

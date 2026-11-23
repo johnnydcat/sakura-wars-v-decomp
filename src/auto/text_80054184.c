@@ -272,14 +272,6 @@ s32 fn_800544A0(void) {
     return 0x263;
 }
 
-typedef struct V_fn_800544A8_arg0 {
-    u8 p0[0x8];
-    Obj803E69B8_f8 *f8;
-    u8 pC[0x18];
-    Obj803E69B8_f24 *f24;
-    u8 p28[0x20];
-    f32 f48;
-} V_fn_800544A8_arg0;
 typedef struct V_fn_800544A8_arg0_f2C_src_off {
     u8 p0[0x38];
     struct V_fn_800544A8_arg0_f2C_src_off__f38 *f38;
@@ -373,7 +365,7 @@ void fn_800544A8(Obj803E69B8 *arg0, s32 arg1) {
                         arg0->f60 = ABDA_SWAP32(temp_r6_2);
                         sp8C = temp_r5_5->f24;
                         *(u32 *)&sp90 = __lwbrx(&sp8C, 0);
-                        ((V_fn_800544A8_arg0 *)arg0)->f48 = sp90;
+                        arg0->f48 = sp90;
                         sp84 = temp_r5_5->f28;
                         *(u32 *)&sp88 = __lwbrx(&sp84, 0);
                         f31 = sp88;
@@ -579,8 +571,8 @@ s32 i;
 position[2]=lbl_80571548[0];position[1]=lbl_80571548[0];position[0]=lbl_80571548[0];position[3]=lbl_8057155C[0];
 screen[2]=lbl_80571548[0];screen[1]=lbl_80571548[0];screen[0]=lbl_80571548[0];screen[3]=lbl_8057155C[0];
 if(arg0->f40==1) {
-model=((V_fn_800544A8_arg0 *)arg0)->f24->f40;
-if(model && (data=((V_fn_800544A8_arg0 *)arg0)->f8->f10,data->f18==1)){
+model=arg0->f24->f40;
+if(model && (data=arg0->f8->f10,data->f18==1)){
 fn_8036B194(model,matrix,arg0->f20,data->f20);
 fn_8039E528(position,matrix);
 manager=lbl_805709A0->f28;
@@ -692,7 +684,7 @@ void fn_8005514C(Obj803E69B8 *arg0) {
  if(p) {index=fn_8036B8D8(p); if(index>=((Obj803E69B8_f30 *)arg0->f30)->f3C) index=0; if(index<0) index=0;}
  fn_803629A8(ctx,arg0->f30,index);
  if(arg0->f40>=1) {fn_80362950(ctx);fn_8036298C(ctx,matrix);}
- z=((V_fn_800544A8_arg0 *)arg0)->f48; pos[0]=lbl_80571548[0];pos[1]=lbl_80571548[0];pos[2]=z;pos[3]=lbl_8057155C[0];
+ z=arg0->f48; pos[0]=lbl_80571548[0];pos[1]=lbl_80571548[0];pos[2]=z;pos[3]=lbl_8057155C[0];
  m=fn_80362980((void*)lbl_805709A0);fn_8039E338(m,m,(s32)pos);
  v=(QuadVertex8001D424 *)arg0->f34;
  vertices[0]=v[1].x;

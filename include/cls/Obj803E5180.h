@@ -188,9 +188,7 @@ typedef struct T_T_Obj803E5420_2C_8 { T_T_Obj803E5420_2C_8_MEMBERS } T_T_Obj803E
     u32 f0; \
     u32 f4; \
     struct T_T_Obj803E5420_2C_8 *f8; \
-    u32 *fC; \
-    u32 *f10; \
-    u32 *f14; \
+    u32 *fC[3]; /* one track per lane */ \
     u32 f18; \
     u32 f1C;
 typedef struct T_Obj803E5420_2C { T_Obj803E5420_2C_MEMBERS } T_Obj803E5420_2C;
@@ -547,7 +545,8 @@ typedef struct Obj803E59E0_f4C { Obj803E59E0_f4C_MEMBERS } Obj803E59E0_f4C;
     f32 f5C; \
     f32 f60; \
     s32 f64; \
-    u8 p68[0x60]; \
+    f32 f68[3][4]; /* matrix */ \
+    f32 f98[3][4]; /* matrix */ \
     s32 fC8; \
     f32 fCC; \
     f32 fD0; \
@@ -565,9 +564,12 @@ typedef struct T_Obj803E5B20_54 { T_Obj803E5B20_54_MEMBERS } T_Obj803E5B20_54;
 /* T_Obj803E5B20_3C: what Obj803E5B20.f3C points to (struct conversion, step 5) */
 #define T_Obj803E5B20_3C_MEMBERS \
     u32 f0; \
-    u8 p4[0x10]; \
+    f32 f4; \
+    f32 f8; \
+    u8 pC[0x8]; \
     u32 f14; \
-    u8 p18[0x8]; \
+    u32 f18; \
+    u32 f1C; \
     f32 f20;
 typedef struct T_Obj803E5B20_3C { T_Obj803E5B20_3C_MEMBERS } T_Obj803E5B20_3C;
 /* T_Obj803E5B20_2C: what Obj803E5B20.f2C points to (struct conversion, step 5) */
@@ -903,9 +905,10 @@ typedef struct T_Obj803E5BE0_28 { T_Obj803E5BE0_28_MEMBERS } T_Obj803E5BE0_28;
     f32 f14; \
     f32 f18; \
     f32 f1C; \
-    u8 p20[0x10]; \
+    f32 f20[4]; \
     f32 f30; \
-    u8 p34[0x1C]; \
+    u8 p34[0xC]; \
+    f32 f40[4]; \
     f32 f50; \
     f32 f54; \
     f32 f58; \
@@ -927,7 +930,8 @@ typedef struct Obj803E5BE0_fD0 { Obj803E5BE0_fD0_MEMBERS } Obj803E5BE0_fD0;
     u8 p18[0x10]; \
     struct T_Obj803E5BE0_28 *f28; \
     struct T_Obj803E5BE0_2C *f2C; \
-    u8 p30[0x40]; \
+    f32 f30[3][4]; /* matrix */ \
+    f32 f60[4]; /* axis vector */ \
     f32 f70; \
     f32 f74; \
     f32 f78; \
@@ -1044,7 +1048,7 @@ typedef struct Obj803E5C58_f9C { Obj803E5C58_f9C_MEMBERS } Obj803E5C58_f9C;
     u8 p18[0x10]; \
     struct T_Obj803E5C58_28 *f28; \
     struct T_Obj803E5C58_2C *f2C; \
-    u8 p30[0x10]; \
+    f32 f30[4]; /* axis vector (normalised in fn_8003CF78) */ \
     f32 f40; \
     f32 f44; \
     f32 f48; \
@@ -1341,7 +1345,7 @@ typedef struct Obj803E6978_f34 { Obj803E6978_f34_MEMBERS } Obj803E6978_f34;
     s32 f4C; \
     s32 f50; \
     void *f54; \
-    u8 p58[0x10]; \
+    f32 f58[4]; /* axis vector */ \
     f32 f68; \
     f32 f6C; \
     f32 f70; \
@@ -1409,13 +1413,13 @@ typedef struct T_Obj803E69B8_28 { T_Obj803E69B8_28_MEMBERS } T_Obj803E69B8_28;
 /* Obj803E69B8: vtable lbl_803E69B8 (auto/text_80054184.c); ctor/dtor fn_80054334, fn_80054390; alloc size 0x70; base Obj803E5180 */
 #define Obj803E69B8_MEMBERS \
     Obj803E5180_MEMBERS \
-    f32 f8; \
+    struct Obj803E69B8_f8 *f8; \
     f32 fC; \
     f32 f10; \
     s32 f14; \
     u8 p18[0x8]; \
     s32 f20; \
-    f32 f24; \
+    struct Obj803E69B8_f24 *f24; \
     struct T_Obj803E69B8_28 *f28; \
     struct T_Obj803E69B8_2C *f2C; \
     s32 f30; \
@@ -1424,7 +1428,7 @@ typedef struct T_Obj803E69B8_28 { T_Obj803E69B8_28_MEMBERS } T_Obj803E69B8_28;
     void *f3C; \
     s32 f40; \
     s32 f44; \
-    s32 f48; \
+    f32 f48; \
     u32 f4C; \
     s32 f50; \
     f32 f54; \
@@ -1529,7 +1533,7 @@ typedef struct T_Obj803E6BB8_28 { T_Obj803E6BB8_28_MEMBERS } T_Obj803E6BB8_28;
     struct T_Obj803E6BB8_28 *f28; \
     struct T_Obj803E6BB8_2C *f2C; \
     u32 f30; \
-    u8 p34[0x2C]; \
+    u8 f34[0x2C]; /* embedded curve object (fn_8037E2BC init, fn_8037E458 set, fn_8037EAF8 evaluate) */ \
     s32 f60; \
     u32 f64; \
     s32 f68; \
@@ -1543,17 +1547,21 @@ typedef struct T_Obj803E6BB8_28 { T_Obj803E6BB8_28_MEMBERS } T_Obj803E6BB8_28;
     f32 f88; \
     f32 f8C; \
     f32 f90; \
-    u8 p94[0x20]; \
+    f32 f94[4]; \
+    f32 fA4[4]; \
     f32 fB4; \
     f32 fB8; \
     f32 fBC; \
     f32 fC0; \
-    u8 pC4[0x20]; \
+    f32 fC4[4]; \
+    f32 fD4[4]; \
     f32 fE4; \
     f32 fE8; \
     f32 fEC; \
     f32 fF0; \
-    u8 pF4[0x50]; \
+    f32 fF4[4]; \
+    f32 f104[4]; \
+    f32 f114[3][4]; /* matrix */ \
     u32 f144; \
     s32 f148; \
     s32 f14C; \

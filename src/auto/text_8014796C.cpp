@@ -154,24 +154,20 @@ s32 fn_80147AE4(S80147AE4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-typedef struct V_fn_80147B04_arg0 {
-    u8 p0[0x3C];
-    M2C_UNK (*f3C)(void *);
-} V_fn_80147B04_arg0;
 void fn_80147B04(Obj80401408 *arg0) {
     M2C_UNK fn_8001AE30(s32);
     s32 fn_8001B544(s32);
     
-    M2C_UNK (*temp_r12)(void *);
+    s32 (*temp_r12)(void *);
 
     if (!((s32)arg0->f4 & 0x40000000) && !(arg0->f38 > 0.0f) && (fn_8001B544(arg0->f34) != 0)) {
         if ((s32)arg0->f4 & 1) {
             fn_8001AE30(arg0->f34);
         }
-        temp_r12 = ((V_fn_80147B04_arg0 *)arg0)->f3C;
+        temp_r12 = arg0->f3C;
         if (temp_r12 != NULL) {
             temp_r12(arg0);
-            ((V_fn_80147B04_arg0 *)arg0)->f3C = (long (*)(void *))NULL;
+            arg0->f3C = 0;
         }
     }
 }

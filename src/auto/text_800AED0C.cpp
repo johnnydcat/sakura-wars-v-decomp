@@ -235,9 +235,9 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
     switch (arg0->f34) {
     case 0:
         arg0->f4 |= 0x80000000;
-        sprintf((s32) ((u8 *) arg0 + 0x68), (void *) lbl_803B9168, arg0->f3C, arg0->f40);
+        sprintf((s32) arg0->f68, (void *) lbl_803B9168, arg0->f3C, arg0->f40);
         if (arg0->f38 != 0) {
-            fn_800A8570(arg0->f58, (s32) arg0 + 0x68, 0, 0);
+            fn_800A8570(arg0->f58, (s32) arg0->f68, 0, 0);
             arg0->f34 = 1;
         } else {
             arg0->f34 = 2;
@@ -319,7 +319,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
             }
             break;
         }
-        fn_800A8324(arg0->f58, arg0->f48, arg0->f4C, (s32) ((u8 *) arg0 + 0x68), arg0->f60, arg0->f64);
+        fn_800A8324(arg0->f58, arg0->f48, arg0->f4C, (s32) arg0->f68, arg0->f60, arg0->f64);
         arg0->f34 = 6;
     case 6:
         w = ((Obj80439418 *)arg0->f58)->f4;
@@ -350,7 +350,7 @@ void fn_800AF0D8(Obj803EC2F0 *arg0) {
             }
             break;
         }
-        fn_800A8400(arg0->f58, v, (s32) ((u8 *) arg0 + 0x68), arg0->f60, arg0->f64);
+        fn_800A8400(arg0->f58, v, (s32) arg0->f68, arg0->f60, arg0->f64);
         arg0->f34 = 9;
     case 9:
         w = ((Obj80439418 *)arg0->f58)->f4;
@@ -389,7 +389,7 @@ void fn_800AF4F4(Obj803EC2F0 *arg0) {
         fn_8001169C(p);
         arg0->f48 = (s32)NULL;
     }
-    fn_800179FC((s32) arg0, (void *) (lbl_803B9168 + 0x40), (u8 *) arg0 + 0x68);
+    fn_800179FC((s32) arg0, (void *) (lbl_803B9168 + 0x40), arg0->f68);
     arg0->f34 = 2;
 }
 

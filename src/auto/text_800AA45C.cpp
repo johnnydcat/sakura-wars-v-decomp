@@ -59,7 +59,6 @@ typedef struct Obj803EC190 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800AA4B4_p T_fn_800AA4B4_p;
 typedef struct T_fn_800AAAB8_sp8 T_fn_800AAAB8_sp8;
-typedef struct LogChannel LogChannel;
 typedef struct T_fn_800AB130_pad T_fn_800AB130_pad;
 typedef struct T_fn_800AA4B4_p {
     u8 p0[0x10];
@@ -83,15 +82,6 @@ typedef struct T_fn_800AA4B4_p {
     f32 f8; \
     f32 fC;
 struct T_fn_800AAAB8_sp8 { T_fn_800AAAB8_sp8_MEMBERS };
-#define T_fn_800AAE68_arg1_MEMBERS \
-    u8 *f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18;
-struct LogChannel { T_fn_800AAE68_arg1_MEMBERS };
 /* LogChannelDef: one entry of the log channel table lbl_803B8FD0 */
 typedef struct LogChannelDef { const char *name; s32 enabled; s32 lines; } LogChannelDef;
 #define T_fn_800AB130_pad_MEMBERS \
@@ -365,7 +355,7 @@ if((Obj803DFE00V *)arg0->f3C) { delete (Obj803DFE00V *)arg0->f3C; arg0->f3C=0; }
 if((Obj803DFE00V *)arg0->f4C) { delete (Obj803DFE00V *)arg0->f4C; arg0->f4C=0; }
 if((Obj803DFE00V *)arg0->f50) { delete (Obj803DFE00V *)arg0->f50; arg0->f50=0; }
 if(arg0->f40) {
-for(i=0;i<lbl_8056F49C;i++) fn_8000D82C((s32)((LogChannel *)arg0->f40)[i].f0);
+for(i=0;i<lbl_8056F49C;i++) fn_8000D82C((s32)arg0->f40[i].f0);
 fn_8000D82C((s32)arg0->f40);
 arg0->f40 = 0;
 }
@@ -460,16 +450,16 @@ void fn_800AAAB8(Obj803EC0E0 *arg0) {
  arg0->f34->f4|=0x400;
  fn_800BC1CC(arg0->f3C,arg0->f38);
  fn_800BC1CC(arg0->f3C,arg0->f34);
- arg0->f40=(Obj803DFE00 *)fn_8000D7B8(lbl_8056F49C*0x1c);
+ arg0->f40=(LogChannel *)fn_8000D7B8(lbl_8056F49C*0x1c);
  for(i=0;i<lbl_8056F49C;i++) {
-  ((LogChannel *)arg0->f40)[i].f4=arg0->f44;
-  ((LogChannel *)arg0->f40)[i].f8=lbl_8056F498[i].lines;
-  ((LogChannel *)arg0->f40)[i].fC=0;
-  ((LogChannel *)arg0->f40)[i].f10=0;
-  ((LogChannel *)arg0->f40)[i].f14=0;
-  ((LogChannel *)arg0->f40)[i].f18=0;
-  ((LogChannel *)arg0->f40)[i].f0=(u8 *)fn_8000D7B8((((LogChannel *)arg0->f40)[i].f4+1)*((LogChannel *)arg0->f40)[i].f8);
-  fn_8037EEDC((s32)((LogChannel *)arg0->f40)[i].f0,0,(((LogChannel *)arg0->f40)[i].f4+1)*((LogChannel *)arg0->f40)[i].f8);
+  arg0->f40[i].f4=arg0->f44;
+  arg0->f40[i].f8=lbl_8056F498[i].lines;
+  arg0->f40[i].fC=0;
+  arg0->f40[i].f10=0;
+  arg0->f40[i].f14=0;
+  arg0->f40[i].f18=0;
+  arg0->f40[i].f0=(u8 *)fn_8000D7B8((arg0->f40[i].f4+1)*arg0->f40[i].f8);
+  fn_8037EEDC((s32)arg0->f40[i].f0,0,(arg0->f40[i].f4+1)*arg0->f40[i].f8);
  }
  arg0->f54 = 0.0f;
 }
@@ -484,7 +474,7 @@ void fn_800AADE0(Obj803EC0E0 *arg0, s32 arg1, s32 arg2) {
     if (arg1 < 0 || arg1 >= lbl_8056F49C) {
         return;
     }
-    fn_800AAE68((Obj803EC0E0 *)arg0, &((LogChannel *)arg0->f40)[arg1], arg2);
+    fn_800AAE68(arg0, &arg0->f40[arg1], arg2);
     if (lbl_8056F498[arg1].enabled != 0) {
         fn_800AB0C4(arg0, arg1);
         arg0->f54 = 180.0f;
@@ -621,7 +611,7 @@ void fn_800AB130(Obj803EC0E0 *arg0) {
                 }
                 fn_800AB0C4(arg0, arg0->f58);
             }
-            e = &((LogChannel *)arg0->f40)[arg0->f58];
+            e = &arg0->f40[arg0->f58];
             if (pad->f48 & 0x10000000) {
                 if (e->f18 != e->f14) {
                     if (--e->f18 < 0) {
@@ -661,7 +651,7 @@ void fn_800AB390(Obj803EC0E0 *arg0) {
     s32 i;
 
     fn_800B9C4C((void *)arg0->f34);
-    e = &((LogChannel *)arg0->f40)[arg0->f58];
+    e = &arg0->f40[arg0->f58];
     j = e->f18;
     for (i = 0; i < arg0->f48 - 1; i++) {
         fn_800BB240((void *)arg0->f34, (void *)(e->f0 + (e->f4 + 1) * j));

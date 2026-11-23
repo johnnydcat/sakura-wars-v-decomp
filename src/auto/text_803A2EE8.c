@@ -2,27 +2,6 @@
 #include "common.h"
 #include "cls/S803A31D4.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803A310C: first parameter of fn_803A310C */
-#define S803A310C_MEMBERS \
-    u8 p0[0x1CC]; \
-    s32 f1CC; \
-    s32 f1D0; \
-    s32 f1D4;
-typedef struct S803A310C { S803A310C_MEMBERS } S803A310C;
-/* S803A3230: first parameter of fn_803A3230, fn_803A326C */
-#define S803A3230_MEMBERS \
-    u8 f0; \
-    u8 p1[0x3]; \
-    s32 f4;
-typedef struct S803A3230 { S803A3230_MEMBERS } S803A3230;
-/* S803A3290: first parameter of fn_803A3290 */
-#define S803A3290_MEMBERS \
-    u8 p0[0x18]; \
-    s32 f18; \
-    u8 f1C; \
-    u8 p1D[0x3]; \
-    s32 f20;
-typedef struct S803A3290 { S803A3290_MEMBERS } S803A3290;
 /* S803A3590: first parameter of fn_803A3590, fn_803A3628 */
 #define S803A3590_MEMBERS \
     f32 f0; \
@@ -245,7 +224,7 @@ s32 fn_803A30BC(s32 arg0) {
     return var_r5;
 }
 
-s32 fn_803A310C(S803A310C *arg0) {
+s32 fn_803A310C(S803A31D4 *arg0) {
     s32 var_r31;
 
     var_r31 = 0;
@@ -278,7 +257,7 @@ s32 fn_803A31D4(S803A31D4 *arg0) {
     return var_r31;
 }
 
-void fn_803A3230(S803A3230 *arg0, u16 *arg1) {
+void fn_803A3230(S803A7A7C *arg0, u16 *arg1) {
     u32 temp;
 
     if (arg0 != NULL && arg1 != NULL) {
@@ -288,7 +267,7 @@ void fn_803A3230(S803A3230 *arg0, u16 *arg1) {
     }
 }
 
-u8 fn_803A326C(S803A3230 *arg0) {
+u8 fn_803A326C(S803A7A7C *arg0) {
     u8 var_r4;
 
     var_r4 = 0;
@@ -298,7 +277,7 @@ u8 fn_803A326C(S803A3230 *arg0) {
     return var_r4;
 }
 
-u8 fn_803A3290(S803A3290 *arg0) {
+u8 fn_803A3290(S803A7A7C *arg0) {
     u8 var_r4;
 
     var_r4 = 0;

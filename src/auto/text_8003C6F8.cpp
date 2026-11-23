@@ -468,9 +468,9 @@ done:
  arg0->f44=lbl_80571234[0];
  arg0->f48=lbl_80571230[0];
  arg0->f4C=lbl_80571234[0];
- fn_803A1018((f32*)((u8*)arg0+0x30),vec,&arg0->f40);
- fn_803A1018(&arg0->f40,(f32*)((u8*)arg0+0x30),vec);
- fn_803A1100((s32)((u8*)arg0+0x30),(s32)((u8*)arg0+0x30));
+ fn_803A1018(arg0->f30,vec,&arg0->f40);
+ fn_803A1018(&arg0->f40,arg0->f30,vec);
+ fn_803A1100((s32)arg0->f30,(s32)arg0->f30);
  fn_803A1100((s32)(&arg0->f40),(s32)(&arg0->f40));
  }
  fn_8003F64C(arg0);
@@ -974,7 +974,7 @@ s32 fn_8003F26C(Obj803E5C58 *arg0, f32 *arg1) {
     f32 d;
     BOOL ok;
 
-    a = fn_803A10FC(arg1, (u8 *)arg0 + 0x30);
+    a = fn_803A10FC(arg1, arg0->f30);
     b = fn_803A10FC(arg1, &arg0->f40);
     vec[0] = a;
     vec[1] = b;

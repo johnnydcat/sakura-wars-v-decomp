@@ -287,11 +287,11 @@ void fn_801D2020(Obj80407660 *arg0) {
     s32 lo;
     s32 one;
     s32 sp8;
-    Pair *p;
+    Obj80407660_f38 *p;
 
     switch (arg0->f58) {
     case 0:
-        p = M2C_FIELD(arg0, Pair **, 0x38);
+        p = arg0->f38;
         src.hi = p->hi;
         src.lo = p->lo;
         t1.v = fn_803AD5E0(&src, 0);

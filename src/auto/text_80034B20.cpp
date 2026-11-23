@@ -200,29 +200,6 @@ void fn_80034CD4(Obj803E5B20 *arg0) {
     fn_80035C10(arg0, 1);
 }
 
-typedef struct T_fn_80035C10_arg0 {
-    volatile s32 f0;
-    u8 p4[0x4];
-    void *f8;
-    u8 pC[0x1C];
-    struct T_fn_80035C10_x28 *f28;
-    void *f2C;
-    u32 f30;
-    u32 f34;
-    u8 p38[0x4];
-    struct T_fn_80035C10_f3C *f3C;
-    f32 f40;
-    f32 f44;
-    f32 f48;
-    f32 f4C;
-    u32 f50;
-    void *f54;
-    u8 p58[0xC];
-    f32 f64;
-    f32 f68;
-    u8 p6C[0x4];
-    void *f70;
-} T_fn_80035C10_arg0;
 void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
     void fn_8003536C(Obj803E5B20 *);
     void fn_800353C0(Obj803E5B20 *);
@@ -278,7 +255,7 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
     T_Obj803E5B20_2C *temp_r5_4;
     T_Obj803E5B20_2C *temp_r5_5;
 
-    if (!(((T_fn_80035C10_arg0 *)arg0)->f0 & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (!(((volatile Obj803E5B20 *)arg0)->f0 & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         arg0->f0 = (s32) ((s32)arg0->f0 | 1);
         temp_r0 = arg0->f28->f2C;
         switch (temp_r0) {
@@ -748,15 +725,6 @@ typedef struct T_fn_80035C10_x30 {
 
 
 
-typedef struct T_fn_80035C10_f3C {
-    u8 pad0[0x4];
-    f32 f4;
-    f32 f8;
-    u8 padC[0x8];
-    u32 f14;
-    u32 f18;
-    u32 f1C;
-} T_fn_80035C10_f3C;
 
 
 
@@ -790,8 +758,8 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
         case 1: fn_80035290(arg0); break;
         }
     }
-    ((T_fn_80035C10_arg0 *)arg0)->f3C=(T_fn_80035C10_f3C *)(((T_fn_80035C10_x30 *)((T_fn_80035C10_x2C *)arg0->f2C)->f14->f4[arg0->f30])->f4);
-    arg0->f4C=SwapF32p_8004747C(&((T_fn_80035C10_arg0 *)arg0)->f3C->f4);
+    arg0->f3C=(T_Obj803E5B20_3C *)(((T_fn_80035C10_x30 *)((T_fn_80035C10_x2C *)arg0->f2C)->f14->f4[arg0->f30])->f4);
+    arg0->f4C=SwapF32p_8004747C(&arg0->f3C->f4);
     if(arg0->f4C>=0.0f) arg0->f0&=~8; else arg0->f0|=8;
     switch(arg0->f28->f2C) {
     case 0:
@@ -835,7 +803,7 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     default: arg0->f0|=0x40000000;return;
     }
     if (!(arg0->f0&8)) {
-        arg0->f40=SwapF32p_8004747C(&((T_fn_80035C10_arg0 *)arg0)->f3C->f8);
+        arg0->f40=SwapF32p_8004747C(&arg0->f3C->f8);
         if(arg0->f40<0.0f) arg0->f40=0.0f;
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);
         if(SwapU32_80048E44(data->f28)) start=0.0f;else start=arg0->f40;
@@ -844,7 +812,7 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
         if(end<0.0f) { arg0->f48=length;end=length-1.0f; }
         else end=arg0->f48;
     } else {
-        arg0->f40=SwapF32p_8004747C(&((T_fn_80035C10_arg0 *)arg0)->f3C->f8);
+        arg0->f40=SwapF32p_8004747C(&arg0->f3C->f8);
         if(arg0->f40<0.0f) arg0->f40=length-1.0f;
         data=(T_fn_80035C10_data_2 *)(arg0->f3C);
         if(SwapU32_80048E44(data->f28)) start=length-1.0f;else start=arg0->f40;
@@ -860,11 +828,11 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     arg0->f68=SwapF32p_8004747C(&data->f24);
     length=fn_8039DF18(arg0->f48-arg0->f44);
     advance=0.0f;
-    if(SwapU32_80048E44(((T_fn_80035C10_arg0 *)arg0)->f3C->f18)) {
-        advance=arg0->f4C*fn_80022DB8(arg0,SwapU32_80048E44(((T_fn_80035C10_arg0 *)arg0)->f3C->f18));
+    if(SwapU32_80048E44(arg0->f3C->f18)) {
+        advance=arg0->f4C*fn_80022DB8(arg0,SwapU32_80048E44(arg0->f3C->f18));
         arg0->f40+=(f32)atan2(advance,length);
     }
-    if(SwapU32_80048E44(((T_fn_80035C10_arg0 *)arg0)->f3C->f1C)) {
+    if(SwapU32_80048E44(arg0->f3C->f1C)) {
 #define CYC fn_80381544(advance/length<0.0f ? -(f32)floor(-(advance/length)) : (f32)floor(advance/length))
         if(CYC>=0) cycles=CYC;else cycles=-CYC;
         if(cycles>arg0->f50) { arg0->f50=0;arg0->f40=end; }

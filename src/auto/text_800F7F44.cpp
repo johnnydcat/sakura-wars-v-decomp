@@ -574,7 +574,7 @@ void fn_800F866C(Obj803F9084 *arg0, s32 arg1) {
         arg0->fC0 = temp_f1 + temp_p->fC0;
         fn_801C8D28(temp_p);
         fn_801C8D28(arg0);
-        fn_8039E270(arg0->f150, (u8 *) temp_p + 0x150);
+        fn_8039E270(arg0->f150, temp_p->f150);
         temp_r31 = fn_80381544(182.044449f * fn_800F8184(arg0->f4CC));
         i = 0;
         offset = 0;

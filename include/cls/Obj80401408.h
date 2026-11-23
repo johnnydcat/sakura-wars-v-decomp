@@ -6,7 +6,7 @@
     Obj803DFE00_MEMBERS \
     s32 f34; \
     f32 f38; \
-    s32 f3C; \
+    s32 (*f3C)(void *); /* one-shot callback, called with the object */ \
     f32 f40; \
     s32 f44; \
     u32 f48;

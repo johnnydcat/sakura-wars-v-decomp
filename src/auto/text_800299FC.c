@@ -204,11 +204,11 @@ fn_8002A190(arg0,i);
 i++; offset+=0x24;
 } while(i<3);
 p=arg0->f2C;
-raw=*p->fC;
+raw=*p->fC[0];
 if(ABDA_SWAP32(raw)!=0) {
-raw=*p->f10;
+raw=*p->fC[1];
 if(ABDA_SWAP32(raw)!=0) {
-raw=*p->f14;
+raw=*p->fC[2];
 if(ABDA_SWAP32(raw)!=0) {
 arg0->f4C=0.0f;
 arg0->f48=0.0f;
@@ -290,13 +290,6 @@ typedef struct V_fn_80029CDC_lane_p {
     f32 f1C;
     s32 f20;
 } V_fn_80029CDC_lane_p;
-typedef struct V_fn_80029CDC_arg0_f2C_a4_e {
-    void * f0;
-} V_fn_80029CDC_arg0_f2C_a4_e;
-typedef struct V_fn_80029CDC_arg0_f2C_a4 {
-    u8 p0[0xC];
-    V_fn_80029CDC_arg0_f2C_a4_e a[1];
-} V_fn_80029CDC_arg0_f2C_a4;
 typedef struct V_fn_80029CDC_arg0_f40_i_16 {
     f32 f0;
     f32 f4;
@@ -349,7 +342,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
             fn_803A11D0(m68, m78, m48);
         }
         for (j = 0; j < 3; j++) {
-            track = ((V_fn_80029CDC_arg0_f2C_a4 *)arg0->f2C)->a[j].f0;
+            track = (T_fn_80029CDC_track *)arg0->f2C->fC[j];
             lane.p = (u8 *)&arg0->f50 + j * 0x24;
             if (((V_fn_80029CDC_lane_p *)lane.p)->f20 == 0) {
                 for (;;) {

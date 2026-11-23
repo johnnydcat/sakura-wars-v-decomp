@@ -64,7 +64,6 @@ s32 fn_8038155C(void *, void *, f64);
 
 extern s32 lbl_8056FDA0;
 
-typedef struct Unk80033D30 { u8 pad[0x98]; f32 mtx[12]; } Unk80033D30;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -147,8 +146,8 @@ void *fn_80032E5C(Obj803E59E0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  u=__lwbrx(&v,0);
  arg0->f64=0;
  arg0->f58=1.0f / (f32)*(f32*)&u;
- fn_8039E270((unsigned long)((u8*)arg0+0x68), (unsigned long)lbl_804396A0);
- fn_8039E270((unsigned long)((u8*)arg0+0x98), (unsigned long)lbl_804396A0);
+ fn_8039E270((unsigned long)arg0->f68, (unsigned long)lbl_804396A0);
+ fn_8039E270((unsigned long)arg0->f98, (unsigned long)lbl_804396A0);
  VBase4_v13((Obj803E5180V *)arg0);
  arg0->fC8=0;
  if(arg0->f34!=0) return arg0;
@@ -346,10 +345,10 @@ void fn_800335A8(Obj803E59E0 *arg0, s32 arg1) {
         return;
     }
     if (arg0->f30 < arg0->f34 && arg0->f64 != 0) {
-        fn_8039E2A8((s32) ((u8 *) arg0 + 0x68), (s32) ((u8 *) arg0 + 0x68), (u8 *) arg0 + 0x98);
+        fn_8039E2A8((s32) arg0->f68, (s32) arg0->f68, arg0->f98);
         arg0->f64 = 0;
     }
-    fn_8039E2A8(arg1, arg1, (u8 *) arg0 + 0x68);
+    fn_8039E2A8(arg1, arg1, arg0->f68);
 }
 
 void fn_8003362C(Obj803E59E0 *arg0) {
@@ -601,15 +600,15 @@ void fn_80033D30(Obj803E59E0 *arg0, s32 arg1, s32 arg2);
 
 void fn_80033D30(Obj803E59E0 *arg0, s32 arg1, s32 arg2) {
  M2C_UNK fn_8039E414(void *, void *);
- u32 x; Unk80033D30 *obj = (Unk80033D30 *)arg0;
+ u32 x;
  if (arg2) {
  x=arg0->f2C->f28;
- fn_8035FA90(arg0->fD4,&obj->mtx,0,ABDA_SWAP32(x),fn_8035FA74(arg0->fD4)-1.0f);
+ fn_8035FA90(arg0->fD4,arg0->f98,0,ABDA_SWAP32(x),fn_8035FA74(arg0->fD4)-1.0f);
  } else {
  x=arg0->f2C->f28;
- fn_8035FA90(arg0->fD4,&obj->mtx,0,ABDA_SWAP32(x),(f32)arg1-1.0f);
+ fn_8035FA90(arg0->fD4,arg0->f98,0,ABDA_SWAP32(x),(f32)arg1-1.0f);
  }
- if(arg2) fn_8039E414(&obj->mtx,&obj->mtx);
+ if(arg2) fn_8039E414(arg0->f98,arg0->f98);
  arg0->f64=1;
 }
 

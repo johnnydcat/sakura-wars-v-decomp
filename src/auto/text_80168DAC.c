@@ -1030,26 +1030,26 @@ s32 fn_8016A01C(RecordTables *arg0) {
 }
 
 M2C_UNK fn_8016A040(const S8016A040 *arg0, s32 *arg1, s32 arg2) {
- void fn_803787CC(void*,void*,void*);
+ void fn_803787CC(void*,void*,const void*);
  M2C_UNK fn_803A1240();
- void fn_803A1018(void*,void*,void*);
+ void fn_803A1018(void*,const void*,const void*);
  void fn_803A1100(void*,void*);
  s32 fn_8039E0C4(f32,f32);
  extern const u8 lbl_803C4928[];
  QuatA040 a,b,c,d,e,f,g,h,t;
  s32 angle;
  if(arg0->f0!=0) {
- fn_803787CC(&a,(void*)arg2,(u8*)arg0+0x70);
+ fn_803787CC(&a,(void*)arg2,arg0->f70);
  fn_803A1240(&t,(void*)arg2,&a);c=t;
- fn_803A1018(&d,(u8*)arg0+0x80,&c);
- fn_803A1018(&b,&d,(u8*)arg0+0x80);
+ fn_803A1018(&d,arg0->f80,&c);
+ fn_803A1018(&b,&d,arg0->f80);
  g=conjugateA040(&b);assignA040(&b,&g);
  fn_803A1100(&b,&b);
  if(arg0->f0==1) {
  fn_803A1018(&e,&b,(void*)lbl_803C4928);
  angle=fn_8039E0C4(e.x,e.z);arg1[0]=0;arg1[1]=angle;arg1[2]=0;
  } else if(arg0->f0==2) {
- f=*(QuatA040*)((u8*)arg0+0x80);
+ f=*(const QuatA040*)arg0->f80;
  if(arg0->f100) { h=conjugateA040(&f);assignA040(&f,&h); }
  angle=fn_8039E0C4(f.x,f.z);arg1[0]=0;arg1[1]=angle;arg1[2]=0;
  }

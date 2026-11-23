@@ -44,25 +44,6 @@ typedef struct T803A5454_a {
     f32 f48;
     u32 f4C;
 } T803A5454_a;
-/* S803A7A7C: first parameter of fn_803A7A7C */
-#define S803A7A7C_MEMBERS \
-    u8 f0; \
-    u8 p1[0x3]; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18; \
-    u8 f1C; \
-    u8 p1D[0x3]; \
-    s32 f20; \
-    s32 f24; \
-    s32 f28; \
-    s32 f2C; \
-    s32 f30; \
-    s32 f34;
-typedef struct S803A7A7C { S803A7A7C_MEMBERS } S803A7A7C;
 /* S803A7B8C: first parameter of fn_803A7B8C */
 #define S803A7B8C_MEMBERS \
     u8 p0[0x24]; \
@@ -1079,7 +1060,7 @@ s32 fn_803A4F18(S803A31D4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (fn_803A31D4(arg0) == 0 || arg1 == 0) {
         return 0;
     }
-    if (((s32 (*)(s32, s32, s32, void *))arg0->f1CC)(arg0->f4 + arg0->f8 * 0x54, arg1, arg3, (u8 *)arg0 + 0x2C) == 0) {
+    if (((s32 (*)(s32, s32, s32, void *))arg0->f1CC)(arg0->f4 + arg0->f8 * 0x54, arg1, arg3, &arg0->f2C) == 0) {
         return 0;
     }
     n = arg0->f8;
@@ -2235,7 +2216,7 @@ for(i=0;i<3;i++,tags++,data+=0x10){
 raw=*tags;
 switch(__lwbrx(&raw,0)){
 case 0:break;
-case 1:fn_803A3230((u8*)arg0+0x2C,(u16*)data);break;
+case 1:fn_803A3230(&arg0->f2C,(u16*)data);break;
 case 2:if(!((s32 (*)(void*,void*))fn_803A3450)(arg0,data))return 0;break;
 case 3:if(!((s32 (*)(void*,void*))fn_803A41E8)(arg0,data))return 0;break;
 case 4:if(!((s32 (*)(void*,void*))fn_803A41F4)(arg0,data))return 0;break;

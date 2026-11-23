@@ -463,7 +463,7 @@ f32 fn_8036EBA0(),fn_8036EBA8();
     if (!camera) return;
     if (view[2]>-fn_8036ED2C(camera) || -fn_8036ED3C(camera)>view[2]) return;
 
-    fn_8036ED9C(camera,(s32)matrix,(s32)arg0+0x94,&x,&y);
+    fn_8036ED9C(camera,(s32)matrix,(s32)&arg0->f94,&x,&y);
     fn_8036ECB0(camera,&cx,&cy);
     fn_8036ED10(camera,&sx,&sy);
     cameraWidth=fn_8036EBA0(camera);radius=cameraWidth*lbl_805710B0[0];

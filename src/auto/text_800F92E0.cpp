@@ -687,7 +687,7 @@ void *fn_800F9CD0(Obj803F926C *arg0) {
     return arg0;
 }
 
-void *fn_800F9D34(Obj80406F80 *arg0, s32 arg1) {
+void *fn_800F9D34(Obj80405CD0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);

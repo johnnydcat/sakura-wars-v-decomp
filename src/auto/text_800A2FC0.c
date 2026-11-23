@@ -212,8 +212,6 @@ typedef struct T_fn_800A5464_arg1 T_fn_800A5464_arg1;
 typedef struct T_fn_800A5A90_temp_r3 T_fn_800A5A90_temp_r3;
 typedef struct T_fn_800A6164_node T_fn_800A6164_node;
 typedef struct T_fn_800A6188_arg0 T_fn_800A6188_arg0;
-typedef struct T_fn_800A653C_node T_fn_800A653C_node;
-typedef struct T_fn_800A653C_ev3 T_fn_800A653C_ev3;
 typedef struct T_fn_800A6FDC_arg0 T_fn_800A6FDC_arg0;
 typedef struct T_fn_800A7038_dst T_fn_800A7038_dst;
 typedef struct T_fn_800A8570_p T_fn_800A8570_p;
@@ -292,20 +290,6 @@ struct T_fn_800A6164_node { T_fn_800A6164_node_MEMBERS };
     s32 f38; \
     u8 *f3C;
 struct T_fn_800A6188_arg0 { T_fn_800A6188_arg0_MEMBERS };
-#define T_fn_800A653C_node_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 *f8; \
-    s32 fC; \
-    s32 f10;
-struct T_fn_800A653C_node { T_fn_800A653C_node_MEMBERS };
-#define T_fn_800A653C_ev3_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 *f8; \
-    u8 pC[0x4]; \
-    s32 f10;
-struct T_fn_800A653C_ev3 { T_fn_800A653C_ev3_MEMBERS };
 #define T_fn_800A6FDC_arg0_MEMBERS \
     u8 p0[0x44]; \
     s32 f44;
@@ -2022,7 +2006,7 @@ s8 *name;
 s32 offset;
 Obj803EBFB0 *p;
 s32 i;
-u8 *str;
+S803AF2B4_f8 *str;
 s32 len;
 s32 count,n,idx;
 s32 collection[4];
@@ -2035,11 +2019,11 @@ ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60+0xE8);
 str=ev->f8;
-if(str && --((T_ReleaseEntryA5C9C_ptr *)str)->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(u8*)fn_803ACD98((void *)&ev->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev->f8,(char*)name,len,0);
 ev->f8=str;
 } else ev->f8=NULL;
 t1f0.value=arg0->f14; t1f0.str=NULL; t1f0.flags=0;
@@ -2100,9 +2084,9 @@ S803AF53C *ev;
 u8 *cleanup;
 s8 *name;
 s32 offset;
-Obj803EBFB0 *cursor; T_fn_800A653C_ev3 *ev3; T_fn_800A653C_node *node; Obj80439F90 *ev2;
+Obj803EBFB0 *cursor; S803AF53C *ev3; S803AF53C *node; Obj80439F90 *ev2;
 s32 i;
-u8 *str;
+S803AF2B4_f8 *str;
 s32 len;
 s32 v,n,m,idx;
 s32 collection[4];
@@ -2116,11 +2100,11 @@ ev->f4=1;
 ev->f10=2;
 name=(s8*)(lbl_803B8C60+0x213);
 str=ev->f8;
-if(str && --((T_ReleaseEntryA5C9C_ptr *)str)->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(u8*)fn_803ACD98((void *)&ev->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev->f8,(char*)name,len,0);
 ev->f8=str;
 } else ev->f8=NULL;
 t14.value=((s32)arg0->f14); t14.str=NULL; t14.flags=0;
@@ -2141,36 +2125,36 @@ ev2=(Obj80439F90 *)fn_803AF448(ev);
 ev2->f4=1;
 ev2->f10=2;
 name=(s8*)(lbl_803B8C60+0x14E);
-str=((u8 *)ev2->f8);
-if(str && --((T_ReleaseEntryA5C9C_ptr *)str)->f8==0) fn_8037D0E8(str,0);
+str=(S803AF2B4_f8 *)ev2->f8;
+if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(u8*)fn_803ACD98((void *)&ev2->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev2->f8,(char*)name,len,0);
 ev2->f8= (u32)(str);
 } else ev2->f8= 0;
 for(i=0,cursor=arg0;i<arg0->f524;cursor = (Obj803EBFB0 *)&cursor->f4,i++) {
-node=(T_fn_800A653C_node *)fn_803AF448(ev2);
+node=(S803AF53C *)fn_803AF448(ev2);
 v=cursor->f528;
 node->f4=0;
 node->f10=0;
 node->fC=v;
 str=node->f8;
-if(str && --((T_ReleaseEntryA5C9C_ptr *)str)->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) fn_8037D0E8(str,0);
 node->f8=NULL;
 }
 }
 if(arg0->f20>0) {
-ev3=(T_fn_800A653C_ev3 *)fn_803AF448(ev);
+ev3=(S803AF53C *)fn_803AF448(ev);
 ev3->f4=1;
 ev3->f10=2;
 name=(s8*)(lbl_803B8C60+0x145);
 str=ev3->f8;
-if(str && --((T_ReleaseEntryA5C9C_ptr *)str)->f8==0) fn_8037D0E8(str,0);
+if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(name && *name) {
 len=strlen((s32)name);
 if(!name || len<=0) str=NULL;
-else str=(u8*)fn_803ACD98((void *)&ev3->f8,(char*)name,len,0);
+else str=(S803AF2B4_f8*)fn_803ACD98((void *)&ev3->f8,(char*)name,len,0);
 ev3->f8=str;
 } else ev3->f8=NULL;
 for(i=0;i<arg0->f20;i++) fn_8009B1B0((void*)((u8 *)&arg0->f24+i*0x14),ev3,lbl_803B8C60+0x21D);

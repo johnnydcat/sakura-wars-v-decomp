@@ -207,7 +207,7 @@ u32 i,mask;
 u32 count,groups,divisor,quotient;
 T_Obj803E6BB8_2C *data; void *values;
 f32 zero, value;
-fn_80022978(arg0);arg0->f4=lbl_803E6BB8;fn_8037E2BC((u8*)arg0+0x34);
+fn_80022978(arg0);arg0->f4=lbl_803E6BB8;fn_8037E2BC(arg0->f34);
 arg0->f14|=0x40;arg0->f60=0;
 arg0->f68=arg0->f6C=arg0->f70=0;
 count=SwapU32_80048E44(arg0->f2C->f0)+1;
@@ -264,7 +264,7 @@ void *fn_80058688(Obj803E6BB8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f4 = lbl_803E6BB8;
         fn_80058C48(arg0);
-        fn_8037E394((u8 *) arg0 + 0x34, -1);
+        fn_8037E394(arg0->f34, -1);
         fn_80022A28(arg0, 0);
         if (arg1 > 0) {
             fn_8001BB1C(arg0);
@@ -342,7 +342,7 @@ void fn_80059708(Obj803E6BB8 *,s32);
 M2C_UNK fn_8039E414();
 
 if (!(arg0->f0&0x40000000)) {
-fn_8039E414((u8*)arg0+0x114);
+fn_8039E414(arg0->f114);
 if(arg0->f0&0x20) {
 if(arg0->f170<=0.0f) {
 fn_80058EAC(arg0,arg1,1);
@@ -435,7 +435,7 @@ if(arg0->f14C){
 s32 matrix;
 fn_80362950((void*)lbl_805709A0);
 matrix=fn_80362980((void*)lbl_805709A0);
-fn_8039E338(matrix,matrix,(s32)arg0+0x160);
+fn_8039E338(matrix,matrix,(s32)&arg0->f160);
 }
 fn_8036E2B0();
 fn_8036E4CC(1,1);
@@ -492,17 +492,17 @@ SwapF32Pair_8005F35C(data+8)*(fn_8039E128(2.0f)-one)+point[2],one);
 switch((s32)SwapU32_80048E44(((u32*)data)[1])){
 case -1:
 handle=((Obj803E6BB8_f24 *)arg0->f24)->f40;
-if(handle){fn_8036B194(handle,matrix,arg1,SwapU32_80048E44(((u32*)data)[2]));fn_8039E5C8((f32*)&position,matrix,point);fn_8039E5C8((f32*)&position,(void*)((s32)arg0+0x114),(f32*)&position);}
+if(handle){fn_8036B194(handle,matrix,arg1,SwapU32_80048E44(((u32*)data)[2]));fn_8039E5C8((f32*)&position,matrix,point);fn_8039E5C8((f32*)&position,arg0->f114,(f32*)&position);}
 else CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);
 break;
 case 0:CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);break;
-case 1:fn_8039E5C8((f32*)&position,(void*)((u32)arg0+0x114),point);break;
-case 2:fn_8039E528(&offset,arg1);fn_803A11D0(&temp,point,&offset);sum=temp;CopyVec4_80014FB4(&position,&sum);fn_8039E5C8((f32*)&position,(u8*)arg0+0x114,(f32*)&position);break;
+case 1:fn_8039E5C8((f32*)&position,arg0->f114,point);break;
+case 2:fn_8039E528(&offset,arg1);fn_803A11D0(&temp,point,&offset);sum=temp;CopyVec4_80014FB4(&position,&sum);fn_8039E5C8((f32*)&position,arg0->f114,(f32*)&position);break;
 }
 fn_8037ED84((u8*)arg0->f60+curveOffset,SwapF32p_8004747C(data),position.x,position.y,position.z,
 SwapF32p_8004747C(data+9),SwapF32p_8004747C(data+10),SwapF32p_8004747C(data+11),SwapF32p_8004747C(data+12),SwapF32p_8004747C(data+13));
 }
-fn_8037E458((u8*)arg0+0x34,(void*)arg0->f60,arg0->f64);
+fn_8037E458(arg0->f34,(void*)arg0->f60,arg0->f64);
 {
 f32 t;
 f32 step;
@@ -511,9 +511,9 @@ u8 *s;
 u32 k;
 one2.v=1.0f;
 t=0.0f;step=one2.v/(arg0->f78-one2.v);s=(u8*)arg0->f70;
-for(k=0;k<arg0->f74;k++,s+=0x4c){if(t>one2.v)t=one2.v;fn_8037EAF8((u8*)arg0+0x34,s,t);t+=step;}
+for(k=0;k<arg0->f74;k++,s+=0x4c){if(t>one2.v)t=one2.v;fn_8037EAF8(arg0->f34,s,t);t+=step;}
 }
-if(arg0->f14C)fn_8037EAF8((u8*)arg0+0x34,&arg0->f150,0.5f);
+if(arg0->f14C)fn_8037EAF8(arg0->f34,&arg0->f150,0.5f);
 }
 typedef struct Obj803E6BB8_800582EC {
     u8 p0[0x84];
@@ -527,9 +527,9 @@ Vec4_80048EF0 d1, d2, pos;
 f32 one, zero;
 Obj803E6BB8_f70 *e;
 u32 i;
-if (arg0->f0 & 2) fn_80059B48(arg0,(&arg0->f84),(f32*)((u8*)arg0+0x94),(f32*)((u8*)arg0+0xA4));
-if (arg0->f0 & 4) fn_80059B48(arg0,(&arg0->fB4),(f32*)((u8*)arg0+0xC4),(f32*)((u8*)arg0+0xD4));
-if (arg0->f0 & 8) fn_80059B48(arg0,(&arg0->fE4),(f32*)((u8*)arg0+0xF4),(f32*)((u8*)arg0+0x104));
+if (arg0->f0 & 2) fn_80059B48(arg0,(&arg0->f84),arg0->f94,arg0->fA4);
+if (arg0->f0 & 4) fn_80059B48(arg0,(&arg0->fB4),arg0->fC4,arg0->fD4);
+if (arg0->f0 & 8) fn_80059B48(arg0,(&arg0->fE4),arg0->fF4,arg0->f104);
 d1.x=(arg0->fB4-arg0->f84);
 d1.y=(arg0->fB8-arg0->f88);
 d1.z=(arg0->fBC-arg0->f8C);
@@ -589,11 +589,11 @@ void fn_80059708(Obj803E6BB8 *arg0, s32 arg1) {
  camera=lbl_805709A0->f24;
  fn_803A1240(&tview,camera+0xD0,camera+0xC0);
  view=tview;
- fn_8039E750(&view,(u8 *)arg0+0x114,&view);
+ fn_8039E750(&view,arg0->f114,&view);
  fn_803A1100((s32)&view,(s32)&view);
  if(arg0->f14C) {
   f32 scale;
-  fn_8039E5C8((&arg0->f160),(u8 *)arg0+0x114,(f32 *)(camera+0xC0));
+  fn_8039E5C8((&arg0->f160),arg0->f114,(f32 *)(camera+0xC0));
   arg0->f160-=arg0->f150;
   arg0->f164-=arg0->f154;
   arg0->f168-=arg0->f158;

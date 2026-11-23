@@ -8,9 +8,9 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
 
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Obj803EC2F0.h"
+#include "cls/S803AF53C.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803EC2F0_f48 Obj803EC2F0_f48;
-typedef struct T_fn_8006F450_str T_fn_8006F450_str;
 typedef struct T_fn_8006F64C_arg1 T_fn_8006F64C_arg1;
 typedef struct T_fn_8006F64C_base T_fn_8006F64C_base;
 #define Obj803EC2F0_f48_MEMBERS \
@@ -18,10 +18,6 @@ typedef struct T_fn_8006F64C_base T_fn_8006F64C_base;
     u32 f4; \
     void *f8;
 struct Obj803EC2F0_f48 { Obj803EC2F0_f48_MEMBERS };
-#define T_fn_8006F450_str_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8006F450_str { T_fn_8006F450_str_MEMBERS };
 #define T_fn_8006F64C_arg1_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -70,7 +66,6 @@ static PtmfConst lbl_803E7AE8_ptmf180 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F0
 static PtmfConst lbl_803E7AE8_ptmf18C = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F03C };
 static PtmfConst lbl_803E7AE8_ptmf198 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F580 };
 static PtmfConst lbl_803E7AE8_ptmf1A4 = { 0x00000000, 0xFFFFFFFF, (u32)fn_8006F0B0 };
-typedef struct { s32 unk0, unk4; void *str; s32 unkC, unk10; } Event6F450;
 extern s32 lbl_8056EF2C;
 void fn_8037D0E8(void *, s32);
 struct Value6F450 {
@@ -147,7 +142,7 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
     Obj803EC2F0 *p;
     void *q;
     Obj803EC2F0 *copy;
-    Obj803EC2F0_f48 *hdr; u32 raw,size,flags; s32 i;
+    Obj803EC2F0_f48 *hdr; u32 raw,size,flags; s32 i; S803AF2B4_f8 *name;
  switch(arg0->f58) {
  case -1:
  fail:
@@ -169,8 +164,8 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  obj=(Obj803EC2F0 *)fn_800AEEC0(obj,arg0,sp1C?(u8*)sp1C+12:lbl_8056FC10,str,0,0,0);
  }
  arg0->f98=obj;
- if(flag2) {p=(Obj803EC2F0 *)sp1C;if(p && --p->f8==0)fn_8037D0E8(p,0);}
- if(flag1) {p=(Obj803EC2F0 *)sp20;if(p && --p->f8==0)fn_8037D0E8(p,0);}
+ if(flag2) {name=(S803AF2B4_f8 *)sp1C;if(name && --name->f8==0)fn_8037D0E8(name,0);}
+ if(flag1) {name=(S803AF2B4_f8 *)sp20;if(name && --name->f8==0)fn_8037D0E8(name,0);}
  arg0->f58++;
  case 1:
  p=arg0->f98;flags=p->f4;
@@ -202,28 +197,28 @@ void fn_8006F0B0(Obj803E7C28 *arg0) {
  }
 }
 
-Event6F450 *fn_803AF448(void *);
+S803AF53C *fn_803AF448(void *);
 void *fn_803ACD98(void *, s8 *, s32, s32);
 s32 strlen(s8 *);
 void fn_803AF53C(void *, s32, void *);
 void fn_8006F450(Obj803E7C28 *arg0, void *arg1, s8 *arg2) {
- Event6F450 *p;
- T_fn_8006F450_str *str;
+ S803AF53C *p;
+ S803AF2B4_f8 *str;
  s32 len, v;
  p=fn_803AF448(arg1);
- p->unk4=1; p->unk10=2;
- str=(T_fn_8006F450_str *)p->str;
+ p->f4=1; p->f10=2;
+ str=p->f8;
  if(str && --str->f8==0) fn_8037D0E8(str,0);
  if(arg2 && *arg2) {
  len=strlen(arg2);
- if(!arg2 || len<=0) str=(T_fn_8006F450_str *)NULL;
- else str=(T_fn_8006F450_str *)fn_803ACD98(&p->str,arg2,len,0);
- p->str=str;
- } else p->str=(T_fn_8006F450_str *)NULL;
+ if(!arg2 || len<=0) str=0;
+ else str=(S803AF2B4_f8 *)fn_803ACD98(&p->f8,arg2,len,0);
+ p->f8=str;
+ } else p->f8=0;
  if(arg0->f4&0x8000) {
  Value6F450 val;
  val.value=arg0->f94;
- val.str=(T_fn_8006F450_str *)NULL; val.type=0;
+ val.str=0; val.type=0;
  fn_803AF53C(p,lbl_8056EF2C,&val);
  }
 }
