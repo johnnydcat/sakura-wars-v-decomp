@@ -1,5 +1,9 @@
 /* Functions from 0x800B6370 to 0x800B75A8, a part of text_800B49B4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct Pool_lbl_803B94D0 {
+    u8 s0[0xF];
+    u8 sF[0x21];
+};
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/Obj804026CC.h"
@@ -121,7 +125,7 @@ typedef struct T_fn_800B6D98_buf T_fn_800B6D98_buf;
 struct T_fn_800B6D98_buf { T_fn_800B6D98_buf_MEMBERS };
 extern const u8 lbl_803B94B0[];
 extern const char lbl_803B94C0[];
-extern const char lbl_803B94D0[];
+extern const struct Pool_lbl_803B94D0 lbl_803B94D0;
 extern void *lbl_803EC450[];
 extern void *lbl_803EC470[];
 
@@ -306,7 +310,7 @@ void fn_800B66F4(S800B66F4 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
 
     if (arg0->f884 >= 0x100) {
-        fn_8000ED4C((char *) lbl_803B94D0);
+        fn_8000ED4C((char *) lbl_803B94D0.s0);
         return;
     }
     arg0->f84[arg0->f884] = arg1;
@@ -415,7 +419,7 @@ M2C_UNK fn_800B694C(Obj803EC450 *arg0) {
         arg0->f108 = fn_800B6514(lbl_8056FE70);
         fn_800B6540(lbl_8056FE70, arg0);
     } else {
-        fn_8000ED4C((char *) (lbl_803B94D0 + 0xF));
+        fn_8000ED4C((char *) lbl_803B94D0.sF);
         arg0->f108 = zero;
     }
     arg0->fF4 = 0;
@@ -752,16 +756,16 @@ M2C_UNK fn_8039E28C(void *);
 M2C_UNK fn_8039E338(void *,void *,void *);
 M2C_UNK fn_8039E3D0(void *,void *,void *);
 M2C_UNK fn_8039EA48(void *,void *,s32,s32,s32);
-f32 v[4]; f32 x,y,z; S800B7230 *obj = (S800B7230 *)arg0;
+union { f32 f[4]; u32 w[4]; } v; f32 x,y,z; S800B7230 *obj = (S800B7230 *)arg0;
 fn_8039E28C(&arg0->matrix);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->position);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->pivot);
 if(arg0->rotation[2]) fn_8039EA48(&arg0->matrix,&arg0->matrix,arg0->rotation[0],arg0->rotation[1],*(volatile s32 *)&arg0->rotation[2]); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 fn_8039E3D0(&arg0->matrix,&arg0->matrix,&arg0->scale);
 z=-obj->fB4; y=-obj->fB0; x=-obj->fAC;
-((u32 *)v)[1]=0; ((u32 *)v)[0]=0; ((u32 *)v)[2]=0; ((u32 *)v)[3]=0;
-v[0]=x; v[1]=y; v[2]=z;
-fn_8039E338(&arg0->matrix,&arg0->matrix,v);
+v.w[1]=0; v.w[0]=0; v.w[2]=0; v.w[3]=0;
+v.f[0]=x; v.f[1]=y; v.f[2]=z;
+fn_8039E338(&arg0->matrix,&arg0->matrix,v.f);
 }
 M2C_UNK fn_800B72FC(void *arg0);
 
@@ -924,7 +928,10 @@ extern const char lbl_803B94C0[16] = {
     '\xFF', '\xFF', '\xFF', '\xFF', '\xFF', '\xFF', '\xFF', '\xFF',
     '\xFF', '\xFF', '\xFF', '\xFF', '\xFF', '\xFF', '\xFF', '\xFF'
 };
-extern const char lbl_803B94D0[48] = "Parts num Full\0GnuPartsManager not Exist";
+extern const struct Pool_lbl_803B94D0 lbl_803B94D0 = {
+    "Parts num Full",
+    "GnuPartsManager not Exist\000\000\000\000\000\000\000"
+};
 
 Obj803EC470 *lbl_8056FE70 = 0;
 

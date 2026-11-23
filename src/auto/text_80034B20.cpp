@@ -234,7 +234,8 @@ void fn_80034CF8(Obj803E5B20 *arg0, void *arg1, f32 farg0) {
     T_Obj803E5B20_2C *temp_r5_4;
     T_Obj803E5B20_2C *temp_r5_5;
 
-    if (!(((volatile Obj803E5B20 *)arg0)->f0 & 0x40000000)) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    const Obj803E5B20 *self = arg0;
+    if (!(self->f0 & 0x40000000)) {
         arg0->f0 = (s32) ((s32)arg0->f0 | 1);
         temp_r0 = arg0->f28->f2C;
         switch (temp_r0) {
@@ -703,8 +704,9 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
     u32 v;
     if (arg1) {
         switch ((s32)SwapU32_80048E44((arg0->f2C)->f0)) {
-        case 0:
-            if (((volatile Obj803E5B20 *)arg0)->f0&1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        case 0: {
+            const Obj803E5B20 *self = arg0;
+            if (self->f0&1) {
                 if (arg0->f30==arg0->f34-1) {
                     if (arg0->f38==0) { arg0->f0|=0x08000000; return; }
                     if (arg0->f38>0) --arg0->f38;
@@ -712,6 +714,7 @@ void fn_80035C10(Obj803E5B20 *arg0, s32 arg1) {
                 } else ++arg0->f30;
             }
             break;
+        }
         case 2: if (!(arg0->f0&1)) fn_80035290(arg0); break;
         case 1: fn_80035290(arg0); break;
         }
@@ -814,7 +817,8 @@ void fn_8003649C(Obj803E5B20 *arg0) {
     raw = arg0->f2C->fC;
     swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (swapped != 0) {
-        if (((volatile Obj803E5B20 *)arg0)->f0 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        const Obj803E5B20 *self = arg0;
+        if (self->f0 & 1) {
             arg0->f5C = 0.0f;
             arg0->f0 |= 2;
         }
@@ -840,13 +844,6 @@ void fn_80036528(Obj803E5B20 *arg0, s32 arg1, s32 arg2) {
 
 f32 fn_8003FB24(const f32 *arg0);
 
-#define DEF(o) ((u8 *) arg0->f2C + (o))
-
-#define F(o) fn_8003FB24((const f32 *) DEF(o))
-
-#undef DEF
-
-#undef F
 
 s32 fn_8039E1C8(s32 n);
 

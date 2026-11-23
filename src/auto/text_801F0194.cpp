@@ -1,5 +1,13 @@
 /* Functions from 0x801F0194 to 0x801F0B34, a part of text_801EE264.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct Pool_lbl_803C6EC8 {
+    char s0[0xD];
+    char sD[0x21];
+    char s2E[0x13];
+    char s41[0x2E];
+    char s6F[0x35];
+    char sA4[0x24];
+};
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
@@ -157,14 +165,14 @@ s32 fn_801F0350(void *arg0) {
 void fn_801F03B8(Obj80408AB8 *arg0) {
     s32 fn_8001787C(s32);
     s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
-    extern u8 lbl_803C6EC8[];
+    extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
     extern s32 lbl_8056F560;
     s32 var_r3;
 
     if (arg0->f38 == 0) {
         var_r3 = fn_8001787C(0x168);
         if (var_r3 != 0) {
-            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8, lbl_8056F560, 0, 0, 0);
+            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8.s0, lbl_8056F560, 0, 0, 0);
         }
         arg0->f38 = (Obj803DFE00V *)var_r3;
     }
@@ -176,33 +184,33 @@ void fn_801F0420(Obj80408AB8 *arg0,s32 arg1){
  s32 fn_801E7A80(s32);
  M2C_UNK fn_800179FC(void*,void*,...);
  M2C_UNK fn_8001788C(void*,void*,...);
- extern u8 lbl_803C6EC8[];
+ extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
  s32 kind;
- if(arg0->f3C){fn_800179FC(arg0,lbl_803C6EC8+13);return;}
+ if(arg0->f3C){fn_800179FC(arg0,lbl_803C6EC8.sD);return;}
  kind=fn_801E7A80(arg0->f34);
  switch(kind){
  case 0:{
  s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,lbl_80408A38[arg1],0,0,0);
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8.s0,lbl_80408A38[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
 case 1:{
  s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,lbl_80408A54[arg1],0,0,0);
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8.s0,lbl_80408A54[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
 case 2:{
  s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,lbl_80408A70[arg1],0,0,0);
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8.s0,lbl_80408A70[arg1],0,0,0);
  arg0->f3C=(Obj803DFE00V *)p;break;}
- default:arg0->f3C=0;fn_800179FC(arg0,lbl_803C6EC8+0x2E);break;
+ default:arg0->f3C=0;fn_800179FC(arg0,lbl_803C6EC8.s2E);break;
  }
- if(arg0->f3C)fn_8001788C(arg0,lbl_803C6EC8+0x41,arg1,kind);
- else fn_800179FC(arg0,lbl_803C6EC8+0x6F,arg1,kind);
+ if(arg0->f3C)fn_8001788C(arg0,lbl_803C6EC8.s41,arg1,kind);
+ else fn_800179FC(arg0,lbl_803C6EC8.s6F,arg1,kind);
 }
 
 void fn_801F05E8(Obj80408AB8 *arg0, s32 arg1, s32 arg2) {
     s32 fn_8001787C(s32);
     s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
-    extern u8 lbl_803C6EC8[];
+    extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
     
     s32 *slot;
     s32 var_r3;
@@ -211,7 +219,7 @@ void fn_801F05E8(Obj80408AB8 *arg0, s32 arg1, s32 arg2) {
     if (*slot == 0) {
         var_r3 = fn_8001787C(0x168);
         if (var_r3 != 0) {
-            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8, (s32)lbl_80408A90[arg1], 0, 0, 0);
+            var_r3 = fn_800AEEC0(var_r3, arg0, lbl_803C6EC8.s0, (s32)lbl_80408A90[arg1], 0, 0, 0);
         }
         *slot = var_r3;
     }
@@ -239,14 +247,14 @@ void *fn_801F0698(S801F0328 *arg0) {
 
 void *fn_801F06B8(Obj80408AB8 *arg0, s32 arg1) {
     M2C_UNK fn_800179FC(void *, void *, ...);
-    extern u8 lbl_803C6EC8[];
+    extern struct Pool_lbl_803C6EC8 lbl_803C6EC8;
     T_fn_801F06B8_temp_r3 *temp_r3;
 
     temp_r3 = (T_fn_801F06B8_temp_r3 *)arg0->f40_1[arg1];
     if (temp_r3 != NULL && (temp_r3->f4 & 0x20000000)) {
         return temp_r3;
     }
-    fn_800179FC(arg0, lbl_803C6EC8 + 0xA4);
+    fn_800179FC(arg0, lbl_803C6EC8.sA4);
     arg0->f4 |= 0x40000000;
     return NULL;
 }
@@ -444,13 +452,14 @@ __declspec(section ".rodata") unsigned char lbl_803C6E78[17] = "AM_PUP004_01.AMF
 __declspec(section ".rodata") unsigned char lbl_803C6E8C[17] = "AM_PUP005_01.AMF";
 __declspec(section ".rodata") unsigned char lbl_803C6EA0[17] = "AM_PUP006_01.AMF";
 __declspec(section ".rodata") unsigned char lbl_803C6EB4[17] = "AM_PUP007_01.AMF";
-__declspec(section ".rodata") u8 lbl_803C6EC8[200] = 
-    "def+ADV/MOVE\0"
-    "[AMV] Load Map is Already Exist.\0"
-    "[AMV] Bad MapType.\0"
-    "[AMV] Load Map File. AreaID = %d MapType = %d\0"
-    "[AMV] Load Map File Failed. AreaID = %d MapType = %d\0"
-    "[AMV] AMFile Error (NO PUPPET FILE)";
+__declspec(section ".rodata") struct Pool_lbl_803C6EC8 lbl_803C6EC8 = {
+    "def+ADV/MOVE",
+    "[AMV] Load Map is Already Exist.",
+    "[AMV] Bad MapType.",
+    "[AMV] Load Map File. AreaID = %d MapType = %d",
+    "[AMV] Load Map File Failed. AreaID = %d MapType = %d",
+    "[AMV] AMFile Error (NO PUPPET FILE)"
+};
 
 s32 lbl_8056F560 = (s32)&lbl_803C6C60;
 

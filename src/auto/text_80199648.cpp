@@ -57,7 +57,8 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
 #define T_lbl_8056FF68_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C;
-struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
+/* the game state words; from 0, one 16-word record per unit kind (word (u32)(kind * 16 + 3): a counter) */
+struct T_lbl_8056FF68 { union { struct { T_lbl_8056FF68_MEMBERS }; u32 w[0x100]; }; };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
@@ -96,7 +97,7 @@ M2C_UNK fn_801B1148(s32, s32, s32, s32);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
-extern s32 lbl_8056FF68;
+extern T_lbl_8056FF68 *lbl_8056FF68;
 extern T_lbl_8056FF88 *lbl_8056FF88;
 
 s32 fn_801B3688(const void *, s32);
@@ -221,7 +222,7 @@ void fn_80199718(Obj80405CD0 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern T_lbl_8056FF88 *lbl_8056FF88;
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
-    extern s32 lbl_8056FF68;
+    extern T_lbl_8056FF68 *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     
     S80199718_list *list;
@@ -323,7 +324,7 @@ void fn_80199718(Obj80405CD0 *arg0) {
         {
             T_Obj80405CD0_4C *p = arg0->f4C;
             s32 kind = p->f94;
-            if (*(u32 *)(lbl_8056FF68 + (kind * 16 + 3) * 4) < data->f194) {
+            if (lbl_8056FF68->w[(u32)(kind * 16 + 3)] < data->f194) {
                 inRange = 0;
                 if (2 <= kind) { if (7 > kind) inRange = 1; }
                 if (inRange) {
@@ -371,13 +372,13 @@ void fn_80199718(Obj80405CD0 *arg0) {
         arg0->f60++;
     case 3:
         {
-            s32 stats = lbl_8056FF68;
+            T_lbl_8056FF68 *stats = lbl_8056FF68;
             s32 kind = arg0->f4C->f94;
-            if (*(u32 *)(stats + (kind * 16 + 3) * 4) < data->f194) {
+            if (stats->w[(u32)(kind * 16 + 3)] < data->f194) {
                 inRange = 0;
                 if (2 <= kind) { if (7 > kind) inRange = 1; }
                 if (inRange && arg0->f64 != 0 && lbl_8056FF6C == 0) {
-                    (*(u32 *)(stats + (kind * 16 + 3) * 4))++;
+                    stats->w[(u32)(kind * 16 + 3)]++;
                 }
             }
         }
@@ -401,7 +402,7 @@ void fn_80199718(Obj80405CD0 *arg0) {
             }
             finalValue = arg0->f4C->f3B8;
             if (lbl_8056FF6C == 0) {
-                ((T_lbl_8056FF68 *)lbl_8056FF68)->f3C = finalValue;
+                lbl_8056FF68->f3C = finalValue;
             }
             fn_801C04AC(arg0->f4C, 0, 0);
             fn_801BFC14((s32)arg0->f4C);

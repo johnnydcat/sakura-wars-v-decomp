@@ -13,13 +13,14 @@
 typedef struct S80257E4C { S80257E4C_MEMBERS } S80257E4C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80257C74_q T_fn_80257C74_q;
+typedef struct Blk80_80257C74 { u8 d[0x80]; } Blk80_80257C74;
 #define T_fn_80257C74_q_MEMBERS \
     u8 p0[0x34]; \
-    void *f34; \
+    Blk80_80257C74 *f34; \
     s32 f38; \
     s32 f3C; \
     s16 f40;
-struct T_fn_80257C74_q { T_fn_80257C74_q_MEMBERS };
+struct T_fn_80257C74_q { T_fn_80257C74_q_MEMBERS }; /* 0x44 bytes, copied whole */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -44,31 +45,30 @@ void fn_80257C70(void) {
 }
 
 typedef struct V_fn_80257C74_p {
-    u8 p0[0xBE8];
+    u8 p0[0xB5C];
+    Blk80_80257C74 fB5C;
+    u8 pBDC[0xC];
     s32 fBE8;
     s32 fBEC;
-    u8 pBF0[0x40];
-    s16 fC30;
-    u8 pC32[0xCA];
+    T_fn_80257C74_q fBF0; /* fBF0.f40 is read as fC30 */
+    u8 pC34[0xC8];
     s32 fCFC;
 } V_fn_80257C74_p;
-s32 fn_80257C74(u8 *arg0, s32 arg1, u8 *arg2) {
-typedef struct { u8 d[0x44]; } Blk44;
-typedef struct { u8 d[0x80]; } Blk80;
+s32 fn_80257C74(V_fn_80257C74_p *arg0, s32 arg1, T_fn_80257C74_q *arg2) {
 s32 fn_8025A390();
 s32 fn_802609A0();
 void fn_8025DFEC();
 void fn_8025DEBC(void *);
 s32 fn_8026B0B4(void *, s32);
 s32 ret;
-u8 *p = arg0;
+V_fn_80257C74_p *p = arg0;
 s32 a, b;
-u8 *q = arg2;
+T_fn_80257C74_q *q = arg2;
 if (fn_8025A390(p) != 0) return fn_80257BE8(0, 0xFF030209);
-if (((V_fn_80257C74_p *)p)->fCFC == 2) return fn_802609A0(p, arg1, q);
-a = ((V_fn_80257C74_p *)p)->fBE8;
-b = ((V_fn_80257C74_p *)p)->fBEC;
-*(Blk44 *)(p + 0xBF0) = *(Blk44 *)q;
+if (p->fCFC == 2) return fn_802609A0(p, arg1, q);
+a = p->fBE8;
+b = p->fBEC;
+p->fBF0 = *q;
 fn_8025DEBC(p);
 fn_80256080(p);
 fn_802560C0(p);
@@ -76,10 +76,10 @@ fn_802559B8(p);
 fn_802558C4(p);
 ret = fn_8026B0B4(p, arg1);
 fn_8025DFEC(p);
-*M2C_FIELD(q, Blk80 **, 0x34) = *(Blk80 *)(p + 0xB5C);
-((T_fn_80257C74_q *)q)->f38 = ((V_fn_80257C74_p *)p)->fBE8 - a;
-((T_fn_80257C74_q *)q)->f3C = ((V_fn_80257C74_p *)p)->fBEC - b;
-((T_fn_80257C74_q *)q)->f40 = ((V_fn_80257C74_p *)p)->fC30;
+*q->f34 = p->fB5C;
+q->f38 = p->fBE8 - a;
+q->f3C = p->fBEC - b;
+q->f40 = p->fBF0.f40;
 return ret;
 }
 

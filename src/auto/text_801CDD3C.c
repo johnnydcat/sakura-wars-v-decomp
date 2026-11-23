@@ -66,7 +66,9 @@ static void fn_80197728(S_fn_80197728_801CDD3C *arg0) {
     fn_801B3A84(arg0->f4C, 0x2A94);
 }
 
-void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+/* Mtx34_801CDD3C: the 3x4 matrix fn_801CDD3C builds (three rows of four floats) */
+typedef struct Mtx34_801CDD3C { S801CDD3C_p10 r[3]; } Mtx34_801CDD3C;
+void fn_801CDD3C(Mtx34_801CDD3C *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A1240(struct Quat *, s32, s32);
     M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
     M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
@@ -80,30 +82,30 @@ void fn_801CDD3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     S801CDD3C_p10 *p10;
     S801CDD3C_p10 *p20;
     struct V4 out;
-    struct Quat cp1;
-    struct Quat cp2;
+    union { struct Quat q; struct V4 f; } cp1;
+    union { struct Quat q; struct V4 f; } cp2;
     struct Quat cp0;
     struct Quat tmp1;
     struct Quat tmp2;
     struct Quat tmp3;
 
-    p10 = (S801CDD3C_p10 *)((u8 *) arg0 + 0x10);
-    p20 = (S801CDD3C_p10 *)((u8 *) arg0 + 0x20);
+    p10 = &arg0->r[1];
+    p20 = &arg0->r[2];
     fn_803A1240(&tmp1, (s32) arg1, arg2);
-    cp1 = tmp1;
-    p20->f0 = ((struct V4 *) &cp1)->x;
-    p20->f4 = ((struct V4 *) &cp1)->y;
-    p20->f8 = ((struct V4 *) &cp1)->z;
-    p20->fC = ((struct V4 *) &cp1)->w;
+    cp1.q = tmp1;
+    p20->f0 = cp1.f.x;
+    p20->f4 = cp1.f.y;
+    p20->f8 = cp1.f.z;
+    p20->fC = cp1.f.w;
     fn_803A1100((struct Quat *) p20, (struct Quat *) p20);
     fn_803A12B0(&tmp2, (struct Quat *) p20, fn_803A10FC((f32 *) p20, (void *) &lbl_803C4928));
     cp0 = tmp2;
     fn_803A1240(&tmp3, (s32) &lbl_803C4928, (s32) &cp0);
-    cp2 = tmp3;
-    p10->f0 = ((struct V4 *) &cp2)->x;
-    p10->f4 = ((struct V4 *) &cp2)->y;
-    p10->f8 = ((struct V4 *) &cp2)->z;
-    p10->fC = ((struct V4 *) &cp2)->w;
+    cp2.q = tmp3;
+    p10->f0 = cp2.f.x;
+    p10->f4 = cp2.f.y;
+    p10->f8 = cp2.f.z;
+    p10->fC = cp2.f.w;
     fn_803A1100((struct Quat *) p10, (struct Quat *) p10);
     fn_803A1018((f32 *) arg0, p10, p20);
     Vec4Copy_Set((Vec4Copy *) &out,

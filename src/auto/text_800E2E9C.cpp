@@ -1,5 +1,10 @@
 /* Functions from 0x800E2E9C to 0x800E3D24, a part of text_800DCE94.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct Pool_lbl_803BA9B8 {
+    char s0[0x13];
+    char s13[0x14];
+    char s27[0x19];
+};
 #include "cls/Obj803EAB08.h"
 #include "cpp/Obj803DFE00.hpp"
 
@@ -12,7 +17,7 @@ typedef struct T_lbl_8043B210 T_lbl_8043B210;
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-extern const u8 lbl_803BA9B8[];
+extern const struct Pool_lbl_803BA9B8 lbl_803BA9B8;
 
 extern u8 lbl_803B9758[];
 
@@ -20,7 +25,7 @@ extern void *lbl_803F7158[];
 
 void fn_8037D0E8(void *, s32);
 
-static inline s32 GetRes3C_E3108(void *o) { return (((Obj803F79D0 *)o)->f4 & 0x20000000) ? ((Obj803F79D0 *)o)->f3C : 0; }
+static inline s32 GetRes3C_E3108(Obj803F79D0 *o) { return (o->f4 & 0x20000000) ? o->f3C : 0; }
 
 M2C_UNK fn_8037D388(s32, s32, s32);
 
@@ -237,8 +242,8 @@ void fn_800E3108(Obj803F7158 *arg0) {
     } else {
         q = arg0;
         for (i = 0; i < 3; i++, q = (Obj803F7158 *)&q->f4) {
-            if (q->fAC != NULL && (((Obj803F79D0 *)q->fAC)->f4 & 0x20000000)) {
-                fn_8001FFA0(res, GetRes3C_E3108(q->fAC), 0x48544558, i, 0, 0);
+            if (q->fAC != NULL && (q->fAC_a[0]->f4 & 0x20000000)) {
+                fn_8001FFA0(res, GetRes3C_E3108(q->fAC_a[0]), 0x48544558, i, 0, 0);
                 if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(i + 1);
                 if (arg0->f98->f120 != NULL) arg0->f98->f120->v03(i + 1, 1);
             } else {
@@ -288,7 +293,7 @@ s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1) {
             break;
         }
         str = (Str *)NULL;
-        fn_803AC664(&str, lbl_803BA9B8, arg0->fA4_p[i].fC);
+        fn_803AC664(&str, lbl_803BA9B8.s0, arg0->fA4_p[i].fC);
         p = fn_8001787C(0x48);
         if (p != NULL) {
             if (str != NULL) {
@@ -296,7 +301,7 @@ s32 fn_800E33E4(Obj803F7158 *arg0, s32 arg1) {
             } else {
                 text = lbl_8056FC10;
             }
-            p = fn_800BC744(p, (s32)arg0, (s32)(lbl_803BA9B8 + 0x13), (s32)text, 0);
+            p = fn_800BC744(p, (s32)arg0, (s32)lbl_803BA9B8.s13, (s32)text, 0);
         }
         *slot = (Obj803F79D0 *)p;
         s = str;
@@ -363,7 +368,7 @@ void fn_800E3618(Obj803F7158 *arg0) {
         return;
     case 0:
         p = fn_8001787C(0x164);
-        if (p) p = fn_800AE494(p, (s32)arg0, (s32)(lbl_803BA9B8 + 0x13), (s32)(lbl_803BA9B8 + 0x27), 1);
+        if (p) p = fn_800AE494(p, (s32)arg0, (s32)lbl_803BA9B8.s13, (s32)lbl_803BA9B8.s27, 1);
         arg0->f94 = p;
         arg0->f58++;
     case 1:
@@ -576,11 +581,10 @@ void fn_8009429C(void *,s32 *);
 M2C_UNK fn_800EF33C(void *arg0, M2C_UNK arg1);
 
 /* .rodata 803BA9B8-803BA9F8 */
-extern const u8 lbl_803BA9B8[64] = {
-    0x4C, 0x44, 0x5F, 0x42, 0x52, 0x4F, 0x4D, 0x49, 0x44, 0x45, 0x25, 0x30, 0x32, 0x64, 0x2E, 0x48,
-    0x54, 0x58, 0, 0x64, 0x65, 0x66, 0x2B, 0x4C, 0x4F, 0x4E, 0x47, 0x44, 0x41, 0x59, 0x2F, 0x42,
-    0x52, 0x4F, 0x4D, 0x49, 0x44, 0x45, 0, 0x4C, 0x44, 0x5F, 0x42, 0x52, 0x4F, 0x4D, 0x49, 0x44,
-    0x45, 0x5F, 0x4D, 0x41, 0x49, 0x4E, 0x2E, 0x42, 0x46, 0x58, 0, 0, 0, 0, 0, 0
+extern const struct Pool_lbl_803BA9B8 lbl_803BA9B8 = {
+    "LD_BROMIDE%02d.HTX",
+    "def+LONGDAY/BROMIDE",
+    "LD_BROMIDE_MAIN.BFX\000\000\000\000\000"
 };
 
 } /* extern "C" */

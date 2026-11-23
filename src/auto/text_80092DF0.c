@@ -751,7 +751,7 @@ arg0->f5C=2;
 arg0->f4|=0xa0000000;
 arg0->f64=(unsigned char *)arg0->f60;
 #pragma cplusplus on
-(((EventMachine93E54*)arg0)->*((EventMachine93E54*)arg0)->handler)();
+{ EventMachine93E54 *m = (EventMachine93E54*)arg0; (m->*m->handler)(); }
 #pragma cplusplus reset
 flags=arg0->f90;
 if(flags&0x40){

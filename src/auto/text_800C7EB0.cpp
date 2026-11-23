@@ -1,5 +1,20 @@
 /* Functions from 0x800C7EB0 to 0x800CA060, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct Pool_lbl_803B9B58 {
+    char s0[0xF];
+    char sF[0xC];
+    char s1B[0x12];
+    char s2D[0x15];
+    char s42[0x1D];
+    char s5F[0x20];
+    char s7F[0x1A];
+    char s99[0x1B];
+    char sB4[0x26];
+    char sDA[0x2D];
+    char s107[0x13];
+    char s11A[0x11];
+    char s12B[0xD];
+};
 #include "cls/Obj803ED438.h"
 #include "cls/Obj803ED3F0.h"
 #include "cls/Obj80439418.h"
@@ -57,7 +72,7 @@ struct T_fn_800C81A0_temp_r3 { T_fn_800C81A0_temp_r3_MEMBERS };
 struct T_fn_800C9FE4_arg0 { T_fn_800C9FE4_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern const char lbl_803B9B58[];
+extern const struct Pool_lbl_803B9B58 lbl_803B9B58;
 
 void fn_800C8680(Obj803ECB10 *arg0);
 
@@ -639,7 +654,7 @@ void fn_800C8680(Obj803ECB10 *arg0) {
    arg0->f88=0;
   }
   o=(Obj803DFE00V *)fn_8001787C(0x80);
-  if(o) o=(Obj803DFE00V *)fn_8000A7C0(o,arg0,arg0->f84,lbl_803B9B58,lbl_803B9B58+0xf,3);
+  if(o) o=(Obj803DFE00V *)fn_8000A7C0(o,arg0,arg0->f84,lbl_803B9B58.s0,lbl_803B9B58.sF,3);
   arg0->f88=o;
   fn_8000B440(o,0xfc17);
   arg0->f4C++;
@@ -678,24 +693,24 @@ case 3:if(!arg0->f58){fn_800C93A0(arg0);arg0->f44=15.0f;}arg0->f4C++;break;
 case 4:fn_800C9640(arg0);arg0->f44=15.0f;arg0->f4C++;break;
 case 5:
 node=(S800D85C8 *)arg0->f68;count=(s32)node->f34;count=count<=0?0:count;
-if(!count){fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x1b),arg0->f54);SetStateDA7B8((StateObj34 *)arg0,(Obj803ED438_Ptmf *)&lbl_803C9750);break;}
+if(!count){fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s1B,arg0->f54);SetStateDA7B8((StateObj34 *)arg0,(Obj803ED438_Ptmf *)&lbl_803C9750);break;}
 switch(arg0->f50){
 case 0:arg0->f7C=fn_800B0A58(arg0->fA4,((u32)arg0->f54),22,0)!=0;break;
 case 1:case 2:case 3:case 4:arg0->f7C=1;break;
 case 5:arg0->f7C=0;break;}
 arg0->f4C++;break;
 case 6:
-if(arg0->fB0){fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x2d),arg0->f54);fn_800C9A94(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
+if(arg0->fB0){fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s2D,arg0->f54);fn_800C9A94(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
 if(arg0->f7C && (arg0->f80->f54&0x02000000)){
 node=(S800D85C8 *)arg0->f68;count=(s32)node->f34;count=count<=0?0:count;
 switch(count){case 1:arg0->f78=1;break;case 2:case 3:arg0->f78=2;break;}
-switch(arg0->f78){case 1:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x42),arg0->f54);break;case 2:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x5f),arg0->f54);break;default:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x7f),arg0->f54);break;}
+switch(arg0->f78){case 1:fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s42,arg0->f54);break;case 2:fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s5F,arg0->f54);break;default:fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s7F,arg0->f54);break;}
 fn_800C9A94(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
 if(arg0->f80->f54&0x01000000){
 node=(S800D85C8 *)arg0->f68;
 if(__rlwnm(1,__cntlzw(node->f34),31,31))id=-1;else id=fn_800D85C8(node,node->f1C)->f14;
 arg0->f78=id;
-switch(id){case 1:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x42),arg0->f54);break;case 2:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x5f),arg0->f54);break;case 3:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x99),arg0->f54);break;default:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x7f),arg0->f54);break;}
+switch(id){case 1:fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s42,arg0->f54);break;case 2:fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s5F,arg0->f54);break;case 3:fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s99,arg0->f54);break;default:fn_8001788C((s32)arg0,(void*)lbl_803B9B58.s7F,arg0->f54);break;}
 fn_800C9B68(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
 direction=0;flags=arg0->f80->f64;if(flags&0x10000000)direction=-1;if(flags&0x20000000)direction++;
 node=(S800D85C8 *)arg0->f68;count=(s32)node->f34;count=count<=0?0:count;
@@ -810,7 +825,7 @@ void fn_800C9264(Obj803ECB3C *arg0, s32 *arg1, s32 *arg2) {
         r = fn_800B0A58(((s32)arg0->fA4), arg0->f54, 0x13, 0);
         switch (r) {
         default:
-            fn_800179FC(arg0, lbl_803B9B58 + 0xB4, arg0->f54, r);
+            fn_800179FC(arg0, lbl_803B9B58.sB4, arg0->f54, r);
         case 0:
             a = 1; b = 1;
             break;
@@ -965,7 +980,7 @@ case 0:
 sel=fn_800B0A58(arg0->fA4,((u32)arg0->f54),0x15,0);
 count=fn_800B0A58(arg0->fA4,((u32)arg0->f54),0x14,0);
 if(count>1 && (sel<0 || count<=sel)) {
-fn_800179FC((s32)arg0,(void*)(lbl_803B9B58+0xDA),arg0->f54,sel,count);
+fn_800179FC((s32)arg0,(void*)lbl_803B9B58.sDA,arg0->f54,sel,count);
 sel=0;
 }
 if(count>=1) { e=arg0->f68; p=(Obj803ED3F0 *)fn_8000D760(0x40); if(p) p=(Obj803ED3F0 *)fn_800D8200(p,1); fn_800D8670(e,p); }
@@ -1095,7 +1110,7 @@ void fn_800C9E0C(Obj803ECB3C *arg0) {
  arg0->fB0=0;
  arg0->f78=0;
  if (((s32)arg0->fA8) && arg0->f54==arg0->fB8) {
- fn_8001788C((s32)arg0,(void *)(lbl_803B9B58+0x107),arg0->fB8); return;
+ fn_8001788C((s32)arg0,(void *)lbl_803B9B58.s107,arg0->fB8); return;
  }
  if (arg0->fB4!=-1) {
  arg0->f50=arg0->fB4;
@@ -1130,7 +1145,7 @@ void fn_800C9F20(Obj803ECB10 *arg0, s32 arg1, s32 arg2) {
         value = arg2;
     }
     arg0->fB8 = value;
-    fn_8001788C((s32) arg0, (void *) (lbl_803B9B58 + 0x11A));
+    fn_8001788C((s32) arg0, (void *) lbl_803B9B58.s11A);
 }
 
 M2C_UNK fn_800C9F70(Obj803ECB10 *arg0) {
@@ -1140,7 +1155,7 @@ M2C_UNK fn_800C9F70(Obj803ECB10 *arg0) {
     arg0->fB0 = 1;
     arg0->fB4 = -1;
     arg0->fB8 = -1;
-    return fn_8001788C((s32)arg0, (void *)(lbl_803B9B58 + 0x12B));
+    return fn_8001788C((s32)arg0, (void *)lbl_803B9B58.s12B);
 }
 
 s32 fn_800C9FA4(Obj803ECB10 *arg0) {
@@ -1185,6 +1200,20 @@ M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0);
 M2C_UNK fn_800D7F0C(void *ptr);
 
 /* .rodata 803B9B58-803B9C90 */
-extern const char lbl_803B9B58[312] = "def+IF/CAUTION\0" "caution.dia\0" "CmdPrint(%d) ---.\0" "CmdPrint(%d) Cancel.\0" "CmdPrint(%d) Ret : Ok / Yes.\0" "CmdPrint(%d) Ret : No / Cancel.\0" "CmdPrint(%d) Ret : Error.\0" "CmdPrint(%d) Ret : Delete.\0" "CmdPrint(%d) Error (Bg %d Not Found).\0" "CmdPrint(%d) Error (Caret %d /%d Not Found).\0" "CmdPrint(%d) Skip.\0Req CmdPrint(%d)\0Req CmdClose";
+extern const struct Pool_lbl_803B9B58 lbl_803B9B58 = {
+    "def+IF/CAUTION",
+    "caution.dia",
+    "CmdPrint(%d) ---.",
+    "CmdPrint(%d) Cancel.",
+    "CmdPrint(%d) Ret : Ok / Yes.",
+    "CmdPrint(%d) Ret : No / Cancel.",
+    "CmdPrint(%d) Ret : Error.",
+    "CmdPrint(%d) Ret : Delete.",
+    "CmdPrint(%d) Error (Bg %d Not Found).",
+    "CmdPrint(%d) Error (Caret %d /%d Not Found).",
+    "CmdPrint(%d) Skip.",
+    "Req CmdPrint(%d)",
+    "Req CmdClose"
+};
 
 } /* extern "C" */

@@ -5,6 +5,17 @@
 #include "cls/Obj80439668.h"
 #include "cpp/Obj803DFE00.hpp"
 
+typedef struct Str803B9C90 {
+    /* 0x000 */ char s0[0xD]; /* "def+IF/TITLE" */
+    /* 0x00D */ char sD[0xD]; /* "continue.dia" */
+    /* 0x01A */ u8 pad1A[0x6];
+} Str803B9C90;
+typedef struct Str803B9CB0 {
+    /* 0x000 */ char s0[0xE]; /* "def+IF/ECATCH" */
+    /* 0x00E */ char sE[0x9]; /* "coop.dia" */
+    /* 0x017 */ char s17[0xB]; /* "coopvr.bin" */
+    /* 0x022 */ u8 pad22[0x6];
+} Str803B9CB0;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 #include "cls/Obj803ED438.h"
@@ -22,8 +33,8 @@ struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
     u8 f7; \
     s32 f8;
 struct T_fn_800CAABC_temp_r3 { T_fn_800CAABC_temp_r3_MEMBERS };
-extern const char lbl_803B9C90[];
-extern const char lbl_803B9CB0[];
+extern const Str803B9C90 lbl_803B9C90;
+extern const Str803B9CB0 lbl_803B9CB0;
 /* 0x803ECB90..0x803ECBC0: what this file's .data starts with in the game (objects the code here only declares) */
 
 void *fn_800D88EC(void);
@@ -208,7 +219,7 @@ if(arg0->f60) {
 arg0->f60=0;
 }
 p=fn_8001787C(0x80);
-if(p) p=fn_8000A7C0(p,arg0,arg0->f58,lbl_803B9C90,lbl_803B9C90+0xD,2);
+if(p) p=fn_8000A7C0(p,arg0,arg0->f58,lbl_803B9C90.s0,lbl_803B9C90.sD,2);
 arg0->f60=(Obj803ECC30_f60 *)p;
 arg0->f4C++;
 break;
@@ -235,10 +246,13 @@ void fn_800CA2F0(Obj803ECC30 *arg0) {
         arg0->f4 = (flags & 0x7FFFFFFF & 0xEFFFFFFF) | 0x20000000;
         return;
     case 1:
-        if (((volatile Obj803ECC30 *)arg0)->f4 & 0x10000000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-            arg0->f4 |= 0x80000000;
-            self->f34 = *(Pmf800CA060 *)&lbl_803ECBA8;
-            arg0->f4C = 0;
+        {
+            const Obj803ECC30 *c = arg0;
+            if (c->f4 & 0x10000000) {
+                arg0->f4 |= 0x80000000;
+                self->f34 = *(Pmf800CA060 *)&lbl_803ECBA8;
+                arg0->f4C = 0;
+            }
         }
         return;
     }
@@ -669,7 +683,7 @@ void fn_800CB060(T_fn_800CB060_input *input) {
         if (v) { v->m800074F8();
         arg0->f4C = 0; }
         p = (Obj80439418 *)fn_8001787C(0x80);
-        if (p) p = (Obj80439418 *)fn_8000A7C0(p, arg0, arg0->f44, lbl_803B9CB0, lbl_803B9CB0 + 0xE, 2);
+        if (p) p = (Obj80439418 *)fn_8000A7C0(p, arg0, arg0->f44, lbl_803B9CB0.s0, lbl_803B9CB0.sE, 2);
         arg0->f4C = p;
         arg0->f34 = 1;
     case 1:
@@ -679,7 +693,7 @@ void fn_800CB060(T_fn_800CB060_input *input) {
         q = ((DelObjC *)arg0->f58);
         if (q) { delete q; arg0->f58 = 0; }
         p = (Obj80439418 *)fn_8000D760(0x10);
-        if (p) p = (Obj80439418 *)fn_8037A0D0(p, lbl_803B9CB0, (s32)(lbl_803B9CB0 + 0x17), 0);
+        if (p) p = (Obj80439418 *)fn_8037A0D0(p, lbl_803B9CB0.s0, (s32)(lbl_803B9CB0.s17), 0);
         arg0->f58 = (s32)(p);
         if (fn_8037A394(p)) {
             arg0->f4 |= 0x40000000;
@@ -719,7 +733,10 @@ void fn_800CB060(T_fn_800CB060_input *input) {
             break;
         }
         q = ((DelObjC *)arg0->f58);
-        if ((((Obj80439418 *)q)->f0 ? ((Obj80439418 *)q)->f0->f4 & 0x80000000 : 0) != 0) break;
+        {
+            Obj80439418 *qo = (Obj80439418 *)q;
+            if ((qo->f0 ? qo->f0->f4 & 0x80000000 : 0) != 0) break;
+        }
         if (q) { delete q; arg0->f58 = 0; }
         arg0->f4 &= ~0x80000000;
         arg0->f4 &= ~0x10000000;
@@ -779,7 +796,9 @@ void fn_800CB060(T_fn_800CB060_input *input) {
     case 7:
         if (arg0->fBC > 0) arg0->fBC--;
         if (arg0->f38 > 0) { arg0->f38--; break; }
-        pad = ((Obj80439418 *)arg0->f40)->f64;
+        Obj80439418 *in;
+        in = (Obj80439418 *)arg0->f40;
+        pad = in->f64;
         if (arg0->f40->f60 & 0x200020) {
             fn_800D8980(0x9C45, 0, 0);
             arg0->f34 = 9;
@@ -850,7 +869,10 @@ void fn_800CB060(T_fn_800CB060_input *input) {
         break;
     case 12:
         fn_800CC62C(arg0);
-        if (((Obj803ECB10 *)arg0->f48)->f4 & 0x80000000) break;
+        {
+            Obj803ECB10 *child = (Obj803ECB10 *)arg0->f48;
+            if (child->f4 & 0x80000000) break;
+        }
         fn_800C9F70(arg0->f48);
         fn_8000CD34(5, 0, 0);
         arg0->f34 = 7;
@@ -1107,7 +1129,14 @@ u32 fn_800D9D00(u32 arg0);
 s32 fn_800DA240(s32);
 
 /* .rodata 803B9C90-803B9CD8 */
-extern const char lbl_803B9C90[32] = "def+IF/TITLE\0" "continue.dia";
-extern const char lbl_803B9CB0[40] = "def+IF/ECATCH\0" "coop.dia\0" "coopvr.bin";
+extern const Str803B9C90 lbl_803B9C90 = {
+    "def+IF/TITLE",
+    "continue.dia"
+};
+extern const Str803B9CB0 lbl_803B9CB0 = {
+    "def+IF/ECATCH",
+    "coop.dia",
+    "coopvr.bin"
+};
 
 } /* extern "C" */

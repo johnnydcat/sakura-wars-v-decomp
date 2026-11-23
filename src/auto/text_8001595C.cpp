@@ -97,7 +97,9 @@ struct DelObj10 {
     virtual ~DelObj10();
 };
 struct VTask {
-    u8 pad[0x10];
+    u8 p0[0x4];
+    u32 f4; /* flags */
+    u8 p8[0x8];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -336,7 +338,7 @@ s32 fn_80015A9C(void) {
         }
         fn_803AB7BC(lbl_8056FD10);
         task = (struct VTask *) lbl_8056FD14;
-        if (task != 0 && !(((S80016094 *)task)->f4 & 0x80000000)) {
+        if (task != 0 && !(task->f4 & 0x80000000)) {
             lbl_8056FD28 = 1;
         }
         if (lbl_8056FD28 != 0) {

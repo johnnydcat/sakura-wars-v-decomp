@@ -56,7 +56,7 @@ void *fn_8014EA08(Obj80401D18 *arg0) {
 
     fn_8015D690(arg0);
     arg0->f10 = ((s32 *)lbl_80401D18);
-    arg0->f34 = ((s32 *)lbl_80401D18) + 0xE;
+    arg0->f34 = &lbl_80401D18[14];
     arg0->f0 = 0x4D484153;
     arg0->f194 = 5;
     buf[0] = 0;
@@ -142,7 +142,10 @@ void fn_8014EC38(Obj80401D18 *arg0) {
     if (lbl_8056FF6C == 0) {
         lbl_8056FF68->f294--;
     }
-    id = ((V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8])->f94 * 16 + 8;
+    {
+        V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *item = (V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8];
+        id = item->f94 * 16 + 8;
+    }
     fn_800A6B68(&r, 1, id);
     if (r.type == 0) value = r.value.i;
     else if (r.type == 1) value = (s32)r.value.f;
@@ -153,7 +156,10 @@ void fn_8014EC38(Obj80401D18 *arg0) {
     w.type = 0;
     fn_800A6BDC(1, id, &w);
     releaseRef(&w.obj);
-    cur = ((V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8])->f94;
+    {
+        V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *item = (V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8];
+        cur = item->f94;
+    }
     if (lbl_8056FF6C == 0) {
         lbl_8056FF68->f2A0 = cur;
     }

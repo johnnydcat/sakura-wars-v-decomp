@@ -115,11 +115,12 @@ typedef struct T803AD064_arg1 {
 } T803AD064_arg1;
 /* T803AE0A4_base: object behind fn_803AE0A4:base, fn_803AE0A4:buffer (inferred from its accesses, s51) */
 #define T803AE0A4_base_MEMBERS \
-    u8 p0[0x4]; \
+    u32 f0; /* magic 'GHSL' */ \
     u32 f4; \
     u32 f8; \
     u16 fC; \
-    u16 fE;
+    u16 fE; \
+    u8 f10[4]; /* the first section */
 typedef struct T803AE0A4_base { T803AE0A4_base_MEMBERS } T803AE0A4_base;
 /* T803AE6B4_arg2: object behind fn_803AE6B4:arg2 (inferred from its accesses, s51) */
 typedef struct T803AE6B4_arg2 {
@@ -129,7 +130,7 @@ typedef struct T803AE6B4_arg2 {
 } T803AE6B4_arg2;
 /* T803AE6B4_p: object behind fn_803AA760:count, fn_803AB124:sp18, fn_803AB124:sp1C, fn_803AB124:sp20 (+31 more) (inferred from its accesses, s51) */
 typedef struct T803AE6B4_p {
-    void *f0;
+    union { void *f0; struct S803AD05C *f0_rep; /* the string's rep */ };
     u8 *f4;
     s32 f8;
     u8 fC[0x8];
@@ -182,13 +183,17 @@ typedef struct S803AB6A4 { S803AB6A4_MEMBERS } S803AB6A4;
     u32 f18; \
     u8 p1C[0x4]; \
     s32 f20; \
-    s32 f24;
+    s32 f24; \
+    u8 p28[0x8]; \
+    struct T_fn_803ABC90_owner *f30;
 typedef struct S803ABD60 { S803ABD60_MEMBERS } S803ABD60;
 /* T803AE6B4_p: first parameter of fn_803ABDD8, fn_803ABEA8, fn_803ABF78, fn_803AC078 */
 /* S803AD05C: first parameter of fn_803AD05C */
 #define S803AD05C_MEMBERS \
     u8 p0[0x4]; \
-    s32 f4;
+    s32 f4; /* length */ \
+    u8 p8[0x4]; \
+    u8 fC[4]; /* the characters */
 typedef struct S803AD05C { S803AD05C_MEMBERS } S803AD05C;
 /* S803AD450: first parameter of fn_803ADFC8 */
 #define S803AD450_MEMBERS \
@@ -299,12 +304,12 @@ static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
 
 #include "stdarg.h"
 
-static inline u8 *StringHeader_Data(u8 **s) {
+static inline u8 *StringHeader_Data(struct S803AD05C **s) {
     extern u8 *lbl_8056FC10;
-    return *s ? *s + 12 : lbl_8056FC10;
+    return *s ? (*s)->fC : lbl_8056FC10;
 }
-static inline s32 StringHeader_Length(s32 *s) {
-    return *s ? ((S803AD05C *)(*s))->f4 : 0;
+static inline s32 StringHeader_Length(struct T803AE6B4_p *s) {
+    return s->f0_rep ? s->f0_rep->f4 : 0;
 }
 
 typedef struct StringBucketTable {
@@ -1320,7 +1325,7 @@ extern "C" void *fn_803ABA38(Obj80439F30 *arg0, s32 arg1) {
  if((s32)prev != 0) {
  if(prev->f20==arg0) (prev)->f20=((void *)arg0->f24);
  else prev->f24=((void *)arg0->f24);
- } else ((V_fn_803ABA38_arg0_f30 *)arg0->f30)->f18=((void *)arg0->f24);
+ } else { V_fn_803ABA38_arg0_f30 *list=(V_fn_803ABA38_arg0_f30 *)arg0->f30; list->f18=((void *)arg0->f24); }
  after=(T_fn_803ABA38_after *)((arg0->f24));
  if((s32)after != 0) after->f28=((void *)arg0->f28);
  if((s32)arg0 != 0) {
@@ -1427,7 +1432,7 @@ extern "C" void fn_803ABC90(S803ABD60 *arg0) {
     S803ABD60 *next;
     T_fn_803ABC90_owner *owner;
 
-    owner = ((V_fn_803ABC90_node_arg0 *)((node = arg0)))->f30;
+    owner = (node = arg0)->f30;
     while (node != 0) {
         owner->f1C++;
         if ((node->f18 & 0x80000000) == 0) {
@@ -1586,7 +1591,7 @@ void fn_803AC148(StringRep803AC148 **arg0, s32 arg1, s8 arg2) {
  S803AD05C *p =(S803AD05C *)(*arg0); old=0;
  if(p) {old=p->f4; *arg0=(void*)fn_803ACF94(arg0,p,old+arg1);} else *arg0=(void*)fn_803ACD20(arg0,arg1);
  if(*arg0) { for(i=0;i<arg1;i++) (*arg0)->data[i+old]=arg2;
- ((V_fn_803AC148_arg0_old_arg1 *)((u8*)*arg0+(old+arg1)))->fC=0; (*arg0)->length=old+arg1; }
+ (*arg0)->data[(u32)(old+arg1)]=0; (*arg0)->length=old+arg1; }
  }
 }
 
@@ -1858,7 +1863,7 @@ void fn_803AC938(s32 *arg0, const char *arg1, va_list arg2) {
  }
 }
 
-void fn_803ACA8C(void **arg0) {
+void fn_803ACA8C(S803AD05C **arg0) {
     extern void *lbl_80439F78[3];
     extern const u32 lbl_803DBD54[33];
     extern const u32 lbl_803DBC90[49];
@@ -1887,7 +1892,7 @@ void fn_803ACA8C(void **arg0) {
     s32 c;
     s32 i;
 
-    buf = (u8 *)fn_8037CF7C(((S803AD05C *)(*arg0))->f4 * 2 + 1, 0);
+    buf = (u8 *)fn_8037CF7C((*arg0)->f4 * 2 + 1, 0);
     p = buf;
     if (buf == NULL) {
         fn_80379EB8(lbl_8056FC14);
@@ -1924,7 +1929,7 @@ void fn_803ACA8C(void **arg0) {
         }
     }
     *p = 0;
-    rep = *arg0;
+    rep = (S803AE4B4 *)*arg0;
     if (rep != NULL) {
         if (--rep->f8 == 0) {
             fn_8037D0E8((s32)rep, 0);
@@ -1935,7 +1940,7 @@ void fn_803ACA8C(void **arg0) {
     } else {
         res = fn_803ACD98((s32)arg0, buf, len, 0);
     }
-    *arg0 = (void *)res;
+    *arg0 = (S803AD05C *)res;
     fn_8037D0E8((s32)buf, 0);
     fn_803AD01C(&it, 0);
 }
@@ -2075,17 +2080,17 @@ s32 fn_803ACF1C(void *arg0, S803AD05C *arg1, void *arg2, s32 arg3) {
     void *memmove(void *, const void *, u32);
     s32 total;
     s32 len;
-    u8 *rep;
+    S803AD05C *rep;
 
     len = arg1->f4;
     total = len + arg3;
-    rep = (u8 *) fn_803ACF94(arg0, arg1, total);
+    rep = (S803AD05C *) fn_803ACF94(arg0, arg1, total);
     if (rep == NULL) {
         return 0;
     }
-    memmove(rep + 0xC + len, arg2, arg3);
-    rep[total + 0xC] = 0;
-    ((S803AD05C *)rep)->f4 = total;
+    memmove(rep->fC + len, arg2, arg3);
+    rep->fC[total] = 0;
+    rep->f4 = total;
     return (s32) rep;
 }
 
@@ -2094,6 +2099,8 @@ struct VReader {
     virtual s32 read(u8 *data);
     struct V_fn_803AD110_reader_unk4 *unk4;
     s32 unk8;
+    u8 pC[0x4];
+    s32 kind;
 };
 #pragma cplusplus reset
 
@@ -2188,21 +2195,21 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     return reader->read(data + reader->unk8);
 }
 typedef struct V_fn_803AD110_reader_unk4 {
-    void* f0;
+    struct S803AD05C *f0;
 } V_fn_803AD110_reader_unk4;
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
-    void *node;
+    union { void *p; S803AD05C *rep; } node;
     u8 *data;
     s32 i;
 
-    node = reader->unk4;
-    if (node == NULL) {
+    node.p = reader->unk4;
+    if (node.p == NULL) {
         return 0;
     }
     for (i = arg1; i != 0; i--) {
-        switch (((S803AB03C *)reader)->f10) {
+        switch (reader->kind) {
         case 0:
             reader->unk8 += 1;
             break;
@@ -2213,9 +2220,9 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
             return 0;
         }
     }
-    node = reader->unk4->f0;
-    if (node != NULL) {
-        data = (u8 *) node + 0xC;
+    node.rep = reader->unk4->f0;
+    if (node.rep != NULL) {
+        data = node.rep->fC;
     } else {
         data = lbl_8056FC10;
     }
@@ -2799,13 +2806,13 @@ s32 fn_803ADEE8(s32 *arg0, s32 *arg1, s32 arg2) {
 void * fn_803ADFC8(S803AD450 *arg0, u32 arg1);
 
 void *fn_803ADFC8(S803AD450 *arg0, u32 arg1) {
-    u8 *temp_r5;
+    struct { u32 count; u32 offs[1]; } *temp_r5;
 
-    temp_r5 = arg0->f4;
-    if (temp_r5 == NULL || arg1 >= *(u32 *)temp_r5) {
+    temp_r5 = (void *)arg0->f4;
+    if (temp_r5 == NULL || arg1 >= temp_r5->count) {
         return NULL;
     }
-    return temp_r5 + ((S803AD05C *)(temp_r5 + arg1 * 4))->f4;
+    return (u8 *)temp_r5 + temp_r5->offs[arg1];
 }
 
 u8 * fn_803ADFFC(S803AD450 *arg0, u8 *p, s32 size);
@@ -2857,8 +2864,8 @@ self->f4=0;
 for(i=0;i<64;i++) obj->buckets[i]=0;
 base=buffer;
 if(!buffer) base=(T803AE0A4_base *)fn_8000D7B8(capacity);
-section=(u8 *)base+16;
-*(u32 *)base=0x4748534C;
+section=base->f10;
+base->f0=0x4748534C;
 out=section+4;
 base->f8=0x10000000;
 base->fE=0;
@@ -2934,8 +2941,8 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     for(i=0;i<arg0->count;i++) {
         offset[i]=out-arg1;
         node=(T803AE6B4_p *)table[i];
-        src=StringHeader_Data((u8 **)node);
-        length=StringHeader_Length((s32 *)node);
+        src=StringHeader_Data(&node->f0_rep);
+        length=StringHeader_Length(node);
         fn_8037EDD0(out,src,length+1);
         out=out+length+1;
     }
@@ -2954,7 +2961,7 @@ s32 fn_803AE4B4(S803AE4B4 *arg0, void *arg1) {
     s32 *node;
     s32 *slot;
     s32 hash;
-    s32 *p;
+    S803AD05C *p;
     const char *str = (const char *)arg1;
 
     if (str[0] == 0) {
@@ -2987,7 +2994,7 @@ s32 fn_803AE4B4(S803AE4B4 *arg0, void *arg1) {
     }
     {
         u8 *empty = lbl_8056FC10;
-        while (p = (s32 *)node[0], StrNodeDifferent(p ? (u8 *)p + 0xC : empty, (s32)str)) {
+        while (p = (S803AD05C *)node[0], StrNodeDifferent(p ? p->fC : empty, (s32)str)) {
             if (node[1] == 0) {
                 s32 *nn = fn_8000D760(0xC);
                 if (nn != NULL) {

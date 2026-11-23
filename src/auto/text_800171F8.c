@@ -30,9 +30,17 @@ s32 fn_8000F540(void *arg0, void *arg1);
 s32 fn_8000FAB4(void);
 void fn_8000FB58(void);
 
+typedef struct Str803B74D0 {
+    /* 0x000 */ char s0[0x30]; /* "[Gnk]Buffer for Hyuga Sys : 0x%08x(size:0x%08x)" */
+    /* 0x030 */ char s30[0x2A]; /* "[Gnk]Buffer for Hyuga Tex : (size:0x%08x)" */
+    /* 0x05A */ char s5A[0x2A]; /* "[Gnk]User Free Area : 0x%08x(size:0x%08x)" */
+    /* 0x084 */ char s84[0x21]; /* "[Gnk]Miyako library initialized." */
+    /* 0x0A5 */ char sA5[0x25]; /* "[Gnk][Err]Miyako library init error." */
+    /* 0x0CA */ char sCA[0x1E]; /* "[Gnk]Miyako library released." */
+} Str803B74D0;
 s32 fn_800171F8(s32 arg0) {
     extern Unk8000F39C lbl_8043B210;
-    extern char lbl_803B74D0[];
+    extern Str803B74D0 lbl_803B74D0;
     
     u64 fn_80382C50(void);
     void fn_8039E10C(u64);
@@ -53,19 +61,19 @@ s32 fn_800171F8(s32 arg0) {
             fn_8037CF54(3);
             fn_8037CF5C(0xEA, 0);
         } else { fn_8037CF54(0); }
-        fn_8000ECA8(lbl_803B74D0, p->unk58, p->unk5C);
-        fn_8000ECA8(lbl_803B74D0+0x30, p->unk34);
+        fn_8000ECA8(lbl_803B74D0.s0, p->unk58, p->unk5C);
+        fn_8000ECA8(lbl_803B74D0.s30, p->unk34);
         fn_8000FAB4();
         fn_8035FB58(0);
         fn_8035FDDC(0x11, 0x30);
         fn_8035FDD0(0.8f);
         fn_8035FDF0(4);
         fn_80360E1C(p->unk4 / 6.4e+02f, p->unk6 / 4.8e+02f);
-        fn_8000ECA8(lbl_803B74D0+0x5A, p->unk50, p->unk54);
-        fn_8000ECA8(lbl_803B74D0+0x84);
+        fn_8000ECA8(lbl_803B74D0.s5A, p->unk50, p->unk54);
+        fn_8000ECA8(lbl_803B74D0.s84);
         return 1;
     }
-    fn_8000ED4C(lbl_803B74D0+0xA5);
+    fn_8000ED4C(lbl_803B74D0.sA5);
     return 0;
 }
 
@@ -76,11 +84,11 @@ void fn_80017370(void) {
     void fn_8000FB58();
     M2C_UNK fn_8035FC3C();
     M2C_UNK fn_80372BF0();
-    extern char lbl_803B74D0[];
+    extern Str803B74D0 lbl_803B74D0;
     fn_8035FC3C();
     fn_8000FB58();
     fn_80372BF0();
-    fn_8000ECA8(lbl_803B74D0 + 0xCA);
+    fn_8000ECA8(lbl_803B74D0.sCA);
 }
 
 s32 fn_800173AC(void *arg0) {
@@ -154,10 +162,11 @@ s32 lbl_8056FD48 = 0;
 
 s32 lbl_8056EC78 = 1;
 
-__declspec(section ".rodata") char lbl_803B74D0[232] = 
-    "[Gnk]Buffer for Hyuga Sys : 0x%08x(size:0x%08x)\0"
-    "[Gnk]Buffer for Hyuga Tex : (size:0x%08x)\0"
-    "[Gnk]User Free Area : 0x%08x(size:0x%08x)\0"
-    "[Gnk]Miyako library initialized.\0"
-    "[Gnk][Err]Miyako library init error.\0"
-    "[Gnk]Miyako library released.";
+__declspec(section ".rodata") Str803B74D0 lbl_803B74D0 = {
+    "[Gnk]Buffer for Hyuga Sys : 0x%08x(size:0x%08x)",
+    "[Gnk]Buffer for Hyuga Tex : (size:0x%08x)",
+    "[Gnk]User Free Area : 0x%08x(size:0x%08x)",
+    "[Gnk]Miyako library initialized.",
+    "[Gnk][Err]Miyako library init error.",
+    "[Gnk]Miyako library released."
+};

@@ -37,7 +37,7 @@ struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
     s32 f10; \
     u8 p14[0x4C]; \
     struct T_lbl_8056FFBC_f60 *f60; \
-    u8 p64[0x1C4]; \
+    u8 f64[0x1C4]; /* the stage actor manager (S8019F284) */ \
     void * f228; \
     u8 p22C[0x188]; \
     s32 f3B4;
@@ -54,13 +54,17 @@ typedef struct T_lbl_8056FFBC_f60 {
     u8 p0[0x48];
     u8 f48[0xAC];
     u32 fF4;
+    u8 pF8[0xC];
+    u8 f104[4];
 } T_lbl_8056FFBC_f60;
 #define T_fn_8013F3E0_work_MEMBERS \
     u8 p0[0x1C]; \
     s32 f1C; \
-    u8 p20[0x3C]; \
+    u8 p20[0x8]; \
+    u8 f28[0x34]; \
     s16 f5C; \
-    s16 f5E;
+    s16 f5E; \
+    u8 p60[0x4];
 struct T_fn_8013F3E0_work { T_fn_8013F3E0_work_MEMBERS };
 M2C_UNK fn_801C19C8(void *, s32);
 s32 fn_8019F2E8(s32, s32, s32);
@@ -522,7 +526,7 @@ extern "C" void fn_8013E914(Obj80400D3C *arg0) {
             }
         }
         if (lbl_8056FFBC->f10 != 2) {
-            fn_8019F2E8((s32)lbl_8056FFBC + 0x64, 1, 0);
+            fn_8019F2E8((s32)lbl_8056FFBC->f64, 1, 0);
             arg0->f4 |= 0x08000000;
         }
         break;
@@ -543,9 +547,9 @@ s32 fn_8013F3E0(Obj80400D3C *arg0, Obj80406808 *arg1) {
     s32 sp8[5];
     Blob24 info;
     Blob24 tmp;
-    s32 work[25];
+    T_fn_8013F3E0_work work;
     T_lbl_8056FFBC_f60 *obj;
-    void *var; T_fn_8013F3E0_work *workT = (T_fn_8013F3E0_work *)work;
+    void *var;
 
     if (arg1 == NULL) {
         return 0;
@@ -568,14 +572,14 @@ s32 fn_8013F3E0(Obj80400D3C *arg0, Obj80406808 *arg1) {
     info.f18 = tmp.f18;
     info.f1C = tmp.f1C;
     info.f20 = tmp.f20;
-    workT->f1C = 1;
-    fn_8006063C((u8 *) work + 0x28, &info);
-    { s32 limit = workT->f5E; s32 value = arg1->f90; workT->f5C = value; value = (s16)value; if (limit < 0) workT->f5E = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
+    work.f1C = 1;
+    fn_8006063C(work.f28, &info);
+    { s32 limit = work.f5E; s32 value = arg1->f90; work.f5C = value; value = (s16)value; if (limit < 0) work.f5E = value; } /* hack: the second definition keeps this value its own variable web (register allocation); no natural form found */
     lbl_8056FFBC->f60->fF4 &= 0xFFFFFFEF;
     obj = lbl_8056FFBC->f60;
     var = obj;
     if (obj != NULL) {
-        var = (0x104) + ((u8 *) obj);
+        var = obj->f104;
     }
     if (fn_80060E00(obj->f48, var, &info, sp8, -1) != 0) {
         fn_80174E6C(&info, -1);

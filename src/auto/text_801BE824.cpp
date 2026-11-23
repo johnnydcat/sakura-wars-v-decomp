@@ -710,7 +710,7 @@ s16 fn_801BEDF0(Obj803FBC00 *arg0,V4 *arg1) {
 
     switch (fn_801C116C(arg0)->f0) {
     case 0:
-        angle = fn_8039DF9C(((f32 *)arg1)[0] - arg0->fCC, ((f32 *)arg1)[2] - arg0->fD4);
+        angle = fn_8039DF9C(arg1->x - arg0->fCC, arg1->z - arg0->fD4);
         break;
     case 1:
     case 2: {
@@ -728,17 +728,17 @@ s16 fn_801BEDF0(Obj803FBC00 *arg0,V4 *arg1) {
         p = fn_801C116C(arg0);
         if (fn_8039DF18(p->f80) > 0.00100000005f) {
             a.x = 0.0f;
-            x = ((f32 *)arg1)[0];
+            x = arg1->x;
             b.x = 0.0f;
             d = x - arg0->fCC;
         } else if (fn_8039DF18(p->f84) > 0.00100000005f) {
             a.y = 0.0f;
-            x = ((f32 *)arg1)[1];
+            x = arg1->y;
             b.y = 0.0f;
             d = x - arg0->fD0;
         } else {
             a.z = 0.0f;
-            x = ((f32 *)arg1)[2];
+            x = arg1->z;
             b.z = 0.0f;
             d = x - arg0->fD4;
         }

@@ -1886,7 +1886,7 @@ M2C_UNK fn_800A55E8();
 Variant v,v2;
 s32 name;
 void *str;
-void *entry;
+Variant *entry;
 T_fn_800A1868_p *p;
 s32 i;
 S8009D888_obj *obj;
@@ -1900,8 +1900,8 @@ arg0->f2BC|=0x80;
 fn_8009AE54(&arg0->f29C, &v);
 if((s32)&v.obj!=0){obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
 }else{
-entry=(u8*)arg0+0x28;
-for(i=1;i<arg0->f10;entry=(u8*)entry+0x14,i++)fn_800A55E8(p,5,i-1,entry);
+entry=&arg0->f28;
+for(i=1;i<arg0->f10;entry++,i++)fn_800A55E8(p,5,i-1,entry);
 p->f660=arg0->f10-1;
 v2.obj=NULL;v2.value.i=0;v2.type=0;
 arg0->f2BC|=0x80;
@@ -1925,7 +1925,7 @@ void fn_800A19D4(Obj803EBBD0 *arg0) {
     s32 b;
     s32 a;
     S8009D888_obj *obj;
-    void *entry;
+    Variant *entry;
     Obj803EBFBC *obj2;
     void *id;
     s32 i;
@@ -1967,8 +1967,8 @@ void fn_800A19D4(Obj803EBBD0 *arg0) {
     } else {
         obj2 = fn_800A3CB4(fn_800A6B60(), b);
         id = (void *) fn_800A6164(obj2);
-        entry = (u8 *) arg0 + 0x28;
-        for (i = 1; i < arg0->f10; entry = (u8 *) entry + 0x14, i++) {
+        entry = &arg0->f28;
+        for (i = 1; i < arg0->f10; entry++, i++) {
             fn_800A55E8((s32) id, 5, i - 1, entry);
         }
         obj2->f4 |= 0x1000;

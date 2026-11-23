@@ -305,7 +305,7 @@ M2C_UNK fn_80362428(void *,s32,s32);
 M2C_UNK fn_80363074(void *); M2C_UNK fn_80362968(void *);
 extern S800CCE88_mgr *lbl_805709A0;
 QuadVertex v[4];
-S800CCE88_mgr *mgr; void *state;
+S800CCE88_mgr *mgr;
 u64 saved;
 if(arg0->f4&0x8000) {
 fn_8000FC28(); fn_8000FCF8();
@@ -319,8 +319,7 @@ fn_8035E06C(mgr->f120,-1,0x800);
 fn_80362980(lbl_805709A0); fn_8039E28C();
 fn_803629A8(mgr,(s32)arg0->f80,0);
 fn_80362BB0(mgr);
-state=mgr->f120;
-((S800CCE88_state *)state)->f4D=(((S800CCE88_state *)state)->f4D&0xF8)|1;
+mgr->f120->f4D=(mgr->f120->f4D&0xF8)|1;
 QuadVertex_Set(&v[0],0.0f,0.0f,0.0f,0.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[1],0.0f,480.0f,0.0f,0.0f,1.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[2],640.0f,0.0f,0.0f,1.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);

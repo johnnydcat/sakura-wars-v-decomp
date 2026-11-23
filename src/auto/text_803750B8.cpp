@@ -3,6 +3,11 @@
 #include "cls/Obj804395E4.h"
 #include "cpp/Obj803DF4E0.hpp"
 
+typedef struct Str803D9E58 {
+    /* 0x000 */ char s0[0x41]; /* "IzAdxFile warning: seeking position is not on a sector bound" */
+    /* 0x041 */ char s41[0x3C]; /* "IzAdxFile warning: request read size is not sector aligned." */
+    /* 0x07D */ u8 pad7D[0x3];
+} Str803D9E58;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
@@ -11,7 +16,9 @@ typedef struct Obj804393A0_f24 Obj804393A0_f24;
     u32 f0; \
     u32 f4; \
     u32 f8; \
-    void *fC;
+    void *fC; \
+    u8 p10[0x30]; \
+    u8 f40[4]; /* the read buffer */
 struct Obj804393A0_f24 { Obj804393A0_f24_MEMBERS };
 
 M2C_UNK fn_80379EB8(void *, ...);
@@ -217,7 +224,7 @@ s32 fn_80375530(Obj804393A0 *arg0) {
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379EB8(void *, ...);
     M2C_UNK ADXF_Seek(s32, u32, s32);
-    extern const char lbl_803D9E58[];
+    extern const Str803D9E58 lbl_803D9E58;
     Obj804393A0_f8C *p;
 
     switch (arg0->f38) {
@@ -231,7 +238,7 @@ s32 fn_80375530(Obj804393A0 *arg0) {
             }
         } else {
             if (arg0->f50 & 0x7FF) {
-                fn_80379EB8((u8 *)lbl_803D9E58);
+                fn_80379EB8((u8 *)lbl_803D9E58.s0);
             }
             ADXF_Seek(arg0->f88, (u32)(arg0->f50 + 0x7FF) >> 11, 0);
         }
@@ -246,7 +253,7 @@ s32 fn_8037AA3C(void *,s32);
 M2C_UNK fn_80379EB8(void *,...);
 void fn_8022BEFC(s32,u32,s32);
 s32 ADXF_GetStat(s32);
-extern const char lbl_803D9E58[];
+extern const Str803D9E58 lbl_803D9E58;
 Obj804393A0_f8C *p;
 switch(arg0->f38) {
 default: return fn_8037AA3C(arg0,1);
@@ -256,7 +263,7 @@ arg0->f84=2;
 if(p) {
 if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10);
 } else {
-if(((u32)arg0->f54)&0x7FF) fn_80379EB8((u8 *)lbl_803D9E58+0x41);
+if(((u32)arg0->f54)&0x7FF) fn_80379EB8((u8 *)lbl_803D9E58.s41);
 fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
@@ -298,7 +305,7 @@ if(size>p->f8) size=p->f8;
 if(size>p->f0) size=p->f0;
 p->f0-=size;
 p->f4=size;
-fn_8022BEFC(arg0->f88,(size+0x7FF)>>11,(s32)((u8*)p+0x40));
+fn_8022BEFC(arg0->f88,(size+0x7FF)>>11,(s32)p->f40);
 arg0->f38++;
 case 1:
 switch(ADXF_GetStat(arg0->f88)) {
@@ -306,7 +313,7 @@ default: arg0->f84=-1; return fn_8037AA3C(arg0,12);
 case 1: arg0->f84=1; return 1;
 case 2: arg0->f84=2; return 0;
 case 3: arg0->f84=3;
-fn_80379FB4(p->fC,(u8*)p+0x40,((s32)p->f4));
+fn_80379FB4(p->fC,p->f40,((s32)p->f4));
 arg0->f38=0; break;
 case 4: arg0->f84=4; return fn_8037AA3C(arg0,12);
 }
@@ -373,7 +380,7 @@ void fn_8022BEFC(s32,u32,s32);
 s32 ADXF_GetStat(s32);
 M2C_UNK fn_80248F78();
 M2C_UNK fn_80248F7C();
-extern const char lbl_803D9E58[];
+extern const Str803D9E58 lbl_803D9E58;
 Obj804393A0_f8C *p;
 s32 ret=0;
 switch(arg0->f38) {
@@ -384,7 +391,7 @@ arg0->f84=2;
 if(p) {
 if(!(p->f4&0x20000000)) return fn_8037AA3C(arg0,10);
 } else {
-if(((u32)arg0->f54)&0x7FF) fn_80379EB8((u8 *)lbl_803D9E58+0x41);
+if(((u32)arg0->f54)&0x7FF) fn_80379EB8((u8 *)lbl_803D9E58.s41);
 fn_8022BEFC(arg0->f88,(((u32)arg0->f54)+0x7FF)>>11,arg0->f4C);
 }
 arg0->f38++;
@@ -437,6 +444,9 @@ void *lbl_804393A0[18] = {
     &fn_80375A28, 0
 };
 
-extern const char lbl_803D9E58[0x80] = "IzAdxFile warning: seeking position is not on a sector boundary.\0IzAdxFile warning: request read size is not sector aligned.";
+extern const Str803D9E58 lbl_803D9E58 = {
+    "IzAdxFile warning: seeking position is not on a sector boundary.",
+    "IzAdxFile warning: request read size is not sector aligned."
+};
 
 } /* extern "C" */

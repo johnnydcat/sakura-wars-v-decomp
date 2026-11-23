@@ -44,7 +44,7 @@ typedef struct T_fn_801BC3EC_obj T_fn_801BC3EC_obj;
     u8 p0[0x44]; \
     s32 f44; \
     u8 p48[0x8]; \
-    void *f50; \
+    struct T_lbl_8056FFBC_f50 *f50; \
     u8 p54[0x10]; \
     union { \
         struct { \
@@ -59,6 +59,9 @@ typedef struct T_fn_801BC3EC_obj T_fn_801BC3EC_obj;
         S8019F284 f64_s; /* the squad, embedded at 0x64 (the members above are its fields) */ \
     };
 struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+/* StageSlot801BC2B8: a unit's 0x14-byte start slot in the stage data (three tables of six, by formation) */
+typedef struct StageSlot801BC2B8 { f32 f0; f32 f4; f32 f8; f32 fC; s32 f10; } StageSlot801BC2B8;
+typedef struct T_lbl_8056FFBC_f50 { u8 p0[0xA14]; StageSlot801BC2B8 fA14[6]; StageSlot801BC2B8 fA8C[6]; StageSlot801BC2B8 fB04[6]; } T_lbl_8056FFBC_f50;
 typedef struct S_Actor_SetPosFrom_801BC2B8_f46C {
     u8 p0[0xBC];
     u8 fBC[0x30];
@@ -107,7 +110,7 @@ typedef struct T_lbl_8056FFBC_fBB4 {
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
 typedef struct T_lbl_8056FFBC_f68 {
     u8 p0[0xBC];
-    u8 fBC[0x2F8];
+    union { u8 fBC[0x2F8]; struct { u8 pBC[0x94]; u8 f150[0x30]; /* matrix */ }; };
     s32 f3B4;
 } T_lbl_8056FFBC_f68;
 #define T_fn_801BC3EC_obj_MEMBERS \
@@ -375,12 +378,12 @@ f32 one,zero;
 group=&lbl_8056FFBC->f64_s;
 first=(S801A67E0 *)group->f4;
 if((void *)first==arg0) {
-if(arg0->f3B4==1 && (cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {p=(T_lbl_8056FFBC_fBB4 *)((u8*)lbl_8056FFBC->f50+(arg0->f94-1)*0x14);
-arg0->fBC=p->fA14;
-arg0->fC0=p->fA18;
-arg0->fC4=p->fA1C;
-arg0->fC8=p->fA20;
-arg0->fF0=p->fA24;
+if(arg0->f3B4==1 && (cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {StageSlot801BC2B8 *s=&lbl_8056FFBC->f50->fA14[arg0->f94-1];
+arg0->fBC=s->f0;
+arg0->fC0=s->f4;
+arg0->fC4=s->f8;
+arg0->fC8=s->fC;
+arg0->fF0=s->f10;
 arg0->fEC=0;arg0->fF4=0;} else if((cond=((u32)__cntlzw(fn_801CC084(arg0->f94))>>5)) && (cond=((u32)__cntlzw(fn_801C113C(arg0)-1)>>5))) {p=lbl_8056FFBC->fBB4;q=p->f46C;if(q)p=q;
 arg0->fBC=p->fBC;
 arg0->fC0=p->fC0;
@@ -395,12 +398,12 @@ arg0->fC8=one;
 arg0->fF4=0;arg0->fF0=0;arg0->fEC=0;
 } arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 } else if(first->f3B4==1 && arg0==fn_8019F630(group,0)) {
-if((cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {p=(T_lbl_8056FFBC_fBB4 *)((u8*)lbl_8056FFBC->f50+(arg0->f94-1)*0x14);
-arg0->fBC=p->fA8C;
-arg0->fC0=p->fA90;
-arg0->fC4=p->fA94;
-arg0->fC8=p->fA98;
-arg0->fF0=p->fA9C;
+if((cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {StageSlot801BC2B8 *s=&lbl_8056FFBC->f50->fA8C[arg0->f94-1];
+arg0->fBC=s->f0;
+arg0->fC0=s->f4;
+arg0->fC4=s->f8;
+arg0->fC8=s->fC;
+arg0->fF0=s->f10;
 arg0->fEC=0;arg0->fF4=0;} else {p=lbl_8056FFBC->fBB4;q=p->f46C;if(q)p=q;
 arg0->fBC=p->fBC;
 arg0->fC0=p->fC0;
@@ -412,12 +415,12 @@ arg0->fF4=p->fF4;
 arg0->fF8=p->fF8;} arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 } else if(lbl_8056FFBC->f68->f3B4==1 && arg0->f8C->f2F10==1
  && arg0==fn_8019F630(arg0->f8C,1)) {
-if((cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {p=(T_lbl_8056FFBC_fBB4 *)((u8*)lbl_8056FFBC->f50+(arg0->f94-1)*0x14);
-arg0->fBC=p->fB04;
-arg0->fC0=p->fB08;
-arg0->fC4=p->fB0C;
-arg0->fC8=p->fB10;
-arg0->fF0=p->fB14;
+if((cond=((u32)__cntlzw(fn_801C113C(arg0))>>5))) {StageSlot801BC2B8 *s=&lbl_8056FFBC->f50->fB04[arg0->f94-1];
+arg0->fBC=s->f0;
+arg0->fC0=s->f4;
+arg0->fC4=s->f8;
+arg0->fC8=s->fC;
+arg0->fF0=s->f10;
 arg0->fEC=0;arg0->fF4=0;} else {p=lbl_8056FFBC->fBB4;q=p->f46C;if(q)p=q;
 arg0->fBC=p->fBC;
 arg0->fC0=p->fC0;
@@ -460,7 +463,7 @@ case 3: {
 struct V4 sum,scale,inv;
 leader=lbl_8056FFBC->f68;
 fn_801C8D28(leader);
-((void(*)(void*,void*,void*))fn_8039E5C8)(&pos,(u8*)leader+0x150,offset);
+((void(*)(void*,void*,void*))fn_8039E5C8)(&pos,leader->f150,offset);
 dir=V4_Sub(&pos,lbl_8056FFBC->f68->fBC);
 fn_803A1100((struct Quat*)&dir,(struct Quat*)&dir);
 scale=V4_Scale(&dir,arg0->f264);
@@ -473,7 +476,7 @@ V4_CopyFloats(&dir,&inv);
 }
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 } else if(arg0->f54&0x20) {
-((void(*)(void*,void*,void*))fn_8039E5C8)(&arg0->fBC,(u8*)arg0->f8C+0xb1c,&arg0->fBC);
+((void(*)(void*,void*,void*))fn_8039E5C8)(&arg0->fBC,arg0->f8C->fB1C,&arg0->fBC);
 arg0->fA4|=0x02000000;arg0->fB0|=0x40;
 }
 if((cond=((u32)__cntlzw(fn_801CC084(arg0->f94))>>5)) && (cond=((u32)__cntlzw(fn_801C113C(arg0)-1)>>5))) fn_801B417C(arg0,0x29cc);

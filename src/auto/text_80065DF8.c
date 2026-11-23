@@ -10,7 +10,20 @@
 typedef struct S80065DF8_item { S80065DF8_item_MEMBERS } S80065DF8_item;
 /* structs of this unit (struct conversion, hgen) */
 
-extern const char lbl_803B7D90[];
+typedef struct Str803B7D90 {
+    /* 0x000 */ char s0[0xD]; /* "---- %s ----" */
+    /* 0x00D */ char sD[0x19]; /* "------------------------" */
+    /* 0x026 */ char s26[0x30]; /* "Code:0x%08X, Adr:0x%08X, Size:%8d, Tag:%c%c%c%c" */
+    /* 0x056 */ char s56[0xD]; /* "------------" */
+    /* 0x063 */ char s63[0x19]; /* "    total: %10d (0x%08X)" */
+    /* 0x07C */ char s7C[0x19]; /* "      use: %10d (0x%08X)" */
+    /* 0x095 */ char s95[0x19]; /* "     free: %10d (0x%08X)" */
+    /* 0x0AE */ char sAE[0x19]; /* "  use_max: %10d (0x%08X)" */
+    /* 0x0C7 */ char sC7[0x19]; /* " free_max: %10d (0x%08X)" */
+    /* 0x0E0 */ char sE0[0x19]; /* "use_count: %10d (0x%08X)" */
+    /* 0x0F9 */ u8 padF9[0x7];
+} Str803B7D90;
+extern const Str803B7D90 lbl_803B7D90;
 
 extern s32 lbl_8056FDA0;
 
@@ -35,31 +48,39 @@ void fn_80065DF8(s32 arg0, s32 arg1, s32 arg2) {
  s32 size;
  S80065DF8_item *item;
  if(arg0) {
- if(arg1) fn_8000ECA8(lbl_803B7D90);
- else fn_8000ECA8(lbl_803B7D90+0xD);
+ if(arg1) fn_8000ECA8(lbl_803B7D90.s0);
+ else fn_8000ECA8(lbl_803B7D90.sD);
  if(arg2) {
  for(item=(S80065DF8_item *)fn_8037D4B4(arg0,0);(s32)item;item=(S80065DF8_item *)fn_8037D1A4((s32)item,0)) {
  size=fn_8037D184((s32)item,0);
- fn_8000ECA8(lbl_803B7D90+0x26,fn_8037D194((s32)item,0),(s32)item,size,
+ fn_8000ECA8(lbl_803B7D90.s26,fn_8037D194((s32)item,0),(s32)item,size,
  item->f0,item->f1,item->f2,item->f3);
  }
- fn_8000ECA8(lbl_803B7D90+0x56);
+ fn_8000ECA8(lbl_803B7D90.s56);
  }
  fn_8037D40C(arg0,stats,0);
- fn_8000ECA8(lbl_803B7D90+0x63,stats[0],stats[0]);
- fn_8000ECA8(lbl_803B7D90+0x7C,stats[2],stats[2]);
- fn_8000ECA8(lbl_803B7D90+0x95,stats[5],stats[5]);
- fn_8000ECA8(lbl_803B7D90+0xAE,stats[3],stats[3]);
- fn_8000ECA8(lbl_803B7D90+0xC7,stats[6],stats[6]);
- fn_8000ECA8(lbl_803B7D90+0xE0,stats[4],stats[4]);
- fn_8000ECA8(lbl_803B7D90+0xD);
+ fn_8000ECA8(lbl_803B7D90.s63,stats[0],stats[0]);
+ fn_8000ECA8(lbl_803B7D90.s7C,stats[2],stats[2]);
+ fn_8000ECA8(lbl_803B7D90.s95,stats[5],stats[5]);
+ fn_8000ECA8(lbl_803B7D90.sAE,stats[3],stats[3]);
+ fn_8000ECA8(lbl_803B7D90.sC7,stats[6],stats[6]);
+ fn_8000ECA8(lbl_803B7D90.sE0,stats[4],stats[4]);
+ fn_8000ECA8(lbl_803B7D90.sD);
  }
 }
 
 /* .rodata 0x803B7D78-0x803B7F48 */
 
-const char lbl_803B7D90[0x100] =
-    "---- %s ----\0------------------------\0Code:0x%08X, Adr:0x%08X, Size:%8d, Tag:%c%c%c%c\0"
-    "------------\0    total: %10d (0x%08X)\0      use: %10d (0x%08X)\0     free: %10d (0x%08X)\0"
-    "  use_max: %10d (0x%08X)\0 free_max: %10d (0x%08X)\0use_count: %10d (0x%08X)";
+const Str803B7D90 lbl_803B7D90 = {
+    "---- %s ----",
+    "------------------------",
+    "Code:0x%08X, Adr:0x%08X, Size:%8d, Tag:%c%c%c%c",
+    "------------",
+    "    total: %10d (0x%08X)",
+    "      use: %10d (0x%08X)",
+    "     free: %10d (0x%08X)",
+    "  use_max: %10d (0x%08X)",
+    " free_max: %10d (0x%08X)",
+    "use_count: %10d (0x%08X)"
+};
 

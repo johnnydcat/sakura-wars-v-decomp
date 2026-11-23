@@ -1,5 +1,9 @@
 /* Functions from 0x8023FDC0 to 0x80240154, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct Pool_lbl_803CD5B0 {
+    char s0[0x40];
+    char s40[0x18];
+};
 #include "cri/lsc.h"
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -77,39 +81,39 @@ void LSC_CallErrFunc(const char *fmt, ...);
 typedef struct W8023FDC0 { s32 v; } W8023FDC0;
 static inline W8023FDC0 One8023FDC0(void) { W8023FDC0 w; w.v = 1; return w; }
 void fn_8023FDC0(void *arg) {
-    extern u8 lbl_803CD5B0[88];
+    extern struct Pool_lbl_803CD5B0 lbl_803CD5B0;
     u32 strlen(s8 *);
     LSC_OBJ *arg0 = arg;
-    LSC_OBJ *e; /* tbl[rd_idx] read as tbl[0] of the handle shifted by rd_idx entries */
+    LSC_ENTRY *e;
     s8 *name;
     u32 len;
     u32 sum;
     u32 i;
 
-    e = (LSC_OBJ *)((u8 *)arg0 + (arg0->rd_idx << 5));
+    e = &arg0->tbl[arg0->rd_idx];
     if (arg0->num_stm > 0) {
         ADXSTM_StopNw(arg0->stm);
         ADXSTM_ReleaseFileNw(arg0->stm);
-        name = e->tbl[0].fname;
+        name = e->fname;
         len = strlen(name);
         sum = 0;
         for (i = 0; i < len; i++) {
             sum += (u8)name[i];
         }
-        if (sum != e->tbl[0].fname_sum) {
-            LSC_CallErrFunc((const char *)lbl_803CD5B0, name);
+        if (sum != e->fname_sum) {
+            LSC_CallErrFunc(lbl_803CD5B0.s0, name);
             return;
         }
-        ADXSTM_BindFileNw(arg0->stm, (s32)name, e->tbl[0].dir, e->tbl[0].ofst, (s64)e->tbl[0].nsct << 11);
-        ADXSTM_SetEos(arg0->stm, e->tbl[0].nsct);
-        arg0->cur_nsct = e->tbl[0].nsct;
-        e->tbl[0].pos = 0;
+        ADXSTM_BindFileNw(arg0->stm, (s32)name, e->dir, e->ofst, (s64)e->nsct << 11);
+        ADXSTM_SetEos(arg0->stm, e->nsct);
+        arg0->cur_nsct = e->nsct;
+        e->pos = 0;
         arg0->stm_start = 0;
         ADXSTM_SetBufSize(arg0->stm, arg0->min_val, arg0->bufsize);
         ADXSTM_Seek(arg0->stm, 0);
         ADXSTM_Start(arg0->stm);
         if (One8023FDC0().v) { arg0->stm_start = 1; } /* guarded store (1-word struct constant, folded by the backend only): the plain store compiles differently; no natural form found */
-        e->tbl[0].stat = 1;
+        e->stat = 1;
     }
 }
 s32 fn_802404C0(s32,s32,s32,s32,s32);
@@ -118,13 +122,13 @@ Ret80240B80 LSC_CallStatFunc();
 void fn_8023FF6C(void *arg) {
     s32 a, b, c, d;
     LSC_OBJ *h;
-    LSC_OBJ *e;
+    LSC_ENTRY *e;
     a = 0; b = 0; c = 0; d = 0;
     h = arg;
     if (h->stm) {
         if (h->loop_flag == 1) {
-            e = (LSC_OBJ *)((u8 *)h + (h->rd_idx << 5));
-            a = (s32)e->tbl[0].fname; b = e->tbl[0].dir; c = e->tbl[0].ofst; d = e->tbl[0].nsct;
+            e = &h->tbl[h->rd_idx];
+            a = (s32)e->fname; b = e->dir; c = e->ofst; d = e->nsct;
         }
         h->num_stm--;
         h->rd_idx = (h->rd_idx + 1) % 16;
@@ -140,24 +144,24 @@ void fn_8023FF6C(void *arg) {
 
 void lsc_ExecHndl(LSC_OBJ *arg0) {
 void fn_8023FDC0(void *);
-extern u8 lbl_803CD5B0[88];
-LSC_OBJ *ent;
+extern struct Pool_lbl_803CD5B0 lbl_803CD5B0;
+LSC_ENTRY *ent;
 if ((s32)arg0->pause_flag != 1 && (s32)arg0->stat == 2 && arg0->num_stm > 0) {
-ent = (LSC_OBJ *)((u8 *)arg0 + (arg0->rd_idx << 5));
-if (ent->tbl[0].stat == 1) {
+ent = &arg0->tbl[arg0->rd_idx];
+if (ent->stat == 1) {
 if (arg0->stm == 0) {
-LSC_CallErrFunc((const char *)(lbl_803CD5B0 + 0x40));
+LSC_CallErrFunc(lbl_803CD5B0.s40);
 } else {
 switch (ADXSTM_GetStat(arg0->stm)) {
 case 4:
 arg0->stat = 3;
 break;
 case 2:
-ent->tbl[0].pos = ADXSTM_Tell(arg0->stm);
+ent->pos = ADXSTM_Tell(arg0->stm);
 break;
 case 3:
-ent->tbl[0].pos = arg0->cur_nsct;
-ent->tbl[0].stat = 2;
+ent->pos = arg0->cur_nsct;
+ent->stat = 2;
 break;
 }
 }
@@ -173,4 +177,7 @@ static u8 lbl_804552C4s[12];
 
 /* .rodata of this file (0x803CD5B0-0x803CD608), in ROM order; after the code so that the functions see only their extern declarations */
 
-__declspec(section ".rodata") u8 lbl_803CD5B0[0x58] = "E0013: '%s' is different from entry file name.(LSC_ExecServer)\n\0E0007: lsc->fp=NULL\n\0\0\0";
+__declspec(section ".rodata") struct Pool_lbl_803CD5B0 lbl_803CD5B0 = {
+    "E0013: '%s' is different from entry file name.(LSC_ExecServer)\012",
+    "E0007: lsc->fp=NULL\012\000\000\000"
+};

@@ -34,13 +34,27 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 
+typedef struct Str803D28B0 {
+    /* 0x000 */ char s0[0xA]; /* "rofs_hn.c" */
+    /* 0x00A */ char sA[0xE]; /* "RFHN_GetStatG" */
+    /* 0x018 */ char s18[0xA]; /* "ROFS_Seek" */
+    /* 0x022 */ char s22[0xA]; /* "ROFS_Tell" */
+    /* 0x02C */ char s2C[0xC]; /* "RFHN_ReqRdG" */
+    /* 0x038 */ char s38[0xE]; /* "ROFS_GetNumTr" */
+    /* 0x046 */ char s46[0x10]; /* "ROFS_GetNumTr64" */
+    /* 0x056 */ char s56[0x16]; /* "ROFS_GetFileSizeUpper" */
+    /* 0x06C */ char s6C[0x16]; /* "ROFS_GetFileSizeLower" */
+    /* 0x082 */ char s82[0xD]; /* "RFHN_StopTrG" */
+    /* 0x08F */ char s8F[0x17]; /* "RFHN_IsAvailableRetryG" */
+    /* 0x0A6 */ u8 padA6[0x2];
+} Str803D28B0;
 s32 fn_8028AAD4(RFHN_OBJ *arg0) {
     void fn_8028E498(void);
     void fn_8028B868(void);
     void fn_80291BC4(void);
     s32 fn_8028E4E0(s32 arg0);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
-    extern const char lbl_803D28B0[];
+    extern const Str803D28B0 lbl_803D28B0;
     s32 state;
 
     fn_8028E498();
@@ -50,10 +64,10 @@ s32 fn_8028AAD4(RFHN_OBJ *arg0) {
         fn_8028B868();
         fn_80291BC4();
         if (arg0 == NULL) {
-            fn_8028FD98(lbl_803D28B0, 0x1CF, lbl_803D28B0 + 0xA, 0, -0x65);
+            fn_8028FD98(lbl_803D28B0.s0, 0x1CF, lbl_803D28B0.sA, 0, -0x65);
             state = 3;
         } else if (arg0->used == 0) {
-            fn_8028FD98(lbl_803D28B0, 0x1D3, lbl_803D28B0 + 0xA, 0, -0x65);
+            fn_8028FD98(lbl_803D28B0.s0, 0x1D3, lbl_803D28B0.sA, 0, -0x65);
             state = 3;
         } else {
             state = arg0->x38;
@@ -202,10 +216,10 @@ s32 ROFS_Seek(RFHN_OBJ *arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
  s32 fn_8028FD98(con32,s32);
- extern const char lbl_803D28B0[];
+ extern const Str803D28B0 lbl_803D28B0;
  fn_8028FE80();
- if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
- if(arg0->used!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
+ if(!arg0) return fn_8028FD98(lbl_803D28B0.s0,0x12E,lbl_803D28B0.s18,0,-101);
+ if(arg0->used!=1) return fn_8028FD98(lbl_803D28B0.s0,0x131,lbl_803D28B0.s18,0,-101);
  size=arg0->nsct;
  if(arg2==0) goto zero; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
  if(arg2==1) goto current;
@@ -214,9 +228,9 @@ s32 ROFS_Seek(RFHN_OBJ *arg0,s32 arg1,s32 arg2) {
  zero: arg1=arg1; goto bounds; /* optimizer-off code: the self-assign keeps case 0 a block of its own (the target has a dead b); switch and if-chain forms differ */
  current: arg1=arg0->pos+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
- invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
+ invalid: return fn_8028FD98(lbl_803D28B0.s0,0x144,lbl_803D28B0.s18,0,-205);
  bounds:
- if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
+ if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0.s0,0x149,lbl_803D28B0.s18,0,-205);
  arg0->pos=arg1; return arg1;
 }
 #pragma global_optimizer reset
@@ -224,31 +238,31 @@ s32 ROFS_Seek(RFHN_OBJ *arg0,s32 arg1,s32 arg2) {
 s32 ROFS_Tell(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
-    extern const char lbl_803D28B0[];
+    extern const Str803D28B0 lbl_803D28B0;
 
     fn_8028FE80();
     if (arg0 == NULL) {
-        return fn_8028FD98(lbl_803D28B0, 0x15C, lbl_803D28B0 + 0x22, 0, -0x65);
+        return fn_8028FD98(lbl_803D28B0.s0, 0x15C, lbl_803D28B0.s22, 0, -0x65);
     }
     if (arg0->used != 1) {
-        return fn_8028FD98(lbl_803D28B0, 0x15F, lbl_803D28B0 + 0x22, 0, -0x65);
+        return fn_8028FD98(lbl_803D28B0.s0, 0x15F, lbl_803D28B0.s22, 0, -0x65);
     }
     return arg0->pos;
 }
 
 s32 RFHN_ReqRdG(void *h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
-    extern const char lbl_803D28B0[];
+    extern const Str803D28B0 lbl_803D28B0;
     RFHN_OBJ *arg0 = h;
     RFMAI_VOL *f;
     s32 cur, end, ret;
     s32 busy;
 
     if (arg0 == NULL) {
-        return fn_8028FD98(lbl_803D28B0, 0x16F, lbl_803D28B0 + 0x2C, 0, -0x65);
+        return fn_8028FD98(lbl_803D28B0.s0, 0x16F, lbl_803D28B0.s2C, 0, -0x65);
     }
     if (arg0->used != 1) {
-        return fn_8028FD98(lbl_803D28B0, 0x172, lbl_803D28B0 + 0x2C, 0, -0x65);
+        return fn_8028FD98(lbl_803D28B0.s0, 0x172, lbl_803D28B0.s2C, 0, -0x65);
     }
     if (arg0->stat == 1) {
         return -0xC8;
@@ -287,7 +301,7 @@ done:
     }
     f = arg0->vol;
     if (f == NULL) {
-        return fn_8028FD98(lbl_803D28B0, 0x17F, lbl_803D28B0 + 0x2C, 0, -0x65);
+        return fn_8028FD98(lbl_803D28B0.s0, 0x17F, lbl_803D28B0.s2C, 0, -0x65);
     }
     if (f->x14 > 0) {
         return -0xC8;
@@ -329,14 +343,14 @@ done:
 
 s32 RFHN_GetStatG(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
-    extern const char lbl_803D28B0[];
+    extern const Str803D28B0 lbl_803D28B0;
 
     if (arg0 == NULL) {
-        fn_8028FD98(lbl_803D28B0, 0x1CF, lbl_803D28B0 + 0xA, 0, -0x65);
+        fn_8028FD98(lbl_803D28B0.s0, 0x1CF, lbl_803D28B0.sA, 0, -0x65);
         return 3;
     }
     if (arg0->used == 0) {
-        fn_8028FD98(lbl_803D28B0, 0x1D3, lbl_803D28B0 + 0xA, 0, -0x65);
+        fn_8028FD98(lbl_803D28B0.s0, 0x1D3, lbl_803D28B0.sA, 0, -0x65);
         return 3;
     }
     return arg0->x38;
@@ -345,14 +359,14 @@ s32 RFHN_GetStatG(RFHN_OBJ *arg0) {
 s32 ROFS_GetNumTr(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
-    extern const char lbl_803D28B0[];
+    extern const Str803D28B0 lbl_803D28B0;
 
     fn_8028FE80();
     if (arg0 == NULL) {
-        return fn_8028FD98(lbl_803D28B0, 0x1E5, lbl_803D28B0 + 0x38, 0, -0x65);
+        return fn_8028FD98(lbl_803D28B0.s0, 0x1E5, lbl_803D28B0.s38, 0, -0x65);
     }
     if (arg0->used == 0) {
-        return fn_8028FD98(lbl_803D28B0, 0x1E8, lbl_803D28B0 + 0x38, 0, -0x65);
+        return fn_8028FD98(lbl_803D28B0.s0, 0x1E8, lbl_803D28B0.s38, 0, -0x65);
     }
     return arg0->trbyte + (arg0->trsct << 11);
 }
@@ -363,12 +377,12 @@ M2C_UNK RFHN_StopTrG(RFHN_OBJ *arg0) {
 void fn_8028FD70(void *);
 void fn_8028FD84(void *);
 s32 fn_8028FD98(const char *,s32,const char *,s32,s32);
-extern const char lbl_803D28B0[];
+extern const Str803D28B0 lbl_803D28B0;
 RFMAI_VOL *data;
 RFPFS_IF *table;
-if(arg0==0) { fn_8028FD98(lbl_803D28B0,0x228,lbl_803D28B0+0x82,0,-101); return; }
-if(arg0->used==0) { fn_8028FD98(lbl_803D28B0,0x22C,lbl_803D28B0+0x82,0,-101); return; }
-if(arg0->vol==0) { fn_8028FD98(lbl_803D28B0,0x230,lbl_803D28B0+0x82,0,-101); return; }
+if(arg0==0) { fn_8028FD98(lbl_803D28B0.s0,0x228,lbl_803D28B0.s82,0,-101); return; }
+if(arg0->used==0) { fn_8028FD98(lbl_803D28B0.s0,0x22C,lbl_803D28B0.s82,0,-101); return; }
+if(arg0->vol==0) { fn_8028FD98(lbl_803D28B0.s0,0x230,lbl_803D28B0.s82,0,-101); return; }
 if(arg0->x38!=2) { arg0->x38=0; return; }
 if(arg0->stat!=1) { arg0->stat=2; return; }
 fn_8028FD70(arg0);
@@ -381,15 +395,15 @@ fn_8028FD84(arg0);
 
 s32 RFHN_IsAvailableRetryG(RFHN_OBJ *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
-    extern const char lbl_803D28B0[];
+    extern const Str803D28B0 lbl_803D28B0;
     RFPFS_IF *temp;
 
     if (arg0 == NULL) {
-        fn_8028FD98(lbl_803D28B0, 0x24D, lbl_803D28B0 + 0x8F, 0, -0x65);
+        fn_8028FD98(lbl_803D28B0.s0, 0x24D, lbl_803D28B0.s8F, 0, -0x65);
         return 0;
     }
     if (arg0->used != 1) {
-        fn_8028FD98(lbl_803D28B0, 0x252, lbl_803D28B0 + 0x8F, 0, -0x65);
+        fn_8028FD98(lbl_803D28B0.s0, 0x252, lbl_803D28B0.s8F, 0, -0x65);
         return 0;
     }
     temp = arg0->work->pfsif;
@@ -416,15 +430,16 @@ void fn_80290094(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3);
 
 void fn_80291BC4(void);
 
-const char lbl_803D28B0[168] = 
-    "rofs_hn.c\0"
-    "RFHN_GetStatG\0"
-    "ROFS_Seek\0"
-    "ROFS_Tell\0"
-    "RFHN_ReqRdG\0"
-    "ROFS_GetNumTr\0"
-    "ROFS_GetNumTr64\0"
-    "ROFS_GetFileSizeUpper\0"
-    "ROFS_GetFileSizeLower\0"
-    "RFHN_StopTrG\0"
-    "RFHN_IsAvailableRetryG\0\0";
+const Str803D28B0 lbl_803D28B0 = {
+    "rofs_hn.c",
+    "RFHN_GetStatG",
+    "ROFS_Seek",
+    "ROFS_Tell",
+    "RFHN_ReqRdG",
+    "ROFS_GetNumTr",
+    "ROFS_GetNumTr64",
+    "ROFS_GetFileSizeUpper",
+    "ROFS_GetFileSizeLower",
+    "RFHN_StopTrG",
+    "RFHN_IsAvailableRetryG"
+};

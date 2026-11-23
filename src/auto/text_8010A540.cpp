@@ -38,7 +38,6 @@ typedef struct Obj803FB750_f8C Obj803FB750_f8C;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC_fBB4 T_lbl_8056FFBC_fBB4;
-typedef struct T_fn_8010A9B8_entry T_fn_8010A9B8_entry;
 typedef struct T_fn_8010AF74_actor T_fn_8010AF74_actor;
 #define Obj803FB750_f8C_MEMBERS \
     u8 p0[0x4]; \
@@ -66,12 +65,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 pF8[0x374]; \
     struct T_lbl_8056FFBC_fBB4 *f46C;
 struct T_lbl_8056FFBC_fBB4 { T_lbl_8056FFBC_fBB4_MEMBERS };
-#define T_fn_8010A9B8_entry_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8010A9B8_entry { T_fn_8010A9B8_entry_MEMBERS };
 #define T_fn_8010AF74_actor_MEMBERS \
     u8 p0[0x90]; \
     s32 f90; \
@@ -210,10 +203,10 @@ s32 fn_8010A5C0(Obj803FB750 *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         entry = &tbl->f1C[idx];
                     }
                     if (entry != NULL) {
-                        if (((u8 *)entry)[9] <= 1) {
+                        if (entry->f9 <= 1) {
                             var_r4 = 0;
                         } else {
-                            var_r4 = entry->f4 + 0xC;
+                            var_r4 = (s32)&entry->f4_p[1];
                         }
                     } else {
                         var_r4 = 0;
@@ -329,7 +322,7 @@ M2C_UNK fn_801C19C8(void *,s32);
 M2C_UNK fn_8039E3D0(s32,s32,void *);
 extern const s32 lbl_803BCA40[];
 u8 mat[0x30]; UnkVec4_1045 vec;
-s32 variant0,variant; R_GetActorAnimationA9B8 *anim0; void *anim; S801B3040 *effect0; S801CBC9C *effect; T_fn_8010A9B8_entry *entry; Obj803EC3F8 *data; Obj80406E20 *owner1; Obj80406E20 *owner2; Obj80406808 *owner3; Obj80406808 *owner4; Obj80406808 *owner5; Obj80406808 *owner6; Obj80406808 *owner7; void *owner0; u32 index; s32 variant1;
+s32 variant0,variant; R_GetActorAnimationA9B8 *anim0; void *anim; S801B3040 *effect0; S801CBC9C *effect; Obj803EC3F8_entry *entry; Obj803EC3F8 *data; Obj80406E20 *owner1; Obj80406E20 *owner2; Obj80406808 *owner3; Obj80406808 *owner4; Obj80406808 *owner5; Obj80406808 *owner6; Obj80406808 *owner7; void *owner0; u32 index; s32 variant1;
 if ((u32)(arg1-0x2C)<=4) {
 anim0=(R_GetActorAnimationA9B8 *)GetActorAnimationA9B8((S_GetActorAnimationA9B8_8010A540 *)arg0->f4C,0x44,arg0->f88);
 if(anim0) {
@@ -339,7 +332,7 @@ owner2=(Obj80406E20 *)arg0->f4C; owner2->f1C0 = owner2->f1BC;
 owner3=arg0->f4C;
 if(!owner3->f21C) entry=0; else {
 index=fn_801B2D10(owner3,0x44); data=owner3->f21C;
-if(index>=(data->f18)->f8) entry=0; else entry=(T_fn_8010A9B8_entry *)&data->f1C[index];
+if(index>=(data->f18)->f8) entry=0; else entry=&data->f1C[index];
 }
 arg0->f4C->f1BC = (s32)entry;
 fn_8036AE90((s32)arg0->f4C->f1A8,anim0->f0);
@@ -350,8 +343,8 @@ fn_801C0370((s32)arg0->f4C);
 owner5=arg0->f4C; variant1=arg0->f88;
 if(!owner5->f21C) anim=0; else {
 index=fn_801B2D10(owner5,0x44); data=owner5->f21C;
-if(index>=(data->f18)->f8) entry=0; else entry=(T_fn_8010A9B8_entry *)&data->f1C[index];
-if(entry) { if((u8)variant1>=entry->f9) anim=0; else anim=(u8*)entry->f4+(u8)variant1*12; } else anim=0;
+if(index>=(data->f18)->f8) entry=0; else entry=&data->f1C[index];
+if(entry) { if((u8)variant1>=entry->f9) anim=0; else anim=&entry->f4_p[(u8)variant1]; } else anim=0;
 }
 effect0=(S801B3040 *)fn_801B3700(arg0->f4C,(s32)anim,arg0->f60+0x186A1,0);
 if(effect0) { if(arg1==0x30) fn_801B4074((s32)arg0->f4C,effect0->fEC,arg0->f88+15,1); fn_801B3040(effect0,arg0->f4C->f90,-1); }
@@ -359,8 +352,8 @@ fn_801B3A84((s32)arg0->f4C,0x186A0);
 owner6=arg0->f4C;
 if(!owner6->f21C) anim=0; else {
 index=fn_801B2D10(owner6,0x43); data=owner6->f21C;
-if(index>=(data->f18)->f8) entry=0; else entry=(T_fn_8010A9B8_entry *)&data->f1C[index];
-if(entry) { if(entry->f9==0) anim=0; else anim=entry->f4; } else anim=0;
+if(index>=(data->f18)->f8) entry=0; else entry=&data->f1C[index];
+if(entry) { if(entry->f9==0) anim=0; else anim=entry->f4_p; } else anim=0;
 }
 effect=(S801CBC9C *)fn_801B3700(arg0->f4C,(s32)anim,0x186A0,1);
 if(effect) {
@@ -368,7 +361,7 @@ fn_801B4074((s32)arg0->f4C,effect->fEC,arg0->f88+10,1);
 owner7=arg0->f4C;
 if(owner7->f94==0x1771) {
 fn_801C8D28(owner7); *(UnkVec4_1045Words *)&vec = *(UnkVec4_1045Words *)&lbl_803BCA30; vec.x=lbl_8057271C;
-fn_8039E3D0((s32)mat,(s32)owner7+0x150,&vec);
+fn_8039E3D0((s32)mat,(s32)&owner7->f150,&vec);
 fn_8039E270(&effect->f114,mat); effect->fE8|=2;
 } else { fn_801C8D28(owner7); fn_8039E270(&effect->f114,&owner7->f150); effect->fE8|=2; }
 }

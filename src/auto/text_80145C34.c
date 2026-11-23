@@ -5,41 +5,19 @@
 #include "cls/Obj803ECAB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_80145E5C_a { s16 f0; s16 f2; } Vfn_80145E5C_a;
-typedef struct Vfn_80145E5C_n { u8 p0[0x8]; void *f8; } Vfn_80145E5C_n;
+/* PathNode_80145C34: a 12-byte node of the point list Obj80401228.f14 (head) .. f18 (tail): a cell position and the links */
+typedef struct PathNode_80145C34 { s16 f0; s16 f2; struct PathNode_80145C34 *f4; struct PathNode_80145C34 *f8; } PathNode_80145C34;
 #define T_fn_80145DE0_arg0_MEMBERS \
     u8 p0[0x14]; \
     struct T_fn_80145DE0_arg0_f1C *f14; \
     u8 p18[0x4]; \
     struct T_fn_80145DE0_arg0_f1C * f1C;
 struct T_fn_80145DE0_arg0 { T_fn_80145DE0_arg0_MEMBERS };
-/* R_fn_8000D760: object returned by fn_8000D760 (s52) */
-#define R_fn_8000D760_MEMBERS \
-    void *f0; \
-    void *f4; \
-    void *f8; \
-    u8 pC[0x290]; \
-    s32 f29C; \
-    s32 f2A0; \
-    u8 p2A4[0x8]; \
-    s32 f2AC; \
-    s32 f2B0; \
-    u8 p2B4[0xC]; \
-    void *f2C0;
-typedef struct R_fn_8000D760 { R_fn_8000D760_MEMBERS } R_fn_8000D760;
 /* R_GetMapCell80145F0C: object returned by GetMapCell80145F0C (s52) */
 #define R_GetMapCell80145F0C_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 typedef struct R_GetMapCell80145F0C { R_GetMapCell80145F0C_MEMBERS } R_GetMapCell80145F0C;
-/* Obj803DF4E0_f18: object pointed to by Obj803DF4E0.f18 (pointee struct, s52) */
-#define Obj803DF4E0_f18_MEMBERS \
-    u32 f0; \
-    struct T_fn_80145E5C_b *f4; \
-    u32 f8; \
-    u8 pC[0x8]; \
-    void *f14;
-typedef struct Obj803DF4E0_f18 { Obj803DF4E0_f18_MEMBERS } Obj803DF4E0_f18;
 /* S_GetMapCell80145F0C_80145C34: first parameter of GetMapCell80145F0C */
 #define S_GetMapCell80145F0C_80145C34_MEMBERS \
     u8 p0[0x48]; \
@@ -69,7 +47,6 @@ typedef struct Obj80401228 { Obj80401228_MEMBERS } Obj80401228;
 typedef struct T_fn_80145DE0_arg0 T_fn_80145DE0_arg0;
 typedef struct T_fn_80145DE0_arg0_f1C T_fn_80145DE0_arg0_f1C;
 typedef struct T_fn_80145E14_temp_r6 T_fn_80145E14_temp_r6;
-typedef struct T_fn_80145E5C_b T_fn_80145E5C_b;
 #define T_fn_80145DE0_arg0_f1C_MEMBERS \
     u8 p0[0x2]; \
     s16 f2;
@@ -80,10 +57,6 @@ struct T_fn_80145DE0_arg0_f1C { T_fn_80145DE0_arg0_f1C_MEMBERS };
     u8 p4[0x4]; \
     struct T_fn_80145E14_temp_r6 *f8;
 struct T_fn_80145E14_temp_r6 { T_fn_80145E14_temp_r6_MEMBERS };
-#define T_fn_80145E5C_b_MEMBERS \
-    s16 f0; \
-    s16 f2;
-struct T_fn_80145E5C_b { T_fn_80145E5C_b_MEMBERS };
 
 extern void *lbl_80401228[];
 M2C_UNK fn_801C19C8(void *, s32);
@@ -160,12 +133,12 @@ void *fn_80145C70(Obj80401228 *arg0, s32 arg1) {
 M2C_UNK fn_80145CF0(Obj80401228 *arg0);
 M2C_UNK fn_80145CF0(Obj80401228 *arg0) {
     M2C_UNK fn_8000D810(void *);
-    void *next;
-    Obj803ECAB0 *e;
+    PathNode_80145C34 *next;
+    PathNode_80145C34 *e;
 
     e = arg0->f14;
     while (e != NULL) {
-        next = (void *)e->f8;
+        next = e->f8;
         if (e != NULL) {
             fn_8000D810(e);
         }
@@ -175,22 +148,23 @@ M2C_UNK fn_80145CF0(Obj80401228 *arg0) {
     arg0->f18 = NULL;
 }
 
+/* PathNode_80145C34: a 12-byte node of the point list Obj80401228.f14 (head) .. f18 (tail): a cell position and the links */
 s32 fn_80145D54(Obj80401228 *arg0, s16 arg1, s16 arg2) {
     M2C_UNK fn_8000D760(s32);
-    R_fn_8000D760 *temp_r3;
-    Obj803ECAB0 *temp_r4;
+    PathNode_80145C34 *temp_r3;
+    PathNode_80145C34 *temp_r4;
 
     temp_r3 = (void *) fn_8000D760(0xC);
     if (temp_r3 == NULL) {
         return 0;
     }
     temp_r4 = arg0->f14;
-    ((Vfn_80145E5C_a *)temp_r3)->f0 = arg1;
-    ((Vfn_80145E5C_a *)temp_r3)->f2 = arg2;
+    temp_r3->f0 = arg1;
+    temp_r3->f2 = arg2;
     temp_r3->f4 = NULL;
     temp_r3->f8 = temp_r4;
     if (temp_r4 != NULL) {
-        temp_r4->f4 = (u32)temp_r3;
+        temp_r4->f4 = temp_r3;
     } else {
         arg0->f18 = temp_r3;
     }
@@ -232,16 +206,16 @@ s32 fn_80145E14(S80145E14 *arg0, s16 *arg1, s16 *arg2) {
 void fn_80145E5C(Obj80401228 *arg0) {
     s32 fn_80145F0C(S80145F0C *, s16, s16, s16, s16);
     M2C_UNK fn_80146250(Obj80401228 *, void *);
-    Obj803ECAB0 *a;
-    void *b;
-    void *next;
-    Vfn_80145E5C_n *n;
+    PathNode_80145C34 *a;
+    PathNode_80145C34 *b;
+    PathNode_80145C34 *next;
+    PathNode_80145C34 *n;
 
     a = arg0->f14;
     while (a != (b = arg0->f18)) {
-        while (b != (void *)a->f8) {
-            if (fn_80145F0C((S80145F0C *)arg0, ((Vfn_80145E5C_a *)a)->f0, ((Vfn_80145E5C_a *)a)->f2, ((T_fn_80145E5C_b *)b)->f0, ((T_fn_80145E5C_b *)b)->f2) != 0) {
-                n = (void *)a->f8;
+        while (b != a->f8) {
+            if (fn_80145F0C((S80145F0C *)arg0, a->f0, a->f2, b->f0, b->f2) != 0) {
+                n = a->f8;
                 while (n != b) {
                     next = n->f8;
                     fn_80146250(arg0, n);
@@ -249,9 +223,9 @@ void fn_80145E5C(Obj80401228 *arg0) {
                 }
                 break;
             }
-            b = ((Obj803DF4E0_f18 *)b)->f4;
+            b = b->f4;
         }
-        a = (void *)a->f8;
+        a = a->f8;
     }
 }
 

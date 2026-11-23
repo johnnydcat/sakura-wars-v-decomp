@@ -380,10 +380,17 @@ extern char lbl_803DECB0[11];
 extern char lbl_803DECBC[11];
 extern void *lbl_803DECC8[442];
 extern u8 lbl_803DF3B0[0x68];
-u8 lbl_803DF418[0x88] =
-    "[Gnk][Err] malloc() Failed. No Heap Memory.\0"
-    "[Gnk][Err] calloc() Failed. No Heap Memory.\0"
-    "[Gnk][Err] new() Failed. No Heap Memory.";
+typedef struct Str803DF418 {
+    /* 0x000 */ char s0[0x2C]; /* "[Gnk][Err] malloc() Failed. No Heap Memory." */
+    /* 0x02C */ char s2C[0x2C]; /* "[Gnk][Err] calloc() Failed. No Heap Memory." */
+    /* 0x058 */ char s58[0x29]; /* "[Gnk][Err] new() Failed. No Heap Memory." */
+    /* 0x081 */ u8 pad81[0x7];
+} Str803DF418;
+Str803DF418 lbl_803DF418 = {
+    "[Gnk][Err] malloc() Failed. No Heap Memory.",
+    "[Gnk][Err] calloc() Failed. No Heap Memory.",
+    "[Gnk][Err] new() Failed. No Heap Memory."
+};
 extern void *lbl_803DF4A0[9];
 extern void *lbl_803DF4C4[3];
 extern void *lbl_803DF4D0[4];
@@ -575,7 +582,7 @@ s32 fn_8000D6E4(u32 arg0) {
     }
     temp_r3 = fn_8037D2CC(lbl_8056FCA8, arg0, 0);
     if (temp_r3 == 0) {
-        fn_8000ED4C(lbl_803DF418);
+        fn_8000ED4C(lbl_803DF418.s0);
     }
     return temp_r3;
 }
@@ -604,7 +611,7 @@ s32 fn_8000D760(s32 arg0) {
 
     temp_r3 = fn_8037D2CC(lbl_8056FCA8, arg0, 0);
     if (temp_r3 == 0) {
-        fn_8000ED4C(lbl_803DF418 + 0x58);
+        fn_8000ED4C(lbl_803DF418.s58);
     }
     return temp_r3;
 }
@@ -620,7 +627,7 @@ s32 fn_8000D7B8(s32 arg0) {
 
     temp_r3 = fn_8037D2CC(lbl_8056FCA8, arg0, 0);
     if (temp_r3 == 0) {
-        fn_8000ED4C(lbl_803DF418 + 0x58);
+        fn_8000ED4C(lbl_803DF418.s58);
     }
     return temp_r3;
 }

@@ -27,6 +27,33 @@ extern "C" {
 typedef struct S8016CFC0 { S8016CFC0_MEMBERS } S8016CFC0;
 #include "cls/Obj803E50C8.h"
 #include "cls/Obj803EC328.h"
+typedef struct Key8016D1F8 { f32 f0[4]; f32 f10[4]; f32 f20[4]; } Key8016D1F8; /* a 0x30-byte key: three vectors */
+struct Pool_lbl_803C0D70 {
+    char s0[0x45];
+    char s45[0x41];
+    char s86[0xD];
+    char s93[0x5];
+    char s98[0x9];
+    char sA1[0x2F];
+    char sD0[0x2F];
+    char sFF[0x2A];
+    char s129[0x30];
+    char s159[0x32];
+    char s18B[0x2C];
+    char s1B7[0x2C];
+    char s1E3[0x30];
+    char s213[0x30];
+    char s243[0x32];
+    char s275[0x32];
+    char s2A7[0x36];
+    char s2DD[0x36];
+    char s313[0x2E];
+    char s341[0x2E];
+    char s36F[0x32];
+    char s3A1[0x28];
+    char s3C9[0x52];
+    char s41B[0x2D];
+};
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct Obj803EC830 Obj803EC830;
@@ -456,7 +483,7 @@ s32 fn_8016CD64(Obj80403590 *arg0, void *arg1) {
     s32 fn_800B071C(void *, s32);
     extern T_lbl_8056FF94 *lbl_8056FF94;
     extern s32 lbl_8056FF98;
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     s32 *buf;
     Obj803EC830 *handle;
     void *temp;
@@ -466,12 +493,12 @@ s32 fn_8016CD64(Obj80403590 *arg0, void *arg1) {
     size = fn_801CCFB4(arg1, 4);
     fieldSize = lbl_8056FF94->fC;
     if ((u32) fieldSize < (u32) size) {
-        fn_8000ED4C((const char *) lbl_803C0D70, fieldSize, size);
+        fn_8000ED4C(lbl_803C0D70.s0, fieldSize, size);
         goto fail;
     }
     arg0->f68 = fn_8037D2CC(lbl_8056FF98, size, 0);
     fn_8037EDD0((s32) arg0->f68, (s32) arg1, size);
-    fn_8000ECA8((const char *) lbl_803C0D70 + 0x45, fieldSize, size);
+    fn_8000ECA8(lbl_803C0D70.s45, fieldSize, size);
     handle = (Obj803EC830 *)fn_800BE474((s32) arg0->f68, 0);
     arg1 = (s32 *) fn_800BE474((s32) arg1, 0);
     if (fn_8016E8D0(arg0, handle) != 0) {
@@ -660,7 +687,7 @@ s32 fn_8016D1F8(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
     void fn_801CDAA4(void *, void *);
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000ECA8(const char *, ...);
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     extern const f32 lbl_805731E0;
     extern const f32 lbl_805731E4;
     extern const f32 lbl_805731E8;
@@ -672,14 +699,14 @@ s32 fn_8016D1F8(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
     u32 i;
     S8016CFC0 *arg0 = obj;
     s32 one;
-    const u8 *str;
+    const struct Pool_lbl_803C0D70 *str; /* the message pool, later reused as a word cursor over q */
     s32 zero;
     u32 n[1];
     u32 row;
     struct { T8016D1F8_e *value; } entry;
     u32 m;
     struct { u32 v; } o;
-    u8 *d;
+    Key8016D1F8 *d;
     u32 j;
     Obj80403590 *q;
     s32 kk;
@@ -693,7 +720,7 @@ s32 fn_8016D1F8(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
     tB0.v = fn_803AD5E0(arg1, 0);
     arg0->f14 = tB0.i.hi;
     arg0->f18 = tB0.i.lo;
-    tA8.v = fn_803ADAB8((ScriptPair16D1F8 *)&arg0->f14, lbl_803C0D70 + 0x86, lbl_803C0D70);
+    tA8.v = fn_803ADAB8((ScriptPair16D1F8 *)&arg0->f14, lbl_803C0D70.s86, lbl_803C0D70.s0);
     arg0->f1C = tA8.i.lo;
     tA0.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
     arg0->f14 = tA0.i.hi;
@@ -743,7 +770,7 @@ s32 fn_8016D1F8(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
     }
 
     t48.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
-    str = lbl_803C0D70;
+    str = &lbl_803C0D70;
     arg0->f14 = t48.i.hi;
     arg0->f18 = t48.i.lo;
     f29 = lbl_805731E0;
@@ -773,9 +800,9 @@ s32 fn_8016D1F8(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
             entry.value = (T8016D1F8_e *)(*(u8 **)(off + ((u32)arg0->f4C)) + row);
             entry.value->f4C = zero;
             entry.value->f50 = zero;
-            if (fn_80381448(fn_803AD450((ScriptPair16D1F8 *)&arg0->f14), (s32)(str + 0x93)) == 0) {
+            if (fn_80381448(fn_803AD450((ScriptPair16D1F8 *)&arg0->f14), (s32)str->s93) == 0) {
                 entry.value->f0 = zero;
-            } else if (fn_80381448(fn_803AD450((ScriptPair16D1F8 *)&arg0->f14), (s32)(str + 0x98)) == 0) {
+            } else if (fn_80381448(fn_803AD450((ScriptPair16D1F8 *)&arg0->f14), (s32)str->s98) == 0) {
                 entry.value->f0 = one;
             }
             t30.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
@@ -805,10 +832,10 @@ s32 fn_8016D1F8(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
                         t20.v = fn_803AD5E0((ScriptPair16D1F8 *)&arg0->f14, 0);
                         arg0->f14 = t20.i.hi;
                         arg0->f18 = t20.i.lo;
-                        d = entry.value->f50_1 + o.v;
-                        fn_801CDA38(arg0, d);
-                        fn_801CDAA4(arg0, d + 0x10);
-                        fn_801CDA38(arg0, d + 0x20);
+                        d = (Key8016D1F8 *)(entry.value->f50_1 + o.v);
+                        fn_801CDA38(arg0, d->f0);
+                        fn_801CDAA4(arg0, d->f10);
+                        fn_801CDA38(arg0, d->f20);
                     }
                 }
             }
@@ -834,14 +861,14 @@ s32 fn_8016D1F8(S8016CFC0 *obj, ScriptPair16D1F8 *arg1) {
         arg0->f14 = t8.i.hi;
         arg0->f18 = t8.i.lo;
         q->f0 = fn_801CD8C4(arg0, &cC8, fn_801CD7AC(arg0));
-        str = (u8 *)q;
+        str = (const struct Pool_lbl_803C0D70 *)&q->f0;
         for (kk = 0; kk < 2; kk++) {
-            *(s32 *)(str += 4) = fn_801CD8C4(arg0, &cC0, fn_801CD7AC(arg0));
+            *(s32 *)(str = (const struct Pool_lbl_803C0D70 *)((const s32 *)str + 1)) = fn_801CD8C4(arg0, &cC0, fn_801CD7AC(arg0));
         }
         q->fC = fn_801CD8C4(arg0, &cB8, fn_801CD7AC(arg0));
     }
 
-    fn_8000ECA8((const char *)(lbl_803C0D70 + 0xA1));
+    fn_8000ECA8(lbl_803C0D70.sA1);
     return 1;
 }
 #pragma pop
@@ -856,7 +883,7 @@ s32 fn_8016D854(S8016CFC0 *arg0, Obj803EC830 *arg1) {
     M2C_UNK fn_803AD26C(void *);
     M2C_UNK fn_803AD27C(void *, s32);
     s32 fn_803AD31C(void *, s32);
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u8 sp8[8];
     void *buf;
     Obj803EC830 *p;
@@ -889,7 +916,7 @@ s32 fn_8016D854(S8016CFC0 *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    fn_8000ED4C((const char *) lbl_803C0D70 + 0xD0);
+    fn_8000ED4C(lbl_803C0D70.sD0);
     if (buf != NULL) {
         fn_8037D0E8(buf, 0);
     }
@@ -907,7 +934,7 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 M2C_UNK fn_8000D810(void *);
 M2C_UNK fn_8000D82C(s32);
 extern s32 lbl_8056FF98;
-extern const u8 lbl_803C0D70[];
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
 u32 a,b,size,i;
 s32 offset;
 u8 *end;
@@ -936,7 +963,7 @@ return 1;
 }
 }
 fail:
-fn_8000ED4C((const char*)lbl_803C0D70+0xFF);
+fn_8000ED4C(lbl_803C0D70.sFF);
 if(arg0->f30) {
 for(i=0;i<((u32)arg0->f34);i++){
 if(arg0->f30[i]) { fn_8000D810(arg0->f30[i]); arg0->f30[i]=0; }
@@ -960,7 +987,7 @@ void *fn_80141A98(void*);
 s32 fn_80141FBC(void*,void*,void*,void*,void*);
 s32 fn_80141B3C(void*,void*,void*,void*,void*,void*);
 M2C_UNK fn_803AD26C(void*);
-extern const u8 lbl_803C0D70[];
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
 u32 sp18[2],sp10[2],sp8[2];
 void *buf=0,*anim=0;
 u32 b,a,c;
@@ -1012,7 +1039,7 @@ if(anim){fn_8037D0E8(anim,0);anim=0;}
 if(buf)fn_8037D0E8(buf,0);
 return 1;
 fail:
-fn_8000ED4C((const char*)lbl_803C0D70+0x129);
+fn_8000ED4C(lbl_803C0D70.s129);
 if(arg0->f44){
 for(j=0;j<arg0->f48;j++){
 obj=(DelObj10 *)arg0->f44[j];
@@ -1045,7 +1072,7 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 M2C_UNK fn_8037D0E8(void *,s32);
 M2C_UNK fn_8000E67C(s32,s32);
 M2C_UNK fn_801B4B80(void *,void *);
-extern const u8 lbl_803C0D70[];
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
 u32 a,b;
 s32 offset;
 void *buf=0;
@@ -1083,7 +1110,7 @@ return 1;
 }
 }
 fail:
-fn_8000ED4C((const char*)lbl_803C0D70+0x159);
+fn_8000ED4C(lbl_803C0D70.s159);
 if(arg0->f38) {
 for(j=0;j<arg0->f3C;j++) {
 obj=(DelObj10 *)(((void **)arg0->f38)[j]);
@@ -1106,7 +1133,7 @@ void *fn_8037D2CC(s32,s32,s32);
 M2C_UNK fn_8037EEDC(s32,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern s32 lbl_8056FF98;
-extern const u8 lbl_803C0D70[];
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
 u32 a,b,size,i;
 s32 offset;
 u8 *end;
@@ -1144,7 +1171,7 @@ return 1;
 }
 }
 fail:
-fn_8000ED4C((const char*)lbl_803C0D70+0x18B);
+fn_8000ED4C(lbl_803C0D70.s18B);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
 if(((DelObj10 **)arg0->f24)[i]) { delete ((DelObj10 **)arg0->f24)[i]; ((DelObj10 **)arg0->f24)[i]=0; }
@@ -1155,7 +1182,7 @@ return 0;
 }
 s32 fn_8016E3B4(Obj80403590 *arg0, Obj803EC830 *arg1) {
 s32 *fn_800BE5A4(s32 *);
-extern const u8 lbl_803C0D70[];
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
 s32 offset;
 u32 end;
 u8 *p;
@@ -1181,7 +1208,7 @@ return 1;
 }
 }
 fail:
-fn_8000ED4C((const char*)lbl_803C0D70+0x1B7);
+fn_8000ED4C(lbl_803C0D70.s1B7);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
 DelObj10 *obj=((DelObj10 **)arg0->f24)[i];
@@ -1198,7 +1225,7 @@ void *fn_8037D2CC(s32,s32,s32);
 M2C_UNK fn_8037EEDC(s32,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern s32 lbl_8056FF98;
-extern const u8 lbl_803C0D70[];
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
 u32 a,b,size,i;
 s32 offset;
 u8 *end;
@@ -1234,7 +1261,7 @@ return 1;
 }
 }
 fail:
-fn_8000ED4C((const char*)lbl_803C0D70+0x1E3);
+fn_8000ED4C(lbl_803C0D70.s1E3);
 if(arg0->f38) {
 for(i=0;i<((u32)arg0->f34);i++){
 if(((DelObj4 **)arg0->f2C)[i]) { delete ((DelObj4 **)arg0->f2C)[i]; ((DelObj4 **)arg0->f2C)[i]=0; }
@@ -1246,7 +1273,7 @@ return 0;
 
 s32 fn_8016E764(Obj80403590 *arg0, Obj803EC830 *arg1) {
 s32 *fn_800BE5A4(s32 *);
-extern const u8 lbl_803C0D70[];
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
 s32 offset;
 u32 end;
 u8 *p;
@@ -1272,7 +1299,7 @@ return 1;
 }
 }
 fail:
-fn_8000ED4C((const char*)lbl_803C0D70+0x213);
+fn_8000ED4C(lbl_803C0D70.s213);
 if(arg0->f38){
 for(i=0;i<((u32)arg0->f34);i++){
 DelObj4 *obj=((DelObj4 **)arg0->f2C)[i];
@@ -1283,7 +1310,7 @@ if(arg0->f2C){fn_8000D82C(arg0->f2C); arg0->f2C=0;}
 return 0;
 }
 s32 fn_8016E8D0(Obj80403590 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
     DelObj10 *mem;
 
@@ -1300,7 +1327,7 @@ s32 fn_8016E8D0(Obj80403590 *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x243);
+    fn_8000ED4C(lbl_803C0D70.s243);
     if ((arg0->f6C) != 0) {
         delete ((DelObj10 *)arg0->f6C);
         arg0->f6C = 0;
@@ -1308,7 +1335,7 @@ s32 fn_8016E8D0(Obj80403590 *arg0, Obj803EC830 *arg1) {
     return 0;
 }
 s32 fn_8016E9B4(T_fn_8016E9B4_arg0 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
 
     if (arg1->f0 == 0x55434F47 && arg0->f6C != 0) {
@@ -1317,7 +1344,7 @@ s32 fn_8016E9B4(T_fn_8016E9B4_arg0 *arg0, Obj803EC830 *arg1) {
             return 1;
         }
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x275);
+    fn_8000ED4C(lbl_803C0D70.s275);
     if (arg0->f6C != 0) {
         delete arg0->f6C;
         arg0->f6C = 0;
@@ -1326,7 +1353,7 @@ s32 fn_8016E9B4(T_fn_8016E9B4_arg0 *arg0, Obj803EC830 *arg1) {
 }
 
 s32 fn_8016EA70(Obj80403590 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
     DelObj4 *mem;
 
@@ -1341,7 +1368,7 @@ s32 fn_8016EA70(Obj80403590 *arg0, Obj803EC830 *arg1) {
             return 1;
         }
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x2A7);
+    fn_8000ED4C(lbl_803C0D70.s2A7);
     if ((arg0->f70) != 0) {
         delete ((DelObj4 *)arg0->f70);
         arg0->f70 = 0;
@@ -1350,7 +1377,7 @@ s32 fn_8016EA70(Obj80403590 *arg0, Obj803EC830 *arg1) {
 }
 
 s32 fn_8016EB3C(T_fn_8016EB3C_arg0 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
 
     if (arg1->f0 == 0x55434F41 && arg0->f70 != 0) {
@@ -1358,7 +1385,7 @@ s32 fn_8016EB3C(T_fn_8016EB3C_arg0 *arg0, Obj803EC830 *arg1) {
         fn_8001FB40(arg0->f70, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0);
         return 1;
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x2DD);
+    fn_8000ED4C(lbl_803C0D70.s2DD);
     if (arg0->f70 != 0) {
         delete arg0->f70;
         arg0->f70 = 0;
@@ -1367,7 +1394,7 @@ s32 fn_8016EB3C(T_fn_8016EB3C_arg0 *arg0, Obj803EC830 *arg1) {
 }
 
 s32 fn_8016EBF0(Obj80403590 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
     DelObj4 *mem;
 
@@ -1382,7 +1409,7 @@ s32 fn_8016EBF0(Obj80403590 *arg0, Obj803EC830 *arg1) {
             return 1;
         }
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x313);
+    fn_8000ED4C(lbl_803C0D70.s313);
     if ((arg0->f74) != 0) {
         delete ((DelObj4 *)arg0->f74);
         arg0->f74 = 0;
@@ -1391,7 +1418,7 @@ s32 fn_8016EBF0(Obj80403590 *arg0, Obj803EC830 *arg1) {
 }
 
 s32 fn_8016ECBC(T_fn_8016ECBC_arg0 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
 
     if (arg1->f0 == 0x55435552 && arg0->f74 != 0) {
@@ -1399,7 +1426,7 @@ s32 fn_8016ECBC(T_fn_8016ECBC_arg0 *arg0, Obj803EC830 *arg1) {
         fn_8001FB40(arg0->f74, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0);
         return 1;
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x341);
+    fn_8000ED4C(lbl_803C0D70.s341);
     if (arg0->f74 != 0) {
         delete arg0->f74;
         arg0->f74 = 0;
@@ -1408,7 +1435,7 @@ s32 fn_8016ECBC(T_fn_8016ECBC_arg0 *arg0, Obj803EC830 *arg1) {
 }
 
 s32 fn_8016ED70(Obj80403590 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     void *fn_80370FFC(void *, void *, s32);
     void *fn_8036FC04(void *, void *, void *);
     u32 raw;
@@ -1467,7 +1494,7 @@ s32 fn_8016ED70(Obj80403590 *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x36F);
+    fn_8000ED4C(lbl_803C0D70.s36F);
     if (((VChild *)arg0->f7C) != NULL) {
         ((VChild *)arg0->f7C)->slot3();
         arg0->f7C = 0;
@@ -1480,7 +1507,7 @@ s32 fn_8016ED70(Obj80403590 *arg0, Obj803EC830 *arg1) {
 }
 
 s32 fn_8016EF98(Obj80403590 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
     DelObj10 *mem;
 
@@ -1497,7 +1524,7 @@ s32 fn_8016EF98(Obj80403590 *arg0, Obj803EC830 *arg1) {
             }
         }
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x3A1);
+    fn_8000ED4C(lbl_803C0D70.s3A1);
     if ((arg0->f78) != 0) {
         delete ((DelObj10 *)arg0->f78);
         arg0->f78 = 0;
@@ -1510,20 +1537,20 @@ typedef struct T8016F07C_e {
     u32 f68;
 } T8016F07C_e;
 s32 fn_8016F07C(S8016CFC0 *arg0, Obj803EC830 *arg1) {
-    extern const u8 lbl_803C0D70[];
+    extern const struct Pool_lbl_803C0D70 lbl_803C0D70;
     u32 raw;
 
     if (arg1->f0 == 0x41524D53 && arg0->f78 != 0) {
         raw = arg1->f8;
         if (fn_800AF6DC(arg0->f78, (u8 *)arg1 + ((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)), 0) != 0) {
             if (((T8016F07C_e *)arg0->f78)->f68 != 0xB) {
-                fn_8000ED4C((const char *)lbl_803C0D70 + 0x3C9, ((T8016F07C_e *)arg0->f78)->f68, 0xB);
+                fn_8000ED4C(lbl_803C0D70.s3C9, ((T8016F07C_e *)arg0->f78)->f68, 0xB);
             } else {
                 return 1;
             }
         }
     }
-    fn_8000ED4C((const char *)lbl_803C0D70 + 0x41B);
+    fn_8000ED4C(lbl_803C0D70.s41B);
     if (arg0->f78 != 0) {
         delete arg0->f78;
         arg0->f78 = 0;
@@ -1542,6 +1569,31 @@ extern const f32 lbl_805731E4 = 0.0f;
 extern const f32 lbl_805731E8 = 1.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const u8 lbl_803C0D70[1096] = "[Error][SLG][Garden] Fail resident memcpy.(max_size=%d, now_size=%d)\000[SLG][Garden] Success resident memcpy.(max_size=%d, now_size=%d)\000NonResident2\000Unit\000MassUnit\000[SLG][GDEN] Load garden information completed.\000[Error][SLG][Garden] Fail _solveGardenScript()\000[Error][SLG][Garden] Fail _solveUnitMdl()\000[Error][SLG][Garden] Fail _solveAiInformation()\000[Error][SLG][Garden] Fail _solveUnitInformation()\000[Error][SLG][Garden] Fail _solveUnitGro3R()\000[Error][SLG][Garden] Fail _solveUnitGro3N()\000[Error][SLG][Garden] Fail _solveUnitAcrobataR()\000[Error][SLG][Garden] Fail _solveUnitAcrobataN()\000[Error][SLG][Garden] Fail _solveUnitCommonGro3R()\000[Error][SLG][Garden] Fail _solveUnitCommonGro3N()\000[Error][SLG][Garden] Fail _solveUnitCommonAcrobataR()\000[Error][SLG][Garden] Fail _solveUnitCommonAcrobataN()\000[Error][SLG][Garden] Fail _solveUnitCursorR()\000[Error][SLG][Garden] Fail _solveUnitCursorN()\000[Error][SLG][Garden] Fail _solveUnitSimpleGauge()\000[Error][SLG][Garden] Fail _solveArmsR()\000[Error][SLG][Garden] Fail _solveArmsN() resource is insufficient.(Res=%d, Num=%d)\000[Error][SLG][Garden] Fail _solveArmsN()";
+extern const struct Pool_lbl_803C0D70 lbl_803C0D70 = {
+    "[Error][SLG][Garden] Fail resident memcpy.(max_size=%d, now_size=%d)",
+    "[SLG][Garden] Success resident memcpy.(max_size=%d, now_size=%d)",
+    "NonResident2",
+    "Unit",
+    "MassUnit",
+    "[SLG][GDEN] Load garden information completed.",
+    "[Error][SLG][Garden] Fail _solveGardenScript()",
+    "[Error][SLG][Garden] Fail _solveUnitMdl()",
+    "[Error][SLG][Garden] Fail _solveAiInformation()",
+    "[Error][SLG][Garden] Fail _solveUnitInformation()",
+    "[Error][SLG][Garden] Fail _solveUnitGro3R()",
+    "[Error][SLG][Garden] Fail _solveUnitGro3N()",
+    "[Error][SLG][Garden] Fail _solveUnitAcrobataR()",
+    "[Error][SLG][Garden] Fail _solveUnitAcrobataN()",
+    "[Error][SLG][Garden] Fail _solveUnitCommonGro3R()",
+    "[Error][SLG][Garden] Fail _solveUnitCommonGro3N()",
+    "[Error][SLG][Garden] Fail _solveUnitCommonAcrobataR()",
+    "[Error][SLG][Garden] Fail _solveUnitCommonAcrobataN()",
+    "[Error][SLG][Garden] Fail _solveUnitCursorR()",
+    "[Error][SLG][Garden] Fail _solveUnitCursorN()",
+    "[Error][SLG][Garden] Fail _solveUnitSimpleGauge()",
+    "[Error][SLG][Garden] Fail _solveArmsR()",
+    "[Error][SLG][Garden] Fail _solveArmsN() resource is insufficient.(Res=%d, Num=%d)",
+    "[Error][SLG][Garden] Fail _solveArmsN()\000\000\000\000\000"
+};
 
 } /* extern "C" */

@@ -102,8 +102,10 @@ typedef struct T_fn_800DD498_node T_fn_800DD498_node;
     u32 f4;
 struct Obj803ED904_f54 { Obj803ED904_f54_MEMBERS };
 #define T_lbl_8043B210_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44;
+    u32 f0; /* frame count */ \
+    u8 p4[0x40]; \
+    f32 f44; /* frame time */ \
+    u8 p48[0x18];
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
 #define T_fn_800DD168_node_MEMBERS \
     u8 p0[0x14]; \
@@ -212,7 +214,7 @@ struct VSlot10Arg {
 T_fn_800DD168_node *fn_800D85C8(void *, s32);
 T_fn_800DD168_node *fn_800D861C(void *, s32);
 
-extern M2C_UNK lbl_8043B210[24];
+extern T_lbl_8043B210 lbl_8043B210;
 
 struct StateObj34 {
     u8 pad[0x34];
@@ -1321,9 +1323,9 @@ void fn_800DF4FC(Obj803EDAB0 *arg0) {
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
     void fn_800DE5B0(Obj803EDAB0 *);
-    extern M2C_UNK lbl_8043B210[24];
+    extern T_lbl_8043B210 lbl_8043B210;
 
-    fn_800D7EF0(arg0, lbl_8043B210, (f32) (u32) lbl_8043B210[0] * ((T_lbl_8043B210 *)lbl_8043B210)->f44);
+    fn_800D7EF0(arg0, &lbl_8043B210, (f32) lbl_8043B210.f0 * lbl_8043B210.f44);
     fn_800D7F0C(arg0);
     fn_800DE5B0(arg0);
 }

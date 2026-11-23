@@ -1,6 +1,8 @@
 /* Functions from 0x8013843C to 0x801391B0, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
+#include "local/offsetof.h"
 #include "common.h"
 #include "cls/GameGlobals.h"
+#include "cls/S801CBC9C.h"
 #include "cls/Obj804013B8.h"
 #include "cls/Obj80406E20.h"
 #include "cls/Obj80406F80.h"
@@ -362,12 +364,12 @@ void fn_801386A0(Obj8040000C *arg0) {
     s32 fn_801B4334(s32, s32);
     M2C_UNK fn_801B3A84(s32, s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
-    s32 temp_r3;
+    S801CBC9C *temp_r3;
     u32 count;
     s32 scaled;
 
-    temp_r3 = fn_801B4334((long)arg0, 0x2710);
-    if (temp_r3 != 0) {
+    temp_r3 = (S801CBC9C *)fn_801B4334((long)arg0, 0x2710);
+    if (temp_r3 != NULL) {
         if (arg0->fAC & 1) {
             fn_801B3A84((long)arg0, 0x2710);
         } else {
@@ -377,8 +379,8 @@ void fn_801386A0(Obj8040000C *arg0) {
                     count = 3;
                 }
                 scaled = count * 2;
-                fn_8001B480(temp_r3 + 0x14, 0x3E8, 0x64, scaled);
-                fn_8001B480(temp_r3 + 0x14, 0x3EA, 0x64, scaled);
+                fn_8001B480((s32)temp_r3->f14, 0x3E8, 0x64, scaled);
+                fn_8001B480((s32)temp_r3->f14, 0x3EA, 0x64, scaled);
             }
         }
     }
@@ -532,7 +534,7 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
     extern s32 lbl_8056FF6C;
     extern T_lbl_8056FF68 *lbl_8056FF68;
     Obj80406E20V *obj;
-    s32 ret;
+    S801CBC9C *ret;
     s32 count;
     s32 len;
 
@@ -543,11 +545,11 @@ extern "C" void *fn_80138B60(Obj803FFF8C *arg0, void *arg1, s32 arg2) {
     arg0->f38_f = lbl_80572D58;
     obj = (Obj80406E20V *)arg0->f2C;
     count = obj->f9C;
-    ret = fn_801B4334((s32) obj, 0x2710);
-    if (ret != 0 && count != 0) {
+    ret = (S801CBC9C *)fn_801B4334((s32) obj, 0x2710);
+    if (ret != NULL && count != 0) {
         len = count * 2 - 1;
-        fn_8001B480((void *) (ret + 0x14), 0x3E8, 0x64, len);
-        fn_8001B480((void *) (ret + 0x14), 0x3EA, 0x64, len);
+        fn_8001B480(ret->f14, 0x3E8, 0x64, len);
+        fn_8001B480(ret->f14, 0x3EA, 0x64, len);
     }
     if ((u32) count == 3) {
         if (lbl_8056FF6C == 0) {
@@ -608,12 +610,12 @@ extern "C" void fn_80138DA8(Obj803FFF8C *arg0) {
     extern const f32 lbl_80572D74;
     f32 dt;
     s32 flag;
-    void *t;
+    S801CBC9C *t;
 
     switch (arg0->f34) {
     case 0:
         fn_801A5B18(arg0->f2C, 6, 0, 0, 1, lbl_80572D58);
-        fn_801BFED8(arg0->f2C, ((Obj80406808 *)arg0->f2C)->f7E);
+        fn_801BFED8(arg0->f2C, arg0->f2C_a->f7E);
         arg0->f34++;
         arg0->f38_f = lbl_80572D58;
     case 1:
@@ -621,9 +623,9 @@ extern "C" void fn_80138DA8(Obj803FFF8C *arg0) {
             if (!lbl_8056FF40 || !fn_80188764()) flag = 0;
             else flag = (lbl_8056FF40->f80 & 0x200020) != 0;
             if (flag) {
-                t = (void *) fn_801B4334((s32) arg0->f2C, 0x2710);
-                fn_8001B480((u8 *) t + 0x14, 0x3E8, 0x64, ((Obj80406808 *)arg0->f2C)->f9C * 2);
-                fn_8001B480((u8 *) t + 0x14, 0x3EA, 0x64, ((Obj80406808 *)arg0->f2C)->f9C * 2);
+                t = (S801CBC9C *) fn_801B4334((s32) arg0->f2C, 0x2710);
+                fn_8001B480(t->f14, 0x3E8, 0x64, arg0->f2C_a->f9C * 2);
+                fn_8001B480(t->f14, 0x3EA, 0x64, arg0->f2C_a->f9C * 2);
                 arg0->f34++;
                 break;
             }
@@ -724,15 +726,15 @@ void *fn_801390AC(Obj80406F80 *arg0, s32 arg1) {
 }
 void fn_80139118(s32 arg0, s32 arg1) {
     M2C_UNK fn_80138FC4(Obj80406E20 *, s32);
-    fn_80138FC4((Obj80406E20 *)(arg0 - 0x34), arg1);
+    fn_80138FC4((Obj80406E20 *)(arg0 - offsetof(Obj80406E20, f34)), arg1);
 }
 void fn_80139120(s32 arg0, s32 arg1) {
     void fn_80138630(Obj8040000C *, s32);
-    fn_80138630((Obj8040000C *)(arg0 - 0x34), arg1);
+    fn_80138630((Obj8040000C *)(arg0 - offsetof(Obj8040000C, f34)), arg1);
 }
 void fn_80139128(s32 arg0, s32 arg1) {
     M2C_UNK fn_8013903C(Obj80406F80 *, s32);
-    fn_8013903C((Obj80406F80 *)(arg0 - 0x34), arg1);
+    fn_8013903C((Obj80406F80 *)(arg0 - offsetof(Obj80406F80, f34)), arg1);
 }
 
 void fn_80139130(s32 arg0) {
@@ -742,7 +744,7 @@ void fn_80139130(s32 arg0) {
 
 void fn_80139138(s32 arg0, s32 arg1) {
     void *fn_801390AC(Obj80406F80 *, s32);
-    fn_801390AC((Obj80406F80 *)((char *)arg0 - 0x34), arg1);
+    fn_801390AC((Obj80406F80 *)((char *)arg0 - offsetof(Obj80406F80, f34)), arg1);
 }
 
 void fn_80139140(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

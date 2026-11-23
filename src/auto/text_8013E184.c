@@ -1,6 +1,7 @@
 /* Functions from 0x8013E184 to 0x8013E738, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/Obj803EC3F8.h"
+#include "cls/GameGlobals.h"
 #include "cls/Obj80406E20.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803EC3F8: first parameter of what S_SelValue8013AC4C_8013E184.f21C points to (struct conversion, step 5), what T_Obj80400BA8_4C.f21C points to (struct conversion, step 5) */
@@ -274,13 +275,6 @@ typedef struct Obj80400BFC {
     s32 f2F60;
 } Obj80400BFC;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8013E3CC_entry T_fn_8013E3CC_entry;
-#define T_fn_8013E3CC_entry_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_fn_8013E3CC_entry { T_fn_8013E3CC_entry_MEMBERS };
 
 extern void *lbl_80400BA8[];
 extern void *lbl_80400BFC[];
@@ -290,7 +284,7 @@ s32 fn_8019F2E8(s32, s32, s32);
 /* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
    tables of fn_8012233C and fn_80128778 are built of these. */
 
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -442,26 +436,26 @@ void fn_8013E3C8(void) {
 void fn_8013E3CC(Obj80400BA8 *arg0) {
 M2C_UNK fn_8039EBA4(void *); M2C_UNK fn_8039E270(void *,void *); M2C_UNK fn_801B2D98(s32,s32,s32);
 M2C_UNK fn_8019F2E8();
-T_fn_8013E3CC_entry *entry; Obj803EC3F8 *obj; T_Obj80400BA8_4C *owner; u32 index; s32 part; u8 matrix[0x30];
+union { Obj803EC3F8_entry *e; Obj803EC3F8_rec *r; void *p; } entry; Obj803EC3F8 *obj; T_Obj80400BA8_4C *owner; u32 index; s32 part; u8 matrix[0x30];
 fn_803ABC68(arg0);
 if(arg0->f78==0){
 owner=arg0->f4C; part=arg0->f74%4;
-if(!owner->f21C) entry=0;
+if(!owner->f21C) entry.p=0;
 else{
 index=fn_801B2D10(owner,0x43);
 obj=owner->f21C;
-if(index>=obj->f18->f8) entry=0;
-else entry=(T_fn_8013E3CC_entry *)(&obj->f1C[index]);
-if(entry){if((u8)part>=entry->f9) entry=0;
-else entry=(T_fn_8013E3CC_entry *)((u8*)entry->f4+(u8)part*12);}else entry=0;
+if(index>=obj->f18->f8) entry.p=0;
+else entry.e=&obj->f1C[index];
+if(entry.p){if((u8)part>=entry.e->f9) entry.p=0;
+else entry.r=&entry.e->f4_p[(u8)part];}else entry.p=0;
 }
-if(entry){
-owner=fn_801B3700(arg0->f4C,(s32)entry,20000,0);
+if(entry.p){
+owner=fn_801B3700(arg0->f4C,(s32)entry.p,20000,0);
 if(owner){
 fn_8039EBA4(matrix); owner->f144=0;
 fn_8039E270(owner->f114,matrix); owner->fE8|=2;
 arg0->f78=1;
-part=fn_8019F2E8(lbl_8056FFBC+0x64,0x44C,0);
+part=fn_8019F2E8((s32)&lbl_8056FFBC->f64_s,0x44C,0);
 if(part) switch(arg0->f74){
 case 0: fn_801B2D98(part,29,1); arg0->f4C->fB0|=4; break;
 case 1: fn_801B2D98(part,31,1); arg0->f4C->fB0|=4; break;

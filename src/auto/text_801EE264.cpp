@@ -10,7 +10,8 @@ extern "C" {
     s32 f34; \
     u8 p38[0x8]; \
     u8 *f40; \
-    s32 f44;
+    s32 f44; \
+    u8 f48[0x8]; /* the script value root */
 typedef struct S801EE7A8 { S801EE7A8_MEMBERS } S801EE7A8;
 /* Obj80408A00: vtable lbl_80408A00 (auto/text_801EE264.c); ctor/dtor fn_801EE264, fn_801EE31C; alloc size 0x68 */
 typedef struct Obj80408A00 {
@@ -47,7 +48,8 @@ struct Obj80408A00_f38 { Obj80408A00_f38_MEMBERS };
 struct Obj80408A00_f3C { Obj80408A00_f3C_MEMBERS };
 #define T_fn_801EE7A8_p_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    char fC[4]; /* the text */
 struct T_fn_801EE7A8_p { T_fn_801EE7A8_p_MEMBERS };
 
 extern StrPool_803C6B18 lbl_803C6B18;
@@ -196,7 +198,7 @@ void fn_801EE3FC(Obj80408A00 *arg0) {
  strncpy(path,fn_800119B4()->fC,256);
  end=strlen((char*)fn_800119B4()->fC);
  buf=path;
- if((s32)M2C_FIELD(end+(s32)buf,u8*,-1)!='\\') strcat(buf,lbl_803C6B18.s0);
+ if((s32)((u8*)(end+(s32)buf))[-1]!='\\') strcat(buf,lbl_803C6B18.s0);
  strcat(path,(void*)lbl_80408988[arg0->f44]);
  handle=fn_8000D848(path,2); size=fn_8000D860(handle);
  p=(Obj803EC2F0 *)fn_8001167C(size,0); arg0->f64=(s32)p;
@@ -271,7 +273,7 @@ fn_803AD26C(&root); fn_803AD26C(&year); fn_803AD26C(&month); fn_803AD26C(&item);
 y=arg2/100;
 arg2=arg2%100;
 if(arg2>=90)arg2=90;
-t1.v=fn_803AD5E0((s32)arg0+0x48,0); root=t1;
+t1.v=fn_803AD5E0((s32)arg0->f48,0); root=t1;
 t2.v=fn_803AD5E0((s32)&root,0); year=t2;
 n=0;
 while(t4.v=fn_803ADAB8(&year.v,lbl_803C6B18.s78), y!=t4.i.lo){
@@ -560,13 +562,13 @@ void *ref;
 T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
 s32 key;
 key=(s32)(lbl_803C6B18.s109);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f54;
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f54;
 key=(s32)(lbl_803C6B18.s113);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f58;
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f58;
 key=(s32)(lbl_803C6B18.s11E);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f5C;
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f5C;
 key=(s32)(lbl_803C6B18.s12B);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) return arg0->f60;
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) return arg0->f60;
 if (!(void*)arg0->f40) return 0;
 if(p) p->f8 += 1;
 ref=p;
@@ -600,13 +602,13 @@ void *ref;
 T_fn_801EE7A8_p *p = (T_fn_801EE7A8_p *)(*arg1);
 s32 key;
 key=(s32)(lbl_803C6B18.s109);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f54>100) arg0->f54=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f54>100) arg0->f54=100; return; }
 key=(s32)(lbl_803C6B18.s113);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f58>100) arg0->f58=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f58>100) arg0->f58=100; return; }
 key=(s32)(lbl_803C6B18.s11E);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f5C>100) arg0->f5C=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f5C>100) arg0->f5C=100; return; }
 key=(s32)(lbl_803C6B18.s12B);
-if (StringEquals(p ? (s32)((u8*)p+12) : (s32)lbl_8056FC10, key)) { if (++arg0->f60>100) arg0->f60=100; return; }
+if (StringEquals(p ? (s32)p->fC : (s32)lbl_8056FC10, key)) { if (++arg0->f60>100) arg0->f60=100; return; }
 if(p) p->f8 += 1;
 ref=p;
 t1.v=fn_801EFA84(arg0,&ref);

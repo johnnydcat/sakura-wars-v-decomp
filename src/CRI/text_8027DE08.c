@@ -393,8 +393,9 @@ void fn_8027E758(S8027E758 *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_8027E764(void *arg0, CriInfo64 *arg1) {
  s32 SFLIB_SetErr(s32,s32);
+ SFD_OBJ *obj = arg0;
  if(SFLIB_CheckHn(arg0)!=0) return SFLIB_SetErr(0,0xFF000114);
- *arg1 = *(CriInfo64 *)((u8 *)arg0+0x91C);
+ *arg1 = *(CriInfo64 *)&obj->x91C;
  return 0;
 }
 

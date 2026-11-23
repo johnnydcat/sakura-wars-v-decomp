@@ -15,11 +15,12 @@ typedef struct {
     s32 type;
 } Variant;
 /* S8017A400: first parameter of fn_8017A400, fn_8017A58C, fn_8017A6C4, fn_8017A7F4, fn_8017A944, fn_8017AB40, fn_8017AC78, fn_8017AD40, fn_8017AEE4, fn_8017AFD8, fn_8017B098, fn_8017B1C0, fn_8017B274, fn_8017B38C, fn_8017B444, fn_8017B4F8, fn_8017B6CC, fn_8017B828, fn_8017B9E4, fn_8017BB14, fn_8017BBC8 (merged: same object) */
+typedef struct StrRep8017A33C { s32 f0; s32 f4; s32 f8; char fC[4]; } StrRep8017A33C;
 typedef struct S8017A400 {
     u8 p0[0x10];
     s32 f10;
     union { s32 f14; f32 f14_f; };
-    void *f18;
+    union { void *f18; struct StrRep8017A33C *f18_rep; /* the name (a string rep: text at +0xC) */ };
     u8 p1C[0x8];
     s32 f24;
     union { s32 f28; f32 f28_f; };
@@ -410,7 +411,7 @@ param=lbl_8056FF88?lbl_8056FF88->f9C:NULL;
 if(arg0->f24!=2) name=lbl_8056ED60;
 else {
 name=arg0->f18;
-if(name) name=(u8 *)name+0xC; else name=lbl_8056FC10;
+if(name) name=arg0->f18_rep->fC; else name=lbl_8056FC10;
 }
 fn_801A16F8(param,2,name);
 arg0->f2D4|=1;
@@ -1011,9 +1012,10 @@ void *fn_8017BDD8(void) {
 void *fn_8017BDE4(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_8000D810(void *);
+    struct { void *f0; u8 f4[4]; /* a member object */ } *self = arg0;
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *)arg0 + 4, 0);
+        fn_8019A2F0(self->f4, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }

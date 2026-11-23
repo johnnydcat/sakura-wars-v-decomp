@@ -163,7 +163,11 @@ extern const f32 lbl_805746C8[2] = {
     103.0f, 391.0f
 };  /* 0x805746C8 size 0x8 */
 
-extern void *lbl_80409FA0[];
+struct PmfClass_UnkVec3;
+typedef void (PmfClass_UnkVec3::*UnkVec3)(); /* {0, -1, fn}: a pointer to member function */
+/* CmdEntry_801FF814: one row of the command table lbl_80409FA0 (id, name, handler; the handlers are set by the static initialiser) */
+typedef struct CmdEntry_801FF814 { u32 id; const char *name; UnkVec3 v; } CmdEntry_801FF814;
+extern CmdEntry_801FF814 lbl_80409FA0[];
 extern void *lbl_8040A078[];
 extern void *lbl_8040A0B8[];
 extern void *lbl_8040A0C4[];
@@ -220,7 +224,7 @@ extern void fn_803ABC88();
 extern u8 lbl_803C9000[];
 extern u8 lbl_803C900C[];
 extern u8 lbl_803C9018[];
-void *lbl_80409FA0[0x28] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021000, (void *)"face", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021001, (void *)"faceoff", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021002, (void *)&lbl_803C9000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021003, (void *)&lbl_803C900C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10021004, (void *)&lbl_803C9018, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
+CmdEntry_801FF814 lbl_80409FA0[8] = { { 0x00000001, "start" }, { 0x00000002, "stop" }, { 0x10021000, "face" }, { 0x10021001, "faceoff" }, { 0x10021002, (const char *)&lbl_803C9000 }, { 0x10021003, (const char *)&lbl_803C900C }, { 0x10021004, (const char *)&lbl_803C9018 }, { 0x00000000, "" } };
 void *fn_801FF814(Obj8040A078 *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     void fn_801FF8D8(Obj8040A078 *);
@@ -229,7 +233,7 @@ void *fn_801FF814(Obj8040A078 *arg0, M2C_UNK arg1) {
     fn_80093C3C(arg0, arg1, 0x1002);
     arg0->f10 = ((M2C_UNK *)lbl_8040A078);
     fn_801FF8D8(arg0);
-    fn_8009518C(arg0, ((M2C_UNK *)lbl_80409FA0));
+    fn_8009518C(arg0, lbl_80409FA0);
     return arg0;
 }
 
@@ -679,13 +683,16 @@ f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 void fn_80362998(s32, s32);
 void fn_80362420(void *, s32, s32, s32);
+/* Tri_801FF814: one triangle of the vertex buffer fn_80200490 fills (position, texture coordinates, colour per vertex) */
+typedef struct Vtx_801FF814 { f32 x; f32 y; f32 z; f32 u; f32 v; u32 color; } Vtx_801FF814;
+typedef struct Tri_801FF814 { Vtx_801FF814 v[3]; } Tri_801FF814;
 void fn_80200490(Obj8040A078 *arg0, T_fn_80200490_arg1 *arg1)
 {
   s32 angle;
   s32 next;
   s32 color;
-  f32 *base;
-  f32 *p;
+  Tri_801FF814 *base;
+  Tri_801FF814 *p;
   s32 i;
   s32 alpha;
   struct {const f32 *p;} center;
@@ -706,7 +713,7 @@ void fn_80200490(Obj8040A078 *arg0, T_fn_80200490_arg1 *arg1)
     if (alpha)
     {
       center.p = lbl_805746C8;
-      base = (f32 *)__alloca(0x900);
+      base = (Tri_801FF814 *)__alloca(0x900);
       color = (alpha << 24) | 0xFFFFFF;
       cy = center.p[1];
       cx = center.p[0];
@@ -719,31 +726,31 @@ void fn_80200490(Obj8040A078 *arg0, T_fn_80200490_arg1 *arg1)
       angle = 0;
       do
       {
-        p[0] = cx;
-        p[1] = cy;
-        p[2] = z;
+        p->v[0].x = cx;
+        p->v[0].y = cy;
+        p->v[0].z = z;
         y = (radius * fn_8039DFA8(angle)) + cy;
-        p[6] = (radius * fn_8039DFF4(angle)) + cx;
+        p->v[1].x = (radius * fn_8039DFF4(angle)) + cx;
         next = (i + 1) << 11;
-        p[7] = y;
-        p[8] = z;
+        p->v[1].y = y;
+        p->v[1].z = z;
         y = (radius * fn_8039DFA8(next)) + cy;
         x = (radius * fn_8039DFF4(next)) + cx;
-        p[12] = x;
-        p[13] = y;
-        p[14] = z;
-        p[3] = p[0] / width;
-        p[4] = p[1] / height;
-        ((u32 *) p)[5] = color;
-        p[9] = p[6] / width;
-        p[10] = p[7] / height;
-        ((u32 *) p)[11] = color;
-        p[15] = x / width;
-        p[16] = y / height;
-        ((u32 *) p)[17] = color;
+        p->v[2].x = x;
+        p->v[2].y = y;
+        p->v[2].z = z;
+        p->v[0].u = p->v[0].x / width;
+        p->v[0].v = p->v[0].y / height;
+        p->v[0].color = color;
+        p->v[1].u = p->v[1].x / width;
+        p->v[1].v = p->v[1].y / height;
+        p->v[1].color = color;
+        p->v[2].u = x / width;
+        p->v[2].v = y / height;
+        p->v[2].color = color;
         ++i;
         angle += 0x800;
-        p += 18;
+        p++;
       }
       while (i < 32);
       fn_80362998(lbl_805709A0, arg0->fA8);
@@ -758,25 +765,18 @@ void fn_802006A8(T_fn_80200490_arg1 *arg0, Obj8040A078 *arg1) {
 
 /* ---- the file's static initialiser (was auto/text_802006B8.c) ---- */
 
-struct PmfClass_UnkVec3;
-typedef void (PmfClass_UnkVec3::*UnkVec3)(); /* {0, -1, fn}: a pointer to member function */
-
-typedef struct UnkEntry80409FA0 {
-    u8 pad0[8];
-    UnkVec3 v;
-} UnkEntry80409FA0;
 
 extern UnkVec3 lbl_803C9750;
 
 void fn_802006B8(void) {
-((UnkEntry80409FA0 *)lbl_80409FA0)[0].v = (*(UnkVec3 *)lbl_8040A0B8);
-((UnkEntry80409FA0 *)lbl_80409FA0)[1].v = (*(UnkVec3 *)lbl_8040A0C4);
-((UnkEntry80409FA0 *)lbl_80409FA0)[2].v = (*(UnkVec3 *)lbl_8040A0D0);
-((UnkEntry80409FA0 *)lbl_80409FA0)[3].v = (*(UnkVec3 *)lbl_8040A0DC);
-((UnkEntry80409FA0 *)lbl_80409FA0)[4].v = (*(UnkVec3 *)lbl_8040A0E8);
-((UnkEntry80409FA0 *)lbl_80409FA0)[5].v = (*(UnkVec3 *)lbl_8040A0F4);
-((UnkEntry80409FA0 *)lbl_80409FA0)[6].v = (*(UnkVec3 *)lbl_8040A100);
-((UnkEntry80409FA0 *)lbl_80409FA0)[7].v = lbl_803C9750;
+lbl_80409FA0[0].v = (*(UnkVec3 *)lbl_8040A0B8);
+lbl_80409FA0[1].v = (*(UnkVec3 *)lbl_8040A0C4);
+lbl_80409FA0[2].v = (*(UnkVec3 *)lbl_8040A0D0);
+lbl_80409FA0[3].v = (*(UnkVec3 *)lbl_8040A0DC);
+lbl_80409FA0[4].v = (*(UnkVec3 *)lbl_8040A0E8);
+lbl_80409FA0[5].v = (*(UnkVec3 *)lbl_8040A0F4);
+lbl_80409FA0[6].v = (*(UnkVec3 *)lbl_8040A100);
+lbl_80409FA0[7].v = lbl_803C9750;
 }
 
 #pragma force_active on

@@ -15,9 +15,9 @@ typedef struct S_fn_80116B9C_arg0 {
 /* Obj803FCA08: vtable lbl_803FCA08 (auto/text_80115F28.c); ctor/dtor fn_80116658; alloc size 0xB8 */
 #define Obj803FCA08_MEMBERS \
     u8 p0[0x10]; \
-    u8 *f10; \
+    void **f10; \
     u8 p14[0x20]; \
-    u8 *f34; \
+    void **f34; \
     u8 p38[0x14]; \
     struct Obj803FCA08_f4C *f4C; \
     u8 p50[0x38]; \
@@ -40,7 +40,9 @@ typedef struct T_fn_80116A08_p T_fn_80116A08_p;
     f32 fC0; \
     f32 fC4; \
     f32 fC8; \
-    u8 pCC[0x150]; \
+    u8 pCC[0xB8]; \
+    void *f184; \
+    u8 p188[0x94]; \
     struct Obj803EC3F8 *f21C; \
     u8 p220[0x24C]; \
     struct Obj803FCA08_f4C_f46C *f46C;
@@ -48,7 +50,8 @@ struct Obj803FCA08_f4C { Obj803FCA08_f4C_MEMBERS };
 #define T_lbl_8056FFBC_MEMBERS \
     u8 p0[0x10]; \
     s32 f10; \
-    u8 p14[0x54]; \
+    u8 p14[0x50]; \
+    u8 f64[0x4]; /* the stage actor manager (embedded) */ \
     void *f68; \
     u8 p6C[0xB44]; \
     s32 fBB0; \
@@ -163,8 +166,8 @@ M2C_UNK fn_8011641C(Obj803FCA68 *);
 
 s32 id; Obj803FCA68_80115F28 *obj = (Obj803FCA68_80115F28 *)arg0;
 fn_801A3E10(arg0);
-arg0->f10=((u8 *)lbl_803FCA68);
-arg0->f34=((u8 *)lbl_803FCA68)+0x38;
+arg0->f10=lbl_803FCA68;
+arg0->f34=&lbl_803FCA68[14];
 fn_801C1B48(arg0,((u8 *)lbl_803FCA68));
 id=arg0->f94;
 arg0->f4CC=-1;
@@ -205,7 +208,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 s32 old,value,allocated;u32 index;Obj803EC3F8 *table; Obj803EC3F8_entry *entry; S801B3040 *result; S801B3040 *result9;
 if(arg0->f4&0x40000000)return 0;
 old=arg0->f4CC;
-if(arg0->f8C->f4==arg0 && ((T_lbl_8056FFBC *)((void*)lbl_8056FFBC))->f10!=2) {
+if(arg0->f8C->f4==arg0 && lbl_8056FFBC->f10!=2) {
 if((u32)(arg1-3)<=3U || arg1==9 || arg1==14)arg0->f4CC=0x182b8;
 else arg0->f4CC=-1;
 }else arg0->f4CC=-1;
@@ -249,7 +252,7 @@ void fn_80116300(Obj803FCA68 *arg0) {
     fn_803ABC68();
     if (!(arg0->f4 & 0x40000000)) {
         fn_8011641C(arg0);
-        if (fn_8019F2E8((s32)lbl_8056FFBC + 0x64, arg0->f4D0 + 0xFA6, 0) != 0) {
+        if (fn_8019F2E8((s32)&lbl_8056FFBC->f64, arg0->f4D0 + 0xFA6, 0) != 0) {
             arg0->f48 = 2;
             arg0->fAC |= 0x200;
             arg0->f54 &= 0xFFFFDFFF;
@@ -418,17 +421,13 @@ void *fn_80116658(void *arg0) {
     M2C_UNK fn_8039E270(void *, void *);
     M2C_UNK fn_8039E28C(void *); Obj803FCA08 *obj = (Obj803FCA08 *)arg0;
     
-    struct {
-        u8 pad[0x88];
-        s32 unk88;
-    } *self = arg0;
 
     fn_8018C9F0();
-    obj->f10 = ((u8 *)lbl_803FCA08);
-    obj->f34 = ((u8 *)lbl_803FCA08) + 0x38;
-    fn_8039E28C(&self->unk88);
-    if (((Obj80406808 *)(obj)->f4C)->f184 != NULL) {
-        fn_8039E270(&self->unk88, ((Obj80406808 *)(obj)->f4C)->f184);
+    obj->f10 = lbl_803FCA08;
+    obj->f34 = &lbl_803FCA08[14];
+    fn_8039E28C(obj->f88);
+    if (obj->f4C->f184 != NULL) {
+        fn_8039E270(obj->f88, obj->f4C->f184);
     }
     return arg0;
 }

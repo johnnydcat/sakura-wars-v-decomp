@@ -121,7 +121,7 @@ s32 fn_80289DCC(u8 *arg0, void *arg1) {
     return rec->len;
 }
 
-s32 fn_80289F34(S80289F34 *arg0, s32 arg1, s32 arg2, IsoDirList *arg3, s32 arg4) {
+s32 fn_80289F34(S80289F34 *arg0, u8 *arg1, s32 arg2, IsoDirList *arg3, s32 arg4) {
  s32 strcmp(const s8*,s32);
  void fn_80249918(void*,s32,void*);
  s32 RFMAI_ReadWG(void*,s32,s32,s32*);
@@ -159,7 +159,7 @@ s32 fn_80289F34(S80289F34 *arg0, s32 arg1, s32 arg2, IsoDirList *arg3, s32 arg4)
  }
  arg3->sector=arg2;
  fn_80249918(arg3->name,9,arg0->f16);
- count=0;capacity=arg3->capacity;cur=(u8*)arg1;entry=arg3->entries;
+ count=0;capacity=arg3->capacity;cur=arg1;entry=arg3->entries;
  while(remaining>0) {
  blocks=2;
  if((s32)(((u32)remaining+2047)>>11)<2) blocks=((u32)remaining+2047)>>11;
@@ -170,14 +170,14 @@ s32 fn_80289F34(S80289F34 *arg0, s32 arg1, s32 arg2, IsoDirList *arg3, s32 arg4)
  return result;
  }
  fn_802900A0((s32)arg0,(s32)arg1,result,arg2);
- bytes=blocks<<11;cur=(u8*)arg1;end=(u8*)arg1+bytes;
+ bytes=blocks<<11;cur=arg1;end=arg1+bytes;
  while(count<capacity) {
  s64 avail;
  len=fn_80289DCC(cur,entry);
  if(len<=0) {
  if(len!=-1) break;
- {u32 offset=((cur-(u8*)arg1)&~2047)+2048;
- cur=(u8*)arg1+offset;
+ {u32 offset=((cur-arg1)&~2047)+2048;
+ cur=arg1+offset;
  if(cur>=end) break;
  avail=remaining-(s64)offset;
  if(avail<=0) break;
@@ -194,13 +194,13 @@ s32 fn_80289F34(S80289F34 *arg0, s32 arg1, s32 arg2, IsoDirList *arg3, s32 arg4)
  arg3->count=count;
  if(count==capacity && remaining!=0) {
  if(remaining!=2048) {arg3->sector=0;return -109;}
- if(cur<(u8*)arg1+2048 && *(s8*)cur!=0) {arg3->sector=0;return -109;}
+ if(cur<arg1+2048 && *(s8*)cur!=0) {arg3->sector=0;return -109;}
  }
  return 0;
 }
 
 s32 fn_8028A230(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_80289F34(S80289F34 *, s32, s32, IsoDirList *, s32);
+    s32 fn_80289F34(S80289F34 *, u8 *, s32, IsoDirList *, s32);
     s32 RFPFS_PfsLock();
     void fn_80291C14(void);
     s32 temp_r31;
@@ -211,7 +211,7 @@ s32 fn_8028A230(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_80291C14();
         return temp_r3;
     }
-    temp_r31 = fn_80289F34((S80289F34 *)(arg0), arg1, arg2, (IsoDirList *)(arg3), arg4);
+    temp_r31 = fn_80289F34((S80289F34 *)(arg0), (u8 *)arg1, arg2, (IsoDirList *)(arg3), arg4);
     fn_80291C14();
     return temp_r31;
 }
@@ -476,7 +476,7 @@ s32 fn_8028A7C8(s32 arg0, s32 arg1, T_fn_8028A7C8_arg2 *arg2) {
     return fn_8028A3D0(arg0, arg1, arg2);
 }
 
-s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
+s32 fn_8028A7F0(s32 arg0, u8 *arg1, s32 sector, s32 limit, s32 arg4) {
     extern RofsDirStrings lbl_803D2880;
     s32 RFMAI_ReadWG(void *, s32, s32, s32 *);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -492,7 +492,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     s32 n;
     s32 ret;
 
-    end = (u8 *)arg1 + 0x800;
+    end = arg1 + 0x800;
     cur = end;
     arg4++;
     parent = 1;
@@ -503,13 +503,13 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
         ent = (IsoPathRec *)cur;
         if (cur >= end || cur + (*cur + *cur % 2 + 8) >= end) {
             n = end - cur;
-            memcpy((u8 *)arg1 - n, cur, n);
-            cur = (u8 *)arg1 - n;
+            memcpy(arg1 - n, cur, n);
+            cur = arg1 - n;
             ret = RFMAI_ReadWG((void *)arg0, sector, 1, (s32 *)arg1);
             if (ret != 1) {
                 return fn_8028FD98(lbl_803D2880.file, 0x334, lbl_803D2880.readWG, 0, ret);
             }
-            fn_802900A0(arg0, arg1, ret, sector);
+            fn_802900A0(arg0, (s32)arg1, ret, sector);
             sector++;
             ent = (IsoPathRec *)cur;
         }
@@ -535,7 +535,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
 }
 
 s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_8028A7F0(s32, s32, s32, s32, s32);
+    s32 fn_8028A7F0(s32, u8 *, s32, s32, s32);
     s32 RFPFS_PfsLock();
     void fn_80291C14(void);
     s32 temp_r31;
@@ -546,7 +546,7 @@ s32 fn_8028AA5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_80291C14();
         return temp_r3;
     }
-    temp_r31 = fn_8028A7F0(arg0, arg1, arg2, arg3, arg4);
+    temp_r31 = fn_8028A7F0(arg0, (u8 *)arg1, arg2, arg3, arg4);
     fn_80291C14();
     return temp_r31;
 }

@@ -93,7 +93,9 @@ typedef struct T_fn_801B3B30_prev {
     s32 fE8; \
     s32 fEC; \
     u8 pF0[0x4]; \
-    struct T_fn_801B3F7C_p *fF4;
+    struct T_fn_801B3F7C_p *fF4; \
+    u8 pF8[0x1C]; \
+    f32 f114[3][4]; /* placement matrix */
 struct T_fn_801B3F7C_p { T_fn_801B3F7C_p_MEMBERS };
 #define T_fn_801B4074_arg0_MEMBERS \
     u8 p0[0x3E0]; \
@@ -539,7 +541,7 @@ void fn_801B3F7C(Obj803FF764 *arg0, s32 arg1, s32 arg2) {
 
     for (p = (T_fn_801B3F7C_p *)arg0->f3E0; p != NULL; p = p->fF4) {
         if (arg1 < 0 || arg1 == p->fEC) {
-            fn_8039E270((u8 *) p + 0x114, arg2);
+            fn_8039E270(p->f114, arg2);
             p->fE8 |= 2;
         }
     }

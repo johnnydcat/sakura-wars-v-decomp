@@ -145,7 +145,6 @@ M2C_UNK fn_8000D810(void *);
 
 void fn_80197728(S_fn_80197728_801C8D28 *arg0);
 
-#define U(p,o) M2C_FIELD(p,u32*,o)
 
 #undef U
 
@@ -277,13 +276,15 @@ void fn_801CCE20(Obj80407188 *arg0, s32 arg1, s32 arg2);
 
 void * fn_801CCF5C(void *arg0, s32 arg1);
 
-s32 fn_801CCFB4(void *arg0, u32 arg1);
-
-typedef struct V_fn_801CCFB4_unsigned_arg0 {
-    u8 p0[0x8];
+/* ResFile_801CCFB4: the head of a resource file image (big-endian words; f8 = the size of the header block) */
+typedef struct ResFile_801CCFB4 {
+    u32 f0;
+    u32 f4;
     u32 f8;
-} V_fn_801CCFB4_unsigned_arg0;
-s32 fn_801CCFB4(void *arg0, u32 arg1) {
+} ResFile_801CCFB4;
+s32 fn_801CCFB4(ResFile_801CCFB4 *arg0, u32 arg1);
+
+s32 fn_801CCFB4(ResFile_801CCFB4 *arg0, u32 arg1) {
     void *fn_800BE474(void *, u32);
     u32 b;
     T_fn_801CCFB4_p *p;
@@ -291,7 +292,7 @@ s32 fn_801CCFB4(void *arg0, u32 arg1) {
     u32 i;
     s32 result;
 
-    a = ((V_fn_801CCFB4_unsigned_arg0 *)((unsigned)arg0))->f8;
+    a = arg0->f8;
     i = 0;
     result = ((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000));
     for (; i <= arg1; i++) {

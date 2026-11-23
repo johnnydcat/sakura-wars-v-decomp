@@ -1,5 +1,16 @@
 /* Functions from 0x8014C320 to 0x8014EA08, a part of text_8014B3A8.c cut where an original source file begins (its data is first in its sections). */
+#include "local/offsetof.h"
 #include "common.h"
+struct Pool_lbl_803BFDF0 {
+    char s0[0x24];
+    char s24[0x20];
+    char s44[0x3A];
+    char s7E[0x3B];
+    char sB9[0x2E];
+    char sE7[0x23];
+    char s10A[0x37];
+    char s141[0x4F];
+};
 #include "cls/Obj803EC450.h"
 #include "cls/Obj803EC724.h"
 #include "cpp/Obj803DFE00.hpp"
@@ -214,7 +225,7 @@ s32 fn_8014BFF0(void *arg0);
 
 void *fn_8014C320(Obj80401CA0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    extern const char lbl_803BFDF0[];
+    extern const struct Pool_lbl_803BFDF0 lbl_803BFDF0;
     extern void *lbl_80401CA0[];
 
     fn_8014B41C((VObjB4FC *)arg0, arg1, arg2);
@@ -251,7 +262,7 @@ void *fn_8014C320(Obj80401CA0 *arg0, s32 arg1, s32 arg2) {
     arg0->f1B4[6] = 0.0f;
     arg0->f194[7] = 2;
     arg0->f1B4[7] = 0.0f;
-    fn_8000ECA8(lbl_803BFDF0);
+    fn_8000ECA8(lbl_803BFDF0.s0);
     return arg0;
 }
 
@@ -272,11 +283,11 @@ void fn_8014C468(Obj80401CA0 *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void fn_8014E5D0(Obj80401CA0 *);
     void fn_8014E918(Obj80401CA0 *);
-    extern const char lbl_803BFDF0[];
+    extern const struct Pool_lbl_803BFDF0 lbl_803BFDF0;
 
     fn_8014E918(arg0);
     fn_8014E5D0(arg0);
-    fn_8000ECA8(lbl_803BFDF0 + 0x24);
+    fn_8000ECA8(lbl_803BFDF0.s24);
     arg0->f18 |= 0x80000000;
 }
 
@@ -286,7 +297,7 @@ void fn_8014DAE0(Obj80401CA0 *);
 void fn_8014E4EC(Obj80401CA0 *, s32);
 s32 fn_8014E750(Obj80401CA0 *);
 extern T_lbl_8056FFBC *lbl_8056FFBC;
-extern const char lbl_803BFDF0[];
+extern const struct Pool_lbl_803BFDF0 lbl_803BFDF0;
 
 s32 temp;
 s32 flag;
@@ -328,7 +339,7 @@ if (lbl_8056FFBC->f10 == 2) break;
 goto doF;
 case 0x3:
 if (arg0->f4 & 2) {
-fn_8000ECA8(lbl_803BFDF0 + 0x44);
+fn_8000ECA8(lbl_803BFDF0.s44);
 arg0->f1E8 = 2;
 arg0->f4C = 2;
 arg0->f54 = 2.0f;
@@ -337,10 +348,10 @@ break;
 doF:
 if (fn_8014E750(arg0) != 0) {
 if (isMgrBusy(lbl_8056FFBC)) {
-fn_8000ECA8(lbl_803BFDF0 + 0x7E);
+fn_8000ECA8(lbl_803BFDF0.s7E);
 arg0->f4 |= 2;
 } else {
-fn_8000ECA8(lbl_803BFDF0 + 0xB9);
+fn_8000ECA8(lbl_803BFDF0.sB9);
 arg0->f1E8 = 2;
 arg0->f4C = 2;
 arg0->f54 = 4.0f;
@@ -365,7 +376,7 @@ void fn_8014C6B0(Obj80401CA0 *arg0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern T_lbl_8056FF40 *lbl_8056FF40;
 
-    extern const char lbl_803BFDF0[];
+    extern const struct Pool_lbl_803BFDF0 lbl_803BFDF0;
 
     Obj80401CA0 *p;
     S801A67E0 *r31;
@@ -423,7 +434,7 @@ if(p->f1E4){p->f1E4->m800074F8();p->f1E4=0;}
 default:a=0;b=1;break;}
 if(a){fn_8014E7F0(arg0); first.obj=0;first.value.i=1;first.type=0;fn_800A6BDC(2,6,&first);releaseRef(&first.obj);second.obj=0;second.value.i=1;second.type=0;fn_800A6BDC(2,7,&second);releaseRef(&second.obj);}
                 if (b != 0) fn_8014E918(arg0);
-                fn_8000ECA8(lbl_803BFDF0 + 0xE7, p->f50);
+                fn_8000ECA8(lbl_803BFDF0.sE7, p->f50);
             }
         } else {
             if (MenuTrigger8014(0x2800A0) &&
@@ -444,7 +455,7 @@ if(a){fn_8014E7F0(arg0); first.obj=0;first.value.i=1;first.type=0;fn_800A6BDC(2,
         }
     break; case 5:
         if (fn_8014BFF0(arg0) != 0) {
-switch(p->f50+1){case 0:case 2:case 3:fn_8014BF38(arg0,(s32)(lbl_803BFDF0+0x10A));break;case 1:p->f4C=6;p->f54=0.0f;break;case 4:child=p->f1D4;if(child->f4C==0){child->f4|=1;}else child->f4C=6;p->f4C=7;p->f54=0.0f;break;case 5:fn_80162314(p->f1D8);p->f4C=8;p->f54=0.0f;break;case 6:child=p->f1E0;if(child->f4C==0){child->f4|=1;}else child->f4C=2;p->f4C=9;p->f54=0.0f;break;case 7:child=p->f1DC;if(child->f4C==0){child->f198=1;}else child->f4C=2;p->f4C=11;p->f54=0.0f;break;case 8:child=p->f1E4;if(child->f4C==0){child->f198=1;}else child->f4C=2;p->f4C=13;p->f54=0.0f;break;}
+switch(p->f50+1){case 0:case 2:case 3:fn_8014BF38(arg0,(s32)(lbl_803BFDF0.s10A));break;case 1:p->f4C=6;p->f54=0.0f;break;case 4:child=p->f1D4;if(child->f4C==0){child->f4|=1;}else child->f4C=6;p->f4C=7;p->f54=0.0f;break;case 5:fn_80162314(p->f1D8);p->f4C=8;p->f54=0.0f;break;case 6:child=p->f1E0;if(child->f4C==0){child->f4|=1;}else child->f4C=2;p->f4C=9;p->f54=0.0f;break;case 7:child=p->f1DC;if(child->f4C==0){child->f198=1;}else child->f4C=2;p->f4C=11;p->f54=0.0f;break;case 8:child=p->f1E4;if(child->f4C==0){child->f198=1;}else child->f4C=2;p->f4C=13;p->f54=0.0f;break;}
         }
     break; case 0xF:
         if (fn_8014BFF0(arg0) != 0) {
@@ -1142,7 +1153,7 @@ void fn_8014E30C(Obj80401CA0 *arg0) {
  M2C_UNK fn_8037EDD0(void *, void *, s32);
  f32 fn_80381560(s32);
  
- extern const char lbl_803BFDF0[];
+ extern const struct Pool_lbl_803BFDF0 lbl_803BFDF0;
 
  struct { s32 a; f32 b,c,d,e,f; } params;
  s32 state = arg0->f50;
@@ -1155,7 +1166,7 @@ void fn_8014E30C(Obj80401CA0 *arg0) {
  if ((u32)(state - 1) > 1U) {
   if (state != 0) return;
  } else {
-  fn_8014BF38(arg0, (s32)(lbl_803BFDF0 + 0x141));
+  fn_8014BF38(arg0, (s32)(lbl_803BFDF0.s141));
   return;
  }
 }
@@ -1378,7 +1389,7 @@ void fn_8014E9F8(s32 arg0) {
 
 void fn_8014EA00(s32 arg0, s32 arg1) {
     void fn_8014C4BC(Obj80401CA0 *, s32);
-    fn_8014C4BC((Obj80401CA0 *)(arg0 - 0x34), arg1);
+    fn_8014C4BC((Obj80401CA0 *)(arg0 - offsetof(Obj80401CA0, f34)), arg1);
 }
 
 void * fn_8014EA08(void *arg0);
@@ -1386,7 +1397,16 @@ void * fn_8014EA08(void *arg0);
 s32 fn_801A18C8(s32);
 
 /* data (moved from auto_data/rodata_803BF608.c) */
-extern const char lbl_803BFDF0[400] = "[SLG][ArmsCommandMenu] Initialized.\0[SLG][ArmsCommandMenu] Release.\0[SLG][ArmsCommandMenu] Procedure() Auto open event after.\0[SLG][ArmsCommandMenu] Procedure() Auto open event wait...\0[SLG][ArmsCommandMenu] Procedure() Auto open.\0[SLG][ArmsCommandMenu] Enter = %d.\0[SLG][Err][SlgArmsCommandMenu] _PadProc() select error\0[SLG][Err][SlgArmsCommandMenu] _selectChildOpenRelease m_nSelect error.";
+extern const struct Pool_lbl_803BFDF0 lbl_803BFDF0 = {
+    "[SLG][ArmsCommandMenu] Initialized.",
+    "[SLG][ArmsCommandMenu] Release.",
+    "[SLG][ArmsCommandMenu] Procedure() Auto open event after.",
+    "[SLG][ArmsCommandMenu] Procedure() Auto open event wait...",
+    "[SLG][ArmsCommandMenu] Procedure() Auto open.",
+    "[SLG][ArmsCommandMenu] Enter = %d.",
+    "[SLG][Err][SlgArmsCommandMenu] _PadProc() select error",
+    "[SLG][Err][SlgArmsCommandMenu] _selectChildOpenRelease m_nSelect error.\000\000\000\000\000\000\000"
+};
 
 /* data (moved from auto_data/data_80401CA0.c) */
 extern void fn_803ABC60();

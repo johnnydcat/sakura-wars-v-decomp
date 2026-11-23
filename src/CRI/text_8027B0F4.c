@@ -46,9 +46,15 @@ typedef struct CriQueue {
     s32 wr;                 /* 0x0C */
     s32 rd;                 /* 0x10 */
 } CriQueue;
-typedef struct T_fn_8027DA1C_p T_fn_8027DA1C_p;
-typedef struct T_fn_8027DB18_p T_fn_8027DB18_p;
-typedef struct T_fn_8027DD24_p T_fn_8027DD24_p;
+/* SfdBufRec: SFD_OBJ.stm[n] (SFD_STM, 0x74 bytes) seen from its +0x18 (u.x.v.r.f18 buffer start, f1C length, CriQueue over u.x.v.s.sub); SfdBufRecs = SFD_OBJ seen from stm[0] + 0x18 */
+typedef struct SfdBufRec {
+    u32 f0; /* start */
+    u32 f4; /* length */
+    u8 p8[0x18];
+    CriQueue q; /* 0x20 */
+    u8 p34[0x40];
+} SfdBufRec;
+typedef struct SfdBufRecs { u8 p0[0x13D0]; SfdBufRec rec[1]; } SfdBufRecs;
 #define T_fn_8027CDF8_cfg_MEMBERS \
     u8 p0[0xDC4]; \
     s32 fDC4; \
@@ -57,27 +63,6 @@ typedef struct T_fn_8027DD24_p T_fn_8027DD24_p;
     s32 fDD0; \
     s32 fDD4;
 struct T_fn_8027CDF8_cfg { T_fn_8027CDF8_cfg_MEMBERS };
-#define T_fn_8027DA1C_p_MEMBERS \
-    u8 p0[0x13F0]; \
-    void *f13F0; \
-    s32 f13F4; \
-    s32 f13F8; \
-    s32 f13FC;
-struct T_fn_8027DA1C_p { T_fn_8027DA1C_p_MEMBERS };
-/* T_fn_8027DB18_p: SFD_OBJ seen from buffer record n (p = (u8 *)obj + n * 0x74, see include/cri/sfd.h requests) */
-#define T_fn_8027DB18_p_MEMBERS \
-    u8 p0[0x13D0]; \
-    u32 f13D0; \
-    u32 f13D4; \
-    u8 p13D8[0x18]; \
-    CriQueue q;
-struct T_fn_8027DB18_p { T_fn_8027DB18_p_MEMBERS };
-#define T_fn_8027DD24_p_MEMBERS \
-    u8 p0[0x13F0]; \
-    s32 f13F0; \
-    s32 f13F4; \
-    s32 f13F8;
-struct T_fn_8027DD24_p { T_fn_8027DD24_p_MEMBERS };
 
 static inline s32 CriResetStateB220(SFD_OBJ *p) {
 s32 fn_80280C78(void*,s32,s32,s32*,s32);
@@ -1492,25 +1477,26 @@ return 0;
 
 s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 SFLIB_SetErr(M2C_UNK,M2C_UNK);
-T_fn_8027DA1C_p *p;
+SfdBufRecs *obj=arg0;
+SfdBufRec *p;
 s32 index,count,result,wrapped;
 CriQueueEntry *entries;
 *arg3=0;
 if(arg2->time<0) return 0;
-p=(T_fn_8027DA1C_p *)((u8 *)arg0+arg1*0x74);
-entries=p->f13F0;
+p=&obj->rec[arg1];
+entries=p->q.entries;
 if(!entries) return 0;
-if(p->f13F8==p->f13F4) {
+if(p->q.count==p->q.cap) {
 *arg3=1; result=-1;
 } else {
-index=p->f13FC;
+index=p->q.wr;
 entries[index]=*arg2;
-wrapped=(index+1)-p->f13F4;
-if(index+1<p->f13F4) wrapped=index+1;
-count=p->f13F8+1;
-p->f13F8=count;
-p->f13FC=wrapped;
-if(count>=p->f13F4) *arg3=1;
+wrapped=(index+1)-p->q.cap;
+if(index+1<p->q.cap) wrapped=index+1;
+count=p->q.count+1;
+p->q.count=count;
+p->q.wr=wrapped;
+if(count>=p->q.cap) *arg3=1;
 else *arg3=0;
 result=0;
 }
@@ -1520,17 +1506,18 @@ return 0;
 s32 fn_8027DC7C(CriQueue *, u32, u32, s32);
 
 s32 fn_8027DB18(void *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3) {
-T_fn_8027DB18_p *p;
+SfdBufRecs *obj=arg0;
+SfdBufRec *p;
 CriQueue *q;
 CriQueueEntry *entries;
 u32 start,end;
 s32 wrapped,cap,next,found;
 arg3->time=-1;
-p=(T_fn_8027DB18_p *)((u8*)arg0+arg1*0x74);
+p=&obj->rec[arg1];
 q=&p->q;
 entries=p->q.entries;
-start=p->f13D0;
-end=p->f13D4;
+start=p->f0;
+end=p->f4;
 if(!entries) return 0;
 if(arg2==0) {
 if(q->count!=0) {
@@ -1594,12 +1581,13 @@ s32 fn_8027DC7C(CriQueue *arg0, u32 arg1, u32 arg2, s32 arg3) {
 }
 
 s32 fn_8027DD24(s32 arg0, s32 arg1) {
-    T_fn_8027DD24_p *p= (T_fn_8027DD24_p *)(arg0 + arg1 * 0x74);
+    SfdBufRecs *obj = (SfdBufRecs *)arg0;
+    SfdBufRec *p = &obj->rec[arg1];
 
-    if (p->f13F0 == 0) {
+    if (p->q.entries == 0) {
         return 0;
     }
-    return p->f13F8 >= p->f13F4;
+    return p->q.count >= p->q.cap;
 }
 
 void fn_8027DD5C(SFD_OBJ *arg0);

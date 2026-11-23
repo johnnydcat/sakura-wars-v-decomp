@@ -1,5 +1,20 @@
 /* Functions from 0x80240154 to 0x80240C18, a part of text_8023FBB4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+struct Pool_lbl_803CD608 {
+    char s0[0x30];
+    char s30[0x2F];
+    char s5F[0x29];
+    char s88[0x29];
+    char sB1[0x29];
+    char sDA[0x29];
+    char s103[0x29];
+    char s12C[0x29];
+    char s155[0x29];
+    char s17E[0x16E];
+    char s2EC[0x29];
+    char s315[0x54];
+    char s369[0x2F];
+};
 #include "cri/lsc.h"
 #include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
@@ -59,7 +74,7 @@ LSC_OBJ *LSC_Create(SJ arg0p) {
     void LSC_UnlockCrs(void *);
     void LSC_CallErrFunc(const char *, ...);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern const char lbl_803CD608[920];
+    extern const struct Pool_lbl_803CD608 lbl_803CD608;
     extern LSC_OBJ lbl_80456488[32];
     u8 sp8[8];
     s32 i;
@@ -68,7 +83,7 @@ LSC_OBJ *LSC_Create(SJ arg0p) {
     s32 a, b, total;
 
     if (arg0p == 0) {
-        LSC_CallErrFunc(lbl_803CD608);
+        LSC_CallErrFunc(lbl_803CD608.s0);
         return 0;
     }
     LSC_LockCrs(sp8);
@@ -82,7 +97,7 @@ LSC_OBJ *LSC_Create(SJ arg0p) {
         scan++;
     }
     if (found == NULL) {
-        LSC_CallErrFunc(lbl_803CD608 + 0x30);
+        LSC_CallErrFunc(lbl_803CD608.s30);
     } else {
         memset(found, 0, 0x238);
         found->sj = arg0p;
@@ -104,12 +119,12 @@ LSC_OBJ *LSC_Create(SJ arg0p) {
 M2C_UNK LSC_Destroy(LSC_OBJ *arg0) {
 void fn_80240C08(void);
 void fn_80240C0C(void);
-extern const char lbl_803CD608[920];
+extern const struct Pool_lbl_803CD608 lbl_803CD608;
 s32 zero;
 fn_80240C08();
 if(arg0) {
 fn_80240C08();
-if(!arg0) LSC_CallErrFunc(lbl_803CD608+0x5F);
+if(!arg0) LSC_CallErrFunc(lbl_803CD608.s5F);
 else {
 if(arg0->stm) {
 ADXSTM_Stop(arg0->stm);
@@ -120,7 +135,7 @@ zero=0;
 arg0->stat=zero;
 arg0->cur_nsct=zero;
 fn_80240C08();
-if(!arg0) LSC_CallErrFunc(lbl_803CD608+0x88);
+if(!arg0) LSC_CallErrFunc(lbl_803CD608.s88);
 else if(arg0->stat==0) {
 arg0->wr_idx=zero;
 arg0->rd_idx=zero;
@@ -175,31 +190,31 @@ s32 LSC_EntryFileRange(LSC_OBJ *, s8 *, s32, s32, s32);
 
 s32 LSC_EntryFileRange(LSC_OBJ *arg0, s8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
 u32 strlen(s8 *);
-extern const char lbl_803CD608[920];
-LSC_OBJ *entry; /* tbl[wr_idx] read as tbl[0] of the handle shifted by wr_idx entries */
+extern const struct Pool_lbl_803CD608 lbl_803CD608;
+LSC_ENTRY *entry;
 s32 prev;
 s32 id;
 s32 count;
 s32 next;
 signed char state;
 u32 len,i;
-if(!arg0) { LSC_CallErrFunc(lbl_803CD608+0xB1); return -1; }
+if(!arg0) { LSC_CallErrFunc(lbl_803CD608.sB1); return -1; }
 if(arg0->num_stm>=16) return -1;
-if(!arg1) { LSC_CallErrFunc(lbl_803CD608+0xDA); return -1; }
+if(!arg1) { LSC_CallErrFunc(lbl_803CD608.sDA); return -1; }
 prev=(arg0->tbl[((arg0->wr_idx+15)%16)].id);
 id=prev;
 if(id==0x7FFFFFFF) id=0; else id++;
-entry=(LSC_OBJ *)((u8*)arg0+arg0->wr_idx*32);
-entry->tbl[0].id=id;
-entry->tbl[0].fname=arg1;
+entry=&arg0->tbl[arg0->wr_idx];
+entry->id=id;
+entry->fname=arg1;
 len=strlen((s8*)arg1);
-entry->tbl[0].fname_sum=0;
-for(i=0;i<len;i++) entry->tbl[0].fname_sum+=((u8*)arg1)[i];
-entry->tbl[0].ofst=arg3;
-entry->tbl[0].nsct=arg4;
-entry->tbl[0].dir=arg2;
-entry->tbl[0].stat=0;
-entry->tbl[0].pos=0;
+entry->fname_sum=0;
+for(i=0;i<len;i++) entry->fname_sum+=((u8*)arg1)[i];
+entry->ofst=arg3;
+entry->nsct=arg4;
+entry->dir=arg2;
+entry->stat=0;
+entry->pos=0;
 next=(arg0->wr_idx+1)%16;
 state=arg0->stat;
 count=arg0->num_stm+1;
@@ -214,16 +229,16 @@ void fn_80240C08(void);
 void fn_80240C0C(void);
 void LSC_LockCrs(void *);
 void LSC_UnlockCrs(void *);
-extern const char lbl_803CD608[920];
+extern const struct Pool_lbl_803CD608 lbl_803CD608;
 s32 lock;
 s32 zero;
 fn_80240C08();
-if(!arg0) LSC_CallErrFunc(lbl_803CD608+0x103);
+if(!arg0) LSC_CallErrFunc(lbl_803CD608.s103);
 else {
 LSC_LockCrs(&lock);
 if(arg0->stat!=0) {
 fn_80240C08();
-if(!arg0) LSC_CallErrFunc(lbl_803CD608+0x5F);
+if(!arg0) LSC_CallErrFunc(lbl_803CD608.s5F);
 else {
 if(arg0->stm) {
 ADXSTM_Stop(arg0->stm);
@@ -234,7 +249,7 @@ zero=0;
 arg0->stat=zero;
 arg0->cur_nsct=zero;
 fn_80240C08();
-if(!arg0) LSC_CallErrFunc(lbl_803CD608+0x88);
+if(!arg0) LSC_CallErrFunc(lbl_803CD608.s88);
 else if(arg0->stat==0) {
 arg0->wr_idx=zero;
 arg0->rd_idx=zero;
@@ -258,10 +273,10 @@ M2C_UNK LSC_Stop(LSC_OBJ *arg0) {
  void fn_80240C0C(void);
  void LSC_CallErrFunc(const char *,...);
  void ADXSTM_Stop(ADXSTM);
- extern const char lbl_803CD608[920];
+ extern const struct Pool_lbl_803CD608 lbl_803CD608;
  s32 zero;
  fn_80240C08();
- if(arg0==0) LSC_CallErrFunc(lbl_803CD608+0x5F);
+ if(arg0==0) LSC_CallErrFunc(lbl_803CD608.s5F);
  else {
  if(arg0->stm!=0) {
  ADXSTM_Stop(arg0->stm);
@@ -272,7 +287,7 @@ M2C_UNK LSC_Stop(LSC_OBJ *arg0) {
  arg0->stat = (s8)zero;
  arg0->cur_nsct=zero;
  fn_80240C08();
- if(arg0==0) LSC_CallErrFunc(lbl_803CD608+0x88);
+ if(arg0==0) LSC_CallErrFunc(lbl_803CD608.s88);
  else if(arg0->stat==0) {
  arg0->wr_idx=zero;
  arg0->rd_idx=zero;
@@ -289,11 +304,11 @@ M2C_UNK fn_80240948(LSC_OBJ *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
     void LSC_CallErrFunc(const char *, ...);
-    extern const char lbl_803CD608[920];
+    extern const struct Pool_lbl_803CD608 lbl_803CD608;
 
     fn_80240C08();
     if (arg0 == NULL) {
-        LSC_CallErrFunc(lbl_803CD608 + 0x12C);
+        LSC_CallErrFunc(lbl_803CD608.s12C);
     } else if (arg1 == 1) {
         arg0->pause_flag = 1;
     } else {
@@ -332,12 +347,12 @@ s32 LSC_GetStat(LSC_OBJ *arg0) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
     void LSC_CallErrFunc(const char *, ...);
-    extern const char lbl_803CD608[920];
+    extern const struct Pool_lbl_803CD608 lbl_803CD608;
     s32 var_r31;
 
     fn_80240C08();
     if (arg0 == NULL) {
-        LSC_CallErrFunc(lbl_803CD608 + 0x155);
+        LSC_CallErrFunc(lbl_803CD608.s155);
         var_r31 = -1;
     } else {
         var_r31 = arg0->stat;
@@ -350,12 +365,12 @@ s32 LSC_GetNumStm(LSC_OBJ *arg0) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
     void LSC_CallErrFunc(const char *, ...);
-    extern const char lbl_803CD608[920];
+    extern const struct Pool_lbl_803CD608 lbl_803CD608;
     s32 var_r31;
 
     fn_80240C08();
     if (arg0 == NULL) {
-        LSC_CallErrFunc(lbl_803CD608 + 0x17E);
+        LSC_CallErrFunc(lbl_803CD608.s17E);
         var_r31 = -1;
     } else {
         var_r31 = arg0->num_stm;
@@ -368,13 +383,13 @@ M2C_UNK LSC_SetFlowLimit(LSC_OBJ *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
     void LSC_CallErrFunc(const char *, ...);
-    extern const char lbl_803CD608[920];
+    extern const struct Pool_lbl_803CD608 lbl_803CD608;
 
     fn_80240C08();
     if (arg0 == NULL) {
-        LSC_CallErrFunc(lbl_803CD608 + 0x2EC);
+        LSC_CallErrFunc(lbl_803CD608.s2EC);
     } else if (arg1 < 0 || arg1 > arg0->bufsize) {
-        LSC_CallErrFunc(lbl_803CD608 + 0x315, arg1);
+        LSC_CallErrFunc(lbl_803CD608.s315, arg1);
     } else {
         arg0->min_val = arg1;
     }
@@ -406,11 +421,11 @@ void LSC_SetLpFlg(LSC_OBJ *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
     void LSC_CallErrFunc(const char *, ...);
-    extern const char lbl_803CD608[920];
+    extern const struct Pool_lbl_803CD608 lbl_803CD608;
 
     fn_80240C08();
     if (arg0 == NULL) {
-        LSC_CallErrFunc(lbl_803CD608 + 0x369);
+        LSC_CallErrFunc(lbl_803CD608.s369);
     } else {
         arg0->loop_flag = arg1;
     }
@@ -442,4 +457,18 @@ M2C_UNK fn_80244D70(void);
 /* the same for the decoded run/level/sign in prm */
 
 /* .rodata of this file (0x803CD608-0x803CD9A0), in ROM order; after the code so that the functions see only their extern declarations */
-const char lbl_803CD608[0x398] = "E2005012801: Invalid parameter=sj (LSC_Create)\n\0E2005012802: Not enough instance (LSC_Create)\n\0E2005012807: Invalid parameter lsc=NULL\n\0E2005012805: Invalid parameter lsc=NULL\n\0E2005012803: Invalid parameter lsc=NULL\n\0E2005012804: Invalid parameter fname=%s\n\0E2005012806: Invalid parameter lsc=NULL\n\0E2005012808: Invalid parameter lsc=NULL\n\0E2005012809: Invalid parameter lsc=NULL\n\0E2005012810: Invalid parameter lsc=NULL\n\0E2005012811: Invalid parameter lsc=NULL\n\0E2005012812: Invalid parameter no=%d\n\0E2005012813: Invalid parameter lsc=NULL\n\0E2005012814: Can not find stream ID =%d\n\0E2005012815: Invalid parameter lsc=NULL\n\0E2005012816: Can not find stream ID =%d\n\0E2005012817: Invalid parameter lsc=NULL\n\0E2005012818: Can not find stream ID =%d\n\0E2005012819: Invalid parameter lsc=NULL\n\0E2005012820: Invalid parameter min_val=%d\n\0E2005012821: Invalid parameter lsc=NULL\n\0E2005012822: Invalid parameter lsc=NULL\n\0\0\0\0\0\0";
+const struct Pool_lbl_803CD608 lbl_803CD608 = {
+    "E2005012801: Invalid parameter=sj (LSC_Create)\012",
+    "E2005012802: Not enough instance (LSC_Create)\012",
+    "E2005012807: Invalid parameter lsc=NULL\012",
+    "E2005012805: Invalid parameter lsc=NULL\012",
+    "E2005012803: Invalid parameter lsc=NULL\012",
+    "E2005012804: Invalid parameter fname=%s\012",
+    "E2005012806: Invalid parameter lsc=NULL\012",
+    "E2005012808: Invalid parameter lsc=NULL\012",
+    "E2005012809: Invalid parameter lsc=NULL\012",
+    "E2005012810: Invalid parameter lsc=NULL\012\000E2005012811: Invalid parameter lsc=NULL\012\000E2005012812: Invalid parameter no=%d\012\000E2005012813: Invalid parameter lsc=NULL\012\000E2005012814: Can not find stream ID =%d\012\000E2005012815: Invalid parameter lsc=NULL\012\000E2005012816: Can not find stream ID =%d\012\000E2005012817: Invalid parameter lsc=NULL\012\000E2005012818: Can not find stream ID =%d\012",
+    "E2005012819: Invalid parameter lsc=NULL\012",
+    "E2005012820: Invalid parameter min_val=%d\012\000E2005012821: Invalid parameter lsc=NULL\012",
+    "E2005012822: Invalid parameter lsc=NULL\012\000\000\000\000\000\000"
+};
