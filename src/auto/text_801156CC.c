@@ -144,7 +144,7 @@ void *SlgUnitUkikumo4006StateDestroy_ctor(SlgUnitUkikumo4006StateDestroy *arg0) 
     p = SlgUnitUkikumo4006StateDestroy_vtbl;
     v = lbl_80572838;
     arg0->f10 = p;
-    arg0->f34 = &p[14];
+    arg0->f34.f0 = &p[14];
     arg0->f74 = v;
     arg0->f7C = 0;
     arg0->f78 = 0;

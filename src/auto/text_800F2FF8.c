@@ -315,7 +315,7 @@ p=(SlgUnitStateStay *)GnkTask_New(0x60);
 if(p) {
 SlgUnitStateStay_ctor(p,arg0,arg1,arg2,arg3);
 p->f10=((u8 *)SlgUnitEntStateStay_vtbl);
-p->f34=&SlgUnitEntStateStay_vtbl[14];
+p->f34.f0=&SlgUnitEntStateStay_vtbl[14];
 SlgUnit_CheckMdlNumber(p->f4C,2,0,-1);
 p->f48|=2;
 }
@@ -912,7 +912,7 @@ extern "C" void *SlgUnitEntStateBeginTurn_ctor(SlgUnitEntStateBeginTurn *arg0, s
 
     SlgUnitStateBeginTurn_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitEntStateBeginTurn_vtbl);
-    arg0->f34 = &SlgUnitEntStateBeginTurn_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntStateBeginTurn_vtbl[14];
     arg0->f60 = (void *)arg1;
     arg0->f64 = 0;
     arg0->f68 = lbl_80572400;

@@ -47,8 +47,7 @@ struct T_lbl_8056FFBC {
             u32 f3B4; /* its count */
             u8 p3B8[0x7F8];
             u32 fBB0;
-            struct T_lbl_8056FFBC_fBB4 *fBB4;
-            u8 pBB8[0x188];
+            struct T_lbl_8056FFBC_fBB4 *fBB4[99]; /* the actors (f64_s.fB50), fBB0 of them */
             void **fD40; /* the selected record */
             u8 pD44[0x4];
             u32 fD48;

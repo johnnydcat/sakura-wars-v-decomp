@@ -398,7 +398,7 @@ void *SlgUnitUkikumo4014StateDestroy_ctor(SlgUnitUkikumo4014StateDestroy *arg0, 
     p = ((u8 *)SlgUnitUkikumo4014StateDestroy_vtbl);
     v = lbl_8057287C;
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34.f0 = p + 0x38;
     arg0->f74 = v;
     arg0->f78 = 0;
     arg0->f7C = 0;
@@ -476,7 +476,7 @@ void *SlgUnitUkikumo4014StateGenerate_ctor(SlgUnitUkikumo4014StateGenerate *arg0
 
     SlgUnitStateGenerate_ctor(arg0);
     arg0->f10 = SlgUnitUkikumo4014StateGenerate_vtbl;
-    arg0->f34 = &SlgUnitUkikumo4014StateGenerate_vtbl[14];
+    arg0->f34.f0 = &SlgUnitUkikumo4014StateGenerate_vtbl[14];
     arg0->f4C->f84 = 0xF;
     arg0->f94 = -1;
     if ((s32)arg0->f4C->f184 == 0) {

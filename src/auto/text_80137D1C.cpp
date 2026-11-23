@@ -255,7 +255,7 @@ SlgUnit_RequestState(arg0->f2C,6,0,0,1,0.0f);
 arg0->f34++;
 case 1:
 stage=(u8*)gSlgWork;
-count=(s32*)(stage+0xbb4);
+count=(s32*)((T_lbl_8056FFBC *)stage)->fBB4;
 *--count=0;
 selected=(void**)stage;
 selected+=0x2ED;

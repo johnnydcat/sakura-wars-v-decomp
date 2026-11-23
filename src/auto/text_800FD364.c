@@ -284,7 +284,7 @@ void SlgUnitGaran1008StateAtkNormal_OnMessage(SlgUnitGaran1008StateAtkNormal *ar
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
         IzVec_Add(&q.x, &q.x, arg0->f4C->f46C + 0xBC);
-        p = gSlgWork->fBB4;
+        p = gSlgWork->fBB4[0];
         zero = 0;
         p->fBC = q.x;
         p->fC0 = q.y;

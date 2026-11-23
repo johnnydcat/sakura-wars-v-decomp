@@ -31,7 +31,7 @@ void *SlgUnitStateAtkCooped_ctor(SlgUnitStateAtkCooped *arg0) {
 
     SlgUnitStateBase_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitStateAtkCooped_vtbl);
-    arg0->f34 = &SlgUnitStateAtkCooped_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateAtkCooped_vtbl[14];
     arg0->f0 = 0x434B5441;
     SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x24, 0, -1);
     return arg0;

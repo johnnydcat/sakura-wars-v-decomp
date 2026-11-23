@@ -16,24 +16,6 @@ extern "C" {
     s32 f18;
 typedef struct R_fn_800A6B60 { R_fn_800A6B60_MEMBERS } R_fn_800A6B60;
 /* S8018DF0C_f9C: object pointed to by ActionState8EA3C.f9C (pointee struct, s52) */
-/* Obj80405540_f9C: object pointed to by SlgUnitStateAtkSpecial.f9C (pointee struct, s52) */
-#define Obj80405540_f9C_MEMBERS \
-    u8 p0[0x20]; \
-    f32 f20; \
-    f32 f24; \
-    f32 f28; \
-    f32 f2C; \
-    f32 f30; \
-    f32 f34;
-typedef struct Obj80405540_f9C { Obj80405540_f9C_MEMBERS } Obj80405540_f9C;
-/* Obj80405540_f80: object pointed to by SlgUnitStateAtkSpecial.f80 (pointee struct, s52); merged with 1 other struct of this unit with a compatible layout (s52) */
-#define Obj80405540_f80_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 f8[0xC]; /* position */ \
-    u8 p14[0x4]; \
-    s32 f18;
-typedef struct Obj80405540_f80 { Obj80405540_f80_MEMBERS } Obj80405540_f80;
 /* S_Actor_SubResource_8018D934: first parameter of Actor_SubResource */
 #define S_Actor_SubResource_8018D934_MEMBERS \
     u8 p0[0x21C]; \
@@ -47,12 +29,12 @@ typedef struct ActionState8EA3C {
     u8 p50[0x10];
     s32 f60;
     f32 f64;
-    struct T_fn_8018EA3C_entry *f68;
+    struct Obj80405540_f80 *f68;
     u32 f6C;
-    struct T_fn_8018EA3C_entry *f70;
+    struct Obj80405540_f80 *f70;
     u32 f74;
-    void *f78;
-    void *f7C;
+    struct Obj80405540_f80 *f78;
+    struct Obj80405540_f80 *f7C;
     struct Obj80405540_f80 *f80;
     struct Obj80405540_f80 *f84;
     s32 f88;
@@ -103,7 +85,6 @@ typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
 typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
-typedef struct T_fn_8018EA3C_entry T_fn_8018EA3C_entry;
 typedef struct T_fn_8018EE94_obj T_fn_8018EE94_obj;
 typedef struct T_fn_8018F1C8_r4 T_fn_8018F1C8_r4;
 typedef struct T_8018D934_16 T_8018D934_16;
@@ -141,11 +122,9 @@ typedef struct T_lbl_8056FFC8 {
     u8 p60[0x4];
     struct V_fn_8018DF0C_lbl_8056FFC8__f64 *f64;
 } T_lbl_8056FFC8;
-/* T_lbl_8056FFBC_f68_f238: the unit parameter block (S801A67E0_f238); SlgUnitStateAtkSpecial.f9C points at its 0x348 block */
-typedef struct T_lbl_8056FFBC_f68_f238 { u8 p0[0x348]; Obj80405540_f9C f348; } T_lbl_8056FFBC_f68_f238;
 #define T_lbl_8056FFBC_f68_MEMBERS \
     u8 p0[0x238]; \
-    T_lbl_8056FFBC_f68_f238 *f238;
+    struct S801A67E0_f238 *f238; /* the unit's parameter block */
 struct T_lbl_8056FFBC_f68 { T_lbl_8056FFBC_f68_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
@@ -162,10 +141,6 @@ struct T_Actor_SubResource_entry { T_Actor_SubResource_entry_MEMBERS };
     s32 f48; \
     s32 f4C;
 struct T_GetUnk9C_ret { T_GetUnk9C_ret_MEMBERS };
-#define T_fn_8018EA3C_entry_MEMBERS \
-    s32 f0; \
-    u8 p4[0x18];
-struct T_fn_8018EA3C_entry { T_fn_8018EA3C_entry_MEMBERS };
 typedef struct T_fn_8018EE94_obj {
     u8 p0[0x150];
     u8 f150[0x34];
@@ -346,7 +321,7 @@ void SlgUnit_SaveTurnStartPos(void *);
 void SlgUnit_RequestState(void *,s32,s32,s32,s32,f32);
 SlgFreeCursorUnit *p; s32 value; f32 h;
 ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
-arg0->f34=&SlgUnitStateAtkSpecial_vtbl[14];
+arg0->f34.f0=&SlgUnitStateAtkSpecial_vtbl[14];
 arg0->f10=((u8 *)SlgUnitStateAtkSpecial_vtbl);
 arg0->f0 = 0x534B5441;
 arg0->f60=0;
@@ -831,12 +806,12 @@ void fn_8018EA3C(ActionState8EA3C *arg0) {
  extern T_lbl_8056FFC8 *gSlgRoot;
  
  S8018DC50_p *group;
- T_fn_8018EA3C_entry *entry;
+ Obj80405540_f80 *entry;
  S8018EA3C_p *p;
  void *q;
- T_fn_8018EA3C_entry *table;
- T_fn_8018EA3C_entry *entry2;
- T_fn_8018EA3C_entry *table2;
+ Obj80405540_f80 *table;
+ Obj80405540_f80 *entry2;
+ Obj80405540_f80 *table2;
  s32 id2;
  u32 j,count2;
  s32 id;

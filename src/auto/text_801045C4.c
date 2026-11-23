@@ -411,7 +411,7 @@ void *SlgUnitIwaCanStateDestroy_ctor(SlgUnitIwaCanStateDestroy *arg0, SlgUnitIwa
     p = ((u8 *)SlgUnitIwaCanStateDestroy_vtbl);
     v = lbl_80572624;
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34.f0 = p + 0x38;
     arg0->f74 = v;
     arg0->f78 = 0;
     return arg0;

@@ -15,8 +15,37 @@ typedef struct HyCollider { Obj80438980_MEMBERS } HyCollider;
 typedef struct HyCollCache { Obj804389A0_MEMBERS } HyCollCache;
 /* HyCamera: vtable HyCamera_vtbl (Izumi/text_8035E494.c); ctor/dtor HyCamera_ctor, HyCamera_ctor2, HyCamera_dtor; alloc size 0xF8; base HyBase */
 #define Obj804389C0_MEMBERS \
-    Obj80438A40_MEMBERS \
-    u8 p80[0x40]; \
+    Obj803DF4E0_HEAD20_MEMBERS \
+    Obj803DF4E0_MID20_MEMBERS \
+    union { s32 f30; f32 f30_f; }; \
+    union { s32 f34; f32 f34_f; }; \
+    union { s32 f38; f32 f38_f; }; \
+    union { \
+        struct { /* the IzBase members f3C..f7C */ \
+            s32 f3C; \
+            union { s32 f40; f32 f40_f; }; \
+            union { s32 f44; f32 f44_f; }; \
+            union { s32 f48; f32 f48_f; }; \
+            union { s32 f4C; f32 f4C_f; }; \
+            union { s32 f50; f32 f50_f; }; \
+            union { s32 f54; f32 f54_f; }; \
+            union { s32 f58; f32 f58_f; }; \
+            f32 f5C; \
+            s32 f60; \
+            f32 f64; \
+            f32 f68; \
+            union { s32 f6C; f32 f6C_f; }; \
+            union { s32 f70; f32 f70_f; }; \
+            union { s32 f74; f32 f74_f; }; \
+            union { s32 f78; f32 f78_f; }; \
+            union { s32 f7C; f32 f7C_f; }; \
+            u8 p80[0x10]; \
+        }; \
+        struct { \
+            f32 f3C_cam[0x15]; /* the camera data block (HyCamData_Init / _Bind / _Release / _Set* / _Get*) */ \
+            f32 f90[3][4]; /* the 3x4 matrix HyCamData_CalcViewMtx fills (HyCamera_GetViewMatrix copies it) */ \
+        }; \
+    }; \
     f32 fC0; \
     f32 fC4; \
     f32 fC8; \
@@ -91,9 +120,10 @@ typedef struct HyLight { Obj80438C20_MEMBERS } HyLight;
     s32 f78; \
     s32 f7C;
 typedef struct HyLightMotion { Obj80438C40_MEMBERS } HyLightMotion;
-/* Obj80439240_f118: a 0x34-byte matrix slot of HyObject.f118 */
+/* Obj80439240_f118: a 0x34-byte node override slot of HyObject.f118 (one per model node; f0 = the value
+ * HyObject_SetNodeOverride stores, -1 = no override; unk4 = its matrix) */
 typedef struct Obj80439240_f118 {
-    s32 id;
+    s32 f0;
     u8 unk4[0x30];
 } Obj80439240_f118;
 /* HyObject: vtable HyObject_vtbl (auto/text_8036A5C0.c); ctor/dtor HyObject_ctor, HyObject_ctor2, HyObject_ctor3, HyObject_ctor4; alloc size 0x150; base HyBase */
@@ -161,7 +191,7 @@ typedef struct Obj80439240_f118 {
     s32 f10C; \
     s32 f110; \
     union { s32 f114; u16 *f114_p; /* per-slot flag words (bit 2 = locked) */ }; \
-    union { s32 f118; struct Obj80439240_f118 *f118_p; /* 0x34-byte matrix slots (id -1 = free) */ }; \
+    union { s32 f118; struct Obj80439240_f118 *f118_p; /* 0x34-byte node override slots (f0 -1 = none) */ }; \
     u8 p11C[0x68]; \
     s32 f184; \
     u8 p188[0x94]; \

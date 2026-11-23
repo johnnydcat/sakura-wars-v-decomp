@@ -11,15 +11,25 @@ typedef struct MrsUnit_Str {
     s32 f8;
     char fC[4];
 } MrsUnit_Str;
+/* S8007D0B8_map: a 20-byte record of the face map at MrsParts.f3C (f38 entries; moved here from auto/text_8007CB78.c) */
+typedef struct S8007D0B8_map { s32 f0; s32 f4; u8 p8[0xC]; } S8007D0B8_map;
+/* MrsFace_entry: a 20-byte record of the face table at MrsFace.f48 (f44 entries; moved here from auto/text_800843A8.cpp) */
+typedef struct MrsFace_entry {
+    union { s16 f0; s32 f0_w; /* the scan compares the whole word */ };
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    f32 f10;
+} MrsFace_entry;
 /* MrsUnit: vtable MrsUnit_vtbl (auto/text_80092DF0.c); ctor/dtor MrsUnit_ctor, MrsUnit_dtor; base GnkTask */
 #define MrsUnit_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
-    s32 f3C; \
+    union { s32 f3C; struct S8007D0B8_map *f3C_map; /* MrsParts: the face map (f38 records) */ }; \
     s32 f40; \
     s32 f44; \
-    u32 f48; \
+    union { u32 f48; struct MrsFace_entry *f48_face; /* MrsFace: the face table (f44 records) */ }; \
     u32 f4C; \
     u32 f50; \
     u32 f54; \
@@ -356,7 +366,7 @@ typedef struct MrsParts_anim {
     MrsParts_plane fA0; \
     void *fD0; \
     void *fD4; \
-    void *fD8; \
+    struct GnkTask *fD8; /* the effect: a GnuEffectFile (GnuEffectFile_ctor) */ \
     void *fDC; \
     void *fE0; \
     s32 fE4; \
@@ -471,20 +481,39 @@ typedef struct MrsMemory { MrsMemory_MEMBERS } MrsMemory;
     u8 p91[0x3]; \
     f32 f94;
 typedef struct MrsMovie { MrsMovie_MEMBERS } MrsMovie;
+/* MrsPad_port: a 0x1C-byte pad port record of MrsPad.f94_a (MrsPad_ctor makes its GnkPadClient (cls/IzPadClient.h);
+ * MrsPad_UpdateCursorMove steps f4 / f8 from the stick axes (MrsPad_StepAxisLevel) and sets the stick move fC / f10
+ * (MrsPad_GetStickMove) and the cursor move f14 / f18 (MrsPad_GetCursorMove adds them)) */
+typedef struct MrsPad_port {
+    struct GnkPadClient *f0;
+    s32 f4;
+    s32 f8;
+    f32 fC;
+    f32 f10;
+    f32 f14;
+    f32 f18;
+} MrsPad_port;
 /* MrsPad: vtable MrsPad_vtbl (auto/text_8009253C.cpp); ctor/dtor MrsPad_ctor, MrsPad_dtor; alloc size 0xCC; base MrsUnit */
 #define MrsPad_MEMBERS \
     MrsUnit_MEMBERS \
     u8 p91[0x3]; \
-    struct MrsPad_f94 *f94; \
-    u8 p98[0x18]; \
-    void *fB0;
+    union { \
+        MrsPad_port f94_a[2]; /* the two pad ports */ \
+        struct { \
+            struct GnkPadClient *f94; /* = f94_a[0].f0 */ \
+            u8 p98[0x18]; \
+            struct GnkPadClient *fB0; /* = f94_a[1].f0 */ \
+            u8 pB4[0x18]; \
+        }; \
+    };
 typedef struct MrsPad { MrsPad_MEMBERS } MrsPad;
 /* MrsUnitManager: vtable MrsUnitManager_vtbl (auto/text_80095508.cpp); ctor/dtor MrsUnitManager_ctor, MrsUnitManager_dtor; alloc size 0xA4; base MrsUnit */
 #define MrsUnitManager_MEMBERS \
     MrsUnit_MEMBERS \
     u8 p91[0x3]; \
     struct MrsUnitManager_f94 *f94; \
-    s32 f98;
+    s32 f98; \
+    s32 f9C[2]; /* an 8-byte counter pair (IzHslNode_Init), as MrsUnit.f88 */
 typedef struct MrsUnitManager { MrsUnitManager_MEMBERS } MrsUnitManager;
 /* MrsWait: vtable MrsWait_vtbl (auto/text_80095DDC.c); ctor/dtor MrsWait_ctor; alloc size 0x98; base MrsUnit */
 #define MrsWait_MEMBERS \
@@ -795,16 +824,25 @@ typedef struct Obj8040A478_f98 {
     u8 p0[0x38];
     struct Obj8040A478_f98_f38 *f38;
 } Obj8040A478_f98;
+/* Obj8040A478_entry: the log entry an AdvLogWin slot shows (Obj8040A478_rec.f0; moved here from auto/text_80202280.cpp,
+ * was T_AdvLogWin_SetLine_slot_f0 / T80203544_arg1) */
+typedef struct Obj8040A478_entry {
+    s16 f0;
+    s16 f2;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} Obj8040A478_entry;
 /* Obj8040A478_rec: a 0x28-byte slot record of AdvLogWin.fA4 */
 typedef struct Obj8040A478_rec {
-    union { void *f0; struct T_AdvLogWin_SetLine_slot_f0 *f0_1; };
+    union { void *f0; struct Obj8040A478_entry *f0_1; };
     struct GnuTextBuf *f4;
     struct GnuTextBuf *f8;
-    s32 fC;
+    struct GnuSpriteParts *fC;
     union { struct GnuSpriteParts *f10; void *f10_1; };
     union { struct GnuSpriteParts *f14; void *f14_1; };
     f32 f18;
-    u8 p1C[0x4];
+    f32 f1C; /* the slot's y position (fn_80203324 copies it to f4 / f8 .f28) */
     f32 f20;
     s32 f24;
 } Obj8040A478_rec;
@@ -864,10 +902,17 @@ typedef struct Obj8040A730_fB0 {
     u8 p100[0xC]; \
     s32 f10C;
 typedef struct AdvMessage { Obj8040A730_MEMBERS } AdvMessage;
+/* AdvSound_se: a playing sound effect of AdvSound.f94 (AdvSound_PlaySe stores the id passed to SysRequestAdvSE and
+ * the handle it fills; AdvSound_StopSe / AdvSound_Release stop and release the handle) */
+typedef struct AdvSound_se {
+    s32 f0;
+    s32 *f4;
+} AdvSound_se;
 /* AdvSound: vtable AdvSound_vtbl (auto/text_802127A8.c); ctor/dtor AdvSound_ctor, AdvSound_dtor; alloc size 0xE4; base MrsUnit */
 #define Obj8040B358_MEMBERS \
     MrsUnit_MEMBERS \
-    u8 p91[0x43]; \
+    u8 p91[0x3]; \
+    AdvSound_se f94[8]; /* the playing sound effects, fD4 of them */ \
     s32 fD4; \
     s32 fD8; \
     s32 fDC; \
@@ -900,6 +945,14 @@ typedef struct MrsClickLayer { MrsClickLayer_MEMBERS } MrsClickLayer;
     u8 pBC[0x4]; \
     s32 fC0;
 typedef struct MrsEffLayer { MrsEffLayer_MEMBERS } MrsEffLayer;
+/* MrsFace_motion: a 16-byte motion record of MrsFace.fD0 (fCC of them; f2 = id, f4/f6 = MrsFace.fD4/fD6; moved here from auto/text_800843A8.cpp) */
+typedef struct MrsFace_motion {
+    s16 f0;
+    s16 f2;
+    s16 f4;
+    s16 f6;
+    u8 p8[0x8];
+} MrsFace_motion;
 /* MrsFace: vtable MrsFace_vtbl (auto/text_800843A8.cpp); ctor/dtor MrsFace_ctor, MrsFace_dtor; alloc size 0xF0; base MrsLayer */
 #define MrsFace_MEMBERS \
     MrsLayer_MEMBERS \
@@ -910,7 +963,7 @@ typedef struct MrsEffLayer { MrsEffLayer_MEMBERS } MrsEffLayer;
     s32 fC4; \
     s32 fC8; \
     s32 fCC; \
-    void *fD0; \
+    struct MrsFace_motion *fD0; /* fCC records */ \
     s16 fD4; \
     s16 fD6; \
     s32 fD8; \
@@ -994,15 +1047,15 @@ typedef struct Obj803F72C0_fBC {
     void *f220;
 typedef struct LdCatalog { Obj803F72C0_MEMBERS } LdCatalog;
 /* Obj803F7328_slot: an item slot of Obj803F7328.f98 (LdEbg_StateLoad fills them from the item table) */
-typedef struct Obj803F7328_slot { s32 idx; s32 val; s32 state; s32 pad; } Obj803F7328_slot;
+typedef struct Obj803F7328_slot { s32 idx; /* the item's index in the item table, -1 = not seen */ s32 f4; s32 f8; s32 fC; } Obj803F7328_slot;
 /* Obj803F7328: vtable LdEbg_vtbl (auto/text_800E57D4.cpp); ctor/dtor LdEbg_ctor, LdEbg_dtor; alloc size 0x5A8; base LdViewerBase */
 #define Obj803F7328_MEMBERS \
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
     s32 f94; \
     struct Obj803F7328_slot f98[0x50]; /* the item slots (handed to the child built by LdCatalog_ctor / LdEbgViewer_ctor) */ \
-    void *f598; \
-    s32 f59C; \
+    struct LdViewerBase *f598; /* the LdEbgViewer (LdEbgViewer_ctor) */ \
+    struct LdViewerBase *f59C; /* the LdCatalog (LdCatalog_ctor) */ \
     s32 f5A0; \
     s32 f5A4;
 typedef struct Obj803F7328 { Obj803F7328_MEMBERS } Obj803F7328;

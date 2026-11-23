@@ -489,7 +489,7 @@ void fn_80112F6C(SlgUnitTenkafubuStateAtkNormal *);
 SlgFreeCursorUnit *p; s32 pad; s16 rem; s16 size; s16 value; s16 count;
 SlgUnitStateAtkNormal_ctor(arg0,arg1,arg2,arg3,arg4);
 arg0->f10=SlgUnitTenkafubuStateAtkNormal_vtbl;
-arg0->f34=&SlgUnitTenkafubuStateAtkNormal_vtbl[14];
+arg0->f34.f0=&SlgUnitTenkafubuStateAtkNormal_vtbl[14];
 arg0->f8C=0;
 p=arg0->f4C;
 size=p->f7E;
@@ -734,7 +734,7 @@ void *SlgUnitTenkafubuStateAtkSpecial_ctor(SlgUnitTenkafubuStateAtkSpecial *arg0
     SlgUnitStateAtkSpecial_ctor(arg0);
     arg0->f10 = SlgUnitTenkafubuStateAtkSpecial_vtbl;
     data = arg0->f4C;
-    arg0->f34 = &SlgUnitTenkafubuStateAtkSpecial_vtbl[14];
+    arg0->f34.f0 = &SlgUnitTenkafubuStateAtkSpecial_vtbl[14];
     arg0->fB4 = 0;
     arg0->fB8 = 0;
     arg0->fBC = 0;

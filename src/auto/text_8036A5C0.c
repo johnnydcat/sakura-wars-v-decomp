@@ -450,7 +450,7 @@ s32 HyObject_AllocNodeOverrides(S8036ABB4 *arg0) {
         if (arg0->f118 != 0) {
             for (i = 0, offset = 0; i < count; offset += sizeof(Entry), i++) {
                 e = (Entry *)((u8 *)arg0->f118 + offset);
-                e->id = -1;
+                e->f0 = -1;
                 IzMtx_Identity(e->unk4);
             }
             return 1;
@@ -727,7 +727,7 @@ u8 *HyObject_SetNodeOverride(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
             HyObject_AllocNodeOverrides(arg0);
         }
         if (HyObject_HasNodeOverrides(arg0) != 0) {
-            arg0->f118[arg1].id = arg3;
+            arg0->f118[arg1].f0 = arg3;
             obj->fF4 = 1;
             obj->fF8 = 1;
             var_r31 = arg0->f118[arg1].unk4;
@@ -1258,7 +1258,7 @@ void HyObject_ApplyNodeOverrides(S8036ABB4 *arg0) {
     if (HyObject_HasNodeOverrides(arg0) != 0) {
         p = arg0->f118;
         for (i = 0; i < n; i++, p++) {
-            if (p->id != -1) {
+            if (p->f0 != -1) {
                 HyModel_EnableNodeCallback(arg0->f40, i, p);
             }
         }
@@ -1276,7 +1276,7 @@ void HyObject_RestoreNodeOverrides(S8036ABB4 *arg0) {
     if (HyObject_HasNodeOverrides(arg0) != 0) {
         p = arg0->f118;
         for (i = 0; i < n; i++, p++) {
-            if (p->id != -1) {
+            if (p->f0 != -1) {
                 HyModel_DisableNodeCallback(arg0->f40, i);
             }
         }

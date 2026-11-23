@@ -387,7 +387,7 @@ void *SlgUnitGeminiStateDamage_ctor(SlgUnitStateAtkNormal *arg0, void *unused1, 
     extern void *SlgUnitGeminiStateDamage_vtbl[];
     SlgUnitStateDamage_ctor();
     arg0->f10 = ((u8 *)SlgUnitGeminiStateDamage_vtbl);
-    arg0->f34 = &SlgUnitGeminiStateDamage_vtbl[0xE];
+    arg0->f34.f0 = &SlgUnitGeminiStateDamage_vtbl[0xE];
     arg0->f48 = arg0->f48 | 2;
     return arg0;
 }
@@ -524,7 +524,7 @@ void *SlgUnitGeminiStateAtkNormal_ctor(SlgUnitStateAtkNormal *arg0, void *unused
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = (void *)SlgUnitGeminiStateAtkNormal_vtbl;
-    arg0->f34 = (void *)(&SlgUnitGeminiStateAtkNormal_vtbl[0xE]);
+    arg0->f34.f0 = (void *)(&SlgUnitGeminiStateAtkNormal_vtbl[0xE]);
     IzMemSet((s32) arg0 + 0x88, 0, 0x14);
     return arg0;
 }
@@ -925,7 +925,7 @@ void *SlgUnitGeminiStateAtkSpecial_ctor(void *arg0) {
 
     SlgUnitStateAtkSpecial_ctor();
     obj->f10 = ((u8 *)SlgUnitGeminiStateAtkSpecial_vtbl);
-    obj->f34 = &SlgUnitGeminiStateAtkSpecial_vtbl[0xE];
+    obj->f34.f0 = &SlgUnitGeminiStateAtkSpecial_vtbl[0xE];
     obj->fA4 = 0;
     obj->fA8 = 0;
     obj->fAC = 0;

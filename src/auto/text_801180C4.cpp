@@ -452,7 +452,7 @@ void *SlgUnitUkikumo4001StateLockon_ctor(SlgUnitUkikumo4001StateLockon *arg0) {
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001StateLockon_vtbl);
-    arg0->f34 = ((u8 *)SlgUnitUkikumo4001StateLockon_vtbl) + 0x38;
+    arg0->f34.f0 = ((u8 *)SlgUnitUkikumo4001StateLockon_vtbl) + 0x38;
     arg0->f70 = 0;
     return arg0;
 }
@@ -472,7 +472,7 @@ void SlgUnitUkikumo4001StateLockon_Phase2Pre(SlgUnitUkikumo4001StateLockon *arg0
     SlgUnitStateLockon_Phase2Pre(arg0);
     if (arg0->f70 == 0 && arg0->f4C->f3B8 == 1) {
         temp_r31 = (R_fn_801B4334 *)SlgUnit_FindFirstAbk((s32)arg0->f4C, 0x2A94);
-        temp_r30 = gSlgWork->fBB4;
+        temp_r30 = gSlgWork->fBB4[0];
         if (temp_r31 != NULL && temp_r30 != NULL) {
             f32 y;
             IzMtx_SetIdentity(mat);
@@ -547,7 +547,7 @@ if (arg1==0x2C) {
 arg0=(SlgUnitUkikumo4001StateAtkNormal *)arg0->f4C;
 SlgUnit_ResetMotionFrame(arg0->f46C);
 zero=0;
-p=gSlgWork->fBB4;
+p=gSlgWork->fBB4[0];
 p->fEC=zero;
 p->fA4|=0x2000000;
 p->fB0|=0x40;
@@ -640,7 +640,7 @@ void *SlgUnitUkikumo4001StateGenerate_ctor(SlgUnitUkikumo4001StateGenerate *arg0
 
     SlgUnitStateGenerate_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitUkikumo4001StateGenerate_vtbl);
-    arg0->f34 = ((u8 *)SlgUnitUkikumo4001StateGenerate_vtbl) + 0x38;
+    arg0->f34.f0 = ((u8 *)SlgUnitUkikumo4001StateGenerate_vtbl) + 0x38;
     arg0->f64 = 0;
     arg0->f68 = 0;
     for (i = 0; i < 8; i++) {

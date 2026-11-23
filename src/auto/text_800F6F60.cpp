@@ -335,7 +335,7 @@ void *SlgUnitEntGun_CreateState(SlgUnitEntGun *arg0, s32 arg1, s32 arg2, s32 arg
         if (p) {
             SlgUnitStateStay_ctor(p, arg0, arg1, arg2, arg3);
             p->f10 = ((u8 *)SlgUnitEntGunStateStay_vtbl);
-            p->f34 = &SlgUnitEntGunStateStay_vtbl[14];
+            p->f34.f0 = &SlgUnitEntGunStateStay_vtbl[14];
             SlgUnit_CheckMdlNumber(p->f4C, 2, 0, -1);
             p->f48 |= 2;
         }
@@ -465,8 +465,8 @@ u32 index;
 s32 value;
 SlgUnitStateLockon_ctor(arg0);
 arg0->f10=((u8 *)SlgUnitEntGunStateLockon_vtbl);
-arg0->f34 = &SlgUnitEntGunStateLockon_vtbl[14];
-p=gSlgWork->fBB4;
+arg0->f34.f0 = &SlgUnitEntGunStateLockon_vtbl[14];
+p=gSlgWork->fBB4[0];
 IzVec_Sub(&delta,p->fBC,&arg0->f4C->f46C_p->fBC);
 *(UnkVec4_1045Words *)&copy = *(UnkVec4_1045Words *)&delta;
 vec[0]=copy.x; vec[1]=copy.y; vec[2]=copy.z; vec[3]=copy.w;
@@ -522,7 +522,7 @@ void *SlgUnitEntGunStateAtkNormal_ctor(SlgUnitStateStay *arg0, SlgUnitEntGun *un
     M2C_UNK SlgUnitStateAtkNormal_ctor();
     SlgUnitStateAtkNormal_ctor();
     arg0->f10 = ((u8 *)SlgUnitEntGunStateAtkNormal_vtbl);
-    arg0->f34 = &SlgUnitEntGunStateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntGunStateAtkNormal_vtbl[14];
     return arg0;
 }
 
@@ -598,7 +598,7 @@ void *SlgUnitEntGunStateDestroy_ctor(SlgUnitStateStay *arg0, SlgUnitEntGun *unus
 
     SlgUnitStateDestroy_ctor();
     arg0->f10 = ((u8 *)SlgUnitEntGunStateDestroy_vtbl);
-    arg0->f34 = &SlgUnitEntGunStateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntGunStateDestroy_vtbl[14];
     arg0->f74 = 0;
     arg0->f48_1 |= 8;
     return arg0;

@@ -6,6 +6,7 @@
 typedef struct VariantObj {
     u8 p0[0x8];
     s32 f8; /* reference count */
+    char fC[4]; /* a string's characters (read from 0xC by the string users) */
 } VariantObj;
 typedef struct Variant {
     union {

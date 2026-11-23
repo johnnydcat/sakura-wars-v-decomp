@@ -633,7 +633,7 @@ void *SlgUnitKusakageStateDestroy_ctor(SlgUnitKusakageStateDestroy *arg0) {
     p = ((u8 *)SlgUnitKusakageStateDestroy_vtbl);
     v = lbl_80572634;
     arg0->f10 = (void *)p;
-    arg0->f34 = (void *)(p + 0x38);
+    arg0->f34.f0 = (void *)(p + 0x38);
     arg0->f74 = 0;
     arg0->f78 = v;
     SlgUnit_Vibrate((s32)arg0->f4C, 0x14, p + 0x38);

@@ -161,11 +161,11 @@ SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
 vtable=((u8 *)SlgUnitStateAtkNormal_vtbl);
 zero=0.0f;
 arg0->f10 = vtable;
-arg0->f34 = vtable+0x38;
+arg0->f34.f0 = vtable+0x38;
 arg0->f0 = 0x4E4B5441;
 arg0->f60=0;
 arg0->f64=zero;
-arg0->f6C = (Obj804054A0_f6C *)(arg0->f4C->f238+0x324);
+arg0->f6C = &arg0->f4C->f238_p->f324;
 arg0->f74=0;
 arg0->f70 = arg3;
 arg0->f78=0;
@@ -282,20 +282,12 @@ typedef struct T_fn_8018CEA4_f50 {
     f32 fAC;
 } T_fn_8018CEA4_f50;
 
-typedef struct T_fn_8018CEA4_f6C {
-    u8 pad0[0x8];
-    f32 f8[1];
-} T_fn_8018CEA4_f6C;
 
 typedef struct T_fn_8018CEA4_tbl {
     u8 pad0[0x32C];
     f32 f32C[1];
 } T_fn_8018CEA4_tbl;
 
-typedef struct T_fn_8018CEA4_f60 {
-    u8 pad0[0x1C];
-    u8 f1C;
-} T_fn_8018CEA4_f60;
 void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
     M2C_UNK IzTask_Phase1Pre();
     s32 SlgPadSys_IsInputEnabled(void);
@@ -374,7 +366,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
                     if (cond && arg0->f74 == 0) {
                         arg0->f64 = 0.0f;
                         arg0->f74 = 1;
-                        arg0->f68 = *(f32 *)arg0->f6C;
+                        arg0->f68 = arg0->f6C->f0;
                         SlgUnitSys_UnholdDamage(gSlgMain != 0 ? gSlgMain->f88 : 0);
                         ((VtStageUnit *)arg0->f4C)->v12(0x31);
                         ok = 0;
@@ -419,8 +411,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
     fn_801C128C(arg0->f4C);
     vVtStageUnit2->v13();
     arg0->f64 = 0.0f;
-    T_fn_8018CEA4_f6C *vT_fn_8018CEA4_f6C = (T_fn_8018CEA4_f6C *)arg0->f6C;
-    arg0->f68 = (vT_fn_8018CEA4_f6C->f8[arg0->f60]);
+    arg0->f68 = arg0->f6C->f8[arg0->f60];
     unit = arg0->f4C;
     if (unit->fAC & 4) {
         key = unit->f94 + 50000;
@@ -439,8 +430,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
         base = 0x3D;
     }
     SlgUnit_CheckMdlNumber((s32)arg0->f4C, base + arg0->f60, 1, -1);
-    T_fn_8018CEA4_f60 *vT_fn_8018CEA4_f60 = (T_fn_8018CEA4_f60 *)((u8 *)arg0->f6C + arg0->f60);
-    n = vT_fn_8018CEA4_f60->f1C;
+    n = arg0->f6C->f1C[arg0->f60];
     if (n > 1) {
         fn_801B42C4(arg0->f4C, -1, -1, 700, IzIRand(n));
     }

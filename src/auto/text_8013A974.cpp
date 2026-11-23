@@ -414,7 +414,7 @@ void SlgThinkThundercloud_Execute(SlgThinkThundercloud *arg0) {
             u32 j;
             u8 *stage;
             stage = (u8 *)gSlgWork;
-            count = (u32 *)(stage + 0xBB4);
+            count = (u32 *)((T_lbl_8056FFBC *)stage)->fBB4;
             *--count = 0;
             list = (void **)stage;
             list += 0x2ED;

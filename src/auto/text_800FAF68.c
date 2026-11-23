@@ -545,7 +545,7 @@ void SlgUnitGaranStateAtkNormal_OnMessage(void *arg0, s32 arg1) {
     T_lbl_8056FFBC_fBB4 *temp_r3;
 
     if (arg1 == 0x2C) {
-        temp_r3 = gSlgWork->fBB4;
+        temp_r3 = gSlgWork->fBB4[0];
         temp_r3->fEC = 0;
         temp_r3->fA4 |= 0x02000000;
         temp_r3->fB0 |= 0x40;

@@ -2,7 +2,7 @@
 #define CLS_OBJ804063A8_H
 /* SlgMassUnit: vtable SlgMassUnit_vtbl (auto/text_801A31F0.cpp) */
 #define Obj804063A8_MEMBERS \
-    u8 p0[0x4]; \
+    u32 f0; /* 'TNUM' (0x544E554D), stored by the ctor */ \
     u32 f4; \
     u8 p8[0x40]; \
     s32 f48; \
@@ -82,7 +82,9 @@
     void *f1A8; \
     u8 p1AC[0x40]; \
     void *f1EC; \
-    u8 p1F0[0x1C4]; \
+    u8 p1F0[0x48]; \
+    struct S801A67E0_f238 *f238; /* the unit's parameter block (cls/S801A67E0.h): SlgMassUnitMember_ctor reads its f294 capsule */ \
+    u8 p23C[0x178]; \
     s32 f3B4; \
     u8 p3B8[0x28]; \
     void *f3E0; \

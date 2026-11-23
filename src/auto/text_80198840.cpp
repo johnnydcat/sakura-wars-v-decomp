@@ -134,7 +134,7 @@ void *SlgUnitStateMyturnStay_ctor(SlgUnitStateMyturnStay *arg0) {
     s32 kind;
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
     arg0->f10 = SlgUnitStateMyturnStay_vtbl;
-    arg0->f34 = &SlgUnitStateMyturnStay_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateMyturnStay_vtbl[14];
     arg0->f0 = 0x5453544D;
     gSlgUnitStateMyturnStay = arg0;
     SlgUnit_CheckMdlNumber((s32)arg0->f4C, 9, 0, -1);

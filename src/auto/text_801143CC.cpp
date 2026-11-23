@@ -460,7 +460,7 @@ void *SlgUnitUkikumoStateDestroy_ctor(SlgUnitUkikumoStateDestroy *arg0, SlgUnitU
 
     SlgUnitStateDestroy_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitUkikumoStateDestroy_vtbl);
-    arg0->f34 = &SlgUnitUkikumoStateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitUkikumoStateDestroy_vtbl[14];
     arg0->f74 = 0;
     arg0->f78 = lbl_80572830;
     return arg0;

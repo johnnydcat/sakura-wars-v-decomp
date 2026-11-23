@@ -325,7 +325,7 @@ void *SlgUnitKusakageTailStateDestroy_ctor(SlgUnitKusakageTailStateDestroy *arg0
     p = (u8 *)SlgUnitKusakageTailStateDestroy_vtbl;
     v = lbl_805726D0;
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34.f0 = p + 0x38;
     arg0->f74 = v;
     arg0->f78 = 0;
     SlgUnit_Vibrate(((s32)arg0->f4C), 0x17, p + 0x38);

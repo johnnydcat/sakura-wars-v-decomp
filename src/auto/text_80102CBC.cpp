@@ -728,7 +728,7 @@ void *SlgUnitIwaBStateAtkNormal_ctor(SlgUnitIwaBStateAtkNormal *arg0, void *unus
 
     ((M2C_UNK (*)(void *))SlgUnitStateAtkNormal_ctor)(arg0);
     arg0->f10 = SlgUnitIwaBStateAtkNormal_vtbl;
-    arg0->f34 = &SlgUnitIwaBStateAtkNormal_vtbl[0xE];
+    arg0->f34.f0 = &SlgUnitIwaBStateAtkNormal_vtbl[0xE];
     arg0->f8C = gSlgWork->f64.fB4C;
     arg0->f88 = (SlgUnit **)gSlgWork->f64.fB50;
     arg0->f90 = 0;
@@ -823,7 +823,7 @@ void *SlgUnitIwaBStateAtkSpecial_ctor(SlgUnitIwaBStateAtkSpecial *arg0, void *un
 
     SlgUnitStateAtkSpecial_ctor(arg0);
     arg0->f10 = SlgUnitIwaBStateAtkSpecial_vtbl;
-    arg0->f34 = &SlgUnitIwaBStateAtkSpecial_vtbl[0xE];
+    arg0->f34.f0 = &SlgUnitIwaBStateAtkSpecial_vtbl[0xE];
     arg0->fAC = gSlgWork->f64.fB4C;
     arg0->fA4 = (SlgUnit **)gSlgWork->f64.fB50;
     arg0->fB0 = 0;

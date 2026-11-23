@@ -393,8 +393,7 @@ void SlgEventScrInstSys_slgSysExecEvent(SlgEventScrInstSys *arg0) {
         if (arg0->f14[1].type != 2) {
             name = lbl_8056ED60;
         } else {
-            name = arg0->f14[1].obj_r;
-            if (name) name = (u8 *) name + 0xC;
+            if (arg0->f14[1].obj_r) name = arg0->f14[1].obj_r->fC;
             else name = gIzEmptyString;
         }
         SlgEvent_ExecEvent(param, name);

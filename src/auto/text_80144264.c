@@ -98,7 +98,7 @@ typedef struct Str803BF800 {
     /* 0x038 */ char s38[0x31]; /* "[Error][SLG][Grid] Cannot allocate examine work." */
     /* 0x069 */ u8 pad69[0x7];
 } Str803BF800;
-s32 SlgGridDistCalc_ctor(SlgGridDistCalc *arg0, void *arg1) {
+s32 SlgGridDistCalc_ctor(SlgGridDistCalc *arg0, Obj80401200_f34 *arg1) {
     M2C_UNK SlgMsgNode_ctor(s32, s32);
     M2C_UNK GnkBatch_ctor(s32, s32);
     extern void *SlgGridDistCalc_vtbl[];
@@ -107,7 +107,7 @@ s32 SlgGridDistCalc_ctor(SlgGridDistCalc *arg0, void *arg1) {
 
     base = (u8 *) arg1;
     if (arg1 != NULL) {
-        base = (u8 *) arg1 + 0x34;
+        base = (u8 *) &arg1->f34;
     }
     SlgMsgNode_ctor((s32) arg0, (s32) base);
     GnkBatch_ctor((s32)&arg0->f14, 0);

@@ -91,7 +91,7 @@ extern "C" void *SlgUnitStateCaptainCommand_ctor(SlgUnitStateCaptainCommand *arg
 
     SlgUnitStateBase_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitStateCaptainCommand_vtbl);
-    arg0->f34 = &SlgUnitStateCaptainCommand_vtbl[0xE];
+    arg0->f34.f0 = &SlgUnitStateCaptainCommand_vtbl[0xE];
     arg0->f0 = 0x4D435043;
     obj = gSlgWork->f50;
     val = obj == NULL ? 0 : obj->f208;

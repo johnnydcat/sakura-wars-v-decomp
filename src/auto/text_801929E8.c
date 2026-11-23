@@ -42,7 +42,7 @@ void *SlgUnitStateDamage_ctor(SlgUnitStateDamage *arg0) {
     extern void *SlgUnitStateDamage_vtbl[];
     SlgUnitStateBase_ctor();
     arg0->f10 = ((u8 *)SlgUnitStateDamage_vtbl);
-    arg0->f34 = &SlgUnitStateDamage_vtbl[0xE];
+    arg0->f34.f0 = &SlgUnitStateDamage_vtbl[0xE];
     arg0->f0 = 0x474D4144;
     return arg0;
 }

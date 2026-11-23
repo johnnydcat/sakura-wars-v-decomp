@@ -42,11 +42,6 @@ typedef struct T80203208_arg1 { T80203208_arg1_MEMBERS } T80203208_arg1;
     u8 pA4[0x4C]; \
     u32 fF0;
 typedef struct T80203324_p { T80203324_p_MEMBERS } T80203324_p;
-/* T80203544_arg1: object behind fn_80203544:arg1 (inferred from its accesses, s51) */
-#define T80203544_arg1_MEMBERS \
-    s16 f0; \
-    s16 f2;
-typedef struct T80203544_arg1 { T80203544_arg1_MEMBERS } T80203544_arg1;
 /* T_AdvLogWin_Phase2Pre_p: object behind CallObjV34:p, AdvLogWin_Phase2Pre:p (inferred from its accesses, s51) */
 #define T_AdvLogWin_Phase2Pre_p_MEMBERS \
     u8 p0[0x4]; \
@@ -103,19 +98,6 @@ typedef struct S_Menu_Repeat_80202280 { S_Menu_Repeat_80202280_MEMBERS } S_Menu_
     struct MrsMesLog *f117C; \
     s32 f1180;
 typedef struct Obj8040A4B8 { Obj8040A4B8_MEMBERS } Obj8040A4B8;
-/* AdvLogWinSlot: AdvLogWin.fA4[i] (Obj8040A478_rec) with the y position at 0x1C */
-typedef struct AdvLogWinSlot {
-    struct T80203544_arg1 *f0;
-    struct T_80202280_17 *f4;
-    struct T_80202280_17 *f8;
-    T80203324_p *fC;
-    T80203324_p *f10;
-    T80203324_p *f14;
-    f32 f18;
-    f32 f1C;
-    f32 f20;
-    s32 f24;
-} AdvLogWinSlot;
 /* Obj8040A4C4: vtable lbl_8040A4C4 (auto/text_80202280.c) */
 typedef struct Obj8040A4C4 {
     u8 p0[0x4];
@@ -141,10 +123,10 @@ typedef struct Obj8040A4C4 {
             u8 fF0[0x7C];
             T_AdvLogWin_State3_item *f16C;
             u8 p170[0x18];
-            f32 f188;
+            u8 p188[0x4];
             u8 p18C[0xD0];
         };
-        AdvLogWinSlot slot[11]; /* = AdvLogWin.fA4 */
+        Obj8040A478_rec slot[11]; /* = AdvLogWin.fA4 */
     };
     u8 f25C[0x114];
     GnuTextBuf f370[11];
@@ -180,7 +162,6 @@ struct Pool_lbl_803C9200 {
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj8040A478_f98_f38 Obj8040A478_f98_f38;
 typedef struct T_RcStr_Release_str T_RcStr_Release_str;
-typedef struct T_AdvLogWin_SetLine_slot_f0 T_AdvLogWin_SetLine_slot_f0;
 typedef struct T_fn_802030EC_p T_fn_802030EC_p;
 typedef struct T_AdvLogWin_SaveHsl_cursor T_AdvLogWin_SaveHsl_cursor;
 typedef struct T_80202280_13 T_80202280_13;
@@ -196,13 +177,6 @@ struct Obj8040A478_f98_f38 { Obj8040A478_f98_f38_MEMBERS };
     s8 fC[4]; /* the characters */
 struct T_RcStr_Release_str { T_RcStr_Release_str_MEMBERS };
 typedef Obj8040A478_rec T_AdvLogWin_SetLine_pp;
-#define T_AdvLogWin_SetLine_slot_f0_MEMBERS \
-    s16 f0; \
-    s16 f2; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_AdvLogWin_SetLine_slot_f0 { T_AdvLogWin_SetLine_slot_f0_MEMBERS };
 #define T_fn_802030EC_p_MEMBERS \
     u8 p0[0x2]; \
     s16 f2;
@@ -837,9 +811,9 @@ void fn_80203324(s32 arg0) {
     f32 fn_80203464(Obj8040A4C4 *,s32,s32);
     s32 i;
     Obj8040A4C4 *base =(Obj8040A4C4 *)arg0;
-    T80203324_p *p;
+    GnuSpriteParts *p;
     f32 delta;
-    base->f188=228.0f;
+    base->slot[5].f1C=228.0f;
     for(i=4;i>=0;i--) {
         delta=fn_80203464(base,i,i+1);
         base->slot[i].f1C=base->slot[i+1].f1C-delta;
@@ -868,24 +842,24 @@ void fn_80203324(s32 arg0) {
         }
     }
 }
-f32 fn_80203544(Obj8040A4C4 *arg0, T80203544_arg1 *arg1, T80203544_arg1 *arg2);
+f32 fn_80203544(Obj8040A4C4 *arg0, Obj8040A478_entry *arg1, Obj8040A478_entry *arg2);
 f32 fn_80203464(Obj8040A4C4 *arg0, s32 arg1, s32 arg2) {
     s32 i;
     f32 sum = 0.0f;
 
     if (arg1 < arg2) {
         for (i = arg1; i < arg2; i++) {
-            sum += arg0->slot[i].f18 + fn_80203544(arg0, arg0->slot[i].f0, arg0->slot[i + 1].f0);
+            sum += arg0->slot[i].f18 + fn_80203544(arg0, arg0->slot[i].f0_1, arg0->slot[i + 1].f0_1);
         }
     } else {
         for (i = arg1; i > arg2; i--) {
-            sum -= arg0->slot[i - 1].f18 + fn_80203544(arg0, arg0->slot[i - 1].f0, arg0->slot[i].f0);
+            sum -= arg0->slot[i - 1].f18 + fn_80203544(arg0, arg0->slot[i - 1].f0_1, arg0->slot[i].f0_1);
         }
     }
     return sum;
 }
 
-f32 fn_80203544(Obj8040A4C4 *arg0, T80203544_arg1 *arg1, T80203544_arg1 *arg2) {
+f32 fn_80203544(Obj8040A4C4 *arg0, Obj8040A478_entry *arg1, Obj8040A478_entry *arg2) {
     M2C_UNK GnkTagErrorf(void *, const char *, ...);
     extern const struct Pool_lbl_803C9200 lbl_803C9200;
 

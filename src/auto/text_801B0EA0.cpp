@@ -1011,12 +1011,12 @@ M2C_UNK HyEnv_SetMatrix(s32, void *);
 void *HyObject_GetNodeMatrixPtr(void *, s32);
 void HyObject_Draw(void *);
 extern s32 gHyCurrentEnv;
-s32 offset; u32 i; T_fn_801B1148_slot *entry; s32 flag;
+s32 offset; u32 i; SlgUnit_res *entry; s32 flag;
 fn_801B2934(arg0,(HyObject *)arg0->f1A8);
 HyEnv_SetMatrix(gHyCurrentEnv,&arg0->f150);
 HyObject_Draw((void *)arg0->f1A8);
 for(i=0,offset=0;i<(u32)arg0->f1B0;offset+=12,i++) {
-entry=(T_fn_801B1148_slot *)(arg0->f1AC+offset);
+entry=(SlgUnit_res *)((u8 *)arg0->f1AC+offset);
 fn_801B2934(arg0,entry->f0);
 flag=entry->f8;
 if(flag!=0 && arg0->f3EC!=0 && entry->f4>=0)

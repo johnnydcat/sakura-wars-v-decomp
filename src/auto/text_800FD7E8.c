@@ -542,7 +542,7 @@ void *SlgUnitGaran1002StateDestroy_ctor(SlgUnitGaran1002StateDestroy *arg0) {
     p = ((u8 *)SlgUnitGaran1002StateDestroy_vtbl);
     v = 0.0f;
     arg0->f10 = (void *)p;
-    arg0->f34 = (void *)(p + 0x38);
+    arg0->f34.f0 = (void *)(p + 0x38);
     arg0->f74 = v;
     arg0->f78 = 0;
     return arg0;

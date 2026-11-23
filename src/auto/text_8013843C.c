@@ -436,7 +436,7 @@ void *SlgUnitKodokuStateDestroy_ctor(SlgUnitKodokuStateDestroy *arg0, SlgUnitKod
 
     SlgUnitStateDestroy_ctor(arg0, arg1, arg2, arg3, arg4);
     arg0->f10 = ((u8 *)SlgUnitKodokuStateDestroy_vtbl);
-    arg0->f34 = &SlgUnitKodokuStateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitKodokuStateDestroy_vtbl[14];
     arg0->f74 = 0;
     arg0->f78 = lbl_80572D58;
     arg0->f7C = lbl_80572D58;

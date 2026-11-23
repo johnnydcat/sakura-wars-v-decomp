@@ -659,7 +659,7 @@ SlgUnit_CreateAbkFromDesc(self->f4C,resource,0x2710,0);
 resource=ActorSubResFDC48(self->f4C,0x46);
 effect=(SlgUnitShot *)SlgUnit_CreateAbkFromDesc(self->f4C,resource,0xc35a,0);
 if(effect)SlgUnitAbk_AttachToUnit(effect,self->f4C->f90,-1);
-check=SlgGetCharCategory(gSlgWork->fBB4->f94)==3;
+check=SlgGetCharCategory(gSlgWork->fBB4[0]->f94)==3;
 if(!check)SlgUnitDianaStateAtkNormal_RaiseTargets(self);
 SlgUnit_RestartAbk((s32)self->f4C,0x29cc);return;
 case45:
@@ -794,7 +794,7 @@ void SlgUnitDianaStateAtkNormal_GetTargetOffset(M2C_UNK arg0, Vec4 *arg1) {
     T_lbl_8056FFBC_fBB4 *temp_r31;
     S8011CFD4_temp_r30 *temp_r30;
 
-    temp_r31 = gSlgWork->fBB4;
+    temp_r31 = gSlgWork->fBB4[0];
     temp_r30 = (S8011CFD4_temp_r30 *)temp_r31->f46C;
     if (temp_r30 != NULL) {
         SlgUnit_UpdateTransform(temp_r30);
@@ -840,7 +840,7 @@ void SlgUnitDianaStateAtkNormal_RaiseTargets(SlgUnitDianaStateAtkNormal *arg0) {
 
     var_r29 = 0U;
     temp_r30 = gSlgWork->fBB0;
-    var_r31 = &gSlgWork->fBB4;
+    var_r31 = gSlgWork->fBB4;
     while (var_r29 < temp_r30) {
         temp_r3 = SlgGetCharCategory((*var_r31)->f94);
         if ((temp_r3 != 0) && (temp_r3 != 3)) {

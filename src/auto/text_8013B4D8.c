@@ -214,7 +214,7 @@ void *SlgUnitChar20003StateDestroy_ctor(SlgUnitChar20003StateDestroy *arg0) {
 
     SlgUnitStateDestroy_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitChar20003StateDestroy_vtbl);
-    arg0->f34 = ((u8 *)SlgUnitChar20003StateDestroy_vtbl) + 0x38;
+    arg0->f34.f0 = ((u8 *)SlgUnitChar20003StateDestroy_vtbl) + 0x38;
     arg0->f74 = 0;
     arg0->f78 = lbl_80572DA0;
     temp_r4 = arg0->f4C;

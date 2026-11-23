@@ -26,7 +26,7 @@
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \
-    union { s32 f3C; f32 f3C_f; struct HyTexUnit *f3C_tex; /* Hyuga objects (HyBase): their texture */ }; \
+    union { s32 f3C; f32 f3C_f; struct HyTexUnit *f3C_tex; /* Hyuga objects (HyBase): their texture */ struct HyPaletteUnit *f3C_pal; /* HyPalette: its palette unit */ }; \
     union { s32 f40; f32 f40_f; }; \
     union { s32 f44; f32 f44_f; s32 *f44_p; /* HyTexture: a list of f3C handles */ }; \
     union { s32 f48; f32 f48_f; }; \

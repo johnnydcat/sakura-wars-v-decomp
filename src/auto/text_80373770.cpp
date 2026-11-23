@@ -1016,8 +1016,7 @@ M2C_UNK HyTexUnit_InitTexObj(Vfn_80374E8C_arg0 *arg0, s32 arg1) {
         }
     } else if (HyTexUnit_NeedsPalette(arg0) != 0 &&
                (temp = (HyPalette *)(arg0->f64)) != NULL) {
-        HyPaletteUnit *unit = (HyPaletteUnit *)temp->f3C;
-        IzTexObj_Bind(arg0->f14, arg0->f68, unit->f3C);
+        IzTexObj_Bind(arg0->f14, arg0->f68, temp->f3C_pal->f3C);
     } else if (arg0->f4 & 0x400) {
         IzTexObj_Bind(arg0->f14, arg0->f68, arg0->fC4);
     } else if ((arg0->f40 & 0xFF000000) == 0xF4000000) {

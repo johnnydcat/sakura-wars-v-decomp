@@ -421,8 +421,8 @@ void *SlgUnitTn2ArmStateLockon_ctor(SlgUnitTn2ArmStateLockon *arg0) {
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitTn2ArmStateLockon_vtbl);
-    arg0->f34 = &SlgUnitTn2ArmStateLockon_vtbl[14];
-    cam = gSlgWork->fBB4;
+    arg0->f34.f0 = &SlgUnitTn2ArmStateLockon_vtbl[14];
+    cam = gSlgWork->fBB4[0];
     IzVec_Sub(&delta, (u8 *)&cam->fBC, (u8 *) (arg0->f4C)->f46C + 0xBC);
     copy = delta;
     vec[0] = copy.x;
@@ -543,7 +543,7 @@ const void *id;
 void *src;
 SlgUnitStateAtkNormal_Phase1Pre(arg0);
 if (!(arg0->f4 & 0x40000000)) {
-dest=gSlgWork->fBB4;
+dest=gSlgWork->fBB4[0];
 if (dest) {
 id=SlgUnitTn2Arm_GetTableData(arg0->f4C->f94);
 actor=arg0->f4C;
@@ -607,7 +607,7 @@ void *SlgUnitTn2ArmStateDestroy_ctor(SlgUnitTn2ArmStateDestroy *arg0) {
 
     SlgUnitStateDestroy_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitTn2ArmStateDestroy_vtbl);
-    arg0->f34 = &SlgUnitTn2ArmStateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitTn2ArmStateDestroy_vtbl[14];
     SlgUnitTn2Arm_GetTableValue(arg0->f4C->f94);
     return arg0;
 }

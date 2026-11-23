@@ -1,5 +1,6 @@
 #ifndef CLS_OBJ80406178_H
 #define CLS_OBJ80406178_H
+#include "cls/GnkTask.h"
 /* SlgWorkRef: vtable SlgWorkRef_vtbl (auto/text_8019E8AC.c); ctor/dtor SlgWorkRef_ctor, SlgWorkRef_dtor */
 #define Obj80406178_MEMBERS \
     void *f0;
@@ -22,7 +23,8 @@ typedef struct Obj80401200_cell {
 } Obj80401200_cell;
 /* Obj80401200_f34: object pointed to by SlgGridDistCalc.f34 (moved here from text_80144264.c) */
 typedef struct Obj80401200_f34 {
-    u8 p0[0x48];
+    Obj803DFE00_MEMBERS /* GnkTask base */
+    struct SlgMsgNode f34; /* second base (SlgMsgNode_ctor parent of SlgGridDistCalc) */
     s32 f48; /* tile cell count */
     struct Obj80401200_cell *f4C; /* f48 cells */
     u8 p50[0x4];

@@ -199,7 +199,7 @@ void *SlgUnitStateBoot_ctor(SlgUnitStateBoot *arg0) {
 
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
     arg0->f10 = ((u8 *)SlgUnitStateBoot_vtbl);
-    arg0->f34 = ((u8 *)SlgUnitStateBoot_vtbl) + 0x38;
+    arg0->f34.f0 = ((u8 *)SlgUnitStateBoot_vtbl) + 0x38;
     arg0->f0 = 0x544F4F42;
     arg0->f4 = arg0->f4 | 0x80000000;
     arg0->f60 = 0;

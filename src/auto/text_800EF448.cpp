@@ -716,7 +716,7 @@ void *SlgUnitDoukoku1Custom1StateDestroy_ctor(SlgUnitDoukoku1Custom1StateDestroy
 
     SlgUnitStateDestroy_ctor(arg0, arg1, arg2, arg3, arg4);
     arg0->f10 = ((u8 *)SlgUnitDoukoku1Custom1StateDestroy_vtbl);
-    arg0->f34 = &SlgUnitDoukoku1Custom1StateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitDoukoku1Custom1StateDestroy_vtbl[14];
     if (arg0->f4C->fAC & 0x40) {
         arg0->f48 |= 0x18;
     }

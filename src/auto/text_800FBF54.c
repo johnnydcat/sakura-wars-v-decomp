@@ -302,7 +302,7 @@ void *SlgUnitGaran1007StateAtkNormal_ctor(SlgUnitGaran1007StateAtkNormal *arg0) 
  SlgUnit *self;
  SlgUnitStateAtkNormal_ctor(arg0);
  arg0->f10=SlgUnitGaran1007StateAtkNormal_vtbl;
- arg0->f34=&SlgUnitGaran1007StateAtkNormal_vtbl[14];
+ arg0->f34.f0=&SlgUnitGaran1007StateAtkNormal_vtbl[14];
  arg0->f48|=8;
  self = (SlgUnit *)arg0->f4C->f46C;
  obj=self->f1A8;
@@ -562,7 +562,7 @@ void *SlgUnitGaran1007StateDestroy_ctor(SlgUnitGaran1007StateDestroy *arg0) {
     p = (u8 *)SlgUnitGaran1007StateDestroy_vtbl;
     v = 0.0f;
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34.f0 = p + 0x38;
     arg0->f74 = v;
     arg0->f78 = 0;
     arg0->f7C = 0;

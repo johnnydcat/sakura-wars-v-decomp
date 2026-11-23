@@ -240,7 +240,7 @@ case2:
 p=(SlgUnitStateStay *)(GnkTask_New(0x60));if(p){
 SlgUnitStateStay_ctor(p,arg0,arg1,arg2,arg3);
 p->f10=SlgUnitEntAxStateStay_vtbl;
-p->f34=&SlgUnitEntAxStateStay_vtbl[14];
+p->f34.f0=&SlgUnitEntAxStateStay_vtbl[14];
 SlgUnit_CheckMdlNumber(p->f4C,2,0,-1);
 p->f48|=2;}return p;
 case9:
@@ -399,7 +399,7 @@ void *SlgUnitEntAxStateLockon_ctor(SlgUnitEntAxStateLockon *arg0, void *owner, s
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = SlgUnitEntAxStateLockon_vtbl;
-    arg0->f34 = &SlgUnitEntAxStateLockon_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntAxStateLockon_vtbl[14];
     arg0->f70 = 0;
     return arg0;
 }
@@ -494,7 +494,7 @@ void *SlgUnitEntAxStateAtkNormal_ctor(SlgUnitEntAxStateAtkNormal *arg0, void *ow
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = SlgUnitEntAxStateAtkNormal_vtbl;
-    arg0->f34 = &SlgUnitEntAxStateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntAxStateAtkNormal_vtbl[14];
     arg0->f88 = 0;
     SlgUnit_DeleteAbk(arg0->f4C->f46C, 0x4E20);
     return arg0;
@@ -598,7 +598,7 @@ void *SlgUnitEntAxStateDestroy_ctor(SlgUnitEntAxStateDestroy *arg0, void *owner,
 
     SlgUnitStateDestroy_ctor(arg0);
     arg0->f10 = SlgUnitEntAxStateDestroy_vtbl;
-    arg0->f34 = &SlgUnitEntAxStateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntAxStateDestroy_vtbl[14];
     arg0->f74 = 0;
     arg0->f78 = SlgUnitEntAx_GetSpiralIndex(arg0->f4C);
     arg0->f48 |= 8;

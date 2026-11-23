@@ -323,7 +323,7 @@ SlgUnit *obj;
 s32 state,kind;
 SlgUnitStateBase_ctor(arg0,arg1,arg2,arg3,arg4);
 arg0->f10 = SlgUnitStateLockon_vtbl;
-arg0->f34 = &SlgUnitStateLockon_vtbl[14];
+arg0->f34.f0 = &SlgUnitStateLockon_vtbl[14];
 arg0->f0=0x4E4F434C;
 arg0->f60=0;
 arg0->f64=0;

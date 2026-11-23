@@ -172,7 +172,7 @@ void *SlgUnitEntTank_CreateState(SlgUnitEntTank *arg0, s32 arg1, s32 arg2, s32 a
         if (obj != NULL) {
             SlgUnitStateDestroy_ctor(obj, arg0, arg1, arg2, arg3);
             obj->f10 = ((u8 *)SlgUnitEntTankStateDestroy_vtbl);
-            obj->f34 = ((u8 *)SlgUnitEntTankStateDestroy_vtbl) + 0x38;
+            obj->f34.f0 = ((u8 *)SlgUnitEntTankStateDestroy_vtbl) + 0x38;
             obj->f48 |= 8;
         }
         return obj;

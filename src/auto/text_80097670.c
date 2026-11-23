@@ -7,12 +7,6 @@ typedef struct S_fn_8009773C_arg0 {
 #include "cls/MrsResObject.h"
 #include "cls/GnuParts.h"
 /* structs of this unit (struct conversion, hgen) */
-/* MrsCallbackParts: vtable MrsCallbackParts_vtbl (auto/text_80097670.c) */
-#define MrsCallbackParts_MEMBERS \
-    u8 p0[0x110]; \
-    void (*f110)(void *, s32); \
-    s32 f114;
-typedef struct MrsCallbackParts { MrsCallbackParts_MEMBERS } MrsCallbackParts;
 /* Obj803EAE50: vtable lbl_803EAE50 (auto/text_80097670.c) */
 #define Obj803EAE50_MEMBERS \
     u8 p0[0x12C]; \
@@ -39,21 +33,14 @@ void MrsResObject_ctor(void *arg0, s32 arg1);
 void * MrsResObject_dtor(void *arg0, s32 arg1);
 
 /* unit-local structs (m2 fork A) */
-#define N_fn_80097670_p_MEMBERS \
-    u8 p0[0x10]; \
-    void * f10; \
-    u8 p14[0xFC]; \
-    s32 f110; \
-    s32 f114;
-typedef struct N_fn_80097670_p { N_fn_80097670_p_MEMBERS } N_fn_80097670_p;
 M2C_UNK MrsCallbackObj_ctor(MrsCallbackObj *arg0, s32 arg1) {
     M2C_UNK GnuParts_ctor(void *);
 
-    N_fn_80097670_p *p;
+    MrsCallbackParts *p;
 
     MrsResObject_ctor(arg0, arg1);
     arg0->f10 = MrsCallbackObj_vtbl;
-    p = (N_fn_80097670_p *)((u8 *) arg0 + 0x1C);
+    p = &arg0->f1C;
     GnuParts_ctor(p);
     p->f114 = 0;
     p->f10 = MrsCallbackParts_vtbl;
@@ -113,8 +100,8 @@ void MrsCallbackParts_Draw(MrsCallbackParts *arg0) {
     }
 }
 
-s32 MrsCallbackObj_GetParts(s32 arg0) {
-    return arg0 + 0x1C;
+MrsCallbackParts *MrsCallbackObj_GetParts(MrsCallbackObj *arg0) {
+    return &arg0->f1C;
 }
 
 /* ---- text_800977EC.c: the static initialiser (.ctors) at the end of this file, which fills its tables. */

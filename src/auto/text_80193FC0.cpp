@@ -228,7 +228,7 @@ void *SlgUnitStateFriendCounter_ctor(SlgUnitStateFriendCounter *arg0) {
     f = 0.0f;
     arg0->f10 = vt;
     vt += 0x38;
-    arg0->f34 = vt;
+    arg0->f34.f0 = vt;
     arg0->f0 = 0x54435246;
     arg0->f60 = 0;
     arg0->f64 = 0;

@@ -45,7 +45,7 @@ void *HyCamera_ctor(HyCamera *arg0) {
     if (((s32)arg0->f4) & 0x40000000) {
         return arg0;
     }
-    if (HyCamData_Init(&arg0->f3C, 0) == 0) {
+    if (HyCamData_Init(arg0->f3C_cam, 0) == 0) {
         arg0->f4 |= 0x40000000;
         HyError(3, 0x4B);
         return arg0;
@@ -65,7 +65,7 @@ void *HyCamera_ctor2(HyCamera *arg0, const f32 *arg1, const f32 *arg2, s32 arg3)
  arg0->f10=((u8 *)HyCamera_vtbl);
  HyCamera_Init(arg0,((u8 *)HyCamera_vtbl));
  if(arg0->f4&0x40000000) return arg0;
- if(HyCamData_Init(&arg0->f3C,0)==0) {
+ if(HyCamData_Init(arg0->f3C_cam,0)==0) {
  arg0->f4|=0x40000000;
  HyError(3,0x4B);
  return arg0;
@@ -94,32 +94,28 @@ void *HyCamera_ctor3(void *arg0, s32 arg1) {
  M2C_UNK HyCamData_GetTarget(void *,void *);
  M2C_UNK HyCamData_GetUp(void *,void *);
  M2C_UNK HyCamData_GetRot(void *,void *);
- struct Cam {
- u8 pad0[4]; u32 flags; u8 pad8[8]; u8 *unk10;
- u8 pad14[8]; s32 unk1C; s32 unk20; u8 pad24[0x18];
- f32 mtx[0x21]; f32 unkC0[4]; f32 unkD0[4]; f32 unkE0[4]; s32 unkF0;
- } *a=arg0;
+ HyCamera *a=arg0;
  f32 sp8[4]; f32 z; u32 flags;
  HyBase_ctor(arg0,arg1);
- a->unk10=((u8 *)HyCamera_vtbl);
+ a->f10=((u8 *)HyCamera_vtbl);
  HyCamera_Init(a,((u8 *)HyCamera_vtbl));
- if(a->flags&0x40000000) return a;
- if(HyCamData_Bind(a->mtx,a->unk20)==0) {
- a->flags|=0x40000000; HyError(3,0x4B); return a;
+ if(a->f4&0x40000000) return a;
+ if(HyCamData_Bind(a->f3C_cam,a->f20)==0) {
+ a->f4|=0x40000000; HyError(3,0x4B); return a;
  }
- HyCamData_GetPos(a->unkC0,a->mtx);
- HyCamData_GetTarget(a->unkD0,a->mtx);
- HyCamData_GetUp(a->unkE0,a->mtx);
- HyCamData_GetRot(sp8,a->mtx);
+ HyCamData_GetPos(&a->fC0,a->f3C_cam);
+ HyCamData_GetTarget(&a->fD0,a->f3C_cam);
+ HyCamData_GetUp(&a->fE0,a->f3C_cam);
+ HyCamData_GetRot(sp8,a->f3C_cam);
  z=-sp8[2];
- a->unk1C=0;
- flags=a->flags;
- a->flags=flags|0x20000000;
- a->unkF0=10430.378f*z;
+ a->f1C=0;
+ flags=a->f4;
+ a->f4=flags|0x20000000;
+ a->fF0=10430.378f*z;
  return a;
 }
 
-void *HyCamera_dtor(HyBase *arg0, s32 arg1) {
+void *HyCamera_dtor(HyCamera *arg0, s32 arg1) {
     M2C_UNK HyCamData_Release(void *);
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
@@ -128,7 +124,7 @@ void *HyCamera_dtor(HyBase *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->f10 = ((u8 *)HyCamera_vtbl);
         if (((s32)arg0->f4) & 0x20000000) {
-            HyCamData_Release(&arg0->f3C);
+            HyCamData_Release(arg0->f3C_cam);
         }
         HyBase_dtor(arg0, 0);
         if (arg1 > 0) {
@@ -291,56 +287,44 @@ void HyCamera_OrbitYaw(void *arg0, s32 arg1) {
     HyCamera_Orbit(arg0, sp8);
 }
 
-void HyCamera_GetViewMatrix(void *arg0, s32 arg1) {
+void HyCamera_GetViewMatrix(HyCamera *arg0, s32 arg1) {
     M2C_UNK HyCamera_UpdateMatrix();
     M2C_UNK IzMtx_Copy();
 
     HyCamera_UpdateMatrix(arg0);
-    IzMtx_Copy(arg1, (s32) arg0 + 0x90);
+    IzMtx_Copy(arg1, arg0->f90);
 }
 
-s32 HyCamera_GetViewMatrixPtr(s32 arg0) {
+s32 HyCamera_GetViewMatrixPtr(HyCamera *arg0) {
     M2C_UNK HyCamera_UpdateMatrix();
     HyCamera_UpdateMatrix();
-    return arg0 + 0x90;
+    return (s32)arg0->f90;
 }
 
-s32 HyCamera_ApplyMotion(void *arg0, void *arg1) {
+s32 HyCamera_ApplyMotion(HyCamera *a, HyCameraMotion *b) {
     f32 HyCameraMotion_GetFrame(void *);
     M2C_UNK HyCamData_GetPos(void *, void *);
     M2C_UNK HyCamData_GetTarget(void *, void *);
     M2C_UNK HyCamData_GetUp(void *, void *);
     M2C_UNK HyCamData_GetRot(void *, void *);
     M2C_UNK HyCamMotionData_Eval(void *, void *);
-    struct Cam {
-        u8 pad0[4];
-        u32 flags;
-        u8 pad8[0x34];
-        f32 mtx[0x21];
-        f32 unkC0[4];
-        f32 unkD0[4];
-        f32 unkE0[4];
-        s32 unkF0;
-        s32 unkF4;
-    } *a = arg0, *b = arg1;
     f32 sp8[4];
     s32 ret = 0;
 
-    if ((a->flags & 0x20000000) && (b->flags & 0x20000000)) {
+    if ((a->f4 & 0x20000000) && (b->f4 & 0x20000000)) {
         HyCameraMotion_GetFrame(b);
-        HyCamMotionData_Eval(a->mtx, b->mtx);
-        HyCamData_GetPos(a->unkC0, a->mtx);
-        HyCamData_GetTarget(a->unkD0, a->mtx);
-        HyCamData_GetUp(a->unkE0, a->mtx);
-        HyCamData_GetRot(sp8, a->mtx);
-        a->unkF0 = 10430.378f * -sp8[2];
-        a->unkF4 = 1;
+        HyCamMotionData_Eval(a->f3C_cam, &b->f3C);
+        HyCamData_GetPos(&a->fC0, a->f3C_cam);
+        HyCamData_GetTarget(&a->fD0, a->f3C_cam);
+        HyCamData_GetUp(&a->fE0, a->f3C_cam);
+        HyCamData_GetRot(sp8, a->f3C_cam);
+        a->fF0 = 10430.378f * -sp8[2];
+        a->fF4 = 1;
         ret = 1;
     }
     return ret;
 }
 
-struct CamView { u8 pad0[0x90]; f32 view[3][4]; };
 s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
     f32 HyCameraMotion_GetFrame(void *);
     M2C_UNK HyCamera_UpdateMatrix();
@@ -353,7 +337,6 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
     u8 sp38[0x60];
     s32 ret = 0;
     void *p;
-    struct CamView *cv = (struct CamView *)arg0;
 
     if ((arg0->f4 & 0x20000000) && (arg1->f4 & 0x20000000)) {
         if (HyCamData_Init(sp38, 0) == 0) {
@@ -366,7 +349,7 @@ s32 HyCamera_ApplyMotionMatrix(HyCamera *arg0, S8035F118 *arg1) {
         HyCamMotionData_Eval(sp38, arg1->f3C);
         HyCamData_CalcViewMtx(sp8, sp38);
         HyCamData_Release(sp38);
-        p = cv->view;
+        p = arg0->f90;
         IzMtx_Concat(p, sp8, p);
         arg0->fF4 = 0;
         ret = 1;
@@ -414,38 +397,28 @@ M2C_UNK HyCamera_TranslateLocal(HyCamera *arg0, f32 x, f32 y, f32 z, s32 arg1, s
 /* stripped by the linker: names 0.0f before HyCamera_UpdateMatrix does, as in the game's pool */
 f32 sakens_8035EE54_pool(void) { return 0.0f; }
 
-M2C_UNK HyCamera_UpdateMatrix(void *arg0);
-M2C_UNK HyCamera_UpdateMatrix(void *arg0) {
+M2C_UNK HyCamera_UpdateMatrix(HyCamera *a);
+M2C_UNK HyCamera_UpdateMatrix(HyCamera *a) {
     M2C_UNK HyCamData_CalcViewMtx(void *, void *);
     M2C_UNK HyCamData_SetPos(void *, void *);
     M2C_UNK HyCamData_SetTarget(void *, void *);
     M2C_UNK HyCamData_SetUp(void *, void *);
     M2C_UNK HyCamData_SetRot(void *, void *);
-    struct Cam {
-        u8 pad0[0x3C];
-        f32 mtx[0x15];
-        f32 unk90[0xC];
-        f32 unkC0[4];
-        f32 unkD0[4];
-        f32 unkE0[4];
-        s32 unkF0;
-        s32 unkF4;
-    } *a = arg0;
     f32 q[4];
     f32 angle;
 
-    if (a->unkF4 != 0) {
-        HyCamData_SetPos(a->mtx, a->unkC0);
-        HyCamData_SetTarget(a->mtx, a->unkD0);
-        HyCamData_SetUp(a->mtx, a->unkE0);
-        angle = 2.0f * (3.1415927f * (-(f32)a->unkF0 / 65536.0f));
+    if (a->fF4 != 0) {
+        HyCamData_SetPos(a->f3C_cam, &a->fC0);
+        HyCamData_SetTarget(a->f3C_cam, &a->fD0);
+        HyCamData_SetUp(a->f3C_cam, &a->fE0);
+        angle = 2.0f * (3.1415927f * (-(f32)a->fF0 / 65536.0f));
         q[0] = 0.0f;
         q[1] = 0.0f;
         q[3] = 1.0f;
         q[2] = angle;
-        HyCamData_SetRot(a->mtx, q);
-        HyCamData_CalcViewMtx(a->unk90, a->mtx);
-        a->unkF4 = 0;
+        HyCamData_SetRot(a->f3C_cam, q);
+        HyCamData_CalcViewMtx(a->f90, a->f3C_cam);
+        a->fF4 = 0;
     }
 }
 

@@ -83,7 +83,7 @@ void *SlgUnitStateGenerate_ctor(SlgUnitStateGenerate *arg0) {
 
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
     arg0->f10 = SlgUnitStateGenerate_vtbl;
-    arg0->f34 = &SlgUnitStateGenerate_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateGenerate_vtbl[14];
     arg0->f0 = 0x454E4547;
     arg0->f60 = 0;
     obj = gSlgWork->f50;

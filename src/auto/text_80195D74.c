@@ -136,7 +136,7 @@ T_lbl_8056FFBC *target;
 SlgFreeCursorUnit *actor; void *effect; void *resource;
 SlgUnitStateBase_ctor(arg0,arg1,arg2,arg3,arg4);
 arg0->f10=SlgUnitStateJump_vtbl;
-arg0->f34=&SlgUnitStateJump_vtbl[14];
+arg0->f34.f0=&SlgUnitStateJump_vtbl[14];
 IzKeyCurve_ctor(arg0->f60);
 arg0->f0 = 0x504D554A;
 if(arg4==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */

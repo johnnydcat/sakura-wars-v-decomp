@@ -1037,7 +1037,7 @@ void fn_800D3434(Obj803ED060 *arg0) {
         IzMtx_Identity(matrix);
         for(col=0;col<8;col++) {
             VMotion *obj=SysDiamantePlayer_NewPlayer(arg0->f64,1);
-            arg0->f90_a[row][col]=(s32)obj;
+            arg0->f90_m[row][col]=obj;
             IzMtx_Copy((unsigned long)obj->f10, (unsigned long)matrix);
             x-=dx; y-=dy;
             IzMtx_Identity(matrix);
@@ -1045,10 +1045,10 @@ void fn_800D3434(Obj803ED060 *arg0) {
             pos.x=x; pos.y=y; pos.z=zero;
             IzMtx_CopyTranslate(matrix,matrix,&pos);
             if(row==((u32)arg0->f58)) {
-                MotionCall03((VMotion *)arg0->f90_a[row][col],-1,1);
+                MotionCall03(arg0->f90_m[row][col],-1,1);
                 fn_800D2ECC(arg0,row,col);
-                if(col!=((u32)arg0->f54)) fn_800D8C1C((void *)arg0->f90_a[row][col],lbl_803B9FB0,1,-1,6);
-            } else MotionCall06((VMotion *)arg0->f90_a[row][col],-1);
+                if(col!=((u32)arg0->f54)) fn_800D8C1C(arg0->f90_m[row][col],lbl_803B9FB0,1,-1,6);
+            } else MotionCall06(arg0->f90_m[row][col],-1);
         }
     }
 }
@@ -1078,7 +1078,7 @@ void fn_800D35D8(Obj803ED060 *arg0) {
         position.x=x; position.y=y; position.z=0.0f;
         IzMtx_CopyTranslate(matrix,matrix,&position);
     }
-    ((VMotion *)arg0->f70_a[arg0->f54])->v03(13,1);
+    arg0->f70_m[arg0->f54]->v03(13,1);
     fn_8001B480(arg0->f70_a[arg0->f54],12,1,0);
     ((VMotion *)arg0->f6C)->v03(14,1);
     fn_8001B480(arg0->f6C,14,1,arg0->f54);
@@ -1093,7 +1093,7 @@ void fn_800D3784(Obj803ED060 *arg0) {
     temp_r3 = SysDiamantePlayer_NewPlayer(arg0->f64, 3);
     arg0->f454 = (s32)temp_r3;
     temp_r3->v06(-1);
-    ((VMotion *)arg0->f450_a[arg0->f5C])->v03(-1, 1);
+    arg0->f450_m[arg0->f5C]->v03(-1, 1);
     fn_800D3114(arg0, arg0->f5C, arg0->f58, arg0->f54);
 }
 
@@ -1114,7 +1114,7 @@ p=(VMotion *)(self->f70[arg0->f54]);
 p->v03(13,1);
 fn_8001B480(arg0->f70_a[arg0->f54],13,1,21);
 fn_8001B480(arg0->f6C,14,1,arg0->f54+23);
-p=(VMotion *)((void *)arg0->f450_a[arg0->f5C]);
+p=arg0->f450_m[arg0->f5C];
 p->v03(-1,1);
 fn_8001B480(self->f450[arg0->f5C],-1,1,7);
 fn_800D3114(arg0,arg0->f5C,arg0->f58,arg0->f54);
@@ -1142,12 +1142,12 @@ void fn_800D3968(Obj803ED060 *arg0) {
             cur = 0;
         }
         if (i != prev && i != cur && i != next) {
-            ((VMotion *)arg0->f70_a[i])->v06(0xD);
+            arg0->f70_m[i]->v06(0xD);
         }
     }
-    fn_800D8C1C((void *)arg0->f90_a[arg0->f58][arg0->f54], lbl_803B9FB0, 1, -1, 0x14);
+    fn_800D8C1C(arg0->f90_m[arg0->f58][arg0->f54], lbl_803B9FB0, 1, -1, 0x14);
     fn_8001B480(arg0->f70_a[arg0->f54], 0xC, 1, 7);
-    fn_800D8C1C((void *)arg0->f450_a[arg0->f5C], lbl_803B9FD4, 1, -1, 8);
+    fn_800D8C1C(arg0->f450_m[arg0->f5C], lbl_803B9FD4, 1, -1, 8);
     arg0->f5C = (arg0->f5C + 1) % 2;
 }
 
@@ -1180,9 +1180,9 @@ void fn_800D3AC0(Obj803ED060 *arg0, u32 arg1, s32 arg2) {
 
 void fn_800D3BC8(Obj803ED060 *arg0, s32 arg1) {
 
-    ((VMotion *)arg0->f450_a[arg0->f5C])->v03(-1, 1);
+    arg0->f450_m[arg0->f5C]->v03(-1, 1);
     fn_800D3114(arg0, arg0->f5C, arg0->f58, arg0->f54);
-    fn_800D8C1C((void *)arg0->f450_a[arg0->f5C], lbl_803B9FD4, 1, -1, arg1 ? 1 : 2);
+    fn_800D8C1C(arg0->f450_m[arg0->f5C], lbl_803B9FD4, 1, -1, arg1 ? 1 : 2);
 }
 
 M2C_UNK fn_800D3C6C(Obj803ED060 *arg0,s32 arg1) {
@@ -1197,11 +1197,11 @@ fn_800D3BC8(arg0,arg1);
 }
 
 void fn_800D3D50(Obj803ED060 *arg0, u32 arg1, s32 arg2) {
-    ((VMotion *)arg0->f90_a[arg0->f58][arg1])->v06(-1);
+    arg0->f90_m[arg0->f58][arg1]->v06(-1);
 }
 
 void fn_800D3D7C(Obj803ED060 *arg0, s32 arg1) {
-    ((VMotion *)arg0->f450_a[arg0->f5C])->v06(-1);
+    arg0->f450_m[arg0->f5C]->v06(-1);
     arg0->f5C = (arg0->f5C + 1) % 2;
 }
 
@@ -1283,9 +1283,9 @@ fn_8001B480(arg0->f6C,10,1,5);
 i=0;
 do {
 if(i==((u32)arg0->f54))
-fn_800D8C1C((void *)arg0->f90_a[arg0->f58][i],lbl_803B9FB0,1,-1,5);
+fn_800D8C1C(arg0->f90_m[arg0->f58][i],lbl_803B9FB0,1,-1,5);
 else
-fn_800D8C1C((void *)arg0->f90_a[arg0->f58][i],lbl_803B9FB0,1,-1,11);
+fn_800D8C1C(arg0->f90_m[arg0->f58][i],lbl_803B9FB0,1,-1,11);
 i++;
 }while(i<8);
 j=0;
@@ -1302,9 +1302,9 @@ j++;
 fn_8001B480(arg0->f6C,14,1,10);
 fn_8001B480(arg0->f6C,10,0,5);
 fn_8001B480(arg0->f6C,19,0,5);
-fn_800D8C1C((void *)arg0->f450_a[arg0->f5C],lbl_803B9FD4,1,-1,5);
+fn_800D8C1C(arg0->f450_m[arg0->f5C],lbl_803B9FD4,1,-1,5);
 arg0->f5C=(arg0->f5C+1)%2;
-child=(D3F94Obj *)((void *)arg0->f450_a[arg0->f5C]);
+child=(D3F94Obj *)(arg0->f450_m[arg0->f5C]);
 child->s8(-1);
 }
 void SysSaveLoad_Phase3Pre(void *arg0) {

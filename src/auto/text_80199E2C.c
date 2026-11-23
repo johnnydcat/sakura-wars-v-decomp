@@ -73,7 +73,7 @@ void *SlgUnitStateStay_ctor(SlgUnitStateStay *arg0) {
 
     SlgUnitStateBase_ctor();
     arg0->f10 = SlgUnitStateStay_vtbl;
-    arg0->f34 = &SlgUnitStateStay_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateStay_vtbl[14];
     arg0->f0 = 0x59415453;
     return arg0;
 }

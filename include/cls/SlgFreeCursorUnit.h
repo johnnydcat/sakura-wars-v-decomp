@@ -103,12 +103,12 @@
     f32 f1A0; \
     f32 f1A4; \
     struct HyObject *f1A8; \
-    u8 *f1AC; \
+    struct SlgUnit_res *f1AC; /* f1B0 records (cls/SlgUnit.h) */ \
     u32 f1B0; \
     s32 f1B4; \
     s32 f1B8; \
-    s32 f1BC; \
-    s32 f1C0; \
+    struct GnuMdlInfo_entry *f1BC; /* the f21C entry of the current motion f1B4 */ \
+    struct GnuMdlInfo_entry *f1C0; /* the previous f1BC */ \
     f32 f1C4; \
     f32 f1C8; \
     f32 f1CC; \

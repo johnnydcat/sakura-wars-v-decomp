@@ -1086,7 +1086,7 @@ void *SlgUnitTn2StateLockon_ctor(SlgUnitTn2StateLockon *arg0) {
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = SlgUnitTn2StateLockon_vtbl;
-    arg0->f34 = &SlgUnitTn2StateLockon_vtbl[14];
+    arg0->f34.f0 = &SlgUnitTn2StateLockon_vtbl[14];
     obj = (Obj803FBBA0_f4C *)arg0->f4C;
     if (obj->f3B4 != 3) {
         return arg0;

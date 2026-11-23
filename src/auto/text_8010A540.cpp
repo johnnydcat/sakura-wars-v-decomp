@@ -277,7 +277,7 @@ void *SlgUnitTn1TeStateAtkNormal_ctor(SlgUnitTn1TeStateAtkNormal *arg0, SlgUnitT
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitTn1TeStateAtkNormal_vtbl);
-    arg0->f34 = &SlgUnitTn1TeStateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitTn1TeStateAtkNormal_vtbl[14];
     arg0->f88 = 0;
     arg0->f8C = 0;
     arg0->f90 = 1;
@@ -334,7 +334,7 @@ if(!owner3->f21C) entry=0; else {
 index=SlgUnit_RemapResId(owner3,0x44); data=owner3->f21C;
 if(index>=(data->f18)->f8) entry=0; else entry=&data->f1C[index];
 }
-arg0->f4C->f1BC = (s32)entry;
+arg0->f4C->f1BC = entry;
 HyObject_SetModel((s32)arg0->f4C->f1A8,anim0->f0);
 HyObject_SetMotion((s32)arg0->f4C->f1A8,anim0->f4);
 HyObject_SetF44((s32)arg0->f4C->f1A8,anim0->fC);

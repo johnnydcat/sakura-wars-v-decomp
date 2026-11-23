@@ -425,7 +425,7 @@ void *SlgUnitUkikumo4002StateDestroy_ctor(SlgUnitUkikumo4002StateDestroy *arg0) 
     p = ((u8 *)SlgUnitUkikumo4002StateDestroy_vtbl);
     v = lbl_805728C0;
     arg0->f10 = p;
-    arg0->f34 = (void *)(p + 0x38);
+    arg0->f34.f0 = (void *)(p + 0x38);
     arg0->f74 = v;
     arg0->f7C = 0;
     arg0->f78 = 0;

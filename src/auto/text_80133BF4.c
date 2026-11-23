@@ -263,7 +263,7 @@ void *SlgUnitChar10010StateDestroy_ctor(SlgUnitChar10010StateDestroy *arg0) {
     SlgUnitStateDestroy_ctor(arg0);
     p = ((u8 *)SlgUnitChar10010StateDestroy_vtbl);
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34.f0 = p + 0x38;
     arg0->f74 = lbl_80572CB0;
     arg0->f48 |= 8;
     if ((s32)arg0->f4C->fAC & 0x40) {

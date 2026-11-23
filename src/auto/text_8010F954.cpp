@@ -361,7 +361,7 @@ void *SlgUnitTn2GodStateGenerate_ctor(SlgUnitTn2GodStateGenerate *arg0, void *ar
 
     SlgUnitStateGenerate_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitTn2GodStateGenerate_vtbl);
-    arg0->f34 = &SlgUnitTn2GodStateGenerate_vtbl[14];
+    arg0->f34.f0 = &SlgUnitTn2GodStateGenerate_vtbl[14];
     arg0->f64 = 0;
     arg0->f68 = SlgUnitTn2GodGenerateOffsets[0].f0;
     arg0->f70 = 6;

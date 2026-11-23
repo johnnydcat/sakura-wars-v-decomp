@@ -261,14 +261,11 @@ s32 SlgUnitDoukokuI_ResumeChar(SlgUnitDoukokuI *arg0, s32 *arg1) {
     return 4;
 }
 
-typedef struct T800F21D8_e {
-    s32 f0;
-} T800F21D8_e;
 void SlgUnitDoukokuI_Phase2Pre(SlgUnitDoukokuI *arg0) {
 M2C_UNK IzTask_Phase2Pre(void *); s32 SlgUnits_FindById(s32,s32);
 M2C_UNK SlgUnit_UpdateTransform(void *); M2C_UNK HyObject_SetFrame(s32,f32);
 extern T_lbl_8056FFBC *gSlgWork;
-s32 offset; u32 i; T_fn_800F283C_arg1 *obj; s32 flagsB; s32 flagsA;
+u32 i; T_fn_800F283C_arg1 *obj; s32 flagsB; s32 flagsA;
 IzTask_Phase2Pre(arg0);
 if(arg0->f4CC>=0) {
 obj=(T_fn_800F283C_arg1 *)SlgUnits_FindById((s32)&gSlgWork->f64,arg0->f4CC);
@@ -288,8 +285,8 @@ obj->fF8=arg0->fF8;
 obj->fA4=flagsA;
 obj->fB0=flagsB;
 SlgUnit_UpdateTransform(obj);
-for(i=0,offset=0;i<arg0->f1B0;offset+=12,i++)
-HyObject_SetFrame(((T800F21D8_e *)(arg0->f1AC+offset))->f0,arg0->f1C8);
+for(i=0;i<arg0->f1B0;i++)
+HyObject_SetFrame((s32)arg0->f1AC[i].f0,arg0->f1C8);
 }
 }
 }
@@ -410,7 +407,7 @@ void *SlgUnitDoukokuIStateAtkNormal_ctor(SlgUnitDoukokuIStateAtkNormal *arg0, Sl
     void **list;
     SlgUnitStateBase_ctor(arg0,arg1);
     arg0->f10 = ((u8 *)SlgUnitDoukokuIStateAtkNormal_vtbl);
-    arg0->f34 = &SlgUnitDoukokuIStateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitDoukokuIStateAtkNormal_vtbl[14];
     arg0->f60 = 0;
     SlgUnit_CheckMdlNumber(((s32)arg0->f4C),0x48,0,-1);
     p = (Obj80406F80_f4C *)arg0->f4C;
@@ -479,7 +476,7 @@ void *SlgUnitDoukokuIStateDestroy_ctor(SlgUnitDoukokuIStateDestroy *arg0, T_fn_8
 
     SlgUnitStateDestroy_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitDoukokuIStateDestroy_vtbl);
-    arg0->f34 = &SlgUnitDoukokuIStateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitDoukokuIStateDestroy_vtbl[14];
     if (arg1->f4CC >= 0) {
         obj = (T_fn_800F283C_arg1 *)SlgUnits_FindById((s32)&gSlgWork->f64, arg1->f4CC);
         arg1->f4CC = -1;

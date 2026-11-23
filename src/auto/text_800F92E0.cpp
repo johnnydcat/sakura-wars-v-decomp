@@ -601,7 +601,7 @@ void *SlgUnitEntSteamStateBeginTurn_ctor(SlgUnitEntSteamStateBeginTurn *arg0) {
 
     SlgUnitStateBeginTurn_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitEntSteamStateBeginTurn_vtbl);
-    arg0->f34 = &SlgUnitEntSteamStateBeginTurn_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntSteamStateBeginTurn_vtbl[14];
     if (SlgUnit_FindFirstAbk((s32)arg0->f4C, 7) != 0) {
         return arg0;
     }
@@ -780,7 +780,7 @@ void *SlgUnitEntSteamStateYell_ctor(SlgUnitEntSteamStateYell *arg0, void *unused
 
     SlgUnitStateYell_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitEntSteamStateYell_vtbl);
-    arg0->f34 = &SlgUnitEntSteamStateYell_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntSteamStateYell_vtbl[14];
     arg0->f60 = 0;
     arg0->f64 = 0.0f;
     arg0->f68 = SlgUnitEntSteam_FindHurtHead();

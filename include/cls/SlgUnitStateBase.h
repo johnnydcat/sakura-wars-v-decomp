@@ -1,13 +1,13 @@
 #ifndef CLS_OBJ80406F80_H
 #define CLS_OBJ80406F80_H
 #include "cls/GnkTask.h"
+#include "cls/SlgWorkRef.h"
 #include "cls/SlgUnit.h"
 #include "cls/SlgFreeCursorUnit.h"
 /* SlgUnitStateBase: vtable SlgUnitStateBase_vtbl (auto/text_801BE204.c); ctor/dtor SlgUnitStateBase_ctor; base GnkTask */
 #define Obj80406F80_MEMBERS \
     Obj803DFE00_MEMBERS \
-    void *f34; \
-    u8 p38[0x10]; \
+    struct SlgMsgNode f34; /* the second base (SlgMsgNode_ctor / SlgMsgNode_dtor at this + 0x34) */ \
     u32 f48; \
     union { \
         struct SlgFreeCursorUnit *f4C; /* the owning actor */ \
@@ -141,11 +141,6 @@ typedef struct SlgUnitStateAtkCoop { Obj804053F0_MEMBERS } SlgUnitStateAtkCoop;
 #define Obj80405448_MEMBERS \
     Obj80406F80_MEMBERS
 typedef struct SlgUnitStateAtkCooped { Obj80405448_MEMBERS } SlgUnitStateAtkCooped;
-/* Obj804054A0_f6C: object pointed to by SlgUnitStateAtkNormal.f6C (pointee struct, s52; moved here in wave 2) */
-#define Obj804054A0_f6C_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct Obj804054A0_f6C { Obj804054A0_f6C_MEMBERS } Obj804054A0_f6C;
 /* SlgUnitStateAtkNormal: vtable SlgUnitStateAtkNormal_vtbl (auto/text_8018C9F0.cpp); ctor/dtor SlgUnitStateAtkNormal_ctor; base SlgUnitStateBase */
 #define Obj804054A0_MEMBERS \
     Obj80406F80_MEMBERS \
@@ -160,25 +155,34 @@ typedef struct Obj804054A0_f6C { Obj804054A0_f6C_MEMBERS } Obj804054A0_f6C;
     s32 *f80; \
     s32 f84;
 typedef struct SlgUnitStateAtkNormal { Obj804054A0_MEMBERS } SlgUnitStateAtkNormal;
+/* Obj80405540_f80: a 0x1C-byte entry of the special attack tables (SlgUnitStateAtkSpecial.f68 / f70, f6C / f74 entries;
+ * f80 / f84 point at the entry whose f0 matches; moved here from auto/text_8018D934.cpp) */
+typedef struct Obj80405540_f80 {
+    s32 f0;
+    s32 f4;
+    f32 f8[3]; /* position (IzMtx_CopyTranslate) */
+    s32 f14;
+    s32 f18;
+} Obj80405540_f80;
 /* SlgUnitStateAtkSpecial: vtable SlgUnitStateAtkSpecial_vtbl (auto/text_8018D934.cpp); ctor/dtor SlgUnitStateAtkSpecial_ctor; base SlgUnitStateBase */
 #define Obj80405540_MEMBERS \
     Obj80406F80_MEMBERS \
     s32 f60; \
     f32 f64; \
-    void *f68; \
+    struct Obj80405540_f80 *f68; /* a table of f6C entries */ \
     s32 f6C; \
-    void *f70; \
+    struct Obj80405540_f80 *f70; /* a table of f74 entries */ \
     s32 f74; \
-    void *f78; \
-    void *f7C; \
-    void *f80; \
-    void *f84; \
+    struct Obj80405540_f80 *f78; /* the entry f80 takes when f68 has none */ \
+    struct Obj80405540_f80 *f7C; /* the entry f84 takes when f70 has none */ \
+    struct Obj80405540_f80 *f80; \
+    struct Obj80405540_f80 *f84; \
     s32 f88; \
     s32 f8C; \
     s32 f90; \
     s32 f94; \
     u8 p98[0x4]; \
-    void *f9C; \
+    struct Obj80405540_f9C *f9C; /* the S801A67E0_f238.f348 block of the current unit */ \
     void *fA0;
 typedef struct SlgUnitStateAtkSpecial { Obj80405540_MEMBERS } SlgUnitStateAtkSpecial;
 /* SlgUnitStateAtkUnion: vtable SlgUnitStateAtkUnion_vtbl (auto/text_8018F848.cpp); ctor/dtor SlgUnitStateAtkUnion_ctor; base SlgUnitStateBase */
@@ -191,8 +195,8 @@ typedef struct SlgUnitStateAtkSpecial { Obj80405540_MEMBERS } SlgUnitStateAtkSpe
     s32 f70; \
     struct SlgFreeCursorUnit *f74; \
     struct SlgFreeCursorUnit *f78; \
-    void *f7C; \
-    void *f80; \
+    struct HyObject *f7C; /* the motion objects of f74 / f78 (HyObject_ctor, HyObject_SetModel / _SetMotion / _SetFrame) */ \
+    struct HyObject *f80; \
     s32 f84;
 typedef struct SlgUnitStateAtkUnion { Obj804055F0_MEMBERS } SlgUnitStateAtkUnion;
 /* SlgUnitStateBeginTurn: vtable SlgUnitStateBeginTurn_vtbl (auto/text_801913E0.cpp); ctor/dtor SlgUnitStateBeginTurn_ctor; base SlgUnitStateBase */

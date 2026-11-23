@@ -285,7 +285,7 @@ bl_8056FFBC;
     case 0x2C:
       q = lbl_803BC8E8;
       IzVec_Add(&q.x, &q.x, (((arg0->f4C))->f46C) + 0xBC);
-      p = gSlgWork->fBB4;
+      p = gSlgWork->fBB4[0];
       p->fBC = q.x;
       p->fC0 = q.y;
       p->fC4 = q.z;
@@ -371,7 +371,7 @@ bl_8056FFBC;
         owner = 0;
       }
     }
-      fn_801B444C(p = gSlgWork->fBB4, (arg0->f60) + 0x2773, (s32)gSlgWork, w.v[arg0->f60]);
+      fn_801B444C(p = gSlgWork->fBB4[0], (arg0->f60) + 0x2773, (s32)gSlgWork, w.v[arg0->f60]);
       eff = SlgUnit_CreateAbkFromDesc(arg0->f4C, (s32)owner, (arg0->f60) + 0x2774, 0);
       eff->fFC = 0.0f;
       SlgUnitAbk_AttachToUnit(eff, p->f90, -1);
@@ -414,7 +414,7 @@ bl_8056FFBC;
         owner = 0;
       }
     }
-      fn_801B444C(p = gSlgWork->fBB4, (arg0->f60) + 0x2773, (s32)gSlgWork, w.v[arg0->f60]);
+      fn_801B444C(p = gSlgWork->fBB4[0], (arg0->f60) + 0x2773, (s32)gSlgWork, w.v[arg0->f60]);
       eff = SlgUnit_CreateAbkFromDesc(arg0->f4C, (s32)owner, (arg0->f60) + 0x2774, 0);
       eff->fFC = 0.0f;
       SlgUnitAbk_AttachToUnit(eff, p->f90, -1);
@@ -437,7 +437,7 @@ void *SlgUnitGaran1003StateDestroy_ctor(SlgUnitGaran1003StateDestroy *arg0) {
     p = SlgUnitGaran1003StateDestroy_vtbl;
     v = 0.0f;
     arg0->f10 = p;
-    arg0->f34 = &p[14];
+    arg0->f34.f0 = &p[14];
     arg0->f74 = v;
     arg0->f78 = 0;
     return arg0;

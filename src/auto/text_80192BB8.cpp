@@ -197,7 +197,7 @@ SlgUnit *obj;
 Obj80406E20V *child;
 ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
 arg0->f10 = SlgUnitStateDestroy_vtbl;
-arg0->f34 = &SlgUnitStateDestroy_vtbl[14];
+arg0->f34.f0 = &SlgUnitStateDestroy_vtbl[14];
 arg0->f0=0x59525344;
 arg0->f4|=0x80000000;
 gSlgUnitStateDestroy=(T_lbl_8056FF48 *)(arg0);

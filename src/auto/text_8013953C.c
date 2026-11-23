@@ -482,7 +482,7 @@ switch(arg1){
 case 5:p=GnkTask_New(0x68);if(p){
 SlgUnitStateEndTurn_ctor(p,arg0,arg1,arg2,arg3);
 p->f10=((u8 *)SlgUnitKodokuGeneStateEndTurn_vtbl);
-p->f34=(u8 *)&SlgUnitKodokuGeneStateEndTurn_vtbl[14];
+p->f34.f0=(u8 *)&SlgUnitKodokuGeneStateEndTurn_vtbl[14];
 }return p;
 case 26:p=GnkTask_New(0x74);if(p)p=((void *(*)(void *, SlgUnitKodokuGene *, s32, s32, s32))SlgUnitKodokuGeneStateGenerate_ctor)(p,arg0,arg1,arg2,arg3);return p;
 case 21:p=GnkTask_New(0x74);if(p)p=((void *(*)(void *, SlgUnitKodokuGene *, s32, s32, s32))SlgUnitKodokuGeneStateDestroy_ctor)(p,arg0,arg1,arg2,arg3);return p;
@@ -562,7 +562,7 @@ extern "C" void *SlgUnitKodokuGeneStateGenerate_ctor(SlgUnitKodokuGeneStateGener
 
     SlgUnitStateGenerate_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitKodokuGeneStateGenerate_vtbl);
-    arg0->f34 = &SlgUnitKodokuGeneStateGenerate_vtbl[14];
+    arg0->f34.f0 = &SlgUnitKodokuGeneStateGenerate_vtbl[14];
     arg0->f64 = 0;
     arg0->f68 = 0.0f;
     arg0->f6C = 0;

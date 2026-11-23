@@ -407,7 +407,7 @@ void SlgUnitKusakageLeftArmStateLockon_Phase2Pre(SlgUnitKusakageLeftArmStateLock
             IzMtx_SetIdentity(sp8);
             IzMtx_Copy(&temp_r3->f114, sp8);
             temp_r3->fE8 = ((s32)temp_r3->fE8) | 2;
-            SlgUnitAbk_AttachToUnit(temp_r3, gSlgWork->fBB4->f90, -1);
+            SlgUnitAbk_AttachToUnit(temp_r3, gSlgWork->fBB4[0]->f90, -1);
         }
     }
 }
@@ -492,7 +492,7 @@ void SlgUnitKusakageLeftArmStateAtkNormal_OnMessage(SlgUnitKusakageLeftArmStateA
         b->fA4 |= 0x02000000;
         b->fB0 |= 0x40;
         {
-            p = gSlgWork->fBB4;
+            p = gSlgWork->fBB4[0];
             q.x = lbl_80572684;
             q.y = lbl_80572688;
             q.z = lbl_80572680;
@@ -559,7 +559,7 @@ void *SlgUnitKusakageLeftArmStateDestroy_ctor(SlgUnitKusakageLeftArmStateDestroy
     p = ((u8 *)SlgUnitKusakageLeftArmStateDestroy_vtbl);
     v = lbl_80572680;
     arg0->f10 = (void *)p;
-    arg0->f34 = (void *)(p + 0x38);
+    arg0->f34.f0 = (void *)(p + 0x38);
     arg0->f74 = v;
     arg0->f78 = 0;
     SlgUnit_Vibrate((s32)arg0->f4C, 0x14, p + 0x38);

@@ -66,10 +66,7 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 pC8[0x154]; \
     struct GnuMdlInfo *f21C; \
     u8 p220[0x18]; \
-    struct SlgUnitParam_134CB0 *f238;
-/* SlgUnitParam_134CB0: the unit's parameter block (f238): 12-byte sound records from 0x3B0 */
-typedef struct SlgUnitSound_134CB0 { s32 f0; u8 p4[0x4]; s32 f8; } SlgUnitSound_134CB0;
-typedef struct SlgUnitParam_134CB0 { u8 p0[0x3B0]; SlgUnitSound_134CB0 f3B0[1]; } SlgUnitParam_134CB0;
+    struct S801A67E0_f238 *f238; /* the unit's parameter block */
 struct Obj803FF8A0_f4C { Obj803FF8A0_f4C_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
@@ -401,7 +398,7 @@ s32 direction,threshold,id;
 u32 index;
 SlgUnitStateLockon_ctor();
 arg0->f10=((u8 *)SlgUnitChar10015StateLockon_vtbl);
-arg0->f34=&SlgUnitChar10015StateLockon_vtbl[14];
+arg0->f34.f0=&SlgUnitChar10015StateLockon_vtbl[14];
 arg0->f70=0;
 arg0->f74=0;
 arg0->f78=0;
@@ -630,7 +627,7 @@ void SlgUnitChar10015StateAtkNormal_Hit(SlgUnitChar10015StateAtkNormal *arg0)
   u32 i;
   u32 index;
   T80134CB0_actor *actor;
-  SlgUnitSound_134CB0 *snd;
+  S801A67E0_f238_se *snd;
   GnuMdlInfo *table;
   GnuMdlInfo_entry *entry;
   T_fn_80134CB0_obj *obj;
@@ -723,7 +720,7 @@ void *SlgUnitChar10015StateEndTurn_ctor(SlgUnitChar10015StateEndTurn *arg0, void
     SlgUnitStateEndTurn_ctor(arg0);
     vt = ((u8 *)SlgUnitChar10015StateEndTurn_vtbl);
     arg0->f10 = vt;
-    arg0->f34 = vt + 0x38;
+    arg0->f34.f0 = vt + 0x38;
     arg0->f68 = 0;
     actor = arg0->f4C;
     arg0->f6C = -actor->f4CC;

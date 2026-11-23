@@ -75,7 +75,7 @@ void *fn_80195B7C(Obj80405AB8 *arg0) {
 
     SlgUnitStateBase_ctor(arg0);
     arg0->f10 = lbl_80405AB8;
-    arg0->f34 = &lbl_80405AB8[14];
+    arg0->f34.f0 = &lbl_80405AB8[14];
     arg0->f0 = 0x59415453;
     SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0, 0, -1);
     if (1.0f == arg0->f4C->f238_p->f794) {

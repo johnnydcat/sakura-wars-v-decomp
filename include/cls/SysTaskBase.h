@@ -103,10 +103,10 @@ typedef struct Obj803ED060_cell {
     s32 f64; \
     s32 f68; \
     s32 f6C; \
-    union { s32 f70_a[8]; /* motion handles */ struct { s32 f70; s32 f74; s32 f78; s32 f7C; s32 f80; s32 f84; s32 f88; s32 f8C; }; }; \
-    union { s32 f90_a[6][8]; /* one per cell */ struct { s32 f90; s32 f94; s32 f98; s32 f9C; s32 fA0; s32 fA4; s32 fA8; s32 fAC; s32 fB0; s32 fB4; s32 fB8; s32 fBC; s32 fC0; s32 fC4; s32 fC8; s32 fCC; s32 fD0; s32 fD4; s32 fD8; s32 fDC; s32 fE0; s32 fE4; s32 fE8; s32 fEC; s32 fF0; s32 fF4; s32 fF8; s32 fFC; s32 f100; s32 f104; s32 f108; s32 f10C; s32 f110; s32 f114; s32 f118; s32 f11C; s32 f120; s32 f124; s32 f128; s32 f12C; s32 f130; s32 f134; s32 f138; s32 f13C; s32 f140; s32 f144; s32 f148; s32 f14C; }; }; \
+    union { s32 f70_a[8]; /* motion handles */ struct VMotion *f70_m[8]; struct { s32 f70; s32 f74; s32 f78; s32 f7C; s32 f80; s32 f84; s32 f88; s32 f8C; }; }; \
+    union { s32 f90_a[6][8]; /* one per cell */ struct VMotion *f90_m[6][8]; /* the motion objects (SysDiamantePlayer_NewPlayer) */ struct { s32 f90; s32 f94; s32 f98; s32 f9C; s32 fA0; s32 fA4; s32 fA8; s32 fAC; s32 fB0; s32 fB4; s32 fB8; s32 fBC; s32 fC0; s32 fC4; s32 fC8; s32 fCC; s32 fD0; s32 fD4; s32 fD8; s32 fDC; s32 fE0; s32 fE4; s32 fE8; s32 fEC; s32 fF0; s32 fF4; s32 fF8; s32 fFC; s32 f100; s32 f104; s32 f108; s32 f10C; s32 f110; s32 f114; s32 f118; s32 f11C; s32 f120; s32 f124; s32 f128; s32 f12C; s32 f130; s32 f134; s32 f138; s32 f13C; s32 f140; s32 f144; s32 f148; s32 f14C; }; }; \
     struct Obj803ED060_cell f150[6][8]; \
-    union { s32 f450_a[2]; struct { s32 f450; s32 f454; }; }; \
+    union { s32 f450_a[2]; struct VMotion *f450_m[2]; struct { s32 f450; s32 f454; }; }; \
     s32 f458; \
     s32 f45C; \
     s32 f460; \

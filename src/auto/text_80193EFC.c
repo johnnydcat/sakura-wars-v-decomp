@@ -50,7 +50,7 @@ void *SlgUnitStateExternOperated_ctor(SlgUnitStateExternOperated *arg0) {
 
     SlgUnitStateBase_ctor(arg0);
     arg0->f10 = SlgUnitStateExternOperated_vtbl;
-    arg0->f34 = &SlgUnitStateExternOperated_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateExternOperated_vtbl[14];
     arg0->f0 = 0x4F584553;
     return arg0;
 }

@@ -157,7 +157,7 @@ void MrsMesValueToString(s32 *arg0, const Variant *arg1) {
         break;
     case 2:
         if (arg1->type != 2) str = lbl_8056ED60;
-        else if (arg1->obj != NULL) str = (const char *)arg1->obj + 0xC;
+        else if (arg1->obj != NULL) str = arg1->obj_r->fC;
         else str = gIzEmptyString;
         obj = (void *)*arg0;
         if (obj != NULL) {

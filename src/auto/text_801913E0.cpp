@@ -88,7 +88,7 @@ void *SlgUnitStateBeginTurn_ctor(SlgUnitStateBeginTurn *arg0) {
 
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
     arg0->f10 = SlgUnitStateBeginTurn_vtbl;
-    arg0->f34 = &SlgUnitStateBeginTurn_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateBeginTurn_vtbl[14];
     arg0->f0 = 0x4E544742;
     obj = (R_fn_800A6B60 *)(ScrSystem_Get());
     obj->f18 = (s32) (obj->f18 | 0x0EF08000);

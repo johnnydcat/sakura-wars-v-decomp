@@ -563,7 +563,7 @@ void *SlgUnitGaranLeftArm2StateAtkNormal_ctor(SlgUnitGaranLeftArm2StateAtkNormal
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = SlgUnitGaranLeftArm2StateAtkNormal_vtbl;
-    arg0->f34 = &SlgUnitGaranLeftArm2StateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitGaranLeftArm2StateAtkNormal_vtbl[14];
     arg0->f8C = 0;
     arg0->f90 = 0.0f;
     arg0->f48 |= 0x30;
@@ -662,7 +662,7 @@ void *SlgUnitGaranLeftArm2StateDestroy_ctor(SlgUnitGaranLeftArm2StateDestroy *ar
 
     SlgUnitStateDestroy_ctor(arg0);
     arg0->f10 = SlgUnitGaranLeftArm2StateDestroy_vtbl;
-    arg0->f34 = &SlgUnitGaranLeftArm2StateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitGaranLeftArm2StateDestroy_vtbl[14];
     arg0->f74 = 0.0f;
     arg0->f7C = 0;
     arg0->f80 = 0;

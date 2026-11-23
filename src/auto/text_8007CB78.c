@@ -43,8 +43,6 @@ typedef struct T8007DF10_node { T8007DF10_node_MEMBERS } T8007DF10_node;
 typedef struct T8007E744_p { T8007E744_p_MEMBERS } T8007E744_p;
 /* ClickChunk8007: the payload of a click (MCCI) chunk: f2 words after a 4-byte head */
 typedef struct ClickChunk8007 { u16 f0; u16 f2; u32 f4[1]; } ClickChunk8007;
-/* S8007D0B8_map: a 20-byte record of the face map at MrsParts.f3C (f38 entries) */
-typedef struct S8007D0B8_map { s32 f0; s32 f4; u8 p8[0xC]; } S8007D0B8_map;
 /* sync chunk payload: two floats stored byte-swapped */
 typedef struct SyncChunk8007 { MrsParts_f32 f0; MrsParts_f32 f4; } SyncChunk8007;
 /* S_ChunkNext_8007CB78: a chunk header of the parts file (all words byte-swapped): tag, size of the payload,
@@ -430,7 +428,7 @@ node=(T8007E744_p *)((u8*)GnkNew(20));node->f0=entry->f4;node->f4=items->f2;
 p=(V_fn_8007D0B8_p *)((u8*)GnkTask_New(0x50));if(p)p=(V_fn_8007D0B8_p *)((u8*)DivCgData_ctor(p,obj,found));node->f8=(T8007E744_p *)p;
 node->fC=1;node->f10=obj->fD4;obj->fD4=node;
 }else if(obj->f34>=2){
-count=obj->f38;p=(V_fn_8007D0B8_p *)((obj->f3C));
+count=obj->f38;p=(V_fn_8007D0B8_p *)obj->f3C_map;
 {S8007D0B8_map *map;for(i=0;i<count;p = (V_fn_8007D0B8_p *)(map + 1),i++){map=(S8007D0B8_map *)p;id1=map->f0;id2=map->f4;if(((s32)(entry)->f4)==id1)break;}}
 if(i<count){
 count=entry->f8;it=items;for(j=0;j<count;it++,j++)if(id2==it->f2)break;
@@ -466,15 +464,15 @@ MrsParts_KillFace(obj,node);if(node)GnkDelete(node);if(prev)node=(T8007E744_p *)
 obj->f540=ChunkNext(obj->f540);goto dispatch;
 case 30:
 effect:{
-u8 *effectResources,*effectObject,*effectHeader;
+u8 *effectResources;GnkTask *effectObject;u8 *effectHeader;
 obj->f58=30;
 if(obj->fD8){GnkTagErrorf(obj,"Create Multiple Effect");obj->f540=ChunkNext(obj->f540);goto dispatch;}
 effectHeader=ChunkPayload(obj->f540);
-effectObject=(u8*)GnkTask_New(0x164);if(effectObject){effectObject=(u8*)GnuEffectFile_ctor(effectObject,obj,GnuChunk_Find(effectHeader,0x41424441,0),((u8*)GnuChunk_Find(effectHeader,0x41425253,0)));}
+effectObject=(GnkTask*)GnkTask_New(0x164);if(effectObject){effectObject=(GnkTask*)GnuEffectFile_ctor(effectObject,obj,GnuChunk_Find(effectHeader,0x41424441,0),((u8*)GnuChunk_Find(effectHeader,0x41425253,0)));}
 obj->fD8=effectObject;obj->f58++;break;
 }
 case 31:
-flags=((u32)((MrsUnit *)obj->fD8)->f4);if(flags&0x80000000)break;
+flags=((u32)obj->fD8->f4);if(flags&0x80000000)break;
 if((flags&0x40000000)||!(flags&0x20000000)){GnkTagErrorf(obj,"Fail Create Effect");obj->f540=ChunkNext(obj->f540);goto dispatch;}
 obj->f58++;break;
 case 32:

@@ -26,8 +26,7 @@ typedef struct T800847F0_record {
     u8 p0[0x4];
     s32 f4;
     s32 f8;
-    u8 fC[0x2];
-    s16 fE;
+    MrsFace_motion fC[1]; /* the motion records (f8 of them) */
 } T800847F0_record;
 /* T80084CEC_p: object behind MrsFace_load:request, MrsFace_CmdChange:p (inferred from its accesses, s51) */
 #define T80084CEC_p_MEMBERS \
@@ -42,28 +41,11 @@ typedef struct T800847F0_record {
     struct Obj803DFE00V *f114;
 typedef struct T80084CEC_p { T80084CEC_p_MEMBERS } T80084CEC_p;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800847F0_entry T_fn_800847F0_entry;
 typedef struct T_fn_80084CEC_mgr T_fn_80084CEC_mgr;
-typedef struct T_800843A8_4 T_800843A8_4;
-#define T_fn_800847F0_entry_MEMBERS \
-    union { s16 f0; s32 f0_w; /* the scan compares the whole word */ }; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    f32 f10;
-struct T_fn_800847F0_entry { T_fn_800847F0_entry_MEMBERS };
 #define T_fn_80084CEC_mgr_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 struct T_fn_80084CEC_mgr { T_fn_80084CEC_mgr_MEMBERS };
-/* T_800843A8_4: a 16-byte motion record of MrsFace.fD0 (fCC of them; f2 = id, f4/f6 = MrsFace.fD4/fD6) */
-#define T_800843A8_4_MEMBERS \
-    s16 f0; \
-    s16 f2; \
-    s16 f4; \
-    s16 f6; \
-    u8 p8[0x8];
-struct T_800843A8_4 { T_800843A8_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 void MrsFace_start(void *arg0);
 void MrsFace_stop(MrsFace *arg0);
@@ -305,22 +287,22 @@ void MrsFace_load(MrsFace *arg0) {
  s32 sp18,sp14,sp10,spC,sp8;
  s32 index=arg0->f40;
  MrsFaceOwner800847F0 *owner; T800847F0_record *record; T80084CEC_p *request; void *obj;
- T_fn_800847F0_entry *scan;
+ MrsFace_entry *scan;
  s32 i,n;
- T_fn_800847F0_entry *table; T_fn_800847F0_entry *entry;
+ MrsFace_entry *table; MrsFace_entry *entry;
  switch(arg0->f58) {
  case 0:
  MrsFace_Release(arg0);
  owner=((MrsFaceOwner800847F0 *)arg0->f38);
  arg0->fE0=(s32)owner;
- table=((T_fn_800847F0_entry *)arg0->f48);
+ table=arg0->f48_face;
  arg0->fD8=arg0->f3C;
  n=arg0->f44;
  record=owner->fE8[index];
  arg0->fB4=record->f4;
  arg0->fCC=record->f8;
  arg0->fD0=record->fC;
- arg0->fB8=arg0->fC8=record->fE;
+ arg0->fB8=arg0->fC8=record->fC[0].f2;
  arg0->fBC=3;
  arg0->fC0=arg0->fC4;
  arg0->fEC=0.0f;
@@ -336,21 +318,18 @@ void MrsFace_load(MrsFace *arg0) {
  }
  MrsFaceOwner800847F0 *vOwner = (MrsFaceOwner800847F0 *)arg0->fE0;
  if(vOwner->f4&0x4000)
- { T_800843A8_4 *motion=(T_800843A8_4 *)arg0->fD0; arg0->fC8=motion->f2; }
+ { arg0->fC8=arg0->fD0->f2; }
  n=arg0->fCC;
  for(i=0;i<n;i++) {
- T_800843A8_4 *motion = (T_800843A8_4 *)arg0->fD0;
- if(arg0->fC8==motion[i].f2)break;
+ if(arg0->fC8==arg0->fD0[i].f2)break;
  }
  if(i==n) {
  GnkTagErrorf(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
  i=0;
- T_800843A8_4 *motion = (T_800843A8_4 *)arg0->fD0;
- arg0->fC8=motion->f2;
+ arg0->fC8=arg0->fD0->f2;
  arg0->f4|=0x2000;
  }
- T_800843A8_4 *motions=(T_800843A8_4 *)arg0->fD0;
- T_800843A8_4 *motion=&motions[i];
+ MrsFace_motion *motion=&arg0->fD0[i];
  if(motion->f0==1) {
  arg0->fD4=motion->f4;
  arg0->fD6=motion->f6;

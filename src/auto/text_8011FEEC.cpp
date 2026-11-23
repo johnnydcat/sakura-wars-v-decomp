@@ -272,7 +272,7 @@ void *SlgUnitRikarittaStateAtkNormal2_ctor(SlgUnitRikarittaStateAtkNormal *arg0,
     M2C_UNK SlgUnitStateAtkNormal_ctor(void *);
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitRikarittaStateAtkNormal2_vtbl);
-    arg0->f34 = &SlgUnitRikarittaStateAtkNormal2_vtbl[14];
+    arg0->f34.f0 = &SlgUnitRikarittaStateAtkNormal2_vtbl[14];
     arg0->f48 = arg0->f48 | 8;
     return arg0;
 }
@@ -513,7 +513,7 @@ void *SlgUnitRikarittaStateAtkNormal_ctor(SlgUnitRikarittaStateAtkNormal *arg0) 
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitRikarittaStateAtkNormal_vtbl);
-    arg0->f34 = &SlgUnitRikarittaStateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitRikarittaStateAtkNormal_vtbl[14];
     IzMemSet((s32)arg0->f88_a, 0, 0x3C);
     arg0->fD8 = -1;
     return arg0;
@@ -1065,7 +1065,7 @@ void *SlgUnitRikarittaStateAtkSpecial2_ctor(SlgUnitRikarittaStateAtkSpecial2 *ar
 
     SlgUnitStateAtkSpecial_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitRikarittaStateAtkSpecial2_vtbl);
-    arg0->f34 = &SlgUnitRikarittaStateAtkSpecial2_vtbl[14];
+    arg0->f34.f0 = &SlgUnitRikarittaStateAtkSpecial2_vtbl[14];
     arg0->fA8 = ((s32)gSlgWork->fBB0);
     arg0->fA4 = gSlgWork->fBB4;
     arg0->fAC = -1;
@@ -1225,13 +1225,13 @@ void *SlgUnitRikarittaStateAtkSpecial_ctor(void *arg0) {
     SlgUnitStateAtkSpecial_ctor(arg0);
     vtable = ((u8 *)SlgUnitRikarittaStateAtkSpecial_vtbl);
     obj->f10 = vtable;
-    obj->f34 = vtable + 0x38;
-    obj->f68 = (void *)tbl0;
+    obj->f34.f0 = vtable + 0x38;
+    obj->f68 = (Obj80405540_f80 *)tbl0;
     obj->f6C = 4;
-    obj->f70 = (void *)tbl1;
+    obj->f70 = (Obj80405540_f80 *)tbl1;
     obj->f74 = 0x2D;
-    obj->f78 = (void *)tbl2;
-    obj->f7C = (void *)tbl3;
+    obj->f78 = (Obj80405540_f80 *)tbl2;
+    obj->f7C = (Obj80405540_f80 *)tbl3;
     obj->fA4 = -1;
     return arg0;
 }

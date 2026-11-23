@@ -698,7 +698,7 @@ void *SlgUnitSubaruStateAtkNormal_ctor(SlgUnitSubaruStateAtkNormal *arg0) {
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = SlgUnitSubaruStateAtkNormal_vtbl;
-    arg0->f34 = ((u8 *)SlgUnitSubaruStateAtkNormal_vtbl) + 0x38;
+    arg0->f34.f0 = ((u8 *)SlgUnitSubaruStateAtkNormal_vtbl) + 0x38;
     IzMemSet((s32) arg0 + 0x88, 0, 0x14);
     arg0->f9C = 0;
     return arg0;
@@ -1117,15 +1117,15 @@ void *SlgUnitSubaruStateAtkSpecial_ctor(SlgUnitSubaruStateAtkSpecial *arg0, SlgU
 
     SlgUnitStateAtkSpecial_ctor(arg0);
     arg0->f10 = SlgUnitSubaruStateAtkSpecial_vtbl;
-    arg0->f34 = ((u8 *)SlgUnitSubaruStateAtkSpecial_vtbl) + 0x38;
+    arg0->f34.f0 = ((u8 *)SlgUnitSubaruStateAtkSpecial_vtbl) + 0x38;
     one = fn_801C113C(arg0->f4C) == 1;
     if (one) {
-        arg0->f68 = (void *)(tbl0.t);
+        arg0->f68 = (Obj80405540_f80 *)(tbl0.t);
         arg0->f6C = 5;
-        arg0->f70 = (void *)tbl1;
+        arg0->f70 = (Obj80405540_f80 *)tbl1;
         arg0->f74 = 0x34;
-        arg0->f78 = (void *)tbl2;
-        arg0->f7C = (void *)tbl3;
+        arg0->f78 = (Obj80405540_f80 *)tbl2;
+        arg0->f7C = (Obj80405540_f80 *)tbl3;
     }
     return arg0;
 }

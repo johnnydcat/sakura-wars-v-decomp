@@ -777,7 +777,6 @@ void fn_801B2E58(void*);
 void SlgUnit_ClearResRemap(void*);
 
 typedef struct T_fn_801A4820_walk { u8 p0[0x4]; u8 f4[0x1EC]; Obj80406E20V *f1F0; } T_fn_801A4820_walk;
-typedef struct SlgUnitResEnt { Obj80406E20V *obj; s32 a; s32 b; } SlgUnitResEnt;
 void SlgUnit_Release(SlgUnit *arg0){
 
     Obj80406E20V *self = (Obj80406E20V *)arg0;
@@ -793,8 +792,8 @@ p460=(Obj80406E20V *)arg0->f460;if(p460){p460->m800074F8();arg0->f460=0;}
 {d=(Obj803DFE00V *)arg0->f21C;if(d){delete d;arg0->f21C=0;}}
 if(arg0->f1AC){
 for(i=0,offset=0;i<((u32)arg0->f1B0);offset+=12,i++){
-p1ac=((SlgUnitResEnt *)(arg0->f1AC+offset))->obj;
-if(p1ac){p1ac->m803ABC68();((SlgUnitResEnt *)(arg0->f1AC+offset))->obj=0;}
+p1ac=(Obj80406E20V *)((SlgUnit_res *)((u8 *)arg0->f1AC+offset))->f0;
+if(p1ac){p1ac->m803ABC68();((SlgUnit_res *)((u8 *)arg0->f1AC+offset))->f0=0;}
 }
 if(arg0->f1AC){GnkDeleteArray(arg0->f1AC);arg0->f1AC=0;}
 }

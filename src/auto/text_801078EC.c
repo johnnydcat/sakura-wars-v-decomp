@@ -329,7 +329,7 @@ void *SlgUnitKusakage2004StateLockon_ctor(SlgUnitKusakage2004StateLockon *arg0) 
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = SlgUnitKusakage2004StateLockon_vtbl;
-    arg0->f34 = &SlgUnitKusakage2004StateLockon_vtbl[14];
+    arg0->f34.f0 = &SlgUnitKusakage2004StateLockon_vtbl[14];
     arg0->f70 = 0;
     return arg0;
 }
@@ -390,7 +390,7 @@ if(SlgUnits_FindByCharId((s32)&gSlgWork->f64_s,2008,0)) fn_801B4074((s32)arg0->f
 if(SlgUnits_FindByCharId((s32)&gSlgWork->f64_s,2009,0)) fn_801B4074((s32)arg0->f4C,22,70,1);
 state=(T_lbl_8056FFBC *)gSlgWork;
  count=state->fBB0;
- list=(void**)(((u8 *)state)+0xBB4);
+ list=(void**)state->fBB4;
  obj=gSlgMain ? gSlgMain->f88:0;
  if(obj) {
  SlgUnitSys_FlushDamage(obj,0);

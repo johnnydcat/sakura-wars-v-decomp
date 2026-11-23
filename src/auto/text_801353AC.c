@@ -423,7 +423,7 @@ M2C_UNK SlgUnitGeneStateGenerate3_ctor(SlgUnitGeneStateGenerate3 *arg0) {
 
     SlgUnitStateGenerate_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitGeneStateGenerate3_vtbl);
-    arg0->f34 = &SlgUnitGeneStateGenerate3_vtbl[14];
+    arg0->f34.f0 = &SlgUnitGeneStateGenerate3_vtbl[14];
     arg0->f64 = 0;
     arg0->f68 = 0.0f;
     arg0->f6C = 0;
@@ -539,7 +539,7 @@ extern "C" void *SlgUnitGeneStateGenerate2_ctor(SlgUnitGeneStateGenerate3 *arg0,
 
     SlgUnitGeneStateGenerate3_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitGeneStateGenerate2_vtbl);
-    arg0->f34 = &SlgUnitGeneStateGenerate2_vtbl[14];
+    arg0->f34.f0 = &SlgUnitGeneStateGenerate2_vtbl[14];
     arg0->f64 = 0;
     if (arg0->f70 != 0) {
         {

@@ -12,6 +12,27 @@ typedef struct S801A67E0_f238_snd { s32 f0; f32 f4; } S801A67E0_f238_snd;
 typedef struct S801A67E0_capsule { f32 a[4]; f32 b[4]; f32 r; } S801A67E0_capsule;
 /* S801A67E0_f238_hit: the hit volumes at S801A67E0_f238.f280 (fn_801C8F18 transforms f14.a / f14.b; 0x5C bytes) */
 typedef struct S801A67E0_f238_hit { u8 p0[0x10]; f32 f10; S801A67E0_capsule f14; S801A67E0_capsule f38; } S801A67E0_f238_hit;
+/* Obj804054A0_f6C: the attack table at S801A67E0_f238.f324 (SlgUnitStateAtkNormal.f6C points at it): f4 attacks, a
+ * float and a count byte per attack, indexed by SlgUnitStateAtkNormal.f60 (auto/text_8018C9F0.cpp) */
+typedef struct Obj804054A0_f6C {
+    f32 f0;
+    u32 f4;
+    f32 f8[5];
+    u8 f1C[8];
+} Obj804054A0_f6C;
+/* Obj80405540_f9C: the 0x38-byte block at S801A67E0_f238.f348 (SlgUnitStateAtkSpecial.f9C points at it; moved here
+ * from auto/text_8018D934.cpp) */
+typedef struct Obj80405540_f9C {
+    u8 p0[0x20];
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    f32 f2C;
+    f32 f30;
+    f32 f34;
+} Obj80405540_f9C;
+/* S801A67E0_f238_se: a 12-byte sound record of S801A67E0_f238.f3B0 (f0 = sound id, < 0 none; auto/text_801341DC.cpp) */
+typedef struct S801A67E0_f238_se { s32 f0; u8 p4[0x4]; s32 f8; } S801A67E0_f238_se;
 /* S801A67E0_f238: the unit's parameter block (SlgUnit.f238 / SlgFreeCursorUnit.f238 / S801A67E0.f238): the actor
  * ctor SlgUnit_ctor copies f1C..f6E into the actor; the motion tables at 0x98/0x188 are copied into S8019F284.f4EC */
 typedef struct S801A67E0_f238 {
@@ -71,10 +92,12 @@ typedef struct S801A67E0_f238 {
     f32 f314;
     f32 f318;
     f32 f31C;
-    u8 p320[0x8];
-    u32 f328;
-    f32 f32C[7];
-    u8 p348[0x38];
+    u8 p320[0x4];
+    union {
+        struct Obj804054A0_f6C f324; /* the attack table */
+        struct { u8 p324[0x4]; u32 f328; f32 f32C[5]; u8 p340[0x8]; };
+    };
+    struct Obj80405540_f9C f348;
     f32 f380;
     f32 f384;
     f32 f388;
@@ -82,7 +105,10 @@ typedef struct S801A67E0_f238 {
     s32 f39C;
     s32 f3A0;
     f32 f3A4;
-    u8 p3A8[0x144];
+    union {
+        u8 p3A8[0x144];
+        struct { u8 p3A8_[0x8]; struct S801A67E0_f238_se f3B0[1]; /* the sound records (indexed past [0]) */ };
+    };
     f32 f4EC;
     f32 f4F0;
     f32 f4F4;

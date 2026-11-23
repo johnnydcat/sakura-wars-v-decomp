@@ -65,7 +65,7 @@ M2C_UNK MrsUnitManager_ctor(MrsUnitManager *arg0, void *arg1) {
 
     MrsUnit_ctor(arg0, arg1, 0x102);
     arg0->f10 = MrsUnitManager_vtbl;
-    IzHslNode_Init((u8 *) arg0 + 0x9C, MrsUnitManager_vtbl);
+    IzHslNode_Init(arg0->f9C, MrsUnitManager_vtbl);
     if (gMrsUnitManager == 0) {
         gMrsUnitManager = arg0;
     }

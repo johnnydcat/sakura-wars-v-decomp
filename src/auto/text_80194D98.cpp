@@ -101,7 +101,7 @@ extern T_lbl_8056FF88 *gSlgMain;
 s32 value; SlgUnit *p; s32 index;
 SlgUnitStateBase_ctor(arg0,arg1,arg2,arg3,arg4);
 arg0->f10 = SlgUnitStateGuard_vtbl;
-arg0->f34 = &SlgUnitStateGuard_vtbl[14];
+arg0->f34.f0 = &SlgUnitStateGuard_vtbl[14];
 arg0->f0=0x44525547;
 p=(SlgUnit *)(gSlgWork->f50);
 if(p==NULL) value=0; else value=p->f1F8;

@@ -148,7 +148,7 @@ void *SlgUnitKusakageScaleStateDestroy_ctor(SlgUnitKusakageScaleStateDestroy *ar
     p = ((u8 *)SlgUnitKusakageScaleStateDestroy_vtbl);
     v = lbl_805726C8;
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34.f0 = p + 0x38;
     arg0->f74 = v;
     arg0->f78 = 0;
     SlgUnit_Vibrate((s32)arg0->f4C, 0x14, p + 0x38);

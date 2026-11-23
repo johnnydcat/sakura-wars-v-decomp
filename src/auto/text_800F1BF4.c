@@ -122,7 +122,7 @@ void SlgUnitDoukokuG_OnMessage(SlgUnitDoukokuG *arg0, s32 arg1) {
                 arg0->f4CC = 1;
                 break;
             }
-            if ((u32) gSlgWork->fBB4 == (u32) arg0) {
+            if ((u32) gSlgWork->fBB4[0] == (u32) arg0) {
                 arg0->fFC = arg0->fEC;
                 arg0->f100 = arg0->fF0;
                 arg0->f104 = arg0->fF4;

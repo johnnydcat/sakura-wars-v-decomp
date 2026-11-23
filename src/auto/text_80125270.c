@@ -1554,7 +1554,7 @@ void *SlgUnitSagiittaStateAtkSpecial_ctor(void *arg0) {
     SlgUnitStateAtkSpecial_ctor(arg0);
     vtable = ((u8 *)SlgUnitSagiittaStateAtkSpecial_vtbl);
     obj->f10 = vtable;
-    obj->f34 = vtable + 0x38;
+    obj->f34.f0 = vtable + 0x38;
     obj->f68 = (void *)tbl0;
     obj->f6C = 5;
     obj->f70 = (void *)tbl1;

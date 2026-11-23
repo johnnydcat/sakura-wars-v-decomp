@@ -630,7 +630,7 @@ void *SlgUnitEntHeadStateLockon_ctor(SlgUnitEntHeadStateLockon *arg0, SlgUnitEnt
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = SlgUnitEntHeadStateLockon_vtbl;
-    arg0->f34 = &SlgUnitEntHeadStateLockon_vtbl[14];
+    arg0->f34.f0 = &SlgUnitEntHeadStateLockon_vtbl[14];
     arg0->f78 = 0;
     arg0->f74 = 0;
     arg0->f70 = 0;

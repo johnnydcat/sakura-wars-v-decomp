@@ -6,6 +6,13 @@
 #include "cls/Obj803E70C4.h"
 #include "cls/HyBase.h"
 #include "cls/S801A67E0.h"
+/* SlgUnit_res: a 12-byte record of SlgUnit.f1AC (f1B0 of them, GnkNewArray'd): the HyObject built for a motion
+ * segment (HyObject_ctor / HyObject_SetModel) and two values from the segment's flags (auto/text_801B0EA0.cpp) */
+typedef struct SlgUnit_res {
+    struct HyObject *f0;
+    s32 f4;
+    s32 f8;
+} SlgUnit_res;
 /* Obj80406E20_f240: the actor's placement record (an entry of the map's unit table; SlgUnit_ctor's last argument) */
 typedef struct Obj80406E20_f240 {
     u8 p0[0x4];
@@ -163,12 +170,12 @@ typedef struct Obj80406E20_f3D4 {
     f32 f1A0; \
     f32 f1A4; \
     s32 f1A8; \
-    u8 *f1AC; \
+    struct SlgUnit_res *f1AC; /* f1B0 records */ \
     u32 f1B0; \
     s32 f1B4; \
     s32 f1B8; \
-    s32 f1BC; \
-    s32 f1C0; \
+    struct GnuMdlInfo_entry *f1BC; /* the f21C entry of the current motion f1B4 (SlgUnit_RemapResId) */ \
+    struct GnuMdlInfo_entry *f1C0; /* the previous f1BC (f1B8 = the previous f1B4) */ \
     f32 f1C4; \
     f32 f1C8; \
     f32 f1CC; \

@@ -148,7 +148,7 @@ extern s32 lbl_8056FF6C;
 Variant a,b;
 s32 value,key; T_fn_80198E78_released *released; SlgFreeCursorUnit *actor; u32 id; SlgFreeCursorUnit *obj; void *resource; void *part; void *q; void *p;
 ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
-arg0->f10=SlgUnitStateProtect_vtbl;arg0->f34=&SlgUnitStateProtect_vtbl[14];
+arg0->f10=SlgUnitStateProtect_vtbl;arg0->f34.f0=&SlgUnitStateProtect_vtbl[14];
 arg0->f0 = 0x434B5441;arg0->f68 = 0;
 value=gSlgFlag->f288;
 arg0->f68=(SlgFreeCursorUnit *)SlgUnits_FindByCharId(gSlgWork->f64,value,0);

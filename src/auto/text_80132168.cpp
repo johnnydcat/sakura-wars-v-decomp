@@ -311,7 +311,7 @@ void *SlgUnitChar10001StateLockon_ctor(SlgUnitChar10001StateLockon *arg0, void *
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitChar10001StateLockon_vtbl);
-    arg0->f34 = &SlgUnitChar10001StateLockon_vtbl[14];
+    arg0->f34.f0 = &SlgUnitChar10001StateLockon_vtbl[14];
     arg0->f70 = 0;
     arg0->f74 = 0.0f;
     return arg0;
@@ -397,10 +397,10 @@ extern T_lbl_8056FFBC *gSlgWork;
 T_lbl_8056FFBC_fBB4 *obj; SlgFreeCursorUnit *p; f32 d; f32 base;
 SlgUnitStateAtkNormal_ctor(arg0);
 arg0->f10=((u8 *)SlgUnitChar10001StateAtkNormal_vtbl);
-arg0->f34=&SlgUnitChar10001StateAtkNormal_vtbl[14];
+arg0->f34.f0=&SlgUnitChar10001StateAtkNormal_vtbl[14];
 p=arg0->f4C;
 arg0->f48|=8;
-obj=gSlgWork->fBB4;
+obj=gSlgWork->fBB4[0];
 arg0->f8C=p->fBC;
 arg0->f90=p->fC0;
 arg0->f94=p->fC4;

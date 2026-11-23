@@ -615,7 +615,7 @@ void *SlgUnitChar10009StateLockon_ctor(SlgUnitChar10009StateLockon *arg0) {
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = SlgUnitChar10009StateLockon_vtbl;
-    arg0->f34 = &SlgUnitChar10009StateLockon_vtbl[14];
+    arg0->f34.f0 = &SlgUnitChar10009StateLockon_vtbl[14];
     arg0->f70 = 0;
     arg0->f74 = lbl_80572BA8;
     return arg0;
@@ -706,7 +706,7 @@ void *SlgUnitChar10009StateAtkNormal_ctor(SlgUnitChar10009StateAtkNormal *arg0, 
 
     SlgUnitStateAtkNormal_ctor(arg0, (long)arg1, arg2, arg3, arg4);
     arg0->f10 = SlgUnitChar10009StateAtkNormal_vtbl;
-    arg0->f34 = &SlgUnitChar10009StateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitChar10009StateAtkNormal_vtbl[14];
     arg0->f48 |= 8;
     src = arg0->f4C;
     id = src->f94;

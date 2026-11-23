@@ -2869,13 +2869,13 @@ void AdvScrInst_SeOff(S8020B724 *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
-    S8020D5B0_p *p;
+    AdvSound *p;
     S_ReleaseObject09AF4_80209388 *obj;
     s32 count;
     s32 value;
 
     if (SysSoundIsReady() != 0) {
-        p = (S8020D5B0_p *)MrsGetUnit(0x100F);
+        p = (AdvSound *)MrsGetUnit(0x100F);
         if (!(p->f4 & 0x80000000)) {
             if (arg0->f24 == 0) {
                 value = arg0->f14;

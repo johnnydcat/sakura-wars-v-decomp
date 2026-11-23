@@ -57,7 +57,6 @@ typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF40 T_lbl_8056FF40;
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_AdvanceMotion907C8_obj T_AdvanceMotion907C8_obj;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
 typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
 typedef struct T_fn_80190DF4_entry T_fn_80190DF4_entry;
@@ -101,10 +100,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_AdvanceMotion907C8_obj_MEMBERS \
-    u8 p0[0x4C]; \
-    f32 f4C;
-struct T_AdvanceMotion907C8_obj { T_AdvanceMotion907C8_obj_MEMBERS };
 #define T_Actor_SubResource_entry_MEMBERS \
     u8 p0[0x4]; \
     struct T_Actor_SubResource_entry_f4 *f4; \
@@ -130,17 +125,17 @@ struct T_Actor_SubResource_entry_f4 { T_Actor_SubResource_entry_f4_MEMBERS };
     s16 f27C;
 struct T_8018F848_11 { T_8018F848_11_MEMBERS };
 
-static inline void AdvanceMotion907C8(T_AdvanceMotion907C8_obj **slot) {
+static inline void AdvanceMotion907C8(HyObject **slot) {
  extern T_lbl_8056FFC8 *gSlgRoot;
  
  s32 HyObject_GetFrameCount(s32);
  M2C_UNK HyObject_SetFrame(s32,f32);
  f32 delta,current,value,step;
- T_AdvanceMotion907C8_obj *obj;
+ HyObject *obj;
  obj=*slot; if(obj) {
- delta=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); current=obj->f4C;
+ delta=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); current=obj->f4C_1;
  if(current+delta<((f32(*)(s32))HyObject_GetFrameCount)((s32)obj)-1.0f) {
- step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); value=(*slot)->f4C; value+=step;
+ step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); value=(*slot)->f4C_1; value+=step;
  } else value=((f32(*)(s32))HyObject_GetFrameCount)((s32)*slot)-1.0f;
  HyObject_SetFrame((s32)*slot,value);
  }
@@ -301,7 +296,7 @@ void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0) {
 
     ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
     arg0->f10 = SlgUnitStateAtkUnion_vtbl;
-    arg0->f34 = &SlgUnitStateAtkUnion_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateAtkUnion_vtbl[14];
     arg0->f0 = 0x554B5441;
     arg0->f60 = 0;
     arg0->f64 = 0.0f;
@@ -381,12 +376,12 @@ void SlgUnitStateAtkUnion_Kill(SlgUnitStateAtkUnion *arg0) {
     child = (Obj80406E20V *)arg0->f7C;
     if (child != NULL) {
         child->m803ABC68();
-        arg0->f7C = NULL;
+        arg0->f7C = 0;
     }
     child = (Obj80406E20V *)arg0->f80;
     if (child != NULL) {
         child->m803ABC68();
-        arg0->f80 = NULL;
+        arg0->f80 = 0;
     }
     id = gSlgWork->f3C;
     if (id != -1) {
@@ -588,25 +583,23 @@ case 8: fn_801912AC(arg0); break;
 
 void SlgUnitStateAtkUnion_Phase3Pre(s32 arg0) { SlgUnitStateBase_Phase3Pre(arg0); if (arg0) return; }
 
-/* T_fn_801907C8_obj: what obj of SlgUnitStateAtkUnion_Phase4Pre points to */
-typedef struct T_fn_801907C8_obj { u8 p0[0x4C]; f32 f4C; } T_fn_801907C8_obj;
 void SlgUnitStateAtkUnion_Phase4Pre(SlgUnitStateAtkUnion *arg0) {
  extern T_lbl_8056FFC8 *gSlgRoot;
  
  s32 HyObject_GetFrameCount(s32);
  f32 current1,delta1,current2,delta2,value,step,elapsed;
- T_fn_801907C8_obj *obj;
+ HyObject *obj;
  SlgUnitStateBase_Phase4Pre(arg0);
  if(!(arg0->f48&3)) {
  if(arg0->f60==7 && Actor_IsOne(arg0->f4C)) {
- obj=(T_fn_801907C8_obj *)arg0->f7C; if(obj) {
- delta1=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); current1=obj->f4C;
+ obj=arg0->f7C; if(obj) {
+ delta1=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); current1=obj->f4C_1;
  if(current1+delta1<((f32(*)(s32))HyObject_GetFrameCount)((s32)obj)-1.0f) {
- step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); value=((T_AdvanceMotion907C8_obj *)arg0->f7C)->f4C; value+=step;
+ step=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50); value=arg0->f7C->f4C_1; value+=step;
  } else value=((f32(*)(s32))HyObject_GetFrameCount)((s32)arg0->f7C)-1.0f;
  HyObject_SetFrame((s32)arg0->f7C,value);
  }
- AdvanceMotion907C8((T_AdvanceMotion907C8_obj **)&arg0->f80);
+ AdvanceMotion907C8(&arg0->f80);
  }
  elapsed=((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000 ? 0.0f : gSlgRoot->f50);
  arg0->f64+=elapsed;
@@ -756,7 +749,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
     {
       p = (SlgFreeCursorUnit *)HyObject_ctor(p);
     }
-    arg0->f7C = p;
+    arg0->f7C = (HyObject *)p;
     if (p)
     {
       p = arg0->f74;
@@ -801,7 +794,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
     {
       p = (SlgFreeCursorUnit *)HyObject_ctor(p);
     }
-    arg0->f80 = p;
+    arg0->f80 = (HyObject *)p;
     if (p)
     {
       p = arg0->f78;

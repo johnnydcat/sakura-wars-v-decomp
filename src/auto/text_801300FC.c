@@ -301,10 +301,10 @@ extern const f32 lbl_80572C20;
 T_lbl_8056FFBC_fBB4 *obj; SlgFreeCursorUnit *p; f32 d; f32 base;
 SlgUnitStateAtkNormal_ctor(arg0);
 arg0->f10=((u8 *)SlgUnitChar10002StateAtkNormal_vtbl);
-arg0->f34=((u8 *)SlgUnitChar10002StateAtkNormal_vtbl)+0x38;
+arg0->f34.f0=((u8 *)SlgUnitChar10002StateAtkNormal_vtbl)+0x38;
 p=arg0->f4C;
 arg0->f48|=8;
-obj=gSlgWork->fBB4;
+obj=gSlgWork->fBB4[0];
 arg0->f8C=p->fBC;
 arg0->f90=p->fC0;
 arg0->f94=p->fC4;
@@ -342,7 +342,7 @@ void SlgUnitChar10002StateAtkNormal_OnMessage(SlgUnitChar10002StateAtkNormal *ar
  s32 b,a;
  if(arg1==0x2C) {
  if(gSlgMain) owner=gSlgMain->f88; else owner=0;
- obj=gSlgWork->fBB4;
+ obj=gSlgWork->fBB4[0];
  for(x=lbl_80572C1C;x<lbl_80572C30;x+=lbl_80572C1C) {
  b=obj->f90;
  a=arg0->f4C->f90;

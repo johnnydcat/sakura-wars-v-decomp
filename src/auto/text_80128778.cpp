@@ -490,7 +490,7 @@ void *SlgUnitTaigaStateAtkNormal_ctor(SlgUnitTaigaStateAtkNormal *arg0, void *un
 
     SlgUnitStateAtkNormal_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitTaigaStateAtkNormal_vtbl);
-    arg0->f34 = &SlgUnitTaigaStateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitTaigaStateAtkNormal_vtbl[14];
     IzMemSet((s32)arg0->f88, 0, 0x14);
     arg0->f9C = 0;
     return arg0;

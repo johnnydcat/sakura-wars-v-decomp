@@ -493,7 +493,7 @@ void *SlgUnitKusakageRightArmStateDestroy_ctor(SlgUnitKusakageRightArmStateDestr
     p = ((u8 *)SlgUnitKusakageRightArmStateDestroy_vtbl);
     v = lbl_805726A8;
     arg0->f10 = p;
-    arg0->f34 = p + 0x38;
+    arg0->f34.f0 = p + 0x38;
     arg0->f74 = v;
     arg0->f78 = 0;
     SlgUnit_Vibrate((s32)arg0->f4C, 0x14, p + 0x38);

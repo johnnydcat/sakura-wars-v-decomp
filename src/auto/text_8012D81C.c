@@ -209,7 +209,7 @@ void *SlgUnitChar10023_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (obj != NULL) {
             SlgUnitStateDestroy_ctor(obj, arg0, arg1, arg2, arg3);
             obj->f10 = ((u8 *)SlgUnitChar10023StateDestroy_vtbl);
-            obj->f34 = &SlgUnitChar10023StateDestroy_vtbl[14];
+            obj->f34.f0 = &SlgUnitChar10023StateDestroy_vtbl[14];
             mgr = obj->f4C;
             if ((u32)mgr->fAC & 0x40) {
                 obj->f48 |= 0x18;
@@ -240,7 +240,7 @@ void *SlgUnitChar10023StateAtkNormal_ctor(SlgUnitStateDestroy *arg0) {
     M2C_UNK SlgUnitStateAtkNormal_ctor();
     SlgUnitStateAtkNormal_ctor();
     arg0->f10 = ((u8 *)SlgUnitChar10023StateAtkNormal_vtbl);
-    arg0->f34 = &SlgUnitChar10023StateAtkNormal_vtbl[14];
+    arg0->f34.f0 = &SlgUnitChar10023StateAtkNormal_vtbl[14];
     return arg0;
 }
 
@@ -396,12 +396,12 @@ M2C_UNK SlgUnitChar10023Thinker_dtor(s32 arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void *p;
+    SlgUnitChar10023Thinker *p;
 
-    p = (void *) arg0;
+    p = (SlgUnitChar10023Thinker *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            SlgMsgNode_dtor((char *) p + 0x34, 0);
+            SlgMsgNode_dtor(&p->f34, 0);
             GnkTask_dtor(p, 0);
         }
         if (arg1 > 0) {

@@ -103,7 +103,7 @@ void *SlgUnitStateYell_ctor(SlgUnitStateYell *arg0, s32 arg1, s32 arg2, s32 arg3
 
     SlgUnitStateBase_ctor(arg0, arg1, arg2, arg3, arg4);
     arg0->f10 = SlgUnitStateYell_vtbl;
-    arg0->f34 = &SlgUnitStateYell_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateYell_vtbl[14];
     arg0->f0 = 0x4C4C4559;
     SlgUnit_CreateStatusGauge(arg0->f4C);
     actor = (SlgUnit *)arg0->f4C;

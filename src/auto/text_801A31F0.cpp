@@ -88,7 +88,6 @@ typedef struct Obj804063A8_f1A8 Obj804063A8_f1A8;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
-typedef struct T_fn_801A31F0_arg2 T_fn_801A31F0_arg2;
 typedef struct T_fn_801A31F0_arg1 T_fn_801A31F0_arg1;
 typedef struct T_fn_801A365C_bounds T_fn_801A365C_bounds;
 typedef struct T_fn_801A365C_audio T_fn_801A365C_audio;
@@ -129,12 +128,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p0[0x70]; \
     s32 f70;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
-#define T_fn_801A31F0_arg2_MEMBERS \
-    u8 p0[0x294]; \
-    u8 f294[0x10]; \
-    u8 f2A4[0x10]; \
-    f32 f2B4;
-struct T_fn_801A31F0_arg2 { T_fn_801A31F0_arg2_MEMBERS };
 #define T_fn_801A31F0_arg1_MEMBERS \
     u8 p0[0x90]; \
     s32 f90;
@@ -232,7 +225,7 @@ extern const char lbl_803C2BB0[];
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void *SlgMassUnitMember_ctor(S801A31F0 *arg0,T_fn_801A31F0_arg1 *arg1,T_fn_801A31F0_arg2 *arg2,S801CE068 *arg3) {
+void *SlgMassUnitMember_ctor(S801A31F0 *arg0,T_fn_801A31F0_arg1 *arg1,S801A67E0_f238 *arg2,S801CE068 *arg3) {
 void SlgCollisionObj_ctor(void*,s32);
 void SlgMtxMakeTransRotScale(void*,s32);
 void IzMtx_MultVec(void*,void*,void*);
@@ -256,9 +249,9 @@ arg0->f14=0;
 arg0->f18=0;
 arg0->f1C=1.0f;
 arg0->f20=3;
-IzMtx_MultVec(&arg0->fE4,arg0->f2C,arg2->f294);
-IzMtx_MultVec(&arg0->fF4,arg0->f2C,arg2->f2A4);
-radius=arg2->f2B4*arg3->f28;
+IzMtx_MultVec(&arg0->fE4,arg0->f2C,arg2->f294.a);
+IzMtx_MultVec(&arg0->fF4,arg0->f2C,arg2->f294.b);
+radius=arg2->f294.r*arg3->f28;
 arg0->f104=radius;
 a=arg0->fE4;
 b=arg0->fE8;
@@ -361,7 +354,7 @@ Actor801A3494::Actor801A3494(s32 arg1, s32 arg2, s32 arg3, const Param801A3494 &
         IzMemSet(mItems, 0, mCount * 4);
         for (i = 0; i < mCount; i++) {
             obj = GnkNew(0x10C);
-            if (obj != NULL) obj = SlgMassUnitMember_ctor((S801A31F0 *)obj, (T_fn_801A31F0_arg1 *)this, (T_fn_801A31F0_arg2 *)M2C_FIELD(this, void **, 0x238), &arg4 . entries[i].f0);
+            if (obj != NULL) obj = SlgMassUnitMember_ctor((S801A31F0 *)obj, (T_fn_801A31F0_arg1 *)this, (S801A67E0_f238 *)M2C_FIELD(this, void **, 0x238), &arg4 . entries[i].f0);
             mItems[i] = obj;
             if (mItems[i] == NULL) goto fail;
         }

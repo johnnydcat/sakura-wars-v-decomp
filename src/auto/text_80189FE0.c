@@ -349,7 +349,7 @@ void *SlgUnitStateAtkCoop_ctor(SlgUnitStateAtkCoop *arg0) {
 
     SlgUnitStateBase_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitStateAtkCoop_vtbl);
-    arg0->f34 = &SlgUnitStateAtkCoop_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateAtkCoop_vtbl[14];
     arg0->f0 = 0x434B5441;
     arg0->f60 = 0;
     arg0->f64 = 0;

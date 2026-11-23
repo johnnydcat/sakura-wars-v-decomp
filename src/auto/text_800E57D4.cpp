@@ -105,12 +105,12 @@ void *LdEbg_dtor(Obj803F7328 *arg0, s32 arg1) {
         arg0->f10 = LdEbg_vtbl;
         if (obj != NULL) {
             obj->m800074F8();
-            arg0->f598 = NULL;
+            arg0->f598 = 0;
         }
         obj = ((Obj803DFE00V *)arg0->f59C);
         if (obj != NULL) {
             obj->m800074F8();
-            arg0->f59C = (s32)NULL;
+            arg0->f59C = 0;
         }
         if (arg0 != NULL) {
             MrsUnit_dtor(arg0, 0);
@@ -158,7 +158,7 @@ void LdEbg_StateLoad(Obj803F7328 *arg0) {
     void *GnkTask_New(s32);
     s32 MrsGrIsEbgSeen(s32);
     void *LdCatalog_ctor(void *, void *, const char *, s32, void *, s32, s32, s32, s32, s32, s32, s32);
-    M2C_UNK MrsUnit_PostCommandWait0(void *, s32, s32);
+    M2C_UNK MrsUnit_PostCommandWait0(void *, void *, s32);
     void *LdEbgViewer_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     M2C_UNK MrsUnit_PostCommand0(void *, s32);
 
@@ -185,13 +185,13 @@ void LdEbg_StateLoad(Obj803F7328 *arg0) {
         {
             for (i = 0; i < arg0->f94; i++) {
                 if (MrsGrIsEbgSeen(((struct Item *)e->tbl)[i].id) != 0) {
-                    arg0->f98[i].state = 0;
+                    arg0->f98[i].f8 = 0;
                     arg0->f98[i].idx = i;
-                    arg0->f98[i].val = ((struct Item *)e->tbl)[i].val;
+                    arg0->f98[i].f4 = ((struct Item *)e->tbl)[i].val;
                 } else {
-                    arg0->f98[i].state = 2;
+                    arg0->f98[i].f8 = 2;
                     arg0->f98[i].idx = -1;
-                    arg0->f98[i].val = -1;
+                    arg0->f98[i].f4 = -1;
                 }
             }
         }
@@ -200,12 +200,12 @@ void LdEbg_StateLoad(Obj803F7328 *arg0) {
             p = LdCatalog_ctor(p, arg0, lbl_8056F4C8, e->unk0, arg0->f98, arg0->f94, 0, -1,
                             arg0->f94, 0, 0, 0);
         }
-        arg0->f59C = (s32)p;
+        arg0->f59C = (LdViewerBase *)p;
         p = GnkTask_New(0xC0);
         if (p != NULL) {
             p = LdEbgViewer_ctor(p, (s32)arg0, (s32)arg0->f98, arg0->f94, (s32)e->tbl);
         }
-        arg0->f598 = p;
+        arg0->f598 = (LdViewerBase *)p;
         MrsUnit_PostCommandWait0(arg0, arg0->f59C, 0x20001000);
         arg0->f58++;
         break;
@@ -219,7 +219,7 @@ void LdEbg_StateLoad(Obj803F7328 *arg0) {
 
 void LdEbg_StateMain(Obj803F7328 *arg0) {
 void MrsUnit_SetResult(void *,s32 *);
-M2C_UNK MrsUnit_PostCommandWait1(void *,s32,s32,f32 *);
+M2C_UNK MrsUnit_PostCommandWait1(void *,void *,s32,f32 *);
 void LdEbg_SetWipe(Obj803F7328 *);
 s32 a,b,c;
 switch(arg0->f58) {
@@ -232,17 +232,17 @@ MrsUnit_PostCommandWait1(arg0,arg0->f59C,0x20001001,(f32 *)&a);
 arg0->f58++;
 break;
 case 11:
-arg0->f5A4=((LdViewerBase *)arg0->f59C)->f80;
+arg0->f5A4=arg0->f59C->f80;
 if(arg0->f5A4<0) goto done;
 LdEbg_SetWipe(arg0);
 case 20:
 arg0->f58=20;
 b=arg0->f5A4;
-MrsUnit_PostCommandWait1(arg0,((s32)arg0->f598),0x20001001,(f32 *)&b);
+MrsUnit_PostCommandWait1(arg0,arg0->f598,0x20001001,(f32 *)&b);
 arg0->f58++;
 break;
 case 21:
-arg0->f5A4=((LdViewerBase *)arg0->f598)->f80;
+arg0->f5A4=arg0->f598->f80;
 LdEbg_SetWipe(arg0);
 goto again;
 case 30:

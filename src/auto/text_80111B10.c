@@ -293,7 +293,7 @@ void *SlgUnitTn2TailStateLockon_ctor(SlgUnitTn2TailStateLockon *arg0) {
 
     SlgUnitStateLockon_ctor(arg0);
     arg0->f10 = ((u8 *)SlgUnitTn2TailStateLockon_vtbl);
-    arg0->f34 = ((u8 *)SlgUnitTn2TailStateLockon_vtbl) + 0x38;
+    arg0->f34.f0 = ((u8 *)SlgUnitTn2TailStateLockon_vtbl) + 0x38;
     cam = gSlgWork->fBB4[0];
     other = arg0->f4C->f46C_p;
     IzVec_Sub(&delta, &cam->fBC, &other->fBC);
@@ -388,7 +388,7 @@ void *SlgUnitTn2TailStateAtkNormal_ctor(SlgUnitTn2TailStateAtkNormal *arg0) {
  u32 i;
  SlgUnitStateAtkNormal_ctor(arg0);
  arg0->f10 = ((u8 *)SlgUnitTn2TailStateAtkNormal_vtbl);
- arg0->f34 = ((u8 *)SlgUnitTn2TailStateAtkNormal_vtbl) + 0x38;
+ arg0->f34.f0 = ((u8 *)SlgUnitTn2TailStateAtkNormal_vtbl) + 0x38;
  arg0->f88 = 0;
  arg0->f8C = lbl_805727E0;
  i = 0;

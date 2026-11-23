@@ -169,7 +169,7 @@ void SlgUnitDoukokuCStateAtkNormal_OnMessage(SlgUnitDoukokuCStateAtkNormal *arg0
         if (arg1 != 0x30) goto out;
     }
     p = (void *) gSlgMain;
-    other = gSlgWork->fBB4;
+    other = gSlgWork->fBB4[0];
     if (p != NULL) {
         p = p->f88;
     } else {

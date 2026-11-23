@@ -325,7 +325,7 @@ void *SlgUnitTn2HoeStateDestroy_ctor(SlgUnitTn2HoeStateDestroy *arg0, SlgUnitTn2
 
     SlgUnitStateDestroy_ctor(arg0);
     arg0->f10 = SlgUnitTn2HoeStateDestroy_vtbl;
-    arg0->f34 = &SlgUnitTn2HoeStateDestroy_vtbl[14];
+    arg0->f34.f0 = &SlgUnitTn2HoeStateDestroy_vtbl[14];
     arg0->f74 = 0;
     arg0->f78 = lbl_805727D0;
     arg0->f7C = 0;

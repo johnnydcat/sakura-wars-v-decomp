@@ -7,27 +7,6 @@
 #include "cls/IzPadClient.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80092CA4_p T_fn_80092CA4_p;
-typedef struct T_fn_80092CDC_p T_fn_80092CDC_p;
-#define MrsPad_f94_MEMBERS \
-    u8 p0[0x48]; \
-    u64 f48; \
-    u64 f50; \
-    u8 p58[0x8]; \
-    u64 f60;
-struct MrsPad_f94 { MrsPad_f94_MEMBERS };
-#define T_fn_80092CA4_p_MEMBERS \
-    u8 p0[0xA0]; \
-    f32 fA0; \
-    f32 fA4;
-struct T_fn_80092CA4_p { T_fn_80092CA4_p_MEMBERS };
-#define T_fn_80092CDC_p_MEMBERS \
-    u8 p0[0xA0]; \
-    f32 fA0; \
-    f32 fA4; \
-    f32 fA8; \
-    f32 fAC;
-struct T_fn_80092CDC_p { T_fn_80092CDC_p_MEMBERS };
 
 extern "C" {
 
@@ -37,17 +16,6 @@ typedef struct { Elem8009 e; s32 idx; u8 pad[4]; } Init8009;
 typedef struct { Elem8009 e; u8 pad[0x10]; } Slot8009;
 typedef struct { u8 pad[0x70]; Slot8009 slots[1]; } Obj8009;
 
-typedef struct {
-    u8 p0[0x1C];
-    u8 f1C[0x78];
-    struct T80092828_e *obj;
-    s32 unk98;
-    s32 unk9C;
-    f32 unkA0;
-    f32 unkA4;
-    f32 unkA8;
-    f32 unkAC;
-} Sub8009;
 
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
@@ -71,10 +39,6 @@ static const s8 lbl_803B86C8[5][5] = {
     { 2, 2, 2, 2, 2 },
 };
 
-typedef struct T8009253C_obj {
-    u8 p0[0x1B0];
-    const void *f1B0;
-} T8009253C_obj;
 M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
     void *MrsUnit_ctor(void *, s32, s32);
     void *GnkNew(s32);
@@ -90,8 +54,8 @@ M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
  Obj8009 *dst;
     s32 off;
     u8 *base;
-    Sub8009 *p;
-    T8009253C_obj *obj;
+    MrsPad *p;
+    GnkPadClient *obj;
     s32 i;
 
     MrsUnit_ctor(arg0, arg1, 0x101);
@@ -101,17 +65,17 @@ M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
     }
     base = (u8 *) arg0;
     for (i = 0; i < 2; i++) {
-        obj = (T8009253C_obj *)GnkNew(0x218);
+        obj = (GnkPadClient *)GnkNew(0x218);
         if (obj != NULL) {
-            obj = (T8009253C_obj *)GnkPadClient_ctor(obj, 0);
+            obj = (GnkPadClient *)GnkPadClient_ctor(obj, 0);
         }
-        p = (Sub8009 *) ((u32)base + i * 0x1C);
-        *(void **) &p->obj = obj;
-        obj->f1B0 = lbl_803B86E8;
+        p = (MrsPad *) ((u32)base + i * 0x1C); /* port i seen as port 0 */
+        p->f94_a[0].f0 = obj;
+        obj->f1B0 = (void *)lbl_803B86E8;
         index = lbl_803B8778;
         src = index;
         for (j = 0; j < 6; j++, src++, index++) {
-            dst = (Obj8009 *)((u8 *)p->obj + index->idx * 0x28);
+            dst = (Obj8009 *)((u8 *)p->f94_a[0].f0 + index->idx * 0x28);
             dst->slots[0].e.v[0] = src->e.v[0];
             dst->slots[0].e.v[1] = src->e.v[1];
             dst->slots[0].e.v[2] = src->e.v[2];
@@ -121,12 +85,12 @@ M2C_UNK MrsPad_ctor(MrsPad *arg0, s32 arg1) {
             dst->slots[0].e.b.y = src->e.b.y;
             dst->slots[0].e.b.x = src->e.b.x;
         }
-        p->unk98 = 2;
-        p->unk9C = 2;
-        p->unkA0 = 0.0f;
-        p->unkA4 = 0.0f;
-        p->unkA8 = 0.0f;
-        p->unkAC = 0.0f;
+        p->f94_a[0].f4 = 2;
+        p->f94_a[0].f8 = 2;
+        p->f94_a[0].fC = 0.0f;
+        p->f94_a[0].f10 = 0.0f;
+        p->f94_a[0].f14 = 0.0f;
+        p->f94_a[0].f18 = 0.0f;
     }
     arg0->f4 |= 0x20000000;
     return (M2C_UNK) arg0;
@@ -152,7 +116,7 @@ void *MrsPad_dtor(MrsPad *arg0, s32 arg1) {
         p = ((Obj803DFE00V *)arg0->fB0);
         if (p != NULL) {
             delete p;
-            arg0->fB0 = NULL;
+            arg0->fB0 = 0;
         }
         MrsUnit_dtor((u8 *) arg0, 0);
         if (arg1 > 0) {
@@ -161,32 +125,24 @@ void *MrsPad_dtor(MrsPad *arg0, s32 arg1) {
     }
     return arg0;
 }
-void MrsPad_Phase1Pre(Sub8009 *arg0) {
-    void MrsPad_UpdateCursorMove(Sub8009 *arg0);
+void MrsPad_Phase1Pre(MrsPad *arg0) {
+    void MrsPad_UpdateCursorMove(MrsPad *arg0);
     void MrsUnit_Phase1Pre(void *);
     MrsPad_UpdateCursorMove(arg0);
     MrsUnit_Phase1Pre((void *)arg0);
 }
 
-typedef struct T80092828_e {
-    u8 p0[0x2C];
-    f32 f2C;
-    u8 p30[0x1C];
-    u32 f4C;
-} T80092828_e;
-void MrsPad_UpdateCursorMove(Sub8009 *arg0) {
+void MrsPad_UpdateCursorMove(MrsPad *arg0) {
     extern T_lbl_8043B210 gGnkSequenceParam;
     
     s16 IzPadClient_GetAxisRaw(void *, s32);
-    s32 MrsPad_StepAxisLevel(Sub8009 *, s32, s32);
+    s32 MrsPad_StepAxisLevel(MrsPad *, s32, s32);
     f32 fn_80293440(f32);
     f32 IzCosIdx(s32);
     f32 IzSinIdx(s32);
-    Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
-    p = arg0;
     for (i = 0; i < 2; i++) {
         if (i == 0) {
             idx1 = 1;
@@ -196,51 +152,50 @@ void MrsPad_UpdateCursorMove(Sub8009 *arg0) {
             idx2 = 4;
         }
         scale = (f32)gGnkSequenceParam.f0;
-        p->obj->f2C = scale * gGnkSequenceParam.f44;
-        p->unk98 = MrsPad_StepAxisLevel(arg0, (s16)IzPadClient_GetAxisRaw(p->obj, idx1), p->unk98);
-        p->unk9C = MrsPad_StepAxisLevel(arg0, -(s16)IzPadClient_GetAxisRaw(p->obj, idx2), p->unk9C);
-        if (p->obj->f4C & 0x02000000) {
-            if (p->unk98 == 2 && p->unk9C == 2) f26 = lbl_803B86B8[0];
+        arg0->f94_a[i].f0->f2C = scale * gGnkSequenceParam.f44;
+        arg0->f94_a[i].f4 = MrsPad_StepAxisLevel(arg0, (s16)IzPadClient_GetAxisRaw(arg0->f94_a[i].f0, idx1), arg0->f94_a[i].f4);
+        arg0->f94_a[i].f8 = MrsPad_StepAxisLevel(arg0, -(s16)IzPadClient_GetAxisRaw(arg0->f94_a[i].f0, idx2), arg0->f94_a[i].f8);
+        if (arg0->f94_a[i].f0->f48_w[1] & 0x02000000) {
+            if (arg0->f94_a[i].f4 == 2 && arg0->f94_a[i].f8 == 2) f26 = lbl_803B86B8[0];
             else f26 = lbl_803B86B8[3];
         } else {
-            f26 = lbl_803B86B8[lbl_803B86C8[p->unk98][p->unk9C]];
+            f26 = lbl_803B86B8[lbl_803B86C8[arg0->f94_a[i].f4][arg0->f94_a[i].f8]];
         }
-        if (p->unk98 == 2) {
+        if (arg0->f94_a[i].f4 == 2) {
             f27 = 0.0f;
-            f26 = (p->unk9C > 2) ? f26 : -f26;
-        } else if (p->unk9C == 2) {
-            f27 = (p->unk98 > 2) ? f26 : -f26;
+            f26 = (arg0->f94_a[i].f8 > 2) ? f26 : -f26;
+        } else if (arg0->f94_a[i].f8 == 2) {
+            f27 = (arg0->f94_a[i].f4 > 2) ? f26 : -f26;
             f26 = 0.0f;
         } else {
-            { f32 rad = 0.0245436933f * fn_80293440(lbl_803B86A0[p->unk9C] / lbl_803B86A0[p->unk98]);
+            { f32 rad = 0.0245436933f * fn_80293440(lbl_803B86A0[arg0->f94_a[i].f8] / lbl_803B86A0[arg0->f94_a[i].f4]);
             angle = (s32)(10430.3779f * rad); }
             f27 = f26 * IzCosIdx(angle);
             f26 = f26 * IzSinIdx(angle);
-            if (p->unk98 < 2) {
+            if (arg0->f94_a[i].f4 < 2) {
                 f27 = -f27;
                 f26 = -f26;
             }
         }
         f1 = 0.0f;
         f2 = f1;
-        f0 = (p->obj->f4C & 0x02000000) ? 8.0f : 4.0f;
-        if (p->obj->f4C & 1) f2 = f2 - f0;
-        if (p->obj->f4C & 2) f2 = f2 + f0;
-        if (p->obj->f4C & 4) f1 = f1 - f0;
-        if (p->obj->f4C & 8) f1 = f1 + f0;
-        if ((p->obj->f4C & 3) && (p->obj->f4C & 0xC)) {
+        f0 = (arg0->f94_a[i].f0->f48_w[1] & 0x02000000) ? 8.0f : 4.0f;
+        if (arg0->f94_a[i].f0->f48_w[1] & 1) f2 = f2 - f0;
+        if (arg0->f94_a[i].f0->f48_w[1] & 2) f2 = f2 + f0;
+        if (arg0->f94_a[i].f0->f48_w[1] & 4) f1 = f1 - f0;
+        if (arg0->f94_a[i].f0->f48_w[1] & 8) f1 = f1 + f0;
+        if ((arg0->f94_a[i].f0->f48_w[1] & 3) && (arg0->f94_a[i].f0->f48_w[1] & 0xC)) {
             f1 *= 0.707099974f;
             f2 *= 0.707099974f;
         }
-        p->unkA0 = f27;
-        p->unkA4 = f26;
-        p->unkA8 = f1;
-        p->unkAC = f2;
-        p = (Sub8009 *)(p->f1C);
+        arg0->f94_a[i].fC = f27;
+        arg0->f94_a[i].f10 = f26;
+        arg0->f94_a[i].f14 = f1;
+        arg0->f94_a[i].f18 = f2;
     }
 }
 
-s32 MrsPad_StepAxisLevel(Sub8009 *arg0, s32 arg1, s32 arg2) {
+s32 MrsPad_StepAxisLevel(MrsPad *arg0, s32 arg1, s32 arg2) {
     extern const s32 lbl_803B8678[];
     extern const s32 lbl_803B868C[];
     s32 i = arg2;
@@ -317,12 +272,12 @@ f32 MrsPad_GetAxis(s32 arg0) {
 
 void MrsPad_GetStickMove(f32 *arg0, f32 *arg1, s32 arg2) {
     extern MrsPad *gMrsPad;
-    T_fn_80092CA4_p *p;
+    MrsPad_port *p;
 
     if (gMrsPad != NULL) {
-        p = (T_fn_80092CA4_p *)((u8 *) gMrsPad + arg2 * 0x1C);
-        *arg0 = p->fA0;
-        *arg1 = p->fA4;
+        p = &gMrsPad->f94_a[arg2];
+        *arg0 = p->fC;
+        *arg1 = p->f10;
     } else {
         *arg1 = 0.0f;
         *arg0 = 0.0f;
@@ -331,12 +286,12 @@ void MrsPad_GetStickMove(f32 *arg0, f32 *arg1, s32 arg2) {
 
 void MrsPad_GetCursorMove(f32 *arg0, f32 *arg1, s32 arg2) {
     extern MrsPad *gMrsPad;
-    T_fn_80092CDC_p *p;
+    MrsPad_port *p;
 
     if (gMrsPad != NULL) {
-        p = (T_fn_80092CDC_p *)((u8 *) gMrsPad + arg2 * 0x1C);
-        *arg0 = p->fA8 + p->fA0;
-        *arg1 = p->fAC + p->fA4;
+        p = &gMrsPad->f94_a[arg2];
+        *arg0 = p->f14 + p->fC;
+        *arg1 = p->f18 + p->f10;
     } else {
         *arg1 = 0.0f;
         *arg0 = 0.0f;
@@ -367,21 +322,12 @@ s32 fn_80092D54(void) {
     return 0;
 }
 
-typedef struct T80092D70_a_elem {
-    u8 p0[0x8];
-    s32 f8;
-    u8 pC[0x10];
-} T80092D70_a_elem;
-typedef struct T80092D70_a {
-    u8 p0[0x8C];
-    T80092D70_a_elem f8C[1];
-} T80092D70_a;
 s32 MrsPad_GetDeviceType(s32 arg0) {
     s32 IzPadClient_GetDeviceType(s32);
     extern MrsPad *gMrsPad;
 
     if (gMrsPad != NULL) {
-        return IzPadClient_GetDeviceType(((T80092D70_a *)gMrsPad)->f8C[arg0].f8);
+        return IzPadClient_GetDeviceType((s32)gMrsPad->f94_a[arg0].f0);
     }
     return 0xFD;
 }

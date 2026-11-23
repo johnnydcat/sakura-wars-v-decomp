@@ -24,7 +24,7 @@
     s32 fF4; \
     s32 fF8; \
     u8 pFC[0xB0]; \
-    u8 *f1AC; \
+    struct SlgUnit_res *f1AC; /* f1B0 records (cls/SlgUnit.h) */ \
     u32 f1B0; \
     u8 p1B4[0x14]; \
     f32 f1C8; \

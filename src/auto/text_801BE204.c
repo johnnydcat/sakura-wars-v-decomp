@@ -138,7 +138,7 @@ M2C_UNK SlgUnitStateBase_ctor(SlgUnitStateBase *arg0, Obj80406F80_f4C *arg1, s32
     }
     SlgMsgNode_ctor((s32) &arg0->f34, src);
     arg0->f10 = SlgUnitStateBase_vtbl;
-    arg0->f34 = &SlgUnitStateBase_vtbl[14];
+    arg0->f34.f0 = &SlgUnitStateBase_vtbl[14];
     arg0->f0 = 0x42535553;
     arg0->f4C = (void *)arg1;
     arg0->f50 = arg2;
