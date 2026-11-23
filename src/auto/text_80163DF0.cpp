@@ -103,7 +103,7 @@ void *SlgArmsSmallNC_ctor(SlgArmsSmallNC *arg0, s32 arg1, s32 arg2) {
     GnkTask_ctor2(arg0);
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = SlgArmsSmallNC_vtbl;
-    arg0->f34 = ((u8 *)SlgArmsSmallNC_vtbl) + 0x38;
+    arg0->f34 = &SlgArmsSmallNC_vtbl[14]; /* the SlgMsgNode base's vtable */
     arg0->f0 = 0x4E534153;
     gSlgArmsSmallNC = arg0;
     arg0->f48 = 0;

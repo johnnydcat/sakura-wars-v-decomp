@@ -455,7 +455,7 @@ arg0->f4C=x;arg0->f50=y;arg0->f54=z;
  IzMtx_CopyRotZYX((s32)arg0->mtx,(s32)arg0->mtx,arg0->f6C,arg0->f70,arg0->f74);
  fn_801AC0AC(arg0,(T_fn_801AC0AC_arg1 *)(&arg0->f7C));
  IzMtx_CopyScale((s32)arg0->mtx,(s32)arg0->mtx,&arg0->f7C);
- IzMtx_Copy((u8*)arg0->fD0+0x10,(s32)arg0->mtx);
+ IzMtx_Copy(arg0->fD0->f10_m,(s32)arg0->mtx);
  if((gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000)finalSpeed=0.0f;else finalSpeed=gSlgRoot->f50;
  AbkPlayer_Calc(arg0->fD0,finalSpeed);
  GnuEnvChange_dtor(state,-1);

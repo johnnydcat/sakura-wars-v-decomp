@@ -357,6 +357,16 @@ static void ReadROM(void* buf, int length, int offset) {
     }
 }
 
+/* font sizes (Dolphin/RVL SDK os.h names; not in our revolution/os.h) */
+#ifndef OS_FONT_SIZE_ANSI
+#define OS_FONT_SIZE_ANSI     (288 + 131072)  /* 9 sheets: the expanded ANSI font */
+#define OS_FONT_SIZE_SJIS     (3840 + 1179648) /* 1 sheet: the expanded Shift-JIS font */
+#define OS_FONT_ROM_SIZE_ANSI 0x03000         /* the compressed ANSI font in the IPL ROM */
+#define OS_FONT_ROM_SIZE_SJIS 0x4D000         /* the compressed Shift-JIS font in the IPL ROM */
+#endif
+#define OS_FONT_ROM_OFFSET_SJIS 0x1AFF00                                  /* ROM offset of the Shift-JIS font */
+#define OS_FONT_ROM_OFFSET_ANSI (OS_FONT_ROM_OFFSET_SJIS + OS_FONT_ROM_SIZE_SJIS) /* the ANSI font follows it */
+
 #define CharsInSheet(fontData) ((fontData)->sheetColumn * (fontData)->sheetRow)
 #define WidthTable(fontData) ((u8*) (fontData) + (fontData)->widthTable)
 
@@ -364,10 +374,10 @@ u32 ReadFont(void* img, u16 encode, void* fontData)
 {   u32 size;
 
     if (encode == 1) {
-        ReadROM(img, 0x4D000, 0x1AFF00);
+        ReadROM(img, OS_FONT_ROM_SIZE_SJIS, OS_FONT_ROM_OFFSET_SJIS);
     }
     else {
-        ReadROM(img, 0x3000, 0x1AFF00 + 0x4D000);
+        ReadROM(img, OS_FONT_ROM_SIZE_ANSI, OS_FONT_ROM_OFFSET_ANSI);
     }
 
     size = GetFontSize(img);
@@ -616,7 +626,7 @@ BOOL OSInitFont(OSFontHeader* font) {
     switch (OSGetFontEncode()) {
     case 0:
         FontDataAnsi = font;
-        if (ReadFont((u8*)font + 0x1D120, 0, FontDataAnsi) == 0) {
+        if (ReadFont((u8*)font + OS_FONT_SIZE_ANSI - OS_FONT_ROM_SIZE_ANSI, 0, FontDataAnsi) == 0) {
             return FALSE;
         }
         sheets = (u8*)FontDataAnsi + FontDataAnsi->sheetImage;
@@ -625,7 +635,7 @@ BOOL OSInitFont(OSFontHeader* font) {
         break;
     case 1:
         FontDataSjis = font;
-        if (ReadFont((u8*)font + 0xD3F00, 1, FontDataSjis) == 0) {
+        if (ReadFont((u8*)font + OS_FONT_SIZE_SJIS - OS_FONT_ROM_SIZE_SJIS, 1, FontDataSjis) == 0) {
             return FALSE;
         }
         sheets = (u8*)FontDataSjis + FontDataSjis->sheetImage;
@@ -638,15 +648,15 @@ BOOL OSInitFont(OSFontHeader* font) {
     case 4:
     case 5:
         FontDataAnsi = font;
-        if (ReadFont((u8*)font + 0xF4020, 0, FontDataAnsi) == 0) {
+        if (ReadFont((u8*)font + OS_FONT_SIZE_ANSI + OS_FONT_SIZE_SJIS - OS_FONT_ROM_SIZE_SJIS, 0, FontDataAnsi) == 0) {
             return FALSE;
         }
         sheets = (u8*)FontDataAnsi + FontDataAnsi->sheetImage;
         FontDataAnsi->sheetImage = ROUND_UP(FontDataAnsi->sheetImage, 32);
         ExpandFontSheet(FontDataAnsi, sheets, (u8*)FontDataAnsi + FontDataAnsi->sheetImage);
 
-        FontDataSjis = (OSFontHeader*)((u8*)FontDataAnsi + 0x20120);
-        if (ReadFont((u8*)font + 0xF4020, 1, FontDataSjis) == 0) {
+        FontDataSjis = (OSFontHeader*)((u8*)FontDataAnsi + OS_FONT_SIZE_ANSI);
+        if (ReadFont((u8*)font + OS_FONT_SIZE_ANSI + OS_FONT_SIZE_SJIS - OS_FONT_ROM_SIZE_SJIS, 1, FontDataSjis) == 0) {
             return FALSE;
         }
         sheets = (u8*)FontDataSjis + FontDataSjis->sheetImage;

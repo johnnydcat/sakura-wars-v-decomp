@@ -15,7 +15,7 @@ s32 IzFile_IsError(void *);
 void IzFile_Open(void *);
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Row2_s32 { s32 a[2]; } Row2_s32;
+
 /* ScnBlkHdr: header stored just below a block returned by AbsHeap_Alloc */
 typedef struct ScnBlkHdr { void *node; u32 size; s32 base; } ScnBlkHdr;
 typedef struct Vfn_800C7E30_0 {
@@ -160,10 +160,10 @@ typedef struct S800C35D4_owner {
     u8 p0[0x14]; \
     struct S800C3A38_entry_f14 *f14; \
     s32 f18; \
-    struct Vfn_800C3D5C_0 *f1C; \
+    union { struct Vfn_800C3D5C_0 *f1C; s32 *f1C_w; }; /* f1C_w: the same pairs as flat words */ \
     u8 p20[0x8]; \
     s32 f28; \
-    struct Vfn_800C3D5C_0 *f2C;
+    union { struct Vfn_800C3D5C_0 *f2C; s32 *f2C_w; };
 typedef struct S800C3A38_entry { S800C3A38_entry_MEMBERS } S800C3A38_entry;
 /* S800C3A38_entry_f14: pointer type inferred from use (tinf): pointee of S800C3A38_entry.f14 */
 #define S800C3A38_entry_f14_MEMBERS \
@@ -177,7 +177,7 @@ typedef struct S800C3A38_entry_f14 { S800C3A38_entry_f14_MEMBERS } S800C3A38_ent
 #define S800C3A38_p_MEMBERS \
     u8 p0[0x14]; \
     struct S800C3A38_p_f14 *f14; \
-    void *f18;
+    struct S800C6158_a **f18;
 typedef struct S800C3A38_p { S800C3A38_p_MEMBERS } S800C3A38_p;
 /* S800C3A38_p_f14: first parameter of pointer type inferred from use (tinf): pointee of S800C3A38_p.f14, pointer type inferred from use (tinf): pointee of S800C3A38_p.f14 */
 #define S800C3A38_p_f14_MEMBERS \
@@ -579,11 +579,7 @@ static inline void *ScnElem18(void *o, u32 i) {
     return vVScnElem18_o->f18[i];
 }
 static inline void *ScnElemC59B0(S_ScnElem1C_800C3114 *o, u32 i) {
- struct Header { void *p; } header;
- struct Count { u32 value; } count;
- header=*(struct Header*)&o->f14;
- count=*(struct Count*)((u8*)header.p+0x10);
- if(i>=count.value) return NULL;
+ if(i>=o->f14->f10) return NULL;
  return o->f18[i];
 }
 static inline void *ScnElem18b(AbsFile *o, u32 i) {
@@ -819,8 +815,8 @@ void *AbsFile_ctor(AbsFile *arg0, s32 arg1, s32 arg2) {
     extern s32 AbsLoadRequest_vtbl[3];
 
     fn_800C3374_init((AbsManager *)arg0, AbsFile_vtbl);
-    fn_800C3374_init((AbsManager *)((u8 *)arg0 + offsetof(AbsFile, f28)), AbsLoadRequest_vtbl);
-    fn_800C3374_init((AbsManager *)((u8 *)arg0 + offsetof(AbsFile, f54)), AbsLoadRequest_vtbl);
+    { AbsManager *list = (AbsManager *)&arg0->f28_n; fn_800C3374_init(list, AbsLoadRequest_vtbl); }
+    { AbsManager *list = (AbsManager *)&arg0->f54_n; fn_800C3374_init(list, AbsLoadRequest_vtbl); }
     arg0->f0 = 0x464C5341;
     arg0->f1C = arg1;
     arg0->f20 = arg2;
@@ -1007,19 +1003,21 @@ break;
 s32 AbsFile_vtbl[3] = { 0x0, 0x0, (s32)AbsFile_dtor };
 s32 AbsLoadRequest_vtbl[3] = { 0x0, 0x0, (s32)AbsLoadRequest_dtor };
 
+static inline S800C3A38_p *ScnLoadGroup(Vfn_800C3B1C_arg1 *o, u32 i) {
+if(i>=o->f14->f18) return 0;
+return (S800C3A38_p *)o->f1C[i];
+}
 s32 AbsLoadScene(AbsFile *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2) {
 M2C_UNK AbsFile_RequestScene(AbsFile *, s32, s32);
 
 S800C3A38_p *p; S800C6158_a *q; S800C3A38_t *t;
-s32 offset;
 u32 i, idx;
 s32 entry, value;
-if(arg2>=arg1->f14->f18) p=0;
-else p=(S800C3A38_p *)arg1->f1C[arg2];
+p=ScnLoadGroup(arg1,arg2);
 IzInfo(lbl_803B9898.sF5,p->f14->f10,lbl_803B9898.s0);
-for(i=0,offset=0;i<p->f14->f14;offset+=4,i++) {
+for(i=0;i<p->f14->f14;i++) {
 if(i>=p->f14->f14) q=0;
-else q=(S800C6158_a *)M2C_FIELD(p->f18,void**,offset);
+else q=p->f18[i];
 t=q->f14;
 idx=t->f10;
 value=t->f14;
@@ -1034,15 +1032,13 @@ s32 AbsPreLoadScene(S800C3E94 *arg0, Vfn_800C3B1C_arg1 *arg1, u32 arg2, s32 arg3
 M2C_UNK AbsFile_RequestPreLoadScene(S800C3E94 *, s32, s32, s32);
 
 S800C3A38_p *p; S800C6158_a *q; S800C3A38_t *t;
-s32 offset;
 u32 i, idx;
 s32 entry, value;
-if(arg2>=arg1->f14->f18) p=0;
-else p=(S800C3A38_p *)arg1->f1C[arg2];
+p=ScnLoadGroup(arg1,arg2);
 IzInfo(lbl_803B9898.s118,p->f14->f10,lbl_803B9898.s0);
-for(i=0,offset=0;i<p->f14->f14;offset+=4,i++) {
+for(i=0;i<p->f14->f14;i++) {
 if(i>=p->f14->f14) q=0;
-else q=(S800C6158_a *)M2C_FIELD(p->f18,void**,offset);
+else q=p->f18[i];
 t=q->f14;
 idx=t->f10;
 value=t->f14;
@@ -1118,21 +1114,21 @@ s32 AbsFile_RequestResource(S800C3E94 *arg0, S800C3A38_entry *arg1, s32 arg2, s3
         }
     } else if (arg1->f14->f40 != 0) {
         idx2 = arg3 * 2;
-        if (((Row2_s32 *)(arg1->f1C))[arg3].a[0] == 0) {
+        if (arg1->f1C[arg3].f0 == 0) {
             if (arg3 >= arg1->f14->f30) v = 0;
-            else v = ((Row2_s32 *)(arg1->f2C))[arg3].a[0];
+            else v = arg1->f2C[arg3].f0;
             if (v == 0) result = AbsFile_AddRequest(arg0, (u32)arg1, arg2, (u32)arg3, 2);
         }
         if (result == 0) return 0;
-        if (M2C_FIELD(arg1->f1C, s32 *, (idx2 + 1) * 4) == 0) {
+        if (arg1->f1C_w[(u32)(idx2 + 1)] == 0) {
             if (arg3 >= arg1->f14->f30) v = 0;
-            else v = M2C_FIELD(arg1->f2C, s32 *, (idx2 + 1) * 4);
+            else v = arg1->f2C_w[(u32)(idx2 + 1)];
             if (v == 0) return AbsFile_AddRequest(arg0, (u32)arg1, arg2, (u32)arg3, 3);
         }
     } else {
-        if (((Row2_s32 *)(arg1->f1C))[arg3].a[0] == 0) {
+        if (arg1->f1C[arg3].f0 == 0) {
             if (arg3 >= arg1->f14->f30) v = 0;
-            else v = ((Row2_s32 *)(arg1->f2C))[arg3].a[0];
+            else v = arg1->f2C[arg3].f0;
             if (v == 0) return AbsFile_AddRequest(arg0, (u32)arg1, arg2, (u32)arg3, 1);
         }
     }
@@ -1740,6 +1736,8 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
     }
 }
 
+extern S800C5698_mgr *gHyCurrentEnv;
+static inline S800C5698_mgr *HyEnv_GetCurrentC5698(void) { return gHyCurrentEnv; }
 void AbsPhase3Pre(AbsManager *arg0) {
 void AbsDrawDebug(void *);
 s32 fn_8001B7A4(s32,s32);
@@ -1748,7 +1746,7 @@ void AbsPlayer_Draw(void *);
 M2C_UNK HyEnv_CommitAttr(void *);
 extern S800C5698_mgr *gHyCurrentEnv;
 S800C5698_mgr *saved;
-s32 byteOffset;
+
 S800C52C8_next *current;
 s32 offset;
 u16 base;
@@ -1761,10 +1759,10 @@ S80362BB0 *finalRestore;
 if(arg0->f4&1) AbsDrawDebug(arg0);
 flags=arg0->f4;
 if(!(flags&0x40000000) && (flags&2) && (flags&0x10000000)) {
-saved=gHyCurrentEnv;
+saved=HyEnv_GetCurrentC5698();
 current=0; offset=0; base=0;
-for(i=0,byteOffset=0;i<(u32)arg0->f78;byteOffset+=4,i++) {
-item=(S800C5698_item *)(M2C_FIELD(arg0->f74,void **,byteOffset));
+for(i=0;i<(u32)arg0->f78;i++) {
+item=(S800C5698_item *)((void **)arg0->f74)[i];
 if(!item) continue;
 info=item->f18->f14;
 key=info->f1C;

@@ -67,8 +67,8 @@ M2C_UNK SlgThinkBase_ctor(SlgThinkBase *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f8 = zero;
     arg0->fC = zero;
     SlgMsgNode_ctor((s32) arg0 + 0x14, arg1);
-    arg0->f10 = ((u8 *)SlgThinkBase_vtbl);
-    arg0->f14 = ((u8 *)SlgThinkBase_vtbl) + 0xC;
+    arg0->f10 = SlgThinkBase_vtbl;
+    arg0->f14 = &SlgThinkBase_vtbl[3]; /* the SlgMsgNode base's vtable */
     arg0->f0 = 0x42414E53;
     arg0->f28 = zero;
     arg0->f2C = (void *)(arg3);

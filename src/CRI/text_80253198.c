@@ -187,7 +187,7 @@ void poolfill_80253198_3(void) {
 s32 mwPlyGetStat(MWPLY_OBJ *arg0) {
     M2C_UNK MWSFSVM_Error(s32, ...);
     s32 MWSFLIB_SetErrCode(s32);
-    s32 fn_802537B4(void *);
+    s32 fn_802537B4(MWPLY_OBJ *);
     s32 fn_8027E3D0(void *);
 
     s32 temp;
@@ -327,15 +327,18 @@ s32 fn_80253784(void) {
     return sp8;
 }
 
-s32 fn_802537B4(void *arg0);
+s32 fn_802537B4(MWPLY_OBJ *arg0);
 /* fn_802537B4: two state words (each the head of an object passed to MWSST_GetStat) */
 
-s32 fn_802537B4(void *arg0) {
+s32 fn_802537B4(MWPLY_OBJ *arg0) {
     s32 MWSST_GetStat(void *);
-    if (((MWPLY_OBJ *)arg0)->sst[0].used == 1 && MWSST_GetStat(&((MWPLY_OBJ *)arg0)->sst[0].used) == 4) {
+    MWSST_OBJ *s0 = &arg0->sst[0];
+    MWSST_OBJ *s1;
+    if (s0->used == 1 && MWSST_GetStat(s0) == 4) {
         return 1;
     }
-    if (((MWPLY_OBJ *)arg0)->sst[1].used == 1 && MWSST_GetStat(&((MWPLY_OBJ *)arg0)->sst[1].used) == 4) {
+    s1 = &arg0->sst[1];
+    if (s1->used == 1 && MWSST_GetStat(s1) == 4) {
         return 1;
     }
     return 0;

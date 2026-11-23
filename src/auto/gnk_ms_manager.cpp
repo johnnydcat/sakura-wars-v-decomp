@@ -266,15 +266,15 @@ void GnkMsPauseVoice(s32 arg0, s32 arg1) {
 }
 
 void GnkMsIsVoicePlaying(s32 arg0) {
-    M2C_UNK GnkMsManager_IsVoicePlaying(s32 arg0, s32 arg1);
+    M2C_UNK GnkMsManager_IsVoicePlaying(GnkMsManager *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
-    GnkMsManager_IsVoicePlaying((s32)gGnkMsManager, arg0);
+    GnkMsManager_IsVoicePlaying(gGnkMsManager, arg0);
 }
 
 void GnkMsIsVoicePlayEnd(s32 arg0) {
-    M2C_UNK GnkMsManager_IsVoicePlayEnd(s32 arg0, s32 arg1);
+    M2C_UNK GnkMsManager_IsVoicePlayEnd(GnkMsManager *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
-    GnkMsManager_IsVoicePlayEnd((s32)gGnkMsManager, arg0);
+    GnkMsManager_IsVoicePlayEnd(gGnkMsManager, arg0);
 }
 
 void GnkMsSetVoiceVolume(s32 arg0, f32 farg0) {
@@ -1573,6 +1573,12 @@ return result;
 }
 #pragma global_optimizer reset
 
+/* ADX list sub-chunk at a byte offset read (byte-swapped) from the ALST header */
+typedef struct GnkAdxListChunk {
+    u32 count;      /* big-endian on disc */
+    u32 entries[1];
+} GnkAdxListChunk;
+
 s32 GnkMsManager_FindAdxList(S8001307C *arg0, u32 arg1) {
     s32 GnkMsManager_SearchAdxList(void *, u32 *, s32, s32, u32);
     u32 IzFourCC(u32);
@@ -1580,6 +1586,7 @@ s32 GnkMsManager_FindAdxList(S8001307C *arg0, u32 arg1) {
     u32 magic;
     u32 raw;
     u32 offset;
+    GnkAdxListChunk *chunk;
 
     magic = *arg0->f4C;
     if (magic != IzFourCC(0x414C5354)) {
@@ -1588,8 +1595,9 @@ s32 GnkMsManager_FindAdxList(S8001307C *arg0, u32 arg1) {
     header = (Obj803DFC78_f4C *)arg0->f4C;
     raw = header->f8;
     offset = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
-    raw = *(u32 *) (((u8 *)header) + offset);
-    return GnkMsManager_SearchAdxList(arg0, (u32 *) (((u8 *)header) + offset + 4), 0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), arg1);
+    chunk = (GnkAdxListChunk *)((u8 *)header + offset);
+    raw = chunk->count;
+    return GnkMsManager_SearchAdxList(arg0, chunk->entries, 0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), arg1);
 }
 
 s32 GnkMsManager_SearchAdxList(void *arg0, u32 *table, s32 base, s32 count, u32 key) {
@@ -1704,27 +1712,29 @@ void GnkMsManager_PauseVoice(GnkMsManager *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-M2C_UNK GnkMsManager_IsVoicePlaying(s32 arg0, s32 arg1) {
+M2C_UNK GnkMsManager_IsVoicePlaying(GnkMsManager *arg0, s32 arg1) {
     s32 ADXT_GetStat(s32);
+    s32 h;
     if (arg1 < 0) goto done;
     if (arg1 >= 2) goto done;
-    arg0 = ((GnkMsManager *)arg0)->f450[arg1].f0;
-    if (arg0 != 0) arg0 = ADXT_GetStat(arg0);
+    h = arg0->f450[arg1].f0;
+    if (h != 0) h = ADXT_GetStat(h);
 done:
-    return arg0 == 3;
+    return h == 3;
 }
 #pragma global_optimizer reset
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-M2C_UNK GnkMsManager_IsVoicePlayEnd(s32 arg0, s32 arg1) {
+M2C_UNK GnkMsManager_IsVoicePlayEnd(GnkMsManager *arg0, s32 arg1) {
     s32 ADXT_GetStat(s32);
+    s32 h;
     if (arg1 < 0) goto done;
     if (arg1 >= 2) goto done;
-    arg0 = ((GnkMsManager *)arg0)->f450[arg1].f0;
-    if (arg0 != 0) arg0 = ADXT_GetStat(arg0);
+    h = arg0->f450[arg1].f0;
+    if (h != 0) h = ADXT_GetStat(h);
 done:
-    return arg0 == 5;
+    return h == 5;
 }
 #pragma pop
 

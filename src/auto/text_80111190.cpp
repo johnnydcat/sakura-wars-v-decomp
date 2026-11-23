@@ -137,7 +137,6 @@ M2C_UNK IzMtx_Copy(void *, void *);
 s32 SlgUnit_FindFirstAbk(s32, s32);
 
 void *GnkTask_New(s32);
-struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
 
 struct UnkSelection {
     u8 pad[4];
@@ -412,7 +411,10 @@ void SlgUnitTn2HoeStateDestroy_Phase1Pre(SlgUnitTn2HoeStateDestroy *arg0) {
             SlgUnit_UpdateTransform(obj);
             IzMtx_Copy(&eff->f114, &obj->f150);
             eff->fE8 |= 2;
-            ((V4 *)((u8 *)SlgUnit_FindFirstAbk((s32)obj, 100000) + 0x14))->v03(1000, 1);
+            {
+                UnkSelectionOwner *abk = (UnkSelectionOwner *)SlgUnit_FindFirstAbk((s32)obj, 100000);
+                abk->selection.v03(1000, 1);
+            }
             SlgSePlay(0x50, 0, 1, -1, lbl_805727D0);
             arg0->f78 = lbl_805727D4;
             arg0->f74 += 1;

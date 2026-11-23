@@ -37,7 +37,7 @@ typedef struct S800EC740_sp8 { S800EC740_sp8_MEMBERS } S800EC740_sp8;
 #define S800ECD8C_obj_MEMBERS \
     u8 p0[0x24]; \
     u32 f24; \
-    u8 **f28;
+    struct T_800EC200_0 **f28;
 typedef struct S800ECD8C_obj { S800ECD8C_obj_MEMBERS } S800ECD8C_obj;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_800EC200_0 T_800EC200_0;
@@ -508,7 +508,7 @@ p=GnuChunk_Next(p);
 while(!LdPotRes_IsAbdaReady(arg0,(s32*)arg1)) OSSleepTicks((u64)((*(u32*)0x800000F8/4)/1000000));
 obj=(S800ECD8C_obj *)(AbkGetABDASubChunk(AbkSetupABDA((s32*)arg1),0));
 for(k=0;k<obj->f24;k++) {
-if(k==1||k==2||(u32)(k-9)<=1) ((T_800EC200_0 *)obj->f28[k])->f4=0xD;
+if(k==1||k==2||(u32)(k-9)<=1) obj->f28[k]->f4=0xD;
 }
 return 1;
 fail:
@@ -688,9 +688,10 @@ M2C_UNK LdPotPassword_FindLayoutField(const void *arg0, s32 arg1, s32 arg2, s32 
         if (arg2 == ((const struct Entry *) arg0)[i].id) {
             if (arg3 == 0) {
                 if (arg4 != NULL) {
-                    ((u32 *) arg4)[0] = bit >> 3;
-                    ((u32 *) arg4)[1] = 7 - (bit & 7);
-                    ((u32 *) arg4)[2] = ((const struct Entry *) arg0)[i].size;
+                    struct FieldPos { u32 byte; u32 bit; u32 size; } *pos = (struct FieldPos *) arg4;
+                    pos->byte = bit >> 3;
+                    pos->bit = 7 - (bit & 7);
+                    pos->size = ((const struct Entry *) arg0)[i].size;
                 }
                 return 1;
             }

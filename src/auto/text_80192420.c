@@ -11,6 +11,8 @@
     u8 p0[0xAC]; \
     u32 fAC;
 typedef struct R_fn_8019F208 { R_fn_8019F208_MEMBERS } R_fn_8019F208;
+/* gSlgWork->f50->fB80[i]: a voice selected by the gSlgFlag->fC key */
+typedef struct SlgVoiceEntry { s32 key; u8 p4[0x8]; s32 voice; } SlgVoiceEntry;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
@@ -35,7 +37,7 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     s32 f208; \
     u8 p20C[0x970]; \
     u32 fB7C; \
-    struct R_fn_8019F208 *fB80;
+    struct SlgVoiceEntry *fB80; /* fB7C entries */
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 
 s32 SlgUnits_FindEntryByCharId(void *, s32, s32);
@@ -166,7 +168,7 @@ void SlgUnitStateCaptainCommand_SelectConsentVoice(SlgUnitStateCaptainCommand *a
  u32 needed,i,j,hits,k;
  s32 lookup;
  struct { s32 n; } actor;
- R_fn_8019F208 *p; void *data; T_lbl_8056FF68 *entry;
+ R_fn_8019F208 *p; void *data; SlgVoiceEntry *entry;
  if(!(gSlgMain?gSlgMain->fA8:0)) return;
  selected=-1;
  if(SlgGetBattleIndex(&arg0->f34)==14) {
@@ -200,13 +202,12 @@ p=(R_fn_8019F208 *)SlgUnits_FindEntryByCharId(&gSlgWork->f64,6,0);
  s32 offset;
  lookup=gSlgFlag->fC;
  table=gSlgWork->f50;
- for(index=0,offset=0;index<table->fB7C;offset+=16,index++) {
- p=table->fB80;
- if(lookup==M2C_FIELD(p,s32*,offset)) {entry=(T_lbl_8056FF68 *)((u8*)p+index*16);goto found;}
+ for(index=0,offset=0;index<table->fB7C;offset+=sizeof(SlgVoiceEntry),index++) {
+ if(lookup==*(s32 *)((u8 *)&table->fB80->key+offset)) {entry=&table->fB80[index];goto found;}
  }
  entry=0;
  found:
- if(entry) selected=entry->fC;
+ if(entry) selected=entry->voice;
  }
  if(selected>=0) {
  SlgVoiceMan_Play(gSlgMain?gSlgMain->fA8:0,selected,0,0.0f);

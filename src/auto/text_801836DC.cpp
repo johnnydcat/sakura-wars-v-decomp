@@ -24,6 +24,10 @@ typedef struct Str803C1FE0 {
     /* 0x0D3 */ u8 padD3[0x5];
 } Str803C1FE0;
 extern "C" {
+/* lbl_803C1F40[kind]: the heaps an event sets up (main, event, object, texture, buffer); mode 0 = none,
+   otherwise a per-heap size rule (mode 2: size bytes) */
+typedef struct SlgEvtHeapSpec { s32 mode; s32 size; } SlgEvtHeapSpec;
+typedef struct SlgEvtHeapConfig { SlgEvtHeapSpec heap[5]; } SlgEvtHeapConfig;
 /* structs of this unit (struct conversion, hgen) */
 /* S801848C8: first parameter of SlgEvent_AddSimpleNotice, SlgEvent_PlayLinkedSe, SlgEvent_HasSimpleNotice, SlgEvent_LinkSeToNotice, SlgEvent_UnlinkSeFromNotice (merged) */
 typedef struct S801848C8 {
@@ -871,26 +875,26 @@ s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
  s32 IzHeap_ctor(void *, s32, s32, s32);
  s32 IzHeap_Alloc(s32, s32, s32);
  extern const Str803C1FE0 lbl_803C1FE0;
- extern const s32 lbl_803C1F40[];
+ extern const SlgEvtHeapConfig lbl_803C1F40[];
  extern T_lbl_8056FF94 *gSlgMemPattern;
  extern s32 gSlgEvtHeap;
- s32 *e;
+ const SlgEvtHeapConfig *e;
  Obj803DF4E0V *p;
  if (arg0->f58 == 0) return 0;
- e = (s32 *)((u8 *)lbl_803C1F40 + arg1*0x28);
- if (e[0]) {
+ e = &lbl_803C1F40[arg1];
+ if (e->heap[0].mode) {
   s32 n = 0;
-  if (e[0] == 2) n = e[1];
+  if (e->heap[0].mode == 2) n = e->heap[0].size;
   AbsHeap_AddHeap(&arg0->f58->f18, GnkGetMainHeap(), n, 0);
  }
- if (e[2]) {
+ if (e->heap[1].mode) {
   s32 n = 0;
-  if (e[2] == 1) n = gSlgMemPattern->f1C;
+  if (e->heap[1].mode == 1) n = gSlgMemPattern->f1C;
   AbsHeap_AddHeap(&arg0->f58->f30, gSlgEvtHeap, n, 0);
  }
- if (e[4]) {
+ if (e->heap[2].mode) {
   s32 n = 0;
-  if (e[4] == 2) n = e[5];
+  if (e->heap[2].mode == 2) n = e->heap[2].size;
   arg0->f78 = IzHeap_Alloc(HyObjManager_GetHeap(), n, 0);
   if (arg0->f78) {
    p = (Obj803DF4E0V *)GnkNew(0x24);
@@ -902,9 +906,9 @@ s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
    AbsHeap_AddHeap(&arg0->f58->f30, HyObjManager_GetHeap(), n, 0);
   }
  }
- if (e[6]) {
+ if (e->heap[3].mode) {
   s32 n = 0;
-  if (e[6] == 2) n = e[7];
+  if (e->heap[3].mode == 2) n = e->heap[3].size;
   arg0->f7C = IzHeap_Alloc(HyTexSystem_GetHeap(), n, 0);
   if (arg0->f7C) {
    p = (Obj803DF4E0V *)GnkNew(0x24);
@@ -916,9 +920,9 @@ s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
    AbsHeap_AddHeap(&arg0->f58->f30, HyTexSystem_GetHeap(), n, 0);
   }
  }
- if (e[8]) {
+ if (e->heap[4].mode) {
   s32 n = 0;
-  if (e[8] == 3) n = -1;
+  if (e->heap[4].mode == 3) n = -1;
   AbsHeap_AddHeap(&arg0->f58->f30, GnkGetBufferHeap(), n, 1);
  }
  return 1;
@@ -1021,7 +1025,12 @@ extern const f32 lbl_805732F0 = 1.0f;
 extern const f32 lbl_805732F4 = 0.0f;
 
 /* data (moved from auto_data/rodata_803C0250.c) */
-extern const s32 lbl_803C1F40[40] = { 2, 1048576, 1, -1, 2, 2097152, 2, 1048576, 3, -1, 2, 1048576, 1, -1, 2, 1048576, 2, 2097152, 3, -1, 2, 1048576, 1, -1, 2, 1048576, 2, 524288, 3, -1, 2, 1048576, 1, -1, 2, 2097152, 2, 524288, 3, -1 };
+extern const SlgEvtHeapConfig lbl_803C1F40[4] = {
+    { { { 2, 1048576 }, { 1, -1 }, { 2, 2097152 }, { 2, 1048576 }, { 3, -1 } } },
+    { { { 2, 1048576 }, { 1, -1 }, { 2, 1048576 }, { 2, 2097152 }, { 3, -1 } } },
+    { { { 2, 1048576 }, { 1, -1 }, { 2, 1048576 }, { 2, 524288 }, { 3, -1 } } },
+    { { { 2, 1048576 }, { 1, -1 }, { 2, 2097152 }, { 2, 524288 }, { 3, -1 } } }
+};
 extern const Str803C1FE0 lbl_803C1FE0 = {
     "[SLG][Event] Initialized.",
     "[Error][SLG][Event] Fail in initialization.",

@@ -236,6 +236,7 @@ void MrsMesExpandText(s32 *arg0, s32 arg1, s32 arg2) {
     const char *first,*second,*color,*close,*unknown,*endtag,*at;
     s32 context=arg2;
     s32 *self=arg0;
+    T_fn_8008F8D0_cur *rep;
 
 #define APPEND(src) \
     s = (src); \
@@ -324,7 +325,7 @@ void MrsMesExpandText(s32 *arg0, s32 arg1, s32 arg2) {
                         }
                         MrsMesValueToString(&str, &var);
                         cur = *arg0;
-                        if (cur != 0 && ((T_fn_8008F8D0_cur *)cur)->f4 > 0) {
+                        if (cur != 0 && (rep = (T_fn_8008F8D0_cur *)cur)->f4 > 0) {
                             if (str != 0) {
                                 {
                                 T_fn_8008F8D0_cur *vT_fn_8008F8D0_cur2 = (T_fn_8008F8D0_cur *)str;

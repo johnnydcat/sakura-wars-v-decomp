@@ -481,7 +481,7 @@ extern const f32 lbl_8057208C;
     case 0xC81:
         if (!(arg0->f70->f4 & 0x80000000)) {
             GnkTagPrintf((s32)arg0,(void*)(lbl_803BA128.sB9));
-            {s32 i; arg0->f4C++; for(i=0;i<4;i++){void *pad=GetPadD6918(i); ((T_SysMemcardCheck_StateStart_pad *)pad)->f40=0;}}
+            {s32 i; arg0->f4C++; for(i=0;i<4;i++){void *pad=GetPadD6918(i); T_SysMemcardCheck_StateStart_pad *tp=pad; tp->f40=0;}}
             lbl_8056FCE8 = 1;
             GnkHbmReset();
         }

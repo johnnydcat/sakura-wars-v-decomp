@@ -97,8 +97,13 @@ typedef struct Pair8 {
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 #define T_lbl_8056FFBC_f64_MEMBERS \
     u8 p0[0x38]; \
-    void *f38; \
+    struct SlgUnitModelEntry **f38; /* the unit model table */ \
     u32 f3C;
+/* an entry of the unit model table: the placement extent used by SlgGrid_FindFreePos at 0x294 */
+typedef struct SlgUnitModelEntry {
+    u8 p0[0x294];
+    f32 f294[4];
+} SlgUnitModelEntry;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
 #define T_lbl_8056FFBC_f68_MEMBERS \
     u8 p0[0x3B4]; \
@@ -178,7 +183,9 @@ typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
 M2C_UNK IzTask_Phase1Pre();
 
-s32 *SlgUnit_GetFieldData(void *);
+/* the unit's field data: f0 the state, fD0 the segment start position */
+typedef struct SlgUnitFieldData { s32 f0; u8 p4[0xCC]; f32 fD0[4]; } SlgUnitFieldData;
+SlgUnitFieldData *SlgUnit_GetFieldData(void *);
 
 static inline BOOL Game_IsBusy(void) {
     extern T_lbl_8056FFBC *gSlgWork;
@@ -260,8 +267,8 @@ points[0].x=arg0->f268;points[0].y=arg0->f26C;points[0].z=arg0->f270;points[0].w
 points[1].x=points[0].x;points[1].z=points[0].z;points[1].w=points[0].w;points[1].y=points[0].y-1000.0f;
 hit[4]=0;hit[0]=0;hit[1]=0;hit[2]=0;hit[3]=0;
 HyColl_SetBackfaceCull(0);HyColl_SetFirstHitOnly(1);
-result=(T_fn_801A60F4_result *)HyColl_QuerySegment(world,(u8 *)SlgUnit_GetFieldData(arg0)+0xD0,points,hit);
-}else result=(T_fn_801A60F4_result *)fn_801B8264(arg0,world,(u8 *)SlgUnit_GetFieldData(arg0)+0xD0);
+result=(T_fn_801A60F4_result *)HyColl_QuerySegment(world,SlgUnit_GetFieldData(arg0)->fD0,points,hit);
+}else result=(T_fn_801A60F4_result *)fn_801B8264(arg0,world,SlgUnit_GetFieldData(arg0)->fD0);
 if(!result)return 0;
 id=result->f2C;
 for(i=0;i<count;i++){
@@ -340,13 +347,13 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
     
     extern const Str803C2EF8 lbl_803C2EF8;
     f32 pos[4];
-    void *model;
+    SlgUnitModelEntry *model;
     S8016A040 *entry;
     s32 id;
     T_lbl_8056FFBC_f64 *mgr;
     void *list;
     u32 idx;
-    void **tbl;
+    SlgUnitModelEntry **tbl;
     f32 y, z, w;
     s32 flag;
     u32 d, c, b, a;
@@ -373,15 +380,15 @@ s32 SlgUnit_AreaMove(S801A62EC *arg0, void *__restrict arg1) {
     pos[2] = z;
     pos[3] = 1.0f;
     mgr = gSlgWork->f64;
-    tbl = (void **)mgr->f38;
+    tbl = mgr->f38;
     flag = entry->f0;
     idx = arg0->f240->f8[(flag != 0)];
     if (tbl == NULL || idx >= mgr->f3C) {
-        model = NULL;
+        model = 0;
     } else {
         model = tbl[idx];
     }
-    if (SlgGrid_FindFreePos(obj, pos, (u8 *) model + 0x294, pos, 0,
+    if (SlgGrid_FindFreePos(obj, pos, model->f294, pos, 0,
                     fn_801CC868(flag != 0, arg0->f94),
                     1.10000002f) == 0) {
         GnkErrorf(lbl_803C2EF8.s0);

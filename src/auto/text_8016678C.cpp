@@ -174,7 +174,9 @@ static inline void FinishStage66BF0(S_FinishStage66BF0_8016678C *arg0, T_FinishS
 
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
 extern void *SlgArmsTactics_vtbl[];
-extern const char SlgArmsTacticsStrings[];
+/* the init/release log strings */
+struct SlgArmsTacticsStrs { char initialized[0x23]; char released[0x25]; };
+extern const SlgArmsTacticsStrs SlgArmsTacticsStrings;
 
 extern S8019E6A8 *gSlgMesWin;
 
@@ -247,7 +249,7 @@ if(gSlgMesWin) { b.zero=0; b.owner=owner; b.id=0x115; b.value=20.0f; b.enabled=1
 case 2:
 if(gSlgMesWin) { c.zero=0; c.owner=owner; c.id=0x116; c.value=20.0f; c.enabled=1; c.tail=0; SlgMesWin_StartDisplayText(gSlgMesWin,&c); } break;
 }
-GnkPrintf(((char *)SlgArmsTacticsStrings));
+GnkPrintf((char *)SlgArmsTacticsStrings.initialized);
 return arg0;
 }
 
@@ -265,10 +267,9 @@ void *SlgArmsTactics_dtor(void *arg0, s32 arg1) {
 }
 
 void SlgArmsTactics_Kill(SlgArmsTactics *arg0) {
-    extern const char SlgArmsTacticsStrings[];
     Obj803DFE00V *child;
 
-    GnkPrintf(((char *)((char *)SlgArmsTacticsStrings)) + 0x23);
+    GnkPrintf((char *)SlgArmsTacticsStrings.released);
     child = ((Obj803DFE00V *)arg0->f194);
     if (child != NULL) {
         child->m800074F8();
@@ -922,6 +923,6 @@ void *SlgArmsTactics_vtbl[20] = {
 
 /* data (moved from auto_data/rodata_803C0250.c) */
 extern const Params673B4 lbl_803C0B18 = { { 0, 0, 0, 0x41E80000, 0x43DD0000, 0, 0x43DD0000, 0x41E80000 } };
-extern const char SlgArmsTacticsStrings[72] = "[SLG][SlgArmsTactics] Initialized.\000[SLG][SlgArmsTactics] Released.";
+extern const SlgArmsTacticsStrs SlgArmsTacticsStrings = { "[SLG][SlgArmsTactics] Initialized.", "[SLG][SlgArmsTactics] Released." };
 
 } /* extern "C" */
