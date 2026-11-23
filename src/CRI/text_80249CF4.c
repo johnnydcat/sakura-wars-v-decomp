@@ -45,29 +45,9 @@ struct T_fn_8024AED8_v { T_fn_8024AED8_v_MEMBERS };
     f32 fC;
 struct T_fn_8024AED8_p { T_fn_8024AED8_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8024AED8_v_2 T_fn_8024AED8_v_2;
-#define T_fn_8024AED8_v_2_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4;
-struct T_fn_8024AED8_v_2 { T_fn_8024AED8_v_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8024AED8_v_3 T_fn_8024AED8_v_3;
-#define T_fn_8024AED8_v_3_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4;
-struct T_fn_8024AED8_v_3 { T_fn_8024AED8_v_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8024AED8_v_4 T_fn_8024AED8_v_4;
-#define T_fn_8024AED8_v_4_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4;
-struct T_fn_8024AED8_v_4 { T_fn_8024AED8_v_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8024AED8_v_5 T_fn_8024AED8_v_5;
-#define T_fn_8024AED8_v_5_MEMBERS \
-    u8 p0[0x4]; \
-    f32 f4;
-struct T_fn_8024AED8_v_5 { T_fn_8024AED8_v_5_MEMBERS };
 /* This file's .bss: the YUV-to-RGB lookup tables fn_80249CF4 fills, one per coefficient. */
 f32 lbl_8046C500[256];
 f32 lbl_8046C900[256];
@@ -830,7 +810,7 @@ typedef struct LutEntry {
     f32 fC;
 } LutEntry;
 
-void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, LutEntry *arg3) {
     LutEntry *r9;
     LutEntry *r10;
     LutEntry *r11;
@@ -839,9 +819,9 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 diff;
     f32 v = lbl_803CE960[0];
 
-    r9 = (LutEntry *)arg3;
-    r10 = (LutEntry *)arg3 + 0x100;
-    r11 = (LutEntry *)arg3 + 0x200;
+    r9 = arg3;
+    r10 = arg3 + 0x100;
+    r11 = arg3 + 0x200;
     for (i = 0; i < 0x100; i++) {
         v = 1.164f * (f32)(i - 0x10) + 0.5f;
         r9->fC = v;
@@ -861,7 +841,7 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
     diff = arg2 - arg1;
     v = lbl_803CE960[0] / (f32)diff;
-    p = (LutEntry *)arg3;
+    p = arg3;
     if (arg0 == 1) {
         for (i = 0; i < 0x100; i++) {
             if (i < arg1) {

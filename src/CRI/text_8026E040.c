@@ -24,7 +24,6 @@ typedef struct S_criProcess8026E334_8026E040 { S_criProcess8026E334_8026E040_MEM
     u8 p0[0x20AC]; \
     s32 *f20AC;
 typedef struct S8026E0B8 { S8026E0B8_MEMBERS } S8026E0B8;
-#include "cls/Obj803D1C28.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803D1C28_f20AC Obj803D1C28_f20AC;
 typedef struct T_lbl_80415030 T_lbl_80415030;
@@ -38,7 +37,6 @@ typedef struct T_fn_8026EAF8_state T_fn_8026EAF8_state;
 typedef struct T_fn_8026EAF8_p T_fn_8026EAF8_p;
 typedef struct T_fn_8026EC24_obj T_fn_8026EC24_obj;
 typedef struct T_fn_8026ED68_p T_fn_8026ED68_p;
-typedef struct T_fn_8026EE44_self T_fn_8026EE44_self;
 typedef struct T_fn_8026F320_p T_fn_8026F320_p;
 typedef struct T_fn_8026F320_p_f4 T_fn_8026F320_p_f4;
 typedef struct T_fn_8026F5F4_entry T_fn_8026F5F4_entry;
@@ -120,10 +118,6 @@ struct T_fn_8026EC24_obj { T_fn_8026EC24_obj_MEMBERS };
     s32 f10; \
     s32 f14;
 struct T_fn_8026ED68_p { T_fn_8026ED68_p_MEMBERS };
-#define T_fn_8026EE44_self_MEMBERS \
-    u8 p0[0x21BC]; \
-    struct T_fn_8026EE44_self_f21BC *f21BC;
-struct T_fn_8026EE44_self { T_fn_8026EE44_self_MEMBERS };
 #define T_fn_8026F320_p_MEMBERS \
     s32 f0; \
     struct T_fn_8026F320_p_f4 *f4;
@@ -160,60 +154,15 @@ struct T_fn_8026EE44_self_f20AC { T_fn_8026EE44_self_f20AC_MEMBERS };
     void *f14;
 struct T_fn_8026EE44_self_f21BC { T_fn_8026EE44_self_f21BC_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80477270_2 T_lbl_80477270_2;
 typedef struct T_fn_8026EE44_self_2 T_fn_8026EE44_self_2;
-typedef struct T_fn_8026EE44_self_2_f20AC T_fn_8026EE44_self_2_f20AC;
-#define T_lbl_80477270_2_MEMBERS \
-    u8 p0[0x1F4]; \
-    struct S8022CFE0 *f1F4;
-struct T_lbl_80477270_2 { T_lbl_80477270_2_MEMBERS };
 #define T_fn_8026EE44_self_2_MEMBERS \
     u8 p0[0x21BC]; \
     u8 *f21BC;
 struct T_fn_8026EE44_self_2 { T_fn_8026EE44_self_2_MEMBERS };
-#define T_fn_8026EE44_self_2_f20AC_MEMBERS \
-    struct S8022CFE0 *f0;
-struct T_fn_8026EE44_self_2_f20AC { T_fn_8026EE44_self_2_f20AC_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80477270_3 T_lbl_80477270_3;
-typedef struct T_fn_8026EE44_cfg T_fn_8026EE44_cfg;
-#define T_lbl_80477270_3_MEMBERS \
-    u8 p0[0x1F4]; \
-    struct S8022CFE0 *f1F4;
-struct T_lbl_80477270_3 { T_lbl_80477270_3_MEMBERS };
-#define T_fn_8026EE44_cfg_MEMBERS \
-    struct S8022CFE0 *f0;
-struct T_fn_8026EE44_cfg { T_fn_8026EE44_cfg_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80477270_4 T_lbl_80477270_4;
-typedef struct T_fn_8026EE44_cfg_2 T_fn_8026EE44_cfg_2;
-#define T_lbl_80477270_4_MEMBERS \
-    u8 p0[0x1F4]; \
-    struct S8022CFE0 *f1F4;
-struct T_lbl_80477270_4 { T_lbl_80477270_4_MEMBERS };
-#define T_fn_8026EE44_cfg_2_MEMBERS \
-    struct S8022CFE0 *f0;
-struct T_fn_8026EE44_cfg_2 { T_fn_8026EE44_cfg_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80477270_5 T_lbl_80477270_5;
-typedef struct T_fn_8026EE44_cfg_3 T_fn_8026EE44_cfg_3;
-#define T_lbl_80477270_5_MEMBERS \
-    u8 p0[0x1F4]; \
-    struct S8022CFE0 *f1F4;
-struct T_lbl_80477270_5 { T_lbl_80477270_5_MEMBERS };
-#define T_fn_8026EE44_cfg_3_MEMBERS \
-    struct S8022CFE0 *f0;
-struct T_fn_8026EE44_cfg_3 { T_fn_8026EE44_cfg_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_80477270_6 T_lbl_80477270_6;
-typedef struct T_fn_8026EE44_cfg_4 T_fn_8026EE44_cfg_4;
-#define T_lbl_80477270_6_MEMBERS \
-    u8 p0[0x1F4]; \
-    struct S8022CFE0 *f1F4;
-struct T_lbl_80477270_6 { T_lbl_80477270_6_MEMBERS };
-#define T_fn_8026EE44_cfg_4_MEMBERS \
-    struct S8022CFE0 *f0;
-struct T_fn_8026EE44_cfg_4 { T_fn_8026EE44_cfg_4_MEMBERS };
 
 extern void *const lbl_803D1778[];
 
@@ -325,10 +274,10 @@ s32 fn_8026E2C4(void);
 s32 fn_8026E300(void);
 s32 fn_8026E334(const void *input);
 s32 fn_8026EE44(void *arg0);
-s32 fn_8026F320(void *arg0);
+s32 fn_8026F320(Obj803D1778 *arg0);
 s32 fn_8026F408(void);
 s32 fn_8026F410(Obj803D1778 *arg0);
-s32 fn_8026F470(void *arg0);
+s32 fn_8026F470(Obj803D1778 *arg0);
 s32 fn_8026F49C(Obj803D1778 *arg0,s32 *arg1);
 void fn_8026F5C4(s32 arg0);
 void fn_8026F5D0(s32 arg0);
@@ -446,7 +395,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
     s32 ADXT_GetStat(void *);
     void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
+    void fn_8026ED68(Obj803D1778 *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
     s32 pos[7];
@@ -508,7 +457,7 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 ADXT_GetStat(void *);
     void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
+    void fn_8026ED68(Obj803D1778 *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
     s32 ofs;
@@ -580,7 +529,7 @@ s32 fn_8026E334(const void *input) {
     s32 ADXT_GetStat(void *);
     void ADXT_SetSvrFreq(void *, s32);
     void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
+    void fn_8026ED68(Obj803D1778 *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
     struct Res8026E334 { s32 value; } result;
@@ -803,21 +752,21 @@ void fn_8026EAF8(Obj803D1778 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     extern const u8 lbl_803D17B4[];
     s32 fn_80272868(void *);
     s32 limit, channels, count, status;
-    void *state;
+    T_fn_8026EAF8_state *state;
     void *base;
-    void *ctx;
+    T_fn_8026EAF8_state *ctx;
     void *p;
     *arg3=0;
     state=arg0->f20AC;
     if(fn_80272868(arg0)>=0x6C) {
-        ((T_fn_8026EAF8_state *)state)->f3C=fn_8026E948;
+        state->f3C=fn_8026E948;
         return;
     }
     arg2-=0x12;
     count=0;
     while(count<arg2) {
         if(memcmp(arg1,(void *)lbl_803D17B4,0x12)!=0) {
-            ((T_fn_8026EAF8_state *)state)->f3C=fn_8026E948;
+            state->f3C=fn_8026E948;
             break;
         }
         arg1+=0x12;
@@ -828,11 +777,11 @@ void fn_8026EAF8(Obj803D1778 *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     base=arg0->f2670;
     ctx=arg0->f20AC;
     if(!base) p=NULL;
-    else if(((T_fn_8026EAF8_state *)ctx)->f40>0) p=NULL;
+    else if(ctx->f40>0) p=NULL;
     else p=(u8 *)base+0xD0C;
     if(!p) status=-1;
     else { channels=((T_fn_8026EAF8_p *)p)->fC; status=0; }
-    if(status==0) ((T_fn_8026EAF8_state *)state)->f38+=(count/(channels*0x12))<<5;
+    if(status==0) state->f38+=(count/(channels*0x12))<<5;
 }
 
 void fn_8026EC24(s32 arg0, s32 arg1) {
@@ -864,16 +813,16 @@ ADXT_TermSupply(handle);
 if(!obj->f48) fn_802709C0(arg0,((S8026EC24 *)arg0)->f20B8,1);
 }
 }
-void fn_8026ED68(void *arg0) {
- void *base=((Obj803D1778 *)arg0)->f2670;
- void *ctx=((Obj803D1778 *)arg0)->f20AC;
+void fn_8026ED68(Obj803D1778 *arg0) {
+ void *base=arg0->f2670;
+ Obj803D1C28_f20AC *ctx=arg0->f20AC;
  void *p;
  void *handle;
  if(!base) p=0;
- else if(((Obj803D1C28_f20AC *)ctx)->f40>0) p=0;
+ else if(ctx->f40>0) p=0;
  else p=(u8 *)base+0xD0C;
  if(p && ((T_fn_8026ED68_p *)p)->f0==0) {
- handle=((Obj803D1C28_f20AC *)ctx)->f0;
+ handle=ctx->f0;
  { s32 status=ADXT_GetStat(handle);
  if(((u32)status << __cntlzw(status ^ 1)) >> 31) {
  ((T_fn_8026ED68_p *)p)->f10=ADXT_GetSfreq(handle);
@@ -903,7 +852,7 @@ s32 fn_8026EE44(void *arg0) {
     u8 *obj;
     u8 *self = arg0;
     s32 ret;
-    u8 *t;
+    T_fn_8026EE44_self_f20AC *t;
     u8 *ops;
 
     if (fn_8027E748((s32)self, 6) == 0) {
@@ -946,7 +895,7 @@ s32 fn_8026EE44(void *arg0) {
     ((T_fn_8026EE44_self_f21BC *)ops)->f14 = fn_8026E0E8;
     ADXT_StartSj(obj, ret);
     t = ((Obj803D1778 *)self)->f20AC;
-    ADXT_Pause(((s32)((T_fn_8026EE44_self_f20AC *)t)->f0), ((T_fn_8026EE44_self_f20AC *)t)->f2C = 1);
+    ADXT_Pause(((s32)t->f0), t->f2C = 1);
     fn_80281624(self + 0x1098, 1);
     fn_8027F814((s32)self, (s32)fn_8026F228, 2);
     SFSET_SetCond((s32)self, 0xF, 2);
@@ -1036,7 +985,7 @@ typedef struct T8026F320_vt {
     u8 p0[0xC];
     void (*fC)(void *, void *);
 } T8026F320_vt;
-s32 fn_8026F320(void *arg0) {
+s32 fn_8026F320(Obj803D1778 *arg0) {
     s32 ADXT_Destroy(s32);
     s32 ADXT_Stop();
     s32 fn_8027CDE8();
@@ -1046,10 +995,10 @@ s32 fn_8026F320(void *arg0) {
     u8 *p;
     s32 ret;
     s32 v;
-    void *q;
+    T_fn_8026F320_p_f4 *q;
     T8026F320_vt *vt;
 
-    p = ((Obj803D1778 *)arg0)->f20AC;
+    p = arg0->f20AC;
     v = ((T_fn_8026F320_p *)p)->f0;
     q = ((T_fn_8026F320_p *)p)->f4;
     if (v == 0) {
@@ -1060,11 +1009,11 @@ s32 fn_8026F320(void *arg0) {
         ADXT_Destroy(v);
         ret = 0;
     } else {
-        ADXT_Stop(*((s32 *)((Obj803D1778 *)arg0)->f20AC));
+        ADXT_Stop(*((s32 *)arg0->f20AC));
         ((T8026F320_lbl_80477270 *)lbl_80477270)->f1F4 = v;
         ret = 0;
     }
-    vt = ((T_fn_8026F320_p_f4 *)q)->f0;
+    vt = q->f0;
     vt->fC(q, vt);
     fn_80286844();
     return ret;
@@ -1092,10 +1041,10 @@ s32 fn_8026F410(Obj803D1778 *arg0) {
     return 0;
 }
 
-s32 fn_8026F470(void *arg0) {
+s32 fn_8026F470(Obj803D1778 *arg0) {
     M2C_UNK ADXT_Stop();
 
-    ADXT_Stop(*((s32 *)((Obj803D1778 *)arg0)->f20AC));
+    ADXT_Stop(*((s32 *)arg0->f20AC));
     return 0;
 }
 
@@ -1162,23 +1111,23 @@ void fn_8026F5E8(s32 arg0) {
 
 s32 fn_8026F5F4(Obj803D1778 *arg0) {
 void ADXT_SetTimeOfst(void *,s32);
-void *state;
+Obj803D1778_f20AC *state;
 u8 *data;
 void *handle;
 u8 *entry;
 data=(u8 *)arg0->f2670;
 state=arg0->f20AC;
 if(data==NULL) entry=NULL;
-else if(((Obj803D1778_f20AC *)state)->f40>0) entry=NULL;
+else if(state->f40>0) entry=NULL;
 else entry=data+0xD0C;
 if(entry==NULL) return 0;
-handle=((void*)((Obj803D1778_f20AC *)state)->f0);
-if(((Obj803D1778_f20AC *)state)->f34!=0) return 0;
+handle=((void*)state->f0);
+if(state->f34!=0) return 0;
 if(((T_fn_8026F5F4_entry *)entry)->f0==0) return 0;
 lbl_804761A4(handle,((T_fn_8026F5F4_entry *)entry)->fC,((T_fn_8026F5F4_entry *)entry)->f10,((T_fn_8026F5F4_entry *)entry)->f14);
 ADXT_SetTimeOfst(handle,0);
-((Obj803D1778_f20AC *)state)->f34=1;
-((Obj803D1778_f20AC *)state)->f3C=fn_8026EAF8;
+state->f34=1;
+state->f3C=fn_8026EAF8;
 return 0;
 }
 

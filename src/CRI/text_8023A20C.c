@@ -1,20 +1,7 @@
 /* Functions from 0x8023A20C to 0x8023CD28, a part of text_802379C8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S80243920.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_8023A20C: first parameter of criProcess8026E334 */
-#define S_criProcess8026E334_8023A20C_MEMBERS \
-    u8 p0[0x9C8]; \
-    s64 f9C8; \
-    s64 f9D0; \
-    u8 p9D8[0x8]; \
-    s64 f9E0; \
-    s64 f9E8; \
-    u8 p9F0[0x16BC]; \
-    struct S_criProcess8026E334_vt *f20AC; \
-    u8 p20B0[0x4]; \
-    s32 f20B4;
-typedef struct S_criProcess8026E334_8023A20C { S_criProcess8026E334_8023A20C_MEMBERS } S_criProcess8026E334_8023A20C;
 /* S8023A4D0: first parameter of fn_8023A4D0 */
 #define S8023A4D0_MEMBERS \
     u8 f0; \
@@ -356,29 +343,12 @@ typedef struct S8023C7D0_p1 { S8023C7D0_p1_MEMBERS } S8023C7D0_p1;
     s32 f10;
 typedef struct S8023C960_p1 { S8023C960_p1_MEMBERS } S8023C960_p1;
 /* S_criProcess8026E334_vt: pointer type inferred from use (tinf): criProcess8026E334:vt, criProcess8026E334:vt2, criUpdate8026E334:vt */
-#define S_criProcess8026E334_vt_MEMBERS \
-    void *f0; \
-    struct S80243920 *f4; \
-    u8 p8[0x3C]; \
-    s32 f44;
-typedef struct S_criProcess8026E334_vt { S_criProcess8026E334_vt_MEMBERS } S_criProcess8026E334_vt;
-#include "cls/Obj803D1C28.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct S8023B294_f4 S8023B294_f4;
-typedef struct T_fn_8023C0FC_p T_fn_8023C0FC_p;
 #define S8023B294_f4_MEMBERS \
     void *f0;
 struct S8023B294_f4 { S8023B294_f4_MEMBERS };
-#define T_fn_8023C0FC_p_MEMBERS \
-    u8 p0[0x354]; \
-    struct S8023A4D0 *f354;
-struct T_fn_8023C0FC_p { T_fn_8023C0FC_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8023C0FC_p_2 T_fn_8023C0FC_p_2;
-#define T_fn_8023C0FC_p_2_MEMBERS \
-    u8 p0[0x354]; \
-    struct S8023A4D0 *f354;
-struct T_fn_8023C0FC_p_2 { T_fn_8023C0FC_p_2_MEMBERS };
 /* .bss of this file (0x80454BF0-0x80454E28), in ROM order */
 s32 lbl_80454BF0[1] = {0};
 s32 lbl_80454BF4[1] = {0};
@@ -397,8 +367,6 @@ extern const s16 lbl_803CBCC0[];
 M2C_UNK memcpy();
 
 extern const f32 lbl_803CC6F0[];
-
-s32 fn_8027E748(s32, s32);
 
 typedef struct CriPair { s32 a, b; } CriPair;
 
@@ -423,10 +391,6 @@ typedef struct HookCallback {
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
-
-s32 ADXT_GetStat(void *arg0);
-
-void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 void fn_80238448(s32 *arg0, s32 *arg1);
 
@@ -1444,26 +1408,6 @@ void fn_8023C960(void *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
 }
 
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6);
-
-void fn_8026ED68(void *arg0);
-
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_8027089C(void *arg0, s32 arg1, s32 *arg2);
-
-void fn_80270988(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802709A0(s32 arg0, s32 arg1);
-
-s32 fn_802709D8(s32 arg0, s32 arg1);
-
-void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
-
-s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
-
-void fn_8026EC24(s32 arg0, s32 arg1);
 
 /* .rodata of this file (0x803CC6F0-0x803CC7B8), in ROM order; after the code so that the functions see only their extern declarations */
 __declspec(section ".rodata") const f32 lbl_803CC6F0[2] = { 2.1474836e+09f, 0.0f };

@@ -1,30 +1,9 @@
 /* Functions from 0x80247580 to 0x80248F88, a part of text_80247514.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S80243920.h"
+#include "cri/sj.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T_S_criProcess8026E334_80247580_20AC: what S_criProcess8026E334_80247580.f20AC points to (struct conversion, step 5) */
-#define T_S_criProcess8026E334_80247580_20AC_MEMBERS \
-    void *f0; \
-    S80243920 *f4; \
-    u8 p8[0x34]; \
-    void *f3C; \
-    u8 p40[0x4]; \
-    s32 f44;
-typedef struct T_S_criProcess8026E334_80247580_20AC { T_S_criProcess8026E334_80247580_20AC_MEMBERS } T_S_criProcess8026E334_80247580_20AC;
 /* S_criProcess8026E334_80247580: first parameter of criProcess8026E334 */
-#define S_criProcess8026E334_80247580_MEMBERS \
-    u8 p0[0x9C8]; \
-    s64 f9C8; \
-    s64 f9D0; \
-    u8 p9D8[0x8]; \
-    s64 f9E0; \
-    s64 f9E8; \
-    u8 p9F0[0x16BC]; \
-    T_S_criProcess8026E334_80247580_20AC *f20AC; \
-    u8 p20B0[0x4]; \
-    s32 f20B4; \
-    s32 f20B8;
-typedef struct S_criProcess8026E334_80247580 { S_criProcess8026E334_80247580_MEMBERS } S_criProcess8026E334_80247580;
 /* S8024815C: first parameter of axrna_update_play, AXRNA_Destroy, AXRNA_SetPlaySw, AXRNA_GetNumData */
 #define S8024815C_MEMBERS \
     u8 p0[0x2]; \
@@ -103,13 +82,11 @@ typedef struct S80248D5C { S80248D5C_MEMBERS } S80248D5C;
     s32 fDC; \
     u8 fE0;
 typedef struct S80248E40 { S80248E40_MEMBERS } S80248E40;
-#include "cls/Obj803D1C28.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8041240C T_lbl_8041240C;
 typedef struct T_fn_80247B38_p T_fn_80247B38_p;
 typedef struct T_fn_80247BFC_a T_fn_80247BFC_a;
 typedef struct T_fn_80247EFC_p T_fn_80247EFC_p;
-typedef struct T_fn_8024815C_obj T_fn_8024815C_obj;
 typedef struct T_fn_80248D7C_q T_fn_80248D7C_q;
 typedef struct T_fn_80248E40_p T_fn_80248E40_p;
 #define T_lbl_8041240C_MEMBERS \
@@ -153,9 +130,6 @@ struct T_fn_80247BFC_a { T_fn_80247BFC_a_MEMBERS };
     u8 pC[0x4]; \
     u32 f10;
 struct T_fn_80247EFC_p { T_fn_80247EFC_p_MEMBERS };
-#define T_fn_8024815C_obj_MEMBERS \
-    u8 unused;
-struct T_fn_8024815C_obj { T_fn_8024815C_obj_MEMBERS };
 #define T_fn_80248D7C_q_MEMBERS \
     u8 p0[0xD0]; \
     s32 fD0;
@@ -222,20 +196,14 @@ M2C_UNK memcpy();
 
 s32 SJRBF_Create(s32, s32, s32);
 
-s32 fn_8027E748(s32, s32);
-
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-typedef struct T_ReleaseSlot_8026FE60_deref_obj {
-    u8 pad0[0xC];
-    void (*fC)(void *);
-} T_ReleaseSlot_8026FE60_deref_obj;
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
-void *obj;
+struct SJ_OBJ *obj;
 if(type==5) {
 obj=*slot;
 if(obj) {
-((T_ReleaseSlot_8026FE60_deref_obj *)(*(void **)obj))->fC(obj);
+SJ_Destroy(obj);
 *slot=0;
 }
 }
@@ -249,10 +217,6 @@ typedef struct {
   ;
 
 s32 fn_8022D1BC(void);
-
-s32 ADXT_GetStat(void *arg0);
-
-void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 void SJ_SplitChunk(BufRange *src, s32 max, BufRange *out, BufRange *rest);
 
@@ -352,7 +316,7 @@ u32 i;
 s32 k,result;
 s32 *src;
 u32 j;
-u8 *q;
+T_fn_80248E40_p *q;
 s32 buffer;
 u8 *p;
 if(arg1<=0){RNAERR_CallErrFunc((s32)lbl_803CE2E0);return 0;}
@@ -365,8 +329,8 @@ for(i=0;i<16;i++)if(((T_fn_802476F4_xe4 *)(lbl_80461350+i*0xe4))->f0==0)break;
 if(i==16){RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x76));return 0;}
 p=lbl_80461350+i*0xe4;
 p[3]=arg1;p[2]=arg1;
-q=p;
-for(j=0;j<(u32)(s8)p[2];arg0++,q+=4,j++)((T_fn_80248E40_p *)q)->f28=*arg0;
+q = (T_fn_80248E40_p *)p;
+for(j=0;j<(u32)(s8)p[2];arg0++,q = (T_fn_80248E40_p *)((u8 *)q + 4),j++)q->f28=*arg0;
 ((T_fn_80248E40_p *)p)->f7C=0;
 ((T_fn_80248E40_p *)p)->f88=0x7f;
 ((T_fn_80248E40_p *)p)->f8C=-0x3c0;
@@ -416,10 +380,6 @@ return (s32)p;
 
 M2C_UNK AXRNA_Destroy(s32 arg0);
 
-typedef struct T_fn_80247B38_deref_obj {
-    u8 pad0[0xC];
-    void * fC;
-} T_fn_80247B38_deref_obj;
 M2C_UNK AXRNA_Destroy(s32 arg0) {
 Ret80247EFC AXRNA_SetPlaySw(s32,s32);
 void AXRNA_SetTransSw(s32,s32);
@@ -428,14 +388,14 @@ void AXFreeVoice(u32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 u8 *p;
 s32 i;
-void *obj;
+struct SJ_OBJ *obj;
 if(arg0) {
 AXRNA_SetPlaySw((s32)arg0,0);
 AXRNA_SetTransSw((s32)arg0,0);
 p=(u8 *)arg0;
 for(i=0;i<((S8024815C *)arg0)->f2;p+=4,i++) {
 obj=((T_fn_80247B38_p *)p)->f30;
-if(obj) { ((void (*)(void *))((T_fn_80247B38_deref_obj *)(*(void **)obj))->fC)(obj); }
+if(obj) { SJ_Destroy(obj); }
 GCRNA_LockCs();
 if(((T_fn_80247B38_p *)p)->f8) {
 MIXReleaseChannel(((T_fn_80247B38_p *)p)->f8);
@@ -878,26 +838,26 @@ void AXRNA_SetSfreq(void *arg0,s32 arg1);
 void AXRNA_SetSfreq(void *arg0,s32 arg1){
  void fn_D980(s32,u16 *);
  extern const u8 lbl_803CE2E0[];
- s16 buf[7]; void *p; s32 whole; u16 frac; s32 i;
+ s16 buf[7]; T_fn_80248E40_p *p; s32 whole; u16 frac; s32 i;
  if(arg0!=NULL){
  if(arg1==0x7D1C)RNAERR_CallErrFunc((s32)(lbl_803CE2E0+0x4B5));
  ((S80248B08 *)arg0)->f1C=arg1;
  whole=arg1/32000;frac=(u16)((arg1<<8)/125);p=arg0;
  for(i=0;i<((S80248B08 *)arg0)->f2;i++){
  GCRNA_LockCs();
- if(((T_fn_80248E40_p *)p)->f8!=0){
+ if(p->f8!=0){
  buf[0]=whole;buf[1]=frac;buf[2]=0;buf[3]=0;buf[4]=0;buf[5]=0;buf[6]=0;
- AXSetVoiceSrcType(((T_fn_80248E40_p *)p)->f8,((S80248B08 *)arg0)->fA0);
- AXSetVoiceSrc(((T_fn_80248E40_p *)p)->f8,(u16 *)buf);
+ AXSetVoiceSrcType(p->f8,((S80248B08 *)arg0)->fA0);
+ AXSetVoiceSrc(p->f8,(u16 *)buf);
  }
- GCRNA_UnlockCs();p=(u8 *)p+4;
+ GCRNA_UnlockCs();p = (T_fn_80248E40_p *)((u8 *)p + 4);
  }
  }
 }
 
 void AXRNA_SetOutVol(S80248BF4 *arg0, s32 arg1) {
     M2C_UNK MIXSetInput(s32, s32);
-    void *p;
+    S80248BF4 *p;
     s32 vol;
     s32 i;
     s32 temp;
@@ -913,11 +873,11 @@ void AXRNA_SetOutVol(S80248BF4 *arg0, s32 arg1) {
             p = arg0;
             for (i = 0; i < arg0->f2; i++) {
                 GCRNA_LockCs();
-                if (((S80248BF4 *)p)->f8 != 0) {
-                    MIXSetInput(((S80248BF4 *)p)->f8, vol);
+                if (p->f8 != 0) {
+                    MIXSetInput(p->f8, vol);
                 }
                 GCRNA_UnlockCs();
-                p = (u8 *) p + 4;
+                p = (S80248BF4 *)((u8 *)p + 4);
             }
         }
     }
@@ -982,7 +942,7 @@ void fn_80248D7C(void *arg0, u32 arg1, s32 arg2) {
     s32 vol;
     s32 temp;
     u8 *q;
-    void *p;
+    T_fn_80248E40_p *p;
     s32 i;
 
     if (arg0 != NULL) {
@@ -1001,11 +961,11 @@ void fn_80248D7C(void *arg0, u32 arg1, s32 arg2) {
             p = arg0;
             for (i = 0; i < ((S80248CA4 *)arg0)->f2; i++) {
                 GCRNA_LockCs();
-                if (((T_fn_80248E40_p *)p)->f8 != 0) {
-                    MIXRmtSetFader(((T_fn_80248E40_p *)p)->f8, arg1, ((T_fn_80248D7C_q *)q)->fD0);
+                if (p->f8 != 0) {
+                    MIXRmtSetFader(p->f8, arg1, ((T_fn_80248D7C_q *)q)->fD0);
                 }
                 GCRNA_UnlockCs();
-                p = (u8 *) p + 4;
+                p = (T_fn_80248E40_p *)((u8 *)p + 4);
             }
         }
     }
@@ -1017,7 +977,7 @@ void AXSetVoiceRmtOn(s32,s32);
 void fn_80248E40(void *arg0, s32 arg1);
 
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
+ T_fn_80248E40_p *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  ((S80248E40 *)arg0)->fE0=arg1&31;
@@ -1025,19 +985,19 @@ void fn_80248E40(void *arg0, s32 arg1) {
 }}
  while(i<((S80248E40 *)arg0)->f2) {
  GCRNA_LockCs();
- if(((T_fn_80248E40_p *)p)->f8) {
- if(m16) MIXSetFader(((T_fn_80248E40_p *)p)->f8,((S80248E40 *)arg0)->f98);
- else MIXSetFader(((T_fn_80248E40_p *)p)->f8,-960);
+ if(p->f8) {
+ if(m16) MIXSetFader(p->f8,((S80248E40 *)arg0)->f98);
+ else MIXSetFader(p->f8,-960);
  if(m1) a=((S80248E40 *)arg0)->fD0;
  if(m2) b=((S80248E40 *)arg0)->fD4;
  if(m4) c=((S80248E40 *)arg0)->fD8;
  if(m8) d=((S80248E40 *)arg0)->fDC;
  if(m15) {
- MIXRmtSetVolumes(((T_fn_80248E40_p *)p)->f8,0,a,b,c,d,-960,-960,-960,-960);
- AXSetVoiceRmtOn(((T_fn_80248E40_p *)p)->f8,1);
- } else AXSetVoiceRmtOn(((T_fn_80248E40_p *)p)->f8,0);
+ MIXRmtSetVolumes(p->f8,0,a,b,c,d,-960,-960,-960,-960);
+ AXSetVoiceRmtOn(p->f8,1);
+ } else AXSetVoiceRmtOn(p->f8,0);
  }
- GCRNA_UnlockCs(); p+=4; i++;
+ GCRNA_UnlockCs(); p = (T_fn_80248E40_p *)((u8 *)p + 4); i++;
  }
  }
 }
@@ -1064,154 +1024,6 @@ void fn_80248F84(void) {
 }
 
 void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
-
-static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
-    s32 fn_8027E748(s32, s32);
-    s32 fn_80270350(s32, s32, s32);
-    s32 fn_802704A8(s32, s32, s32);
-    s32 fn_8027089C(void *, s32, s32 *);
-    void fn_80270988(s32, s32, s32);
-    s32 fn_802709A0(s32, s32);
-    s32 fn_802709D8(s32, s32);
-    void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
-    s32 ADXT_GetStat(void *);
-    void ADXT_SetSvrFreq(void *, s32);
-    void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
-    extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
-    s32 pos[7];
-    s32 info;
-    s32 lo;
-    s32 hi;
-    s32 len;
-    s32 r;
-    s32 a;
-    s32 b;
-    T_S_criProcess8026E334_80247580_20AC *vt;
-    struct { s32 value; } result;
-    vt = ((S_criProcess8026E334_80247580 *)arg0)->f20AC;
-    *ofs = 0;
-    r = fn_80270350((s32)arg0, ((S_criProcess8026E334_80247580 *)arg0)->f20B4, (s32)pos);
-    a = pos[0];
-    b = pos[1];
-    if (r != 0) {
-        result.value = r;
-        return result.value;
-    }
-    *ofs = b;
-    ((void (*)(void *, s32, s32, s32 *))vt->f3C)((void *)arg0, a, b, &len);
-    r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_80247580 *)arg0)->f20B4, len);
-    result.value = 0;
-    if (r != 0) {
-        result.value = r;
-    }
-    if (result.value != 0) {
-        return result.value;
-    }
-    {
-        T_S_criProcess8026E334_80247580_20AC *vt2 = ((S_criProcess8026E334_80247580 *)arg0)->f20AC;
-        fn_8027089C((void *)arg0, ((S_criProcess8026E334_80247580 *)arg0)->f20B4, &info);
-        fn_80270A2C((void *)info, &lo, &hi);
-        ((S_criProcess8026E334_80247580 *)arg0)->f9C8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9C8, ((Obj803D1C28 *)arg0)->f9CC, lo);
-        ((S_criProcess8026E334_80247580 *)arg0)->f9D0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9D0, ((Obj803D1C28 *)arg0)->f9D4, hi);
-        fn_80270A2C(vt2->f4, &lo, &hi);
-        ((S_criProcess8026E334_80247580 *)arg0)->f9E0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E0, ((Obj803D1C28 *)arg0)->f9E4, lo);
-        ((S_criProcess8026E334_80247580 *)arg0)->f9E8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E8, ((Obj803D1C28 *)arg0)->f9EC, hi);
-    }
-    return result.value;
-}
-
-static inline s32 criIsReady8026E334(void *arg0) {
-    s32 ADXT_GetStat(void *);
-    return ADXT_GetStat(arg0) == 3;
-}
-static inline s32 criUpdate8026E334(const void *input) {
-    s32 fn_8027E748(s32, s32);
-    s32 fn_80270350(s32, s32, s32);
-    s32 fn_802704A8(s32, s32, s32);
-    s32 fn_8027089C(void *, s32, s32 *);
-    void fn_80270988(s32, s32, s32);
-    s32 fn_802709A0(s32, s32);
-    s32 fn_802709D8(s32, s32);
-    void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
-    s32 ADXT_GetStat(void *);
-    void ADXT_SetSvrFreq(void *, s32);
-    void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
-    extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
-    s32 ofs;
-    struct Res8026E334 { s32 value; } result;
-    s32 pos[7];
-    s32 len;
-    s32 hi;
-    s32 lo;
-    s32 info;
-    void *obj;
-    void *h;
-    s32 cur;
-    s32 next;
-    s32 r;
-    s32 diff;
-    s32 a;
-    s32 b;
-    T_S_criProcess8026E334_80247580_20AC *vt;
-
-    const void *arg0 = input;
-
-    if (fn_8027E748((s32)arg0, 6) == 0) {
-        result.value = 0;
-        return result.value;
-    }
-    if (fn_802709D8((s32)arg0, ((S_criProcess8026E334_80247580 *)arg0)->f20B8) == 1) {
-        result.value = 0;
-        return result.value;
-    }
-    result.value = criProcess8026E334(arg0, &ofs);
-mid:
-    next = ((S_criProcess8026E334_80247580 *)arg0)->f20B8;
-    cur = ((S_criProcess8026E334_80247580 *)arg0)->f20B4;
-    if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = criIsReady8026E334(*(void **)((S_criProcess8026E334_80247580 *)arg0)->f20AC);
-        if (diff) {
-            fn_80270988((s32)arg0, next, 1);
-        }
-    }
-    fn_8026EC24((s32)arg0, ofs);
-    fn_8026ED68((void *)arg0);
-    vt = ((S_criProcess8026E334_80247580 *)arg0)->f20AC;
-    h = vt->f0;
-    r = fn_8027E748((s32)arg0, 0x1B);
-    if (vt->f44 != r) {
-        vt->f44 = r;
-        ADXT_SetSvrFreq(h, r);
-    }
-    return result.value;
-}
-
-
-void fn_8026ED68(void *arg0);
-
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_8027089C(void *arg0, s32 arg1, s32 *arg2);
-
-void fn_80270988(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802709A0(s32 arg0, s32 arg1);
-
-s32 fn_802709D8(s32 arg0, s32 arg1);
-
-void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
-
-s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
-
-void fn_8026EC24(s32 arg0, s32 arg1);
 
 /* .rodata of this file (0x803CE2B0-0x803CE830), in ROM order; after the code so that the functions see only their extern declarations */
 const char lbl_803CE2B0[0x2C] = "\nAXRNA Ver.1.15 Build:Oct 28 2009 21:11:24\n";

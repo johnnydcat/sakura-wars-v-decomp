@@ -1,7 +1,7 @@
 /* Functions from 0x8023D288 to 0x8023ED88, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#include "cri/sj.h"
 #include "cls/Obj803D27F8.h"
-#include "cls/S80243920.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_CriOpenNameE338_8023D288: first parameter of CriOpenNameE338; merged: S8023ECFC */
 #define S_CriOpenNameE338_8023D288_MEMBERS \
@@ -9,34 +9,12 @@
     s32 f4;
 typedef struct S_CriOpenNameE338_8023D288 { S_CriOpenNameE338_8023D288_MEMBERS } S_CriOpenNameE338_8023D288;
 /* T_S_criProcess8026E334_8023D288_20AC: what S_criProcess8026E334_8023D288.f20AC points to (struct conversion, step 5) */
-#define T_S_criProcess8026E334_8023D288_20AC_MEMBERS \
-    void *f0; \
-    S80243920 *f4; \
-    u8 p8[0x34]; \
-    void *f3C; \
-    u8 p40[0x4]; \
-    s32 f44;
-typedef struct T_S_criProcess8026E334_8023D288_20AC { T_S_criProcess8026E334_8023D288_20AC_MEMBERS } T_S_criProcess8026E334_8023D288_20AC;
 /* S_criProcess8026E334_8023D288: first parameter of criProcess8026E334 */
-#define S_criProcess8026E334_8023D288_MEMBERS \
-    u8 p0[0x9C8]; \
-    s64 f9C8; \
-    s64 f9D0; \
-    u8 p9D8[0x8]; \
-    s64 f9E0; \
-    s64 f9E8; \
-    u8 p9F0[0x16BC]; \
-    T_S_criProcess8026E334_8023D288_20AC *f20AC; \
-    u8 p20B0[0x4]; \
-    s32 f20B4; \
-    s32 f20B8;
-typedef struct S_criProcess8026E334_8023D288 { S_criProcess8026E334_8023D288_MEMBERS } S_criProcess8026E334_8023D288;
 /* S8023DF44: first parameter of cvFsTell; merged: S8023E0C4, S8023E278, S8023E6C0, S8023E780 */
 #define S8023DF44_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S8023DF44 { S8023DF44_MEMBERS } S8023DF44;
-#include "cls/Obj803D1C28.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_80454E30 T_lbl_80454E30;
 typedef struct T_CriFindEmptyRegistration_entry T_CriFindEmptyRegistration_entry;
@@ -169,20 +147,14 @@ memcpy(entry+4,name,strlen((s8*)name)+1);
 return registered;
 }
 
-s32 fn_8027E748(s32, s32);
-
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-typedef struct TReleaseSlot_8026FE60_vt {
-    u8 p0[0xC];
-    void (*fC)(void *);
-} TReleaseSlot_8026FE60_vt;
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
-void *obj;
+struct SJ_OBJ *obj;
 if(type==5) {
 obj=*slot;
 if(obj) {
-((TReleaseSlot_8026FE60_vt *)(*(void **)obj))->fC(obj);
+SJ_Destroy(obj);
 *slot=0;
 }
 }
@@ -208,10 +180,6 @@ static inline void *inline_8023D288(void *table, s8 *name) {
 }
 
 s32 strncmp(void *str1, s8 *str2, s32 n);
-
-s32 ADXT_GetStat(void *arg0);
-
-void ADXT_SetSvrFreq(void *arg0,s32 arg1);
 
 #pragma use_lmw_stmw on
 
@@ -713,28 +681,28 @@ s32 cvFsAddVolumeEx(void *name, s32 arg1, s32 arg2, s32 arg3) {
 s32 cvFsDelVolume(u8 *arg0,s32 arg1) {
  extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
-s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; void *found; s32 len; u8 *entry;
+s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; T_fn_8023EA24_found *found; s32 len; u8 *entry;
 if(!arg0) { if(((T_lbl_80454E30 *)base)->f0) ((void(*)(s32,const u8*,s32))((T_lbl_80454E30 *)base)->f0)(((T_lbl_80454E30 *)base)->f4,lbl_803CC7D0+2569,0); return -1; }
 if(!arg1) { if(((T_lbl_80454E30 *)base)->f0) ((void(*)(s32,const u8*,s32))((T_lbl_80454E30 *)base)->f0)(((T_lbl_80454E30 *)base)->f4,lbl_803CC7D0+2606,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
 for(;;) { if(strncmp((void*)arg0,(s8*)entry+4,len)==0) {off=i<<4; slots=base+0x150; found=*(void**)(slots+off);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(((T_lbl_80454E30 *)base)->f0) ((void(*)(s32,const u8*,s32))((T_lbl_80454E30 *)base)->f0)(((T_lbl_80454E30 *)base)->f4,lbl_803CC7D0+2643,0); return -1; }
 memset(params,0,20);params[1]=arg1;
-if(((T_fn_8023EA24_found *)found)->f60) return ((s32(*)(void*,s32,s32,s32))((T_fn_8023EA24_found *)found)->f60)(params,3,0,0);
+if(found->f60) return ((s32(*)(void*,s32,s32,s32))found->f60)(params,3,0,0);
 return -1;
 }
 
 s32 cvFsGetVolumeInfo(u8 *arg0,s32 arg1,s32 *arg2) {
  extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
-s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; void *found; s32 len; u8 *entry;
+s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; T_fn_8023EB8C_found *found; s32 len; u8 *entry;
 if(!arg0) { if(((T_lbl_80454E30 *)base)->f0) ((void(*)(s32,const u8*,s32))((T_lbl_80454E30 *)base)->f0)(((T_lbl_80454E30 *)base)->f4,lbl_803CC7D0+0xA75,0); return -1; }
 if(!arg1) { if(((T_lbl_80454E30 *)base)->f0) ((void(*)(s32,const u8*,s32))((T_lbl_80454E30 *)base)->f0)(((T_lbl_80454E30 *)base)->f4,lbl_803CC7D0+0xA9E,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
 for(;;) { if(strncmp((void*)arg0,(s8*)entry+4,len)==0) {off=i<<4; slots=base+0x150; found=*(void**)(slots+off);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(((T_lbl_80454E30 *)base)->f0) ((void(*)(s32,const u8*,s32))((T_lbl_80454E30 *)base)->f0)(((T_lbl_80454E30 *)base)->f4,lbl_803CC7D0+0xAC7,0); return -1; }
 memset(params,0,20);params[1]=arg1;params[2]=(s32)arg2;
-if(((T_fn_8023EB8C_found *)found)->f60) return ((s32(*)(void*,s32,s32,s32))((T_fn_8023EB8C_found *)found)->f60)(params,5,0,0);
+if(found->f60) return ((s32(*)(void*,s32,s32,s32))found->f60)(params,5,0,0);
 return -1;
 }
 
@@ -764,154 +732,6 @@ s32 cvFsIsAvailableRetry(S_CriOpenNameE338_8023D288 *arg0) {
 void fn_80249918(void *arg0, s32 arg1, void *arg2);
 
 void fn_80249940(s32 buf, s32 size, s32 fmt, ...);
-
-static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
-    s32 fn_8027E748(s32, s32);
-    s32 fn_80270350(s32, s32, s32);
-    s32 fn_802704A8(s32, s32, s32);
-    s32 fn_8027089C(void *, s32, s32 *);
-    void fn_80270988(s32, s32, s32);
-    s32 fn_802709A0(s32, s32);
-    s32 fn_802709D8(s32, s32);
-    void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
-    s32 ADXT_GetStat(void *);
-    void ADXT_SetSvrFreq(void *, s32);
-    void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
-    extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
-    s32 pos[7];
-    s32 info;
-    s32 lo;
-    s32 hi;
-    s32 len;
-    s32 r;
-    s32 a;
-    s32 b;
-    T_S_criProcess8026E334_8023D288_20AC *vt;
-    struct { s32 value; } result;
-    vt = ((S_criProcess8026E334_8023D288 *)arg0)->f20AC;
-    *ofs = 0;
-    r = fn_80270350((s32)arg0, ((S_criProcess8026E334_8023D288 *)arg0)->f20B4, (s32)pos);
-    a = pos[0];
-    b = pos[1];
-    if (r != 0) {
-        result.value = r;
-        return result.value;
-    }
-    *ofs = b;
-    ((void (*)(void *, s32, s32, s32 *))vt->f3C)((void *)arg0, a, b, &len);
-    r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_8023D288 *)arg0)->f20B4, len);
-    result.value = 0;
-    if (r != 0) {
-        result.value = r;
-    }
-    if (result.value != 0) {
-        return result.value;
-    }
-    {
-        T_S_criProcess8026E334_8023D288_20AC *vt2 = ((S_criProcess8026E334_8023D288 *)arg0)->f20AC;
-        fn_8027089C((void *)arg0, ((S_criProcess8026E334_8023D288 *)arg0)->f20B4, &info);
-        fn_80270A2C((void *)info, &lo, &hi);
-        ((S_criProcess8026E334_8023D288 *)arg0)->f9C8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9C8, ((Obj803D1C28 *)arg0)->f9CC, lo);
-        ((S_criProcess8026E334_8023D288 *)arg0)->f9D0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9D0, ((Obj803D1C28 *)arg0)->f9D4, hi);
-        fn_80270A2C(vt2->f4, &lo, &hi);
-        ((S_criProcess8026E334_8023D288 *)arg0)->f9E0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E0, ((Obj803D1C28 *)arg0)->f9E4, lo);
-        ((S_criProcess8026E334_8023D288 *)arg0)->f9E8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E8, ((Obj803D1C28 *)arg0)->f9EC, hi);
-    }
-    return result.value;
-}
-
-static inline s32 criIsReady8026E334(void *arg0) {
-    s32 ADXT_GetStat(void *);
-    return ADXT_GetStat(arg0) == 3;
-}
-static inline s32 criUpdate8026E334(const void *input) {
-    s32 fn_8027E748(s32, s32);
-    s32 fn_80270350(s32, s32, s32);
-    s32 fn_802704A8(s32, s32, s32);
-    s32 fn_8027089C(void *, s32, s32 *);
-    void fn_80270988(s32, s32, s32);
-    s32 fn_802709A0(s32, s32);
-    s32 fn_802709D8(s32, s32);
-    void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
-    s32 ADXT_GetStat(void *);
-    void ADXT_SetSvrFreq(void *, s32);
-    void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
-    extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
-    s32 ofs;
-    struct Res8026E334 { s32 value; } result;
-    s32 pos[7];
-    s32 len;
-    s32 hi;
-    s32 lo;
-    s32 info;
-    void *obj;
-    void *h;
-    s32 cur;
-    s32 next;
-    s32 r;
-    s32 diff;
-    s32 a;
-    s32 b;
-    T_S_criProcess8026E334_8023D288_20AC *vt;
-
-    const void *arg0 = input;
-
-    if (fn_8027E748((s32)arg0, 6) == 0) {
-        result.value = 0;
-        return result.value;
-    }
-    if (fn_802709D8((s32)arg0, ((S_criProcess8026E334_8023D288 *)arg0)->f20B8) == 1) {
-        result.value = 0;
-        return result.value;
-    }
-    result.value = criProcess8026E334(arg0, &ofs);
-mid:
-    next = ((S_criProcess8026E334_8023D288 *)arg0)->f20B8;
-    cur = ((S_criProcess8026E334_8023D288 *)arg0)->f20B4;
-    if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = criIsReady8026E334(*(void **)((S_criProcess8026E334_8023D288 *)arg0)->f20AC);
-        if (diff) {
-            fn_80270988((s32)arg0, next, 1);
-        }
-    }
-    fn_8026EC24((s32)arg0, ofs);
-    fn_8026ED68((void *)arg0);
-    vt = ((S_criProcess8026E334_8023D288 *)arg0)->f20AC;
-    h = vt->f0;
-    r = fn_8027E748((s32)arg0, 0x1B);
-    if (vt->f44 != r) {
-        vt->f44 = r;
-        ADXT_SetSvrFreq(h, r);
-    }
-    return result.value;
-}
-
-
-void fn_8026ED68(void *arg0);
-
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_8027089C(void *arg0, s32 arg1, s32 *arg2);
-
-void fn_80270988(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802709A0(s32 arg0, s32 arg1);
-
-s32 fn_802709D8(s32 arg0, s32 arg1);
-
-void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
-
-s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
-
-void fn_8026EC24(s32 arg0, s32 arg1);
 
 /* .rodata of this file (0x803CC7D0-0x803CD380), in ROM order; after the code so that the functions see only their extern declarations */
 const u8 lbl_803CC7D0[0xBB0] = "cvFsAddDev #1:illegal device name\0cvFsAddDev #2:illegal I/F func name\0cvFsAddDev #3:can not add device\0cvFsDelDev #1:illegal device name\0cvFsSetDefDev #1:illegal device name\0cvFsSetDefDev #2:unknown device name\0cvFsOpen #1:illegal file name\0cvFsOpen #3:can not allocate handle\0%s:%s\0cvFsOpen #2:illegal device name\0cvFsOpen #4:device not found\0cvFsOpen #5:vtbl error\0cvFsOpen #6:can not open file\0cvFsClose #1:handle error\0cvFsClose #2:vtbl error\0cvFsTell #1:handle error\0cvFsTell #2:vtbl error\0cvFsSeek #1:handle error\0cvFsSeek #2:vtbl error\0cvFsReqRd #1:handle error\0cvFsReqRd #2:vtbl error\0cvFsReqWr #1:handle error\0cvFsReqWr #2:vtbl error\0cvFsStopTr #1:handle error\0cvFsStopTr #2:vtbl error\0cvFsGetStat #1:handle error\0cvFsGetStat #2:vtbl error\0cvFsGetFileSize #1:illegal file name\0cvFsGetFileSize #2:illegal device name\0cvFsGetFileSize #3:device not found\0cvFsGetFileSize #4:vtbl error\0cvFsGetFileSizeEx #1:illegal file name\0cvFsGetFileSizeEx #2:illegal device name\0cvFsGetFileSizeEx #3:device not found\0cvFsGetFileSizeEx #4:vtbl error\0cvFsGetFileSizeByHndl #1:illegal file handle\0cvFsGetFileSizeByHndl #2:command not found\0cvFsIsFileOpened #1:illegal file handle\0cvFsGetFreeSize #5:device not found\0cvFsGetFreeSize #6:vtbl error\0cvFsGetSctLen #1:handle error\0cvFsGetSctLen #2:vtbl error\0cvFsSetSctLen #3:handle error\0cvFsSetSctLen #4:vtbl error\0cvFsGetNumTr #1:handle error\0cvFsGetNumTr #2:vtbl error\0cvFsChangeDir #1:illegal directory name\0cvFsChangeDir #2:illegal device name\0cvFsChangeDir #3:device not found\0cvFsChangeDir #4:vtbl error\0cvFsIsExistFile #1:illegal file name\0cvFsIsExistFile #2:illegal device name\0cvFsIsExistFile #3:device not found\0cvFsIsExistFile #4:vtbl error\0cvFsGetMaxByteRate #1:handle error\0cvFsGetMaxByteRate #2:vtbl error\0cvFsMakeDir #1:illegal directory name\0cvFsMakeDir #2:illegal device name\0cvFsMakeDir #3:device not found\0cvFsMakeDir #4:vtbl error\0cvFsRemoveDir #1:illegal directory name\0cvFsRemoveDir #2:illegal device name\0cvFsRemoveDir #3:device not found\0cvFsRemoveDir #4:vtbl error\0cvFsDeleteFile #1:illegal file name\0cvFsDeleteFile #2:illegal device name\0cvFsDeleteFile #3:device not found\0cvFsDeleteFile #4:vtbl error\0cvFsGetDevName #1:vtbl error\0cvFsOptFn1 #1:handle error\0cvFsOptFn1 #2:vtbl error\0cvFsOptFn2 #1:handle error\0cvFsOptFn2 #2:vtbl error\0cvFsSetCurVolume #1:illegal device name\0cvFsSetCurVolume #2:illegal image handle\0cvFsSetCurVolume #3:device not found\0cvFsAddVolumeEx #1:illegal device name\0cvFsAddVolumeEx #2:illegal volume name\0cvFsAddVolumeEx #3:illegal image handle\0cvFsAddVolumeEx #3:device not found\0cvFsDelVolume #1:illegal device name\0cvFsDelVolume #2:illegal volume name\0cvFsDelVolume #3:device not found\0cvFsGetVolumeInfo #1:illegal device name\0cvFsGetVolumeInfo #2:illegal volume name\0cvFsGetVolumeInfo #3:device not found\0cvFsSetDefVol #1:illegal device name\0cvFsSetDefVol #2:illegal volume name\0cvFsSetDefVol #3:device not found\0cvFsReqClose #1:illegal file handle\0cvFsIsAvailableRetry #1:illegal file handle\0\0\0\0\0\0\0";

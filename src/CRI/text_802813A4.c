@@ -1,20 +1,7 @@
 /* Functions from 0x802813A4 to 0x802822F0, a part of text_802813A4.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S8026EC24.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_criProcess8026E334_802813A4: first parameter of criProcess8026E334 */
-#define S_criProcess8026E334_802813A4_MEMBERS \
-    u8 p0[0x9C8]; \
-    s64 f9C8; \
-    s64 f9D0; \
-    u8 p9D8[0x8]; \
-    s64 f9E0; \
-    s64 f9E8; \
-    u8 p9F0[0x16BC]; \
-    struct Obj803D1C28_f20AC *f20AC; \
-    u8 p20B0[0x4]; \
-    s32 f20B4;
-typedef struct S_criProcess8026E334_802813A4 { S_criProcess8026E334_802813A4_MEMBERS } S_criProcess8026E334_802813A4;
 /* S802813A4: first parameter of fn_802813A4, fn_80281634, fn_802816B4, fn_802816C0 */
 #define S802813A4_MEMBERS \
     s32 f0; \
@@ -71,20 +58,12 @@ typedef struct S80281624 { S80281624_MEMBERS } S80281624;
     u8 p0[0xC]; \
     s32 fC;
 typedef struct S8028162C { S8028162C_MEMBERS } S8028162C;
-#include "cls/Obj803D1C28.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803D1C28_f20AC Obj803D1C28_f20AC;
 typedef struct T_fn_80281584_arg0 T_fn_80281584_arg0;
 typedef struct T_fn_802815A8_arg0 T_fn_802815A8_arg0;
 typedef struct T_fn_802815CC_arg0 T_fn_802815CC_arg0;
 typedef struct T_fn_802815F0_arg0 T_fn_802815F0_arg0;
 typedef struct T_fn_80281634_arg1 T_fn_80281634_arg1;
-#define Obj803D1C28_f20AC_MEMBERS \
-    void *f0; \
-    void *f4; \
-    u8 p8[0x3C]; \
-    s32 f44;
-struct Obj803D1C28_f20AC { Obj803D1C28_f20AC_MEMBERS };
 #define T_fn_80281584_arg0_MEMBERS \
     u8 unused;
 struct T_fn_80281584_arg0 { T_fn_80281584_arg0_MEMBERS };
@@ -107,8 +86,6 @@ u32 lbl_8048A008[6] = {0};
 typedef struct CriLogHeader813A4 { u16 text[137]; } CriLogHeader813A4;
 extern const CriLogHeader813A4 lbl_803D2000;
 
-s32 fn_8027E748(s32, s32);
-
 extern s32 lbl_804761A0;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -120,161 +97,7 @@ typedef struct U64Pair {
 
 M2C_UNK strcpy(void *dst, void *src);
 
-s32 ADXT_GetStat(void *arg0);
-
-void ADXT_SetSvrFreq(void *arg0,s32 arg1);
-
 /* the same for the decoded run/level/sign in prm */
-
-typedef struct TcriProcess8026E334_vt {
-    u8 p0[0x3C];
-    void (*f3C)(void *, s32, s32, s32 *);
-} TcriProcess8026E334_vt;
-static inline s32 criProcess8026E334(const void *arg0, s32 *ofs) {
-    s32 fn_8027E748(s32, s32);
-    s32 fn_80270350(s32, s32, s32);
-    s32 fn_802704A8(s32, s32, s32);
-    s32 fn_8027089C(void *, s32, s32 *);
-    void fn_80270988(s32, s32, s32);
-    s32 fn_802709A0(s32, s32);
-    s32 fn_802709D8(s32, s32);
-    void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
-    s32 ADXT_GetStat(void *);
-    void ADXT_SetSvrFreq(void *, s32);
-    void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
-    extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
-    s32 pos[7];
-    s32 info;
-    s32 lo;
-    s32 hi;
-    s32 len;
-    s32 r;
-    s32 a;
-    s32 b;
-    void *vt;
-    struct { s32 value; } result;
-    vt = ((S_criProcess8026E334_802813A4 *)arg0)->f20AC;
-    *ofs = 0;
-    r = fn_80270350((s32)arg0, ((S_criProcess8026E334_802813A4 *)arg0)->f20B4, (s32)pos);
-    a = pos[0];
-    b = pos[1];
-    if (r != 0) {
-        result.value = r;
-        return result.value;
-    }
-    *ofs = b;
-    ((TcriProcess8026E334_vt *)vt)->f3C((void *)arg0, a, b, &len);
-    r = fn_802704A8((s32)arg0, ((S_criProcess8026E334_802813A4 *)arg0)->f20B4, len);
-    result.value = 0;
-    if (r != 0) {
-        result.value = r;
-    }
-    if (result.value != 0) {
-        return result.value;
-    }
-    {
-        void *vt2 = ((S_criProcess8026E334_802813A4 *)arg0)->f20AC;
-        fn_8027089C((void *)arg0, ((S_criProcess8026E334_802813A4 *)arg0)->f20B4, &info);
-        fn_80270A2C((void *)info, &lo, &hi);
-        ((S_criProcess8026E334_802813A4 *)arg0)->f9C8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9C8, ((Obj803D1C28 *)arg0)->f9CC, lo);
-        ((S_criProcess8026E334_802813A4 *)arg0)->f9D0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9D0, ((Obj803D1C28 *)arg0)->f9D4, hi);
-        fn_80270A2C(((Obj803D1C28_f20AC *)vt2)->f4, &lo, &hi);
-        ((S_criProcess8026E334_802813A4 *)arg0)->f9E0 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E0, ((Obj803D1C28 *)arg0)->f9E4, lo);
-        ((S_criProcess8026E334_802813A4 *)arg0)->f9E8 = fn_80270B2C(((Obj803D1C28 *)arg0)->f9E8, ((Obj803D1C28 *)arg0)->f9EC, hi);
-    }
-    return result.value;
-}
-
-static inline s32 criIsReady8026E334(void *arg0) {
-    s32 ADXT_GetStat(void *);
-    return ADXT_GetStat(arg0) == 3;
-}
-static inline s32 criUpdate8026E334(const void *input) {
-    s32 fn_8027E748(s32, s32);
-    s32 fn_80270350(s32, s32, s32);
-    s32 fn_802704A8(s32, s32, s32);
-    s32 fn_8027089C(void *, s32, s32 *);
-    void fn_80270988(s32, s32, s32);
-    s32 fn_802709A0(s32, s32);
-    s32 fn_802709D8(s32, s32);
-    void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
-    s32 ADXT_GetStat(void *);
-    void ADXT_SetSvrFreq(void *, s32);
-    void fn_8026EC24(s32, s32);
-    void fn_8026ED68(void *);
-    extern void *lbl_8047726C[];
-    extern u8 lbl_80415030[];
-    s32 ofs;
-    struct Res8026E334 { s32 value; } result;
-    s32 pos[7];
-    s32 len;
-    s32 hi;
-    s32 lo;
-    s32 info;
-    void *obj;
-    void *h;
-    s32 cur;
-    s32 next;
-    s32 r;
-    s32 diff;
-    s32 a;
-    s32 b;
-    void *vt;
-
-    const void *arg0 = input;
-
-    if (fn_8027E748((s32)arg0, 6) == 0) {
-        result.value = 0;
-        return result.value;
-    }
-    if (fn_802709D8((s32)arg0, ((S8026EC24 *)arg0)->f20B8) == 1) {
-        result.value = 0;
-        return result.value;
-    }
-    result.value = criProcess8026E334(arg0, &ofs);
-mid:
-    next = ((S8026EC24 *)arg0)->f20B8;
-    cur = ((S8026EC24 *)arg0)->f20B4;
-    if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = criIsReady8026E334(*((S8026EC24 *)arg0)->f20AC);
-        if (diff) {
-            fn_80270988((s32)arg0, next, 1);
-        }
-    }
-    fn_8026EC24((s32)arg0, ofs);
-    fn_8026ED68((void *)arg0);
-    vt = ((S8026EC24 *)arg0)->f20AC;
-    h = ((Obj803D1C28_f20AC *)vt)->f0;
-    r = fn_8027E748((s32)arg0, 0x1B);
-    if (((Obj803D1C28_f20AC *)vt)->f44 != r) {
-        ((Obj803D1C28_f20AC *)vt)->f44 = r;
-        ADXT_SetSvrFreq(h, r);
-    }
-    return result.value;
-}
-
-
-void fn_8026ED68(void *arg0);
-
-s32 fn_80270350(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_8027089C(void *arg0, s32 arg1, s32 *arg2);
-
-void fn_80270988(s32 arg0, s32 arg1, s32 arg2);
-
-s32 fn_802709A0(s32 arg0, s32 arg1);
-
-s32 fn_802709D8(s32 arg0, s32 arg1);
-
-void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2);
-
-s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2);
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
@@ -398,15 +221,15 @@ void fn_802816B4(S802813A4 *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_802816C0(S802813A4 *arg0, U64Pair *arg1, s32 arg2, U64Pair *arg3) {
-void fn_802817A0(void *,U64Pair *,s32,U64Pair *);
+void fn_802817A0(void *,U64Pair *,U64Pair *,U64Pair *);
 U64Pair scaled;
 U64Pair output;
 s32 numerator=arg0->f198;
 s32 denominator=arg0->f19C;
-if(numerator==denominator) { fn_802817A0(arg0,arg1,arg2,arg3); return; }
+if(numerator==denominator) { fn_802817A0(arg0,arg1,(U64Pair *)(arg2),arg3); return; }
 scaled.a=arg1->a;
 scaled.b=(s64)arg1->b*numerator/denominator;
-fn_802817A0(arg0,&scaled,arg2,&output);
+fn_802817A0(arg0,&scaled,(U64Pair *)(arg2),&output);
 arg3->a=output.a;
 arg3->b=arg1->b;
 }
@@ -423,8 +246,8 @@ typedef struct Sync817A0 {
 } Sync817A0;
 static inline s32 Avg817A0(Sync817A0 *self) { s32 sum; s32 i; sum=0; for(i=0;i<self->x10;i++)sum+=self->win[i]; return sum/self->x10; }
 static inline void Shift817A0(Sync817A0 *self, s32 d) { s32 k; for(k=0;k<self->x10;k++)self->win[k]-=d; }
-void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3);
-void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3) {
+void fn_802817A0(void *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3);
+void fn_802817A0(void *arg0,U64Pair *arg1,U64Pair *arg2,U64Pair *arg3) {
 M2C_UNK memset(void*,s32,s32);int sprintf(char*,const char*,...);M2C_UNK strcpy(void*,void*);
 extern const char lbl_803D2114[];extern s32 lbl_804761A0;
 char text[256];
@@ -441,7 +264,7 @@ s64 rate,t;
 s32 ms;
 s32 mean;
 s64 threshold;
-U64Pair *clock=(U64Pair*)arg2;
+U64Pair *clock=arg2;
 Sync817A0 *self=(Sync817A0*)arg0;
 log.p=lbl_8048A008;
 if(clock->b==1 || self->x0==0){*arg3=*arg1;return;}
@@ -521,8 +344,6 @@ strcpy((char*)log.p[2],text);log.p[2]+=length;
 if(log.p[2]>=(u32)((u8*)log.p[1]+log.p[0]-0x400))log.p[2]=log.p[3];
 }
 }
-
-void fn_8026EC24(s32 arg0, s32 arg1);
 
 /* .rodata of this file (0x803D2000-0x803D21A8), in ROM order; after the code so that the functions see only their extern declarations */
 const CriLogHeader813A4 lbl_803D2000 = { {
