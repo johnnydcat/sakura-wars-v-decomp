@@ -271,27 +271,27 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
     s32 result1, result2, idx1, idx2;
     u8 *end;
     u8 *buf;
-    void *p, *q, *r;
+    S8038E7DC *p; T_fn_8038D6C0_q *q; T_fn_8038D6C0_r *r;
     p = *arg0;
     q = *arg1;
     r = *arg2;
     fn_80388C98();
-    result1 = ((S8038E7DC *)p)->f4 + ((S8038E7DC *)p)->f14;
+    result1 = p->f4 + p->f14;
     buf = (u8*)fn_80388CAC(result1 * 0x60);
     end = buf + result1 * 0x30;
-    result1 = (((S8038E7DC *)p)->f4 * 2 + 63) & ~63;
+    result1 = (p->f4 * 2 + 63) & ~63;
     idx1 = fn_80388CAC(result1);
     idx2 = fn_80388CAC(result1);
     result1 = fn_8038E7DC(p,q);
     result2 = fn_8038E7DC(p,r);
-    fn_8038E6EC(idx1,((S8038E7DC *)p)->f8,((S8038E7DC *)p)->f4,((T_fn_8038D6C0_q *)q)->f10,result1);
-    fn_8038E6EC(idx2,((S8038E7DC *)p)->f8,((S8038E7DC *)p)->f4,((T_fn_8038D6C0_r *)r)->f10,result2);
-    fn_8038E594((E594Arg)idx1,(E594Arg)idx1,(E594Arg)idx2,((S8038E7DC *)p)->f4);
+    fn_8038E6EC(idx1,p->f8,p->f4,q->f10,result1);
+    fn_8038E6EC(idx2,p->f8,p->f4,r->f10,result2);
+    fn_8038E594((E594Arg)idx1,(E594Arg)idx1,(E594Arg)idx2,p->f4);
     fn_8038DE88((s32)buf,arg0,arg1,result1,farg0);
     fn_8038DE88((s32)end,arg0,arg2,result2,farg1);
-    fn_8038E078((s32)end,(s32)buf,(s32)end,((S8038E7DC *)p)->f4,farg2);
-    fn_8038E8B8((s32)buf,(s32)end,((S8038E7DC *)p)->fC,idx1,((S8038E7DC *)p)->f4,(s32*)lbl_8056EA30);
-    ((void (*)(void *))fn_8038D0F4)(buf + ((S8038E7DC *)p)->f16*0x30);
+    fn_8038E078((s32)end,(s32)buf,(s32)end,p->f4,farg2);
+    fn_8038E8B8((s32)buf,(s32)end,p->fC,idx1,p->f4,(s32*)lbl_8056EA30);
+    ((void (*)(void *))fn_8038D0F4)(buf + p->f16*0x30);
     fn_8038D124(p,buf,end,idx1);
 }
 
@@ -305,21 +305,21 @@ M2C_UNK fn_8038D85C(void *arg0, T_fn_8038D85C_arg1 *arg1) {
     u8 *buf;
     u8 *end;
     s32 n;
-    u8 *p;
+    T_fn_8038D85C_p *p;
 
-    p = *(u8 **) arg0;
+    p = (T_fn_8038D85C_p *)(*(u8 **) arg0);
     fn_80388C98();
-    n = ((T_fn_8038D85C_p *)p)->f4 + ((T_fn_8038D85C_p *)p)->f14;
+    n = p->f4 + p->f14;
     buf = (u8 *) fn_80388CAC(n * 0x60);
     end = buf + n * 0x30;
     src = arg1->f4;
     dst = buf;
-    for (i = ((T_fn_8038D85C_p *)p)->f4; i > 0; i--) {
+    for (i = p->f4; i > 0; i--) {
         fn_8039E2A8((s32) dst, (s32) lbl_8056EA30, src);
         dst += 0x30;
         src += 0x30;
     }
-    ((void (*)(void *)) fn_8038D0F4)(buf + ((T_fn_8038D85C_p *)p)->f16 * 0x30);
+    ((void (*)(void *)) fn_8038D0F4)(buf + p->f16 * 0x30);
     fn_8038D124(p, buf, end, arg1->f8);
     return 1;
 }

@@ -239,7 +239,7 @@ void fn_800E26B0(Obj803F7040 *arg0) {
 
     Variant v2, v3, v1;
     void *obj;
-    void *ref;
+    T_fn_800E26B0_ref *ref;
     s8 *q;
     s8 *p;
     s32 *groupTypes;
@@ -293,8 +293,8 @@ void fn_800E26B0(Obj803F7040 *arg0) {
                 else value = 0;
                 ((S800E26B0_slot *)slot)->f518 = value != 0;
                 if (&v2.obj != NULL) {
-                    ref = v2.obj;
-                    if (ref != NULL && --((T_fn_800E26B0_ref *)ref)->f8 == 0) {
+                    ref = (T_fn_800E26B0_ref *)v2.obj;
+                    if (ref != NULL && --ref->f8 == 0) {
                         fn_8037D0E8(ref, 0);
                     }
                 }
@@ -306,8 +306,8 @@ void fn_800E26B0(Obj803F7040 *arg0) {
                 else value = 0;
                 ((S800E26B0_slot *)slot)->f518 = value != 0;
                 if (&v3.obj != NULL) {
-                    ref = v3.obj;
-                    if (ref != NULL && --((T_fn_800E26B0_ref *)ref)->f8 == 0) {
+                    ref = (T_fn_800E26B0_ref *)v3.obj;
+                    if (ref != NULL && --ref->f8 == 0) {
                         fn_8037D0E8(ref, 0);
                     }
                 }
@@ -395,8 +395,8 @@ void fn_800E26B0(Obj803F7040 *arg0) {
         else value = 0;
         value = value == 0;
         if (&v1.obj != NULL) {
-            ref = v1.obj;
-            if (ref != NULL && --((T_fn_800E26B0_ref *)ref)->f8 == 0) {
+            ref = (T_fn_800E26B0_ref *)v1.obj;
+            if (ref != NULL && --ref->f8 == 0) {
                 fn_8037D0E8(ref, 0);
             }
         }
@@ -433,7 +433,7 @@ retry:
         v.value.i = 1;
         v.type = 0;
         fn_800A6BDC(1, 10, &v);
-        if (&v.obj != NULL) { void *ref = v.obj; if (ref && --((T_fn_800E2CA4_ref *)ref)->f8 == 0) fn_8037D0E8(ref, 0); }
+        if (&v.obj != NULL) { T_fn_800E2CA4_ref *ref = (T_fn_800E2CA4_ref *)v.obj; if (ref && --ref->f8 == 0) fn_8037D0E8(ref, 0); }
     }
     a = mode;
     b = arg0->f540;

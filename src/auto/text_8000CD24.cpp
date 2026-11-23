@@ -55,7 +55,7 @@ typedef struct S8000DD0C { S8000DD0C_MEMBERS } S8000DD0C;
     u32 f34; \
     u32 f38; \
     void *f3C; \
-    void *f40; \
+    struct VTask * f40; \
     s32 f44; \
     s32 f48;
 typedef struct Obj803DDFE0 { Obj803DDFE0_MEMBERS } Obj803DDFE0;
@@ -549,9 +549,9 @@ void fn_8000CD34(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8000CD50(s32 arg0) {
-    void fn_8000D204(s32, s32);
+    void fn_8000D204(Obj803DDFE0 *, s32);
     extern s32 lbl_8056FC38;
-    fn_8000D204(lbl_8056FC38, arg0);
+    fn_8000D204((Obj803DDFE0 *)lbl_8056FC38, arg0);
 }
 
 void fn_8000CD5C(s32 arg0) {
@@ -575,7 +575,7 @@ s32 fn_8000CDA0(Obj803DDFE0 *arg0, s32 arg1) {
     arg0->f34 = (u32)NULL;
     arg0->f38 = (u32)NULL;
     arg0->f3C = NULL;
-    arg0->f40 = NULL;
+    arg0->f40 = 0;
     arg0->f44 = -1;
     arg0->f48 = -1;
     return (s32) arg0;
@@ -586,11 +586,11 @@ void *fn_8000CDFC(Obj803DDFE0 *arg0, s32 arg1) {
     s32 handle;
 
     if (arg0 != NULL) {
-        child = ((VTask*)arg0->f40);
+        child = arg0->f40;
         arg0->f10 = (void *)(u8 *)lbl_803DDFE0;
         if (child != NULL) {
             child->v11();
-            arg0->f40 = NULL;
+            arg0->f40 = 0;
         }
         handle = arg0->f48;
         if (handle != -1) {
@@ -634,14 +634,14 @@ p = (VTask *)fn_8001787C(0x68);
 if (p != 0) {
 p = (VTask *)fn_8000D224((Unk8000D224 *)p, (s32)arg0, (s32)lbl_803DE018, (s32)(lbl_803DE018 + 0xD));
 }
-arg0->f40 = (void *)p;
+arg0->f40 = (VTask *)p;
 arg0->f34 = 1;
 } else {
 arg0->f34 = 3;
 }
 break;
 case 1:
-p = ((VTask*)arg0->f40);
+p = arg0->f40;
 if (!(((Obj803DDFE0_f40 *)p)->f4 & 0x80000000)) {
 p->v11();
 arg0->f40 = 0;
@@ -649,7 +649,7 @@ arg0->f34 = 3;
 }
 break;
 case 2:
-p = ((VTask*)arg0->f40);
+p = arg0->f40;
 if (!(((Obj803DDFE0_f40 *)p)->f4 & 0x80000000)) {
 p->v11();
 arg0->f40 = 0;
@@ -667,10 +667,10 @@ p = (VTask *)fn_8001787C(0x68);
 if (p != 0) {
 p = (VTask *)fn_8000D224((Unk8000D224 *)p, (s32)arg0, (s32)lbl_803DE018, (s32)lbl_803DDF6C[arg0->f44]);
 }
-arg0->f40 = (void *)p;
+arg0->f40 = (VTask *)p;
 arg0->f38 = 2;
 case 2:
-p = ((VTask*)arg0->f40);
+p = arg0->f40;
 if (!(((Obj803DDFE0_f40 *)p)->f4 & 0x80000000)) {
 p->v11();
 arg0->f40 = 0;
@@ -706,12 +706,12 @@ fn_80011F5C(arg2,id,arg3);
 }
 }
 
-void fn_8000D204(s32 arg0, s32 arg1) {
-    s32 temp_r5 = ((s32)((Obj803DDFE0 *)arg0)->f4);
+void fn_8000D204(Obj803DDFE0 *arg0, s32 arg1) {
+    s32 temp_r5 = ((s32)arg0->f4);
 
-    ((Obj803DDFE0 *)arg0)->f38 = 1;
-    ((Obj803DDFE0 *)arg0)->f4 = (u32)(s32) ((temp_r5 | 0x80000000) & 0xDFFFFFFF);
-    ((Obj803DDFE0 *)arg0)->f44 = arg1;
+    arg0->f38 = 1;
+    arg0->f4 = (u32)(s32) ((temp_r5 | 0x80000000) & 0xDFFFFFFF);
+    arg0->f44 = arg1;
 }
 
 void * fn_8000D224(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3);

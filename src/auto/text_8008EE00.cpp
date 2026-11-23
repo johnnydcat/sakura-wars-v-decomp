@@ -109,11 +109,11 @@ extern const char *lbl_8056F3B4;
 extern const char *lbl_8056F3B8;
 extern const char *lbl_8056F3BC;
 va_list ap;
-void *temp=0;
+T_fn_8008EE00_copy *temp =0;
 const char *str;
 u32 flag;
 s32 len,result,index;
-void *ref,*copy;
+T_fn_8008EE00_copy *ref; T_fn_8008EE00_copy *copy;
 if(arg1<=3) goto small;
 if((s32)arg1==4) goto type4; /* goto ladder: a switch compiles to a different compare sequence */
 if((s32)arg1==6) goto type6;
@@ -137,7 +137,7 @@ else result=fn_803ACD98(arg0,str,len,0);
 } else result=0;
 *arg0=result;
 ref=temp;
-if(ref && --((T_fn_8008EE00_copy *)ref)->f8==0) fn_8037D0E8(ref,0);
+if(ref && --ref->f8==0) fn_8037D0E8(ref,0);
 return;
 type6: __builtin_va_info(ap); fn_803AC6F0(&temp,lbl_8056F3B0,ap); goto finish;
 type7: __builtin_va_info(ap); fn_803AC6F0(&temp,lbl_8056F3B4,ap); goto finish;
@@ -145,10 +145,10 @@ type8: __builtin_va_info(ap); fn_803AC6F0(&temp,lbl_8056F3B8,ap); goto finish;
 invalid: fn_8000ED4C(lbl_803EA7A4); goto finish;
 finish:
 copy=temp;
-if(copy) ((T_fn_8008EE00_copy *)copy)->f8++;
+if(copy) copy->f8++;
 *arg0=(s32)copy;
 ref=temp;
-if(ref && --((T_fn_8008EE00_copy *)ref)->f8==0) fn_8037D0E8(ref,0);
+if(ref && --ref->f8==0) fn_8037D0E8(ref,0);
 }
 
 void fn_8008F074(s32 *arg0,s32 arg1) {
@@ -249,11 +249,11 @@ void *fn_8008F27C(Obj803EA8E8 *arg0, s32 arg1) {
 
 void fn_8008F31C(void *arg0) {
 M2C_UNK fn_8001788C(void *, char *, ...);
-s32 off; char *base; char **names; s32 i; char *q; s32 count;
+s32 off; char *base; char **names; s32 i; T_fn_8008F31C_q *q; s32 count;
 base=lbl_803EA7D8;i=0;off=0;names=(char**)(base+0x48);
 do {
-q=(char*)arg0+off;count=((T_fn_8008F31C_q *)q)->fAC;
-if(count!=0) fn_8001788C(arg0,base+0x88,*names,((T_fn_8008F31C_q *)q)->f94,((T_fn_8008F31C_q *)q)->f94+count-1,count);
+q=(T_fn_8008F31C_q *)((char*)arg0+off);count=q->fAC;
+if(count!=0) fn_8001788C(arg0,base+0x88,*names,q->f94,q->f94+count-1,count);
 else fn_8001788C(arg0,base+0xA8,*names);
 i++;names++;off+=4;
 }while(i<6);
@@ -262,7 +262,7 @@ typedef struct V_fn_8008F3B4_p_child {
     u8 p0[0x4];
     u32 f4;
 } V_fn_8008F3B4_p_child;
-void fn_8008F3B4(void *arg0) {
+void fn_8008F3B4(Obj803EA928 *arg0) {
     void fn_8037EDD0(void *, void *, s32);
     void fn_8008F31C(void *);
     M2C_UNK fn_8001788C(void *, char *, ...);
@@ -285,7 +285,7 @@ void fn_8008F3B4(void *arg0) {
     u32 t5, t4, t3, t2, t1;
     u32 s0;
 
-    switch (((Obj803EA928 *)arg0)->f58) {
+    switch (arg0->f58) {
     case 0:
         fn_8037EDD0(oldA, p->a, 0x18);
         fn_8037EDD0(oldB, p->b, 0x18);
@@ -311,7 +311,7 @@ void fn_8008F3B4(void *arg0) {
             fn_80070ED4(fn_80095D1C(0x114), p->a[2], p->b[2]);
         }
         fn_800A84D0(p->child, p->a[4], p->b[4]);
-        ((Obj803EA928 *)arg0)->f58 += 1;
+        arg0->f58 += 1;
     case 1:
         if (!(((V_fn_8008F3B4_p_child *)p->child)->f4 & 0x80000000)) {
             fn_8001788C(arg0, lbl_803EA894);

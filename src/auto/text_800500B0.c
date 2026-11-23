@@ -8,7 +8,7 @@ typedef struct Vfn_8005021C_0 { u8 p0[0x4]; void *f4; } Vfn_8005021C_0;
     u32 f0; \
     void *f4; \
     u8 p8[0x18]; \
-    void *f20; \
+    struct Obj803E6838_f20 * f20; \
     u8 p24[0x8]; \
     struct Obj803E6838_f2C *f2C; \
     s32 f30; \
@@ -189,7 +189,7 @@ void fn_800502AC(Obj803E6838 *arg0) {
     arg0->f40 = val;
     if (arg0->f44 <= arg0->f3C
         && (f32) (f64) val >= arg0->f3C) {
-        cb = ((Obj803E6838_f20 *)arg0->f20)->f74;
+        cb = arg0->f20->f74;
         if (cb != NULL) {
             cb(ReadSwapF32(&obj->f0), 3,
                (s32) ReadSwapF32(&obj->f4),

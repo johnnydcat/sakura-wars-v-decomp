@@ -15,7 +15,7 @@ typedef struct S80096314 { S80096314_MEMBERS } S80096314;
 /* Obj803EACF8: vtable lbl_803EACF8 (auto/text_80096048.c); ctor/dtor fn_80096184, fn_800961F0; alloc size 0x3C; base Obj803DFE00 */
 #define Obj803EACF8_MEMBERS \
     Obj803DFE00_MEMBERS \
-    void *f34; \
+    struct AttachEntry * f34; \
     void *f38;
 typedef struct Obj803EACF8 { Obj803EACF8_MEMBERS } Obj803EACF8;
 /* pointee structs (pointer analysis, s58) */
@@ -98,7 +98,7 @@ void *fn_80096048(Obj803EAD30 *arg0, s32 arg1, s32 arg2) {
         if (arg2 == 0 || len <= 0) {
             ret = 0;
         } else {
-            ret = fn_803ACD98((char *) arg0 + 0x34, arg2, len, 0);
+            ret = fn_803ACD98(&arg0->f34, arg2, len, 0);
         }
     } else {
         ret = 0;
@@ -171,7 +171,7 @@ void fn_8009625C(Obj803EACF8 *arg0, s32 arg1, T_fn_8009625C_arg2 *arg2, s32 arg3
     e->b = arg3;
     e->c = arg1;
     e->d = arg0->f34;
-    arg0->f34 = e;
+    arg0->f34 = (AttachEntry *)e;
     if (arg2->f4 & 0x80000000) {
         arg0->f4 = (arg0->f4 & 0xDFFFFFFF) | 0x80000000;
     }
@@ -196,12 +196,12 @@ s32 fn_80096314(S80096314 *arg0, s32 arg1) {
 
 void fn_80096344(Obj803EACF8 *arg0, s32 arg1) {
     AttachEntry *prev = 0;
-    AttachEntry *e = ((AttachEntry *)arg0->f34);
+    AttachEntry *e = arg0->f34;
 
     while (e != 0) {
         if (e->id == arg1) {
             if (prev == 0) {
-                arg0->f34 = e->next;
+                arg0->f34 = (AttachEntry *)e->next;
             } else {
                 prev->next = e->next;
             }
@@ -219,7 +219,7 @@ void fn_800963D8(Obj803EACF8 *arg0) {
     AttachEntry *e;
     AttachEntry *next;
 
-    e = ((AttachEntry *)arg0->f34);
+    e = arg0->f34;
     while (e != 0) {
         next = e->next;
         fn_8009753C(arg0->f38, e->id);
@@ -236,7 +236,7 @@ void fn_80096458(Obj803EACF8 *arg0) {
     u32 flags;
 
     if (arg0->f4 & 0x80000000) {
-        e = ((AttachEntry *)arg0->f34);
+        e = arg0->f34;
         while (e != 0) {
             next = e->next;
             flags = ((Vfn_80096458_0 *)(e->obj))->f4;

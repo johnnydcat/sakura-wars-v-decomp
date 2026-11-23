@@ -27,7 +27,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2);
 
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip);
 
-s32 fn_80399ADC(S8039828C *arg0, s32 arg1, T_fn_80399ADC_arg2 *arg2) {
+s32 fn_80399ADC(S8039828C *arg0, S80398588 *arg1, T_fn_80399ADC_arg2 *arg2) {
     M2C_UNK fn_80398D20();
     M2C_UNK fn_80398F60();
     void fn_80382D68(s32,s32);
@@ -40,7 +40,7 @@ s32 fn_80399ADC(S8039828C *arg0, s32 arg1, T_fn_80399ADC_arg2 *arg2) {
     s32 flags;
     u32 format, type;
     arg0->f1C=0;
-    ((S80398588 *)arg1)->f8=0;
+    arg1->f8=0;
     x=arg2->f8;
     x=__lwbrx(&x,0);
     y=arg2->fC;

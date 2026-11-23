@@ -117,7 +117,7 @@ u32 count;
 u32 offset;
 u32 i;
 s32 size;
-void *p,*entry,*dest,*world;
+void *p, *entry; Obj804038C0 *dest; T_lbl_8056FFBC_f50 *world;
 if(!fn_800A8804((u8*)arg0+0x14)) return 0;
 count=arg0->f30;
 size=count*4;
@@ -132,13 +132,13 @@ if(p) p=((void *(*)(void*,s32))fn_80174E00)(p,2);
 if(!*(void**)((u8*)arg0->f3C+offset)) goto fail;
 ((T_fn_801877E8_deref_offset *)(*(void**)((u8*)arg0->f3C+offset)))->f78=fn_800A8A70((u8*)arg0+0x14,i);
 world=lbl_8056FFBC->f50;
-if(world) entry=(u8*)((T_lbl_8056FFBC_f50 *)world)->f20+((T_lbl_8056FF68 *)((void*)lbl_8056FF68))->f8*0x17C;
+if(world) entry=(u8*)world->f20+((T_lbl_8056FF68 *)((void*)lbl_8056FF68))->f8*0x17C;
 else entry=0;
 if(fn_800A8AD0((u8*)arg0+0x14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
 dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
-((Obj804038C0 *)dest)->f20=value.i;
-((Obj804038C0 *)dest)->f40=1;
+dest->f20=value.i;
+dest->f40=1;
 fn_8006063C((u8*)dest+0x4C,dest);
 }
 }
@@ -216,7 +216,7 @@ void fn_80187B08(Obj80405118 *arg0) {
     u32 j;
     u32 count;
     u32 count2;
-    u8 *temp;
+    Obj804038C0 *temp;
     void *obj;
 
     if (((u8**)arg0->f3C) != NULL) {
@@ -229,9 +229,9 @@ void fn_80187B08(Obj80405118 *arg0) {
             count2 = arg0->f30;
             zero = 0;
             for (j = 0; j < count2; j++) {
-                temp = ((u8**)arg0->f3C)[j];
+                temp = (Obj804038C0 *)(((u8**)arg0->f3C)[j]);
                 fn_801751E8(temp);
-                ((Obj804038C0 *)temp)->f70 = (void *)zero;
+                temp->f70 = (void *)zero;
             }
         }
     }
@@ -247,17 +247,17 @@ ReqB value;
 u32 offset;
 u32 count=arg0->f30;
 u32 i;
-void *p,*entry,*dest;
+T_lbl_8056FFBC_f50 *p; void *entry; Obj804038C0 *dest;
 for(i=0,offset=0;i<count;offset+=4,i++) {
 p=lbl_8056FFBC->f50;
-if(p) entry=(u8*)((T_lbl_8056FFBC_f50 *)p)->f20+((T_lbl_8056FF68 *)((void*)lbl_8056FF68))->f8*0x17C;
+if(p) entry=(u8*)p->f20+((T_lbl_8056FF68 *)((void*)lbl_8056FF68))->f8*0x17C;
 else entry=0;
 
 if(fn_800A8AD0((u8*)arg0+0x14,&value,i,entry ? (u8*)entry+0xD0 : 0)) {
 dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
-((Obj804038C0 *)dest)->f20=value.i;
-((Obj804038C0 *)dest)->f40=1;
+dest->f20=value.i;
+dest->f40=1;
 fn_8006063C((u8*)dest+0x4C,dest);
 }
 }

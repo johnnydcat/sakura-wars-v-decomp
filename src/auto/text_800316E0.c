@@ -12,7 +12,7 @@
     f32 f18; \
     f32 f1C; \
     f32 f20; \
-    u8 p24[0x4]; \
+    u8 f24[0x4]; \
     u32 f28; \
     u32 f2C; \
     u32 f30;
@@ -182,13 +182,13 @@ f32 fn_80022DB8(void *,u32);
 
 f32 t;
 t=fn_80022DB8(arg0,ABDA_SWAP32(arg0->f2C->f28));
-t=fn_8039DFA8(fn_80381544(182.044449f*(arg0->f40*t+SwapF32Pair_8005F35C((f32*)((u8*)arg0->f2C+0x24)))));
+t=fn_8039DFA8(fn_80381544(182.044449f*(arg0->f40*t+SwapF32Pair_8005F35C((f32*)(arg0->f2C->f24)))));
 t=1.0f+t;
-SetRandomVector((f32*)((u8*)arg0+0x30),
-t*arg0->f44+SwapF32Pair_8005F35C((f32*)((u8*)arg0->f2C+8)),
-t*arg0->f48+SwapF32Pair_8005F35C((f32*)((u8*)arg0->f2C+0x10)),
-t*arg0->f4C+SwapF32Pair_8005F35C((f32*)((u8*)arg0->f2C+0x18)),
-t*arg0->f50+SwapF32Pair_8005F35C((f32*)((u8*)arg0->f2C+0x20)));
+SetRandomVector((f32*)(&arg0->f30),
+t*arg0->f44+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f8)),
+t*arg0->f48+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f10)),
+t*arg0->f4C+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f18)),
+t*arg0->f50+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f20)));
 }
 
 void fn_80031A3C(Obj803E58A0 *arg0) {
@@ -210,11 +210,11 @@ void fn_80031A7C(Obj803E58A0 *arg0) {
         raw = obj->f2C;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f30;
-            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), &arg0->f30, 0);
             ((Obj803E58A0_f28 *)((void *)arg0->f28))->f58 |= 2;
         } else {
             raw2 = obj->f30;
-            fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), (u8 *) arg0 + 0x30, 0);
+            fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), &arg0->f30, 0);
         }
     }
 }

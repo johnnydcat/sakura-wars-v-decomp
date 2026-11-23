@@ -54,22 +54,22 @@ u32 fn_801B2D10(void *, s32);
 M2C_UNK fn_8000D810(void *);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_801474CC *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
-    void *table;
+    S_SelValue8013AC4C_801474CC_f21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= ((S_SelValue8013AC4C_801474CC_f21C *)table)->f18->f8) entry = NULL;
-    else entry = (u8 *)((S_SelValue8013AC4C_801474CC_f21C *)table)->f1C + index * 12;
+    if (index >= table->f18->f8) entry = NULL;
+    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
 M2C_UNK fn_801474CC(Obj804013B8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -99,7 +99,7 @@ M2C_UNK fn_80147574(Obj803DF4E0 *arg0, s32 arg1) {
     extern u8 lbl_803DF4E0[];
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x14, 0);
+        fn_8019A2F0(&arg0->f14, 0);
         if (arg0 != NULL) {
             arg0->f10 = lbl_803DF4E0;
             arg0->f0 = 0x44414544;

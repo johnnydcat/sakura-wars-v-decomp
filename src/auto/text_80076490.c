@@ -192,7 +192,7 @@ void fn_800766A0(Obj803E8538 *arg0) {
     M2C_UNK fn_8036EB8C(s32, f32 *, f32 *);
     M2C_UNK fn_8036ECD0(s32, f32 *, f32 *);
     M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
-    extern void *lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
     
     u8 state[0x18];
     QuadVertex v[4];
@@ -214,7 +214,7 @@ void fn_800766A0(Obj803E8538 *arg0) {
 
     if (!(arg0->f9C <= 0.0f)) {
         fn_800AED0C(state, arg0->f94, arg0->f98, 1, 1);
-        var_r31 = ((T_lbl_805709A0 *)lbl_805709A0)->f28;
+        var_r31 = lbl_805709A0->f28;
         fn_8036EB8C(var_r31, &sp1C, &sp18);
         fn_8036ED10(var_r31, &sp14, &sp10);
         fn_8036ECD0(var_r31, &spC, &sp8);

@@ -14,7 +14,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     u8 p0[0x4]; \
     s32 f4; \
     u8 p8[0x14]; \
-    void *f1C;
+    struct Obj803DFE00V * f1C;
 typedef struct S80098114 { S80098114_MEMBERS } S80098114;
 /* S80098230: first parameter of fn_80098230 */
 #define S80098230_MEMBERS \
@@ -26,7 +26,7 @@ typedef struct S80098230 { S80098230_MEMBERS } S80098230;
 /* S80098334: first parameter of fn_80098334; merged: S80098384, S800983D4, S80098594, S800985B0 */
 #define S80098334_MEMBERS \
     u8 p0[0x1C]; \
-    void *f1C;
+    struct Obj80409D10 * f1C;
 typedef struct S80098334 { S80098334_MEMBERS } S80098334;
 #include "cls/Obj803EC450.h"
 #include "cls/Obj80409D10.h"
@@ -157,7 +157,7 @@ struct Obj : ObjBase {
 void *fn_8009807C(Obj803EB0B0 *arg0, s32 arg1);
 M2C_UNK fn_8000D810(void *);
 M2C_UNK fn_8009695C(void *, M2C_UNK);
-void fn_8009857C(void *arg0, void *arg1);
+void fn_8009857C(void *arg0, T_fn_8009857C_arg1 *arg1);
 void *fn_80098654(Obj803EB074 *arg0, s32 arg1);
 M2C_UNK fn_800960FC(void *, M2C_UNK);
 M2C_UNK fn_80017884(void *);
@@ -195,23 +195,23 @@ void *fn_8000D760(s32);
 void *fn_800B8988(void *, s32);
 s32 fn_800B8A9C(void *, s32);
 void fn_8000ED4C(const char *, ...);
-s32 fn_80098114(S80098114 *arg0, void *arg1) {
+s32 fn_80098114(S80098114 *arg0, T_fn_80098114_arg1 *arg1) {
     extern const char lbl_803B88D8[];
-    Obj803DFE00V *child = ((Obj803DFE00V *)arg0->f1C);
+    Obj803DFE00V *child = arg0->f1C;
     s32 res;
-    void *obj;
+    Obj803EC4D8 *obj;
     if (child != NULL) {
         delete child;
-        arg0->f1C = NULL;
+        arg0->f1C = 0;
     }
-    res = ((T_fn_80098114_arg1 *)arg1)->f8->f38;
+    res = arg1->f8->f38;
     if (res == 0) { fn_8000ED4C(lbl_803B88D8); return 0; }
-    obj = fn_8000D760(0x134);
-    if (obj != NULL) obj = fn_800B8988(obj, res);
-    arg0->f1C = obj;
+    obj = (Obj803EC4D8 *)fn_8000D760(0x134);
+    if (obj != NULL) obj = (Obj803EC4D8 *)fn_800B8988(obj, res);
+    arg0->f1C = (Obj803DFE00V *)obj;
     if (arg0->f4 & 0x8000)
-        ((Obj803EC4D8 *)obj)->f128 |= 0x2000;
-    if (fn_800B8A9C(arg0->f1C, ((T_fn_80098114_arg1 *)arg1)->fC) == 0) {
+        obj->f128 |= 0x2000;
+    if (fn_800B8A9C(arg0->f1C, arg1->fC) == 0) {
         fn_8000ED4C(lbl_803B88D8 + 0x14); return 0;
     }
     ((Obj803EC4D8 *)arg0->f1C)->f128 &= 0x7FFF;
@@ -299,19 +299,19 @@ s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
     switch (arg1->f8) {
     case 1:
         obj->f128 |= 0x4000;
-        ((Obj80409D10 *)arg0->f1C)->f128 |= 0x8000;
-        ((Obj80409D10 *)arg0->f1C)->fF0 |= 0x8000;
+        arg0->f1C->f128 |= 0x8000;
+        arg0->f1C->fF0 |= 0x8000;
         fn_800B8B6C(arg0->f1C, 0.0f);
         break;
     case 0:
         obj->f128 &= 0xBFFF;
-        ((Obj80409D10 *)arg0->f1C)->f128 |= 0x8000;
-        ((Obj80409D10 *)arg0->f1C)->fF0 |= 0x8000;
+        arg0->f1C->f128 |= 0x8000;
+        arg0->f1C->fF0 |= 0x8000;
         fn_800B8B6C(arg0->f1C, 0.0f);
         break;
     case 2:
         obj->fF0 |= 0x8000;
-        ((Obj80409D10 *)arg0->f1C)->f128 &= ~0x8000;
+        arg0->f1C->f128 &= ~0x8000;
         break;
     case 3:
     case 4:
@@ -319,13 +319,13 @@ s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
         break;
     case 5:
         obj->f128 &= 0xBFFF;
-        ((Obj80409D10 *)arg0->f1C)->f128 |= 0x8000;
-        ((Obj80409D10 *)arg0->f1C)->fF0 |= 0x8000;
+        arg0->f1C->f128 |= 0x8000;
+        arg0->f1C->fF0 |= 0x8000;
         break;
     case 6:
         obj->f128 |= 0x4000;
-        ((Obj80409D10 *)arg0->f1C)->f128 |= 0x8000;
-        ((Obj80409D10 *)arg0->f1C)->fF0 |= 0x8000;
+        arg0->f1C->f128 |= 0x8000;
+        arg0->f1C->fF0 |= 0x8000;
         break;
     default:
         fn_8000ED4C(lbl_803B88D8 + 0x3C);
@@ -334,8 +334,8 @@ s32 fn_800983D4(S80098334 *arg0, T_fn_800983D4_arg1 *arg1) {
     return 1;
 }
 
-void fn_8009857C(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, Obj **, 0x1C)->set(((T_fn_8009857C_arg1 *)arg1)->f8);
+void fn_8009857C(void *arg0, T_fn_8009857C_arg1 *arg1) {
+    M2C_FIELD(arg0, Obj **, 0x1C)->set(arg1->f8);
 }
 
 s32 fn_80098594(S80098334 *arg0) {
@@ -346,7 +346,7 @@ s32 fn_80098594(S80098334 *arg0) {
 }
 
 s32 fn_800985B0(S80098334 *arg0, T_fn_800985B0_arg1 *arg1) {
-    ((Obj80409D10 *)arg0->f1C)->f124 = (f32) arg1->f8;
+    arg0->f1C->f124 = (f32) arg1->f8;
     return 0;
 }
 

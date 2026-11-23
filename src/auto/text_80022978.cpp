@@ -11,7 +11,7 @@ extern "C" {
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_800230DC_0 { u8 p0[0xC]; void *fC; } Vfn_800230DC_0;
 typedef struct Vfn_80022E30_arg0 { u8 p0[0xC]; s32 *fC; } Vfn_80022E30_arg0;
-typedef struct Vfn_80022978_arg0 { u8 p0[0x8]; void *f8; void *fC; void *f10; s32 f14; f32 f18; s32 f1C; void *f20; s32 f24; s32 f28; u8 *f2C; } Vfn_80022978_arg0;
+typedef struct Vfn_80022978_arg0 { u8 p0[0x8]; struct Obj803E50C8_f8 * f8; void *fC; void *f10; s32 f14; f32 f18; s32 f1C; void *f20; s32 f24; s32 f28; u8 *f2C; } Vfn_80022978_arg0;
 /* S80022E70: first parameter of fn_80022E70 */
 #define S80022E70_MEMBERS \
     u8 p0[0x14]; \
@@ -114,7 +114,7 @@ typedef struct UpdateState80022AC8 { u8 pad[0xC]; void *data; u32 unk10; s32 fla
 f32 fn_8039DFA8(s32);
 
 typedef void *Ret80022978;
-Ret80022978 fn_80022978(void *arg0, void *arg1, s32 arg2, s32 arg3);
+Ret80022978 fn_80022978(Vfn_80022978_arg0 *arg0, Obj803E50C8_f20 *arg1, s32 arg2, s32 arg3);
 
 void fn_8001BAB4(void *arg0);
 
@@ -124,24 +124,24 @@ void fn_8001BB1C(void *);
 
 void fn_80021C54(void);
 
-Ret80022978 fn_80022978(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+Ret80022978 fn_80022978(Vfn_80022978_arg0 *arg0, Obj803E50C8_f20 *arg1, s32 arg2, s32 arg3) {
     void fn_8001BAB4(void *);
     
     f32 f;
 
     fn_8001BAB4(arg0);
     ((Obj803E50C8 *)arg0)->f4 = lbl_803E5180;
-    ((Vfn_80022978_arg0 *)arg0)->f14 = 0;
+    arg0->f14 = 0;
     f = 0.0f;
-    ((Vfn_80022978_arg0 *)arg0)->f20 = arg1;
-    ((Vfn_80022978_arg0 *)arg0)->f24 = arg2;
-    ((Vfn_80022978_arg0 *)arg0)->f28 = arg3;
-    ((Vfn_80022978_arg0 *)arg0)->f8 = ((Obj803E50C8_f20 *)arg1)->f60;
-    ((Vfn_80022978_arg0 *)arg0)->fC = ((Obj803E50C8_f8 *)((Vfn_80022978_arg0 *)arg0)->f8)->f18;
-    ((Vfn_80022978_arg0 *)arg0)->f10 = ((Obj803E50C8_f8 *)((Vfn_80022978_arg0 *)arg0)->f8)->f14;
-    ((Vfn_80022978_arg0 *)arg0)->f18 = f;
-    ((Vfn_80022978_arg0 *)arg0)->f1C = 0;
-    ((Vfn_80022978_arg0 *)arg0)->f2C = ((Obj803E50C8_fC *)((u8 *)((Obj803E50C8_f8 *)((Vfn_80022978_arg0 *)arg0)->f8)->f18))->f18;
+    arg0->f20 = arg1;
+    arg0->f24 = arg2;
+    arg0->f28 = arg3;
+    arg0->f8 = arg1->f60;
+    arg0->fC = arg0->f8->f18;
+    arg0->f10 = arg0->f8->f14;
+    arg0->f18 = f;
+    arg0->f1C = 0;
+    arg0->f2C = ((Obj803E50C8_fC *)((u8 *)arg0->f8->f18))->f18;
     ((Obj803E50C8 *)arg0)->f0 &= 0x3FFFFFFF;
     return arg0;
 }
@@ -171,13 +171,13 @@ void fn_80022AC4(void) {
 
 }
 
-void fn_80022AC8(void *arg0, s32 arg1, f32 farg0) {
+void fn_80022AC8(Obj803E5180V *arg0, s32 arg1, f32 farg0) {
 
-Obj803E5180V *obj=(Obj803E5180V*)arg0;
+Obj803E5180V *obj=arg0;
 UpdateState80022AC8 *state=(UpdateState80022AC8*)arg0;
-void *data=state->data;
+T_fn_80022AC8_data *data = (T_fn_80022AC8_data *)state->data;
 f32 time=state->time;
-if(((T_fn_80022AC8_data *)data)->fC<=time && (((T_fn_80022AC8_data *)data)->f10<0.0f || ((T_fn_80022AC8_data *)data)->f10>=time)) {
+if(data->fC<=time && (data->f10<0.0f || data->f10>=time)) {
 if(!(state->flags&1)) { obj->m80022C3C(arg1,farg0); state->flags|=0x11; }
 obj->m80022C40(arg1,farg0);
 } else {
@@ -249,8 +249,8 @@ void fn_80022D80(void) {
 
 }
 
-s32 fn_80022D84(void *arg0) {
-    return ((u32) *((T_fn_80022D84_arg0 *)arg0)->fC >> 1U) & 1;
+s32 fn_80022D84(T_fn_80022D84_arg0 *arg0) {
+    return ((u32) *arg0->fC >> 1U) & 1;
 }
 
 f32 fn_80022D94(void *arg0) {
@@ -264,7 +264,7 @@ f32 fn_80022D94(void *arg0) {
     return ((T_fn_80022DB8_arg0 *)arg0)->f18 - var_f1;
 }
 
-f32 fn_80022DB8(void *arg0, u32 arg1) {
+f32 fn_80022DB8(T_fn_80022DB8_arg0 *arg0, u32 arg1) {
     f32 fn_80022D94(void *);
     s32 mode = arg1;
 
@@ -272,12 +272,12 @@ f32 fn_80022DB8(void *arg0, u32 arg1) {
         return fn_80022D94(arg0);
     }
     if (mode == 1) {
-        return ((T_fn_80022DB8_arg0 *)arg0)->f24->f30;
+        return arg0->f24->f30;
     }
     if (mode == 2) {
-        return ((T_fn_80022DB8_arg0 *)arg0)->f24->f30 - ((T_fn_80022DB8_arg0 *)arg0)->f10->f14;
+        return arg0->f24->f30 - arg0->f10->f14;
     }
-    return ((T_fn_80022DB8_arg0 *)arg0)->f24->f30 - ((T_fn_80022DB8_arg0 *)arg0)->f10->f14 - ((T_fn_80022DB8_arg0 *)arg0)->fC->fC;
+    return arg0->f24->f30 - arg0->f10->f14 - arg0->fC->fC;
 }
 
 void fn_80022E1C(Obj803E5460 *arg0) {
@@ -294,8 +294,8 @@ s32 fn_80022E30(Obj803E52A0 *arg0) {
     return 0;
 }
 
-void fn_80022E60(void *arg0) {
-    ((T_fn_80022E60_arg0 *)arg0)->f14 = (s32) (((T_fn_80022E60_arg0 *)arg0)->f14 | 0x20);
+void fn_80022E60(T_fn_80022E60_arg0 *arg0) {
+    arg0->f14 = (s32) (arg0->f14 | 0x20);
 }
 
 s32 fn_80022E70(S80022E70 *arg0) {

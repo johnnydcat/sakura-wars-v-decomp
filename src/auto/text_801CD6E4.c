@@ -310,7 +310,7 @@ void *fn_801CD6E4(Obj804071F8 *arg0) {
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = lbl_804071F8;
-    fn_803AD26C((u8 *)arg0 + 0x14);
+    fn_803AD26C(&arg0->f14);
     arg0->f0 = 0x4C534853;
     return arg0;
 }

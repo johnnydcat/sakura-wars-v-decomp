@@ -158,7 +158,7 @@ void fn_8039E338(s32 arg0, s32 arg1, s32 arg2) {
     fn_8039E2BC(arg0, arg2);
 }
 
-M2C_UNK fn_8039E37C(s32 arg0, s32 arg1) {
+M2C_UNK fn_8039E37C(s32 arg0, T_fn_8039E37C_arg1 *arg1) {
     M2C_UNK fn_80346350(void *, f32, f32, f32);
     M2C_UNK fn_80345F70(M2C_UNK, M2C_UNK, M2C_UNK);
     u8 sp8[0x30];
@@ -167,16 +167,16 @@ M2C_UNK fn_8039E37C(s32 arg0, s32 arg1) {
     f32 x;
 
     if (arg1 != 0) {
-        z = ((T_fn_8039E37C_arg1 *)arg1)->f8;
-        y = ((T_fn_8039E37C_arg1 *)arg1)->f4;
-        x = ((T_fn_8039E37C_arg1 *)arg1)->f0;
+        z = arg1->f8;
+        y = arg1->f4;
+        x = arg1->f0;
         fn_80346350(sp8, x, y, z);
         fn_80345F70(arg0, (M2C_UNK) sp8, arg0);
     }
 }
 
-void fn_8039E3D0(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8039E37C(s32, s32);
+void fn_8039E3D0(s32 arg0, s32 arg1, T_fn_8039E37C_arg1 *arg2) {
+    M2C_UNK fn_8039E37C(s32, T_fn_8039E37C_arg1 *);
     void fn_8039E270(void);
 
     fn_8039E270();

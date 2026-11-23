@@ -28,8 +28,9 @@ typedef struct T_Obj803E67B8_2C { T_Obj803E67B8_2C_MEMBERS } T_Obj803E67B8_2C;
     void *f1C; \
     u8 p20[0xC]; \
     struct T_Obj803E67B8_2C *f2C; \
-    void *f30; \
-    f32 f34;
+    struct Obj803E67B8_f30 *f30; \
+    f32 f34; \
+    u8 f38[0x2C];
 typedef struct Obj803E67B8 { Obj803E67B8_MEMBERS } Obj803E67B8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E67B8_f30 Obj803E67B8_f30;
@@ -121,14 +122,14 @@ void *fn_8004F900(Obj803E67B8 *arg0, void *arg1, s32 arg2, s32 arg3) {
  u32 **p;
  fn_80022978(arg0, arg1, arg2, arg3);
  arg0->f4=lbl_803E67B8;
- fn_8037E2BC((u8*)arg0+0x38);
+ fn_8037E2BC(arg0->f38);
  fn_80022E60(arg0);
  p=(u32**)arg0->f2C;
  x=*p[0];
  if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return arg0; }
  x=*p[1];
  if(ABDA_SWAP32(x)<2U) { arg0->f0|=0x40000000; return arg0; }
- arg0->f30 = (void *)0;
+ arg0->f30 = 0;
  arg0->f34=lbl_805714C0[0];
  return arg0;
 }
@@ -149,11 +150,11 @@ void *fn_8004F9D0(void *arg0, s32 arg1) {
 }
 
 void fn_8004FA38(void *arg0, void *arg1, M2C_UNK arg2) {
-    void *ptr;
+    Obj803E67B8 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x64);
+    ptr = (Obj803E67B8 *)fn_8001BB14(0x64);
     if (ptr != NULL) {
-        fn_8004F900((Obj803E67B8 *)ptr, arg0, (M2C_UNK) arg1, arg2);
+        fn_8004F900(ptr, arg0, (M2C_UNK) arg1, arg2);
     }
 }
 
@@ -175,9 +176,9 @@ u8 *buffer;
 u32 i;
 f32 *entry;
 f32 time;
-arg0->f30=arg0->f1C;
+arg0->f30=(Obj803E67B8_f30 *)arg0->f1C;
 while(arg0->f30 && fn_80022E70(arg0->f30))
-arg0->f30=((Obj803E67B8_f30 *)arg0->f30)->f1C;
+arg0->f30=(Obj803E67B8_f30 *)arg0->f30->f1C;
 if(arg0->f30){
 count=ABDA_SWAP32(arg0->f2C->f4->f0);
 buffer=((u8*(*)(u32))fn_8000D7B8)(count*0x58);
@@ -186,12 +187,12 @@ time=lbl_805714C0[0];
 out=buffer;
 for(i=0,offset=0;i<count;offset+=4,out+=0x58,i++){
 T_T_Obj803E67B8_2C_4 *table=arg0->f2C->f4;
-void *node=((T_fn_8004FAA0_offset *)((u8*)table->f4+offset))->f0;
-entry=((T_fn_8004FAA0_node *)node)->f4;
+T_fn_8004FAA0_node *node = (T_fn_8004FAA0_node *)(((T_fn_8004FAA0_offset *)((u8*)table->f4+offset))->f0);
+entry=node->f4;
 fn_8037ED84(out,time,SwapF32p_8004747C(entry+1),lbl_805714C0[0],lbl_805714C0[0],SwapF32p_8004747C(entry+2),SwapF32p_8004747C(entry+3),SwapF32p_8004747C(entry+4),SwapF32p_8004747C(entry+5),SwapF32p_8004747C(entry+6));
 time+=SwapF32p_8004747C(entry);
 }
-fn_8037E458((u8*)arg0+0x38,buffer,count);
+fn_8037E458(arg0->f38,buffer,count);
 ((void(*)(void*))fn_8000D82C)(buffer);
 arg0->f0|=0x10000000;
 return;
@@ -208,7 +209,7 @@ void fn_8004FC84(Obj803E67B8 *arg0) {
 
     if ((arg0->f0 & 0x40000000) == 0) {
         raw = arg0->f2C->f8;
-        fn_8037EAF8((char *) arg0 + 0x38, sp8, fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
+        fn_8037EAF8(arg0->f38, sp8, fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
         arg0->f34 = sp8[0];
     }
 }
@@ -228,8 +229,8 @@ void fn_8004FD2C(Obj803E67B8 *arg0) {
     u32 count;
     u32 i;
     u32 val;
-    void *p;
-    void *obj;
+    T_fn_8004FD2C_p *p;
+    Obj803E5180V *obj;
 
     flags = arg0->f0;
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
@@ -240,11 +241,11 @@ void fn_8004FD2C(Obj803E67B8 *arg0) {
     raw = arg0->f2C->f0->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        p = *(void **)((u8 *) arg0->f2C->f0->f4 + off);
-        p = ((T_fn_8004FD2C_p *)p)->f4;
-        val = ((T_fn_8004FD2C_p *)p)->f0;
-        obj = arg0->f30;
-        ((Obj803E5180V *)obj)->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
+        p = (T_fn_8004FD2C_p *)(*(void **)((u8 *) arg0->f2C->f0->f4 + off));
+        p = p->f4;
+        val = p->f0;
+        obj = (Obj803E5180V *)arg0->f30;
+        obj->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
         off += 4;
         i += 1;
     }

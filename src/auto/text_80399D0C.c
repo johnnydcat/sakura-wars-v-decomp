@@ -30,7 +30,7 @@ struct T_lbl_8056E500 { T_lbl_8056E500_MEMBERS };
 
 extern s32 lbl_8056E020[];
 
-extern s32 lbl_8056E500[];
+extern T_lbl_8056E500 lbl_8056E500;
 
 typedef void *const *ObjRef;
 
@@ -289,7 +289,7 @@ void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80386258();
     M2C_UNK fn_803864E0();
     extern u8 lbl_8056DF70[];
-    extern s32 lbl_8056E500[];
+    extern T_lbl_8056E500 lbl_8056E500;
     extern s32 lbl_8056FBD0;
     extern s32 lbl_80570B98;
     extern s32 lbl_80570B9C;
@@ -305,8 +305,8 @@ void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         ((T_lbl_8056DF70 *)lbl_8056DF70)->f8 = arg2;
         ((T_lbl_8056DF70 *)lbl_8056DF70)->fC = arg4;
         ((T_lbl_8056DF70 *)lbl_8056DF70)->f10 = arg3;
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f28 = __cvt_fp2unsigned(((T_lbl_8056E500 *)lbl_8056E500)->f8);
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f2C = __cvt_fp2unsigned(((T_lbl_8056E500 *)lbl_8056E500)->fC);
+        ((T_lbl_8056DF70 *)lbl_8056DF70)->f28 = __cvt_fp2unsigned(lbl_8056E500.f8);
+        ((T_lbl_8056DF70 *)lbl_8056DF70)->f2C = __cvt_fp2unsigned(lbl_8056E500.fC);
         t[0] = 0;
         t[1] = 0;
         t[2] = 0;

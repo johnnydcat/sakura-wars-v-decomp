@@ -139,14 +139,14 @@ void fn_800788C0(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_800788EC(void *arg0) {
+void fn_800788EC(Obj803E8748 *arg0) {
     void fn_800788BC(void);
     void fn_80078818(Obj803E8748 *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
     fn_800788BC();
-    fn_80078818((Obj803E8748 *)arg0);
+    fn_80078818(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }

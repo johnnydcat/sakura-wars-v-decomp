@@ -36,7 +36,7 @@ void fn_803A12B0(void*,void*,f32);
 
 s32 fn_80381544(f32);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -135,12 +135,12 @@ void fn_8005EAEC(Obj803E6F38 *arg0, void *arg1) {
     void fn_8005EB34(Obj803E6F38 *, void *);
     void fn_8005EDB0(Obj803E6F38 *, void *);
     void fn_8005EF70(Obj803E6F38 *, void *);
-    extern s32 lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     u32 raw;
     s32 type;
 
-    if (((s32)((T_lbl_805709A0 *)lbl_805709A0)->f24) != 0) {
-        raw = ((Obj803E6F38_f2C *)arg0->f2C)->f0;
+    if (((s32)lbl_805709A0->f24) != 0) {
+        raw = (arg0->f2C)->f0;
         type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
         if (type == 0) {
             fn_8005EB34(arg0, arg1);
@@ -164,7 +164,7 @@ void fn_803A1100(s32,s32);
 void fn_803A12B0(void *,void *,f32);
 s32 fn_8005ECE4(void *, void *, void *, void *);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 u8 spB0[0x30];
 u8 sp80[0x30];
@@ -184,7 +184,7 @@ if (fn_8005ECE4(arg0, sp80, lbl_803B7BA8, &sp50) == 0) {
 fn_8039E9C0(sp80, sp80, 0x8000);
 }
 fn_8039E2A8(arg1, arg1, sp80);
-scale = SwapF32p_8004747C(&((Obj803E6F38_f2C *)arg0->f2C)->f4);
+scale = SwapF32p_8004747C(&(arg0->f2C)->f4);
 if (0.0f != scale) {
 fn_803A1100((s32)&sp60, (s32)&sp60);
 fn_803A12B0(&sp10, &sp60, scale);
@@ -233,7 +233,7 @@ M2C_UNK fn_8039E544();
 M2C_UNK fn_803A1018();
 void fn_803A1100(s32,s32);
 void fn_803A12B0(void *,void *,f32);
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 u8 sp90[0x30];
 Vec4_80048EF0 sp80,sp70,sp60,sp50,sp40,sp30,sp20,sp10;
@@ -253,7 +253,7 @@ fn_8039EBD0(arg1,0,&sp50);
 fn_8039EBD0(arg1,1,&sp60);
 fn_8039EBD0(arg1,2,&sp70);
 fn_8039E544(arg1,&sp80);
-scale=SwapF32p_8004747C(&((Obj803E6F38_f2C *)arg0->f2C)->f4);
+scale=SwapF32p_8004747C(&(arg0->f2C)->f4);
 if(0.0f!=scale) {
 fn_803A12B0(&sp10,&sp70,scale);
 sp30=sp10;
@@ -275,7 +275,7 @@ void fn_803A1100(s32,s32);
 void fn_803A12B0(void *,void *,f32);
 f64 fn_8022457C(f32,f32);
 s32 fn_80381544(f32);
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 u8 sp80[0x30];
 Vec4_80048EF0 sp70,sp60,sp50,sp40,sp30,sp20,sp10;

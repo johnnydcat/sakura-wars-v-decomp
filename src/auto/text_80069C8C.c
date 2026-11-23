@@ -61,7 +61,7 @@ M2C_UNK fn_8039E28C(void*);
 s32 fn_80381544(f32);
 
 extern s32 lbl_805709A0;
-M2C_UNK fn_80069D28(Obj803E7560 *, s32, s32);
+M2C_UNK fn_80069D28(Obj803E7560 *, T_fn_80069D28_arg1 *, s32);
 
 extern s32 lbl_8056FDA0;
 
@@ -106,20 +106,20 @@ const f32 lbl_805717E8[1] = {182.04444885253906f};
 
 void fn_80069CFC(Obj803E7560 *arg0) {
     extern s32 lbl_805709A0;
-    M2C_UNK fn_80069D28(Obj803E7560 *, s32, s32);
+    M2C_UNK fn_80069D28(Obj803E7560 *, T_fn_80069D28_arg1 *, s32);
     s32 temp5;
-    s32 temp4;
+    T_fn_80069D28_arg1 *temp4;
 
     temp5 = arg0->f40;
     temp5 = temp5 != 0 ? temp5 : *(s32 *)&lbl_805709A0;
-    temp4 = arg0->f3C;
+    temp4 = (T_fn_80069D28_arg1 *)arg0->f3C;
     temp4 = temp4 != 0 ? temp4 : *(s32 *)&lbl_805709A0;
     fn_80069D28(arg0, temp4, temp5);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
+M2C_UNK fn_80069D28(Obj803E7560 *arg0, T_fn_80069D28_arg1 *arg1, s32 arg2) {
  extern s32 lbl_805709A0;
  s32 fn_8035EB38(s32);
  M2C_UNK fn_80362BB0(void *);
@@ -144,8 +144,8 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  u32 flag;
  s32 model2, oldCtx;
  u32 oldColor;
- s32 color, flag2, model1, ctx, ctx2, m;
- model1=((T_fn_80069D28_arg1 *)arg1)->f24;
+ s32 color, flag2, model1; S80362BB0 *ctx; S80362BB0 *ctx2; s32 m;
+ model1=arg1->f24;
  model2=((S80362BB0 *)arg2)->f24;
  if(!model1 || !model2) return;
  oldCtx=lbl_805709A0; lbl_805709A0=arg2;
@@ -153,7 +153,7 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  fn_80362BB0((void*)arg2);
  fn_8035E06C(((s32)((S80362BB0 *)arg2)->f120),-0x801,0);
  oldColor=((S80362BB0_f120 *)((S80362BB0 *)lbl_805709A0)->f120)->f20;
- fn_8039E750(&offset,fn_8035EB38(model1),(u8*)arg0+0x14);
+ fn_8039E750(&offset,fn_8035EB38(model1),&arg0->f14);
  fn_8039E414(matrix,fn_8035EB38(model2));
  fn_8039E750(&offset,matrix,&offset);
  pos.x=arg0->f24; pos.y=arg0->f28;
@@ -163,8 +163,8 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  copy=sum; end.x=copy.x;end.y=copy.y;end.z=copy.z;end.w=copy.w;
  if(fn_80362950((void*)lbl_805709A0)) {
  fn_8039E28C((void*)fn_80362980((void*)lbl_805709A0));
- ctx=lbl_805709A0;color=arg0->f34;
- fn_80362BB0((void*)ctx);((S80362BB0_f120 *)((S80362BB0 *)ctx)->f120)->f20=color;
+ ctx=(S80362BB0 *)lbl_805709A0;color=arg0->f34;
+ fn_80362BB0((void*)ctx);((S80362BB0_f120 *)ctx->f120)->f20=color;
  fn_8036D4B0(&pos,&end,0,arg0->f38);
  if(arg0->f4&1) {
  flag2=(((S80362BB0_f120 *)((S80362BB0 *)arg2)->f120)->f10>>9)&1;
@@ -185,7 +185,7 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
  }
  fn_80362968((void*)lbl_805709A0);
  }
- ctx2=lbl_805709A0;fn_80362BB0((void*)ctx2);((S80362BB0_f120 *)((S80362BB0 *)ctx2)->f120)->f20=oldColor;
+ ctx2=(S80362BB0 *)lbl_805709A0;fn_80362BB0((void*)ctx2);((S80362BB0_f120 *)ctx2->f120)->f20=oldColor;
  fn_80362BB0((void*)arg2);
  m=((s32)((S80362BB0 *)arg2)->f120);
  if(flag)fn_8035E06C(m,-1,0x800);
@@ -196,20 +196,20 @@ M2C_UNK fn_80069D28(Obj803E7560 *arg0, s32 arg1, s32 arg2) {
 
 void fn_8006A028(Obj803E7560 *arg0, s32 arg1) {
     extern s32 lbl_805709A0;
-    M2C_UNK fn_8006A040(void *, s32, s32);
-    s32 temp = arg0->f40;
+    M2C_UNK fn_8006A040(void *, s32, T_fn_8006A040_arg2 *);
+    T_fn_8006A040_arg2 *temp = (T_fn_8006A040_arg2 *)arg0->f40;
 
     temp = temp != 0 ? temp : *(s32 *)&lbl_805709A0;
     fn_8006A040(arg0, arg1, temp);
 }
 
-M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2);
+M2C_UNK fn_8006A040(void *arg0, s32 arg1, T_fn_8006A040_arg2 *arg2);
 
 typedef struct T_fn_8006A040_arg1 {
     u8 pad0[0x54];
     u32 f54;
 } T_fn_8006A040_arg1;
-M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
+M2C_UNK fn_8006A040(void *arg0, s32 arg1, T_fn_8006A040_arg2 *arg2) {
     s32 fn_8035EB38(s32);
     u8 fn_8037F970(void *);
     s32 fn_80381544(f32);
@@ -224,7 +224,7 @@ M2C_UNK fn_8006A040(void *arg0, s32 arg1, s32 arg2) {
     s32 obj;
     s32 ry;
     f32 t;
-    obj = ((T_fn_8006A040_arg2 *)arg2)->f24;
+    obj = arg2->f24;
     if (obj != 0) {
     fn_8039E750(v18, fn_8035EB38(obj), (u8 *)arg0 + 0x14);
     switch (fn_8037F970((void *)arg1)) {

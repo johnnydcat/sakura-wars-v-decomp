@@ -57,11 +57,11 @@ extern s32 lbl_8056FDA0;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
+static inline void SetVec4_80031B38(Obj803E6F78 *p, f32 x, f32 y, f32 z, f32 w) {
     ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E6F78 *)p)->f4 = y;
-    ((Obj803E6F78 *)p)->f8 = z;
-    ((Obj803E6F78 *)p)->fC = w;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32_80048E44(u32 x) {
@@ -89,7 +89,7 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 }
 
 static inline void LoadVec3_8005F2E4(S_LoadVec3_8005F2E4_8005F184 *self, f32 *p) {
-    SetVec4_80031B38((char *) self + 0x38, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
+    SetVec4_80031B38((Obj803E6F78 *)((char *) self + 0x38), SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
     self->f0 |= 0x10000000;
 }
 
@@ -207,7 +207,7 @@ void fn_8005F35C(void *arg0) {
     f32 *pa;
     u8 *out;
     s32 i;
-    u8 *node;
+    S8005F35C_node *node;
     s32 found;
     f32 range, zero, total;
     u8 mtx[0x30];
@@ -242,10 +242,10 @@ void fn_8005F35C(void *arg0) {
         u32 j;
         found = 0;
         total = 0.0f;
-        node = ((T_fn_8005F35C_off *)((u8 *)((Obj803E6F78 *)arg0)->f2C + off))->f10;
+        node = (S8005F35C_node *)(((T_fn_8005F35C_off *)((u8 *)((Obj803E6F78 *)arg0)->f2C + off))->f10);
         key = fn_8039DF18(*pa);
-        for (j = 0; j < SwapU32_80048E44(((S8005F35C_node *)node)->f0); j++) {
-            f32 *k = ((T_8005F184_2 *)((S8005F35C_node *)node)->f4[j])->f4;
+        for (j = 0; j < SwapU32_80048E44(node->f0); j++) {
+            f32 *k = ((T_8005F184_2 *)node->f4[j])->f4;
             if (SwapF32Pair_8005F35C(&k[0]) <= key && key <= SwapF32Pair_8005F35C(&k[1])) {
                 ((Obj803E6F78 *)out)->f30 = (key - SwapF32Pair_8005F35C(&k[0])) * SwapF32Pair_8005F35C(&k[2]) + total;
                 if (*pa < zero) {

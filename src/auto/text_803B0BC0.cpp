@@ -119,7 +119,7 @@ void *fn_803B0CB4(Obj8043A020 *arg0, s32 arg1) {
         base = ((s32)arg0->f0);
         ((T_fn_803B0CB4_base *)base)->f160 = (s32) arg0 + 0x68 - base;
         fn_803B27B8(((s32)arg0->f0));
-        fn_803B14DC((char *) arg0 + 0x50, 0);
+        fn_803B14DC(&arg0->f50, 0);
         fn_803B01F0((struct VInit *) arg0, 0);
         if (arg1 != 0) {
             fn_803B1F90((char *) arg0 + 0x68, 0);

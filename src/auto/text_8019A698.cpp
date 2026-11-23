@@ -117,15 +117,15 @@ typedef struct T_fn_8019A814_arg0 {
     u8 pad0[0x6C];
     union { Obj80406E20V * f6C[1]; s32 f6C_s32[1]; };
 } T_fn_8019A814_arg0;
-void fn_8019A814(void *arg0) {
+void fn_8019A814(T_fn_8019A814_arg0 *arg0) {
     s32 zero;
     s32 i;
 
     zero = 0;
     for (i = 0; i < 3; i++) {
-        if ((((T_fn_8019A814_arg0 *)arg0)->f6C[i]) != NULL) {
-            (((T_fn_8019A814_arg0 *)arg0)->f6C[i])->m803ABC68();
-            (((T_fn_8019A814_arg0 *)arg0)->f6C_s32[i]) = zero;
+        if ((arg0->f6C[i]) != NULL) {
+            (arg0->f6C[i])->m803ABC68();
+            (arg0->f6C_s32[i]) = zero;
         }
     }
     fn_8001BA88(0, 0, 0);
@@ -136,7 +136,7 @@ void *fn_8000D760(s32);
 void *fn_80370B34(void *,s32,s32,u32,s32,s32,s32);
 s32 enabled,width,height;
 void *obj;
-fn_8019A814(arg0);
+fn_8019A814((T_fn_8019A814_arg0 *)arg0);
 enabled=0; width=0; height=0;
 if(arg0->f78==0) {
 width=64; height=64; enabled=1;
@@ -158,14 +158,14 @@ if(!obj) goto fail;
 fn_8001BA88(arg0->f6C,arg0->f70,arg0->f74);
 return 1;
 fail:
-fn_8019A814(arg0);
+fn_8019A814((T_fn_8019A814_arg0 *)arg0);
 return 0;
 }
 void fn_8019A9DC(Obj80405DF0 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     extern T_lbl_8056FF68 *lbl_8056FF68;
     T_lbl_8056FFBC_f50 *temp;
-    void *entry;
+    T_fn_8019A9DC_entry *entry;
 
     switch (arg1) {
     case 4:
@@ -177,11 +177,11 @@ void fn_8019A9DC(Obj80405DF0 *arg0, s32 arg1) {
     case 0xB:
         temp = lbl_8056FFBC->f50;
         if (temp != NULL) {
-            entry = (void *) (temp->f20 + (lbl_8056FF68->f8 * 0x17C));
+            entry = (T_fn_8019A9DC_entry *)((void *) (temp->f20 + (lbl_8056FF68->f8 * 0x17C)));
         } else {
-            entry = NULL;
+            entry = 0;
         }
-        arg0->f7C = ((T_fn_8019A9DC_entry *)entry)->f158;
+        arg0->f7C = entry->f158;
         return;
     }
 }

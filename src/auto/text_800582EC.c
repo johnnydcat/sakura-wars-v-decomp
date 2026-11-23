@@ -111,7 +111,7 @@ M2C_UNK fn_8037EAF8(void*,void*,f32);
 
 f32 fn_80381588(u32);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -130,9 +130,9 @@ Ret80022978 fn_80022978();
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_fn_80058EAC_point *)p)->f0 = x;
-    ((T_fn_80058EAC_point *)p)->f4 = y;
+static inline void SetVec4_80031B38(T_fn_80058EAC_point *p, f32 x, f32 y, f32 z, f32 w) {
+    p->f0 = x;
+    p->f4 = y;
     ((Obj803E6BB8 *)p)->f8 = z;
     ((Obj803E6BB8 *)p)->fC = w;
 }
@@ -208,7 +208,7 @@ void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(void*,f32*,f32*)
 u8 *v;
 u32 i,mask;
 u32 count,groups,divisor,quotient;
-void *data,*values;
+T_Obj803E6BB8_2C *data; void *values;
 f32 zero, value;
 fn_80022978(arg0);arg0->f4=lbl_803E6BB8;fn_8037E2BC((u8*)arg0+0x34);
 arg0->f14|=0x40;arg0->f60=0;
@@ -227,7 +227,7 @@ arg0->f148=quotient;
 value=SwapF32Pair_8005F35C((f32*)arg0->f2C+1);
 arg0->f14C=0.0f!=value;
 if(quotient==0) {arg0->f144=arg0->f74;arg0->f148=1;}
-zero=0.0f;v=(u8*)arg0+0x84;i=0;
+zero=0.0f;v=(u8 *)&arg0->f84;i=0;
 goto dispatch;
 for(;;) {
 case0:
@@ -249,8 +249,8 @@ break;
 }
 done:
 data=arg0->f2C;
-arg0->f7C=SwapF32p_8004747C(((T_Obj803E6BB8_2C *)data)->f18->f4);
-arg0->f80=SwapF32p_8004747C(((T_Obj803E6BB8_2C *)data)->f18->f4+1);
+arg0->f7C=SwapF32p_8004747C(data->f18->f4);
+arg0->f80=SwapF32p_8004747C(data->f18->f4+1);
 if(0.0f!=arg0->f80)arg0->f0|=0x10;
 return arg0;
 }
@@ -408,9 +408,9 @@ M2C_UNK fn_8036E624(s32);
 M2C_UNK fn_8036E4D0(s32,u32);
 M2C_UNK fn_8036E664(s32);
 M2C_UNK fn_8036E6F8(s32,s32,s32);
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
-void *texture;
+T_fn_80058CF0_texture *texture;
 u32 frame;
 u32 frames;
 s32 remaining;
@@ -432,7 +432,7 @@ frame=fn_8036B8D8(data)>=0?fn_8036B8D8(arg0->f28->f20):0;
 }
 }
 if(texture){
-frames=((T_fn_80058CF0_texture *)texture)->f3C;
+frames=texture->f3C;
 if(arg0->f14C){
 s32 matrix;
 fn_80362950((void*)lbl_805709A0);
@@ -484,9 +484,9 @@ for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<((volatile Obj803E6BB8 *)ar
 point=(f32*)((u8*)arg0->f68+vectorOffset);
 data=((T80058EAC_e *)M2C_FIELD(((T_Obj803E6BB8_2C_f30 *)((void*)arg0->f2C->f30))->f4,void**,tableOffset))->f4;
 if(arg2){
-SetVec4_80031B38(point,SwapF32Pair_8005F35C(data+3),SwapF32Pair_8005F35C(data+5),SwapF32Pair_8005F35C(data+7),one);
+SetVec4_80031B38((T_fn_80058EAC_point *)point,SwapF32Pair_8005F35C(data+3),SwapF32Pair_8005F35C(data+5),SwapF32Pair_8005F35C(data+7),one);
 if(0.0f!=SwapF32Pair_8005F35C(data+4)||0.0f!=SwapF32Pair_8005F35C(data+6)||0.0f!=SwapF32Pair_8005F35C(data+8)){
-SetVec4_80031B38(point,
+SetVec4_80031B38((T_fn_80058EAC_point *)point,
 SwapF32Pair_8005F35C(data+4)*(fn_8039E128(2.0f)-one)+point[0],
 SwapF32Pair_8005F35C(data+6)*(fn_8039E128(2.0f)-one)+point[1],
 SwapF32Pair_8005F35C(data+8)*(fn_8039E128(2.0f)-one)+point[2],one);
@@ -515,7 +515,7 @@ one2.v=1.0f;
 t=0.0f;step=one2.v/(arg0->f78-one2.v);s=(u8*)arg0->f70;
 for(k=0;k<arg0->f74;k++,s+=0x4c){if(t>one2.v)t=one2.v;fn_8037EAF8((u8*)arg0+0x34,s,t);t+=step;}
 }
-if(arg0->f14C)fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,0.5f);
+if(arg0->f14C)fn_8037EAF8((u8*)arg0+0x34,&arg0->f150,0.5f);
 }
 typedef struct Obj803E6BB8_800582EC {
     u8 p0[0x84];
@@ -529,9 +529,9 @@ Vec4_80048EF0 d1, d2, pos;
 f32 one, zero;
 u8 *e;
 u32 i;
-if (arg0->f0 & 2) fn_80059B48(arg0,(f32*)((u8*)arg0+0x84),(f32*)((u8*)arg0+0x94),(f32*)((u8*)arg0+0xA4));
-if (arg0->f0 & 4) fn_80059B48(arg0,(f32*)((u8*)arg0+0xB4),(f32*)((u8*)arg0+0xC4),(f32*)((u8*)arg0+0xD4));
-if (arg0->f0 & 8) fn_80059B48(arg0,(f32*)((u8*)arg0+0xE4),(f32*)((u8*)arg0+0xF4),(f32*)((u8*)arg0+0x104));
+if (arg0->f0 & 2) fn_80059B48(arg0,(f32*)(&arg0->f84),(f32*)((u8*)arg0+0x94),(f32*)((u8*)arg0+0xA4));
+if (arg0->f0 & 4) fn_80059B48(arg0,(f32*)(&arg0->fB4),(f32*)((u8*)arg0+0xC4),(f32*)((u8*)arg0+0xD4));
+if (arg0->f0 & 8) fn_80059B48(arg0,(f32*)(&arg0->fE4),(f32*)((u8*)arg0+0xF4),(f32*)((u8*)arg0+0x104));
 d1.x=(arg0->fB4-arg0->f84);
 d1.y=(arg0->fB8-arg0->f88);
 d1.z=(arg0->fBC-arg0->f8C);
@@ -551,7 +551,7 @@ if(arg0->f0&0x10) ((Obj803E6BB8_f70 *)e)->f34=arg0->f80*(fn_8039E128(2.0f)-one)+
 if(SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+0)!=zero ||
    SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+1)!=zero ||
    SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+2)!=zero) {
-SetVec4_80031B38(e+0x10, SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+0)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+1)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+2)*(fn_8039E128(2.0f)-one), one);
+SetVec4_80031B38((T_fn_80058EAC_point *)(e+0x10), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+0)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+1)*(fn_8039E128(2.0f)-one), SwapF32Pair_8005F35C((f32*)((Obj803E6BB8_f70 *)e)->f30+2)*(fn_8039E128(2.0f)-one), one);
 } else {
 ((Obj803E6BB8_f70 *)e)->f18=zero;
 ((Obj803E6BB8_f70 *)e)->f14=zero;
@@ -577,7 +577,7 @@ void fn_80059708(Obj803E6BB8 *arg0, s32 arg1) {
  M2C_UNK fn_803A1018();
  M2C_UNK fn_803A11D0();
  void fn_803A1100(s32,s32);
- extern s32 lbl_805709A0;
+ extern T_lbl_805709A0 *lbl_805709A0;
  
  Vec4_8003EB0C view, direction, side, color;
  Vec4_8003EB0C sum, delta0, delta1;
@@ -585,18 +585,18 @@ void fn_80059708(Obj803E6BB8 *arg0, s32 arg1) {
  u8 *node, *previous, *out, *camera;
  u32 i;
  Vec4_8003EB0C *position;
- camera=((T_lbl_805709A0 *)lbl_805709A0)->f24;
+ camera=lbl_805709A0->f24;
  fn_803A1240(&tview,camera+0xD0,camera+0xC0);
  view=tview;
  fn_8039E750(&view,(u8 *)arg0+0x114,&view);
  fn_803A1100((s32)&view,(s32)&view);
  if(arg0->f14C) {
   f32 scale;
-  fn_8039E5C8((f32 *)((u8 *)arg0+0x160),(u8 *)arg0+0x114,(f32 *)(camera+0xC0));
+  fn_8039E5C8((f32 *)(&arg0->f160),(u8 *)arg0+0x114,(f32 *)(camera+0xC0));
   arg0->f160-=arg0->f150;
   arg0->f164-=arg0->f154;
   arg0->f168-=arg0->f158;
-  fn_803A1100((s32)((u8 *)arg0+0x160),(s32)((u8 *)arg0+0x160));
+  fn_803A1100((s32)(&arg0->f160),(s32)(&arg0->f160));
   scale=SwapF32p_8004747C(&arg0->f2C->f4);
   arg0->f160*=scale;arg0->f164*=scale;arg0->f168*=scale;
  }

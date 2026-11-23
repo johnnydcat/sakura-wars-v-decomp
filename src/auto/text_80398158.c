@@ -302,13 +302,13 @@ s32 fn_80398434(S80398434 *arg0) {
     void *fn_8039C840(void);
     f32 fn_8039C84C(void);
     f32 fn_8039C854(void);
-    extern u8 lbl_8056EAF0[720];
+    extern T_lbl_8056EAF0 lbl_8056EAF0;
 
     fn_8039C840();
-    arg0->f14 = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->f8;
+    arg0->f14 = lbl_8056EAF0.f8;
     arg0->f4 = fn_8039C84C();
     arg0->f6 = fn_8039C854();
-    arg0->fC = ((T_lbl_8056EAF0 *)lbl_8056EAF0)->fC;
+    arg0->fC = lbl_8056EAF0.fC;
     arg0->f1C |= 0xC000;
     return 1;
 }

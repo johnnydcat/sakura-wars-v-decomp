@@ -146,26 +146,26 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
 
     u8 buf[0x20];
     u8 buf2[0x20];
-    void *h, *p;
+    Obj80439418 *h; Obj80439418 *p;
  VAtC *resource;
- Obj803DFCB0 *input;
+ V_fn_800E0A94_input *input;
     u32 w, mask, finalFlags, buttons;
     f32 f, f0, f1;
 
     switch (arg0->f34) {
     case 0:
         fn_800E1464(buf, 0);
-        p = fn_8000D760(0x10);
-        if (p != 0) p = fn_8037A0D0(p, (const char *)lbl_803BA6D8, (s32)buf, 0);
+        p = (Obj80439418 *)fn_8000D760(0x10);
+        if (p != 0) p = (Obj80439418 *)fn_8037A0D0(p, (const char *)lbl_803BA6D8, (s32)buf, 0);
         arg0->f4C = p;
         if (fn_8037A394(p) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         fn_8037A3D8(arg0->f4C);
         arg0->f34 = 1;
     case 1:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = arg0->f4C;
-        h = ((Obj80439418 *)p)->f0;
-        w = (h != 0) ? (((Obj80439418 *)h)->f4 & 0x80000000) : 0;
+        p = (Obj80439418 *)arg0->f4C;
+        h = (Obj80439418 *)(p->f0);
+        w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
         arg0->f50 = fn_8037A468(p);
         if (arg0->f50 == 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
@@ -177,9 +177,9 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         arg0->f34 = 3;
     case 3:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = arg0->f4C;
-        p = ((Obj80439418 *)p)->f0;
-        w = (p != 0) ? (((Obj80439418 *)p)->f4 & 0x80000000) : 0;
+        p = (Obj80439418 *)arg0->f4C;
+        p = (Obj80439418 *)p->f0;
+        w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
         fn_802B8A70(arg0->f54);
@@ -194,17 +194,17 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         break;
     case 5:
         fn_800E1464(buf2, 1);
-        p = fn_8000D760(0x10);
-        if (p != 0) p = fn_8037A0D0(p, (const char *)lbl_803BA6D8, (s32)buf2, 0);
+        p = (Obj80439418 *)fn_8000D760(0x10);
+        if (p != 0) p = (Obj80439418 *)fn_8037A0D0(p, (const char *)lbl_803BA6D8, (s32)buf2, 0);
         arg0->f4C = p;
         if (fn_8037A394(p) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
         fn_8037A3D8(arg0->f4C);
         arg0->f34 = 6;
     case 6:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = arg0->f4C;
-        h = ((Obj80439418 *)p)->f0;
-        w = (h != 0) ? (((Obj80439418 *)h)->f4 & 0x80000000) : 0;
+        p = (Obj80439418 *)arg0->f4C;
+        h = (Obj80439418 *)(p->f0);
+        w = (h != 0) ? (h->f4 & 0x80000000) : 0;
         if (w != 0) break;
         arg0->f50 = fn_8037A468(p);
         if (arg0->f50 == 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
@@ -216,9 +216,9 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
         arg0->f34 = 8;
     case 8:
         if (fn_8037A394(arg0->f4C) != 0) { arg0->f4 |= 0x40000000; arg0->f34 = 0x10; break; }
-        p = arg0->f4C;
-        p = ((Obj80439418 *)p)->f0;
-        w = (p != 0) ? (((Obj80439418 *)p)->f4 & 0x80000000) : 0;
+        p = (Obj80439418 *)arg0->f4C;
+        p = (Obj80439418 *)p->f0;
+        w = (p != 0) ? (p->f4 & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange((void *)arg0->f54, (u32)arg0->f50);
         fn_802B8A70(arg0->f54);
@@ -263,9 +263,9 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
           arg0->f3C=300.0f/arg0->f44;
         }
         if(arg0->f38<=1200.0f/arg0->f44-60.0f/arg0->f44) {
-          input=arg0->f48;
+          input=(V_fn_800E0A94_input *)arg0->f48;
           mask=0xFF3FFF;
-          buttons=((V_fn_800E0A94_input *)input)->f54;
+          buttons=input->f54;
           if(buttons&mask) {
             arg0->f34=0xD;
             arg0->f40=30.0f/arg0->f44;
@@ -300,10 +300,10 @@ if(arg0->f60) {
 if(arg0->f64==0) fn_800E11BC(sp8,arg0->f58,0);
 else fn_800E11BC(sp8,arg0->f5C,0);
 fn_800E12F4(); GXLoadTexObj(sp8,0); GXBegin(0x80,0,4);
-DrawVertexE1084(0,0,(u8*)arg0+0x68);
-DrawVertexE1084(640,0,(u8*)arg0+0x68);
-DrawVertexE1084(640,480,(u8*)arg0+0x68);
-DrawVertexE1084(0,480,(u8*)arg0+0x68);
+DrawVertexE1084(0,0,&arg0->f68);
+DrawVertexE1084(640,0,&arg0->f68);
+DrawVertexE1084(640,480,&arg0->f68);
+DrawVertexE1084(0,480,&arg0->f68);
 }}
 
 M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {

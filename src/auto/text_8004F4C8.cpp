@@ -12,7 +12,7 @@ extern "C" {
     void *f1C; \
     u8 p20[0xC]; \
     struct Obj803E6778_f2C *f2C; \
-    void *f30; \
+    struct Obj803E6778_f30 * f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C; \
@@ -135,11 +135,11 @@ void *fn_8004F564(void *arg0, s32 arg1) {
 
 void fn_8004F5BC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     void *fn_8004F4C8(Obj803E6778 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E6778 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x44);
+    ptr = (Obj803E6778 *)fn_8001BB14(0x44);
     if (ptr != NULL) {
-        fn_8004F4C8((Obj803E6778 *)ptr, arg0, arg1, arg2);
+        fn_8004F4C8(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -150,9 +150,9 @@ s32 fn_8004F61C(void) {
 void fn_8004F624(Obj803E6778 *arg0) {
  s32 fn_80022E70(void *);
  f32 fn_8039DF18(f32);
- arg0->f30=arg0->f1C;
+ arg0->f30=(Obj803E6778_f30 *)arg0->f1C;
  while(arg0->f30 && fn_80022E70(arg0->f30)) {
- arg0->f30=((Obj803E6778_f30 *)arg0->f30)->f1C;
+ arg0->f30=arg0->f30->f1C;
  }
  if(arg0->f30) {
  arg0->f38=360.0f/SwapF32p_8004747C(&arg0->f2C->f4);
@@ -201,7 +201,7 @@ void fn_8004F828(Obj803E6778 *arg0) {
     u32 i;
     u32 val;
     S8004F828_p *p;
-    void *obj;
+    Obj803E5180V *obj;
 
     flags = arg0->f0;
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
@@ -215,8 +215,8 @@ void fn_8004F828(Obj803E6778 *arg0) {
         p = (S8004F828_p *)(*(void **)((u8 *) ((Obj803E6778_f2C_f0 *)((u32 *)arg0->f2C->f0))->f4 + off));
         p = p->f4;
         val = p->f0;
-        obj = arg0->f30;
-        ((Obj803E5180V *)obj)->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
+        obj = (Obj803E5180V *)arg0->f30;
+        obj->m800233D8( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
         off += 4;
         i += 1;
     }

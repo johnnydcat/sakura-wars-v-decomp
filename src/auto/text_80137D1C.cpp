@@ -10,14 +10,11 @@ extern "C" {
     u8 p0[0x21C]; \
     struct S_SelValue8013AC4C_80137D1C_f21C *f21C;
 typedef struct S_SelValue8013AC4C_80137D1C { S_SelValue8013AC4C_80137D1C_MEMBERS } S_SelValue8013AC4C_80137D1C;
-/* S_SelectionIsInactive_80137D1C: first parameter of SelectionIsInactive */
-#define S_SelectionIsInactive_80137D1C_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94;
-typedef struct S_SelectionIsInactive_80137D1C { S_SelectionIsInactive_80137D1C_MEMBERS } S_SelectionIsInactive_80137D1C;
+/* Obj80406808: first parameter of SelectionIsInactive */
 /* Obj803FFDC0: vtable lbl_803FFDC0 (auto/text_80137D1C.c) */
 #define Obj803FFDC0_MEMBERS \
-    u8 p0[0x4C]; \
+    u8 p0[0x34]; \
+    u8 f34[0x18]; \
     s32 f4C;
 typedef struct Obj803FFDC0 { Obj803FFDC0_MEMBERS } Obj803FFDC0;
 #include "cls/Obj80406808.h"
@@ -88,7 +85,7 @@ void fn_800F0478(s32 arg0);
 s32 fn_800F054C(void);
 s32 fn_800F055C(void);
 void * fn_80137D60(s32 arg0);
-M2C_UNK fn_80137E30(void *arg0, s32 arg1);
+M2C_UNK fn_80137E30(Obj803DF4E0 *arg0, s32 arg1);
 void fn_80137EB4(Obj803FFE1C *arg0);
 s32 fn_80138240(s32 arg0, s32 arg1);
 s32 fn_80138258(s32 arg0, s32 arg1);
@@ -173,8 +170,8 @@ s32 fn_8000D760(s32);
 
 void *fn_8001787C(s32);
 
-static inline bool SelectionIsInactive(void *obj) {
-    return fn_801CC084(((S_SelectionIsInactive_80137D1C *)obj)->f94) == 0;
+static inline bool SelectionIsInactive(Obj80406808 *obj) {
+    return fn_801CC084(obj->f94) == 0;
 }
 
 M2C_UNK fn_8000ECA8(void *, ...);
@@ -239,13 +236,13 @@ void *fn_80137DC4(Obj803FFE1C *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-M2C_UNK fn_80137E30(void *arg0, s32 arg1) {
+M2C_UNK fn_80137E30(Obj803DF4E0 *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_80147574(void *, s32);
     M2C_UNK fn_8000D810(void *);
     if (arg0 != NULL) {
-        ((Obj803DF4E0 *)arg0)->f10 = ((u8 *)lbl_803FFE1C);
-        ((Obj803DF4E0 *)arg0)->f14 = ((u8 *)lbl_803FFE1C) + 0xC;
+        arg0->f10 = ((u8 *)lbl_803FFE1C);
+        arg0->f14 = ((u8 *)lbl_803FFE1C) + 0xC;
         fn_8000ECA8((void *)("[SLG][Think] End Hell damage."), "[SLG][Think] Start Hell damage.", ((u8 *)lbl_803FFE1C));
         fn_80147574((void *)arg0, 0);
         if (arg1 > 0) {
@@ -280,7 +277,7 @@ u32 total;
 u32 i;
 u32 j;
 void *owner;
-void *actor;
+Obj80406808 *actor;
 f32 angle,delta;
 s32 pressed;
 s32 state=arg0->f34;
@@ -298,18 +295,18 @@ selected+=0x2ED;
 total=((T_lbl_8056FFBC *)((void*)lbl_8056FFBC))->f3B4;
 scan=(void**)((u8*)lbl_8056FFBC+0x228);
 for(i=0;i<total;scan++,i++) {
-actor=*scan;
-((Obj80406808 *)actor)->fA4&=~0x01000000;
+actor=(Obj80406808 *)(*scan);
+actor->fA4&=~0x01000000;
 owner=arg0->f2C;
-if(owner!=actor && ((Obj80406808 *)owner)->f454==((Obj80406808 *)actor)->f454 && SelectionIsInactive(actor)) {
-((Obj80406808 *)actor)->fA4|=0x01000000;
+if(owner!=actor && ((Obj80406808 *)owner)->f454==actor->f454 && SelectionIsInactive((Obj80406808 *)actor)) {
+actor->fA4|=0x01000000;
 selected[*count]=actor;
 (*count)++;
 }
 }
 if(*count==0) {arg0->f34=4;goto update;}
-actor=arg0->f2C;
-fn_801BFED8(actor,((Obj80406808 *)actor)->f7E);
+actor=(Obj80406808 *)arg0->f2C;
+fn_801BFED8(actor,actor->f7E);
 fn_801B1148(((s32)arg0->f2C),0x43,1,-1);
 ((Obj80406E20V *)arg0->f2C)->m8019A3D0(12);
 ((Obj80406E20V *)arg0->f2C)->m8019A3D0(16);
@@ -369,17 +366,17 @@ s32 fn_80138258(s32 arg0, s32 arg1) {
 s32 fn_80138270(Obj803FFDC0 *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     void *fn_80137DC4(Obj803FFE1C *, s32, s32);
-    void *temp_r3;
+    Obj803FFE1C *temp_r3;
     void *temp_r4;
 
     if (arg1 == 0xA) {
-        temp_r3 = (void *) fn_8000D760(0x3C);
+        temp_r3 = (Obj803FFE1C *)fn_8000D760(0x3C);
         if (temp_r3 == NULL) goto out;
         temp_r4 = arg0;
         if (arg0 != NULL) {
-            temp_r4 = (char *) arg0 + 0x34;
+            temp_r4 = arg0->f34;
         }
-        return (s32) fn_80137DC4((Obj803FFE1C *)temp_r3, (s32) temp_r4, arg0->f4C);
+        return (s32) fn_80137DC4(temp_r3, (s32) temp_r4, arg0->f4C);
     }
     return 0;
 out:
@@ -425,8 +422,8 @@ void fn_801383B4(s32 arg0, s32 arg1) {
 }
 
 void fn_801383BC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80137E30(void *, s32);
-    fn_80137E30((void *)(arg0 - 0x14), arg1);
+    M2C_UNK fn_80137E30(Obj803DF4E0 *, s32);
+    fn_80137E30((Obj803DF4E0 *)((void *)(arg0 - 0x14)), arg1);
 }
 
 void fn_801383C4(s32 arg0, s32 arg1) {
@@ -448,22 +445,22 @@ void fn_801383CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void * fn_8013843C(void *arg0);
 
 static inline s32 SelValue8013AC4C(S_SelValue8013AC4C_80137D1C *owner, s32 id, s32 variant) {
-    void *entry;
+    T_SelValue8013AC4C_entry *entry;
     u32 index;
     S_SelValue8013AC4C_80137D1C_f21C *table;
 
     if (owner->f21C == NULL) return 0;
     index = fn_801B2D10(owner, id);
     table = owner->f21C;
-    if (index >= table->f18->f8) entry = NULL;
-    else entry = (u8 *)table->f1C + index * 12;
+    if (index >= table->f18->f8) entry = 0;
+    else entry = (T_SelValue8013AC4C_entry *)((u8 *)table->f1C + index * 12);
     if (entry == NULL) return 0;
     if (variant != 0) {
-        if (((T_SelValue8013AC4C_entry *)entry)->f9 <= 1) return 0;
-        return ((T_SelValue8013AC4C_entry *)entry)->f4 + 12;
+        if (entry->f9 <= 1) return 0;
+        return entry->f4 + 12;
     }
-    if (((T_SelValue8013AC4C_entry *)entry)->f9 == 0) return 0;
-    return ((T_SelValue8013AC4C_entry *)entry)->f4;
+    if (entry->f9 == 0) return 0;
+    return entry->f4;
 }
 
 } /* extern "C" */

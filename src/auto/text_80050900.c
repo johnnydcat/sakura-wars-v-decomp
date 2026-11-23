@@ -5,7 +5,7 @@
 /* S_SRTDraw_80050C8C_80050900: first parameter of SRTDraw_80050C8C */
 #define S_SRTDraw_80050C8C_80050900_MEMBERS \
     u8 p0[0x20]; \
-    void *f20;
+    struct T_SRTDraw_80050C8C_f20 * f20;
 typedef struct S_SRTDraw_80050C8C_80050900 { S_SRTDraw_80050C8C_80050900_MEMBERS } S_SRTDraw_80050C8C_80050900;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80050AC0_motion T_fn_80050AC0_motion;
@@ -73,7 +73,7 @@ static inline void SRTDraw_80050C8C(S_SRTDraw_80050C8C_80050900 *arg0, u8 *mtx, 
     SetVec4W_80050C8C(s, SwapF32p_8004747C(&p[8]), SwapF32p_8004747C(&p[9]), SwapF32p_8004747C(&p[10]));
     fn_8039E3D0((s32)mtx, (s32)mtx, s);
     id = ((u32 *)p)[1];
-    ((T_SRTDraw_80050C8C_f20 *)arg0->f20)->f74(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
+    arg0->f20->f74(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
 }
 
 static inline f32 ReadSwapF32(f32 *p) {

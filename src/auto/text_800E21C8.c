@@ -23,11 +23,11 @@ void fn_800E1EC4(void *arg0);
 
 void fn_800E2080(void *arg0);
 
-void fn_800E21C8(void *arg0) {
+void fn_800E21C8(S800E1CC0 *arg0) {
  s32 fn_800193A4(); s32 fn_80019FEC();
  void fn_800E1EC4(void *); void fn_800E2080(void *);
  if(fn_80019FEC()!=0 || fn_800193A4()!=0) return;
- if(((S800E1CC0 *)arg0)->f0<5) fn_800E1D9C(arg0);
+ if(arg0->f0<5) fn_800E1D9C(arg0);
  else {fn_800E1EC4(arg0); fn_800E2080(arg0);}
 }
 
@@ -47,11 +47,11 @@ void fn_800E2234(void) {
 }
 
 void fn_800E2274(void) {
-    void fn_800E21C8(void *);
+    void fn_800E21C8(S800E1CC0 *);
     extern s32 *lbl_8056FEF0;
 
     if (lbl_8056FEF0 != NULL) {
-        fn_800E21C8(lbl_8056FEF0);
+        fn_800E21C8((S800E1CC0 *)lbl_8056FEF0);
     }
 }
 
