@@ -34,7 +34,6 @@ typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_fn_801AF724_q T_fn_801AF724_q;
 typedef struct T_fn_801AF86C_p T_fn_801AF86C_p;
-typedef struct T_fn_801AF86C_q T_fn_801AF86C_q;
 typedef struct T_fn_801AFD10_temp_r30 T_fn_801AFD10_temp_r30;
 typedef struct T_fn_801AFD10_temp_r29 T_fn_801AFD10_temp_r29;
 typedef struct T_fn_801B05AC_selected T_fn_801B05AC_selected;
@@ -108,12 +107,6 @@ struct T_fn_801AF724_q { T_fn_801AF724_q_MEMBERS };
     u32 f18; \
     struct T_fn_801AF86C_p *f1C;
 struct T_fn_801AF86C_p { T_fn_801AF86C_p_MEMBERS };
-#define T_fn_801AF86C_q_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0xC]; \
-    u32 fA4;
-struct T_fn_801AF86C_q { T_fn_801AF86C_q_MEMBERS };
 typedef struct T_fn_801AFA4C_actor {
     u8 p0[0x6E];
     s16 f6E;
@@ -196,7 +189,7 @@ s32 fn_801C128C(void *);
 
 f32 fn_80381560(s32);
 
-static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
+static inline BOOL Actor_IsOne(S801A54EC *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
 
 s32 fn_8019F8C0(void *);
 
@@ -307,7 +300,7 @@ void *fn_801AF86C(S801AF86C *arg0, s32 arg1, s32 arg2, f32 farg0) {
     extern T_lbl_8056FF68 *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     T_fn_801AF86C_p *p;
-    T_fn_801AF86C_q *q;
+    T_fn_801AF724_q *q;
 
     p = (T_fn_801AF86C_p *)fn_8000D760(0x20);
     if (p != NULL) {
@@ -318,14 +311,14 @@ void *fn_801AF86C(S801AF86C *arg0, s32 arg1, s32 arg2, f32 farg0) {
         p->f14 = 0.0f;
         p->f18 = 0;
         p->f8 = 0;
-        q = (T_fn_801AF86C_q *)fn_8019F284((u8 *)&lbl_8056FFBC->f64, arg1);
+        q = (T_fn_801AF724_q *)fn_8019F284((u8 *)&lbl_8056FFBC->f64, arg1);
         if (q != NULL) {
             p->f8 = q->f94;
         }
         p->f18 |= 4;
         p->f1C = arg0->f88;
         arg0->f88 = p;
-        q = (T_fn_801AF86C_q *)fn_8019F284((u8 *)&lbl_8056FFBC->f64, arg2);
+        q = (T_fn_801AF724_q *)fn_8019F284((u8 *)&lbl_8056FFBC->f64, arg2);
         q->fA4 |= 0x8000;
         if (lbl_8056FF6C == 0) {
             lbl_8056FF68->f2AC = arg1;
@@ -811,6 +804,7 @@ typedef struct T_fn_801B05AC_f48 {
     void* f8;
 } T_fn_801B05AC_f48;
 void fn_801B05AC(Obj80406FD8 *arg0) {
+    StateHolder *self = (StateHolder *)arg0;
 s32 fn_801CC084(s32); void fn_8016FB80(s32);void fn_8016F954(s32);
 void fn_8019C7D0(void*,s32,s32);M2C_UNK fn_8000CD34(s32,s32,s32);
 s32 fn_801C11E8(void*);void fn_801B6AAC(void*);void fn_801B6AB8(void*);
@@ -827,7 +821,7 @@ Variant b,a;
 u32 offset,count;
 s32 pass;
 u32 i;
-void *actor; T_lbl_8056FFBC_f50 *stage; Obj80406E20 *other; T_fn_801B05AC_released *released; void *cam;
+S801A54EC *actor; T_lbl_8056FFBC_f50 *stage; Obj80406E20 *other; T_fn_801B05AC_released *released; void *cam;
 T_fn_801B05AC_selected *selected;
 s32 ok,id,amount,value,actorId,nextState,lookupId;
 BOOL busy,busy2;
@@ -848,8 +842,8 @@ arg0->f48_actor->f8=0;
 count=((u32)(arg0->f48_actor)->f350);
 for(pass=0;pass<7;pass++){
 for(i=0,offset=0;i<count;offset+=4,i++){
-actor=((T_fn_801B05AC_offset *)((u8*)arg0->f48_actor+offset))->f1C4;
-if(((S801A54EC *)actor)->fA4&0x8000){
+actor=(S801A54EC *)(((T_fn_801B05AC_offset *)((u8*)arg0->f48_actor+offset))->f1C4);
+if(actor->fA4&0x8000){
 ok=0;
 if(pass==0)goto type0; /* goto ladder: a switch compiles to a different compare sequence */
 if(pass==1)goto type1;
@@ -859,21 +853,21 @@ if(pass==4)goto type4;
 if(pass==5)goto type5;
 if(pass==6)goto type6;
 goto selected_type;
-type0:ok=((S801A54EC *)actor)->f94>=2&&((S801A54EC *)actor)->f94<8;
+type0:ok=actor->f94>=2&&actor->f94<8;
 goto selected_type;
-type1:ok=((S801A54EC *)actor)->f94==1;
+type1:ok=actor->f94==1;
 goto selected_type;
-type2:ok=fn_801CC084(((S801A54EC *)actor)->f94)==7;
+type2:ok=fn_801CC084(actor->f94)==7;
 goto selected_type;
-type3:ok=fn_801CC084(((S801A54EC *)actor)->f94)==3;
+type3:ok=fn_801CC084(actor->f94)==3;
 goto selected_type;
-type4:ok=fn_801CC084(((S801A54EC *)actor)->f94)==1||fn_801CC084(((S801A54EC *)actor)->f94)==2;
+type4:ok=fn_801CC084(actor->f94)==1||fn_801CC084(actor->f94)==2;
 goto selected_type;
-type5:ok=fn_801CC084(((S801A54EC *)actor)->f94)==4;
+type5:ok=fn_801CC084(actor->f94)==4;
 goto selected_type;
-type6:ok=fn_801CC084(((S801A54EC *)actor)->f94)==5;goto selected_type;
+type6:ok=fn_801CC084(actor->f94)==5;goto selected_type;
 selected_type:;
-if(ok){((T_fn_801B05AC_f48 *)arg0->f48_actor)->f8=actor;arg0->f68=((S801A54EC *)actor)->f90;((S801A54EC *)actor)->fA4&=~0x8000;break;}
+if(ok){((T_fn_801B05AC_f48 *)arg0->f48_actor)->f8=actor;arg0->f68=actor->f90;actor->fA4&=~0x8000;break;}
 }}
 loopHolder=arg0->f48_actor;if(((void*)loopHolder->f8))break;
 }
@@ -883,28 +877,28 @@ if(other&&lbl_8056FF68->f8!=((u32)other->f454))fn_8019C7D0(lbl_8056FF88,other->f
 fn_8016FB80(1);
 other=arg0->f48_actor;
 if(((void*)other->f4)&&lbl_8056FF68->f3C==5&&(other->f2F5C||other->f2F60))fn_8000CD34(0x1B,0,0);
-arg0->f70=8;((StateHolder*)arg0)->state.m8019A3D0(15);break;
+arg0->f70=8;self->state.m8019A3D0(15);break;
 }
 arg0->f70++;
 case 2:
-actor=((void*)(arg0->f48_actor)->f8);stage=lbl_8056FFBC->f50;
-if(!(((S801A54EC *)actor)->fAC&0x40)){id=fn_801C11E8(actor);if(id){fn_801B6AAC((void*)id);fn_801B6AB8((void*)id);}}
+actor=(S801A54EC *)(((void*)(arg0->f48_actor)->f8));stage=lbl_8056FFBC->f50;
+if(!(actor->fAC&0x40)){id=fn_801C11E8(actor);if(id){fn_801B6AAC((void*)id);fn_801B6AB8((void*)id);}}
 other=(Obj80406E20 *)fn_8019F2E8((u8*)&lbl_8056FFBC->f64,lbl_8056FF68->f284,0);
 selected=(T_fn_801B05AC_selected *)fn_8019F2E8((u8*)&lbl_8056FFBC->f64,lbl_8056FF68->f288,0);
-if(actor==other||actor==selected){zero=0.0f;((S801A54EC *)actor)->f3D8=zero;((S801A54EC *)actor)->f3DC=zero;}
-if(!(((S801A54EC *)actor)->fAC&4)&&(((S801A54EC *)actor)->f3D8<0.0f||(0.0f==((S801A54EC *)actor)->f3D8&&((S801A54EC *)actor)->f3DC<0.0f))){
-ok=1;if(((S801A54EC *)actor)->f6C!=0&&-((S801A54EC *)actor)->f3D8>stage->fA8*fn_80381560(((S801A54EC *)actor)->f6C))ok=0;
-if(ok)selected=(T_fn_801B05AC_selected *)((u8*)((S801A54EC *)actor)->f238+0x58C);else selected=(T_fn_801B05AC_selected *)((u8*)((S801A54EC *)actor)->f238+0x594);
+if((void *)actor==other||(void *)actor==selected){zero=0.0f;actor->f3D8=zero;actor->f3DC=zero;}
+if(!(actor->fAC&4)&&(actor->f3D8<0.0f||(0.0f==actor->f3D8&&actor->f3DC<0.0f))){
+ok=1;if(actor->f6C!=0&&-actor->f3D8>stage->fA8*fn_80381560(actor->f6C))ok=0;
+if(ok)selected=(T_fn_801B05AC_selected *)((u8*)actor->f238+0x58C);else selected=(T_fn_801B05AC_selected *)((u8*)actor->f238+0x594);
 fn_801A2CF0(lbl_8056FF88?lbl_8056FF88->fA8:0,selected->f0,0,selected->f4);
 }
 fn_801C0774((Obj80406E20V*)actor);
-if(((S801A54EC *)actor)->fAC&0x40)goto state6;
-((StateHolder*)arg0)->state.m8019A3D0(20);
-if(lbl_8056FF68->f8!=((S801A54EC *)actor)->f454){
-fn_8019C7D0(lbl_8056FF88,((s32)((S801A54EC *)actor)->f454),0);
+if(actor->fAC&0x40)goto state6;
+self->state.m8019A3D0(20);
+if(lbl_8056FF68->f8!=actor->f454){
+fn_8019C7D0(lbl_8056FF88,((s32)actor->f454),0);
 ok=Actor_IsOne(actor);if(ok&&lbl_8056FF30)lbl_8056FF30->f70=0;
 }
-fn_8016FB80(2);fn_8016F954(((S801A54EC *)actor)->f90);
+fn_8016FB80(2);fn_8016F954(actor->f90);
 nextState=arg0->f70;arg0->f5C=0.0f;arg0->f70=nextState+1;
 case 3:
 waitHolder=arg0->f48_actor;timeState=lbl_8056FFC8;actorWait=(S801A54EC *)(((void*)waitHolder->f8));
@@ -918,7 +912,7 @@ actorWait=(S801A54EC *)(((void*)(arg0->f48_actor)->f8));
 if(actorWait->f464&&!fn_801B69D8(actorWait->f464))break;
 fn_801C123C(actorWait);
 actorId=actorWait->f90;if(!lbl_8056FF6C)lbl_8056FF68->f2A4=actorId;
-((StateHolder*)arg0)->state.m8019A3D0(21);
+self->state.m8019A3D0(21);
 if(actorWait->f6E>0){arg0->f70=1;break;}
 arg0->f70++;
 case 5:
@@ -950,7 +944,7 @@ arg0->f70=1;break;
 case 8:
 busy2=0;manager2=lbl_8056FFBC;if(manager2->f4||manager2->f8)busy2=1;if(busy2)break;
 fn_801C319C(arg0);if(!((void*)(arg0->f48_actor)->f4))fn_801C3378(arg0);
-other=arg0->f48_actor;remaining=((u32)other->f1C0);entries=(void**)((u8*)other+0x34);
+other=arg0->f48_actor;remaining=((u32)other->f1C0);entries=(void* *)&other->f34;
 for(i=0;i<remaining;i++,entries++){entry=(T_fn_801B05AC_entry *)(*entries);if(entry){entry->f4C0=-1;entry->f4C4=0;}}
 arg0->f70=0;arg0->f48_actor->f2F5C=0;arg0->f48_actor->f2F60=0;
 lookupId=lbl_8056FF68->f284;if(lookupId){other=(Obj80406E20 *)fn_8019F2E8((u8*)&lbl_8056FFBC->f64,lookupId,0);if(other)fn_801BD2D4(other);}

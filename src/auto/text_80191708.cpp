@@ -20,11 +20,12 @@ typedef struct S_Actor_MotionRes_80191708 { S_Actor_MotionRes_80191708_MEMBERS }
 #define S_StageHasPending193BB0_80191708_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
-    s32 f8;
+    s32 f8; \
+    u8 pC[0x40]; \
+    s32 f4C;
 typedef struct S_StageHasPending193BB0_80191708 { S_StageHasPending193BB0_80191708_MEMBERS } S_StageHasPending193BB0_80191708;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
-typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct T_Actor_MotionRes_entry T_Actor_MotionRes_entry;
 typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
@@ -38,10 +39,6 @@ typedef struct T_fn_80191A08_end T_fn_80191A08_end;
     u8 p8[0x94]; \
     void *f9C;
 struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    u8 p0[0x4C]; \
-    s32 f4C;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
 #define T_lbl_8056FF94_MEMBERS \
     u8 p0[0x10]; \
     void *f10; \
@@ -93,13 +90,13 @@ void fn_801B3040(void *, s32, s32);
 
 void *fn_8000D760(s32);
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
-static inline s32 StageHasPending193BB0(void *stage) {
+static inline s32 StageHasPending193BB0(S_StageHasPending193BB0_80191708 *stage) {
     s32 active=0;
-    if(((S_StageHasPending193BB0_80191708 *)stage)->f4!=0 || ((S_StageHasPending193BB0_80191708 *)stage)->f8!=0)active=1;
+    if(stage->f4!=0 || stage->f8!=0)active=1;
     return active;
 }
 
-extern void *lbl_8056FFBC;
+extern S_StageHasPending193BB0_80191708 *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
 
@@ -114,7 +111,7 @@ void OSSleepTicks(s64);
 s32 fn_801BA994(void *,s32);
 void *fn_8001787C(s32);
 
-static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
+static inline BOOL Actor_IsOne(Obj80406808 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
 
 s32 fn_801B2D10(void *, s32);
 
@@ -279,12 +276,12 @@ void fn_801919D8(Obj804056D0 *arg0) {
 }
 
 typedef struct T_fn_80191A08_p {
-    u8 pad0[0x3C];
-    void* f3C;
-    u8 pad40[0x420];
-    void* f460;
-    u8 pad464[0x4];
-    void* f468;
+    u8 p0[0x3C];
+    struct Obj803EC830 *f3C;
+    u8 p40[0x420];
+    void *f460;
+    u8 p464[0x4];
+    void *f468;
 } T_fn_80191A08_p;
 
 typedef struct T_fn_80191A08_NULL {
@@ -340,7 +337,7 @@ case 0:
 if(!Actor_MotionRes((S_Actor_MotionRes_80191708 *)arg0->f4C, 6))fn_801C0CC0(arg0->f4C);
 if(!(lbl_8056FF88->f4&0x20000000))return;
 fn_800A6B68(&a,1,5);if(a.type==0)value=a.value.i;else if(a.type==1)value=(s32)a.value.f;else value=0;if(&a.obj!=NULL){obj=(T_fn_80191A08_obj *)a.obj;if(obj && --obj->f8==0)fn_8037D0E8(obj,0);}
-if(value!=1 && !((T_lbl_8056FFBC *)lbl_8056FFBC)->f4C)return;
+if(value!=1 && !lbl_8056FFBC->f4C)return;
 LoaderSetState191A08((StateHolder *)arg0,0x3D);
 arg0->f60++;
 case 1:
@@ -356,7 +353,7 @@ id=fn_800116AC();fn_801CCE20(arg0->f64,id,0);
 arg0->f60++;
 case 2:
 p=(S801B3040 *)arg0->f64;if(((u32)p->f4)&0x80000000)return;
-arg0->f68=(Obj803EC830 *)((T_fn_80191A08_p *)p)->f3C;
+arg0->f68=((T_fn_80191A08_p *)p)->f3C;
 arg0->f60++;
 case 3:
 arg0->f60++;
@@ -379,7 +376,7 @@ if(!(arg0->f4C->fAC&0x20) && fn_800BE474(arg0->f68,4)) {
 p=(S801B3040 *)arg0->f4C;end=((T_fn_80191A08_p *)p)->f460;
 if(end && (p->f54&1)) {
 if(!fn_801BA7E0(end,fn_800BE474(arg0->f68,4)))return;
-((T_fn_80191A08_end *)(void *)((Obj80406E20 *)arg0->f4C)->f460)->f4|=1;
+((T_fn_80191A08_end *)((Obj80406E20 *)arg0->f4C)->f460)->f4|=1;
 }}
 arg0->f60++;
 case 6:
@@ -436,7 +433,7 @@ q=Actor_SubResource((S_Actor_MotionRes_80191708 *)arg0->f4C, 0x37);
 if(q) {p=(S801B3040 *)fn_801B3700(arg0->f4C,q,0x29CC,0);if(p)fn_801B3040(p,arg0->f4C->f90,-1);}
 }
 if(fn_801C128C(arg0->f4C)){
-p=(S801B3040 *)((void *)((Obj80406E20 *)arg0->f4C)->f468);
+p=(S801B3040 *)((Obj80406E20 *)arg0->f4C)->f468;
 if(p){fn_801C6608(p);arg0->f60++;break;}
 }
 p=(S801B3040 *)arg0->f4C;

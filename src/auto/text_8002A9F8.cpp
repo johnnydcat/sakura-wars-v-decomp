@@ -7,18 +7,18 @@ extern "C" {
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_8002AC40_0 { u8 p0[0x30]; f32 f30; } Vfn_8002AC40_0;
 /* Obj803E5520: vtable lbl_803E5520 (auto/text_8002A9F8.c); ctor/dtor fn_8002A9F8; alloc size 0x40 */
-#define Obj803E5520_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0xC]; \
-    s32 f14; \
-    u8 p18[0x14]; \
-    void *f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
+typedef struct Obj803E5520 {
+    u32 f0;
+    void *f4;
+    u8 p8[0xC];
+    s32 f14;
+    u8 p18[0x14];
+    struct Obj803E5520_f2C *f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
     f32 f3C;
-typedef struct Obj803E5520 { Obj803E5520_MEMBERS } Obj803E5520;
+} Obj803E5520;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5520_f2C Obj803E5520_f2C;
 typedef struct T_fn_8002AB14_sp8 T_fn_8002AB14_sp8;
@@ -75,11 +75,12 @@ void fn_80022D80(void);
 #pragma push
 
 M2C_UNK fn_8002A9F8(Obj803E5520 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    Obj803E5180V *self = (Obj803E5180V *)arg0;
 
     fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E5520;
     arg0->f14 |= 0x40;
-    ((Obj803E5180V *) arg0)->m80021C54();
+    self->m80021C54();
     return (M2C_UNK) arg0;
 }
 #pragma pop
@@ -99,11 +100,11 @@ void *fn_8002AA54(void *arg0, s32 arg1) {
 
 void fn_8002AAAC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8002A9F8(Obj803E5520 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E5520 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x40);
+    ptr = (Obj803E5520 *)fn_8001BB14(0x40);
     if (ptr != NULL) {
-        fn_8002A9F8((Obj803E5520 *)ptr, arg0, arg1, arg2);
+        fn_8002A9F8(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -122,12 +123,12 @@ b=fn_8001BAA0(1);
 c=fn_8001BAA0(2);
 if (a==0 || b==0) return;
 ctx=lbl_805709A0;
-sp8[0]=(s32)ABDA_SWAP32(((Obj803E5520_f2C *)arg0->f2C)->f0);
+sp8[0]=(s32)ABDA_SWAP32(arg0->f2C->f0);
 ((T_fn_8002AB14_sp8 *)sp8)->f4=arg0->f30;
 ((T_fn_8002AB14_sp8 *)sp8)->f8=arg0->f34;
 ((T_fn_8002AB14_sp8 *)sp8)->fC=arg0->f38;
 ((T_fn_8002AB14_sp8 *)sp8)->f10=arg0->f3C;
-if (ABDA_SWAP32(((Obj803E5520_f2C *)arg0->f2C)->f4)!=0 && !(arg0->f0&1)) {
+if (ABDA_SWAP32(arg0->f2C->f4)!=0 && !(arg0->f0&1)) {
 sp8[5]=1;
 } else {
 sp8[5]=0;

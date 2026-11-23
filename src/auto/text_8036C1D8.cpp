@@ -7,10 +7,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S8036C6AC: first parameter of fn_8036C6AC; merged: S8036C778, S8036C820 */
-#define S8036C6AC_MEMBERS \
-    u8 p0[0x14]; \
-    s32 f14;
-typedef struct S8036C6AC { S8036C6AC_MEMBERS } S8036C6AC;
 /* S8036C840: first parameter of fn_8036C840 */
 #define S8036C840_MEMBERS \
     u8 p0[0x1C]; \
@@ -32,25 +28,13 @@ typedef struct S8036CDEC { S8036CDEC_MEMBERS } S8036CDEC;
     Obj803DF4E0_MEMBERS
 typedef struct Obj80439260 { Obj80439260_MEMBERS } Obj80439260;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80439270_f3C Obj80439270_f3C;
-typedef struct T_fn_8036C5EC_arg1 T_fn_8036C5EC_arg1;
 typedef struct T_fn_8036C6AC_arg1 T_fn_8036C6AC_arg1;
 typedef struct T_fn_8036C778_p T_fn_8036C778_p;
 typedef struct T_fn_8036C840_p T_fn_8036C840_p;
 typedef struct T_fn_8036C9D0_arg1 T_fn_8036C9D0_arg1;
 typedef struct T_fn_8036CB48_arg0 T_fn_8036CB48_arg0;
 typedef struct T_fn_8036CB48_arg0_f1C T_fn_8036CB48_arg0_f1C;
-#define Obj80439270_f3C_MEMBERS \
-    u8 p0[0x20]; \
-    s32 f20;
-struct Obj80439270_f3C { Obj80439270_f3C_MEMBERS };
-#define T_fn_8036C5EC_arg1_MEMBERS \
-    u8 p0[0x14]; \
-    struct T_fn_8036C5EC_arg1 *f14; \
-    struct T_fn_8036C5EC_arg1 *f18; \
-    u8 p1C[0xC]; \
-    s32 f28;
-struct T_fn_8036C5EC_arg1 { T_fn_8036C5EC_arg1_MEMBERS };
+typedef struct T8036C5EC_arg1 { u8 p0[0x14]; union { void *f14; struct T8036C5EC_arg1 *f14_1; }; union { void *f18; struct T8036C5EC_arg1 *f18_1; }; u8 p1C[0xC]; s32 f28; } T8036C5EC_arg1;
 #define T_fn_8036C6AC_arg1_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -69,7 +53,7 @@ struct T_fn_8036C778_p { T_fn_8036C778_p_MEMBERS };
 struct T_fn_8036C840_p { T_fn_8036C840_p_MEMBERS };
 #define T_fn_8036C9D0_arg1_MEMBERS \
     u8 p0[0x3C]; \
-    struct Obj80439270_f3C *f3C;
+    struct TimedList *f3C;
 struct T_fn_8036C9D0_arg1 { T_fn_8036C9D0_arg1_MEMBERS };
 #define T_fn_8036CB48_arg0_MEMBERS \
     u8 p0[0x4]; \
@@ -84,45 +68,15 @@ struct T_fn_8036CB48_arg0 { T_fn_8036CB48_arg0_MEMBERS };
     struct T_fn_8036CB48_arg0 *f18;
 struct T_fn_8036CB48_arg0_f1C { T_fn_8036CB48_arg0_f1C_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8036C5EC_arg1_2 T_fn_8036C5EC_arg1_2;
 typedef struct T_fn_8036CB48_arg1 T_fn_8036CB48_arg1;
-#define T_fn_8036C5EC_arg1_2_MEMBERS \
-    u8 p0[0x14]; \
-    struct T_fn_8036C5EC_arg1_2 *f14; \
-    struct T_fn_8036C5EC_arg1_2 *f18;
-struct T_fn_8036C5EC_arg1_2 { T_fn_8036C5EC_arg1_2_MEMBERS };
 #define T_fn_8036CB48_arg1_MEMBERS \
     u8 p0[0x18]; \
     void *f18;
 struct T_fn_8036CB48_arg1 { T_fn_8036CB48_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8036C5EC_arg1_3 T_fn_8036C5EC_arg1_3;
-#define T_fn_8036C5EC_arg1_3_MEMBERS \
-    u8 p0[0x14]; \
-    struct T_fn_8036C5EC_arg1_3 *f14; \
-    struct T_fn_8036C5EC_arg1_3 *f18;
-struct T_fn_8036C5EC_arg1_3 { T_fn_8036C5EC_arg1_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8036C5EC_arg1_4 T_fn_8036C5EC_arg1_4;
-#define T_fn_8036C5EC_arg1_4_MEMBERS \
-    u8 p0[0x14]; \
-    struct T_fn_8036C5EC_arg1_4 *f14; \
-    struct T_fn_8036C5EC_arg1_4 *f18;
-struct T_fn_8036C5EC_arg1_4 { T_fn_8036C5EC_arg1_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8036C5EC_arg1_5 T_fn_8036C5EC_arg1_5;
-#define T_fn_8036C5EC_arg1_5_MEMBERS \
-    u8 p0[0x14]; \
-    struct T_fn_8036C5EC_arg1_5 *f14; \
-    struct T_fn_8036C5EC_arg1_5 *f18;
-struct T_fn_8036C5EC_arg1_5 { T_fn_8036C5EC_arg1_5_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8036C5EC_arg1_6 T_fn_8036C5EC_arg1_6;
-#define T_fn_8036C5EC_arg1_6_MEMBERS \
-    u8 p0[0x14]; \
-    struct T_fn_8036C5EC_arg1_6 *f14; \
-    struct T_fn_8036C5EC_arg1_6 *f18;
-struct T_fn_8036C5EC_arg1_6 { T_fn_8036C5EC_arg1_6_MEMBERS };
 
 extern void fn_8035DF6C();
 extern void fn_8035DF74();
@@ -199,9 +153,12 @@ struct TimedNode : DelObj10 {
     s32 timer;
 };
 struct TimedList {
-    u8 pad0[0x1C];
+    u8 p0[0x14];
+    s32 f14;
+    u8 p18[0x4];
     TimedNode *head;
-    u8 pad20[8];
+    s32 f20;
+    u8 p24[0x4];
     s64 count;
 };
 
@@ -209,23 +166,18 @@ void *fn_8000D760(s32);
 
 M2C_UNK fn_8000D810(void *);
 
-typedef struct T8036C5EC_arg1 {
-    u8 p0[0x14];
-    void *f14;
-    void *f18;
-} T8036C5EC_arg1;
 typedef struct T8036C5EC_next {
     u8 p0[0x14];
     void *f14;
 } T8036C5EC_next;
 s32 fn_8036C1D8(void) {
-    extern void *lbl_805709F0;
+    extern TimedList *lbl_805709F0;
     lbl_805709F0 = 0;
     return 1;
 }
 
 s32 fn_8036C1E8(void) {
-    extern void *lbl_805709F0;
+    extern TimedList *lbl_805709F0;
     M2C_UNK fn_8036A57C(s32, s32);
 
     if (lbl_805709F0 != NULL) {
@@ -236,21 +188,21 @@ s32 fn_8036C1E8(void) {
 }
 
 s32 fn_8036C228(s32 arg0) {
-    extern void *lbl_805709F0;
+    extern TimedList *lbl_805709F0;
     void *fn_8000D760(s32);
     M2C_UNK fn_8036A57C(s32, s32);
     void *fn_8036C3C8(Obj80439260 *, s32);
-    void *var_r3;
+    Obj80439260 *var_r3;
 
     if (lbl_805709F0 != NULL) {
         fn_8036A57C(3, 0x12);
         return 0;
     }
-    var_r3 = fn_8000D760(0x30);
+    var_r3 = (Obj80439260 *)(fn_8000D760(0x30));
     if (var_r3 != NULL) {
-        var_r3 = fn_8036C3C8((Obj80439260 *)var_r3, arg0);
+        var_r3 = (Obj80439260 *)(fn_8036C3C8(var_r3, arg0));
     }
-    lbl_805709F0 = var_r3;
+    lbl_805709F0 = (TimedList *)var_r3;
     if (var_r3 != NULL) {
         return 1;
     }
@@ -259,13 +211,13 @@ s32 fn_8036C228(s32 arg0) {
 }
 
 s32 fn_8036C2AC(void) {
-    extern void *lbl_805709F0;
+    extern TimedList *lbl_805709F0;
     s32 var_r31;
 
     var_r31 = 0;
     if (lbl_805709F0 != NULL) {
         delete (DelObj10 *)lbl_805709F0;
-        lbl_805709F0 = NULL;
+        lbl_805709F0 = (TimedList *)NULL;
         var_r31 = 1;
     } else {
         fn_8036A57C(3, 0x13);
@@ -274,15 +226,15 @@ s32 fn_8036C2AC(void) {
 }
 
 s32 fn_8036C318(void) {
-    extern void *lbl_805709F0;
-    void fn_8036C51C(void *);
+    extern TimedList *lbl_805709F0;
+    void fn_8036C51C(TimedList *);
     s32 var_r0;
 
     var_r0 = 0;
     if (lbl_805709F0 != NULL) {
         fn_8036C51C(lbl_805709F0);
-        if (((Obj80439270_f3C *)lbl_805709F0)->f20 != 0) {
-            ((Obj80439270_f3C *)lbl_805709F0)->f20 = 0;
+        if (lbl_805709F0->f20 != 0) {
+            lbl_805709F0->f20 = 0;
         }
         var_r0 = 1;
     }
@@ -290,7 +242,7 @@ s32 fn_8036C318(void) {
 }
 
 s32 fn_8036C368(void) {
-    extern void *lbl_805709F0;
+    extern TimedList *lbl_805709F0;
     s32 fn_8036C840(S8036C840 *);
     s32 var_r0;
 
@@ -302,14 +254,14 @@ s32 fn_8036C368(void) {
 }
 
 s32 fn_8036C3A0(void) {
-    extern void *lbl_805709F0;
-    return ((S8036C6AC *)lbl_805709F0)->f14;
+    extern TimedList *lbl_805709F0;
+    return lbl_805709F0->f14;
 }
 
 void fn_8036C3AC(void) {
-    extern void *lbl_805709F0;
+    extern TimedList *lbl_805709F0;
     if (lbl_805709F0 != NULL) {
-        ((Obj80439270_f3C *)lbl_805709F0)->f20 = 1;
+        lbl_805709F0->f20 = 1;
     }
 }
 
@@ -318,7 +270,7 @@ void fn_8036C3C4(void) {
 }
 
 extern void * lbl_80439260[];
-void fn_8036C51C(void *);
+void fn_8036C51C(TimedList *);
 s32 fn_8036C840(S8036C840 *);
 void * fn_8036C3C8(Obj80439260 *arg0, s32 arg1);
 
@@ -342,6 +294,7 @@ typedef struct Obj80439260_8036C1D8 {
     s64 f28;
 } Obj80439260_8036C1D8;
 void *fn_8036C40C(Obj80439260 *arg0,s32 arg1){
+    Obj80439260_8036C1D8 *self = (Obj80439260_8036C1D8 *)arg0;
 extern void * lbl_80439260[];
 extern u8 lbl_803DF4E0[];
 TimedNode *node,*next;
@@ -352,18 +305,18 @@ node=(TimedNode*)arg0->f1C;
 while(node){
 next=node->next;
 delete node;
-((Obj80439260_8036C1D8 *)arg0)->f28--;
+self->f28--;
 node=next;
 }
 arg0->f1C = (s32)0;
-if((s32)arg0->f18 || ((Obj80439260_8036C1D8 *)arg0)->f28!=0)fn_8036A57C(3,0x14);
+if((s32)arg0->f18 || self->f28!=0)fn_8036A57C(3,0x14);
 if(arg0){arg0->f10=lbl_803DF4E0;arg0->f0=0x44414544;}
 if(arg1>0)fn_8000D810(arg0);
 }
 return arg0;
 }
-void fn_8036C51C(void *arg0) {
-    TimedList *list = (TimedList *) arg0;
+void fn_8036C51C(TimedList *arg0) {
+    TimedList *list = arg0;
     TimedNode *node = list->head;
     TimedNode *next;
 
@@ -386,9 +339,10 @@ void fn_8036C51C(void *arg0) {
 }
 
 void fn_8036C5EC(Obj80439260 *arg0, T8036C5EC_arg1 *arg1) {
+    Obj80439260_8036C1D8 *self = (Obj80439260_8036C1D8 *)arg0;
     T8036C5EC_next *next;
 
-    if (((T_fn_8036C5EC_arg1 *)arg1)->f28 == 0) {
+    if (arg1->f28 == 0) {
         arg1->f14 = NULL;
         next = (T8036C5EC_next *)arg0->f18;
         arg1->f18 = next;
@@ -396,8 +350,8 @@ void fn_8036C5EC(Obj80439260 *arg0, T8036C5EC_arg1 *arg1) {
             next->f14 = arg1;
         }
         arg0->f18 = arg1;
-        ((T_fn_8036C5EC_arg1 *)arg1)->f28 = 1;
-        ((Obj80439260_8036C1D8 *)arg0)->f28 += 1;
+        arg1->f28 = 1;
+        self->f28 += 1;
     }
 }
 
@@ -424,7 +378,7 @@ void fn_8036C640(ListOwner *owner, ListNode *node) {
     }
 }
 
-void *fn_8036C6AC(S8036C6AC *arg0, T_fn_8036C6AC_arg1 *arg1) {
+void *fn_8036C6AC(TimedList *arg0, T_fn_8036C6AC_arg1 *arg1) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
     void *fn_8037CF7C(s32, s32);
     M2C_UNK fn_8037EDD0(void *, void *, s32);
@@ -450,7 +404,7 @@ void *fn_8036C6AC(S8036C6AC *arg0, T_fn_8036C6AC_arg1 *arg1) {
     return p;
 }
 
-void *fn_8036C778(S8036C6AC *arg0, s32 arg1) {
+void *fn_8036C778(TimedList *arg0, s32 arg1) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
     void *fn_8037CF7C(s32, s32);
     M2C_UNK fn_8036A57C(s32, s32);
@@ -477,7 +431,7 @@ void *fn_8036C778(S8036C6AC *arg0, s32 arg1) {
     return p;
 }
 
-void fn_8036C820(S8036C6AC *arg0, s32 arg1) {
+void fn_8036C820(TimedList *arg0, s32 arg1) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     void fn_8037D0E8(s32, s32);
     s32 temp_r3;
@@ -506,17 +460,17 @@ extern void * lbl_80439270[];
 M2C_UNK fn_8035F2E4(void*,s32);
 s32 fn_80372408(void);
 void *fn_8036CB48(Obj80439290 *,T_fn_8036CB48_arg0_f1C *,s32,s32,s32);
-s32 resource;
+T_fn_8036CB48_arg0_f1C *resource;
 T_fn_8036CB48_arg0 *child;
 fn_8035F2E4(arg0,0);
 arg0->f10=lbl_80439270;
 arg0->f0=0x4C415048;
 arg0->f3C = (s32)0;
 if(arg0->f4&0x40000000)return arg0;
-resource=fn_80372408();
+resource=(T_fn_8036CB48_arg0_f1C *)fn_80372408();
 if(!resource){fn_8036A57C(3,0x36);arg0->f4|=0x40000000;return arg0;}
 child=(T_fn_8036CB48_arg0 *)fn_8000D760(0x54);
-if(child)child=(T_fn_8036CB48_arg0 *)fn_8036CB48((Obj80439290 *)child,(T_fn_8036CB48_arg0_f1C *)resource,arg1,arg2,arg3);
+if(child)child=(T_fn_8036CB48_arg0 *)fn_8036CB48((Obj80439290 *)child,resource,arg1,arg2,arg3);
 arg0->f3C = (s32)child;
 if(!child){fn_8036A57C(3,0x39);arg0->f4|=0x40000000;return arg0;}
 if(child->f4&0x40000000){
@@ -535,7 +489,7 @@ void *fn_8036C9D0(Obj80439270 *arg0, T_fn_8036C9D0_arg1 *arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
     M2C_UNK fn_8036A57C(s32, s32);
     extern void * lbl_80439270[];
-    Obj80439270_f3C *temp_r6;
+    TimedList *temp_r6;
 
     fn_8035F2E4(arg0, 0);
     arg0->f10 = lbl_80439270;
@@ -561,11 +515,11 @@ M2C_UNK fn_8035F3D4(void *, s32);
 
 void *fn_8036CA94(Obj80439270 *arg0, s32 arg1) {
     extern void * lbl_80439270[];
-    Obj80439270_f3C *ref;
+    TimedList *ref;
     s32 count;
 
     if (arg0 != NULL) {
-        ref = (Obj80439270_f3C *)arg0->f3C;
+        ref = (TimedList *)arg0->f3C;
         arg0->f10 = lbl_80439270;
         if (ref != NULL) {
             count = ref->f20 - 1;
@@ -735,6 +689,6 @@ void *lbl_80439290[4] = {
 };
 
 #pragma force_active on
-void *lbl_805709F0 = 0;  /* 0x805709F0 */
+TimedList *lbl_805709F0 = 0;  /* 0x805709F0 */
 
 } /* extern "C" */

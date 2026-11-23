@@ -2,17 +2,6 @@
 #include "common.h"
 #include "cls/S80145648.h"
 /* structs of this unit (struct conversion, hgen) */
-/* T_S_SelValue8013AC4C_801455D0_21C: what S_SelValue8013AC4C_801455D0.f21C points to (struct conversion, step 5) */
-#define T_S_SelValue8013AC4C_801455D0_21C_MEMBERS \
-    u8 p0[0x18]; \
-    void *f18; \
-    void *f1C;
-typedef struct T_S_SelValue8013AC4C_801455D0_21C { T_S_SelValue8013AC4C_801455D0_21C_MEMBERS } T_S_SelValue8013AC4C_801455D0_21C;
-/* S_SelValue8013AC4C_801455D0: first parameter of SelValue8013AC4C */
-#define S_SelValue8013AC4C_801455D0_MEMBERS \
-    u8 p0[0x21C]; \
-    struct T_S_SelValue8013AC4C_801455D0_21C *f21C;
-typedef struct S_SelValue8013AC4C_801455D0 { S_SelValue8013AC4C_801455D0_MEMBERS } S_SelValue8013AC4C_801455D0;
 /* S80145660: first parameter of fn_80145660 */
 #define S80145660_MEMBERS \
     struct T_fn_80145660_obj *f0; \
@@ -89,10 +78,11 @@ struct T_fn_80145AB0_obj { T_fn_80145AB0_obj_MEMBERS };
     u8 p0[0x4]; \
     struct T_fn_80145AF0_node *f4;
 struct T_fn_80145AF0_node { T_fn_80145AF0_node_MEMBERS };
-#define T_fn_80145AF0_found_MEMBERS \
-    u8 p0[0x45C]; \
+typedef struct T_fn_80145AF0_found {
+    u8 p0[0x244];
+    u8 f244[0x218];
     s32 f45C;
-struct T_fn_80145AF0_found { T_fn_80145AF0_found_MEMBERS };
+} T_fn_80145AF0_found;
 #define T_fn_80145B7C_node_MEMBERS \
     u8 p0[0x4]; \
     struct T_fn_80145B7C_node *f4;
@@ -128,7 +118,7 @@ void fn_801455D0(void **arg0) {
     M2C_UNK fn_8017515C(s32, void **);
     M2C_UNK fn_8037D388(s32, s32, M2C_UNK);
     extern s32 lbl_8056FF9C;
-    void *next;
+    T_fn_801455D0_e *next;
     T_fn_801455D0_e *e;
 
     e = *arg0;
@@ -223,7 +213,7 @@ void fn_80145804(S80145804 *arg0, T_fn_80145804_arg1 *arg1) {
  void *fn_8019F1A4(s32,s32); M2C_UNK fn_8037D388(s32,s32,M2C_UNK);
  extern s32 lbl_8056FF9C;
  extern s32 lbl_8056FFBC;
- T_fn_80145804_prev *node; T_fn_80145804_prev *prev=NULL; T_fn_80145660_found *obj; void *next; s32 empty; s32 type; u32 flags;
+ T_fn_80145804_prev *node; T_fn_80145804_prev *prev=NULL; T_fn_80145660_found *obj; T_fn_80145804_prev *next; s32 empty; s32 type; u32 flags;
  type=arg1->f84; node=*(void **)arg0;
  while(node && *(void **)node!=arg1) { prev=node; node=node->f4; }
  if(node) {
@@ -320,7 +310,7 @@ s32 fn_80145B7C(void *const *arg0, s32 arg1, s32 arg2, u32 arg3) {
                 found = fn_8019F1A4(lbl_8056FFBC + 0x64, obj->f82);
                 if (found != NULL && arg1 == found->f45C) {
                     fn_801C8D28(found);
-                    if (fn_803767F0((char *) found + 0x244, arg2) != 0) {
+                    if (fn_803767F0((char *)found->f244, arg2) != 0) {
                         return 1;
                     }
                 }

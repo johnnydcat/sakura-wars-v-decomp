@@ -26,7 +26,7 @@ typedef struct S80395B64_anim { S80395B64_anim_MEMBERS } S80395B64_anim;
     u32 f90; \
     s32 f94; \
     struct S80395B64_seq *f98; \
-    struct S80395B64_anim *f9C;
+    struct T_fn_80395B64_anim * f9C;
 typedef struct S80395B64_node { S80395B64_node_MEMBERS } S80395B64_node;
 /* S80395B64_p1: first parameter of pointer type inferred from use (tinf): fn_80395B64:arg1, fn_80396A64:arg1, pointer type inferred from use (tinf): fn_80396190:arg1, fn_80396A94:arg1 */
 #define S80395B64_p1_MEMBERS \
@@ -49,14 +49,7 @@ typedef struct S80395B64_p1 { S80395B64_p1_MEMBERS } S80395B64_p1;
     u8 p30[0xC]; \
     f32 f3C;
 typedef struct S80395B64_seq { S80395B64_seq_MEMBERS } S80395B64_seq;
-/* S80396190_node: pointer type inferred from use (tinf): fn_80396190:node */
-#define S80396190_node_MEMBERS \
-    u8 p0[0x90]; \
-    u32 f90; \
-    s32 f94; \
-    struct S80395B64_seq *f98; \
-    struct S80395B64_anim *f9C;
-typedef struct S80396190_node { S80396190_node_MEMBERS } S80396190_node;
+/* S80395B64_node: pointer type inferred from use (tinf): fn_80396190:node */
 /* S803967D4_p: first parameter of pointer type inferred from use (tinf): fn_803967D4:p, pointer type inferred from use (tinf): fn_803968D4:p */
 #define S803967D4_p_MEMBERS \
     u8 p0[0x8]; \
@@ -84,20 +77,12 @@ typedef struct S803969DC_p { S803969DC_p_MEMBERS } S803969DC_p;
 typedef struct S80396A64_p2 { S80396A64_p2_MEMBERS } S80396A64_p2;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_803967D4_entry T_fn_803967D4_entry;
-typedef struct T_fn_803968D4_entry T_fn_803968D4_entry;
 typedef struct T_fn_803969DC_entry T_fn_803969DC_entry;
 typedef struct T_fn_80395B64_anim T_fn_80395B64_anim;
-typedef struct T_fn_80395B64_seq T_fn_80395B64_seq;
-typedef struct T_fn_80396190_anim T_fn_80396190_anim;
-typedef struct T_fn_80396190_seq T_fn_80396190_seq;
 #define T_fn_803967D4_entry_MEMBERS \
     u8 p0[0x14]; \
     struct S803967D4_p *f14;
 struct T_fn_803967D4_entry { T_fn_803967D4_entry_MEMBERS };
-#define T_fn_803968D4_entry_MEMBERS \
-    u8 p0[0x14]; \
-    struct S803967D4_p *f14;
-struct T_fn_803968D4_entry { T_fn_803968D4_entry_MEMBERS };
 #define T_fn_803969DC_entry_MEMBERS \
     u8 p0[0x14]; \
     struct S803969DC_p *f14;
@@ -106,21 +91,6 @@ struct T_fn_803969DC_entry { T_fn_803969DC_entry_MEMBERS };
     u8 p0[0x14]; \
     u8 *f14;
 struct T_fn_80395B64_anim { T_fn_80395B64_anim_MEMBERS };
-#define T_fn_80395B64_seq_MEMBERS \
-    u8 p0[0x1C]; \
-    u16 f1C;
-struct T_fn_80395B64_seq { T_fn_80395B64_seq_MEMBERS };
-#define T_fn_80396190_anim_MEMBERS \
-    u8 p0[0x14]; \
-    u8 *f14;
-struct T_fn_80396190_anim { T_fn_80396190_anim_MEMBERS };
-#define T_fn_80396190_seq_MEMBERS \
-    u8 p0[0x1C]; \
-    u16 f1C; \
-    u16 f1E; \
-    u8 p20[0x1C]; \
-    f32 f3C;
-struct T_fn_80396190_seq { T_fn_80396190_seq_MEMBERS };
 
 /* .rodata 0x803DB588-0x803DB5C8 in ROM order */
 const s32 lbl_803DB588[4] = {0x0, 0x0, 0x1, 0x2};
@@ -146,7 +116,7 @@ void fn_80395B20(f32 *arg0, f32 *arg1);
 typedef union { u32 u; f32 f; } SwapWord5B64;
 static inline f32 SwapF32_5B64(f32 v) { SwapWord5B64 cv; f32 in; u32 out; in = v; out = __lwbrx(&in, 0); cv.u = out; return cv.f; }
 
-void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) { S80395B64_p1 *obj1 = (S80395B64_p1 *)arg1;
+void fn_80395B64(void *arg0, S80395B64_p1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) { S80395B64_p1 *obj1 = arg1;
     
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -213,7 +183,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         if (node->f94 != 0 || (flags & 0x04000000)) {
             continue;
         }
-        kw = *(u32 *)(((T_fn_80395B64_anim *)(u8 *)node->f9C)->f14 + ((T_fn_80395B64_seq *)(u8 *)node->f98)->f1C * 8);
+        kw = *(u32 *)(node->f9C->f14 + (node->f98)->f1C * 8);
         key = __lwbrx(&kw, 0);
         if (key != tex) {
             tex = key;
@@ -247,7 +217,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
                 fn_80392844((s32)arg0, v);
             }
         }
-        anim = (S80395B64_anim *)((u8 *)node->f9C);
+        anim = (S80395B64_anim *)node->f9C;
         vt[0].x = vt[1].x = (f32)-anim->f1C;
         vt[2].x = vt[3].x = (f32)anim->f18 - (f32)anim->f1C;
         vt[0].y = vt[2].y = (f32)-anim->f1E;
@@ -256,7 +226,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_80395B20((f32 *)&vt[1], (f32 *)node);
         fn_80395B20((f32 *)&vt[2], (f32 *)node);
         fn_80395B20((f32 *)&vt[3], (f32 *)node);
-        seq = (S80395B64_seq *)((u8 *)node->f98);
+        seq = node->f98;
         frame = anim->f14;
         uv = *(f32 **)(frame + seq->f1C * 8 + 4);
         r[0] = SwapF32_5B64(uv[0]);
@@ -288,7 +258,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             tmp = vt[0].v; vt[0].v = vt[1].v; vt[1].v = tmp;
             tmp = vt[2].v; vt[2].v = vt[3].v; vt[3].v = tmp;
         }
-        seq = (S80395B64_seq *)((u8 *)node->f98);
+        seq = node->f98;
         c = node->f90;
 #define MULC(m) (((((c & 0xFF) * ((m) & 0xFF) + 0xFF) >> 8) | ((((c >> 8) & 0xFF) * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00)) | (((((c >> 24) * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((((c >> 16) & 0xFF) * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFFFF0000)))
         color.value = seq->f20; vt[0].c = MULC(color.value);
@@ -300,7 +270,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     }
 }
 
-void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, f32 z) { S80395B64_p1 *obj1 = (S80395B64_p1 *)arg1;
+void fn_80396190(void *p0, S80395B64_p1 *arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, f32 z) { S80395B64_p1 *obj1 = arg1;
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
     f32 s[4];
@@ -312,7 +282,7 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
     f32 tmp;
     f32 blend;
     f32 *uv;
-    S80396190_node *node;
+    S80395B64_node *node;
     u32 flags;
     S80395B64_anim *anim;
     u32 cfg;
@@ -364,12 +334,12 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
     fn_80392858((s32)arg0, op);
     fn_80392844((s32)arg0, cull);
     for (; count > 0; arg4 += 2, count--) {
-        node = (S80396190_node *)(arg2 + *(s16 *)arg4 * 0xA0);
+        node = (S80395B64_node *)(arg2 + *(s16 *)arg4 * 0xA0);
         flags = arg3[*(s16 *)arg4];
         if (node->f94 != 0 || (flags & 0x04000000)) {
             continue;
         }
-        kw = *(u32 *)(((T_fn_80396190_anim *)(u8 *)node->f9C)->f14 + ((T_fn_80396190_seq *)(u8 *)node->f98)->f1C * 8);
+        kw = *(u32 *)(node->f9C->f14 + (node->f98)->f1C * 8);
         key = __lwbrx(&kw, 0);
         if (key != tex) {
             tex = key;
@@ -403,7 +373,7 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
                 fn_80392844((s32)arg0, v);
             }
         }
-        anim = (S80395B64_anim *)((u8 *)node->f9C);
+        anim = (S80395B64_anim *)node->f9C;
         vt[0].x = vt[1].x = (f32)-anim->f1C;
         vt[2].x = vt[3].x = (f32)anim->f18 - (f32)anim->f1C;
         vt[0].y = vt[2].y = (f32)-anim->f1E;
@@ -412,7 +382,7 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
         fn_80395B20((f32 *)&vt[1], (f32 *)node);
         fn_80395B20((f32 *)&vt[2], (f32 *)node);
         fn_80395B20((f32 *)&vt[3], (f32 *)node);
-        uv = *(f32 **)(anim->f14 + ((T_fn_80396190_seq *)(u8 *)node->f98)->f1C * 8 + 4);
+        uv = *(f32 **)(anim->f14 + (node->f98)->f1C * 8 + 4);
         r[0] = SwapF32_5B64(uv[0]);
         r[2] = SwapF32_5B64(uv[2]);
         r[1] = SwapF32_5B64(uv[1]);
@@ -423,12 +393,12 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
             vt[0].v = vt[2].v = r[1];
             vt[1].v = vt[3].v = r[3];
         } else {
-            uv = *(f32 **)(anim->f14 + ((T_fn_80396190_seq *)(u8 *)node->f98)->f1E * 8 + 4);
+            uv = *(f32 **)(anim->f14 + (node->f98)->f1E * 8 + 4);
             s[0] = SwapF32_5B64(uv[0]);
             s[2] = SwapF32_5B64(uv[2]);
             s[1] = SwapF32_5B64(uv[1]);
             s[3] = SwapF32_5B64(uv[3]);
-            blend = ((T_fn_80396190_seq *)(u8 *)node->f98)->f3C;
+            blend = (node->f98)->f3C;
             vt[0].u = vt[1].u = r[0] + blend * (s[0] - r[0]);
             vt[2].u = vt[3].u = r[2] + blend * (s[2] - r[2]);
             vt[0].v = vt[2].v = r[1] + blend * (s[1] - r[1]);
@@ -442,7 +412,7 @@ void fn_80396190(void *p0, void **arg1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, 
             tmp = vt[0].v; vt[0].v = vt[1].v; vt[1].v = tmp;
             tmp = vt[2].v; vt[2].v = vt[3].v; vt[3].v = tmp;
         }
-        seq = (S80395B64_seq *)((u8 *)node->f98);
+        seq = node->f98;
         c = node->f90;
 #define MULC(m) (((((c & 0xFF) * ((m) & 0xFF) + 0xFF) >> 8) | ((((c >> 8) & 0xFF) * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00)) | (((((c >> 24) * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((((c >> 16) & 0xFF) * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFFFF0000)))
         color.value = seq->f20; vt[0].c = MULC(color.value);
@@ -463,72 +433,64 @@ void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f
     void fn_80382E20(s32);
     void fn_8039722C(s32, s32, void *, f32);
     void fn_80397450(s32, s32, s32, s32, s32, s32);
-    void fn_80395B64(void *, void **, s32, s32, s32, s32, f32);
-    void *entry;
+    void fn_80395B64(void *, S80395B64_p1 *, s32, s32, s32, s32, f32);
+    T_fn_803967D4_entry *entry;
     S803967D4_p *p;
     s32 a;
     s32 b;
     s32 c;
     s32 count;
 
-    entry = ((V_fn_803967D4_arg1 *)*arg1)->f1C + (arg2 << 5);
-    p = ((T_fn_803967D4_entry *)entry)->f14;
+    entry = (T_fn_803967D4_entry *)(((V_fn_803967D4_arg1 *)*arg1)->f1C + (arg2 << 5));
+    p = entry->f14;
     count = p->f8;
     a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
     b = fn_80382DEC((u32) ((count << 2) + 0xF) >> 4);
     c = fn_80382DEC((u32) ((count << 6) + 0xF) >> 4);
     fn_8039722C(c, b, entry, farg0);
     fn_80397450(a, c, p->f20, b, count, arg3);
-    fn_80395B64(arg0, (void **) arg1, a, b, p->f28, count, farg1);
+    fn_80395B64(arg0, (S80395B64_p1 *)arg1, a, b, p->f28, count, farg1);
     fn_80382E20(c);
     fn_80382E20(b);
     fn_80382E20(a);
 }
 
-typedef struct V_fn_803968D4_arg1 {
-    u8 p0[0x1C];
-    u8 * f1C;
-} V_fn_803968D4_arg1;
 void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
     s32 fn_80382DEC(u32);
     void fn_80382E20(s32);
     void fn_8039722C(s32, s32, void *, f32);
     void fn_80397450(s32, s32, s32, s32, s32, s32);
-    void fn_80396190(void *, void **, s32, s32, s32, s32, s32, f32);
-    void *entry;
+    void fn_80396190(void *, S80395B64_p1 *, s32, s32, s32, s32, s32, f32);
+    T_fn_803967D4_entry *entry;
     S803967D4_p *p;
     s32 a;
     s32 b;
     s32 c;
     s32 count;
 
-    entry = ((V_fn_803968D4_arg1 *)*arg1)->f1C + (arg2 << 5);
-    p = ((T_fn_803968D4_entry *)entry)->f14;
+    entry = (T_fn_803967D4_entry *)(((V_fn_803967D4_arg1 *)*arg1)->f1C + (arg2 << 5));
+    p = entry->f14;
     count = p->f8;
     a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
     b = fn_80382DEC((u32) ((count << 2) + 0xF) >> 4);
     c = fn_80382DEC((u32) ((count << 6) + 0xF) >> 4);
     fn_8039722C(c, b, entry, farg0);
     fn_80397450(a, c, p->f20, b, count, arg3);
-    fn_80396190(arg0, (void **) arg1, a, b, p->f28, count, arg4, farg1);
+    fn_80396190(arg0, (S80395B64_p1 *)arg1, a, b, p->f28, count, arg4, farg1);
     fn_80382E20(c);
     fn_80382E20(b);
     fn_80382E20(a);
 }
 
-typedef struct V_fn_803969DC_arg1 {
-    u8 p0[0x1C];
-    u8 * f1C;
-} V_fn_803969DC_arg1;
 void fn_803969DC(S803969DC *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0) {
     void fn_8039722C(s32, s32, void *, f32);
     void fn_80397450(s32, s32, s32, s32, s32, s32);
-    void *entry;
+    T_fn_803969DC_entry *entry;
     S803969DC_p *p;
     s32 count;
 
-    entry = ((V_fn_803969DC_arg1 *)*arg1)->f1C + (arg2 << 5);
-    p = ((T_fn_803969DC_entry *)entry)->f14;
+    entry = (T_fn_803969DC_entry *)(((V_fn_803967D4_arg1 *)*arg1)->f1C + (arg2 << 5));
+    p = entry->f14;
     count = p->f8;
     fn_8039722C(arg0->fC, arg0->f10, entry, farg0);
     fn_80397450(arg0->f8, arg0->fC, p->f20, arg0->f10, count, arg3);
@@ -550,25 +512,13 @@ typedef struct V_fn_80396A64_arg1__f1C_arg2__f14_5__f14 {
     s32 f28;
 } V_fn_80396A64_arg1__f1C_arg2__f14_5__f14;
 void fn_80396A64(void *arg0, void **arg1,S80396A64_p2 *arg2, f32 farg0) {
-    void fn_80395B64(void *, void **, s32, s32, s32, s32, f32);
-    fn_80395B64(arg0, arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(((V_fn_80396A64_arg1 *)*arg1)->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, farg0);
+    void fn_80395B64(void *, S80395B64_p1 *, s32, s32, s32, s32, f32);
+    fn_80395B64(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(((V_fn_80396A64_arg1 *)*arg1)->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, farg0);
 }
 
-typedef struct V_fn_80396A94_arg1 {
-    u8 p0[0x1C];
-    s32 f1C;
-} V_fn_80396A94_arg1;
-typedef struct V_fn_80396A94_arg1__f1C_arg2__f14_5 {
-    u8 p0[0x14];
-    struct V_fn_80396A94_arg1__f1C_arg2__f14_5__f14 *f14;
-} V_fn_80396A94_arg1__f1C_arg2__f14_5;
-typedef struct V_fn_80396A94_arg1__f1C_arg2__f14_5__f14 {
-    u8 p0[0x28];
-    s32 f28;
-} V_fn_80396A94_arg1__f1C_arg2__f14_5__f14;
 void fn_80396A94(void *arg0, void **arg1,S80396A64_p2 *arg2, s32 arg3, f32 farg0) {
-    void fn_80396190(void *, void **, s32, s32, s32, s32, s32, f32);
-    fn_80396190(arg0, arg1, arg2->f8, arg2->f10, ((V_fn_80396A94_arg1__f1C_arg2__f14_5 *)(((V_fn_80396A94_arg1 *)*arg1)->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, arg3, farg0);
+    void fn_80396190(void *, S80395B64_p1 *, s32, s32, s32, s32, s32, f32);
+    fn_80396190(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(((V_fn_80396A64_arg1 *)*arg1)->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, arg3, farg0);
 }
 
 void fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time);

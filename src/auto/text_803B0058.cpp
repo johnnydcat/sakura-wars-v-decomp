@@ -38,18 +38,6 @@ typedef struct S803B033C { S803B033C_MEMBERS } S803B033C;
     s32 f40;
 typedef struct S803B0344 { S803B0344_MEMBERS } S803B0344;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_803B0058_arg0 T_fn_803B0058_arg0;
-typedef struct T_803B0058_2 T_803B0058_2;
-#define T_fn_803B0058_arg0_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4;
-struct T_fn_803B0058_arg0 { T_fn_803B0058_arg0_MEMBERS };
-#define T_803B0058_2_MEMBERS \
-    u8 p0[0x10]; \
-    u8 *f10; \
-    u8 p14[0x14C]; \
-    s32 f160;
-struct T_803B0058_2 { T_803B0058_2_MEMBERS };
 
 typedef struct {
     u32 unk0;
@@ -76,7 +64,7 @@ M2C_UNK fn_803B1F90(void *, s32);
 void fn_803B0058(Obj803DFE00V *arg0) {
     arg0->m803ABC6C();
     arg0->m803ABC64();
-    ((T_fn_803B0058_arg0 *)arg0)->f4 |= 0x8000;
+    arg0->f4 |= 0x8000;
 }
 
 void fn_803B00B0(S803B00B0 *arg0, s32 arg1) {
@@ -134,12 +122,13 @@ M2C_UNK fn_803B00E4(Obj80439FD0 *arg0, s32 arg1) {
 }
 
 void *fn_803B01F0(VInit *arg0, s32 arg1) {
+    Obj80439FD0 *self = (Obj80439FD0 *)arg0;
     extern void *lbl_80439FD0[20];
 
     if (arg0 != NULL) {
-        ((Obj80439FD0 *)arg0)->f48 = ((u8 *)lbl_80439FD0);
-        ((T_803B0058_2 *)((Obj80439FD0 *)arg0)->f0)->f10 = ((u8 *)lbl_80439FD0) + 0x1C;
-        ((T_803B0058_2 *)((Obj80439FD0 *)arg0)->f0)->f160 = (s32) arg0 + 0x50 - (s32) ((Obj80439FD0 *)arg0)->f0;
+        self->f48 = ((u8 *)lbl_80439FD0);
+        (self->f0)->f10 = ((u8 *)lbl_80439FD0) + 0x1C;
+        (self->f0)->f160 = (s32) arg0 + 0x50 - (s32) self->f0;
         arg0->init();
         if (arg1 != 0) {
             fn_803B1F90((char *) arg0 + 0x50, 0);
@@ -197,7 +186,7 @@ s32 fn_803B034C(Obj80439FD0 *arg0) {
 
 /* unit-local structs (m2 fork A) */
 void fn_803B0354(Obj80439FD0 *arg0) {
-    extern void *lbl_805709A0;
+    extern S80362BB0 *lbl_805709A0;
 
     M2C_UNK fn_8035E06C(void *, s32, s32);
     M2C_UNK fn_80362950(void *);
@@ -232,7 +221,7 @@ void fn_803B0354(Obj80439FD0 *arg0) {
     f32 a,c,b,d;
     u32 flags, color0, color1, color2, color3;
     f32 v, w, h, u;
-    void *saved;
+    S80362BB0 *saved;
     S80362BB0 *cur;
     s32 flag;
     struct {void *value;} obj;
@@ -316,7 +305,7 @@ void fn_803B0354(Obj80439FD0 *arg0) {
         verts[3].v = 0.0f;
         verts[3].color = color3;
         saved = lbl_805709A0;
-        cur = (S80362BB0 *)saved;
+        cur = saved;
         if (arg0->f38) {
             cur = arg0->f38;
             lbl_805709A0 = cur;

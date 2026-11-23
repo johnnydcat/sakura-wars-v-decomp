@@ -105,7 +105,8 @@ struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 #define T_fn_801A7298_p_MEMBERS \
-    u8 p0[0x5C]; \
+    u8 p0[0x4]; \
+    u8 f4[0x58]; \
     s32 f5C; \
     u8 p60[0x8]; \
     s32 f68;
@@ -126,7 +127,7 @@ extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 extern void *lbl_8056FF88;
 
-static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
+static inline BOOL Actor_IsZero(T_lbl_8056FFBC_f68 *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
 M2C_UNK fn_80362BB0(void *, void *);
 
@@ -137,7 +138,7 @@ struct V4 {
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 
-static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
+static inline BOOL Actor_fn_801C113C_Is0(T_lbl_8056FFBC_f68 *arg0) {
     s32 fn_801C113C(void *);
 
     return fn_801C113C(arg0) == 0;
@@ -212,7 +213,7 @@ void fn_801A6BC8(Obj80406490_801A6BC8 *arg0,s32 arg1) {
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 u32 i;
-void *obj;
+TrackObj *obj;
 T_lbl_8056FFBC_f68 *actor;
 T_lbl_8056FFBC_f64_f6C *res;
 s32 *list;
@@ -228,14 +229,14 @@ else arg0->f54=1;
 arg0->f50=arg1==0;
 if(!arg0->f54) {
 for(i=0;i<3;i++) {
-obj=(void*)fn_8001BB14(0xD0);
-if(obj) obj=(void*)fn_8001A024(obj,1.0f);
-arg0->track[i]=(TrackObj *)obj;
+obj=(TrackObj *)fn_8001BB14(0xD0);
+if(obj) obj=(TrackObj *)fn_8001A024(obj,1.0f);
+arg0->track[i]=obj;
 if(obj) {
 fn_8001AC78(obj,lbl_8056FFBC->f64.f0->f70,i+2,0,0,0);
 arg0->track[i]->v03(arg0->f50,1);
-obj=fn_8000D760(0x150);
-if(obj) obj=fn_8036A790(obj);
+obj=(TrackObj *)fn_8000D760(0x150);
+if(obj) obj=(TrackObj *)fn_8036A790(obj);
 arg0->model[i]=(Obj80406E20V *)obj;
 if(obj) {
 res=lbl_8056FFBC->f64.f0->f6C;
@@ -259,14 +260,14 @@ arg0->f4C=1;
 }
 }
 void fn_801A6D88(Obj80406490_801A6BC8 *arg0) {
-    s32 zero;
+    TrackObj *zero;
     u32 i;
 
     zero = 0;
     for (i = 0; i < 3; i++) {
         if (arg0->track[i] != NULL) {
             delete arg0->track[i];
-            arg0->track[i] = (TrackObj *)zero;
+            arg0->track[i] = zero;
         }
         if (arg0->model[i] != NULL) {
             arg0->model[i]->m803ABC68();
@@ -307,7 +308,7 @@ void fn_801A6EDC(Obj80406490_801A6BC8 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_801A6F24(void*unused0) {
+s32 fn_801A6F24(Obj80406490_801A6BC8 *unused0) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     T_lbl_8056FFBC *sys;
     Group801A6BC8 *group;
@@ -410,20 +411,20 @@ void fn_801A7298(void *arg0) {
     s8 *mtx;
     Render801A6BC8 *temp_r31;
     Depth801A6BC8 *temp_r4;
-    s8 *p;
+    T_fn_801A7298_p *p;
     u64 temp_r30;
     u32 j;
-    s8 *base;
+    T_fn_801A7298_p *base;
 
     i = 0;
-    base = (s8 *)arg0;
+    base = (T_fn_801A7298_p *)arg0;
     p = base;
     do {
-        if (((T_fn_801A7298_p *)p)->f5C != 0) {
-            fn_8001A974(((T_fn_801A7298_p *)p)->f5C);
+        if (p->f5C != 0) {
+            fn_8001A974(p->f5C);
         }
         i++;
-        p += 4;
+        p = (T_fn_801A7298_p *)(p->f4);
     } while (i < 3);
     temp_r31 = (Render801A6BC8 *)lbl_805709A0;
     temp_r4 = temp_r31->f120;
@@ -431,15 +432,15 @@ void fn_801A7298(void *arg0) {
     fn_80362BB0(temp_r31, temp_r4);
     temp_r31->f120->f42 = 0x1770;
     fn_80362950(lbl_805709A0);
-    mtx = base + 0x74;
+    mtx = (s8 *)base + 0x74;
     j = 0;
     do {
-        if (((T_fn_801A7298_p *)base)->f68 != 0) {
+        if (base->f68 != 0) {
             fn_8036298C(lbl_805709A0, mtx);
-            fn_8036B788(((T_fn_801A7298_p *)base)->f68);
+            fn_8036B788(base->f68);
         }
         j++;
-        base += 4;
+        base = (T_fn_801A7298_p *)(base->f4);
         mtx += 0x30;
     } while (j < 3);
     fn_80362968(lbl_805709A0);

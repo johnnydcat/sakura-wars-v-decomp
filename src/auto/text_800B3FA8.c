@@ -123,7 +123,7 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, T_fn_800B4068_arg1 *arg1) {
     void fn_800B4350(Obj803EC3F8 *);
     u32 off;
     Obj803EC3F8_f14 *p;
-    u8 *v;
+    Obj803EC3F8_f18 *v;
     T_fn_800B4068_base *base;
     u8 *end;
     u32 i;
@@ -151,10 +151,10 @@ s32 fn_800B4068(Obj803EC3F8 *arg0, T_fn_800B4068_arg1 *arg1) {
     fn_8037EDD0((s32) arg0->f14, (s32) arg1, size);
     p = arg0->f14;
     hdr = p->f8;
-    v = (u8 *) p + Swap32_B071C(hdr);
-    arg0->f18 = (Obj803EC3F8_f18 *)v;
-    t1 = v + 0x10;
-    ((Obj803EC3F8_f18 *)v)->f0 = t1;
+    v = (Obj803EC3F8_f18 *)((u8 *) p + Swap32_B071C(hdr));
+    arg0->f18 = v;
+    t1 = ((u8 *)v) + 0x10;
+    v->f0 = t1;
     t2 = t1 + arg0->f18->fC * 4;
     arg0->f18->f4 = t2;
     base = (T_fn_800B4068_base *)(t2 + arg0->f18->fC * 4);
@@ -259,22 +259,22 @@ void fn_800B43DC(Obj803EC3F8 *arg0, u8 arg1, Obj803EC338 *arg2) {
             e = (T_fn_800B43DC_e *)(grp->f0 + j * 0x28);
             if (arg1 == e->f20 && (idx = e->f24) >= 0) {
                 tbl = arg2->f18;
-                if (tbl == NULL || (u32)idx >= ((u32)(arg2)->f14)) v = 0; else v = tbl[idx];
+                if (tbl == NULL || (u32)idx >= ((u32)arg2->f14)) v = 0; else v = tbl[idx];
                 e->f0 = v;
             }
             if (arg1 == e->f21 && (idx = e->f25) >= 0) {
-                tbl = ((s32 *)(arg2)->f28);
-                if (tbl == NULL || (u32)idx >= ((u32)(arg2)->f24)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)arg2->f28);
+                if (tbl == NULL || (u32)idx >= ((u32)arg2->f24)) v = 0; else v = tbl[idx];
                 e->f4 = v;
             }
             if (arg1 == e->f22 && (idx = e->f26) >= 0) {
-                tbl = ((s32 *)(arg2)->f38);
-                if (tbl == NULL || (u32)idx >= ((u32)(arg2)->f34)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)arg2->f38);
+                if (tbl == NULL || (u32)idx >= ((u32)arg2->f34)) v = 0; else v = tbl[idx];
                 e->f8 = v;
             }
             if (arg1 == e->f23 && (idx = e->f27) >= 0) {
-                tbl = ((s32 *)(arg2)->f48);
-                if (tbl == NULL || (u32)idx >= ((u32)(arg2)->f44)) v = 0; else v = tbl[idx];
+                tbl = ((s32 *)arg2->f48);
+                if (tbl == NULL || (u32)idx >= ((u32)arg2->f44)) v = 0; else v = tbl[idx];
                 e->fC = v;
             }
         }
@@ -397,6 +397,7 @@ void fn_800B469C(Obj803EC3F8 *arg0, u32 arg1) {
 }
 
 s32 fn_800B4718(Obj803EC3F8 *arg0) {
+    T_fn_800B4718_arg0 *self = (T_fn_800B4718_arg0 *)arg0;
     s32 fn_80381544(f32);
     s32 atoi(s32);
 
@@ -404,7 +405,7 @@ s32 fn_800B4718(Obj803EC3F8 *arg0) {
     case 1:
         return arg0->f0;
     case 2:
-        return fn_80381544(((T_fn_800B4718_arg0 *)arg0)->f0);
+        return fn_80381544(self->f0);
     case 3:
         return atoi(arg0->f0);
     default:
@@ -413,6 +414,7 @@ s32 fn_800B4718(Obj803EC3F8 *arg0) {
 }
 
 f32 fn_800B4758(Obj803EC3F8 *arg0) {
+    T_fn_800B4718_arg0 *self = (T_fn_800B4718_arg0 *)arg0;
     f64 atof(s32);
     f32 fn_80381560(s32);
     extern const f32 lbl_80571DC8;
@@ -421,7 +423,7 @@ f32 fn_800B4758(Obj803EC3F8 *arg0) {
     case 1:
         return fn_80381560(arg0->f0);
     case 2:
-        return ((T_fn_800B4718_arg0 *)arg0)->f0;
+        return self->f0;
     case 3:
         return atof(arg0->f0);
     default:
@@ -447,16 +449,16 @@ s32 fn_800B47D8(Obj803EC3F8 *arg0, Obj803EC3F8 *arg1) {
     s32 temp_r3;
 
     if (arg0->f4 == 2 || arg1->f4 == 2) {
-        temp_f31 = fn_800B4758((Obj803EC3F8 *)((s32) arg1));
-        temp_f1 = fn_800B4758((Obj803EC3F8 *)((s32) arg0));
+        temp_f31 = fn_800B4758(arg1);
+        temp_f1 = fn_800B4758(arg0);
         return temp_f1 == temp_f31;
     }
     if (arg0->f4 == 3 && arg1->f4 == 3) {
         return strcmp((void *) arg0->f0, (void *) fn_800B47BC(arg1)) == 0;
     }
     if (arg0->f4 != 0) {
-        temp_r31 = fn_800B4718((Obj803EC3F8 *)((s32) arg1));
-        temp_r3 = fn_800B4718((Obj803EC3F8 *)((s32) arg0));
+        temp_r31 = fn_800B4718(arg1);
+        temp_r3 = fn_800B4718(arg0);
         return temp_r3 == temp_r31;
     }
     return 0;

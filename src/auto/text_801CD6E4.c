@@ -53,20 +53,6 @@ typedef struct S_Actor_SetPosFrom_801C8D28 { S_Actor_SetPosFrom_801C8D28_MEMBERS
     s32 f60;
 typedef struct S_fn_80197728_801C8D28 { S_fn_80197728_801C8D28_MEMBERS } S_fn_80197728_801C8D28;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_Actor_SetRotFrom_src T_Actor_SetRotFrom_src;
-typedef struct T_Actor_SetPosFrom_src T_Actor_SetPosFrom_src;
-#define T_Actor_SetRotFrom_src_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-struct T_Actor_SetRotFrom_src { T_Actor_SetRotFrom_src_MEMBERS };
-#define T_Actor_SetPosFrom_src_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-struct T_Actor_SetPosFrom_src { T_Actor_SetPosFrom_src_MEMBERS };
 
 typedef const void *Arg801CD344;
 
@@ -85,14 +71,7 @@ f32 fn_80381560(s32);
 
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 
-typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
-typedef struct RayCA56C { Vec4Copy start, delta; } RayCA56C;
-typedef struct CapsuleCA56C { RayCA56C ray; f32 radius; } CapsuleCA56C;
 
-typedef struct Pair8 {
-    u32 unk0;
-    u32 unk4;
-} Pair8;
 
 M2C_UNK fn_803ABC60();
 void fn_801BFC14(s32);
@@ -114,7 +93,6 @@ struct Quat {
 struct V4 {
     f32 x, y, z, w;
 };
-typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
 
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);

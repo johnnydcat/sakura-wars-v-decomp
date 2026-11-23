@@ -126,7 +126,7 @@ void *fn_8001787C(s32);
 /* The small notifier embedded at +0x14 of an actor: its vtable sits at the
    start of the object and slot 1 takes the event id. */
 
-extern M2C_UNK lbl_8056FF88;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
 typedef struct {
     f32 x;
@@ -135,11 +135,13 @@ typedef struct {
     f32 w;
 } Vec4;
 
-void *fn_800F13D0(void *arg0) {
+/* T_fn_800F13D0_arg0: what arg0 of fn_800F13D0 points to */
+typedef struct T_fn_800F13D0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_800F13D0_arg0;
+void *fn_800F13D0(T_fn_800F13D0_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = lbl_803F80FC;
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F80FC) + 0x38;
+    arg0->f10 = lbl_803F80FC;
+    arg0->f34 = ((u8 *)lbl_803F80FC) + 0x38;
     return arg0;
 }
 
@@ -170,9 +172,9 @@ void *fn_800F1494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 static inline void *GetCamera_800F14E4(void) {
-    extern M2C_UNK lbl_8056FF88;
+    extern T_lbl_8056FF88 *lbl_8056FF88;
     if ((void *) lbl_8056FF88 != NULL) {
-        return ((T_lbl_8056FF88 *)((void *) lbl_8056FF88))->f88;
+        return lbl_8056FF88->f88;
     }
     return NULL;
 }

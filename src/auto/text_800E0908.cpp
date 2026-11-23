@@ -290,15 +290,15 @@ void fn_800E0A94(Obj803EDC10 *arg0) {
     }
 }
 
-M2C_UNK fn_800E11BC(M2C_UNK *, s32, M2C_UNK);
+M2C_UNK fn_800E11BC(M2C_UNK *, S802B8B90 *, M2C_UNK);
 M2C_UNK fn_800E12F4();
 M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK GXLoadTexObj(M2C_UNK *, M2C_UNK);
 void fn_800E1084(Obj803EDC10 *arg0) {
 M2C_UNK sp8[8]; u8 a; s16 width, height;
 if(arg0->f60) {
-if(arg0->f64==0) fn_800E11BC(sp8,arg0->f58,0);
-else fn_800E11BC(sp8,arg0->f5C,0);
+if(arg0->f64==0) fn_800E11BC(sp8,(S802B8B90 *)arg0->f58,0);
+else fn_800E11BC(sp8,(S802B8B90 *)arg0->f5C,0);
 fn_800E12F4(); GXLoadTexObj(sp8,0); GXBegin(0x80,0,4);
 DrawVertexE1084(0,0,&arg0->f68);
 DrawVertexE1084(640,0,&arg0->f68);
@@ -306,7 +306,7 @@ DrawVertexE1084(640,480,&arg0->f68);
 DrawVertexE1084(0,480,&arg0->f68);
 }}
 
-M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {
+M2C_UNK fn_800E11BC(M2C_UNK *arg0, S802B8B90 *arg1, M2C_UNK arg2) {
     void *TPLGet(void *, u32);
     M2C_UNK GXInitTexObj(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
@@ -323,7 +323,7 @@ M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {
     R_fn_802B8B90_f0 *temp_r6;
 
     var_r5 = arg2;
-    if (var_r5 >= ((S802B8B90 *)arg1)->f4) {
+    if (var_r5 >= arg1->f4) {
         var_r5 = 0;
     }
     temp_r3 = (R_fn_802B8B90 *)TPLGet((void *) arg1, var_r5);

@@ -9,25 +9,25 @@
     u32 f18;
 typedef struct Obj803E5720_f2C { Obj803E5720_f2C_MEMBERS } Obj803E5720_f2C;
 /* Obj803E5720: vtable lbl_803E5720 (auto/text_8002EFBC.c); ctor/dtor fn_8002EFBC; alloc size 0xB0 */
-#define Obj803E5720_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    u8 p8[0x20]; \
-    s32 f28; \
-    struct Obj803E5720_f2C *f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
-    f32 f3C; \
-    u8 p40[0x4]; \
-    f32 f44; \
-    u8 p48[0x18]; \
-    f32 f60; \
-    u8 p64[0x18]; \
-    f32 f7C; \
-    u8 p80[0x18]; \
+typedef struct Obj803E5720 {
+    u32 f0;
+    void *f4;
+    u8 p8[0x20];
+    struct T_8002EFBC_11 *f28;
+    struct Obj803E5720_f2C *f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    u8 f40[0x4];
+    f32 f44;
+    u8 p48[0x18];
+    f32 f60;
+    u8 p64[0x18];
+    f32 f7C;
+    u8 p80[0x18];
     f32 f98;
-typedef struct Obj803E5720 { Obj803E5720_MEMBERS } Obj803E5720;
+} Obj803E5720;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8002EFBC_e T_fn_8002EFBC_e;
 typedef struct T_fn_8002F1E0_dst T_fn_8002F1E0_dst;
@@ -246,7 +246,7 @@ s32 off;
 s32 ok;
 u32 j,raw,count;
 T_fn_8002F1E0_obj *obj;
-dst=(T_fn_8002F1E0_dst *)((u8*)arg0+0x40); i=0; offset=0;
+dst=(T_fn_8002F1E0_dst *)arg0->f40; i=0; offset=0;
 do {
 q=arg0->f2C;
 raw=q->f10;
@@ -265,7 +265,7 @@ if(ok && !(dst->f18<=sum)) {
 v0=atan2(dst->f18,sum);
 dst->f18=v0+sum;
 }
-i++;dst=(T_fn_8002F1E0_dst *)((u8*)((void *)dst)+0x1C);offset+=4;
+i++;dst=(T_fn_8002F1E0_dst *)((u8*)dst+0x1C);offset+=4;
 }while(i<4);
 arg0->f0|=0x10000000;
 }
@@ -287,7 +287,7 @@ void fn_8002F328(Obj803E5720 *arg0, f32 dt) {
  s32 index;
  
  if(!(arg0->f0&0x40000000)) {
- state=(T_fn_8002F328_state *)((u8*)arg0+0x40);
+ state=(T_fn_8002F328_state *)&arg0->f40;
  i=0;off=0;
  do {
  if(state->f0) {
@@ -322,7 +322,7 @@ void fn_8002F328(Obj803E5720 *arg0, f32 dt) {
  }
  }
  next:
- i++;state=(T_fn_8002F328_state *)((u8*)((void *)state)+0x1C);off+=4;
+ i++;state=(T_fn_8002F328_state *)((u8*)state+0x1C);off+=4;
  }while(i<4);
  {f32 x,y,z,w;w=arg0->f98;z=arg0->f7C;y=arg0->f60;x=arg0->f44;
  arg0->f3C=w;arg0->f30=x;arg0->f34=y;arg0->f38=z;}
@@ -347,10 +347,10 @@ raw=obj->f14;
 if ((((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==0) {
 raw2=obj->f18;
 fn_80022E7C(arg0,arg0->f28,((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)),&arg0->f30,0);
-((T_8002EFBC_11 *)((void *)arg0->f28))->f58|=2;
+arg0->f28->f58|=2;
 } else {
 raw2=obj->f18;
-fn_80022E7C(arg0,arg0->f28+0x10,((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)),&arg0->f30,0);
+fn_80022E7C(arg0,((s32)arg0->f28)+0x10,((raw2>>24)|((raw2>>8)&0xFF00))|((raw2<<24)|((raw2<<8)&0xFF0000)),&arg0->f30,0);
 }
 }
 }
@@ -377,7 +377,7 @@ void fn_8002F724(Obj803E5720 *arg0, s32 arg1, u32 arg2) {
  switch (arg1) {
  case 0: {
   T_fn_8002F724_e *e; s32 off; u32 i; s32 v;
-  e = (T_fn_8002F724_e *)((u8 *)arg0 + 0x40);
+  e = (T_fn_8002F724_e *)&arg0->f40;
   for (i = 0, off = 0; i < 4; e++, i++, off += 4) {
    if (arg2 & (1 << i)) {
     v = ABDA_SWAP32(e->f0->f18);
@@ -392,7 +392,7 @@ void fn_8002F724(Obj803E5720 *arg0, s32 arg1, u32 arg2) {
  }
  case 1: {
   T_fn_8002F724_e *e; s32 off; s32 hi; u32 i;
-  e = (T_fn_8002F724_e *)((u8 *)arg0 + 0x40);
+  e = (T_fn_8002F724_e *)&arg0->f40;
   hi = arg2 >> 16;
   for (i = 0, off = 0; i < 4; e++, i++, off += 4) {
    if ((arg2 & (1 << i)) && hi >= 0 && (u32)hi < ABDA_SWAP32(**(u32 **)((u8 *)arg0->f2C + off))) {

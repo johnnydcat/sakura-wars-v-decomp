@@ -4,35 +4,11 @@
 #include "cls/S80362BB0.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E87C8 T_lbl_803E87C8;
-#define T_lbl_803E87C8_MEMBERS \
-    u8 unused;
-struct T_lbl_803E87C8 { T_lbl_803E87C8_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E87C8_2 T_lbl_803E87C8_2;
-#define T_lbl_803E87C8_2_MEMBERS \
-    u8 unused;
-struct T_lbl_803E87C8_2 { T_lbl_803E87C8_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E87C8_3 T_lbl_803E87C8_3;
-#define T_lbl_803E87C8_3_MEMBERS \
-    u8 unused;
-struct T_lbl_803E87C8_3 { T_lbl_803E87C8_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E87C8_4 T_lbl_803E87C8_4;
-#define T_lbl_803E87C8_4_MEMBERS \
-    u8 unused;
-struct T_lbl_803E87C8_4 { T_lbl_803E87C8_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E87C8_5 T_lbl_803E87C8_5;
-#define T_lbl_803E87C8_5_MEMBERS \
-    u8 unused;
-struct T_lbl_803E87C8_5 { T_lbl_803E87C8_5_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_lbl_803E87C8_6 T_lbl_803E87C8_6;
-#define T_lbl_803E87C8_6_MEMBERS \
-    u8 unused;
-struct T_lbl_803E87C8_6 { T_lbl_803E87C8_6_MEMBERS };
 extern void *lbl_803E87C8[];
 extern void *lbl_803E87F0[];
 void *fn_803AF448(void *);
@@ -54,7 +30,7 @@ typedef struct Arg80078F1C {
     s32 type;
 } Arg80078F1C;
 
-static inline void PushIntArg80078F1C(void *list, s32 v) {
+static inline void PushIntArg80078F1C(Arg80078F1C *list, s32 v) {
     Arg80078F1C *q = (Arg80078F1C *)fn_803AF448(list);
     RefStr80078F1C *str;
     q->isString = 0; q->type = 0; q->value.i = v;
@@ -62,7 +38,7 @@ static inline void PushIntArg80078F1C(void *list, s32 v) {
     if (str && --str->refs == 0) fn_8037D0E8(str, 0);
     q->str = NULL;
 }
-static inline void PushFloatArg80078F1C(void *list, f32 v) {
+static inline void PushFloatArg80078F1C(Arg80078F1C *list, f32 v) {
     Arg80078F1C *q = (Arg80078F1C *)fn_803AF448(list);
     RefStr80078F1C *str;
     q->isString = 0; q->type = 1; q->value.f = v;

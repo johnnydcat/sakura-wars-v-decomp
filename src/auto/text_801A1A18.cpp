@@ -25,7 +25,7 @@ typedef struct S_fn_801A1DEC_InRange_801A1A18 { S_fn_801A1DEC_InRange_801A1A18_M
     void *f34; \
     u8 p38[0x10]; \
     s32 f48; \
-    Obj803ED5F8 *f4C;
+    struct Obj80406E20V * f4C;
 typedef struct Obj804062B0 { Obj804062B0_MEMBERS } Obj804062B0;
 /* S801A1DEC_p: pointer type inferred from use (tinf): fn_801A1DEC:p, fn_801A1F48:p, fn_801A1FB8:p */
 #define S801A1DEC_p_MEMBERS \
@@ -49,22 +49,22 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p0[0x80]; \
     u64 f80;
 struct T_lbl_8056FF40 { T_lbl_8056FF40_MEMBERS };
-#define T_lbl_8056FFC8_MEMBERS \
-    u8 p0[0x5C]; \
-    void *f5C; \
-    u8 p60[0x4]; \
-    void *f64; \
+typedef struct T_lbl_8056FFC8 {
+    u8 p0[0x5C];
+    Obj80406E20V *f5C;
+    u8 p60[0x4];
+    void *f64;
     void *f68;
-struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_lbl_8056FFBC_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x4]; \
-    s32 f10; \
-    u8 p14[0x54]; \
-    void *f68;
-struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
+} T_lbl_8056FFC8;
+typedef struct T_lbl_8056FFBC {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    u8 pC[0x4];
+    s32 f10;
+    u8 p14[0x54];
+    Obj80406E20V *f68;
+} T_lbl_8056FFBC;
 #define S_fn_801A1DEC_InRange_801A1A18_f80_MEMBERS \
     u8 p0[0x4C]; \
     s32 f4C;
@@ -185,7 +185,7 @@ void fn_801A1B04(Obj804062B0 *arg0) {
     Obj80406E20V *owned;
 
     fn_8000ECA8(lbl_803C2CC0 + 0x1E, lbl_803C2CC0);
-    owned = ((Obj80406E20V *)arg0->f4C);
+    owned = arg0->f4C;
     if (owned != NULL) {
         owned->m800074F8();
         arg0->f4C = 0;
@@ -198,6 +198,7 @@ typedef struct Obj803ED5F8_801A1A18 {
     s32 f3F8;
 } Obj803ED5F8_801A1A18;
 void fn_801A1B70(Obj804062B0 *arg0) {
+    StateHolder *self = (StateHolder *)arg0;
 s32 fn_801A1DEC(void); void fn_801A1F48(void); void fn_801A1FB8(void);
 s32 fn_800D9798(void); s32 fn_800D97D4(void);
 s32 fn_800116AC(void);
@@ -215,51 +216,51 @@ if(!fn_801A1DEC()) break;
 if(!lbl_8056FF40 || !fn_80188764()) active=0;
 else active=(lbl_8056FF40->f80&0x41000ULL)!=0;
 if(!active) break;
-p=(Obj80406E20V *)lbl_8056FFC8->f5C;
+p=lbl_8056FFC8->f5C;
 if(p) {
 size=fn_8019CEF0(p,(s32*)(fn_800D9798()+0x980))+0x980;
 if(size>(u32)fn_800D97D4()) { fn_8000ED4C((char*)lbl_803C2CC0+0x35,size,fn_800D97D4()); return; }
 fn_8000ECA8(lbl_803C2CC0+0x71,size,fn_800D97D4());
 }
-p=(Obj80406E20V *)lbl_8056FFBC->f68;
+p=lbl_8056FFBC->f68;
 if(((Obj803ED5F8_801A1A18 *)p)->f3F8!=6) fn_801A5B18(p,6,0,0,1,0.0f);
 p=(Obj80406E20V *)fn_8001787C(0xCC);
 if(p) p=(Obj80406E20V *)fn_800DA24C(p,arg0,fn_800116AC(),4,1);
-arg0->f4C=((Obj803ED5F8 *)p);
+arg0->f4C=(Obj80406E20V *)(((Obj803ED5F8 *)p));
 if(p) {
-((StateHolder*)arg0)->state.SetState(0x16);
+self->state.SetState(0x16);
 arg0->f48=1;
 }
 break;
 case 1:
 if(!(arg0->f4C->f4&0x80000000)) {
 ((void (*)(void *))fn_801A1F48)(arg0);
-((StateHolder*)arg0)->state.SetState(0x17);
+self->state.SetState(0x17);
 arg0->f48=2;
 }
 break;
 case 2:
 if(arg0->f4C->f4&0x80000000) {
 ((void (*)(void *))fn_801A1FB8)(arg0);
-((StateHolder*)arg0)->state.SetState(0x18);
+self->state.SetState(0x18);
 arg0->f48=3;
 }
 break;
 case 3:
-p=(Obj80406E20V *)arg0->f4C;
+p=arg0->f4C;
 if(p->f4&0x08000000) {
 if(p) {
 p->m800074F8();
-arg0->f4C=(Obj803ED5F8 *)NULL;
+arg0->f4C=(Obj80406E20V *)NULL;
 }
-((StateHolder*)arg0)->state.SetState(0x19);
+self->state.SetState(0x19);
 arg0->f48=0;
 }
 break;
 }
 }
 inline BOOL fn_801A1DEC_InRange(S_fn_801A1DEC_InRange_801A1A18 *q) {
-    S_fn_801A1DEC_InRange_801A1A18_f80 *r = (S_fn_801A1DEC_InRange_801A1A18_f80 *)q->f80;
+    S_fn_801A1DEC_InRange_801A1A18_f80 *r = q->f80;
     if (r == NULL) {
         return FALSE;
     }

@@ -121,7 +121,7 @@ void fn_80047944(Obj803E61B8 *arg0) {
     u32 raw;
     f32 scale;
     f32 t;
-    raw = ((T_80047824_0 *)((void *)arg0->f2C))->fC;
+    raw = ((T_80047824_0 *)arg0->f2C)->fC;
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     scale = 0.5f * (t * t);
     SetVec4_80046DF0(&arg0->f30, scale * SwapF32Pair_8005F35C(arg0->f2C + 0) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 1) + 1.0f, scale * SwapF32Pair_8005F35C(arg0->f2C + 2) + 1.0f, 1.0f);

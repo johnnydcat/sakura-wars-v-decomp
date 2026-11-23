@@ -71,16 +71,17 @@ void fn_800EF3B8(void *arg0) {
 }
 
 /* ---- the file's static initialiser (was auto/text_800EF3E4.c) ---- */
-extern Triple lbl_803C9750;
+
 
 typedef struct { s32 x, y, z; } Vec800EF3E4;
 
 typedef struct { u8 pad[8]; Vec800EF3E4 v; } Ent800EF3E4;
 
+extern Vec800EF3E4 lbl_803C9750;
 void fn_800EF3E4(void) {
-    ((Ent800EF3E4 *)((M2C_UNK *)lbl_803F7990))[0].v = (*(Vec800EF3E4 *)((u8 *)lbl_803F7A18));
-    ((Ent800EF3E4 *)((M2C_UNK *)lbl_803F7990))[1].v = (*(Vec800EF3E4 *)((u8 *)lbl_803F7A24));
-    ((Ent800EF3E4 *)((M2C_UNK *)lbl_803F7990))[2].v = (*(Vec800EF3E4 *)&lbl_803C9750);
+    ((Ent800EF3E4 *)lbl_803F7990)[0].v = (*(Vec800EF3E4 *)lbl_803F7A18);
+    ((Ent800EF3E4 *)lbl_803F7990)[1].v = (*(Vec800EF3E4 *)lbl_803F7A24);
+    ((Ent800EF3E4 *)lbl_803F7990)[2].v = (*&lbl_803C9750);
 }
 
 #pragma force_active on

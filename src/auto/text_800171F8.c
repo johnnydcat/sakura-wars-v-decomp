@@ -31,7 +31,7 @@ s32 fn_8000FAB4(void);
 void fn_8000FB58(void);
 
 s32 fn_800171F8(s32 arg0) {
-    extern s32 lbl_8043B210[24];
+    extern Unk8000F39C lbl_8043B210;
     extern char lbl_803B74D0[];
     
     u64 fn_80382C50(void);
@@ -43,7 +43,7 @@ s32 fn_800171F8(s32 arg0) {
     void fn_80360E1C(f32, f32);
 
     u8 buf[0x40];
-    Unk8000F39C *p = (Unk8000F39C *)lbl_8043B210;
+    Unk8000F39C *p = &lbl_8043B210;
     fn_8000F4B0(fn_8000F540(buf, p));
     if (fn_803726DC(buf, p->unk58)) {
         fn_8039E10C(fn_80382C50());
@@ -69,7 +69,7 @@ s32 fn_800171F8(s32 arg0) {
     return 0;
 }
 
-extern s32 lbl_8043B210[24];
+extern Unk8000F39C lbl_8043B210;
 
 void fn_80017370(void) {
     M2C_UNK fn_8000ECA8(const void *, ...);

@@ -2,23 +2,19 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E62B8: vtable lbl_803E62B8 (auto/text_80048B28.c); ctor/dtor fn_80048B28; alloc size 0x40 */
-#define Obj803E62B8_MEMBERS \
-    u32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x1C]; \
-    f32 *f2C; \
-    f32 f30; \
-    f32 f34; \
-    f32 f38; \
+typedef struct Obj803E62B8 {
+    union { u32 f0; f32 f0_1; };
+    union { f32 f4; void *f4_1; };
+    f32 f8;
+    f32 fC;
+    u8 p10[0x1C];
+    f32 *f2C;
+    f32 f30;
+    f32 f34;
+    f32 f38;
     f32 f3C;
-typedef struct Obj803E62B8 { Obj803E62B8_MEMBERS } Obj803E62B8;
+} Obj803E62B8;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
-#define T_SetVec4_80031B38_p_MEMBERS \
-    f32 f0;
-struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
 extern void *lbl_803E62B8[16];
 
 extern s32 lbl_8056FDA0;
@@ -27,7 +23,7 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(Obj803E62B8 *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
+    p->f0_1 = x;
     p->f4 = y;
     p->f8 = z;
     p->fC = w;
@@ -71,15 +67,11 @@ s32 fn_80022D84(void *arg0);
 
 void fn_800233D8(void);
 
-typedef struct Obj803E62B8_80048B28 {
-    u8 p0[0x4];
-    void *f4;
-} Obj803E62B8_80048B28;
 M2C_UNK fn_80048B28(Obj803E62B8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *fn_80022978();
 
     fn_80022978(arg0);
-    ((Obj803E62B8_80048B28 *)arg0)->f4 = lbl_803E62B8;
+    arg0->f4_1 = lbl_803E62B8;
     arg0->f30 = 1.0f;
     arg0->f34 = 1.0f;
     arg0->f38 = 1.0f;

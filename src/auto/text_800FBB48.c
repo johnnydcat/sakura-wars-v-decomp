@@ -102,13 +102,15 @@ u32 fn_801B2D10(void *, s32);
 
 void *fn_8001787C(s32);
 
-void *fn_800FBB48(void *arg0) {
+/* T_fn_800FBB48_arg0: what arg0 of fn_800FBB48 points to */
+typedef struct T_fn_800FBB48_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; u8 p38[0x494]; s32 f4CC; } T_fn_800FBB48_arg0;
+void *fn_800FBB48(T_fn_800FBB48_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = lbl_803F96D0;
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F96D0) + 0x38;
-    *(s32 *)((char *)arg0 + 0x4CC) = -1;
+    arg0->f10 = lbl_803F96D0;
+    arg0->f34 = ((u8 *)lbl_803F96D0) + 0x38;
+    arg0->f4CC = -1;
     return arg0;
 }
 

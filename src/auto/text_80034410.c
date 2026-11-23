@@ -2,29 +2,29 @@
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
 /* Obj803E5AA0: vtable lbl_803E5AA0 (auto/text_80034410.c); ctor/dtor fn_80034410; alloc size 0x38 */
-#define Obj803E5AA0_MEMBERS \
-    u32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC; \
-    u8 p10[0x18]; \
-    struct S800345B4_parent *f28; \
-    struct S800345B4_data *f2C; \
-    f32 f30; \
+typedef struct Obj803E5AA0 {
+    union { u32 f0; f32 f0_1; };
+    union { f32 f4; void *f4_1; };
+    union { f32 f8; void *f8_1; };
+    f32 fC;
+    u8 p10[0x18];
+    struct S800345B4_parent *f28;
+    struct S800345B4_data *f2C;
+    f32 f30;
     f32 f34;
-typedef struct Obj803E5AA0 { Obj803E5AA0_MEMBERS } Obj803E5AA0;
+} Obj803E5AA0;
 /* Obj803E5AE0: vtable lbl_803E5AE0 (auto/text_80034410.c); ctor/dtor fn_8003486C; alloc size 0x3C */
-#define Obj803E5AE0_MEMBERS \
-    u32 f0; \
-    void *f4; \
-    struct Obj803E5148 *f8; \
-    u8 pC[0x1C]; \
-    struct S80034A10_data *f28; \
-    u32 *f2C; \
-    s32 f30; \
-    s32 f34; \
+typedef struct Obj803E5AE0 {
+    u32 f0;
+    void *f4;
+    struct Obj803E5148 *f8;
+    u8 pC[0x1C];
+    struct S80034A10_data *f28;
+    u32 *f2C;
+    union { s32 f30; void *f30_1; };
+    s32 f34;
     s32 f38;
-typedef struct Obj803E5AE0 { Obj803E5AE0_MEMBERS } Obj803E5AE0;
+} Obj803E5AE0;
 /* S800345B4_data: pointer type inferred from use (tinf): fn_800345B4:data */
 #define S800345B4_data_MEMBERS \
     u32 f0; \
@@ -40,13 +40,15 @@ typedef struct Obj803E5AE0 { Obj803E5AE0_MEMBERS } Obj803E5AE0;
     f32 f28;
 typedef struct S800345B4_data { S800345B4_data_MEMBERS } S800345B4_data;
 /* S800345B4_object: pointer type inferred from use (tinf): fn_800345B4:object */
-#define S800345B4_object_MEMBERS \
-    u8 p0[0x9C]; \
-    f32 f9C; \
-    f32 fA0; \
-    u8 pA4[0x24]; \
+typedef struct S800345B4_object {
+    u8 p0[0x7C];
+    u8 f7C[0x20];
+    f32 f9C;
+    f32 fA0;
+    u8 pA4[0x8];
+    u8 fAC[0x1C];
     s32 fC8;
-typedef struct S800345B4_object { S800345B4_object_MEMBERS } S800345B4_object;
+} S800345B4_object;
 /* S800345B4_parent: pointer type inferred from use (tinf): fn_800345B4:parent */
 #define S800345B4_parent_MEMBERS \
     u8 p0[0x20]; \
@@ -73,19 +75,11 @@ typedef struct S80034A10_data { S80034A10_data_MEMBERS } S80034A10_data;
 #include "cls/Obj803E50C8.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct S80034A10_data_f30 S80034A10_data_f30;
-typedef struct T_SetVec4_80031B38_p T_SetVec4_80031B38_p;
-typedef struct T_SetVec3_p T_SetVec3_p;
 typedef struct T_fn_800345B4_found T_fn_800345B4_found;
 #define S80034A10_data_f30_MEMBERS \
     u8 p0[0x4]; \
     u32 **f4;
 struct S80034A10_data_f30 { S80034A10_data_f30_MEMBERS };
-#define T_SetVec4_80031B38_p_MEMBERS \
-    f32 f0;
-struct T_SetVec4_80031B38_p { T_SetVec4_80031B38_p_MEMBERS };
-#define T_SetVec3_p_MEMBERS \
-    f32 f0;
-struct T_SetVec3_p { T_SetVec3_p_MEMBERS };
 #define T_fn_800345B4_found_MEMBERS \
     u8 p0[0x3C]; \
     s32 f3C;
@@ -102,14 +96,14 @@ typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 static inline void SetVec4_80031B38(Obj803E5AA0 *p, f32 x, f32 y, f32 z, f32 w) {
-    ((T_SetVec4_80031B38_p *)p)->f0 = x;
+    p->f0_1 = x;
     p->f4 = y;
     p->f8 = z;
     p->fC = w;
 }
 
 static inline void SetVec3(Obj803E5AA0 *p, f32 x, f32 y, f32 z) {
-    ((T_SetVec3_p *)p)->f0 = x;
+    p->f0_1 = x;
     p->f4 = y;
     p->f8 = z;
 }
@@ -160,14 +154,10 @@ s32 fn_80022D84(void *arg0);
 
 void fn_800233D8(void);
 
-typedef struct V_fn_80034410_arg0 {
-    u8 p0[0x4];
-    void * f4;
-} V_fn_80034410_arg0;
 void *fn_80034410(Obj803E5AA0 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
-    ((V_fn_80034410_arg0 *)arg0)->f4 = lbl_803E5AA0;
+    arg0->f4_1 = lbl_803E5AA0;
     if (arg0->f28->f2C == 0) {
         arg0->f30 = 0.0f;
         arg0->f34 = 0.0f;
@@ -217,10 +207,6 @@ void fn_80034574(Obj803E5AA0 *arg0) {
     }
 }
 
-typedef struct V_fn_800345B4_arg0 {
-    u8 p0[0x8];
-    void * f8;
-} V_fn_800345B4_arg0;
 void fn_800345B4(Obj803E5AA0 *arg0, f32 dt) {
     void *fn_8001FE80(void *,s32);
     void fn_8036AFA8(void *,u32,void *,u32);
@@ -238,7 +224,7 @@ void fn_800345B4(Obj803E5AA0 *arg0, f32 dt) {
     count=table->f18;
     if(ABDA_SWAP32(index)>=ABDA_SWAP32(count)) return;
     {u32 id=*table->f1C[ABDA_SWAP32(index)];
-    found=fn_8001FE80(((V_fn_800345B4_arg0 *)arg0)->f8,ABDA_SWAP32(id));}
+    found=fn_8001FE80(arg0->f8_1,ABDA_SWAP32(id));}
     if(!found) return;
     {u32 frame=arg0->f2C->f4;
     if((s32)ABDA_SWAP32(frame)>=found->f3C) return;}
@@ -253,12 +239,12 @@ void fn_800345B4(Obj803E5AA0 *arg0, f32 dt) {
     phase=arg0->f34;
     object->f9C=lbl_803B7B28[ABDA_SWAP32(raw)];
     object->fA0=phase;
-    SetVec4_80031B38((Obj803E5AA0 *)((u8*)object+0xAC),
+    SetVec4_80031B38((Obj803E5AA0 *)object->fAC,
         SwapF32p_8004747C(&arg0->f2C->fC),
         SwapF32p_8004747C(&arg0->f2C->f10),
         SwapF32p_8004747C(&arg0->f2C->f28),
         SwapF32p_8004747C(&arg0->f2C->f8));
-    SetVec3((Obj803E5AA0 *)((u8*)object+0x7C),
+    SetVec3((Obj803E5AA0 *)object->f7C,
         SwapF32p_8004747C(&arg0->f2C->f14),
         SwapF32p_8004747C(&arg0->f2C->f18),
         SwapF32p_8004747C(&arg0->f2C->f1C));
@@ -341,10 +327,6 @@ void fn_800349FC(Obj803E5AE0 *arg0) {
 }
 
 M2C_UNK fn_80034A10(Obj803E5AE0 *arg0);
-typedef struct V_fn_80034A10_arg0 {
-    u8 p0[0x30];
-    void * f30;
-} V_fn_80034A10_arg0;
 M2C_UNK fn_80034A10(Obj803E5AE0 *arg0) {
     void *fn_8001FE80(void *, s32);
     S80034A10_data *data;
@@ -353,7 +335,7 @@ M2C_UNK fn_80034A10(Obj803E5AE0 *arg0) {
     data = arg0->f28;
     if (data->f2C == 0) {
         raw = *data->f30->f4[arg0->f38];
-        ((V_fn_80034A10_arg0 *)arg0)->f30 = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        arg0->f30_1 = fn_8001FE80(arg0->f8, (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     } else {
         arg0->f0 |= 0x40000000;
     }

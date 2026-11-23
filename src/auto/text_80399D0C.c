@@ -69,7 +69,7 @@ s32 fn_80398648(void);
 void fn_80399CA8(void *arg0);
 
 /* This file's own data (.bss 0x8056DF70, .sdata 0x8056FBD0, .sbss 0x80570B98) */
-u8 lbl_8056DF70[0x78];
+T_lbl_8056DF70 lbl_8056DF70;
 u8 lbl_8056DFE8[0x20];
 s32 lbl_8056FBD0 = 3;
 static s32 lbl_80570B98 = 0;
@@ -78,43 +78,43 @@ static s32 lbl_80570B9C = 0;
 void fn_80399D0C(const f32 *arg0) {
     void fn_8039E750();
     void fn_8039B90C();
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern u8 lbl_8056EA90[48];
     f32 q[4];
 
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f68 = arg0[0];
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f6C = arg0[1];
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f70 = arg0[2];
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f74 = arg0[3];
+    lbl_8056DF70.f68 = arg0[0];
+    lbl_8056DF70.f6C = arg0[1];
+    lbl_8056DF70.f70 = arg0[2];
+    lbl_8056DF70.f74 = arg0[3];
     fn_8039E750(q, lbl_8056EA90, arg0);
     fn_8039B90C(q);
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f68 = q[0];
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f6C = q[1];
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f70 = q[2];
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->f74 = q[3];
+    lbl_8056DF70.f68 = q[0];
+    lbl_8056DF70.f6C = q[1];
+    lbl_8056DF70.f70 = q[2];
+    lbl_8056DF70.f74 = q[3];
 }
 
 void fn_80399D94(void) {
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern u8 lbl_8056EA30[48];
     extern s32 lbl_8056FB10;
     struct Mat {
         s32 m[12];
     };
 
-    lbl_8056FB10 = ((T_lbl_8056DF70 *)lbl_8056DF70)->fC;
-    *(struct Mat *)(lbl_8056DF70 + 0x38) = *(struct Mat *)lbl_8056EA30;
+    lbl_8056FB10 = lbl_8056DF70.fC;
+    *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38) = *(struct Mat *)lbl_8056EA30;
 }
 
 void fn_80399E34(void) {
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern u8 lbl_8056EA30[48];
     extern s32 lbl_8056FB10;
     struct Mat {
         s32 m[12];
     };
 
-    *(struct Mat *)lbl_8056EA30 = *(struct Mat *)(lbl_8056DF70 + 0x38);
+    *(struct Mat *)lbl_8056EA30 = *(struct Mat *)(((u8 *)&lbl_8056DF70) + 0x38);
     lbl_8056FB10 = -1;
 }
 
@@ -250,7 +250,7 @@ void GXSetColorUpdate(s32);
 void GXSetAlphaUpdate(s32);
 void GXSetZMode(s32,s32,s32);
 M2C_UNK fn_803864E0();
-extern u8 lbl_8056DF70[];
+extern T_lbl_8056DF70 lbl_8056DF70;
 extern u8 lbl_8056DFE8[];
 extern s32 lbl_80570B98;
 extern s32 lbl_80570B9C;
@@ -263,18 +263,18 @@ lbl_80570B98=1;
 fn_80399CA8(v);
 GXSetTexCopySrc((u16)v[0],(u16)v[1],(u16)v[2],(u16)v[3]);
 GXSetTexCopyDst((u16)v[2],(u16)v[3],0x27,0);
-((T_lbl_8056DF70 *)lbl_8056DF70)->f28=__cvt_fp2unsigned(v[2]);
-((T_lbl_8056DF70 *)lbl_8056DF70)->f2C=__cvt_fp2unsigned(v[3]);
+lbl_8056DF70.f28=__cvt_fp2unsigned(v[2]);
+lbl_8056DF70.f2C=__cvt_fp2unsigned(v[3]);
 c=lbl_803DB790;
 fn_803864E0(&c);
-if(((T_lbl_8056DF70 *)lbl_8056DF70)->f10) {
+if(lbl_8056DF70.f10) {
 GXSetColorUpdate(0); GXSetAlphaUpdate(0); GXSetZMode(0,lbl_8056FBD0,0);
 } else {
 GXSetColorUpdate(0); GXSetAlphaUpdate(1); GXSetZMode(0,lbl_8056FBD0,0);
 }
 GXCopyTex(lbl_80570B9C,1);
 GXPixModeSync();
-GXInitTexObj(lbl_8056DFE8,lbl_80570B9C,(u16)((T_lbl_8056DF70 *)lbl_8056DF70)->f28,(u16)((T_lbl_8056DF70 *)lbl_8056DF70)->f2C,1,0,0,0);
+GXInitTexObj(lbl_8056DFE8,lbl_80570B9C,(u16)lbl_8056DF70.f28,(u16)lbl_8056DF70.f2C,1,0,0,0);
 GXInitTexObjLOD(lbl_8056DFE8,1,1,0.0f,0.0f,0.0f,0,0,0);
 }
 }
@@ -288,7 +288,7 @@ void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void GXSetZCompLoc(s32);
     M2C_UNK fn_80386258();
     M2C_UNK fn_803864E0();
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern T_lbl_8056E500 lbl_8056E500;
     extern s32 lbl_8056FBD0;
     extern s32 lbl_80570B98;
@@ -296,23 +296,23 @@ void fn_8039A658(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern u8 lbl_80570BA8;
     s32 t[4];
 
-    ((T_lbl_8056DF70 *)lbl_8056DF70)->fC = arg4;
+    lbl_8056DF70.fC = arg4;
     if (fn_80392878(arg4) != 0) {
         lbl_80570B9C = fn_80398648();
         lbl_80570B98 = 0;
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f0 = arg0;
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f4 = arg1;
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f8 = arg2;
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->fC = arg4;
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f10 = arg3;
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f28 = __cvt_fp2unsigned(lbl_8056E500.f8);
-        ((T_lbl_8056DF70 *)lbl_8056DF70)->f2C = __cvt_fp2unsigned(lbl_8056E500.fC);
+        lbl_8056DF70.f0 = arg0;
+        lbl_8056DF70.f4 = arg1;
+        lbl_8056DF70.f8 = arg2;
+        lbl_8056DF70.fC = arg4;
+        lbl_8056DF70.f10 = arg3;
+        lbl_8056DF70.f28 = __cvt_fp2unsigned(lbl_8056E500.f8);
+        lbl_8056DF70.f2C = __cvt_fp2unsigned(lbl_8056E500.fC);
         t[0] = 0;
         t[1] = 0;
         t[2] = 0;
         t[3] = 0;
         fn_803864E0(t);
-        fn_80386258(((T_lbl_8056DF70 *)lbl_8056DF70)->fC);
+        fn_80386258(lbl_8056DF70.fC);
         GXSetColorUpdate(lbl_80570BA8);
         GXSetAlphaUpdate(1);
         GXSetZMode(1, lbl_8056FBD0, 0);
@@ -328,11 +328,11 @@ void fn_8039A758(void) {
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern s32 lbl_8056FBD0;
 
-    if (fn_80392878(((T_lbl_8056DF70 *)lbl_8056DF70)->fC) != 0) {
-        fn_8039A484(0, ((T_lbl_8056DF70 *)lbl_8056DF70)->f20, ((T_lbl_8056DF70 *)lbl_8056DF70)->f14);
+    if (fn_80392878(lbl_8056DF70.fC) != 0) {
+        fn_8039A484(0, lbl_8056DF70.f20, lbl_8056DF70.f14);
         GXSetBlendMode(0, 1, 0, 5);
         GXSetColorUpdate(1);
         GXSetAlphaUpdate(1);
@@ -345,11 +345,11 @@ void fn_8039A7D8(void) {
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern s32 lbl_8056E020[];
     extern s32 lbl_8056FBD0;
 
-    if (fn_80392878(((T_lbl_8056DF70 *)lbl_8056DF70)->fC) != 0) {
+    if (fn_80392878(lbl_8056DF70.fC) != 0) {
         GXSetColorUpdate(1);
         GXSetAlphaUpdate(0);
         GXSetZMode(1, lbl_8056FBD0, 0);
@@ -364,11 +364,11 @@ void fn_8039A840(void) {
     void GXSetColorUpdate(s32);
     void GXSetAlphaUpdate(s32);
     void GXSetZMode(s32, s32, s32);
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern s32 lbl_8056E020[];
     extern s32 lbl_8056FBD0;
 
-    if (fn_80392878(((T_lbl_8056DF70 *)lbl_8056DF70)->fC) != 0) {
+    if (fn_80392878(lbl_8056DF70.fC) != 0) {
         GXSetCullMode(0);
         GXSetColorUpdate(1);
         GXSetAlphaUpdate(1);
@@ -388,10 +388,10 @@ s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     M2C_UNK GXSetTevSwapMode(s32, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 fn_80392878(s32);
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
     extern u8 lbl_8056DFE8[];
     static s32 lbl_8056FBE4 = 1; /* referenced only here (DOL scan); function-local static: its load floats above the prologue stores */
-    if (lbl_8056FBE4 != 0 && fn_80392878(((T_lbl_8056DF70 *)lbl_8056DF70)->fC) != 0) {
+    if (lbl_8056FBE4 != 0 && fn_80392878(lbl_8056DF70.fC) != 0) {
         GXSetTevSwapMode(arg0, 0, 0);
         GXSetTevOrder(arg0, arg1, 7, 0xFF);
         GXSetTexCoordGen2(arg1, 0, 0, 0x30, 0, 0x7D);
@@ -408,9 +408,9 @@ s32 fn_8039A8B0(s32 arg0, s32 arg1) {
 void fn_8039A9CC(s32 arg0) {
     s32 fn_80392878(s32);
     void fn_8039A08C(s32);
-    extern u8 lbl_8056DF70[];
+    extern T_lbl_8056DF70 lbl_8056DF70;
 
-    if (fn_80392878(((T_lbl_8056DF70 *)lbl_8056DF70)->fC) != 0) {
+    if (fn_80392878(lbl_8056DF70.fC) != 0) {
         fn_8039A08C(arg0);
     }
 }

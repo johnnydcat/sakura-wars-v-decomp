@@ -22,7 +22,7 @@ typedef struct Obj803E58A0_f2C { Obj803E58A0_f2C_MEMBERS } Obj803E58A0_f2C;
     u32 f0; \
     void *f4; \
     u8 p8[0x20]; \
-    s32 f28; \
+    struct Obj803E58A0_f28 *f28; \
     struct Obj803E58A0_f2C *f2C; \
     f32 f30; \
     f32 f34; \
@@ -184,11 +184,11 @@ f32 t;
 t=fn_80022DB8(arg0,ABDA_SWAP32(arg0->f2C->f28));
 t=fn_8039DFA8(fn_80381544(182.044449f*(arg0->f40*t+SwapF32Pair_8005F35C((f32*)(arg0->f2C->f24)))));
 t=1.0f+t;
-SetRandomVector((f32*)(&arg0->f30),
-t*arg0->f44+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f8)),
-t*arg0->f48+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f10)),
-t*arg0->f4C+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f18)),
-t*arg0->f50+SwapF32Pair_8005F35C((f32*)(&arg0->f2C->f20)));
+SetRandomVector((&arg0->f30),
+t*arg0->f44+SwapF32Pair_8005F35C((&arg0->f2C->f8)),
+t*arg0->f48+SwapF32Pair_8005F35C((&arg0->f2C->f10)),
+t*arg0->f4C+SwapF32Pair_8005F35C((&arg0->f2C->f18)),
+t*arg0->f50+SwapF32Pair_8005F35C((&arg0->f2C->f20)));
 }
 
 void fn_80031A3C(Obj803E58A0 *arg0) {
@@ -211,10 +211,10 @@ void fn_80031A7C(Obj803E58A0 *arg0) {
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
             raw2 = obj->f30;
             fn_80022E7C(arg0, arg0->f28, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), &arg0->f30, 0);
-            ((Obj803E58A0_f28 *)((void *)arg0->f28))->f58 |= 2;
+            arg0->f28->f58 |= 2;
         } else {
             raw2 = obj->f30;
-            fn_80022E7C(arg0, arg0->f28 + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), &arg0->f30, 0);
+            fn_80022E7C(arg0, ((s32)arg0->f28) + 0x10, ((raw2 >> 24) | ((raw2 >> 8) & 0xFF00)) | ((raw2 << 24) | ((raw2 << 8) & 0xFF0000)), &arg0->f30, 0);
         }
     }
 }

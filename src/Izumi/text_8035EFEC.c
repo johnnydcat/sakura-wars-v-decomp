@@ -102,12 +102,13 @@ f32 fn_8035F120(S8035F120 *arg0) {
 
 void fn_8035F13C(Obj804389E0 *arg0);
 void fn_8035F13C(Obj804389E0 *arg0) {
+    Vfn_8035F13C_arg0 *self = (Vfn_8035F13C_arg0 *)arg0;
     M2C_UNK fn_803A15F8(void *);
 
     arg0->f0 = 0x544D4348;
     fn_803A15F8(&arg0->f3C);
     arg0->f4 &= ~0x20000000;
-    ((Vfn_8035F13C_arg0 *)arg0)->f44 = 0.0f;
+    self->f44 = 0.0f;
 }
 
 void fn_8035F18C(void) {

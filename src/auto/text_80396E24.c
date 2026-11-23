@@ -1,13 +1,6 @@
 /* Functions from 0x80396E24 to 0x8039759C, a part of text_80396AC8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80396E24: first parameter of fn_80396E24 */
-#define S80396E24_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u16 *f8; \
-    s32 fC;
-typedef struct S80396E24 { S80396E24_MEMBERS } S80396E24;
 /* S80396F34: first parameter of fn_80396F34; merged: S80396FF4, S803970B4 */
 #define S80396F34_MEMBERS \
     u8 p0[0x4]; \
@@ -34,9 +27,6 @@ typedef struct S8039740C { S8039740C_MEMBERS } S8039740C;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80396E24_p T_fn_80396E24_p;
 typedef struct T_fn_80396F34_p T_fn_80396F34_p;
-typedef struct T_fn_80396FF4_p T_fn_80396FF4_p;
-typedef struct T_fn_803970B4_p T_fn_803970B4_p;
-typedef struct T_fn_80397160_p T_fn_80397160_p;
 typedef struct T_fn_8039722C_obj T_fn_8039722C_obj;
 typedef struct T_fn_8039722C_obj_f1C T_fn_8039722C_obj_f1C;
 typedef struct T_fn_8039722C_obj_f14 T_fn_8039722C_obj_f14;
@@ -62,30 +52,6 @@ struct T_fn_80396E24_p { T_fn_80396E24_p_MEMBERS };
     u8 pC[0x6]; \
     u16 f12;
 struct T_fn_80396F34_p { T_fn_80396F34_p_MEMBERS };
-#define T_fn_80396FF4_p_MEMBERS \
-    u16 f0; \
-    u16 f2; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x6]; \
-    u16 f12;
-struct T_fn_80396FF4_p { T_fn_80396FF4_p_MEMBERS };
-#define T_fn_803970B4_p_MEMBERS \
-    u16 f0; \
-    u16 f2; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x6]; \
-    u16 f12;
-struct T_fn_803970B4_p { T_fn_803970B4_p_MEMBERS };
-#define T_fn_80397160_p_MEMBERS \
-    u16 f0; \
-    u16 f2; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x6]; \
-    u16 f12;
-struct T_fn_80397160_p { T_fn_80397160_p_MEMBERS };
 #define T_fn_8039722C_obj_MEMBERS \
     u8 p0[0x14]; \
     struct T_fn_8039722C_obj_f14 *f14; \
@@ -148,7 +114,7 @@ void fn_80396D90(void *arg0);
 
 u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3);
 
-f32 fn_80396E24(S80396E24 *arg0,u32 arg1,f32 time) {
+f32 fn_80396E24(T_fn_8039722C_obj_f1C_f1C *arg0,u32 arg1,f32 time) {
 extern f32 lbl_805759F8;
 extern f32 lbl_805759FC;
 extern f32 lbl_80575A00;
@@ -194,7 +160,7 @@ s32 fn_80396F34(S80396F34 *arg0, u32 arg1, f32 farg0) {
 
 s32 fn_80396FF4(S80396F34 *arg0, u32 arg1, f32 farg0) {
     void fn_8039AE54();
-    T_fn_80396FF4_p *p;
+    T_fn_80396F34_p *p;
     f32 lo;
     f32 hi;
     f32 t;
@@ -213,7 +179,7 @@ s32 fn_80396FF4(S80396F34 *arg0, u32 arg1, f32 farg0) {
 
 s32 fn_803970B4(S80396F34 *arg0, u32 arg1, f32 farg0) {
     s32 fn_803A0C8C(s32, s32, f32);
-    T_fn_803970B4_p *p;
+    T_fn_80396F34_p *p;
     f32 lo;
     f32 hi;
 
@@ -226,13 +192,13 @@ s32 fn_803970B4(S80396F34 *arg0, u32 arg1, f32 farg0) {
     return fn_803A0C8C(p->f4, p->f8, (farg0 - lo) / (hi - lo));
 }
 
-s32 fn_80397160(S80397160 *arg0, const void *arg1, u32 arg2, f32 farg0) {
+s32 fn_80397160(S80397160 *arg0, const T_fn_8039722C_obj_f1C_f1C *arg1, u32 arg2, f32 farg0) {
     extern f32 lbl_80575A08;
-    T_fn_80397160_p *p;
+    T_fn_80396F34_p *p;
     f32 lo;
     f32 hi;
 
-    p = (void *) (((T_fn_8039722C_obj_f1C_f1C *)arg1)->fC + fn_80396DC8(((T_fn_8039722C_obj_f1C_f1C *)arg1)->f8, 0, ((s32)((T_fn_8039722C_obj_f1C_f1C *)arg1)->f4), (u16) arg2) * 16);
+    p = (void *) (arg1->fC + fn_80396DC8(arg1->f8, 0, ((s32)arg1->f4), (u16) arg2) * 16);
     arg0->f1C = p->f4;
     arg0->f1E = p->f8;
     if (p->f0 != 1) {
@@ -256,7 +222,7 @@ void fn_8039722C(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) {
     f32 length;
     u8 *base;
     u32 *baseFlags, *masks;
-    u8 *track;
+    T_fn_8039722C_obj_f1C_f1C *track;
     s32 count, channel;
     f32 *dst;
     u32 mask;
@@ -271,7 +237,7 @@ void fn_8039722C(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) {
     base=a->f24;
     baseFlags=a->f2C;
     masks=b->f18;
-    track=((u8*)b->f1C);
+    track=(T_fn_8039722C_obj_f1C_f1C *)(((u8*)b->f1C));
     for(;count>0;count--,masks++,base+=0x40,baseFlags++,out+=16,flags++) {
         mask=*masks;
         *flags=*baseFlags | (mask & 0xF0);
@@ -281,23 +247,23 @@ void fn_8039722C(s32 arg0, s32 arg1, T_fn_8039722C_obj *obj, f32 time) {
         for(channel=0;mask;mask<<=1,channel++,dst++) {
             if(mask & 0x80000000) {
                 f32 t;
-                if(!(((T_fn_8039722C_obj_f1C_f1C *)track)->f0&0x80000000)) { index=frame; t=time; }
+                if(!(track->f0&0x80000000)) { index=frame; t=time; }
                 else {
                     f32 cycle;
-                    duration=((T_fn_8039722C_obj_f1C_f1C *)track)->f8[((T_fn_8039722C_obj_f1C_f1C *)track)->f4-1];
+                    duration=track->f8[track->f4-1];
                     fn_8039AE10(&length,&duration);
                     cycle = length;
                     index=(u32)frame%duration;
                     t=atan2(time,cycle);
                 }
                 switch(channel) {
-                case 0: case 1: case 2: case 3: case 4: *dst=fn_80396E24((S80396E24 *)track,index,t); break;
+                case 0: case 1: case 2: case 3: case 4: *dst=fn_80396E24(track,index,t); break;
                 case 6: *(s32*)dst=fn_80396FF4((S80396F34 *)track,index,t); break;
                 case 12: case 13: case 14: *(s32*)dst=fn_80396F34((S80396F34 *)track,index,t); break;
                 case 5: case 8: case 9: case 10: case 11: *(s32*)dst=fn_803970B4((S80396F34 *)track,index,t); break;
                 case 7: *flags |= fn_80397160((S80397160 *)out,track,index,t); break;
                 }
-                track+=0x10;
+                track = (T_fn_8039722C_obj_f1C_f1C *)((u8 *)track + 0x10);
             }
         }
     }

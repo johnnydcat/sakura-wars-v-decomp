@@ -105,7 +105,7 @@ extern void fn_803ABC88();
 void *lbl_803F7E18[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0D9C, (void *)fn_8018CEA4, (void *)fn_803ABC64, (void *)fn_803ABC68, (void *)fn_803ABC6C, (void *)fn_8018D4E0, (void *)fn_803ABC74, (void *)fn_8018D50C, (void *)fn_803ABC7C, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_8018CC3C, (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0E14, (void *)fn_8019A3D0, (void *)fn_800F0E1C, (void *)fn_8018CD3C, (void *)fn_800F02DC, (void *)fn_800F0D20, (void *)fn_8018D578, (void *)fn_800F0CA8 };
 void *lbl_803F7E78[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0D24, (void *)fn_801A54E8, (void *)fn_801A54EC, (void *)fn_803ABC68, (void *)fn_801A5624, (void *)fn_801A5778, (void *)fn_801A57C0, (void *)fn_803ABC78, (void *)fn_801A57C4, (void *)fn_803ABC80, (void *)fn_803ABC88, (void *)fn_801A47CC, (void *)0x00000000, (void *)0x00000000, (void *)fn_800F0E0C, (void *)fn_800F0478, (void *)fn_800F0470, (void *)fn_801BC2B8, (void *)fn_801BC388, (void *)fn_801B2B30, (void *)fn_800F0310, (void *)fn_800F0BE4, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)fn_800F02F4, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)fn_801BE074, (void *)fn_801BE0F0, (void *)fn_800F0554, (void *)fn_800F02EC, (void *)fn_801BFFF8, (void *)fn_801C01AC, (void *)fn_801C0258, (void *)fn_801BD9DC, (void *)fn_801BDD0C, (void *)fn_800F02E4, (void *)fn_800F054C, (void *)0x00000000 };
 
-extern s32 lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 
@@ -113,11 +113,13 @@ void *fn_8001787C(s32);
 
 extern M2C_UNK lbl_8056FF88;
 
-void *fn_800F0BA0(void *arg0) {
+/* T_fn_800F0BA0_arg0: what arg0 of fn_800F0BA0 points to */
+typedef struct T_fn_800F0BA0_arg0 { u8 p0[0x10]; void *f10; u8 p14[0x20]; void *f34; } T_fn_800F0BA0_arg0;
+void *fn_800F0BA0(T_fn_800F0BA0_arg0 *arg0) {
     M2C_UNK fn_801A3E10();
     fn_801A3E10();
-    *(void **)((char *)arg0 + 0x10) = lbl_803F7E78;
-    *(void **)((char *)arg0 + 0x34) = ((u8 *)lbl_803F7E78) + 0x38;
+    arg0->f10 = lbl_803F7E78;
+    arg0->f34 = ((u8 *)lbl_803F7E78) + 0x38;
     return arg0;
 }
 
@@ -151,7 +153,7 @@ void *fn_800F0C64(void *arg0) {
 void fn_800F0CA8(Obj803F7E18 *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
-    extern M2C_UNK lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
 
     T_lbl_8056FFBC_fBB4 *other;
     T_fn_800F0CA8_obj *obj;
@@ -166,7 +168,7 @@ void fn_800F0CA8(Obj803F7E18 *arg0, s32 arg1) {
         if (arg1 != 0x30) goto out;
     }
     p = (void *) lbl_8056FF88;
-    other = ((T_lbl_8056FFBC *)((void *) lbl_8056FFBC))->fBB4;
+    other = lbl_8056FFBC->fBB4;
     if (p != NULL) {
         p = p->f88;
     } else {

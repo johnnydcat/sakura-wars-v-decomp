@@ -183,11 +183,8 @@ typedef struct T_fn_80050AC0_i {
     s32 f0;
 } T_fn_80050AC0_i;
 
-typedef struct T_fn_80050AC0_j {
-    s32 f0;
-} T_fn_80050AC0_j;
 void fn_80050AC0(Obj803E68B8 *arg0) {
-void fn_80050C8C(void *,void *,void *);
+void fn_80050C8C(void *,void *,T_fn_80050AC0_motion *);
 M2C_UNK fn_8036AF3C(s32,void *,f32);
 
 T_fn_80050AC0_motion *motion;
@@ -200,20 +197,20 @@ if(motion){
 arg0->f34=motion->f4C;
 if(arg0->f34<arg0->f38){
 for(i=0;i<arg0->f30;i++){
-void *table=arg0->f2C->f0;
-void *node=(((T_fn_80050AC0_f4 *)((T_T_Obj803E68B8_2C_0 *)table)->f4)->f0[i]);
-entry=((T_fn_80050AC0_node *)node)->f4;
-if(!((T_fn_80050AC0_i *)((u8*)(void*)arg0->f3C+i*4))->f0 && ReadSwapF32(entry)>=0.0f && arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
-((T_fn_80050AC0_i *)((u8*)(void*)arg0->f3C+i*4))->f0=0;
+T_T_Obj803E68B8_2C_0 *table = arg0->f2C->f0;
+T_fn_80050AC0_node *node =(((T_fn_80050AC0_f4 *)table->f4)->f0[i]);
+entry=node->f4;
+if(!((T_fn_80050AC0_i *)((u8*)arg0->f3C+i*4))->f0 && ReadSwapF32(entry)>=0.0f && arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
+((T_fn_80050AC0_i *)((u8*)arg0->f3C+i*4))->f0=0;
 }
 }
 for(j=0;j<arg0->f30;j++){
-void *table=arg0->f2C->f0;
-void *node=(((T_fn_80050AC0_f4 *)((T_T_Obj803E68B8_2C_0 *)table)->f4)->f0[j]);
-entry=((T_fn_80050AC0_node *)node)->f4;
-if(ReadSwapF32(entry)<0.0f || (!((T_fn_80050AC0_j *)((u8*)(void*)arg0->f3C+j*4))->f0 && arg0->f34>=ReadSwapF32(entry))){
+T_T_Obj803E68B8_2C_0 *table = arg0->f2C->f0;
+T_fn_80050AC0_node *node =(((T_fn_80050AC0_f4 *)table->f4)->f0[j]);
+entry=node->f4;
+if(ReadSwapF32(entry)<0.0f || (!((T_fn_80050AC0_i *)((u8*)arg0->f3C+j*4))->f0 && arg0->f34>=ReadSwapF32(entry))){
 if(arg0->f20->f74)fn_80050C8C(arg0,entry,motion);
-((T_fn_80050AC0_j *)((u8*)(void*)arg0->f3C+j*4))->f0=1;
+((T_fn_80050AC0_i *)((u8*)arg0->f3C+j*4))->f0=1;
 }
 }
 ((M2C_UNK (*)(void*,f32))fn_8036AF3C)(motion,arg0->f34);
@@ -222,8 +219,8 @@ arg0->f38=arg0->f34;
 }
 }
 
-void fn_80050C8C(void *arg0, void *arg1, void *arg2);
-void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
+void fn_80050C8C(void *arg0, void *arg1, T_fn_80050AC0_motion *arg2);
+void fn_80050C8C(void *arg0, void *arg1, T_fn_80050AC0_motion *arg2) {
     M2C_UNK fn_8036AF3C(s32, void *, f32);
     s32 fn_8036AFF0(void *, void *, s32);
     

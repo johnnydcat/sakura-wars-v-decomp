@@ -19,31 +19,32 @@ extern "C" {
     s32 f90;
 typedef struct T8014A344_p { T8014A344_p_MEMBERS } T8014A344_p;
 /* T8014AAD4_arg0: object behind fn_8014AAD4:arg0, fn_8014AEB8:arg0, fn_8014B0F8:arg0 (inferred from its accesses, s51) */
-#define T8014AAD4_arg0_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4; \
-    u8 p8[0x50]; \
-    u8 *f58; \
-    u8 p5C[0x4]; \
+typedef struct T8014AAD4_arg0 {
+    u8 p0[0x4];
+    u32 f4;
+    u8 p8[0x2C];
+    u8 f34[0x24];
+    u8 *f58;
+    u8 p5C[0x4];
     void **f60;
-typedef struct T8014AAD4_arg0 { T8014AAD4_arg0_MEMBERS } T8014AAD4_arg0;
+} T8014AAD4_arg0;
 /* Tgroup_find_w_id: object behind fn_8014A114:p, fn_8014A114:state, fn_8014A244:temp_r3, fn_8014A2C4:result (+23 more) (inferred from its accesses, s51) */
-#define Tgroup_find_w_id_MEMBERS \
-    u8 p0[0x4C]; \
-    s32 f4C; \
-    u8 p50[0x30]; \
-    struct Tgroup_find_w_id_f80 *f80; \
-    s32 f84; \
-    u8 p88[0x1C]; \
-    u32 fA4; \
-    u8 pA8[0x14]; \
-    void *fBC; \
-    u8 pC0[0x4]; \
-    s32 fC4; \
-    u8 pC8[0xAB4]; \
-    u32 fB7C; \
-    void *fB80;
-typedef struct Tgroup_find_w_id { Tgroup_find_w_id_MEMBERS } Tgroup_find_w_id;
+typedef struct Tgroup_find_w_id {
+    u8 p0[0x4C];
+    s32 f4C;
+    u8 p50[0x30];
+    struct Tgroup_find_w_id_f80 *f80;
+    s32 f84;
+    u8 p88[0x1C];
+    u32 fA4;
+    u8 pA8[0x14];
+    void *fBC;
+    u8 pC0[0x4];
+    s32 fC4;
+    u8 pC8[0xAB4];
+    u32 fB7C;
+    struct GroupEntry *fB80;
+} Tgroup_find_w_id;
 /* S801A67E0: first parameter of actor_ready */
 /* S80149E6C: first parameter of fn_80149E6C */
 #define S80149E6C_MEMBERS \
@@ -61,7 +62,6 @@ typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
 typedef struct Obj80401BA0_f194 Obj80401BA0_f194;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_lbl_8056FFBC_f64 T_lbl_8056FFBC_f64;
-typedef struct T_group_find_n_w_mgr T_group_find_n_w_mgr;
 typedef struct T_801499A8_10 T_801499A8_10;
 typedef struct T_801499A8_11 T_801499A8_11;
 #define T_lbl_8056FFBC_MEMBERS \
@@ -118,10 +118,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p0[0x60]; \
     void *f60;
 struct T_lbl_8056FFBC_f64 { T_lbl_8056FFBC_f64_MEMBERS };
-#define T_group_find_n_w_mgr_MEMBERS \
-    u8 p0[0xB80]; \
-    void *fB80;
-struct T_group_find_n_w_mgr { T_group_find_n_w_mgr_MEMBERS };
 #define T_801499A8_10_MEMBERS \
     u8 p0[0xA4]; \
     s32 fA4;
@@ -131,29 +127,9 @@ struct T_801499A8_10 { T_801499A8_10_MEMBERS };
     u32 fA4;
 struct T_801499A8_11 { T_801499A8_11_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_group_find_n_w_mgr_2 T_group_find_n_w_mgr_2;
-#define T_group_find_n_w_mgr_2_MEMBERS \
-    u8 p0[0xB80]; \
-    void *fB80;
-struct T_group_find_n_w_mgr_2 { T_group_find_n_w_mgr_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_group_find_n_w_mgr_3 T_group_find_n_w_mgr_3;
-#define T_group_find_n_w_mgr_3_MEMBERS \
-    u8 p0[0xB80]; \
-    void *fB80;
-struct T_group_find_n_w_mgr_3 { T_group_find_n_w_mgr_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_group_find_n_w_mgr_4 T_group_find_n_w_mgr_4;
-#define T_group_find_n_w_mgr_4_MEMBERS \
-    u8 p0[0xB80]; \
-    void *fB80;
-struct T_group_find_n_w_mgr_4 { T_group_find_n_w_mgr_4_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_group_find_n_w_mgr_5 T_group_find_n_w_mgr_5;
-#define T_group_find_n_w_mgr_5_MEMBERS \
-    u8 p0[0xB80]; \
-    void *fB80;
-struct T_group_find_n_w_mgr_5 { T_group_find_n_w_mgr_5_MEMBERS };
 extern void *lbl_80401BA0[];
 extern void fn_8014B3A8();
 extern void fn_8014B3B0();
@@ -168,7 +144,7 @@ extern void fn_803ABC88();
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
 void fn_8014AEB8(T8014AAD4_arg0 *,s32);
-s32 fn_8014B0F8(void*,u32);
+s32 fn_8014B0F8(T8014AAD4_arg0 *,u32);
 M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 void fn_80165224(void*);
 u32 fn_801CC49C(void**,s32*);
@@ -214,12 +190,8 @@ static inline s32 actor_ready(S801A67E0 *actor) {
 s32 fn_80188764(void);
 
 typedef struct GroupEntry { s32 id; u32 count; u32 *list; s32 unkC; } GroupEntry;
-typedef struct V_group_find_w_mgr {
-    u8 p0[0xB80];
-    GroupEntry * fB80;
-} V_group_find_w_mgr;
-static inline GroupEntry *group_find_w(u32 i, V_group_find_w_mgr *mgr, s32 id) {
- for(i=0;i<((Tgroup_find_w_id *)mgr)->fB7C;i++) {
+static inline GroupEntry *group_find_w(u32 i, Tgroup_find_w_id *mgr, s32 id) {
+ for(i=0;i<mgr->fB7C;i++) {
   if(id==mgr->fB80[i].id) return &mgr->fB80[i];
  }
  return (GroupEntry *) NULL;
@@ -235,24 +207,16 @@ static inline GroupEntry *group_find_n_w(V_group_find_n_w_mgr *mgr, s32 id, u32 
  }
  return (GroupEntry *) NULL;
 }
-typedef struct V_group_find_mgr {
-    u8 p0[0xB80];
-    GroupEntry * fB80;
-} V_group_find_mgr;
 static inline GroupEntry *group_find(Tgroup_find_w_id *mgr, s32 id) {
     u32 i;
     for (i = 0; i < mgr->fB7C; i++) {
-        if (id == ((V_group_find_mgr *)mgr)->fB80[i].id) {
-            return &((V_group_find_mgr *)mgr)->fB80[i];
+        if (id == mgr->fB80[i].id) {
+            return &mgr->fB80[i];
         }
     }
     return (GroupEntry *) NULL;
 }
-typedef struct V_group_find_n_mgr {
-    u8 p0[0xB80];
-    GroupEntry * fB80;
-} V_group_find_n_mgr;
-static inline GroupEntry *group_find_n(V_group_find_n_mgr *mgr, s32 id, u32 count) {
+static inline GroupEntry *group_find_n(V_group_find_n_w_mgr *mgr, s32 id, u32 count) {
     u32 i;
     for (i = 0; i < count; i++) {
         if (id == mgr->fB80[i].id)
@@ -280,13 +244,9 @@ static inline u32 group_count(Tgroup_find_w_id *mgr, s32 id) {
     if (e != NULL) return e->count;
     return 0;
 }
-typedef struct V_group_count_w_mgr {
-    u8 p0[0xB80];
-    GroupEntry * fB80;
-} V_group_count_w_mgr;
-static inline u32 group_count_w(u32 i, V_group_count_w_mgr *mgr, s32 id) {
+static inline u32 group_count_w(u32 i, Tgroup_find_w_id *mgr, s32 id) {
     GroupEntry *e;
-    for (i = 0; i < ((Tgroup_find_w_id *)mgr)->fB7C; i++) {
+    for (i = 0; i < mgr->fB7C; i++) {
         if (id == mgr->fB80[i].id) {
             e = &mgr->fB80[i];
             goto found;
@@ -337,7 +297,7 @@ void fn_80149A4C(Obj80401BA0 *arg0) {
 }
 
 void fn_80149A94(Obj80401BA0 *arg0) {
- M2C_UNK fn_8014A344(void *,s32);
+ M2C_UNK fn_8014A344(Obj80401BA0 *,s32);
  void fn_8014A30C(Obj80401BA0 *);
  s32 fn_80188764(void);
  s32 st, v;
@@ -359,7 +319,7 @@ void fn_80149A94(Obj80401BA0 *arg0) {
  done:;
 }
 void fn_80149BC0(Obj80401BA0 *arg0) {
- s32 fn_8014A344(void*,s32); void fn_8014A4C4(Obj80401BA0 *); void fn_8014A8C8(Obj80401BA0 *); void fn_8014ADEC(Obj80401BA0 *); void fn_8014B02C(Obj80401BA0 *,s32); s32 fn_8014BFF0(void*); void fn_803ABC68(void*);
+ s32 fn_8014A344(Obj80401BA0 *,s32); void fn_8014A4C4(Obj80401BA0 *); void fn_8014A8C8(Obj80401BA0 *); void fn_8014ADEC(Obj80401BA0 *); void fn_8014B02C(Obj80401BA0 *,s32); s32 fn_8014BFF0(void*); void fn_803ABC68(void*);
  f32 delta; s32 busy;
  if((arg0->f4&0x40000000) || arg0->f4C==0) return;
  if(arg0->f198>=0.0f) {
@@ -481,7 +441,7 @@ void fn_8014A114(Obj80401BA0 *arg0, u32 arg1) {
 case 2: case 12: case 16: case 33: case 35: case 39: case 50: case 55: case 57: case 82: case 92: case 120: case 121:
 fn_8014A22C(arg0); break;
 case 98:
-if(lbl_8056FF88) p=(Tgroup_find_w_id *)lbl_8056FF88->f88; else p=0;
+if(lbl_8056FF88) p=lbl_8056FF88->f88; else p=0;
 state=(p->f80)->f50;
 switch(state) {
 case 1: fn_8014A30C(arg0); break;
@@ -514,7 +474,7 @@ void fn_8014A22C(Obj80401BA0 *arg0) {
 
 void fn_8014A244(Obj80401BA0 *arg0, s32 arg1) {
     extern T_lbl_8056FFBC *lbl_8056FFBC;
-    M2C_UNK fn_8014A344(void *, s32);
+    M2C_UNK fn_8014A344(Obj80401BA0 *, s32);
     s32 temp_r3;
     s32 v;
     s32 var_r5;
@@ -560,10 +520,11 @@ typedef struct V_fn_8014A30C_arg0 {
     volatile s32 f4;
 } V_fn_8014A30C_arg0;
 void fn_8014A30C(Obj80401BA0 *arg0) {
+    V_fn_8014A30C_arg0 *self = (V_fn_8014A30C_arg0 *)arg0;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
     s32 temp_r5;
 
-    if (((V_fn_8014A30C_arg0 *)arg0)->f4 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+    if (self->f4 & 1) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
         temp_r5 = lbl_8056FFBC->f68;
         if (temp_r5 != 0) {
             arg0->f194 = (void *)temp_r5;
@@ -573,7 +534,7 @@ void fn_8014A30C(Obj80401BA0 *arg0) {
     }
 }
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-s32 fn_8014A344(void *arg0, s32 input) {
+s32 fn_8014A344(Obj80401BA0 *arg0, s32 input) {
 s32 fn_801C128C(void *);
 s32 fn_801CC084(s32);
 extern T_lbl_8056FF88 *lbl_8056FF88;
@@ -586,7 +547,7 @@ arg1=(s32 *)input;
 a=(S801A67E0 *)(((void *)lbl_8056FFBC->f68));
 b=(Tgroup_find_w_id *)current_actor();
 if(!a || !b) return 0;
-if(!actor_ready((S801A67E0 *)a)) return 0;
+if(!actor_ready(a)) return 0;
 if(fn_801C128C(a)) return 0;
 defaults[0]=1;defaults[1]=1;
 arg1=arg1?arg1:defaults;
@@ -628,7 +589,7 @@ void fn_8014A4C4(Obj80401BA0 *arg0)
   GroupEntry *entry;
   u32 groups;
   id = lbl_8056FF68->fC;
-  entry = group_find_w(0, (V_group_find_w_mgr *)(lbl_8056FFBC->f50), id);
+  entry = group_find_w(0, (lbl_8056FFBC->f50), id);
   removed = 0;
   enabled = 1;
   if (arg0->f194)
@@ -714,7 +675,7 @@ void fn_8014A8C8(Obj80401BA0 *arg0) {
  
  Obj80403420 *obj;
  s32 index;
- if(group_count_w(0,(V_group_count_w_mgr *)(lbl_8056FFBC->f50),lbl_8056FF68->fC)<=1) return;
+ if(group_count_w(0,(lbl_8056FFBC->f50),lbl_8056FF68->fC)<=1) return;
  if(fn_8019F8C0(&arg0->f34)==4 && !lbl_8056FF68->f248) return;
  if(lbl_8056FFBC->f90) return;
  index=*(volatile s32 *)&lbl_80401940[0]; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
@@ -740,10 +701,6 @@ typedef struct V_fn_8014AAD4_p {
     u8 p0[0x94];
     s32 f94;
 } V_fn_8014AAD4_p;
-typedef struct V_fn_8014AAD4_root {
-    u8 p0[0x1D4];
-    s32 f1D4;
-} V_fn_8014AAD4_root;
 s32 fn_8014AAD4(T8014AAD4_arg0 *self,s32 which,s32 actor) {
  
  void *items[8];
@@ -808,7 +765,7 @@ reset:
  attachment=(Tgroup_find_w_id *)(M2C_FIELD(arg0->f58,void**,offset));
  attachment->fA4&=~1;
  fn_801685E8(M2C_FIELD(arg0->f58,void**,offset),lbl_8056FFBC->f64->f60,index);
- cur=((Actor801499A8*)(arg0)->f60[entry[0]])->v3(entry[9]);
+ cur=((Actor801499A8*)arg0->f60[entry[0]])->v3(entry[9]);
  linked=(Tgroup_find_w_id *)(M2C_FIELD(arg0->f58,void**,offset));
  linked->fBC=arg0->f60[entry[0]];
  if(cur!=-1)linked->fC4=cur;
@@ -917,7 +874,7 @@ void fn_8014B02C(Obj80401BA0 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_8014B0F8(void *arg0, u32 arg1) {
+s32 fn_8014B0F8(T8014AAD4_arg0 *arg0, u32 arg1) {
     s32 fn_8019F8C0(void *);
     extern T_lbl_8056FF68 *lbl_8056FF68;
     extern const s32 lbl_803BFC10[][2];
@@ -930,9 +887,9 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
     Tgroup_find_w_id *mgr;
     s32 id;
 
-    kind = fn_8019F8C0((u8 *)arg0 + 0x34);
+    kind = fn_8019F8C0(arg0->f34);
     id = lbl_8056FF68->fC;
-    mgr = (Tgroup_find_w_id *)lbl_8056FFBC->f50;
+    mgr = lbl_8056FFBC->f50;
     if (group_count(mgr,id) <= 1) idx = 0;
     else {
         u32 *list;
@@ -940,9 +897,9 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
 
         GroupEntry *e;
         count = mgr->fB7C;
-        e = group_find_n((V_group_find_n_mgr *)mgr,id,count);
+        e = group_find_n((V_group_find_n_w_mgr *)mgr,id,count);
         length.value = e ? e->count : 0;
-        e = group_find_n((V_group_find_n_mgr *)mgr,id,count);
+        e = group_find_n((V_group_find_n_w_mgr *)mgr,id,count);
         list = e ? e->list : 0;
         for(j=0;j<length.value;list++,j++) if(arg1==*list) { idx=j; goto found; }
         idx = -1;

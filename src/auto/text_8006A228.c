@@ -6,19 +6,9 @@
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T8006AB8C_arg2: object behind fn_8006AB8C:arg2, fn_8006B308:arg3 (inferred from its accesses, s51) */
-#define T8006AB8C_arg2_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    u8 p8[0x8]; \
-    s32 f10;
-typedef struct T8006AB8C_arg2 { T8006AB8C_arg2_MEMBERS } T8006AB8C_arg2;
+typedef struct T8006AB8C_arg2 { union { s32 f0; f32 f0_1; }; void *f4; u8 p8[0x8]; s32 f10; } T8006AB8C_arg2;
 /* T8006AB8C_arg3: object behind fn_8006AB8C:arg3, fn_8006B308:arg4 (inferred from its accesses, s51) */
-#define T8006AB8C_arg3_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    u8 p8[0x8]; \
-    s32 f10;
-typedef struct T8006AB8C_arg3 { T8006AB8C_arg3_MEMBERS } T8006AB8C_arg3;
+typedef struct T8006AB8C_arg3 { union { s32 f0; f32 f0_1; }; void *f4; u8 p8[0x8]; s32 f10; } T8006AB8C_arg3;
 /* T8006B308_ref: object behind fn_8006AEE4:str, fn_8006B308:iv, fn_8006B308:ref, fn_8006B308:text (inferred from its accesses, s51) */
 #define T8006B308_ref_MEMBERS \
     u8 p0[0x8]; \
@@ -29,11 +19,6 @@ typedef struct T8006B308_ref { T8006B308_ref_MEMBERS } T8006B308_ref;
     u8 p0[0x4]; \
     u32 f4;
 typedef struct S8006A878 { S8006A878_MEMBERS } S8006A878;
-/* S8006A8CC: first parameter of fn_8006A8CC */
-#define S8006A8CC_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-typedef struct S8006A8CC { S8006A8CC_MEMBERS } S8006A8CC;
 /* S8006ACBC: first parameter of fn_8006ACBC */
 #define S8006ACBC_MEMBERS \
     void *f0;
@@ -53,7 +38,6 @@ typedef struct Obj803E75B0 { Obj803E75B0_MEMBERS } Obj803E75B0;
 typedef struct Obj803E75E8 { Obj803E75E8_MEMBERS } Obj803E75E8;
 /* Obj803E7620: vtable lbl_803E7620 (auto/text_8006A228.c) */
 #define Obj803E7620_MEMBERS
-typedef struct Obj803E7620 { u8 unused; } Obj803E7620;
 /* Obj803E76D0: vtable lbl_803E76D0 (auto/text_8006A228.c); ctor/dtor fn_8006ABC0, fn_8006AC30; alloc size 0x54; base Obj803DFE00 */
 #define Obj803E76D0_MEMBERS \
     Obj803DFE00_MEMBERS \
@@ -67,24 +51,6 @@ typedef struct Obj803E7620 { u8 unused; } Obj803E7620;
     s32 f50;
 typedef struct Obj803E76D0 { Obj803E76D0_MEMBERS } Obj803E76D0;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_8006ACBC_obj T_fn_8006ACBC_obj;
-typedef struct T_fn_8006AE00_old T_fn_8006AE00_old;
-typedef struct T_fn_8006B308_arg3 T_fn_8006B308_arg3;
-typedef struct T_fn_8006B308_arg4 T_fn_8006B308_arg4;
-#define T_fn_8006ACBC_obj_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8006ACBC_obj { T_fn_8006ACBC_obj_MEMBERS };
-#define T_fn_8006AE00_old_MEMBERS \
-    u8 p0[0x8]; \
-    s32 f8;
-struct T_fn_8006AE00_old { T_fn_8006AE00_old_MEMBERS };
-#define T_fn_8006B308_arg3_MEMBERS \
-    f32 f0;
-struct T_fn_8006B308_arg3 { T_fn_8006B308_arg3_MEMBERS };
-#define T_fn_8006B308_arg4_MEMBERS \
-    f32 f0;
-struct T_fn_8006B308_arg4 { T_fn_8006B308_arg4_MEMBERS };
 
 void fn_8039F0F0(f32, f32, const char *, ...);
 
@@ -466,10 +432,10 @@ void fn_8006A878(S8006A878 *arg0) {
     }
 }
 
-void fn_8006A8CC(S8006A8CC *arg0) {
+void fn_8006A8CC(S8006A878 *arg0) {
 M2C_UNK fn_80095C58(s32,const void*,s32);
 s32 fn_80095D08();
-if (((volatile S8006A8CC *)arg0)->f4&0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+if (((volatile S8006A878 *)arg0)->f4&0x8000) { /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 arg0->f4&=~0x8000;
 if(fn_80095D08()!=0) fn_80095C58(fn_80095D08(),lbl_803B83F4,0x13);
 }
@@ -493,17 +459,24 @@ void fn_8006A920(Obj803E75E8 *arg0) {
 }
 
 char lbl_803E7598[0x18] = "script:system not exist";
+/* the script system returned by fn_800A6B60: the flag-log callbacks */
+typedef struct ScriptSystem {
+    u8 p0[0x40];
+    void (*f40)(s32);
+    union { void (*f44)(s32, s32, s32, s32); s32 f44_1; };
+} ScriptSystem;
 
+/* Obj803E75E8: Obj803DFE00 as this unit uses it (the header struct plus the members this unit accesses) */
 void *fn_8006A9A4(s32 arg0) {
  void *fn_8001787C(s32);
  s32 fn_8000D760(s32);
  void *fn_8006A734();
  M2C_UNK fn_800177E8();
- s32 fn_800A6B60(void);
+ ScriptSystem *fn_800A6B60(void);
  s32 fn_800A4098(void *,void *);
  M2C_UNK fn_800179FC(void *, void *, ...);
  extern u8 lbl_803E9F68[];
- Obj803DFE00 *obj,*manager,*result,*p;
+ Obj803E75E8 *obj; ScriptSystem *manager; Obj803E75E8 *result,*p;
  result=fn_8001787C(0x3C);
  if(result) result=fn_8006A734(result,arg0);
  obj=fn_8001787C(0x38);
@@ -511,15 +484,15 @@ void *fn_8006A9A4(s32 arg0) {
  fn_800177E8(obj,result);
  obj->f10=lbl_803E75B0;
  obj->f0=0x5343534D;
- manager=(void*)fn_800A6B60();
+ manager=fn_800A6B60();
  if(manager) {
- M2C_FIELD(manager,void (**)(s32),0x40)=fn_8006A728;
+ manager->f40=fn_8006A728;
  p=(void*)fn_8000D760(4);
  if(p) p->f0=(s32)lbl_803E9F68;
- M2C_FIELD(obj,s32 *,0x34)=fn_800A4098(manager,p);
+ obj->f34=fn_800A4098(manager,p);
  } else {
  fn_800179FC(obj,lbl_803E7598);
- M2C_FIELD(obj,s32 *,0x34)=0;
+ obj->f34=0;
  }
  }
  return result;
@@ -559,7 +532,7 @@ void fn_8006AADC(void) {
 }
 
 void fn_8006AAF0(void) {
-    void fn_8006A8CC(S8006A8CC *);
+    void fn_8006A8CC(S8006A878 *);
 
     if (lbl_8056FDE0 != 0) {
         fn_8006A8CC((void *) lbl_8056FDE0);
@@ -567,16 +540,16 @@ void fn_8006AAF0(void) {
 }
 
 void *fn_8006AB04(Obj803E75B0 *arg0, s32 arg1) {
-    M2C_UNK fn_800A40AC(s32, s32);
-    s32 fn_800A6B60();
-    s32 temp_r3;
+    M2C_UNK fn_800A40AC(ScriptSystem *, s32);
+    ScriptSystem *fn_800A6B60();
+    ScriptSystem *system;
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803E75B0;
         if (arg0->f34 != 0) {
-            temp_r3 = fn_800A6B60();
-            if (temp_r3 != 0) {
-                fn_800A40AC(temp_r3, arg0->f34);
+            system = fn_800A6B60();
+            if (system != 0) {
+                fn_800A40AC(system, arg0->f34);
             }
         }
         fn_80017824(arg0, 0);
@@ -595,7 +568,7 @@ void fn_8006AB8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void *fn_8006ABC0(Obj803E76D0 *arg0, void *parent) {
+void *fn_8006ABC0(Obj803E76D0 *arg0, Obj803E7690 *parent) {
     M2C_UNK fn_800177E8();
 
     fn_800177E8(arg0);
@@ -634,13 +607,14 @@ void *fn_8006AC30(Obj803E76D0 *arg0, s32 arg1) {
 
 void * fn_8006ACBC(void *arg0, s32 arg1);
 void *fn_8006ACBC(void *arg0, s32 arg1) {
+    S8006ACBC *self = (S8006ACBC *)arg0;
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_8037D0E8(void *, s32);
-    T_fn_8006ACBC_obj *obj;
+    T8006B308_ref *obj;
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            obj = ((S8006ACBC *)arg0)->f0;
+            obj = self->f0;
             if (obj != NULL) {
                 if (--obj->f8 == 0) {
                     fn_8037D0E8(obj, 0);
@@ -686,12 +660,16 @@ void fn_8006ADF4(s32 *arg0) {
     *arg0 = 0;
 }
 
+typedef struct V_fn_8006AE00_arg0_f34_arg0_f40_8 {
+    u8 p0[0x4];
+    s32 f4;
+} V_fn_8006AE00_arg0_f34_arg0_f40_8;
 void fn_8006AE00(Obj803E76D0 *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8037D0E8(void *, s32);
     u8 *base;
     s32 off;
-    T_fn_8006AE00_old *old;
-    T_fn_8006ACBC_obj *obj;
+    T8006B308_ref *old;
+    T8006B308_ref *obj;
 
     base = ((u8 *)arg0->f34);
     if (base != NULL) {
@@ -707,7 +685,7 @@ void fn_8006AE00(Obj803E76D0 *arg0, void **arg1, s32 arg2) {
             obj->f8++;
         }
         *(void **)(base + off) = obj;
-        M2C_FIELD(arg0->f34 + arg0->f40 * 8, s32 *, 4) = arg2;
+        ((V_fn_8006AE00_arg0_f34_arg0_f40_8 *)(arg0->f34 + arg0->f40 * 8))->f4 = arg2;
         if (++arg0->f40 >= arg0->f38) {
             arg0->f40 = 0;
         }
@@ -719,6 +697,10 @@ void fn_8006AE00(Obj803E76D0 *arg0, void **arg1, s32 arg2) {
     }
 }
 
+typedef struct V_fn_8006AEE4_arg0_f34_i_8 {
+    void* f0;
+    s32 f4;
+} V_fn_8006AEE4_arg0_f34_i_8;
 void fn_8006AEE4(Obj803E76D0 *arg0) {
 M2C_UNK fn_80360E3C();
 M2C_UNK fn_80360E18();
@@ -743,8 +725,8 @@ fn_80360E3C();
 fn_80360E18(arg0->f4C);
 i=arg0->f3C;
 while(i!=arg0->f40){
-fn_80360E14(M2C_FIELD((u8*)arg0->f34+i*8,s32*,4));
-str=M2C_FIELD((u8*)arg0->f34+i*8,void**,0);
+fn_80360E14(((V_fn_8006AEE4_arg0_f34_i_8 *)((u8*)arg0->f34+i*8))->f4);
+str=((V_fn_8006AEE4_arg0_f34_i_8 *)((u8*)arg0->f34+i*8))->f0;
 fn_8039F0F0((f32)x,(f32)y,str?(char*)str+12:lbl_8056FC10);
 i++;
 y+=arg0->f4C;
@@ -770,13 +752,13 @@ fn_800AEDE4(state,-1);
 void * fn_8006B188(Obj803E7690 *arg0, void *arg1);
 void *fn_8006B188(Obj803E7690 *arg0, void *arg1) {
 void fn_80093C3C(void *,void *,s32);
-s32 fn_800A6B60(void);
+ScriptSystem *fn_800A6B60(void);
 M2C_UNK fn_800179FC(void *, void *, ...);
 M2C_UNK fn_8001788C(void *, void *, ...);
-void *fn_8006ABC0(Obj803E76D0 *,void *);
+void *fn_8006ABC0(Obj803E76D0 *,Obj803E7690 *);
 void fn_8006AB8C(s32,s32,s32,s32);
 void fn_8006AD34(Obj803E76D0 *,s32,s32,s32,s32,s32);
-s32 manager;
+ScriptSystem *manager;
 void *p;
 fn_80093C3C(arg0,arg1,0x123);
 arg0->f10=lbl_803E7690;
@@ -784,7 +766,7 @@ arg0->f0=0x474c464d;
 lbl_8056FDE8=(s32)arg0;
 manager=fn_800A6B60();
 if(!manager) fn_800179FC(arg0,"Script System Not Exist!");
-else {M2C_FIELD(manager,void (**)(s32,s32,s32,s32),0x44)=fn_8006AB8C; fn_8001788C(arg0,"Flag Log Callback Initialized");}
+else {manager->f44=fn_8006AB8C; fn_8001788C(arg0,"Flag Log Callback Initialized");}
 p=fn_8001787C(0x54);
 if(p) p=fn_8006ABC0(p,arg0);
 arg0->f94=p;
@@ -796,19 +778,19 @@ void *fn_8006B250(Obj803E7690 *arg0, s32 arg1) {
     M2C_UNK fn_8001788C(void *, void *, ...);
     M2C_UNK fn_800179FC(void *, void *, ...);
     M2C_UNK fn_80093D04(void *, s32);
-    s32 fn_800A6B60();
+    ScriptSystem *fn_800A6B60();
     s32 zero;
-    s32 temp;
+    ScriptSystem *system;
 
     if (arg0 != NULL) {
         arg0->f10 = (u8 *)lbl_803E7690;
-        temp = fn_800A6B60();
+        system = fn_800A6B60();
         zero = 0;
         lbl_8056FDE8 = zero;
-        if (temp == 0) {
+        if (system == 0) {
             fn_800179FC(arg0, "Script System Not Exist!");
         } else {
-            M2C_FIELD(fn_800A6B60(), s32 *, 0x44) = zero;
+            fn_800A6B60()->f44_1 = zero;
             fn_8001788C(arg0, "Flag Log Callback Released");
         }
         fn_80093D04(arg0, 0);
@@ -839,11 +821,11 @@ if(arg3->f10==2)goto left2;
 goto leftDefault;
 left0:
 if(arg3->f10==0)iv=arg3->f0;
-else if(arg3->f10==1)iv=(s32)((T_fn_8006B308_arg3 *)arg3)->f0;else iv=0;
+else if(arg3->f10==1)iv=(s32)arg3->f0_1;else iv=0;
 fn_803AC8AC(&text,lbl_8056ED38,iv);goto rightValue;
 left1:
 if(arg3->f10==0)fv=(f32)arg3->f0;
-else if(arg3->f10==1)fv=((T_fn_8006B308_arg3 *)arg3)->f0;else fv=0.0f;
+else if(arg3->f10==1)fv=arg3->f0_1;else fv=0.0f;
 fn_803AC8AC(&text,lbl_8056ED40,fv);goto rightValue;
 left2:
 if(arg3->f10!=2)str=lbl_8056ED60;
@@ -859,11 +841,11 @@ if(arg4->f10==2)goto right2;
 goto rightDefault;
 right0:
 if(arg4->f10==0)iv=arg4->f0;
-else if(arg4->f10==1)iv=(s32)((T_fn_8006B308_arg4 *)arg4)->f0;else iv=0;
+else if(arg4->f10==1)iv=(s32)arg4->f0_1;else iv=0;
 fn_803AC8AC(&text,lbl_8056ED50,iv);goto append;
 right1:
 if(arg4->f10==0)fv=(f32)arg4->f0;
-else if(arg4->f10==1)fv=((T_fn_8006B308_arg4 *)arg4)->f0;else fv=0.0f;
+else if(arg4->f10==1)fv=arg4->f0_1;else fv=0.0f;
 fn_803AC8AC(&text,lbl_8056ED54,fv);goto append;
 right2:
 if(arg4->f10!=2)str=lbl_8056ED60;

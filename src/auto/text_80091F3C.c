@@ -2,16 +2,7 @@
 #include "common.h"
 #include "cls/Obj803EAB08.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8009202C: first parameter of fn_8009202C */
-#define S8009202C_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x2C]; \
-    s32 f34; \
-    s32 f38; \
-    u8 p3C[0x1C]; \
-    s32 f58;
-typedef struct S8009202C { S8009202C_MEMBERS } S8009202C;
+/* Obj803EA9B0: first parameter of fn_8009202C */
 /* S80092178: first parameter of fn_80092178 */
 #define S80092178_MEMBERS \
     u8 p0[0x4]; \
@@ -33,11 +24,12 @@ typedef struct T_fn_8009202C_p T_fn_8009202C_p;
     u8 p4[0x40]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define T_fn_8009202C_p_MEMBERS \
-    u8 p0[0x38]; \
+typedef struct T_fn_8009202C_p {
+    u8 p0[0x4];
+    u8 f4[0x34];
     s32 f38;
-struct T_fn_8009202C_p { T_fn_8009202C_p_MEMBERS };
-void fn_8009202C(S8009202C *arg0);
+} T_fn_8009202C_p;
+void fn_8009202C(Obj803EA9B0 *arg0);
 void fn_80092178(S80092178 *arg0);
 void *fn_80091F94(Obj803EA9B0 *arg0, s32 arg1);
 extern void *lbl_803EA948[];
@@ -107,17 +99,17 @@ void fn_80092000(Obj803EA9B0 *arg0) {
     arg0->f4 = temp & 0xFFFF0000;
 }
 
-void fn_80092018(void *arg0);
-void fn_80092018(void *arg0) {
+void fn_80092018(Obj803EA9B0 *arg0);
+void fn_80092018(Obj803EA9B0 *arg0) {
     M2C_UNK fn_80011D80();
-    if (!(((Obj803EA9B0 *)arg0)->f4 & 0x4000)) {
+    if (!(arg0->f4 & 0x4000)) {
         return;
     }
     fn_80011D80();
 }
 
 
-void fn_8009202C(S8009202C *arg0) {
+void fn_8009202C(Obj803EA9B0 *arg0) {
 s32 fn_80011D50(s32,s32,s32); s32 fn_80011D6C(s32); s32 fn_80011D9C(void);
 M2C_UNK fn_800179FC(void*,char*,...);
 void fn_8009429C(void*,s32*);
@@ -128,12 +120,12 @@ s32 i;
 switch(arg0->f58) {
 case 0:
 fn_80092018(arg0);
-fn_80092000((Obj803EA9B0 *)arg0);
+fn_80092000(arg0);
 if(!fn_80011D50(arg0->f38,1,0)) {
 fn_800179FC(arg0,lbl_803EA988); a=-1; fn_8009429C(arg0,&a); return;
 }
 p=(T_fn_8009202C_p *)(&arg0->f4);
-for(i=1;i<arg0->f34;p=(T_fn_8009202C_p *)((u8*)p+4),i++) {
+for(i=1;i<arg0->f34;p=(T_fn_8009202C_p *)p->f4,i++) {
 if(p->f38>=0 && !fn_80011D6C(p->f38)) {
 fn_800179FC(arg0,lbl_803EA988); b=-1; fn_8009429C(arg0,&b); return;
 }

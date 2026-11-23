@@ -131,11 +131,11 @@ void *fn_80031EF4(Obj803E5920 *arg0, s32 arg1) {
 
 void fn_80031F6C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80031E9C(Obj803E5920 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E5920 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x3C);
+    ptr = (Obj803E5920 *)fn_8001BB14(0x3C);
     if (ptr != NULL) {
-        fn_80031E9C((Obj803E5920 *)ptr, arg0, arg1, arg2);
+        fn_80031E9C(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -163,7 +163,7 @@ s32 offset;
 Obj803E5920_f30 *link;
 s32 out;
 u32 i;
-f32 *entry;
+T_fn_80031FD4_node_f4 *entry;
 s32 obj,buf,rx;
 T_T_Obj803E5920_2C_0 *table;
 T_fn_80031FD4_node *node;
@@ -181,12 +181,12 @@ if(buf) {
 buf=fn_8037D2CC(lbl_8056FDA0,count*0x30,0);
 arg0->f34=buf;
 if(buf) {
-link=(Obj803E5920_f30 *)((u8*)arg0->f30);
+link=(Obj803E5920_f30 *)arg0->f30;
 out=buf; i=0; offset=0;
 while(i<count) {
 table=arg0->f2C->f0;
 node=(T_fn_80031FD4_node *)(((T80031FD4_e *)((u8*)table->f4+offset))->f0);
-entry=((f32*)node->f4);
+entry=node->f4;
 next = i==count-1 ? (void*)0 : (void*)((u8 *)link + 0x20);
 link->f4=next;
 link->f8=out;
@@ -194,15 +194,15 @@ link->f0=0;
 link->fC=0;
 link->f10=0;
 link->f14=0;
-link->f18=SwapF32p_8004747C(entry+9);
-link->f1C=ABDA_SWAP32(((T_fn_80031FD4_node_f4 *)entry)->f2C);
+link->f18=SwapF32p_8004747C(((f32 *)entry)+9);
+link->f1C=ABDA_SWAP32(entry->f2C);
 fn_8039E28C((void*)out);
-SetVec4W_80050C8C(&va,SwapF32p_8004747C(entry),SwapF32p_8004747C(entry+1),SwapF32p_8004747C(entry+2));
+SetVec4W_80050C8C(&va,SwapF32p_8004747C(((f32 *)entry)),SwapF32p_8004747C(((f32 *)entry)+1),SwapF32p_8004747C(((f32 *)entry)+2));
 fn_8039E338(out,out,(s32)&va);
-fn_8039EA48(out,out,SwapAngle_80031FD4(SwapF32p_8004747C(entry+3)),SwapAngle_80031FD4(SwapF32p_8004747C(entry+4)),SwapAngle_80031FD4(SwapF32p_8004747C(entry+5)));
-SetVec4W_80050C8C(&vb,SwapF32p_8004747C(entry+6),SwapF32p_8004747C(entry+7),SwapF32p_8004747C(entry+8));
+fn_8039EA48(out,out,SwapAngle_80031FD4(SwapF32p_8004747C(((f32 *)entry)+3)),SwapAngle_80031FD4(SwapF32p_8004747C(((f32 *)entry)+4)),SwapAngle_80031FD4(SwapF32p_8004747C(((f32 *)entry)+5)));
+SetVec4W_80050C8C(&vb,SwapF32p_8004747C(((f32 *)entry)+6),SwapF32p_8004747C(((f32 *)entry)+7),SwapF32p_8004747C(((f32 *)entry)+8));
 fn_8039E3D0(out,out,&vb);
-if(SwapU32_80048E44(((T_fn_80031FD4_node_f4 *)entry)->f28) != 0) link->f0|=0x80000000;
+if(SwapU32_80048E44(entry->f28) != 0) link->f0|=0x80000000;
 offset+=4;i++;link++;out+=0x30;
 }
 return;

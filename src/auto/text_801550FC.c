@@ -13,19 +13,20 @@ typedef struct S801551D4_temp_r31 { S801551D4_temp_r31_MEMBERS } S801551D4_temp_
     u16 f42;
 typedef struct S801551D4_temp_r4 { S801551D4_temp_r4_MEMBERS } S801551D4_temp_r4;
 /* S801552D0_actor: pointer type inferred from use (tinf): fn_801552D0:actor */
-#define S801552D0_actor_MEMBERS \
-    u8 p0[0x94]; \
-    s32 f94; \
-    u8 p98[0x1A0]; \
-    struct S801552D0_data *f238; \
-    u8 p23C[0x220]; \
-    s32 f45C; \
-    u8 p460[0x4C]; \
-    f32 f4AC; \
-    f32 f4B0; \
-    f32 f4B4; \
+typedef struct S801552D0_actor {
+    u8 p0[0x94];
+    s32 f94;
+    u8 p98[0x1A0];
+    struct S801552D0_data *f238;
+    u8 p23C[0x1C8];
+    u8 f404[0x58];
+    s32 f45C;
+    u8 p460[0x4C];
+    f32 f4AC;
+    f32 f4B0;
+    f32 f4B4;
     f32 f4B8;
-typedef struct S801552D0_actor { S801552D0_actor_MEMBERS } S801552D0_actor;
+} S801552D0_actor;
 /* S801552D0_context: pointer type inferred from use (tinf): fn_801552D0:context */
 #define S801552D0_context_MEMBERS \
     u8 p0[0x14]; \
@@ -80,10 +81,6 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 
 typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
-typedef struct V_fn_801550FC_arg0 {
-    u8 p0[0x48];
-    s32 f48;
-} V_fn_801550FC_arg0;
 void *fn_801550FC(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8();
     M2C_UNK fn_8019A248(s32, s32);
@@ -237,7 +234,7 @@ void fn_801552D0(Obj804023C0 *arg0) {
  if(0.0f==size)return;
  if(actor->f45C==2){
  length=info->f6C;count=7;
- fn_801C8D28(actor);fn_8039E270(matrix,(u8*)actor+0x404);
+ fn_801C8D28(actor);fn_8039E270(matrix,actor->f404);
  }else{
  count=fn_80381544(7.0f*info->f48/info->f6C);
  length=info->f6C-info->f48;
@@ -247,7 +244,7 @@ void fn_801552D0(Obj804023C0 *arg0) {
  fn_803A12B0(&temp,(u8*)arg0->f48+0x434,-length);
  delta=temp;pos.x+=delta.x;pos.y+=delta.y;pos.z+=delta.z;
  actor=arg0->f48;
- fn_801C8D28(actor);fn_8039E270(matrix,(u8*)actor+0x404);fn_8039E544(matrix,&pos);
+ fn_801C8D28(actor);fn_8039E270(matrix,(u8*)&actor->f404);fn_8039E544(matrix,&pos);
  }
  step=1.0f/fn_80381560(count);
  arg0->f58=step;

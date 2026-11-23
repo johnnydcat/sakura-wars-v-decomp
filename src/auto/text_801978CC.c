@@ -194,7 +194,7 @@ extern void fn_800F02DC();
 M2C_UNK fn_800F252C(s32);
 void fn_80197A08(Obj80406F80 *arg0);
 void *fn_80197A58(T_fn_80197A58_arg0 *arg0);
-void fn_80197B48(void *arg0);
+void fn_80197B48(struct Obj80406E20V *arg0);
 void fn_8019862C(void *arg0);
 void fn_80198658(s32 arg0);
 void fn_80198838(s32 arg0);
@@ -279,7 +279,17 @@ extern "C" void *fn_80197A58(T_fn_80197A58_arg0 *arg0) {
     return temp_r3;
 }
 
-extern "C" void fn_80197B48(void *arg0) {
+typedef struct V_fn_80197B48_ACT {
+    u8 p0[0x58];
+    u32 f58;
+    u8 p5C[0x158];
+    s32 f1B4;
+    u8 p1B8[0x80];
+    void* f238;
+    u8 p23C[0x22C];
+    void* f468;
+} V_fn_80197B48_ACT;
+extern "C" void fn_80197B48(struct Obj80406E20V *arg0) {
 
     extern T_lbl_8056FFC8 *lbl_8056FFC8;
     extern T_lbl_8056FFBC *lbl_8056FFBC;
@@ -294,7 +304,7 @@ extern "C" void fn_80197B48(void *arg0) {
     s32 fn_801BF10C(void*);
     void fn_801C92AC(void*,void*);
     void *cfg;
-    Obj80406E20V *self;
+    T_fn_80197B48_self *self;
     s32 pressed;
     f32 speed,distance;
     M2C_UNK fn_803A1018(f32*,void*,void*);
@@ -311,27 +321,27 @@ extern "C" void fn_80197B48(void *arg0) {
     s32 mode,yaw,pitch,roll;
     void *item;
     T_fn_80197B48_self_f4C *a;
-    self = (Obj80406E20V *)arg0;
+    self = (T_fn_80197B48_self *)(arg0);
     fn_803ABC60();
-    if (((T_fn_80197B48_self *)self)->f48 & 3) return;
-    a = ((T_fn_80197B48_self *)self)->f4C;
+    if (self->f48 & 3) return;
+    a = self->f4C;
     if (!(a->fA8 & 1)) return;
-    if (!((((Obj80406E20V*)a)->m801A789C() && (fn_801C128C(((T_fn_80197B48_self *)self)->f4C) || fn_801887C4()))
-          || (((T_fn_80197B48_self *)self)->f4C->fAC & 0x400))) {
-        fn_801BFC14((s32)((T_fn_80197B48_self *)self)->f4C);
+    if (!((((Obj80406E20V*)a)->m801A789C() && (fn_801C128C(self->f4C) || fn_801887C4()))
+          || (self->f4C->fAC & 0x400))) {
+        fn_801BFC14((s32)self->f4C);
         return;
     }
-#define ACT ((T_fn_80197B48_self *)self)->f4C
+#define ACT self->f4C
 #define F(p,o) M2C_FIELD(p,f32*,o)
 #define P(p,o) ((u8*)(p)+(o))
 #define DT (((lbl_8056FFC8->f5C->f18&0x0ED00000)==0x0ED00000)?0.0f:F(lbl_8056FFC8,0x50))
-    cfg = M2C_FIELD(ACT,void**,0x238);
+    cfg = ((V_fn_80197B48_ACT *)ACT)->f238;
     s32 active=1; s32 running=0; s32 positive;
     if (!fn_801C128C(ACT)) {
         if(F(lbl_8056FFBC,0x30A4)>F(lbl_8056FFBC->f50,0xB84)) running=1;
         F(ACT,0x1C4)=F(lbl_8056FFBC,0x30A4);
         F(ACT,0x1CC)=F(lbl_8056FFBC,0x30A4);
-        if(M2C_FIELD(ACT,s32*,0x1B4)==10) speed=F(cfg,0x2DC); else speed=F(cfg,0x2E0);
+        if(((V_fn_80197B48_ACT *)ACT)->f1B4==10) speed=F(cfg,0x2DC); else speed=F(cfg,0x2E0);
         tScale=V4_Scale((struct V4*)P(lbl_8056FFBC,0x30AC),speed*DT); V4_CopyFloats(&direction,&tScale);
     } else {
         if(!lbl_8056FF40 || !fn_80188764()) pressed=0; else pressed=((u64)lbl_8056FF40->f7C&0x200020ULL)!=0;
@@ -342,7 +352,7 @@ extern "C" void fn_80197B48(void *arg0) {
         distance=fn_80377728(P(ACT,0x474),P(ACT,0xBC));
         speed=F(cfg,0x2DC)*speed;
         if(speed>distance){
-            if(fn_801C8C84(M2C_FIELD(ACT,void**,0x468),(s32)&next)){
+            if(fn_801C8C84(((V_fn_80197B48_ACT *)ACT)->f468,(s32)&next)){
                 a=ACT;F(a,0x474)=next.x;F(a,0x478)=next.y;F(a,0x47C)=next.z;F(a,0x480)=next.w;
                 fn_80377728(P(ACT,0x474),P(ACT,0xBC));
             }else{speed=speed<distance?speed:distance;active=0;}
@@ -355,10 +365,10 @@ extern "C" void fn_80197B48(void *arg0) {
     tAdd=V4_Add((struct V4*)P(ACT,0xBC),&direction); V4_CopyFloats(&pos,&tAdd);
     fn_801CAD48((s32)ACT,&pos,(s32)ACT+0x444,(s32)ACT+0x434,(s32)ACT+0x404);
     if(!fn_801C128C(ACT) && *fn_801C116C(ACT)==0 && F(lbl_8056FFBC,0x30A4)>=F(lbl_8056FFBC->f50,0xB88)){
-        if((M2C_FIELD(ACT,u32*,0x58)&1) && SWCALL_801C9A28(ACT,&pos,&direction)){
+        if((((V_fn_80197B48_ACT *)ACT)->f58&1) && SWCALL_801C9A28(ACT,&pos,&direction)){
             ((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(self,8,0,0,0,0.0f);return;
         }
-        if((M2C_FIELD(ACT,u32*,0x58)&2) && fn_801CA56C(ACT,&pos,(struct Quat*)&direction)){
+        if((((V_fn_80197B48_ACT *)ACT)->f58&2) && fn_801CA56C(ACT,&pos,(struct Quat*)&direction)){
             ((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(self,8,0,1,0,0.0f);return;
         }
     }
@@ -369,7 +379,7 @@ extern "C" void fn_80197B48(void *arg0) {
         tDelta=V4_Sub(&pos,P(ACT,0xBC));
         dst=(struct V4*)P(ACT,0x3BC); dst->x=tDelta.x; dst->y=tDelta.y; dst->z=tDelta.z; dst->w=tDelta.w;
     }
-    if(fn_801C128C(ACT) && !((s32(*)(void*,void*))fn_801BF10C)(ACT,&pos)) ((T_fn_80197B48_self *)self)->f4|=0x08000000;
+    if(fn_801C128C(ACT) && !((s32(*)(void*,void*))fn_801BF10C)(ACT,&pos)) self->f4|=0x08000000;
     fn_801C92AC(ACT,(struct V4*)P(ACT,0x3BC));
 
 #define I(p,o) M2C_FIELD(p,s32*,o)
@@ -390,7 +400,7 @@ extern "C" void fn_80197B48(void *arg0) {
         }
         fn_8039E28C((s32)matrix);fn_8039E9C0((s32)matrix,(s32)matrix,yaw);fn_8039E414(matrix,matrix);
         fn_8039E750(&local,matrix,&direction);fn_803A1100((struct Quat*)&local,(struct Quat*)&local);
-        cfg=M2C_FIELD(ACT,void**,0x238);
+        cfg=((V_fn_80197B48_ACT *)ACT)->f238;
         if(mode==1){
             pitch=fn_80381544(182.04445f*(local.y*-F(cfg,0x2E4)));
             roll=fn_80381544(182.04445f*((local.z*F(cfg,0x2E8))*(positive?-1.0f:1.0f)));
@@ -402,7 +412,7 @@ extern "C" void fn_80197B48(void *arg0) {
         s32 axisYaw=fn_8039E0C4(axis2.x,axis2.z);
         fn_8039E28C((s32)matrix2);fn_8039E9C0((s32)matrix2,(s32)matrix2,axisYaw);fn_8039E414(matrix2,matrix2);
         fn_8039E750(&local2,matrix2,&direction);fn_803A1100((struct Quat*)&local2,(struct Quat*)&local2);
-        pitch=fn_80381544(182.04445f*(local2.y*-F(M2C_FIELD(ACT,void**,0x238),0x2E4)));
+        pitch=fn_80381544(182.04445f*(local2.y*-F(((V_fn_80197B48_ACT *)ACT)->f238,0x2E4)));
         a=ACT;I(a,0xEC)=pitch;I(a,0xF0)=axisYaw;I(a,0xF4)=0;DIRTY(a)
     }
     if(*fn_801C116C(ACT)==0 && !(U(ACT,0xB0)&0x10000000)){

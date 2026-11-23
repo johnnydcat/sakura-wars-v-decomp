@@ -62,10 +62,11 @@ void fn_80022D7C(void);
 void fn_80022D80(void);
 
 M2C_UNK fn_8004B4BC(Obj803E6478 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    Obj803E5180V *self = (Obj803E5180V *)arg0;
 
     fn_80022978(arg0, arg1, arg2, arg3);
     arg0->f4 = lbl_803E6478;
-    ((Obj803E5180V *) arg0)->m80021C54();
+    self->m80021C54();
     return (M2C_UNK) arg0;
 }
 
@@ -84,11 +85,11 @@ void *fn_8004B50C(void *arg0, s32 arg1) {
 
 void fn_8004B564(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8004B4BC(Obj803E6478 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E6478 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x34);
+    ptr = (Obj803E6478 *)fn_8001BB14(0x34);
     if (ptr != NULL) {
-        fn_8004B4BC((Obj803E6478 *)ptr, arg0, arg1, arg2);
+        fn_8004B4BC(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -101,7 +102,7 @@ void fn_8004B5CC(Obj803E6478 *arg0) {
     extern T_lbl_805709A0 *lbl_805709A0;
     s32 fn_80381544(f32);
     f32 x;
-    void *p;
+    Obj804392A0 *p;
 
     if (!(arg0->f0 & 0x40000000)) {
         x = arg0->f30;

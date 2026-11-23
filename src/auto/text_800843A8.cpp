@@ -22,13 +22,13 @@ typedef struct T8008462C_temp_r3 { T8008462C_temp_r3_MEMBERS } T8008462C_temp_r3
     u8 f120;
 typedef struct T8008462C_temp_r4_2 { T8008462C_temp_r4_2_MEMBERS } T8008462C_temp_r4_2;
 /* T800847F0_record: object behind fn_800847F0:record (inferred from its accesses, s51) */
-#define T800847F0_record_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    u8 pC[0x2]; \
+typedef struct T800847F0_record {
+    u8 p0[0x4];
+    s32 f4;
+    s32 f8;
+    u8 fC[0x2];
     s16 fE;
-typedef struct T800847F0_record { T800847F0_record_MEMBERS } T800847F0_record;
+} T800847F0_record;
 /* T80084CEC_p: object behind fn_800847F0:request, fn_80084CEC:p (inferred from its accesses, s51) */
 #define T80084CEC_p_MEMBERS \
     u8 p0[0x1C]; \
@@ -78,7 +78,7 @@ typedef struct T_fn_800847F0_entry_2 T_fn_800847F0_entry_2;
     s16 f6;
 struct T_fn_800847F0_entry_2 { T_fn_800847F0_entry_2_MEMBERS };
 void fn_8008477C(void *arg0);
-void fn_800847A8(void *arg0);
+void fn_800847A8(Obj803E94F0 *arg0);
 void fn_800847F0(Obj803E94F0 *arg0);
 void fn_80084B64(Obj803E94F0 *arg0);
 void fn_80084C48(Obj803E94F0 *arg0);
@@ -276,18 +276,22 @@ void fn_8008477C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-void fn_800847A8(void *arg0) {
+void fn_800847A8(Obj803E94F0 *arg0) {
     void fn_800844D0(Obj803E94F0 *);
     void fn_80084434(Obj803E94F0 *);
     void fn_8009429C(void *, s32 *);
     s32 sp8;
 
-    fn_800844D0((Obj803E94F0 *)arg0);
-    fn_80084434((Obj803E94F0 *)arg0);
+    fn_800844D0(arg0);
+    fn_80084434(arg0);
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
 
+typedef struct V_fn_800847F0_owner_index_4 {
+    u8 p0[0xE8];
+    T800847F0_record *fE8;
+} V_fn_800847F0_owner_index_4;
 void fn_800847F0(Obj803E94F0 *arg0) {
  void *fn_8000D760(s32); void *fn_8001787C(s32);
  void fn_800179FC(void*,...);
@@ -303,10 +307,10 @@ void fn_800847F0(Obj803E94F0 *arg0) {
 
  s32 sp18,sp14,sp10,spC,sp8;
  s32 index=arg0->f40;
- void *owner,*record,*request,*obj;
- u8 *scan;
+ void *owner; T800847F0_record *record; T80084CEC_p *request; void *obj;
+ T_fn_800847F0_scan *scan;
  s32 i,n;
- u8 *table,*entry;
+ u8 *table; T_fn_800847F0_entry *entry;
  switch(arg0->f58) {
  case 0:
  fn_800844D0(arg0);
@@ -315,21 +319,21 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  table=((u8 *)arg0->f48);
  arg0->fD8=arg0->f3C;
  n=arg0->f44;
- record=M2C_FIELD((u8*)owner+index*4,void**,0xe8);
- arg0->fB4=((T800847F0_record *)record)->f4;
- arg0->fCC=((T800847F0_record *)record)->f8;
- arg0->fD0=(u8*)record+12;
- arg0->fB8=arg0->fC8=((T800847F0_record *)record)->fE;
+ record=((V_fn_800847F0_owner_index_4 *)((u8*)owner+index*4))->fE8;
+ arg0->fB4=record->f4;
+ arg0->fCC=record->f8;
+ arg0->fD0=record->fC;
+ arg0->fB8=arg0->fC8=record->fE;
  arg0->fBC=3;
  arg0->fC0=arg0->fC4;
  arg0->fEC=0.0f;
- for(i=0,scan=table;i<n;scan+=20,i++) {
- if(arg0->fB4==((T_fn_800847F0_scan *)scan)->f0) {
- entry=table+i*20;
- arg0->fB8=arg0->fC8=((T_fn_800847F0_entry *)entry)->f4;
- arg0->fBC=((T_fn_800847F0_entry *)entry)->f8;
- arg0->fC0=arg0->fC4=((T_fn_800847F0_entry *)entry)->fC;
- arg0->fEC=((T_fn_800847F0_entry *)entry)->f10;
+ for(i=0,scan=(T_fn_800847F0_scan *)table;i<n;scan = (T_fn_800847F0_scan *)((u8 *)scan + 20),i++) {
+ if(arg0->fB4==scan->f0) {
+ entry=(T_fn_800847F0_entry *)(table+i*20);
+ arg0->fB8=arg0->fC8=entry->f4;
+ arg0->fBC=entry->f8;
+ arg0->fC0=arg0->fC4=entry->fC;
+ arg0->fEC=entry->f10;
  break;
  }
  }
@@ -337,7 +341,7 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  arg0->fC8=((T_800843A8_4 *)arg0->fD0)->f2;
  n=arg0->fCC;
  for(i=0;i<n;i++) {
- if(arg0->fC8==M2C_FIELD(((u8 *)arg0->fD0)+i*16,s16*,2))break;
+ if(arg0->fC8==((T_800843A8_4 *)(((u8 *)arg0->fD0)+i*16))->f2)break;
  }
  if(i==n) {
  fn_800179FC(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
@@ -345,8 +349,8 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  arg0->fC8=((T_800843A8_4 *)arg0->fD0)->f2;
  arg0->f4|=0x2000;
  }
- entry=((u8 *)arg0->fD0)+i*16;
- if(((T_fn_800847F0_entry *)entry)->f0==1) {
+ entry=(T_fn_800847F0_entry *)(((u8 *)arg0->fD0)+i*16);
+ if(entry->f0==1) {
  arg0->fD4=((T_fn_800847F0_entry_2 *)entry)->f4;
  arg0->fD6=((T_fn_800847F0_entry_2 *)entry)->f6;
  }
@@ -354,15 +358,15 @@ void fn_800847F0(Obj803E94F0 *arg0) {
  case 1:
  sp14=arg0->fC8;
  sp18=arg0->fB4;
- request=(void*)fn_8009442C(((void *)arg0->fE0),0x1071001,&sp18,&sp14);
+ request=(T80084CEC_p *)fn_8009442C(((void *)arg0->fE0),0x1071001,&sp18,&sp14);
  arg0->fE8=request;
  fn_800951E0(arg0,request);
  arg0->f58++;
  break;
  case 2:
- request=arg0->fE8;
- if(!(((T80084CEC_p *)request)->f40&0x20))break;
- if(((T80084CEC_p *)request)->f2C<0) {
+ request=(T80084CEC_p *)arg0->fE8;
+ if(!(request->f40&0x20))break;
+ if(request->f2C<0) {
  fn_800179FC(arg0,lbl_803E94C0,arg0->fB4,arg0->fB8);
  arg0->f4|=0x2000;
  fn_80095228(arg0,arg0->fE8);

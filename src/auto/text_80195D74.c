@@ -81,7 +81,7 @@ M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))fn_803A1240)(a, b); }
 
-static inline void Actor_fn_801B3A84(void *arg0, s32 arg1) {
+static inline void Actor_fn_801B3A84(Obj80406808 *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     fn_801B3A84((s32) arg0, arg1);
 }
@@ -156,7 +156,7 @@ type0:arg0->f8C=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f1C4;goto typeDone;
 type1:arg0->f8C=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50->f1C8;
 typeDone:
 target=lbl_8056FFBC;
-delta=V4_Sub((struct V4 *)&target->f74,(u8*)arg0->f4C+0xBC);
+delta=V4_Sub((struct V4 *)&target->f74,&arg0->f4C->fBC);
 actor=arg0->f4C;
 fn_8037ED84(points[0],lbl_80573470,actor->fBC,actor->fC0,actor->fC4,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 scale=lbl_80573474;

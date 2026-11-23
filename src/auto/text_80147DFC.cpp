@@ -105,7 +105,7 @@ extern s32 lbl_8056F4D8;
 static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
 
 struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
-static inline s32 ResolveNode48220(UiNode48220 *p,s32 id) { return (p)->v03(id); } 
+static inline s32 ResolveNode48220(UiNode48220 *p,s32 id) { return p->v03(id); } 
 static inline s32 IsMiddle48220(s32 i,s32 start,s32 count) { s32 result=0; if(start+count<=i && i<start+count*2)result=1;return result; }
 static inline s32 IsLast48220(s32 i,s32 start,s32 count,const s32 *e) { s32 base=e[7]+start; s32 result=0; s32 first=count*2+base; if(first<=i && i<e[8]+first)result=1;return result; }
 static inline void SetFloat48220(Obj80403420 *p,f32 *field,f32 value) { *field=value; p->fF0|=0x80000000; }
@@ -361,7 +361,7 @@ u32 ids[4];
 s32 j;
 const Entry *e;
 Obj80403420 *obj;
-void *root;
+UiNode48220 *root;
 T_fn_80148220_manager *manager;
 self->f19C=fn_8019F8C0((s32)self+0x34);
 fn_8014BEA0(self);
@@ -401,19 +401,19 @@ if(!inside){
 if(!IsLast48220(count,start,i,e->w)){self->f60[count]->f1F8=1.5f;self->f60[count]->f1FC=1.5f;}}
 }break;
 }
-root=self->f60[0];
+root=(UiNode48220 *)self->f60[0];
 fn_80165394(root,e->w[1],0,-1,0.0f,0.0f);
 fn_80165224(root);
 ((M2C_UNK (*)(void *,s32))fn_80148AF0)(self,fn_8019F284(&lbl_8056FFBC->f64,self->f194)->f454);
 baseCount=e->w[3]+1;k=e->w[2];
-for(id=1,offset=4;id<baseCount;offset+=4,id++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220((UiNode48220 *)root,k));k+=0x1000000;}
+for(id=1,offset=4;id<baseCount;offset+=4,id++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220(root,k));k+=0x1000000;}
 start=e->w[3];count=e->w[5];secondCount=e->w[4];
-for(offset=baseCount*4;baseCount<start+count+1;offset+=4,baseCount++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220((UiNode48220 *)root,secondCount));secondCount+=0x1000000;}
+for(offset=baseCount*4;baseCount<start+count+1;offset+=4,baseCount++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220(root,secondCount));secondCount+=0x1000000;}
 if(self->f48==2){
 n3=start+count*2+1;k3=e->w[6];
-for(offset=n3*4;n3<e->w[7]+(1+e->w[3]+e->w[5]*2);offset+=4,n3++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220((UiNode48220 *)root,k3));k3+=0x1000000;}
+for(offset=n3*4;n3<e->w[7]+(1+e->w[3]+e->w[5]*2);offset+=4,n3++){fn_80164F2C(root,*(Obj80403420 **)((u8 *)self->f60+offset),ResolveNode48220(root,k3));k3+=0x1000000;}
 ids[0]=SwapId48220(0x43524144);ids[1]=SwapId48220(0x43524142);ids[2]=SwapId48220(0x43524145);ids[3]=SwapId48220(0x43524143);
-for(j=0,i=(s32)ids,end=e->w[7]+(1+e->w[3]+e->w[5]*2);end<(e->w[8]+e->w[7])+(1+e->w[3]+e->w[5]*2);end++,i+=4,j++){if((u32)j>=4)break;fn_80164F2C(root,self->f60[end],ResolveNode48220((UiNode48220 *)root,*(u32*)i));}
+for(j=0,i=(s32)ids,end=e->w[7]+(1+e->w[3]+e->w[5]*2);end<(e->w[8]+e->w[7])+(1+e->w[3]+e->w[5]*2);end++,i+=4,j++){if((u32)j>=4)break;fn_80164F2C(root,self->f60[end],ResolveNode48220(root,*(u32*)i));}
 }
 switch(self->f48){
 case 1:self->f4C=1;self->f54=0.0f;break;
@@ -634,14 +634,14 @@ void fn_801490C0(SlgArmsAreaCorDiagram *arg0, s32 arg1) {
     s32 i;
     u32 j;
     Obj80403420 *target;
-    void *obj;
+    UiNode48220 *obj;
     s32 result;
     s32 sp8;
 
     if (arg0->f19C != 0x12) return;
-    obj = arg0->f60[0];
+    obj = (UiNode48220 *)arg0->f60[0];
     e = &lbl_80401440[arg0->f198];
-    target = (Obj80403420 *)(arg0->f60[(e->w[8] + e->w[7]) + (1 + e->w[3] + e->w[5] * 2)]);
+    target = (arg0->f60[(e->w[8] + e->w[7]) + (1 + e->w[3] + e->w[5] * 2)]);
     for (i = 1, j = 0; i < e->w[3] + 1; i++, j++) {
         if (j <= 1) fn_80165394(arg0->f60[i], 0x14, 0, -1, 0.0f, 0.0f);
         else fn_80165394(arg0->f60[i], 0, 0, -1, 0.0f, 0.0f);
@@ -653,7 +653,7 @@ void fn_801490C0(SlgArmsAreaCorDiagram *arg0, s32 arg1) {
     fn_80164FE4(obj, target);
     sp8 = result;
     result = __lwbrx(&sp8,0);
-    fn_80164F2C(obj, target, ResolveNode48220((UiNode48220 *)obj, e->w[2] + result));
+    fn_80164F2C(obj, target, ResolveNode48220(obj, e->w[2] + result));
 }
 
 s32 fn_8014924C(SlgArmsAreaCorDiagram *arg0,s32 arg1,s32 arg2) {

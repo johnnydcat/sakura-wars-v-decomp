@@ -42,11 +42,6 @@ typedef struct S8000CB44 { S8000CB44_MEMBERS } S8000CB44;
     u8 p4[0x4]; \
     s8 f8;
 typedef struct S8000D544 { S8000D544_MEMBERS } S8000D544;
-/* S8000DD0C: first parameter of fn_8000DD0C */
-#define S8000DD0C_MEMBERS \
-    u8 p0[0x14]; \
-    void *f14;
-typedef struct S8000DD0C { S8000DD0C_MEMBERS } S8000DD0C;
 /* Obj803DDFE0: vtable lbl_803DDFE0 (auto/text_8000B5C4.c); ctor/dtor fn_8000CDA0, fn_8000CDFC; alloc size 0x4C; base Obj803DFE00 */
 #define Obj803DDFE0_MEMBERS \
     Obj803DFE00_MEMBERS \

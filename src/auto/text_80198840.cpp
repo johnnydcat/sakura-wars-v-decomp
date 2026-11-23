@@ -171,9 +171,9 @@ void *fn_80198840(Obj80405C20 *arg0) {
     arg0->f0 = 0x5453544D;
     lbl_8056FF58 = (s32)arg0;
     fn_801B1148((s32)arg0->f4C, 9, 0, -1);
-    obj = (Obj80406E20 *)((Obj80406E20V *)arg0->f4C);
+    obj = (Obj80406E20 *)arg0->f4C;
     obj->fB0 |= 0x08000000;
-    obj = (Obj80406E20 *)((Obj80406E20V *)arg0->f4C);
+    obj = (Obj80406E20 *)arg0->f4C;
     kind = obj->f3FC;
     if ((0xE <= kind && kind <= 0x11) || kind == 0x13 || kind == 0x18) {
         obj->fB0 &= ~0x10000000;
@@ -252,7 +252,7 @@ void fn_80198AD4(Obj80405C20 *arg0) {
  &&!lbl_8056FFBC->f88&&!lbl_8056FFBC->f48
  &&fn_801B3688(initial,0x2710)) {
  actor=arg0->f4C;
- data=(T_fn_80198AD4_data *)((void *)actor->f238);
+ data=(T_fn_80198AD4_data *)actor->f238;
  if(((f32 (*)(void *,f32))fn_8039E128)(actor,1.0f)<=data->f798) {
  obj=(S801B3040 *)arg0->f4C;
  if(!obj->f21C) check=0;
@@ -302,7 +302,7 @@ void fn_80198CA4(S_Actor_SetPosFrom_80198840 *arg0, s32 arg1, s32 arg2, s32 arg3
 
  f32 mat[12];
  s32 transform=arg2; Obj804063A8 *obj; S801B3040 *created; BOOL busy; T_lbl_8056FFBC *state; Obj804063A8_f1A8 *p;
- obj=(Obj804063A8 *)(void *)fn_8019F284(&lbl_8056FFBC->f64,arg0->fF0);
+ obj=(Obj804063A8 *)fn_8019F284(&lbl_8056FFBC->f64,arg0->fF0);
  if(obj) {
  created=(S801B3040 *)fn_801B3780(obj,lbl_8056FFBC->f64->f70,10,10000,0);
  if(created) {
@@ -310,7 +310,7 @@ void fn_80198CA4(S_Actor_SetPosFrom_80198840 *arg0, s32 arg1, s32 arg2, s32 arg3
  if(p) {fn_8036AFF0(p,mat,arg3);fn_8039E414(mat,mat);fn_8039E2A8((s32)mat,(s32)mat,(void *)transform);}
  else fn_8039E28C((s32)mat);
  fn_801B3040(created,obj->f90,arg3);
- fn_8039E270((u8 *)created+0x114,(s32)mat);
+ fn_8039E270(&created->f114,(s32)mat);
  created->fE8|=2;
  if(!(((T_lbl_8056FF58 *)lbl_8056FF58)->f48&0x11)) {
  state=lbl_8056FFBC; busy=FALSE; if(state->f4!=0 || state->f8!=0) busy=TRUE;
