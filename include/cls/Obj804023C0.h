@@ -9,10 +9,10 @@
     u8 p1C[0x18]; \
     void *f34; \
     u8 p38[0x10]; \
-    void *f48; \
+    struct Obj80406E20 *actor; /* the actor the trail follows (fn_801552D0) */ \
     s32 f4C; \
-    f32 f50; \
-    s32 f54; \
-    f32 f58;
+    f32 phase; /* advanced by fn_80155788, wrapped at step */ \
+    s32 kind; /* fn_801552D0: 0 or 3 (size / colours) */ \
+    f32 step; /* 1 / count (fn_801552D0) */
 typedef struct Obj804023C0 { Obj804023C0_MEMBERS } Obj804023C0;
 #endif

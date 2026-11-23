@@ -22,7 +22,9 @@
     s32 fF0; \
     s32 fF4; \
     s32 fF8; \
-    u8 pFC[0x18]; \
+    u8 pFC[0x10]; \
+    s32 f10C; /* the effect actors SlgUnit_CreateAbkFromDesc returns: 2 (auto/text_80189FE0.c) */ \
+    u8 p110[0x4]; \
     f32 f114[3][4]; /* matrix */ \
     u8 p144[0x158]; \
     f32 f29C[4]; \

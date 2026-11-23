@@ -965,7 +965,7 @@ if((arg0->f1C_v=(void **)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f
 else { arg0->f0|=0x40000000; arg0->f38=8; }
 if((arg0->f20=(s32 *)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f20,0,size);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
-if((arg0->f24=(s32 *)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f24,0,size);
+if((arg0->f24=(u32 *)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f24,0,size);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
 if((arg0->f28=(s32 *)IzHeap_Alloc(lbl_8056FDA0,size,0))!=0) IzMemSet(arg0->f28,0xFF,size);
 else { arg0->f0|=0x40000000; arg0->f38=8; }
@@ -1002,7 +1002,7 @@ s32 fn_8001FDAC(AbkData *arg0, u32 arg1, s32 arg2) {
             self->m8001E80C(i);
     } else {
         for (i = 0; i < arg0->f30; i++) {
-            entries = (u32 *)arg0->f24;
+            entries = arg0->f24;
             if (entries != NULL && arg1 == entries[i])
                 self->m8001E80C(i);
         }

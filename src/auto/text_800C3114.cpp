@@ -831,8 +831,8 @@ void *AbsFile_ctor(Obj803ECAB0 *arg0, s32 arg1, s32 arg2) {
     arg0->f18_1 = 0;
     arg0->fCC = 0;
     arg0->fD0 = 0;
-    arg0->fA0 = 0;
-    arg0->f80 = 0;
+    arg0->fileName[0] = 0;
+    arg0->name[0] = 0;
     arg0->f50 = &arg0->f54_n;
     arg0->f78 = &arg0->f28_n;
     arg0->fD4 = 2;
@@ -934,13 +934,13 @@ if(node->f1C<(arg0->fC0)->f1C)(arg0)->fC0=node;
 sel=arg0->fC0;
 owner=sel->f14;arg0->fC4=owner;
 switch(sel->f20){
-case 0:arg0->fC8=arg0->f1C;AbsMakeAbdName(owner,(s32)&arg0->f80);break;
-case 1:arg0->fC8=arg0->f20;AbsMakeAbrName(owner,(s32)&arg0->f80,sel->f18);break;
-case 2:arg0->fC8=arg0->f20;AbsMakeAbrNameO(owner,(s32)&arg0->f80,sel->f18);break;
-case 3:arg0->fC8=arg0->f20;AbsMakeAbrNameT(owner,(s32)&arg0->f80,sel->f18);break;
+case 0:arg0->fC8=arg0->f1C;AbsMakeAbdName(owner,(s32)arg0->name);break;
+case 1:arg0->fC8=arg0->f20;AbsMakeAbrName(owner,(s32)arg0->name,sel->f18);break;
+case 2:arg0->fC8=arg0->f20;AbsMakeAbrNameO(owner,(s32)arg0->name,sel->f18);break;
+case 3:arg0->fC8=arg0->f20;AbsMakeAbrNameT(owner,(s32)arg0->name,sel->f18);break;
 }
-IzInfo(lbl_803B9898.s0,&arg0->f80);
-p=(IzFile *)GnkNew(16);if(p)p=(IzFile *)IzFile_ctor(p,(const char*)&arg0->fA0,(s32)&arg0->f80,0);
+IzInfo(lbl_803B9898.s0,arg0->name);
+p=(IzFile *)GnkNew(16);if(p)p=(IzFile *)IzFile_ctor(p,arg0->fileName,(s32)arg0->name,0);
 arg0->f18=p;
 if(!p){IzWarning(lbl_803B9898.s20);goto finish;}
 ++arg0->f14_1;
@@ -949,7 +949,7 @@ IzFile_Open(arg0->f18);
 ++arg0->f14_1;
 case 2:
 if(IzFile_IsError(arg0->f18)){
-IzWarning(lbl_803B9898.s55,&arg0->f80);arg0->f14_1=1;return;
+IzWarning(lbl_803B9898.s55,arg0->name);arg0->f14_1=1;return;
 }
 file=arg0->f18;p=file->f0_1;
 if(p)busy=p->f4&0x80000000;else busy=0;
@@ -966,7 +966,7 @@ IzFile_Read(arg0->f18,arg0->fCC,0,arg0->fD0);
 ++arg0->f14_1;
 case 5:
 if(IzFile_IsError(arg0->f18)){
-IzWarning(lbl_803B9898.sAC,&arg0->f80);arg0->f14_1=4;return;
+IzWarning(lbl_803B9898.sAC,arg0->name);arg0->f14_1=4;return;
 }
 p=arg0->f18->f0_1;
 if(p)busy=p->f4&0x80000000;else busy=0;
@@ -989,7 +989,7 @@ if(p){
 VAt10 *vVAt10 = (VAt10 *)p;
 vVAt10->v01(1);
 }
-IzInfo(lbl_803B9898.sD7,&arg0->f80);
+IzInfo(lbl_803B9898.sD7,arg0->name);
 arg0->f4|=0x08000000;
 ++arg0->f14_1;
 case 6:
@@ -1315,7 +1315,7 @@ s32 AbsLoadFileResources(Obj803ECAB0 *arg0) {
         obj2 = (AbkData *)(ScnElem18o(arg0->f24_1, i2, io2));
         j2 = 0;
         while (j2 < ((ScnGrp *)obj2)->f14->f30) {
-            if (((u32 *)obj2->f24)[j2] < list) {
+            if (obj2->f24[j2] < list) {
                 if (((ScnGrp *)obj2)->f14->f40 != 0) {
                     v = ScnPair2C((ScnGrp *)(obj2),j2,0);
                     if (v != 0 && fn_800C24F4(obj2, j2) != 0) {
@@ -1334,7 +1334,7 @@ s32 AbsLoadFileResources(Obj803ECAB0 *arg0) {
             }
             j2++;
         }
-        if (obj2->f28 != 0 && ((u32 *)obj2->f24)[0] < list) {
+        if (obj2->f28 != 0 && obj2->f24[0] < list) {
             AbsReleaseAbd(obj2, arg0->f1C);
         }
         io2 += 4; i2++;
@@ -1347,7 +1347,7 @@ s32 AbsLoadFileResources(Obj803ECAB0 *arg0) {
     i3 = 0; io3 = 0;
     while (i3 < arg0->f24_1->f14->f10) {
         elem = (AbkData *)(ScnElem18o(arg0->f24_1, i3, io3));
-        if (((u32 *)elem->f24)[0] > arg0->fD4_1) {
+        if (elem->f24[0] > arg0->fD4_1) {
             v = elem->f18;
             if (v == 0 && elem->f28 != 0) {
                 obj = (AbkData *)AbkNew(0x3C);
@@ -1415,7 +1415,7 @@ block_118:
     if (ret != 0) return ret;
     ret = fn_800C3220(arg0->fC8_1, arg0->fD0, 1);
     if (ret != 0) return ret;
-    IzWarning(lbl_803B9898.s1AD, &arg0->f80);
+    IzWarning(lbl_803B9898.s1AD, arg0->name);
     return 0;
 }
 #pragma opt_propagation reset
@@ -1490,15 +1490,15 @@ s32 fn_800C4E24(Obj803ECAB0 *arg0) {
     if (arg0->f18 != NULL) {
         arg0->f18 = (IzFile *)((u8 *) arg0->f18 + (s32) arg0);
         for (i = 0; i < (u32)arg0->f14; i++) {
-            ((u32 *)(arg0->f18))[i] = SwapWordAD508(((u32 *)(arg0->f18))[i]);
-            ((u32 *)(arg0->f18))[i] = ((u32 *)(arg0->f18))[i] + (u32) arg0;
+            arg0->f18_w[i] = SwapWordAD508(arg0->f18_w[i]);
+            arg0->f18_w[i] = arg0->f18_w[i] + (u32) arg0;
             arg0->f18_r[i]->f10 = SwapWordAD508(arg0->f18_r[i]->f10);
             arg0->f18_r[i]->f14 = SwapWordAD508(arg0->f18_r[i]->f14);
             arg0->f18_r[i]->f1C = SwapWordAD508(arg0->f18_r[i]->f1C);
             arg0->f18_r[i]->f20 = SwapWordAD508(arg0->f18_r[i]->f20);
             arg0->f18_r[i]->f24 = SwapWordAD508(arg0->f18_r[i]->f24);
             arg0->f18_r[i]->f28 = SwapWordAD508(arg0->f18_r[i]->f28);
-            if (((s32 (*)(void *)) fn_800C5074)((void *) ((u32 *)(arg0->f18))[i]) == 0) {
+            if (((s32 (*)(void *)) fn_800C5074)((void *) arg0->f18_w[i]) == 0) {
                 return 0;
             }
         }
@@ -1506,14 +1506,14 @@ s32 fn_800C4E24(Obj803ECAB0 *arg0) {
     if ((void *)arg0->f20 != NULL) {
         arg0->f20_1 = (u8 *) arg0->f20 + (s32) arg0;
         for (i = 0; i < (u32)arg0->f1C; i++) {
-            ((u32 *)arg0->f20)[i] = SwapWordAD508(((u32 *)arg0->f20)[i]);
-            ((u32 *)arg0->f20)[i] = ((u32 *)arg0->f20)[i] + (u32) arg0;
+            arg0->f20_w[i] = SwapWordAD508(arg0->f20_w[i]);
+            arg0->f20_w[i] = arg0->f20_w[i] + (u32) arg0;
             arg0->f20_r[i]->f10 = SwapWordAD508(arg0->f20_r[i]->f10);
             arg0->f20_r[i]->f14 = SwapWordAD508(arg0->f20_r[i]->f14);
             arg0->f20_r[i]->f20 = SwapWordAD508(arg0->f20_r[i]->f20);
             arg0->f20_r[i]->f18 = SwapWordAD508(arg0->f20_r[i]->f18);
             arg0->f20_r[i]->f24 = SwapWordAD508(arg0->f20_r[i]->f24);
-            if (fn_800C507C((S800C507C *)((u32 *)((void *)(arg0)->f20))[i]) == 0) {
+            if (fn_800C507C((S800C507C *)arg0->f20_w[i]) == 0) {
                 return 0;
             }
         }
@@ -1693,7 +1693,7 @@ void AbsPhase1Pre(Obj803ECB00 *arg0, f32 farg0) {
             }
         }
         if (arg0->f7C != 0) {
-            AbsLoadFile((Obj803ECAB0 *)arg0->f7C);
+            AbsLoadFile(arg0->f7C);
         }
         flags = arg0->f4;
         if (!(flags & 0x20000000) || !(flags & 0x10000000)) {
@@ -1929,7 +1929,7 @@ s32 AbsCheckStreamingFile(Vfn_800C5DE0_arg0 *arg0, s32 arg1) {
     }
     self->f14 = (Vfn_800C685C_root *)temp_r3;
     if (temp_r3 != NULL && !(((s32)temp_r3->f4) & 0x40000000)) {
-        (self->f7C)->f24 = temp_r3;
+        (self->f7C)->f24_2 = temp_r3;
         IzInfo(lbl_803B9A80.s44);
         arg0->f4.b1 = 0;
         arg0->f4.b2 = 0;
@@ -1960,8 +1960,8 @@ void AbsReleaseAst(Obj803ECB00 *arg0) {
         self->f4.b2 = 0;
         self->f4.b30 = 0;
     }
-    fn_800C3548((Obj803ECAB0 *)arg0->f7C);
-    arg0->f7C->f24 = NULL;
+    fn_800C3548(arg0->f7C);
+    arg0->f7C->f24_2 = 0;
     fn_800C7DA8(arg0);
     self->f4.b29 = 0;
     IzInfo(lbl_803B9A80.s8D);
@@ -2020,7 +2020,7 @@ void AbsPlaySceneRequest(Obj803ECB00 *arg0) {
     arg0->f60 = 0.0f;
     arg0->f4 = flags | 4;
     if (idx < 0) return;
-    AbsLoadScene((Obj803ECAB0 *)arg0->f7C, (Vfn_800C3B1C_arg1 *)arg0->f14, idx);
+    AbsLoadScene(arg0->f7C, (Vfn_800C3B1C_arg1 *)arg0->f14, idx);
 }
 
 #pragma push
@@ -2712,7 +2712,7 @@ s32 fn_800C78C0(Obj803ECB00 *arg0, s32 arg1) {
 
 void fn_800C7938(Obj803ECB00 *arg0, s32 arg1) {
     s32 fn_800C7E30(void*,s32);
-    Vfn_800C7938_temp_r3 *temp_r3;
+    Obj803ECAB0 *temp_r3;
 
     arg0->f48 = -1;
     if (arg1 < 0) {
@@ -2721,7 +2721,7 @@ void fn_800C7938(Obj803ECB00 *arg0, s32 arg1) {
         arg0->f4C = fn_800C7E30(arg0, arg1);
     }
     AbsPlaySceneRequest(arg0);
-    temp_r3 = (Vfn_800C7938_temp_r3 *)arg0->f7C;
+    temp_r3 = arg0->f7C;
     arg0->f4 = (s32) ((s32)arg0->f4 | 4);
     temp_r3->f4 = (s32) (temp_r3->f4 | 0x10000000);
 }

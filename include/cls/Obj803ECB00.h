@@ -37,7 +37,7 @@ typedef struct Obj803ECB00_item { u8 p0[0x4]; u32 f4; u8 p8[0x14]; void *f1C; } 
     union { struct S800C58A4_p *f70; struct S800C58A4_p *f70_1; }; \
     union { s32 f74; void *f74_1; void **f74_2; struct Obj803ECB00_item **f74_e; }; \
     s32 f78; \
-    union { struct Vfn_800C4224_1 *f7C; void *f7C_1; }; \
+    union { struct Obj803ECAB0 *f7C; void *f7C_1; }; /* its scene (AbsFile_ctor) */ \
     s32 f80;
 typedef struct Obj803ECB00 { Obj803ECB00_MEMBERS } Obj803ECB00;
 #endif

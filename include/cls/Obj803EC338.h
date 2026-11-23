@@ -1,11 +1,13 @@
 #ifndef CLS_OBJ803EC338_H
 #define CLS_OBJ803EC338_H
 #include "cls/Obj803DF4E0.h"
+/* Obj803EC338_tbl: the relocated table Obj803EC338.f4 points to: a count, then the entries (fn_800B071C, fn_800B098C) */
+typedef struct Obj803EC338_tbl { u32 count; s32 entries[1]; } Obj803EC338_tbl;
 /* Obj803EC338: vtable lbl_803EC338 (auto/text_800B065C.cpp); ctor/dtor fn_800B0CB4, fn_800B0E2C; alloc size 0x148; base Obj803DF4E0 */
 #define Obj803EC338_MEMBERS \
     /* the Obj803DF4E0 members, with 0x1C..0x7C as the floats this class keeps there (0x34..0x58 are read as words by units that pass other resources as this type) */ \
     s32 f0; \
-    union { u32 f4; u32 *f4_p; /* fn_800B071C: the relocated table (count, entries) */ }; \
+    union { u32 f4; u32 *f4_p; struct Obj803EC338_tbl *f4_t; /* fn_800B071C: the relocated table (count, entries) */ }; \
     s32 f8; \
     s32 fC; \
     void *f10; \

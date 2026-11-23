@@ -1,5 +1,20 @@
 #ifndef CLS_OBJ80439668_H
 #define CLS_OBJ80439668_H
+/* Obj80439668_axis: one 0x28-byte analog axis of IzPadClient.f70 (fn_8037F57C resets it, IzPadAxis_ToButtons turns it into
+ * button bits, IzPadAxis_CalcFloat scales it; fn_8037F71C / fn_8037F754 / fn_8037F78C / fn_8037F7C4 read the one IzPadClient_MapAxis picks) */
+typedef struct Obj80439668_axis {
+    s16 center;
+    s16 deadZone;   /* |raw - center| <= deadZone: snaps to center */
+    s16 hysteresis; /* the value follows raw only when they differ by more */
+    s16 threshold;  /* |value - center| >= threshold: the button bits */
+    union { u64 maskPos; u32 maskPos_w[2]; }; /* the bits for value - center > 0 */
+    union { u64 maskNeg; u32 maskNeg_w[2]; }; /* the bits for value - center < 0 */
+    s16 raw;
+    s16 value;
+    f32 rawScaled;  /* IzPadAxis_CalcFloat: raw and value scaled by the axis's lbl_803DA678 entry */
+    f32 valueScaled;
+    u8 p24[0x4];
+} Obj80439668_axis;
 /* IzPadClient: vtable IzPadClient_vtbl (auto/text_8037EDD0.cpp); ctor/dtor IzPadClient_ctor */
 #define Obj80439668_MEMBERS \
     u32 f0; \
@@ -25,60 +40,7 @@
     u64 f58; \
     u64 f60; \
     u64 f68; \
-    u16 f70; \
-    u16 f72; \
-    u16 f74; \
-    u16 f76; \
-    u32 f78; \
-    u32 f7C; \
-    u32 f80; \
-    u32 f84; \
-    u8 p88[0x10]; \
-    u16 f98; \
-    u16 f9A; \
-    u16 f9C; \
-    u16 f9E; \
-    u32 fA0; \
-    u32 fA4; \
-    u32 fA8; \
-    u32 fAC; \
-    u8 pB0[0x10]; \
-    u16 fC0; \
-    u16 fC2; \
-    u16 fC4; \
-    u16 fC6; \
-    u32 fC8; \
-    u32 fCC; \
-    u32 fD0; \
-    u32 fD4; \
-    u8 pD8[0x10]; \
-    u16 fE8; \
-    u16 fEA; \
-    u16 fEC; \
-    u16 fEE; \
-    u32 fF0; \
-    u32 fF4; \
-    u32 fF8; \
-    u32 fFC; \
-    u8 p100[0x10]; \
-    u16 f110; \
-    u16 f112; \
-    u16 f114; \
-    u16 f116; \
-    u32 f118; \
-    u32 f11C; \
-    u32 f120; \
-    u32 f124; \
-    u8 p128[0x10]; \
-    u16 f138; \
-    u16 f13A; \
-    u16 f13C; \
-    u16 f13E; \
-    u32 f140; \
-    u32 f144; \
-    u32 f148; \
-    u32 f14C; \
-    u8 p150[0x60]; \
+    struct Obj80439668_axis f70[8]; /* the analog axes (IzPadClient_Update polls them; defaults lbl_803DA528) */ \
     void *f1B0; \
     s32 f1B4;
 typedef struct IzPadClient { Obj80439668_MEMBERS } IzPadClient;

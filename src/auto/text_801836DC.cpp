@@ -5,6 +5,7 @@
 #include "cls/SlgEvent.h"
 #include "cls/Obj803DF4E0.h"
 #include "cls/Obj803ECB00.h"
+#include "cls/Obj803ECAB0.h"
 #include "cls/Obj803DFE00.h"
 #include "cls/SlgFile.h"
 #include "cls/S800A4098.h"
@@ -38,7 +39,6 @@ typedef struct S801849A0 { S801849A0_MEMBERS } S801849A0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct Obj803ECB00_f7C Obj803ECB00_f7C;
 typedef struct S801849A0_f58 S801849A0_f58;
 typedef struct T_lbl_8056FF94 T_lbl_8056FF94;
 typedef struct T_lbl_8056FFBC_f68 T_lbl_8056FFBC_f68;
@@ -61,12 +61,6 @@ struct T_lbl_8056FF88 { T_lbl_8056FF88_MEMBERS };
     u8 p68[0x4]; \
     void *f6C;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define Obj803ECB00_f7C_MEMBERS \
-    u8 p0[0xA0]; \
-    char fA0[0x20]; /* the name */ \
-    u8 pC0[0x14]; \
-    s32 fD4;
-struct Obj803ECB00_f7C { Obj803ECB00_f7C_MEMBERS };
 #define S801849A0_f58_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -649,16 +643,16 @@ void fn_80184590(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  extern T_lbl_8056FFBC *gSlgWork;
  extern T_lbl_8056FFC8 *gSlgRoot;
  Obj803ECB00 *p;
- Obj803ECB00_f7C *q;
+ Obj803ECAB0 *q;
  if(arg2) arg0->f4|=1; else arg0->f4&=~1;
  p=(Obj803ECB00 *)GnkNew(0x84);if(p) p=(Obj803ECB00 *)AbsManager_ctor(p);
  arg0->f58=p;
  if(p) {
  fn_8019AA9C(gSlgRoot?gSlgRoot->f6C:0);
  SlgEvent_LoadAbr(arg0,arg4);
- strncpy((s32)((Obj803ECB00_f7C *)arg0->f58->f7C)->fA0,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
+ strncpy((s32)arg0->f58->f7C->fileName,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
  p=arg0->f58;p->f64=10;
- q=(Obj803ECB00_f7C *)((p->f7C));q->fD4=10;
+ q=p->f7C;q->fD4=10;
  lbl_8056FE98=fn_80184C18;
  fn_800C7B58(arg0->f58,fn_8000FBB0(0),-1,10000);
  fn_800C7B58(arg0->f58,fn_8000FBB0(1),0,10000);

@@ -58,10 +58,10 @@ void *fn_801550FC(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
     arg0->f10 = ((M2C_UNK *)lbl_804023C0);
     arg0->f34 = ((M2C_UNK *)lbl_804023C0) + 14;
-    arg0->f48 = 0;
+    arg0->actor = 0;
     arg0->f4C = 0;
-    arg0->f50 = 0.0f;
-    arg0->f54 = 0;
+    arg0->phase = 0.0f;
+    arg0->kind = 0;
     return arg0;
 }
 
@@ -71,11 +71,11 @@ void fn_80155170(Obj804023C0 *arg0) {
 
 void fn_80155180(Obj804023C0 *arg0) {
     void fn_801552CC(Obj804023C0 *);
-    s32 fn_801C113C(s32);
-    s32 temp;
+    s32 fn_801C113C(Obj80406E20 *);
+    Obj80406E20 *temp;
     s32 flag;
 
-    temp = ((s32)arg0->f48);
+    temp = arg0->actor;
     if (temp != 0) {
         flag = (fn_801C113C(temp) - 1) == 0;
         if (flag) {
@@ -91,20 +91,20 @@ typedef struct V_fn_801552D0_lbl_805709A0 {
 void fn_801551D4(Obj804023C0 *arg0) {
     extern V_fn_801552D0_lbl_805709A0 *gHyCurrentEnv;
     M2C_UNK HyEnv_CommitAttr();
-    s32 fn_801C113C(s32);
+    s32 fn_801C113C(Obj80406E20 *);
     void fn_801552D0(Obj804023C0 *);
     S801551D4_temp_r31 *temp_r31;
     S801551D4_temp_r4 *temp_r4;
     u64 temp_r30;
     s32 flag;
 
-    if ((s32)arg0->f48 != 0) {
+    if (arg0->actor != 0) {
         temp_r31 = (void *) gHyCurrentEnv;
         temp_r4 = temp_r31->f120;
         temp_r30 = temp_r4->f42;
         HyEnv_CommitAttr(temp_r31, temp_r4);
         temp_r31->f120->f42 = 0x1B58;
-        flag = (fn_801C113C((s32)arg0->f48) - 1) == 0;
+        flag = (fn_801C113C(arg0->actor) - 1) == 0;
         if (flag != 0) {
             fn_801552D0(arg0);
         }
@@ -116,11 +116,11 @@ void fn_801551D4(Obj804023C0 *arg0) {
 
 void fn_80155278(Obj804023C0 *arg0) {
     void fn_80155788(Obj804023C0 *);
-    s32 fn_801C113C(s32);
-    s32 temp;
+    s32 fn_801C113C(Obj80406E20 *);
+    Obj80406E20 *temp;
     s32 flag;
 
-    temp = (s32)arg0->f48;
+    temp = arg0->actor;
     if (temp != 0) {
         flag = (fn_801C113C(temp) - 1) == 0;
         if (flag) {
@@ -171,13 +171,13 @@ void fn_801552D0(Obj804023C0 *arg0) {
  s32 i;
  f32 size,length,step,spacing,phase,depth,t,dt,screen,nearPlane,half,scale;
  if(!arg0->f4C) return;
- info=fn_801C116C(arg0->f48);
- actor=arg0->f48;
+ info=fn_801C116C(arg0->actor);
+ actor=arg0->actor;
  data=actor->f238_p;
  flags=data->f40;
  fixed=0;
  size=0.0f;
- switch(arg0->f54) {
+ switch(arg0->kind) {
  case 0:
  fixed=flags&8;size=data->f2F4;
  if(actor->f45C==2){color0=0xFF40FFFF;color1=0x40FFFF;}
@@ -186,13 +186,13 @@ void fn_801552D0(Obj804023C0 *arg0) {
  case 3:
  if(actor->f94==1){
  if(fn_801699B4(gSlgWork->f50)==1)
- size=GnuValue_GetFloat(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[0]);
+ size=GnuValue_GetFloat(arg0->actor->f238_p->f7AC[0]);
  else if(fn_801699B4(gSlgWork->f50)==2)
- size=GnuValue_GetFloat(((Obj80406E20 *)arg0->f48)->f238_p->f7AC[1]);
+ size=GnuValue_GetFloat(arg0->actor->f238_p->f7AC[1]);
  else size=data->f304;
  }else size=data->f304;
  fixed=flags&0x200;color0=0xCC2220FF;color1=0x2220FF;
- actor=arg0->f48;
+ actor=arg0->actor;
  break;
  }
  if(0.0f==size)return;
@@ -202,17 +202,17 @@ void fn_801552D0(Obj804023C0 *arg0) {
  }else{
  count=IzFtoI(7.0f*info->f48/info->f6C);
  length=info->f6C-info->f48;
- actor=arg0->f48;
+ actor=arg0->actor;
  fn_801C8D28(actor);
  pos.x=actor->f4AC;pos.y=actor->f4B0;pos.z=actor->f4B4;pos.w=actor->f4B8;
- IzVec_Scale(&temp,&((Obj80406E20 *)arg0->f48)->f434,-length);
+ IzVec_Scale(&temp,&arg0->actor->f434,-length);
  delta=temp;pos.x+=delta.x;pos.y+=delta.y;pos.z+=delta.z;
- actor=arg0->f48;
+ actor=arg0->actor;
  fn_801C8D28(actor);IzMtx_Copy(matrix,(u8*)&actor->f404);IzMtx_SetTrans(matrix,&pos);
  }
  step=1.0f/IzItoF(count);
- arg0->f58=step;
- phase=step-arg0->f50;
+ arg0->step=step;
+ phase=step-arg0->phase;
  spacing=length*step;
  t=1.0f-phase;depth=t*length;dt=t/IzItoF(count-1);
  screen=HyScreen_GetFocalLength(gHyCurrentEnv->f28);
@@ -232,7 +232,7 @@ void fn_801552D0(Obj804023C0 *arg0) {
  fn_8036E95C(color,matrix,-half,-half,depth,0.0f,1.0f);
  fn_8036E95C(color,matrix,half,half,depth,1.0f,0.0f);
  fn_8036E95C(color,matrix,half,-half,depth,1.0f,1.0f);
- depth-=spacing;t-=dt;phase+=arg0->f58;
+ depth-=spacing;t-=dt;phase+=arg0->step;
  }
  fn_8036E950();HyPrim_End();HyEnv_PopMatrix((void*)gHyCurrentEnv);
  context=(void*)gHyCurrentEnv;HyEnv_CommitAttr(context);context->f120->f42=saved&0xFFFF;
@@ -240,54 +240,50 @@ void fn_801552D0(Obj804023C0 *arg0) {
 }
 
 void fn_80155788(Obj804023C0 *arg0);
-typedef struct V_fn_80155788_arg0_f48 {
-    u8 p0[0x45C];
-    s32 f45C;
-} V_fn_80155788_arg0_f48;
 void fn_80155788(Obj804023C0 *arg0) {
-    V_fn_80155788_arg0_f48 *arg0_f48p = (V_fn_80155788_arg0_f48 *)arg0->f48;
+    Obj80406E20 *actor = arg0->actor;
     extern T_lbl_8056FFC8 *gSlgRoot;
     
     f32 v;
     f32 var_f3;
 
-    if (arg0_f48p->f45C == 2) {
+    if (actor->f45C == 2) {
         var_f3 = ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000)
                      ? 0.0f : gSlgRoot->f50;
-        v = 0.00459f * var_f3 + arg0->f50;
-        arg0->f50 = v;
-        if (v >= arg0->f58) {
-            arg0->f50 = v - arg0->f58;
+        v = 0.00459f * var_f3 + arg0->phase;
+        arg0->phase = v;
+        if (v >= arg0->step) {
+            arg0->phase = v - arg0->step;
         }
     } else {
         var_f3 = ((gSlgRoot->f5C->f18 & 0x0ED00000) == 0x0ED00000)
                      ? 0.0f : gSlgRoot->f50;
-        v = arg0->f50 - 0.00459f * var_f3;
-        arg0->f50 = v;
+        v = arg0->phase - 0.00459f * var_f3;
+        arg0->phase = v;
         if (v <= 0.0f) {
-            arg0->f50 = v + arg0->f58;
+            arg0->phase = v + arg0->step;
         }
     }
 }
 
-M2C_UNK fn_80155844(s32 arg0, s32 arg1) {
+Obj804023C0 *fn_80155844(Obj804023C0 *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != 0) {
-        SlgMsgNode_dtor((void *) (arg0 + 0x34), 0);
-        GnkTask_dtor((void *) arg0, 0);
+        SlgMsgNode_dtor(&arg0->f34, 0);
+        GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {
-            GnkTask_Delete((void *) arg0);
+            GnkTask_Delete(arg0);
         }
     }
     return arg0;
 }
 
 void fn_801558AC(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80155844(s32, s32);
-    fn_80155844(arg0 - 0x34, arg1);
+    Obj804023C0 *fn_80155844(Obj804023C0 *, s32);
+    fn_80155844((Obj804023C0 *)(arg0 - 0x34), arg1);
 }
 
 /* data (moved from auto_data/data_80402370.c) */

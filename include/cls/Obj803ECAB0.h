@@ -28,10 +28,10 @@ typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 
     s32 fC; \
     union { void *f10; u32 f10_u; }; \
     union { struct T_800C3114_36 *f14; s32 f14_1; u32 *f14_w; struct ScnRelRec **f14_r; }; \
-    union { struct IzFile *f18; s32 f18_1; struct DelObjC *f18_2; void **f18_3; u32 f18_u; struct ScnRelRec **f18_r; }; \
+    union { struct IzFile *f18; s32 f18_1; struct DelObjC *f18_2; void **f18_3; u32 f18_u; u32 *f18_w; struct ScnRelRec **f18_r; }; \
     union { s32 f1C; void *f1C_p; void * volatile f1C_v; u32 *f1C_w; struct ScnRelRec **f1C_r; }; \
-    union { s32 f20; void *f20_1; struct ScnRelRec **f20_r; }; \
-    union { s32 f24; struct Obj803ECAB0 *f24_1; struct ScnRelRec **f24_r; }; \
+    union { s32 f20; void *f20_1; u32 *f20_w; struct ScnRelRec **f20_r; }; \
+    union { s32 f24; struct Obj803ECAB0 *f24_1; struct Obj803ECA74 *f24_2; struct ScnRelRec **f24_r; }; \
     union { /* the first list sentinel */ \
         struct { \
             s32 f28; \
@@ -39,7 +39,7 @@ typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 
             s32 f30; \
             s32 f34; \
             s32 f38; \
-            s32 f3C; \
+            union { s32 f3C; s32 *f3C_p; }; /* the kind -> slot index table */ \
             s32 f40; \
             s32 f44; \
             s32 f48; \
@@ -64,10 +64,8 @@ typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 
         }; \
         struct T_fn_800C4034_p f54_n; \
     }; \
-    u8 f80; \
-    u8 p81[0x1F]; \
-    u8 fA0; \
-    u8 pA1[0x1F]; \
+    char name[0x20]; /* the [Abs][LoadFile] messages print it; IzFile_ctor's (IzFile_ctor) second string */ \
+    char fileName[0x20]; /* "device+path", parsed by IzFile_ctor (IzFile_ctor); Obj803ECB00.f7C: strncpy 31 */ \
     union { struct IzFile *fC0; s32 fC0_1; }; \
     union { struct S800C35D4_owner *fC4; s32 fC4_1; struct S800C35D4_owner *fC4_2; }; \
     union { s32 fC8; struct S800C3220 *fC8_1; }; \

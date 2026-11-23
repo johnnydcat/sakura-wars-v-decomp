@@ -40,7 +40,6 @@ typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_VariantRelease_obj T_VariantRelease_obj;
 typedef struct T_GetUnk9C_ret T_GetUnk9C_ret;
-typedef struct T_fn_8018A8E0_v T_fn_8018A8E0_v;
 /* a vector of SlgUnitStateAtkCoop_Phase1Pre (zeroed through its words) */
 typedef union Vec4Bits8018 { f32 f[4]; u32 i[4]; } Vec4Bits8018;
 #define T_lbl_8056FFBC_MEMBERS \
@@ -113,13 +112,6 @@ struct T_VariantRelease_obj { T_VariantRelease_obj_MEMBERS };
     u8 p0[0x48]; \
     s32 f48;
 struct T_GetUnk9C_ret { T_GetUnk9C_ret_MEMBERS };
-#define T_fn_8018A8E0_v_MEMBERS \
-    u8 p0[0x14]; \
-    u8 f14[0xD4]; \
-    u32 fE8; \
-    u8 pEC[0x20]; \
-    s32 f10C;
-struct T_fn_8018A8E0_v { T_fn_8018A8E0_v_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 typedef void Ret801C8D28;
@@ -654,7 +646,7 @@ void SlgUnitStateAtkCoop_Phase1Pre(SlgUnitStateAtkCoop *arg0) {
     void *stage;
     s32 base, value, count, kind, idx3;
     s32 okv0,okv1,okv2,okv3; s32 ty0,ty1,ty2,ty3;
-    Obj80406808 *mgr; T_fn_8018A8E0_v *v; T8018A8E0_actorA *actorA; void *p; Obj804053F0_f90 *actorB; Obj804053F0_f90 *actorB2;
+    Obj80406808 *mgr; S801CBC9C *v; T8018A8E0_actorA *actorA; void *p; Obj804053F0_f90 *actorB; Obj804053F0_f90 *actorB2;
     IzTask_Phase1Pre();
     if (arg0->f48 & 3) return;
     if (gSlgPadSys == 0 || fn_80188764() == 0) kind=0;
@@ -1218,7 +1210,7 @@ extern "C" s32 fn_8018C560(SlgUnitStateAtkCoop *arg0,s32 arg1) {
 s32 fn_801B2D10(void *,s32);
 void *SlgUnit_CreateAbkFromDesc(void *,void *,s32,s32);
 Obj80406E20 *obj =((BattleSlots8018 *)arg0)->f88[arg1];
-Obj803EC3F8_entry *entry; T_fn_8018A8E0_v *p; Obj803EC3F8 *data;
+Obj803EC3F8_entry *entry; S801CBC9C *p; Obj803EC3F8 *data;
 u32 index;
 s32 resource;
 if(!obj->f21C) resource=0;
@@ -1232,7 +1224,7 @@ if(entry->f9<=1) resource=0;
 else resource=entry->f4+12;
 } else resource=0;
 }
-p=(T_fn_8018A8E0_v *)SlgUnit_CreateAbkFromDesc(obj,(void*)resource,0x28a2,0);
+p=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(obj,(void*)resource,0x28a2,0);
 
 if(p) {
 p->f10C=2;

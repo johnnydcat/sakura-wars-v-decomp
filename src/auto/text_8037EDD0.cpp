@@ -9,26 +9,8 @@ typedef struct Str803DA6D8 {
 } Str803DA6D8;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8037F52C: first parameter of fn_8037F52C */
-#define S8037F52C_MEMBERS \
-    u8 p0[0x1B0]; \
-    u64 *f1B0;
-typedef struct S8037F52C { S8037F52C_MEMBERS } S8037F52C;
-/* S8037F57C: first parameter of fn_8037F57C, IzPadAxis_ToButtons (merged: same object) */
-#define S8037F57C_MEMBERS \
-    s16 f0; \
-    s16 f2; \
-    s16 f4; \
-    s16 f6; \
-    u64 f8; \
-    u64 f10; \
-    s16 f18; \
-    s16 f1A; \
-    f32 f1C; \
-    union { s32 f20; f32 f20_f; }; \
-    u8 p24[0x40]; \
-    s32 f64;
-typedef struct S8037F57C { S8037F57C_MEMBERS } S8037F57C;
+/* T_fn_8037EF38_chan: the words IzPadClient_ctor reads from the pad server's channel record (arg0->f14 + f20 * 0x118) */
+typedef struct T_fn_8037EF38_chan { u8 p0[0x20]; s32 f20; u8 p24[0x40]; s32 f64; } T_fn_8037EF38_chan;
 /* S8037F63C: first parameter of IzPadAxis_Normalize */
 #define S8037F63C_MEMBERS \
     s16 f0; \
@@ -36,14 +18,6 @@ typedef struct S8037F57C { S8037F57C_MEMBERS } S8037F57C;
     f32 f4; \
     f32 f8;
 typedef struct S8037F63C { S8037F63C_MEMBERS } S8037F63C;
-/* S8037F6C8: first parameter of IzPadAxis_CalcFloat */
-#define S8037F6C8_MEMBERS \
-    u8 p0[0x18]; \
-    s16 f18; \
-    s16 f1A; \
-    f32 f1C; \
-    f32 f20;
-typedef struct S8037F6C8 { S8037F6C8_MEMBERS } S8037F6C8;
 /* S8037F864: first parameter of fn_8037F864 */
 #define S8037F864_MEMBERS \
     u8 p0[0x3C]; \
@@ -60,10 +34,10 @@ typedef struct T_fn_8037F934_temp_r3 T_fn_8037F934_temp_r3;
     s16 f2; \
     s16 f4; \
     s16 f6; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14;
+    u32 f8; \
+    u32 fC; \
+    u32 f10; \
+    u32 f14;
 struct T_lbl_803DA528 { T_lbl_803DA528_MEMBERS };
 #define Obj80439668_f14_MEMBERS \
     u8 p0[0x488]; \
@@ -172,68 +146,37 @@ u32 fn_8037EF34(u32 arg0) {
     return arg0;
 }
 
-typedef struct T_fn_8037EF38_arg0 {
-    u8 pad0[0x48];
-    s32 f48;
-    s32 f4C;
-    s32 f50;
-    s32 f54;
-    s32 f58;
-    s32 f5C;
-    s32 f60;
-    s32 f64;
-    s32 f68;
-    s32 f6C;
-} T_fn_8037EF38_arg0;
-
-typedef struct T_fn_8037EF38_dst {
-    u8 p0[0x28];
-    u8 f28[0x48];
-    s16 f70;
-    s16 f72;
-    s16 f74;
-    s16 f76;
-    u32 f78;
-    u32 f7C;
-    u32 f80;
-    u32 f84;
-} T_fn_8037EF38_dst;
 void *IzPadClient_ctor(IzPadClient *arg0,u32 arg1) {
- void fn_8037F57C(S8037F57C *);s32 IzPadServer_Get(void);
- extern void * IzPadClient_vtbl[]; extern const u8 lbl_803DA528[]; extern const u8 lbl_803DA5E8[]; extern const Str803DA6D8 lbl_803DA6D8;
+ void fn_8037F57C(Obj80439668_axis *);s32 IzPadServer_Get(void);
+ extern void * IzPadClient_vtbl[]; extern const T_lbl_803DA528 lbl_803DA528[]; extern const u8 lbl_803DA5E8[]; extern const Str803DA6D8 lbl_803DA6D8;
 
- u8 *end, *p; T_lbl_803DA528 *src; T_fn_8037EF38_dst *dst;IzPadClient *prev; Obj80439668_f14 *mgr; s32 i,zero; T_fn_8037EF38_arg0 *obj = (T_fn_8037EF38_arg0 *)arg0;
+ Obj80439668_axis *end, *axis; u8 *p;IzPadClient *prev; Obj80439668_f14 *mgr; s32 i,zero;
     Obj80439668_f14 *self;
- p=(u8 *)&arg0->f70;end=(u8*)((u32)arg0+0x1B0);
+ axis=arg0->f70;end=&arg0->f70[8];
  arg0->f0=0x45534142;arg0->f4=0;
  arg0->f8=0;arg0->fC=0;arg0->f10=(u8 *)IzPadClient_vtbl;
- do {fn_8037F57C((S8037F57C *)p);p+=0x28;}while(p<end);
+ do {fn_8037F57C(axis);axis++;}while(axis<end);
  arg0->f0=0x43444150;zero=0;
  arg0->f18= (IzPadClient *)(zero);arg0->f1C= (IzPadClient *)(zero);
  arg0->f20=arg1;
  arg0->f14=IzPadServer_Get();
- obj->f6C=zero;
-arg0->f68=zero;
-obj->f64=zero;
+ arg0->f68=zero;
 arg0->f60=zero;
-obj->f5C=zero;
 arg0->f58=zero;
-obj->f54=zero;
 arg0->f50=zero;
-obj->f4C=zero;
 arg0->f48=zero;
  arg0->f2C=1.0f;arg0->f24=0.0f;
  arg0->f28=-1.0f;arg0->f30=26.0f;arg0->f34=4.0f;
  arg0->f3C=zero;arg0->f40=1;arg0->f44=zero;
- for(i=0,src=(T_lbl_803DA528 *)lbl_803DA528,dst=(T_fn_8037EF38_dst *)arg0;i<8;i++,src++,dst = (T_fn_8037EF38_dst *)(dst->f28)){
- dst->f70=src->f0;
-dst->f72=src->f2;
-dst->f74=src->f4;
-dst->f76=src->f6;
-dst->f7C=src->fC;
-dst->f78=src->f8;
-dst->f84=src->f14;
-dst->f80=src->f10;
+ for(i=0;i<8;i++){
+ arg0->f70[i].center=lbl_803DA528[i].f0;
+arg0->f70[i].deadZone=lbl_803DA528[i].f2;
+arg0->f70[i].hysteresis=lbl_803DA528[i].f4;
+arg0->f70[i].threshold=lbl_803DA528[i].f6;
+arg0->f70[i].maskPos_w[1]=lbl_803DA528[i].fC;
+arg0->f70[i].maskPos_w[0]=lbl_803DA528[i].f8;
+arg0->f70[i].maskNeg_w[1]=lbl_803DA528[i].f14;
+arg0->f70[i].maskNeg_w[0]=lbl_803DA528[i].f10;
  }
  arg0->f1B0=(u8  *)lbl_803DA5E8;
  if(((u32)arg0->f20)>3){IzWarning((u8  *)lbl_803DA6D8.s0);arg0->f4|=0x40000000;return arg0;}
@@ -244,7 +187,7 @@ dst->f80=src->f10;
     self = (Obj80439668_f14 *)arg0->f14;
  self->f488=arg0;
  p=((u8 *)arg0->f14)+((u32)arg0->f20)*0x118;
- arg0->f1B4=((S8037F57C *)p)->f64;arg0->f38=((S8037F57C *)p)->f20;
+ arg0->f1B4=((T_fn_8037EF38_chan *)p)->f64;arg0->f38=((T_fn_8037EF38_chan *)p)->f20;
  ((Obj803DFE00V*)arg0)->m803ABC60();
  return arg0;
 }
@@ -294,20 +237,13 @@ typedef struct T_fn_8037F260_i {
     u8 f30;
 } T_fn_8037F260_i;
 
-typedef struct T_fn_8037F260_base {
-    u8 p0[0x28];
-    u8 f28[0x60];
-    s16 f88;
-    s16 f8A;
-} T_fn_8037F260_base;
 s32 IzPadClient_Update(IzPadClient *arg0) {
-u64 fn_8037F52C(S8037F52C *,s32,u64);
-u64 IzPadAxis_ToButtons(void*);
-void IzPadAxis_CalcFloat(void*,s32);
+u64 fn_8037F52C(IzPadClient *,u64);
+u64 IzPadAxis_ToButtons(Obj80439668_axis *);
+void IzPadAxis_CalcFloat(Obj80439668_axis *,s32);
 
 u8 *config;
-T_fn_8037F260_base *base;
-u8 *axis; T_fn_8037F260_entry *entry;
+Obj80439668_axis *axis; T_fn_8037F260_entry *entry;
 s16 neutral;
 const u8 *table;
 s32 enabled,active,i;
@@ -322,20 +258,19 @@ arg0->f68=arg0->f48;
 if(active) {
 arg0->f48=obj->buttons();
 } else arg0->f48=0;
-base=(T_fn_8037F260_base *)arg0;axis=(u8 *)&arg0->f70;mask=0;table=lbl_803DA678;
-for(i=0;i<8;i++) {
+axis=arg0->f70;mask=0;table=lbl_803DA678;
+for(i=0;i<8;i++,axis++,table+=12) {
 if(((T_fn_8037F260_i *)(config+i))->f30 && active) {
-base->f88=obj->axis(i);
+arg0->f70[i].raw=obj->axis(i);
 mask|=IzPadAxis_ToButtons(axis);
 } else {
-neutral=((s16)((IzPadClient *)base)->f70);
-base->f8A=neutral;
-base->f88=neutral;
+neutral=arg0->f70[i].center;
+arg0->f70[i].value=neutral;
+arg0->f70[i].raw=neutral;
 }
 IzPadAxis_CalcFloat(axis,(s32)table);
-base = (T_fn_8037F260_base *)(base->f28);axis+=0x28;table+=12;
 }
-mask|=((u64(*)(void*,u64))fn_8037F52C)(arg0,arg0->f48|mask);
+mask|=fn_8037F52C(arg0,arg0->f48|mask);
 arg0->f48|=mask;
 if(PadReset8037(config)) {
 PadClearReset8037(config);
@@ -367,9 +302,9 @@ arg0->f28=-1.0f;
 }
 return 1;
 }
-u64 fn_8037F52C(S8037F52C *arg0, s32 arg1, u64 mask) {
+u64 fn_8037F52C(IzPadClient *arg0, u64 mask) {
     u64 result = 0;
-    u64 *entry = arg0->f1B0;
+    u64 *entry = (u64 *)arg0->f1B0; /* pairs (buttons, extra buttons), ended by 0 (lbl_803DA5E8) */
 
     if (entry != NULL) {
         while (entry[0] != 0) {
@@ -382,37 +317,37 @@ u64 fn_8037F52C(S8037F52C *arg0, s32 arg1, u64 mask) {
     return result;
 }
 
-void fn_8037F57C(S8037F57C *arg0) {
+void fn_8037F57C(Obj80439668_axis *arg0) {
 
     f32 zero = 0.0f;
     s16 izero = 0;
 
-    arg0->f18 = izero;
-    arg0->f1A = izero;
-    arg0->f1C = zero;
-    arg0->f20_f = zero;
+    arg0->raw = izero;
+    arg0->value = izero;
+    arg0->rawScaled = zero;
+    arg0->valueScaled = zero;
 }
 
-u64 IzPadAxis_ToButtons(S8037F57C *arg0) {
+u64 IzPadAxis_ToButtons(Obj80439668_axis *arg0) {
     u64 result = 0;
-    s16 range = arg0->f2;
-    s16 center = arg0->f0;
+    s16 range = arg0->deadZone;
+    s16 center = arg0->center;
     s32 diff;
 
-    diff = arg0->f18 - center;
+    diff = arg0->raw - center;
     if (diff <= range && diff >= -range) {
-        arg0->f18 = arg0->f1A = center;
+        arg0->raw = arg0->value = center;
     }
-    if (__abs(arg0->f18 - arg0->f1A) > arg0->f4) {
-        arg0->f1A = arg0->f18;
+    if (__abs(arg0->raw - arg0->value) > arg0->hysteresis) {
+        arg0->value = arg0->raw;
     }
-    diff = arg0->f1A - arg0->f0;
+    diff = arg0->value - arg0->center;
     if (diff > 0) {
-        if (diff >= arg0->f6) {
-            result = arg0->f8;
+        if (diff >= arg0->threshold) {
+            result = arg0->maskPos;
         }
-    } else if (diff <= -arg0->f6) {
-        result = arg0->f10;
+    } else if (diff <= -arg0->threshold) {
+        result = arg0->maskNeg;
     }
     return result;
 }
@@ -432,46 +367,30 @@ f32 IzPadAxis_Normalize(S8037F63C *arg0, s16 arg1) {
 }
 
 #pragma dont_inline on
-void IzPadAxis_CalcFloat(S8037F6C8 *arg0, s32 arg1) {
+void IzPadAxis_CalcFloat(Obj80439668_axis *arg0, s32 arg1) {
     f32 IzPadAxis_Normalize(s32, s16);
-    arg0->f1C = IzPadAxis_Normalize(arg1, arg0->f18);
-    arg0->f20 = IzPadAxis_Normalize(arg1, arg0->f1A);
+    arg0->rawScaled = IzPadAxis_Normalize(arg1, arg0->raw);
+    arg0->valueScaled = IzPadAxis_Normalize(arg1, arg0->value);
 }
 
-typedef struct T_fn_8037F71C_x28 {
-    u8 pad0[0x88];
-    s16 f88;
-} T_fn_8037F71C_x28;
-s16 fn_8037F71C(s32 arg0) {
+s16 fn_8037F71C(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
-    return ((T_fn_8037F71C_x28 *)(arg0 + (((s32 (*)(void))IzPadClient_MapAxis)() * 0x28)))->f88;
+    return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].raw;
 }
 
-typedef struct T_fn_8037F754_x28 {
-    u8 pad0[0x8A];
-    s16 f8A;
-} T_fn_8037F754_x28;
-s16 fn_8037F754(s32 arg0) {
+s16 fn_8037F754(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
-    return ((T_fn_8037F754_x28 *)(arg0 + (((s32 (*)(void))IzPadClient_MapAxis)() * 0x28)))->f8A;
+    return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].value;
 }
 
-typedef struct T_fn_8037F78C_x28 {
-    u8 pad0[0x8C];
-    f32 f8C;
-} T_fn_8037F78C_x28;
-f32 fn_8037F78C(s32 arg0) {
+f32 fn_8037F78C(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
-    return ((T_fn_8037F78C_x28 *)(arg0 + (((s32 (*)(void))IzPadClient_MapAxis)() * 0x28)))->f8C;
+    return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].rawScaled;
 }
 
-typedef struct T_fn_8037F7C4_x28 {
-    u8 pad0[0x90];
-    f32 f90;
-} T_fn_8037F7C4_x28;
-f32 fn_8037F7C4(s32 arg0) {
+f32 fn_8037F7C4(IzPadClient *arg0, s32 arg1) {
     s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1);
-    return ((T_fn_8037F7C4_x28 *)(arg0 + (((s32 (*)(void))IzPadClient_MapAxis)() * 0x28)))->f90;
+    return arg0->f70[IzPadClient_MapAxis(arg0, arg1)].valueScaled;
 }
 
 s32 IzPadClient_MapAxis(IzPadClient *arg0, s32 arg1) {
@@ -570,7 +489,7 @@ void IzKPadSetDPD(void *arg0, s32 arg1, s32 arg2);
 
 f32 IzItoF(s32 arg0);
 
-extern const u8 lbl_803DA528[0xC0] = { 0x00, 0x00, 0x00, 0x10, 0x00, 0x02, 0x00, 0x40, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x02, 0x00, 0x40, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x02, 0x00, 0x40, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x02, 0x00, 0x40, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x02, 0x00, 0x40, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x02, 0x00, 0x40, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+extern const T_lbl_803DA528 lbl_803DA528[8] = { { 0, 16, 2, 64, 0x1, 0x0, 0x2, 0x0 }, { 0, 16, 2, 64, 0x8, 0x0, 0x4, 0x0 }, { 0, 16, 2, 64, 0x1, 0x0, 0x2, 0x0 }, { 0, 16, 2, 64, 0x8, 0x0, 0x4, 0x0 }, { 0, 16, 2, 64, 0x10, 0x0, 0x20, 0x0 }, { 0, 16, 2, 64, 0x80, 0x0, 0x40, 0x0 }, { 0, 0, 2, 128, 0x0, 0x0, 0x0, 0x0 }, { 0, 0, 2, 128, 0x0, 0x0, 0x0, 0x0 } };
 extern const u8 lbl_803DA5E8[0x90] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x22, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x88, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 extern const u8 lbl_803DA678[0x60] = { 0xFF, 0x80, 0x00, 0x80, 0xBF, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0xFF, 0x80, 0x00, 0x80, 0xBF, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0xFF, 0x80, 0x00, 0x80, 0xBF, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0xFF, 0x80, 0x00, 0x80, 0xBF, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0xFF, 0x80, 0x00, 0x80, 0xBF, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0xFF, 0x80, 0x00, 0x80, 0xBF, 0x80, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x3F, 0x80, 0x00, 0x00 };
 extern const Str803DA6D8 lbl_803DA6D8 = {

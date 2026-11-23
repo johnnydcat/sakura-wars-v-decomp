@@ -792,7 +792,7 @@ s32 fn_800C275C(Obj803ECAB0 *arg0, s32 arg1) {
 
     inner = (Obj803ECAB0 *)arg0->f14;
     if (inner->f40 != 0) {
-        idx = ((s32 *)inner->f3C)[arg1] * 2;
+        idx = inner->f3C_p[arg1] * 2;
         arr = arg0->f1C_w;
         ret = 0;
         if (arr[idx] != 0) {
@@ -803,7 +803,7 @@ s32 fn_800C275C(Obj803ECAB0 *arg0, s32 arg1) {
         }
         return ret;
     }
-    return arg0->f1C_w[((s32 *)inner->f3C)[arg1] * 2] != 0;
+    return arg0->f1C_w[inner->f3C_p[arg1] * 2] != 0;
 
 }
 
@@ -818,7 +818,7 @@ u32 fn_800C27D8(AbsAsad *arg0, s32 arg1) {
     s32 var_r3;
 
     temp_r5 = (Obj803ECAB0 *)arg0->f14;
-    temp_r0 = ((u32 *)temp_r5->f3C)[arg1];
+    temp_r0 = temp_r5->f3C_p[arg1];
     if (temp_r5->f40 != 0) {
         temp_r4 = (Obj803DF4E0_f1C *)arg0->f1C;
         if (temp_r4->f0 != 0) {

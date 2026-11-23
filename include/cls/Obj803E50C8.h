@@ -233,7 +233,7 @@ typedef struct AbkScene { Obj803E5138_MEMBERS } AbkScene;
     union { s32 f18; struct Obj803E5148_f18 *f18_p; }; /* the selected record (f14_p->fB8[i]->f18[j], fn_8001F8E8) */ \
     union { struct ScnPair *f1C; s32 f1C_s; void **f1C_v; }; /* f1C_v: f30 objects (AbkLoadResource) */ \
     s32 *f20; /* f30 entries each */ \
-    s32 *f24; \
+    u32 *f24; /* per entry: the f34 generation that loaded it */ \
     s32 *f28; \
     u8 * f2C; \
     u32 f30; \
