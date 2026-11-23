@@ -23,19 +23,19 @@ void fn_80388B9C(s32 arg0) {
 }
 
 s32 fn_80388BA4(s32 **arg0, s32 arg1, s32 arg2) {
-    u8 *temp_r4;
+    T_fn_80388BA4_temp_r4 *temp_r4;
 
-    temp_r4 = (u8 *) ((Vfn_80388BCC_0 *)(*arg0))->fC + arg1 * 0x60;
-    ((T_fn_80388BA4_temp_r4 *)temp_r4)->f4 |= 0x40000;
-    ((T_fn_80388BA4_temp_r4 *)temp_r4)->f50 = arg2;
+    temp_r4 = (T_fn_80388BA4_temp_r4 *)((u8 *) ((Vfn_80388BCC_0 *)(*arg0))->fC + arg1 * 0x60);
+    temp_r4->f4 |= 0x40000;
+    temp_r4->f50 = arg2;
     return 1;
 }
 
 s32 fn_80388BCC(s32 **arg0, s32 arg1) {
-    u8 *temp_r4;
+    T_fn_80388BCC_temp_r4 *temp_r4;
 
-    temp_r4 = (u8 *) ((Vfn_80388BCC_0 *)(*arg0))->fC + arg1 * 0x60;
-    ((T_fn_80388BCC_temp_r4 *)temp_r4)->f4 &= ~0x40000;
+    temp_r4 = (T_fn_80388BCC_temp_r4 *)((u8 *) ((Vfn_80388BCC_0 *)(*arg0))->fC + arg1 * 0x60);
+    temp_r4->f4 &= ~0x40000;
     return 1;
 }
 

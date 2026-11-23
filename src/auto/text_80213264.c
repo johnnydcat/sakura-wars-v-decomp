@@ -134,7 +134,7 @@ void *lbl_8040B3C0[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x0000
 #pragma cplusplus on
 #include "cpp/Obj803DFE00.hpp"
 struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
-extern "C" static inline void SaveManagerPath(void *self, void *path, const char *name) { ((VSaveManager *)self)->v12(path,name); }
+extern "C" static inline void SaveManagerPath(VSaveManager *self, void *path, const char *name) { self->v12(path,name); }
 
 static inline u32 swapSaveWord(u32 v) {
  u32 a = (v >> 8) & 0xff00;
@@ -233,7 +233,7 @@ void fn_8000D82C(void*);void fn_803AEFF4(void*,s32);void *fn_8037EDD0(void*,cons
 s32 fn_800D9760(void);void *fn_800D9724(void);
 extern char lbl_803C96B0[];extern u8 lbl_803E7A88[];
 u8 buffer[0x114];u8 path[0x30];s32 error,invalid,success;
-u8 *data,*chunk; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; u8 *copy;void *dest;
+u8 *chunk; Obj8040B4BC_f94 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; T_fn_802133E0_copy *copy;void *dest;
 switch(arg0->f58) {
 case -1:
 fail:
@@ -242,13 +242,13 @@ fn_800179FC(arg0,lbl_803C96B0);
 arg0->f9C=-1;error=-1;fn_8009429C(arg0,&error);return;
 case 0:
 arg0->f94=(u8 *)(fn_8008F528(3));
-capacity=fn_8008F504(3);data=arg0->f94;
+capacity=fn_8008F504(3);data=(Obj8040B4BC_f94 *)arg0->f94;
 arg0->f98=capacity;arg0->f9C=0;
-if(!data || (u32)capacity<=0x20) {invalid=-1;fn_8009429C(arg0,&invalid);return;}
-((Obj8040B4BC_f94 *)data)->f0=0x41535650;((Obj8040B4BC_f94 *)data)->f4=0;((Obj8040B4BC_f94 *)data)->f8=0x10000000;
-((Obj8040B4BC_f94 *)data)->fE=0;((Obj8040B4BC_f94 *)data)->fC=0;
+if(!((u8 *)data) || (u32)capacity<=0x20) {invalid=-1;fn_8009429C(arg0,&invalid);return;}
+data->f0=0x41535650;data->f4=0;data->f8=0x10000000;
+data->fE=0;data->fC=0;
 arg0->f9C=0x10;
-chunk=data+swapSaveWord(((Obj8040B4BC_f94 *)data)->f8);
+chunk=((u8 *)data)+swapSaveWord(data->f8);
 ((T_fn_802133E0_chunk *)chunk)->f0=0;
 chunk[4]=fn_80010730();chunk[5]=0;chunk[6]=0;chunk[7]=0;
 ((T_fn_802133E0_chunk *)chunk)->f8=0;((T_fn_802133E0_chunk *)chunk)->fC=0;
@@ -281,16 +281,16 @@ case 3:
 fn_803AEEB8(path);((Obj80439F90 *)path)->f0=lbl_803E7A88;
 SaveManagerPath(fn_80095D08(),path,lbl_803C96B0+0x14);
 fn_803AE0A4(buffer,path,0,0x40000);
-copy=arg0->f94+arg0->f9C;
+copy=(T_fn_802133E0_copy *)(arg0->f94+arg0->f9C);
 bytes=((T_fn_802133E0_buffer *)buffer)->f4;
 if((arg0->f9C+=bytes)>arg0->f98||bytes<=0) {
 fn_8000D82C(((T_fn_802133E0_buffer *)buffer)->f0);fn_803AEFF4(path,0);goto fail;}
 fn_8037EDD0(copy,((T_fn_802133E0_buffer *)buffer)->f0,((T_fn_802133E0_buffer *)buffer)->f4);
 fn_8000D82C(((T_fn_802133E0_buffer *)buffer)->f0);fn_803AEFF4(path,0);
-copy=arg0->f94+arg0->f9C;
+copy=(T_fn_802133E0_copy *)(arg0->f94+arg0->f9C);
 if((arg0->f9C+=0x10)>arg0->f98)goto fail;
-((T_fn_802133E0_copy *)copy)->f0=0x454f4643;((T_fn_802133E0_copy *)copy)->f4=0;((T_fn_802133E0_copy *)copy)->f8=0x10000000;
-((T_fn_802133E0_copy *)copy)->fE=0;((T_fn_802133E0_copy *)copy)->fC=0;
+copy->f0=0x454f4643;copy->f4=0;copy->f8=0x10000000;
+copy->fE=0;copy->fC=0;
 ((Obj8040B4BC_f94 *)((void *)arg0->f94))->f4=swapSaveWord(arg0->f9C-0x10);
 capacity=fn_800D9760();dest=fn_800D9724();
 if(!dest || capacity<arg0->f9C)goto fail;
@@ -299,6 +299,10 @@ success=0;fn_8009429C(arg0,&success);return;
 }
 }
 
+typedef struct V_fn_802137F0_fn_80095D1C_0x100d {
+    u8 p0[0x4];
+    u32 f4;
+} V_fn_802137F0_fn_80095D1C_0x100d;
 #pragma cplusplus on
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_lifetimes off
@@ -315,7 +319,7 @@ void fn_8009497C(void*,void*,s32,void*);void fn_80094904(void*,void*,u32);void f
 void fn_8037D0E8(void*,s32);s32 strlen(const char*);void *fn_803ACD98(void**,char*,s32,s32);
 extern char lbl_803C96B0[];
 SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
-void *p;u8 *chunk; s32 manager;u8 *other;void *owner; s32 len;
+void *p;u8 *chunk; s32 manager;u8 *other;T_fn_802137F0_owner *owner; s32 len;
 switch(arg0->f58){
 case 0:
 arg0->f94=(u8 *)(fn_800D9724());arg0->f98=fn_800D9760();arg0->f9C=0;
@@ -331,7 +335,7 @@ other=(u8*)fn_80095D1C(0x100d);
 fn_801D3478((s32)other,fn_800A8D38(chunk,0x41504943,0,0),2);
 fn_801D3478((s32)other,fn_800A8D38(chunk,0x41504943,1,0),0);arg0->f58++;break;
 case 2:
-if(M2C_FIELD(fn_80095D1C(0x100d),u32*,4)&0x80000000)break;
+if(((V_fn_802137F0_fn_80095D1C_0x100d *)(fn_80095D1C(0x100d)))->f4&0x80000000)break;
 {u8 *data=arg0->f94;
 p=fn_800A8C9C(swapSaveWord(((Obj8040B4C8_f94 *)data)->f8)+data+0x10,0x53504552,0);}
 if(!fn_800A3438(fn_800A6B18(),p))goto failed;
@@ -339,12 +343,12 @@ if(!fn_800A3438(fn_800A6B18(),p))goto failed;
 chunk=swapSaveWord(((Obj8040B4C8_f94 *)data)->f8)+data+0x10;}
 fn_803AD26C(&word);fn_803AD31C(&word,fn_800A8C9C(chunk,0x4748534c,0));
 temp.value=fn_803AD6E0(&word,lbl_803C96B0+0x14,0);word=temp;copy=word;
-owner=fn_80095D08();((T_fn_802137F0_owner *)owner)->f88=copy.words.hi;((T_fn_802137F0_owner *)owner)->f8C=copy.words.lo;
-assigned=copy;param=(u8*)owner+0x88;fn_8009497C(arg0,owner,3,&param);arg0->f58++;break;
+owner=(T_fn_802137F0_owner *)(fn_80095D08());owner->f88=copy.words.hi;owner->f8C=copy.words.lo;
+assigned=copy;param=&owner->f88;fn_8009497C(arg0,owner,3,&param);arg0->f58++;break;
 case 3:
 {u8 *data=arg0->f94;
 chunk=swapSaveWord(((Obj8040B4C8_f94 *)data)->f8)+data+0x10;}
-owner=(void*)fn_800A6B60();((T_fn_802137F0_owner *)owner)->f4|=0x8000;
+owner=(T_fn_802137F0_owner *)(void*)fn_800A6B60();owner->f4|=0x8000;
 p=fn_800A8C9C(chunk,0x53535645,0);if(!fn_800A440C(fn_800A6B60(),p))goto recover;
 fn_800BF4E8(arg0->fA0);arg0->f58++;break;
 case 4:
@@ -361,12 +365,12 @@ arg0->f58=10;
 {void *child=arg0->fA0;if(child){
 ((Obj803DFE00V*)child)->m800074F8();
 arg0->fA0=0;}}
-{u8 *sys=(u8*)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0+0x1c;
-owner=((T_fn_802137F0_sys *)sys)->fBC;if(owner&&--((T_fn_802137F0_owner *)owner)->f8==0)fn_8037D0E8(owner,0);
+{T_fn_802137F0_sys *sys =(T_fn_802137F0_sys *)(u8*)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0+0x1c;
+owner=sys->fBC;if(owner&&--owner->f8==0)fn_8037D0E8(owner,0);
 if(p&&*(char*)p){len=strlen((char*)p);
-if(!p||len<=0)name=0;else name=fn_803ACD98((void**)(sys+0xbc),(char*)p,len,0);
+if(!p||len<=0)name=0;else name=fn_803ACD98((void**)(((u8 *)sys)+0xbc),(char*)p,len,0);
 ((T_fn_802137F0_sys_2 *)sys)->fBC=name;}
-else ((T_fn_802137F0_sys *)sys)->fBC=0;
+else sys->fBC=0;
 fn_80094904(arg0,sys,0x10001000);}arg0->f58++;break;
 case 11:
 failed:
@@ -391,7 +395,7 @@ s32 fn_801D3280(s32,void*,s32,s32);
 M2C_UNK fn_8000ED4C(char*,...);
 extern char lbl_803C96B0[];
 s32 total=0;
-u8 *data=(u8*)arg0+0x10;
+T_fn_80213CA4_data *data =(T_fn_80213CA4_data *)((u8*)arg0+0x10);
 s32 result;
 s32 manager;
 arg0->f0=0x41535647;
@@ -402,7 +406,7 @@ result=fn_800A3494(fn_800A6B18(),data,arg1-0x10);
 if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
 total=result+0x10;
 manager=fn_80095D1C(0x100d);
-result=fn_801D3280(manager,(void*)(swapSaveWord(((T_fn_80213CA4_data *)data)->f4)+((u32)data+swapSaveWord(((T_fn_80213CA4_data *)data)->f8))),2,arg1-total);
+result=fn_801D3280(manager,(void*)(swapSaveWord(data->f4)+((u32)((u8 *)data)+swapSaveWord(data->f8))),2,arg1-total);
 if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
 total+=result;
 arg0->f4=swapSaveWord(total-swapSaveWord(arg0->f8));
@@ -455,7 +459,7 @@ s32 fn_801D3280(s32,void*,s32,s32);
 M2C_UNK fn_8000ED4C(char*,...);
 extern char lbl_803C96B0[];
 s32 total=0;
-u8 *data=(u8*)arg0+0x10;
+T_fn_80213EF4_data *data =(T_fn_80213EF4_data *)((u8*)arg0+0x10);
 s32 result;
 s32 manager;
 arg0->f0=0x41535653;
@@ -466,7 +470,7 @@ result=fn_800A3458(fn_800A6B18(),data,arg1-0x10);
 if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
 total=result+0x10;
 manager=fn_80095D1C(0x100d);
-result=fn_801D3280(manager,(void *)(swapSaveWord(((T_fn_80213EF4_data *)data)->f4)+((u32)data+swapSaveWord(((T_fn_80213EF4_data *)data)->f8))),1,arg1-total);
+result=fn_801D3280(manager,(void *)(swapSaveWord(data->f4)+((u32)((u8 *)data)+swapSaveWord(data->f8))),1,arg1-total);
 if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
 total+=result;
 arg0->f4=swapSaveWord(total-swapSaveWord(arg0->f8));

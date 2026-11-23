@@ -103,7 +103,7 @@ void fn_800E86DC(Obj803F7668 *arg0) {
 s32 spC;
 s32 sp8;
 u32 flags;
-void *p;
+Obj803DFE00V *p;
 switch(arg0->f58) {
 case -1:
 cancel:
@@ -112,10 +112,10 @@ spC=-1;
 fn_8009429C(arg0,&spC);
 return;
 case 0:
-p=arg0->f94;
-if(p) { ((Obj803DFE00V *)p)->m800074F8(); arg0->f94=0; }
-p=fn_8001787C(0x5C);
-if(p) p=fn_800EC924(p,(s32)arg0,(s32)lbl_803BB9D8,(s32)(lbl_803BB9D8+0x10));
+p=(Obj803DFE00V *)arg0->f94;
+if(p) { p->m800074F8(); arg0->f94=0; }
+p=(Obj803DFE00V *)(fn_8001787C(0x5C));
+if(p) p=(Obj803DFE00V *)(fn_800EC924(p,(s32)arg0,(s32)lbl_803BB9D8,(s32)(lbl_803BB9D8+0x10)));
 arg0->f94=p;
 arg0->f58++;
 case 1:
@@ -130,7 +130,7 @@ void *fn_800EB9F4(void *, s32, s32);
 void fn_800E87C4(Obj803F7668 *arg0) {
 s32 spC;
 s32 sp8;
-void *p;
+Obj803DFE00V *p;
 switch(arg0->f58) {
 case -1:
 cancel:
@@ -140,10 +140,10 @@ fn_8009429C(arg0,&spC);
 return;
 case 0:
 if(!arg0->f94) goto cancel;
-p=arg0->f98;
-if(p) { ((Obj803DFE00V *)p)->m800074F8(); arg0->f98=0; }
-p=fn_8001787C(0x60);
-if(p) p=fn_800EB9F4(p,(s32)arg0,((s32)arg0->f94));
+p=(Obj803DFE00V *)arg0->f98;
+if(p) { p->m800074F8(); arg0->f98=0; }
+p=(Obj803DFE00V *)(fn_8001787C(0x60));
+if(p) p=(Obj803DFE00V *)(fn_800EB9F4(p,(s32)arg0,((s32)arg0->f94)));
 arg0->f98=p;
 arg0->f58++;
 return;
@@ -159,8 +159,8 @@ if(((Obj803F7780 *)arg0->f98)->f4&0x08000000) arg0->f58++;
 return;
 case 4:
 fn_800C1188((void *)fn_800C136C(),1);
-p=arg0->f98;
-if(p) { ((Obj803DFE00V *)p)->m800074F8(); arg0->f98=0; }
+p=(Obj803DFE00V *)arg0->f98;
+if(p) { p->m800074F8(); arg0->f98=0; }
 sp8=0;
 fn_8009429C(arg0,&sp8);
 break;

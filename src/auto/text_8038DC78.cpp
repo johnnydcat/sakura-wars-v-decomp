@@ -88,7 +88,7 @@ s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
 void fn_80382D68(s32,s32);
-u8 *chunk,*data;
+T_fn_8038DC78_chunk *chunk; T_fn_8038DC78_data *data;
 s32 j;
 u32 w0;
 f32 f;
@@ -99,39 +99,39 @@ u16 h2;
 s16 h3;
 *(void**)arg0=0; arg0->f4=0;
 if(fn_8039B1D0((s32*)arg1)==0x484D4F54) {
-chunk=fn_8039B1D8(arg1);
+chunk=(T_fn_8038DC78_chunk *)(fn_8039B1D8(arg1));
 if(fn_8039B1D0((s32*)chunk)==0x4B464D4F) {
-data=fn_8039B1D8(chunk);
-w0=((T_fn_8038DC78_data *)data)->f0; ((T_fn_8038DC78_data *)data)->f0=__lwbrx(&w0,0);
-if(!(((T_fn_8038DC78_chunk *)chunk)->fC&0x100)) fn_8039AFEC(chunk,1);
-h0=((T_fn_8038DC78_data *)data)->f4; ((T_fn_8038DC78_data *)data)->f4=__lhbrx(&h0,0);
-h1=((T_fn_8038DC78_data *)data)->f6; ((T_fn_8038DC78_data *)data)->f6=__lhbrx(&h1,0);
-f=((T_fn_8038DC78_data *)data)->f8; ((T_fn_8038DC78_data_2 *)data)->f8=__lwbrx(&f,0);
-w1=((T_fn_8038DC78_data *)data)->f1C; ((T_fn_8038DC78_data *)data)->f1C=__lwbrx(&w1,0);
-u8 *p;
+data=(T_fn_8038DC78_data *)(fn_8039B1D8((u8 *)chunk));
+w0=data->f0; data->f0=__lwbrx(&w0,0);
+if(!(chunk->fC&0x100)) fn_8039AFEC((u8 *)chunk,1);
+h0=data->f4; data->f4=__lhbrx(&h0,0);
+h1=data->f6; data->f6=__lhbrx(&h1,0);
+f=data->f8; ((T_fn_8038DC78_data_2 *)data)->f8=__lwbrx(&f,0);
+w1=data->f1C; data->f1C=__lwbrx(&w1,0);
+T_fn_8038DC78_p *p;
 union { u64 q; u32 w[2]; } value, r;
 u32 hi;
 s32 off,half;
 s32 i=0;
-if(((T_fn_8038DC78_data *)data)->f4>0) {
-for(off=0,half=0;i<((T_fn_8038DC78_data *)data)->f4;off+=16,half+=2,i++) {
-p=((T_fn_8038DC78_data *)data)->fC+off;
-value.q=((T_fn_8038DC78_p *)p)->f0;
+if(data->f4>0) {
+for(off=0,half=0;i<data->f4;off+=16,half+=2,i++) {
+p=(T_fn_8038DC78_p *)(data->fC+off);
+value.q=p->f0;
 a=value.w[0];
 r.w[1]=__lwbrx(&a,0);
 b=value.w[1];
 hi=__lwbrx(&b,0);
 r.w[0]=hi;
-((T_fn_8038DC78_p *)p)->f0=r.q;
-h2=((T_fn_8038DC78_half *)(((T_fn_8038DC78_data *)data)->f10+half))->f0; ((T_fn_8038DC78_half *)(((T_fn_8038DC78_data *)data)->f10+half))->f0=__lhbrx(&h2,0);
+p->f0=r.q;
+h2=((T_fn_8038DC78_half *)(data->f10+half))->f0; ((T_fn_8038DC78_half *)(data->f10+half))->f0=__lhbrx(&h2,0);
 }
 }
 s32 offset;
 s32 k;
-for(k=0,offset=0;k<((T_fn_8038DC78_data *)data)->f6;offset+=16,k++) {
-s16 *hp=(s16*)(((T_fn_8038DC78_data *)data)->f18+offset);
+for(k=0,offset=0;k<data->f6;offset+=16,k++) {
+s16 *hp=(s16*)(data->f18+offset);
 h3=*hp; *hp=__lhbrx(&h3,0);
-for(s32 j=0;j<14;j++) {u8 *q=((T_fn_8038DC78_data *)data)->f18+offset+2+j; *q = SwapByteDC78(*q);}
+for(s32 j=0;j<14;j++) {u8 *q=data->f18+offset+2+j; *q = SwapByteDC78(*q);}
 }
 *(void**)arg0=data; arg0->f4=arg1;
 return 1;
@@ -158,17 +158,17 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
  u8 *mat;
  u16 *flag;
  s32 count;
- void *data;
- void *base;
+ T_fn_8038DE88_data *data;
+ T_fn_8038DE88_base *base;
  u8 *src;
  s32 arg3=inputCount;
  f32 *arg0;
- data=*arg2; base=*arg1;
- mat=((T_fn_8038DE88_data *)data)->fC;
+ data=(T_fn_8038DE88_data *)(*arg2); base=(T_fn_8038DE88_base *)(*arg1);
+ mat=data->fC;
  arg0=(f32 *)output;
- flag=((T_fn_8038DE88_data *)data)->f10;
+ flag=data->f10;
  count=arg3;
- src=((T_fn_8038DE88_base *)base)->f10;
+ src=base->f10;
  zero=0.0f; one=1.0f;
  while(count>0) {
  arg0[0]=zero; arg0[1]=zero; arg0[2]=zero;
@@ -176,12 +176,12 @@ M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputC
  arg0[7]=one; arg0[8]=one; arg0[9]=one; arg0[10]=one;
  if(*flag & 2) fn_8039EBFC(arg0,src,0x30);
  else {
- fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, ((T_fn_8038DE88_data *)data)->f8);
+ fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, data->f8);
  if(!(*flag & 0x1000)) fn_8039FBA4(arg0+4,arg0+4);
  }
  arg0+=12; mat+=16; flag++; src+=48; count--;
  }
- remaining=((T_fn_8038DE88_base *)base)->f4-arg3;
+ remaining=base->f4-arg3;
  while(remaining>0) {
  fn_8039EBFC(arg0,src,0x30); arg0+=12; src+=48; remaining--;
  }
@@ -193,9 +193,9 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 
     f32 one;
     f32 zero;
-    u8 *data = *arg2;
-    u8 *mat = ((T_fn_8038DFD4_data *)data)->fC + arg3 * 0x10;
-    u16 *flag = ((T_fn_8038DFD4_data *)data)->f10 + arg3;
+    T_fn_8038DFD4_data *data = (T_fn_8038DFD4_data *)(*arg2);
+    u8 *mat = data->fC + arg3 * 0x10;
+    u16 *flag = data->f10 + arg3;
 
     zero = 0.0f;
     one = 1.0f;
@@ -209,7 +209,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     arg0[8] = one;
     arg0[9] = one;
     arg0[10] = one;
-    fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, ((T_fn_8038DFD4_data *)data)->f8);
+    fn_8039EF84((void *)((s32)arg0), (void *)((s32)mat), arg4, data->f8);
     if (!(*flag & 0x1000)) {
         fn_8039FBA4(arg0 + 4, arg0 + 4);
     }

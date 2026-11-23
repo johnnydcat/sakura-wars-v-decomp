@@ -8,25 +8,6 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* S80014F44: first parameter of fn_80014F44 */
-#define S80014F44_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1B4]; \
-    s32 f1BC; \
-    s32 f1C0; \
-    u8 p1C4[0x24]; \
-    s32 f1E8; \
-    s32 f1EC; \
-    s16 f1F0; \
-    s16 f1F2; \
-    s16 f1F4; \
-    s16 f1F6; \
-    s16 f1F8; \
-    s16 f1FA; \
-    s16 f1FC; \
-    s16 f1FE;
-typedef struct S80014F44 { S80014F44_MEMBERS } S80014F44;
 /* S80015954: first parameter of fn_80015954 */
 #define S80015954_MEMBERS \
     u8 p0[0x54]; \
@@ -43,7 +24,7 @@ typedef struct S80016094 { S80016094_MEMBERS } S80016094;
     s32 f34; \
     s32 f38; \
     void *f3C; \
-    s32 f40; \
+    struct Entry80015574 *f40; \
     s32 f44; \
     s32 f48; \
     s32 f4C; \
@@ -100,9 +81,6 @@ extern const Unk80015350Entry lbl_803B7148[];
 f32 fn_8037F7C4(void *);
 
 extern const f32 lbl_80570E98[];
-typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } Unk80014E60Entry;
-typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk80014E60Entry *unk1D8, *unk1DC; f32 unk1E0, unk1E4; u64 unk1E8; s16 unk1F0[8]; } Unk80014E60;
-typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 void *memset(void *, int, unsigned long);
 
@@ -266,11 +244,11 @@ void *fn_803ABBE4(void *, u32, void *);
  switch(arg0->f50) {
  case 0: fn_8001741C(); arg0->f50=1;
  case 1:
- if(((Entry80015574 *)arg0->f40)[index].name)
- fn_8000ECA8(lbl_803B7268,((Entry80015574 *)arg0->f40)[index].name);
+ if(arg0->f40[index].name)
+ fn_8000ECA8(lbl_803B7268,arg0->f40[index].name);
  else fn_8000ECA8(lbl_803B7268+0x15);
- if(((Entry80015574 *)arg0->f40)[index].create) {
- ((void **)arg0->f48)[index]=((Entry80015574 *)arg0->f40)[index].create(arg0->f3C);
+ if(arg0->f40[index].create) {
+ ((void **)arg0->f48)[index]=arg0->f40[index].create(arg0->f3C);
  ((u32 *)arg0->f4C)[index]=((T_80015480_0 *)((void **)arg0->f48)[index])->f14;
  } else { fn_8000ECA8(lbl_803B7268+0x2F); arg0->f50=3; break; }
  arg0->f50=2;
@@ -289,8 +267,8 @@ void *fn_803ABBE4(void *, u32, void *);
  arg0->f50=6;
  case 6:
  ((VTask**)((void **)arg0->f48))[arg0->f64]->v11();
- if(((Entry80015574 *)arg0->f40)[arg0->f64].name)
- fn_8000ECA8(lbl_803B7268,((Entry80015574 *)arg0->f40)[arg0->f64].name);
+ if(arg0->f40[arg0->f64].name)
+ fn_8000ECA8(lbl_803B7268,arg0->f40[arg0->f64].name);
  else fn_8000ECA8(lbl_803B7268+0x15);
  arg0->f50=7;
  case 7:
@@ -311,7 +289,7 @@ void *fn_803ABBE4(void *, u32, void *);
 s32 fn_80015868(Obj803DFCF0 *arg0, s32 arg1, s32 *arg2) {
 if (arg0->f34 && arg2 && arg1 && !arg0->f38) {
 arg0->f3C= (void *)(arg1);
-arg0->f40= (s32)(arg2);
+arg0->f40= (Entry80015574 *)(s32)(arg2);
 while(*arg2) {
 arg2+=2;
 arg0->f44++;

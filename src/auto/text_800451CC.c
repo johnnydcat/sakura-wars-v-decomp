@@ -64,11 +64,11 @@ Ret80022978 fn_80022978();
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
+static inline void SetVec4_80031B38(Obj803E6038 *p, f32 x, f32 y, f32 z, f32 w) {
     ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E6038 *)p)->f4 = y;
-    ((Obj803E6038 *)p)->f8 = z;
-    ((Obj803E6038 *)p)->fC = w;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -205,7 +205,7 @@ arg0->f38=z;
 raw=arg0->f2C->f1C;
 t=fn_80022DB8(arg0,(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
 t2=t+farg0;
-fn_803A12B0(&a,(char*)arg0+0x50,0.5f*(t2*t2-t*t));
+fn_803A12B0(&a,&arg0->f50,0.5f*(t2*t2-t*t));
 mid=a;
 fn_803A12B0(&b,&mid,farg0);
 out=b;
@@ -263,7 +263,7 @@ void fn_800455E8(Obj803E6038 *arg0) {
         off = converted + base;
         break;
     }
-    SetVec4_80031B38((u8 *)arg0 + 0x50, fn_80045774(arg0, off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->fC)), fn_80045774(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f4), SwapF32p_8004747C(&arg0->f2C->f10)), fn_80045774(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->f14)), 1.0f);
+    SetVec4_80031B38((Obj803E6038 *)&arg0->f50, fn_80045774((Obj803E6038 *)(Obj803E6038 *)((Obj803E6038 *)arg0), off, SwapF32p_8004747C(&arg0->f2C->f0), SwapF32p_8004747C(&arg0->f2C->fC)), fn_80045774(arg0, off + 1, SwapF32p_8004747C(&arg0->f2C->f4), SwapF32p_8004747C(&arg0->f2C->f10)), fn_80045774(arg0, off + 2, SwapF32p_8004747C(&arg0->f2C->f8), SwapF32p_8004747C(&arg0->f2C->f14)), 1.0f);
 }
 
 f32 fn_80045774(Obj803E6038 *arg0, s32 arg1, f32 farg0, f32 farg1);

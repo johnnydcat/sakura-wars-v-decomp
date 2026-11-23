@@ -8,11 +8,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S8019A248_p1: pointer type inferred from use (tinf): fn_8019A248:arg1 */
-#define S8019A248_p1_MEMBERS \
-    u8 p0[0x8]; \
-    void *f8;
-typedef struct S8019A248_p1 { S8019A248_p1_MEMBERS } S8019A248_p1;
 #include "cls/S801A54EC.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct S801A54EC_f1A8 S801A54EC_f1A8;
@@ -55,7 +50,6 @@ static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 M2C_UNK fn_801C19FC(s32);
 
@@ -93,33 +87,39 @@ void fn_8019A0C4(Obj80405D80 *arg0) {
 
 void fn_801B8538(s32);
 void fn_801B7C8C(s32);
-void fn_8019A0FC(void *arg0) {
-    fn_801C19FC(((s32)((Obj80405D80 *)arg0)->f4C));
-    ((Obj80406E20V *)((Obj80405D80 *)arg0)->f4C)->m8019A3D0(0x22);
-    ((Obj80406E20V *)((Obj80405D80 *)arg0)->f4C)->m801BF250();
-    fn_801B8538(((s32)((Obj80405D80 *)arg0)->f4C));
-    ((Obj80406E20V *)((Obj80405D80 *)arg0)->f4C)->m801B7410();
-    fn_801B7C8C(((s32)((Obj80405D80 *)arg0)->f4C));
+void fn_8019A0FC(Obj80405D80 *arg0) {
+    fn_801C19FC(((s32)arg0->f4C));
+    ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x22);
+    ((Obj80406E20V *)arg0->f4C)->m801BF250();
+    fn_801B8538(((s32)arg0->f4C));
+    ((Obj80406E20V *)arg0->f4C)->m801B7410();
+    fn_801B7C8C(((s32)arg0->f4C));
 }
 
+typedef struct V_fn_8019A17C_temp_r4 {
+    u8 p0[0xB0];
+    s32 fB0;
+    u8 pB4[0xF4];
+    S801A54EC_f1A8 *f1A8;
+} V_fn_8019A17C_temp_r4;
 void fn_8019A17C(Obj80405D80 *arg0) {
     M2C_UNK fn_803ABC60();
     s32 fn_801B3688(const void *, s32);
     void fn_801BFC14(s32);
     s32 fn_801C113C(void *);
     s32 var_r0;
-    S801A54EC *temp_r4;
+    V_fn_8019A17C_temp_r4 *temp_r4;
     s32 temp;
 
     fn_803ABC60();
     if (!((s32)arg0->f48 & 3) && fn_801B3688((const void *)((s32)arg0->f4C), 0x15) != 0) {
         temp = fn_801C113C((void *)((s32)arg0->f4C)) == 1;
         if (temp == 0) {
-            temp_r4 = (S801A54EC *)arg0->f4C;
-            if (((S801A54EC_f1A8 *)M2C_FIELD(temp_r4, void **, 0x1A8))->f48 == 0) {
+            temp_r4 = (V_fn_8019A17C_temp_r4 *)arg0->f4C;
+            if ((temp_r4)->f1A8->f48 == 0) {
                 var_r0 = 1;
             } else {
-                var_r0 = M2C_FIELD(temp_r4, s32 *, 0xB0) & 0x80000000;
+                var_r0 = temp_r4->fB0 & 0x80000000;
             }
             if (var_r0 == 0) {
                 return;
@@ -168,34 +168,43 @@ void *lbl_80405DF0[20] = {
     &fn_8019AB28, &fn_8019A3D0, &fn_8019AB30, &fn_8019A9DC
 };  /* 0x80405DF0 size 0x50 */
 
-M2C_UNK fn_8019A248(s32 arg0, S8019A248_p1 *arg1) {
+typedef struct V_fn_8019A248_arg1 {
+    u8 p0[0x8];
+    s32 f8;
+} V_fn_8019A248_arg1;
+typedef struct V_fn_8019A248_var_r3 {
+    u8 p0[0x10];
+    void* f10;
+} V_fn_8019A248_var_r3;
+M2C_UNK fn_8019A248(s32 arg0,V_fn_8019A248_arg1 *arg1) {
     void *fn_8019F090(void *);
     
     extern struct UpdateObj *lbl_8056FF60;
-    Obj80406178 *var_r3;
+    V_fn_8019A248_var_r3 *var_r3;
     void *temp_r0;
+    Obj80405DD8 *obj = (Obj80405DD8 *)arg0;
 
     fn_8019F090((void *) arg0);
-    ((Obj80405DD8 *)arg0)->f0 = lbl_80405DD8;
-    ((Obj80405DD8 *)arg0)->f4 = (void *)arg1;
-    ((Obj80405DD8 *)arg0)->f8 = 0;
+    obj->f0 = lbl_80405DD8;
+    obj->f4 = (void *)arg1;
+    obj->f8 = 0;
     if (arg1 == 0) {
-        ((Obj80405DD8 *)arg0)->fC = NULL;
-        ((Obj80405DD8 *)arg0)->f10 = (void *)0;
+        obj->fC = NULL;
+        obj->f10 = (void *)0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
-        var_r3 = (Obj80406178 *)arg1->f8;
+        var_r3 = (V_fn_8019A248_var_r3 *)arg1->f8;
         if (var_r3 == NULL) {
-            M2C_FIELD(arg1, s32 *, 8) = arg0;
-            ((Obj80405DD8 *)arg0)->fC = NULL;
+            arg1->f8 = arg0;
+            obj->fC = NULL;
         } else {
-            while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
-                var_r3 = (Obj80406178 *)temp_r0;
+            while ((temp_r0 = var_r3->f10) != NULL) {
+                var_r3 = (V_fn_8019A248_var_r3 *)temp_r0;
             }
-            ((Obj80405DD8 *)arg0)->fC = var_r3;
+            obj->fC = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        ((Obj80405DD8 *)arg0)->f10 = (void *)0;
+        obj->f10 = (void *)0;
     }
     return arg0;
 }
@@ -225,18 +234,25 @@ M2C_UNK fn_8019A2F0(Obj80405DD8 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
+typedef struct V_fn_8019A3A0_arg1 {
+    u8 p0[0x4];
+    UpdateObj* f4;
+    UpdateObj* f8;
+    u8 pC[0x4];
+    UpdateObj* f10;
+} V_fn_8019A3A0_arg1;
 UpdateObj *fn_8019A3A0(void *arg0, UpdateObj *arg1) {
     UpdateObj *next;
 
-    next = M2C_FIELD(arg1, UpdateObj **, 8);
+    next = ((V_fn_8019A3A0_arg1 *)arg1)->f8;
     if (next == NULL) {
-        next = M2C_FIELD(arg1, UpdateObj **, 0x10);
+        next = ((V_fn_8019A3A0_arg1 *)arg1)->f10;
         while (next == NULL) {
-            arg1 = M2C_FIELD(arg1, UpdateObj **, 4);
+            arg1 = ((V_fn_8019A3A0_arg1 *)arg1)->f4;
             if (arg1 == NULL) {
                 break;
             }
-            next = M2C_FIELD(arg1, UpdateObj **, 0x10);
+            next = ((V_fn_8019A3A0_arg1 *)arg1)->f10;
         }
     }
     return next;
@@ -250,9 +266,13 @@ void fn_8019A3D0(void *arg0, s32 arg1) {
     }
 }
 
+typedef struct V_fn_8019A444_arg0 {
+    u8 p0[0x60];
+    f32 f60;
+} V_fn_8019A444_arg0;
 void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, void *arg2) {
  M2C_UNK fn_800177E8(void *, s32);
- M2C_UNK fn_8019A248(s32,s32);
+ M2C_UNK fn_8019A248(s32,V_fn_8019A248_arg1 *);
 
  void fn_8037204C(s32 *,s32 *,s32);
  void *fn_8000D760(s32);
@@ -269,7 +289,7 @@ void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, void *arg2) {
  void *p;
  void *q;
  fn_800177E8(arg0,(s32)arg1);
- fn_8019A248((s32)arg0+0x34,(s32)arg2);
+ fn_8019A248((s32)arg0+0x34,(V_fn_8019A248_arg1 *)((s32)arg2));
  arg0->f10=lbl_80405DF0;
  arg0->f34=&lbl_80405DF0[14];
  arg0->f0=0x4E434553;
@@ -278,7 +298,7 @@ void *fn_8019A444(Obj80405DF0 *arg0, void *arg1, void *arg2) {
  arg0->f64=0;
  arg0->f48=1;
  arg0->f68=0.2f;
- M2C_FIELD(arg0,f32*,0x60)=0.5f;
+ ((V_fn_8019A444_arg0 *)arg0)->f60=0.5f;
  arg0->f54=0.0f;
  arg0->f58=0.0f;
  arg0->f5C=0.0f;

@@ -271,16 +271,16 @@ void fn_801A267C(Obj80406300 *arg0) {
 }
 
 void fn_801A26E4(Obj80406300 *arg0) {
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
     
     f32 step;
 
     if (!(arg0->f4 & 0x40000000)) {
         if (arg0->f3C > 0.0f) {
-            if ((((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
+            if ((lbl_8056FFC8->f5C->f18 & 0x0ED00000) == 0x0ED00000) {
                 step = 0.0f;
             } else {
-                step = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+                step = lbl_8056FFC8->f50;
             }
             arg0->f3C -= step;
         }

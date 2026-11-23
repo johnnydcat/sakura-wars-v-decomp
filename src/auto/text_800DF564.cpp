@@ -14,7 +14,7 @@ extern "C" {
     s32 f40; \
     s32 f44; \
     s32 f48; \
-    s32 f4C;
+    struct Obj803EDB08_f4C *f4C;
 typedef struct Obj803EDB08 { Obj803EDB08_MEMBERS } Obj803EDB08;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803EDB08_f4C Obj803EDB08_f4C;
@@ -72,19 +72,19 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
     void *fn_8001480C(void *, s32);
 
-    void *temp_r3;
-    void *var_r6;
-    s32 zero;
+    Obj803DFCB0 *temp_r3;
+    Obj803DFCB0 *var_r6;
+    Obj803EDB08_f4C *zero;
     struct { u32 hi : 1; u32 rest : 31; } flags;
 
     fn_800177E8(arg0, arg1);
     arg0->f10 = ((M2C_UNK *)lbl_803EDB08);
     arg0->f34 = 0;
     arg0->f38 = 0;
-    temp_r3 = fn_8000D760(0x218);
+    temp_r3 = (Obj803DFCB0 *)(fn_8000D760(0x218));
     var_r6 = temp_r3;
     if (temp_r3 != NULL) {
-        var_r6 = fn_8001480C(temp_r3, 0);
+        var_r6 = (Obj803DFCB0 *)(fn_8001480C(temp_r3, 0));
     }
     zero = 0;
     arg0->f3C = var_r6;
@@ -92,9 +92,9 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f44 = arg2;
     arg0->f48 = arg3;
     arg0->f4C = zero;
-    ((Obj803DFCB0 *)var_r6)->f30 = 26.0f;
-    ((Obj803DFCB0 *)var_r6)->f34 = 12.0f;
-    *(u32 *) &flags = zero;
+    var_r6->f30 = 26.0f;
+    var_r6->f34 = 12.0f;
+    *(u32 *) &flags = (s32)zero;
     flags.hi = 1;
     arg0->f4 = *(u32 *) &flags;
     return arg0;
@@ -103,12 +103,12 @@ void *fn_800DF564(Obj803EDB08 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 void *fn_800DF618(Obj803EDB08 *arg0, s32 arg1) {
     
-    void *temp_r0;
+    Obj803DFE00V *temp_r0;
 
     if (arg0 != NULL) {
-        temp_r0 = arg0->f3C;
+        temp_r0 = (Obj803DFE00V *)arg0->f3C;
         arg0->f10 = ((M2C_UNK *)lbl_803EDB08);
-        delete ((Obj803DFE00V *) temp_r0);
+        delete temp_r0;
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -134,7 +134,7 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  switch(arg0->f34) {
  case 0:
  if(!(arg0->f4&0x10000000)) return;
- startFlags=*(volatile u32 *)((u8 *)arg0+4); /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+ startFlags=*(volatile u32 *)&arg0->f4; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
  arg0->f34=1;
  arg0->f4=(startFlags|0x80000000)&~0x30000000;
  arg0->f38=0;
@@ -145,11 +145,11 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  fn_8001941C(1);
  if(!((void *)arg0->f4C)) {
  p=fn_8001787C(0x80); if(p) p=fn_8000A7C0(p,arg0,0,lbl_803BA678,lbl_803BA678+13,3);
- arg0->f4C= (s32)(p);
+ arg0->f4C= (Obj803EDB08_f4C *)(s32)(p);
  }
  arg0->f34=2; arg0->f38=0;
  case 2:
- if(!(((Obj803EDB08_f4C *)((void *)arg0->f4C))->f4&0x20000000)) break;
+ if(!(arg0->f4C->f4&0x20000000)) break;
  if(!fn_80011D9C()) break;
  flags=arg0->f4;
  arg0->f34=3;
@@ -165,14 +165,14 @@ void fn_800DF6A4(Obj803EDB08 *arg0) {
  inputMask=0x41000;
  if(!(inputFlags&inputMask)) goto normal;
  cancel: {
- fn_8000B214(arg0->f4C,0); fn_80011DC0(-960,1.5f);
+ fn_8000B214((s32)arg0->f4C,0); fn_80011DC0(-960,1.5f);
  arg0->f38=12; arg0->f34=5;
  } break;
  normal: if(fn_80011DA4()) arg0->f34=6;
  break;
  case 5:
  if(--arg0->f38>0) break;
- fn_8000B2C0(arg0->f4C,0); arg0->f34=6;
+ fn_8000B2C0((s32)arg0->f4C,0); arg0->f34=6;
  case 6:
  fn_80011D80(); arg0->f34=7;
  case 7:

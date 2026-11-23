@@ -9,7 +9,7 @@
     s32 f14; \
     u8 p18[0xC]; \
     struct Obj803E6E78_f24 *f24; \
-    void *f28; \
+    struct Obj803E6E78_f28 *f28; \
     struct Obj803E6E78_f2C *f2C; \
     f32 f30; \
     f32 f34; \
@@ -188,21 +188,21 @@ s32 fn_8005D814(void) {
 
 void fn_8005D81C(s32 *arg0) {
     M2C_UNK fn_8005D9A8();
-    void fn_8005DE24(s32 *);
+    void fn_8005DE24(Obj803E6E78 *);
     fn_8005D9A8();
-    fn_8005DE24(arg0);
+    fn_8005DE24((Obj803E6E78 *)arg0);
     *arg0 |= 0x10000000;
 }
 
 void fn_8005D85C(Obj803E6E78 *arg0, f32 farg0) {
     
     M2C_UNK fn_8005D9A8();
-    void fn_8005DE24(s32 *);
+    void fn_8005DE24(Obj803E6E78 *);
     u32 raw;
     if (arg0->f0 & 1) {
         raw = arg0->f2C->f40;
         if ((s32)((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)) == 3 && 0.0f != farg0) fn_8005D9A8(arg0);
-        fn_8005DE24((s32 *)arg0);
+        fn_8005DE24((Obj803E6E78 *)((s32 *)arg0));
     }
     arg0->f0 |= 1;
 }
@@ -225,7 +225,7 @@ void fn_8005D918(Obj803E6E78 *arg0, void *arg1) {
     }
     raw = arg0->f2C->f48;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
+    fn_80022F6C(arg0, arg1, type, (void *)&arg0->f30, 0);
 }
 
 void fn_8005D95C(Obj803E6E78 *arg0, void *arg1) {
@@ -244,7 +244,7 @@ void fn_8005D95C(Obj803E6E78 *arg0, void *arg1) {
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     raw2 = obj->f4C;
     type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
-    fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
+    fn_800230DC(arg0, arg1, type, (void *)&arg0->f30, type2);
 }
 
 M2C_UNK fn_8005D9A8(Obj803E6E78 *arg0);
@@ -286,14 +286,14 @@ M2C_UNK fn_8005D9A8(Obj803E6E78 *arg0) {
     raw = arg0->f2C->f40;
     switch ((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))) {
     case 0:
-        tmp = ((Obj803E6E78_f28 *)arg0->f28)->f56;
+        tmp = arg0->f28->f56;
         fn_80022D94(arg0);
         r = fn_8038155C();
         off = r + tmp;
         break;
     case 1:
         other = arg0->f24;
-        tmp = ((Obj803E6E78_f28 *)arg0->f28)->f56;
+        tmp = arg0->f28->f56;
         r = fn_8038155C(arg0->f28, other, other->f30);
         off = r + tmp;
         break;
@@ -352,13 +352,13 @@ f32 fn_8005DD88(Obj803E6E78 *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
 }
 
-void fn_8005DE24(s32 *arg0);
+void fn_8005DE24(Obj803E6E78 *arg0);
 typedef struct T_fn_8005DE24_sp28 {
     s32 f0;
     s32 f4;
     s32 f8;
 } T_fn_8005DE24_sp28;
-void fn_8005DE24(s32 *arg0) {
+void fn_8005DE24(Obj803E6E78 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
@@ -377,17 +377,17 @@ void fn_8005DE24(s32 *arg0) {
     Obj803E6E78_f2C *obj;
     u32 raw;
 
-    obj = ((Obj803E6E78 *)arg0)->f2C;
+    obj = arg0->f2C;
     raw = obj->f44;
-    fn_8039DFA8(fn_80381544(182.04445f * (((Obj803E6E78 *)arg0)->f40 * fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) + ((Obj803E6E78 *)arg0)->f64)));
-    ((void (*)(void *, void *)) fn_803A12B0)(&sp18, (char *) arg0 + 0x54);
+    fn_8039DFA8(fn_80381544(182.04445f * (arg0->f40 * fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) + arg0->f64)));
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp18, &arg0->f54);
     sp28 = sp18;
-    fn_803A11D0(&sp8, (char *) arg0 + 0x44, &sp28, ((T_fn_8005DE24_sp28 *)(&sp28))->f8, ((T_fn_8005DE24_sp28 *)(&sp28))->f4, ((T_fn_8005DE24_sp28 *)(&sp28))->f0);
+    fn_803A11D0(&sp8, &arg0->f44, &sp28, ((T_fn_8005DE24_sp28 *)(&sp28))->f8, ((T_fn_8005DE24_sp28 *)(&sp28))->f4, ((T_fn_8005DE24_sp28 *)(&sp28))->f0);
     sp38 = sp8;
-    ((Obj803E6E78 *)arg0)->f30 = sp38.x;
-    ((Obj803E6E78 *)arg0)->f34 = sp38.y;
-    ((Obj803E6E78 *)arg0)->f38 = sp38.z;
-    ((Obj803E6E78 *)arg0)->f3C = sp38.w;
+    arg0->f30 = sp38.x;
+    arg0->f34 = sp38.y;
+    arg0->f38 = sp38.z;
+    arg0->f3C = sp38.w;
 }
 
 /* .data 0x803E6E78-0x803E6EB8 */

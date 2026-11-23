@@ -8,16 +8,6 @@
     u32 f28;
 typedef struct Obj803E6EB8_f2C { Obj803E6EB8_f2C_MEMBERS } Obj803E6EB8_f2C;
 /* S_CenterBounds_8005E058_8005DF04: first parameter of CenterBounds_8005E058 */
-#define S_CenterBounds_8005E058_8005DF04_MEMBERS \
-    u8 p0[0x44]; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C;
-typedef struct S_CenterBounds_8005E058_8005DF04 { S_CenterBounds_8005E058_8005DF04_MEMBERS } S_CenterBounds_8005E058_8005DF04;
 /* Obj803E6EB8: vtable lbl_803E6EB8 (auto/text_8005DF04.c); ctor/dtor fn_8005DF04; alloc size 0x64 */
 #define Obj803E6EB8_MEMBERS \
     u32 f0; \
@@ -31,7 +21,10 @@ typedef struct S_CenterBounds_8005E058_8005DF04 { S_CenterBounds_8005E058_8005DF
     f32 f38; \
     f32 f3C; \
     f32 f40; \
-    u8 p44[0x10]; \
+    f32 f44; \
+    f32 f48; \
+    f32 f4C; \
+    f32 f50; \
     f32 f54; \
     f32 f58; \
     f32 f5C; \
@@ -83,7 +76,7 @@ static inline void SetVec4WX_8005E058(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
     dst[3] = w;
 }
 
-static inline void CenterBounds_8005E058(S_CenterBounds_8005E058_8005DF04 *arg0, f32 x, f32 y, f32 z) {
+static inline void CenterBounds_8005E058(Obj803E6EB8 *arg0, f32 x, f32 y, f32 z) {
  extern const f32 lbl_80571654;
  extern const f32 lbl_8057165C;
  f32 dx=arg0->f54-x;
@@ -186,20 +179,20 @@ s32 fn_8005E050(void) {
     return 6;
 }
 
-void fn_8005E058(void *arg0) {
+void fn_8005E058(Obj803E6EB8 *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_80571654;
  extern const f32 lbl_80571658;
  extern const f32 lbl_8057165C;
  f32 rx,ry,rz;
- ((Obj803E6EB8 *)arg0)->f40=lbl_80571658/SwapF32p_8004747C(&((Obj803E6EB8 *)arg0)->f2C[0]);
- SetVec4WX_8005E058(&((Obj803E6EB8 *)arg0)->f54,One_8005E058(),SwapF32p_8004747C(&((Obj803E6EB8 *)arg0)->f2C[1]),SwapF32p_8004747C(&((Obj803E6EB8 *)arg0)->f2C[3]),SwapF32p_8004747C(&((Obj803E6EB8 *)arg0)->f2C[5]));
- CenterBounds_8005E058(arg0,SwapF32p_8004747C(&((Obj803E6EB8 *)arg0)->f2C[2]),SwapF32p_8004747C(&((Obj803E6EB8 *)arg0)->f2C[4]),SwapF32p_8004747C(&((Obj803E6EB8 *)arg0)->f2C[6]));
- rz=fn_8039DF18(((Obj803E6EB8 *)arg0)->f5C);
- ry=fn_8039DF18(((Obj803E6EB8 *)arg0)->f58);
- rx=fn_8039DF18(((Obj803E6EB8 *)arg0)->f54);
- ((Obj803E6EB8 *)arg0)->f54=rx; ((Obj803E6EB8 *)arg0)->f58=ry; ((Obj803E6EB8 *)arg0)->f5C=rz; ((Obj803E6EB8 *)arg0)->f60=lbl_80571654;
- ((Obj803E6EB8 *)arg0)->f0|=0x10000000;
+ arg0->f40=lbl_80571658/SwapF32p_8004747C(&arg0->f2C[0]);
+ SetVec4WX_8005E058(&arg0->f54,One_8005E058(),SwapF32p_8004747C(&arg0->f2C[1]),SwapF32p_8004747C(&arg0->f2C[3]),SwapF32p_8004747C(&arg0->f2C[5]));
+ CenterBounds_8005E058(arg0,SwapF32p_8004747C(&arg0->f2C[2]),SwapF32p_8004747C(&arg0->f2C[4]),SwapF32p_8004747C(&arg0->f2C[6]));
+ rz=fn_8039DF18(arg0->f5C);
+ ry=fn_8039DF18(arg0->f58);
+ rx=fn_8039DF18(arg0->f54);
+ arg0->f54=rx; arg0->f58=ry; arg0->f5C=rz; arg0->f60=lbl_80571654;
+ arg0->f0|=0x10000000;
 }
 
 typedef struct T8005E1EC_e {
@@ -237,9 +230,9 @@ void fn_8005E1EC(Obj803E6EB8 *arg0) {
     temp_f2 = arg0->f40;
     temp_f3 = *(f32 *) &spC;
     fn_8039DFA8(fn_80381544(lbl_80571660 * (temp_f2 * temp_f1 + temp_f3)));
-    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *) arg0 + 0x54);
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, &arg0->f54);
     sp30 = sp20;
-    fn_803A11D0(&sp10, (char *) arg0 + 0x44, &sp30, ((T8005E1EC_e *)(&sp30))->f8, ((T8005E1EC_e *)(&sp30))->f4, ((T8005E1EC_e *)(&sp30))->f0);
+    fn_803A11D0(&sp10, &arg0->f44, &sp30, ((T8005E1EC_e *)(&sp30))->f8, ((T8005E1EC_e *)(&sp30))->f4, ((T8005E1EC_e *)(&sp30))->f0);
     sp40 = sp10;
     arg0->f30 = sp40.x;
     arg0->f34 = sp40.y;
@@ -265,12 +258,12 @@ void fn_8005E324(Obj803E6EB8 *arg0, void *arg1) {
     }
     raw = ((Obj803E6EB8_f2C_2 *)arg0->f2C)->f24;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    fn_80022F6C(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), 0);
+    fn_80022F6C(arg0, arg1, type, (void *)&arg0->f30, 0);
 }
 
 void fn_8005E368(Obj803E6EB8 *arg0, void *arg1) {
     void fn_800230DC(void *, void *, s32, void *, s32);
-    void *obj;
+    Obj803E6EB8_f2C *obj;
     u32 raw;
     u32 raw2;
     s32 type;
@@ -279,12 +272,12 @@ void fn_8005E368(Obj803E6EB8 *arg0, void *arg1) {
     if ((arg0->f0 & 0x10000000) == 0) {
         return;
     }
-    obj = arg0->f2C;
-    raw = ((Obj803E6EB8_f2C *)obj)->f24;
+    obj = (Obj803E6EB8_f2C *)arg0->f2C;
+    raw = obj->f24;
     type = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    raw2 = ((Obj803E6EB8_f2C *)obj)->f28;
+    raw2 = obj->f28;
     type2 = ((raw2 << 24) & 0xFF000000) | ((raw2 << 8) & 0xFF0000) | ((raw2 >> 8) & 0xFF00) | ((raw2 >> 24) & 0xFF);
-    fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
+    fn_800230DC(arg0, arg1, type, (void *)&arg0->f30, type2);
 }
 
 /* .data 0x803E6EB8-0x803E6EF8 */

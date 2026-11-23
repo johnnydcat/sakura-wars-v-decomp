@@ -65,7 +65,7 @@ extern void *lbl_803F7748[];
 void * fn_800EADE4(void *arg0, s32 arg1);
 void fn_800EAE3C(Obj803F7748 *arg0);
 void fn_800EAEF8(Obj803F7748 *arg0);
-void fn_800EB1A4(void *arg0);
+void fn_800EB1A4(T_fn_800EB1A4_self *arg0);
 extern void fn_803ABC60();
 extern void fn_803ABC64();
 extern void fn_803ABC6C();
@@ -213,7 +213,7 @@ M2C_UNK fn_8001A7F8(s32,f32);
 extern M2C_UNK lbl_8043B210[24];
 void *p;
 Obj803F7748_f38 *o;
-s32 v;
+T_fn_800EAEF8_v *v;
 s32 i;
 u32 bits;
 DelObj4 *owned;
@@ -224,21 +224,21 @@ p=fn_8001BB14(0xD0);
 if(p) p=fn_8001A024(1.0f);
 arg0->f3C= (s32)(p);
 o=arg0->f38;
-v=o->f44;
+v=(T_fn_800EAEF8_v *)o->f44;
 if(v==0 || o->f48<=2) v=0;
-else v=((T_fn_800EAEF8_v *)v)->f8;
-fn_8001AC78(((void*)arg0->f3C),v,0,0,0,0);
+else v=(T_fn_800EAEF8_v *)v->f8;
+fn_8001AC78(((void*)arg0->f3C),(s32)v,0,0,0,0);
 p=fn_8000D760(0xA0);
 if(p) p=(void*)fn_800B9868(p,1,1);
 arg0->f48= (s32)(p);
 o=arg0->f38;
-v=o->f58;
+v=(T_fn_800EAEF8_v *)o->f58;
 if(v==0 || o->f50==0) v=0;
-fn_800BC29C(arg0->f48,v,4);
+fn_800BC29C(arg0->f48,(s32)v,4);
 o=arg0->f38;
-v=o->f58;
+v=(T_fn_800EAEF8_v *)o->f58;
 if(v==0 || o->f50==0) v=0;
-fn_800BC65C(arg0->f48,v,4);
+fn_800BC65C(arg0->f48,(s32)v,4);
 fn_800EB2A8(arg0);
 fn_800EB24C(arg0);
 arg0->f34=2;
@@ -284,7 +284,7 @@ fn_8000FC40();
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_800EB1A4(void *arg0) {
+void fn_800EB1A4(T_fn_800EB1A4_self *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
@@ -297,7 +297,7 @@ void fn_800EB1A4(void *arg0) {
     S80362BB0 *ptr;
     S80362BB0_f120 *temp_r4;
     S80362BB0 *ptr2;
-    T_fn_800EB1A4_self *self = (T_fn_800EB1A4_self *)arg0;
+    T_fn_800EB1A4_self *self = arg0;
     if (self->f3C != 0) {
         fn_8000FC28();
         fn_8000FCF8();

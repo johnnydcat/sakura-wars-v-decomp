@@ -4,33 +4,7 @@
 #include "cls/Obj804395E4.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S8037AA84: first parameter of fn_8037AA84; merged: S8037B51C */
-#define S8037AA84_MEMBERS \
-    u8 p0[0x16]; \
-    s16 f16; \
-    u8 p18[0x10]; \
-    s32 f28; \
-    u8 p2C[0xC]; \
-    s32 f38; \
-    u8 p3C[0xC]; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    s32 f54;
-typedef struct S8037AA84 { S8037AA84_MEMBERS } S8037AA84;
 /* S8037ABB4: first parameter of fn_8037ABB4; merged: S8037B64C */
-#define S8037ABB4_MEMBERS \
-    u8 p0[0x16]; \
-    s16 f16; \
-    u8 p18[0x10]; \
-    u32 f28; \
-    u8 p2C[0xC]; \
-    s32 f38; \
-    u8 p3C[0xC]; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    s32 f54;
-typedef struct S8037ABB4 { S8037ABB4_MEMBERS } S8037ABB4;
 /* S8037AE48: first parameter of fn_8037AE48; merged: S8037B8E0 */
 #define S8037AE48_MEMBERS \
     u8 p0[0x16]; \
@@ -44,18 +18,11 @@ typedef struct S8037ABB4 { S8037ABB4_MEMBERS } S8037ABB4;
     s32 f48; \
     s32 f4C; \
     s32 f50; \
-    s32 f54;
+    s32 f54; \
+    u8 p58[0x4]; \
+    s32 f5C;
 typedef struct S8037AE48 { S8037AE48_MEMBERS } S8037AE48;
 /* S8037B410: first parameter of fn_8037B410; merged: S8037BC18 */
-#define S8037B410_MEMBERS \
-    u8 p0[0x38]; \
-    s32 f38; \
-    u8 p3C[0xC]; \
-    s32 f48; \
-    s32 f4C; \
-    s32 f50; \
-    s32 f54;
-typedef struct S8037B410 { S8037B410_MEMBERS } S8037B410;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj804395E4_f34 Obj804395E4_f34;
 typedef struct T_fn_8037A844_top T_fn_8037A844_top;
@@ -168,6 +135,11 @@ u8 lbl_80439320[];
 void *fn_8037CF7C(s32,s32);
 M2C_UNK fn_8037D2CC(s32,s32,s32);
 
+typedef struct V_fn_8037A490_arg0 {
+    u8 p0[0x14];
+    u16 f14;
+    u16 f16;
+} V_fn_8037A490_arg0;
 void *fn_8037A490(Obj804395E4 *arg0, s32 arg1, s32 arg2) {
 extern void * lbl_804395E4[]; extern const u8 lbl_803DA160[];
 s32 fn_8037BF84(void);
@@ -175,13 +147,14 @@ s32 fn_8037CBC0();
 void fn_8037C460(void*,void*);
 M2C_UNK fn_80379EB8(void*,...);
 s32 ctx, result;
+    V_fn_8037A490_arg0 *obj = (V_fn_8037A490_arg0 *)arg0;
 arg0->f4=0;
 arg0->f8=0;
 arg0->fC=0;
 arg0->f10=lbl_804395E4;
 arg0->f0=0x454C4946;
-M2C_FIELD(arg0,u16*,0x14)=0;
-M2C_FIELD(arg0,u16*,0x16)=0;
+obj->f14=0;
+obj->f16=0;
 arg0->f30=0;
 arg0->f2C=0;
 arg0->f20=0;
@@ -203,7 +176,7 @@ arg0->f4|=0x40000000;
 return arg0;
 }
 fn_8037C460((void*)ctx,arg0);
-M2C_FIELD(arg0,u16*,0x14)=1;
+obj->f14=1;
 arg0->f30=ctx;
 return arg0;
 }
@@ -316,24 +289,26 @@ s32 fn_8037A7E4(void *arg0);
 
 s32 fn_8037A7E4(void *arg0) {
     void fn_8037D0E8(s32, s32);
-    void *p;
+    Obj804395E4_f34 *p;
     void *next;
+    Obj804395E4 *obj = (Obj804395E4 *)arg0;
 
-    p = ((void *)((Obj804395E4 *)arg0)->f34);
+    p = ((void *)(obj)->f34);
     while (p != NULL) {
-        next = ((Obj804395E4_f34 *)p)->f1C;
+        next = p->f1C;
         fn_8037D0E8((s32)p, 0);
         p = next;
     }
-    ((Obj804395E4 *)arg0)->f34 = 0;
+    obj->f34 = 0;
     return 1;
 }
 
 #pragma cplusplus on
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 extern "C" s32 fn_8037A844(S8037A748 *arg0) {
-void *top;
+T_fn_8037A844_top *top;
 s32 depth;
+    StreamTarget *obj = (StreamTarget *)arg0;
 if (arg0->f14==1) goto next; /* goto ladder kept: optimizer-off code, where mwcc lowers a switch to a sorted compare tree; this source-order chain is what the target has */
 if (arg0->f14==2) goto run;
 goto done;
@@ -346,20 +321,20 @@ arg0->f4|=0x80000000;
 run:
 arg0->f14=2;
 depth=arg0->f5C;
-if (!(((StreamTarget*)arg0)->*((StreamTarget*)arg0)->method)()) {
+if (!(obj->*obj->method)()) {
 if(depth!=arg0->f5C) goto run;
 goto done;
 }
 if(arg0->f5C>0) {
 --arg0->f5C;
-top=(u8*)arg0+arg0->f5C*0x24;
-arg0->f38=((T_fn_8037A844_top *)top)->f60;
+top=(T_fn_8037A844_top *)((u8*)arg0+arg0->f5C*0x24);
+arg0->f38=top->f60;
 ((StreamCmd *)((u8*)arg0+0x3C))->head=((StreamCmd *)((u8*)top+0x64))->head;
-arg0->f48=((T_fn_8037A844_top *)top)->f70;
-arg0->f4C=((T_fn_8037A844_top *)top)->f74;
-arg0->f50=((T_fn_8037A844_top *)top)->f78;
-arg0->f54=((T_fn_8037A844_top *)top)->f7C;
-arg0->f58=((T_fn_8037A844_top *)top)->f80;
+arg0->f48=top->f70;
+arg0->f4C=top->f74;
+arg0->f50=top->f78;
+arg0->f54=top->f7C;
+arg0->f58=top->f80;
 goto run;
 }
 if(!fn_8037A748(arg0)) arg0->f4&=0x7FFFFFFF;
@@ -369,7 +344,7 @@ done: return 1;
 #pragma global_optimizer reset
 #pragma cplusplus reset
 
-s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 fn_8037A984(void *arg0,StreamCmdHead *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef struct {
         s32 state;
         StreamCmd cmd;
@@ -397,7 +372,7 @@ s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     top->cmd.next = s->cmd.next;
     s->depth = s->depth + 1, s->state = 0;
     s->cmd.next = s->state;
-    s->cmd.head = *(StreamCmdHead *)arg1;
+    s->cmd.head = *arg1;
     s->cmd.unkC = arg2;
     s->cmd.unk10 = arg3;
     s->cmd.unk14 = arg4;
@@ -405,44 +380,45 @@ s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     return 1;
 }
 
-s32 fn_8037AA3C(void *arg0, s32 arg1) {
+s32 fn_8037AA3C(S8037AE48 *arg0, s32 arg1) {
     M2C_UNK fn_8037A7E4();
+    Obj804393A0 *obj = (Obj804393A0 *)arg0;
     ((Obj804395E4 *)arg0)->f8 = arg1;
-    ((Obj804393A0 *)arg0)->f4 = (s32) (((s32)((Obj804393A0 *)arg0)->f4) | 0x40000000);
+    obj->f4 = (s32) (((s32)(obj)->f4) | 0x40000000);
     fn_8037A7E4();
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    arg0->f5C = 0;
     return 1;
 }
 
-s32 fn_8037AA84(s32 *arg0) {
- s32 fn_8037A984(void *,void *,s32,s32,s32,s32);
+s32 fn_8037AA84(S8037AE48 *arg0) {
+ s32 fn_8037A984(void *,StreamCmdHead *,s32,s32,s32,s32);
  extern Cmd12 lbl_80439428[];
  extern Cmd12 lbl_80439434;
  Cmd12 cmd1;
  Cmd12 cmd2;
- s32 state=((S8037AA84 *)arg0)->f38;
+ s32 state=arg0->f38;
  if(state==0) goto zero; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
  if(state==1) goto one;
  if(state==2) return 1;
  return fn_8037AA3C(arg0,1);
 zero:
- if(((S8037AA84 *)arg0)->f28>=0) return 1;
- if(((S8037AA84 *)arg0)->f16==0){
- ((S8037AA84 *)arg0)->f38=state+1;
+ if(arg0->f28>=0) return 1;
+ if(arg0->f16==0){
+ arg0->f38=state+1;
  cmd1=lbl_80439428[0];
- if(fn_8037A984(arg0,&cmd1,((S8037AA84 *)arg0)->f48,((S8037AA84 *)arg0)->f4C,((S8037AA84 *)arg0)->f50,((S8037AA84 *)arg0)->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
 one:
- ((S8037AA84 *)arg0)->f38=2;
+ arg0->f38=2;
  cmd2=lbl_80439434;
- if(fn_8037A984(arg0,&cmd2,((S8037AA84 *)arg0)->f48,((S8037AA84 *)arg0)->f4C,((S8037AA84 *)arg0)->f50,((S8037AA84 *)arg0)->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
 }
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 fn_8037ABB4(S8037ABB4 *arg0)
+s32 fn_8037ABB4(S8037AE48 *arg0)
 {
   extern const u8 lbl_803DA160[];
   Cmd12 cmd1;
@@ -478,7 +454,7 @@ s32 fn_8037ABB4(S8037ABB4 *arg0)
   {
     arg0->f38 = state + 1;
     cmd1 = lbl_80439440;
-    if (!fn_8037A984(arg0, &cmd1, arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
+    if (!fn_8037A984(arg0, (StreamCmdHead *)(&cmd1), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
     {
       return fn_8037AA3C(arg0, 3);
     }
@@ -492,7 +468,7 @@ s32 fn_8037ABB4(S8037ABB4 *arg0)
   {
     arg0->f38 = 2;
     cmd2 = lbl_8043944C;
-    if (!fn_8037A984(arg0, &cmd2, arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
+    if (!fn_8037A984(arg0, (StreamCmdHead *)(&cmd2), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
     {
       return fn_8037AA3C(arg0, 3);
     }
@@ -522,7 +498,7 @@ s32 fn_8037ABB4(S8037ABB4 *arg0)
   }
   (arg0->f38)++;
   cmd3 = lbl_80439458;
-  if (!fn_8037A984(arg0, &cmd3, arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
+  if (!fn_8037A984(arg0, (StreamCmdHead *)(&cmd3), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
   {
     return fn_8037AA3C(arg0, 3);
   }
@@ -531,7 +507,7 @@ s32 fn_8037ABB4(S8037ABB4 *arg0)
   arg0->f38 = state + 1;
 
   cmd4 = lbl_80439464;
-  if (!fn_8037A984(arg0, &cmd4, arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
+  if (!fn_8037A984(arg0, (StreamCmdHead *)(&cmd4), arg0->f48, arg0->f4C, arg0->f50, arg0->f54))
   {
     return fn_8037AA3C(arg0, 3);
   }
@@ -556,12 +532,12 @@ return fn_8037AA3C(arg0,1);
 zero:
 if(arg0->f16==0) {arg0->f38=state+1;
 cmd1=lbl_80439470;
-if(!fn_8037A984(arg0,&cmd1,arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;}
+if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;}
 one:
 arg0->f38=1;
 if(arg0->f28<0) {arg0->f38=2;
 cmd2=lbl_8043947C;
-if(!fn_8037A984(arg0,&cmd2,arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;}
+if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;}
 two:
 size=((u32)arg0->f28);
 arg0->f38=2;
@@ -583,18 +559,18 @@ arg0->f38++;
 four:
 arg0->f38++;
 cmd3=lbl_80439488;
-if(!fn_8037A984(arg0,&cmd3,arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;
+if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd3),arg0->f48,arg0->f4C,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;
 five:
 arg0->f38=state+1;
 cmd4=lbl_80439494;
-if(!fn_8037A984(arg0,&cmd4,arg0->f48,arg0->f24,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;
+if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd4),arg0->f48,arg0->f24,arg0->f50,arg0->f54))return fn_8037AA3C(arg0,3);return 0;
 }
 
 #pragma pop
 
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 fn_8037B180(Obj804395E4 *arg0) {
+s32 fn_8037B180(S8037AE48 *arg0) {
  extern const u8 lbl_803DA160[];
  M2C_UNK fn_80379EB8(void *, ...);
  void *fn_8037CF7C(s32,s32);
@@ -608,10 +584,10 @@ s32 fn_8037B180(Obj804395E4 *arg0) {
  if(state==4) return 1;
  return fn_8037AA3C(arg0,1);
 zero:
- if(M2C_FIELD(arg0,s16 *,0x16)==0) {
+ if(arg0->f16==0) {
  arg0->f38=state+1;
  cmd1=lbl_804394A0;
- if(!fn_8037A984(arg0,&cmd1,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd1),0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
 one:
@@ -619,7 +595,7 @@ one:
  if(arg0->f28<0) {
  arg0->f38=2;
  cmd2=lbl_804394AC;
- if(!fn_8037A984(arg0,&cmd2,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd2),0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
 two:
@@ -634,21 +610,21 @@ two:
  obj->fC=arg0->f48;
  arg0->f38++;
  cmd3=lbl_804394B8;
- if(!fn_8037A984(arg0,&cmd3,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd3),0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 three:
  arg0->f38++;
  cmd4=lbl_804394C4;
- if(!fn_8037A984(arg0,&cmd4,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ if(!fn_8037A984(arg0,(StreamCmdHead *)(&cmd4),0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 }
 #pragma global_optimizer reset
 
-s32 fn_8037B410(S8037B410 *arg0) {
+s32 fn_8037B410(S8037AE48 *arg0) {
     /* Cmd12: file-scope type */
     extern Cmd12 lbl_804394D0;
     extern Cmd12 lbl_804394DC;
-    s32 fn_8037A984(void *, void *, s32, s32, s32, s32);
+    s32 fn_8037A984(void *, StreamCmdHead *, s32, s32, s32, s32);
     Cmd12 cmd1;
     Cmd12 cmd2;
 
@@ -665,58 +641,58 @@ s32 fn_8037B410(S8037B410 *arg0) {
 state0:
     arg0->f38++;
     cmd1 = lbl_804394D0;
-    if (fn_8037A984(arg0, &cmd1, arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
+    if (fn_8037A984(arg0, (StreamCmdHead *)(&cmd1), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return fn_8037AA3C(arg0, 3);
     }
     return 0;
 state1:
     arg0->f38 = 2;
     cmd2 = lbl_804394DC;
-    if (fn_8037A984(arg0, &cmd2, arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
+    if (fn_8037A984(arg0, (StreamCmdHead *)(&cmd2), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return fn_8037AA3C(arg0, 3);
     }
     return 0;
 }
 
-s32 fn_8037B51C(s32 *arg0) {
- s32 fn_8037A984(void *,void *,s32,s32,s32,s32);
+s32 fn_8037B51C(S8037AE48 *arg0) {
+ s32 fn_8037A984(void *,StreamCmdHead *,s32,s32,s32,s32);
  extern Cmd12 lbl_804394E8;
  extern Cmd12 lbl_804394F4;
  Cmd12 cmd1;
  Cmd12 cmd2;
- s32 state=((S8037AA84 *)arg0)->f38;
+ s32 state=arg0->f38;
  if(state==0) goto zero; /* goto ladder kept: the target is an if-chain falling into shared state code; the switch forms tried differ */
  if(state==1) goto one;
  if(state==2) return 1;
  return fn_8037AA3C(arg0,1);
 zero:
- if(((S8037AA84 *)arg0)->f28>=0) return 1;
- if(((S8037AA84 *)arg0)->f16==0){
- ((S8037AA84 *)arg0)->f38=state+1;
+ if(arg0->f28>=0) return 1;
+ if(arg0->f16==0){
+ arg0->f38=state+1;
  cmd1=lbl_804394E8;
- if(fn_8037A984(arg0,&cmd1,((S8037AA84 *)arg0)->f48,((S8037AA84 *)arg0)->f4C,((S8037AA84 *)arg0)->f50,((S8037AA84 *)arg0)->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
 one:
- ((S8037AA84 *)arg0)->f38=2;
+ arg0->f38=2;
  cmd2=lbl_804394F4;
- if(fn_8037A984(arg0,&cmd2,((S8037AA84 *)arg0)->f48,((S8037AA84 *)arg0)->f4C,((S8037AA84 *)arg0)->f50,((S8037AA84 *)arg0)->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
 }
 
-s32 fn_8037B64C(S8037ABB4 *arg0){
+s32 fn_8037B64C(S8037AE48 *arg0){
 extern const u8 lbl_803DA160[];
 Cmd12 cmd1,cmd2,cmd3,cmd4;
 switch(arg0->f38){case 0:goto state0;case 1:goto state1;case 2:goto state2;case 3:goto state3;case 4:return 1;default:return fn_8037AA3C(arg0,1);}
 state0:if(arg0->f16==0){
 arg0->f38++;
 cmd1=lbl_80439500;
-if(fn_8037A984(arg0,&cmd1,arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;}
+if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd1),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;}
 state1:arg0->f38=1;
 if(((s32)arg0->f28)<0){
 arg0->f38=2;
 cmd2=lbl_8043950C;
-if(fn_8037A984(arg0,&cmd2,arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;}
+if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd2),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;}
 state2:arg0->f38=2;
 if(((u32)arg0->f50)>=arg0->f28){fn_80379EB8((u8 *)lbl_803DA160+0x28);return fn_8037AA3C(arg0,13);}
 if(((u32)arg0->f54)){
@@ -724,10 +700,10 @@ if(((u32)arg0->f50)+((u32)arg0->f54)>arg0->f28){fn_80379EB8((u8 *)lbl_803DA160+0
 }else arg0->f54=arg0->f28-((u32)arg0->f50);
 arg0->f38++;
 cmd3=lbl_80439518;
-if(fn_8037A984(arg0,&cmd3,arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;
+if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd3),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;
 state3:arg0->f38++;
 cmd4=lbl_80439524;
-if(fn_8037A984(arg0,&cmd4,arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;
+if(fn_8037A984(arg0,(StreamCmdHead *)(&cmd4),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0)return fn_8037AA3C(arg0,3);return 0;
 }
 
 s32 fn_8037B8E0(S8037AE48 *arg0) {
@@ -736,7 +712,7 @@ s32 fn_8037B8E0(S8037AE48 *arg0) {
  void *fn_8037CF7C(s32,s32);
  s32 fn_8037D2CC(s32,s32,s32);
  void fn_8037D0E8(s32,s32);
- s32 fn_8037A984(void*,void*,s32,s32,s32,s32);
+ s32 fn_8037A984(void*,StreamCmdHead *,s32,s32,s32,s32);
  Cmd12 a,b,c,d;
  u32 pos,size;
  s32 state=arg0->f38;
@@ -752,7 +728,7 @@ zero:
  if(arg0->f16==0) {
  arg0->f38=state+1;
  a=lbl_80439530;
- if(fn_8037A984(arg0,&a,arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&a),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
 one:
@@ -760,7 +736,7 @@ one:
  if(arg0->f28<0) {
  arg0->f38=2;
  b=lbl_8043953C;
- if(fn_8037A984(arg0,&b,arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&b),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
 two:
@@ -793,20 +769,20 @@ three:
 four:
  arg0->f38++;
  c=lbl_80439548;
- if(fn_8037A984(arg0,&c,arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&c),arg0->f48,arg0->f4C,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
 five:
  arg0->f38=state+1;
  d=lbl_80439554;
- if(fn_8037A984(arg0,&d,arg0->f48,arg0->f24,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
+ if(fn_8037A984(arg0,(StreamCmdHead *)(&d),arg0->f48,arg0->f24,arg0->f50,arg0->f54)==0) return fn_8037AA3C(arg0,3);
  return 0;
 }
 
-s32 fn_8037BC18(S8037B410 *arg0) {
+s32 fn_8037BC18(S8037AE48 *arg0) {
     /* Cmd12: file-scope type */
     extern Cmd12 lbl_80439560;
     extern Cmd12 lbl_8043956C;
-    s32 fn_8037A984(void *, void *, s32, s32, s32, s32);
+    s32 fn_8037A984(void *, StreamCmdHead *, s32, s32, s32, s32);
     Cmd12 cmd1;
     Cmd12 cmd2;
 
@@ -823,14 +799,14 @@ s32 fn_8037BC18(S8037B410 *arg0) {
 state0:
     arg0->f38++;
     cmd1 = lbl_80439560;
-    if (fn_8037A984(arg0, &cmd1, arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
+    if (fn_8037A984(arg0, (StreamCmdHead *)(&cmd1), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return fn_8037AA3C(arg0, 3);
     }
     return 0;
 state1:
     arg0->f38 = 2;
     cmd2 = lbl_8043956C;
-    if (fn_8037A984(arg0, &cmd2, arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
+    if (fn_8037A984(arg0, (StreamCmdHead *)(&cmd2), arg0->f48, arg0->f4C, arg0->f50, arg0->f54) == 0) {
         return fn_8037AA3C(arg0, 3);
     }
     return 0;
@@ -862,7 +838,7 @@ M2C_UNK fn_8037BDA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-s32 fn_8037BE24(s32 arg0) {
+s32 fn_8037BE24(S8037A748 *arg0) {
     /* Cmd12: file-scope type */
     extern Cmd12 lbl_804395B4;
     s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
@@ -871,21 +847,21 @@ s32 fn_8037BE24(s32 arg0) {
     s32 ret;
     s32 failed;
 
-    ((S8037A748 *)arg0)->f4 |= 0x80000000;
-    ((S8037A748 *)arg0)->f4 &= ~0x40000000;
+    arg0->f4 |= 0x80000000;
+    arg0->f4 &= ~0x40000000;
     cmd = lbl_804395B4;
     ret = fn_8037A67C((void *)arg0, &cmd, 0, 0, 0, 0);
-    while (ret != 0 && (((S8037A748 *)arg0)->f4 & 0x80000000)) {
+    while (ret != 0 && (arg0->f4 & 0x80000000)) {
         ret = fn_8037A844((void *)arg0);
     }
     if (ret == 0) {
-        ((S8037A748 *)arg0)->f4 &= ~0x80000000;
+        arg0->f4 &= ~0x80000000;
     }
-    failed = ((S8037A748 *)arg0)->f4 & 0x40000000;
+    failed = arg0->f4 & 0x40000000;
     return !failed;
 }
 
-s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 fn_8037BED4(S8037A748 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     /* Cmd12: file-scope type */
     extern Cmd12 lbl_804395C0;
     s32 fn_8037A67C(void *, void *, s32, s32, s32, s32);
@@ -894,17 +870,17 @@ s32 fn_8037BED4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret;
     s32 failed;
 
-    ((S8037A748 *)arg0)->f4 |= 0x80000000;
-    ((S8037A748 *)arg0)->f4 &= ~0x40000000;
+    arg0->f4 |= 0x80000000;
+    arg0->f4 &= ~0x40000000;
     cmd = lbl_804395C0;
     ret = fn_8037A67C((void *)arg0, &cmd, 0, arg1, arg2, arg3);
-    while (ret != 0 && (((S8037A748 *)arg0)->f4 & 0x80000000)) {
+    while (ret != 0 && (arg0->f4 & 0x80000000)) {
         ret = fn_8037A844((void *)arg0);
     }
     if (ret == 0) {
-        ((S8037A748 *)arg0)->f4 &= ~0x80000000;
+        arg0->f4 &= ~0x80000000;
     }
-    failed = ((S8037A748 *)arg0)->f4 & 0x40000000;
+    failed = arg0->f4 & 0x40000000;
     return !failed;
 }
 

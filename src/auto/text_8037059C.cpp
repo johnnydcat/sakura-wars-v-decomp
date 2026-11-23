@@ -11,7 +11,7 @@ extern "C" {
     u8 p0[0x18]; \
     struct S80370814 *f18; \
     u8 p1C[0xC]; \
-    void *f28;
+    struct T_fn_8037074C_child *f28;
 typedef struct S80370814 { S80370814_MEMBERS } S80370814;
 /* Obj80439320: vtable lbl_80439320 (auto/text_8037059C.c); ctor/dtor fn_803705F4, fn_8037074C; alloc size 0x34; base Obj803DF4E0 */
 #define Obj80439320_MEMBERS \
@@ -95,7 +95,7 @@ s32 fn_803A0718(void *);
 void fn_80370928(Obj80439320 *);
 extern void * lbl_80439320[];
 void *fn_803705F4(Obj80439320 *arg0, s32 arg1, s32 arg2) {
-    Obj804395E4V *obj;
+    Obj80439330 *obj;
     s32 ret;
 
     arg0->f0 = 0x45534142;
@@ -110,9 +110,9 @@ void *fn_803705F4(Obj80439320 *arg0, s32 arg1, s32 arg2) {
     arg0->f30 = arg2;
     arg0->f1C = 0;
     arg0->f2C = (void *)(1);
-    obj = (Obj804395E4V *)fn_8000D760(0x40);
+    obj = (Obj80439330 *)(Obj804395E4V *)fn_8000D760(0x40);
     if (obj != NULL) {
-        obj = (Obj804395E4V *)fn_80370CB8(obj, arg1);
+        obj = (Obj80439330 *)(Obj804395E4V *)fn_80370CB8(obj, arg1);
     }
     arg0->f28 = (s32)(obj);
     if (obj == NULL) {
@@ -120,12 +120,12 @@ void *fn_803705F4(Obj80439320 *arg0, s32 arg1, s32 arg2) {
         arg0->f4 |= 0x40000000;
         return arg0;
     }
-    if (((Obj80439330 *)obj)->f4 & 0x40000000) {
+    if (obj->f4 & 0x40000000) {
         fn_8036A57C(3, 0x74);
         arg0->f4 |= 0x40000000;
         return arg0;
     }
-    ret = fn_803A0718(((u8 *)((Obj80439330 *)obj)->f3C) + 0x68);
+    ret = fn_803A0718(((u8 *)obj->f3C) + 0x68);
     arg0->f24 = ret;
     if (ret == 0) {
         fn_8036A57C(3, 0x75);
@@ -190,29 +190,29 @@ fn_8036A57C(3,0x73);
 self->flags|=0x40000000;
 return;
 }
-if(fn_803A05B4(self->buffer,(char*)((T_fn_8037074C_child *)arg0->f28)->f3C+0x68)) {
+if(fn_803A05B4(self->buffer,(char*)arg0->f28->f3C+0x68)) {
 self->flags|=0x20000000;
 } else {
 fn_8036A57C(3,0x76);
 self->flags|=0x40000000;
 }
 ((Obj804395E4V *)arg0->f28)->slot3();
-arg0->f28=NULL;
+arg0->f28=(T_fn_8037074C_child *)NULL;
 }
 }
 }
 
 void fn_80370928(Obj80439320 *arg0) {
     extern s32 lbl_80570A18;
-    void *temp_r4;
+    Obj80439320_f18 *temp_r4;
 
     if (arg0->f1C == 0) {
         arg0->f1C = 1;
         arg0->f14 = NULL;
-        temp_r4 = (void *) lbl_80570A18;
+        temp_r4 = (Obj80439320_f18 *)((void *) lbl_80570A18);
         arg0->f18 = temp_r4;
         if (temp_r4 != NULL) {
-            ((Obj80439320_f18 *)temp_r4)->f14 = arg0;
+            temp_r4->f14 = arg0;
         }
         lbl_80570A18 = (s32) arg0;
     }

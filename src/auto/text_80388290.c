@@ -144,22 +144,22 @@ s32 fn_803882DC(u32 *arg0, u8 *arg1) {
     u8 *fn_8039B1D8(u8 *);
     void fn_8039AFEC(u8 *, s32);
     void fn_80382D68(s32, s32);
-    u8 *header;
-    u8 *data;
+    T803882DC_header *header;
+    T_fn_803882DC_data *data;
     u32 x;
     f32 y;
     u64 *p;
     arg0[1] = 0;
     if (fn_8039B1D0((s32 *)arg1) == 0x484C4D54) {
-        header = fn_8039B1D8(arg1);
+        header = (T803882DC_header *)(fn_8039B1D8(arg1));
         if (fn_8039B1D0((s32 *)header) == 0x4B464C4D) {
-            data = fn_8039B1D8(header);
-            if (!(((T803882DC_header *)header)->fC & 0x100)) fn_8039AFEC(header,1);
-            x = ((T_fn_803882DC_data *)data)->f0;
-            ((T_fn_803882DC_data *)data)->f0 = __lwbrx(&x,0);
-            y = ((T_fn_803882DC_data *)data)->f4;
+            data = (T_fn_803882DC_data *)(fn_8039B1D8((u8 *)header));
+            if (!(header->fC & 0x100)) fn_8039AFEC((u8 *)header,1);
+            x = data->f0;
+            data->f0 = __lwbrx(&x,0);
+            y = data->f4;
             ((T_fn_803882DC_data_2 *)data)->f4 = __lwbrx(&y,0);
-            p = ((T_fn_803882DC_data *)data)->f8;
+            p = data->f8;
             if (p) {
                 union { u64 q; u32 w[2]; } value;
                 value.q = *p;

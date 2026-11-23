@@ -26,7 +26,8 @@ typedef struct S8036D84C { S8036D84C_MEMBERS } S8036D84C;
 typedef struct S8036DAF8 { S8036DAF8_MEMBERS } S8036DAF8;
 /* S8036E17C: first parameter of fn_8036E17C */
 #define S8036E17C_MEMBERS \
-    u8 p0[0xC]; \
+    u8 p0[0x8]; \
+    void ** f8; \
     s32 fC;
 typedef struct S8036E17C { S8036E17C_MEMBERS } S8036E17C;
 #include "cls/S80362BB0.h"
@@ -79,13 +80,13 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-s32 fn_8036D664(void *arg0,s32 arg1) {
+s32 fn_8036D664(S8036D664 *arg0,s32 arg1) {
 s32 fn_80362440(void *,s32,s32);
 void fn_80362BB0(void *);
 s32 fn_80372F34(s32);
 f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
-extern s32 lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 s32 n;
 S80362BB0 *ctx;
@@ -96,18 +97,18 @@ f32 *p;
 s32 step,i;
 f32 zero,x,y;
 ctx=(void*)lbl_805709A0;
-n=((S8036D664 *)arg0)->f18;
+n=arg0->f18;
 if(n<=2) return 0;
-if(0.0f==((S8036D664 *)arg0)->f0) return 0;
-if(0.0f==((S8036D664 *)arg0)->f4) return 0;
+if(0.0f==arg0->f0) return 0;
+if(0.0f==arg0->f4) return 0;
 total=n+1;
 buf=(f32*)fn_80372F34(total*16);
 if(!buf) return 0;
-n=((S8036D664 *)arg0)->f18;
-x=((S8036D664 *)arg0)->f0;
+n=arg0->f18;
+x=arg0->f0;
 p=buf;
 step=0x10000/n;
-y=((S8036D664 *)arg0)->f4;
+y=arg0->f4;
 zero=0.0f;
 for(i=0,angle=0;i<n;i++,angle+=step,p+=4) {
 p[0]=x*fn_8039DFA8(angle);
@@ -115,7 +116,7 @@ p[1]=y*fn_8039DFF4(angle);
 p[2]=zero;
 }
 p[0]=buf[0];
-n=((S8036D664 *)arg0)->f8;
+n=arg0->f8;
 p[1]=buf[1];p[2]=buf[2];p[3]=buf[3];
 saved=((S80362BB0_f120 *)ctx->f120)->f20;
 fn_80362BB0(ctx);
@@ -137,22 +138,22 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
         s32 unk18;
         s32 unk1C;
     } params;
-    s32 fn_8036D664(void *, s32);
-    extern s32 lbl_805709A0;
+    s32 fn_8036D664(S8036D664 *, s32);
+    extern S80362BB0 *lbl_805709A0;
 
     params.x = arg0[0];
     params.y = arg0[1];
     params.unkC = 0.0f;
     params.unk10 = 0.0f;
-    params.unk8 = ((S80362BB0_f120 *)((S80362BB0 *)lbl_805709A0)->f120)->f20;
+    params.unk8 = ((S80362BB0_f120 *)lbl_805709A0->f120)->f20;
     params.unk18 = arg1;
-    fn_8036D664(&params, arg2);
+    fn_8036D664((S8036D664 *)(&params), arg2);
 }
 
 s32 fn_8036D84C(S8036D84C *arg0,s32 arg1) {
 s32 fn_80372F34(s32); M2C_UNK fn_8039EBFC(void *,s32,s32);
 s32 fn_80362440(void *,s32,s32); s32 fn_80362438(void *,s32,s32,s32); void fn_80362BB0(void *);
-extern s32 lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 f32 low[4],high[4]; S80362BB0 *ctx; s32 color,saved,r1,r2; f32 *buf;
 f32 w;
 ctx=(void *)lbl_805709A0;
@@ -205,32 +206,32 @@ if(r1 && r2) return 1;
 return 0;
 }
 
-s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
+s32 fn_8036DAF8(const S8036DAF8 *arg0, s32 arg1) {
     typedef struct { u8 pad[0x20]; s32 unk20; } Sub;
     typedef struct { u8 pad[0x120]; Sub *unk120; } Obj;
     void fn_80362BB0(void *);
-    s32 fn_8036DB68(const s32 *, s32, s32, s32, s32, f32);
-    extern s32 lbl_805709A0;
+    s32 fn_8036DB68(const S8036DAF8 *, s32, s32, s32, s32, f32);
+    extern S80362BB0 *lbl_805709A0;
     
     s32 saved;
     Obj *obj = (Obj *) lbl_805709A0;
     s32 ret;
 
     saved = obj->unk120->unk20;
-    ret = fn_8036DB68(arg0, arg1, 0, arg0[5] + 1, 0, 0.0f);
+    ret = fn_8036DB68(arg0, arg1, 0, arg0->f14 + 1, 0, 0.0f);
     fn_80362BB0(obj);
     obj->unk120->unk20 = saved;
     return ret;
 }
 
-s32 fn_8036DB68(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
+s32 fn_8036DB68(const S8036DAF8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
 s32 fn_80372F34(s32);
 s32 fn_80362438(void*,s32,s32,s32);
 s32 fn_80362468(void*,s32,s32,s32);
 void fn_80362BB0(void*);
 f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
-extern s32 lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 s32 nv;
 s32 k,m,flag;
@@ -245,22 +246,22 @@ V4_8036DB68 *dstrow,*dst;
 s32 sp8=arg4;
 f32 sx,sy,sz;
 
-if(((S8036DAF8 *)arg0)->f14<1)return 0;
-if(((S8036DAF8 *)arg0)->f18<1)return 0;
-if(0.0f==((S8036DAF8 *)arg0)->f0)return 0;
-if(0.0f==((S8036DAF8 *)arg0)->f4)return 0;
-if(0.0f==((S8036DAF8 *)arg0)->f8)return 0;
-tmp=((S8036DAF8 *)arg0)->f10;
+if(arg0->f14<1)return 0;
+if(arg0->f18<1)return 0;
+if(0.0f==arg0->f0)return 0;
+if(0.0f==arg0->f4)return 0;
+if(0.0f==arg0->f8)return 0;
+tmp=arg0->f10;
 fn_80362BB0(ctx);
 ((S80362BB0_f120 *)ctx->f120)->f20=tmp;
-n1=((S8036DAF8 *)arg0)->f14+1;
-n2=((S8036DAF8 *)arg0)->f18+1;
+n1=arg0->f14+1;
+n2=arg0->f18+1;
 astep=0x10000/n2;
 pstep=0x8000/(n1-1);
 rows=arg3-arg2;
-sx=((S8036DAF8 *)arg0)->f0;
-sy=((S8036DAF8 *)arg0)->f4;
-sz=((S8036DAF8 *)arg0)->f8;
+sx=arg0->f0;
+sy=arg0->f4;
+sz=arg0->f8;
 nv=rows*n2;
 base=(V4_8036DB68*)(s32)fn_80372F34(nv*16);
 if(base==NULL)return 0;
@@ -368,7 +369,7 @@ s32 fn_8036E17C(S8036E17C *arg0,s32 arg1) {
  M2C_UNK fn_8039290C(void *,s32);
  M2C_UNK fn_8039FF94(void *,s32);
  u32 lastA,lastB; S8039290C *node;
- node=**(void ***)((u8*)arg0+8);
+ node=*arg0->f8;
  if(!node->f0) return 0;
  fn_80362D40(arg1,node->f8);
  if(node->fC) fn_80362DC8(arg1,node->fC,0x3ff);

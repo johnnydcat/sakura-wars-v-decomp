@@ -6,25 +6,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S80014F44: first parameter of fn_80014F44 */
-#define S80014F44_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    u8 p8[0x1B4]; \
-    s32 f1BC; \
-    s32 f1C0; \
-    u8 p1C4[0x24]; \
-    s32 f1E8; \
-    s32 f1EC; \
-    s16 f1F0; \
-    s16 f1F2; \
-    s16 f1F4; \
-    s16 f1F6; \
-    s16 f1F8; \
-    s16 f1FA; \
-    s16 f1FC; \
-    s16 f1FE;
-typedef struct S80014F44 { S80014F44_MEMBERS } S80014F44;
 /* S80015954: first parameter of fn_80015954 */
 #define S80015954_MEMBERS \
     u8 p0[0x54]; \
@@ -92,16 +73,12 @@ extern s32 lbl_8056FDA0;
 extern const s32 lbl_803B7130[6];
 
 extern const char lbl_803B7268[];
-typedef struct Entry80015574 { const char *name; void *(*create)(void *); } Entry80015574;
 
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
 f32 fn_8037F7C4(void *);
 
 extern const f32 lbl_80570E98[];
-typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } Unk80014E60Entry;
-typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk80014E60Entry *unk1D8, *unk1DC; f32 unk1E0, unk1E4; u64 unk1E8; s16 unk1F0[8]; } Unk80014E60;
-typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 void *memset(void *, int, unsigned long);
 
@@ -309,7 +286,7 @@ s32 fn_80015A9C(void) {
     extern s32 lbl_8056FD2C;
     s32 result = 1;
     u32 i;
-    void *obj;
+    VObjTask *obj;
     struct VTask *task;
 
     if (lbl_8056FD10 != 0) {
@@ -330,16 +307,16 @@ s32 fn_80015A9C(void) {
         fn_8038C740();
         if (fn_8000FD38() != 0) {
             i = fn_8000FC10() - 1;
-            obj = (void *) fn_8000FBB0(i);
+            obj = (VObjTask *)(void *) fn_8000FBB0(i);
             if (obj != 0) {
-                ((struct VObjTask *) obj)->v01(fn_8000FCC0(i));
+                obj->v01(fn_8000FCC0(i));
             }
         } else {
             for (i = 0; i < (u32) fn_8000FC10(); i++) {
                 if (fn_8000FC7C(i) != 0) {
-                    obj = (void *) fn_8000FBB0(i);
+                    obj = (VObjTask *)(void *) fn_8000FBB0(i);
                     if (obj != 0) {
-                        ((struct VObjTask *) obj)->v01(fn_8000FCC0(i));
+                        obj->v01(fn_8000FCC0(i));
                     }
                 }
             }
@@ -472,6 +449,10 @@ void *fn_80015E3C(Obj803DFD28 *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct V_fn_80015F04_fn_80017BB0 {
+    u8 p0[0x8];
+    void* f8;
+} V_fn_80015F04_fn_80017BB0;
 void fn_80015F04(Obj803DFD28 *arg0) {
 void *fn_8001787C(s32);
 s32 fn_80017BB0(void);
@@ -483,7 +464,7 @@ s32 fn_80016904(void *);
 s32 fn_800169EC(void *);
 extern char lbl_803B72F0[];
 void *p;
-void *entry;
+T_fn_80015F04_entry *entry;
 u32 state=((u32)arg0->f34);
 switch(state) {
 case 0:
@@ -496,12 +477,12 @@ arg0->f34=5;
 fn_8000ED4C((char*)lbl_803B72F0+0x8B);return;
 }
 fn_8001743C();
-entry=M2C_FIELD(fn_80017BB0(),void**,8);
-while(((T_fn_80015F04_entry *)entry)->f0!=-1) {
-if(((T_fn_80015F04_entry *)entry)->f0==arg0->f38)break;
-entry=(u8*)entry+0x1C;
+entry=(T_fn_80015F04_entry *)(((V_fn_80015F04_fn_80017BB0 *)(fn_80017BB0()))->f8);
+while(entry->f0!=-1) {
+if(entry->f0==arg0->f38)break;
+entry=(T_fn_80015F04_entry *)((u8*)entry+0x1C);
 }
-fn_80015868((Obj803DFCF0 *)arg0->f40, (s32)arg0, ((T_fn_80015F04_entry *)entry)->f10);
+fn_80015868((Obj803DFCF0 *)arg0->f40, (s32)arg0, entry->f10);
 arg0->f34=1;
 case 1:
 if(!fn_80015954((S80015954 *)arg0->f40))return;

@@ -5,7 +5,7 @@
 #define S_SavedNode8006103C_80061018_MEMBERS \
     s32 f0; \
     void *f4; \
-    void *f8; \
+    struct T_80061018_2 *f8; \
     s32 fC; \
     u32 f10; \
     struct T_SavedNode8006103C_group_f48 *f14; \
@@ -101,11 +101,11 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     old2=fn_8035F190();
     fn_8035F18C(self->fAC&16);
     i=self->f10;
-    count=((T_80061018_2 *)self->f8)->f0;
+    count=self->f8->f0;
     offset=i*4;
     for(;i<count;offset+=4,i++) {
         if(self->f0<0 || i==((u32)self->f0)) {
-            group=*(void **)((u8 *)((T_80061018_2 *)self->f8)->f4+offset);
+            group=*(void **)((u8 *)self->f8->f4+offset);
             node=SavedNode8006103C(self,group,i);
             end=(u8 *)group+0x70;
             for(;node!=end;node=node->f48) {

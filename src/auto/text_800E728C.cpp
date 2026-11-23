@@ -12,7 +12,9 @@ extern "C" {
     u8 p8[0x2C]; \
     s32 f34; \
     u8 p38[0x4]; \
-    s32 f3C;
+    s32 f3C; \
+    u8 p40[0x58]; \
+    s32 f98[1];
 typedef struct T800E74D4_p { T800E74D4_p_MEMBERS } T800E74D4_p;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
@@ -208,10 +210,6 @@ void fn_800E7468(Obj803F7620 *arg0) {
     fn_800AEDE4(sp8, -1);
 }
 
-typedef struct T_fn_800E74D4_p {
-    u8 pad0[0x98];
-    s32 f98[1];
-} T_fn_800E74D4_p;
 M2C_UNK fn_800E74D4(Obj803F7620 *arg0){
 M2C_UNK fn_8001FFA0(s32,s32,s32,s32,s32,s32);
 s32 handle;
@@ -226,7 +224,7 @@ value=0;
 index=arg0->f26C+i;
 if(i+arg0->f260*4<arg0->f268){
 p=(T800E74D4_p *)((void *)arg0->f25C);
-if(index<=7)value=(((T_fn_800E74D4_p *)p)->f98[index]);else value=0;
+if(index<=7)value=(p->f98[index]);else value=0;
 }
 if(value==0){
 p=(T800E74D4_p *)arg0->f258;
@@ -286,17 +284,17 @@ void fn_8037D0E8(void *, s32);
 extern void *lbl_8056FC10;
 void *str;
 void *text;
-void *obj;
+T_fn_800E76A0_obj *obj;
 s32 count;
 str=NULL;
 fn_803AC664(&str,lbl_803BB998,arg0->f260+1,arg0->f264);
 fn_800B9C4C((void *)((s32)arg0+0x1B8));
 if(str) text=(u8 *)str+0xC; else text=lbl_8056FC10;
 fn_800BB240((u8 *)arg0+0x1B8,text);
-obj=str;
+obj=(T_fn_800E76A0_obj *)str;
 if(obj) {
-count=((T_fn_800E76A0_obj *)obj)->f8-1;
-((T_fn_800E76A0_obj *)obj)->f8=count;
+count=obj->f8-1;
+obj->f8=count;
 if(count==0) fn_8037D0E8(obj,0);
 }
 }
@@ -329,7 +327,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
     void *p;
     u32 f;
     void *tex;
-    u8 *gtp;
+    T_fn_800E773C_gtp *gtp;
     s32 size;
     s32 err;
     s32 ok;
@@ -357,7 +355,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
         ((void *(*)(void *, u32, void *)) fn_800A8C9C)(((T_fn_800E773C_f94 *)arg0->f94)->f48, 0x41424441, ((T_fn_800E773C_f94 *)arg0->f94)->f4C);
         ((void *(*)(void *, u32, void *)) fn_800A8C9C)(((T_fn_800E773C_f94 *)arg0->f94)->f48, 0x41425253, ((T_fn_800E773C_f94 *)arg0->f94)->f4C);
         tex = ((void *(*)(void *, u32, void *)) fn_800A8C9C)(((T_fn_800E773C_f94 *)arg0->f94)->f48, 0x48544558, ((T_fn_800E773C_f94 *)arg0->f94)->f4C);
-        gtp = (unsigned char *)((void *(*)(void *, u32, void *)) fn_800A8C9C)(((T_fn_800E773C_f94 *)arg0->f94)->f48, 0x47545041, ((T_fn_800E773C_f94 *)arg0->f94)->f4C);
+        gtp = (T_fn_800E773C_gtp *)(unsigned char *)((void *(*)(void *, u32, void *)) fn_800A8C9C)(((T_fn_800E773C_f94 *)arg0->f94)->f48, 0x47545041, ((T_fn_800E773C_f94 *)arg0->f94)->f4C);
         p = fn_8001787C(0x164);
         if (p != NULL) {
             p = fn_800AE494(p, (s32)arg0, (s32)(lbl_803BB998 + 8), (s32)(lbl_803BB998 + 0x1A), 1);
@@ -368,7 +366,7 @@ void fn_800E773C(Obj803F7620 *arg0) {
             p = fn_800BC7FC(p, (s32)arg0, (s32)tex);
         }
         arg0->f258 = p;
-        size = Swap32_B071C(((T_fn_800E773C_gtp *)gtp)->f4) + Swap32_B071C(((T_fn_800E773C_gtp *)gtp)->f8);
+        size = Swap32_B071C(gtp->f4) + Swap32_B071C(gtp->f8);
         arg0->fA0 = fn_80010E2C(size, 0);
         if (arg0->fA0 == 0) {
             fn_800179FC((s32)arg0, (void *)(lbl_803BB998 + 0x2E));
@@ -395,11 +393,11 @@ void fn_800E773C(Obj803F7620 *arg0) {
     }
 }
 
-static inline void NotifyPageDone(void *self) {
+static inline void NotifyPageDone(Obj803F7620 *self) {
     void fn_8009429C(void *, s32 *);
     s32 page;
 
-    page = ((Obj803F7620 *)self)->f260;
+    page = self->f260;
     fn_8009429C(self, &page);
 }
 

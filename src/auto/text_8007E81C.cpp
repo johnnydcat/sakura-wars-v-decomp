@@ -25,7 +25,7 @@ typedef struct T8007EF44_p { T8007EF44_p_MEMBERS } T8007EF44_p;
     u8 pC4[0x2C]; \
     u32 fF0; \
     u8 pF4[0x2C]; \
-    void *f120; \
+    struct T_8007E81C_0 *f120; \
     u8 p124[0x2B0]; \
     T8007EF44_str *f3D4;
 typedef struct T8007EF44_str { T8007EF44_str_MEMBERS } T8007EF44_str;
@@ -193,7 +193,7 @@ s32 fn_8007EA30(Obj803E8D10 *arg0) {
     if (arg0->fA8 != 0) {
         return 0;
     }
-    if (fn_8000FD50((u8 *)arg0 + 0xAC, 1, 1, 0) == 0) {
+    if (fn_8000FD50(&arg0->fAC, 1, 1, 0) == 0) {
         return 0;
     }
     fn_8007EB34(arg0);
@@ -251,7 +251,7 @@ void fn_8007EBE0(Obj803E8D10 *arg0) {
     }
 }
 void fn_8007EC78(Obj803E8D10 *arg0) {
-    if (((Obj803E8D10 *)arg0)->f4 & 0x4000) {
+    if (arg0->f4 & 0x4000) {
         ((volatile Obj803E8D10 *)arg0)->f4 &= ~0x40; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
     }
     if (arg0->fA8 != 0) {
@@ -287,7 +287,7 @@ s32 fn_8007ECAC(Obj803E8D10 *arg0) {
  quad.v[2][0]=rect[2];quad.v[2][1]=rect[1];
  quad.v[3][0]=rect[2];quad.v[3][1]=rect[3];
  context=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(context);
- ((T_8007E81C_0 *)context->f120)->f42=0;
+ context->f120->f42=0;
  fn_80362408(&quad,4,4,1);
  if(!(arg0->f4&0x2000)){
  node=(T8007EF44_str *)fn_80095D1C(0x105);fn_8007F658(node);
@@ -305,12 +305,12 @@ s32 fn_8007ECAC(Obj803E8D10 *arg0) {
  node->fF0|=0x80000000;
  }
  drawContext=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(drawContext);
- ((T_8007E81C_0 *)drawContext->f120)->f4C=4;
+ drawContext->f120->f4C=4;
  drawContext=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(drawContext);
- ((T_8007E81C_0 *)drawContext->f120)->f42=0xFFFF;
+ drawContext->f120->f42=0xFFFF;
  fn_80362408(&quad,4,4,1);
  drawContext=(T8007EF44_str *)lbl_805709A0;fn_80362BB0(drawContext);
- ((T_8007E81C_0 *)drawContext->f120)->f4C=3;
+ drawContext->f120->f4C=3;
  ((RenderObj7ECAC *)arg0->fAC)->render(arg0->fC4,arg0->fC8,1,0,1);
  fn_8000FC40();arg0->f4|=0x40;
  }
@@ -319,19 +319,19 @@ s32 fn_8007ECAC(Obj803E8D10 *arg0) {
 #pragma pop
 
 void fn_8007EF44(Obj803E8D10 *arg0, void *arg1, s8 *arg2) {
-u8 *p;
+T8007EF44_p *p;
 T8007EF44_str *str;
 s32 len;
-p=(u8 *)fn_803AF448(arg1);
-((T8007EF44_p *)p)->f4=1; ((T8007EF44_p *)p)->f10=2;
-str=(T8007EF44_str *)((T8007EF44_p *)p)->f8;
+p=(T8007EF44_p *)(u8 *)fn_803AF448(arg1);
+p->f4=1; p->f10=2;
+str=(T8007EF44_str *)p->f8;
 if(str && --str->f8==0) fn_8037D0E8(str,0);
 if(arg2 && *arg2) {
 len=strlen((s32)arg2);
 if(!arg2 || len<=0) str=(T8007EF44_str *)NULL;
-else str=(T8007EF44_str *)fn_803ACD98((s32*)(p+8),(s32)arg2,len,0);
-((T8007EF44_p *)p)->f8=str;
-} else ((T8007EF44_p *)p)->f8=NULL;
+else str=(T8007EF44_str *)fn_803ACD98((s32*)(((u8 *)p)+8),(s32)arg2,len,0);
+p->f8=str;
+} else p->f8=NULL;
 PushFloatArg8007EF44(p,arg0->f94);
 PushFloatArg8007EF44(p,arg0->f98);
 PushIntArg8007EF44(p,arg0->f9C);

@@ -68,20 +68,8 @@ typedef struct S8001050C { S8001050C_MEMBERS } S8001050C;
     Obj803DFE00_MEMBERS \
     s32 f34; \
     s32 f38; \
-    void *f3C;
+    struct DelObjC *f3C;
 typedef struct Obj803DFC40 { Obj803DFC40_MEMBERS } Obj803DFC40;
-/* S8000FAB4_temp_r31: pointer type inferred from use (tinf): fn_8000FAB4:temp_r31 */
-#define S8000FAB4_temp_r31_MEMBERS \
-    u8 p0[0x1C]; \
-    u8 *f1C;
-typedef struct S8000FAB4_temp_r31 { S8000FAB4_temp_r31_MEMBERS } S8000FAB4_temp_r31;
-/* S8000FD50_q: pointer type inferred from use (tinf): fn_8000FD50:q */
-#define S8000FD50_q_MEMBERS \
-    u8 p0[0x38]; \
-    f32 f38; \
-    u8 p3C[0x11]; \
-    u8 f4D;
-typedef struct S8000FD50_q { S8000FD50_q_MEMBERS } S8000FD50_q;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_800109EC_info T_fn_800109EC_info;
 typedef struct T_fn_800109EC_inner T_fn_800109EC_inner;
@@ -111,16 +99,7 @@ extern s32 lbl_8056FDA0;
 
 extern const u32 lbl_803B3E58[4];
 
-typedef struct Unk8000F39C {
-    u32 unk0;
-    u16 unk4, unk6;
-    f32 unk8, unkC, unk10, unk14;
-    u32 unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
-    f32 unk40, unk44, unk48, unk4C;
-    u32 unk50, unk54, unk58, unk5C;
-} Unk8000F39C;
 
-typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -235,8 +214,8 @@ s32 fn_80010500(S80010500 *arg0);
 s32 fn_8001050C(S8001050C *arg0);
 s32 fn_8001050C(S8001050C *arg0);
 
-s32 fn_80010514(const void *arg0);
-s32 fn_80010514(const void *arg0) {
+s32 fn_80010514(const S80010514 *arg0);
+s32 fn_80010514(const S80010514 *arg0) {
  void fn_80379EB8(u8 *, ...);
  M2C_UNK fn_8000ECA8(const void *, ...);
  s32 fn_8000F60C(u32);
@@ -258,22 +237,22 @@ s32 fn_80010514(const void *arg0) {
  u32 size;
  lbl_8056FC98 = 0;
  lbl_8056FC9C = 0;
- lbl_8056FC90 = ((S80010514 *)arg0)->f34;
- lbl_8056FC94 = ((S80010514 *)arg0)->f38;
- size = (((S80010514 *)arg0)->f40 + 1) * 0x3C;
- size = size + ((S80010514 *)arg0)->f44 * (((S80010514 *)arg0)->f48 * 0x30 + 0x4C) + 0x10D0;
+ lbl_8056FC90 = arg0->f34;
+ lbl_8056FC94 = arg0->f38;
+ size = (arg0->f40 + 1) * 0x3C;
+ size = size + arg0->f44 * (arg0->f48 * 0x30 + 0x4C) + 0x10D0;
  fn_8000ECA8(lbl_803B3F30, size, fn_8000F60C(3));
  if (size > fn_8000F60C(3)) {
   fn_80379EB8((u8 *)lbl_803B3F30 + 0x2F);
  }
  info.name = lbl_803B3F30 + 0x5B;
- info.a = ((S80010514 *)arg0)->f3C;
- info.b = ((S80010514 *)arg0)->f38 == 2;
+ info.a = arg0->f3C;
+ info.b = arg0->f38 == 2;
  info.c = fn_8000F660(3);
- info.d = ((S80010514 *)arg0)->f40;
- info.e = ((S80010514 *)arg0)->f44;
- info.f = ((S80010514 *)arg0)->f48;
- info.g = ((S80010514 *)arg0)->f30;
+ info.d = arg0->f40;
+ info.e = arg0->f44;
+ info.f = arg0->f48;
+ info.g = arg0->f30;
  fn_80375B94(&info, 1);
  fn_803B0E0C(2, 59.94f);
  fn_8001067C();
@@ -386,11 +365,11 @@ void fn_800108EC(s32 arg0) {
     void *fn_8001787C(s32);
     void *fn_80010930(Obj803DFC40 *, s32);
     extern void *lbl_8056FCA0;
-    void *var_r3;
+    Obj803DFC40 *var_r3;
 
-    var_r3 = fn_8001787C(0x40);
+    var_r3 = (Obj803DFC40 *)(fn_8001787C(0x40));
     if (var_r3 != NULL) {
-        var_r3 = fn_80010930((Obj803DFC40 *)var_r3, arg0);
+        var_r3 = (Obj803DFC40 *)(fn_80010930(var_r3, arg0));
     }
     lbl_8056FCA0 = var_r3;
 }
@@ -437,19 +416,19 @@ void fn_800109EC(Obj803DFC40 *arg0) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     extern char lbl_803B4040[];
     extern s32 lbl_8056FCA4;
-    void *info;
-    void *obj;
-    void *inner;
+    T_fn_800109EC_info *info;
+    DelObjC *obj;
+    T_fn_800109EC_inner *inner;
     void **entry;
     void **e;
     s32 base;
     s32 i;
-    void *hdr;
+    T_fn_800109EC_hdr *hdr;
     u32 size;
     u32 off;
     s32 busy;
 
-    info = (void *) fn_80017BB0();
+    info = (T_fn_800109EC_info *)(void *) fn_80017BB0();
     switch (arg0->f34) {
     case -1:
     error:
@@ -464,40 +443,40 @@ void fn_800109EC(Obj803DFC40 *arg0) {
         if (!info) {
             goto error;
         }
-        if (((T_fn_800109EC_info *)info)->f18 == 0) {
+        if (info->f18 == 0) {
             goto state1;
         }
-        obj = (void *) fn_8000D760(0x10);
+        obj = (DelObjC *)fn_8000D760(0x10);
         if (obj) {
-            obj = fn_8037A0D0(obj, lbl_803B4040 + 0x23, ((T_fn_800109EC_info *)info)->f18, 0);
+            obj = (DelObjC *)(fn_8037A0D0(obj, lbl_803B4040 + 0x23, info->f18, 0));
         }
         arg0->f3C = obj;
         fn_8037A3FC(arg0->f3C, fn_8000F660(1), 0, 0);
         arg0->f34 = 0x65;
     case 0x65:
-        inner = *((void **)arg0->f3C);
-        busy = inner ? (((T_fn_800109EC_inner *)inner)->f4 & 0x80000000) : 0;
+        inner = (T_fn_800109EC_inner *)(*((void **)arg0->f3C));
+        busy = inner ? (inner->f4 & 0x80000000) : 0;
         if (busy) {
             break;
         }
         arg0->f34 = 1;
-        delete ((DelObjC *)arg0->f3C);
-        arg0->f3C = NULL;
+        delete arg0->f3C;
+        arg0->f3C = (DelObjC *)NULL;
     case 1:
     state1:
         arg0->f34 = 1;
-        entry = ((T_fn_800109EC_info *)info)->f14;
+        entry = info->f14;
         if (!entry) {
             arg0->f4 |= 0x40000000;
         } else {
             base = fn_8000F660(1);
             for (i = 0; entry[0]; entry += 2, i++) {
-                hdr = fn_800BE474(base, i);
+                hdr = (T_fn_800109EC_hdr *)(fn_800BE474(base, i));
                 if (hdr) {
-                    size = ((T_fn_800109EC_hdr *)hdr)->f4;
+                    size = hdr->f4;
                     size = ((size << 8) & 0xFF0000) | (size << 24) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF);
                     if (size <= (u32) entry[1]) {
-                        fn_8037EDD0(entry[0], hdr, size + ABDA_SWAP32(((T_fn_800109EC_hdr *)hdr)->f8));
+                        fn_8037EDD0(entry[0], hdr, size + ABDA_SWAP32(hdr->f8));
                     } else {
                         fn_8000ED4C(lbl_803B4040 + 0x28);
                         *(s32 *) entry[0] = 0;
@@ -512,7 +491,7 @@ void fn_800109EC(Obj803DFC40 *arg0) {
     state2:
         arg0->f34 = 2;
         if (arg0->f4 & 0x40000000) {
-            e = ((T_fn_800109EC_info *)info)->f14;
+            e = info->f14;
             if (e) {
                 for (; e[0]; e += 2) {
                     *(s32 *) e[0] = 0;

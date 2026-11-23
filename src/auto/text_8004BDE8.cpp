@@ -37,7 +37,7 @@ typedef struct T_Obj803E6538_2C { T_Obj803E6538_2C_MEMBERS } T_Obj803E6538_2C;
     void *f1C; \
     u8 p20[0xC]; \
     struct T_Obj803E6538_2C *f2C; \
-    void *f30; \
+    struct Obj803E6538_f30 *f30; \
     f32 f34; \
     f32 f38; \
     f32 f3C; \
@@ -136,9 +136,7 @@ f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2)
 
 void fn_800233D8(void);
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
 
-#undef U
 
 M2C_UNK fn_8004BDE8(Obj803E6538 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void *fn_80022978(void *, void *, s32, s32);
@@ -155,7 +153,7 @@ M2C_UNK fn_8004BDE8(Obj803E6538 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  if(ABDA_SWAP32(x)<1U) { arg0->f0|=0x40000000; return (M2C_UNK)arg0; }
  x=*p[1];
  if(ABDA_SWAP32(x)==0) { arg0->f0|=0x40000000; return (M2C_UNK)arg0; }
- arg0->f30 = (void *)0;
+ arg0->f30 = (Obj803E6538_f30 *)0;
  arg0->f34=0.0f;
  arg0->f40=0.0f;
  arg0->f44=0;
@@ -180,11 +178,11 @@ void *fn_8004BEC4(void *arg0, s32 arg1) {
 
 void fn_8004BF1C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_8004BDE8(Obj803E6538 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E6538 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x54);
+    ptr = (Obj803E6538 *)(void *) fn_8001BB14(0x54);
     if (ptr != NULL) {
-        fn_8004BDE8((Obj803E6538 *)ptr, arg0, arg1, arg2);
+        fn_8004BDE8(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -200,9 +198,9 @@ f64 fn_80224580(f32, f32);
 T_T_Obj803E6538_2C_0 *p; T_Obj803E6538_2C *q;
 u32 i; u32 raw; u32 count;
 f32 sum; u32 u0; f32 v0; s32 ok; T_fn_8004BF84_obj *obj;
-arg0->f30 = arg0->f1C;
+arg0->f30 = (Obj803E6538_f30 *)arg0->f1C;
 while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
-arg0->f30 = ((Obj803E6538_f30 *)arg0->f30)->f1C;
+arg0->f30 = arg0->f30->f1C;
 }
 if (arg0->f30 != NULL) {
 q = arg0->f2C;
@@ -295,8 +293,8 @@ void fn_8004C330(Obj803E6538 *arg0) {
     u32 count;
     u32 i;
     u32 val;
-    void *p;
-    void *obj;
+    T_fn_8004C330_p *p;
+    VBase4Update *obj;
 
     flags = arg0->f0;
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
@@ -307,11 +305,11 @@ void fn_8004C330(Obj803E6538 *arg0) {
     raw = arg0->f2C->f0->f0;
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        p = *(void **)((u8 *) arg0->f2C->f0->f4 + off);
-        p = ((T_fn_8004C330_p *)p)->f4;
-        val = ((T_fn_8004C330_p *)p)->f0;
-        obj = arg0->f30;
-        ((VBase4Update *)obj)->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
+        p = (T_fn_8004C330_p *)(*(void **)((u8 *) arg0->f2C->f0->f4 + off));
+        p = p->f4;
+        val = p->f0;
+        obj = (VBase4Update *)arg0->f30;
+        obj->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), arg0->f34);
         off += 4;
         i += 1;
     }

@@ -38,7 +38,7 @@ typedef struct const_void_8039EC84 {
     u8 p0[0xC];
     u8 *fC;
 } const_void_8039EC84;
-f32 fn_8039ECE0(const void *arg0, s32 arg1) {
+f32 fn_8039ECE0(const S8039ECE0 *arg0, s32 arg1) {
     u16 raw;
     f32 fv;
     union {
@@ -48,17 +48,17 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
     s32 v;
     s32 type;
 
-    type = ((S8039ECE0 *)arg0)->f1;
+    type = arg0->f1;
     switch (type) {
     case 2:
-        raw = ((S8039ECE0 *)arg0)->fC[arg1];
+        raw = arg0->fC[arg1];
         v = (u16) __lhbrx(&raw, 0);
         if (v & 0x8000) {
             v |= 0xFFFF8000;
         }
         break;
     case 1:
-        fv = ((f32 *)((S8039ECE0 *)arg0)->fC)[arg1];
+        fv = ((f32 *)(arg0)->fC)[arg1];
         out.i = __lwbrx(&fv, 0);
         return out.f;
     case 3:
@@ -71,7 +71,7 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
         v = 0;
         break;
     }
-    v <<= 0xF - ((S8039ECE0 *)arg0)->f2;
+    v <<= 0xF - arg0->f2;
     return 3.0517578125e-05f * (f32) v;
 }
 typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
@@ -88,16 +88,17 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  u32 count,table;
  u32 rawTable=arg0->f8;
  s32 index;
+ S8039ECE0 *obj = (S8039ECE0 *)arg0;
  raw0=rawTable;
  arg1=input;
  if(__lwbrx(&raw0,0)==0) {
  if(time>end) {
- first=fn_8039ECE0((u8 *)arg0,arg1);
- second=fn_8039ECE0((u8 *)arg0,0);
+ first=fn_8039ECE0(obj,arg1);
+ second=fn_8039ECE0(obj,0);
  result=(time-(end-1.0f))*(second-first)+first;
  } else {
- first=fn_8039ECE0((u8 *)arg0,arg1);
- second=fn_8039ECE0((u8 *)arg0,arg1+1);
+ first=fn_8039ECE0(obj,arg1);
+ second=fn_8039ECE0(obj,arg1+1);
  fn_8039AE10(&startTime,(u32 *)&arg1);
  result=(time-startTime)*(second-first)+first;
  }
@@ -118,8 +119,8 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  fn_8039AE10(&duration,&frame);
  time-=startTime;
  duration-=startTime;
- first=fn_8039ECE0((u8 *)arg0,index);
- second=fn_8039ECE0((u8 *)arg0,index+1);
+ first=fn_8039ECE0(obj,index);
+ second=fn_8039ECE0(obj,index+1);
  result=time*((second-first)/duration)+first;
  }
  return result;

@@ -17,7 +17,7 @@ s32 fn_803AE2F0(s32 arg0,s32 arg1,u8 *arg2);
 
 s32 fn_803AE4B4(void *arg0, void *arg1);
 
-s32 fn_803AE7C4(s32 arg0,s32 arg1,u8 *arg2) {
+s32 fn_803AE7C4(s32 arg0,s32 arg1,S803AF2B4 *arg2) {
 s32 fn_803AE4B4(void *,void *);
 s32 fn_803AEB8C(void *,s32);
 void fn_803AEBE8(void *,u8 *,u32,s32);
@@ -34,18 +34,18 @@ u8 *sizepos,*endpos;
 struct {s32 value;} tag;
 s32 len;
 u8 *attrs;
-u8 *node;
+S803AF3A8 *node;
 s32 shift;
 s32 childsize,childlen;
 u8 *tail;
 struct {s32 value;} totalsize;
 struct {s32 value;} totallen; struct {s32 value;} id; s32 shift2;
-u8 *p;
+S803AF2B4_f8 *p;
 struct {s32 value;} attrsize;
-p=((S803AF2B4 *)arg2)->f8;
-if((p?((S803AF2B4_f8 *)p)->f4:0)==0) fn_803AEDE8(arg2+8);
-p=((S803AF2B4 *)arg2)->f8;
-id.value=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
+p=(S803AF2B4_f8 *)arg2->f8;
+if((p?p->f4:0)==0) fn_803AEDE8(((u8 *)arg2)+8);
+p=(S803AF2B4_f8 *)arg2->f8;
+id.value=fn_803AE4B4((void*)arg0,p?((u8 *)p)+12:lbl_8056FC10);
 len=fn_803AEB8C((void*)arg0,id.value);
 tag.value=(len-1)<<4;
 out=(u8*)arg1+1;
@@ -56,11 +56,11 @@ fn_803AEBE8((void*)arg0,out,0,4);
 endpos=out+4;
 fn_803AEBE8((void*)arg0,endpos,0,4);
 out+=8;attrs=out;
-node=((S803AF2B4 *)arg2)->f2C;
+node=(S803AF3A8 *)arg2->f2C;
 while(node) {
-p=((S803AF3A8 *)node)->f0;
-out+=fn_803AEA3C(arg0,out,node+4,p?p+12:lbl_8056FC10);
-node=((S803AF3A8 *)node)->f14;
+p=(S803AF2B4_f8 *)(node->f0);
+out+=fn_803AEA3C(arg0,out,((u8 *)node)+4,p?((u8 *)p)+12:lbl_8056FC10);
+node=(S803AF3A8 *)node->f14;
 }
 attrsize.value=out-(u8*)arg1;
 attrlen=fn_803AEB8C((void*)arg0,attrsize.value);
@@ -71,8 +71,8 @@ endpos-=shift;attrs-=shift;out-=shift;attrsize.value-=shift;
 }
 node=fn_803AF2B4(arg2,0);
 while(node) {
-out+=fn_803AE2F0(arg0,(s32)out,node);
-node=(u8*)fn_803AF3A8(node);
+out+=fn_803AE2F0(arg0,(s32)out,(u8 *)node);
+node=(S803AF3A8 *)(u8*)fn_803AF3A8(node);
 }
 childsize=out-(u8*)arg1;
 childlen=fn_803AEB8C((void*)arg0,childsize);

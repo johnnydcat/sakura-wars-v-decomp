@@ -100,9 +100,7 @@ void fn_80022D7C(void);
 
 void fn_80022D80(void);
 
-#define U(o) M2C_FIELD(arg0,u32*,o)
 
-#undef U
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
@@ -147,11 +145,11 @@ void *fn_8004341C(void *arg0, s32 arg1) {
 
 void fn_80043474(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80043300(Obj803E5E38 *, void *, M2C_UNK, M2C_UNK);
-    void *ptr;
+    Obj803E5E38 *ptr;
 
-    ptr = (void *) fn_8001BB14(0x34);
+    ptr = (Obj803E5E38 *)(void *) fn_8001BB14(0x34);
     if (ptr != NULL) {
-        fn_80043300((Obj803E5E38 *)ptr, arg0, arg1, arg2);
+        fn_80043300(ptr, arg0, arg1, arg2);
     }
 }
 
@@ -190,13 +188,13 @@ arg0->f28->f58|=1;
 }
 
 void fn_80043624(s32 arg0, u32 arg1, f32 farg0) {
-    s32 p;
+    T_fn_80043624_p *p;
     f32 f;
 
     if (arg1 < 1U) {
-        p = arg0 + (arg1 * 4);
-        f = (f32) ((T_fn_80043624_p *)p)->f30;
-        ((T_fn_80043624_p *)p)->f30 = (f32) (f + farg0);
+        p = (T_fn_80043624_p *)(arg0 + (arg1 * 4));
+        f = (f32) p->f30;
+        p->f30 = (f32) (f + farg0);
     }
 }
 

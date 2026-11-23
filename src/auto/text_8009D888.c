@@ -318,7 +318,9 @@ typedef struct S800A1550_obj { S800A1550_obj_MEMBERS } S800A1550_obj;
 #define S800A1670_ctx_MEMBERS \
     u8 p0[0x14]; \
     s32 f14; \
-    u8 p18[0x610]; \
+    u8 p18[0x50C]; \
+    s32 f524; \
+    u8 p528[0x100]; \
     s32 f628; \
     u8 p62C[0x24]; \
     struct S800A19D4_q *f650; \
@@ -590,10 +592,10 @@ void fn_8009AFF8(void**,s32);
 extern const char lbl_803B8BCC[];
 char textA[512],padA[512],textB[512],padB[512];
 void *first,*second,*replacement;
-s32 str;const char *name;void *obj;s32 count,v; s32 eq;
+s32 str;const char *name;S8009D888_obj *obj;s32 count,v; s32 eq;
 str=(s32)lbl_803B8BCC;
 obj=arg0->f2B0;
-eq=fn_8021C530(obj?(s32)obj+0xc:lbl_8056FC10,str)==0;
+eq=fn_8021C530(obj?(s32)((void *)obj)+0xc:lbl_8056FC10,str)==0;
 if(!eq) {
 if(arg0->f2BC&0x4000) {
 padA[511]=0;textA[511]=0;
@@ -619,11 +621,11 @@ fn_8021C4B8(textB,lbl_803B8BCC+0x10);
 fn_800A40B4(fn_800A6B60(),textB);return;
 }
 if((s32)arg0->f2B4==0x45) {
-name=VariantFormatString((Variant*)((u8*)arg0+0x14));
+name=VariantFormatString((Variant*)&arg0->f14);
 StrRef_init(&replacement,name);
 obj=arg0->f2B0;
-if(obj && --((S8009D888_obj *)obj)->f8==0)fn_8037D0E8(obj,0);
-obj=replacement;if(obj)((S8009D888_obj *)obj)->f8++;
+if(obj && --obj->f8==0)fn_8037D0E8(obj,0);
+obj=replacement;if(obj)obj->f8++;
 arg0->f2B0=obj;
 StrRef_release(&replacement);
 fn_8009C750(arg0,arg1,1);return;
@@ -1669,14 +1671,15 @@ void fn_800A040C(S800A040C *arg0) {
     s32 r;
     S800A040C_obj *obj;
     s32 count;
+    V_fn_800A040C_arg0 *self = (V_fn_800A040C_arg0 *)arg0;
     if (arg0->f24 == 0) x = (f32)arg0->f14;
-    else if (arg0->f24 == 1) x = ((V_fn_800A040C_arg0 *)arg0)->f14;
+    else if (arg0->f24 == 1) x = self->f14;
     else x = 0.0f;
     r = 0.0f != x;
     if (r) {
         y = 0.0f;
         if (arg0->f38 == 0) y = (f32)arg0->f28;
-        else if (arg0->f38 == 1) y = ((V_fn_800A040C_arg0 *)arg0)->f28;
+        else if (arg0->f38 == 1) y = self->f28;
         r = 0.0f != y;
     }
     v.obj = NULL;
@@ -1708,14 +1711,15 @@ void fn_800A052C(S800A040C *arg0) {
     s32 result;
     S800A052C_obj *obj;
     s32 count;
+    V_fn_800A052C_arg0 *self = (V_fn_800A052C_arg0 *)arg0;
     if (arg0->f24==0) x=(f32)arg0->f14;
-    else if (arg0->f24==1) x=((V_fn_800A052C_arg0 *)arg0)->f14;
+    else if (arg0->f24==1) x=self->f14;
     else x=0.0f;
     y=0.0f;
     result = y != x;
     if (result == 0) {
         if (arg0->f38==0) y=(f32)arg0->f28;
-        else if (arg0->f38==1) y=((V_fn_800A052C_arg0 *)arg0)->f28;
+        else if (arg0->f38==1) y=self->f28;
         result=0.0f != y;
     }
     v.obj=NULL; v.value.i=result; v.type=0;
@@ -1738,27 +1742,25 @@ typedef struct V_fn_800A064C_arg0 {
     f32 f28;
 } V_fn_800A064C_arg0;
 typedef struct V_fn_800A064C_arg0_2 {
-    u8 p0[0x28];
-    Variant f28;
-} V_fn_800A064C_arg0_2;
-typedef struct V_fn_800A064C_arg0_3 {
     u8 p0[0x14];
     Variant f14;
-} V_fn_800A064C_arg0_3;
+    Variant f28;
+} V_fn_800A064C_arg0_2;
 void fn_800A064C(S800A040C *arg0) {
     M2C_UNK fn_8009AE54(s32,Variant *);
     
     Variant *r;
-    s32 tb, ta;
+    s32 tb, ta; V_fn_800A064C_arg0_2 *obj = (V_fn_800A064C_arg0_2 *)arg0;
+    V_fn_800A064C_arg0 *self = (V_fn_800A064C_arg0 *)arg0;
     ta = arg0->f24;
     tb = arg0->f38;
     if (ta == 1 || tb == 1) {
         f32 x, y;
-        if (((V_fn_800A064C_arg0_3 *)arg0)->f14.type == 0) x = (f32)arg0->f14;
-        else if (((V_fn_800A064C_arg0_3 *)arg0)->f14.type == 1) x = ((V_fn_800A064C_arg0 *)arg0)->f14;
+        if (obj->f14.type == 0) x = (f32)arg0->f14;
+        else if (obj->f14.type == 1) x = self->f14;
         else x = 0.0f;
-        if (((V_fn_800A064C_arg0_2 *)arg0)->f28.type == 0) y = (f32)arg0->f28;
-        else if (((V_fn_800A064C_arg0_2 *)arg0)->f28.type == 1) y = ((V_fn_800A064C_arg0 *)arg0)->f28;
+        if (obj->f28.type == 0) y = (f32)arg0->f28;
+        else if (obj->f28.type == 1) y = self->f28;
         else y = 0.0f;
         if (x >= y) r = (Variant *)((s32)arg0 + 0x14);
         else r = (Variant *)((s32)arg0 + 0x28);
@@ -1767,13 +1769,13 @@ void fn_800A064C(S800A040C *arg0) {
     } else {
         s32 x;
 u32 y;
-        x = ((V_fn_800A064C_arg0_3 *)arg0)->f14.type;
+        x = obj->f14.type;
         if (x == 0) x = arg0->f14;
-        else if (x == 1) x = (s32)((V_fn_800A064C_arg0 *)arg0)->f14;
+        else if (x == 1) x = (s32)(self)->f14;
         else x = 0;
-        y = ((V_fn_800A064C_arg0_2 *)arg0)->f28.type;
+        y = obj->f28.type;
         if (y == 0) y = arg0->f28;
-        else if ((s32)y == 1) y = (s32)((V_fn_800A064C_arg0 *)arg0)->f28;
+        else if ((s32)y == 1) y = (s32)(self)->f28;
         else y = 0;
         if (x >= (s32)y) r = (Variant *)((s32)arg0 + 0x14);
         else r = (Variant *)((s32)arg0 + 0x28);
@@ -1795,13 +1797,14 @@ void fn_800A07C0(S800A040C *arg0) {
     
     Variant *r;
     s32 t = arg0->f38;
+    V_fn_800A07C0_arg0 *obj = (V_fn_800A07C0_arg0 *)arg0;
     if (arg0->f24 == 1 || t == 1) {
         f32 x, y;
         if (arg0->f24 == 0) x = (f32) arg0->f14;
-        else if (arg0->f24 == 1) x = ((V_fn_800A07C0_arg0 *)arg0)->f14;
+        else if (arg0->f24 == 1) x = obj->f14;
         else x = 0.0f;
         if (arg0->f38 == 0) y = (f32) arg0->f28;
-        else if (arg0->f38 == 1) y = ((V_fn_800A07C0_arg0 *)arg0)->f28;
+        else if (arg0->f38 == 1) y = obj->f28;
         else y = 0.0f;
         if (x <= y) r = (Variant *) ((s32) arg0 + 0x14);
         else r = (Variant *) ((s32) arg0 + 0x28);
@@ -1812,11 +1815,11 @@ void fn_800A07C0(S800A040C *arg0) {
         s32 y;
         x = arg0->f24;
         if (x == 0) x = arg0->f14;
-        else if (x == 1) x = (s32) ((V_fn_800A07C0_arg0 *)arg0)->f14;
+        else if (x == 1) x = (s32) obj->f14;
         else x = 0;
         y = arg0->f38;
         if (y == 0) y = arg0->f28;
-        else if (y == 1) y = (s32) ((V_fn_800A07C0_arg0 *)arg0)->f28;
+        else if (y == 1) y = (s32) obj->f28;
         else y = 0;
         if (x <= y) r = (Variant *) ((s32) arg0 + 0x14);
         else r = (Variant *) ((s32) arg0 + 0x28);
@@ -1874,8 +1877,9 @@ typedef struct V_fn_800A09F0_arg0 {
 void fn_800A09F0(S8009E4AC *arg0) {
 
 Variant v,v2; Variant *p; S800A09F0_obj *obj; s32 count; f32 value; s32 iv;
+    V_fn_800A09F0_arg0 *self = (V_fn_800A09F0_arg0 *)arg0;
 if(arg0->f24==1) {
-if(arg0->f24==0) value=(f32)arg0->f14; else if(arg0->f24==1) value=((V_fn_800A09F0_arg0 *)arg0)->f14; else value=0.0f;
+if(arg0->f24==0) value=(f32)arg0->f14; else if(arg0->f24==1) value=self->f14; else value=0.0f;
 v.obj=NULL;
 if(value<0.0f) value=-value;
 v.value.f=value; v.type=1;
@@ -1883,7 +1887,7 @@ arg0->f2BC|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&v);
 if((s32)&v.obj != 0) { obj=v.obj; if((s32)obj != 0) { count=obj->f8-1; obj->f8=count; if(count==0) fn_8037D0E8(obj,0); } }
 } else {
-if(arg0->f24==0) iv=arg0->f14; else if(arg0->f24==1) iv=(s32)((V_fn_800A09F0_arg0 *)arg0)->f14; else iv=0;
+if(arg0->f24==0) iv=arg0->f14; else if(arg0->f24==1) iv=(s32)(self)->f14; else iv=0;
 v2.obj=NULL; v2.value.i=iv<0?-iv:iv; v2.type=0;
 arg0->f2BC|=0x80;
 p=&v2;
@@ -1933,14 +1937,15 @@ s32 value;
 u32 value2;
 S800A0C5C_obj *obj;
 s32 count;
+    V_fn_800A0C5C_arg0 *self = (V_fn_800A0C5C_arg0 *)arg0;
 if (arg0->f24==0 || arg0->f38==0) {
 value=arg0->f24;
 if (value==0) value=arg0->f14;
-else if(value==1) value=(s32)((V_fn_800A0C5C_arg0 *)arg0)->f14;
+else if(value==1) value=(s32)(self)->f14;
 else value=0;
 value2=arg0->f38;
 if (value2==0) value2=arg0->f28;
-else if((s32)value2==1) value2=(s32)((V_fn_800A0C5C_arg0 *)arg0)->f28;
+else if((s32)value2==1) value2=(s32)(self)->f28;
 else value2=0;
 v.obj=NULL;
 v.value.i=value & value2;
@@ -1970,14 +1975,15 @@ s32 value;
 u32 value2;
 S800A0DA8_obj *obj;
 s32 count;
+    V_fn_800A0DA8_arg0 *self = (V_fn_800A0DA8_arg0 *)arg0;
 if (arg0->f24==0 || arg0->f38==0) {
 value=arg0->f24;
 if (value==0) value=arg0->f14;
-else if(value==1) value=(s32)((V_fn_800A0DA8_arg0 *)arg0)->f14;
+else if(value==1) value=(s32)(self)->f14;
 else value=0;
 value2=arg0->f38;
 if (value2==0) value2=arg0->f28;
-else if((s32)value2==1) value2=(s32)((V_fn_800A0DA8_arg0 *)arg0)->f28;
+else if((s32)value2==1) value2=(s32)(self)->f28;
 else value2=0;
 v.obj=NULL;
 v.value.i=value | value2;
@@ -2007,14 +2013,15 @@ s32 value;
 u32 value2;
 S800A0EF4_obj *obj;
 s32 count;
+    V_fn_800A0EF4_arg0 *self = (V_fn_800A0EF4_arg0 *)arg0;
 if (arg0->f24==0 || arg0->f38==0) {
 value=arg0->f24;
 if (value==0) value=arg0->f14;
-else if(value==1) value=(s32)((V_fn_800A0EF4_arg0 *)arg0)->f14;
+else if(value==1) value=(s32)(self)->f14;
 else value=0;
 value2=arg0->f38;
 if (value2==0) value2=arg0->f28;
-else if((s32)value2==1) value2=(s32)((V_fn_800A0EF4_arg0 *)arg0)->f28;
+else if((s32)value2==1) value2=(s32)(self)->f28;
 else value2=0;
 v.obj=NULL;
 v.value.i=value ^ value2;
@@ -2202,9 +2209,10 @@ void fn_80379EB8(const char *, ...);
 Variant v;
 S800A1430_obj *obj;
 s32 count,value,result;
-if(arg0->f24==0) value=arg0->f14; else if(arg0->f24==1) value=(s32)((V_fn_800A1430_arg0 *)arg0)->f14; else value=0;
+    V_fn_800A1430_arg0 *self = (V_fn_800A1430_arg0 *)arg0;
+if(arg0->f24==0) value=arg0->f14; else if(arg0->f24==1) value=(s32)(self)->f14; else value=0;
 if(value==0) {
-if(arg0->f38==0) value=arg0->f28; else if(arg0->f38==1) value=(s32)((V_fn_800A1430_arg0 *)arg0)->f28; else value=0;
+if(arg0->f38==0) value=arg0->f28; else if(arg0->f38==1) value=(s32)(self)->f28; else value=0;
 result=fn_80098FE8((void*)(arg0->f294+0x630),value);
 if(result<0) fn_80379EB8(lbl_803B8BCC+0x14);
 else ((S800A1430_f294 *)((void *)arg0->f294))->f628=result;
@@ -2231,11 +2239,12 @@ void fn_800A1550(S800A1430 *arg0) {
     s32 count;
     s32 value;
     s32 result;
+    V_fn_800A1550_arg0 *self = (V_fn_800A1550_arg0 *)arg0;
 
     if (arg0->f24 == 0) {
         value = arg0->f14;
     } else if (arg0->f24 == 1) {
-        value = (s32) ((V_fn_800A1550_arg0 *)arg0)->f14;
+        value = (s32) self->f14;
     } else {
         value = 0;
     }
@@ -2243,7 +2252,7 @@ void fn_800A1550(S800A1430 *arg0) {
     if (arg0->f38 == 0) {
         value = arg0->f28;
     } else if (arg0->f38 == 1) {
-        value = (s32) ((V_fn_800A1550_arg0 *)arg0)->f28;
+        value = (s32) self->f28;
     } else {
         value = 0;
     }
@@ -2298,7 +2307,7 @@ void fn_800A1670(Obj803EBBD0 *arg0) {
     result = fn_80098FE8((void *) ((s32)arg0->f294 + 0x630), value);
     if (result >= 0) {
         ctx = arg0->f294;
-        hist = (s32 *)((char *)ctx + 0x524);
+        hist = &ctx->f524;
         hist[hist[0]++ + 1] = ctx->f628;
         if (hist[0] >= 0x40) {
             fn_8000ED4C(lbl_803EBF7C);
@@ -2881,7 +2890,7 @@ void *fn_800A2430(Obj *arg0, s32 arg1) {
                     }
                 }
             }
-            temp = (void **) ((char *) arg0 + 0x29C);
+            temp = &arg0->unk29C;
             if (temp && temp + 1) {
                 obj = temp[1];
                 if (obj != NULL) {
@@ -2892,7 +2901,7 @@ void *fn_800A2430(Obj *arg0, s32 arg1) {
                     }
                 }
             }
-            fn_80215728((char *) arg0 + 0x14, (void *) fn_80007508, 0x14, 0x20);
+            fn_80215728(&arg0->unk14, (void *) fn_80007508, 0x14, 0x20);
         }
         if (arg1 > 0) {
             fn_8000D810(arg0);

@@ -74,29 +74,9 @@ struct T_fn_80023A38_slot_f8 { T_fn_80023A38_slot_f8_MEMBERS };
     u32 f8;
 struct T_fn_80023BB0_chunk { T_fn_80023BB0_chunk_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80023A38_p T_fn_80023A38_p;
-#define T_fn_80023A38_p_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_80023A38_p *f8;
-struct T_fn_80023A38_p { T_fn_80023A38_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80023A38_p_2 T_fn_80023A38_p_2;
-#define T_fn_80023A38_p_2_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_80023A38_p_2 *f8;
-struct T_fn_80023A38_p_2 { T_fn_80023A38_p_2_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80023A38_p_3 T_fn_80023A38_p_3;
-#define T_fn_80023A38_p_3_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_80023A38_p_3 *f8;
-struct T_fn_80023A38_p_3 { T_fn_80023A38_p_3_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80023A38_p_4 T_fn_80023A38_p_4;
-#define T_fn_80023A38_p_4_MEMBERS \
-    u8 p0[0x8]; \
-    struct T_fn_80023A38_p_4 *f8;
-struct T_fn_80023A38_p_4 { T_fn_80023A38_p_4_MEMBERS };
 extern const u8 lbl_803B7918[];
 extern u8 lbl_803B7A18[];
 extern void *lbl_803E51C0[4];
@@ -117,7 +97,7 @@ M2C_UNK fn_8037EAF8(void*,void*,f32);
 f32 fn_80381588(u32);
 s32 fn_80381544(f32);
 
-extern s32 lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -167,7 +147,7 @@ M2C_UNK fn_80362950(void *);
 M2C_UNK fn_80362968(void *);
 M2C_UNK fn_8036298C(void *, void *);
 M2C_UNK fn_80362440(void *, u32, s32);
-extern s32 lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 f32 step, t;
 u32 i;
@@ -204,18 +184,19 @@ void fn_8002359C(Obj803E51C0 *arg0) {
     f32 temp_f1_2;
     f32 temp_f1_3;
     f32 temp_f1_4;
+    Vfn_8002359C_arg0 *obj = (Vfn_8002359C_arg0 *)arg0;
 
-    temp_f1 = ((Vfn_8002359C_arg0 *)arg0)->f0;
+    temp_f1 = obj->f0;
     if (temp_f1 > 1.0f) {
-        ((Vfn_8002359C_arg0 *)arg0)->f0 = (f32) 1.0f;
+        obj->f0 = (f32) 1.0f;
     } else if (temp_f1 < 0.0f) {
-        ((Vfn_8002359C_arg0 *)arg0)->f0 = (f32) 0.0f;
+        obj->f0 = (f32) 0.0f;
     }
-    temp_f1_2 = ((Vfn_8002359C_arg0 *)arg0)->f4;
+    temp_f1_2 = obj->f4;
     if (temp_f1_2 > 1.0f) {
-        ((Vfn_8002359C_arg0 *)arg0)->f4 = (f32) 1.0f;
+        obj->f4 = (f32) 1.0f;
     } else if (temp_f1_2 < 0.0f) {
-        ((Vfn_8002359C_arg0 *)arg0)->f4 = (f32) 0.0f;
+        obj->f4 = (f32) 0.0f;
     }
     temp_f1_3 = arg0->f8;
     if (temp_f1_3 > 1.0f) {
@@ -233,22 +214,22 @@ void fn_8002359C(Obj803E51C0 *arg0) {
     }
 }
 
-void fn_80023640(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
+void fn_80023640(S80023640 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
 M2C_UNK fn_8036ED10(s32, f32 *, f32 *);
 s32 fn_80372FFC(void);
 f32 fn_80381588(u32);
 u32 fn_803983B8(void *);
 u32 fn_803983C0(void *);
-extern s32 lbl_805709A0;
+extern S80362BB0 *lbl_805709A0;
 
 f32 spC; f32 sp8; f32 temp_f31; f32 var_f30;
 u32 var_r3; u32 var_r3_2;
-if (((S80023640 *)arg0)->f3C>0) var_r3=fn_803983B8((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3=0;
+if (arg0->f3C>0) var_r3=fn_803983B8((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3=0;
 temp_f31=fn_80381588(var_r3);
-if (((S80023640 *)arg0)->f3C>0) var_r3_2=fn_803983C0((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3_2=0;
+if (arg0->f3C>0) var_r3_2=fn_803983C0((u8*)**(void ***)((u8*)arg0+0x44)+0x68); else var_r3_2=0;
 var_f30=fn_80381588(var_r3_2);
 if(fn_80372FFC()==0) var_f30*=2.0f;
-fn_8036ED10(((S80362BB0 *)lbl_805709A0)->f28,&spC,&sp8);
+fn_8036ED10(lbl_805709A0->f28,&spC,&sp8);
 *(f32 *)arg1=spC*(farg0/temp_f31);
 *(f32 *)arg2=sp8*(farg1/var_f30);
 }
@@ -291,11 +272,12 @@ void fn_80023824(T_fn_80023824_arg0 *arg0, f32 farg0, f32 farg1, f32 farg2) {
 
 void *fn_800238DC(Obj803E51C0 *arg0) {
     void fn_8001BAB4(void *);
+    Vfn_800238DC_arg0 *obj = (Vfn_800238DC_arg0 *)arg0;
 
     fn_8001BAB4(arg0);
-    ((Vfn_800238DC_arg0 *)arg0)->f8 = 0;
+    obj->f8 = 0;
     arg0->f4 = lbl_803E51C0;
-    ((Vfn_800238DC_arg0 *)arg0)->fC = 0;
+    obj->fC = 0;
     arg0->f10 = 0;
     arg0->f14 = 0;
     arg0->f18 = 0;
@@ -313,7 +295,7 @@ void *fn_8002393C(u8 *arg0, s32 arg1) {
     s32 off;
     u32 i;
     T_fn_8002393C_p *p;
-    void *next;
+    T_fn_8002393C_p *next;
 
     if (arg0 != NULL) {
         i = 0;
@@ -325,7 +307,7 @@ void *fn_8002393C(u8 *arg0, s32 arg1) {
             while (p != NULL) {
                 next = p->f8;
                 fn_8037D388(lbl_8056FDA0, (s32) p, 0);
-                p = (T_fn_8002393C_p *)next;
+                p = next;
             }
             i++;
             *(s32 *) (arg0 + off + 8) = zero;
@@ -355,31 +337,31 @@ s32 fn_800239E8(void *arg0, u32 arg1) {
 s32 fn_80023A38(void *arg0, s32 arg1, u32 (*arg2)(void)) {
 s32 fn_8037D2CC(s32,s32,s32);
 extern s32 lbl_8056FDA0;
-void *slot;
-void *p;
-void *node;
+T_fn_80023A38_slot *slot;
+T_fn_80023A38_slot_f8 *p;
+T_fn_80023A38_slot_f8 *node;
 if(arg1) {
-slot=(u8*)arg0+(arg2()%5)*4;
-p=((T_fn_80023A38_slot *)slot)->f8;
+slot=(T_fn_80023A38_slot *)((u8*)arg0+(arg2()%5)*4);
+p=slot->f8;
 if(!p) {
-node=(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
-((T_fn_80023A38_slot *)slot)->f8=(T_fn_80023A38_slot_f8 *)node;
+node=(T_fn_80023A38_slot_f8 *)(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
+slot->f8=node;
 if(node) {
-((T_fn_80023A38_slot_f8 *)node)->f0=arg1;
-((T_fn_80023A38_slot *)slot)->f8->f4=arg2();
-((T_fn_80023A38_slot *)slot)->f8->f8=0;
+node->f0=arg1;
+slot->f8->f4=arg2();
+slot->f8->f8=0;
 }
 } else {
-while(((T_fn_80023A38_slot_f8 *)p)->f8) {
-if(((T_fn_80023A38_slot_f8 *)p)->f4==arg2()) goto failure;
-p=((T_fn_80023A38_slot_f8 *)p)->f8;
+while(p->f8) {
+if(p->f4==arg2()) goto failure;
+p=p->f8;
 }
-node=(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
-((T_fn_80023A38_slot_f8 *)p)->f8=(T_fn_80023A38_slot_f8 *)node;
+node=(T_fn_80023A38_slot_f8 *)(void*)fn_8037D2CC(lbl_8056FDA0,12,0);
+p->f8=node;
 if(node) {
-((T_fn_80023A38_slot_f8 *)node)->f0=arg1;
-((T_fn_80023A38_slot_f8 *)p)->f8->f4=arg2();
-((T_fn_80023A38_slot_f8 *)p)->f8->f8=0;
+node->f0=arg1;
+p->f8->f4=arg2();
+p->f8->f8=0;
 }
 }
 return 1;

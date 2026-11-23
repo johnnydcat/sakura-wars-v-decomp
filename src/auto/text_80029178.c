@@ -46,7 +46,7 @@ M2C_UNK fn_8039E28C(void*);
 
 void fn_803A12B0(void*,void*,f32);
 
-extern s32 lbl_805709A0;
+extern T_lbl_805709A0 *lbl_805709A0;
 
 extern s32 lbl_8056FDA0;
 
@@ -196,7 +196,7 @@ void fn_800293D0(Obj803E53E0 *arg0) {
  void fn_803A12B0(void*,void*,f32);
  void fn_8039E9C0(void*,void*,s32);
  s32 fn_80029930(void*,void*,void*,void*);
- extern s32 lbl_805709A0;
+ extern T_lbl_805709A0 *lbl_805709A0;
  void fn_803A1100(s32,s32);
  M2C_UNK fn_803A11D0();
  M2C_UNK fn_8039E28C();
@@ -204,18 +204,19 @@ void fn_800293D0(Obj803E53E0 *arg0) {
  f32 sp30[4], sp20[4], sp10[4];
  u32 u;
  f32 v;
- fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24,sp30);
- fn_8035E898(((T_lbl_805709A0 *)lbl_805709A0)->f24,sp20);
+ Obj800293D0 *obj = (Obj800293D0 *)arg0;
+ fn_8035E844(lbl_805709A0->f24,sp30);
+ fn_8035E898(lbl_805709A0->f24,sp20);
  fn_803A1240(sp10,sp20,sp30);
  fn_803A1100((s32)sp10,(s32)sp10);
  v=arg0->f2C->f4;
  u=__lwbrx(&v,0);
  fn_803A12B0(sp10,sp10,*(f32*)&u);
- fn_803A11D0(&((Obj800293D0*)arg0)->unk30,sp30,sp10);
- fn_8039E28C(&((Obj800293D0*)arg0)->unk40);
+ fn_803A11D0(&obj->unk30,sp30,sp10);
+ fn_8039E28C(&obj->unk40);
  fn_803A1100((s32)sp10,(s32)sp10);
- if(fn_80029930(arg0,&((Obj800293D0*)arg0)->unk40,lbl_803B7AF8,sp10)==0)
- fn_8039E9C0(&((Obj800293D0*)arg0)->unk40,&((Obj800293D0*)arg0)->unk40,0x8000);
+ if(fn_80029930(arg0,&obj->unk40,lbl_803B7AF8,sp10)==0)
+ fn_8039E9C0(&obj->unk40,&obj->unk40,0x8000);
 }
 
 void fn_800294B4(Obj803E53E0 *arg0);
@@ -225,7 +226,7 @@ void fn_800294B4(Obj803E53E0 *arg0) {
  void fn_803A12B0(void*,void*,f32);
  void fn_8039E9C0(void*,void*,s32);
  s32 fn_80029930(void*,void*,void*,void*);
- extern s32 lbl_805709A0;
+ extern T_lbl_805709A0 *lbl_805709A0;
  void fn_803A1100(s32,s32);
  M2C_UNK fn_803A11D0();
  M2C_UNK fn_8039E28C();
@@ -235,7 +236,8 @@ void fn_800294B4(Obj803E53E0 *arg0) {
 u32 swap;
  u32 u3; f32 v3; u32 u2; f32 v2; u32 u1; f32 v1; u32 u0; f32 v0;
  f32 z,y,x;
- fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24,sp48);
+ Obj800293D0 *obj = (Obj800293D0 *)arg0;
+ fn_8035E844(lbl_805709A0->f24,sp48);
  p=(f32 *)arg0->f2C;
  v1=p[4]; swap=__lwbrx(&v1,0); u1=swap; z=*(f32 *)&u1;
  v2=p[3]; swap=__lwbrx(&v2,0); u2=swap; y=*(f32 *)&u2;
@@ -245,11 +247,11 @@ u32 swap;
  fn_803A1100((s32)sp28,(s32)sp28);
  v0=((f32 *)arg0->f2C)[1]; u0=__lwbrx(&v0,0);
  fn_803A12B0(sp28,sp28,*(f32 *)&u0);
- fn_803A11D0(&((Obj800293D0*)arg0)->unk30,sp48,sp28);
- fn_8039E28C(&((Obj800293D0*)arg0)->unk40);
+ fn_803A11D0(&obj->unk30,sp48,sp28);
+ fn_8039E28C(&obj->unk40);
  fn_803A1100((s32)sp28,(s32)sp28);
- if(fn_80029930(arg0,&((Obj800293D0*)arg0)->unk40,lbl_803B7B08,sp28)==0)
- fn_8039E9C0(&((Obj800293D0*)arg0)->unk40,&((Obj800293D0*)arg0)->unk40,0x8000);
+ if(fn_80029930(arg0,&obj->unk40,lbl_803B7B08,sp28)==0)
+ fn_8039E9C0(&obj->unk40,&obj->unk40,0x8000);
 }
 
 #pragma global_optimizer reset
@@ -258,7 +260,7 @@ void fn_800295E8(Obj803E53E0 *arg0);
 void fn_800295E8(Obj803E53E0 *arg0) {
     M2C_UNK fn_8035E844(s32, f32 *);
     M2C_UNK fn_803A11D0();
-    extern s32 lbl_805709A0;
+    extern T_lbl_805709A0 *lbl_805709A0;
     
     f32 sp40[4];
     f32 sp30[4];
@@ -269,13 +271,13 @@ void fn_800295E8(Obj803E53E0 *arg0) {
     data = arg0->f2C;
     v14 = SwapF32p_8004747C(&data->f14);
     v18 = SwapF32p_8004747C(&data->f18);
-    fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24, sp40);
+    fn_8035E844(lbl_805709A0->f24, sp40);
     SetVec4_80046DF0(sp30,
         SwapF32p_8004747C(&arg0->f2C->f8),
         SwapF32p_8004747C(&arg0->f2C->fC),
         SwapF32p_8004747C(&arg0->f2C->f10),
         1.0f);
-    fn_803A11D0((u8 *) arg0 + 0x30, sp40, sp30);
+    fn_803A11D0(&arg0->f30, sp40, sp30);
     if (arg0->f34 >= v18) {
         arg0->f34 = v18;
     }
@@ -299,13 +301,13 @@ void fn_8002970C(Obj803E53E0 *arg0, s32 arg1) {
  M2C_UNK fn_8039EBD0();
  M2C_UNK fn_8039E544();
  M2C_UNK fn_803A1018();
- extern s32 lbl_805709A0;
+ extern T_lbl_805709A0 *lbl_805709A0;
  u8 spE0[0x30];
  Vec4_80048EF0 spD0, spC0, spB0, spA0, sp90, sp80, sp70, sp60, sp50, sp40, sp30, sp20, sp10;
  u32 u;
  f32 v;
- fn_8035E844(((T_lbl_805709A0 *)lbl_805709A0)->f24,(f32*)&sp90);
- fn_8035E898(((T_lbl_805709A0 *)lbl_805709A0)->f24,&sp70);
+ fn_8035E844(lbl_805709A0->f24,(f32*)&sp90);
+ fn_8035E898(lbl_805709A0->f24,&sp70);
  fn_8039E528((f32 *)&spD0,(void *)arg1);
  fn_803A1240(&sp80,&sp70,&sp90);
  fn_803A1100((s32)&sp80,(s32)&sp80);

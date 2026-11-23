@@ -112,11 +112,11 @@ typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
+static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) { Obj803E6CF8 *pT = (Obj803E6CF8 *)p;
     ((T_SetVec4_80031B38_p *)p)->f0 = x;
-    ((Obj803E6CF8 *)p)->f4 = y;
-    ((Obj803E6CF8 *)p)->f8 = z;
-    ((Obj803E6CF8 *)p)->fC = w;
+    pT->f4 = y;
+    pT->f8 = z;
+    pT->fC = w;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -274,7 +274,7 @@ void fn_8005AEF4(Obj803E6CF8 *arg0,s32 arg1,f32 dt) {
 s32 fn_8005B1CC(Obj803E6CF8 *, f32);
 f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
 M2C_UNK fn_803A1308();
-void fn_8005B3FC(Obj803E6CF8 *, void *, M2C_UNK *, void *);
+void fn_8005B3FC(Obj803E6CF8 *, T_fn_8005B3FC_arg1 *, M2C_UNK *, T_fn_8005B3FC_arg3 *);
 void fn_8005B4CC(Obj803E6CF8 *, Vec4_8003EB0C *, s32, Arg8005B4CC *);
 
 Vec4_8003EB0C a;
@@ -293,7 +293,7 @@ changed=0;
 while(arg0->f70>=arg0->f6C) {
 raw=arg0->f68->f24;
 if(ABDA_SWAP32(raw)==0) {
-fn_8005B4CC(arg0,(Vec4_8003EB0C*)((u8*)arg0+0x30),arg1,(Vec4_8003EB0C*)((u8*)arg0+0x50));
+fn_8005B4CC(arg0,(Vec4_8003EB0C*)&arg0->f30,arg1,(Vec4_8003EB0C*)&arg0->f50);
 return;
 }
 arg0->f70-=arg0->f6C;
@@ -309,8 +309,8 @@ return;
 remain=arg0->f6C-arg0->f70;
 arg0->f70=dt;
 arg0->f6C=remain;
-fn_8005B3FC(arg0,&a,(M2C_UNK*)arg1,(u8*)arg0+0x40);
-fn_8005B4CC(arg0,&b,arg1,(Vec4_8003EB0C*)((u8*)arg0+0x50));
+fn_8005B3FC(arg0,(T_fn_8005B3FC_arg1 *)(&a),(M2C_UNK*)arg1,(T_fn_8005B3FC_arg3 *)&arg0->f40);
+fn_8005B4CC(arg0,&b,arg1,(Vec4_8003EB0C*)&arg0->f50);
 rawf=arg0->f68->f10;
 v0=rawf; u0=__lwbrx(&v0,0);
 total=*(f32*)&u0;
@@ -324,7 +324,7 @@ v2=rawf; index=__lwbrx(&v2,0); u2=index; t2=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0); t1=*(f32*)&u1;
 raw=arg0->f68->fC;
 fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),t1-arg0->f6C,t2,t3);
-fn_803A1308((u8*)arg0+0x30,&a,&b);
+fn_803A1308(&arg0->f30,&a,&b);
 }
 }
 
@@ -379,13 +379,13 @@ s32 fn_8005B1CC(Obj803E6CF8 *arg0, f32 arg1) {
     arr = (void * *)header->f4;
     arg0->f68 = ((T_8005AC64_9 *)arr[(s32)arg0->f64])->f4;
     arg0->f6C = SwapF32p_8004747C(&arg0->f68->f10);
-    SetVec4_80031B38((char *) arg0 + 0x50,
+    SetVec4_80031B38(&arg0->f50,
                      SwapF32p_8004747C(&arg0->f68->f0),
                      SwapF32p_8004747C(&arg0->f68->f4),
                      SwapF32p_8004747C(&arg0->f68->f8),
                      1.0f);
     if (0.0f == arg0->f6C) {
-        SetVec4_80031B38((char *) arg0 + 0x30,
+        SetVec4_80031B38(&arg0->f30,
                          arg0->f50, arg0->f54,
                          arg0->f58, arg0->f5C);
         return 0;
@@ -435,8 +435,8 @@ void fn_8005B2F4(Obj803E6CF8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 #pragma opt_common_subs on /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_8005B3FC(Obj803E6CF8 *arg0, void *arg1, M2C_UNK *arg2, void *arg3);
-void fn_8005B3FC(Obj803E6CF8 *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
+void fn_8005B3FC(Obj803E6CF8 *arg0, T_fn_8005B3FC_arg1 *arg1, M2C_UNK *arg2, T_fn_8005B3FC_arg3 *arg3);
+void fn_8005B3FC(Obj803E6CF8 *arg0,T_fn_8005B3FC_arg1 *arg1, M2C_UNK *arg2,T_fn_8005B3FC_arg3 *arg3) {
     M2C_UNK fn_8039E414(void *, void *);
     M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
     M2C_UNK sp8[12];
@@ -451,20 +451,20 @@ void fn_8005B3FC(Obj803E6CF8 *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
     }
     if (flag != 0) {
         if (arg0->f60 != 0) {
-            fn_8039E5C8(arg1, arg2, arg3);
+            fn_8039E5C8((void *)arg1, arg2, (void *)arg3);
         } else {
             fn_8039E414(sp8, arg2);
-            fn_8039E5C8(arg1, sp8, arg3);
+            fn_8039E5C8((void *)arg1, sp8, (void *)arg3);
         }
     } else {
-        x = ((T_fn_8005B3FC_arg3 *)arg3)->f0;
-        y = ((T_fn_8005B3FC_arg3 *)arg3)->f4;
-        z = ((T_fn_8005B3FC_arg3 *)arg3)->f8;
-        w = ((T_fn_8005B3FC_arg3 *)arg3)->fC;
-        ((T_fn_8005B3FC_arg1 *)arg1)->f0 = x; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-        ((T_fn_8005B3FC_arg1 *)arg1)->f4 = y;
-        ((T_fn_8005B3FC_arg1 *)arg1)->f8 = z;
-        ((T_fn_8005B3FC_arg1 *)arg1)->fC = w;
+        x = arg3->f0;
+        y = arg3->f4;
+        z = arg3->f8;
+        w = arg3->fC;
+        arg1->f0 = x; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+        arg1->f4 = y;
+        arg1->f8 = z;
+        arg1->fC = w;
     }
 }
 void fn_8005B4CC(Obj803E6CF8 *arg0, Vec4_8003EB0C *arg1, s32 arg2, Arg8005B4CC *arg3);

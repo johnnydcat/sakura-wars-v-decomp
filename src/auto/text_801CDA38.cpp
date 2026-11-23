@@ -3,30 +3,6 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S_Actor_SetPosFrom_801CDA38: first parameter of Actor_SetPosFrom */
-#define S_Actor_SetPosFrom_801CDA38_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x38]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_801CDA38 { S_Actor_SetPosFrom_801CDA38_MEMBERS } S_Actor_SetPosFrom_801CDA38;
-/* S_Actor_SetRotFrom_801CDA38: first parameter of Actor_SetRotFrom */
-#define S_Actor_SetRotFrom_801CDA38_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8;
-typedef struct S_Actor_SetRotFrom_801CDA38 { S_Actor_SetRotFrom_801CDA38_MEMBERS } S_Actor_SetRotFrom_801CDA38;
 /* S_fn_80197728_801CDA38: first parameter of fn_80197728 */
 #define S_fn_80197728_801CDA38_MEMBERS \
     u8 p0[0x4C]; \
@@ -34,20 +10,6 @@ typedef struct S_Actor_SetRotFrom_801CDA38 { S_Actor_SetRotFrom_801CDA38_MEMBERS
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801CDA38 { S_fn_80197728_801CDA38_MEMBERS } S_fn_80197728_801CDA38;
-/* S_Actor_SetPosFrom_p1: pointer type inferred from use (tinf): Actor_SetPosFrom:src */
-#define S_Actor_SetPosFrom_p1_MEMBERS \
-    s32 f0; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC;
-typedef struct S_Actor_SetPosFrom_p1 { S_Actor_SetPosFrom_p1_MEMBERS } S_Actor_SetPosFrom_p1;
-/* S_Actor_SetRotFrom_p1: pointer type inferred from use (tinf): Actor_SetRotFrom:src */
-#define S_Actor_SetRotFrom_p1_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    f32 f8; \
-    f32 fC;
-typedef struct S_Actor_SetRotFrom_p1 { S_Actor_SetRotFrom_p1_MEMBERS } S_Actor_SetRotFrom_p1;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_801CDBF4_arg1 T_fn_801CDBF4_arg1;
 #define T_fn_801CDBF4_arg1_MEMBERS \
@@ -84,7 +46,6 @@ struct ActorVt {
     virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
 };
 
-static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } 
 
 s32 fn_80381544(f32);
 

@@ -8,7 +8,7 @@
     u8 p8[0x1C]; \
     struct Obj803E5DB8_f24 *f24; \
     struct Obj803E5DB8_f28 *f28; \
-    void *f2C;
+    struct Obj803E5DB8_f2C *f2C;
 typedef struct Obj803E5DB8 { Obj803E5DB8_MEMBERS } Obj803E5DB8;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803E5DB8_f2C Obj803E5DB8_f2C;
@@ -109,7 +109,7 @@ M2C_UNK fn_80042AF4(Obj803E5DB8 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 
     fn_80022978(arg0);
     arg0->f4 = lbl_803E5DB8;
-    raw = *((u32 *)((Obj803E5DB8_f2C *)arg0->f2C)->f0);
+    raw = *((u32 *)arg0->f2C->f0);
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
         arg0->f0 |= 0x40000000;
         return (M2C_UNK) arg0;
@@ -145,15 +145,15 @@ s32 fn_80042C20(void) {
 }
 
 void fn_80042C28(s32 *arg0) {
-    void fn_80042D48(void *);
+    void fn_80042D48(Obj803E5DB8 *);
     if (!(*arg0 & 0x40000000)) {
-        fn_80042D48(arg0);
+        fn_80042D48((Obj803E5DB8 *)arg0);
         *arg0 |= 0x10000000;
     }
 }
 
 void fn_80042C6C(Obj803E5DB8 *arg0, f32 farg0) {
-    void fn_80042D48(void *);
+    void fn_80042D48(Obj803E5DB8 *);
     
     s32 flags;
     u32 raw;
@@ -161,7 +161,7 @@ void fn_80042C6C(Obj803E5DB8 *arg0, f32 farg0) {
     flags = arg0->f0;
     if (!(flags & 0x40000000)) {
         if (flags & 1) {
-            raw = ((Obj803E5DB8_f2C *)arg0->f2C)->f4;
+            raw = arg0->f2C->f4;
             if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 4 && 0.0f != farg0) {
                 fn_80042D48(arg0);
             }
@@ -187,8 +187,8 @@ void fn_80042D28(Obj803E5DB8 *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void fn_80042D48(void *arg0);
-void fn_80042D48(void *arg0) {
+void fn_80042D48(Obj803E5DB8 *arg0);
+void fn_80042D48(Obj803E5DB8 *arg0) {
     f32 fn_80022D94(void *);
     s32 fn_8038155C();
     u8 fn_800233DC(s32);
@@ -214,8 +214,8 @@ void fn_80042D48(void *arg0) {
     f32 *entry;
     f32 time; f32 y,z,x;
 
-    raw = ((Obj803E5DB8_f2C *)((Obj803E5DB8 *)arg0)->f2C)->f4;
-    table = ((Obj803E5DB8_f2C *)((Obj803E5DB8 *)arg0)->f2C)->f0;
+    raw = arg0->f2C->f4;
+    table = arg0->f2C->f0;
     kind = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
     if (kind >= 3 && kind <= 4) goto random_index;
     if (kind == 0) goto sequential_index; /* goto ladder: a switch compiles to a different compare sequence */
@@ -225,16 +225,16 @@ void fn_80042D48(void *arg0) {
     {
     sequential_index:
         raw = table->f0;
-        idx = ((Obj803E5DB8_f28 *)((Obj803E5DB8 *)arg0)->f28)->f56 % (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+        idx = arg0->f28->f56 % (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
         goto selected;
     time_index:
-        firstOff = ((Obj803E5DB8_f28 *)((Obj803E5DB8 *)arg0)->f28)->f56;
+        firstOff = arg0->f28->f56;
         time = fn_80022D94(arg0);
         idx = fn_8038155C();
         fn_800233DC(idx + firstOff);
     object_index:
-        other = ((Obj803E5DB8 *)arg0)->f24;
-        obj = ((Obj803E5DB8 *)arg0)->f28;
+        other = arg0->f24;
+        obj = arg0->f28;
         time = other->f30;
         off = obj->f56;
         count = table->f0;
@@ -250,13 +250,13 @@ selected:
     entry = table->f4[idx]->f4;
     fn_8039E28C((u8 *) arg0 + 0x30);
     SetVec4W_80050C8C(&va, (x=SwapF32p_8004747C(&entry[0])), (y=SwapF32p_8004747C(&entry[1])), (z=SwapF32p_8004747C(&entry[2])));
-    fn_8039E338((s32) arg0 + 0x30, (s32) arg0 + 0x30, (s32) &va);
-    fn_8039EA48((s32) arg0 + 0x30, (s32) arg0 + 0x30,
+    fn_8039E338((s32) ((void *)arg0) + 0x30, (s32) ((void *)arg0) + 0x30, (s32) &va);
+    fn_8039EA48((s32) ((void *)arg0) + 0x30, (s32) ((void *)arg0) + 0x30,
         (rx = fn_80381544(182.04445f * SwapF32p_8004747C(entry + 3))),
         (ry = fn_80381544(182.04445f * SwapF32p_8004747C(entry + 4))),
         (rz = fn_80381544(182.04445f * SwapF32p_8004747C(entry + 5))));
     SetVec4W_80050C8C(&vb, (x=SwapF32p_8004747C(&entry[6])), (y=SwapF32p_8004747C(&entry[7])), (z=SwapF32p_8004747C(&entry[8])));
-    fn_8039E3D0((s32) arg0 + 0x30, (s32) arg0 + 0x30, &vb);
+    fn_8039E3D0((s32) ((void *)arg0) + 0x30, (s32) ((void *)arg0) + 0x30, &vb);
 }
 
 s32 fn_8039E1C8(s32 n);

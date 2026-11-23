@@ -9,23 +9,6 @@
     u8 p0[0xAC]; \
     u32 fAC;
 typedef struct R_fn_8019F208 { R_fn_8019F208_MEMBERS } R_fn_8019F208;
-/* S_Actor_SetPosFrom_80192420: first parameter of Actor_SetPosFrom; merged with 1 other struct of this unit with a compatible layout (s52) */
-#define S_Actor_SetPosFrom_80192420_MEMBERS \
-    u8 p0[0xA4]; \
-    u32 fA4; \
-    u8 pA8[0x8]; \
-    u32 fB0; \
-    u8 pB4[0x8]; \
-    f32 fBC; \
-    f32 fC0; \
-    f32 fC4; \
-    f32 fC8; \
-    u8 pCC[0x20]; \
-    s32 fEC; \
-    s32 fF0; \
-    s32 fF4; \
-    s32 fF8;
-typedef struct S_Actor_SetPosFrom_80192420 { S_Actor_SetPosFrom_80192420_MEMBERS } S_Actor_SetPosFrom_80192420;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FF88 T_lbl_8056FF88;
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
@@ -74,11 +57,11 @@ s32 fn_801A2CF0(void *, s32, s32, f32);
 
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 
-extern void *lbl_8056FFBC;
+extern T_lbl_8056FFBC *lbl_8056FFBC;
 
 M2C_UNK fn_803ABC68();
-extern s32 lbl_8056FF68;
-extern void *lbl_8056FF88;
+extern T_lbl_8056FF68 *lbl_8056FF68;
+extern T_lbl_8056FF88 *lbl_8056FF88;
 
 extern const s32 lbl_803C22B0[16][7];
 extern const char lbl_803C2470[];
@@ -92,7 +75,6 @@ s32 fn_8019F8C0(void *);
 
 #pragma cplusplus on
 
-extern "C" { static inline void *Manager951B4(s32 offset) { return lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,offset):0; } }
 
 struct StateObj {
     virtual void v00();
@@ -116,7 +98,7 @@ M2C_UNK fn_801BE204();
 extern "C" void *fn_80192420(Obj80405728 *arg0) {
     extern void *lbl_80405728[];
 
-    extern void *lbl_8056FFBC;
+    extern T_lbl_8056FFBC *lbl_8056FFBC;
     T_lbl_8056FFBC_f50 *obj;
     s32 val;
 
@@ -124,7 +106,7 @@ extern "C" void *fn_80192420(Obj80405728 *arg0) {
     arg0->f10 = ((u8 *)lbl_80405728);
     arg0->f34 = ((u8 *)lbl_80405728) + 0x38;
     arg0->f0 = 0x4D435043;
-    obj = ((T_lbl_8056FFBC *)lbl_8056FFBC)->f50;
+    obj = lbl_8056FFBC->f50;
     val = obj == NULL ? 0 : obj->f208;
     ((Obj80406808 *)arg0->f4C)->fA0 += val;
     ((Obj80406E20 *)arg0->f4C)->fB4 |= 2;
@@ -145,14 +127,14 @@ extern "C" void fn_80192608(void *);
 extern "C" void fn_801924D8(Obj80405728 *arg0) {
     fn_80192608(arg0);
     ((Obj80406E20 *)arg0->f4C)->fB4 &= ~2;
-    ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x48);
+    ((StateObj *)&arg0->f34)->SetState(0x48);
 }
 #pragma cplusplus reset
 
 void fn_8019252C(Obj80405728 *arg0) {
     M2C_UNK fn_803ABC60();
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
-    extern void *lbl_8056FFC8;
+    extern T_lbl_8056FFC8 *lbl_8056FFC8;
 
     f32 step;
     u32 masked;
@@ -161,8 +143,8 @@ void fn_8019252C(Obj80405728 *arg0) {
     fn_803ABC60(arg0);
     if ((arg0->f48 & 3) == 0 && arg0->f60 == 0) {
         if (arg0->f64 > 0.0f) {
-            masked = ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f5C->f18 & 0x0ED00000;
-            step = masked == 0x0ED00000 ? 0.0f : ((T_lbl_8056FFC8 *)lbl_8056FFC8)->f50;
+            masked = lbl_8056FFC8->f5C->f18 & 0x0ED00000;
+            step = masked == 0x0ED00000 ? 0.0f : lbl_8056FFC8->f50;
             arg0->f64 -= step;
         } else {
             fn_801B1148((s32)arg0->f4C, 0x47, 0, -1);
@@ -178,10 +160,14 @@ void fn_801925DC(void *arg0) {
  if (arg0) return;
 }
 
+typedef struct V_fn_80192608_item {
+    u8 p0[0x94];
+    s32 f94;
+} V_fn_80192608_item;
 void fn_80192608(void *arg0) {
  s32 fn_801A2CF0(void *,s32,s32,f32);
  s32 fn_8019F208(void *,s32,s32);
- extern s32 lbl_8056FF68;
+ extern T_lbl_8056FF68 *lbl_8056FF68;
 
  void *items[5];
  s32 selected;
@@ -191,8 +177,8 @@ void fn_80192608(void *arg0) {
  u32 needed,i,j,hits,k;
  s32 lookup;
  struct { s32 n; } actor;
- R_fn_8019F208 *p; void *data; void *entry;
- if(!(lbl_8056FF88?((T_lbl_8056FF88 *)lbl_8056FF88)->fA8:0)) return;
+ R_fn_8019F208 *p; void *data; T_fn_80192608_entry *entry;
+ if(!(lbl_8056FF88?lbl_8056FF88->fA8:0)) return;
  selected=-1;
  if(fn_8019F8C0((u8*)arg0+0x34)==14) {
  count=0;
@@ -214,27 +200,27 @@ p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,6,0);
  struct Key { s32 n; } key;
  key=*(const struct Key *)value;
  item=items;
- for(k=0;k<count;k++,item++) {actor.n=M2C_FIELD(*item,s32*,0x94); if(key.n==actor.n) hits++;}
+ for(k=0;k<count;k++,item++) {actor.n=((V_fn_80192608_item *)(*item))->f94; if(key.n==actor.n) hits++;}
  }
  if(hits==needed) {selected=row[6];break;}
  }
  }
  } else {
  s32 index;
- void *table;
+ T_lbl_8056FFBC_f50 *table;
  s32 offset;
- lookup=((T_lbl_8056FF68 *)lbl_8056FF68)->fC;
- table=((T_lbl_8056FFBC *)lbl_8056FFBC)->f50;
- for(index=0,offset=0;index<((T_lbl_8056FFBC_f50 *)table)->fB7C;offset+=16,index++) {
- p=((T_lbl_8056FFBC_f50 *)table)->fB80;
- if(lookup==M2C_FIELD(p,s32*,offset)) {entry=(u8*)p+index*16;goto found;}
+ lookup=lbl_8056FF68->fC;
+ table=lbl_8056FFBC->f50;
+ for(index=0,offset=0;index<table->fB7C;offset+=16,index++) {
+ p=table->fB80;
+ if(lookup==M2C_FIELD(p,s32*,offset)) {entry=(T_fn_80192608_entry *)((u8*)p+index*16);goto found;}
  }
  entry=0;
  found:
- if(entry) selected=((T_fn_80192608_entry *)entry)->fC;
+ if(entry) selected=entry->fC;
  }
  if(selected>=0) {
- fn_801A2CF0(lbl_8056FF88?((T_lbl_8056FF88 *)lbl_8056FF88)->fA8:0,selected,0,0.0f);
+ fn_801A2CF0(lbl_8056FF88?lbl_8056FF88->fA8:0,selected,0,0.0f);
  fn_8000ECA8(lbl_803C2470,selected);
  }
 }

@@ -192,7 +192,7 @@ p=arg0->f28;
 p->f48+=arg0->f34;
 } else if(p->f20!=0) {
 fn_8036B2D8(p->f20,&spC,&sp8);
-fn_8036B2A0(((Obj803E6FF8_f28 *)arg0->f28)->f20,spC+arg0->f30,sp8+arg0->f34);
+fn_8036B2A0(arg0->f28->f20,spC+arg0->f30,sp8+arg0->f34);
 }
 }
 }

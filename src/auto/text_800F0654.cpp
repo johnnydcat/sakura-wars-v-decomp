@@ -189,7 +189,7 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
     void **list;
     const f32 *arr;
     u32 i;
-    void *actor;
+    S801A67E0 *actor;
     u32 j;
     f32 height;
     f32 distance;
@@ -205,15 +205,15 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
     if (obj != NULL) {
         fn_801AF97C(obj, 0);
         for (i = 0; i < count; i++) {
-            actor = list[i];
-            height = ((S801A67E0 *)actor)->f264;
-            height = fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height;
+            actor = (S801A67E0 *)list[i];
+            height = actor->f264;
+            height = fn_80377728((void *) (lbl_8056FFBC + 0x550), &actor->fBC) - height;
             distance = fn_801AFD10(obj, arg0->f4C, actor, 0, arg0->f60, 1);
             if ((arg0->f4C->f94 == 0x65 &&
                  (u32) arg0->f60 <= 1) ||
                 (arg0->f4C->f94 == 0x6D &&
                  (u32) arg0->f60 <= 3)) {
-                fn_801AF724(obj, arg0->f4C->f90, ((S801A67E0 *)actor)->f90, 0, 1,
+                fn_801AF724(obj, arg0->f4C->f90, actor->f90, 0, 1,
                     lbl_803BC278[arg0->f60] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
@@ -221,10 +221,10 @@ void fn_800F07E4(Obj803F7CD8 *arg0) {
                 for (j = 0; j < 6; j++, arr++) {
                     y = *arr + height;
                     if (!j) {
-                        fn_801AF724(obj, arg0->f4C->f90, ((S801A67E0 *)actor)->f90, 0, 1,
+                        fn_801AF724(obj, arg0->f4C->f90, actor->f90, 0, 1,
                             y, distance, lbl_805723B0);
                     } else {
-                        fn_801AF724(obj, arg0->f4C->f90, ((S801A67E0 *)actor)->f90, 0, 1,
+                        fn_801AF724(obj, arg0->f4C->f90, actor->f90, 0, 1,
                             y, lbl_805723B0, lbl_805723B0);
                     }
                 }

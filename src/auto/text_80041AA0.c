@@ -43,11 +43,11 @@ Ret80022978 fn_80022978();
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
-    ((Obj803E5D18_f2C *)p)->f0 = x;
-    ((Obj803E5D18_f2C *)p)->f4 = y;
-    ((Obj803E5D18_f2C *)p)->f8 = z;
-    ((Obj803E5D18_f2C *)p)->fC = w;
+static inline void SetVec4_80031B38(Obj803E5D18_f2C *p, f32 x, f32 y, f32 z, f32 w) {
+    p->f0 = x;
+    p->f4 = y;
+    p->f8 = z;
+    p->fC = w;
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
@@ -141,8 +141,8 @@ void fn_80041B9C(Obj803E5D18 *arg0) {
     u16 count;
     Obj803E5D18_f28 *obj;
 
-    SetVec4_80031B38(&a, SwapF32Pair_8005F35C(&arg0->f2C->f0), SwapF32Pair_8005F35C(&arg0->f2C->f4), SwapF32Pair_8005F35C(&arg0->f2C->f8), 1.0f);
-    SetVec4_80031B38(&b, SwapF32Pair_8005F35C(&arg0->f2C->fC), SwapF32Pair_8005F35C(&arg0->f2C->f10), SwapF32Pair_8005F35C(&arg0->f2C->f14), 1.0f);
+    SetVec4_80031B38((Obj803E5D18_f2C *)(&a), SwapF32Pair_8005F35C(&arg0->f2C->f0), SwapF32Pair_8005F35C(&arg0->f2C->f4), SwapF32Pair_8005F35C(&arg0->f2C->f8), 1.0f);
+    SetVec4_80031B38((Obj803E5D18_f2C *)(&b), SwapF32Pair_8005F35C(&arg0->f2C->fC), SwapF32Pair_8005F35C(&arg0->f2C->f10), SwapF32Pair_8005F35C(&arg0->f2C->f14), 1.0f);
     obj = arg0->f28;
     count = obj->f54;
     if (count <= 1) {
@@ -157,7 +157,7 @@ void fn_80041B9C(Obj803E5D18 *arg0) {
         return;
     }
     cnt2 = obj->f56;
-    fn_803A1308((u8 *) arg0 + 0x30, &a, &b, fn_80381588(cnt2) / fn_80381588(count - 1));
+    fn_803A1308(&arg0->f30, &a, &b, fn_80381588(cnt2) / fn_80381588(count - 1));
 }
 
 void fn_80041D54(s32 arg0, s32 arg1) {

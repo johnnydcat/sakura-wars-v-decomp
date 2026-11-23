@@ -13,11 +13,6 @@ extern "C" {
     s32 f4;
 typedef struct S803AFE7C { S803AFE7C_MEMBERS } S803AFE7C;
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj80439FA0_f28 Obj80439FA0_f28;
-#define Obj80439FA0_f28_MEMBERS \
-    u8 p0[0x4]; \
-    u32 f4;
-struct Obj80439FA0_f28 { Obj80439FA0_f28_MEMBERS };
 
 M2C_UNK fn_80379EB8(const char *, ...);
 
@@ -142,7 +137,7 @@ void fn_803AFB14(Obj80439FA0 *arg0) {
     arg0->f30 = 0;
     arg0->f34 = 0;
     arg0->f38 = 0;
-    fn_8037EEDC((char *) arg0 + 0x40, 0, 0x48);
+    fn_8037EEDC(&arg0->f40, 0, 0x48);
     arg0->f88 = 0;
 }
 
@@ -220,7 +215,7 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
         if (flags & 0x80000000) {
             child = (Obj803DF4E0V *)arg0->f28;
             if (child != NULL) {
-                if (((Obj80439FA0_f28 *)child)->f4 & 0x40000000) {
+                if (child->f4 & 0x40000000) {
                     do {
                         child = (Obj803DF4E0V *)arg0->f28;
                         delete child;
@@ -229,7 +224,7 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
                     } while (fn_803AFC18(arg0) == 0);
                     return;
                 }
-                if (((Obj80439FA0_f28 *)child)->f4 & 0x80000000) {
+                if (child->f4 & 0x80000000) {
                     return;
                 }
                 delete child;
@@ -238,7 +233,7 @@ void fn_803AFD60(Obj80439FA0 *arg0) {
             arg0->f4 = (arg0->f4 & ~0x80000000) | 2;
         }
         if (arg0->f4 & 2) {
-            fn_80251818((s32)arg0->f2C, arg0->f30, (u8 *)arg0 + 0x40);
+            fn_80251818((s32)arg0->f2C, arg0->f30, &arg0->f40);
             fn_803AFE98(arg0);
             arg0->f4 |= 0x08000000;
         }
