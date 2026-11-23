@@ -59,9 +59,10 @@ typedef struct T_lbl_80570AAC T_lbl_80570AAC;
 typedef struct T_fn_803825F4_arg1 T_fn_803825F4_arg1;
 typedef struct T_fn_80382D68_p T_fn_80382D68_p;
 #define T_lbl_80570AAC_MEMBERS \
-    u8 p0[0x58]; \
+    u8 p0[0x1C]; \
+    u8 f1C[0x3C];  /* sub-object (IzMutex) */ \
     u64 f58; \
-    u8 p60[0x24]; \
+    u8 f60[0x24];  /* sub-object (IzHeap) */ \
     void *f84; \
     u8 p88[0x4]; \
     u8 f8C[0x3C];  /* sub-object (IzMutex_ctor) */
@@ -70,11 +71,14 @@ typedef struct T_fn_803825F4_arg1 {
     u8 p0[0xB0];
     T_fn_803825F4_arg1 *fB0;
 } T_fn_803825F4_arg1;
+/* T_fn_80382D68_p: a HyErrorTable record (code, message, next record of the same hash bucket) */
 #define T_fn_80382D68_p_MEMBERS \
     s32 f0; \
-    u8 p4[0x4]; \
+    const char *f4; \
     struct T_fn_80382D68_p *f8;
 struct T_fn_80382D68_p { T_fn_80382D68_p_MEMBERS };
+/* HyErrorTable: the error records up to code 0x49 (the terminator), then one word of padding */
+typedef struct HyErrorTableData { T_fn_80382D68_p e[73]; s32 pad; } HyErrorTableData;
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -174,7 +178,7 @@ void IzThread_SetFinished(IzThread *arg0);
 struct V_fn_80382880_arg0;
 void IzThread_ReleaseLock(struct V_fn_80382880_arg0 *arg0);
 
-static inline void clearHashBuckets(s32 *table) {
+static inline void clearHashBuckets(T_fn_80382D68_p **table) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
@@ -773,18 +777,18 @@ s32 IzThreadManager_Create(const PadCopyPair *arg0) {
 }
 #pragma pop
 
-void *IzThreadManager_dtor(IzBase *arg0, s32 arg1) {
+void *IzThreadManager_dtor(T_lbl_80570AAC *arg0, s32 arg1) {
     void *IzMutex_dtor(IzBase *, s32);
     void *IzSyncObject_dtor(IzBase *, s32);
     void *IzHeap_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        IzMutex_dtor((IzBase *)((u8 *)arg0 + 0x8C), -1);
-        IzHeap_dtor(&arg0->f60, -1);
+        IzMutex_dtor((IzBase *)arg0->f8C, -1);
+        IzHeap_dtor(arg0->f60, -1);
         if (arg0 != NULL) {
-            IzMutex_dtor((IzBase *)(&arg0->f1C), -1);
-            IzSyncObject_dtor(arg0, 0);
+            IzMutex_dtor((IzBase *)arg0->f1C, -1);
+            IzSyncObject_dtor((IzBase *)arg0, 0);
         }
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -840,19 +844,19 @@ u64 IzTicksToMicroseconds(u64 arg0) {
 }
 
 void HyErrorInit(void) {
-    extern void * HyErrorTable[];
-    extern void *lbl_8056B6B0[32];
+    extern HyErrorTableData HyErrorTable;
+    extern T_fn_80382D68_p *lbl_8056B6B0[32];
     extern s32 lbl_80570AB0;
     extern s32 lbl_80570AB4;
     extern void (*lbl_80570AB8)(s32, s32, void *);
     s32 i;
     s32 idx;
 
-    clearHashBuckets((s32 *) lbl_8056B6B0);
-    for (i = 0; ((s32 *)HyErrorTable)[i * 3] != 0x49; i++) {
-        idx = ((s32 *)HyErrorTable)[i * 3] % 32;
-        ((s32 *)HyErrorTable)[i * 3 + 2] = (s32) lbl_8056B6B0[idx];
-        lbl_8056B6B0[idx] = &((s32 *)HyErrorTable)[i * 3];
+    clearHashBuckets(lbl_8056B6B0);
+    for (i = 0; HyErrorTable.e[i].f0 != 0x49; i++) {
+        idx = HyErrorTable.e[i].f0 % 32;
+        HyErrorTable.e[i].f8 = lbl_8056B6B0[idx];
+        lbl_8056B6B0[idx] = &HyErrorTable.e[i];
     }
     lbl_80570AB0 = 3;
     lbl_80570AB4 = 0;
@@ -860,11 +864,11 @@ void HyErrorInit(void) {
 }
 
 void HyReportError(s32 arg0, s32 arg1) {
-    extern void *lbl_8056B6B0[32];
+    extern T_fn_80382D68_p *lbl_8056B6B0[32];
     extern void (*lbl_80570AB8)(s32, s32, void *);
     T_fn_80382D68_p *p;
 
-    for (p = (T_fn_80382D68_p *)(lbl_8056B6B0[arg1 % 32]); p != NULL; p = p->f8) {
+    for (p = lbl_8056B6B0[arg1 % 32]; p != NULL; p = p->f8) {
         if (p->f0 == arg1) {
             break;
         }
@@ -1010,63 +1014,81 @@ void *IzThread_vtbl[9] = {
 };
 char lbl_804397B0[11] = "malloc=%p\n";
 char lbl_804397BC[9] = "free=%p\n";
-void *HyErrorTable[220] = {
-    (void *)1, (void *)&lbl_803DA920, 0, (void *)2,
-    (void *)&lbl_803DA938, 0, (void *)3, (void *)&lbl_803DA948,
-    0, (void *)4, (void *)&lbl_803DA958, 0,
-    (void *)5, (void *)&lbl_803DA96C, 0, (void *)6,
-    (void *)&lbl_803DA978, 0, (void *)7, (void *)&lbl_803DA988,
-    0, (void *)8, (void *)&lbl_803DA99C, 0,
-    (void *)9, (void *)&lbl_803DA9B0, 0, (void *)0x0000000A,
-    (void *)&lbl_803DA9C0, 0, (void *)0x0000000B, (void *)&lbl_803DA9D8,
-    0, (void *)0x0000000C, (void *)&lbl_803DA9F0, 0,
-    (void *)0x0000000D, (void *)&lbl_803DAA00, 0, (void *)0x0000000E,
-    (void *)&lbl_803DAA18, 0, (void *)0x0000000F, (void *)&lbl_803DAA30,
-    0, (void *)0x00000010, (void *)&lbl_803DAA48, 0,
-    (void *)0x00000011, (void *)&lbl_803DAA60, 0, (void *)0x00000012,
-    (void *)&lbl_803DAA74, 0, (void *)0x00000013, (void *)&lbl_803DAA98,
-    0, (void *)0x00000014, (void *)&lbl_803DAAA8, 0,
-    (void *)0x00000015, (void *)&lbl_803DAABC, 0, (void *)0x00000016,
-    (void *)&lbl_803DAAD8, 0, (void *)0x00000017, (void *)&lbl_803DAAF0,
-    0, (void *)0x00000018, (void *)&lbl_803DAB08, 0,
-    (void *)0x00000019, (void *)&lbl_803DAB1C, 0, (void *)0x0000001A,
-    (void *)&lbl_803DAB30, 0, (void *)0x0000001B, (void *)&lbl_803DAB40,
-    0, (void *)0x0000001C, (void *)&lbl_803DAB58, 0,
-    (void *)0x0000001D, (void *)&lbl_803DAB6C, 0, (void *)0x0000001E,
-    (void *)&lbl_803DAB80, 0, (void *)0x0000001F, (void *)&lbl_803DAB9C,
-    0, (void *)0x00000020, (void *)&lbl_803DABB4, 0,
-    (void *)0x00000021, (void *)&lbl_803DABD0, 0, (void *)0x00000022,
-    (void *)&lbl_803DABE8, 0, (void *)0x00000023, (void *)&lbl_803DAC00,
-    0, (void *)0x00000024, (void *)&lbl_803DAC18, 0,
-    (void *)0x00000025, (void *)&lbl_803DAC30, 0, (void *)0x00000026,
-    (void *)&lbl_803DAC48, 0, (void *)0x00000027, (void *)&lbl_803DAC60,
-    0, (void *)0x00000028, (void *)&lbl_803DAC78, 0,
-    (void *)0x00000029, (void *)&lbl_803DAC90, 0, (void *)0x0000002A,
-    (void *)&lbl_803DACA8, 0, (void *)0x0000002B, (void *)&lbl_803DACBC,
-    0, (void *)0x0000002C, (void *)&lbl_803DACCC, 0,
-    (void *)0x0000002D, (void *)&lbl_803DACE4, 0, (void *)0x0000002E,
-    (void *)&lbl_803DAD04, 0, (void *)0x0000002F, (void *)&lbl_803DAD20,
-    0, (void *)0x00000030, (void *)&lbl_803DAD3C, 0,
-    (void *)0x00000031, (void *)&lbl_803DAD60, 0, (void *)0x00000032,
-    (void *)&lbl_803DAD78, 0, (void *)0x00000033, (void *)&lbl_803DAD94,
-    0, (void *)0x00000034, (void *)&lbl_803DADA8, 0,
-    (void *)0x00000035, (void *)&lbl_803DADC8, 0, (void *)0x00000036,
-    (void *)&lbl_803DADE0, 0, (void *)0x00000037, (void *)&lbl_803DAE00,
-    0, (void *)0x00000038, (void *)&lbl_803DAE1C, 0,
-    (void *)0x00000039, (void *)&lbl_803DAE3C, 0, (void *)0x0000003A,
-    (void *)&lbl_803DAE50, 0, (void *)0x0000003B, (void *)&lbl_803DAE60,
-    0, (void *)0x0000003C, (void *)&lbl_803DAE70, 0,
-    (void *)0x0000003D, (void *)&lbl_803DAE88, 0, (void *)0x0000003E,
-    (void *)&lbl_803DAEA0, 0, (void *)0x0000003F, (void *)&lbl_803DAEBC,
-    0, (void *)0x00000040, (void *)&lbl_803DAEDC, 0,
-    (void *)0x00000041, (void *)&lbl_803DAF08, 0, (void *)0x00000042,
-    (void *)&lbl_803DAF1C, 0, (void *)0x00000043, (void *)&lbl_803DAF38,
-    0, (void *)0x00000044, (void *)&lbl_803DAF50, 0,
-    (void *)0x00000045, (void *)&lbl_803DAF60, 0, (void *)0x00000046,
-    (void *)&lbl_803DAF74, 0, (void *)0x00000047, (void *)&lbl_803DAF84,
-    0, (void *)0x00000048, (void *)&lbl_803DAF98, 0,
-    (void *)0x00000049, 0, 0, 0
-};
+HyErrorTableData HyErrorTable = { {
+    { 1, lbl_803DA920, 0 },
+    { 2, lbl_803DA938, 0 },
+    { 3, lbl_803DA948, 0 },
+    { 4, lbl_803DA958, 0 },
+    { 5, lbl_803DA96C, 0 },
+    { 6, lbl_803DA978, 0 },
+    { 7, lbl_803DA988, 0 },
+    { 8, lbl_803DA99C, 0 },
+    { 9, lbl_803DA9B0, 0 },
+    { 10, lbl_803DA9C0, 0 },
+    { 11, lbl_803DA9D8, 0 },
+    { 12, lbl_803DA9F0, 0 },
+    { 13, lbl_803DAA00, 0 },
+    { 14, lbl_803DAA18, 0 },
+    { 15, lbl_803DAA30, 0 },
+    { 16, lbl_803DAA48, 0 },
+    { 17, lbl_803DAA60, 0 },
+    { 18, lbl_803DAA74, 0 },
+    { 19, lbl_803DAA98, 0 },
+    { 20, lbl_803DAAA8, 0 },
+    { 21, lbl_803DAABC, 0 },
+    { 22, lbl_803DAAD8, 0 },
+    { 23, lbl_803DAAF0, 0 },
+    { 24, lbl_803DAB08, 0 },
+    { 25, lbl_803DAB1C, 0 },
+    { 26, lbl_803DAB30, 0 },
+    { 27, lbl_803DAB40, 0 },
+    { 28, lbl_803DAB58, 0 },
+    { 29, lbl_803DAB6C, 0 },
+    { 30, lbl_803DAB80, 0 },
+    { 31, lbl_803DAB9C, 0 },
+    { 32, lbl_803DABB4, 0 },
+    { 33, lbl_803DABD0, 0 },
+    { 34, lbl_803DABE8, 0 },
+    { 35, lbl_803DAC00, 0 },
+    { 36, lbl_803DAC18, 0 },
+    { 37, lbl_803DAC30, 0 },
+    { 38, lbl_803DAC48, 0 },
+    { 39, lbl_803DAC60, 0 },
+    { 40, lbl_803DAC78, 0 },
+    { 41, lbl_803DAC90, 0 },
+    { 42, lbl_803DACA8, 0 },
+    { 43, lbl_803DACBC, 0 },
+    { 44, lbl_803DACCC, 0 },
+    { 45, lbl_803DACE4, 0 },
+    { 46, lbl_803DAD04, 0 },
+    { 47, lbl_803DAD20, 0 },
+    { 48, lbl_803DAD3C, 0 },
+    { 49, lbl_803DAD60, 0 },
+    { 50, lbl_803DAD78, 0 },
+    { 51, lbl_803DAD94, 0 },
+    { 52, lbl_803DADA8, 0 },
+    { 53, lbl_803DADC8, 0 },
+    { 54, lbl_803DADE0, 0 },
+    { 55, lbl_803DAE00, 0 },
+    { 56, lbl_803DAE1C, 0 },
+    { 57, lbl_803DAE3C, 0 },
+    { 58, lbl_803DAE50, 0 },
+    { 59, lbl_803DAE60, 0 },
+    { 60, lbl_803DAE70, 0 },
+    { 61, lbl_803DAE88, 0 },
+    { 62, lbl_803DAEA0, 0 },
+    { 63, lbl_803DAEBC, 0 },
+    { 64, lbl_803DAEDC, 0 },
+    { 65, lbl_803DAF08, 0 },
+    { 66, lbl_803DAF1C, 0 },
+    { 67, lbl_803DAF38, 0 },
+    { 68, lbl_803DAF50, 0 },
+    { 69, lbl_803DAF60, 0 },
+    { 70, lbl_803DAF74, 0 },
+    { 71, lbl_803DAF84, 0 },
+    { 72, lbl_803DAF98, 0 },
+    { 73, 0, 0 },
+}, 0 };
 
 #pragma force_active on
 s32 gIzThreadShutdown = 0;  /* 0x80570AA8 */
@@ -1075,7 +1097,7 @@ s32 lbl_80570AB0 = 0;  /* 0x80570AB0 */
 s32 lbl_80570AB4 = 0;  /* 0x80570AB4 */
 void (*lbl_80570AB8)(s32, s32, void *) = 0;  /* 0x80570AB8 */
 
-void *lbl_8056B6B0[32] = {0};  /* 0x8056B6B0 */
+T_fn_80382D68_p *lbl_8056B6B0[32] = {0};  /* 0x8056B6B0 */
 s32 lbl_8056B730[4] = {0};  /* 0x8056B730 */
 
 } /* extern "C" */

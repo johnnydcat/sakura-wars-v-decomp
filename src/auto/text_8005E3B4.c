@@ -154,13 +154,13 @@ return (s32)arg0;
 }
 #pragma opt_common_subs reset
 
-void *AbkAction9_dtor(void *arg0, s32 arg1) {
+void *AbkAction9_dtor(AbkAction9 *arg0, s32 arg1) {
     M2C_UNK IzKeyCurve_dtor(void *, s32);
     M2C_UNK AbkAction_dtor(void *, s32);
     void AbkDelete();
 
     if (arg0 != NULL) {
-        IzKeyCurve_dtor((char *) arg0 + 0x30, -1);
+        IzKeyCurve_dtor(arg0->f30, -1);
         AbkAction_dtor(arg0, 0);
         if (arg1 > 0) {
             AbkDelete(arg0);

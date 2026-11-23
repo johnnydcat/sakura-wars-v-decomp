@@ -133,7 +133,14 @@ u8 lbl_805703C5; /* install_num */
 s8 lbl_805703C4;
 s32 lbl_805703C0;
 u32 lbl_805703BC;
-s32 lbl_805703B8;
+/* the Wii Fit save file WUD reads the balance board record from (0x4B000 bytes, 32-byte aligned buffer given by
+   fn_802CF090); the record sits at 0x4AF18, after the checksummed body */
+typedef struct WUDWbcSaveFile {
+    /* 0x00000 */ u8 body[0x4AF18];
+    /* 0x4AF18 */ WUDWbcNandRec rec;
+    /* 0x4AFB8 */ u8 tail[0x48];
+} WUDWbcSaveFile; /* size 0x4B000 */
+WUDWbcSaveFile *lbl_805703B8;
 u8 lbl_805703B5;
 u8 lbl_805703B4;
 s32 lbl_805703B0;
@@ -537,6 +544,8 @@ void NANDCloseAsync(void*,void (*)(s32),void*);
 extern s32 _linkedWBC;
     u8 *str=lbl_80419158;
     u8 *save;
+    WUDDevInfo *dev;
+    WUDCB *cb;
     u8 temp_r30;
     s8 params[4];
     s32 level;
@@ -565,7 +574,6 @@ extern s32 _linkedWBC;
     u8 var_r29;
     u8 var_r5;
     WUDCB *state=&lbl_804AA480;
-    u8 *temp_r29_5;
     WUDDevInfo *temp_r29_7;
     u8 *temp_r3;
     WUDDevInfo *var_r25;
@@ -671,20 +679,20 @@ extern s32 _linkedWBC;
         state->syncState = var_r29;
         return;
     case 0x10:
-        temp_r29_5 = (u8 *)&lbl_804AACD8;
-        ((WUDDevInfo *)temp_r29_5)->status = 1;
-        switch ((s32)((WUDDevInfo *)temp_r29_5)->unk_0x5B) {
+        dev = &lbl_804AACD8;
+        dev->status = 1;
+        switch ((s32)dev->unk_0x5B) {
         case 0: case 2: case 4: case 5:
             if (lbl_804AA480.syncType == 0) {
-                WUDiMoveBottomStdDevInfoPtr((WUDDevInfo *)temp_r29_5);
-                WUDiRemoveDevice(((WUDDevInfo *)temp_r29_5)->devAddr);
+                WUDiMoveBottomStdDevInfoPtr(dev);
+                WUDiRemoveDevice(dev->devAddr);
                 var_r0_4=0x11;
                 break;
             }
-            ((WUDDevInfo *)temp_r29_5)->unk_0x5B=4;
+            dev->unk_0x5B=4;
             goto state15;
         case 1: case 3:
-            WUDiMoveBottomSmpDevInfoPtr((WUDDevInfo *)temp_r29_5);
+            WUDiMoveBottomSmpDevInfoPtr(dev);
             WUDiRemoveDevice(lbl_804AA480.smpListTail->devInfo->devAddr);
             var_r0_4=0x11;
             break;
@@ -693,17 +701,17 @@ extern s32 _linkedWBC;
         state->syncState = var_r0_4;
         return;
     case 0x11:
-        temp_r29_5 = (u8 *)&lbl_804AACD8;
-        ((WUDDevInfo *)temp_r29_5)->status = 1;
+        dev = &lbl_804AACD8;
+        dev->status = 1;
         if ((s32) state->syncType == 0) {
             var_r0_5 = 0;
         } else {
             var_r0_5 = 1;
         }
-        ((WUDDevInfo *)temp_r29_5)->unk_0x5B = var_r0_5;
-        memcpy(((WUDDevInfo *)temp_r29_5)->devAddr, lbl_804AABD0.devAddr, 6);
-        memcpy(((WUDDevInfo *)temp_r29_5)->devName, lbl_804AABD0.devName, 0x40);
-        memset(((WUDDevInfo *)temp_r29_5)->linkKey, 0, 0x10);
+        dev->unk_0x5B = var_r0_5;
+        memcpy(dev->devAddr, lbl_804AABD0.devAddr, 6);
+        memcpy(dev->devName, lbl_804AABD0.devName, 0x40);
+        memset(dev->linkKey, 0, 0x10);
         state->syncState = 0xFU;
         return;
     case 0xF:
@@ -740,19 +748,19 @@ extern s32 _linkedWBC;
         if (temp_r25 == 6) {
             WUDiRemoveDevice(state->smpListTail->devInfo->devAddr);
         }
-        temp_r29_5 = (u8 *)&lbl_804AA480;
+        cb = &lbl_804AA480;
         temp_r27 = OSDisableInterrupts();
-        if ((s32) ((WUDCB *)temp_r29_5)->syncType == 0) {
+        if ((s32) cb->syncType == 0) {
             var_r25 = 0;
             for (var_r26=0;var_r26<10;var_r26++) {
-                if (!((WUDCB *)temp_r29_5)->stdDevs[var_r26].status) {
+                if (!cb->stdDevs[var_r26].status) {
                     WUD_DEBUGPrint((s32)(str+0x2CC),var_r26);
-                    var_r25=&((WUDCB *)temp_r29_5)->stdDevs[var_r26];
+                    var_r25=&cb->stdDevs[var_r26];
                     break;
                 }
             }
         } else {
-            var_r25 = ((WUDCB *)temp_r29_5)->smpListTail->devInfo;
+            var_r25 = cb->smpListTail->devInfo;
         }
         OSRestoreInterrupts(temp_r27);
         if (var_r25 == 0) {
@@ -1207,7 +1215,7 @@ static inline WUDDevInfo *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     if (lbl_804AA480.syncType == 0) {
         base=&lbl_804AA480;
         q = (u8 *)base; dev = 0;
-        for (n = 0; n < 10; q += sizeof(WUDDevInfo), n++) if (((WUDCB *)q)->stdDevs[0].status == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = (WUDDevInfo *)((u8 *)base + WUD_OFFSETOF(WUDCB, stdDevs) + n * sizeof(WUDDevInfo)); break; }
+        for (n = 0; n < 10; q += sizeof(WUDDevInfo), n++) if (((WUDCB *)q)->stdDevs[0].status == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = &base->stdDevs[n]; break; }
     } else { base=&lbl_804AA480; dev = base->smpListTail->devInfo; }
     OSRestoreInterrupts(level);
     return dev;
@@ -1375,7 +1383,7 @@ s32 __wudInitDevInfo(void) {
 #pragma pop
 
 M2C_UNK fn_802CF090(s32 arg0) {
-    lbl_805703B8 = arg0;
+    lbl_805703B8 = (WUDWbcSaveFile *)arg0;
     return arg0;
 }
 
@@ -1444,7 +1452,7 @@ u8 __wudGetDevInfoFromWiiFit(void) {
     u32 checksum;
     SCBtDeviceInfoArray *config; u8 *header;
     if(*(u8*)&lbl_805703C4)return 2;
-    if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic("WUD.c",0xA90,(char*)str+0x610);
+    if(!lbl_805703B8 || ((u32)lbl_805703B8&31))OSPanic("WUD.c",0xA90,(char*)str+0x610);
     switch(lbl_805703C0) {
     case 0:
         result=NANDInit();
@@ -1466,20 +1474,20 @@ u8 __wudGetDevInfoFromWiiFit(void) {
         break;
     case 3:
         lbl_805703C4=1;
-        NANDReadAsync(lbl_804AB280,(void*)lbl_805703B8,0x4B000,__wudNandResultCallback,lbl_804AB30C);
+        NANDReadAsync(lbl_804AB280,lbl_805703B8,sizeof(WUDWbcSaveFile),__wudNandResultCallback,lbl_804AB30C);
         break;
     case 4:
-        memcpy(&lbl_804AB1A0,(u8*)lbl_805703B8+0x4AF18,128);
-        memcpy(&stored,(u8*)lbl_805703B8+0x4AF98,4);
+        memcpy(&lbl_804AB1A0,&lbl_805703B8->rec,128);
+        memcpy(&stored,lbl_805703B8->rec.crc,4);
         WUD_DEBUGPrint((s32)(str+0x678),stored,stored);
-        lbl_805703BC=RestoreChecksumCF140((void*)lbl_805703B8,0x4AF18,0);
-        checksum=RestoreChecksumCF140((u8*)lbl_805703B8+0x4AF18,128,lbl_805703BC);
+        lbl_805703BC=RestoreChecksumCF140(lbl_805703B8->body,sizeof(lbl_805703B8->body),0);
+        checksum=RestoreChecksumCF140(&lbl_805703B8->rec,128,lbl_805703BC);
         WUD_DEBUGPrint((s32)(str+0x688),checksum,checksum);
         if(stored!=checksum){lbl_805703C0=5;WUD_DEBUGPrint((s32)(str+0x698));break;}
         if(memcmp(lbl_804AB1A0.devAddr,empty,6)==0){lbl_805703C0=5;WUD_DEBUGPrint((s32)(str+0x6B8));break;}
         if(memcmp((void*)OSGetAppGamename(),game,4)!=0 &&
            memcmp(lbl_804AB1A0.linkKey,empty,16)==0){lbl_805703C0=5;WUD_DEBUGPrint((s32)(str+0x6DC));break;}
-        memset((void*)lbl_805703B8,0,0x4B000);
+        memset(lbl_805703B8,0,sizeof(WUDWbcSaveFile));
         memset(&lbl_804AAD38.s,0,sizeof(SCBtDeviceInfoArray));
         SCGetBtDeviceInfoArray(&lbl_804AAD38.s);
         config=&lbl_804AAD38.s;
@@ -1697,7 +1705,7 @@ node=lbl_804AA480.stdListHead;
 address=lbl_804AAD38.s.regist[0].addr;name=(u8 *)&lbl_804AAD38.s.regist[0].info;
 while(node) {
 memcpy(address,node->devInfo->devAddr,6);
-memcpy(name,(u8 *)node->devInfo,0x40);
+memcpy(name,node->devInfo->devName,0x40);
 node=node->next; address+=0x46;name+=0x46;
 }
 inner=OSDisableInterrupts();count=lbl_804AA480.devNums;OSRestoreInterrupts(inner);
@@ -1710,7 +1718,7 @@ WUDDevInfoList *n;
 n=*(WUDDevInfoList**)((u8 *)&lbl_804AA480.smpListHead);
 addr=lbl_804AC3E0.s.info[0].bd_addr;nm=lbl_804AC3E0.s.info[0].bd_name;key=lbl_804AC3E0.s.info[0].link_key;
 while(n) {
-memcpy(addr,n->devInfo->devAddr,6);memcpy(nm,(u8 *)n->devInfo,0x40);memcpy(key,n->devInfo->linkKey,0x10);
+memcpy(addr,n->devInfo->devAddr,6);memcpy(nm,n->devInfo->devName,0x40);memcpy(key,n->devInfo->linkKey,0x10);
 n=n->next;addr+=0x56;nm+=0x56;key+=0x56;
 }
 inner=OSDisableInterrupts();num=lbl_804AA480.devSmpNums;OSRestoreInterrupts(inner);

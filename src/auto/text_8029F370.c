@@ -95,7 +95,7 @@ struct Timers {
     AlarmOwner entries[4];
 };
 
-u16 lbl_8048C208[16] = { 0 };
+s16 lbl_8048C208[16] = { 0 }; /* SeqPlayer's global variables */
 
 void InitSeqPlayer__Q44nw4r3snd6detail9SeqPlayerFv(void);
 
@@ -103,13 +103,13 @@ void InitSeqPlayer__Q44nw4r3snd6detail9SeqPlayerFv(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        ((s16 *) lbl_8048C208)[i] = -1;
+        lbl_8048C208[i] = -1;
     }
 }
 
 s32 Setup__Q44nw4r3snd6detail9SeqPlayerFPQ44nw4r3snd6detail17SeqTrackAllocatorUliPQ44nw4r3snd6detail14NoteOnCallback(SeqPlayer *arg0, struct SeqTrackAllocator *arg1, s32 arg2, s32 arg3, struct NoteOnCallback *arg4);
 
-u16 * GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(SeqPlayer *arg0, s32 arg1);
+s16 *GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(SeqPlayer *arg0, s32 arg1);
 
 void UpdateTick__Q44nw4r3snd6detail9SeqPlayerFi(SeqPlayer *arg0, s32 arg1);
 
@@ -424,9 +424,9 @@ void Pause__Q44nw4r3snd6detail9SeqPlayerFb(SeqPlayer *arg0, u8 arg1) {
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     arg0->mPauseFlag = arg1;
     for (i = 0; i < 0x10; i++) {
-        /* the player seen one track slot further on per track (the target's addressing) */
-        if (((SeqPlayer *)((u32)arg0 + i * 4))->mTracks[0] != 0) {
-            PauseAllChannel__Q44nw4r3snd6detail8SeqTrackFb(((SeqPlayer *)((u32)arg0 + i * 4))->mTracks[0], arg1);
+        SeqTrack *t = i > 15 ? NULL : arg0->mTracks[i];
+        if (t != 0) {
+            PauseAllChannel__Q44nw4r3snd6detail8SeqTrackFb(t, arg1);
         }
     }
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
@@ -499,12 +499,12 @@ extern "C" void InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv(s32 arg0, u3
  void *part2;
  void *p;
  SeqPlayer *walk;
- s32 offset;
+ s32 trackNo;
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  if(self->mActiveFlag) {
- for(offset=0;offset<64;offset+=4) {
- s32 address=arg0+offset;
- SeqTrack *entry=((SeqPlayer *)address)->mTracks[0];
+ for(trackNo=0;trackNo<16;trackNo++) {
+ SeqTrack *entry=self->mTracks[(u32)trackNo];
+
  if(entry && arg1<=(u32)entry->mParserTrackParam.baseAddr && (u32)entry->mParserTrackParam.baseAddr<=arg2) {
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
@@ -588,9 +588,9 @@ extern "C" s32 ParseNextTick__Q44nw4r3snd6detail9SeqPlayerFb(SeqPlayer *self, bo
 }
 #pragma pop
 
-u16 *GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(SeqPlayer *arg0, s32 arg1) {
+s16 *GetVariablePtr__Q44nw4r3snd6detail9SeqPlayerFi(SeqPlayer *arg0, s32 arg1) {
     if (arg1 < 0x10) {
-        return (u16 *) &arg0->mLocalVariable[arg1];
+        return (s16 *) &arg0->mLocalVariable[arg1];
     }
     if (arg1 < 0x20) {
         return &lbl_8048C208[arg1 - 0x10];

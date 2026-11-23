@@ -2,6 +2,14 @@
 #include "common.h"
 #include "cls/GnkTask.h"
 /* structs of this unit (struct conversion, hgen) */
+/* SlgFadeEntry: one fade layer: progress f0 at speed f4 from colour f8 to fC; f10 is the colour drawn */
+typedef struct SlgFadeEntry {
+    f32 f0;
+    f32 f4;
+    s32 f8;
+    u32 fC;
+    u32 f10;
+} SlgFadeEntry;
 /* SlgFade: vtable SlgFade_vtbl (auto/text_8019F928.c); ctor/dtor SlgFade_ctor; alloc size 0x84; base GnkTask */
 typedef struct SlgFade {
     s32 f0;
@@ -16,8 +24,7 @@ typedef struct SlgFade {
     void *f24;
     s32 f28;
     u8 p2C[0x8];
-    u8 f34[0x10];
-    u32 f44;
+    struct SlgFadeEntry f34[4]; /* the four fade layers (SlgFade_Start's arg1) */
 } SlgFade;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
@@ -25,9 +32,6 @@ typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_805709A0_f120 T_lbl_805709A0_f120;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
 typedef struct T_fn_8019F978_arg0 T_fn_8019F978_arg0;
-typedef struct T_fn_8019F990_p T_fn_8019F990_p;
-typedef struct T_fn_8019FB7C_e T_fn_8019FB7C_e;
-typedef struct T_fn_8019FC44_p T_fn_8019FC44_p;
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x28]; \
     s32 f28; \
@@ -44,7 +48,7 @@ struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
     u8 p0[0x42]; \
     u16 f42; \
     u8 p44[0x8]; \
-    u8 f4C;
+    s8 f4C;
 struct T_lbl_805709A0_f120 { T_lbl_805709A0_f120_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
@@ -54,34 +58,7 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
     u8 p0[0x18]; \
     s32 f18;
 struct T_fn_8019F978_arg0 { T_fn_8019F978_arg0_MEMBERS };
-#define T_fn_8019F990_p_MEMBERS \
-    f32 f0; \
-    u8 p4[0x4]; \
-    s32 f8; \
-    u32 fC; \
-    u32 f10;
-struct T_fn_8019F990_p { T_fn_8019F990_p_MEMBERS };
-#define T_fn_8019FB7C_e_MEMBERS \
-    f32 f0; \
-    f32 f4; \
-    u8 p8[0x4]; \
-    s32 fC; \
-    s32 f10;
-struct T_fn_8019FB7C_e { T_fn_8019FB7C_e_MEMBERS };
-#define T_fn_8019FC44_p_MEMBERS \
-    u8 p0[0x34]; \
-    f32 f34; \
-    f32 f38; \
-    s32 f3C; \
-    s32 f40; \
-    s32 f44;
-struct T_fn_8019FC44_p { T_fn_8019FC44_p_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_8019F928_0 T_8019F928_0;
-#define T_8019F928_0_MEMBERS \
-    u8 p0[0x4C]; \
-    s8 f4C;
-struct T_8019F928_0 { T_8019F928_0_MEMBERS };
 
 extern void *gSlgMain;
 
@@ -104,9 +81,9 @@ M2C_UNK HyEnv_PushMatrix(s32);
 M2C_UNK HyEnv_PopMatrix(s32);
 
 void SlgFade_Kill(T_fn_8019F978_arg0 *arg0);
-void SlgFade_Phase2Pre(void *arg0);
+void SlgFade_Phase2Pre(SlgFade *arg0);
 void SlgFade_Phase3Pre(SlgFade *p);
-void SlgFade_Phase4Pre(void *arg0);
+void SlgFade_Phase4Pre(SlgFade *arg0);
 void * SlgFade_dtor(void *arg0, s32 arg1);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -127,27 +104,27 @@ void *SlgFade_ctor(SlgFade *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
     void IzMemSet(void *, s32, s32);
 
-    extern s32 gSlgFade;
+    extern SlgFade *gSlgFade;
 
     GnkTask_ctor2(arg0, arg1);
     arg0->f10 = SlgFade_vtbl;
-    gSlgFade = (s32) arg0;
+    gSlgFade = arg0;
     IzMemSet(arg0->f34, 0, 0x50);
     return arg0;
 }
 
 void SlgFade_Kill(T_fn_8019F978_arg0 *arg0) {
-    extern s32 gSlgFade;
+    extern SlgFade *gSlgFade;
     gSlgFade = 0;
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-void SlgFade_Phase2Pre(void *arg0) {
+void SlgFade_Phase2Pre(SlgFade *arg0) {
     u32 IzColor_Lerp(f32, s32, u32);
-    T_fn_8019F990_p *p;
+    SlgFadeEntry *p;
     s32 i;
 
-    p = (T_fn_8019F990_p *)((u8 *) arg0 + 0x34);
+    p = arg0->f34;
     for (i = 0; i < 4; i++) {
         if (p->fC != p->f10) {
             p->f10 = IzColor_Lerp(p->f0, p->f8, p->fC);
@@ -202,7 +179,7 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
     HyEnv_CommitAttr((s32) ctx);
     (ctx->f120)->f42 = limit - 1;
   }
-  mode = ((T_8019F928_0 *)(ctx->f120))->f4C;
+  mode = (ctx->f120)->f4C;
   if (mode != 3)
   {
     HyEnv_CommitAttr((s32) ctx);
@@ -236,7 +213,7 @@ void SlgFade_Phase3Pre(SlgFade *p)
   z = -1.0f;
   for (i = 0; i < 4; i++, p = (SlgFade *)&p->f14)
   {
-    u32 color = p->f44;
+    u32 color = p->f34[0].f10;
     if (color >> 24)
     {
       DrawFade8019F9F4(color, i, z);
@@ -249,10 +226,10 @@ M2C_UNK GnkEnvSelect(M2C_UNK);
 
 /* ---- functions from auto/text_8019FB7C.c (same original file: merged) ---- */
 
-void SlgFade_Phase4Pre(void *arg0) {
+void SlgFade_Phase4Pre(SlgFade *arg0) {
     extern T_lbl_8056FFC8 *gSlgRoot;
 
-    T_fn_8019FB7C_e *e = (T_fn_8019FB7C_e *)((u8 *) arg0 + 0x34);
+    SlgFadeEntry *e = arg0->f34;
     s32 i;
     f32 v;
     f32 var_f3;
@@ -271,24 +248,24 @@ void SlgFade_Phase4Pre(void *arg0) {
 }
 
 void SlgFade_Start(s32 arg0, s32 arg1, f32 farg0) {
-    extern s32 gSlgFade;
+    extern SlgFade *gSlgFade;
 
-    T_fn_8019FC44_p *p;
+    SlgFadeEntry *p;
 
     if (gSlgFade != 0) {
-        p = (T_fn_8019FC44_p *)((u8 *) gSlgFade + arg1 * 0x14);
+        p = &gSlgFade->f34[arg1];
         if (farg0 <= 0.00100000005f) {
-            p->f34 = 1.0f;
-            p->f38 = 0.0f;
-            p->f3C = arg0;
-            p->f40 = arg0;
-            p->f44 = arg0;
+            p->f0 = 1.0f;
+            p->f4 = 0.0f;
+            p->f8 = arg0;
+            p->fC = arg0;
+            p->f10 = arg0;
             return;
         }
-        p->f34 = 0.0f;
-        p->f38 = 1.0f / farg0;
-        p->f3C = p->f44;
-        p->f40 = arg0;
+        p->f0 = 0.0f;
+        p->f4 = 1.0f / farg0;
+        p->f8 = p->f10;
+        p->fC = arg0;
     }
 }
 
@@ -305,4 +282,4 @@ void *SlgFade_dtor(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 gSlgFade = 0;
+SlgFade *gSlgFade = 0;

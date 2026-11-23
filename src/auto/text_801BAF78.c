@@ -3,6 +3,7 @@
 #include "cls/S801A54EC.h"
 #include "cls/SlgFreeCursorUnit.h"
 #include "cls/SlgUnit.h"
+#include "cls/Obj803E70C4.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_fn_80197728_801BAF78: first parameter of fn_80197728 */
 #define S_fn_80197728_801BAF78_MEMBERS \
@@ -408,7 +409,7 @@ void *SlgUnitState_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_801BB434(SlgFreeCursorUnit *arg0, void *arg1, T_fn_801BB434_arg2 *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6) {
+s32 fn_801BB434(SlgFreeCursorUnit *arg0, Obj803E70C4 *arg1, T_fn_801BB434_arg2 *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6) {
 void *fn_80060BCC(void*);void *fn_80060C78(void*,s32);void *CollQuery_Begin(void*,void*,void*,void*,s32);
 M2C_UNK CollSetTransform(void*,void*);M2C_UNK fn_80060A94(void*,void*);
 s32 fn_801C113C(void*);s32 SlgUnits_FindById(void*,s32);Ret801C8D28 SlgUnit_UpdateTransform(void*);
@@ -504,7 +505,7 @@ M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
     temp_f31 = 0.00999999978f;
 loop_4:
     CollSetTransform(arg1,&v218);
-    fn_80060A94((u8*)arg1 + 0x4C, &v218);
+    fn_80060A94(arg1->f4C, &v218);
     var_r4 = gSlgWork->f60;
     if (var_r4 != 0) {
         var_r4 += 0x104;
@@ -556,7 +557,7 @@ block_19:
         v218.z = v178.z;
         v218.w = v178.w;
         CollSetTransform(arg1,&v218);
-        fn_80060A94((u8*)arg1 + 0x4C, &v218);
+        fn_80060A94(arg1->f4C, &v218);
         var_r4_3 = gSlgWork->f60;
         if (var_r4_3 != 0) {
             var_r4_3 += 0x104;
@@ -584,7 +585,7 @@ block_19:
         v218.z = v148.z;
         v218.w = v148.w;
         CollSetTransform(arg1,&v218);
-        fn_80060A94((u8*)arg1 + 0x4C, &v218);
+        fn_80060A94(arg1->f4C, &v218);
         var_r4_4 = gSlgWork->f60;
         if (var_r4_4 != 0) {
             var_r4_4 += 0x104;
@@ -603,7 +604,7 @@ block_19:
             v218.z = v128.z;
             v218.w = v128.w;
             CollSetTransform(arg1,&v218);
-            fn_80060A94((u8*)arg1 + 0x4C, &v218);
+            fn_80060A94(arg1->f4C, &v218);
         } else {
             var_r30 = 1;
         }
@@ -658,7 +659,7 @@ if(IzPointLineDistance(&v1C8,&v268[0],0)<var_r29->f264)goto finish;
     }
 finish:
     CollSetTransform(arg1, arg3);
-    fn_80060A94((u8*)arg1 + 0x4C, arg3);
+    fn_80060A94(arg1->f4C, arg3);
     if (var_r30 == 0) {
         arg2->f8 = (f32) 0.0f;
         arg2->f4 = (f32) 0.0f;

@@ -45,7 +45,9 @@ typedef struct S8024C39C_temp_r4 { S8024C39C_temp_r4_MEMBERS } S8024C39C_temp_r4
 /* S8024C624_p2: pointer type inferred from use (tinf): fn_8024C624:info */
 #define S8024C624_p2_MEMBERS \
     u8 p0[0x10]; \
-    u8 f10[0xC]; \
+    s32 f10; \
+    s32 f14; \
+    u8 p18[0x4]; \
     s32 f1C; \
     s32 f20; \
     s32 f24; \
@@ -663,7 +665,7 @@ void fn_8024C624(s32 arg0, s32 arg1, S8024C624_p2 *info) {
             } while (var_r28 <= 0xEF);
             info->f28 = var_r29;
             info->f3C = (fn_80282BF8(temp_r3, &sp8) != 1) ? 0 : sp8;
-            fn_8024D19C(temp_r3, &sp2C, &sp28, (s32 *) (info->f10), (s32 *) ((u8 *)info + 0x14));
+            fn_8024D19C(temp_r3, &sp2C, &sp28, &info->f10, &info->f14);
             if (fn_80282C1C(temp_r3, &sp38) != 1) {
                 sp38 = 0;
             }

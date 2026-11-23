@@ -56,7 +56,9 @@ struct MrsClickLayerDebug_f34 { MrsClickLayerDebug_f34_MEMBERS };
     struct T_fn_80083740_b_fA8 *fA8;
 struct T_fn_80083740_b { T_fn_80083740_b_MEMBERS };
 #define T_fn_80083740_b_fA8_MEMBERS \
-    u8 p0[0xE8]; \
+    u8 p0[0x14]; \
+    u8 f14[0x30]; /* matrix */ \
+    u8 p44[0xA4]; \
     u32 fE8;
 struct T_fn_80083740_b_fA8 { T_fn_80083740_b_fA8_MEMBERS };
 #define T_fn_80083914_p_MEMBERS \
@@ -71,7 +73,7 @@ struct T_fn_80083914_p { T_fn_80083914_p_MEMBERS };
 struct T_fn_80083914_found { T_fn_80083914_found_MEMBERS };
 #define T_fn_80083A9C_obj_MEMBERS \
     u8 p0[0xA8]; \
-    void *fA8;
+    struct T_fn_80083740_b_fA8 *fA8;
 struct T_fn_80083A9C_obj { T_fn_80083A9C_obj_MEMBERS };
 typedef struct T_fn_80083A9C_current {
     u8 p0[0xA4];
@@ -494,7 +496,7 @@ f32 mat[12];
 union { f32 f[4]; u32 u[4]; } v;
 void **p=arg2;
 T_fn_80083A9C_obj *obj;
-void *q;
+T_fn_80083740_b_fA8 *q;
 T_fn_80083A9C_current *current;
 T80083914_arg2 *offset;
 s32 result;
@@ -506,7 +508,7 @@ if(!obj) return 0x3F;
 v.u[0]=0;v.u[1]=0;v.u[2]=0;v.u[3]=0;
 v.f[0]=(f32)arg0;v.f[1]=(f32)arg1;
 q=obj->fA8;
-if(q) {IzMtx_Inverse(mat,(char*)q+0x14);IzMtx_MultVec(&v,mat,&v);}
+if(q) {IzMtx_Inverse(mat,q->f14);IzMtx_MultVec(&v,mat,&v);}
 current=(T_fn_80083A9C_current *)(*p);
 offset=current->fA4;
 offset=offset->fC8;

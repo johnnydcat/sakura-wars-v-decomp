@@ -30,7 +30,8 @@ typedef struct Obj80405540_f9C { Obj80405540_f9C_MEMBERS } Obj80405540_f9C;
 #define Obj80405540_f80_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
-    u8 p8[0x10]; \
+    u8 f8[0xC]; /* position */ \
+    u8 p14[0x4]; \
     s32 f18;
 typedef struct Obj80405540_f80 { Obj80405540_f80_MEMBERS } Obj80405540_f80;
 /* S_Actor_SubResource_8018D934: first parameter of Actor_SubResource */
@@ -52,8 +53,8 @@ typedef struct ActionState8EA3C {
     u32 f74;
     void *f78;
     void *f7C;
-    u8 *f80;
-    u8 *f84;
+    struct Obj80405540_f80 *f80;
+    struct Obj80405540_f80 *f84;
     s32 f88;
     s32 f8C;
     s32 f90;
@@ -77,7 +78,9 @@ typedef struct ActionState8EA3C {
     u8 pA8[0x8]; \
     u32 fB0; \
     u32 fB4; \
-    u8 pB8[0x164]; \
+    u8 pB8[0x98]; \
+    u8 f150[0x34]; \
+    u8 p184[0x98]; \
     struct GnuMdlInfo *f21C; \
     u8 p220[0x24C]; \
     S8018DC50_p *f46C;
@@ -138,9 +141,11 @@ typedef struct T_lbl_8056FFC8 {
     u8 p60[0x4];
     struct V_fn_8018DF0C_lbl_8056FFC8__f64 *f64;
 } T_lbl_8056FFC8;
+/* T_lbl_8056FFBC_f68_f238: the unit parameter block (S801A67E0_f238); SlgUnitStateAtkSpecial.f9C points at its 0x348 block */
+typedef struct T_lbl_8056FFBC_f68_f238 { u8 p0[0x348]; Obj80405540_f9C f348; } T_lbl_8056FFBC_f68_f238;
 #define T_lbl_8056FFBC_f68_MEMBERS \
     u8 p0[0x238]; \
-    void *f238;
+    T_lbl_8056FFBC_f68_f238 *f238;
 struct T_lbl_8056FFBC_f68 { T_lbl_8056FFBC_f68_MEMBERS };
 #define T_lbl_8056FFC8_f5C_MEMBERS \
     u8 p0[0x18]; \
@@ -353,7 +358,7 @@ arg0->f78 = 0;
 arg0->f7C = 0;
 arg0->f80 = 0;
 arg0->f84 = 0;
-arg0->f9C=(u8*)gSlgWork->f68->f238+0x348;
+arg0->f9C=&gSlgWork->f68->f238->f348;
 arg0->fA0=gSlgWork->f50->fB4;
 arg0->f64=0.0f;
 arg0->f88=-1;
@@ -876,12 +881,12 @@ void fn_8018EA3C(ActionState8EA3C *arg0) {
  id=group->f46C?group->f46C->f94:group->f94;
  count=arg0->f6C;
  entry=table;
- for(i=0;i<count;entry++,i++){if(id==entry->f0){obj->f80=(u8 *)table+i*28;break;}}
+ for(i=0;i<count;entry++,i++){if(id==entry->f0){obj->f80=&table[i];break;}}
  }
  table2=arg0->f70;
  if(table2){
  count2=arg0->f74;entry2=table2;id2=group->f94;
- for(j=0;j<count2;entry2++,j++){if(id2==entry2->f0){obj->f84=(u8 *)table2+j*28;break;}}
+ for(j=0;j<count2;entry2++,j++){if(id2==entry2->f0){obj->f84=&table2[j];break;}}
  }
  }else{
  if(arg0->f78)(obj)->f80=arg0->f78;
@@ -983,8 +988,7 @@ void fn_8018EE94(SlgUnitStateAtkSpecial *arg0) {
             } else {
                 IzMtx_Copy(&arg0->f4C->f150, (s32) src);
             }
-            Obj80405540_f80 *vObj80405540_f80 = (Obj80405540_f80 *)arg0->f80;
-            if (arg0->f80 == NULL || vObj80405540_f80->f4 != 0) {
+            if (arg0->f80 == NULL || p->f80->f4 != 0) {
                 u8 *m = obj->f238;
                 ((void (*)(void *, void *, void *))IzVec_Add)(&a, m + 0x2B8, m + 0x2C8);
                 b = a;
@@ -993,9 +997,8 @@ void fn_8018EE94(SlgUnitStateAtkSpecial *arg0) {
                 IzMtx_CopyTranslate(&arg0->f4C->f150, &arg0->f4C->f150, &d);
             }
             if (arg0->f80 != NULL) {
-                IzMtx_CopyTranslate((u8 *)arg0->f4C + 0x150, (u8 *)arg0->f4C + 0x150, p->f80 + 8);
-                Obj80405540_f80 *vObj80405540_f803 = (Obj80405540_f80 *)arg0->f80;
-                IzMtx_CopyRotY((s32)(arg0->f4C->f150), (s32)(arg0->f4C->f150), vObj80405540_f803->f18);
+                IzMtx_CopyTranslate(&arg0->f4C->f150, &arg0->f4C->f150, p->f80->f8);
+                IzMtx_CopyRotY((s32)(arg0->f4C->f150), (s32)(arg0->f4C->f150), p->f80->f18);
                 fn_801C8F18(arg0->f4C);
             }
         }
@@ -1032,7 +1035,10 @@ void fn_8018F1B4(ActionState8EA3C *arg0) {
 typedef struct { s32 v[4]; } Q4;
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 typedef struct V_fn_8018F1C8_r28 {
-    u8 p0[0x184];
+    u8 p0[0x94];
+    s32 f94;
+    u8 p98[0xB8];
+    u8 f150[0x34];
     union { s32 i; void * p; } f184;
     u8 p188[0xB0];
     u8 * f238;
@@ -1091,18 +1097,17 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
         r31 = (S8018DC50_p *)r28->f46C;
         if (r31 != 0) {
             SlgUnit_UpdateTransform(r31);
-            src = ((u8 *)r31) + 0x150;
+            src = r31->f150;
         } else {
             SlgUnit_UpdateTransform(r28);
-            src = (u8 *)r28 + 0x150;
+            src = r28->f150;
         }
         if (r28->f184.i != 0) {
             IzMtx_Concat((s32)&arg0->f4C->f150, (s32)src, r28->f184.p);
         } else {
             IzMtx_Copy(&arg0->f4C->f150, (s32)src);
         }
-        Obj80405540_f80 *vObj80405540_f802 = (Obj80405540_f80 *)arg0->f84;
-        if (arg0->f84 == 0 || vObj80405540_f802->f4 != 0) {
+        if (arg0->f84 == 0 || q->f84->f4 != 0) {
             m = r28->f238;
             ((void (*)(void *, void *, void *))IzVec_Add)(&a, m + 0x2B8, m + 0x2C8);
             b = a;
@@ -1111,9 +1116,8 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
             IzMtx_CopyTranslate(&arg0->f4C->f150, &arg0->f4C->f150, &d);
         }
         if (arg0->f84 != 0) {
-            IzMtx_CopyTranslate(&arg0->f4C->f150, &arg0->f4C->f150, q->f84 + 8);
-            Obj80405540_f80 *vObj80405540_f804 = (Obj80405540_f80 *)arg0->f84;
-            IzMtx_CopyRotY((s32)&arg0->f4C->f150, (s32)&arg0->f4C->f150, vObj80405540_f804->f18);
+            IzMtx_CopyTranslate(&arg0->f4C->f150, &arg0->f4C->f150, q->f84->f8);
+            IzMtx_CopyRotY((s32)&arg0->f4C->f150, (s32)&arg0->f4C->f150, q->f84->f18);
             fn_801C8F18(arg0->f4C);
         }
         arg0->f4C->fA4 &= 0xFDFFFFFF;
@@ -1123,8 +1127,8 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
         r31 = r3->f46C;
         r28 = (V_fn_8018F1C8_r28 *)(gSlgWork->fBB4);
         r31 = (S8018DC50_p *)(r31 != 0 ? ((u8 *)r31) : (u8 *)r3);
-        if (!(cond = (u32)__cntlzw(SlgGetCharCategory(((S801C0370 *)r28)->f94) - 3) >> 5) ||
-            (((S801C0370 *)r28)->f94 >= 0x7D0 && ((S801C0370 *)r28)->f94 < 0x7DA)) {
+        if (!(cond = (u32)__cntlzw(SlgGetCharCategory(r28->f94) - 3) >> 5) ||
+            (r28->f94 >= 0x7D0 && r28->f94 < 0x7DA)) {
             r30 = (u8 *)SlgUnit_CreateAbkFromDesc(arg0->f4C, Actor_SubResource((S_Actor_SubResource_8018D934 *)(arg0->f4C), 0x21), 0x21, 1);
             r3 = (V_fn_8018F1C8_r3 *)arg0->f4C;
             if (r3->f21C == 0) {

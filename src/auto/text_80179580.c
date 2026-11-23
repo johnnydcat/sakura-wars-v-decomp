@@ -3,6 +3,7 @@
 #include "cls/Variant.h"
 #include "cls/GameGlobals.h"
 #include "cls/S8019C7D0.h"
+#include "cls/SlgWorkRef.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S_SetColor3_80179C40_80179580: first parameter of SetColor3_80179C40 */
 #define S_SetColor3_80179C40_80179580_MEMBERS \
@@ -574,12 +575,15 @@ void *SlgEventScrInstCamSet_GetCmdTable(void) {
     return ((u8 *)SlgEventScrCamCmdTable);
 }
 
+/* SlgEventScrInstCamSet: its own vtable, then the SlgMsgNode base (vtable SlgEventScrInstCamSet_vtbl + 5) */
+typedef struct SlgEventScrInstCamSet { void *f0; SlgMsgNode f4; } SlgEventScrInstCamSet;
 void *SlgEventScrInstCamSet_dtor(void *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
+    SlgEventScrInstCamSet *self = arg0;
 
     if (arg0 != NULL) {
-        SlgMsgNode_dtor((char *)arg0 + 4, 0);
+        SlgMsgNode_dtor(&self->f4, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
         }

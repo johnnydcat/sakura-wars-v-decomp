@@ -7,7 +7,6 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* view structs (m2: per-function views of raw-offset accesses) */
-typedef struct Vfn_8002C738_0 { u8 p0[0x30]; f32 f30; } Vfn_8002C738_0;
 /* AbkAction353: vtable AbkAction353_vtbl (auto/text_8002C5A8.cpp); ctor/dtor AbkAction353_ctor; alloc size 0x40 */
 #define Obj803E5620_MEMBERS \
     s32 f0; \
@@ -19,8 +18,7 @@ typedef struct Vfn_8002C738_0 { u8 p0[0x30]; f32 f30; } Vfn_8002C738_0;
     u8 p24[0x4]; \
     struct Obj803E5620_f28 *f28; \
     u8 p2C[0x4]; \
-    f32 f30; \
-    f32 f34; \
+    union { struct { f32 f30; f32 f34; }; f32 param[2]; /* AbkAction353_AddParam */ }; \
     f32 f38; \
     f32 f3C;
 typedef struct AbkAction353 { Obj803E5620_MEMBERS } AbkAction353;
@@ -170,10 +168,9 @@ if ((arg0->f0&0x40000000) || (idx=arg0->f28->f4C) < 0) return;
 HyLight_SetRange(fn_8002246C(arg0->f20->f64,idx),arg0->f38,arg0->f3C);
 }
 
-void AbkAction353_AddParam(void *arg0, u32 arg1, f32 farg0) {
+void AbkAction353_AddParam(AbkAction353 *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 2U) {
-        Vfn_8002C738_0 *vVfn_8002C738_0 = (Vfn_8002C738_0 *)((s8 *) arg0 + arg1 * 4);
-        vVfn_8002C738_0->f30 += farg0;
+        arg0->param[arg1] += farg0;
     }
 }
 

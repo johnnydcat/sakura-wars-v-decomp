@@ -639,7 +639,7 @@ s32 AbkData_SelectScene(AbkData *arg0, u32 arg1) {
     if (arg1 < temp_r6->f24) {
         arg0->f14 = 0;
         arg0->f18 = 0;
-        arg0->f10 = (Obj803E5148_f10 *)(((s32 *)temp_r6->f28)[arg1]);
+        arg0->f10 = (Obj803E5148_f10 *)temp_r6->f28[arg1];
         return 1;
     }
     return 0;

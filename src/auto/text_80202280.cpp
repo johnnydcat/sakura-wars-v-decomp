@@ -103,6 +103,19 @@ typedef struct S_Menu_Repeat_80202280 { S_Menu_Repeat_80202280_MEMBERS } S_Menu_
     struct MrsMesLog *f117C; \
     s32 f1180;
 typedef struct Obj8040A4B8 { Obj8040A4B8_MEMBERS } Obj8040A4B8;
+/* AdvLogWinSlot: AdvLogWin.fA4[i] (Obj8040A478_rec) with the y position at 0x1C */
+typedef struct AdvLogWinSlot {
+    struct T80203544_arg1 *f0;
+    struct T_80202280_17 *f4;
+    struct T_80202280_17 *f8;
+    T80203324_p *fC;
+    T80203324_p *f10;
+    T80203324_p *f14;
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+    s32 f24;
+} AdvLogWinSlot;
 /* Obj8040A4C4: vtable lbl_8040A4C4 (auto/text_80202280.c) */
 typedef struct Obj8040A4C4 {
     u8 p0[0x4];
@@ -114,21 +127,28 @@ typedef struct Obj8040A4C4 {
     struct T_80202280_15 *f98;
     s32 f9C;
     u8 fA0[0x4];
-    u8 fA4[0x4];
-    struct T_80202280_17 *fA8;
-    struct T_80202280_17 *fAC;
-    T80203324_p *fB0;
-    T80203324_p *fB4;
-    T80203324_p *fB8;
-    u8 pBC[0x4];
-    f32 fC0;
-    u8 pC4[0x2C];
-    u8 fF0[0x7C];
-    T_AdvLogWin_State3_item *f16C;
-    u8 p170[0x18];
-    f32 f188;
-    u8 p18C[0x1E4];
-    u8 f370[0xDC0];
+    union {
+        struct { /* slot 0 (and slot 5's f0 / f1C) seen flat */
+            u8 fA4[0x4];
+            struct T_80202280_17 *fA8;
+            struct T_80202280_17 *fAC;
+            T80203324_p *fB0;
+            T80203324_p *fB4;
+            T80203324_p *fB8;
+            u8 pBC[0x4];
+            f32 fC0;
+            u8 pC4[0x2C];
+            u8 fF0[0x7C];
+            T_AdvLogWin_State3_item *f16C;
+            u8 p170[0x18];
+            f32 f188;
+            u8 p18C[0xD0];
+        };
+        AdvLogWinSlot slot[11]; /* = AdvLogWin.fA4 */
+    };
+    u8 f25C[0x114];
+    GnuTextBuf f370[11];
+    GnuTextBuf fA50[11];
     f32 f1130;
     f32 f1134;
     s32 f1138;
@@ -162,7 +182,6 @@ typedef struct Obj8040A478_f98_f38 Obj8040A478_f98_f38;
 typedef struct T_RcStr_Release_str T_RcStr_Release_str;
 typedef struct T_AdvLogWin_SetLine_slot_f0 T_AdvLogWin_SetLine_slot_f0;
 typedef struct T_fn_802030EC_p T_fn_802030EC_p;
-typedef struct T_fn_80203324_row T_fn_80203324_row;
 typedef struct T_AdvLogWin_SaveHsl_cursor T_AdvLogWin_SaveHsl_cursor;
 typedef struct T_80202280_13 T_80202280_13;
 typedef struct T_80202280_14 T_80202280_14;
@@ -173,7 +192,8 @@ typedef struct T_80202280_17 T_80202280_17;
 struct Obj8040A478_f98_f38 { Obj8040A478_f98_f38_MEMBERS };
 #define T_RcStr_Release_str_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    s8 fC[4]; /* the characters */
 struct T_RcStr_Release_str { T_RcStr_Release_str_MEMBERS };
 typedef Obj8040A478_rec T_AdvLogWin_SetLine_pp;
 #define T_AdvLogWin_SetLine_slot_f0_MEMBERS \
@@ -187,15 +207,6 @@ struct T_AdvLogWin_SetLine_slot_f0 { T_AdvLogWin_SetLine_slot_f0_MEMBERS };
     u8 p0[0x2]; \
     s16 f2;
 struct T_fn_802030EC_p { T_fn_802030EC_p_MEMBERS };
-#define T_fn_80203324_row_MEMBERS \
-    u8 p0[0x28]; \
-    u8 f28[0x70]; \
-    f32 f98; \
-    u8 p9C[0x24]; \
-    f32 fC0; \
-    u8 pC4[0x24]; \
-    f32 fE8;
-struct T_fn_80203324_row { T_fn_80203324_row_MEMBERS };
 #define T_AdvLogWin_SaveHsl_cursor_MEMBERS \
     u8 p0[0x4]; \
     u8 f4[0x1154]; \
@@ -259,38 +270,38 @@ void *AdvLogWin_CommandTable[0x19] = { (void *)0x00000001, (void *)"start", (voi
 
 M2C_UNK IzFree(void *, s32);
 s32 strlen(s8 *);
-void *IzStringRep_Create(void *, s8 *, s32, s32);
+T_RcStr_Release_str *IzStringRep_Create(void *, s8 *, s32, s32);
 
-static inline void RcStr_Release(void **pstr) {
-    T_RcStr_Release_str *str = (T_RcStr_Release_str *)(*pstr);
+static inline void RcStr_Release(T_RcStr_Release_str **pstr) {
+    T_RcStr_Release_str *str = *pstr;
     if (str != NULL && --str->f8 == 0) {
         IzFree(str, 0);
     }
 }
 
-static inline void RcStr_Set(void **pstr, s8 *s) {
+static inline void RcStr_Set(T_RcStr_Release_str **pstr, s8 *s) {
     s32 len;
     if (s != NULL && *s != 0) {
-        void *r;
+        T_RcStr_Release_str *r;
         len = strlen(s);
         if (s == NULL || len <= 0) {
-            r = NULL;
+            r = 0;
         } else {
             r = IzStringRep_Create(pstr, s, len, 0);
         }
         *pstr = r;
     } else {
-        *pstr = NULL;
+        *pstr = 0;
     }
 }
 
-static inline void RcStr_Assign(void **pstr, s8 *s) {
+static inline void RcStr_Assign(T_RcStr_Release_str **pstr, s8 *s) {
     RcStr_Release(pstr);
     RcStr_Set(pstr, s);
 }
 
-static inline void RcStr_InitFlag(void **pstr, s8 *s) {
-    void *r;
+static inline void RcStr_InitFlag(T_RcStr_Release_str **pstr, s8 *s) {
+    T_RcStr_Release_str *r;
     s32 len;
     u32 flag;
 
@@ -301,12 +312,12 @@ static inline void RcStr_InitFlag(void **pstr, s8 *s) {
     if (flag != 0) {
         len = strlen(s);
         if (s == NULL || len <= 0) {
-            r = NULL;
+            r = 0;
         } else {
             r = IzStringRep_Create(pstr, s, len, 0);
         }
     } else {
-        r = NULL;
+        r = 0;
     }
     *pstr = r;
 }
@@ -358,6 +369,8 @@ void *AdvLogWin_dtor(AdvLogWin *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma opt_unroll_loops off /* the slot loop stays rolled (bdnz) in the original */
 void AdvLogWin_Init(Obj8040A4B8 *arg0) {
     s32 i;
 
@@ -369,13 +382,15 @@ void AdvLogWin_Init(Obj8040A4B8 *arg0) {
     arg0->f1140 = 0;
     arg0->f114C = -1;
     for (i = 0; i < 0xB; i++) {
-        M2C_FIELD((u8 *) arg0 + i * 0x28, GnuTextBuf **, 0xA8) = arg0->f370 + i;
-        M2C_FIELD((u8 *) arg0 + i * 0x28, GnuTextBuf **, 0xAC) = (GnuTextBuf *) ((u8 *) arg0 + 0xA50) + i; /* fA4[i].f8 = &fA50[i]: the member forms compile differently */
-        M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB0) = 0;
-        M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB4) = 0;
-        M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB8) = 0;
+        arg0->fA4[i].f4 = &arg0->f370[i];
+        arg0->fA4[i].f8 = &arg0->fA50[i];
+        arg0->fA4[i].fC = 0;
+        arg0->fA4[i].f10 = 0;
+        arg0->fA4[i].f14 = 0;
     }
+
 }
+#pragma pop
 
 typedef struct V_AdvLogWin_Release_arg0 {
     u8 p0[0x94];
@@ -549,12 +564,12 @@ void AdvLogWin_StopVoice(Obj8040A4C4 *arg0) {
 }
 
 s32 fn_802027D4(Obj8040A4C4 *arg0, s32 arg1) {
-    void *MrsMesLog_GetEntry(s32, s32);
+    T_fn_802030EC_p *MrsMesLog_GetEntry(s32, s32);
 
     if (MrsMesLog_GetEntry(arg0->f117C, arg1) == NULL) {
         return 0;
     }
-    return ((T_fn_802030EC_p *)(MrsMesLog_GetEntry(arg0->f117C, arg1)))->f2 == 0;
+    return MrsMesLog_GetEntry(arg0->f117C, arg1)->f2 == 0;
 }
 
 void fn_80202838(Obj8040A4B8 *arg0) {
@@ -609,7 +624,7 @@ void AdvLogWin_UpdateLines(s32 arg0) {
 void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     void GnuTextBuf_Clear(void *);
     s32 MrsMesLog_GetCount(s32);
-    void *MrsMesLog_GetEntry(s32, s32);
+    T_fn_802030EC_p *MrsMesLog_GetEntry(s32, s32);
     s8 *MrsMesLog_GetString(s32, s32);
     void GnuTextBuf_SetText(void *, s32, s32);
     void GnuTextGtpaPrint(void *, s32, s32);
@@ -628,14 +643,14 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     
     extern const struct Pool_lbl_803C9200 lbl_803C9200;
     extern s8 *gIzEmptyString;
-    void *str;
+    T_RcStr_Release_str *str;
     u8 sp20[4];
-    void *t1C;
-    void *t18;
-    void *t14;
-    void *t10;
-    void *tC;
-    void *t8;
+    T_RcStr_Release_str *t1C;
+    T_RcStr_Release_str *t18;
+    T_RcStr_Release_str *t14;
+    T_RcStr_Release_str *t10;
+    T_RcStr_Release_str *tC;
+    T_RcStr_Release_str *t8;
     T_AdvLogWin_SetLine_pp *slot;
     void **pp;
     s32 i;
@@ -691,7 +706,7 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
         break;
     }
     GnuTextBuf_Clear(slot->f8);
-    str = NULL;
+    str = 0;
     if (slot->f0_1->f8 == 0) {
         s = MrsMesLog_GetString(arg0->f117C, slot->f0_1->fC);
         if (s != NULL) {
@@ -705,17 +720,18 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
         ScrBinRef_Set(sp20, slot->f0_1->f8);
         RcStr_InitFlag(&t1C, ScrBinRef_GetString(sp20, slot->f0_1->fC));
         MrsMesExpandTextPlain(&t18, &t1C, 0);
-        RcStr_Assign(&str, t18 != NULL ? (s8 *)t18 + 0xC : gIzEmptyString);
+        RcStr_Assign(&str, t18 != NULL ? t18->fC : gIzEmptyString);
         RcStr_Release(&t18);
         RcStr_Release(&t1C);
     }
     if (slot->f0_1->f2 == 1) {
-        RcStr_InitFlag(&t14, ((s8 *)&lbl_803C9200 + 0x2D));
+        s = (s8 *)lbl_803C9200.s2D; RcStr_InitFlag(&t14, s);
         IzString_Concat(&t10, &t14, &str);
-        RcStr_InitFlag(&tC, ((s8 *)&lbl_803C9200 + 0x32));
+        s = (s8 *)lbl_803C9200.s32; RcStr_InitFlag(&tC, s);
+
         IzString_Concat(&t8, &t10, &tC);
         RcStr_Release(&str);
-        q = (T_RcStr_Release_str *)t8;
+        q = t8;
         if (q != NULL) {
             q->f8++;
         }
@@ -725,7 +741,7 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
         RcStr_Release(&t10);
         RcStr_Release(&t14);
     }
-    GnuTextBuf_Print(slot->f8, str != NULL ? (s8 *)str + 0xC : gIzEmptyString);
+    GnuTextBuf_Print(slot->f8, str != NULL ? str->fC : gIzEmptyString);
     slot->f18 = GnuTextBuf_GetTextHeight(slot->f8);
     slot->f24 = 0;
     RcStr_Release(&str);
@@ -816,74 +832,54 @@ arg1->f24=0;
 }
 }
 
+#pragma global_optimizer reset
 void fn_80203324(s32 arg0) {
     f32 fn_80203464(Obj8040A4C4 *,s32,s32);
-    T_fn_80203324_row *row;
     s32 i;
     Obj8040A4C4 *base =(Obj8040A4C4 *)arg0;
     T80203324_p *p;
     f32 delta;
     base->f188=228.0f;
-    row=(T_fn_80203324_row *)(base->fA0);
     for(i=4;i>=0;i--) {
         delta=fn_80203464(base,i,i+1);
-        row->fC0=row->fE8-delta;
-        row = (T_fn_80203324_row *)((u8 *)row - 0x28);
+        base->slot[i].f1C=base->slot[i+1].f1C-delta;
     }
-    row=(T_fn_80203324_row *)(base->fF0);
     for(i=6;i<11;i++) {
         delta=fn_80203464(base,i-1,i);
-        row->fC0=row->f98+delta;
-        row = (T_fn_80203324_row *)(row->f28);
+        { f32 prev=base->slot[i-1].f1C; base->slot[i].f1C=prev+delta; }
     }
-    for(i=0;i<11;i++,base = (Obj8040A4C4 *)(base->f28)) {
-        base->fA8->f28=base->fC0;
-        base->fAC->f28=base->fC0;
-        p=base->fB0;
+    for(i=0;i<11;i++) {
+        base->slot[i].f4->f28=base->slot[i].f1C;
+        base->slot[i].f8->f28=base->slot[i].f1C;
+        p=base->slot[i].fC;
         if(p) {
-            p->fA0=base->fC0-228.0f;
+            p->fA0=base->slot[i].f1C-228.0f;
             p->fF0|=0x80000000;
         }
-        p=base->fB8;
+        p=base->slot[i].f14;
         if(p) {
-            p->fA0=13.0f+base->fC0;
+            p->fA0=13.0f+base->slot[i].f1C;
             p->fF0|=0x80000000;
         }
-        p=base->fB4;
+        p=base->slot[i].f10;
         if(p) {
-            p->fA0=13.0f+base->fC0;
+            p->fA0=13.0f+base->slot[i].f1C;
             p->fF0|=0x80000000;
         }
     }
 }
-
-#pragma global_optimizer reset
 f32 fn_80203544(Obj8040A4C4 *arg0, T80203544_arg1 *arg1, T80203544_arg1 *arg2);
-typedef struct V_fn_80203464_arg0_i_0x28 {
-    u8 p0[0x7C];
-    T80203544_arg1 *f7C;
-    u8 p80[0x14];
-    f32 f94;
-    u8 p98[0xC];
-    T80203544_arg1 *fA4;
-    u8 pA8[0x14];
-    f32 fBC;
-    u8 pC0[0xC];
-    T80203544_arg1 *fCC;
-} V_fn_80203464_arg0_i_0x28;
 f32 fn_80203464(Obj8040A4C4 *arg0, s32 arg1, s32 arg2) {
     s32 i;
     f32 sum = 0.0f;
 
     if (arg1 < arg2) {
         for (i = arg1; i < arg2; i++) {
-            V_fn_80203464_arg0_i_0x28 *vV_fn_80203464_arg0_i_0x28 = (V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28);
-            sum += vV_fn_80203464_arg0_i_0x28->fBC + fn_80203544(arg0, vV_fn_80203464_arg0_i_0x28->fA4, vV_fn_80203464_arg0_i_0x28->fCC);
+            sum += arg0->slot[i].f18 + fn_80203544(arg0, arg0->slot[i].f0, arg0->slot[i + 1].f0);
         }
     } else {
         for (i = arg1; i > arg2; i--) {
-            V_fn_80203464_arg0_i_0x28 *vV_fn_80203464_arg0_i_0x282 = (V_fn_80203464_arg0_i_0x28 *)((u8 *)arg0 + i * 0x28);
-            sum -= vV_fn_80203464_arg0_i_0x282->f94 + fn_80203544(arg0, vV_fn_80203464_arg0_i_0x282->f7C, vV_fn_80203464_arg0_i_0x282->fA4);
+            sum -= arg0->slot[i - 1].f18 + fn_80203544(arg0, arg0->slot[i - 1].f0, arg0->slot[i].f0);
         }
     }
     return sum;
@@ -1037,7 +1033,7 @@ void AdvLogWin_SaveHsl(void *arg0, void *arg1, s8 *arg2) {
     typedef struct SlotOwner { u8 pad[0x1158]; Slot slots[6]; s32 count; } SlotOwner;
     SlotOwner *arg0_s = (SlotOwner *)arg0;
     Event0396C *IzHslElement_AddChild(void *);
-    void *IzStringRep_Create(void *, s8 *, s32, s32);
+    T_RcStr_Release_str *IzStringRep_Create(void *, s8 *, s32, s32);
     s32 strlen(s8 *);
     M2C_UNK IzFree(void *, s32);
     u16 v;
@@ -1061,7 +1057,7 @@ void AdvLogWin_SaveHsl(void *arg0, void *arg1, s8 *arg2) {
             if (arg2 == NULL || len <= 0) {
                 str = 0;
             } else {
-                str = (T_RcStr_Release_str *)IzStringRep_Create(&p->str, arg2, len, 0);
+                str = IzStringRep_Create(&p->str, arg2, len, 0);
             }
             p->str = str;
         } else {
@@ -1177,12 +1173,10 @@ void AdvLogWin_State1(Obj8040A4C4 *arg0) {
 typedef struct V_AdvLogWin_State2_arg0 {
     u8 p0[0x38];
     Pair * f38;
+    u8 p3C[0x111C];
+    struct { s16 f0; s16 f2; } f1158[6]; /* (lo, hi) pairs read from the HSL list, f1170 of them */
+    s32 f1170;
 } V_AdvLogWin_State2_arg0;
-typedef struct V_AdvLogWin_State2_arg0_arg0_f1170_4 {
-    u8 p0[0x1158];
-    s16 f1158;
-    s16 f115A;
-} V_AdvLogWin_State2_arg0_arg0_f1170_4;
 void AdvLogWin_State2(Obj8040A4D0 *arg0) {
     V_AdvLogWin_State2_arg0 *self = (V_AdvLogWin_State2_arg0 *)arg0;
 u64 IzHslNode_GetChild(Pair *,s32); u64 IzHslNode_GetValue(Word *); u64 IzHslNode_GetNext(Word *); s32 IzHslNode_GetKind(Word *);
@@ -1193,12 +1187,10 @@ t1.v=IzHslNode_GetChild(&src,0);x=t1;
 arg0->f1170=0;
 while(IzHslNode_GetKind(&x)!=0xC0){
 t2.v=IzHslNode_GetValue(&x);
-V_AdvLogWin_State2_arg0_arg0_f1170_4 *vV_fn_80203F10_arg0_arg0_f1170_4 = (V_AdvLogWin_State2_arg0_arg0_f1170_4 *)((char *)arg0+arg0->f1170*4);
-vV_fn_80203F10_arg0_arg0_f1170_4->f1158=t2.i.lo;
+self->f1158[arg0->f1170].f0=t2.i.lo;
 t3.v=IzHslNode_GetNext(&x);x=t3;
 t4.v=IzHslNode_GetValue(&x);
-V_AdvLogWin_State2_arg0_arg0_f1170_4 *vV_fn_80203F10_arg0_arg0_f1170_42 = (V_AdvLogWin_State2_arg0_arg0_f1170_4 *)((char *)arg0+arg0->f1170*4);
-vV_fn_80203F10_arg0_arg0_f1170_42->f115A=t4.i.lo;
+self->f1158[arg0->f1170].f2=t4.i.lo;
 t5.v=IzHslNode_GetNext(&x);x=t5;
 arg0->f1170++;
 }
@@ -1542,8 +1534,8 @@ confirm:
     case 30:
         arg0->f58=22;
         for(i=0;i<11;i++){
-            GnuTextBuf_Clear(arg0->f370+i*0xa0);
-            GnuTextBuf_Clear((u8*)arg0+0xa50+i*0xa0);
+            GnuTextBuf_Clear(&arg0->f370[i]);
+            GnuTextBuf_Clear(&arg0->fA50[i]);
         }
         arg0->f4&=~0x8000;
         {s32 result=0;MrsUnit_SetResult(arg0,&result);}

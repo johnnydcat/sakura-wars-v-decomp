@@ -26,7 +26,8 @@ typedef VariantObj RefObj;
 typedef struct T_lbl_8056FF88 {
     u8 p0[0x4];
     u32 f4;
-    u8 p8[0x7C];
+    u8 p8[0x2C];
+    u8 f34[0x50]; /* the base SlgUnitSys_ctor gets */
     s32 f84;
     Obj803DFE00V *f88;
     u8 p8C[0xC];
@@ -1444,7 +1445,7 @@ if(&a.obj_r!=NULL) {obj=(RefObj *)a.obj_r; if(obj) {count=obj->f8-1;obj->f8=coun
 p=gSlgMain->f88;
 if(p) {p->m800074F8();gSlgMain->f88=0;}
 p=(Obj803DFE00V *)GnkTask_New(0xB4);
-if(p) {sub=(void*)gSlgMain; if(sub)sub=(u8*)sub+0x34; p=(Obj803DFE00V *)SlgUnitSys_ctor(p,gSlgMain->f84,sub);}
+if(p) {T_lbl_8056FF88 *m=gSlgMain; sub=m; if(m)sub=m->f34; p=(Obj803DFE00V *)SlgUnitSys_ctor(p,gSlgMain->f84,sub);}
 gSlgMain->f88=p;
 if(gSlgMain->f88==NULL)break;
 SlgMain_ChangeField((void*)gSlgMain,gSlgFlag->f8,1);
@@ -1558,12 +1559,14 @@ void *SlgEventScrInstSysSet_GetCmdTable(void) {
     return &SlgEventScrSysCmdTable;
 }
 
-void *SlgEventScrInstSysSet_dtor(void *arg0, s32 arg1) {
+/* SlgEventScrInstSysSet: its own vtable, then the SlgMsgNode base (vtable SlgEventScrInstSysSet_vtbl + 5) */
+typedef struct SlgEventScrInstSysSet { void *f0; SlgMsgNode f4; } SlgEventScrInstSysSet;
+void *SlgEventScrInstSysSet_dtor(SlgEventScrInstSysSet *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        SlgMsgNode_dtor((char *)arg0 + 4, 0);
+        SlgMsgNode_dtor(&arg0->f4, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
         }

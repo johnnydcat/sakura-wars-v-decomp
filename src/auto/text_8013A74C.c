@@ -1,6 +1,8 @@
 /* Functions from 0x8013A74C to 0x8013A974, a part of text_8012AB4C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GnuMdlInfo.h"
+#include "cls/SlgWorkRef.h"
+#include "cls/Obj803E70C4.h"
 /* structs of this unit (struct conversion, hgen) */
 /* GnuMdlInfo: what S_SelValue8013AC4C_8013A74C.f21C points to (struct conversion, step 5) */
 /* S_SelValue8013AC4C_8013A74C: first parameter of SelValue8013AC4C */
@@ -10,9 +12,13 @@
 typedef struct S_SelValue8013AC4C_8013A74C { S_SelValue8013AC4C_8013A74C_MEMBERS } S_SelValue8013AC4C_8013A74C;
 /* SlgUnitChar10008: vtable SlgUnitChar10008_vtbl (auto/text_8013A74C.c) */
 #define Obj80400330_MEMBERS \
-    u8 p0[0xAC]; \
+    u8 p0[0x34]; \
+    SlgMsgNode f34; /* the message-node base */ \
+    u8 p48[0x64]; \
     s32 fAC; \
-    u8 pB0[0x3A4]; \
+    u8 pB0[0x230]; \
+    SlgCollisionObj f2E0; \
+    u8 p368[0xEC]; \
     s32 f454;
 typedef struct SlgUnitChar10008 { Obj80400330_MEMBERS } SlgUnitChar10008;
 /* pointee structs (pointer analysis, s58) */
@@ -156,10 +162,11 @@ M2C_UNK SlgUnitChar10008_dtor(void *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
+    SlgUnitChar10008 *self = arg0;
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            SlgCollisionObj_ctor2((char *)arg0 + 0x2E0, -1);
-            SlgMsgNode_dtor((char *)arg0 + 0x34, 0);
+            SlgCollisionObj_ctor2(&self->f2E0, -1);
+            SlgMsgNode_dtor(&self->f34, 0);
             GnkTask_dtor(arg0, 0);
         }
         if (arg1 > 0) {

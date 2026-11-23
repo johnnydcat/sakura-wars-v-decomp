@@ -35,7 +35,7 @@ typedef struct S80213CA4 { S80213CA4_MEMBERS } S80213CA4;
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    S80213CA4 *f94; \
+    union { S80213CA4 *f94; u8 *f94_b; /* the save buffer, written as bytes up to f9C (f98 bytes) */ }; \
     s32 f98; \
     s32 f9C;
 typedef struct Obj8040B4BC { Obj8040B4BC_MEMBERS } Obj8040B4BC;
@@ -44,7 +44,7 @@ typedef struct Obj8040B4BC { Obj8040B4BC_MEMBERS } Obj8040B4BC;
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    S80213CA4 *f94; /* the save file */ \
+    union { S80213CA4 *f94; u8 *f94_b; /* the save file, read as bytes */ }; \
     s32 f98; \
     s32 f9C; \
     void *fA0;
@@ -242,11 +242,11 @@ chunk->f0=0;
 chunk->f4=fn_80010730();chunk->f5=0;chunk->f6=0;chunk->f7=0;
 chunk->f8=0;chunk->fC=0;
 position=arg0->f9C+0x10;arg0->f9C=position;
-result=ScrFlag_SaveSuspend(ScrFlag_Get(),((u8 *)arg0->f94)+position,arg0->f98-position);
+result=ScrFlag_SaveSuspend(ScrFlag_Get(),arg0->f94_b+position,arg0->f98-position);
 used=arg0->f9C+result;limit=arg0->f98;
 arg0->f9C=used;
 if(used>limit || result<=0)goto fail;
-if(!ScrSystem_BeginSave(ScrSystem_Get(),((u8 *)arg0->f94)+used,limit-used))goto fail;
+if(!ScrSystem_BeginSave(ScrSystem_Get(),arg0->f94_b+used,limit-used))goto fail;
 arg0->f58++;return;
 case 1:
 result=ScrSystem_EndSave(ScrSystem_Get());
@@ -254,15 +254,15 @@ position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 2:
-result=MrsMesLog_SaveBinary(MrsGetUnit(0x114),((u8 *)arg0->f94)+arg0->f9C);
+result=MrsMesLog_SaveBinary(MrsGetUnit(0x114),arg0->f94_b+arg0->f9C);
 position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 manager=MrsGetUnit(0x100d);
 position=arg0->f9C;
-result=AdvCameraPicture_SaveFilm(manager,((u8 *)arg0->f94)+position,2,arg0->f98-position);
+result=AdvCameraPicture_SaveFilm(manager,arg0->f94_b+position,2,arg0->f98-position);
 used2=arg0->f9C+result;limit2=arg0->f98;arg0->f9C=used2;
 if(used2>limit2||result<=0)goto fail;
-result=AdvCameraPicture_SaveFilm(manager,((u8 *)arg0->f94)+used2,0,limit2-used2);
+result=AdvCameraPicture_SaveFilm(manager,arg0->f94_b+used2,0,limit2-used2);
 position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
@@ -270,13 +270,13 @@ case 3:
 IzHslElement_ctorRoot(&path);path.f0=MrsDebugGammaRoot_vtbl;
 SaveManagerPath(MrsUnitManager_Get(),&path,lbl_803C96B0.s14);
 IzHslWriter_Build(&buffer,&path,0,0x40000);
-copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
+copy=(S80213CA4 *)(arg0->f94_b+arg0->f9C);
 bytes=buffer.f4;
 if((arg0->f9C+=bytes)>arg0->f98||bytes<=0) {
 GnkDeleteArray(buffer.f0);IzHslElement_dtor(&path,0);goto fail;}
 IzMemCopy(copy,buffer.f0,buffer.f4);
 GnkDeleteArray(buffer.f0);IzHslElement_dtor(&path,0);
-copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
+copy=(S80213CA4 *)(arg0->f94_b+arg0->f9C);
 if((arg0->f9C+=0x10)>arg0->f98)goto fail;
 copy->f0=0x454f4643;copy->f4=0;copy->f8=0x10000000;
 copy->fE=0;copy->fC=0;
