@@ -506,13 +506,8 @@ M2C_UNK ADXT_ExecHndl(ADXT_OBJ * arg0) {
     ADXCRS_Leave();
 }
 
-<<<<<<< /home/user/.claude/jobs/5dbcdf8a/tmp/tmp_head
-void adxt_ExecHndl(S8022CFE0 *arg0);
-void adxt_ExecHndl(S8022CFE0 *arg0) {
-=======
 void adxt_ExecHndl(ADXT_OBJ * arg0);
 void adxt_ExecHndl(ADXT_OBJ * arg0) {
->>>>>>> /home/user/.claude/jobs/5dbcdf8a/tmp/agents/lc/copy/src/CRI/text_80232500.c
  M2C_UNK ADXERR_CallErrFunc1(s32);
  void adxt_stat_decinfo(ADXT_OBJ *);
  void fn_80232ED0(ADXT_OBJ *);
@@ -530,13 +525,8 @@ void adxt_ExecHndl(ADXT_OBJ * arg0) {
  arg0->stat=5;
  }
  }
-<<<<<<< /home/user/.claude/jobs/5dbcdf8a/tmp/tmp_head
- if(arg0->f8!=0 && ADXT_GetStat(arg0)!=0) {
- switch(arg0->f2_s) {
-=======
  if(arg0->stm!=0 && ADXT_GetStat(arg0)!=0) {
  switch(arg0->mode) {
->>>>>>> /home/user/.claude/jobs/5dbcdf8a/tmp/agents/lc/copy/src/CRI/text_80232500.c
  case 0:case 1:
  if(ADXSTM_GetStat(arg0->stm)==3) ADXSJD_TermSupply(arg0->sjd);
  break;

@@ -288,13 +288,8 @@ M2C_UNK fn_8028AE48(s32 arg0) {
 
 void fn_8028AE84(RFHN_OBJ *arg0) {
     M2C_UNK RFHN_StopTrG();
-<<<<<<< /home/user/.claude/jobs/5dbcdf8a/tmp/tmp_head
-    if ((arg0 != NULL) && (arg0->f34 != 0)) {
-        if (arg0->f38 == 2) {
-=======
     if ((arg0 != NULL) && ((s16) arg0->used != 0)) {
         if ((s16) arg0->x38 == 2) {
->>>>>>> /home/user/.claude/jobs/5dbcdf8a/tmp/agents/lc/copy/src/CRI/text_8028AAD4.c
             RFHN_StopTrG();
         }
         arg0->used = 0;
