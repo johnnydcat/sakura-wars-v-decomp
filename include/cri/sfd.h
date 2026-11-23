@@ -158,6 +158,16 @@ typedef struct SFD_STMCFG {
     /* 0x00 */ SFD_STMINFO info;
     /* 0x18 */ s32 w[4];
 } SFD_STMCFG;
+/* time queue of a stream record (SFD_STM.u.x.v.s.q): a ring of time entries (fn_8027D928 clears it,
+ * fn_8027DA1C puts, fn_8027DB18 gets, fn_8027DC7C searches) */
+typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
+typedef struct CriQueue {
+    /* 0x00 */ CriQueueEntry *entries;
+    /* 0x04 */ s32 cap;
+    /* 0x08 */ s32 count;
+    /* 0x0C */ s32 wr;
+    /* 0x10 */ s32 rd;
+} CriQueue;
 /* stream record of the SFD handle (0x74 bytes; SFD_OBJ.stm, initialised by fn_8026FB30) */
 typedef struct SFD_STM {
     /* 0x00 */ s32 state;
@@ -169,7 +179,7 @@ typedef struct SFD_STM {
             /* 0x10 */ union {
                 struct {
                     /* 0x10 */ SFD_STMCFG c;          /* stream joint record (fn_8026FCFC) */
-                    /* 0x38 */ s32 sub[5];
+                    /* 0x38 */ CriQueue q;            /* time queue */
                 } s;
                 struct {
                     /* 0x10 */ s32 f10;
@@ -425,6 +435,9 @@ typedef struct SFD_HDRREC {
     /* 0xDD4 */ s32 fDD4;
 } SFD_HDRREC;
 
+/* 0x40-byte information block (SFD_OBJ + 0x91C), handed out whole by fn_8027E764 */
+typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
+
 typedef struct SFD_OBJ {
     /* 0x0000 */ SFD_HDRID *x0;
     /* 0x0004 */ u8 *x4;
@@ -477,24 +490,29 @@ typedef struct SFD_OBJ {
             /* 0x011C */ u8 pad11C[0x800];
         };
     };
-    /* 0x091C */ s32 x91C;
-    /* 0x0920 */ s32 x920;
-    /* 0x0924 */ s32 x924;
-    /* 0x0928 */ s32 x928;
-    /* 0x092C */ s32 x92C;
-    /* 0x0930 */ s32 x930;
-    /* 0x0934 */ s32 x934;
-    /* 0x0938 */ s32 x938;
-    /* 0x093C */ s32 x93C;
-    /* 0x0940 */ s32 x940;
-    /* 0x0944 */ s32 x944;
-    /* 0x0948 */ s32 x948;
-    /* 0x094C */ u8 pad94C[0x14];
+    union {
+        /* 0x091C */ CriInfo64 info64;  /* copied whole by fn_8027E764 (mwPlyGetPlayingHdrInf) */
+        struct {
+            /* 0x091C */ s32 x91C;
+            /* 0x0920 */ s32 x920;
+            /* 0x0924 */ s32 x924;
+            /* 0x0928 */ s32 x928;
+            /* 0x092C */ s32 x92C;
+            /* 0x0930 */ s32 x930;
+            /* 0x0934 */ s32 x934;
+            /* 0x0938 */ s32 x938;
+            /* 0x093C */ s32 x93C;
+            /* 0x0940 */ s32 x940;
+            /* 0x0944 */ s32 x944;
+            /* 0x0948 */ s32 x948;
+            /* 0x094C */ u8 pad94C[0x14];
+        };
+    };
     /* 0x0960 */ SFD_PLYINF plyinf;  /* player information (cleared by fn_8027C818) */
     /* 0x0A08 */ SFLIB_ERRINF err;  /* error callback state */
     /* 0x0A1C */ s32 cond[100];     /* conditions (SFD_SetCond) */
     /* 0x0BAC */ s32 cond_def[100]; /* their defaults */
-    /* 0x0D3C */ void *xD3C;
+    /* 0x0D3C */ void (*xD3C)(s32 ctx, void *data, void *end); /* header-parsed callback (called with xD40) */
     /* 0x0D40 */ s32 xD40;
     /* 0x0D44 */ s32 xD44;
     /* 0x0D48 */ s32 xD48;
@@ -606,7 +624,8 @@ typedef struct SFD_OBJ {
     /* 0x3900 */ s32 x3900;
     /* 0x3904 */ s32 x3904;
     /* 0x3908 */ s32 x3908;
-    /* 0x390C */ u8 pad390C[0x84];
+    /* 0x390C */ u8 x390C[16][8];   /* one 8-byte record per frame slot (frm[i].x60 points to x390C[i]) */
+    /* 0x398C */ u8 pad398C[0x4];
     /* 0x3990 */ s32 x3990;
     /* 0x3994 */ s32 x3994;
     /* 0x3998 */ u8 pad3998[0x8];

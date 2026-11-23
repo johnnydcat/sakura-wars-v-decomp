@@ -94,7 +94,6 @@ extern s32 lbl_804124B0[];
 
 M2C_UNK MWSFSVM_Error(s32, ...);
 
-typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
@@ -1004,7 +1003,7 @@ break;
 void mwPlyGetPlayingHdrInf(MWPLY_OBJ *arg0, MWS_FRM *arg1) {
 s32 MWSFD_IsEnableHndl(MWPLY_OBJ *);
 s32 fn_8027FE28(void *,s32 *);
-s32 fn_8027E764(void *,void *);
+s32 fn_8027E764(void *,CriInfo64 *);
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 extern const StrPool_803CEA50 lbl_803CEA50;
 CriInfo64 info;
@@ -1875,7 +1874,7 @@ s32 SFD_GetCond(s32 arg0, s32 arg1, s32 *arg2);
 
 void fn_8027E758(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_8027E764(void *arg0, void *arg1);
+s32 fn_8027E764(void *arg0, CriInfo64 *arg1);
 
 s32 fn_8027FE28(void *arg0, s32 *arg1);
 

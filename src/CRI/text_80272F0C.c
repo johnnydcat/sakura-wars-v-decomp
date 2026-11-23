@@ -64,7 +64,6 @@ static inline s32 CriZeroBytes73898(u8 *p, s32 n) { while(n>0) { if((s8)*p++ != 
 
 s32 fn_8027E748(s32, s32);
 
-typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -780,8 +779,8 @@ s32 fn_80274308(void) {
 
 s32 fn_80274310(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s64 arg4);
 s32 fn_80274310(SFD_OBJ *arg0,s32 arg1,s32 arg2,s32 arg3,s64 arg4) {
-s32 fn_8027DD24(s32,s32);
-s32 fn_8027DA1C(void *,s32,CriQueueEntry *,s32 *);
+s32 fn_8027DD24(SFD_OBJ *,s32);
+s32 fn_8027DA1C(SFD_OBJ *,s32,CriQueueEntry *,s32 *);
 s32 info[7];
 CriQueueEntry entry, cb1, cb2;
 s32 out;
@@ -797,7 +796,7 @@ cb1.time=arg4;cb1.value=arg3;
 if(lbl_80489FE4(&arg0->x1374,&cb1)==-1) return 0;
 }
 if(arg4>=0) {
-if(fn_8027DD24((s32)arg0,arg1)!=0) return 0;
+if(fn_8027DD24(arg0,arg1)!=0) return 0;
 entry.time=arg4;entry.value=p1;entry.flags=arg3;
 ret=fn_8027DA1C(arg0,arg1,&entry,&out);
 if(ret!=0) return ret;
@@ -1231,9 +1230,9 @@ void fn_80274FBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8025A380(arg0, arg1, arg2, arg3);
 }
 
-s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3);
+s32 fn_8027DA1C(SFD_OBJ *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3);
 
-s32 fn_8027DD24(s32 arg0, s32 arg1);
+s32 fn_8027DD24(SFD_OBJ *arg0, s32 arg1);
 
 void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2);
 

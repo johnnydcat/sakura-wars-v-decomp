@@ -1068,7 +1068,7 @@ void fn_8023C20C(s32 arg0) {
     if (fn_8023AE48(lbl_80454C28, 0x200, &length, &header) < 0) {
         return;
     }
-    d->f388.f4 = (s8) header.f3;
+    d->f388.stereo = (s8) header.f3;
     d->f388.f8 = header.f4;
     d->f388.fC = header.f8;
     a = header.f24.w[0];
@@ -1177,7 +1177,7 @@ void fn_8023C5B0(S8023BFE0 *arg0, const void *arg1) {
 s32 fn_8023C5BC(S8023B294 *arg0, S8023C6DC *arg1);
 
 s32 fn_8023C5BC(S8023B294 *arg0, S8023C6DC *arg1) {
- s32 *out=&arg1->f0;
+ s32 *out=&arg1->version;
  out[0]=fn_8023B534(arg0,1);
  out[1]=4-fn_8023B534(arg0,2);
  out[2]=fn_8023B534(arg0,1)==0;
@@ -1201,16 +1201,16 @@ s32 result;
 extern s32 lbl_80411E70[][4];
 extern s32 lbl_80411E90[][4];
 if(arg1->f0==0) {
-if(arg0->f1C==3) arg1->f4=1;
-else arg1->f4=2;
+if(arg0->mode==3) arg1->stereo=1;
+else arg1->stereo=2;
 }
-if(arg0->f4==2) { result=fn_8023B7B0(0,(s32 *)&arg1->f18); arg1->f10=result; }
-else arg1->f10=0x20;
-if(arg0->f1C==1)
-arg1->f14=lbl_80411E90[arg0->f4][arg0->f20];
-else arg1->f14=arg1->f10;
+if(arg0->lay==2) { result=fn_8023B7B0(0,(s32 *)&arg1->alloc); arg1->sblimit=result; }
+else arg1->sblimit=0x20;
+if(arg0->mode==1)
+arg1->jsbound=lbl_80411E90[arg0->lay][arg0->mode_ext];
+else arg1->jsbound=arg1->sblimit;
 if(arg1->f0==0)
-arg1->f8=lbl_80411E70[arg0->f0][arg0->f10];
+arg1->f8=lbl_80411E70[arg0->version][arg0->sampling_frequency];
 }
 
 void fn_8023C7D0(S8023B294 *arg0, S8023C6DC_p1 *arg1, s32 (*arg2)[32]);
@@ -1225,10 +1225,10 @@ s32 *q;
 s32 i,j,count;
 AHX_QENT (*p0)[16];
 s32 v;
-p0=arg1->f18;
-start=arg1->f10;
-n=arg1->f4;
-count=arg1->f14;
+p0=arg1->alloc;
+start=arg1->sblimit;
+n=arg1->stereo;
+count=arg1->jsbound;
 for(i=0;i<count;i++) {
 for(j=0;j<n;j++){base[j][i]=fn_8023B534(arg0,p0[i][0].bits);}
 }
@@ -1240,8 +1240,8 @@ for(;start<32;start++)for(j=0;j<n;j++)base[j][start]=0;
 void fn_8023C960(S8023B294 *arg0,S8023C6DC_p1 *arg1,s32 (*arg2)[32],s32 (*arg3)[32],s32 (*arg4)[3][32]);
 
 void fn_8023C960(S8023B294 *arg0,S8023C6DC_p1 *arg1,s32 (*arg2)[32],s32 (*arg3)[32],s32 (*arg4)[3][32]) {
- s32 count=arg1->f10;
- s32 rows=arg1->f4;
+ s32 count=arg1->sblimit;
+ s32 rows=arg1->stereo;
  s32 i,j,offset;
  s32 bits;
  s32 *p,*q,*r;

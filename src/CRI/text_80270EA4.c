@@ -556,7 +556,7 @@ s32 fn_80271E20(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     if (dec == 0) {
         return 0;
     }
-    cb = (void (*)(s32, void *, void *)) arg0->xD3C;
+    cb = arg0->xD3C;
     ctx = arg0->xD40;
     if (cb != 0) {
         cb(ctx, (void *)(p - 0xC), (void *)(q + 0xC));
@@ -569,9 +569,9 @@ s32 fn_80271E20(SFD_OBJ *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
         if (n < 0x800) {
             size = n;
         }
-        fn_8026C190((u8 *)arg0 + 0x11C, (void *)(p - 0xC), (u32)size);
+        fn_8026C190(arg0->hdr.f94, (void *)(p - 0xC), (u32)size);
         arg0->x118 = size;
-        temp = fn_80282778((s32)((u8 *)arg0 + 0x11C), size, buffer2);
+        temp = fn_80282778((s32)arg0->hdr.f94, size, buffer2);
         if (temp == 0) {
             SFLIB_SetErr(0, 0xFF000232);
         } else {

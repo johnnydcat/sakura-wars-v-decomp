@@ -87,4 +87,16 @@ typedef struct WUDCB {
     /* 0x74C */ u8 pad_0x74C[4];
 } WUDCB; /* size 0x750 */
 
+/* the balance board record that WUD reads from and writes to offset 0x4AF18 of the Wii Fit save (0xA0 bytes,
+   checksummed over its first 0x80 bytes); layout from this game's WUD code (devAddr, link key and name copies,
+   the checksum memcpy at 0x80) */
+typedef struct WUDWbcNandRec {
+    /* 0x00 */ u8 devAddr[WUD_ADDR_LEN];
+    /* 0x06 */ u8 linkKey[16];
+    /* 0x16 */ char devName[64];
+    /* 0x56 */ u8 pad56[0x2A];
+    /* 0x80 */ u8 crc[4];               /* checksum (written with memcpy) */
+    /* 0x84 */ u8 pad84[0x1C];
+} WUDWbcNandRec; /* size 0xA0 */
+
 #endif

@@ -37,24 +37,6 @@ typedef struct S8027C31C { S8027C31C_MEMBERS } S8027C31C;
 /* SFD_OBJ: first parameter of fn_8027C818, fn_8027D928, fn_8027D5B0, fn_8027DD5C, fn_8027B134, SFD_RelFrm, fn_8027D944, CriResetStateB220, CriStopState_8027C940, fn_8027CC84_stop, fn_8027D3B8, fn_8027D4B8, fn_8027C098 */
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_8027CDF8_cfg T_fn_8027CDF8_cfg;
-typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
-/* CriQueue: the ring of time entries in each SFD buffer record (at SFD_OBJ + 0x13F0 + n * 0x74) */
-typedef struct CriQueue {
-    CriQueueEntry *entries; /* 0x00 */
-    s32 cap;                /* 0x04 */
-    s32 count;              /* 0x08 */
-    s32 wr;                 /* 0x0C */
-    s32 rd;                 /* 0x10 */
-} CriQueue;
-/* SfdBufRec: SFD_OBJ.stm[n] (SFD_STM, 0x74 bytes) seen from its +0x18 (u.x.v.r.f18 buffer start, f1C length, CriQueue over u.x.v.s.sub); SfdBufRecs = SFD_OBJ seen from stm[0] + 0x18 */
-typedef struct SfdBufRec {
-    u32 f0; /* start */
-    u32 f4; /* length */
-    u8 p8[0x18];
-    CriQueue q; /* 0x20 */
-    u8 p34[0x40];
-} SfdBufRec;
-typedef struct SfdBufRecs { u8 p0[0x13D0]; SfdBufRec rec[1]; } SfdBufRecs;
 #define T_fn_8027CDF8_cfg_MEMBERS \
     u8 p0[0xDC4]; \
     s32 fDC4; \
@@ -1440,18 +1422,18 @@ s32 fn_8027D8C8(s32 arg0, s32 arg1) {
     return fn_80270088(arg0, arg1);
 }
 
-void fn_8027D928(SFD_OBJ *arg0) {
-    arg0->x0 = 0;
-    arg0->x4 = 0;
-    arg0->x8 = 0;
-    arg0->xC = 0;
-    arg0->x10 = 0;
+void fn_8027D928(CriQueue *arg0) {
+    arg0->entries = 0;
+    arg0->cap = 0;
+    arg0->count = 0;
+    arg0->wr = 0;
+    arg0->rd = 0;
 }
 
-void fn_8027D944(SFD_OBJ *arg0) {
-    arg0->x8 = 0;
-    arg0->xC = 0;
-    arg0->x10 = 0;
+void fn_8027D944(CriQueue *arg0) {
+    arg0->count = 0;
+    arg0->wr = 0;
+    arg0->rd = 0;
 }
 
 s32 fn_8027D958(S8026E948 *arg0, s32 arg1, s32 arg2);
@@ -1475,28 +1457,28 @@ arg0->f1474=0;
 return 0;
 }
 
-s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
+s32 fn_8027DA1C(SFD_OBJ *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 SFLIB_SetErr(M2C_UNK,M2C_UNK);
-SfdBufRecs *obj=arg0;
-SfdBufRec *p;
+SFD_OBJ *obj=arg0;
+SFD_STM *p;
 s32 index,count,result,wrapped;
 CriQueueEntry *entries;
 *arg3=0;
 if(arg2->time<0) return 0;
-p=&obj->rec[arg1];
-entries=p->q.entries;
+p=&obj->stm[arg1];
+entries=p->u.x.v.s.q.entries;
 if(!entries) return 0;
-if(p->q.count==p->q.cap) {
+if(p->u.x.v.s.q.count==p->u.x.v.s.q.cap) {
 *arg3=1; result=-1;
 } else {
-index=p->q.wr;
+index=p->u.x.v.s.q.wr;
 entries[index]=*arg2;
-wrapped=(index+1)-p->q.cap;
-if(index+1<p->q.cap) wrapped=index+1;
-count=p->q.count+1;
-p->q.count=count;
-p->q.wr=wrapped;
-if(count>=p->q.cap) *arg3=1;
+wrapped=(index+1)-p->u.x.v.s.q.cap;
+if(index+1<p->u.x.v.s.q.cap) wrapped=index+1;
+count=p->u.x.v.s.q.count+1;
+p->u.x.v.s.q.count=count;
+p->u.x.v.s.q.wr=wrapped;
+if(count>=p->u.x.v.s.q.cap) *arg3=1;
 else *arg3=0;
 result=0;
 }
@@ -1505,19 +1487,19 @@ return 0;
 }
 s32 fn_8027DC7C(CriQueue *, u32, u32, s32);
 
-s32 fn_8027DB18(void *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3) {
-SfdBufRecs *obj=arg0;
-SfdBufRec *p;
+s32 fn_8027DB18(SFD_OBJ *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3) {
+SFD_OBJ *obj=arg0;
+SFD_STM *p;
 CriQueue *q;
 CriQueueEntry *entries;
 u32 start,end;
 s32 wrapped,cap,next,found;
 arg3->time=-1;
-p=&obj->rec[arg1];
-q=&p->q;
-entries=p->q.entries;
-start=p->f0;
-end=p->f4;
+p=&obj->stm[arg1];
+q=&p->u.x.v.s.q;
+entries=p->u.x.v.s.q.entries;
+start=(u32)p->u.x.v.r.f18;
+end=p->u.x.v.r.f1C;
 if(!entries) return 0;
 if(arg2==0) {
 if(q->count!=0) {
@@ -1580,14 +1562,13 @@ s32 fn_8027DC7C(CriQueue *arg0, u32 arg1, u32 arg2, s32 arg3) {
     return -1;
 }
 
-s32 fn_8027DD24(s32 arg0, s32 arg1) {
-    SfdBufRecs *obj = (SfdBufRecs *)arg0;
-    SfdBufRec *p = &obj->rec[arg1];
+s32 fn_8027DD24(SFD_OBJ *arg0, s32 arg1) {
+    SFD_STM *p = &arg0->stm[arg1];
 
-    if (p->q.entries == 0) {
+    if (p->u.x.v.s.q.entries == 0) {
         return 0;
     }
-    return p->q.count >= p->q.cap;
+    return p->u.x.v.s.q.count >= p->u.x.v.s.q.cap;
 }
 
 void fn_8027DD5C(SFD_OBJ *arg0);

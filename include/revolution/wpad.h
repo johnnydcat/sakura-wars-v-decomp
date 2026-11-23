@@ -269,9 +269,9 @@ typedef struct WPADControlBlock {
     /* 0x987 */ u8 lastReportID;
     /* 0x988 */ WPADCallback getInfoCB;
     /* 0x98C */ u8 getInfoBusy;
-    /* 0x98D */ u8 unk_0x98D;
+    /* 0x98D */ u8 unk_0x98D;             /* 0..3, printed as "enc = %d" (extension encryption state) */
     /* 0x98E */ u8 savePower;               /* SetReportType: continuous reporting off */
-    /* 0x98F */ u8 unk_0x98F;
+    /* 0x98F */ u8 unk_0x98F;             /* battery level 0..4, copied to wpInfo.battery when devType is 3 */
     /* 0x990 */ u8 lastDevType;
     /* 0x991 */ u8 extTimerOn;
     /* 0x992 */ s16 extTimer;

@@ -545,7 +545,6 @@ extern const s32 lbl_803D1C64[25];
 M2C_UNK SFD_SetCond(s32, M2C_UNK, s32);
 
 
-typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 
 
 
@@ -668,7 +667,7 @@ s32 SFLIB_SetErr(s32,s32);s32 fn_8027AB18(SFD_OBJ *,s32,s32);
 s64 fn_80276C7C(S80276C7C *,T_fn_80276C7C_arg1_2 *,T_fn_80276504_packet *,T_fn_80276C7C_arg3_2 *,s32,s64*,s32);
 void fn_80276F54(u8*,u8*,s32);void fn_802775AC(SFD_OBJ *,T_fn_80276504_packet *,s64,s32);
 s32 fn_802779F8(SFD_OBJ *,void*,T_fn_80276504_packet *,BufRange *);
-s32 fn_8027DB18(void*,s32,u32,CriQueueEntry*);
+s32 fn_8027DB18(SFD_OBJ *,s32,u32,CriQueueEntry*);
 void fn_8027F824(s32*,s32*,s32*);
 extern SFD_TRACER *lbl_8047726C[];
 CriTimeBlock76504 a,b,c;
@@ -1732,7 +1731,7 @@ extern SFD_TRACER *lbl_8047726C[];
             } else {
                 fn_8027A794(((void *)sp14));
             }
-            fn_8025A174((void*)temp_r27, (s32*)((u8*)arg0 + 0x968), (s32*)((u8*)arg0 + 0x96C));
+            fn_8025A174((void*)temp_r27, &arg0->plyinf.x08, &arg0->plyinf.x0C);
             temp_r28->fC = 0;
         }
         fn_8027C8E0(arg0, 1, temp_r26->f18);
@@ -1992,7 +1991,7 @@ arg1->fB4=-1;
 arg1->fB0=-1;
 arg1->fB8=0;
 arg1->fBC=-1;
-fn_8027A1A0((S80279858 *)&arg0->x38F8); p=(u8*)arg0+0x390c;
+fn_8027A1A0((S80279858 *)&arg0->x38F8); p=arg0->x390C[0];
 for(i=0;i<16;i++) arg0->frm[i].x60=p+i*8;
 arg1->f104=-1; arg1->f100=-1;
 return 0;
@@ -2929,7 +2928,7 @@ s32 fn_8027CC40(void *arg0);
 
 s32 fn_8027CDE8(void);
 
-s32 fn_8027DB18(void *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3);
+s32 fn_8027DB18(SFD_OBJ *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3);
 
 void SFSET_SetCond(s32 arg0, s32 arg1, s32 arg2);
 

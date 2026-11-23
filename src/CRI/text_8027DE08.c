@@ -37,7 +37,6 @@ s32 SFLIB_SetErr();
 
 s32 fn_8027E748(SFD_OBJ *, s32);
 
-typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 struct SJ_OBJ *obj;
@@ -391,11 +390,10 @@ void fn_8027E758(S8027E758 *arg0, s32 arg1, s32 arg2) {
     arg0->fD3C = arg1;
 }
 
-s32 fn_8027E764(void *arg0, CriInfo64 *arg1) {
+s32 fn_8027E764(SFD_OBJ *arg0, CriInfo64 *arg1) {
  s32 SFLIB_SetErr(s32,s32);
- SFD_OBJ *obj = arg0;
  if(SFLIB_CheckHn(arg0)!=0) return SFLIB_SetErr(0,0xFF000114);
- *arg1 = *(CriInfo64 *)&obj->x91C;
+ *arg1 = arg0->info64;
  return 0;
 }
 

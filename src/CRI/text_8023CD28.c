@@ -44,10 +44,10 @@ s32 n;
 s32 stereo,bound,sblimit;
 AHX_QENT (*table)[16];
 s32 value;
-stereo=arg1->f4;
-sblimit=arg1->f10;
-bound=arg1->f14;
-table=arg1->f18;
+stereo=arg1->stereo;
+sblimit=arg1->sblimit;
+bound=arg1->jsbound;
+table=arg1->alloc;
 for(sb=0;sb<sblimit;sb++){
 for(ch=0;ch<(sb<bound?stereo:1);ch++){
 s32 index=alloc[ch][sb];

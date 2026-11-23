@@ -132,8 +132,8 @@ s32 fn_8026FB30(SFD_OBJ *arg0, SFD_STM *arg1, s32 *arg2) {
     arg1[7].u.x.v.s.c.w[1] = 0;
     arg1[7].u.x.v.s.c.w[2] = 0;
     arg1[7].u.x.v.s.c.w[3] = 0;
-    arg1[7].u.x.v.s.sub[0] = 0;
-    arg1[7].u.x.v.s.sub[1] = 0;
+    arg1[7].u.x.v.s.q.entries = 0;
+    arg1[7].u.x.v.s.q.cap = 0;
     return 0;
 }
 
@@ -143,7 +143,7 @@ s32 fn_8026FCFC(SFD_STM *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     M2C_UNK SFLIB_SetErr();
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
-    void fn_8027D928(void *);
+    void fn_8027D928(CriQueue *);
     
     s32 kind;
     s32 state;
@@ -186,7 +186,7 @@ s32 fn_8026FCFC(SFD_STM *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
         arg0->u.x.v.s.c.w[2] = 0;
         arg0->u.x.v.s.c.w[3] = 0;
         SFLIB_UnlockCs((M2C_UNK *)lock);
-        fn_8027D928(arg0->u.x.v.s.sub);
+        fn_8027D928(&arg0->u.x.v.s.q);
     }
     arg0->state = state;
     arg0->kind = kind;
@@ -287,7 +287,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 SFLIB_SetErr(s32, s32);
     M2C_UNK SFLIB_LockCs(M2C_UNK *);
     M2C_UNK SFLIB_UnlockCs(M2C_UNK *);
-    void fn_8027D944(void *);
+    void fn_8027D944(CriQueue *);
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     SFD_STM *rec;
@@ -313,7 +313,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     dst->w[2] = 0;
     dst->w[3] = 0;
     SFLIB_UnlockCs((M2C_UNK *)&sp8);
-    fn_8027D944(dst + 1);
+    fn_8027D944((CriQueue *)(dst + 1));
     return 0;
 }
 
@@ -633,9 +633,9 @@ M2C_UNK SFLIB_LockCs(M2C_UNK *arg0);
 
 M2C_UNK SFLIB_UnlockCs(M2C_UNK *arg0);
 
-void fn_8027D928(void *arg0);
+void fn_8027D928(CriQueue *arg0);
 
-void fn_8027D944(void *arg0);
+void fn_8027D944(CriQueue *arg0);
 
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4);
 
