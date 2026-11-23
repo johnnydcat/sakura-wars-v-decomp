@@ -26,11 +26,11 @@ typedef struct Obj803ECA28_f18 {
     void *f10; \
     struct Obj803ECAB0 *f14; /* the resource */ \
     Obj803ECA28_f18 *f18; \
-    union { s32 f1C; f32 f1C_f; }; \
+    union { s32 f1C; f32 f1C_f; s32 *f1C_p; }; /* the C++ child (fn_800C1374), or handle pairs [i * 2], [i * 2 + 1] (AbsAttachResourceO ..) */ \
     union { s32 f20; f32 f20_f; }; \
     s32 f24; \
     s32 f28; \
-    void *f2C; \
+    s32 *f2C; /* resource id pairs [i * 2], [i * 2 + 1] */ \
     union { s32 f30; f32 f30_f; }; \
     union { s32 f34; f32 f34_f; }; \
     union { s32 f38; f32 f38_f; }; \

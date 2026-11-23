@@ -20,7 +20,6 @@ typedef struct Obj803E6978_f8 Obj803E6978_f8;
 typedef struct Obj803E6978_f8_f10 Obj803E6978_f8_f10;
 typedef struct T_fn_80051A70_v70 T_fn_80051A70_v70;
 typedef struct T_fn_8005268C_pair T_fn_8005268C_pair;
-typedef struct T_fn_8005268C_pair_f0 T_fn_8005268C_pair_f0;
 #define S800241D8_f30_MEMBERS \
     u32 f0;
 struct S800241D8_f30 { S800241D8_f30_MEMBERS };
@@ -44,13 +43,9 @@ struct Obj803E6978_f8_f10 { Obj803E6978_f8_f10_MEMBERS };
     f32 f8;
 struct T_fn_80051A70_v70 { T_fn_80051A70_v70_MEMBERS };
 #define T_fn_8005268C_pair_MEMBERS \
-    struct T_fn_8005268C_pair_f0 *f0; \
-    struct T_fn_8005268C_pair_f0 *f4;
+    struct Obj803E6978_key *f0; \
+    struct Obj803E6978_key *f4;
 struct T_fn_8005268C_pair { T_fn_8005268C_pair_MEMBERS };
-#define T_fn_8005268C_pair_f0_MEMBERS \
-    u8 p0[0x4]; \
-    f32 *f4;
-struct T_fn_8005268C_pair_f0 { T_fn_8005268C_pair_f0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
@@ -295,10 +290,6 @@ typedef struct T_fn_80051530_p {
     u32 f44;
 } T_fn_80051530_p;
 
-typedef struct T_fn_80051530_deref_off {
-    u8 pad0[0x4];
-    f32* f4;
-} T_fn_80051530_deref_off;
 void AbkAction105_CalcEnter(AbkAction105 *arg0) {
 void fn_800537EC(AbkAction105 *); s32 fn_80053948(AbkAction105 *); s32 fn_800539CC(AbkAction105 *);
 s32 IzHeap_Alloc(s32,s32,s32); f32 IzItoF(s32);
@@ -382,7 +373,7 @@ trackData=arg0->f2C;
 trackData=(T_Obj803E6978_2C *)trackData->fA4;
 count=SwapU32_80048E44(trackData->f0);
 for(trackIndex=0,off=0;trackIndex<count;trackIndex++,off+=4){
-p=((T_fn_80051530_deref_off *)*(void**)((u8*)arg0->f2C->fA4->f4+off))->f4;
+p=(*(Obj803E6978_key **)((u8*)arg0->f2C->fA4->f4+off))->f4;
 swapRaw=*p; swapWord=__lwbrx(&swapRaw,0); frameTime=*(f32*)&swapWord;
 if(frameTime<lbl_805714E8[0])goto fail;
 v2=*p; w2=__lwbrx(&v2,0); u2=w2; frameTime=*(f32*)&u2;
@@ -463,7 +454,7 @@ f32 step;
     }
     arg0->f9C += farg0;
     p = arg0->f2C;
-    rawT = *(f32 *) ((u8 *) p + 4); pairT[0] = rawT; *(u32 *)&pairT[1] = __lwbrx(&pairT[0], 0); threshold = pairT[1];
+    rawT = p->f4; pairT[0] = rawT; *(u32 *)&pairT[1] = __lwbrx(&pairT[0], 0); threshold = pairT[1];
     if (arg0->f9C < threshold) return;
     if (farg0 >= lbl_805714F8[0]) {
         k = arg0->f88 - 1;
@@ -477,7 +468,7 @@ f32 step;
     if (arg0->f24->f40 != 0 && (s32) ABDA_SWAP32(arg0->f2C->f10) >= 0) {
         fn_80053DBC(arg0, (s32) arg0->f54, (s32) arg1);
     } else {
-        IzMtx_GetTrans((f32 *) arg0->f54, arg1);
+        IzMtx_GetTrans(arg0->f54_v[0], arg1);
         v70[0] = 0;
         v70[1] = 0;
         v70[2] = 0;
@@ -491,8 +482,8 @@ f32 step;
     if (i < arg0->f88) {
         arg0->f8C = i + 1;
     }
-    if (!(((s32) ABDA_SWAP32(arg0->f2C->f4C) == 2 && (limit=SwapF32p_8004747C((f32 *) ((u8 *) arg0->f2C + 0x50)), arg0->f9C >= limit)) ||
-          ((s32) ABDA_SWAP32(arg0->f2C->f4C) == 1 && arg0->f78 >= IzFtoI(SwapF32p_8004747C((f32 *) ((u8 *) arg0->f2C + 0x50)))))) {
+    if (!(((s32) ABDA_SWAP32(arg0->f2C->f4C) == 2 && (limit=SwapF32p_8004747C(&arg0->f2C->f50), arg0->f9C >= limit)) ||
+          ((s32) ABDA_SWAP32(arg0->f2C->f4C) == 1 && arg0->f78 >= IzFtoI(SwapF32p_8004747C(&arg0->f2C->f50))))) {
         if (farg0 < lbl_805714F8[0]) {
             cnt = 1;
         } else {
@@ -690,7 +681,7 @@ T_T_Obj803E6978_2C_A4 *track; T_Obj803E6978_2C *owner; f32 *prev,*next; s32 coun
 owner=arg0->f2C; track=owner->fA4;
 count=ABDA_SWAP32(track->f0);
 if(count==1 || arg0->fA4<lbl_805714F8[0]) {
-prev=((T_fn_80051530_deref_off *)(*track->f4))->f4;
+prev=track->f4[0]->f4;
 a=fn_80053ED4(arg0,lbl_80571508[0]*ReadSwapF32(prev+4),lbl_805714E8[0],lbl_80571508[0]);
 r=fn_80053ED4(arg0,lbl_80571508[0]*ReadSwapF32(prev+1),lbl_805714E8[0],lbl_80571508[0]);
 g=fn_80053ED4(arg0,lbl_80571508[0]*ReadSwapF32(prev+2),lbl_805714E8[0],lbl_80571508[0]);
@@ -805,7 +796,7 @@ void fn_80052E50(AbkAction105 *arg0,Obj803E6978_f34 *arg1,void *unused,f32 dt) {
    if((s32)ABDA_SWAP32(arg0->f2C->f3C)==1) arg1->f30=lbl_805714E8[0];
    else arg1->f30=limit;
   }
-  if(ABDA_SWAP32(*(u32*)arg0->f2C->f38)==2)
+  if(ABDA_SWAP32(arg0->f2C->f38->f0)==2)
    fn_80053D44(arg0,(Obj803E6978_f34 *)scale,arg1->f30);
   else IzKeyCurve_Eval((void*)arg0->f50,scale,arg1->f30);
  } else { scale[0]=lbl_805714EC[0]; scale[1]=lbl_805714EC[0]; scale[2]=lbl_805714EC[0]; scale[3]=lbl_805714EC[0]; }
@@ -1036,7 +1027,7 @@ s32 fn_80053948(AbkAction105 *arg0) {
 }
 
 typedef struct T_fn_800539CC_off {
-    struct T_fn_80051530_deref_off *f0;
+    struct Obj803E6978_key *f0;
 } T_fn_800539CC_off;
 
 
@@ -1060,11 +1051,11 @@ u32 j;
 s32 off;
 for(j=0,off=0;j<count;off+=4,j++) {
 T_T_Obj803E6978_2C_38 *table = arg0->f2C->f38;
-f32 *e=((T_fn_8005268C_pair_f0 **)table->f4)[j]->f4;
+f32 *e=table->f4[j]->f4;
 arg0->fA0+=SwapF32p_8004747C(e);
 }
 {
-T_fn_8005268C_pair_f0 **nodes=(T_fn_8005268C_pair_f0 **)arg0->f2C->f38->f4;
+Obj803E6978_key **nodes=arg0->f2C->f38->f4;
 f32 *e0=nodes[0]->f4;
 f32 *e1=nodes[1]->f4;
 arg0->fB4=(SwapF32p_8004747C(e1+1)-SwapF32p_8004747C(e0+1))/SwapF32p_8004747C(e1);
@@ -1095,13 +1086,13 @@ void fn_80053CC4(AbkAction105 *arg0, void *arg1, f32 farg0) {
     f32 sp8[4];
 
     IzVec_Scale(sp18, arg0->f54, lbl_805714EC[0] - farg0);
-    IzVec_Scale(sp8, (u8 *) arg0->f54 + 0x10, farg0);
+    IzVec_Scale(sp8, arg0->f54_v[1], farg0);
     ((M2C_UNK (*)(void *, void *, void *)) IzVec_Add)(arg1, sp18, sp8);
 }
 
 void fn_80053D44(AbkAction105 *arg0,Obj803E6978_f34 *arg1, f32 farg0) {
 f32 *p;
-p = ((T_fn_80051530_deref_off *)(*arg0->f2C->f38->f4))->f4;
+p = arg0->f2C->f38->f4[0]->f4;
 SetVec4_80031B38(arg1, arg0->fB4*farg0+SwapF32p_8004747C(&p[1]), arg0->fB8*farg0+SwapF32p_8004747C(&p[2]),lbl_805714E8[0],lbl_805714EC[0]);
 }
 

@@ -67,7 +67,7 @@ typedef struct SysContinue { Obj803ECC30_MEMBERS } SysContinue;
     s32 f48; \
     struct IzFile *f4C; /* made by SysDiamantePlayer_ctor */ \
     s32 f50; \
-    s32 f54; \
+    union { s32 f54; struct VMotion *f54_m; }; /* the motion object (SysDiamantePlayer_CreatePlayer; C++ class VMotion of auto/text_800CA060.cpp) */ \
     s32 f58; \
     void *f5C; \
     void *f60; \

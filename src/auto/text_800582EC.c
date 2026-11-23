@@ -3,33 +3,13 @@
 #include "cls/Obj803E5180.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_Obj803E6BB8_2C_f2C T_Obj803E6BB8_2C_f2C;
-typedef struct T_Obj803E6BB8_2C_f30 T_Obj803E6BB8_2C_f30;
-typedef struct Obj803E6BB8_f24 Obj803E6BB8_f24;
 typedef struct T_lbl_805709A0 T_lbl_805709A0;
-typedef struct T_Obj803E6BB8_2C_f2C_f4 T_Obj803E6BB8_2C_f2C_f4;
 typedef struct T_fn_80058CF0_texture T_fn_80058CF0_texture;
 typedef struct T_fn_80058EAC_point T_fn_80058EAC_point;
-#define T_Obj803E6BB8_2C_f2C_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_Obj803E6BB8_2C_f2C_f4 *f4;
-struct T_Obj803E6BB8_2C_f2C { T_Obj803E6BB8_2C_f2C_MEMBERS };
-#define T_Obj803E6BB8_2C_f30_MEMBERS \
-    u8 p0[0x4]; \
-    u8 *f4;
-struct T_Obj803E6BB8_2C_f30 { T_Obj803E6BB8_2C_f30_MEMBERS };
-#define Obj803E6BB8_f24_MEMBERS \
-    u8 p0[0x40]; \
-    void *f40;
-struct Obj803E6BB8_f24 { Obj803E6BB8_f24_MEMBERS };
 #define T_lbl_805709A0_MEMBERS \
     u8 p0[0x24]; \
     u8 *f24;
 struct T_lbl_805709A0 { T_lbl_805709A0_MEMBERS };
-#define T_Obj803E6BB8_2C_f2C_f4_MEMBERS \
-    u32 f0; \
-    u32 f4;
-struct T_Obj803E6BB8_2C_f2C_f4 { T_Obj803E6BB8_2C_f2C_f4_MEMBERS };
 #define T_fn_80058CF0_texture_MEMBERS \
     u8 p0[0x3C]; \
     u32 f3C;
@@ -256,10 +236,7 @@ if(!(arg0->f60=IzHeap_Alloc(lbl_8056FDA0,arg0->f64*0x58,0)))goto fail;
 if(!(arg0->f68=IzHeap_Alloc(lbl_8056FDA0,arg0->f64*0x10,0)))goto fail;
 if(!(arg0->f70=(Obj803E6BB8_f70 *)IzHeap_Alloc(lbl_8056FDA0,arg0->f74*0x4C,0)))goto fail;
 if(!(arg0->f6C=(Obj803E6BB8_f6C *)IzHeap_Alloc(lbl_8056FDA0,arg0->f74*0x30,0)))goto fail;
-{
-T_Obj803E6BB8_2C_f2C *vT_Obj803E6BB8_2C_f2C = (T_Obj803E6BB8_2C_f2C *)arg0->f2C->f2C;
-data=vT_Obj803E6BB8_2C_f2C->f4;
-}
+data=arg0->f2C->f2C->f4;
 a=data->f0;b=data->f4;
 start=ABDA_SWAP32(a);end=ABDA_SWAP32(b);
 arg0->f178=IzUtoF(start);
@@ -426,10 +403,6 @@ if(arg0->f14C)HyEnv_PopMatrix((void*)gHyCurrentEnv);
 
 void fn_80058EAC(AbkAction600 *arg0,s32 arg1,s32 arg2);
 
-typedef struct T80058EAC_e {
-    u8 p0[0x4];
-    f32* f4;
-} T80058EAC_e;
 void fn_80058EAC(AbkAction600 *arg0,s32 arg1,s32 arg2) {
     volatile AbkAction600 *varg0 = arg0;
 M2C_UNK HyObject_GetNodeWorldMatrix();void IzKeyCurve_SetKeys(void*,void*,u32);M2C_UNK IzKeyCurve_Eval(void*,void*,f32);
@@ -441,10 +414,7 @@ s32 tableOffset,vectorOffset,curveOffset;u32 i;f32 *data;f32 *point;void *handle
 f32 one=1.0f;
 for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<varg0->f64;tableOffset+=4,vectorOffset+=16,curveOffset+=0x58,i++){ /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 point=(f32*)((u8*)arg0->f68+vectorOffset);
-{
-T_Obj803E6BB8_2C_f30 *vT_Obj803E6BB8_2C_f30 = (T_Obj803E6BB8_2C_f30 *)arg0->f2C->f30;
-data=((T80058EAC_e *)M2C_FIELD(vT_Obj803E6BB8_2C_f30->f4,void**,tableOffset))->f4;
-}
+data=(*(T80058EAC_e **)((u8 *)arg0->f2C->f30_t->f4+tableOffset))->f4;
 if(arg2){
 SetVec4_80031B38((T_fn_80058EAC_point *)point,SwapF32Pair_8005F35C(data+3),SwapF32Pair_8005F35C(data+5),SwapF32Pair_8005F35C(data+7),one);
 if(0.0f!=SwapF32Pair_8005F35C(data+4)||0.0f!=SwapF32Pair_8005F35C(data+6)||0.0f!=SwapF32Pair_8005F35C(data+8)){
@@ -455,10 +425,7 @@ SwapF32Pair_8005F35C(data+8)*(IzFRand(2.0f)-one)+point[2],one);
 }}
 switch((s32)SwapU32_80048E44(((u32*)data)[1])){
 case -1:
-{
-Obj803E6BB8_f24 *vObj803E6BB8_f24 = (Obj803E6BB8_f24 *)arg0->f24;
-handle=vObj803E6BB8_f24->f40;
-}
+handle=arg0->f24->f40;
 if(handle){HyObject_GetNodeWorldMatrix(handle,matrix,arg1,SwapU32_80048E44(((u32*)data)[2]));IzMtx_MultVec((f32*)&position,matrix,point);IzMtx_MultVec((f32*)&position,arg0->f114,(f32*)&position);}
 else CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);
 break;

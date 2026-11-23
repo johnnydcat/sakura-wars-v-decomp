@@ -1,14 +1,17 @@
 #ifndef CLS_OBJ80402E70_H
 #define CLS_OBJ80402E70_H
-/* Obj80402E70_part: what the SlgArmsProtectsHelpMeBase.f58 pointers point to (f5C of them) */
+/* Obj80402E70_part: what the SlgArmsProtectsHelpMeBase.f58 pointers (f5C of them) and the f1A8 item pointers point to */
 typedef struct Obj80402E70_part {
-    u8 p0[0x94];
+    u8 p0[0x90];
+    s32 f90; /* passed to fn_8016F954 (fn_8015EA38) */
     s32 f94; /* id */
     u8 p98[0xC];
-    u32 fA4; /* flags (b0: hidden) */
+    u32 fA4; /* flags (b0: hidden, b2: tested by fn_8015DD94) */
     u8 pA8[0x14];
     s32 fBC;
     s32 fC0; /* index into f60 */
+    u8 pC4[0x390];
+    u32 f454; /* compared with gSlgFlag->f8 (fn_8015EA38) */
 } Obj80402E70_part;
 /* SlgArmsProtectsHelpMeBase: vtable SlgArmsProtectsHelpMeBase_vtbl (auto/text_8015D690.cpp); ctor/dtor SlgArmsProtectsHelpMeBase_ctor */
 #define Obj80402E70_MEMBERS \
@@ -38,9 +41,9 @@ typedef struct Obj80402E70_part {
     s32 f19C; \
     s32 f1A0; \
     s32 *f1A4; \
-    void *f1A8[7]; /* item objects (fn_801CC49C fills them, f1C4 = count, f1C8 = current) */ \
-    s32 f1C4; \
-    s32 f1C8; \
+    struct Obj80402E70_part *items[7]; /* item objects (0x1A8; fn_801CC49C fills them) */ \
+    s32 itemCount; /* 0x1C4 */ \
+    s32 itemIndex; /* 0x1C8: the current item */ \
     f32 f1CC; \
     void *f1D0;
 typedef struct SlgArmsProtectsHelpMeBase { Obj80402E70_MEMBERS } SlgArmsProtectsHelpMeBase;

@@ -68,7 +68,7 @@ void *SlgArmsHelpMe_ctor(SlgArmsHelpMe *arg0) {
     buf[6] = -1;
     buf[7] = 4;
     fn_801CC03C(buf, 0);
-    arg0->f1C4 = fn_801CC49C(arg0->f1A8, buf);
+    arg0->itemCount = fn_801CC49C(arg0->items, buf);
     temp_r0 = gSlgFlag->f294;
     arg0->f1A0 = temp_r0;
     if (temp_r0 == 0) {
@@ -98,7 +98,7 @@ void SlgArmsHelpMe_Phase2Pre(SlgArmsHelpMe *arg0) {
     SlgArmsProtectsHelpMeBase_Phase2Pre();
     if (arg0->f4C == 9 && fn_8014BFF0(arg0) != 0) {
         fn_801A5B18(gSlgWork->f68, 0x19,
-                    (s32)arg0->f1A8[arg0->f1C8], 0, 1, 0.0f);
+                    (s32)arg0->items[arg0->itemIndex], 0, 1, 0.0f);
         arg0->f4C = 1;
     }
 }
@@ -123,10 +123,6 @@ void fn_8014EC24(SlgArmsHelpMe *arg0) {
     ((Sub34V *)&arg0->f34)->m8019A3D0(0x76);
 }
 
-typedef struct V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 {
-    u8 p0[0x94];
-    s32 f94;
-} V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8;
 void fn_8014EC38(SlgArmsHelpMe *arg0) {
     void ScrReadFlag(void *, s32, s32);
     s32 ScrWriteFlag(s32, s32, void *);
@@ -143,7 +139,7 @@ void fn_8014EC38(SlgArmsHelpMe *arg0) {
         gSlgFlag->f294--;
     }
     {
-        V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *item = (V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8];
+        Obj80402E70_part *item = arg0->items[arg0->itemIndex];
         id = item->f94 * 16 + 8;
     }
     ScrReadFlag(&r, 1, id);
@@ -157,7 +153,7 @@ void fn_8014EC38(SlgArmsHelpMe *arg0) {
     ScrWriteFlag(1, id, &w);
     releaseRef(&w.obj);
     {
-        V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *item = (V_fn_8014EC38_arg0_arg0_f1C8_4__f1A8 *)arg0->f1A8[arg0->f1C8];
+        Obj80402E70_part *item = arg0->items[arg0->itemIndex];
         cur = item->f94;
     }
     if (lbl_8056FF6C == 0) {

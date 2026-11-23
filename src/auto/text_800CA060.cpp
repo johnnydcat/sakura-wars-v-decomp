@@ -80,17 +80,6 @@ struct DelObjC {
     virtual ~DelObjC();
 };
 
-struct VEntry {
-    u8 pad[4];
-    virtual void v00();
-    virtual void v01(s32 arg);
-    virtual void v02(s32 arg);
-    virtual void v03(s32 arg, s32 arg2);
-    virtual void v04();
-    virtual void v05();
-    virtual void v06(s32 arg);
-};
-
 M2C_UNK GnkBufferHeapFree(void *);
 
 M2C_UNK fn_8001B480(s32, s32, s32, s32);
@@ -538,7 +527,6 @@ void SysContinue_Phase2Pre(void *arg0) {
 
 #pragma push
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-typedef struct V_fn_800CBA58_arg0 { u8 p0[0x44]; s32 f44; u8 p48[0xC]; VMotion *f54; } V_fn_800CBA58_arg0;
 void *SysCoop_ctor(Obj803ECCA0 *arg0,void *arg1,s32 arg2,s32 arg3) {
  M2C_UNK GnkTask_ctor2(void*,s32);
  s32 fn_800078C4(s32);
@@ -662,8 +650,8 @@ void fn_800CB9A0(Obj803ECCA0 *, s32);
 void fn_800CBAC8(Obj803ECCA0 *);
 void fn_800CC09C(Obj803ECCA0 *, s32);
 void fn_800CC62C(Obj803ECCA0 *);
-void fn_800CBA58(V_fn_800CBA58_arg0 *);
-void fn_800CC594(V_fn_800CBA58_arg0 *);
+void fn_800CBA58(Obj803ECCA0 *);
+void fn_800CC594(Obj803ECCA0 *);
 void fn_800CC7B0(Obj803ECCA0 *);
 
 /* T_fn_800CB060_input: what input of SysCoop_Phase2Pre points to */
@@ -771,10 +759,10 @@ void SysCoop_Phase2Pre(T_fn_800CB060_input *input) {
         }
         fn_800D8980(0x9C46, 0, 0);
         arg0->f54 = SysDiamantePlayer_CreatePlayer((s32)arg0->f4C, 0);
-        ((VMotion *)arg0->f54)->v06(2);
-        ((VMotion *)arg0->f54)->v06(0xC8);
-        {s32 motion; for (motion = 0; motion < 5; motion++) ((VMotion *)arg0->f54)->v06(motion + 0x15);}
-        ((VMotion *)arg0->f54)->v06(0x63);
+        arg0->f54_m->v06(2);
+        arg0->f54_m->v06(0xC8);
+        {s32 motion; for (motion = 0; motion < 5; motion++) arg0->f54_m->v06(motion + 0x15);}
+        arg0->f54_m->v06(0x63);
         fn_800CB8BC(arg0);
         fn_800CC724(arg0);
         arg0->f64 = 0;
@@ -790,7 +778,7 @@ void SysCoop_Phase2Pre(T_fn_800CB060_input *input) {
         break;
     case 6:
         if (arg0->f38 > 0) { arg0->f38--; break; }
-        ((VMotion *)arg0->f54)->v03(0x63, 0);
+        arg0->f54_m->v03(0x63, 0);
         arg0->f34 = 7;
         arg0->f38 = 0;
     case 7:
@@ -833,10 +821,10 @@ void SysCoop_Phase2Pre(T_fn_800CB060_input *input) {
     case 8:
         if (arg0->f38 > 0) { arg0->f38--; break; }
         if (arg0->f64 == 0) {
-            fn_800CBA58((V_fn_800CBA58_arg0 *)arg0);
+            fn_800CBA58(arg0);
             arg0->f64 = 1;
         } else {
-            fn_800CC594((V_fn_800CBA58_arg0 *)arg0);
+            fn_800CC594(arg0);
             arg0->f64 = 0;
         }
         arg0->f34 = 7;
@@ -891,12 +879,12 @@ void SysCoop_Phase3Pre(void) {
 
 void fn_800CB8BC(Obj803ECCA0 *arg0) {
 u32 i;
-((VMotion *)arg0->f54)->v03(2,1);
+arg0->f54_m->v03(2,1);
 fn_8001B480(arg0->f54,2,1,1);
-((VMotion *)arg0->f54)->v03(0xC8,1);
+arg0->f54_m->v03(0xC8,1);
 fn_8001B480(arg0->f54,0xC8,1,1);
 for(i=0;i<5;i++) {
-((VMotion *)arg0->f54)->v03(i+0x15,1);
+arg0->f54_m->v03(i+0x15,1);
 fn_8001B480(arg0->f54,i+0x15,1,arg0->f80[i]*2);
 }
 }
@@ -910,50 +898,50 @@ void fn_800CB9A0(Obj803ECCA0 *arg0, s32 arg1) {
     }
     for (i = 0; i < 5; i++) {
         fn_8001B480(arg0->f54, i + 0x15, 1, (arg0->f80[i] * 2) + 1);
-        ((VMotion *)arg0->f54)->v06(i + 0x15);
+        arg0->f54_m->v06(i + 0x15);
     }
 }
 
-void fn_800CBA58(V_fn_800CBA58_arg0 *arg0) {
+void fn_800CBA58(Obj803ECCA0 *arg0) {
     u32 i;
 
-    arg0->f54->v06(2);
+    arg0->f54_m->v06(2);
     for (i = 0; i < 5; i++) {
-        arg0->f54->v06(i + 0x15);
+        arg0->f54_m->v06(i + 0x15);
     }
 }
 
 void fn_800CBAC8(Obj803ECCA0 *arg0) {
-    ((VMotion *)arg0->f54)->v03(3, 1);
-    ((VMotion *)arg0->f54)->v03(0x12C, 1);
+    arg0->f54_m->v03(3, 1);
+    arg0->f54_m->v03(0x12C, 1);
     arg0->f3C = 0;
-    ((VMotion *)arg0->f54)->v03(0x1E, 1);
+    arg0->f54_m->v03(0x1E, 1);
     fn_8001B480(arg0->f54, 0x1E, 1, arg0->f94 * 2);
-    ((VMotion *)arg0->f54)->v03(0x1F, 1);
+    arg0->f54_m->v03(0x1F, 1);
     fn_8001B480(arg0->f54, 0x1F, 1, arg0->f98 * 2);
-    ((VMotion *)arg0->f54)->v03(0x20, 1);
+    arg0->f54_m->v03(0x20, 1);
     fn_8001B480(arg0->f54, 0x20, 1, arg0->f9C * 2);
-    ((VMotion *)arg0->f54)->v03(0x21, 1);
+    arg0->f54_m->v03(0x21, 1);
     fn_8001B480(arg0->f54, 0x21, 1, arg0->fA0 * 2);
-    ((VMotion *)arg0->f54)->v03(0x22, 1);
+    arg0->f54_m->v03(0x22, 1);
     fn_8001B480(arg0->f54, 0x22, 1, arg0->fA4 * 2);
-    ((VMotion *)arg0->f54)->v03(0x23, 1);
+    arg0->f54_m->v03(0x23, 1);
     fn_8001B480(arg0->f54, 0x23, 1, arg0->fA8 * 2);
-    ((VMotion *)arg0->f54)->v03(0x24, 1);
+    arg0->f54_m->v03(0x24, 1);
     fn_8001B480(arg0->f54, 0x24, 1, arg0->fAC * 2);
-    ((VMotion *)arg0->f54)->v03(0x25, 1);
+    arg0->f54_m->v03(0x25, 1);
     fn_8001B480(arg0->f54, 0x25, 1, arg0->fB0 * 2);
-    ((VMotion *)arg0->f54)->v03(0x26, 1);
+    arg0->f54_m->v03(0x26, 1);
     fn_8001B480(arg0->f54, 0x26, 1, arg0->fB4 * 2);
-    ((VMotion *)arg0->f54)->v03(0x27, 1);
+    arg0->f54_m->v03(0x27, 1);
     fn_8001B480(arg0->f54, 0x27, 1, arg0->fB8 * 2);
 }
 
 void fn_800CBD38(Obj803ECCA0 *arg0){
-((VEntry*)arg0->f54)->v03(arg0->f68*4+40,1);
-((VEntry*)arg0->f54)->v03(arg0->f68*4+41,1);
-((VEntry*)arg0->f54)->v03(arg0->f68*4+42,1);
-((VEntry*)arg0->f54)->v03(arg0->f68*4+43,1);
+arg0->f54_m->v03(arg0->f68*4+40,1);
+arg0->f54_m->v03(arg0->f68*4+41,1);
+arg0->f54_m->v03(arg0->f68*4+42,1);
+arg0->f54_m->v03(arg0->f68*4+43,1);
 switch (arg0->f68) {
 default: goto done;
 case 0: selection0:
@@ -1035,23 +1023,23 @@ fn_8001B480(arg0->f54,arg0->f68*4+41,1,arg0->fAC*2+1);
 fn_8001B480(arg0->f54,arg0->f68*4+42,1,arg0->fB4*2+1);
 fn_8001B480(arg0->f54,arg0->f68*4+43,1,arg0->fB8*2+1);
 done:
-((VEntry*)arg0->f54)->v06(arg0->f68*4+40);
-((VEntry*)arg0->f54)->v06(arg0->f68*4+41);
-((VEntry*)arg0->f54)->v06(arg0->f68*4+42);
-((VEntry*)arg0->f54)->v06(arg0->f68*4+43);
+arg0->f54_m->v06(arg0->f68*4+40);
+arg0->f54_m->v06(arg0->f68*4+41);
+arg0->f54_m->v06(arg0->f68*4+42);
+arg0->f54_m->v06(arg0->f68*4+43);
 return;
 }
 }
 
-void fn_800CC594(V_fn_800CBA58_arg0 *arg0) {
+void fn_800CC594(Obj803ECCA0 *arg0) {
     u32 i;
 
-    arg0->f54->v06(3);
+    arg0->f54_m->v06(3);
     for (i = 0; i < 10; i++) {
-        arg0->f54->v06(i + 0x1E);
+        arg0->f54_m->v06(i + 0x1E);
     }
     for (i = 0; i < 20; i++) {
-        arg0->f54->v06(i + 0x28);
+        arg0->f54_m->v06(i + 0x28);
     }
 }
 
@@ -1082,7 +1070,7 @@ void fn_800CC724(Obj803ECCA0 *arg0) {
 
     p = arg0;
     for (i = 0; i < 5; i++) {
-        ((VMotion *)arg0->f54)->v03(i + 0xB, 1);
+        arg0->f54_m->v03(i + 0xB, 1);
         if (p->f6C == 0) {
             fn_8001B480(arg0->f54, i + 0xB, 1, 3);
         }

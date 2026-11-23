@@ -2,31 +2,6 @@
 #include "common.h"
 #include "cls/Obj803E5180.h"
 #include "cpp/Obj803DFE00.hpp"
-/* structs of this unit (struct conversion, hgen) */
-/* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E5920_f30 Obj803E5920_f30;
-typedef struct T_fn_80031FD4_node T_fn_80031FD4_node;
-typedef struct T_fn_80031FD4_node_f4 T_fn_80031FD4_node_f4;
-#define Obj803E5920_f30_MEMBERS \
-    s32 f0; \
-    void *f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    f32 f18; \
-    u32 f1C;
-struct Obj803E5920_f30 { Obj803E5920_f30_MEMBERS };
-#define T_fn_80031FD4_node_MEMBERS \
-    u8 p0[0x4]; \
-    struct T_fn_80031FD4_node_f4 *f4;
-struct T_fn_80031FD4_node { T_fn_80031FD4_node_MEMBERS };
-#define T_fn_80031FD4_node_f4_MEMBERS \
-    f32 f0[10]; /* position [0..2], rotation [3..5], scale [6..8], f24 */ \
-    u32 f28; \
-    u32 f2C;
-struct T_fn_80031FD4_node_f4 { T_fn_80031FD4_node_f4_MEMBERS };
-/* pointee structs (pointer analysis, s58) */
 
 extern "C" {
 extern void *AbkAction616_vtbl[16];
@@ -177,11 +152,11 @@ if(buf) {
 buf=IzHeap_Alloc(lbl_8056FDA0,count*0x30,0);
 arg0->f34=buf;
 if(buf) {
-link=(Obj803E5920_f30 *)arg0->f30;
+link=arg0->f30_p;
 out=buf; i=0;
 while(i<count) {
 table=arg0->f2C->f0;
-node=((T_fn_80031FD4_node **)table->f4)[i];
+node=table->f4[i];
 entry=node->f4;
 next = i==count-1 ? (void*)0 : (void*)(link + 1);
 link->f4=next;

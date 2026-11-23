@@ -5,10 +5,8 @@
     u8 f0; \
     u8 p1[0x3]; \
     s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
+    s32 f8[2]; /* per slot (the slot fn_803A3290 returns): the value fn_803A4218 stores */ \
+    s32 f10[2]; /* per slot: set (1) by fn_803A4218 */ \
     s32 f18; \
     u8 f1C; \
     u8 p1D[0x3]; \
@@ -19,6 +17,37 @@
     s32 f30; \
     s32 f34;
 typedef struct S803A7A7C { S803A7A7C_MEMBERS } S803A7A7C;
+/* T803A5454_a: first parameter of fn_803A532C, fn_803A5454, fn_803A5594, fn_803A57F4, fn_803A5824, fn_803A5854 ..., fn_803A5810 */
+typedef struct T803A5454_a {
+    f32 f0;
+    f32 f4;
+    f32 f8;
+    u8 pC[0x4];
+    f32 f10;
+    f32 f14;
+    f32 f18;
+    u8 p1C[0x4];
+    f32 f20;
+    f32 f24;
+    f32 f28;
+    f32 f2C;
+    union { u8 f30[1]; u8 f30_1; };
+    s8 f31;
+    s8 f32;
+    s8 f33;
+    s32 f34;
+    u32 f38;
+    union {
+        struct { f32 f3C; f32 f40; f32 f44; f32 f48; };
+        f32 uv[2][2];  /* (u, v) of the two texture coordinate sets */
+    };
+    u32 f4C;
+} T803A5454_a;
+/* T803A5C04_obj: first parameter of the vertex writers fn_803A5C04 .. fn_803A7760 (S..f1CC): a mode word, then the vertex */
+typedef struct T803A5C04_obj {
+    s32 f0;
+    T803A5454_a f4;
+} T803A5C04_obj;
 /* S803A31D4_rec: one of the two 0xB4-byte records at S803A31D4.f64 (IzVu_ResetPrimState initialises them with the S803A7A7C before them) */
 typedef struct S803A31D4_rec {
     u16 f0;
@@ -69,10 +98,15 @@ typedef struct S803A31D4_rec {
     u8 fB0;
     u8 pB1[0x3];
 } S803A31D4_rec;
+/* S803A7A7C_ext: S803A31D4 from f2C: the S803A7A7C and the two records after it (IzVu_ResetPrimState initialises them) */
+typedef struct S803A7A7C_ext {
+    S803A7A7C h;
+    S803A31D4_rec rec[2];
+} S803A7A7C_ext;
 /* S803A31D4: first parameter of fn_803A31D4, fn_803A4AD4, fn_803A4AE8, fn_803A4BB0, fn_803A4F18, fn_803A4FF4 ... */
 #define S803A31D4_MEMBERS \
     u8 p0[0x4]; \
-    s32 f4; \
+    struct T803A5C04_obj *f4; /* the vertex slots (0x54 bytes each), f8 used */ \
     s32 f8; \
     u16 *fC; \
     s32 f10; \
@@ -81,9 +115,8 @@ typedef struct S803A31D4_rec {
     s32 f20; \
     s32 f24; \
     s32 f28; \
-    S803A7A7C f2C; \
-    S803A31D4_rec f64[2]; \
-    void *f1CC; \
+    union { struct { S803A7A7C f2C; S803A31D4_rec f64[2]; }; S803A7A7C_ext f2C_x; }; \
+    s32 (*f1CC)(struct T803A5C04_obj *, s32, s32, s32); /* the vertex writer for the format (IzVu_SetupPrimType: fn_803A5C04 ..) */ \
     u32 f1D0; \
     u32 f1D4; \
     s32 f1D8;

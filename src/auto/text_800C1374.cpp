@@ -546,16 +546,16 @@ s32 idx;
 s32 result;
 u32 *value;
 if(arg1>=(u32)arg0->f14->f30) value=0;
-else value=(u32*)((s32 *)arg0->f2C)[arg1*2];
+else value=(u32*)arg0->f2C[arg1*2];
 idx=arg1*2;
-((s32 *)arg0->f1C)[idx]=AbkLoadResource((long *)(arg0->f18), value, (long)0);
+arg0->f1C_p[idx]=AbkLoadResource((long *)(arg0->f18), value, (long)0);
 result=1;
 AbsMakeAbrNameO((S800C1D2C *)arg0, (s32)buf, (long)arg1);
 if(!(arg0->f18->f0&0x40000000)){
 s32 v;
 IzInfo((const char*)lbl_803B97A8.s40,buf);
 if(arg1>=(u32)arg0->f14->f30) v=0;
-else v=((s32 *)arg0->f2C)[idx];
+else v=arg0->f2C[idx];
 if(fn_80020690((long *)(arg0->f18), v, (long)0)==0)result=0;
 return result;
 }
@@ -576,16 +576,16 @@ s32 idx;
 s32 result;
 u32 *value;
 if(arg1>=(u32)arg0->f14->f30) value=0;
-else value=(u32*)((s32 *)arg0->f2C)[(s32)(arg1*2+1)];
+else value=(u32*)arg0->f2C[(s32)(arg1*2+1)];
 idx=arg1*2+1;
-((s32 *)arg0->f1C)[idx]=AbkLoadResource((long *)(arg0->f18), value, (long)0);
+arg0->f1C_p[idx]=AbkLoadResource((long *)(arg0->f18), value, (long)0);
 result=1;
 AbsMakeAbrNameT((S800C1CA4 *)arg0, (s32)buf, (long)arg1);
 if(!(arg0->f18->f0&0x40000000)){
 s32 v;
 IzInfo((const char*)lbl_803B97A8.s40,buf);
 if(arg1>=(u32)arg0->f14->f30) v=0;
-else v=((s32 *)arg0->f2C)[idx];
+else v=arg0->f2C[idx];
 if(fn_80020690((long *)(arg0->f18), v, (long)0)==0)result=0;
 return result;
 }
@@ -605,12 +605,12 @@ char buf[0x28];
 s32 idx;
 s32 result;
 idx=arg1*2;
-((s32 *)arg0->f1C)[idx]=AbkLoadResource((long *)(arg0->f18), (u32*)((s32 *)arg0->f2C)[idx], (long)0);
+arg0->f1C_p[idx]=AbkLoadResource((long *)(arg0->f18), (u32*)arg0->f2C[idx], (long)0);
 result=1;
 AbsMakeAbrName((S800C1CA4 *)arg0, (s32)buf, arg1);
 if(!(arg0->f18->f0&0x40000000)){
 IzInfo((const char*)lbl_803B97A8.s40,buf);
-if(fn_80020690((long *)(arg0->f18), ((s32 *)arg0->f2C)[idx], (long)0)==0)result=0;
+if(fn_80020690((long *)(arg0->f18), arg0->f2C[idx], (long)0)==0)result=0;
 return result;
 }
 IzWarning((const char*)lbl_803B97A8.s5F,buf);
@@ -630,7 +630,7 @@ s32 fn_800C218C(Obj803ECA28 *arg0, s32 arg1) {
         return 1;
     }
     if (!(*temp_r5 & 0x40000000)) {
-        if (fn_80020690(temp_r5, ((s32 *)arg0->f2C)[arg1 * 2], 0) == 0) {
+        if (fn_80020690(temp_r5, arg0->f2C[arg1 * 2], 0) == 0) {
             var_r31 = 0;
         }
         return var_r31;
@@ -647,8 +647,8 @@ M2C_UNK IzInfo(const char *,...);
 void AbsDetachResource(Obj803ECA28 *,s32);
 char buf[0x28];
 if(arg0->f14->f40==0) {AbsDetachResource(arg0,arg1);return;}
-fn_8001FDAC(((s32)arg0->f18),((s32 *)arg0->f1C)[arg1*2],0);
-((s32 *)arg0->f1C)[arg1*2]=0;
+fn_8001FDAC(((s32)arg0->f18),arg0->f1C_p[arg1*2],0);
+arg0->f1C_p[arg1*2]=0;
 AbsMakeAbrNameO((S800C1D2C *)arg0, (s32)buf, arg1);
 IzInfo((const char *)lbl_803B97A8.s8B,buf);
 }
@@ -661,8 +661,8 @@ void AbsDetachResourceT(Obj803ECA28 *arg0, s32 arg1) {
     s32 idx;
 
     idx = arg1 * 2 + 1;
-    fn_8001FDAC(((s32)arg0->f18), ((s32 *)arg0->f1C)[idx], 0);
-    ((s32 *)arg0->f1C)[idx] = 0;
+    fn_8001FDAC(((s32)arg0->f18), arg0->f1C_p[idx], 0);
+    arg0->f1C_p[idx] = 0;
     AbsMakeAbrNameT((S800C1CA4 *)arg0, (s32) buf, arg1);
     IzInfo((const char *) (lbl_803B97A8.s8B), buf);
 }
@@ -674,8 +674,8 @@ void AbsDetachResource(Obj803ECA28 *arg0, s32 arg1) {
 
     char buf[0x28];
 
-    fn_8001FDAC(((s32)arg0->f18), ((s32 *)arg0->f1C)[arg1 * 2], 0);
-    ((s32 *)arg0->f1C)[arg1 * 2] = 0;
+    fn_8001FDAC(((s32)arg0->f18), arg0->f1C_p[arg1 * 2], 0);
+    arg0->f1C_p[arg1 * 2] = 0;
     AbsMakeAbrName((S800C1CA4 *)arg0, (s32) buf, arg1);
     IzInfo((const char *) (lbl_803B97A8.s8B), buf);
 }
@@ -723,7 +723,7 @@ if(arg0->f14->f40==0) return 1;
 p=(s32 *)arg0->f18;
 if(p==NULL) return 1;
 if(!(*p&0x40000000)) {
-if(fn_80020690(p,((s32 *)arg0->f2C)[arg1*2],0)==0) result=0;
+if(fn_80020690(p,arg0->f2C[arg1*2],0)==0) result=0;
 return result;
 }
 AbsDetachResource(arg0,arg1); return 0;
@@ -758,7 +758,7 @@ s32 fn_800C2634(Obj803ECA28 *arg0, s32 arg1) {
     }
     if (!(*temp_r5 & 0x40000000)) {
         idx = arg1 * 2 + 1;
-        if (fn_80020690(temp_r5, ((s32 *)arg0->f2C)[idx], 0) == 0) {
+        if (fn_80020690(temp_r5, arg0->f2C[idx], 0) == 0) {
             var_r31 = 0;
         }
         return var_r31;

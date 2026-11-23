@@ -13,8 +13,6 @@
     void *f20; \
     void *f24; \
     void *f28; \
-    s32 f2C; \
-    u8 p30[0x68]; \
-    void *f98;
+    s32 f2C;
 typedef struct IzHslElement { Obj80439F90_MEMBERS } IzHslElement;
 #endif

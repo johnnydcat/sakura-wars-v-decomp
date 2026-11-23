@@ -221,7 +221,7 @@ void IzHslElement_ctorRoot(void*);void *MrsUnitManager_Get(void);void IzHslWrite
 void GnkDeleteArray(void*);void IzHslElement_dtor(void*,s32);void *IzMemCopy(void*,const void*,u32);
 s32 fn_800D9760(void);void *fn_800D9724(void);
 extern Str803C96B0 lbl_803C96B0;extern u8 lbl_803E7A88[];
-T_fn_802133E0_buffer buffer;u8 path[0x30];s32 error,invalid,success;
+T_fn_802133E0_buffer buffer;IzHslElement path;s32 error,invalid,success;
 T_fn_802133E0_chunk *chunk; S80213CA4 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; S80213CA4 *copy;void *dest;
 switch(arg0->f58) {
 case -1:
@@ -267,15 +267,15 @@ position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 3:
-IzHslElement_ctorRoot(path);((IzHslElement *)path)->f0=lbl_803E7A88;
-SaveManagerPath(MrsUnitManager_Get(),path,lbl_803C96B0.s14);
-IzHslWriter_Build(&buffer,path,0,0x40000);
+IzHslElement_ctorRoot(&path);path.f0=lbl_803E7A88;
+SaveManagerPath(MrsUnitManager_Get(),&path,lbl_803C96B0.s14);
+IzHslWriter_Build(&buffer,&path,0,0x40000);
 copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
 bytes=buffer.f4;
 if((arg0->f9C+=bytes)>arg0->f98||bytes<=0) {
-GnkDeleteArray(buffer.f0);IzHslElement_dtor(path,0);goto fail;}
+GnkDeleteArray(buffer.f0);IzHslElement_dtor(&path,0);goto fail;}
 IzMemCopy(copy,buffer.f0,buffer.f4);
-GnkDeleteArray(buffer.f0);IzHslElement_dtor(path,0);
+GnkDeleteArray(buffer.f0);IzHslElement_dtor(&path,0);
 copy=(S80213CA4 *)(((u8 *)arg0->f94)+arg0->f9C);
 if((arg0->f9C+=0x10)>arg0->f98)goto fail;
 copy->f0=0x454f4643;copy->f4=0;copy->f8=0x10000000;
