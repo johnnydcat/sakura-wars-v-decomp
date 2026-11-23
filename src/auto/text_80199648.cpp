@@ -256,6 +256,7 @@ void fn_80199718(Obj80405CD0 *arg0) {
     S80199718_list *list;
     T80199718_data *data;
     void **it;
+    T_80199648_12 *self;
     struct {u32 value;} i;
     T80199718_data *actor;
     T_fn_80199718_current *current;
@@ -422,7 +423,8 @@ void fn_80199718(Obj80405CD0 *arg0) {
         if (ok && fn_801B3688(arg0->f4C, 0x13)) {
             if (!Actor_IsOne(arg0->f4C)) {
                 T_Obj80405CD0_4C *p = arg0->f4C;
-                if (!(((T_80199648_12 *)p->f1A8)->f48 == 0 ? 1 : (p->fB0 & 0x80000000))) {
+                self = (T_80199648_12 *)p->f1A8;
+                if (!(self->f48 == 0 ? 1 : (p->fB0 & 0x80000000))) {
                     return;
                 }
             }

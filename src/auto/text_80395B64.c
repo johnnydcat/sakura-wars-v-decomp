@@ -440,8 +440,9 @@ void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f
     s32 b;
     s32 c;
     s32 count;
+    V_fn_803967D4_arg1 *self = (V_fn_803967D4_arg1 *)*arg1;
 
-    entry = (T_fn_803967D4_entry *)(((V_fn_803967D4_arg1 *)*arg1)->f1C + (arg2 << 5));
+    entry = (T_fn_803967D4_entry *)(self->f1C + (arg2 << 5));
     p = entry->f14;
     count = p->f8;
     a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
@@ -467,8 +468,9 @@ void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f3
     s32 b;
     s32 c;
     s32 count;
+    V_fn_803967D4_arg1 *self = (V_fn_803967D4_arg1 *)*arg1;
 
-    entry = (T_fn_803967D4_entry *)(((V_fn_803967D4_arg1 *)*arg1)->f1C + (arg2 << 5));
+    entry = (T_fn_803967D4_entry *)(self->f1C + (arg2 << 5));
     p = entry->f14;
     count = p->f8;
     a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
@@ -488,8 +490,9 @@ void fn_803969DC(S803969DC *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 far
     T_fn_803969DC_entry *entry;
     S803969DC_p *p;
     s32 count;
+    V_fn_803967D4_arg1 *self = (V_fn_803967D4_arg1 *)*arg1;
 
-    entry = (T_fn_803969DC_entry *)(((V_fn_803967D4_arg1 *)*arg1)->f1C + (arg2 << 5));
+    entry = (T_fn_803969DC_entry *)(self->f1C + (arg2 << 5));
     p = entry->f14;
     count = p->f8;
     fn_8039722C(arg0->fC, arg0->f10, entry, farg0);
@@ -513,12 +516,14 @@ typedef struct V_fn_80396A64_arg1__f1C_arg2__f14_5__f14 {
 } V_fn_80396A64_arg1__f1C_arg2__f14_5__f14;
 void fn_80396A64(void *arg0, void **arg1,S80396A64_p2 *arg2, f32 farg0) {
     void fn_80395B64(void *, S80395B64_p1 *, s32, s32, s32, s32, f32);
-    fn_80395B64(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(((V_fn_80396A64_arg1 *)*arg1)->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, farg0);
+    V_fn_80396A64_arg1 *self = (V_fn_80396A64_arg1 *)*arg1;
+    fn_80395B64(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(self->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, farg0);
 }
 
 void fn_80396A94(void *arg0, void **arg1,S80396A64_p2 *arg2, s32 arg3, f32 farg0) {
     void fn_80396190(void *, S80395B64_p1 *, s32, s32, s32, s32, s32, f32);
-    fn_80396190(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(((V_fn_80396A64_arg1 *)*arg1)->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, arg3, farg0);
+    V_fn_80396A64_arg1 *self = (V_fn_80396A64_arg1 *)*arg1;
+    fn_80396190(arg0, (S80395B64_p1 *)arg1, arg2->f8, arg2->f10, ((V_fn_80396A64_arg1__f1C_arg2__f14_5 *)(self->f1C + (arg2->f14 << 5)))->f14->f28, arg2->f4, arg3, farg0);
 }
 
 void fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time);

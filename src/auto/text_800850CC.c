@@ -939,8 +939,8 @@ node=fn_8007F9D4(manager,id.value);
 while(node){
 if(arg0->f9C==0)side=arg0->f8C;else if(arg0->f9C==1)side=(s32)arg0->f8C_f;else side=0;
 child=side==0?node->fB8:node->fBC;
-type=*(struct TypeWord*)((u8*)arg0+0x88);if(type.value==0)index=*(struct IndexWord*)((u8*)arg0+0x78);else if(type.value==1)index.value=(s32)arg0->f78;else index.value=0;
-if(index.value>=0){if(type.value==0)index=*(struct IndexWord*)((u8*)arg0+0x78);else if(type.value==1)index.value=(s32)arg0->f78;else index.value=0;
+type=*(struct TypeWord*)(&arg0->f88);if(type.value==0)index=*(struct IndexWord*)(&arg0->f78);else if(type.value==1)index.value=(s32)arg0->f78;else index.value=0;
+if(index.value>=0){if(type.value==0)index=*(struct IndexWord*)(&arg0->f78);else if(type.value==1)index.value=(s32)arg0->f78;else index.value=0;
 child[0x1d+index.value]=color;
 }else{child[0x1d]=color;child[0x1e]=color;child[0x1f]=color;child[0x20]=color;}
 node=fn_8007FA0C(manager,node,id.value);}
@@ -948,7 +948,15 @@ v.obj=NULL;v.value.i=1;v.type=0;
 arg0->f2BC|=0x80;fn_8009AE54((s32)arg0+0x29c,&v);
 if(&v.obj!=NULL){obj=v.obj;if(obj){count=obj->f8-1;obj->f8=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
+typedef struct T_fn_800867BC_arg0_r5 {
+    u8 p0[0x14];
+    u8 f14;
+    u8 p15[0x13];
+    u8 f28;
+} T_fn_800867BC_arg0_r5;
 void fn_800867BC(void *arg0) {
+    T_fn_800867BC_arg0_r5 *q = (T_fn_800867BC_arg0_r5 *)arg0;
+    T_fn_800867BC_arg0 *p = (T_fn_800867BC_arg0 *)arg0;
     s32 fn_80095D1C(s32);
     void *fn_8007F9D4(s32, s32);
     void *fn_8007FA0C(s32, void *, s32);
@@ -967,9 +975,9 @@ void fn_800867BC(void *arg0) {
     S800852C8_obj *obj;
     s32 count;
     S80088A6C *self = (S80088A6C *)arg0;
-    x = VariantInt((Variant *)((u8 *)arg0+0x14));
-    if (VariantInt((Variant *)((u8 *)arg0+0x28)) < 0 || (u32)VariantInt((Variant *)((u8 *)arg0+0x28)) >= 2) {
-        fn_8000ED4C(((u8 *)"Blend Mode %d Invalid"), VariantInt((Variant *)((u8 *)arg0+0x28)));
+    x = VariantInt((Variant *)(&q->f14));
+    if (VariantInt((Variant *)(&q->f28)) < 0 || (u32)VariantInt((Variant *)(&q->f28)) >= 2) {
+        fn_8000ED4C(((u8 *)"Blend Mode %d Invalid"), VariantInt((Variant *)(&q->f28)));
         v.obj=NULL; v.value.i=0; v.type=0;
         self->f2BC|=0x80;
         fn_8009AE54((s32)arg0+0x29C,&v);
@@ -988,7 +996,7 @@ void fn_800867BC(void *arg0) {
     while(n) {
         s32 y;
         if(self->f38==0) y=self->f28;
-        else if(self->f38==1) y=(s32)((T_fn_800867BC_arg0 *)arg0)->f28;
+        else if(self->f38==1) y=(s32)p->f28;
         else y=0;
         fn_80079C14(n,lbl_805719E8[y]);
         n=fn_8007FA0C(handle,n,x);

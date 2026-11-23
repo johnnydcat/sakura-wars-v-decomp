@@ -10,7 +10,7 @@ struct T_fn_802247E0_table { T_fn_802247E0_table_MEMBERS };
 
 extern u8 _current_locale[72];
 
-static inline s32 ctypeLower2(s32 c, u8 *table) {
+static inline s32 ctypeLower2(s32 c, T_fn_802247E0_table *table) {
     s32 out;
 
     out = 1;
@@ -20,7 +20,7 @@ static inline s32 ctypeLower2(s32 c, u8 *table) {
     if (out != 0) {
         return c;
     }
-    return ((T_fn_802247E0_table *)table)->f10[c];
+    return table->f10[c];
 }
 
 typedef struct V_fn_802247E0_current_locale {
@@ -32,8 +32,8 @@ s32 stricmp(s8 *arg0, s8 *arg1) {
     for (;;) {
         s8 a;
         s8 b;
-        a = ctypeLower2(*arg0++, table);
-        b = ctypeLower2(*arg1++, table);
+        a = ctypeLower2(*arg0++, (T_fn_802247E0_table *)(table));
+        b = ctypeLower2(*arg1++, (T_fn_802247E0_table *)(table));
         if (a < b) return -1;
         if (a > b) return 1;
         if (a == 0) return 0;

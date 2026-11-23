@@ -241,7 +241,7 @@ Event6678C a, b, c;
 s32 owner;
 fn_8014B41C(arg0);
 arg0->f10 = ((u8 *)lbl_804034D0);
-arg0->f34 = ((u8 *)lbl_804034D0) + 0x38;
+arg0->f34 = &lbl_804034D0[14];
 arg0->f0 = 0x43544153;
 arg0->f4C = 0;
 arg0->f50 = 0;
@@ -341,6 +341,9 @@ typedef struct V_fn_80166BF0_lbl_8056FF88 {
     void * f88;
 } V_fn_80166BF0_lbl_8056FF88;
 void fn_80166BF0(Obj804034D0 *arg0) {
+    Obj804034D0 *q = arg0;
+    Obj804034D0 *p = arg0;
+    Obj804034D0 *self = arg0;
     
     void *obj;
     T_lbl_8056FF88 *mgr;
@@ -594,11 +597,13 @@ Params673B4 params;
 u32 tag;
 u32 id; s32 i;
 S801676D4_temp *p; T_fn_801673B4_mgr *mgr; s32 result;
+V_fn_801673B4_arg0_f68_i *self;
 fn_8014BD84(arg0,3); fn_8014BE10(arg0,1);
 params=lbl_803C0B18;
 fn_800B7980(arg0->f70[0],&params.v[0],&params.v[2],&params.v[4],&params.v[6]);
 for(i=0,id=0x534C5341;i<3;i++,id+=2){
-((V_fn_801673B4_arg0_f68_i *)arg0->f68[i])->f1C=arg0->f70[0];
+self = (V_fn_801673B4_arg0_f68_i *)arg0->f68[i];
+self->f1C=arg0->f70[0];
 p=(S801676D4_temp *)arg0->f68[i];
 p->f4|=2;
 fn_8015CEE0(arg0->f68[i],3);

@@ -13,20 +13,13 @@
     s32 fC; \
     s32 f10; \
     s32 f14; \
-    s32 f18;
+    s32 f18; \
+    u8 f1C[0x14]; /* file name */ \
+    s32 f30; \
+s32 f34;
 typedef struct Obj80411F50 { Obj80411F50_MEMBERS } Obj80411F50;
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_80240D88_slot T_fn_80240D88_slot;
 typedef struct T_fn_80241484_arg0 T_fn_80241484_arg0;
-#define T_fn_80240D88_slot_MEMBERS \
-    u8 p0[0x4]; \
-    s32 f4; \
-    s32 f8; \
-    s32 fC; \
-    s32 f10; \
-    s32 f14; \
-    s32 f18;
-struct T_fn_80240D88_slot { T_fn_80240D88_slot_MEMBERS };
 #define T_fn_80241484_arg0_MEMBERS \
     u8 p0[0x1]; \
     s8 f1;
@@ -155,9 +148,9 @@ void fn_80249940(s32,s32,s32,...);
 u32 strlen(s8 *);
 s32 size;
 u8 *end;
-u8 *slot,*slots;
+Obj80411F50 *slot,*slots;
 s32 i;
-u8 *p;
+Obj80411F50 *p;
 s32 *base;
 s32 block,parsed;
 void (*cb)(s32,u8 *,s32);
@@ -176,9 +169,9 @@ if(cb) cb(base[1],msg,0);
 return 0;
 }
 slot=0;
-p=(u8*)base+0x138;
-for(i=0;i<40;p+=0x38,i++) {
-if(*(s8*)p==0) {i*=0x38; slots=(u8*)base+0x138; slot=slots+i; break;}
+p=(Obj80411F50 *)((u8*)base+0x138);
+for(i=0;i<40;p++,i++) {
+if((s8)p->f0==0) {i*=0x38; slots=(Obj80411F50 *)((u8*)base+0x138); slot=(Obj80411F50 *)((u8 *)slots+i); break;}
 }
 if(!slot) {
 cb=(void(*)(s32,u8 *,s32))base[0];
@@ -186,25 +179,25 @@ msg=lbl_803CD9D4+0x84;
 if(cb) cb(base[1],msg,0);
 return 0;
 }
-fn_80249918(slot+0x1C,0x12,arg0);
-((T_fn_80240D88_slot *)slot)->f4=0x800;
-if(strlen((s8*)slot+0x1C)>=0x12) {
-fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4,slot+0x1C,0x12);
+fn_80249918(slot->f1C,0x12,arg0);
+slot->f4=0x800;
+if(strlen((s8*)slot->f1C)>=0x12) {
+fn_80249940((s32)((u8*)base+8),0x12C,(s32)lbl_803CD9D4,slot->f1C,0x12);
 cb=(void(*)(s32,u8 *,s32))base[0];
 if(cb) cb(base[1],(u8*)base+8,0);
 }
-end=slot+0x1C;
+end=slot->f1C;
 fn_80240C2C(end,&end,16);
 if(*(s8*)end) end++;
 CriParseSize_80240D88(&end,&size);
 parsed=size;
-((T_fn_80240D88_slot *)slot)->f8=parsed;
-block=((T_fn_80240D88_slot *)slot)->f4;
-((T_fn_80240D88_slot *)slot)->fC=(block+parsed-1)/block;
-((T_fn_80240D88_slot *)slot)->f10=0;
-((T_fn_80240D88_slot *)slot)->f18=0;
-((T_fn_80240D88_slot *)slot)->f14=0;
-slot[1]=0; slot[0]=1;
+slot->f8=parsed;
+block=slot->f4;
+slot->fC=(block+parsed-1)/block;
+slot->f10=0;
+slot->f18=0;
+slot->f14=0;
+slot->f1=0; slot->f0=1;
 return slot;
 }
 

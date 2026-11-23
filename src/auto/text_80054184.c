@@ -657,13 +657,16 @@ void fn_8005514C(Obj803E69B8 *arg0) {
  f32 vertices[24], matrix[12], pos[4];
  extern S80362BB0 *lbl_805709A0;
  S80362BB0 *ctx; S80362BB0_f120 *p; QuadVertex8001D424 *v; s32 slot,depth,index,m; f32 z;
+    V_fn_8005514C_ctx_f120 *self;
+ Obj803E69B8_f30 *obj;
  if(!(arg0->f0&0x40000000) && arg0->f68) {
  ctx=lbl_805709A0; fn_8039E28C(matrix);
  depth=arg0->f44+ctx->f120->f42;
  if(depth<0) depth=0;
  fn_80363004(ctx);
  if(arg0->f50) {
- fn_80362BB0(ctx); ((V_fn_8005514C_ctx_f120 *)ctx->f120)->f38=lbl_80571578[0];
+ fn_80362BB0(ctx);
+ self = (V_fn_8005514C_ctx_f120 *)ctx->f120; self->f38=lbl_80571578[0];
  fn_80362BB0(ctx); fn_8035E06C(((s32)ctx->f120),-1,0x2000000);
  }
  fn_80362BB0(ctx); fn_8035E06C(((s32)ctx->f120),-1,0x800);
@@ -681,7 +684,8 @@ void fn_8005514C(Obj803E69B8 *arg0) {
  fn_80362BB0(ctx); p=ctx->f120; p->f4D=(p->f4D&0xC7)|8;
  } else { fn_80362BB0(ctx); p=ctx->f120; p->f4D&=0xC7; }
  index=0; p=arg0->f28->f20;
- if(p) {index=fn_8036B8D8(p); if(index>=((Obj803E69B8_f30 *)arg0->f30)->f3C) index=0; if(index<0) index=0;}
+ if(p) {index=fn_8036B8D8(p);
+    obj = (Obj803E69B8_f30 *)arg0->f30; if(index>=obj->f3C) index=0; if(index<0) index=0;}
  fn_803629A8(ctx,arg0->f30,index);
  if(arg0->f40>=1) {fn_80362950(ctx);fn_8036298C(ctx,matrix);}
  z=arg0->f48; pos[0]=lbl_80571548[0];pos[1]=lbl_80571548[0];pos[2]=z;pos[3]=lbl_8057155C[0];

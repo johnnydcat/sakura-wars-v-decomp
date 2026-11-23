@@ -230,6 +230,7 @@ typedef struct Obj803E5FB8_800447F0 {
     Vec4_80048EF0 f50;
 } Obj803E5FB8_800447F0;
 void fn_80044A7C(Obj803E5FB8 *arg0, f32 farg0) {
+Obj803E5FB8_800447F0 *self = (Obj803E5FB8_800447F0 *)arg0;
 s32 fn_80044D10(Obj803E5FB8 *);
 Ret803A0F2C fn_803A0F2C(void *,void *,void *);
 
@@ -246,7 +247,7 @@ s32 changed=0;
 while(arg0->f6C>=arg0->f68) {
 raw=arg0->f64->f1C;
 if(ABDA_SWAP32(raw)==0) {
-((Obj803E5FB8_800447F0 *)arg0)->f30=((Obj803E5FB8_800447F0 *)arg0)->f50; return;
+self->f30=self->f50; return;
 }
 arg0->f6C-=arg0->f68;
 raw=**(u32 * *)arg0->f2C;
@@ -262,7 +263,7 @@ rawf=arg0->f64->f10;
 v0=rawf; u0=__lwbrx(&v0,0);
 curve=*(f32*)&u0;
 if(0.0f==curve) {
-((Obj803E5FB8_800447F0 *)arg0)->f30=((Obj803E5FB8_800447F0 *)arg0)->f50; return;
+self->f30=self->f50; return;
 }
 v3=arg0->f64->f14; index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
 mode=arg0->f64->f18;
@@ -293,11 +294,12 @@ void fn_80044CE8(Obj803E5FB8 *arg0, s32 arg1) {
 s32 fn_80044D10(Obj803E5FB8 *arg0);
 
 s32 fn_80044D10(Obj803E5FB8 *arg0) {
+Obj803E5FB8_800447F0 *self = (Obj803E5FB8_800447F0 *)arg0;
 s32 fn_80381544(f32);
 
 s32 y,z,x;
 T_fn_80044D10_root *root=*(void * *)arg0->f2C;
-((Obj803E5FB8_800447F0 *)arg0)->f40=((Obj803E5FB8_800447F0 *)arg0)->f50;
+self->f40=self->f50;
 arg0->f64=root->f4[(s32)arg0->f60]->f4;
 arg0->f68=SwapF32p_8004747C(&arg0->f64->f10);
 SetInt3_80044D10(&arg0->f50,
@@ -305,7 +307,7 @@ fn_80381544(182.044449f * ReadSwapF32(&arg0->f64->f0)),
 fn_80381544(182.044449f * ReadSwapF32(&arg0->f64->f4)),
 fn_80381544(182.044449f * ReadSwapF32(&arg0->f64->f8)));
 if(0.0f==arg0->f68) {
-((Obj803E5FB8_800447F0 *)arg0)->f30=((Obj803E5FB8_800447F0 *)arg0)->f50;
+self->f30=self->f50;
 return 0;
 }
 return 1;

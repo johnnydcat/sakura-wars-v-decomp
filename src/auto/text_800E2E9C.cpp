@@ -414,6 +414,9 @@ void fn_800E36EC(Obj803F7158 *arg0) {
     s32 i;
     f32 dt;
     s32 sp8;
+    VObj10 *self;
+    VObj10 *obj;
+    VObj10 *vT;
 
     switch (arg0->f58) {
     case 0:
@@ -485,7 +488,8 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         } else {
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(3);
             if (arg0->fB4 != NULL) {
-                ((VObj10 *)arg0->fB4)->v11();
+                self = (VObj10 *)arg0->fB4;
+                self->v11();
                 arg0->fB4 = NULL;
             }
             arg0->fB4 = arg0->fAC;
@@ -524,7 +528,8 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         } else {
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(2);
             if (arg0->fB0 != NULL) {
-                ((VObj10 *)arg0->fB0)->v11();
+                obj = (VObj10 *)arg0->fB0;
+                obj->v11();
                 arg0->fB0 = NULL;
             }
             arg0->fB0 = arg0->fAC;
@@ -556,7 +561,8 @@ void fn_800E36EC(Obj803F7158 *arg0) {
         for (i = 0; i < 3; i++, q = (Obj803F7158 *)&q->f4) {
             if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(i + 1);
             if (q->fAC != NULL) {
-                ((VObj10 *)q->fAC)->v11();
+                vT = (VObj10 *)q->fAC;
+                vT->v11();
                 q->fAC = NULL;
             }
         }

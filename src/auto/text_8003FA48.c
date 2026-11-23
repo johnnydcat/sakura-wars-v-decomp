@@ -155,9 +155,6 @@ void fn_800233D8(void);
 
 s32 fn_800241D8(void *arg0);
 
-#define F(o) M2C_FIELD(arg0,f32*,o)
-
-#undef F
 
 void *fn_8003FA48(Obj803E5C98 *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void *fn_80022978();

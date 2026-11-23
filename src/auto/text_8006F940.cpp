@@ -784,14 +784,18 @@ void *fn_80070950(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_800709A8(void *arg0, s32 arg1) {
+typedef struct T_fn_800709A8_arg0 {
+    u8 p0[0x1C];
+    char f1C;
+} T_fn_800709A8_arg0;
+void *fn_800709A8(T_fn_800709A8_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_800B6A00(void *, s32);
     M2C_UNK fn_8009695C(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != 0) {
         if ((char *) arg0 + 0x1C != 0) {
-            fn_800B6A00((char *) arg0 + 0x1C, 0);
+            fn_800B6A00(&arg0->f1C, 0);
         }
         fn_8009695C(arg0, 0);
         if (arg1 > 0) {

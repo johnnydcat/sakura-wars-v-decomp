@@ -317,6 +317,7 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
     s32 cam;
     s32 j;
     T_fn_80029CDC_track *track;
+    V_fn_80029CDC_lane_p *self;
     struct { u8 *p; } lane;
     f32 v;
     f32 f;
@@ -344,26 +345,27 @@ void fn_80029CDC(Obj803E5420 *arg0, void *arg1, f32 arg2) {
         for (j = 0; j < 3; j++) {
             track = (T_fn_80029CDC_track *)arg0->f2C->fC[j];
             lane.p = (u8 *)&arg0->f50 + j * 0x24;
-            if (((V_fn_80029CDC_lane_p *)lane.p)->f20 == 0) {
+            self = (V_fn_80029CDC_lane_p *)lane.p;
+            if (self->f20 == 0) {
                 for (;;) {
-                    f = ((V_fn_80029CDC_lane_p *)lane.p)->f18;
-                    v = ((V_fn_80029CDC_lane_p *)lane.p)->f1C;
+                    f = self->f18;
+                    v = self->f1C;
                     up = f >= v;
                     if (up) {
-                        ((V_fn_80029CDC_lane_p *)lane.p)->f18 = f - v;
-                        ((V_fn_80029CDC_lane_p *)lane.p)->f0 = ((V_fn_80029CDC_lane_p *)lane.p)->fC * ((V_fn_80029CDC_lane_p *)lane.p)->f1C + ((V_fn_80029CDC_lane_p *)lane.p)->f0;
-                        ((V_fn_80029CDC_lane_p *)lane.p)->f1C = arg2;
+                        self->f18 = f - v;
+                        self->f0 = self->fC * self->f1C + self->f0;
+                        self->f1C = arg2;
                         break;
                     }
-                    ((V_fn_80029CDC_lane_p *)lane.p)->f1C = v - f;
-                    if (((V_fn_80029CDC_lane_p *)lane.p)->f10.u == ABDA_SWAP32(track->f0) - 1) {
+                    self->f1C = v - f;
+                    if (self->f10.u == ABDA_SWAP32(track->f0) - 1) {
                         if (ABDA_SWAP32(arg0->f2C->f18) == 0) {
-                            ((V_fn_80029CDC_lane_p *)lane.p)->f20 = 1;
+                            self->f20 = 1;
                             break;
                         }
-                        ((V_fn_80029CDC_lane_p *)lane.p)->f10.i = 0;
+                        self->f10.i = 0;
                     } else {
-                        ((V_fn_80029CDC_lane_p *)lane.p)->f10.i = ((V_fn_80029CDC_lane_p *)lane.p)->f10.i + 1;
+                        self->f10.i = self->f10.i + 1;
                     }
                     fn_8002A190(arg0, j);
                 }

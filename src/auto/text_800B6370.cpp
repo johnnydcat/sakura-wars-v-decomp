@@ -271,11 +271,12 @@ typedef struct V_fn_800B6540_arg1 {
     s32 f10C;
 } V_fn_800B6540_arg1;
 void fn_800B6540(void *arg0, Obj803EC450 *arg1) {
+    V_fn_800B6540_arg1 *self = (V_fn_800B6540_arg1 *)arg1;
     s32 fn_800B6618(s32, s32);
     S800B6540_slot *slot;
 
     slot = (S800B6540_slot *)((u8 *) arg0 + fn_800B6618((s32)arg0, arg1->f108) * 4);
-    ((V_fn_800B6540_arg1 *)arg1)->f10C = (s32)slot->f44;
+    self->f10C = (s32)slot->f44;
     slot->f44 = arg1;
 }
 
@@ -365,14 +366,20 @@ s32 fn_800B6764(Obj803EC470 *arg0) {
     return arg0->f3C;
 }
 
-void fn_800B676C(void *arg0,s32 arg1,s32 arg2) {
+typedef struct T_fn_800B676C_arg0 {
+    u8 p0[0x84];
+    u8 f84;
+    u8 p85[0x3FF];
+    u8 f484;
+} T_fn_800B676C_arg0;
+void fn_800B676C(T_fn_800B676C_arg0 *arg0,s32 arg1,s32 arg2) {
 u32 pivot;
 s32 right;
 s32 left;
 u32 *items;
 u32 *keys;
-keys=(u32 *)((u8 *)arg0+0x484);
-items=(u32 *)((u8 *)arg0+0x84);
+keys=(u32 *)(&arg0->f484);
+items=(u32 *)(&arg0->f84);
 left=arg1;
 right=arg2;
 pivot=keys[arg1+(arg2-arg1)/2];
@@ -392,8 +399,8 @@ if(arg2-arg1==1) return;
 if(pivot>keys[left]) left++;
 else right--;
 }
-if(arg1<right) fn_800B676C(arg0,arg1,right);
-if(left<arg2) fn_800B676C(arg0,left,arg2);
+if(arg1<right) fn_800B676C((T_fn_800B676C_arg0 *)(arg0),arg1,right);
+if(left<arg2) fn_800B676C((T_fn_800B676C_arg0 *)(arg0),left,arg2);
 }
 
 void *fn_80362980(void *);
@@ -404,7 +411,7 @@ void fn_800B68AC(Obj803EC470 *arg0) {
     s32 i;
 
     if (arg0->f884 > 0) {
-        fn_800B676C(arg0, 0, arg0->f884 - 1);
+        fn_800B676C((T_fn_800B676C_arg0 *)(arg0), 0, arg0->f884 - 1);
         fn_8039E28C(fn_80362980(lbl_805709A0));
         fn_800B673C(arg0);
         p = arg0;
@@ -482,6 +489,12 @@ M2C_UNK fn_800B6A00(Obj803EC450 *arg0, s32 arg1) {
 
 void fn_800B6AC0(Obj803EC450 *arg0);
 
+typedef struct T_fn_800B6B20_arg0 {
+    u8 p0[0x14];
+    u8 f14;
+    u8 p15[0x2F];
+    u8 f44;
+} T_fn_800B6B20_arg0;
 void fn_800B6AC0(Obj803EC450 *arg0) {
     s32 fn_8000FD20();
     void fn_800B6B20(s32);
@@ -504,13 +517,18 @@ void fn_800B6B1C(void) {
 void fn_800B6B20(s32 arg0);
 
 void fn_800B6B20(s32 arg0) {
+    Obj803EC450 *arg0_t = (Obj803EC450 *)arg0;
+    T_fn_800B6B20_arg0 *arg0T = (T_fn_800B6B20_arg0 *)arg0;
+    Obj803EC450 *q = arg0_t;
+    Obj803EC450 *p = q;
+    Obj803EC450 *self = p;
     extern const f32 lbl_80571DF8;
     extern const f32 lbl_80571DFC;
     M2C_UNK fn_8039E28C(void *);
-    f32 o, z; Obj803EC450 *obj = (Obj803EC450 *)arg0;
+    f32 o, z; Obj803EC450 *obj = self;
 
-    fn_8039E28C((u8 *) arg0 + 0x14);
-    fn_8039E28C((u8 *) arg0 + 0x44);
+    fn_8039E28C(&arg0T->f14);
+    fn_8039E28C(&arg0T->f44);
     /* The target loads 0.0f, then 1.0f, then storesload of 1.0f sinks below the
        first store and a non-const one is an alias predecessor of that store with latency 2 (it is issued first
        and the store one cycle late). Volatile accesses keep their order with latenare both volatile, so the load is pinned just before the store. */
@@ -594,6 +612,10 @@ fn_80362968(lbl_805709A0);
 #pragma opt_loop_invariants off
 void fn_800B6D98(Obj804026CC *arg0, s32 arg1, Obj804026CC *arg2, const void *arg3, s32 arg4, s32 arg5);
 
+typedef struct T_fn_800B735C_arg0 {
+    u8 p0[0x14];
+    u8 f14;
+} T_fn_800B735C_arg0;
 void fn_800B6D98(Obj804026CC *arg0, s32 arg1, Obj804026CC *arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E270(u32, u32);
     void fn_8039E2A8(s32, void *, void *);
@@ -607,7 +629,7 @@ void fn_800B6D98(Obj804026CC *arg0, s32 arg1, Obj804026CC *arg2, const void *arg
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_8000FC40();
-    s32 fn_800B735C(void *, Obj804026CC *, s32, u32 *);
+    s32 fn_800B735C(T_fn_800B735C_arg0 *, Obj804026CC *, s32, u32 *);
     extern S800B6C78_mgr *lbl_805709A0;
     extern s32 lbl_8056FE70;
     S800B6D98_mgr *mgr;
@@ -732,7 +754,7 @@ c = colors[i];
         p = (Obj804026CC *)arg0->fFC;
         while (p != 0) {
             if (p->fDC >= 0) {
-                if (fn_800B735C((void *) arg0, (Obj804026CC *)buf, (s32) sp18, sp8) != 0) {
+                if (fn_800B735C((T_fn_800B735C_arg0 *)((void *) arg0), (Obj804026CC *)buf, (s32) sp18, sp8) != 0) {
                     fn_800B6D98(p, arg1, (Obj804026CC *)sp18, sp8, arg0->f98, arg5);
                     buf += 0x38;
                 }
@@ -802,11 +824,12 @@ void fn_800B7358(void) {
 
 }
 
-s32 fn_800B735C(void *arg0, Obj804026CC *arg1, s32 arg2, u32 *arg3);
+s32 fn_800B735C(T_fn_800B735C_arg0 *arg0, Obj804026CC *arg1, s32 arg2, u32 *arg3);
 
 /* k is a counter nobody reads; the target keeps its increments (opt_dead_assignments off) */
 #pragma opt_dead_assignments off
-s32 fn_800B735C(void *arg0, Obj804026CC *arg1, s32 arg2, u32 *arg3) {
+s32 fn_800B735C(T_fn_800B735C_arg0 *arg0, Obj804026CC *arg1, s32 arg2, u32 *arg3) {
+    T_fn_800B6D98_buf *self = (T_fn_800B6D98_buf *)arg1;
     void fn_8039E2A8(s32, void *, void *);
     u8 *p = (u8 *)arg0;
     s32 i;
@@ -820,7 +843,7 @@ s32 fn_800B735C(void *arg0, Obj804026CC *arg1, s32 arg2, u32 *arg3) {
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
-            c = ((T_fn_800B6D98_buf *)arg1)->f30;
+            c = self->f30;
             if (c != 0xFFFFFFFF) {
                 a = ((u32 *)(p + 0x84))[j];
                 arg3[j] = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
@@ -835,7 +858,7 @@ s32 fn_800B735C(void *arg0, Obj804026CC *arg1, s32 arg2, u32 *arg3) {
         p += 8;
         arg3 += 2;
     }
-    fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
+    fn_8039E2A8(arg2, &arg0->f14, arg1);
     return 1;
 }
 

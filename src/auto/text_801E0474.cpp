@@ -425,12 +425,14 @@ s32 fn_801E0EEC(Obj804087E0 *arg0) {
 
 void fn_801E0EF8(Obj804087E0 *arg0, s32 arg1) {
     extern void *lbl_8043B948[];
+    T801E1B4C_temp_r31 *self;
 
     if (arg1 != 0) {
         arg0->fE8 |= 8;
-        ((T801E1B4C_temp_r31 *)lbl_8043B948[0])->f2C = 1.0f;
-        ((T801E1B4C_temp_r31 *)lbl_8043B948[0])->f30 = 15.0f;
-        ((T801E1B4C_temp_r31 *)lbl_8043B948[0])->f34 = 8.0f;
+        self = (T801E1B4C_temp_r31 *)lbl_8043B948[0];
+        self->f2C = 1.0f;
+        self->f30 = 15.0f;
+        self->f34 = 8.0f;
         return;
     }
     arg0->fE8 &= ~8;
@@ -498,6 +500,8 @@ M2C_UNK fn_801E1018(Obj804087E0 *arg0) {
  u32 tag,key;
  f32 start;
  s32 model,result;
+    V_fn_801E1018_arg0_fA0 *self;
+ T_fn_801E2010_child *obj;
  if(arg0->fB8==6){fn_801E0DE8(arg0,6);return;}
  if(fn_801E0EAC(arg0)) {
  start=-100.0f;arg0->fF4=start;
@@ -519,7 +523,8 @@ fn_800B8A9C(arg0->f98,22);
 fn_8036FDB8(model,22);
 ((M2C_UNK (*)(void *))fn_800B8B6C)(arg0->f98);
 fn_800B8A9C(arg0->fA0,8);
-((V_fn_801E1018_arg0_fA0 *)arg0->fA0)->fE8=arg0->fD8;
+self = (V_fn_801E1018_arg0_fA0 *)arg0->fA0;
+self->fE8=arg0->fD8;
 fn_800B8A9C(arg0->fAC,11);
 ((V_fn_801E1018_arg0_f98 *)arg0->fAC)->fE8=arg0->fE4;
 ((V_fn_801E1018_arg0_f98 *)arg0->fAC)->f11C=1.0f;
@@ -527,7 +532,8 @@ fn_800B8A9C(arg0->fAC,11);
 ((V_fn_801E1018_arg0_f98 *)arg0->fAC)->f128&=0xBFFF;
 fn_8036FDB8(model,12);
 ((M2C_UNK (*)(void *))fn_800B8B6C)(arg0->fAC);
-model=((T_fn_801E2010_child *)arg0->f94)->f48;
+obj = (T_fn_801E2010_child *)arg0->f94;
+model=obj->f48;
 fn_8036FD1C(model,8);tag=0x41444341;
 key=__lwbrx(&tag,0);
 result=fn_8036FEC8(model,8,key);
@@ -658,6 +664,7 @@ void fn_801E8588(void*,void*);M2C_UNK fn_800A6B68(void*,s32,s32);
     s32 time,angle;
     s32 temp_r4;
     void *temp_r3;
+    V_fn_801E14B0_arg0_f98 *self;
 
     if (fn_801E2234(arg0) != 0) {
         if (arg0->fF4 < 64.0f) {
@@ -715,7 +722,8 @@ state5:
                     fn_801E1F7C(arg0, 1, 0x14, 1);
                 }
                 temp_r4_2 = arg0->fCC;
-                if ((s32) (temp_r4_2 + 8) == (s32) ((V_fn_801E14B0_arg0_f98 *)arg0->fA0)->f114) {
+                self = (V_fn_801E14B0_arg0_f98 *)arg0->fA0;
+                if ((s32) (temp_r4_2 + 8) == (s32) self->f114) {
                     arg0->fB8 = temp_r4_2;
                     arg0->fBC = temp_r4_2;
                 } else {
@@ -851,6 +859,7 @@ void fn_801E1B4C(Obj804087E0 *arg0) {
     T801E1B4C_temp_r31 *temp_r31;
     Obj804087E0 *self = arg0;
     T_fn_801E1B4C_temp_r3 *temp_r3;
+    V_fn_801E1B4C_self_f9C *obj;
 
     temp_r31 = (T801E1B4C_temp_r31 *)lbl_8043B948[0];
     temp_r3 = (T_fn_801E1B4C_temp_r3 *)fn_80095D1C(0x1003);
@@ -894,9 +903,10 @@ if ((u32)temp_r0 <= 1) goto idle;
                     }
                     self->fE8 = (s32) (self->fE8 & 0xFFFFFFDF);
                 } return; active: {
+                    obj = (V_fn_801E1B4C_self_f9C *)self->f9C;
 
-                    temp_r0_2 = ((V_fn_801E1B4C_self_f9C *)self->f9C)->f114;
-                    if ((temp_r0_2 == 1) || (temp_r0_2 == 2) || (temp_r0_2 == 0x10) || (done=(((V_fn_801E1B4C_self_f9C *)self->f9C)->f118 == ((V_fn_801E1B4C_self_f9C *)self->f9C)->f124),done)) {
+                    temp_r0_2 = obj->f114;
+                    if ((temp_r0_2 == 1) || (temp_r0_2 == 2) || (temp_r0_2 == 0x10) || (done=(obj->f118 == obj->f124),done)) {
                         if (((s32(*)(void*))fn_801E2100)(self) != 0) {
                             repeat=temp_r31->f64; held=temp_r31->f60;
                             if (((repeat & 1) || (held & 1)) && ((s32) self->fCC != 1)) {

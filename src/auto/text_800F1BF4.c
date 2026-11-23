@@ -45,7 +45,13 @@ s32 fn_800F054C(void);
 s32 fn_800F0554(void);
 s32 fn_800F055C(void);
 void fn_800F1C40(Obj803F82C8 *arg0, s32 arg1);
-s32 fn_800F1DC4(void *arg0, s32 arg1);
+typedef struct T_fn_800F1DC4_arg0 {
+    u8 p0[0x34];
+    char f34;
+    u8 p35[0x2AB];
+    char f2E0;
+} T_fn_800F1DC4_arg0;
+s32 fn_800F1DC4(T_fn_800F1DC4_arg0 *arg0, s32 arg1);
 void fn_800F1E3C(s32 arg0, s32 arg1);
 void fn_800F1E44(s32 arg0, s32 arg1);
 M2C_UNK fn_801A47CC(s32);
@@ -156,7 +162,7 @@ void fn_800F1C40(Obj803F82C8 *arg0, s32 arg1) {
     }
 }
 
-s32 fn_800F1DC4(void *arg0, s32 arg1) {
+s32 fn_800F1DC4(T_fn_800F1DC4_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
@@ -164,8 +170,8 @@ s32 fn_800F1DC4(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *) arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -176,8 +182,8 @@ s32 fn_800F1DC4(void *arg0, s32 arg1) {
 }
 
 void fn_800F1E3C(s32 arg0, s32 arg1) {
-    s32 fn_800F1DC4(void *, s32);
-    fn_800F1DC4((char *) arg0 - 0x34, arg1);
+    s32 fn_800F1DC4(T_fn_800F1DC4_arg0 *, s32);
+    fn_800F1DC4((T_fn_800F1DC4_arg0 *)((char *) arg0 - 0x34), arg1);
 }
 
 void fn_800F1E44(s32 arg0, s32 arg1) {

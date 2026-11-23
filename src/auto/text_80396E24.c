@@ -73,7 +73,8 @@ struct T_fn_8039722C_obj_f1C { T_fn_8039722C_obj_f1C_MEMBERS };
 struct T_fn_8039722C_obj_f14 { T_fn_8039722C_obj_f14_MEMBERS };
 #define T_fn_80397450_arg2_MEMBERS \
     u8 p0[0x8]; \
-    s32 f8;
+    s32 f8; \
+    u8 pC[0x14];
 struct T_fn_80397450_arg2 { T_fn_80397450_arg2_MEMBERS };
 #define T_fn_80397450_arg3_MEMBERS \
     u32 f0;
@@ -85,7 +86,8 @@ struct T_fn_80397450_arg3 { T_fn_80397450_arg3_MEMBERS };
     f32 fC; \
     f32 f10; \
     u32 f14; \
-    u32 f18;
+    u32 f18; \
+    u8 p1C[0x24];
 struct T_fn_80397450_arg1 { T_fn_80397450_arg1_MEMBERS };
 #define T_fn_8039722C_obj_f1C_f1C_MEMBERS \
     u32 f0; \
@@ -279,7 +281,7 @@ void fn_8039740C(S8039740C *arg0, s32 arg1) {
 
 #pragma opt_propagation off /* kept (removing it changes the object): per-pass optimisation switch the allocation/schedule needs; no natural form found */
 
-void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void fn_80397450(s32 arg0, T_fn_80397450_arg1 *arg1, T_fn_80397450_arg2 *arg2, T_fn_80397450_arg3 *arg3, s32 arg4, s32 arg5) {
     void fn_8039EBFC();
     void fn_8039740C(S8039740C *, s32);
     void fn_80396D54(void *);
@@ -298,37 +300,37 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         fn_8039740C((void *)arg0, arg5);
     }
     while (arg4 > 0) {
-        fn_8039EBFC(out, (u8 *)arg0 + ((T_fn_80397450_arg2 *)arg2)->f8 * 0xA0, 0xA0);
-        if (!(((T_fn_80397450_arg3 *)arg3)->f0 & 0x08000000)) {
+        fn_8039EBFC(out, (u8 *)arg0 + arg2->f8 * 0xA0, 0xA0);
+        if (!(arg3->f0 & 0x08000000)) {
             fn_80396D54(out);
         }
-        if (!(((T_fn_80397450_arg3 *)arg3)->f0 & 0x10000000)) {
+        if (!(arg3->f0 & 0x10000000)) {
             fn_80396D58(out);
         }
-        if (!(((T_fn_80397450_arg3 *)arg3)->f0 & 0x20000000)) {
+        if (!(arg3->f0 & 0x20000000)) {
             fn_80396D90(out);
         }
-        if (!(((T_fn_80397450_arg3 *)arg3)->f0 & 0x80000000)) {
+        if (!(arg3->f0 & 0x80000000)) {
             out->f94 = 0;
         }
-        if (!(((T_fn_80397450_arg3 *)arg3)->f0 & 0x40000000)) {
+        if (!(arg3->f0 & 0x40000000)) {
             out->f90 = fn_803A0DFC((const f32 *)arg5);
         }
-        fn_80396CB8((f32 *)out, ((T_fn_80397450_arg1 *)arg1)->f0, ((T_fn_80397450_arg1 *)arg1)->f4);
-        fn_80396CBC(out, ((T_fn_80397450_arg1 *)arg1)->f8);
-        fn_80396D00(out, ((T_fn_80397450_arg1 *)arg1)->fC, ((T_fn_80397450_arg1 *)arg1)->f10);
+        fn_80396CB8((f32 *)out, arg1->f0, arg1->f4);
+        fn_80396CBC(out, arg1->f8);
+        fn_80396D00(out, arg1->fC, arg1->f10);
         a = ((u32)out->f94);
-        b = ((T_fn_80397450_arg1 *)arg1)->f18;
-        c = ((T_fn_80397450_arg1 *)arg1)->f14;
+        b = arg1->f18;
+        c = arg1->f14;
         out->f94 = a | b;
         out->f90 = fn_803A0E70(((u32)out->f90), c);
-        arg3 += 4;
+        arg3++;
         arg4--;
-        out->f9C = arg2;
-        arg2 += 0x20;
-        out->f98 = arg1;
+        out->f9C = (s32)arg2;
+        arg2++;
+        out->f98 = (s32)arg1;
         out = (S8039740C *)((u8 *)out + 0xA0);
-        arg1 += 0x40;
+        arg1++;
     }
 }
 

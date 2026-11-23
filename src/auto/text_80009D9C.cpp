@@ -398,9 +398,11 @@ void fn_8000A410(Obj803DCBC0 *arg0) {
     extern const u64 lbl_803B3368[];
     extern void *lbl_8043B948[];
     u64 input;
+    T_fn_8000A034_obj *self;
 
     if ((arg0->f4 & 0x08000000) == 0) {
-        input = ((T_fn_8000A034_obj *)lbl_8043B948[1])->f48 & 0xFF3FFF;
+        self = (T_fn_8000A034_obj *)lbl_8043B948[1];
+        input = self->f48 & 0xFF3FFF;
         if (arg0->f38 != input) {
             arg0->f38 = input;
             if (input == lbl_803B3368[arg0->f34]) {
@@ -550,6 +552,7 @@ void *lbl_803DCDA0[14] = {
 
 /* unit-local structs (m2 fork A) */
 void *fn_8000A7C0(Obj803DCDA0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Obj803DFE00 *self = (Obj803DFE00 *)arg0;
     s32 fn_80010EB0();
     M2C_UNK fn_800177E8(void *, s32);
     union {
@@ -561,7 +564,7 @@ void *fn_8000A7C0(Obj803DCDA0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     } flags;
 
     fn_800177E8(arg0, arg1);
-    ((Obj803DFE00 *)arg0)->f10 = (M2C_UNK *)lbl_803DCDA0;
+    self->f10 = (M2C_UNK *)lbl_803DCDA0;
     arg0->f0 = 0x50494453;
     arg0->f34 = arg5;
     arg0->f38 = 0;

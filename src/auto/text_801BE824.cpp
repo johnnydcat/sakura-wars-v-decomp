@@ -391,7 +391,7 @@ M2C_UNK fn_8037EDD0(s32, s32, s32);
 
 void fn_801B3040(void *, s32, s32);
 
-s32 fn_8019F284(void *, s32);
+S801A67E0 *fn_8019F284(void *, s32);
 void *fn_801B3780(void *, s32, s32, s32, s32);
 
 s32 fn_801CC724(s32);
@@ -571,6 +571,10 @@ extern s32 lbl_8056FFD0;
 
 M2C_UNK fn_801A2748(void *);
 
+typedef struct T_fn_801C04AC_created {
+    u8 p0[0x14];
+    u8 f14;
+} T_fn_801C04AC_created;
 void fn_801C04AC(Obj803FBC00 *arg0, s32 arg1, s32 arg2);
 
 void fn_801A5B18(void *, s32, s32, s32, s32, f32);
@@ -872,6 +876,9 @@ typedef struct V_fn_801BF250_arg0_f238_arg0_f3B8_4 {
 #pragma opt_common_subs reset
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void fn_801BF250(Obj803FBC00 *arg0) {
+    Obj803FBC00 *arg0T = arg0;
+    Obj803FBC00 *q = arg0;
+    Obj803FBC00 *p = arg0;
     M2C_UNK fn_801B2D10(void *, s32);
     
     T_fn_801C0CC0_p *obj;
@@ -1349,7 +1356,7 @@ s32 fn_801C0458(Obj80406808 *arg0, T_fn_801C03C4_arg0 *arg1) {
 
 void fn_801C04AC(Obj803FBC00 *arg0, s32 arg1, s32 arg2) {
 T_fn_801C04AC_p *p;
-void *created;
+T_fn_801C04AC_created *created;
  s32 zero;
   Ret801C548C fn_801C548C(Arg801C548C);
 void *fn_801B3780(void *,s32,s32,s32,s32);
@@ -1372,10 +1379,10 @@ fn_801C548C(lbl_8056FF88 ? lbl_8056FF88->f88:NULL);
 if(arg1==3) {
 if(!Actor_IsType3(arg0->f94)) {
 zero=Actor_IsZero(arg0);
-created=fn_801B3780(arg0,lbl_8056FFBC->f64->f70,zero ? 12:13,0x27D8,0);
+created=(T_fn_801C04AC_created *)(fn_801B3780(arg0,lbl_8056FFBC->f64->f70,zero ? 12:13,0x27D8,0));
 if(created) {
 fn_801B3040(created,arg0->f90,-1);
-((ClipObj*)((u8*)created+0x14))->v03(6,1);
+((ClipObj*)(&created->f14))->v03(6,1);
 }
 }
 if(arg2) {
@@ -2072,7 +2079,7 @@ static inline void Body801C4808(S_Body801C4808_801BE824 *arg0) {
     void fn_801C2FA8(void *, s32, s32);
     void fn_801C319C(void *);
     s32 fn_8019F8C0(void *);
-    s32 fn_8019F284(void *, s32);
+    S801A67E0 *fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
     T_Body801C4808_b *b;
@@ -2107,7 +2114,7 @@ static inline void Body801C4808(S_Body801C4808_801BE824 *arg0) {
     walk = base;
     i = 0;
     for (; i < count; walk++, i++) {
-        obj = (S801A67E0 *)fn_8019F284(&lbl_8056FFBC->f64, *walk);
+        obj = fn_8019F284(&lbl_8056FFBC->f64, *walk);
         offset = obj->f8A + fn_80169618(((s32)lbl_8056FFBC->f50), obj->f94);
         height = obj->f84;
         total = fn_801C0C48(obj) + (height + offset);
@@ -2124,7 +2131,7 @@ static inline void Body801C4808(S_Body801C4808_801BE824 *arg0) {
     t = min - 1;
     x = t & ~(t >> 31);
     for (j = 0; j < count; j++) {
-        obj = (S801A67E0 *)fn_8019F284(&lbl_8056FFBC->f64, *base);
+        obj = fn_8019F284(&lbl_8056FFBC->f64, *base);
         obj->f98 -= x;
         base++;
     }

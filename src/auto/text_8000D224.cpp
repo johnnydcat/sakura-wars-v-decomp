@@ -746,6 +746,7 @@ return arg0;
 }
 
 void fn_8000D418(Unk8000D224 *arg0) {
+    Obj803DE048 *self = (Obj803DE048 *)arg0;
     void fn_8000D544(S8000D544 *);
     switch ((u32)arg0->unk34) {
     case 0:
@@ -758,7 +759,7 @@ void fn_8000D418(Unk8000D224 *arg0) {
         break;
     case 2:
         if (OSGetIdleThread() == 0) {
-            if (((Obj803DE048 *)arg0)->f60 != 0) {
+            if (self->f60 != 0) {
                 OSReport(lbl_803DE080 + 0x2E, arg0->unk58.unk0);
                 arg0->unk34 = 5;
                 lbl_8056FC40 = 0;

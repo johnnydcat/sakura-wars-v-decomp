@@ -193,6 +193,10 @@ void fn_80194068(Obj80405958 *arg0);
 void fn_801942DC(Obj80405958 *arg0);
 void fn_801943A4(Obj80405958 *arg0);
 void fn_80194A90(Obj80405958 *arg0);
+typedef struct T_fn_80194AFC_p {
+    u8 p0[0x34];
+    char f34;
+} T_fn_80194AFC_p;
 M2C_UNK fn_80194AFC(s32 arg0, s32 arg1);
 void fn_80194B68(s32 arg0, s32 arg1);
 void fn_8019A3D0(void *arg0, s32 arg1);
@@ -405,12 +409,12 @@ M2C_UNK fn_80194AFC(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void *p;
+    T_fn_80194AFC_p *p;
 
-    p = (void *) arg0;
+    p = (T_fn_80194AFC_p *)((void *) arg0);
     if (p != NULL) {
         if (p != NULL) {
-            fn_8019A2F0((char *) p + 0x34, 0);
+            fn_8019A2F0(&p->f34, 0);
             fn_80017824(p, 0);
         }
         if (arg1 > 0) {

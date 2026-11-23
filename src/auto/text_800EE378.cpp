@@ -342,6 +342,7 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
     s32 i;
     s32 err;
     s32 ok;
+    Obj803DFE00 *self;
 
     obj = (UnkEE7F8Obj *) arg0;
     switch (arg0->f58) {
@@ -385,7 +386,8 @@ void fn_800EE7F8(Obj803F7948 *arg0) {
         f = ((Obj803DFE00 *)arg0->f94)->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        f = ((Obj803DFE00 *)arg0->fA0)->f4;
+        self = (Obj803DFE00 *)arg0->fA0;
+        f = self->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
         arg0->fA4 = fn_80010E2C(fn_800AC080(arg0->fA0), 0);

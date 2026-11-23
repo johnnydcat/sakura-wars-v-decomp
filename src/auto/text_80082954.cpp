@@ -135,6 +135,7 @@ void fn_80082BF4(Obj803E91E8 *arg0) {
     s32 sp8;
     s32 var_r3;
     void *temp_r4;
+    Obj803E91E8_fBC *self;
 
     if (arg0->f58 == 0) {
         fn_80082A40(arg0);
@@ -143,7 +144,8 @@ void fn_80082BF4(Obj803E91E8 *arg0) {
         arg0->fB4 = arg0->f3C;
         var_r3 = fn_8000D760(0x128, temp_r4);
         if (var_r3 != 0) {
-            var_r3 = fn_800AC524(var_r3, ((Obj803E91E8_fBC *)arg0->fBC)->fD0, arg0->fB4);
+            self = (Obj803E91E8_fBC *)arg0->fBC;
+            var_r3 = fn_800AC524(var_r3, self->fD0, arg0->fB4);
         }
         arg0->fB8 = var_r3;
         fn_800B6BC4(var_r3, ((s32)arg0->fA8));

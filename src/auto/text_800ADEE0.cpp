@@ -193,13 +193,15 @@ M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *fn_8001BB14(M2C_UNK);
 DelObj4 *owned=((DelObj4 *)arg0->f120);
 Obj803E50A0 *p;
+T_fn_800ADEE0_arg1 *self;
 if(owned) {delete owned;arg0->f120=NULL;}
 p=(Obj803E50A0 *)(fn_8001BB14(0xD0));
 if(p) p=(Obj803E50A0 *)(fn_8001A024(1.0f));
 arg0->f120=p;
 arg0->f124=arg1;
 p->fA4=1;
-fn_8001AC78(arg0->f120,((T_fn_800ADEE0_arg1 *)arg0->f110)->f34,arg0->f124,0,0,0);
+self = (T_fn_800ADEE0_arg1 *)arg0->f110;
+fn_8001AC78(arg0->f120,self->f34,arg0->f124,0,0,0);
 }
 void fn_800AE0E4(Obj803EC290 *arg0) {
     DelObj4 *owned = ((DelObj4 *)arg0->f120);

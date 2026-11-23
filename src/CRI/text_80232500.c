@@ -8,16 +8,12 @@
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_fn_80232AA0_p T_fn_80232AA0_p;
 typedef struct T_fn_8023317C_obj T_fn_8023317C_obj;
-typedef struct T_fn_8023317C_obj_f0 T_fn_8023317C_obj_f0;
 #define T_fn_80232AA0_p_MEMBERS \
     void *f0;
 struct T_fn_80232AA0_p { T_fn_80232AA0_p_MEMBERS };
 #define T_fn_8023317C_obj_MEMBERS \
-    struct T_fn_8023317C_obj_f0 *f0;
+struct T8023317C_e * f0;
 struct T_fn_8023317C_obj { T_fn_8023317C_obj_MEMBERS };
-#define T_fn_8023317C_obj_f0_MEMBERS \
-    u8 unused;
-struct T_fn_8023317C_obj_f0 { T_fn_8023317C_obj_f0_MEMBERS };
 /* .bss of this file (0x804536B8-0x804536C8), in ROM order */
 void (*lbl_804536B8)(void*,s32,s32,s32) = 0;
 s32 lbl_804536BC[1] = {0};
@@ -39,24 +35,24 @@ void adxt_trap_entry(ADXT_OBJ * arg0);
 void fn_80232460(void *arg0) {
     extern void adxt_trap_entry(ADXT_OBJ *);
     s32 temp_r31;
-    s32 self;
+    ADXT_OBJ *self;
     void *temp_r29;
     s32 temp_r28;
     s32 temp_r27;
 
-    self = (s32) arg0;
-    temp_r29 = ((ADXT_OBJ *)self)->sjd;
+    self = (ADXT_OBJ *)((s32) arg0);
+    temp_r29 = self->sjd;
     temp_r28 = ADXSJD_GetLpStartPos(temp_r29);
     temp_r27 = ADXSJD_GetLpStartOfst(temp_r29);
     temp_r31 = ADXSJD_GetLpEndPos(temp_r29);
     ADXSJD_TakeSnapshot(temp_r29);
     ADXSJD_SetTrapCnt(temp_r29, 0);
     temp_r31 -= temp_r28;
-    ((ADXT_OBJ *)self)->trapnsmpl = temp_r31;
+    self->trapnsmpl = temp_r31;
     ADXSJD_SetTrapNumSmpl(temp_r29, temp_r31);
     ADXSJD_SetTrapDtLen(temp_r29, temp_r27);
     ADXSJD_SetDecPos(temp_r29, temp_r28);
-    ADXSJD_EntryTrapFunc(temp_r29, (s32) adxt_trap_entry, self);
+    ADXSJD_EntryTrapFunc(temp_r29, (s32) adxt_trap_entry, (s32)self);
 }
 /* ---- end of moved functions ---- */
 
@@ -227,7 +223,7 @@ void adxt_nlp_trap_entry(ADXT_OBJ * arg0) {
     void SJ_SplitChunk(SJCK *, s32, SJCK *, SJCK *);
     SJCK a, c, b, d;
     s16 hdrA, hdrB;
-    void *self=arg0;
+    ADXT_OBJ *self=(ADXT_OBJ *)arg0;
     s32 n;
     s32 okA;
     s32 okB;
@@ -235,9 +231,9 @@ void adxt_nlp_trap_entry(ADXT_OBJ * arg0) {
     void *stream;
     struct SJ_OBJ *sj;
 
-    stream = ((ADXT_OBJ *)self)->sjd;
-    sj = ((ADXT_OBJ *)self)->sji;
-    if (((ADXT_OBJ *)self)->lnksw == 0) return;
+    stream = self->sjd;
+    sj = self->sji;
+    if (self->lnksw == 0) return;
     hdrB = 0;
     hdrA = 0;
     ADXCRS_Lock();
@@ -281,7 +277,7 @@ void adxt_nlp_trap_entry(ADXT_OBJ * arg0) {
         SJ_UngetChunk(sj, 1, &d);
     }
     ADXCRS_Unlock();
-    ((ADXT_OBJ *)self)->decsmpl += ADXSJD_GetDecNumSmpl(stream);
+    self->decsmpl += ADXSJD_GetDecNumSmpl(stream);
     ADXSJD_Stop(stream);
     ADXSJD_Start(stream);
     ADXSJD_ExecHndl(stream);
@@ -289,7 +285,7 @@ void adxt_nlp_trap_entry(ADXT_OBJ * arg0) {
         ADXT_SetLnkSw(self, 0);
         return;
     }
-    fn_8022D614(stream, ((ADXT_OBJ *)self)->maxdecsmpl);
+    fn_8022D614(stream, self->maxdecsmpl);
     ADXSJD_SetTrapNumSmpl(stream, ADXSJD_GetTotalNumSmpl(stream));
     ADXSJD_SetTrapDtLen(stream, 0);
     ADXSJD_SetTrapCnt(stream, 0);
@@ -482,7 +478,7 @@ void fn_8023317C(ADXT_OBJ *arg0) {
         p = arg0;
         for (i = 0; i < n; i++) {
             obj = (void *)p->sjo[0];
-            lbl_804536C0[0] = ((T8023317C_e *)obj->f0)->f24(obj, 1);
+            lbl_804536C0[0] = obj->f0->f24(obj, 1);
             if (lbl_804536C0[0] >= 0x40) {
                 break;
             }

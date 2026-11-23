@@ -85,8 +85,8 @@ void *fn_803B0BC0(Obj8043A020 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_803B00E4(arg0, 0);
     fn_803B1438(&arg0->f50, 0);
     arg0->f48 = ((u8 *)lbl_8043A020);
-    arg0->f0->f10 = ((u8 *)lbl_8043A020) + 0x34;
-    arg0->f60 = ((u8 *)lbl_8043A020) + 0x1C;
+    arg0->f0->f10 = &lbl_8043A020[13];
+    arg0->f60 = &lbl_8043A020[7];
     arg0->f0->f160 = (u8 *) arg0 + 0x68 - ((u8 *)arg0->f0);
     x = fn_8037EF34(0x53464457);
     arg0->f0->f0 = ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -104,8 +104,8 @@ void *fn_803B0CB4(Obj8043A020 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f48 = ((u8 *)lbl_8043A020);
-        arg0->f0->f10 = ((u8 *)lbl_8043A020) + 0x34;
-        arg0->f60 = ((u8 *)lbl_8043A020) + 0x1C;
+        arg0->f0->f10 = &lbl_8043A020[13];
+        arg0->f60 = &lbl_8043A020[7];
         base = (T_fn_803B0CB4_base *)arg0->f0;
         base->f160 = (s32) arg0 + 0x68 - (s32)base;
         fn_803B27B8(((s32)arg0->f0));

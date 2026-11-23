@@ -391,6 +391,7 @@ void fn_801A3594(Obj804063A8 *arg0) {
 f32 fn_80377D60(s32,s32,void*,void*);
 void fn_801B3054(void*,s32,s32);
 void fn_801A365C(Obj804063A8 *arg0) {
+ActorSpawnVt *self = (ActorSpawnVt *)arg0;
 
 extern T_lbl_8056FFC8 *lbl_8056FFC8;
 struct V4 player[2], trigger[2];
@@ -415,7 +416,7 @@ player[0].z=bounds->f8;
 player[0].w=bounds->fC;
 *(V4Words *)&tempPlayer=V4_Sub((struct V4*)(bounds->f10),bounds);
 V4_CopyFloats(&player[1],&tempPlayer);
-if(!((ActorSpawnVt*)arg0)->v25()) return;
+if(!self->v25()) return;
 if(arg0->f454!=actor->f454) return;
 for(i=0,offset=0;i<arg0->f4D0;offset+=4,i++) {
 item=(S801A33A8 *)(M2C_FIELD(arg0->f4CC,u8**,offset));
@@ -579,7 +580,13 @@ s32 fn_801A3CE0(Obj804063A8 *arg0, s32 arg1) {
     return (temp_r3 + arg0->f4D0 + 0xF) & 0xFFFFFFF0;
 }
 
-s32 fn_801A3D90(void *arg0, s32 arg1) {
+typedef struct T_fn_801A3D90_arg0 {
+    u8 p0[0x34];
+    char f34;
+    u8 p35[0x2AB];
+    char f2E0;
+} T_fn_801A3D90_arg0;
+s32 fn_801A3D90(T_fn_801A3D90_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
@@ -587,8 +594,8 @@ s32 fn_801A3D90(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         if (arg0 != NULL) {
-            fn_80174E6C((char *) arg0 + 0x2E0, -1);
-            fn_8019A2F0((char *) arg0 + 0x34, 0);
+            fn_80174E6C(&arg0->f2E0, -1);
+            fn_8019A2F0(&arg0->f34, 0);
             fn_80017824(arg0, 0);
         }
         if (arg1 > 0) {
@@ -599,8 +606,8 @@ s32 fn_801A3D90(void *arg0, s32 arg1) {
 }
 
 void fn_801A3E08(s32 arg0, s32 arg1) {
-    s32 fn_801A3D90(void *, s32);
-    fn_801A3D90((char *) arg0 - 0x34, arg1);
+    s32 fn_801A3D90(T_fn_801A3D90_arg0 *, s32);
+    fn_801A3D90((T_fn_801A3D90_arg0 *)((char *) arg0 - 0x34), arg1);
 }
 
 void fn_801A54E8(void);

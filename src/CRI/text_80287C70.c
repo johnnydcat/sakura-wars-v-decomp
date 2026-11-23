@@ -115,12 +115,13 @@ typedef struct T_fn_80287D68_arg0 {
     void (*f18)(s32, s32, s32, s32);
 } T_fn_80287D68_arg0;
 void fn_80287D68(S80287D68 *arg0, s32 arg1, s32 arg2) {
+    T_fn_80287D68_arg0 *self = (T_fn_80287D68_arg0 *)arg0;
     void (*temp_r12)(s32, s32, s32, s32);
     s32 a;
     s32 b;
     s32 c;
 
-    temp_r12 = ((T_fn_80287D68_arg0 *)arg0)->f18;
+    temp_r12 = self->f18;
     a = arg0->f8;
     b = arg0->fC;
     c = arg0->f10;
@@ -135,12 +136,13 @@ typedef struct T_fn_80287DC0_arg0 {
     void (*f1C)(s32, u8, u8, u8);
 } T_fn_80287DC0_arg0;
 void fn_80287DC0(S80287DC0 *arg0, s32 arg1, s32 arg2) {
+    T_fn_80287DC0_arg0 *self = (T_fn_80287DC0_arg0 *)arg0;
     void (*temp_r12)(s32, u8, u8, u8);
     u8 a;
     u8 b;
     u8 c;
 
-    temp_r12 = ((T_fn_80287DC0_arg0 *)arg0)->f1C;
+    temp_r12 = self->f1C;
     a = arg0->f14;
     b = arg0->f15;
     c = arg0->f16;
@@ -154,12 +156,13 @@ typedef struct T_fn_80287DEC_arg0 {
     void (*f20)(s32, u8, u8, u8);
 } T_fn_80287DEC_arg0;
 void fn_80287DEC(S80287DC0 *arg0, s32 arg1, s32 arg2) {
+    T_fn_80287DEC_arg0 *self = (T_fn_80287DEC_arg0 *)arg0;
     void (*temp_r12)(s32, u8, u8, u8);
     u8 a;
     u8 b;
     u8 c;
 
-    temp_r12 = ((T_fn_80287DEC_arg0 *)arg0)->f20;
+    temp_r12 = self->f20;
     a = arg0->f14;
     b = arg0->f15;
     c = arg0->f16;

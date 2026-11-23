@@ -37,7 +37,7 @@ void *fn_8019291C(Obj80405780 *arg0) {
     extern void *lbl_80405780[];
     fn_801BE204();
     arg0->f10 = lbl_80405780;
-    arg0->f34 = ((u8 *)lbl_80405780) + 0x38;
+    arg0->f34 = &lbl_80405780[14];
     arg0->f0 = 0x44544143;
     return arg0;
 }
@@ -51,16 +51,20 @@ void fn_80192970(void) {
 
 }
 
+typedef struct T_fn_80192974_p {
+    u8 p0[0x34];
+    char f34;
+} T_fn_80192974_p;
 M2C_UNK fn_80192974(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void *p;
+    T_fn_80192974_p *p;
 
     p = (void *) arg0;
     if (p != NULL) {
         if (p != NULL) {
-            fn_8019A2F0((char *) p + 0x34, 0);
+            fn_8019A2F0(&p->f34, 0);
             fn_80017824(p, 0);
         }
         if (arg1 > 0) {

@@ -191,16 +191,16 @@ M2C_UNK fn_801BE204(void *, s32, s32, s32, s32);
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 void *fn_80192BB8(Obj80405854 *arg0) {
 extern void *lbl_80405854[];
-extern s32 lbl_8056FF48;
+extern T_lbl_8056FF48 *lbl_8056FF48;
 extern const f32 lbl_80573420;
 Obj80406E20 *obj;
 Obj80406E20V *child;
 ((M2C_UNK (*)(void *))fn_801BE204)(arg0);
 arg0->f10 = lbl_80405854;
-arg0->f34 = (u8 *)lbl_80405854+0x38;
+arg0->f34 = &lbl_80405854[14];
 arg0->f0=0x59525344;
 arg0->f4|=0x80000000;
-lbl_8056FF48=(s32)arg0;
+lbl_8056FF48=(T_lbl_8056FF48 *)(arg0);
 arg0->f60=0;
 arg0->f64=0;
 arg0->f68 = 0;
@@ -219,7 +219,7 @@ return arg0;
 void fn_80192CA0(Obj80405854 *arg0) {
     void fn_80192CE0(Obj80405854 *);
     M2C_UNK fn_801BE2D0(void *);
-    extern s32 lbl_8056FF48;
+    extern T_lbl_8056FF48 *lbl_8056FF48;
 
     fn_80192CE0(arg0);
     lbl_8056FF48 = 0;
@@ -631,11 +631,12 @@ s32 fn_801A5D48(void *,void *,s32,s32,s32);
 M2C_UNK fn_8001169C(void *);
 s32 fn_801B2D98(void *,u32,s32);
 void fn_8019FC44(s32,s32,f32);
-extern s32 lbl_8056FF48;
+extern T_lbl_8056FF48 *lbl_8056FF48;
 extern s32 lbl_805738F4;
 extern s32 lbl_805738F8;
 extern const f32 lbl_80573420;
 Obj80406E20 *obj; void **cursor; u32 count,i; u32 index; Obj803EC3F8 *table; T_fn_80193834_entry *entry; s32 value;
+Obj80406E20_f1A8 *self;
 obj=(Obj80406E20 *)fn_8019F284(&lbl_8056FFBC->f64,arg0->fF0);
 if(obj) switch(arg2) {
 case -1:
@@ -646,10 +647,10 @@ case -1:
  if(entry) { if(entry->f8==0) value=0; else value=entry->f0; } else value=0;
  }
  if(value) {
- if(((T_lbl_8056FF48 *)lbl_8056FF48)->f4&2) {
- fn_801A5D48(obj,((T_lbl_8056FF48 *)lbl_8056FF48)->f6C,fn_801C113C(obj),1,6);
- fn_8001169C(((T_lbl_8056FF48 *)lbl_8056FF48)->f6C);
- ((T_lbl_8056FF48 *)lbl_8056FF48)->f6C=0;
+ if(lbl_8056FF48->f4&2) {
+ fn_801A5D48(obj,lbl_8056FF48->f6C,fn_801C113C(obj),1,6);
+ fn_8001169C(lbl_8056FF48->f6C);
+ lbl_8056FF48->f6C=0;
  }
  fn_801B1148((s32)obj,5,0,-1);
  } else {
@@ -665,7 +666,8 @@ case -1:
  }
  }
  }
- ((Obj80406E20_f1A8 *)obj->f1A8)->fC8 = 0;
+ self = (Obj80406E20_f1A8 *)obj->f1A8;
+ self->fC8 = 0;
  break;
 case 1: obj->fB0|=0x20; break;
 case 2: case 4:
@@ -747,6 +749,6 @@ void *lbl_80405854[21] = {
 /* data (moved from auto_data/rodata_803C0250.c) */
 extern const char lbl_803C24A0[16] = "def+SLG/UNIT";
 
-s32 lbl_8056FF48 = 0;
+T_lbl_8056FF48 *lbl_8056FF48 = 0;
 
 } /* extern "C" */

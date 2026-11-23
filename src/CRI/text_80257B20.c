@@ -63,6 +63,7 @@ typedef struct V_fn_80257BE8_arg0 {
     void (*fBDC)(s32);
 } V_fn_80257BE8_arg0;
 s32 fn_80257BE8(S80256B18 *arg0, s32 arg1) {
+    V_fn_80257BE8_arg0 *self = (V_fn_80257BE8_arg0 *)arg0;
     extern void *lbl_80471E10[];
     void (*temp_r12)(s32);
 
@@ -77,7 +78,7 @@ s32 fn_80257BE8(S80256B18 *arg0, s32 arg1) {
     } else {
         arg0->fBE4 = arg1;
         if (arg1 != 0) {
-            temp_r12 = ((V_fn_80257BE8_arg0 *)arg0)->fBDC;
+            temp_r12 = self->fBDC;
             if (temp_r12 != NULL) {
                 temp_r12(arg0->fBE0);
             }

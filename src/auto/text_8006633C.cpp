@@ -139,6 +139,7 @@ typedef struct T_fn_8006633C_arg0 {
     ConfigTable_8006633C f158;
 } T_fn_8006633C_arg0;
 void *fn_8006633C(Obj803E7460 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+T_fn_8006633C_arg0 *self = (T_fn_8006633C_arg0 *)arg0;
 
 extern T_lbl_805709A0 *lbl_805709A0;
 extern const f32 lbl_80571738;
@@ -172,7 +173,7 @@ arg0->f14C=2097184;
 arg0->f148=0;
 arg0->f154=1048592;
 arg0->f150=0;
-((T_fn_8006633C_arg0 *)arg0)->f158=*(ConfigTable_8006633C *)(lbl_803B7F48+0x20);
+self->f158=*(ConfigTable_8006633C *)(lbl_803B7F48+0x20);
 arg0->f2A8=0;
 arg0->f2AC=0;
 obj=(Obj803E71D0V *)fn_8001787C(240);
@@ -410,9 +411,10 @@ return value;
 f32 fn_80066EA0(Obj803E7460 *arg0, S80015350 *arg1, s32 arg2);
 
 f32 fn_80066EA0(Obj803E7460 *arg0, S80015350 *arg1, s32 arg2) {
+    T_fn_80066588_arg0 *self = (T_fn_80066588_arg0 *)arg0;
     extern T_lbl_8043B210 lbl_8043B210;
 
-    if (arg2 != 0 && (arg1->f48 & ((T_fn_80066588_arg0 *)arg0)->f150) != 0) {
+    if (arg2 != 0 && (arg1->f48 & self->f150) != 0) {
         return 10.0f * (arg0->f130 * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44));
     }
     return arg0->f130 * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44);

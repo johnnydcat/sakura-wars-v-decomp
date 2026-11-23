@@ -325,7 +325,7 @@ struct T_fn_801A8EBC_self { T_fn_801A8EBC_self_MEMBERS };
 struct T_fn_801A8EBC_tbl { T_fn_801A8EBC_tbl_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
-s32 fn_8019F284(void *, s32);
+S801A67E0 *fn_8019F284(void *, s32);
 
 extern T_lbl_8056FFBC *lbl_8056FFBC;
 

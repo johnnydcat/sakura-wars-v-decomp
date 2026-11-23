@@ -73,6 +73,10 @@ M2C_UNK fn_80173150(void *arg0);
 
 void fn_80173F5C(void *arg0, u32 arg1);
 
+typedef struct T_fn_801746AC_s {
+    u8 p0[0x150];
+    u8 f150;
+} T_fn_801746AC_s;
 void fn_801746AC(Obj804037E8 *arg0) {
     
     M2C_UNK fn_8039E5C8(void *, void *, void *);
@@ -80,7 +84,7 @@ void fn_801746AC(Obj804037E8 *arg0) {
     M2C_UNK fn_803A1240(void *, void *, void *);
     f32 fn_80377728(void *, void *);
     void fn_80371F58(void *, void *);
-    void *s;
+    T_fn_801746AC_s *s;
     T_lbl_8056FFBC_f68 *g;
     u8 *base;
     Obj803EC338 *p;
@@ -107,10 +111,10 @@ void fn_801746AC(Obj804037E8 *arg0) {
         arg0->fDC = v[3];
     }
     g = lbl_8056FFBC->f68;
-    s = g->f46C;
+    s = (T_fn_801746AC_s *)(g->f46C);
     if (s != NULL) {
         fn_801C8D28(s);
-        m = (u8 *)s + 0x150;
+        m = &s->f150;
     } else {
         fn_801C8D28(g);
         m = g->f150;
@@ -127,10 +131,10 @@ void fn_801746AC(Obj804037E8 *arg0) {
     fn_803A1240(&t2, base, base + 0x10);
     *(QuatA040Words *)&qb = *(QuatA040Words *)&t2;
     g = lbl_8056FFBC->f68;
-    s = g->f46C;
+    s = (T_fn_801746AC_s *)(g->f46C);
     if (s != NULL) {
         fn_801C8D28(s);
-        m = (u8 *)s + 0x150;
+        m = &s->f150;
     } else {
         fn_801C8D28(g);
         m = (u8 *)&g->f150;
@@ -349,13 +353,17 @@ void fn_80174D80(void) {
     fn_8016FB80(1);
 }
 
-void *fn_80174D88(void *arg0, s32 arg1) {
+typedef struct T_fn_80174D88_arg0 {
+    u8 p0[0x34];
+    char f34;
+} T_fn_80174D88_arg0;
+void *fn_80174D88(T_fn_80174D88_arg0 *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
 
     if (arg0 != NULL) {
-        fn_8019A2F0((char *) arg0 + 0x34, 0);
+        fn_8019A2F0(&arg0->f34, 0);
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
@@ -365,8 +373,8 @@ void *fn_80174D88(void *arg0, s32 arg1) {
 }
 
 void fn_80174DF0(s32 arg0, s32 arg1) {
-    void *fn_80174D88(void *, s32);
-    fn_80174D88((void *) (arg0 - 0x34), arg1);
+    void *fn_80174D88(T_fn_80174D88_arg0 *, s32);
+    fn_80174D88((T_fn_80174D88_arg0 *)((void *) (arg0 - 0x34)), arg1);
 }
 
 void fn_80174DF8(s32 arg0) {

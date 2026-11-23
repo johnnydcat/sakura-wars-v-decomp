@@ -266,6 +266,8 @@ void fn_80046260(Obj803E60B8 *arg0, s32 arg1) {
 s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1);
 typedef struct Vfn_80046294_arg0 { u8 p0[0x30]; Vec4_80048EF0 f30; u8 p34[0xC]; Vec4_80048EF0 f40; u8 p44[0xC]; Vec4_80048EF0 f50; } Vfn_80046294_arg0;
 s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1) {
+    Vfn_80046294_arg0 *q = (Vfn_80046294_arg0 *)arg0;
+    Vfn_80045FF4_arg0 *p = (Vfn_80045FF4_arg0 *)arg0;
     s32 fn_8038155C();
     f32 fn_80046558(Obj803E60B8 *, s32, f32, f32);
     T_fn_80046294_root *root;
@@ -300,7 +302,7 @@ s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1) {
         break;
     }
     root = *(void **)arg0->f2C;
-    ((Vfn_80045FF4_arg0 *)arg0)->f40 = self->f50;
+    p->f40 = self->f50;
     arg0->f64 = root->f4[(s32)arg0->f60]->f4;
     if (arg1) {
         t = arg0->f68 = fn_80046558(arg0, off,
@@ -322,7 +324,7 @@ s32 fn_80046294(Obj803E60B8 *arg0, s32 arg1) {
         SwapF32p_8004747C(&arg0->f64->f24),
         SwapF32p_8004747C(&arg0->f64->f28));
     if (0.0f == SwapF32p_8004747C(&arg0->f64->f20)) {
-        ((Vfn_80046294_arg0 *)arg0)->f30 = self->f50;
+        q->f30 = self->f50;
         return 0;
     }
     return 1;

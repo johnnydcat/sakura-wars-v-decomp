@@ -595,6 +595,7 @@ void fn_8014C0FC(Obj80401BF0 *arg0) {
 }
 
 void fn_8014C1B0(Obj80401BF0 *arg0) {
+    Obj80403330 *self = (Obj80403330 *)arg0;
     s32 zero;
     s32 off;
     s32 i;
@@ -608,12 +609,13 @@ void fn_8014C1B0(Obj80401BF0 *arg0) {
     }
     if (arg0->f68 != NULL) {
         fn_8000D82C(arg0->f68);
-        ((Obj80403330 *)arg0)->f68 = NULL;
+        self->f68 = NULL;
     }
     arg0->f6C = 0;
 }
 
 void fn_8014C264(Obj80401BF0 *arg0) {
+    Obj80403330 *self = (Obj80403330 *)arg0;
     s32 zero;
     s32 off;
     s32 i;
@@ -627,7 +629,7 @@ void fn_8014C264(Obj80401BF0 *arg0) {
     }
     if (arg0->f70 != NULL) {
         fn_8000D82C(arg0->f70);
-        ((Obj80403330 *)arg0)->f70 = NULL;
+        self->f70 = NULL;
     }
     arg0->f74 = 0;
 }

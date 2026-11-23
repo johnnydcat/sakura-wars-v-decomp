@@ -341,6 +341,7 @@ void fn_8002B134(Obj803E55A0 *arg0) {
  u8 i;
  Obj803E55A0_fA4 *p;
  f32 value;
+ T_8002AEFC_11 *self;
  n=arg0->f2C->f24->f0;
  arg0->fA8=__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7);
  arg0->f30=fn_800241D8(arg0->f28);
@@ -350,7 +351,8 @@ void fn_8002B134(Obj803E55A0 *arg0) {
  arg0->fC0=fn_8037D2CC(lbl_8056FDA0,arg0->fA8*4,0);
  if(arg0->fC0) {
  for(i=0;i<arg0->fA8;i++) {
- p=((T_8002AEFC_11 *)arg0->f2C->f24->f4[i])->f4;
+ self = (T_8002AEFC_11 *)arg0->f2C->f24->f4[i];
+ p=self->f4;
  arg0->fA4=p;
  ((f32 *)arg0->fC0)[i]=ReadSwapF32(&p->f4);
  p=arg0->fA4;

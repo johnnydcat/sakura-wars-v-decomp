@@ -274,7 +274,7 @@ void fn_80094E5C(void *, s32, s32 *);
 Pair base, value;
 Wide a,b,c,d,e;
 s32 out, zero;
-Pair *src = M2C_FIELD(arg0, Pair **, 0x38);
+Pair *src = *(Pair **)&arg0->f38;
 base.a=src->a; base.b=src->b;
 fn_803AD26C(&value,(M2C_UNK *)src);
 switch(arg0->f58) {
@@ -316,6 +316,7 @@ char lbl_803EA360[] = "No Script System";
 #pragma force_active reset
 
 void fn_8008D8F0(Obj803EA408 *arg0) {
+    Obj803EC0E0 *self;
     typedef struct Pair { s32 a, b; } Pair;
     typedef union Wide { u64 v; Pair p; } Wide;
     void fn_8008D3E8(Obj803EA408 *);
@@ -451,7 +452,8 @@ void fn_8008D8F0(Obj803EA408 *arg0) {
         break;
     }
     case 11: {
-        u32 f = ((Obj803EC0E0 *)arg0->fAC)->f4;
+        self = (Obj803EC0E0 *)arg0->fAC;
+        u32 f = self->f4;
         if (f & 0x80000000) break;
         if (f & 0x40000000) {
             fn_800179FC(arg0, msg + 0x124);

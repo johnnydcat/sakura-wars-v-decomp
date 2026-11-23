@@ -860,7 +860,7 @@ arg0->f160 = 0;
 VAt10_8006CD08 *obj;
 obj = (VAt10_8006CD08 *)fn_8001787C(0x140);
 if (obj) obj = (VAt10_8006CD08 *)fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, (const Unk80065930 *)sGrid8006EDB4, 2, 1);
-M2C_FIELD(arg0, void **, 0x15C) = obj;
+*(void **)&arg0->f15C = obj;
 if (lbl_8056FDF8 == 0) {
 a0[0] = 0; a0[1] = 1;
 obj->v16(a0);
@@ -1025,7 +1025,7 @@ arg0->f12C = obj;
 void *obj;
 obj = fn_8001787C(0xf0);
 if (obj) obj = fn_80064CAC(obj, (s32) arg0, -0x4E75, (s32) &lbl_8056EE90, (char *) &lbl_8056EDE8, 0, 0xFF, 0xFF, 1, 0);
-M2C_FIELD(arg0, void **, 0x130) = obj;
+*(void **)&arg0->f130 = obj;
 }
 {
 void *obj;
@@ -1125,6 +1125,11 @@ s32 set26[2];
  Obj803E8960 *group;
  Obj8040A4D0 *manager =(Obj8040A4D0 *)fn_80095D1C(0x105);
  Obj803EC450 *obj; Obj803E71D0_f38 *event;
+    VValue *self;
+    VValue *p;
+    VValue *q;
+    VValue *vT;
+ VValue *v_t;
  if(!manager) {fn_80063770(arg0);return;}
  group=(Obj803E8960 *)fn_8007F8AC((s32)manager,((Obj803E71D0 *)arg0->f108)->fF4);
  obj=0;
@@ -1141,7 +1146,8 @@ s32 set26[2];
  if(action==1) {
  s32 z,y,x;
  value118=((VValue*)arg0->fFC)->v13();x=fn_800B4718(&value118);
- value120=((VValue*)arg0->fF8)->v13();y=fn_800B4718(&value120);
+ self = (VValue *)arg0->fF8;
+ value120=self->v13();y=fn_800B4718(&value120);
  value128=((VValue*)arg0->fF4)->v13();z=fn_800B4718(&value128);
  fn_800944BC((s32)manager,0x1051000,&z,&y,&x);
  }break;
@@ -1152,7 +1158,8 @@ s32 set26[2];
  }break;
  case 3:
  if(action==1) {
- valuef8=((VValue*)arg0->f100)->v13();first=fn_800B4718(&valuef8);
+    p = (VValue *)arg0->f100;
+ valuef8=p->v13();first=fn_800B4718(&valuef8);
  value100=((VValue*)arg0->fF4)->v13();fn_8007FFAC((s32)manager,fn_800B4718(&value100),first);
  }break;
 case 4:
@@ -1171,7 +1178,8 @@ case 7:case 8:case 9:case 10:
  else {{valueb0=((VValue*)arg0->f110)->v13();s32 value=fn_800B4718(&valueb0);control=(u8*)obj+index*4;((T_fn_8006D4F8_control *)control)->f74&=0x00FFFFFF;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<24);}{valuea8=((VValue*)arg0->f114)->v13();s32 value=fn_800B4718(&valuea8);((T_fn_8006D4F8_control *)control)->f74&=0xFFFFFF00;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<0);}{valuea0=((VValue*)arg0->f118)->v13();s32 value=fn_800B4718(&valuea0);((T_fn_8006D4F8_control *)control)->f74&=0xFFFF00FF;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<8);}{value98=((VValue*)arg0->f11C)->v13();s32 value=fn_800B4718(&value98);((T_fn_8006D4F8_control *)control)->f74&=0xFF00FFFF;((T_fn_8006D4F8_control *)control)->f74|=(((u32)value&255)<<16);}}
  }break;
 case 11:
- if(obj) {value150=((VValue*)arg0->f120)->v13();s32 mode=fn_800B4718(&value150);obj->f94=mode;obj->fF0|=0x800;}break;
+ if(obj) {
+    q = (VValue *)arg0->f120;value150=q->v13();s32 mode=fn_800B4718(&value150);obj->f94=mode;obj->fF0|=0x800;}break;
 case 12:case 13:case 14:case 15:case 16:case 17:case 18:case 19:
  if(group) {
  value148=((VValue*)arg0->f124)->v13();s32 mode=fn_800B4718(&value148);
@@ -1186,7 +1194,9 @@ case 12:case 13:case 14:case 15:case 16:case 17:case 18:case 19:
  }break;
 case 22:case 23:
  if(action==1) {
- s32 x,y,one;one=1;value88=((VValue*)arg0->f150)->v13();y=fn_800B4718(&value88);value90=((VValue*)arg0->f14C)->v13();x=fn_800B4718(&value90);fn_800944BC((s32)manager,0x1051003,&x,&y,&one);
+ s32 x,y,one;one=1;
+    vT = (VValue *)arg0->f150;value88=vT->v13();y=fn_800B4718(&value88);
+ v_t = (VValue *)arg0->f14C;value90=v_t->v13();x=fn_800B4718(&value90);fn_800944BC((s32)manager,0x1051003,&x,&y,&one);
  f32 f; s32 zero,again;again=1;zero=0;f=1.0f;
  fn_800944BC((s32)manager,0x1051002,&f,&zero,&again);fn_80094348((s32)manager,0x1051005);
  }break;
@@ -1275,7 +1285,8 @@ void fn_8006E780(Obj803E79AC *arg0) {
  void fn_8036E770(f32 *,s32,s32,s32);
  M2C_UNK fn_8036E3A4(void);
  s32 fn_8000FC40(void);
- f32 pts[5][4]; struct P6E780 { s32 x, y; } s; struct P6E780 *ps=&s;
+ f32 pts[5][4];
+    Obj803E71D0 *self; struct P6E780 { s32 x, y; } s; struct P6E780 *ps=&s;
  f32 px,py;
  f32 ax,bx;
  T_fn_8006E780_o *o;
@@ -1289,7 +1300,8 @@ void fn_8006E780(Obj803E79AC *arg0) {
  mgr=fn_80095D1C(0x105);
  if(mgr==0) return;
  o=(T_fn_8006E780_o *)0;
- p=(Obj803E71D0_f38 *)fn_8007F8AC(mgr,((Obj803E71D0 *)arg0->f108)->fF4);
+ self = (Obj803E71D0 *)arg0->f108;
+ p=(Obj803E71D0_f38 *)fn_8007F8AC(mgr,self->fF4);
  if(p) o=p->fB8;
  p=arg0->f38;
  if(p->f8!=arg0) return;
