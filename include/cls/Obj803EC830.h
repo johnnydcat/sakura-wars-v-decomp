@@ -1,9 +1,9 @@
 #ifndef CLS_OBJ803EC830_H
 #define CLS_OBJ803EC830_H
 #include "cls/IzBase.h"
-/* Obj803EC830_f3C: Obj803EC830.f3C[i], a 4-float record (fn_800BE044) */
+/* Obj803EC830_f3C: Obj803EC830.f3C[i], a 4-float record (Obj803EC830_CalcTable) */
 typedef struct Obj803EC830_f3C { f32 f0; f32 f4; f32 f8; f32 fC; } Obj803EC830_f3C;
-/* Obj803EC830: vtable lbl_803EC830 (auto/text_800BC65C.cpp); ctor/dtor fn_800BDDF8, fn_800BDEA8; alloc size 0x58; base IzBase.
+/* Obj803EC830: vtable lbl_803EC830 (auto/text_800BC65C.cpp); ctor/dtor Obj803EC830_ctor, Obj803EC830_dtor; alloc size 0x58; base IzBase.
  * Own member list (the IzBase members typed as this class uses them: floats at 0x20..0x38 and 0x4C). */
 #define Obj803EC830_MEMBERS \
     s32 f0; \

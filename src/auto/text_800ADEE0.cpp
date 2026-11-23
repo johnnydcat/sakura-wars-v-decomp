@@ -67,7 +67,7 @@ typedef struct S800AE144_mgr_f120 { S800AE144_mgr_f120_MEMBERS } S800AE144_mgr_f
     void *f48; \
     s32 f4C;
 typedef struct S800AE3C4_p2 { S800AE3C4_p2_MEMBERS } S800AE3C4_p2;
-/* S800AE5E8_next: pointer type inferred from use (tinf): GnuEffectFile_Release:next, GnuEffectFile_Release:node, GnuEffectParts_Create:entry */
+/* S800AE5E8_next: pointer type inferred from use (tinf): GnuEffectFile_Release:next, GnuEffectFile_Release:node, GnuEffectFile_CreateParts:entry */
 #define S800AE5E8_next_MEMBERS \
     void *f0; \
     s32 f4; \
@@ -392,7 +392,7 @@ void GnuEffectFile_DetachParts(GnuEffectFile *arg0, void **arg1) {
     }
 }
 
-s32 GnuEffectFile_CheckChunk(GnuEffectFile *arg0, u32 *arg1, u32 *arg2) {
+s32 GnuEffectFile_SetupAbkData(GnuEffectFile *arg0, u32 *arg1, u32 *arg2) {
 
     void *AbkNew(s32);
     s32 *AbkData_ctor(void *, u32 *);
@@ -476,7 +476,7 @@ void GnuEffectFile_Phase2Pre(GnuEffectFile *arg0) {
  memory=GnkMainHeapAlloc(size,0);
  ((M2C_UNK(*)(s32,s32,s32))IzMemCopy)(memory,arg0->f38,size);
  arg0->f38=memory;
- GnuEffectFile_CheckChunk(arg0,(u32*)memory,(u32 *)arg0->f3C);
+ GnuEffectFile_SetupAbkData(arg0,(u32*)memory,(u32 *)arg0->f3C);
  arg0->f4C++;break;
  case 7:
  if(!AbkData_IsResourceReady(arg0->f34,arg0->f3C,0))break;
@@ -502,7 +502,7 @@ void GnuEffectFile_Phase3Pre(GnuEffectFile *arg0) {
     GnuParts_DrawRoot((s32)arg0->f54);
 }
 
-void *GnuEffectParts_Create(GnuEffectFile *arg0, s32 arg1, s32 arg2) {
+void *GnuEffectFile_CreateParts(GnuEffectFile *arg0, s32 arg1, s32 arg2) {
     void *GnkNew(M2C_UNK);
     void *GnuEffectParts_ctor(GnuEffectParts *arg0,s32 arg1,s32 arg2,s32 arg3);
     void GnuParts_SetParent(void *, void *);
@@ -563,7 +563,7 @@ M2C_UNK GnuParts_DrawRoot(s32 arg0);
 
 void GnuParts_CalcMatrix(Transform7230 *arg0);
 
-void GnuParts_ResetState(void *arg0, void *arg1);
+void GnuParts_GetNodeMatrix(void *arg0, void *arg1);
 
 s32 GnuParts_GetNodeIndex(void);
 
@@ -587,7 +587,7 @@ void *GnuEffectFile_vtbl[14] = {
 };
 void *GnuEffectParts_vtbl[8] = {
     0, 0, &GnuEffectParts_dtor, &GnuEffectParts_Draw,
-    &GnuParts_ResetState, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
+    &GnuParts_GetNodeMatrix, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 
 /* .rodata 803B9120-803B9168 */

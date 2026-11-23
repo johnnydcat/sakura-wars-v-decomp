@@ -38,7 +38,7 @@ typedef struct T8007C374_node {
     T8007C7D8_node *f14; \
     s32 f18;
 typedef struct T8007C7D8_node { T8007C7D8_node_MEMBERS } T8007C7D8_node;
-/* T8007CA54_temp_r31: object behind MrsPlnAction_AddAction:p, MrsPlnAction_GetAction:temp_r3, MrsPlnAction_RequestDelete:p, MrsPlnAction_Play:temp_r3 (+2 more) (inferred from its accesses, s51) */
+/* T8007CA54_temp_r31: object behind MrsPlnAction_AddAction:p, MrsPlnAction_GetAction:temp_r3, MrsPlnAction_RequestDelete:p, MrsPlnAction_PostWait:temp_r3 (+2 more) (inferred from its accesses, s51) */
 typedef struct T8007CA54_temp_r31 {
     u8 p0[0x8];
     struct T_fn_8007C7D8_child *f8;
@@ -409,7 +409,7 @@ node=node->f14;
 }
 }
 
-s32 MrsPlnAction_Play(Obj803E8AEC *arg0, s32 arg1, s32 arg2) {
+s32 MrsPlnAction_PostWait(Obj803E8AEC *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MrsUnit_PostCommand2(void *, s32, s32 *, s32 *);
     s32 spC;
     s32 sp8;
@@ -427,7 +427,7 @@ s32 MrsPlnAction_Play(Obj803E8AEC *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 MrsPlnAction_IsPlaying(void) {
+s32 MrsPlnAction_IsWaitPending(void) {
     void *MrsPlnAction_FindInfo(Obj803E8AEC *arg0, u32 arg1);
     T8007CA54_temp_r31 *temp_r3;
 
@@ -481,7 +481,7 @@ void MrsPlnAction_loadhsl(Obj803E8AE0 *arg0) {
 }
 void MrsPlnAction_wait(Obj803E8AEC *arg0) {
     void *ScrSystem_Get(void);
-    void *ScrSystem_FindHandle(void *, s32);
+    void *ScrSystem_FindProcess(void *, s32);
     void MrsUnit_SetResult(void *, s32 *);
     void MrsPlnAction_DeleteInfo(Obj803E8AEC *arg0, u32 arg1);
     s32 sp8;
@@ -493,7 +493,7 @@ void MrsPlnAction_wait(Obj803E8AEC *arg0) {
         return;
     }
     if (arg0->f34 >= 2) {
-        temp_r3 = (T_fn_8007CA54_temp_r3 *)ScrSystem_FindHandle(ScrSystem_Get(), arg0->f3C);
+        temp_r3 = (T_fn_8007CA54_temp_r3 *)ScrSystem_FindProcess(ScrSystem_Get(), arg0->f3C);
         if (temp_r3 != NULL) {
             temp_r3->f1C = temp_r3->f1C - 1;
         }

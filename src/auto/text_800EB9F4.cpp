@@ -121,7 +121,7 @@ void * LdPotHelp_ctor(void *arg0, s32 arg1, s32 arg2);
 
 void * LdPotInput_ctor(void *arg0,void *arg1,s32 arg2);
 
-void fn_800EAB58(void);
+void LdPotInput_ResetPasswordFlags(void);
 
 void * LdPotIssue_ctor(void *arg0, s32 arg1, s32 arg2);
 
@@ -196,7 +196,7 @@ u32 flags; s32 v; GnkPadClient *q;
     T_LdPot_Phase2Pre_p *p;
 switch (arg0->f34) {
 case 1:
-fn_800EAB58();
+LdPotInput_ResetPasswordFlags();
 p=(T_LdPot_Phase2Pre_p *)AbkNew(0xD0); if(p) p=(T_LdPot_Phase2Pre_p *)AbkPlayer_ctor(1.0f);
 arg0->f44= (s32)(p);
 p=(T_LdPot_Phase2Pre_p *)arg0->f40;

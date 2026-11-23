@@ -194,7 +194,7 @@ M2C_UNK HyObject_SetBlendWeight(void *, f32);
 
 void fn_801BFC14(s32);
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 void GnuMdlInfo_DetachGro3(void *, u32);
 void GnuMdlInfo_DetachData(void *, u32);
@@ -274,7 +274,7 @@ void *SlgUnit_ctor(SlgUnit *arg0, s32 arg1, s32 arg2, s32 arg3, Obj80406E20_f240
     SlgUnit *self = arg0;
 M2C_UNK GnkTask_ctor2(void*,s32);M2C_UNK SlgMsgNode_ctor(s32,s32);void SlgCollisionObj_ctor(void*,s32);
 void *GnkNew(s32);void *GnkTask_New(s32);
-void *HyCollider_ctor(void*);void *HyObject_ctor(void*);
+void *Obj80438980_ctor(void*);void *HyObject_ctor(void*);
 M2C_UNK IzMtx_Identity(s32);void IzMemSet(void*,s32,s32);
 s32 fn_801C113C(void*);s32 fn_801CC868(s32,s32);
 void *GnuMdlInfo_ctor(void*);s32 GnuCcol_ctor(s32);void *GnuCod_ctor(void*,void*);
@@ -516,7 +516,7 @@ modeDone:
 loop_16:
     var_r3 = (void *)(GnkNew(0x40));
     if (var_r3 != 0) {
-        var_r3 = (void *)(HyCollider_ctor(var_r3));
+        var_r3 = (void *)(Obj80438980_ctor(var_r3));
     }
     arg0->f1F0[var_r25] = var_r3;
     if (var_r3 != 0) {
@@ -1136,7 +1136,7 @@ void SlgUnit_Phase2Post(SlgUnitTn2 *arg0) {
  T_lbl_8056FFBC_f50_rec *q;
  if (ActorCheck25((Obj80406E20V *)arg0)) {
  if(((s32)arg0->f46C)|| (arg0->fA4&0x02000000)) SlgUnit_UpdateTransform(arg0);
- if(arg0->f8C->f4==arg0 && *SlgUnit_GetTeamData(arg0)==2) {
+ if(arg0->f8C->f4==arg0 && *SlgUnit_GetFieldData(arg0)==2) {
  dt=(gSlgRoot->f5C->f18&0x0ED00000)==0x0ED00000?0.0f:gSlgRoot->f50;
  p=gSlgWork->f50;
  if(p) { idx=(&gSlgFlag->f0)[(u32)(gSlgFlag->f8+0xB0)]&15; q=&p->f40[idx]; }

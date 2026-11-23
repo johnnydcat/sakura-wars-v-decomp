@@ -164,7 +164,7 @@ typedef void Ret801C8D28;
 
 void SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -211,7 +211,7 @@ static inline void *Actor_SubResource(S_Actor_SubResource_8018D934 *p, s32 id) {
 
 M2C_UNK IzTask_Phase1Pre();
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 s32 SlgPadSys_IsInputEnabled(void);
 
@@ -256,7 +256,7 @@ M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 struct ActorVt;
 typedef void ActorDeltaReturn;
-ActorDeltaReturn SlgUnit_ApplyDamage(ActorVt *);
+ActorDeltaReturn SlgUnit_ApplyPendingDeltas(ActorVt *);
 struct ActorVt {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -317,7 +317,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;
 void fn_800194AC(void);
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 void SlgUnit_RequestState(void *,s32,s32,s32,s32,f32);
 SlgFreeCursorUnit *p; s32 value; f32 h;
 ((M2C_UNK (*)(void *))SlgUnitStateBase_ctor)(arg0);
@@ -354,7 +354,7 @@ p=arg0->f4C; p->fA0+=value;
 p=arg0->f4C; fn_801BFED8(p,p->f7E);
 h=-gSlgWork->f50->f252;
 arg0->f4C->f3DC+=h;
-SlgUnit_ApplyDamage((ActorVt*)arg0->f4C);
+SlgUnit_ApplyPendingDeltas((ActorVt*)arg0->f4C);
 p=arg0->f4C; p->fA4|=0x10;
 p=arg0->f4C;
 if(p->f3B8==3) { arg0->f88=0x992; arg0->f8C=1; }
@@ -362,7 +362,7 @@ else arg0->f88=p->f238_p->f278;
 if(arg0->f88<0 || (arg0->f4C->fAC&4)) { arg0->f60=5; arg0->f88=-1; }
 else if(arg0->f8C) arg0->f60=0;
 else arg0->f60=4;
-SlgUnit_SaveTurnStartPos(arg0->f4C);
+SlgUnit_SavePosition(arg0->f4C);
 value=arg0->f4C->f3B8;
 if(!lbl_8056FF6C) gSlgFlag->f3C=value;
 ((ActorVt*)arg0->f4C)->v18(12);
@@ -395,7 +395,7 @@ void SlgUnitStateAtkSpecial_Kill(SlgUnitStateBase *arg0) {
 void SlgMovie_Stop(void *);
 void fn_8019EF80(s32);
 void fn_801C3994(void *, f32, f32);
-void SlgMovie_FadeIn(void *, f32);
+void fn_8019EED4(void *, f32);
 typedef struct V_fn_8018DC50_arg0__f4C {
     u8 p0[0xB4];
     u32 fB4;
@@ -561,7 +561,7 @@ void SlgUnitStateAtkSpecial_Phase1Pre(ActionState8EA3C *arg0) {
         if (arg0->f94 == 0 && arg0->f64 >= arg0->f9C->f20 &&
             arg0->f88 >= 0 && arg0->f8C == 0) {
             fn_8019EF80(((s32)gSlgRoot->f64));
-            SlgMovie_FadeIn(gSlgRoot->f64, arg0->f9C->f30);
+            fn_8019EED4(gSlgRoot->f64, arg0->f9C->f30);
             arg0->f94 = 1;
         }
         if (arg0->f64 < arg0->f9C->f20 + arg0->f9C->f30) {
@@ -801,7 +801,7 @@ void fn_8018E880(SlgUnitStateAtkSpecial *arg0, s32 arg1) {
 void fn_8018EA3C(ActionState8EA3C *arg0) {
  void GnkMsFadeBGM(s32,f32,f32);
  void SlgMovie_LoadStart(void *,s32,s32,f32);
- M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);
+ M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
  void fn_801C3994(void *,f32,f32);
  extern T_lbl_8056FFC8 *gSlgRoot;
  
@@ -829,7 +829,7 @@ void fn_8018EA3C(ActionState8EA3C *arg0) {
  if(arg0->f8C==0){
  fn_8019EF7C(((s32)gSlgRoot->f64));
  ready=Actor_IsZero(arg0->f4C);
- if(ready)SlgUnit_CheckMdlNumber((s32)arg0->f4C,32,0,-1);
+ if(ready)SlgUnit_SetMdlNumber((s32)arg0->f4C,32,0,-1);
     vT = (SlgUnit *)arg0->f4C;
  vT->fB4|=2;
  fn_801C3994(gSlgMain?gSlgMain->f88:NULL,0.0f,(arg0->f9C)->f34);
@@ -889,7 +889,7 @@ void fn_8018ED6C(ActionState8EA3C *arg0) {
             SlgUnit_StopVibration((s32)arg0->f4C);
         }
         fn_8019EF80(((s32)gSlgRoot->f64));
-        SlgMovie_FadeIn(gSlgRoot->f64, 0.0f);
+        fn_8019EED4(gSlgRoot->f64, 0.0f);
     }
     arg0->f4C->v18(0x34);
     obj = arg0->f4C;
@@ -942,13 +942,13 @@ void fn_8018EE94(SlgUnitStateAtkSpecial *arg0) {
 
     arg0->f64 = 0.0f;
     self->v23();
-    if (*(s32 *)SlgUnit_GetTeamData(arg0->f4C) != 2 || arg0->f4C->f94 == 0x7D0 || gSlgFlag->f0 == 9) {
+    if (*(s32 *)SlgUnit_GetFieldData(arg0->f4C) != 2 || arg0->f4C->f94 == 0x7D0 || gSlgFlag->f0 == 9) {
         SlgMapSys_StartFade(gSlgMain != NULL ? gSlgMain->f80 : NULL, 1.0f, 0.0f);
     }
     fn_801C3994(gSlgMain != NULL ? gSlgMain->f88 : NULL, 1.0f, 0.0f);
     arg0->f4C->fB0 &= ~1;
     fn_801C355C(gSlgMain != NULL ? gSlgMain->f88 : NULL);
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x20, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x20, 0, -1);
     inactive = SlgGetCharCategory(arg0->f4C->f94) == 0;
     if (inactive) {
         ready = Actor_fn_801C113C_Is1(arg0->f4C);
@@ -1040,8 +1040,8 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
     void SlgUnitAbk_AttachToUnit(void *, s32, s32);
     void SlgUnit_ResetMotionFrame(void *);
     void fn_801C3994(void *, f32, f32);
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
-    s32 *SlgUnit_GetTeamData(void *);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
+    s32 *SlgUnit_GetFieldData(void *);
     void SlgMapSys_StartFade(void *, f32, f32);
     void SlgUnit_Vibrate(void *, s32);
     void SlgUnitSys_UnholdDamage(void *);
@@ -1154,9 +1154,9 @@ void fn_8018F1C8(SlgUnitStateAtkSpecial *arg0) {
     }
     fn_801C3994(gSlgMain != 0 ? gSlgMain->f88 : 0, 1.0f, 0.0f);
     arg0->f4C->fB0 &= ~1;
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x21, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x21, 0, -1);
     ((void (*)(void *))fn_801C355C)(gSlgMain != 0 ? gSlgMain->f88 : 0);
-    if (*SlgUnit_GetTeamData(arg0->f4C) != 2 ||
+    if (*SlgUnit_GetFieldData(arg0->f4C) != 2 ||
         arg0->f4C->f94 == 0x7D0 ||
         gSlgFlag->f0 == 9) {
         SlgMapSys_StartFade(gSlgMain != 0 ? gSlgMain->f80 : 0, 1.0f, 0.0f);

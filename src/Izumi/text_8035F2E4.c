@@ -46,9 +46,9 @@ struct T_fn_8035F774_obj_f40 { T_fn_8035F774_obj_f40_MEMBERS };
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
 
-s32 HyBase_GetSubType(void);
+s32 HyBase_Slot1C(void);
 
-s32 HyBase_GetType(void *arg0);
+s32 HyBase_Slot18(void *arg0);
 
 M2C_UNK HyBase_ctor(HyModel *arg0, s32 arg1) {
     void HyObjManager_Register(s32, void *);
@@ -232,7 +232,7 @@ f32 fn_8035F70C(S8035F6C8 *arg0) {
     return arg0->f40->f3C;
 }
 
-s32 HyModel_GetSubType(HyModel *arg0) {
+s32 HyModel_Slot1C(HyModel *arg0) {
     if ((s32) arg0->f70 != 0) {
         return *((s32 *)arg0->f40) & 0xF;
     }
@@ -375,7 +375,7 @@ s32 HyMotion_CalcNode(void *arg0, s32 arg1, S8035F6C8 *arg2, s32 arg3) {
     return ret;
 }
 
-s32 HyMotion_GetSubType(HyMotion *arg0) {
+s32 HyMotion_Slot1C(HyMotion *arg0) {
     if ((s32) arg0->f44 != 0) {
         return *((s32 *)arg0->f3C) & 0xF;
     }
@@ -387,13 +387,13 @@ M2C_UNK IzMemSet(void *, s32, s32);
 #pragma force_active on
 void *HyMotion_vtbl[8] = {
     0, 0, &HyMotion_dtor, &HyMotion_Slot0C,
-    &HyMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyMotion_GetSubType
+    &HyMotion_Slot10, &HyBase_Release, &HyBase_Slot18, &HyMotion_Slot1C
 };  /* 0x80438A00 size 0x20 */
 void *HyModel_vtbl[8] = {
     0, 0, &HyModel_dtor, &HyModel_Slot0C,
-    &HyModel_Slot10, &HyBase_Release, &HyBase_GetType, &HyModel_GetSubType
+    &HyModel_Slot10, &HyBase_Release, &HyBase_Slot18, &HyModel_Slot1C
 };  /* 0x80438A20 size 0x20 */
 void *HyBase_vtbl[8] = {
     0, 0, &HyBase_dtor, 0,
-    0, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    0, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };  /* 0x80438A40 size 0x20 */

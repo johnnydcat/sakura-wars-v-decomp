@@ -295,7 +295,7 @@ void SysOption_PlayVoice(SysOption *arg0, s32 arg1);
 s32 fn_8000C1C8(void);
 s32 fn_8000C358(void);
 M2C_UNK SysOptionApply(M2C_UNK);
-s32 SysGetRingtoneSeByIndex(s32);
+s32 SysGetRingtoneVoiceByIndex(s32);
 
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
@@ -308,7 +308,7 @@ void SysOption_State3(SysOption *arg0) {
     s32 fn_8000C358(void);
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK SysOptionApply(M2C_UNK);
-    s32 SysGetRingtoneSeByIndex(s32);
+    s32 SysGetRingtoneVoiceByIndex(s32);
     void GnuVibPlay(s32);
     void SysOption_StopVoice(SysOption *);
     void fn_800D0CD0(SysOption *, s32);
@@ -515,7 +515,7 @@ void SysOption_State3(SysOption *arg0) {
                     } else {
                         v = ((SysMenuItem_GetChild(e, e->f1C)))->f14;
                     }
-                    SysOption_PlayVoice(arg0, SysGetRingtoneSeByIndex(v));
+                    SysOption_PlayVoice(arg0, SysGetRingtoneVoiceByIndex(v));
                     arg0->f44 = 15.0f;
                     break;
                 }

@@ -158,7 +158,7 @@ static inline f32 MtxScale_800AC6A4(const f32 *m) {
     return IzFSqrt(sx * sy);
 }
 typedef struct Vtx18_800AC6A4 { f32 x, y, z, u, v; u32 c; } Vtx18_800AC6A4;
-u32 DivCg_GetCornerColor(DivCg *, s32, s32);
+u32 DivCg_BilerpColor(DivCg *, s32, s32);
 static inline void SetColors_800AC6A4(DivCg *obj, Vtx18_800AC6A4 *v, s32 count, f32 w, f32 h) {
     s32 i;
     s32 n = count;
@@ -170,7 +170,7 @@ static inline void SetColors_800AC6A4(DivCg *obj, Vtx18_800AC6A4 *v, s32 count, 
         y = (s32)(255.0f * (v->y / h));
         if (y > 0xFF) y = 0xFF;
         if (y < 0) y = 0;
-        v->c = DivCg_GetCornerColor(obj, x, y);
+        v->c = DivCg_BilerpColor(obj, x, y);
         v++;
     }
 }
@@ -673,7 +673,7 @@ void DivCg_Draw(DivCg *arg0) {
     HyPrim_End();
 }
 
-u32 DivCg_GetCornerColor(DivCg *arg0, s32 arg1, s32 arg2) {
+u32 DivCg_BilerpColor(DivCg *arg0, s32 arg1, s32 arg2) {
     u32 DivCg_LerpColor(DivCg *, u32, u32, s32);
     u32 temp_r31;
 
@@ -1019,7 +1019,7 @@ M2C_UNK GnuParts_ctor(void *arg0);
 
 void GnuParts_CalcMatrix(Transform7230 *arg0);
 
-void GnuParts_ResetState(void *arg0, void *arg1);
+void GnuParts_GetNodeMatrix(void *arg0, void *arg1);
 
 s32 GnuParts_GetNodeIndex(void);
 
@@ -1038,7 +1038,7 @@ void IzTask_CanDelete();
 void IzTask_Slot30();
 void *DivCg_vtbl[8] = {
     0, 0, &DivCg_dtor, &DivCg_Draw,
-    &GnuParts_ResetState, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
+    &GnuParts_GetNodeMatrix, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 void *DivCgData_vtbl[14] = {
     0, 0, &DivCgData_dtor, &IzTask_Phase1Pre,

@@ -45,7 +45,7 @@ s32 SlgUnits_FindById(void *, s32);
 void SlgUnitAbk_SetCallback(void *, s32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 /* gSlgWork: the game manager (no shared class yet); f64 is its actor list (SlgUnits_FindByCharId / SlgUnits_CountByCharId / SlgUnits_FindById) */
 extern T_lbl_8056FFBC *gSlgWork;
@@ -261,7 +261,7 @@ void SlgUnitStateProtect_Procedure(SlgUnitStateProtect *arg0,s32 arg1) {
  extern T_lbl_8056FF88 *gSlgMain;
  
  void fn_8019958C(S8019958C *);
- M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);
+ M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
  void SlgUnitAbk_SetCallback(void *,s32);
  u32 count,i;
  S801B3630 *obj;
@@ -276,7 +276,7 @@ void SlgUnitStateProtect_Procedure(SlgUnitStateProtect *arg0,s32 arg1) {
  }
  if(Actor_IsZero(arg0->f68)) arg0->f64=0x34;
  else if(Actor_fn_801C113C_Is1(arg0->f68)) arg0->f64=0x35;
- SlgUnit_CheckMdlNumber((s32)arg0->f4C,arg0->f64,0,-1);
+ SlgUnit_SetMdlNumber((s32)arg0->f4C,arg0->f64,0,-1);
  obj=(S801B3630 *)SlgUnit_FindFirstAbk(arg0->f4C,arg0->f64);
  if(obj) SlgUnitAbk_SetCallback(obj,(s32)fn_8019958C);
  p=(T_fn_80199420_p *)(gSlgMain?gSlgMain->f9C:NULL);

@@ -119,7 +119,7 @@ void AdvSequence_Phase2Pre(AdvSequence *arg0) {
 void *MrsGetUnit(s32);
 s32 GnkMemMapGetAddr(s32); s32 GnkGetMiyakoWorkSize(void);
 void MrsMemory_Request(void*);s32 MrsMemory_Check(void);
-void *GnkTask_New(s32);void *SysMcCheck_ctor(void*,void*,s32);
+void *GnkTask_New(s32);void *SysWpadCheck_ctor(void*,void*,s32);
 s32 GnkGetSequenceId(void);void *ScrFlag_Get(void);void ScrBitArray_Clear(void*);
 void ScrReadFlag(void*,s32,s32);void ScrWriteFlag(s32,s32,void*);
 void MrsUnit_PostCommand1(void*,s32,void*);void MrsUnit_PostCommand0(void*,s32);
@@ -137,7 +137,7 @@ setup[2]=0x80000;setup[3]=0x10000;setup[4]=0x4000;setup[5]=0x40000;setup[6]=0x48
 MrsMemory_Request(setup);arg0->f34++;
 case 1:
 if(MrsMemory_Check()!=0)return;
-p=(Obj803DFE00V *)(GnkTask_New(0x54));if(p)p=(Obj803DFE00V *)(SysMcCheck_ctor(p,arg0,0));
+p=(Obj803DFE00V *)(GnkTask_New(0x54));if(p)p=(Obj803DFE00V *)(SysWpadCheck_ctor(p,arg0,0));
 arg0->f38=p;lbl_8044AE00.fC=p;
 if(GnkGetSequenceId()==0x76C)goto state10; /* goto ladder: a switch compiles to a different compare sequence */
 case 5:

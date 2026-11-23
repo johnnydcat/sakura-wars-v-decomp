@@ -17,18 +17,18 @@ extern "C" {
     u32 *f48; \
     s32 f4C;
 typedef struct Obj803F72C0_fC0 { Obj803F72C0_fC0_MEMBERS } Obj803F72C0_fC0;
-/* T_LdCatalog_StateMain_arg0: object behind LdCatalog_StateMain:arg0 (inferred from its accesses, s51) */
-#define T_LdCatalog_StateMain_arg0_MEMBERS \
+/* T_LdCatalog_CmdExecute_arg0: object behind LdCatalog_CmdExecute:arg0 (inferred from its accesses, s51) */
+#define T_LdCatalog_CmdExecute_arg0_MEMBERS \
     u8 p0[0x58]; \
     u32 f58; \
     u8 p5C[0x1C0]; \
     struct Obj803F72C0_f21C *f21C;
-typedef struct T_LdCatalog_StateMain_arg0 { T_LdCatalog_StateMain_arg0_MEMBERS } T_LdCatalog_StateMain_arg0;
+typedef struct T_LdCatalog_CmdExecute_arg0 { T_LdCatalog_CmdExecute_arg0_MEMBERS } T_LdCatalog_CmdExecute_arg0;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803F72C0_f21C Obj803F72C0_f21C;
 typedef struct T_LdCatalog_Phase2Pre_map T_LdCatalog_Phase2Pre_map;
 typedef struct T_LdCatalog_Phase2Pre_atlas T_LdCatalog_Phase2Pre_atlas;
-typedef struct T_LdCatalog_StateMain_value T_LdCatalog_StateMain_value;
+typedef struct T_LdCatalog_CmdExecute_value T_LdCatalog_CmdExecute_value;
 #define Obj803F72C0_f21C_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -43,11 +43,11 @@ struct T_LdCatalog_Phase2Pre_map { T_LdCatalog_Phase2Pre_map_MEMBERS };
     u32 f4; \
     u32 f8;
 struct T_LdCatalog_Phase2Pre_atlas { T_LdCatalog_Phase2Pre_atlas_MEMBERS };
-#define T_LdCatalog_StateMain_value_MEMBERS \
+#define T_LdCatalog_CmdExecute_value_MEMBERS \
     u8 p0[0x3C]; \
     u32 f3C; \
     s32 f40;
-struct T_LdCatalog_StateMain_value { T_LdCatalog_StateMain_value_MEMBERS };
+struct T_LdCatalog_CmdExecute_value { T_LdCatalog_CmdExecute_value_MEMBERS };
 extern const s32 lbl_803BA9F8[2][3]; /* the catalog id tables (f21C): normal, then arg9 != 0 */
 extern const s32 lbl_803BAA10[];
 extern const StrPool_803BAA1C lbl_803BAA1C;
@@ -136,7 +136,7 @@ extern u8 DivCg_vtbl[];
 
 void * GnuEffectFile_ctor(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
 
-void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectFile_CreateParts(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnuEnvChange_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 GnuEnvChange_dtor(void *arg0, s32 arg1);
@@ -155,7 +155,7 @@ M2C_UNK GnuTextBuf_Draw(void *arg0);
 
 M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
-s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
+s32 GnuTextGtpaInitParam(s32 a0,s32 a1,s32 index);
 
 M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2);
 
@@ -689,7 +689,7 @@ s32 LdCatalog_IsItemLocked(LdCatalog *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-void LdCatalog_StateLoad(LdCatalog *arg0) {
+void LdCatalog_CmdSetup(LdCatalog *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -700,12 +700,12 @@ void LdCatalog_StateLoad(LdCatalog *arg0) {
 }
 
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void LdCatalog_StateMain(LdCatalog *arg0) {
+void LdCatalog_CmdExecute(LdCatalog *arg0) {
     volatile LdCatalog *varg0 = arg0;
 
 void LdCatalog_SetPageMarker(LdCatalog *);void LdCatalog_SetCaption(LdCatalog *);void LdCatalog_SetPageText(LdCatalog *);
 Obj803ECB10 *p;
-s32 i, busy, old, result0, result1; T_LdCatalog_StateMain_value *value;
+s32 i, busy, old, result0, result1; T_LdCatalog_CmdExecute_value *value;
 s32 idx;
 
 void *GnkTask_New(s32);
@@ -713,7 +713,7 @@ s32 MrsPad_IsHold(u64);s32 MrsPad_IsTrigger(s32,s32);
 M2C_UNK GnuWipeManager_StartOut(void*);s32 GnuWipeManager_IsBusy(void*);void GnuWipeManager_SetVisible(void*,s32);
 M2C_UNK SysCaution_ReqCmdClose(s32);
 void MrsUnit_SetResult(void*,s32*);
-    T_LdCatalog_StateMain_arg0 *obj = (T_LdCatalog_StateMain_arg0 *)arg0;
+    T_LdCatalog_CmdExecute_arg0 *obj = (T_LdCatalog_CmdExecute_arg0 *)arg0;
 
 if(!(varg0->f4&0x8000))return; /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
 switch(obj->f58){
@@ -721,7 +721,7 @@ case 0:
 arg0->f9C=arg0->f38/9;
 arg0->fA0=arg0->f38%9;
 arg0->f20C=*arg0->f21C;
-p=(Obj803ECB10 *)(GnuEffectParts_Create(arg0->f94,0,0));arg0->f98=(Obj803F72C0_f98 *)p;
+p=(Obj803ECB10 *)(GnuEffectFile_CreateParts(arg0->f94,0,0));arg0->f98=(Obj803F72C0_f98 *)p;
 if(!p)break;
 p->fE4=3;
 arg0->f98->fE8=0;
@@ -730,8 +730,8 @@ arg0->f98->fF0|=0x1000;
 LdCatalog_SetPageThumbnails(arg0,arg0->f9C);
 LdCatalog_SelectItem(arg0,arg0->f9C,arg0->fA0);
 if(arg0->fC8){
-GnuTextBuf_SetText((s32)&arg0->fCC[0],arg0->fC8,0);
-GnuTextBuf_SetText((s32)&arg0->fCC[1],arg0->fC8,0);
+GnuTextGtpaInitParam((s32)&arg0->fCC[0],arg0->fC8,0);
+GnuTextGtpaInitParam((s32)&arg0->fCC[1],arg0->fC8,0);
 arg0->fCC[1].f24=442.0f;
 arg0->fCC[1].f28=432.0f;
 arg0->fCC[1].f2C=60.0f;
@@ -748,7 +748,7 @@ if(GnuWipeManager_IsBusy((void*)GnuWipeManager_Get()))break;
 if(arg0->f34<2 || arg0->f3C<0)goto ready;
 case 5:
 arg0->f58=5;
-for(i=0;i<4;i++){value=(T_LdCatalog_StateMain_value *)lbl_8044AE00[i];if(value && value->f3C==1 && value->f40==0){busy=1;goto checked;}}
+for(i=0;i<4;i++){value=(T_LdCatalog_CmdExecute_value *)lbl_8044AE00[i];if(value && value->f3C==1 && value->f40==0){busy=1;goto checked;}}
 busy=0;
 checked: if(busy)break;
 if(arg0->f220){((Obj803DFE00V *)arg0->f220)->m800074F8();arg0->f220=0;}
@@ -874,7 +874,7 @@ void *LdCatalog_vtbl[18] = {
     &IzTask_Phase1Post, &LdCatalog_Phase2Pre, &IzTask_Phase2Post, &LdCatalog_Phase3Pre,
     &IzTask_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &IzTask_Kill, &MrsUnit_SaveHsl, &MrsUnit_PrintStatus,
-    &LdCatalog_StateLoad, &LdCatalog_StateMain
+    &LdCatalog_CmdSetup, &LdCatalog_CmdExecute
 };
 
 /* .rodata 803BA9F8-803BAA60 */

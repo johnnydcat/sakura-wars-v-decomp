@@ -148,24 +148,24 @@ s32 AbkAction202_GetType(void) {
 }
 
 void AbkAction202_CalcEnter(AbkAction202 *arg0) {
-    void AbkAction202_LoadKey(AbkAction202 *);
+    void AbkAction202_RandomizeParams(AbkAction202 *);
     u32 raw;
 
     raw = arg0->f2C->f20;
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) != 3) {
-        AbkAction202_LoadKey(arg0);
+        AbkAction202_RandomizeParams(arg0);
     }
     arg0->f0 |= 0x10000000;
 }
 
 void AbkAction202_CalcUpdate(AbkAction202 *arg0, f32 farg0) {
-    void AbkAction202_LoadKey(AbkAction202 *);
+    void AbkAction202_RandomizeParams(AbkAction202 *);
     
     u32 raw;
 
     raw = arg0->f2C->f20;
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && 0.0f != farg0) {
-        AbkAction202_LoadKey(arg0);
+        AbkAction202_RandomizeParams(arg0);
     }
 }
 
@@ -197,8 +197,8 @@ void AbkAction202_CalcPost(AbkAction202 *arg0) {
     }
 }
 
-void AbkAction202_LoadKey(AbkAction202 *arg0);
-void AbkAction202_LoadKey(AbkAction202 *arg0) {
+void AbkAction202_RandomizeParams(AbkAction202 *arg0);
+void AbkAction202_RandomizeParams(AbkAction202 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
     f32 AbkAction202_RandRange(AbkAction202 *, s32, f32, f32);
     s32 IzFtoU();

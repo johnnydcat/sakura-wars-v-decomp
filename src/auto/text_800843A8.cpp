@@ -452,7 +452,7 @@ void MrsFace_CmdChange(MrsFace *arg0) {
     void MrsParts_ReleaseFace(s32, s32, s32);
     void MrsUnit_DetachMessage(void *, void *);
     s32 ScrSystem_Get(void);
-    void *ScrSystem_FindHandle(s32, s32);
+    void *ScrSystem_FindProcess(s32, s32);
     s32 sp20, sp1C, sp18, sp14, sp10, spC, sp8;
     s32 level, id;
     s32 var31, var30, arg44, var27;
@@ -505,7 +505,7 @@ void MrsFace_CmdChange(MrsFace *arg0) {
             return;
         }
         if (var27 != 0) {
-            p = (T80084CEC_p *)ScrSystem_FindHandle(ScrSystem_Get(), var27);
+            p = (T80084CEC_p *)ScrSystem_FindProcess(ScrSystem_Get(), var27);
             if (p != 0 && p->f1C > 0) {
                 return;
             }

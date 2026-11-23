@@ -89,7 +89,7 @@ void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
 s32 SlgVoiceMan_Play(void *, s32, s32, f32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -320,7 +320,7 @@ void *GnkNew(s32);void *GnuGro3_ctor(void*,void*,void*);s32 AbkNew(s32);
 void *AbkData_ctor(void*,void*);M2C_UNK AbkLoadResource(s32,s32,s32);
 void GnuMdlInfo_AttachGro3(void*,s32,void*);void GnuMdlInfo_AttachData(void*,s32,void*);
 void fn_801CBC9C(void*,const void*);void *SlgUnit_CreateAbkFromDesc(void*,void*,s32,s32);
-s32 SlgVoiceMan_Play(void*,s32,s32,f32);M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);void *SlgUnit_FindFirstAbk(void*,s32);void fn_801B3068(void*,s32);void fn_801C0CC0(void*);
+s32 SlgVoiceMan_Play(void*,s32,s32,f32);M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);void *SlgUnit_FindFirstAbk(void*,s32);void fn_801B3068(void*,s32);void fn_801C0CC0(void*);
 extern const char lbl_803C24B0[];
 S801B3068 *p; void *part; void *created; s32 textId;void *handle;
     void *resource;
@@ -371,7 +371,7 @@ SlgVoiceMan_Play(gSlgMain?gSlgMain->fA8:NULL,p->f584,0,p->f588);arg0->f60++;
 stage4:
 if(!SlgUnit_IsAbkFinished(arg0->f4C,0x32))goto end;arg0->f60++;
 stage5:
-SlgUnit_CheckMdlNumber((s32)arg0->f4C,0x33,0,-1);p=(S801B3068 *)SlgUnit_FindFirstAbk(arg0->f4C,0x33);if(p)fn_801B3068(p,gSlgWork->f68->f90);
+SlgUnit_SetMdlNumber((s32)arg0->f4C,0x33,0,-1);p=(S801B3068 *)SlgUnit_FindFirstAbk(arg0->f4C,0x33);if(p)fn_801B3068(p,gSlgWork->f68->f90);
 SlgSound_Stop((s32)(gSlgMain?gSlgMain->f9C:0)->f48,0x23);SlgSound_Play((s32)(gSlgMain?gSlgMain->f9C:0)->f48,0x24,0,1,-1,0.0f);
 Actor_RoundHealth((gSlgWork->f68));SlgMain_StartFade(gSlgMain,1.0f,0.0f);arg0->f60++;
 stage6:

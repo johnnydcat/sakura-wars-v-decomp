@@ -167,7 +167,7 @@ void SlgMovie_Phase2Pre(SlgMovie *arg0) {
     M2C_UNK GnkEnvGetLast();
     M2C_UNK GnkMsPlayMovie(s32, s32, s32);
     M2C_UNK GnkMsPauseMovie(s32);
-    M2C_UNK fn_80011DAC();
+    M2C_UNK GnkMsSetMovieEnv();
     s32 GnkMsGetMovie();
     M2C_UNK MlSfdDraw_SetColor(s32, s32);
     M2C_UNK MlSfdDraw_SetAlpha(s32, s32);
@@ -186,7 +186,7 @@ void SlgMovie_Phase2Pre(SlgMovie *arg0) {
         }
         GnkMsPlayMovie(arg0->f44, flags & 1, 0);
         GnkEnvGetLast();
-        fn_80011DAC();
+        GnkMsSetMovieEnv();
         p = GnkMsGetMovie();
         if (p != 0) {
             MlSfdDraw_SetAlpha(p, 0);
@@ -206,7 +206,7 @@ void SlgMovie_Phase2Pre(SlgMovie *arg0) {
 }
 
 void SlgMovie_Phase4Pre(SlgMovie *arg0) {
-    s32 GnkMsIsMovieEnd();
+    s32 GnkMsIsMovieReady();
     M2C_UNK GnkMsStopMovie();
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -235,7 +235,7 @@ void SlgMovie_Phase4Pre(SlgMovie *arg0) {
         }
         break;
     case 2:
-        if (GnkMsIsMovieEnd() != 0) {
+        if (GnkMsIsMovieReady() != 0) {
             if (((s32)arg0->f4) & 2) {
                 GnkMsStopMovie();
                 arg0->f4 &= ~2;
@@ -379,7 +379,7 @@ void SlgMovie_Resume(SlgMovie *arg0) {
     }
 }
 
-void SlgMovie_FadeIn(SlgMovie *arg0, f32 farg0) {
+void fn_8019EED4(SlgMovie *arg0, f32 farg0) {
 
     arg0->f54 = 0xFFFFFF;
     arg0->f58 = -1;
@@ -423,22 +423,22 @@ void fn_8019EF80(s32 arg0) {
 }
 
 s32 SlgMovie_IsLoaded(SlgMovie *arg0) {
-    s32 GnkMsIsMovieEnd();
+    s32 GnkMsIsMovieReady();
     s32 var_r31;
 
     var_r31 = 0;
-    if ((GnkMsIsMovieEnd() != 0) || ((s32) arg0->f34 == 3) || ((s32) arg0->f44 < 0)) {
+    if ((GnkMsIsMovieReady() != 0) || ((s32) arg0->f34 == 3) || ((s32) arg0->f44 < 0)) {
         var_r31 = 1;
     }
     return var_r31;
 }
 
 s32 SlgMovie_IsPlayEnd(SlgMovie *arg0) {
-    s32 GnkMsIsMoviePlaying();
+    s32 GnkMsIsMoviePlayEnd();
     s32 var_r31;
 
     var_r31 = 0;
-    if ((GnkMsIsMoviePlaying() != 0) || ((s32) arg0->f34 == 0)) {
+    if ((GnkMsIsMoviePlayEnd() != 0) || ((s32) arg0->f34 == 0)) {
         var_r31 = 1;
     }
     return var_r31;
@@ -494,7 +494,7 @@ void *SlgWorkRef_dtor(SlgWorkRef *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 SlgGetActiveUnitState(void) {
+s32 fn_8019F184(void) {
     extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC_f68 *temp_r3;
 

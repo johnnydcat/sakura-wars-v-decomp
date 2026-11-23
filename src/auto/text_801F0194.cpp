@@ -181,13 +181,13 @@ void AmvFile_LoadIni(AmvFile *arg0) {
 void AmvFile_LoadMap(AmvFile *arg0,s32 arg1){
  s32 GnkTask_New(s32);
  s32 GnuFile_ctor(s32,void*,void*,s32,s32,s32,s32);
- s32 AmvControl_GetMapType(s32);
+ s32 AmvConductor_GetMapType(s32);
  M2C_UNK GnkTagErrorf(void*,void*,...);
  M2C_UNK GnkTagPrintf(void*,void*,...);
  extern struct Pool_lbl_803C6EC8 AmvFile_Strings;
  s32 kind;
  if(arg0->f3C){GnkTagErrorf(arg0,AmvFile_Strings.sD);return;}
- kind=AmvControl_GetMapType(arg0->f34);
+ kind=AmvConductor_GetMapType(arg0->f34);
  switch(kind){
  case 0:{
  s32 p=GnkTask_New(0x168);

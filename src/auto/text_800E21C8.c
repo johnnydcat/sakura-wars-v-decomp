@@ -55,7 +55,7 @@ void SysNowLoadingExec(void) {
     }
 }
 
-void SysNowLoadingBindTpl(void) {
+void SysNowLoading_Start(void) {
     extern s32 *gSysNowLoading;
     if ((s32 *) gSysNowLoading != NULL) {
         *gSysNowLoading = 6;

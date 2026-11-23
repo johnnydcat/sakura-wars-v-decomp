@@ -164,7 +164,7 @@ void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
     M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
     M2C_UNK GnuEnvChange_dtor(void *, s32);
     M2C_UNK GnuGetScreenRect(f32 *, s32);
-    M2C_UNK HyDrawTexPoly(void *, s32, s32);
+    M2C_UNK HyDrawTexStripProj(void *, s32, s32);
     M2C_UNK HyEnv_GetMatrix(void *);
     M2C_UNK HyEnv_SetDrawTexture(void *, s32);
     M2C_UNK HyEnv_CommitAttr(void *);
@@ -213,7 +213,7 @@ void MrsMosaic_Phase3Pre(MrsMosaic *arg0) {
         quad.v[19] = col[3];
         quad.v[21] = u;
         quad.v[22] = v;
-        HyDrawTexPoly(&quad, 4, 1);
+        HyDrawTexStripProj(&quad, 4, 1);
         GnuEnvChange_dtor(obj, -1);
     }
 }

@@ -167,7 +167,7 @@ s32 AbkAction4_GetType(void) {
 }
 
 void AbkAction4_CalcEnter(AbkAction4 *arg0) {
-    void AbkAction4_LoadKey(AbkAction4 *);
+    void AbkAction4_RandomizeParams(AbkAction4 *);
     void IzVec_Scale(void *, void *, f32);
     f32 AbkAction_GetTime(void *, u32);
     typedef struct {
@@ -180,7 +180,7 @@ void AbkAction4_CalcEnter(AbkAction4 *arg0) {
     Vec4 sp8;
     u32 raw;
 
-    AbkAction4_LoadKey(arg0);
+    AbkAction4_RandomizeParams(arg0);
     raw = arg0->f2C->f1C;
     IzVec_Scale(&sp8, (char *)arg0->f40, AbkAction_GetTime(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))));
     sp18 = sp8;
@@ -192,7 +192,7 @@ void AbkAction4_CalcEnter(AbkAction4 *arg0) {
 }
 
 void AbkAction4_CalcUpdate(AbkAction4 *arg0, f32 farg0) {
-    void AbkAction4_LoadKey(AbkAction4 *);
+    void AbkAction4_RandomizeParams(AbkAction4 *);
     void IzVec_Scale(void *, void *, f32);
     
     typedef struct {
@@ -208,7 +208,7 @@ void AbkAction4_CalcUpdate(AbkAction4 *arg0, f32 farg0) {
     if ((arg0->f0 & 1) != 0) {
         raw = arg0->f2C->f18;
         if (((s32) (((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (0.0f != farg0)) {
-            AbkAction4_LoadKey(arg0);
+            AbkAction4_RandomizeParams(arg0);
         }
         IzVec_Scale(&sp8, (char *)&arg0->f40, farg0);
         sp18 = sp8;
@@ -259,8 +259,8 @@ void AbkAction4_DrawPost(AbkAction4 *arg0, void *arg1) {
     fn_800230DC(arg0, arg1, type, (void *) &arg0->f30, type2);
 }
 
-void AbkAction4_LoadKey(AbkAction4 *arg0);
-void AbkAction4_LoadKey(AbkAction4 *arg0) {
+void AbkAction4_RandomizeParams(AbkAction4 *arg0);
+void AbkAction4_RandomizeParams(AbkAction4 *arg0) {
     s32 IzFtoU();
     f32 AbkAction4_RandRange(AbkAction4 *, s32, f32, f32);
     Obj803E6DB8_f28 *obj;

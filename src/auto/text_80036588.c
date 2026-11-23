@@ -125,7 +125,7 @@ void AbkAction_AddParam(void);
 s32 fn_800241D8(void *arg0);
 
 void fn_80036588(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
-    M2C_UNK HyObject_GetNodeWorldMatrix();
+    M2C_UNK HyObject_ConcatNodeMatrix();
     M2C_UNK IzMtx_GetTrans(f32 *, void *);
     M2C_UNK IzMtx_MultVecRot();
     M2C_UNK IzVec_Copy();
@@ -133,7 +133,7 @@ void fn_80036588(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4) {
     u8 sp18[0x30];
     u8 sp8[0x10];
 
-    HyObject_GetNodeWorldMatrix(arg0, sp18, arg1, arg2);
+    HyObject_ConcatNodeMatrix(arg0, sp18, arg1, arg2);
     IzMtx_GetTrans(arg4, sp18);
     IzVec_Copy(sp8, arg3);
     IzMtx_MultVecRot(sp8, sp18, sp8);

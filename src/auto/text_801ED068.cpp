@@ -76,7 +76,7 @@ struct SelOpt801EDDF0 {
        array's base register before the stored values (AmvDebug_SInit's register order and block splits). */
     SelOpt801EDDF0(const char *n, s32 v) : name(n), value(0), enabled(0) { value = v; enabled = 1; }
 };
-SelOpt801EDDF0 AmvDebugTimeChoices[4] = {
+SelOpt801EDDF0 AmvDebugMapTypeChoices[4] = {
     SelOpt801EDDF0("DEFAULT", -1),
     SelOpt801EDDF0("DAY", 0),
     SelOpt801EDDF0("NIGHT", 1),
@@ -167,14 +167,14 @@ struct VChild {
 VChild *GnkDebugMenuBase_FindById(void *, s32);
 s32 GnuValue_GetInt(u64 *);
 s32 AmvDebug_IsActive(AmvDebug *);
-void AmvControl_ChangeArea(void *, s32, s32);
-void *AmvControl_GetPuppet(void *, s32);
-void *AmvControl_GetMap(void *, s32);
-void *AmvControl_GetCamera(void *);
+void AmvConductor_ChangeArea(void *, s32, s32);
+void *AmvConductor_GetPuppet(void *, s32);
+void *AmvConductor_GetMap(void *, s32);
+void *AmvConductor_GetCamera(void *);
 void AmvPuppet_SetMode(void *, s32, s32, s32);
 void AmvMap_SetFlag(void *, s32, s32);
 void AmvCamera_SetEnable(void *, s32);
-void AmvControl_SetFlag(void *, s32, s32);
+void AmvConductor_SetFlag(void *, s32, s32);
 void *AmvPuppet_GetRoute(void *);
 void fn_801F7AD4(void *, s32);
 
@@ -182,8 +182,8 @@ M2C_UNK GnkTask_dtor(void *, M2C_UNK);
 M2C_UNK GnkTask_Delete(void *);
 M2C_UNK GnkTagPrintf(void *, const char *, ...);
 u32 fn_8000EF38(void);
-s32 AmvControl_TestFlag(void *, s32);
-s32 AmvControl_IsEventRunning(void *);
+s32 AmvConductor_TestFlag(void *, s32);
+s32 AmvConductor_IsEventRunning(void *);
 f32 IzPadClient_GetAxisRawF(void *, s32);
 
 extern void IzTask_Kill();
@@ -241,7 +241,7 @@ p=GnkTask_New(0x140);if(p)GnkDebugMenuSelect_ctor2(p,settings,1,"Area(Push R3)",
 p=GnkTask_New(0x140);if(p)GnkDebugMenuSwitch_ctor(p,settings,2,"Infomation",1,1);
 p=GnkTask_New(0x140);if(p)GnkDebugMenuSwitch_ctor(p,settings,3,"Debug Wipe",0,1);
 p=GnkTask_New(0x140);if(p)GnkDebugMenuTriState_ctor(p,settings,4,"CameraTron Mode",-1,1);
-p=GnkTask_New(0x140);if(p)GnkDebugMenuSelect_ctor2(p,settings,5,"Map Type",AmvDebugTimeChoices,4,1);
+p=GnkTask_New(0x140);if(p)GnkDebugMenuSelect_ctor2(p,settings,5,"Map Type",AmvDebugMapTypeChoices,4,1);
 p=GnkTask_New(0xf0);if(p)GnkDebugMenuInt_ctor(p,settings,6,"Map Draw","%d",0,3,0,1,1);
 p=GnkTask_New(0x140);if(p)GnkDebugMenuSwitch_ctor(p,settings,7,"Route Target",0,1);
 p=GnkTask_New(0x140);if(p)GnkDebugMenuSwitch_ctor(p,settings,8,"Auto Camera",1,1);
@@ -292,8 +292,8 @@ void AmvDebug_Phase1Pre(AmvDebug *arg0) {
     if (arg0->f34 == 0) {
         return;
     }
-    if (fn_8000EF38() != 3U || AmvControl_TestFlag(arg0->f38, 7) == 0 ||
-        AmvControl_IsEventRunning(arg0->f38) != 0) {
+    if (fn_8000EF38() != 3U || AmvConductor_TestFlag(arg0->f38, 7) == 0 ||
+        AmvConductor_IsEventRunning(arg0->f38) != 0) {
         ((arg0->f34)->f38)->f48 = 0;
         ((arg0->f34)->f38)->f4C = 0;
         ((arg0->f34)->f38)->f28 = 0;
@@ -340,18 +340,18 @@ void AmvDebug_Phase2Pre(AmvDebug *arg0) {
    child=(T_AmvDebug_Phase2Pre_child *)GnkDebugMenuBase_FindById(arg0->f34,1);
    if(child->f38->f4==child) {
     a=GnkDebugMenuBase_FindById(arg0->f34,1)->get();
-    AmvControl_ChangeArea(arg0->f38,GnuValue_GetInt(&a),0);
+    AmvConductor_ChangeArea(arg0->f38,GnuValue_GetInt(&a),0);
    }
    child=(T_AmvDebug_Phase2Pre_child *)GnkDebugMenuBase_FindById(arg0->f34,10);
    if(child->f38->f4==child) {
-    obj=AmvControl_GetPuppet(arg0->f38,0);
+    obj=AmvConductor_GetPuppet(arg0->f38,0);
     c=GnkDebugMenuBase_FindById(arg0->f34,11)->get();
     value=GnuValue_GetInt(&c);
     b=GnkDebugMenuBase_FindById(arg0->f34,10)->get();
     AmvPuppet_SetMode(obj,GnuValue_GetInt(&b),value,0);
    }
   }
-  obj=AmvControl_GetMap(arg0->f38,0);
+  obj=AmvConductor_GetMap(arg0->f38,0);
   if(obj) {
    d=GnkDebugMenuBase_FindById(arg0->f34,6)->get();
    if(GnuValue_GetInt(&d)<2) AmvMap_SetFlag(obj,5,1);
@@ -361,14 +361,14 @@ void AmvDebug_Phase2Pre(AmvDebug *arg0) {
     AmvMap_SetFlag(obj,6,1);
    else AmvMap_SetFlag(obj,6,0);
   }
-  obj=AmvControl_GetCamera(arg0->f38);
+  obj=AmvConductor_GetCamera(arg0->f38);
   if(obj) {
    g=GnkDebugMenuBase_FindById(arg0->f34,8)->get();
    AmvCamera_SetEnable(obj,GnuValue_GetInt(&g));
   }
   h=GnkDebugMenuBase_FindById(arg0->f34,9)->get();
-  AmvControl_SetFlag(arg0->f38,12,GnuValue_GetInt(&h));
-  obj=AmvControl_GetPuppet(arg0->f38,0);
+  AmvConductor_SetFlag(arg0->f38,12,GnuValue_GetInt(&h));
+  obj=AmvConductor_GetPuppet(arg0->f38,0);
   if(obj) {
    obj=AmvPuppet_GetRoute(obj);
    if(obj) {
@@ -400,10 +400,10 @@ void AmvDebug_Phase3Pre(AmvDebug *arg0) {
 
 void AmvDebug_DrawInfo(AmvDebug *arg0) {
  void GnkEnvPush(void);void GnkEnvSelect(s32);void GnkEnvPop(void);
- void HyDrawColorPoly(void*,s32,s32);void HyDbgPrint_Push(void);void HyDbgPrint_SetSize(s32);void HyDbgPrint_Pop(void);
- void AmvControl_GetHostPos(void*,f32*);void *AmvControl_GetCamera(void*);void *AmvControl_GetHostRoute(void*);
+ void HyDrawColorStripProj(void*,s32,s32);void HyDbgPrint_Push(void);void HyDbgPrint_SetSize(s32);void HyDbgPrint_Pop(void);
+ void AmvConductor_GetHostPos(void*,f32*);void *AmvConductor_GetCamera(void*);void *AmvConductor_GetHostRoute(void*);
  void AmvCamera_GetPos(void*,f32*);void AmvCamera_GetTarget(void*,f32*);void AmvRoute_GetPos(void*,f32*);
- s32 AmvControl_GetCollisionNo(void*);void IzDbgPrint(const char*,f32,f32,...);
+ s32 AmvConductor_GetCollisionNo(void*);void IzDbgPrint(const char*,f32,f32,...);
  DebugVertexED v[4]; f32 pos[4];f32 vec[4];f32 x,y; void *obj;
  GnkEnvPush();GnkEnvSelect(1);
  v[0].x=arg0->f40;
@@ -415,26 +415,26 @@ void AmvDebug_DrawInfo(AmvDebug *arg0) {
  v[1].z=v[0].z;v[1].color=0xC832281E;
  v[2].z=v[0].z;v[2].color=0xC832281E;
  v[3].z=v[0].z;v[3].color=0xC832281E;
- HyDrawColorPoly(v,4,1);HyDbgPrint_Push();HyDbgPrint_SetSize(12);
+ HyDrawColorStripProj(v,4,1);HyDbgPrint_Push();HyDbgPrint_SetSize(12);
  x=10.0f+arg0->f40;y=10.0f+arg0->f44;
- AmvControl_GetHostPos(arg0->f38,pos);
+ AmvConductor_GetHostPos(arg0->f38,pos);
  IzDbgPrint("HPos (%.1f, %.1f, %.1f)",x,y,pos[0],pos[1],pos[2]);
- AmvControl_GetCamera(arg0->f38);
- obj=AmvControl_GetCamera(arg0->f38);AmvCamera_GetPos(obj,vec);
+ AmvConductor_GetCamera(arg0->f38);
+ obj=AmvConductor_GetCamera(arg0->f38);AmvCamera_GetPos(obj,vec);
  IzDbgPrint("CPos (%.1f, %.1f, %.1f)",x,12.0f+y,vec[0],vec[1],vec[2]);
- obj=AmvControl_GetCamera(arg0->f38);AmvCamera_GetTarget(obj,vec);
+ obj=AmvConductor_GetCamera(arg0->f38);AmvCamera_GetTarget(obj,vec);
  IzDbgPrint("CTgt (%.1f, %.1f, %.1f)",x,24.0f+y,vec[0],vec[1],vec[2]);
- obj=AmvControl_GetHostRoute(arg0->f38);
+ obj=AmvConductor_GetHostRoute(arg0->f38);
  if(obj)AmvRoute_GetPos(obj,vec);else {vec[0]=0.0f;vec[1]=0.0f;vec[2]=0.0f;vec[3]=1.0f;}
  IzDbgPrint("RPos (%.1f, %.1f, %.1f)",x,36.0f+y,vec[0],vec[1],vec[2]);
- IzDbgPrint("Collision No. %d",x,48.0f+y,AmvControl_GetCollisionNo(arg0->f38));
+ IzDbgPrint("Collision No. %d",x,48.0f+y,AmvConductor_GetCollisionNo(arg0->f38));
  HyDbgPrint_Pop();GnkEnvPop();
 }
 
 s32 AmvDebug_IsActive(AmvDebug *arg0) {
     u32 fn_8000EF38();
     s32 GnkIsDebugMode();
-    s32 AmvControl_IsReady(s32);
+    s32 AmvConductor_IsReady(s32);
     T_AmvDebug_IsActive_temp_r4 *temp_r4;
 
     if ((void *) arg0->f34 == NULL) {
@@ -453,7 +453,7 @@ s32 AmvDebug_IsActive(AmvDebug *arg0) {
     if ((s32) (temp_r4->f38)->f48 == 0) {
         return 0;
     }
-    return AmvControl_IsReady(((s32)arg0->f38)) != 0;
+    return AmvConductor_IsReady(((s32)arg0->f38)) != 0;
 }
 
 } /* extern "C" */

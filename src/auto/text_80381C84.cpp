@@ -1,6 +1,6 @@
 /* Functions from 0x80381C84 to 0x80382E3C, a part of text_803815AC.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/GnkBatchManager.h"
+#include "cls/GnkBatchThread.h"
 #include "cls/IzBase.h"
 #include "cls/IzLockable.h"
 #include "cpp/IzBase.hpp"
@@ -228,30 +228,30 @@ s32 IzSyncObject_Lock(void) {
 }
 
 void *IzSemaphore_ctor(IzSyncObject *arg0, s32 arg1, s32 arg2) {
-    void IzSemaphore_Init(IzSyncObject *, s32, s32, s32);
+    void fn_80381D88(IzSyncObject *, s32, s32, s32);
     extern void * IzSemaphore_vtbl[];
 
     IzSyncObject_ctor(arg0, 0);
     arg0->f10 = IzSemaphore_vtbl;
-    IzSemaphore_Init(arg0, arg1, arg2, 0);
+    fn_80381D88(arg0, arg1, arg2, 0);
     return arg0;
 }
 
-void IzSemaphore_Init(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3);
+void fn_80381D88(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void IzSemaphore_Init(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_80381D88(IzSyncObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 }
 
 void *IzSemaphore_dtor(IzBase *arg0, s32 arg1) {
     void *IzSyncObject_dtor(IzBase *, s32);
     M2C_UNK GnkDelete(void *);
-    void IzSemaphore_Release(void *, void *);
+    void fn_80381DF8(void *, void *);
     extern void * IzSemaphore_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = IzSemaphore_vtbl;
-        IzSemaphore_Release(arg0, IzSemaphore_vtbl);
+        fn_80381DF8(arg0, IzSemaphore_vtbl);
         IzSyncObject_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -260,9 +260,9 @@ void *IzSemaphore_dtor(IzBase *arg0, s32 arg1) {
     return arg0;
 }
 
-void IzSemaphore_Release(void *, void *);
+void fn_80381DF8(void *, void *);
 
-void IzSemaphore_Release(void *, void *) {
+void fn_80381DF8(void *, void *) {
 
 }
 
@@ -425,7 +425,7 @@ void *IzThread_ctor(IzThread *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 void *IzThread_dtor(IzThread *,s32);
 void IzThread_RequestStop(IzThread *);
-void IzThread_StartAndJoin(V_fn_80382880_arg0 *);
+void IzThread_EnsureStarted(V_fn_80382880_arg0 *);
 s32 IzThread_IsFinished(struct IzThread *);
 
 M2C_UNK OSCancelThread(s32);
@@ -435,7 +435,7 @@ void *IzThread_dtor(IzThread *arg0,s32 arg1){
 extern void * IzThread_vtbl[];
 extern char lbl_804397BC[];
 void IzThread_RequestStop(IzThread *);
-void IzThread_StartAndJoin(V_fn_80382880_arg0 *);
+void IzThread_EnsureStarted(V_fn_80382880_arg0 *);
 s32 IzThread_IsFinished(struct IzThread *);
 void IzThread_FreeStack(IzThread *);
 M2C_UNK OSCancelThread(s32);
@@ -446,7 +446,7 @@ if(arg0){
 arg0->f10=IzThread_vtbl;
 if((u32)arg0->f68&4){
 IzThread_RequestStop(arg0);
-IzThread_StartAndJoin((V_fn_80382880_arg0 *)arg0);
+IzThread_EnsureStarted((V_fn_80382880_arg0 *)arg0);
 IzThread_SetFinished(arg0);
 IzThread_ReleaseLock((V_fn_80382880_arg0 *)arg0);
 ((Obj*)arg0)->slot4(arg0);
@@ -485,15 +485,15 @@ void IzThread_Clear(IzThread *arg0) {
     arg0->fA8 = 0;
 }
 
-void IzThread_StartAndJoin(V_fn_80382880_arg0 *arg0) {
+void IzThread_EnsureStarted(V_fn_80382880_arg0 *arg0) {
     s32 IzThread_IsStarted(V_fn_80382880_arg0 *);
     void IzThread_Start(V_fn_80382880_arg0 *);
-    void IzThread_Join(void *);
+    void fn_80382550(void *);
 
     if (IzThread_IsStarted(arg0) == 0) {
         IzThread_Start(arg0);
     }
-    IzThread_Join(arg0);
+    fn_80382550(arg0);
 }
 
 M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
@@ -528,9 +528,9 @@ arg0->f68|=8;
 ((StreamJob*)arg0)->start(arg0);
 }
 
-void IzThread_Join(void *arg0);
+void fn_80382550(void *arg0);
 
-void IzThread_Join(void *arg0) {
+void fn_80382550(void *arg0) {
 
 }
 
@@ -654,7 +654,7 @@ s32 IzThread_IsStarted(V_fn_80382880_arg0 *arg0) {
     return arg0->f68 & 0x10;
 }
 
-void IzThread_Suspend(GnkBatchManager *arg0) {
+void IzThread_Suspend(GnkBatchThread *arg0) {
     M2C_UNK OSSuspendThread(s32);
     OSSuspendThread(arg0->f54);
 }
@@ -675,13 +675,13 @@ void IzThread_WaitLock(IzThread *arg0, s32 arg1) {
     IzLockGuard_dtor(&sp8, -1);
 }
 
-void IzThread_Exit(IzThread *arg0) {
+void IzThread_Finish(IzThread *arg0) {
     void IzThread_RequestStop(IzThread *);
-    void IzThread_Join(void *);
+    void fn_80382550(void *);
 
     IzThread_RequestStop(arg0);
     IzThread_SetFinished(arg0);
-    IzThread_Join(arg0);
+    fn_80382550(arg0);
     IzThread_ReleaseLock((V_fn_80382880_arg0 *)arg0);
 }
 

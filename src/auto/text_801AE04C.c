@@ -126,7 +126,7 @@ static inline void Vec4Copy_Set(Vec4Copy *v, f32 x, f32 y, f32 z, f32 w) {
 v->x=x; v->y=y; v->z=z; v->w=w;
 }
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 struct Quat {
     s32 v[4];
@@ -674,7 +674,7 @@ if(gSlgWork->f2F84) arg0->f18|=0x8000;
 else {
 arg0->f18&=~0x8000;
 p=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);
-if(!*SlgUnit_GetTeamData(p)){
+if(!*SlgUnit_GetFieldData(p)){
 GnuVecToAngles(&arg0->f6C,gSlgWork->f2FAC,gSlgWork->f2FB0,gSlgWork->f2FB4);
 arg0->f6C+=0x4000;
 p=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);
@@ -699,7 +699,7 @@ if(p) arg0->fD8=p->f90;
 if(fn_8019F630((u8*)&gSlgWork->f64,0)){
 p=(void*)SlgUnits_FindById((u8*)&gSlgWork->f64,arg0->fD8);
 if(p){
-if(!*SlgUnit_GetTeamData(p)){
+if(!*SlgUnit_GetFieldData(p)){
 SlgUnit_UpdateTransform(p);
 z=0.5f*(p->f280+p->f290);
 h=p->f27C>p->f28C?p->f27C:p->f28C;

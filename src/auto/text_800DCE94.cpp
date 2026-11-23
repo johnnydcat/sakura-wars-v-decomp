@@ -306,9 +306,9 @@ s32 SysSaveLoadManager_GetCaution(void);
 
 void *SysMemcardCheck_ctor(void *,s32,s32,s32,s32);
 
-struct V_SysMainMenu_UpdateLoadItems_SysSaveLoadManager_GetPlaySlot_i *SysSaveLoadManager_GetPlaySlot(s32 arg0);
+struct V_SysMainMenu_UpdateLoadItems_fn_800D63E4_i *SysSaveLoadManager_GetPlaySlot(s32 arg0);
 
-V_SysMainMenu_UpdateLoadItems_SysSaveLoadManager_GetPlaySlot_i *SysSaveLoadManager_GetSuspendData(void);
+V_SysMainMenu_UpdateLoadItems_fn_800D63E4_i *SysSaveLoadManager_GetSuspendData(void);
 
 void fn_800D6448(void);
 
@@ -684,12 +684,12 @@ void SysMainMenu_State3(T_SysMainMenu_State3_arg0 *arg0) {
 
 void SysMainMenu_State6(PmfState800DCE94 *arg0) {
  M2C_UNK SysResetMaxTrust(void); M2C_UNK GnkSetNextSequence(s32); M2C_UNK fn_800DE768(PmfState800DCE94 *);
- s32 fn_80008B0C(void); M2C_UNK SysLoadClearData(void);
+ s32 SysHasClearData(void); M2C_UNK SysLoadClearData(void);
     
  switch(((u32)arg0->f4C)) {
  case 0:
  SysClearScrFlags(1); SysResetMaxTrust(); SysPlayTime_Set(0); GnkSetNextSequence(0x3F2);
- if(fn_80008B0C()) arg0->f4C=10;
+ if(SysHasClearData()) arg0->f4C=10;
  else arg0->f4C=40;
  break;
  case 10:
@@ -981,7 +981,7 @@ break;
 
 s32 GnkGetMainHeap(void);
 
-void SysMainMenu_CreateMenu(SysMainMenu *arg0) {
+void SysMainMenu_CreateSubTasks(SysMainMenu *arg0) {
     SysTaskBase *obj;
     Obj803ED904_f54 *r4;
 
@@ -1290,10 +1290,10 @@ if(p) p=(SysMenuItem *)(SysMenuItem_ctor(p,4));
 SysMenuItem_AddChild(parent,p);
 }
 
-typedef struct V_SysMainMenu_UpdateLoadItems_SysSaveLoadManager_GetPlaySlot_i {
+typedef struct V_SysMainMenu_UpdateLoadItems_fn_800D63E4_i {
     u8 p0[0x4];
     u8 f4;
-} V_SysMainMenu_UpdateLoadItems_SysSaveLoadManager_GetPlaySlot_i;
+} V_SysMainMenu_UpdateLoadItems_fn_800D63E4_i;
 void SysMainMenu_UpdateLoadItems(PmfState800DCE94 *arg0) {
 s32 i;
 T_SysMainMenu_State2_node *b; T_SysMainMenu_State2_node *a;
@@ -1316,12 +1316,12 @@ if (SysSaveLoadManager_GetSuspendData()->f4) b->f18 = 1;
 void SysMainMenu_Phase2Pre(SysMainMenu *arg0) {
     M2C_UNK SysTaskBase_DecWait(void *, void *, f32);
     M2C_UNK SysTaskBase_RunState(void *);
-    void SysMainMenu_CreateMenu(SysMainMenu *);
+    void SysMainMenu_CreateSubTasks(SysMainMenu *);
     extern T_lbl_8043B210 gGnkSequenceParam;
 
     SysTaskBase_DecWait(arg0, &gGnkSequenceParam, (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
     SysTaskBase_RunState(arg0);
-    SysMainMenu_CreateMenu(arg0);
+    SysMainMenu_CreateSubTasks(arg0);
 }
 
 /* .rodata 803BA658-803BA678 */

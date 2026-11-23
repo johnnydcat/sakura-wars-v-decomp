@@ -404,7 +404,7 @@ f32 HyPerfMeter_GetElapsed(HyPerfMeter *arg0, s32 arg1) {
 s32 HyPerfMeter_DrawRect(S803603D8 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
  s32 HyPerfMeter_NewPrim(s32 *, S8039289C **);
  void HyPrimList_Init(S8039289C *,s32,s32);
- void HyPrimList_End(S8039289C *);
+ void fn_80392908(S8039289C *);
  void HyPrimList_AddColorVerts(S8039289C *,s32,s32,s32);
  
  ColorVertex vertices[4];
@@ -418,7 +418,7 @@ s32 HyPerfMeter_DrawRect(S803603D8 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 fa
  vertices[3].x=farg2;vertices[3].y=farg3;vertices[3].z=0.0f;vertices[3].color=arg1;
  HyPrimList_Init(sp8,4,0);
  HyPrimList_AddColorVerts(sp8,(s32)vertices,4,4);
- HyPrimList_End(sp8);
+ fn_80392908(sp8);
  arg0->f124=1;
  sp8->f48=arg0->f120;
  return 1;
@@ -428,7 +428,7 @@ s32 HyPerfMeter_DrawBrackets(S8036050C *arg0, s32 arg1, f32 farg0, f32 farg1, f3
     s32 HyPerfMeter_NewPrim(s32 *, S8039289C **);
     void HyPrimList_Init(S8039289C *, s32, s32);
     void HyPrimList_AddFlatVerts(S8039289C *, s32, s32, s32, s32);
-    void HyPrimList_End(S8039289C *);
+    void fn_80392908(S8039289C *);
 
     ColorVertex vertices[4];
     s32 spC;
@@ -491,7 +491,7 @@ s32 HyPerfMeter_DrawBrackets(S8036050C *arg0, s32 arg1, f32 farg0, f32 farg1, f3
         vertices[3].y = (1.0f + (farg1 + farg3)) - scale;
         HyPrimList_AddFlatVerts(sp8, (s32) vertices, 4, 4, arg1);
     }
-    HyPrimList_End(sp8);
+    fn_80392908(sp8);
     arg0->f124 = 1;
     sp8->f48 = arg0->f120;
     return 1;

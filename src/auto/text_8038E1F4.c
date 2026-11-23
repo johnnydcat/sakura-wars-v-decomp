@@ -4,7 +4,7 @@
 #include "cls/S8038F81C.h"
 /* view structs (m2: per-function views of raw-offset accesses) */
 typedef struct Vfn_8038EE90_0 { u8 p0[0x4]; u32 f4; struct T_fn_8038EE90_e **f8; s32 fC; } Vfn_8038EE90_0;
-/* S8038EE04: first parameter of HyShader_Select */
+/* S8038EE04: first parameter of HyDescTable_Select */
 #define S8038EE04_MEMBERS \
     u8 p0[0x2]; \
     u16 f2; \
@@ -414,19 +414,19 @@ void IzPose_CalcNodeMatrix(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void HyShader_Register(s32 *arg0) {
-    extern s32 gHyShaders[128];
-    gHyShaders[*arg0] = (s32) arg0;
+void HyDescTable_Register(s32 *arg0) {
+    extern s32 gHyDescTable[128];
+    gHyDescTable[*arg0] = (s32) arg0;
 }
 
-void HyShader_Set(s32 arg0, s32 arg1) {
-    extern s32 gHyShaders[128];
-    gHyShaders[arg0] = arg1;
+void HyDescTable_Set(s32 arg0, s32 arg1) {
+    extern s32 gHyDescTable[128];
+    gHyDescTable[arg0] = arg1;
 }
 
-void HyShader_InitTable(void) {
-extern s32 gHyShaders[128];
-extern u8 *gHyCurShader;
+void HyDescTable_Init(void) {
+extern s32 gHyDescTable[128];
+extern u8 *gHyCurDesc;
 extern s32 lbl_803DB978[8];
 extern s32 lbl_803DB998[8];
 extern s32 lbl_803DB9B8[8];
@@ -451,60 +451,60 @@ extern s32 lbl_803DBC38[8];
 extern s32 lbl_803DB9D8[8];
 extern s32 lbl_803DBA18[8];
 s32 i;
-for(i=0;i<128;i++)gHyShaders[i]=0;
-gHyShaders[0]=(s32)lbl_803DB978;
-HyShader_Register(lbl_803DB978);
-HyShader_Register(lbl_803DB998);
-HyShader_Register(lbl_803DB9B8);
-HyShader_Register(lbl_803DB9F8);
-HyShader_Register(lbl_803DBA38);
-HyShader_Register(lbl_803DBA58);
-HyShader_Register(lbl_803DBA78);
-HyShader_Register(lbl_803DBA98);
-HyShader_Register(lbl_803DBAB8);
-HyShader_Register(lbl_803DBAD8);
-HyShader_Register(lbl_803DBAF8);
-HyShader_Register(lbl_803DBB18);
-HyShader_Register(lbl_803DBB38);
-HyShader_Register(lbl_803DBB58);
-HyShader_Register(lbl_803DBB78);
-HyShader_Register(lbl_803DBB98);
-HyShader_Register(lbl_803DBBB8);
-HyShader_Register(lbl_803DBBD8);
-HyShader_Set(62,(s32)lbl_803DBBB8);
-HyShader_Register(lbl_803DBBF8);
-HyShader_Register(lbl_803DBC18);
-HyShader_Register(lbl_803DBC38);
-HyShader_Register(lbl_803DB9D8);
-HyShader_Register(lbl_803DBA18);
-gHyCurShader=(u8*)gHyShaders[0];
+for(i=0;i<128;i++)gHyDescTable[i]=0;
+gHyDescTable[0]=(s32)lbl_803DB978;
+HyDescTable_Register(lbl_803DB978);
+HyDescTable_Register(lbl_803DB998);
+HyDescTable_Register(lbl_803DB9B8);
+HyDescTable_Register(lbl_803DB9F8);
+HyDescTable_Register(lbl_803DBA38);
+HyDescTable_Register(lbl_803DBA58);
+HyDescTable_Register(lbl_803DBA78);
+HyDescTable_Register(lbl_803DBA98);
+HyDescTable_Register(lbl_803DBAB8);
+HyDescTable_Register(lbl_803DBAD8);
+HyDescTable_Register(lbl_803DBAF8);
+HyDescTable_Register(lbl_803DBB18);
+HyDescTable_Register(lbl_803DBB38);
+HyDescTable_Register(lbl_803DBB58);
+HyDescTable_Register(lbl_803DBB78);
+HyDescTable_Register(lbl_803DBB98);
+HyDescTable_Register(lbl_803DBBB8);
+HyDescTable_Register(lbl_803DBBD8);
+HyDescTable_Set(62,(s32)lbl_803DBBB8);
+HyDescTable_Register(lbl_803DBBF8);
+HyDescTable_Register(lbl_803DBC18);
+HyDescTable_Register(lbl_803DBC38);
+HyDescTable_Register(lbl_803DB9D8);
+HyDescTable_Register(lbl_803DBA18);
+gHyCurDesc=(u8*)gHyDescTable[0];
 }
 
-void HyShader_ClearTable(void) {
-    extern s32 gHyShaders[128];
+void HyDescTable_Clear(void) {
+    extern s32 gHyDescTable[128];
     s32 i;
 
     for (i = 0; i < 128; i++) {
-        gHyShaders[i] = 0;
+        gHyDescTable[i] = 0;
     }
 }
 
-void *HyShader_Select(const S8038EE04 *arg0, s32 arg1) {
-    extern s32 gHyShaders[128];
+void *HyDescTable_Select(const S8038EE04 *arg0, s32 arg1) {
+    extern s32 gHyDescTable[128];
     extern s32 lbl_8056E020[];
-    extern u8 *gHyCurShader;
+    extern u8 *gHyCurDesc;
     void HyReportError(s32, s32);
     T_lbl_80570B40 *var_r31;
 
-    var_r31 = (T_lbl_80570B40 *)gHyShaders[arg0->f6 + arg1];
+    var_r31 = (T_lbl_80570B40 *)gHyDescTable[arg0->f6 + arg1];
     if (lbl_8056E020[0x3EC / 4] == 0 && var_r31 != NULL
         && !(arg0->f2 & var_r31->f8)) {
-        var_r31 = (T_lbl_80570B40 *)gHyShaders[arg0->f6];
+        var_r31 = (T_lbl_80570B40 *)gHyDescTable[arg0->f6];
     }
     if (var_r31 == NULL) {
         HyReportError(3, 0x29);
     }
-    gHyCurShader = (u8 *)var_r31;
+    gHyCurDesc = (u8 *)var_r31;
     return var_r31;
 }
 
@@ -929,8 +929,8 @@ u8 IzBase_vtbl[];
 #pragma force_active on
 s32 gIzPoseAttachModel = 0;  /* 0x80570B38 */
 S8038F9FC *gIzPoseAttachPose = 0;  /* 0x80570B3C */
-u8 *gHyCurShader = 0;  /* 0x80570B40 */
+u8 *gHyCurDesc = 0;  /* 0x80570B40 */
 
 __declspec(section ".sdata") const s32 lbl_8056FB88 = 1;  /* 0x8056FB88 size 0x8 */
 
-s32 gHyShaders[128] = {0};  /* 0x8056DC40 */
+s32 gHyDescTable[128] = {0};  /* 0x8056DC40 */

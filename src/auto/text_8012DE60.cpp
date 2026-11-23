@@ -24,7 +24,7 @@ M2C_UNK IzMtx_Copy(u32, u32);
     f32 fC4; \
     f32 fC8;
 typedef struct T8012EAAC_mgr { T8012EAAC_mgr_MEMBERS } T8012EAAC_mgr;
-/* T8012ED10_actor: object behind SlgThinkMeteorite_Execute:actor (inferred from its accesses, s51) */
+/* T8012ED10_actor: object behind SlgThinkMeteorite_Phase2:actor (inferred from its accesses, s51) */
 #define T8012ED10_actor_MEMBERS \
     u8 p0[0x54]; \
     u32 f54; \
@@ -85,7 +85,7 @@ typedef struct SlgUnitMeteorite {
     s32 f54C;
     s32 f550;
 } SlgUnitMeteorite;
-/* T8012ED10_v1: first parameter of pointer type inferred from use (tinf): SlgThinkMeteorite_Execute:v0, pointer type inferred from use (tinf): SlgThinkMeteorite_Execute:v1, pointer type inferred from use (tinf): SlgThinkMeteorite_Execute:v4 */
+/* T8012ED10_v1: first parameter of pointer type inferred from use (tinf): SlgThinkMeteorite_Phase2:v0, pointer type inferred from use (tinf): SlgThinkMeteorite_Phase2:v1, pointer type inferred from use (tinf): SlgThinkMeteorite_Phase2:v4 */
 typedef struct T8012ED10_v1 { union { f32 f0; u32 f0_1; }; union { f32 f4; u32 f4_1; }; union { f32 f8; u32 f8_1; }; u32 fC; } T8012ED10_v1;
 #include "cls/SlgWorkRef.h"
 #include "cls/SlgThinkCtrl.h"
@@ -932,7 +932,7 @@ typedef struct T8012ED10_obj {
     f32 f5E8;
 } T8012ED10_obj;
 struct T8012FB20_a;
-void SlgThinkMeteorite_Execute(SlgThinkMeteorite *arg0) {
+void SlgThinkMeteorite_Phase2(SlgThinkMeteorite *arg0) {
 
     extern M2C_UNK SlgCameraSysSetMode(s32);
     extern M2C_UNK SlgCameraSysSetTargetUnit(s32);
@@ -1265,7 +1265,7 @@ typedef struct T8012FB20_a {
     u32 f5C[1];
 } T8012FB20_a;
 void fn_8012FB20(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *p1) {
-    s32 SlgThinkMeteorite_CheckMapHit(T8012FB20_a *, T_Cam8CSub50_c_f50 *);
+    s32 SlgThinkMeteorite_CheckCollision(T8012FB20_a *, T_Cam8CSub50_c_f50 *);
     f32 IzVecDistance(void *, void *);
     M2C_UNK IzStdMemcpy(void *, void *, s32);
 
@@ -1302,7 +1302,7 @@ void fn_8012FB20(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *p1) {
                 p1->fC8 = entry->w;
                 p1->fA4 |= 0x02000000;
                 p1->fB0 |= 0x40;
-                if (SlgThinkMeteorite_CheckMapHit(p0, p1) == 0) {
+                if (SlgThinkMeteorite_CheckCollision(p0, p1) == 0) {
                     dist = IzVecDistance(pos, &p1->fBC);
                     if (dist < best) {
                         best = dist;
@@ -1329,7 +1329,7 @@ void fn_8012FB20(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *p1) {
                 p1->fC8 = entry2->w;
                 p1->fA4 |= 0x02000000;
                 p1->fB0 |= 0x40;
-                if (SlgThinkMeteorite_CheckMapHit(p0, p1) == 0) {
+                if (SlgThinkMeteorite_CheckCollision(p0, p1) == 0) {
                     dist = IzVecDistance(pos, &p1->fBC);
                     if (dist < best) {
                         best = dist;
@@ -1355,7 +1355,7 @@ void fn_8012FB20(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *p1) {
 }
 #pragma pop
 
-s32 SlgThinkMeteorite_CheckMapHit(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *arg1) {
+s32 SlgThinkMeteorite_CheckCollision(T8012FB20_a *arg0, T_Cam8CSub50_c_f50 *arg1) {
     M2C_UNK SlgCollisionObj_ctor(void *, s8);
     M2C_UNK fn_80175364(void *, u32);
     M2C_UNK SlgUnit_UpdateTransform(void *);
@@ -1523,7 +1523,7 @@ void SlgUnitChar10002_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void * SlgUnitChar10002_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-extern M2C_UNK fn_801B7410(void *);
+extern M2C_UNK SlgUnit_SlotB0(void *);
 
 static inline s32 SelValue8013AC4C(S_ActorSubResFDC48_8012DE60 *owner, s32 id, s32 variant) {
     GnuMdlInfo_entry *entry;
@@ -1567,31 +1567,31 @@ extern void SlgUnit_Phase4Post();
 
 extern void SlgUnit_BroadcastMessage();
 extern void SlgUnit_Draw();
-extern void fn_801BF250();
-extern void fn_801BFB38();
-extern void fn_801C03C4();
-extern void fn_801B9138();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
-extern void fn_801A7E28();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
+extern void SlgUnit_Slot6C();
+extern void SlgUnit_Slot70();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
+extern void SlgUnit_SlotB4();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
 extern void SlgUnit_EnableCollision();
 extern void SlgUnit_DisableCollision();
-extern void fn_801C0258();
+extern void SlgUnit_SlotD0();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 void *SlgUnitMeteoriteThinker_vtbl[23] = {
@@ -1605,7 +1605,7 @@ void *SlgUnitMeteoriteThinker_vtbl[23] = {
 void *SlgThinkMeteorite_vtbl[11] = {
     0, 0, &SlgThinkMeteorite_dtor, 0,
     0, &SlgThinkMeteorite_dtorThunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage,
-    &SlgThinkMeteorite_Execute, &SlgThinkBase_Phase3, &SlgThinkBase_Phase4
+    &SlgThinkMeteorite_Phase2, &SlgThinkBase_Phase3, &SlgThinkBase_Phase4
 };
 #pragma force_active on   /* referenced only through an ldscript alias / not by name */
 void *SlgUnitMeteorite_vtbl[58] = {
@@ -1615,14 +1615,14 @@ void *SlgUnitMeteorite_vtbl[58] = {
     &IzTask_Slot30, &SlgUnitMeteorite_Kill, 0, 0,
     &SlgUnitMeteorite_dtorThunk, &SlgUnit_BroadcastMessageThunk, &SlgUnitMeteorite_OnMessageThunk, &SlgUnitMeteorite_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnit_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnitMeteorite_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnitMeteorite_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnitMeteorite_SuspendChar,
     &SlgUnitMeteorite_ResumeChar, 0
 };
 #pragma force_active reset

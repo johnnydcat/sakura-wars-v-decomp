@@ -3,15 +3,15 @@
 #include "cls/MrsUnit.h"
 extern void *LdViewerBase_CommandTable[];
 extern void *LdViewerBase_vtbl[];
-extern void *LdViewerBase_StateLoad_pmf[];
-extern void *LdViewerBase_StateMain_pmf[];
+extern void *LdViewerBase_CmdSetup_pmf[];
+extern void *LdViewerBase_CmdExecute_pmf[];
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
 
 #pragma readonly_strings on
 void * LdViewerBase_dtor(void *arg0, s32 arg1);
-void LdViewerBase_StateLoad(void *arg0);
-void LdViewerBase_StateMain(void *arg0);
+void LdViewerBase_CmdSetup(void *arg0);
+void LdViewerBase_CmdExecute(void *arg0);
 extern void IzTask_Kill();
 extern void MrsUnit_SaveHsl();
 extern void MrsUnit_PrintStatus();
@@ -26,9 +26,9 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *LdViewerBase_CommandTable[0x10] = { (void *)0x20001000, (void *)"setup", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x20001001, (void *)"execute", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-void *LdViewerBase_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdViewerBase_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdViewerBase_StateLoad, (void *)LdViewerBase_StateMain };
-void *LdViewerBase_StateLoad_pmf[0x3] = { (void *)0x00000000, (void *)0x00000040, (void *)0x00000010 };
-void *LdViewerBase_StateMain_pmf[0x3] = { (void *)0x00000000, (void *)0x00000044, (void *)0x00000010 };
+void *LdViewerBase_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdViewerBase_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdViewerBase_CmdSetup, (void *)LdViewerBase_CmdExecute };
+void *LdViewerBase_CmdSetup_pmf[0x3] = { (void *)0x00000000, (void *)0x00000040, (void *)0x00000010 };
+void *LdViewerBase_CmdExecute_pmf[0x3] = { (void *)0x00000000, (void *)0x00000044, (void *)0x00000010 };
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -54,7 +54,7 @@ M2C_UNK LdViewerBase_ctor(LdViewerBase *arg0, M2C_UNK arg1) {
     return (M2C_UNK) arg0;
 }
 
-void LdViewerBase_StateLoad(void *arg0) {
+void LdViewerBase_CmdSetup(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -62,7 +62,7 @@ void LdViewerBase_StateLoad(void *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void LdViewerBase_StateMain(void *arg0) {
+void LdViewerBase_CmdExecute(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -79,8 +79,8 @@ typedef struct { u8 pad[8]; Vec800EF3E4 v; } Ent800EF3E4;
 
 extern Vec800EF3E4 lbl_803C9750;
 void LdViewerBase_SInit(void) {
-    ((Ent800EF3E4 *)LdViewerBase_CommandTable)[0].v = (*(Vec800EF3E4 *)LdViewerBase_StateLoad_pmf);
-    ((Ent800EF3E4 *)LdViewerBase_CommandTable)[1].v = (*(Vec800EF3E4 *)LdViewerBase_StateMain_pmf);
+    ((Ent800EF3E4 *)LdViewerBase_CommandTable)[0].v = (*(Vec800EF3E4 *)LdViewerBase_CmdSetup_pmf);
+    ((Ent800EF3E4 *)LdViewerBase_CommandTable)[1].v = (*(Vec800EF3E4 *)LdViewerBase_CmdExecute_pmf);
     ((Ent800EF3E4 *)LdViewerBase_CommandTable)[2].v = (*&lbl_803C9750);
 }
 

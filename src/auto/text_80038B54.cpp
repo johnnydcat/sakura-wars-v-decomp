@@ -95,7 +95,7 @@ f32 IzVec_Length(void*);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 
 M2C_UNK IzMtx_Identity(void*);
-M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexPolysEx(),HyDrawColorPolysEx();
+M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexStripProjEx(),HyDrawColorStripProjEx();
 
 void fn_8003C680(AbkAction101 *,T_fn_8003C680_arg1 *,f32);
 void IzMtx_CopyRotZ(void*,void*,s32);

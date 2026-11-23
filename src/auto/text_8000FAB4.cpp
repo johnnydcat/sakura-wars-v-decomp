@@ -595,14 +595,14 @@ void GnkFileRelease(void);
 
 void GnkFileUpdate(void);
 
-void fn_800106B0(void);
+void GnkAdxUpdate(void);
 
 void fn_800106B4(void);
 void fn_800106B4(void);
 
 void GnkFileChangeDisk(u32 arg0);
 
-s32 fn_80010730(void);
+s32 GnkFileGetDiskNo(void);
 
 s32 GnkFileAssignDisk(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 GnkFileAssignDisk(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);

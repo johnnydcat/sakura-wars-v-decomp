@@ -193,7 +193,7 @@ M2C_UNK SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
 s32 SlgArmsBase_CountDown(void *);
 void SlgArmsBase_CreateSpr(void *, s32, s32, s32);
 void ArmsSysCreateResourcePreLoad(s32);
-void SlgMesWin_IsEndDisplay(void *);
+void SlgMesWin_RequestEndDisplay(void *);
 s32 SlgMakeAbcomAdxPath(s32);
 void SlgVoiceMan_PlayFile(void *, s32, s32, f32);
 void SlgVoiceMan_StopFile(void *, s32);
@@ -311,7 +311,7 @@ M2C_UNK SlgSePlay(s32,s32,s32,s32,f32);
  if(v){if(SlgArmsTactics_Decide(self)){self->f18|=0x08000000;}return;}
  if(!gSlgPadSys || !SlgPadSys_IsInputEnabled())v=0;
  else { v=(gSlgPadSys->f80&0x200020ULL)!=0; }
- if(v){self->f4C=7;if(gSlgMesWin)SlgMesWin_IsEndDisplay(gSlgMesWin);SlgSePlay(3,0,1,-1,0.0f);return;}
+ if(v){self->f4C=7;if(gSlgMesWin)SlgMesWin_RequestEndDisplay(gSlgMesWin);SlgSePlay(3,0,1,-1,0.0f);return;}
  n=0;
  if(!gSlgPadSys || !SlgPadSys_IsInputEnabled())v=0;
  else { v=(gSlgPadSys->f90&0x200000002ULL)!=0; }
@@ -391,7 +391,7 @@ arg0->f4=flags&~1;
     case 10:
         if (!(gSlgMesWin != NULL ? ((u32)gSlgMesWin->f4) & 0x08000000 : 0)) break;
         if (gSlgMesWin != NULL) {
-            SlgMesWin_IsEndDisplay(gSlgMesWin);
+            SlgMesWin_RequestEndDisplay(gSlgMesWin);
         }
         flags=arg0->f4;
 arg0->f4C = 11;
@@ -535,7 +535,7 @@ s32 SlgArmsTactics_GetSelect(SlgArmsTactics *arg0) {
 
 void SlgArmsTactics_SetupGauge(SlgArmsTactics *);
 void SlgArmsBase_CreatePrimitiveGauge(void *,s32); void fn_8014BE10(void *,s32);
-void fn_800B7980(void *,void *,void *,void *,void *);
+void Obj803EC4A8_AddQuadSegment(void *,void *,void *,void *,void *);
 void SlgArmsPrimitiveGauge_resetRect(void *,s32);
 void SlgArmsTactics_UpdateGauge(SlgArmsTactics *);
 void fn_801677AC(SlgArmsTactics *, s32, s32, s32);
@@ -572,7 +572,7 @@ void SlgArmsTactics_Setup(SlgArmsTactics *arg0) {
 
 void SlgArmsTactics_SetupGauge(SlgArmsTactics *arg0) {
 void SlgArmsBase_CreatePrimitiveGauge(void *,s32); void fn_8014BE10(void *,s32);
-void fn_800B7980(void *,void *,void *,void *,void *);
+void Obj803EC4A8_AddQuadSegment(void *,void *,void *,void *,void *);
 void SlgArmsPrimitiveGauge_resetRect(void *,s32);
 Params673B4 params;
 u32 tag;
@@ -581,7 +581,7 @@ S801676D4_temp *p; T_fn_801673B4_mgr *mgr; s32 result;
 S801676D4_temp *self;
 SlgArmsBase_CreatePrimitiveGauge(arg0,3); fn_8014BE10(arg0,1);
 params=lbl_803C0B18;
-fn_800B7980(arg0->f70[0],&params.v[0],&params.v[2],&params.v[4],&params.v[6]);
+Obj803EC4A8_AddQuadSegment(arg0->f70[0],&params.v[0],&params.v[2],&params.v[4],&params.v[6]);
 for(i=0,id=0x534C5341;i<3;i++,id+=2){
 self = arg0->f68[i];
 self->f1C_p=arg0->f70[0];
@@ -721,7 +721,7 @@ void *GnkTask_New(s32);
 void *SlgArmsAcrobata_ctor(void *, void *);
 M2C_UNK SlgArmsAcrobata_Start(void *, s32, s32, s32);
 
-M2C_UNK HyObject_GetNodeWorldMatrix(void *, void *, void *, s32);
+M2C_UNK HyObject_ConcatNodeMatrix(void *, void *, void *, s32);
 
 M2C_UNK fn_8001AEA4(void *, void *);
 void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
@@ -758,7 +758,7 @@ void SlgArmsTactics_CreateEffect(SlgArmsTactics *arg0) {
  SlgArmsAcrobata_Start(arg0->f198, res, arg0->f50 + 3, 0);
  cam = gSlgWork->f68;
  SlgUnit_UpdateTransform(cam);
- HyObject_GetNodeWorldMatrix(cam->f1A8, sp8, cam->f150, 0);
+ HyObject_ConcatNodeMatrix(cam->f1A8, sp8, cam->f150, 0);
  IzMtx_Copy(arg0->f198->f34->f10_m, (s32)sp8);
  if (fn_801C113C(cam) == 0) {
   if (arg0->f19C) {

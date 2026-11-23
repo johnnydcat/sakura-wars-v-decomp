@@ -4,7 +4,7 @@ typedef struct StrPool_803B8A28 { char s0[39]; char s27[33]; } StrPool_803B8A28;
 #include "cls/GnkTask.h"
 #include "cls/Obj803B34A0.h"
 /* structs of this unit (struct conversion, hgen) */
-/* ScrBinaryList: first parameter of ScrBinaryList_Load */
+/* ScrBinaryList: first parameter of ScrBinaryList_Add */
 typedef struct ScrBinaryList {
     s32 f0;
     u32 f4;
@@ -62,7 +62,7 @@ typedef struct S8009A554 { S8009A554_MEMBERS } S8009A554;
     s32 f240; \
     s32 f244;
 typedef struct MrsDebugFlagEditor { MrsDebugFlagEditor_MEMBERS } MrsDebugFlagEditor;
-#include "cls/ScrProcess.h"
+#include "cls/ScrHandle.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct S8009A2A0_f34 S8009A2A0_f34;
@@ -193,9 +193,9 @@ void ScrMesMark_Init(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
 s32 ScrMesMark_Add(void **arg0,s32 arg1);
 
-void ScrMesMark_Get(void **arg0,s32 arg1,s32 arg2,s32 arg3);
+void ScrMesMark_Set(void **arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 ScrMesMark_Get2(void **arg0,s32 arg1,s32 arg2);
+s32 ScrMesMark_IsSet(void **arg0,s32 arg1,s32 arg2);
 
 s32 ScrMesMark_GetSaveSize(s32 *arg0);
 
@@ -232,7 +232,7 @@ s32 ScrBitArray_GetSaveSize(void *arg0);
 
 s32 ScrBitArray_Save(s32 *arg0, u32 *arg1, s32 arg2);
 
-s32 ScrMesMark_LoadWork(s32 *arg0, s32 *arg1);
+s32 ScrBitArray_Load(s32 *arg0, s32 *arg1);
 
 #pragma cplusplus off
 void * ScrBinaryList_ctor(ScrBinaryList *arg0);
@@ -300,9 +300,9 @@ void ScrBinaryList_Clear(ScrBinaryList *arg0) {
 }
 
 #pragma cplusplus off
-M2C_UNK ScrBinaryList_Load(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3);
+M2C_UNK ScrBinaryList_Add(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3);
 #pragma cplusplus reset
-M2C_UNK ScrBinaryList_Load(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3) {
+M2C_UNK ScrBinaryList_Add(ScrBinaryList *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     M2C_UNK GnkErrorf(const char *, ...);
     void *GnkNew(s32);
     u32 ScrBinaryList_NewId(ScrBinaryList *);
@@ -522,7 +522,7 @@ void MrsDebugFlagEditor_Phase2Pre(MrsDebugFlagEditor *arg0);
 
 void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0);
 
-M2C_UNK MrsDebugFlagEditor_UpdateProcess(MrsDebugFlagEditor *arg0);
+M2C_UNK MrsDebugFlagEditor_UpdateHandle(MrsDebugFlagEditor *arg0);
 
 void fn_8009AB04(void *arg0);
 

@@ -380,7 +380,7 @@ void GnkTagErrorf(s32, void *, ...);
 s32 MrsGrLoader_IsExist(s32);
 void *GnkTask_New(s32);
 void *GnuFile_ctor(void *, void *, void *, void *, u32, s32, s32);
-void *MrsGrLoader_FindBind(MrsGrLoader *, s32, u32, u32);
+void *MrsGrLoader_FindMgrtEntry(MrsGrLoader *, s32, u32, u32);
 static inline void SetupChild776B4(MrsGrLoader *owner, u32 v, void **pt3, void **pt4) {
     s32 y, x;
     GnuFile *child;
@@ -491,7 +491,7 @@ void MrsGrLoader_Phase2Pre(MrsGrLoader *arg0) {
     case 20:
     state20:
         arg0->f34 = 20;
-        obj = (S800772C8 *)(MrsGrLoader_FindBind(arg0, arg0->f40, (u32)arg0->f38, arg0->f3C_u));
+        obj = (S800772C8 *)(MrsGrLoader_FindMgrtEntry(arg0, arg0->f40, (u32)arg0->f38, arg0->f3C_u));
         if (obj == NULL) {
             goto state31;
         }
@@ -661,8 +661,8 @@ s32 MrsGrLoader_IsExist(s32 arg0) {
     return 0;
 }
 
-void *MrsGrLoader_FindBind(MrsGrLoader *arg0,s32 arg1,u32 arg2,u32 arg3) {
-s32 MrsGrLoader_MakeBindKey(MrsGrLoader *,u16 *,s32,u32,u32);
+void *MrsGrLoader_FindMgrtEntry(MrsGrLoader *arg0,s32 arg1,u32 arg2,u32 arg3) {
+s32 MrsGrLoader_MakeMgrtKey(MrsGrLoader *,u16 *,s32,u32,u32);
 u16 key;
 u16 raw;
 u32 value;
@@ -674,7 +674,7 @@ u32 count,offset;
 T_fn_8007823C_table *table;
 T_lbl_8056FE00 *vT_lbl_8056FE00 = (T_lbl_8056FE00 *)lbl_8056FE00;
 if(lbl_8056FE00==NULL || vT_lbl_8056FE00->f0!=0x4D475254) return NULL;
-if(!MrsGrLoader_MakeBindKey(arg0,&key,arg1,arg2,arg3)) return NULL;
+if(!MrsGrLoader_MakeMgrtKey(arg0,&key,arg1,arg2,arg3)) return NULL;
 low=0;
 searchKey=key;
 T_lbl_8056FE00 *vT_lbl_8056FE002 = (T_lbl_8056FE00 *)lbl_8056FE00;
@@ -694,7 +694,7 @@ if((u16)value>=searchKey) high=mid-1;
 return NULL;
 }
 
-s32 MrsGrLoader_MakeBindKey(MrsGrLoader *arg0, u16 *arg1, s32 arg2, u32 arg3, u32 arg4) {
+s32 MrsGrLoader_MakeMgrtKey(MrsGrLoader *arg0, u16 *arg1, s32 arg2, u32 arg3, u32 arg4) {
     *arg1 = 0;
     switch (arg2) {
     case 0:

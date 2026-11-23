@@ -462,7 +462,7 @@ s32 HyEnv_GetMatrix(s32);
 M2C_UNK HyEnv_SetMatrix(s32,void *);
 M2C_UNK HyEnv_CommitAttr(s32);
 void HyObject_Draw(void *);
-M2C_UNK HyObject_DrawWithMatrix(s32,void *);
+M2C_UNK HyObject_DrawEx2(s32,void *);
 M2C_UNK IzMtx_Identity(s32);
 extern s32 lbl_8056F518;
 extern s32 lbl_8056FF78;
@@ -492,7 +492,7 @@ tail=node;
 if(head) {
 SlgLight_Push();SlgLight_ClearLights();
 if(lbl_8056FF78) {lbl_8056F518=0;AbkPlayer_Draw(lbl_8056FF78);}
-HyObject_DrawWithMatrix((s32)arg0->f1A8,head);
+HyObject_DrawEx2((s32)arg0->f1A8,head);
 SlgLight_Pop();
 }
 if(special) {
@@ -623,43 +623,43 @@ void SlgUnit_Phase3Post(void);
 
 void SlgUnit_Phase4Post(void *arg0);
 
-s32 fn_801A789C(void *arg0);
+s32 SlgUnit_Slot74(void *arg0);
 
-s32 fn_801A78F0(void *arg0);
+s32 SlgUnit_Slot78(void *arg0);
 
-s32 fn_801A7A0C(void *arg0);
+s32 SlgUnit_Slot7C(void *arg0);
 
-s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2);
+s32 SlgUnit_Slot80(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_801A7C78(void *arg0);
+s32 SlgUnit_Slot84(void *arg0);
 
-s32 fn_801A7E28(void *arg0, void *arg1);
+s32 SlgUnit_SlotB4(void *arg0, void *arg1);
 
-s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2);
+s32 SlgUnit_Slot88(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 SlgUnit_Slot8C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801A82DC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 SlgUnit_Slot90(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_801A8368(void *arg0,s32 arg1,s32 arg2);
+s32 SlgUnit_Slot94(void *arg0,s32 arg1,s32 arg2);
 
-s32 fn_801A8578(void *arg0);
+s32 SlgUnit_Slot98(void *arg0);
 
-s32 fn_801A86D4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 SlgUnit_Slot9C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801A8AB8(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 SlgUnit_SlotA0(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801A8D50(void *arg0);
+s32 SlgUnit_SlotA4(void *arg0);
 
-s32 fn_801A8DE0(void *arg0, s32 arg1);
+s32 SlgUnit_SlotA8(void *arg0, s32 arg1);
 
-void * fn_801A8EBC(s32 selfArg);
+void * SlgUnit_SlotAC(s32 selfArg);
 
 void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
-void fn_801B7410(void *arg0);
+void SlgUnit_SlotB0(void *arg0);
 
-s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
+s32 SlgUnit_Slot70(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
 
 Ret801BC2B8 SlgUnit_OnMessage(void *arg0, s32 arg1);
 
@@ -669,13 +669,13 @@ s32 SlgUnit_PlaySe(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void SlgUnit_StopSe(void *arg0, s32 arg1);
 
-void fn_801BF250(void *arg0);
+void SlgUnit_Slot60(void *arg0);
 
-void fn_801BFB38(void *arg0);
+void SlgUnit_Slot64(void *arg0);
 
-void fn_801C0258(void *arg0);
+void SlgUnit_SlotD0(void *arg0);
 
-s32 fn_801C03C4(void *arg0);
+s32 SlgUnit_Slot6C(void *arg0);
 
 extern s32 lbl_8056FF6C;
 
@@ -700,14 +700,14 @@ void *SlgMassUnit_vtbl[58] = {
     &IzTask_Slot30, &SlgMassUnit_Kill, 0, 0,
     &SlgMassUnit_dtor_thunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgMassUnit_Draw, &SlgUnit_PreDraw, &SlgUnit_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgMassUnit_EnableCollision, &SlgMassUnit_DisableCollision,
-    &fn_801C0258, &SlgMassUnit_SaveState, &SlgMassUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgMassUnit_SaveState, &SlgMassUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };  /* 0x804063A8 size 0xE8 */
 

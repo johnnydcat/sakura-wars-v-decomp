@@ -413,7 +413,7 @@ void fn_801AA14C(SlgUnitCursor *arg0);
 
 void SlgUnitCursor_deleteCursor(SlgUnitCursor *arg0,s32 arg1);
 
-void * SlgUnitCursor_GetMainCursorPos(SlgUnitCursor *arg0);
+void * fn_801AAA24(SlgUnitCursor *arg0);
 
 void SlgUnitCursor_EndUnitTurn(SlgUnitCursor *arg0);
 
@@ -449,7 +449,7 @@ s32 fn_801C113C(void *);
 
 void SlgUnitCursor_newCursor(SlgUnitCursor *arg0, T_lbl_8056FFBC_f68 *arg1, s32 arg2) {
     void SlgUnitCursor_deleteCursor(SlgUnitCursor *, s32);
-    void *SlgUnitCursor_GetMainCursorPos(SlgUnitCursor *);
+    void *fn_801AAA24(SlgUnitCursor *);
     void *fn_801AE04C(void *arg0);
     void *SlgCursorInvol_ctor(void *arg0);
     void *SlgCursorCoop_ctor(void *, void *);
@@ -550,7 +550,7 @@ void SlgUnitCursor_newCursor(SlgUnitCursor *arg0, T_lbl_8056FFBC_f68 *arg1, s32 
         }
         for (i = 0; i < 99; i++) {
             if (arg0->f378[i] == NULL) {
-                IzVec_Copy((long)(&param.pos), (long)(SlgUnitCursor_GetMainCursorPos(arg0)));
+                IzVec_Copy((long)(&param.pos), (long)(fn_801AAA24(arg0)));
                 object.p = GnkTask_New(0xE8);
                 if (object.p != NULL) {
                     object.p = ((void * (*)(void *, void *))SlgCursorEnableFly_ctor)(object.p, &param);
@@ -592,7 +592,7 @@ void SlgUnitCursor_newCursor(SlgUnitCursor *arg0, T_lbl_8056FFBC_f68 *arg1, s32 
             param.pos.z = tmp.z;
             param.pos.w = tmp.w;
         } else {
-            IzVec_Copy((long)(&param.pos), (long)(SlgUnitCursor_GetMainCursorPos(arg0)));
+            IzVec_Copy((long)(&param.pos), (long)(fn_801AAA24(arg0)));
         }
         object.p = GnkTask_New(0xE8);
         if (object.p != NULL) {
@@ -897,7 +897,7 @@ child=arg0->f69C; if(child) child->f18&=~0x0EF08000;
 }
 }
 
-void *SlgUnitCursor_GetMainCursorPos(SlgUnitCursor *arg0) {
+void *fn_801AAA24(SlgUnitCursor *arg0) {
     extern u8 lbl_8056B6A0[16];
     u8 *p;
 

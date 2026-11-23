@@ -51,8 +51,8 @@ typedef struct T80203324_p { T80203324_p_MEMBERS } T80203324_p;
     u8 pA4[0x4C]; \
     u32 fF0;
 typedef struct T_AdvLogWin_Phase2Pre_p { T_AdvLogWin_Phase2Pre_p_MEMBERS } T_AdvLogWin_Phase2Pre_p;
-/* T_AdvLogWin_StateLoad_p: object behind AdvLogWin_StateLoad:p (inferred from its accesses, s51) */
-#define T_AdvLogWin_StateLoad_p_MEMBERS \
+/* T_AdvLogWin_CmdStart_p: object behind AdvLogWin_CmdStart:p (inferred from its accesses, s51) */
+#define T_AdvLogWin_CmdStart_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x30]; \
@@ -62,13 +62,13 @@ typedef struct T_AdvLogWin_Phase2Pre_p { T_AdvLogWin_Phase2Pre_p_MEMBERS } T_Adv
     u8 p44[0x4]; \
     s32 f48; \
     s32 f4C;
-typedef struct T_AdvLogWin_StateLoad_p { T_AdvLogWin_StateLoad_p_MEMBERS } T_AdvLogWin_StateLoad_p;
-/* T_AdvLogWin_State3_item: object behind AdvLogWin_State3:item (inferred from its accesses, s51) */
-#define T_AdvLogWin_State3_item_MEMBERS \
+typedef struct T_AdvLogWin_CmdStart_p { T_AdvLogWin_CmdStart_p_MEMBERS } T_AdvLogWin_CmdStart_p;
+/* T_AdvLogWin_CmdDisplay_item: object behind AdvLogWin_CmdDisplay:item (inferred from its accesses, s51) */
+#define T_AdvLogWin_CmdDisplay_item_MEMBERS \
     u8 p0[0x2]; \
     s16 f2; \
     s32 f4;
-typedef struct T_AdvLogWin_State3_item { T_AdvLogWin_State3_item_MEMBERS } T_AdvLogWin_State3_item;
+typedef struct T_AdvLogWin_CmdDisplay_item { T_AdvLogWin_CmdDisplay_item_MEMBERS } T_AdvLogWin_CmdDisplay_item;
 /* S_Menu_Repeat_80202280: first parameter of Menu_Repeat; merged: S_Menu_Trigger_80202280 */
 #define S_Menu_Repeat_80202280_MEMBERS \
     u8 p0[0x4]; \
@@ -81,16 +81,16 @@ typedef struct S_Menu_Repeat_80202280 { S_Menu_Repeat_80202280_MEMBERS } S_Menu_
     u8 p8[0x50]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    T_AdvLogWin_StateLoad_p *f94; \
-    T_AdvLogWin_StateLoad_p *f98; \
+    T_AdvLogWin_CmdStart_p *f94; \
+    T_AdvLogWin_CmdStart_p *f98; \
     void *f9C; \
-    T_AdvLogWin_StateLoad_p *fA0; \
+    T_AdvLogWin_CmdStart_p *fA0; \
     Obj8040A478_rec fA4[11]; \
     u8 f25C[0x114]; \
     GnuTextBuf f370[11]; \
     GnuTextBuf fA50[11]; \
     u8 p1130[0x10]; \
-    T_AdvLogWin_StateLoad_p *f1140; \
+    T_AdvLogWin_CmdStart_p *f1140; \
     u32 f1144; \
     u32 f1148; \
     s32 f114C; \
@@ -121,7 +121,7 @@ typedef struct Obj8040A4C4 {
             f32 fC0;
             u8 pC4[0x2C];
             u8 fF0[0x7C];
-            T_AdvLogWin_State3_item *f16C;
+            T_AdvLogWin_CmdDisplay_item *f16C;
             u8 p170[0x18];
             u8 p188[0x4];
             u8 p18C[0xD0];
@@ -216,7 +216,7 @@ struct T_80202280_17 { T_80202280_17_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
-extern void *AdvLogWin_PartTable[];
+extern void *AdvLogWin_ResSetTable[];
 extern void *AdvLogWin_CommandTable[];
 extern void *AdvLogWin_vtbl[];
 extern void *lbl_8040A4B8[];
@@ -238,7 +238,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *AdvLogWin_PartTable[0x4D] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000000C, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000000E, (void *)0x00000006, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000010, (void *)0x00000006, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000014, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000019, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000 };
+void *AdvLogWin_ResSetTable[0x4D] = { (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000005, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000000C, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x0000000E, (void *)0x00000006, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000010, (void *)0x00000006, (void *)0x00000000, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000014, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000, (void *)0x00000001, (void *)0x00000000, (void *)0x00000019, (void *)0x00000006, (void *)0xFFFFFFFF, (void *)0xFFFFFFFF, (void *)0x00000000 };
 #pragma readonly_strings on
 void *AdvLogWin_CommandTable[0x19] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)"loadhsl", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10031000, (void *)"display", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 
@@ -600,7 +600,7 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     s32 MrsMesLog_GetCount(s32);
     T_fn_802030EC_p *MrsMesLog_GetEntry(s32, s32);
     s8 *MrsMesLog_GetString(s32, s32);
-    void GnuTextBuf_SetText(void *, s32, s32);
+    void GnuTextGtpaInitParam(void *, s32, s32);
     void GnuTextGtpaPrint(void *, s32, s32);
     void *GnkNew(s32);
     void *GnuSpriteParts_ctor(void *, void *);
@@ -655,9 +655,9 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
     slot->f0 = MrsMesLog_GetEntry(arg0->f117C, idx);
     switch (slot->f0_1->f2) {
     case 0:
-        GnuTextBuf_SetText(slot->f4, arg0->f9C, 0x29);
+        GnuTextGtpaInitParam(slot->f4, arg0->f9C, 0x29);
         GnuTextGtpaPrint(slot->f4, arg0->f9C, slot->f0_1->f0);
-        GnuTextBuf_SetText(slot->f8, arg0->f9C, 0x28);
+        GnuTextGtpaInitParam(slot->f8, arg0->f9C, 0x28);
         if (slot->f0_1->f4 > 0) {
             p = GnkNew(0x134);
             if (p != NULL) {
@@ -669,7 +669,7 @@ void AdvLogWin_SetLine(Obj8040A4C4 *arg0, s32 arg1) {
         }
         break;
     case 1:
-        GnuTextBuf_SetText(slot->f8, arg0->f9C, 0x2B);
+        GnuTextGtpaInitParam(slot->f8, arg0->f9C, 0x2B);
         p = GnkNew(0x134);
         if (p != NULL) {
             p = GnuSpriteParts_ctor(p, arg0->f1140->f38);
@@ -1062,7 +1062,7 @@ void AdvLogWin_SaveHsl(void *arg0, void *arg1, s8 *arg2) {
     }
 }
 
-void AdvLogWin_StateLoad(Obj8040A4B8 *arg0){
+void AdvLogWin_CmdStart(Obj8040A4B8 *arg0){
 void *GnkTask_New(s32);void *GnuFile_ctor(void*,void*,const char*,const char*,s32,s32,s32);
 void *MrsResSet_ctor(void*,void*,s32);void *MrsSpriteRes_ctor(void*,void*,s32,s32,const char*);
 s32 GnuChunk_Find(s32,u32,s32);void MrsResList_Attach(void*,s32,void*,s32);void MrsResSet_Setup(void*,s32,void*,s32,s32);
@@ -1071,7 +1071,7 @@ void *GnkMainHeapAlloc(s32,s32);M2C_UNK IzMemCopy(void*,void*,s32);
 void GnuGtpa_Init(void*,void*);u32 GnuGtpa_GetParamInt(void*,s32,s32,s32);
 M2C_UNK GnkTagErrorf(void*,const char*,...);M2C_UNK MrsUnit_SetResult(void*,s32*);
 extern const struct Pool_lbl_803C9200 lbl_803C9200;
-u32 parser[3];s32 fail,done;T_AdvLogWin_StateLoad_p *p; s32 spr,size,tex,data;u32 flags,v;
+u32 parser[3];s32 fail,done;T_AdvLogWin_CmdStart_p *p; s32 spr,size,tex,data;u32 flags,v;
 switch(arg0->f58){
 case -1:
 reset:
@@ -1082,8 +1082,8 @@ fail=-1;MrsUnit_SetResult(arg0,&fail);break;
 case 0:
 AdvLogWin_Release((Obj8040A4C4 *)arg0);AdvLogWin_Init(arg0);
 if(!arg0->f117C)goto reset;
-p=(T_AdvLogWin_StateLoad_p *)(GnkTask_New(0x168));
-if(p)p=(T_AdvLogWin_StateLoad_p *)(GnuFile_ctor(p,arg0,lbl_803C9200.s50,lbl_803C9200.s60,1,0,0));
+p=(T_AdvLogWin_CmdStart_p *)(GnkTask_New(0x168));
+if(p)p=(T_AdvLogWin_CmdStart_p *)(GnuFile_ctor(p,arg0,lbl_803C9200.s50,lbl_803C9200.s60,1,0,0));
 arg0->f94=p;arg0->f58++;
 case 1:
 flags=arg0->f94->f4;
@@ -1091,12 +1091,12 @@ if(flags&0x80000000)break;
 if(!(flags&0x20000000)||(flags&0x40000000)){GnkTagErrorf(arg0,lbl_803C9200.s6F);goto reset;}
 arg0->f58++;
 case 2:
-p=(T_AdvLogWin_StateLoad_p *)(GnkTask_New(0x164));if(p)p=(T_AdvLogWin_StateLoad_p *)(MrsResSet_ctor(p,arg0,11));
+p=(T_AdvLogWin_CmdStart_p *)(GnkTask_New(0x164));if(p)p=(T_AdvLogWin_CmdStart_p *)(MrsResSet_ctor(p,arg0,11));
 arg0->f98=p;
 p=arg0->f94;spr=GnuChunk_Find(p->f48,0x48535052,p->f4C);
 p=arg0->f94;tex=GnuChunk_Find(p->f48,0x48544558,p->f4C);
 if(!spr||!tex){GnkTagErrorf(arg0,lbl_803C9200.s7E);goto reset;}
-p=(T_AdvLogWin_StateLoad_p *)(GnkTask_New(0x3c));if(p)p=(T_AdvLogWin_StateLoad_p *)(MrsSpriteRes_ctor(p,arg0,spr,tex,lbl_803C9200.s8A));
+p=(T_AdvLogWin_CmdStart_p *)(GnkTask_New(0x3c));if(p)p=(T_AdvLogWin_CmdStart_p *)(MrsSpriteRes_ctor(p,arg0,spr,tex,lbl_803C9200.s8A));
 arg0->f1140=p;
 MrsResList_Attach(arg0->f98->f40,0,p,0);
 arg0->f58++;
@@ -1104,13 +1104,13 @@ case 3:
 if(arg0->f98->f40->f4&0x80000000)break;
 p=arg0->f94;data=GnuChunk_Find(p->f48,0x47545041,p->f4C);
 if(!data){GnkTagErrorf(arg0,lbl_803C9200.s7E);goto reset;}
-p=(T_AdvLogWin_StateLoad_p *)(GnkTask_New(0x58));if(p)p=(T_AdvLogWin_StateLoad_p *)(GnuChunkDecoder_ctor(p,arg0,data,0,0));
+p=(T_AdvLogWin_CmdStart_p *)(GnkTask_New(0x58));if(p)p=(T_AdvLogWin_CmdStart_p *)(GnuChunkDecoder_ctor(p,arg0,data,0,0));
 arg0->fA0=p;arg0->f58++;
 case 4:
 p=arg0->fA0;if(p->f4&0x80000000)break;
 arg0->f9C=GnkMainHeapAlloc(GnuChunkDecoder_GetSize(p),0);
 size=GnuChunkDecoder_GetSize(arg0->fA0);
-p=(T_AdvLogWin_StateLoad_p *)(GnuChunkDecoder_GetBuffer(arg0->fA0));
+p=(T_AdvLogWin_CmdStart_p *)(GnuChunkDecoder_GetBuffer(arg0->fA0));
 IzMemCopy(arg0->f9C,p,size);
 GnuGtpa_Init(parser,arg0->f9C);
 v=GnuGtpa_GetParamInt(parser,0x29,6,0);arg0->f1144=(v&0xff000000)|(v&0xff00)|((v<<16)&0xff0000)|((v>>16)&0xff);
@@ -1126,12 +1126,12 @@ if(p){
 arg0->f94=0;
 }
 arg0->f58++;
-MrsResSet_Setup(arg0->f98,11,((u8 *)AdvLogWin_PartTable),0x80,3);fn_80202838(arg0);
+MrsResSet_Setup(arg0->f98,11,((u8 *)AdvLogWin_ResSetTable),0x80,3);fn_80202838(arg0);
 done=0;MrsUnit_SetResult(arg0,&done);break;
 }
 }
 
-void AdvLogWin_State1(Obj8040A4C4 *arg0) {
+void AdvLogWin_CmdStop(Obj8040A4C4 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK AdvLogWin_Release(Obj8040A4C4 *);
     s32 sp8;
@@ -1144,7 +1144,7 @@ void AdvLogWin_State1(Obj8040A4C4 *arg0) {
     ((M2C_UNK (*)(void *, void *, s32))MrsUnit_SetResult)(arg0, &sp8, temp_r5);
 }
 
-void AdvLogWin_State2(Obj8040A4D0 *arg0) {
+void AdvLogWin_CmdLoadHsl(Obj8040A4D0 *arg0) {
 u64 IzHslNode_GetChild(Pair *,s32); u64 IzHslNode_GetValue(Word *); u64 IzHslNode_GetNext(Word *); s32 IzHslNode_GetKind(Word *);
 M2C_UNK MrsUnit_SetResult(void *, s32 *);
 Pair src; Word x; Word t1; Word t2; Word t3; Word t4; Word t5; s32 zero; Pair *p;
@@ -1178,7 +1178,7 @@ static inline s32 Menu_Repeat(S_Menu_Repeat_80202280 *self, u64 mask) {
     return MrsPad_IsHold(mask);
 }
 
-void AdvLogWin_State3(Obj8040A4C4 *arg0) {
+void AdvLogWin_CmdDisplay(Obj8040A4C4 *arg0) {
     volatile Obj8040A4C4 *varg0 = arg0;
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     void MrsResSlot_Command2(s32, s32, s32 *, s32 *);
@@ -1377,7 +1377,7 @@ while (!fn_802027D4(arg0, arg0->f1174)) arg0->f1174--;
             }
         }
         if(0.0f==arg0->f1134 && Menu_Trigger((S_Menu_Repeat_80202280 *)arg0, (unsigned long long)0x1000000)){
-            T_AdvLogWin_State3_item *item=arg0->f16C;
+            T_AdvLogWin_CmdDisplay_item *item=arg0->f16C;
             if(item && item->f2==0 && item->f4>0)AdvLogWin_PlayVoice(arg0, item->f4);
         }
         if(0.0f==arg0->f1134)break;
@@ -1517,12 +1517,12 @@ struct Cmd {
     s32 d;
 };
 void *AdvLogWin_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvLogWin_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvLogWin_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvLogWin_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_8040A4B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_StateLoad };
-void *lbl_8040A4C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_State1 };
-void *lbl_8040A4D0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_State2 };
-void *lbl_8040A4DC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_State3 };
+void *lbl_8040A4B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStart };
+void *lbl_8040A4C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdStop };
+void *lbl_8040A4D0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdLoadHsl };
+void *lbl_8040A4DC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvLogWin_CmdDisplay };
 
-void AdvLogWin_TagMessage(s32 arg0) {
+void AdvLogTagMessage(s32 arg0) {
     M2C_UNK MrsMesLog_AddEntry(s32, void *);
     s32 MrsMesLog_AddString(s32, s32);
     s32 MrsGetUnit(s32);
@@ -1581,8 +1581,8 @@ static inline u32 swap32(u32 v) {
 }
 
 void AdvLogWin_SInit(void) {
-    *(u32 *)(&AdvLogWin_PartTable[53]) = swap32(0x41444B41);
-    *(u32 *)(&AdvLogWin_PartTable[60]) = swap32(0x41444B42);
+    *(u32 *)(&AdvLogWin_ResSetTable[53]) = swap32(0x41444B41);
+    *(u32 *)(&AdvLogWin_ResSetTable[60]) = swap32(0x41444B42);
     (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[0].v = (*(Vec3u32 *)lbl_8040A4B8);
     (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[1].v = (*(Vec3u32 *)lbl_8040A4C4);
     (*(Unk802055ACTable *)AdvLogWin_CommandTable).entries[2].v = (*(Vec3u32 *)lbl_8040A4D0);

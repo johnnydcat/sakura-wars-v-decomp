@@ -102,7 +102,7 @@ void SlgArmsHelpMe_Phase2Pre(SlgArmsHelpMe *arg0) {
     }
 }
 
-void SlgArmsHelpMe_GetText(SlgArmsHelpMe *arg0) {
+void SlgArmsHelpMe_Slot4C(SlgArmsHelpMe *arg0) {
     extern u8 lbl_80401CF0[];
     s32 idx;
     Obj80402E70_part *p;
@@ -118,7 +118,7 @@ void SlgArmsHelpMe_GetText(SlgArmsHelpMe *arg0) {
     p->fA4 &= ~1;
     ((Sub34V *)&arg0->f34)->m8019A3D0(0x75);
 }
-void SlgArmsHelpMe_Cancel(SlgArmsHelpMe *arg0) {
+void SlgArmsHelpMe_Slot54(SlgArmsHelpMe *arg0) {
     ((Sub34V *)&arg0->f34)->m8019A3D0(0x76);
 }
 
@@ -193,8 +193,8 @@ void *SlgArmsHelpMe_vtbl[24] = {
     &IzTask_Phase1Post, &SlgArmsHelpMe_Phase2Pre, &SlgArmsBase_Phase2Post, &SlgArmsProtectsHelpMeBase_Phase3Pre,
     &SlgArmsProtectsHelpMeBase_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsProtectsHelpMeBase_Kill, 0, 0,
-    &SlgArmsHelpMe_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgArmsHelpMe_GetText,
-    &SlgArmsProtectsHelpMeBase_Slot50, &SlgArmsHelpMe_Cancel, &SlgArmsHelpMe_Decide, &SlgArmsProtectsHelpMeBase_Slot5C
+    &SlgArmsHelpMe_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgArmsHelpMe_Slot4C,
+    &SlgArmsProtectsHelpMeBase_Slot50, &SlgArmsHelpMe_Slot54, &SlgArmsHelpMe_Decide, &SlgArmsProtectsHelpMeBase_Slot5C
 };
 
 } /* extern "C" */

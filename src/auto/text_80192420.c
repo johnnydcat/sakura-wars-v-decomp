@@ -42,7 +42,7 @@ s32 SlgUnits_FindEntryByCharId(void *, s32, s32);
 
 s32 SlgVoiceMan_Play(void *, s32, s32, f32);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -126,7 +126,7 @@ extern "C" void SlgUnitStateCaptainCommand_Slot4C(SlgUnitStateCaptainCommand *ar
 
 void SlgUnitStateCaptainCommand_Phase1Pre(SlgUnitStateCaptainCommand *arg0) {
     M2C_UNK IzTask_Phase1Pre();
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     extern T_lbl_8056FFC8 *gSlgRoot;
 
     f32 step;
@@ -140,7 +140,7 @@ void SlgUnitStateCaptainCommand_Phase1Pre(SlgUnitStateCaptainCommand *arg0) {
             step = masked == 0x0ED00000 ? 0.0f : gSlgRoot->f50;
             arg0->f64 -= step;
         } else {
-            SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x47, 0, -1);
+            SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x47, 0, -1);
             state = arg0->f60 + 1;
             arg0->f64 = 0.0f;
             arg0->f60 = state;

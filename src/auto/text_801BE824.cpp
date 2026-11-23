@@ -78,7 +78,7 @@ typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct Entry801BE824 { s32 f0; s32 f4; s32 f8; s32 fC; } Entry801BE824;
 /* UnitRec801BE824: one of the three 0x24-byte records inside a unit's data (fn_801C1198) */
 typedef struct UnitRec801BE824 { u8 p0[0x20]; f32 f20; } UnitRec801BE824;
-/* UnitData801BE824: a unit's 0x17C-byte data record (gSlgWork->f50->f20[index], SlgUnit_GetTeamData) */
+/* UnitData801BE824: a unit's 0x17C-byte data record (gSlgWork->f50->f20[index], SlgUnit_GetFieldData) */
 typedef struct UnitData801BE824 {
     s32 f0;
     UnitRec801BE824 f4[3];
@@ -312,7 +312,7 @@ void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
 
 s32 fn_801CC724(s32);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -371,7 +371,7 @@ M2C_UNK HyObject_SetFrame(void *, f32);
 M2C_UNK HyObject_SetMorphFrame(void *, f32);
 M2C_UNK HyObject_SetBlendWeight(void *, f32);
 
-UnitData801BE824 *SlgUnit_GetTeamData(SlgUnitTn2 *);
+UnitData801BE824 *SlgUnit_GetFieldData(SlgUnitTn2 *);
 
 void GnuMdlInfo_DetachGro3(void *, u32);
 void GnuMdlInfo_DetachData(void *, u32);
@@ -419,7 +419,7 @@ Ret801C8D28 SlgUnit_UpdateTransform(void *);
 M2C_UNK IzMtx_Identity(s32);
 
 void SlgUnit_Vibrate(S801C19C8 *,s32);
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 typedef void ActorDeltaReturn;
@@ -522,7 +522,7 @@ void * SlgUnitStatusGauge_ctor(void *arg0, void *arg1);
 
 void SlgUnitStatusGauge_SetHpDelta(void *arg0, s32 arg1, s32 arg2);
 
-void SlgUnitStatusGauge_SetSpiritDelta(void *arg0, s32 arg1, s32 arg2);
+void fn_801B6CA4(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK SlgMyTurnNc_ReleaseResource(void *);
 
@@ -599,7 +599,7 @@ p=(Obj80406E20V *)arg0->f468;
 if(p) { p->m800074F8(); arg0->f468=0; }
 SlgUnit_DeleteAbk(arg0,0x27D8);
 SlgUnit_DeleteAbk(arg0,0x29CC);
-SlgUnit_CheckMdlNumber((s32)arg0,2,0,-1);
+SlgUnit_SetMdlNumber((s32)arg0,2,0,-1);
 table=(GnuMdlInfo *)arg0->f21C; data=(GnuMdlInfo_f20 *)table->f20;
 if(!((void *)data) || !(header=table->f18) || header->fC<=2) value=0;
 else value=data->f8;
@@ -618,7 +618,7 @@ SlgUnit_ReleaseAreaMoveRes(arg0); fn_801BD2D4(arg0);
 p=(Obj80406E20V *)arg0->f4BC;
 if(p) { p->m800074F8(); arg0->f4BC=0; }
 SlgSound_Release(GetUnk9C()->f4C);
-fn_801BFED8(arg0,0); SlgUnit_SaveTurnStartPos(arg0);
+fn_801BFED8(arg0,0); SlgUnit_SavePosition(arg0);
 arg0->f398=0;
 if(!(arg0->fAC&0x10)) { arg0->f98=fn_801BEBE8(arg0); arg0->fA0=0; }
 id=arg0->f90;
@@ -681,7 +681,7 @@ s32 fn_801BECA8(S801BECA8 *arg0) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 s16 fn_801BEDF0(SlgUnitTn2 *arg0,V4 *arg1) {
-    UnitData801BE824 *SlgUnit_GetTeamData(SlgUnitTn2 *);
+    UnitData801BE824 *SlgUnit_GetFieldData(SlgUnitTn2 *);
     UnitRec801BE824 *fn_801C1198(SlgUnitTn2 *);
     f32 IzVec2_Length(f32, f32);
     f32 IzFAbs(f32);
@@ -693,7 +693,7 @@ s16 fn_801BEDF0(SlgUnitTn2 *arg0,V4 *arg1) {
     
     f32 angle;
 
-    switch (SlgUnit_GetTeamData(arg0)->f0) {
+    switch (SlgUnit_GetFieldData(arg0)->f0) {
     case 0:
         angle = IzVec2_Length(arg1->x - arg0->fCC, arg1->z - arg0->fD4);
         break;
@@ -705,12 +705,12 @@ s16 fn_801BEDF0(SlgUnitTn2 *arg0,V4 *arg1) {
         f32 d;
         f32 x;
         s32 ang;
-        m = SlgUnit_GetTeamData(arg0)->f90;
+        m = SlgUnit_GetFieldData(arg0)->f90;
         *(V4Words *)&t1 = V4_Sub(arg1, m);
         a.x = t1.x; a.y = t1.y; a.z = t1.z; a.w = t1.w;
         *(V4Words *)&t2 = V4_Sub((struct V4 *)&arg0->fCC, m);
         b.x = t2.x; b.y = t2.y; b.z = t2.z; b.w = t2.w;
-        p = SlgUnit_GetTeamData(arg0);
+        p = SlgUnit_GetFieldData(arg0);
         if (IzFAbs(p->f80) > 0.00100000005f) {
             a.x = 0.0f;
             x = arg1->x;
@@ -775,7 +775,7 @@ ActorUpdate23((Obj80406E20V *)arg0);
 }
 #pragma opt_common_subs reset
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_801BF250(SlgUnitTn2 *arg0) {
+void SlgUnit_Slot60(SlgUnitTn2 *arg0) {
     SlgUnitTn2 *arg0_t = (SlgUnitTn2 *)arg0;
     SlgUnitTn2 *arg0T = arg0;
     SlgUnitTn2 *q = arg0;
@@ -829,7 +829,7 @@ void fn_801BF250(SlgUnitTn2 *arg0) {
             arg0->f3A4 = 150.0f;
             arg0->f3A8 = -1.0f;
             arg0->f3AC = -1.0f;
-            arg0->f398 = (s32)(SlgUnit_GetTeamData(arg0)->f0 != 2 ? Actor_MotionRes(arg0,0x2F) : Actor_MotionResSecond(arg0,0x2F));
+            arg0->f398 = (s32)(SlgUnit_GetFieldData(arg0)->f0 != 2 ? Actor_MotionRes(arg0,0x2F) : Actor_MotionResSecond(arg0,0x2F));
             arg0->f39C = (s32)(Actor_MotionRes(arg0,0x2E));
             arg0->f3B0 = (arg0->f238_p->f4C >> 8) & 0xF;
             arg0->f8C->f4E8 = 0;
@@ -916,7 +916,7 @@ typedef struct V_fn_801BFB38_arg0 {
     f32 f3CC;
     f32 f3D0;
 } V_fn_801BFB38_arg0;
-void fn_801BFB38(SlgUnitTn2 *arg0) {
+void SlgUnit_Slot64(SlgUnitTn2 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 SlgGetCharCategory(s32);
     s32 fn_801699D8(s32, s32);
@@ -1143,7 +1143,7 @@ void SlgUnit_DisableCollision(T_fn_801C01AC_arg0 *arg0) {
     }
 }
 
-void fn_801C0258(SlgUnitTn2 *arg0) {
+void SlgUnit_SlotD0(SlgUnitTn2 *arg0) {
     s32 fn_801C113C(SlgUnitTn2 *);
     void fn_801BD9C4(void *);
     M2C_UNK IzMemCopy(s32, s32, M2C_UNK);
@@ -1208,7 +1208,7 @@ void SlgUnit_ResetMotionFrame(S801C0370 *arg0) {
     arg0->fB0 |= 0x80;
 }
 
-s32 fn_801C03C4(T_fn_801C03C4_arg0 *arg0) {
+s32 SlgUnit_Slot6C(T_fn_801C03C4_arg0 *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     s32 var_r3;
     u32 a;
@@ -1326,7 +1326,7 @@ void fn_801C06D0(Obj80406E20V *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_801CC50C(void *,s32,s32 *);
-ActorDeltaReturn SlgUnit_ApplyDamage(T_fn_801C0774_arg0 *actor) {
+ActorDeltaReturn SlgUnit_ApplyPendingDeltas(T_fn_801C0774_arg0 *actor) {
     T_lbl_8056FFBC_f50 *settings;
     void *list[99];
     s32 filter[8];
@@ -1392,7 +1392,7 @@ ActorDeltaReturn SlgUnit_ApplyDamage(T_fn_801C0774_arg0 *actor) {
     linked=arg0->f464;
     if(linked) {
         SlgUnitStatusGauge_SetHpDelta(linked,arg0->f6E,dx);
-        SlgUnitStatusGauge_SetSpiritDelta(arg0->f464,arg0->f74,dy);
+        fn_801B6CA4(arg0->f464,arg0->f74,dy);
     }
 }
 
@@ -1498,11 +1498,11 @@ if (arg0->f1E0==0) {
    if(entry) { if(entry->f8==0) value=0; else value=entry->f0; }
    else value=0;
   }
-  if(value) { if(arg0->f1B4!=6) SlgUnit_CheckMdlNumber((s32)arg0,6,0,-1); }
+  if(value) { if(arg0->f1B4!=6) SlgUnit_SetMdlNumber((s32)arg0,6,0,-1); }
   else goto normal;
  } else {
 normal:
-  if(arg0->f1B4!=2 && arg0->f1B4!=SlgUnit_RemapResId(arg0,2)) SlgUnit_CheckMdlNumber((s32)arg0,2,0,-1);
+  if(arg0->f1B4!=2 && arg0->f1B4!=SlgUnit_RemapResId(arg0,2)) SlgUnit_SetMdlNumber((s32)arg0,2,0,-1);
  }
  temp_f1=arg0->f238->f794;
  if(1.0f==temp_f1) arg0->fB0|=0x08000000;
@@ -1605,11 +1605,11 @@ s32 fn_801C1074(SlgUnitTn2 *arg0, T_fn_801C1074_arg1 *arg1) {
 s32 fn_801C113C(SlgUnitTn2 *arg0);
 
 s32 fn_801C113C(SlgUnitTn2 *arg0) {
-    UnitData801BE824 *SlgUnit_GetTeamData(SlgUnitTn2 *);
-    return SlgUnit_GetTeamData(arg0)->f0 != 0;
+    UnitData801BE824 *SlgUnit_GetFieldData(SlgUnitTn2 *);
+    return SlgUnit_GetFieldData(arg0)->f0 != 0;
 }
 
-UnitData801BE824 *SlgUnit_GetTeamData(SlgUnitTn2 *arg0) {
+UnitData801BE824 *SlgUnit_GetFieldData(SlgUnitTn2 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 index;
     T_lbl_8056FFBC_f50 *temp_r3;
@@ -1626,7 +1626,7 @@ UnitRec801BE824 *fn_801C1198(SlgUnitTn2 *arg0);
 
 UnitRec801BE824 *fn_801C1198(SlgUnitTn2 *arg0) {
     if (((u32)arg0->f45C) <= 2U) {
-        return &SlgUnit_GetTeamData(arg0)->f4[arg0->f45C];
+        return &SlgUnit_GetFieldData(arg0)->f4[arg0->f45C];
     }
     return 0;
 }
@@ -1821,7 +1821,7 @@ s32 fn_801C1A10(SlgUnitTn2 *arg0) {
     extern T_lbl_8056FF68 *gSlgFlag;
     s32 var_r3;
 
-    var_r3 = SlgUnit_GetTeamData(arg0)->f0;
+    var_r3 = SlgUnit_GetFieldData(arg0)->f0;
     if (gSlgFlag->f0 == 9 && var_r3 == 2) {
         var_r3 = 1;
     }

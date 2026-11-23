@@ -392,7 +392,7 @@ void SlgArmsPrimitiveGauge_Update(SlgArmsPrimitiveGauge *arg0) {
 
 void SlgArmsPrimitiveGauge_Draw(SlgArmsPrimitiveGauge *arg0) {
 extern T8015CD40_g *gHyCurrentEnv;
-void fn_800B7CC8(s32, f32, f32, s32, s32, s32, void *, f32);
+void Obj803EC4A8_DrawRange(s32, f32, f32, s32, s32, s32, void *, f32);
 void HyEnv_PushMatrix(void *);
 void HyEnv_PopMatrix(void *);
 void HyEnv_SetMatrix(void *, void *);
@@ -426,13 +426,13 @@ tmp = e->f14;
 HyEnv_CommitAttr(g);
 g->f120->f42 = tmp & (mask-1);
 if (e->f80 == 0) {
-fn_800B7CC8(self->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, NULL, 0.0f);
+Obj803EC4A8_DrawRange(self->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, NULL, 0.0f);
 } else {
 mode=4;
 old = g->f120->f4C;
 HyEnv_CommitAttr(g);
 g->f120->f4C = mode;
-fn_800B7CC8(self->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, (u8 *)&e->f80, 0.0f);
+Obj803EC4A8_DrawRange(self->f1C, e->f18, e->f1C, e->f38, e->f3C, 1, (u8 *)&e->f80, 0.0f);
 HyEnv_CommitAttr(g);
 g->f120->f4C = old;
 }

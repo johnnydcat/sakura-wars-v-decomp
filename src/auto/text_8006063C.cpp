@@ -20,7 +20,7 @@ typedef struct S80060674 { S80060674_MEMBERS } S80060674;
     f32 f18; \
     f32 f1C;
 typedef struct S8006085C { S8006085C_MEMBERS } S8006085C;
-/* S80060A94: first parameter of fn_80060A94 */
+/* S80060A94: first parameter of CollCapsuleSetCenter */
 #define S80060A94_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -46,7 +46,7 @@ typedef struct Obj803E70D0 {
     u8 pB0[0x8];
     void *fB8;
 } Obj803E70D0;
-/* Obj803E70D0: first parameter of vtable lbl_803E70D0 (auto/text_8006063C.c); ctor/dtor fn_80060BCC, fn_80060C78, SavedNode80060E50 */
+/* Obj803E70D0: first parameter of vtable CollQuery_vtbl (auto/text_8006063C.c); ctor/dtor CollQuery_ctor, CollQuery_dtor, SavedNode80060E50 */
 /* Obj803E70D0_f8: pointer type inferred from use (tinf): pointee of Obj803E70D0.f8 */
 #define Obj803E70D0_f8_MEMBERS \
     u32 f0; \
@@ -96,7 +96,7 @@ struct T_fn_800607BC_arg1 { T_fn_800607BC_arg1_MEMBERS };
     void *f48; \
     u8 p4C[0x24]; u8 f70[0x4];
 struct T_SavedNode80060E50_group { T_SavedNode80060E50_group_MEMBERS };
-extern void *lbl_803E70D0[4];
+extern void *CollQuery_vtbl[4];
 
 M2C_UNK IzVec_Sub(void*,void*,void*);
 
@@ -256,7 +256,7 @@ s32 fn_80060A8C(void *a, void *b) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-void fn_80060A94(S80060A94 *arg0, void *arg1) {
+void CollCapsuleSetCenter(S80060A94 *arg0, void *arg1) {
 M2C_UNK IzVec_Add(void *, void *, void *);
 void IzVec_Scale(void *,void *,f32);
 
@@ -280,10 +280,10 @@ arg0->f18+=sp58.z;
 }
 #pragma global_optimizer reset
 
-void *fn_80060BCC(Obj803E70D0 *arg0) {
+void *CollQuery_ctor(Obj803E70D0 *arg0) {
     M2C_UNK CollResult_Init(void *);
 
-    arg0->fB8 = lbl_803E70D0;
+    arg0->fB8 = CollQuery_vtbl;
     CollResult_Init((char *)arg0->f18);
     arg0->fA0 = 0;
     arg0->fA4 = 0;
@@ -293,11 +293,11 @@ void *fn_80060BCC(Obj803E70D0 *arg0) {
 }
 
 void *fn_80060C20(void *arg0, s32 arg1) {
-    M2C_UNK fn_800617C8(void *, s32);
+    M2C_UNK CollResult_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
-        fn_800617C8(arg0, 0);
+        CollResult_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkDelete(arg0);
         }
@@ -305,19 +305,19 @@ void *fn_80060C20(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
+void *CollQuery_dtor(Obj803E70D0 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
-    M2C_UNK fn_800617C8(void *, s32);
+    M2C_UNK CollResult_dtor(void *, s32);
     M2C_UNK CollQuery_FreeResults(Obj803E70D0 *arg0);
     
     void *temp_r3;
 
     if (arg0 != NULL) {
-        arg0->fB8 = lbl_803E70D0;
+        arg0->fB8 = CollQuery_vtbl;
         CollQuery_FreeResults(arg0);
         temp_r3 = (u8 *)&arg0->f18;
         if (temp_r3 != NULL) {
-            fn_800617C8(temp_r3, 0);
+            CollResult_dtor(temp_r3, 0);
         }
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -328,7 +328,7 @@ void *fn_80060C78(Obj803E70D0 *arg0, s32 arg1) {
 
 M2C_UNK CollQuery_FreeResults(Obj803E70D0 *arg0) {
     M2C_UNK GnkDelete(void *);
-    M2C_UNK fn_800617C8(void *, s32);
+    M2C_UNK CollResult_dtor(void *, s32);
     S80060C20 *e;
     S80060C20 *next;
 
@@ -336,7 +336,7 @@ M2C_UNK CollQuery_FreeResults(Obj803E70D0 *arg0) {
     while (e != NULL) {
         next = e->f88;
         if (e != NULL) {
-            fn_800617C8(e, 0);
+            CollResult_dtor(e, 0);
             GnkDelete(e);
         }
         e = next;
@@ -395,7 +395,7 @@ void *CollQuery_Next(Obj803E70D0 *arg0) {
  s32 HyColl_GetBackfaceCull(void); s32 HyColl_IsFirstHitOnly(void);
  void HyColl_SetBackfaceCull(s32); void HyColl_SetFirstHitOnly(s32);
  s32 CollTest(void *,void *,s32,s32);
- M2C_UNK fn_800617C8(void *,s32);
+ M2C_UNK CollResult_dtor(void *,s32);
  u32 count; s32 sel; u32 offset; S_SavedNode80060E50_node *node; Obj803E70D0 *self;
  s32 old1; s32 old2; S80060D60_var_r31 *old; S80060D60_var_r31 *result; u32 i; T_SavedNode80060E50_group *group;
  self=arg0;
@@ -423,7 +423,7 @@ void *CollQuery_Next(Obj803E70D0 *arg0) {
  }
  }
  if(old&&old!=result) {
- if(result) {if(result) {fn_800617C8(result,0);GnkDelete(result);}}
+ if(result) {if(result) {CollResult_dtor(result,0);GnkDelete(result);}}
  old->f88=0;
  }
  HyColl_SetBackfaceCull(old1);HyColl_SetFirstHitOnly(old2);return 0;
@@ -432,8 +432,8 @@ void *CollQuery_Next(Obj803E70D0 *arg0) {
 M2C_UNK CollResult_Init(void *arg0);
 
 /* .data 0x803E70D0-0x803E70E0 */
-void *lbl_803E70D0[4] = {
-    0, 0, &fn_80060C78, 0
+void *CollQuery_vtbl[4] = {
+    0, 0, &CollQuery_dtor, 0
 };
 
 /* the file's .rodata: pointer-to-member constants {this delta, vtable slot (-1: not virtual), function},

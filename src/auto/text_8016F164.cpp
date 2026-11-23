@@ -260,7 +260,7 @@ high: fn_80173AAC(arg0);
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void fn_8016F50C(void *unused,SlgUnitTn2 *actor,S8037686C *out,T_fn_8016F50C_pos *pos,s32 index) {
- T_fn_8016F50C_cfg *SlgUnit_GetTeamData(void*);
+ T_fn_8016F50C_cfg *SlgUnit_GetFieldData(void*);
  M2C_UNK SlgUnit_UpdateTransform(void*);
  f32 IzVecDistance(void*,void*);
  void IzMtx_Copy(void*,s32);
@@ -283,13 +283,13 @@ void fn_8016F50C(void *unused,SlgUnitTn2 *actor,S8037686C *out,T_fn_8016F50C_pos
  entry=(T_fn_8016F50C_entry *)row->f140[index];
  SlgUnit_UpdateTransform(actor);
  p.x=actor->f4AC;p.y=actor->f4B0;p.z=actor->f4B4;p.w=actor->f4B8;
- cfg=SlgUnit_GetTeamData(actor);flip=0;
+ cfg=SlgUnit_GetFieldData(actor);flip=0;
  if(actor->f45C!=2){
  if(actor->f46C){
  SlgUnit_UpdateTransform(actor);distance=IzVecDistance((u8*)&actor->f4AC,(u8*)&actor->f444);
  }else distance=IzVecDistance((u8*)&actor->fBC,(u8*)&actor->f444);
  IzVec_Cross(&d,(u8*)&actor->f434,(u8*)cfg->f80);
- if((SlgUnit_GetTeamData(actor)->f100==0 && d.y>=lbl_805731F4) || (SlgUnit_GetTeamData(actor)->f100!=0 && d.y<lbl_805731F4)){
+ if((SlgUnit_GetFieldData(actor)->f100==0 && d.y>=lbl_805731F4) || (SlgUnit_GetFieldData(actor)->f100!=0 && d.y<lbl_805731F4)){
  IzVec_Scale(&t1,(u8*)&actor->f434,cfg->f6C-distance);*(QuatA040Words *)&v1=*(QuatA040Words *)&t1;p.x-=v1.x;p.y-=v1.y;p.z-=v1.z;
  }else if(gSlgFlag->f0==9 && gSlgFlag->f8==1){
  IzVec_Scale(&t2,(u8*)&actor->f434,cfg->f6C-distance);*(QuatA040Words *)&v2=*(QuatA040Words *)&t2;p.x-=v2.x;p.y-=v2.y;p.z-=v2.z;

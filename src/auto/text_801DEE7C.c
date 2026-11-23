@@ -91,7 +91,7 @@ void AdvStick_Phase3Pre(AdvStick *arg0) {
     void *HyEnv_GetMatrix(void *);
     void IzMtx_Identity(void *);
     void IzMtx_CopyTranslate(void *, void *, void *);
-    void HyDrawColorPoly(void *, s32, s32);
+    void HyDrawColorStripProj(void *, s32, s32);
     DrawQuad v;
     u8 state[0x18];
     s32 a[4], b[4];
@@ -103,7 +103,7 @@ void AdvStick_Phase3Pre(AdvStick *arg0) {
         a[2] = 0; a[0] = 0; a[1] = 0; a[3] = 0; *(f32 *)&a[2] = -1.0f;
         IzMtx_CopyTranslate(m,m,&a);
         v = lbl_803C57E0;
-        HyDrawColorPoly(&v,4,1);
+        HyDrawColorStripProj(&v,4,1);
         m = HyEnv_GetMatrix(gHyCurrentEnv);
         b[2] = 0; b[0] = 0; b[1] = 0; b[3] = 0; *(f32 *)&b[2] = 0.5f;
         IzMtx_CopyTranslate(m,m,&b);
@@ -112,7 +112,7 @@ void AdvStick_Phase3Pre(AdvStick *arg0) {
     }
 }
 
-void AdvStick_State0(void *arg0) {
+void AdvStick_CmdStart(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -120,7 +120,7 @@ void AdvStick_State0(void *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvStick_State1(AdvStick *arg0) {
+void AdvStick_CmdStop(AdvStick *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK GnuTextBuf_Clear(void *);
     s32 sp8;
@@ -132,7 +132,7 @@ void AdvStick_State1(AdvStick *arg0) {
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void AdvStick_State2(AdvStick *arg0) {
+void AdvStick_CmdLips(AdvStick *arg0) {
     extern void *lbl_803C5820[];
     s32 MrsPad_IsTrigger(s32, s32);
     void MrsUnit_SetResult(void *, s32 *);
@@ -245,9 +245,9 @@ __declspec(section ".data") const Ent_801DF368 AdvStick_CommandTable[4] = {
     { 0x0, lbl_80573E48, { 0, 0, 0 } },
 };
 __declspec(section ".data") u32 AdvStick_vtbl[0x10] = { 0x0, 0x0, (u32)AdvStick_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)AdvStick_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
-static Ptmf_801DF368 lbl_80408480 = { 0x0, 0xFFFFFFFF, (u32)AdvStick_State0 };
-static Ptmf_801DF368 lbl_8040848C = { 0x0, 0xFFFFFFFF, (u32)AdvStick_State1 };
-static Ptmf_801DF368 lbl_80408498 = { 0x0, 0xFFFFFFFF, (u32)AdvStick_State2 };
+static Ptmf_801DF368 lbl_80408480 = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdStart };
+static Ptmf_801DF368 lbl_8040848C = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdStop };
+static Ptmf_801DF368 lbl_80408498 = { 0x0, 0xFFFFFFFF, (u32)AdvStick_CmdLips };
 
 extern const Ptmf_801DF368 lbl_803C9750;
 

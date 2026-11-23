@@ -29,7 +29,7 @@ typedef struct T_lbl_8056FFBC_2 {
     struct T80194D98_a *f50;
 } T_lbl_8056FFBC_2;
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC_2 *gSlgWork;
 
@@ -50,7 +50,7 @@ M2C_UNK SlgUnitStateBase_Phase4Pre();
 void fn_801C02F0(void *,s32);
 s32 fn_801C0B18(const void *);
 void SlgUnit_Vibrate(void *,s32);
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 
@@ -107,7 +107,7 @@ p=(SlgUnit *)(gSlgWork->f50);
 if(p==NULL) value=0; else value=p->f1F8;
 p=(SlgUnit *)arg0->f4C;
 p->fA0+=value;
-SlgUnit_CheckMdlNumber((s32)arg0->f4C,20,0,-1);
+SlgUnit_SetMdlNumber((s32)arg0->f4C,20,0,-1);
 fn_801C02F0(arg0->f4C,5);
 p=(SlgUnit *)arg0->f4C;
 p->fA4|=4;
@@ -118,7 +118,7 @@ if(gSlgMain) p=(SlgUnit *)(gSlgMain->f9C); else p=(SlgUnit *)NULL;
 SlgSound_Play(p->f48,23,0,1,-1,0.0f);
 }
 if(!(arg0->f48&0x101)) SlgUnit_Vibrate(arg0->f4C,3);
-SlgUnit_SaveTurnStartPos(arg0->f4C);
+SlgUnit_SavePosition(arg0->f4C);
 ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x27);
 return arg0;
 }

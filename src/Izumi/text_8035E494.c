@@ -29,9 +29,9 @@ M2C_UNK GnkDelete(void *);
 
 void HyBase_Release(s32);
 
-s32 HyBase_GetSubType(void);
+s32 HyBase_Slot1C(void);
 
-s32 HyBase_GetType(void *arg0);
+s32 HyBase_Slot18(void *arg0);
 
 void *HyCamera_ctor(HyCamera *arg0) {
     M2C_UNK HyBase_ctor(void *, s32);
@@ -456,5 +456,5 @@ M2C_UNK HyBase_ctor(void *arg0, s32 arg1);
 #pragma force_active on
 void *HyCamera_vtbl[8] = {
     0, 0, &HyCamera_dtor, &HyCamera_Slot0C,
-    &HyCamera_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyCamera_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };  /* 0x804389C0 size 0x20 */

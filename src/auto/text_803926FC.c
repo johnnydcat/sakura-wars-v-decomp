@@ -355,10 +355,10 @@ s32 HyIsRenderPass(s32 arg0) {
 }
 
 void HyPrimList_Init(S8039289C *arg0, s32 arg1, s32 arg2) {
-    extern void IzDispBuf_Flush(void);
+    extern void fn_803A1938(void);
 
     if (arg0 != NULL) {
-        IzDispBuf_Flush();
+        fn_803A1938();
         arg0->f0 = 0;
         arg0->f4 = 0;
         arg0->f8 = arg1;
@@ -368,7 +368,7 @@ void HyPrimList_Init(S8039289C *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void HyPrimList_End(void) {
+void fn_80392908(void) {
 
 }
 
@@ -879,11 +879,11 @@ s32 HyPrimBatch_AddSprite(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f3
     return 1;
 }
 
-s32 HyPrimBatch_End(void) {
+s32 fn_803937F0(void) {
     return 1;
 }
 
-s32 HyPrimBatch_EndNoSize(void) {
+s32 fn_803937F8(void) {
     return 1;
 }
 
@@ -1293,7 +1293,7 @@ s32 IzRender_GetTexListEntry(u32 arg0);
 
 void * IzDispBuf_Alloc(s32 arg0, s32 arg1);
 
-void IzDispBuf_Flush(void);
+void fn_803A1938(void);
 
  /* 0x4330000080000000: signed int->double bias, the game's bytes */
 
@@ -1832,7 +1832,7 @@ s32 HyScreenData_LoadChunk(S80395880 *arg0, u8 *arg1) {
     return 0;
 }
 
-void HyScreenData_Release(void) {
+void fn_80395928(void) {
 
 }
 

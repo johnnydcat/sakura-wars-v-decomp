@@ -103,7 +103,7 @@ extern u8 DivCg_vtbl[];
 
 void * GnuEffectFile_ctor(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
 
-void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectFile_CreateParts(void *arg0, s32 arg1, s32 arg2);
 
 void * GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
@@ -119,7 +119,7 @@ M2C_UNK GnuTextParts_ctor(void *arg0);
 
 void GnuTextParts_AddBuf(void *arg0, void *arg1);
 
-s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
+s32 GnuTextGtpaInitParam(s32 a0,s32 a1,s32 index);
 
 M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2);
 
@@ -194,7 +194,7 @@ void LdSoundViewer_Phase3Pre(LdSoundViewer *arg0) {
 }
 
 void LdSoundViewer_SetTrackText(LdSoundViewer *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     void GnuTextBuf_Clear(void *arg0);
 
@@ -209,7 +209,7 @@ void LdSoundViewer_SetTrackText(LdSoundViewer *arg0, s32 arg1, s32 arg2) {
             v = arg1 + 0x2C;
         }
         obj = (s32)&arg0->fA8[arg1];
-        GnuTextBuf_SetText(obj, arg0->fA4, v);
+        GnuTextGtpaInitParam(obj, arg0->fA4, v);
         GnuTextGtpaPrint(obj, arg0->fA4, lbl_803BC088[idx][0]);
     } else {
         GnuTextBuf_Clear(&arg0->fA8[arg1]);
@@ -299,14 +299,14 @@ void LdSoundViewer_MoveCursor(LdSoundViewer *arg0, s32 arg1) {
     LdSoundViewer_UpdateTrackTexts(arg0, 1);
 }
 
-void LdSoundViewer_StateLoad(LdSoundViewer *arg0) {
+void LdSoundViewer_CmdSetup(LdSoundViewer *arg0) {
 
     void *GnkTask_New(s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 GnkMainHeapAlloc(s32, s32);
     M2C_UNK GnkTagErrorf(s32, void *, ...);
     M2C_UNK IzMemCopy(s32, s32, s32);
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     void *GnuFile_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
     void *GnuEffectFile_ctor(void *arg0, s32 arg1, u32 *arg2, u32 *arg3);
     void *GnuChunkDecoder_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -378,20 +378,20 @@ void LdSoundViewer_StateLoad(LdSoundViewer *arg0) {
         for (i = 0; i < 8; i++) {
             UnkEE7F8_Destroy(arg0, &arg0->fA8[i]);
         }
-        GnuTextBuf_SetText((s32)&arg0->fA8[6], arg0->fA4, 0x32);
-        GnuTextBuf_SetText((s32)&arg0->fA8[7], arg0->fA4, 0x33);
+        GnuTextGtpaInitParam((s32)&arg0->fA8[6], arg0->fA4, 0x32);
+        GnuTextGtpaInitParam((s32)&arg0->fA8[7], arg0->fA4, 0x33);
         ok = 0;
         MrsUnit_SetResult(arg0, &ok);
         break;
     }
 }
 
-typedef struct V_LdSoundViewer_StateMain_q {
+typedef struct V_LdSoundViewer_CmdExecute_q {
     u8 p0[0x4];
     u8 f4[0x6DC];
     s32 f6E0;
-} V_LdSoundViewer_StateMain_q;
-void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
+} V_LdSoundViewer_CmdExecute_q;
+void LdSoundViewer_CmdExecute(LdSoundViewer *arg0) {
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK fn_8001B480(void *, s32, s32, s32);
     s32 MrsBgm_GetPlayingBGM(s32);
@@ -404,7 +404,7 @@ void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
     extern T_lbl_8043B210 gGnkSequenceParam;
 
     s32 j;
-    V_LdSoundViewer_StateMain_q *q;
+    V_LdSoundViewer_CmdExecute_q *q;
     VObj4_800EEAD8 *obj;
     u8 *p;
     s32 i;
@@ -422,12 +422,12 @@ void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
         k = MrsBgm_GetPlayingBGM(k);
         arg0->f6CC = k;
         arg0->f6D0 = k;
-        arg0->f98 = (GnuEffectParts *)GnuEffectParts_Create(arg0->f94, 0, 0);
+        arg0->f98 = (GnuEffectParts *)GnuEffectFile_CreateParts(arg0->f94, 0, 0);
         arg0->f98->fE4 = 3;
         arg0->f98->fE8 = 0x10;
         arg0->f98->fF0 |= 0x2000;
         arg0->f98->fF0 |= 0x1000;
-        for (q = (V_LdSoundViewer_StateMain_q *)arg0, j = (s32)(u8 *)0; j < 6; q = (V_LdSoundViewer_StateMain_q *)q->f4, j++) {
+        for (q = (V_LdSoundViewer_CmdExecute_q *)arg0, j = (s32)(u8 *)0; j < 6; q = (V_LdSoundViewer_CmdExecute_q *)q->f4, j++) {
             obj = (VObj4_800EEAD8 *)(((void *)arg0->f98->f120));
             if (obj != 0) {
                 obj->SetVisible(j + 1, 1);
@@ -501,7 +501,7 @@ void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
         SysRequestAdvSE(6, 0, 0);
         GnuTextBuf_Clear(&arg0->fA8[7]);
         {
-        for (j = 0, q = (V_LdSoundViewer_StateMain_q *)arg0; j < 6; j++, q = (V_LdSoundViewer_StateMain_q *)&q->f4) {
+        for (j = 0, q = (V_LdSoundViewer_CmdExecute_q *)arg0; j < 6; j++, q = (V_LdSoundViewer_CmdExecute_q *)&q->f4) {
             k = j + arg0->f6BC * 6;
             if (k < 0 || (u32) k >= 0x24) {
                 q->f6E0 = 0;
@@ -533,7 +533,7 @@ void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
         arg0->f6D8 = old + dt;
         {
         s32 j;
-        for (j = 0, q = (V_LdSoundViewer_StateMain_q *)arg0->fA8; j < 6; j++, q = (V_LdSoundViewer_StateMain_q *)((GnuTextBuf *)q + 1)) {
+        for (j = 0, q = (V_LdSoundViewer_CmdExecute_q *)arg0->fA8; j < 6; j++, q = (V_LdSoundViewer_CmdExecute_q *)((GnuTextBuf *)q + 1)) {
             t1 = 2.0f * (f32) j + 1.0f;
             t2 = 2.0f * (f32) j + 15.0f;
             if (old < t1 && arg0->f6D8 >= t1) {
@@ -613,7 +613,7 @@ void LdSoundViewer_StateMain(LdSoundViewer *arg0) {
             delete ((Obj803DFE00V *)arg0->f98);
             arg0->f98 = 0;
         }
-        for (j = 0, q = (V_LdSoundViewer_StateMain_q *)arg0->fA8; j < 8; j++, q = (V_LdSoundViewer_StateMain_q *)((GnuTextBuf *)q + 1)) {
+        for (j = 0, q = (V_LdSoundViewer_CmdExecute_q *)arg0->fA8; j < 8; j++, q = (V_LdSoundViewer_CmdExecute_q *)((GnuTextBuf *)q + 1)) {
             GnuTextBuf_Clear(q);
         }
         arg0->f4 &= ~0x4000;
@@ -634,7 +634,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *LdSoundViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdSoundViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdSoundViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdSoundViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdSoundViewer_StateLoad, (void *)LdSoundViewer_StateMain };
+void *LdSoundViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdSoundViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdSoundViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdSoundViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdSoundViewer_CmdSetup, (void *)LdSoundViewer_CmdExecute };
 
 M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 

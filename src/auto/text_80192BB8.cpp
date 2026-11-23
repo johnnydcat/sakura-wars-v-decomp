@@ -124,7 +124,7 @@ s32 SlgUnit_LoadWreckModel(void *, s32);
 s32 fn_801CC724(s32);
 void fn_801A2270(s32);
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -206,7 +206,7 @@ arg0->f64=0;
 arg0->f68 = 0;
 arg0->f70=lbl_80573420;
 arg0->f6C = 0;
-SlgUnit_CheckMdlNumber((s32)arg0->f4C,2,0,-1);
+SlgUnit_SetMdlNumber((s32)arg0->f4C,2,0,-1);
 Actor_fn_801B3A84(arg0->f4C,0x283C);
 obj=(SlgUnit *)arg0->f4C;
 child=(Obj80406E20V *)obj->f468;
@@ -450,7 +450,7 @@ case 5: c5:
     arg0->f60 = 5;
     arg0->f4 = (arg0->f4 & 0x7FFFFFFF) | 0x20000000;
     arg0->f70 = lbl_80573420;
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 4, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 4, 0, -1);
     if (!(arg0->f48 & 9)) {
         flag = 0;
         if (UnitSlotValue_80192DD4((SlgUnit *)arg0->f4C) == 0) {
@@ -627,7 +627,7 @@ void fn_80193834(S80193834 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 fn_801C113C(void *);
 s32 SlgUnits_FindById(void *,s32);
 s32 SlgUnit_RemapResId(void *,s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
 void fn_80193AB0(SlgUnit *);
 void fn_801CAC58(void *);
 Ret801C8D28 SlgUnit_UpdateTransform(void *);
@@ -656,7 +656,7 @@ case -1:
  GnkBufferHeapFree(gSlgUnitStateDestroy->f6C);
  gSlgUnitStateDestroy->f6C=0;
  }
- SlgUnit_CheckMdlNumber((s32)obj,5,0,-1);
+ SlgUnit_SetMdlNumber((s32)obj,5,0,-1);
  } else {
  obj->fB0|=0x4002;
  fn_80193AB0(obj);

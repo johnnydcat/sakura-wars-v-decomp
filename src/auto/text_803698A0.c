@@ -96,7 +96,7 @@ HyLight_SetDirection(arg0,(T_lbl_803D8D38 *)lbl_803D8D38);HyLight_SetColor((s32)
 
 void HyLight_SetDirectional(HyLight *arg0, const f32 *arg1, const f32 *arg2) {
     typedef Params8D78 Params;
-    M2C_UNK HyLightData_Release(void *);
+    M2C_UNK fn_803880F0(void *);
     M2C_UNK HyLightData_Copy(void *, void *);
     void HyLight_SetType(HyLight *, s32);
     Params params = lbl_803D8D78[0];
@@ -109,7 +109,7 @@ void HyLight_SetDirectional(HyLight *arg0, const f32 *arg1, const f32 *arg2) {
     params.unk30[2] = arg2[2];
     params.unk30[3] = arg2[3];
     if (arg0->f4 & 0x20000000) {
-        HyLightData_Release(&arg0->f3C);
+        fn_803880F0(&arg0->f3C);
     }
     HyLightData_Copy(&arg0->f3C, &params);
     HyLight_SetType(arg0, 2);
@@ -117,7 +117,7 @@ void HyLight_SetDirectional(HyLight *arg0, const f32 *arg1, const f32 *arg2) {
 
 void HyLight_SetAmbient(HyLight *arg0, const f32 *arg1) {
     typedef Params8E18 Params;
-    M2C_UNK HyLightData_Release(void *);
+    M2C_UNK fn_803880F0(void *);
     M2C_UNK HyLightData_Copy(void *, void *);
     void HyLight_SetType(HyLight *, s32);
     Params params = lbl_803D8E18[0];
@@ -127,7 +127,7 @@ void HyLight_SetAmbient(HyLight *arg0, const f32 *arg1) {
     params.unk30[2] = arg1[2];
     params.unk30[3] = arg1[3];
     if (arg0->f4 & 0x20000000) {
-        HyLightData_Release(&arg0->f3C);
+        fn_803880F0(&arg0->f3C);
     }
     HyLightData_Copy(&arg0->f3C, &params);
     HyLight_SetType(arg0, 0);

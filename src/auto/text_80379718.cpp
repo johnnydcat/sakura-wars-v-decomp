@@ -43,12 +43,12 @@ typedef struct S80379844 { S80379844_MEMBERS } S80379844;
     u8 p40[0x4]; \
     u32 f44;
 typedef struct S80379958 { S80379958_MEMBERS } S80379958;
-/* S80379B44: first parameter of IzRingBuffer_SetFillFunc, IzRingBuffer_GetFillFunc (merged) */
+/* S80379B44: first parameter of Obj80439408_SetFillFunc, Obj80439408_GetFillFunc (merged) */
 #define S80379B44_MEMBERS \
     u8 p0[0x18]; \
     s32 f18;
 typedef struct S80379B44 { S80379B44_MEMBERS } S80379B44;
-/* S80379B4C: first parameter of IzRingBuffer_SetFillArg, IzRingBuffer_GetFillArg (merged) */
+/* S80379B4C: first parameter of Obj80439408_SetFillArg, Obj80439408_GetFillArg (merged) */
 #define S80379B4C_MEMBERS \
     u8 p0[0x20]; \
     s32 f20;
@@ -58,7 +58,7 @@ typedef struct S80379B4C { S80379B4C_MEMBERS } S80379B4C;
     u8 p0[0x24]; \
     s32 f24;
 typedef struct S80379B64 { S80379B64_MEMBERS } S80379B64;
-/* IzRingBuffer: vtable IzRingBuffer_vtbl (auto/text_80379718.c); ctor/dtor IzRingBuffer_ctor */
+/* Obj80439408: vtable lbl_80439408 (auto/text_80379718.c); ctor/dtor Obj80439408_ctor */
 #define Obj80439408_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -72,7 +72,7 @@ typedef struct S80379B64 { S80379B64_MEMBERS } S80379B64;
     s32 f24; \
     s32 f28; \
     s32 f2C;
-typedef struct IzRingBuffer { Obj80439408_MEMBERS } IzRingBuffer;
+typedef struct Obj80439408 { Obj80439408_MEMBERS } Obj80439408;
 /* pointee structs (pointer analysis, s58) */
 
 typedef struct ChainOwner {
@@ -100,7 +100,7 @@ typedef struct { s32 id; const char *name; } ErrName80379;
 extern u8 HyTexCapture_vtbl[];
 
 void *IzBitReader_ctor(void *arg0, void *arg1) {
-    void IzRingBuffer_ctor(IzRingBuffer *);
+    void Obj80439408_ctor(Obj80439408 *);
     s32 fn_80379B64(S80379B64 *);
     struct Inner {
         s32 unk0[4];
@@ -134,7 +134,7 @@ void *IzBitReader_ctor(void *arg0, void *arg1) {
     struct Inner *src = (Inner *)arg1;
     s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0, eight, zero;
 
-    IzRingBuffer_ctor((IzRingBuffer *)&self->inner);
+    Obj80439408_ctor((Obj80439408 *)&self->inner);
     v0 = src->unk0[0];
     v1 = src->unk0[1];
     v2 = src->unk0[2];
@@ -173,7 +173,7 @@ void *IzBitReader_ctor(void *arg0, void *arg1) {
     return arg0;
 }
 
-void *IzRingBuffer_dtor(IzBase *arg0, s32 arg1) {
+void *Obj80439408_dtor(IzBase *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     extern u8 IzBase_vtbl[];
 
@@ -219,14 +219,14 @@ void fn_803798E0(s32 *arg0) {
 }
 
 u32 IzBitReader_FetchByte(u8 *arg0) {
-    s32 IzRingBuffer_GetFillArg(S80379B4C *);
-    s32 IzRingBuffer_GetFillFunc(S80379B44 *);
+    s32 Obj80439408_GetFillArg(S80379B4C *);
+    s32 Obj80439408_GetFillFunc(S80379B44 *);
     void fn_803798E0(s32 *);
     s32 sp8;
     s32 temp_r31;
 
-    temp_r31 = IzRingBuffer_GetFillArg((S80379B4C *)(arg0 + 4));
-    if (((s32 (*)(s32 *, s32))IzRingBuffer_GetFillFunc((S80379B44 *)(arg0 + 4)))(&sp8, temp_r31) == 0) {
+    temp_r31 = Obj80439408_GetFillArg((S80379B4C *)(arg0 + 4));
+    if (((s32 (*)(s32 *, s32))Obj80439408_GetFillFunc((S80379B44 *)(arg0 + 4)))(&sp8, temp_r31) == 0) {
         fn_803798E0((s32 *)arg0);
     }
     return sp8;
@@ -267,11 +267,11 @@ s32 IzBitReader_MemFill(s32 *arg0, s32 *arg1) {
     return 1;
 }
 
-void IzBitReader_ReadHeader(s32 *arg0, s32 arg1) {
+void IzBitReader_Read4Words(s32 *arg0, s32 arg1) {
     extern u8 IzBase_vtbl[];
-    void IzRingBuffer_ctor(IzRingBuffer *);
-    void IzRingBuffer_SetFillFunc(S80379B44 *, s32);
-    void IzRingBuffer_SetFillArg(S80379B4C *, s32);
+    void Obj80439408_ctor(Obj80439408 *);
+    void Obj80439408_SetFillFunc(S80379B44 *, s32);
+    void Obj80439408_SetFillArg(S80379B4C *, s32);
     void *IzBitReader_ctor(void *, void *);
     M2C_UNK IzBitReader_dtor(S80379844 *, s32);
     s32 sp8[2];
@@ -281,9 +281,9 @@ void IzBitReader_ReadHeader(s32 *arg0, s32 arg1) {
 
     sp8[0] = arg1;
     sp8[1] = 0;
-    IzRingBuffer_ctor((IzRingBuffer *)sp10);
-    IzRingBuffer_SetFillFunc((S80379B44 *)sp10, (s32)IzBitReader_MemFill);
-    IzRingBuffer_SetFillArg((S80379B4C *)sp10, (s32)sp8);
+    Obj80439408_ctor((Obj80439408 *)sp10);
+    Obj80439408_SetFillFunc((S80379B44 *)sp10, (s32)IzBitReader_MemFill);
+    Obj80439408_SetFillArg((S80379B4C *)sp10, (s32)sp8);
     IzBitReader_ctor(sp48, sp10);
     arg0[0] = IzBitReader_Read32((S80379958 *)sp48);
     arg0[1] = IzBitReader_Read32((S80379958 *)sp48);
@@ -297,13 +297,13 @@ void IzBitReader_ReadHeader(s32 *arg0, s32 arg1) {
     }
 }
 
-void IzRingBuffer_ctor(IzRingBuffer *arg0) {
-    extern void *IzRingBuffer_vtbl[4];
+void Obj80439408_ctor(Obj80439408 *arg0) {
+    extern void *lbl_80439408[4];
     arg0->f0 = 0x45534142;
     arg0->f4 = 0;
     arg0->f8 = 0;
     arg0->fC = 0;
-    arg0->f10 = ((u8 *)IzRingBuffer_vtbl);
+    arg0->f10 = ((u8 *)lbl_80439408);
     arg0->f14 = 0;
     arg0->f18 = 0;
     arg0->f1C = 0;
@@ -313,19 +313,19 @@ void IzRingBuffer_ctor(IzRingBuffer *arg0) {
     arg0->f28 = 0;
 }
 
-void IzRingBuffer_SetFillFunc(S80379B44 *arg0, s32 arg1) {
+void Obj80439408_SetFillFunc(S80379B44 *arg0, s32 arg1) {
     arg0->f18 = arg1;
 }
 
-void IzRingBuffer_SetFillArg(S80379B4C *arg0, s32 arg1) {
+void Obj80439408_SetFillArg(S80379B4C *arg0, s32 arg1) {
     arg0->f20 = arg1;
 }
 
-s32 IzRingBuffer_GetFillFunc(S80379B44 *arg0) {
+s32 Obj80439408_GetFillFunc(S80379B44 *arg0) {
     return arg0->f18;
 }
 
-s32 IzRingBuffer_GetFillArg(S80379B4C *arg0) {
+s32 Obj80439408_GetFillArg(S80379B4C *arg0) {
     return arg0->f20;
 }
 
@@ -446,7 +446,7 @@ M2C_UNK IzWarning(void *fmt, ...) {
     }
 }
 
-s32 IzRingBuffer_Read(IzRingBuffer *arg0, u8 *arg1, u32 arg2) {
+s32 IzRingBuffer_Read(Obj80439408 *arg0, u8 *arg1, u32 arg2) {
     M2C_UNK IzMemCopy(void *, void *, s32);
     u32 n;
     s32 total;
@@ -485,7 +485,7 @@ s32 IzRingBuffer_Read(IzRingBuffer *arg0, u8 *arg1, u32 arg2) {
     return total;
 }
 
-s32 IzRingBuffer_GetUsed(IzRingBuffer *arg0) {
+s32 IzRingBuffer_GetUsed(Obj80439408 *arg0) {
     u32 temp_r4;
     u32 temp_r5;
 
@@ -519,8 +519,8 @@ extern const ErrName80379 lbl_803DA090[5] = {
 extern const Str803DA0B8 lbl_803DA0B8 = { ": ", "Code %d: ", "\012", "00000000%x/" };
 
 #pragma force_active on
-void *IzRingBuffer_vtbl[4] = {
-    0, 0, &IzRingBuffer_dtor, 0
+void *lbl_80439408[4] = {
+    0, 0, &Obj80439408_dtor, 0
 };  /* 0x80439408 size 0x10 */
 
 s32 gIzLog[4] = {0};  /* 0x80510670 */

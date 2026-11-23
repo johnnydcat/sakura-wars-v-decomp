@@ -41,7 +41,7 @@ extern "C" {
     s32 fB4; \
     s32 fB8;
 typedef struct S800DA68C { S800DA68C_MEMBERS } S800DA68C;
-/* S800DB4EC: first parameter of SysStartMenu_IsAlive */
+/* S800DB4EC: first parameter of SysStartMenu_IsReady */
 #define S800DB4EC_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -353,7 +353,7 @@ static Obj803ED438_Ptmf stateDA7B8_0={0,-1,(s32)SysStartMenu_State3}, stateDA7B8
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void SysStartMenu_State2(Obj803ED658 *input) {
     M2C_UNK SysRequestAdvSE(s32,s32,s32);
-void fn_800DB170(Obj803ED658 *);void fn_800DB208(Obj803ED658 *);
+void SysStartMenu_CursorPrev(Obj803ED658 *);void SysStartMenu_CursorNext(Obj803ED658 *);
 
     Obj803ED658 *arg0=input;
     s32 mask;
@@ -376,9 +376,9 @@ void fn_800DB170(Obj803ED658 *);void fn_800DB208(Obj803ED658 *);
         if (var_r29 != 0) {
             SysRequestAdvSE(7, 0, 0);
             if (var_r29 > 0) {
-                fn_800DB208(arg0);
+                SysStartMenu_CursorNext(arg0);
             } else {
-                fn_800DB170(arg0);
+                SysStartMenu_CursorPrev(arg0);
             }
             arg0->f44 = (f32) 8.0f;
             return;
@@ -639,7 +639,7 @@ break;
 }
 }
 
-void SysOption_Create(SysStartMenu *arg0) {
+void SysStartMenu_CreateOption(SysStartMenu *arg0) {
 void *GnkTask_New(s32);
 void *SysOption_ctor(void *, void *, s32);
 SysOption *p;
@@ -705,7 +705,7 @@ void fn_800DB120(S800DA68C *arg0) {
     fn_8001B480(arg0->f60, 0xA, 1, 2);
 }
 
-void fn_800DB170(Obj803ED658 *arg0) {
+void SysStartMenu_CursorPrev(Obj803ED658 *arg0) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
     fn_8001B480((s32)arg0->f60, arg0->fAC[arg0->f68], 1, 3);
@@ -716,7 +716,7 @@ void fn_800DB170(Obj803ED658 *arg0) {
     fn_8001B480((s32)arg0->f60, 2, 1, arg0->f68 + 5);
 }
 
-void fn_800DB208(Obj803ED658 *arg0) {
+void SysStartMenu_CursorNext(Obj803ED658 *arg0) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
 
     fn_8001B480((s32)arg0->f60, arg0->fAC[arg0->f68], 1, 3);
@@ -764,16 +764,16 @@ fn_8001B480((s32)(obj)->f60,14,1,6);
 fn_8001B480((s32)(obj)->f60,obj->fAC[obj->f68],1,7);
 }
 
-s32 SysStartMenu_IsAlive(S800DB4EC *arg0) {
+s32 SysStartMenu_IsReady(S800DB4EC *arg0) {
     return !(arg0->f4 & 0x80000000);
 }
 
 s32 SysStartMenu_IsOpen(void) {
-    s32 SysStartMenu_IsAlive(S800DB4EC *);
+    s32 SysStartMenu_IsReady(S800DB4EC *);
     extern s32 gSysStartMenu;
 
     if (gSysStartMenu != 0) {
-        return SysStartMenu_IsAlive((S800DB4EC *)gSysStartMenu);
+        return SysStartMenu_IsReady((S800DB4EC *)gSysStartMenu);
     }
     return 0;
 }
@@ -829,7 +829,7 @@ void SysStartMenu_Phase2Pre(SysStartMenu *arg0) {
     AbkSetHeap(arg0->f58);
     SysTaskBase_DecWait(arg0, &gGnkSequenceParam, (f32) (u32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
     SysTaskBase_RunState(arg0);
-    SysOption_Create(arg0);
+    SysStartMenu_CreateOption(arg0);
 }
 
 void SysStartMenu_Phase1Post(SysStartMenu *arg0) {

@@ -348,7 +348,7 @@ break;
 
 void SlgArmsCommandMenu_PadProc(SlgArmsCommandMenu *arg0) {
     s32 SlgPadSys_IsInputEnabled(void);
-    s32 SlgArmsCommandMenu_IsUnitIdle(SlgArmsCommandMenu *);
+    s32 fn_8014E710(SlgArmsCommandMenu *);
     s32 SlgArmsCommandMenu_Decide(SlgArmsCommandMenu *);
     void SlgArmsCommandMenu_SaveScrFlags(SlgArmsCommandMenu *);
     void SlgArmsCommandMenu_RestoreScrFlags(SlgArmsCommandMenu *);
@@ -382,7 +382,7 @@ void SlgArmsSituation_RequestOpen(void*);
     state = p->f4C;
     switch(state) { case 0:
         if (MenuTrigger8014(0x80080) &&
-            SlgArmsCommandMenu_IsUnitIdle(arg0) != 0 && r31->f7A > 0) {
+            fn_8014E710(arg0) != 0 && r31->f7A > 0) {
             v = r31->f3F8;
             if (v == 6 || v == 9 || v == 4 || (v == 7 && (r31->fAC & 0x400) != 0)) {
                 p->f1E8 = 1;
@@ -423,7 +423,7 @@ if(a){SlgArmsCommandMenu_SaveScrFlags(arg0); first.obj_r=0;first.value.i=1;first
             }
         } else {
             if (MenuTrigger8014(0x2800A0) &&
-                SlgArmsCommandMenu_IsUnitIdle(arg0) != 0 && r31->f7A > 0) {
+                fn_8014E710(arg0) != 0 && r31->f7A > 0) {
                 fn_8014DAE0(arg0);
                 ArmsSysDeleteAllResourcePreLoad();
             } else {
@@ -454,7 +454,7 @@ void SlgArmsCommandMenu_Phase2Pre(SlgArmsCommandMenu *arg0) {
     void SlgArmsCommandMenu_Open(SlgArmsCommandMenu *, s32);
     void SlgArmsCommandMenu_selectChildOpenRelease(SlgArmsCommandMenu *);
     void SlgArmsCommandMenu_Close(SlgArmsCommandMenu *, s32);
-    void SlgArmsCommandMenu_CloseSubWindows(SlgArmsCommandMenu *);
+    void SlgArmsCommandMenu_ReleasePreLoads(SlgArmsCommandMenu *);
     s32 SlgArmsCommandMenu_CanAutoOpen(SlgArmsCommandMenu *);
     void SlgArmsCommandMenu_RestoreScrFlags(SlgArmsCommandMenu *);
     M2C_UNK SlgArmsSprite_SetActionDelayed(void *, s32, s32, f32, f32, f32);
@@ -493,37 +493,37 @@ void SlgArmsCommandMenu_Phase2Pre(SlgArmsCommandMenu *arg0) {
             switch (arg0->f1F4) {
             case 0:
                 if (SlgUnit_IsAreaMoveResRequested(gSlgWork->f68) == 0) {
-                    SlgArmsCommandMenu_CloseSubWindows(arg0);
+                    SlgArmsCommandMenu_ReleasePreLoads(arg0);
                     SlgUnit_LoadAreaMoveRes(gSlgWork->f68);
                 }
                 break;
             case 3:
                 if (ArmsSysIsResourcePreLoadReady(0) == 0) {
-                    SlgArmsCommandMenu_CloseSubWindows(arg0);
+                    SlgArmsCommandMenu_ReleasePreLoads(arg0);
                     ArmsSysCreateResourcePreLoad(0);
                 }
                 break;
             case 4:
                 if (ArmsSysIsResourcePreLoadReady(1) == 0) {
-                    SlgArmsCommandMenu_CloseSubWindows(arg0);
+                    SlgArmsCommandMenu_ReleasePreLoads(arg0);
                     ArmsSysCreateResourcePreLoad(1);
                 }
                 break;
             case 5:
                 if (ArmsSysIsResourcePreLoadReady(3) == 0) {
-                    SlgArmsCommandMenu_CloseSubWindows(arg0);
+                    SlgArmsCommandMenu_ReleasePreLoads(arg0);
                     ArmsSysCreateResourcePreLoad(3);
                 }
                 break;
             case 6:
                 if (ArmsSysIsResourcePreLoadReady(2) == 0) {
-                    SlgArmsCommandMenu_CloseSubWindows(arg0);
+                    SlgArmsCommandMenu_ReleasePreLoads(arg0);
                     ArmsSysCreateResourcePreLoad(2);
                 }
                 break;
             case 7:
                 if (ArmsSysIsResourcePreLoadReady(5) == 0) {
-                    SlgArmsCommandMenu_CloseSubWindows(arg0);
+                    SlgArmsCommandMenu_ReleasePreLoads(arg0);
                     ArmsSysCreateResourcePreLoad(5);
                 }
                 break;
@@ -541,7 +541,7 @@ void SlgArmsCommandMenu_Phase2Pre(SlgArmsCommandMenu *arg0) {
         if (SlgArmsBase_CountDown(arg0) != 0) {
             arg0->f4C = 0;
             arg0->f54 = 0.0f;
-            SlgArmsCommandMenu_CloseSubWindows(arg0);
+            SlgArmsCommandMenu_ReleasePreLoads(arg0);
             fn_8014BD4C(arg0);
         }
         break;
@@ -1005,8 +1005,8 @@ void fn_8014DAE0(SlgArmsCommandMenu *arg0){
 
 void SlgArmsCommandMenu_GetText(SlgArmsCommandMenu *arg0) {
 s32 SlgArmsCommandMenu_GetSprNum(SlgArmsCommandMenu *);
-void fn_80168720(void *,u32);
-void fn_80168740(void *,u32);
+void SlgArmsText_SetRectColor0(void *,u32);
+void SlgArmsText_SetRectColor1(void *,u32);
 extern u8 lbl_80401CF0[];
 SlgArmsCommandMenu *cursor;
 s32 half;
@@ -1027,11 +1027,11 @@ if(half>i) {
 p->fA4&=~1;
 if(cursor->f194[0]==1){
 color=(p->fD0&0xffffff)|0x3d000000;
-fn_80168740(p,(p->fD4&0xffffff)|0x3d000000);
-fn_80168720(p,color);
+SlgArmsText_SetRectColor1(p,(p->fD4&0xffffff)|0x3d000000);
+SlgArmsText_SetRectColor0(p,color);
 }else{
-fn_80168720(p,p->fD0);
-fn_80168740(p,p->fD4);
+SlgArmsText_SetRectColor0(p,p->fD0);
+SlgArmsText_SetRectColor1(p,p->fD4);
 }
 }else p->fA4|=1;
 i++;
@@ -1212,7 +1212,7 @@ void SlgArmsCommandMenu_Close(SlgArmsCommandMenu *arg0, s32 arg1) {
     }
 }
 
-void SlgArmsCommandMenu_CloseSubWindows(SlgArmsCommandMenu *);
+void SlgArmsCommandMenu_ReleasePreLoads(SlgArmsCommandMenu *);
 void SlgArmsCommandMenu_KillChildren(SlgArmsCommandMenu *arg0) {
     Obj803DFE00V *a;
     Obj803DFE00V *b;
@@ -1245,10 +1245,10 @@ void SlgArmsCommandMenu_KillChildren(SlgArmsCommandMenu *arg0) {
         e->m800074F8();
         arg0->f1E4 = 0;
     }
-    SlgArmsCommandMenu_CloseSubWindows(arg0);
+    SlgArmsCommandMenu_ReleasePreLoads(arg0);
 }
 
-void SlgArmsCommandMenu_CloseSubWindows(SlgArmsCommandMenu *arg0) {
+void SlgArmsCommandMenu_ReleasePreLoads(SlgArmsCommandMenu *arg0) {
     M2C_UNK ArmsSysDeleteResourcePreLoad(M2C_UNK);
     M2C_UNK SlgUnit_ReleaseAreaMoveRes(void *);
     extern T_lbl_8056FFBC *gSlgWork;
@@ -1265,7 +1265,7 @@ void SlgArmsCommandMenu_CloseSubWindows(SlgArmsCommandMenu *arg0) {
     ArmsSysDeleteResourcePreLoad(5);
 }
 
-s32 SlgArmsCommandMenu_IsUnitIdle(SlgArmsCommandMenu *arg0) {
+s32 fn_8014E710(SlgArmsCommandMenu *arg0) {
     s32 fn_801C128C(void *);
     extern T_lbl_8056FFBC *gSlgWork;
     S801A67E0 *temp_r3;
@@ -1285,7 +1285,7 @@ s32 SlgArmsCommandMenu_CanAutoOpen(SlgArmsCommandMenu *arg0) {
         return 0;
     }
     temp_r31 = gSlgWork->f68;
-    if ((temp_r31 != NULL) && (SlgArmsCommandMenu_IsUnitIdle(arg0) != 0) && ((s16) temp_r31->f7A <= 0)) {
+    if ((temp_r31 != NULL) && (fn_8014E710(arg0) != 0) && ((s16) temp_r31->f7A <= 0)) {
         return 1;
     }
     return 0;

@@ -58,7 +58,7 @@ typedef struct MrsDebugFlagEditor {
     s32 f240;
     s32 f244;
 } MrsDebugFlagEditor;
-#include "cls/ScrProcess.h"
+#include "cls/ScrHandle.h"
 #include "cls/S80362BB0.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_StrRef_release_obj T_StrRef_release_obj;
@@ -174,9 +174,9 @@ void ScrMesMark_Init(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2);
 
 s32 ScrMesMark_Add(void **arg0,s32 arg1);
 
-void ScrMesMark_Get(void **arg0,s32 arg1,s32 arg2,s32 arg3);
+void ScrMesMark_Set(void **arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 ScrMesMark_Get2(void **arg0,s32 arg1,s32 arg2);
+s32 ScrMesMark_IsSet(void **arg0,s32 arg1,s32 arg2);
 
 s32 ScrMesMark_GetSaveSize(s32 *arg0);
 
@@ -213,7 +213,7 @@ s32 ScrBitArray_GetSaveSize(void *arg0);
 
 s32 ScrBitArray_Save(s32 *arg0, u32 *arg1, s32 arg2);
 
-s32 ScrMesMark_LoadWork(s32 *arg0, s32 *arg1);
+s32 ScrBitArray_Load(s32 *arg0, s32 *arg1);
 
 void * ScrBinaryList_ctor(ScrBinaryList *arg0);
 
@@ -221,7 +221,7 @@ void * ScrBinaryList_dtor(ScrBinaryList *arg0, s32 arg1);
 
 void ScrBinaryList_Clear(ScrBinaryList *arg0);
 
-M2C_UNK ScrBinaryList_Load(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2, u8 *arg3);
+M2C_UNK ScrBinaryList_Add(MrsDebugFlagEditor *arg0, s32 arg1, s32 arg2, u8 *arg3);
 
 void * ScrBinaryList_FindData(ScrBinaryList *arg0, u32 arg1);
 
@@ -328,7 +328,7 @@ void *MrsDebugFlagEditor_dtor(MrsDebugFlagEditor *arg0, s32 arg1) {
 void MrsDebugFlagEditor_Phase2Pre(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
 void MrsDebugFlagEditor_Phase2Pre(MrsDebugFlagEditor *arg0) {
-M2C_UNK MrsDebugFlagEditor_UpdateProcess(MrsDebugFlagEditor *);
+M2C_UNK MrsDebugFlagEditor_UpdateHandle(MrsDebugFlagEditor *);
 void MrsDebugFlagEditor_BeginPrint(MrsDebugFlagEditor *);
 void fn_8009ABAC(MrsDebugFlagEditor *);
 void fn_8009AB04(MrsDebugFlagEditor *);
@@ -349,7 +349,7 @@ Variant *dest;
 s32 i;
 T_StrRef_release_obj *obj;
 if(arg0->f4&0x8000) {
-MrsDebugFlagEditor_UpdateProcess(arg0);
+MrsDebugFlagEditor_UpdateHandle(arg0);
 MrsDebugFlagEditor_BeginPrint(arg0);
 fn_8009ABAC(arg0);
 do { fn_8009AB04(arg0); } while(fn_8009ABBC(arg0)!=0);
@@ -385,10 +385,10 @@ MrsDebugFlagEditor_EndPrint(arg0);
 void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
 void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0) {
-    M2C_UNK MrsDebugFlagEditor_UpdateProcess();
+    M2C_UNK MrsDebugFlagEditor_UpdateHandle();
     M2C_UNK MrsDebugFlagEditor_DrawBackground(MrsDebugFlagEditor *);
     if (((s32)arg0->f4) & 0x8000) {
-        MrsDebugFlagEditor_UpdateProcess();
+        MrsDebugFlagEditor_UpdateHandle();
         if ((s32) arg0->f34 != 0) {
             MrsDebugFlagEditor_DrawBackground(arg0);
         }
@@ -396,21 +396,21 @@ void MrsDebugFlagEditor_Phase3Pre(MrsDebugFlagEditor *arg0) {
 }
 
 #pragma cplusplus off
-M2C_UNK MrsDebugFlagEditor_UpdateProcess(MrsDebugFlagEditor *arg0);
+M2C_UNK MrsDebugFlagEditor_UpdateHandle(MrsDebugFlagEditor *arg0);
 #pragma cplusplus reset
-M2C_UNK MrsDebugFlagEditor_UpdateProcess(MrsDebugFlagEditor *arg0) {
+M2C_UNK MrsDebugFlagEditor_UpdateHandle(MrsDebugFlagEditor *arg0) {
     s32 ScrSystem_Get();
-    void *ScrSystem_FindHandle(s32, s32);
-    s32 ScrHandle_GetCurrentProcess(void *);
+    void *ScrSystem_FindProcess(s32, s32);
+    s32 ScrProcess_GetCurrentHandle(void *);
     s32 mgr;
     void *obj;
 
     arg0->f1E8 = 0;
     mgr = ScrSystem_Get();
     if (mgr != 0) {
-        obj = ScrSystem_FindHandle(mgr, arg0->f1E4);
+        obj = ScrSystem_FindProcess(mgr, arg0->f1E4);
         if (obj != NULL) {
-            arg0->f1E8 = ScrHandle_GetCurrentProcess(obj);
+            arg0->f1E8 = ScrProcess_GetCurrentHandle(obj);
         }
     }
 }
@@ -434,7 +434,7 @@ void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *arg0, MrsDebugFlagEditor *a
 #pragma cplusplus reset
 void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *arg0,MrsDebugFlagEditor *arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkErrorf(const char *, ...);
-    M2C_UNK ScrProcess_ReadFlag();
+    M2C_UNK ScrHandle_ReadFlag();
     M2C_UNK ScrFlag_Read(void *, s32, s32, s32);
     s32 ScrFlag_Get();
     extern const char lbl_803B8A70[];
@@ -442,7 +442,7 @@ void MrsDebugFlagEditor_ReadFlag(MrsDebugFlagEditor *arg0,MrsDebugFlagEditor *ar
 
     temp = arg1->f1E8;
     if (temp != 0) {
-        ScrProcess_ReadFlag(arg0, temp);
+        ScrHandle_ReadFlag(arg0, temp);
     } else if (arg1->f38 <= 4) {
         ScrFlag_Read(arg0, ScrFlag_Get(), arg2, arg3);
     } else {
@@ -525,7 +525,7 @@ void GnkEnvPush(void);
 void GnkEnvPop(void);
 void GnkEnvSelectLast(void);
 void HyAttr_SetFlags(s32, s32, s32);
-void HyDrawColorPoly(void *, s32, s32);
+void HyDrawColorStripProj(void *, s32, s32);
 void HyEnv_PushMatrix(void *);
 void HyEnv_PopMatrix(void *);
 s32 HyEnv_GetMatrix(void *);
@@ -569,7 +569,7 @@ IzMtx_CopyTranslate(r,r,&m);
 g=gHyCurrentEnv;
 HyEnv_CommitAttr(g);
 HyAttr_SetFlags(((s32)g->f120),-1,0x800);
-HyDrawColorPoly(v,4,1);
+HyDrawColorStripProj(v,4,1);
 HyEnv_PopMatrix(gHyCurrentEnv);
 HyEnv_PopAttr(gHyCurrentEnv);
 GnkEnvPop();

@@ -6,7 +6,7 @@
 #include "cls/HyBase.h"
 #include "cls/AbkAction.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8036ABB4: first parameter of HyObject_HasPose, HyObject_HasNodeOverrides, HyObject_BuildDrawItem, HyObject_Draw, HyObject_DrawEx, HyObject_DrawWithMatrix ..., HyObject_DrawFx, HyObject_AddFxModelEntry, HyObject_DrawFxDir, HyObject_AddFxModelEntryDir, HyObject_DrawVolumeModel, HyObject_AddVolumeModelEntry (merged: same object) */
+/* S8036ABB4: first parameter of HyObject_HasPose, HyObject_HasNodeOverrides, HyObject_BuildDrawItem, HyObject_Draw, HyObject_DrawEx, HyObject_DrawEx2 ..., HyObject_DrawFx, HyObject_AddFxModelEntry, HyObject_DrawFxDir, HyObject_AddFxModelEntryDir, HyObject_DrawVolumeModel, HyObject_AddVolumeModelEntry (merged: same object) */
 /* an entry of S8036ABB4.f118: a matrix slot (id -1: free) */
 #define S8036ABB4_MEMBERS \
     u8 p0[0x40]; \
@@ -153,8 +153,8 @@ struct T_fn_8036C18C_arg1 { T_fn_8036C18C_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 
 const s32 lbl_803D9CF0[14] = { 0, 0, 10, 20, 30, 40, 50, 20, 20, 20, 0, 190, 200, 210 };
-extern void HyBase_GetSubType();
-extern void HyBase_GetType();
+extern void HyBase_Slot1C();
+extern void HyBase_Slot18();
 extern void HyBase_Release();
 
 extern s32 lbl_80570A58;
@@ -237,12 +237,12 @@ void IzMtx_SetTrans(void *,void *);
 void IzMtx_CopyRot(void *,void *);
 void IzMtx_ClearTrans(void *);
 void IzMtx_ClearRot(void *);
-extern void *lbl_805709E8;
+extern void *gHyNodeCallbackRootMtx;
 extern const f32 lbl_805756F0;
 f32 mat[3][4];
 CollVec4 vec;
 void *data=arg2+1;
-if(arg0==0) IzMtx_Copy((s32)lbl_805709E8,(s32)arg1);
+if(arg0==0) IzMtx_Copy((s32)gHyNodeCallbackRootMtx,(s32)arg1);
 if(arg2) switch(*arg2) {
 case 0: IzMtx_Concat((s32)arg1,(s32)arg1,(u8*)data); break;
 case 1: IzMtx_Copy((s32)arg1,(s32)data); break;
@@ -700,7 +700,7 @@ s32 HyObject_SetNodeMatrix(HyObject *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-s32 HyObject_GetNodeWorldMatrix(HyObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 HyObject_ConcatNodeMatrix(HyObject *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 HyObject_GetNodeMatrix(HyObject *, u8 *, s32);
     void IzMtx_Concat(s32, s32, u8 *);
     u8 sp8[0x30];
@@ -1015,7 +1015,7 @@ s32 HyObject_DrawEx(S8036ABB4 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-s32 HyObject_DrawWithMatrix(S8036ABB4 *arg0, s32 arg1) {
+s32 HyObject_DrawEx2(S8036ABB4 *arg0, s32 arg1) {
     s32 HyObject_AddModelEntry(S8036ABB4 *, s32, s32, s32);
     s32 HyObject_AddModelEntry2(S8036ABB4 *, s32, s32, s32);
     V_fn_8036B730_temp_r4 *temp_r5;
@@ -1100,21 +1100,21 @@ s32 HyObject_AddModelEntry2(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 HyObject_AddFxModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 HyObject_AddFxModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *HyEnv_AddFxEntry(s32);
+    void *fn_803634D8(s32);
     s32 HyObject_BuildDrawList();
-    extern M2C_UNK HyEnv_DrawFxModelCallback();
+    extern M2C_UNK fn_80361698();
     extern s32 gHyCurrentEnv;
     T_fn_8036B998_obj *obj;
     T_fn_8036B3F4_p4 *sp8;
     T_fn_8036B3F4_p4 *result;
 
-    obj = HyEnv_AddFxEntry(gHyCurrentEnv);
+    obj = fn_803634D8(gHyCurrentEnv);
     if (obj == NULL) {
         return 0;
     }
     if (HyObject_BuildDrawList(arg0, arg1, arg2, arg3, 0, &sp8) != 0) {
         result = sp8;
-        obj->f8->f4 = HyEnv_DrawFxModelCallback;
+        obj->f8->f4 = fn_80361698;
         obj->f8->f0 = result;
     }
     if (arg0->f60 != 0) {
@@ -1127,22 +1127,22 @@ s32 HyObject_AddFxModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 HyObject_AddFxModelEntryDir(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 HyObject_AddFxModelEntryDir(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *HyEnv_AddFxEntry(s32);
+    void *fn_803634D8(s32);
     s32 HyObject_BuildDrawList();
     M2C_UNK IzVec_Copy(void *, void *);
-    M2C_UNK HyEnv_DrawFxModelCallbackDir();
+    M2C_UNK fn_80361814();
     extern s32 gHyCurrentEnv;
     T_fn_8036B998_obj *obj;
     T_fn_8036B3F4_p4 *sp8;
     T_fn_8036B3F4_p4 *result;
 
-    obj = HyEnv_AddFxEntry(gHyCurrentEnv);
+    obj = fn_803634D8(gHyCurrentEnv);
     if (obj == NULL) {
         return 0;
     }
     if (HyObject_BuildDrawList(arg0, arg1, arg2, arg3, 0, &sp8) != 0) {
         result = sp8;
-        obj->f8->f4 = HyEnv_DrawFxModelCallbackDir;
+        obj->f8->f4 = fn_80361814;
         obj->f8->f0 = result;
         { T_lbl_805709A0 *ctx = (T_lbl_805709A0 *)gHyCurrentEnv; IzVec_Copy(obj->f8->f0->f40, ctx->f2C); }
     }
@@ -1156,7 +1156,7 @@ s32 HyObject_AddFxModelEntryDir(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 HyObject_AddVolumeModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 HyObject_AddVolumeModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *HyEnv_AddVolumeModelEntry(s32);
+    void *fn_803634E4(s32);
     s32 HyObject_BuildDrawList();
     extern M2C_UNK HyEnv_DrawModelCallback();
     extern s32 gHyCurrentEnv;
@@ -1164,7 +1164,7 @@ s32 HyObject_AddVolumeModelEntry(S8036ABB4 *arg0, s32 arg1, s32 arg2, s32 arg3) 
     s32 sp8;
     s32 result;
 
-    obj = HyEnv_AddVolumeModelEntry(gHyCurrentEnv);
+    obj = fn_803634E4(gHyCurrentEnv);
     if (obj == NULL) {
         return 0;
     }
@@ -1297,7 +1297,7 @@ void HyPose_LocalToWorld(s32,s32,s32);
 void fn_8036FA74(void*,s32,void*,s32,f32,f32);
 void HyPose_ApplyMorphMotion(s32,s32,s32,f32);
 s32 IzPose_MergeFlags(void*,s32,s32);
-extern void *lbl_805709E8;
+extern void *gHyNodeCallbackRootMtx;
     s32 temp_r3;
     s32 temp_r3_2; HyObject *obj = (HyObject *)arg0;
     S8036ABB4 *self = (S8036ABB4 *)arg0;
@@ -1309,7 +1309,7 @@ extern void *lbl_805709E8;
         if ((HyObject_HasPose(arg0) == 0) && (HyObject_AllocPose(arg0) == 0)) {
             return 0;
         }
-        lbl_805709E8 = &p->f11C;
+        gHyNodeCallbackRootMtx = &p->f11C;
         HySetNodeCallback(&HyObject_NodeCallback);
         HyObject_ApplyNodeOverrides(arg0);
         if ((s32) obj->f48 == 0) {
@@ -1434,11 +1434,11 @@ M2C_UNK IzMemSet(void *arg0, s32 arg1, s32 arg2);
 
 void *HyObject_vtbl[8] = {
     0, 0, &HyObject_dtor, &HyObject_Slot0C,
-    &HyObject_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyObject_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };
 
 #pragma force_active on
 const f32 lbl_805756F0 = 0.0f;  /* 0x805756F0 */
 const f32 lbl_805756F4 = 1.0f;  /* 0x805756F4 */
 
-void *lbl_805709E8 = 0;  /* 0x805709E8 */
+void *gHyNodeCallbackRootMtx = 0;  /* 0x805709E8 */

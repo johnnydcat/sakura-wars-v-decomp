@@ -413,7 +413,7 @@ void fn_801A21C8(void);
 
 f32 IzFRand(f32);
 
-s32 fn_801A789C(T_fn_801A789C_arg0 *arg0) {
+s32 SlgUnit_Slot74(T_fn_801A789C_arg0 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
 
     if (!(arg0->fA8 & 1)) {
@@ -429,7 +429,7 @@ s32 fn_801A789C(T_fn_801A789C_arg0 *arg0) {
     }
 }
 
-s32 fn_801A78F0(T_fn_801A78F0_arg0 *arg0) {
+s32 SlgUnit_Slot78(T_fn_801A78F0_arg0 *arg0) {
 s32 fn_801C0B18(const void*); extern T_lbl_8056FFBC *gSlgWork;
 s32 adjust; s16 rem, limit, count, step;
 s32 index;
@@ -452,7 +452,7 @@ if((s16)(count+(step-adjust))<limit) return 0;
 return 1;
 }
 
-s32 fn_801A7A0C(T_fn_801A7A0C_arg0 *arg0) {
+s32 SlgUnit_Slot7C(T_fn_801A7A0C_arg0 *arg0) {
 s32 fn_801C0B18(const void*); extern T_lbl_8056FFBC *gSlgWork;
 s32 adjust; s16 rem, limit, count, step;
 s32 index;
@@ -474,7 +474,7 @@ if((s16)(count+(step-adjust))<limit) return 0;
 return 1;
 }
 
-s32 fn_801A7B10(T_fn_801A7B10_arg0 *arg0, s32 arg1, s32 arg2) {
+s32 SlgUnit_Slot80(T_fn_801A7B10_arg0 *arg0, s32 arg1, s32 arg2) {
     s32 fn_801C0B18(const void *);
     extern T_lbl_8056FFBC *gSlgWork;
     s32 adjust;
@@ -522,7 +522,7 @@ s32 fn_801A7B10(T_fn_801A7B10_arg0 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_801A7C78(Vt10Actor *arg0) {
+s32 SlgUnit_Slot84(Vt10Actor *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     T_lbl_8056FFBC *mgr; T_fn_801A7C78_arg0 *obj = (T_fn_801A7C78_arg0 *)arg0;
 
@@ -575,7 +575,7 @@ s32 fn_801A7D74(S801A7D74 *arg0, T_fn_801A7E28_arg1 *arg1) {
     return 0;
 }
 
-s32 fn_801A7E28(S801A7D74 *arg0, T_fn_801A7E28_arg1 *arg1) {
+s32 SlgUnit_SlotB4(S801A7D74 *arg0, T_fn_801A7E28_arg1 *arg1) {
 s32 id,flags;
 BOOL zero;
 if(!fn_801A7D74(arg0, arg1))return 0;
@@ -603,7 +603,7 @@ case 2:return 0;
 return 1;
 }
 
-s32 fn_801A8000(T_fn_801A8000_arg0 *arg0, s32 arg1, s32 arg2) {
+s32 SlgUnit_Slot88(T_fn_801A8000_arg0 *arg0, s32 arg1, s32 arg2) {
     extern T_lbl_8056FFBC *gSlgWork;
     s32 state;
     s32 adjust;
@@ -643,7 +643,7 @@ s32 fn_801A8000(T_fn_801A8000_arg0 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-s32 fn_801A80F4(T_fn_801A80F4_arg0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 SlgUnit_Slot8C(T_fn_801A80F4_arg0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern T_lbl_8056FF68 *gSlgFlag;
  s32 adjust;
  s16 rem,count,step;
@@ -670,7 +670,7 @@ s32 fn_801A80F4(T_fn_801A80F4_arg0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 }
 
 s32 fn_801699B4(s32);
-s32 fn_801A82DC(T_fn_801A82DC_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SlgUnit_Slot90(T_fn_801A82DC_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern T_lbl_8056FFBC *gSlgWork;
 
     if (arg0->f94 != 1) {
@@ -686,7 +686,7 @@ s32 fn_801A82DC(T_fn_801A82DC_arg0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return fn_801699B4(((s32)gSlgWork->f50)) == 3;
 }
 
-s32 fn_801A8368(T_fn_801A8368_arg0 *arg0,s32 arg1,s32 arg2) {
+s32 SlgUnit_Slot94(T_fn_801A8368_arg0 *arg0,s32 arg1,s32 arg2) {
 extern T_lbl_8056FFBC *gSlgWork;
 s32 adjust;
 s16 rem,count,step;
@@ -737,7 +737,7 @@ s32 fn_80169A2C(s32, s32, s32);
 
 f32 IzVec_Length(struct Quat *);
 
-s32 fn_801A8578(T_fn_801A8578_arg0 *arg0) {
+s32 SlgUnit_Slot98(T_fn_801A8578_arg0 *arg0) {
     extern T_lbl_8056FFBC *gSlgWork;
     
     struct Quat b;
@@ -776,7 +776,7 @@ s32 fn_801A8578(T_fn_801A8578_arg0 *arg0) {
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
-s32 fn_801A86D4(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 SlgUnit_Slot9C(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 SlgGetBattleIndex(void *);
 s32 fn_801C1074(void *,void *);
 M2C_UNK ScrReadFlag(void *,s32,s32);
@@ -860,7 +860,7 @@ if(!fn_801C1074(actor,other)) return 0;
 return 1;
 }
 
-s32 fn_801A8AB8(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 SlgUnit_SlotA0(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern T_lbl_8056FF68 *gSlgFlag;
  s32 SlgGarden_FindUnitEntry(void *,s32);
  s32 fn_801C1074(void *,void *);
@@ -906,7 +906,7 @@ s32 fn_801A8AB8(S801A67E0 *arg0,s32 arg1,s32 arg2,s32 arg3) {
 #pragma pop
 }
 
-s32 fn_801A8D50(T_fn_801A8D50_arg0 *arg0) {
+s32 SlgUnit_SlotA4(T_fn_801A8D50_arg0 *arg0) {
     extern T_lbl_8056FF88 *gSlgMain;
     T_lbl_8056FF88_f88 *p;
     s32 result;
@@ -934,7 +934,7 @@ s32 fn_801A8D50(T_fn_801A8D50_arg0 *arg0) {
     return (u32) (arg0->f3F8 - 6) <= 3;
 }
 
-s32 fn_801A8DE0(T_fn_801A8DE0_arg0 *arg0, s32 arg1) {
+s32 SlgUnit_SlotA8(T_fn_801A8DE0_arg0 *arg0, s32 arg1) {
     extern T_lbl_8056FF68 *gSlgFlag;
     extern T_lbl_8056FFBC *gSlgWork;
     s32 SlgGetBattleIndex(void *);
@@ -967,7 +967,7 @@ s32 fn_801A8DE0(T_fn_801A8DE0_arg0 *arg0, s32 arg1) {
 }
 
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void *fn_801A8EBC(T_fn_801A8EBC_self *selfArg) {
+void *SlgUnit_SlotAC(T_fn_801A8EBC_self *selfArg) {
     s32 fn_801A9228(s32);
     s32 SlgGetBattleIndex(void *);
     s32 fn_80169A2C(s32, s32, s32);

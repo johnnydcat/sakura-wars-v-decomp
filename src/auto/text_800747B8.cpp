@@ -195,7 +195,7 @@ void GnuEnvChange_dtor(void *, s32);
 void HyScreen_GetSize(void *, f32 *, f32 *);
 void HyScreen_GetViewportSize(void *, f32 *, f32 *);
 void HyScreen_GetViewportPos(void *, f32 *, f32 *);
-void HyDrawTexPoly(void *, s32, s32);
+void HyDrawTexStripProj(void *, s32, s32);
 void MrsBlur_Phase3Pre(MrsBlur *arg0) {
     extern T_lbl_805709A0 *gHyCurrentEnv;
     
@@ -258,7 +258,7 @@ void MrsBlur_Phase3Pre(MrsBlur *arg0) {
         vtx[3].u = vtx[2].u;
         vtx[3].v = vtx[1].v;
         vtx[3].color = color;
-        HyDrawTexPoly(vtx, 4, 1);
+        HyDrawTexStripProj(vtx, 4, 1);
     }
     GnuEnvChange_dtor(state, -1);
 }

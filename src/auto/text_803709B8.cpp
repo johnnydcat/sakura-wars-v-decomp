@@ -610,8 +610,8 @@ void HyBillboardX(void *arg0, void *arg1) {
     M2C_UNK IzVec_Cross(s32, void *, void *);
     f32 IzVec_Dot(f32 *, f32 *);
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
-    extern const f32 lbl_803D9D28[];
-    extern const f32 lbl_803D9D38[];
+    extern const f32 HyBillboardX_Axis[];
+    extern const f32 HyBillboardX_Basis[];
     extern const f32 lbl_80575770;
     extern const f32 lbl_80575774;
     extern const f32 lbl_80575778;
@@ -629,12 +629,12 @@ void HyBillboardX(void *arg0, void *arg1) {
     f32 inv;
 
     IzMtx_Identity((u8 *)&m);
-    IzMtx_MultVecRot(&a, arg1, (u8 *)lbl_803D9D28);
+    IzMtx_MultVecRot(&a, arg1, (u8 *)HyBillboardX_Axis);
     IzVec_Normalize(&a.x, &a.x);
     IzMtx_GetTrans(&b, arg1);
     b.y=lbl_80575770;
     IzVec_Normalize(&b.x, &b.x);
-    IzMtx_MultVecRot(&b, (u8 *)lbl_803D9D38, &b);
+    IzMtx_MultVecRot(&b, (u8 *)HyBillboardX_Basis, &b);
     s = IzFSqrt(lbl_80575774 * (lbl_80575778 + IzVec_Dot(&a.x, &b.x)));
     if (s < lbl_8057577C) {
         IzMtx_CopyRotY(arg0, arg1, 0x8000);
@@ -670,8 +670,8 @@ void HyBillboardY(void *arg0, void *arg1) {
     M2C_UNK IzVec_Cross(s32, void *, void *);
     f32 IzVec_Dot(f32 *, f32 *);
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
-    extern const f32 lbl_803D9D68[];
-    extern const f32 lbl_803D9D78[];
+    extern const f32 HyBillboardY_Axis[];
+    extern const f32 HyBillboardY_Basis[];
     extern const f32 lbl_80575770;
     extern const f32 lbl_80575774;
     extern const f32 lbl_80575778;
@@ -688,12 +688,12 @@ void HyBillboardY(void *arg0, void *arg1) {
     f32 s;
     f32 inv;
     IzMtx_Identity((u8 *)&m);
-    IzMtx_MultVecRot(&a, arg1, (u8 *)lbl_803D9D68);
+    IzMtx_MultVecRot(&a, arg1, (u8 *)HyBillboardY_Axis);
     IzVec_Normalize(&a.x, &a.x);
     IzMtx_GetTrans(&b, arg1);
     b.x = lbl_80575770;
     IzVec_Normalize(&b.x, &b.x);
-    IzMtx_MultVecRot(&b, (u8 *)lbl_803D9D78, &b);
+    IzMtx_MultVecRot(&b, (u8 *)HyBillboardY_Basis, &b);
     s = IzFSqrt(lbl_80575774 * (lbl_80575778 + IzVec_Dot(&a.x, &b.x)));
     if (s < lbl_8057577C) {
         IzMtx_CopyRotZ(arg0, arg1, 0x8000);
@@ -729,7 +729,7 @@ void HyBillboardZ(void *arg0, void *arg1) {
     M2C_UNK IzVec_Cross(s32, void *, void *);
     f32 IzVec_Dot(f32 *, f32 *);
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
-    extern const f32 lbl_803D9DA8[];
+    extern const f32 HyBillboardZ_Axis[];
     extern const f32 lbl_80575774;
     extern const f32 lbl_80575778;
     extern const f32 lbl_8057577C;
@@ -746,7 +746,7 @@ void HyBillboardZ(void *arg0, void *arg1) {
     f32 inv;
 
     IzMtx_Identity((u8 *)&m);
-    IzMtx_MultVecRot(&a, arg1, (u8 *)lbl_803D9DA8);
+    IzMtx_MultVecRot(&a, arg1, (u8 *)HyBillboardZ_Axis);
     IzVec_Normalize(&a.x, &a.x);
     IzMtx_GetTrans(&b, arg1);
     IzVec_Normalize(&b.x, &b.x);
@@ -1022,24 +1022,24 @@ extern const f32 lbl_80575778 = 1.0f;
 extern const f32 lbl_8057577C = 0.00999999978f;
 extern const f32 lbl_80575780 = 0.5f;  /* the 4 bytes after it are the padding before the next file's 8-aligned .sdata2 */
 
-extern void HyBase_GetSubType();
-extern void HyBase_GetType();
+extern void HyBase_Slot1C();
+extern void HyBase_Slot18();
 extern void HyBase_Release();
 
 void *HyTexSurface_vtbl[8] = {
     0, 0, &HyTexSurface_dtor, &HyTexSurface_Slot0C,
-    &HyTexSurface_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyTexSurface_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };
 void *HyTexture_vtbl[8] = {
     0, 0, &HyTexture_dtor, &HyTexture_Slot0C,
-    &HyTexture_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyTexture_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };
 
-extern const f32 lbl_803D9D28[4] = { 1.0f, 0.0f, 0.0f, 0.0f };
-extern const f32 lbl_803D9D38[12] = { 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f };
-extern const f32 lbl_803D9D68[4] = { 0.0f, 1.0f, 0.0f, 0.0f };
-extern const f32 lbl_803D9D78[12] = { 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };
-extern const f32 lbl_803D9DA8[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
+extern const f32 HyBillboardX_Axis[4] = { 1.0f, 0.0f, 0.0f, 0.0f };
+extern const f32 HyBillboardX_Basis[12] = { 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f };
+extern const f32 HyBillboardY_Axis[4] = { 0.0f, 1.0f, 0.0f, 0.0f };
+extern const f32 HyBillboardY_Basis[12] = { 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };
+extern const f32 HyBillboardZ_Axis[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 
 #pragma force_active on
 s32 gHyTexUnitSerial = 0;  /* 0x80570A20 */

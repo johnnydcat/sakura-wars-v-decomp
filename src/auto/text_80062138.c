@@ -52,13 +52,13 @@ typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
 f32 IzPointSegmentDistance();
 
-void * fn_80061750(void *arg0, void *arg1);
+void * CollResult_Copy(void *arg0, void *arg1);
 
-M2C_UNK fn_800617C8(void *arg0, s32 arg1);
+M2C_UNK CollResult_dtor(void *arg0, s32 arg1);
 
-void fn_8006188C(void *arg0);
+void CollMeshHitsBegin(void *arg0);
 
-void fn_800618D8(void);
+void CollMeshHitsEnd(void);
 
 void fn_800619A4(void *arg0);
 
@@ -96,13 +96,13 @@ s32 CollSphereMesh(void *arg0, void *arg1, s32 arg2, void *arg3)
   sphere[4] = shape->f10;
   if (head)
   {
-    fn_8006188C(head);
+    CollMeshHitsBegin(head);
   }
   if (!HyColl_QuerySphere(handle, owner, sphere, arg2))
   {
     if (head)
     {
-      fn_800618D8();
+      CollMeshHitsEnd();
     }
     return 0;
   }
@@ -125,16 +125,16 @@ s32 CollSphereMesh(void *arg0, void *arg1, s32 arg2, void *arg3)
           if (next)
           {
             after = next->f80;
-            fn_80061750(p, next);
+            CollResult_Copy(p, next);
             p->f80 = after;
             if (after)
             {
               after->f7C = p;
             }
-            fn_800617C8(next, 1);
+            CollResult_dtor(next, 1);
             continue;
           }
-          fn_800618D8();
+          CollMeshHitsEnd();
           return 0;
         }
         (p->f7C)->f80 = p->f80;
@@ -142,7 +142,7 @@ s32 CollSphereMesh(void *arg0, void *arg1, s32 arg2, void *arg3)
         {
           (p->f80)->f7C = p->f7C;
         }
-        fn_800617C8(p, 1);
+        CollResult_dtor(p, 1);
       }
       else
       {
@@ -159,7 +159,7 @@ s32 CollSphereMesh(void *arg0, void *arg1, s32 arg2, void *arg3)
 
     fn_800619A4(head);
     fn_80061B38(head);
-    fn_800618D8();
+    CollMeshHitsEnd();
   }
   return 1;
 }
@@ -279,9 +279,9 @@ sphere[5]=self->f14;
 sphere[6]=self->f18;
 sphere[7]=self->f1C;
 sphere[8]=self->f20;
-if(arg3) fn_8006188C(arg3);
+if(arg3) CollMeshHitsBegin(arg3);
 if(!HyColl_QueryCapsule(handle,arg1,sphere,arg2)) {
-if(arg3) fn_800618D8();
+if(arg3) CollMeshHitsEnd();
 return 0;
 }
 if(arg3) {
@@ -302,18 +302,18 @@ if(!p->f7C) {
 S80060C20 *nx=p->f80;
 if(nx) {
 S80060C20 *after=nx->f80;
-fn_80061750(p,nx);
+CollResult_Copy(p,nx);
 p->f80 = after;
 if(after) after->f7C = p;
-fn_800617C8(nx,1);
+CollResult_dtor(nx,1);
 next=nx;
 continue;
 }
-fn_800618D8();return 0;
+CollMeshHitsEnd();return 0;
 }
 (p->f7C)->f80 = p->f80;
 if(p->f80) (p->f80)->f7C = p->f7C;
-fn_800617C8(p,1);
+CollResult_dtor(p,1);
 } else {
 p->f60 = p->f10;
 p->f64 = p->f14;
@@ -324,7 +324,7 @@ p->f78 = arg1;
 }
 p=next;
 }
-fn_800619A4(arg3);fn_80061B38(arg3);fn_800618D8();
+fn_800619A4(arg3);fn_80061B38(arg3);CollMeshHitsEnd();
 }
 return 1;
 }
@@ -379,8 +379,8 @@ s32 CollMeshBox(void) {
 
 s32 CollMeshLine(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  M2C_UNK IzVec_Add(void *,void *,void *);
- void fn_8006188C(void *);
- void fn_800618D8(void);
+ void CollMeshHitsBegin(void *);
+ void CollMeshHitsEnd(void);
  void fn_800619A4(void *);
  void fn_80061B38(void *);
  s32 HyColl_QuerySegment(s32,void *,void *,s32);
@@ -396,9 +396,9 @@ s32 CollMeshLine(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  IzVec_Add(&tmp1,arg1,(u8 *)&arg1->f10);
  copy1=tmp1;
  segment[1].x=copy1.x; segment[1].y=copy1.y; segment[1].z=copy1.z; segment[1].w=copy1.w;
- if(arg3) fn_8006188C(arg3);
+ if(arg3) CollMeshHitsBegin(arg3);
  if(!HyColl_QuerySegment(handle,arg0,segment,arg2)) {
- if(arg3) fn_800618D8();
+ if(arg3) CollMeshHitsEnd();
  return 0;
  }
  if(arg3) {
@@ -415,7 +415,7 @@ s32 CollMeshLine(S80062B5C *arg0, S80060C20 *arg1, s32 arg2, void *arg3) {
  p->f70=IzVecDistance(&segment[0],&segment[1])-p->f24;
  p->f78=arg1;
  }
- fn_800619A4(arg3); fn_80061B38(arg3); fn_800618D8();
+ fn_800619A4(arg3); fn_80061B38(arg3); CollMeshHitsEnd();
  }
  return 1;
 }

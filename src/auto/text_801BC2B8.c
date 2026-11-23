@@ -224,8 +224,8 @@ Ret801BC2B8 SlgUnit_OnMessage(S801A67E0 *arg0, s32 arg1) {
     void fn_801BD144(S801A67E0 *);
     void fn_801BD148(S801A67E0 *);
     void fn_801BD164(S801A67E0 *);
-    void SlgUnit_SaveTurnStartPos(void *);
-    void SlgUnit_RestoreTurnStartPos(void *);
+    void SlgUnit_SavePosition(void *);
+    void SlgUnit_RestoreSavedPosition(void *);
     void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
 
     switch ((u32) arg1) {
@@ -281,12 +281,12 @@ fn_801BD164(arg0);
         break;
     case 69:
 if (arg0->f8C->f4 != arg0 && (((s32)arg0->f54) & 2)) {
-            SlgUnit_SaveTurnStartPos(arg0);
+            SlgUnit_SavePosition(arg0);
         }
         break;
     case 70:
 if (arg0->f8C->f4 == ((void *)arg0) || (((s32)arg0->f54) & 2)) {
-            SlgUnit_RestoreTurnStartPos(arg0);
+            SlgUnit_RestoreSavedPosition(arg0);
         }
         break;
     default:
@@ -702,7 +702,7 @@ M2C_UNK SlgUnit_DeleteStatusGauge(void *arg0);
 
 M2C_UNK ScrReadFlag(void *,s32,s32);
 
-void SlgUnit_RestoreTurnStartPos(void *arg0);
+void SlgUnit_RestoreSavedPosition(void *arg0);
 
 void fn_801CBFB4(void *arg0);
 

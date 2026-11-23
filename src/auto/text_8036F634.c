@@ -226,12 +226,12 @@ s32 HyTexture_Load(s32 arg0, s32 arg1);
 
 const f32 lbl_80575760 = 0.0f;  /* the 4 bytes after it are the padding before the next file's 8-aligned .sdata2 */
 
-extern void HyBase_GetSubType();
-extern void HyBase_GetType();
+extern void HyBase_Slot1C();
+extern void HyBase_Slot18();
 extern void HyBase_Release();
 
 void *HyMorphMotion_vtbl[8] = {
     0, 0, &HyMorphMotion_dtor, &HyMorphMotion_Slot0C,
-    &HyMorphMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyMorphMotion_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };
 

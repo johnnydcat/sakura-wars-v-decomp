@@ -11,7 +11,7 @@ typedef struct S80175A60_f48 S80175A60_f48;
 #define S80175A60_f48_MEMBERS \
     u8 p0[0xB8]; \
     void *fB8; /* vtable &SlgCollision_vtbl[19] */
-struct S80175A60_f48 { S80175A60_f48_MEMBERS }; /* built by fn_80060BCC; the collision set fn_80061018 / fn_8006103C search */
+struct S80175A60_f48 { S80175A60_f48_MEMBERS }; /* built by CollQuery_ctor; the collision set fn_80061018 / fn_8006103C search */
 typedef struct S80175A60_f104 S80175A60_f104;
 #define S80175A60_f104_MEMBERS \
     u8 p0[0x4]; \

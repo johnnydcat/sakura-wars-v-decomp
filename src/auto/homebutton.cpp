@@ -108,7 +108,7 @@ extern "C" {
     s32 f2FCC; \
     u32 f2FD0;
 typedef struct S80017D64 { S80017D64_MEMBERS } S80017D64;
-/* S80018CE8: first parameter of fn_80018CE8, pointer type inferred from use (tinf): fn_80018DA0:arg1 */
+/* S80018CE8: first parameter of fn_80018CE8, pointer type inferred from use (tinf): GnkHbm_MovePointerByClassicDpad:arg1 */
 #define S80018CE8_MEMBERS \
     f32 f0; \
     f32 f4;
@@ -170,7 +170,7 @@ extern GnkPadClient *gGnkPads[4];
 
 void GnkVSyncInit(void) {
     M2C_UNK GnkPrintf(const void *, ...);
-    s32 HyCallback_Register(void (*)(void));
+    s32 HyCallback_RegisterRetrace(void (*)(void));
     void GnkVSyncCallback(void);
     extern const Str803B75C0 lbl_803B75C0;
     extern s32 lbl_8056FD60;
@@ -181,7 +181,7 @@ void GnkVSyncInit(void) {
     gGnkVSyncCount = 0;
     lbl_8056FD68 = 0;
     lbl_8056FD6C = 0;
-    lbl_8056FD60 = HyCallback_Register(GnkVSyncCallback);
+    lbl_8056FD60 = HyCallback_RegisterRetrace(GnkVSyncCallback);
     GnkPrintf(lbl_803B75C0.s0);
 }
 
@@ -403,7 +403,7 @@ void GnkHbm_Calc(S80017D64 *arg0) {
     s32 HBMCalc(void*); s32 HBMGetSelectBtnNum(void); s32 HBMIsReassignedControllers(void);
     u16 AXGetAuxAReturnVolume(void);u16 AXGetAuxBReturnVolume(void);u16 AXGetAuxCReturnVolume(void);
     void AXSetAuxAReturnVolume(u16);void AXSetAuxBReturnVolume(u16);void AXSetAuxCReturnVolume(u16);
-    void IzPadClient_SetDPD(void*,s32,s32);u32 fn_8037F9A0(void*);
+    void IzPadClient_SetDPD(void*,s32,s32);u32 IzPadClient_IsDPDEnabled(void*);
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -470,7 +470,7 @@ void GnkHbm_Calc(S80017D64 *arg0) {
                 GnkMsPauseVoice(0, 1);
                 GnkMsPauseVoice(1, 1);
                 GnkMsPauseAllSounds(1);
-                arg0->f2FD0 = fn_8037F9A0(gGnkPads[0]);
+                arg0->f2FD0 = IzPadClient_IsDPDEnabled(gGnkPads[0]);
                 arg0->f2F6C = 1;
             case 1:                                 /* switch 1 */
                 GnkHbm_Start(arg0);
@@ -726,7 +726,7 @@ typedef struct V_fn_80018B60_p1_i_0x10__f40 {
 void GnkHbm_ReadController(S80017D64 *arg0) {
     s32 WPADProbe(s32, s32 *);
     s32 KPADRead(s32, void *, s32);
-    s32 fn_80018DA0(s32, S80018CE8 *);
+    s32 GnkHbm_MovePointerByClassicDpad(s32, S80018CE8 *);
     s32 fn_80018CE8(S80018CE8 *, V_fn_80018B60_p1_i_0x10__f40 *, f32, f32);
     void VISetBlack(s32);
     void VIFlush(void);
@@ -765,7 +765,7 @@ void GnkHbm_ReadController(S80017D64 *arg0) {
         if ((u32) (status + 4) <= 2 || status == -7 || status == 0) {
             vV_fn_80018B60_p1_i_0x10->f40 = (V_fn_80018B60_p1_i_0x10__f40 *)(p2 + i * 0xB0);
             V_fn_80018B60_p2_i_0xB0 *vV_fn_80018B60_p2_i_0xB0 = (V_fn_80018B60_p2_i_0xB0 *)(p2 + i * 0xB0);
-            t = fn_80018DA0(vV_fn_80018B60_p2_i_0xB0->f60,
+            t = GnkHbm_MovePointerByClassicDpad(vV_fn_80018B60_p2_i_0xB0->f60,
                             (S80018CE8 *)(p3 + i * 0x10));
             t2 = fn_80018CE8((S80018CE8 *)(p3 + i * 0x10),
                              vV_fn_80018B60_p1_i_0x10->f40,
@@ -827,9 +827,9 @@ s32 fn_80018CE8(S80018CE8 *arg0, V_fn_80018B60_p1_i_0x10__f40 *arg1, f32 farg0, 
     return 1;
 }
 
-s32 fn_80018DA0(s32 arg0, S80018CE8 *arg1);
+s32 GnkHbm_MovePointerByClassicDpad(s32 arg0, S80018CE8 *arg1);
 
-s32 fn_80018DA0(s32 arg0,S80018CE8 *arg1) {
+s32 GnkHbm_MovePointerByClassicDpad(s32 arg0,S80018CE8 *arg1) {
  f32 GnkHbmClampStick(f32,f32);
  
  switch(arg0&0xC003) {

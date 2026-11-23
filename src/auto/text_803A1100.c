@@ -624,7 +624,7 @@ s32 IzDispBuf_GetCurrent(void) {
     return gIzDispBufCurrent;
 }
 
-void IzDispBuf_Flush(void) {
+void fn_803A1938(void) {
 
 }
 
@@ -814,11 +814,11 @@ void IzSwap16Vec4Array(T_fn_803A1E58_p_f4 *arg0, s32 arg1) {
     }
 }
 
-void HyModelData_SwapPrimRunData(void *arg0, s32 arg1) {
+void fn_803A1DDC(void *arg0, s32 arg1) {
 }
 
 void HyModelData_SwapPrimRuns(T_fn_803A1DE0_p *arg0, u32 arg1) {
-    void HyModelData_SwapPrimRunData(void *, s32);
+    void fn_803A1DDC(void *, s32);
     s16 spA;
     s16 sp8;
     T_fn_803A1DE0_p *p;
@@ -830,7 +830,7 @@ void HyModelData_SwapPrimRuns(T_fn_803A1DE0_p *arg0, u32 arg1) {
         p->f0 = __lhbrx(&spA, 0);
         sp8 = p->f2;
         p->f2 = __lhbrx(&sp8, 0);
-        HyModelData_SwapPrimRunData(p->f4, p->f0);
+        fn_803A1DDC(p->f4, p->f0);
         p++;
     }
 }

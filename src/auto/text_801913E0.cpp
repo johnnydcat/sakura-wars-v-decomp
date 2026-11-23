@@ -35,7 +35,7 @@ struct S801C19C8_f1A8 { S801C19C8_f1A8_MEMBERS };
 
 static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 M2C_UNK IzTask_Phase2Pre();
 
@@ -92,7 +92,7 @@ void *SlgUnitStateBeginTurn_ctor(SlgUnitStateBeginTurn *arg0) {
     arg0->f0 = 0x4E544742;
     obj = (R_fn_800A6B60 *)(ScrSystem_Get());
     obj->f18 = (s32) (obj->f18 | 0x0EF08000);
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 7, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 7, 0, -1);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x3F);
     return arg0;
 }

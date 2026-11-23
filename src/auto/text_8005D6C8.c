@@ -188,21 +188,21 @@ s32 AbkAction7_GetType(void) {
 }
 
 void AbkAction7_CalcEnter(s32 *arg0) {
-    M2C_UNK AbkAction7_LoadKey();
+    M2C_UNK AbkAction7_RandomizeParams();
     void AbkAction7_CalcWave(AbkAction7 *);
-    AbkAction7_LoadKey();
+    AbkAction7_RandomizeParams();
     AbkAction7_CalcWave((AbkAction7 *)arg0);
     *arg0 |= 0x10000000;
 }
 
 void AbkAction7_CalcUpdate(AbkAction7 *arg0, f32 farg0) {
     
-    M2C_UNK AbkAction7_LoadKey();
+    M2C_UNK AbkAction7_RandomizeParams();
     void AbkAction7_CalcWave(AbkAction7 *);
     u32 raw;
     if (arg0->f0 & 1) {
         raw = arg0->f2C->f40;
-        if ((s32)((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)) == 3 && 0.0f != farg0) AbkAction7_LoadKey(arg0);
+        if ((s32)((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)) == 3 && 0.0f != farg0) AbkAction7_RandomizeParams(arg0);
         AbkAction7_CalcWave((AbkAction7 *)((s32 *)arg0));
     }
     arg0->f0 |= 1;
@@ -248,9 +248,9 @@ void AbkAction7_DrawPost(AbkAction7 *arg0, void *arg1) {
     fn_800230DC(arg0, arg1, type, (void *)&arg0->f30, type2);
 }
 
-M2C_UNK AbkAction7_LoadKey(AbkAction7 *arg0);
+M2C_UNK AbkAction7_RandomizeParams(AbkAction7 *arg0);
 
-M2C_UNK AbkAction7_LoadKey(AbkAction7 *arg0) {
+M2C_UNK AbkAction7_RandomizeParams(AbkAction7 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
     s32 IzFtoU();
     f32 AbkAction7_RandRange(AbkAction7 *, s32, f32, f32);

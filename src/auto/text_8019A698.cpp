@@ -40,7 +40,7 @@ extern T_lbl_8056FFBC *gSlgWork;
 extern T_lbl_8056FF68 *gSlgFlag;
 extern void *gSlgMain;
 
-void SlgEnvCtrl_SetEnvParams(SlgEnvCtrl *, s32);
+void SlgEnvCtrl_SetEnvEnables(SlgEnvCtrl *, s32);
 
 M2C_UNK HyEnv_CommitAttr(void *);
 
@@ -158,10 +158,10 @@ void SlgEnvCtrl_Procedure(SlgEnvCtrl *arg0, s32 arg1) {
 
     switch (arg1) {
     case 4:
-        SlgEnvCtrl_SetEnvParams(arg0, 0);
+        SlgEnvCtrl_SetEnvEnables(arg0, 0);
         return;
     case 5:
-        SlgEnvCtrl_SetEnvParams(arg0, 1);
+        SlgEnvCtrl_SetEnvEnables(arg0, 1);
         return;
     case 0xB:
         temp = gSlgWork->f50;
@@ -175,13 +175,13 @@ void SlgEnvCtrl_Procedure(SlgEnvCtrl *arg0, s32 arg1) {
     }
 }
 
-void SlgEnvCtrl_SetEnvParams(SlgEnvCtrl *arg0, s32 arg1) {
+void SlgEnvCtrl_SetEnvEnables(SlgEnvCtrl *arg0, s32 arg1) {
     M2C_UNK GnkEnvSetEnable(s32, s32);
-    extern const s32 SlgEnvCtrlEnvParamTable[][4];
+    extern const s32 SlgEnvCtrlEnvEnableTable[][4];
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        GnkEnvSetEnable(i, SlgEnvCtrlEnvParamTable[arg1][i]);
+        GnkEnvSetEnable(i, SlgEnvCtrlEnvEnableTable[arg1][i]);
     }
 }
 

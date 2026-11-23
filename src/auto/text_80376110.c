@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/IzBase.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S803763C0: first parameter of IzAfsPartition_IsAlive */
+/* S803763C0: first parameter of IzAfsPartition_IsNotLoading */
 #define S803763C0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
@@ -17,7 +17,7 @@ typedef struct S803763C0 { S803763C0_MEMBERS } S803763C0;
     u8 f5; \
     u8 f6;
 typedef struct S80376478 { S80376478_MEMBERS } S80376478;
-/* IzAfsPartition: vtable IzAfsPartition_vtbl (auto/text_80376110.c); ctor/dtor IzAfsPartitionLoad, IzAfsPartition_dtor; alloc size 0x38; base IzBase */
+/* IzAfsPartition: vtable IzAfsPartition_vtbl (auto/text_80376110.c); ctor/dtor IzAfsPartition_ctor, IzAfsPartition_dtor; alloc size 0x38; base IzBase */
 #define Obj804393F8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct IzAfsPartition { Obj804393F8_MEMBERS } IzAfsPartition;
@@ -86,7 +86,7 @@ typedef struct StrPool_803D9F30 {
     char s4F[0x36];
     char pad85[0x3];
 } StrPool_803D9F30;
-void *IzAfsPartitionLoad(IzAfsPartition *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg3) {
+void *IzAfsPartition_ctor(IzAfsPartition *arg0, s32 arg1, s32 arg2, T_fn_80376110_arg3 *arg3) {
     extern const StrPool_803D9F30 lbl_803D9F30; extern void * IzAfsPartition_vtbl[];
     extern void *gIzAfsPartitionList;
     void *IzMalloc(s32, s32);
@@ -191,7 +191,7 @@ ADXF_LoadPartitionNw(arg0->f28,a,0,b);
 }
 #pragma optimization_level reset
 
-s32 IzAfsPartition_IsAlive(S803763C0 *arg0) {
+s32 IzAfsPartition_IsNotLoading(S803763C0 *arg0) {
     return !(arg0->f4 & 0x80000000);
 }
 

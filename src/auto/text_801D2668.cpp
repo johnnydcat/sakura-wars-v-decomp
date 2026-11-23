@@ -41,8 +41,8 @@ typedef struct Entry801D406C {
     u16 fC; \
     u16 fE;
 typedef struct T_AdvCameraPicture_SaveFilm_arg1 { T_AdvCameraPicture_SaveFilm_arg1_MEMBERS } T_AdvCameraPicture_SaveFilm_arg1;
-/* T_AdvCameraPicture_StateRender_ctx: object behind AdvCameraPicture_StateRender:ctx (inferred from its accesses, s51) */
-#define T_AdvCameraPicture_StateRender_ctx_MEMBERS \
+/* T_AdvCameraPicture_CmdCapture_ctx: object behind AdvCameraPicture_CmdCapture:ctx (inferred from its accesses, s51) */
+#define T_AdvCameraPicture_CmdCapture_ctx_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x8C]; \
@@ -53,22 +53,22 @@ typedef struct T_AdvCameraPicture_SaveFilm_arg1 { T_AdvCameraPicture_SaveFilm_ar
     f32 fA4; \
     u8 pA8[0x4]; \
     s32 fAC;
-typedef struct T_AdvCameraPicture_StateRender_ctx { T_AdvCameraPicture_StateRender_ctx_MEMBERS } T_AdvCameraPicture_StateRender_ctx;
-/* T_AdvCameraPicture_StateRender_str: object behind AdvCameraPicture_StateRender:str (inferred from its accesses, s51) */
-#define T_AdvCameraPicture_StateRender_str_MEMBERS \
+typedef struct T_AdvCameraPicture_CmdCapture_ctx { T_AdvCameraPicture_CmdCapture_ctx_MEMBERS } T_AdvCameraPicture_CmdCapture_ctx;
+/* T_AdvCameraPicture_CmdCapture_str: object behind AdvCameraPicture_CmdCapture:str (inferred from its accesses, s51) */
+#define T_AdvCameraPicture_CmdCapture_str_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
     AdvCameraPicture *f8; \
     u8 pC[0x4]; \
     s32 f10;
-typedef struct T_AdvCameraPicture_StateRender_str { T_AdvCameraPicture_StateRender_str_MEMBERS } T_AdvCameraPicture_StateRender_str;
+typedef struct T_AdvCameraPicture_CmdCapture_str { T_AdvCameraPicture_CmdCapture_str_MEMBERS } T_AdvCameraPicture_CmdCapture_str;
 /* S801D2AD8: first parameter of fn_801D2AD8 */
 #define S801D2AD8_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S801D2AD8 { S801D2AD8_MEMBERS } S801D2AD8;
-/* AdvCameraPicture: first parameter of AdvCameraPicture_BeginCapture, AdvCameraPicture_StateFilm, AdvCameraPicture_State4 */
-/* S801D3A10: first parameter of AdvCameraPicture_StateRender */
+/* AdvCameraPicture: first parameter of AdvCameraPicture_BeginCapture, AdvCameraPicture_CmdRestore, AdvCameraPicture_CmdMakeFilm */
+/* S801D3A10: first parameter of AdvCameraPicture_CmdCapture */
 typedef struct S801D3A10 {
     u8 p0[0x4];
     u32 f4;
@@ -88,8 +88,8 @@ typedef struct S801D3A10 {
 typedef struct HyBase HyBase;
 typedef struct T_AdvCameraPicture_LoadFilm_arg1 T_AdvCameraPicture_LoadFilm_arg1;
 typedef struct T_AdvCameraPicture_LoadFilm_table T_AdvCameraPicture_LoadFilm_table;
-typedef struct T_AdvCameraPicture_StateFilm_obj T_AdvCameraPicture_StateFilm_obj;
-typedef struct T_AdvCameraPicture_StateRender_rect T_AdvCameraPicture_StateRender_rect;
+typedef struct T_AdvCameraPicture_CmdRestore_obj T_AdvCameraPicture_CmdRestore_obj;
+typedef struct T_AdvCameraPicture_CmdCapture_rect T_AdvCameraPicture_CmdCapture_rect;
 #define T_AdvCameraPicture_LoadFilm_arg1_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -100,12 +100,12 @@ struct T_AdvCameraPicture_LoadFilm_arg1 { T_AdvCameraPicture_LoadFilm_arg1_MEMBE
     s32 f4; \
     u8 f8[1];
 struct T_AdvCameraPicture_LoadFilm_table { T_AdvCameraPicture_LoadFilm_table_MEMBERS };
-#define T_AdvCameraPicture_StateRender_rect_MEMBERS \
+#define T_AdvCameraPicture_CmdCapture_rect_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC;
-struct T_AdvCameraPicture_StateRender_rect { T_AdvCameraPicture_StateRender_rect_MEMBERS };
+struct T_AdvCameraPicture_CmdCapture_rect { T_AdvCameraPicture_CmdCapture_rect_MEMBERS };
 extern const char lbl_80573AA0[6] = "start";  /* 0x80573AA0 */
 extern const char lbl_80573AA8[5] = "stop";  /* 0x80573AA8 */
 extern const char lbl_80573AB0[8] = "capture";  /* 0x80573AB0 */
@@ -127,12 +127,12 @@ v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=width;v[3].v=t1;v[3].color=color;
 
 void MrsUnit_PostCommand1(void *,s32,s32 *);
 typedef union ScriptWord { u64 v; struct { u32 hi, lo; } i; struct { u32 hi; f32 lo; } f; } ScriptWord;
-typedef struct T_AdvCameraPicture_StateFilm_obj {
+typedef struct T_AdvCameraPicture_CmdRestore_obj {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x80];
     ScriptWord f88;
-} T_AdvCameraPicture_StateFilm_obj;
+} T_AdvCameraPicture_CmdRestore_obj;
 
 #define BSWAP32(x) ((((x) >> 24) & 0xFF) | (((x) >> 8) & 0xFF00) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 
@@ -331,7 +331,7 @@ void fn_801D2AD8(S801D2AD8 *arg0, s32 arg1, f32 farg0) {
     }
 }
 void fn_801D2BC0(S801D3A10 *arg0, const f32 *arg1, u32 arg2) {
-void HyDrawTexPoly(Vert *, s32, s32);
+void HyDrawTexStripProj(Vert *, s32, s32);
 void HyEnv_SetDrawTextureIndexed(s32,s32,s32);
 extern s32 gHyCurrentEnv;
 Vert v[4]; s32 tex;
@@ -344,15 +344,15 @@ v[0].x=x0; v[0].y=y0; v[0].z=z; v[0].u=z; v[0].v=z; v[0].color=-1;
 v[1].x=x0; v[1].y=y1; v[1].z=z; v[1].u=z; v[1].v=t; v[1].color=-1;
 v[2].x=x1; v[2].y=y0; v[2].z=z; v[2].u=u; v[2].v=z; v[2].color=-1;
 v[3].x=x1; v[3].y=y1; v[3].z=z; v[3].u=u; v[3].v=t; v[3].color=-1;
-HyDrawTexPoly(v,4,1);
+HyDrawTexStripProj(v,4,1);
 }}
 
 void fn_801D2CA8(void *arg0,void * __restrict arg1,f32 width,f32 height,f32 spread) {
-void HyDrawTexPoly(Vert*,s32,s32);
-u32 __cvt_fp2unsigned(f32);void HyDrawTexPolysEx(Vert*,s32,s32,s32);
+void HyDrawTexStripProj(Vert*,s32,s32);
+u32 __cvt_fp2unsigned(f32);void HyDrawTexStripProjEx(Vert*,s32,s32,s32);
 void HyEnv_PushAttr(s32);void HyEnv_CommitAttr(s32);void HyEnv_PopAttr(s32);
 extern s32 gHyCurrentEnv;
-Vert vertices[64];Vert *v=vertices;S80362BB0 *mgr;u8 *state;s32 count,x,y; T_AdvCameraPicture_StateRender_rect *obj1 = (T_AdvCameraPicture_StateRender_rect *)arg1;
+Vert vertices[64];Vert *v=vertices;S80362BB0 *mgr;u8 *state;s32 count,x,y; T_AdvCameraPicture_CmdCapture_rect *obj1 = (T_AdvCameraPicture_CmdCapture_rect *)arg1;
 HyEnv_PushAttr(gHyCurrentEnv);mgr=(S80362BB0 *)gHyCurrentEnv;HyEnv_CommitAttr((s32)mgr);
 state=(u8 *)mgr->f120;state[0x4d]=(state[0x4d]&0xc7)|0x18;
 if(0.0f!=spread){
@@ -365,7 +365,7 @@ SetQuadVertices(v,(const f32*)arg1,u,t,u+width,height,__cvt_fp2unsigned(255.0f/(
 v+=4;
 }
 }
-HyDrawTexPolysEx(vertices,64,4,1);
+HyDrawTexStripProjEx(vertices,64,4,1);
 }else{
 f32 u,t,x0,y0,y1,x1,z;
 y0=obj1->f4; x0=obj1->f0; y1=obj1->fC; t=height; x1=obj1->f8; u=width; z=0.0f;
@@ -373,7 +373,7 @@ v[0].x=x0;v[0].y=y0;v[0].z=z;v[0].u=0.0f;v[0].v=0.0f;v[0].color=-1;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=0.0f;v[1].v=t;v[1].color=-1;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u;v[2].v=0.0f;v[2].color=-1;
 v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=u;v[3].v=t;v[3].color=-1;
-HyDrawTexPoly(v,4,1);
+HyDrawTexStripProj(v,4,1);
 }
 HyEnv_PopAttr(gHyCurrentEnv);
 }
@@ -566,7 +566,7 @@ s32 AdvCameraPicture_CalcFilmSize(void *arg0, s32 arg1) {
     return total + ((count + 0xF) & ~0xF) + 0x10;
 }
 
-void AdvCameraPicture_State0(void *arg0) {
+void AdvCameraPicture_CmdStart(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -574,7 +574,7 @@ void AdvCameraPicture_State0(void *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvCameraPicture_State1(AdvCameraPicture *arg0) {
+void AdvCameraPicture_CmdStop(AdvCameraPicture *arg0) {
     void AdvCameraPicture_Release(AdvCameraPicture *);
     void AdvCameraPicture_Init(AdvCameraPicture *);
     void MrsUnit_SetResult(void *, s32 *);
@@ -587,7 +587,7 @@ void AdvCameraPicture_State1(AdvCameraPicture *arg0) {
 }
 
 #pragma push
-void AdvCameraPicture_StateFilm(AdvCameraPicture *arg0) {
+void AdvCameraPicture_CmdRestore(AdvCameraPicture *arg0) {
     void *MrsGetUnit(s32);
     void MrsUnit_SetResult(void *,s32 *);
     void MrsUnit_PostCommand1(void *,s32,s32 *);
@@ -599,9 +599,9 @@ void AdvCameraPicture_StateFilm(AdvCameraPicture *arg0) {
     ScriptWord src1,x1,y1,src2,x2,t1,t2,t3,t4,copy;
     s32 error,idparam; f32 value; s32 zero,done; s32 param;
     s32 id;
-    T_AdvCameraPicture_StateFilm_obj *obj;
+    T_AdvCameraPicture_CmdRestore_obj *obj;
     id=arg0->f38;
-    obj=(T_AdvCameraPicture_StateFilm_obj *)MrsGetUnit(0x105);
+    obj=(T_AdvCameraPicture_CmdRestore_obj *)MrsGetUnit(0x105);
     switch(arg0->f58) {
     case 0:
         if(!(arg0->f4&0x8000)) AdvCameraPicture_BeginCapture(arg0);
@@ -634,7 +634,7 @@ void AdvCameraPicture_StateFilm(AdvCameraPicture *arg0) {
         AdvCameraPicture_EndCapture(arg0); done=0; MrsUnit_SetResult(arg0,&done); break;
     }
 }
-void AdvCameraPicture_State4(AdvCameraPicture *arg0) {
+void AdvCameraPicture_CmdMakeFilm(AdvCameraPicture *arg0) {
  void *MrsGetUnit(s32);
  void MrsUnit_SetResult(void *,s32 *);
  void MrsUnit_InsertCommand1(void *,s32,s32 *);
@@ -662,7 +662,7 @@ void AdvCameraPicture_State4(AdvCameraPicture *arg0) {
  }
 }
 
-void AdvCameraPicture_StateRender(S801D3A10 *arg0) {
+void AdvCameraPicture_CmdCapture(S801D3A10 *arg0) {
     volatile S801D3A10 *va = arg0;
     void *MrsGetUnit(s32);
     void MrsUnit_SetResult(void *, s32 *);
@@ -686,28 +686,28 @@ void AdvCameraPicture_StateRender(S801D3A10 *arg0) {
     void OSSleepTicks(s64);
     void fn_801D2CA8(void *, void *, f32, f32, f32);
     s32 strlen(const char *);
-    extern u8 MrsDebugGammaRoot_vtbl[];
+    extern u8 lbl_803E7A88[];
     extern s32 gHyCurrentEnv;
     s32 *data[68];
     f32 rect[4];
-    struct { T_AdvCameraPicture_StateRender_str *str; f32 value; s32 type; } arg;
+    struct { T_AdvCameraPicture_CmdCapture_str *str; f32 value; s32 type; } arg;
     Obj803DFE00V *sp10;
     s32 spC;
     s32 sp8;
     IzHslElement *obj;
-    T_AdvCameraPicture_StateRender_ctx *ctx;
+    T_AdvCameraPicture_CmdCapture_ctx *ctx;
     ScriptMgr *mgr;
     s32 idx;
     Obj803DFE00V *r;
     s32 flag;
     f32 scale;
-    T_AdvCameraPicture_StateRender_str *str;
+    T_AdvCameraPicture_CmdCapture_str *str;
     const char *text;
     S80362BB0 *m;
     Obj803DFE00V *zero;
     f32 w, h;
 
-    ctx = (T_AdvCameraPicture_StateRender_ctx *)MrsGetUnit(0x11C);
+    ctx = (T_AdvCameraPicture_CmdCapture_ctx *)MrsGetUnit(0x11C);
     mgr = (ScriptMgr *)MrsGetUnit(0x105);
     idx = arg0->f38;
     scale = arg0->f3C;
@@ -739,9 +739,9 @@ void AdvCameraPicture_StateRender(S801D3A10 *arg0) {
             obj = (IzHslElement *)GnkNew(0x30);
             if (obj != NULL) {
                 IzHslElement_ctorRoot(obj);
-                *(u8 **)obj = MrsDebugGammaRoot_vtbl;
+                *(u8 **)obj = lbl_803E7A88;
             }
-            str = (T_AdvCameraPicture_StateRender_str *)IzHslElement_AddChild(obj);
+            str = (T_AdvCameraPicture_CmdCapture_str *)IzHslElement_AddChild(obj);
             str->f4 = 1;
             str->f10 = 2;
             text = lbl_803C4F40.s71;
@@ -762,7 +762,7 @@ void AdvCameraPicture_StateRender(S801D3A10 *arg0) {
             } else {
                 str->f8 = (AdvCameraPicture *)NULL;
             }
-            arg.str = (T_AdvCameraPicture_StateRender_str *)NULL;
+            arg.str = (T_AdvCameraPicture_CmdCapture_str *)NULL;
             arg.value = scale;
             arg.type = 1;
             IzHslElement_SetAttr(str, lbl_803C4F40.s85, &arg);
@@ -888,11 +888,11 @@ M2C_UNK AdvCameraPicture_vtbl[19] = {
     (M2C_UNK)IzTask_CanDelete, (M2C_UNK)IzTask_Slot30, (M2C_UNK)IzTask_Kill, (M2C_UNK)MrsUnit_SaveHsl, (M2C_UNK)MrsUnit_PrintStatus,
     0, 0, 0,
 };
-static Ptmf801D406C_data lbl_8040773C = { 0, -1, (u32)AdvCameraPicture_State0 };
-static Ptmf801D406C_data lbl_80407748 = { 0, -1, (u32)AdvCameraPicture_State1 };
-static Ptmf801D406C_data lbl_80407754 = { 0, -1, (u32)AdvCameraPicture_StateRender };
-static Ptmf801D406C_data lbl_80407760 = { 0, -1, (u32)AdvCameraPicture_StateFilm };
-static Ptmf801D406C_data lbl_8040776C = { 0, -1, (u32)AdvCameraPicture_State4 };
+static Ptmf801D406C_data lbl_8040773C = { 0, -1, (u32)AdvCameraPicture_CmdStart };
+static Ptmf801D406C_data lbl_80407748 = { 0, -1, (u32)AdvCameraPicture_CmdStop };
+static Ptmf801D406C_data lbl_80407754 = { 0, -1, (u32)AdvCameraPicture_CmdCapture };
+static Ptmf801D406C_data lbl_80407760 = { 0, -1, (u32)AdvCameraPicture_CmdRestore };
+static Ptmf801D406C_data lbl_8040776C = { 0, -1, (u32)AdvCameraPicture_CmdMakeFilm };
 extern const Ptmf801D406C lbl_803C9750; /* __ptmf_null */
 
 void AdvCameraPicture_SInit(void) {

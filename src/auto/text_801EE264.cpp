@@ -4,7 +4,7 @@
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S801EE7A8: first parameter of AmvEvent_SetupLobbyPuppets, AmvEvent_GetLobbyShopFlags, AmvEventGetCon, AmvEvent_GetEventCount, AmvEvent_SetEventCounts */
+/* S801EE7A8: first parameter of AmvEvent_SetupEventPuppets, AmvEvent_GetLobbyShopFlags, AmvEventGetCon, AmvEvent_GetEventCount, AmvEvent_SetEventCounts */
 #define S801EE7A8_MEMBERS \
     u8 p0[0x34]; \
     s32 f34; \
@@ -167,12 +167,12 @@ void *lbl_80408988[22] = {
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
-typedef struct V_AmvEvent_Phase2Pre_GnkGetArgv {
+typedef struct V_AmvEvent_Phase2Pre_fn_800119B4 {
     u8 p0[0xC];
     s32 fC;
-} V_AmvEvent_Phase2Pre_GnkGetArgv;
+} V_AmvEvent_Phase2Pre_fn_800119B4;
 void AmvEvent_Phase2Pre(AmvEvent *arg0) {
- s32 fn_801E61B4(s32); s32 AmvControl_IsReady(s32); V_AmvEvent_Phase2Pre_GnkGetArgv *GnkGetArgv(void);
+ s32 fn_801E61B4(s32); s32 AmvConductor_IsReady(s32); V_AmvEvent_Phase2Pre_fn_800119B4 *GnkGetArgv(void);
  void strncpy(void*,s32,s32); void strcat(void*,void*);
  s32 strlen(const char*); s32 fn_8000D848(void*,s32); s32 fn_8000D860(s32);
  void fn_8000D858(s32,s32,s32); void fn_8000D850(s32);
@@ -240,7 +240,7 @@ void AmvEvent_Phase2Pre(AmvEvent *arg0) {
  if(!p) goto error;
  for(i=0;i<(s32)AmvEventGetEvent((s32)arg0);i++) (arg0)->f40_1[i]=0;
  {u32 flags=arg0->f4;arg0->f50=2;arg0->f4=flags|0x20000000;}break;
- case 2: if(AmvControl_IsReady(arg0->f34)) arg0->f50=3;break;
+ case 2: if(AmvConductor_IsReady(arg0->f34)) arg0->f50=3;break;
  }
  return;
  error:arg0->f50=-1;GnkTagErrorf(arg0,lbl_803C6B18.s57);
@@ -619,7 +619,7 @@ t2.v=IzHslNode_GetAttr(&x.v,lbl_803C6B18.s96);
 arg0->f40_1[t2.i.lo]++;
 }
 
-void AmvEvent_SetupLobbyPuppets(S801EE7A8 *arg0, s32 arg1, s32 arg2) {
+void AmvEvent_SetupEventPuppets(S801EE7A8 *arg0, s32 arg1, s32 arg2) {
 M2C_UNK IzHslNode_Init(void *);
 u64 IzHslNode_GetChild(s32,s32);
 u64 IzHslNode_GetAttr(u64 *,void *);
@@ -627,7 +627,7 @@ s32 IzHslNode_GetChildCount(u64 *);
 u64 AmvEventGetArea(s32, s32);
 u32 AmvEventGetCon(S801EE7A8 *, Word *);
 s32 AmvMakePlaceID(s32, s32, s32);
-M2C_UNK AmvControl_SetLobbyPuppet(s32, s32, s32);
+M2C_UNK AmvConductor_SetEventPuppet(s32, s32, s32);
 extern StrPool_803C6B18 lbl_803C6B18;
 Word list, group, item, best;
 Word t1,t2,t3,t4,t5,t6,copy,t7,t8,t9,t10;
@@ -676,7 +676,7 @@ if(go){
 t9.v=IzHslNode_GetAttr(&group.v,lbl_803C6B18.s7E);
 id=AmvMakePlaceID((s32)arg0,arg1,t9.i.lo);
 t10.v=IzHslNode_GetAttr(&best.v,lbl_803C6B18.s139);
-AmvControl_SetLobbyPuppet(arg0->f34,t10.i.lo,id);
+AmvConductor_SetEventPuppet(arg0->f34,t10.i.lo,id);
 }
 }
 }

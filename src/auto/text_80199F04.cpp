@@ -33,7 +33,7 @@ typedef struct T_lbl_8056FFBC_2_f50 { u8 p0[0x220]; struct { s16 f0; u8 p2[0xE];
     T_lbl_8056FFBC_2_f50 *f50;
 struct T_lbl_8056FFBC_2 { T_lbl_8056FFBC_2_MEMBERS };
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC_2 *gSlgWork;
 
@@ -48,11 +48,11 @@ M2C_UNK SlgUnitStateBase_Phase4Pre();
 void fn_801C02F0(void *,s32);
 s32 fn_801C0B18(const void *);
 void SlgUnit_Vibrate(void *,s32);
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyPendingDeltas(Obj80406E20V *);
 
 M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
@@ -109,9 +109,9 @@ void *SlgUnitStateYell_ctor(SlgUnitStateYell *arg0, s32 arg1, s32 arg2, s32 arg3
     actor = (SlgUnit *)arg0->f4C;
     t = fn_801A64EC(actor, 2);
     actor->f3DC += (f32) (actor->f76 + GnuValue_GetInt((void *) t));
-    SlgUnit_ApplyDamage((Obj80406E20V *) arg0->f4C);
+    SlgUnit_ApplyPendingDeltas((Obj80406E20V *) arg0->f4C);
     SlgUnitStatusGauge_Start((void *)arg0->f4C->f464);
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x15, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x15, 0, -1);
     p = (SlgUnit *)arg0->f4C;
     p->fA4 |= 2;
     fn_801C02F0(arg0->f4C, 5);
@@ -139,7 +139,7 @@ void *SlgUnitStateYell_ctor(SlgUnitStateYell *arg0, s32 arg1, s32 arg2, s32 arg3
     if (!(arg0->f48 & 0x101)) {
         SlgUnit_Vibrate(arg0->f4C, 4);
     }
-    SlgUnit_SaveTurnStartPos(arg0->f4C);
+    SlgUnit_SavePosition(arg0->f4C);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x21);
     return arg0;
 }

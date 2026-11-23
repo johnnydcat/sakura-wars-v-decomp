@@ -96,7 +96,7 @@ static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 void SlgUnit_RestartAbk(void *, s32);
 
@@ -209,7 +209,7 @@ s32 fn_801CB5FC(S801B447C *actor,s32 id,void *pointArg,s32 outPosArg,s32 outDirA
 
 void fn_801CBC9C(S801CBC9C *arg0, const void *arg1);
 
-void SlgUnit_RestoreTurnStartPos(S801A67E0 *arg0);
+void SlgUnit_RestoreSavedPosition(S801A67E0 *arg0);
 
 #pragma opt_common_subs reset
 

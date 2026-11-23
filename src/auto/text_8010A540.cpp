@@ -399,7 +399,7 @@ s32 fn_8010ADE0(SlgUnitTn1TeStateAtkNormal *arg0) {
     return result;
 }
 
-void SlgUnitTn1TeStateAtkNormal_Hit(SlgUnitTn1TeStateAtkNormal *arg0) {
+void SlgUnitTn1TeStateAtkNormal_Slot58(SlgUnitTn1TeStateAtkNormal *arg0) {
 extern T_lbl_8056FF88 *gSlgMain;
 extern const f32 lbl_80572720;
 extern const f32 lbl_80572724;
@@ -556,7 +556,7 @@ M2C_UNK HyObject_SetF44(s32, s32);
 
 M2C_UNK IzMtx_Concat(void *a, void *b, void *c);
 
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 
 /* data (moved from auto_data/data_803FB6F0.c) */
 extern void IzTask_Phase1Post();
@@ -579,31 +579,31 @@ extern void IzTask_Phase4Pre();
 extern void SlgUnit_Phase4Post();
 extern void SlgUnit_OnMessage();
 extern void SlgUnit_Draw();
-extern void fn_801BF250();
-extern void fn_801BFB38();
-extern void fn_801C03C4();
-extern void fn_801B9138();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
-extern void fn_801A7E28();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
+extern void SlgUnit_Slot6C();
+extern void SlgUnit_Slot70();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
+extern void SlgUnit_SlotB4();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
 extern void SlgUnit_EnableCollision();
 extern void SlgUnit_DisableCollision();
-extern void fn_801C0258();
+extern void SlgUnit_SlotD0();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 void *SlgUnitTn1TeStateAtkNormal_vtbl[24] = {
@@ -612,7 +612,7 @@ void *SlgUnitTn1TeStateAtkNormal_vtbl[24] = {
     &IzTask_Phase3Post, &SlgUnitStateAtkNormal_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitTn1TeStateAtkNormal_Kill, 0, 0,
     &SlgUnitTn1TeStateAtkNormal_dtorThunk, &SlgMsgNode_BroadcastMessage, &SlgUnitTn1TeStateAtkNormal_OnMessageThunk, &SlgUnitStateAtkNormal_Slot4C,
-    &SlgUnitStateBase_CanChangeState, &SlgUnitStateAtkNormal_BeginStep, &SlgUnitTn1TeStateAtkNormal_Hit, &SlgUnitTn1TeStateAtkNormal_OnMessage
+    &SlgUnitStateBase_CanChangeState, &SlgUnitStateAtkNormal_BeginStep, &SlgUnitTn1TeStateAtkNormal_Slot58, &SlgUnitTn1TeStateAtkNormal_OnMessage
 };
 void *SlgUnitTn1Te_vtbl[58] = {
     0, 0, &SlgUnitTn1Te_dtor, &SlgUnit_Phase1Pre,
@@ -621,14 +621,14 @@ void *SlgUnitTn1Te_vtbl[58] = {
     &IzTask_Slot30, &SlgUnitTn1Te_Kill, 0, 0,
     &SlgUnitTn1Te_dtorThunk, &SlgUnitTn1Te_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
     &SlgUnitTn1Te_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnitTn1Te_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };
 

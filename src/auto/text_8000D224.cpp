@@ -5,7 +5,7 @@
 #include "cls/IzBase.h"
 #include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
-#include "cls/GnkBatchManager.h"
+#include "cls/GnkBatchThread.h"
 #include "cls/GnkBatch.h"
 #include "cls/SysTaskBase.h"
 #include "cls/IzLockable.h"
@@ -87,7 +87,7 @@ typedef struct GnkBatchQueue { Obj803DF4C4_MEMBERS } GnkBatchQueue;
 
 extern s32 gAbkWorkHeap;
 
-extern void *lbl_8056FC40;
+extern void *gSysSoundGroupLoaderActive;
 extern u8 lbl_8043A210[4096];
 
 void *memset(void *, int, unsigned long);
@@ -142,9 +142,9 @@ void SysSoundGroupLoader_Phase2Pre(Unk8000D224 *arg0);
 void *IzBase_dtor(IzBase *arg0, s32 arg1);
 M2C_UNK GnkBatch_dtor(GnkBatch *arg0, s32 arg1);
 void *GnkBatchQueue_dtor(GnkBatchQueue *arg0, s32 arg1);
-void *GnkBatchManager_dtor(void *arg0, s32 arg1);
+void *GnkBatchThread_dtor(void *arg0, s32 arg1);
 void IzThread_Slot20(void);
-void GnkBatchManager_Run(GnkBatchManager *arg0);
+void GnkBatchThread_Run(GnkBatchThread *arg0);
 void *GnkBatchEncrypt_dtor(void *arg0, s32 arg1);
 void GnkBatchEncrypt_Run(GnkBatchEncrypt *arg0);
 void *GnkBatchDecrypt_dtor(void *arg0, s32 arg1);
@@ -196,7 +196,7 @@ extern char lbl_803DDF3C[11];
 extern char lbl_803DDF48[11];
 extern char lbl_803DDF54[11];
 extern char lbl_803DDF60[11];
-extern char *lbl_803DDF6C[29];
+extern char *SysSeBankNames[29];
 extern void *SysSoundManager_vtbl[14];
 extern char lbl_803DE018[0x30];
 void *SysSoundGroupLoader_vtbl[14] = {
@@ -577,7 +577,7 @@ struct Pool_lbl_803DF3B0 lbl_803DF3B0 = {
     "itinenmotanai\0\0"
 };
 extern u8 lbl_803DF418[0x88];
-extern void *GnkBatchManager_vtbl[9];
+extern void *GnkBatchThread_vtbl[9];
 extern void *GnkBatchQueue_vtbl[3];
 extern void *GnkBatch_vtbl[4];
 extern void *IzBase_vtbl[4];
@@ -685,7 +685,7 @@ s32 SysSoundIsReady(void);
 
 void SysRequestAdvSE(s32 arg0, s32 arg1, s32 arg2);
 
-void SysSoundRequest(s32 arg0);
+void SysRequestSeBank(s32 arg0);
 
 void SysSoundManager_Create(s32 arg0);
 
@@ -695,7 +695,7 @@ s32 fn_8000CE9C(void);
 
 M2C_UNK SysSoundManager_RequestAdvSE(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void SysSoundManager_Request(s32 arg0, s32 arg1);
+void SysSoundManager_RequestSeBank(s32 arg0, s32 arg1);
 
 void *SysSoundGroupLoader_ctor(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkTask_ctor2(void *);
@@ -735,7 +735,7 @@ void DVDCancelAll();
 s32 OSSetIdleFunction(s32,s32,s32,s32);
 void OSReport(const char *,...);
 void *SysSoundGroupLoader_dtor(SysSoundGroupLoader *arg0,s32 arg1) {
-extern void *lbl_8056FC40;
+extern void *gSysSoundGroupLoaderActive;
 DelObjC *child;
 if(arg0 != NULL) {
 arg0->f10=(u8 *)SysSoundGroupLoader_vtbl;
@@ -748,14 +748,14 @@ if(arg0->f38==0 && arg0->f4C!=0) {
 GnkBufferHeapFree(arg0->f4C);
 arg0->f4C=0;
 }
-if(lbl_8056FC40==arg0) {
+if(gSysSoundGroupLoaderActive==arg0) {
 if(arg0->f34==2) {
 if(OSGetIdleThread()!=0) { DVDCancelAll(); OSSetIdleFunction(0,0,0,0); }
 GnkMsLoadGroup(arg0->f58,0);
 OSReport(lbl_803DE080.s0,arg0->f58);
 arg0->f34=5;
 }
-lbl_8056FC40=NULL;
+gSysSoundGroupLoaderActive=NULL;
 }
 GnkTask_dtor(arg0,0);
 if(arg1>0) GnkTask_Delete(arg0);
@@ -768,8 +768,8 @@ void SysSoundGroupLoader_Phase2Pre(Unk8000D224 *arg0) {
     void SysSoundGroupLoader_IdleLoad(S8000D544 *);
     switch ((u32)arg0->unk34) {
     case 0:
-        if (lbl_8056FC40 == 0) {
-            lbl_8056FC40 = arg0;
+        if (gSysSoundGroupLoaderActive == 0) {
+            gSysSoundGroupLoaderActive = arg0;
             if (OSGetIdleThread() != 0) OSSetIdleFunction(0, 0, 0, 0);
             arg0->unk64 = OSSetIdleFunction((s32)SysSoundGroupLoader_IdleLoad, (s32)&arg0->unk58, (s32)(lbl_8043A210 + sizeof(lbl_8043A210)), sizeof(lbl_8043A210));
             arg0->unk34 = 2;
@@ -780,14 +780,14 @@ void SysSoundGroupLoader_Phase2Pre(Unk8000D224 *arg0) {
             if (self->f60 != 0) {
                 OSReport(lbl_803DE080.s2E, arg0->unk58.unk0);
                 arg0->unk34 = 5;
-                lbl_8056FC40 = 0;
+                gSysSoundGroupLoaderActive = 0;
                 arg0->unk64 = 0;
                 arg0->unk4 &= 0x7FFFFFFF;
                 return;
             }
             OSReport(lbl_803DE080.s4B, arg0->unk58.unk0);
             arg0->unk34 = 5;
-            lbl_8056FC40 = 0;
+            gSysSoundGroupLoaderActive = 0;
             arg0->unk64 = 0;
             arg0->unk4 &= 0x7FFFFFFF;
         }
@@ -946,15 +946,15 @@ void * GnkBatchQueue_ctor(GnkBatchQueue *arg0);
 
 void * GnkBatchQueue_dtor(GnkBatchQueue *arg0, s32 arg1);
 
-M2C_UNK GnkBatchManager_ctor(s32 arg0, s32 arg1, s32 arg2);
+M2C_UNK GnkBatchQueue_Init(s32 arg0, s32 arg1, s32 arg2);
 
-void * GnkBatchManager_dtor(void *arg0, s32 arg1);
+void * GnkBatchThread_dtor(void *arg0, s32 arg1);
 
 void GnkBatchQueue_Update(GnkBatch *arg0);
 
 void GnkBatchQueue_Push(s32 arg0, void *arg1);
 
-void GnkBatchManager_ctor2(s32 arg0, void *arg1);
+void GnkBatchQueue_Cancel(s32 arg0, void *arg1);
 
 void GnkBatchInit(s32 arg0, s32 arg1);
 
@@ -966,13 +966,13 @@ M2C_UNK GnkDecrypt(u8 arg0, s32 arg1, s32 arg2);
 
 void GnkDecryptChunk(u8 arg0, void *arg1);
 
-void * GnkBatchEncrypt_Create(void *arg0, s8 arg1, s32 arg2, s32 arg3);
+void * GnkBatchEncrypt_ctor(void *arg0, s8 arg1, s32 arg2, s32 arg3);
 
 void * GnkBatchEncrypt_dtor(void *arg0, s32 arg1);
 
 void GnkBatchEncrypt_Run(GnkBatchEncrypt *arg0);
 
-void * GnkBatchDecrypt_Create(void *arg0, s8 arg1, s32 arg2, s32 arg3);
+void * GnkBatchDecrypt_ctor(void *arg0, s8 arg1, s32 arg2, s32 arg3);
 
 void * GnkBatchDecrypt_dtor(void *arg0, s32 arg1);
 
@@ -1034,6 +1034,6 @@ extern const u32 lbl_803B3948[30];
 extern const u8 lbl_803B3A98[40];
 
 /* .sbss of this file */
-void *lbl_8056FC40 = 0;
+void *gSysSoundGroupLoaderActive = 0;
 
 } /* extern "C" */

@@ -147,8 +147,8 @@ const char lbl_803D9C9C[21] = "Bad Texture Surface.";
 const char lbl_803D9CB8[24] = "Texture capture failed.";
 const char lbl_803D9CD0[26] = "Not implemented function.";
 
-extern void HyBase_GetSubType();
-extern void HyBase_GetType();
+extern void HyBase_Slot1C();
+extern void HyBase_Slot18();
 extern void HyBase_Release();
 void * HyLightMotion_dtor(HyLightMotion *arg0, s32 arg1);
 void HyLightMotion_Slot0C(void);
@@ -156,7 +156,7 @@ void HyLightMotion_Slot10(void);
 void * HyMatrixStack_dtor(HyMatrixStack *arg0, s32 arg1);
 void *HyLightMotion_vtbl[8] = {
     0, 0, &HyLightMotion_dtor, &HyLightMotion_Slot0C,
-    &HyLightMotion_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyLightMotion_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };
 void *HyMatrixStack_vtbl[4] = {
     0, 0, &HyMatrixStack_dtor, 0
@@ -509,7 +509,7 @@ static inline void clearHashBuckets(s32 *table) {
 void HyError_InitSystem(void) {
     extern s32 gHyErrorBuckets[32];
     extern s32 HyErrorMessages[];
-    extern s32 gHyErrorLevel;
+    extern s32 lbl_805709E0;
     s32 i;
     s32 idx;
 
@@ -519,7 +519,7 @@ void HyError_InitSystem(void) {
         HyErrorMessages[i * 3 + 2] = gHyErrorBuckets[idx];
         gHyErrorBuckets[idx] = (s32) &HyErrorMessages[i * 3];
     }
-    gHyErrorLevel = 3;
+    lbl_805709E0 = 3;
 }
 
 void HyError_ExitSystem(void) {
@@ -559,6 +559,6 @@ M2C_UNK IzHeap_Free(s32 arg0, s32 arg1, s32 arg2);
 #pragma force_active on
 const f32 lbl_805756E8 = 0.0f;  /* 0x805756E8 */
 
-s32 gHyErrorLevel = 0;  /* 0x805709E0 */
+s32 lbl_805709E0 = 0;  /* 0x805709E0 */
 
 s32 gHyErrorBuckets[32] = {0};  /* 0x8050D200 */

@@ -137,7 +137,7 @@ void *MrsScript_dtor(MrsScript *arg0, s32 arg1) {
 }
 
 s32 ScrSystem_Get(void);
-void ScrSystem_DeleteHandle(s32, s32);
+void ScrSystem_DeleteProcess(s32, s32);
 void ScrSystem_ReleaseBinary(s32, s32);
 void MrsScript_Release(MrsScript *arg0) {
     Obj80406E20V *child;
@@ -158,7 +158,7 @@ void MrsScript_Release(MrsScript *arg0) {
     if (v != 0) {
         h = ((s32)arg0->f94);
         if (h != 0) {
-            ScrSystem_DeleteHandle(v, h);
+            ScrSystem_DeleteProcess(v, h);
             arg0->f94 = 0;
         }
         h = arg0->f98;
@@ -235,9 +235,9 @@ void MrsScript_SaveHsl(MrsScript *arg0, void *arg1, s8 *arg2) {
  q->str=0;
 }
 
-s32 MrsScript_HasHandle(MrsScript *arg0) {
+s32 MrsScript_IsRunning(MrsScript *arg0) {
     s32 ScrSystem_Get(void);
-    s32 ScrSystem_FindHandle(s32, s32);
+    s32 ScrSystem_FindProcess(s32, s32);
     s32 v;
 
     v = ScrSystem_Get();
@@ -247,7 +247,7 @@ s32 MrsScript_HasHandle(MrsScript *arg0) {
     if ((arg0->f4 & 0x8000) == 0) {
         return 0;
     }
-    return ScrSystem_FindHandle(v, ((s32)arg0->f94)) != 0;
+    return ScrSystem_FindProcess(v, ((s32)arg0->f94)) != 0;
 }
 void MrsScript_start(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
@@ -350,7 +350,7 @@ void MrsScript_load(MrsScript *arg0) {
     void *GnuChunkDecoder_ctor(void *, void *, void *, s32, s32);
     u32 *GnuChunkDecoder_GetBuffer(void *);
     s32 ScrSystem_Get(void);
-    s32 ScrSystem_LoadBinary(s32, void *, s32, void *);
+    s32 ScrSystem_AddBinary(s32, void *, s32, void *);
     
     extern char lbl_8056F350[6];
     extern char lbl_8056F358[5];
@@ -527,7 +527,7 @@ void MrsScript_load(MrsScript *arg0) {
         if (arg0->fB0) name = arg0->fB0->fC;
         else name = gIzEmptyString;
         w5.v = IzHslNode_GetAttr((Pair *)&arg0->fA4, lbl_8056F350);
-        res = ScrSystem_LoadBinary(v, MrsMemory_GetAreaAddr(0), w5.p.b, name);
+        res = ScrSystem_AddBinary(v, MrsMemory_GetAreaAddr(0), w5.p.b, name);
         arg0->f98 = res;
         handle = res;
         MrsUnit_SetResult(arg0, &handle);
@@ -549,8 +549,8 @@ void MrsScript_run(MrsScript *arg0) {
     void GnkTagErrorf(void *, const char *, ...);
     void MrsUnit_SetResult(void *, s32 *);
     u64 IzHslNode_GetAttr(Pair *, const char *);
-    void *ScrSystem_CreateHandle(void *, s32, s32, s32, s32);
-    s32 ScrSystem_FindHandle(s32, s32);
+    void *ScrSystem_CreateProcess(void *, s32, s32, s32, s32);
+    s32 ScrSystem_FindProcess(s32, s32);
     struct MrsDebugFlagEditor *MrsDebugFlagEditor_Get(void);
     
     extern char lbl_8056F360[7];
@@ -577,10 +577,10 @@ void MrsScript_run(MrsScript *arg0) {
         obj->f4 = obj->f4 & 0xFFFF7FFF;
         if (arg0->f94 == NULL) {
             sp18.v = IzHslNode_GetAttr((Pair *) &arg0->fA4, lbl_8056F360);
-            arg0->f94 = ScrSystem_CreateHandle(obj, arg0->f98, sp18.w[1], 1, 0);
+            arg0->f94 = ScrSystem_CreateProcess(obj, arg0->f98, sp18.w[1], 1, 0);
         }
         {
-            T_fn_8008DF74_obj2 *obj2 = (T_fn_8008DF74_obj2 *)ScrSystem_FindHandle((s32) obj, (s32) arg0->f94);
+            T_fn_8008DF74_obj2 *obj2 = (T_fn_8008DF74_obj2 *)ScrSystem_FindProcess((s32) obj, (s32) arg0->f94);
             if (obj2 == NULL) {
                 GnkTagErrorf(arg0, msg + 0x1C4);
                 spC = 0;
@@ -594,7 +594,7 @@ void MrsScript_run(MrsScript *arg0) {
         }
         break;
     case 1:
-        if (ScrSystem_FindHandle((s32) obj, (s32) arg0->f94) != 0) {
+        if (ScrSystem_FindProcess((s32) obj, (s32) arg0->f94) != 0) {
             break;
         }
         arg0->f94 = NULL;
@@ -605,13 +605,13 @@ void MrsScript_run(MrsScript *arg0) {
     }
 }
 
-s32 MrsScript_FindHandle(void) {
-    s32 MrsScript_HasHandle(MrsScript *arg0);
+s32 MrsIsScriptRunning(void) {
+    s32 MrsScript_IsRunning(MrsScript *arg0);
     s32 MrsGetUnit(M2C_UNK);
     if (MrsGetUnit(0x115) == 0) {
         return 0;
     }
-    return ((s32 (*)(void))MrsScript_HasHandle)();
+    return ((s32 (*)(void))MrsScript_IsRunning)();
 }
 
 /* ---- the file's static initialiser (was auto/text_8008E15C.c) ---- */

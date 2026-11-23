@@ -233,9 +233,9 @@ s32 AmvGetPlaceIndex(s32 arg0);
 
 void * AmvGetPlacePos(s32 arg0, s32 arg1);
 
-s32 AmvGetPlaceHostAngle(s32 arg0);
+s32 AmvGetPlaceAngle(s32 arg0);
 
-s32 AmvGetPlaceCompanionAngle(s32 arg0);
+s32 AmvGetPlaceEventPuppetAngle(s32 arg0);
 
 s32 AmvVecToAngle(f32 *arg0);
 
@@ -263,7 +263,7 @@ void *AmvPuppet_vtbl[14] = {
 void *AmvPuppet_ctor(AmvPuppet *arg0, s32 arg1,T_801F3EF4_7 *arg2, T_AmvPuppet_ctor_arg3 *arg3, s32 arg4) {
 M2C_UNK GnkTask_ctor2(void *);
 s32 GnkTask_New(s32);
-s32 AmvGetPlaceCompanionAngle(s32);
+s32 AmvGetPlaceEventPuppetAngle(s32);
 void AmvPuppet_SetFlag(AmvPuppet *,s32,s32);
 void fn_801F65D0(AmvPuppet *);
 void *AmvRoute_ctor(void *,s32);
@@ -315,7 +315,7 @@ arg0->f9C=0;
 arg0->fA0=0;
 arg0->fA4=0;
 arg0->f88=0;
-if(temp==6) arg0->f110=AmvGetPlaceCompanionAngle(arg3->f8); else arg0->f110=0;
+if(temp==6) arg0->f110=AmvGetPlaceEventPuppetAngle(arg3->f8); else arg0->f110=0;
 arg0->fF0=lbl_80574488;
 arg0->fF4=lbl_80574488;
 arg0->fF8=lbl_80574488;
@@ -392,7 +392,7 @@ typedef struct T_AmvPuppet_Phase2Pre_f90 {
 } T_AmvPuppet_Phase2Pre_f90;
 void AmvPuppet_Phase2Pre(AmvPuppet *arg0) {
 void *GnkNew(s32);M2C_UNK GnkTagErrorf(void*,void*,...);s32 GnuChunk_GetChild(s32,s32);
-s32 AmvControl_IsReady(s32);s32 AmvControl_GetAreaID(s32);T_AmvPuppet_Phase2Pre_f90 *AmvControl_GetPuppetInfo(s32,s32);
+s32 AmvConductor_IsReady(s32);s32 AmvConductor_GetAreaID(s32);T_AmvPuppet_Phase2Pre_f90 *AmvConductor_GetPuppetInfo(s32,s32);
 void fn_801E96B8(s32,s32,s32);M2C_UNK fn_801E98FC(s32,s32,s32,s32);
 s32 AmvVecToAngle(f32*);void AmvPuppet_SetFlag(AmvPuppet *,s32,s32);s32 AmvPuppet_TestFlag(void*,s32);void AmvPuppet_SetMode(AmvPuppet *,s32,s32,s32);
 void fn_801F552C(AmvPuppet *);
@@ -519,19 +519,19 @@ block_49:
         return;
     state1:
         if (!(arg0->f60->f4 & 0x20000000))return;
-            if (AmvControl_GetAreaID(arg0->f34) != 6) {
-                ((void(*)(void*,s32))fn_801F552C)(arg0, AmvControl_GetPuppetInfo(arg0->f34,arg0->f90)->f8);
+            if (AmvConductor_GetAreaID(arg0->f34) != 6) {
+                ((void(*)(void*,s32))fn_801F552C)(arg0, AmvConductor_GetPuppetInfo(arg0->f34,arg0->f90)->f8);
             }
         state2:
             AmvPuppet_SetMotion(arg0, 0);
             if ((s32) arg0->f74 == 4) {
-                AmvPuppet_SetMode(arg0, 4, arg0->f8C, AmvControl_GetPuppetInfo(arg0->f34,arg0->f90)->f10 & 0x400);
+                AmvPuppet_SetMode(arg0, 4, arg0->f8C, AmvConductor_GetPuppetInfo(arg0->f34,arg0->f90)->f10 & 0x400);
             }
             AmvPuppet_SetFlag(arg0, 0, 1);
             arg0->f70 = 3;
             return;
     state3:
-        if ((AmvControl_GetAreaID(arg0->f34) != 6) && (AmvControl_IsReady(arg0->f34) != 0)) {
+        if ((AmvConductor_GetAreaID(arg0->f34) != 6) && (AmvConductor_IsReady(arg0->f34) != 0)) {
             AmvPuppet_RestoreMode(arg0);
             arg0->fC4 = (f32) lbl_80574488;
             arg0->fC8 = (f32) lbl_80574488;
@@ -659,14 +659,14 @@ void AmvPuppet_Phase3Pre(AmvPuppet *arg0) {
     void AmvPuppet_SetupLight(AmvPuppet *, S80362BB0 *);
     void HyEnv_CommitAttr(void *);
     s32 HyAttr_SetFlags(s32, s32, s32);
-    s32 AmvControl_GetMapType(s32);
+    s32 AmvConductor_GetMapType(s32);
     s32 fn_801E7B80(s32);
     M2C_UNK HyObject_Draw(s32);
     M2C_UNK HyEnv_PopLight(void *);
     M2C_UNK HyEnv_PopAttr(void *);
     M2C_UNK HyEnv_PopMatrix(s32);
     M2C_UNK GnkEnvPop();
-    T_AmvPuppet_Phase3Pre_f34 *AmvControl_GetMap(void *, s32);
+    T_AmvPuppet_Phase3Pre_f34 *AmvConductor_GetMap(void *, s32);
     M2C_UNK IzMtx_CopyScale(void *, void *, void *);
     extern s32 gHyCurrentEnv;
     extern const f32 lbl_8057448C;
@@ -741,14 +741,14 @@ struct { f32 *p; } d2;
         d2.p[1] = col2.v[1];
         d2.p[2] = col2.v[2];
         d2.p[3] = col2.v[3];
-    } else if (AmvControl_GetMapType(arg0->f34) != 1) {
+    } else if (AmvConductor_GetMapType(arg0->f34) != 1) {
         if ((((s32 (*)(s32, void *)) fn_801E7B80)(arg0->f34, &arg0->fE0) % 10) & 4) {
             HyEnv_CommitAttr(obj);
             HyAttr_SetFlags(((s32)obj->f120), -1, 0x10);
-            if (AmvControl_GetMapType(arg0->f34) == 0) {
+            if (AmvConductor_GetMapType(arg0->f34) == 0) {
                 HyEnv_CommitAttr(obj);
                 (obj->f120)->f3C = lbl_8057449C;
-            } else if (AmvControl_GetMapType(arg0->f34) == 2) {
+            } else if (AmvConductor_GetMapType(arg0->f34) == 2) {
                 HyEnv_CommitAttr(obj);
                 (obj->f120)->f3C = lbl_8057449C;
             }
@@ -765,7 +765,7 @@ struct { f32 *p; } d2;
     HyEnv_PopAttr(obj);
     HyEnv_PopMatrix(gHyCurrentEnv);
     GnkEnvPop();
-    if (AmvControl_GetMap(((void *)arg0->f34), 1)->f1B4 != 4) return;
+    if (AmvConductor_GetMap(((void *)arg0->f34), 1)->f1B4 != 4) return;
     GnkEnvPush();
     GnkEnvSelect(0);
     obj = GnkEnvGet(0);
@@ -823,8 +823,8 @@ void AmvPuppet_SetMode(AmvPuppet *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 MrsGetUnit(s32);
     void AmvCTron_SetVisible(s32, s32);
     s32 fn_801E61AC(s32);
-    s32 AmvControl_GetAreaID(s32);
-    void AmvControl_SetFlag(s32, s32, s32);
+    s32 AmvConductor_GetAreaID(s32);
+    void AmvConductor_SetFlag(s32, s32, s32);
     void fn_801F7588(Arg801F7588, s32, s32);
     s32 temp;
 
@@ -835,9 +835,9 @@ void AmvPuppet_SetMode(AmvPuppet *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (arg3 != 0) {
             AmvPuppet_SetFlag(arg0, 10, 1);
         }
-        fn_801F7588((Arg801F7588)arg0->f60, arg2, AmvControl_GetAreaID(arg0->f34));
+        fn_801F7588((Arg801F7588)arg0->f60, arg2, AmvConductor_GetAreaID(arg0->f34));
         if (fn_801E61AC(arg0->f34) == 2) {
-            AmvControl_SetFlag(arg0->f34, 0x17, 1);
+            AmvConductor_SetFlag(arg0->f34, 0x17, 1);
             temp = MrsGetUnit(0x1013);
             if (temp != 0) {
                 AmvCTron_SetVisible(temp, 0);
@@ -897,13 +897,13 @@ M2C_UNK AmvPuppet_SetPlace(AmvPuppet *arg0, s32 arg1) {
     s32 AmvGetPlaceIndex(s32);
     s32 AmvPuppet_TestFlag(void *, s32);
     void *AmvGetPlacePos(s32, s32);
-    s32 AmvGetPlaceHostAngle(s32);
+    s32 AmvGetPlaceAngle(s32);
     void AmvPuppet_SetPos(AmvPuppet *, void *);
     void AmvPuppet_SetAngle(AmvPuppet *, s32);
     M2C_UNK IzStdMemcpy(void *, void *, s32);
     f32 IzFRand(f32);
     s32 IzFtoI(f32);
-    s32 AmvControl_IsPuppetNear(s32, s32, void *);
+    s32 AmvConductor_IsPuppetNear(s32, s32, void *);
     extern const f32 lbl_805744A4;
     extern const f32 lbl_805744A8;
     u8 pos[0x10];
@@ -919,7 +919,7 @@ M2C_UNK AmvPuppet_SetPlace(AmvPuppet *arg0, s32 arg1) {
     }
     if (AmvPuppet_TestFlag(arg0, 7) != 0) {
         AmvPuppet_SetPos(arg0, AmvGetPlacePos(id, 0));
-        AmvPuppet_SetAngle(arg0, AmvGetPlaceHostAngle(id));
+        AmvPuppet_SetAngle(arg0, AmvGetPlaceAngle(id));
         return;
     }
     if (arg0->f74 == 6) {
@@ -928,7 +928,7 @@ M2C_UNK AmvPuppet_SetPlace(AmvPuppet *arg0, s32 arg1) {
     }
     IzStdMemcpy(pos, AmvGetPlacePos(id, 2), 0x10);
     AmvPuppet_SetAngle(arg0, IzFtoI(lbl_805744A8 * IzFRand(lbl_805744A4)));
-    if (AmvControl_IsPuppetNear(arg0->f34, arg0->f90, pos) != 0
+    if (AmvConductor_IsPuppetNear(arg0->f34, arg0->f90, pos) != 0
         || (arg0->f90 == 2 && (u32) (arg0->f74 - 2) <= 1)) {
         AmvPuppet_SetPos(arg0, AmvGetPlacePos(id, 1));
         return;
@@ -1003,7 +1003,7 @@ f32 AmvPuppet_GetSpeed(S801F5400 *arg0) {
 }
 
 void fn_801F5408(AmvPuppet *arg0, s32 arg1) {
-    M2C_UNK AmvControl_GetHostPos(s32, f32 *);
+    M2C_UNK AmvConductor_GetHostPos(s32, f32 *);
     M2C_UNK IzVec_Sub(f32 *, f32 *, s32);
     M2C_UNK IzVec_Normalize(f32 *, f32 *);
     s32 AmvVecToAngle(f32 *);
@@ -1012,7 +1012,7 @@ void fn_801F5408(AmvPuppet *arg0, s32 arg1) {
     s32 angle;
 
     if (AmvPuppet_TestFlag(arg0, 7) == 0) {
-        AmvControl_GetHostPos(arg0->f34, v);
+        AmvConductor_GetHostPos(arg0->f34, v);
         IzVec_Sub(v, v, (s32) arg0 + 0xE0);
         IzVec_Normalize(v, v);
         angle = AmvVecToAngle(v);
@@ -1052,21 +1052,21 @@ void fn_801F5564(AmvPuppet *arg0) {
 s32 MrsGetUnit(s32);
 s32 SysStartMenu_IsOpen(void);
 s32 AmvCTron_IsBusy(s32);
-s32 AmvControl_IsLogWinOpen(s32);
-s32 AmvControl_IsSuspendOpen(s32);
-s32 AmvControl_IsBromideOpen(s32);
-s32 AmvControl_IsControllable(s32);
+s32 AmvConductor_IsLogWinOpen(s32);
+s32 AmvConductor_IsSuspendOpen(s32);
+s32 AmvConductor_IsBromideOpen(s32);
+s32 AmvConductor_IsControllable(s32);
 s32 temp_r0;
 s32 temp_r30;
 T_fn_801F5564_temp_r31 *temp_r31;
 temp_r30=MrsGetUnit(0x1013);
 temp_r31=(T_fn_801F5564_temp_r31 *)MrsGetUnit(0x1003);
-if (AmvCTron_IsBusy(temp_r30)!=0 || (temp_r31!=NULL && temp_r31->f5C==2) || SysStartMenu_IsOpen()!=0 || AmvControl_IsControllable(arg0->f34)==0) {
+if (AmvCTron_IsBusy(temp_r30)!=0 || (temp_r31!=NULL && temp_r31->f5C==2) || SysStartMenu_IsOpen()!=0 || AmvConductor_IsControllable(arg0->f34)==0) {
 AmvPuppet_SetFlag(arg0,6,0);
 } else if(AmvPuppet_TestFlag(arg0,7)!=0) { AmvPuppet_SetFlag(arg0,6,1); }
 else { AmvPuppet_SetFlag(arg0,6,0); }
 if(AmvPuppet_TestFlag(arg0,4)!=0) arg0->f9C=0;
-if(AmvControl_IsLogWinOpen(arg0->f34)!=0 || AmvControl_IsSuspendOpen(arg0->f34)!=0 || AmvControl_IsBromideOpen(arg0->f34)!=0) arg0->fA0=5;
+if(AmvConductor_IsLogWinOpen(arg0->f34)!=0 || AmvConductor_IsSuspendOpen(arg0->f34)!=0 || AmvConductor_IsBromideOpen(arg0->f34)!=0) arg0->fA0=5;
 if(AmvPuppet_TestFlag(arg0,9)!=0) {
 temp_r0=arg0->fA4-1;
 arg0->fA4=temp_r0;
@@ -1116,9 +1116,9 @@ void fn_801F56C8(AmvPuppet *arg0) {
 }
 
 void fn_801F5948(AmvPuppet *arg0, f32 *arg1) {
-    void *AmvControl_GetPuppet(s32, s32);
-    s32 AmvControl_GetAreaID(s32);
-    s32 AmvControl_TestFlag(s32, s32);
+    void *AmvConductor_GetPuppet(s32, s32);
+    s32 AmvConductor_GetAreaID(s32);
+    s32 AmvConductor_TestFlag(s32, s32);
     void fn_801E96B8(s32, s32, s32);
     s32 AmvPuppet_TestFlag(void *, s32);
     void AmvPuppet_RestoreMode(AmvPuppet *);
@@ -1205,7 +1205,7 @@ case 1: state1:
     return;
 
 state23:
-    AmvPuppet_GetPos((s32) AmvControl_GetPuppet(arg0->f34, arg0->f8C), (s32) pos);
+    AmvPuppet_GetPos((s32) AmvConductor_GetPuppet(arg0->f34, arg0->f8C), (s32) pos);
     dist = IzVecDistance(&arg0->fE0, pos);
     v28 = fn_801F6620(arg0, pos, (s32) arg1);
     if (v28 == 0) {
@@ -1253,8 +1253,8 @@ mode03:
 
 case 4: state4:
     v28 = fn_801F7A94((void *) arg0->f60);
-    v29 = AmvControl_GetAreaID(arg0->f34);
-    if (AmvControl_TestFlag(arg0->f34, 9) != 0 && v29 != 4) {
+    v29 = AmvConductor_GetAreaID(arg0->f34);
+    if (AmvConductor_TestFlag(arg0->f34, 9) != 0 && v29 != 4) {
         fn_801F6F5C(arg0, (s32) arg1);
         return;
     }
@@ -1276,7 +1276,7 @@ case 4: state4:
         fn_801F6F5C(arg0, (s32) arg1);
         return;
     }
-    fn_801F73D8((void *) arg0->f60, AmvControl_GetAreaID(arg0->f34));
+    fn_801F73D8((void *) arg0->f60, AmvConductor_GetAreaID(arg0->f34));
     AmvRoute_GetPos((s32)arg0->f60, (s32) pos);
     IzVec_Copy((long)vecC, (long)(&arg0->fE0));
     vecC[1] = lbl_80574488;
@@ -1298,7 +1298,7 @@ case 4: state4:
     return;
 
 case 5:
-    v29 = AmvControl_GetAreaID(arg0->f34);
+    v29 = AmvConductor_GetAreaID(arg0->f34);
     fn_801F5FDC(arg0);
     if (v29 == 5) {
         v28 = 0x25D;
@@ -1395,7 +1395,7 @@ s32 fn_801F616C(AmvPuppet *arg0, f32 *arg1) {
     M2C_UNK IzMtx_Identity(void *);
     M2C_UNK IzMtx_MultVecRot(void *, void *, void *);
     M2C_UNK IzMtx_CopyRotY(f32 *, f32 *, s32);
-    M2C_UNK AmvControl_CheckMove(s32, void *, M2C_UNK);
+    M2C_UNK AmvConductor_CheckMove(s32, void *, M2C_UNK);
     f32 mtx[12];
     f32 dir[4];
     f32 pos[4];
@@ -1403,7 +1403,7 @@ s32 fn_801F616C(AmvPuppet *arg0, f32 *arg1) {
 
     IzVec_Copy((long)dir, (long)arg1);
     IzVec_Add(pos, &arg0->fE0, dir);
-    if (AmvControl_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
+    if (AmvConductor_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
         IzVec_Add(&arg0->fE0, &arg0->fE0, dir);
         arg0->fE4 = pos[1];
         return 1;
@@ -1412,28 +1412,28 @@ s32 fn_801F616C(AmvPuppet *arg0, f32 *arg1) {
     IzMtx_CopyRotY(mtx, mtx, 0x1388);
     IzMtx_MultVecRot(dir, mtx, arg1);
     IzVec_Add(pos, &arg0->fE0, dir);
-    if (AmvControl_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
+    if (AmvConductor_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
         angle = 0x1F4;
     } else {
         IzMtx_Identity(mtx);
         IzMtx_CopyRotY(mtx, mtx, -0x1388);
         IzMtx_MultVecRot(dir, mtx, arg1);
         IzVec_Add(pos, &arg0->fE0, dir);
-        if (AmvControl_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
+        if (AmvConductor_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
             angle = 0x1F4;
         } else {
             IzMtx_Identity(mtx);
             IzMtx_CopyRotY(mtx, mtx, 0x2710);
             IzMtx_MultVecRot(dir, mtx, arg1);
             IzVec_Add(pos, &arg0->fE0, dir);
-            if (AmvControl_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
+            if (AmvConductor_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
                 angle = 0x157C;
             } else {
                 IzMtx_Identity(mtx);
                 IzMtx_CopyRotY(mtx, mtx, -0x2710);
                 IzMtx_MultVecRot(dir, mtx, arg1);
                 IzVec_Add(pos, &arg0->fE0, dir);
-                if (AmvControl_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
+                if (AmvConductor_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
                     angle = 0x157C;
                 } else {
                     angle = 0x2904;
@@ -1447,7 +1447,7 @@ loop:
     IzMtx_CopyRotY(mtx, mtx, angle);
     IzMtx_MultVecRot(dir, mtx, arg1);
     IzVec_Add(pos, &arg0->fE0, dir);
-    if (AmvControl_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
+    if (AmvConductor_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
         IzVec_Add(&arg0->fE0, &arg0->fE0, dir);
         arg0->fE4 = pos[1];
         IzVec_Copy((long)arg1, (long)dir);
@@ -1457,7 +1457,7 @@ loop:
     IzMtx_CopyRotY(mtx, mtx, -angle);
     IzMtx_MultVecRot(dir, mtx, arg1);
     IzVec_Add(pos, &arg0->fE0, dir);
-    if (AmvControl_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
+    if (AmvConductor_CheckMove(arg0->f34, (void *)arg0, (long)pos) >= 0) {
         IzVec_Add(&arg0->fE0, &arg0->fE0, dir);
         arg0->fE4 = pos[1];
         IzVec_Copy((long)arg1, (long)dir);
@@ -1471,10 +1471,10 @@ check:
 #pragma global_optimizer reset
 void AmvPuppet_UpdatePad(AmvPuppet *self) {
     M2C_UNK SysRequestAdvSE(M2C_UNK, M2C_UNK, M2C_UNK);
-    s32 AmvControl_RunModule(s32, M2C_UNK);
-    M2C_UNK AmvControl_OpenLogWin(s32);
-    M2C_UNK AmvControl_OpenBromide(s32);
-    M2C_UNK AmvControl_OpenSuspend(s32);
+    s32 AmvConductor_RunModule(s32, M2C_UNK);
+    M2C_UNK AmvConductor_OpenLogWin(s32);
+    M2C_UNK AmvConductor_OpenBromide(s32);
+    M2C_UNK AmvConductor_OpenSuspend(s32);
     
     void AmvPuppet_StopSound(AmvPuppet *);
     f32 IzPadClient_GetAxisRawF(void *, M2C_UNK);
@@ -1504,18 +1504,18 @@ AmvPuppet *arg0=self;
     arg0->fAC = (f32) (arg0->fAC + IzPadClient_GetAxisRawF(temp_r31, 1));
     arg0->fB0 = (f32) (arg0->fB0 + IzPadClient_GetAxisRawF(temp_r31, 0));
     if ((s32) arg0->f74 == 1) {
-        if ((temp_r31->f50 & 0x100010) && (AmvControl_RunModule(arg0->f34, -1) != 0)) {
+        if ((temp_r31->f50 & 0x100010) && (AmvConductor_RunModule(arg0->f34, -1) != 0)) {
             SysRequestAdvSE(0xF, 0, 0);
             AmvPuppet_StopSound(arg0);
         }
         if (temp_r31->f50 & 0x82000) {
-            AmvControl_OpenLogWin(arg0->f34);
+            AmvConductor_OpenLogWin(arg0->f34);
         }
         if (temp_r31->f50 & 0x20100) {
-            AmvControl_OpenBromide(arg0->f34);
+            AmvConductor_OpenBromide(arg0->f34);
         }
         if (temp_r31->f50 & 0x41000) {
-            AmvControl_OpenSuspend(arg0->f34);
+            AmvConductor_OpenSuspend(arg0->f34);
         }
     }
 }
@@ -1528,7 +1528,7 @@ void fn_801F65D0(AmvPuppet *arg0) {
 }
 
 s32 fn_801F6620(AmvPuppet *arg0, T_fn_801F5948_pos *arg1, s32 arg2) {
-s32 AmvControl_GetAreaID(s32);
+s32 AmvConductor_GetAreaID(s32);
 f32 IzFAbs(f32);
 M2C_UNK IzVec_Sub(f32 *,f32 *,s32);
 extern const f32 lbl_80574488;
@@ -1585,7 +1585,7 @@ extern const f32 lbl_80574558;
     temp_f1 = arg1->f8;
     temp_f31 = temp_f3 - temp_f2;
     temp_f30 = temp_f1 - arg0->fE8;
-    temp_r3 = AmvControl_GetAreaID(arg0->f34);
+    temp_r3 = AmvConductor_GetAreaID(arg0->f34);
     switch (temp_r3) {                              /* irregular */
     case 3:
         if (IzFAbs(temp_f31) < lbl_805744B0) {
@@ -1712,7 +1712,7 @@ block_63:
 
 void fn_801F6B6C(AmvPuppet *arg0,f32 *arg1) {
 void fn_801F6DBC(AmvPuppet *,f32*);s32 fn_801F616C(AmvPuppet *,f32*);
-void *AmvControl_GetHostPuppet(s32);s32 AmvControl_GetHostCharID(s32);
+void *AmvConductor_GetHostPuppet(s32);s32 AmvConductor_GetHostCharID(s32);
 M2C_UNK IzVec_Scale(s32,f32);M2C_UNK IzVec_Copy();M2C_UNK IzVec_Normalize(f32*,f32*);
 extern const f32 lbl_8057455C;
 extern const f32 lbl_80574560;
@@ -1723,15 +1723,15 @@ extern const f32 lbl_80574488;
 f32 z[4];f32 x[4];f32 speed;
 if(AmvPuppet_TestFlag(arg0,9)){fn_801F6DBC(arg0,arg1);return;}
 arg0->f9C=0;
-if(arg0->f7C==2 || (arg0->f74==2 && AmvControl_GetHostCharID(arg0->f34)==2))
+if(arg0->f7C==2 || (arg0->f74==2 && AmvConductor_GetHostCharID(arg0->f34)==2))
 arg0->fD8=lbl_8057455C;
 else if(arg0->f7C==9) arg0->fD8=lbl_80574560;
 else if((u32)(arg0->f7C-6)<=1) arg0->fD8=lbl_80574564;
 else arg0->fD8=lbl_80574568;
 if(AmvPuppet_GetMode(arg0)==2){
-speed=AmvPuppet_GetSpeed((S801F5400 *)(AmvControl_GetHostPuppet(arg0->f34)));
+speed=AmvPuppet_GetSpeed((S801F5400 *)(AmvConductor_GetHostPuppet(arg0->f34)));
 if(speed>lbl_8057449C && speed<arg0->fD8)
-arg0->fD8=AmvPuppet_GetSpeed((S801F5400 *)(AmvControl_GetHostPuppet(arg0->f34)));
+arg0->fD8=AmvPuppet_GetSpeed((S801F5400 *)(AmvConductor_GetHostPuppet(arg0->f34)));
 }
 ((M2C_UNK (*)(f32*,f32*,f32))IzVec_Scale)(arg1,arg1,arg0->fD8);
 if(arg0->f74==2){
@@ -1775,7 +1775,7 @@ arg0->fD8=IzVec_Length(arg1);
 }
 
 void fn_801F6F5C(AmvPuppet *arg0, s32 arg1) {
-    M2C_UNK AmvControl_CheckMove(s32, void *, M2C_UNK);
+    M2C_UNK AmvConductor_CheckMove(s32, void *, M2C_UNK);
     M2C_UNK IzVec_Scale(s32, f32);
     extern const f32 lbl_80574488;
     s32 temp_r0;
@@ -1788,7 +1788,7 @@ void fn_801F6F5C(AmvPuppet *arg0, s32 arg1) {
                 temp_r0 = arg0->f9C + 1;
                 arg0->f9C = temp_r0;
                 if (temp_r0 > 0x3C) {
-                    AmvControl_CheckMove(arg0->f34, arg0, 0);
+                    AmvConductor_CheckMove(arg0->f34, arg0, 0);
                 }
             }
             AmvPuppet_SetMotion(arg0, 0);
@@ -1802,8 +1802,8 @@ void fn_801F6F5C(AmvPuppet *arg0, s32 arg1) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 #pragma fp_contract off
 void AmvPuppet_SetupLight(AmvPuppet *arg0, S80362BB0 *arg1) {
-    s32 AmvControl_GetMapType(s32);
-    s32 AmvControl_GetAreaID(s32);
+    s32 AmvConductor_GetMapType(s32);
+    s32 AmvConductor_GetAreaID(s32);
     s32 fn_801E6AF0(s32, void *, void *, f32 *);
     M2C_UNK IzVec_Sub(f32 *, f32 *, s32);
     f32 IzVecDistance(void *, void *);
@@ -1831,7 +1831,7 @@ void AmvPuppet_SetupLight(AmvPuppet *arg0, S80362BB0 *arg1) {
  f32 pz,py,px;
  f32 az,ay,ax,aw,bz,by,bx,bw;
 
-    i = AmvControl_GetMapType(arg0->f34) * 6 + AmvControl_GetAreaID(arg0->f34);
+    i = AmvConductor_GetMapType(arg0->f34) * 6 + AmvConductor_GetAreaID(arg0->f34);
     *(u32 *)&d.scale=*(const u32 *)&lbl_803C7708[i].scale;
     *(AnimVec4_7708 *)d.a=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
     *(AnimVec4_7708 *)d.b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
@@ -1849,12 +1849,12 @@ void AmvPuppet_SetupLight(AmvPuppet *arg0, S80362BB0 *arg1) {
     params[0] = bx;
     params[1] = by;
     params[2] = bz;
-    if (AmvControl_GetMapType(arg0->f34) == 1) {
+    if (AmvConductor_GetMapType(arg0->f34) == 1) {
         r31 = fn_801E6AF0(arg0->f34, &arg0->fE0, sp10, &sp8);
         if (r31 != 0) {
             IzVec_Sub(pos, (&arg0->fE0), (s32)sp10);
             sp10[1] = arg0->fE4;
-            if (AmvControl_GetAreaID(arg0->f34) == 4) {
+            if (AmvConductor_GetAreaID(arg0->f34) == 4) {
                 f31 = lbl_8057456C;
             } else {
                 f31 = lbl_8057448C - lbl_80574570 * (IzVecDistance(&arg0->fE0, sp10) - sp8);

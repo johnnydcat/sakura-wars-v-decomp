@@ -1916,7 +1916,7 @@ M2C_UNK IzModel_DrawMeshGroupEx(s32 arg0, EntryList * __restrict arg1, s32 arg2)
     } Entry;
     extern T_lbl_8056E020 lbl_8056E020;
     M2C_UNK HySetZMode(s32);
-    void *HyShader_Select(const u8 *, s32);
+    void *HyDescTable_Select(const u8 *, s32);
     s32 IzMaterial_Apply(s32, s32, const T_fn_80389E04_arg2 *, T_fn_8038CCEC_found *);
     void IzMesh_Draw(s32, S8038BD7C *, s32, s32);
     u32 i;
@@ -1931,7 +1931,7 @@ M2C_UNK IzModel_DrawMeshGroupEx(s32 arg0, EntryList * __restrict arg1, s32 arg2)
             e = (Entry *) arg1->entries + i;
             id = -1;
             if (e->a != 0) {
-                found = HyShader_Select((const u8 *)e->b, lbl_8056E020.f3E8);
+                found = HyDescTable_Select((const u8 *)e->b, lbl_8056E020.f3E8);
                 if (found == NULL) {
                     continue;
                 }
@@ -2092,7 +2092,7 @@ if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,IzModel_DrawMeshGroupEx);
 
 void IzPose_ApplyNodeLinks(u8 *arg0, const u8 *arg1, u8 *arg2);
 
-void * HyShader_Select(const u8 *arg0, s32 arg1);
+void * HyDescTable_Select(const u8 *arg0, s32 arg1);
 
 s32 IzCull_ClipPoints(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 

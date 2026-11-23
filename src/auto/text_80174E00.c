@@ -449,7 +449,7 @@ typedef struct Str803C1220 {
 void *SlgCollision_ctor(SlgCollision *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *);
     M2C_UNK SlgMsgNode_ctor(s32, s32);
-    M2C_UNK fn_80060BCC(s32);
+    M2C_UNK CollQuery_ctor(s32);
     M2C_UNK fn_8006343C(s32, M2C_UNK);
     M2C_UNK GnkPrintf(const char *, ...);
     extern void *SlgCollision_vtbl[];
@@ -458,7 +458,7 @@ void *SlgCollision_ctor(SlgCollision *arg0, s32 arg1, s32 arg2) {
 
     GnkTask_ctor2(arg0);
     SlgMsgNode_ctor((s32)&arg0->f34, arg2);
-    fn_80060BCC((s32)&arg0->f48);
+    CollQuery_ctor((s32)&arg0->f48);
     fn_8006343C((s32)&arg0->f104, 2);
     arg0->f10 = SlgCollision_vtbl;
     arg0->f34.f0 = &SlgCollision_vtbl[14];
@@ -803,14 +803,14 @@ s32 SlgCollision_GetFieldObject(SlgCollision *arg0, s32 arg1, u32 arg2) {
 
 void *SlgCollision_dtor(SlgCollision *arg0, s32 arg1) {
     M2C_UNK fn_800634D8(void *, M2C_UNK);
-    M2C_UNK fn_80060C78(void *, M2C_UNK);
+    M2C_UNK CollQuery_dtor(void *, M2C_UNK);
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
 
     if (arg0 != NULL) {
         fn_800634D8(&arg0->f104, 0);
-        fn_80060C78(&arg0->f48, 0);
+        CollQuery_dtor(&arg0->f48, 0);
         SlgMsgNode_dtor(&arg0->f34, 0);
         GnkTask_dtor(arg0, 0);
         if (arg1 > 0) {

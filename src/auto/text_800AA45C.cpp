@@ -164,7 +164,7 @@ void GnuCod_Release(GnuCod *arg0) {
 
 s32 GnuCod_GetNodeMatrix(GnuCodData *arg0, s32 arg1, s32 arg2) {
 s32 HyObject_GetNodeCount(void*);
-void HyObject_GetNodeWorldMatrix(void*,void*,s32,s32);
+void HyObject_ConcatNodeMatrix(void*,void*,s32,s32);
 M2C_UNK IzMtx_CopyTranslate(void*,void*,void*);
 M2C_UNK IzMtx_CopyRotZYX(void*,void*,s32,s32,s32);
 M2C_UNK IzMtx_CopyScale(void*,void*,void*);
@@ -181,7 +181,7 @@ f31=q->f4C;
 f30=q->f68;
 if(!a || !b || (index=p->f60)<0 || index>=HyObject_GetNodeCount(q)) return 0;
 if(!(p->f6C&8) && (u32)arg2==p->f68 && (u32)a==p->f70 && (u32)b==p->f74 && f31==p->f78 && f30==p->f7C) return (s32)(p->f30);
-HyObject_GetNodeWorldMatrix(arg0->f1C,p->f30,(s32)(&arg0->f20),index);
+HyObject_ConcatNodeMatrix(arg0->f1C,p->f30,(s32)(&arg0->f20),index);
 if((p->f6C&1) && !(arg2&1)) IzMtx_CopyTranslate(p->f30,p->f30,p);
 if((p->f6C&2) && !(arg2&2)) IzMtx_CopyRotZYX(p->f30,p->f30,p->f10,p->f14,p->f18);
 if((p->f6C&4) && !(arg2&4)) IzMtx_CopyScale(p->f30,p->f30,p->f20);
@@ -244,7 +244,7 @@ void GnuDebugConsole_Phase2Pre(GnuDebugConsole *arg0);
 void GnuDebugConsole_Phase3Pre(GnuDebugConsole *arg0);
 void GnuDebugConsoleBg_Draw(void);
 void GnuParts_CalcMatrix(Transform7230 *arg0);
-void GnuParts_ResetState(void *arg0, void *arg1);
+void GnuParts_GetNodeMatrix(void *arg0, void *arg1);
 s32 GnuParts_GetNodeIndex(void);
 void IzTask_Phase1Pre();
 void IzTask_Phase1Post();
@@ -263,7 +263,7 @@ void *GnuDebugConsole_vtbl[14] = {
 };
 void *GnuDebugConsoleBg_vtbl[8] = {
     0, 0, &GnuDebugConsoleBg_dtor, &GnuDebugConsoleBg_Draw,
-    &GnuParts_ResetState, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
+    &GnuParts_GetNodeMatrix, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 M2C_UNK GnuDebugConsole_ctor(GnuDebugConsole *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(void *, s32);
@@ -362,7 +362,7 @@ void GnuDebugConsole_CreateParts(GnuDebugConsole *arg0) {
  M2C_UNK GnuTextParts_ctor(void*);
  void GnuParts_SetParent(void*,void*);
  M2C_UNK GnuTextBuf_ctor(void*,s32,s32);
- void GnuTextBuf_SetFontSize(void*,f32);
+ void GnuTextBuf_SetLineHeight(void*,f32);
  void GnuTextParts_AddBuf(void*,void*);
  s32 GnkNewArray(s32);
  M2C_UNK IzMemSet(s32,u8,s32);
@@ -421,7 +421,7 @@ void GnuDebugConsole_CreateParts(GnuDebugConsole *arg0) {
  if(p) p=(GnuParts *)GnuTextBuf_ctor(p,arg0->f44,arg0->f48);
  arg0->f34=(GnuTextBuf *)p;
  p->f34_1=20.0f;
- GnuTextBuf_SetFontSize(arg0->f34,20.0f);
+ GnuTextBuf_SetLineHeight(arg0->f34,20.0f);
  q=(GnuDebugConsole_f3C *)arg0->f34;
  q->f24=36.0f;
  q->f28=56.0f;
@@ -554,8 +554,8 @@ void GnuDebugConsole_Phase2Pre(GnuDebugConsole *arg0) {
     void GnuDebugConsole_Lock(GnuDebugConsole *);
     void GnuDebugConsole_Unlock(GnuDebugConsole *);
     void GnuDebugConsole_UpdateText(GnuDebugConsole *);
-    void GnuTextBuf_SetDirty(void *);
-    void GnuTextBuf_CommitDirty(void *);
+    void GnuTextBuf_DisableGlyphs(void *);
+    void GnuTextBuf_EnableGlyphs(void *);
     extern void *gGnkPads[4];
     extern s32 gGnuDebugConsoleChannelCount;
 
@@ -614,11 +614,11 @@ void GnuDebugConsole_Phase2Pre(GnuDebugConsole *arg0) {
         }
     }
     if (((s32)arg0->f4 & 0x2000) && ((s32)arg0->f4 & 0x8000)) {
-        if (arg0->f34 != 0) GnuTextBuf_CommitDirty(arg0->f34);
-        if (arg0->f38 != 0) GnuTextBuf_CommitDirty(arg0->f38);
+        if (arg0->f34 != 0) GnuTextBuf_EnableGlyphs(arg0->f34);
+        if (arg0->f38 != 0) GnuTextBuf_EnableGlyphs(arg0->f38);
     } else {
-        if (arg0->f34 != 0) GnuTextBuf_SetDirty(arg0->f34);
-        if (arg0->f38 != 0) GnuTextBuf_SetDirty(arg0->f38);
+        if (arg0->f34 != 0) GnuTextBuf_DisableGlyphs(arg0->f34);
+        if (arg0->f38 != 0) GnuTextBuf_DisableGlyphs(arg0->f38);
     }
     GnuDebugConsole_Unlock(arg0);
 }
@@ -709,7 +709,7 @@ void GnuDebugConsole_PrintHook(s32 arg0, s32 arg1) {
 }
 
 extern const QuadVtx GnuDebugConsoleBgVertices[4];
-void HyDrawColorPoly(void *, s32, s32);
+void HyDrawColorStripProj(void *, s32, s32);
 void GnuGetScreenRect(void *arg0, s32 arg1);
 
 typedef struct QuadVtxWords { u32 w[sizeof(QuadVtx) / 4]; } QuadVtxWords; /* QuadVtx as words: C++ would copy it member by member */
@@ -729,18 +729,18 @@ void GnuDebugConsoleBg_Draw(void) {
     v[2].y = r[1];
     v[3].x = r[2];
     v[3].y = r[3];
-    HyDrawColorPoly(v, 4, 1);
+    HyDrawColorStripProj(v, 4, 1);
 }
 
 void *GnuLzDecoder_ctor(GnuLzDecoder *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     M2C_UNK GnkBatch_ctor(void *, s32);
-    M2C_UNK IzBitReader_ReadHeader(s32 *, s32);
+    M2C_UNK IzBitReader_Read4Words(s32 *, s32);
     M2C_UNK IzMemSet(s32, u8, s32);
 
     s32 buf[4];
     GnkBatch_ctor(arg0, 0);
     arg0->f10 = GnuLzDecoder_vtbl;
-    IzBitReader_ReadHeader(buf, (s32)arg2);
+    IzBitReader_Read4Words(buf, (s32)arg2);
     arg0->f20 = (s32)arg2;
     arg0->f24 = (s32)(arg2 + arg3);
     arg0->f28 = arg3;
@@ -754,10 +754,10 @@ void *GnuLzDecoder_ctor(GnuLzDecoder *arg0, s32 arg1, u8 *arg2, s32 arg3) {
 
 void GnuLzDecoder_Run(GnuLzDecoder *arg0) {
     s32 GnuLzDecoder_Decode(GnuLzDecoder *);
-    M2C_UNK IzBitReader_ReadHeader(s32 *, s32);
+    M2C_UNK IzBitReader_Read4Words(s32 *, s32);
     s32 buf[4];
 
-    IzBitReader_ReadHeader(buf, arg0->f20);
+    IzBitReader_Read4Words(buf, arg0->f20);
     if (buf[1] == 0x100U) {
         arg0->f20 += 0x10;
         arg0->f28 -= 0x10;
@@ -833,7 +833,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
     s32 GnkBufferHeapAlloc(s32, s32);
     void *GnkNew(s32);
     M2C_UNK IzMemCopy(s32, s32, s32);
-    M2C_UNK IzBitReader_ReadHeader(s32 *, s32);
+    M2C_UNK IzBitReader_Read4Words(s32 *, s32);
     u32 IzFourCC(u32);
     s32 GnuChunk_IsCompressed(GnuChunkDecoder_f50_2 *);
     u32 GnuChunk_GetDecodedSize(GnuChunkDecoder_f50_2 *);
@@ -915,7 +915,7 @@ void GnuChunkDecoder_Phase2Pre(GnuChunkDecoder *arg0) {
         arg0->f38 = 10;
         p = arg0->f50;
         nextOffset = p->f8;
-        IzBitReader_ReadHeader(hdr, (s32) ((u8 *)p + Swap32_B071C(nextOffset)));
+        IzBitReader_Read4Words(hdr, (s32) ((u8 *)p + Swap32_B071C(nextOffset)));
         IzMemCopy(arg0->f54, (s32)arg0->f50, Swap32_B071C(arg0->f50->f8));
         p = (GnuChunkDecoder_f50_2 *)arg0->f54;
         v = GetFlagU16_ABB80(p);
@@ -1040,11 +1040,11 @@ s32 GnuChunk_IsCompressed(GnuChunkDecoder_f50_2 *arg0) {
 
 u32 GnuChunk_GetDecodedSize(GnuChunkDecoder_f50_2 *arg0) {
 s32 GnuChunk_IsCompressed(GnuChunkDecoder_f50_2 *);
-M2C_UNK IzBitReader_ReadHeader(s32 *,s32);
+M2C_UNK IzBitReader_Read4Words(s32 *,s32);
 s32 size; u32 b,a; u32 c;
 if(GnuChunk_IsCompressed(arg0)) {
 a=arg0->f8;
-IzBitReader_ReadHeader(&size,(s32)arg0+((a>>24)|((a>>8)&0xff00)|((a<<24)|((a<<8)&0xff0000))));
+IzBitReader_Read4Words(&size,(s32)arg0+((a>>24)|((a>>8)&0xff00)|((a<<24)|((a<<8)&0xff0000))));
 a=arg0->f8;
 return size+((a>>24)|((a>>8)&0xff00)|((a<<24)|((a<<8)&0xff0000)));
 }
@@ -1085,13 +1085,13 @@ M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
 void GnuTextBuf_Clear(void *arg0);
 
-void GnuTextBuf_SetDirty(void *arg0);
+void GnuTextBuf_DisableGlyphs(void *arg0);
 
-void GnuTextBuf_CommitDirty(void *arg0);
+void GnuTextBuf_EnableGlyphs(void *arg0);
 
 M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
-void GnuTextBuf_SetFontSize(void *arg0, f32 farg0);
+void GnuTextBuf_SetLineHeight(void *arg0, f32 farg0);
 
 void GnuTextBuf_NewLine(void *arg0);
 

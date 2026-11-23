@@ -122,7 +122,7 @@ ctx->f120->f20=saved;
 return result;
 }
 
-s32 HyDrawCircle(const f32 *arg0, s32 arg1, s32 arg2) {
+s32 HyDrawEllipse_CurColor(const f32 *arg0, s32 arg1, s32 arg2) {
     struct Params {
         f32 x;
         f32 y;
@@ -358,7 +358,7 @@ return 0;
 
 s32 HyPrim_DrawCallback(S8036E17C *arg0,s32 arg1) {
  M2C_UNK HyEnv_ApplyPrimAttr(s32,s32);
- M2C_UNK HyEnv_LoadModelMatrix(s32,s32,s32);
+ M2C_UNK HyEnv_LoadLightSet(s32,s32,s32);
  M2C_UNK HyTexUnit_Load(s32,s32);
  M2C_UNK HyTexture_Load(s32,s32);
  M2C_UNK HyPrimList_Draw(void *,s32);
@@ -367,7 +367,7 @@ s32 HyPrim_DrawCallback(S8036E17C *arg0,s32 arg1) {
  node=*arg0->f8;
  if(!node->f0) return 0;
  HyEnv_ApplyPrimAttr(arg1,node->f8);
- if(node->fC) HyEnv_LoadModelMatrix(arg1,node->fC,0x3ff);
+ if(node->fC) HyEnv_LoadLightSet(arg1,node->fC,0x3ff);
  lastA=0; lastB=0;
  IzRender_SetTexList(0,0);
  node=node->f4;

@@ -4,7 +4,7 @@
 #include "cls/IzBase.h"
 #include "cls/GnkTask.h"
 #include "cls/Obj803B34F0.h"
-#include "cls/GnkBatchManager.h"
+#include "cls/GnkBatchThread.h"
 #include "cls/GnkBatch.h"
 #include "cls/SysTaskBase.h"
 #include "cls/IzLockable.h"
@@ -113,7 +113,7 @@ struct T_fn_8000E67C_arg1 { T_fn_8000E67C_arg1_MEMBERS };
 
 extern s32 gAbkWorkHeap;
 
-extern void *lbl_8056FC40;
+extern void *gSysSoundGroupLoaderActive;
 extern u8 lbl_8043A210[4096];
 
 void *memset(void *, int, unsigned long);
@@ -140,7 +140,7 @@ typedef struct Unk8000D224 {
     s32 unk64;
 } Unk8000D224;
 
-M2C_UNK IzThread_Exit(void *);
+M2C_UNK IzThread_Finish(void *);
 
 struct ObjBase {
     u8 pad[0x10];
@@ -179,9 +179,9 @@ void SysSoundGroupLoader_Phase2Pre(Unk8000D224 *arg0);
 void *IzBase_dtor(IzBase *arg0, s32 arg1);
 M2C_UNK GnkBatch_dtor(GnkBatch *arg0, s32 arg1);
 void *GnkBatchQueue_dtor(GnkBatchQueue *arg0, s32 arg1);
-void *GnkBatchManager_dtor(void *arg0, s32 arg1);
+void *GnkBatchThread_dtor(void *arg0, s32 arg1);
 void IzThread_Slot20(void);
-void GnkBatchManager_Run(GnkBatchManager *arg0);
+void GnkBatchThread_Run(GnkBatchThread *arg0);
 void *GnkBatchEncrypt_dtor(GnkBatch *arg0, s32 arg1);
 void GnkBatchEncrypt_Run(GnkBatchEncrypt *arg0);
 void *GnkBatchDecrypt_dtor(GnkBatch *arg0, s32 arg1);
@@ -233,7 +233,7 @@ extern char lbl_803DDF3C[11];
 extern char lbl_803DDF48[11];
 extern char lbl_803DDF54[11];
 extern char lbl_803DDF60[11];
-extern char *lbl_803DDF6C[29];
+extern char *SysSeBankNames[29];
 extern void *SysSoundManager_vtbl[14];
 extern char lbl_803DE018[0x30];
 extern void *SysSoundGroupLoader_vtbl[14];
@@ -431,9 +431,9 @@ extern char lbl_803DECBC[11];
 extern void *SysMovieTable[442];
 extern u8 lbl_803DF3B0[0x68];
 extern u8 lbl_803DF418[0x88];
-void *GnkBatchManager_vtbl[9] = {
-    0, 0, GnkBatchManager_dtor, IzLockable_Lock,
-    IzLockable_Unlock, IzThread_Register, IzThread_Unregister, GnkBatchManager_Run,
+void *GnkBatchThread_vtbl[9] = {
+    0, 0, GnkBatchThread_dtor, IzLockable_Lock,
+    IzLockable_Unlock, IzThread_Register, IzThread_Unregister, GnkBatchThread_Run,
     IzThread_Slot20
 };
 void *GnkBatchQueue_vtbl[3] = {
@@ -657,7 +657,7 @@ s32 SysSoundIsReady(void);
 
 void SysRequestAdvSE(s32 arg0, s32 arg1, s32 arg2);
 
-void SysSoundRequest(s32 arg0);
+void SysRequestSeBank(s32 arg0);
 
 void SysSoundManager_Create(s32 arg0);
 
@@ -667,7 +667,7 @@ s32 fn_8000CE9C(void);
 
 M2C_UNK SysSoundManager_RequestAdvSE(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void SysSoundManager_Request(s32 arg0, s32 arg1);
+void SysSoundManager_RequestSeBank(s32 arg0, s32 arg1);
 
 void * SysSoundGroupLoader_ctor(Unk8000D224 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -743,7 +743,7 @@ s32 fn_8000D860(void);
 #pragma global_optimizer off
 M2C_UNK GnkBatch_ctor(GnkBatch *arg0, S8000DD0C *arg1) {
     void GnkBatchQueue_Push(S8000DD0C *, GnkBatch *);
-    extern s32 gGnkBatchManager;
+    extern s32 gGnkBatchQueue;
 
     arg0->f4 = 0;
     arg0->f8 = 0;
@@ -753,7 +753,7 @@ M2C_UNK GnkBatch_ctor(GnkBatch *arg0, S8000DD0C *arg1) {
     if (arg1 != 0) {
         arg1 = arg1;
     } else {
-        arg1 = (S8000DD0C *)gGnkBatchManager;
+        arg1 = (S8000DD0C *)gGnkBatchQueue;
     }
     arg0->f14 = (void *)arg1;
     arg0->f18 = 0;
@@ -782,14 +782,14 @@ void *IzBase_dtor(IzBase *arg0, s32 arg1) {
 
 M2C_UNK GnkBatch_dtor(GnkBatch *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
-    void GnkBatchManager_ctor2(GnkBatchQueue *, GnkBatch *);
+    void GnkBatchQueue_Cancel(GnkBatchQueue *, GnkBatch *);
     GnkBatchQueue *temp_r0;
 
     if (arg0 != NULL) {
         temp_r0 = (GnkBatchQueue *)(((s32)arg0->f14));
         arg0->f10 = (void *)GnkBatch_vtbl;
         if (temp_r0 != 0) {
-            GnkBatchManager_ctor2(temp_r0, arg0);
+            GnkBatchQueue_Cancel(temp_r0, arg0);
         }
         if (arg0 != NULL) {
             arg0->f10 = (void *)IzBase_vtbl;
@@ -832,7 +832,7 @@ void *GnkBatchQueue_dtor(GnkBatchQueue *arg0, s32 arg1) {
     return arg0;
 }
 
-M2C_UNK GnkBatchManager_ctor(GnkBatchQueue *arg0, s32 arg1, s32 arg2) {
+M2C_UNK GnkBatchQueue_Init(GnkBatchQueue *arg0, s32 arg1, s32 arg2) {
 M2C_UNK IzThread_ctor(void *,s32,s32,s32);
 M2C_UNK IzThread_Start(void *);
 extern char lbl_803B39C0[];
@@ -849,7 +849,7 @@ return;
 p=(IzThread *)GnkNew(0xB8);
 if(p) {
 IzThread_ctor(p,arg1,arg2,16);
-p->f10=GnkBatchManager_vtbl;
+p->f10=GnkBatchThread_vtbl;
 p->f0=0x54425547;
 p->fB4=0;
 }
@@ -874,7 +874,7 @@ void GnkBatchQueue_Clear(GnkBatchQueue *arg0) {
         if (entry != NULL) {
             entry->f1C |= 0x8000;
         }
-        IzThread_Exit(arg0->f18);
+        IzThread_Finish(arg0->f18);
         obj = ((DelObj10*)arg0->f18);
         delete obj;
         arg0->f18 = NULL;
@@ -891,7 +891,7 @@ void GnkBatchQueue_Clear(GnkBatchQueue *arg0) {
     }
 }
 
-void *GnkBatchManager_dtor(void *arg0, s32 arg1) {
+void *GnkBatchThread_dtor(void *arg0, s32 arg1) {
     M2C_UNK IzThread_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
@@ -952,7 +952,7 @@ void GnkBatchQueue_Push(S8000DD0C *arg0, GnkBatch *arg1) {
     }
 }
 
-void GnkBatchManager_ctor2(GnkBatchQueue *arg0, GnkBatch *arg1) {
+void GnkBatchQueue_Cancel(GnkBatchQueue *arg0, GnkBatch *arg1) {
  M2C_UNK IzThread_ctor(void *,s32,s32,s32);
  M2C_UNK IzThread_Start(void *);
  IzThread *prev;
@@ -961,12 +961,12 @@ void GnkBatchManager_ctor2(GnkBatchQueue *arg0, GnkBatch *arg1) {
  if(child && ((void *)child->fB4)==arg1) {
  Obj8043978C_fB4 *entry =(Obj8043978C_fB4 *)(((void *)child->fB4));
  entry->f1C|=0x8000;
- IzThread_Exit(arg0->f18);
+ IzThread_Finish(arg0->f18);
  DeleteObj10((DelObj10 *)arg0->f18);
  prev=(IzThread *)GnkNew(0xB8);
  if(prev) {
  IzThread_ctor(prev,arg0->f1C,arg0->f20,0x10);
- prev->f10=GnkBatchManager_vtbl;
+ prev->f10=GnkBatchThread_vtbl;
  prev->f0=0x54425547;
  prev->fB4=0;
  }
@@ -999,28 +999,28 @@ void GnkBatchManager_ctor2(GnkBatchQueue *arg0, GnkBatch *arg1) {
 
 void GnkBatchInit(s32 arg0, s32 arg1) {
     s32 GnkNew(s32);
-    M2C_UNK GnkBatchManager_ctor(GnkBatchQueue *, s32, s32);
-    extern s32 gGnkBatchManager;
+    M2C_UNK GnkBatchQueue_Init(GnkBatchQueue *, s32, s32);
+    extern s32 gGnkBatchQueue;
     GnkBatchQueue *var_r3;
 
     var_r3 = (GnkBatchQueue *)GnkNew(0x24);
     if (var_r3 != 0) {
         var_r3 = (GnkBatchQueue *)((s32) GnkBatchQueue_ctor(var_r3));
     }
-    gGnkBatchManager = (s32)var_r3;
-    GnkBatchManager_ctor(var_r3, arg0, arg1);
+    gGnkBatchQueue = (s32)var_r3;
+    GnkBatchQueue_Init(var_r3, arg0, arg1);
 }
 
 void GnkBatchRelease(void) {
- extern s32 gGnkBatchManager;
- if(gGnkBatchManager) { delete (DelObj10 *)gGnkBatchManager; gGnkBatchManager=0; }
+ extern s32 gGnkBatchQueue;
+ if(gGnkBatchQueue) { delete (DelObj10 *)gGnkBatchQueue; gGnkBatchQueue=0; }
 }
 void GnkBatchUpdate(void) {
     void GnkBatchQueue_Update(GnkBatch *);
-    extern s32 gGnkBatchManager;
+    extern s32 gGnkBatchQueue;
 
-    if (gGnkBatchManager != 0) {
-        GnkBatchQueue_Update((GnkBatch *)gGnkBatchManager);
+    if (gGnkBatchQueue != 0) {
+        GnkBatchQueue_Update((GnkBatch *)gGnkBatchQueue);
     }
 }
 
@@ -1029,7 +1029,7 @@ void IzThread_Slot20(void) {
 }
 
 M2C_UNK IzThread_Suspend(void *);
-void GnkBatchManager_Run(GnkBatchManager *arg0) {
+void GnkBatchThread_Run(GnkBatchThread *arg0) {
     Obj *temp_r3;
 
     for (;;) {
@@ -1082,7 +1082,7 @@ void GnkDecryptChunk(u8 arg0, T_fn_8000E67C_arg1 *arg1) {
     }
 }
 
-void *GnkBatchEncrypt_Create(GnkBatchEncrypt *arg0, s8 arg1, s32 arg2, s32 arg3) {
+void *GnkBatchEncrypt_ctor(GnkBatchEncrypt *arg0, s8 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkBatch_ctor(GnkBatch *, S8000DD0C *);
 
     GnkBatch_ctor((GnkBatch *)arg0, 0);
@@ -1114,7 +1114,7 @@ void GnkBatchEncrypt_Run(GnkBatchEncrypt *arg0) {
     arg0->f4 = (u32)(s32) (((s32)arg0->f4) & 0x7FFFFFFF);
 }
 
-void *GnkBatchDecrypt_Create(GnkBatchDecrypt *arg0, s8 arg1, s32 arg2, s32 arg3) {
+void *GnkBatchDecrypt_ctor(GnkBatchDecrypt *arg0, s8 arg1, s32 arg2, s32 arg3) {
     M2C_UNK GnkBatch_ctor(GnkBatch *, S8000DD0C *);
 
     GnkBatch_ctor((GnkBatch *)arg0, 0);
@@ -1202,6 +1202,6 @@ __declspec(section ".rodata") char lbl_803B39C0[30] = "_gnkBatchManager : Init T
 extern const u8 lbl_803B3A98[40];
 
 /* .sbss of this file */
-s32 gGnkBatchManager = 0;
+s32 gGnkBatchQueue = 0;
 
 } /* extern "C" */

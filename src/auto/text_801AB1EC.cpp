@@ -600,7 +600,7 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
     T_lbl_8056FFBC_f68 *SlgUnits_FindById(void *, s32);
     Ret801C8D28 SlgUnit_UpdateTransform(void *);
     M2C_UNK CollResult_Init(void *);
-    M2C_UNK fn_800617C8(void *, s32);
+    M2C_UNK CollResult_dtor(void *, s32);
     M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
     M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);
     M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
@@ -704,7 +704,7 @@ void fn_801ABB94(SlgCursorInvol *arg0) {
             } else {
                 fn_801AC3BC(arg0, (struct V4 *)&arg0->f5C, SlgUnits_FindById(&gSlgWork->f64_s, arg0->fD8));
             }
-            fn_800617C8(ctx, -1);
+            CollResult_dtor(ctx, -1);
         }
     }
 }
@@ -774,7 +774,7 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
     T_fn_801AC3BC_cam *GnkEnvGet(s32);
     Ret801C8D28 SlgUnit_UpdateTransform(void *);
     M2C_UNK CollResult_Init(void *);
-    M2C_UNK fn_800617C8(void *, s32);
+    M2C_UNK CollResult_dtor(void *, s32);
     M2C_UNK IzVec_Copy(struct V4 *);
     M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
     M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);
@@ -845,7 +845,7 @@ s32 fn_801AC0AC(SlgUnitCursorBase *arg0,T_fn_801AC0AC_arg1 *arg1) {
         arg1->f4 = t;
         arg1->f8 = t;
     }
-    fn_800617C8(&ctx, -1);
+    CollResult_dtor(&ctx, -1);
     return result;
 }
 

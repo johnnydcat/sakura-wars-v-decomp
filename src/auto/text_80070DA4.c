@@ -68,12 +68,12 @@ void MrsMesLog_Clear(MrsMesLog *arg0) {
 
 void MrsMesLog_Release(MrsMesLog *arg0) {
     M2C_UNK __destroy_new_array(s32, void *);
-    M2C_UNK ScrObjRef_dtor();
+    M2C_UNK RefObjHandle_dtor();
     s32 temp_r0;
 
     temp_r0 = arg0->fA4;
     if (temp_r0 != 0) {
-        __destroy_new_array(temp_r0, ScrObjRef_dtor);
+        __destroy_new_array(temp_r0, RefObjHandle_dtor);
         arg0->fA4 = 0;
     }
 }
@@ -119,8 +119,8 @@ s32 MrsMesLog_AddString(MrsMesLog *arg0, void *arg1) {
     s32 GnkNewArray(s32);
     void **__construct_new_array(s32, void *, void *, s32, s32);
     M2C_UNK __destroy_new_array(s32, void *);
-    M2C_UNK ScrObjRef_dtor();
-    void fn_800711B0(s32 *);
+    M2C_UNK RefObjHandle_dtor();
+    void ScrObjRef_ctor(s32 *);
     M2C_UNK IzFree(void *, s32);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
@@ -137,7 +137,7 @@ s32 MrsMesLog_AddString(MrsMesLog *arg0, void *arg1) {
     count = arg0->fA8;
     if (count == arg0->fAC) {
         n = arg0->fAC + 10;
-        arr = __construct_new_array(GnkNewArray(n * 4 + 0x10), fn_800711B0, ScrObjRef_dtor, 4, n);
+        arr = __construct_new_array(GnkNewArray(n * 4 + 0x10), ScrObjRef_ctor, RefObjHandle_dtor, 4, n);
         dst = arr;
         for (i = 0, offset = 0; i < arg0->fA8; offset += 4, dst++, i++) {
             str = *dst;
@@ -148,7 +148,7 @@ s32 MrsMesLog_AddString(MrsMesLog *arg0, void *arg1) {
             *dst = str;
         }
         if (arg0->fA4 != 0) {
-            __destroy_new_array(arg0->fA4, ScrObjRef_dtor);
+            __destroy_new_array(arg0->fA4, RefObjHandle_dtor);
             arg0->fA4 = 0;
         }
         arg0->fA4 = (s32)arr;
@@ -169,7 +169,7 @@ s32 MrsMesLog_AddString(MrsMesLog *arg0, void *arg1) {
     return count;
 }
 
-void fn_800711B0(s32 *arg0) {
+void ScrObjRef_ctor(s32 *arg0) {
     *arg0 = 0;
 }
 
@@ -222,13 +222,13 @@ u8 *MrsMesLog_GetEntry(MrsMesLog *arg0, s32 arg1) {
 
 void MrsMesLog_Reset(MrsMesLog *arg0) {
     M2C_UNK __destroy_new_array(s32, void *);
-    M2C_UNK ScrObjRef_dtor();
+    M2C_UNK RefObjHandle_dtor();
     s32 zero = 0;
 
     arg0->fA0 = zero;
     arg0->f9C = zero;
     if (arg0->fA4 != 0) {
-        __destroy_new_array(arg0->fA4, ScrObjRef_dtor);
+        __destroy_new_array(arg0->fA4, RefObjHandle_dtor);
         arg0->fA4 = zero;
     }
     arg0->fAC = 0;

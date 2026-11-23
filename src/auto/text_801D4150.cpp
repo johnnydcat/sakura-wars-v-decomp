@@ -56,8 +56,8 @@ typedef struct Gauge801D4150 {
     f32 f44;
     s32 f48;
 } Gauge801D4150;
-/* T_AdvAnalogLips_StateLoad_p: the resource file (GnuFile_ctor, Plaa.f98) and the object at Plaa.f1E4 (GnuSprite_ctor2) */
-#define T_AdvAnalogLips_StateLoad_p_MEMBERS \
+/* T_AdvAnalogLips_CmdStart_p: the resource file (GnuFile_ctor, Plaa.f98) and the object at Plaa.f1E4 (GnuSprite_ctor2) */
+#define T_AdvAnalogLips_CmdStart_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x30]; \
@@ -67,8 +67,8 @@ typedef struct Gauge801D4150 {
     u8 p44[0x4]; \
     s32 f48; \
     s32 f4C;
-typedef struct T_AdvAnalogLips_StateLoad_p { T_AdvAnalogLips_StateLoad_p_MEMBERS } T_AdvAnalogLips_StateLoad_p;
-/* the object of vtable AdvAnalogLips_vtbl ('PLAA'); its state functions AdvAnalogLips_StateLoad, AdvAnalogLips_State1, AdvAnalogLips_State2 are
+typedef struct T_AdvAnalogLips_CmdStart_p { T_AdvAnalogLips_CmdStart_p_MEMBERS } T_AdvAnalogLips_CmdStart_p;
+/* the object of vtable AdvAnalogLips_vtbl ('PLAA'); its state functions AdvAnalogLips_CmdStart, AdvAnalogLips_CmdStop, AdvAnalogLips_CmdLips are
  * pointers to members (lbl_804079E8, lbl_804079F4, lbl_80407A00) */
 typedef struct Entry801D4150 {
     s32 id;
@@ -106,7 +106,7 @@ typedef struct Plaa801D4150 {
     u8 f90;
     u8 p91[0x3];
     Layout801D4150 *f94;
-    struct T_AdvAnalogLips_StateLoad_p *f98;
+    struct T_AdvAnalogLips_CmdStart_p *f98;
     Gauge801D4150 *f9C;
     f32 fA0;
     f32 fA4;
@@ -136,16 +136,16 @@ typedef struct Plaa801D4150 {
 } Plaa801D4150;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
-typedef struct T_AdvAnalogLips_SetCursorPos_temp_r3_2 T_AdvAnalogLips_SetCursorPos_temp_r3_2;
+typedef struct T_AdvAnalogLips_SetShakeOffset_temp_r3_2 T_AdvAnalogLips_SetShakeOffset_temp_r3_2;
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
 struct Obj803DFE00_f40 { Obj803DFE00_f40_MEMBERS };
-#define T_AdvAnalogLips_SetCursorPos_temp_r3_2_MEMBERS \
+#define T_AdvAnalogLips_SetShakeOffset_temp_r3_2_MEMBERS \
     u8 p0[0xF8]; \
     f32 fF8; \
     f32 fFC;
-struct T_AdvAnalogLips_SetCursorPos_temp_r3_2 { T_AdvAnalogLips_SetCursorPos_temp_r3_2_MEMBERS };
+struct T_AdvAnalogLips_SetShakeOffset_temp_r3_2 { T_AdvAnalogLips_SetShakeOffset_temp_r3_2_MEMBERS };
 /* AdvAnalogLips_PartTable: the layout's part table (MrsResSet_Setup); f10 is a tag filled by the static initialiser */
 typedef struct Part801D4150 {
     s32 f0;
@@ -246,12 +246,12 @@ void *AdvAnalogLips_ctor(Plaa801D4150 *arg0, M2C_UNK arg1) {
     void AdvAnalogLips_Init(Plaa801D4150 *);
     void AdvAnalogLips_ResetParam(Plaa801D4150 *);
     M2C_UNK MrsUnit_AddCommandTable(void *, void *);
-    void fn_800711B0();
-    void ScrObjRef_dtor();
+    void ScrObjRef_ctor();
+    void RefObjHandle_dtor();
 
     MrsUnit_ctor(arg0, arg1, 0x1005);
     arg0->f10 = ((M2C_UNK *)AdvAnalogLips_vtbl);
-    __construct_array(arg0->fD0, fn_800711B0, ScrObjRef_dtor, 4, 5);
+    __construct_array(arg0->fD0, ScrObjRef_ctor, RefObjHandle_dtor, 4, 5);
     arg0->f1F0 = 0;
     arg0->f1F4 = 0;
     AdvAnalogLips_Init(arg0);
@@ -268,7 +268,7 @@ void *AdvAnalogLips_dtor(Plaa801D4150 *arg0, s32 arg1) {
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     M2C_UNK MrsUnit_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
-    void ScrObjRef_dtor();
+    void RefObjHandle_dtor();
 
     if (arg0 != NULL) {
         arg0->f10 = ((M2C_UNK *)AdvAnalogLips_vtbl);
@@ -279,7 +279,7 @@ void *AdvAnalogLips_dtor(Plaa801D4150 *arg0, s32 arg1) {
         if (&arg0->f1F0 != NULL) {
             DetachSound__Q34nw4r3snd11SoundHandleFv(&arg0->f1F0);
         }
-        __destroy_arr(arg0->fD0, ScrObjRef_dtor, 4, 5);
+        __destroy_arr(arg0->fD0, RefObjHandle_dtor, 4, 5);
         MrsUnit_dtor(arg0, 0);
         if (arg1 > 0) {
             GnkTask_Delete(arg0);
@@ -629,7 +629,7 @@ s32 AdvAnalogLips_GetResult(Plaa801D4150 *arg0, f32 *arg1) {
 }
 
 #pragma push
-void AdvAnalogLips_StateLoad(Plaa801D4150 *arg0) {
+void AdvAnalogLips_CmdStart(Plaa801D4150 *arg0) {
 void *GnkTask_New(s32);
 void *GnuFile_ctor(void*,void*,const char*,const char*,s32,s32,s32);
 void *MrsResSet_ctor(void*,void*,s32);
@@ -652,7 +652,7 @@ void AdvAnalogLips_DrawCallback(s32,s32);
 void MrsResSlot_Command2(s32,s32,void *,void *);
 s32 fail; void (*callback)(s32,s32); Plaa801D4150 *context; s32 done;
 Obj803DFE00V *p;
-T_AdvAnalogLips_StateLoad_p *file;
+T_AdvAnalogLips_CmdStart_p *file;
 s32 spr,tex,data,res,gtpa;
 s32 spr2,tex2; s32 spr3,tex3;
 u32 flags;
@@ -667,7 +667,7 @@ case 0:
 AdvAnalogLips_Release(arg0);AdvAnalogLips_Init(arg0);
 p=(Obj803DFE00V *)(GnkTask_New(0x168));
 if(p)p=(Obj803DFE00V *)(GnuFile_ctor(p,arg0,lbl_803C4FFC.s1E,lbl_803C4FFC.s2B,1,0,0));
-arg0->f98=(T_AdvAnalogLips_StateLoad_p *)p;
+arg0->f98=(T_AdvAnalogLips_CmdStart_p *)p;
 arg0->f58++;
 case 1:
 flags=arg0->f98->f4;
@@ -743,7 +743,7 @@ break;
 }
 }
 #pragma pop
-void AdvAnalogLips_State1(Plaa801D4150 *arg0) {
+void AdvAnalogLips_CmdStop(Plaa801D4150 *arg0) {
     M2C_UNK AdvAnalogLips_Release(Plaa801D4150 *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
@@ -756,14 +756,14 @@ void AdvAnalogLips_State1(Plaa801D4150 *arg0) {
 void AdvAnalogLips_SetValue(Plaa801D4150 *arg0, f32 arg1);
 #pragma push
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void AdvAnalogLips_State2(Plaa801D4150 *arg0) {
+void AdvAnalogLips_CmdLips(Plaa801D4150 *arg0) {
     M2C_UNK MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommand1(s32, s32, s32 *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     void MrsResSlot_Command1(void *, s32, s32 *);
     void SysRequestAdvSE(s32, void *, s32);
     extern void *gIzEmptyString;
-    void AdvAnalogLips_SetCursorPos(Plaa801D4150 *, f32, f32);
+    void AdvAnalogLips_SetShakeOffset(Plaa801D4150 *, f32, f32);
     f32 AdvAnalogLips_GetGaugeY(Plaa801D4150 *);
     M2C_UNK MrsResSlot_GetParts(s32);
     void MrsResSlot_Command2(s32, s32, void *, void *);
@@ -922,14 +922,14 @@ s32 v46;
         if (arg0->fA4 <= 20.0f) {
             y=IzFRand(4.0f)-2.0f;
             x=IzFRand(4.0f)-2.0f;
-            AdvAnalogLips_SetCursorPos(arg0, x, y);
+            AdvAnalogLips_SetShakeOffset(arg0, x, y);
         }
         if (arg0->fA4 <= 20.0f) {
             arg0->f4|=0x100;
             arg0->fCC=1.0f-arg0->fA4/20.0f;
         }
         if (arg0->fA4>0.0f) break;
-        AdvAnalogLips_SetCursorPos(arg0, 0.0f, 0.0f);
+        AdvAnalogLips_SetShakeOffset(arg0, 0.0f, 0.0f);
         arg0->f4|=0x20;
         arg0->f58++;
     case 10:
@@ -1061,12 +1061,12 @@ s32 v46;
         if(arg0->fA4>0.0f) {
             shake.value=IzFRand(8.0f)-4.0f;
             x=IzFRand(8.0f)-4.0f;
-            AdvAnalogLips_SetCursorPos(arg0, x, shake.value);
+            AdvAnalogLips_SetShakeOffset(arg0, x, shake.value);
             AdvAnalogLips_SetValue(arg0, 0.7f*IzSinIdx((s32)(6.0f*(65536.0f*arg0->fA4/80.0f))));
             break;
         }
         AdvAnalogLips_SetValue(arg0, 0.0f);
-        AdvAnalogLips_SetCursorPos(arg0, 0.0f, 0.0f);
+        AdvAnalogLips_SetShakeOffset(arg0, 0.0f, 0.0f);
         arg0->f58++;
     case 32:
         v41=5; MrsResSlot_Command1(T(4),2,&v41);
@@ -1093,17 +1093,17 @@ s32 v46;
     }
 }
 void *AdvAnalogLips_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvAnalogLips_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvAnalogLips_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_804079E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_StateLoad };
-void *lbl_804079F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_State1 };
-void *lbl_80407A00[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_State2, (void *)0x00000000 };
+void *lbl_804079E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdStart };
+void *lbl_804079F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdStop };
+void *lbl_80407A00[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvAnalogLips_CmdLips, (void *)0x00000000 };
 
 #pragma pop
 
-void AdvAnalogLips_SetCursorPos(Plaa801D4150 *arg0, f32 farg0, f32 farg1) {
+void AdvAnalogLips_SetShakeOffset(Plaa801D4150 *arg0, f32 farg0, f32 farg1) {
     M2C_UNK MrsResSlot_GetParts(s32);
     M2C_UNK MrsGetUnit(s32);
     Sprite801D4150 *temp_r3;
-    T_AdvAnalogLips_SetCursorPos_temp_r3_2 *temp_r3_2;
+    T_AdvAnalogLips_SetShakeOffset_temp_r3_2 *temp_r3_2;
     u32 flags;
 
     temp_r3 = (Sprite801D4150 *) MrsResSlot_GetParts((s32)arg0->f94->f38[0]);
@@ -1112,7 +1112,7 @@ void AdvAnalogLips_SetCursorPos(Plaa801D4150 *arg0, f32 farg0, f32 farg1) {
     temp_r3->fA0 = farg1;
     flags = flags | 0x80000000;
     temp_r3->fF0 = (s32) flags;
-    temp_r3_2 = (T_AdvAnalogLips_SetCursorPos_temp_r3_2 *)MrsGetUnit(0x1000);
+    temp_r3_2 = (T_AdvAnalogLips_SetShakeOffset_temp_r3_2 *)MrsGetUnit(0x1000);
     temp_r3_2->fF8 = farg0;
     temp_r3_2->fFC = farg1;
 }
@@ -1221,7 +1221,7 @@ f32 AdvAnalogLips_GetValue(Plaa801D4150 *);
 f32 AdvAnalogLips_GetGaugeY(Plaa801D4150 *);
 u32 fn_801D6838(Plaa801D4150 *, f32);
 u32 fn_801D6934(Plaa801D4150 *);
-M2C_UNK HyDrawColorPolysEx(void *, s32, s32, s32);
+M2C_UNK HyDrawColorStripProjEx(void *, s32, s32, s32);
 
 Vtx801D6B94 v[8];
 u32 color;
@@ -1238,9 +1238,9 @@ color=fn_801D6838(arg0,AdvAnalogLips_GetValue(arg0));
 v[0].color=v[1].color=v[2].color=v[3].color=color;
 color=((u32(*)(void*,f32))fn_801D6934)(arg0,AdvAnalogLips_GetValue(arg0));
 v[4].color=v[5].color=v[6].color=v[7].color=color;
-if((arg0->f4&0x100)&&(arg0->f4&0x80))HyDrawColorPolysEx(v,8,4,1);
-else if(arg0->f4&0x100)HyDrawColorPolysEx(v,4,4,1);
-else if(arg0->f4&0x80)HyDrawColorPolysEx(&v[4],4,4,1);
+if((arg0->f4&0x100)&&(arg0->f4&0x80))HyDrawColorStripProjEx(v,8,4,1);
+else if(arg0->f4&0x100)HyDrawColorStripProjEx(v,4,4,1);
+else if(arg0->f4&0x80)HyDrawColorStripProjEx(&v[4],4,4,1);
 }
 }
 

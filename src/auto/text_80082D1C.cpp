@@ -103,7 +103,7 @@ void *GnkBufferHeapAlloc(u32,s32);
 void GnkBufferHeapFree(void *);
 void GnuGetScreenRect(void *,s32);
 u32 __cvt_fp2unsigned(f32);
-s32 MrsClickLayer_AddArea(MrsClickLayerDebug *,s32,s32);
+s32 MrsClickLayer_HitTestScene(MrsClickLayerDebug *,s32,s32);
 void MrsClickLayerDebug_ClearAreaBits(MrsClickLayerDebug *);
 void MrsClickLayerDebug_SetAreaBit(MrsClickLayerDebug *,s32);
 void MrsClickLayerDebug_Highlight(MrsClickLayerDebug *,s32);
@@ -262,7 +262,7 @@ heightDone:
  for(y=0,rowOffset=0;(f32)y<arg0->f4C-arg0->f44;rowOffset+=width,y++) {
  dst=pixels+rowOffset;
  for(x=0;(f32)x<arg0->f48-arg0->f40;dst++,x++) {
- color=MrsClickLayer_AddArea(arg0,x+(s32)arg0->f40,y+(s32)arg0->f44);
+ color=MrsClickLayer_HitTestScene(arg0,x+(s32)arg0->f40,y+(s32)arg0->f44);
  *dst=color;MrsClickLayerDebug_SetAreaBit(arg0,color);
  }
  }
@@ -320,7 +320,7 @@ u32 IzTexInfo_GetWidth(void *);
 u32 IzTexInfo_GetHeight(void *);
 f32 IzFAbs(f32);
 void HyEnv_SetDrawTexture(s32,void *);
-void HyDrawTexPoly(void *,s32,s32);
+void HyDrawTexStripProj(void *,s32,s32);
 void HyDbgPrint_Push(void);
 void HyDbgPrint_SetSize(s32);
 void IzDbgPrint(f32,f32,const char *,...);
@@ -352,7 +352,7 @@ x1=arg0->f48;
 vertices[2].x=x1;vertices[2].y=y0;vertices[2].z=0.0f;vertices[2].u=u1;vertices[2].v=v0;vertices[2].color=color;
 vertices[3].x=x1;vertices[3].y=y1;vertices[3].z=0.0f;vertices[3].u=u1;vertices[3].v=v1;vertices[3].color=color;
 HyEnv_SetDrawTexture(gHyCurrentEnv,arg0->f38);
-HyDrawTexPoly(vertices,4,1);
+HyDrawTexStripProj(vertices,4,1);
 HyDbgPrint_Push();HyDbgPrint_SetSize(12);
 IzDbgPrint(400.0f,30.0f,lbl_803E92A0,arg0->f54);
 HyDbgPrint_Pop();GnuEnvChange_dtor(state,-1);
@@ -365,7 +365,7 @@ void *MrsPlane_GetNextLayer(void *,void *,s32);
 void *MrsScene_GetFirstPlane(void *,s32);
 void *MrsScene_GetNextPlane(void *,void *,s32);
 
-s32 MrsClickLayer_AddArea(MrsClickLayerDebug *arg0, s32 arg1, s32 arg2) {
+s32 MrsClickLayer_HitTestScene(MrsClickLayerDebug *arg0, s32 arg1, s32 arg2) {
 void GnkTagErrorf(void *,char *,...);
 void *MrsPlane_GetFirstLayer(void *,s32);
 void *MrsPlane_GetNextLayer(void *,void *,s32);

@@ -305,7 +305,7 @@ void AbkAction619_CalcUpdate(AbkAction619 *arg0, void *arg1, f32 arg2) {
     f32 IzVec_Dot(void *, void *);
     void IzVec_Scale(void *, void *, f32);
     M2C_UNK IzVec_Add();
-    void HyEnv_ClearDepth(void *, void *);
+    void HyEnv_Clear2(void *, void *);
     void AbkAction619_LoadKey(AbkAction619 *, s32);
     f32 IzVecDistance(void *, void *);
     extern T_lbl_805709A0 *gHyCurrentEnv;
@@ -433,7 +433,7 @@ void AbkAction619_CalcUpdate(AbkAction619 *arg0, void *arg1, f32 arg2) {
                 ((V_fn_80029CDC_arg0_f40_i_16 *)(arg0->f40 + i * 16))->fC = d;
             }
         }
-        HyEnv_ClearDepth((void *) gHyCurrentEnv, &arg0->f30);
+        HyEnv_Clear2((void *) gHyCurrentEnv, &arg0->f30);
         return;
     }
     arg0->f0 |= 0x40000000;

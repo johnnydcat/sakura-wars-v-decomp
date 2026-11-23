@@ -22,7 +22,7 @@ extern "C" {
     f32 f124; \
     u16 f128;
 typedef struct T_AdvClickCursor_Phase3Pre_p { T_AdvClickCursor_Phase3Pre_p_MEMBERS } T_AdvClickCursor_Phase3Pre_p;
-/* T_AdvClick_Init_arg0: object behind AdvClick_Init:arg0, AdvClick_Release:arg0, AdvClick_State1:arg0 (inferred from its accesses, s51) */
+/* T_AdvClick_Init_arg0: object behind AdvClick_Init:arg0, AdvClick_Release:arg0, AdvClick_CmdStop:arg0 (inferred from its accesses, s51) */
 #define T_AdvClick_Init_arg0_MEMBERS \
     u8 p0[0x94]; \
     struct Obj * f94; \
@@ -602,17 +602,17 @@ void AdvClick_AddCollision(Table801FCCDC *arg0, s32 arg1, s16 arg2) {
     arg0->count += 1;
 }
 
-typedef struct V_AdvClick_SetCollision_arg0_i_8 {
+typedef struct V_AdvClick_RemoveCollision_arg0_i_8 {
     u8 p0[0xEC];
     s16 fEC;
-} V_AdvClick_SetCollision_arg0_i_8;
-void AdvClick_SetCollision(Obj80409E40 *arg0, s32 arg1) {
+} V_AdvClick_RemoveCollision_arg0_i_8;
+void AdvClick_RemoveCollision(Obj80409E40 *arg0, s32 arg1) {
 M2C_UNK IzMemCopy(void *, void *, s32);
 s32 n;
 s32 i;
 n=arg0->fE8;
 for(i=0;i<n;i++) {
-V_AdvClick_SetCollision_arg0_i_8 *vV_fn_801FCD78_arg0_i_8 = (V_AdvClick_SetCollision_arg0_i_8 *)((u8*)arg0+i*8);
+V_AdvClick_RemoveCollision_arg0_i_8 *vV_fn_801FCD78_arg0_i_8 = (V_AdvClick_RemoveCollision_arg0_i_8 *)((u8*)arg0+i*8);
 if(arg1==vV_fn_801FCD78_arg0_i_8->fEC) break;
 }
 n=n-1;
@@ -704,11 +704,11 @@ void AdvClick_UpdateAreas(Obj80409E4C *arg0, f32 arg1, f32 arg2) {
         u8 padA4[0x4C];
         u32 flags;
     } Item801FCEF0;
-    s32 fn_80092D54(void);
-    void fn_80092D24(f32 *, f32 *);
+    s32 MrsPad_IsPointerValid(void);
+    void MrsPad_GetPointerPos(f32 *, f32 *);
     void *MrsScene_GetFirstPlane(void *, s32);
     void *MrsScene_GetNextPlane(void *, void *, s32);
-    s32 MrsClickLayer_AddArea(void *, s32, s32);
+    s32 MrsClickLayer_HitTestScene(void *, s32, s32);
     void GnuVibStartSimple(s32);
     void AdvClickCursor_UpdateShape(AdvClickCursor *, s32);
 
@@ -725,13 +725,13 @@ void AdvClick_UpdateAreas(Obj80409E4C *arg0, f32 arg1, f32 arg2) {
     s32 i;
     s32 found;
 
-    if (fn_80092D54() == 0 && c->active == 0) {
+    if (MrsPad_IsPointerValid() == 0 && c->active == 0) {
         c->x = c->homeX;
         c->y = c->homeY;
         c->stopped = 1;
     } else {
         c->active = 1;
-        fn_80092D24(&sx, &sy);
+        MrsPad_GetPointerPos(&sx, &sy);
         x = sx;
         c->x = x;
         c->y = sy;
@@ -782,7 +782,7 @@ void AdvClick_UpdateAreas(Obj80409E4C *arg0, f32 arg1, f32 arg2) {
         if (--c->seTimer < 0) {
             c->seTimer = 0;
         }
-        if (fn_80092D54() != 0 && c->moveTimer == 0) {
+        if (MrsPad_IsPointerValid() != 0 && c->moveTimer == 0) {
             if (c->stopped == 1) {
                 if (0.0f < c->x && c->x < 640.0f && 0.0f < c->y && c->y < 480.0f) {
                     x = c->x;
@@ -924,7 +924,7 @@ void AdvClick_UpdateAreas(Obj80409E4C *arg0, f32 arg1, f32 arg2) {
         }
     }
     Obj80409E4C *vObj80409E4C2 = (Obj80409E4C *)c;
-    c->area = MrsClickLayer_AddArea(vObj80409E4C2->f2F0, (s32)c->x, (s32)c->y);
+    c->area = MrsClickLayer_HitTestScene(vObj80409E4C2->f2F0, (s32)c->x, (s32)c->y);
     n = c->areaCount;
     c->areaValue = 0;
     found = 0;
@@ -991,7 +991,7 @@ void AdvClick_SaveHsl(AdvClick *arg0, void *arg1, s8 *arg2) {
     }
 }
 
-void AdvClick_StateInitCursor(Obj80409E28 *arg0) {
+void AdvClick_CmdStart(Obj80409E28 *arg0) {
     void *GnkTask_New(s32);
     void MrsUnit_SetResult(void *, s32 *);
     void GnkTagErrorf(void *, const char *, ...);
@@ -1032,7 +1032,7 @@ void AdvClick_StateInitCursor(Obj80409E28 *arg0) {
     }
 }
 
-void AdvClick_State1(T_AdvClick_Init_arg0 *arg0) {
+void AdvClick_CmdStop(T_AdvClick_Init_arg0 *arg0) {
     void AdvClick_Release(T_AdvClick_Init_arg0 *);
     void AdvClick_Init(T_AdvClick_Init_arg0 *);
     void MrsUnit_SetResult(void *, s32 *);
@@ -1044,7 +1044,7 @@ void AdvClick_State1(T_AdvClick_Init_arg0 *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvClick_State2(Obj80409E40 *arg0) {
+void AdvClick_CmdLoadHsl(Obj80409E40 *arg0) {
     u64 IzHslNode_GetChild(Pair801FDDD4 *, s32);
     u64 IzHslNode_GetValue(Pair801FDDD4 *);
     u64 IzHslNode_GetNext(Pair801FDDD4 *);
@@ -1165,7 +1165,7 @@ void AdvClick_HideDebugLayer(Obj80409E4C *arg0) {
     }
 }
 
-void AdvClick_State3(Obj80409E4C *arg0) {
+void AdvClick_CmdCursor(Obj80409E4C *arg0) {
     void SysRequestAdvSE(s32,s32,s32); void MrsClickLayerDebug_Highlight(void*,s32); s32 MrsClickLayerDebug_HasArea(void*,s32);
     s32 MrsPad_IsTrigger(u64); void MrsPad_GetCursorMove(f32*,f32*,s32); void fn_80092D94(s32);
     void MrsUnit_SetResult(void*,s32*); void AdvClickCursor_ResetShape(AdvClickCursor *,s32); void AdvClick_UpdateAreas(Obj80409E4C *,f32,f32);
@@ -1305,10 +1305,10 @@ extern void IzTask_Slot30();
 void *AdvClick_CommandTable[0x1A] = { (void *)0x00000001, (void *)&lbl_805745F0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)&lbl_805745F8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000003, (void *)&lbl_80574600, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x100A1000, (void *)&lbl_80574608, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_80574610, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 void *AdvClick_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvClick_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvClick_SaveHsl, (void *)MrsUnit_PrintStatus };
 void *AdvClickCursor_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvClickCursor_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvClickCursor_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvClickCursor_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
-void *lbl_80409E28[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_StateInitCursor };
-void *lbl_80409E34[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_State1 };
-void *lbl_80409E40[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_State2 };
-void *lbl_80409E4C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_State3 };
+void *lbl_80409E28[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdStart };
+void *lbl_80409E34[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdStop };
+void *lbl_80409E40[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdLoadHsl };
+void *lbl_80409E4C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvClick_CmdCursor };
 void AdvClick_SInit(void) {
     extern const V3_1FE4FC lbl_803C9750;
     (*(Tbl_1FE4FC *)AdvClick_CommandTable).entries[0].v = (*(V3_1FE4FC *)lbl_80409E28);

@@ -118,7 +118,7 @@ void IzScreenFx_RestoreModelMtx(void) {
     lbl_8056FB10 = -1;
 }
 
-M2C_UNK fn_80399ECC(s32 arg0) {
+M2C_UNK IzScreenFx_DrawStatic(s32 arg0) {
     void IzScreenFx_SaveModelMtx(void);
     void IzScreenFx_RestoreModelMtx(void);
     void IzModel_DrawStatic(s32);
@@ -128,7 +128,7 @@ M2C_UNK fn_80399ECC(s32 arg0) {
     IzScreenFx_RestoreModelMtx();
 }
 
-void fn_80399F04(void *arg0, s32 arg1, s32 arg2) {
+void IzScreenFx_DrawStaticMtx(void *arg0, s32 arg1, s32 arg2) {
     void IzScreenFx_SaveModelMtx(void);
     void IzScreenFx_RestoreModelMtx(void);
     void IzModel_DrawStaticMtx();
@@ -138,7 +138,7 @@ void fn_80399F04(void *arg0, s32 arg1, s32 arg2) {
     IzScreenFx_RestoreModelMtx();
 }
 
-void fn_80399F5C(void *arg0, void *arg1, f32 farg0) {
+void IzScreenFx_DrawMotion(void *arg0, void *arg1, f32 farg0) {
     void IzScreenFx_SaveModelMtx(void);
     void IzScreenFx_RestoreModelMtx(void);
     M2C_UNK IzModel_DrawMotion(ObjRef, ObjRef, f32);
@@ -148,7 +148,7 @@ void fn_80399F5C(void *arg0, void *arg1, f32 farg0) {
     IzScreenFx_RestoreModelMtx();
 }
 
-void fn_80399FB4(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2) {
+void IzScreenFx_DrawMotionBlend(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2) {
     void IzScreenFx_SaveModelMtx(void);
     void IzScreenFx_RestoreModelMtx(void);
 
@@ -157,7 +157,7 @@ void fn_80399FB4(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 f
     IzScreenFx_RestoreModelMtx();
 }
 
-s32 fn_8039A03C(void *arg0, void *arg1) {
+s32 IzScreenFx_DrawPose(void *arg0, void *arg1) {
     void IzScreenFx_SaveModelMtx(void);
     void IzScreenFx_RestoreModelMtx(void);
     M2C_UNK IzModel_DrawPose(void *, void *);

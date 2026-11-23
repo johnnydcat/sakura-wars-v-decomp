@@ -34,7 +34,7 @@ typedef struct S801CE254_next {
     u8 p50[0x10]; \
     s32 f60;
 typedef struct S_fn_80197728_801CE104 { S_fn_80197728_801CE104_MEMBERS } S_fn_80197728_801CE104;
-/* S801CE254_next: pointer type inferred from use (tinf): AdvCameraCollision_Release:next, AdvCameraCollision_Release:p, AdvCameraCollision_UpdateInfos:current, AdvCameraCollision_UpdateInfos:obj, AdvCameraCollision_UpdateInfos:prev, AdvCameraCollision_UpdateInfos:src, AdvCameraCollision_FindInfo:p, AdvCameraCollision_FindInfoByPlane:p, AdvCameraCollision_AddInfo:temp_r3, AdvCameraCollision_Phase3Pre:item, AdvCameraCollision_Phase3Pre:node, fn_801C */
+/* S801CE254_next: pointer type inferred from use (tinf): AdvCameraCollision_Release:next, AdvCameraCollision_Release:p, AdvCameraCollision_UpdateInfos:current, AdvCameraCollision_UpdateInfos:obj, AdvCameraCollision_UpdateInfos:prev, AdvCameraCollision_UpdateInfos:src, AdvCameraCollision_FindInfo:p, AdvCameraCollision_FindInfoById1:p, AdvCameraCollision_AddInfo:temp_r3, AdvCameraCollision_Phase3Pre:item, AdvCameraCollision_Phase3Pre:node, fn_801C */
 #include "cls/GnuDebugConsole.h"
 typedef struct StrPool_803C4D3C { char s0[33]; char s21[16]; char s31[6]; char s37[4]; char s3B[4]; char s3F[10]; char s49[3]; char s4C[8]; } StrPool_803C4D3C;
 /* pointee structs (pointer analysis, s58) */
@@ -220,7 +220,7 @@ void AdvCameraCollision_Release(AdvCameraCollision *arg0) {
 
 M2C_UNK AdvCameraCollision_UpdateInfos(AdvCameraCollision *arg0) {
 void *MrsScene_GetFirstPlane(void *,s32); void *MrsScene_GetNextPlane(void *,void *,s32);
-void *AdvCameraCollision_FindInfo(AdvCameraCollision *,u32);void *AdvCameraCollision_FindInfoByPlane(AdvCameraCollision *,s32);
+void *AdvCameraCollision_FindInfo(AdvCameraCollision *,u32);void *AdvCameraCollision_FindInfoById1(AdvCameraCollision *,s32);
 extern f32 lbl_8056F530;
 extern f32 lbl_8056F534;
 S801CE254_next *prev;
@@ -235,7 +235,7 @@ while(node){
 if(!AdvCameraCollision_FindInfo(arg0,node->fA0)){
 obj=(S801CE254_next *)GnkNew(0x15C); obj->f0=((s32)node->fA0);
 AdvCameraCollision_ParseHsl(arg0,node->f94,node->f98,(Pose801CE *)&obj->f14);
-src=(S801CE254_next *)AdvCameraCollision_FindInfoByPlane(arg0,node->f94);
+src=(S801CE254_next *)AdvCameraCollision_FindInfoById1(arg0,node->f94);
 if(src){
 obj->f4=src->f4;
 obj->f8=src->f8;
@@ -273,7 +273,7 @@ void *AdvCameraCollision_FindInfo(AdvCameraCollision *arg0, u32 arg1) {
     return NULL;
 }
 
-void *AdvCameraCollision_FindInfoByPlane(AdvCameraCollision *arg0, s32 arg1) {
+void *AdvCameraCollision_FindInfoById1(AdvCameraCollision *arg0, s32 arg1) {
     void *MrsScene_FindPlane(void *, s32);
     void *MrsGetUnit(M2C_UNK);
     void *id;
@@ -506,7 +506,7 @@ f32 IzFAbs(f32);
 M2C_UNK HyDbgPrint_Push(void);
 M2C_UNK HyDbgPrint_SetSize(s32);
 M2C_UNK HyDbgPrint_Pop(void);
-void HyDrawColorPoly(void *,s32,s32);
+void HyDrawColorStripProj(void *,s32,s32);
 M2C_UNK IzDbgPrint(const char *,...);
 
 extern const u32 lbl_803C4D00[];
@@ -540,7 +540,7 @@ quad.v[0].x=x0; quad.v[0].y=y0; quad.v[0].z=z; quad.v[0].color=color;
 quad.v[1].x=x0; quad.v[1].y=y1; quad.v[1].z=z; quad.v[1].color=color;
 quad.v[2].x=x1; quad.v[2].y=y0; quad.v[2].z=z; quad.v[2].color=color;
 quad.v[3].x=x1; quad.v[3].y=y1; quad.v[3].z=z; quad.v[3].color=color;
-HyDrawColorPoly(&quad,4,1);
+HyDrawColorStripProj(&quad,4,1);
 value=AdvCameraCollision_GetRate(arg0,(u32)node->f0,i);
 HyDbgPrint_Push(); HyDbgPrint_SetSize(12);
 IzDbgPrint(lbl_803C4D3C.s4C,5.0f+rect[0],5.0f+rect[1],i,(s32)value);

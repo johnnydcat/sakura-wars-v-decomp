@@ -51,11 +51,11 @@ typedef struct Obj8040B4BC { Obj8040B4BC_MEMBERS } Obj8040B4BC;
 typedef struct Obj8040B4C8 { Obj8040B4C8_MEMBERS } Obj8040B4C8;
 #include "cls/IzHslElement.h"
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_AdvSuspend_State2_chunk T_AdvSuspend_State2_chunk;
-typedef struct T_AdvSuspend_State2_buffer T_AdvSuspend_State2_buffer;
-typedef struct T_AdvSuspend_State3_owner T_AdvSuspend_State3_owner;
-typedef struct T_AdvSuspend_State3_sys T_AdvSuspend_State3_sys;
-#define T_AdvSuspend_State2_chunk_MEMBERS \
+typedef struct T_AdvSuspend_CmdMemSave_chunk T_AdvSuspend_CmdMemSave_chunk;
+typedef struct T_AdvSuspend_CmdMemSave_buffer T_AdvSuspend_CmdMemSave_buffer;
+typedef struct T_AdvSuspend_CmdLoad_owner T_AdvSuspend_CmdLoad_owner;
+typedef struct T_AdvSuspend_CmdLoad_sys T_AdvSuspend_CmdLoad_sys;
+#define T_AdvSuspend_CmdMemSave_chunk_MEMBERS \
     u32 f0; \
     u8 f4; \
     u8 f5; \
@@ -64,21 +64,21 @@ typedef struct T_AdvSuspend_State3_sys T_AdvSuspend_State3_sys;
     u32 f8; \
     u32 fC; \
     u8 f10[0x4]; /* the chunk's records */
-struct T_AdvSuspend_State2_chunk { T_AdvSuspend_State2_chunk_MEMBERS };
-#define T_AdvSuspend_State2_buffer_MEMBERS \
+struct T_AdvSuspend_CmdMemSave_chunk { T_AdvSuspend_CmdMemSave_chunk_MEMBERS };
+#define T_AdvSuspend_CmdMemSave_buffer_MEMBERS \
     void *f0; \
     s32 f4; \
     u8 p8[0x10C];
-struct T_AdvSuspend_State2_buffer { T_AdvSuspend_State2_buffer_MEMBERS };
-#define T_AdvSuspend_State3_owner_MEMBERS \
+struct T_AdvSuspend_CmdMemSave_buffer { T_AdvSuspend_CmdMemSave_buffer_MEMBERS };
+#define T_AdvSuspend_CmdLoad_owner_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     s32 f8; \
     u8 pC[0x7C]; \
     u32 f88; \
     u32 f8C;
-struct T_AdvSuspend_State3_owner { T_AdvSuspend_State3_owner_MEMBERS };
-typedef struct T_AdvSuspend_State3_sys { u8 p0[0xBC]; union { struct T_AdvSuspend_State3_owner *fBC; void *fBC_1; }; } T_AdvSuspend_State3_sys;
+struct T_AdvSuspend_CmdLoad_owner { T_AdvSuspend_CmdLoad_owner_MEMBERS };
+typedef struct T_AdvSuspend_CmdLoad_sys { u8 p0[0xBC]; union { struct T_AdvSuspend_CmdLoad_owner *fBC; void *fBC_1; }; } T_AdvSuspend_CmdLoad_sys;
 /* pointee structs (pointer analysis, s58) */
 /* a pointer to member function as its three words {this offset, vtable slot (-1: not virtual), function} */
 typedef struct S3 {
@@ -195,7 +195,7 @@ void AdvSuspend_Phase2Pre(void) {
 
 }
 
-void AdvSuspend_State0(void *arg0) {
+void AdvSuspend_CmdStart(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -203,7 +203,7 @@ void AdvSuspend_State0(void *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvSuspend_State1(void *arg0) {
+void AdvSuspend_CmdStop(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -211,18 +211,18 @@ void AdvSuspend_State1(void *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvSuspend_State2(Obj8040B4BC *arg0) {
+void AdvSuspend_CmdMemSave(Obj8040B4BC *arg0) {
 void GnkTagErrorf(void*,char*,...);void MrsUnit_SetResult(void*,s32*);
-void *MrsMemory_GetAreaAddr(s32);s32 MrsMemory_GetAreaSize(s32);u8 fn_80010730(void);
+void *MrsMemory_GetAreaAddr(s32);s32 MrsMemory_GetAreaSize(s32);u8 GnkFileGetDiskNo(void);
 s32 ScrFlag_Get(void);s32 ScrFlag_SaveSuspend(s32,void*,s32);
 s32 ScrSystem_Get(void);s32 ScrSystem_BeginSave(s32,void*,s32);s32 ScrSystem_EndSave(s32);
 s32 MrsGetUnit(s32);s32 MrsMesLog_SaveBinary(s32,void*);s32 AdvCameraPicture_SaveFilm(s32,void*,s32,s32);
 void IzHslElement_ctorRoot(void*);void *MrsUnitManager_Get(void);void IzHslWriter_Build(void*,void*,s32,s32);
 void GnkDeleteArray(void*);void IzHslElement_dtor(void*,s32);void *IzMemCopy(void*,const void*,u32);
 s32 SysSuspendWork_GetAdvWorkSize(void);void *SysSuspendWork_GetAdvWork(void);
-extern Str803C96B0 lbl_803C96B0;extern u8 MrsDebugGammaRoot_vtbl[];
-T_AdvSuspend_State2_buffer buffer;IzHslElement path;s32 error,invalid,success;
-T_AdvSuspend_State2_chunk *chunk; S80213CA4 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; S80213CA4 *copy;void *dest;
+extern Str803C96B0 lbl_803C96B0;extern u8 lbl_803E7A88[];
+T_AdvSuspend_CmdMemSave_buffer buffer;IzHslElement path;s32 error,invalid,success;
+T_AdvSuspend_CmdMemSave_chunk *chunk; S80213CA4 *data; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; S80213CA4 *copy;void *dest;
 switch(arg0->f58) {
 case -1:
 fail:
@@ -237,9 +237,9 @@ if(!((u8 *)data) || (u32)capacity<=0x20) {invalid=-1;MrsUnit_SetResult(arg0,&inv
 data->f0=0x41535650;data->f4=0;data->f8=0x10000000;
 data->fE=0;data->fC=0;
 arg0->f9C=0x10;
-chunk=(T_AdvSuspend_State2_chunk *)(((u8 *)data)+swapSaveWord(data->f8));
+chunk=(T_AdvSuspend_CmdMemSave_chunk *)(((u8 *)data)+swapSaveWord(data->f8));
 chunk->f0=0;
-chunk->f4=fn_80010730();chunk->f5=0;chunk->f6=0;chunk->f7=0;
+chunk->f4=GnkFileGetDiskNo();chunk->f5=0;chunk->f6=0;chunk->f7=0;
 chunk->f8=0;chunk->fC=0;
 position=arg0->f9C+0x10;arg0->f9C=position;
 result=ScrFlag_SaveSuspend(ScrFlag_Get(),arg0->f94_b+position,arg0->f98-position);
@@ -267,7 +267,7 @@ position=arg0->f9C+result;arg0->f9C=position;
 if(position>arg0->f98||result<=0)goto fail;
 arg0->f58++;return;
 case 3:
-IzHslElement_ctorRoot(&path);path.f0=MrsDebugGammaRoot_vtbl;
+IzHslElement_ctorRoot(&path);path.f0=lbl_803E7A88;
 SaveManagerPath(MrsUnitManager_Get(),&path,lbl_803C96B0.s14);
 IzHslWriter_Build(&buffer,&path,0,0x40000);
 copy=(S80213CA4 *)(arg0->f94_b+arg0->f9C);
@@ -288,14 +288,14 @@ success=0;MrsUnit_SetResult(arg0,&success);return;
 }
 }
 
-typedef struct V_AdvSuspend_State3_MrsGetUnit_0x100d {
+typedef struct V_AdvSuspend_CmdLoad_fn_80095D1C_0x100d {
     u8 p0[0x4];
     u32 f4;
-} V_AdvSuspend_State3_MrsGetUnit_0x100d;
+} V_AdvSuspend_CmdLoad_fn_80095D1C_0x100d;
 #pragma cplusplus on
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma opt_lifetimes off
-extern "C" void AdvSuspend_State3(Obj8040B4C8 *arg0) {
+extern "C" void AdvSuspend_CmdLoad(Obj8040B4C8 *arg0) {
 void *SysSuspendWork_GetAdvWork(void);s32 SysSuspendWork_GetAdvWorkSize(void);void *GnkTask_New(s32);
 s32 GnkEnvGetLastIndex(void);void *GnuWipeColorFade_ctor(void*,void*,s32,s32);
 void GnuWipeColorFade_SetParam(void*,u32,f32,f32,f32);void GnuWipe_SetVisible(void*,s32);void GnuWipe_Start(void*);s32 GnuWipe_IsBusy(void*);void GnuWipe_StartOut(void*);
@@ -308,7 +308,7 @@ void MrsUnit_PostCommandWait1(void*,void*,s32,void*);void MrsUnit_PostCommandWai
 void IzFree(void*,s32);s32 strlen(const char*);void *IzStringRep_Create(void**,char*,s32,s32);
 extern Str803C96B0 lbl_803C96B0;
 SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
-void *p;u8 *chunk; s32 manager;u8 *other;T_AdvSuspend_State3_owner *owner; s32 len;
+void *p;u8 *chunk; s32 manager;u8 *other;T_AdvSuspend_CmdLoad_owner *owner; s32 len;
 switch(arg0->f58){
 case 0:
 arg0->f94=(S80213CA4 *)(SysSuspendWork_GetAdvWork());arg0->f98=SysSuspendWork_GetAdvWorkSize();arg0->f9C=0;
@@ -317,27 +317,27 @@ arg0->fA0=p;GnuWipeColorFade_SetParam(p,0xff000000,0.0f,0.0f,30.0f);
 GnuWipe_SetVisible(arg0->fA0,1);GnuWipe_Start(arg0->fA0);arg0->f58++;
 case 1:
 if(GnuWipe_IsBusy(arg0->fA0))break;
-{S80213CA4 *data=arg0->f94;T_AdvSuspend_State2_chunk *base=(T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data);
+{S80213CA4 *data=arg0->f94;T_AdvSuspend_CmdMemSave_chunk *base=(T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data);
 chunk=base->f10;
 GnkFileChangeDisk(base->f4);}manager=MrsGetUnit(0x114);MrsMesLog_LoadBinary(manager,GnuChunk_Find(chunk,0x4d4c4f47,0));
 other=(u8*)MrsGetUnit(0x100d);
 AdvCameraPicture_LoadFilm((s32)other,GnuChunk_FindNth(chunk,0x41504943,0,0),2);
 AdvCameraPicture_LoadFilm((s32)other,GnuChunk_FindNth(chunk,0x41504943,1,0),0);arg0->f58++;break;
 case 2:
-if(((V_AdvSuspend_State3_MrsGetUnit_0x100d *)(MrsGetUnit(0x100d)))->f4&0x80000000)break;
+if(((V_AdvSuspend_CmdLoad_fn_80095D1C_0x100d *)(MrsGetUnit(0x100d)))->f4&0x80000000)break;
 {S80213CA4 *data=arg0->f94;
-p=GnuChunk_Find(((T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10,0x53504552,0);}
+p=GnuChunk_Find(((T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10,0x53504552,0);}
 if(!ScrFlag_LoadSuspend(ScrFlag_Get(),p))goto failed;
 {S80213CA4 *data=arg0->f94;
-chunk=((T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
+chunk=((T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
 IzHslNode_Init(&word);IzHsl_GetRoot(&word,GnuChunk_Find(chunk,0x4748534c,0));
 temp.value=IzHslNode_GetChildNamed(&word,lbl_803C96B0.s14,0);word=temp;copy=word;
-owner=(T_AdvSuspend_State3_owner *)(MrsUnitManager_Get());owner->f88=copy.words.hi;owner->f8C=copy.words.lo;
+owner=(T_AdvSuspend_CmdLoad_owner *)(MrsUnitManager_Get());owner->f88=copy.words.hi;owner->f8C=copy.words.lo;
 assigned=copy;param=&owner->f88;MrsUnit_PostCommandWait1(arg0,owner,3,&param);arg0->f58++;break;
 case 3:
 {S80213CA4 *data=arg0->f94;
-chunk=((T_AdvSuspend_State2_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
-owner=(T_AdvSuspend_State3_owner *)ScrSystem_Get();owner->f4|=0x8000;
+chunk=((T_AdvSuspend_CmdMemSave_chunk *)(swapSaveWord(data->f8)+(u8 *)data))->f10;}
+owner=(T_AdvSuspend_CmdLoad_owner *)ScrSystem_Get();owner->f4|=0x8000;
 p=GnuChunk_Find(chunk,0x53535645,0);if(!ScrSystem_Resume(ScrSystem_Get(),p))goto recover;
 GnuWipe_StartOut(arg0->fA0);arg0->f58++;break;
 case 4:
@@ -354,7 +354,7 @@ arg0->f58=10;
 {void *child=arg0->fA0;if(child){
 ((Obj803DFE00V*)child)->m800074F8();
 arg0->fA0=0;}}
-{T_AdvSuspend_State3_sys *sys =(T_AdvSuspend_State3_sys *)MrsGetUnit(0x1000);void *name;p=lbl_803C96B0.s1C;
+{T_AdvSuspend_CmdLoad_sys *sys =(T_AdvSuspend_CmdLoad_sys *)MrsGetUnit(0x1000);void *name;p=lbl_803C96B0.s1C;
 owner=sys->fBC;if(owner&&--owner->f8==0)IzFree(owner,0);
 if(p&&*(char*)p){len=strlen((char*)p);
 if(!p||len<=0)name=0;else name=IzStringRep_Create((void**)(&sys->fBC),(char*)p,len,0);
@@ -367,10 +367,10 @@ arg0->f58=11;error=-1;MrsUnit_SetResult(arg0,&error);break;
 }
 }
 void *AdvSuspend_vtbl[0x13] __attribute__((aligned(8))) = { (void *)0x00000000, (void *)0x00000000, (void *)AdvSuspend_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvSuspend_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
-S3 lbl_8040B4A4 = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_State0 };
-S3 lbl_8040B4B0 = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_State1 };
-S3 lbl_8040B4BC = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_State2 };
-PtmfConst80213264 lbl_8040B4C8 = { { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_State3 }, 0 };
+S3 lbl_8040B4A4 = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdStart };
+S3 lbl_8040B4B0 = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdStop };
+S3 lbl_8040B4BC = { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdMemSave };
+PtmfConst80213264 lbl_8040B4C8 = { { 0x00000000, 0xFFFFFFFF, (u32)AdvSuspend_CmdLoad }, 0 };
 
 #pragma opt_propagation reset
 #pragma cplusplus off
@@ -534,7 +534,7 @@ s32 fn_802141F4(const S80213CA4 *arg0) {
     size = arg0->f8;
     lo = (size >> 24) | ((size >> 8) & 0xFF00);
     hi = (size << 24) | ((size << 8) & 0xFF0000);
-    temp_r31 = GnuChunk_Find(((T_AdvSuspend_State2_chunk *)((u8 *)arg0 + (lo | hi)))->f10, 0x53504552, 0);
+    temp_r31 = GnuChunk_Find(((T_AdvSuspend_CmdMemSave_chunk *)((u8 *)arg0 + (lo | hi)))->f10, 0x53504552, 0);
     return ScrFlag_CheckSaveData(ScrFlag_Get(), temp_r31) != 0;
 }
 

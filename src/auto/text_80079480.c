@@ -385,7 +385,7 @@ typedef struct Cmd80079480 { u32 id; u8 *name; PtmfConst pmf; } Cmd80079480;
 extern const Cmd80079480 MrsPlane_CommandTable[11];
 void MrsPlane_Init(MrsPlaneEx *arg0) {
 s32 GnkNew(M2C_UNK);
-void fn_80079C14(MrsPlaneEx *,s32);
+void MrsPlane_SetBlend(MrsPlaneEx *,s32);
 void *GnuParts_ctor(void *);
 M2C_UNK GnuParts_SetParent();
 void MrsUnit_AddCommandTable(void *,void *);
@@ -408,7 +408,7 @@ arg0->f9C=0;
 arg0->fA4=2;
 arg0->fAC=8;
 arg0->fA8=1;
-fn_80079C14(arg0,3);
+MrsPlane_SetBlend(arg0,3);
 arg0->f4|=0xC0;
 arg0->fBC->fF0&=~0x8000;
 arg0->fB4=0;
@@ -616,7 +616,7 @@ HyPaletteUnit_SetColors(arg0->f218->f3C,buf);
 }
 }
 
-void fn_80079C14(MrsPlaneEx *arg0, s32 arg1) {
+void MrsPlane_SetBlend(MrsPlaneEx *arg0, s32 arg1) {
     GnuPartsEx *temp_r3;
 
     arg0->fB8->f94 = arg1;
@@ -1449,7 +1449,7 @@ extern void IzTask_Kill();
 extern void MrsUnit_PrintStatus();
 extern void MrsUnit_Phase1Pre();
 extern void GnuParts_CalcMatrix();
-extern void GnuParts_ResetState();
+extern void GnuParts_GetNodeMatrix();
 extern void GnuParts_GetNodeIndex();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -1485,7 +1485,7 @@ __declspec(section ".data") extern const Cmd80079480 MrsPlane_CommandTable[11] =
 };
 char lbl_803E891C[12] = "EffLayer";
 char lbl_803E8928[] = "Face Request Full...";
-u32 MrsPlaneParts_vtbl[0x8] = { 0x00000000, 0x00000000, (u32)MrsPlaneParts_dtor, (u32)MrsPlaneParts_Draw, (u32)GnuParts_ResetState, (u32)GnuParts_GetNodeIndex, (u32)GnuParts_CalcMatrix, 0x00000000 };
+u32 MrsPlaneParts_vtbl[0x8] = { 0x00000000, 0x00000000, (u32)MrsPlaneParts_dtor, (u32)MrsPlaneParts_Draw, (u32)GnuParts_GetNodeMatrix, (u32)GnuParts_GetNodeIndex, (u32)GnuParts_CalcMatrix, 0x00000000 };
 u32 MrsPlane_vtbl[0x10] = { 0x00000000, 0x00000000, (u32)MrsPlane_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsPlane_Phase2Pre, (u32)IzTask_Phase2Post, (u32)MrsPlane_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsPlane_SaveHsl, (u32)MrsUnit_PrintStatus };
 static PtmfConst lbl_803E8840_ptmf160 = { 0x00000000, 0xFFFFFFFF, (u32)MrsPlane_start };
 static PtmfConst lbl_803E8840_ptmf16C = { 0x00000000, 0xFFFFFFFF, (u32)MrsPlane_stop };

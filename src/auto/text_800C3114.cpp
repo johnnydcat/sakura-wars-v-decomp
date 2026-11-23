@@ -102,7 +102,7 @@ typedef struct S800C3E94 {
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S800C42F0 { S800C42F0_MEMBERS } S800C42F0;
-/* AbsFile: first parameter of AbsLoadFileResources */
+/* AbsFile: first parameter of AbsFile_AllocLoadBuffer */
 /* S800C4D7C: first parameter of AbsAsad_Relocate */
 #define S800C4D7C_MEMBERS \
     u8 p0[0x30]; \
@@ -117,12 +117,12 @@ typedef struct S800C77B8 {
     u8 p0[0x14];
     Vfn_800C77B8_temp *f14;
 } S800C77B8;
-/* S800C7B58: first parameter of AbsManager_AddCamera */
+/* S800C7B58: first parameter of AbsManager_AddEnv */
 #define S800C7B58_MEMBERS \
     u8 p0[0x6C]; \
     struct S800C7B58_e *f6C;
 typedef struct S800C7B58 { S800C7B58_MEMBERS } S800C7B58;
-/* AbsManager: first parameter of AbsManager_FindCamera */
+/* AbsManager: first parameter of AbsManager_FindEnv */
 /* S800C7C2C: first parameter of AbsManager_Synch */
 #define S800C7C2C_MEMBERS \
     u8 p0[0x70]; \
@@ -227,7 +227,7 @@ typedef struct S800C4224 { S800C4224_MEMBERS } S800C4224;
     u32 f20; \
     u32 f24;
 typedef struct S800C507C_p { S800C507C_p_MEMBERS } S800C507C_p;
-/* S800C52C8_next: pointer type inferred from use (tinf): AbsManager_dtor:next, AbsManager_dtor:node, AbsPhase1Pre:cur, AbsPhase3Pre:current, AbsManager_FindCamera:head, AbsManager_FindCamera:p */
+/* S800C52C8_next: pointer type inferred from use (tinf): AbsManager_dtor:next, AbsManager_dtor:node, AbsPhase1Pre:cur, AbsPhase3Pre:current, AbsManager_FindEnv:head, AbsManager_FindEnv:p */
 #define S800C52C8_next_MEMBERS \
     u32 f0; \
     struct S800C5698_mgr *f4; \
@@ -405,7 +405,7 @@ typedef struct S800C7844_entry { S800C7844_entry_MEMBERS } S800C7844_entry;
     void *f18; \
     s32 f1C;
 typedef struct S800C79B4_old { S800C79B4_old_MEMBERS } S800C79B4_old;
-/* S800C7B58_e: pointer type inferred from use (tinf): AbsManager_AddCamera:e, AbsManager_AddCamera:node */
+/* S800C7B58_e: pointer type inferred from use (tinf): AbsManager_AddEnv:e, AbsManager_AddEnv:node */
 #define S800C7B58_e_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -438,7 +438,7 @@ typedef struct S_ScnElem18 { S_ScnElem18_MEMBERS } S_ScnElem18;
     u8 p18[0x4]; \
     u32 f1C;
 typedef struct S_ScnElem18_f14 { S_ScnElem18_f14_MEMBERS } S_ScnElem18_f14;
-/* S800C35D4_owner: pointer type inferred from use (tinf): ScnPair2C:o, ScnPair2Co:o, AbsLoadFileResources:elem, AbsLoadFileResources:obj, AbsLoadFileResources:obj2 */
+/* S800C35D4_owner: pointer type inferred from use (tinf): ScnPair2C:o, ScnPair2Co:o, AbsFile_AllocLoadBuffer:elem, AbsFile_AllocLoadBuffer:obj, AbsFile_AllocLoadBuffer:obj2 */
 #include "cls/AbkBase.h"
 #include "cls/AbsAsd.h"
 #include "cls/S80362BB0.h"
@@ -568,7 +568,7 @@ typedef struct ScnPair { s32 a, b; } ScnPair;
 
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 
-void *AbsManager_FindCamera(AbsManager *, u32);
+void *AbsManager_FindEnv(AbsManager *, u32);
 
 M2C_UNK IzMtx_Copy(s32, s32);
 
@@ -914,7 +914,7 @@ void AbsLoadFile(AbsFile *arg0) {
 M2C_UNK IzInfo(const char*,...);
 M2C_UNK IzWarning(const char*,...);
 void AbsFile_ReleaseBuffer(AbsFile *,s32);
-s32 AbsLoadFileResources(AbsFile *);
+s32 AbsFile_AllocLoadBuffer(AbsFile *);
 
 void *end; IzFile *node; S800C35D4_owner *owner; IzFile *sel; IzFile *file; IzFile *p;
 s32 index;
@@ -956,7 +956,7 @@ arg0->fD0=IzFile_GetSize(file);
 if(!arg0->fD0){IzWarning(lbl_803B9898.s84);goto finish;}
 ++arg0->f14_1;
 case 3:
-arg0->fCC=AbsLoadFileResources(arg0);
+arg0->fCC=AbsFile_AllocLoadBuffer(arg0);
 if(!arg0->fCC)return;
 ++arg0->f14_1;
 case 4:
@@ -1254,7 +1254,7 @@ static inline s32 ScnPair2Co(AbkData *o, u32 i, u32 off, s32 k) {
 #define PAIRO(o, off) ((ScnPair *)((u8 *)o->f1C + (off)))
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #define PAIR2Q(o,i,k) if ((i) >= ((ScnGrp *)o)->f14->f30) v = 0; else { ScnGrp *vScnGrp = (ScnGrp *)o; qq = vScnGrp->f2C; v = qq[(i)*2+(k)]; }
-s32 AbsLoadFileResources(AbsFile *arg0) {
+s32 AbsFile_AllocLoadBuffer(AbsFile *arg0) {
     void *AbkNew(s32);
     s32 *AbkData_ctor(void *, u32 *);
     M2C_UNK IzWarning(const char *, ...);
@@ -1731,7 +1731,7 @@ void AbsPhase1Pre(AbsManager *arg0, f32 farg0) {
                 }
             }
             if (cur == 0 || cur->f0 != ((obj->f18)->f14)->f24) {
-                cur = (S800C52C8_next *)(AbsManager_FindCamera(arg0, ((obj->f18)->f14)->f24));
+                cur = (S800C52C8_next *)(AbsManager_FindEnv(arg0, ((obj->f18)->f14)->f24));
                 gHyCurrentEnv = cur->f4;
             }
             AbsPlayer_Calc(obj, farg0);
@@ -1783,7 +1783,7 @@ restore=(S80362BB0 *)gHyCurrentEnv;
 HyEnv_CommitAttr((void *)restore);
 restore->f120->f42=(u64)base&0xFFFF;
 }
-current=(S800C52C8_next *)(AbsManager_FindCamera(arg0,item->f18->f14->f24));
+current=(S800C52C8_next *)(AbsManager_FindEnv(arg0,item->f18->f14->f24));
 mgr=current->f4;
 gHyCurrentEnv=mgr;
 base=mgr->f120->f42;
@@ -1913,7 +1913,7 @@ void AbsDrawDebug(void *arg0) {
 }
 
 typedef struct Vfn_800C5DE0_arg0 { u8 p0[0x4]; TaskFlags f4; } Vfn_800C5DE0_arg0;
-s32 AbsCheckStreamingFile(Vfn_800C5DE0_arg0 *arg0, s32 arg1) {
+s32 AbsSetStreamingFile(Vfn_800C5DE0_arg0 *arg0, s32 arg1) {
     AbsManager *self = (AbsManager *)arg0;
     void *GnkNew(M2C_UNK);
     void *AbsAsd_ctor(void *, Arg800C16A4);
@@ -2786,7 +2786,7 @@ fail:
  return 0;
 }
 
-s32 AbsManager_AddCamera(S800C7B58 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 AbsManager_AddEnv(S800C7B58 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *GnkNew(s32);
     S800C7B58_e *next;
     S800C7B58_e *e;
@@ -2811,7 +2811,7 @@ s32 AbsManager_AddCamera(S800C7B58 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
-void *AbsManager_FindCamera(AbsManager *arg0, u32 arg1) {
+void *AbsManager_FindEnv(AbsManager *arg0, u32 arg1) {
     S800C52C8_next *head;
     S800C52C8_next *p;
 

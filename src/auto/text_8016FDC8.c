@@ -282,7 +282,7 @@ void fn_801711A0(SlgCameraSys *);
 void fn_801712F8(SlgCameraSys *);
 void fn_80170358(SlgCameraSys *);
 M2C_UNK fn_801727E0(SlgCameraSys *, T_fn_801727E0_arg1 *, T_fn_801727E0_arg1 *, s32, s32, s32, s32, s32);
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 M2C_UNK HyCamera_GetPosition(void *, void *);
 void HyCamera_GetTarget(void *, void *);
 M2C_UNK HyCamera_SetPosition(void *, void *);
@@ -399,7 +399,7 @@ fn_80170358(self);
 ok = 0;
 scene = gSlgWork->f68;
 if (scene != NULL && (((u32)scene->fA8) & 1) && scene->f94 != 0x7D1 && scene->f94 != 0x4E3A && gSlgWork->f10 == 0) ok = 1;
-if (((u32)(self->f60 - 1) <= 1 && !(self->f4 & 0x300) && ok && actor != NULL && (((u32)actor->f54) & 0x4000) && *SlgUnit_GetTeamData(actor) == 2) || self->f60 == 8) {
+if (((u32)(self->f60 - 1) <= 1 && !(self->f4 & 0x300) && ok && actor != NULL && (((u32)actor->f54) & 0x4000) && *SlgUnit_GetFieldData(actor) == 2) || self->f60 == 8) {
 IzVec_Sub(&tmp, &cam->fC0, &cam->fD0);
 dir = tmp;
 IzVec_Normalize(&dir, &dir);
@@ -1016,7 +1016,7 @@ void fn_801718B8(SlgCameraSys *arg0, SlgFreeCursorUnit *arg1,S8039E528 *arg2,S80
     M2C_UNK IzMtx_CopyRotY(void *, void *, s32);
     M2C_UNK IzMtx_CopyRotX(void *, void *, s32);
     s32 fn_801C113C(void *);
-    s32 *SlgUnit_GetTeamData(void *);
+    s32 *SlgUnit_GetFieldData(void *);
     f32 IzVecDistance(void *, void *);
     s32 fn_801CC724(s32);
     void IzMtx_Copy(void *, s32);
@@ -1084,7 +1084,7 @@ void fn_801718B8(SlgCameraSys *arg0, SlgFreeCursorUnit *arg1,S8039E528 *arg2,S80
         IzMtx_Copy(m1, (s32)&arg1->f404);
     }
     if (arg1->f45C != 2) {
-        f = ((T_fn_801718B8_arg1 *)SlgUnit_GetTeamData(arg1))->f6C;
+        f = ((T_fn_801718B8_arg1 *)SlgUnit_GetFieldData(arg1))->f6C;
         if (arg1->f46C != 0) {
             f -= IzVecDistance(arg3, &arg1->f444);
         } else {
@@ -1607,7 +1607,7 @@ M2C_UNK fn_801727E0(SlgCameraSys *arg0, T_fn_801727E0_arg1 *arg1, T_fn_801727E0_
 
 M2C_UNK fn_80173150(SlgCameraSys *arg0) {
 void *SlgUnits_FindById(void *, s32);
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern T_lbl_8056FFE8 *gSlgFreeCursor;
 
@@ -1635,7 +1635,7 @@ case 3: actor=gSlgFreeCursor ? gSlgFreeCursor->f140:NULL; break;
 }
 if(actor) {
 arg0->f58=&arg0->f54->f54[actor->f45C];
-switch(*SlgUnit_GetTeamData(actor)) {
+switch(*SlgUnit_GetFieldData(actor)) {
 case 0: fn_8016F920(arg0,2); break;
 case 1: fn_8016F920(arg0,2); break;
 case 2: fn_8016F920(arg0,0); break;

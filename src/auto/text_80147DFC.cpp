@@ -549,7 +549,7 @@ void fn_80148CE8(SlgArmsAreaCorDiagram *arg0) {
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_80148D34(SlgArmsAreaCorDiagram *arg0) {
-s32 SlgArmsAreaCorDiagram_IsLinkOpen(SlgArmsAreaCorDiagram *,s32,s32);
+s32 SlgArmsAreaCorDiagram_IsLinkCharInArea(SlgArmsAreaCorDiagram *,s32,s32);
 void SlgArmsSprite_SetAction(void*,s32,s32,s32,f32,f32);
 extern const Entry SlgArmsAreaCorDiagramLayouts[10]; 
 s32 oa0,ob0,oa1,ob1,oa2,ob2,oa3,ob3;
@@ -565,7 +565,7 @@ s32 b,a; s32 e,d,c,sum; const Entry *entry; SlgArmsSprite *target; SlgArmsSprite
 if(arg0->f19C==6 && arg0->f48==2) {
 entry=&SlgArmsAreaCorDiagramLayouts[arg0->f198];
 target=arg0->f60[(entry->w[8]+entry->w[7])+(1+entry->w[3]+entry->w[5]*2)];
-if(SlgArmsAreaCorDiagram_IsLinkOpen(arg0,0,2)) {
+if(SlgArmsAreaCorDiagram_IsLinkCharInArea(arg0,0,2)) {
 target->fE8=(entry->w[8]+entry->w[7]+entry->w[9])+(1+entry->w[3]+entry->w[5]*2)+400;
 target->fF0|=0x1000;
 obj=arg0->f60[0];
@@ -580,7 +580,7 @@ target->f128|=0x4000;
 sum=entry->w[5]*2+entry->w[3];
 a=sum+1;
 b=entry->w[7]+a;
-if(SlgArmsAreaCorDiagram_IsLinkOpen(arg0,1,5)) {
+if(SlgArmsAreaCorDiagram_IsLinkCharInArea(arg0,1,5)) {
 oa0=(a+0)*4;
 SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60+oa0),17,0,-1,0.0f,0.0f);
 ob0=(b+0)*4;
@@ -588,7 +588,7 @@ mark0=*(SlgArmsSprite **)((u8 *)arg0->f60+oa0); mark0->f128|=0x4000;
 SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60+ob0),15,0,-1,0.0f,0.0f);
 mark1=*(SlgArmsSprite **)((u8 *)arg0->f60+ob0); mark1->f128|=0x4000;
 }
-if(SlgArmsAreaCorDiagram_IsLinkOpen(arg0,3,4)) {
+if(SlgArmsAreaCorDiagram_IsLinkCharInArea(arg0,3,4)) {
 oa1=(a+1)*4;
 SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60+oa1),17,0,-1,0.0f,0.0f);
 ob1=(b+1)*4;
@@ -596,7 +596,7 @@ mark2=*(SlgArmsSprite **)((u8 *)arg0->f60+oa1); mark2->f128|=0x4000;
 SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60+ob1),15,0,-1,0.0f,0.0f);
 mark3=*(SlgArmsSprite **)((u8 *)arg0->f60+ob1); mark3->f128|=0x4000;
 }
-if(SlgArmsAreaCorDiagram_IsLinkOpen(arg0,0,1)) {
+if(SlgArmsAreaCorDiagram_IsLinkCharInArea(arg0,0,1)) {
 oa2=(a+2)*4;
 SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60+oa2),17,0,-1,0.0f,0.0f);
 ob2=(b+2)*4;
@@ -604,7 +604,7 @@ mark4=*(SlgArmsSprite **)((u8 *)arg0->f60+oa2); mark4->f128|=0x4000;
 SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60+ob2),15,0,-1,0.0f,0.0f);
 mark5=*(SlgArmsSprite **)((u8 *)arg0->f60+ob2); mark5->f128|=0x4000;
 }
-if(SlgArmsAreaCorDiagram_IsLinkOpen(arg0,2,3)) {
+if(SlgArmsAreaCorDiagram_IsLinkCharInArea(arg0,2,3)) {
 oa3=(a+3)*4;
 SlgArmsSprite_SetAction(*(SlgArmsSprite **)((u8 *)arg0->f60+oa3),17,0,-1,0.0f,0.0f);
 ob3=(b+3)*4;
@@ -649,7 +649,7 @@ void fn_801490C0(SlgArmsAreaCorDiagram *arg0, s32 arg1) {
     SlgArmsSprite_AttachSpriteToBone(obj, target, ResolveNode48220(obj, e->w[2] + result));
 }
 
-s32 SlgArmsAreaCorDiagram_IsLinkOpen(SlgArmsAreaCorDiagram *arg0,s32 arg1,s32 arg2) {
+s32 SlgArmsAreaCorDiagram_IsLinkCharInArea(SlgArmsAreaCorDiagram *arg0,s32 arg1,s32 arg2) {
     SlgUnitView *SlgUnits_FindByCharId(S8019F284 *, s32, s32);
     s32 SlgUnits_CountByCharId(S8019F284 *, s32);
     extern s32 SlgArmsAreaCorDiagramLinkUnits[][4];
@@ -682,7 +682,7 @@ void SlgArmsAreaCorDiagram_UpdateArea(void *arg0) {
     SlgUnitView *SlgUnits_FindById(S8019F284 *, s32);
     void *SlgUnit_GetAreaEntry(void *);
     s32 SlgArmsAreaCorDiagram_GetAreaIndex(SlgArmsAreaCorDiagram *, s32);
-    s32 SlgArmsAreaCorDiagram_IsLinkOpen(SlgArmsAreaCorDiagram *, s32, s32);
+    s32 SlgArmsAreaCorDiagram_IsLinkCharInArea(SlgArmsAreaCorDiagram *, s32, s32);
     s32 SlgArmsAreaCorDiagram_IsLink(const SlgArmsAreaCorDiagram *, s32, s32, s32);
     void SlgArmsSprite_SetAction(void *, s32, s32, s32, f32, f32);
     void SlgArmsAreaCorDiagram_SetUnit(SlgArmsAreaCorDiagram *, SlgUnitView *);
@@ -720,7 +720,7 @@ void SlgArmsAreaCorDiagram_UpdateArea(void *arg0) {
         if (sel == ((void *)self->f1A0) && (((s32)self->f4) & 2)) return;
         self->f1A0 = (s32)(sel);
         entry = &SlgArmsAreaCorDiagramLayouts[self->f198];
-        resultA = SlgArmsAreaCorDiagram_IsLinkOpen(self, sel->f84, sel->f80);
+        resultA = SlgArmsAreaCorDiagram_IsLinkCharInArea(self, sel->f84, sel->f80);
         resultB = SlgArmsAreaCorDiagram_GetAreaIndex(self, sel->f80);
         resultC = SlgArmsAreaCorDiagram_GetAreaIndex(self, sel->f84);
         limit.n = entry->w[3] + 1;

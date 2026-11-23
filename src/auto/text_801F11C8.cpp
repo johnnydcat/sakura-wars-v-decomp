@@ -255,7 +255,7 @@ extern void *AmvMap_vtbl[14];
 void *AmvMap_ctor(AmvMap *arg0,T_AmvMap_SetupTags_p *arg1,T_801F11C8_11 *arg2,s32 arg3) {
 M2C_UNK GnkTask_ctor2(void *);
 M2C_UNK GnkTagErrorf(void *, void *, ...);
-s32 AmvControl_GetMapType(s32);
+s32 AmvConductor_GetMapType(s32);
 void AmvMap_SetFlag(AmvMap *,s32,s32);
 
 extern s32 lbl_803C7360[];
@@ -289,7 +289,7 @@ arg0->f58=0;
 arg0->f48=0;
 arg0->f68=0;
 arg0->f1B0=0;
-value=lbl_803C7360[arg3+AmvControl_GetMapType(((s32)arg0->f34))*6];
+value=lbl_803C7360[arg3+AmvConductor_GetMapType(((s32)arg0->f34))*6];
 arg0->f1B8=value;
 if(value>4) { GnkTagErrorf(arg0,lbl_803C7628.s0); arg0->f1C0=-1; arg0->f4|=0x40000000; }
 arg0->f1B4=arg3;
@@ -412,23 +412,23 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
     void AbkLoadResource(s32, s32, s32);
     s32 AbkData_IsResourceReady(s32, s32, s32);
     s32 MrsGetUnit(s32);
-    void GnuTextBuf_SetDirty(s32);
-    void GnuTextBuf_CommitDirty(s32);
+    void GnuTextBuf_DisableGlyphs(s32);
+    void GnuTextBuf_EnableGlyphs(s32);
     s32 GnuChunk_GetChild(s32, s32);
     s32 AmvMapModel_ctor(void *, s32);
     s32 AmvMapModel_IsReady(s32);
     void fn_801E4364(s32, s32);
-    s32 AmvControl_IsReady(s32);
-    void *AmvControl_GetHostPuppet(s32);
+    s32 AmvConductor_IsReady(s32);
+    void *AmvConductor_GetHostPuppet(s32);
     s32 fn_801E692C(s32);
-    s32 *AmvControl_GetTag(s32, s32);
-    s32 AmvControl_IsLogWinOpen(s32);
-    s32 AmvControl_IsSuspendOpen(s32);
-    s32 AmvControl_IsBromideOpen(s32);
-    void AmvControl_ReleaseMapFile(s32);
-    s32 AmvControl_GetPlace(s32);
-    s32 AmvControl_CheckPlaceEvent(s32);
-    s32 AmvControl_TestFlag(s32, s32);
+    s32 *AmvConductor_GetTag(s32, s32);
+    s32 AmvConductor_IsLogWinOpen(s32);
+    s32 AmvConductor_IsSuspendOpen(s32);
+    s32 AmvConductor_IsBromideOpen(s32);
+    void AmvConductor_ReleaseMapFile(s32);
+    s32 AmvConductor_GetPlace(s32);
+    s32 AmvConductor_CheckPlaceEvent(s32);
+    s32 AmvConductor_TestFlag(s32, s32);
     void AmvMap_SetFlag(AmvMap *, s32, s32);
     s32 AmvMap_SetupTags(AmvMap *, s32);
     s32 AmvMap_GetTagIndex(AmvMap *, s32);
@@ -518,7 +518,7 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
             if (AbkData_IsResourceReady(cursor->f3C, GnuChunk_GetChild(data, readyIndex + 1), 1) == 0) return;
         }
         arg0->f1CC = 0;
-        AmvControl_ReleaseMapFile(((s32)arg0->f34));
+        AmvConductor_ReleaseMapFile(((s32)arg0->f34));
         arg0->f1C0 = 4;
         return;
     }
@@ -546,9 +546,9 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
     }
     case 5: {
         void *o;
-        if (AmvControl_IsReady(((s32)arg0->f34)) == 0) return;
+        if (AmvConductor_IsReady(((s32)arg0->f34)) == 0) return;
         fn_801F2E3C(arg0);
-        o = AmvControl_GetHostPuppet(((s32)arg0->f34));
+        o = AmvConductor_GetHostPuppet(((s32)arg0->f34));
         if (o != 0 && AmvPuppet_GetCharID(o) == 2 && arg0->f1B4 == 5) {
             fn_801E4364(arg0->f6C, 2);
         }
@@ -570,12 +570,12 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
         fn_801F37E4(arg0);
         cursor = (S801F151C_slot *)gGnkPads[0];
         MrsGetUnit(0x1003);
-        if (AmvControl_TestFlag(((s32)arg0->f34), 3) || AmvControl_IsSuspendOpen(((s32)arg0->f34)) ||
-            AmvControl_IsLogWinOpen(((s32)arg0->f34)) || AmvControl_IsBromideOpen(((s32)arg0->f34))) {
+        if (AmvConductor_TestFlag(((s32)arg0->f34), 3) || AmvConductor_IsSuspendOpen(((s32)arg0->f34)) ||
+            AmvConductor_IsLogWinOpen(((s32)arg0->f34)) || AmvConductor_IsBromideOpen(((s32)arg0->f34))) {
             arg0->f1BC = -1;
         } else {
-            data = AmvControl_CheckPlaceEvent(((s32)arg0->f34));
-            r = AmvMap_GetTagIndex(arg0, AmvControl_GetPlace(((s32)arg0->f34)));
+            data = AmvConductor_CheckPlaceEvent(((s32)arg0->f34));
+            r = AmvMap_GetTagIndex(arg0, AmvConductor_GetPlace(((s32)arg0->f34)));
             arg0->f1BC = r;
             if (r >= 0) {
                 arg0->f74[r].f4 = data;
@@ -588,12 +588,12 @@ void AmvMap_Phase2Pre(AmvMap *arg0) {
         cursor = (S801F151C_slot *)arg0;
         finalIndex = 0;
         do {
-            r = *AmvControl_GetTag(((s32)arg0->f34), cursor->f74);
+            r = *AmvConductor_GetTag(((s32)arg0->f34), cursor->f74);
             if (r != 0) {
                 if (cursor->f7C > 0) {
-                    GnuTextBuf_CommitDirty(r);
+                    GnuTextBuf_EnableGlyphs(r);
                 } else {
-                    GnuTextBuf_SetDirty(r);
+                    GnuTextBuf_DisableGlyphs(r);
                 }
             }
             finalIndex++;
@@ -615,7 +615,7 @@ void AmvMap_Phase3Pre(AmvMap *arg0) {
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
     M2C_UNK AmvMapModel_Draw(s32);
-    void *AmvControl_GetHostPuppet(s32);
+    void *AmvConductor_GetHostPuppet(s32);
     s32 AmvMap_TestFlag(AmvMap *, s32);
     void AmvMap_ClearTags(AmvMap *);
     void AmvMap_Draw(AmvMap *);
@@ -630,7 +630,7 @@ void AmvMap_Phase3Pre(AmvMap *arg0) {
         if (AmvMap_TestFlag(arg0, 6) != 0) {
             AmvMapModel_Draw(arg0->f6C);
         }
-        if (AmvPuppet_GetMode(AmvControl_GetHostPuppet(((s32)arg0->f34))) == 1) {
+        if (AmvPuppet_GetMode(AmvConductor_GetHostPuppet(((s32)arg0->f34))) == 1) {
             AmvMap_DrawTags(arg0);
         } else {
             AmvMap_ClearTags(arg0);
@@ -825,7 +825,7 @@ s32 AmvMap_GetTagIndex(AmvMap *arg0, s32 arg1) {
 
 void AmvMap_Draw(AmvMap *arg0) {
     typedef struct { f32 r, g, b, a; } Col;
-    s32 AmvControl_GetMapType(s32);
+    s32 AmvConductor_GetMapType(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
     void *GnkEnvGet(s32);
@@ -836,7 +836,7 @@ void AmvMap_Draw(AmvMap *arg0) {
     extern Str803C7628 lbl_803C7628;
     M2C_UNK GnkEnvSetDrawArg(s32, s32);
     M2C_UNK GnkEnvSelect(s32);
-    M2C_UNK AmvControl_SetupLight(s32, void *, s32);
+    M2C_UNK AmvConductor_SetupLight(s32, void *, s32);
     M2C_UNK HyEnv_PushAttr(void *);
     M2C_UNK HyEnv_PushLight(void *);
     M2C_UNK HyEnv_PopLight(void *);
@@ -864,14 +864,14 @@ void AmvMap_Draw(AmvMap *arg0) {
     S80362BB0 *obj;
     AmvMap *self = arg0;
 
-    AmvControl_GetMapType(((s32)self->f34));
+    AmvConductor_GetMapType(((s32)self->f34));
     GnkEnvPush();
     mode = self->f1B4;
-    if (mode == 4 || (mode == 5 && AmvControl_GetMapType(((s32)self->f34)) != 1)) {
+    if (mode == 4 || (mode == 5 && AmvConductor_GetMapType(((s32)self->f34)) != 1)) {
         GnkEnvSetDrawArg(1, 0);
         GnkEnvSelect(0);
         obj = (S80362BB0 *)GnkEnvGet(0);
-        AmvControl_SetupLight(((s32)self->f34), (void *)obj, 1);
+        AmvConductor_SetupLight(((s32)self->f34), (void *)obj, 1);
     } else {
         GnkEnvSelect(1);
         obj = (S80362BB0 *)GnkEnvGet(1);
@@ -883,7 +883,7 @@ void AmvMap_Draw(AmvMap *arg0) {
     fn_801F2CC0(self, obj);
     HyEnv_PushMatrix(gHyCurrentEnv);
     IzMtx_Identity(HyEnv_GetMatrix(gHyCurrentEnv));
-    AmvControl_SetupLight(((s32)self->f34), (void *)obj, 1);
+    AmvConductor_SetupLight(((s32)self->f34), (void *)obj, 1);
     AbkPlayer_Draw(self->f5C);
     switch (self->f1B4) {
     case 0:
@@ -936,7 +936,7 @@ void AmvMap_Draw(AmvMap *arg0) {
         }
         break;
     case 3:
-        if (AmvControl_GetMapType(((s32)self->f34)) == 1) {
+        if (AmvConductor_GetMapType(((s32)self->f34)) == 1) {
             fn_801F1B84(self, 0, 100, 0, fn_801E96A0(((s32)self->f34)));
         }
         if (self->f60 != 0) {
@@ -999,11 +999,11 @@ typedef struct V_AmvMap_DrawTags_temp_r18_p {
     u8 p0[0x120];
     s32 f120;
 } V_AmvMap_DrawTags_temp_r18_p;
-typedef struct V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34 {
+typedef struct V_AmvMap_DrawTags_fn_801E69EC_arg0_f34 {
     u8 p0[0x90];
     s32 f90;
     s32 f94;
-} V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34;
+} V_AmvMap_DrawTags_fn_801E69EC_arg0_f34;
 static inline S80362BB0 *AmvMap_GetEnv(s32 i) { void *GnkEnvGet(s32); return (S80362BB0 *)GnkEnvGet(i); }
 void AmvMap_DrawTags(AmvMap *arg0) {
 s32 GnkEnvSelect(s32);
@@ -1011,13 +1011,13 @@ void *GnkEnvGet(s32);
 M2C_UNK GnkTagErrorf(void *, void *, ...);
 s32 GnuTextBuf_SetRectColor(void *, s32, s32, s32, s32, s32, s32);
 s32 GnuTextBuf_Draw(void *);
-s32 fn_800BBAC0(void *, s32);
-s32 *AmvControl_GetTag(s32, s32);
-V_AmvMap_DrawTags_AmvControl_GetCamera_arg0_f34 *AmvControl_GetCamera(s32);
-s32 AmvControl_IsFreeMove(s32);
+s32 GnuTextBuf_SetLineAlign(void *, s32);
+s32 *AmvConductor_GetTag(s32, s32);
+V_AmvMap_DrawTags_fn_801E69EC_arg0_f34 *AmvConductor_GetCamera(s32);
+s32 AmvConductor_IsFreeMove(s32);
 s32 fn_801E7A04(s32);
-s32 AmvControl_GetNearestLobbyPos(s32, void *);
-s32 AmvControl_GetNearLobbyChar(s32);
+s32 AmvConductor_GetNearestEventPuppetPos(s32, void *);
+s32 AmvConductor_GetNearEventPuppetChar(s32);
 void AmvMap_SetFlag(AmvMap *, s32, s32);
 s32 HyAttr_SetFlags(s32, s32, s32);
 s32 HyCamera_GetViewMatrixPtr(s32);
@@ -1086,7 +1086,7 @@ extern const f32 lbl_80574404;
     var_r19 = arg0;
     i = 0;
     do {
-        if (AmvControl_IsFreeMove(((s32)arg0->f34)) != 0) {
+        if (AmvConductor_IsFreeMove(((s32)arg0->f34)) != 0) {
             if ((i == (s32) arg0->f1BC) && ((u32) var_r19->f74[0].f4 <= 4U)) {
                 if ((s32) var_r19->f74[0].f8 < 0x96) {
                     var_r19->f74[0].f8 = 0x78;
@@ -1114,16 +1114,16 @@ extern const f32 lbl_80574404;
                 var_r19->f74[0].f8 = 0;
             }
         }
-        temp_r24 = (T_AmvMap_DrawTags_temp_r24 *)AmvControl_GetTag(((s32)arg0->f34), var_r19->f74[0].f0);
+        temp_r24 = (T_AmvMap_DrawTags_temp_r24 *)AmvConductor_GetTag(((s32)arg0->f34), var_r19->f74[0].f0);
         if ((s32) var_r19->f74[0].f8 > 0) {
             if ((s32) var_r19->f74[0].f4 == 2) {
-                AmvControl_GetNearestLobbyPos(((s32)arg0->f34), sp20);
-                sp20[1] += lbl_803C75E8[AmvControl_GetNearLobbyChar(((s32)arg0->f34))];
+                AmvConductor_GetNearestEventPuppetPos(((s32)arg0->f34), sp20);
+                sp20[1] += lbl_803C75E8[AmvConductor_GetNearEventPuppetChar(((s32)arg0->f34))];
                 HyScreen_Project(camera, HyCamera_GetViewMatrixPtr(AmvMap_GetEnv(1)->f24), sp20, &spC, &sp8);
-            } else if (((s32) arg0->f1B4 == 4) && ((s32) (AmvControl_GetCamera(((s32)arg0->f34)))->f90 != 0)) {
+            } else if (((s32) arg0->f1B4 == 4) && ((s32) (AmvConductor_GetCamera(((s32)arg0->f34)))->f90 != 0)) {
                 spC = 310.0f;
                 sp8 = 145.0f;
-            } else if (((s32) arg0->f1B4 == 4) && ((s32) (AmvControl_GetCamera(((s32)arg0->f34)))->f94 != 0)) {
+            } else if (((s32) arg0->f1B4 == 4) && ((s32) (AmvConductor_GetCamera(((s32)arg0->f34)))->f94 != 0)) {
                 spC = 300.0f;
                 sp8 = 150.0f;
             } else {
@@ -1197,7 +1197,7 @@ state_done:
                 temp_r16_2 = (S80362BB0 *)GnkEnvGet(2);
                 HyEnv_CommitAttr(temp_r16_2);
                 temp_r16_2->f120->f42 = 0xA4;
-                fn_800BBAC0(temp_r24->f0, 1);
+                GnuTextBuf_SetLineAlign(temp_r24->f0, 1);
                 temp_r3_3 = temp_r24->f0;
                 temp_r3_3->f24 = temp_f18;
                 temp_r3_3->f28 = temp_f19;
@@ -1208,7 +1208,7 @@ state_done:
                 temp_r16_3 = (S80362BB0 *)GnkEnvGet(2);
                 HyEnv_CommitAttr(temp_r16_3);
                 temp_r16_3->f120->f42 = 0xA6;
-                fn_800BBAC0(temp_r24->f0, 1);
+                GnuTextBuf_SetLineAlign(temp_r24->f0, 1);
                 temp_r3_4 = temp_r24->f0;
                 temp_r3_4->f24 = temp_f18;
                 temp_r3_4->f28 = temp_f19;
@@ -1229,7 +1229,7 @@ state_done:
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
-    s32 AmvControl_GetMapType(s32);
+    s32 AmvConductor_GetMapType(s32);
     void HyEnv_CommitAttr(void *);
     u8 __cvt_fp2unsigned(f32);
     extern const T_fn_801F2CC0_entry lbl_803C73A8[];
@@ -1243,9 +1243,9 @@ void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
     T_fn_801F2CC0_entry *entry;
     S80362BB0_f120 *obj;
 
-    AmvControl_GetMapType(((s32)arg0->f34));
+    AmvConductor_GetMapType(((s32)arg0->f34));
     index = arg0->f1B4;
-    index += AmvControl_GetMapType(((s32)arg0->f34)) * 6;
+    index += AmvConductor_GetMapType(((s32)arg0->f34)) * 6;
     HyEnv_CommitAttr(arg1);
     obj = arg1->f120;
     index <<= 5;
@@ -1271,13 +1271,13 @@ void fn_801F2CC0(AmvMap *arg0, S80362BB0 *arg1) {
 }
 #pragma global_optimizer reset
 void fn_801F2E3C(AmvMap *arg0) {
-s32 AmvControl_GetMapType(s32);
+s32 AmvConductor_GetMapType(s32);
 M2C_UNK ScrReadFlag(Variant*,s32,s32);
 M2C_UNK IzFree(void*,s32);
 extern s32 lbl_803C7360[];
 Variant v;
 s32 kind, index, value, stage, minor, n, type, major;
-kind=AmvControl_GetMapType(((s32)arg0->f34));
+kind=AmvConductor_GetMapType(((s32)arg0->f34));
 stage=arg0->f34->f45C;
 value=0;
 index=lbl_803C7360[arg0->f1B4+kind*6]-1;
@@ -1331,7 +1331,7 @@ if (&v.obj != NULL) { void *obj = v.obj; T_fn_801F2E3C_obj *vT_fn_801F2E3C_obj4 
 void AmvMap_AbkCallback(u32 arg0, s32 arg1) {
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     s32 MrsGetUnit(s32);
-    void AmvControl_SetFlag(s32, s32, s32);
+    void AmvConductor_SetFlag(s32, s32, s32);
     s32 temp;
 
     if (arg0 == 3) {
@@ -1342,7 +1342,7 @@ void AmvMap_AbkCallback(u32 arg0, s32 arg1) {
         case 1:
             temp = MrsGetUnit(0x1014);
             if (temp != 0) {
-                AmvControl_SetFlag(temp, 0x15, 0);
+                AmvConductor_SetFlag(temp, 0x15, 0);
             }
             break;
         }
@@ -1352,7 +1352,7 @@ void AmvMap_AbkCallback(u32 arg0, s32 arg1) {
 void fn_801F32E8(AmvMap *arg0, s32 arg1) {
     void *GnkNew(s32);
     s32 GnuChunk_GetChild(s32, s32);
-    s32 AmvControl_GetMapType(s32);
+    s32 AmvConductor_GetMapType(s32);
     s32 OSSleepTicks(s32, s32);
     void *HyModel_ctor(void *, s32);
     void *HyMotion_ctor(void *, s32);
@@ -1369,7 +1369,7 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
     s32 mode, idx, i, a, b, j;
     f32 z, f29, f30, f28, x;
 
-    if (AmvControl_GetMapType(((s32)arg0->f34)) != 0) return;
+    if (AmvConductor_GetMapType(((s32)arg0->f34)) != 0) return;
     mode = arg0->f1B4;
     idx = arg0->f1B8 * 2 + 1;
     switch (mode) {
@@ -1458,11 +1458,11 @@ void fn_801F32E8(AmvMap *arg0, s32 arg1) {
 }
 
 void fn_801F37E4(AmvMap *arg0) {
-    s32 AmvControl_GetMapType(s32);
+    s32 AmvConductor_GetMapType(s32);
     void fn_801F3848(AmvMap *);
     M2C_UNK fn_801F3D18(AmvMap *);
 
-    if (AmvControl_GetMapType(((s32)arg0->f34)) == 0) {
+    if (AmvConductor_GetMapType(((s32)arg0->f34)) == 0) {
         switch (arg0->f1B4) {
         case 1:
             fn_801F3848(arg0);

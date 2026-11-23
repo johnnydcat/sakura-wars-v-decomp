@@ -417,7 +417,7 @@ extern s32 gHyCurrentEnv;
 extern T_lbl_8056FFC8 *gSlgRoot;
 M2C_UNK GnkEnvPush(); M2C_UNK GnkEnvPop(); M2C_UNK GnkEnvSelect(s32);
 void *GnkEnvGet(s32);
-void HyDrawColorPoly(void*,s32,s32);
+void HyDrawColorStripProj(void*,s32,s32);
 M2C_UNK HyEnv_PushMatrix(s32); M2C_UNK HyEnv_PopMatrix(s32);
 void HySprite_Draw(s32,s32);
 DrawQuad v;
@@ -446,7 +446,7 @@ v.vtx[0].x=left;v.vtx[0].y=y0;v.vtx[0].z=z;v.vtx[0].color=*color;
 v.vtx[1].x=left;v.vtx[1].y=y1;v.vtx[1].z=z;v.vtx[1].color=*color;
 v.vtx[2].x=right[0];v.vtx[2].y=y0;v.vtx[2].z=z;v.vtx[2].color=*color;
 v.vtx[3].x=right[0];v.vtx[3].y=y1;v.vtx[3].z=z;v.vtx[3].color=*color;
-HyDrawColorPoly(&v,4,0);i++;color++;
+HyDrawColorStripProj(&v,4,0);i++;color++;
 }while(i<2);
 other=(T_lbl_8056FFBC_f68 *)arg0->f48;
 if(!other->f48||other->f94==0x4E26)table=lbl_80406AF0;else table=lbl_80406B08;
@@ -454,10 +454,10 @@ width=lbl_805736EC[0]*arg0->f4C;
 if(width>lbl_805736EC[0]*gSlgWork->f50->fA8){ca=table[0];cb=table[1];}else{ca=table[2];cb=table[3];}
 zz=lbl_805736D4[0]+arg0->fA0;
 SetBar801B618C(&v,left,top,left+width,lbl_805736E0[0]+top,zz,ca,cb);
-HyDrawColorPoly(&v,4,0);
+HyDrawColorStripProj(&v,4,0);
 width=lbl_805736EC[0]*arg0->f64;y0=lbl_805736E8[0]+top;y1=lbl_805736E8[0]+(lbl_805736E0[0]+top);ca=table[4];cb=table[5];
 SetBar801B618C(&v,left,y0,left+width,y1,zz,ca,cb);
-HyDrawColorPoly(&v,4,0);
+HyDrawColorStripProj(&v,4,0);
 HyEnv_PushMatrix(gHyCurrentEnv);mat=(void*)HyEnv_GetMatrix(gHyCurrentEnv);IzMtx_CopyTranslate(mat,mat,&arg0->f84);
 other=gSlgWork->f68;
 if(arg0->f48->f3F8!=12&&(!((void *)other)||other->f3F8!=12)&&((n=arg0->f60)!=0||arg0->f78==0)){
@@ -607,7 +607,7 @@ void SlgUnitStatusGauge_SetHpDelta(SlgUnitStatusGauge *arg0, s32 arg1, s32 arg2)
  }
 }
 
-void SlgUnitStatusGauge_SetSpiritDelta(SlgUnitStatusGauge *arg0, s32 arg1, s32 arg2) {
+void fn_801B6CA4(SlgUnitStatusGauge *arg0, s32 arg1, s32 arg2) {
     
     f32 IzItoF(s32);
     f32 divisor;

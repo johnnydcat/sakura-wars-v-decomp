@@ -323,42 +323,42 @@ void SlgUnit_Phase4Post(void *arg0);
 
 #pragma pop
 
-s32 fn_801A789C(void *arg0);
+s32 SlgUnit_Slot74(void *arg0);
 
-s32 fn_801A78F0(void *arg0);
+s32 SlgUnit_Slot78(void *arg0);
 
 #pragma push
-s32 fn_801A7A0C(void *arg0);
+s32 SlgUnit_Slot7C(void *arg0);
 
-s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2);
-
-#pragma pop
-
-s32 fn_801A7C78(void *arg0);
-
-s32 fn_801A7E28(void *arg0, void *arg1);
-
-s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2);
-
-s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
-
-s32 fn_801A82DC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-s32 fn_801A8368(void *arg0,s32 arg1,s32 arg2);
-
-s32 fn_801A8578(void *arg0);
-
-s32 fn_801A86D4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
-
-s32 fn_801A8AB8(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 SlgUnit_Slot80(void *arg0, s32 arg1, s32 arg2);
 
 #pragma pop
 
-s32 fn_801A8D50(void *arg0);
+s32 SlgUnit_Slot84(void *arg0);
 
-s32 fn_801A8DE0(void *arg0, s32 arg1);
+s32 SlgUnit_SlotB4(void *arg0, void *arg1);
 
-void * fn_801A8EBC(s32 selfArg);
+s32 SlgUnit_Slot88(void *arg0, s32 arg1, s32 arg2);
+
+s32 SlgUnit_Slot8C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+
+s32 SlgUnit_Slot90(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+
+s32 SlgUnit_Slot94(void *arg0,s32 arg1,s32 arg2);
+
+s32 SlgUnit_Slot98(void *arg0);
+
+s32 SlgUnit_Slot9C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+
+s32 SlgUnit_SlotA0(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+
+#pragma pop
+
+s32 SlgUnit_SlotA4(void *arg0);
+
+s32 SlgUnit_SlotA8(void *arg0, s32 arg1);
+
+void * SlgUnit_SlotAC(s32 selfArg);
 
 f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5);
 
@@ -372,9 +372,9 @@ void SlgUnit_DeleteAbk(void *arg0, s32 arg1);
 
 void SlgUnit_DeleteAbkByOwner(void *arg0, void *arg1);
 
-void fn_801B7410(void *arg0);
+void SlgUnit_SlotB0(void *arg0);
 
-s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
+s32 SlgUnit_Slot70(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
 
 Ret801BC2B8 SlgUnit_OnMessage(void *arg0, s32 arg1);
 
@@ -919,17 +919,17 @@ void SlgUnit_SetSeVolume(SlgUnitSagiitta *arg0, s32 arg1, f32 farg0, f32 farg1) 
  }
 }
 
-void fn_801BF250(void *arg0);
+void SlgUnit_Slot60(void *arg0);
 
-void fn_801BFB38(void *arg0);
+void SlgUnit_Slot64(void *arg0);
 
 void SlgUnit_EnableCollision(void *arg0);
 
 void SlgUnit_DisableCollision(void *arg0);
 
-void fn_801C0258(void *arg0);
+void SlgUnit_SlotD0(void *arg0);
 
-s32 fn_801C03C4(void *arg0);
+s32 SlgUnit_Slot6C(void *arg0);
 
 s32 fn_801C0458(void *arg0, void *arg1);
 
@@ -957,14 +957,14 @@ void *SlgUnit_vtbl[58] = {
     &IzTask_Slot30, &SlgUnit_Kill, 0, 0,
     &SlgUnit_dtor_thunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnit_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };  /* 0x80406E20 size 0xE8 */
 

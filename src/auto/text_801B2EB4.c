@@ -92,20 +92,20 @@ const char lbl_803C2BB0[];
 s32 AbkPlayer_ctor(void*,f32);
 void AbkPlayer_Start(void*,s32,s32,s32,s32,s32);
 
-extern void fn_8001AEB4();
-extern void fn_8001AF68();
+extern void AbkPlayer_Slot0C();
+extern void AbkPlayer_Slot10();
 extern void AbkPlayer_StartScene();
-extern void fn_8001B110();
-extern void fn_8001B1D0();
-extern void fn_8001B290();
+extern void AbkPlayer_Slot18();
+extern void AbkPlayer_Slot1C();
+extern void AbkPlayer_Slot20();
 extern void SlgMsgNode_OnMessage();
 void *SlgUnitAbk_dtor(SlgUnitAbk *arg0, s32 arg1);
 void SlgUnitAbk_dtor_thunk(void *arg0, s32 arg1);
 void *SlgUnitAbk_vtbl[14] = {
     0, 0, &SlgUnitAbk_dtor, &SlgMsgNode_BroadcastMessage,
     &SlgMsgNode_OnMessage, 0, 0, &SlgUnitAbk_dtor_thunk,
-    &fn_8001AEB4, &fn_8001AF68, &AbkPlayer_StartScene, &fn_8001B110,
-    &fn_8001B1D0, &fn_8001B290
+    &AbkPlayer_Slot0C, &AbkPlayer_Slot10, &AbkPlayer_StartScene, &AbkPlayer_Slot18,
+    &AbkPlayer_Slot1C, &AbkPlayer_Slot20
 };  /* 0x80406AA8 size 0x38 */
 
 EmbeddedAt14 *SlgUnitAbk_ctor(EmbeddedAt14 *arg0, SlgMassUnit *arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -190,7 +190,7 @@ void fn_801B3068(S801B3068 *arg0, s32 arg1) {
 void SlgUnitAbk_Calc(SlgUnitAbk *arg0, f32 delta) {
 M2C_UNK GnkEnvSelect(s32);u32 GnkEnvGetCurrent(void);
 void *GnuCod_GetNodeMatrix(void*,s32,s32);
-void HyObject_GetNodeWorldMatrix(void*,void*,void*,s32);
+void HyObject_ConcatNodeMatrix(void*,void*,void*,s32);
 void SlgUnitAbk_SetCurrentCallback(SlgUnitAbk *);
 M2C_UNK AbkPlayer_Calc(void*,f32);
 Ret801C8D28 SlgUnit_UpdateTransform(void*);
@@ -236,7 +236,7 @@ p=(void*)SlgUnits_FindEntryById(gSlgWork->f64,arg0->f148);
 if(!p)goto failed;
 if(arg0->f14C<0 || !p->f1A8){
 SlgUnit_UpdateTransform(p);dest=(u8*)&arg0->f24;IzMtx_Copy(dest,(s32)p+0x150);
-}else{SlgUnit_UpdateTransform(p);dest=(u8*)&arg0->f24;HyObject_GetNodeWorldMatrix(p->f1A8,dest,p->f150,arg0->f14C);}
+}else{SlgUnit_UpdateTransform(p);dest=(u8*)&arg0->f24;HyObject_ConcatNodeMatrix(p->f1A8,dest,p->f150,arg0->f14C);}
 if(arg0->fE8&2)IzMtx_Concat((s32)dest,(s32)dest,arg0->f114);
 ((M2C_UNK(*)(void*,void*))fn_8001AEA4)((u8*)&arg0->f14,p->f1A8);
 goto update;
@@ -252,7 +252,7 @@ goto update;
 mode3:
 source=((void *)arg0->f148);if(!source)goto failed;
 if(arg0->f14C<0)IzMtx_Copy((u8*)&arg0->f24,(s32)arg0+0x114);
-else HyObject_GetNodeWorldMatrix(source,(u8*)&arg0->f24,(u8*)&arg0->f114,arg0->f14C);
+else HyObject_ConcatNodeMatrix(source,(u8*)&arg0->f24,(u8*)&arg0->f114,arg0->f14C);
 ((M2C_UNK(*)(void*,void*))fn_8001AEA4)((u8*)&arg0->f14,((void *)arg0->f148));
 goto update;
 mode4:

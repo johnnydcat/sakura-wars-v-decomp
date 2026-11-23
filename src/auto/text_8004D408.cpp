@@ -170,7 +170,7 @@ s32 AbkAction706_GetType(void) {
 
 void AbkAction706_CalcEnter(AbkAction706 *arg0) {
 s32 fn_80022E70(void *);
-void AbkAction706_LoadKey(AbkAction706 *);
+void AbkAction706_RandomizeParams(AbkAction706 *);
 f32 AbkAction_GetTime(void *,u32);
 
 u32 raw;
@@ -180,7 +180,7 @@ while(arg0->f30!=0 && fn_80022E70(arg0->f30)!=0) {
 arg0->f30=arg0->f30->f1C;
 }
 if(arg0->f30!=0) {
-AbkAction706_LoadKey(arg0);
+AbkAction706_RandomizeParams(arg0);
 raw=arg0->f2C->f10;
 if(ABDA_SWAP32(raw)!=0) {
 t=AbkAction_GetTime(arg0,ABDA_SWAP32(raw));
@@ -192,14 +192,14 @@ arg0->f0|=0x10000000;
 }
 
 void AbkAction706_CalcUpdate(AbkAction706 *arg0, f32 farg0) {
-    void AbkAction706_LoadKey(AbkAction706 *);
+    void AbkAction706_RandomizeParams(AbkAction706 *);
     f32 AbkAction_GetTime(void *, u32);
 
     u32 raw;
     f32 t, next, delta;
     if (!(arg0->f0 & 0x40000000)) {
         raw = arg0->f2C->fC;
-        if ((s32)ABDA_SWAP32(raw) == 3 && 0.0f != farg0) AbkAction706_LoadKey(arg0);
+        if ((s32)ABDA_SWAP32(raw) == 3 && 0.0f != farg0) AbkAction706_RandomizeParams(arg0);
         arg0->f34 += arg0->f38;
         raw = arg0->f2C->f10;
         t = AbkAction_GetTime(arg0, ABDA_SWAP32(raw));
@@ -258,7 +258,7 @@ void AbkAction706_CalcPost(AbkAction706 *arg0) {
   i += 1;
  }
 }
-void AbkAction706_LoadKey(AbkAction706 *arg0) {
+void AbkAction706_RandomizeParams(AbkAction706 *arg0) {
 
  s32 IzFtoU(f64);
  f32 IzFRand(f32);

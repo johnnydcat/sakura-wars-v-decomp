@@ -1,7 +1,7 @@
 /* Functions from 0x80370188 to 0x8037059C, a part of text_8036E288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S80370348_node: pointer type inferred from use (tinf): HyCallback_AllocNode:node, HyCallback_AllocNode:result, HyCallback_Register:temp_r3 */
+/* S80370348_node: pointer type inferred from use (tinf): HyCallback_AllocNode:node, HyCallback_AllocNode:result, HyCallback_RegisterRetrace:temp_r3 */
 #define S80370348_node_MEMBERS \
     u16 f0; \
     u8 p2[0x2]; \
@@ -167,7 +167,7 @@ void HyCallback_FreeNode(PoolNode *node) {
     node->state = 0;
 }
 
-u16 HyCallback_Register(s32 arg0) {
+u16 HyCallback_RegisterRetrace(s32 arg0) {
     PoolNode *HyCallback_AllocNode(u32);
     u16 var_r31;
     S80370348_node *temp_r3;

@@ -123,7 +123,7 @@ void AmvScrInst_MvSetPupMode(void *arg0);
 
 void AmvScrInst_MvSetPupPos(S801F99C4 *arg0) {
 s32 MrsGetUnit(s32);
-void *AmvControl_GetPuppet(s32,s32);
+void *AmvConductor_GetPuppet(s32,s32);
 void AmvPuppet_SetPosXYZ(void*,f32,f32,f32);
 M2C_UNK ScrValue_Assign(s32,Variant*);
 M2C_UNK IzFree(void*,M2C_UNK);
@@ -136,7 +136,7 @@ type=arg0->f24;
 if(type==0) a=arg0->f14;
 else if(type==1) a=(s32)arg0->f14_1;
 else a=0;
-target=AmvControl_GetPuppet(p,a);
+target=AmvConductor_GetPuppet(p,a);
 if(target!=NULL){
 type=arg0->f38;
 if(type==0) x=(f32)arg0->f28;
@@ -161,7 +161,7 @@ if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(cou
 
 void AmvScrInst_MvSetPupAng(S801F99C4 *arg0) {
 s32 MrsGetUnit(s32);
-void *AmvControl_GetPuppet(s32,s32);
+void *AmvConductor_GetPuppet(s32,s32);
 M2C_UNK ScrValue_Assign(s32,Variant*);
 M2C_UNK IzFree(void*,M2C_UNK);
 Variant v,v2;
@@ -172,7 +172,7 @@ type=arg0->f24;
 if(type==0) a=arg0->f14;
 else if(type==1) a=(s32)arg0->f14_1;
 else a=0;
-target=AmvControl_GetPuppet(p,a);
+target=AmvConductor_GetPuppet(p,a);
 if(target!=NULL){
 type=arg0->f38;
 if(type==0) b=arg0->f28;
@@ -197,7 +197,7 @@ if(&v2.obj!=NULL) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(cou
 
 void AmvScrInst_MvLoadMap(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
-    M2C_UNK AmvControl_LoadMap(s32, s32);
+    M2C_UNK AmvConductor_LoadMap(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -214,7 +214,7 @@ void AmvScrInst_MvLoadMap(S801F99C4 *arg0) {
     } else {
         value = 0;
     }
-    AmvControl_LoadMap(param, value);
+    AmvConductor_LoadMap(param, value);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -258,7 +258,7 @@ void AmvScrInst_MvSetTGSTimer(S801F99C4 *arg0) {
 
 void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
-    M2C_UNK AmvControl_SetNextBGM(s32, s32);
+    M2C_UNK AmvConductor_SetNextBGM(s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -275,7 +275,7 @@ void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
     } else {
         value = 0;
     }
-    AmvControl_SetNextBGM(param, value);
+    AmvConductor_SetNextBGM(param, value);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -295,7 +295,7 @@ void AmvScrInst_MvSetNextBGM(S801F99C4 *arg0) {
 
 void AmvScrInst_MvGetMapType(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
-    s32 AmvControl_GetMapType();
+    s32 AmvConductor_GetMapType();
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -303,7 +303,7 @@ void AmvScrInst_MvGetMapType(S801F99C4 *arg0) {
     s32 count;
 
     MrsGetUnit(0x1014);
-    v.value.i = AmvControl_GetMapType();
+    v.value.i = AmvConductor_GetMapType();
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
@@ -397,19 +397,19 @@ if(&v2.obj!=NULL) {obj=v2.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(!count)I
 
 void AmvScrInst_MvSetTagText(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
-    void *AmvControl_GetMap(void *, s32);
+    void *AmvConductor_GetMap(void *, s32);
     M2C_UNK AmvMap_SetupTags(void *, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v, v2;
     T_AmvScrInst_MvSetPupPos_obj *obj;
-    AmvControl *p;
+    AmvConductor *p;
     void *q;
     s32 value;
     s32 count;
 
-    p = (AmvControl *) MrsGetUnit(0x1014);
-    q = AmvControl_GetMap(p, 0);
+    p = (AmvConductor *) MrsGetUnit(0x1014);
+    q = AmvConductor_GetMap(p, 0);
     if (q != NULL) {
         if (arg0->f24 == 0) {
             value = arg0->f14;
@@ -567,10 +567,10 @@ break;
 
 void AmvScrInst_PlayCTronCatch(S801F99C4 *arg0) {
 s32 MrsGetUnit(s32);
-s32 SysGetRingtoneSe(s32);
-void AmvControl_PlayCatchVoice(s32,s32);
-void AmvControl_StopCatchVoice(s32);
-s32 AmvControl_IsCatchVoiceEnd(s32);
+s32 SysGetRingtoneVoice(s32);
+void AmvConductor_PlayCatchVoice(s32,s32);
+void AmvConductor_StopCatchVoice(s32);
+s32 AmvConductor_IsCatchVoiceEnd(s32);
 M2C_UNK ScrValue_Assign(s32,Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
 Variant a,b;
@@ -597,7 +597,7 @@ type=arg0->f24;
 if(type==0)value=arg0->f14;
 else if(type==1)value=(s32)arg0->f14_1;
 else value=0;
-AmvControl_PlayCatchVoice(p,SysGetRingtoneSe(value));
+AmvConductor_PlayCatchVoice(p,SysGetRingtoneVoice(value));
 type=arg0->f38;
 if(type==0)value=arg0->f28;
 else if(type==1)value=(s32)arg0->f28_1;
@@ -609,8 +609,8 @@ ScrValue_Assign((s32)arg0+0x29C,&a);
 if(&a.obj!=NULL) {obj=a.obj;if(obj) {count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 return;
 case 1:
-if(AmvControl_IsCatchVoiceEnd(p)) {
-AmvControl_StopCatchVoice(p);
+if(AmvConductor_IsCatchVoiceEnd(p)) {
+AmvConductor_StopCatchVoice(p);
 b.obj=0;b.value.i=0;b.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)arg0+0x29C,&b);
@@ -622,7 +622,7 @@ break;
 
 void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
     M2C_UNK MrsGetUnit(s32);
-    s32 AmvControl_GetAreaID();
+    s32 AmvConductor_GetAreaID();
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -630,7 +630,7 @@ void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
     s32 count;
 
     MrsGetUnit(0x1014);
-    v.value.i = AmvControl_GetAreaID();
+    v.value.i = AmvConductor_GetAreaID();
     v.obj = NULL;
     v.type = 0;
     arg0->f2BC |= 0x80;
@@ -649,7 +649,7 @@ void AmvScrInst_MvGetAreaID(S801F99C4 *arg0) {
 
 void AmvScrInst_MvSetLobbyPuppet(S801F99C4 *arg0) {
     s32 MrsGetUnit(s32);
-    void AmvControl_SetFlag(s32,s32,s32);
+    void AmvConductor_SetFlag(s32,s32,s32);
     M2C_UNK ScrValue_Assign(s32,Variant *);
     M2C_UNK IzFree(void *,M2C_UNK);
     Variant v;
@@ -660,12 +660,12 @@ void AmvScrInst_MvSetLobbyPuppet(S801F99C4 *arg0) {
     if(type==0) a=arg0->f14;
     else if(type==1) a=(s32)arg0->f14_1;
     else a=0;
-    AmvControl_SetFlag(handle,0x1A,a);
+    AmvConductor_SetFlag(handle,0x1A,a);
     type=arg0->f38;
     if(type==0) a=arg0->f28;
     else if(type==1) a=(s32)arg0->f28_1;
     else a=0;
-    AmvControl_SetFlag(handle,0x1B,a);
+    AmvConductor_SetFlag(handle,0x1B,a);
     v.obj=NULL; v.value.i=0; v.type=0;
     arg0->f2BC|=0x80;
     ScrValue_Assign((s32)arg0+0x29C,&v);

@@ -15,14 +15,14 @@ void GnkMsStopSound(s32);
     u8 pA4[0x4C]; \
     s32 fF0;
 typedef struct T801DF5EC_temp_r31 { T801DF5EC_temp_r31_MEMBERS } T801DF5EC_temp_r31;
-/* T801DF6F8_p: object behind fn_801DF6F8:p, AdvWLips_StateLoad:flags, AdvWLips_State2:index (inferred from its accesses, s51) */
+/* T801DF6F8_p: object behind fn_801DF6F8:p, AdvWLips_CmdStart:flags, AdvWLips_CmdLips:index (inferred from its accesses, s51) */
 #define T801DF6F8_p_MEMBERS \
     u8 p0[0x38]; \
     f32 f38; \
     f32 f3C;
 typedef struct T801DF6F8_p { T801DF6F8_p_MEMBERS } T801DF6F8_p;
-/* T_AdvWLips_StateLoad_p: object behind AdvWLips_StateLoad:p (inferred from its accesses, s51) */
-#define T_AdvWLips_StateLoad_p_MEMBERS \
+/* T_AdvWLips_CmdStart_p: object behind AdvWLips_CmdStart:p (inferred from its accesses, s51) */
+#define T_AdvWLips_CmdStart_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x30]; \
@@ -32,7 +32,7 @@ typedef struct T801DF6F8_p { T801DF6F8_p_MEMBERS } T801DF6F8_p;
     u8 p44[0x4]; \
     s32 f48; \
     s32 f4C;
-typedef struct T_AdvWLips_StateLoad_p { T_AdvWLips_StateLoad_p_MEMBERS } T_AdvWLips_StateLoad_p;
+typedef struct T_AdvWLips_CmdStart_p { T_AdvWLips_CmdStart_p_MEMBERS } T_AdvWLips_CmdStart_p;
 /* S801DF5B0: first parameter of AdvWLips_CheckDl */
 #define S801DF5B0_MEMBERS \
     u8 p0[0x4]; \
@@ -43,11 +43,11 @@ typedef struct S801DF5B0 { S801DF5B0_MEMBERS } S801DF5B0;
     u8 p0[0x58]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    T_AdvWLips_StateLoad_p *f94; \
+    T_AdvWLips_CmdStart_p *f94; \
     f32 f98; \
     u8 p9C[0x4]; \
-    T_AdvWLips_StateLoad_p *fA0; \
-    T_AdvWLips_StateLoad_p *fA4;
+    T_AdvWLips_CmdStart_p *fA0; \
+    T_AdvWLips_CmdStart_p *fA4;
 typedef struct Obj80408798 { Obj80408798_MEMBERS } Obj80408798;
 /* Obj804087B0: vtable lbl_804087B0 (auto/text_801DF408.c) */
 typedef struct Obj804087B0 {
@@ -335,7 +335,7 @@ void AdvWLips_StopSound(s32 arg0) {
     GnkMsStopSound(arg0 + 0xAC);
 }
 
-void AdvWLips_StateLoad(Obj80408798 *arg0) {
+void AdvWLips_CmdStart(Obj80408798 *arg0) {
 void *GnkTask_New(s32);
 void *GnuFile_ctor(void*,void*,const char*,const char*,s32,s32,s32);
 void *MrsResSet_ctor(void*,void*,s32);
@@ -346,12 +346,12 @@ void MrsResList_Attach(void*,s32,void*,s32);
 void MrsResSet_Setup(void*,s32,void*,s32,s32);
 void *fn_801D73BC(void*,void*);
 void *fn_801D7628(void*,s32,void*);
-void fn_800B7980(void*,const void*,const void*,const void*,const void*);
+void Obj803EC4A8_AddQuadSegment(void*,const void*,const void*,const void*,const void*);
 M2C_UNK GnkTagErrorf(void*,const char*,...);
 M2C_UNK MrsUnit_SetResult(void*,s32*);
 
 s32 fail,done;
-T_AdvWLips_StateLoad_p *p;
+T_AdvWLips_CmdStart_p *p;
 s32 spr,tex,data,res;
 void *item;
 const u8 *entry;
@@ -366,8 +366,8 @@ fail=-1;MrsUnit_SetResult(arg0,&fail);
 break;
 case 0:
 AdvWLips_Release((Obj804087B0 *)arg0);AdvWLips_Init(arg0);
-p=(T_AdvWLips_StateLoad_p *)GnkTask_New(0x168);
-if(p)p=(T_AdvWLips_StateLoad_p *)GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_WLIPS.BFX",1,0,0);
+p=(T_AdvWLips_CmdStart_p *)GnkTask_New(0x168);
+if(p)p=(T_AdvWLips_CmdStart_p *)GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_WLIPS.BFX",1,0,0);
 arg0->fA4=p;
 arg0->f58++;
 case 1:
@@ -378,42 +378,42 @@ GnkTagErrorf(arg0,"Fail Load File");goto reset;
 }
 arg0->f58++;
 case 2:
-p=(T_AdvWLips_StateLoad_p *)GnkTask_New(0x164);
-if(p)p=(T_AdvWLips_StateLoad_p *)MrsResSet_ctor(p,arg0,14);
+p=(T_AdvWLips_CmdStart_p *)GnkTask_New(0x164);
+if(p)p=(T_AdvWLips_CmdStart_p *)MrsResSet_ctor(p,arg0,14);
 arg0->fA0=p;
 p=arg0->fA4;
 spr=GnuChunk_Find(p->f48,0x48535052,p->f4C);
 p=arg0->fA4;
 tex=GnuChunk_Find(p->f48,0x48544558,p->f4C);
 if(!spr || !tex) {GnkTagErrorf(arg0,"Chunk Error");goto reset;}
-p=(T_AdvWLips_StateLoad_p *)GnkTask_New(0x3C);
-if(p)p=(T_AdvWLips_StateLoad_p *)MrsSpriteRes_ctor(p,arg0,spr,tex,"");
+p=(T_AdvWLips_CmdStart_p *)GnkTask_New(0x3C);
+if(p)p=(T_AdvWLips_CmdStart_p *)MrsSpriteRes_ctor(p,arg0,spr,tex,"");
 MrsResList_Attach(arg0->fA0->f40,0,p,1);
 p=arg0->fA4;
 data=GnuChunk_Find(p->f48,0x41424441,p->f4C);
 p=arg0->fA4;
 res=GnuChunk_Find(p->f48,0x41425253,p->f4C);
 if(!data || !res) {GnkTagErrorf(arg0,"Chunk Error");goto reset;}
-p=(T_AdvWLips_StateLoad_p *)GnkTask_New(0x3C);
-if(p)p=(T_AdvWLips_StateLoad_p *)MrsEffectRes_ctor(p,arg0,data,res,"");
+p=(T_AdvWLips_CmdStart_p *)GnkTask_New(0x3C);
+if(p)p=(T_AdvWLips_CmdStart_p *)MrsEffectRes_ctor(p,arg0,data,res,"");
 MrsResList_Attach(arg0->fA0->f40,1,p,1);
 arg0->f58++;
 case 3:
 p=arg0->fA0;
 if(p->f40->f4&0x80000000)break;
 MrsResSet_Setup(p,14,((u8 *)AdvWLips_PartTable),0x50,3);
-p=(T_AdvWLips_StateLoad_p *)GnkTask_New(0x60);
-if(p)p=(T_AdvWLips_StateLoad_p *)fn_801D73BC(p,arg0);
+p=(T_AdvWLips_CmdStart_p *)GnkTask_New(0x60);
+if(p)p=(T_AdvWLips_CmdStart_p *)fn_801D73BC(p,arg0);
 arg0->f94=p;
 item=fn_801D7628(p,arg0->fA0->f38->f4,((u8 *)lbl_80408630));
 entry=lbl_803C5908;
-for(i=0;i<12;i++,entry+=32) fn_800B7980(item,entry,entry+8,entry+16,entry+24);
+for(i=0;i<12;i++,entry+=32) Obj803EC4A8_AddQuadSegment(item,entry,entry+8,entry+16,entry+24);
 done=0;MrsUnit_SetResult(arg0,&done);
 break;
 }
 }
 
-void AdvWLips_State1(Obj804087B0 *arg0) {
+void AdvWLips_CmdStop(Obj804087B0 *arg0) {
     M2C_UNK AdvWLips_Init(Obj80408798 *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
@@ -427,7 +427,7 @@ void AdvWLips_State1(Obj804087B0 *arg0) {
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 #pragma fp_contract off
 #pragma opt_common_subs off
-void AdvWLips_State2(Obj804087B0 *arg0) {
+void AdvWLips_CmdLips(Obj804087B0 *arg0) {
 M2C_UNK MrsUnit_SetResult(void *,s32*);
 void MrsResSlot_Command2(s32,s32,s32*,s32*); void MrsResSlot_Command3(s32,s32,s32*,s32*,f32*);
 void MrsResSlot_Command4(s32,s32,s32*,s32*,f32*,f32*); void MrsResSlot_Command1(s32,s32,s32*);
@@ -513,9 +513,9 @@ if(MrsResSlot_Command0(arg0->fA0->f38->f34,0x107)) break;
 }
 }
 void *AdvWLips_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvWLips_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80408798[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvWLips_StateLoad };
-void *lbl_804087A4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvWLips_State1 };
-void *lbl_804087B0[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvWLips_State2, (void *)0x00000000 };
+void *lbl_80408798[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvWLips_CmdStart };
+void *lbl_804087A4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvWLips_CmdStop };
+void *lbl_804087B0[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvWLips_CmdLips, (void *)0x00000000 };
 
 /* ---- the file's static initialiser (was auto/text_801E0300.c) ---- */
 struct PmfClass_InitTriple;

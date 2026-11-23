@@ -711,7 +711,7 @@ s32 GnkEnvGetLastIndex();
 M2C_UNK GnuEnvChange_ctor(void *,s32,s32,s32,s32);
 M2C_UNK GnuEnvChange_dtor(void *,s32);
 s32 HyEnv_GetMatrix(void *);
-M2C_UNK HyDrawColorPoly(void *,s32,s32);
+M2C_UNK HyDrawColorStripProj(void *,s32,s32);
 extern s32 gHyCurrentEnv;
 u8 state[24];
 ColorVertex v[4];
@@ -744,7 +744,7 @@ y0=(f32)top-(f32)step/2.0f;
 y1=(f32)(top+arg0->f38*step)+(f32)step/2.0f;
 v[0]=lbl_803B8420[0];v[1]=lbl_803B8420[1];v[2]=lbl_803B8420[2];v[3]=lbl_803B8420[3];
 v[0].x=x0;v[0].y=y0;v[1].x=x0;v[1].y=y1;v[2].x=x1;v[2].y=y0;v[3].x=x1;v[3].y=y1;
-HyDrawColorPoly(v,4,1);
+HyDrawColorStripProj(v,4,1);
 GnuEnvChange_dtor(state,-1);
 }
 }

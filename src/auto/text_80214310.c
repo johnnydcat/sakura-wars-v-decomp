@@ -105,7 +105,7 @@ void *AdvTrustLog_dtor(void *arg0, s32 arg1) {
 
 void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
     M2C_UNK MrsFlagLogView_AddLine(void *, void **, s32);
-    s32 AdvGetTrust(s32);
+    s32 AdvGetTrustCharTag(s32);
     M2C_UNK IzString_Format(void **, const char *, ...);
     
     extern char *gIzEmptyString;
@@ -116,7 +116,7 @@ void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
 
     fmt = NULL;
     if (arg2 >= 0) {
-        IzString_Format((void **)&fmt, "%s +%d", AdvGetTrust(arg1), arg2);
+        IzString_Format((void **)&fmt, "%s +%d", AdvGetTrustCharTag(arg1), arg2);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {
@@ -126,7 +126,7 @@ void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
         MrsFlagLogView_AddLine(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
-        IzString_Format((void **)&fmt, "%s -%d", AdvGetTrust(arg1), -arg2);
+        IzString_Format((void **)&fmt, "%s -%d", AdvGetTrustCharTag(arg1), -arg2);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {
@@ -141,7 +141,7 @@ void AdvTrustLog_AddTrust(AdvTrustLog *arg0, s32 arg1, s32 arg2) {
 
 void AdvTrustLog_AddCooperation(AdvTrustLog *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK MrsFlagLogView_AddLine(void *, void **, s32);
-    s32 AdvGetTrust(s32);
+    s32 AdvGetTrustCharTag(s32);
     M2C_UNK IzString_Format(void **, const char *, ...);
     
     extern char *gIzEmptyString;
@@ -152,7 +152,7 @@ void AdvTrustLog_AddCooperation(AdvTrustLog *arg0, s32 arg1, s32 arg2, s32 arg3)
 
     fmt = NULL;
     if (arg3 >= 0) {
-        IzString_Format((void **)&fmt, "%s+%s +%d", AdvGetTrust(arg1), AdvGetTrust(arg2), arg3);
+        IzString_Format((void **)&fmt, "%s+%s +%d", AdvGetTrustCharTag(arg1), AdvGetTrustCharTag(arg2), arg3);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {
@@ -162,7 +162,7 @@ void AdvTrustLog_AddCooperation(AdvTrustLog *arg0, s32 arg1, s32 arg2, s32 arg3)
         MrsFlagLogView_AddLine(arg0->f94, &pos, -1);
         StrRef_release(&pos);
     } else {
-        IzString_Format((void **)&fmt, "%s+%s -%d", AdvGetTrust(arg1), AdvGetTrust(arg2), -arg3);
+        IzString_Format((void **)&fmt, "%s+%s -%d", AdvGetTrustCharTag(arg1), AdvGetTrustCharTag(arg2), -arg3);
         if (fmt != NULL) {
             s = fmt->fC;
         } else {

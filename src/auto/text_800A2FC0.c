@@ -7,7 +7,7 @@
 #include "cls/S800A40AC.h"
 #include "cls/Obj803B34A0.h"
 #include "cls/Obj803B34F0.h"
-#include "cls/ScrHandle.h"
+#include "cls/ScrProcess.h"
 #include "cls/ScrFlag.h"
 #include "cls/GnkBatch.h"
 #include "cls/IzHslElement.h"
@@ -48,7 +48,7 @@
     s32 f78; \
     s32 f7C;
 typedef struct IzTask { Obj80439F30_MEMBERS } IzTask;
-#include "cls/ScrProcess.h"
+#include "cls/ScrHandle.h"
 /* structs of this unit (struct conversion, hgen) */
 /* T800A6D68_cur: object behind GnuFileCache_Phase2Pre:cur, GnuFileCache_ExecStore:arg1, fn_800A73C4:arg1, GnuFileCache_ExecFetch:arg1 (+5 more) (inferred from its accesses, s51) */
 typedef struct T800A6D68_cur {
@@ -69,7 +69,7 @@ typedef struct T800A6D68_cur {
     s32 fC; \
     s32 f10;
 typedef struct S_ReleaseValueB5738_800A2FC0 { S_ReleaseValueB5738_800A2FC0_MEMBERS } S_ReleaseValueB5738_800A2FC0;
-/* S800A3B20: first parameter of ScrSystem_LoadBinary; merged: S800A3B60, S800A414C, S800A41EC, S800A41F4 */
+/* S800A3B20: first parameter of ScrSystem_AddBinary; merged: S800A3B60, S800A414C, S800A41EC, S800A41F4 */
 #define S800A3B20_MEMBERS \
     u8 p0[0x48]; \
     s32 f48;
@@ -88,7 +88,7 @@ typedef struct S800A4858 { S800A4858_MEMBERS } S800A4858;
     u8 p0[0x4C]; \
     u32 *f4C;
 typedef struct S800A490C { S800A490C_MEMBERS } S800A490C;
-/* S800A5A90: first parameter of ScrProcess_GetFunction */
+/* S800A5A90: first parameter of ScrHandle_GetFunction */
 #define S800A5A90_MEMBERS \
     u8 p0[0x14]; \
     s32 f14;
@@ -281,8 +281,8 @@ struct T_fn_800A8570_p { T_fn_800A8570_p_MEMBERS };
     s32 f4;
 struct T_fn_800A86A4_arg0 { T_fn_800A86A4_arg0_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
-extern void *ScrProcess_vtbl[];
 extern void *ScrHandle_vtbl[];
+extern void *ScrProcess_vtbl[];
 extern void *ScrSystem_vtbl[];
 extern void *ScrFlag_vtbl[];
 extern char lbl_803EC038[];
@@ -341,7 +341,7 @@ struct ScriptCommand5720 {
     u16 f2BC;
 };
 extern "C" u16 ScrCodeReader_ReadU16(void *);
-extern "C" void *ScrInst_FindInstruction(void *, u16, void *, s32);
+extern "C" void *ScrModuleTable_FindInstruction(void *, u16, void *, s32);
 extern "C" M2C_UNK GnkErrorf(char *, ...);
 
 extern "C" M2C_UNK Variant_dtor();
@@ -393,8 +393,8 @@ extern const Str803B8C60 lbl_803B8C60;
 
 #pragma cplusplus on
 
-extern "C" void ScrSystem_DeleteAllHandles(ScrSystem *);
-extern "C" void ScrSystem_ClearWorkFlags(ScrSystem *);
+extern "C" void ScrSystem_DeleteAllProcesses(ScrSystem *);
+extern "C" void ScrSystem_ClearFlagsW(ScrSystem *);
 extern "C" void *ScrModuleTable_dtor(void *, s32);
 
 extern "C" M2C_UNK GnkDelete(void *);
@@ -565,7 +565,7 @@ s32 ScrFlag_GetCount(ScrFlag *arg0, s32 arg1) {
     }
 }
 
-M2C_UNK ScrFlag_Read(ScrProcess *arg0, ScrFlag *arg1, s32 arg2, s32 arg3) {
+M2C_UNK ScrFlag_Read(ScrHandle *arg0, ScrFlag *arg1, s32 arg2, s32 arg3) {
 M2C_UNK GnkErrorf(char *, ...);
 s32 ScrBitArray_Get(void *,s32);
 void ScrFlagStore_Read(void *,void *,s32,s32);
@@ -661,10 +661,10 @@ void ScrFlag_LoadGame(ScrFlag *arg0,T_fn_800A34C0_arg1 *arg1) {
 }
 
 void ScrFlag_CheckSaveData(ScrFlag *arg0, T_fn_800A34C0_arg1 *arg1) {
-    void ScrFlag_CheckSave(void *, const void *);
+    void ScrFlagStore_Verify(void *, const void *);
     u32 temp = arg1->f8;
 
-    ScrFlag_CheckSave(&arg0->f34, ((const u8 *)arg1) + (((temp >> 24) | ((temp >> 8) & 0xFF00)) | (((temp << 24)) | ((temp << 8) & 0xFF0000))));
+    ScrFlagStore_Verify(&arg0->f34, ((const u8 *)arg1) + (((temp >> 24) | ((temp >> 8) & 0xFF00)) | (((temp << 24)) | ((temp << 8) & 0xFF0000))));
 }
 
 s32 ScrFlag_GetSaveSize(ScrFlag *arg0, const s32 *arg1) {
@@ -758,18 +758,18 @@ fail:
 }
 
 s32 ScrFlag_Load(ScrFlag *arg0, T_lbl_803B8C08 *arg1, T_fn_800A34C0_arg1 *arg2) {
-s32 ScrFlag_LoadSave(void*,void*);
-s32 ScrMesMark_LoadWork(void*,void*);
+s32 ScrFlagStore_Load(void*,void*);
+s32 ScrBitArray_Load(void*,void*);
 s32 ScrMesMark_Load(void*,void*);
 u32 b,a;
 T_fn_800A3568_p *p;
 a=arg2->f8;
 p=(T_fn_800A3568_p *)(((s32)arg2)+(((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000))));
-if(!ScrFlag_LoadSave(&arg0->f34,p)) return 0;
+if(!ScrFlagStore_Load(&arg0->f34,p)) return 0;
 b=p->f8; a=p->f4;
 p=(T_fn_800A3568_p *)((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((u32)p)));
 if(arg1->f8) {
-if(!ScrMesMark_LoadWork(&arg0->f4C,p)) return 0;
+if(!ScrBitArray_Load(&arg0->f4C,p)) return 0;
 b=p->f8; a=p->f4;
 p=(T_fn_800A3568_p *)((((b>>24)| ((b>>8)&0xff00)) | ((b<<24)| ((b<<8)&0xff0000)))+((((a>>24)| ((a>>8)&0xff00)) | ((a<<24)| ((a<<8)&0xff0000)))+((u32)p)));
 }
@@ -788,13 +788,13 @@ void ScrFlag_AddMesMark(ScrFlag *arg0, s32 arg1) {
 }
 
 void ScrFlag_SetMesMark(ScrFlag *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK ScrMesMark_Get(void *, s32, s32, s32);
-    ScrMesMark_Get(arg0->f44, arg1, arg2, 1);
+    M2C_UNK ScrMesMark_Set(void *, s32, s32, s32);
+    ScrMesMark_Set(arg0->f44, arg1, arg2, 1);
 }
 
 void ScrFlag_GetMesMark(ScrFlag *arg0) {
-    M2C_UNK ScrMesMark_Get2(void *);
-    ScrMesMark_Get2(arg0->f44);
+    M2C_UNK ScrMesMark_IsSet(void *);
+    ScrMesMark_IsSet(arg0->f44);
 }
 
 M2C_UNK ScrSystem_ctor(ScrSystem *arg0,s32 arg1) {
@@ -803,15 +803,15 @@ void *GnkNew(s32);
 void *ScrBinaryList_ctor(void *,void *);
 void *ScrModuleTable_ctor(void *);
 void ScrModuleTable_Add(void *,s32,s32,s32,s32);
-void ScrSystem_InitHandles(ScrSystem *);
-void ScrSystem_ClearWorkFlags(ScrSystem *);
+void ScrSystem_InitProcesses(ScrSystem *);
+void ScrSystem_ClearFlagsW(ScrSystem *);
 
 extern u8 ScrCoreModule_vtbl[];
 extern ScrSystem *gScrSystem;
 ScrSystem_f48 *p;
 GnkTask_ctor2(arg0,arg1);
 arg0->f10=ScrSystem_vtbl;
-ScrSystem_InitHandles(arg0);
+ScrSystem_InitProcesses(arg0);
 arg0->f40=0;
 arg0->f44=0;
 p=GnkTask_New(0x3C);
@@ -825,7 +825,7 @@ if(p) p->f0=ScrCoreModule_vtbl;
 ScrModuleTable_Add(arg0->f34,(s32)p,0x100,0x7FFE,0);
 arg0->f58=0;
 if(!gScrSystem) gScrSystem=arg0;
-ScrSystem_ClearWorkFlags(arg0);
+ScrSystem_ClearFlagsW(arg0);
 arg0->f4|=0x20000000;
 return (M2C_UNK)arg0;
 }
@@ -837,7 +837,7 @@ extern "C" void *ScrSystem_dtor(ScrSystem *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         arg0->f10 = ScrSystem_vtbl;
-        ScrSystem_DeleteAllHandles(arg0);
+        ScrSystem_DeleteAllProcesses(arg0);
         if (arg0->f48 != NULL) {
             ((Obj803DFE00V *)arg0->f48)->m800074F8();
             arg0->f48 = NULL;
@@ -850,7 +850,7 @@ extern "C" void *ScrSystem_dtor(ScrSystem *arg0, s32 arg1) {
             delete (DelObj0 *)arg0->f58;
             arg0->f58 = NULL;
         }
-        ScrSystem_ClearWorkFlags(arg0);
+        ScrSystem_ClearFlagsW(arg0);
         if (gScrSystem == arg0) {
             gScrSystem = 0;
         }
@@ -862,11 +862,11 @@ extern "C" void *ScrSystem_dtor(ScrSystem *arg0, s32 arg1) {
     return arg0;
 }
 extern "C" M2C_UNK ScrBinaryList_Clear(s32);
-extern "C" void ScrSystem_DeleteAllHandles(ScrSystem *arg0) {
-    ScrHandle *node;
-    ScrHandle *next;
+extern "C" void ScrSystem_DeleteAllProcesses(ScrSystem *arg0) {
+    ScrProcess *node;
+    ScrProcess *next;
 
-    node = (ScrHandle *)arg0->f38;
+    node = (ScrProcess *)arg0->f38;
     while (node != NULL) {
         next = node->f44;
         if (node != NULL) {
@@ -879,17 +879,17 @@ extern "C" void ScrSystem_DeleteAllHandles(ScrSystem *arg0) {
 }
 #pragma cplusplus reset
 
-void ScrSystem_InitHandles(ScrSystem *arg0) {
+void ScrSystem_InitProcesses(ScrSystem *arg0) {
     arg0->f38 = 0;
     arg0->f3C = 1;
 }
 
-s32 ScrSystem_LoadBinary(ScrSystem *arg0) {
-    s32 ScrBinaryList_Load(void *);
+s32 ScrSystem_AddBinary(ScrSystem *arg0) {
+    s32 ScrBinaryList_Add(void *);
     ScrFlag *ScrFlag_Get(void);
     s32 temp_r31;
 
-    temp_r31 = ScrBinaryList_Load(arg0->f48);
+    temp_r31 = ScrBinaryList_Add(arg0->f48);
     ScrFlag_AddMesMark(ScrFlag_Get(), temp_r31);
     return temp_r31;
 }
@@ -898,29 +898,29 @@ void ScrSystem_ReleaseBinary(ScrSystem *arg0) {
     ScrBinaryList_Release(arg0->f48);
 }
 
-s32 ScrSystem_CreateHandle(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
-void *ScrSystem_FindHandle(ScrSystem *, u32);
+s32 ScrSystem_CreateProcess(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4) {
+void *ScrSystem_FindProcess(ScrSystem *, u32);
 void *GnkNew(s32);
-void *ScrHandle_ctor(ScrHandle *, s32, s32, void *);
-s32 ScrSystem_AddHandle(ScrSystem *, ScrHandle *);
+void *ScrProcess_ctor(ScrProcess *, s32, s32, void *);
+s32 ScrSystem_AddProcess(ScrSystem *, ScrProcess *);
 M2C_UNK GnkErrorf(char *, ...);
 extern const Str803B8C60 lbl_803B8C60;
 void *context;
-ScrHandle *obj;
+ScrProcess *obj;
 if (arg2 == 0) { GnkErrorf((char *)lbl_803B8C60.s42); return 0; }
-context = ScrSystem_FindHandle(arg0, arg4);
+context = ScrSystem_FindProcess(arg0, arg4);
 obj = GnkNew(0x48);
-if (obj != NULL) obj = ScrHandle_ctor(obj, arg1, arg2, context);
+if (obj != NULL) obj = ScrProcess_ctor(obj, arg1, arg2, context);
 if (obj == NULL) { GnkErrorf((char *)lbl_803B8C60.s5D); return 0; }
 if (arg3) obj->f4 |= 0x4000;
 else obj->f4 &= ~0x4000;
-return ScrSystem_AddHandle(arg0,obj);
+return ScrSystem_AddProcess(arg0,obj);
 }
 
-s32 ScrSystem_AddHandle(ScrSystem *arg0, ScrHandle *arg1) {
+s32 ScrSystem_AddProcess(ScrSystem *arg0, ScrProcess *arg1) {
     M2C_UNK GnkErrorf(char *, ...);
     extern const Str803B8C60 lbl_803B8C60;
-    ScrHandle *cur;
+    ScrProcess *cur;
     void *next;
 
     if (arg1 == NULL) {
@@ -939,8 +939,8 @@ s32 ScrSystem_AddHandle(ScrSystem *arg0, ScrHandle *arg1) {
     return arg1->f14;
 }
 
-void *ScrSystem_FindHandle(ScrSystem *arg0, u32 arg1) {
-    ScrHandle *p;
+void *ScrSystem_FindProcess(ScrSystem *arg0, u32 arg1) {
+    ScrProcess *p;
 
     p = arg0->f38;
     while (p != NULL) {
@@ -954,13 +954,13 @@ void *ScrSystem_FindHandle(ScrSystem *arg0, u32 arg1) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" M2C_UNK ScrSystem_DeleteHandle(ScrSystem *arg0, s32 arg1) {
-    void ScrSystem_DeleteChildHandles(ScrSystem *, void *);
-    ScrHandle *prev;
-    ScrHandle *node;
+extern "C" M2C_UNK ScrSystem_DeleteProcess(ScrSystem *arg0, s32 arg1) {
+    void ScrSystem_DeleteChildProcesses(ScrSystem *, void *);
+    ScrProcess *prev;
+    ScrProcess *node;
 
     prev = 0;
-    node = (ScrHandle *)arg0->f38;
+    node = (ScrProcess *)arg0->f38;
     while (node != NULL) {
         if (arg1 == node->f14) {
             if (prev == 0) {
@@ -970,7 +970,7 @@ extern "C" M2C_UNK ScrSystem_DeleteHandle(ScrSystem *arg0, s32 arg1) {
                 prev->f44 = node->f44;
                 delete (Obj803DFE00V *)node;
             }
-            ScrSystem_DeleteChildHandles(arg0, node);
+            ScrSystem_DeleteChildProcesses(arg0, node);
             break;
         }
         prev = node;
@@ -978,13 +978,13 @@ extern "C" M2C_UNK ScrSystem_DeleteHandle(ScrSystem *arg0, s32 arg1) {
     }
 }
 
-extern "C" void ScrSystem_DeleteChildHandles(ScrSystem *arg0, void *arg1) {
-    void ScrSystem_DeleteChildHandles(ScrSystem *, void *);
-    ScrHandle *prev;
-    ScrHandle *node;
+extern "C" void ScrSystem_DeleteChildProcesses(ScrSystem *arg0, void *arg1) {
+    void ScrSystem_DeleteChildProcesses(ScrSystem *, void *);
+    ScrProcess *prev;
+    ScrProcess *node;
 
     prev = 0;
-    node = (ScrHandle *)arg0->f38;
+    node = (ScrProcess *)arg0->f38;
     while (node != NULL) {
         if (node->f40 == arg1) {
             if (prev == 0) {
@@ -994,8 +994,8 @@ extern "C" void ScrSystem_DeleteChildHandles(ScrSystem *arg0, void *arg1) {
                 prev->f44 = node->f44;
                 delete (Obj803DFE00V *)node;
             }
-            ScrSystem_DeleteChildHandles(arg0, node);
-            ScrSystem_DeleteChildHandles(arg0, arg1);
+            ScrSystem_DeleteChildProcesses(arg0, node);
+            ScrSystem_DeleteChildProcesses(arg0, arg1);
             return;
         }
         prev = node;
@@ -1006,22 +1006,22 @@ extern "C" void ScrSystem_DeleteChildHandles(ScrSystem *arg0, void *arg1) {
 #pragma pop
 
 void ScrSystem_Phase1Pre(ScrSystem *arg0) {
-    M2C_UNK ScrSystem_DeleteHandle(ScrSystem *, s32);
-    s32 ScrSystem_IsHandleFinished(ScrSystem *, ScrHandle *);
-    void ScrHandle_Run(ScrHandle *);
-    ScrHandle *node;
+    M2C_UNK ScrSystem_DeleteProcess(ScrSystem *, s32);
+    s32 ScrSystem_IsProcessFinished(ScrSystem *, ScrProcess *);
+    void ScrProcess_Run(ScrProcess *);
+    ScrProcess *node;
 
     if (!(((s32)arg0->f4) & 0x8000)) {
         node = arg0->f38;
         if (node != NULL) {
             while (node != NULL) {
-                ScrHandle_Run(node);
+                ScrProcess_Run(node);
                 node = node->f44;
             }
             node = arg0->f38;
             while (node != NULL) {
-                if (ScrSystem_IsHandleFinished(arg0, node) != 0) {
-                    ScrSystem_DeleteHandle(arg0, node->f14);
+                if (ScrSystem_IsProcessFinished(arg0, node) != 0) {
+                    ScrSystem_DeleteProcess(arg0, node->f14);
                     node = arg0->f38;
                 } else {
                     node = node->f44;
@@ -1031,8 +1031,8 @@ void ScrSystem_Phase1Pre(ScrSystem *arg0) {
     }
 }
 
-s32 ScrSystem_IsHandleFinished(ScrSystem *arg0, ScrHandle *arg1) {
-    s32 ScrSystem_AreChildrenFinished(ScrSystem *, ScrHandle *);
+s32 ScrSystem_IsProcessFinished(ScrSystem *arg0, ScrProcess *arg1) {
+    s32 ScrSystem_AreChildrenFinished(ScrSystem *, ScrProcess *);
     s32 temp_r5;
 
     temp_r5 = ((s32)arg1->f4);
@@ -1042,13 +1042,13 @@ s32 ScrSystem_IsHandleFinished(ScrSystem *arg0, ScrHandle *arg1) {
     return 0;
 }
 
-s32 ScrSystem_AreChildrenFinished(ScrSystem *arg0, ScrHandle *arg1) {
-    s32 ScrSystem_IsHandleFinished(ScrSystem *, ScrHandle *);
-    ScrHandle *node;
+s32 ScrSystem_AreChildrenFinished(ScrSystem *arg0, ScrProcess *arg1) {
+    s32 ScrSystem_IsProcessFinished(ScrSystem *, ScrProcess *);
+    ScrProcess *node;
 
     node = arg0->f38;
     while (node != NULL) {
-        if (node->f40 == arg1 && ScrSystem_IsHandleFinished(arg0, node) == 0) {
+        if (node->f40 == arg1 && ScrSystem_IsProcessFinished(arg0, node) == 0) {
             return 0;
         }
         node = node->f44;
@@ -1056,7 +1056,7 @@ s32 ScrSystem_AreChildrenFinished(ScrSystem *arg0, ScrHandle *arg1) {
     return 1;
 }
 
-void ScrSystem_ClearWorkFlags(ScrSystem *arg0) {
+void ScrSystem_ClearFlagsW(ScrSystem *arg0) {
     ScrFlag *ScrFlag_Get(void);
     s32 ScrFlag_GetCount(ScrFlag *, s32);
     void ScrFlag_Write(ScrFlag *, s32, s32, void *);
@@ -1111,10 +1111,10 @@ void ScrSystem_Log(ScrSystem *arg0, s32 arg1) {
     callback(arg1);
 }
 
-u32 ScrSystem_NewHandleId(ScrSystem *arg0) {
+u32 ScrSystem_NewProcessId(ScrSystem *arg0) {
     void *head;
     u32 id;
-    ScrHandle *node;
+    ScrProcess *node;
 
     id = ((u32)arg0->f3C);
     head = ((void *)arg0->f38);
@@ -1238,7 +1238,7 @@ extern "C" s32 ScrSystem_Resume(ScrSystem *arg0, T_fn_800A440C_arg1 *arg1) {
     u64 IzHslNode_GetNextNamed(void *, s32);
     void *GnkNew(s32);
     s32 ScrBinaryList_CheckSignature(s32, s32, s32);
-    void *ScrHandle_ctor2(ScrHandle *, ScriptValue *);
+    void *ScrProcess_ctor2(ScrProcess *, ScriptValue *);
     M2C_UNK GnkTagErrorf(s32, void *, ...);
     void *GnuChunk_Find(u32 *, u32);
     extern const Str803B8C60 lbl_803B8C60;
@@ -1254,26 +1254,26 @@ extern "C" s32 ScrSystem_Resume(ScrSystem *arg0, T_fn_800A440C_arg1 *arg1) {
     ScriptValue first2;
     ScriptValue tmp;
     ScriptValue next2;
-    ScrHandle *obj;
+    ScrProcess *obj;
     u32 raw;
     u32 size;
-    ScrHandle *p;
+    ScrProcess *p;
 
     if (arg1->f0 != 0x53535645) {
         return 0;
     }
-    p = (ScrHandle *)arg0->f38;
+    p = (ScrProcess *)arg0->f38;
     size = arg1->f8;
     arg0->f4C = (u8 *) arg1 + (((size >> 24) | ((size >> 8) & 0xFF00)) | ((size << 24) | ((size << 8) & 0xFF0000)));
     while (p != NULL) {
-        obj = (ScrHandle *)p->f44;
+        obj = (ScrProcess *)p->f44;
         if (p != NULL) {
             delete (Obj803DF4E0V *)p;
         }
         p = obj;
     }
     raw = arg1->f4;
-    obj = (ScrHandle *)((void *(*)(void *, u32, u32, u32)) GnuChunk_Find)(arg0->f4C, 0x4748534C, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), raw);
+    obj = (ScrProcess *)((void *(*)(void *, u32, u32, u32)) GnuChunk_Find)(arg0->f4C, 0x4748534C, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)), raw);
     if (obj == NULL) {
         return 0;
     }
@@ -1303,13 +1303,13 @@ extern "C" s32 ScrSystem_Resume(ScrSystem *arg0, T_fn_800A440C_arg1 *arg1) {
     it.words[0] = first2.words[0];
     it.words[1] = first2.words[1];
     while (IzHslNode_GetKind(&it) != 0xC0) {
-        obj = (ScrHandle *)(GnkNew(0x48));
+        obj = (ScrProcess *)(GnkNew(0x48));
         if (obj != NULL) {
             tmp.words[0] = it.words[0];
             tmp.words[1] = it.words[1];
-            obj = (ScrHandle *)(ScrHandle_ctor2(obj, &tmp));
+            obj = (ScrProcess *)(ScrProcess_ctor2(obj, &tmp));
         }
-        ScrSystem_AddHandle(arg0, obj);
+        ScrSystem_AddProcess(arg0, obj);
         next2.value = IzHslNode_GetNextNamed(&it, (s32)(lbl_803B8C60.sE8));
         it.words[0] = next2.words[0];
         it.words[1] = next2.words[1];
@@ -1321,16 +1321,16 @@ extern "C" s32 ScrSystem_Resume(ScrSystem *arg0, T_fn_800A440C_arg1 *arg1) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void *ScrSystem_SaveHsl(GnuFileCache *arg0) {
 void IzHslElement_ctorRoot(void *);
-void ScrProcess_Save(ScrHandle *, IzHslElement *);
+void ScrProcess_Save(ScrProcess *, IzHslElement *);
 s32 ScrBinaryList_GetFirstId(s32);
 s32 ScrBinaryList_GetNextId(s32,s32);
 s32 ScrBinaryList_GetSignature(s32,s32);
-extern u8 MrsDebugGammaRoot_vtbl[];
-ScrHandle *it; void *group; IzHslElement *root;
+extern u8 lbl_803E7A88[];
+ScrProcess *it; void *group; IzHslElement *root;
 const char *name;
 s32 key, value;
 root=GnkNew(0x30);
-if((s32)root) {IzHslElement_ctorRoot(root); root->f0=MrsDebugGammaRoot_vtbl;}
+if((s32)root) {IzHslElement_ctorRoot(root); root->f0=lbl_803E7A88;}
 for(it=((void *)arg0->f38);(s32)it;it=it->f44) ScrProcess_Save(it,root);
 key=ScrBinaryList_GetFirstId(arg0->f48);
 if(key) {
@@ -1378,27 +1378,27 @@ void *ScrSystem_FindSaveFlags(ScrSystem *arg0, s32 arg1) {
     return GnuChunk_FindNth((u32 *)arg0->f4C, 0x53464C47, arg1, 0);
 }
 
-void *ScrProcess_ctor(ScrProcess *arg0,s32 arg1,s32 arg2,s32 arg3) {
+void *ScrHandle_ctor(ScrHandle *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK __construct_array(void*,void*,void*,s32,s32);
 void ScrCodeReader_ctor(void*);void ScrFuncRef_ctor(void*);void ScrBinRef_ctor(void*);
 ScrFlag *ScrFlag_Get(void);
 s32 GnkNewArray(s32);
 void *__construct_new_array(s32,s32,s32,s32,s32);
-s32 ScrProcess_FindModule(ScrProcess*,s32);
+s32 ScrHandle_FindModule(ScrHandle*,s32);
 M2C_UNK GnkErrorf(char*,...);
 void IzFree(void *, s32);
 
 s32 count;
-ScrProcess_f640 *ref;
+ScrHandle_f640 *ref;
 arg0->f4=0;
 arg0->f0=0x45534142;
 arg0->f8=0;arg0->fC=0;
-arg0->f10=ScrProcess_vtbl;
+arg0->f10=ScrHandle_vtbl;
 __construct_array(&arg0->f24,Variant_ctor,Variant_dtor,20,64);
 arg0->f20=0;arg0->f524=0;
 ScrCodeReader_ctor(&arg0->f628);ScrFuncRef_ctor(arg0->f630);ScrBinRef_ctor(arg0->f638);
 arg0->f640=0;
-arg0->f650= (ScrHandle *)(arg3);arg0->f14=arg1;
+arg0->f650= (ScrProcess *)(arg3);arg0->f14=arg1;
 arg0->f654=0;arg0->f1C=0;arg0->f20=0;
 arg0->f524=0;arg0->f63C=0;arg0->f64C=0;
 ref=arg0->f640;
@@ -1410,7 +1410,7 @@ arg0->f6A4=0;
 if(!arg3) {GnkErrorf((char *)lbl_803B8C60.sF3);arg0->f4|=0x40000000;return arg0;}
 if(!arg2) {GnkErrorf((char *)lbl_803B8C60.s42);arg0->f4|=0x40000000;return arg0;}
 if(!ScrSystem_GetBinaryData(ScrSystem_Get(),arg1)) {GnkErrorf((char *)lbl_803B8C60.s106);arg0->f4|=0x40000000;return arg0;}
-ScrProcess_FindModule(arg0,arg2);
+ScrHandle_FindModule(arg0,arg2);
 arg0->f4|=0x20000000;
 return arg0;
 }
@@ -1443,16 +1443,16 @@ const s32 lbl_80571CB0[2] = {
     5, 0
 };
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void *ScrProcess_ctor2(ScrProcess *arg0, ScriptValue *arg1, ScrHandle *arg2) {
+void *ScrHandle_ctor2(ScrHandle *arg0, ScriptValue *arg1, ScrProcess *arg2) {
 M2C_UNK __construct_array(void*,void*,void*,s32,s32);
 void ScrCodeReader_ctor(void*); void ScrFuncRef_ctor(void*); void ScrBinRef_ctor(void*);
 M2C_UNK ScrCodeReader_Setup(void*,void*,s32); M2C_UNK ScrFuncRef_Set(void*,void*,s32); M2C_UNK ScrBinRef_Set(void*,s32);
 u64 IzHslNode_GetAttr(void*,const char*); u64 IzHslNode_GetChildNamed(void*,s32,s32); u64 IzHslNode_GetChild(void*,s32); u64 IzHslNode_GetValue(void*); u64 IzHslNode_GetNext(void*); s32 IzHslNode_GetKind(void*);
 void ScrValue_LoadHsl(void*,void*); M2C_UNK ScrValue_Assign(void*,Elem14*);
-s32 ScrInst_LoadHsl(void*,void*,void*);
+s32 ScrModuleTable_LoadInstHsl(void*,void*,void*);
 ScrFlag *ScrFlag_Get(void); s32 ScrFlag_GetCount(ScrFlag *,s32); s32 GnkNewArray(s32); void *__construct_new_array(s32,s32,s32,s32,s32);
 M2C_UNK CipherStore_Setup(void*,s32*,s32,s32); M2C_UNK ScrFlagStore_ClearStrings(void*); void CipherStore_Release(void*);
-s32 ScrFlag_LoadSave(void*,void*); void ScrFlagStore_Read(void*,void*,s32,s32);
+s32 ScrFlagStore_Load(void*,void*); void ScrFlagStore_Read(void*,void*,s32,s32);
  extern char lbl_803EBF7C[];
 Elem14 entry, element;
 s32 collection[4];
@@ -1461,7 +1461,7 @@ s32 range[2];
 ScriptValue t88,t80,t78,t70,t68,t60,t58,t50,t48,t40,t38,t30,t28,t20,t18,t10,t8;
 s32 count,offset,i,firstCount,index,nextIndex; void *cleanup;
 arg0->f4=0; arg0->f0=0x45534142;
-arg0->f8=0;arg0->fC=0;arg0->f10=ScrProcess_vtbl;
+arg0->f8=0;arg0->fC=0;arg0->f10=ScrHandle_vtbl;
 __construct_array(&arg0->f24,Variant_ctor,Variant_dtor,20,64);
 arg0->f20=0;arg0->f524=0;
 ScrCodeReader_ctor(&arg0->f628);ScrFuncRef_ctor(arg0->f630);ScrBinRef_ctor(arg0->f638);
@@ -1497,14 +1497,14 @@ if(nextIndex>=64){GnkErrorf(lbl_803EBF7C);arg0->f524=0;}
 t20.value=IzHslNode_GetNext(&it2);it2.words[0]=t20.words[0];it2.words[1]=t20.words[1];
 }}
 t18.value=IzHslNode_GetChildNamed(arg1,(s32)(lbl_803B8C60.s158),0);extra.words[0]=t18.words[0];extra.words[1]=t18.words[1];
-if(IzHslNode_GetKind(&extra)!=0xc0){t10.words[0]=extra.words[0];t10.words[1]=extra.words[1];arg0->f1C=ScrInst_LoadHsl(ScrSystem_Get()->f34,&t10,arg0);}
+if(IzHslNode_GetKind(&extra)!=0xc0){t10.words[0]=extra.words[0];t10.words[1]=extra.words[1];arg0->f1C=ScrModuleTable_LoadInstHsl(ScrSystem_Get()->f34,&t10,arg0);}
 firstCount=ScrFlag_GetCount(ScrFlag_Get(),5);
 arg0->f658=__construct_new_array(GnkNewArray(firstCount*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,firstCount);
 count=ScrFlag_GetCount(ScrFlag_Get(),5);range[0]=(*lbl_80571C88);range[1]=count;
 collection[0]=0;collection[2]=0;collection[1]=0;collection[3]=0;
 CipherStore_Setup(collection,range,1,0);ScrFlagStore_ClearStrings(collection);
 t8.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s160);
-ScrFlag_LoadSave(collection,ScrSystem_FindSaveFlags(ScrSystem_Get(),t8.words[1]));
+ScrFlagStore_Load(collection,ScrSystem_FindSaveFlags(ScrSystem_Get(),t8.words[1]));
 i=0;if(count>0){offset=0;for(;i<count;offset+=20,i++){
 ScrFlagStore_Read(&element,collection,5,i);ScrValue_Assign(((u8*)arg0->f658)+offset,&element);
 ReleaseEntryA5C9C((void**)(element.pad+4));
@@ -1520,7 +1520,7 @@ extern "C" M2C_UNK __destroy_new_array(void *, void *);
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-extern "C" void *ScrProcess_dtor(ScrProcess *arg0,s32 arg1) {
+extern "C" void *ScrHandle_dtor(ScrHandle *arg0,s32 arg1) {
 extern u8 IzBase_vtbl[];
 s32 offset,i;
 Obj803DFE00V *p;
@@ -1529,13 +1529,13 @@ T_fn_800A5030_member *member;
 T_ReleaseEntryA5C9C_ptr *ref;
 if(arg0) {
 p=(Obj803DFE00V *)arg0->f654;
-arg0->f10=ScrProcess_vtbl;
+arg0->f10=ScrHandle_vtbl;
 if(p) {delete p; arg0->f654=0;}
 q=((DelObj0*)arg0->f1C);
 if(q && !(((ScriptCommand5720 *)q)->f2BC&1)) delete q;
 for(i=0,offset=0;i<arg0->f6A4;offset+=8,i++) {
-q=(DelObj0 *)((ScrProcess_f664 *)((u8 *)arg0->f664+offset))->f4;
-if(q) {delete q; ((ScrProcess_f664 *)((u8 *)arg0->f664+offset))->f4=0;}
+q=(DelObj0 *)((ScrHandle_f664 *)((u8 *)arg0->f664+offset))->f4;
+if(q) {delete q; ((ScrHandle_f664 *)((u8 *)arg0->f664+offset))->f4=0;}
 }
 if(arg0->f658) {
 __destroy_new_array(arg0->f658,Variant_dtor);
@@ -1556,7 +1556,7 @@ return arg0;
 #pragma pop
 #pragma cplusplus reset
 
-s32 ScrProcess_FindModule(ScrProcess *arg0, s32 arg1) {
+s32 ScrHandle_FindModule(ScrHandle *arg0, s32 arg1) {
     M2C_UNK GnkErrorf(char *, ...);
     M2C_UNK ScrCodeReader_Setup(void *, void *, s32);
     M2C_UNK ScrFuncRef_Set(void *, void *, s32);
@@ -1580,19 +1580,19 @@ s32 ScrProcess_FindModule(ScrProcess *arg0, s32 arg1) {
 extern "C" M2C_UNK ScrValue_Assign(void *, Elem14 *);
 extern "C" M2C_UNK ScrValue_ToString(void *, void *);
 extern "C" M2C_UNK IzString_Format(void *, ...);
-extern "C" void ScrProcess_ExecInstruction(ScrProcess *, s32);
+extern "C" void ScrHandle_ExecInstruction(ScrHandle *, s32);
 #pragma opt_strength_reduction off /* hack: needed for the target's code (pmin-verified); no natural form found */
-extern "C" void ScrProcess_Run(ScrProcess *arg0, s32 arg1) {
+extern "C" void ScrHandle_Run(ScrHandle *arg0, s32 arg1) {
 extern char lbl_803EB334[];
 extern void *gIzEmptyString;
-ScrProcess *str;
-ScrProcess *tmp;
-ScrProcess *child;
+ScrHandle *str;
+ScrHandle *tmp;
+ScrHandle *child;
 void *text;
 loop:
 child=arg0->f654;
 if(child) {
-if(!(child->f4&0x08000000)) ScrProcess_Run(child,arg1+1);
+if(!(child->f4&0x08000000)) ScrHandle_Run(child,arg1+1);
 child=arg0->f654;
 if(child->f4&0x08000000) {
 s32 n=arg0->f20++;
@@ -1617,7 +1617,7 @@ if(child && --child->f8==0) IzFree(child,0);
 }
 }
 if(!arg0->f654) {
-ScrProcess_ExecInstruction(arg0,arg1);
+ScrHandle_ExecInstruction(arg0,arg1);
 if(arg0->f654) goto loop;
 }
 if(arg0->f4&0x08000000) {
@@ -1632,9 +1632,9 @@ ScrValue_Assign(&arg0->f63C,(Elem14*)&arg0->f24[arg0->f20]);
 #pragma cplusplus reset
 #pragma opt_strength_reduction reset
 
-void ScrProcess_ReadFlag(ScrProcess *arg0,ScrProcess *arg1,u32 arg2,s32 arg3) {
+void ScrHandle_ReadFlag(ScrHandle *arg0,ScrHandle *arg1,u32 arg2,s32 arg3) {
 ScrFlag *ScrFlag_Get(void);
-void ScrHandle_GetArg(ScrProcess *,ScrHandle *,s32);
+void ScrProcess_GetResultFlag(ScrHandle *,ScrProcess *,s32);
 M2C_UNK ScrValue_Assign(void *,Elem14 *);
 M2C_UNK GnkErrorf(char *,...);
 if(arg2<=4U) goto normal;
@@ -1660,7 +1660,7 @@ arg0->f4=0;
 arg0->f0=0;
 arg0->f10=0; return;
 }
-ScrHandle_GetArg(arg0,arg1->f650,arg3); return;
+ScrProcess_GetResultFlag(arg0,arg1->f650,arg3); return;
 default:
 GnkErrorf((char *)lbl_803B8C60.s19);
 arg0->f4=0;
@@ -1669,14 +1669,14 @@ arg0->f10=0; return;
 }
 }
 
-void ScrHandle_GetArg(ScrProcess *arg0, ScrHandle *arg1, s32 arg2) {
+void ScrProcess_GetResultFlag(ScrHandle *arg0, ScrProcess *arg1, s32 arg2) {
     M2C_UNK ScrValue_Assign(void *, Elem14 *);
     Elem14 *p = arg1->f3C + arg2;
     arg0->f4 = 0;
     ScrValue_Assign(arg0, p);
 }
 
-void ScrProcess_WriteFlag(ScrProcess *arg0,u32 arg1,s32 arg2,Elem14 *arg3) {
+void ScrHandle_WriteFlag(ScrHandle *arg0,u32 arg1,s32 arg2,Elem14 *arg3) {
 ScrFlag *ScrFlag_Get(void);
 M2C_UNK GnkErrorf(char *,...);
 M2C_UNK ScrValue_Assign(void *,Elem14 *);
@@ -1701,7 +1701,7 @@ default: GnkErrorf((char *)lbl_803B8C60.s19); return;
 }
 
 #pragma opt_loop_invariants off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void ScrProcess_ExecInstruction(ScrProcess *arg0, s32 arg1) {
+void ScrHandle_ExecInstruction(ScrHandle *arg0, s32 arg1) {
 M2C_UNK ScrValue_Assign(void *, Elem14 *);
 #pragma cplusplus on
     u16 code;
@@ -1715,7 +1715,7 @@ again:
             code=ScrCodeReader_ReadU16(&arg0->f628);
             value=0;
             if(code & 0x8000) { value=code & 0xFFF; code &= 0xF000; }
-            p=(ScriptCommand5720*)ScrInst_FindInstruction(ScrSystem_Get()->f34,code,arg0,1);
+            p=(ScriptCommand5720*)ScrModuleTable_FindInstruction(ScrSystem_Get()->f34,code,arg0,1);
             arg0->f1C= (s32)(p);
             if(!p) { GnkErrorf((char *)lbl_803B8C60.s1B7,code); goto again; }
             p->f298=value;
@@ -1750,16 +1750,16 @@ again:
 }
 
 #pragma cplusplus on
-extern "C" void *ScrProcess_CreateChild(ScrProcess *arg0,s32 arg1) {
+extern "C" void *ScrHandle_CreateChild(ScrHandle *arg0,s32 arg1) {
 void *GnkNew(s32);
-void *ScrProcess_ctor(ScrProcess *,s32,s32,s32);
+void *ScrHandle_ctor(ScrHandle *,s32,s32,s32);
 M2C_UNK GnkErrorf(char *,...);
 ScrFlag *ScrFlag_Get(void);
-ScrProcess *p;
+ScrHandle *p;
 s32 count,i;
 struct {s32 unk0; void *unk4; s32 pad8[2]; s32 unk10;} entry;
-p=(ScrProcess *)GnkNew(0x6A8);
-if(p) p=(ScrProcess *)ScrProcess_ctor(p,arg0->f14,arg1,((s32)arg0->f650));
+p=(ScrHandle *)GnkNew(0x6A8);
+if(p) p=(ScrHandle *)ScrHandle_ctor(p,arg0->f14,arg1,((s32)arg0->f650));
 if(!p) {GnkErrorf((char *)lbl_803B8C60.s5D); arg0->f4|=0x40000000; return NULL;}
 if(p->f4&0x40000000) {if(p) delete (Obj803DFE00V *)p; return NULL;}
 count=ScrFlag_GetCount(ScrFlag_Get(),5);
@@ -1769,7 +1769,7 @@ while(i<count) {
 entry.unk4=NULL;
 entry.unk0=0;
 entry.unk10=0;
-ScrProcess_WriteFlag(p,5,i,(Elem14 *)&entry);
+ScrHandle_WriteFlag(p,5,i,(Elem14 *)&entry);
 fn_800A3FE8_release(&entry.unk4);
 i++;
 }}
@@ -1778,7 +1778,7 @@ return p;
 }
 #pragma cplusplus reset
 
-void *ScrProcess_GetFunction(S800A5A90 *arg0, s32 arg1) {
+void *ScrHandle_GetFunction(S800A5A90 *arg0, s32 arg1) {
     ScrSystem *mgr;
     T_fn_800A5A90_temp_r3 *temp_r3;
 
@@ -1793,34 +1793,34 @@ void *ScrProcess_GetFunction(S800A5A90 *arg0, s32 arg1) {
     return (arg1 * 0x10) + (((u8 *)temp_r3) + temp_r3->f10);
 }
 
-void *ScrProcess_GetBinaryData(ScrProcess *arg0) {
+void *ScrHandle_GetBinaryData(ScrHandle *arg0) {
     ScrSystem *mgr;
 
     mgr = ScrSystem_Get();
     return ScrSystem_GetBinaryData(mgr, arg0->f14);
 }
 
-void *ScrHandle_ctor(ScrHandle *arg0,s32 arg1,s32 arg2,void *arg3) {
+void *ScrProcess_ctor(ScrProcess *arg0,s32 arg1,s32 arg2,void *arg3) {
 void *GnkNew(s32);
 s32 GnkNewArray(s32);
 void *__construct_new_array(s32,s32,s32,s32,s32);
-void *ScrProcess_ctor(ScrProcess *,s32,s32,s32);
+void *ScrHandle_ctor(ScrHandle *,s32,s32,s32);
 ScrFlag *ScrFlag_Get(void);
 M2C_UNK Variant_ctor();
 M2C_UNK Variant_dtor();
 M2C_UNK GnkErrorf(char *,...);
 
 s32 count;
-ScrProcess *p;
+ScrHandle *p;
 arg0->f4=0;
 arg0->f0=0x45534142;
 arg0->f8=0;
 arg0->fC=0;
-arg0->f10=ScrHandle_vtbl;
+arg0->f10=ScrProcess_vtbl;
 arg0->f24=0;
 arg0->f20=0;
 arg0->f30=0;
-arg0->f14=ScrSystem_NewHandleId(ScrSystem_Get());
+arg0->f14=ScrSystem_NewProcessId(ScrSystem_Get());
 arg0->f18=0;
 arg0->f44=0;
 arg0->f1C=0;
@@ -1830,7 +1830,7 @@ arg0->f40=arg3;
 count=ScrFlag_GetCount(ScrFlag_Get(),6);
 arg0->f3C=__construct_new_array(GnkNewArray(count*20+16),(s32)Variant_ctor,(s32)Variant_dtor,20,count);
 p=GnkNew(0x6A8);
-if(p) p=ScrProcess_ctor(p,arg1,arg2,(s32)arg0);
+if(p) p=ScrHandle_ctor(p,arg1,arg2,(s32)arg0);
 arg0->f18=p;
 if(p->f4&0x40000000) {
 GnkErrorf((char *)lbl_803B8C60.s1D6);
@@ -1850,22 +1850,22 @@ return arg0;
 
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
-void *ScrHandle_ctor2(ScrHandle *arg0,ScriptValue *arg1){
+void *ScrProcess_ctor2(ScrProcess *arg0,ScriptValue *arg1){
  u64 IzHslNode_GetAttr(void*,const char*);u64 IzHslNode_GetChildNamed(void*,s32,s32);u64 IzHslNode_GetNextNamed(void*,s32);s32 IzHslNode_GetKind(void*);
  ScrFlag *ScrFlag_Get(void);s32 ScrFlag_GetCount(ScrFlag *,s32);s32 GnkNewArray(s32);void *GnkNew(s32);
  void *__construct_new_array(s32,s32,s32,s32,s32);
- void ScrValue_LoadHsl(void*,void*);void *ScrProcess_ctor2(ScrProcess *,ScriptValue *,ScrHandle *);
+ void ScrValue_LoadHsl(void*,void*);void *ScrHandle_ctor2(ScrHandle *,ScriptValue *,ScrProcess *);
  M2C_UNK CipherStore_Setup(void*,s32*,s32,s32);M2C_UNK ScrFlagStore_ClearStrings(void*);void CipherStore_Release(void*);
- s32 ScrFlag_LoadSave(void*,void*);void ScrFlagStore_Read(void*,void*,s32,s32);M2C_UNK ScrValue_Assign(void*,Elem14*);
+ s32 ScrFlagStore_Load(void*,void*);void ScrFlagStore_Read(void*,void*,s32,s32);M2C_UNK ScrValue_Assign(void*,Elem14*);
 
  Elem14 entry;
  s32 collection[4];
  ScriptValue value,it;
  s32 range[2];
  ScriptValue t50,t48,t40,t38,t30,t28,t20,t18,t10,t8;
- s32 count,i,offset,firstCount; void *cleanup,*node; ScrProcess *previous;
+ s32 count,i,offset,firstCount; void *cleanup,*node; ScrHandle *previous;
  arg0->f0=0x45534142;arg0->f4=0;arg0->f8=0;arg0->fC=0;
- arg0->f10=ScrHandle_vtbl;arg0->f24=0;arg0->f20=0;arg0->f30=0;
+ arg0->f10=ScrProcess_vtbl;arg0->f24=0;arg0->f20=0;arg0->f30=0;
  t50.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s1F0);arg0->f14=t50.words[1];
  t48.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s1FA);arg0->f1C=t48.words[1];
  t40.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s205);arg0->f38=t40.words[1];
@@ -1879,7 +1879,7 @@ void *ScrHandle_ctor2(ScrHandle *arg0,ScriptValue *arg1){
  previous=0;
  while(IzHslNode_GetKind(&it)!=0xc0){
  node=GnkNew(0x6a8);
- if(node){t18.words[0]=it.words[0];t18.words[1]=it.words[1];node=ScrProcess_ctor2(node,&t18,arg0);}
+ if(node){t18.words[0]=it.words[0];t18.words[1]=it.words[1];node=ScrHandle_ctor2(node,&t18,arg0);}
  if(previous==0)arg0->f18=node;else previous->f654=node;
  previous=node;t10.value=IzHslNode_GetNextNamed(&it,(s32)(lbl_803B8C60.s213));it.words[0]=t10.words[0];it.words[1]=t10.words[1];
  }
@@ -1887,7 +1887,7 @@ void *ScrHandle_ctor2(ScrHandle *arg0,ScriptValue *arg1){
  collection[0]=0;collection[2]=0;collection[1]=0;collection[3]=0;
  CipherStore_Setup(collection,range,1,0);ScrFlagStore_ClearStrings(collection);
  t8.value=IzHslNode_GetAttr(arg1,lbl_803B8C60.s160);
- ScrFlag_LoadSave(collection,ScrSystem_FindSaveFlags(ScrSystem_Get(),t8.words[1]));
+ ScrFlagStore_Load(collection,ScrSystem_FindSaveFlags(ScrSystem_Get(),t8.words[1]));
  i=0;
  if(count>0){
  offset=0;
@@ -1902,7 +1902,7 @@ void *ScrHandle_ctor2(ScrHandle *arg0,ScriptValue *arg1){
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void *ScrHandle_dtor(ScrHandle *arg0, s32 arg1) {
+extern "C" void *ScrProcess_dtor(ScrProcess *arg0, s32 arg1) {
 
     extern u8 IzBase_vtbl[];
     M2C_UNK __destroy_new_array(void *, void *);
@@ -1914,7 +1914,7 @@ extern "C" void *ScrHandle_dtor(ScrHandle *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         temp_r0 = (VAt10 *)arg0->f18;
-        arg0->f10 = ScrHandle_vtbl;
+        arg0->f10 = ScrProcess_vtbl;
         if (temp_r0 != NULL) {
             if (temp_r0 != NULL) temp_r0->v01(1);
             arg0->f18 = 0;
@@ -1942,12 +1942,12 @@ extern "C" void *ScrHandle_dtor(ScrHandle *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-void ScrHandle_Run(ScrHandle *arg0) {
-    void ScrProcess_Run(ScrProcess *, s32);
+void ScrProcess_Run(ScrProcess *arg0) {
+    void ScrHandle_Run(ScrHandle *, s32);
     M2C_UNK ScrValue_Assign(void *, Elem14 *);
     s32 flags;
-    ScrProcess *temp;
-    ScrProcess *temp2;
+    ScrHandle *temp;
+    ScrHandle *temp2;
 
     flags = ((s32)arg0->f4);
     if (flags & 0x1000) {
@@ -1957,7 +1957,7 @@ void ScrHandle_Run(ScrHandle *arg0) {
         }
         temp = arg0->f18;
         if (temp != NULL && !(((s32)temp->f4) & 0x08000000)) {
-            ScrProcess_Run(temp, 0);
+            ScrHandle_Run(temp, 0);
         }
         temp = arg0->f18;
         if (temp == NULL || (((s32)temp->f4) & 0x08000000)) {
@@ -1970,9 +1970,9 @@ void ScrHandle_Run(ScrHandle *arg0) {
     }
 }
 
-void *ScrHandle_GetCurrentProcess(ScrHandle *arg0) {
-    ScrProcess *next;
-    ScrProcess *node;
+void *ScrProcess_GetCurrentHandle(ScrProcess *arg0) {
+    ScrHandle *next;
+    ScrHandle *node;
 
     node = arg0->f18;
     if (node != NULL) {
@@ -1982,13 +1982,13 @@ void *ScrHandle_GetCurrentProcess(ScrHandle *arg0) {
     return node;
 }
 
-void ScrProcess_Save(ScrHandle *arg0, IzHslElement *arg1) {
+void ScrProcess_Save(ScrProcess *arg0, IzHslElement *arg1) {
 typedef struct { void *str; s32 value; s32 flags; } Val;
 typedef struct { s32 pad; u32 hi:16; u32 lo:16; } Hdr;
 void *IzHslElement_AddChild(void *);
 void IzHslElement_SetAttr(void *, s32, void *);
 void ScrValue_SaveHsl(void *, void *, const char *);
-void ScrHandle_Save(ScrProcess *, S803AF53C *);
+void ScrHandle_Save(ScrHandle *, S803AF53C *);
 ScrFlag *ScrFlag_Get(void);
 ScrSystem *ScrSystem_Get(void);
 s32 strlen(s32);
@@ -2005,7 +2005,7 @@ S803AF53C *ev;
 u8 *cleanup;
 s8 *name;
 s32 offset;
-ScrProcess *p;
+ScrHandle *p;
 s32 i;
 S803AF2B4_f8 *str;
 s32 len;
@@ -2063,7 +2063,7 @@ cleanup=(u8*)collection;
 CipherStore_Release(cleanup); ScrFlagStore_ClearStrings(cleanup); if(cleanup) CipherStore_Release(cleanup);
 }
 
-void ScrHandle_Save(ScrProcess *arg0, S803AF53C *arg1) {
+void ScrHandle_Save(ScrHandle *arg0, S803AF53C *arg1) {
 typedef struct { void *str; s32 value; s32 flags; } Val;
 void *IzHslElement_AddChild(void *);
 void IzHslElement_SetAttr(void *, s32, void *);
@@ -2088,7 +2088,7 @@ S803AF53C *ev;
 u8 *cleanup;
 s8 *name;
 s32 offset;
-ScrProcess *cursor; S803AF53C *ev3; S803AF53C *node; IzHslElement *ev2;
+ScrHandle *cursor; S803AF53C *ev3; S803AF53C *node; IzHslElement *ev2;
 s32 i;
 S803AF2B4_f8 *str;
 s32 len;
@@ -2137,7 +2137,7 @@ if(!name || len<=0) str=NULL;
 else str=(S803AF2B4_f8*)IzStringRep_Create((void *)&ev2->f8,(char*)name,len,0);
 ev2->f8= (u32)(str);
 } else ev2->f8= 0;
-for(i=0,cursor=arg0;i<arg0->f524;cursor = (ScrProcess *)&cursor->f4,i++) {
+for(i=0,cursor=arg0;i<arg0->f524;cursor = (ScrHandle *)&cursor->f4,i++) {
 node=(S803AF53C *)IzHslElement_AddChild(ev2);
 v=cursor->f528;
 node->f4=0;
@@ -2215,7 +2215,7 @@ ScrSystem *ScrSystem_Get(void) {
     return gScrSystem;
 }
 
-void ScrReadFlag(ScrProcess *arg0, s32 arg1, s32 arg2) {
+void ScrReadFlag(ScrHandle *arg0, s32 arg1, s32 arg2) {
     ScrFlag *ScrFlag_Get(void);
     M2C_UNK ScrFlag_Read();
     ScrFlag *temp;
@@ -3092,7 +3092,7 @@ void GnuCcol_Clear(GnuCcol *arg0) {
     arg0->f1C = 0;
 }
 
-s32 GnuCcol_SelectGroup(ScrHandle *arg0) {
+s32 GnuCcol_SelectGroup(ScrProcess *arg0) {
     s32 IzCcol_GetGroup();
     s32 IzCcol_GetGroupItemCount();
     s32 temp_r0;
@@ -3112,7 +3112,7 @@ s32 GnuCcol_SelectGroup(ScrHandle *arg0) {
     return 0;
 }
 
-s32 GnuCcol_SelectGroupById(ScrHandle *arg0, u32 arg1) {
+s32 GnuCcol_SelectGroupById(ScrProcess *arg0, u32 arg1) {
     s32 IzCcol_GetGroup();
     s32 IzCcol_GetGroupItemCount();
     u32 *temp_r3;
@@ -3153,10 +3153,10 @@ s32 GnuCcol_GetShapeAttr(const S800A8A70 *arg0, s32 arg1) {
     return 0;
 }
 
-s32 GnuCcol_GetShapeWorld(ScrHandle *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 GnuCcol_GetShapeWorld(ScrProcess *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void *IzCcol_GetGroupItem(s32,s32); void *IzCcol_GetItemEntry(void*,s32);
 s32 IzCcol_GetEntryBounds(s32,void*);
-void HyObject_GetNodeWorldMatrix(void*,void*,s32,s32);
+void HyObject_ConcatNodeMatrix(void*,void*,s32,s32);
 void IzMtx_MultVec(s32,void*,s32);
 f32 matrix[12]; IzTask *p; s32 resource;
 resource=arg0->f24;
@@ -3168,14 +3168,14 @@ if(!p) return 0;
 if(p->f4!=2) return 0;
 if(!IzCcol_GetEntryBounds(arg1,p)) return 0;
 if((arg0->f20) && p->f8>=0) {
-HyObject_GetNodeWorldMatrix(((void*)arg0->f20),matrix,arg3,p->f8);
+HyObject_ConcatNodeMatrix(((void*)arg0->f20),matrix,arg3,p->f8);
 IzMtx_MultVec(arg1,matrix,arg1);
 IzMtx_MultVec(arg1+0x10,matrix,arg1+0x10);
 }
 return 1;
 }
 
-s32 GnuCcol_FindShapeByNode(const ScrHandle *arg0, u32 arg1, s32 arg2) {
+s32 GnuCcol_FindShapeByNode(const ScrProcess *arg0, u32 arg1, s32 arg2) {
     void *IzCcol_GetGroupItem(s32, s32);
     void *IzCcol_GetItemEntry(void *, s32);
     u32 i;
@@ -3289,11 +3289,11 @@ void IzTask_Phase4Pre();
 void IzTask_Phase4Post();
 void IzTask_CanDelete();
 void IzTask_Slot30();
-void *ScrProcess_vtbl[3] = {
-    0, 0, &ScrProcess_dtor
-};
 void *ScrHandle_vtbl[3] = {
     0, 0, &ScrHandle_dtor
+};
+void *ScrProcess_vtbl[3] = {
+    0, 0, &ScrProcess_dtor
 };
 void *ScrSystem_vtbl[14] = {
     0, 0, &ScrSystem_dtor, &ScrSystem_Phase1Pre,

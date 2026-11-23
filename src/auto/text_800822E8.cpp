@@ -180,7 +180,7 @@ void MrsWipe_wipe(S80082434 *arg0) {
     M2C_UNK GnuWipeManager_SetSpeed(s32);
     s32 GnuWipeManager_IsBusy(s32);
     void *ScrSystem_Get(void);
-    void *ScrSystem_FindHandle(void *, s32);
+    void *ScrSystem_FindProcess(void *, s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
     s32 temp_r31;
@@ -197,7 +197,7 @@ void MrsWipe_wipe(S80082434 *arg0) {
         GnuWipeManager_SetSpeed(temp_r31);
         if (GnuWipeManager_IsBusy(temp_r31) == 0) {
             if (arg0->f34 >= 1) {
-                temp_r3 = (T_fn_800827EC_temp_r3 *)ScrSystem_FindHandle(ScrSystem_Get(), arg0->f38);
+                temp_r3 = (T_fn_800827EC_temp_r3 *)ScrSystem_FindProcess(ScrSystem_Get(), arg0->f38);
                 if (temp_r3 != NULL) {
                     temp_r3->f1C = temp_r3->f1C - 1;
                 }

@@ -162,14 +162,14 @@ s32 AbkAction704_GetType(void) {
 
 void AbkAction704_CalcEnter(AbkAction704 *arg0) {
     s32 fn_80022E70(void *);
-    M2C_UNK AbkAction704_LoadKey(AbkAction704 *arg0);
+    M2C_UNK AbkAction704_RandomizeParams(AbkAction704 *arg0);
 
     arg0->f30 = arg0->f1C;
     while (arg0->f30 != NULL && fn_80022E70(arg0->f30) != 0) {
         arg0->f30 = arg0->f30->f1C;
     }
     if (arg0->f30 != NULL) {
-        AbkAction704_LoadKey(arg0);
+        AbkAction704_RandomizeParams(arg0);
         arg0->f0 = (s32) (arg0->f0 | 0x10000000);
     } else {
         arg0->f0 = (s32) (arg0->f0 | 0x40000000);
@@ -177,7 +177,7 @@ void AbkAction704_CalcEnter(AbkAction704 *arg0) {
 }
 
 void AbkAction704_CalcUpdate(AbkAction704 *arg0, f32 farg0) {
-    M2C_UNK AbkAction704_LoadKey(AbkAction704 *arg0);
+    M2C_UNK AbkAction704_RandomizeParams(AbkAction704 *arg0);
     
     u32 raw;
     s32 flags;
@@ -186,7 +186,7 @@ void AbkAction704_CalcUpdate(AbkAction704 *arg0, f32 farg0) {
     if (!(flags & 0x40000000)) {
         raw = arg0->f2C->fC;
         if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && 0.0f != farg0 && (flags & 1)) {
-            AbkAction704_LoadKey(arg0);
+            AbkAction704_RandomizeParams(arg0);
         }
         arg0->f0 |= 1;
     }
@@ -233,7 +233,7 @@ void AbkAction704_CalcPost(AbkAction704 *arg0, f32 farg0) {
     }
 }
 
-M2C_UNK AbkAction704_LoadKey(AbkAction704 *arg0) {
+M2C_UNK AbkAction704_RandomizeParams(AbkAction704 *arg0) {
 s32 IzFtoU(void *, void *, f64);
 f32 AbkGetRandom(s32);
 f32 IzFRand(f32);

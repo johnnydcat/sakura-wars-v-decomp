@@ -298,7 +298,7 @@ void MrsPad_GetCursorMove(f32 *arg0, f32 *arg1, s32 arg2) {
     }
 }
 
-void fn_80092D24(f32 *arg0, f32 *arg1) {
+void MrsPad_GetPointerPos(f32 *arg0, f32 *arg1) {
     M2C_UNK IzPadClient_GetPointerPos(s32, f32 *, f32 *);
     extern MrsPad *gMrsPad;
 
@@ -310,7 +310,7 @@ void fn_80092D24(f32 *arg0, f32 *arg1) {
     }
 }
 
-s32 fn_80092D54(void) {
+s32 MrsPad_IsPointerValid(void) {
     M2C_UNK IzPadClient_IsPointerValid(s32);
     extern MrsPad *gMrsPad;
     MrsPad *p;

@@ -19,14 +19,14 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     f32 f74; \
     s32 f78;
 typedef struct T80061C28_arg2 { T80061C28_arg2_MEMBERS } T80061C28_arg2;
-/* S80061600: first parameter of fn_80061600; merged with 2 other structs of this unit with a compatible layout (s52) */
+/* S80061600: first parameter of CollSetPositionLine; merged with 2 other structs of this unit with a compatible layout (s52) */
 #define S80061600_MEMBERS \
     f32 f0; \
     f32 f4; \
     f32 f8; \
     f32 fC;
 typedef struct S80061600 { S80061600_MEMBERS } S80061600;
-/* S80061750: first parameter of fn_80061750 */
+/* S80061750: first parameter of CollResult_Copy */
 #define S80061750_MEMBERS \
     u8 p0[0x60]; \
     f32 f60; \
@@ -294,21 +294,21 @@ s32 CollHitSphereSphere(S80060C20 *arg0, S80060C20 *arg1, void *arg2, T_fn_80061
     return CollSphereSphere(arg0, arg1, arg2, arg3);
 }
 
-void fn_80061600(S80061600 *arg0, const S80061600 *arg1) {
+void CollSetPositionLine(S80061600 *arg0, const S80061600 *arg1) {
     arg0->f0 = arg1->f0;
     arg0->f4 = arg1->f4;
     arg0->f8 = arg1->f8;
     arg0->fC = arg1->fC;
 }
 
-void fn_80061624(S80061600 *arg0, const S80061600 *arg1) {
+void CollSetPositionBox(S80061600 *arg0, const S80061600 *arg1) {
     arg0->f0 = arg1->f0;
     arg0->f4 = arg1->f4;
     arg0->f8 = arg1->f8;
     arg0->fC = arg1->fC;
 }
 
-void fn_80061648(void) {
+void CollSetPositionMesh(void) {
     M2C_UNK IzMtx_SetTrans();
     IzMtx_SetTrans();
 }
@@ -317,7 +317,7 @@ typedef struct { f32 x, y, z, w; } Q8006164C;
 typedef struct { Q8006164C rot; f32 x, y, z; } O8006164C;
 typedef struct Q8006164CWords { u32 w[sizeof(Q8006164C) / 4]; } Q8006164CWords; /* Q8006164C as words: C++ would copy it member by member */
 typedef struct Vec4_8003EB0CWords { u32 w[sizeof(Vec4_8003EB0C) / 4]; } Vec4_8003EB0CWords; /* Vec4_8003EB0C as words: C++ would copy it member by member */
-void fn_8006164C(O8006164C *o, const Q8006164C *q) {
+void CollSetPositionCapsule(O8006164C *o, const Q8006164C *q) {
     Q8006164C d;
     Q8006164C t;
     IzVec_Sub(&t, (void *)q, o);
@@ -331,7 +331,7 @@ void fn_8006164C(O8006164C *o, const Q8006164C *q) {
     o->z += d.z;
 }
 
-void fn_800616FC(S80061600 *arg0, const S80061600 *arg1) {
+void CollSetPositionSphere(S80061600 *arg0, const S80061600 *arg1) {
     arg0->f0 = arg1->f0;
     arg0->f4 = arg1->f4;
     arg0->f8 = arg1->f8;
@@ -348,7 +348,7 @@ M2C_UNK CollResult_Init(S80061720 *arg0) {
     arg0->f80 = 0;
 }
 
-void *fn_80061750(S80061750 *arg0, S80060C20 *arg1) {
+void *CollResult_Copy(S80061750 *arg0, S80060C20 *arg1) {
     M2C_UNK fn_80061828(void *arg0, void *arg1);
     fn_80061828(arg0, arg1);
     arg0->f60 = (f32) arg1->f60;
@@ -362,12 +362,12 @@ void *fn_80061750(S80061750 *arg0, S80060C20 *arg1) {
     return arg0;
 }
 
-M2C_UNK fn_800617C8(S80060C20 *arg0, s32 arg1) {
-    void fn_80061830(S80060C20 *);
+M2C_UNK CollResult_dtor(S80060C20 *arg0, s32 arg1) {
+    void CollResult_FreeChain(S80060C20 *);
 
     if (arg0 != 0) {
         if (arg0->f7C == 0) {
-            fn_80061830(arg0);
+            CollResult_FreeChain(arg0);
         }
         if (arg1 > 0) {
             GnkDelete(arg0);
@@ -381,43 +381,43 @@ M2C_UNK fn_80061828(void *arg0, void *arg1) {
     return IzMemCopy(arg0, arg1, 0x60);
 }
 
-void fn_80061830(S80060C20 *arg0) {
-    M2C_UNK fn_800617C8(S80060C20 *, s32);
+void CollResult_FreeChain(S80060C20 *arg0) {
+    M2C_UNK CollResult_dtor(S80060C20 *, s32);
     S80060C20 *next;
     S80060C20 *p;
 
     p = arg0->f80;
     while (p != 0) {
         next = p->f80;
-        fn_800617C8(p, 1);
+        CollResult_dtor(p, 1);
         p = next;
     }
     arg0->f80 = 0;
 }
 
-void fn_8006188C(S80060C20 *arg0) {
-    void fn_80061830(S80060C20 *);
+void CollMeshHitsBegin(S80060C20 *arg0) {
+    void CollResult_FreeChain(S80060C20 *);
     M2C_UNK fn_8035F1A0(s32);
     M2C_UNK HyColl_SetHitCallback(M2C_UNK);
-    extern u8 fn_80061904[];
+    extern u8 CollMeshHitCallback[];
     extern S80060C20 *lbl_8056FDD0;
     extern S80060C20 *lbl_8056FDD4;
 
-    fn_80061830(arg0);
+    CollResult_FreeChain(arg0);
     lbl_8056FDD0 = 0;
     lbl_8056FDD4 = arg0;
     fn_8035F1A0(1);
-    HyColl_SetHitCallback((M2C_UNK) fn_80061904);
+    HyColl_SetHitCallback((M2C_UNK) CollMeshHitCallback);
 }
 
-void fn_800618D8(void) {
+void CollMeshHitsEnd(void) {
     M2C_UNK fn_8035F1A0(M2C_UNK);
     M2C_UNK HyColl_SetHitCallback(M2C_UNK);
     HyColl_SetHitCallback(0);
     fn_8035F1A0(0);
 }
 
-s32 fn_80061904(void *arg0) {
+s32 CollMeshHitCallback(void *arg0) {
     extern S80060C20 *lbl_8056FDD0;
     extern S80060C20 *lbl_8056FDD4;
     S80061720 *var_r3;
@@ -461,7 +461,7 @@ void fn_800619A4(S80060C20 *arg0) {
  othervec=&candidate->f60;
  next=candidate->f80;
  if(IzFAbs(height-candidate->f70)<epsilon && one-IzVec_Dot(vec,othervec)<epsilon) {
- fn_800617C8(candidate,1);
+ CollResult_dtor(candidate,1);
  previous->f80 = next;
  if(next) next->f7C = previous;
  } else previous=candidate;
@@ -476,7 +476,7 @@ void fn_800619A4(S80060C20 *arg0) {
  next2=candidate2->f80;
  if(IzFAbs(height2-candidate2->f70)<epsilon) {
  if(cur->f74<candidate2->f74) fn_80061C28(arg0, cur, (void *)candidate2);
- fn_800617C8(candidate2,1);
+ CollResult_dtor(candidate2,1);
  previous2->f80 = next2;
  if(next2) next2->f7C = previous2;
  } else previous2=candidate2;
@@ -566,9 +566,9 @@ s32 CollTest(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
     extern const PmfRaw_80061188 CollHitTable[];
     return (arg0->*((const PmfFn3 (*)[5])CollHitTable)[arg0->id][arg1->id])(arg1, arg2, arg3);
 }
-void CollSetTransform(PmfObj *arg0, void *arg1) {
-    extern const PmfRaw_80061188 CollSetTransformTable[];
-    (arg0->*((const PmfFn *)CollSetTransformTable)[arg0->id])(arg1);
+void CollSetPosition(PmfObj *arg0, void *arg1) {
+    extern const PmfRaw_80061188 CollSetPositionTable[];
+    (arg0->*((const PmfFn *)CollSetPositionTable)[arg0->id])(arg1);
 }
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
@@ -692,12 +692,12 @@ extern const PmfRaw_80061188 CollHitTable[25] = {
     { 0, -1, (void *)CollHitLineBox },
     { 0, -1, (void *)CollHitLineLine }
 };
-extern const PmfRaw_80061188 CollSetTransformTable[5] = {
-    { 0, -1, (void *)fn_800616FC },
-    { 0, -1, (void *)fn_8006164C },
-    { 0, -1, (void *)fn_80061648 },
-    { 0, -1, (void *)fn_80061624 },
-    { 0, -1, (void *)fn_80061600 }
+extern const PmfRaw_80061188 CollSetPositionTable[5] = {
+    { 0, -1, (void *)CollSetPositionSphere },
+    { 0, -1, (void *)CollSetPositionCapsule },
+    { 0, -1, (void *)CollSetPositionMesh },
+    { 0, -1, (void *)CollSetPositionBox },
+    { 0, -1, (void *)CollSetPositionLine }
 };
 
 } /* extern "C" */

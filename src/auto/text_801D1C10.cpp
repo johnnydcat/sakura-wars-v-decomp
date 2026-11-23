@@ -8,7 +8,7 @@
 extern "C" {
 typedef struct Str803C4EE0 { char s0[0xF]; char sF[0xE]; char s1D[0x16]; char s33[0x13]; char s46[0x2]; } Str803C4EE0; /* lbl_803C4EE0: string pool, one object */
 /* structs of this unit (struct conversion, hgen) */
-/* VOwner: object behind AdvPhoto_Init:arg0, AdvPhoto_State1:arg0 (inferred from its accesses, s51) */
+/* VOwner: object behind AdvPhoto_Init:arg0, AdvPhoto_CmdStop:arg0 (inferred from its accesses, s51) */
 typedef struct VOwner {
     u8 p0[0x4];
     u32 f4;
@@ -20,8 +20,8 @@ typedef struct VOwner {
     s32 fA4;
     f32 fA8;
 } VOwner;
-/* T_AdvPhoto_StateShow_loaded: object behind AdvPhoto_StateShow:child, AdvPhoto_StateShow:loaded, AdvPhoto_StateShow:p, AdvPhoto_StateShow:status (inferred from its accesses, s51) */
-typedef struct T_AdvPhoto_StateShow_loaded {
+/* T_AdvPhoto_CmdDisplay_loaded: object behind AdvPhoto_CmdDisplay:child, AdvPhoto_CmdDisplay:loaded, AdvPhoto_CmdDisplay:p, AdvPhoto_CmdDisplay:status (inferred from its accesses, s51) */
+typedef struct T_AdvPhoto_CmdDisplay_loaded {
     u8 p0[0x4];
     union { u32 f4; s32 f4_1; };
     u8 p8[0x2C];
@@ -34,8 +34,8 @@ typedef struct T_AdvPhoto_StateShow_loaded {
     u8 pEC[0x4];
     u32 fF0;
     u8 pF4[0x2C];
-    T_AdvPhoto_StateShow_loaded *f120;
-} T_AdvPhoto_StateShow_loaded;
+    T_AdvPhoto_CmdDisplay_loaded *f120;
+} T_AdvPhoto_CmdDisplay_loaded;
 /* Obj80407648: vtable lbl_80407648 (auto/text_801D1C10.c) */
 typedef struct Obj80407648 {
     u8 p0[0x58];
@@ -53,9 +53,9 @@ typedef struct Obj80407648 {
     u8 p40[0x18]; \
     s32 f58; \
     u8 p5C[0x38]; \
-    T_AdvPhoto_StateShow_loaded *f94; \
-    T_AdvPhoto_StateShow_loaded *f98; \
-    T_AdvPhoto_StateShow_loaded *f9C; \
+    T_AdvPhoto_CmdDisplay_loaded *f94; \
+    T_AdvPhoto_CmdDisplay_loaded *f98; \
+    T_AdvPhoto_CmdDisplay_loaded *f9C; \
     void *fA0; \
     s32 fA4; \
     f32 fA8;
@@ -227,7 +227,7 @@ void AdvPhoto_Phase2Pre(AdvPhoto *arg0) {
     }
 }
 
-void AdvPhoto_StateLoad(Obj80407648 *arg0) {
+void AdvPhoto_CmdStart(Obj80407648 *arg0) {
     void *GnkTask_New(s32);
     void MrsUnit_SetResult(void *, s32 *);
     void *GnuEffectFile_ctor2(void *, void *, char *, char *, s32);
@@ -253,7 +253,7 @@ void AdvPhoto_StateLoad(Obj80407648 *arg0) {
     }
 }
 
-void AdvPhoto_State1(VOwner *arg0) {
+void AdvPhoto_CmdStop(VOwner *arg0) {
     void AdvPhoto_Init(VOwner *);
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
@@ -264,7 +264,7 @@ void AdvPhoto_State1(VOwner *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvPhoto_State2(Obj80407660 *arg0) {
+void AdvPhoto_CmdLoad(Obj80407660 *arg0) {
     typedef union {
         u64 v;
         struct { s32 hi; s32 lo; } i;
@@ -313,17 +313,17 @@ typedef struct Owner801D2100 {
     u8 p0[0x98];
     void *slots[8];
 } Owner801D2100;
-void AdvPhoto_StateShow(Obj8040766C *arg0) {
+void AdvPhoto_CmdDisplay(Obj8040766C *arg0) {
 M2C_UNK MrsGetUnit(M2C_UNK);void MrsUnit_SetResult(void*,s32*);
 void AdvCameraPicture_BeginCapture(void*);void MrsUnit_PostCommandWait1(void*,void*,u32,s32*);
 void GnkTagErrorf(void*,const char*,...);void IzString_Format(void**,const char*,...);
 void *GnkTask_New(s32);void *GnuTexture_ctor(void*,void*,const char*,const char*,s32);
 void IzFree(void*,s32);void SysRequestAdvSE(s32,s32,s32);
-void *GnuEffectParts_Create(void*,s32,s32);void AbkData_SetResource(void*,void*,u32,s32,s32,s32);void fn_8001B480(void*,s32,s32,s32);
+void *GnuEffectFile_CreateParts(void*,s32,s32);void AbkData_SetResource(void*,void*,u32,s32,s32,s32);void fn_8001B480(void*,s32,s32,s32);
 extern const Str803C4EE0 lbl_803C4EE0;extern const char *gIzEmptyString;extern T_lbl_8043B210 gGnkSequenceParam;
 
 void *str;s32 error0,request,error11,error16,done21,done31;
-Owner801D2100 *owner=(Owner801D2100 *)MrsGetUnit(0x100d);void *value;T_AdvPhoto_StateShow_loaded *p;
+Owner801D2100 *owner=(Owner801D2100 *)MrsGetUnit(0x100d);void *value;T_AdvPhoto_CmdDisplay_loaded *p;
 switch(arg0->f58){
 case 0:
 arg0->fA4=arg0->f38;
@@ -348,13 +348,13 @@ arg0->f58=15;
 child->m800074F8();
 arg0->f9C=0;}}
 str=0;IzString_Format(&str,lbl_803C4EE0.s33,arg0->fA4);
-p=(T_AdvPhoto_StateShow_loaded *)GnkTask_New(0x48);
-if(p)p=(T_AdvPhoto_StateShow_loaded *)GnuTexture_ctor(p,arg0,lbl_803C4EE0.s0,str?(char*)str+12:gIzEmptyString,1);
+p=(T_AdvPhoto_CmdDisplay_loaded *)GnkTask_New(0x48);
+if(p)p=(T_AdvPhoto_CmdDisplay_loaded *)GnuTexture_ctor(p,arg0,lbl_803C4EE0.s0,str?(char*)str+12:gIzEmptyString,1);
 arg0->f9C=p;arg0->f58++;
 {AdvPhoto *text =(AdvPhoto *)str;if(text && --text->f8==0)IzFree(text,0);}
 break;
 case 16:
-{T_AdvPhoto_StateShow_loaded *loaded;u32 status;loaded=arg0->f9C;status=loaded->f4;
+{T_AdvPhoto_CmdDisplay_loaded *loaded;u32 status;loaded=arg0->f9C;status=loaded->f4;
 if(status&0x80000000)break;
 if((status&0x40000000)||!(status&0x20000000)){
 GnkTagErrorf(arg0,lbl_803C4EE0.s1D,arg0->fA4);
@@ -368,7 +368,7 @@ arg0->fA0=(loaded->f4_1&0x20000000)?loaded->f3C:0;
 case 20:
 show:
 arg0->f58=20;SysRequestAdvSE(0x4e76,0,0);
-p=(T_AdvPhoto_StateShow_loaded *)GnuEffectParts_Create(arg0->f94,0,0);arg0->f98=p;
+p=(T_AdvPhoto_CmdDisplay_loaded *)GnuEffectFile_CreateParts(arg0->f94,0,0);arg0->f98=p;
 p->fE4=2;
 p=arg0->f98;p->fF0|=0x2000;
 arg0->f98->fE8=0xffff;
@@ -391,10 +391,10 @@ if(!(arg0->fA8>0.0f)){arg0->f4&=~0x8000;done31=0;MrsUnit_SetResult(arg0,&done31)
 }
 }
 void *AdvPhoto_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvPhoto_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvPhoto_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)AdvPhoto_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80407648[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_StateLoad };
-void *lbl_80407654[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_State1 };
-void *lbl_80407660[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_State2 };
-void *lbl_8040766C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_StateShow };
+void *lbl_80407648[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdStart };
+void *lbl_80407654[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdStop };
+void *lbl_80407660[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdLoad };
+void *lbl_8040766C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvPhoto_CmdDisplay };
 
 #pragma pop
 /* ---- the file's static initialiser (was auto/text_801D25BC.c) ---- */

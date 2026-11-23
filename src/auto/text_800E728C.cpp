@@ -20,17 +20,17 @@ typedef struct Str803BB998 { char s0[0x8]; char s8[0x12]; char s1A[0x14]; char s
 typedef struct T_LdPhotoViewer_SetPhotoTextures_p { T_LdPhotoViewer_SetPhotoTextures_p_MEMBERS } T_LdPhotoViewer_SetPhotoTextures_p;
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_LdPhotoViewer_SetPageText_obj T_LdPhotoViewer_SetPageText_obj;
-typedef struct T_LdPhotoViewer_StateLoad_gtp T_LdPhotoViewer_StateLoad_gtp;
+typedef struct T_LdPhotoViewer_CmdSetup_gtp T_LdPhotoViewer_CmdSetup_gtp;
 #define T_LdPhotoViewer_SetPageText_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     u8 fC[1]; /* the characters */
 struct T_LdPhotoViewer_SetPageText_obj { T_LdPhotoViewer_SetPageText_obj_MEMBERS };
-#define T_LdPhotoViewer_StateLoad_gtp_MEMBERS \
+#define T_LdPhotoViewer_CmdSetup_gtp_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u32 f8;
-struct T_LdPhotoViewer_StateLoad_gtp { T_LdPhotoViewer_StateLoad_gtp_MEMBERS };
+struct T_LdPhotoViewer_CmdSetup_gtp { T_LdPhotoViewer_CmdSetup_gtp_MEMBERS };
 extern const Str803BB998 lbl_803BB998;
 
 extern u8 lbl_803B9758[];
@@ -99,7 +99,7 @@ extern u8 DivCg_vtbl[];
 
 void * GnuEffectFile_ctor2(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectFile_CreateParts(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnuEnvChange_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 GnuEnvChange_dtor(void *arg0, s32 arg1);
@@ -122,7 +122,7 @@ M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
 M2C_UNK GnuTextParts_ctor(void *arg0);
 
-s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
+s32 GnuTextGtpaInitParam(s32 a0,s32 a1,s32 index);
 
 extern u8 GnuMovie_vtbl[];
 
@@ -305,23 +305,23 @@ typedef struct Obj803F7620_f94 {
     void * f4C;
 } Obj803F7620_f94;
 
-typedef struct T_LdPhotoViewer_StateLoad_f98 {
+typedef struct T_LdPhotoViewer_CmdSetup_f98 {
     u8 pad0[0x4];
     u32 f4;
-} T_LdPhotoViewer_StateLoad_f98;
+} T_LdPhotoViewer_CmdSetup_f98;
 
-void LdPhotoViewer_StateLoad(LdPhotoViewer *arg0) {
+void LdPhotoViewer_CmdSetup(LdPhotoViewer *arg0) {
 
     void *GnkTask_New(s32);
     void MrsUnit_SetResult(void *, s32 *);
     s32 GnkMainHeapAlloc(s32, s32);
     M2C_UNK GnkTagErrorf(s32, void *, ...);
     M2C_UNK IzMemCopy(s32, s32, s32);
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     Obj803F7620_f94 *p;
     u32 f;
     void *tex;
-    T_LdPhotoViewer_StateLoad_gtp *gtp;
+    T_LdPhotoViewer_CmdSetup_gtp *gtp;
     s32 size;
     s32 err;
     s32 ok;
@@ -349,7 +349,7 @@ void LdPhotoViewer_StateLoad(LdPhotoViewer *arg0) {
         ((void *(*)(void *, u32, void *)) GnuChunk_Find)(arg0->f94->f48, 0x41424441, arg0->f94->f4C);
         ((void *(*)(void *, u32, void *)) GnuChunk_Find)(arg0->f94->f48, 0x41425253, arg0->f94->f4C);
         tex = ((void *(*)(void *, u32, void *)) GnuChunk_Find)(arg0->f94->f48, 0x48544558, arg0->f94->f4C);
-        gtp = (T_LdPhotoViewer_StateLoad_gtp *)(unsigned char *)((void *(*)(void *, u32, void *)) GnuChunk_Find)(arg0->f94->f48, 0x47545041, arg0->f94->f4C);
+        gtp = (T_LdPhotoViewer_CmdSetup_gtp *)(unsigned char *)((void *(*)(void *, u32, void *)) GnuChunk_Find)(arg0->f94->f48, 0x47545041, arg0->f94->f4C);
         p = (Obj803F7620_f94 *)GnkTask_New(0x164);
         if (p != NULL) {
             p = (Obj803F7620_f94 *)GnuEffectFile_ctor2(p, (s32)arg0, (s32)(lbl_803BB998.s8), (s32)(lbl_803BB998.s1A), 1);
@@ -369,15 +369,15 @@ void LdPhotoViewer_StateLoad(LdPhotoViewer *arg0) {
         IzMemCopy(arg0->fA0, (s32)gtp, size);
         arg0->f58++;
     case 3:
-        T_LdPhotoViewer_StateLoad_f98 *vT_fn_800E773C_f98 = (T_LdPhotoViewer_StateLoad_f98 *)arg0->f98;
+        T_LdPhotoViewer_CmdSetup_f98 *vT_fn_800E773C_f98 = (T_LdPhotoViewer_CmdSetup_f98 *)arg0->f98;
         f = vT_fn_800E773C_f98->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        T_LdPhotoViewer_StateLoad_f98 *vT_fn_800E773C_f982 = (T_LdPhotoViewer_StateLoad_f98 *)arg0->f258;
+        T_LdPhotoViewer_CmdSetup_f98 *vT_fn_800E773C_f982 = (T_LdPhotoViewer_CmdSetup_f98 *)arg0->f258;
         f = vT_fn_800E773C_f982->f4;
         if (f & 0x80000000) break;
         if ((f & 0x40000000) || !(f & 0x20000000)) goto fail;
-        GnuTextBuf_SetText((s32)&arg0->f1B8, arg0->fA0, 0);
+        GnuTextGtpaInitParam((s32)&arg0->f1B8, arg0->fA0, 0);
         LdPhotoViewer_SetPageText(arg0);
         if (arg0->f94 != NULL) {
             ((Obj803DFE00V *)arg0->f94)->m800074F8();
@@ -434,7 +434,7 @@ typedef struct Obj803F7620_f9C {
     u8 padF4[0x2C];
     union { VMotion * f120; void * f120_pvoid; s32 f120_s32; };
 } Obj803F7620_f9C;
-void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
+void LdPhotoViewer_CmdExecute(LdPhotoViewer *arg0) {
     s32 MrsPad_IsTrigger(s32, s32);
     M2C_UNK AdvCameraPicture_ReleasePhoto(s32, M2C_UNK, s32);
             
@@ -451,7 +451,7 @@ void LdPhotoViewer_StateMain(LdPhotoViewer *arg0) {
             arg0->f264 = 1;
         }
         arg0->f26C = 0;
-        arg0->f9C = (Obj803F7620_f9C *)GnuEffectParts_Create(arg0->f98, 0, 0);
+        arg0->f9C = (Obj803F7620_f9C *)GnuEffectFile_CreateParts(arg0->f98, 0, 0);
         arg0->f9C->fE4 = 3;
         arg0->f9C->fE8 = 0x10;
         arg0->f9C->fF0 |= 0x2000;
@@ -651,7 +651,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *LdPhotoViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdPhotoViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdPhotoViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdPhotoViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdPhotoViewer_StateLoad, (void *)LdPhotoViewer_StateMain };
+void *LdPhotoViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdPhotoViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdPhotoViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdPhotoViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdPhotoViewer_CmdSetup, (void *)LdPhotoViewer_CmdExecute };
 
 void MrsUnit_SetResult(void *,s32 *);
 

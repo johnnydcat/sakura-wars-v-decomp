@@ -84,8 +84,8 @@ s32 SlgUnit_CreateThinker(void);
 void SlgUnitChar10007_Kill(s32 arg0);
 void SlgUnitChar10007_Phase2Pre(s32 arg0);
 void * SlgUnitChar10007_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void SlgUnitChar10007_AddCollision(SlgUnitChar10007 *arg0);
-void SlgUnitChar10007_RemoveCollision(SlgUnitChar10007 *arg0);
+void SlgUnitChar10007_EnableCollision(SlgUnitChar10007 *arg0);
+void SlgUnitChar10007_DisableCollision(SlgUnitChar10007 *arg0);
 M2C_UNK SlgUnitChar10007_OnMessage(s32 arg0, s32 arg1);
 void SlgUnitChar10007StateDestroy_Kill(SlgUnitChar10007StateDestroy *arg0);
 M2C_UNK SlgUnitChar10007_dtor(SlgUnitChar10007 *, s32);
@@ -93,7 +93,7 @@ M2C_UNK SlgUnitChar10007StateDestroy_dtor(SlgUnitChar10007 *, s32);
 void SlgUnitChar10007_dtorThunk(s32 arg0);
 void SlgUnitChar10007_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgUnitChar10007StateDestroy_dtorThunk(s32 arg0, s32 arg1);
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 M2C_UNK IzTask_Phase2Pre(void *);
 extern void SlgUnitStateDestroy_Slot4C();
 extern void SlgUnitStateDestroy_Phase1Pre();
@@ -106,33 +106,33 @@ extern void SlgUnit_Phase2Post();
 extern void SlgUnit_Phase3Pre();
 extern void SlgUnit_Phase3Post();
 extern void SlgUnit_Phase4Post();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A7E28();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_SlotB4();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
 extern void SlgUnit_Draw();
-extern void fn_801B9138();
+extern void SlgUnit_Slot70();
 extern void SlgUnit_BroadcastMessage();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
-extern void fn_801BF250();
-extern void fn_801BFB38();
-extern void fn_801C0258();
-extern void fn_801C03C4();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
+extern void SlgUnit_SlotD0();
+extern void SlgUnit_Slot6C();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -141,7 +141,7 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *SlgUnitChar10007StateDestroy_vtbl[0x15] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitChar10007StateDestroy_dtor, (void *)SlgUnitStateDestroy_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateDestroy_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateDestroy_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitChar10007StateDestroy_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitChar10007StateDestroy_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitStateDestroy_Slot4C, (void *)SlgUnitStateBase_CanChangeState };
-void *SlgUnitChar10007_vtbl[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitChar10007_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)SlgUnitChar10007_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitChar10007_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitChar10007_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitChar10007_OnMessageThunk, (void *)SlgUnitChar10007_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitChar10007_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnit_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnitChar10007_AddCollision, (void *)SlgUnitChar10007_RemoveCollision, (void *)fn_801C0258, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar };
+void *SlgUnitChar10007_vtbl[0x39] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitChar10007_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)SlgUnitChar10007_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitChar10007_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitChar10007_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitChar10007_OnMessageThunk, (void *)SlgUnitChar10007_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitChar10007_CreateState, (void *)SlgUnit_Slot60, (void *)SlgUnit_Slot64, (void *)SlgUnit_IsTurnSide, (void *)SlgUnit_Slot6C, (void *)SlgUnit_Slot70, (void *)SlgUnit_Slot74, (void *)SlgUnit_Slot78, (void *)SlgUnit_Slot7C, (void *)SlgUnit_Slot80, (void *)SlgUnit_Slot84, (void *)SlgUnit_Slot88, (void *)SlgUnit_Slot8C, (void *)SlgUnit_Slot90, (void *)SlgUnit_Slot94, (void *)SlgUnit_Slot98, (void *)SlgUnit_Slot9C, (void *)SlgUnit_SlotA0, (void *)SlgUnit_SlotA4, (void *)SlgUnit_SlotA8, (void *)SlgUnit_SlotAC, (void *)SlgUnit_SlotB0, (void *)SlgUnit_SlotB4, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnit_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnitChar10007_EnableCollision, (void *)SlgUnitChar10007_DisableCollision, (void *)SlgUnit_SlotD0, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar };
 
 static inline int Lookup379A4(T_fn_801379A4_q *queue,s32 id,s32 index) { int SlgUnits_FindEntryByCharId(s32,s32,s32); return SlgUnits_FindEntryByCharId(queue,id,index); }
 
@@ -231,7 +231,7 @@ void *SlgUnitChar10007_CreateState(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return NULL;
 }
 
-void SlgUnitChar10007_AddCollision(SlgUnitChar10007 *arg0) {
+void SlgUnitChar10007_EnableCollision(SlgUnitChar10007 *arg0) {
     M2C_UNK SlgUnit_EnableCollision(s32);
     void fn_801379A4(SlgUnitChar10007 *, M2C_UNK);
 
@@ -243,7 +243,7 @@ void SlgUnitChar10007_AddCollision(SlgUnitChar10007 *arg0) {
     }
 }
 
-void SlgUnitChar10007_RemoveCollision(SlgUnitChar10007 *arg0) {
+void SlgUnitChar10007_DisableCollision(SlgUnitChar10007 *arg0) {
     void fn_801379A4(SlgUnitChar10007 *, M2C_UNK);
     M2C_UNK SlgUnit_DisableCollision();
     SlgUnit_DisableCollision();
@@ -268,7 +268,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     M2C_UNK SlgUnit_UpdateTransform(void *);
     M2C_UNK fn_801CAD48(void *, void *, s32, s32, s32);
-    M2C_UNK SlgUnit_SaveTurnStartPos(void *);
+    M2C_UNK SlgUnit_SavePosition(void *);
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK IzMtx_Identity(void *);
     void IzMtx_GetTrans(void *, void *);
@@ -312,7 +312,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
     arg0->fF8 = p->f34;
     arg0->fA4 = a4;
     arg0->fB0 = b0;
-    SlgUnit_SaveTurnStartPos(arg0);
+    SlgUnit_SavePosition(arg0);
     SlgUnit_UpdateTransform(arg0);
     pos = *(W4 *)&arg0->fBC; /* the position, copied as words */
     fn_801CAD48((void *)arg0, (void *)(&pos), (long)&arg0->f444, (long)&arg0->f434, (long)arg0->f404);

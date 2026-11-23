@@ -71,7 +71,7 @@ s32 HyLightData_LoadChunk(S80387FCC *arg0, u8 *arg1) {
     return 0;
 }
 
-void HyLightData_Release(void) {
+void fn_803880F0(void) {
 
 }
 

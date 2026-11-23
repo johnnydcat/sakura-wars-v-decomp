@@ -203,7 +203,7 @@ void AbkLoadResource(void*,void*,s32);s32 AbkData_IsResourceReady(void*,void*,s3
 void AbkPlayer_Calc(void*,f32);s32 AbkPlayer_Start(void*,void*,s32,s32,s32,s32);
 T_AmvWorld_Phase2Pre_e_2 *MrsGetUnit(s32);void *GnuSprite_ctor2(void*,void*,void*,void*);
 void *GnuSpriteParts_ctor(void*,void*);T_AmvWorld_Phase2Pre_e *GnuChunk_GetChild(void*,s32);
-s32 AmvControl_IsReady(s32);void AmvControl_ReleaseMapFile(s32);void fn_801FB8AC(AmvWorld *);void AmvWorld_UpdatePad(AmvWorld *);void fn_801FBEF8(AmvWorld *);
+s32 AmvConductor_IsReady(s32);void AmvConductor_ReleaseMapFile(s32);void fn_801FB8AC(AmvWorld *);void AmvWorld_UpdatePad(AmvWorld *);void fn_801FBEF8(AmvWorld *);
 M2C_UNK IzMemCopy(void*,void*,s32);
 
 extern const Str803C8CD8 lbl_803C8CD8;extern T_AmvWorld_UpdatePad_pad *gGnkPads[];
@@ -249,9 +249,9 @@ gGnkPads[0]->f30=30.0f;
 gGnkPads[0]->f34=15.0f;
 obj=(GnuSpriteParts *)arg0->f9C;
 if(obj&&!AbkPlayer_Start(obj,arg0->f94,0,0,0,0))goto error;
-AmvControl_ReleaseMapFile(arg0->f34);flags=arg0->f4;arg0->fA0=3;arg0->f4=flags|0x20000000;return;
+AmvConductor_ReleaseMapFile(arg0->f34);flags=arg0->f4;arg0->fA0=3;arg0->f4=flags|0x20000000;return;
 state3:
-if(!AmvControl_IsReady(arg0->f34))return;
+if(!AmvConductor_IsReady(arg0->f34))return;
 arg0->fB0=0.0f;arg0->fA0=4;
 state4:
 arg0->fB0+=1.0f;fn_801FBEF8(arg0);
@@ -376,10 +376,10 @@ result=(s32)MrsGetUnit(0x1013);if(result){AmvCTron_SetOpen(result,2);AmvCTron_Se
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AmvWorld_UpdatePad(AmvWorld *arg0) {
- s32 AmvControl_TestFlag(s32,s32);
+ s32 AmvConductor_TestFlag(s32,s32);
  void SysRequestAdvSE(s32,s32,s32);
  M2C_UNK GnuSpriteParts_SetFrame(void*,f32);
- void AmvControl_RunModule(s32,s32);void AmvControl_OpenLogWin(s32);
+ void AmvConductor_RunModule(s32,s32);void AmvConductor_OpenLogWin(s32);
  void fn_801FC23C(Holder801F*,s32,s32,s32,s32,s32);
  extern T_AmvWorld_UpdatePad_pad *gGnkPads[];
  
@@ -389,7 +389,7 @@ void AmvWorld_UpdatePad(AmvWorld *arg0) {
  T_AmvWorld_UpdatePad_pad *pad;
  s32 previous,selected,mask,current,choice;
  u64 buttons; Holder801F *self = (Holder801F *)arg0;
- if(AmvControl_TestFlag(arg0->f34,2) || AmvControl_TestFlag(arg0->f34,3) || !AmvWorld_TestFlag(arg0,6))return;
+ if(AmvConductor_TestFlag(arg0->f34,2) || AmvConductor_TestFlag(arg0->f34,3) || !AmvWorld_TestFlag(arg0,6))return;
  previous=arg0->fA4;pad=gGnkPads[0];
  buttons=pad->f60;
  if(((u32)buttons&1)||((u32)(buttons>>32)&1)){
@@ -418,10 +418,10 @@ void AmvWorld_UpdatePad(AmvWorld *arg0) {
  if(!(mask&0x10) && (current==lbl_80409CE8[0] || current==lbl_80409CE8[3]))choice--;
  fn_801FC23C((Holder801F*)arg0,1,codes[choice],0x14,1,0x9D);
  GnuSpriteParts_SetFrame(arg0->f8C,0.0f);
- AmvControl_RunModule(arg0->f34,lbl_80409CFC[arg0->fA4]+0x2BC);
+ AmvConductor_RunModule(arg0->f34,lbl_80409CFC[arg0->fA4]+0x2BC);
  AmvWorld_SetFlag(arg0,6,0);SysRequestAdvSE(0xF,0,0);
  }
- if(pad->f50&0x82000)AmvControl_OpenLogWin(arg0->f34);
+ if(pad->f50&0x82000)AmvConductor_OpenLogWin(arg0->f34);
 }
 
 void fn_801FBEF8(AmvWorld *arg0) {

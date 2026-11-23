@@ -57,7 +57,7 @@ typedef struct S8009BBE4_next { S8009BBE4_next_MEMBERS } S8009BBE4_next;
     u8 pC[0x8]; \
     void *f14;
 typedef struct S8009BDB0_node { S8009BDB0_node_MEMBERS } S8009BDB0_node;
-/* S8009BE50_end: first parameter of pointer type inferred from use (tinf): ScrFlagStore_Save:end, pointer type inferred from use (tinf): ScrFlag_LoadSave:item */
+/* S8009BE50_end: first parameter of pointer type inferred from use (tinf): ScrFlagStore_Save:end, pointer type inferred from use (tinf): ScrFlagStore_Load:item */
 #define S8009BE50_end_MEMBERS \
     s32 f0; \
     s16 f4; \
@@ -65,7 +65,7 @@ typedef struct S8009BDB0_node { S8009BDB0_node_MEMBERS } S8009BDB0_node;
     s32 f8; \
     s32 fC;
 typedef struct S8009BE50_end { S8009BE50_end_MEMBERS } S8009BE50_end;
-/* S8009BE50_hdr: first parameter of pointer type inferred from use (tinf): ScrFlagStore_Save:hdr, pointer type inferred from use (tinf): ScrFlagStore_Save:p, pointer type inferred from use (tinf): ScrFlag_LoadSave:base */
+/* S8009BE50_hdr: first parameter of pointer type inferred from use (tinf): ScrFlagStore_Save:hdr, pointer type inferred from use (tinf): ScrFlagStore_Save:p, pointer type inferred from use (tinf): ScrFlagStore_Load:base */
 #define S8009BE50_hdr_MEMBERS \
     s32 f0; \
     s32 f4; \
@@ -89,7 +89,7 @@ typedef struct S8009BE50_node { S8009BE50_node_MEMBERS } S8009BE50_node;
     s16 fC; \
     s16 fE;
 typedef struct S8009BE50_p3 { S8009BE50_p3_MEMBERS } S8009BE50_p3;
-/* S8009C12C_p1: pointer type inferred from use (tinf): ScrFlag_LoadSave:arg1 */
+/* S8009C12C_p1: pointer type inferred from use (tinf): ScrFlagStore_Load:arg1 */
 #define S8009C12C_p1_MEMBERS \
     u32 f0; \
     u8 p4[0x4]; \
@@ -602,7 +602,7 @@ s32 ScrFlagStore_Save(S8009BE50 *arg0, const s32 *arg1, s32 arg2, void *arg3, u3
     return Swap32(base->f4) + Swap32(base->f8);
 }
 
-s32 ScrFlag_LoadSave(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
+s32 ScrFlagStore_Load(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
  M2C_UNK GnkErrorf(const char *,...);
  s32 CipherStore_Load(s32,void *);
  void ScrFlagStore_Write(Vfn_8009B8D8_arg0 *,s32,s32,Variant *);
@@ -639,7 +639,7 @@ s32 ScrFlag_LoadSave(Vfn_8009B8D8_arg0 *arg0,S8009C12C_p1 *arg1) {
  return 1;
 }
 
-s32 ScrFlag_CheckSave(void *arg0, u32 *arg1) {
+s32 ScrFlagStore_Verify(void *arg0, u32 *arg1) {
     extern Str803B8A98 lbl_803B8A98;
     M2C_UNK GnkErrorf(const char *, ...);
     s32 CipherStore_Verify(void *, void *);

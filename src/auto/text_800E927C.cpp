@@ -117,7 +117,7 @@ M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnuTextBuf_Draw(void *arg0);
 
-s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
+s32 GnuTextGtpaInitParam(s32 a0,s32 a1,s32 index);
 
 M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2);
 
@@ -634,7 +634,7 @@ void fn_800EA140(LdPotInput *arg0, s32 arg1) {
 void LdPotInput_SetHelpText(LdPotInput *arg0, s32 arg1);
 
 void LdPotInput_SetHelpText(LdPotInput *arg0, s32 arg1) {
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     s32 var_r4;
     s32 var_r4_2;
@@ -648,7 +648,7 @@ void LdPotInput_SetHelpText(LdPotInput *arg0, s32 arg1) {
         if ((var_r4 == 0) || ((s32) temp_r5->f50 == 0)) {
             var_r4 = 0;
         }
-        GnuTextBuf_SetText(((s32)arg0->f64), var_r4, arg1);
+        GnuTextGtpaInitParam(((s32)arg0->f64), var_r4, arg1);
         temp_r3 = arg0->f44;
         var_r4_2 = temp_r3->f58;
         if ((var_r4_2 == 0) || ((s32) temp_r3->f50 == 0)) {
@@ -671,7 +671,7 @@ s32 LdPotInput_ApplyPassword(u8 *arg0) {
     void LdPotPassword_ShiftBytesRight(u8 *, s32, s32, u8);
     s32 LdPotPassword_LettersToBytesPadded(s32, s32, u8 *, s32);
     void LdPotPassword_Decrypt(u8 *, u32, void *);
-    void fn_800EAB58(void);
+    void LdPotInput_ResetPasswordFlags(void);
     void ScrReadFlag(void *, s32, s32);
     void ScrWriteFlag(s32, s32, void *);
     void IzFree(void *, s32);
@@ -695,7 +695,7 @@ s32 LdPotInput_ApplyPassword(u8 *arg0) {
     if (((s32 (*)(s32, s32))LdPotPassword_CheckChecksum)((s32)key, 1) == 0 || LdPotPassword_CheckMarker((s32)key, 1) == 0) {
         return 0;
     }
-    fn_800EAB58();
+    LdPotInput_ResetPasswordFlags();
 
 #define GET(id) ((s32 (*)(s32, s32, s32))LdPotPassword_GetField)((s32)key, 1, id)
 #define FREE_VAR(v) if (&v.obj != NULL) { obj = (GnkPadClient *)v.obj; if (obj != NULL && --obj->f8 == 0) IzFree(obj, 0); }
@@ -727,9 +727,9 @@ s32 LdPotInput_ApplyPassword(u8 *arg0) {
     return 1;
 }
 
-void fn_800EAB58(void);
+void LdPotInput_ResetPasswordFlags(void);
 
-void fn_800EAB58(void) {
+void LdPotInput_ResetPasswordFlags(void) {
 void ScrWriteFlag(s32,s32,void*);
 void IzFree(void*,s32);
 Variant a,b,c,d,e,f;

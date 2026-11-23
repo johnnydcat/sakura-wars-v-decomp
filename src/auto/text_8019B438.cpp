@@ -146,7 +146,7 @@ s32 fn_80185F50(void *arg0);
 
 s32 SlgMapSys_LoadNonResident(void *arg0, s32 arg1);
 
-void SlgMapSys_SetPattern(void *arg0, u32 arg1);
+void fn_801863A4(void *arg0, u32 arg1);
 
 s32 SlgMapSys_SaveSuspend(void *arg0, s32 *arg1);
 
@@ -282,7 +282,7 @@ void SlgMain_Phase1Pre(SlgMain *arg0) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void SlgMain_Phase2Pre(SlgMain *arg0) {
-    void SysNowLoadingBindTpl(void);
+    void SysNowLoading_Start(void);
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, s32);
     s32 GnkGetSequenceId(void);
@@ -339,7 +339,7 @@ void SlgMain_Phase2Pre(SlgMain *arg0) {
         arg0->f4C = -1;
         break;
     case 0:
-        SysNowLoadingBindTpl();
+        SysNowLoading_Start();
         ScrReadFlag(&a, 1, 5);
         value = VariantToInt801A(&a);
         if (&a.obj != NULL) { obj = (T_fn_8019B858_obj *)a.obj; if (obj && --obj->f8 == 0) IzFree(obj, 0); }
@@ -710,7 +710,7 @@ if(!lbl_8056FF6C)base->uw[off/4]=(v&~15)|(arg3&15);
 }}
 changed=1;
 }
-if(arg7 || (arg4>=0 && arg4!=gSlgFlag->f204))SlgMapSys_SetPattern(arg0->f80,arg4);
+if(arg7 || (arg4>=0 && arg4!=gSlgFlag->f204))fn_801863A4(arg0->f80,arg4);
 }
 if(reload)SlgMem_ChangePattern(arg1);
 if(changed){

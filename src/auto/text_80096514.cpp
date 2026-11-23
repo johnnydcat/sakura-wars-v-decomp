@@ -633,11 +633,11 @@ s32 MrsResSet_Setup(MrsResSet *arg0, s32 arg1, T_fn_80096AF8_arg2 *arg2, s32 arg
 }
 
 void MrsResSet_Phase3Pre(MrsResSet *arg0) {
-    M2C_UNK GnuParts_DrawRoot2(void *);
+    M2C_UNK GnuParts_DrawRootSorted(void *);
     M2C_UNK GnuParts_DrawRoot(void *);
 
     if (arg0->f4 & 0x8000) {
-        GnuParts_DrawRoot2((char *)&arg0->f50);
+        GnuParts_DrawRootSorted((char *)&arg0->f50);
     } else {
         GnuParts_DrawRoot((char *)&arg0->f50);
     }

@@ -137,7 +137,7 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
 {
   M2C_UNK GnkEnvSelect(s32);
   M2C_UNK GnuGetScreenRect(void *, s32);
-  void HyDrawColorPoly(void *, s32, s32);
+  void HyDrawColorStripProj(void *, s32, s32);
   M2C_UNK HyEnv_PushMatrix(s32);
   M2C_UNK HyEnv_GetMatrix(s32);
   M2C_UNK HyEnv_PopMatrix(s32);
@@ -188,7 +188,7 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
   HyEnv_PushMatrix(gHyCurrentEnv);
   HyEnv_GetMatrix(gHyCurrentEnv);
   IzMtx_Identity();
-  HyDrawColorPoly(&v, 4, 1);
+  HyDrawColorStripProj(&v, 4, 1);
   HyEnv_PopMatrix(gHyCurrentEnv);
   if (mode != 3)
   {

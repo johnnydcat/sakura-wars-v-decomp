@@ -39,7 +39,7 @@ void *GnkNew(s32);
 
 extern void *gSlgMain;
 
-void SlgEnvCtrl_SetEnvParams(void *, s32);
+void SlgEnvCtrl_SetEnvEnables(void *, s32);
 s32 SlgEnvCtrl_CreateSurfaces(void *);
 s32 SlgUnit_IsAbkFinished(const void *, s32);
 
@@ -286,7 +286,7 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
  void fn_8001BA78(void *);
  void *GnkEnvGet(s32);
- void *fn_800BDDF8(void *,void *);
+ void *Obj803EC830_ctor(void *,void *);
  M2C_UNK GnkPrintf(const char *,...);
  M2C_UNK GnkErrorf(char *,...);
  
@@ -314,7 +314,7 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  arg0->f74=0;
  arg0->f78=0;
  arg0->f7C=0;
- SlgEnvCtrl_SetEnvParams(arg0,1);
+ SlgEnvCtrl_SetEnvEnables(arg0,1);
  SlgEnvCtrl_CreateSurfaces(arg0);
  HyCalcScreenTexSize(&spC,&sp8,0x11);
  p=GnkNew(0x40);
@@ -323,7 +323,7 @@ void *SlgEnvCtrl_ctor(SlgEnvCtrl *arg0, void *arg1, V_fn_8019A248_arg1 *arg2) {
  if(p) {
  fn_8001BA78(p);
  q=GnkNew(0x58);
- if(q) q=fn_800BDDF8(q,GnkEnvGet(1));
+ if(q) q=Obj803EC830_ctor(q,GnkEnvGet(1));
  arg0->f64 = (s32)q;
  if(q) {
  arg0->f4|=0x20000000;
@@ -353,12 +353,12 @@ void SlgEnvCtrl_Kill(SlgEnvCtrl *arg0) {
         arg0->f50 = (s32)NULL;
     }
     SlgEnvCtrl_ReleaseSurfaces(arg0);
-    SlgEnvCtrl_SetEnvParams(arg0, 0);
+    SlgEnvCtrl_SetEnvEnables(arg0, 0);
     arg0->f18 |= 0x80000000;
 }
 
 void SlgEnvCtrl_Phase2Pre(SlgEnvCtrl *arg0) {
-    M2C_UNK fn_800BDFE0(s32);
+    M2C_UNK Obj803EC830_Update(s32);
 
     if (arg0->f4 & 0x40000000) {
         return;
@@ -366,14 +366,14 @@ void SlgEnvCtrl_Phase2Pre(SlgEnvCtrl *arg0) {
     if (!(arg0->f48 & 4)) {
         return;
     }
-    fn_800BDFE0(arg0->f64);
+    Obj803EC830_Update(arg0->f64);
 }
 
 void * SlgWorkRef_ctor(void *arg0);
 
 void * SlgWorkRef_dtor(void *arg0, s32 arg1);
 
-extern const s32 SlgEnvCtrlEnvParamTable[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
+extern const s32 SlgEnvCtrlEnvEnableTable[2][4] = { { 1, 1, 1, 1 }, { 1, 1, 1, 1 } }; /* used by text_8019A698 */
 
 extern const struct Pool_lbl_803C24F0 lbl_803C24F0 = {
     "[SLG][EnvCtrl] Initialized.",

@@ -19,7 +19,7 @@ typedef struct Pending80071708 {
     s32 row;
     u32 state;
 } Pending80071708;
-/* S_CellAt74134_80071708: first parameter of CellAt74134, GetCell74134, MrsMessage_ClearCells, MrsMessage_Parse, MrsMessage_set, MrsMessage_CountRunningHandles, fn_800738BC, MrsMessage_play */
+/* S_CellAt74134_80071708: first parameter of CellAt74134, GetCell74134, MrsMessage_ClearCells, MrsMessage_Parse, MrsMessage_set, MrsMessage_CountRunningProcesses, fn_800738BC, MrsMessage_play */
 typedef struct S_CellAt74134_80071708 {
     u8 p0[0x4];
     u32 f4;
@@ -79,7 +79,7 @@ typedef struct S80073700 { S80073700_MEMBERS } S80073700;
     u8 p0[0x10]; \
     s32 f10;
 typedef struct S80073750 { S80073750_MEMBERS } S80073750;
-/* S800737CC: first parameter of MrsMessage_CheckBuffer */
+/* S800737CC: first parameter of MrsMessageSpan_Add */
 #define S800737CC_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
@@ -306,7 +306,7 @@ void *MrsMessage_dtor(MrsMessage *arg0, s32 arg1) {
 
 void MrsMessage_Clear(void *arg0);
 void MrsMessage_Clear(void *arg0) {
-    void MrsMessage_ClearHandles(MrsMessage *);
+    void MrsMessage_ClearProcesses(MrsMessage *);
     M2C_UNK IzFree(void *, s32);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
@@ -351,18 +351,18 @@ void MrsMessage_Clear(void *arg0) {
     self->f384 = -1;
     self->f38C = zero;
     self->f388 = zero;
-    MrsMessage_ClearHandles(self);
+    MrsMessage_ClearProcesses(self);
 }
 
 void MrsMessage_Release(MrsMessage *arg0);
 void MrsMessage_Release(MrsMessage *arg0) {
-    void MrsMessage_ReleaseHandles(MrsMessage *);
+    void MrsMessage_ReleaseProcesses(MrsMessage *);
     void *MrsMessageCell_dtor(S800719DC *, s32);
     M2C_UNK __destroy_new_array(s32, void *);
     M2C_UNK GnkMainHeapFree(s32, s32);
     s32 temp;
 
-    MrsMessage_ReleaseHandles(arg0);
+    MrsMessage_ReleaseProcesses(arg0);
     temp = arg0->f368;
     if (temp != 0) {
         __destroy_new_array(temp, MrsMessageCell_dtor);
@@ -426,8 +426,8 @@ void MrsMessage_ClearCells(S_CellAt74134_80071708 *arg0) {
     }
 }
 
-void MrsMessage_ClearHandles(MrsMessage *arg0);
-void MrsMessage_ClearHandles(MrsMessage *arg0) {
+void MrsMessage_ClearProcesses(MrsMessage *arg0);
+void MrsMessage_ClearProcesses(MrsMessage *arg0) {
     arg0->f254 = 0;
     arg0->f258 = 0;
     arg0->f25C = 0;
@@ -495,16 +495,16 @@ void MrsMessage_ClearHandles(MrsMessage *arg0) {
     arg0->f354 = 0;
 }
 
-void MrsMessage_ReleaseHandles(MrsMessage *arg0);
+void MrsMessage_ReleaseProcesses(MrsMessage *arg0);
 /* unit-local structs (m2 fork A) */
 typedef struct N_fn_80071C24_p {
     u8 p0[0x10];
     u8 f10[0x244];
     s32 f254;
 } N_fn_80071C24_p;
-void MrsMessage_ReleaseHandles(MrsMessage *arg0) {
+void MrsMessage_ReleaseProcesses(MrsMessage *arg0) {
     void *ScrSystem_Get(void);
-    void ScrSystem_DeleteHandle(void *, s32);
+    void ScrSystem_DeleteProcess(void *, s32);
     N_fn_80071C24_p *p;
     void *ctx;
     s32 i;
@@ -514,11 +514,11 @@ void MrsMessage_ReleaseHandles(MrsMessage *arg0) {
         p = (N_fn_80071C24_p *)arg0;
         for (i = 0; i < 0x10; i++) {
             if (p->f254 != 0) {
-                ScrSystem_DeleteHandle(ctx, p->f254);
+                ScrSystem_DeleteProcess(ctx, p->f254);
             }
             p = (N_fn_80071C24_p *)p->f10;
         }
-        MrsMessage_ClearHandles(arg0);
+        MrsMessage_ClearProcesses(arg0);
     }
 }
 
@@ -537,7 +537,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     void *MrsMessageSpan_ctor(S80073700 *, s32);
     void *MrsMessageSpan_dtor(S80073750 *, s32);
     void MrsMessageSpan_Distribute(S80073830 *);
-    s32 MrsMessage_CheckBuffer(S800737CC *, s32);
+    s32 MrsMessageSpan_Add(S800737CC *, s32);
     void MrsMessageSpan_SetRange(S80073700 *, f32, f32);
     M2C_UNK GnkTagErrorf(void *, char *, ...);
     s32 MrsMessage_IsKinsokuChar(S_CellAt74134_80071708 *, void *);
@@ -548,10 +548,10 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
     void __construct_array(void *, void *, void *, s32, s32);
     M2C_UNK __destroy_arr(void *, void *, s32, s32);
     void *ScrSystem_Get(void);
-    s32 ScrSystem_CreateHandle(void *, s32, const char *, s32, s32);
-    s32 ScrSystem_FindHandle(void *, s32);
-    Vfn_80071CB4_1 *ScrHandle_GetCurrentProcess(void *);
-    void ScrProcess_WriteFlag(void *, u32, s32, void *);
+    s32 ScrSystem_CreateProcess(void *, s32, const char *, s32, s32);
+    s32 ScrSystem_FindProcess(void *, s32);
+    Vfn_80071CB4_1 *ScrProcess_GetCurrentHandle(void *);
+    void ScrHandle_WriteFlag(void *, u32, s32, void *);
     void Variant_ctor(S800735AC *);
     void Variant_dtor();
     extern char *gIzEmptyString;
@@ -596,8 +596,8 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
 
     base = (char *)MrsMessage_CommandTable;
     MrsMessage_ClearCells(arg0);
-    MrsMessage_ReleaseHandles(obj);
-    MrsMessage_ClearHandles(obj);
+    MrsMessage_ReleaseProcesses(obj);
+    MrsMessage_ClearProcesses(obj);
     ReleaseString738BC(obj->f94);
     if (arg1 != NULL && *arg1 != 0) {
         len = strlen(arg1);
@@ -663,7 +663,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 cell->f8 |= 0x2000;
             } else {
                 cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
-                MrsMessage_CheckBuffer((S800737CC *)list, (s32)cell);
+                MrsMessageSpan_Add((S800737CC *)list, (s32)cell);
             }
             col++;
             IzStrIter_Next(&it, 1);
@@ -835,8 +835,8 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     }
                     IzStrIter_Next(&it, 1);
                     pos = name != NULL ? name->fC : gIzEmptyString;
-                    handle = ScrSystem_CreateHandle(ScrSystem_Get(), arg0->f24C, pos, 1, arg0->f250);
-                    menu = (void *)ScrSystem_FindHandle(ScrSystem_Get(), handle);
+                    handle = ScrSystem_CreateProcess(ScrSystem_Get(), arg0->f24C, pos, 1, arg0->f250);
+                    menu = (void *)ScrSystem_FindProcess(ScrSystem_Get(), handle);
                     if (menu == NULL) {
                         GnkTagErrorf(arg0, base + 0x2CC);
                         msg = base + 0x2E0;
@@ -860,11 +860,11 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                     p = table;
                     i = 0;
                     while (i < count) {
-                        ScrProcess_WriteFlag(ScrHandle_GetCurrentProcess(menu), 5, i, p);
+                        ScrHandle_WriteFlag(ScrProcess_GetCurrentHandle(menu), 5, i, p);
                         p += 0x14;
                         i++;
                     }
-                    ScrHandle_GetCurrentProcess(menu)->f660 = count;
+                    ScrProcess_GetCurrentHandle(menu)->f660 = count;
                     arg0->f254[arg0->f354].handle = handle;
                     arg0->f254[arg0->f354].col = col;
                     arg0->f254[arg0->f354].row = row;
@@ -1042,7 +1042,7 @@ s32 MrsMessage_Parse(S_CellAt74134_80071708 *arg0, char *arg1, MrsUnit_Str **arg
                 cell->f8 |= 0x2000;
             } else {
                 cell = (T_fn_80071CB4_cell *)CellAt74134(arg0, col, row);
-                MrsMessage_CheckBuffer((S800737CC *)list, (s32)cell);
+                MrsMessageSpan_Add((S800737CC *)list, (s32)cell);
             }
             col++;
             IzStrIter_Next(&it, 1);
@@ -1083,9 +1083,9 @@ s32 MrsMessage_IsKinsokuChar(S_CellAt74134_80071708 *arg0, void *arg1) {
     return 0;
 }
 
-s32 MrsMessage_CountRunningHandles(S_CellAt74134_80071708 *arg0) {
+s32 MrsMessage_CountRunningProcesses(S_CellAt74134_80071708 *arg0) {
     void *ScrSystem_Get(void);
-    s32 ScrSystem_FindHandle(void *, s32);
+    s32 ScrSystem_FindProcess(void *, s32);
     T_fn_80073678_entry *entry;
     s32 count;
     s32 i;
@@ -1094,7 +1094,7 @@ s32 MrsMessage_CountRunningHandles(S_CellAt74134_80071708 *arg0) {
     count = 0;
     for (i = 0; i < arg0->f358; i++) {
         if (entry->fC == 2) {
-            if (ScrSystem_FindHandle(ScrSystem_Get(), entry->f0) != 0) {
+            if (ScrSystem_FindProcess(ScrSystem_Get(), entry->f0) != 0) {
                 count++;
             } else {
                 entry->fC = 3;
@@ -1142,8 +1142,8 @@ void MrsMessageSpan_SetRange(S80073700 *arg0, f32 farg0, f32 farg1) {
     arg0->f8 = 0;
 }
 
-s32 MrsMessage_CheckBuffer(S800737CC *arg0, s32 arg1);
-s32 MrsMessage_CheckBuffer(S800737CC *arg0, s32 arg1) {
+s32 MrsMessageSpan_Add(S800737CC *arg0, s32 arg1);
+s32 MrsMessageSpan_Add(S800737CC *arg0, s32 arg1) {
     void GnkErrorf(void *, ...);
 
     if (arg0->f8 + 1 >= arg0->fC) {
@@ -1371,7 +1371,7 @@ void MrsMessage_set(S_CellAt74134_80071708 *arg0) {
     M2C_UNK GnkTagErrorf(void *, char *, ...);
     s32 MrsMessage_Parse(S_CellAt74134_80071708 *, char *, MrsUnit_Str **, s32);
     void MrsUnit_SetResult(void *, s32 *);
-    void GnuTextBuf_SetText(void *, s32, s32);
+    void GnuTextGtpaInitParam(void *, s32, s32);
     M2C_UNK IzFree(void *, s32);
     extern char *gIzEmptyString;
     s32 count;
@@ -1402,7 +1402,7 @@ void MrsMessage_set(S_CellAt74134_80071708 *arg0) {
         }
         MrsMessage_Parse(arg0, text, &obj, count);
     }
-    GnuTextBuf_SetText(arg0->f98, arg0->f37C, arg0->f3C);
+    GnuTextGtpaInitParam(arg0->f98, arg0->f37C, arg0->f3C);
     arg0->f384 = arg0->fD8;
     sp8 = 0;
     MrsUnit_SetResult(arg0, &sp8);
@@ -1422,7 +1422,7 @@ void MrsMessage_set(S_CellAt74134_80071708 *arg0) {
 void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
     M2C_UNK GnuTextBuf_Clear(void *);
     void *ScrSystem_Get(void);
-    s32 ScrSystem_FindHandle(void *,s32);
+    s32 ScrSystem_FindProcess(void *,s32);
     M2C_UNK IzFree(void *,s32);
     void MrsUnit_SetResult(void *,s32 *);
     extern char *gIzEmptyString;
@@ -1490,12 +1490,12 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
                 if(entry->col!=arg0->f35C ||
                    entry->row!=arg0->f360)break;
                 if(entry->state==1){
-                    obj=(T80074134_obj *)ScrSystem_FindHandle(ScrSystem_Get(),entry->handle);
+                    obj=(T80074134_obj *)ScrSystem_FindProcess(ScrSystem_Get(),entry->handle);
                     if(!obj){entry->state=3;entry->handle=0;}
                     else {obj->f4|=0x1000;entry->state=2;}
                     arg0->f358++;
                 } else if(entry->state==4){
-                    if(MrsMessage_CountRunningHandles(arg0)>0)return;
+                    if(MrsMessage_CountRunningProcesses(arg0)>0)return;
                     arg0->f358++;
                 }
             }
@@ -1515,7 +1515,7 @@ void MrsMessage_play(S_CellAt74134_80071708 *arg0) {
         if(!done)return;
     case 2:
         arg0->f58=2;
-        if(MrsMessage_CountRunningHandles(arg0)>0)return;
+        if(MrsMessage_CountRunningProcesses(arg0)>0)return;
         flags=arg0->f4;
         arg0->f4=flags&~0x6000;
         arg0->f38C=0;

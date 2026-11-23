@@ -130,7 +130,7 @@ v->x=x; v->y=y; v->z=z; v->w=w;
 
 typedef struct T_fn_801C1198_ret { u8 p0[0x20]; f32 f20; } T_fn_801C1198_ret;
 typedef struct T_fn_801C116C_ret { s32 f0; u8 p4[0x9C]; f32 fA0[12]; } T_fn_801C116C_ret;
-T_fn_801C116C_ret *SlgUnit_GetTeamData(void *);
+T_fn_801C116C_ret *SlgUnit_GetFieldData(void *);
 
 struct Quat {
     s32 v[4];
@@ -410,8 +410,8 @@ void *SlgUnitState_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 s32 fn_801BB434(SlgFreeCursorUnit *arg0, Obj803E70C4 *arg1, T_fn_801BB434_arg2 *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6) {
-void *fn_80060BCC(void*);void *fn_80060C78(void*,s32);void *CollQuery_Begin(void*,void*,void*,void*,s32);
-M2C_UNK CollSetTransform(void*,void*);M2C_UNK fn_80060A94(void*,void*);
+void *CollQuery_ctor(void*);void *CollQuery_dtor(void*,s32);void *CollQuery_Begin(void*,void*,void*,void*,s32);
+M2C_UNK CollSetPosition(void*,void*);M2C_UNK CollCapsuleSetCenter(void*,void*);
 s32 fn_801C113C(void*);s32 SlgUnits_FindById(void*,s32);Ret801C8D28 SlgUnit_UpdateTransform(void*);
 void fn_801C92AC(void*,void*);f32 IzPointLineDistance(void*,void*,f32*);
 f32 IzVec_Length(struct Quat*);f32 IzVec_Dot(f32*,void*);f32 IzFAbs(f32);
@@ -490,7 +490,7 @@ M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
     v258.y = 0.0f;
     v258.x = 0.0f;
     v258.w = 1.0f;
-    fn_80060BCC(&query);
+    CollQuery_ctor(&query);
     if (arg5 != 0) {
         query.fAC |= 8;
     } else {
@@ -504,8 +504,8 @@ M2C_UNK IzVec_Normalize(struct Quat*,struct Quat*);
     (void)0.5f; (void)0.25f; /* the pool has 0.5 and 0.25 before 0.01 */
     temp_f31 = 0.00999999978f;
 loop_4:
-    CollSetTransform(arg1,&v218);
-    fn_80060A94(arg1->f4C, &v218);
+    CollSetPosition(arg1,&v218);
+    CollCapsuleSetCenter(arg1->f4C, &v218);
     var_r4 = gSlgWork->f60;
     if (var_r4 != 0) {
         var_r4 += 0x104;
@@ -556,8 +556,8 @@ block_19:
         v218.y = v178.y;
         v218.z = v178.z;
         v218.w = v178.w;
-        CollSetTransform(arg1,&v218);
-        fn_80060A94(arg1->f4C, &v218);
+        CollSetPosition(arg1,&v218);
+        CollCapsuleSetCenter(arg1->f4C, &v218);
         var_r4_3 = gSlgWork->f60;
         if (var_r4_3 != 0) {
             var_r4_3 += 0x104;
@@ -584,8 +584,8 @@ block_19:
         v218.y = v148.y;
         v218.z = v148.z;
         v218.w = v148.w;
-        CollSetTransform(arg1,&v218);
-        fn_80060A94(arg1->f4C, &v218);
+        CollSetPosition(arg1,&v218);
+        CollCapsuleSetCenter(arg1->f4C, &v218);
         var_r4_4 = gSlgWork->f60;
         if (var_r4_4 != 0) {
             var_r4_4 += 0x104;
@@ -603,8 +603,8 @@ block_19:
             v218.y = v128.y;
             v218.z = v128.z;
             v218.w = v128.w;
-            CollSetTransform(arg1,&v218);
-            fn_80060A94(arg1->f4C, &v218);
+            CollSetPosition(arg1,&v218);
+            CollCapsuleSetCenter(arg1->f4C, &v218);
         } else {
             var_r30 = 1;
         }
@@ -658,30 +658,30 @@ if(IzPointLineDistance(&v1C8,&v268[0],0)<var_r29->f264)goto finish;
         }
     }
 finish:
-    CollSetTransform(arg1, arg3);
-    fn_80060A94(arg1->f4C, arg3);
+    CollSetPosition(arg1, arg3);
+    CollCapsuleSetCenter(arg1->f4C, arg3);
     if (var_r30 == 0) {
         arg2->f8 = (f32) 0.0f;
         arg2->f4 = (f32) 0.0f;
         arg2->f0 = (f32) 0.0f;
         arg2->fC = (f32) 1.0f;
-        fn_80060C78(&query,-1);
+        CollQuery_dtor(&query,-1);
         return 0;
     }
     arg2->f0 = v258.x;
     arg2->f4 = v258.y;
     arg2->f8 = v258.z;
     arg2->fC = v258.w;
-    fn_80060C78(&query,-1);
+    CollQuery_dtor(&query,-1);
     return 1;
 }
 #pragma pop
 
 void fn_801BBE88(SlgUnit *arg0) {
-    T_fn_801C116C_ret *SlgUnit_GetTeamData(void *);
+    T_fn_801C116C_ret *SlgUnit_GetFieldData(void *);
     T_fn_801C1198_ret *fn_801C1198(void *);
     void fn_801CAC58(void *);
-    void SlgUnit_SaveTurnStartPos(void *);
+    void SlgUnit_SavePosition(void *);
     void IzMtx_CopyTranslate(void *, void *, void *);
     void IzMtx_MultVec(void *, void *, void *);
     void IzMtx_CopyRotZ(void *, void *, s32);
@@ -695,7 +695,7 @@ void fn_801BBE88(SlgUnit *arg0) {
     Obj80406E20_f240 *src;
     f32 y;
 
-    state = SlgUnit_GetTeamData(arg0)->f0;
+    state = SlgUnit_GetFieldData(arg0)->f0;
     if ((u32) (state - 1) > 1U) {
         if (state == 0) {
             p = arg0->f240;
@@ -705,10 +705,10 @@ void fn_801BBE88(SlgUnit *arg0) {
             arg0->fD8 = p->f24;
         }
     } else if (arg0->f45C == 0) {
-        IzMtx_MultVec(&arg0->fCC, SlgUnit_GetTeamData(arg0)->fA0,
+        IzMtx_MultVec(&arg0->fCC, SlgUnit_GetFieldData(arg0)->fA0,
                     &arg0->f240->f18);
     } else {
-        IzMtx_CopyRotZ(mtx, SlgUnit_GetTeamData(arg0)->fA0,
+        IzMtx_CopyRotZ(mtx, SlgUnit_GetFieldData(arg0)->fA0,
                     arg0->f240->f48);
         if (!(((u32)arg0->f54) & 0x400)) {
             y = fn_801C1198(arg0)->f20;
@@ -746,7 +746,7 @@ void fn_801BBE88(SlgUnit *arg0) {
     arg0->fB0 |= 0x40;
     SlgUnit_UpdateTransform(arg0);
     fn_801CAC58(arg0);
-    SlgUnit_SaveTurnStartPos(arg0);
+    SlgUnit_SavePosition(arg0);
 }
 
 f32 fn_801BC04C(const T_fn_801BC04C_arg0 *arg0) {

@@ -105,7 +105,7 @@ s32 MrsTextObj_dtor(s32 arg0, s32 arg1) {
 
 s32 MrsTextObj_init(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
     M2C_UNK GnkErrorf(const char *, ...);
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     extern const char lbl_803B8948[];
     T_fn_80098990_unk8 *unk8; S80098990 *obj = (S80098990 *)arg0;
@@ -116,17 +116,17 @@ s32 MrsTextObj_init(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
         GnkErrorf(lbl_803B8948);
         return 0;
     }
-    GnuTextBuf_SetText((s32) arg0->sub, arg0->unk1D0, arg1->fC);
+    GnuTextGtpaInitParam((s32) arg0->sub, arg0->unk1D0, arg1->fC);
     GnuTextGtpaPrint((s32) arg0->sub, arg0->unk1D0, arg1->fC);
     obj->f10C = obj->f10C & ~0x8000;
     return 1;
 }
 
 s32 MrsTextObj_put(Obj800988B0 *arg0, const Msg800988B0 *arg1) {
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
 
-    GnuTextBuf_SetText((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
+    GnuTextGtpaInitParam((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
     GnuTextGtpaPrint((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
@@ -210,8 +210,8 @@ return 1;
 }
 
 s32 MrsTextObj_initparam(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
-    GnuTextBuf_SetText((s32)&arg0->sub, arg0->unk1D0, arg1->unk8);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
+    GnuTextGtpaInitParam((s32)&arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
 

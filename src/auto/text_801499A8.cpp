@@ -556,7 +556,7 @@ typedef struct V_fn_8014A4C4_new_var_0 {
 void SlgArmsAreaView_Setup(SlgArmsAreaView *arg0)
 {
     Tgroup_find_w_id *vTgroup_find_w_id; V_fn_8014A4C4_new_var_0 *vV_fn_8014A4C4_new_var_0;
-  s32 SlgGetActiveUnitState(void);
+  s32 fn_8019F184(void);
   void SlgSePlay(s32, s32, s32, s32, f32);
   s32 prev;
   s32 next;
@@ -634,7 +634,7 @@ void SlgArmsAreaView_Setup(SlgArmsAreaView *arg0)
       SlgSePlay(0, 0, 1, -1, 0.0f);
     }
     else
-      if (((!id) && removed) && (SlgGetActiveUnitState() != 5))
+      if (((!id) && removed) && (fn_8019F184() != 5))
     {
       SlgSePlay(1, 0, 1, -1, 0.0f);
     }
@@ -758,7 +758,7 @@ reset:
 }
 #pragma global_optimizer reset
 
-s32 SlgGetActiveUnitState(void);
+s32 fn_8019F184(void);
 
 void SlgArmsAreaView_StartClose(SlgArmsAreaView *arg0) {
     s32 ret;
@@ -768,7 +768,7 @@ void SlgArmsAreaView_StartClose(SlgArmsAreaView *arg0) {
     ret |= SlgArmsAreaView_PlayCloseAnim(arg0, 1);
     ret |= SlgArmsAreaView_PlayCloseAnim(arg0, 2);
     arg0->f4 &= ~8;
-    if (ret != 0 && SlgGetActiveUnitState() != 5) {
+    if (ret != 0 && fn_8019F184() != 5) {
         SlgSePlay(1, 0, 1, -1, 0.0f);
     }
     if (gSlgMain != NULL) {

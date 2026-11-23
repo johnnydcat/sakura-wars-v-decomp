@@ -96,9 +96,9 @@ M2C_UNK IzMtx_Copy(void *, void *);
 void *GnkNewArray(s32);
 void *HyObject_ctor(void *);
 M2C_UNK HyObject_SetTextureSlot(void *, s32, s32);
-/* T_fn_801C116C_ret: the unit's data block SlgUnit_GetTeamData returns */
+/* T_fn_801C116C_ret: the unit's data block SlgUnit_GetFieldData returns */
 typedef struct T_fn_801C116C_ret { s32 f0; u8 p4[0x138]; u32 f13C; } T_fn_801C116C_ret;
-T_fn_801C116C_ret *SlgUnit_GetTeamData(void);
+T_fn_801C116C_ret *SlgUnit_GetFieldData(void);
 M2C_UNK IzMemCopy(s32, s32, s32);
 s32 GnkNew(s32);
 M2C_UNK GnkDeleteArray(s32);
@@ -244,7 +244,7 @@ void SlgUnitShot_SetSteps(SlgUnitShot *arg0, void *arg1, s32 arg2) {
         if (p != NULL) {
             cfg = arg0->f48->f238;
             if (cfg->f39C == 3) {
-                u32 idx = SlgUnit_GetTeamData()->f13C;
+                u32 idx = SlgUnit_GetFieldData()->f13C;
 
                 T_lbl_8056FFBC *vT_lbl_8056FFBC = (T_lbl_8056FFBC *)((void *) gSlgWork);
                 T_lbl_8056FFBC_f54 *list = vT_lbl_8056FFBC->f54;
@@ -343,7 +343,7 @@ void SlgUnitShot_Phase2Post(SlgUnitShot *arg0) {
  M2C_UNK SlgUnitShot_UpdatePath(SlgUnitShot *);
  M2C_UNK SlgUnit_UpdateTransform(void *);
  M2C_UNK IzMtx_Copy(void *,void *);
- f32 fn_80063374(void *,void *,s32);
+ f32 CollPointCapsuleDistance(void *,void *,s32);
  f32 dt;
  T_fn_8011AA04_node *node; SlgUnitDoukokuI *obj;
  s32 flags=(s32)arg0->f4;
@@ -363,7 +363,7 @@ void SlgUnitShot_Phase2Post(SlgUnitShot *arg0) {
  }
  obj=arg0->f4C;
  SlgUnit_UpdateTransform(obj);
- if(fn_80063374(&arg0->fD0,&obj->f278,0)<lbl_805728D4) {
+ if(CollPointCapsuleDistance(&arg0->fD0,&obj->f278,0)<lbl_805728D4) {
  SlgUnitShot_Impact(arg0);
  if(arg0->f98==1) arg0->f11C=1;
  }
@@ -558,7 +558,7 @@ M2C_UNK IzMtx_CopyTranslate(void *,void *,void *);
 M2C_UNK IzVec_Sub(void *,void *,void *);
 M2C_UNK HyVecToAnglesV(void *,void *);
 M2C_UNK IzKeyCurve_Eval(void *,void *,f32);
-M2C_UNK HyObject_GetNodeWorldMatrix(s32,void *,void *,s32);
+M2C_UNK HyObject_ConcatNodeMatrix(s32,void *,void *,s32);
 f32 matrix[12];
 UnkVec4_1045 pos, copy;
 Vec4i_ED64 angles;
@@ -601,7 +601,7 @@ SlgUnit_UpdateTransform(owner);
 IzMtx_Copy(arg0->f54,owner->f150);
 }
 { f32 w,z,y,x; x=arg0->fD0; y=arg0->fD4; z=arg0->fD8; w=arg0->fDC; arg0->fE0=x; arg0->fE4=y; arg0->fE8=z; arg0->fEC=w; }
-HyObject_GetNodeWorldMatrix((s32)arg0->f110,matrix,arg0->f54,arg0->f10C[arg0->f118].f18);
+HyObject_ConcatNodeMatrix((s32)arg0->f110,matrix,arg0->f54,arg0->f10C[arg0->f118].f18);
 IzMtx_GetTrans(&arg0->fD0,matrix);
 }
 break;

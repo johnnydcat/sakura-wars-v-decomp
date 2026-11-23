@@ -129,7 +129,7 @@ extern T_lbl_8056FF88 *gSlgMain;
 void SlgSound_Stop(S_Actor_MarkStarted_801A0478 *,s32);
 
 static inline void SoundRequest_Clear(void *p) { M2C_UNK DetachSound__Q34nw4r3snd11SoundHandleFv(void *); if (p) DetachSound__Q34nw4r3snd11SoundHandleFv(p); }
-static inline s32 SoundRequest_Type(S_Actor_MarkStarted_801A0478 *p, s32 id, s32 kind) { s32 SlgSound_GetDefaultKind(const S_Actor_MarkStarted_801A0478 *,s32); if(kind>=0) return kind; return SlgSound_GetDefaultKind(p,id); }
+static inline s32 SoundRequest_Type(S_Actor_MarkStarted_801A0478 *p, s32 id, s32 kind) { s32 fn_801A1444(const S_Actor_MarkStarted_801A0478 *,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
 
 void *GnkTask_New(s32);
 
@@ -538,7 +538,7 @@ s32 SlgSound_IsAvailable(S_Actor_MarkStarted_801A0478 *arg0) {
 
 s32 SlgSound_Play(S_Actor_MarkStarted_801A0478 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,f32 farg0) {
  s32 GnkMsGetGroupBaseId(s32);
- s32 SlgSound_GetDefaultKind(const S_Actor_MarkStarted_801A0478 *,s32);
+ s32 fn_801A1444(const S_Actor_MarkStarted_801A0478 *,s32);
  s32 SlgSound_AddRequest(S_Actor_MarkStarted_801A0478 *,s32);
  void SlgSound_StartSlot(S_Actor_MarkStarted_801A0478 *, u32);
  void SlgSound_ClearSlot(S_Actor_MarkStarted_801A0478 *, u32);
@@ -630,7 +630,7 @@ s32 SlgSound_IsPlaying(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
 
 void fn_801A0F9C(s32 arg0, s32 arg1, f32 farg0) {
     s32 GnkMsGetGroupBaseId(s32);
-    M2C_UNK GnkMsMuteSound(s32, f32);
+    M2C_UNK GnkMsSetSoundVolumeNow(s32, f32);
     s32 i;
 
     if (SlgSound_IsAvailable((S_Actor_MarkStarted_801A0478 *)arg0) != 0) {
@@ -638,7 +638,7 @@ void fn_801A0F9C(s32 arg0, s32 arg1, f32 farg0) {
         arg1 += GnkMsGetGroupBaseId(snd->f118);
         for (i = 0; i < 8; i++) {
             if (arg1 == snd->f54_slots[i].f8) {
-                GnkMsMuteSound((s32)&snd->f54_slots[i].f4, farg0);
+                GnkMsSetSoundVolumeNow((s32)&snd->f54_slots[i].f4, farg0);
             }
         }
     }
@@ -763,9 +763,9 @@ s32 SlgSound_FindSlot(S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     return -1;
 }
 
-s32 SlgSound_GetDefaultKind(const S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
+s32 fn_801A1444(const S_Actor_MarkStarted_801A0478 *arg0, s32 arg1);
 
-s32 SlgSound_GetDefaultKind(const S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
+s32 fn_801A1444(const S_Actor_MarkStarted_801A0478 *arg0, s32 arg1) {
     s32 GnkMsGetGroupBaseId(s32);
     s32 *table;
     s32 *found;

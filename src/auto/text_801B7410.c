@@ -115,7 +115,7 @@ typedef struct V_fn_801B7C8C_arg0 {
     f32 f10; \
     f32 f14;
 struct T_lbl_8056FFBC_f2FBC { T_lbl_8056FFBC_f2FBC_MEMBERS };
-/* T_Area17C: the 0x17C-byte stage area records (gSlgWork->f50->f20 points at the array; SlgUnit_GetTeamData returns one) */
+/* T_Area17C: the 0x17C-byte stage area records (gSlgWork->f50->f20 points at the array; SlgUnit_GetFieldData returns one) */
 typedef struct T_Area17C {
     s32 f0;
     struct S8019F284_part f4[3];
@@ -182,7 +182,7 @@ static inline void Vec4Copy_Set(Vec4Copy *v, f32 x, f32 y, f32 z, f32 w) {
 v->x=x; v->y=y; v->z=z; v->w=w;
 }
 
-T_Area17C *SlgUnit_GetTeamData(void *);
+T_Area17C *SlgUnit_GetFieldData(void *);
 
 void IzMemSet(void *, s32, s32);
 
@@ -280,7 +280,7 @@ void fn_801AAA58(void *arg0,void *arg1);
 typedef struct SortEntry801B7410 { u8 pad[0x38]; s32 order; } SortEntry801B7410;
 #pragma push
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void fn_801B7410(SlgUnitEntGun *arg0) {
+void SlgUnit_SlotB0(SlgUnitEntGun *arg0) {
     M2C_UNK fn_8016F50C(s32, s32, void *, void *, s32);
     void fn_801CDD3C(void *, void *, s32, s32);
     M2C_UNK HyScreen_ProjectToVec(s32, void *, void *, void *);
@@ -780,7 +780,7 @@ void fn_801B8538(SlgUnitTn2 *arg0) {
     void *fn_8019F630(void *, s32);
     s32 fn_80169A2C(s32, s32, s32);
     s32 SlgGetCharCategory(s32);
-    T_Area17C *SlgUnit_GetTeamData(void *);
+    T_Area17C *SlgUnit_GetFieldData(void *);
     M2C_UNK fn_8016F50C(s32, s32, void *, void *, s32);
     M2C_UNK IzMtx_Copy(void *, s32);
     M2C_UNK IzMtx_Identity(s32);
@@ -913,10 +913,10 @@ blockA:
         if (cond && self->f3B8 == 2) {
             t398 = ((void *)self->f398);
             if ((s32) t398 != 0 && t398->f0 != 0) {
-                if (SlgUnit_GetTeamData(self)->f0 == 1) {
-                    src = SlgUnit_GetTeamData(self)->fD0;
+                if (SlgUnit_GetFieldData(self)->f0 == 1) {
+                    src = SlgUnit_GetFieldData(self)->fD0;
                 } else {
-                    src = SlgUnit_GetTeamData(self)->fA0;
+                    src = SlgUnit_GetFieldData(self)->fA0;
                 }
                 IzMtx_Copy(self->f368, (s32) src);
                 IzMtx_SetTrans((s32)self->f368, &self->f444);
@@ -1188,7 +1188,7 @@ blockB:
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_801B9138(SlgUnitTn2 *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
+extern "C" s32 SlgUnit_Slot70(SlgUnitTn2 *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
     M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
     void fn_801CAC58(void *);
     Ret801C8D28 SlgUnit_UpdateTransform(void *);
@@ -1309,10 +1309,10 @@ extern "C" s32 fn_801B9138(SlgUnitTn2 *arg0, void *arg1, struct V4 *arg2, f32 *a
     r30 = (S8019F284_part *)&obj1->f278;
     cond = fn_801C113C(arg0) == 1;
     if (cond && arg0->f3B8 == 2 && (self->f398) && *((s32 *)self->f398) != 0) {
-        if (SlgUnit_GetTeamData(arg0)->f0 == 1) {
-            m = (u8 *)SlgUnit_GetTeamData(arg0)->fD0;
+        if (SlgUnit_GetFieldData(arg0)->f0 == 1) {
+            m = (u8 *)SlgUnit_GetFieldData(arg0)->fD0;
         } else {
-            m = (u8 *)SlgUnit_GetTeamData(arg0)->fA0;
+            m = (u8 *)SlgUnit_GetFieldData(arg0)->fA0;
         }
         IzMtx_Copy(sp1B8, (s32)m);
         IzMtx_SetTrans((s32)sp1B8, &arg0->f444);
@@ -1404,7 +1404,7 @@ extern "C" s32 fn_801B9138(SlgUnitTn2 *arg0, void *arg1, struct V4 *arg2, f32 *a
                 f31 = IzVecDistance(&tgt, &arg0->f4AC);
                 if (f31 - r30->f20 > fn_801C1198(arg0)->f20) goto end;
             } else if (arg0->f45C == 1) {
-                IzPointSegmentDistance(&hit, &arg0->fBC, SlgUnit_GetTeamData(arg0)->f70
+                IzPointSegmentDistance(&hit, &arg0->fBC, SlgUnit_GetFieldData(arg0)->f70
 );
                 rs1 = ((struct V4 (*)(const void *, const void *))IzVec_Sub)((struct V4 *)&arg0->fBC, &hit);
                 n1 = rs1;

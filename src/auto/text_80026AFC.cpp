@@ -631,7 +631,7 @@ void fn_80028380(AbkAction120 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void fn_80028380(AbkAction120 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80028ACC(AbkAction120 *, s32, s32);
-M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
+M2C_UNK HyObject_ConcatNodeMatrix(s32, s32, s32, s32);
 M2C_UNK IzMtx_GetTrans(f32 *,void *);
 M2C_UNK IzMtx_MultVecRot(void *, void *, void *);
 M2C_UNK IzVec_Add(void *, void *, void *);
@@ -643,7 +643,7 @@ h = (s32)arg0->f24->f40;
 if (h) {
 fn_80028ACC(arg0, (s32)mtx, arg3);
 raw = arg0->f2C->f24;
-HyObject_GetNodeWorldMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
+HyObject_ConcatNodeMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
 IzMtx_GetTrans(rot, mtx);
 SetVec4_80031B38((T_fn_80028380_v *)v, SwapF32p_8004747C(&arg0->f2C->f28), SwapF32p_8004747C(&arg0->f2C->f2C), SwapF32p_8004747C(&arg0->f2C->f30), 1.0f);
 IzMtx_MultVecRot(res, mtx, v);
@@ -652,7 +652,7 @@ raw = arg0->f2C->f50;
 if ((s32)ABDA_SWAP32(raw) >= 0) {
 fn_80028ACC(arg0, (s32)mtx, arg3);
 raw = arg0->f2C->f50;
-HyObject_GetNodeWorldMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
+HyObject_ConcatNodeMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
 IzMtx_GetTrans(rot, mtx);
 }
 SetVec4_80031B38((T_fn_80028380_v *)v, SwapF32p_8004747C(&arg0->f2C->f54), SwapF32p_8004747C(&arg0->f2C->f58), SwapF32p_8004747C(&arg0->f2C->f5C), 1.0f);

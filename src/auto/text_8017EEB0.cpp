@@ -1319,7 +1319,7 @@ void SlgEventScrInstUnit_slgUnitAddLife(S_GetIntValue_8017EEB0 *arg0) {
 M2C_UNK ScrValue_Assign(void*,void*);
 M2C_UNK IzFree(void*,M2C_UNK);
 void *SlgUnits_FindById(void*,s32);
-void SlgUnit_CreateStatusGauge(void*);void SlgUnitStatusGauge_Start(void*);void SlgUnit_ApplyDamage(void*);
+void SlgUnit_CreateStatusGauge(void*);void SlgUnitStatusGauge_Start(void*);void SlgUnit_ApplyPendingDeltas(void*);
 u32 SlgUnit_RemapResId(void*,s32);void *SlgUnit_CreateAbkFromDesc(void*,s32,s32,s32);
 void SlgUnitAbk_AttachToUnit(void*,s32,s32);void SlgSound_Play(void*,s32,s32,s32,s32,f32);
 void SlgUnit_Vibrate(void*,s32);s32 SlgUnitStatusGauge_IsSettled(void*);void SlgUnit_DeleteStatusGauge(void*);
@@ -1338,7 +1338,7 @@ if(GetIntValue((S_GetIntValue_8017EEB0 *)(&arg0->f28))) {SlgUnit_CreateStatusGau
 if(arg0->f38==0) amount=(f32)arg0->f28;
 else if(arg0->f38==1) amount=arg0->f28_1;
 else amount=0.0f;
-value->f3D8+=amount;SlgUnit_ApplyDamage(value);
+value->f3D8+=amount;SlgUnit_ApplyPendingDeltas(value);
 if(GetIntValue((S_GetIntValue_8017EEB0 *)(arg0->f3C))) {
 if(!value->f21C) data=0;
 else {index=SlgUnit_RemapResId(value,0x13);table=(GnuMdlInfo *)(value->f21C);
@@ -1372,7 +1372,7 @@ void SlgEventScrInstUnit_slgUnitAddSoul(S_GetIntValue_8017EEB0 *arg0) {
 M2C_UNK ScrValue_Assign(void*,void*);
 M2C_UNK IzFree(void*,M2C_UNK);
 void *SlgUnits_FindById(void*,s32);
-void SlgUnit_CreateStatusGauge(void*);void SlgUnitStatusGauge_Start(void*);void SlgUnit_ApplyDamage(void*);
+void SlgUnit_CreateStatusGauge(void*);void SlgUnitStatusGauge_Start(void*);void SlgUnit_ApplyPendingDeltas(void*);
 u32 SlgUnit_RemapResId(void*,s32);void *SlgUnit_CreateAbkFromDesc(void*,s32,s32,s32);
 void SlgUnitAbk_AttachToUnit(void*,s32,s32);void SlgSound_Play(void*,s32,s32,s32,s32,f32);
 void SlgUnit_Vibrate(void*,s32);s32 SlgUnitStatusGauge_IsSettled(void*);void SlgUnit_DeleteStatusGauge(void*);
@@ -1391,7 +1391,7 @@ if(GetIntValue((S_GetIntValue_8017EEB0 *)(&arg0->f28))) {SlgUnit_CreateStatusGau
 if(arg0->f38==0) amount=(f32)arg0->f28;
 else if(arg0->f38==1) amount=arg0->f28_1;
 else amount=0.0f;
-value->f3DC+=amount;SlgUnit_ApplyDamage(value);
+value->f3DC+=amount;SlgUnit_ApplyPendingDeltas(value);
 if(GetIntValue((S_GetIntValue_8017EEB0 *)(arg0->f3C))) {
 if(!value->f21C) data=0;
 else {index=SlgUnit_RemapResId(value,0x15);table=(GnuMdlInfo *)(value->f21C);

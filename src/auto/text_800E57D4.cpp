@@ -151,7 +151,7 @@ void LdEbg_SetWipe(Obj803F7328 *arg0) {
     GnuWipeManager_SetWipe(temp_r30, var_r31);
 }
 
-void LdEbg_StateLoad(Obj803F7328 *arg0) {
+void LdEbg_CmdSetup(Obj803F7328 *arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
     void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK GnkTagErrorf(s32, void *, ...);
@@ -217,7 +217,7 @@ void LdEbg_StateLoad(Obj803F7328 *arg0) {
     }
 }
 
-void LdEbg_StateMain(Obj803F7328 *arg0) {
+void LdEbg_CmdExecute(Obj803F7328 *arg0) {
 void MrsUnit_SetResult(void *,s32 *);
 M2C_UNK MrsUnit_PostCommandWait1(void *,void *,s32,f32 *);
 void LdEbg_SetWipe(Obj803F7328 *);
@@ -329,7 +329,7 @@ M2C_UNK LdEbg_vtbl[18] = {
     (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&LdEbg_Phase2Pre, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&LdEbg_Phase3Pre,
     (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&IzTask_Phase4Pre, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
     (M2C_UNK)&IzTask_Slot30, (M2C_UNK)&IzTask_Kill, (M2C_UNK)&MrsUnit_SaveHsl, (M2C_UNK)&MrsUnit_PrintStatus,
-    (M2C_UNK)&LdEbg_StateLoad, (M2C_UNK)&LdEbg_StateMain
+    (M2C_UNK)&LdEbg_CmdSetup, (M2C_UNK)&LdEbg_CmdExecute
 };
 
 /* .rodata 803BAA60-803BB698 */

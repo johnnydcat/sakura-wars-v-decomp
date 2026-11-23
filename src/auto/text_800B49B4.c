@@ -30,7 +30,7 @@ typedef struct T800B5738_item {
 } T800B5738_item;
 /* TAppendIntB5738_parent: object behind AppendFloatB5738:parent, AppendIntB5738:parent, GnuPartsAction_SaveHsl:entry, GnuPartsAction_SaveHsl:group (+1 more) (inferred from its accesses, s51) */
 typedef struct TAppendIntB5738_parent { u8 p0[0x4]; s32 f4; struct T_fn_800B5738_str *f8; union { s32 fC; f32 fC_1; }; s32 f10; } TAppendIntB5738_parent;
-/* S800B4AC8: first parameter of GnuKeyFrame_SetKeys */
+/* S800B4AC8: first parameter of GnuKeyFrame_AddKey */
 #define S800B4AC8_MEMBERS \
     u8 p0[0x8]; \
     struct T800B4AC8_a_elem *f8; \
@@ -196,7 +196,7 @@ void GnuKeyFrame_Init(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk1
     }
 }
 
-s32 GnuKeyFrame_SetKeys(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend);
+s32 GnuKeyFrame_AddKey(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend);
 typedef struct T800B4AC8_a_elem {
     f32 f0;
     f32 f4;
@@ -204,7 +204,7 @@ typedef struct T800B4AC8_a_elem {
     f32 fC;
     f32 f10;
 } T800B4AC8_a_elem;
-s32 GnuKeyFrame_SetKeys(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
+s32 GnuKeyFrame_AddKey(S800B4AC8 *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
     s32 GnkNewArray(s32);
     M2C_UNK GnkDeleteArray(s32);
     M2C_UNK IzMemCopy(s32,s32,s32);
@@ -786,7 +786,7 @@ t36.value=IzHslNode_GetNext(&element);
 element.words[0]=t36.words[0];element.words[1]=t36.words[1];
 t37.value=IzHslNode_GetValue(&element);
 e=t37.num.f;
-GnuKeyFrame_SetKeys(node,d,e,a,c,(b-a)/(c-a));
+GnuKeyFrame_AddKey(node,d,e,a,c,(b-a)/(c-a));
 t38.value=IzHslNode_GetNext(&inner);
 inner.words[0]=t38.words[0];inner.words[1]=t38.words[1];
 }

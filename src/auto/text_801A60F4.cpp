@@ -178,7 +178,7 @@ typedef struct Vec4Copy { f32 x, y, z, w; } Vec4Copy;
 
 M2C_UNK IzTask_Phase1Pre();
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 static inline BOOL Game_IsBusy(void) {
     extern T_lbl_8056FFBC *gSlgWork;
@@ -260,8 +260,8 @@ points[0].x=arg0->f268;points[0].y=arg0->f26C;points[0].z=arg0->f270;points[0].w
 points[1].x=points[0].x;points[1].z=points[0].z;points[1].w=points[0].w;points[1].y=points[0].y-1000.0f;
 hit[4]=0;hit[0]=0;hit[1]=0;hit[2]=0;hit[3]=0;
 HyColl_SetBackfaceCull(0);HyColl_SetFirstHitOnly(1);
-result=(T_fn_801A60F4_result *)HyColl_QuerySegment(world,(u8 *)SlgUnit_GetTeamData(arg0)+0xD0,points,hit);
-}else result=(T_fn_801A60F4_result *)fn_801B8264(arg0,world,(u8 *)SlgUnit_GetTeamData(arg0)+0xD0);
+result=(T_fn_801A60F4_result *)HyColl_QuerySegment(world,(u8 *)SlgUnit_GetFieldData(arg0)+0xD0,points,hit);
+}else result=(T_fn_801A60F4_result *)fn_801B8264(arg0,world,(u8 *)SlgUnit_GetFieldData(arg0)+0xD0);
 if(!result)return 0;
 id=result->f2C;
 for(i=0;i<count;i++){

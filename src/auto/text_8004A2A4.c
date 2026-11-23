@@ -142,13 +142,13 @@ s32 AbkAction43_GetType(void) {
 }
 
 void AbkAction43_CalcEnter(s32 *arg0) {
-    void AbkAction43_LoadKey();
-    AbkAction43_LoadKey();
+    void AbkAction43_RandomizeParams();
+    AbkAction43_RandomizeParams();
     *arg0 |= 0x10000000;
 }
 
 void AbkAction43_CalcUpdate(AbkAction43 *arg0, f32 farg0) {
-    void AbkAction43_LoadKey(AbkAction43 *);
+    void AbkAction43_RandomizeParams(AbkAction43 *);
     void IzVec_Scale(void *, void *, f32);
     
     typedef struct {
@@ -163,7 +163,7 @@ void AbkAction43_CalcUpdate(AbkAction43 *arg0, f32 farg0) {
 
     raw = arg0->f2C->f18;
     if (((s32) (((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3) && (0.0f != farg0) && ((arg0->f0 & 1) != 0)) {
-        AbkAction43_LoadKey(arg0);
+        AbkAction43_RandomizeParams(arg0);
     }
     IzVec_Scale(&sp8, (char *)arg0->f40, farg0);
     sp18 = sp8;
@@ -190,8 +190,8 @@ void AbkAction43_CalcPost(AbkAction43 *arg0, s32 arg1) {
     }
 }
 
-void AbkAction43_LoadKey(AbkAction43 *arg0);
-void AbkAction43_LoadKey(AbkAction43 *arg0) {
+void AbkAction43_RandomizeParams(AbkAction43 *arg0);
+void AbkAction43_RandomizeParams(AbkAction43 *arg0) {
 f32 AbkAction43_RandRange(AbkAction43 *,s32,f32,f32);
 s32 IzFtoU();
 

@@ -334,7 +334,7 @@ s32 IzKeyCurve_SetKeys(IzKeyCurve *arg0, const Key58 *arg1, s32 arg2) {
     return 1;
 }
 
-f32 IzKeyCurve_AdjustTCB(f32 arg0, f32 arg1, f32 arg2) {
+f32 IzKeyCurve_EaseTime(f32 arg0, f32 arg1, f32 arg2) {
     f32 sum;
     f32 scale;
     f32 rem;
@@ -588,7 +588,7 @@ void IzKeyCurve_EvalAt(IzKeyCurve *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  startTime=M2C_FIELD(base,f32*,off.v);
  endTime=M2C_FIELD(base,f32*,next.v);
  numerator.v=t-startTime; denominator=endTime-startTime;
- t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))IzKeyCurve_AdjustTCB)(arg0,base+next.v,base+off.v,numerator.v/denominator,((T8037EB04_e_2 *)(base+off.v))->f54,((T8037EB04_e_2 *)(base+next.v))->f50,endTime);
+ t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))IzKeyCurve_EaseTime)(arg0,base+next.v,base+off.v,numerator.v/denominator,((T8037EB04_e_2 *)(base+off.v))->f54,((T8037EB04_e_2 *)(base+next.v))->f50,endTime);
  t2=t*t;t3=t2*t;threeT2=3.0f*t2;
  h[0]=1.0f+(2.0f*t3-threeT2);
  h[1]=(-2.0f)*t3+threeT2;

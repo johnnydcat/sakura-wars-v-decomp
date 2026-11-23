@@ -466,7 +466,7 @@ M2C_UNK IzMemSet(s32, u8, s32);
 void *AbkNew(s32);
 s32 *AbkData_ctor(void *, u32 *);
 s32 AbkLoadResource(s32 *, u32 *, s32);
-s32 LdPotRes_SetupAbda(LdPotRes *, s32 *);
+s32 LdPotRes_IsAbdaReady(LdPotRes *, s32 *);
 void *AbkSetupABDA(s32 *);
 void *AbkGetABDASubChunk(void *, s32);
 M2C_UNK GnkErrorf(char *, ...);
@@ -505,7 +505,7 @@ break;
 }
 p=GnuChunk_Next(p);
 }
-while(!LdPotRes_SetupAbda(arg0,(s32*)arg1)) OSSleepTicks((u64)((*(u32*)0x800000F8/4)/1000000));
+while(!LdPotRes_IsAbdaReady(arg0,(s32*)arg1)) OSSleepTicks((u64)((*(u32*)0x800000F8/4)/1000000));
 obj=(S800ECD8C_obj *)(AbkGetABDASubChunk(AbkSetupABDA((s32*)arg1),0));
 for(k=0;k<obj->f24;k++) {
 if(k==1||k==2||(u32)(k-9)<=1) ((T_800EC200_0 *)obj->f28[k])->f4=0xD;
@@ -516,9 +516,9 @@ GnkErrorf((char*)lbl_803BBC90.s5F);
 return 0;
 }
 
-s32 LdPotRes_SetupAbda(LdPotRes *arg0, s32 *p);
+s32 LdPotRes_IsAbdaReady(LdPotRes *arg0, s32 *p);
 
-s32 LdPotRes_SetupAbda(LdPotRes *arg0, s32 *p) {
+s32 LdPotRes_IsAbdaReady(LdPotRes *arg0, s32 *p) {
 s32 *GnuChunk_Next(s32 *);
 s32 AbkData_IsResourceReady(s32 *,s32,s32);
 s32 i=0; void *next;

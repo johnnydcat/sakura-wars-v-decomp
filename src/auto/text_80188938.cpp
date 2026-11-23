@@ -117,7 +117,7 @@ void GnuMdlInfo_AttachData(void *, s32, void *);
 void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -170,7 +170,7 @@ s32 SlgUnit_GetAreaEntry(void *);
 Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
 void SlgUnit_Vibrate(void *,s32);
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 
 
 static inline void Actor_v44(Obj80406E20V *p, s32 a, s32 b, s32 c) { p->m801BE074(a, b, c); }
@@ -335,7 +335,7 @@ void SlgUnitStateAreaMove_Phase1Pre(SlgUnitStateAreaMove *arg0) {
     Ret801C3E70 fn_801C3E70(void *);
     s32 SlgUnitSys_IsUnitStaticLoaded(void *);
     void fn_801CAC58(void *);
-    void SlgUnit_SaveTurnStartPos(void *);
+    void SlgUnit_SavePosition(void *);
     void SlgFade_Start(s32, s32, f32);
     extern T_lbl_8056FF40 *gSlgPadSys;
     extern S8019C7D0 *gSlgMain;
@@ -482,7 +482,7 @@ advance3:
                 r3->fA4_u |= 0x02000000;
                 r3->fB0_u |= 0x40;
                 fn_801CAC58(arg0->f4C);
-                SlgUnit_SaveTurnStartPos(arg0->f4C);
+                SlgUnit_SavePosition(arg0->f4C);
             }
             fn_801C3E70(r31);
             ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x4A);
@@ -538,7 +538,7 @@ void SlgUnitStateAreaMove_LoadResource(SlgUnitStateAreaMove *arg0) {
     s32 SlgGetBattleIndex(void *);
     void *SlgUnitStateAreaMove_FindUnit(SlgUnitStateAreaMove *, s32, u32, s32);
     M2C_UNK fn_801BFED8(void *, s32);
-    void SlgUnit_SaveTurnStartPos(void *);
+    void SlgUnit_SavePosition(void *);
     s32 GnuGro3_IsReady(s32);
     s32 AbkData_IsResourceReady(s32, s32, s32);
     void OSSleepTicks(s64);
@@ -592,7 +592,7 @@ void *q;
         arg0->f4C->fA0 += v;
         fn_801BFED8(arg0->f4C, 0);
     }
-    SlgUnit_SaveTurnStartPos(arg0->f4C);
+    SlgUnit_SavePosition(arg0->f4C);
     if (gSlgUnitSys != 0) {
         gSlgUnitSys->f58 |= 2;
     }
@@ -668,7 +668,7 @@ arg0->f80=(s32)SlgUnitStateAreaMove_FindUnit(arg0,0xBBC,5,0);
 void fn_80189900(SlgUnitStateAreaMove *arg0) {
 void *SlgUnit_AddAbk(void*,s32,s32,s32,s32);
 M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
 void fn_801B4074(void*,s32,s32,s32);
 void SlgFade_Start(s32,s32,f32);
 void SlgUnitSys_LoadUnitStatic(void*,s32,s32,s32);
@@ -698,7 +698,7 @@ IzMtx_CopyRotZYX((s32)mtx,(s32)obj->f150,data->f60,data->f64,data->f68);
 IzMtx_Copy(created->f114,(s32)mtx);
 created->fE8|=2;
 }
-SlgUnit_CheckMdlNumber((s32)arg0->f4C,arg0->f6C,0,arg0->f70);
+SlgUnit_SetMdlNumber((s32)arg0->f4C,arg0->f6C,0,arg0->f70);
 v=(arg0->f4C)->f3D4_p->f90;
 if(v>=0)fn_801B4074(arg0->f4C,arg0->f6C,v,1);
 if(!(arg0->f48&0x11))Actor_v44((Obj80406E20V *)arg0->f4C,0x17,1,-1);
@@ -739,7 +739,7 @@ s32 SlgUnit_AreaMove(void *, void *);
 M2C_UNK fn_801BE754(s32);
 void *SlgUnit_AddAbk(void *,s32,s32,s32,s32);
 M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 void fn_801B4074(void *, s32, s32, s32);
 void SlgUnit_RestartAbk(void *, s32);
 void SlgFade_Start(s32, s32, f32);
@@ -761,7 +761,7 @@ if(arg0->f4C->fAC&0x100) fn_801BE754((s32)arg0->f4C);
 else fn_801C16CC((Obj80406E20V *)arg0->f4C,(arg0->f4C)->f3D4_p->f84);
 Actor_SetRotFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f20);
 Actor_SetPosFrom((S_Actor_SetPosFrom_80188938 *)arg0->f4C,&(arg0->f4C)->f3D4_p->f50);
-SlgUnit_SaveTurnStartPos(arg0->f4C);
+SlgUnit_SavePosition(arg0->f4C);
 if(arg0->f78<0) {
 SlgFade_Start(lbl_805738F0,1,lbl_80573338);
 return;
@@ -780,7 +780,7 @@ IzMtx_CopyRotZYX((s32)mtx,(s32)obj->f150,data->f70,data->f74,data->f78);
 IzMtx_Copy((u8*)&created->f114,(s32)mtx);
 created->fE8|=2;
 }
-SlgUnit_CheckMdlNumber((s32)arg0->f4C,arg0->f74,0,arg0->f78);
+SlgUnit_SetMdlNumber((s32)arg0->f4C,arg0->f74,0,arg0->f78);
 v=(arg0->f4C)->f3D4_p->f94;
 if(v>=0) fn_801B4074(arg0->f4C,arg0->f74,v,1);
 if(!(arg0->f48&0x11)) Actor_v44((Obj80406E20V *)arg0->f4C,0x18,1,-1);

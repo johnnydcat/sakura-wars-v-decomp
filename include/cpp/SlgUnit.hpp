@@ -28,7 +28,7 @@ struct Obj80406E20V : Obj803DFE00V, Sub34V {
     virtual s32 m801A7C78();                                /* 31 */
     virtual s32 m801A8000(s32, s32);                        /* 32 */
     virtual s32 m801A80F4(s32, s32, s32);                   /* 33 */
-    virtual s32 m801A82DC(s32, s32, s32);                   /* 34: fn_801A82DC passes r4-r6 on to slot 33 */
+    virtual s32 m801A82DC(s32, s32, s32);                   /* 34: SlgUnit_Slot90 passes r4-r6 on to slot 33 */
     virtual s32 m801A8368(s32, s32);                        /* 35 */
     virtual s32 m801A8578();                                /* 36 */
     virtual s32 m801A86D4(s32, s32, s32);                   /* 37 */

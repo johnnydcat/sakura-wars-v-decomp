@@ -484,7 +484,7 @@ void SlgArmsInfoCoop_SetupGauge(Obj804026CC_801558B4 *arg0, Chara801558B4 *arg1,
     typedef struct { s32 v[8]; } Rect801566A4;
     M2C_UNK SlgArmsBase_CreatePrimitiveGauge(void *, s32);
     M2C_UNK fn_8014BE10(void *, s32);
-    M2C_UNK fn_800B7980(void *, void *, void *, void *, void *);
+    M2C_UNK Obj803EC4A8_AddQuadSegment(void *, void *, void *, void *, void *);
     M2C_UNK SlgArmsSprite_SetupCoordinatePrim(void *, void *, void *);
     M2C_UNK SlgArmsPrimitiveGauge_SetupHp(void *, s32, void *, f32);
     M2C_UNK fn_8015D498(void *, s32, void *, f32);
@@ -504,7 +504,7 @@ void SlgArmsInfoCoop_SetupGauge(Obj804026CC_801558B4 *arg0, Chara801558B4 *arg1,
     SlgArmsBase_CreatePrimitiveGauge(arg0, arg0->f1D0 * 2);
     fn_8014BE10(arg0, 1);
     rect = (*(const Rect801566A4 *)lbl_803C01A8);
-    fn_800B7980(*arg0->f70, &rect.v[0], &rect.v[2], &rect.v[4], &rect.v[6]);
+    Obj803EC4A8_AddQuadSegment(*arg0->f70, &rect.v[0], &rect.v[2], &rect.v[4], &rect.v[6]);
     hi = 1.0f;
     lo = 0.0f;
     count = 0;

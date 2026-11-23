@@ -80,7 +80,7 @@ s32 GnkMemMapGetAddr(u32 arg0);
 
 void GnkSetFrameInterval(u32 arg0);
 
-M2C_UNK * fn_80010D10(void);
+M2C_UNK * GnkGetFrameInterval(void);
 
 s32 GnkMainHeapInit(s32 arg0);
 

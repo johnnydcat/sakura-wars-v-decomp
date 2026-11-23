@@ -332,7 +332,7 @@ s32 SlgUnit_CreateThinker(void);
 
 void SlgUnitStateAtkNormal_BeginStep(void);
 
-s32 SlgUnitStateLockon_IsRangeVisible(void);
+s32 SlgUnitStateLockon_Slot58(void);
 
 void SlgUnitStateLockon_OnMessageThunk(s32 arg0);
 
@@ -508,7 +508,7 @@ void * SlgUnitSubaruStateAtkSpecial_ctor(SlgUnitSubaruStateAtkSpecial *arg0, Slg
 
 void * SlgUnitSagiitta_ctor(void *arg0);
 
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 
 /* pragma state of the code above reset to the defaults */
 /* ---- functions from auto/text_80122C74.c (same original file: merged) ---- */
@@ -614,7 +614,7 @@ typedef struct T_fn_80122C74_weights_e0 {
 typedef struct T_fn_80122C74_weights {
     T_fn_80122C74_weights_e0 f0[1];
 } T_fn_80122C74_weights;
-void SlgUnitSubaruStateAtkNormal2_Hit(SlgUnitSubaruStateAtkNormal2 *arg0) {
+void SlgUnitSubaruStateAtkNormal2_Slot58(SlgUnitSubaruStateAtkNormal2 *arg0) {
 M2C_UNK SlgUnitSys_FlushDamage(void*,s32); f32 fn_801AFD10(void*,void*,void*,s32,s32,s32);
 M2C_UNK SlgUnitSys_AddDamage(void*,s32,s32,s32,s32,f32,f32,f32);
 u32 SlgUnit_RemapResId(void*,s32); void *SlgUnit_CreateAbkFromDesc(void*,s32,s32,s32);
@@ -1177,7 +1177,7 @@ void SlgUnitSubaruStateAtkSpecial_Slot78(SlgUnitSubaruStateLockon *arg0) {
     }
 }
 
-void SlgUnitSubaruStateAtkSpecial_Hit(SlgUnitSubaruStateAtkSpecial *arg0) {
+void SlgUnitSubaruStateAtkSpecial_Slot80(SlgUnitSubaruStateAtkSpecial *arg0) {
     M2C_UNK SlgUnitSys_AddDamage(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     s32 fn_801C113C(void *);
@@ -1442,36 +1442,36 @@ extern void SlgUnit_Phase2Post();
 extern void SlgUnit_Phase3Pre();
 extern void SlgUnit_Phase3Post();
 extern void SlgUnit_Phase4Post();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A7E28();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_SlotB4();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
 extern void SlgUnit_Draw();
-extern void fn_801B9138();
+extern void SlgUnit_Slot70();
 extern void SlgUnit_BroadcastMessage();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
 extern void SlgUnitStateBase_Phase4Pre();
-extern void fn_801BF250();
-extern void fn_801BFB38();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
 extern void SlgUnit_EnableCollision();
 extern void SlgUnit_DisableCollision();
-extern void fn_801C0258();
-extern void fn_801C03C4();
+extern void SlgUnit_SlotD0();
+extern void SlgUnit_Slot6C();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
@@ -1489,7 +1489,7 @@ void *SlgUnitSubaruStateAtkSpecial_vtbl[34] = {
     (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkSpecial_Slot54, (void *)SlgUnitStateAtkSpecial_Slot58, (void *)SlgUnitStateAtkSpecial_Slot5C,
     (void *)SlgUnitStateAtkSpecial_Slot60, (void *)SlgUnitStateAtkSpecial_Slot64, (void *)SlgUnitSubaruStateAtkSpecial_Slot68, (void *)SlgUnitStateAtkSpecial_Slot6C,
     (void *)SlgUnitStateAtkSpecial_Slot70, (void *)SlgUnitStateAtkSpecial_Slot74, (void *)SlgUnitSubaruStateAtkSpecial_Slot78, (void *)SlgUnitStateAtkSpecial_Slot7C,
-    (void *)SlgUnitSubaruStateAtkSpecial_Hit, 0
+    (void *)SlgUnitSubaruStateAtkSpecial_Slot80, 0
 };  /* 0x803FDD68 size 0x88 */
 void *SlgUnitSubaruStateAtkNormal_vtbl[24] = {
     0, 0, (void *)SlgUnitSubaruStateAtkNormal_dtor, (void *)SlgUnitSubaruStateAtkNormal_Phase1Pre,
@@ -1505,7 +1505,7 @@ void *SlgUnitSubaruStateAtkNormal2_vtbl[24] = {
     (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete,
     (void *)IzTask_Slot30, (void *)SlgUnitSubaruStateAtkNormal2_Kill, 0, 0,
     (void *)SlgUnitSubaruStateAtkNormal2_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitSubaruStateAtkNormal2_OnMessageThunk, (void *)SlgUnitStateAtkNormal_Slot4C,
-    (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitSubaruStateAtkNormal2_Hit, (void *)SlgUnitSubaruStateAtkNormal2_OnMessage
+    (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitSubaruStateAtkNormal2_Slot58, (void *)SlgUnitSubaruStateAtkNormal2_OnMessage
 };  /* 0x803FDE50 size 0x60 */
 void *SlgUnitSubaruStateMove_vtbl[22] = {
     0, 0, (void *)SlgUnitSubaruStateMove_dtor, (void *)SlgUnitStateMove_Phase1Pre,
@@ -1521,7 +1521,7 @@ void *SlgUnitSubaruStateLockon_vtbl[24] = {
     (void *)IzTask_Phase3Post, (void *)SlgUnitStateLockon_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete,
     (void *)IzTask_Slot30, (void *)SlgUnitStateLockon_Kill, 0, 0,
     (void *)SlgUnitSubaruStateLockon_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitStateLockon_OnMessageThunk, (void *)SlgUnitStateLockon_Slot4C,
-    (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateLockon_Procedure, (void *)SlgUnitStateLockon_IsRangeVisible, (void *)SlgUnitStateLockon_Slot5C
+    (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateLockon_Procedure, (void *)SlgUnitStateLockon_Slot58, (void *)SlgUnitStateLockon_Slot5C
 };  /* 0x803FDF08 size 0x60 */
 void *SlgUnitSubaru_vtbl[58] = {
     0, 0, (void *)SlgUnitSubaru_dtor, (void *)SlgUnit_Phase1Pre,
@@ -1530,14 +1530,14 @@ void *SlgUnitSubaru_vtbl[58] = {
     (void *)IzTask_Slot30, (void *)SlgUnit_Kill, 0, 0,
     (void *)SlgUnitSubaru_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnitSubaru_OnMessageThunk, (void *)SlgUnitSubaru_OnMessage,
     (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitSubaru_CreateState,
-    (void *)fn_801BF250, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4,
-    (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C,
-    (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4,
-    (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4,
-    (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC,
-    (void *)fn_801B7410, (void *)fn_801A7E28, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe,
+    (void *)SlgUnit_Slot60, (void *)SlgUnit_Slot64, (void *)SlgUnit_IsTurnSide, (void *)SlgUnit_Slot6C,
+    (void *)SlgUnit_Slot70, (void *)SlgUnit_Slot74, (void *)SlgUnit_Slot78, (void *)SlgUnit_Slot7C,
+    (void *)SlgUnit_Slot80, (void *)SlgUnit_Slot84, (void *)SlgUnit_Slot88, (void *)SlgUnit_Slot8C,
+    (void *)SlgUnit_Slot90, (void *)SlgUnit_Slot94, (void *)SlgUnit_Slot98, (void *)SlgUnit_Slot9C,
+    (void *)SlgUnit_SlotA0, (void *)SlgUnit_SlotA4, (void *)SlgUnit_SlotA8, (void *)SlgUnit_SlotAC,
+    (void *)SlgUnit_SlotB0, (void *)SlgUnit_SlotB4, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe,
     (void *)SlgUnit_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision,
-    (void *)fn_801C0258, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar,
+    (void *)SlgUnit_SlotD0, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar,
     (void *)SlgUnit_ResumeChar, 0
 };  /* 0x803FDF68 size 0xE8 */
 

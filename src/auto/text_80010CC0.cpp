@@ -84,7 +84,7 @@ void GnkSetFrameInterval(u32 arg0) {
     HySystem_SetFrameInterval(arg0, &gGnkSequenceParam);
 }
 
-M2C_UNK *fn_80010D10(void) {
+M2C_UNK *GnkGetFrameInterval(void) {
     extern T_lbl_8043B210 gGnkSequenceParam;
 
     return (M2C_UNK *)gGnkSequenceParam.f0;

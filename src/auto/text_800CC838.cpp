@@ -290,7 +290,7 @@ M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_
 M2C_UNK HyAttr_SetFlags(void *,s32,s32);
 M2C_UNK HyEnv_GetMatrix(void *); M2C_UNK IzMtx_Identity();
 M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32);
-M2C_UNK HyDrawTexPoly(void *,s32,s32);
+M2C_UNK HyDrawTexStripProj(void *,s32,s32);
 M2C_UNK HyEnv_PopAttr(void *); M2C_UNK HyEnv_PopMatrix(void *);
 extern S800CCE88_mgr *gHyCurrentEnv;
 QuadVertex v[4];
@@ -313,7 +313,7 @@ QuadVertex_Set(&v[0],0.0f,0.0f,0.0f,0.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0xFF
 QuadVertex_Set(&v[1],0.0f,480.0f,0.0f,0.0f,1.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[2],640.0f,0.0f,0.0f,1.0f,0.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
 QuadVertex_Set(&v[3],640.0f,480.0f,0.0f,1.0f,1.0f,((u32)arg0->f84<<24)|0xFF0000|0xFFFF);
-HyDrawTexPoly(v,4,1);
+HyDrawTexStripProj(v,4,1);
 HyEnv_CommitAttr(mgr);
 mgr->f120->f42=saved & 0xFFFFULL;
 HyEnv_PopAttr(mgr); HyEnv_PopMatrix(mgr); GnkEnvPop();

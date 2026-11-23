@@ -10,7 +10,7 @@ struct Pool_lbl_803C9024 {
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T_AdvFace_Release_arg0: object behind AdvFace_Release:arg0, AdvFace_State1:arg0 (inferred from its accesses, s51) */
+/* T_AdvFace_Release_arg0: object behind AdvFace_Release:arg0, AdvFace_CmdStop:arg0 (inferred from its accesses, s51) */
 #define T_AdvFace_Release_arg0_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
@@ -27,13 +27,13 @@ typedef struct T_AdvFace_Release_arg0 { T_AdvFace_Release_arg0_MEMBERS } T_AdvFa
     f32 f94; \
     f32 f98;
 typedef struct T_AdvFace_Phase3Pre_p { T_AdvFace_Phase3Pre_p_MEMBERS } T_AdvFace_Phase3Pre_p;
-/* T_AdvFace_State2_obj: object behind AdvFace_State2:obj, AdvFace_State2:p, AdvFace_State2:sp18, AdvFace_State2:sp1C (+1 more) (inferred from its accesses, s51) */
-#define T_AdvFace_State2_obj_MEMBERS \
+/* T_AdvFace_CmdFace_obj: object behind AdvFace_CmdFace:obj, AdvFace_CmdFace:p, AdvFace_CmdFace:sp18, AdvFace_CmdFace:sp1C (+1 more) (inferred from its accesses, s51) */
+#define T_AdvFace_CmdFace_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8; \
     u8 pC[0x10]; \
     s32 f1C;
-typedef struct T_AdvFace_State2_obj { T_AdvFace_State2_obj_MEMBERS } T_AdvFace_State2_obj;
+typedef struct T_AdvFace_CmdFace_obj { T_AdvFace_CmdFace_obj_MEMBERS } T_AdvFace_CmdFace_obj;
 /* Obj8040A0B8: vtable lbl_8040A0B8 (auto/text_801FF814.c) */
 #define Obj8040A0B8_MEMBERS \
     u8 p0[0x58]; \
@@ -48,7 +48,7 @@ typedef struct Obj8040A0B8 { Obj8040A0B8_MEMBERS } Obj8040A0B8;
     u32 f4; \
     u8 p8[0x2C]; \
     s32 f34; \
-    T_AdvFace_State2_obj *f38; \
+    T_AdvFace_CmdFace_obj *f38; \
     f32 f3C; \
     u8 p40[0x10]; \
     f32 f50; \
@@ -56,11 +56,11 @@ typedef struct Obj8040A0B8 { Obj8040A0B8_MEMBERS } Obj8040A0B8;
     s32 f58; \
     u8 p5C[0x38]; \
     f32 f94; \
-    struct T_AdvFace_StateRelease_p *f98; \
+    struct T_AdvFace_CmdLipsFace_p *f98; \
     struct T_801FF814_9 *f9C; \
     f32 fA0; \
     f32 fA4; \
-    T_AdvFace_State2_obj *fA8;
+    T_AdvFace_CmdFace_obj *fA8;
 typedef struct Obj8040A0D0 { Obj8040A0D0_MEMBERS } Obj8040A0D0;
 /* Obj8040A0DC: vtable lbl_8040A0DC (auto/text_801FF814.c) */
 #define Obj8040A0DC_MEMBERS \
@@ -73,7 +73,7 @@ typedef struct Obj8040A0D0 { Obj8040A0D0_MEMBERS } Obj8040A0D0;
     s32 f58; \
     u8 p5C[0x38]; \
     f32 f94; \
-    struct T_AdvFace_StateRelease_p *f98; \
+    struct T_AdvFace_CmdLipsFace_p *f98; \
     struct T_801FF814_9 * f9C; \
     f32 fA0; \
     f32 fA4; \
@@ -93,13 +93,13 @@ typedef struct Obj8040A0DC { Obj8040A0DC_MEMBERS } Obj8040A0DC;
     s32 f58; \
     u8 p5C[0x3C]; \
     struct Obj8040A0E8_f98 *f98; \
-    struct V_AdvFace_State4_arg0_f9C_arg0_f38 *f9C;
+    struct V_AdvFace_CmdFaceLoad_arg0_f9C_arg0_f38 *f9C;
 typedef struct Obj8040A0E8 { Obj8040A0E8_MEMBERS } Obj8040A0E8;
-/* V_AdvFace_State4_arg0_f9C_arg0_f38: the face unit behind AdvFace (Obj8040A0E8).f9C: an s32 per face part from 0xD4, indexed by f38 */
-typedef struct V_AdvFace_State4_arg0_f9C_arg0_f38 {
+/* V_AdvFace_CmdFaceLoad_arg0_f9C_arg0_f38: the face unit behind AdvFace (Obj8040A0E8).f9C: an s32 per face part from 0xD4, indexed by f38 */
+typedef struct V_AdvFace_CmdFaceLoad_arg0_f9C_arg0_f38 {
     u8 p0[0xD4];
     s32 fD4[1];
-} V_AdvFace_State4_arg0_f9C_arg0_f38;
+} V_AdvFace_CmdFaceLoad_arg0_f9C_arg0_f38;
 /* Obj8040A0F4: vtable lbl_8040A0F4 (auto/text_801FF814.c) */
 #define Obj8040A0F4_MEMBERS \
     u8 p0[0x58]; \
@@ -114,17 +114,17 @@ typedef struct Obj8040A0F4 { Obj8040A0F4_MEMBERS } Obj8040A0F4;
     u8 p3C[0x1C]; \
     s32 f58; \
     u8 p5C[0x3C]; \
-    struct T_AdvFace_StateRelease_p *f98; \
+    struct T_AdvFace_CmdLipsFace_p *f98; \
     s32 f9C;
 typedef struct Obj8040A100 { Obj8040A100_MEMBERS } Obj8040A100;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj8040A0B8_f9C Obj8040A0B8_f9C;
 typedef struct Obj8040A0E8_f98 Obj8040A0E8_f98;
 typedef struct Obj8040A0F4_f98 Obj8040A0F4_f98;
-typedef struct T_AdvFace_StateRelease_p T_AdvFace_StateRelease_p;
-typedef struct T_AdvFace_StateRelease_obj T_AdvFace_StateRelease_obj;
+typedef struct T_AdvFace_CmdLipsFace_p T_AdvFace_CmdLipsFace_p;
+typedef struct T_AdvFace_CmdLipsFace_obj T_AdvFace_CmdLipsFace_obj;
 typedef struct T_AdvFace_Draw_arg1 T_AdvFace_Draw_arg1;
-typedef struct T_AdvFace_StateRelease_p_f38 T_AdvFace_StateRelease_p_f38;
+typedef struct T_AdvFace_CmdLipsFace_p_f38 T_AdvFace_CmdLipsFace_p_f38;
 typedef struct T_801FF814_9 T_801FF814_9;
 #define Obj8040A0B8_f9C_MEMBERS \
     u8 p0[0xB0]; \
@@ -138,22 +138,22 @@ struct Obj8040A0E8_f98 { Obj8040A0E8_f98_MEMBERS };
     u8 p0[0x38]; \
     void *f38;
 struct Obj8040A0F4_f98 { Obj8040A0F4_f98_MEMBERS };
-#define T_AdvFace_StateRelease_p_MEMBERS \
+#define T_AdvFace_CmdLipsFace_p_MEMBERS \
     u8 p0[0x38]; \
-    struct T_AdvFace_StateRelease_p_f38 *f38;
-struct T_AdvFace_StateRelease_p { T_AdvFace_StateRelease_p_MEMBERS };
-#define T_AdvFace_StateRelease_obj_MEMBERS \
+    struct T_AdvFace_CmdLipsFace_p_f38 *f38;
+struct T_AdvFace_CmdLipsFace_p { T_AdvFace_CmdLipsFace_p_MEMBERS };
+#define T_AdvFace_CmdLipsFace_obj_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
-struct T_AdvFace_StateRelease_obj { T_AdvFace_StateRelease_obj_MEMBERS };
+struct T_AdvFace_CmdLipsFace_obj { T_AdvFace_CmdLipsFace_obj_MEMBERS };
 #define T_AdvFace_Draw_arg1_MEMBERS \
     u8 p0[0x74]; \
     u32 f74;
 struct T_AdvFace_Draw_arg1 { T_AdvFace_Draw_arg1_MEMBERS };
-#define T_AdvFace_StateRelease_p_f38_MEMBERS \
+#define T_AdvFace_CmdLipsFace_p_f38_MEMBERS \
     u8 p0[0x80]; \
     s32 f80;
-struct T_AdvFace_StateRelease_p_f38 { T_AdvFace_StateRelease_p_f38_MEMBERS };
+struct T_AdvFace_CmdLipsFace_p_f38 { T_AdvFace_CmdLipsFace_p_f38_MEMBERS };
 #define T_801FF814_9_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -206,10 +206,10 @@ void AdvFace_Release(T_AdvFace_Release_arg0 *);
 
 #pragma readonly_strings on
 
-void AdvFace_State4(Obj8040A0E8 *arg0);
-void AdvFace_State3(Obj8040A0DC *arg0);
-void AdvFace_StateRelease(Obj8040A100 *arg0);
-void AdvFace_State5(Obj8040A0F4 *arg0);
+void AdvFace_CmdFaceLoad(Obj8040A0E8 *arg0);
+void AdvFace_CmdFaceOff(Obj8040A0DC *arg0);
+void AdvFace_CmdLipsFace(Obj8040A100 *arg0);
+void AdvFace_CmdFacePurge(Obj8040A0F4 *arg0);
 extern void IzTask_Kill();
 extern void MrsUnit_SaveHsl();
 extern void MrsUnit_Phase1Pre();
@@ -328,11 +328,11 @@ void AdvFace_ReleaseFaces(AdvFace *arg0) {
 }
 
 void AdvFace_PrintStatus(AdvFace *arg0) {
-    T_AdvFace_StateRelease_p *p;
+    T_AdvFace_CmdLipsFace_p *p;
     Obj *child;
 
     MrsUnit_PrintStatus(arg0);
-    p = (T_AdvFace_StateRelease_p *)((arg0->f98));
+    p = (T_AdvFace_CmdLipsFace_p *)((arg0->f98));
     if (p != NULL) {
         child = (Obj *)p->f38;
         if (child != NULL) {
@@ -341,7 +341,7 @@ void AdvFace_PrintStatus(AdvFace *arg0) {
     }
 }
 
-void AdvFace_State0(Obj8040A0B8 *arg0) {
+void AdvFace_CmdStart(Obj8040A0B8 *arg0) {
     void *MrsGetUnit(s32);
     M2C_UNK MrsUnit_PostCommandWait0(void *, void *, s32);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
@@ -363,7 +363,7 @@ void AdvFace_State0(Obj8040A0B8 *arg0) {
     }
 }
 
-void AdvFace_State1(T_AdvFace_Release_arg0 *arg0) {
+void AdvFace_CmdStop(T_AdvFace_Release_arg0 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -372,7 +372,7 @@ void AdvFace_State1(T_AdvFace_Release_arg0 *arg0) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvFace_State2(Obj8040A0D0 *arg0) {
+void AdvFace_CmdFace(Obj8040A0D0 *arg0) {
     void *GnkNew(u32);
     f32 MrsGetFadeSpeed(void);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
@@ -384,7 +384,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     M2C_UNK IzFree(void *, s32);
     void *HyTexSurface_ctor2(void *, s32, s32, u32, s32, s32, s32);
     void *ScrSystem_Get(void);
-    void *ScrSystem_FindHandle(void *, void *);
+    void *ScrSystem_FindProcess(void *, void *);
 
     extern T_lbl_8043B210 gGnkSequenceParam;
     void *sp1C;
@@ -396,8 +396,8 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     f32 step;
     f32 duration;
     f64 value;
-    T_AdvFace_State2_obj *p;
-    T_AdvFace_State2_obj *obj;
+    T_AdvFace_CmdFace_obj *p;
+    T_AdvFace_CmdFace_obj *obj;
 
     if (arg0->f34 < 7) value = 14.0;
     else value = arg0->f50;
@@ -417,8 +417,8 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         MrsUnit_PostCommand0((arg0->f98)->f38, 0x1131001);
         AdvSetFaceEffect(((s32)arg0->f9C), 0);
         if (!(arg0->f9C->f4 & 0x40)) goto skip;
-        p = (T_AdvFace_State2_obj *)GnkNew(0x40);
-        if (p) p = (T_AdvFace_State2_obj *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
+        p = (T_AdvFace_CmdFace_obj *)GnkNew(0x40);
+        if (p) p = (T_AdvFace_CmdFace_obj *)HyTexSurface_ctor2(p, 0, 0, 0xF2000000, 0, 0, 0);
         arg0->fA8 = p;
         arg0->f94 = duration;
         arg0->fA0 = 1.0f;
@@ -439,7 +439,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         obj = arg0->fA8;
         if (obj) {
             ((Obj *)obj)->destroy();
-            arg0->fA8 = (T_AdvFace_State2_obj *)NULL;
+            arg0->fA8 = (T_AdvFace_CmdFace_obj *)NULL;
         }
         sp1C = NULL;
         if (fn_8006FE78((arg0->f98)->f38, &sp1C) != 0) {
@@ -447,7 +447,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         } else {
             AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T_AdvFace_State2_obj *)sp1C;
+        obj = (T_AdvFace_CmdFace_obj *)sp1C;
         if (obj != NULL) {
             if (--obj->f8 == 0) IzFree(obj, 0);
         }
@@ -457,7 +457,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     case 4:
         p = arg0->f38;
         if (p) {
-            obj = (T_AdvFace_State2_obj *)ScrSystem_FindHandle(ScrSystem_Get(), p);
+            obj = (T_AdvFace_CmdFace_obj *)ScrSystem_FindProcess(ScrSystem_Get(), p);
             if (obj) obj->f1C--;
         }
         sp10 = 0;
@@ -476,7 +476,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
         } else {
             AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T_AdvFace_State2_obj *)sp18;
+        obj = (T_AdvFace_CmdFace_obj *)sp18;
         if (obj != NULL) {
             if (--obj->f8 == 0) IzFree(obj, 0);
         }
@@ -487,7 +487,7 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     case 12:
         p = arg0->f38;
         if (p) {
-            obj = (T_AdvFace_State2_obj *)ScrSystem_FindHandle(ScrSystem_Get(), p);
+            obj = (T_AdvFace_CmdFace_obj *)ScrSystem_FindProcess(ScrSystem_Get(), p);
             if (obj) obj->f1C--;
         }
         sp8 = 0;
@@ -496,16 +496,16 @@ void AdvFace_State2(Obj8040A0D0 *arg0) {
     }
 }
 void *AdvFace_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvFace_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)AdvFace_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)AdvFace_PrintStatus };
-void *lbl_8040A0B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State0 };
-void *lbl_8040A0C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State1 };
-void *lbl_8040A0D0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State2 };
-void *lbl_8040A0DC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State3 };
-void *lbl_8040A0E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State4 };
-void *lbl_8040A0F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_State5 };
-void *lbl_8040A100[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_StateRelease, (void *)0x00000000 };
+void *lbl_8040A0B8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdStart };
+void *lbl_8040A0C4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdStop };
+void *lbl_8040A0D0[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFace };
+void *lbl_8040A0DC[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFaceOff };
+void *lbl_8040A0E8[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFaceLoad };
+void *lbl_8040A0F4[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdFacePurge };
+void *lbl_8040A100[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvFace_CmdLipsFace, (void *)0x00000000 };
 
 
-void AdvFace_State4(Obj8040A0E8 *arg0) {
+void AdvFace_CmdFaceLoad(Obj8040A0E8 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommandWait5(void *, s32, s32, s32 *, s32 *, s32 *, s32 *, s32 *);
     s32 sp20;
@@ -557,7 +557,7 @@ void fn_80209170(void *);
 void *HyTexSurface_ctor2(void *,s32,s32,u32,s32,s32,s32);
 
 extern T_lbl_8043B210 gGnkSequenceParam;
-void AdvFace_State3(Obj8040A0DC *arg0) {
+void AdvFace_CmdFaceOff(Obj8040A0DC *arg0) {
 s32 init,done;
 f32 step,duration;
 f64 value;
@@ -608,7 +608,7 @@ break;
 }
 }
 
-void AdvFace_StateRelease(Obj8040A100 *arg0) {
+void AdvFace_CmdLipsFace(Obj8040A100 *arg0) {
     M2C_UNK GnkTagErrorf(void *, const char *, ...);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommandWait1(void *, s32, s32, s32 *);
@@ -619,8 +619,8 @@ void AdvFace_StateRelease(Obj8040A100 *arg0) {
     s32 sp10;
     s32 spC;
     s32 sp8;
-    T_AdvFace_StateRelease_p *p;
-    T_AdvFace_StateRelease_obj *obj;
+    T_AdvFace_CmdLipsFace_p *p;
+    T_AdvFace_CmdLipsFace_obj *obj;
 
     switch (arg0->f58) {
     case 0:
@@ -642,7 +642,7 @@ void AdvFace_StateRelease(Obj8040A100 *arg0) {
         } else {
             AdvFace_ReleaseFaces((AdvFace *)arg0);
         }
-        obj = (T_AdvFace_StateRelease_obj *)sp14;
+        obj = (T_AdvFace_CmdLipsFace_obj *)sp14;
         if (obj != NULL) {
             if (--obj->f8 == 0) {
                 IzFree(obj, 0);
@@ -655,7 +655,7 @@ void AdvFace_StateRelease(Obj8040A100 *arg0) {
     }
 }
 
-void AdvFace_State5(Obj8040A0F4 *arg0) {
+void AdvFace_CmdFacePurge(Obj8040A0F4 *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommandWait0(void *, void *, s32);
     s32 sp8;
@@ -679,7 +679,7 @@ s32 __cvt_fp2unsigned(f32);
 f32 IzSinIdx(s32);
 f32 IzCosIdx(s32);
 void HyEnv_SetDrawTexture(s32, s32);
-void HyDrawTexPolysEx(void *, s32, s32, s32);
+void HyDrawTexStripProjEx(void *, s32, s32, s32);
 /* Tri_801FF814: one triangle of the vertex buffer AdvFace_Draw fills (position, texture coordinates, colour per vertex) */
 typedef struct Vtx_801FF814 { f32 x; f32 y; f32 z; f32 u; f32 v; u32 color; } Vtx_801FF814;
 typedef struct Tri_801FF814 { Vtx_801FF814 v[3]; } Tri_801FF814;
@@ -751,7 +751,7 @@ void AdvFace_Draw(AdvFace *arg0, T_AdvFace_Draw_arg1 *arg1)
       }
       while (i < 32);
       HyEnv_SetDrawTexture(gHyCurrentEnv, arg0->fA8);
-      HyDrawTexPolysEx(base, 96, 3, 1);
+      HyDrawTexStripProjEx(base, 96, 3, 1);
     }
   }
 }

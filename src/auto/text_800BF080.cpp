@@ -146,7 +146,7 @@ M2C_UNK HyEnv_PushAttr(void *); M2C_UNK HyEnv_PopAttr(void *);
 M2C_UNK HyEnv_CommitAttr(void *); M2C_UNK HyEnv_SetDrawTexture(void *,s32);
 M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK fn_80362988(void *);
 M2C_UNK IzMtx_Identity(void);
-M2C_UNK HyDrawTexPolysEx(QuadVertex *,s32,s32,s32);
+M2C_UNK HyDrawTexStripProjEx(QuadVertex *,s32,s32,s32);
 extern S80362BB0 *gHyCurrentEnv;
 QuadVertex v[4];
 u64 value;
@@ -176,7 +176,7 @@ QuadVertex_Set(&v[0],arg0->x0,arg0->y0,arg0->z,arg0->u0,arg0->v0,-1);
 QuadVertex_Set(&v[1],arg0->x0,arg0->y1,arg0->z,arg0->u0,arg0->v1,-1);
 QuadVertex_Set(&v[2],arg0->x1,arg0->y0,arg0->z,arg0->u1,arg0->v0,-1);
 QuadVertex_Set(&v[3],arg0->x1,arg0->y1,arg0->z,arg0->u1,arg0->v1,-1);
-HyDrawTexPolysEx(v,4,4,1);
+HyDrawTexStripProjEx(v,4,4,1);
 }
 break;
 case 4: TaskCall14((VTask *)arg0); break;

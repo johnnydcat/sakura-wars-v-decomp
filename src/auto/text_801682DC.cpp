@@ -210,7 +210,7 @@ void SlgArmsText_Draw(SlgArmsText *arg0) {
 s32 SlgArmsText_Print(T801685E8_arg0 *arg0,s32 arg1,s32 arg2) {
 s32 SlgArmsText_Error(GnuTextBuf *,void *,...);
 void GnuTextBuf_Clear(void *);
-s32 GnuTextBuf_SetText(void *,s32,s32);
+s32 GnuTextGtpaInitParam(void *,s32,s32);
 s32 GnuTextGtpaPrint(void *,s32,s32);
 s32 GnuGtpa_Init(void *,s32);
 s32 GnuGtpa_GetParamInt(void *,s32,s32,s32);
@@ -219,7 +219,7 @@ s32 tmp[2]; s32 result; s32 resource;
 if(arg1==0)return SlgArmsText_Error((GnuTextBuf *)arg0, (void *)(SlgArmsTextStrings));
 resource=arg1;
 GnuTextBuf_Clear(arg0);
-if(GnuTextBuf_SetText(arg0,resource,arg2)==0)return SlgArmsText_Error((GnuTextBuf *)arg0, (void *)(((char *)SlgArmsTextStrings)+0x21));
+if(GnuTextGtpaInitParam(arg0,resource,arg2)==0)return SlgArmsText_Error((GnuTextBuf *)arg0, (void *)(((char *)SlgArmsTextStrings)+0x21));
 if(GnuTextGtpaPrint(arg0,resource,arg2)==0)return SlgArmsText_Error((GnuTextBuf *)arg0, (void *)(((char *)SlgArmsTextStrings)+0x54));
 arg0->fCC=arg2;
 arg0->fA8=arg0->f24;
@@ -236,14 +236,14 @@ return 1;
 }
 #pragma pop
 
-void fn_80168720(SlgArmsText *arg0, u32 arg1) {
+void SlgArmsText_SetRectColor0(SlgArmsText *arg0, u32 arg1) {
     if (arg0->fB4 != arg1) {
         arg0->fB4 = arg1;
         arg0->fA4 = (arg0->fA4 | 4);
     }
 }
 
-void fn_80168740(SlgArmsText *arg0, u32 arg1) {
+void SlgArmsText_SetRectColor1(SlgArmsText *arg0, u32 arg1) {
     if (arg0->fB8 != arg1) {
         arg0->fB8 = arg1;
         arg0->fA4 = (arg0->fA4 | 8);

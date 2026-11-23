@@ -582,7 +582,7 @@ sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,0.25f);
 }
 }
-/* T_fn_801C116C_ret: the unit's data block SlgUnit_GetTeamData returns */
+/* T_fn_801C116C_ret: the unit's data block SlgUnit_GetFieldData returns */
 typedef struct T_fn_801C116C_ret {
     s32 f0;
     u8 p4[0x9C];
@@ -591,7 +591,7 @@ typedef struct T_fn_801C116C_ret {
     s32 f100;
 } T_fn_801C116C_ret;
 void ArmsSysSetScreenCenterTypeCoop(S801663DC *arg0) {
-T_fn_801C116C_ret *SlgUnit_GetTeamData(void *);
+T_fn_801C116C_ret *SlgUnit_GetFieldData(void *);
 f64 asin(f32,f32);
 s32 IzFtoI(f32);
 f32 IzItoF(s32);
@@ -606,13 +606,13 @@ s32 state,angle,dir,flag;
 f32 x,y,z;
 if(!Mgr_getSub2()) return;
 data=gSlgWork->f50;
-state=SlgUnit_GetTeamData(arg0)->f0;
+state=SlgUnit_GetFieldData(arg0)->f0;
 if((u32)(state-1)>1) { if(state==0) {sub=Mgr_getSub2(); y=data->f97C;x=data->f978;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=0.25f;sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)sub->f90,y,sub->fB4,0.0f,0.25f);} return; }
-if(SlgUnit_GetTeamData(arg0)->f0==1) {
+if(SlgUnit_GetFieldData(arg0)->f0==1) {
 q=conjugateA040((QuatA040*)arg0->f434);
-sub=(T_lbl_8056FF88_f90 *)SlgUnit_GetTeamData(arg0)->fA0;
+sub=(T_lbl_8056FF88_f90 *)SlgUnit_GetFieldData(arg0)->fA0;
 IzMtx_Inverse(mat,sub);
 IzMtx_MultVecRot(&q,mat,&q);
 y=q.y; x=q.x;
@@ -620,7 +620,7 @@ dir=IzFtoI(10430.378f*(f32)asin(x,y));
 angle=(s32)(0.005493164f*IzItoF(arg0->fF0));
 if(-dir<0) { if((u32)(angle-90)<=179) flag=1;else flag=0; }
 else if((u32)(angle-90)<=179 || angle<=-90) flag=0;else flag=1;
-} else flag=SlgUnit_GetTeamData(arg0)->f100==0;
+} else flag=SlgUnit_GetFieldData(arg0)->f100==0;
 if(flag) {sub=Mgr_getSub2(); y=data->f98C;x=data->f988;z=sub->fB0;
 sub->f78=0;sub->f7C=0.0f;sub->f78=1;sub->f88=z;sub->f8C=x;sub->f80=1.0f;sub->f84=0.0f;
 Ramp_set((S_Ramp_set_80165764 *)&sub->f90,y,sub->fB4,0.0f,1.0f); GnkPrintf(SlgArmsSystemStrings.s124);}

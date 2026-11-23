@@ -150,16 +150,16 @@ s32 AbkAction23_GetType(void) {
 }
 
 void AbkAction23_CalcEnter(s32 *arg0) {
-    void AbkAction23_LoadKey();
-    AbkAction23_LoadKey();
+    void AbkAction23_RandomizeParams();
+    AbkAction23_RandomizeParams();
     *arg0 |= 0x10000000;
 }
 
 void AbkAction23_CalcUpdate(AbkAction23 *arg0, f32 farg0) {
-void AbkAction23_LoadKey(); s32 IzFtoI(f32);
+void AbkAction23_RandomizeParams(); s32 IzFtoI(f32);
 s32 y; s32 z; u32 raw;
 raw=(arg0->f2C)->f18;
-if((s32)(((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==3 && lbl_80571398[0]!=farg0 && (arg0->f0&1)) AbkAction23_LoadKey(arg0);
+if((s32)(((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==3 && lbl_80571398[0]!=farg0 && (arg0->f0&1)) AbkAction23_RandomizeParams(arg0);
 z=IzFtoI(lbl_8057139C[0]*(arg0->f48*farg0));
 y=IzFtoI(lbl_8057139C[0]*(arg0->f44*farg0));
 arg0->f30=IzFtoI(lbl_8057139C[0]*(arg0->f40*farg0));
@@ -184,8 +184,8 @@ void AbkAction23_CalcPost(AbkAction23 *arg0, s32 arg1) {
     }
 }
 
-void AbkAction23_LoadKey(AbkAction23 *arg0);
-void AbkAction23_LoadKey(AbkAction23 *arg0) {
+void AbkAction23_RandomizeParams(AbkAction23 *arg0);
+void AbkAction23_RandomizeParams(AbkAction23 *arg0) {
     s32 IzFtoU();
     f32 AbkAction23_RandRange(AbkAction23 *, s32, f32, f32);
     T_fn_80046998_obj *obj;

@@ -91,7 +91,7 @@ extern void IzTask_Slot30();
 void *SysCaution_StateLoad_pmf[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)SysCaution_StateLoad };
 
 M2C_UNK GnkTagPrintf(s32,void*,...);
-void SysCaution_CommitText(Obj803ECB3C *);void SysCaution_SetBg(Obj803ECB3C *,s32*,s32*);void fn_800C9520(Obj803ECB3C *);void fn_800C95B0(Obj803ECB3C *);void SysCaution_OpenWindow(Obj803ECB3C *);void SysCaution_SetCaret(Obj803ECB3C *);void fn_800C9A94(Obj803ECB3C *);void SysCaution_DecideCaret(Obj803ECB3C *);void SysCaution_MoveCaret(Obj803ECB3C *);
+void SysCaution_CommitText(Obj803ECB3C *);void SysCaution_GetBg(Obj803ECB3C *,s32*,s32*);void SysCaution_CloseWindow(Obj803ECB3C *);void fn_800C95B0(Obj803ECB3C *);void SysCaution_OpenWindow(Obj803ECB3C *);void SysCaution_SetCaret(Obj803ECB3C *);void SysCaution_CancelCaret(Obj803ECB3C *);void SysCaution_DecideCaret(Obj803ECB3C *);void SysCaution_MoveCaret(Obj803ECB3C *);
 s32 SysMenuItem_MoveCursor(void*,s32);
 
 void *fn_800D88EC(void);
@@ -244,9 +244,9 @@ f32 GnuTextBuf_GetTextHeight(void *arg0);
 
 M2C_UNK GnuTextBuf_Draw(void *arg0);
 
-void fn_800BBAC0(void *arg0, s32 arg1);
+void GnuTextBuf_SetLineAlign(void *arg0, s32 arg1);
 
-s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
+s32 GnuTextGtpaInitParam(s32 a0,s32 a1,s32 index);
 
 M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2);
 
@@ -682,8 +682,8 @@ if(arg0->f50==0 && arg0->f54==-1){SetStateDA7B8((StateObj34 *)arg0,(Obj803ED438_
 arg0->f4C++;break;
 case 2:
 if(arg0->f58){
-SysCaution_SetBg(arg0,&a,0);{s32 av=*(volatile s32*)&a;if(arg0->f5C!=av){fn_800C9520(arg0);arg0->f44=15.0f;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
-else{SysCaution_SetBg(arg0,0,&b);{s32 bv=*(volatile s32*)&b;if(arg0->f60!=bv){fn_800C95B0(arg0);arg0->f44=15.0f;}}}}}
+SysCaution_GetBg(arg0,&a,0);{s32 av=*(volatile s32*)&a;if(arg0->f5C!=av){SysCaution_CloseWindow(arg0);arg0->f44=15.0f;} /* hack: volatile keeps the target's load/store order; the plain access compiles differently */
+else{SysCaution_GetBg(arg0,0,&b);{s32 bv=*(volatile s32*)&b;if(arg0->f60!=bv){fn_800C95B0(arg0);arg0->f44=15.0f;}}}}}
 arg0->f4C++;break;
 case 3:if(!arg0->f58){SysCaution_OpenWindow(arg0);arg0->f44=15.0f;}arg0->f4C++;break;
 case 4:SysCaution_SetCaret(arg0);arg0->f44=15.0f;arg0->f4C++;break;
@@ -696,12 +696,12 @@ case 1:case 2:case 3:case 4:arg0->f7C=1;break;
 case 5:arg0->f7C=0;break;}
 arg0->f4C++;break;
 case 6:
-if(arg0->fB0){GnkTagPrintf((s32)arg0,(void*)lbl_803B9B58.s2D,arg0->f54);fn_800C9A94(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
+if(arg0->fB0){GnkTagPrintf((s32)arg0,(void*)lbl_803B9B58.s2D,arg0->f54);SysCaution_CancelCaret(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
 if(arg0->f7C && (arg0->f80->f54&0x02000000)){
 node=(SysMenuItemView *)arg0->f68;count=(s32)node->f34;count=count<=0?0:count;
 switch(count){case 1:arg0->f78=1;break;case 2:case 3:arg0->f78=2;break;}
 switch(arg0->f78){case 1:GnkTagPrintf((s32)arg0,(void*)lbl_803B9B58.s42,arg0->f54);break;case 2:GnkTagPrintf((s32)arg0,(void*)lbl_803B9B58.s5F,arg0->f54);break;default:GnkTagPrintf((s32)arg0,(void*)lbl_803B9B58.s7F,arg0->f54);break;}
-fn_800C9A94(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
+SysCaution_CancelCaret(arg0);arg0->f44=10.0f;arg0->f4C++;break;}
 if(arg0->f80->f54&0x01000000){
 node=(SysMenuItemView *)arg0->f68;
 if(__rlwnm(1,__cntlzw(node->f34),31,31))id=-1;else id=SysMenuItem_GetChild(node,node->f1C)->f14;
@@ -729,7 +729,7 @@ void SysCaution_State2(Obj803ECB3C *arg0) {
         break;
     case 1:
         if (arg0->f58 != 0) {
-            fn_800C9520(arg0);
+            SysCaution_CloseWindow(arg0);
             arg0->f44 = 15.0f;
         }
         arg0->f4C++;
@@ -782,9 +782,9 @@ void SysCaution_CreateText(Obj803ECB3C *arg0) {
             obj = (Obj803DFE00V *)GnuTextBuf_ctor(obj, 1, 1);
         }
         arg0->fA8 = obj;
-        GnuTextBuf_SetText(((s32)arg0->fA8), arg0->fA0, arg0->f54);
+        GnuTextGtpaInitParam(((s32)arg0->fA8), arg0->fA0, arg0->f54);
         GnuTextGtpaPrint(((s32)arg0->fA8), arg0->fA0, arg0->f54);
-        fn_800BBAC0(arg0->fA8, 1);
+        GnuTextBuf_SetLineAlign(arg0->fA8, 1);
         h = GnuTextBuf_GetTextHeight(arg0->fA8);
         text = (GnuTextBuf *)arg0->fA8;
         text->f28 = (f32)off - h / 2.0f;
@@ -808,7 +808,7 @@ void SysCaution_CommitText(Obj803ECB3C *arg0) {
     }
 }
 
-void SysCaution_SetBg(Obj803ECB3C *arg0, s32 *arg1, s32 *arg2) {
+void SysCaution_GetBg(Obj803ECB3C *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK GnkTagErrorf(void *, const char *, ...);
     s32 GnuGtpa_GetParamInt(s32, s32, M2C_UNK, M2C_UNK);
 
@@ -870,7 +870,7 @@ void SysCaution_OpenWindow(Obj803ECB3C *arg0) {
     if (arg0->f58 == 0) {
         arg0->f58 = 1;
         SysRequestAdvSE(4, 0, 0);
-        SysCaution_SetBg(arg0, &mode, 0);
+        SysCaution_GetBg(arg0, &mode, 0);
         switch (mode) {
         case 0: arg0->f64 = 0; break;
         case 1: arg0->f64 = 1; break;
@@ -879,7 +879,7 @@ void SysCaution_OpenWindow(Obj803ECB3C *arg0) {
         case 4: arg0->f64 = 0x1E; break;
         case 5: arg0->f64 = 0x1F; break;
         }
-        SysCaution_SetBg(arg0, 0, &sub);
+        SysCaution_GetBg(arg0, 0, &sub);
         switch (sub) {
         case 1: value = 1; break;
         case 0: value = 0; break;
@@ -887,14 +887,14 @@ void SysCaution_OpenWindow(Obj803ECB3C *arg0) {
         }
         arg0->f8C->v03(arg0->f64, 1);
         fn_8001B480(((s32)arg0->f8C), arg0->f64, 1, value);
-        SysCaution_SetBg(arg0, &a, 0);
+        SysCaution_GetBg(arg0, &a, 0);
         arg0->f5C = a;
-        SysCaution_SetBg(arg0, 0, &b);
+        SysCaution_GetBg(arg0, 0, &b);
         arg0->f60 = b;
     }
 }
 
-void fn_800C9520(Obj803ECB3C *arg0) {
+void SysCaution_CloseWindow(Obj803ECB3C *arg0) {
     M2C_UNK SysRequestAdvSE(s32, s32, s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
     s32 value;
@@ -923,7 +923,7 @@ void fn_800C95B0(Obj803ECB3C *arg0) {
     s32 next;
     s32 value;
 
-    SysCaution_SetBg(arg0, 0, &mode);
+    SysCaution_GetBg(arg0, 0, &mode);
     switch (mode) {
     case 1:
         value = 8;
@@ -936,7 +936,7 @@ void fn_800C95B0(Obj803ECB3C *arg0) {
         break;
     }
     fn_8001B480(((s32)arg0->f8C), arg0->f64, 1, value);
-    SysCaution_SetBg(arg0, 0, &next);
+    SysCaution_GetBg(arg0, 0, &next);
     arg0->f60 = next;
 }
 
@@ -1017,7 +1017,7 @@ fn_8001B480(((s32)arg0->f8C),(s32)idp,1,i!=arg0->f68->f1C);
 }
 }
 }
-void fn_800C9A94(Obj803ECB3C *arg0) {
+void SysCaution_CancelCaret(Obj803ECB3C *arg0) {
 s32 *p;
 s32 i;
 SysCaution_CommitText(arg0);

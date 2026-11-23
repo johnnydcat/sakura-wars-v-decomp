@@ -105,7 +105,7 @@ void MrsMovie_Stop(MrsMovie *arg0) {
 
 
 void MrsMovie_Init(MrsMovie *arg0) {
-s32 GnkMsPlayMovie(s32,s32,s32); s32 GnkMsAddMovie(s32); s32 GnkMsIsMovieEnd(void);
+s32 GnkMsPlayMovie(s32,s32,s32); s32 GnkMsAddMovie(s32); s32 GnkMsIsMovieReady(void);
 M2C_UNK GnkTagErrorf(void*,char*,...);
 void MrsUnit_SetResult(void*,s32*);
 
@@ -129,7 +129,7 @@ arg0->f4|=0x4000;
 arg0->f58++;
 break;
 case 1:
-if(GnkMsIsMovieEnd()) {
+if(GnkMsIsMovieReady()) {
 arg0->f4|=0x8000;
 c=0; MrsUnit_SetResult(arg0,&c);
 }
@@ -143,7 +143,7 @@ M2C_UNK GnkTagErrorf(void *, char *, ...);
 void MrsUnit_SetResult(void *, s32 *);
 M2C_UNK GnkMsStopMovie(void);
 void GnkMsPauseMovie(s32);
-s32 GnkMsIsMoviePlaying(void);
+s32 GnkMsIsMoviePlayEnd(void);
 s32 GnkMsGetMovie(void);
 s32 MrsGetDebugSkip(void);
 s32 MrsPad_IsTrigger(s32,s32);
@@ -211,7 +211,7 @@ extern T_lbl_8043B210 gGnkSequenceParam;
         }
         break;
     case 3:
-        if ((GnkMsIsMoviePlaying() != 0) || ((MrsGetDebugSkip() != 0) && (MrsPad_IsTrigger(0, 0x41000) != 0)) || (arg0->f4 & 0x1000)) {
+        if ((GnkMsIsMoviePlayEnd() != 0) || ((MrsGetDebugSkip() != 0) && (MrsPad_IsTrigger(0, 0x41000) != 0)) || (arg0->f4 & 0x1000)) {
             arg0->f94 = (f32) 0.0f;
             arg0->f4 = (s32) (arg0->f4 | 0x400);
             arg0->f58 = (s32) (arg0->f58 + 1);

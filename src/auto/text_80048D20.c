@@ -161,7 +161,7 @@ s32 AbkAction45_GetType(void) {
 
 void AbkAction45_CalcEnter(AbkAction45 *arg0) {
     f32 AbkAction_GetTime(void *, u32);
-    void AbkAction45_LoadKey(AbkAction45 *);
+    void AbkAction45_RandomizeParams(AbkAction45 *);
 
     f32 scale;
     f32 t;
@@ -171,7 +171,7 @@ void AbkAction45_CalcEnter(AbkAction45 *arg0) {
     f32 z;
     f32 x;
 
-    AbkAction45_LoadKey(arg0);
+    AbkAction45_RandomizeParams(arg0);
     raw = arg0->f2C->f1C;
     swapped = ABDA_SWAP32(raw);
     if (swapped != 0) {
@@ -192,7 +192,7 @@ void AbkAction45_CalcEnter(AbkAction45 *arg0) {
 
 void AbkAction45_CalcUpdate(AbkAction45 *arg0, f32 farg0) {
 f32 AbkAction_GetTime(void *, u32);
-void AbkAction45_LoadKey(AbkAction45 *);
+void AbkAction45_RandomizeParams(AbkAction45 *);
 void IzVec_Scale(void *, void *, f32);
     
 Vec4_80048EF0 sp18;
@@ -201,7 +201,7 @@ u32 raw;
 f32 t, t2;
 if (arg0->f0 & 1) {
 raw = arg0->f2C->f18;
-if ((s32)(((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3 && 0.0f != farg0) AbkAction45_LoadKey(arg0);
+if ((s32)(((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3 && 0.0f != farg0) AbkAction45_RandomizeParams(arg0);
 arg0->f30 += arg0->f40;
 arg0->f34 += arg0->f44;
 arg0->f38 += arg0->f48;
@@ -234,8 +234,8 @@ void AbkAction45_CalcPost(AbkAction45 *arg0, s32 arg1) {
     }
 }
 
-void AbkAction45_LoadKey(AbkAction45 *arg0);
-void AbkAction45_LoadKey(AbkAction45 *arg0) {
+void AbkAction45_RandomizeParams(AbkAction45 *arg0);
+void AbkAction45_RandomizeParams(AbkAction45 *arg0) {
 f32 AbkAction45_RandRange(AbkAction45 *,s32,f32,f32);
 s32 IzFtoU();
 

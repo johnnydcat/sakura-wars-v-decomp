@@ -21,7 +21,7 @@
     s32 f64; \
     union { void *f68; struct SlgArmsPrimitiveGauge **f68_a; /* the 0x6C-byte SlgArmsPrimitiveGauge_ctor objects, f6C entries */ }; \
     s32 f6C; \
-    union { void *f70; void **f70_a; s32 *f70_i; /* the 0x24-byte fn_800B784C objects, f74 entries */ }; \
+    union { void *f70; void **f70_a; s32 *f70_i; /* the 0x24-byte Obj803EC4A8_ctor objects, f74 entries */ }; \
     s32 f74; \
     u8 p78[0x11C]; \
     void *f194; \

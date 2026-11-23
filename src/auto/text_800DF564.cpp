@@ -123,8 +123,8 @@ typedef struct T_SysBlackout_Phase2Pre_e {
 void SysBlackout_Phase2Pre(SysBlackout *arg0) {
  M2C_UNK GnkMsPlayMovie(s32,s32,s32); M2C_UNK GnkHbmDisable(M2C_UNK);
  void *GnkTask_New(s32); void *SysDiamantePlayer_ctor(void *,void *,s32,const char *,const char *,s32);
- s32 GnkMsIsMovieEnd(void); M2C_UNK GnkMsPauseMovie(s32); s32 SysDiamantePlayer_CreatePlayer(s32,s32);
- M2C_UNK GnkMsSetMovieVolume(s32,f32); s32 GnkMsIsMoviePlaying(void); M2C_UNK SysDiamantePlayer_DeletePlayer(s32,s32); M2C_UNK GnkMsStopMovie(void);
+ s32 GnkMsIsMovieReady(void); M2C_UNK GnkMsPauseMovie(s32); s32 SysDiamantePlayer_CreatePlayer(s32,s32);
+ M2C_UNK GnkMsSetMovieVolume(s32,f32); s32 GnkMsIsMoviePlayEnd(void); M2C_UNK SysDiamantePlayer_DeletePlayer(s32,s32); M2C_UNK GnkMsStopMovie(void);
  
  void *p; u32 inputFlags; u32 inputMask; u32 flags; u32 startFlags;
  switch(arg0->f34) {
@@ -146,7 +146,7 @@ void SysBlackout_Phase2Pre(SysBlackout *arg0) {
  arg0->f34=2; arg0->f38=0;
  case 2:
  if(!(arg0->f4C->f4&0x20000000)) break;
- if(!GnkMsIsMovieEnd()) break;
+ if(!GnkMsIsMovieReady()) break;
  flags=arg0->f4;
  arg0->f34=3;
  arg0->f4=flags|0x20000000;
@@ -164,7 +164,7 @@ void SysBlackout_Phase2Pre(SysBlackout *arg0) {
  SysDiamantePlayer_CreatePlayer((s32)arg0->f4C,0); GnkMsSetMovieVolume(-960,1.5f);
  arg0->f38=12; arg0->f34=5;
  } break;
- normal: if(GnkMsIsMoviePlaying()) arg0->f34=6;
+ normal: if(GnkMsIsMoviePlayEnd()) arg0->f34=6;
  break;
  case 5:
  if(--arg0->f38>0) break;

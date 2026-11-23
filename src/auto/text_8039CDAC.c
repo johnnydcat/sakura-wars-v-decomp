@@ -97,68 +97,68 @@ extern const f32 lbl_80575B38;
 extern const f32 lbl_80575B3C;
 extern const f32 lbl_80575B40[2];
 
-CursorRec39D IzFogStage2001Table[3] = {
+CursorRec39D IzFogSlgSeq2001Table[3] = {
     { 2, 400, 42000, -1 },
     { 2, 0, 60000, -1 },
     { 2, 800, 60000, -1 }
 };
-CursorRec39D IzFogStage2002Table[5] = {
+CursorRec39D IzFogSlgSeq2002Table[5] = {
     { 2, 0, 600, -1 },
     { 2, 401, 1400, -1 },
     { 2, 400, 1400, -1 },
     { 2, 50, 1500, -1 },
     { 2, 1500, 3000, -1 }
 };
-CursorRec39D IzFogStage2003Table[3] = {
+CursorRec39D IzFogSlgSeq2003Table[3] = {
     { 2, 500, 11000, -1 },
     { 2, 1500, 10000, -1 },
     { 2, 200, 12000, -1 }
 };
-CursorRec39D IzFogStage2004Table[4] = {
+CursorRec39D IzFogSlgSeq2004Table[4] = {
     { 2, 1000, 11000, -1 },
     { 2, 500, 10000, -1 },
     { 2, 700, 10000, -1 },
     { 2, 500, 10000, -1 }
 };
-CursorRec39D IzFogStage2005Table[4] = {
+CursorRec39D IzFogSlgSeq2005Table[4] = {
     { 2, 0, 8000, -1 },
     { 2, 30000, 55000, -1 },
     { 2, 1, 8000, -1 },
     { 2, 0, 40000, -1 }
 };
-CursorRec39D IzFogStage2006Table[4] = {
+CursorRec39D IzFogSlgSeq2006Table[4] = {
     { 2, 0, 12800, -1 },
     { 2, 1200, 1200, -1 },
     { 2, 0, 2800, -1 },
     { 2, 50000, 800000, -1 }
 };
-CursorRec39D IzFogStage2007Table[2] = {
+CursorRec39D IzFogSlgSeq2007Table[2] = {
     { 2, 50000, 300000, -1 },
     { 2, 0, 40000, -1 }
 };
-CursorRec39D IzFogStage2008Table[3] = {
+CursorRec39D IzFogSlgSeq2008Table[3] = {
     { 2, 200, 5000, -1 },
     { 2, 0, 2700, -1 },
     { 2, 1000, 10000, -1 }
 };
-CursorRec39D IzFogStage2009Table[2] = {
+CursorRec39D IzFogSlgSeq2009Table[2] = {
     { 2, 0, 4000, -1 },
     { 2, 500, 3500, -1 }
 };
-CursorRec39D IzFogStage2010Table[1] = {
+CursorRec39D IzFogSlgSeq2010Table[1] = {
     { 2, 4000, 24000, -1 }
 };
-CursorRec39D IzFogStage2011Table[1] = {
+CursorRec39D IzFogSlgSeq2011Table[1] = {
     { 2, 0, 1900, -1 }
 };
-CursorRec39D IzFogStage2012Table[2] = {
+CursorRec39D IzFogSlgSeq2012Table[2] = {
     { 2, 7000, 12000, -1 },
     { 2, 0, 10000, -1 }
 };
-CursorRec39D IzFogStage2013Table[1] = {
+CursorRec39D IzFogSlgSeq2013Table[1] = {
     { 2, 0, 235000, -1 }
 };
-CursorRec39D IzFogStage2014Table[1] = {
+CursorRec39D IzFogSlgSeq2014Table[1] = {
     { 2, 30000, 105000, -1 }
 };
 void IzFog_SetRange(f32, f32, f32, f32);
@@ -249,7 +249,7 @@ void IzFog_Disable(void) {
 
 void IzFog_SetRange(f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
 s32 GnkGetSequenceId(void);
-void IzFog_SetStageRange(s32,f32,f32,f32,f32);
+void IzFog_SetSlgSeqRange(s32,f32,f32,f32,f32);
 void IzFog_SetDefaultRange(f32,f32,f32,f32);
 M2C_UNK IzRState_Invalidate(M2C_UNK);
 f32 delta, span, a,b,numerator;
@@ -275,7 +275,7 @@ q->f1C=-(delta/span);
 } else {
 mode=GnkGetSequenceId();
 farg1=-farg1; farg0=-farg0;
-if(2000<mode && 3000>mode)IzFog_SetStageRange(mode,farg0,farg1,farg2,farg3);
+if(2000<mode && 3000>mode)IzFog_SetSlgSeqRange(mode,farg0,farg1,farg2,farg3);
 else if(mode>1000)IzFog_SetDefaultRange(farg0,farg1,farg2,farg3);
 }
 IzRState_Invalidate(1);
@@ -444,47 +444,47 @@ void fn_8039D3AC(s32 arg0) {
     IzRState_Invalidate(1);
 }
 
-void IzFog_SetStageRange(s32 sel, f32 a, f32 b, f32 c, f32 d);
+void IzFog_SetSlgSeqRange(s32 sel, f32 a, f32 b, f32 c, f32 d);
 
-void IzFog_SetStageRange(s32 sel, f32 a, f32 b, f32 c, f32 d) {
-    void IzFog_Stage2001(f32, f32);
-    void IzFog_Stage2002(f32, f32);
-    void IzFog_Stage2003(f32, f32);
-    void IzFog_Stage2004(f32, f32);
-    void IzFog_Stage2005(f32, f32);
-    void IzFog_Stage2006(f32, f32);
-    void IzFog_Stage2007(f32, f32);
-    void IzFog_Stage2008(f32, f32);
-    void IzFog_Stage2009(f32, f32);
-    void IzFog_Stage2010(f32, f32);
-    void IzFog_Stage2011(f32, f32);
-    void IzFog_Stage2012(f32, f32);
-    void IzFog_Stage2013(f32, f32);
-    void IzFog_Stage2014(f32, f32);
+void IzFog_SetSlgSeqRange(s32 sel, f32 a, f32 b, f32 c, f32 d) {
+    void IzFog_SlgSeq2001(f32, f32);
+    void IzFog_SlgSeq2002(f32, f32);
+    void IzFog_SlgSeq2003(f32, f32);
+    void IzFog_SlgSeq2004(f32, f32);
+    void IzFog_SlgSeq2005(f32, f32);
+    void IzFog_SlgSeq2006(f32, f32);
+    void IzFog_SlgSeq2007(f32, f32);
+    void IzFog_SlgSeq2008(f32, f32);
+    void IzFog_SlgSeq2009(f32, f32);
+    void IzFog_SlgSeq2010(f32, f32);
+    void IzFog_SlgSeq2011(f32, f32);
+    void IzFog_SlgSeq2012(f32, f32);
+    void IzFog_SlgSeq2013(f32, f32);
+    void IzFog_SlgSeq2014(f32, f32);
 
     switch (sel) {
-    case 0x7D1: IzFog_Stage2001(a, b); break;
-    case 0x7D2: IzFog_Stage2002(a, b); break;
-    case 0x7D3: IzFog_Stage2003(a, b); break;
-    case 0x7D4: IzFog_Stage2004(a, b); break;
-    case 0x7D5: IzFog_Stage2005(a, b); break;
-    case 0x7D6: IzFog_Stage2006(a, b); break;
-    case 0x7D7: IzFog_Stage2007(a, b); break;
-    case 0x7D8: IzFog_Stage2008(a, b); break;
-    case 0x7D9: IzFog_Stage2009(a, b); break;
-    case 0x7DA: IzFog_Stage2010(a, b); break;
-    case 0x7DB: IzFog_Stage2011(a, b); break;
-    case 0x7DC: IzFog_Stage2012(a, b); break;
-    case 0x7DD: IzFog_Stage2013(a, b); break;
-    case 0x7DE: IzFog_Stage2014(a, b); break;
+    case 0x7D1: IzFog_SlgSeq2001(a, b); break;
+    case 0x7D2: IzFog_SlgSeq2002(a, b); break;
+    case 0x7D3: IzFog_SlgSeq2003(a, b); break;
+    case 0x7D4: IzFog_SlgSeq2004(a, b); break;
+    case 0x7D5: IzFog_SlgSeq2005(a, b); break;
+    case 0x7D6: IzFog_SlgSeq2006(a, b); break;
+    case 0x7D7: IzFog_SlgSeq2007(a, b); break;
+    case 0x7D8: IzFog_SlgSeq2008(a, b); break;
+    case 0x7D9: IzFog_SlgSeq2009(a, b); break;
+    case 0x7DA: IzFog_SlgSeq2010(a, b); break;
+    case 0x7DB: IzFog_SlgSeq2011(a, b); break;
+    case 0x7DC: IzFog_SlgSeq2012(a, b); break;
+    case 0x7DD: IzFog_SlgSeq2013(a, b); break;
+    case 0x7DE: IzFog_SlgSeq2014(a, b); break;
     }
 }
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void IzFog_Stage2001(f32 x, f32 y);
+void IzFog_SlgSeq2001(f32 x, f32 y);
 
-void IzFog_Stage2001(f32 x, f32 y) {
+void IzFog_SlgSeq2001(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
@@ -493,8 +493,8 @@ if(36000.0f==y && 400.0f==x) i=0;
 else if(60000.0f==y && 0.0f==x) i=1;
 else if(60000.0f==y && 800.0f==x) i=2;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-rec=IzFogStage2001Table+i;
-id=IzFogStage2001Table[i].id;
+rec=IzFogSlgSeq2001Table+i;
+id=IzFogSlgSeq2001Table[i].id;
 state->f20=id;
 state->f24=(f32)rec->x;
 state->f28=(f32)rec->y;
@@ -503,9 +503,9 @@ state->f28=(f32)rec->y;
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void IzFog_Stage2002(f32 x, f32 y);
+void IzFog_SlgSeq2002(f32 x, f32 y);
 
-void IzFog_Stage2002(f32 x, f32 y) {
+void IzFog_SlgSeq2002(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
@@ -516,8 +516,8 @@ else if(lbl_80575AE4==y && lbl_80575AE8==x) i=2;
 else if(lbl_80575AE4==y && lbl_80575AEC==x) i=3;
 else if(lbl_80575AF0==y && lbl_80575AF4==x) i=4;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-rec=IzFogStage2002Table+i;
-id=IzFogStage2002Table[i].id;
+rec=IzFogSlgSeq2002Table+i;
+id=IzFogSlgSeq2002Table[i].id;
 state->f20=id;
 state->f24=(f32)rec->x;
 state->f28=(f32)rec->y;
@@ -526,9 +526,9 @@ state->f28=(f32)rec->y;
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-void IzFog_Stage2003(f32 x, f32 y);
+void IzFog_SlgSeq2003(f32 x, f32 y);
 
-void IzFog_Stage2003(f32 x, f32 y) {
+void IzFog_SlgSeq2003(f32 x, f32 y) {
 s32 i;
 const CursorRec39D *rec;
 s32 id;
@@ -537,17 +537,17 @@ if(lbl_80575AF8==y && lbl_80575AFC==x) i=0;
 else if(lbl_80575B00==y && lbl_80575AF4==x) i=1;
 else if(lbl_80575B00==y && lbl_80575B04==x) i=2;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-rec=IzFogStage2003Table+i;
-id=IzFogStage2003Table[i].id;
+rec=IzFogSlgSeq2003Table+i;
+id=IzFogSlgSeq2003Table[i].id;
 state->f20=id;
 state->f24=(f32)rec->x;
 state->f28=(f32)rec->y;
 }
 #pragma pop
 
-void IzFog_Stage2004(f32 x, f32 y);
+void IzFog_SlgSeq2004(f32 x, f32 y);
 
-void IzFog_Stage2004(f32 x, f32 y) {
+void IzFog_SlgSeq2004(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575AF8==y && lbl_80575AFC==x) i=0;
@@ -555,14 +555,14 @@ else if(lbl_80575B08==y && 0.0f==x) i=1;
 else if(lbl_80575B00==y && 0.0f==x) i=2;
 else if(lbl_80575B00==y && lbl_80575B04==x) i=3;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=IzFogStage2004Table[i].id;
-state->f24=(f32)IzFogStage2004Table[i].x;
-state->f28=(f32)IzFogStage2004Table[i].y;
+state->f20=IzFogSlgSeq2004Table[i].id;
+state->f24=(f32)IzFogSlgSeq2004Table[i].x;
+state->f28=(f32)IzFogSlgSeq2004Table[i].y;
 }
 
-void IzFog_Stage2005(f32 x, f32 y);
+void IzFog_SlgSeq2005(f32 x, f32 y);
 
-void IzFog_Stage2005(f32 x, f32 y) {
+void IzFog_SlgSeq2005(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B00==y && 0.0f==x) i=0;
@@ -570,14 +570,14 @@ else if(lbl_80575B0C==y && 1.0f==x) i=1;
 else if(lbl_80575B00==y && 1.0f==x) i=2;
 else if(lbl_80575AF0==y && lbl_80575B10==x) i=3;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=IzFogStage2005Table[i].id;
-state->f24=(f32)IzFogStage2005Table[i].x;
-state->f28=(f32)IzFogStage2005Table[i].y;
+state->f20=IzFogSlgSeq2005Table[i].id;
+state->f24=(f32)IzFogSlgSeq2005Table[i].x;
+state->f28=(f32)IzFogSlgSeq2005Table[i].y;
 }
 
-void IzFog_Stage2006(f32 x, f32 y);
+void IzFog_SlgSeq2006(f32 x, f32 y);
 
-void IzFog_Stage2006(f32 x, f32 y) {
+void IzFog_SlgSeq2006(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B14==y && 0.0f==x) i=0;
@@ -585,14 +585,14 @@ else if(lbl_80575B18==y && 0.0f==x) i=1;
 else if(lbl_80575B1C==y && 0.0f==x) i=2;
 else if(lbl_80575B20==y && 0.0f==x) i=3;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=IzFogStage2006Table[i].id;
-state->f24=(f32)IzFogStage2006Table[i].x;
-state->f28=(f32)IzFogStage2006Table[i].y;
+state->f20=IzFogSlgSeq2006Table[i].id;
+state->f24=(f32)IzFogSlgSeq2006Table[i].x;
+state->f28=(f32)IzFogSlgSeq2006Table[i].y;
 }
 
-void IzFog_Stage2007(f32 x, f32 y);
+void IzFog_SlgSeq2007(f32 x, f32 y);
 
-void IzFog_Stage2007(f32 x, f32 y) {
+void IzFog_SlgSeq2007(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     s32 i;
 
@@ -605,30 +605,30 @@ void IzFog_Stage2007(f32 x, f32 y) {
         return;
     }
     {
-        const CursorRec39D *tbl = IzFogStage2007Table;
+        const CursorRec39D *tbl = IzFogSlgSeq2007Table;
         dest[8] = tbl[i].id;
         ((f32 *)dest)[9] = tbl[i].x;
         ((f32 *)dest)[10] = tbl[i].y;
     }
 }
 
-void IzFog_Stage2008(f32 x, f32 y);
+void IzFog_SlgSeq2008(f32 x, f32 y);
 
-void IzFog_Stage2008(f32 x, f32 y) {
+void IzFog_SlgSeq2008(f32 x, f32 y) {
 s32 i;
 S8039CEF4_p *state = (S8039CEF4_p *)((s32 *)&lbl_8056E020);
 if(lbl_80575B00==y && lbl_80575B04==x) i=0;
 else if(lbl_80575B24==y && 0.0f==x) i=1;
 else if(lbl_80575B08==y && lbl_80575AE4==x) i=2;
 else { state->f20=2; state->f24=x; state->f28=y; return; }
-state->f20=IzFogStage2008Table[i].id;
-state->f24=(f32)IzFogStage2008Table[i].x;
-state->f28=(f32)IzFogStage2008Table[i].y;
+state->f20=IzFogSlgSeq2008Table[i].id;
+state->f24=(f32)IzFogSlgSeq2008Table[i].x;
+state->f28=(f32)IzFogSlgSeq2008Table[i].y;
 }
 
-void IzFog_Stage2009(f32 x, f32 y);
+void IzFog_SlgSeq2009(f32 x, f32 y);
 
-void IzFog_Stage2009(f32 x, f32 y) {
+void IzFog_SlgSeq2009(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     s32 i;
 
@@ -641,16 +641,16 @@ void IzFog_Stage2009(f32 x, f32 y) {
         return;
     }
     {
-        const CursorRec39D *tbl = IzFogStage2009Table;
+        const CursorRec39D *tbl = IzFogSlgSeq2009Table;
         dest[8] = tbl[i].id;
         ((f32 *)dest)[9] = tbl[i].x;
         ((f32 *)dest)[10] = tbl[i].y;
     }
 }
 
-void IzFog_Stage2010(f32 x, f32 y);
+void IzFog_SlgSeq2010(f32 x, f32 y);
 
-void IzFog_Stage2010(f32 x, f32 y) {
+void IzFog_SlgSeq2010(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -659,16 +659,16 @@ void IzFog_Stage2010(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = IzFogStage2010Table;
+        rec = IzFogSlgSeq2010Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
     }
 }
 
-void IzFog_Stage2011(f32 x, f32 y);
+void IzFog_SlgSeq2011(f32 x, f32 y);
 
-void IzFog_Stage2011(f32 x, f32 y) {
+void IzFog_SlgSeq2011(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -677,16 +677,16 @@ void IzFog_Stage2011(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = IzFogStage2011Table;
+        rec = IzFogSlgSeq2011Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
     }
 }
 
-void IzFog_Stage2012(f32 x, f32 y);
+void IzFog_SlgSeq2012(f32 x, f32 y);
 
-void IzFog_Stage2012(f32 x, f32 y) {
+void IzFog_SlgSeq2012(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     s32 i;
 
@@ -699,16 +699,16 @@ void IzFog_Stage2012(f32 x, f32 y) {
         return;
     }
     {
-        const CursorRec39D *tbl = IzFogStage2012Table;
+        const CursorRec39D *tbl = IzFogSlgSeq2012Table;
         dest[8] = tbl[i].id;
         ((f32 *)dest)[9] = tbl[i].x;
         ((f32 *)dest)[10] = tbl[i].y;
     }
 }
 
-void IzFog_Stage2013(f32 x, f32 y);
+void IzFog_SlgSeq2013(f32 x, f32 y);
 
-void IzFog_Stage2013(f32 x, f32 y) {
+void IzFog_SlgSeq2013(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -717,16 +717,16 @@ void IzFog_Stage2013(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = IzFogStage2013Table;
+        rec = IzFogSlgSeq2013Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
     }
 }
 
-void IzFog_Stage2014(f32 x, f32 y);
+void IzFog_SlgSeq2014(f32 x, f32 y);
 
-void IzFog_Stage2014(f32 x, f32 y) {
+void IzFog_SlgSeq2014(f32 x, f32 y) {
     s32 *dest = ((s32 *)&lbl_8056E020);
     const CursorRec39D *rec;
 
@@ -735,7 +735,7 @@ void IzFog_Stage2014(f32 x, f32 y) {
         ((f32 *)dest)[9] = x;
         ((f32 *)dest)[10] = y;
     } else {
-        rec = IzFogStage2014Table;
+        rec = IzFogSlgSeq2014Table;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;

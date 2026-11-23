@@ -224,12 +224,12 @@ void AbkAction616_CalcPost(AbkAction616 *arg0) {
 }
 
 void AbkAction616_DrawPost(AbkAction616 *arg0) {
-    M2C_UNK HyObject_DrawWithMatrix(s32, s32);
+    M2C_UNK HyObject_DrawEx2(s32, s32);
 
     if (arg0->f0 & 0x40000000) {
         return;
     }
-    HyObject_DrawWithMatrix(arg0->f38, arg0->f30);
+    HyObject_DrawEx2(arg0->f38, arg0->f30);
 }
 
 static f32 fn_80059F90(f32 arg0) {

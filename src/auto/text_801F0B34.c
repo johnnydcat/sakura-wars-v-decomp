@@ -62,7 +62,7 @@ f32 AmvPlacePosTable[52][3][4] = {
     { { 128.0f, 0.0f, -3.0f, 0.0f }, { 119.0f, 0.0f, -6.0f, 0.0f }, { 136.0f, 0.0f, -9.0f, 0.0f } },
     { { 122.0f, 0.0f, -170.0f, 0.0f }, { 112.0f, 0.0f, -166.0f, 0.0f }, { 126.0f, 0.0f, -173.0f, 0.0f } },
 };  /* 0x80408AF0 size 0x9C0 */
-s32 AmvPlaceHostAngleTable[52] = {
+s32 AmvPlaceAngleTable[52] = {
     0x00007DDD, 0x00007DDD, 0, 0x00004000, 0xFFFFFC72, 0x00004000, 0, 0x00001555,
     0, 0x00001555, 0x00002000, 0x00004000, 0x00004000, 0x00004000, 0x000038E3, 0x0000071C,
     0x000038E3, 0xFFFFE38F, 0x000038E3, 0x00007DDD, 0, 0x00004000, 0x00007C71, 0x00007C71,
@@ -71,7 +71,7 @@ s32 AmvPlaceHostAngleTable[52] = {
     0x00000AAA, 0xFFFFF556, 0xFFFFF8E4, 0, 0xFFFFF1C8, 0xFFFFF1C8, 0, 0x000038E3,
     0x00001555, 0x00002AAA, 0xFFFFF1C8, 0xFFFFF8E4
 };  /* 0x804094B0 size 0xD0 */
-s32 AmvPlaceCompanionAngleTable[52] = {
+s32 AmvPlaceEventPuppetAngleTable[52] = {
     0x00007DDD, 0x00007DDD, 0, 0x00004000, 0xFFFFFC72, 0x00004000, 0, 0x00001555,
     0, 0x00001555, 0x00002000, 0x00004000, 0x00004000, 0x00004000, 0x000038E3, 0x0000071C,
     0x000038E3, 0x00000AAA, 0x000038E3, 0x00007DDD, 0, 0x00004000, 0x00007C71, 0x00007C71,
@@ -164,7 +164,7 @@ void *AmvGetPlacePos(s32 arg0, s32 arg1) {
     return AmvPlacePosTable[idx][arg1];
 }
 
-s32 AmvGetPlaceHostAngle(s32 arg0) {
+s32 AmvGetPlaceAngle(s32 arg0) {
     s32 AmvGetPlaceIndex();
     
     s32 idx;
@@ -173,10 +173,10 @@ s32 AmvGetPlaceHostAngle(s32 arg0) {
     if (idx >= 0x64) {
         idx = AmvGetPlaceIndex();
     }
-    return AmvPlaceHostAngleTable[idx];
+    return AmvPlaceAngleTable[idx];
 }
 
-s32 AmvGetPlaceCompanionAngle(s32 arg0) {
+s32 AmvGetPlaceEventPuppetAngle(s32 arg0) {
     s32 AmvGetPlaceIndex();
     
     s32 idx;
@@ -185,7 +185,7 @@ s32 AmvGetPlaceCompanionAngle(s32 arg0) {
     if (idx >= 0x64) {
         idx = AmvGetPlaceIndex();
     }
-    return AmvPlaceCompanionAngleTable[idx];
+    return AmvPlaceEventPuppetAngleTable[idx];
 }
 
 s32 AmvGetAreaFirstPlace(s32 arg0) {

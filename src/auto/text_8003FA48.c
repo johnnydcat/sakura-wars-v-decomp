@@ -384,7 +384,7 @@ void AbkAction104_DrawUpdate(AbkAction104 *arg0) {
 M2C_UNK HyEnv_PushAttr(void *);
 M2C_UNK HyEnv_PopAttr(void *);
 M2C_UNK HyEnv_CommitAttr(void *);
-M2C_UNK HyObject_DrawWithMatrix(s32,s32);
+M2C_UNK HyObject_DrawEx2(s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK IzMtx_CopyScale(s32,s32,void *);
 M2C_UNK IzMtx_CopyRotZYX(s32,s32,s32,s32,s32);
@@ -439,7 +439,7 @@ flag=src->f58&2;
 if(flag) { f32 *v=(f32 *)current->f120; f32 w,z,y,x;x=v[0];y=v[1];z=v[2];w=v[3];saved.x=x;saved.y=y;saved.z=z;saved.w=w; }
 HyEnv_CommitAttr(current);
 { f32 *v=(f32 *)current->f120; v[0]=value.x;v[1]=value.y;v[2]=value.z;v[3]=value.w; }
-if(arg0->f30) HyObject_DrawWithMatrix(arg0->f38,arg0->f30);
+if(arg0->f30) HyObject_DrawEx2(arg0->f38,arg0->f30);
 if(flag) {HyEnv_CommitAttr(current);{ f32 *v=(f32 *)current->f120; v[0]=saved.x;v[1]=saved.y;v[2]=saved.z;v[3]=saved.w; }}
 HyEnv_CommitAttr(ctx);
 ctx->f120->f4C_s=old;

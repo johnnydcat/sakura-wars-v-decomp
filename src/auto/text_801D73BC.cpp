@@ -105,9 +105,9 @@ void fn_801D74F8(Obj80407A48 *arg0,s32 arg1) {
  void fn_801D76C8(void *);
  void fn_801D77B4(s32,Obj80407A48 *);
  void *GnkNew(s32);
- void *fn_800B784C(void *,s32);
- void fn_800B7980(void *,const void *,const void *,const void *,const void *);
- void fn_800B7AC0(void *,s32,s32,s32,f32,f32,f32,f32,f32,f32);
+ void *Obj803EC4A8_ctor(void *,s32);
+ void Obj803EC4A8_AddQuadSegment(void *,const void *,const void *,const void *,const void *);
+ void Obj803EC4A8_AddArcSegment(void *,s32,s32,s32,f32,f32,f32,f32,f32,f32);
  M2C_UNK MrsResSlot_Command2(s32,M2C_UNK,s32 *,s32 *);
  
  s32 spC,sp8;
@@ -120,18 +120,18 @@ void fn_801D74F8(Obj80407A48 *arg0,s32 arg1) {
  fn_801D7474(arg0);
  fn_801D76C8(arg0);
  obj=GnkNew(0x24);
- if(obj!=NULL) obj=fn_800B784C(obj,arg0->config.count);
+ if(obj!=NULL) obj=Obj803EC4A8_ctor(obj,arg0->config.count);
  arg0->f34_1=obj;
- for(i=0,p=(const u8 *)lbl_803C50B0;i<3;i++,p+=32) fn_800B7980(arg0->f34_1,p,p+8,p+16,p+24);
- fn_800B7AC0(arg0->f34_1,0x800,-0x4000,0x4000,556.0f,392.0f,54.0f,54.0f,66.0f,67.0f);
- for(j=3,q=(const u8 *)lbl_803C50B0+96;j<6;j++,q+=32) fn_800B7980(arg0->f34_1,q,q+8,q+16,q+24);
+ for(i=0,p=(const u8 *)lbl_803C50B0;i<3;i++,p+=32) Obj803EC4A8_AddQuadSegment(arg0->f34_1,p,p+8,p+16,p+24);
+ Obj803EC4A8_AddArcSegment(arg0->f34_1,0x800,-0x4000,0x4000,556.0f,392.0f,54.0f,54.0f,66.0f,67.0f);
+ for(j=3,q=(const u8 *)lbl_803C50B0+96;j<6;j++,q+=32) Obj803EC4A8_AddQuadSegment(arg0->f34_1,q,q+8,q+16,q+24);
  sp8=(s32)arg0; spC=(s32)fn_801D77B4;
  MrsResSlot_Command2(arg1,0x100,&spC,&sp8);
 }
 
 s32 fn_801D7628(Obj80407A48 *arg0, s32 arg1, void *arg2) {
     void *GnkNew(s32);
-    void *fn_800B784C(void *, s32);
+    void *Obj803EC4A8_ctor(void *, s32);
     M2C_UNK IzMemCopy(void *, void *, s32);
     M2C_UNK MrsResSlot_Command2(s32, M2C_UNK, s32 *, s32 *);
     void fn_801D77B4(s32, Obj80407A48 *);
@@ -144,7 +144,7 @@ s32 fn_801D7628(Obj80407A48 *arg0, s32 arg1, void *arg2) {
     IzMemCopy(&arg0->config, arg2, 0x18);
     obj = GnkNew(0x24);
     if (obj != NULL) {
-        obj = fn_800B784C(obj, arg0->config.count);
+        obj = Obj803EC4A8_ctor(obj, arg0->config.count);
     }
     arg0->f34_1 = obj;
     sp8 = (s32) arg0;
@@ -192,15 +192,15 @@ void fn_801D77B4(s32 arg0, Obj80407A48 *arg1) {
 }
 
 void fn_801D77C4(Obj80407A48 *arg0,s32 arg1){
-s32 fn_800B7C78(s32,f32);
+s32 Obj803EC4A8_FindSegment(s32,f32);
 s32 GnuLerpColorSin(s32,s32,f32);
-void fn_800B7CC8(s32,s32,s32,s32,s32,f32,f32,f32);
+void Obj803EC4A8_DrawRange(s32,s32,s32,s32,s32,f32,f32,f32);
 
 f32 t;
 s32 i,value;
 if(arg0->f4&0x4000){
 t=arg0->f3C/arg0->f38;
-i=fn_800B7C78(((s32)arg0->f34),t);
+i=Obj803EC4A8_FindSegment(((s32)arg0->f34),t);
 if(i!=arg0->f40){
 arg0->f40=i;
 if(arg0->config.third[i]) arg0->f44=arg0->config.scale;
@@ -208,9 +208,9 @@ if(arg0->config.third[i]) arg0->f44=arg0->config.scale;
 value=GetEntry_801D77C4(arg0->config.first,i);
 if(arg0->f44>0.0f)
 value=GnuLerpColorSin(value,GetEntry_801D77C4(arg0->config.second,i),arg0->f44/arg0->config.scale);
-fn_800B7CC8(((s32)arg0->f34),value,value,1,0,0.0f,t,-0.1f);
+Obj803EC4A8_DrawRange(((s32)arg0->f34),value,value,1,0,0.0f,t,-0.1f);
 value=arg0->config.color;
-fn_800B7CC8(((s32)arg0->f34),value,value,1,0,t,1.0f,-0.1f);
+Obj803EC4A8_DrawRange(((s32)arg0->f34),value,value,1,0,t,1.0f,-0.1f);
 }
 }
 

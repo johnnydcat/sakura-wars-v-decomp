@@ -5,7 +5,7 @@
 /* structs of this unit (struct conversion, hgen) */
 /* S803838E4: first parameter of IzCollCache_TestEntry */
 typedef struct S803838E4 S803838E4;
-/* S80383AD8: first parameter of IzCollCache_IsValid, IzCollCache_Init, IzColl_NotifyHit (merged) */
+/* S80383AD8: first parameter of IzCollCache_HasHits, IzCollCache_Init, IzColl_NotifyHit (merged) */
 typedef struct S80383AD8 {
     s32 f0;
     u8 p4[0x4];
@@ -341,7 +341,7 @@ return gIzCollHitCount;
 }
 #pragma pop
 
-s32 IzCollCache_IsValid(S80383AD8 *arg0) {
+s32 IzCollCache_HasHits(S80383AD8 *arg0) {
     s32 result;
 
     result = 0;
@@ -373,7 +373,7 @@ s32 IzCollCache_QuerySegment(S80383AD8 *arg0, void *arg1, s32 *arg2) {
     } s;
     s32 *entry;
 
-    if (IzCollCache_IsValid(arg0) == 0) {
+    if (IzCollCache_HasHits(arg0) == 0) {
         return 0;
     }
     s.mask = arg2;
@@ -521,7 +521,7 @@ void IzCollCache_InitHeader(S80383F1C *arg0, s32 arg1) {
     arg0->f4 = arg1 >> 4;
 }
 
-void IzColl_Exit(void) {
+void fn_80383F70(void) {
 
 }
 

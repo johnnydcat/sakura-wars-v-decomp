@@ -136,7 +136,7 @@ void *GnkDebugMenuLabel_ctor(void *, void *, s32, const char *);
 void *GnkDebugMenuInt_ctor(void *, void *, s32, const char *, const char *, s32, s32, s32, s32, s32);
 void *GnkDebugMenuSelect_ctor2(void *, void *, s32, const char *, void *, s32, s32);
 void *GnkDebugMenuFloat_ctor(void *, void *, s32, const char *, const char *, s32, f32, f32, f32, f32);
-s32 fn_80010730(void);
+s32 GnkFileGetDiskNo(void);
 M2C_UNK GnkPrintf(const char *, ...);
 void *AdvDebug_ctor(AdvDebug *arg0) {
 
@@ -193,7 +193,7 @@ void *AdvDebug_ctor(AdvDebug *arg0) {
     if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuLabel_ctor(p, grp, 6, lbl_803C8DD8.sA7);
     arg0->f4C = p;
     obj = GnkTask_New(0xF0);
-    if (obj != NULL) obj = GnkDebugMenuInt_ctor(obj, grp, 7, lbl_803C8DD8.sB3, lbl_803C8DD8.sBF, 0, 1, fn_80010730(), 1, 0);
+    if (obj != NULL) obj = GnkDebugMenuInt_ctor(obj, grp, 7, lbl_803C8DD8.sB3, lbl_803C8DD8.sBF, 0, 1, GnkFileGetDiskNo(), 1, 0);
     arg0->f50 = obj;
     p = (GnkDebugMenuBase *)GnkTask_New(0x140);
     if (p != NULL) p = (GnkDebugMenuBase *)GnkDebugMenuSelect_ctor2(p, grp, 8, lbl_803C8DD8.sC2, (u8 *)&AdvDebugCharaMenuItems, 7, 1);

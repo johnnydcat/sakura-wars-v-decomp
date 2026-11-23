@@ -86,7 +86,7 @@ extern u8 DivCg_vtbl[];
 
 void * GnuEffectFile_ctor2(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectFile_CreateParts(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
@@ -210,7 +210,7 @@ typedef struct Obj803F7158_f98 {
 void LdBromideMain_SetTextures(LdBromideMain *arg0) {
     M2C_UNK AbkData_SetResource(s32, s32, u32, s32, s32, s32);
     s32 LdBromideMain_IsTextureReady(LdBromideMain *, s32);
-    s32 fn_800E35D8(LdBromideMain *);
+    s32 LdBromideMain_CountAvailableItems(LdBromideMain *);
     LdBromideMain *q;
     s32 i;
     s32 res;
@@ -218,7 +218,7 @@ void LdBromideMain_SetTextures(LdBromideMain *arg0) {
 
     o = (LdViewerBase *)arg0->f94;
     res = (o->f4 & 0x20000000) ? o->f34 : 0;
-    if (fn_800E35D8(arg0) == 2) {
+    if (LdBromideMain_CountAvailableItems(arg0) == 2) {
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(1);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(2);
         if (arg0->f98->f120 != NULL) arg0->f98->f120->v06(3);
@@ -253,7 +253,7 @@ s32 LdBromideMain_LoadBromide(LdBromideMain *arg0, s32 arg1);
 
 s32 LdBromideMain_LoadBromide(LdBromideMain *arg0, s32 arg1) {
     struct Str { u8 pad[8]; s32 ref; char fC[1]; };
-    s32 fn_800E35D8(LdBromideMain *);
+    s32 LdBromideMain_CountAvailableItems(LdBromideMain *);
     void *GnkTask_New(s32);
     void IzFree(void *, s32);
     M2C_UNK IzString_Format(void *, ...);
@@ -266,7 +266,7 @@ s32 LdBromideMain_LoadBromide(LdBromideMain *arg0, s32 arg1) {
     LdViewerBase **slot;
     s32 i;
 
-    if (arg1 > fn_800E35D8(arg0)) {
+    if (arg1 > LdBromideMain_CountAvailableItems(arg0)) {
         return 1;
     }
     slot = &arg0->fAC_a[arg1];
@@ -311,13 +311,13 @@ s32 LdBromideMain_LoadBromide(LdBromideMain *arg0, s32 arg1) {
 s32 LdBromideMain_IsTextureReady(LdBromideMain *arg0, s32 arg1);
 
 s32 LdBromideMain_IsTextureReady(LdBromideMain *arg0, s32 arg1) {
-    s32 fn_800E35D8(LdBromideMain *);
+    s32 LdBromideMain_CountAvailableItems(LdBromideMain *);
     LdViewerBase *temp_r3;
 
-    if (fn_800E35D8(arg0) == 1) {
+    if (LdBromideMain_CountAvailableItems(arg0) == 1) {
         arg1 = 0;
     }
-    if (fn_800E35D8(arg0) == 2 && arg1 != 0) {
+    if (LdBromideMain_CountAvailableItems(arg0) == 2 && arg1 != 0) {
         arg1 = 1;
     }
     temp_r3 = arg0->fAC_a[arg1];
@@ -327,9 +327,9 @@ s32 LdBromideMain_IsTextureReady(LdBromideMain *arg0, s32 arg1) {
     return (temp_r3->f4 >> 0x1D) & 1;
 }
 
-s32 fn_800E35D8(LdBromideMain *arg0);
+s32 LdBromideMain_CountAvailableItems(LdBromideMain *arg0);
 
-s32 fn_800E35D8(LdBromideMain *arg0) {
+s32 LdBromideMain_CountAvailableItems(LdBromideMain *arg0) {
     s32 n;
     s32 offset;
     s32 count;
@@ -347,7 +347,7 @@ s32 fn_800E35D8(LdBromideMain *arg0) {
     return count;
 }
 
-void LdBromideMain_StateLoad(LdBromideMain *arg0) {
+void LdBromideMain_CmdSetup(LdBromideMain *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
 
     s32 spC;
@@ -380,10 +380,10 @@ void LdBromideMain_StateLoad(LdBromideMain *arg0) {
     }
 }
 
-void LdBromideMain_StateMain(LdBromideMain *arg0) {
-    void *GnuEffectParts_Create(void *, s32, s32);
+void LdBromideMain_CmdExecute(LdBromideMain *arg0) {
+    void *GnuEffectFile_CreateParts(void *, s32, s32);
     s32 LdBromideMain_IsTextureReady(LdBromideMain *, s32);
-    s32 fn_800E35D8(LdBromideMain *);
+    s32 LdBromideMain_CountAvailableItems(LdBromideMain *);
     void LdBromideMain_SetTextures(LdBromideMain *);
     s32 GnuWipeManager_Get(void);
     s32 GnuWipeManager_StartOut(void *);
@@ -404,7 +404,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
     switch (arg0->f58) {
     case 0:
         arg0->f9C = arg0->f38;
-        p = (GnuEffectParts *)GnuEffectParts_Create(arg0->f94, 0, 0);
+        p = (GnuEffectParts *)GnuEffectFile_CreateParts(arg0->f94, 0, 0);
         arg0->f98 = (Obj803F7158_f98 *)p;
         p->fE4 = 3;
         arg0->f98->fE8 = 0;
@@ -430,7 +430,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
     case 10:
     state10:
         arg0->f58 = 10;
-        if (fn_800E35D8(arg0) > 1) {
+        if (LdBromideMain_CountAvailableItems(arg0) > 1) {
             if (PadTrigger(0x40000000) != 0) {
                 SysRequestAdvSE(6, 0, 0);
                 goto state15;
@@ -464,7 +464,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         if (arg0->fA0 > 0.0f) {
             break;
         }
-        if (fn_800E35D8(arg0) == 2) {
+        if (LdBromideMain_CountAvailableItems(arg0) == 2) {
             p = (GnuEffectParts *)arg0->fAC;
             arg0->fAC = arg0->fB0;
             arg0->fB0 = p;
@@ -504,7 +504,7 @@ void LdBromideMain_StateMain(LdBromideMain *arg0) {
         if (arg0->fA0 > 0.0f) {
             break;
         }
-        if (fn_800E35D8(arg0) == 2) {
+        if (LdBromideMain_CountAvailableItems(arg0) == 2) {
             p = (GnuEffectParts *)arg0->fAC;
             arg0->fAC = arg0->fB0;
             arg0->fB0 = p;
@@ -570,7 +570,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *LdBromideMain_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdBromideMain_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdBromideMain_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdBromideMain_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdBromideMain_StateLoad, (void *)LdBromideMain_StateMain };
+void *LdBromideMain_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdBromideMain_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdBromideMain_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdBromideMain_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdBromideMain_CmdSetup, (void *)LdBromideMain_CmdExecute };
 
 void MrsUnit_SetResult(void *,s32 *);
 

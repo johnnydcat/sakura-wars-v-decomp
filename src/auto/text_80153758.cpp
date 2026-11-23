@@ -88,7 +88,7 @@ void *SlgArmsInfoActionOrder_ctor(V_fn_801539C8_arg0 *arg0, s32 arg1, s32 arg2, 
 }
 #pragma push
 M2C_UNK SlgArmsInfoActionOrder_dtor(V_fn_801539C8_arg0 *arg0, s32 arg1) {
-    void SlgArmsInfoActionOrder_releaseIcons(V_fn_801539C8_arg0 *);
+    void SlgArmsInfoActionOrder_releaseNC(V_fn_801539C8_arg0 *);
     M2C_UNK SlgArmsBase_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
     extern void *SlgArmsInfoActionOrder_vtbl[];
@@ -96,7 +96,7 @@ M2C_UNK SlgArmsInfoActionOrder_dtor(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     if (arg0 != 0) {
         arg0->f10 = SlgArmsInfoActionOrder_vtbl;
         arg0->f34 = &SlgArmsInfoActionOrder_vtbl[14];
-        SlgArmsInfoActionOrder_releaseIcons(arg0);
+        SlgArmsInfoActionOrder_releaseNC(arg0);
         GnkPrintf("[SLG][SlgArmsInfoActionOrder] Released.");
         SlgArmsBase_dtor((void *) arg0, 0);
         if (arg1 > 0) {
@@ -327,7 +327,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
         f32 y;
     } Motion801541F8;
     s32 fn_801BEBE8(void *);
-    void SlgArmsInfoActionOrder_releaseIcons(V_fn_801539C8_arg0 *);
+    void SlgArmsInfoActionOrder_releaseNC(V_fn_801539C8_arg0 *);
     void SlgArmsInfoActionOrder_setupPriority(V_fn_801539C8_arg0 *);
     M2C_UNK SlgArmsBase_ClearSprCoordinates(void *);
     M2C_UNK SlgArmsBase_CreateSpr(void *, s32, void *, s32);
@@ -370,7 +370,7 @@ void SlgArmsInfoActionOrder_SetupOrder(V_fn_801539C8_arg0 *arg0, s32 arg1) {
     arg.p = (SlgArmsSprite *)arg1;
     player.p = (SlgArmsSprite *)gSlgWork->f68;
     level.value = fn_801BEBE8(player.p);
-    SlgArmsInfoActionOrder_releaseIcons(arg0);
+    SlgArmsInfoActionOrder_releaseNC(arg0);
     for (n = 0; n < 100; n++) {
         o->list[n] = (SlgArmsSprite *)1; /* dead store: the remainder's zero is created after the index (target order) */
         o->list[n] = 0;
@@ -672,7 +672,7 @@ void SlgArmsInfoActionOrder_setupPriority(V_fn_801539C8_arg0 *arg0) {
 }
 
 #pragma push
-void SlgArmsInfoActionOrder_releaseIcons(V_fn_801539C8_arg0 *arg0) {
+void SlgArmsInfoActionOrder_releaseNC(V_fn_801539C8_arg0 *arg0) {
     s32 zero;
     u32 i;
 

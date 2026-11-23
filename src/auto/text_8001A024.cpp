@@ -485,7 +485,7 @@ void fn_8001AEA4(AbkPlayer *arg0, s32 arg1) {
     arg0->f80 = 0;
 }
 
-s32 fn_8001AEB4(AbkPlayer *arg0, s32 arg1) {
+s32 AbkPlayer_Slot0C(AbkPlayer *arg0, s32 arg1) {
     s32 AbkData_SelectChunk(void *, u32);
     s32 AbkData_SelectScene(void *, u32);
     u32 i;
@@ -506,7 +506,7 @@ s32 fn_8001AEB4(AbkPlayer *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001AF68(AbkPlayer *arg0, s32 arg1) {
+s32 AbkPlayer_Slot10(AbkPlayer *arg0, s32 arg1) {
     s32 AbkData_SelectChunk(void *, u32);
     s32 AbkData_SelectScene(void *, u32);
     u32 i;
@@ -549,7 +549,7 @@ s32 AbkPlayer_StartScene(AbkPlayer *arg0, s32 arg1, s32 arg2) {
  return result;
 }
 
-s32 fn_8001B110(AbkPlayer *arg0, s32 arg1) {
+s32 AbkPlayer_Slot18(AbkPlayer *arg0, s32 arg1) {
     s32 AbkData_SelectChunk(void *, u32);
     s32 AbkData_SelectScene(void *, u32);
     u32 i;
@@ -572,7 +572,7 @@ s32 fn_8001B110(AbkPlayer *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001B1D0(AbkPlayer *arg0, s32 arg1) {
+s32 AbkPlayer_Slot1C(AbkPlayer *arg0, s32 arg1) {
     s32 AbkData_SelectChunk(void *, u32);
     s32 AbkData_SelectScene(void *, u32);
     u32 i;
@@ -596,7 +596,7 @@ s32 fn_8001B1D0(AbkPlayer *arg0, s32 arg1) {
     return result;
 }
 
-s32 fn_8001B290(AbkPlayer *arg0, s32 arg1) {
+s32 AbkPlayer_Slot20(AbkPlayer *arg0, s32 arg1) {
     s32 AbkData_SelectChunk(void *, u32);
     s32 AbkData_SelectScene(void *, u32);
     void fn_8001DA38(void *);
@@ -957,9 +957,9 @@ static f32 fn_80059F90(f32 arg0) {
 
 /* .data 0x803E50A0-0x803E50D8 */
 void *AbkPlayer_vtbl[10] = {
-    0, 0, &AbkPlayer_dtor, &fn_8001AEB4,
-    &fn_8001AF68, &AbkPlayer_StartScene, &fn_8001B110, &fn_8001B1D0,
-    &fn_8001B290, 0
+    0, 0, &AbkPlayer_dtor, &AbkPlayer_Slot0C,
+    &AbkPlayer_Slot10, &AbkPlayer_StartScene, &AbkPlayer_Slot18, &AbkPlayer_Slot1C,
+    &AbkPlayer_Slot20, 0
 };
 void *AbkBase_vtbl[4] = {
     0, 0, &AbkBase_dtor, 0

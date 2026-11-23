@@ -225,7 +225,7 @@ s32 IzRState_IsValid(s32 arg0) {
     return (lbl_8056E020[0] & arg0) != 0;
 }
 
-void IzRState_Upload(void *arg0, s32 arg1, s32 arg2) {
+void fn_8039B314(void *arg0, s32 arg1, s32 arg2) {
 
 }
 
@@ -240,23 +240,23 @@ M2C_UNK IzRState_Flush(void) {
     }
     if (IzRState_IsValid(0x10) == 0) {
         IzRState_SetValid(0x10);
-        IzRState_Upload(sakens_8039B1FC_b6, 0x38, 0x40);
+        fn_8039B314(sakens_8039B1FC_b6, 0x38, 0x40);
     }
     if (IzRState_IsValid(1) == 0) {
         IzRState_SetValid(1);
-        IzRState_Upload(&sakens_8039B1FC_b2, 6, 0x20);
+        fn_8039B314(&sakens_8039B1FC_b2, 6, 0x20);
     }
     if (IzRState_IsValid(2) == 0) {
         IzRState_SetValid(2);
-        IzRState_Upload(sakens_8039B1FC_b3, 6, 0x26);
+        fn_8039B314(sakens_8039B1FC_b3, 6, 0x26);
     }
     if (IzRState_IsValid(4) == 0) {
         IzRState_SetValid(4);
-        IzRState_Upload(&sakens_8039B1FC_b4, 6, 0x2D);
+        fn_8039B314(&sakens_8039B1FC_b4, 6, 0x2D);
     }
     if (IzRState_IsValid(8) == 0) {
         IzRState_SetValid(8);
-        IzRState_Upload(sakens_8039B1FC_b5, 0xC, 0x34);
+        fn_8039B314(sakens_8039B1FC_b5, 0xC, 0x34);
     }
 }
 

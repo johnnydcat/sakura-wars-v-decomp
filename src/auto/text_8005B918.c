@@ -180,7 +180,7 @@ s32 AbkAction5_GetType(void) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 
 void AbkAction5_CalcEnter(AbkAction5 *arg0) {
-void AbkAction5_LoadKey(AbkAction5 *);
+void AbkAction5_RandomizeParams(AbkAction5 *);
 void IzVec_Scale(void *,void *,f32);
 f32 AbkAction_GetTime(void *,u32);
 
@@ -188,7 +188,7 @@ Vec4_80048EF0 sp18,sp8;
 u32 raw;
 f32 t;
 f32 scaled;
-AbkAction5_LoadKey(arg0);
+AbkAction5_RandomizeParams(arg0);
 raw=arg0->f2C->f1C;
 if((((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000)))!=0) {
 t=AbkAction_GetTime(arg0,(((raw >> 24) | ((raw >> 8) & 0xff00)) | ((raw << 24) | ((raw << 8) & 0xff0000))));
@@ -206,7 +206,7 @@ arg0->f0|=0x10000000;
 
 void AbkAction5_CalcUpdate(AbkAction5 *arg0, f32 farg0) {
 f32 AbkAction_GetTime(void *, u32);
-void AbkAction5_LoadKey(AbkAction5 *);
+void AbkAction5_RandomizeParams(AbkAction5 *);
 void IzVec_Scale(void *, void *, f32);
 extern f32 lbl_80571610;
 Vec4_80048EF0 sp18;
@@ -215,7 +215,7 @@ u32 raw;
 f32 t, t2;
 if (arg0->f0 & 1) {
 raw = arg0->f2C->f18;
-if ((s32)(((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3 && 0.0f != farg0) AbkAction5_LoadKey(arg0);
+if ((s32)(((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) == 3 && 0.0f != farg0) AbkAction5_RandomizeParams(arg0);
 arg0->f30 += arg0->f40;
 arg0->f34 += arg0->f44;
 arg0->f38 += arg0->f48;
@@ -272,8 +272,8 @@ void AbkAction5_DrawPost(AbkAction5 *arg0, void *arg1) {
     fn_800230DC(arg0, arg1, type, (void *) &arg0->f30, type2);
 }
 
-void AbkAction5_LoadKey(AbkAction5 *arg0);
-void AbkAction5_LoadKey(AbkAction5 *arg0) {
+void AbkAction5_RandomizeParams(AbkAction5 *arg0);
+void AbkAction5_RandomizeParams(AbkAction5 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
     f32 AbkAction5_RandRange(AbkAction5 *, s32, f32, f32);
     s32 IzFtoU();

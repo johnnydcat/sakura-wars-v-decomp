@@ -88,7 +88,7 @@ typedef const void *Arg801A64EC;
 
 void SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -113,11 +113,11 @@ M2C_UNK SlgUnitStateBase_Phase4Pre();
 void fn_801C02F0(void *,s32);
 
 void SlgUnit_Vibrate(void *,s32);
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 M2C_UNK SlgSound_Play(s32,s32,s32,s32,s32,f32);
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyPendingDeltas(Obj80406E20V *);
 
 M2C_UNK SlgUnit_StopVibration(s32);
 
@@ -201,7 +201,7 @@ typedef struct T_fn_80199718_NULL {
     s32 f48;
 } T_fn_80199718_NULL;
 void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     M2C_UNK fn_801A64EC(void *, s32);
     f32 GnuValue_GetFloat(s32);
     s32 SlgUnit_CreateStatusGauge(void *);
@@ -248,7 +248,7 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
     switch (arg0->f60) {
     case 0:
         arg0->f4C->fA0 += data == NULL ? 0 : data->f200;
-        SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x13, 0, -1);
+        SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x13, 0, -1);
         fn_801C02F0(arg0->f4C, 5);
         if (!(arg0->f48 & 0x21)) {
             offset = arg0->f4C->f70 + GnuValue_GetFloat(fn_801A64EC(arg0->f4C, 4));
@@ -259,15 +259,15 @@ void SlgUnitStateRecover_Phase1Pre(SlgUnitStateRecover *arg0) {
                     SlgUnitStatusGauge_Stop(actor->f464);
                 }
                 actor->f3D8 += offset;
-                SlgUnit_ApplyDamage((Obj80406E20V *)actor);
+                SlgUnit_ApplyPendingDeltas((Obj80406E20V *)actor);
             }
         }
         arg0->f4C->fA4 |= 1;
         fn_801BFED8(arg0->f4C, arg0->f4C->f7E);
         adjustment = -gSlgWork->f50->f250;
  arg0->f4C->f3DC += adjustment;
-        SlgUnit_ApplyDamage((Obj80406E20V *)arg0->f4C);
-        SlgUnit_SaveTurnStartPos(arg0->f4C);
+        SlgUnit_ApplyPendingDeltas((Obj80406E20V *)arg0->f4C);
+        SlgUnit_SavePosition(arg0->f4C);
         ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x23);
         arg0->f6C = 0;
         arg0->f60++;

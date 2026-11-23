@@ -5,7 +5,7 @@
 #include "cls/S80015350.h"
 #include "cls/IzPadClient.h"
 /* structs of this unit (struct conversion, hgen) */
-/* ListNode214: first parameter of fn_80014F44 */
+/* ListNode214: first parameter of GnkPadClient_PostUpdate */
 typedef struct ListNode214 {
     u8 p0[0x4];
     s32 f4;
@@ -140,7 +140,7 @@ s32 GnkEnvIsLastOnly(void);
 
 void GnkFileUpdate(void);
 
-void fn_800106B0(void);
+void GnkAdxUpdate(void);
 
 s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 
@@ -149,7 +149,7 @@ void GnkMainHeapFree(s32 arg0, s32 arg1);
 
 M2C_UNK GnkPadUpdate() {
     M2C_UNK GnkPadClient_PlaybackFrame(void *);
-    void fn_80014F44(ListNode214 *);
+    void GnkPadClient_PostUpdate(ListNode214 *);
     M2C_UNK IzPadServer_Update();
     extern ListNode214 *gGnkPadClientList;
     ListNode214 *p;
@@ -161,7 +161,7 @@ M2C_UNK GnkPadUpdate() {
     }
     IzPadServer_Update();
     for (p = gGnkPadClientList; p != NULL; p = p->next) {
-        fn_80014F44(p);
+        GnkPadClient_PostUpdate(p);
     }
 }
 
@@ -427,8 +427,8 @@ arg0->f1C0=0;
 return 1;
 }
 
-void fn_80014F44(ListNode214 *arg0);
-void fn_80014F44(ListNode214 *arg0) {
+void GnkPadClient_PostUpdate(ListNode214 *arg0);
+void GnkPadClient_PostUpdate(ListNode214 *arg0) {
     void GnkPadClient_RecordFrame();
     if (!(arg0->f4 & 0x40000000)) {
         if ((s32) arg0->f1BC != 0) {

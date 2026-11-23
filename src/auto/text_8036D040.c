@@ -1,7 +1,7 @@
 /* Functions from 0x8036D040 to 0x8036D664, a part of text_80369938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S8036D154: first parameter of HyDrawParticlesCallback */
+/* S8036D154: first parameter of HyDrawPrimType13Callback */
 #define S8036D154_MEMBERS \
     u8 p0[0x8]; \
     void * *f8; \
@@ -78,23 +78,23 @@ typedef struct ChainObj {
     u32 unk40;
 } ChainObj;
 
-void HyDrawParticles(s32 arg0) {
-    s32 HyDrawParticlesImpl(s32, s32, s32);
+void HyDrawPrimType13(s32 arg0) {
+    s32 HyDrawPrimType13Impl(s32, s32, s32);
 
     if (arg0 == 0) {
         return;
     }
-    HyDrawParticlesImpl(arg0, 1, 5);
+    HyDrawPrimType13Impl(arg0, 1, 5);
 }
 
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
-s32 HyDrawParticlesImpl(s32 arg0, s32 arg1, s32 arg2) {
+s32 HyDrawPrimType13Impl(s32 arg0, s32 arg1, s32 arg2) {
 void *HyEnv_AddEntry(s32,s32,s32);
 s32 HyFrameAlloc(s32);
 void fn_803914A0(s32,s32);
-void HyPrimList_End(s32);
-s32 HyDrawParticlesCallback(S8036D154 *,s32);
+void fn_80392908(s32);
+s32 HyDrawPrimType13Callback(S8036D154 *,s32);
 extern S80362BB0 *gHyCurrentEnv;
 S80362BB0 *mgr =gHyCurrentEnv;
 S8039289C *handle;
@@ -104,21 +104,21 @@ if(arg0==0)return 0;
 handle=(S8039289C *)HyFrameAlloc(0x54);if(!handle)return 0;
 HyPrimList_Init((long)handle,0x13,(mode=0,arg1&&(mode=2),mode));
 fn_803914A0((long)handle,arg0);
-HyPrimList_End((long)handle);
+fn_80392908((long)handle);
 mgr->f124=1;
 handle->f48=((s32)mgr->f120);
 handle->f50=0;
 handle->f4C=mgr->f20;
 obj=HyEnv_AddEntry((long)mgr,7,2);if((s32)obj==0)return 0;
-obj->f8->f4=HyDrawParticlesCallback;
+obj->f8->f4=HyDrawPrimType13Callback;
 obj->f8->f0=(long)handle;
 return 1;}
 #pragma pop
-s32 HyDrawParticlesCallback(S8036D154 *arg0, s32 arg1);
+s32 HyDrawPrimType13Callback(S8036D154 *arg0, s32 arg1);
 
-s32 HyDrawParticlesCallback(S8036D154 *arg0, s32 arg1) {
+s32 HyDrawPrimType13Callback(S8036D154 *arg0, s32 arg1) {
     M2C_UNK HyEnv_ApplyPrimAttr(s32, s32);
-    M2C_UNK HyEnv_LoadModelMatrix(s32, s32, s32);
+    M2C_UNK HyEnv_LoadLightSet(s32, s32, s32);
     M2C_UNK HyTexUnit_Load(s32, s32);
     M2C_UNK HyPrimList_Draw(void *, s32);
     S8039290C *temp_r31;
@@ -126,7 +126,7 @@ s32 HyDrawParticlesCallback(S8036D154 *arg0, s32 arg1) {
     temp_r31 = *arg0->f8;
     HyEnv_ApplyPrimAttr(arg1, temp_r31->f48);
     if (temp_r31->f50 != 0) {
-        HyEnv_LoadModelMatrix(arg1, temp_r31->f50, 0x3FF);
+        HyEnv_LoadLightSet(arg1, temp_r31->f50, 0x3FF);
     }
     if (temp_r31->f4C != 0) {
         HyTexUnit_Load(temp_r31->f4C, 1);
@@ -135,7 +135,7 @@ s32 HyDrawParticlesCallback(S8036D154 *arg0, s32 arg1) {
     return 1;
 }
 
-void HyDrawAxes_GetColors(u32 *arg0, const u32 *arg1) {
+void HyDrawAxisCircles_GetColors(u32 *arg0, const u32 *arg1) {
     if (arg1 == NULL) {
         arg0[0] = 0xFF3333FF;
         arg0[1] = 0xFF33FF33;
@@ -251,11 +251,11 @@ void HyDrawArrowDir(s32 arg0, s32 arg1, s32 arg2, f32 farg0) {
     HyDrawArrow(arg0, (S8036D230 *)&sp8, arg2);
 }
 
-s32 HyDrawAxes(void *arg0, void *arg1, s32 arg2, void *arg3) {
+s32 HyDrawAxisCircles(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 HyEnv_PushMatrix(void *);
     void HyEnv_PopMatrix(void *);
     void HyEnv_CommitAttr(void *);
-    s32 HyDrawCircle(const f32 *, s32, s32);
+    s32 HyDrawEllipse_CurColor(const f32 *, s32, s32);
     void IzMtx_CopyTranslate(s32, s32, void *);
     void IzMtx_CopyRotZYX(s32, s32, s32, s32, s32);
     extern S80362BB0 *gHyCurrentEnv;
@@ -268,7 +268,7 @@ s32 HyDrawAxes(void *arg0, void *arg1, s32 arg2, void *arg3) {
     s32 i;
     ctx = (void *)gHyCurrentEnv;
     saved = ctx->f120->f20;
-    HyDrawAxes_GetColors(colors, (u32 *)arg2);
+    HyDrawAxisCircles_GetColors(colors, (u32 *)arg2);
     cp = colors;
     rp = results;
     for (i = 0; i < 3; i++, cp++, rp++) {
@@ -283,7 +283,7 @@ s32 HyDrawAxes(void *arg0, void *arg1, s32 arg2, void *arg3) {
         value=*cp;
         HyEnv_CommitAttr(ctx);
         ctx->f120->f20=value;
-        *rp=HyDrawCircle((const f32 *)arg1,0x10,(s32)arg3);
+        *rp=HyDrawEllipse_CurColor((const f32 *)arg1,0x10,(s32)arg3);
         HyEnv_PopMatrix(ctx);
     }
     HyEnv_CommitAttr(ctx);
@@ -292,12 +292,12 @@ s32 HyDrawAxes(void *arg0, void *arg1, s32 arg2, void *arg3) {
     return 0;
 }
 
-void HyDrawAxesDefault(void *arg0, void *arg1, void *arg2) {
-    M2C_UNK HyDrawAxes(void *, void *, s32, void *);
-    HyDrawAxes(arg0, arg1, 0, arg2);
+void HyDrawAxisCirclesDefault(void *arg0, void *arg1, void *arg2) {
+    M2C_UNK HyDrawAxisCircles(void *, void *, s32, void *);
+    HyDrawAxisCircles(arg0, arg1, 0, arg2);
 }
 
-s32 HyDrawCircle(const f32 *arg0, s32 arg1, s32 arg2);
+s32 HyDrawEllipse_CurColor(const f32 *arg0, s32 arg1, s32 arg2);
 
 u8 HyTexCapture_vtbl[];
 

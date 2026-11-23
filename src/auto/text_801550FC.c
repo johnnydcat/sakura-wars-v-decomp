@@ -1,27 +1,27 @@
 /* Functions from 0x801550FC to 0x801558B4, a part of text_80153758.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/GameGlobals.h"
-#include "cls/SlgArmsInfoBeam.h"
+#include "cls/Obj804023C0.h"
 #include "cls/SlgUnit.h"
 /* structs of this unit (struct conversion, hgen) */
-/* S801551D4_temp_r31: pointer type inferred from use (tinf): SlgArmsInfoBeam_Phase3Pre:temp_r31 */
+/* S801551D4_temp_r31: pointer type inferred from use (tinf): fn_801551D4:temp_r31 */
 #define S801551D4_temp_r31_MEMBERS \
     u8 p0[0x120]; \
     struct S801551D4_temp_r4 *f120;
 typedef struct S801551D4_temp_r31 { S801551D4_temp_r31_MEMBERS } S801551D4_temp_r31;
-/* S801551D4_temp_r4: pointer type inferred from use (tinf): SlgArmsInfoBeam_Phase3Pre:temp_r4 */
+/* S801551D4_temp_r4: pointer type inferred from use (tinf): fn_801551D4:temp_r4 */
 #define S801551D4_temp_r4_MEMBERS \
     u8 p0[0x42]; \
     u16 f42;
 typedef struct S801551D4_temp_r4 { S801551D4_temp_r4_MEMBERS } S801551D4_temp_r4;
-/* S801552D0_context: pointer type inferred from use (tinf): SlgArmsInfoBeam_Draw:context */
+/* S801552D0_context: pointer type inferred from use (tinf): fn_801552D0:context */
 #define S801552D0_context_MEMBERS \
     u8 p0[0x14]; \
     f32 f14; \
     u8 p18[0x108]; \
     struct S801551D4_temp_r4 *f120;
 typedef struct S801552D0_context { S801552D0_context_MEMBERS } S801552D0_context;
-/* S801552D0_info: pointer type inferred from use (tinf): SlgArmsInfoBeam_Draw:info */
+/* S801552D0_info: pointer type inferred from use (tinf): fn_801552D0:info */
 #define S801552D0_info_MEMBERS \
     u8 p0[0x48]; \
     f32 f48; \
@@ -49,15 +49,15 @@ struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
 
 typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
-void *SlgArmsInfoBeam_ctor(SlgArmsInfoBeam *arg0, s32 arg1, s32 arg2) {
+void *fn_801550FC(Obj804023C0 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2();
     M2C_UNK SlgMsgNode_ctor(s32, s32);
-    extern void *SlgArmsInfoBeam_vtbl[];
+    extern void *lbl_804023C0[];
 
     GnkTask_ctor2();
     SlgMsgNode_ctor((s32)&arg0->f34_node, arg2);
-    arg0->f10 = ((M2C_UNK *)SlgArmsInfoBeam_vtbl);
-    arg0->f34 = ((M2C_UNK *)SlgArmsInfoBeam_vtbl) + 14;
+    arg0->f10 = ((M2C_UNK *)lbl_804023C0);
+    arg0->f34 = ((M2C_UNK *)lbl_804023C0) + 14;
     arg0->actor = 0;
     arg0->f4C = 0;
     arg0->phase = 0.0f;
@@ -65,12 +65,12 @@ void *SlgArmsInfoBeam_ctor(SlgArmsInfoBeam *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void SlgArmsInfoBeam_Kill(SlgArmsInfoBeam *arg0) {
+void fn_80155170(Obj804023C0 *arg0) {
     arg0->f18 = (s32) (arg0->f18 | 0x80000000);
 }
 
-void SlgArmsInfoBeam_Phase2Pre(SlgArmsInfoBeam *arg0) {
-    void SlgArmsInfoBeam_Update(SlgArmsInfoBeam *);
+void fn_80155180(Obj804023C0 *arg0) {
+    void fn_801552CC(Obj804023C0 *);
     s32 fn_801C113C(SlgUnit *);
     SlgUnit *temp;
     s32 flag;
@@ -79,7 +79,7 @@ void SlgArmsInfoBeam_Phase2Pre(SlgArmsInfoBeam *arg0) {
     if (temp != 0) {
         flag = (fn_801C113C(temp) - 1) == 0;
         if (flag) {
-            SlgArmsInfoBeam_Update(arg0);
+            fn_801552CC(arg0);
         }
     }
 }
@@ -88,11 +88,11 @@ typedef struct V_fn_801552D0_lbl_805709A0 {
     u8 p0[0x28];
     void * f28;
 } V_fn_801552D0_lbl_805709A0;
-void SlgArmsInfoBeam_Phase3Pre(SlgArmsInfoBeam *arg0) {
+void fn_801551D4(Obj804023C0 *arg0) {
     extern V_fn_801552D0_lbl_805709A0 *gHyCurrentEnv;
     M2C_UNK HyEnv_CommitAttr();
     s32 fn_801C113C(SlgUnit *);
-    void SlgArmsInfoBeam_Draw(SlgArmsInfoBeam *);
+    void fn_801552D0(Obj804023C0 *);
     S801551D4_temp_r31 *temp_r31;
     S801551D4_temp_r4 *temp_r4;
     u64 temp_r30;
@@ -106,7 +106,7 @@ void SlgArmsInfoBeam_Phase3Pre(SlgArmsInfoBeam *arg0) {
         temp_r31->f120->f42 = 0x1B58;
         flag = (fn_801C113C(arg0->actor) - 1) == 0;
         if (flag != 0) {
-            SlgArmsInfoBeam_Draw(arg0);
+            fn_801552D0(arg0);
         }
         temp_r31 = (void *) gHyCurrentEnv;
         HyEnv_CommitAttr(temp_r31);
@@ -114,8 +114,8 @@ void SlgArmsInfoBeam_Phase3Pre(SlgArmsInfoBeam *arg0) {
     }
 }
 
-void SlgArmsInfoBeam_Phase4Pre(SlgArmsInfoBeam *arg0) {
-    void SlgArmsInfoBeam_Scroll(SlgArmsInfoBeam *);
+void fn_80155278(Obj804023C0 *arg0) {
+    void fn_80155788(Obj804023C0 *);
     s32 fn_801C113C(SlgUnit *);
     SlgUnit *temp;
     s32 flag;
@@ -124,23 +124,23 @@ void SlgArmsInfoBeam_Phase4Pre(SlgArmsInfoBeam *arg0) {
     if (temp != 0) {
         flag = (fn_801C113C(temp) - 1) == 0;
         if (flag) {
-            SlgArmsInfoBeam_Scroll(arg0);
+            fn_80155788(arg0);
         }
     }
 }
 
-void SlgArmsInfoBeam_Update(SlgArmsInfoBeam *arg0);
-void SlgArmsInfoBeam_Update(SlgArmsInfoBeam *arg0) {
+void fn_801552CC(Obj804023C0 *arg0);
+void fn_801552CC(Obj804023C0 *arg0) {
 
 }
 
-void SlgArmsInfoBeam_Draw(SlgArmsInfoBeam *arg0);
+void fn_801552D0(Obj804023C0 *arg0);
 typedef struct V_fn_801552D0_context_lbl_8056FF68__f8_0x17C {
     u8 p0[0x140];
     void * f140;
 } V_fn_801552D0_context_lbl_8056FF68__f8_0x17C;
-void SlgArmsInfoBeam_Draw(SlgArmsInfoBeam *arg0) {
- void *SlgUnit_GetTeamData(void *);
+void fn_801552D0(Obj804023C0 *arg0) {
+ void *SlgUnit_GetFieldData(void *);
  s32 fn_801699B4(void *);
  f32 GnuValue_GetFloat(void *);
  void SlgUnit_UpdateTransform(void *);
@@ -171,7 +171,7 @@ void SlgArmsInfoBeam_Draw(SlgArmsInfoBeam *arg0) {
  s32 i;
  f32 size,length,step,spacing,phase,depth,t,dt,screen,nearPlane,half,scale;
  if(!arg0->f4C) return;
- info=SlgUnit_GetTeamData(arg0->actor);
+ info=SlgUnit_GetFieldData(arg0->actor);
  actor=arg0->actor;
  data=actor->f238_p;
  flags=data->f40;
@@ -239,8 +239,8 @@ void SlgArmsInfoBeam_Draw(SlgArmsInfoBeam *arg0) {
  GnkEnvPop();
 }
 
-void SlgArmsInfoBeam_Scroll(SlgArmsInfoBeam *arg0);
-void SlgArmsInfoBeam_Scroll(SlgArmsInfoBeam *arg0) {
+void fn_80155788(Obj804023C0 *arg0);
+void fn_80155788(Obj804023C0 *arg0) {
     SlgUnit *actor = arg0->actor;
     extern T_lbl_8056FFC8 *gSlgRoot;
     
@@ -266,7 +266,7 @@ void SlgArmsInfoBeam_Scroll(SlgArmsInfoBeam *arg0) {
     }
 }
 
-SlgArmsInfoBeam *SlgArmsInfoBeam_dtor(SlgArmsInfoBeam *arg0, s32 arg1) {
+Obj804023C0 *fn_80155844(Obj804023C0 *arg0, s32 arg1) {
     M2C_UNK SlgMsgNode_dtor(void *, s32);
     M2C_UNK GnkTask_dtor(void *, s32);
     M2C_UNK GnkTask_Delete(void *);
@@ -281,9 +281,9 @@ SlgArmsInfoBeam *SlgArmsInfoBeam_dtor(SlgArmsInfoBeam *arg0, s32 arg1) {
     return arg0;
 }
 
-void SlgArmsInfoBeam_dtor_thunk(s32 arg0, s32 arg1) {
-    SlgArmsInfoBeam *SlgArmsInfoBeam_dtor(SlgArmsInfoBeam *, s32);
-    SlgArmsInfoBeam_dtor((SlgArmsInfoBeam *)(arg0 - 0x34), arg1);
+void fn_801558AC(s32 arg0, s32 arg1) {
+    Obj804023C0 *fn_80155844(Obj804023C0 *, s32);
+    fn_80155844((Obj804023C0 *)(arg0 - 0x34), arg1);
 }
 
 /* data (moved from auto_data/data_80402370.c) */
@@ -296,10 +296,10 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void SlgMsgNode_BroadcastMessage();
 extern void SlgMsgNode_OnMessage();
-void *SlgArmsInfoBeam_vtbl[20] = {
-    0, 0, &SlgArmsInfoBeam_dtor, &IzTask_Phase1Pre,
-    &IzTask_Phase1Post, &SlgArmsInfoBeam_Phase2Pre, &IzTask_Phase2Post, &SlgArmsInfoBeam_Phase3Pre,
-    &IzTask_Phase3Post, &SlgArmsInfoBeam_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
-    &IzTask_Slot30, &SlgArmsInfoBeam_Kill, 0, 0,
-    &SlgArmsInfoBeam_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
+void *lbl_804023C0[20] = {
+    0, 0, &fn_80155844, &IzTask_Phase1Pre,
+    &IzTask_Phase1Post, &fn_80155180, &IzTask_Phase2Post, &fn_801551D4,
+    &IzTask_Phase3Post, &fn_80155278, &IzTask_Phase4Post, &IzTask_CanDelete,
+    &IzTask_Slot30, &fn_80155170, 0, 0,
+    &fn_801558AC, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, 0
 };

@@ -155,10 +155,10 @@ s32 AbkAction25_GetType(void) {
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void AbkAction25_CalcEnter(AbkAction25 *arg0) {
-void AbkAction25_LoadKey(AbkAction25 *); f32 AbkAction_GetTime(void *,u32); s32 IzFtoI(f32);
+void AbkAction25_RandomizeParams(AbkAction25 *); f32 AbkAction_GetTime(void *,u32); s32 IzFtoI(f32);
  
 f32 t; f32 s; s32 y; s32 z; u32 raw;
-AbkAction25_LoadKey(arg0);
+AbkAction25_RandomizeParams(arg0);
 raw=arg0->f2C->f1C;
 if ((((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))) != 0) {
 t=AbkAction_GetTime(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
@@ -176,7 +176,7 @@ arg0->f0|=0x10000000;
 
 void AbkAction25_CalcUpdate(AbkAction25 *arg0, f32 farg0) {
 f32 AbkAction_GetTime(void *, u32);
-void AbkAction25_LoadKey(AbkAction25 *);
+void AbkAction25_RandomizeParams(AbkAction25 *);
 s32 IzFtoI(f32);
 void IzVec_Scale(void *, void *, f32);
 
@@ -187,7 +187,7 @@ u32 raw;
 f32 t,t2;
 if (arg0->f0&1) {
 raw=arg0->f2C->f18;
-if ((s32)((((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==3 && 0.0f!=farg0) AbkAction25_LoadKey(arg0);
+if ((s32)((((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)))==3 && 0.0f!=farg0) AbkAction25_RandomizeParams(arg0);
 z=arg0->f38+IzFtoI(182.04445f*(v=arg0->f48));
 y=arg0->f34+IzFtoI(182.04445f*(v=arg0->f44));
 arg0->f30+=IzFtoI(182.04445f*(v=arg0->f40));
@@ -224,8 +224,8 @@ void AbkAction25_CalcPost(AbkAction25 *arg0, s32 arg1) {
     }
 }
 
-void AbkAction25_LoadKey(AbkAction25 *arg0);
-void AbkAction25_LoadKey(AbkAction25 *arg0) {
+void AbkAction25_RandomizeParams(AbkAction25 *arg0);
+void AbkAction25_RandomizeParams(AbkAction25 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
     f32 AbkAction25_RandRange(AbkAction25 *, s32, f32, f32);
     s32 IzFtoU();

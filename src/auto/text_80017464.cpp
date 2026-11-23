@@ -116,7 +116,7 @@ M2C_UNK GnkSystemMonitor_ctor(GnkSystemMonitor *arg0, s32 arg1) {
     M2C_UNK GnkTask_ctor2(GnkTask *);
     M2C_UNK HyDebugViewer_Create();
     M2C_UNK HyDebugViewer_SetEnable(s32);
-    M2C_UNK HyDebugViewer_SetPage(s32);
+    M2C_UNK HyDebugViewer_SetTextSize(s32);
     M2C_UNK HyDebugViewer_SetTextColor(s32);
     M2C_UNK HyDebugViewer_SetBgColor(void *);
     
@@ -139,7 +139,7 @@ M2C_UNK GnkSystemMonitor_ctor(GnkSystemMonitor *arg0, s32 arg1) {
     arg0->f48 = var_r3;
     HyDebugViewer_Create();
     HyDebugViewer_SetEnable(1);
-    HyDebugViewer_SetPage(0xC);
+    HyDebugViewer_SetTextSize(0xC);
     HyDebugViewer_SetTextColor(-1);
     HyDebugViewer_SetBgColor((void *)0x80202020);
     arg0->f0 = 0x4D534E47;

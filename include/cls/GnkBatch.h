@@ -37,7 +37,7 @@
     s32 f78; \
     s32 f7C;
 typedef struct GnkBatch { Obj803DF4D0_MEMBERS } GnkBatch;
-/* GnkBatchDecrypt: vtable GnkBatchDecrypt_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatchDecrypt_Create; alloc size 0x30; base GnkBatch */
+/* GnkBatchDecrypt: vtable GnkBatchDecrypt_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatchDecrypt_ctor; alloc size 0x30; base GnkBatch */
 #define Obj803DFAF0_MEMBERS \
     /* GnkBatch (cls) members, with a union as this class uses them */ \
     s32 f0; \
@@ -73,7 +73,7 @@ typedef struct GnkBatch { Obj803DF4D0_MEMBERS } GnkBatch;
     s32 f78; \
     s32 f7C;
 typedef struct GnkBatchDecrypt { Obj803DFAF0_MEMBERS } GnkBatchDecrypt;
-/* GnkBatchEncrypt: vtable GnkBatchEncrypt_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatchEncrypt_Create; alloc size 0x30; base GnkBatch */
+/* GnkBatchEncrypt: vtable GnkBatchEncrypt_vtbl (auto/text_8000B5C4.c); ctor/dtor GnkBatchEncrypt_ctor; alloc size 0x30; base GnkBatch */
 #define Obj803DFB00_MEMBERS \
     /* GnkBatch (cls) members, with a union as this class uses them */ \
     s32 f0; \

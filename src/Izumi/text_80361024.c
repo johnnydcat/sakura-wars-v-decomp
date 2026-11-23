@@ -9,7 +9,7 @@ typedef struct ItemChunk {
     s32 count;
     s32 items[30];
 } ItemChunk;
-/* S80361698: first parameter of HyEnv_DrawFxModelCallback; merged: S80361814, S803619AC */
+/* S80361698: first parameter of fn_80361698; merged: S80361814, S803619AC */
 /* S80361698_fC: what S80361698::fC points to (its matrix at 0x30 is loaded by IzRender_SetModelMtx) */
 typedef struct S80361698_fC { u8 p0[0x30]; f32 f30[3][4]; } S80361698_fC;
 #define S80361698_MEMBERS \
@@ -56,7 +56,7 @@ typedef struct S80362998 { S80362998_MEMBERS } S80362998;
     s32 f130;
 typedef struct S80362CB8 { S80362CB8_MEMBERS } S80362CB8;
 /* S80362D40: first parameter of HyEnv_ApplyPrimAttr */
-/* S80362DC8: first parameter of HyEnv_LoadModelMatrix */
+/* S80362DC8: first parameter of HyEnv_LoadLightSet */
 #define S80362DC8_MEMBERS \
     u8 p0[0x24]; \
     s32 f24; \
@@ -101,7 +101,7 @@ typedef struct S80363674 {
     u8 p1A0[0x10];
     s32 f1B0;
 } S80363674;
-/* S80363A2C: first parameter of HyEnv_ClearDepthCallback; merged: S80363CF0 */
+/* S80363A2C: first parameter of HyEnv_Clear2Callback; merged: S80363CF0 */
 #define S80363A2C_MEMBERS \
     u8 p0[0x8]; \
     s32 *f8;
@@ -504,7 +504,7 @@ void HyCamera_GetViewMatrix(void *arg0, s32 arg1);
 
 s32 HyCamera_GetViewMatrixPtr(s32 arg0);
 
-void HyEnv_LoadTexture(s32 arg0, s32 arg1);
+void fn_8036101C(s32 arg0, s32 arg1);
 
 #pragma push
 #pragma dont_inline on
@@ -518,7 +518,7 @@ void HyEnv_PrepareModelDraw(T_fn_803610E8_c *arg0, void *arg1) {
     IzRender_SetModelMtx(arg1);
     if (gHyEnvCurTexture != NULL) {
         if (gHyEnvCurTextureIndex < 0) {
-            HyEnv_LoadTexture((s32) gHyEnvCurTexture, (s32)arg0->f40);
+            fn_8036101C((s32) gHyEnvCurTexture, (s32)arg0->f40);
             return;
         }
         HyTexUnit_Load(gHyEnvCurTexture->f44[gHyEnvCurTextureIndex], 1);
@@ -585,7 +585,7 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
     M2C_UNK IzRender_SetTexSlot(s32, s32);
     M2C_UNK HyTexUnit_Load(s32, s32);
     s32 HyEnv_ApplyModelAttr(S80362CB8 *, void *);
-    s32 HyEnv_LoadModelMatrix(S80362DC8 *, s32, s32);
+    s32 HyEnv_LoadLightSet(S80362DC8 *, s32, s32);
     extern T_lbl_80570998 *gHyEnvCurTexture;
     extern s32 gHyEnvCurTextureIndex;
     T_fn_803610E8_c *c;
@@ -611,7 +611,7 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
             if (p->f4->f48 != 0) {
                 IzModelLod_Update((s32)p->f4->f40, self->fC->f5C);
             }
-            HyEnv_LoadModelMatrix(context, p->f8C, p->f0);
+            HyEnv_LoadLightSet(context, p->f8C, p->f0);
             fn_8039D2CC(0, p->f30, p->f38);
             fn_8039D2CC(1, p->f34, p->f3C);
             fn_8039D354(p->f90);
@@ -772,12 +772,12 @@ s32 HyEnv_DrawModelCallback(V_fn_803610E8_s32_arg0 *arg0,S80362DC8 *arg1) {
     return 1;
 }
 
-s32 HyEnv_DrawFxModelCallback(S80361698 *arg0) {
- M2C_UNK fn_80399ECC(s32);
- M2C_UNK fn_80399F04(s32,s32,s32);
- M2C_UNK fn_80399F5C(s32,s32,f32);
- M2C_UNK fn_80399FB4(s32,s32,s32,f32,f32,f32);
- M2C_UNK fn_8039A03C(s32,s32);
+s32 fn_80361698(S80361698 *arg0) {
+ M2C_UNK IzScreenFx_DrawStatic(s32);
+ M2C_UNK IzScreenFx_DrawStaticMtx(s32,s32,s32);
+ M2C_UNK IzScreenFx_DrawMotion(s32,s32,f32);
+ M2C_UNK IzScreenFx_DrawMotionBlend(s32,s32,s32,f32,f32,f32);
+ M2C_UNK IzScreenFx_DrawPose(s32,s32);
  M2C_UNK fn_8039B944(s32,s32);
  M2C_UNK IzRender_SetModelMtx(void*);
  f32 x,y,z;
@@ -795,40 +795,40 @@ s32 HyEnv_DrawFxModelCallback(S80361698 *arg0) {
  if(b==0) {
  c1=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
- fn_80399ECC((s32)c1->f40);
+ IzScreenFx_DrawStatic((s32)c1->f40);
  } else {
  d=p->f9C;c2=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
- fn_80399F04((s32)c2->f40,b,d);
+ IzScreenFx_DrawStaticMtx((s32)c2->f40,b,d);
  }
  } else {
  b2=p->f24;
  if(b2==0) {
  x=p->f10;c3=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
- fn_80399F5C((s32)c3->f40,(s32)a2->f3C,x);
+ IzScreenFx_DrawMotion((s32)c3->f40,(s32)a2->f3C,x);
  } else {
  z=p->f2C;y=p->f10;x=p->f28;
  c4=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
- fn_80399FB4((s32)c4->f40,(s32)b2->f3C,(s32)a2->f3C,x,y,z);
+ IzScreenFx_DrawMotionBlend((s32)c4->f40,(s32)b2->f3C,(s32)a2->f3C,x,y,z);
  }
  }
  } else {
  c5=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
- fn_8039A03C((s32)c5->f40,a);
+ IzScreenFx_DrawPose((s32)c5->f40,a);
  }
  return 1;
 }
 
-s32 HyEnv_DrawFxModelCallbackDir(S80361698 *arg0) {
+s32 fn_80361814(S80361698 *arg0) {
  M2C_UNK fn_80399D0C(void*);
- M2C_UNK fn_80399ECC(s32);
- M2C_UNK fn_80399F04(s32,s32,s32);
- M2C_UNK fn_80399F5C(s32,s32,f32);
- M2C_UNK fn_80399FB4(s32,s32,s32,f32,f32,f32);
- M2C_UNK fn_8039A03C(s32,s32);
+ M2C_UNK IzScreenFx_DrawStatic(s32);
+ M2C_UNK IzScreenFx_DrawStaticMtx(s32,s32,s32);
+ M2C_UNK IzScreenFx_DrawMotion(s32,s32,f32);
+ M2C_UNK IzScreenFx_DrawMotionBlend(s32,s32,s32,f32,f32,f32);
+ M2C_UNK IzScreenFx_DrawPose(s32,s32);
  M2C_UNK fn_8039B944(s32,s32);
  M2C_UNK IzRender_SetModelMtx(void*);
  f32 x,y,z;
@@ -849,12 +849,12 @@ s32 HyEnv_DrawFxModelCallbackDir(S80361698 *arg0) {
  c1=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
  fn_80399D0C(q);
- fn_80399ECC((s32)c1->f40);
+ IzScreenFx_DrawStatic((s32)c1->f40);
  } else {
  d=p->f9C;c2=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
  fn_80399D0C(q);
- fn_80399F04((s32)c2->f40,b,d);
+ IzScreenFx_DrawStaticMtx((s32)c2->f40,b,d);
  }
  } else {
  b2=p->f24;
@@ -862,20 +862,20 @@ s32 HyEnv_DrawFxModelCallbackDir(S80361698 *arg0) {
  x=p->f10;c3=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
  fn_80399D0C(q);
- fn_80399F5C((s32)c3->f40,(s32)a2->f3C,x);
+ IzScreenFx_DrawMotion((s32)c3->f40,(s32)a2->f3C,x);
  } else {
  z=p->f2C;y=p->f10;x=p->f28;
  c4=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
  fn_80399D0C(q);
- fn_80399FB4((s32)c4->f40,(s32)b2->f3C,(s32)a2->f3C,x,y,z);
+ IzScreenFx_DrawMotionBlend((s32)c4->f40,(s32)b2->f3C,(s32)a2->f3C,x,y,z);
  }
  }
  } else {
  c5=p->f4;
  IzRender_SetModelMtx(arg0->fC->f30);
  fn_80399D0C(q);
- fn_8039A03C((s32)c5->f40,a);
+ IzScreenFx_DrawPose((s32)c5->f40,a);
  }
  return 1;
 }
@@ -889,7 +889,7 @@ s32 HyEnv_DrawModelCallback2(S80361698 *arg0,S80362DC8 *arg1) {
  M2C_UNK fn_8039B944(s32,s32);
  M2C_UNK IzRender_SetModelMtx(void*);
  s32 HyEnv_ApplyModelAttr(S80362CB8 *,void*);
- s32 HyEnv_LoadModelMatrix(S80362DC8 *,s32,s32);
+ s32 HyEnv_LoadLightSet(S80362DC8 *,s32,s32);
  f32 x,y,z;
  Node3C_80361024 *a2; T_fn_803610E8_c *c2;
  s32 d; T_fn_803610E8_c *c1,*c3,*c4,*c5;
@@ -898,7 +898,7 @@ s32 HyEnv_DrawModelCallback2(S80361698 *arg0,S80362DC8 *arg1) {
  p=*arg0->f8;
  fn_8039B944(p->fA4,p->fA8);
  HyEnv_ApplyModelAttr((void*)arg1,p->f88);
- HyEnv_LoadModelMatrix(arg1,p->f8C,p->f0);
+ HyEnv_LoadLightSet(arg1,p->f8C,p->f0);
  if(p->fA0==0) {
  a=p->f94;
  if(a==0) {
@@ -940,7 +940,7 @@ s32 HyEnv_DrawModelCallback2(S80361698 *arg0,S80362DC8 *arg1) {
 
 s32 HyEnv_PrimCallback(S80361B54 *arg0,S80362DC8 *arg1) {
     M2C_UNK HyEnv_ApplyPrimAttr();
-    M2C_UNK HyEnv_LoadModelMatrix(S80362DC8 *, s32, s32);
+    M2C_UNK HyEnv_LoadLightSet(S80362DC8 *, s32, s32);
     M2C_UNK HyTexUnit_Load(s32, s32);
     M2C_UNK HyPrimList_Draw(void *, s32);
     S8039290C *temp_r31;
@@ -948,7 +948,7 @@ s32 HyEnv_PrimCallback(S80361B54 *arg0,S80362DC8 *arg1) {
     temp_r31 = *arg0->f8;
     HyEnv_ApplyPrimAttr(arg1, temp_r31->f48);
     if (temp_r31->f50 != 0) {
-        HyEnv_LoadModelMatrix(arg1, temp_r31->f50, 0x3FF);
+        HyEnv_LoadLightSet(arg1, temp_r31->f50, 0x3FF);
     }
     if (temp_r31->f4C != 0) {
         HyTexUnit_Load(temp_r31->f4C, 1);
@@ -964,7 +964,7 @@ s32 HyEnv_AddEntry(Obj80362 *,s32,s32);
 s32 HyFrameAlloc(s32);
 void HyPrimList_Init(s32,s32,s32);
 void HyPrimList_AddFlatVerts(s32,s32,s32,s32,s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 extern s32 gHyCurrentEnv;
 T_lbl_805709A0 *ctx =(T_lbl_805709A0 *)gHyCurrentEnv;
 s32 flags; T_fn_80361BE4_task *task; S8039289C *obj;
@@ -973,7 +973,7 @@ obj=(S8039289C *)(HyFrameAlloc(0x64));
 if (!obj) return 0;
 HyPrimList_Init((s32)obj,6,(flags=0,arg3 && (flags=2),flags));
 HyPrimList_AddFlatVerts((s32)obj,arg0,arg1,arg2,ctx->f120->f20);
-HyPrimList_End((s32)obj);
+fn_80392908((s32)obj);
 ctx->f124=1;
 obj->f48=((s32)ctx->f120);
 obj->f50=0;
@@ -997,7 +997,7 @@ s32 HyEnv_AddEntry(Obj80362 *,s32,s32);
 s32 HyFrameAlloc(s32);
 void HyPrimList_Init(s32,s32,s32);
 void HyPrimList_AddColorVerts(s32,s32,s32,s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 
 extern s32 gHyCurrentEnv;
 T_lbl_805709A0 *ctx = (T_lbl_805709A0 *)gHyCurrentEnv;
@@ -1009,7 +1009,7 @@ obj = (S8039289C *)(HyFrameAlloc(0x64));
 if (!obj) return 0;
 HyPrimList_Init((s32)obj,6,(flags=0,arg3 && (flags=2),flags));
 HyPrimList_AddColorVerts((s32)obj,arg0,arg1,arg2);
-HyPrimList_End((s32)obj);
+fn_80392908((s32)obj);
 ctx->f124=1;
 obj->f48=((s32)ctx->f120);
 obj->f50=0;
@@ -1030,7 +1030,7 @@ s32 HyEnv_AddEntry(Obj80362 *,s32,s32);
 s32 HyFrameAlloc(s32);
 void HyPrimList_Init(s32,s32,s32);
 void HyPrimList_AddFlatVerts(s32,s32,s32,s32,s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 extern s32 gHyCurrentEnv;
 T_lbl_805709A0 *ctx =(T_lbl_805709A0 *)gHyCurrentEnv;
 s32 flags; T_fn_80361BE4_task *task; S8039289C *obj;
@@ -1039,7 +1039,7 @@ obj=(S8039289C *)(HyFrameAlloc(0x64));
 if (!obj) return 0;
 HyPrimList_Init((s32)obj,0xE,(flags=0,arg3 && (flags=2),flags));
 HyPrimList_AddFlatVerts((s32)obj,arg0,arg1,arg2,ctx->f120->f20);
-HyPrimList_End((s32)obj);
+fn_80392908((s32)obj);
 ctx->f124=1;
 obj->f48=((s32)ctx->f120);
 obj->f50=0;
@@ -1060,7 +1060,7 @@ s32 HyEnv_AddEntry(Obj80362 *,s32,s32);
 s32 HyFrameAlloc(s32);
 void HyPrimList_Init(s32,s32,s32);
 void HyPrimList_AddColorVerts(s32,s32,s32,s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 
 extern s32 gHyCurrentEnv;
 T_lbl_805709A0 *ctx = (T_lbl_805709A0 *)gHyCurrentEnv;
@@ -1074,7 +1074,7 @@ obj = (S8039289C *)(HyFrameAlloc(0x64));
 if (!obj) return 0;
 HyPrimList_Init((s32)obj,2,(flags=0,arg3 && (flags=2),flags));
 HyPrimList_AddColorVerts((s32)obj,arg0,arg1,arg2);
-HyPrimList_End((s32)obj);
+fn_80392908((s32)obj);
 ctx->f124=1;
 obj->f48=((s32)ctx->f120);
 obj->f50=0;
@@ -1095,7 +1095,7 @@ s32 HyEnv_AddEntry(Obj80362 *,s32,s32);
 s32 HyFrameAlloc(s32);
 void HyPrimList_Init(s32,s32,s32);
 void HyPrimList_AddTexVerts(s32,s32,s32,s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 extern s32 gHyCurrentEnv;
 T_lbl_805709A0 *ctx =(T_lbl_805709A0 *)gHyCurrentEnv;
 S8039289C *obj;
@@ -1108,7 +1108,7 @@ obj=(S8039289C *)(HyFrameAlloc(0x64));
 if(!obj)return 0;
 HyPrimList_Init((s32)obj,1,(flags=0,arg3 && (flags=2),flags));
 HyPrimList_AddTexVerts((s32)obj,arg0,arg1,arg2);
-HyPrimList_End((s32)obj);
+fn_80392908((s32)obj);
 ctx->f124=1;
 obj->f48=((s32)ctx->f120);
 obj->f50=0;
@@ -1124,12 +1124,12 @@ node->f8->f0=(s32)obj;
 return 1;
 }
 
-s32 HyDrawColorPolysImpl(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 HyDrawColorStripProjImpl(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 HyEnv_AddEntry(Obj80362 *,s32,s32);
 s32 HyFrameAlloc(s32);
 void HyPrimList_Init(s32,s32,s32);
 void HyPrimList_AddColorVerts(s32,s32,s32,s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 
 extern s32 gHyCurrentEnv;
 T_lbl_805709A0 *ctx = (T_lbl_805709A0 *)gHyCurrentEnv;
@@ -1143,7 +1143,7 @@ obj = (S8039289C *)(HyFrameAlloc(0x64));
 if (!obj) return 0;
 HyPrimList_Init((s32)obj,4,(flags=0,arg3 && (flags=2),flags));
 HyPrimList_AddColorVerts((s32)obj,arg0,arg1,arg2);
-HyPrimList_End((s32)obj);
+fn_80392908((s32)obj);
 ctx->f124=1;
 obj->f48=((s32)ctx->f120);
 obj->f50=0;
@@ -1163,12 +1163,12 @@ return 1;
 #pragma push
 #pragma global_optimizer off /* kept (removing it changes the object): optimizer-off code generation; no C form reproduces it */
 
-s32 HyDrawTexPolysImpl(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 HyDrawTexStripProjImpl(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 HyEnv_AddEntry(Obj80362 *,s32,s32);
 s32 HyFrameAlloc(s32);
 void HyPrimList_Init(s32,s32,s32);
 void HyPrimList_AddTexVerts(s32,s32,s32,s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 
 extern s32 gHyCurrentEnv;
 T_lbl_805709A0 *ctx = (T_lbl_805709A0 *)gHyCurrentEnv;
@@ -1182,7 +1182,7 @@ obj = (S8039289C *)(HyFrameAlloc(0x64));
 if (!obj) return 0;
 HyPrimList_Init((s32)obj,3,(flags=0,arg3 && (flags=2),flags));
 HyPrimList_AddTexVerts((s32)obj,arg0,arg1,arg2);
-HyPrimList_End((s32)obj);
+fn_80392908((s32)obj);
 ctx->f124=1;
 obj->f48=((s32)ctx->f120);
 obj->f50=0;
@@ -1210,24 +1210,24 @@ void HyDrawTexStrip(s32 arg0, s32 arg1, s32 arg2) {
     HyDrawTexStripImpl(arg0, arg1, arg1, arg2, 3);
 }
 
-void HyDrawColorPolysEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 HyDrawColorPolysImpl(s32, s32, s32, s32, s32);
-    HyDrawColorPolysImpl(arg0, arg1, arg2, arg3, 6);
+void HyDrawColorStripProjEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 HyDrawColorStripProjImpl(s32, s32, s32, s32, s32);
+    HyDrawColorStripProjImpl(arg0, arg1, arg2, arg3, 6);
 }
 
-void HyDrawColorPoly(s32 arg0, s32 arg1, s32 arg2) {
-    s32 HyDrawColorPolysImpl(s32, s32, s32, s32, s32);
-    HyDrawColorPolysImpl(arg0, arg1, arg1, arg2, 7);
+void HyDrawColorStripProj(s32 arg0, s32 arg1, s32 arg2) {
+    s32 HyDrawColorStripProjImpl(s32, s32, s32, s32, s32);
+    HyDrawColorStripProjImpl(arg0, arg1, arg1, arg2, 7);
 }
 
-void HyDrawTexPolysEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK HyDrawTexPolysImpl(s32, s32, s32, s32, s32);
-    HyDrawTexPolysImpl(arg0, arg1, arg2, arg3, 8);
+void HyDrawTexStripProjEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_UNK HyDrawTexStripProjImpl(s32, s32, s32, s32, s32);
+    HyDrawTexStripProjImpl(arg0, arg1, arg2, arg3, 8);
 }
 
-void HyDrawTexPoly(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK HyDrawTexPolysImpl(s32, s32, s32, s32, s32);
-    HyDrawTexPolysImpl(arg0, arg1, arg1, arg2, 9);
+void HyDrawTexStripProj(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK HyDrawTexStripProjImpl(s32, s32, s32, s32, s32);
+    HyDrawTexStripProjImpl(arg0, arg1, arg1, arg2, 9);
 }
 
 void HyDrawLinesEx(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1516,9 +1516,9 @@ void HyEnv_LoadTextureUnit(s32 arg0, s32 arg1) {
     HyTexUnit_Load(arg1, 1);
 }
 
-void HyEnv_ClearDepth(void) {
-    M2C_UNK HyEnv_AddClearDepthEntry();
-    HyEnv_AddClearDepthEntry();
+void HyEnv_Clear2(void) {
+    M2C_UNK HyEnv_AddClear2Entry();
+    HyEnv_AddClear2Entry();
 }
 
 void HyEnv_AddGlareFilter(void) {
@@ -1626,7 +1626,7 @@ void HyEnv_CommitLight(S80362C34 *arg0) {
 
 s32 HyEnv_ApplyModelAttr(S80362CB8 *arg0, void *arg1);
 s32 HyEnv_ApplyModelAttr(S80362CB8 *arg0, void *arg1) {
-    void HyAttr_ApplyColorMod(void *);
+    void HyAttr_ApplyModelState(void *);
 
     if (arg0->f128 != arg1) {
         arg0->f128 = arg1;
@@ -1638,7 +1638,7 @@ s32 HyEnv_ApplyModelAttr(S80362CB8 *arg0, void *arg1) {
         arg0->f130 = 0;
         fn_8035E0C8(arg1);
         fn_8035E0A0(arg1);
-        HyAttr_ApplyColorMod(arg1);
+        HyAttr_ApplyModelState(arg1);
     }
     return 1;
 }
@@ -1661,8 +1661,8 @@ s32 HyEnv_ApplyPrimAttr(S80362DC8 *arg0, void *arg1) {
 }
 
 #pragma dont_inline on
-s32 HyEnv_LoadModelMatrix(S80362DC8 *arg0, s32 arg1, s32 arg2);
-s32 HyEnv_LoadModelMatrix(S80362DC8 *arg0, s32 arg1, s32 arg2) {
+s32 HyEnv_LoadLightSet(S80362DC8 *arg0, s32 arg1, s32 arg2);
+s32 HyEnv_LoadLightSet(S80362DC8 *arg0, s32 arg1, s32 arg2) {
     void HyLightSet_Load(u32, void *, u32);
     void HyLightSet_Enable(u32, u32);
     extern u8 gIzIdentityMtx[];
@@ -1884,7 +1884,7 @@ s32 fn_803633CC(Obj80362 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-s32 HyEnv_GetVolumeMode(void) {
+s32 HyEnv_GetVolumeFlags(void) {
     s32 *HyEnv_FindVolume();
     s32 *temp_r3;
 
@@ -1895,12 +1895,12 @@ s32 HyEnv_GetVolumeMode(void) {
     return 0;
 }
 
-void HyEnv_AddFxEntry(Obj80362 *arg0) {
+void fn_803634D8(Obj80362 *arg0) {
     M2C_UNK HyEnv_AddEntry(Obj80362 *, s32, s32);
     HyEnv_AddEntry(arg0, 7, 6);
 }
 
-void HyEnv_AddVolumeModelEntry(Obj80362 *arg0) {
+void fn_803634E4(Obj80362 *arg0) {
     M2C_UNK HyEnv_AddEntry(Obj80362 *, s32, s32);
     HyEnv_AddEntry(arg0, 7, 0xA);
 }
@@ -2085,7 +2085,7 @@ s32 HyEnv_RenderToTexture(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     return ret;
 }
 
-s32 HyEnv_ClearDepthCallback(S80363A2C *arg0) {
+s32 HyEnv_Clear2Callback(S80363A2C *arg0) {
     M2C_UNK fn_803861A0(s32, M2C_UNK);
     M2C_UNK IzGx_ClearEfbIfPass(M2C_UNK);
     fn_803861A0(*arg0->f8, 2);
@@ -2093,8 +2093,8 @@ s32 HyEnv_ClearDepthCallback(S80363A2C *arg0) {
     return 1;
 }
 
-s32 HyEnv_AddClearDepthEntry(s32 arg0, s32 arg1);
-s32 HyEnv_AddClearDepthEntry(s32 arg0, s32 arg1) {
+s32 HyEnv_AddClear2Entry(s32 arg0, s32 arg1);
+s32 HyEnv_AddClear2Entry(s32 arg0, s32 arg1) {
     M2C_UNK HyEnv_AddEntry(Obj80362 *, s32, s32);
     s32 HyFrameAlloc(s32);
     M2C_UNK fn_80386198(s32, s32, s32);
@@ -2107,7 +2107,7 @@ s32 HyEnv_AddClearDepthEntry(s32 arg0, s32 arg1) {
         return 0;
     }
     fn_80386198(buf, arg1, 2);
-    obj->f8->f4 = HyEnv_ClearDepthCallback;
+    obj->f8->f4 = HyEnv_Clear2Callback;
     obj->f8->f0 = buf;
     return 1;
 }

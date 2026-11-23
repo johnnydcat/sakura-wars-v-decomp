@@ -162,7 +162,7 @@ s32 GnkMemMapGetAddr(u32 arg0);
 
 void GnkSetFrameInterval(u32 arg0);
 
-M2C_UNK * fn_80010D10(void);
+M2C_UNK * GnkGetFrameInterval(void);
 
 s32 GnkMainHeapInit(s32 arg0);
 
@@ -337,22 +337,22 @@ void fn_80011D94(void) {
     fn_80013848(gGnkMsManager);
 }
 
-void GnkMsIsMovieEnd(void) {
-    s32 GnkMsManager_IsMovieEnd(GnkMsManager *arg0);
+void GnkMsIsMovieReady(void) {
+    s32 GnkMsManager_IsMovieReady(GnkMsManager *arg0);
     extern GnkMsManager *gGnkMsManager;
-    GnkMsManager_IsMovieEnd(gGnkMsManager);
+    GnkMsManager_IsMovieReady(gGnkMsManager);
 }
 
-void GnkMsIsMoviePlaying(void) {
-    s32 GnkMsManager_IsMoviePlaying(GnkMsManager *arg0);
+void GnkMsIsMoviePlayEnd(void) {
+    s32 GnkMsManager_IsMoviePlayEnd(GnkMsManager *arg0);
     extern GnkMsManager *gGnkMsManager;
-    GnkMsManager_IsMoviePlaying(gGnkMsManager);
+    GnkMsManager_IsMoviePlayEnd(gGnkMsManager);
 }
 
-void fn_80011DAC(s32 arg0) {
-    void fn_800138F0(GnkMsManager *arg0, s32 arg1);
+void GnkMsSetMovieEnv(s32 arg0) {
+    void GnkMsManager_SetMovieEnv(GnkMsManager *arg0, s32 arg1);
     extern GnkMsManager *gGnkMsManager;
-    fn_800138F0(gGnkMsManager, arg0);
+    GnkMsManager_SetMovieEnv(gGnkMsManager, arg0);
 }
 
 void GnkMsGetMovie(void) {
@@ -421,16 +421,16 @@ s32 fn_800194F4(void);
 M2C_UNK Update__Q34nw4r3snd18SoundArchivePlayerFv(s32);
 void __dt__Q34nw4r3snd18SoundArchivePlayerFv(void *, s32);
 
-void *IzAfsPartitionLoad(void *, s32, s32, void *);
+void *IzAfsPartition_ctor(void *, s32, s32, void *);
 void IzAfsPartitionLoadNw(void);
-s32 IzAfsPartition_IsAlive(void *);
+s32 IzAfsPartition_IsNotLoading(void *);
 M2C_UNK MlSfdWork_RegistHeap(s32, s32, u32, u32, s32, u32);
 s32 HyTexSystem_GetHeap(void);
 s32 HyObjManager_GetHeap(void);
 s32 MlSfdControl_Start(s32, s32, s32);
 M2C_UNK MlSfdControl_Pause(s32, s32);
 s32 MlSfdControl_IsDone(s32);
-s32 fn_800BCF58(s32);
+s32 GnuMovie_Start(s32);
 M2C_UNK MlSfdControl_SetVolume(s32, s32, void *);
 f32 MlSfdControl_GetTime(s32, s32);
 f32 IzUtoF(u32);
@@ -1011,10 +1011,10 @@ void fn_80011FAC(s32 arg0, f32 farg0) {
     GnkMsManager_StartSound(gGnkMsManager, arg0, var_r5, 0);
 }
 
-void GnkMsMuteSound(s32 arg0) {
-    void GnkMsManager_MuteSound(s32, s32);
+void GnkMsSetSoundVolumeNow(s32 arg0) {
+    void GnkMsManager_SetSoundVolumeNow(s32, s32);
     extern GnkMsManager *gGnkMsManager;
-    GnkMsManager_MuteSound((s32)gGnkMsManager, arg0);
+    GnkMsManager_SetSoundVolumeNow((s32)gGnkMsManager, arg0);
 }
 
 void GnkMsSetSoundVolume(s32 arg0, s32 arg1) {
@@ -1285,7 +1285,7 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
                 arg0->f44 = 0;
             }
             o = (Obj803DF4E0V *)GnkNew(0x38);
-            if (o) o = (Obj803DF4E0V *)(IzAfsPartitionLoad(o, arg0->f50, arg0->f54, &arg0->f58));
+            if (o) o = (Obj803DF4E0V *)(IzAfsPartition_ctor(o, arg0->f50, arg0->f54, &arg0->f58));
             arg0->f44 = (T_Obj803DFC78_44 *)o;
             IzAfsPartitionLoadNw();
             arg0->f64 = arg0->f64 + 1;
@@ -1294,7 +1294,7 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
             if (arg0->f44->f4 & 0x40000000) {
                 arg0->f64 = 2;
                 arg0->f68 = 0x3C;
-            } else if (IzAfsPartition_IsAlive(arg0->f44) == 0) {
+            } else if (IzAfsPartition_IsNotLoading(arg0->f44) == 0) {
                 arg0->f48 = 1;
             }
             break;
@@ -1355,7 +1355,7 @@ void GnkMsManager_Phase2Pre(GnkMsManager *arg0) {
         }
         if (arg0->fC0 != 0) break;
         arg0->fB8 = 4;
-        if (arg0->fB0 != 0) fn_800BCF58(arg0->fB0);
+        if (arg0->fB0 != 0) GnuMovie_Start(arg0->fB0);
         arg0->fCC = (f32)arg0->f79C;
         arg0->fD0 = 0;
         arg0->fD4 = (f32)arg0->f79C;
@@ -1629,7 +1629,7 @@ s32 ADXT_GetStat(s32);
 M2C_UNK fn_8022FEF4(s32,s32,s32);
 M2C_UNK ADXT_SetOutPan(s32,s32,s32);
 M2C_UNK GnkMsManager_SetBGMVolume(GnkMsManager *,s32,f32);
-s32 IzAfsPartition_IsAlive(void *);
+s32 IzAfsPartition_IsNotLoading(void *);
 extern const f32 lbl_80570E4C;
 extern const f32 lbl_80570E5C;
 Vfn_80013480_0 *p;
@@ -1640,7 +1640,7 @@ T_Obj803DFC78_44 *data =arg0->f44;
     GnkMsManager *obj = arg0;
 if(!data) return -1;
 if(!obj->f4C) return -1;
-if(!IzAfsPartition_IsAlive(data)) return -1;
+if(!IzAfsPartition_IsNotLoading(data)) return -1;
 index=GnkMsManager_FindAdxList((S8001307C *)arg0, (u32)arg1);
 if(index<0) return -1;
 p=(Vfn_80013480_0 *)arg0;
@@ -1759,13 +1759,13 @@ s32 GnkMsManager_OpenMovie(GnkMsManager *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     void *MlSfdPlayer_ctor(void *, s32, s32, s32);
     void *GnkTask_New(s32);
     void *GnuMovie_ctor(void *, s32, s32);
-    M2C_UNK GnuMovie_Play(s32, s32);
+    M2C_UNK GnuMovie_AddMovie(s32, s32);
     void MlSfdControl_SetDir(void *, s32);
     void MlSfdControl_Analyze(void *);
     M2C_UNK MlSfdDraw_SetDrawHeight(s32, f32);
     s32 new_var;
     M2C_UNK GnkMsManager_StopMovie(GnkMsManager *);
-    void fn_800138F0(GnkMsManager *, s32);
+    void GnkMsManager_SetMovieEnv(GnkMsManager *, s32);
     s32 GnkEnvGetLast(void);
     s32 strcmp(s32, s32);
     extern Str803B6F6C lbl_803B6F6C;
@@ -1792,7 +1792,7 @@ s32 GnkMsManager_OpenMovie(GnkMsManager *arg0, s32 arg1, s32 arg2, s32 arg3, s32
             buf = GnuMovie_ctor(buf, (s32)arg0, (s32) arg0->f6C);
         }
         arg0->fB0 = (s32)buf;
-        GnuMovie_Play((s32) buf, arg0->fB4);
+        GnuMovie_AddMovie((s32) buf, arg0->fB4);
     }
     MlSfdControl_SetDir(arg0->f6C->f0, (s32) (lbl_803B6F6C.s67));
     MlSfdControl_Analyze(arg0->f6C->f0);
@@ -1803,7 +1803,7 @@ s32 GnkMsManager_OpenMovie(GnkMsManager *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     arg0->fC4 = id;
     arg0->fC8 = arg5;
     MlSfdDraw_SetDrawHeight((s32)arg0->f6C, lbl_80570E7C);
-    fn_800138F0((GnkMsManager *)arg0, GnkEnvGetLast());
+    GnkMsManager_SetMovieEnv((GnkMsManager *)arg0, GnkEnvGetLast());
     tbl = *(Tbl7 *) lbl_803B6F50;
     {
         T_Obj803DFC78_6C_f0 *movie = (T_Obj803DFC78_6C_f0 *)arg0->f6C->f0;
@@ -1841,7 +1841,7 @@ M2C_UNK GnkMsManager_PlayMovie(GnkMsManager *arg0, s32 arg1, s32 arg2, s32 arg3,
 }
 
 M2C_UNK GnkMsManager_AddMovie(GnkMsManager *arg0, s32 arg1) {
-    M2C_UNK GnuMovie_Play(s32, s32);
+    M2C_UNK GnuMovie_AddMovie(s32, s32);
     M2C_UNK MlSfdControl_AddFile(s32, s32, s32);
     extern s32 gGnkMsMovieTable;
     extern s32 gGnkMsMovieDir;
@@ -1857,7 +1857,7 @@ M2C_UNK GnkMsManager_AddMovie(GnkMsManager *arg0, s32 arg1) {
         if (temp_r0 == arg1) {
             MlSfdControl_AddFile(*temp_r5, gGnkMsMovieDir, var_r6->f4);
             if (arg0->fB0 != 0) {
-                GnuMovie_Play(arg0->fB0, arg1);
+                GnuMovie_AddMovie(arg0->fB0, arg1);
             }
             return 1;
         }
@@ -1911,7 +1911,7 @@ M2C_UNK fn_80013854(GnkMsManager *arg0) {
     arg0->fC4 = 0;
 }
 
-s32 GnkMsManager_IsMovieEnd(GnkMsManager *arg0) {
+s32 GnkMsManager_IsMovieReady(GnkMsManager *arg0) {
     s32 MlSfdControl_IsDone(s32);
     u32 state;
     GnkMsManager *obj = arg0;
@@ -1932,11 +1932,11 @@ s32 GnkMsManager_IsMovieEnd(GnkMsManager *arg0) {
     return 0;
 }
 
-s32 GnkMsManager_IsMoviePlaying(GnkMsManager *arg0) {
+s32 GnkMsManager_IsMoviePlayEnd(GnkMsManager *arg0) {
     return arg0->fB8 == 5 ? 1 : 0;
 }
 
-void fn_800138F0(GnkMsManager *arg0, s32 arg1) {
+void GnkMsManager_SetMovieEnv(GnkMsManager *arg0, s32 arg1) {
     M2C_UNK MlSfdDraw_SetEnv(T_Obj803DFC78_6C *, s32);
     M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);
     f32 HySystem_GetScreenWidth(void);
@@ -2265,7 +2265,7 @@ s32 GnkMsManager_IsSoundFree(s32 arg0, s32 arg1) {
     return *(s32 *) arg1 == 0;
 }
 
-void GnkMsManager_MuteSound(s32 arg0, s32 arg1) {
+void GnkMsManager_SetSoundVolumeNow(s32 arg0, s32 arg1) {
     M2C_UNK SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(void *, s32);
 
     if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {

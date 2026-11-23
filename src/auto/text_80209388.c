@@ -1762,7 +1762,7 @@ void AdvScrInst_ClrClick(S8020CB90 *arg0) {
 void AdvScrInst_SetClick(S8020B724 *arg0) {
 s32 MrsGetUnit(s32);
 M2C_UNK AdvClick_AddCollision(s32,s16,s16);
-M2C_UNK AdvClick_SetCollision(s32,s16);
+M2C_UNK AdvClick_RemoveCollision(s32,s16);
 M2C_UNK IzFree(void *,M2C_UNK);
 M2C_UNK ScrValue_Assign(s32,Variant *);
 Variant v;
@@ -1779,7 +1779,7 @@ AdvClick_AddCollision(p,(s16)a,(s16)c);
 } else {
 t=arg0->f24;
 if (t == 0) a = arg0->f14; else if (t == 1) a = (s32)arg0->f14_1; else a = 0;
-AdvClick_SetCollision(p,(s16)a);
+AdvClick_RemoveCollision(p,(s16)a);
 }
 v.obj=NULL; v.value.i=0; v.type=0;
 arg0->f2BC|=0x80;
@@ -3433,7 +3433,7 @@ void AdvScrInst_Cooperation(S8020B724 *arg0) {
 }
 
 void AdvScrInst_TagMessage(S_VariantStr80209388_80209388 *arg0) {
-    M2C_UNK AdvLogWin_TagMessage(void *);
+    M2C_UNK AdvLogTagMessage(void *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     extern u32 lbl_8056ED60[2];
@@ -3454,7 +3454,7 @@ void AdvScrInst_TagMessage(S_VariantStr80209388_80209388 *arg0) {
             p = gIzEmptyString;
         }
     }
-    AdvLogWin_TagMessage(p);
+    AdvLogTagMessage(p);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;

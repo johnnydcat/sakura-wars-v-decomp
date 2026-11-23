@@ -7,7 +7,7 @@ extern "C" {
 struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl_803C9750 is __ptmf_null */
 
 /* structs of this unit (struct conversion, hgen) */
-/* T8007F658_found: object behind MrsScene_AddPlane:found, MrsScene_loadhsl:node, MrsScene_load:node (inferred from its accesses, s51) */
+/* T8007F658_found: object behind MrsScene_LinkPlanes:found, MrsScene_loadhsl:node, MrsScene_load:node (inferred from its accesses, s51) */
 #define T8007F658_found_MEMBERS \
     u8 p0[0x88]; \
     s32 f88; \
@@ -40,7 +40,7 @@ typedef struct TPushIntArgOld_q { TPushIntArgOld_q_MEMBERS } TPushIntArgOld_q;
     u8 pE4[0x138]; \
     TPushIntArgOld_str *f21C;
 typedef struct TPushIntArgOld_str { TPushIntArgOld_str_MEMBERS } TPushIntArgOld_str;
-/* S8007F658: first parameter of MrsScene_AddPlane */
+/* S8007F658: first parameter of MrsScene_LinkPlanes */
 #define S8007F658_MEMBERS \
     u8 p0[0x3D4]; \
     s32 f3D4;
@@ -164,9 +164,9 @@ void MrsScene_Phase3Pre(MrsScene *arg0) {
     M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvPop();
-    M2C_UNK MrsScene_AddPlane(S8007F658 *arg0);
+    M2C_UNK MrsScene_LinkPlanes(S8007F658 *arg0);
     M2C_UNK GnuParts_DrawRoot(s32);
-    MrsScene_AddPlane((S8007F658 *)arg0);
+    MrsScene_LinkPlanes((S8007F658 *)arg0);
     if (!(arg0->f4 & 0x8000)) {
         GnkEnvPush();
         GnkEnvSelect(arg0->f3D0);
@@ -175,7 +175,7 @@ void MrsScene_Phase3Pre(MrsScene *arg0) {
     }
 }
 
-s32 MrsScene_AddPlane(S8007F658 *arg0) {
+s32 MrsScene_LinkPlanes(S8007F658 *arg0) {
     void *MrsScene_GetFirstPlane(MrsScene *, s32);
     void *MrsScene_GetNextPlane(void *, void *, s32);
     void *MrsScene_FindPlane(MrsScene *, u32);
@@ -574,7 +574,7 @@ void MrsScene_fade(MrsScene *arg0) {
  void *MrsScene_GetFirstPlane(MrsScene *,s32);void *MrsScene_GetNextPlane(void*,void*,s32);void MrsScene_DeletePlane(V_fn_8007F7F8_arg0 *,u32);
  void MrsUnit_SetResult(void*,s32*);void MrsUnit_PostCommandWait0(void*,void*,s32);void MrsUnit_PostCommandWait1(void*,void*,s32,s32*);
  void MrsUnit_PostCommandWait2(void*,void*,s32,s32*,s32*);void MrsUnit_PostCommandWait3(void*,void*,s32,s32*,s32*,s32*);
- void *ScrSystem_Get(void);void *ScrSystem_FindHandle(void*,s32);
+ void *ScrSystem_Get(void);void *ScrSystem_FindProcess(void*,s32);
  s32 a,b,c,d,e,f,zero;
  MrsPlane *node,*next,*object;
  switch(arg0->f58){
@@ -605,7 +605,7 @@ void MrsScene_fade(MrsScene *arg0) {
  }else{node->f4&=~0x4000;node=(MrsPlane *)MrsScene_GetNextPlane(arg0,node,-1);}
  }
  node=(MrsPlane *)(arg0->f48);
- if(node){object=(MrsPlane *)ScrSystem_FindHandle(ScrSystem_Get(),(s32)node);if(object)object->f1C--;}
+ if(node){object=(MrsPlane *)ScrSystem_FindProcess(ScrSystem_Get(),(s32)node);if(object)object->f1C--;}
  zero=0;MrsUnit_SetResult(arg0,&zero);break;
  }
 }

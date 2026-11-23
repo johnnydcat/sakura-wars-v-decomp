@@ -297,7 +297,7 @@ void GnkDebugCamera_Phase3Pre(GnkDebugCamera *arg0) {
     s32 HyEnv_GetMatrix(void *);
     M2C_UNK IzMtx_Identity(void *);
     M2C_UNK IzMtx_CopyTranslate(s32, s32, s32);
-    M2C_UNK HyDrawAxesDefault(f32 *, f32 *, s32);
+    M2C_UNK HyDrawAxisCirclesDefault(f32 *, f32 *, s32);
     void IzDbgPrint(f32, f32, const char *, ...);
     extern T_lbl_805709A0 *gHyCurrentEnv;
     extern const f32 lbl_80571738;
@@ -349,7 +349,7 @@ void GnkDebugCamera_Phase3Pre(GnkDebugCamera *arg0) {
     HyCamera_GetTarget(arg0->f124, sp18);
     m = HyEnv_GetMatrix((void *) gHyCurrentEnv);
     IzMtx_CopyTranslate(m, m, (s32) sp18);
-    HyDrawAxesDefault(sp38, sp28, 0);
+    HyDrawAxisCirclesDefault(sp38, sp28, 0);
     HyEnv_PopMatrix((void *) gHyCurrentEnv);
     base = lbl_803B8108.s0;
     IzDbgPrint((f32) pos.x, (f32) pos.y, (const char *) (base + 0x31), sp58[0], sp58[1], sp58[2]);
@@ -431,7 +431,7 @@ void GnkDebugCamera_Apply(GnkDebugCamera *arg0) {
     HyCamera_SetRoll(arg0->f124, ((s32)arg0->f12C));
 }
 
-M2C_UNK HyDrawAxesDefault(void*,void*,s32);
+M2C_UNK HyDrawAxisCirclesDefault(void*,void*,s32);
 
 /* .data 0x803E7460-0x803E74B0 */
 void *GnkDebugCamera_vtbl[20] = {

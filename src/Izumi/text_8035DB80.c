@@ -205,12 +205,12 @@ s32 HyCollCache_Build(HyCollCache *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
  return 1;
 }
 
-void *HyCollider_ctor(HyCollider *arg0) {
+void *Obj80438980_ctor(Obj80438980 *arg0) {
     M2C_UNK HyBase_ctor(void *, s32);
-    extern void *HyCollider_vtbl[8];
+    extern void *Obj80438980_vtbl[8];
 
     HyBase_ctor(arg0, 0);
-    arg0->f10 = ((M2C_UNK *)HyCollider_vtbl);
+    arg0->f10 = ((M2C_UNK *)Obj80438980_vtbl);
     arg0->f3C = 0;
     return arg0;
 }
@@ -219,13 +219,13 @@ void *HyCollider_ctor(HyCollider *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK HyBase_dtor(void *, s32);
 extern "C" M2C_UNK GnkDelete(void *);
-extern "C" void *HyCollider_dtor(HyCollider *arg0, s32 arg1) {
-    extern void *HyCollider_vtbl[8];
+extern "C" void *Obj80438980_dtor(Obj80438980 *arg0, s32 arg1) {
+    extern void *Obj80438980_vtbl[8];
     Slot3Obj *child;
 
     if (arg0 != NULL) {
         child = ((Slot3Obj *)arg0->f3C);
-        arg0->f10 = ((M2C_UNK *)HyCollider_vtbl);
+        arg0->f10 = ((M2C_UNK *)Obj80438980_vtbl);
         if (child != NULL) {
             child->slot3();
         }
@@ -241,7 +241,7 @@ extern "C" void *HyCollider_dtor(HyCollider *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 extern "C" void HyBase_Release(s32);
-extern "C" void HyCollider_Release(HyCollider *arg0) {
+extern "C" void Obj80438980_Release(Obj80438980 *arg0) {
     Slot3Obj *child;
 
     child = ((Slot3Obj *)arg0->f3C);
@@ -258,7 +258,7 @@ extern "C" void HyCollider_Release(HyCollider *arg0) {
 #pragma cplusplus on
 extern "C" s32 GnkNew(s32);
 
-extern "C" s32 HyCollider_BuildCache(HyCollCache *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 Obj80438980_BuildCollCache(HyCollCache *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Slot3Obj *temp_r9;
     HyCollCache *var_r3;
     s32 ret;
@@ -285,19 +285,19 @@ extern "C" s32 HyCollider_BuildCache(HyCollCache *arg0, s32 arg1, s32 arg2, s32 
 }
 #pragma pop
 
-s32 HyBase_GetSubType(void) {
+s32 HyBase_Slot1C(void) {
     return 0;
 }
 
-s32 HyBase_GetType(T_fn_8035DF74_arg0 *arg0) {
+s32 HyBase_Slot18(T_fn_8035DF74_arg0 *arg0) {
     return arg0->f20->fC & 0xF;
 }
 
-void HyCollider_Slot10(void) {
+void Obj80438980_Slot10(void) {
 
 }
 
-void HyCollider_Slot0C(void) {
+void Obj80438980_Slot0C(void) {
 
 }
 
@@ -397,7 +397,7 @@ void fn_8035E150(S8035E0C8 *arg0) {
     }
     fn_8035E0C8(arg0);
 }
-void HyAttr_ApplyColorMod(T_fn_8035E1D4_arg0 *arg0) {
+void HyAttr_ApplyModelState(T_fn_8035E1D4_arg0 *arg0) {
 M2C_UNK fn_8039B6E0(M2C_UNK,M2C_UNK);
 M2C_UNK fn_8039B744(s32,M2C_UNK);
 M2C_UNK fn_8039B7C8(s32,M2C_UNK);
@@ -489,11 +489,11 @@ s32 HySetNodeCallback(void) {
 
 
 #pragma force_active on
-void *HyCollider_vtbl[8] = {
-    0, 0, &HyCollider_dtor, &HyCollider_Slot0C,
-    &HyCollider_Slot10, &HyCollider_Release, &HyBase_GetType, &HyBase_GetSubType
+void *Obj80438980_vtbl[8] = {
+    0, 0, &Obj80438980_dtor, &Obj80438980_Slot0C,
+    &Obj80438980_Slot10, &Obj80438980_Release, &HyBase_Slot18, &HyBase_Slot1C
 };  /* 0x80438980 size 0x20 */
 void *HyCollCache_vtbl[8] = {
     0, 0, &HyCollCache_dtor, &HyCollCache_Slot0C,
-    &HyCollCache_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyCollCache_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };  /* 0x804389A0 size 0x20 */

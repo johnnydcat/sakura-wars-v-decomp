@@ -116,7 +116,7 @@ M2C_UNK HyEnv_CommitAttr(void *);
 M2C_UNK HyAttr_SetFlags(s32,s32,s32);
 s32 HyEnv_GetMatrix(void *);
 M2C_UNK IzMtx_Identity(void*);
-M2C_UNK HyDrawColorPoly(void *,s32,s32);
+M2C_UNK HyDrawColorStripProj(void *,s32,s32);
 extern S80362BB0 *gHyCurrentEnv;
 
 ColorVertex v[4];
@@ -139,7 +139,7 @@ ctx=gHyCurrentEnv;
 HyEnv_CommitAttr(ctx);
 HyAttr_SetFlags(((s32)ctx->f120),-1,0x800);
 IzMtx_Identity((void *)HyEnv_GetMatrix((void *)gHyCurrentEnv));
-HyDrawColorPoly(v,4,1);
+HyDrawColorStripProj(v,4,1);
 HyEnv_PopAttr((void *)gHyCurrentEnv);
 GnkEnvPop();
 }

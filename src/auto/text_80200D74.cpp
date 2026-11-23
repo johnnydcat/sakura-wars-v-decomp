@@ -65,7 +65,7 @@ void AdvExtra_Create(s32 arg0);
 void AdvTrustLog_Create(void *arg0);
 void AdvFuro_Create(s32 arg0);
 void AmvCTron_Create(s32 arg0);
-void AmvControl_Create(s32 arg0);
+void AmvConductor_Create(s32 arg0);
 typedef struct { u32 id; void (*fn)(s32); const char *name; } Cmd80200D74;
 #pragma readonly_strings on
 extern const Cmd80200D74 AdvModuleTable[20] = {
@@ -88,7 +88,7 @@ extern const Cmd80200D74 AdvModuleTable[20] = {
     { 0x10110000, (void (*)(s32))AdvTrustLog_Create, "trustlog" },
     { 0x10120000, AdvFuro_Create, "furo" },
     { 0x10130000, AmvCTron_Create, "ctron" },
-    { 0x10140000, AmvControl_Create, "move" },
+    { 0x10140000, AmvConductor_Create, "move" },
 };
 extern const u16 AdvModuleIdList[20] = { 0x1000, 0x1003, 0x1004, 0x1005, 0x100B, 0x1007, 0x1008, 0x1006, 0x100A, 0x100C, 0x1002, 0x100D, 0x1009, 0x100E, 0x100F, 0x1011, 0x1012, 0x1013, 0x1014, 0x0 };
 extern const u16 lbl_80574830[4] = { 0x1000, 0x1002, 0x0, 0x0 };
@@ -316,14 +316,14 @@ void AmvCTron_Create(s32 arg0) {
     }
 }
 
-void AmvControl_Create(s32 arg0) {
+void AmvConductor_Create(s32 arg0) {
     void *GnkTask_New(s32);
-    M2C_UNK AmvControl_ctor(void *, s32);
+    M2C_UNK AmvConductor_ctor(void *, s32);
     void *obj;
 
     obj = GnkTask_New(0x564);
     if (obj != NULL) {
-        AmvControl_ctor(obj, arg0);
+        AmvConductor_ctor(obj, arg0);
     }
 }
 
@@ -695,7 +695,7 @@ void AdvSystem_Phase2Pre(AdvSystem *arg0) {
     }
 }
 
-void AdvSystem_ReleaseModules(AdvSystem *);
+void AdvSystem_ResumeModules(AdvSystem *);
 M2C_UNK ScrSystem_UnregisterModule(void *, void *);
 void *ScrSystem_Get(void);
 
@@ -709,7 +709,7 @@ void *AdvSystem_dtor(u8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         self->f10 = AdvSystem_vtbl;
-        AdvSystem_ReleaseModules((AdvSystem *)self);
+        AdvSystem_ResumeModules((AdvSystem *)self);
         mgr = ScrSystem_Get();
         if (mgr != NULL) {
             i = 0;
@@ -757,7 +757,7 @@ void AdvSystem_PauseModules(AdvSystem *arg0) {
     }
 }
 
-void AdvSystem_ReleaseModules(AdvSystem *arg0) {
+void AdvSystem_ResumeModules(AdvSystem *arg0) {
 void MrsResume(void);
 void MrsUnitManager_ResumeUnits(s32, const char *, s32);
 s32 MrsUnitManager_Get(void);
@@ -803,11 +803,11 @@ void AdvSystemPause(void) {
 }
 
 void AdvSystemResume(void) {
-    void AdvSystem_ReleaseModules(AdvSystem *);
+    void AdvSystem_ResumeModules(AdvSystem *);
     extern s32 gAdvSystem;
 
     if (gAdvSystem != 0) {
-        AdvSystem_ReleaseModules((AdvSystem *)gAdvSystem);
+        AdvSystem_ResumeModules((AdvSystem *)gAdvSystem);
     }
 }
 

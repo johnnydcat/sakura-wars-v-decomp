@@ -102,7 +102,7 @@ typedef void Ret801C8D28;
 void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern S_GetCount977C8_801963BC *gSlgWork;
 
@@ -148,7 +148,7 @@ v->x=x; v->y=y; v->z=z;
 
 M2C_UNK IzTask_Phase1Pre();
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 static inline void Actor_MarkStarted(SlgUnitStateLockon *p) {
     p->f4 |= 0x20000000;
@@ -286,7 +286,7 @@ M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
 
 extern void SlgUnitStateBase_CanChangeState();
 M2C_UNK SlgUnitStateLockon_dtor(s32);
-extern void SlgUnitStateLockon_IsRangeVisible();
+extern void SlgUnitStateLockon_Slot58();
 extern void SlgUnitStateLockon_OnMessageThunk();
 void SlgUnitStateLockon_Kill(SlgUnitStateLockon *arg0);
 void SlgUnitStateLockon_Slot4C(SlgUnitEntAxStateLockon *arg0);
@@ -309,7 +309,7 @@ void *SlgUnitStateLockon_vtbl[24] = {
     &IzTask_Phase3Post, &SlgUnitStateLockon_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateLockon_Kill, 0, 0,
     &SlgUnitStateLockon_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgUnitStateLockon_OnMessageThunk, &SlgUnitStateLockon_Slot4C,
-    &SlgUnitStateBase_CanChangeState, &SlgUnitStateLockon_Procedure, &SlgUnitStateLockon_IsRangeVisible, &SlgUnitStateLockon_Slot5C
+    &SlgUnitStateBase_CanChangeState, &SlgUnitStateLockon_Procedure, &SlgUnitStateLockon_Slot58, &SlgUnitStateLockon_Slot5C
 };  /* 0x80405B68 size 0x60 */
 
 void fn_80196AF4(SlgUnitStateLockon *,s32);
@@ -502,7 +502,7 @@ void SlgUnitStateLockon_Phase4Pre(ActorVt *arg0) { GnuMdlInfo *obj = (GnuMdlInfo
 void fn_80196AF4(SlgUnitStateLockon *arg0,s32 arg1) {
     SlgUnit *vObj80406E20;
 void fn_801977C8(void);
-M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
 Ret801C8D28 SlgUnit_UpdateTransform(void*); void fn_801CBC9C(void*,const void*);
 void fn_801B8538(void*); s32 SlgGetCharCategory(s32);
 s32 HyColl_GetBackfaceCull(void); s32 HyColl_IsFirstHitOnly(void);
@@ -512,7 +512,7 @@ void IzMtx_CopyTranslate(void*,void*,void*);
 s32 fn_801B8264(void*,s32,void*); s32 IzIRand(s32);
  void *SlgUnit_CreateAbkFromDesc(void*,void*,s32,s32);
 void *SlgUnit_AddAbk(void*,s32,s32,s32,s32);
-s32 *SlgUnit_GetTeamData(void*); s32 fn_801699B4(void*);
+s32 *SlgUnit_GetFieldData(void*); s32 fn_801699B4(void*);
 void SlgMovie_LoadStart(void*,s32,s32,f32);
 void *GnkNew(s32); void *HyObject_ctor(void*); M2C_UNK HyObject_SetModel(void*,s32);
 extern T_lbl_8056FFC8 *gSlgRoot;
@@ -525,7 +525,7 @@ u32 limit,n;void **walk;u32 *count;S_GetCount977C8_801963BC *stage;void **list;s
 s16 sound;
 fn_801977C8();
 p=(HyObject *)arg0->f4C;
-switch(p->f3B4){case 0:SlgUnit_CheckMdlNumber((s32)p,16,0,-1);break;case 3:SlgUnit_CheckMdlNumber((s32)p,17,0,-1);break;case 2:SlgUnit_CheckMdlNumber((s32)p,18,0,-1);break;}
+switch(p->f3B4){case 0:SlgUnit_SetMdlNumber((s32)p,16,0,-1);break;case 3:SlgUnit_SetMdlNumber((s32)p,17,0,-1);break;case 2:SlgUnit_SetMdlNumber((s32)p,18,0,-1);break;}
 if(Actor_IsOne(arg0->f4C))arg0->f4C->fB0|=0x08000000;
 stage=gSlgWork;
 count=&stage->f64_s.fB4C+1; *--count=0; list=(void**)&stage->f64_s.fB4C; list++;
@@ -577,8 +577,8 @@ switch(p->f3B8){
 case 0:resource=(Obj80406E20_f398 *)Actor_SubResource((SlgFreeCursorUnit *)p, 0x28);if(resource && resource->f0)candidate=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x2A94,0);break;
 case 1:resource=(Obj80406E20_f398 *)Actor_SubResource((SlgFreeCursorUnit *)p, 0x2B);if(resource && resource->f0)candidate=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x2A94,0);break;
 case 2:
-if(*SlgUnit_GetTeamData(p)==0)candidate=(S801CBC9C *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,0x16,0x2A94,0);
-else if(*SlgUnit_GetTeamData(arg0->f4C)==1)candidate=(S801CBC9C *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,0x1D,0x2A94,0);
+if(*SlgUnit_GetFieldData(p)==0)candidate=(S801CBC9C *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,0x16,0x2A94,0);
+else if(*SlgUnit_GetFieldData(arg0->f4C)==1)candidate=(S801CBC9C *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,0x1D,0x2A94,0);
 else candidate=(S801CBC9C *)SlgUnit_AddAbk(arg0->f4C,gSlgWork->f64->f70,0x1E,0x2A94,0);break;
 case 3:if(!p->f21C)resource=0;else{index=SlgUnit_RemapResId(p,0x2B);table=(GnuMdlInfo *)(p->f21C);if(index>=table->f18->f8)entry=0;else entry=(T_fn_80196AF4_entry *)&table->f1C[index];if(entry){if(1U>=entry->f9)resource=0;else resource=&entry->f4[1U];}else resource=0;}if(resource && resource->f0 && Actor_IsOne(arg0->f4C))candidate=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x2A94,0);break;
 case 4:choice=0;if(p->f94==1 && fn_801699B4(gSlgWork->f50)>=2)choice=1;p=(HyObject *)arg0->f4C;if(!p->f21C)resource=0;else{index=SlgUnit_RemapResId(p,0x30);table=(GnuMdlInfo *)(p->f21C);if(index>=table->f18->f8)entry=0;else entry=(T_fn_80196AF4_entry *)&table->f1C[index];if(entry){if(choice>=entry->f9)resource=0;else resource=&entry->f4[choice];}else resource=0;}if(resource && resource->f0)candidate=(S801CBC9C *)SlgUnit_CreateAbkFromDesc(arg0->f4C,resource,0x2A94,0);break;
@@ -600,10 +600,10 @@ void fn_801974BC(SlgUnitStateLockon *arg0) {
     extern S_GetCount977C8_801963BC *gSlgWork;
     extern T_lbl_8056FF68 *gSlgFlag;
     void fn_801977C8(void);
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     void fn_801B8538(s32);
     Ret801C8D28 SlgUnit_UpdateTransform(void *);
-    s32 *SlgUnit_GetTeamData(void *);
+    s32 *SlgUnit_GetFieldData(void *);
     void fn_801CBC9C(void *, const void *);
     s32 IzCollCapsuleCapsule(void *, void *);
     s32 IzCollBoxCapsule(void *, void *);
@@ -621,7 +621,7 @@ void fn_801974BC(SlgUnitStateLockon *arg0) {
     s32 state;
 
     fn_801977C8();
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x10, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x10, 0, -1);
     if (Actor_fn_801C113C_Is1(arg0->f4C)) {
         arg0->f4C->fB0 |= 0x08000000;
     }
@@ -679,7 +679,7 @@ selected:
             t = (SlgFreeCursorUnit *)(*list2);
             if (arg0->f4C != t
                 && (t->f54 & 4)
-                && (u32)*SlgUnit_GetTeamData(t) <= 2) {
+                && (u32)*SlgUnit_GetFieldData(t) <= 2) {
                 fn_801CBC9C(t, &arg0->f4C->fBC);
             }
         }

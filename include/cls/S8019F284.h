@@ -11,7 +11,7 @@ typedef struct S8019F284_part {
     f32 f10[4];
     f32 f20;
 } S8019F284_part;
-/* S8019F284_rec: S8019F284.fE74[i], one 0x54-byte record per actor (fn_801B7410); fCDC_r and fCE8[] point at them */
+/* S8019F284_rec: S8019F284.fE74[i], one 0x54-byte record per actor (SlgUnit_SlotB0); fCDC_r and fCE8[] point at them */
 typedef struct S8019F284_rec {
     void *f0; /* the actor */
     f32 f4;

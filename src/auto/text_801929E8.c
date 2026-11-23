@@ -13,7 +13,7 @@ typedef struct S_fn_80197728_801929E8 { S_fn_80197728_801929E8_MEMBERS } S_fn_80
 #include "cls/S801C0370.h"
 /* pointee structs (pointer analysis, s58) */
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 M2C_UNK IzTask_Phase2Pre();
 
@@ -69,7 +69,7 @@ void SlgUnitStateDamage_Phase1Pre(SlgUnitStateDamage *arg0) {
     IzTask_Phase1Pre(arg0);
     if (!(arg0->f48 & 3)) {
         if (arg0->f58 == 0) {
-            SlgUnit_CheckMdlNumber((s32)arg0->f4C, 3, 0, -1);
+            SlgUnit_SetMdlNumber((s32)arg0->f4C, 3, 0, -1);
             fn_801C02F0(arg0->f4C, 5);
             SlgUnit_ResetMotionFrame(arg0->f4C);
             SlgUnit_DeleteAbk((s32)arg0->f4C,

@@ -159,7 +159,7 @@ void SlgUnitAbk_AttachToUnit(void *, s32, s32);
 void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -239,7 +239,7 @@ static inline BOOL Actor_fn_801C113C_Is1(SlgFreeCursorUnit *arg0) {
 }
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyPendingDeltas(Obj80406E20V *);
 
 static inline void Actor_v18(Obj80406E20V *p, s32 arg) { p->m8019A3D0(arg); } 
 
@@ -288,7 +288,7 @@ void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0) {
     void *SlgUnits_FindByCharId(void *, s32, s32);
     T_8018F848_11 *SlgGarden_FindUnitEntry(void *, s32);
     M2C_UNK fn_801BFED8(void *, s32);
-    void SlgUnit_SaveTurnStartPos(void *);
+    void SlgUnit_SavePosition(void *);
     SlgFreeCursorUnit *p;
     s32 sel;
     s32 v;
@@ -347,11 +347,11 @@ void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0) {
     fn_801BFED8(p, p->f7E);
     d = (f32) -gSlgWork->f50->f254;
     arg0->f74->f3DC += d;
-    ((void (*)(void *)) SlgUnit_ApplyDamage)(arg0->f74);
+    ((void (*)(void *)) SlgUnit_ApplyPendingDeltas)(arg0->f74);
     if (arg0->f78 != NULL) {
         d = (f32) -gSlgWork->f50->f254;
         arg0->f78->f3DC += d;
-        ((void (*)(void *)) SlgUnit_ApplyDamage)(arg0->f78);
+        ((void (*)(void *)) SlgUnit_ApplyPendingDeltas)(arg0->f78);
     }
     p = arg0->f4C;
     p->fA4 |= 0x10;
@@ -359,7 +359,7 @@ void *SlgUnitStateAtkUnion_ctor(SlgUnitStateAtkUnion *arg0) {
     if (lbl_8056FF6C == 0) {
         gSlgFlag->f3C = v;
     }
-    SlgUnit_SaveTurnStartPos(arg0->f4C);
+    SlgUnit_SavePosition(arg0->f4C);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0xC);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x37);
     return arg0;
@@ -728,7 +728,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
   M2C_UNK HyObject_SetMotion(void *, s32);
   M2C_UNK HyObject_SetFrame(s32, f32);
   void SlgUnit_RequestState(void *, s32, s32, s32, s32, f32);
-  M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+  M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
   void *SlgUnit_CreateAbkAttached(void *, void *, s32, void *);
   void SlgUnitSys_UnholdDamage(void *);
   M2C_UNK SlgSound_Play(s32, s32, s32, s32, s32, f32);
@@ -886,7 +886,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
   {
     SlgUnit_RequestState(p, 0x1D, 0, 0, 1, 0.0f);
   }
-  SlgUnit_CheckMdlNumber((s32)arg0->f74, 0x26, 0, -1);
+  SlgUnit_SetMdlNumber((s32)arg0->f74, 0x26, 0, -1);
   if (arg0->f84)
   {
     sub = Actor_SubResource((S_Actor_SubResource_8018F848 *)arg0->f74, 0x48);
@@ -931,7 +931,7 @@ void fn_80190DF4(SlgUnitStateAtkUnion *arg0)
   new_var2 = &(void *)mgr;
   if ((p = arg0->f78) != NULL)
   {
-    SlgUnit_CheckMdlNumber((s32) p, 0x26, 0, -1);
+    SlgUnit_SetMdlNumber((s32) p, 0x26, 0, -1);
   }
   mgr = gSlgMain;
   SlgUnitSys_UnholdDamage((*new_var2) ? (mgr->f88) : (NULL));

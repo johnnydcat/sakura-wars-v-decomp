@@ -1,7 +1,7 @@
 #ifndef CLS_OBJ803DF4E0_H
 #define CLS_OBJ803DF4E0_H
 /* IzBase: vtable IzBase_vtbl (auto/text_8000B5C4.c); ctor/dtor IzBase_dtor, fn_8006723C, MrsPalette_dtor, MrsResObject_dtor */
-/* The base itself is small (IzSegment allocates 0x34 bytes; ScrProcess has its own members from 0x20): the members
+/* The base itself is small (IzSegment allocates 0x34 bytes; ScrHandle has its own members from 0x20): the members
  * from 0x20 on are the most common subclass use. A subclass that uses them differently spells its own list after
  * Obj803DF4E0_HEAD20_MEMBERS (and may reuse Obj803DF4E0_MID20_MEMBERS 0x20-0x30 / Obj803DF4E0_TAIL30_MEMBERS 0x30-0x80). */
 #define Obj803DF4E0_MEMBERS \

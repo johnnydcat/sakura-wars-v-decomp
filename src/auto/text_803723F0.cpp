@@ -164,7 +164,7 @@ void HyPaletteSystem_Free(s32 arg0, s32 arg1) {
     IzFree(arg1, 0);
 }
 
-s32 HyPaletteUnit_ClearLoaded(T_fn_803725FC_arg0 *arg0) {
+s32 HyPaletteUnit_ClearFlag20000000(T_fn_803725FC_arg0 *arg0) {
     arg0->f4 = (s32) (arg0->f4 & 0xDFFFFFFF);
     return 1;
 }

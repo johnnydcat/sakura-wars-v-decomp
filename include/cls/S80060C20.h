@@ -1,6 +1,6 @@
 #ifndef CLS_S80060C20_H
 #define CLS_S80060C20_H
-/* S80060C20: first parameter of fn_800617C8, fn_80061830 */
+/* S80060C20: first parameter of CollResult_dtor, CollResult_FreeChain */
 #define S80060C20_MEMBERS \
     union { \
         struct { f32 f0; f32 f4; f32 f8; f32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; }; \

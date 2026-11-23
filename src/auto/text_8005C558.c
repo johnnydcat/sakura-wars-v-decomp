@@ -456,7 +456,7 @@ void fn_8005CF6C(AbkAction11 *arg0, T_fn_8005CF6C_arg1 *arg1, void *arg2, f32 *a
 
 void fn_8005D03C(AbkAction11 *arg0, Vec4_8003EB0C *arg1, s32 arg2, const Vec4_8003EB0C *arg3);
 void fn_8005D03C(AbkAction11 *arg0, Vec4_8003EB0C *arg1, s32 arg2, const Vec4_8003EB0C *arg3) {
- M2C_UNK HyObject_GetNodeWorldMatrix(void *, void *, s32, s32);
+ M2C_UNK HyObject_ConcatNodeMatrix(void *, void *, s32, s32);
  M2C_UNK IzMtx_GetTrans(f32 *, void *);
  M2C_UNK IzMtx_MultVec(f32 *, void *, f32 *);
  f32 matrix[12];
@@ -470,7 +470,7 @@ void fn_8005D03C(AbkAction11 *arg0, Vec4_8003EB0C *arg1, s32 arg2, const Vec4_80
  if (p) {
  if (arg0->f8_1->f10->f18==1) arg2=arg0->f20;
  value=data->f34;
- HyObject_GetNodeWorldMatrix(p,matrix,arg2,ABDA_SWAP32(value));
+ HyObject_ConcatNodeMatrix(p,matrix,arg2,ABDA_SWAP32(value));
  IzMtx_MultVec((f32 *)arg1,matrix,(f32 *)arg3);
  }
  break;

@@ -293,7 +293,7 @@ M2C_UNK fn_8014BD4C(void *);
 s32 SlgArmsBase_CountDown(void *);
 typedef void Ret8015DD94;
 Ret8015DD94 SlgArmsProtectsHelpMeBase_Setup(SlgArmsProtectsHelpMeBase *);
-M2C_UNK fn_8015E774(SlgArmsProtectsHelpMeBase *);
+M2C_UNK SlgArmsProtectsHelpMeBase_StartClose(SlgArmsProtectsHelpMeBase *);
 s32 SlgArmsSmallNCCreateInst(void *,s32);
 void *GnkNewArray(s32);
 void SlgArmsProtectsHelpMeBase_SetupGauge(SlgArmsProtectsHelpMeBase *);
@@ -335,7 +335,7 @@ void SlgArmsProtectsHelpMeBase_Phase2Pre(SlgArmsProtectsHelpMeBase *arg0) {
  arg0->f4C=4;
  }
  break;
- case 5:fn_8015E774(arg0);break;
+ case 5:SlgArmsProtectsHelpMeBase_StartClose(arg0);break;
  case 6:if(SlgArmsBase_CountDown(arg0)) arg0->f4C=7;break;
  case 8:if(SlgArmsBase_CountDown(arg0)) arg0->f4C = 5;break;
  }
@@ -573,14 +573,14 @@ node->fF0&=~0x8000;
 }
 }
 
-void SlgArmsProtectsHelpMeBase_GetText(void) {
+void SlgArmsProtectsHelpMeBase_Slot4C(void) {
 
 }
 
 void SlgArmsProtectsHelpMeBase_SetupGauge(SlgArmsProtectsHelpMeBase *arg0) {
 M2C_UNK SlgArmsBase_CreatePrimitiveGauge(void*,s32);
 M2C_UNK fn_8014BE10(void*,s32);
-M2C_UNK fn_800B7980(void*,void*,void*,void*,void*);
+M2C_UNK Obj803EC4A8_AddQuadSegment(void*,void*,void*,void*,void*);
 M2C_UNK SlgArmsSprite_SetupCoordinatePrim(void*,void*,s32);
 
 GaugeRect8015 rect;
@@ -592,7 +592,7 @@ f32 lo,hi,ratio;
 SlgArmsBase_CreatePrimitiveGauge(arg0,arg0->f1C4*2);
 fn_8014BE10(arg0,1);
 rect=lbl_803C0520;
-fn_800B7980(*arg0->f70,&rect.v[0],&rect.v[2],&rect.v[4],&rect.v[6]);
+Obj803EC4A8_AddQuadSegment(*arg0->f70,&rect.v[0],&rect.v[2],&rect.v[4],&rect.v[6]);
 hi=1.0f;
 k=0;
 lo=0.0f;
@@ -691,7 +691,7 @@ M2C_UNK SlgArmsProtectsHelpMeBase_UpdateColor(SlgArmsProtectsHelpMeBase *arg0) {
     self->slot21();
 }
 
-M2C_UNK fn_8015E774(SlgArmsProtectsHelpMeBase *arg0) {
+M2C_UNK SlgArmsProtectsHelpMeBase_StartClose(SlgArmsProtectsHelpMeBase *arg0) {
     typedef struct Motion8015E774 {
         s32 type;
         f32 a;
@@ -737,7 +737,7 @@ M2C_UNK fn_8015E774(SlgArmsProtectsHelpMeBase *arg0) {
     Actor_Slot19((Actor *)arg0);
 }
 
-void SlgArmsProtectsHelpMeBase_Cancel(void) {
+void SlgArmsProtectsHelpMeBase_Slot54(void) {
 
 }
 
@@ -868,8 +868,8 @@ void *SlgArmsProtects_dtor(void *arg0, s32 arg1) {
 void SlgArmsProtects_Phase2Pre(SlgArmsProtectsHelpMeBase *arg0) {
     s32 SlgArmsBase_CountDown(void *);
     void SlgArmsProtectsHelpMeBase_Phase2Pre(SlgArmsProtectsHelpMeBase *);
-    M2C_UNK fn_8015E774(SlgArmsProtectsHelpMeBase *);
-    M2C_UNK SlgMesWin_IsEndDisplay(void *);
+    M2C_UNK SlgArmsProtectsHelpMeBase_StartClose(SlgArmsProtectsHelpMeBase *);
+    M2C_UNK SlgMesWin_RequestEndDisplay(void *);
     extern S8019E6A8 *gSlgMesWin;
     
     S8019E6A8 *obj;
@@ -886,7 +886,7 @@ void SlgArmsProtects_Phase2Pre(SlgArmsProtectsHelpMeBase *arg0) {
         }
         if (flag != 0) {
             if (obj != 0) {
-                SlgMesWin_IsEndDisplay(obj);
+                SlgMesWin_RequestEndDisplay(obj);
             }
             arg0->f4C = 0xA;
             arg0->f54 = 10.0f;
@@ -895,13 +895,13 @@ void SlgArmsProtects_Phase2Pre(SlgArmsProtectsHelpMeBase *arg0) {
     case 10:
         if (SlgArmsBase_CountDown(arg0) != 0) {
             arg0->f4 |= 1;
-            fn_8015E774(arg0);
+            SlgArmsProtectsHelpMeBase_StartClose(arg0);
         }
         break;
     }
 }
 
-void SlgArmsProtects_GetText(SlgArmsProtects *arg0) {
+void SlgArmsProtects_Slot4C(SlgArmsProtects *arg0) {
  s32 SlgGetCharCategory(s32);
  M2C_UNK SlgArmsProtectsHelpMeBase_UpdateColor(SlgArmsProtectsHelpMeBase *);
  M2C_UNK SlgArmsBase_CoordinateTexts(void *);
@@ -954,7 +954,7 @@ typedef struct T_fn_8015EE58_arg0 {
     u8 p0[0x34];
     u8 f34;
 } T_fn_8015EE58_arg0;
-void SlgArmsProtects_Cancel(T_fn_8015EE58_arg0 *arg0) {
+void SlgArmsProtects_Slot54(T_fn_8015EE58_arg0 *arg0) {
     EventSink8015 *vEventSink80152 = (EventSink8015 *)(&arg0->f34);
     vEventSink80152->send(0x74);
 }
@@ -1039,16 +1039,16 @@ void *SlgArmsProtects_vtbl[24] = {
     &IzTask_Phase1Post, &SlgArmsProtects_Phase2Pre, &SlgArmsBase_Phase2Post, &SlgArmsProtectsHelpMeBase_Phase3Pre,
     &SlgArmsProtectsHelpMeBase_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsProtectsHelpMeBase_Kill, 0, 0,
-    &SlgArmsProtects_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgArmsProtects_GetText,
-    &SlgArmsProtects_Slot50, &SlgArmsProtects_Cancel, &SlgArmsProtects_Decide, &SlgArmsProtectsHelpMeBase_Slot5C
+    &SlgArmsProtects_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgArmsProtects_Slot4C,
+    &SlgArmsProtects_Slot50, &SlgArmsProtects_Slot54, &SlgArmsProtects_Decide, &SlgArmsProtectsHelpMeBase_Slot5C
 };
 void *SlgArmsProtectsHelpMeBase_vtbl[24] = {
     0, 0, &SlgArmsProtectsHelpMeBase_dtor, &SlgArmsProtectsHelpMeBase_Phase1Pre,
     &IzTask_Phase1Post, &SlgArmsProtectsHelpMeBase_Phase2Pre, &SlgArmsBase_Phase2Post, &SlgArmsProtectsHelpMeBase_Phase3Pre,
     &SlgArmsProtectsHelpMeBase_Phase3Post, &IzTask_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgArmsProtectsHelpMeBase_Kill, 0, 0,
-    &SlgArmsProtectsHelpMeBase_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgArmsProtectsHelpMeBase_GetText,
-    &SlgArmsProtectsHelpMeBase_Slot50, &SlgArmsProtectsHelpMeBase_Cancel, &SlgArmsProtectsHelpMeBase_Decide, &SlgArmsProtectsHelpMeBase_Slot5C
+    &SlgArmsProtectsHelpMeBase_dtor_thunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage, &SlgArmsProtectsHelpMeBase_Slot4C,
+    &SlgArmsProtectsHelpMeBase_Slot50, &SlgArmsProtectsHelpMeBase_Slot54, &SlgArmsProtectsHelpMeBase_Decide, &SlgArmsProtectsHelpMeBase_Slot5C
 };
 void *SlgArmsRes_vtbl[14] = {
     0, 0, &SlgArmsRes_dtor, &IzTask_Phase1Pre,

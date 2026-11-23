@@ -216,7 +216,7 @@ void SlgArmsBase_Phase3Pre(SlgArmsBase *arg0) {
     M2C_UNK SlgArmsSprite_Draw(void *);
     M2C_UNK SlgArmsPrimitiveGauge_Draw(void *);
     M2C_UNK SlgArmsText_Draw(void *);
-    M2C_UNK GnuParts_DrawRoot2(void *);
+    M2C_UNK GnuParts_DrawRootSorted(void *);
     s32 i;
     Obj804026CC_f1DC *p;
     SlgArmsText *q;
@@ -242,7 +242,7 @@ void SlgArmsBase_Phase3Pre(SlgArmsBase *arg0) {
                         }
                     }
                 }
-                GnuParts_DrawRoot2(&arg0->unk78);
+                GnuParts_DrawRootSorted(&arg0->unk78);
             } else {
                 s32 j;
 
@@ -468,7 +468,7 @@ void fn_8014BE10(SlgArmsSimpleWindow *arg0, s32 arg1) {
     s32 GnkNew(s32);
     s32 GnkNewArray(s32);
     void fn_8014C264(SlgArmsBase *);
-    s32 fn_800B784C(s32, s32);
+    s32 Obj803EC4A8_ctor(s32, s32);
     s32 i;
     s32 obj;
 
@@ -478,7 +478,7 @@ void fn_8014BE10(SlgArmsSimpleWindow *arg0, s32 arg1) {
     for (i = 0; i < arg0->f74; i++) {
         obj = GnkNew(0x24);
         if (obj != 0) {
-            obj = fn_800B784C(obj, 1);
+            obj = Obj803EC4A8_ctor(obj, 1);
         }
         ((s32 *)arg0->f70)[i] = obj;
     }

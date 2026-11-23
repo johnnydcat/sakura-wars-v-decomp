@@ -213,7 +213,7 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
     s32 SysGetMaxEpisode(void);
     void SysSetMaxEpisode(s32);
     void SysSortHeroinesByTrust(s32 *, s32);
-    s32 SysIsHeroineMet(s32);
+    s32 SysIsHeroineStatePositive(s32);
     s32 SysIsLastPartOfEpisode(void);
     s32 fn_80007BA4(s32);
     void fn_800DFD18(void *, s32);
@@ -283,7 +283,7 @@ void *SysTrustChart_ctor(SysTrustChart *arg0, void *arg1, s32 arg2,T_800DF8CC_2 
         p = table.values;
         for (i = 0, off = 0; i < 5; i++, p++, off += 0x18) {
             e = (T_SysTrustChart_ctor_e *)(obj + off);
-            e->f84 = SysIsHeroineMet(*p);
+            e->f84 = SysIsHeroineStatePositive(*p);
             e->f88 = *p - 2;
             ((V_SysTrustChart_ctor_obj_off *)(obj + off))->f8C = SysIsLastPartOfEpisode() ? 1 : fn_80007BA4(*p);
             V_SysTrustChart_ctor_obj_off *vV_fn_800DF998_obj_off = (V_SysTrustChart_ctor_obj_off *)(obj + off);

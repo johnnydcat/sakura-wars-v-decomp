@@ -218,7 +218,7 @@ void GnuPartsAction_AddTarget(void*,void*);
 s32 GnuPartsAction_AddKeyFrame(void*,s32,s32);
 void *GnuPartsAction_FindAction(void*,s32);
 void GnuKeyFrame_Init(void*,s32,s32,f32);
-void GnuKeyFrame_SetKeys(void*,f32,f32,f32,f32,f32);
+void GnuKeyFrame_AddKey(void*,f32,f32,f32,f32,f32);
 s32 zero1,zero2;
 T800818E4_obj *obj; T8008154C_node *node; void *x; T800818E4_node *y; void *z; void *p; void *track; void *track2; void *track3; void *track4;
 f32 scale;
@@ -248,27 +248,27 @@ case 1:scale=1.0f;arg0->f4|=0x4000;break;
 }
 track=GnuPartsAction_FindAction(node->f8,GnuPartsAction_AddKeyFrame(node->f8,0,0));
 GnuKeyFrame_Init(track,0,8,100.0f);
-GnuKeyFrame_SetKeys(track,0.0f,100.0f,arg0->f40,arg0->f4C,scale);
+GnuKeyFrame_AddKey(track,0.0f,100.0f,arg0->f40,arg0->f4C,scale);
 track2=GnuPartsAction_FindAction(node->f10,GnuPartsAction_AddKeyFrame(node->f10,0,1));
 GnuKeyFrame_Init(track2,0,8,100.0f);
-GnuKeyFrame_SetKeys(track2,0.0f,100.0f,arg0->f44,arg0->f50,scale);
+GnuKeyFrame_AddKey(track2,0.0f,100.0f,arg0->f44,arg0->f50,scale);
 track3=GnuPartsAction_FindAction(node->f10,GnuPartsAction_AddKeyFrame(node->f10,2,3));
 GnuKeyFrame_Init(track3,0,8,100.0f);
-GnuKeyFrame_SetKeys(track3,0.0f,100.0f,arg0->f48,arg0->f54,scale);
+GnuKeyFrame_AddKey(track3,0.0f,100.0f,arg0->f48,arg0->f54,scale);
 track4=GnuPartsAction_FindAction(node->fC,GnuPartsAction_AddKeyFrame(node->fC,8,0));
 GnuKeyFrame_Init(track4,0,8,100.0f);
 switch(node->f4){
 case 0:
-GnuKeyFrame_SetKeys(track4,0.0f,33.3333321f,255.0f,0.0f,0.0f);
-GnuKeyFrame_SetKeys(track4,66.6666641f,100.0f,0.0f,0.0f,1.0f);
+GnuKeyFrame_AddKey(track4,0.0f,33.3333321f,255.0f,0.0f,0.0f);
+GnuKeyFrame_AddKey(track4,66.6666641f,100.0f,0.0f,0.0f,1.0f);
 y->f74=(y->f74&0xffffff)|0xff000000;
 y->f78=(y->f78&0xffffff)|0xff000000;
 y->f7C=(y->f7C&0xffffff)|0xff000000;
 y->f80=(y->f80&0xffffff)|0xff000000;
 break;
 case 1:
-GnuKeyFrame_SetKeys(track4,0.0f,33.3333321f,0.0f,0.0f,0.0f);
-GnuKeyFrame_SetKeys(track4,66.6666641f,100.0f,0.0f,255.0f,1.0f);
+GnuKeyFrame_AddKey(track4,0.0f,33.3333321f,0.0f,0.0f,0.0f);
+GnuKeyFrame_AddKey(track4,66.6666641f,100.0f,0.0f,255.0f,1.0f);
 y->f74&=0xffffff;
 y->f78&=0xffffff;
 y->f7C&=0xffffff;
@@ -286,7 +286,7 @@ void MrsSlideNc_exec(S800818E4 *arg0) {
     f32 MrsGetFadeSpeed(void);
     void MrsUnit_SetResult(void *, s32 *);
     s32 ScrSystem_Get(void);
-    void *ScrSystem_FindHandle(s32, s32);
+    void *ScrSystem_FindProcess(s32, s32);
     void GnuPartsAction_Start(void *, s32, f32, f32, f32);
     s32 sp8;
     s32 mgr;
@@ -345,7 +345,7 @@ void MrsSlideNc_exec(S800818E4 *arg0) {
         }
         MrsSlideNc_DeleteAll((MrsSlideNc *)arg0);
         if (arg0->f34 >= 2) {
-            obj = (T800818E4_obj *)ScrSystem_FindHandle(ScrSystem_Get(), arg0->f3C);
+            obj = (T800818E4_obj *)ScrSystem_FindProcess(ScrSystem_Get(), arg0->f3C);
             if (obj != NULL) obj->f1C--;
         }
         sp8 = 0;

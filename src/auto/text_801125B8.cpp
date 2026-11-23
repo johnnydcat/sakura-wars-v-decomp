@@ -202,14 +202,14 @@ void SlgUnitTenkafubu_Phase2Pre(SlgUnitTenkafubu *arg0);
 void SlgUnitTenkafubuStateAtkNormal_Kill(SlgUnitTenkafubuStateAtkNormal *arg0);
 void SlgUnitTenkafubuStateAtkNormal_Phase2Pre(SlgUnitTenkafubuStateAtkNormal *arg0);
 M2C_UNK SlgUnitTenkafubuStateAtkNormal_OnMessage(SlgUnitTenkafubuStateAtkNormal *arg0, s32 arg1);
-void SlgUnitTenkafubuStateAtkNormal_Hit(SlgUnitTenkafubuStateAtkNormal *arg0);
+void SlgUnitTenkafubuStateAtkNormal_Slot58(SlgUnitTenkafubuStateAtkNormal *arg0);
 void SlgUnitTenkafubuStateAtkSpecial_Kill(SlgUnitTenkafubuStateAtkSpecial *arg0);
 void SlgUnitTenkafubuStateAtkSpecial_Phase2Pre(SlgUnitTenkafubuStateAtkSpecial *arg0);
 void SlgUnitTenkafubuStateAtkSpecial_OnMessage(s32 arg0);
 void SlgUnitTenkafubuStateDestroy_Kill(SlgUnitTenkafubuStateDestroy *arg0);
 void SlgUnitTenkafubuStateDestroy_Phase2Pre(SlgUnitTenkafubuStateDestroy *arg0);
 void * SlgThinkTenkafubuCustom1_dtor(SlgThinkTenkafubuCustom1 *arg0, s32 arg1);
-void SlgThinkTenkafubuCustom1_Execute(SlgThinkTenkafubuCustom1 *arg0);
+void SlgThinkTenkafubuCustom1_Phase2(SlgThinkTenkafubuCustom1 *arg0);
 s32 SlgUnitTenkafubuThinker_GetThinkCost(s32 arg0, s32 arg1);
 s32 SlgUnitTenkafubuThinker_IsThinkEnabled(SlgUnitTenkafubuThinker *arg0, s32 arg1);
 s32 SlgUnitTenkafubuThinker_CreateThink(SlgUnitTenkafubuThinker *arg0, s32 arg1);
@@ -230,7 +230,7 @@ M2C_UNK SlgUnitStateAtkNormal_Slot4C(void *);
 void SlgUnitStateAtkNormal_Phase1Pre();
 M2C_UNK SlgUnitStateAtkSpecial_Slot4C(void *);
 M2C_UNK SlgUnitStateAtkSpecial_Phase4Pre(void *);
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 extern void SlgUnitStateAtkNormal_Phase3Pre();
 extern void SlgUnitStateAtkNormal_Phase4Pre();
 extern void SlgUnitStateAtkSpecial_Phase1Pre();
@@ -247,36 +247,36 @@ extern void SlgUnit_Phase2Post();
 extern void SlgUnit_Phase3Pre();
 extern void SlgUnit_Phase3Post();
 extern void SlgUnit_Phase4Post();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A7E28();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_SlotB4();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
 extern void SlgUnit_Draw();
-extern void fn_801B9138();
+extern void SlgUnit_Slot70();
 extern void SlgUnit_OnMessage();
 extern void SlgUnit_BroadcastMessage();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
-extern void fn_801BF250();
-extern void fn_801BFB38();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
 extern void SlgUnit_EnableCollision();
 extern void SlgUnit_DisableCollision();
-extern void fn_801C0258();
-extern void fn_801C03C4();
+extern void SlgUnit_SlotD0();
+extern void SlgUnit_Slot6C();
 extern void SlgThinkCtrl_Kill();
 extern void SlgThinkCtrl_Phase2Pre();
 extern void SlgThinkCtrl_Phase3Pre();
@@ -292,10 +292,10 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *SlgUnitTenkafubuStateDestroy_vtbl[0x16] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateDestroy_dtor, (void *)SlgUnitStateDestroy_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitTenkafubuStateDestroy_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateDestroy_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateDestroy_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTenkafubuStateDestroy_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateDestroy_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitStateDestroy_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)0x00000000 };
 void *SlgUnitTenkafubuStateAtkSpecial_vtbl[0x22] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateAtkSpecial_dtor, (void *)SlgUnitStateAtkSpecial_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitTenkafubuStateAtkSpecial_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkSpecial_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkSpecial_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTenkafubuStateAtkSpecial_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateAtkSpecial_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitTenkafubuStateAtkSpecial_OnMessageThunk, (void *)SlgUnitStateAtkSpecial_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkSpecial_Slot54, (void *)SlgUnitStateAtkSpecial_Slot58, (void *)SlgUnitStateAtkSpecial_Slot5C, (void *)SlgUnitStateAtkSpecial_Slot60, (void *)SlgUnitStateAtkSpecial_Slot64, (void *)SlgUnitStateAtkSpecial_Slot68, (void *)SlgUnitStateAtkSpecial_Slot6C, (void *)SlgUnitStateAtkSpecial_Slot70, (void *)SlgUnitStateAtkSpecial_Slot74, (void *)SlgUnitStateAtkSpecial_Slot78, (void *)SlgUnitStateAtkSpecial_Slot7C, (void *)SlgUnitStateAtkSpecial_Slot80, (void *)SlgUnitTenkafubuStateAtkSpecial_OnMessage };
-void *SlgUnitTenkafubuStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateAtkNormal_dtor, (void *)SlgUnitStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitTenkafubuStateAtkNormal_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTenkafubuStateAtkNormal_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateAtkNormal_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitTenkafubuStateAtkNormal_OnMessageThunk, (void *)SlgUnitStateAtkNormal_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitTenkafubuStateAtkNormal_Hit, (void *)SlgUnitTenkafubuStateAtkNormal_OnMessage };
+void *SlgUnitTenkafubuStateAtkNormal_vtbl[0x18] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateAtkNormal_dtor, (void *)SlgUnitStateAtkNormal_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgUnitTenkafubuStateAtkNormal_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgUnitStateAtkNormal_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgUnitStateAtkNormal_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTenkafubuStateAtkNormal_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuStateAtkNormal_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgUnitTenkafubuStateAtkNormal_OnMessageThunk, (void *)SlgUnitStateAtkNormal_Slot4C, (void *)SlgUnitStateBase_CanChangeState, (void *)SlgUnitStateAtkNormal_BeginStep, (void *)SlgUnitTenkafubuStateAtkNormal_Slot58, (void *)SlgUnitTenkafubuStateAtkNormal_OnMessage };
 void *SlgUnitTenkafubuThinker_vtbl[0x17] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuThinker_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SlgThinkCtrl_Phase2Pre, (void *)IzTask_Phase2Post, (void *)SlgThinkCtrl_Phase3Pre, (void *)IzTask_Phase3Post, (void *)SlgThinkCtrl_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgThinkCtrl_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubuThinker_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgUnitTenkafubuThinker_CreateThink, (void *)SlgUnitTenkafubuThinker_IsThinkEnabled, (void *)SlgUnitTenkafubuThinker_GetThinkCost, (void *)SlgThinkCtrl_EvaluateTarget };
-void *SlgThinkTenkafubuCustom1_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkTenkafubuCustom1_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkTenkafubuCustom1_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkTenkafubuCustom1_Execute, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4 };
-void *SlgUnitTenkafubu_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubu_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)SlgUnitTenkafubu_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTenkafubu_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubu_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnit_OnMessageThunk, (void *)SlgUnit_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitTenkafubu_CreateState, (void *)fn_801BF250, (void *)fn_801BFB38, (void *)SlgUnit_IsTurnSide, (void *)fn_801C03C4, (void *)fn_801B9138, (void *)fn_801A789C, (void *)fn_801A78F0, (void *)fn_801A7A0C, (void *)fn_801A7B10, (void *)fn_801A7C78, (void *)fn_801A8000, (void *)fn_801A80F4, (void *)fn_801A82DC, (void *)fn_801A8368, (void *)fn_801A8578, (void *)fn_801A86D4, (void *)fn_801A8AB8, (void *)fn_801A8D50, (void *)fn_801A8DE0, (void *)fn_801A8EBC, (void *)fn_801B7410, (void *)fn_801A7E28, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnitTenkafubu_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)fn_801C0258, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
+void *SlgThinkTenkafubuCustom1_vtbl[0xB] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkTenkafubuCustom1_dtor, (void *)0x00000000, (void *)0x00000000, (void *)SlgThinkTenkafubuCustom1_dtorThunk, (void *)SlgMsgNode_BroadcastMessage, (void *)SlgMsgNode_OnMessage, (void *)SlgThinkTenkafubuCustom1_Phase2, (void *)SlgThinkBase_Phase3, (void *)SlgThinkBase_Phase4 };
+void *SlgUnitTenkafubu_vtbl[0x3A] = { (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubu_dtor, (void *)SlgUnit_Phase1Pre, (void *)SlgUnit_Phase1Post, (void *)SlgUnitTenkafubu_Phase2Pre, (void *)SlgUnit_Phase2Post, (void *)SlgUnit_Phase3Pre, (void *)SlgUnit_Phase3Post, (void *)IzTask_Phase4Pre, (void *)SlgUnit_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)SlgUnitTenkafubu_Kill, (void *)0x00000000, (void *)0x00000000, (void *)SlgUnitTenkafubu_dtorThunk, (void *)SlgUnit_BroadcastMessageThunk, (void *)SlgUnit_OnMessageThunk, (void *)SlgUnit_OnMessage, (void *)SlgUnit_BroadcastMessage, (void *)SlgUnit_Draw, (void *)SlgUnit_PreDraw, (void *)SlgUnitTenkafubu_CreateState, (void *)SlgUnit_Slot60, (void *)SlgUnit_Slot64, (void *)SlgUnit_IsTurnSide, (void *)SlgUnit_Slot6C, (void *)SlgUnit_Slot70, (void *)SlgUnit_Slot74, (void *)SlgUnit_Slot78, (void *)SlgUnit_Slot7C, (void *)SlgUnit_Slot80, (void *)SlgUnit_Slot84, (void *)SlgUnit_Slot88, (void *)SlgUnit_Slot8C, (void *)SlgUnit_Slot90, (void *)SlgUnit_Slot94, (void *)SlgUnit_Slot98, (void *)SlgUnit_Slot9C, (void *)SlgUnit_SlotA0, (void *)SlgUnit_SlotA4, (void *)SlgUnit_SlotA8, (void *)SlgUnit_SlotAC, (void *)SlgUnit_SlotB0, (void *)SlgUnit_SlotB4, (void *)SlgUnit_PlaySe, (void *)SlgUnit_StopSe, (void *)SlgUnitTenkafubu_CreateThinker, (void *)SlgUnit_ScriptCommand, (void *)SlgUnit_EnableCollision, (void *)SlgUnit_DisableCollision, (void *)SlgUnit_SlotD0, (void *)SlgUnit_SaveState, (void *)SlgUnit_LoadState, (void *)SlgUnit_SuspendChar, (void *)SlgUnit_ResumeChar, (void *)0x00000000 };
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -578,7 +578,7 @@ M2C_UNK SlgUnitTenkafubuStateAtkNormal_OnMessage(SlgUnitTenkafubuStateAtkNormal 
     }
 }
 
-void SlgUnitTenkafubuStateAtkNormal_Hit(SlgUnitTenkafubuStateAtkNormal *arg0) {
+void SlgUnitTenkafubuStateAtkNormal_Slot58(SlgUnitTenkafubuStateAtkNormal *arg0) {
  M2C_UNK SlgUnitStateAtkNormal_Slot58(void *);
  M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
  f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
@@ -993,7 +993,7 @@ void *SlgThinkTenkafubuCustom1_dtor(SlgThinkTenkafubuCustom1 *arg0, s32 arg1) {
     return arg0;
 }
 
-void SlgThinkTenkafubuCustom1_Execute(SlgThinkTenkafubuCustom1 *arg0) {
+void SlgThinkTenkafubuCustom1_Phase2(SlgThinkTenkafubuCustom1 *arg0) {
 u32 SlgUnit_RemapResId(void*,s32);
 M2C_UNK SlgUnit_RequestState(void*,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,f32);
 void *SlgUnit_CreateAbkFromDesc(void*,s32,s32,s32);
@@ -1008,7 +1008,7 @@ M2C_UNK IzVec_Sub(void*,void*,void*);
 M2C_UNK IzVec_Normalize(void*,void*);
 s32 SlgDirToYaw(f32*);
 M2C_UNK SlgUnit_UpdateTransform(void*);
-M2C_UNK SlgUnit_SaveTurnStartPos(s32);
+M2C_UNK SlgUnit_SavePosition(s32);
 M2C_UNK fn_801C6614(void*);
 void fn_801BFED8(void*,s16);
 f32 IzVecDistance(void*,void*);
@@ -1118,7 +1118,7 @@ owner->fA4|=0x02000000;
 owner->fB0|=0x40;
 }
 SlgUnit_UpdateTransform(arg0->f2C);
-SlgUnit_SaveTurnStartPos((s32)arg0->f2C);
+SlgUnit_SavePosition((s32)arg0->f2C);
 owner=arg0->f2C;
 owner->fDC=owner->fBC;
 owner->fE0=owner->fC0;

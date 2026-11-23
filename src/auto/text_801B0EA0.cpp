@@ -6,7 +6,7 @@
 #include "cls/S801B0EA0.h"
 #include "cls/S801B27DC.h"
 #include "cls/SlgUnit.h"
-#include "cls/ScrHandle.h"
+#include "cls/ScrProcess.h"
 #include "cls/HyBase.h"
 #include "cls/S80175A60.h"
 #include "cls/S8019F284.h"
@@ -277,12 +277,12 @@ M2C_UNK HyEnv_CommitAttr(void *);
 M2C_UNK HyObject_SetFrame(s32, f32);
 M2C_UNK HyObject_SetMorphFrame(s32, f32);
 
-/* SlgUnit_GetTeamData returns the actor's motion state */
+/* SlgUnit_GetFieldData returns the actor's motion state */
 typedef struct T_fn_801C116C_ret {
     u8 p0[0x13C];
     s32 f13C;
 } T_fn_801C116C_ret;
-T_fn_801C116C_ret *SlgUnit_GetTeamData(void *);
+T_fn_801C116C_ret *SlgUnit_GetFieldData(void *);
 
 typedef struct ReqB ReqB;
 
@@ -333,7 +333,7 @@ M2C_UNK HyEnv_SetMatrix(s32,void*);
 
 void SlgLight_ClearLights(void);
 
-void SlgLight_DrawLightPart(void);
+void fn_8019B310(void);
 
 extern const char lbl_803C2BB0[];
 
@@ -463,7 +463,7 @@ typedef struct S_Motion_SegApplyFloats_801B0EA0_f1BC {
     u8 f8;
     u8 f9;
 } S_Motion_SegApplyFloats_801B0EA0_f1BC;
-s32 SlgUnit_CheckMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 SlgUnit_SetMdlNumber(S_Motion_SegApplyFloats_801B0EA0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK SlgUnit_DeleteAbks(s32, s32);
     M2C_UNK HyObject_ClearBlend(void *);
     M2C_UNK HyObject_SetModel(void *, s32);
@@ -704,7 +704,7 @@ if(lbl_8056F518) {
 SlgLight_ClearLights();
 if(lbl_8056FF78) {lbl_8056F518=0;AbkPlayer_Draw(lbl_8056FF78);}
 }
-} else if(lbl_8056F518!=1) {SlgLight_ClearLights();SlgLight_DrawLightPart();}
+} else if(lbl_8056F518!=1) {SlgLight_ClearLights();fn_8019B310();}
 Actor_v20((Obj80406E20V *)arg0);
 Actor_v19((Obj80406E20V *)arg0);
 HyEnv_PopAttr(((s32)mgr));
@@ -760,7 +760,7 @@ f32 opacity,distance,scale,offset,width,hitDistance;
 u8 *defaultHit,*defaultPlane;
 u32 count;
 void *matrix;
-S801B0EA0 *object; S801B1B48_collision *hit; ScrHandle *resource;
+S801B0EA0 *object; S801B1B48_collision *hit; ScrProcess *resource;
 u32 i;
 S80175A60 *stage; void *transform; S801B0EA0_f1F0_f3C *res; T_fn_801B1B48_entry *entry; S801B1B48_collision *collision;
 u32 j;
@@ -956,7 +956,7 @@ void fn_801B2934(SlgUnitTn2 *arg0, HyObject *arg1) {
  clear:
  arg1->fC8=0; return;
  }
- if(SlgUnit_GetTeamData(arg0)->f13C<0) goto clear;
+ if(SlgUnit_GetFieldData(arg0)->f13C<0) goto clear;
  if(arg0->f8C->f30!=0) {
  HyEnv_CommitAttr((void *)vi);
  HyAttr_SetFlags(((s32)vi->f120),-1,0x800000);
@@ -964,7 +964,7 @@ void fn_801B2934(SlgUnitTn2 *arg0, HyObject *arg1) {
  if(entry==0) goto clear; /* goto ladder: a switch compiles to a different compare sequence */
  goto type1;
  }
- id=SlgUnit_GetTeamData(arg0)->f13C;
+ id=SlgUnit_GetFieldData(arg0)->f13C;
  p=gSlgWork->f54;
  if(p) {
  table=p->f48;

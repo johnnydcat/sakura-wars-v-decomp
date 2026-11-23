@@ -309,10 +309,10 @@ void AmvCamera_Reset(AmvCamera *);
 void AmvCamera_UpdateFollow(AmvCamera *);
 void AmvCamera_UpdateCurve(AmvCamera *);
 void AmvCamera_SetPreset(AmvCamera *, s32);
-s32 AmvControl_IsReady(void *);
-void AmvControl_GetHostPos(s32, M2C_UNK *);
+s32 AmvConductor_IsReady(void *);
+void AmvConductor_GetHostPos(s32, M2C_UNK *);
 s32 fn_801E6AE8(void *);
-s32 AmvControl_GetNearLobbyPlace(void *);
+s32 AmvConductor_GetNearEventPuppetPlace(void *);
 
 M2C_UNK GnkMainHeapFree(void *, s32);
 M2C_UNK GnkTask_dtor(void *, s32);
@@ -405,7 +405,7 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
         break;
     }
     case 1:
-        if (AmvControl_IsReady((void *)arg0->f34) != 0) {
+        if (AmvConductor_IsReady((void *)arg0->f34) != 0) {
             arg0->f70 = 2;
             AmvCamera_Reset(arg0);
         }
@@ -427,8 +427,8 @@ void AmvCamera_Phase2Pre(AmvCamera *arg0) {
             AmvCamera_UpdateCurve(arg0);
             arg0->f80 += lbl_80573F0C;
         } else {
-            arg0->f7C = AmvControl_GetNearLobbyPlace((void *)arg0->f34);
-            AmvControl_GetHostPos(arg0->f34, pos);
+            arg0->f7C = AmvConductor_GetNearEventPuppetPlace((void *)arg0->f34);
+            AmvConductor_GetHostPos(arg0->f34, pos);
             if (fn_801E6AE8((void *)arg0->f34) & 1) {
                 Block6648 a = lbl_803C5C50;
                 if (arg0->f90 != 0) {
@@ -572,7 +572,7 @@ void AmvCamera_UpdateFollow(AmvCamera *arg0) {
     void AmvCamera_CalcType3(AmvCamera *, M2C_UNK *);
     void AmvCamera_CalcType4(AmvCamera *, M2C_UNK *);
     M2C_UNK AmvCamera_CalcType5(AmvCamera *, M2C_UNK *);
-    void AmvControl_GetHostPos(s32, M2C_UNK *);
+    void AmvConductor_GetHostPos(s32, M2C_UNK *);
     void fn_801E7A54(s32);
     
     M2C_UNK sp8;
@@ -581,7 +581,7 @@ void AmvCamera_UpdateFollow(AmvCamera *arg0) {
     S801E241C_p *temp_r3_2;
 
     if ((s32) arg0->f74 != -1) {
-        AmvControl_GetHostPos(arg0->f34, &sp8);
+        AmvConductor_GetHostPos(arg0->f34, &sp8);
         temp_r0 = arg0->f74;
         switch (temp_r0) {                          /* irregular */
         case 0:
@@ -667,7 +667,7 @@ void AmvCamera_UpdateCurve(AmvCamera *arg0) {
 }
 
 void AmvCamera_SetPreset(AmvCamera *arg0, s32 arg1) {
-    void AmvControl_GetHostPos(s32, M2C_UNK *);
+    void AmvConductor_GetHostPos(s32, M2C_UNK *);
     M2C_UNK IzVec_Sub(void *, void *, void *);
     M2C_UNK IzVec_Add(void *, void *, void *);
     M2C_UNK IzVec_Scale(void *, void *, f32);
@@ -719,7 +719,7 @@ void AmvCamera_SetPreset(AmvCamera *arg0, s32 arg1) {
         return;
     }
 #undef SET
-    AmvControl_GetHostPos(arg0->f34, (M2C_UNK *)pos);
+    AmvConductor_GetHostPos(arg0->f34, (M2C_UNK *)pos);
     IzVec_Sub(delta, pos, &arg0->f60);
     IzVec_Scale(delta, delta, lbl_80574104);
     IzVec_Add(&arg0->f50, &arg0->f50, delta);

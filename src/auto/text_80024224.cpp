@@ -230,7 +230,7 @@ void AbkAction605_CalcUpdate(AbkAction605 *arg0, void *arg1, f32 arg2) {
     f32 IzVecDistance(void *, void *);
     f32 IzItoF(s32);
     void fn_80024AA8(AbkAction605 *, T_fn_80024AA8_arg1 *, f32, f32, f32, f32);
-    void HyEnv_ClearDepth(void *, void *);
+    void HyEnv_Clear2(void *, void *);
     f32 d[4];
     f32 c[4];
     f32 b[4];
@@ -327,7 +327,7 @@ void AbkAction605_CalcUpdate(AbkAction605 *arg0, void *arg1, f32 arg2) {
                 }
                 pos -= ReadSwapF32(&arg0->f2C->fC);
             }
-            HyEnv_ClearDepth(gHyCurrentEnv, &arg0->f30);
+            HyEnv_Clear2(gHyCurrentEnv, &arg0->f30);
         } else {
             arg0->f0 |= 0x40000000;
         }

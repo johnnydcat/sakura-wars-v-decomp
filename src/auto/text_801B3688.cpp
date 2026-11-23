@@ -170,7 +170,7 @@ extern void *gSlgMain;
 
 M2C_UNK HyEnv_CommitAttr(s32);
 
-Vfn_801B3780_0 *SlgUnit_GetTeamData(void *);
+Vfn_801B3780_0 *SlgUnit_GetFieldData(void *);
 
 typedef struct EmbeddedAt14 {
     u8 pad[0x14];
@@ -291,7 +291,7 @@ prev=(N_fn_801B3780_cur *)cur; cur=(S801B3040 *)(cur->fF4);
 if(!prev) arg0->f3E0=p;
 else prev->fF4=p;
 p->fF4=cur;
-index=SlgUnit_GetTeamData(arg0)->f13C;
+index=SlgUnit_GetFieldData(arg0)->f13C;
 table=gSlgWork->f54;
 if(table) {
 data=table->f48;

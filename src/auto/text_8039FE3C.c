@@ -70,7 +70,7 @@ extern u8 lbl_80570B6C;
 
 extern const s32 lbl_803DB7A0[12];
 
-void HyShader_ClearTable(void);
+void HyDescTable_Clear(void);
 
 #pragma auto_inline off
 
@@ -462,8 +462,8 @@ void IzGfx_Exit(void) {
     void fn_803A1354();
 
     IzVideo_ExitCallbacks();
-    IzColl_Exit();
-    HyShader_ClearTable();
+    fn_80383F70();
+    HyDescTable_Clear();
     fn_803A1350();
     fn_803A1354();
     IzRState_Exit();

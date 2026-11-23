@@ -70,7 +70,7 @@ s32 SlgUnits_FindById(void *, s32);
 void *SlgUnit_AddAbk(void *, s32, s32, s32, s32);
 void SlgUnitAbk_SetCallback(void *, s32);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -85,7 +85,7 @@ s32 SlgUnit_RemapResId(void *, s32);
 M2C_UNK IzTask_Phase1Pre();
 void fn_801BFC14(s32);
 void fn_80198AD4(SlgUnitStateMyturnStay *);
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 M2C_UNK SlgUnitStateBase_Kill(void *);
 M2C_UNK SlgUnitStateBase_Phase4Pre();
@@ -137,7 +137,7 @@ void *SlgUnitStateMyturnStay_ctor(SlgUnitStateMyturnStay *arg0) {
     arg0->f34.f0 = &SlgUnitStateMyturnStay_vtbl[14];
     arg0->f0 = 0x5453544D;
     gSlgUnitStateMyturnStay = arg0;
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 9, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 9, 0, -1);
     obj = (SlgUnit *)arg0->f4C;
     obj->fB0 |= 0x08000000;
     obj = (SlgUnit *)arg0->f4C;
@@ -179,7 +179,7 @@ void SlgUnitStateMyturnStay_Phase1Pre(SlgUnitStateMyturnStay *arg0) {
     SlgFreeCursorUnit *flags;
     IzTask_Phase1Pre();
     if (!(arg0->f4&0x40000000) && !(arg0->f48&3)) {
-        state=*SlgUnit_GetTeamData(arg0->f4C);
+        state=*SlgUnit_GetFieldData(arg0->f4C);
         if (state>=1 && state<=2) {
             obj=arg0->f4C;
             x=obj->fEC;

@@ -126,7 +126,7 @@ M2C_UNK GnuTextBuf_ctor(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnuTextBuf_Draw(void *arg0);
 
-s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
+s32 GnuTextGtpaInitParam(s32 a0,s32 a1,s32 index);
 
 M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2);
 
@@ -199,7 +199,7 @@ M2C_UNK AbkPlayer_Start(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 void *AbkNew(M2C_UNK);
 void *GnkNew(s32);
 M2C_UNK GnuTextBuf_ctor(void *, s32, s32);
-M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
 M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
 void GnuTextBuf_Restart(void *, s32);
 void LdPotIssue_MakePassword(LdPotIssue *);
@@ -230,7 +230,7 @@ arg0->f48= (Obj803DFE00V *)((s32)(p));
 o=arg0->f38;
 v=o->f58;
 if(v==0 || o->f50==0) v=0;
-GnuTextBuf_SetText((s32)arg0->f48,(s32)v,4);
+GnuTextGtpaInitParam((s32)arg0->f48,(s32)v,4);
 o=arg0->f38;
 v=o->f58;
 if(v==0 || o->f50==0) v=0;

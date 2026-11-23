@@ -37,7 +37,7 @@ typedef struct TileSearchC835C {
     union { void *path; struct DelObj *f58; };
     u8 p5C[0x4];
     union {
-        s32 f60[16]; /* per-command use counters, indexed by command id (cleared by SlgThinkCtrl_StartThink) */
+        s32 f60[16]; /* per-command use counters, indexed by command id (cleared by fn_801C65B4) */
         struct {
             s32 f60_0;
             s32 f64;
@@ -60,7 +60,7 @@ typedef struct TileSearchC835C {
     u32 f290;
 } TileSearchC835C;
 /* TileSearchC835C: first parameter of fn_801C6F0C */
-/* S801C65B4: first parameter of SlgThinkCtrl_StartThink; merged: S801C65F4, S801C6608 */
+/* S801C65B4: first parameter of fn_801C65B4; merged: S801C65F4, S801C6608 */
 #define S801C65B4_MEMBERS \
     u8 p0[0x48]; \
     s32 f48; \
@@ -593,18 +593,18 @@ void SlgThinkCtrl_Phase4Pre(T_fn_801C6584_arg0 *arg0) {
     SlgThinkManager_Phase4(arg0->f50);
 }
 
-void SlgThinkCtrl_StartThink(S801C65B4 *arg0) {
+void fn_801C65B4(S801C65B4 *arg0) {
     void IzMemSet(void *, s32, s32);
 
     IzMemSet(arg0->f60, 0, sizeof(arg0->f60));
     arg0->f48 = 1;
 }
 
-s32 SlgThinkCtrl_IsThinkDone(S801C65B4 *arg0) {
+s32 fn_801C65F4(S801C65B4 *arg0) {
     return (arg0->f48 - 5) == 0;
 }
 
-void SlgThinkCtrl_EndThink(S801C65B4 *arg0) {
+void fn_801C6608(S801C65B4 *arg0) {
     arg0->f48 = 6;
 }
 

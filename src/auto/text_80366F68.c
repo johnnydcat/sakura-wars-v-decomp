@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/HyBase.h"
 #include "cls/IzPadClient.h"
-/* HyDebugViewer: pointer type inferred from use (tinf): HyDebugViewer_ReadStick:arg0, HyDebugViewer_DrawBackground:arg0, HyDebugViewer_DrawKeyPage:arg0, HyDebugViewer_DrawPerformancePage:arg0, HyDebugViewer_DrawDrawBufferPage:arg0, HyDebugViewer_DrawTextureManagePage:arg0, HyDebugViewer_Draw:arg0 */
+/* HyDebugViewer: pointer type inferred from use (tinf): HyDebugViewer_ReadInput:arg0, HyDebugViewer_DrawBackground:arg0, HyDebugViewer_DrawKeyPage:arg0, HyDebugViewer_DrawPerformancePage:arg0, HyDebugViewer_DrawDrawBufferPage:arg0, HyDebugViewer_DrawTextureManagePage:arg0, HyDebugViewer_Draw:arg0 */
 typedef struct HyDebugViewer {
     u8 p0[0x4];
     s32 f4;
@@ -238,7 +238,7 @@ HyDebugViewer *gHyDebugViewer = 0;
 struct Obj *gHyDebugViewerScreen = 0;
 u64 lbl_805709C0 = 0;
 u64 lbl_805709C8 = 0;
-u32 lbl_805709D0 = 0;
+u32 gHyDebugViewerInfoUs = 0;
 
 s32 HyDebugViewer_Create(s32 arg0) {
     void *GnkNew(M2C_UNK);
@@ -286,7 +286,7 @@ s32 HyDebugViewer_Update(s32 arg0) {
     extern HyDebugViewer *gHyDebugViewer;
     extern u64 lbl_805709C0;
     extern u64 lbl_805709C8;
-    extern u32 lbl_805709D0;
+    extern u32 gHyDebugViewerInfoUs;
     s32 HyDebugViewer_Draw(HyDebugViewer *);
     s32 HyDebugViewer_IsValid(HyDebugViewer *);
     u64 IzGetTime(void);
@@ -294,7 +294,7 @@ s32 HyDebugViewer_Update(s32 arg0) {
     s32 ret = 0;
 
     if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
-        lbl_805709D0 = IzTicksToMicroseconds(lbl_805709C8 - lbl_805709C0);
+        gHyDebugViewerInfoUs = IzTicksToMicroseconds(lbl_805709C8 - lbl_805709C0);
         lbl_805709C0 = IzGetTime();
         switch (arg0) {
         case 0:
@@ -316,7 +316,7 @@ void HyDebugViewer_SetEnable(s32 arg0) {
     }
 }
 
-void HyDebugViewer_SetPage(s32 arg0) {
+void HyDebugViewer_SetTextSize(s32 arg0) {
     extern HyDebugViewer *gHyDebugViewer;
     if ((gHyDebugViewer != NULL) && !(gHyDebugViewer->f4 & 0x40000000)) {
         gHyDebugViewer->f204 = arg0;
@@ -345,7 +345,7 @@ void HyDebugViewer_DrawRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 
 void HyDebugViewer_DrawRectScaled(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s32 arg5,f32 farg0,f32 farg1) {
  typedef struct Vertex {f32 x,y,z; s32 color;} Vertex;
- M2C_UNK HyDrawColorPoly(void *,s32,s32);
+ M2C_UNK HyDrawColorStripProj(void *,s32,s32);
  Vertex v[4]; f32 z,y1,x1;
  v[0].x=arg0; v[0].y=arg1;
  x1=v[0].x+arg3*farg0; y1=v[0].y+arg4*farg1; z=arg2;
@@ -354,7 +354,7 @@ void HyDebugViewer_DrawRectScaled(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s
  v[1].x=v[0].x; v[2].x=x1; v[1].y=y1; v[2].y=v[0].y;
  v[3].z=z; v[2].z=z; v[1].z=z; v[0].z=z;
  v[3].color=arg5; v[2].color=arg5; v[1].color=arg5; v[0].color=arg5;
- HyDrawColorPoly(v,4,1);
+ HyDrawColorStripProj(v,4,1);
 }
 
 /* .rodata: name tables (ROM order) */
@@ -398,8 +398,8 @@ u8 *HyDebugViewer_ColorFormatName(s32 arg0) {
 }
 
 /* .data: name tables that follow HyDebugViewer_ColorFormatName's jump table */
-char lbl_80438B68[8][16] = { "CUSTOM", "ZERO", "ONE", "RATIO", "ADDITION", "SUBTRACTION", "MODULATION", "INVERSION" };
-char lbl_80438BE8[3][10] = { "Point", "Bilinear", "Trilinear" };
+char HyDebugViewerBlendNames[8][16] = { "CUSTOM", "ZERO", "ONE", "RATIO", "ADDITION", "SUBTRACTION", "MODULATION", "INVERSION" };
+char HyDebugViewerFilterNames[3][10] = { "Point", "Bilinear", "Trilinear" };
 
 u8 *HyDebugViewer_PixelFormatName(u32 arg0) {
 
@@ -477,19 +477,19 @@ u8 *HyDebugViewer_BlendName(u32 arg0) {
 
     switch (arg0) {
     case 1:
-        return (u8 *)lbl_80438B68[1];
+        return (u8 *)HyDebugViewerBlendNames[1];
     case 2:
-        return (u8 *)lbl_80438B68[2];
+        return (u8 *)HyDebugViewerBlendNames[2];
     case 3:
-        return (u8 *)lbl_80438B68[3];
+        return (u8 *)HyDebugViewerBlendNames[3];
     case 4:
-        return (u8 *)lbl_80438B68[4];
+        return (u8 *)HyDebugViewerBlendNames[4];
     case 5:
-        return (u8 *)lbl_80438B68[5];
+        return (u8 *)HyDebugViewerBlendNames[5];
     case 6:
-        return (u8 *)lbl_80438B68[6];
+        return (u8 *)HyDebugViewerBlendNames[6];
     case 7:
-        return (u8 *)lbl_80438B68[7];
+        return (u8 *)HyDebugViewerBlendNames[7];
     default:
         return (u8 *)lbl_803D8840;
     }
@@ -499,11 +499,11 @@ u8 *HyDebugViewer_FilterName(u32 arg0) {
 
     switch (arg0) {
     case 0:
-        return (u8 *)lbl_80438BE8[0];
+        return (u8 *)HyDebugViewerFilterNames[0];
     case 1:
-        return (u8 *)lbl_80438BE8[1];
+        return (u8 *)HyDebugViewerFilterNames[1];
     case 3:
-        return (u8 *)lbl_80438BE8[2];
+        return (u8 *)HyDebugViewerFilterNames[2];
     default:
         return (u8 *)lbl_803D8840;
     }
@@ -589,7 +589,7 @@ s32 HyDebugViewer_GetTextureInfo(void *arg0, s32 *arg1, s32 arg2) {
 }
 
 #pragma global_optimizer off /* needed for the target's code (pmin-verified) */
-s32 HyDebugViewer_ReadStick(HyDebugViewer *arg0) {
+s32 HyDebugViewer_ReadInput(HyDebugViewer *arg0) {
 s16 IzPadClient_GetAxis(s32);
 s32 IzPadClient_HasAxis(void*,M2C_UNK);
 s16 axis;
@@ -672,7 +672,7 @@ IzDbgPrint("Texture Scale  : X,Y",(f32)xpos,(f32)y);
 void HyDebugViewer_DrawPerformancePage(HyDebugViewer *arg0, s32 x, s32 y, s32 *rect) {
 void *HySystem_GetPerfInfo(void);
 M2C_UNK IzDbgPrint(void *, ...);
-extern u32 lbl_805709D0;
+extern u32 gHyDebugViewerInfoUs;
 s32 h = arg0->f204;
 s32 width = h*24;
 s32 height = h*4;
@@ -684,7 +684,7 @@ offset=arg0->f204*4;
 IzDbgPrint("[ Performance ]",(f32)x,(f32)y);
 indent=x+offset;
 y+=arg0->f204;
-IzDbgPrint("INFO   : %6d [us]",(f32)indent,(f32)y,lbl_805709D0);
+IzDbgPrint("INFO   : %6d [us]",(f32)indent,(f32)y,gHyDebugViewerInfoUs);
 y+=arg0->f204;
 IzDbgPrint("CPU    : %6d [us]",(f32)indent,(f32)y,info->f0);
 y+=arg0->f204;
@@ -877,7 +877,7 @@ void HyDebugViewer_DrawTexture(HyDebugViewer *arg0,s32 arg1,s32 arg2,s32 arg3,s3
  f32 IzItoF(s32);
  void HyEnv_CommitAttr(void*);
  void HyEnv_LoadTextureUnit(void*,s32);
- void HyDrawTexPoly(void*,s32,s32);
+ void HyDrawTexStripProj(void*,s32,s32);
  
  TexturedQuadVertex v[4];
  f32 width,height;
@@ -914,7 +914,7 @@ void HyDebugViewer_DrawTexture(HyDebugViewer *arg0,s32 arg1,s32 arg2,s32 arg3,s3
  state->f4D&=0xF8;
  state->f4D_b.mode=flags;
  HyEnv_LoadTextureUnit(arg0,arg5->f24);
- HyDrawTexPoly(v,4,arg0->f21C);
+ HyDrawTexStripProj(v,4,arg0->f21C);
  HyEnv_CommitAttr(arg0);
  arg0->f120->f4C=savedMode;
  HyEnv_CommitAttr(arg0);
@@ -931,7 +931,7 @@ s32 HyDebugViewer_Draw(HyDebugViewer *arg0) {
     void HyDbgPrint_SetSize(s32);
     void HyDbgPrint_Push(void);
     void HyDbgPrint_Pop(void);
-    s32 HyDebugViewer_ReadStick(HyDebugViewer *);
+    s32 HyDebugViewer_ReadInput(HyDebugViewer *);
     void HyDebugViewer_DrawKeyPage(HyDebugViewer *, s32, s32, s32 *);
     void HyDebugViewer_DrawTextureManagePage(HyDebugViewer *, s32, s32, s32 *);
     void HyDebugViewer_DrawTextureInfoPage(void *, s32, s32, s32 *);
@@ -950,7 +950,7 @@ s32 HyDebugViewer_Draw(HyDebugViewer *arg0) {
         arg0->f1F8 = arg0->f1F8 == 0;
     }
     if (arg0->f1F8 != 0) {
-        HyDebugViewer_ReadStick(arg0);
+        HyDebugViewer_ReadInput(arg0);
         saved = gHyCurrentEnv;
         gHyCurrentEnv = (s32)arg0;
         mode = HyDbgPrint_IsEnabled();
@@ -1003,9 +1003,9 @@ void *HyLight_dtor(HyBase *arg0, s32 arg1);
 void HyLight_Slot0C(void);
 void HyLight_Slot10(void);
 void HyBase_Release();
-void HyBase_GetType();
-void HyBase_GetSubType();
-void *HyLight_vtbl[8] = { 0, 0, (void *)HyLight_dtor, (void *)HyLight_Slot0C, (void *)HyLight_Slot10, (void *)HyBase_Release, (void *)HyBase_GetType, (void *)HyBase_GetSubType };
+void HyBase_Slot18();
+void HyBase_Slot1C();
+void *HyLight_vtbl[8] = { 0, 0, (void *)HyLight_dtor, (void *)HyLight_Slot0C, (void *)HyLight_Slot10, (void *)HyBase_Release, (void *)HyBase_Slot18, (void *)HyBase_Slot1C };
 
 s32 HyLight_ExitSystem(void) {
     return 1;
@@ -1068,14 +1068,14 @@ void *HyLight_ctor2(HyLight *arg0, s32 arg1, s32 arg2) {
 }
 #pragma global_optimizer reset
 void *HyLight_dtor(HyBase *arg0, s32 arg1) {
-    M2C_UNK HyLightData_Release(void *);
+    M2C_UNK fn_803880F0(void *);
     M2C_UNK HyBase_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
     if (arg0 != NULL) {
         arg0->f10 = (u8 *)HyLight_vtbl;
         if (((s32)arg0->f4) & 0x20000000) {
-            HyLightData_Release(&arg0->f3C);
+            fn_803880F0(&arg0->f3C);
         }
         HyBase_dtor(arg0, 0);
         if (arg1 > 0) {

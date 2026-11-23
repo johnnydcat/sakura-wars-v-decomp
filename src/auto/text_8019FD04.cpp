@@ -184,7 +184,7 @@ void *SlgRoot_ctor(SlgRoot *arg0, s32 arg1) {
     M2C_UNK fn_8038C2A4(void);
     void *SlgEnvCtrl_ctor(void *, void *, void *);
     void *SlgPadSys_ctor(void *, void *, void *);
-    void *SysMcCheck_ctor(void *, s32, s32);
+    void *SysWpadCheck_ctor(void *, s32, s32);
     M2C_UNK SlgFlag_Init(void);
     M2C_UNK SlgMem_Init(void);
     
@@ -229,7 +229,7 @@ void *SlgRoot_ctor(SlgRoot *arg0, s32 arg1) {
     arg0->f70 = p;
     p = (T_Obj804061C0_78 *)GnkTask_New(0x54);
     if (p) {
-        p = (T_Obj804061C0_78 *)SysMcCheck_ctor(p, arg1, 1);
+        p = (T_Obj804061C0_78 *)SysWpadCheck_ctor(p, arg1, 1);
     }
     arg0->f78 = p;
     lbl_8044AE00[0] = p;

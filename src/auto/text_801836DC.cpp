@@ -169,7 +169,7 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
     extern void *SlgEventScrInstSysSet_vtbl[];
     extern void *SlgEventScrInstUnitSet_vtbl[];
     extern void *SlgEventScrInstAbsSet_vtbl[];
-    extern void *SlgEventScrInstSoundSet_vtbl[];
+    extern void *SlgEventScrInstSys2Set_vtbl[];
     extern void *SlgEventScrInstCamSet_vtbl[];
     extern const Str803C1FE0 lbl_803C1FE0;
     extern s32 gSlgEvent;
@@ -247,8 +247,8 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
         parent = (s32)arg0; if (arg0) parent = (s32)&arg0->f34;
         p->f0 = lbl_803E7620;
         SlgMsgNode_ctor((s32)&p->f4, parent);
-        p->f0 = SlgEventScrInstSoundSet_vtbl;
-        p->f4 = &SlgEventScrInstSoundSet_vtbl[5];
+        p->f0 = SlgEventScrInstSys2Set_vtbl;
+        p->f4 = &SlgEventScrInstSys2Set_vtbl[5];
     }
     if (!(arg0->f8C = ScrSystem_RegisterModule(mgr, p))) goto fail;
 
@@ -311,13 +311,13 @@ char *SlgMakeStageEventDir(u32);
 s32 GnkGetMainHeap();
 void SlgEvent_SwapScriptHeader(SlgEvent *,void *);
 s32 SlgEvent_LoadEventScript(SlgEvent *,s32,s32);
-s32 AbsCheckStreamingFile(void *,s32);
+s32 AbsSetStreamingFile(void *,s32);
 void AbsManager_PlayStart(void *,s32);
 void SlgMovie_Resume(void *);
 void *MrsGetUnit(s32);
 void fn_80202730();
 void AbsPhase1Pre(void *,f32);
-void *ScrSystem_FindHandle(void *,s32);
+void *ScrSystem_FindProcess(void *,s32);
 extern s32 gSlgEvtHeap;
 extern T_lbl_8056FFC8 *gSlgRoot;
 extern const f32 lbl_805732F0;
@@ -359,7 +359,7 @@ case 4:
 p=arg0->loader;
 if(p->f4&0x80000000) break;
 arg0->f54=p->f3C;
-if(!AbsCheckStreamingFile(arg0->f58,arg0->f54)) goto fail;
+if(!AbsSetStreamingFile(arg0->f58,arg0->f54)) goto fail;
 AbsManager_PlayStart(arg0->f58,arg0->f6C);
 p=arg0->loader;
 if(p) {
@@ -390,12 +390,12 @@ AbsPhase1Pre(arg0->f58,lbl_805732F0);
 }
 handle=arg0->f98;
 if(handle) {
-p=(SlgFile *)ScrSystem_FindHandle(ScrSystem_Get(),handle);
+p=(SlgFile *)ScrSystem_FindProcess(ScrSystem_Get(),handle);
 if(p && ((s32)p->f38_s)<=0) (p)->f38_s++;
 }
 handle=arg0->fA0;
 if(handle) {
-p=(SlgFile *)ScrSystem_FindHandle(ScrSystem_Get(),handle);
+p=(SlgFile *)ScrSystem_FindProcess(ScrSystem_Get(),handle);
 if(p && ((s32)p->f38_s)<=0) (p)->f38_s++;
 }
 return;
@@ -424,7 +424,7 @@ void SlgEvent_Phase3Pre(SlgEvent *arg0) {
 }
 
 void SlgEvent_Phase4Pre(SlgEvent *arg0) {
-    void *ScrSystem_FindHandle(void *, s32);
+    void *ScrSystem_FindProcess(void *, s32);
     void *ScrSystem_Get(void);
     void AbsPhase4Pre(s32);
     s32 temp;
@@ -436,7 +436,7 @@ void SlgEvent_Phase4Pre(SlgEvent *arg0) {
     }
     if (arg0->fA0 != 0) {
         obj = ScrSystem_Get();
-        if (ScrSystem_FindHandle(obj, arg0->fA0) == NULL) {
+        if (ScrSystem_FindProcess(obj, arg0->fA0) == NULL) {
             arg0->state = 7;
         }
     }
@@ -446,9 +446,9 @@ s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
  extern const Str803C1FE0 lbl_803C1FE0;
  extern T_lbl_8056FFBC *gSlgWork;
  void *ScrSystem_Get(void);
- void *ScrSystem_FindHandle(void *,s32);
- s32 ScrSystem_LoadBinary(void *,s32,s32,s32);
- s32 ScrSystem_CreateHandle(void *,s32,const char *,s32,s32);
+ void *ScrSystem_FindProcess(void *,s32);
+ s32 ScrSystem_AddBinary(void *,s32,s32,s32);
+ s32 ScrSystem_CreateProcess(void *,s32,const char *,s32,s32);
  M2C_UNK ScrReadFlag(void *,s32,s32);
  M2C_UNK IzFree(void *,M2C_UNK);
  Variant v;
@@ -456,11 +456,11 @@ s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
  manager=ScrSystem_Get();
  if(manager) {
  arg0->f94=0;
- temp=ScrSystem_LoadBinary(manager,arg1,0,0);arg0->f94=temp;
+ temp=ScrSystem_AddBinary(manager,arg1,0,0);arg0->f94=temp;
  if(temp) {
- temp=ScrSystem_CreateHandle(manager,temp,lbl_803C1FE0.s5C,1,0);arg0->f98=temp;
+ temp=ScrSystem_CreateProcess(manager,temp,lbl_803C1FE0.s5C,1,0);arg0->f98=temp;
  if(temp) {
- entry=(T_fn_8018401C_entry *)ScrSystem_FindHandle(manager,temp);
+ entry=(T_fn_8018401C_entry *)ScrSystem_FindProcess(manager,temp);
  if(entry) {
  if(entry->f38<=0) (entry)->f38+=1;
  ScrReadFlag(&v,1,5);
@@ -478,7 +478,7 @@ s32 SlgEvent_LoadScript(SlgEvent *arg0,s32 arg1) {
 
 void SlgEvent_ReleaseScript(SlgEvent *arg0) {
     void *ScrSystem_Get(void);
-    void ScrSystem_DeleteHandle(void *, s32);
+    void ScrSystem_DeleteProcess(void *, s32);
     void ScrSystem_ReleaseBinary(void *, s32);
     extern T_lbl_8056FFBC *gSlgWork;
     void *obj;
@@ -487,7 +487,7 @@ void SlgEvent_ReleaseScript(SlgEvent *arg0) {
     obj = ScrSystem_Get();
     temp = arg0->f98;
     if (temp != 0) {
-        ScrSystem_DeleteHandle(obj, temp);
+        ScrSystem_DeleteProcess(obj, temp);
         arg0->f98 = 0;
     }
     temp = arg0->f94;
@@ -499,14 +499,14 @@ void SlgEvent_ReleaseScript(SlgEvent *arg0) {
 }
 
 void SlgEvent_SuspendScript(SlgEvent *arg0) {
-    void *ScrSystem_FindHandle(void *, s32);
+    void *ScrSystem_FindProcess(void *, s32);
     void *ScrSystem_Get(void);
     void *obj;
     S801849A0_f58 *temp_r3;
 
     obj = ScrSystem_Get();
     if (obj != NULL && arg0->f94 != 0) {
-        temp_r3 = (S801849A0_f58 *)ScrSystem_FindHandle(obj, arg0->f98);
+        temp_r3 = (S801849A0_f58 *)ScrSystem_FindProcess(obj, arg0->f98);
         if (temp_r3 != NULL) {
             temp_r3->f4 |= 0x1000;
         }
@@ -516,9 +516,9 @@ void SlgEvent_SuspendScript(SlgEvent *arg0) {
 s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
     extern const Str803C1FE0 lbl_803C1FE0;
     void *ScrSystem_Get(void);
-    void *ScrSystem_FindHandle(void *, s32);
-    s32 ScrSystem_LoadBinary(void *, s32, s32, s32);
-    s32 ScrSystem_CreateHandle(void *, s32, const char *, s32, s32);
+    void *ScrSystem_FindProcess(void *, s32);
+    s32 ScrSystem_AddBinary(void *, s32, s32, s32);
+    s32 ScrSystem_CreateProcess(void *, s32, const char *, s32, s32);
     void *obj;
     s32 temp;
     T_fn_8018401C_entry *entry;
@@ -526,13 +526,13 @@ s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
     obj = ScrSystem_Get();
     if (obj != NULL) {
         arg0->f9C = 0;
-        temp = ScrSystem_LoadBinary(obj, arg1, 0, arg2);
+        temp = ScrSystem_AddBinary(obj, arg1, 0, arg2);
         arg0->f9C = temp;
         if (temp != 0) {
-            temp = ScrSystem_CreateHandle(obj, temp, lbl_803C1FE0.s5C, 1, 0);
+            temp = ScrSystem_CreateProcess(obj, temp, lbl_803C1FE0.s5C, 1, 0);
             arg0->fA0 = temp;
             if (temp != 0) {
-                entry = (T_fn_8018401C_entry *)ScrSystem_FindHandle(obj, temp);
+                entry = (T_fn_8018401C_entry *)ScrSystem_FindProcess(obj, temp);
                 if (entry != NULL) {
                     if (entry->f38 <= 0) {
                         entry->f38 += 1;
@@ -549,7 +549,7 @@ s32 SlgEvent_LoadEventScript(SlgEvent *arg0, s32 arg1, s32 arg2) {
 
 void SlgEvent_ReleaseEventScript(SlgEvent *arg0) {
     void *ScrSystem_Get(void);
-    void ScrSystem_DeleteHandle(void *, s32);
+    void ScrSystem_DeleteProcess(void *, s32);
     void ScrSystem_ReleaseBinary(void *, s32);
     M2C_UNK IzHeap_Free(s32, s32, s32);
     s32 GnkGetMainHeap(void);
@@ -561,7 +561,7 @@ void SlgEvent_ReleaseEventScript(SlgEvent *arg0) {
     obj = ScrSystem_Get();
     temp = arg0->fA0;
     if (temp != 0) {
-        ScrSystem_DeleteHandle(obj, temp);
+        ScrSystem_DeleteProcess(obj, temp);
         arg0->fA0 = 0;
     }
     temp = arg0->f9C;
@@ -631,8 +631,8 @@ void SlgEvent_AbsPlayStart(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
  void *GnkNew(s32);
  void *AbsManager_ctor(void *);
  void *GnkEnvGet(s32);
- void AbsManager_AddCamera(void *,void *,s32,s32);
- s32 SlgEvent_LoadAbr(SlgEvent *,s32);
+ void AbsManager_AddEnv(void *,void *,s32,s32);
+ s32 SlgEvent_AllocAbrHeaps(SlgEvent *,s32);
  void SlgEnvCtrl_RequestGarbageCollection(void *);
  char *SlgMakeStageEventDir(u32);
  void strncpy(s32,s32,s32);
@@ -649,14 +649,14 @@ void SlgEvent_AbsPlayStart(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
  arg0->f58=p;
  if(p) {
  SlgEnvCtrl_RequestGarbageCollection(gSlgRoot?gSlgRoot->f6C:0);
- SlgEvent_LoadAbr(arg0,arg4);
+ SlgEvent_AllocAbrHeaps(arg0,arg4);
  strncpy((s32)arg0->f58->f7C->dirName,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
  p=arg0->f58;p->f64=10;
  q=p->f7C;q->fD4=10;
  gAbsMessageCallback=SlgEvent_SimpleNoticeCallback;
- AbsManager_AddCamera(arg0->f58,GnkEnvGet(0),-1,10000);
- AbsManager_AddCamera(arg0->f58,GnkEnvGet(1),0,10000);
- AbsManager_AddCamera(arg0->f58,GnkEnvGet(2),1,10000);
+ AbsManager_AddEnv(arg0->f58,GnkEnvGet(0),-1,10000);
+ AbsManager_AddEnv(arg0->f58,GnkEnvGet(1),0,10000);
+ AbsManager_AddEnv(arg0->f58,GnkEnvGet(2),1,10000);
  strcpy((char*)gSlgWork->f1C,(char*)arg1);
  arg0->f6C=arg3;arg0->state=3;
  }
@@ -862,7 +862,7 @@ void fn_80184C34(s32 arg0) {
     GnkLogPuts(4, arg0);
 }
 
-s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
+s32 SlgEvent_AllocAbrHeaps(SlgEvent *arg0, s32 arg1) {
  void *GnkNew(s32);
  M2C_UNK GnkErrorf(const char *, ...);
  s32 GnkGetMainHeap(void);

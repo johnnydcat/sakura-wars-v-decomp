@@ -457,7 +457,7 @@ void fn_8001BFA0(void *arg0, DelObj4 *arg1, s32 arg2) {
 
 void fn_8001C034(AbkScene *arg0) {
 M2C_UNK HyObject_GetNodeMatrix(s32, void *, s32);
-M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
+M2C_UNK HyObject_ConcatNodeMatrix(s32, s32, s32, s32);
 M2C_UNK IzMtx_Copy(u32, u32);
 M2C_UNK IzMtx_ClearRot(void *);
 M2C_UNK IzMtx_Concat(s32, s32, s32);
@@ -482,7 +482,7 @@ IzMtx_ClearRot(lbl_8043B9E8);
 IzMtx_Concat((long)arg0->f38, (long)arg0->f38, (long)lbl_8043B9E8);
 return;
 }
-HyObject_GetNodeWorldMatrix((long)firstA, (long)arg0->f38, (long)arg0->f38, firstIndex);
+HyObject_ConcatNodeMatrix((long)firstA, (long)arg0->f38, (long)arg0->f38, firstIndex);
 return;
 }
 firstB=q->f70;
@@ -710,11 +710,11 @@ arg1=(T_fn_8001C848_arg1 *)(*(s32*)arg1);while((s32)arg1){fn_8001C848(arg0,(T_fn
 }
 #pragma global_optimizer reset
 
-void fn_8001CB5C(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) {
+void AbkScene_CalcObjectTree(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) {
  void AbkObject_Calc(void *,void *);
  s32 fn_80021C58(void *);
  M2C_UNK HyObject_GetNodeMatrix(s32, void *, s32);
- M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
+ M2C_UNK HyObject_ConcatNodeMatrix(s32, s32, s32, s32);
  M2C_UNK IzMtx_ClearRot(void *);
  M2C_UNK IzMtx_Copy(u32, u32);
  M2C_UNK IzMtx_Concat(s32, s32, s32);
@@ -740,26 +740,26 @@ void fn_8001CB5C(AbkScene *arg0,T_fn_8001CB5C_arg1 *arg1, void *arg2, s32 arg3) 
  IzMtx_ClearRot(lbl_8043BA28);
  IzMtx_Copy((unsigned long)lbl_8056FDB0, (unsigned long)(arg1->f8));
  IzMtx_Concat((long)lbl_8056FDB0, (long)lbl_8056FDB0, (long)lbl_8043BA28);
- } else HyObject_GetNodeWorldMatrix((long)(arg1->f58), (long)matrix, (long)((u8 *)&arg1->f8), lbl_8056FDAC->f64);
+ } else HyObject_ConcatNodeMatrix((long)(arg1->f58), (long)matrix, (long)((u8 *)&arg1->f8), lbl_8056FDAC->f64);
  } else if(type==4) {
  AbkSprite_GetNodeMatrix(arg1->f60,(s32)lbl_8043BA28,lbl_8056FDAC->f64);
  if(lbl_8056FDAC->f60==0) IzMtx_ClearRot(lbl_8043BA28);
  }
- fn_8001CB5C(arg0,arg1->fA4,lbl_8056FDB0,arg3+1);
+ AbkScene_CalcObjectTree(arg0,arg1->fA4,lbl_8056FDB0,arg3+1);
  }
  } else {
 
  if((data->f0&0x200) && (other=child->fA8)!=0)
- fn_8001CB5C(arg0,child,other->f8,arg3+1);
- else fn_8001CB5C(arg0,child,(u8 *)&arg1->f8,arg3+1);
+ AbkScene_CalcObjectTree(arg0,child,other->f8,arg3+1);
+ else AbkScene_CalcObjectTree(arg0,child,(u8 *)&arg1->f8,arg3+1);
  }
- } else fn_8001CB5C(arg0,child,arg2,arg3+1);
+ } else AbkScene_CalcObjectTree(arg0,child,arg2,arg3+1);
  }
  arg1=arg1->f9C;
  }
 }
 
-void fn_8001CD14(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg3) {
+void AbkScene_DrawObjectTree(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg3) {
     void AbkObject_Draw(void *, void *);
 
     for (; arg1 != NULL; arg1 = arg1->f9C) {
@@ -767,9 +767,9 @@ void fn_8001CD14(AbkScene *arg0,AbkObject *arg1, void *arg2, u32 arg3) {
         AbkObject_Draw(arg1, arg2);
         if (arg1->fA4 != NULL) {
             if (*((u32 *)arg0->f90) & 0x100) {
-                fn_8001CD14(arg0, arg1->fA4, (u8 *)arg1->f8, arg3 + 1);
+                AbkScene_DrawObjectTree(arg0, arg1->fA4, (u8 *)arg1->f8, arg3 + 1);
             } else {
-                fn_8001CD14(arg0, arg1->fA4, arg2, arg3 + 1);
+                AbkScene_DrawObjectTree(arg0, arg1->fA4, arg2, arg3 + 1);
             }
         }
     }
@@ -835,7 +835,7 @@ void AbkScene_Calc(AbkScene *arg0) {
     void AbkScene_CheckVisible(AbkScene *);
     void AbkScene_CheckDistance(AbkScene *);
     void fn_8001C848(AbkScene *, T_fn_8001C848_arg1 *, s32, Obj803E5160_fA0 *);
-    void fn_8001CB5C(AbkScene *, T_fn_8001CB5C_arg1 *, void *, s32);
+    void AbkScene_CalcObjectTree(AbkScene *, T_fn_8001CB5C_arg1 *, void *, s32);
     void fn_8001DBD8(AbkScene *, T_fn_8001DBD8_arg1 *, u32, s32, u32);
     s32 off;
     s32 byteoff;
@@ -886,7 +886,7 @@ void AbkScene_Calc(AbkScene *arg0) {
             if (entry->fA & 1) {
                 fn_8001DBD8(arg0, (T_fn_8001DBD8_arg1 *)*(AbkObject **)((u8 *) obj->f98 + byteoff), entry->f0, (long)(entry->f4), (unsigned long)i);
             }
-            fn_8001CB5C(obj, (T_fn_8001CB5C_arg1 *)*(AbkObject **)((u8 *) obj->f98 + byteoff), (void *)&arg0->f38, i);
+            AbkScene_CalcObjectTree(obj, (T_fn_8001CB5C_arg1 *)*(AbkObject **)((u8 *) obj->f98 + byteoff), (void *)&arg0->f38, i);
             ((Obj803E5138_fB0 *)((u8 *) obj->fB0 + off))->fA &= 0xFE;
         }
     }
@@ -1025,7 +1025,7 @@ void AbkScene_Draw(AbkScene *arg0)
     }
     for (i = 0, offset = 0; i < (arg0->fAC); offset += 4, i++)
     {
-      fn_8001CD14(arg0, *(AbkObject **)((u8 *)arg0->f98 + offset), arg0->f38, i);
+      AbkScene_DrawObjectTree(arg0, *(AbkObject **)((u8 *)arg0->f98 + offset), arg0->f38, i);
     }
 
     if ((((void *)arg0->f84)) && (arg0->f80))

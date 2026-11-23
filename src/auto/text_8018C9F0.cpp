@@ -13,7 +13,7 @@
 
 extern "C" {
 void SlgUnit_Vibrate(void *, s32);
-void SlgUnit_SaveTurnStartPos(SlgFreeCursorUnit *);
+void SlgUnit_SavePosition(SlgFreeCursorUnit *);
 /* structs of this unit (struct conversion, hgen) */
 /* R_fn_800A6B60: object returned by ScrSystem_Get (s52) */
 #define R_fn_800A6B60_MEMBERS \
@@ -85,7 +85,7 @@ struct T_fn_8018D578_p { T_fn_8018D578_p_MEMBERS };
 s32 SlgVoiceMan_Play(void *, s32, s32, f32);
 void SlgVoiceMan_Stop(void *, s32);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -193,7 +193,7 @@ p=gSlgWork->f50;
 if(p==NULL) value=0; else value=p->f1E4;
 p=arg0->f4C;
 p->fA0+=value;
-SlgUnit_SaveTurnStartPos(arg0->f4C);
+SlgUnit_SavePosition(arg0->f4C);
 value=arg0->f4C->f3B8;
 if(!lbl_8056FF6C) gSlgFlag->f3C=value;
 Obj80406E20V *vObj80406E20V = (Obj80406E20V *)arg0->f4C;
@@ -300,7 +300,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
     M2C_UNK SlgGarden_FindUnitEntry(void *, s32);
     s32 fn_801C1A10(void *arg0);
     s32 fn_801C113C(void *);
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     s32 IzIRand(s32);
     void fn_801B42C4(void *, s32, s32, s32, s32);
     void SlgUnitStateAtkNormal_PlayVoice(SlgUnitStateAtkNormal *self);
@@ -429,7 +429,7 @@ void SlgUnitStateAtkNormal_Phase1Pre(SlgUnitStateAtkNormal *arg0) {
     } else {
         base = 0x3D;
     }
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, base + arg0->f60, 1, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, base + arg0->f60, 1, -1);
     n = arg0->f6C->f1C[arg0->f60];
     if (n > 1) {
         fn_801B42C4(arg0->f4C, -1, -1, 700, IzIRand(n));

@@ -10,7 +10,7 @@
     s32 f60;
 typedef struct S_fn_80197728_8018C8FC { S_fn_80197728_8018C8FC_MEMBERS } S_fn_80197728_8018C8FC;
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 M2C_UNK IzTask_Phase2Pre();
 
@@ -25,7 +25,7 @@ M2C_UNK SlgUnitStateBase_Phase4Pre();
 void SlgUnitStateBase_Phase3Pre();
 
 void *SlgUnitStateAtkCooped_ctor(SlgUnitStateAtkCooped *arg0) {
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     M2C_UNK SlgUnitStateBase_ctor();
     extern void *SlgUnitStateAtkCooped_vtbl[];
 
@@ -33,7 +33,7 @@ void *SlgUnitStateAtkCooped_ctor(SlgUnitStateAtkCooped *arg0) {
     arg0->f10 = ((u8 *)SlgUnitStateAtkCooped_vtbl);
     arg0->f34.f0 = &SlgUnitStateAtkCooped_vtbl[14];
     arg0->f0 = 0x434B5441;
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x24, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x24, 0, -1);
     return arg0;
 }
 

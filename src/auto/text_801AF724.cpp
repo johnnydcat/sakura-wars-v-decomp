@@ -188,7 +188,7 @@ static inline BOOL Actor_fn_801C113C_Is0(void *arg0) {
 s32 fn_801C0B18(const void *);
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyPendingDeltas(Obj80406E20V *);
 
 struct StateHolder {
     u8 pad[0x34];
@@ -868,7 +868,7 @@ ok=1;if(actor->f6C!=0&&-actor->f3D8>stage->fA8*IzItoF(actor->f6C))ok=0;
 if(ok)selected=(T_fn_801B05AC_selected *)&actor->f238_p->f58C;else selected=(T_fn_801B05AC_selected *)&actor->f238_p->f594;
 SlgVoiceMan_Play(gSlgMain?gSlgMain->fA8:0,selected->f0,0,selected->f4);
 }
-SlgUnit_ApplyDamage((Obj80406E20V*)actor);
+SlgUnit_ApplyPendingDeltas((Obj80406E20V*)actor);
 if(actor->fAC&0x40)goto state6;
 self->state.m8019A3D0(20);
 if(gSlgFlag->f8!=actor->f454){

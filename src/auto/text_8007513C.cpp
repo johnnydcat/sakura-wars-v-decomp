@@ -15,7 +15,7 @@ struct PmfObj; typedef void (PmfObj::*Pmf)(); /* pointer to member function: lbl
     s32 fC; \
     void *f10;
 typedef struct S80076298 { S80076298_MEMBERS } S80076298;
-/* MrsEffMgr_f98: object behind PushIntArg75:str, PushStringArg75:str, MrsEffMgr_ReleaseRes:p, MrsEffMgr_StopEffect:p (+14 more) (inferred from its accesses, s51) */
+/* MrsEffMgr_f98: object behind PushIntArg75:str, PushStringArg75:str, MrsEffMgr_ReleaseRes:p, MrsEffMgr_EffectMomListId:p (+14 more) (inferred from its accesses, s51) */
 /* GnuPartsEx: GnuParts as this unit uses it (the header struct plus the members this unit accesses) */
 #define GnuPartsEx_MEMBERS \
     s32 f0; \
@@ -245,11 +245,11 @@ typedef struct S80076350_f0 {
     u8 pEC[0x4];
     s32 fF0;
 } S80076350_f0;
-s32 MrsEffMgr_StartEffect(MrsEffMgr *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5) {
+s32 MrsEffMgr_CreateEffect(MrsEffMgr *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5) {
     void *MrsEffMgr_FindRes(MrsEffMgr *, s32);
     void *GnkNew(s32);
     void *MrsEffInfo_ctor(S80076350 *);
-    void *GnuEffectParts_Create(s32, s32, M2C_UNK);
+    void *GnuEffectFile_CreateParts(s32, s32, M2C_UNK);
     void *MrsGetUnit(s32);
     void *MrsScene_FindPlane(void *, u32);
     M2C_UNK GnuParts_SetParent(void *, s32);
@@ -267,7 +267,7 @@ s32 MrsEffMgr_StartEffect(MrsEffMgr *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg
     if (obj != NULL) {
         obj = (S80076350 *)MrsEffInfo_ctor(obj);
     }
-    obj->f0 = (S80076350_f0 *)GnuEffectParts_Create(((s32)found->f4), arg2, 0);
+    obj->f0 = (S80076350_f0 *)GnuEffectFile_CreateParts(((s32)found->f4), arg2, 0);
     obj->f0->fE8 = (arg4 << 13) | (arg5 << 7) | 2;
     obj->f0->fF0 |= 0x1000;
     mgr = (T_fn_8007523C_mgr *)MrsGetUnit(0x105);
@@ -293,7 +293,7 @@ typedef struct V_fn_80075374_temp_r3 {
     u8 p0[0x120];
     void* f120;
 } V_fn_80075374_temp_r3;
-void MrsEffMgr_StopEffect(MrsEffMgr *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void MrsEffMgr_EffectMomListId(MrsEffMgr *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8001B480(void *, s32, s32, s32);
     void **temp_r3;
     void *p;
@@ -313,7 +313,7 @@ typedef struct V_fn_800753F4_temp_r3 {
     u8 p0[0x120];
     Obj4* f120;
 } V_fn_800753F4_temp_r3;
-void MrsEffMgr_CheckEffect(MrsEffMgr *arg0, u32 arg1, s32 arg2) {
+void MrsEffMgr_EffectStartBranch(MrsEffMgr *arg0, u32 arg1, s32 arg2) {
     void **temp_r3;
     Obj4 *p;
 
@@ -500,7 +500,7 @@ t18.v=IzHslNode_GetNext(&w);w=t18;
 t19.v=IzHslNode_GetValue(&w);flag1=t19.i.lo;
 t20.v=IzHslNode_GetNext(&w);w=t20;
 t21.v=IzHslNode_GetValue(&w);flag2=t21.i.lo;
-node=(MrsEffMgr_f98 *)MrsEffMgr_FindEffect(arg0,MrsEffMgr_StartEffect(arg0,group,t15.i.lo,t13.i.lo,5,8));
+node=(MrsEffMgr_f98 *)MrsEffMgr_FindEffect(arg0,MrsEffMgr_CreateEffect(arg0,group,t15.i.lo,t13.i.lo,5,8));
 node->f4=(T_fn_800762B4_child *)t11.i.lo;
 if(t17.i.lo) ((V_fn_80075B00_void_node *)(*(void **)node))->f11C|=0x8000;
 else ((V_fn_80075B00_void_node *)(*(void **)node))->f11C&=0x7FFF;

@@ -124,7 +124,7 @@ u8 SlgFlag_Get(u32 arg0) {
     return gSlgFlag->f300[arg0];
 }
 
-void SlgFlag_Set(u32 arg0, s32 arg1) {
+void SlgFlag_Add(u32 arg0, s32 arg1) {
 M2C_UNK GnkErrorf(char *, ...);
 extern T_lbl_8056FF68 *gSlgFlag;
 extern s32 lbl_8056FF6C;

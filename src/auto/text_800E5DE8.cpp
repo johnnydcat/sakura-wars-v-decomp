@@ -25,8 +25,8 @@ typedef struct T_LdEbgViewer_ctor_p { T_LdEbgViewer_ctor_p_MEMBERS } T_LdEbgView
     u32 f7C; \
     u32 f80;
 typedef struct T_LdEbgViewer_Phase2Pre_p { T_LdEbgViewer_Phase2Pre_p_MEMBERS } T_LdEbgViewer_Phase2Pre_p;
-/* T_LdEbgViewer_StateMain_position: object behind LdEbgViewer_ShowImage:obj, LdEbgViewer_StateMain:p (inferred from its accesses, s51) */
-typedef struct T_LdEbgViewer_StateMain_position {
+/* T_LdEbgViewer_CmdExecute_position: object behind LdEbgViewer_ShowImage:obj, LdEbgViewer_CmdExecute:p (inferred from its accesses, s51) */
+typedef struct T_LdEbgViewer_CmdExecute_position {
     u8 p0[0x9C];
     f32 f9C;
     f32 fA0;
@@ -34,22 +34,22 @@ typedef struct T_LdEbgViewer_StateMain_position {
     s16 fAC;
     s16 fAE;
     u8 pB0[0x8];
-    T_LdEbgViewer_StateMain_position *fB8;
+    T_LdEbgViewer_CmdExecute_position *fB8;
     u8 pBC[0xC];
-    T_LdEbgViewer_StateMain_position *fC8;
+    T_LdEbgViewer_CmdExecute_position *fC8;
     u8 pCC[0x18];
     s32 fE4;
     u8 pE8[0x8];
     u32 fF0;
-} T_LdEbgViewer_StateMain_position;
-/* T_LdEbgViewer_StateMain_position: object behind LdEbgViewer_ShowImage:p, LdEbgViewer_StateLoad:flags, LdEbgViewer_StateMain:a, LdEbgViewer_StateMain:c (+2 more) (inferred from its accesses, s51) */
+} T_LdEbgViewer_CmdExecute_position;
+/* T_LdEbgViewer_CmdExecute_position: object behind LdEbgViewer_ShowImage:p, LdEbgViewer_CmdSetup:flags, LdEbgViewer_CmdExecute:a, LdEbgViewer_CmdExecute:c (+2 more) (inferred from its accesses, s51) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct T_LdEbgViewer_StateMain_q T_LdEbgViewer_StateMain_q;
-#define T_LdEbgViewer_StateMain_q_MEMBERS \
+typedef struct T_LdEbgViewer_CmdExecute_q T_LdEbgViewer_CmdExecute_q;
+#define T_LdEbgViewer_CmdExecute_q_MEMBERS \
     u8 p0[0xA]; \
     s16 fA; \
     s16 fC;
-struct T_LdEbgViewer_StateMain_q { T_LdEbgViewer_StateMain_q_MEMBERS };
+struct T_LdEbgViewer_CmdExecute_q { T_LdEbgViewer_CmdExecute_q_MEMBERS };
 extern const Str803BB698 lbl_803BB698;
 extern const char lbl_803BB6B8[];
 extern const char lbl_803BB6CC[];
@@ -104,7 +104,7 @@ extern u8 DivCg_vtbl[];
 
 void * GnuEffectFile_ctor2(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void * GnuEffectParts_Create(void *arg0, s32 arg1, s32 arg2);
+void * GnuEffectFile_CreateParts(void *arg0, s32 arg1, s32 arg2);
 
 M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
@@ -217,7 +217,7 @@ typedef struct Obj803F7440_fA4 {
     s32 f8;
     u8 pC[0x4];
 } Obj803F7440_fA4;
-s32 fn_800E60F8(LdEbgViewer *arg0) {
+s32 LdEbgViewer_CountAvailableItems(LdEbgViewer *arg0) {
     s32 n;
     s32 count;
     s32 i;
@@ -240,13 +240,13 @@ M2C_UNK MrsUnit_PostCommandWait2(void *,s32,s32,s32 *,s32 *);
 s32 sp10,spC,sp8;
 s16 *entry;
 s32 id;
-T_LdEbgViewer_StateMain_position *obj,*p;
+T_LdEbgViewer_CmdExecute_position *obj,*p;
 entry=(s16 *)(arg0->f9C+arg0->fA4[arg0->fAC].f0*14);
 id=entry[1];
 if(id<=0) id=entry[0];
 id=MrsScene_CreatePlane(arg0->fA0,id,0,0);
 arg0->fB8=id;
-obj=(T_LdEbgViewer_StateMain_position *)MrsScene_FindPlane(arg0->fA0,id);
+obj=(T_LdEbgViewer_CmdExecute_position *)MrsScene_FindPlane(arg0->fA0,id);
 p=obj->fB8;
 p->f9C=(f32)-entry[3];
 p->fF0|=0x80000000;
@@ -273,7 +273,7 @@ void LdEbgViewer_HideImage(LdEbgViewer *arg0) {
     MrsUnit_PostCommandWait0(arg0, arg0->fA0, 0x01051005);
 }
 
-void LdEbgViewer_StateLoad(LdEbgViewer *arg0) {
+void LdEbgViewer_CmdSetup(LdEbgViewer *arg0) {
 void MrsUnit_SetResult(void *,s32 *);
 
 s32 spC;
@@ -312,18 +312,18 @@ typedef struct Obj803F7440_f98 {
     u8 pF4[0x2C];
     VMotion *f120;
 } Obj803F7440_f98;
-void LdEbgViewer_StateMain(LdEbgViewer *arg0) {
+void LdEbgViewer_CmdExecute(LdEbgViewer *arg0) {
 s32 MrsPad_IsTrigger(s32,s32); u8 MrsPad_GetDeviceType(s32); void MrsPad_GetStickMove(f32*,f32*,s32);
 void *MrsScene_FindPlane(s32,s32); M2C_UNK MrsUnit_PostCommandWait2(void*,s32,s32,s32*,s32*);
 M2C_UNK MrsUnit_PostCommandWait1(void*,s32,s32,f32*); M2C_UNK MrsUnit_PostCommandWait0(void*,s32,s32);
 void MrsUnit_SetResult(void*,s32*); void *GnkTask_New(s32);
 extern const f32 lbl_80572284;extern const f32 lbl_80572288;
-T_LdEbgViewer_StateMain_position *p; T_LdEbgViewer_StateMain_position *size; T_LdEbgViewer_StateMain_position *position; T_LdEbgViewer_StateMain_q *q; f32 width,height,limit,x,y,dx,dy; s32 b,a,d,c; f32 zero; s32 result;
+T_LdEbgViewer_CmdExecute_position *p; T_LdEbgViewer_CmdExecute_position *size; T_LdEbgViewer_CmdExecute_position *position; T_LdEbgViewer_CmdExecute_q *q; f32 width,height,limit,x,y,dx,dy; s32 b,a,d,c; f32 zero; s32 result;
 switch(arg0->f58){
 case 0:
 arg0->fAC=arg0->f38;
 arg0->fB4=255;
-p=(T_LdEbgViewer_StateMain_position *)GnuEffectParts_Create(arg0->f94,0,0);arg0->f98=(Obj803F7440_f98 *)p;
+p=(T_LdEbgViewer_CmdExecute_position *)GnuEffectFile_CreateParts(arg0->f94,0,0);arg0->f98=(Obj803F7440_f98 *)p;
 p->fE4=3;
 arg0->f98->fE8=16;
 arg0->f98->fF0|=0x2000;
@@ -334,13 +334,13 @@ case 2:if(GnuWipeManager_IsBusy((void*)GnuWipeManager_Get()))break;arg0->f4|=0x8
 case 10:case 16:case 21:
 state10:
 arg0->f58=10;
-if(fn_800E60F8(arg0)>1){
+if(LdEbgViewer_CountAvailableItems(arg0)>1){
 if(((s32 (*)(u64))MrsPad_IsTrigger)(((u64)0<<32)|4)||(MrsPad_GetDeviceType(0)==2&&((s32 (*)(u64))MrsPad_IsTrigger)(((u64)4<<32)|0))){SysRequestAdvSE(8,0,0);goto state20;}
 if(((s32 (*)(u64))MrsPad_IsTrigger)(((u64)0<<32)|8)||(MrsPad_GetDeviceType(0)==2&&((s32 (*)(u64))MrsPad_IsTrigger)(((u64)8<<32)|0))){SysRequestAdvSE(8,0,0);goto state15;}
 }
 if(((s32 (*)(u64))MrsPad_IsTrigger)(((u64)0<<32)|0x200020)){SysRequestAdvSE(2,0,0);goto state50;}
 if(((s32 (*)(u64))MrsPad_IsTrigger)(((u64)0<<32)|0x100010)){
-q=(T_LdEbgViewer_StateMain_q *)((arg0->f9C)+arg0->fA4[arg0->fAC].f0*14);
+q=(T_LdEbgViewer_CmdExecute_q *)((arg0->f9C)+arg0->fA4[arg0->fAC].f0*14);
 if(q->fC>0){
 SysRequestAdvSE(1,0,0);
 volatile LdEbgViewer *v=arg0; /* volatile read: keeps the target's load/store order */
@@ -350,7 +350,7 @@ arg0->f4|=0x4000;a=q->fC;b=-1;MrsUnit_PostCommandWait2(arg0,arg0->fA0,0x1051000,
 arg0->f4&=~0x4000;c=q->fA;d=-1;MrsUnit_PostCommandWait2(arg0,arg0->fA0,0x1051000,&d,&c);
 }}}
 if(((s32 (*)(u64))MrsPad_IsTrigger)(((u64)0<<32)|0xC0))goto state30;
-p=(T_LdEbgViewer_StateMain_position *)MrsScene_FindPlane(arg0->fA0,arg0->fB8);
+p=(T_LdEbgViewer_CmdExecute_position *)MrsScene_FindPlane(arg0->fA0,arg0->fB8);
 switch(MrsPad_GetDeviceType(0)){case 1:MrsPad_GetStickMove(&dx,&dy,0);break;case 2:MrsPad_GetStickMove(&dx,&dy,1);break;default:dx=0.0f;dy=0.0f;break;}
 if(0.0f!=dx)goto scroll; if(0.0f==dy)break; scroll:
 size=p->fC8;position=p->fB8;
@@ -382,7 +382,7 @@ case 30:state30:arg0->f58=30;arg0->f4&=~0x8000;
 
 if(arg0->f98->f120)(arg0->f98)->f120->v03(4,1);
 if((arg0->f98)->f120)fn_8001B480((s32)arg0->f98->f120,4,0,0);
-p=(T_LdEbgViewer_StateMain_position *)GnkTask_New(0x8C);if(p)p=(T_LdEbgViewer_StateMain_position *)SysExplanation_ctor(p,(s32)arg0,13);
+p=(T_LdEbgViewer_CmdExecute_position *)GnkTask_New(0x8C);if(p)p=(T_LdEbgViewer_CmdExecute_position *)SysExplanation_ctor(p,(s32)arg0,13);
 arg0->fBC=(GnkTask *)p;arg0->f58++;break;
 case 31:
 if(arg0->fBC->f4&0x80000000)break;
@@ -407,13 +407,13 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *LdEbgViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdEbgViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdEbgViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdEbgViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdEbgViewer_StateLoad, (void *)LdEbgViewer_StateMain };
+void *LdEbgViewer_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdEbgViewer_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)LdEbgViewer_Phase2Pre, (void *)IzTask_Phase2Post, (void *)LdEbgViewer_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdEbgViewer_CmdSetup, (void *)LdEbgViewer_CmdExecute };
 
 void MrsUnit_SetResult(void *,s32 *);
 
 M2C_UNK LdViewerBase_ctor(void *arg0, M2C_UNK arg1);
 
-/* .sdata2 tail 0x80572284-0x80572290 (LdEbgViewer_StateMain's screen size; defined after every function = after the literal pool) */
+/* .sdata2 tail 0x80572284-0x80572290 (LdEbgViewer_CmdExecute's screen size; defined after every function = after the literal pool) */
 extern const f32 lbl_80572284 = 640.0f;
 extern const f32 lbl_80572288 = 480.0f;
 

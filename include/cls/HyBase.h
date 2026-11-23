@@ -5,10 +5,10 @@
 #define Obj80438A40_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct HyBase { Obj80438A40_MEMBERS } HyBase;
-/* HyCollider: vtable HyCollider_vtbl (Izumi/text_8035DB80.c); ctor/dtor HyCollider_ctor, HyCollider_dtor; base HyBase */
+/* Obj80438980: vtable Obj80438980_vtbl (Izumi/text_8035DB80.c); ctor/dtor Obj80438980_ctor, Obj80438980_dtor; base HyBase */
 #define Obj80438980_MEMBERS \
     Obj80438A40_MEMBERS
-typedef struct HyCollider { Obj80438980_MEMBERS } HyCollider;
+typedef struct Obj80438980 { Obj80438980_MEMBERS } Obj80438980;
 /* HyCollCache: vtable HyCollCache_vtbl (Izumi/text_8035DB80.c); ctor/dtor HyCollCache_ctor; alloc size 0x50; base HyBase */
 #define Obj804389A0_MEMBERS \
     Obj80438A40_MEMBERS

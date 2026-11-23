@@ -73,7 +73,7 @@ s32 GnkMemMapGetAddr(u32 arg0);
 
 void GnkSetFrameInterval(u32 arg0);
 
-M2C_UNK * fn_80010D10(void);
+M2C_UNK * GnkGetFrameInterval(void);
 
 s32 GnkMainHeapInit(s32 arg0);
 
@@ -220,11 +220,11 @@ void GnkMsPauseMovie(s32 arg0);
 
 void fn_80011D94(void);
 
-void GnkMsIsMovieEnd(void);
+void GnkMsIsMovieReady(void);
 
-void GnkMsIsMoviePlaying(void);
+void GnkMsIsMoviePlayEnd(void);
 
-void fn_80011DAC(s32 arg0);
+void GnkMsSetMovieEnv(s32 arg0);
 
 void GnkMsGetMovie(void);
 

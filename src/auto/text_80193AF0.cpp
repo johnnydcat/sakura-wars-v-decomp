@@ -63,7 +63,7 @@ struct T_80193AF0_8 { T_80193AF0_8_MEMBERS };
 
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 static inline s32 StageHasPending193BB0(S_StageHasPending193BB0_80193AF0 *stage) {
     s32 active=0;
     if(stage->f4!=0 || stage->f8!=0)active=1;
@@ -178,7 +178,7 @@ typedef struct T80193BB0_p {
 } T80193BB0_p;
 void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0) {
     M2C_UNK IzTask_Phase1Pre(void *);
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     s32 SlgUnit_IsAbkFinished(const void *, s32);
     void fn_801C0CC0(void *arg0);
     void fn_801BE980(void *);
@@ -208,7 +208,7 @@ void SlgUnitStateEndTurn_Phase1Pre(SlgUnitStateEndTurn *arg0) {
         arg0->f60 = arg0->f60 + 1;
         /* fallthrough */
     case 1:
-        SlgUnit_CheckMdlNumber(((s32)arg0->f4C), 8, 0, -1);
+        SlgUnit_SetMdlNumber(((s32)arg0->f4C), 8, 0, -1);
         if (arg0->f4C->f3FC != 0x18
             && arg0->f4C->f3FC != 4) {
             fn_801C02F0(arg0->f4C, 5);

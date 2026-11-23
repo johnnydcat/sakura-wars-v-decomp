@@ -154,7 +154,7 @@ void MrsEnvFade_Phase2Pre(MrsEnvFade *arg0) {
 void MrsEnvFade_Phase3Pre(MrsEnvFade *arg0) {
     M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
     M2C_UNK GnuEnvChange_dtor(void *, s32);
-    void HyDrawColorPoly(void *, s32, s32);
+    void HyDrawColorStripProj(void *, s32, s32);
     M2C_UNK HyScreen_GetSize(s32, f32 *, f32 *);
     M2C_UNK HyScreen_GetViewportPos(s32, f32 *, f32 *);
     M2C_UNK HyScreen_GetViewportSize(s32, f32 *, f32 *);
@@ -209,7 +209,7 @@ extern T_lbl_805709A0 *gHyCurrentEnv;
         v[3].y = y1;
         v[3].z = z;
         v[3].color = packed;
-        HyDrawColorPoly(v, 4, 1);
+        HyDrawColorStripProj(v, 4, 1);
         GnuEnvChange_dtor(state, -1);
     }
 }

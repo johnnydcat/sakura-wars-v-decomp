@@ -174,7 +174,7 @@ s32 AbkAction707_GetType(void) {
 
 void AbkAction707_CalcEnter(AbkAction707 *arg0) {
     s32 fn_80022E70(void *);
-    void AbkAction707_LoadKey(AbkAction707 *);
+    void AbkAction707_RandomizeParams(AbkAction707 *);
     void AbkAction707_CalcWave(AbkAction707 *);
 
     arg0->f30 = arg0->f1C;
@@ -182,7 +182,7 @@ void AbkAction707_CalcEnter(AbkAction707 *arg0) {
         arg0->f30 = arg0->f30->f1C;
     }
     if (arg0->f30 != NULL) {
-        AbkAction707_LoadKey(arg0);
+        AbkAction707_RandomizeParams(arg0);
         AbkAction707_CalcWave(arg0);
         arg0->f0 = (s32) (arg0->f0 | 0x10000000);
     } else {
@@ -191,14 +191,14 @@ void AbkAction707_CalcEnter(AbkAction707 *arg0) {
 }
 
 void AbkAction707_CalcUpdate(AbkAction707 *arg0, f32 farg0) {
-void AbkAction707_LoadKey(AbkAction707 *); void AbkAction707_CalcWave(AbkAction707 *);
+void AbkAction707_RandomizeParams(AbkAction707 *); void AbkAction707_CalcWave(AbkAction707 *);
 
 s32 flags; u32 raw;
 flags=arg0->f0;
 if(!(flags&0x40000000)) {
 if(flags&1) {
 raw=arg0->f2C->f24;
-if((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==3 && 0.0f!=farg0) AbkAction707_LoadKey(arg0);
+if((s32)(((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)))==3 && 0.0f!=farg0) AbkAction707_RandomizeParams(arg0);
 AbkAction707_CalcWave(arg0);
 }
 arg0->f0|=1;
@@ -242,7 +242,7 @@ void AbkAction707_CalcPost(AbkAction707 *arg0) {
     }
 }
 
-void AbkAction707_LoadKey(AbkAction707 *arg0) {
+void AbkAction707_RandomizeParams(AbkAction707 *arg0) {
 s32 IzFtoU(void *, void *, f64);
 f32 IzFAbs(f32);
 f32 AbkAction707_RandRange(AbkAction707 *,s32,f32,f32);

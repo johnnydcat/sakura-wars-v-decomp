@@ -18,7 +18,7 @@ typedef struct T_fn_80195C2C_obj T_fn_80195C2C_obj;
     s32 f8;
 struct T_fn_80195C2C_obj { T_fn_80195C2C_obj_MEMBERS };
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 M2C_UNK IzTask_Phase2Pre();
 
@@ -67,7 +67,7 @@ void *lbl_80405AB8[22] = {
 };  /* 0x80405AB8 size 0x58 */
 
 void *fn_80195B7C(Obj80405AB8 *arg0) {
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     M2C_UNK SlgUnitStateBase_ctor();
     s32 HyObject_GetFrameCount(s32);
     s32 HyObject_GetMorphFrameCount(s32);
@@ -77,7 +77,7 @@ void *fn_80195B7C(Obj80405AB8 *arg0) {
     arg0->f10 = lbl_80405AB8;
     arg0->f34.f0 = &lbl_80405AB8[14];
     arg0->f0 = 0x59415453;
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 0, 0, -1);
     if (1.0f == arg0->f4C->f238_p->f794) {
         arg0->f4C->f1C8 = IzFRand(HyObject_GetFrameCount((s32)arg0->f4C->f1A8));
         arg0->f4C->f1D0 = IzFRand(HyObject_GetMorphFrameCount((s32)arg0->f4C->f1A8));

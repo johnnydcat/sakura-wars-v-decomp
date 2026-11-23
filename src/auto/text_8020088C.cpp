@@ -83,7 +83,7 @@ GnuSpriteParts_SetFrame(arg0->f98, lbl_80574794 * (temp * lbl_8057479C));
 GnuParts_DrawRoot(arg0->f98);
 }
 
-void AdvFuro_StateLoad(AdvFuro *arg0) {
+void AdvFuro_CmdStart(AdvFuro *arg0) {
     M2C_UNK GnkTagErrorf(void *, const char *, ...);
     void *GnkTask_New(s32);
     void *GnuSprite_ctor(void *, void *, char *, char *, s32);
@@ -149,7 +149,7 @@ void AdvFuro_StateLoad(AdvFuro *arg0) {
     }
 }
 
-void AdvFuro_State1(AdvFuro *arg0, M2C_UNK arg1) {
+void AdvFuro_CmdStop(AdvFuro *arg0, M2C_UNK arg1) {
     void AdvFuro_Release(AdvFuro *, void *);
     void AdvFuro_Init(AdvFuro *arg0);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
@@ -161,7 +161,7 @@ void AdvFuro_State1(AdvFuro *arg0, M2C_UNK arg1) {
     MrsUnit_SetResult(arg0, &sp8);
 }
 
-void AdvFuro_State2(AdvFuro *arg0) {
+void AdvFuro_CmdDestroy(AdvFuro *arg0) {
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
     s32 done;
@@ -207,9 +207,9 @@ extern void MrsUnit_PrintStatus();
 // start-up from the PTMF constants after it; the table is const, so mwcc lets the epilogue restores pass its stores.
 __declspec(section ".data") const u32 AdvFuro_CommandTable[0x14] = { 0x1, (u32)&lbl_80574778, 0x0, 0x0, 0x0, 0x2, (u32)&lbl_80574780, 0x0, 0x0, 0x0, 0x10121000, (u32)&lbl_80574788, 0x0, 0x0, 0x0, 0x0, (u32)&lbl_80574790, 0x0, 0x0, 0x0 };
 __declspec(section ".data") u32 AdvFuro_vtbl[0x10] = { 0x0, 0x0, (u32)AdvFuro_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)AdvFuro_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsUnit_SaveHsl, (u32)MrsUnit_PrintStatus };
-static Ptmf_80200CD4 lbl_8040A1C8 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_StateLoad };
-static Ptmf_80200CD4 lbl_8040A1D4 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_State1 };
-static Ptmf_80200CD4 lbl_8040A1E0 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_State2 };
+static Ptmf_80200CD4 lbl_8040A1C8 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStart };
+static Ptmf_80200CD4 lbl_8040A1D4 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdStop };
+static Ptmf_80200CD4 lbl_8040A1E0 = { 0x0, 0xFFFFFFFF, (u32)AdvFuro_CmdDestroy };
 
 extern const PmfFn_80200CD4 lbl_803C9750;
 

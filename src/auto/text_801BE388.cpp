@@ -80,10 +80,10 @@ s32 SlgGetBattleIndex(void *);
 
 Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 
 typedef void ActorDeltaReturn;
-ActorDeltaReturn SlgUnit_ApplyDamage(Obj80406E20V *);
+ActorDeltaReturn SlgUnit_ApplyPendingDeltas(Obj80406E20V *);
 static inline void *Manager951B4(s32 offset) { return gSlgMain ? ((void **)gSlgMain)[offset / 4]:0; } 
 
 void fn_801C16CC(Obj80406E20V *arg0, s32 arg1);
@@ -191,7 +191,7 @@ void SlgUnit_Unboard(SlgUnitYubirobo *arg0) {
         ((Obj80406E20V *) arg0)->m801BFFF8();
     }
     fn_801BE388(arg0, 0);
-    SlgUnit_SaveTurnStartPos(arg0);
+    SlgUnit_SavePosition(arg0);
     SlgUnit_UpdateTransform(arg0);
 }
 
@@ -227,7 +227,7 @@ void fn_801BE754(Obj80406E20V *arg0) {
         }
         arg0->f3D8 = arg0->f6C;
         arg0->f3DC = arg0->f72;
-        SlgUnit_ApplyDamage(arg0);
+        SlgUnit_ApplyPendingDeltas(arg0);
     }
 }
 

@@ -366,7 +366,7 @@ void AdvCameraIf_Phase3Pre(AdvCameraIf *arg0)
   M2C_UNK GnuEnvChange_ctor(void *, s32, s32, s32, s32);
   M2C_UNK GnuEnvChange_dtor(void *, s32);
   M2C_UNK HyEnv_SetDrawTextureIndexed(void *, s32, s32);
-  void HyDrawTexPoly(void *, s32, s32);
+  void HyDrawTexStripProj(void *, s32, s32);
   extern s32 gHyCurrentEnv;
 
 
@@ -435,7 +435,7 @@ void AdvCameraIf_Phase3Pre(AdvCameraIf *arg0)
     vtx[3].u = 1.0f;
     vtx[3].v = 1.0f;
     vtx[3].color = 0xFFFFFFFF;
-    HyDrawTexPoly(vtx, 4, 1);
+    HyDrawTexStripProj(vtx, 4, 1);
     GnuEnvChange_dtor(state, -1);
 }
 
@@ -500,7 +500,7 @@ M2C_UNK AdvCameraIf_DrawOverlay(S801CFFEC *arg0,T_AdvCameraIf_DrawOverlay_arg1 *
 
 M2C_UNK AdvCameraIf_DrawOverlay(S801CFFEC *arg0,T_AdvCameraIf_DrawOverlay_arg1 *arg1) {
 s32 __cvt_fp2unsigned(f32);
-void HyDrawColorPoly(void *,s32,s32);
+void HyDrawColorStripProj(void *,s32,s32);
 
 DrawQuad v;
 u32 color, tint, a,r,g,b;
@@ -514,7 +514,7 @@ a=(tint>>24)*(color>>24);
 color=((b+255)>>8)|((g+255)&0xffffff00)|((((a+255)<<16)&0xff000000)|(((r+255)<<8)&0xffff0000));
 v=lbl_803C4DF0;
 v.words[3]=color;v.words[7]=color;v.words[11]=color;v.words[15]=color;
-HyDrawColorPoly(&v,4,1);
+HyDrawColorStripProj(&v,4,1);
 }
 }
 

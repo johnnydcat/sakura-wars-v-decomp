@@ -123,13 +123,13 @@ typedef struct { Ptmf800977EC ptmf; u8 pad[0x4]; } Ptmf800977EC_padded;
 extern const Ptmf800977EC lbl_803C9750;
 
 extern void GnuParts_CalcMatrix();
-extern void GnuParts_ResetState();
+extern void GnuParts_GetNodeMatrix();
 extern void GnuParts_GetNodeIndex();
 extern const char lbl_803B8868[];
 
 T_lbl_803EADD8 MrsCallbackObj_CommandTable = { 1, (void *)&lbl_80571AA8, { 0, 0, 0 }, 0x100, lbl_803B8868, { 0, 0, 0 }, { 0 }, { 0, 0, 0 }, { 0 } };
 void *MrsCallbackObj_vtbl[0x4] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsCallbackObj_dtor, (void *)MrsCallbackObj_GetParts };
-void *MrsCallbackParts_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsCallbackParts_dtor, (void *)MrsCallbackParts_Draw, (void *)GnuParts_ResetState, (void *)GnuParts_GetNodeIndex, (void *)GnuParts_CalcMatrix };
+void *MrsCallbackParts_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsCallbackParts_dtor, (void *)MrsCallbackParts_Draw, (void *)GnuParts_GetNodeMatrix, (void *)GnuParts_GetNodeIndex, (void *)GnuParts_CalcMatrix };
 Ptmf800977EC lbl_803EAE44 = { 0, -1, (void *)MrsCallbackObj_init };
 Ptmf800977EC_padded lbl_803EAE50 = { { 0, -1, (void *)MrsCallbackObj_callback }, { 0 } };
 

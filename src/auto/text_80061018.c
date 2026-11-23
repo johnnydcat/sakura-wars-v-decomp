@@ -76,7 +76,7 @@ s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1) {
     s32 HyColl_IsFirstHitOnly(void);
     void HyColl_SetBackfaceCull(s32);
     void HyColl_SetFirstHitOnly(s32);
-    s32 HyCollider_BuildCache(s32,s32,void *,s32,s32,s32);
+    s32 Obj80438980_BuildCollCache(s32,s32,void *,s32,s32,s32);
     T_SavedNode8006103C_group_f48 *end;
     u32 count,offset;
     T_SavedNode8006103C_group_f48 *node;
@@ -101,7 +101,7 @@ s32 fn_8006103C(S_SavedNode8006103C_80061018 *arg0,s32 arg1) {
             end=&group->f70;
             for(;node!=end;node=node->f48) {
                 if(node!=self->f4 && node->f40==2 &&
-                  ((self->fAC&1) || HyCollider_BuildCache(context,node->f30,node,self->fB0,self->fC,self->fB4))) {
+                  ((self->fAC&1) || Obj80438980_BuildCollCache(context,node->f30,node,self->fB0,self->fC,self->fB4))) {
                     self->f10=i;
                     self->f14=node->f48;
                     HyColl_SetBackfaceCull(old1);

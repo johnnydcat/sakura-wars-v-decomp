@@ -23,7 +23,7 @@ typedef struct S_DrawRange800B7CC8_800B75A8 {
     s32 f44;
     s32 f48;
 } S_DrawRange800B7CC8_800B75A8;
-/* S800B7980: first parameter of fn_800B7980, fn_800B7C78 (merged) */
+/* S800B7980: first parameter of Obj803EC4A8_AddQuadSegment, Obj803EC4A8_FindSegment (merged) */
 #define S800B7980_MEMBERS \
     u8 p0[0x14]; \
     void *f14; \
@@ -31,7 +31,7 @@ typedef struct S_DrawRange800B7CC8_800B75A8 {
     s32 f1C; \
     f32 f20;
 typedef struct S800B7980 { S800B7980_MEMBERS } S800B7980;
-/* S800B7AC0: first parameter of fn_800B7AC0, fn_800B7CC8 (merged) */
+/* S800B7AC0: first parameter of Obj803EC4A8_AddArcSegment, Obj803EC4A8_DrawRange (merged) */
 #define S800B7AC0_MEMBERS \
     u8 p0[0x14]; \
     u8 *f14; \
@@ -39,7 +39,7 @@ typedef struct S800B7980 { S800B7980_MEMBERS } S800B7980;
     s32 f1C; \
     f32 f20;
 typedef struct S800B7AC0 { S800B7AC0_MEMBERS } S800B7AC0;
-/* Obj803EC4A8: vtable lbl_803EC4A8 (auto/text_800B75A8.c); ctor/dtor fn_800B78EC; base IzBase */
+/* Obj803EC4A8: vtable lbl_803EC4A8 (auto/text_800B75A8.c); ctor/dtor Obj803EC4A8_dtor; base IzBase */
 #define Obj803EC4A8_MEMBERS \
     Obj803DF4E0_MEMBERS
 typedef struct Obj803EC4A8 { Obj803EC4A8_MEMBERS } Obj803EC4A8;
@@ -84,7 +84,7 @@ typedef struct Triple {
 
 extern Triple SysOption_State1_pmf;
 
-void HyDrawColorPoly(void *, s32, s32);
+void HyDrawColorStripProj(void *, s32, s32);
 
 void *GnkNew(s32);
 
@@ -94,7 +94,7 @@ M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
 
 M2C_UNK HyEnv_GetMatrix(void *);
 
-void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
+void GnuArcParam_Set(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 struct Arc800B75A8;
@@ -184,13 +184,13 @@ void GnuDrawArc(Arc800B75A8 *arc, s32 start, s32 end, s32 color0, s32 color1, s3
     trans[0] = 0; trans[1] = 0; trans[2] = 0; trans[3] = 0;
     ((f32 *) trans)[2] = z;
     IzMtx_CopyTranslate(m, m, trans);
-    HyDrawColorPoly(buf, verts, mode);
+    HyDrawColorStripProj(buf, verts, mode);
     HyEnv_PopMatrix(gHyCurrentEnv);
     GnkDeleteArray((s32) buf);
 }
 #pragma global_optimizer reset
 
-void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; s32 unk14; s32 unk18; s32 unk1C; f32 unk20; } *arg0, s32 arg1) {
+void *Obj803EC4A8_ctor(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; s32 unk14; s32 unk18; s32 unk1C; f32 unk20; } *arg0, s32 arg1) {
     s32 GnkNewArray(s32);
     s32 __construct_new_array(s32, s32, s32, s32, s32);
 
@@ -207,9 +207,9 @@ void *fn_800B784C(struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; 
     return arg0;
 }
 
-void * fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1);
-void * fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1);
-void *fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1) {
+void * Obj803EC4A8_dtor(Obj803EC4A8 *arg0, s32 arg1);
+void * Obj803EC4A8_dtor(Obj803EC4A8 *arg0, s32 arg1);
+void *Obj803EC4A8_dtor(Obj803EC4A8 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK GnkDeleteArray(s32);
 
@@ -235,7 +235,7 @@ void *fn_800B78EC(Obj803EC4A8 *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800B7980(S800B7980 *arg0,const T_fn_800B7980_arg3 *arg1,const T_fn_800B7980_arg3 *arg2,const T_fn_800B7980_arg3 *arg3,const T_fn_800B7980_arg3 *arg4) {
+void Obj803EC4A8_AddQuadSegment(S800B7980 *arg0,const T_fn_800B7980_arg3 *arg1,const T_fn_800B7980_arg3 *arg2,const T_fn_800B7980_arg3 *arg3,const T_fn_800B7980_arg3 *arg4) {
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
 
@@ -260,7 +260,7 @@ void fn_800B7980(S800B7980 *arg0,const T_fn_800B7980_arg3 *arg1,const T_fn_800B7
     }
 }
 
-void fn_800B7AC0(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+void Obj803EC4A8_AddArcSegment(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
 f32 IzFAbs(f32);
 f32 angle;
 f32 sum, scale;
@@ -270,7 +270,7 @@ scale=3.14f*sum;
 angle=scale*(f32)(arg3-arg2)/63536.0f;
 ((Row19_s32 *)(arg0->f14))[arg0->f1C].a[0]=1;
 ((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f4=IzFAbs(angle);
-fn_800B7588(arg0->f14+arg0->f1C*0x4c+0x28,arg1,farg0,farg1,farg2,farg3,farg4,farg5);
+GnuArcParam_Set(arg0->f14+arg0->f1C*0x4c+0x28,arg1,farg0,farg1,farg2,farg3,farg4,farg5);
 ((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f44=arg2;
 ((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f48=arg3;
 arg0->f20+=((Vfn_800B7AC0_0 *)(arg0->f14+arg0->f1C*0x4c))->f4;
@@ -278,7 +278,7 @@ arg0->f1C++;
 }
 }
 
-s32 fn_800B7C78(S800B7980 *arg0, f32 farg0) {
+s32 Obj803EC4A8_FindSegment(S800B7980 *arg0, f32 farg0) {
     typedef struct Entry {
         u8 pad0[4];
         f32 unk4;
@@ -304,11 +304,11 @@ static inline void DrawRange800B7CC8(S_DrawRange800B7CC8_800B75A8 *record,s32 c0
  c0,c1,mode,z);
 }
 
-void fn_800B7CC8(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_800B7CC8_arg4 *arg4, f32 farg0, f32 farg1, f32 farg2) {
+void Obj803EC4A8_DrawRange(S800B7AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, T_fn_800B7CC8_arg4 *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK HyEnv_PushMatrix(void *);
     M2C_UNK HyEnv_PopMatrix(void *);
     M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32);
-    M2C_UNK HyDrawTexPoly(void *,s32,s32);
+    M2C_UNK HyDrawTexStripProj(void *,s32,s32);
     M2C_UNK IzMtx_CopyTranslate(void *,void *,void *);
     s32 GnuLerpColorRange(S800B7AC0 *,s32,s32,f32,f32,f32);
     extern void *gHyCurrentEnv;
@@ -364,7 +364,7 @@ plain[2].color=plain[3].color=c1;
                     v[0]=0;v[1]=0;v[2]=0;v[3]=0;
                     ((f32*)v)[2]=farg2;
                     IzMtx_CopyTranslate(matrix,matrix,v);
-                    HyDrawColorPoly(plain,4,arg3);
+                    HyDrawColorStripProj(plain,4,arg3);
                     HyEnv_PopMatrix(gHyCurrentEnv);
                 } else {
  a=one-t0;
@@ -393,7 +393,7 @@ textured[2].color=textured[3].color=c1;
                     vt[0]=0;vt[1]=0;vt[2]=0;vt[3]=0;
                     ((f32*)vt)[2]=farg2;
                     IzMtx_CopyTranslate(matrix,matrix,vt);
-                    HyDrawTexPoly(textured,4,arg3);
+                    HyDrawTexStripProj(textured,4,arg3);
                     HyEnv_PopMatrix(gHyCurrentEnv);
                 }
             } else if(record->f0==1) {
@@ -430,7 +430,7 @@ M2C_UNK IzMtx_CopyTranslate(void*,void*,void*);
 
 /* .data 803EC4A8-803EC4B8 */
 void *lbl_803EC4A8[4] = {
-    0, 0, &fn_800B78EC, 0
+    0, 0, &Obj803EC4A8_dtor, 0
 };
 
 /* .rodata 803B9500-803B9510 */

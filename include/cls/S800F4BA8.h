@@ -1,6 +1,6 @@
 #ifndef CLS_S800F4BA8_H
 #define CLS_S800F4BA8_H
-/* S800F4BA8: first parameter of SlgUnitEnt_ResetPose, SlgUnit_ClearResRemap, fn_801B2E58 */
+/* S800F4BA8: first parameter of fn_800F4BA8, SlgUnit_ClearResRemap, fn_801B2E58 */
 #define S800F4BA8_MEMBERS \
     u8 p0[0xA4]; \
     s32 fA4; \

@@ -3,7 +3,7 @@
 typedef struct StrPool_803BA988 { char s0[20]; char s14[28]; } StrPool_803BA988;
 #include "cls/MrsUnit.h"
 #include "cpp/GnkTask.hpp"
-/* S800E26B0_slot: pointer type inferred from use (tinf): LdBromideViewer_StateLoad:slot */
+/* S800E26B0_slot: pointer type inferred from use (tinf): LdBromideViewer_CmdSetup:slot */
 #define S800E26B0_slot_MEMBERS \
     u8 p0[0x4]; \
     u8 f4[0x514]; \
@@ -199,7 +199,7 @@ value=0; if(first) value=2; return value;
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
+void LdBromideViewer_CmdSetup(LdBromideViewer *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommand0(void *, s32);
     M2C_UNK MrsUnit_PostCommandWait0(void *, s32, s32);
@@ -382,7 +382,7 @@ void LdBromideViewer_StateLoad(LdBromideViewer *arg0) {
     }
 }
 
-void LdBromideViewer_StateMain(LdBromideViewer *arg0) {
+void LdBromideViewer_CmdExecute(LdBromideViewer *arg0) {
 void IzFree(void *, s32);
 void MrsUnit_SetResult(void *, s32 *);
 M2C_UNK MrsUnit_PostCommandWait1(void *, s32, s32, f32 *);
@@ -474,7 +474,7 @@ M2C_UNK LdBromideViewer_vtbl[18] = {
     (M2C_UNK)&IzTask_Phase1Post, (M2C_UNK)&LdBromideViewer_Phase2Pre, (M2C_UNK)&IzTask_Phase2Post, (M2C_UNK)&LdBromideViewer_Phase3Pre,
     (M2C_UNK)&IzTask_Phase3Post, (M2C_UNK)&IzTask_Phase4Pre, (M2C_UNK)&IzTask_Phase4Post, (M2C_UNK)&IzTask_CanDelete,
     (M2C_UNK)&IzTask_Slot30, (M2C_UNK)&IzTask_Kill, (M2C_UNK)&MrsUnit_SaveHsl, (M2C_UNK)&MrsUnit_PrintStatus,
-    (M2C_UNK)&LdBromideViewer_StateLoad, (M2C_UNK)&LdBromideViewer_StateMain
+    (M2C_UNK)&LdBromideViewer_CmdSetup, (M2C_UNK)&LdBromideViewer_CmdExecute
 };
 
 /* .rodata 803BA7B8-803BA9B8 */

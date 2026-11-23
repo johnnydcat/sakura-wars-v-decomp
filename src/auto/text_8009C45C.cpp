@@ -3,8 +3,8 @@
 typedef struct StrPool_803B8AD8 { char s0[4]; char s4[2]; char s6[2]; char s8[2]; char sA[7]; char s11[8]; char s19[5]; char s1E[5]; char s23[5]; char s28[5]; char s2D[5]; char s32[7]; char s39[39]; } StrPool_803B8AD8;
 #include "cls/ScrInst.h"
 #include "cls/ScrCoreInst.h"
-#include "cls/ScrProcess.h"
 #include "cls/ScrHandle.h"
+#include "cls/ScrProcess.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -21,7 +21,7 @@ typedef struct T8009CC28_root { T8009CC28_root_MEMBERS } T8009CC28_root;
     u8 p0[0x294]; \
     s32 f294;
 typedef struct S8009C748 { S8009C748_MEMBERS } S8009C748;
-/* S8009D0A4: first parameter of ScrInst_SaveFlag */
+/* S8009D0A4: first parameter of ScrInst_Load */
 #define S8009D0A4_MEMBERS \
     u8 p0[0x10]; \
     u32 f10; \
@@ -38,7 +38,7 @@ typedef struct S8009D0A4 { S8009D0A4_MEMBERS } S8009D0A4;
     s32 f8; \
     s32 fC;
 typedef struct S8009D2B8 { S8009D2B8_MEMBERS } S8009D2B8;
-/* S8009D308: first parameter of ScrModuleTable_dtor, ScrModuleTable_Remove, ScrInst_FindInstruction */
+/* S8009D308: first parameter of ScrModuleTable_dtor, ScrModuleTable_Remove, ScrModuleTable_FindInstruction */
 #define S8009D308_MEMBERS \
     struct T_fn_8009D47C_e *f0; \
     s32 f4;
@@ -168,7 +168,7 @@ s32 ScrFlagStore_GetSaveSize(void *arg0, s32 *arg1, s32 arg2);
 
 s32 ScrFlagStore_Save(void *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4);
 
-s32 ScrFlag_LoadSave(void *arg0,s32 arg1);
+s32 ScrFlagStore_Load(void *arg0,s32 arg1);
 
 /* the script command object ScrInst_Init fills (arguments popped from the script stack into f14[]) */
 typedef struct ScriptCmd8009C45C {
@@ -190,10 +190,10 @@ typedef struct ScriptCmd8009C45C {
     s32 f2B8;
     u16 f2BC;
 } ScriptCmd8009C45C;
-void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrProcess *arg2, s32 arg3, s32 arg4) {
+void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrHandle *arg2, s32 arg3, s32 arg4) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK GnkErrorf(const char *, ...);
-    s32 *ScrProcess_GetBinaryData(void *);
+    s32 *ScrHandle_GetBinaryData(void *);
     s32 IzStringRep_Create(void *, const char *, s32, M2C_UNK);
     extern char lbl_803EB334[];
     ScriptCmd8009C45C *self = (ScriptCmd8009C45C *)arg0;
@@ -244,7 +244,7 @@ void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrProcess *ar
     self->f298 = 0;
     self->f2B8 = -1;
     if (arg3 != 0) {
-        if ((self->f2BC & 0x400) && *ScrProcess_GetBinaryData(arg2) == 0x77822EF1) {
+        if ((self->f2BC & 0x400) && *ScrHandle_GetBinaryData(arg2) == 0x77822EF1) {
             if (arg2->f20 == 0) {
                 GnkErrorf(lbl_803EB334);
                 arg2->f20 = 0x3F;
@@ -280,14 +280,14 @@ void ScrInst_Init(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, ScrProcess *ar
 }
 
 void ScrInst_ReadFlag(void *arg0, S8009C748 *arg1, s32 arg2, u32 arg3) {
-    M2C_UNK ScrProcess_ReadFlag(void *, s32);
+    M2C_UNK ScrHandle_ReadFlag(void *, s32);
 
-    ScrProcess_ReadFlag(arg0, arg1->f294);
+    ScrHandle_ReadFlag(arg0, arg1->f294);
 }
 
 void ScrInst_WriteFlag(S8009C748 *arg0) {
-    M2C_UNK ScrProcess_WriteFlag(void *, u32, s32, void *);
-    ((M2C_UNK (*)(s32))ScrProcess_WriteFlag)(arg0->f294);
+    M2C_UNK ScrHandle_WriteFlag(void *, u32, s32, void *);
+    ((M2C_UNK (*)(s32))ScrHandle_WriteFlag)(arg0->f294);
 }
 
 #pragma push
@@ -315,7 +315,7 @@ p=(ScrCoreInst_f2B0 *)arg0->f2B0;
 len=p?p->f4:0;
 if(len>0) {
 msg=0;
-IzString_Format(&msg,lbl_803B8AD8.s0,((ScrProcess *)arg0->f294)->f650->f34);
+IzString_Format(&msg,lbl_803B8AD8.s0,((ScrHandle *)arg0->f294)->f650->f34);
 IzString_AppendChars(&msg,arg1,0x23);
 p0=(ScrCoreInst_f2B0 *)msg;
 if(p0 && p0->f4>0) {
@@ -493,11 +493,11 @@ cleanup=context;CipherStore_Release(cleanup);ScrFlagStore_ClearStrings(cleanup);
 #include "common.h"
 extern const u8 lbl_80571B88[8] = { 0, 0, 0, 0, 0, 0, 0, 0x20 };
 
-void ScrInst_SaveFlag(S8009D0A4 *arg0,ScrKey *arg1) {
+void ScrInst_Load(S8009D0A4 *arg0,ScrKey *arg1) {
 u64 IzHslNode_GetAttr(ScrKey*,const char*);
 M2C_UNK CipherStore_Setup(void*,const void*,s32,s32);
 M2C_UNK CipherStore_Release(void*);
-M2C_UNK ScrFlag_LoadSave(void*,s32);
+M2C_UNK ScrFlagStore_Load(void*,s32);
 s32 ScrSystem_FindSaveFlags(s32,u32);
 s32 ScrSystem_Get(void);
 extern const StrPool_803B8AD8 lbl_803B8AD8;
@@ -529,7 +529,7 @@ context[0]=0;context[2]=0;context[1]=0;context[3]=0;
 CipherStore_Setup(context,lbl_80571B88,1,0);
 ScrFlagStore_ClearStrings(context);
 e=IzHslNode_GetAttr(arg1,lbl_803B8AD8.s32);
-ScrFlag_LoadSave(context,ScrSystem_FindSaveFlags(ScrSystem_Get(),((u32*)&e)[1]));
+ScrFlagStore_Load(context,ScrSystem_FindSaveFlags(ScrSystem_Get(),((u32*)&e)[1]));
 dest=(s32)arg0 + 0x14;
 for(i=0;i<32;i++,dest+=0x14) {
 ScrFlagStore_Read(&v,context,0,i);
@@ -636,7 +636,7 @@ typedef struct V_fn_8009D604_entry_hash_4 {
     u8 p0[0xC];
     T_fn_8009D47C_p *fC;
 } V_fn_8009D604_entry_hash_4;
-s32 ScrInst_FindInstruction(Arg8009D604 arg0,s32 arg1,ScrProcess *arg2,s32 arg3) {
+s32 ScrModuleTable_FindInstruction(Arg8009D604 arg0,s32 arg1,ScrHandle *arg2,s32 arg3) {
     S8009D308 *self = (S8009D308 *)arg0;
  extern const StrPool_803B8AD8 lbl_803B8AD8;
  s32 count=self->f4;
@@ -677,9 +677,9 @@ void ScrInst_Slot0C(void) {
 }
 
 typedef struct ScrKeyWords { u32 w[sizeof(ScrKey) / 4]; } ScrKeyWords; /* ScrKey as words: C++ would copy it member by member */
-s32 ScrInst_LoadHsl(s32 arg0, ScrKey *arg1, ScrProcess *arg2) {
-    void ScrInst_SaveFlag(S8009D0A4 *, ScrKey *);
-    s32 ScrInst_FindInstruction(Arg8009D604, s32, ScrProcess *, M2C_UNK);
+s32 ScrModuleTable_LoadInstHsl(s32 arg0, ScrKey *arg1, ScrHandle *arg2) {
+    void ScrInst_Load(S8009D0A4 *, ScrKey *);
+    s32 ScrModuleTable_FindInstruction(Arg8009D604, s32, ScrHandle *, M2C_UNK);
     u64 IzHslNode_GetAttr(ScrKey *, const char *);
     extern const StrPool_803B8AD8 lbl_803B8AD8;
     u64 hash;
@@ -687,10 +687,10 @@ s32 ScrInst_LoadHsl(s32 arg0, ScrKey *arg1, ScrProcess *arg2) {
     s32 result;
 
     hash = IzHslNode_GetAttr(arg1, lbl_803B8AD8.s23);
-    result = ScrInst_FindInstruction((Arg8009D604)arg0, (u16) ((u32 *) &hash)[1], arg2, 0);
+    result = ScrModuleTable_FindInstruction((Arg8009D604)arg0, (u16) ((u32 *) &hash)[1], arg2, 0);
     if (result != 0) {
         *(ScrKeyWords *)&key = *(ScrKeyWords *)(arg1);
-        ScrInst_SaveFlag((S8009D0A4 *)result, (&key));
+        ScrInst_Load((S8009D0A4 *)result, (&key));
     }
     return result;
 }

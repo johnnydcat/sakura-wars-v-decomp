@@ -39,10 +39,10 @@ extern void *lbl_80409F94[];
 
 #pragma readonly_strings on
 void *AdvExtra_dtor(AdvExtra *arg0, s32 arg1);
-void AdvExtra_State0(void *arg0);
-void AdvExtra_State1(Obj80409F7C *arg0);
-void AdvExtra_StateSetup(Obj80409F88 *arg0);
-void AdvExtra_StateExtra(Obj80409F94 *arg0);
+void AdvExtra_CmdStart(void *arg0);
+void AdvExtra_CmdStop(Obj80409F7C *arg0);
+void AdvExtra_CmdSetup(Obj80409F88 *arg0);
+void AdvExtra_CmdExecute(Obj80409F94 *arg0);
 extern void IzTask_Kill();
 extern void MrsUnit_SaveHsl();
 extern void MrsUnit_PrintStatus();
@@ -58,10 +58,10 @@ extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 void *AdvExtra_CommandTable[0x1A] = { (void *)0x00000001, (void *)"start", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000002, (void *)"stop", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10101000, (void *)"Setup", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x10101001, (void *)"Execute", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)"", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 void *AdvExtra_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvExtra_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80409F70[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_State0 };
-void *lbl_80409F7C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_State1 };
-void *lbl_80409F88[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_StateSetup };
-void *lbl_80409F94[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_StateExtra };
+void *lbl_80409F70[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdStart };
+void *lbl_80409F7C[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdStop };
+void *lbl_80409F88[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdSetup };
+void *lbl_80409F94[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvExtra_CmdExecute };
 
 void *AdvExtra_ctor(AdvExtra *arg0, M2C_UNK arg1) {
     M2C_UNK MrsUnit_ctor(void *, M2C_UNK, s32);
@@ -105,7 +105,7 @@ void AdvExtra_Release(Obj80409F7C *arg0) {
     }
 }
 
-void AdvExtra_State0(void *arg0) {
+void AdvExtra_CmdStart(void *arg0) {
     void MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
 
@@ -115,7 +115,7 @@ void AdvExtra_State0(void *arg0) {
 
 s32 IzTask_Find(void *, s32, s32);
 void MrsUnit_SetResult(void *, s32 *);
-void AdvExtra_State1(Obj80409F7C *arg0) {
+void AdvExtra_CmdStop(Obj80409F7C *arg0) {
     Obj803DFE00V *child;
     s32 sp8;
 
@@ -148,7 +148,7 @@ void AdvExtra_State1(Obj80409F7C *arg0) {
         break;
     }
 }
-void AdvExtra_StateSetup(Obj80409F88 *arg0) {
+void AdvExtra_CmdSetup(Obj80409F88 *arg0) {
     M2C_UNK GnkTagErrorf(void *, char *, ...);
     void MrsUnit_SetResult(void *, s32 *);
     M2C_UNK MrsUnit_PostCommand1(void *, s32, s32 *);
@@ -190,7 +190,7 @@ void AdvExtra_StateSetup(Obj80409F88 *arg0) {
     }
 }
 
-void AdvExtra_StateExtra(Obj80409F94 *arg0) {
+void AdvExtra_CmdExecute(Obj80409F94 *arg0) {
 void *MrsGetUnit(s32);
 M2C_UNK GnkTagErrorf(void *,char *,...);
 void MrsUnit_SetResult(void *,s32 *);

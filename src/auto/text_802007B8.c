@@ -18,7 +18,7 @@ const void *lbl_8040A110[10] = {
     &lbl_80574768, &lbl_80574770
 };  /* 0x8040A110 size 0x28 */
 
-s32 AdvGetTrust(s32 arg0) {
+s32 AdvGetTrustCharTag(s32 arg0) {
     M2C_UNK GnkErrorf(void *, ...);
     extern char lbl_803C9060[];
 

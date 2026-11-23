@@ -91,7 +91,7 @@ typedef struct T_fn_8006E780_o {
     u8 pC4[0x10];
     s32 fD4;
 } T_fn_8006E780_o;
-/* Obj803E7A88: vtable MrsDebugGammaRoot_vtbl (auto/text_8006B620.c) */
+/* Obj803E7A88: vtable lbl_803E7A88 (auto/text_8006B620.c) */
 #define Obj803E7A88_MEMBERS
 
 void IzDbgPrint(f32, f32, const char *, ...);
@@ -117,7 +117,7 @@ extern const Params8006C694 lbl_803B84D8;
 
 typedef struct Node8006CA80 { void *vtable; s32 kind; void *str; union { s32 integer; f32 real; } value; s32 type; void *name; } Node8006CA80;
 typedef struct PlainValue8006CA80 { S8006CC90_f0 *str; s32 value; s32 flags; } PlainValue8006CA80;
-extern void *MrsDebugGammaRoot_vtbl[];
+extern void *lbl_803E7A88[];
 
 typedef struct Unk80064A44Value { u32 value; s32 type; } Unk80064A44Value;
 
@@ -481,7 +481,7 @@ if(arg1>0) GnkTask_Delete(arg0);
 return arg0;
 }
 
-void *MrsDebugGammaRoot_dtor(void *arg0, s32 arg1) {
+void *fn_8006BE90(void *arg0, s32 arg1) {
     M2C_UNK IzHslElement_dtor(void *, s32);
     M2C_UNK GnkDelete(void *);
 
@@ -761,7 +761,7 @@ s32 len,i;
 Node8006CA80 *node;
 if(!arg0->f11C) {
 allocated=(V_fn_8006CA80_allocated *)GnkNew(0x30);
-if(allocated) { IzHslElement_ctorRoot(allocated); allocated->f0=MrsDebugGammaRoot_vtbl; }
+if(allocated) { IzHslElement_ctorRoot(allocated); allocated->f0=lbl_803E7A88; }
 arg0->f11C=allocated;
 }
 node=(Node8006CA80 *)IzHslElement_GetChildNamed(((s32)arg0->f11C),lbl_8056ED94,0);
@@ -1445,7 +1445,7 @@ void *MrsDebugGamma_vtbl[19] = { 0, 0, (void *)MrsDebugGamma_dtor, (void *)IzTas
 void *MrsDebugScene_vtbl[19] = { 0, 0, (void *)MrsDebugScene_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugScene_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugScene_Phase3Pre, (void *)GnkDebugMenu_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)GnkDebugMenu_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)GnkDebugMenuBase_Slot44, (void *)GnkDebugMenu_OnActivate };
 void *MrsDebugPlaneFace_vtbl[18] = { 0, 0, (void *)MrsDebugPlaneFace_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugPlaneFace_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugPlaneFace_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)MrsDebugPlaneFace_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)GnkDebugMenuBase_Slot44 };
 void *MrsDebugPlane_vtbl[18] = { 0, 0, (void *)MrsDebugPlane_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)MrsDebugPlane_Phase2Pre, (void *)IzTask_Phase2Post, (void *)MrsDebugPlane_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)GnkDebugMenuBase_Kill, (void *)MrsDebugPlane_Input, (void *)GnkDebugMenuBase_GetValue, (void *)GnkDebugMenuBase_SetValue, (void *)GnkDebugMenuBase_Slot44 };
-void *MrsDebugGammaRoot_vtbl[3] = { 0, 0, (void *)MrsDebugGammaRoot_dtor };
+void *lbl_803E7A88[3] = { 0, 0, (void *)fn_8006BE90 };
 
 /* ---- .rodata 0x803B8460-0x803B84F8 (defined after their users so mwcc cannot fold them) ---- */
 extern const Params8006C694 lbl_803B8460 = { 1, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }, 0 };

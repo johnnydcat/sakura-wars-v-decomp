@@ -190,7 +190,7 @@ extern S8019C7D0 *gSlgMain;
 typedef struct Vec4Copy { union { f32 x; u32 xi; }; union { f32 y; u32 yi; }; union { f32 z; u32 zi; }; union { f32 w; u32 wi; }; } Vec4Copy;
 typedef struct Vec4CopyWords { u32 w[sizeof(Vec4Copy) / 4]; } Vec4CopyWords; /* Vec4Copy as words: C++ would copy it member by member */
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 void IzMemSet(void *, s32, s32);
 
@@ -286,7 +286,7 @@ if(old!=arg1->f454)SlgMain_ChangeField(gSlgMain,old,0);
 GnkErrorf(lbl_803C3488);return 0;
 found:
 arg0->f474=out.x;arg0->f478=out.y;arg0->f47C=out.z;arg0->f480=out.w;
-entry=SlgUnit_GetTeamData(arg1);
+entry=SlgUnit_GetFieldData(arg1);
 arg0->f484=arg1->fEC;
 arg0->f488=arg1->fF0;
 arg0->f48C=arg1->fF4;

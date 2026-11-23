@@ -216,7 +216,7 @@ void *GnkTask_New(s32);
 static inline BOOL Actor_IsOne(SlgFreeCursorUnit *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==1; }
 static inline BOOL Actor_IsZero(SlgFreeCursorUnit *p) { s32 fn_801C113C(void *); return fn_801C113C(p)==0; }
 
-s32 *SlgUnit_GetTeamData(void *);
+s32 *SlgUnit_GetFieldData(void *);
 
 s32 SlgPadSys_IsInputEnabled(void);
 
@@ -239,7 +239,7 @@ s32 SlgUnit_LoadState();
 
 Ret801C8D28 SlgUnit_UpdateTransform(void *);
 
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 
 
 
@@ -267,37 +267,37 @@ s32 SlgUnit_SaveState(void *, u8 *);
 
 M2C_UNK GnkErrorf(char *, ...);
 
-s32 fn_801A789C(void *arg0);
+s32 SlgUnit_Slot74(void *arg0);
 
-s32 fn_801A78F0(void *arg0);
+s32 SlgUnit_Slot78(void *arg0);
 
-s32 fn_801A7A0C(void *arg0);
+s32 SlgUnit_Slot7C(void *arg0);
 
-s32 fn_801A7B10(void *arg0, s32 arg1, s32 arg2);
+s32 SlgUnit_Slot80(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_801A7C78(void *arg0);
+s32 SlgUnit_Slot84(void *arg0);
 
-s32 fn_801A8000(void *arg0, s32 arg1, s32 arg2);
+s32 SlgUnit_Slot88(void *arg0, s32 arg1, s32 arg2);
 
-s32 fn_801A80F4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 SlgUnit_Slot8C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801A82DC(void *arg0);
+s32 SlgUnit_Slot90(void *arg0);
 
-s32 fn_801A8368(void *arg0,s32 arg1,s32 arg2);
+s32 SlgUnit_Slot94(void *arg0,s32 arg1,s32 arg2);
 
 f32 IzVec_Length(struct Quat *);
 
-s32 fn_801A8578(void *arg0);
+s32 SlgUnit_Slot98(void *arg0);
 
-s32 fn_801A86D4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 SlgUnit_Slot9C(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801A8AB8(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+s32 SlgUnit_SlotA0(void *arg0,s32 arg1,s32 arg2,s32 arg3);
 
-s32 fn_801A8D50(void *arg0);
+s32 SlgUnit_SlotA4(void *arg0);
 
-s32 fn_801A8DE0(void *arg0, s32 arg1);
+s32 SlgUnit_SlotA8(void *arg0, s32 arg1);
 
-void * fn_801A8EBC(s32 selfArg);
+void * SlgUnit_SlotAC(s32 selfArg);
 
 s32 SlgUnitCursorBase_ctor(void *arg0, void *arg1);
 
@@ -349,13 +349,13 @@ Actor801AC8C0::Actor801AC8C0(s32 arg1, s32 arg2, u32 arg3, const Param801AC8C0 *
     self->fB0 |= 0x40;
     fn_801CAC58(this);
     SlgUnit_UpdateTransform(this);
-    SlgUnit_SaveTurnStartPos(this);
+    SlgUnit_SavePosition(this);
 }
 #pragma pop
 
 M2C_UNK SlgFreeCursorUnit_OnMessage(SlgFreeCursorUnit *arg0, s32 arg1) {
     void fn_801CAC58(void *);
-    void SlgUnit_SaveTurnStartPos(void *);
+    void SlgUnit_SavePosition(void *);
     Ret801BC2B8 SlgUnit_OnMessage(void *, s32);
     Obj80406E20_f240 *src;
 
@@ -375,7 +375,7 @@ M2C_UNK SlgFreeCursorUnit_OnMessage(SlgFreeCursorUnit *arg0, s32 arg1) {
         arg0->fB0 |= 0x40;
         fn_801CAC58(arg0);
         SlgUnit_UpdateTransform(arg0);
-        SlgUnit_SaveTurnStartPos(arg0);
+        SlgUnit_SavePosition(arg0);
     } else {
         SlgUnit_OnMessage(arg0, arg1);
     }
@@ -421,7 +421,7 @@ void SlgFreeCursorUnit_Phase4Post(SlgFreeCursorUnit *arg0) {
     arg0->f4DC = 0;
 }
 
-s32 fn_801ACB50(SlgFreeCursorUnit *arg0,T_fn_801ACB50_arg1 *arg1) {
+s32 SlgFreeCursorUnit_SlotB4(SlgFreeCursorUnit *arg0,T_fn_801ACB50_arg1 *arg1) {
  s32 fn_801C0458(void*,void*);
  if(arg0->f454!=arg1->f454) return 0;
  if(fn_801C0458(arg0,arg1)==0) return 0;
@@ -610,17 +610,17 @@ void SlgFreeCursorUnit_OnMessageThunk(s32 arg0, s32 arg1);
 void SlgFreeCursor_dtor_thunk(s32 arg0, s32 arg1);
 void SlgFreeCursor_Procedure_thunk(s32 arg0, s32 arg1);
 void SlgUnit_Draw(void *arg0);
-void fn_801B7410(void *arg0);
-s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
+void SlgUnit_SlotB0(void *arg0);
+s32 SlgUnit_Slot70(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3);
 void SlgUnit_BroadcastMessage(void *arg0, s32 arg1);
 s32 SlgUnit_PlaySe(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void SlgUnit_StopSe(void *arg0, s32 arg1);
-void fn_801BF250(void *arg0);
-void fn_801BFB38(void *arg0);
+void SlgUnit_Slot60(void *arg0);
+void SlgUnit_Slot64(void *arg0);
 void SlgUnit_EnableCollision(void *arg0);
 void SlgUnit_DisableCollision(void *arg0);
-void fn_801C0258(void *arg0);
-s32 fn_801C03C4(void *arg0);
+void SlgUnit_SlotD0(void *arg0);
+s32 SlgUnit_Slot6C(void *arg0);
 extern void IzTask_Phase1Post();
 extern void IzTask_Phase2Post();
 extern void IzTask_Phase3Post();
@@ -642,14 +642,14 @@ void *SlgFreeCursorUnit_vtbl[58] = {
     &IzTask_Slot30, &SlgUnit_Kill, 0, 0,
     &SlgFreeCursorUnit_dtor_thunk, &SlgUnit_BroadcastMessageThunk, &SlgFreeCursorUnit_OnMessageThunk, &SlgFreeCursorUnit_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnit_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801ACB50, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgFreeCursorUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };  /* 0x80406808 size 0xE8 */
 
@@ -793,7 +793,7 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 void SlgFreeCursor_Procedure(SlgFreeCursor *arg0, s32 arg1) {
     M2C_UNK SlgUnitCursorBase_Procedure(void *, s32);
     s32 SlgUnits_FindById(void *, s32);
-    s32 *SlgUnit_GetTeamData(void *);
+    s32 *SlgUnit_GetFieldData(void *);
     M2C_UNK IzVec_Scale(struct Quat *, struct Quat *, f32);
     struct V4 IzVec_Add(const struct V4 *, s32);
     void SlgFreeCursor_createFreeCursor(SlgFreeCursor *);
@@ -806,7 +806,7 @@ void SlgFreeCursor_Procedure(SlgFreeCursor *arg0, s32 arg1) {
         T_fn_801AD3F0_mode *mode;
         p = (SlgUnitTn2 *)SlgUnits_FindById(&gSlgWork->f64, arg0->fD8);
         arg0->f150 = 0;
-        mode = (T_fn_801AD3F0_mode *)SlgUnit_GetTeamData(p);
+        mode = (T_fn_801AD3F0_mode *)SlgUnit_GetFieldData(p);
         switch (*((s32 *)mode)) {
         case 0: {
             f32 z, t, x, y;

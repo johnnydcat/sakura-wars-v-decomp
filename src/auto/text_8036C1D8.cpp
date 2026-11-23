@@ -7,7 +7,7 @@
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
 /* S8036C6AC: first parameter of HyObjManager_CloneChunk; merged: S8036C778, S8036C820 */
-/* S8036C840: first parameter of HyObjManager_CountObjects */
+/* S8036C840: first parameter of HyObjManager_CountReleased */
 #define S8036C840_MEMBERS \
     u8 p0[0x1C]; \
     struct T_fn_8036C840_p *f1C;
@@ -78,8 +78,8 @@ struct T_fn_8036CB48_arg1 { T_fn_8036CB48_arg1_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 
-extern void HyBase_GetSubType();
-extern void HyBase_GetType();
+extern void HyBase_Slot1C();
+extern void HyBase_Slot18();
 extern void HyBase_Release();
 
 ;
@@ -241,14 +241,14 @@ s32 HyObjManager_UpdateSystem(void) {
     return var_r0;
 }
 
-s32 HyObjManager_GetObjectCountSystem(void) {
+s32 HyObjManager_GetReleasedCountSystem(void) {
     extern TimedList *gHyObjManager;
-    s32 HyObjManager_CountObjects(S8036C840 *);
+    s32 HyObjManager_CountReleased(S8036C840 *);
     s32 var_r0;
 
     var_r0 = 0;
     if (gHyObjManager != NULL) {
-        var_r0 = HyObjManager_CountObjects((S8036C840 *)gHyObjManager);
+        var_r0 = HyObjManager_CountReleased((S8036C840 *)gHyObjManager);
     }
     return var_r0;
 }
@@ -271,7 +271,7 @@ void fn_8036C3C4(void) {
 
 extern void * HyObjManager_vtbl[];
 void HyObjManager_FlushDeferred(TimedList *);
-s32 HyObjManager_CountObjects(S8036C840 *);
+s32 HyObjManager_CountReleased(S8036C840 *);
 void * HyObjManager_ctor(HyObjManager *arg0, s32 arg1);
 
 void *HyObjManager_ctor(HyObjManager *arg0, s32 arg1) {
@@ -444,7 +444,7 @@ void HyObjManager_FreeContainer(TimedList *arg0, s32 arg1) {
     }
 }
 
-s32 HyObjManager_CountObjects(S8036C840 *arg0) {
+s32 HyObjManager_CountReleased(S8036C840 *arg0) {
     T_fn_8036C840_p *p;
     s32 count;
 
@@ -588,14 +588,14 @@ return arg0;
 M2C_UNK HyPaletteUnit_dtor(ListObj *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     void HyPaletteSystem_Free(s32, s32);
-    s32 HyPaletteUnit_ClearLoaded(void *);
+    s32 HyPaletteUnit_ClearFlag20000000(void *);
     extern void * HyPaletteUnit_vtbl[];
     extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         arg0->unk10 = (u8 *)HyPaletteUnit_vtbl;
         if (arg0->unk4 & 0x20000000) {
-            HyPaletteUnit_ClearLoaded(arg0);
+            HyPaletteUnit_ClearFlag20000000(arg0);
         }
         if (arg0->unk2C != 0) {
             HyPaletteSystem_Free((s32) arg0->unk1C, arg0->unk2C);
@@ -627,7 +627,7 @@ __declspec(section ".sdata2") f32 lbl_805756F8 = 255.0f;  /* 0x805756F8 */
 __declspec(section ".sdata2") f32 lbl_805756FC = 0.0078125f;  
 
 s32 HyPaletteUnit_SetColors(S8036CDEC *arg0,void *arg1){
-M2C_UNK IzMemCopy(void*,void*,s32);M2C_UNK IzStdMemcpy(void*,s32,s32);void DCFlushRange(void*,u32);s32 HyPaletteUnit_ClearLoaded(void*);
+M2C_UNK IzMemCopy(void*,void*,s32);M2C_UNK IzStdMemcpy(void*,s32,s32);void DCFlushRange(void*,u32);s32 HyPaletteUnit_ClearFlag20000000(void*);
 u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base; s32 a; u16 color,result,count; s32 b,g,r;u32 j;u16 *dest;f32 alpha;
 u32 flags=arg0->f4;
 if(flags&0x40000000)return 0;
@@ -660,7 +660,7 @@ result=((((((color&0x7C00)>>7)|3)&0xF0)>>4)|((((((color<<3)&0xF8)|3)&0xF0)<<4)|(
 }
 DCFlushRange(arg0->f48,((u32)arg0->f50>>3)*arg0->f52);
 }
-if(arg0->f4&0x20000000)HyPaletteUnit_ClearLoaded(arg0);
+if(arg0->f4&0x20000000)HyPaletteUnit_ClearFlag20000000(arg0);
 return 1;
 }
 
@@ -675,7 +675,7 @@ void * HyPaletteSystem_Alloc(void *arg0, s32 arg1);
 
 void HyPaletteSystem_Free(s32 arg0, s32 arg1);
 
-s32 HyPaletteUnit_ClearLoaded(void *arg0);
+s32 HyPaletteUnit_ClearFlag20000000(void *arg0);
 
 M2C_UNK IzHeap_Free(s32 arg0, s32 arg1, s32 arg2);
 
@@ -684,7 +684,7 @@ void *HyObjManager_vtbl[4] = {
 };
 void *HyPalette_vtbl[8] = {
     0, 0, &HyPalette_dtor, &HyPalette_Slot0C,
-    &HyPalette_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HyPalette_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };
 void *HyPaletteUnit_vtbl[4] = {
     0, 0, &HyPaletteUnit_dtor, 0

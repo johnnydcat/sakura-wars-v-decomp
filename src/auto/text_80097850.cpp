@@ -145,7 +145,7 @@ void *MrsEffectObj_dtor(MrsEffectObj *arg0, s32 arg1) {
 }
 
 void GnkErrorf(const char *, ...);
-s32 GnuEffectParts_Create(s32, s32, s32);
+s32 GnuEffectFile_CreateParts(s32, s32, s32);
 s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1);
 extern Str803B8890 lbl_803B8890;
 s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1) {
@@ -167,7 +167,7 @@ s32 MrsEffectObj_init(MrsEffectObj *arg0, T_fn_8009794C_arg1 *arg1) {
     }
     id = arg1->fC;
     arg0->f24 = id;
-    obj = (GnuEffectParts *)GnuEffectParts_Create(res, id, 0);
+    obj = (GnuEffectParts *)GnuEffectFile_CreateParts(res, id, 0);
     arg0->f1C = obj;
     obj->f11C &= 0x7FFF;
     (arg0->f1C)->fF0 &= ~0x8000;
@@ -180,7 +180,7 @@ M2C_UNK GnuEffectParts_Play(s32,s32);
 s32 MrsEffectObj_put(MrsEffectObj *arg0, const T_fn_80097A10_arg1 *arg1) {
     M2C_UNK MrsResSlot_Command1(s32, M2C_UNK, s32 *);
     M2C_UNK GnuEffectParts_Play(s32, s32);
-    s32 GnuEffectParts_Create(s32, s32, M2C_UNK);
+    s32 GnuEffectFile_CreateParts(s32, s32, M2C_UNK);
     s32 sp8;
     s32 temp_r0;
     s32 temp_r5;
@@ -191,7 +191,7 @@ s32 MrsEffectObj_put(MrsEffectObj *arg0, const T_fn_80097A10_arg1 *arg1) {
     if (temp_r5 != 0) {
         GnuEffectParts_Play(temp_r5, temp_r0);
     } else {
-        arg0->f1C = (GnuEffectParts *)(GnuEffectParts_Create(arg0->f20, temp_r0, 0));
+        arg0->f1C = (GnuEffectParts *)(GnuEffectFile_CreateParts(arg0->f20, temp_r0, 0));
     }
     if ((s32) arg1->f4 >= 2) {
         sp8 = arg1->fC;

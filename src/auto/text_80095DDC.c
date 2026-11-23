@@ -79,7 +79,7 @@ void MrsWait_Wait(Obj803EACE8 *arg0) {
 s32 MrsPad_IsTrigger(s32,s32);
 void MrsUnit_SetResult(void *,s32 *);
 void *ScrSystem_Get(void);
-void *ScrSystem_FindHandle(void *,s32);
+void *ScrSystem_FindProcess(void *,s32);
 
 extern T_lbl_8043B210 gGnkSequenceParam;
 s32 sp8;
@@ -102,7 +102,7 @@ enabled=arg0->f3C;
 handle=arg0->f40;
 arg0->f94=elapsed;
 if(elapsed>=duration || (enabled!=0 && (mask=0x1000000,MrsPad_IsTrigger(0,mask)!=0))) {
-obj=ScrSystem_FindHandle(ScrSystem_Get(),handle);
+obj=ScrSystem_FindProcess(ScrSystem_Get(),handle);
 if(obj!=NULL) obj->f1C--;
 sp8=0;
 MrsUnit_SetResult(arg0,&sp8);

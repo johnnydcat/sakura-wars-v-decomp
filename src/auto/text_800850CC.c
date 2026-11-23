@@ -953,7 +953,7 @@ void MrsScrCmd_SetPlaneBlend(void *arg0) {
     s32 MrsGetUnit(s32);
     void *MrsScene_GetFirstPlane(s32, s32);
     void *MrsScene_GetNextPlane(s32, void *, s32);
-    M2C_UNK fn_80079C14(void *, s32);
+    M2C_UNK MrsPlane_SetBlend(void *, s32);
     M2C_UNK GnkErrorf(void *, ...);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -991,7 +991,7 @@ void MrsScrCmd_SetPlaneBlend(void *arg0) {
         if(self->f38==0) y=self->f28;
         else if(self->f38==1) y=(s32)p->f28;
         else y=0;
-        fn_80079C14(n,lbl_805719E8[y]);
+        MrsPlane_SetBlend(n,lbl_805719E8[y]);
         n=MrsScene_GetNextPlane(handle,n,x);
     }
     v2.obj=NULL; v2.value.i=1; v2.type=0;
@@ -1350,7 +1350,7 @@ void MrsScrCmd_GetPlaneParam(S800871F8 *arg0) {
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void MrsScrCmd_EffectPut(S80087D74 *arg0) {
 s32 MrsGetUnit(s32);s32 MrsEffMgr_FindRes(s32,s32);
-s32 MrsEffMgr_StartEffect(s32,s32,s32,s32,s32,s32);
+s32 MrsEffMgr_CreateEffect(s32,s32,s32,s32,s32,s32);
 M2C_UNK MrsEffMgr_ReleaseRes(s32,s32);
 M2C_UNK MrsUnit_PostCommand1(s32,s32,s32*);
 M2C_UNK ScrValue_Assign(s32,Variant*);
@@ -1382,7 +1382,7 @@ ready=MrsEffMgr_FindRes((s32)p,a)!=0;
 if(ready){
 if(arg0->f294->f650->f1C<=0){
 a=VariantInt(arg0->f14);b=VariantInt((Variant*)&arg0->f64);c=VariantInt(&arg0->f14[1]);d=VariantInt(&arg0->f14[2]);e=VariantInt((Variant*)&arg0->f50);
-first.value.i=MrsEffMgr_StartEffect((s32)p,a,b,c,d,e);first.obj=0;first.type=0;
+first.value.i=MrsEffMgr_CreateEffect((s32)p,a,b,c,d,e);first.obj=0;first.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)arg0+0x29C,&first);
 if((s32)&first.obj != 0){obj=first.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}
@@ -1395,7 +1395,7 @@ arg0->f2C0++;
 next:
 if(!(p->f4&0x80000000) && arg0->f294->f650->f1C<=0){
 a=VariantInt(arg0->f14);b=VariantInt((Variant*)&arg0->f64);c=VariantInt(&arg0->f14[1]);d=VariantInt(&arg0->f14[2]);e=VariantInt((Variant*)&arg0->f50);
-second.value.i=MrsEffMgr_StartEffect((s32)p,a,b,c,d,e);second.obj=0;second.type=0;
+second.value.i=MrsEffMgr_CreateEffect((s32)p,a,b,c,d,e);second.obj=0;second.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)arg0+0x29C,&second);
 if((s32)&second.obj != 0){obj=second.obj;if(obj&&--obj->f8==0)IzFree(obj,0);}
@@ -1508,7 +1508,7 @@ void MrsScrCmd_EffectMomListId(S80088A6C *arg0) {
 M2C_UNK ScrValue_Assign(s32,Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
 s32 MrsGetUnit(s32);
-M2C_UNK MrsEffMgr_StopEffect(s32,s32,s32,s32,s32);
+M2C_UNK MrsEffMgr_EffectMomListId(s32,s32,s32,s32,s32);
 Variant v;
 S800852C8_obj *obj;
 s32 count;
@@ -1526,7 +1526,7 @@ else c=0;
 if(arg0->f60==0) d=arg0->f50;
 else if(arg0->f60==1) d=(s32)arg0->f50_f;
 else d=0;
-MrsEffMgr_StopEffect(p,a,b,c,d);
+MrsEffMgr_EffectMomListId(p,a,b,c,d);
 v.obj=NULL;v.value.i=0;v.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)arg0+0x29C,&v);
@@ -1543,7 +1543,7 @@ if(count==0)IzFree(obj,0);
 void MrsScrCmd_EffectStartBranch(S80088A6C *arg0) {
     M2C_UNK IzFree(void *, M2C_UNK);
     s32 MrsGetUnit(s32);
-    M2C_UNK MrsEffMgr_CheckEffect(s32, s32, s32);
+    M2C_UNK MrsEffMgr_EffectStartBranch(s32, s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     Variant v;
     S800852C8_obj *obj;
@@ -1570,7 +1570,7 @@ void MrsScrCmd_EffectStartBranch(S80088A6C *arg0) {
     } else {
         b = 0;
     }
-    MrsEffMgr_CheckEffect(p, a, b);
+    MrsEffMgr_EffectStartBranch(p, a, b);
     v.obj = NULL;
     v.value.i = 0;
     v.type = 0;
@@ -2538,7 +2538,7 @@ s32 GnuPartsAction_FindAction(s32,s32);
 M2C_UNK GnkErrorf(void *,...);
 M2C_UNK ScrValue_Assign(s32,Variant *);
 M2C_UNK IzFree(void *,M2C_UNK);
-void GnuKeyFrame_SetKeys(s32,f32,f32,f32,f32,f32);
+void GnuKeyFrame_AddKey(s32,f32,f32,f32,f32,f32);
 
 Variant a,b,c;
 s32 p,n;
@@ -2580,7 +2580,7 @@ else f4=0.0f;
 if(arg0->f9C==0) f5=(f32)arg0->f8C;
 else if(arg0->f9C==1) f5=arg0->f8C_f;
 else f5=0.0f;
-GnuKeyFrame_SetKeys(p,f1,f2,f3,f4,f5);
+GnuKeyFrame_AddKey(p,f1,f2,f3,f4,f5);
 c.obj=NULL; c.value.i=0; c.type=0;
 arg0->f2BC|=0x80;
 ScrValue_Assign((s32)arg0+0x29C,&c);
@@ -2641,7 +2641,7 @@ if(count==0) IzFree(obj,0);
 
 void MrsScrCmd_ActionWait(S800852C8 *arg0) {
     M2C_UNK MrsGetUnit(s32);
-    s32 MrsPlnAction_Play(s32, s32, s32);
+    s32 MrsPlnAction_PostWait(s32, s32, s32);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -2658,7 +2658,7 @@ void MrsScrCmd_ActionWait(S800852C8 *arg0) {
     } else {
         value = 0;
     }
-    if (MrsPlnAction_Play(param, value, arg0->f294->f650->f14) != 0) {
+    if (MrsPlnAction_PostWait(param, value, arg0->f294->f650->f14) != 0) {
         arg0->f294->f650->f1C += 1;
     }
     v.obj = NULL;
@@ -2680,7 +2680,7 @@ void MrsScrCmd_ActionWait(S800852C8 *arg0) {
 
 void MrsScrCmd_ActionKill(S800852C8 *arg0) {
     s32 MrsGetUnit(s32);
-    s32 MrsPlnAction_IsPlaying(s32,s32);
+    s32 MrsPlnAction_IsWaitPending(s32,s32);
     M2C_UNK MrsPlnAction_RequestDelete(s32,s32);
     M2C_UNK ScrValue_Assign(s32,Variant*);
     M2C_UNK IzFree(void*,M2C_UNK);
@@ -2691,7 +2691,7 @@ void MrsScrCmd_ActionKill(S800852C8 *arg0) {
 if(arg0->f24==0) value=arg0->f14;
     else if(arg0->f24==1) value=(s32)arg0->f14_f;
     else value=0;
-    if(MrsPlnAction_IsPlaying(manager,value)!=0) {
+    if(MrsPlnAction_IsWaitPending(manager,value)!=0) {
 if(arg0->f24==0) value=arg0->f14;
     else if(arg0->f24==1) value=(s32)arg0->f14_f;
     else value=0;
@@ -3237,7 +3237,7 @@ void ScrInst_Slot10(void) {
 
 }
 
-void MrsScrInst_Reset(MrsScrInst *arg0) {
+void MrsScrInst_Slot0C(MrsScrInst *arg0) {
     arg0->f2C0 = 0;
 }
 
@@ -3399,7 +3399,7 @@ ScriptCmdEntry MrsScriptCommandTable[56] = {
     { 0x7FFF0000, 0, { 0, 0, 0 }, 0, 0 },
 };
 void *MrsScriptModule_vtbl[0x5] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsScriptModule_dtor, (void *)MrsScriptModule_GetCommandTable, (void *)MrsScriptModule_CreateInstance };
-void *MrsScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsScrInst_dtor, (void *)MrsScrInst_Reset, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult };
+void *MrsScrInst_vtbl[0x7] = { (void *)0x00000000, (void *)0x00000000, (void *)MrsScrInst_dtor, (void *)MrsScrInst_Slot0C, (void *)ScrInst_Slot10, (void *)ScrInst_LogCall, (void *)ScrInst_LogResult };
 static PtmfConst lbl_803E9570_ptmfA28 = { 0x00000000, 0xFFFFFFFF, (u32)MrsScrCmd_PlaneCreate };
 static PtmfConst lbl_803E9570_ptmfA34 = { 0x00000000, 0xFFFFFFFF, (u32)MrsScrCmd_PlaneLoad };
 static PtmfConst lbl_803E9570_ptmfA40 = { 0x00000000, 0xFFFFFFFF, (u32)MrsScrCmd_PlaneSearch };

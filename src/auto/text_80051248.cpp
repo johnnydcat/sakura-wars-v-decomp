@@ -1098,7 +1098,7 @@ SetVec4_80031B38(arg1, arg0->fB4*farg0+SwapF32p_8004747C(&p[1]), arg0->fB8*farg0
 
 void fn_80053DBC(AbkAction105 *arg0, s32 arg1, s32 arg2) {
     void fn_80053EF4(AbkAction105 *, s32, s32);
-    M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
+    M2C_UNK HyObject_ConcatNodeMatrix(s32, s32, s32, s32);
     M2C_UNK IzMtx_GetTrans(f32 *, void *);
     M2C_UNK IzMtx_MultVecRot(void *, void *, void *);
     M2C_UNK IzVec_Add(void *, void *, void *, s32, s32, s32);
@@ -1112,7 +1112,7 @@ void fn_80053DBC(AbkAction105 *arg0, s32 arg1, s32 arg2) {
     if (h != 0) {
         fn_80053EF4(arg0, (s32)mtx, arg2);
         raw = arg0->f2C->f10;
-        HyObject_GetNodeWorldMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
+        HyObject_ConcatNodeMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
         IzMtx_GetTrans(rot, mtx);
         {
             f32 v[4] = {0};

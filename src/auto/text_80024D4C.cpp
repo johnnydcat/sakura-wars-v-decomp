@@ -835,7 +835,7 @@ void fn_800264C8(AbkAction122 *arg0) {
 void fn_800265B4(S800265B4 *arg0, s32 arg1, s32 arg2);
 
 void fn_800265B4(S800265B4 *arg0, s32 arg1, s32 arg2) {
- M2C_UNK HyObject_GetNodeWorldMatrix(s32, s32, s32, s32);
+ M2C_UNK HyObject_ConcatNodeMatrix(s32, s32, s32, s32);
  M2C_UNK IzMtx_Copy(u32, u32);
  M2C_UNK IzMtx_Identity(void*);
  M2C_UNK IzMtx_GetTrans(f32 *,void *);
@@ -854,7 +854,7 @@ void fn_800265B4(S800265B4 *arg0, s32 arg1, s32 arg2) {
  else if(type==2) IzMtx_Copy((unsigned long)mtx, (unsigned long)arg2);
  else IzMtx_Identity(mtx);
  raw=arg0->f2C->f24;
- HyObject_GetNodeWorldMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
+ HyObject_ConcatNodeMatrix(h, (long)mtx, (long)mtx, (long)(ABDA_SWAP32(raw)));
  IzMtx_GetTrans(rot,mtx);
  SetVec4_80031B38((T_fn_800265B4_v *)v,SwapF32p_8004747C(&arg0->f2C->f38),SwapF32p_8004747C(&arg0->f2C->f3C),SwapF32p_8004747C(&arg0->f2C->f40),lbl_80571010[0]);
  IzMtx_MultVecRot(res,mtx,v);

@@ -750,7 +750,7 @@ M2C_UNK SlgUnit_Vibrate(void *, s32);
 
 M2C_UNK HyObject_SetMotion(s32, s32);
 
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 
 /* .data 803F98A0-803F9A40 */
 void SlgUnitStateAtkNormal_Phase3Pre();
@@ -767,36 +767,36 @@ void SlgUnit_Phase2Post();
 void SlgUnit_Phase3Pre();
 void SlgUnit_Phase3Post();
 void SlgUnit_Phase4Post();
-void fn_801A789C();
-void fn_801A78F0();
-void fn_801A7A0C();
-void fn_801A7B10();
-void fn_801A7C78();
-void fn_801A7E28();
-void fn_801A8000();
-void fn_801A80F4();
-void fn_801A82DC();
-void fn_801A8368();
-void fn_801A8578();
-void fn_801A86D4();
-void fn_801A8AB8();
-void fn_801A8D50();
-void fn_801A8DE0();
-void fn_801A8EBC();
+void SlgUnit_Slot74();
+void SlgUnit_Slot78();
+void SlgUnit_Slot7C();
+void SlgUnit_Slot80();
+void SlgUnit_Slot84();
+void SlgUnit_SlotB4();
+void SlgUnit_Slot88();
+void SlgUnit_Slot8C();
+void SlgUnit_Slot90();
+void SlgUnit_Slot94();
+void SlgUnit_Slot98();
+void SlgUnit_Slot9C();
+void SlgUnit_SlotA0();
+void SlgUnit_SlotA4();
+void SlgUnit_SlotA8();
+void SlgUnit_SlotAC();
 void SlgUnit_Draw();
-void fn_801B9138();
+void SlgUnit_Slot70();
 void SlgUnit_OnMessage();
 void SlgUnit_BroadcastMessage();
 void SlgUnit_SaveState();
 void SlgUnit_LoadState();
 void SlgUnit_PlaySe();
 void SlgUnit_StopSe();
-void fn_801BF250();
-void fn_801BFB38();
+void SlgUnit_Slot60();
+void SlgUnit_Slot64();
 void SlgUnit_EnableCollision();
 void SlgUnit_DisableCollision();
-void fn_801C0258();
-void fn_801C03C4();
+void SlgUnit_SlotD0();
+void SlgUnit_Slot6C();
 void IzTask_Phase1Post();
 void IzTask_Phase2Post();
 void IzTask_Phase3Post();
@@ -827,14 +827,14 @@ void *SlgUnitGaran1007_vtbl[58] = {
     &IzTask_Slot30, &SlgUnit_Kill, 0, 0,
     &SlgUnitGaran1007_dtorThunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnitGaran1007_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };
 

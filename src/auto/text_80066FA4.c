@@ -297,7 +297,7 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  M2C_UNK GnkDebugLight_BuildParamItems(GnkDebugLight *,void *); void GnkDebugLight_AddTypeItems(void *,s32);
  void GnkDebugLight_ChangeType(GnkDebugLight *,s32,s32,s32); void GnkDebugLight_SetType(GnkDebugLight *,s32,s32);
  void GnkDebugLight_SetIntensity(GnkDebugLight *,f32);
- void GnkDebugLight_SetColor(GnkDebugLight *,s32,s32); void GnkDebugLight_SetDirection(GnkDebugLight *,s32,s32); void GnkDebugLight_SetPosition(GnkDebugLight *,s32,s32);
+ void GnkDebugLight_SetColor(GnkDebugLight *,s32,s32); void GnkDebugLight_SetPos(GnkDebugLight *,s32,s32); void GnkDebugLight_SetVec(GnkDebugLight *,s32,s32);
  void GnkDebugLight_SetRange(GnkDebugLight *,s32,f32,f32);
 
  f32 color[4], position[4], rotation[4];
@@ -333,7 +333,7 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  f=((Obj803E71D0V*)arg0->f124)->m80063C40(); f32 y=GnuValue_GetFloat(&f);
  e=((Obj803E71D0V*)arg0->f120)->m80063C40(); f32 x=GnuValue_GetFloat(&e);
  position[0]=x; position[1]=y; position[2]=z; position[3]=1.0f;
- GnkDebugLight_SetDirection(arg0,id,(s32)position);
+ GnkDebugLight_SetPos(arg0,id,(s32)position);
  }
  if(arg0->f12C) {
  u64 e,f,g;
@@ -349,7 +349,7 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
  control=((Obj803E71D0V*)arg0->f12C); a.value=rotation[0]; a.type=2; control->m80063C2C(&a);
  control=((Obj803E71D0V*)arg0->f130_p); b.value=rotation[1]; b.type=2; control->m80063C2C(&b);
  control=((Obj803E71D0V*)arg0->f134); c.value=rotation[2]; c.type=2; control->m80063C2C(&c);
- GnkDebugLight_SetPosition(arg0,id,(s32)rotation);
+ GnkDebugLight_SetVec(arg0,id,(s32)rotation);
  }
  if(arg0->f138) {
  u64 e,f;
@@ -364,7 +364,7 @@ extern "C" void GnkDebugLight_Phase2Pre(GnkDebugLight *arg0) {
 
 extern "C" M2C_UNK HyLight_GetRange(s32,f32*,f32*);
 extern "C" M2C_UNK HyLight_GetDirection(s32,f32*);
-extern "C" M2C_UNK HyDrawAxesDefault(void*,void*,s32);
+extern "C" M2C_UNK HyDrawAxisCirclesDefault(void*,void*,s32);
 extern "C" void fn_80069CFC(void*);
 extern "C" void GnkDebugLight_Phase3Pre(GnkDebugLight *arg0) {
 extern S80362BB0 *gHyCurrentEnv;
@@ -392,11 +392,11 @@ HyEnv_PushAttr((void*)gHyCurrentEnv);
 { S80362BB0 *ctx = (S80362BB0 *)gHyCurrentEnv;HyEnv_CommitAttr(ctx);
 ctx->f120->f20=-1;
 scale[0]=outer;scale[1]=outer;scale[2]=outer;scale[3]=1.0f;
-HyDrawAxesDefault(pos,scale,0); }
+HyDrawAxisCirclesDefault(pos,scale,0); }
 { S80362BB0 *ctx = (S80362BB0 *)gHyCurrentEnv;HyEnv_CommitAttr(ctx);
 ctx->f120->f20=0xFFFF0000;
 scale[0]=inner;scale[1]=inner;scale[2]=inner;scale[3]=1.0f;
-HyDrawAxesDefault(pos,scale,0); }
+HyDrawAxisCirclesDefault(pos,scale,0); }
 HyEnv_PopAttr((void*)gHyCurrentEnv);
 HyEnv_PopMatrix((void*)gHyCurrentEnv);
 }
@@ -770,7 +770,7 @@ void GnkDebugLight_SetColor(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     }
 }
 
-void GnkDebugLight_SetDirection(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void GnkDebugLight_SetPos(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetDirection(void *, M2C_UNK);
     void *GnkDebugLight_GetLight();
     void *obj;
@@ -781,7 +781,7 @@ void GnkDebugLight_SetDirection(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2)
     }
 }
 
-void GnkDebugLight_SetPosition(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void GnkDebugLight_SetVec(GnkDebugLight *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK HyLight_SetPosition(void *, M2C_UNK);
     void *GnkDebugLight_GetLight();
     void *obj;

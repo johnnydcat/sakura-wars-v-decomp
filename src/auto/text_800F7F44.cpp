@@ -122,7 +122,7 @@ void SlgUnit_PreDraw(void);
 s32 SlgUnit_ResumeChar(void);
 void SlgUnitStateAtkNormal_BeginStep(void);
 
-s32 SlgUnitStateLockon_IsRangeVisible(void);
+s32 SlgUnitStateLockon_Slot58(void);
 void SlgUnitStateLockon_OnMessageThunk(s32 arg0);
 
 void SlgUnitStateAtkNormal_Phase1Pre(void *);
@@ -151,36 +151,36 @@ extern void SlgUnit_Phase2Post();
 extern void SlgUnit_Phase3Pre();
 extern void SlgUnit_Phase3Post();
 extern void SlgUnit_Phase4Post();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A7E28();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_SlotB4();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
 extern void SlgUnit_Draw();
-extern void fn_801B9138();
+extern void SlgUnit_Slot70();
 extern void SlgUnit_OnMessage();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
 extern void SlgUnitStateBase_Phase4Pre();
-extern void fn_801BF250();
-extern void fn_801BFB38();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
 extern void SlgUnit_EnableCollision();
 extern void SlgUnit_DisableCollision();
-extern void fn_801C0258();
-extern void fn_801C03C4();
+extern void SlgUnit_SlotD0();
+extern void SlgUnit_Slot6C();
 
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
@@ -225,7 +225,7 @@ M2C_UNK SlgUnit_DeleteAbk(s32, s32);
 
 s32 SlgUnit_CreateThinker(void);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 void SlgUnitEntHead_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *SlgUnitEntHead_ctor(struct T_fn_800F8378_arg0 *arg0, void *unused1, s32 unused2, s32 unused3, s32 unused4);
@@ -286,15 +286,15 @@ s32 SlgUnitEntHead_GetTargetSector(SlgFreeCursorUnit *arg0, SlgFreeCursorUnit *a
     return offset;
 }
 
-f32 fn_800F8154(s32 arg0) {
+f32 SlgUnitEntHead_GetSectorB(s32 arg0) {
     return ((const UnkTblEntry *)SlgUnitEntHeadSectorTable)[arg0].b;
 }
 
-f32 fn_800F816C(s32 arg0) {
+f32 SlgUnitEntHead_GetSectorA(s32 arg0) {
     return ((const UnkTblEntry *)SlgUnitEntHeadSectorTable)[arg0].a;
 }
 
-f32 fn_800F8184(s32 arg0) {
+f32 SlgUnitEntHead_GetSectorId(s32 arg0) {
     return ((const UnkTblEntry *)SlgUnitEntHeadSectorTable)[arg0].id;
 }
 
@@ -369,7 +369,7 @@ M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
 M2C_UNK IzMtx_Concat(void *a, void *b, void *c);
 
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 
 /* .rodata 803BC480-803BC648 */
 extern const u32 SlgUnitEntHeadSectorTable[114] = {
@@ -413,7 +413,7 @@ void *SlgUnitEntHead_CreateState(SlgUnitEntHead *arg0, s32 arg1, s32 arg2, s32 a
     typedef void *(*Fn5)(void *, void *, s32, s32, s32);
     void *GnkTask_New(s32);
     s32 SlgUnitStateStay_ctor(void *, void *, s32, s32, s32);
-    s32 SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    s32 SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     s32 SlgUnit_FindFirstAbk(s32, s32);
     u32 SlgUnit_RemapResId(void *, s32);
     void *SlgUnit_CreateAbkFromDesc(void *, s32, s32, s32);
@@ -476,7 +476,7 @@ void *SlgUnitEntHead_CreateState(SlgUnitEntHead *arg0, s32 arg1, s32 arg2, s32 a
             SlgUnitStateStay_ctor(p, arg0, arg1, arg2, arg3);
             p->f10 = SlgUnitEntHeadStateStay_vtbl;
             p->f34 = &SlgUnitEntHeadStateStay_vtbl[14];
-            SlgUnit_CheckMdlNumber(p->f4C, 2, 0, -1);
+            SlgUnit_SetMdlNumber(p->f4C, 2, 0, -1);
             p->f48 |= 2;
         }
         return p;
@@ -520,7 +520,7 @@ void SlgUnitEntHead_BroadcastMessage(SlgUnitEntHead *arg0, s32 arg1) {
     Obj80406E20V *self = (Obj80406E20V *)arg0;
 
     M2C_UNK SlgUnit_UpdateTransform(void *);
-    f32 fn_800F8184(s32);
+    f32 SlgUnitEntHead_GetSectorId(s32);
     s32 IzFtoI(f32);
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK IzMtx_Identity(void *);
@@ -545,7 +545,7 @@ void SlgUnitEntHead_BroadcastMessage(SlgUnitEntHead *arg0, s32 arg1) {
         SlgUnit_UpdateTransform(temp_p);
         SlgUnit_UpdateTransform(arg0);
         IzMtx_Copy(arg0->f150, temp_p->f150);
-        temp_r31 = IzFtoI(182.044449f * fn_800F8184(arg0->f4CC));
+        temp_r31 = IzFtoI(182.044449f * SlgUnitEntHead_GetSectorId(arg0->f4CC));
         i = 0;
         offset = 0;
         do {
@@ -639,7 +639,7 @@ void *SlgUnitEntHeadStateLockon_ctor(SlgUnitEntHeadStateLockon *arg0, SlgUnitEnt
     if (arg0->f4C->f3B4 == 0) {
         *(s32 *)arg5 = SlgUnitEntHead_GetTargetSector(arg0->f4C, gSlgWork->fBB4);
         IzMtx_Identity(mtx);
-        IzMtx_CopyRotY(mtx, mtx, IzFtoI(182.044449f * fn_800F8184(*(s32 *)arg5)));
+        IzMtx_CopyRotY(mtx, mtx, IzFtoI(182.044449f * SlgUnitEntHead_GetSectorId(*(s32 *)arg5)));
         IzMtx_Concat(pos, arg0->f4C->f368, mtx);
         obj = arg0->f4C;
         if (obj->f21C == NULL) {
@@ -807,8 +807,8 @@ void SlgUnitEntHeadStateAtkNormal_Phase1Pre(SlgUnitEntHeadStateAtkNormal *arg0) 
 void SlgUnitEntHeadStateAtkNormal_OnMessage(SlgUnitEntHeadStateAtkNormal *arg0, s32 arg1) {
 
     if (arg1 == 0x2C) {
-        arg0->f68 = fn_800F8154(arg0->f8C);
-        arg0->f90 = fn_800F816C(arg0->f8C);
+        arg0->f68 = SlgUnitEntHead_GetSectorB(arg0->f8C);
+        arg0->f90 = SlgUnitEntHead_GetSectorA(arg0->f8C);
         SlgUnitEntHead_StartAttackMotion((SlgUnitEntHead *)(arg0->f4C), arg0->f8C);
         arg0->f88 = 1;
     }
@@ -1023,7 +1023,7 @@ void *SlgUnitEntHeadStateLockon_vtbl[24] = {
     &IzTask_Phase3Post, &SlgUnitStateLockon_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitStateLockon_Kill, 0, 0,
     &SlgUnitEntHeadStateLockon_dtorThunk, &SlgMsgNode_BroadcastMessage, &SlgUnitStateLockon_OnMessageThunk, &SlgUnitEntHeadStateLockon_Exit,
-    &SlgUnitStateBase_CanChangeState, &SlgUnitStateLockon_Procedure, &SlgUnitStateLockon_IsRangeVisible, &SlgUnitStateLockon_Slot5C
+    &SlgUnitStateBase_CanChangeState, &SlgUnitStateLockon_Procedure, &SlgUnitStateLockon_Slot58, &SlgUnitStateLockon_Slot5C
 };
 void *SlgUnitEntHeadStateStay_vtbl[21] = {
     0, 0, &SlgUnitEntHeadStateStay_dtor, &IzTask_Phase1Pre,
@@ -1040,14 +1040,14 @@ void *SlgUnitEntHead_vtbl[57] = {
     &IzTask_Slot30, &SlgUnitEntHead_Kill, 0, 0,
     &SlgUnitEntHead_dtorThunk, &SlgUnitEntHead_BroadcastMessageThunk, &SlgUnitEntHead_OnMessageThunk, &SlgUnitEntHead_OnMessage,
     &SlgUnitEntHead_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnitEntHead_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar
 };
 

@@ -225,7 +225,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     void *GnkPadClient_ctor(void *, s32);
     void *fn_800D88EC(void);
     void *GnkTask_New(s32);
-    void *SysMcCheck_ctor(void *, void *, s32);
+    void *SysWpadCheck_ctor(void *, void *, s32);
     void SysSaveLoadInit_ctor(void *, s32, s32);
     T_SysEyecatch_ctor_var *SysPlayTime_Get(void);
     s32 GnkGetBufferHeap(void *);
@@ -299,7 +299,7 @@ M2C_UNK SysEyecatch_ctor(SysEyecatch *arg0, s32 arg1) {
     }
     obj = (GnkPadClient *)GnkTask_New(0x54);
     if (obj != NULL) {
-        obj = (GnkPadClient *)SysMcCheck_ctor(obj, arg0, 2);
+        obj = (GnkPadClient *)SysWpadCheck_ctor(obj, arg0, 2);
     }
     arg0->f90 = (Obj803ECF08_f90 *)obj;
     lbl_8044AE00[2] = (s32) obj;
@@ -784,7 +784,7 @@ typedef struct Obj803ECF08_f90 {
     u32 f3C;
     u32 f40;
 } Obj803ECF08_f90;
-void SysEyecatch_CreateMenu(SysEyecatch *arg0) {
+void SysEyecatch_CreateSubTasks(SysEyecatch *arg0) {
     Obj803DFE00V *obj;
 
     switch (((u32)arg0->f74)) {
@@ -889,7 +889,7 @@ void SysEyecatch_CreateMenu(SysEyecatch *arg0) {
     }
 }
 
-void fn_800CE920(SysEyecatch *arg0) {
+void SysEyecatch_ToggleHeapMeter(SysEyecatch *arg0) {
     if ((arg0->f58->f60 & 0x82000) != 0) {
         if (arg0->f70 != 0) {
             arg0->f70 = 0;
@@ -899,7 +899,7 @@ void fn_800CE920(SysEyecatch *arg0) {
     }
 }
 
-void SysEyecatch_Draw(SysEyecatch *arg0) {
+void SysEyecatch_DrawDebug(SysEyecatch *arg0) {
     s32 GnkIsDebugMode();
 
     if ((GnkIsDebugMode() != 0) && (arg0->f70 != 0) && (arg0->f5C != 0)) {
@@ -1034,19 +1034,19 @@ void fn_800CF050(Obj803ECECC *arg0) {
 }
 
 void SysEyecatch_Phase3Pre(SysEyecatch *arg0) {
-    SysEyecatch_Draw(arg0);
+    SysEyecatch_DrawDebug(arg0);
 }
 
 void SysEyecatch_Phase2Pre(SysEyecatch *arg0) {
-    void fn_800CE920(SysEyecatch *);
+    void SysEyecatch_ToggleHeapMeter(SysEyecatch *);
     M2C_UNK SysTaskBase_DecWait(void *, void *, f32);
     M2C_UNK SysTaskBase_RunState(void *);
     extern T_lbl_8043B210 gGnkSequenceParam;
 
     SysTaskBase_DecWait(arg0, &gGnkSequenceParam, (f32) gGnkSequenceParam.f0 * gGnkSequenceParam.f44);
     SysTaskBase_RunState(arg0);
-    SysEyecatch_CreateMenu(arg0);
-    fn_800CE920(arg0);
+    SysEyecatch_CreateSubTasks(arg0);
+    SysEyecatch_ToggleHeapMeter(arg0);
 }
 
 void *SysMcIcon_ctor(SysMcIcon *arg0, s32 arg1) {

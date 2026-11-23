@@ -203,7 +203,7 @@ void MrsMesExpandText(s32 *arg0, s32 arg1, s32 arg2) {
     s32 MrsStrIterMatch(void *, s32);
     s32 MrsStrIterReadInt(S8009094C *);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
-    M2C_UNK ScrProcess_ReadFlag(Variant *, s32, s32, s32);
+    M2C_UNK ScrHandle_ReadFlag(Variant *, s32, s32, s32);
     void ScrReadFlag(void *, s32, s32);
     s32 strlen(s32);
     extern u8 IzSjisStrIter_vtbl[];
@@ -310,7 +310,7 @@ void MrsMesExpandText(s32 *arg0, s32 arg1, s32 arg2) {
                         var.value.i = zero;
                         var.type = zero;
                         if (arg2 != 0) {
-                            ScrProcess_ReadFlag(&tmp1, arg2, tag, num);
+                            ScrHandle_ReadFlag(&tmp1, arg2, tag, num);
                             ScrValue_Assign(&var, &tmp1);
                             if (tmp1obj != NULL) {
                                 RELEASE(tmp1.obj)
@@ -397,7 +397,7 @@ void MrsMesExpandTextPlain(s32 *arg0, s32 arg1, s32 arg2) {
     s32 MrsStrIterMatch(void *, s32);
     s32 MrsStrIterReadInt(S8009094C *);
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
-    M2C_UNK ScrProcess_ReadFlag(Variant *, s32, s32, s32);
+    M2C_UNK ScrHandle_ReadFlag(Variant *, s32, s32, s32);
     void ScrReadFlag(void *, s32, s32);
     s32 strlen(s32);
     extern u8 IzSjisStrIter_vtbl[];
@@ -471,7 +471,7 @@ void MrsMesExpandTextPlain(s32 *arg0, s32 arg1, s32 arg2) {
                     var.value.i = zero;
                     var.type = zero;
                     if (context != 0) {
-                        ScrProcess_ReadFlag(&tmp1, context, tag, num);
+                        ScrHandle_ReadFlag(&tmp1, context, tag, num);
                         ScrValue_Assign(&var, &tmp1);
                         if (tmp1obj != NULL) {
                             obj = tmp1.obj;

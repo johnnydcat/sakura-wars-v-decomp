@@ -427,7 +427,7 @@ void IzPadClient_SetDPD(IzPadClient *arg0, s32 arg1, s32 arg2) {
     IzKPadSetDPD(&arg0->f14_s->f18[arg0->f20].f0, arg1, arg2);
 }
 
-s32 fn_8037F9A0(IzPadClient *arg0) {
+s32 IzPadClient_IsDPDEnabled(IzPadClient *arg0) {
     Obj80439668_f14 *server = arg0->f14_s;
     return server->f18[arg0->f20].f10C;
 }

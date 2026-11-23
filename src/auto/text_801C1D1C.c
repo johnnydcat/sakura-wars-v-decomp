@@ -322,7 +322,7 @@ S801A67E0 *SlgUnits_FindById(void *, s32);
 s32 SlgUnit_LoadWreckModel(void *, s32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -463,7 +463,7 @@ void SlgLight_Push(void);
 
 void SlgLight_Pop(void);
 
-void SlgLight_DrawLightPart(void);
+void fn_8019B310(void);
 
 void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
@@ -821,7 +821,7 @@ void SlgUnitSys_Phase3Pre(SlgUnitSys *arg0) {
         temp_r31 = gHyCurrentEnv;
         HyEnv_CommitAttr(temp_r31);
         (temp_r31->f120)->f42 = 0x1B58;
-        SlgLight_DrawLightPart();
+        fn_8019B310();
         scale = gSlgWork->f40;
         fn_801CDF04((s32)gHyCurrentEnv, arg0->f48->fC * scale);
     }
@@ -1791,7 +1791,7 @@ u8 *arg1=(u8*)data;
                 if (temp_r3_5 != 0) {
                     temp_r23 = temp_r3_5->f3C;
                     fn_801A5D48(var_r26, temp_r23, ((s32 (*)(void*))fn_801C113C)(var_r26), 1, 6);
-                    SlgUnit_CheckMdlNumber((s32)var_r26, 5, 0, -1);
+                    SlgUnit_SetMdlNumber((s32)var_r26, 5, 0, -1);
                     if (temp_r3_5 != 0) {
                         ((Obj80406E20V*)temp_r3_5)->m800074F8();
                     }

@@ -14,12 +14,12 @@ typedef struct StrPool_803B96E8 { char s0[15]; char sF[17]; } StrPool_803B96E8;
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* S800BCF58: first parameter of fn_800BCF58 */
+/* S800BCF58: first parameter of GnuMovie_Start */
 #define S800BCF58_MEMBERS \
     u8 p0[0x4]; \
     s32 f4;
 typedef struct S800BCF58 { S800BCF58_MEMBERS } S800BCF58;
-/* GnuVibration: first parameter of GnuVibration_SetStatePlay, GnuVibration_SetMotor (merged: same object) */
+/* GnuVibration: first parameter of GnuVibration_SetStatePlay, GnuVibration_Pause (merged: same object) */
 typedef union ScriptValue { u64 value; u32 words[2]; } ScriptValue;
 typedef struct GnuVibration {
     s32 f0;
@@ -219,7 +219,7 @@ void GnuTextBuf_Clear(void *arg0);
 
 M2C_UNK GnuTextBuf_Print(void *arg0, void *arg1);
 
-s32 GnuTextBuf_SetText(s32 a0,s32 a1,s32 index);
+s32 GnuTextGtpaInitParam(s32 a0,s32 a1,s32 index);
 
 M2C_UNK GnuTextGtpaPrint(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnuGtpa_Init(void *arg0, void *arg1);
@@ -483,7 +483,7 @@ void GnuMovie_Kill(GnuMovie *arg0) {
     arg0->f18 = arg0->f18 | 0x80000000;
 }
 
-void GnuMovie_Play(GnuMovie *arg0,s32 arg1) {
+void GnuMovie_AddMovie(GnuMovie *arg0,s32 arg1) {
 M2C_UNK GnkTagErrorf(s32,void *,...);
 M2C_UNK IzHslNode_Init(M2C_UNK *);
 void IzHsl_GetRoot(void *,void *);
@@ -517,7 +517,7 @@ it.words[0]=next.words[0];it.words[1]=next.words[1];
 arg0->fF8++;
 }
 
-void fn_800BCF58(S800BCF58 *arg0) {
+void GnuMovie_Start(S800BCF58 *arg0) {
     arg0->f4 = (s32) (arg0->f4 | 0x8000);
 }
 
@@ -535,7 +535,7 @@ GnuTextBuf_Clear(p);
 
 void GnuMovie_Phase2Pre(GnuMovie *arg0) {
     void GnuTextBuf_Clear(void *);
-    M2C_UNK GnuTextBuf_SetText(s32, s32, s32);
+    M2C_UNK GnuTextGtpaInitParam(s32, s32, s32);
     M2C_UNK GnuTextGtpaPrint(s32, s32, s32);
     M2C_UNK GnuMovie_Stop(GnuMovie *);
     s32 GnuMovie_FindFrameIndex(GnuMovie *, s32, u32, s32);
@@ -608,7 +608,7 @@ void GnuMovie_Phase2Pre(GnuMovie *arg0) {
                     g = u3;
                     if (temp_r28 > arg0->f104) {
                         v0.value = IzHslNode_GetValue(&g);
-                        GnuTextBuf_SetText(((s32)arg0->f108), lbl_8056FE84, v0.words[1]);
+                        GnuTextGtpaInitParam(((s32)arg0->f108), lbl_8056FE84, v0.words[1]);
                         v1.value = IzHslNode_GetValue(&g);
                         GnuTextGtpaPrint(((s32)arg0->f108), lbl_8056FE84, v1.words[1]);
                         arg0->f4 |= 0x2000;
@@ -756,7 +756,7 @@ void GnuVibration_SetStatePlay(GnuVibration *arg0) {
     arg0->f78 = 1;
 }
 
-void GnuVibration_SetMotor(GnuVibration *arg0, s32 arg1) {
+void GnuVibration_Pause(GnuVibration *arg0, s32 arg1) {
     M2C_UNK WPADControlMotor(s32, M2C_UNK);
     s32 i;
 
@@ -902,9 +902,9 @@ s32 GnuVibration_PlayIndex(GnuVibration *arg0, u32 arg1) {
     return 0;
 }
 
-void fn_800BDAA0(GnuVibration *arg0, s32 arg1) {
+void GnuVibration_SetPause(GnuVibration *arg0, s32 arg1) {
     if (arg1 != 0) {
-        GnuVibration_SetMotor(arg0, (long)1);
+        GnuVibration_Pause(arg0, (long)1);
         arg0->f84 = 0;
     } else {
         arg0->f78 = 2;
@@ -960,12 +960,12 @@ void GnuVibSetEnable(s32 arg0) {
     }
 }
 
-void fn_800BDBA0(s32 arg0) {
-    void fn_800BDAA0(void *, s32);
+void GnuVibSetPause(s32 arg0) {
+    void GnuVibration_SetPause(void *, s32);
     extern s32 gGnuVibration;
 
     if (gGnuVibration != 0) {
-        fn_800BDAA0((void *) gGnuVibration, arg0);
+        GnuVibration_SetPause((void *) gGnuVibration, arg0);
     }
 }
 
@@ -1021,8 +1021,8 @@ s32 GnuVibStartSimple(s32 arg0) {
     return 0;
 }
 
-void *fn_800BDDF8(Obj803EC830 *arg0, s32 arg1) {
-    void fn_800BE2D4(Obj803EC830 *arg0, u32 arg1, u32 arg2, u32 arg3);
+void *Obj803EC830_ctor(Obj803EC830 *arg0, s32 arg1) {
+    void Obj803EC830_SetCounts(Obj803EC830 *arg0, u32 arg1, u32 arg2, u32 arg3);
 
     arg0->f14 = (Obj803EC830_f14 *)(arg1);
     arg0->f4 = 0;
@@ -1043,19 +1043,19 @@ void *fn_800BDDF8(Obj803EC830 *arg0, s32 arg1) {
     arg0->f30 = 0.0f;
     arg0->f2C = 0.0f;
     arg0->f38 = 1.0f;
-    fn_800BE2D4(arg0, 1, 2, 2);
+    Obj803EC830_SetCounts(arg0, 1, 2, 2);
     return arg0;
 }
 
-void *fn_800BDEA8(Obj803EC830 *arg0, s32 arg1) {
-    M2C_UNK fn_800BDF8C(Obj803EC830 *);
+void *Obj803EC830_dtor(Obj803EC830 *arg0, s32 arg1) {
+    M2C_UNK Obj803EC830_Release(Obj803EC830 *);
     M2C_UNK GnkDelete(void *);
 
     extern u8 IzBase_vtbl[];
 
     if (arg0 != NULL) {
         arg0->f10 = lbl_803EC830;
-        fn_800BDF8C(arg0);
+        Obj803EC830_Release(arg0);
         if (arg0 != NULL) {
             arg0->f10 = IzBase_vtbl;
             arg0->f0 = 0x44414544;
@@ -1067,7 +1067,7 @@ void *fn_800BDEA8(Obj803EC830 *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_800BDF28(Obj803EC830 *arg0) {
+s32 Obj803EC830_AllocTable(Obj803EC830 *arg0) {
     s32 GnkNewArray(s32);
     s32 temp_r0;
     s32 temp_r3;
@@ -1085,7 +1085,7 @@ s32 fn_800BDF28(Obj803EC830 *arg0) {
     return 1;
 }
 
-s32 fn_800BDF8C(Obj803EC830 *arg0) {
+s32 Obj803EC830_Release(Obj803EC830 *arg0) {
     M2C_UNK GnkDeleteArray(s32);
     s32 temp_r0;
 
@@ -1103,28 +1103,28 @@ typedef struct T_fn_800BE044_temp {
     u8 p0[0xC0];
     u8 fC0;
 } T_fn_800BE044_temp;
-void fn_800BDFE0(Obj803EC830 *arg0) {
-    M2C_UNK fn_800BE044(Obj803EC830 *arg0);
+void Obj803EC830_Update(Obj803EC830 *arg0) {
+    M2C_UNK Obj803EC830_CalcTable(Obj803EC830 *arg0);
 
     if (((s32)arg0->f18) == 0 && ((s32)arg0->f14) != 0) {
-        fn_800BE044(arg0);
+        Obj803EC830_CalcTable(arg0);
     }
 }
 
 void fn_800BE000(Obj803EC830 *arg0) {
-    M2C_UNK HyEnv_ClearDepth(s32, void *);
+    M2C_UNK HyEnv_Clear2(s32, void *);
 
     if (((s32)arg0->f18) == 0 && arg0->f1C == 0 &&
         ((s32)arg0->f14) != 0 && arg0->f40 != 0) {
-        HyEnv_ClearDepth(((s32)arg0->f14), (u8 *)&arg0->f3C);
+        HyEnv_Clear2(((s32)arg0->f14), (u8 *)&arg0->f3C);
     }
 }
 
-s32 fn_800BE044(Obj803EC830 *arg0) {
+s32 Obj803EC830_CalcTable(Obj803EC830 *arg0) {
     M2C_UNK HyCamera_GetTarget(s32, void *);
     f32 IzVecDistance(void *, void *);
     f32 IzUtoF(s32);
-    M2C_UNK fn_800BDF28(Obj803EC830 *);
+    M2C_UNK Obj803EC830_AllocTable(Obj803EC830 *);
     T_fn_800BE044_temp *temp;
     Obj803EC830_f3C *ptr;
     u8 n, m;
@@ -1145,7 +1145,7 @@ s32 fn_800BE044(Obj803EC830 *arg0) {
     arg0->f44 = value;
     arg0->f48 = -dist - arg0->f20;
     if (arg0->f1C != 0) {
-        fn_800BDF28(arg0);
+        Obj803EC830_AllocTable(arg0);
     }
     ptr = arg0->f3C;
     i = 0;
@@ -1192,12 +1192,12 @@ s32 fn_800BE044(Obj803EC830 *arg0) {
     }
     return 1;
 }
-void fn_800BE2D4(Obj803EC830 *arg0, u32 arg1, u32 arg2, u32 arg3) {
-    M2C_UNK fn_800BDF8C(Obj803EC830 *);
+void Obj803EC830_SetCounts(Obj803EC830 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+    M2C_UNK Obj803EC830_Release(Obj803EC830 *);
     u32 temp;
 
     if ((arg0->f54 != arg1) || (arg0->f55 != arg2) || (arg0->f56 != arg3)) {
-        fn_800BDF8C(arg0);
+        Obj803EC830_Release(arg0);
         temp = arg3 * (arg1 + arg2);
         arg0->f54 = arg1;
         arg0->f55 = arg2;
@@ -1360,7 +1360,7 @@ void *GnuVibration_vtbl[14] = {
     &IzTask_Slot30, &IzTask_Kill
 };
 void *lbl_803EC830[4] = {
-    0, 0, &fn_800BDEA8, 0
+    0, 0, &Obj803EC830_dtor, 0
 };
 
 /* .rodata 803B96E8-803B9748 */

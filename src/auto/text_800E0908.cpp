@@ -292,15 +292,15 @@ void SysStrap_Phase2Pre(SysStrap *arg0) {
     }
 }
 
-M2C_UNK SysStrap_LoadTexture(M2C_UNK *, S802B8B90 *, M2C_UNK);
+M2C_UNK SysStrap_InitTexObj(M2C_UNK *, S802B8B90 *, M2C_UNK);
 M2C_UNK SysStrap_SetupGX();
 M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK GXLoadTexObj(M2C_UNK *, M2C_UNK);
 void SysStrap_Phase3Pre(SysStrap *arg0) {
 M2C_UNK sp8[8]; u8 a; s16 width, height;
 if(arg0->f60) {
-if(arg0->f64==0) SysStrap_LoadTexture(sp8,(S802B8B90 *)arg0->f58,0);
-else SysStrap_LoadTexture(sp8,(S802B8B90 *)arg0->f5C,0);
+if(arg0->f64==0) SysStrap_InitTexObj(sp8,(S802B8B90 *)arg0->f58,0);
+else SysStrap_InitTexObj(sp8,(S802B8B90 *)arg0->f5C,0);
 SysStrap_SetupGX(); GXLoadTexObj(sp8,0); GXBegin(0x80,0,4);
 DrawVertexE1084(0,0,&arg0->f68);
 DrawVertexE1084(640,0,&arg0->f68);
@@ -308,7 +308,7 @@ DrawVertexE1084(640,480,&arg0->f68);
 DrawVertexE1084(0,480,&arg0->f68);
 }}
 
-M2C_UNK SysStrap_LoadTexture(M2C_UNK *arg0, S802B8B90 *arg1, M2C_UNK arg2) {
+M2C_UNK SysStrap_InitTexObj(M2C_UNK *arg0, S802B8B90 *arg1, M2C_UNK arg2) {
     void *TPLGet(void *, u32);
     M2C_UNK GXInitTexObj(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK GXInitTexObjCI(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);

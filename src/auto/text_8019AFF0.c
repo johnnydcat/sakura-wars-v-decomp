@@ -190,7 +190,7 @@ M2C_UNK SlgLight_Procedure(void *arg0, s32 arg1) {
     }
 }
 
-void SlgLight_DrawLightPart(void) {
+void fn_8019B310(void) {
     M2C_UNK AbkPlayer_Draw(s32);
     M2C_UNK IzVec_Sub(struct Quat *, s32, s32);
     M2C_UNK IzVec_Normalize(struct Quat *, struct Quat *);

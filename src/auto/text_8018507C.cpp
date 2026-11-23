@@ -392,7 +392,7 @@ void SlgMapSys_Phase3Post(SlgMapSys *arg0) {
 void SlgMapSys_Phase4Pre(SlgMapSys *arg0) {
     M2C_UNK AbkPlayer_Update(s32);
     void fn_8018727C(SlgMapSys *);
-    void SlgMapSys_PostFieldPart(SlgMapSys *);
+    void SlgMapSys_UpdateFieldPart(SlgMapSys *);
     s32 IzFtoI(f32);
     extern const f32 lbl_805732F8;
     extern const f32 lbl_805732FC;
@@ -427,7 +427,7 @@ void SlgMapSys_Phase4Pre(SlgMapSys *arg0) {
                 }
             }
             if (((u32)arg0->f4C) & 4) fn_8018727C(arg0);
-            if (((u32)arg0->f4C) & 8) SlgMapSys_PostFieldPart(arg0);
+            if (((u32)arg0->f4C) & 8) SlgMapSys_UpdateFieldPart(arg0);
             obj = (T_lbl_8056FFC8 *)(gSlgWork->f50);
             if (obj != NULL) {
                 t = gSlgFlag->f8 + 0xB0;
@@ -823,7 +823,7 @@ void SlgMapSys_Release(s32 arg0) {
 }
 #pragma scheduling reset
 
-void SlgMapSys_SetPattern(SlgMapSys *arg0, u32 arg1) {
+void fn_801863A4(SlgMapSys *arg0, u32 arg1) {
     void SlgMapSys_CreateParts(SlgMapSys *);
     extern T_lbl_8056FF68 *gSlgFlag;
     extern s32 lbl_8056FF6C;
@@ -1430,7 +1430,7 @@ void SlgMapSys_DrawFieldPart(SlgMapSys *arg0) {
     }
 }
 
-void SlgMapSys_PostFieldPart(SlgMapSys *arg0) {
+void SlgMapSys_UpdateFieldPart(SlgMapSys *arg0) {
     extern s32 gHyCurrentEnv;
     M2C_UNK HyEnv_CommitAttr(void *);
     M2C_UNK AbkPlayer_Update(s32);

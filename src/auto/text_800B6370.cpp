@@ -64,7 +64,7 @@ typedef struct S800B6BC4 { S800B6BC4_MEMBERS } S800B6BC4;
     u8 p0[0xFC]; \
     S800B6BC4 *fFC;
 typedef struct S800B6BC4_p1 { S800B6BC4_p1_MEMBERS } S800B6BC4_p1;
-/* S800B6C78_mgr: pointer type inferred from use (tinf): GnuParts_DrawRoot2:mgr */
+/* S800B6C78_mgr: pointer type inferred from use (tinf): GnuParts_DrawRootSorted:mgr */
 #define S800B6C78_mgr_MEMBERS \
     u8 p0[0x120]; \
     struct S800B6C78_mgr_f120 *f120;
@@ -100,13 +100,13 @@ typedef struct S800B6D98_mgr { S800B6D98_mgr_MEMBERS } S800B6D98_mgr;
     f32 fB0; \
     f32 fB4;
 typedef struct S800B7230 { S800B7230_MEMBERS } S800B7230;
-/* S800B74E0_p1: pointer type inferred from use (tinf): GnuParts_ResetState:arg1 */
+/* S800B74E0_p1: pointer type inferred from use (tinf): GnuParts_GetNodeMatrix:arg1 */
 #define S800B74E0_p1_MEMBERS \
     u8 p0[0x30]; \
     s32 f30; \
     s32 f34;
 typedef struct S800B74E0_p1 { S800B74E0_p1_MEMBERS } S800B74E0_p1;
-/* S800B7588: pointer type inferred from use (tinf): fn_800B7588:arg0 */
+/* S800B7588: pointer type inferred from use (tinf): GnuArcParam_Set:arg0 */
 #define S800B7588_MEMBERS \
     f32 f0; \
     f32 f4; \
@@ -548,7 +548,7 @@ M2C_UNK GnuParts_DrawRoot(SlgArmsInfoCoop *arg0) {
     HyEnv_PopMatrix(gHyCurrentEnv);
 }
 
-void GnuParts_DrawRoot2(SlgArmsInfoCoop *arg0) {
+void GnuParts_DrawRootSorted(SlgArmsInfoCoop *arg0) {
 extern S800B6C78_mgr *gHyCurrentEnv;
 extern GnuPartsManager *gGnuPartsManager;
 
@@ -602,7 +602,7 @@ void GnuParts_DrawTree(SlgArmsInfoCoop *arg0, s32 arg1, SlgArmsInfoCoop *arg2, c
     M2C_UNK GnkEnvPush();
     M2C_UNK GnkEnvSelect(s32);
     M2C_UNK GnkEnvPop();
-    s32 fn_800B735C(T_fn_800B735C_arg0 *, SlgArmsInfoCoop *, s32, u32 *);
+    s32 GnuParts_CombineNodeMatrix(T_fn_800B735C_arg0 *, SlgArmsInfoCoop *, s32, u32 *);
     extern S800B6C78_mgr *gHyCurrentEnv;
     extern GnuPartsManager *gGnuPartsManager;
     S800B6D98_mgr *mgr;
@@ -727,7 +727,7 @@ c = colors[i];
         p = (SlgArmsInfoCoop *)arg0->fFC;
         while (p != 0) {
             if (p->fDC >= 0) {
-                if (fn_800B735C((T_fn_800B735C_arg0 *)((void *) arg0), (SlgArmsInfoCoop *)buf, (s32) sp18, sp8) != 0) {
+                if (GnuParts_CombineNodeMatrix((T_fn_800B735C_arg0 *)((void *) arg0), (SlgArmsInfoCoop *)buf, (s32) sp18, sp8) != 0) {
                     GnuParts_DrawTree(p, arg1, (SlgArmsInfoCoop *)sp18, sp8, arg0->f98, arg5);
                     buf += 0x38;
                 }
@@ -797,11 +797,11 @@ void GnuParts_Draw(void) {
 
 }
 
-s32 fn_800B735C(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3);
+s32 GnuParts_CombineNodeMatrix(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3);
 
 /* k is a counter nobody reads; the target keeps its increments (opt_dead_assignments off) */
 #pragma opt_dead_assignments off
-s32 fn_800B735C(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3) {
+s32 GnuParts_CombineNodeMatrix(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *arg3) {
     T_fn_800B6D98_buf *self = (T_fn_800B6D98_buf *)arg1;
     void IzMtx_Concat(s32, void *, void *);
     u8 *p = (u8 *)arg0;
@@ -835,7 +835,7 @@ s32 fn_800B735C(T_fn_800B735C_arg0 *arg0, SlgArmsInfoCoop *arg1, s32 arg2, u32 *
     return 1;
 }
 
-void GnuParts_ResetState(void *arg0, S800B74E0_p1 *arg1) {
+void GnuParts_GetNodeMatrix(void *arg0, S800B74E0_p1 *arg1) {
     M2C_UNK IzMtx_SetIdentity(void *);
 
     IzMtx_SetIdentity(arg1);
@@ -881,7 +881,7 @@ s32 GnuPartsManager_Get(void) {
     return (s32)gGnuPartsManager;
 }
 
-void fn_800B7588(S800B7588 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
+void GnuArcParam_Set(S800B7588 *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     arg0->f0 = farg0;
     arg0->f4 = farg1;
     arg0->f8 = farg2;
@@ -911,7 +911,7 @@ void IzTask_CanDelete();
 void IzTask_Slot30();
 void *GnuParts_vtbl[8] = {
     0, 0, &GnuParts_dtor, &GnuParts_Draw,
-    &GnuParts_ResetState, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
+    &GnuParts_GetNodeMatrix, &GnuParts_GetNodeIndex, &GnuParts_CalcMatrix, 0
 };
 void *GnuPartsManager_vtbl[14] = {
     0, 0, &GnuPartsManager_dtor, &IzTask_Phase1Pre,

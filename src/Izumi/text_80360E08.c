@@ -91,7 +91,7 @@ void HyDbgPrint_ClearStack(void) {
     gHyDbgPrintStack = 0;
 }
 
-void HyDbgPrint_Render(void) {
+void HyDbgPrint_SetupView(void) {
     M2C_UNK HyDbgPrint_CheckStack();
     f32 HySystem_GetScreenWidth();
     f32 HySystem_GetScreenHeight();
@@ -138,7 +138,7 @@ s32 HyDbgPrint_ExitSystem(void) {
     return 1;
 }
 
-void HyEnv_LoadTexture(s32 arg0, s32 arg1) {
+void fn_8036101C(s32 arg0, s32 arg1) {
     void HyTexture_Load();
 
     HyTexture_Load(arg0, 1);

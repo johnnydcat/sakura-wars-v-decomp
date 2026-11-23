@@ -102,7 +102,7 @@ void *IzVideo_GetRenderMode(void);
 f32 IzVideo_GetFbWidth(void);
 f32 IzVideo_GetFbHeight(void);
 extern f32 lbl_8056FAD0;
-extern f32 gIzGxPalOffsetY;
+extern f32 gIzGxOffsetY;
 
 f32 height,x,y;
 T_fn_80386300_p *p;
@@ -110,11 +110,11 @@ s32 h,w;
 p=IzVideo_GetRenderMode();
 x=0.0f;
 y=lbl_8056FAD0;
-if(VIGetTvFormat()==1) {x=gIzGxPalOffsetY; y=448.0f;}
+if(VIGetTvFormat()==1) {x=gIzGxOffsetY; y=448.0f;}
 if(!p->f18){
 height=IzVideo_GetFbHeight();
-GXSetViewport(0.0f,gIzGxPalOffsetY,IzVideo_GetFbWidth(),height,0.0f,1.0f);
-GXSetScissor(0,__cvt_fp2unsigned(gIzGxPalOffsetY),__cvt_fp2unsigned(IzVideo_GetFbWidth()),__cvt_fp2unsigned(IzVideo_GetFbHeight()));
+GXSetViewport(0.0f,gIzGxOffsetY,IzVideo_GetFbWidth(),height,0.0f,1.0f);
+GXSetScissor(0,__cvt_fp2unsigned(gIzGxOffsetY),__cvt_fp2unsigned(IzVideo_GetFbWidth()),__cvt_fp2unsigned(IzVideo_GetFbHeight()));
 }
 GXSetDispCopySrc(0,(u16)x,p->f4,(u16)y);
 GXSetDispCopyDst(p->f4,p->f8);
@@ -158,7 +158,7 @@ void IzGxCopyEfbToTexture(void) {
     extern s32 gIzVideo[];
     extern T_lbl_8056D580 lbl_8056D580;
     extern void *lbl_8056D570[];
-    extern f32 gIzGxPalOffsetY;
+    extern f32 gIzGxOffsetY;
     f32 IzVideo_GetFbWidth(void);
     f32 IzVideo_GetFbHeight(void);
     M2C_UNK GXSetTexCopySrc(s32, u16, u16, u16);
@@ -175,7 +175,7 @@ void IzGxCopyEfbToTexture(void) {
     height = IzVideo_GetFbHeight();
     a = gIzVideo[2];
     b = gIzVideo[5];
-    GXSetTexCopySrc(0, gIzGxPalOffsetY, width, height);
+    GXSetTexCopySrc(0, gIzGxOffsetY, width, height);
     GXSetTexCopyDst(width, height, a, 0);
     GXCopyTex(b, 1);
     GXPixModeSync();
@@ -190,21 +190,21 @@ void IzGxCopyEfbToTexture(void) {
 
 /* ---- was auto/text_8038669C.c ---- */
 
-void IzGxCalcPalOffset(void)
+void IzGxCalcOffsetY(void)
 {
   f32 IzVideo_GetFbHeight();
   extern f32 lbl_8056FAD0;
   float new_var;
-  extern f32 gIzGxPalOffsetY;
+  extern f32 gIzGxOffsetY;
   
   new_var = lbl_8056FAD0 - IzVideo_GetFbHeight();
-  gIzGxPalOffsetY = new_var / 2.0f;
+  gIzGxOffsetY = new_var / 2.0f;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B31EC)(void) = (void (*)(void))IzGxCalcPalOffset;
+__declspec(section ".ctors") static void (*const lbl_803B31EC)(void) = (void (*)(void))IzGxCalcOffsetY;
 
-f32 gIzGxPalOffsetY = 0;  /* 0x80570AC8 */
+f32 gIzGxOffsetY = 0;  /* 0x80570AC8 */
 
 f32 lbl_8056FAD0 = 480.0f;  /* 0x8056FAD0 size 0x8 */
 

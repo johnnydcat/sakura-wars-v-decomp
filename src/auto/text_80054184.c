@@ -479,7 +479,7 @@ typedef struct V_fn_80054C94_colorData {
 void fn_80054C94(AbkAction611 *arg0,s32 arg1,s32 arg2) {
 u8 __cvt_fp2unsigned(f32);
 s32 HyCamera_GetViewMatrixPtr(s32);
-M2C_UNK HyObject_GetNodeWorldMatrix();
+M2C_UNK HyObject_ConcatNodeMatrix();
 M2C_UNK HyScreen_GetViewportSize(s32,f32*,f32*);
 f32 HyScreen_GetNear(s32);
 f32 HyScreen_GetFar(s32);
@@ -501,7 +501,7 @@ screen[2]=lbl_80571548[0];screen[1]=lbl_80571548[0];screen[0]=lbl_80571548[0];sc
 if(arg0->f40==1) {
 model=arg0->f24->f40;
 if(model && (data=arg0->f8->f10,data->f18==1)){
-HyObject_GetNodeWorldMatrix(model,matrix,arg0->f20,data->f20);
+HyObject_ConcatNodeMatrix(model,matrix,arg0->f20,data->f20);
 IzMtx_GetTrans(position,matrix);
 manager=gHyCurrentEnv->f28;
 HyScreen_ProjectToVec(manager,HyCamera_GetViewMatrixPtr(gHyCurrentEnv->f24),position,screen);
@@ -581,7 +581,7 @@ void AbkAction611_DrawUpdate(AbkAction611 *arg0) {
  M2C_UNK HyEnv_PushMatrix(void *); M2C_UNK HyEnv_PopMatrix(void *); M2C_UNK HyEnv_SetMatrix(void *,void *);
  M2C_UNK HyEnv_SetDrawTextureIndexed(void *,s32,s32); s32 HyEnv_GetMatrix(void *);
  s32 HyObject_GetF50(void *); M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
- M2C_UNK HyDrawTexPoly(void *,s32,s32);
+ M2C_UNK HyDrawTexStripProj(void *,s32,s32);
  f32 vertices[24], matrix[12], pos[4];
  extern S80362BB0 *gHyCurrentEnv;
  S80362BB0 *ctx; S80362BB0_f120 *p; T_Obj803E69B8_34 *v; s32 slot,depth,index,m; f32 z;
@@ -643,7 +643,7 @@ vertices[20]=v[2].z;
 vertices[21]=v[2].u;
 vertices[22]=v[2].v;
 ((u32*)vertices)[23]=v[2].color;
- HyDrawTexPoly(vertices,4,1);
+ HyDrawTexStripProj(vertices,4,1);
  if(arg0->f40>=1) HyEnv_PopMatrix(ctx);
  HyEnv_PopAttr(ctx);
  }

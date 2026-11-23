@@ -146,7 +146,7 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  void SysSaveLoadInit_ctor(void *,s32,s32);
  void *fn_800D8B90(s32, s32, s32, s32);
  void *SysBlackout_ctor(void *, s32, s32, s32);
- void *SysMcCheck_ctor(void *, s32, s32);
+ void *SysWpadCheck_ctor(void *, s32, s32);
  void *IzHeap_ctor(void *, s32, s32, s32);
  extern s32 SysMainTitle_State0_pmf[3];
  
@@ -196,7 +196,7 @@ M2C_UNK SysMainTitle_ctor(Obj803ED728 *arg0, s32 arg1) {
  p=(GnkPadClient *)arg0->f80;
  if(p) { delete (Obj803DFE00V *)p; arg0->f80=0; }
  p=(GnkPadClient *)GnkTask_New(0x54);
- if(p) p=(GnkPadClient *)SysMcCheck_ctor(p,(s32)arg0,3);
+ if(p) p=(GnkPadClient *)SysWpadCheck_ctor(p,(s32)arg0,3);
  arg0->f80=(Obj803ED728_f80 *)p;
  lbl_8044AE00[1]=(s32)p;
  arg0->f40=1;
@@ -730,7 +730,7 @@ void * SysMainMenu_ctor(void *arg0, s32 arg1);
 
 void * SysBlackout_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
-void * SysMcCheck_ctor(void *arg0, s32 arg1, s32 arg2);
+void * SysWpadCheck_ctor(void *arg0, s32 arg1, s32 arg2);
 
 /* .rodata 803BA620-803BA640 */
 extern const StrPool_803BA620 lbl_803BA620 = { "def+IF/TITLE", "maintitle.dia\000\000\000\000\000" };

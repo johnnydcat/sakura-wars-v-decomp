@@ -85,7 +85,7 @@ void GnuMdlInfo_AttachData(void *, s32, void *);
 void SlgUnitAbk_AttachToUnit(void *, s32, s32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 static inline s32 StageHasPending193BB0(S_StageHasPending193BB0_80191708 *stage) {
     s32 active=0;
     if(stage->f4!=0 || stage->f8!=0)active=1;
@@ -188,7 +188,7 @@ void *SlgUnitStateBoot_ctor(SlgUnitStateBoot *arg0) {
     M2C_UNK SlgUnitStateBase_ctor(void *, s32, s32, s32, s32);
     s32 SlgMakeUnitResPath(Arg801CD344, s32);
     s32 SlgUnit_RemapResId(void *, s32);
-    M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+    M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
     void memset(void *, s32, u32);
     extern void *SlgUnitStateBoot_vtbl[];
     SlgFreeCursorUnit *temp_r30;
@@ -231,7 +231,7 @@ void *SlgUnitStateBoot_ctor(SlgUnitStateBoot *arg0) {
         }
     }
     if (var_r0 != 0) {
-        SlgUnit_CheckMdlNumber((s32)arg0->f4C, 6, 0, -1);
+        SlgUnit_SetMdlNumber((s32)arg0->f4C, 6, 0, -1);
     }
     return arg0;
 }
@@ -302,12 +302,12 @@ s32 SlgSoundMan_LoadSound(s32,s32,s32);
 s32 SlgSound_IsLoaded(void*);
 void fn_801B7C8C(s32);
 void *SlgThinkCtrl_ctor(void*,s32);
-void SlgThinkCtrl_StartThink(void*);
-s32 SlgThinkCtrl_IsThinkDone(void*);
+void fn_801C65B4(void*);
+s32 fn_801C65F4(void*);
 s32 fn_801C113C(void*);
 void *SlgUnit_CreateAbkFromDesc(void*,void*,s32,s32);
 void SlgUnitAbk_AttachToUnit(void*,s32,s32);
-void SlgThinkCtrl_EndThink(void*);
+void fn_801C6608(void*);
 void fn_801BFC14(s32);
 void SlgUnitStateBase_RequestState(void*);
 extern const Str803C2240 lbl_803C2240;
@@ -412,11 +412,11 @@ p=(S801B3040 *)arg0->f4C;q=LoaderChild191A08((Obj80406E20V *)p);
 ld=(T_fn_80191A08_p *)p;ld->f468=q;
 if(!q){q=GnkTask_New(0x294);if(q)q=SlgThinkCtrl_ctor(q,(s32)p);ld=(T_fn_80191A08_p *)p;ld->f468=q;}
 vObj80406E20 = (SlgUnit *)arg0->f4C;
-q=(void *)vObj80406E20->f468;if(q)SlgThinkCtrl_StartThink(q);
+q=(void *)vObj80406E20->f468;if(q)fn_801C65B4(q);
 }
 arg0->f60++;
 case 10:
-if(fn_801C128C(arg0->f4C)){vObj80406E20 = (SlgUnit *)arg0->f4C; q=(void *)vObj80406E20->f468;if(q && !SlgThinkCtrl_IsThinkDone(q))return;}
+if(fn_801C128C(arg0->f4C)){vObj80406E20 = (SlgUnit *)arg0->f4C; q=(void *)vObj80406E20->f468;if(q && !fn_801C65F4(q))return;}
 arg0->f60++;
 case 11:
 ScrReadFlag(&b,1,5);if(b.type==0)value=b.value.i;else if(b.type==1)value=(s32)b.value.f;else value=0;if(&b.obj!=NULL){obj=(T_fn_80191A08_obj *)b.obj;if(obj && --obj->f8==0)IzFree(obj,0);}
@@ -428,7 +428,7 @@ if(q) {p=(S801B3040 *)SlgUnit_CreateAbkFromDesc(arg0->f4C,q,0x29CC,0);if(p)SlgUn
 if(fn_801C128C(arg0->f4C)){
 vObj80406E20 = (SlgUnit *)arg0->f4C;
 p=(S801B3040 *)vObj80406E20->f468;
-if(p){SlgThinkCtrl_EndThink(p);arg0->f60++;break;}
+if(p){fn_801C6608(p);arg0->f60++;break;}
 }
 p=(S801B3040 *)arg0->f4C;
 if(p->fAC&0x20)((void(*)(void*,s32,s32,s32,s32,f32))SlgUnitStateBase_RequestState)(arg0,0x18,0,0,0,0.0f);
@@ -498,11 +498,11 @@ void * SlgUnit_CreateAbkFromDesc(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
 void * SlgThinkCtrl_ctor(void *arg0, s32 arg1);
 
-void SlgThinkCtrl_StartThink(void *arg0);
+void fn_801C65B4(void *arg0);
 
-s32 SlgThinkCtrl_IsThinkDone(void *arg0);
+s32 fn_801C65F4(void *arg0);
 
-void SlgThinkCtrl_EndThink(void *arg0);
+void fn_801C6608(void *arg0);
 
 /* data (moved from auto_data/data_804056D0.c) */
 extern void IzTask_Phase1Post();

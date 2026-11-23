@@ -35,7 +35,7 @@ extern const u8 lbl_803BA7A8[];
 extern u8 lbl_803B9758[];
 
 extern void *SysNowLoadingTplTable[];
-extern void *lbl_8044AE10[];
+extern void *SysNowLoadingTplData[];
 
 void *SysNowLoadingTplTable[0x18] = { (void *)&lbl_803BA760, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA76C, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA778, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA784, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA790, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA79C, (void *)0x00000000, (void *)0x00000000, (void *)&lbl_803BA7A8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000 };
 
@@ -70,13 +70,13 @@ switch(VIGetTvFormat()) {
 case 0:case 5:arg0->f14=1.0f;break;
 case 1:arg0->f14=1.20000005f;break;
 }
-lbl_8044AE10[0]=Loading_00_tpl;
-lbl_8044AE10[1]=Loading_01_tpl;
-lbl_8044AE10[2]=Loading_02_tpl;
-lbl_8044AE10[3]=Loading_03_tpl;
-lbl_8044AE10[4]=Loading_04_tpl;
-lbl_8044AE10[5]=Loading_05_tpl;
-lbl_8044AE10[6]=Loading_06_tpl;
+SysNowLoadingTplData[0]=Loading_00_tpl;
+SysNowLoadingTplData[1]=Loading_01_tpl;
+SysNowLoadingTplData[2]=Loading_02_tpl;
+SysNowLoadingTplData[3]=Loading_03_tpl;
+SysNowLoadingTplData[4]=Loading_04_tpl;
+SysNowLoadingTplData[5]=Loading_05_tpl;
+SysNowLoadingTplData[6]=Loading_06_tpl;
 return (s32 *)arg0;
 }
 
@@ -121,11 +121,11 @@ void SysNowLoading_Calc(SysNowLoading *arg0) {
 }
 
 void SysNowLoading_BindTpl(SysNowLoading *arg0) {
-void SysNowLoadingBindTpl(void);
+void SysNowLoading_Start(void);
 M2C_UNK TPLBind(s32);
 M2C_UNK DCStoreRange(s32,s32);
 
-void **buffer=lbl_8044AE10;
+void **buffer=SysNowLoadingTplData;
 s32 *entry=((s32 *)SysNowLoadingTplTable);
 s32 i;
 for(i=0;i<7;i++,buffer++,entry+=3) {
@@ -147,7 +147,7 @@ if(((u32)arg0->f28)<7) arg0->f0=0;
 else {
 arg0->f28=0;
 arg0->f0=5;
-SysNowLoadingBindTpl();
+SysNowLoading_Start();
 return;
 }
 break;
@@ -224,7 +224,7 @@ void SysNowLoading_Calc(SysNowLoading *);
 }
 
 void SysNowLoading_Draw(SysNowLoading *arg0) {
-M2C_UNK SysStrap_LoadTexture(M2C_UNK *,s32,M2C_UNK);
+M2C_UNK SysStrap_InitTexObj(M2C_UNK *,s32,M2C_UNK);
 M2C_UNK SysStrap_SetupGX();
 M2C_UNK GXLoadTexObj(M2C_UNK *,M2C_UNK);
 M2C_UNK GXBegin(M2C_UNK,M2C_UNK,M2C_UNK);
@@ -232,7 +232,7 @@ M2C_UNK GXBegin(M2C_UNK,M2C_UNK,M2C_UNK);
 M2C_UNK tex[8];
 u8 alpha;
 if(((s32)arg0->f24) && arg0->f4>=0) {
-SysStrap_LoadTexture(tex,((s32 *)SysNowLoadingTplTable)[arg0->f28*3+2],0);
+SysStrap_InitTexObj(tex,((s32 *)SysNowLoadingTplTable)[arg0->f28*3+2],0);
 SysStrap_SetupGX();
 GXLoadTexObj(tex,0);
 GXBegin(0x80,0,4);
@@ -279,7 +279,7 @@ alpha=arg0->f2C;
 }
 }
 
-void SysNowLoadingBindTpl(void);
+void SysNowLoading_Start(void);
 
 /* .rodata 803BA760-803BA7B8 */
 const u8 lbl_803BA760[11] = {
@@ -327,4 +327,4 @@ u8 Loading_01_tpl[0x14E0] = {
 #include "assets/Loading_01_tpl.inc"
 };  /* 0x803F5AE0 tpl asset: binary blob */
 
-void *lbl_8044AE10[8] = {0};
+void *SysNowLoadingTplData[8] = {0};

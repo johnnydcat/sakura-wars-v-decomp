@@ -121,7 +121,7 @@ arg3->f0=x;arg3->f4=y;arg3->f8=z;arg3->fC=w;}return 1;
 *(s32*)arg2=0;return 0;
 }
 
-f32 fn_80063374(void *arg0, const f32 *arg1, void *arg2) {
+f32 CollPointCapsuleDistance(void *arg0, const f32 *arg1, void *arg2) {
     typedef struct {
         f32 x;
         f32 y;

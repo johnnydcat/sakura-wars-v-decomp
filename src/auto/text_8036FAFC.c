@@ -258,7 +258,7 @@ void HySprite_SetFrame(S8036FD00 *arg0, f32 farg0) {
     arg0->f6C = farg0;
 }
 
-s32 HySprite_BuildMesh(void *arg0) {
+s32 HySprite_EvalAnim(void *arg0) {
     s32 HySprData_GetEvalWorkSize(void *);
     void *IzMalloc(s32, s32);
     M2C_UNK HyError(s32, s32);
@@ -288,10 +288,10 @@ s32 HySprite_BuildMesh(void *arg0) {
 }
 
 s32 HySprite_GetNode(S8036FD00 *arg0, s32 arg1) {
-    s32 HySprite_BuildMesh(void *);
+    s32 HySprite_EvalAnim(void *);
     if ((s32) arg0->f74 != 0) {
         arg0->f74 = 0;
-        HySprite_BuildMesh(arg0);
+        HySprite_EvalAnim(arg0);
     }
     return arg0->f78->f8 + (arg1 * 0xA0);
 }
@@ -311,7 +311,7 @@ void HySprite_GetNodeCount(s32 arg0) {
 s32 HySprite_Draw(HySprite *arg0,s32 arg1){
 void *HyEnv_AddEntry(s32,s32,s32);
 s32 HyFrameAlloc(s32);
-void HyPrimList_End(s32);
+void fn_80392908(s32);
 M2C_UNK HySprData_DrawAnim(void*,void*,void*,void*,f32,f32);
 M2C_UNK HySprData_DrawEvaluated(void*,void*,void*,f32);
 extern T_lbl_805709A0 *gHyCurrentEnv;
@@ -321,14 +321,14 @@ S8039289C *handle;
 T_fn_8036FED8_obj *obj;
 s32 mode;
 if(arg0->f78&&arg0->f74){
-arg0->f74=0;HySprite_BuildMesh(arg0);}
+arg0->f74=0;HySprite_EvalAnim(arg0);}
 if(!(arg0->f4&0x20000000))return 0;
 handle=(S8039289C *)HyFrameAlloc(0x58);if(!handle)return 0;
 HyPrimList_Init(((s32)handle),3,(mode=0,arg1&&(mode=2),mode));
 if(!(arg0->f78))
 HySprData_DrawAnim(handle,&arg0->f3C,((void *)arg0->f70),&arg0->f5C,arg0->f6C,lbl_80575768);
 else HySprData_DrawEvaluated(handle,&arg0->f3C,((void *)arg0->f78),lbl_80575768);
-HyPrimList_End(((s32)handle));
+fn_80392908(((s32)handle));
 mgr->f124=1;
 handle->f48=mgr->f120;
 handle->f4C=arg0->f58;
@@ -339,13 +339,13 @@ return 1;}
 #pragma global_optimizer reset
 
 void HySprite_AddToPrim(LazyMesh *arg0, void *arg1, f32 farg0) {
-    s32 HySprite_BuildMesh(void *);
+    s32 HySprite_EvalAnim(void *);
     M2C_UNK HySprData_DrawAnim(void *, void *, void *, void *, f32, f32);
     M2C_UNK HySprData_DrawEvaluated(void *, void *, void *, f32);
 
     if (arg0->unk78 != NULL && arg0->unk74 != 0) {
         arg0->unk74 = 0;
-        HySprite_BuildMesh(arg0);
+        HySprite_EvalAnim(arg0);
     }
     if (arg0->unk78 == NULL) {
         HySprData_DrawAnim(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg0->unk6C, farg0);
@@ -355,13 +355,13 @@ void HySprite_AddToPrim(LazyMesh *arg0, void *arg1, f32 farg0) {
 }
 
 void HySprite_AddToPrimEx(LazyMesh *arg0, void *arg1, s32 arg2, f32 farg0) {
-    s32 HySprite_BuildMesh(void *);
+    s32 HySprite_EvalAnim(void *);
     M2C_UNK HySprData_DrawAnimEx(void *, void *, void *, void *, s32, f32, f32);
     M2C_UNK HySprData_DrawEvaluatedEx(void *, void *, void *, s32, f32);
 
     if (arg0->unk78 != NULL && arg0->unk74 != 0) {
         arg0->unk74 = 0;
-        HySprite_BuildMesh(arg0);
+        HySprite_EvalAnim(arg0);
     }
     if (arg0->unk78 == NULL) {
         HySprData_DrawAnimEx(arg1, arg0->unk3C, arg0->unk70, arg0->unk5C, arg2, arg0->unk6C, farg0);
@@ -383,12 +383,12 @@ s32 HyFrameAlloc(s32 arg0);
 const f32 lbl_80575768 = 0.0f;
 const f32 lbl_8057576C = 1.0f;
 
-extern void HyBase_GetSubType();
-extern void HyBase_GetType();
+extern void HyBase_Slot1C();
+extern void HyBase_Slot18();
 extern void HyBase_Release();
 
 void *HySprite_vtbl[8] = {
     0, 0, &HySprite_dtor, &HySprite_Slot0C,
-    &HySprite_Slot10, &HyBase_Release, &HyBase_GetType, &HyBase_GetSubType
+    &HySprite_Slot10, &HyBase_Release, &HyBase_Slot18, &HyBase_Slot1C
 };
 

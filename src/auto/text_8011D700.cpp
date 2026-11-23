@@ -264,7 +264,7 @@ s32 SlgUnit_CreateThinker(void);
 
 void SlgUnitStateAtkNormal_BeginStep(void);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 M2C_UNK SlgUnit_ctor(void *a);
 M2C_UNK IzMtx_CopyTranslate(void *a, void *b, void *c);
@@ -421,7 +421,7 @@ void SlgUnitGeminiStateDamage_Phase1Pre(SlgUnitGeminiStateDamage *arg0) {
     SlgUnitStateDamage_Phase1Pre(arg0);
     switch (((u32)arg0->f58)) {
     case 0:
-        SlgUnit_CheckMdlNumber((s32)arg0->f4C, 3, 0, -1);
+        SlgUnit_SetMdlNumber((s32)arg0->f4C, 3, 0, -1);
         fn_801C02F0((s32)arg0->f4C, 5);
         SlgUnit_ResetMotionFrame((s32)arg0->f4C);
         SlgUnit_DeleteAbk((s32)arg0->f4C,
@@ -436,7 +436,7 @@ void SlgUnitGeminiStateDamage_Phase1Pre(SlgUnitGeminiStateDamage *arg0) {
             flags = obj->fB0 & 0x80000000;
         }
         if (flags != 0 && SlgUnit_IsAbkFinished((s32) obj, obj->f1B4) != 0) {
-            SlgUnit_CheckMdlNumber((s32)arg0->f4C, 2, 0, -1);
+            SlgUnit_SetMdlNumber((s32)arg0->f4C, 2, 0, -1);
             arg0->f4C->fB0 |= 0x20000000;
             fn_801C02F0((s32)arg0->f4C, 0xB);
             arg0->f58++;
@@ -973,7 +973,7 @@ void SlgUnitGeminiStateAtkSpecial_Exit(S_Actor_IsKind_8011D700 *arg0) {
 
 #pragma fp_contract off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
-void SlgUnitGeminiStateAtkSpecial_Hit(SlgUnitGeminiStateAtkSpecial *arg0) {
+void SlgUnitGeminiStateAtkSpecial_Slot80(SlgUnitGeminiStateAtkSpecial *arg0) {
 s32 fn_801C113C(void *);
 M2C_UNK SlgUnitStateAtkSpecial_Slot80(void *);
 M2C_UNK SlgUnitSys_AddDamage(void *,s32,s32,s32,s32,f32,f32,f32);
@@ -1255,7 +1255,7 @@ void SlgUnitRatchet_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 M2C_UNK SlgUnitRatchet_ctor(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 
 /* Two separate 1.7f words at the end of this file's .sdata2 pool, passed by value in a GPR. */
 extern const s32 lbl_8057297C = 0x3FD9999A;
@@ -1290,31 +1290,31 @@ extern void SlgUnit_Phase4Post();
 extern void SlgUnit_OnMessage();
 extern void SlgUnit_BroadcastMessage();
 extern void SlgUnit_Draw();
-extern void fn_801BF250();
-extern void fn_801BFB38();
-extern void fn_801C03C4();
-extern void fn_801B9138();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
-extern void fn_801A7E28();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
+extern void SlgUnit_Slot6C();
+extern void SlgUnit_Slot70();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
+extern void SlgUnit_SlotB4();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
 extern void SlgUnit_EnableCollision();
 extern void SlgUnit_DisableCollision();
-extern void fn_801C0258();
+extern void SlgUnit_SlotD0();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 void *SlgUnitGeminiStateAtkSpecial_vtbl[34] = {
@@ -1326,7 +1326,7 @@ void *SlgUnitGeminiStateAtkSpecial_vtbl[34] = {
     &SlgUnitStateBase_CanChangeState, &SlgUnitStateAtkSpecial_Slot54, &SlgUnitStateAtkSpecial_Slot58, &SlgUnitStateAtkSpecial_Slot5C,
     &SlgUnitStateAtkSpecial_Slot60, &SlgUnitStateAtkSpecial_Slot64, &SlgUnitStateAtkSpecial_Slot68, &SlgUnitStateAtkSpecial_Slot6C,
     &SlgUnitStateAtkSpecial_Slot70, &SlgUnitStateAtkSpecial_Slot74, &SlgUnitGeminiStateAtkSpecial_Slot78, &SlgUnitStateAtkSpecial_Slot7C,
-    &SlgUnitGeminiStateAtkSpecial_Hit, 0
+    &SlgUnitGeminiStateAtkSpecial_Slot80, 0
 };
 void *SlgUnitGeminiStateAtkNormal_vtbl[24] = {
     0, 0, &SlgUnitGeminiStateAtkNormal_dtor, &SlgUnitGeminiStateAtkNormal_Phase1Pre,
@@ -1367,14 +1367,14 @@ void *SlgUnitGemini_vtbl[58] = {
     &IzTask_Slot30, &SlgUnitGemini_Kill, 0, 0,
     &SlgUnitGemini_dtorThunk, &SlgUnit_BroadcastMessageThunk, &SlgUnit_OnMessageThunk, &SlgUnit_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnitGemini_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };
 

@@ -290,9 +290,9 @@ void GnuNand_ExecCheckFile(GnuNand *);
 void GnuNand_ExecSave(GnuNand *);
 void GnuNand_ExecLoad(GnuNand *);
 void GnuNand_ExecDelete(GnuNand *);
-void fn_800B3514(void);
-void fn_800B3518(void);
-void fn_800B351C(void);
+void GnuNand_ExecCommand6(void);
+void GnuNand_ExecCommand7(void);
+void GnuNand_ExecCommand8(void);
 void GnuNand_FinishCommand(GnuNand *, s32);
 static void GnuNand_ExecIdle(GnuNand *arg0);
 static void GnuNand_ExecFinish(GnuNand *arg0);
@@ -318,13 +318,13 @@ void GnuNand_Phase2Pre(GnuNand *arg0) {
         GnuNand_ExecDelete(arg0);
         break;
     case 6:
-        fn_800B3514();
+        GnuNand_ExecCommand6();
         break;
     case 7:
-        fn_800B3518();
+        GnuNand_ExecCommand7();
         break;
     case 8:
-        fn_800B351C();
+        GnuNand_ExecCommand8();
         break;
     }
 }
@@ -339,7 +339,7 @@ void GnuNand_ExecCheckFile(GnuNand *arg0){
 
 void GnuNand_BeginAccess(GnuNand *);
 s32 NANDGetHomeDir(void*);
-s32 GnuNand_PrintError(GnuNand *,s32);
+s32 GnuNand_HandleResult(GnuNand *,s32);
 void GnuNand_ClearCheckResult(GnuNand *);
 void GnuNand_FinishCommand(GnuNand *,s32);
 M2C_UNK GnkTagPrintf(s32,void*,...);
@@ -371,7 +371,7 @@ switch(arg0->f3C){
 case 0:
 GnuNand_BeginAccess(arg0);
 arg0->f1E4=0;
-if(GnuNand_PrintError(arg0,NANDGetHomeDir(gGnuNandPath)))goto error;
+if(GnuNand_HandleResult(arg0,NANDGetHomeDir(gGnuNandPath)))goto error;
 case 10:
 arg0->f3C=10;
 {res1=-128;
@@ -379,12 +379,12 @@ pa[0]=0;pa[1]=0;pa[2]=0;pa[3]=0;pa[4]=0;pa[5]=0;pa[6]=0;pa[7]=0;pa[8]=0;pa[9]=0;
 gGnuNandResult=res1;
 gGnuNandDone=0;
 sprintf((s32)pa,(void*)lbl_803B91E0.s19,gGnuNandPath,lbl_803B91E0.s1F);
-if(GnuNand_PrintError(arg0,NANDGetStatusAsync(pa,arg0->f1F8,GnuNand_GetStatusCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDGetStatusAsync(pa,arg0->f1F8,GnuNand_GetStatusCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 11:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 {switch(gGnuNandResult){case -6:goto state20;case 0:goto state20;case -12:goto state40;default:goto out;}}
 case 20:
 state20:
@@ -394,28 +394,28 @@ pb[0]=0;pb[1]=0;pb[2]=0;pb[3]=0;pb[4]=0;pb[5]=0;pb[6]=0;pb[7]=0;pb[8]=0;pb[9]=0;
 gGnuNandResult=res2;
 gGnuNandDone=0;
 sprintf((s32)pb,(void*)lbl_803B91E0.s19,gGnuNandPath,lbl_803B91E0.s1F);
-if(GnuNand_PrintError(arg0,NANDOpenAsync(pb,arg0->f40,1,GnuNand_OpenCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDOpenAsync(pb,arg0->f40,1,GnuNand_OpenCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 21:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 arg0->f3C++;
 case 22:
 gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDReadAsync(arg0->f40,(s32)gGnuNandBanner,(arg0->f34)->f18_w.f1C,GnuNand_ReadCallback,arg0->fD0)))goto close;
+if(GnuNand_HandleResult(arg0,NANDReadAsync(arg0->f40,(s32)gGnuNandBanner,(arg0->f34)->f18_w.f1C,GnuNand_ReadCallback,arg0->fD0)))goto close;
 arg0->f3C++;
 case 23:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult))goto close;
+if(GnuNand_HandleResult(arg0,gGnuNandResult))goto close;
 arg0->f3C++;
 case 24:
 gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 case 25:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 if((s64)gGnuNandTransferred==(arg0->f34)->f18)goto state40;
 case 30:
 arg0->f3C=30;
@@ -424,12 +424,12 @@ pc[0]=0;pc[1]=0;pc[2]=0;pc[3]=0;pc[4]=0;pc[5]=0;pc[6]=0;pc[7]=0;pc[8]=0;pc[9]=0;
 gGnuNandResult=res3;
 gGnuNandDone=0;
 sprintf((s32)pc,(void*)lbl_803B91E0.s19,gGnuNandPath,((s32)arg0->f34->f10));
-if(GnuNand_PrintError(arg0,NANDDeleteAsync(pc,GnuNand_DeleteCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDDeleteAsync(pc,GnuNand_DeleteCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 31:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 arg0->f1EC=0;
 goto state50;
 case 40:
@@ -440,12 +440,12 @@ pd[0]=0;pd[1]=0;pd[2]=0;pd[3]=0;pd[4]=0;pd[5]=0;pd[6]=0;pd[7]=0;pd[8]=0;pd[9]=0;
 gGnuNandResult=res4;
 gGnuNandDone=0;
 sprintf((s32)pd,(void*)lbl_803B91E0.s19,gGnuNandPath,((s32)arg0->f34->f10));
-if(GnuNand_PrintError(arg0,NANDGetStatusAsync(pd,arg0->f1F8,GnuNand_GetStatusCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDGetStatusAsync(pd,arg0->f1F8,GnuNand_GetStatusCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 41:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 {switch(gGnuNandResult){case -6:goto flag6;case 0:goto flag0;case -12:goto state60;default:goto state200;}}
 flag0:
 arg0->f1EC=1;
@@ -463,12 +463,12 @@ pe[0]=0;pe[1]=0;pe[2]=0;pe[3]=0;pe[4]=0;pe[5]=0;pe[6]=0;pe[7]=0;pe[8]=0;pe[9]=0;
 gGnuNandResult=res5;
 gGnuNandDone=0;
 sprintf((s32)pe,(void*)lbl_803B91E0.s19,gGnuNandPath,((s32)arg0->f34->f10));
-if(GnuNand_PrintError(arg0,NANDDeleteAsync(pe,GnuNand_DeleteCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDDeleteAsync(pe,GnuNand_DeleteCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 51:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 case 60:
 state60:
 arg0->f3C=60;
@@ -482,7 +482,7 @@ lo+=(((u32)base->f14)*0x1200+0xA09F)>>14;
 gGnuNandResult=res6;gGnuNandDone=clear;
 arg0->fCC=-1;
 fail=0;
-if(GnuNand_PrintError(arg0,NANDCheckAsync((s32)lo,type,&arg0->fCC,GnuNand_CheckCallback,arg0->fD0))){
+if(GnuNand_HandleResult(arg0,NANDCheckAsync((s32)lo,type,&arg0->fCC,GnuNand_CheckCallback,arg0->fD0))){
 arg0->f1E8=fail;
 goto error;
 }
@@ -490,7 +490,7 @@ arg0->f3C++;
 }
 case 61:
 if(gGnuNandDone!=1)break;
-if(GnuNand_PrintError(arg0,gGnuNandResult)){
+if(GnuNand_HandleResult(arg0,gGnuNandResult)){
 arg0->f1E8=0;
 goto error;
 }
@@ -521,15 +521,15 @@ close:
 arg0->f3C=300;
 gGnuNandTransferred=gGnuNandResult;
 gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto doneError;
+if(GnuNand_HandleResult(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto doneError;
 arg0->f3C++;
 case 301:
 if(gGnuNandDone!=1)break;
-GnuNand_PrintError(arg0,gGnuNandResult);
+GnuNand_HandleResult(arg0,gGnuNandResult);
 case 302:
 doneError:
 arg0->f3C=302;
-GnuNand_PrintError(arg0,gGnuNandTransferred);
+GnuNand_HandleResult(arg0,gGnuNandTransferred);
 GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s134);
 GnuNand_ClearCheckResult(arg0);
 GnuNand_FinishCommand(arg0,0);
@@ -543,7 +543,7 @@ out:
 #pragma opt_propagation off /* hack: needed for the target's code (pmin-verified); no natural form found */
 
 void GnuNand_ExecSave(GnuNand *arg0){
-void GnuNand_BeginAccess(GnuNand *);s32 NANDGetHomeDir(void*);s32 GnuNand_PrintError(GnuNand *,s32);void GnuNand_ClearCheckResult(GnuNand *);void GnuNand_FinishCommand(GnuNand *,s32);M2C_UNK GnkTagPrintf(s32,void*,...);
+void GnuNand_BeginAccess(GnuNand *);s32 NANDGetHomeDir(void*);s32 GnuNand_HandleResult(GnuNand *,s32);void GnuNand_ClearCheckResult(GnuNand *);void GnuNand_FinishCommand(GnuNand *,s32);M2C_UNK GnkTagPrintf(s32,void*,...);
 void GnuNand_CreateCallback(s32);void GnuNand_OpenCallback(s32);void GnuNand_WriteCloseCallback(s32);void GnuNand_MoveCallback(s32);
 void GnuNand_MakeBanner(GnuNandBanner *,GnuNand_f34 *,void**);
 s32 NANDCreateAsync(void*,s32,s32,void*,void*);
@@ -559,17 +559,17 @@ switch(arg0->f3C){
 case 0:
 GnuNand_BeginAccess(arg0);
 if(!arg0->f1E8){GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s158);goto error;}
-if(GnuNand_PrintError(arg0,NANDGetHomeDir(gGnuNandPath)))goto error;
+if(GnuNand_HandleResult(arg0,NANDGetHomeDir(gGnuNandPath)))goto error;
 case 20: arg0->f3C=20;
 {s32 path[16];s32 result=-128;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 gGnuNandResult=result;
 gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s191,(arg0->f34)->f10);
-if(GnuNand_PrintError(arg0,NANDCreateAsync(path,0x30,0,GnuNand_CreateCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDCreateAsync(path,0x30,0,GnuNand_CreateCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
-case 21: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 21: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 if(gGnuNandResult==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 30: arg0->f3C=30;
 {s32 path[16];s32 result=-128;
@@ -577,32 +577,32 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 gGnuNandResult=result;
 gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s191,(arg0->f34)->f10);
-if(GnuNand_PrintError(arg0,NANDOpenAsync(path,arg0->f40,2,GnuNand_OpenCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDOpenAsync(path,arg0->f40,2,GnuNand_OpenCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
-case 31: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 31: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 case 40: arg0->f3C=40;
 gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDWriteAsync(arg0->f40,((void *)arg0->f1B8),arg0->f1E0,GnuNand_WriteCloseCallback,arg0->fD0)))goto closeError;
+if(GnuNand_HandleResult(arg0,NANDWriteAsync(arg0->f40,((void *)arg0->f1B8),arg0->f1E0,GnuNand_WriteCloseCallback,arg0->fD0)))goto closeError;
 arg0->f3C++;
 
-case 41: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto closeError;
+case 41: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto closeError;
 case 50: arg0->f3C=50;
 gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 
-case 51: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 51: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 case 60: arg0->f3C=60;
 {s32 path[16];s32 result=-128;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 gGnuNandResult=result;
 gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s191,(arg0->f34)->f10);
-if(GnuNand_PrintError(arg0,NANDMoveAsync(path,gGnuNandPath,GnuNand_MoveCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDMoveAsync(path,gGnuNandPath,GnuNand_MoveCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
-case 61: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 61: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 if(gGnuNandResult==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 120: arg0->f3C=120;
 if(arg0->f1EC)goto success;
@@ -611,10 +611,10 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 gGnuNandResult=result;
 gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s191,lbl_803B91E0.s1F);
-if(GnuNand_PrintError(arg0,NANDCreateAsync(path,0x30,0,GnuNand_CreateCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDCreateAsync(path,0x30,0,GnuNand_CreateCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
-case 121: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 121: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 if(gGnuNandResult==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 130: arg0->f3C=130;
 {s32 path[16];s32 result=-128;
@@ -622,33 +622,33 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 gGnuNandResult=result;
 gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s191,lbl_803B91E0.s1F);
-if(GnuNand_PrintError(arg0,NANDOpenAsync(path,arg0->f40,2,GnuNand_OpenCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDOpenAsync(path,arg0->f40,2,GnuNand_OpenCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
-case 131: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 131: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 case 140: arg0->f3C=140;
 gGnuNandResult=-128;gGnuNandDone=0;
 GnuNand_MakeBanner((GnuNandBanner *)gGnuNandBanner,arg0->f34,(void**)(arg0->f194));
-if(GnuNand_PrintError(arg0,NANDWriteAsync(arg0->f40,gGnuNandBanner,(arg0->f34)->f18_w.f1C,GnuNand_WriteCloseCallback,arg0->fD0)))goto closeError;
+if(GnuNand_HandleResult(arg0,NANDWriteAsync(arg0->f40,gGnuNandBanner,(arg0->f34)->f18_w.f1C,GnuNand_WriteCloseCallback,arg0->fD0)))goto closeError;
 arg0->f3C++;
 
-case 141: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto closeError;
+case 141: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto closeError;
 case 150: arg0->f3C=150;
 gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 
-case 151: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 151: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 case 160: arg0->f3C=160;
 {s32 path[16];s32 result=-128;
 path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 gGnuNandResult=result;
 gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s191,lbl_803B91E0.s1F);
-if(GnuNand_PrintError(arg0,NANDMoveAsync(path,gGnuNandPath,GnuNand_MoveCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDMoveAsync(path,gGnuNandPath,GnuNand_MoveCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
-case 161: if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+case 161: if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 if(gGnuNandResult==-12)goto error; /* goto ladder: a switch compiles to a different compare sequence */
 case 200:success:
 arg0->f3C=200;arg0->f1E8=1;arg0->f1EC=1;arg0->f1F0=0;GnuNand_FinishCommand(arg0,1);break;
@@ -656,19 +656,19 @@ case 100:error:
 arg0->f3C=100;GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s199);GnuNand_ClearCheckResult(arg0);GnuNand_FinishCommand(arg0,0);break;
 case 300:closeError:
 arg0->f3C=300;gGnuNandTransferred=gGnuNandResult;gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto doneError;
+if(GnuNand_HandleResult(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto doneError;
 arg0->f3C++;
 case 301:
-if(gGnuNandDone!=1)break;GnuNand_PrintError(arg0,gGnuNandResult);
+if(gGnuNandDone!=1)break;GnuNand_HandleResult(arg0,gGnuNandResult);
 case 302:doneError:
-arg0->f3C=302;GnuNand_PrintError(arg0,gGnuNandTransferred);GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s1AE);
+arg0->f3C=302;GnuNand_HandleResult(arg0,gGnuNandTransferred);GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s1AE);
 if(((u32)arg0->f1F0)!=1){arg0->f1EC=0;arg0->f1E8=0;arg0->f1E4=1;}
 GnuNand_FinishCommand(arg0,0);break;
 }}
 #pragma opt_propagation reset
 
 void GnuNand_ExecLoad(GnuNand *arg0){
-void GnuNand_BeginAccess(GnuNand *);s32 NANDGetHomeDir(void*);s32 GnuNand_PrintError(GnuNand *,s32);void GnuNand_ClearCheckResult(GnuNand *);void GnuNand_FinishCommand(GnuNand *,s32);M2C_UNK GnkTagPrintf(s32,void*,...);
+void GnuNand_BeginAccess(GnuNand *);s32 NANDGetHomeDir(void*);s32 GnuNand_HandleResult(GnuNand *,s32);void GnuNand_ClearCheckResult(GnuNand *);void GnuNand_FinishCommand(GnuNand *,s32);M2C_UNK GnkTagPrintf(s32,void*,...);
 void GnuNand_OpenCallback(s32);void GnuNand_WriteCloseCallback(s32);void GnuNand_ReadCallback(s32);
 s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 NANDReadAsync(void*,s32,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
@@ -680,43 +680,43 @@ switch(arg0->f3C){
 case 0:
 GnuNand_BeginAccess(arg0);
 if(arg0->f1EC==0){GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s1D1);goto error;}
-if(GnuNand_PrintError(arg0,NANDGetHomeDir(gGnuNandPath)))goto error;
+if(GnuNand_HandleResult(arg0,NANDGetHomeDir(gGnuNandPath)))goto error;
 case 20:
 arg0->f3C=20;
 {
 s32 path[16]={0};
 gGnuNandResult=-128;gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s19,gGnuNandPath,(arg0->f34)->f10);
-if(GnuNand_PrintError(arg0,NANDOpenAsync(path,arg0->f40,1,GnuNand_OpenCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDOpenAsync(path,arg0->f40,1,GnuNand_OpenCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 }
 case 21:
-if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 case 30:
 arg0->f3C=30;
 gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDReadAsync(arg0->f40,arg0->f1B8,arg0->f1E0,GnuNand_ReadCallback,arg0->fD0)))goto closeError;
+if(GnuNand_HandleResult(arg0,NANDReadAsync(arg0->f40,arg0->f1B8,arg0->f1E0,GnuNand_ReadCallback,arg0->fD0)))goto closeError;
 arg0->f3C++;
 case 31:
-if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto closeError;
+if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto closeError;
 if(gGnuNandTransferred!=arg0->f1E0){gGnuNandResult=-15;goto closeError;}
 case 40:
 arg0->f3C=40;gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
+if(GnuNand_HandleResult(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto error;
 arg0->f3C++;
 case 41:
-if(gGnuNandDone!=1)break;if(GnuNand_PrintError(arg0,gGnuNandResult))goto error;
+if(gGnuNandDone!=1)break;if(GnuNand_HandleResult(arg0,gGnuNandResult))goto error;
 GnuNand_FinishCommand(arg0,1);break;
 case 100:error:
 arg0->f3C=100;GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s199);GnuNand_ClearCheckResult(arg0);GnuNand_FinishCommand(arg0,0);break;
 case 300:closeError:
 arg0->f3C=300;gGnuNandTransferred=gGnuNandResult;gGnuNandResult=-128;gGnuNandDone=0;
-if(GnuNand_PrintError(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto doneError;
+if(GnuNand_HandleResult(arg0,NANDCloseAsync(arg0->f40,GnuNand_WriteCloseCallback,arg0->fD0)))goto doneError;
 arg0->f3C++;
 case 301:
-if(gGnuNandDone!=1)break;GnuNand_PrintError(arg0,gGnuNandResult);
+if(gGnuNandDone!=1)break;GnuNand_HandleResult(arg0,gGnuNandResult);
 case 302:doneError:
-arg0->f3C=302;GnuNand_PrintError(arg0,gGnuNandTransferred);GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s1AE);
+arg0->f3C=302;GnuNand_HandleResult(arg0,gGnuNandTransferred);GnkTagPrintf((s32)arg0,(void*)lbl_803B91E0.s1AE);
 if(((u32)arg0->f1F0)!=1){arg0->f1EC=0;arg0->f1E8=0;arg0->f1E4=1;}
 GnuNand_FinishCommand(arg0,0);break;
 }
@@ -727,7 +727,7 @@ void GnuNand_BeginAccess(GnuNand *);
 s32 NANDGetHomeDir(void*);
 s32 NANDDeleteAsync(void*,void (*)(s32),void*);
 void GnuNand_DeleteCallback(s32);
-s32 GnuNand_PrintError(GnuNand *,s32);
+s32 GnuNand_HandleResult(GnuNand *,s32);
 void GnuNand_ClearCheckResult(GnuNand *);
 void GnuNand_FinishCommand(GnuNand *,s32);
 M2C_UNK GnkTagPrintf(s32,void*,...);
@@ -739,31 +739,31 @@ extern s32 gGnuNandDone;
 switch(arg0->f3C) {
 case 0:
 GnuNand_BeginAccess(arg0);
-if(GnuNand_PrintError(arg0,NANDGetHomeDir(gGnuNandPath))) goto error;
+if(GnuNand_HandleResult(arg0,NANDGetHomeDir(gGnuNandPath))) goto error;
 case 20:
 arg0->f3C=20;
 {
 char path[64]={0};
 gGnuNandResult=-128; gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s19,gGnuNandPath,lbl_803B91E0.s1F);
-if(GnuNand_PrintError(arg0,NANDDeleteAsync(path,GnuNand_DeleteCallback,arg0->fD0))) goto error;
+if(GnuNand_HandleResult(arg0,NANDDeleteAsync(path,GnuNand_DeleteCallback,arg0->fD0))) goto error;
 arg0->f3C++;
 }
 case 21:
 if(gGnuNandDone!=1) break;
-if(GnuNand_PrintError(arg0,gGnuNandResult)) goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult)) goto error;
 case 30:
 arg0->f3C=30;
 {
 char path[64]={0};
 gGnuNandResult=-128; gGnuNandDone=0;
 sprintf((s32)path,(void*)lbl_803B91E0.s19,gGnuNandPath,(arg0->f34)->f10);
-if(GnuNand_PrintError(arg0,NANDDeleteAsync(path,GnuNand_DeleteCallback,arg0->fD0))) goto error;
+if(GnuNand_HandleResult(arg0,NANDDeleteAsync(path,GnuNand_DeleteCallback,arg0->fD0))) goto error;
 arg0->f3C++;
 }
 case 31:
 if(gGnuNandDone!=1) break;
-if(GnuNand_PrintError(arg0,gGnuNandResult)) goto error;
+if(GnuNand_HandleResult(arg0,gGnuNandResult)) goto error;
 arg0->f1EC=0;
 arg0->f1F0=0;
 GnuNand_FinishCommand(arg0,1);
@@ -778,15 +778,15 @@ break;
 }
 }
 
-void fn_800B3514(void) {
+void GnuNand_ExecCommand6(void) {
 
 }
 
-void fn_800B3518(void) {
+void GnuNand_ExecCommand7(void) {
 
 }
 
-void fn_800B351C(void) {
+void GnuNand_ExecCommand8(void) {
 
 }
 
@@ -942,8 +942,8 @@ void GnuNand_MoveCallback(s32 arg0) {
     gGnuNandDone = 1;
 }
 
-s32 GnuNand_PrintError(GnuNand *arg0, s32 arg1);
-s32 GnuNand_PrintError(GnuNand *arg0, s32 arg1) {
+s32 GnuNand_HandleResult(GnuNand *arg0, s32 arg1);
+s32 GnuNand_HandleResult(GnuNand *arg0, s32 arg1) {
 
 M2C_UNK GnkTagPrintf(s32,void *,...);
 

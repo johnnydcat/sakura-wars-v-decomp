@@ -109,7 +109,7 @@ void GnuMemCopyTask_Run(GnuMemCopyTask *arg0) {
     arg0->f4 = (s32) ((((s32)arg0->f4) & 0x7FFFFFFF) | 0x08000000);
 }
 
-void fn_800B39D0(f32 *arg0, s32 arg1) {
+void GnuGetScreenProjMtx44(f32 *arg0, s32 arg1) {
     extern const f32 lbl_80571DB8;
     extern const f32 lbl_80571DBC;
     extern const f32 lbl_80571DC0;
@@ -149,7 +149,7 @@ void fn_800B39D0(f32 *arg0, s32 arg1) {
     arg0[15] = lbl_80571DB8;
 }
 
-void fn_800B3ACC(f32 *m, s32 arg1) {
+void GnuGetScreenProjInvMtx44(f32 *m, s32 arg1) {
     extern const f32 lbl_80571DB8;
     extern const f32 lbl_80571DBC;
     extern const f32 lbl_80571DC0;
@@ -239,8 +239,8 @@ GnuMtxToMtx44((S800B3BD8 *)sp140,(T_fn_800B3CA0_arg3 *)sp10);
 GnuMtxToMtx44((S800B3BD8 *)spC0,arg4);
 GnuMtxToMtx44((S800B3BD8 *)sp80,arg3);
 C_MTX44Inverse(sp140,sp180);
-fn_800B39D0(sp200,arg1);
-fn_800B3ACC(sp1C0,arg1);
+GnuGetScreenProjMtx44(sp200,arg1);
+GnuGetScreenProjInvMtx44(sp1C0,arg1);
 HyScreen_GetViewportSize(arg1,&spC,&sp8);
 MTX44Identity__Q24nw4r4mathFPQ34nw4r4math5MTX44(sp100);
 IzMtx44Concat(sp100,sp180);

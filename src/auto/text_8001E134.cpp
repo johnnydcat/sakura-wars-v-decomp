@@ -1262,7 +1262,7 @@ void AbkObject_DeleteModel(AbkObject *arg0) {
 }
 
 void AbkObject_DrawModel(AbkObject *arg0) {
-    u8 HyEnv_GetVolumeMode(void *, u16);
+    u8 HyEnv_GetVolumeFlags(void *, u16);
     void HyObject_Draw(void *);
     void HyObject_DrawFx(void *);
     void HyObject_DrawVolumeModel(void *);
@@ -1276,7 +1276,7 @@ void AbkObject_DrawModel(AbkObject *arg0) {
         if (arg0->f94->f6C == 0) {
             HyObject_Draw(arg0->f58);
         } else {
-            mode = HyEnv_GetVolumeMode(gHyCurrentEnv, gHyCurrentEnv->f120->f42);
+            mode = HyEnv_GetVolumeFlags(gHyCurrentEnv, gHyCurrentEnv->f120->f42);
             state = arg0->f94->f6C;
             if (state == 1 && (u32)(mode - 1) <= 1) HyObject_DrawFx(arg0->f58);
             else if (state == 2 && mode == 2) HyObject_DrawVolumeModel(arg0->f58);

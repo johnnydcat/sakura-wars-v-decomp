@@ -608,7 +608,7 @@ s32 fn_803740B8(ChainObj *arg0) {
 }
 #pragma pop
 
-s32 HyTexUnit_MakeNonResident(ChainObj *arg0) {
+s32 HyTexUnit_ClearFlag80(ChainObj *arg0) {
     if (!(arg0->flags & 0x80)) {
         return 1;
     }
@@ -628,7 +628,7 @@ s32 HyTexUnit_SetMemoryRef(HyTexUnit *arg0, s32 arg1, s32 arg2) {
     if (((u32)arg0->f40 & 0xFF000000) != 0xF4000000) {
         return 0;
     }
-    HyTexUnit_MakeNonResident((ChainObj *)arg0);
+    HyTexUnit_ClearFlag80((ChainObj *)arg0);
     p = (s32 *)arg0->f48_buf[arg0->f44];
     if (p == NULL) {
 error:
@@ -659,7 +659,7 @@ s32 HyTexUnit_Reload(HyTexUnit *arg0,void *arg1,void *arg2) {
  if(!(u32)arg0->f40 || !arg0->f48_buf[(u32)arg0->f44]) {HyError(3,0x2B);return 0;}
  if(arg1 && (arg0->f4&0x8000)) {HyError(3,0x1F);return 0;}
  if(arg2 && (arg0->f4&0x4000)) {HyError(3,0x1F);return 0;}
- if(((u32)arg0->f40&0xF0000)!=0x10000) HyTexUnit_MakeNonResident((ChainObj*)arg0);
+ if(((u32)arg0->f40&0xF0000)!=0x10000) HyTexUnit_ClearFlag80((ChainObj*)arg0);
  sizeA=(arg0->fDC*arg0->fE0)/8;
  sizeB=arg0->fDE*IzTexInfo_GetWidth(arg0->f68_o);
  height=IzTexInfo_GetHeight(arg0->f68_o);
@@ -698,7 +698,7 @@ s32 HyTexUnit_LockBuffer(HyTexUnit *arg0) {
         goto err;
     }
     if (((u32)arg0->f40 & 0xF0000) != 0x10000) {
-        HyTexUnit_MakeNonResident((ChainObj *) arg0);
+        HyTexUnit_ClearFlag80((ChainObj *) arg0);
     }
     arg0->f4 |= 0x8000;
     p = arg0->f48_buf[arg0->f44];

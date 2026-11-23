@@ -473,7 +473,7 @@ void AbkAction100_DrawUpdate(AbkAction100 *arg0) {
     s32 HyEnv_GetMatrix(void *);
     s32 HyEnv_SetMatrix(void *,void *);
     s32 HyEnv_CommitAttr(void *);
-    s32 HyDrawParticles(s32);
+    s32 HyDrawPrimType13(s32);
     s32 IzMtx_Concat(s32,s32,void *);
     extern s32 gHyCurrentEnv;
     u32 count,raw;
@@ -507,12 +507,12 @@ void AbkAction100_DrawUpdate(AbkAction100 *arg0) {
             output=(u8 *)arg0->f3C+offset1;
             matrix=(u8 *)arg0->f20->f30;
             IzMtx_Concat(HyEnv_GetMatrix((void *)gHyCurrentEnv),(s32)matrix,output);
-            HyDrawParticles(arg0->f30);
+            HyDrawPrimType13(arg0->f30);
         }
     } else {
         for(i=0,offset2=0;i<count;offset2+=0x30,i++) {
             HyEnv_SetMatrix((void *)gHyCurrentEnv,(u8 *)arg0->f3C+offset2);
-            HyDrawParticles(arg0->f30);
+            HyDrawPrimType13(arg0->f30);
         }
     }
     HyEnv_PopMatrix((void *)gHyCurrentEnv);

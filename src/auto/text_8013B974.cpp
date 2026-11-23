@@ -43,7 +43,7 @@ typedef struct SlgThinkTrain1 {
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* T8013C420_p: object behind SlgThinkTrain1_Execute:p (inferred from its accesses, s51) */
+/* T8013C420_p: object behind SlgThinkTrain1_Phase2:p (inferred from its accesses, s51) */
 typedef struct T8013C420_p {
     void *f0;
     s32 f4;
@@ -235,7 +235,7 @@ f32 GnuValue_GetFloat(s32);
 
 M2C_UNK IzMtx_Concat(void *a, void *b, void *c);
 
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 
 #pragma push
 
@@ -740,7 +740,7 @@ typedef struct Obj8040071C_8013B974_2 {
     u8 p0[0x3C];
     void*volatile f3C;
 } Obj8040071C_8013B974_2;
-void SlgThinkTrain1_Execute(SlgThinkTrain1 *arg0) {
+void SlgThinkTrain1_Phase2(SlgThinkTrain1 *arg0) {
     Obj8040071C_8013B974_2 *arg0_s = (Obj8040071C_8013B974_2 *)arg0;
 u32 SlgUnit_RemapResId(void*,s32);
 void *SlgUnitSys_GenerateUnit(s32,s32,s32,s32,void*,void*,s32);
@@ -748,7 +748,7 @@ M2C_UNK SlgUnit_SetMotion(void*,s32);
 M2C_UNK SlgUnitAbk_AttachToUnit(void*,s32,s32);
 void *SlgUnit_CreateAbkFromDesc(void*,s32,s32,s32);
 M2C_UNK SlgUnit_UpdateTransform(void*);
-M2C_UNK SlgUnit_SaveTurnStartPos(s32);
+M2C_UNK SlgUnit_SavePosition(s32);
 void *HyObject_GetNodeMatrixPtr(s32,s32);
 f32 IzItoF(s32);
 M2C_UNK IzMtx_Concat(void*,void*,void*);
@@ -915,7 +915,7 @@ p->fC4=g2;
 p->fC8=g3;
 p->fA4|=0x02000000;
 p->fB0|=0x40;
-SlgUnit_SaveTurnStartPos((s32)arg0->f3C);
+SlgUnit_SavePosition((s32)arg0->f3C);
 }
 arg0->f4|=0x08000000;
 break;
@@ -1052,31 +1052,31 @@ extern void SlgUnit_Phase4Post();
 
 extern void SlgUnit_BroadcastMessage();
 extern void SlgUnit_Draw();
-extern void fn_801BF250();
-extern void fn_801BFB38();
-extern void fn_801C03C4();
-extern void fn_801B9138();
-extern void fn_801A789C();
-extern void fn_801A78F0();
-extern void fn_801A7A0C();
-extern void fn_801A7B10();
-extern void fn_801A7C78();
-extern void fn_801A8000();
-extern void fn_801A80F4();
-extern void fn_801A82DC();
-extern void fn_801A8368();
-extern void fn_801A8578();
-extern void fn_801A86D4();
-extern void fn_801A8AB8();
-extern void fn_801A8D50();
-extern void fn_801A8DE0();
-extern void fn_801A8EBC();
-extern void fn_801A7E28();
+extern void SlgUnit_Slot60();
+extern void SlgUnit_Slot64();
+extern void SlgUnit_Slot6C();
+extern void SlgUnit_Slot70();
+extern void SlgUnit_Slot74();
+extern void SlgUnit_Slot78();
+extern void SlgUnit_Slot7C();
+extern void SlgUnit_Slot80();
+extern void SlgUnit_Slot84();
+extern void SlgUnit_Slot88();
+extern void SlgUnit_Slot8C();
+extern void SlgUnit_Slot90();
+extern void SlgUnit_Slot94();
+extern void SlgUnit_Slot98();
+extern void SlgUnit_Slot9C();
+extern void SlgUnit_SlotA0();
+extern void SlgUnit_SlotA4();
+extern void SlgUnit_SlotA8();
+extern void SlgUnit_SlotAC();
+extern void SlgUnit_SlotB4();
 extern void SlgUnit_PlaySe();
 extern void SlgUnit_StopSe();
 extern void SlgUnit_EnableCollision();
 extern void SlgUnit_DisableCollision();
-extern void fn_801C0258();
+extern void SlgUnit_SlotD0();
 extern void SlgUnit_SaveState();
 extern void SlgUnit_LoadState();
 void *SlgUnitTrain1Thinker_vtbl[23] = {
@@ -1090,7 +1090,7 @@ void *SlgUnitTrain1Thinker_vtbl[23] = {
 void *SlgThinkTrain1_vtbl[11] = {
     0, 0, &SlgThinkTrain1_dtor, 0,
     0, &SlgThinkTrain1_dtorThunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage,
-    &SlgThinkTrain1_Execute, &SlgThinkBase_Phase3, &SlgThinkBase_Phase4
+    &SlgThinkTrain1_Phase2, &SlgThinkBase_Phase3, &SlgThinkBase_Phase4
 };
 void *SlgUnitTrain1_vtbl[58] = {
     0, 0, &SlgUnitTrain1_dtor, &SlgUnit_Phase1Pre,
@@ -1099,14 +1099,14 @@ void *SlgUnitTrain1_vtbl[58] = {
     &IzTask_Slot30, &SlgUnitTrain1_Kill, 0, 0,
     &SlgUnitTrain1_dtorThunk, &SlgUnit_BroadcastMessageThunk, &SlgUnitTrain1_OnMessageThunk, &SlgUnitTrain1_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnit_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnitTrain1_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar, 0
 };
 

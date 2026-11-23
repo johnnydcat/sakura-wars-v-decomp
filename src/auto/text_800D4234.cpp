@@ -127,7 +127,7 @@ M2C_UNK GnkTagPrintf(s32,void*,...);
 void IzFree(void *,s32);
 
 void *SysMcIcon_ctor(void *, s32);
-void *GnkBatchEncrypt_Create(void *, s32, s32, s32);
+void *GnkBatchEncrypt_ctor(void *, s32, s32, s32);
 s32 SysSaveSetChecksum(void *);
 s32 SysMemCardIsBusy(void);
 s32 SysMemCardIsSuccess(void);
@@ -220,11 +220,11 @@ void IzFile_Open(void *);
 void IzFile_Read(void *, s32, s32, s32);
 s32 IzFile_GetSize(void *);
 
-typedef struct T_SysSaveLoadManager_StateVersion_SysPlayTime_Get {
+typedef struct T_SysSaveLoadManager_StateVersion_fn_800D9CAC {
     u8 pad0[0x4];
     u32 f4;
-} T_SysSaveLoadManager_StateVersion_SysPlayTime_Get;
-T_SysSaveLoadManager_StateVersion_SysPlayTime_Get *SysPlayTime_Get(void);
+} T_SysSaveLoadManager_StateVersion_fn_800D9CAC;
+T_SysSaveLoadManager_StateVersion_fn_800D9CAC *SysPlayTime_Get(void);
 
 void *GnkPadClient_ctor(void*,s32);
 
@@ -345,7 +345,7 @@ void SysAfterEnding_State3(SysAfterEnding *arg0) {
 }
 
 void SysAfterEnding_State1(S800D4AD4 *arg0) {
-    s32 fn_80008B0C(void);
+    s32 SysHasClearData(void);
     void SysCaution_ReqCmdPrint(void *, s32, s32);
     s32 SysCaution_GetResult(void *);
     void SysSaveClearData(void);
@@ -353,7 +353,7 @@ void SysAfterEnding_State1(S800D4AD4 *arg0) {
 
     switch (arg0->f6C) {
     case 0:
-        if (fn_80008B0C() == 0) {
+        if (SysHasClearData() == 0) {
             SysCaution_ReqCmdPrint(arg0->f70, 0, 4);
         } else {
             SysCaution_ReqCmdPrint(arg0->f70, 0, 7);
@@ -370,7 +370,7 @@ void SysAfterEnding_State1(S800D4AD4 *arg0) {
         }
         break;
     case 10:
-        if (fn_80008B0C() == 0) {
+        if (SysHasClearData() == 0) {
             SysCaution_ReqCmdPrint(arg0->f70, 0, 5);
         } else {
             SysCaution_ReqCmdPrint(arg0->f70, 0, 8);
@@ -384,7 +384,7 @@ void SysAfterEnding_State1(S800D4AD4 *arg0) {
         }
         break;
     case 20:
-        if (fn_80008B0C() == 0) {
+        if (SysHasClearData() == 0) {
             SysCaution_ReqCmdPrint(arg0->f70, 0, 6);
         } else {
             SysCaution_ReqCmdPrint(arg0->f70, 0, 9);
@@ -658,8 +658,8 @@ void SysSaveLoadManager_StateVersion(S800D5694 *arg0) {
     M2C_UNK SysMemCard_Create(void *);
     void SysPlayTime_Create(s32);
     void SysSuspendWork_Create(s32);
-    T_SysSaveLoadManager_StateVersion_SysPlayTime_Get *SysPlayTime_Get(void);
-    T_SysSaveLoadManager_StateVersion_SysPlayTime_Get *SysSuspendWork_Get(void);
+    T_SysSaveLoadManager_StateVersion_fn_800D9CAC *SysPlayTime_Get(void);
+    T_SysSaveLoadManager_StateVersion_fn_800D9CAC *SysSuspendWork_Get(void);
 
     switch (arg0->f6C) {
     case 0:
@@ -799,7 +799,7 @@ void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
         p = (Obj803DFE00V *)(GnkNew(0x30));
         if (p != NULL) {
             q = arg0->f98;
-            p = (Obj803DFE00V *)(GnkBatchEncrypt_Create(p, q->f4, (s32)&q->f5, 0x530FB));
+            p = (Obj803DFE00V *)(GnkBatchEncrypt_ctor(p, q->f4, (s32)&q->f5, 0x530FB));
         }
         arg0->f9C = p;
         arg0->f6C++;
@@ -852,7 +852,7 @@ void SysSaveLoadManager_StateMcSave(SysSaveLoadManager *arg0) {
 }
 
 s32 SysMemCardCheckGameFile(void*);
-void *GnkBatchDecrypt_Create(void*,u8,void*,s32);
+void *GnkBatchDecrypt_ctor(void*,u8,void*,s32);
 M2C_UNK SysMemCardRequestLoad(void*,s32);
 
 void SysSaveLoadManager_StateMcLoad(SysSaveLoadManager *arg0) {
@@ -879,7 +879,7 @@ case 200:
 p=arg0->fA0;
 if(p) { delete (DelObj10*)p; arg0->fA0=0; }
 p=(GnkBatchDecrypt *)(GnkNew(0x30));
-if(p) p=(GnkBatchDecrypt *)(GnkBatchDecrypt_Create(p,(arg0->f98)->f4,&arg0->f98->f5,0x530fb));
+if(p) p=(GnkBatchDecrypt *)(GnkBatchDecrypt_ctor(p,(arg0->f98)->f4,&arg0->f98->f5,0x530fb));
 arg0->fA0=p;
 arg0->f6C++;
 break;
@@ -1059,11 +1059,11 @@ u16 *SysSaveLoadManager_GetSuspendData(void) {
 
 void fn_800D6448(void) {
     M2C_UNK SysOptionApply(M2C_UNK);
-    M2C_UNK SysSetSystemDataMagic();
+    M2C_UNK SysSetSystemFlagB0();
     void SysSaveLoadManager_SetSystemFileLoaded(s32);
     void SysClearScrFlags(M2C_UNK);
     SysClearScrFlags(0);
-    SysSetSystemDataMagic();
+    SysSetSystemFlagB0();
     SysOptionApply(1);
     SysSaveLoadManager_SetSystemFileLoaded(0);
 }
@@ -1219,7 +1219,7 @@ void SysClearScrFlags(M2C_UNK arg0);
 
 void SysSuspendWork_Create(s32 arg0);
 
-T_SysSaveLoadManager_StateVersion_SysPlayTime_Get *SysSuspendWork_Get(void);
+T_SysSaveLoadManager_StateVersion_fn_800D9CAC *SysSuspendWork_Get(void);
 
 void SysPlayTime_Create(s32 arg0);
 

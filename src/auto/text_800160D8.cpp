@@ -441,7 +441,7 @@ s32 GnkAssistPermanence_GetSelectedId(GnkAssistPermanence *arg0) {
 
 M2C_UNK HyDbgPrint_Push();
 M2C_UNK HyDbgPrint_SetSize(s32);
-void GnkAssistPermanence_DrawInfo(GnkAssistPermanence *arg0) {
+void GnkAssistPermanence_UpdateMenu(GnkAssistPermanence *arg0) {
 extern void *gGnkPads[4];
 extern const Str803B7400 lbl_803B7400;
 extern s32 lbl_8056EC74;
@@ -542,9 +542,9 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
     s32 GnkIsSequenceLockHeld(void);
     void GnkRequestSequenceEnd(void);
     s32 GnkHbmGetState(void);
-    s32 WdcGetError(void);
+    s32 WdcGetState(void);
     s32 SysNowLoading_GetState(void);
-    s32 HyObjManager_GetObjectCountSystem(void);
+    s32 HyObjManager_GetReleasedCountSystem(void);
     void *IzTask_Find(void *, u32, void *);
     T_fn_80016A00_pad *pad;
     GnkPermanence *found;
@@ -566,7 +566,7 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
     case 0:
         if (obj->f78 != 1) {
             s32 sel;
-            GnkAssistPermanence_DrawInfo(obj);
+            GnkAssistPermanence_UpdateMenu(obj);
             if (pad->f50 & 0x1000000) {
                 sel = GnkAssistPermanence_GetSelectedId(obj);
                 if (sel != -1) {
@@ -598,7 +598,7 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
         if (gGnkReinitRequest != 0) break;
         if (GnkHbmGetState() == 0) break;
         if (SysNowLoading_GetState() < 5) break;
-        if (WdcGetError() == 0) break;
+        if (WdcGetState() == 0) break;
         obj->f48 = 3;
         if (fn_8000D5AC()) {
             GnkLeakChecker_Snapshot(obj->f80);
@@ -717,7 +717,7 @@ void GnkAssistPermanence_Phase2Pre(void *arg0) {
         break;
     case 9:
         if (IzTask_Find(arg0, ((u32)obj->f5C), arg0) != 0) break;
-        if (HyObjManager_GetObjectCountSystem() != 0) break;
+        if (HyObjManager_GetReleasedCountSystem() != 0) break;
         obj->f5C = 0;
         obj->f48 = 10;
         break;
@@ -772,7 +772,7 @@ M2C_UNK GnkTask_ctor2(void *arg0);
 
 s32 GnkHbmGetState(void);
 
-s32 WdcGetError(void);
+s32 WdcGetState(void);
 
 /* .data 0x803DFD60-0x803DFDC8 */
 void *GnkAssistPermanence_vtbl[14] = {

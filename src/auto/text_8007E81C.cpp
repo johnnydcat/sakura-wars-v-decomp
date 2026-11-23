@@ -219,7 +219,7 @@ void MrsRender_SetupScreen(MrsRender *arg0) {
     void HyScreen_SetViewportPos(s32, f32, f32);
     void HyScreen_SetScale(s32, f32, f32);
     void HyScreen_SetViewportSize(s32, f32, f32);
-    void HyScreen_SetViewport(s32, f32, f32, f32, f32);
+    void HyScreen_SetRect(s32, f32, f32, f32, f32);
     extern const f32 lbl_80571924;
     extern const f32 lbl_80571928;
     extern const f32 lbl_8057192C;
@@ -230,7 +230,7 @@ void MrsRender_SetupScreen(MrsRender *arg0) {
     HyScreen_SetViewportPos(arg0->fB0, lbl_80571928, lbl_80571928);
     HyScreen_SetScale(arg0->fB0, arg0->f94 / lbl_8057192C, arg0->f98 / lbl_80571930);
     HyScreen_SetViewportSize(arg0->fB0, arg0->f94 / lbl_8057192C, arg0->f98 / lbl_80571930);
-    HyScreen_SetViewport(arg0->fB0, lbl_80571928, lbl_80571928, lbl_8057192C, lbl_80571934);
+    HyScreen_SetRect(arg0->fB0, lbl_80571928, lbl_80571928, lbl_8057192C, lbl_80571934);
 }
 
 void MrsRender_Stop(MrsRender *arg0) {
@@ -270,8 +270,8 @@ s32 MrsRender_Render(MrsRender *arg0) {
  void GnkEnvPush(void);void GnkEnvPop(void);
  void HyEnv_GetMatrix(void*);void IzMtx_Identity(void);
  void GnuGetScreenRect(void*,s32);void HyEnv_CommitAttr(void*);
- void HyDrawColorPolysEx(void*,s32,s32,s32);
- void *MrsGetUnit(s32);void MrsScene_AddPlane(void*);void GnuParts_DrawRoot(void*);
+ void HyDrawColorStripProjEx(void*,s32,s32,s32);
+ void *MrsGetUnit(s32);void MrsScene_LinkPlanes(void*);void GnuParts_DrawRoot(void*);
  f32 rect[4];
  RenderQuad7ECAC quad;
  T8007EF44_str *node,*context,*drawContext;
@@ -290,9 +290,9 @@ s32 MrsRender_Render(MrsRender *arg0) {
  quad.v[3][0]=rect[2];quad.v[3][1]=rect[3];
  context=gHyCurrentEnv;HyEnv_CommitAttr(context);
  context->f120->f42=0;
- HyDrawColorPolysEx(&quad,4,4,1);
+ HyDrawColorStripProjEx(&quad,4,4,1);
  if(!(arg0->f4&0x2000)){
- node=(T8007EF44_str *)MrsGetUnit(0x105);MrsScene_AddPlane(node);
+ node=(T8007EF44_str *)MrsGetUnit(0x105);MrsScene_LinkPlanes(node);
  node=node->f3D4;
  oldX=node->fBC;oldY=node->fC0;
  node->fBC=arg0->fA4;
@@ -310,7 +310,7 @@ s32 MrsRender_Render(MrsRender *arg0) {
  drawContext->f120->f4C=4;
  drawContext=gHyCurrentEnv;HyEnv_CommitAttr(drawContext);
  drawContext->f120->f42=0xFFFF;
- HyDrawColorPolysEx(&quad,4,4,1);
+ HyDrawColorStripProjEx(&quad,4,4,1);
  drawContext=gHyCurrentEnv;HyEnv_CommitAttr(drawContext);
  drawContext->f120->f4C=3;
  ((RenderObj7ECAC *)arg0->fAC)->render(arg0->fC4,arg0->fC8,1,0,1);

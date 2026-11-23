@@ -15,7 +15,7 @@ typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
     s32 f210;
 struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -42,7 +42,7 @@ M2C_UNK fn_801BFED8(void *, s32);
 M2C_UNK SlgUnitStateBase_Kill();
 M2C_UNK SlgUnitStateBase_Phase4Pre();
 
-void SlgUnit_SaveTurnStartPos(void *);
+void SlgUnit_SavePosition(void *);
 
 
 static inline void Actor_v18(Obj80406E20V *p, s32 arg) { p->m8019A3D0(arg); } 
@@ -89,9 +89,9 @@ void *SlgUnitStateGenerate_ctor(SlgUnitStateGenerate *arg0) {
     obj = gSlgWork->f50;
     val = obj == NULL ? 0 : obj->f210;
     arg0->f4C->fA0 += val;
-    SlgUnit_CheckMdlNumber((s32)arg0->f4C, 0x42, 0, -1);
+    SlgUnit_SetMdlNumber((s32)arg0->f4C, 0x42, 0, -1);
     fn_801BFED8(arg0->f4C, arg0->f4C->f7E);
-    SlgUnit_SaveTurnStartPos(arg0->f4C);
+    SlgUnit_SavePosition(arg0->f4C);
     ((Obj80406E20V *)arg0->f4C)->m8019A3D0(0x50);
     return arg0;
 }

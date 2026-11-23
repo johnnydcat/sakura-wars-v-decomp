@@ -80,7 +80,7 @@ static inline void releaseRef(void **slot) {
     }
 }
 
-s32 AmvControl_TestFlag(void *, s32);
+s32 AmvConductor_TestFlag(void *, s32);
 
 extern void *AmvCTron_vtbl[16];
 
@@ -427,10 +427,10 @@ void AmvCTron_Load(AmvCTron *arg0) {
 }
 void AmvCTron_Unload(AmvCTron *arg0) {
     M2C_UNK MrsGetUnit(M2C_UNK);
-    s32 AmvControl_TestFlag(void *, s32);
+    s32 AmvConductor_TestFlag(void *, s32);
     void AmvCTron_SetLoaded(AmvCTron *, s32);
 
-    if (AmvControl_TestFlag((void *)MrsGetUnit(0x1014), 1) == 0) {
+    if (AmvConductor_TestFlag((void *)MrsGetUnit(0x1014), 1) == 0) {
         AmvCTron_Release(arg0);
         arg0->fB4 = 0;
         arg0->fE8 &= ~1;
@@ -583,11 +583,11 @@ void AmvCTron_SetLoaded(AmvCTron *arg0, s32 arg1) {
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AmvCTron_UpdateMenu(AmvCTron *arg0) {
-s32 fn_80010D10(void);s32 MrsGetUnit(s32);
+s32 GnkGetFrameInterval(void);s32 MrsGetUnit(s32);
 s32 AmvCTron_IsOpen(AmvCTron *);void AmvCTron_SetPartsPosX(AmvCTron *,f32);
 s32 AmvCTron_IsInputEnable(AmvCTron *);void AmvCTron_SetPartsAction(AmvCTron *,s32,s32,s32);
-s32 AmvCTron_CanUseCamera(void);s32 AmvControl_GetAreaID(void*);
-void AmvControl_SetModuleName(void*,void*);M2C_UNK ScrReadFlag(void*,s32,s32);
+s32 AmvCTron_CanUseCamera(void);s32 AmvConductor_GetAreaID(void*);
+void AmvConductor_SetModuleName(void*,void*);M2C_UNK ScrReadFlag(void*,s32,s32);
 
     Variant v;
     f32 temp_f0;
@@ -612,7 +612,7 @@ void AmvControl_SetModuleName(void*,void*);M2C_UNK ScrReadFlag(void*,s32,s32);
 
     if (AmvCTron_IsOpen(arg0) != 0) {
         if (arg0->fF4 < 64.0f) {
-            temp_f2 = (f32)(u32)fn_80010D10();
+            temp_f2 = (f32)(u32)GnkGetFrameInterval();
             temp_f1 = (16.0f * temp_f2) + arg0->fF4;
             arg0->fF4 = temp_f1;
             AmvCTron_SetPartsPosX(arg0, temp_f1);
@@ -625,7 +625,7 @@ void AmvControl_SetModuleName(void*,void*);M2C_UNK ScrReadFlag(void*,s32,s32);
     } else {
         temp_f0 = arg0->fF4;
         if (temp_f0 > -100.0f) {
-            temp_f2_2 = (f32)(u32)fn_80010D10();
+            temp_f2_2 = (f32)(u32)GnkGetFrameInterval();
             temp_f1_2 = -((16.0f * temp_f2_2) - arg0->fF4);
             arg0->fF4 = temp_f1_2;
             AmvCTron_SetPartsPosX(arg0, temp_f1_2);
@@ -695,7 +695,7 @@ state7:
                 if (temp_r3 != 0) {
                     temp_r0_3 = arg0->fB8;
                     if (temp_r0_3 == 2) {
-                        AmvControl_SetModuleName(temp_r3, (void *)("RadioShow"));
+                        AmvConductor_SetModuleName(temp_r3, (void *)("RadioShow"));
                     } else if (temp_r0_3 == 1) {
                         ScrReadFlag(&v, 1, 0xB2);
                         if (v.type == 0) {
@@ -706,11 +706,11 @@ state7:
                             var_r0 = 0;
                         }
                         if (var_r0 == 1) {
-                            AmvControl_SetModuleName(temp_r3, (void *)("CameraFinish"));
-                        } else if ((u32) (AmvControl_GetAreaID(temp_r3) - 4) <= 1U) {
-                            AmvControl_SetModuleName(temp_r3, (void *)("CameraTheater"));
+                            AmvConductor_SetModuleName(temp_r3, (void *)("CameraFinish"));
+                        } else if ((u32) (AmvConductor_GetAreaID(temp_r3) - 4) <= 1U) {
+                            AmvConductor_SetModuleName(temp_r3, (void *)("CameraTheater"));
                         } else {
-                            AmvControl_SetModuleName(temp_r3, (void *)("CameraTron"));
+                            AmvConductor_SetModuleName(temp_r3, (void *)("CameraTron"));
                         }
                         if ((s32)&v.obj != 0) {
                         obj=(T_releaseRef_ref *)v.obj;
@@ -741,23 +741,23 @@ tick:
 
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AmvCTron_UpdateRadio(AmvCTron *arg0) {
-s32 fn_80010D10(void);
+s32 GnkGetFrameInterval(void);
 s32 MrsGetUnit(s32);
-s32 AmvControl_GetAreaID(void*);
+s32 AmvConductor_GetAreaID(void*);
 s32 AmvCTron_IsInputEnable(AmvCTron *);
 void AmvCTron_SetPartsPosX(AmvCTron *,f32);
-void AmvControl_SetModuleName(void*,void*);
+void AmvConductor_SetModuleName(void*,void*);
 M2C_UNK GnkTagErrorf(void *, const char *, ...);
 
 void *p;
 s32 flags;
 f32 x;
 p=(void*)MrsGetUnit(0x1014);
-if(p && AmvControl_GetAreaID(p)==6) AmvCTron_SetOpen(arg0,2);
+if(p && AmvConductor_GetAreaID(p)==6) AmvCTron_SetOpen(arg0,2);
 flags=arg0->fE8;
 if((flags&0x10)&&(flags&4)&&!(flags&0x20)){
 if(arg0->fF4<64.0f){
-x=16.0f*(f32)(u32)fn_80010D10()+arg0->fF4;
+x=16.0f*(f32)(u32)GnkGetFrameInterval()+arg0->fF4;
 arg0->fF4=x;
 AmvCTron_SetPartsPosX(arg0,x);
 if(arg0->fF4>64.0f)AmvCTron_SetPartsPosX(arg0,64.0f);
@@ -765,7 +765,7 @@ return;
 }
 }else{
 if(arg0->fF4>-100.0f){
-x=arg0->fF4-16.0f*(f32)(u32)fn_80010D10();
+x=arg0->fF4-16.0f*(f32)(u32)GnkGetFrameInterval();
 arg0->fF4=x;
 AmvCTron_SetPartsPosX(arg0,x);return;
 }
@@ -777,7 +777,7 @@ if(arg0->f98->f114!=0x15)AmvCTron_SetPartsAction(arg0,0,0x15,1);
 if(arg0->fBC==1){
 AmvCTron_SetPartsPosX(arg0,64.0f);
 p=(void*)MrsGetUnit(0x1014);
-if(p){AmvControl_SetModuleName(p, (void *)("RadioShow"));arg0->fBC=2;}
+if(p){AmvConductor_SetModuleName(p, (void *)("RadioShow"));arg0->fBC=2;}
 else GnkTagErrorf(arg0,"[AMV] Can't Get AmConductor");
 }
 }
@@ -786,7 +786,7 @@ else GnkTagErrorf(arg0,"[AMV] Can't Get AmConductor");
 #pragma push
 #pragma global_optimizer off /* hack: the target is optimizer-off code here; no natural form found */
 void AmvCTron_UpdateInput(AmvCTron *arg0) {
-    s32 MrsGetUnit(s32); s32 SysStartMenu_IsOpen(void); s32 AmvCTron_IsInputEnable(AmvCTron *); s32 AmvControl_IsFreeMove(void*); s32 AmvCTron_CanUseCamera(void);
+    s32 MrsGetUnit(s32); s32 SysStartMenu_IsOpen(void); s32 AmvCTron_IsInputEnable(AmvCTron *); s32 AmvConductor_IsFreeMove(void*); s32 AmvCTron_CanUseCamera(void);
     M2C_UNK SysRequestAdvSE(s32, s32, s32); M2C_UNK GnuSpriteParts_SetAction(void *, s32); M2C_UNK GnuSpriteParts_SetFrame();
     extern void *gGnkPads[];  
     s32 temp_r0;
@@ -810,7 +810,7 @@ void AmvCTron_UpdateInput(AmvCTron *arg0) {
             }
         }
         temp_r29 = (void*)MrsGetUnit(0x1014);
-        if (AmvCTron_IsInputEnable(self)==0 || AmvControl_IsFreeMove(temp_r29)==0) return;
+        if (AmvCTron_IsInputEnable(self)==0 || AmvConductor_IsFreeMove(temp_r29)==0) return;
         {
             if ((s32) self->fB8 == 6) {
                 temp_r4=temp_r31->f54; mask=0x10080; if ((temp_r4 & mask) && (self->fF4 > 63.0f) && ((s32) self->fBC == 0)) {
@@ -947,8 +947,8 @@ void AmvCTron_Release(AmvCTron *arg0) {
 s32 AmvCTron_CanUseCamera(void) {
     s32 MrsGetUnit(s32);
     M2C_UNK ScrReadFlag(void *, s32, s32);
-    s32 AmvControl_CheckMove(void *, s32, s32);
-    u32 AmvControl_CheckPlaceEvent(void *);
+    s32 AmvConductor_CheckMove(void *, s32, s32);
+    u32 AmvConductor_CheckPlaceEvent(void *);
     Variant v;
     void *mgr;
     s32 value;
@@ -966,8 +966,8 @@ s32 AmvCTron_CanUseCamera(void) {
         releaseRef(&v.obj);
         return 0;
     }
-    AmvControl_CheckMove(mgr, 0, 0);
-    if (AmvControl_CheckPlaceEvent(mgr) <= 1U) {
+    AmvConductor_CheckMove(mgr, 0, 0);
+    if (AmvConductor_CheckPlaceEvent(mgr) <= 1U) {
         releaseRef(&v.obj);
         return 1;
     }
@@ -1002,7 +1002,7 @@ void AmvCTron_SetPartsPosX(AmvCTron *arg0, f32 farg0) {
     p->fF0 = (s32) (p->fF0 | 0x80000000);
 }
 
-void AmvCTron_SetPartsPosY(AmvCTron *arg0, f32 farg0) {
+void fn_801E22B4(AmvCTron *arg0, f32 farg0) {
     T_AmvCTron_SetPartsPosX_p *p;
 
     p = (T_AmvCTron_SetPartsPosX_p *)arg0->f9C;
@@ -1021,7 +1021,7 @@ void AmvCTron_SetPartsPosY(AmvCTron *arg0, f32 farg0) {
 
 void AmvCTron_SetPartsPos(AmvCTron *arg0, f32 farg0, f32 farg1) {
     AmvCTron_SetPartsPosX(arg0, farg0);
-    AmvCTron_SetPartsPosY(arg0, farg1);
+    fn_801E22B4(arg0, farg1);
 }
 
 M2C_UNK GnkTask_Delete(void *);
@@ -1034,13 +1034,13 @@ s32 MrsGetUnit(s32);
 s32 fn_802065C0(void*);
 s32 SysStartMenu_IsOpen(void);
 
-s32 AmvControl_IsFreeMove(void *arg0);
+s32 AmvConductor_IsFreeMove(void *arg0);
 
-s32 AmvControl_CheckMove(void *arg0, s32 arg1, s32 arg2);
+s32 AmvConductor_CheckMove(void *arg0, s32 arg1, s32 arg2);
 
-void AmvControl_SetModuleName(void *arg0,void *arg1);
+void AmvConductor_SetModuleName(void *arg0,void *arg1);
 
-u32 AmvControl_CheckPlaceEvent(void *arg0);
+u32 AmvConductor_CheckPlaceEvent(void *arg0);
 
 M2C_UNK ScrReadFlag(void *,s32,s32);
 

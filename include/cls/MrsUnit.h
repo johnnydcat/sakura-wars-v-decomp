@@ -681,7 +681,7 @@ typedef struct AdvWLips { Obj80408758_MEMBERS } AdvWLips;
     f32 fFC; \
     f32 f100;
 typedef struct AmvCTron { Obj804087E0_MEMBERS } AmvCTron;
-/* AmvControl: vtable AmvControl_vtbl (auto/text_801E4380.cpp); ctor/dtor AmvControl_ctor, AmvControl_dtor; alloc size 0x564; base MrsUnit */
+/* AmvConductor: vtable AmvConductor_vtbl (auto/text_801E4380.cpp); ctor/dtor AmvConductor_ctor, AmvConductor_dtor; alloc size 0x564; base MrsUnit */
 #define Obj80408900_MEMBERS \
     MrsUnit_MEMBERS \
     u8 p91[0x3]; \
@@ -777,7 +777,7 @@ typedef struct AmvCTron { Obj804087E0_MEMBERS } AmvCTron;
     s32 f558; \
     s32 f55C; \
     void *f560;
-typedef struct AmvControl { Obj80408900_MEMBERS } AmvControl;
+typedef struct AmvConductor { Obj80408900_MEMBERS } AmvConductor;
 /* AdvClick: vtable AdvClick_vtbl (auto/text_801FC3FC.cpp); ctor/dtor AdvClick_ctor, AdvClick_dtor; alloc size 0x2F4; base MrsUnit */
 #define Obj80409DB0_MEMBERS \
     MrsUnit_MEMBERS \
@@ -1046,7 +1046,7 @@ typedef struct Obj803F72C0_fBC {
     s32 *f21C; \
     void *f220;
 typedef struct LdCatalog { Obj803F72C0_MEMBERS } LdCatalog;
-/* Obj803F7328_slot: an item slot of Obj803F7328.f98 (LdEbg_StateLoad fills them from the item table) */
+/* Obj803F7328_slot: an item slot of Obj803F7328.f98 (LdEbg_CmdSetup fills them from the item table) */
 typedef struct Obj803F7328_slot { s32 idx; /* the item's index in the item table, -1 = not seen */ s32 f4; s32 f8; s32 fC; } Obj803F7328_slot;
 /* Obj803F7328: vtable LdEbg_vtbl (auto/text_800E57D4.cpp); ctor/dtor LdEbg_ctor, LdEbg_dtor; alloc size 0x5A8; base LdViewerBase */
 #define Obj803F7328_MEMBERS \
@@ -1118,7 +1118,7 @@ typedef struct LdPotMenu { Obj803F7668_MEMBERS } LdPotMenu;
     Obj803F79D0_MEMBERS \
     u8 p91[0x3]; \
     struct GnkTask *f94; /* GnuEffectFile (GnuEffectFile_ctor) */ \
-    struct GnuEffectParts *f98; /* GnuEffectParts_Create(f94) */ \
+    struct GnuEffectParts *f98; /* GnuEffectFile_CreateParts(f94) */ \
     struct GnuFile *f9C; \
     struct GnkTask *fA0; /* GnuChunkDecoder_ctor object */ \
     s32 fA4; \

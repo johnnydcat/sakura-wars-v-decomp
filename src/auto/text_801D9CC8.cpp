@@ -14,11 +14,11 @@ typedef struct ActorOwner {
     u8 p8[0x50];
     s32 f58;
     u8 p5C[0x38];
-    union { Obj803DFE00V *child94; struct T_AdvSelect_StateLoad_p *f94; };
-    union { Obj803DFE00V *child98; struct T_AdvSelect_StateLoad_p *f98; };
+    union { Obj803DFE00V *child94; struct T_AdvSelect_CmdStart_p *f94; };
+    union { Obj803DFE00V *child98; struct T_AdvSelect_CmdStart_p *f98; };
     u8 p9C[0x30];
-    union { Obj803DFE00V *childCC; struct T_AdvSelect_StateLoad_p *fCC; };
-    union { Obj803DFE00V *childD0; struct T_AdvSelect_StateLoad_p *fD0; };
+    union { Obj803DFE00V *childCC; struct T_AdvSelect_CmdStart_p *fCC; };
+    union { Obj803DFE00V *childD0; struct T_AdvSelect_CmdStart_p *fD0; };
 } ActorOwner;
 /* T_AdvSelect_ShuffleChoices_p: object behind AdvSelect_ShuffleChoices:p (inferred from its accesses, s51) */
 #define T_AdvSelect_ShuffleChoices_p_MEMBERS \
@@ -26,8 +26,8 @@ typedef struct ActorOwner {
     s32 f8;  /* reference count */ \
     char fC[4];  /* the characters (variable length) */
 typedef struct T_AdvSelect_ShuffleChoices_p { T_AdvSelect_ShuffleChoices_p_MEMBERS } T_AdvSelect_ShuffleChoices_p;
-/* T_AdvSelect_StateLoad_p: object behind AdvSelect_StateLoad:p (inferred from its accesses, s51) */
-typedef struct T_AdvSelect_StateLoad_p {
+/* T_AdvSelect_CmdStart_p: object behind AdvSelect_CmdStart:p (inferred from its accesses, s51) */
+typedef struct T_AdvSelect_CmdStart_p {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0x38];
@@ -35,8 +35,8 @@ typedef struct T_AdvSelect_StateLoad_p {
     u8 p44[0x4];
     s32 f48;
     s32 f4C;
-} T_AdvSelect_StateLoad_p;
-/* T801DA574_obj: object behind AdvSelect_SetCursorPos:temp_r3, fn_801DA574:obj (inferred from its accesses, s51) */
+} T_AdvSelect_CmdStart_p;
+/* T801DA574_obj: object behind AdvSelect_SetShakeOffset:temp_r3, fn_801DA574:obj (inferred from its accesses, s51) */
 #define T801DA574_obj_MEMBERS \
     u8 p0[0x9C]; \
     f32 f9C; \
@@ -46,14 +46,14 @@ typedef struct T_AdvSelect_StateLoad_p {
     u8 pE0[0x10]; \
     s32 fF0;
 typedef struct T801DA574_obj { T801DA574_obj_MEMBERS } T801DA574_obj;
-/* T_AdvSelect_State2_p: object behind AdvSelect_State2:p (inferred from its accesses, s51) */
-#define T_AdvSelect_State2_p_MEMBERS \
+/* T_AdvSelect_CmdLips_p: object behind AdvSelect_CmdLips:p (inferred from its accesses, s51) */
+#define T_AdvSelect_CmdLips_p_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x3C]; \
     f32 f44; \
     s32 f48;
-typedef struct T_AdvSelect_State2_p { T_AdvSelect_State2_p_MEMBERS } T_AdvSelect_State2_p;
+typedef struct T_AdvSelect_CmdLips_p { T_AdvSelect_CmdLips_p_MEMBERS } T_AdvSelect_CmdLips_p;
 /* T801DB0DC_q3: object behind fn_801DB0DC:q1, fn_801DB0DC:q2, fn_801DB0DC:q3 (inferred from its accesses, s51) */
 typedef struct T801DB0DC_q3 {
     u8 p0[0x38];
@@ -64,8 +64,8 @@ typedef struct T801DB0DC_q3 {
     struct T_AdvSelect_ShuffleChoices_p *f0;
 typedef struct S801D9D4C { S801D9D4C_MEMBERS } S801D9D4C;
 /* ActorOwner: vtable lbl_80408048 (auto/text_801D9CC8.c) */
-/* T_AdvSelect_State2_item: one selectable item of Obj80408060 */
-typedef struct T_AdvSelect_State2_item { void *str; s32 id; } T_AdvSelect_State2_item;
+/* T_AdvSelect_CmdLips_item: one selectable item of Obj80408060 */
+typedef struct T_AdvSelect_CmdLips_item { void *str; s32 id; } T_AdvSelect_CmdLips_item;
 /* Obj80408060: vtable lbl_80408060 (auto/text_801D9CC8.c) */
 #define Obj80408060_MEMBERS \
     u8 p0[0x4]; \
@@ -82,18 +82,18 @@ typedef struct T_AdvSelect_State2_item { void *str; s32 id; } T_AdvSelect_State2
     T801DB0DC_q3 *f94; \
     u8 p98[0x4]; \
     s32 f9C; \
-    union { struct { void *fA0; s32 fA4; }; struct T_AdvSelect_State2_item items[3]; }; /* items[i]: label string, item index */ \
+    union { struct { void *fA0; s32 fA4; }; struct T_AdvSelect_CmdLips_item items[3]; }; /* items[i]: label string, item index */ \
     s32 fB8; \
     f32 fBC; \
     f32 fC0; \
     f32 fC4; \
     f32 fC8; \
-    T_AdvSelect_State2_p *fCC;
+    T_AdvSelect_CmdLips_p *fCC;
 typedef struct Obj80408060 { Obj80408060_MEMBERS } Obj80408060;
 /* pointee structs (pointer analysis, s58) */
 typedef struct Obj803DFE00_f40 Obj803DFE00_f40;
 typedef struct T801DB0DC_q3_f38 T801DB0DC_q3_f38;
-typedef struct T_AdvSelect_SetCursorPos_temp_r3_2 T_AdvSelect_SetCursorPos_temp_r3_2;
+typedef struct T_AdvSelect_SetShakeOffset_temp_r3_2 T_AdvSelect_SetShakeOffset_temp_r3_2;
 #define Obj803DFE00_f40_MEMBERS \
     u8 p0[0x4]; \
     u32 f4;
@@ -111,11 +111,11 @@ struct Obj803DFE00_f40 { Obj803DFE00_f40_MEMBERS };
     s32 f30;
 /* 13 layout handles; h[] views them as an array */
 struct T801DB0DC_q3_f38 { union { struct { T801DB0DC_q3_f38_MEMBERS }; s32 h[13]; }; };
-#define T_AdvSelect_SetCursorPos_temp_r3_2_MEMBERS \
+#define T_AdvSelect_SetShakeOffset_temp_r3_2_MEMBERS \
     u8 p0[0xF8]; \
     f32 fF8; \
     f32 fFC;
-struct T_AdvSelect_SetCursorPos_temp_r3_2 { T_AdvSelect_SetCursorPos_temp_r3_2_MEMBERS };
+struct T_AdvSelect_SetShakeOffset_temp_r3_2 { T_AdvSelect_SetShakeOffset_temp_r3_2_MEMBERS };
 #pragma pool_strings on
 extern void *AdvSelect_PartTable[];
 extern void *AdvSelect_CommandTable[];
@@ -322,11 +322,11 @@ void AdvSelect_ShuffleChoices(Obj80408060 *arg0, s32 *arr, s32 n) {
     }
 }
 
-void AdvSelect_SetCursorPos(Obj80408060 *arg0, f32 farg0, f32 farg1) {
+void AdvSelect_SetShakeOffset(Obj80408060 *arg0, f32 farg0, f32 farg1) {
     T801DA574_obj *MrsResSlot_GetParts(s32);
     M2C_UNK MrsGetUnit(s32);
     T801DA574_obj *temp_r3;
-    T_AdvSelect_SetCursorPos_temp_r3_2 *temp_r3_2;
+    T_AdvSelect_SetShakeOffset_temp_r3_2 *temp_r3_2;
     u32 flags;
 
     temp_r3 = MrsResSlot_GetParts(arg0->f94->f38->f0);
@@ -335,7 +335,7 @@ void AdvSelect_SetCursorPos(Obj80408060 *arg0, f32 farg0, f32 farg1) {
     temp_r3->fA0 = farg1;
     flags = flags | 0x80000000;
     temp_r3->fF0 = (s32) flags;
-    temp_r3_2 = (T_AdvSelect_SetCursorPos_temp_r3_2 *)MrsGetUnit(0x1000);
+    temp_r3_2 = (T_AdvSelect_SetShakeOffset_temp_r3_2 *)MrsGetUnit(0x1000);
     temp_r3_2->fF8 = farg0;
     temp_r3_2->fFC = farg1;
 }
@@ -357,7 +357,7 @@ extern const u8 lbl_803C52D4[36] = {
     0x00, 0x00, 0x00, 0x0F
 };  /* 0x803C52D4 size 0x24 */
 
-void AdvSelect_StateLoad(ActorOwner *arg0) {
+void AdvSelect_CmdStart(ActorOwner *arg0) {
  void *GnkTask_New(s32);
  void *GnuFile_ctor(void*,void*,const char*,const char*,s32,s32,s32);
  void *MrsResSet_ctor(void*,void*,s32);
@@ -378,7 +378,7 @@ void AdvSelect_StateLoad(ActorOwner *arg0) {
  M2C_UNK MrsUnit_SetResult(void*,s32*);
 
  s32 fail,done;
- T_AdvSelect_StateLoad_p *p;
+ T_AdvSelect_CmdStart_p *p;
  s32 tex,spr,data,res,gt;
  u32 flags;
  switch(arg0->f58) {
@@ -390,8 +390,8 @@ void AdvSelect_StateLoad(ActorOwner *arg0) {
   break;
  case 0:
   AdvSelect_Release(arg0);AdvSelect_Init(arg0);
-  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x168));
-  if(p)p=(T_AdvSelect_StateLoad_p *)(GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_SELECT.BFX",1,0,0));
+  p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x168));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(GnuFile_ctor(p,arg0,"def+ADV/LIPS","ADV_SELECT.BFX",1,0,0));
   arg0->child98=(Obj803DFE00V *)p;
   arg0->f58++;
  case 1:
@@ -402,38 +402,38 @@ void AdvSelect_StateLoad(ActorOwner *arg0) {
   }
   arg0->f58++;
  case 2:
-  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x164));
-  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsResSet_ctor(p,arg0,0xD));
+  p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x164));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(MrsResSet_ctor(p,arg0,0xD));
   arg0->f94=p;
   spr=GnuChunk_Find(arg0->f98->f48,0x48535052,arg0->f98->f4C);
   tex=GnuChunk_Find(arg0->f98->f48,0x48544558,arg0->f98->f4C);
   if(!spr||!tex){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
-  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x3C));
-  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsSpriteRes_ctor(p,arg0,spr,tex,""));
+  p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x3C));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(MrsSpriteRes_ctor(p,arg0,spr,tex,""));
   MrsResList_Attach(arg0->f94->f40,0,p,1);
   data=GnuChunk_Find(arg0->f98->f48,0x41424441,arg0->f98->f4C);
   res=GnuChunk_Find(arg0->f98->f48,0x41425253,arg0->f98->f4C);
   if(!data||!res){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
-  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x3C));
-  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsEffectRes_ctor(p,arg0,data,res,""));
+  p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x3C));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(MrsEffectRes_ctor(p,arg0,data,res,""));
   MrsResList_Attach(arg0->f94->f40,1,p,1);
   gt=GnuChunk_Find(arg0->f98->f48,0x47545041,arg0->f98->f4C);
   if(!gt){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
-  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x40));
-  if(p)p=(T_AdvSelect_StateLoad_p *)(MrsTextRes_ctor(p,arg0,(void*)gt,0));
+  p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x40));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(MrsTextRes_ctor(p,arg0,(void*)gt,0));
   MrsResList_Attach(arg0->f94->f40,2,p,1);
   tex=GnuChunk_FindNth(arg0->f98->f48,0x48535052,1,arg0->f98->f4C);
   spr=GnuChunk_FindNth(arg0->f98->f48,0x48544558,1,arg0->f98->f4C);
   if(!tex||!spr){GnkTagErrorf(arg0,"Chunk Error");goto reset;}
-  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x5C));
-  if(p)p=(T_AdvSelect_StateLoad_p *)(GnuSprite_ctor2(p,arg0,(void*)tex,(void*)spr));
+  p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x5C));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(GnuSprite_ctor2(p,arg0,(void*)tex,(void*)spr));
   arg0->fD0=p;
   arg0->f58++;
  case 3:
   if(arg0->f94->f40->f4&0x80000000)break;
   if(arg0->fD0->f4&0x80000000)break;
-  p=(T_AdvSelect_StateLoad_p *)(GnkTask_New(0x4C));
-  if(p)p=(T_AdvSelect_StateLoad_p *)(fn_801D6E34(p,arg0));
+  p=(T_AdvSelect_CmdStart_p *)(GnkTask_New(0x4C));
+  if(p)p=(T_AdvSelect_CmdStart_p *)(fn_801D6E34(p,arg0));
   arg0->fCC=p;
   fn_801D6F6C(arg0->fCC,arg0->fD0,MrsGetUnit(0x1000));
   if(arg0->child98!=NULL){arg0->child98->m800074F8();arg0->child98=0;}
@@ -472,7 +472,7 @@ void fn_801DA574(Obj80408060 *arg0) {
     }
 }
 
-void AdvSelect_State1(ActorOwner *arg0) {
+void AdvSelect_CmdStop(ActorOwner *arg0) {
     void AdvSelect_Release(ActorOwner *);
     M2C_UNK MrsUnit_SetResult(void *, s32 *);
     s32 sp8;
@@ -483,7 +483,7 @@ void AdvSelect_State1(ActorOwner *arg0) {
 }
 
 #pragma opt_common_subs off /* hack: needed for the target's code (pmin-verified); no natural form found */
-void AdvSelect_State2(Obj80408060 *obj) {
+void AdvSelect_CmdLips(Obj80408060 *obj) {
     T_AdvSelect_ShuffleChoices_p *vT801D9F34_p;
 s32 MrsGetUnit(s32);void MrsUnit_PostCommand1(s32,s32,void*);M2C_UNK MrsUnit_SetResult(void*,s32*);
 s32 MrsResSlot_Command1(s32,s32,void*);M2C_UNK MrsResSlot_Command2(s32,s32,s32*,s32*);M2C_UNK MrsResSlot_Command4(s32,s32,void*,void*,void*,void*);
@@ -511,15 +511,15 @@ fn_801DA574(obj);
 if(obj->f9C>0){{s32 v7;s32 v8;v8=0;v7=lbl_803C5298[(u32)(obj->f9C-1)];MrsResSlot_Command2(obj->f94->f38->fC,2,&v7,&v8);}}
 {s32 h=MrsGetUnit(0x1000);{s32 flag=0;MrsUnit_PostCommand1(h,0x10001002,&flag);}}
 {s32 count=obj->f9C;if(count==1)selected=0;if(count==2)selected=0;if(count==3)selected=1;}
-{T_AdvSelect_State2_p *p=obj->fCC;p->f48=obj->items[selected].id+1;p->f44=0.0f;p->f4|=0x6000;}
+{T_AdvSelect_CmdLips_p *p=obj->fCC;p->f48=obj->items[selected].id+1;p->f44=0.0f;p->f4|=0x6000;}
 {s32 value=lbl_8044B870.tag[(u32)(obj->f9C-1)][selected];s32 h=MrsResSlot_Command1(obj->f94->f38->f8,0x102,&value);MrsResSlot_GetParts(obj->f94->f38->f1C)->fDC=h;}
 obj->fBC=60.0f;SysRequestAdvSE(17,0,0);obj->f58++;break;
 case 2:
 old=obj->fBC;obj->fBC-=(f32)gGnkSequenceParam.f0*gGnkSequenceParam.f44;
 if(old>30.0f && obj->fBC<=30.0f)GnuVibPlay(1);
-if(obj->fBC>0.0f && obj->fBC<=20.0f){f32 y=IzFRand(4.0f)-2.0f;f32 x=IzFRand(4.0f)-2.0f;AdvSelect_SetCursorPos(obj,x,y);}
+if(obj->fBC>0.0f && obj->fBC<=20.0f){f32 y=IzFRand(4.0f)-2.0f;f32 x=IzFRand(4.0f)-2.0f;AdvSelect_SetShakeOffset(obj,x,y);}
 if(obj->fBC>0.0f)break;
-AdvSelect_SetCursorPos(obj,0.0f,0.0f);obj->f58++;
+AdvSelect_SetShakeOffset(obj,0.0f,0.0f);obj->f58++;
 case 10:
 obj->f58=10;obj->fBC=0.0f;obj->fC0=0.0f;
 if(obj->f9C<=2)obj->fB8=0;else obj->fB8=1;
@@ -553,9 +553,9 @@ obj->f4&=~0x80;{s32 result=obj->items[obj->fB8].id+1;MrsUnit_SetResult(obj,&resu
 }
 }
 void *AdvSelect_vtbl[0x10] = { (void *)0x00000000, (void *)0x00000000, (void *)AdvSelect_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)AdvSelect_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus };
-void *lbl_80408048[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_StateLoad };
-void *lbl_80408054[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_State1 };
-void *lbl_80408060[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_State2, (void *)0x00000000 };
+void *lbl_80408048[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdStart };
+void *lbl_80408054[0x3] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdStop };
+void *lbl_80408060[0x4] = { (void *)0x00000000, (void *)0xFFFFFFFF, (void *)AdvSelect_CmdLips, (void *)0x00000000 };
 
 #pragma opt_common_subs reset
 

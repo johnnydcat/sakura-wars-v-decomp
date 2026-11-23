@@ -2,7 +2,7 @@
 #define CLS_OBJ8040A4D0_H
 /* Obj8040A4D0_f38: the HSL node handle at Obj8040A4D0.f38 (a u64 kept as two words) */
 typedef struct Obj8040A4D0_f38 { s32 hi; s32 lo; } Obj8040A4D0_f38;
-/* Obj8040A4D0_f1158: one (s16, s16) pair AdvLogWin_State2 reads from the HSL list */
+/* Obj8040A4D0_f1158: one (s16, s16) pair AdvLogWin_CmdLoadHsl reads from the HSL list */
 typedef struct Obj8040A4D0_f1158 { s16 f0; s16 f2; } Obj8040A4D0_f1158;
 /* Obj8040A4D0: vtable lbl_8040A4D0 (auto/text_80202280.cpp) */
 #define Obj8040A4D0_MEMBERS \

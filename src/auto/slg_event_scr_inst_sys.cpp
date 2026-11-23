@@ -372,7 +372,7 @@ void SlgEventScrInstSys_slgSysEndBattle(SlgEventScrInstSys *arg0) {
 }
 
 void SlgEventScrInstSys_slgSysExecEvent(SlgEventScrInstSys *arg0) {
-    M2C_UNK SlgFlag_Set(s32, s32);
+    M2C_UNK SlgFlag_Add(s32, s32);
     M2C_UNK SlgEvent_ExecEvent(void *, void *);
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
@@ -387,7 +387,7 @@ void SlgEventScrInstSys_slgSysExecEvent(SlgEventScrInstSys *arg0) {
 
     if (!(arg0->f2D4 & 1)) {
         if (VariantInt(&arg0->f14[0]) >= 0) {
-            SlgFlag_Set(VariantInt(&arg0->f14[0]), 1);
+            SlgFlag_Add(VariantInt(&arg0->f14[0]), 1);
         }
         param = (SlgEvent *)(gSlgMain ? gSlgMain->f98 : NULL);
         if (arg0->f14[1].type != 2) {
@@ -560,7 +560,7 @@ void SlgEventScrInstSys_slgSysGetEventExecNum(SlgEventScrInstSys *arg0) {
 void SlgEventScrInstSys_slgSysAddEventExecNum(SlgEventScrInstSys *arg0) {
     M2C_UNK ScrValue_Assign(s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
-    M2C_UNK SlgFlag_Set(s32, s32);
+    M2C_UNK SlgFlag_Add(s32, s32);
     Variant v;
     RefObj *obj;
     s32 count;
@@ -573,7 +573,7 @@ void SlgEventScrInstSys_slgSysAddEventExecNum(SlgEventScrInstSys *arg0) {
     } else {
         value = 0;
     }
-    SlgFlag_Set(value, 1);
+    SlgFlag_Add(value, 1);
     v.obj_r = 0;
     v.value.i = 1;
     v.type = 0;

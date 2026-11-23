@@ -11,8 +11,8 @@ typedef struct Str803BA740 {
 } Str803BA740;
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
-/* SysMcCheck: vtable SysMcCheck_vtbl (auto/text_800E15CC.c); ctor/dtor SysMcCheck_ctor, SysMcCheck_dtor; alloc size 0x54; base GnkTask */
-typedef struct SysMcCheck {
+/* SysWpadCheck: vtable SysWpadCheck_vtbl (auto/text_800E15CC.c); ctor/dtor SysWpadCheck_ctor, SysWpadCheck_dtor; alloc size 0x54; base GnkTask */
+typedef struct SysWpadCheck {
     s32 f0;
     u32 f4;
     s32 f8;
@@ -33,29 +33,29 @@ typedef struct SysMcCheck {
     f32 f48;
     f32 f4C;
     f32 f50;
-} SysMcCheck;
+} SysWpadCheck;
 #include "cls/SysTaskBase.h"
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
-typedef struct T_SysMcCheck_Phase2Pre_fp T_SysMcCheck_Phase2Pre_fp;
+typedef struct T_SysWpadCheck_Phase2Pre_fp T_SysWpadCheck_Phase2Pre_fp;
 #define T_lbl_8056FFC8_MEMBERS \
     u8 p0[0x5C]; \
     struct Obj803ECB10 *f5C; \
     u8 p60[0x4]; \
     struct Obj803ECB10 *f64;
 struct T_lbl_8056FFC8 { T_lbl_8056FFC8_MEMBERS };
-#define T_SysMcCheck_Phase2Pre_fp_MEMBERS \
+#define T_SysWpadCheck_Phase2Pre_fp_MEMBERS \
     u8 p0[0x18]; \
     u32 f18;
-struct T_SysMcCheck_Phase2Pre_fp { T_SysMcCheck_Phase2Pre_fp_MEMBERS };
+struct T_SysWpadCheck_Phase2Pre_fp { T_SysWpadCheck_Phase2Pre_fp_MEMBERS };
 extern const Str803BA740 lbl_803BA740;
 
 extern u8 lbl_803B9758[];
 
-extern void *SysMcCheck_vtbl[];
+extern void *SysWpadCheck_vtbl[];
 
-void *SysMcCheck_dtor(SysMcCheck *arg0, s32 arg1);
-void SysMcCheck_Phase2Pre(SysMcCheck *arg0);
+void *SysWpadCheck_dtor(SysWpadCheck *arg0, s32 arg1);
+void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0);
 extern void IzTask_Kill();
 extern void IzTask_Phase1Pre();
 extern void IzTask_Phase1Post();
@@ -66,7 +66,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *SysMcCheck_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)SysMcCheck_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SysMcCheck_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
+void *SysWpadCheck_vtbl[0xE] = { (void *)0x00000000, (void *)0x00000000, (void *)SysWpadCheck_dtor, (void *)IzTask_Phase1Pre, (void *)IzTask_Phase1Post, (void *)SysWpadCheck_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill };
 
 extern const u8 lbl_805721B0[4] = { 0x10, 0x10, 0x00, 0x00 };
 
@@ -116,11 +116,11 @@ s32 WPADProbe(s32, u32 *);
 
 s32 GnkGetMainHeap(void);
 
-void *SysMcCheck_ctor(SysMcCheck *arg0, s32 arg1, s32 arg2) {
+void *SysWpadCheck_ctor(SysWpadCheck *arg0, s32 arg1, s32 arg2) {
     M2C_UNK GnkTask_ctor2(void *, s32);
 
     GnkTask_ctor2(arg0, arg1);
-    arg0->f10 = ((u8 *)SysMcCheck_vtbl);
+    arg0->f10 = ((u8 *)SysWpadCheck_vtbl);
     arg0->f34 = 0;
     arg0->f38 = arg2;
     arg0->f3C = 0;
@@ -133,11 +133,11 @@ void *SysMcCheck_ctor(SysMcCheck *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-void *SysMcCheck_dtor(SysMcCheck *arg0, s32 arg1) {
+void *SysWpadCheck_dtor(SysWpadCheck *arg0, s32 arg1) {
 f32 value;
 Obj803DFE00V *obj;
 if(arg0 != NULL) {
-arg0->f10=((u8 *)SysMcCheck_vtbl);
+arg0->f10=((u8 *)SysWpadCheck_vtbl);
 if(arg0->f44!=NULL) {
 GnkMsSetVoiceVolume(0,arg0->f48);
 GnkMsSetVoiceVolume(1,arg0->f4C);
@@ -155,7 +155,7 @@ if(arg1>0) GnkTask_Delete(arg0);
 return arg0;
 }
 
-void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
+void SysWpadCheck_Phase2Pre(SysWpadCheck *arg0) {
     s32 GnkGetMainHeap(void);
     void GnkMsPauseVoice(s32, s32);
     void GnkMsSetVoiceVolume(s32, f32);
@@ -192,7 +192,7 @@ void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
     AxManager *ax;
     Obj803DFE00V *q;
     u32 flags;
-    T_SysMcCheck_Phase2Pre_fp *fp;
+    T_SysWpadCheck_Phase2Pre_fp *fp;
 
     switch ((u32) arg0->f34) {
     case 0:
@@ -226,7 +226,7 @@ void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
         }
     case 3:
         if (SysSaveLoadManager_GetCaution() != 0) {
-            fp = (T_SysMcCheck_Phase2Pre_fp *)SysSaveLoadManager_GetCaution();
+            fp = (T_SysWpadCheck_Phase2Pre_fp *)SysSaveLoadManager_GetCaution();
             fp->f18 = fp->f18 | 0x0EF08000;
         }
         GnkMsPauseMovie(1);
@@ -272,7 +272,7 @@ void SysMcCheck_Phase2Pre(SysMcCheck *arg0) {
         p = arg0->f44;
         if ((p->f4 & 0x80000000) || SysCaution_GetResult(p) != 1) break;
         if (SysSaveLoadManager_GetCaution() != 0) {
-            fp = (T_SysMcCheck_Phase2Pre_fp *)SysSaveLoadManager_GetCaution();
+            fp = (T_SysWpadCheck_Phase2Pre_fp *)SysSaveLoadManager_GetCaution();
             fp->f18 = fp->f18 & 0xF10F7FFF;
         }
         GnkMsPauseMovie(0);

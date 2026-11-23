@@ -292,7 +292,7 @@ void *SysSoundGroupLoader_ctor(void *, void *, char *, char *);
 u32 fn_8000EF38();
 M2C_UNK GnkSetDebugMode(M2C_UNK);
 s32 GnkIsDebugMode();
-u32 fn_80010730();
+u32 GnkFileGetDiskNo();
 M2C_UNK GnkSystemMonitor_Enable();
 M2C_UNK GnkSystemMonitor_Disable();
 void *GnkTask_New(s32);
@@ -328,8 +328,8 @@ void SysControl_Phase2Pre(SysControl *arg0) {
         if (arg0->f38 > 0) {
             arg0->f38 -= 1;
         }
-        if (arg0->f44 != fn_80010730()) {
-            v = fn_80010730();
+        if (arg0->f44 != GnkFileGetDiskNo()) {
+            v = GnkFileGetDiskNo();
             arg0->f44 = v;
             SysControl_SetupVoice((s32) arg0, (s32) v);
         }

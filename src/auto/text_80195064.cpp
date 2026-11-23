@@ -73,7 +73,7 @@ typedef void Ret801C3E70;
 s32 SlgUnits_FindById(void *, s32);
 
 void *GnkNew(s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 extern T_lbl_8056FFBC *gSlgWork;
 
@@ -222,12 +222,12 @@ typedef struct T_fn_801951B4_f0 {
 } T_fn_801951B4_f0;
 void SlgUnitStateHelpMe_Phase1Pre(SlgUnitStateHelpMe *arg0) {
 s32 ArmsSysIsResourcePreLoadReady(s32);void *GnkNew(s32);void *GnuGtpa_Init(void*,s32);
-void SlgMesWin_StartDisplayText(void*,s32);void SlgMesWin_IsEndDisplay(void*);void SlgUnitStateHelpMe_CreateArmsAcrobata(SlgUnitStateHelpMe *,u32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);s32 fn_801CD5D4(void);s32 SlgVoiceMan_PlayFile(void*,const char*,s32,f32);
+void SlgMesWin_StartDisplayText(void*,s32);void SlgMesWin_RequestEndDisplay(void*);void SlgUnitStateHelpMe_CreateArmsAcrobata(SlgUnitStateHelpMe *,u32);
+M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);s32 fn_801CD5D4(void);s32 SlgVoiceMan_PlayFile(void*,const char*,s32,f32);
 s32 HyObject_GetFrameCount(s32);void fn_80195B00(SlgUnitStateHelpMe *);s32 fn_801C113C(void*);
 void SlgUnitSys_LoadUnitStatic(void*,s32,s32,s32);void SlgFade_Start(s32,s32,f32);
 s32 SlgUnit_HelpMeCalc(void*,void*);void SlgMain_ChangeField(void*,s32,s32);
-void fn_801CAC58(void*);void SlgUnit_SaveTurnStartPos(void*);Ret801C8D28 SlgUnit_UpdateTransform(void*);
+void fn_801CAC58(void*);void SlgUnit_SavePosition(void*);Ret801C8D28 SlgUnit_UpdateTransform(void*);
 void SlgCameraSysSetMode(s32);void SlgCameraSysSetTargetUnit(s32);void SlgCameraSys_SetMoveFrames(void*,s32);
 s32 fn_80168D2C(s32);s32 SlgEvent_LoadEventScript(void*,s32,s32);Ret801C3E70 fn_801C3E70(void*);void fn_801B8538(void*);
 extern T_fn_801951B4_p *gSlgMesWin;
@@ -264,8 +264,8 @@ arg0->f60=1;return;
 state1:
 p=gSlgMesWin;cond=p?p->f4&0x08000000:0;
 if(!cond)return;
-if(p)SlgMesWin_IsEndDisplay(p);
-SlgUnitStateHelpMe_CreateArmsAcrobata(arg0,1);SlgUnit_CheckMdlNumber((s32)arg0->f4C,71,0,-1);
+if(p)SlgMesWin_RequestEndDisplay(p);
+SlgUnitStateHelpMe_CreateArmsAcrobata(arg0,1);SlgUnit_SetMdlNumber((s32)arg0->f4C,71,0,-1);
 ActorCommand951B4((Obj80406E20V *)arg0->f4C,76);
 gSlgWork->f8C=1;
 mgr=(gSlgMain?gSlgMain->fA8:0);SlgVoiceMan_PlayFile(mgr,(const char*)fn_801CD5D4(),0,0.0f);
@@ -300,8 +300,8 @@ p->fF0=p->f488;
 p->fF4=p->f48C;
 p->fF8=p->f490;
 p->fA4|=0x02000000;p->fB0|=0x40;
-fn_801CAC58(arg0->f68);SlgUnit_SaveTurnStartPos(arg0->f68);SlgUnit_UpdateTransform(arg0->f68);
-arg0->f64=30.0f;SlgUnit_CheckMdlNumber((s32)arg0->f4C,9,0,-1);arg0->f4C->fB0|=0x08000000;
+fn_801CAC58(arg0->f68);SlgUnit_SavePosition(arg0->f68);SlgUnit_UpdateTransform(arg0->f68);
+arg0->f64=30.0f;SlgUnit_SetMdlNumber((s32)arg0->f4C,9,0,-1);arg0->f4C->fB0|=0x08000000;
 SlgCameraSysSetMode(2);SlgCameraSysSetTargetUnit(arg0->f68->f90);
 value=arg0->f68->fF0;if(gSlgCameraSys)gSlgCameraSys->f70=value;
 SlgCameraSys_SetMoveFrames((gSlgMain?gSlgMain->f8C:0),0);ActorCommand951B4((Obj80406E20V *)arg0->f4C,78);
@@ -411,7 +411,7 @@ M2C_UNK SlgMsgNode_dtor(void *arg0, s32 arg1);
 
 void SlgMain_ChangeField(void *arg0, s32 arg1, s32 arg2);
 
-void SlgMesWin_IsEndDisplay(void *arg0);
+void SlgMesWin_RequestEndDisplay(void *arg0);
 
 void SlgMesWin_StartDisplayText(void *arg0, s32 arg1);
 

@@ -405,7 +405,7 @@ void fn_80058EAC(AbkAction600 *arg0,s32 arg1,s32 arg2);
 
 void fn_80058EAC(AbkAction600 *arg0,s32 arg1,s32 arg2) {
     volatile AbkAction600 *varg0 = arg0;
-M2C_UNK HyObject_GetNodeWorldMatrix();void IzKeyCurve_SetKeys(void*,void*,u32);M2C_UNK IzKeyCurve_Eval(void*,void*,f32);
+M2C_UNK HyObject_ConcatNodeMatrix();void IzKeyCurve_SetKeys(void*,void*,u32);M2C_UNK IzKeyCurve_Eval(void*,void*,f32);
 void IzKeyCurve_SetKey(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 f32 IzFRand(f32);M2C_UNK IzMtx_GetTrans();M2C_UNK IzMtx_MultVec(f32*,void*,f32*);M2C_UNK IzVec_Add();
 
@@ -426,7 +426,7 @@ SwapF32Pair_8005F35C(data+8)*(IzFRand(2.0f)-one)+point[2],one);
 switch((s32)SwapU32_80048E44(((u32*)data)[1])){
 case -1:
 handle=arg0->f24->f40;
-if(handle){HyObject_GetNodeWorldMatrix(handle,matrix,arg1,SwapU32_80048E44(((u32*)data)[2]));IzMtx_MultVec((f32*)&position,matrix,point);IzMtx_MultVec((f32*)&position,arg0->f114,(f32*)&position);}
+if(handle){HyObject_ConcatNodeMatrix(handle,matrix,arg1,SwapU32_80048E44(((u32*)data)[2]));IzMtx_MultVec((f32*)&position,matrix,point);IzMtx_MultVec((f32*)&position,arg0->f114,(f32*)&position);}
 else CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);
 break;
 case 0:CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);break;

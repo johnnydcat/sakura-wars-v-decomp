@@ -1936,7 +1936,7 @@ typedef struct Obj803E6BB8_track {
     f32 f28;
     f32 f2C;
 } Obj803E6BB8_track;
-/* Obj803E6BB8_f24: what AbkAction600.f24 points to (f40 = the handle HyObject_GetNodeWorldMatrix reads the matrix from) */
+/* Obj803E6BB8_f24: what AbkAction600.f24 points to (f40 = the handle HyObject_ConcatNodeMatrix reads the matrix from) */
 #define Obj803E6BB8_f24_MEMBERS \
     u8 p0[0x40]; \
     void *f40;

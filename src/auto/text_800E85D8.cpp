@@ -19,8 +19,8 @@ extern void *LdPotMenu_vtbl[];
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
 
 void *LdPotMenu_dtor(LdPotMenu *arg0, s32 arg1);
-void LdPotMenu_StateLoad(LdPotMenu *arg0);
-void LdPotMenu_StateMain(LdPotMenu *arg0);
+void LdPotMenu_CmdSetup(LdPotMenu *arg0);
+void LdPotMenu_CmdExecute(LdPotMenu *arg0);
 extern void IzTask_Kill();
 extern void MrsUnit_SaveHsl();
 extern void MrsUnit_PrintStatus();
@@ -34,7 +34,7 @@ extern void IzTask_Phase4Pre();
 extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
-void *LdPotMenu_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdPotMenu_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdPotMenu_StateLoad, (void *)LdPotMenu_StateMain };
+void *LdPotMenu_vtbl[0x12] = { (void *)0x00000000, (void *)0x00000000, (void *)LdPotMenu_dtor, (void *)MrsUnit_Phase1Pre, (void *)IzTask_Phase1Post, (void *)IzTask_Phase2Pre, (void *)IzTask_Phase2Post, (void *)IzTask_Phase3Pre, (void *)IzTask_Phase3Post, (void *)IzTask_Phase4Pre, (void *)IzTask_Phase4Post, (void *)IzTask_CanDelete, (void *)IzTask_Slot30, (void *)IzTask_Kill, (void *)MrsUnit_SaveHsl, (void *)MrsUnit_PrintStatus, (void *)LdPotMenu_CmdSetup, (void *)LdPotMenu_CmdExecute };
 
 M2C_UNK IzHeap_Free(s32, s32, s32);
 
@@ -102,7 +102,7 @@ void *LdPotMenu_dtor(LdPotMenu *arg0, s32 arg1) {
 
 void MrsUnit_SetResult(void *,s32 *);
 void *LdPotRes_ctor(void *,s32,s32,s32);
-void LdPotMenu_StateLoad(LdPotMenu *arg0) {
+void LdPotMenu_CmdSetup(LdPotMenu *arg0) {
 
 s32 spC;
 s32 sp8;
@@ -131,7 +131,7 @@ break;
 }
 
 void *LdPot_ctor(void *, s32, s32);
-void LdPotMenu_StateMain(LdPotMenu *arg0) {
+void LdPotMenu_CmdExecute(LdPotMenu *arg0) {
 s32 spC;
 s32 sp8;
 Obj803DFE00V *p;

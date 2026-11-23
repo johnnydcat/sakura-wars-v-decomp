@@ -290,8 +290,8 @@ void GnkFileUpdate(void) {
     IzFileServer_Update();
 }
 
-void fn_800106B0(void);
-void fn_800106B0(void) {
+void GnkAdxUpdate(void);
+void GnkAdxUpdate(void) {
     M2C_UNK IzAdxUpdate();
     IzAdxUpdate();
 }
@@ -322,8 +322,8 @@ void GnkFileChangeDisk(u32 arg0) {
     }
 }
 
-s32 fn_80010730(void);
-s32 fn_80010730(void) {
+s32 GnkFileGetDiskNo(void);
+s32 GnkFileGetDiskNo(void) {
     extern s32 lbl_8056FC9C;
     return lbl_8056FC9C;
 }

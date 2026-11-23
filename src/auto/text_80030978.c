@@ -32,7 +32,7 @@ typedef struct AbkAction203 { Obj803E5820_MEMBERS } AbkAction203;
     u32 f58; \
     u32 f5C;
 typedef struct S80030B84_obj { S80030B84_obj_MEMBERS } S80030B84_obj;
-/* S80030C40_obj: pointer type inferred from use (tinf): AbkAction203_LoadKey:obj */
+/* S80030C40_obj: pointer type inferred from use (tinf): AbkAction203_RandomizeParams:obj */
 #define S80030C40_obj_MEMBERS \
     u8 p0[0x10]; \
     u8 f10[0x46]; /* passed to fn_80022E7C when the record's f58 is set */ \
@@ -152,22 +152,22 @@ s32 AbkAction203_GetType(void) {
 }
 
 void AbkAction203_CalcEnter(s32 *arg0) {
-    M2C_UNK AbkAction203_LoadKey(AbkAction203 *);
+    M2C_UNK AbkAction203_RandomizeParams(AbkAction203 *);
     M2C_UNK AbkAction203_CalcWave(AbkAction203 *);
-    AbkAction203_LoadKey((AbkAction203 *)arg0);
+    AbkAction203_RandomizeParams((AbkAction203 *)arg0);
     AbkAction203_CalcWave((AbkAction203 *)arg0);
     *arg0 |= 0x10000000;
 }
 
 void AbkAction203_CalcUpdate(AbkAction203 *arg0, f32 farg0) {
-    M2C_UNK AbkAction203_LoadKey(AbkAction203 *);
+    M2C_UNK AbkAction203_RandomizeParams(AbkAction203 *);
     M2C_UNK AbkAction203_CalcWave(AbkAction203 *);
     
     u32 raw;
 
     raw = arg0->f2C->f50;
     if ((s32) (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && 0.0f != farg0 && (arg0->f0 & 1)) {
-        AbkAction203_LoadKey(arg0);
+        AbkAction203_RandomizeParams(arg0);
     }
     AbkAction203_CalcWave(arg0);
     arg0->f0 |= 1;
@@ -200,7 +200,7 @@ void AbkAction203_CalcPost(AbkAction203 *arg0) {
     }
 }
 
-s32 AbkAction203_LoadKey(AbkAction203 *arg0) {
+s32 AbkAction203_RandomizeParams(AbkAction203 *arg0) {
 f32 AbkAction203_RandRange(AbkAction203 *, s32, f32, f32);
 
 S80030C40_obj *obj; Obj803E5820_f24 *other;

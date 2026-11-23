@@ -134,7 +134,7 @@ M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
-M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexPolysEx(),HyDrawColorPolysEx();
+M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexStripProjEx(),HyDrawColorStripProjEx();
 f32 HyScreen_GetWidth(),HyScreen_GetHeight();
 
 static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
@@ -369,7 +369,7 @@ void AbkAction613_CalcEnter(AbkAction613 *arg0) {
 }
 
 void AbkAction613_CalcUpdate(AbkAction613 *arg0, void *arg1) {
-    M2C_UNK HyObject_GetNodeWorldMatrix();
+    M2C_UNK HyObject_ConcatNodeMatrix();
     M2C_UNK IzMtx_GetTrans(f32 *, void *);
     M2C_UNK IzMtx_SetIdentity();
     f32 mtx[12];
@@ -387,13 +387,13 @@ void AbkAction613_CalcUpdate(AbkAction613 *arg0, void *arg1) {
         switch ((s16) p->f18) {
         case 1:
             if (obj != 0) {
-                HyObject_GetNodeWorldMatrix(obj, mtx, arg0->f20, p->f20);
+                HyObject_ConcatNodeMatrix(obj, mtx, arg0->f20, p->f20);
                 IzMtx_GetTrans((f32 *) (&arg0->f94), mtx);
             }
             break;
         case 2:
             if (obj != 0) {
-                HyObject_GetNodeWorldMatrix(obj, mtx, arg1, p->f20);
+                HyObject_ConcatNodeMatrix(obj, mtx, arg1, p->f20);
                 IzMtx_GetTrans((f32 *) (&arg0->f94), mtx);
             }
             break;
@@ -440,7 +440,7 @@ M2C_UNK HyEnv_SetDrawTextureIndexed(void*,s32,s32);
 M2C_UNK IzMtx_CopyTranslate(s32,s32,s32);
 M2C_UNK HyEnv_CommitAttr(void*);
 M2C_UNK IzMtx_Identity(void*);
-M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexPolysEx(),HyDrawColorPolysEx();
+M2C_UNK IzMtx_SetIdentity(),IzMtx_CopyRot(),IzMtx_MultVecRot(),HyDrawTexStripProjEx(),HyDrawColorStripProjEx();
 f32 HyScreen_GetWidth(),HyScreen_GetHeight();
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
     f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
@@ -559,7 +559,7 @@ arg0->f7C/=sx;arg0->f80/=sy;
 HyEnv_SetDrawTextureIndexed(context,arg0->f30,arg0->fAC);
 translate[2]=arg0->fB4;translate[0]=lbl_805710A8[0];translate[1]=lbl_805710A8[0];translate[3]=lbl_805710AC[0];
 { s32 m=HyEnv_GetMatrix(gHyCurrentEnv); IzMtx_CopyTranslate(m,m,(s32)translate); }
-HyDrawTexPolysEx(&arg0->f34,4,4,1);
+HyDrawTexStripProjEx(&arg0->f34,4,4,1);
 entry=arg0->fA4;
 d=SwapF32p_8004747C(&entry->fC);
 if(d>=lbl_805710A8[0] && arg0->fB8>=d)
@@ -576,7 +576,7 @@ screen[0]=lbl_805710A8[0];screen[1]=lbl_805710A8[0];screen[2]=lbl_805710A8[0];((
 screen[4]=lbl_805710A8[0];screen[5]=height;screen[6]=lbl_805710A8[0];((u32*)screen)[7]=packed;
 screen[8]=width;screen[9]=lbl_805710A8[0];screen[10]=lbl_805710A8[0];((u32*)screen)[11]=packed;
 screen[12]=width;screen[13]=height;screen[14]=lbl_805710A8[0];((u32*)screen)[15]=packed;
-HyDrawColorPolysEx(screen,4,4,1);HyEnv_PopMatrix(context);HyEnv_CommitAttr(context);context->f120->f4C=saved;HyEnv_PopAttr(context);
+HyDrawColorStripProjEx(screen,4,4,1);HyEnv_PopMatrix(context);HyEnv_CommitAttr(context);context->f120->f4C=saved;HyEnv_PopAttr(context);
 }
 
 void AbkAction613_CalcHold(AbkAction613 *arg0) {

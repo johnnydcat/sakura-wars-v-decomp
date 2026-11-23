@@ -823,7 +823,7 @@ u8 *GnuGtpa_GetString(s32,s32);
 M2C_UNK GnuTextBuf_Clear(s32);
 M2C_UNK GnuTextBuf_Print(s32,u8*);
 M2C_UNK GnuTextBuf_SetSpeed(s32,s32,f32,f32);
-M2C_UNK GnuTextBuf_SetText(s32,s32,s32);
+M2C_UNK GnuTextGtpaInitParam(s32,s32,s32);
 s32 fn_8020923C(void);
 M2C_UNK GnkErrorf(char*,...);
 void SlgMesWin_EndDisplay(SlgMesWin *);
@@ -869,7 +869,7 @@ goto finish;
 play: {
 resource=fn_8020923C();
 if(!resource){GnkErrorf((char *)lbl_803C2878.s2F);goto finish;}
-GnuTextBuf_SetText(((s32)arg0->f48),resource,0);
+GnuTextGtpaInitParam(((s32)arg0->f48),resource,0);
 list=arg0->f64;
 GnuTextBuf_Clear(((s32)arg0->f48));
 index=arg0->f68;
@@ -945,7 +945,7 @@ void SlgMesWin_Phase3Pre(SlgMesWin *arg0) {
     }
 }
 
-void SlgMesWin_IsEndDisplay(SlgMesWin *arg0) {
+void SlgMesWin_RequestEndDisplay(SlgMesWin *arg0) {
     M2C_UNK GnkPrintf(const char *, ...);
     S800951E0 *MrsGetUnit(M2C_UNK);
     void SlgMesWin_EndDisplay(SlgMesWin *);

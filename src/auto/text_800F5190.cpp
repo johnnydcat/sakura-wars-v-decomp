@@ -100,10 +100,10 @@ M2C_UNK SlgUnit_Kill(s32);
 M2C_UNK GnkPrintf(void *, ...);
 M2C_UNK SlgThinkBase_dtor(void *, s32);
 M2C_UNK GnkDelete(void *);
-void SlgUnitEntAx_SetArmPose(void *, void *);
+void SlgUnitEntAx_SetPartOffset(void *, void *);
 void SlgThinkEntAxUpDown_NotifyBody(SlgThinkEntAxUpDown *);
-void SlgUnitEntAx_DeleteEffects(s32);
-M2C_UNK SlgUnitEnt_ResetAllPoses(void);
+void SlgUnitEntAx_DeleteAbks(s32);
+M2C_UNK fn_800F4ACC(void);
 M2C_UNK SlgUnitEnt_RecreateBodyEffect(void);
 M2C_UNK SlgUnit_RestoreMotion(s32);
 M2C_UNK SlgVoiceMan_Stop(s32, s32);
@@ -150,16 +150,16 @@ s32 SlgUnit_ResumeChar(void);
 
 void SlgUnitStateAtkNormal_BeginStep(void);
 
-M2C_UNK SlgUnit_CheckMdlNumber(s32, s32, s32, s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32, s32, s32, s32);
 
 s32 SlgUnitEntAx_GetSpiralIndex(void *arg0);
-M2C_UNK SlgUnitEnt_UpdateBodyMotion(void);
+M2C_UNK fn_800F4C60(void);
 
 void SlgUnitEnt_UpdateBodyEffect(void);
 
 s32 SlgUnitEntAx_GetSpiralAngle(void *arg0);
 
-void SlgUnitEntAx_StartArmMotion(void *arg0);
+void fn_800F4EEC(void *arg0);
 
 void *SlgUnitEntAx_ctor(SlgUnitEntAx *arg0) {
     M2C_UNK SlgUnit_ctor(void *a);
@@ -182,7 +182,7 @@ void *SlgUnitEntAxStateLockon_ctor(SlgUnitEntAxStateLockon *,void*,s32,s32,s32);
 void *SlgUnitEntAxStateAtkNormal_ctor(SlgUnitEntAxStateAtkNormal *,void*,s32,s32,s32);
 void *SlgUnitEntAxStateDestroy_ctor(SlgUnitEntAxStateDestroy *,void*,s32,s32,s32);
 s32 SlgUnitStateStay_ctor(void*,void*,s32,s32,s32);
-M2C_UNK SlgUnit_CheckMdlNumber(s32,s32,s32,s32);
+M2C_UNK SlgUnit_SetMdlNumber(s32,s32,s32,s32);
 u32 SlgUnit_RemapResId(void*,s32);
 void *SlgUnit_CreateAbkFromDesc(void*,s32,s32,s32);
 M2C_UNK SlgUnit_DeleteAbk(s32,s32);
@@ -241,7 +241,7 @@ p=(SlgUnitStateStay *)(GnkTask_New(0x60));if(p){
 SlgUnitStateStay_ctor(p,arg0,arg1,arg2,arg3);
 p->f10=SlgUnitEntAxStateStay_vtbl;
 p->f34.f0=&SlgUnitEntAxStateStay_vtbl[14];
-SlgUnit_CheckMdlNumber(p->f4C,2,0,-1);
+SlgUnit_SetMdlNumber(p->f4C,2,0,-1);
 p->f48|=2;}return p;
 case9:
 IzMtx_Identity(arg0->f4CC);
@@ -289,7 +289,7 @@ void SlgUnitEntAx_Phase3Pre(void *arg0) {
 }
 
 void SlgUnitEntAx_SlotB0(SlgUnitEntAx *arg0) {
-    M2C_UNK fn_801B7410(void *);
+    M2C_UNK SlgUnit_SlotB0(void *);
     M2C_UNK IzMtx_Copy(void *, void *);
     M2C_UNK IzMtx_Identity(void *);
     void IzMtx_CopyRotY(void *, void *, s32);
@@ -306,7 +306,7 @@ void SlgUnitEntAx_SlotB0(SlgUnitEntAx *arg0) {
         arg0->fA4 |= 0x02000000;
         arg0->fB0 |= 0x40;
     }
-    fn_801B7410(arg0);
+    SlgUnit_SlotB0(arg0);
     temp_r3 = arg0->f184;
     if (temp_r3 != NULL) {
         IzMtx_Copy(temp_r3, sp8);
@@ -387,10 +387,10 @@ void SlgUnitEntAx_OnMessage(SlgUnitEntAx *arg0, s32 arg1) {
 }
 
 void SlgUnitEntAx_UpdateBody(void *) {
-    M2C_UNK SlgUnitEnt_UpdateBodyMotion(void);
+    M2C_UNK fn_800F4C60(void);
     void SlgUnitEnt_UpdateBodyEffect(void);
 
-    SlgUnitEnt_UpdateBodyMotion();
+    fn_800F4C60();
     SlgUnitEnt_UpdateBodyEffect();
 }
 
@@ -565,16 +565,16 @@ void SlgUnitEntAxStateAtkNormal_Exit(SlgUnitEntAxStateAtkNormal *arg0) {
 }
 
 void SlgUnitEntAxStateAtkNormal_Kill(SlgUnitEntAxStateAtkNormal *arg0) {
-    M2C_UNK SlgUnitEnt_ResetAllPoses();
+    M2C_UNK fn_800F4ACC();
     M2C_UNK SlgUnitStateAtkNormal_Kill(void *);
 
-    SlgUnitEntAx_DeleteEffects((s32)arg0->f4C);
-    SlgUnitEnt_ResetAllPoses();
+    SlgUnitEntAx_DeleteAbks((s32)arg0->f4C);
+    fn_800F4ACC();
     SlgUnitStateAtkNormal_Kill(arg0);
 }
 
 void SlgUnitEntAxStateAtkNormal_OnMessage(SlgUnitEntAxStateAtkNormal *arg0, s32 arg1) {
-    void SlgUnitEntAx_StartArmMotion(void *);
+    void fn_800F4EEC(void *);
     s32 i;
     S800F4EEC *o;
 
@@ -588,7 +588,7 @@ void SlgUnitEntAxStateAtkNormal_OnMessage(SlgUnitEntAxStateAtkNormal *arg0, s32 
         }
         o = (S800F4EEC *)arg0->f4C;
         arg0->f68 = arg0->f4C->f238_p->f32C[i];
-        SlgUnitEntAx_StartArmMotion(o);
+        fn_800F4EEC(o);
         arg0->f88 = 1;
     }
 }
@@ -611,7 +611,7 @@ void SlgUnitEntAxStateDestroy_Phase1Pre(SlgUnitEntAxStateDestroy *arg0) {
     M2C_UNK SlgUnitAbk_AttachToUnit(void *, s32, s32);
     M2C_UNK SlgUnitAbk_SetCallback(void *, void *);
     M2C_UNK SlgSePlay(s32, s32, s32, s32, f32);
-    M2C_UNK SlgUnitEnt_ResetAllPoses();
+    M2C_UNK fn_800F4ACC();
     extern M2C_UNK fn_80193834();
     extern const f32 lbl_80572420;
     GnuMdlInfo *temp_r5;
@@ -643,13 +643,13 @@ void SlgUnitEntAxStateDestroy_Phase1Pre(SlgUnitEntAxStateDestroy *arg0) {
         temp_r30->fE8 |= 1;
         SlgSePlay(0x20, 0, 1, -1, lbl_80572420);
         if (arg0->f78 >= 0) {
-            SlgUnitEnt_ResetAllPoses();
+            fn_800F4ACC();
         }
         arg0->f74 = arg0->f74 + 1;
     }
     if (((s32)arg0->f4C->f4 & 0x08000000)
         && arg0->f78 >= 0) {
-        SlgUnit_CheckMdlNumber((s32)arg0->f4C, 2, 0, -1);
+        SlgUnit_SetMdlNumber((s32)arg0->f4C, 2, 0, -1);
     }
 }
 
@@ -770,7 +770,7 @@ s32 SlgThinkEntAxUpDown_ctor(SlgThinkEntAxUpDown *arg0, void *arg1, s32 arg2, s3
         p = arg0->f2C_a->f238_p;
         SlgVoiceMan_Play(o, p->f5E4, 0, p->f5E8);
     } else {
-        SlgUnitEntAx_StartArmMotion(owner);
+        fn_800F4EEC(owner);
         ActorVt_v44((Obj80406E20V *)arg0->f2C, 0xA, 1);
     }
     GnkPrintf((void *)SlgThinkEntAxUpDown_strings.s0, arg0->f40);
@@ -780,10 +780,10 @@ s32 SlgThinkEntAxUpDown_ctor(SlgThinkEntAxUpDown *arg0, void *arg1, s32 arg2, s3
 #pragma push
 
 void *SlgThinkEntAxUpDown_dtor(SlgThinkEntAxUpDown *arg0, s32 arg1) {
-    void SlgUnitEntAx_SetArmPose(void *, void *);
+    void SlgUnitEntAx_SetPartOffset(void *, void *);
     void SlgThinkEntAxUpDown_NotifyBody(SlgThinkEntAxUpDown *);
-    void SlgUnitEntAx_DeleteEffects(s32);
-    M2C_UNK SlgUnitEnt_ResetAllPoses();
+    void SlgUnitEntAx_DeleteAbks(s32);
+    M2C_UNK fn_800F4ACC();
     M2C_UNK SlgUnitEnt_RecreateBodyEffect();
     M2C_UNK SlgUnit_RestoreMotion(s32);
     M2C_UNK SlgUnit_DeleteAbk(s32, s32);
@@ -798,11 +798,11 @@ void *SlgThinkEntAxUpDown_dtor(SlgThinkEntAxUpDown *arg0, s32 arg1) {
         obj->f10 = SlgThinkEntAxUpDown_vtbl;
         obj->f14 = &SlgThinkEntAxUpDown_vtbl[3];
         if (obj->f40 != 0) {
-            SlgUnitEntAx_SetArmPose(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138C, 0));
-            SlgUnitEntAx_SetArmPose(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138D, 0));
-            SlgUnitEntAx_SetArmPose(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138A, 0));
-            SlgUnitEntAx_SetArmPose(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138B, 0));
-            SlgUnitEntAx_SetArmPose(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138E, 0));
+            SlgUnitEntAx_SetPartOffset(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138C, 0));
+            SlgUnitEntAx_SetPartOffset(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138D, 0));
+            SlgUnitEntAx_SetPartOffset(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138A, 0));
+            SlgUnitEntAx_SetPartOffset(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138B, 0));
+            SlgUnitEntAx_SetPartOffset(obj->f2C, (void *)SlgUnits_FindByCharId(&gSlgWork->f64_s, 0x138E, 0));
             if ((s32)obj->f2C_a->f46C != 0) {
                 SlgUnit_RestoreMotion((s32)obj->f2C_a->f46C);
             }
@@ -815,8 +815,8 @@ void *SlgThinkEntAxUpDown_dtor(SlgThinkEntAxUpDown *arg0, s32 arg1) {
             }
         } else {
             SlgThinkEntAxUpDown_NotifyBody(arg0);
-            SlgUnitEntAx_DeleteEffects((s32)(obj)->f2C);
-            SlgUnitEnt_ResetAllPoses();
+            SlgUnitEntAx_DeleteAbks((s32)(obj)->f2C);
+            fn_800F4ACC();
             SlgUnitEnt_RecreateBodyEffect();
             SlgUnit_DeleteAbk((s32)obj->f2C_a->f46C, 0x4E20);
             ((Obj80406E20V *) obj->f2C)->m801BE0F0(0xA);
@@ -831,9 +831,9 @@ void *SlgThinkEntAxUpDown_dtor(SlgThinkEntAxUpDown *arg0, s32 arg1) {
 #pragma pop
 }
 
-void SlgThinkEntAxUpDown_RemapMotions(s32, s32, s32);
+void SlgThinkEntAxUpDown_RemapResIds(s32, s32, s32);
 
-void SlgThinkEntAxUpDown_Execute(SlgThinkEntAxUpDown *arg0) {
+void SlgThinkEntAxUpDown_Phase2(SlgThinkEntAxUpDown *arg0) {
     s32 ok;
     f32 lim;
     f32 step;
@@ -870,14 +870,14 @@ void SlgThinkEntAxUpDown_Execute(SlgThinkEntAxUpDown *arg0) {
     }
     case 2: {
         s32 id = arg0->f3C;
-        SlgThinkEntAxUpDown_RemapMotions((s32)arg0, 0x1388, id);
-        SlgThinkEntAxUpDown_RemapMotions((s32)arg0, 0x1389, id);
-        SlgThinkEntAxUpDown_RemapMotions((s32)arg0, 0x138C, id);
-        SlgThinkEntAxUpDown_RemapMotions((s32)arg0, 0x138D, id);
-        SlgThinkEntAxUpDown_RemapMotions((s32)arg0, 0x138A, id);
-        SlgThinkEntAxUpDown_RemapMotions((s32)arg0, 0x138B, id);
-        SlgThinkEntAxUpDown_RemapMotions((s32)arg0, 0x138E, id);
-        SlgUnitEnt_UpdateBodyMotion();
+        SlgThinkEntAxUpDown_RemapResIds((s32)arg0, 0x1388, id);
+        SlgThinkEntAxUpDown_RemapResIds((s32)arg0, 0x1389, id);
+        SlgThinkEntAxUpDown_RemapResIds((s32)arg0, 0x138C, id);
+        SlgThinkEntAxUpDown_RemapResIds((s32)arg0, 0x138D, id);
+        SlgThinkEntAxUpDown_RemapResIds((s32)arg0, 0x138A, id);
+        SlgThinkEntAxUpDown_RemapResIds((s32)arg0, 0x138B, id);
+        SlgThinkEntAxUpDown_RemapResIds((s32)arg0, 0x138E, id);
+        fn_800F4C60();
         goto done;
     }
     case 0x64: {
@@ -924,7 +924,7 @@ void SlgThinkEntAxUpDown_Execute(SlgThinkEntAxUpDown *arg0) {
     arg0->f38_f += step;
 }
 
-void SlgThinkEntAxUpDown_RemapMotions(s32 arg0, s32 arg1, s32 arg2) {
+void SlgThinkEntAxUpDown_RemapResIds(s32 arg0, s32 arg1, s32 arg2) {
     extern T_lbl_8056FFBC *gSlgWork;
     M2C_UNK SlgUnits_FindByCharId(S8019F284 *, s32, s32);
     M2C_UNK SlgUnit_SetResRemap(s32, s32, s32);
@@ -990,7 +990,7 @@ s32 SlgUnitEntAxThinker_CreateThink(SlgUnitEntAxThinker *arg0, s32 arg1) {
     return 0;
 }
 
-s32 SlgUnitStateLockon_IsRangeVisible(void) {
+s32 SlgUnitStateLockon_Slot58(void) {
     return 1;
 }
 
@@ -1222,35 +1222,35 @@ void SlgUnit_Phase1Post();
 void SlgUnit_Phase2Post();
 void SlgUnit_Phase3Post();
 void SlgUnit_Phase4Post();
-void fn_801A789C();
-void fn_801A78F0();
-void fn_801A7A0C();
-void fn_801A7B10();
-void fn_801A7C78();
-void fn_801A7E28();
-void fn_801A8000();
-void fn_801A80F4();
-void fn_801A82DC();
-void fn_801A8368();
-void fn_801A8578();
-void fn_801A86D4();
-void fn_801A8AB8();
-void fn_801A8D50();
-void fn_801A8DE0();
-void fn_801A8EBC();
+void SlgUnit_Slot74();
+void SlgUnit_Slot78();
+void SlgUnit_Slot7C();
+void SlgUnit_Slot80();
+void SlgUnit_Slot84();
+void SlgUnit_SlotB4();
+void SlgUnit_Slot88();
+void SlgUnit_Slot8C();
+void SlgUnit_Slot90();
+void SlgUnit_Slot94();
+void SlgUnit_Slot98();
+void SlgUnit_Slot9C();
+void SlgUnit_SlotA0();
+void SlgUnit_SlotA4();
+void SlgUnit_SlotA8();
+void SlgUnit_SlotAC();
 void SlgUnit_Draw();
-void fn_801B9138();
+void SlgUnit_Slot70();
 void SlgUnit_SaveState();
 void SlgUnit_LoadState();
 void SlgUnit_PlaySe();
 void SlgUnit_StopSe();
 void SlgUnitStateBase_Phase4Pre();
-void fn_801BF250();
-void fn_801BFB38();
+void SlgUnit_Slot60();
+void SlgUnit_Slot64();
 void SlgUnit_EnableCollision();
 void SlgUnit_DisableCollision();
-void fn_801C0258();
-void fn_801C03C4();
+void SlgUnit_SlotD0();
+void SlgUnit_Slot6C();
 void SlgThinkCtrl_Kill();
 void SlgThinkCtrl_Phase2Pre();
 void SlgThinkCtrl_Phase3Pre();
@@ -1275,7 +1275,7 @@ void *SlgUnitEntAxThinker_vtbl[23] = {
 void *SlgThinkEntAxUpDown_vtbl[11] = {
     0, 0, &SlgThinkEntAxUpDown_dtor, 0,
     0, &SlgThinkEntAxUpDown_dtorThunk, &SlgMsgNode_BroadcastMessage, &SlgMsgNode_OnMessage,
-    &SlgThinkEntAxUpDown_Execute, &SlgThinkBase_Phase3, &SlgThinkBase_Phase4
+    &SlgThinkEntAxUpDown_Phase2, &SlgThinkBase_Phase3, &SlgThinkBase_Phase4
 };
 void *SlgUnitEntAxStateDestroy_vtbl[22] = {
     0, 0, &SlgUnitEntAxStateDestroy_dtor, &SlgUnitEntAxStateDestroy_Phase1Pre,
@@ -1299,7 +1299,7 @@ void *SlgUnitEntAxStateLockon_vtbl[24] = {
     &IzTask_Phase3Post, &SlgUnitStateLockon_Phase4Pre, &IzTask_Phase4Post, &IzTask_CanDelete,
     &IzTask_Slot30, &SlgUnitEntAxStateLockon_Kill, 0, 0,
     &SlgUnitEntAxStateLockon_dtorThunk, &SlgMsgNode_BroadcastMessage, &SlgUnitStateLockon_OnMessageThunk, &SlgUnitEntAxStateLockon_Exit,
-    &SlgUnitStateBase_CanChangeState, &SlgUnitStateLockon_Procedure, &SlgUnitStateLockon_IsRangeVisible, &SlgUnitStateLockon_Slot5C
+    &SlgUnitStateBase_CanChangeState, &SlgUnitStateLockon_Procedure, &SlgUnitStateLockon_Slot58, &SlgUnitStateLockon_Slot5C
 };
 void *SlgUnitEntAxStateStay_vtbl[21] = {
     0, 0, &SlgUnitEntAxStateStay_dtor, &IzTask_Phase1Pre,
@@ -1316,14 +1316,14 @@ void *SlgUnitEntAx_vtbl[57] = {
     &IzTask_Slot30, &SlgUnitEntAx_Kill, 0, 0,
     &SlgUnitEntAx_dtorThunk, &SlgUnitEntAx_BroadcastMessageThunk, &SlgUnitEntAx_OnMessageThunk, &SlgUnitEntAx_OnMessage,
     &SlgUnitEntAx_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnitEntAx_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &SlgUnitEntAx_SlotB0, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnitEntAx_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnitEntAx_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnit_SuspendChar,
     &SlgUnit_ResumeChar
 };
 

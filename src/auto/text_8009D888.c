@@ -84,7 +84,7 @@ typedef struct S800A23A8_temp_r3 {
     s32 f2AC;
     s32 f2B0;
 } S800A23A8_temp_r3;
-#include "cls/ScrHandle.h"
+#include "cls/ScrProcess.h"
 struct Pool_lbl_803B8BCC {
     char s0[1];
     char s1[4];
@@ -1881,8 +1881,8 @@ void ScrCoreCmd_Return(ScrCoreInst *arg0) {
 }
 
 void ScrCoreCmd_Module(ScrCoreInst *arg0) {
-void *ScrProcess_CreateChild(s32,s32);
-M2C_UNK ScrProcess_WriteFlag();
+void *ScrHandle_CreateChild(s32,s32);
+M2C_UNK ScrHandle_WriteFlag();
 Variant v,v2;
 s32 name;
 void *str;
@@ -1893,7 +1893,7 @@ S8009D888_obj *obj;
 s32 count;
 if(arg0->f24!=2) name=(s32)lbl_8056ED60;
 else { str=arg0->f18; if(str!=NULL)name=(s32)str+12;else name=gIzEmptyString; }
-p=ScrProcess_CreateChild((s32)arg0->f294,name);
+p=ScrHandle_CreateChild((s32)arg0->f294,name);
 if(p==NULL){
 v.obj=NULL;v.value.i=-1;v.type=0;
 arg0->f2BC|=0x80;
@@ -1901,7 +1901,7 @@ ScrValue_Assign(&arg0->f29C, &v);
 if((s32)&v.obj!=0){obj=v.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(count==0)IzFree(obj,0);}}
 }else{
 entry=&arg0->f28;
-for(i=1;i<arg0->f10;entry++,i++)ScrProcess_WriteFlag(p,5,i-1,entry);
+for(i=1;i<arg0->f10;entry++,i++)ScrHandle_WriteFlag(p,5,i-1,entry);
 p->f660=arg0->f10-1;
 v2.obj=NULL;v2.value.i=0;v2.type=0;
 arg0->f2BC|=0x80;
@@ -1914,10 +1914,10 @@ if((s32)&v2.obj!=0){obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(co
 
 void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
     s32 ScrSystem_Get(void);
-    s32 ScrSystem_CreateHandle(void *, s32, s32, s32, s32);
-    void *ScrSystem_FindHandle(s32, s32);
-    s32 ScrHandle_GetCurrentProcess(void *);
-    M2C_UNK ScrProcess_WriteFlag(s32, s32, s32, void *);
+    s32 ScrSystem_CreateProcess(void *, s32, s32, s32, s32);
+    void *ScrSystem_FindProcess(s32, s32);
+    s32 ScrProcess_GetCurrentHandle(void *);
+    M2C_UNK ScrHandle_WriteFlag(s32, s32, s32, void *);
     s32 name;
     void *str;
     S800A19D4_q *q;
@@ -1926,7 +1926,7 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
     s32 a;
     S8009D888_obj *obj;
     Variant *entry;
-    ScrHandle *obj2;
+    ScrProcess *obj2;
     void *id;
     s32 i;
     s32 count;
@@ -1947,7 +1947,7 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
     q = p->f650;
     a = p->f14;
     b = q->f14;
-    b = ScrSystem_CreateHandle((void *) ScrSystem_Get(), a, name, 1, b);
+    b = ScrSystem_CreateProcess((void *) ScrSystem_Get(), a, name, 1, b);
     if (b == 0) {
         v.obj = NULL;
         v.value.i = 0;
@@ -1965,11 +1965,11 @@ void ScrCoreCmd_Thread(ScrCoreInst *arg0) {
             }
         }
     } else {
-        obj2 = ScrSystem_FindHandle(ScrSystem_Get(), b);
-        id = (void *) ScrHandle_GetCurrentProcess(obj2);
+        obj2 = ScrSystem_FindProcess(ScrSystem_Get(), b);
+        id = (void *) ScrProcess_GetCurrentHandle(obj2);
         entry = &arg0->f28;
         for (i = 1; i < arg0->f10; entry++, i++) {
-            ScrProcess_WriteFlag((s32) id, 5, i - 1, entry);
+            ScrHandle_WriteFlag((s32) id, 5, i - 1, entry);
         }
         obj2->f4 |= 0x1000;
         v2.obj = NULL;
@@ -1998,7 +1998,7 @@ void ScrCoreCmd_Process(void) {
 
 void ScrCoreCmd_DeleteThread(ScrCoreInst *arg0) {
 s32 ScrSystem_Get(void);
-void *ScrSystem_FindHandle(s32,s32);
+void *ScrSystem_FindProcess(s32,s32);
 Variant v,v2;
 s32 value;
 S800A1B64_p *p;
@@ -2007,7 +2007,7 @@ s32 count;
 if(arg0->f24==0)value=arg0->f14;
 else if(arg0->f24==1)value=(s32)arg0->f14_v.value.f;
 else value=0;
-p=ScrSystem_FindHandle(ScrSystem_Get(),value);
+p=ScrSystem_FindProcess(ScrSystem_Get(),value);
 if(p==NULL){
 v.obj=NULL;v.value.i=0;v.type=0;
 arg0->f2BC|=0x80;
@@ -2025,7 +2025,7 @@ if((s32)&v2.obj!=0) {obj=v2.obj;if(obj!=NULL){count=obj->f8-1;obj->f8=count;if(c
 
 void ScrCoreCmd_CheckExistThread(ScrCoreInst *arg0) {
 s32 ScrSystem_Get(void);
-void *ScrSystem_FindHandle(s32,s32);
+void *ScrSystem_FindProcess(s32,s32);
 Variant v,v2;
 s32 value;
 S8009D888_obj *obj;
@@ -2033,7 +2033,7 @@ s32 count;
 if(arg0->f24==0) value=arg0->f14;
 else if(arg0->f24==1) value=(s32)arg0->f14_v.value.f;
 else value=0;
-if(ScrSystem_FindHandle(ScrSystem_Get(),value)!=NULL) {
+if(ScrSystem_FindProcess(ScrSystem_Get(),value)!=NULL) {
 v.obj=NULL;
 v.value.i=1;
 v.type=0;
@@ -2053,7 +2053,7 @@ if((s32)&v2.obj != 0) { obj=v2.obj; if((s32)obj != 0) { count=obj->f8-1; obj->f8
 void ScrCoreCmd_StopReqThread(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 ScrSystem_Get();
-    void *ScrSystem_FindHandle(s32, s32);
+    void *ScrSystem_FindProcess(s32, s32);
     Variant v;
     S8009D888_obj *obj;
     s32 count;
@@ -2067,7 +2067,7 @@ void ScrCoreCmd_StopReqThread(ScrCoreInst *arg0) {
     } else {
         value = 0;
     }
-    p = ScrSystem_FindHandle(ScrSystem_Get(), value);
+    p = ScrSystem_FindProcess(ScrSystem_Get(), value);
     if (p != NULL) {
         p->f4 |= 0x2000;
     }
@@ -2116,7 +2116,7 @@ void ScrCoreCmd_CheckStopReqThread(ScrCoreInst *arg0) {
 void ScrCoreCmd_WaitThread(ScrCoreInst *arg0) {
     M2C_UNK ScrValue_Assign(Variant *, Variant *);
     s32 ScrSystem_Get();
-    void *ScrSystem_FindHandle(s32, s32);
+    void *ScrSystem_FindProcess(s32, s32);
     Variant v;
     S8009D888_obj *obj;
     s32 count;
@@ -2129,7 +2129,7 @@ void ScrCoreCmd_WaitThread(ScrCoreInst *arg0) {
     } else {
         value = 0;
     }
-    if (ScrSystem_FindHandle(ScrSystem_Get(), value) == NULL) {
+    if (ScrSystem_FindProcess(ScrSystem_Get(), value) == NULL) {
         v.obj = NULL;
         v.value.i = 0;
         v.type = 0;

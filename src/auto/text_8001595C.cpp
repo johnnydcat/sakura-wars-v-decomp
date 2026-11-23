@@ -149,7 +149,7 @@ s32 GnkEnvIsLastOnly(void);
 
 void GnkFileUpdate(void);
 
-void fn_800106B0(void);
+void GnkAdxUpdate(void);
 
 s32 GnkMainHeapAlloc(s32 arg0, s32 arg1);
 
@@ -189,8 +189,8 @@ void GnkPadClient_RecordFrame(GnkPadClient *arg0);
 s32 GnkPadClient_PlaybackFrame(void *ptr);
 s32 GnkPadClient_PlaybackFrame(void *ptr);
 
-void fn_80014F44(void *arg0);
-void fn_80014F44(void *arg0);
+void GnkPadClient_PostUpdate(void *arg0);
+void GnkPadClient_PostUpdate(void *arg0);
 
 void GnkPadClient_Update(GnkPadClient *arg0);
 
@@ -382,7 +382,7 @@ void GnkEndFrame(void) {
     M2C_UNK HyPerfMeter_Draw();
     M2C_UNK HySystem_EndFrame();
     HyPerfMeter_Draw();
-    fn_800106B0();
+    GnkAdxUpdate();
     HySystem_EndFrame();
 }
 

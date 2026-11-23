@@ -319,7 +319,7 @@ void *Variant_dtor(T_fn_80007508_arg0_6 *arg0, s32 arg1) {
 typedef struct T_fn_80007584_arg0_6 {
     RefObj * f0;
 } T_fn_80007584_arg0_6;
-void *ScrObjRef_dtor(T_fn_80007584_arg0_6 *arg0, s32 arg1) {
+void *RefObjHandle_dtor(T_fn_80007584_arg0_6 *arg0, s32 arg1) {
     M2C_UNK GnkDelete(void *);
     M2C_UNK IzFree(void *, s32);
     RefObj *obj;
@@ -427,7 +427,7 @@ s32 SysGetHeroineState(s32 arg0) {
     return result;
 }
 
-s32 SysIsHeroineMet(s32 arg0) {
+s32 SysIsHeroineStatePositive(s32 arg0) {
     s32 SysGetHeroineState(s32);
 
     return SysGetHeroineState(arg0) > 0;
@@ -550,7 +550,7 @@ s32 fn_80007BA4(void) {
 void SysSortHeroinesByTrust(s32 *arg0, s32 arg1) {
  M2C_UNK ScrReadFlag(void *, s32, s32);
  M2C_UNK IzFree(void *, s32);
- s32 SysIsHeroineMet(s32);
+ s32 SysIsHeroineStatePositive(s32);
  s32 SysGetTrust(s32);
  Variant v;
  s32 selected;
@@ -569,8 +569,8 @@ void SysSortHeroinesByTrust(s32 *arg0, s32 arg1) {
  while(changed) {
  p=base; changed=0;
  for(i=0;i<arg1-1;p++,i++){
- a=SysIsHeroineMet(p[0])?SysGetTrust(p[0]):-1000000;
- b=SysIsHeroineMet(p[1])?SysGetTrust(p[1]):-1000000;
+ a=SysIsHeroineStatePositive(p[0])?SysGetTrust(p[0]):-1000000;
+ b=SysIsHeroineStatePositive(p[1])?SysGetTrust(p[1]):-1000000;
  if(selected==p[0]) a=1000000;
  if(selected==p[1]) b=1000000;
  c=a*10; d=b*10;
@@ -837,7 +837,7 @@ list=lbl_803B3220;
 SysSortHeroinesByTrust(list.entries,5);
 selected=list.entries[0];
 if(result==7) return 13;
-if(SysIsHeroineMet(selected)) {
+if(SysIsHeroineStatePositive(selected)) {
 if(fn_800081D0()==0 && selected==2 && SysGetHeroineState(2)==2) return 2;
 result=(selected-2)*2+3;
 if(fn_800081D0()) result++;
@@ -1009,7 +1009,7 @@ ScrWriteFlag(0,0,&j);
 if (&j.obj_r != NULL) { obj=j.obj_r; if(obj && --obj->f8==0) IzFree(obj,0); }
 
 }
-s32 fn_80008B0C(void) {
+s32 SysHasClearData(void) {
     M2C_UNK ScrReadFlag(void *, s32, s32);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;
@@ -1520,11 +1520,11 @@ s32 SysOptionGetRingtone(void) {
     return fn_80009168(lbl_803B3278, result);
 }
 
-s32 SysGetRingtoneSeByIndex(s32 arg0) {
+s32 SysGetRingtoneVoiceByIndex(s32 arg0) {
     s32 SysRingtoneIndexToId(s32);
-    M2C_UNK SysGetRingtoneSe(s32);
+    M2C_UNK SysGetRingtoneVoice(s32);
 
-    return SysGetRingtoneSe(SysRingtoneIndexToId(arg0));
+    return SysGetRingtoneVoice(SysRingtoneIndexToId(arg0));
 }
 
 s32 SysIsRingtoneUnlocked(u32 arg0) {
@@ -1560,7 +1560,7 @@ s32 SysRingtoneIndexToId(s32 arg0) {
     return SysRingtoneIndexToId(0);
 }
 
-M2C_UNK SysGetRingtoneSe(s32 arg0) {
+M2C_UNK SysGetRingtoneVoice(s32 arg0) {
     extern const IdEntry SysRingtoneTable[];
     s32 SysRingtoneIndexToId(s32);
     M2C_UNK SysOptionGetRingtone();
@@ -1574,10 +1574,10 @@ M2C_UNK SysGetRingtoneSe(s32 arg0) {
             return SysRingtoneTable[i].c;
         }
     }
-    return SysGetRingtoneSe(1);
+    return SysGetRingtoneVoice(1);
 }
 
-void SysSetSystemDataMagic(void) {
+void SysSetSystemFlagB0(void) {
     M2C_UNK ScrWriteFlag(s32, s32, Variant *);
     M2C_UNK IzFree(void *, M2C_UNK);
     Variant v;

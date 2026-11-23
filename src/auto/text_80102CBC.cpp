@@ -277,9 +277,9 @@ void SlgUnitIwaB_Phase2Pre(SlgUnitIwaB *arg0) {
     void IzVec_Scale(void *, void *, f32);
     f32 IzItoF(s32);
     M2C_UNK IzVec_Add(f32 *, f32 *, s32);
-    s32 SlgUnitIwaB_CheckMapHit(s32, SlgUnit *, s32);
-    M2C_UNK SlgUnit_SaveTurnStartPos(s32);
-    s32 SlgUnitIwaB_IsOutOfArea(SlgUnitIwaB *, SlgUnit *);
+    s32 SlgUnitIwaB_CheckCollisionAt(s32, SlgUnit *, s32);
+    M2C_UNK SlgUnit_SavePosition(s32);
+    s32 SlgUnitIwaB_IsInArea(SlgUnitIwaB *, SlgUnit *);
     void SlgUnitIwaB_HoldUnit(s32 arg0, Actor80103ABC *arg1);
     M2C_UNK SlgCameraSysSetMode(s32);
     M2C_UNK GnuCameraCtrl_SetTarget(s32, f32 *);
@@ -360,7 +360,7 @@ void SlgUnitIwaB_Phase2Pre(SlgUnitIwaB *arg0) {
                 (lbl_805725EC < tmp[2] && tmp[2] < lbl_805725F0)) {
                 IzVec_Scale(dir, dir, lbl_805725F4);
             }
-            if (SlgUnitIwaB_CheckMapHit((s32)arg0, *(SlgUnit **)((u8 *)arg0->f4EC + off), (s32)dir) == 0) {
+            if (SlgUnitIwaB_CheckCollisionAt((s32)arg0, *(SlgUnit **)((u8 *)arg0->f4EC + off), (s32)dir) == 0) {
                 p = *(SlgUnit **)((u8 *)arg0->f4EC + off);
                 x = dir[0]; z = dir[2]; y = dir[1];
                 sumX = p->fBC + x;
@@ -402,8 +402,8 @@ void SlgUnitIwaB_Phase2Pre(SlgUnitIwaB *arg0) {
             p->fC8 = pos[3];
             p->fA4 |= 0x02000000;
             p->fB0 |= 0x40;
-            SlgUnit_SaveTurnStartPos((s32)arg0->f4EC[i]);
-            if (SlgUnitIwaB_IsOutOfArea(arg0, arg0->f4EC[i]) == 0) {
+            SlgUnit_SavePosition((s32)arg0->f4EC[i]);
+            if (SlgUnitIwaB_IsInArea(arg0, arg0->f4EC[i]) == 0) {
                 arg0->f4EC[i]->fAC |= 0x20;
                 n = arg0->f4EC[i]->f94;
                 if (lbl_8056FF6C == 0) {
@@ -583,7 +583,7 @@ s32 SlgUnitIwaB_ResumeChar(s32 arg0, s32 arg1) {
     return 0x20;
 }
 
-s32 SlgUnitIwaB_CheckMapHit(s32 self,SlgUnit *arg1, s32 arg2) {
+s32 SlgUnitIwaB_CheckCollisionAt(s32 self,SlgUnit *arg1, s32 arg2) {
     M2C_UNK SlgCollisionObj_ctor(void *, s8);
     M2C_UNK fn_80175364(void *, u32);
     M2C_UNK SlgUnit_UpdateTransform(void *);
@@ -669,7 +669,7 @@ s32 SlgUnitIwaB_CheckMapHit(s32 self,SlgUnit *arg1, s32 arg2) {
     return 0;
 }
 
-s32 SlgUnitIwaB_IsOutOfArea(SlgUnitIwaB *arg0,SlgUnit *arg1) {
+s32 SlgUnitIwaB_IsInArea(SlgUnitIwaB *arg0,SlgUnit *arg1) {
     extern const f32 lbl_805725E4;
     extern const f32 lbl_805725F0;
     f32 r[4];
@@ -688,7 +688,7 @@ s32 SlgUnitIwaB_IsOutOfArea(SlgUnitIwaB *arg0,SlgUnit *arg1) {
 }
 
 void SlgUnitIwaB_HoldUnit(s32 arg0, Actor80103ABC *arg1) {
-    M2C_UNK SlgUnit_SaveTurnStartPos(s32);
+    M2C_UNK SlgUnit_SavePosition(s32);
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
@@ -706,7 +706,7 @@ void SlgUnitIwaB_HoldUnit(s32 arg0, Actor80103ABC *arg1) {
         arg1->xA4 |= 0x2000000;
         arg1->xB0 = flags | 0x44;
         arg1->x3D4 = arg0 + 0x50C;
-        SlgUnit_SaveTurnStartPos((s32)arg1);
+        SlgUnit_SavePosition((s32)arg1);
     }
 }
 void SlgUnitIwaB_ReleaseUnit(SlgUnitIwaB *arg0, T8010351C_obj *arg1) {
@@ -1088,7 +1088,7 @@ void * SlgUnitIwaC_ctor(void *arg0);
 
 void *SlgUnit_FindNextAbk(s32 a);
 
-M2C_UNK fn_801B7410(void *);
+M2C_UNK SlgUnit_SlotB0(void *);
 
 /* .data 803FA6F0-803FA8C0 */
 void SlgUnitStateAtkNormal_Phase3Pre();
@@ -1104,35 +1104,35 @@ void SlgUnit_Phase2Post();
 void SlgUnit_Phase3Pre();
 void SlgUnit_Phase3Post();
 void SlgUnit_Phase4Post();
-void fn_801A789C();
-void fn_801A78F0();
-void fn_801A7A0C();
-void fn_801A7B10();
-void fn_801A7C78();
-void fn_801A7E28();
-void fn_801A8000();
-void fn_801A80F4();
-void fn_801A82DC();
-void fn_801A8368();
-void fn_801A8578();
-void fn_801A86D4();
-void fn_801A8AB8();
-void fn_801A8D50();
-void fn_801A8DE0();
-void fn_801A8EBC();
+void SlgUnit_Slot74();
+void SlgUnit_Slot78();
+void SlgUnit_Slot7C();
+void SlgUnit_Slot80();
+void SlgUnit_Slot84();
+void SlgUnit_SlotB4();
+void SlgUnit_Slot88();
+void SlgUnit_Slot8C();
+void SlgUnit_Slot90();
+void SlgUnit_Slot94();
+void SlgUnit_Slot98();
+void SlgUnit_Slot9C();
+void SlgUnit_SlotA0();
+void SlgUnit_SlotA4();
+void SlgUnit_SlotA8();
+void SlgUnit_SlotAC();
 void SlgUnit_Draw();
-void fn_801B9138();
+void SlgUnit_Slot70();
 void SlgUnit_BroadcastMessage();
 void SlgUnit_SaveState();
 void SlgUnit_LoadState();
 void SlgUnit_PlaySe();
 void SlgUnit_StopSe();
-void fn_801BF250();
-void fn_801BFB38();
+void SlgUnit_Slot60();
+void SlgUnit_Slot64();
 void SlgUnit_EnableCollision();
 void SlgUnit_DisableCollision();
-void fn_801C0258();
-void fn_801C03C4();
+void SlgUnit_SlotD0();
+void SlgUnit_Slot6C();
 void IzTask_Phase1Post();
 void IzTask_Phase2Post();
 void IzTask_Phase3Post();
@@ -1166,14 +1166,14 @@ void *SlgUnitIwaB_vtbl[58] = {
     &IzTask_Slot30, &SlgUnit_Kill, 0, 0,
     &SlgUnitIwaB_dtorThunk, &SlgUnit_BroadcastMessageThunk, &SlgUnitIwaB_OnMessageThunk, &SlgUnitIwaB_OnMessage,
     &SlgUnit_BroadcastMessage, &SlgUnit_Draw, &SlgUnit_PreDraw, &SlgUnitIwaB_CreateState,
-    &fn_801BF250, &fn_801BFB38, &SlgUnit_IsTurnSide, &fn_801C03C4,
-    &fn_801B9138, &fn_801A789C, &fn_801A78F0, &fn_801A7A0C,
-    &fn_801A7B10, &fn_801A7C78, &fn_801A8000, &fn_801A80F4,
-    &fn_801A82DC, &fn_801A8368, &fn_801A8578, &fn_801A86D4,
-    &fn_801A8AB8, &fn_801A8D50, &fn_801A8DE0, &fn_801A8EBC,
-    &fn_801B7410, &fn_801A7E28, &SlgUnit_PlaySe, &SlgUnit_StopSe,
+    &SlgUnit_Slot60, &SlgUnit_Slot64, &SlgUnit_IsTurnSide, &SlgUnit_Slot6C,
+    &SlgUnit_Slot70, &SlgUnit_Slot74, &SlgUnit_Slot78, &SlgUnit_Slot7C,
+    &SlgUnit_Slot80, &SlgUnit_Slot84, &SlgUnit_Slot88, &SlgUnit_Slot8C,
+    &SlgUnit_Slot90, &SlgUnit_Slot94, &SlgUnit_Slot98, &SlgUnit_Slot9C,
+    &SlgUnit_SlotA0, &SlgUnit_SlotA4, &SlgUnit_SlotA8, &SlgUnit_SlotAC,
+    &SlgUnit_SlotB0, &SlgUnit_SlotB4, &SlgUnit_PlaySe, &SlgUnit_StopSe,
     &SlgUnit_CreateThinker, &SlgUnit_ScriptCommand, &SlgUnit_EnableCollision, &SlgUnit_DisableCollision,
-    &fn_801C0258, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnitIwaB_SuspendChar,
+    &SlgUnit_SlotD0, &SlgUnit_SaveState, &SlgUnit_LoadState, &SlgUnitIwaB_SuspendChar,
     &SlgUnitIwaB_ResumeChar, 0
 };
 

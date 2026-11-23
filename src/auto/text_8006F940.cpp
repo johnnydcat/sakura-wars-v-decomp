@@ -689,7 +689,7 @@ void MrsFaceObjParts_Draw(MrsFaceObjParts *arg0)
   int new_var;
   u32 IzTexInfo_GetWidth(void *);
   u32 IzTexInfo_GetHeight(void *);
-  void HyDrawTexPoly(void *, s32, s32);
+  void HyDrawTexStripProj(void *, s32, s32);
   Quad70748 quad;
   f32 width;
   f32 height;
@@ -749,7 +749,7 @@ void MrsFaceObjParts_Draw(MrsFaceObjParts *arg0)
       quad.v[3].x = width;
       quad.v[3].y = height;
       quad.v[3].color = color;
-      HyDrawTexPoly(&quad, 4, new_var);
+      HyDrawTexStripProj(&quad, 4, new_var);
     }
   }
 }
@@ -918,7 +918,7 @@ extern void IzTask_Phase4Post();
 extern void IzTask_CanDelete();
 extern void IzTask_Slot30();
 extern void IzTask_Kill();
-extern void GnuParts_ResetState();
+extern void GnuParts_GetNodeMatrix();
 extern void GnuParts_GetNodeIndex();
 extern void GnuParts_CalcMatrix();
 extern void MrsUnit_Phase1Pre();
@@ -932,7 +932,7 @@ __declspec(section ".data") u32 lbl_803E7DD4[0x5] = { 0x5B537072, 0x6974655D, 0x
 __declspec(section ".data") u32 lbl_803E7DE8[0x6] = { 0x5B537072, 0x6974655D, 0x556E6B6E, 0x6F776E20, 0x53746174, 0x75730000 };
 __declspec(section ".data") u32 MrsFaceRes_vtbl[0x10] = { 0x0, 0x0, (u32)MrsFaceRes_dtor, (u32)IzTask_Phase1Pre, (u32)IzTask_Phase1Post, (u32)MrsFaceRes_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsFaceRes_IsType, 0x0 };
 __declspec(section ".data") u32 MrsFaceObj_vtbl[0x4] = { 0x0, 0x0, (u32)MrsFaceObj_dtor, (u32)MrsFaceObj_GetParts };
-__declspec(section ".data") u32 MrsFaceObjParts_vtbl[0x8] = { 0x0, 0x0, (u32)MrsFaceObjParts_dtor, (u32)MrsFaceObjParts_Draw, (u32)GnuParts_ResetState, (u32)GnuParts_GetNodeIndex, (u32)GnuParts_CalcMatrix, 0x0 };
+__declspec(section ".data") u32 MrsFaceObjParts_vtbl[0x8] = { 0x0, 0x0, (u32)MrsFaceObjParts_dtor, (u32)MrsFaceObjParts_Draw, (u32)GnuParts_GetNodeMatrix, (u32)GnuParts_GetNodeIndex, (u32)GnuParts_CalcMatrix, 0x0 };
 __declspec(section ".data") u32 MrsFaceResource_vtbl[0x10] = { 0x0, 0x0, (u32)MrsFaceResource_dtor, (u32)MrsUnit_Phase1Pre, (u32)IzTask_Phase1Post, (u32)IzTask_Phase2Pre, (u32)IzTask_Phase2Post, (u32)IzTask_Phase3Pre, (u32)IzTask_Phase3Post, (u32)IzTask_Phase4Pre, (u32)IzTask_Phase4Post, (u32)IzTask_CanDelete, (u32)IzTask_Slot30, (u32)IzTask_Kill, (u32)MrsFaceResource_SaveHsl, (u32)MrsUnit_PrintStatus };
 static Ptmf_80070C78 lbl_803E7EB0 = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_start };
 static Ptmf_80070C78 lbl_803E7EBC = { 0x0, 0xFFFFFFFF, (u32)MrsFaceResource_stop };

@@ -164,21 +164,21 @@ s32 AbkAction27_GetType(void) {
 typedef void Ret80046DF0;
 
 void AbkAction27_CalcEnter(AbkAction27 *arg0) {
-    Ret80046DF0 AbkAction27_LoadKey();
+    Ret80046DF0 AbkAction27_RandomizeParams();
     M2C_UNK AbkAction27_CalcWave(AbkAction27 *);
-    AbkAction27_LoadKey();
+    AbkAction27_RandomizeParams();
     AbkAction27_CalcWave(arg0);
     arg0->f0 |= 0x10000000;
 }
 
 void AbkAction27_CalcUpdate(AbkAction27 *arg0, f32 farg0) {
-Ret80046DF0 AbkAction27_LoadKey();
+Ret80046DF0 AbkAction27_RandomizeParams();
 M2C_UNK AbkAction27_CalcWave(AbkAction27 *);
 
 u32 raw;
 if(arg0->f0&1) {
 raw=arg0->f2C->f40;
-if((s32)((raw<<24)|((raw<<8)&0xFF0000)|((raw>>8)&0xFF00)|(raw>>24))==3 && 0.0f!=farg0) AbkAction27_LoadKey(arg0);
+if((s32)((raw<<24)|((raw<<8)&0xFF0000)|((raw>>8)&0xFF00)|(raw>>24))==3 && 0.0f!=farg0) AbkAction27_RandomizeParams(arg0);
 AbkAction27_CalcWave(arg0);
 }
 arg0->f0|=1;
@@ -200,9 +200,9 @@ void AbkAction27_CalcPost(AbkAction27 *arg0, s32 arg1) {
     }
 }
 
-Ret80046DF0 AbkAction27_LoadKey(AbkAction27 *arg0);
+Ret80046DF0 AbkAction27_RandomizeParams(AbkAction27 *arg0);
 
-Ret80046DF0 AbkAction27_LoadKey(AbkAction27 *arg0) {
+Ret80046DF0 AbkAction27_RandomizeParams(AbkAction27 *arg0) {
     f32 AbkAction_GetLocalTime(void *);
     s32 IzFtoU();
     f32 AbkAction27_RandRange(AbkAction27 *, s32, f32, f32);

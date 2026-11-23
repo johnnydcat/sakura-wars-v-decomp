@@ -132,7 +132,7 @@ typedef struct {
     s32 b;
 } PendingEntry;
 
-f32 lbl_8050D920[6];
+f32 gHyRenderTexSavedViewport[6];
 PendingEntry gHyLoaderQueue[0x200];
 u8 gHyLoaderThread[792];
 
@@ -229,7 +229,7 @@ s32 HySystem_CalcWorkSize(const Cfg726DC *arg0) {
 
 s32 HySystem_Init(const Cfg726DC *arg0,s32 arg1) {
 M2C_UNK IzMemCopy(void*,void*,s32); M2C_UNK IzMemSet(void*,s32,s32);
-void IzGfx_Init(void*,s32,s32); void HyShader_InitTable(void); s32 fn_8039ADCC(void);
+void IzGfx_Init(void*,s32,s32); void HyDescTable_Init(void); s32 fn_8039ADCC(void);
 void IzVideo_SetPreCopyCallback(s32); void IzVideo_SetRetraceCallback(s32); void fn_8039D200(s32,s32);
 M2C_UNK IzView_SetMode(s32,void*); M2C_UNK IzView_SetScreenSize(void*,f32,f32);
 void IzView_SetOffset(f32,f32); M2C_UNK IzView_SetScissor(f32,f32,f32,f32); M2C_UNK IzView_SetNear(f32); M2C_UNK IzView_SetFar(f32);
@@ -247,7 +247,7 @@ params[2]=arg0->x2C;
 params[3]=arg0->x18;
 params[4]=arg0->x1C;
 params[5]=arg0->x20;
-IzGfx_Init(params,arg1,arg0->x28);HyShader_InitTable();base=fn_8039ADCC();
+IzGfx_Init(params,arg1,arg0->x28);HyDescTable_Init();base=fn_8039ADCC();
 size=(arg0->x34+63)&~63;state->f7C=base;base+=size;state->f8C=base;state->f80=size;size2=(arg0->x30+63)&~63;state->f90=size2;base+=size2;state->fB8=base+64;state->fBC=(arg0->x3C+63)&~63;
 
 state->fC8=64.0f;
@@ -350,7 +350,7 @@ s32 HySystem_BeginFrame(void) {
 }
 
 s32 HySystem_EndFrame(void) {
-    M2C_UNK HyDbgPrint_Render();
+    M2C_UNK HyDbgPrint_SetupView();
     M2C_UNK HyEnv_ResetAll();
     void HyFrameAlloc_Reset(void);
     u64 IzGetTime(void);
@@ -358,7 +358,7 @@ s32 HySystem_EndFrame(void) {
     M2C_UNK IzFrame_FlipXfb();
     extern T_lbl_8050D8F8 gHyDisplay;
 
-    HyDbgPrint_Render();
+    HyDbgPrint_SetupView();
     IzFrame_End(gHyDisplay.f4 - 1);
     HyTexCapture_UpdateAll();
     IzFrame_FlipXfb();
@@ -506,12 +506,12 @@ void HySystem_SetFrameInterval(s32 arg0) {
 #pragma dont_inline on
 
 s32 HySystem_BeginRenderTexture(S803730C8 *arg0,S803730C8 *arg1,s32 arg2,s32 arg3){
-extern S803730C8 *lbl_80570A44;
+extern S803730C8 *gHyRenderTexTarget;
 extern S803730C8 *lbl_80570A48;
-extern f32 lbl_80570A38;
-extern f32 lbl_80570A3C;
-extern f32 lbl_8050D920[6];
-extern s32 lbl_80570A40;
+extern f32 gHyRenderTexSavedWidth;
+extern f32 gHyRenderTexSavedHeight;
+extern f32 gHyRenderTexSavedViewport[6];
+extern s32 gHyRenderTexSavedViewMode;
 
 s32 fn_8039FE3C(s32,void*,void*,s32);
 s32 IzTexInfo_GetWidth(void*);
@@ -525,15 +525,15 @@ f32 saved[6];
 u32 width,height;
 GfxState *state = &gHySystem;
 if(!fn_8039FE3C(state->f74,&arg0->f3C->f68,&arg1->f3C->f68,arg3))return 0;
-lbl_80570A44=arg0;lbl_80570A48=arg1;
-lbl_80570A38=HySystem_GetScreenWidth();lbl_80570A3C=HySystem_GetScreenHeight();lbl_80570A40=HySystem_GetViewMode();
+gHyRenderTexTarget=arg0;lbl_80570A48=arg1;
+gHyRenderTexSavedWidth=HySystem_GetScreenWidth();gHyRenderTexSavedHeight=HySystem_GetScreenHeight();gHyRenderTexSavedViewMode=HySystem_GetViewMode();
 width=IzTexInfo_GetWidth(&arg0->f3C->f68);
 height=IzTexInfo_GetHeight(&arg0->f3C->f68);
 if(!arg2)height*=2;
 HySystem_SetScreenWidth(IzUtoF(width));HySystem_SetScreenHeight(IzUtoF(height));HySystem_SetViewMode(arg2);
 GXGetViewportv(saved);
-lbl_8050D920[0]=saved[0];lbl_8050D920[1]=saved[1];lbl_8050D920[2]=saved[2];
-lbl_8050D920[3]=saved[3];lbl_8050D920[4]=saved[4];lbl_8050D920[5]=saved[5];
+gHyRenderTexSavedViewport[0]=saved[0];gHyRenderTexSavedViewport[1]=saved[1];gHyRenderTexSavedViewport[2]=saved[2];
+gHyRenderTexSavedViewport[3]=saved[3];gHyRenderTexSavedViewport[4]=saved[4];gHyRenderTexSavedViewport[5]=saved[5];
 GXSetViewport(0.0f,state->fC8,width,height,saved[4],saved[5]);
 GXSetScissor(0,__cvt_fp2unsigned(state->fC8),width,height);
 return 1;
@@ -544,11 +544,11 @@ return 1;
 #pragma dont_inline on
 
 void HySystem_EndRenderTexture(void){
-extern S803730C8 *lbl_80570A44;
-extern s32 lbl_80570A40;
-extern f32 lbl_80570A38;
-extern f32 lbl_80570A3C;
-extern f32 lbl_8050D920[6];
+extern S803730C8 *gHyRenderTexTarget;
+extern s32 gHyRenderTexSavedViewMode;
+extern f32 gHyRenderTexSavedWidth;
+extern f32 gHyRenderTexSavedHeight;
+extern f32 gHyRenderTexSavedViewport[6];
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCopySrc(s32,u16,u16,u16);
 M2C_UNK GXSetTexCopyDst(u16,u16,s32,s32);
@@ -559,15 +559,15 @@ M2C_UNK GXSetScissor(s32,s32,s32,s32);
 M2C_UNK fn_8039FE44(s32);
 RenderTex *p;
 GfxState *state = &gHySystem;
-if(lbl_80570A44){p=&lbl_80570A44->f3C->f68;
+if(gHyRenderTexTarget){p=&gHyRenderTexTarget->f3C->f68;
 if(p->f2C){
 GXSetTexCopySrc(0,(u16)state->fC8,p->f4,p->f6);
 GXSetTexCopyDst(p->f4,p->f6,p->f14,0);
 GXCopyTex(p->f2C,0);GXPixModeSync();
 }}
-HySystem_SetViewMode(lbl_80570A40);HySystem_SetScreenWidth(lbl_80570A38);HySystem_SetScreenHeight(lbl_80570A3C);
-GXSetViewport(lbl_8050D920[0],lbl_8050D920[1],lbl_8050D920[2],lbl_8050D920[3],lbl_8050D920[4],lbl_8050D920[5]);
-GXSetScissor(__cvt_fp2unsigned(lbl_8050D920[0]),__cvt_fp2unsigned(lbl_8050D920[1]),__cvt_fp2unsigned(lbl_8050D920[2]),__cvt_fp2unsigned(lbl_8050D920[3]));
+HySystem_SetViewMode(gHyRenderTexSavedViewMode);HySystem_SetScreenWidth(gHyRenderTexSavedWidth);HySystem_SetScreenHeight(gHyRenderTexSavedHeight);
+GXSetViewport(gHyRenderTexSavedViewport[0],gHyRenderTexSavedViewport[1],gHyRenderTexSavedViewport[2],gHyRenderTexSavedViewport[3],gHyRenderTexSavedViewport[4],gHyRenderTexSavedViewport[5]);
+GXSetScissor(__cvt_fp2unsigned(gHyRenderTexSavedViewport[0]),__cvt_fp2unsigned(gHyRenderTexSavedViewport[1]),__cvt_fp2unsigned(gHyRenderTexSavedViewport[2]),__cvt_fp2unsigned(gHyRenderTexSavedViewport[3]));
 fn_8039FE44(state->f74);
 }
 #pragma pop
@@ -712,10 +712,10 @@ u64 IzTicksToMicroseconds(u64 arg0);
 void IzGxSetCopyClear(const Color4f *arg0);
 
 #pragma force_active on
-f32 lbl_80570A38 = 0;  /* 0x80570A38 */
-f32 lbl_80570A3C = 0;  /* 0x80570A3C */
-s32 lbl_80570A40 = 0;  /* 0x80570A40 */
-S803730C8 *lbl_80570A44 = 0;  /* 0x80570A44 */
+f32 gHyRenderTexSavedWidth = 0;  /* 0x80570A38 */
+f32 gHyRenderTexSavedHeight = 0;  /* 0x80570A3C */
+s32 gHyRenderTexSavedViewMode = 0;  /* 0x80570A40 */
+S803730C8 *gHyRenderTexTarget = 0;  /* 0x80570A44 */
 S803730C8 *lbl_80570A48 = 0;  /* 0x80570A48 */
 void *gHyLoaderStack = 0;  /* 0x80570A4C */
 s32 gHyLoaderRunning = 0;  /* 0x80570A50 */
