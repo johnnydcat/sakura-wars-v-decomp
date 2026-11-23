@@ -1,14 +1,33 @@
 #ifndef CLS_S80175A60_H
 #define CLS_S80175A60_H
-/* S80175A60: first parameter of fn_80175A44, fn_80175A60, fn_80175BA8, fn_80175C1C, fn_80175CA0, fn_80175CB0 */
+/* S80175A60: first parameter of fn_80175A44, fn_80175A60, fn_80175BA8, fn_80175C1C, fn_80175CA0, fn_80175CB0
+   (the stage collision object Obj80403858 of auto/text_80174E00.c: vtable lbl_80403858, ctor fn_80175410, alloc size 0x124) */
+typedef struct S80175A60_f34 S80175A60_f34;
+#define S80175A60_f34_MEMBERS \
+    void *f0; /* vtable &lbl_80403858[14] */ \
+    u8 p4[0x10];
+struct S80175A60_f34 { S80175A60_f34_MEMBERS }; /* built by fn_8019A248 */
+typedef struct S80175A60_f48 S80175A60_f48;
+#define S80175A60_f48_MEMBERS \
+    u8 p0[0xB8]; \
+    void *fB8; /* vtable &lbl_80403858[19] */
+struct S80175A60_f48 { S80175A60_f48_MEMBERS }; /* built by fn_80060BCC; the collision set fn_80061018 / fn_8006103C search */
+typedef struct S80175A60_f104 S80175A60_f104;
+#define S80175A60_f104_MEMBERS \
+    u8 p0[0x4]; \
+    s32 *f4; \
+    void *f8; /* vtable &lbl_80403858[22] */
+struct S80175A60_f104 { S80175A60_f104_MEMBERS }; /* built by fn_8006343C; the transform fn_80061018 / fn_80060E00 take */
 #define S80175A60_MEMBERS \
     u8 p0[0x4]; \
     u32 f4; \
     u8 p8[0x18]; \
     u8 *f20; \
-    u8 p24[0xE4]; \
-    s32 *f108; \
-    u8 p10C[0x8]; \
+    u8 p24[0x10]; \
+    struct S80175A60_f34 f34; \
+    struct S80175A60_f48 f48; \
+    union { struct S80175A60_f104 f104; struct { u8 p104[0x4]; s32 *f108; }; }; \
+    u8 p110[0x4]; \
     u8 *f114; \
     u8 p118[0x8]; \
     u32 f120;

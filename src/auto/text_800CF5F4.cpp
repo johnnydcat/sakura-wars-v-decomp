@@ -978,7 +978,7 @@ if(list->f34<=0) p=0;
 else p=(S800D85C8 *)fn_800D861C(list,1);
 if (__rlwnm(1, __cntlzw(p->f34), 31, 31)) id=-1;
 else id=((fn_800D85C8(p,p->f1C)))->f14;
-e->f18= (void *)((id==1));
+e->f18=(id==1);
 list=arg0->f50;
 if(list->f34<=0) e=0;
 else e=(Obj803ED3F0 *)fn_800D861C(list,3);

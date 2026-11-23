@@ -1055,7 +1055,7 @@ if(arg0->f18==0) goto fail; /* goto ladder: a switch compiles to a different com
 fn_8037EEDC((s32)arg0->f18,0,(u32)(arg0->f14)->f20*4);
 for(i=0;i<(u32)(arg0->f14)->f20;i++){
 obj=(Obj803ECA38 *)(fn_8000D760(0x18));
-if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2FD4(obj, ((s32 *)((arg0->f14)->f24))[i]));
+if(obj!=0) obj=(Obj803ECA38 *)(fn_800C2FD4(obj, (s32)(arg0->f14)->f24_r[i]));
 arg0->f18[i]=obj;
 if(arg0->f18[i]==0) goto fail;
 }

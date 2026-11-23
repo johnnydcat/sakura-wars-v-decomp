@@ -35,13 +35,18 @@ typedef struct Obj803E5148_f10_link {
     s32 f4;
     s32 f8; /* node index */
 } Obj803E5148_f10_link;
+/* Obj803E5148_f18: Obj803E5148_f14_fB8.f18[i], the record Obj803E5148.f18 selects (fn_8001F8E8) */
+typedef struct Obj803E5148_f18 {
+    u32 f0; /* flags (4: scaled) */
+    u32 f4; /* resource id (fn_800239E8) */
+} Obj803E5148_f18;
 /* Obj803E5148_f14_fB8: Obj803E5148_f14.fB8[i] */
 typedef struct Obj803E5148_f14_fB8 {
     u8 p0[0x4];
     u32 f4;
     u8 p8[0xC];
     s32 f14;
-    s32 *f18;
+    struct Obj803E5148_f18 **f18; /* f14 records */
 } Obj803E5148_f14_fB8;
 /* Obj803E5148_f14: an entry (node descriptor) of the ABDA data: Obj803E5148_f10.f44[i], selected by fn_8001F110 into
  * Obj803E5148.f14; Obj803E5160.f94 (merged: auto/text_8001E134.cpp's T_fn_8001F808_obj, the old Obj803E5160_f94) */
@@ -52,7 +57,7 @@ typedef struct Obj803E5148_f14 {
     f32 fC;
     f32 f10;
     f32 f14;
-    u8 p18[0x4];
+    f32 f18;
     f32 f1C;
     f32 f20;
     f32 f24;
@@ -69,10 +74,15 @@ typedef struct Obj803E5148_f14 {
     f32 f50;
     f32 f54;
     s32 f58;
-    u8 p5C[0xC];
+    u32 f5C;
+    u32 f60;
+    u32 f64;
     u32 f68;
     s32 f6C;
-    u8 p70[0x10];
+    f32 f70;
+    f32 f74;
+    f32 f78;
+    f32 f7C;
     s32 f80;
     u32 f84; /* inline data from here (Obj803E5160.f68) */
     u32 **f88;
@@ -82,7 +92,9 @@ typedef struct Obj803E5148_f14 {
     u32 f9C;
     u32 **fA0;
     u32 fA4;
-    u8 pA8[0xC];
+    u32 fA8;
+    u32 fAC;
+    u32 fB0;
     u32 fB4;
     struct Obj803E5148_f14_fB8 **fB8;
 } Obj803E5148_f14;
@@ -109,7 +121,9 @@ typedef struct Obj803E5148_f10 Obj803E5148_f10;
 struct Obj803E5148_f10 { Obj803E5148_f10_MEMBERS };
 typedef struct Obj803E5160_fB8 Obj803E5160_fB8;
 #define Obj803E5160_fB8_MEMBERS \
-    u8 p0[0x78]; \
+    u8 p0[0x68]; \
+    void *f68; /* the resource bank (fn_800239E8) */ \
+    u8 p6C[0xC]; \
     f32 f78; \
     f32 f7C; \
     s32 f80; \
@@ -122,6 +136,11 @@ typedef struct Obj803E5160_fBC Obj803E5160_fBC;
     s32 f48; \
     struct T_fn_80021654_f4C *f4C;
 struct Obj803E5160_fBC { Obj803E5160_fBC_MEMBERS };
+typedef struct Obj803E5160_fC8 Obj803E5160_fC8;
+#define Obj803E5160_fC8_MEMBERS \
+    u8 p0[0x1C]; \
+    struct Obj803E5160_fC8 *f1C; /* next */
+struct Obj803E5160_fC8 { Obj803E5160_fC8_MEMBERS };
 typedef struct Obj803E5160_f58 Obj803E5160_f58;
 #define Obj803E5160_f58_MEMBERS \
     u8 p0[0xC8]; \
@@ -211,7 +230,7 @@ typedef struct Obj803E5138 { Obj803E5138_MEMBERS } Obj803E5138;
     struct Obj803E5148_fC *fC; \
     struct Obj803E5148_f10 *f10; \
     union { s32 f14; struct Obj803E5148_f14 *f14_p; }; /* the current entry (f10->f44[i], fn_8001F110) */ \
-    s32 f18; \
+    union { s32 f18; struct Obj803E5148_f18 *f18_p; }; /* the selected record (f14_p->fB8[i]->f18[j], fn_8001F8E8) */ \
     union { struct ScnPair *f1C; s32 f1C_s; void **f1C_v; }; /* f1C_v: f30 objects (fn_8001FB40) */ \
     s32 *f20; /* f30 entries each */ \
     s32 *f24; \
@@ -237,7 +256,7 @@ typedef struct Obj803E5148 { Obj803E5148_MEMBERS } Obj803E5148;
     f32 f54; \
     struct Obj803E5160_f58 *f58; \
     s32 f5C; \
-    void *f60; \
+    struct Obj803E51D0 *f60; \
     s32 f64; \
     void *f68; \
     void *f6C; \
@@ -265,7 +284,7 @@ typedef struct Obj803E5148 { Obj803E5148_MEMBERS } Obj803E5148;
     struct Obj803E5160_fBC *fBC; \
     struct Obj803E5148 *fC0; \
     f32 fC4; \
-    void *fC8; \
+    struct Obj803E5160_fC8 *fC8; /* list of created objects (DelObj4), linked through f1C */ \
     s32 fCC; \
     s32 fD0; \
     void *fD4; \
@@ -298,10 +317,17 @@ typedef struct Obj803E5170 { Obj803E5170_MEMBERS } Obj803E5170;
     s32 f14; \
     s32 f18;
 typedef struct Obj803E51C0 { Obj803E51C0_MEMBERS } Obj803E51C0;
+/* Obj803E51D0_f8: what Obj803E51D0.f8 points to (the animation object fn_8036FD00 / fn_8036FD1C / fn_8036FDD4 take) */
+typedef struct Obj803E51D0_f8 {
+    u8 p0[0x58];
+    s32 f58;
+    u8 f5C[0x18];
+    s32 f74;
+} Obj803E51D0_f8;
 /* Obj803E51D0: vtable lbl_803E51D0 (auto/text_80023EB4.c); ctor/dtor fn_80023EB4; alloc size 0x34; base Obj803E50C8 */
 #define Obj803E51D0_MEMBERS \
     Obj803E50C8_MEMBERS \
-    s32 f8; \
+    union { s32 f8; struct Obj803E51D0_f8 *f8_p; }; \
     s32 fC; \
     s32 f10; \
     f32 f14; \

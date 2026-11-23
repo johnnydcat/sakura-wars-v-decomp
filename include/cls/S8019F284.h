@@ -44,7 +44,7 @@ typedef struct S8019F284_rec {
     s32 f20; \
     u8 p24[0x8]; \
     s32 f2C; \
-    u8 p30[0x4]; \
+    s32 f30; /* set by fn_80161E40 */ \
     void *f34[99]; \
     u32 f1C0; \
     void *f1C4[99]; \

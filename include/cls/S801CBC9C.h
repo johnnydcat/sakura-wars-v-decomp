@@ -2,7 +2,9 @@
 #define CLS_S801CBC9C_H
 /* S801CBC9C: first parameter of fn_801CBC9C */
 #define S801CBC9C_MEMBERS \
-    u8 p0[0x54]; \
+    u8 p0[0x14]; \
+    u8 f14[0x8]; /* embedded C++ sub-object (its vptr at +4: the V6 view of auto/text_80111190.cpp calls v06 on it) */ \
+    u8 p1C[0x38]; \
     u32 f54; \
     u8 p58[0x3C]; \
     s32 f94; \

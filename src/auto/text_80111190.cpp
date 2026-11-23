@@ -451,7 +451,7 @@ void fn_80111698(Obj803FC0A8 *arg0) {
                 arg0->f80 = 1;
                 {
                     struct V6 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0; virtual void v04() = 0; virtual void v05() = 0; virtual void v06(s32) = 0; };
-                    ((V6 *)((u8 *)eff + 0x14))->v06(n);
+                    ((V6 *)eff->f14)->v06(n);
                 }
             }
         }

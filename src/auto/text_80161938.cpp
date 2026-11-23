@@ -415,7 +415,7 @@ s32 *data=entry->f48;
 s32 value;
 if(!data || !entry->f44)value=0;
 else value=*data;
-lbl_8056FFBC->f64_30.f30=value;
+lbl_8056FFBC->f64.f30=value;
 }
 }
 fn_8019CE94(lbl_8056FF88,lbl_80573120,lbl_80573120);
@@ -443,7 +443,7 @@ arg0->f200=lbl_80573120;
 arg0->f4C++;
 case 6:
 if(arg0->f200<lbl_80573124)return;
-lbl_8056FFBC->f64_30.f30=0;
+lbl_8056FFBC->f64.f30=0;
 ((Sub34V*)(&arg0->f34))->m8019A3D0(0x5b);
 arg0->f4C++;
 return;

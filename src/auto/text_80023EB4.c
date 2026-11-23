@@ -4,15 +4,8 @@
 #include "cls/Obj803E50C8.h"
 /* structs of this unit (struct conversion, hgen) */
 /* pointee structs (pointer analysis, s58) */
-typedef struct Obj803E51D0_f8 Obj803E51D0_f8;
 typedef struct S800241D8_f28_f8 S800241D8_f28_f8;
 typedef struct T_fn_800240FC_arg1 T_fn_800240FC_arg1;
-typedef struct Obj803E51D0_f8 {
-    u8 p0[0x58];
-    s32 f58;
-    u8 f5C[0x18];
-    s32 f74;
-} Obj803E51D0_f8;
 #define S800241D8_f28_f8_MEMBERS \
     u8 p0[0x58]; \
     s32 f58;
@@ -47,7 +40,7 @@ void *fn_80023EB4(Obj803E51D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->f18 = 1.0f;
     arg0->f1C = 1.0f;
     fn_80024060(arg0, arg1, arg3);
-    ((Obj803E51D0_f8 *)arg0->f8)->f58 = arg2;
+    arg0->f8_p->f58 = arg2;
     return arg0;
 }
 
@@ -88,7 +81,7 @@ M2C_UNK fn_80023FAC(Obj803E51D0 *arg0) {
     sum = arg0->f2C + arg0->f24;
     time = (sum < arg0->f30) ? sum : arg0->f30;
     fn_8036FDD4(arg0->f8, time);
-    temp_r3 = ((void *)arg0->f8);
+    temp_r3 = arg0->f8_p;
     temp_r3->f74 = 1;
     fn_803A0C68(temp_r3->f5C, &arg0->f14);
     fn_8036FED8(arg0->f8, arg0->f10);

@@ -9,18 +9,19 @@ typedef struct Obj803EC000_f5C Obj803EC000_f5C;
     u16 fC; \
     u16 fE;
 struct Obj803EC000_f5C { Obj803EC000_f5C_MEMBERS };
-typedef struct Obj803EC000_f38 Obj803EC000_f38;
-#define Obj803EC000_f38_MEMBERS \
-    u8 p0[0x44]; \
-    struct Obj803EC000_f38 *f44;
-struct Obj803EC000_f38 { Obj803EC000_f38_MEMBERS };
+/* a 0x10-byte value collection (fn_800A9750 / fn_8009BBE4 / fn_800A9274 / fn_800A9A44 take its address; the script
+   functions build the same object on the stack as s32 collection[4]) */
+typedef struct Obj803EC000_f34 Obj803EC000_f34;
+#define Obj803EC000_f34_MEMBERS \
+    s32 f0; \
+    s32 f4; \
+    s32 f8; \
+    s32 fC;
+struct Obj803EC000_f34 { Obj803EC000_f34_MEMBERS };
 /* Obj803EC000: vtable lbl_803EC000 (auto/text_800A2FC0.c); ctor/dtor fn_800A2FC0; alloc size 0x68; base Obj803DFE00 */
 #define Obj803EC000_MEMBERS \
     Obj803DFE00_MEMBERS \
-    s32 f34; \
-    struct Obj803EC000_f38 *f38; \
-    s32 f3C; \
-    s32 f40; \
+    struct Obj803EC000_f34 f34; /* embedded collection */ \
     u8 f44[0x8]; /* embedded object (fn_800991B0) */ \
     s32 f4C; \
     u32 f50; \

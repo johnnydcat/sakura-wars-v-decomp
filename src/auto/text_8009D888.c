@@ -175,7 +175,7 @@ typedef struct S800A23A8_temp_r3 {
     s32 f2AC;
     s32 f2B0;
 } S800A23A8_temp_r3;
-#include "cls/S800A6164.h"
+#include "cls/Obj803EBFBC.h"
 struct Pool_lbl_803B8BCC {
     char s0[1];
     char s1[4];
@@ -2017,7 +2017,7 @@ void fn_800A19D4(Obj803EBBD0 *arg0) {
     s32 a;
     S8009D888_obj *obj;
     void *entry;
-    S800A6164 *obj2;
+    Obj803EBFBC *obj2;
     void *id;
     s32 i;
     s32 count;

@@ -72,7 +72,7 @@ struct Obj803FD3A0_f21C { Obj803FD3A0_f21C_MEMBERS };
     s32 f104; \
     s32 f108; \
     struct Obj803FD3A0_f10C *f10C; \
-    void *f110; \
+    struct Obj80439240 *f110; /* fn_8036A790 object (alloc 0x150) */ \
     s32 f114; \
     s32 f118; \
     s32 f11C; \

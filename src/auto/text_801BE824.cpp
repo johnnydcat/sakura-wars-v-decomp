@@ -104,7 +104,6 @@ typedef struct T_fn_801C0CC0_entry T_fn_801C0CC0_entry;
 typedef struct T_fn_801C1074_arg1 T_fn_801C1074_arg1;
 typedef struct T_fn_801C173C_arg0 T_fn_801C173C_arg0;
 typedef struct T_fn_801C173C_arg0_f238 T_fn_801C173C_arg0_f238;
-typedef struct T_fn_801C19C8_entry T_fn_801C19C8_entry;
 typedef struct T_fn_801C1B48_arg0 T_fn_801C1B48_arg0;
 typedef struct T_Body801C4808_b T_Body801C4808_b;
 typedef struct T_801BE824_44 T_801BE824_44;
@@ -314,9 +313,6 @@ struct T_fn_801C173C_arg0 { T_fn_801C173C_arg0_MEMBERS };
     s32 f24; \
     s32 f28;
 struct T_fn_801C173C_arg0_f238 { T_fn_801C173C_arg0_f238_MEMBERS };
-/* T_fn_801C19C8_entry: an 8-byte {sound id, volume} row of the table at S801C19C8.f238 + 0x60C */
-struct T_fn_801C19C8_entry { s32 f0; f32 f4; };
-typedef struct T_fn_801C19C8_data { u8 p0[0x60C]; T_fn_801C19C8_entry f60C[1]; } T_fn_801C19C8_data;
 #define T_fn_801C1B48_arg0_MEMBERS \
     u8 p0[0x184]; \
     void *f184;
@@ -496,7 +492,7 @@ struct ClipObj {
 };
 
 M2C_UNK fn_80175CA0(s32, void *, s32, s32);
-M2C_UNK fn_80143794(void *, u8 *, s32, s32, s32);
+M2C_UNK fn_80143794(void *, void *, s32, s32, s32);
 s32 fn_801866F0(void *, s32);
 
 s32 fn_80381544(f32);
@@ -1152,7 +1148,7 @@ void fn_801BFFF8(Obj803FFCDC *arg0) {
  void *mgr;
  Obj80406E20V *obj = (Obj80406E20V *)arg0;
  if(!(arg0->fB4&1)) {
- ready=fn_80175CA0(lbl_8056FFBC->f60,arg0->f2E0,0,arg0->f454);
+ ready=fn_80175CA0(lbl_8056FFBC->f60,&arg0->f2E0,0,arg0->f454);
  if(ready) arg0->fB4|=1;
  } else ready=1;
  mgr=lbl_8056FF88?lbl_8056FF88->f80:0;
@@ -1163,18 +1159,18 @@ void fn_801BFFF8(Obj803FFCDC *arg0) {
  if(!Actor_IsOne((Obj803FBC00 *)arg0)||!Actor_IsType3(arg0->f94)||(arg0->fA4&0x300000)) {
  if(!(arg0->fB4&0x20)) {
  if(obj->m800F02F4()) {
- s32 result=fn_80143794(other,arg0->f2E0,1,0,0);
- arg0->f350=other;
+ s32 result=fn_80143794(other,&arg0->f2E0,1,0,0);
+ arg0->f350=(s32)other;
  if(result) arg0->fB4|=0x20;
  }
  } else if(!obj->m800F02F4()) {
- fn_801751E8(arg0->f2E0);
+ fn_801751E8(&arg0->f2E0);
  arg0->f350=0;
  arg0->fB4&=~0x20;
  }
  }
  } else if(arg0->fB4&0x20) {
- fn_801751E8(arg0->f2E0);
+ fn_801751E8(&arg0->f2E0);
  arg0->f350=0;
  arg0->fB4&=~0x20;
  }
@@ -1857,8 +1853,8 @@ void fn_801C19C8(S801C19C8 *arg0, s32 arg1) {
     extern s32 lbl_8056FFD0;
     void fn_801A2734(void *arg0, s32 arg1, f32 farg0);
     s32 v;
-    T_fn_801C19C8_data *data = (T_fn_801C19C8_data *)arg0->f238;
-    T_fn_801C19C8_entry *entry;
+    S801C19C8_f238 *data = arg0->f238;
+    S801C19C8_f238_snd *entry;
 
     v = lbl_8056FFD0;
     entry = &data->f60C[arg1];

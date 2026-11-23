@@ -31,7 +31,7 @@ typedef struct ScnRelRec { u8 p0[0x10]; u32 f10; u32 f14; u32 f18; u32 f1C; u32 
     union { struct Obj80439418 *f18; s32 f18_1; struct DelObjC *f18_2; void **f18_3; u32 f18_u; struct ScnRelRec **f18_r; }; \
     union { s32 f1C; void *f1C_p; void * volatile f1C_v; u32 *f1C_w; struct ScnRelRec **f1C_r; }; \
     union { s32 f20; void *f20_1; struct ScnRelRec **f20_r; }; \
-    union { s32 f24; struct Obj803ECAB0 *f24_1; }; \
+    union { s32 f24; struct Obj803ECAB0 *f24_1; struct ScnRelRec **f24_r; }; \
     union { /* the first list sentinel */ \
         struct { \
             s32 f28; \

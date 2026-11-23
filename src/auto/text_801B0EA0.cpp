@@ -112,7 +112,6 @@ typedef struct S801B1B48_collision { S801B1B48_collision_MEMBERS } S801B1B48_col
 /* pointee structs (pointer analysis, s58) */
 typedef struct T_lbl_8056FFBC T_lbl_8056FFBC;
 typedef struct T_lbl_8056FF68 T_lbl_8056FF68;
-typedef struct Obj803FBC00_f8C Obj803FBC00_f8C;
 typedef struct T_lbl_8056FFBC_f54 T_lbl_8056FFBC_f54;
 typedef struct T_Actor_MotionRes_entry T_Actor_MotionRes_entry;
 typedef struct T_fn_801B1148_seg T_fn_801B1148_seg;
@@ -148,10 +147,6 @@ struct T_lbl_8056FFBC { T_lbl_8056FFBC_MEMBERS };
         }; \
     };
 struct T_lbl_8056FF68 { T_lbl_8056FF68_MEMBERS };
-#define Obj803FBC00_f8C_MEMBERS \
-    u8 p0[0x30]; \
-    s32 f30;
-struct Obj803FBC00_f8C { Obj803FBC00_f8C_MEMBERS };
 #define T_lbl_8056FFBC_f54_MEMBERS \
     u8 p0[0x44]; \
     u32 f44; \
@@ -774,7 +769,7 @@ u32 count;
 void *matrix;
 S801B0EA0 *object; S801B1B48_collision *hit; Obj803EBFBC *resource;
 u32 i;
-S80175A60 *stage; S80175A60 *transform; S801B0EA0_f1F0_f3C *res; T_fn_801B1B48_entry *entry; S801B1B48_collision *collision;
+S80175A60 *stage; void *transform; S801B0EA0_f1F0_f3C *res; T_fn_801B1B48_entry *entry; S801B1B48_collision *collision;
 u32 j;
 s32 previous,result;
 u32 packed,rg,ba,n,index;
@@ -814,11 +809,11 @@ if((((volatile S801B0EA0 *)arg0)->fB0&0x40)&&!lbl_8056FFBC->f44){ /* hack: volat
  sphere[0]=arg0->fBC;sphere[1]=arg0->fC0;sphere[2]=arg0->fC4;sphere[3]=arg0->fC8;sphere[4]=distance;
  arg0->f218=0;arg0->fB0&=~0x40;
  stage=lbl_8056FFBC->f60;previous=((s32)stage->f120);fn_80175A60(stage,arg0->f454);
- stage=lbl_8056FFBC->f60;entry=(T_fn_801B1B48_entry *)arg0->f1F0[0];transform=stage;if(stage)transform=(S80175A60 *)((u8*)((void *)stage)+0x104);
- result=fn_80061018((u8*)((void *)stage)+0x48,entry,0x1F4,transform,&sphere,(s32)arg4,1);
+ stage=lbl_8056FFBC->f60;entry=(T_fn_801B1B48_entry *)arg0->f1F0[0];transform=stage;if(stage)transform=&stage->f104;
+ result=fn_80061018(&stage->f48,entry,0x1F4,transform,&sphere,(s32)arg4,1);
  if(result){arg0->f218++;
  while(result&&(n=arg0->f218)<10){
- result=fn_8006103C(((u8*)lbl_8056FFBC->f60)+0x48,arg0->f1F0[n]);
+ result=fn_8006103C(&lbl_8056FFBC->f60->f48,arg0->f1F0[n]);
  if(!result)break;arg0->f218++;
  }}
  fn_80175A60(lbl_8056FFBC->f60,previous);
@@ -846,7 +841,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;for(;i<count;i++){
  for(j=0;j<arg0->f218;object=(S801B0EA0 *)((u8*)((void *)object)+4),j++){
  stage=lbl_8056FFBC->f50;
  if(stage)entry=(T_fn_801B1B48_entry *)(stage->f20+lbl_8056FF68->f8*0x17C);else entry=0;
- if(entry)transform=(S80175A60 *)((u8*)((void *)entry)+0xD0);else transform=0;
+ if(entry)transform=(u8*)((void *)entry)+0xD0;else transform=0;
  res=object->f1F0[0]->f3C;
  if(!res)collision=0;else if(!res->f3C)collision=0;
  else{fn_8039FE84(transform);collision=(S801B1B48_collision *)(fn_80383AF0(res->f3C,test,(s32)arg4));}
@@ -969,10 +964,10 @@ void fn_801B2934(Obj803FBC00 *arg0, Obj80439240 *arg1) {
  arg1->fC8=0; return;
  }
  if(fn_801C116C(arg0)->f13C<0) goto clear;
- if(((Obj803FBC00_f8C *)arg0->f8C)->f30!=0) {
+ if(arg0->f8C->f30!=0) {
  fn_80362BB0((void *)vi);
  fn_8035E06C(((s32)vi->f120),-1,0x800000);
- entry=((Obj803FBC00_f8C *)arg0->f8C)->f30;
+ entry=arg0->f8C->f30;
  if(entry==0) goto clear; /* goto ladder: a switch compiles to a different compare sequence */
  goto type1;
  }

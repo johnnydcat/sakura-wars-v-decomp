@@ -3,7 +3,7 @@
 #include "cls/S8009CC28.h"
 #include "cls/Obj803EBBD0.h"
 #include "cls/Obj803EBFB0.h"
-#include "cls/S800A5B0C.h"
+#include "cls/Obj803EBFBC.h"
 
 extern "C" {
 /* structs of this unit (struct conversion, hgen) */
@@ -49,7 +49,6 @@ typedef struct T_fn_8009C45C_arg1 T_fn_8009C45C_arg1;
 typedef struct T_fn_8009CC28_child T_fn_8009CC28_child;
 typedef struct T_fn_8009D47C_e T_fn_8009D47C_e;
 typedef struct T_fn_8009D47C_p T_fn_8009D47C_p;
-typedef struct T_8009C45C_12 T_8009C45C_12;
 #define Obj803EBBD0_f2B0_MEMBERS \
     u8 p0[0x4]; \
     s32 f4; \
@@ -83,10 +82,6 @@ typedef struct T_fn_8009D47C_e {
     u8 p2[0x16]; \
     struct T_fn_8009D47C_p *f18;
 struct T_fn_8009D47C_p { T_fn_8009D47C_p_MEMBERS };
-#define T_8009C45C_12_MEMBERS \
-    u8 p0[0x34]; \
-    s32 f34;
-struct T_8009C45C_12 { T_8009C45C_12_MEMBERS };
 /* pointee structs (pointer analysis, s58) */
 /* pointee structs (pointer analysis, s58) */
 typedef struct ScriptProperty { void *str; s32 value,type; } ScriptProperty;
@@ -95,7 +90,7 @@ extern const s32 lbl_80575CA0[2];
 
 typedef const void *Arg8009D604;
 
-typedef struct {
+typedef struct Variant {
     union {
         f32 f;
         s32 i;
@@ -203,7 +198,7 @@ typedef struct ScriptCmd8009C45C {
     s32 f2B8;
     u16 f2BC;
 } ScriptCmd8009C45C;
-void fn_8009C45C(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, S800A5B0C *arg2, s32 arg3, s32 arg4) {
+void fn_8009C45C(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, Obj803EBFB0 *arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_8000ED4C(const char *, ...);
     s32 *fn_800A5B0C(void *);
@@ -264,7 +259,7 @@ void fn_8009C45C(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, S800A5B0C *arg2
             } else {
                 arg2->f20--;
             }
-            self->f2B8 = VariantInt((Variant *)((u8 *)arg2 + arg2->f20 * 0x14 + 0x24));
+            self->f2B8 = VariantInt((Variant *)&arg2->f24[arg2->f20]);
         }
         if (self->f2BC & 0x800) {
             if (arg2->f20 == 0) {
@@ -273,7 +268,7 @@ void fn_8009C45C(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, S800A5B0C *arg2
             } else {
                 arg2->f20--;
             }
-            self->f10 = VariantInt((Variant *)((u8 *)arg2 + arg2->f20 * 0x14 + 0x24));
+            self->f10 = VariantInt((Variant *)&arg2->f24[arg2->f20]);
         } else {
             self->f10 = arg1->f4;
         }
@@ -284,7 +279,7 @@ void fn_8009C45C(ScriptDispatch *arg0, T_fn_8009C45C_arg1 *arg1, S800A5B0C *arg2
             } else {
                 arg2->f20--;
             }
-            fn_8009AE54((s32)&self->f14[i], (Variant *)((u8 *)arg2 + arg2->f20 * 0x14 + 0x24));
+            fn_8009AE54((s32)&self->f14[i], (Variant *)&arg2->f24[arg2->f20]);
         }
     }
     if (arg4 != 0) {
@@ -328,7 +323,7 @@ p=(Obj803EBBD0_f2B0 *)arg0->f2B0;
 len=p?p->f4:0;
 if(len>0) {
 msg=0;
-fn_803AC664(&msg,lbl_803B8AD8,((T_8009C45C_12 *)((Obj803EBFB0 *)arg0->f294)->f650)->f34);
+fn_803AC664(&msg,lbl_803B8AD8,((Obj803EBFB0 *)arg0->f294)->f650->f34);
 fn_803AC148(&msg,arg1,0x23);
 p0=(Obj803EBBD0_f2B0 *)msg;
 if(p0 && p0->f4>0) {
@@ -649,15 +644,6 @@ typedef struct V_fn_8009D604_entry_hash_4 {
     u8 p0[0xC];
     T_fn_8009D47C_p *fC;
 } V_fn_8009D604_entry_hash_4;
-typedef struct V_fn_8009D604_arg2_j_8 {
-    u8 p0[0x668];
-    ScriptDispatch* f668;
-} V_fn_8009D604_arg2_j_8;
-typedef struct V_fn_8009D604_arg2_arg2_f6A4_8 {
-    u8 p0[0x664];
-    u32 f664;
-    ScriptDispatch* f668;
-} V_fn_8009D604_arg2_arg2_f6A4_8;
 s32 fn_8009D604(Arg8009D604 arg0,s32 arg1,Obj803EBFB0 *arg2,s32 arg3) {
     S8009D308 *self = (S8009D308 *)arg0;
  extern const char lbl_803B8AD8[];
@@ -678,17 +664,17 @@ s32 fn_8009D604(Arg8009D604 arg0,s32 arg1,Obj803EBFB0 *arg2,s32 arg3) {
  s32 cached=0;
  V_fn_8009D604_p *p =(V_fn_8009D604_p *)arg2;
  for(s32 j=0;j<n;p = (V_fn_8009D604_p *)(p->f8),++j){
- if(key==p->f664){cached=1;obj=((V_fn_8009D604_arg2_j_8 *)((u8*)arg2+j*8))->f668;break;}
+ if(key==p->f664){cached=1;obj=(ScriptDispatch *)arg2->f664[j].f4;break;}
  }
  if(!obj){
  obj=entry->f50->create();
  if(arg2->f6A4<8){
  cached=1;
- ((V_fn_8009D604_arg2_arg2_f6A4_8 *)((u8*)arg2+arg2->f6A4*8))->f664=entry->f8;
- ((V_fn_8009D604_arg2_arg2_f6A4_8 *)((u8*)arg2+arg2->f6A4*8))->f668=obj;
+ arg2->f664[arg2->f6A4].f0=entry->f8;
+ arg2->f664[arg2->f6A4].f4=obj;
  ++arg2->f6A4;
  }}
- fn_8009C45C(obj,(T_fn_8009C45C_arg1 *)node,(S800A5B0C *)arg2,arg3,cached);obj->finish();return (s32)obj;
+ fn_8009C45C(obj,(T_fn_8009C45C_arg1 *)node,arg2,arg3,cached);obj->finish();return (s32)obj;
  }}}
  }
  fn_8000ED4C(lbl_803B8AD8+0x39);return 0;

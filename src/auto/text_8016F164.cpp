@@ -388,7 +388,7 @@ void fn_8016F954(s32 arg0) {
  fn_80174E00(&shape,3);
  *(QuatA040Words *)&shape=*(QuatA040Words *)&origin;*(QuatA040Words *)&shape.f10=*(QuatA040Words *)&direction;
  shape.f40=4;
- fn_8006063C(shape.p4C,&shape);
+ fn_8006063C(shape.f4C,&shape);
  p=world;if(world)p=world->f104;
  if(fn_80060E00((s32)(world->f48),p,(s32)&shape,(s32)hit,1)){
  lbl_8056FF30->f4|=0x800;

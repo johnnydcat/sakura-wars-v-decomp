@@ -93,8 +93,8 @@ void fn_801375B4(Obj803FFCDC *arg0);
 void fn_80137608(Obj803FFCDC *arg0);
 M2C_UNK fn_80137640(s32 arg0, s32 arg1);
 void fn_80137B6C(Obj803FFC88 *arg0);
-M2C_UNK fn_80137BAC(Obj80406E20 *, s32);
-M2C_UNK fn_80137C24(Obj80406E20 *, s32);
+M2C_UNK fn_80137BAC(Obj803FFCDC *, s32);
+M2C_UNK fn_80137C24(Obj803FFCDC *, s32);
 void fn_80137C94(s32 arg0);
 void fn_80137C9C(s32 arg0, s32 arg1);
 void fn_80137CA4(s32 arg0, s32 arg1);
@@ -188,7 +188,7 @@ M2C_UNK fn_801B3040(void *, s32, s32);
 
 f32 fn_800B4758(s32);
 
-void *fn_8013743C(Obj80406E20 *arg0) {
+void *fn_8013743C(Obj803FFCDC *arg0) {
     M2C_UNK fn_801A3E10(void *a);
     fn_801A3E10(arg0);
     arg0->f10 = lbl_803FFCDC;
@@ -477,7 +477,7 @@ void fn_80137B6C(Obj803FFC88 *arg0) {
     fn_80192CA0(arg0);
 }
 
-M2C_UNK fn_80137BAC(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK fn_80137BAC(Obj803FFCDC *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
@@ -495,7 +495,7 @@ M2C_UNK fn_80137BAC(Obj80406E20 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-M2C_UNK fn_80137C24(Obj80406E20 *arg0, s32 arg1) {
+M2C_UNK fn_80137C24(Obj803FFCDC *arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -513,7 +513,7 @@ M2C_UNK fn_80137C24(Obj80406E20 *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 void fn_80137C94(s32 arg0) {
-    M2C_UNK fn_80137BAC(Obj80406E20 *, s32);
+    M2C_UNK fn_80137BAC(Obj803FFCDC *, s32);
     ((M2C_UNK (*)(s32))fn_80137BAC)(arg0 - 0x34);
 }
 void fn_80137C9C(s32 arg0, s32 arg1) {
@@ -521,8 +521,8 @@ void fn_80137C9C(s32 arg0, s32 arg1) {
     fn_80137640(arg0 - 0x34, arg1);
 }
 void fn_80137CA4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80137C24(Obj80406E20 *, s32);
-    fn_80137C24((Obj80406E20 *)(arg0 - 0x34), arg1);
+    M2C_UNK fn_80137C24(Obj803FFCDC *, s32);
+    fn_80137C24((Obj803FFCDC *)(arg0 - 0x34), arg1);
 }
 
 void fn_80137CAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

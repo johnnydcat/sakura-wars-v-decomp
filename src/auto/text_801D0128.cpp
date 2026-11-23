@@ -2,7 +2,7 @@
 #include "common.h"
 #include "cls/Obj804074E0.h"
 #include "cls/Obj803EAB08.h"
-#include "cls/Obj803EBFB0.h"
+#include "cls/Obj803EBFBC.h"
 #include "cls/Obj803ECDB8.h"
 #include "cls/Obj80407208.h"
 #include "cpp/Obj80406E20.hpp"
@@ -774,7 +774,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
     int list;
     void *ctx;
     s32 ok;
-    Obj803EBFB0 *ent;
+    Obj803EBFBC *ent;
     s8 *p4c;
     s32 i;
     s32 v;
@@ -812,7 +812,7 @@ void fn_801D0FF0(Obj804074E0 *arg0) {
         ctx = fn_800A6B60();
         if (ok && ctx) {
             list = fn_800A3B68(ctx, p44, (const char *)p4c, 0, p48);
-            ent = (Obj803EBFB0 *)fn_800A3CB4(ctx, list);
+            ent = (Obj803EBFBC *)fn_800A3CB4(ctx, list);
             if (ent == NULL) {
                 fn_800179FC(arg0, lbl_803C4E48 + 0x49);
             } else {

@@ -221,10 +221,6 @@ typedef struct T_lbl_8056FF88 {
     struct T_fn_801951B4_f0 *f0;
 } T_lbl_8056FF88;
 
-typedef struct T_fn_801951B4_f98 {
-    u8 pad0[0x64];
-    s32 f64;
-} T_fn_801951B4_f98;
 typedef struct T_fn_801951B4_f0 {
     u8 pad0[0x7C];
     void * f7C;
@@ -328,16 +324,12 @@ fn_8016F840(p,other->f54->f4);
 if(arg0->f64>0.0f) {step=((lbl_8056FFC8->f5C->f18&0x0ED00000)==0x0ED00000)?0.0f:lbl_8056FFC8->f50; arg0->f64-=step; return;}
 mgr=(lbl_8056FF88?lbl_8056FF88->f98:0);fn_80184268(mgr,fn_80168D2C((s32)(lbl_8056FF88?((T_lbl_8056FF88 *)(&lbl_8056FF88))->f0->f7C:0)),0);arg0->f60++;
 state6:
-if(((T_fn_801951B4_f98 *)(lbl_8056FF88?lbl_8056FF88->f98:0))->f64!=0)return;
+if((lbl_8056FF88?lbl_8056FF88->f98:0)->f64!=0)return;
 fn_8016FB80(1);fn_801C3E70((lbl_8056FF88?lbl_8056FF88->f88:0));fn_801B8538(arg0->f4C);
 ActorFinish951B4((Obj80406E20V *)arg0->f4C);
 ((void (*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,6,0,0,0,0.0f);return;
 }
 }
-typedef struct T_fn_801958C4_NULL {
-    u8 pad0[0x9C];
-    s32 f9C;
-} T_fn_801958C4_NULL;
 void fn_801958C4(Obj80405A60 *arg0) {
     M2C_UNK fn_803ABC68();
     s32 fn_801C4220(void *arg0);
@@ -351,7 +343,7 @@ void fn_801958C4(Obj80405A60 *arg0) {
         && (arg0->f4 & 1) != 0) {
         if (fn_801C4220(lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : NULL) != 0) {
             p = (Obj80406808 *)fn_8019F284(lbl_8056FFBC->f64,
-                            ((T_fn_801958C4_NULL *)(lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : NULL))->f9C);
+                            (lbl_8056FF88 != NULL ? lbl_8056FF88->f88 : 0)->f9C);
             arg0->f68 = p;
             p->fB0 |= 1;
         }

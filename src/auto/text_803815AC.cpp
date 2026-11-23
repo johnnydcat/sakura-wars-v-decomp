@@ -98,22 +98,18 @@ void *fn_803815FC(Obj804396D0 *arg0, s32 arg1) {
 
 s32 fn_80381668(Obj804396D0 *arg0, void *unused1);
 
-typedef struct T_fn_80381668_arg0 {
-    u8 pad0[0x16];
-    s16 f16;
-} T_fn_80381668_arg0;
 s32 fn_80381668(Obj804396D0 *arg0, void *unused1) {
     s32 DVDClose(void *);
     M2C_UNK fn_80379EB8(const void *, ...);
     extern const struct Pool_lbl_803DA8A8 lbl_803DA8A8;
 
     if (arg0->fB8 != 0 && ((s32)arg0->f2C) == 2) {
-        if (DVDClose((u8 *)arg0 + 0x84) == 0) {
+        if (DVDClose(arg0->f84) == 0) {
             fn_80379EB8(lbl_803DA8A8.s0);
             return 0;
         }
         arg0->fB8 = 0;
-        ((T_fn_80381668_arg0 *)arg0)->f16 = 0;
+        arg0->f16 = 0;
         return 1;
     }
     return 0;
@@ -135,11 +131,11 @@ s32 fn_803816E8(Obj804396D0 *arg0) {
         arg0->f38++;
     case 1:
         fn_80379D08(lbl_803DA8A8.s12, arg0->f20);
-        if (DVDOpen(arg0->f20, (u8 *)arg0 + 0x84) == 0) {
+        if (DVDOpen(arg0->f20, arg0->f84) == 0) {
             fn_80379D08(lbl_803DA8A8.s22, arg0->f20);
             return fn_8037AA3C(arg0, 0xA);
         }
-        ((T_fn_80381668_arg0 *)arg0)->f16 = 1;
+        arg0->f16 = 1;
         return 1;
     }
 }
@@ -196,7 +192,7 @@ s32 fn_80381858(Obj804396D0 *arg0) {
             return 0;
         }
         lbl_80570AA0 = 1;
-        DVDReadAsyncPrio((u8 *)arg0 + 0x84, arg0->f4C, (arg0->f54 + 0x1F) & ~0x1F, 0, fn_803815AC, 2);
+        DVDReadAsyncPrio(arg0->f84, arg0->f4C, (arg0->f54 + 0x1F) & ~0x1F, 0, fn_803815AC, 2);
         arg0->f38++;
     case 1:
         if (lbl_80570AA0 != 2) {

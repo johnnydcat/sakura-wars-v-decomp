@@ -482,7 +482,7 @@ if(test){
 fn_80174E00(&first,0);
 first.f80=actor->f90;value=first.f80;if(first.f82<0)first.f82=value;
 V4_CopyFloats(&low.center,&pos);low.radius=actor->f264;low.center.y-=low.radius;
-*(struct Quat *)&first=*(struct Quat*)&low.center;first.f10=low.radius;first.f40=0;fn_8006063C(first.p4C,&first);
+*(struct Quat *)&first=*(struct Quat*)&low.center;first.f10=low.radius;first.f40=0;fn_8006063C(first.f4C,&first);
 fn_80175364(flags,3);if(!(actor->f54&2))flags[0]|=0x80;
 result=fn_801BB434(actor,&first,&actor->f3BC,&low,flags,0,1);
 fn_80174E6C(&first,-1);
@@ -495,7 +495,7 @@ test=((s32(*)(void*))fn_801C113C)(actor)==0;
 if(test){
 fn_80174E00(&second,0);second.f80=actor->f90;value=second.f80;if(second.f82<0)second.f82=value;
 radius=actor->f264;V4_CopyFloats(&high.center,&pos);high.radius=radius;
-*(struct Quat *)&second=*(struct Quat*)&high.center;second.f10=high.radius;second.f40=0;fn_8006063C(second.p4C,&second);
+*(struct Quat *)&second=*(struct Quat*)&high.center;second.f10=high.radius;second.f40=0;fn_8006063C(second.f4C,&second);
 test=fn_801CC084(actor->f94)==8;
 if(test){flags[0]|=0x100;fn_801BB434(actor,&second,&actor->f3BC,&pos,flags,1,1);}
 else {fn_801BB434(actor,&second,&actor->f3BC,&pos,flags,1,-1);fn_801BB434(actor,&actor->f2E0,&actor->f3BC,&pos,flags,1,-1);}
@@ -572,7 +572,7 @@ id=actor->f90;query.f80=id;id=(s16)id;if(query.f82<0)query.f82=id;
 pos[4]=actor->f264;
 pos[0]=pointArg->x;pos[1]=pointArg->y;pos[2]=pointArg->z;pos[3]=pointArg->w;
 *(Pair8 *)&query=*(Pair8*)pos;*(Pair8*)&query.p0[8]=*(Pair8*)(pos+2);query.f10=pos[4];
-query.f40=0;fn_8006063C(query.p4C,&query);
+query.f40=0;fn_8006063C(query.f4C,&query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(actor->f54&2))flags[0]|=0x80;
 world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
@@ -595,7 +595,7 @@ fn_80174E00(&ray,0);
 id=actor->f90;ray.f80=id;id=(s16)id;if(ray.f82<0)ray.f82=id;
 first.start.x=pointArg->x;first.start.z=pointArg->z;first.start.w=pointArg->w;first.start.y=pointArg->y+lbl_805738C0;
 first.delta.x=delta.x;first.delta.y=delta.y;first.delta.z=delta.z;first.delta.w=delta.w;
-*(RayCA56C *)&ray=first;ray.f40=4;fn_8006063C(ray.p4C,&ray);
+*(RayCA56C *)&ray=first;ray.f40=4;fn_8006063C(ray.f4C,&ray);
 world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit2=fn_80060E00((u8*)&world->f48,sub,&ray,flags,1);
 test=hit2 ? 1U : 0U;
@@ -603,7 +603,7 @@ sum=V4_Add(pointArg,&delta);
 V4_CopyFloats((struct V4*)&second.start,&sum);
 second.start.y+=test?lbl_805738C0:lbl_805738C8;
 second.delta.x=lbl_805738BC;second.delta.y=test?lbl_805738CC:lbl_805738D0;second.delta.z=lbl_805738BC;second.delta.w=lbl_805738C0;
-*(RayCA56C *)&ray=second;ray.f40=4;fn_8006063C(ray.p4C,&ray);
+*(RayCA56C *)&ray=second;ray.f40=4;fn_8006063C(ray.f4C,&ray);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
 world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit2=fn_80060E00((u8*)&world->f48,sub,&ray,flags,1);
@@ -625,7 +625,7 @@ added=V4_Add((struct V4*)&lbl_8056FFBC->f74,(struct V4*)actor->f254);
 diff=V4_Sub((T_fn_801CB5FC_pointArg *)(&added),actor->f244);
 V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);fn_801C8D28(actor);
 shape.radius=actor->f264;*(RayCA56C *)&capsule=shape.ray;capsule.f20=shape.radius;
-capsule.f40=1;fn_8006063C(capsule.p4C,&capsule);
+capsule.f40=1;fn_8006063C(capsule.f4C,&capsule);
 mode=fn_801CC084(actor->f94)==8;
 if(mode){world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,1);}
 else{world=lbl_8056FFBC->f60;sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);hit=fn_80060E00((u8*)&world->f48,sub,&capsule,flags,-1);}
@@ -666,7 +666,7 @@ pos[3]=arg1[3];
 *(Pair8*)&obj.p0[8]=*(Pair8*)(pos+2);
 obj.f10=pos[4];
 obj.f40=0;
-fn_8006063C(obj.p4C,&obj);
+fn_8006063C(obj.f4C,&obj);
 fn_80175364(flags,3);
 if(!(arg0->f54&2)) flags[0]|=0x80;
 p=lbl_8056FFBC->f60;
@@ -723,7 +723,7 @@ if(!world){fn_80174E6C(&query,-1);return 0;}
 sum=V4_Add(point,(struct V4*)&dir);
 V4_CopyFloats((struct V4*)&first.start,&sum);first.start.y+=lbl_805738E0;
 first.delta.x=lbl_805738BC;first.delta.y=lbl_805738E4;first.delta.z=lbl_805738BC;first.delta.w=lbl_805738C0;
-*(RayCA56C *)&query=first;query.f40=4;fn_8006063C(query.p4C,&query);
+*(RayCA56C *)&query=first;query.f40=4;fn_8006063C(query.f4C,&query);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
 sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 hit=fn_80060E00((u8*)&world->f48,sub,&query,flags,1);
@@ -731,7 +731,7 @@ if(!hit){fn_80174E6C(&query,-1);return 0;}
 px=point->x;baseY=point->y;height=actor->f264;py=baseY+height;pz=point->z;pw=point->w;
 vx=((struct V4*)&dir)->x;vy=((struct V4*)&dir)->y;vz=((struct V4*)&dir)->z;vw=((struct V4*)&dir)->w;
 second.start.x=px;second.start.z=pz;second.start.w=pw;second.start.y=py;second.delta.x=vx;second.delta.y=vy;second.delta.z=vz;second.delta.w=vw;
-*(RayCA56C *)&query=second;query.f40=4;fn_8006063C(query.p4C,&query);
+*(RayCA56C *)&query=second;query.f40=4;fn_8006063C(query.f4C,&query);
 fn_80175364(flags,2);sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 if(fn_80060E00((u8*)&world->f48,sub,&query,flags,1)){fn_80174E6C(&query,-1);return 0;}
 dest=(struct V4*)&lbl_8056FFBC->f74;dest->x=hit->x;dest->y=hit->y;dest->z=hit->z;dest->w=hit->w;
@@ -750,7 +750,7 @@ added=V4_Add((struct V4*)&lbl_8056FFBC->f74,(struct V4*)&actor->f254);
 diff=V4_Sub((T_fn_801CB5FC_pointArg *)(&added),(u8*)&actor->f244);
 V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);fn_801C8D28(actor);
 shape.radius=actor->f264;*(RayCA56C *)&capsule=shape.ray;capsule.f20=shape.radius;
-capsule.f40=1;fn_8006063C(capsule.p4C,&capsule);
+capsule.f40=1;fn_8006063C(capsule.f4C,&capsule);
 fn_80175364(flags,6);if(!(actor->f54&2))flags[0]|=0x80;
 sub=world;if(world)sub=(T_lbl_8056FFBC_f60 *)(world->f104);
 if(fn_80060E00((u8*)&world->f48,sub,&capsule,flags,-1)){fn_80174E6C(&capsule,-1);fn_80174E6C(&query,-1);return 0;}
@@ -870,9 +870,9 @@ lbl_8056FFBC->f60->fF4&=~8;
 lbl_8056FFBC->f60->fF4&=~16;
 fn_80175364(flags,1);if(!(self->f54&2))flags[0]|=0x80;
 fn_80174E00(&obj,0);obj.f80=self->f90;value=obj.f80;if(obj.f82<0)obj.f82=value;
-*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;fn_8006063C(obj.p4C,&obj);
+*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;fn_8006063C(obj.f4C,&obj);
 id=obj0->f454;world=lbl_8056FFBC->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);
-if(!result){ray.step.y=-ray.step.y;*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;fn_8006063C(obj.p4C,&obj);id=obj0->f454;world=lbl_8056FFBC->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);if(!result){fn_80174E6C(&obj,-1);return 0;}}
+if(!result){ray.step.y=-ray.step.y;*(struct Quat *)&obj=*(struct Quat *)&ray.pos;*(struct Quat *)&obj.f10=*(struct Quat *)&ray.step;obj.f40=4;fn_8006063C(obj.f4C,&obj);id=obj0->f454;world=lbl_8056FFBC->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);if(!result){fn_80174E6C(&obj,-1);return 0;}}
 shape=((V_fn_801CAD48_result *)result)->f78;
 if(((T_fn_801CA56C_query *)shape)->f40==0){
 s0.p=shape->p;s0.h=((Box0*)shape)->h;
@@ -979,10 +979,10 @@ lbl_8056FFBC->f60->fF4&=~8;
 lbl_8056FFBC->f60->fF4&=~16;
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
 fn_80174E00(&obj,0);obj.f80=actor->f90;value=obj.f80;if(obj.f82<0)obj.f82=value;
-*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;fn_8006063C(obj.p4C,&obj);
+*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;fn_8006063C(obj.f4C,&obj);
 fn_80175364(flags,1);if(!(actor->f54&2))flags[0]|=0x80;
 world=lbl_8056FFBC->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);
-if(!result){step.y=-step.y;*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;fn_8006063C(obj.p4C,&obj);world=lbl_8056FFBC->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);if(!result){fn_80174E6C(&obj,-1);return 0;}}
+if(!result){step.y=-step.y;*(struct Quat *)&obj=*(struct Quat *)&pos;*(struct Quat *)&obj.f10=*(struct Quat *)&step;obj.f40=4;fn_8006063C(obj.f4C,&obj);world=lbl_8056FFBC->f60;sub=world;if(world)sub=(u8*)&world->f48;result=(struct V4 *)fn_80175AB8(world,id,&obj,sub,flags,1);if(!result){fn_80174E6C(&obj,-1);return 0;}}
 pointArg->x=result->x;pointArg->y=result->y;pointArg->z=result->z;pointArg->w=result->w;
 fn_80174E6C(&obj,-1);}
 } else {

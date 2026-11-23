@@ -209,7 +209,7 @@ void fn_8011A698(Obj803FD3A0 *arg0) {
     obj = ((Obj80406E20V *)arg0->f110);
     if (obj != NULL) {
         obj->m803ABC68();
-        arg0->f110 = NULL;
+        arg0->f110 = 0;
     }
     p = arg0->f120;
     if (p != NULL) {
@@ -259,14 +259,14 @@ void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
                     item = NULL;
                 }
                 if (item != NULL) {
-                    ((Obj80439240 *)arg0->f110)->fC8 = 7;
+                    arg0->f110->fC8 = 7;
                     ((M2C_UNK (*)(void *, s32, void *, s32))fn_8036AFA8)(arg0->f110, cfg->f3A0, item, 0);
-                    p = (Obj80439240 *)arg0->f110;
+                    p = arg0->f110;
                     p->f9C = cfg->f3A4;
                     zero = lbl_805728D4;
                     p->fA0 = zero;
                     one = lbl_805728D0;
-                    p = (Obj80439240 *)arg0->f110;
+                    p = arg0->f110;
                     p->fAC = zero;
                     p->fB0 = zero;
                     p->fB4 = one;
@@ -287,7 +287,7 @@ void fn_8011A72C(Obj803FD3A0 *arg0, void *arg1, s32 arg2) {
     child = ((Obj80406E20V *)arg0->f110);
     if (child != NULL) {
         child->m803ABC68();
-        arg0->f110 = NULL;
+        arg0->f110 = 0;
     }
 }
 
@@ -383,7 +383,7 @@ M2C_UNK fn_8036B730(s32);
 extern s32 lbl_805709A0;
 s32 flags=(s32)arg0->f4;
 if (!(flags&0x20000000) || (flags&0x08000000)) return;
-if(arg0->f98==1 && (s32)arg0->f110!=0 && arg0->f11C==0) {
+if(arg0->f98==1 && arg0->f110!=0 && arg0->f11C==0) {
 fn_80362950(lbl_805709A0);
 fn_8036298C(lbl_805709A0,(s32)arg0+0x54);
 fn_8036B730((s32)arg0->f110);

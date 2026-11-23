@@ -139,7 +139,7 @@ dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
 dest->f20=value.i;
 dest->f40=1;
-fn_8006063C((u8*)dest+0x4C,dest);
+fn_8006063C(dest->f4C,dest);
 }
 }
 return 1;
@@ -258,7 +258,7 @@ dest=*(void**)((u8*)arg0->f3C+offset);
 *(ReqA*)dest=*(ReqA*)&value;
 dest->f20=value.i;
 dest->f40=1;
-fn_8006063C((u8*)dest+0x4C,dest);
+fn_8006063C(dest->f4C,dest);
 }
 }
 }

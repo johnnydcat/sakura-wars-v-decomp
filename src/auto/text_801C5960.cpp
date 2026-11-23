@@ -294,7 +294,7 @@ p=(Obj80406FD8_f60 *)(self->f48->f34[self->f9C]);
 ((Obj80406E20V*)p)->m801C01AC();
 p=(Obj80406FD8_f60 *)(self->f48->f34[self->f9C]);
 p->f54&=~0x10000;
-p=(Obj80406FD8_f60 *)(self->f48);
+p=self->f48_r;
 if(p->f4==((void**)p)[self->f9C+13])p->f4=0;
 p=(Obj80406FD8_f60 *)(self->f48->f34[self->f9C]);
 if(p){
@@ -431,7 +431,7 @@ void *p;
 lbl_8056FFBC->f2FC0=0;
 lbl_8056FFBC->f2FC4=0;
 if(lbl_80570010) lbl_80570010->f58|=2;
-id=((Obj80406FD8_f60 *)arg0->f48)->f4->f94;
+id=arg0->f48_r->f4->f94;
 if(!fn_801CC084(id) && !lbl_8056FF6C) ((s32 *)lbl_8056FF68)[id*16+2]=0;
 if(lbl_8056FF68->f284) {
 p=fn_8019F2E8((u8 *)&lbl_8056FFBC->f64,lbl_8056FF68->f284,0);
@@ -520,7 +520,7 @@ void fn_801C6070(Obj80406FD8 *arg0) {
         fn_801A0730(((T801C6070_e *)(mgr != NULL ? lbl_8056FF88->f9C : NULL))->f4C);
     }
     if (arg0->f70 != 0) {
-        temp_r4 = (Obj80406FD8_f60 *)arg0->f48;
+        temp_r4 = arg0->f48_r;
         if (((s32)temp_r4->f4) != 0 && lbl_8056FF68->f3C == 5
             && (temp_r4->f2F5C != 0 || temp_r4->f2F60 != 0)) {
             fn_8000CD34(0x1B, 0, 0);

@@ -24,8 +24,15 @@ struct S8019C7D0_f88_f80 { S8019C7D0_f88_f80_MEMBERS };
 typedef struct S8019C7D0_f88 S8019C7D0_f88;
 #define S8019C7D0_f88_MEMBERS \
     u8 p0[0x80]; \
-    struct S8019C7D0_f88_f80 *f80;
+    struct S8019C7D0_f88_f80 *f80; \
+    u8 p84[0x18]; \
+    s32 f9C; /* the selected unit id (fn_8019F284) */
 struct S8019C7D0_f88 { S8019C7D0_f88_MEMBERS };
+typedef struct S8019C7D0_f98 S8019C7D0_f98;
+#define S8019C7D0_f98_MEMBERS \
+    u8 p0[0x64]; \
+    s32 f64; /* busy count */
+struct S8019C7D0_f98 { S8019C7D0_f98_MEMBERS };
 typedef struct S8019C7D0_f90 S8019C7D0_f90;
 #define S8019C7D0_f90_MEMBERS \
     u8 p0[0x78]; \
@@ -58,7 +65,7 @@ struct S8019C7D0_f90 { S8019C7D0_f90_MEMBERS };
     struct S8019C7D0_f8C *f8C; \
     struct S8019C7D0_f90 *f90; \
     u8 p94[0x4]; \
-    void *f98; \
+    struct S8019C7D0_f98 *f98; \
     void *f9C; \
     u8 pA0[0x8]; \
     void *fA8;
