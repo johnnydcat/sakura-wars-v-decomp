@@ -349,7 +349,7 @@ extern "C" void SlgThinkQuickSand_Execute(SlgThinkQuickSand *arg0) {
                 ent = &tbl->f1C[idx];
             }
             if (ent != 0) {
-                if (((u8 *)ent)[9] == 0) {
+                if (ent->f9 == 0) {
                     val = 0;
                 } else {
                     val = ent->f4;
@@ -371,7 +371,7 @@ extern "C" void SlgThinkQuickSand_Execute(SlgThinkQuickSand *arg0) {
                 ent = &tbl->f1C[idx];
             }
             if (ent != 0) {
-                if (((u8 *)ent)[9] == 0) {
+                if (ent->f9 == 0) {
                     val = 0;
                 } else {
                     val = ent->f4;
@@ -393,7 +393,7 @@ extern "C" void SlgThinkQuickSand_Execute(SlgThinkQuickSand *arg0) {
                 ent = &tbl->f1C[idx];
             }
             if (ent != 0) {
-                if (((u8 *)ent)[9] <= 1) {
+                if (ent->f9 <= 1) {
                     val = 0;
                 } else {
                     val = ent->f4 + 0xC;

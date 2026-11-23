@@ -83,7 +83,6 @@ typedef struct T_lbl_80570010 T_lbl_80570010;
 typedef struct T_lbl_8056FFC8 T_lbl_8056FFC8;
 typedef struct T_lbl_8056FFBC_f50 T_lbl_8056FFBC_f50;
 typedef struct T_lbl_8056FFC8_f5C T_lbl_8056FFC8_f5C;
-typedef struct T_Actor_SubResource_entry T_Actor_SubResource_entry;
 typedef struct T_fn_801BA068_obj T_fn_801BA068_obj;
 #define T_lbl_8056FF88_MEMBERS \
     u8 p0[0xA8]; \
@@ -119,12 +118,6 @@ struct T_lbl_8056FFBC_f50 { T_lbl_8056FFBC_f50_MEMBERS };
     u8 p0[0x18]; \
     u32 f18;
 struct T_lbl_8056FFC8_f5C { T_lbl_8056FFC8_f5C_MEMBERS };
-#define T_Actor_SubResource_entry_MEMBERS \
-    u8 p0[0x4]; \
-    void *f4; \
-    u8 p8[0x1]; \
-    u8 f9;
-struct T_Actor_SubResource_entry { T_Actor_SubResource_entry_MEMBERS };
 #define T_fn_801BA068_obj_MEMBERS \
     u8 p0[0x14]; \
     u8 f14[0xF8]; \
@@ -171,7 +164,7 @@ s32 fn_801B2D10(void *, s32);
 
 static inline void *Actor_SubResource(S_Actor_SetPosFrom_801B9E38 *p, s32 id) {
     Obj803EC3F8 *table;
-    T_Actor_SubResource_entry *entry;
+    Obj803EC3F8_entry *entry;
     void *result;
     u32 index;
     if (!p->f21C) result = NULL;
@@ -179,10 +172,10 @@ static inline void *Actor_SubResource(S_Actor_SetPosFrom_801B9E38 *p, s32 id) {
         index = fn_801B2D10(p, id);
         table = p->f21C;
         if (index >= table->f18->f8) entry = 0;
-        else entry = (T_Actor_SubResource_entry *)((u8 *)table->f1C + index * 12);
+        else entry = &table->f1C[index];
         if (entry) {
             if (entry->f9 == 0) result = NULL;
-            else result = entry->f4;
+            else result = entry->f4_p;
         } else result = NULL;
     }
     return result;

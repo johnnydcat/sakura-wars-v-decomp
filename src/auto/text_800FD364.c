@@ -221,7 +221,7 @@ s32 SlgUnitGaran1008_CreateState(SlgUnitGaran1008 *arg0, s32 arg1, s32 arg2, s32
                 ent = &tbl->f1C[idx];
             }
             if (ent != NULL) {
-                if (((u8 *)ent)[9] == 0) {
+                if (ent->f9 == 0) {
                     val = 0;
                 } else {
                     val = ent->f4;

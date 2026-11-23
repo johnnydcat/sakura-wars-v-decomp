@@ -3,7 +3,7 @@
 /* S80282E88: first parameter of fn_80282E88, fn_80284958 */
 #define S80282E88_MEMBERS \
     s32 f0; \
-    u8 *f4; \
+    union { u8 *f4; struct CriHdr80282EF4 *f4_h; }; /* the file header (cls/CriHdr80282EF4.h) */ \
     u8 p8[0x4]; \
     s32 fC; \
     s32 f10;

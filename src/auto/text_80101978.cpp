@@ -433,7 +433,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
                 if (temp_r3_2 >= (u32) temp_r5->f18->f8) {
                     var_r3 = 0;
                 } else {
-                    var_r3 = (Obj803EC3F8_entry *)((u8*)temp_r5->f1C + (temp_r3_2 * 0xC));
+                    var_r3 = &temp_r5->f1C[temp_r3_2];
                 }
                 if (var_r3 != NULL) {
                     if ((s32) var_r3->f9 == 0) {
@@ -458,7 +458,7 @@ extern T_lbl_8056FF68 *gSlgFlag;
                         if (temp_r3_3 >= (u32) temp_r5_2->f18->f8) {
                             var_r3_2 = 0;
                         } else {
-                            var_r3_2 = (Obj803EC3F8_entry *)((u8*)temp_r5_2->f1C + (temp_r3_3 * 0xC));
+                            var_r3_2 = &temp_r5_2->f1C[temp_r3_3];
                         }
                         if (var_r3_2 != NULL) {
                             if ((s32) var_r3_2->f9 == 0) {

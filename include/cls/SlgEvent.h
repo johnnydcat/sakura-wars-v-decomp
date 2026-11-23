@@ -18,11 +18,11 @@
     s32 f28; \
     u8 p2C[0x8]; \
     struct SlgMsgNode f34; \
-    s32 f48; \
+    s32 state; /* the update state machine (the switch in SlgEvent_Phase1Pre; ++ per step, 0 = idle) */ \
     union { struct Obj80406E20V *f4C; struct SlgFile *loader; }; \
     s32 f50; \
     s32 f54; \
-    struct Obj803DF4E0V *f58; \
+    union { struct Obj803ECB00 *f58; struct Obj803DF4E0V *f58_v; }; /* AbsManager_ctor object; f58_v for delete */ \
     void *f5C; \
     s32 f60; \
     s32 f64; \

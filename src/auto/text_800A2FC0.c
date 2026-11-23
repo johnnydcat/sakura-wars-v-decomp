@@ -11,7 +11,6 @@
 #include "cls/ScrFlag.h"
 #include "cls/Obj803DF4D0.h"
 #include "cls/IzHslElement.h"
-#include "cls/S8009CC28.h"
 #include "cls/S803AF53C.h"
 /* IzTask: local copy of cls/IzTask.h (this unit declares more of its fields) */
 /* IzTask: vtable lbl_80439F30 (auto/text_803AA360.c); ctor/dtor IzTask_ctor, IzTask_ctor2, IzTask_dtor; base Obj803DF4E0 */
@@ -2098,7 +2097,7 @@ s32 collection[4];
 Val t14,t18,t660,t628,t160;
 s32 range[2];
 T_fn_800A3568_p *buf;
-S8009CC28 *ref;
+T_ReleaseEntryA5C9C_ptr *ref;
 s32 j;
 ev=(S803AF53C *)IzHslElement_AddChild(arg1);
 ev->f4=1;

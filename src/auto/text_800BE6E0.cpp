@@ -9,7 +9,6 @@
 typedef struct GnuWipeTexture_f690 GnuWipeTexture_f690;
 typedef struct T_lbl_8043B210 T_lbl_8043B210;
 typedef struct HyTexture HyTexture;
-typedef struct T_fn_800BED00_p T_fn_800BED00_p;
 #define GnuWipeTexture_f690_MEMBERS \
     u8 p0[0x8]; \
     s32 f8;
@@ -18,12 +17,6 @@ struct GnuWipeTexture_f690 { GnuWipeTexture_f690_MEMBERS };
     u8 p0[0x44]; \
     f32 f44;
 struct T_lbl_8043B210 { T_lbl_8043B210_MEMBERS };
-#define T_fn_800BED00_p_MEMBERS \
-    u8 p0[0x74]; \
-    u8 f74; \
-    u8 p75[0xFF]; \
-    u8 f174;
-struct T_fn_800BED00_p { T_fn_800BED00_p_MEMBERS };
 
 extern "C" {
 extern const u8 lbl_803B9748[];
@@ -175,18 +168,18 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
     u32 flags;
     s32 i, j, off;
 
-    switch (arg0->f38) {
+    switch (arg0->step) {
     case -1:
     fail:
-        arg0->f38 = -1;
+        arg0->step = -1;
         fn_800179FC((s32) arg0, (char *)lbl_803B9748);
         GnuWipe_NextState(arg0);
         break;
     case 0:
         for (i = 0; i < 0x100; i++) {
-            M2C_FIELD((u32) arg0 + i, u8 *, 0x74) = 0x80;
-            M2C_FIELD((u32) arg0 + i, u8 *, 0x174) = 0x80;
-            ((u32 *) arg0)[i + 0x9D] = 0x80000000;
+            arg0->f74[i] = 0x80;
+            arg0->f174[i] = 0x80;
+            arg0->f274[i] = 0x80000000;
         }
         p = (s32) GnkTask_New(0x168);
         if (p != 0) {
@@ -197,7 +190,7 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
         }
         arg0->f688 = (HyTexture *)p;
         arg0->f680 = 0;
-        arg0->f38++;
+        arg0->step++;
         break;
     case 1:
         flags = arg0->f688->f4;
@@ -215,7 +208,7 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
             arg0->f680 = (HyTexture *)p;
             p = (s32) GnkNew(0x40);
             if (p != 0) {
-                p = (s32) HyPalette_ctor((void *) p, 2, 0x100, (u8 *)&arg0->f274);
+                p = (s32) HyPalette_ctor((void *) p, 2, 0x100, (u8 *)arg0->f274);
             }
             arg0->f684 = (HyPalette *)p;
             goto finish;
@@ -233,7 +226,7 @@ void GnuWipeTexture_Prepare(GnuWipeTexture *arg0) {
             t->m800074F8();
             arg0->f688 = 0;
         }
-        arg0->f38++;
+        arg0->step++;
     finish:
     case 3:
         GnuWipe_NextState(arg0);
@@ -248,17 +241,16 @@ void GnuWipeTexture_Update(GnuWipeTexture *arg0) {
     M2C_UNK HyPaletteUnit_SetColors(void *, void *);
     M2C_UNK GnuWipe_NextState(void *);
     f32 step;
-    T_fn_800BED00_p *p;
     s32 i, v;
     u32 r;
 
-    switch (arg0->f38) {
+    switch (arg0->step) {
     case 0:
         arg0->f674 = 0.0f;
-        arg0->f38++;
+        arg0->step++;
         /* fallthrough */
     case 1:
-        arg0->f674 = arg0->f60 * ((f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44) + arg0->f674;
+        arg0->f674 = arg0->speed * ((f32) (u32) ((M2C_UNK *)&lbl_8043B210)[0] * lbl_8043B210.f44) + arg0->f674;
         if (arg0->f674 >= arg0->f678) {
             arg0->f674 = arg0->f678;
         }
@@ -271,15 +263,14 @@ void GnuWipeTexture_Update(GnuWipeTexture *arg0) {
             if (v < 0) {
                 v = 0;
             }
-            p = (T_fn_800BED00_p *)((u8 *) arg0 + i);
-            r = fn_800BF5A0(arg0, p->f74, v, 0x80);
-            p->f174 = r;
-            p->f74 = v;
+            r = fn_800BF5A0(arg0, arg0->f74[i], v, 0x80);
+            arg0->f174[i] = r;
+            arg0->f74[i] = v;
             arg0->f274[((((i << 1) & 0x10) | ((i >> 1) & 8)) | (i & 0xE7))] = (s32) (r << 24);
         }
-        HyPaletteUnit_SetColors((void *)arg0->f684->f3C, (u8 *)&arg0->f274);
+        HyPaletteUnit_SetColors((void *)arg0->f684->f3C, (u8 *)arg0->f274);
         if (arg0->f674 == arg0->f678) {
-            arg0->f38++;
+            arg0->step++;
         }
         break;
     case 2:
@@ -302,21 +293,21 @@ HyPrim_Begin();
 fn_8036E4CC(3,1);
 HyPrim_SetTextureUnit(arg0->f680,0);
 fn_8036E664(4);
-z=arg0->f4C;
-y=arg0->f40-0.5f;
-x=arg0->f3C-0.5f;
+z=arg0->z;
+y=arg0->y0-0.5f;
+x=arg0->x0-0.5f;
 v[0].y=y; v[0].x=x; v[0].z=z; v[0].u=0.0f; v[0].v=0.0f; v[0].color=-1;
-bottom=0.5f+arg0->f48;
+bottom=0.5f+arg0->y1;
 v[1].x=x; v[1].y=bottom; v[1].z=z; v[1].u=0.0f; v[1].v=1.0f; v[1].color=-1;
-right=0.5f+arg0->f44;
+right=0.5f+arg0->x1;
 v[2].y=y; v[2].x=right; v[2].z=z; v[2].u=1.0f; v[2].v=0.0f; v[2].color=-1;
 v[3].x=right; v[3].y=bottom; v[3].z=z; v[3].u=1.0f; v[3].v=1.0f; v[3].color=-1;
 fn_8036E6F8((s32)v,4,4);
 HyPrim_SetTexture(arg0->f34);
-QuadVertex_Set(&v[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,-1);
-QuadVertex_Set(&v[1],arg0->f3C,arg0->f48,arg0->f4C,arg0->f50,arg0->f5C,-1);
-QuadVertex_Set(&v[2],arg0->f44,arg0->f40,arg0->f4C,arg0->f58,arg0->f54,-1);
-QuadVertex_Set(&v[3],arg0->f44,arg0->f48,arg0->f4C,arg0->f58,arg0->f5C,-1);
+QuadVertex_Set(&v[0],arg0->x0,arg0->y0,arg0->z,arg0->u0,arg0->v0,-1);
+QuadVertex_Set(&v[1],arg0->x0,arg0->y1,arg0->z,arg0->u0,arg0->v1,-1);
+QuadVertex_Set(&v[2],arg0->x1,arg0->y0,arg0->z,arg0->u1,arg0->v0,-1);
+QuadVertex_Set(&v[3],arg0->x1,arg0->y1,arg0->z,arg0->u1,arg0->v1,-1);
 fn_8036E6F8((s32)v,4,4);
 HyPrim_End();
 }

@@ -741,7 +741,7 @@ s32 SlgThinkEntAxUpDown_ctor(SlgThinkEntAxUpDown *arg0, void *arg1, s32 arg2, s3
             entry = 0;
         } else {
             index = fn_801B2D10(owner, 0x44);
-            table = (Obj803EC3F8 *)owner->f21C;
+            table = owner->f21C;
             if (index >= table->f18->f8) entry = 0;
             else entry = &table->f1C[index];
         }
@@ -754,7 +754,7 @@ s32 SlgThinkEntAxUpDown_ctor(SlgThinkEntAxUpDown *arg0, void *arg1, s32 arg2, s3
             value = 0;
         } else {
             index = fn_801B2D10(owner, 0x44);
-            table = (Obj803EC3F8 *)owner->f21C;
+            table = owner->f21C;
             if (index >= table->f18->f8) entry = 0;
             else entry = &table->f1C[index];
             if (entry) {

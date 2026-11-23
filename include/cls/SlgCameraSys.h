@@ -4,17 +4,17 @@
 #include "cls/SlgWorkRef.h"
 /* Obj804037E8_cam: one 0x2C-byte per-actor-kind limit record of an Obj804037E8_f54 (SlgCameraSys::f58 points to one) */
 typedef struct Obj804037E8_cam {
-    f32 f0; /* yaw rate */
-    f32 f4; /* zoom rate */
-    f32 f8; /* yaw limit (degrees) */
-    f32 fC; /* pitch limit, up */
-    f32 f10; /* pitch limit, down */
-    s32 f14; /* horizontal offset enabled */
-    s32 f18; /* vertical offset enabled (negative angle) */
-    s32 f1C; /* vertical offset enabled (positive angle) */
-    f32 f20; /* horizontal offset */
-    f32 f24; /* vertical offset (positive angle) */
-    f32 f28; /* vertical offset (negative angle) */
+    f32 yawRate; /* yaw rate */
+    f32 zoomRate; /* zoom rate */
+    f32 yawLimit; /* yaw limit (degrees) */
+    f32 pitchLimitUp; /* pitch limit, up */
+    f32 pitchLimitDown; /* pitch limit, down */
+    s32 hOffsetOn; /* horizontal offset enabled */
+    s32 vOffsetOnNeg; /* vertical offset enabled (negative angle) */
+    s32 vOffsetOnPos; /* vertical offset enabled (positive angle) */
+    f32 hOffset; /* horizontal offset */
+    f32 vOffsetPos; /* vertical offset (positive angle) */
+    f32 vOffsetNeg; /* vertical offset (negative angle) */
 } Obj804037E8_cam;
 /* Obj804037E8_f54: an entry of the table SlgCameraSys::f54 points to (a scene camera setting) */
 typedef struct Obj804037E8_f54 {

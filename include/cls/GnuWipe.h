@@ -5,28 +5,28 @@
 #define GnuWipe_MEMBERS \
     Obj803DFE00_MEMBERS \
     s32 f34; \
-    s32 f38; \
-    f32 f3C; \
-    f32 f40; \
-    f32 f44; \
-    f32 f48; \
-    f32 f4C; \
-    f32 f50; \
-    f32 f54; \
-    f32 f58; \
-    f32 f5C; \
-    f32 f60; \
-    s32 f64; \
-    s32 f68; \
+    s32 step;    /* sub-state of the current phase (the Phase switch; ++ per step) */ \
+    f32 x0;      /* screen quad (GnuWipe_Phase3Pre: QuadVertex x, y, z, u, v) */ \
+    f32 y0; \
+    f32 x1; \
+    f32 y1; \
+    f32 z; \
+    f32 u0; \
+    f32 v0; \
+    f32 u1; \
+    f32 v1; \
+    f32 speed;   /* scales the frame time (fn_800C1318 sets it) */ \
+    s32 phase;   /* 0 idle, 1 opening, 2 open, 3/4 closing, 5 closed (GnuWipe_Start, GnuWipe_StartOut, GnuWipe_NextState) */ \
+    s32 visible; /* draw the quad (GnuWipe_SetVisible) */ \
     s32 f6C; \
     s32 f70;
 typedef struct GnuWipe { GnuWipe_MEMBERS } GnuWipe;
 /* GnuWipeTexture: vtable GnuWipeTexture_vtbl (auto/text_800BE6E0.cpp); ctor/dtor GnuWipeTexture_ctor, GnuWipeTexture_dtor; alloc size 0x694; base GnuWipe */
 #define GnuWipeTexture_MEMBERS \
     GnuWipe_MEMBERS \
-    u8 p74[0x200]; \
-    s32 f274[1]; \
-    u8 p278[0x3FC]; \
+    u8 f74[0x100]; \
+    u8 f174[0x100]; \
+    s32 f274[0x100]; \
     f32 f674; \
     f32 f678; \
     f32 f67C; \

@@ -3,7 +3,6 @@
 #include "cls/Obj803DFE00.h"
 #include "cls/Obj803B34F0.h"
 #include "cls/GnuWipe.h"
-#include "cls/S800BF544.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S800C11A4: first parameter of GnuWipeManager_Start, GnuWipeManager_StartOut (merged) */
 #define S800C11A4_MEMBERS \
@@ -49,11 +48,11 @@ typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 
 static inline void InitQuad3C0658(QuadVertex *v,GnuWipeLine *obj,const f32 *p) {
 extern const f32 lbl_80571F4C;
- f32 w=obj->f44-obj->f3C;
- f32 h=obj->f48-obj->f40;
+ f32 w=obj->x1-obj->x0;
+ f32 h=obj->y1-obj->y0;
  v->x=p[0];v->y=p[1];v->z=0.0f;
- v->u=(obj->f58-obj->f50)*((p[0]-obj->f3C)/w)+obj->f50;
- v->v=(obj->f5C-obj->f54)*((p[1]-obj->f40)/h)+obj->f54;
+ v->u=(obj->u1-obj->u0)*((p[0]-obj->x0)/w)+obj->u0;
+ v->v=(obj->v1-obj->v0)*((p[1]-obj->y0)/h)+obj->v0;
  v->color=-1;
 }
 
@@ -180,10 +179,10 @@ PointC0658 *corner;
 s32 angle;
 s32 i,offset,j;
 QuadVertex *dst;
-left=arg0->f3C-20.0f;
-top=arg0->f40-20.0f;
-right=20.0f+arg0->f44;
-bottom=20.0f+arg0->f48;
+left=arg0->x0-20.0f;
+top=arg0->y0-20.0f;
+right=20.0f+arg0->x1;
+bottom=20.0f+arg0->y1;
 corners[0].x=left;corners[0].y=bottom;corners[1].x=left;corners[1].y=top;corners[2].x=right;corners[2].y=top;corners[3].x=right;corners[3].y=bottom;
 angle=arg0->f74;
 corner=&corners[(angle/16384)&3];
@@ -202,8 +201,8 @@ q=start;j=0;offset=0;
 while(GnuWipeLine_CalcLine(arg0,(f32*)&q,(f32*)&dir,hits)){
 { f32 y=hits[1],x=hits[0];
 v[0].x=x; v[0].y=y; v[0].z=0.0f;
-v[0].u=(arg0->f58-arg0->f50)*((x-arg0->f3C)/(arg0->f44-arg0->f3C))+arg0->f50;
-v[0].v=(arg0->f5C-arg0->f54)*((y-arg0->f40)/(arg0->f48-arg0->f40))+arg0->f54;
+v[0].u=(arg0->u1-arg0->u0)*((x-arg0->x0)/(arg0->x1-arg0->x0))+arg0->u0;
+v[0].v=(arg0->v1-arg0->v0)*((y-arg0->y0)/(arg0->y1-arg0->y0))+arg0->v0;
 v[0].color=-1;
 }
 InitQuad3C0658(&v[1],arg0,&hits[2]);
@@ -262,7 +261,7 @@ void GnuWipeLine_Update(GnuWipeLine *arg0) {
     off = 0;
     count = 0;
     i = 0;
-    arg0->f84 = arg0->f60 * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44) + arg0->f84;
+    arg0->f84 = arg0->speed * ((f32) lbl_8043B210.f0 * lbl_8043B210.f44) + arg0->f84;
     while (i < arg0->f7C) {
         f2 = 1.0f - ((arg0->f84 - (f32) i / arg0->f88) / (f32) arg0->f8C);
         f24 = 1.0f - ((arg0->f84 - (f32) (i + 1) / arg0->f88) / (f32) arg0->f8C);
@@ -339,10 +338,10 @@ s32 GnuWipeLine_CalcLine(GnuWipeLine *arg0, f32 *p, f32 *d, f32 *out) {
     Pt *outp = (Pt *)out;
     Pt tmp;
     u32 n = 0;
-    f32 xmin = arg0->f3C - 20.0f;
-    f32 ymin = arg0->f40 - 20.0f;
-    f32 xmax = 20.0f + arg0->f44;
-    f32 ymax = 20.0f + arg0->f48;
+    f32 xmin = arg0->x0 - 20.0f;
+    f32 ymin = arg0->y0 - 20.0f;
+    f32 xmax = 20.0f + arg0->x1;
+    f32 ymax = 20.0f + arg0->y1;
     f32 v;
 
     if (0.0f != d[1]) {
@@ -478,8 +477,8 @@ extern "C" s32 GnuWipeManager_IsBusy(S800C11D4 *arg0) {
         return 0;
     }
     {
-    S800BF544 *vS800BF544 = (S800BF544 *)temp_r4;
-    if (vS800BF544->f64 == 5) {
+    GnuWipe *vObj803EC888_2 = (GnuWipe *)temp_r4;
+    if (vObj803EC888_2->phase == 5) {
         if (temp_r4 != NULL) {
             temp_r4->m800074F8();
             arg0->f34 = NULL;
@@ -496,7 +495,7 @@ s32 GnuWipeManager_SetWipe(GnuWipeManager *arg0, void *arg1) {
         return 0;
     }
     arg0->f34 = arg1;
-    if (arg0->f38->f68 != 0) {
+    if (arg0->f38->visible != 0) {
         GnuWipe_SetVisible(arg1, 1);
         GnuWipe_SetVisible(arg0->f38, 0);
     }
@@ -510,7 +509,7 @@ extern "C" void GnuWipeManager_Phase2Pre(GnuWipeManager *arg0) {
 
     {
     GnuWipe *vObj803EC888 = (GnuWipe *)temp_r4;
-    if (temp_r4 != NULL && vObj803EC888->f64 == 5) {
+    if (temp_r4 != NULL && vObj803EC888->phase == 5) {
         if (temp_r4 != NULL) {
             temp_r4->m800074F8();
             arg0->f34 = NULL;
@@ -521,11 +520,11 @@ extern "C" void GnuWipeManager_Phase2Pre(GnuWipeManager *arg0) {
 #pragma pop
 
 void fn_800C1318(S800C11D4 *arg0, f32 farg0) {
-    S800BF544 *temp_r3;
+    GnuWipe *temp_r3;
 
     temp_r3 = arg0->f34;
     if (temp_r3 != NULL) {
-        temp_r3->f60 = farg0;
+        temp_r3->speed = farg0;
     }
 }
 

@@ -1,31 +1,11 @@
 /* Functions from 0x800BF080 to 0x800BF600, a part of text_800BC65C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#include "cls/S800BF544.h"
 #include "cls/GnuWipe.h"
 #include "cls/S80362BB0.h"
 #include "cpp/Obj803DFE00.hpp"
 
 extern "C" {
 s32 HyEnv_PopMatrix(void *);
-/* structs of this unit (struct conversion, hgen) */
-/* S800BF478: first parameter of GnuWipe_SetVisible */
-#define S800BF478_MEMBERS \
-    u8 p0[0x68]; \
-    s32 f68;
-typedef struct S800BF478 { S800BF478_MEMBERS } S800BF478;
-/* S800BF484: first parameter of GnuWipe_Start */
-#define S800BF484_MEMBERS \
-    u8 p0[0x38]; \
-    s32 f38; \
-    u8 p3C[0x28]; \
-    s32 f64;
-typedef struct S800BF484 { S800BF484_MEMBERS } S800BF484;
-/* pointee structs (pointer analysis, s58) */
-typedef struct T_fn_800BF260_arg0 T_fn_800BF260_arg0;
-#define T_fn_800BF260_arg0_MEMBERS \
-    u8 p0[0x64]; \
-    s32 f64;
-struct T_fn_800BF260_arg0 { T_fn_800BF260_arg0_MEMBERS };
 extern const u8 lbl_803B9758[];
 extern void *GnuWipe_vtbl[];
 
@@ -101,20 +81,20 @@ M2C_UNK GnuWipe_ctor(GnuWipe *arg0, s32 arg1, s32 arg2, s32 arg3) {
     obj = GnkNew(0x40);
     if (obj) obj = HyTexSurface_ctor2(obj, 0, 0, 0xF2000000, 0, 0, 0);
     arg0->f34 = (s32)obj;
-    arg0->f3C = spC;
-    arg0->f40 = sp8;
-    arg0->f44 = spC + (sp1C / sp14);
-    arg0->f48 = sp8 + (sp18 / sp10);
-    arg0->f4C = 0.0f;
-    arg0->f50 = 0.0f;
-    arg0->f54 = 0.0f;
-    arg0->f58 = sp1C / sp1C;
-    arg0->f5C = sp18 / sp18;
-    arg0->f60 = 1.0f;
+    arg0->x0 = spC;
+    arg0->y0 = sp8;
+    arg0->x1 = spC + (sp1C / sp14);
+    arg0->y1 = sp8 + (sp18 / sp10);
+    arg0->z = 0.0f;
+    arg0->u0 = 0.0f;
+    arg0->v0 = 0.0f;
+    arg0->u1 = sp1C / sp1C;
+    arg0->v1 = sp18 / sp18;
+    arg0->speed = 1.0f;
     arg0->f6C = arg2;
     arg0->f70 = arg3;
-    arg0->f68 = 0;
-    arg0->f64 = 0;
+    arg0->visible = 0;
+    arg0->phase = 0;
     GnkEnvPop();
     return (M2C_UNK) arg0;
 }
@@ -137,26 +117,26 @@ M2C_UNK GnuWipe_dtor(GnuWipe *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 void GnuWipe_Phase2Pre(VTask *arg0) {
-    T_fn_800BF260_arg0 *obj = (T_fn_800BF260_arg0 *)arg0;
-    switch (obj->f64) {
+    GnuWipe *obj = (GnuWipe *)arg0;
+    switch (obj->phase) {
     case 1:
         arg0->v12();
         break;
     case 3:
     case 4:
-        obj->f64 = 4;
+        obj->phase = 4;
         arg0->v13();
         break;
     }
 }
 
 void GnuWipe_Prepare(void) {
-    M2C_UNK GnuWipe_NextState(T_fn_800BF260_arg0 *arg0);
+    M2C_UNK GnuWipe_NextState(GnuWipe *arg0);
     ((M2C_UNK (*)(void))GnuWipe_NextState)();
 }
 
 void GnuWipe_Update(void) {
-    M2C_UNK GnuWipe_NextState(T_fn_800BF260_arg0 *arg0);
+    M2C_UNK GnuWipe_NextState(GnuWipe *arg0);
     ((M2C_UNK (*)(void))GnuWipe_NextState)();
 }
 
@@ -189,13 +169,13 @@ fn_80362998(gHyCurrentEnv,arg0->f34);
 HyEnv_PushMatrix(gHyCurrentEnv);
 HyEnv_GetMatrix(gHyCurrentEnv);
 IzMtx_Identity();
-switch(arg0->f64) {
+switch(arg0->phase) {
 case 0: case 1: case 2: case 3:
-if(arg0->f68!=0) {
-QuadVertex_Set(&v[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,-1);
-QuadVertex_Set(&v[1],arg0->f3C,arg0->f48,arg0->f4C,arg0->f50,arg0->f5C,-1);
-QuadVertex_Set(&v[2],arg0->f44,arg0->f40,arg0->f4C,arg0->f58,arg0->f54,-1);
-QuadVertex_Set(&v[3],arg0->f44,arg0->f48,arg0->f4C,arg0->f58,arg0->f5C,-1);
+if(arg0->visible!=0) {
+QuadVertex_Set(&v[0],arg0->x0,arg0->y0,arg0->z,arg0->u0,arg0->v0,-1);
+QuadVertex_Set(&v[1],arg0->x0,arg0->y1,arg0->z,arg0->u0,arg0->v1,-1);
+QuadVertex_Set(&v[2],arg0->x1,arg0->y0,arg0->z,arg0->u1,arg0->v0,-1);
+QuadVertex_Set(&v[3],arg0->x1,arg0->y1,arg0->z,arg0->u1,arg0->v1,-1);
 fn_80362420(v,4,4,1);
 }
 break;
@@ -215,19 +195,19 @@ void GnuWipe_Draw(void) {
 
 }
 
-s32 GnuWipe_SetVisible(S800BF478 *arg0, s32 arg1) {
-    arg0->f68 = arg1;
+s32 GnuWipe_SetVisible(GnuWipe *arg0, s32 arg1) {
+    arg0->visible = arg1;
     return 1;
 }
 
-M2C_UNK GnuWipe_Start(S800BF484 *arg0) {
+M2C_UNK GnuWipe_Start(GnuWipe *arg0) {
     VTask *self = (VTask *)arg0;
-    if (arg0->f64 != 0) {
+    if (arg0->phase != 0) {
         fn_800179FC((s32) arg0, (char *)lbl_803B9758);
         return 0;
     }
-    arg0->f64 = 1;
-    arg0->f38 = 0;
+    arg0->phase = 1;
+    arg0->step = 0;
     self->v12();
     return 1;
 }
@@ -235,36 +215,36 @@ M2C_UNK GnuWipe_Start(S800BF484 *arg0) {
 M2C_UNK GnuWipe_StartOut(GnuWipe *arg0) {
     M2C_UNK fn_800179FC(s32, void *, ...);
 
-    if (arg0->f64 != 2) {
+    if (arg0->phase != 2) {
         fn_800179FC((s32) arg0, (void *)lbl_803B9758);
         return 0;
     }
-    arg0->f68 = 1;
-    arg0->f64 = 3;
-    arg0->f38 = 0;
+    arg0->visible = 1;
+    arg0->phase = 3;
+    arg0->step = 0;
     return 1;
 }
 
-s32 GnuWipe_IsBusy(S800BF544 *arg0) {
+s32 GnuWipe_IsBusy(GnuWipe *arg0) {
     s32 temp_r3;
 
-    temp_r3 = arg0->f64;
+    temp_r3 = arg0->phase;
     if (((u32) (temp_r3 - 3) <= 1U) || (temp_r3 == 1)) {
         return 1;
     }
     return 0;
 }
 
-M2C_UNK GnuWipe_NextState(T_fn_800BF260_arg0 *arg0);
+M2C_UNK GnuWipe_NextState(GnuWipe *arg0);
 
-M2C_UNK GnuWipe_NextState(T_fn_800BF260_arg0 *arg0) {
-    switch (arg0->f64) {
+M2C_UNK GnuWipe_NextState(GnuWipe *arg0) {
+    switch (arg0->phase) {
     case 1:
-        arg0->f64 = 2;
+        arg0->phase = 2;
         break;
     case 3:
     case 4:
-        arg0->f64 = 5;
+        arg0->phase = 5;
         break;
     }
 }

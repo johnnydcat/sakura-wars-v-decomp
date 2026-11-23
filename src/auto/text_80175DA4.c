@@ -1,6 +1,7 @@
 /* Functions from 0x80175DA4 to 0x80179580, a part of text_80161938.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 #include "cls/SlgEvent.h"
+#include "cls/Obj803ECB00.h"
 /* structs of this unit (struct conversion, hgen) */
 /* S80175EC0: first parameter of fn_80175EC0, fn_80176154, fn_80176210, fn_801762CC, fn_801763D4, fn_801764B4, fn_80176628, fn_801767A0, fn_801768EC, fn_80176A30, fn_80176B74, fn_80176D08, fn_80176E9C, fn_8017705C, fn_8017721C, fn_801773C8, fn_80177540, fn_80177680, fn_80177800, fn_80177908, fn_80177A80, fn_80177BF8, fn_80177DB4, fn_80177F2C, fn_801780A4, fn_8017821C, fn_801783FC, fn_80178610, fn_801787F4, fn_801789D4, fn_80178B70, fn_80178CB0, fn_80178DF4 (merged) */
 #define S80175EC0_MEMBERS \
@@ -239,7 +240,7 @@ extern char lbl_8056ED60[8];
 extern void *gIzEmptyString;
 extern T_lbl_8056FF88 *gSlgMain;
 ScriptTmp v,w;
-void *name; SlgEvent *param; Obj80405078_f58 *obj;
+void *name; SlgEvent *param; Obj80405078_f58 *obj; Obj803ECB00 *cb;
 s32 a,b,c,count,n,flag;
     V_fn_80175EC0_arg0 *self = (V_fn_80175EC0_arg0 *)arg0;
 if(!(arg0->f2D4&1)) {
@@ -262,8 +263,8 @@ if(&v.ptr!=NULL) {obj=(Obj80405078_f58 *)v.ptr;if(obj) {count=obj->f8-1;obj->f8=
 else arg0->f2D4|=1;
 } else {
 param=gSlgMain?gSlgMain->f98:NULL;
-obj=(Obj80405078_f58 *)param->f58;
-flag=obj?obj->f4&0x20000000:0;
+cb=param->f58;
+flag=cb?cb->f4&0x20000000:0;
 if(flag) {w.ptr=NULL;w.f0=1;w.f10=NULL;
 if(w.ptr!=NULL) {if(--w.ptr->count==0)IzFree(0,0);}
 w.ptr=NULL;

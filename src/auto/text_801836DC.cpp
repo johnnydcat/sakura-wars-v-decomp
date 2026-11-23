@@ -189,7 +189,7 @@ void *SlgEvent_ctor(SlgEvent *arg0, s32 arg1, void *arg2) {
     arg0->f34.f0 = &SlgEvent_vtbl[14];
     arg0->f0 = 0x53564553;
     gSlgEvent = (s32)arg0;
-    arg0->f48 = 0;
+    arg0->state = 0;
     arg0->f4C = 0;
     arg0->f50 = 0;
     arg0->f54 = 0;
@@ -286,7 +286,7 @@ s32 handle;
 SlgEvent *p;
 S800A40AC *manager;
 s32 i;
-obj=arg0->f58;
+obj=arg0->f58_v;
 if(obj) {delete obj;arg0->f58=0;}
 obj=arg0->f70;
 if(obj) {delete obj;arg0->f70=0;}
@@ -331,7 +331,7 @@ SlgFile *p;
 s32 handle;
 gSlgWork->f18=0;
 fn_80184870(arg0);
-switch(arg0->f48) {
+switch(arg0->state) {
 case 1:
 p=(SlgFile *)GnkTask_New(0x58);
 if(p) p=(SlgFile *)SlgFile_ctor(p,arg0,SlgMakeStageEventDir(gSlgFlag->f0),(s32)gSlgWork->f1C);
@@ -339,7 +339,7 @@ arg0->loader=p;
 if(!p) goto fail;
 fn_801CCE20(arg0->loader,GnkGetMainHeap(),0);
 (arg0->loader)->f50=1;
-arg0->f48++;
+arg0->state++;
 case 2:
 p=arg0->loader;
 if(!(p->f4&0x80000000)) {
@@ -351,7 +351,7 @@ if(p) {
 ((Obj803DFE00V*)p)->m800074F8();
 arg0->loader=0;
 }
-arg0->f48=6;
+arg0->state=6;
 } break;
 case 3:
 p=(SlgFile *)GnkTask_New(0x58);
@@ -360,7 +360,7 @@ arg0->loader=p;
 if(!p) goto fail;
 fn_801CCE20(p,lbl_8056FFA0,0);
 (arg0->loader)->f50=1;
-arg0->f48++;
+arg0->state++;
 case 4:
 p=arg0->loader;
 if(p->f4&0x80000000) break;
@@ -372,12 +372,12 @@ if(p) {
 ((Obj803DFE00V*)p)->m800074F8();
 arg0->loader=0;
 }
-arg0->f48++;
+arg0->state++;
 case 5:
 if(arg0->f58->f4&0x20000000) {
 gSlgWork->fC=1;
 ((StateObj*)&arg0->f34)->SetState(4);
-arg0->f48++;
+arg0->state++;
 } break;
 case 7:
 gSlgWork->fC=0;
@@ -385,7 +385,7 @@ fn_80184358(arg0);
 arg0->f64=0;
 fn_8019EEBC(gSlgRoot->f64);
 if(MrsGetUnit(0x1003)) fn_80202730();
-arg0->f48=0;
+arg0->state=0;
 break;
 }
 p=(SlgFile *)arg0->f58;
@@ -416,7 +416,7 @@ if(p) {
 ((Obj803DFE00V*)p)->m800074F8();
 arg0->loader=0;
 }
-arg0->f48=0;
+arg0->state=0;
 }
 
 void SlgEvent_Phase3Pre(SlgEvent *arg0) {
@@ -443,7 +443,7 @@ void SlgEvent_Phase4Pre(SlgEvent *arg0) {
     if (arg0->fA0 != 0) {
         obj = ScrSystem_Get();
         if (ScrSystem_FindHandle(obj, arg0->fA0) == NULL) {
-            arg0->f48 = 7;
+            arg0->state = 7;
         }
     }
 }
@@ -600,7 +600,7 @@ if (gSlgWork->f10==2 && lbl_8056FF6C==0)
         break;
     case 3:
 fn_80184BB8(arg0);
-        arg0->f48=7;
+        arg0->state=7;
         break;
     case 6:
 gSlgWork->f18|=2; break;
@@ -652,19 +652,19 @@ void fn_80184590(SlgEvent *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  Obj803ECB00_f7C *q;
  if(arg2) arg0->f4|=1; else arg0->f4&=~1;
  p=(Obj803ECB00 *)GnkNew(0x84);if(p) p=(Obj803ECB00 *)AbsManager_ctor(p);
- arg0->f58=(Obj803DF4E0V *)p;
+ arg0->f58=p;
  if(p) {
  fn_8019AA9C(gSlgRoot?gSlgRoot->f6C:0);
  SlgEvent_LoadAbr(arg0,arg4);
- strncpy((s32)((Obj803ECB00_f7C *)((Obj803ECB00 *)arg0->f58)->f7C)->fA0,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
- p=(Obj803ECB00 *)arg0->f58;p->f64=10;
+ strncpy((s32)((Obj803ECB00_f7C *)arg0->f58->f7C)->fA0,(s32)SlgMakeStageEventDir(gSlgFlag->f0),31);
+ p=arg0->f58;p->f64=10;
  q=(Obj803ECB00_f7C *)((p->f7C));q->fD4=10;
  lbl_8056FE98=fn_80184C18;
  fn_800C7B58(arg0->f58,fn_8000FBB0(0),-1,10000);
  fn_800C7B58(arg0->f58,fn_8000FBB0(1),0,10000);
  fn_800C7B58(arg0->f58,fn_8000FBB0(2),1,10000);
  strcpy((char*)gSlgWork->f1C,(char*)arg1);
- arg0->f6C=arg3;arg0->f48=3;
+ arg0->f6C=arg3;arg0->state=3;
  }
 }
 
@@ -677,10 +677,10 @@ void fn_801846FC(SlgEvent *arg0) {
     s32 temp;
     s32 temp2;
 
-    if ((u32) (arg0->f48 - 3) <= 1) {
-        arg0->f48 = 6;
+    if ((u32) (arg0->state - 3) <= 1) {
+        arg0->state = 6;
     }
-    obj = arg0->f58;
+    obj = arg0->f58_v;
     if (obj != NULL) {
         delete obj;
         arg0->f58 = 0;
@@ -774,7 +774,7 @@ void fn_801849BC(SlgEvent *arg0, s32 arg1) {
 
     strncpy((s32)gSlgWork->f1C, arg1, 0x20);
     arg0->f64 = 1;
-    arg0->f48 = 1;
+    arg0->state = 1;
 }
 
 s32 fn_80184A00(S801848C8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -887,12 +887,12 @@ s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
  if (e[0]) {
   s32 n = 0;
   if (e[0] == 2) n = e[1];
-  fn_800C3114(&((Obj803ECB00 *)arg0->f58)->f18, GnkGetMainHeap(), n, 0);
+  fn_800C3114(&arg0->f58->f18, GnkGetMainHeap(), n, 0);
  }
  if (e[2]) {
   s32 n = 0;
   if (e[2] == 1) n = lbl_8056FF94->f1C;
-  fn_800C3114(&((Obj803ECB00 *)arg0->f58)->f30, lbl_8056FFA0, n, 0);
+  fn_800C3114(&arg0->f58->f30, lbl_8056FFA0, n, 0);
  }
  if (e[4]) {
   s32 n = 0;
@@ -902,10 +902,10 @@ s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
    p = (Obj803DF4E0V *)GnkNew(0x24);
    if (p) p = (Obj803DF4E0V *)IzHeap_ctor(p, arg0->f78, n, 0x40);
    arg0->f70 = p;
-   fn_800C3114(&((Obj803ECB00 *)arg0->f58)->f30, (s32)p, -1, 0);
+   fn_800C3114(&arg0->f58->f30, (s32)p, -1, 0);
   } else {
    GnkErrorf(lbl_803C1FE0.s61);
-   fn_800C3114(&((Obj803ECB00 *)arg0->f58)->f30, HyObjManager_GetHeap(), n, 0);
+   fn_800C3114(&arg0->f58->f30, HyObjManager_GetHeap(), n, 0);
   }
  }
  if (e[6]) {
@@ -916,16 +916,16 @@ s32 SlgEvent_LoadAbr(SlgEvent *arg0, s32 arg1) {
    p = (Obj803DF4E0V *)GnkNew(0x24);
    if (p) p = (Obj803DF4E0V *)IzHeap_ctor(p, arg0->f7C, n, 0x40);
    arg0->f74 = p;
-   fn_800C3114(&((Obj803ECB00 *)arg0->f58)->f30, (s32)p, -1, 0);
+   fn_800C3114(&arg0->f58->f30, (s32)p, -1, 0);
   } else {
    GnkErrorf(lbl_803C1FE0.s9A);
-   fn_800C3114(&((Obj803ECB00 *)arg0->f58)->f30, HyTexSystem_GetHeap(), n, 0);
+   fn_800C3114(&arg0->f58->f30, HyTexSystem_GetHeap(), n, 0);
   }
  }
  if (e[8]) {
   s32 n = 0;
   if (e[8] == 3) n = -1;
-  fn_800C3114(&((Obj803ECB00 *)arg0->f58)->f30, GnkGetBufferHeap(), n, 1);
+  fn_800C3114(&arg0->f58->f30, GnkGetBufferHeap(), n, 1);
  }
  return 1;
 }

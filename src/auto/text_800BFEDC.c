@@ -94,21 +94,21 @@ extern T_lbl_8043B210 lbl_8043B210;
 s32 state;
 u32 value;
 f32 time;
-state=arg0->f38;
+state=arg0->step;
 switch(state) {
 case 0:
 arg0->f74=255;
 arg0->f78=255;
 arg0->f80=arg0->f7C;
-arg0->f38=state+1;
+arg0->step=state+1;
 case 1:
-time=arg0->f80-arg0->f60*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
+time=arg0->f80-arg0->speed*((f32)(u32)((M2C_UNK *)&lbl_8043B210)[0]*lbl_8043B210.f44);
 arg0->f80=time;
 if(time<0.0f) arg0->f80=0.0f;
 value=__cvt_fp2unsigned(255.0f*(arg0->f80/arg0->f7C));
 arg0->f78=fn_800BF5A0(arg0,arg0->f74,value,255);
 arg0->f74=value;
-if(0.0f==arg0->f80) arg0->f38++;
+if(0.0f==arg0->f80) arg0->step++;
 break;
 case 2:
 GnuWipe_NextState(arg0);
@@ -120,10 +120,10 @@ void fn_800C0098(Obj803EC918 *arg0) {
 M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
 QuadVertex v[4];
 u32 color=(arg0->f78<<24)|0xFFFFFF;
-QuadVertex_Set(&v[0],arg0->f3C,arg0->f40,arg0->f4C,arg0->f50,arg0->f54,color);
-QuadVertex_Set(&v[1],arg0->f3C,arg0->f48,arg0->f4C,arg0->f50,arg0->f5C,color);
-QuadVertex_Set(&v[2],arg0->f44,arg0->f40,arg0->f4C,arg0->f58,arg0->f54,color);
-QuadVertex_Set(&v[3],arg0->f44,arg0->f48,arg0->f4C,arg0->f58,arg0->f5C,color);
+QuadVertex_Set(&v[0],arg0->x0,arg0->y0,arg0->z,arg0->u0,arg0->v0,color);
+QuadVertex_Set(&v[1],arg0->x0,arg0->y1,arg0->z,arg0->u0,arg0->v1,color);
+QuadVertex_Set(&v[2],arg0->x1,arg0->y0,arg0->z,arg0->u1,arg0->v0,color);
+QuadVertex_Set(&v[3],arg0->x1,arg0->y1,arg0->z,arg0->u1,arg0->v1,color);
 fn_80362420(v,4,4,1);
 }
 
